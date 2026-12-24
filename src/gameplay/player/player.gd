@@ -11,6 +11,8 @@ extends CharacterBody3D
 signal state_changed(state: State)
 ## Emitted when the active melee weapon changes.
 signal weapon_changed(weapon: Weapon)
+## The melee weapon came to hand or went back to its place on her.
+signal weapon_drawn_changed(drawn: bool)
 ## Formula progress 0-1 while it is spoken; -1 when it stops or completes.
 signal formula_progress(ratio: float)
 ## Touched the ground after being airborne, falling at `fall_speed` m/s.
@@ -74,6 +76,13 @@ var input := PlayerInput.new()
 ## Yaw the movement is relative to. Updated from the camera rig.
 var camera_yaw := 0.0
 var weapon_index := 0
+## Wren goes about with free hands: the weapon comes out only when the player
+## asks, with the toggle or by attacking or guarding, never on its own.
+var weapon_drawn := false:
+	set(value):
+		if value != weapon_drawn:
+			weapon_drawn = value
+			weapon_drawn_changed.emit(value)
 ## Seconds of grip left on a long climb (I-47).
 var grip := 0.0
 ## Vault, ledge, slide, climb and landings (mosse 5-10).
@@ -413,6 +422,8 @@ func _process_move(delta: float) -> void:
 
 	if input.switch_weapon_pressed:
 		equip(weapon_index + 1)
+	if input.weapon_toggle_pressed:
+		weapon_drawn = not weapon_drawn
 	if _jump_buffer_left > 0.0 and _coyote_left > 0.0 and stamina.spend(stats.jump_cost):
 		velocity.y = stats.jump_velocity
 		_jump_buffer_left = 0.0
@@ -454,6 +465,7 @@ func _process_move(delta: float) -> void:
 		_formula_target = formula_candidate()
 		_set_state(State.FORMULA)
 	elif input.block_held:
+		weapon_drawn = true
 		_set_state(State.BLOCK)
 
 
@@ -516,6 +528,7 @@ func _process_dodge(_delta: float) -> void:
 func _start_attack(attack: AttackData, combo_index: int) -> void:
 	if not stamina.spend(attack.stamina_cost):
 		return
+	weapon_drawn = true
 	_attack = attack
 	_combo_index = combo_index
 	_queued = Queued.NONE

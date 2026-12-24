@@ -1190,6 +1190,21 @@ msgstr "Medium"
 msgid "UI.GRAPHICS.HIGH"
 msgstr "High"
 
+msgid "UI.GRAPHICS.AUTO"
+msgstr "Automatic graphics"
+
+msgid "UI.GRAPHICS.UPSCALER"
+msgstr "Image reconstruction"
+
+msgid "UI.GRAPHICS.UPSCALER_SIMPLE"
+msgstr "Simple"
+
+msgid "UI.GRAPHICS.UPSCALER_SHARP"
+msgstr "Sharp (FSR 1)"
+
+msgid "UI.GRAPHICS.UPSCALER_TEMPORAL"
+msgstr "Temporal (FSR 2.2)"
+
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
 
@@ -1219,6 +1234,87 @@ msgstr "Added to the notebook: {name}"
 
 msgid "UI.COLL.FAMILY_DONE"
 msgstr "All the {name} of Stillmere are in the notebook."
+
+msgid "UI.HUD.OPEN_CHEST"
+msgstr "{key}  Open the chest"
+
+msgid "UI.HUD.OPEN_STALL"
+msgstr "{key}  Look at the weapons for sale"
+
+msgid "UI.ARMS.FOUND"
+msgstr "Found: {name}. Choose it at the bench of a refuge"
+
+msgid "UI.ARMS.COINS"
+msgstr "+{count} coins"
+
+msgid "UI.ARMS.THANKS"
+msgstr "Those who live with it thank you: +{count} coins"
+
+msgid "Woodcutters' bow"
+msgstr "Woodcutters' bow"
+
+msgid "Leather sling"
+msgstr "Leather sling"
+
+msgid "Punt pole"
+msgstr "Punt pole"
+
+msgid "UI.ARMS.STALL"
+msgstr "Weapon stall"
+
+msgid "UI.ARMS.RACK"
+msgstr "Weapon rack"
+
+msgid "UI.ARMS.OPEN"
+msgstr "Choose the weapons"
+
+msgid "UI.ARMS.PURSE"
+msgstr "Coins: {coins}"
+
+msgid "UI.ARMS.COUNT"
+msgstr "Weapons found: {count}"
+
+msgid "UI.ARMS.PRICE"
+msgstr "{name}  ·  {price} coins"
+
+msgid "UI.ARMS.FREE"
+msgstr "{name}  ·  a gift"
+
+msgid "UI.ARMS.OWNED"
+msgstr "{name}  ·  yours"
+
+msgid "UI.ARMS.BUNDLE"
+msgstr "From those who told you of the creature: {list}"
+
+msgid "UI.ARMS.DISCOUNT"
+msgstr "The complete pages of this land lower the price of the finest pieces."
+
+msgid "UI.ARMS.FREE_PIECE"
+msgstr "Every page of this land is complete: one of the finest pieces is a gift."
+
+msgid "UI.ARMS.SLOT_1"
+msgstr "First weapon: {name}"
+
+msgid "UI.ARMS.SLOT_2"
+msgstr "Second weapon: {name}"
+
+msgid "UI.ARMS.SLOT_SLING"
+msgstr "Sling: {name}"
+
+msgid "UI.ARMS.NONE"
+msgstr "none"
+
+msgid "UI.ARMS.NUMBERS"
+msgstr "Damage {damage} ({hit})  ·  Balance {posture}  ·  Reach {reach}%  ·  Pace {speed}%"
+
+msgid "UI.ARMS.SLASH"
+msgstr "cut"
+
+msgid "UI.ARMS.PIERCE"
+msgstr "point"
+
+msgid "UI.ARMS.BLUNT"
+msgstr "blow"
 
 msgid "UI.HUD.TAKE_KEEPSAKE"
 msgstr "{key}  Pick up: {name}"

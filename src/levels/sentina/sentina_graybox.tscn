@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/sentina/sentina_graybox.gd" id="1_world"]
+
+[node name="SentinaGraybox" type="Node3D"]
+script = ExtResource("1_world")

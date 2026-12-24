@@ -37,6 +37,10 @@ group_uniforms distance;
 uniform vec2 fade_out = vec2(60.0, 80.0);
 uniform vec2 fade_in = vec2(0.0, 0.0);
 uniform vec2 near_clear = vec2(0.8, 1.7);
+// Past these distances a share of the blades lies down, one blade at a time: far off they are
+// thinner than a pixel and cost more than they show. Off with thin_share 0.
+uniform vec2 thin_over = vec2(20.0, 32.0);
+uniform float thin_share : hint_range(0.0, 0.7) = 0.0;
 
 group_uniforms ramp;
 uniform vec3 shadow_tint : source_color = vec3(0.60, 0.55, 0.76);
@@ -63,6 +67,10 @@ void vertex() {
 		shown *= smoothstep(fade_in.x, fade_in.y, away + (v_tone - 0.5) * (fade_in.y - fade_in.x));
 	}
 	shown *= far_shown(root, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	// The seed heads stay: they give the meadow its texture.
+	if (v_ear < 0.5 && fract(v_tone * 29.0) < thin_share) {
+		shown *= 1.0 - smoothstep(thin_over.x, thin_over.y, away + (v_tone - 0.5) * 8.0);
+	}
 	// Nothing stands right in front of the eye: the whole patch lies down when it comes close.
 	vec3 near_point = MODEL_MATRIX[3].xyz;
 	near_point.y += clamp(CAMERA_POSITION_WORLD.y - near_point.y, 0.0, 1.6);
