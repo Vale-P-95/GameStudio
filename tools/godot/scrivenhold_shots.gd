@@ -17,6 +17,7 @@ const VIEWS := {
 	"chiusa": [Vector3(-6.0, 1.8, 66.0), Vector3(-10.0, 2.6, 52.0), 74.0, "22.0"],
 	# Concept 205, the courtyard of the Great Archive, and its two working sides.
 	"cortile": [Vector3(1.5, 3.2, 7.4), Vector3(1.5, 18.6, -28.0), 74.0, "22.0"],
+	"torre": [Vector3(1.5, 3.0, -11.0), Vector3(1.5, 14.0, -30.0), 62, "22.0"],
 	"cortile_gru": [Vector3(5.0, 2.4, -13.0), Vector3(19.0, 15.6, -28.0), 70.0, "22.0"],
 	"cortile_ovest": [Vector3(-9.0, 2.4, -1.0), Vector3(-21.0, 15.2, -14.0), 72.0, "22.0"],
 	"piazza": [Vector3(3.0, 1.9, 4.0), Vector3(0.5, 25.0, -30.0), 78.0, "22.0"],
