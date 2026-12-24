@@ -47,6 +47,9 @@ extends Resource
 @export_range(0.0, 1.0) var aim_cutoff: float = 0.6
 ## Forward speed during the active window (charges, lunges), m/s.
 @export var travel_speed: float = 0.0
+## Metres the body throws itself into the blow while it lands, when the target leaves room.
+## Only the body: the reach of the blow stays where the tell put it.
+@export var step_in: float = 0.0
 
 @export_group("Player moveset")
 ## Animation state the attack plays (see PlayerAnimator.CLIPS).
