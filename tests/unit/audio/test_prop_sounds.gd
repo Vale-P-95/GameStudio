@@ -46,6 +46,9 @@ func test_the_new_rooms_have_their_own_sound() -> void:
 		&"ev_bakery": "bakery",
 		&"ev_teahouse": "tea",
 		&"ev_tea_shop": "tea",
+		&"ev_weaver_house": "weaver",
+		&"nr_hull_cabin": "hull",
+		&"nr_shell_shop": "shells",
 	}
 	for id: StringName in beds:
 		assert_str(InteriorVisits.bed_name_of(id, 12.0)).is_equal(beds[id])
