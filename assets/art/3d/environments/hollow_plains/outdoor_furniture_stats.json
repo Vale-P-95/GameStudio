@@ -1,0 +1,158 @@
+{
+ "long_table": {
+  "triangoli": [
+   2969,
+   1225,
+   553
+  ],
+  "misure_m": [
+   2.59,
+   0.82,
+   1.11
+  ]
+ },
+ "settle_bench": {
+  "triangoli": [
+   3644,
+   1612,
+   1012
+  ],
+  "misure_m": [
+   1.8,
+   1.45,
+   0.98
+  ]
+ },
+ "cradle": {
+  "triangoli": [
+   4218,
+   1802,
+   870
+  ],
+  "misure_m": [
+   1.32,
+   0.76,
+   1.09
+  ]
+ },
+ "low_bed": {
+  "triangoli": [
+   8455,
+   2995,
+   1751
+  ],
+  "misure_m": [
+   2.6,
+   0.71,
+   1.86
+  ]
+ },
+ "cushion_stool": {
+  "triangoli": [
+   3190,
+   1110,
+   558
+  ],
+  "misure_m": [
+   0.58,
+   0.56,
+   0.69
+  ]
+ },
+ "cushion_bench": {
+  "triangoli": [
+   3767,
+   1423,
+   695
+  ],
+  "misure_m": [
+   1.19,
+   0.55,
+   0.61
+  ]
+ },
+ "chest_roped": {
+  "triangoli": [
+   3410,
+   1514,
+   1086
+  ],
+  "misure_m": [
+   1.43,
+   0.75,
+   1.08
+  ]
+ },
+ "chest_domed": {
+  "triangoli": [
+   3073,
+   1465,
+   1069
+  ],
+  "misure_m": [
+   1.26,
+   0.57,
+   0.96
+  ]
+ },
+ "copper_jugs": {
+  "triangoli": [
+   3934,
+   2064,
+   1246
+  ],
+  "misure_m": [
+   1.17,
+   0.5,
+   0.76
+  ]
+ },
+ "jar_rope": {
+  "triangoli": [
+   3578,
+   1502,
+   702
+  ],
+  "misure_m": [
+   0.8,
+   0.81,
+   0.84
+  ]
+ },
+ "jar_lidded": {
+  "triangoli": [
+   2599,
+   1143,
+   603
+  ],
+  "misure_m": [
+   0.84,
+   0.84,
+   0.82
+  ]
+ },
+ "strap_baskets": {
+  "triangoli": [
+   12193,
+   4721,
+   1705
+  ],
+  "misure_m": [
+   1.45,
+   0.46,
+   1.06
+  ]
+ },
+ "backpack_roll": {
+  "triangoli": [
+   6064,
+   2576,
+   1194
+  ],
+  "misure_m": [
+   0.87,
+   0.67,
+   0.69
+  ]
+ }
+}
