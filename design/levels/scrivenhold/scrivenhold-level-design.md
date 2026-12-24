@@ -85,3 +85,9 @@ Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` i
 - `hold_roof_chimney` sui tetti del viale e del giardino. Modelli in `tools/blender/village_kit/gardens206.py`.
 - Le aiuole stanno fuori dai percorsi: dopo ogni spostamento rilanciare `verify_scrivenhold`.
 - Prove in `production/qa/evidence/scrivenhold_giardini/`.
+
+## Arredi di strada (tavole 201 e 203)
+
+- `hold_sign_*` (libro, chiave, stivale, boccale, incudine) e `hold_awning_blue` sulle facciate est del viale; `hold_laundry` nel vicolo a x 22; `hold_bell_post` e `hold_chain_stones` sul marciapiede ovest. Modelli in `tools/blender/village_kit/street201.py`.
+- Il filo delle facciate est è a `XE - 0,75` (profondità dei palazzi 6,7 m): insegne, tende e mescite vanno lì, a `XE` finiscono dentro il muro.
+- Prove in `production/qa/evidence/scrivenhold_strada/`.

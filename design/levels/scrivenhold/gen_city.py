@@ -118,8 +118,18 @@ def avenue(p):
     # tavola 207: l'acquedotto scavalca il viale, le mescite con le tende rosse stanno sotto le case di destra
     p.put("hold_aqueduct", XS, 36.2, 0, terrace(36.2))
     for i, z in enumerate((68, 60, 45, 37, 13)):             # non davanti agli androni (z 76 e 28)
-        p.put("hold_tavern_" + "ab"[i % 2], XE - 0.05, z, -90, terrace(z))
-    warm = [(XE - 1.1, z) for z in (68, 60, 45, 37, 13)] + [(XS - 6.2, 38.0), (XS + 6.2, 38.0)]  # mescite e pile
+        p.put("hold_tavern_" + "ab"[i % 2], XE - 0.75, z, -90, terrace(z))
+    warm = [(XE - 1.8, z) for z in (68, 60, 45, 37, 13)] + [(XS - 6.2, 38.0), (XS + 6.2, 38.0)]  # mescite e pile
+    # tavole 201 e 203: insegne sopra le botteghe, bucato nel vicolo di ponente, tende a righe, colonne con la campana e cippi
+    for i, z in enumerate((81, 72, 56, 49, 33, 22, 9)):
+        p.put("hold_sign_" + ("book", "key", "boot", "mug", "anvil")[i % 5], XE - 0.75, z, -90, terrace(z) + 3.6)
+    for i, z in enumerate((72, 49, 22)):
+        p.put("hold_awning_blue", XE - 0.75, z, -90, terrace(z) + 2.9)
+    for z in (66, 52, 40):                                                   # nel vicolo dietro le case di levante
+        p.put("hold_laundry", 22.0, z, 0, level(22.0, z) + 4.6)
+    for z in (66, 30):
+        p.put("hold_bell_post", -3.9, z, 90, terrace(z))
+        p.put("hold_chain_stones", -3.9, z - 3.4, 90, terrace(z))
     # tavola 204: chiatte sull'acqua, lampioni sulla riva ovest e paletti lungo il parapetto
     quay = []
     for i, z in enumerate((79, 62, 44, 28, 13)):                             # lontane da ponti e chiuse
