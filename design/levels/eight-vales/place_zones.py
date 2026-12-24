@@ -43,9 +43,10 @@ HERMIT = [
     ("wall_lattice", 17, -90, -90, 90), ("wall_bamboo", -6, -78, 90, 70), ("wall_stairs", 16, -96, -90, 90),
     ("mossy_steps", -10, -100, 40, 70), ("log_gong", 17, -68, -100, 80), ("lantern_pole", 7, -72, -55, 90), ("tea_roaster", 13, -74, -90, 60),
 ]
-ZONES = {"mercato": MARKET, "sosta": REST, "poderi": FARM, "eremo": HERMIT}
+# HERMIT resta fuori finche' non si apre una radura tra i pini (prossimo passo).
+ZONES = {"mercato": MARKET, "sosta": REST, "poderi": FARM}
 # Le zone composte a mano restano dove sono; le altre si assestano sul posto libero e in piano piu' vicino.
-SNAP = ("poderi", "eremo")
+SNAP = ("poderi",)
 
 
 def spots():
