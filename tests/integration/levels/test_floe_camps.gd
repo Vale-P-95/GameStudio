@@ -42,7 +42,9 @@ func test_the_ramp_leads_from_the_shore_down_to_the_sea_ice() -> void:
 			return
 		var height: float = hit.position.y
 		if last != INF:
-			assert_float(absf(height - last)).override_failure_message(
-				"step of %.2f m at x %.0f" % [height - last, x]
-			).is_less(0.6)
+			(
+				assert_float(absf(height - last))
+				. override_failure_message("step of %.2f m at x %.0f" % [height - last, x])
+				. is_less(0.6)
+			)
 		last = height
