@@ -141,3 +141,11 @@ Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno so
 ### I primi meccanismi (24/12/2026)
 
 `tools/blender/sentina_mechanisms.py` scrive in `assets/art/3d/environments/sentina/` la ruota a pedana (14 m), i suoi cavalletti, la catena a secchi, il volantino delle chiuse e la barca (tavole 302 e 315), senza crediti. I GLB portano solo i nomi dei materiali: `SentinaProps` li veste nel gioco con copie delle superfici condivise (`sentina/textures/`, perché la cartella delle superfici non viene importata da Godot) e col contorno seppia. Foto: `production/qa/evidence/levels/sentina-meccanismi.jpg`.
+
+### La rocca, la porta dell'approdo e il camino (24/12/2026)
+
+- Modelli in Blender (`tools/blender/sentina_castle.py`, base comune `tools/blender/sentina_model.py`): `castle.glb` (rupe, mura, torri, mastio, portone, ponte, approdo orientale, scarichi), `water_gate.glb` e `hearth.glb`. Tavole 305, 314, 321-324.
+- La porta dell'approdo e il camino sono già nella versione in grigio. La rocca è un modello a sé: entra in scena quando il livello si collega a Stillmere.
+- Il soffitto della sala grande passa da 12 a 15,5 m per la cappa del camino.
+- Evidenza: `production/qa/evidence/levels/sentina-rocca.jpg`.
+- Da rifinire: ponte e rupe contro il terreno vero di Stillmere, fluidità (rocca 231 mila triangoli, senza livelli di dettaglio).
