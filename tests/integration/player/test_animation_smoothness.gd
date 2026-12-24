@@ -136,6 +136,8 @@ func test_the_arm_with_the_pole_stays_by_the_side_on_the_move() -> void:
 	var carried: Array[Weapon] = [load("res://src/resources/weapons/punt_pole.tres")]
 	_player.stats.melee_weapons = carried
 	_player.equip(0)
+	# A stowed pole poses no arm: take it in hand.
+	_player.weapon_drawn = true
 	await PhysicsTicks.run(self, 10)
 	assert_str(String(_player.current_weapon().family.id)).is_equal("pole")
 	assert_bool(animator.has_road_run()).is_true()
