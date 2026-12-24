@@ -2535,11 +2535,11 @@
   },
   {
    "k": "coast_far_marram",
-   "x": -56.4,
-   "z": 2.6,
+   "x": -59.0,
+   "z": 1.6,
    "yaw": 0.0,
    "zone": "farshore",
-   "y": 10.18
+   "y": 10.36
   },
   {
    "k": "coast_far_marram",
@@ -2631,11 +2631,11 @@
   },
   {
    "k": "coast_far_bougain",
-   "x": -56.8,
-   "z": 5.6,
+   "x": -57.2,
+   "z": 3.4,
    "yaw": 90.0,
    "zone": "farshore",
-   "y": 10.18
+   "y": 9.95
   },
   {
    "k": "coast_far_ivybeam",
