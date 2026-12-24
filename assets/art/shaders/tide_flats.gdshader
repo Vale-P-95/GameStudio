@@ -14,8 +14,8 @@ uniform vec3 pool_deep : source_color = vec3(0.07, 0.41, 0.54);
 uniform vec3 sky_color : source_color = vec3(0.50, 0.82, 0.93);
 uniform vec3 foam_color : source_color = vec3(0.93, 0.95, 0.90);
 // beyond these distances from the camera the skin thins out and is gone (m)
-uniform float fade_from = 115.0;
-uniform float fade_to = 155.0;
+uniform float fade_from = 95.0;
+uniform float fade_to = 135.0;
 
 varying vec3 world;
 
