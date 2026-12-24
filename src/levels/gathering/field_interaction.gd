@@ -15,6 +15,8 @@ const CLEARING := 1.6
 var gathering: Gathering
 ## Collectibles of this land, or null where there are none yet.
 var collectibles: Collectibles
+## Land weapons of this land, or null where there are none yet.
+var weapon_finds: WeaponFinds
 var catalog := ItemCatalog.new()
 ## Loose objects of rooms and lands.
 var props: PropHandler
@@ -49,6 +51,9 @@ func _ready() -> void:
 	props.setup(_player, _stores, GameSession.props, catalog)
 	add_child(props)
 	_build_collectibles()
+	_build_weapon_finds()
+	_carry_weapons()
+	GameSession.arsenal.changed.connect(_carry_weapons)
 	if _world.gathering_path == "":
 		return
 	gathering = Gathering.new()
@@ -65,11 +70,18 @@ func _process(_delta: float) -> void:
 	var text := ""
 	var point := gathering.in_reach(_player) if gathering != null else null
 	var spot := collectibles.in_reach(_player) if collectibles != null else null
+	var arms := weapon_finds.in_reach(_player) if weapon_finds != null else null
 	var values := {"key": HintData.key_label(&"interact")}
 	if _at_a_door():
 		text = ""  # the same key opens the door, which has its own prompt
 	elif props.prompt(values["key"]) != "":
 		text = props.prompt(values["key"])
+	elif arms != null:
+		var found := WeaponFindsData.weapon(arms.weapon_id)
+		values["name"] = tr(found.display_name) if found != null else ""
+		text = tr(WeaponFinds.prompt_key(arms)).format(values)
+	elif weapon_finds != null and weapon_finds.at_stall(_player):
+		text = tr("UI.HUD.OPEN_STALL").format(values)
 	elif spot != null:
 		values["name"] = tr(Collection.key(spot.id, "NAME"))
 		text = tr(spot.prompt_key()).format(values)
@@ -101,7 +113,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _busy:
 		return
-	if _use_prop() or _collect_with_gesture() or _gather_with_gesture():
+	if _use_prop() or _take_weapon_with_gesture():
+		get_viewport().set_input_as_handled()
+		return
+	if weapon_finds != null and weapon_finds.at_stall(_player) and not _at_a_door():
+		open_stall()
+		get_viewport().set_input_as_handled()
+		return
+	if _collect_with_gesture() or _gather_with_gesture():
 		get_viewport().set_input_as_handled()
 		return
 	var poi := _rest_point_in_reach()
@@ -130,6 +149,14 @@ func _collect_with_gesture() -> bool:
 	if spot == null:
 		return false
 	_gesture(spot.global_position, collectibles.collect.bind(spot, GameSession.skills))
+	return true
+
+
+func _take_weapon_with_gesture() -> bool:
+	var spot := weapon_finds.in_reach(_player) if weapon_finds != null else null
+	if spot == null:
+		return false
+	_gesture(spot.global_position, weapon_finds.take.bind(spot, _stores))
 	return true
 
 
@@ -191,8 +218,37 @@ func open_bench() -> BenchPanel:
 	bench.setup(_stores, catalog, _player.belt, _all_tools(), GameSession.skills)
 	bench.can_travel = not _player.is_in_combat() and not _destinations().is_empty()
 	bench.travel_requested.connect(open_travel)
+	bench.can_choose_weapons = not GameSession.arsenal.owned.is_empty()
+	bench.weapons_requested.connect(open_rack.bind(bench))
 	add_child(bench)
 	return bench
+
+
+## The weapon rack over the bench; back returns there.
+func open_rack(bench: BenchPanel) -> ArsenalPanel:
+	var own: Dictionary = _player.get_meta(ArsenalFit.OWN_META)
+	var weapons: Array[Weapon] = []
+	weapons.assign(own["melee"])
+	weapons.resize(Arsenal.MELEE_SLOTS)
+	weapons.append(own["ranged"])
+	var panel := ArsenalPanel.new()
+	panel.setup(GameSession.arsenal, weapons)
+	bench.add_child(panel)
+	panel.closed.connect(bench.focus_close)
+	return panel
+
+
+## The stall of this land's weapon maker.
+func open_stall() -> WeaponShopPanel:
+	var panel := WeaponShopPanel.new()
+	var goods: Array = weapon_finds.stall.entry["goods"]
+	panel.setup(weapon_finds.land, goods, _stores, GameSession.arsenal, GameSession.page_rewards)
+	add_child(panel)
+	return panel
+
+
+func _carry_weapons() -> void:
+	ArsenalFit.apply(_player, GameSession.arsenal)
 
 
 func _rest_point_in_reach() -> String:
@@ -222,6 +278,26 @@ func _build_collectibles() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	collectibles.settle()
+
+
+## The weapons left in the world, the chests and the stall of this land.
+func _build_weapon_finds() -> void:
+	var land := WeaponFindsData.land_id(_world.layout_path)
+	if WeaponFindsData.land(land).is_empty():
+		return
+	GameSession.arsenal.enter(land)
+	for spot in WeaponFinds.clearings(land):
+		_world.ground.clearings.append(spot)
+	weapon_finds = WeaponFinds.new()
+	weapon_finds.name = "WeaponFinds"
+	_world.add_child(weapon_finds)
+	var water := _world.layout.water_level() if _world.layout.has_water() else -INF
+	weapon_finds.build(
+		land, GameSession.arsenal, _world.height_at, water, StillmereWorld.LAYER_PLAYER_BODY
+	)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	weapon_finds.settle()
 
 
 ## The passive skills act on Wren's own copy of the numbers and on the tools.
