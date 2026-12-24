@@ -7,6 +7,10 @@ CC_WOOD, CC_DARK, CC_RED, CC_PALE, CC_AMBER, CC_ROPE = '#94552E', '#62341F', '#8
 CC_SHINGLE = ('#A8461F', '#96391C', '#B85526', '#85331B', '#9E4A28', '#C0602C')
 CC_IRON, CC_STEEL, CC_BLUE, CC_GOLD = '#4A4644', '#8C939C', '#2C6A80', '#E0B050'
 # ---------- primitive
+# Le superfici condivise servono da qui in poi (cedar_charcoal.py e' il primo dei moduli dei nuclei).
+exec(compile(open(f"{HERE}/cedar_surfaces.py").read(), "cedar_surfaces.py", "exec"), globals())
+
+
 def cc_glow(mb, pts, u, col=(1., .45, .16)):
     """Faccia accesa (cella LITC): u per vertice, 0 = brace, 1 = fiamma."""
     o = getattr(mb, 't', None); mb.t = None; mb.add(pts, [tuple(range(len(pts)))], [uv(LITC, k, .25+.5*(i % 2)) for i, k in enumerate(u)], [col]*len(pts), smooth=False); mb.t = o
@@ -64,18 +68,29 @@ def cc_clods(mb, R, RR, H, sd, k, avoid=None, cols=('#5A3A28', '#6E4630', '#4A30
         if avoid and avoid(p): continue
         nr = cc_dome_n(RR, H, a, z, sd); s_ = R.uniform(.11, .22); col = R.choice(cols)
         if z < .65 and R.random() < .65: col = R.choice(('#5F6E2E', '#6E7C34', CC_OCHRE))
-        with put(mb, *(p-nr*s_*.10), math.degrees(math.atan2(nr.y, nr.x)), 0, math.degrees(math.acos(max(-1, min(1, nr.z))))): cushion(mb, R, Vector((0, 0, 0)), s_*.85, col)
+        with put(mb, *(p-nr*s_*.10), math.degrees(math.atan2(nr.y, nr.x)), 0, math.degrees(math.acos(max(-1, min(1, nr.z))))):
+            if col in cols:                                                                        # le zolle di terra prendono l'argilla affumicata, l'erba resta tinta
+                with surf(mb, 'kiln_clay', 'affumicato', .6): cushion(mb, R, Vector((0, 0, 0)), s_*.85, col)
+            else: cushion(mb, R, Vector((0, 0, 0)), s_*.85, col)
 def cc_cracks(mb, R, RR, H, sd, k, avoid=None, col='#2E1C14'):
     for _ in range(L3(k, k//2, 0)):
         a = R.uniform(0, 6.28); z = H*R.uniform(.25, .8); P_, N_ = [], []
         for i in range(5):
             P_.append(cc_dome_pt(RR, H, a, z, sd)); N_.append(cc_dome_n(RR, H, a, z, sd)); a += R.uniform(-.09, .09); z -= R.uniform(.04, .16)
         if not (avoid and any(avoid(p) for p in P_)): cc_strip(mb, P_, N_, [.004, .03, .022, .016, .003], col, .018)
+def cc_clay_dome(mb, R, RR, H, sd, w, hs, cut, top=.985):
+    """Cupola in due superfici: argilla cruda al piede, affumicata attorno alla bocca e verso lo sfiato."""
+    def smoked(p):
+        a = math.atan2(p.y, p.x); wav = .16*n3((math.cos(a)*3, math.sin(a)*3, p.z*2+sd), 1.3)
+        return p.z > H*(.52+wav) or (p.y < 0 and math.hypot(p.x, p.z-hs-.15) < w+.62+wav)
+    with surf(mb, 'kiln_clay', None, .8, cyl=(0, 0)): cc_dome(mb, R, RR, H, sd, lambda p: cut(p) or smoked(p), top)
+    with surf(mb, 'kiln_clay', 'affumicato', .8, cyl=(0, 0)): cc_dome(mb, R, RR, H, sd, lambda p: cut(p) or not smoked(p), top)
 def cc_vent(mb, R, RR, H, sd):
     """Sfiato in cima: collare di terra e sassi attorno a un buco nero."""
     r = cc_dome_r(RR, H, 0, H*.975, sd)*.8; r = min(.30, max(.2, r)); z = H*.985
     for i in range(L3(11, 8, 6)):
-        a = 6.283*i/L3(11, 8, 6); cc_stone(mb, R, (math.cos(a)*r, math.sin(a)*r, z-.01), (.20, .15, .14), math.degrees(a)+90, col=R.choice(('#6A4A38', '#5A3E30', '#7C5A42')))
+        a = 6.283*i/L3(11, 8, 6)
+        with surf(mb, 'kiln_clay', 'affumicato', .5): cc_stone(mb, R, (math.cos(a)*r, math.sin(a)*r, z-.01), (.20, .15, .14), math.degrees(a)+90, col=R.choice(('#6A4A38', '#5A3E30', '#7C5A42')))
     with tint(mb, '#181214'): lathe(mb, [(r*.95, z+.02, .8), (r*.6, z-.10, .35), (.0, z-.16, .15)], PLASTER, n=L3(14, 9, 6))
     for i in range(L3(7, 3, 0)): cc_coal(mb, R, (R.uniform(-.1, .1), R.uniform(-.1, .1), z-.06), .07)
 def cc_arch_pts(w, hs, n):
@@ -87,7 +102,7 @@ def cc_mouth(mb, R, yf, w, hs, depth, glow=True, ring=.24):
     def band(A, yA, B, yB, cA, cB, col, flip):
         V = [Vector((x, yA, z)) for x, z in A]+[Vector((x, yB, z)) for x, z in B]; F = [(i, i+1, K+i+1, K+i) for i in range(K-1)]
         with tint(mb, col): mb.add(V, [f[::-1] for f in F] if flip else F, [uv(PLASTER, tri_wave(i*.3), .2+.6*(i//K)) for i in range(2*K)], [cA]*K+[cB]*K, smooth=False)
-    band(O, yf+.05, O, yf+depth, 1., .8, CC_EARTH, False)                                          # collare esterno verso la cupola
+    with surf(mb, 'kiln_clay', None, .6): band(O, yf+.05, O, yf+depth, 1., .8, CC_EARTH, False)                                          # collare esterno verso la cupola
     band(I, yf+.02, O, yf+.05, .55, .8, CC_EARTH_DK, False)                                        # fronte dietro i conci
     mid = [(x*.96, z*.96) for x, z in I]
     band(I, yf+.02, mid, yf+depth*.5, .55, .5, '#4A2A1C', True)
@@ -98,7 +113,7 @@ def cc_mouth(mb, R, yf, w, hs, depth, glow=True, ring=.24):
             cc_glow(mb, [Vector((mid[i][0], ya, mid[i][1])), Vector((0, ya, .10)), Vector((mid[i+1][0], ya, mid[i+1][1]))], [.10+.2*R.random(), .95, .10+.2*R.random()])
     else:
         with tint(mb, '#17110F'): mb.add([Vector((x, ya, z)) for x, z in mid], [tuple(range(K))], [uv(PLASTER, .5, .5)]*K, [1.]*K, smooth=False)
-    with tint(mb, '#241410'): mb.add([Vector((-w, yf-.05, .025)), Vector((w, yf-.05, .025)), Vector((w, ya, .025)), Vector((-w, ya, .025))], [(0, 1, 2, 3)], [uv(PLASTER, .5, .5)]*4, [1.]*4, smooth=False)
+    with surf(mb, 'charcoal', 'brace' if glow else None, .8), tint(mb, '#E0D0C8'): mb.add([Vector((-w, yf-.05, .025)), Vector((w, yf-.05, .025)), Vector((w, ya, .025)), Vector((-w, ya, .025))], [(0, 1, 2, 3)], [uv(PLASTER, .5, .5)]*4, [1.]*4, smooth=False)
     k = L3(11, 9, 6); rr = w+ring/2
     for i in range(k):                                                                             # conci dell'arco
         a = math.pi*(i+.5)/k; cc_stone(mb, R, (-math.cos(a)*rr, yf, hs+math.sin(a)*rr), (math.pi*rr/k*1.12, .26, ring*R.uniform(.95, 1.15)), 0, math.degrees(a)-90)
@@ -125,14 +140,18 @@ def forest_charcoal_kiln(R):
     mb = MB(); RR, H, sd = 1.70, 2.34, 3.7; w, hs, yf = .56, .62, -1.78
     inside = lambda p: p.y < 0 and abs(p.x) < w+.22 and p.z < hs+math.sqrt(max(0, (w+.22)**2-p.x**2))
     near = lambda p: p.y < 0 and abs(p.x) < w+.42 and p.z < hs+w+.46
-    cc_dome(mb, R, RR, H, sd, inside); cc_clods(mb, R, RR, H, sd, 62, near); cc_cracks(mb, R, RR, H, sd, 22, near); cc_vent(mb, R, RR, H, sd)
+    cc_clay_dome(mb, R, RR, H, sd, w, hs, inside); cc_clods(mb, R, RR, H, sd, 62, near); cc_cracks(mb, R, RR, H, sd, 22, near); cc_vent(mb, R, RR, H, sd)
     cc_mouth(mb, R, yf, w, hs, .78)
-    cc_black_logs(mb, R, 0, yf-.06, (5, 4, 3), .10, .62)
+    with surf(mb, 'charcoal', None, .7): cc_black_logs(mb, R, 0, yf-.06, (5, 4, 3), .10, .62)
+    with surf(mb, 'charcoal', 'brace', .6):
+        for _ in range(L3(18, 8, 4)): cc_coal(mb, R, (R.uniform(-w+.1, w-.1), yf+R.uniform(.02, .5), .09), R.uniform(.08, .12), '#C8B8B0')
     for _ in range(L3(34, 14, 6)): cc_ember(mb, R, (R.uniform(-w+.08, w-.08), yf+R.uniform(.05, .7), R.uniform(.04, .09)+(.45 if R.random() < .2 else 0)), .045)
-    for _ in range(L3(26, 10, 4)): cc_coal(mb, R, (R.gauss(.0, .35), yf-R.uniform(.05, .45), .08), R.uniform(.05, .11))
+    with surf(mb, 'charcoal', None, .6):
+        for _ in range(L3(26, 10, 4)): cc_coal(mb, R, (R.gauss(.0, .35), yf-R.uniform(.05, .45), .08), R.uniform(.05, .11))
     for i, (x, y, z) in enumerate(((1.30, -1.62, .12), (1.55, -1.48, .12), (1.80, -1.34, .12), (1.45, -1.56, .33), (1.70, -1.40, .33))):
         with tint(mb, R.choice((CC_DARK, '#4A2A1A', CC_WOOD))): log(mb, R, (x-.30, y-.34, z), (x+.20, y+.30, z), .105, wob=.16, seg=2)
-    for _ in range(L3(34, 12, 4)): cc_coal(mb, R, (1.05+R.gauss(0, .2), -1.85+R.gauss(0, .14), .06+R.uniform(0, .10)), R.uniform(.07, .12))
+    with surf(mb, 'charcoal', None, .6):
+        for _ in range(L3(34, 12, 4)): cc_coal(mb, R, (1.05+R.gauss(0, .2), -1.85+R.gauss(0, .14), .06+R.uniform(0, .10)), R.uniform(.07, .12))
     cc_kiln_ground(mb, R, RR)
     for _ in range(L3(18, 8, 0)): cc_flake(mb, R, -.9+R.gauss(0, .25), -2.0+R.gauss(0, .15), 0, R.uniform(.08, .15), '#E2AE6A')
     for x, y in ((-1.75, -.85), (1.95, .35), (-1.3, 1.5)): fern(mb, R, x, y, 0, .5)
@@ -142,7 +161,7 @@ def forest_charcoal_kiln_b(R):
     mb = MB(); RR, H, sd = 1.34, 1.66, 11.3; w, hs, yf = .42, .42, -1.40
     inside = lambda p: p.y < 0 and abs(p.x) < w+.20 and p.z < hs+math.sqrt(max(0, (w+.20)**2-p.x**2))
     near = lambda p: p.y < 0 and abs(p.x) < w+.40 and p.z < hs+w+.40
-    cc_dome(mb, R, RR, H, sd, inside, .975); cc_clods(mb, R, RR, H, sd, 48, near, ('#584034', '#66483A', '#4A362C', '#705240')); cc_cracks(mb, R, RR, H, sd, 14, near); cc_vent(mb, R, RR, H, sd)
+    cc_clay_dome(mb, R, RR, H, sd, w, hs, inside, .975); cc_clods(mb, R, RR, H, sd, 48, near, ('#584034', '#66483A', '#4A362C', '#705240')); cc_cracks(mb, R, RR, H, sd, 14, near); cc_vent(mb, R, RR, H, sd)
     cc_mouth(mb, R, yf, w, hs, .60, glow=False, ring=.19)
     for q, (n, z) in enumerate(((3, .11), (3, .31), (2, .49))):                                   # muratura provvisoria a chiudere
         for i in range(n): cc_stone(mb, R, ((i-(n-1)/2)*.27+R.uniform(-.02, .02)-(.08 if q == 2 else 0), yf+.04, z), (.29, .22, .21), R.uniform(-9, 9), col=R.choice(('#8A6A50', '#9A7A5A', '#7A5E48')))
@@ -151,15 +170,16 @@ def forest_charcoal_kiln_b(R):
         k = L3(12, 8, 6); V = [cc_dome_pt(RR, H, a0, z0, sd)+cc_dome_n(RR, H, a0, z0, sd)*.07]
         for i in range(k):
             t = 6.283*i/k; q = s_*R.uniform(.75, 1.15); a = a0+math.cos(t)*q/RR; z = z0+math.sin(t)*q*.75; V.append(cc_dome_pt(RR, H, a, z, sd)+cc_dome_n(RR, H, a, z, sd)*.035)
-        with tint(mb, '#B08254'): mb.add(V, [(0, 1+i, 1+(i+1) % k) for i in range(k)], [uv(PLASTER, .5+.02*i, .5) for i in range(k+1)], [1.08]+[.8]*k, smooth=False)
+        with surf(mb, 'kiln_clay', None, .6), tint(mb, '#F0D0B0'): mb.add(V, [(0, 1+i, 1+(i+1) % k) for i in range(k)], [uv(PLASTER, .5+.02*i, .5) for i in range(k+1)], [1.08]+[.8]*k, smooth=False)
     a = math.radians(0); P_ = [cc_dome_pt(RR, H, a, z, sd)+cc_dome_n(RR, H, a, z, sd)*.14 for z in (.0, .45, .9, 1.3, 1.55)]; P_[0] = Vector((RR+.42, 0, -.08))
     with tint(mb, CC_WOOD):                                                                        # scaletta di tronchi appoggiata
         for sg in (-1, 1):
             for p, q in zip(P_, P_[1:]): log(mb, R, p+Vector((0, sg*.24, 0)), q+Vector((0, sg*.24, 0)), .05, .046, wob=.1, seg=1, ends=(1, 1))
         for i in range(1, 8):
             t = i/8*(len(P_)-1); j = min(int(t), len(P_)-2); p = P_[j].lerp(P_[j+1], t-j)+Vector((.04, 0, .02)); log(mb, R, p+Vector((0, -.34, 0)), p+Vector((0, .34, 0)), .036, wob=.12, seg=1)
-    cc_black_logs(mb, R, -1.08, -1.66, (3, 2), .09, .55)
-    for _ in range(L3(40, 14, 5)): cc_coal(mb, R, (.95+R.gauss(0, .22), -1.3+R.gauss(0, .15), .05+R.uniform(0, .13)), R.uniform(.07, .12))
+    with surf(mb, 'charcoal', None, .6):
+        cc_black_logs(mb, R, -1.08, -1.66, (3, 2), .09, .55)
+        for _ in range(L3(40, 14, 5)): cc_coal(mb, R, (.95+R.gauss(0, .22), -1.3+R.gauss(0, .15), .05+R.uniform(0, .13)), R.uniform(.07, .12))
     for i, (x, y, z) in enumerate(((-1.55, .1, .09), (-1.72, .15, .09), (-1.63, .12, .24))):
         with tint(mb, CC_WOOD): log(mb, R, (x, y-.55, z), (x+.03, y+.5, z), .09, wob=.18, seg=2)
     cc_kiln_ground(mb, R, RR)
@@ -176,7 +196,7 @@ def forest_coal_pit(R):
     """Fossa di carbonizzazione: cerchio di pali appuntiti legati, carbone e braci dentro."""
     mb = MB(); N, rr = 24, 1.78
     mound(mb, R, 0, 0, 2.05, 2.0, .07, '#3A2620')
-    mound(mb, R, 0, 0, 1.45, 1.45, .30, '#1E1718')
+    with surf(mb, 'charcoal', 'brace'): mound(mb, R, 0, 0, 1.45, 1.45, .30, '#8A7A78')
     tops = []
     for i in range(N):
         a = 6.283*i/N+R.uniform(-.04, .04); d = Vector((math.cos(a), math.sin(a), 0)); h = R.uniform(.92, 1.14) if i % 2 == 0 else R.uniform(.70, .88); p = d*(rr+R.uniform(-.03, .03)); lean = d*R.uniform(.05, .16)+Vector((-d.y, d.x, 0))*R.uniform(-.06, .06)
@@ -186,14 +206,15 @@ def forest_coal_pit(R):
         with tint(mb, '#7A4424'): log(mb, R, a+d*.07+Vector((0, 0, R.uniform(-.04, .04))), b+d*.07+Vector((0, 0, R.uniform(-.04, .04))), .035, .032, wob=.12, seg=1, ends=(0, 0))
         if C.lod == 0:
             for sg in (-1, 1): cord(mb, [a+d*.02+Vector((-d.y*.08, d.x*.08, -.08*sg)), a+d*.125, a+d*.02+Vector((d.y*.08, -d.x*.08, .08*sg))], .014, CC_ROPE)
-    for _ in range(L3(300, 110, 36)):
-        a = R.uniform(0, 6.28); q = math.sqrt(R.random())*1.55; z = .08+.26*max(0, 1-(q/1.45)**2)+R.uniform(-.03, .05); cc_coal(mb, R, (math.cos(a)*q, math.sin(a)*q, z), R.uniform(.10, .18)*L3(1, 1.6, 2.6))
+    with surf(mb, 'charcoal', None, .7):
+        for _ in range(L3(300, 110, 36)):
+            a = R.uniform(0, 6.28); q = math.sqrt(R.random())*1.55; z = .08+.26*max(0, 1-(q/1.45)**2)+R.uniform(-.03, .05); cc_coal(mb, R, (math.cos(a)*q, math.sin(a)*q, z), R.uniform(.10, .18)*L3(1, 1.6, 2.6), '#9A8C8A')
     for cx, cy, k, s_ in ((.05, -.05, 46, .34), (-.6, .45, 18, .2), (.65, .35, 14, .18), (-.3, -.7, 12, .18)):
         for _ in range(L3(k, k//3, k//8)):
             x, y = cx+R.gauss(0, s_*.6), cy+R.gauss(0, s_*.6); cc_ember(mb, R, (x, y, .17+.26*max(0, 1-(math.hypot(x, y)/1.45)**2)+R.uniform(-.02, .03)), R.uniform(.035, .07))
     for i in range(3):
         a = R.uniform(0, 6.28); d = Vector((math.cos(a), math.sin(a), 0))
-        with tint(mb, '#2A1E1C'): log(mb, R, d*.75+Vector((0, 0, .26)), d*-.1+Vector((R.uniform(-.2, .2), 0, .46)), .09, .07, wob=.2, seg=2)
+        with surf(mb, 'charcoal', 'brace', .7), tint(mb, '#8A7A78'): log(mb, R, d*.75+Vector((0, 0, .26)), d*-.1+Vector((R.uniform(-.2, .2), 0, .46)), .09, .07, wob=.2, seg=2)
     for i in range(L3(36, 22, 12)):
         a = 6.283*i/L3(36, 22, 12)+R.uniform(-.06, .06); q = rr+R.uniform(.16, .30); cc_stone(mb, R, (math.cos(a)*q, math.sin(a)*q, .07), (R.uniform(.2, .36), R.uniform(.18, .28), R.uniform(.14, .24)), math.degrees(a)+90, col=R.choice(('#3E3436', '#4A4042', '#564A48', '#2E2628')))
     for _ in range(L3(26, 12, 5)):
@@ -285,7 +306,7 @@ def forest_collier_hut(R):
     XR = X+.42
     for y0, z0, sg in ((ye0, ze0, -1), (ye1, ze1, 1)):
         fl = lambda u, v, y0=y0, z0=z0: Vector((lerp(-XR, XR, u), lerp(y0, yr, v), lerp(z0, zr, v)-.07*math.sin(math.pi*v)+.035*(2*u-1)**4))
-        cc_shingles(mb, R, fl)
+        with surf(mb, 'cedar_shakes'): cc_shingles(mb, R, fl, .40, .40)
         cc_beam(mb, R, fl(0, 0)+Vector((-.03, 0, -.06)), fl(1, 0)+Vector((.03, 0, -.06)), .06, CC_DARK)
         for u in (0, 1):
             x = -XR if not u else XR
@@ -299,7 +320,8 @@ def forest_collier_hut(R):
         u, v = R.random(), R.random()**2; cushion(mb, R, Vector((lerp(-XR, XR, u), lerp(ye0, yr, v), lerp(ze0, zr, v)-.02)), R.uniform(.06, .14), R.choice(('#5F6E2E', '#6E7C34')))
     # tettoia laterale a destra
     fs = lambda u, v: Vector((lerp(3.22, X+.06, v), lerp(-1.05, 1.90, u), lerp(1.98, 2.34, v)-.03*math.sin(math.pi*v)))
-    cc_shingles(mb, R, fs); cc_beam(mb, R, fs(0, 0)+Vector((0, 0, -.05)), fs(1, 0)+Vector((0, 0, -.05)), .055, CC_DARK)
+    with surf(mb, 'cedar_shakes', 'muschio'): cc_shingles(mb, R, fs, .40, .40)
+    cc_beam(mb, R, fs(0, 0)+Vector((0, 0, -.05)), fs(1, 0)+Vector((0, 0, -.05)), .055, CC_DARK)
     for u in (.04, .96):
         p = fs(u, .06); cc_beam(mb, R, (p.x, p.y, -.08), (p.x, p.y, p.z-.05), .085); cc_beam(mb, R, (p.x, p.y, 1.55), (p.x-.36, p.y, 2.08), .04, CC_DARK, seg=1)
     for q, n in enumerate((4, 3, 2)):                                                             # legnaia sotto la tettoia
@@ -427,17 +449,47 @@ def cc_bucket(mb, R, x, y, z, r=.17, h=.34, full=True, handle=True, up=True):
         with tint(mb, CC_IRON):
             for q, k in ((.18, .854), (.78, .960)): lathe(mb, [(r*k, h*q-.022, .8), (r*k+.012, h*q, 1.35), (r*k+.004, h*q+.024, .9)], PLASTER, n=n)
         if full:
-            with tint(mb, CC_AMBER): lathe(mb, [(r*.855, h*.90, .85), (r*.5, h*.93, 1.2), (0, h*.95, 1.35)], PLASTER, n=n)
+            with surf(mb, 'resin'), tint(mb, '#FFF0D0'): lathe(mb, [(r*.855, h*.90, .85), (r*.5, h*.93, 1.2), (0, h*.95, 1.35)], PLASTER, n=n)
         if handle:
             k = L3(6, 5, 4); arc = [Vector((math.cos(math.pi*i/k)*r*.98, 0 if up else -math.sin(math.pi*i/k)*r*.9, h*.9+(math.sin(math.pi*i/k)*r*1.15 if up else .01))) for i in range(k+1)]
             cord(mb, arc, .011, CC_IRON)
+# Il guscio segue il fusto vero dei cedri colonna (a e b: il gioco ne pianta uno dei due, stesso punto e stessa rotazione).
+CC_TREES = []
+def cc_trees():
+    """BVH della corteccia dei due cedri colonna, letta dai loro GLB (LOD0)."""
+    if not CC_TREES:
+        from mathutils.bvhtree import BVHTree
+        for k in 'ab':
+            b = open(f"{HERE}/../../../assets/art/3d/environments/trees/tree_cedar_column_{k}_LOD0.glb", "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n]); blob = b[28+n:]
+            def acc(i, fmt, width):
+                a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; o = v.get("byteOffset", 0)+a.get("byteOffset", 0); size = struct.calcsize("<"+fmt*width); step = v.get("byteStride", size)
+                return [struct.unpack_from("<"+fmt*width, blob, o+q*step) for q in range(a["count"])]
+            V, F = [], []
+            for prim in j["meshes"][0]["primitives"]:
+                if j["materials"][prim["material"]]["name"] != "bark": continue
+                off = len(V); V += [Vector((x, -z, y)) for x, y, z in acc(prim["attributes"]["POSITION"], "f", 3)]
+                ids = [q[0] for q in acc(prim["indices"], {5121: "B", 5123: "H", 5125: "I"}[j["accessors"][prim["indices"]]["componentType"]], 1)]
+                F += [[off+q for q in ids[i:i+3]] for i in range(0, len(ids), 3)]
+            CC_TREES.append(BVHTree.FromPolygons(V, F))
+    return CC_TREES
+CC_ENV = {}
+def cc_env(a, z):
+    """(raggio del fusto piu' magro, del piu' grosso) all'angolo a e alla quota z, lisciati sui due angoli vicini."""
+    key = (round(a, 3), round(z, 3))
+    if key not in CC_ENV:
+        out = []
+        for t in cc_trees():
+            got = []
+            for da in (-.06, 0, .06):
+                d = Vector((math.cos(a+da), math.sin(a+da), 0)); hit = t.ray_cast(d*8+Vector((0, 0, z)), -d); got.append(math.hypot(hit[0].x, hit[0].y) if hit[0] else .9)
+            out.append(max(got[1], sum(got)/3))
+        CC_ENV[key] = (min(out), max(out))
+    return CC_ENV[key]
 def cc_resin_r(a, z):
-    """Raggio della corteccia del cedro: piede svasato con contrafforti e solchi profondi."""
-    flare = 1+.18*max(0, 1-z/1.5)**2.2+.15*max(0, 1-z/.9)**1.6*max(0, math.cos(a*6+1.3))**3
-    g = abs(math.sin(a*11+1.7*n3((math.cos(a)*2, math.sin(a)*2, z*.55), 1.3)+.35*math.sin(z*1.7)))
-    front = max(0, -math.sin(a)-.55)/.45*max(0, 1-abs(z-1.45)/1.2)                                 # davanti, dove si incide, la corteccia e' piu' liscia
-    sink = min(1, max(0, (z-2.7)/2.05))                                                            # in cima il guscio entra nel fusto dell'albero
-    return (1.22-.02*z)*(1-.42*sink*sink)*flare*(1-(.11*(1-min(1, g*1.5)))*(1-.7*min(1, front*2))+.035*n3((math.cos(a)*3, math.sin(a)*3, z*1.5), 1.2))
+    """Raggio del guscio: appena fuori dal fusto, con solchi verticali; dove un albero sporge di molto (una radice) la lascia uscire."""
+    lo, hi = cc_env(a, z); g = abs(math.sin(a*13+1.7*n3((math.cos(a)*2, math.sin(a)*2, z*.55), 1.3)+.35*math.sin(z*1.7)))
+    front = max(0, -math.sin(a)-.7)/.3                                                             # dove si incide la corteccia e' piu' piana
+    return min(hi, lo+.15)+.040-.030*(1-min(1, g*1.6))*(1-.8*min(1, front))
 def cc_on(a, z): r = cc_resin_r(a, z); return Vector((math.cos(a)*r, math.sin(a)*r, z))
 def cc_on_n(a, z): p = cc_on(a, z); return (cc_on(a+.03, z)-p).cross(cc_on(a, z+.03)-p).normalized()
 def cc_front(x, z):
@@ -446,20 +498,70 @@ def cc_front(x, z):
     for _ in range(4): a = -math.acos(max(-.95, min(.95, x/cc_resin_r(a, z))))
     return a
 CC_GROUND_BUCKETS = ((.80, -1.72, .19, .36), (1.24, -1.42, .17, .32), (1.18, -1.90, .15, .28), (-1.10, -1.52, .16, .30))
-def forest_resin_cedar(R):
-    """Piede di un grande cedro rosso inciso a V, con canalette, secchi appesi e secchi pieni a terra; il guscio di corteccia si chiude nel fusto di un cedro vivo."""
-    mb = MB(); n, m = L3(60, 36, 18), L3(18, 11, 6); H = 4.75; vs, us, cs = [], [], []
-    bk = hx('#C8603A')
+# ---- corteccia uguale a quella dell'albero: stessa texture e stesso passo (4 giri attorno al fusto, 3,4 m in altezza)
+CC_BARK_MAT = "M_cedar_treebark"
+def cc_bark_add(mb, vs, F, ks, smooth=True):
+    """Facce di corteccia: UV come make_conifer.py, tinta dei vertici = sola ombra e muschio al piede."""
+    slot = next((i for i, m in enumerate(MATS) if m.name == CC_BARK_MAT), None)
+    if slot is None:
+        m = bpy.data.materials.new(CC_BARK_MAT); m.use_nodes = True; MATS.append(m); slot = len(MATS)-1
+    ang = [math.atan2(v.y, v.x) for v in vs]; ang = [a+6.2831853 if a > math.pi/2 else a for a in ang]   # taglio dietro, dove il guscio non arriva
+    uvs = [(a/6.2831853*4, v.z/3.4) for a, v in zip(ang, vs)]
+    cs = []
+    for v, k in zip(vs, ks):
+        moss = min(1, max(0, (1.25-v.z)/.9))*min(1, max(0, .35+1.6*n3((v.x*2.3, v.y*2.3, v.z*2.3), 1.)))
+        cs.append((k*(1-.32*moss), k*(1-.08*moss), k*(1-.45*moss)))
+    f0 = len(mb.f); o = getattr(mb, 't', None); mb.t = None; mb.add(vs, F, [(0, 0)]*len(vs), cs, smooth=smooth and C.lod < 2); mb.t = o
+    for fi, f in zip(range(f0, len(mb.f)), F): mb.uv[fi] = [uvs[i] for i in f]; mb.m[fi] = slot
+_cc_cs_inject = cs_inject
+def cs_inject(path, out_root):
+    """Oltre alle superfici condivise, collega la corteccia del fusto (gli stessi file dei cedri, senza copie)."""
+    _cc_cs_inject(path, out_root)
+    b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
+    found = [m for m in j.get("materials", []) if m["name"] == CC_BARK_MAT]
+    if not found: return
+    images, textures = j.setdefault("images", []), j.setdefault("textures", []); j.setdefault("samplers", [{}])
+    def tex(name):
+        images.append({"mimeType": "image/png", "name": name, "uri": "../../trees/textures/%s.png" % name}); textures.append({"sampler": 0, "source": len(images)-1}); return {"index": len(textures)-1}
+    for m in found:
+        m["name"] = "M_surface_treebark"                                                          # col prefisso delle superfici il gioco le da' il contorno
+        m["pbrMetallicRoughness"] = {"baseColorTexture": tex("tree_cedar_bark"), "roughnessFactor": 1.0, "metallicFactor": 0.0}; m["normalTexture"] = tex("tree_cedar_bark_normal")
+    t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]
+    open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
+CC_PEAKS = ((-.93, .35, .10), (-.72, .80, .13), (-.47, .40, .10), (-.22, .95, .15), (.04, .45, .10), (.27, .75, .13), (.52, .35, .09), (.74, .85, .14), (.95, .30, .09))   # lingue in alto: posizione, altezza, mezza larghezza
+def cc_sleeve(mb, R):
+    """Guscio davanti al fusto: bordi frastagliati che si infilano sotto la corteccia dell'albero."""
+    n, m = L3(72, 40, 18), L3(32, 18, 9); vs, ks = [], []; sm = lambda t: (lambda t: t*t*(3-2*t))(min(1, max(0, t)))
     for j in range(m+1):
-        t = (j/m)**1.15
         for i in range(n+1):
-            a = 6.283*(i % n)/n; z = -.18+(H+.18)*t; p = cc_on(a, max(0, z)); p.z = z; vs.append(p)
-            g = (p.xy.length/max(.01, (1.22-.02*max(0, z))*(1+.18*max(0, 1-max(0, z)/1.5)**2.2))-.87)/.13; q = .42+.72*min(1, max(0, g))+.2*n3((math.cos(a)*9, math.sin(a)*9, z*1.3), 1.)
-            cs.append(tuple(max(.04, c*q) for c in bk)); us.append(uv(CLEAN, tri_wave(z/1.6), tri_wave(i/n*12)))
-    o = getattr(mb, 't', None); mb.t = None; mb.add(vs, [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(m) for i in range(n)], us, cs, smooth=C.lod < 2); mb.t = o
-    for k in range(8):                                                                             # radici
-        a = math.radians((0, 38, 85, 135, 178, 222, 318, 350)[k])+R.uniform(-.1, .1); d = Vector((math.cos(a), math.sin(a), 0)); side = Vector((-d.y, d.x, 0))
-        root(mb, R, [d*1.22+Vector((0, 0, .55)), d*1.55+side*R.uniform(-.1, .1)+Vector((0, 0, .18)), d*1.88+side*R.uniform(-.2, .2)+Vector((0, 0, .03)), d*2.05+side*R.uniform(-.25, .25)+Vector((0, 0, -.10))], .17, .03, '#8A4228', .5)
+            s_ = -1+2*i/n
+            top = 2.85-.55*s_*s_+max(0, max(h*(1-abs(s_-c)/w) for c, h, w in CC_PEAKS))
+            bot = .28+.30*abs(math.sin(s_*11.3+.6))**3+.12*s_*s_
+            z = lerp(bot, top, j/m); lim = math.radians(96)+.20*n3((z*2.6, 3.1 if s_ > 0 else 8.7, 0), 1.)
+            a = -math.pi/2+s_*lim; lo = cc_env(a, z)[0]
+            w = min(sm((top-z)/.42), sm((z-bot)/.30), sm((1-abs(s_))/.20))
+            r = lerp(lo-.07, cc_resin_r(a, z), w); vs.append(Vector((math.cos(a)*r, math.sin(a)*r, z)))
+            ks.append(.82+.18*w)
+    cc_bark_add(mb, vs, [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(m) for i in range(n)], ks)
+def cc_tongue(mb, da, z0, z1, width, bend=.0):
+    """Lingua di corteccia: listello a dorso rilevato che parte dal guscio e muore a filo del fusto."""
+    k = L3(8, 5, 3); vs, ks = [], []
+    for i in range(k+1):
+        t = i/k; z = lerp(z0, z1, t); a = -math.pi/2+da+bend*t*t; lo, hi = cc_env(a, z); base = min(hi, lo+.15)
+        r = base+.050 if t < .7 else lerp(base+.050, lo-.02, (t-.7)/.3); half = width/2*(1-t**1.6)+.004
+        for q, up in ((-1, -.045), (0, .022), (1, -.045)):
+            aa = a+q*half/r; rr = r+up; vs.append(Vector((math.cos(aa)*rr, math.sin(aa)*rr, z))); ks.append(1.08 if q == 0 else .72)
+    F = []
+    for i in range(k):
+        for q in (0, 1): b_ = 3*i+q; F.append((b_, b_+1, b_+4, b_+3))
+    cc_bark_add(mb, vs, F, ks, smooth=False)
+def forest_resin_cedar(R):
+    """Piede di un cedro rosso vivo inciso a V, con canalette, colate, secchi appesi e secchi pieni a terra; la corteccia e' quella dell'albero che sta nello stesso punto."""
+    mb = MB(); cc_sleeve(mb, R)
+    for da, z0, z1, wd, bend in ((-1.28, 2.0, 3.05, .17, .05), (-.98, 2.5, 3.85, .20, -.04), (-.66, 2.45, 3.30, .16, .05), (-.30, 2.75, 4.20, .22, -.03),
+                                 (.08, 2.70, 3.55, .15, .04), (.40, 2.65, 3.95, .20, .03), (.78, 2.45, 3.45, .16, -.05), (1.10, 2.15, 3.55, .19, .03), (1.36, 1.7, 2.75, .15, -.04)):
+        cc_tongue(mb, da, z0, z1, wd, bend)
+    for da, z0, z1, wd in ((-1.52, 1.5, .75, .13), (1.55, 1.9, .9, .13), (-1.45, 2.3, 2.9, .10), (1.48, 1.0, 1.7, .11)): cc_tongue(mb, da, z0, z1, wd)   # sfilacci sui fianchi
     # incisioni: tre V una dentro l'altra, con il solco chiaro e il canale centrale
     for q, (z0, half, rise) in enumerate(((1.32, .50, .52), (1.72, .46, .50), (2.12, .38, .44))):
         for sg in (-1, 1):
@@ -467,13 +569,18 @@ def forest_resin_cedar(R):
             pts = [cc_on(a, z) for a, z in zip(P_, Z_)]; ns = [cc_on_n(a, z) for a, z in zip(P_, Z_)]
             cc_strip(mb, pts, ns, [.17-.08*i/k for i in range(k+1)], '#E9B26C', .045, 1.1)
             cc_strip(mb, pts, ns, [.09-.05*i/k for i in range(k+1)], '#4A2012', .058)
-            cc_strip(mb, [p+Vector((0, 0, -.005)) for p in pts], ns, [.022-.014*i/k for i in range(k+1)], CC_AMBER, .068, 1.2)
+            with surf(mb, 'resin'): cc_strip(mb, [p+Vector((0, 0, -.005)) for p in pts], ns, [.036-.022*i/k for i in range(k+1)], '#FFF0D0', .068, 1.2)
     k = L3(10, 6, 3); Z_ = [.92+.62*i/k for i in range(k+1)]; pts = [cc_on(cc_front(0, z), z) for z in Z_]; ns = [cc_on_n(cc_front(0, z), z) for z in Z_]
-    cc_strip(mb, pts, ns, .07, '#C98A4C', .04); cc_strip(mb, pts, ns, .028, CC_AMBER, .068, 1.25)
+    cc_strip(mb, pts, ns, .07, '#C98A4C', .04)
+    with surf(mb, 'resin'):
+        cc_strip(mb, pts, ns, .046, '#FFF0D0', .068, 1.25)
+        for x, z0, z1, wd in ((-.50, 1.84, 1.30, .05), (.46, 2.22, 1.80, .042), (-.20, 1.52, 1.12, .036), (.28, 1.62, 1.18, .046), (.36, 2.46, 2.20, .03)):   # colate dai bordi delle V
+            kk = L3(6, 4, 2); Z_ = [lerp(z0, z1, i/kk) for i in range(kk+1)]; A_ = [cc_front(x+.012*math.sin(i*2.1), z) for i, z in enumerate(Z_)]
+            cc_strip(mb, [cc_on(a, z) for a, z in zip(A_, Z_)], [cc_on_n(a, z) for a, z in zip(A_, Z_)], [wd*(.45+.55*i/kk) if i < kk else wd*.5 for i in range(kk+1)], '#FFF0D0', .058, 1.15)
     # beccuccio, colata e secchio sotto il canale
     p = cc_on(cc_front(0, .94), .94)
     with tint(mb, CC_PALE): plank(mb, R, (0, p.y-.09, .93), (.11, .24, .035), Matrix.Rotation(.28, 4, 'X'), long=1)
-    cord(mb, [Vector((0, p.y-.20, .89)), Vector((0, p.y-.215, .74)), Vector((0, p.y-.215, .60))], .016, CC_AMBER)
+    with surf(mb, 'resin'): cord(mb, [Vector((0, p.y-.20, .89)), Vector((0, p.y-.215, .74)), Vector((0, p.y-.215, .60))], .022, '#FFF0D0')
     cc_bucket(mb, R, 0, p.y-.22, .28, .22, .40)
     cord(mb, [Vector((-.21, p.y-.22, .63)), Vector((-.10, p.y-.14, .90)), Vector((0, p.y-.01, 1.02))], .012, CC_IRON)
     for x, z, r in ((-.62, 1.60, .13), (.58, 1.50, .12), (.50, 2.16, .10), (-.46, 2.36, .095)):   # secchi appesi ai chiodi
@@ -487,13 +594,13 @@ def forest_resin_cedar(R):
     for i in range(L3(16, 10, 6)):
         a = R.uniform(0, 6.28); z = R.uniform(.05, .7) if i % 3 else R.uniform(.02, .2)
         if 4.1 < a < 5.3: continue
-        p = cc_on(a, z); cushion(mb, R, p*1.0+Vector((0, 0, 0)), R.uniform(.08, .17), R.choice(('#5F6E2E', '#6E7C34', '#56682C')))
+        r = cc_env(a, z)[0]; p = Vector((math.cos(a)*r, math.sin(a)*r, z)); cushion(mb, R, p, R.uniform(.08, .17), R.choice(('#5F6E2E', '#6E7C34', '#56682C')))
     for x, y, s_ in ((-1.45, -.75, .6), (1.6, -.45, .55), (-1.3, 1.1, .5)): fern(mb, R, x, y, 0, s_)
     for _ in range(L3(40, 24, 10)):
         a = R.uniform(0, 6.28); q = R.uniform(1.6, 2.1)
         if 4.3 < a < 5.1: continue
         blade(mb, R, (math.cos(a)*q, math.sin(a)*q, -.02), R.uniform(.1, .26), L3(.022, .045, .1), R.uniform(.3, .8), R.uniform(0, 6.28), R.choice((0, 1, 3)), .65)
-    b = [((-.95, -.62, 0), (.95, .62, 4.6)), ((-.62, -.95, 0), (.62, -.62, 4.6)), ((-.62, .62, 0), (.62, .95, 4.6)), ((-.26, -1.36, 0), (.26, -.95, .7))]
+    b = [((-.95, -.45, 0), (.95, .45, 4.0)), ((-.72, -.82, 0), (.72, -.45, 4.0)), ((-.72, .45, 0), (.72, .82, 4.0)), ((-.26, -1.36, 0), (.26, -.95, .7))]
     b += [((x-r, y-r, 0), (x+r, y+r, h)) for x, y, r, h in CC_GROUND_BUCKETS]
     return mb, b
 def forest_resin_buckets(R):

@@ -308,10 +308,16 @@ func _physics_process(_delta: float) -> void:
 		return
 	# Measured from Wren's feet: on a pier over the lake she is dry.
 	var at := player.global_position
-	var depth := layout.water_level() - maxf(at.y, height_at(at.x, at.z))
+	# Rooms sit far under the land (InteriorVisits): no water there, whatever lies above.
+	var depth := -1.0 if is_indoors() else layout.water_level() - maxf(at.y, height_at(at.x, at.z))
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 	player.set("water_surface_y", layout.water_level() if depth > 0.0 else NAN)
+
+
+## True while Wren is in one of the rooms behind a door.
+func is_indoors() -> bool:
+	return visits != null and visits.current_room != InteriorRoom.OUTSIDE
 
 
 ## Height of the lake over a world position, NAN where the ground is dry.
@@ -398,6 +404,7 @@ func _build_terrain() -> void:
 	)
 	var rules := LandDressing.load_rules(dressing_path)
 	MarshPools.carve(image, layout, rules.get("pools", {}))
+	MarshPools.round_off(image, layout)
 	_shape_terrain(image)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
