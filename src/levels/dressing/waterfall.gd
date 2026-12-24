@@ -67,12 +67,6 @@ func _find_clock() -> DayNightCycle:
 	return null
 
 
-## Only the spray of the foot, here, under a sheet hung by someone else. The disc of foam of a
-## tall fall lies on a pool: on bare rock it read as a flat milky plate.
-func splash(width: float, drop: float) -> void:
-	_add_spray(Vector3.ZERO, width, drop * 0.4)
-
-
 ## The sheet: level over the lip, then the arc of falling water. UV.y counts metres along it.
 func _sheet(width: float, drop: float, front: float) -> ArrayMesh:
 	var tool := SurfaceTool.new()

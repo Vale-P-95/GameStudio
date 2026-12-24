@@ -34,10 +34,7 @@ func setup(points: Array, width: float, height_at: Callable, look := {}) -> void
 		curve.add_point(_spot(points[i]), -handle, handle)
 	var start := curve.sample_baked(0.0)
 	position = Vector3(start.x, height_at.call(start.x, start.y), start.y)
-	var levels := PackedFloat32Array()
-	mesh = _build(curve, width, height_at, levels)
-	if width < NARROW:
-		BrookFalls.build(self, curve, width, height_at, levels)
+	mesh = _build(curve, width, height_at)
 	if look.has("flow"):
 		material_override = _flowing(look, width, curve.get_baked_length())
 	else:
@@ -75,9 +72,7 @@ func _spot(pair: Array) -> Vector2:
 	return Vector2(float(pair[0]), float(pair[1]))
 
 
-func _build(
-	curve: Curve2D, width: float, height_at: Callable, levels: PackedFloat32Array
-) -> ArrayMesh:
+func _build(curve: Curve2D, width: float, height_at: Callable) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rows := int(curve.get_baked_length() / STEP)
@@ -89,7 +84,6 @@ func _build(
 		var bed: float = height_at.call(at.x, at.y)
 		var before := level
 		level = minf(level, bed + DEPTH)  # water never climbs
-		levels.append(level)
 		var fall := clampf((before - level) / STEP / FALL_SLOPE, 0.0, 1.0) if i > 0 else 0.0
 		var wide := width * (1.0 + SWELL * sin(along * 1.3) * cos(along * 0.47))
 		if width < NARROW:

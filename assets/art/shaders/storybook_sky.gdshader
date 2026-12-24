@@ -3,7 +3,14 @@
 // cream clouds with three painted tones. No raymarching: the clouds are two noise lookups
 // projected on a flat dome, so the cost stays a few texture reads per sky pixel.
 shader_type sky;
+// The cumulus, the dearest part, is painted at half resolution and laid over the rest. The
+// Compatibility renderer keeps no alpha in that picture, so there it is painted at full size.
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 render_mode use_debanding;
+#else
+render_mode use_debanding, use_half_res_pass;
+#define HALF_RES_HEAPS
+#endif
 
 uniform vec3 sky_top_color : source_color = vec3(0.56, 0.71, 0.8);
 uniform vec3 sky_horizon_color : source_color = vec3(0.95, 0.89, 0.75);
@@ -93,6 +100,10 @@ vec4 cumulus_cloud(vec3 dir, vec3 sun_dir, float t, float off, float wide, float
 	if (abs(p.x) > 1.5 || p.y > 1.2 || dir.y < -0.01) {
 		return vec4(0.0);
 	}
+	// No billow climbs above this roof: the open sky over a heap costs nothing.
+	if (p.y > 1.3 - 0.55 * abs(p.x)) {
+		return vec4(0.0);
+	}
 	// From here both axes are in heights, so the billows stay round.
 	p.x *= wide / high;
 	vec2 uv = vec2(off * 1.9, dir.y * 1.9) + vec2(t * cloud_speed * 0.1);
@@ -168,65 +179,89 @@ vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
 	return bank;
 }
 
+// Both cumulus layers over nothing, colour already weighed by cover (so that stretching the
+// half resolution picture leaves no dark rim). The great one stands behind the bank.
+vec4 all_heaps(vec3 dir, vec3 sun_dir, float t) {
+	vec4 sum = vec4(0.0);
+	if (dir.y <= 0.0 || cumulus <= 0.0 || night_amount >= 1.0) {
+		return sum;
+	}
+	if (great_cloud.z > 0.0) {
+		vec4 great = great_heap(dir, sun_dir, t);
+		sum = vec4(great.rgb * great.a, great.a);
+	}
+	vec4 bank = heaps(dir, sun_dir, t);
+	return vec4(bank.rgb * bank.a, bank.a) + sum * (1.0 - bank.a);
+}
+
 void sky() {
 	vec3 dir = EYEDIR;
-	float up = clamp(dir.y, 0.0, 1.0);
-	vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
-	col = mix(col, ground_color, smoothstep(0.0, -0.08, dir.y));
-
-	if (dir.y > 0.0 && night_amount > 0.0) {
-		float star_time = AT_CUBEMAP_PASS ? 0.0 : TIME;
-		col += stars(dir, star_time) * 1.5 * night_amount * smoothstep(0.02, 0.2, dir.y);
-	}
-
-	vec3 sun_dir = LIGHT0_DIRECTION;
-	float sun_dot = max(dot(dir, sun_dir), 0.0);
-	float halo = pow(sun_dot, mix(64.0, 2.0, sun_glow_size)) * sun_glow_strength;
-	if (LIGHT0_ENABLED) {
-		col += sun_glow_color * halo;
-	}
-
-	if (dir.y > 0.0) {
-		// Flat dome: farther clouds shrink toward the horizon like a painted backdrop.
-		vec2 uv = dir.xz / (dir.y + 0.25) * cloud_scale;
+	if (AT_HALF_RES_PASS) {
+#ifdef HALF_RES_HEAPS
 		// The radiance pass skips the wind, so reflections do not need a new cubemap every frame.
-		float t = AT_CUBEMAP_PASS ? 0.0 : TIME;
-		vec2 wind = dot(wind_field.xy, wind_field.xy) > 0.0 ? normalize(wind_field.xy) : vec2(0.95, 0.32);
-		float d = cloud_density(uv, wind, t);
-		// Light comes from the sun side of each cloud: sample a little toward the sun.
-		float d_sun = cloud_density(uv + sun_dir.xz * 0.04, wind, t);
-		float lit = clamp(0.6 + (d - d_sun) * 2.5 + halo * 0.5, 0.0, 1.0);
-		// Painted tones with a soft step between them: a hard floor() drew stair edges.
-		float band = lit * cloud_tones;
-		lit = (floor(band) + smoothstep(0.15, 0.85, fract(band))) / cloud_tones;
-		vec3 cloud = mix(cloud_shade_color, cloud_light_color, lit);
-		cloud += sun_glow_color * halo * 0.35;
-		float fade = smoothstep(0.0, 0.12, dir.y);
-		col = mix(col, cloud, d * cloud_opacity * fade);
-		float day = 1.0 - night_amount;
-		if (cumulus > 0.0 && day > 0.0) {
-			// An overcast sky swallows them all. The great one stands behind the bank.
-			float clear = day * (1.0 - smoothstep(0.6, 0.85, cloud_coverage));
-			if (great_cloud.z > 0.0) {
-				vec4 great = great_heap(dir, sun_dir, t);
-				col = mix(col, great.rgb, great.a * clear);
-			}
-			vec4 bank = heaps(dir, sun_dir, t);
-			col = mix(col, bank.rgb, bank.a * clear);
+		vec4 heaped = all_heaps(dir, LIGHT0_DIRECTION, AT_CUBEMAP_PASS ? 0.0 : TIME);
+		COLOR = heaped.rgb;
+		ALPHA = heaped.a;
+#endif
+	} else {
+		float up = clamp(dir.y, 0.0, 1.0);
+		vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
+		col = mix(col, ground_color, smoothstep(0.0, -0.08, dir.y));
+
+		if (dir.y > 0.0 && night_amount > 0.0) {
+			float star_time = AT_CUBEMAP_PASS ? 0.0 : TIME;
+			col += stars(dir, star_time) * 1.5 * night_amount * smoothstep(0.02, 0.2, dir.y);
 		}
+
+		vec3 sun_dir = LIGHT0_DIRECTION;
+		float sun_dot = max(dot(dir, sun_dir), 0.0);
+		float halo = pow(sun_dot, mix(64.0, 2.0, sun_glow_size)) * sun_glow_strength;
+		if (LIGHT0_ENABLED) {
+			col += sun_glow_color * halo;
+		}
+
+		if (dir.y > 0.0) {
+			// Flat dome: farther clouds shrink toward the horizon like a painted backdrop.
+			vec2 uv = dir.xz / (dir.y + 0.25) * cloud_scale;
+			// The radiance pass skips the wind, so reflections do not need a new cubemap every frame.
+			float t = AT_CUBEMAP_PASS ? 0.0 : TIME;
+			vec2 wind = dot(wind_field.xy, wind_field.xy) > 0.0 ? normalize(wind_field.xy) : vec2(0.95, 0.32);
+			float d = cloud_density(uv, wind, t);
+			// Light comes from the sun side of each cloud: sample a little toward the sun.
+			float d_sun = cloud_density(uv + sun_dir.xz * 0.04, wind, t);
+			float lit = clamp(0.6 + (d - d_sun) * 2.5 + halo * 0.5, 0.0, 1.0);
+			// Painted tones with a soft step between them: a hard floor() drew stair edges.
+			float band = lit * cloud_tones;
+			lit = (floor(band) + smoothstep(0.15, 0.85, fract(band))) / cloud_tones;
+			vec3 cloud = mix(cloud_shade_color, cloud_light_color, lit);
+			cloud += sun_glow_color * halo * 0.35;
+			float fade = smoothstep(0.0, 0.12, dir.y);
+			col = mix(col, cloud, d * cloud_opacity * fade);
+			float day = 1.0 - night_amount;
+			if (cumulus > 0.0 && day > 0.0) {
+				// An overcast sky swallows them all.
+				float clear = day * (1.0 - smoothstep(0.6, 0.85, cloud_coverage));
+	#ifdef HALF_RES_HEAPS
+			vec4 heaped = HALF_RES_COLOR;
+#else
+			vec4 heaped = all_heaps(dir, sun_dir, t);
+#endif
+				col = col * (1.0 - heaped.a * clear) + heaped.rgb * clear;
+			}
+		}
+		if (LIGHT0_ENABLED && dir.y > -0.02) {
+			float disc = smoothstep(1.0 - sun_disc_size, 1.0 - sun_disc_size * 0.6, sun_dot);
+			// By night the same light is the moon: a paler, sharper disc.
+			vec3 disc_color = mix(sun_glow_color * 2.2, vec3(0.93, 0.95, 1.0), night_amount);
+			col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35));
+			// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
+			float day = 1.0 - night_amount;
+			vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
+			vec3 lift = cross(side, sun_dir);
+			float angle = atan(dot(dir, lift), dot(dir, side));
+			float rays = 0.5 + 0.5 * sin(angle * 11.0 + sin(angle * 5.0) * 2.0);
+			col += sun_glow_color * (pow(sun_dot, 300.0) * 0.9 + pow(sun_dot, 28.0) * rays * 0.14) * day;
+		}
+		COLOR = col;
 	}
-	if (LIGHT0_ENABLED && dir.y > -0.02) {
-		float disc = smoothstep(1.0 - sun_disc_size, 1.0 - sun_disc_size * 0.6, sun_dot);
-		// By night the same light is the moon: a paler, sharper disc.
-		vec3 disc_color = mix(sun_glow_color * 2.2, vec3(0.93, 0.95, 1.0), night_amount);
-		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35));
-		// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
-		float day = 1.0 - night_amount;
-		vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
-		vec3 lift = cross(side, sun_dir);
-		float angle = atan(dot(dir, lift), dot(dir, side));
-		float rays = 0.5 + 0.5 * sin(angle * 11.0 + sin(angle * 5.0) * 2.0);
-		col += sun_glow_color * (pow(sun_dot, 300.0) * 0.9 + pow(sun_dot, 28.0) * rays * 0.14) * day;
-	}
-	COLOR = col;
 }
