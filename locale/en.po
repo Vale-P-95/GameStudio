@@ -1190,6 +1190,21 @@ msgstr "Medium"
 msgid "UI.GRAPHICS.HIGH"
 msgstr "High"
 
+msgid "UI.GRAPHICS.AUTO"
+msgstr "Automatic graphics"
+
+msgid "UI.GRAPHICS.UPSCALER"
+msgstr "Image reconstruction"
+
+msgid "UI.GRAPHICS.UPSCALER_SIMPLE"
+msgstr "Simple"
+
+msgid "UI.GRAPHICS.UPSCALER_SHARP"
+msgstr "Sharp (FSR 1)"
+
+msgid "UI.GRAPHICS.UPSCALER_TEMPORAL"
+msgstr "Temporal (FSR 2.2)"
+
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
 
@@ -2524,3 +2539,48 @@ msgstr "Floe wrecker's pick"
 
 msgid "Stillmere warden's spear"
 msgstr "Stillmere warden's spear"
+
+msgid "UI.MACHINE.BRIDGE"
+msgstr "Pull the bridge lever [{key}]"
+
+msgid "UI.MACHINE.ENGINE"
+msgstr "Start the correcting engine [{key}]"
+
+msgid "UI.MACHINE.ARCHIVE"
+msgstr "Work the archive treadle [{key}]"
+
+msgid "UI.MACHINE.ARCHIVE_DRAWER"
+msgstr "A drawer slides open: clean paper."
+
+msgid "UI.MACHINE.HORN"
+msgstr "Turn the cedar ear [{key}]"
+
+msgid "UI.MACHINE.HORN_HEARD"
+msgstr "The horn stops: something that way, about {n} paces."
+
+msgid "UI.MACHINE.HORN_SILENT"
+msgstr "Only wind in the cedars."
+
+msgid "UI.MACHINE.MIRROR"
+msgstr "Turn the mirror with the capstan [{key}]"
+
+msgid "UI.MACHINE.MIRROR_LIT"
+msgstr "The mirror catches the moon and lays it on the shore."
+
+msgid "UI.MACHINE.MIRROR_DAY"
+msgstr "The mirror waits for the moon."
+
+msgid "UI.MACHINE.DREDGER"
+msgstr "Lower the dredging scoop [{key}]"
+
+msgid "UI.MACHINE.DREDGER_HAUL"
+msgstr "The scoop comes up full of clay."
+
+msgid "UI.MACHINE.DREDGER_EMPTY"
+msgstr "The bed is still clouded: try again after a rest."
+
+msgid "UI.MACHINE.WAGON"
+msgstr "Loose the sail [{key}]"
+
+msgid "UI.TRAVEL.REFUGE.sledge_house"
+msgstr "The sledge house"

@@ -23,8 +23,10 @@ func _ready() -> void:
 	var lines: Dictionary[StringName, String] = {
 		&"fullscreen": "UI.GRAPHICS.FULLSCREEN",
 		&"window_size": "UI.GRAPHICS.WINDOW",
+		&"auto": "UI.GRAPHICS.AUTO",
 		&"quality": "UI.GRAPHICS.QUALITY",
 		&"render_scale": "UI.GRAPHICS.SCALE",
+		&"upscaler": "UI.GRAPHICS.UPSCALER",
 		&"antialiasing": "UI.GRAPHICS.AA",
 		&"vsync": "UI.GRAPHICS.VSYNC",
 		&"max_fps": "UI.GRAPHICS.FPS",
@@ -59,7 +61,17 @@ func cycle(key: StringName) -> void:
 			settings.fullscreen = not settings.fullscreen
 		&"vsync":
 			settings.vsync = not settings.vsync
+		&"auto":
+			if settings.auto:
+				settings.stop_automatic()
+			else:
+				settings.auto = true
+				# Measure afresh: the player may have changed computer or screen.
+				settings.auto_step = -1
 		_:
+			# Choosing by hand ends the automatic choice, from what is on screen.
+			if key in [&"quality", &"render_scale"]:
+				settings.stop_automatic()
 			var count: int = _values(key).size()
 			settings.set(key, (int(settings.get(key)) + 1) % count)
 	if key in [&"fullscreen", &"window_size", &"vsync", &"max_fps"]:
@@ -82,30 +94,39 @@ func close() -> void:
 
 
 func _values(key: StringName) -> Array:
+	var values: Array = [tr("UI.GRAPHICS.OFF"), tr("UI.GRAPHICS.ON")]
 	match key:
 		&"window_size":
-			return GraphicsSettings.SIZES.map(
+			values = GraphicsSettings.SIZES.map(
 				func(size: Vector2i) -> String:
 					if size == Vector2i.ZERO:
 						return tr("UI.GRAPHICS.DEFAULT")
 					return "%d × %d" % [size.x, size.y]
 			)
 		&"quality":
-			return [tr("UI.GRAPHICS.LOW"), tr("UI.GRAPHICS.MEDIUM"), tr("UI.GRAPHICS.HIGH")]
+			values = [tr("UI.GRAPHICS.LOW"), tr("UI.GRAPHICS.MEDIUM"), tr("UI.GRAPHICS.HIGH")]
 		&"render_scale":
-			return GraphicsSettings.SCALES.map(
+			values = GraphicsSettings.SCALES.map(
 				func(share: float) -> String: return "%d%%" % roundi(share * 100.0)
 			)
+		&"upscaler":
+			values = ["SIMPLE", "SHARP", "TEMPORAL"].map(
+				func(one: String) -> String: return tr("UI.GRAPHICS.UPSCALER_" + one)
+			)
 		&"antialiasing":
-			return [tr("UI.GRAPHICS.NONE"), "2×", "4×"]
+			values = [tr("UI.GRAPHICS.NONE"), "2×", "4×"]
 		&"max_fps":
-			return GraphicsSettings.FPS_LIMITS.map(
+			values = GraphicsSettings.FPS_LIMITS.map(
 				func(limit: int) -> String:
 					return tr("UI.GRAPHICS.NONE") if limit == 0 else str(limit)
 			)
-	return [tr("UI.GRAPHICS.OFF"), tr("UI.GRAPHICS.ON")]
+	return values
 
 
 func _refresh() -> void:
 	for key in _rows:
 		_rows[key].text = str(_values(key)[int(settings.get(key))])
+	if settings.auto and settings.automatic != null:
+		var qualities := _values(&"quality")
+		_rows[&"quality"].text = "Auto · %s" % qualities[settings.effective_quality()]
+		_rows[&"render_scale"].text = "Auto · %d%%" % roundi(settings.effective_scale() * 100.0)

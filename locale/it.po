@@ -1190,6 +1190,21 @@ msgstr "Media"
 msgid "UI.GRAPHICS.HIGH"
 msgstr "Alta"
 
+msgid "UI.GRAPHICS.AUTO"
+msgstr "Grafica automatica"
+
+msgid "UI.GRAPHICS.UPSCALER"
+msgstr "Ricostruzione immagine"
+
+msgid "UI.GRAPHICS.UPSCALER_SIMPLE"
+msgstr "Semplice"
+
+msgid "UI.GRAPHICS.UPSCALER_SHARP"
+msgstr "Nitida (FSR 1)"
+
+msgid "UI.GRAPHICS.UPSCALER_TEMPORAL"
+msgstr "Temporale (FSR 2.2)"
+
 msgid "UI.GRAPHICS.DONE"
 msgstr "Fatto"
 
@@ -2752,3 +2767,48 @@ msgstr "Piccone del relitto del Floe"
 
 msgid "Stillmere warden's spear"
 msgstr "Lancia dei guardiani di Stillmere"
+
+msgid "UI.MACHINE.BRIDGE"
+msgstr "Aziona la leva del ponte [{key}]"
+
+msgid "UI.MACHINE.ENGINE"
+msgstr "Avvia la macchina correttrice [{key}]"
+
+msgid "UI.MACHINE.ARCHIVE"
+msgstr "Pedala l'archivio girevole [{key}]"
+
+msgid "UI.MACHINE.ARCHIVE_DRAWER"
+msgstr "Un cassetto si apre: carta intatta."
+
+msgid "UI.MACHINE.HORN"
+msgstr "Gira l'orecchio di cedro [{key}]"
+
+msgid "UI.MACHINE.HORN_HEARD"
+msgstr "La tromba si ferma: qualcosa da quella parte, a circa {n} passi."
+
+msgid "UI.MACHINE.HORN_SILENT"
+msgstr "Solo vento tra i cedri."
+
+msgid "UI.MACHINE.MIRROR"
+msgstr "Gira lo specchio con l'argano [{key}]"
+
+msgid "UI.MACHINE.MIRROR_LIT"
+msgstr "Lo specchio prende la luna e la posa sulla costa."
+
+msgid "UI.MACHINE.MIRROR_DAY"
+msgstr "Lo specchio aspetta la luna."
+
+msgid "UI.MACHINE.DREDGER"
+msgstr "Cala il mestolo [{key}]"
+
+msgid "UI.MACHINE.DREDGER_HAUL"
+msgstr "Il mestolo risale pieno di argilla."
+
+msgid "UI.MACHINE.DREDGER_EMPTY"
+msgstr "Il fondo è ancora torbido: riprova dopo una sosta."
+
+msgid "UI.MACHINE.WAGON"
+msgstr "Sciogli la vela [{key}]"
+
+msgid "UI.TRAVEL.REFUGE.sledge_house"
+msgstr "La casa slitta"

@@ -34,6 +34,7 @@ const LAMPS: Array[Vector2] = [Vector2(-145.3, 453.2), Vector2(-143.0, 453.2)]
 const KEPT: Array[int] = [1, 3, 5]
 const KEEPER_HEIGHT := 0.34
 const LAMP_COLOUR := Color(1.0, 0.72, 0.38)
+const SOUND := "res://audio/ambience/amb_little_market_%02d.ogg"
 const AWAKE_WITHIN := 40.0
 const SHOWN_WITHIN := 70.0
 
@@ -73,7 +74,19 @@ static func create(ground: Callable) -> LittleFolkMarket:
 		market._lamps.append(lamp)
 	for i in KEPT.size():
 		market._add_keeper(i, here)
+	market._sound()
 	return market
+
+
+## Tiny coins and bowls over the water at the posts, heard from a few steps.
+func _sound() -> void:
+	var spot := LandSpot.new()
+	spot.name = "MarketSound"
+	spot.stream = load(SOUND % randi_range(1, 2))
+	spot.position = Vector3.UP * 0.4
+	spot.unit_size = 2.0
+	spot.max_distance = 16.0
+	add_child(spot)
 
 
 func _stand(piece: String, at: Vector3, turn: float, size: float) -> void:

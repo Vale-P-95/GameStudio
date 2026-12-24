@@ -8,6 +8,8 @@
 class_name CedarDeepWorld
 extends StillmereWorld
 
+## Where the moss woman stands [x, z].
+const MOSS_WOMAN_SPOT := Vector2(-45.0, 458.2)
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {
 	"road": [1.3, 1.7],
@@ -98,6 +100,8 @@ const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
 const WHEEL_BED := "ambience/amb_sawmill_wheel_01.ogg"
 const CASCADE_BED := "ambience/amb_sawmill_cascade_01.ogg"
+const GLADE_BED := "ambience/amb_stump_clearing_01.ogg"
+const MOSS_DOORS := ["sfx/sfx_moss_door_01.wav", "sfx/sfx_moss_door_02.wav"]
 ## Where the wheel turns, from the foot of the flume piece (m).
 const WHEEL_UNDER_FLUME := Vector3(-0.66, 1.7, 0.0)
 ## The middle of the channel and the saw bench under its far end, from the same foot.
@@ -136,6 +140,12 @@ func _init() -> void:
 	ground.path_ragged = 2.6
 	ground.path_threadbare = 0.45
 	ground.path_litter = 0.35
+
+
+## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
+func _build_environment() -> void:
+	CedarOutposts.merge_into(layout.data)
+	super._build_environment()
 
 
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
@@ -188,6 +198,7 @@ func _build_level_content() -> void:
 	# The barrels, carts and tools of the villages are the ones of the Hollow Plains kit.
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	kinds.merge(layout.data.get(CedarOutposts.KINDS_KEY, {}), true)
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
@@ -200,6 +211,8 @@ func _build_level_content() -> void:
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
+	_sound_stump_clearing()
+	_add_moss_woman()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
@@ -308,6 +321,23 @@ func _furnished_houses() -> Array[Node3D]:
 ## A looping stream that keeps one of `takes`, picked when the land loads.
 func _either(takes: Array) -> AudioStream:
 	return load(AUDIO_DIR + takes[randi() % takes.size()])
+
+
+## The moss woman stands by the great notched stump (S-PP4).
+func _add_moss_woman() -> void:
+	var at := _ground(MOSS_WOMAN_SPOT.x, MOSS_WOMAN_SPOT.y)
+	add_child(LittleDweller.create("donna_muschio", at, 40.0))
+
+
+## The Notched Stump Clearing: the hush of the moss folk and, now and then, one of their doors.
+func _sound_stump_clearing() -> void:
+	var at := layout.poi_position("C11d")
+	var here := _ground(at.x, at.z)
+	_add_spot(self, "StumpClearing", load(AUDIO_DIR + GLADE_BED), here + Vector3.UP, 26.0)
+	var doors := AudioStreamRandomizer.new()
+	for take: String in MOSS_DOORS:
+		doors.add_stream(-1, load(AUDIO_DIR + take))
+	_add_spot(self, "MossDoor", doors, here + Vector3.UP * 0.2, 14.0, Vector2(9.0, 24.0))
 
 
 func _build_timber_yard() -> void:

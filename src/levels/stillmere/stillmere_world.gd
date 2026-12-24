@@ -108,6 +108,9 @@ const BOARDWALK_LIFT := 0.35
 ## Softness of the edge of the sun's shadow. MEDIUM reads 8 points in a circle 2 wide, HIGH reads
 ## 16 in one 3 wide: 2.4 here gives the edge that HIGH had with 1.6, for half the readings.
 @export var sun_shadow_blur := 2.4
+## The grass parts where Wren and the creatures walk and rises again (MeadowSteps). Off until it
+## is measured on the reference PC.
+@export var grass_feels_steps := false
 ## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
 @export var shadow_distance: float = 190.0
 ## Light preset file of this land.
@@ -154,11 +157,15 @@ func _ready() -> void:
 	if layout == null:
 		push_error("Stillmere: layout not found at %s" % layout_path)
 		return
+	_prepare_layout()
 	arena_state = StillmereArenaState.new()
 	arena_state.name = "ArenaState"
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	KitSurface.set_stone_tint(stone_tint)
+	# The marsh has its own walls, stones and reed roofs; the lands built on this one keep theirs.
+	if kit_atlas == "" and get_script() == StillmereWorld:
+		kit_atlas = "stillmere"
 	KitSurface.set_place_atlas(kit_atlas)
 	KitSurface.set_weather(kit_grime, kit_frost)
 	_build_environment()
@@ -185,6 +192,11 @@ func _ready() -> void:
 	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
+	if grass_feels_steps and not ground.grass.is_empty():
+		var steps := MeadowSteps.new()
+		steps.name = "MeadowSteps"
+		add_child(steps)
+		steps.setup(ground.grass, player)
 
 
 func _exit_tree() -> void:
@@ -222,7 +234,9 @@ func _build_level_content() -> void:
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
 	# The pier too stands on bare mud, or tall grass comes up between its planks.
-	for line: Array in StillmereLevels.deck_lines(levels_path):
+	for line: Array in (
+		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
+	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
 	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
@@ -303,6 +317,16 @@ func lake_surface_at(at: Vector3) -> float:
 	return level if level > height_at(at.x, at.z) else NAN
 
 
+## A land may add to the loaded layout before anything is built from it.
+func _prepare_layout() -> void:
+	pass
+
+
+## A land may dig or level its heightmap before the terrain takes it.
+func _shape_terrain(_heights: Image) -> void:
+	pass
+
+
 ## Terrain height at a world position, from Terrain3D.
 func height_at(x: float, z: float) -> float:
 	return terrain.data.get_height(Vector3(x, 0.0, z))
@@ -371,6 +395,7 @@ func _build_terrain() -> void:
 	)
 	var rules := LandDressing.load_rules(dressing_path)
 	MarshPools.carve(image, layout, rules.get("pools", {}))
+	_shape_terrain(image)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
 	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.

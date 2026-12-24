@@ -938,3 +938,35 @@ Usate da `docs/tech/tecniche-nuove-rendering-2026-12.md`. Tipo di fonte fra pare
 - Procedural Grass in Ghost of Tsushima (GDC 2021, solo scheda). https://gdcvault.com/play/1027214
 - GodotGrass (codice MIT). https://github.com/2Retr0/GodotGrass
 - Impostori ottagonali per Godot (codice; licenza da verificare). https://github.com/SIsilicon/Godot-Octahedral-Impostors
+
+### Scelta di cosa disegnare fatta dalla scheda grafica (24/12/2026)
+Base del setaccio delle istanze, [docs/tech/setaccio-istanze.md](../../docs/tech/setaccio-istanze.md).
+
+- GPU-Driven Rendering Pipelines, Haar e Aaltonen (SIGGRAPH 2015): scelta per istanza e profondità del fotogramma prima, usata in Assassin's Creed Unity. https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf
+- Unity URP, GPU occlusion culling (manuale): la stessa idea come funzione di serie. https://docs.unity3d.com/Manual/urp/gpu-culling.html
+- Unity URP, GPU Resident Drawer (manuale). https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-resident-drawer.html
+- Godot 4.7.2, sorgente del disegno (licenza MIT): livello di dettaglio unico per MultiMesh, comandi indiretti, conteggio dei triangoli. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+- Godot 4.7.2, parametri per istanza degli shader (licenza MIT): due nomi nella stessa casella si sovrascrivono senza avviso. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/instance_uniforms.cpp
+
+### Fisica ed effetti
+- Interactive Wind and Vegetation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1026036/Interactive-Wind-and-Vegetation-in
+- Wind Simulation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1025972/Wind-Simulation-in-God-of
+- Responsive Real-Time Grass Rendering for General 3D Scenes, Jahrmann e Wimmer (articolo, 2017). https://www.cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG/JAHRMANN-2017-RRTG-draft.pdf
+- Creating Interactive Grass in Unreal Engine 4, Kodeco (guida). https://www.kodeco.com/6314-creating-interactive-grass-in-unreal-engine-4?page=1
+- Snow Deformation (blog tecnico, 2025). https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html
+- Unity, six-way lighting per il fumo (blog tecnico). https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph
+- Unity 6, urti nel VFX Graph (discussione ufficiale). https://discussions.unity.com/t/unity-6-collision-improvements-in-vfx-graph/1557951
+- Godot, urti delle particelle 3D (manuale). https://docs.godotengine.org/ja/4.4/tutorials/3d/particles/collision.html
+- Small Steps in Physics Simulation, Macklin e altri (articolo, 2019). https://diglib.eg.org/handle/10.1145/3309486-3340247
+- Position-Based Simulation Methods (dispense Eurographics 2017). https://animation.rwth-aachen.de/media/papers/2017-EG-CourseNotes.pdf
+- Velvet, stoffa XPBD su GPU (codice; licenza da verificare). https://github.com/vitalight/Velvet
+- Unreal, Fluid Simulation overview (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/fluid-simulation-in-unreal-engine---overview
+
+### Bordi pieni, colori su un quarto dei punti (trovate con una ricerca web il 24/12/2026, non lette per intero)
+
+- Rendering Rainbow Six Siege, El Mansouri (GDC 2016, presentazione). https://archive.org/download/GDC2016Mansouri/GDC2016-Mansouri.pdf
+- 4K Checkerboard in Battlefield 1 and Mass Effect Andromeda, DICE (presentazione). https://es.slideshare.net/DICEStudio/4k-checkerboard-in-battlefield-1-and-mass-effect-andromeda
+- Checkerboard Rendering for Real-Time Upscaling on Intel Integrated Graphics (articolo tecnico). https://intel.com/content/dam/develop/external/us/en/documents/checkerboard-rendering-for-real-time-upscaling-on-intel-integrated-graphics.pdf
+- An Excursion in Temporal Supersampling, Salvi (GDC 2016, presentazione). https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf
+- A Survey of Temporal Antialiasing Techniques, Yang e altri (2020). https://research.nvidia.com/labs/rtr/publication/yang2020survey
+- Decoupled Coverage Anti-Aliasing (HPG 2015). https://research.nvidia.com/sites/default/files/pubs/2015-08_Decoupled-Coverage-Anti-Aliasing/hpg15_DCAA.pdf

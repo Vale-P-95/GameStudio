@@ -22,3 +22,4 @@ min_phase = 1
 travel_speed = 0
 aim_cutoff = 0.6
 follow_ups = Array[StringName]([&"hodag_spine_sweep"])
+step_in = 0.7
