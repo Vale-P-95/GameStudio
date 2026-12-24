@@ -529,7 +529,26 @@ SCENERY_WATER = [
     [("marsh_snag", 0, 0), ("marsh_crag", -5.0, 2.0), ("marsh_log_bridge", 4.5, -1.0)],
 ]
 SCENERY_EVERY = 34.0  # metri di strada fra un gruppo e il successivo
+SIGN_EVERY = 26.0  # metri di strada fra un segnale e il successivo
 SCENERY_VILLAGE = (-250.0, -100.0, 30.0, 150.0)  # qui il villaggio ha gia' i suoi oggetti
+
+
+# ------------------------------------------------- lumi, segnali e offerte (tavole 92-94)
+SIGN_ROAD = ("marsh_lamp_hanging", "marsh_post_notched", "marsh_marker_stakes", "marsh_shell_chime",
+             "marsh_heron_totem", "marsh_tether_stump", "marsh_stone_cairn", "marsh_lamp_crook")
+# luogo per luogo: (x, z, pezzo). Santuario sull'isola, imbocco della passerella, approdo, guado.
+SIGN_SPOTS = [
+    (150.0, 193.0, "marsh_heron_totem"), (146.5, 180.0, "marsh_wish_willow"),
+    (158.0, 160.0, "marsh_offering_box"), (170.0, 156.0, "marsh_stone_cairn"),
+    (172.0, 147.0, "marsh_fire_bowl"), (160.0, 146.0, "marsh_lamp_hanging"),
+    (141.0, 170.0, "marsh_offering_basket"), (153.0, 172.0, "marsh_offering_boats"),
+    (175.0, 165.0, "marsh_candle_raft"), (138.0, 160.0, "marsh_offering_boats"),
+    (-141.0, 74.5, "marsh_candle_raft"), (-157.0, 92.0, "marsh_offering_boats"),
+    (44.0, 236.0, "marsh_marker_stakes"), (32.0, 340.0, "marsh_marker_stakes"),
+    (-228.0, 112.0, "marsh_heron_totem"), (-262.0, 146.0, "marsh_wish_willow"),
+]
+SIGN_CLEAR = (-145.0, 442.0, 40.0)  # il mercatino del piccolo popolo sotto il ponte S02
+FLOATING = ("marsh_offering_basket", "marsh_offering_boats", "marsh_candle_raft")
 
 
 def scenery_pieces(h, taken):
@@ -601,6 +620,41 @@ def scenery_pieces(h, taken):
                         place(piece, x + ux * ahead + gx * away, z + uz * ahead + gz * away,
                               yaw + float(rng.uniform(-22, 22)), wet)
                 walked += SCENERY_EVERY
+            walked -= length
+
+    def put_sign(piece, x, z, yaw):
+        floating = piece in FLOATING
+        y = sample_height(h, x, z)
+        if math.hypot(x - SIGN_CLEAR[0], z - SIGN_CLEAR[1]) < SIGN_CLEAR[2]:
+            return False
+        if (floating and y - WATER_Y > -0.15) or (not floating and not -0.7 <= y - WATER_Y):
+            return False
+        if any(math.hypot(x - a, z - b) < min(r, 2.0) for a, b, r in kept):
+            return False
+        kept.append((x, z, 2.0))
+        out.append(dict(piece=piece, x=round(x, 2), y=round(WATER_Y if floating else max(y, WATER_Y) - 0.04, 2),
+                        z=round(z, 2), yaw=round(yaw, 2), sy=1.0, solid=not floating, lift=0.0, pitch=0.0, doors=[]))
+        return True
+
+    for x, z, piece in SIGN_SPOTS:
+        # se il punto e' del terreno sbagliato, cerca li' attorno
+        for dx, dz in [(0, 0)] + [(r * math.cos(k * 0.8), r * math.sin(k * 0.8)) for r in (2.5, 5.0, 8.0) for k in range(8)]:
+            if road_gap(x + dx, z + dz) >= 1.6 and put_sign(piece, x + dx, z + dz, float(rng.uniform(-180, 180))):
+                break
+    count, side, walked = 0, 1, 12.0
+    for name in ("shore_road", "archive_road", "woods_path", "ford_road", "cutwoods_boardwalk", "deer_trail"):
+        pts = PATHS[name]["pts"]
+        for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+            length = math.hypot(bx - ax, bz - az)
+            ux, uz = (bx - ax) / length, (bz - az) / length
+            while walked < length:
+                off = 3.6 * side
+                x, z = ax + ux * walked - uz * off, az + uz * walked + ux * off
+                v = SCENERY_VILLAGE
+                if not (v[0] <= x <= v[1] and v[2] <= z <= v[3]) and road_gap(x, z) >= 3.0:
+                    if put_sign(SIGN_ROAD[count % len(SIGN_ROAD)], x, z, math.degrees(math.atan2(-uz, ux)) + (180.0 if side > 0 else 0.0)):
+                        count, side = count + 1, -side
+                walked += SIGN_EVERY
             walked -= length
     return out
 
