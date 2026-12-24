@@ -15,7 +15,9 @@ const HILT_UP_META := &"stow_hilt_up"
 const HILT_UP_SHIFT := Vector3(-0.5, 0.866, 0.0) * 0.56
 const LIFT_META := &"stow_lift"
 ## How fast the carrying arm takes over from the clip, and lets go, per second.
-const CARRY_EASE := 8.0
+const CARRY_EASE := 4.0
+## A blade's point halfway between the back and the hand: out to the right and up.
+const BLADE_PASS := Vector3(0.6, 0.75, -0.3)
 const ACCESSORY_GROUP := &"equipment_accessory"
 ## Group of the quick-tool model held during the gesture.
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
@@ -99,6 +101,8 @@ var _hands_free := false
 ## The weapon is still waiting for the hand to reach it (PlayerAnimator).
 var _swap_pending := false
 var _swap_serial := 0
+## Angle of the current weapon on the back, for the draw and stow gestures.
+var _seat := Quaternion.IDENTITY
 
 
 func _ready() -> void:
@@ -162,6 +166,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		copy.transform = off_hand_offset
 		off_hand.add_child(copy)
 	var back := slot(back_bone)
+	var current: Node3D = null
 	for i in stowed.size():
 		if stowed[i] == null or back == null:
 			continue
@@ -172,7 +177,11 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		if stowed[i].family != null and stowed[i].family.id == &"blade":
 			model.set_meta(HILT_UP_META, true)
 		back.add_child(model)
+		if player != null and stowed[i] == player.current_weapon():
+			current = model
 	_seat_stowed()
+	if current != null:
+		_seat = current.quaternion
 	var hip := slot(hip_bone)
 	if ranged != null and hip != null:
 		var model := WeaponVisual.build(ranged)
@@ -316,6 +325,7 @@ func _show_drawn() -> void:
 	_swap_pending = false
 	_on_weapon_changed(player.current_weapon())
 	set_hands_free(_hands_free)
+	_ease_held()
 
 
 func _on_weapon_changed(weapon: Weapon) -> void:
@@ -363,14 +373,33 @@ func _carry_weapon(delta: float) -> void:
 	if wanted != HaftCarry.Stance.NONE:
 		_haft.stance = wanted
 	var target := 0.0 if wanted == HaftCarry.Stance.NONE else 1.0
-	_haft.influence = move_toward(_haft.influence, target, delta * CARRY_EASE)
-	_haft.active = _haft.influence > 0.0
+	_haft.weight = move_toward(_haft.weight, target, delta * CARRY_EASE)
+	_haft.active = _haft.weight > 0.0
+
+
+## During a draw or a stow the weapon in hand turns gradually from and to the
+## angle it has on the back.
+func _ease_held() -> void:
+	if player == null or hand_mount == null:
+		return
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	var back := slot(back_bone)
+	if animator == null or back == null:
+		return
+	var weapon := player.current_weapon()
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	var body := HaftCarry.body_frame(player.facing(), Vector3.UP)
+	var carry := body * HaftCarry.CARRY_AXIS if carried_long.has(family) else Vector3.ZERO
+	var via := body * BLADE_PASS if family == &"blade" else Vector3.ZERO
+	for child in hand_mount.get_children():
+		if child.is_in_group(WeaponVisual.GROUP) and not child.is_queued_for_deletion():
+			animator.gestures.ease_weapon(child as Node3D, back, _seat, carry, via)
 
 
 ## The draw or stow gesture moves the carrying arm by itself.
 func _gesturing() -> bool:
 	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
-	return animator != null and animator.gestures.running()
+	return animator != null and animator.gestures.owns_arms()
 
 
 func _moving() -> bool:
@@ -393,8 +422,9 @@ func _add_haft_carry() -> void:
 	_haft.right_fist = _fist(animator, &"Pole_Idle", ".R")
 	_haft.left_fist = _fist(animator, &"Punch_Enter", ".L")
 	_haft.active = false
-	_haft.influence = 0.0
 	skeleton.add_child(_haft)
+	# After the modifiers, so the weapon is turned against the hand as drawn.
+	skeleton.skeleton_updated.connect(_ease_held)
 
 
 ## The finger rotations of one hand at the end of `clip`.

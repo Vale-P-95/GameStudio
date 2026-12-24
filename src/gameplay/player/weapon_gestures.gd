@@ -17,11 +17,15 @@ const SWAP := [0.45, 0.55]
 const STANCE_AT := [0.6, 0.2]
 ## Below this ground speed the gesture moves the whole body.
 const STILL_SPEED := 0.5
+## Share of a draw from which the carry of long weapons takes the arm.
+const CARRY_FROM := 0.65
+const REST_META := &"gesture_rest"
 
 var _animator: PlayerAnimator
 var _layer: AnimationNodeOneShot
 var _clip: AnimationNodeAnimation
 var _serial := 0
+var _drawn := false
 
 
 func _init(animator: PlayerAnimator) -> void:
@@ -79,6 +83,7 @@ func play(drawn: bool) -> float:
 	if clips.is_empty() or not asked or not free:
 		_animator.settle()
 		return 0.0
+	_drawn = drawn
 	var index := 0 if drawn else 1
 	var length := _animator.animation_player.get_animation(clips[index]).length
 	_clip.animation = clips[index]
@@ -99,7 +104,65 @@ func follow(speed: float) -> void:
 		_layer.filter_enabled = true
 
 
-## True while a draw or a stow owns the arms.
+## Weight of the hand's own angle for the weapon, `at` being the share of the
+## gesture played: the rest is the angle it rides at on the back, so it leaves
+## the back and returns to it without swinging across the face.
+static func hand_weight(drawn: bool, at: float) -> float:
+	if drawn:
+		return smoothstep(SWAP[0], 0.95, at)
+	return 1.0 - smoothstep(0.1, SWAP[1], at)
+
+
+## Turns `model`, held in the hand, between the angle `seat` it has on `back`
+## and its own in the grip. A long weapon instead swings the shortest way up to
+## `carry`, its direction in the world when carried, whatever the wrist does.
+## A blade turns its point by way of `via`, so it never flips or crosses her.
+func ease_weapon(
+	model: Node3D, back: Node3D, seat: Quaternion, carry := Vector3.ZERO, via := Vector3.ZERO
+) -> void:
+	var rest: Quaternion = model.get_meta(REST_META, model.quaternion)
+	model.set_meta(REST_META, rest)
+	if not running():
+		model.quaternion = rest
+		return
+	var grip := (model.get_parent() as Node3D).global_basis
+	var carried := back.global_basis.get_rotation_quaternion() * seat
+	var held := grip.get_rotation_quaternion() * rest
+	var tip := rest.inverse() * Vector3.FORWARD
+	if carry != Vector3.ZERO:
+		held = _aimed(carried, tip, carry)
+	var share := hand_weight(_drawn, _played())
+	var turn := carried.slerp(held, share)
+	if via != Vector3.ZERO:
+		var middle := _aimed(held, tip, via)
+		if share < 0.5:
+			turn = carried.slerp(middle, share * 2.0)
+		else:
+			turn = middle.slerp(held, share * 2.0 - 1.0)
+	var local := grip.get_rotation_quaternion().inverse() * turn
+	model.quaternion = local
+
+
+## `turn` swung the shortest way until the model's `tip` axis points along `aim`.
+static func _aimed(turn: Quaternion, tip: Vector3, aim: Vector3) -> Quaternion:
+	return Quaternion((turn * tip).normalized(), aim.normalized()) * turn
+
+
+## True while the gesture alone places the arms. The end of a draw hands them
+## over to the carry of long weapons, so the weapon rises straight into it.
+func owns_arms() -> bool:
+	return running() and (not _drawn or _played() < CARRY_FROM)
+
+
+## Share of the gesture already played.
+func _played() -> float:
+	return (
+		float(_animator.tree.get(&"parameters/move/gesture_clip/current_position"))
+		/ float(_animator.tree.get(&"parameters/move/gesture_clip/current_length"))
+	)
+
+
+## True while a draw or a stow is on screen.
 func running() -> bool:
 	return _animator.tree != null and _animator.tree.get(&"parameters/move/gesture/active")
 
