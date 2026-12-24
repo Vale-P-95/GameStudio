@@ -24,6 +24,12 @@ const LOOSE := {
 }
 ## Built things that must keep their measures: only the weathering changes.
 const WEATHERED: Array[String] = [
+	"marsh_post_notched",
+	"marsh_marker_stakes",
+	"marsh_tether_stump",
+	"marsh_stone_cairn",
+	"marsh_offering_box",
+	"marsh_shell_chime",
 	"marsh_crag",
 	"marsh_peat_bank",
 	"marsh_menhir",
