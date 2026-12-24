@@ -81,6 +81,7 @@ ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumera
 ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
 exec(compile(open(f"{HERE}/eight_zones.py").read(), "eight_zones.py", "exec"), globals())   # Eight Vales, in coda
 exec(compile(open(f"{HERE}/coast_terraces.py").read(), "coast_terraces.py", "exec"), globals()); ALL.update(TERRACES)   # terrazze sopra il porto dei Narrows, in coda
+exec(compile(open(f"{HERE}/scrivenhold_city.py").read(), "scrivenhold_city.py", "exec"), globals())   # Scrivenhold dalle tavole: parti e registrazione in quel file
 exec(compile(open(f"{HERE}/coast_farshore.py").read(), "coast_farshore.py", "exec"), globals()); ALL.update(FARSHORE)   # palafitte e saline dei Narrows, sempre in coda
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)

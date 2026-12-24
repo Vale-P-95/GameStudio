@@ -15,7 +15,7 @@ def _(rm, R, F):
 @enrich('inn_guest')
 def _(rm, R, F):
     relight(rm, 1.35); on_wall(rm, F, 'WallFront', p_wave_wardrobe(R), 3.45, out=.03)
-    rm.put(p_copper_tub(R), 1.42, 1.36, 8); on_wall(rm, F, 'WallRight', p_towel_stand(R), 1.62, out=.26); rm.put(p_mat(R, 1.0, .55), 1.40, .80, 4, solid=False)
+    rm.put(p_copper_tub(R), 1.42, 1.36, 8); on_wall(rm, F, 'WallRight', p_towel_stand(R), 1.62, out=.26); rm.put(p_silk_mat(R, 1.0, .55), 1.40, .80, 4, solid=False)
     rm.put(p_armchair(R, '#4E7E86', '#D9A23A'), 2.45, -.62, -62); rm.put(p_side_table(R), 2.62, -.02); on_wall(rm, F, 'WallRight', p_tapestry(R), 3.15, 1.98, out=.03, solid=False)
     over_lantern(rm, R, .55, -.55, 3.3, .75, 2.2)
 @enrich('inn_cellar')
@@ -31,7 +31,7 @@ def _(rm, R, F):
     rm.put(p_armchair(R, '#A8553A', '#E2CFA0'), -2.25, -.75, 118); rm.put(p_candle_stand(R), -2.75, -1.35)
 @enrich('cartwright')
 def _(rm, R, F):
-    relight(rm, 1.15); on_wall(rm, F, 'WallLeft', p_store_rack(R), 4.05, out=.03); on_wall(rm, F, 'WallFront', p_board_stack(R), 2.95, out=.04)
+    relight(rm, 1.15); on_wall(rm, F, 'WallLeft', p_trade_rack(R, 'wheel'), 4.05, out=.03); on_wall(rm, F, 'WallFront', p_board_stack(R), 2.95, out=.04)
     rm.put(p_tar_pot(R), -2.05, 1.05, 30); rm.light('omni', (-2.05, 1.05, .55), '#FF8A3E', 1.6, 2.6, True); rm.put(p_stick_barrel(R), 3.35, -2.05); rm.put(p_wave_tub(R, '#8E3A2E', .30, .50), 1.62, .55, 15)
     on_wall(rm, F, 'WallRight', p_rope_shelf(R), 2.15, 1.35, out=.02, solid=False); on_wall(rm, F, 'WallBack', p_wax_banner(R), 6.6, 2.2, out=.03, solid=False); over_lantern(rm, R, 0, -.35, 3.75, .9, 3.2, 6.)
 @enrich('potter_cellar')

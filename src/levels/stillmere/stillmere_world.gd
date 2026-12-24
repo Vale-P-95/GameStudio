@@ -236,6 +236,7 @@ func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
+	LandSpot.add_marsh(self, height_at, layout.water_level())
 	# The pier too stands on bare mud, or tall grass comes up between its planks.
 	for line: Array in (
 		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)

@@ -109,6 +109,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Revisione del 23/12/2026** (`_19.py`): dodici stanze che erano vuote, buie o di un colore solo hanno arredi, tappeti, lanterne e luce nuovi.
+- **Revisione del 24/12/2026** (`_20.py` … `_29.py`): altre 51 stanze di tutte le terre, ognuna con pezzi propri e una piccola storia leggibile (la vigilia della regata, il cero dell'anno, i musici della locanda, la ruota del timone). Luce ricalcolata, pavimento percorribile mai sotto 11 m². Tavola prima e dopo: `production/qa/evidence/environments/interni-revisione-2026-12-24.jpg`. Restano da rivedere le stanze che non compaiono in nessun `enrich('…')` dei file `_19` … `_29`.
 - **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
 
 ## Uso in Godot

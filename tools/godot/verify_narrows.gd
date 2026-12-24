@@ -11,7 +11,7 @@ const LEVEL := "res://src/levels/narrows/narrows_world.tscn"
 const LevelWalker := preload("res://tools/godot/level_walker.gd")
 
 const POI_HEIGHT_TOLERANCE := 0.6
-const REST_POINTS := 2
+const REST_POINTS := 3
 
 
 func _ready() -> void:

@@ -2499,6 +2499,23 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_0c4": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.256,
+   0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.366,
+   0.52,
+   0.363
+  ],
+  "solid": true,
+  "triangles": 532
+ },
  "stool_0c6": {
   "action": "move",
   "center": [
@@ -2923,6 +2940,23 @@
   ],
   "solid": true,
   "triangles": 336
+ },
+ "stool_92d": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.281,
+   -0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.414,
+   0.569,
+   0.401
+  ],
+  "solid": true,
+  "triangles": 532
  },
  "stool_951": {
   "action": "move",
