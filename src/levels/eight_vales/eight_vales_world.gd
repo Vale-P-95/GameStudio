@@ -24,7 +24,7 @@ const GROUND_NORMAL_DEPTH := 0.9
 const STONE_UV_SCALE := 0.5
 const WIND_BED := "res://audio/ambience/amb_eight_vales_01.ogg"
 const FALL_BED := "res://audio/ambience/amb_cedar_gorge_01.ogg"
-const BROOK_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
+const BROOK_BED := "res://audio/ambience/amb_brook_pools_%02d.ogg"
 ## One point of the brook out of this many has its sound.
 const BROOK_SOUND_STEP := 3
 ## The moss of the vale is warmer than the painted terraces, its paths greyer than the gravel.
@@ -86,6 +86,7 @@ var objects: ObjectPlacer
 func _init() -> void:
 	# As in Cedar Deep: the walls of the gorge close the view, and a shorter reach is lighter.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	shadow_distance = 140.0
 	layout_path = DATA_DIR + "eight_vales_layout.json"
 	heightmap_path = DATA_DIR + "eight_vales_height.r16"
@@ -327,7 +328,9 @@ func _add_sounds() -> void:
 	var brook: Array = layout.data["brook"]
 	for i in range(1, brook.size(), BROOK_SOUND_STEP):
 		var at := Vector2(float(brook[i][0]), float(brook[i][1]))
-		_add_water_sound(BROOK_BED, Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y), 25.0)
+		_add_water_sound(
+			BROOK_BED % (i % 2 + 1), Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y), 25.0
+		)
 
 
 func _add_water_sound(path: String, at: Vector3, reach: float) -> void:
