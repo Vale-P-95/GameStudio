@@ -36,9 +36,16 @@ FARM = [
     ("indigo_vat", -7, 199, 0, 60), ("rice_seedlings", -5, 170, 15, 60), ("sickle", 13, 192, 40, 45),
     ("chrysanthemums", 13, 182, -90, 60), ("fern_clump", 22, 176, 0, 60), ("wisteria_pergola", 14, 174, -90, 100),
 ]
-ZONES = {"mercato": MARKET, "sosta": REST, "poderi": FARM}
+# Eremo sul crinale dei pini: tempietto, campana, angoli di studio e di sosta, muri di giardino.
+HERMIT = [
+    ("cliff_shrine", 16, -82, -90, 140), ("bell_pavilion", -8, -68, 90, 140), ("wall_moongate", 6, -84, -55, 100),
+    ("wall_balustrade", 21, -76, -90, 90), ("wall_balustrade", 21, -86, -90, 90), ("wall_shrine", 3, -88, -55, 70),
+    ("wall_lattice", 17, -90, -90, 90), ("wall_bamboo", -6, -78, 90, 70), ("wall_stairs", 16, -96, -90, 90),
+    ("mossy_steps", -10, -100, 40, 70), ("log_gong", 17, -68, -100, 80), ("lantern_pole", 7, -72, -55, 90), ("tea_roaster", 13, -74, -90, 60),
+]
+ZONES = {"mercato": MARKET, "sosta": REST, "poderi": FARM, "eremo": HERMIT}
 # Le zone composte a mano restano dove sono; le altre si assestano sul posto libero e in piano piu' vicino.
-SNAP = ("poderi",)
+SNAP = ("poderi", "eremo")
 
 
 def spots():
@@ -67,7 +74,7 @@ def spots():
     def find(name, x0, z0):
         span = glb_size(name)
         radius = 0.4 * max(span[0], span[2])
-        for ring in np.arange(0.0, 9.0, 0.5):
+        for ring in np.arange(0.0, 14.0, 0.5):
             for turn in np.linspace(0, 2 * math.pi, max(int(ring * 8), 1), endpoint=False):
                 x, z = x0 + ring * math.cos(turn), z0 + ring * math.sin(turn)
                 around = [ground(x + dx * radius, z + dz * radius) for dx in (-1, 0, 1) for dz in (-1, 0, 1)]
