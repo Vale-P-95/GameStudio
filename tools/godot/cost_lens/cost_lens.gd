@@ -26,6 +26,8 @@ var _projection := Projection()
 var _depth: DepthMap
 var _levels: Dictionary[RID, Array] = {}
 var _cascades: Array[Rect2] = []
+## The true outline of each slice, seen from the sun.
+var _outlines: Array[PackedVector3Array] = []
 var _sun := Basis.IDENTITY
 
 
@@ -43,6 +45,7 @@ func aim(camera: Camera3D, width: int, depth: DepthMap = null) -> void:
 ## The four slices of the sun's shadow, as rectangles seen from the sun.
 func light(sun: DirectionalLight3D, camera: Camera3D) -> void:
 	_cascades.clear()
+	_outlines.clear()
 	if sun == null or not sun.shadow_enabled:
 		return
 	_sun = sun.global_basis.orthonormalized().inverse()
@@ -58,6 +61,7 @@ func light(sun: DirectionalLight3D, camera: Camera3D) -> void:
 	for i in 4:
 		var box := Rect2()
 		var first := true
+		var corners := PackedVector2Array()
 		for edge: float in [ends[i], ends[i + 1]]:
 			var deep := maxf(edge * reach, camera.near)
 			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
@@ -65,16 +69,19 @@ func light(sun: DirectionalLight3D, camera: Camera3D) -> void:
 				var point := Vector3(ray.x, ray.y, ray.z) / ray.w
 				point *= deep / -point.z
 				var flat := _sun * (_view.affine_inverse() * point)
+				corners.append(Vector2(flat.x, flat.y))
 				if first:
 					box = Rect2(flat.x, flat.y, 0.0, 0.0)
 					first = false
 				box = box.expand(Vector2(flat.x, flat.y))
 		_cascades.append(box)
+		_outlines.append(_sides(corners))
 
 
 ## One row for each thing drawn under `root`, heaviest first. Keys: `label`, `path`, `draws`,
 ## `instances`, `triangles`, `outside`, `hidden`, `finer` (triangles), `shadow_draws`,
-## `shadow_triangles`.
+## `shadow_triangles`, `shadow_idle` (instances whose shadow no slice of the view can catch),
+## `shadow_split` (the same slice by slice) and `shadow_finer`.
 func survey(root: Node) -> Array[Dictionary]:
 	var rows: Array[Dictionary] = []
 	for node in root.find_children("*", "GeometryInstance3D", true, false):
@@ -151,7 +158,12 @@ func _look_at(node: GeometryInstance3D) -> Dictionary:
 		"finer": 0,
 		"shadow_draws": draws * slices,
 		"shadow_triangles": one * count * slices,
+		"shadow_idle": 0,
+		"shadow_split": 0,
+		"shadow_finer": 0,
 	}
+	if slices > 0 and many != null:
+		_look_at_shadows(row, node, many, mesh, surfaces, passes, one, slices)
 	if on_screen:
 		_look_closer(row, node, many, mesh, box, surfaces, passes, one, count)
 	return row
@@ -197,20 +209,7 @@ func _look_closer(
 			row.hidden = one
 		return
 	var model := mesh.get_aabb()
-	var data := many.multimesh.buffer
-	var stride := data.size() / maxi(many.multimesh.instance_count, 1)
-	var place := node.global_transform
-	for i in count:
-		var k := i * stride
-		var at := (
-			place
-			* Transform3D(
-				Vector3(data[k], data[k + 4], data[k + 8]),
-				Vector3(data[k + 1], data[k + 5], data[k + 9]),
-				Vector3(data[k + 2], data[k + 6], data[k + 10]),
-				Vector3(data[k + 3], data[k + 7], data[k + 11])
-			)
-		)
+	for at in _places(node, many, count):
 		var here := at * model
 		if not _in_frame(here):
 			row.outside += one
@@ -218,13 +217,60 @@ func _look_closer(
 		if _depth != null and _depth.hides(here, _view, _projection):
 			row.hidden += one
 			continue
-		var gap := here.position.max(_eye).min(here.end).distance_to(_eye)
-		var scale := at.basis.y.length() * node.lod_bias
-		var enough := 0
-		for s in surfaces.size():
-			var level := level_at(surfaces[s], scale, gap, pixel_reach)
-			enough += int(surfaces[s][level][LEVEL_TRIANGLES]) * passes[s]
+		var enough := _enough(node, at, here, surfaces, passes)
 		row.finer += maxi(one - enough, 0)
+
+
+## The same for the shadows: which instances throw one that some slice of the view can catch.
+func _look_at_shadows(
+	row: Dictionary,
+	node: GeometryInstance3D,
+	many: MultiMeshInstance3D,
+	mesh: Mesh,
+	surfaces: Array,
+	passes: PackedInt32Array,
+	one: int,
+	slices: int
+) -> void:
+	var model := mesh.get_aabb()
+	for at in _places(node, many, _count_of(many)):
+		var here := at * model
+		var caught := _caught(here)
+		if caught == 0:
+			row.shadow_idle += one * slices
+			continue
+		row.shadow_split += one * maxi(slices - caught, 0)
+		row.shadow_finer += maxi(one - _enough(node, at, here, surfaces, passes), 0) * slices
+
+
+## The transforms of the instances in the world.
+func _places(node: Node3D, many: MultiMeshInstance3D, count: int) -> Array[Transform3D]:
+	var data := many.multimesh.buffer
+	var stride := data.size() / maxi(many.multimesh.instance_count, 1)
+	var found: Array[Transform3D] = []
+	for i in count:
+		var k := i * stride
+		var own := Transform3D(
+			Vector3(data[k], data[k + 4], data[k + 8]),
+			Vector3(data[k + 1], data[k + 5], data[k + 9]),
+			Vector3(data[k + 2], data[k + 6], data[k + 10]),
+			Vector3(data[k + 3], data[k + 7], data[k + 11])
+		)
+		found.append(node.global_transform * own)
+	return found
+
+
+## Triangles of one instance at the level its own distance asks for.
+func _enough(
+	node: GeometryInstance3D, at: Transform3D, here: AABB, surfaces: Array, passes: PackedInt32Array
+) -> int:
+	var gap := here.position.max(_eye).min(here.end).distance_to(_eye)
+	var scale := at.basis.y.length() * node.lod_bias
+	var enough := 0
+	for s in surfaces.size():
+		var level := level_at(surfaces[s], scale, gap, pixel_reach)
+		enough += int(surfaces[s][level][LEVEL_TRIANGLES]) * passes[s]
+	return enough
 
 
 ## [distance data, triangles] of every level of every surface, finest first.
@@ -318,3 +364,38 @@ static func _bare(text: String) -> String:
 		else:
 			break
 	return "_".join(parts)
+
+
+## The sides of a slice of the view as the sun sees it: (outward normal, distance) each.
+func _sides(corners: PackedVector2Array) -> PackedVector3Array:
+	var hull := Geometry2D.convex_hull(corners)
+	var middle := Vector2.ZERO
+	for corner in corners:
+		middle += corner / corners.size()
+	var sides := PackedVector3Array()
+	for i in hull.size() - 1:
+		var out := (hull[i + 1] - hull[i]).orthogonal().normalized()
+		if out.dot(hull[i] - middle) < 0.0:
+			out = -out
+		sides.append(Vector3(out.x, out.y, out.dot(hull[i])))
+	return sides
+
+
+## How many slices of the view the shadow of `box` can fall in, by their true outline.
+func _caught(box: AABB) -> int:
+	var flat := Transform3D(_sun, Vector3.ZERO) * box
+	var low := Vector2(flat.position.x, flat.position.y)
+	var high := Vector2(flat.end.x, flat.end.y)
+	var count := 0
+	for sides in _outlines:
+		var inside := Rect2(low, high - low).has_area()
+		for side in sides:
+			var near := Vector2(
+				low.x if side.x > 0.0 else high.x, low.y if side.y > 0.0 else high.y
+			)
+			if near.dot(Vector2(side.x, side.y)) > side.z:
+				inside = false
+				break
+		if inside:
+			count += 1
+	return count

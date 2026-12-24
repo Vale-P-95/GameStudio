@@ -14,6 +14,8 @@ const ROWS := 28
 
 var _world: StillmereWorld
 var _camera := Camera3D.new()
+## Some lands give the point to look at in world height, the others above the ground.
+var _aims_high := false
 
 
 func _ready() -> void:
@@ -26,7 +28,9 @@ func _ready() -> void:
 	var out := args[2]
 	var width := int(args[3]) if args.size() > 3 else 2560
 	DirAccess.make_dir_recursive_absolute(out)
-	var views: Dictionary = load("res://tools/godot/%s_shots.gd" % land).VIEWS
+	var shots: GDScript = load("res://tools/godot/%s_shots.gd" % land)
+	var views: Dictionary = shots.VIEWS
+	_aims_high = shots.source_code.contains("look_at(view[1])")
 	_camera.far = 4000.0
 	add_child(_camera)
 	_camera.current = true
@@ -58,7 +62,7 @@ func _ready() -> void:
 		await _set_light(String(view[3]))
 		_camera.fov = view[2]
 		_camera.global_position = _above(view[0])
-		_camera.look_at(_above(view[1]))
+		_camera.look_at(view[1] if _aims_high else _above(view[1]))
 		for i in 3:
 			await get_tree().process_frame
 		for ring in _world.ground.grass:

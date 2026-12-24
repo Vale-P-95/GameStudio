@@ -6,6 +6,7 @@ Each weapon shows its own model and takes its numbers from the stock parts liste
 balance stays in src/resources/weapons/parts. Families whose .tres does not exist yet are
 skipped: run it again once they are in. Edit these tables, not the .tres."""
 
+import math
 import os
 
 OUT = "src/resources/weapons/regional"
@@ -79,6 +80,31 @@ WEAPONS = {
 }
 
 
+HOLDER = MODELS % "%s_stow_frog"
+
+
+def stow(turn, x, y, z=0.0):
+    """Transform3D on the back: `turn` degrees about its outward axis, then moved (metres) across,
+    away from the back and toward the foot of the rig's diagonal seat."""
+    c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    return "Transform3D(%.4g, 0, %.4g, 0, 1, 0, %.4g, 0, %.4g, %.4g, %.4g, %.4g)" % (c, s, -s, c, x, y, z)
+
+
+# family: (pose on the back, height of the strap on the weapon, haft there / strap's own radius)
+CARRIED = {
+    "maul": (stow(0, 0, 0.0), 0.20, 1.0),
+    # Head down, so that the chain hangs straight.
+    "flail": (stow(180, 0, 0.0, -0.40), 0.18, 0.95),
+    "hook": (stow(0, 0, 0.0), 0.02, 1.0),
+    # Crossed over the small of the back, points down.
+    "twin": (stow(-170, 0.083, 0.0, -0.177), 0.0, 0.95),
+    "crossbow": (stow(0, 0, 0.02, 0.13), 0.22, 1.25),
+}
+# Blades ride hilt up over the shoulder; the short ones sit lower, hilt at the scarf.
+SHORT_BLADES = ("bone_knife", "cleaver", "reed_knife", "sickle")
+# Models whose edge faces up in the hand: a quarter turn lays them flat on the coat.
+FLAT = ("pole", "blade", "hook", "twin")
+
 # One-off weapons (plates 80-81) exist in one land only.
 ONLY = {"wrecker_pick": "floe", "warden_spear": "stillmere"}
 
@@ -106,7 +132,15 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
     return path
 
 
-def swing_scene(name, model):
+# A chain hangs and lashes; the straps of a sling stay taut. Same SLING bones, other springs.
+CHAIN = """stiffness = 0.12
+drag = 0.06
+weight = 1.2
+pouch_length = 0.25
+"""
+
+
+def swing_scene(name, model, springs=""):
     path = "%s/%s_hand.tscn" % (SCENES, name)
     save(path, """[gd_scene format=3]
 
@@ -115,9 +149,26 @@ def swing_scene(name, model):
 
 [node name="Swing" type="Node3D"]
 script = ExtResource("2_swing")
-
+%s
 [node name="Model" parent="." instance=ExtResource("1_model")]
-""" % model)
+""" % (model, springs))
+    return path
+
+
+def crossbow_scene(name, land):
+    path = "%s/%s_hand.tscn" % (SCENES, name)
+    save(path, """[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/player/equipment/crossbow_visual.gd" id="1_bow"]
+[ext_resource type="PackedScene" path="res://%s" id="2_model"]
+[ext_resource type="PackedScene" path="res://%s" id="3_bolt"]
+
+[node name="Crossbow" type="Node3D"]
+script = ExtResource("1_bow")
+bolt_scene = ExtResource("3_bolt")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+""" % (MODELS % name, MODELS % (land + "_bolt")))
     return path
 
 
@@ -135,7 +186,11 @@ def weapon(land, kind):
     ]
     if family in ("sling", "flail"):
         held = MODELS % (name + "_hand" if family == "sling" else name)
-        uses.append(("PackedScene", swing_scene(name, held), "hand_scene"))
+        uses.append(("PackedScene", swing_scene(name, held, CHAIN if family == "flail" else ""), "hand_scene"))
+    if family == "crossbow":
+        uses.append(("PackedScene", crossbow_scene(name, land), "hand_scene"))
+    if family in CARRIED:
+        uses.append(("PackedScene", HOLDER % land, "stow_holder"))
     lines = ['[gd_resource type="Resource" script_class="Weapon" format=3]', ""]
     for i, (kind_, path, _) in enumerate(uses, 1):
         assert os.path.exists(path), path
@@ -146,6 +201,13 @@ def weapon(land, kind):
     lines += ['hero_%s = ExtResource("%d")' % (key, i) for i, key in ((3, "head"), (4, "haft"), (5, "binding"))]
     if trail:
         lines.append("trail_span = Vector2(%s, %s)" % trail)
+    if family in CARRIED:
+        pose, at, wide = CARRIED[family]
+        lines += ["stow_offset = " + pose, "stow_holder_fit = Vector2(%s, %s)" % (at, wide)]
+    if kind in SHORT_BLADES:
+        lines.append("stow_offset = " + stow(0, 0, 0.0, 0.16))
+    if family in FLAT:
+        lines.append("stow_roll_degrees = 90.0")
     save("%s/%s.tres" % (OUT, name), "\n".join(lines) + "\n")
 
 
