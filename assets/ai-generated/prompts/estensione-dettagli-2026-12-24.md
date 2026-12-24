@@ -1,5 +1,6 @@
 # Tavole di dettaglio delle sette terre (24/12/2026)
 Modello `muse_image_2_0`, 2K, 16:9. Cinque tavole per terra, allegando le tavole approvate di quella terra.
+Approvate da Valerio il 24/12/2026: le cinque tavole di Hollow Plains (commento sul riepilogo).
 
 ## hollow-plains
 
