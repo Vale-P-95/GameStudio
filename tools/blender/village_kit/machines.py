@@ -356,36 +356,57 @@ def hold_correcting_engine(R):
         wh = MB(); mc_wheel(wh, R, .32, (0, 0, 0), 'y', '#5A5E6A', 8); mover(f'wheel{i+1}', wh, (sx, sy, .39), 'y', 'rot', 0, 360, 'carriage')
     br = MB()                                                                                           # braccio del pennello
     elbow, wrist = (-1.25, -.55, .55), (-1.95, -.95, -.55)
-    for d in (-.09, .09):
-        mc_bar(br, R, (0, d, 0), (elbow[0], elbow[1]+d, elbow[2]), .060, '#5A5E6A'); mc_bar(br, R, (elbow[0], elbow[1]+d, elbow[2]), (wrist[0], wrist[1]+d, wrist[2]), .050, '#5A5E6A')
-    sp_rope(br, [(0, 0, .12), (elbow[0]*.6, elbow[1]*.6, elbow[2]*1.4), (wrist[0], wrist[1], wrist[2]+.15)], .030, BRONZE)
-    for p in ((0, 0, 0), elbow, wrist): mc_disc(br, BRASSC, .17, .30, p, 'y')
-    mc_bar(br, R, wrist, (wrist[0], wrist[1], wrist[2]-.30), .06, IRONC)
-    bx, by, bz = wrist[0], wrist[1], wrist[2]-.42
-    board(br, R, (bx, by, bz), (1.25, .42, .18), '#8A5A36')
-    for i in range(L3(22, 14, 8)):
-        for j in (-.12, 0, .12):
-            x = bx-.57+i*1.14/(L3(22, 14, 8)-1); l = R.uniform(.34, .50)
-            sp_post(br, R, (x, by+j, bz-.07), (x+R.uniform(-.03, .03), by+j+R.uniform(-.03, .03), bz-l), .035, .012, '#14141C', .04)
-    for i in range(L3(6, 4, 0)): x = bx+R.uniform(-.5, .5); sp_round(br, '#0E0E18', [(.001, -.07, .9), (.030, -.03, 1.3), (.001, .04, 1.0)], c=(x, by, bz-.56-R.uniform(0, .25)))
+    for d in (-.17, .17):
+        mc_bar(br, R, (0, d, 0), (elbow[0], elbow[1]+d, elbow[2]), .115, '#6B7182'); mc_bar(br, R, (elbow[0], elbow[1]+d, elbow[2]), (wrist[0], wrist[1]+d, wrist[2]), .095, '#6B7182')
+    for k in range(1, 5):                                                                               # traversi del traliccio
+        t = k/5; mc_bar(br, R, (elbow[0]*t, elbow[1]*t-.17, elbow[2]*t), (elbow[0]*t, elbow[1]*t+.17, elbow[2]*t), .040, BRONZE)
+    sp_rope(br, [(.05, 0, .42), (elbow[0]*.55, elbow[1]*.55, elbow[2]+.42), (elbow[0], elbow[1], elbow[2]+.30)], .075, BRONZE)    # pistone
+    sp_rope(br, [(.05, 0, .42), (elbow[0]*.30, elbow[1]*.30, elbow[2]*.30+.42)], .115, IRONC)
+    for p, r in (((0, 0, 0), .30), (elbow, .34), (wrist, .24)):
+        mc_gear(br, R, r, (p[0], p[1]+.25, p[2]), 'y', BRASSC, 12); mc_disc(br, BRASSC, r*.85, .46, p, 'y'); mc_disc(br, IRONC, r*.30, .66, p, 'y', 10)
+    mc_bar(br, R, wrist, (wrist[0], wrist[1], wrist[2]-.22), .12, IRONC)
+    bx, by, bz = wrist[0], wrist[1], wrist[2]-.34
+    board(br, R, (bx, by, bz), (1.90, .52, .30), '#9A6238')                                             # la testa del pennello
+    for x in (-.80, 0, .80): board(br, R, (bx+x, by, bz), (.11, .56, .34), BRASSC)
+    mc_bar(br, R, (bx-.55, by, bz+.14), (bx, by, bz+.34), .05, BRONZE); mc_bar(br, R, (bx+.55, by, bz+.14), (bx, by, bz+.34), .05, BRONZE)
+    n = L3(34, 22, 12)
+    for i in range(n):
+        for j in (-.19, -.06, .07, .20):
+            x = bx-.90+i*1.80/(n-1); l = R.uniform(.62, .86)
+            sp_post(br, R, (x, by+j, bz-.13), (x+R.uniform(-.04, .04), by+j+R.uniform(-.04, .04), bz-l), .048, .016, '#12101A', .05)
+    for i in range(L3(14, 9, 4)):                                                                       # inchiostro che cola
+        x = bx-.85+i*1.70/L3(14, 9, 4)+R.uniform(-.04, .04); z = bz-R.uniform(.78, .92); l = R.uniform(.12, .55)
+        sp_post(br, R, (x, by+R.uniform(-.1, .1), z), (x, by, z-l), .030, .008, '#0E0C18', .02)
+        sp_round(br, '#0E0C18', [(.001, -.11, .9), (.055, -.05, 1.3), (.025, .02, 1.1), (.001, .07, 1.0)], c=(x, by, z-l-.06-R.uniform(0, .1)), n=L3(8, 6, 4))
     mover('brush_arm', br, (-.72, -.42, 3.15), 'y', 'rot', -35, 30, 'carriage')
     ln = MB()
-    for d in (-.08, .08): mc_bar(ln, R, (0, d, 0), (.75, d-.25, .12), .055, '#5A5E6A'); mc_bar(ln, R, (.75, d-.25, .12), (1.30, d-.50, -.20), .045, '#5A5E6A')
-    for p in ((0, 0, 0), (.75, -.25, .12)): mc_disc(ln, BRASSC, .14, .26, p, 'y')
-    c = (1.55, -.62, -.30); m = L3(30, 20, 12)
-    for r, t, col in ((.52, .085, BRASSC), (.42, .040, BRONZE)):
+    for d in (-.12, .12): mc_bar(ln, R, (0, d, 0), (.70, d-.25, .12), .095, '#6B7182'); mc_bar(ln, R, (.70, d-.25, .12), (1.10, d-.45, -.15), .080, '#6B7182')
+    for p in ((0, 0, 0), (.70, -.25, .12)): mc_gear(ln, R, .24, (p[0], p[1]+.2, p[2]), 'y', BRASSC, 10); mc_disc(ln, BRASSC, .20, .36, p, 'y')
+    c = (1.55, -.62, -.30); m = L3(36, 24, 12)
+    for r, t, col in ((.70, .125, BRASSC), (.56, .055, BRONZE), (.82, .035, IRONC)):
         sp_rope(ln, [(c[0]+r*math.cos(a), c[1], c[2]+r*math.sin(a)) for a in (6.283*i/m for i in range(m+1))], t, col)
-    mc_round(ln, '#9FD0DA', [(.001, -.07, 1.25), (.25, -.05, 1.15), (.44, 0, .95), (.25, .05, 1.0), (.001, .07, 1.1)], c, L3(26, 16, 10), None, 90)
-    for i in range(6): a = 6.283*i/6; mc_disc(ln, IRONC, .05, .14, (c[0]+.52*math.cos(a), c[1], c[2]+.52*math.sin(a)), 'y', 8)
+    mc_round(ln, '#8FD6E6', [(.001, -.11, 1.3), (.34, -.08, 1.2), (.58, 0, .95), (.34, .08, 1.05), (.001, .11, 1.1)], c, L3(30, 18, 10), None, 90)
+    for i in range(8): a = 6.283*i/8; mc_disc(ln, IRONC, .065, .22, (c[0]+.70*math.cos(a), c[1], c[2]+.70*math.sin(a)), 'y', 8)
+    for sg in (-1, 1): sp_rope(ln, [(c[0]-.30, c[1]+sg*.12, c[2]+.22), (c[0]-.12, c[1]+sg*.13, c[2]+.38), (c[0]+.05, c[1]+sg*.13, c[2]+.40)], .022, '#FFFFFF')
     mover('lens_arm', ln, (-.35, -.42, 3.10), 'z', 'rot', -40, 40, 'carriage')
-    wl = MB()                                                                                           # il muro a sbarre nere, da cancellare
+    wl = MB()                                                                                           # il muro: a destra sbarre nere, a sinistra gia' cancellate
     for j in range(6):
         for i in range(L3(6, 6, 3)):
             w = 3.6/L3(6, 6, 3); x = -1.8+w*(i+.5) + (w*.25 if j % 2 else -w*.25)
             board(wl, R, (x, 0, .24+j*.48), (w-.03, .42, .455), R.choice(('#C9C4B8', '#BDB8AC', '#D4CFC2')))
-    for x, z0, z1 in ((-1.45, .5, 2.6), (-1.05, .25, 2.2), (-.65, .8, 2.65), (-.2, .3, 1.7), (.25, .3, 2.6), (.7, 1.1, 2.6), (1.1, .25, 2.3), (1.45, .6, 2.0)):
-        board(wl, R, (x, -.225, (z0+z1)/2), (.14, .03, z1-z0), '#15141C')
-    for x, z, w in ((-.85, 2.45, .55), (.05, 2.0, .60), (.9, .8, .55)): board(wl, R, (x, -.228, z), (w, .028, .13), '#15141C')
+    bars = ((-1.45, .5, 2.6), (-1.05, .25, 2.2), (-.65, .8, 2.65), (-.2, .3, 1.7), (.25, .3, 2.6), (.7, 1.1, 2.6), (1.1, .25, 2.3), (1.45, .6, 2.0))
+    links = ((-.85, 2.45, .55), (.05, 2.0, .60), (.9, .8, .55), (1.25, 1.45, .45))
+    for side in (-1, 1):
+        y = side*.228
+        for x, z0, z1 in bars:
+            if x > -.3: board(wl, R, (x, y, (z0+z1)/2), (.17, .03, z1-z0), '#15141C')
+            else:                                                                                       # cancellate: restano monconi sbiaditi
+                board(wl, R, (x, y, z0+.22), (.17, .022, .42), '#8E8A88')
+                for k in range(L3(5, 3, 0)): board(wl, R, (x+R.uniform(-.05, .05), y, z0+.55+k*.30), (R.uniform(.05, .12), .012, R.uniform(.07, .16)), R.choice(('#A9A49C', '#B4AFA6')))
+        for x, z, w in links:
+            board(wl, R, (x, y+side*.002, z), (w, .028, .15), '#15141C' if x > -.3 else '#A39E98')
+        for k in range(L3(9, 6, 0)):                                                                    # scie d'inchiostro lasciate dalle setole
+            board(wl, R, (-.95+R.uniform(-.15, .15), y+side*.004, 1.15+k*.19), (R.uniform(.5, 1.2), .010, .030), R.choice(('#4A4652', '#6A6670')), ry=R.uniform(-.05, .05))
     mover('wall', wl, (-2.6, -1.85, 0), 'z', 'slide', -2.9, 0)
     return mb, [((-4.0, -1.0, -.05), (4.0, 1.0, .12))]
 
@@ -613,6 +634,17 @@ def orn_engine(R, mb, parts):
     for z, r in ((3.68, .10), (3.86, .06)): sp_round(ca, BRASSC, [(r, 0, .8), (r*.8, r, 1.1), (.001, r*1.5, 1.2)], c=(-.55, 0, z), n=10)
     sp_round(ca, '#FFB04A', [(.001, -.14, .9), (.11, -.05, 1.2), (.10, .09, 1.3), (.001, .13, 1.1)], c=(.95, -.62, 1.65), reg=FIRE, n=9)
     mc_bar(ca, R, (.95, -.62, 1.2), (.95, -.62, 1.52), .025, IRONC); mc_disc(ca, BRONZE, .13, .09, (.95, -.62, 1.80), 'z', 10)
+    for x, y, z, r in ((-.55, .36, 1.35, .34), (-.22, .36, 1.90, .23), (-.86, .36, 2.05, .19), (-.55, .36, 2.70, .26), (.20, .72, .95, .27), (-.95, .72, .62, .20)):
+        mc_gear(ca, R, r, (x, y, z), 'y', BRASSC if r < .25 else RUSTC, 10)
+    sx, sy = .92, .14                                                                                   # posto di guida
+    board(ca, R, (sx, sy, 1.02), (.66, .70, .14), VERMIL); board(ca, R, (sx+.34, sy, 1.55), (.13, .70, 1.05), VERMIL, ry=.14)
+    for d in (-.37, .37):
+        mc_bar(ca, R, (sx-.28, sy+d, 1.30), (sx+.34, sy+d, 1.34), .045, BRASSC); mc_bar(ca, R, (sx-.26, sy+d, .70), (sx-.26, sy+d, 1.30), .040, BRASSC)
+    sp_round(ca, BRASSC, [(.09, 0, .9), (.06, .09, 1.15), (.001, .14, 1.2)], c=(sx+.42, sy, 2.08), n=10)
+    mc_bar(ca, R, (.22, .10, .68), (.40, .10, 1.42), .045, IRONC)
+    m = L3(20, 14, 8)
+    sp_rope(ca, [(.40, .10+.30*math.cos(a), 1.46+.30*math.sin(a)) for a in (6.283*i/m for i in range(m+1))], .045, BRASSC)
+    for a in (0, 2.094, 4.189): mc_bar(ca, R, (.40, .10, 1.46), (.40, .10+.30*math.cos(a), 1.46+.30*math.sin(a)), .022, BRASSC)
 
 
 def orn_archive(R, mb, parts):
