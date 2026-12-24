@@ -10,7 +10,7 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 
 | # | Tecnica | Da dove viene | Guadagno in QHD | Effetto sull'immagine | Rischio | Lavoro | Stato |
 |---|---|---|---|---|---|---|---|
-| 1 | **Ombra del sole con metà letture e la stessa morbidezza** | GPU Gems 2, cap. 17; sorgente di Godot | **misurato** 1,2–1,75 ms a 4 letture; a 8 stimato 0,8–1,2 ms, da misurare | identica a occhio, ferma e in movimento (differenza media 0,14 su 255) | basso: un'impostazione, si torna indietro con una riga | fatto | in attesa del sì di Valerio |
+| 1 | **Ombra del sole con metà letture e la stessa morbidezza** | GPU Gems 2, cap. 17; sorgente di Godot | **misurato** 0,6–1,4 ms con 8 letture | identica a occhio, ferma e in movimento (differenza media 0,14 su 255) | basso: un'impostazione, si torna indietro con una riga | fatto | **nel gioco** (PR 642) |
 | 2 | **Memoria del suolo già dipinto** | Unreal (Runtime Virtual Texture), Battlefield 3, Far Cry 4 | **misurato** 1,4–2,4 ms dall'alto, 0 a piedi | uguale a occhio: differenza media 0,8 su 255, nitidezza 99–100% | medio: circa 680 MB di memoria video | fatto il prototipo | misurata, spenta |
 | 3 | **Ombre lontane aggiornate a turno** | Unity HDRP, Cyberpunk 2077, Insomniac | stimato 0,7–1 ms | piccoli scatti nelle ombre lontane che si muovono | medio-alto: Godot compilato da noi | 3–4 sessioni | rimandata |
 | 4 | **Erba scelta dalla scheda grafica** | Ghost of Tsushima | da stimare dopo la misura per parti in QHD | uguale, o più erba a parità di costo | medio | 3 sessioni | rimandata |
@@ -19,6 +19,22 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 | 7 | **Risoluzione dinamica** | Unreal, Unity | quanto serve | perde nitidezza nei momenti pesanti | medio: in Godot ogni cambio dà uno scatto | 2 sessioni | sconsigliata, solo rete di sicurezza |
 
 Le voci 2 e 5 si sommano solo in parte: agiscono entrambe sul costo per pixel del terreno.
+
+## Classifica: fisica ed effetti
+
+Stessa regola: ciò che altri motori hanno e Godot no, ordinato per quanto si nota in gioco rispetto a quanto costa.
+I costi sono **stime** finché non li misuriamo sul PC.
+
+| # | Tecnica | Da dove viene | Che cosa si vede | Costo in QHD | Lavoro | Stato |
+|---|---|---|---|---|---|---|
+| A | **Terreno che sente chi passa** (I-129): l'erba si apre, resta calpestata, si rialza e risponde ai colpi d'ala | God of War, Horizon, Ghost of Tsushima | Wren e le creature toccano davvero il prato; una creatura nascosta si tradisce | stimato sotto 0,2 ms: una griglia di 256 × 256 punti e una lettura per vertice | fatto il prototipo | **prototipo 3** |
+| B | **Impronte e solchi su neve e fango** (I-128) | Horizon Frozen Wilds, God of War | le tracce restano dietro ai passi, si possono seguire | piccolo: usa la stessa griglia di A, letta dal terreno | 1–2 sessioni | la prossima, dopo A |
+| C | **Fumo e polvere illuminati da sei lati** | Unity VFX Graph (six-way lighting), Unreal | il fumo dei camini e delle esplosioni prende luce e ombra dal sole vero invece di restare piatto | quasi nullo: due letture in più per pixel di fumo | 1–2 sessioni, più le immagini fatte in Blender | da fare |
+| D | **Particelle che rimbalzano su ciò che si vede** | Unity VFX Graph, Unreal Niagara (urto sulla profondità) | scintille, foglie e pioggia si fermano su muri e rocce senza preparare volumi a mano | piccolo, solo per le particelle accese | 1–2 sessioni | da fare |
+| E | **Stoffa calcolata a piccoli passi sulla scheda grafica** (XPBD) | Macklin e altri, "Small Steps"; Unreal Chaos Cloth | mantelli, bandiere e vele con pieghe vere | da misurare | 3 sessioni | dopo, il mantello attuale regge |
+| F | **Fumo e acqua come fluido** in un piccolo volume | Unreal Niagara Fluids | nebbia che si apre al passaggio | alto: diversi millisecondi sulla nostra scheda | 4 sessioni | sconsigliata ora |
+
+A e B dividono la stessa griglia: fatta la prima, la seconda costa metà.
 
 ## Misure sul PC, 24/12/2026
 
@@ -50,6 +66,8 @@ compensa la larghezza (`sun_shadow_blur` da 1,6 a 2,4) resta lo stesso bordo con
   con 4 è 0,37 e l'1,3%, e da vicino si vede la grana. Quindi 8.
 - Con la camera che avanza lo sfarfallio aggiunto è 0,12 contro 7,8 del movimento stesso.
 - Vale per Pianure, Stillmere, Narrows e Floe. Cedar Deep, Scrivenhold ed Eight Vales leggevano già 8 punti e restano come sono.
+- Misurato sul PC in QHD, ms medi con 16 / 8 / 4 letture: arrivo 17,34 / 16,13 / 15,39; borgo 19,57 / 18,96 / 18,66; borgo_alto
+  25,32 / 23,95 / 23,65; piazza_alto 24,05 / 22,69 / 22,82. Scendere a 4 aggiungerebbe poco e porta la grana.
 - Confronto: `production/qa/evidence/tecniche-rendering/ombra-del-sole.jpg`.
 - L'ombra che salta le letture dove non serve, con un Godot compilato da noi, resta possibile ma ora vale meno: rimandata.
 
@@ -86,7 +104,29 @@ fotogramma guardando quello precedente, riproiettato, e rimette tutto a piena pr
   soglia (0,01: 9%; 0,02: 11%; 0,03: 12%). Nella vista `arrivo` si sale al 27%, ma è tutto cielo. In QHD il risparmio può salire, perché lo stesso dettaglio copre più pixel, ma non
   arriveremo ai guadagni pubblicati per altri giochi. Per questo la voce è scesa nella classifica.
 
+## A. Terreno che sente chi passa
+
+Oggi l'erba ondeggia nel vento ma i corpi ci passano dentro. Il prototipo tiene attorno alla camera un quadrato di terreno di 40 m, diviso in
+256 × 256 punti. Ogni punto è un ciuffo su una molla: un corpo lo sposta di lato e in avanti, un colpo d'ala lo scuote come un anello d'aria,
+poi oscilla e torna su. Dove si è camminato l'erba resta piegata lungo il passaggio e si raddrizza in una decina di secondi. Il calcolo sta sulla
+scheda grafica e costa uguale con un filo d'erba o con un milione; i fili leggono la griglia una volta per vertice.
+
+- Codice: `src/rendering/touch_field.gd` e `.glsl`. `touch(corpo, raggio)` per Wren e le creature, `gust(punto, raggio, forza)` per i colpi.
+- Lo shader dell'erba in uso non è toccato: le righe in più si aggiungono all'avvio, e un test avvisa se lo shader cambia forma.
+- Ogni filo porta con sé la posizione del suo piede (UV di `GrassMeshes`), così si piega tutto insieme. Leggendo la griglia vertice per vertice le
+  spighe al bordo della scia si strappavano. Costa pochi byte a vertice, una volta per tipo d'erba.
+- La scia prende un po' d'ombra (`trodden_shade`): sul prato giallo, senza, non si legge.
+- Fino a 16 corpi e 8 raffiche insieme. Chi salta non calpesta. Quando nulla si muove il calcolo si ferma.
+- Memoria: meno di 1 MB. Tempo sulla scheda: da misurare sul PC.
+- Confronto: `production/qa/evidence/tecniche-rendering/erba-che-sente-chi-passa.jpg`. Filmato e misura: `tools/godot/touch_field_film.tscn`. Spento nel gioco finché Valerio non lo vede.
+- Collegamento a Wren, alle creature e ai colpi pesanti: `src/rendering/meadow_steps.gd`, si accende con `grass_feels_steps` su una terra.
+- Passi dopo il sì: accenderlo e guardarlo in uno scontro vero; poi le impronte su neve e fango (voce B) con la stessa griglia.
+
 ## Come misurarle sul PC
+
+**Mappa dei costi**, per scegliere su cosa lavorare: `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land hollow_plains
+--views arrivo,borgo_alto,piazza_alto --out <cartella>`. Disegna ogni vista intera e poi senza una parte alla volta, e legge il tempo di ogni passata
+dal profilo del motore. Vale per ogni terra che ha uno script `<terra>_shots.gd` con le viste.
 
 Un solo comando, circa cinque minuti, scrive immagini, mappe e `report.json`:
 

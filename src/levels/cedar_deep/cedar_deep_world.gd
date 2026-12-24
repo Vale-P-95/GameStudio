@@ -8,6 +8,8 @@
 class_name CedarDeepWorld
 extends StillmereWorld
 
+## Where the moss woman stands [x, z].
+const MOSS_WOMAN_SPOT := Vector2(-45.0, 458.2)
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {
 	"road": [1.3, 1.7],
@@ -203,6 +205,7 @@ func _build_level_content() -> void:
 	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
 	_sound_stump_clearing()
+	_add_moss_woman()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
@@ -311,6 +314,12 @@ func _furnished_houses() -> Array[Node3D]:
 ## A looping stream that keeps one of `takes`, picked when the land loads.
 func _either(takes: Array) -> AudioStream:
 	return load(AUDIO_DIR + takes[randi() % takes.size()])
+
+
+## The moss woman stands by the great notched stump (S-PP4).
+func _add_moss_woman() -> void:
+	var at := _ground(MOSS_WOMAN_SPOT.x, MOSS_WOMAN_SPOT.y)
+	add_child(LittleDweller.create("donna_muschio", at, 40.0))
 
 
 ## The Notched Stump Clearing: the hush of the moss folk and, now and then, one of their doors.

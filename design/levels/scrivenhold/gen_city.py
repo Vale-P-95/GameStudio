@@ -174,7 +174,10 @@ def avenue(p):
     p.put("hold_handcart", 10.9, 68, 200)
     p.put("crate_empty", 11.5, 43.4, 30)
     p.put("barrel", 11.6, 44.6, 0)
-    return lamps + quay + warm
+    # le luci aggiunte sono accenti vicini: (energia, portata, distanza a cui si spengono). Portata corta = meno costo in QHD
+    taverns, piers = warm[:-2], warm[-2:]
+    return (lamps + [(x, z, 5.5, 9.0, 45.0) for x, z in quay] + [(x, z, 6.5, 9.0, 40.0) for x, z in taverns[::2]]
+            + [(x, z, 8.0, 10.0, 60.0) for x, z in piers])
 
 
 def archive_yard(p):
@@ -379,8 +382,43 @@ def outer(p):
     a, b, c = PALAZZI
     p.row((a, b, c), -39.0, range(84, -46, -8), 90)
     p.row((b, c, a), 76.0, range(84, -46, -8), 90)
-    for x, z in ((38, -8), (46, -8), (54, -8), (62, -8), (42, -28), (50, -28), (58, -28), (42, -48), (50, -48), (58, -48)):
-        p.put(p.rng.choice(PALAZZI), x, z, 0 if z != -28 else 180, level(x, z))
+
+
+def quarters(p):
+    """Tavole 3, 4 e 6 dell'estensione: cartai a nord-est, scalinata dei lampionai sopra, ronda sulle mura, botteghe."""
+    houses = ("hold_paper_house_a", "hold_paper_house_b", "hold_paper_house_c", "hold_paper_loft")
+    for row, (z, yaw) in enumerate(((-6.0, 180), (-30.0, 0))):              # due file che si guardano sul cortile delle vasche
+        for i, x in enumerate((33.0, 41.6, 50.2, 58.8, 67.4)):
+            p.put(houses[(i + 2 * row) % 4], x, z, yaw, 12.8)
+    for x, z, k, yaw in ((38, -16, "vat_stone", 0), (43, -16, "vat_stone", 0), (48, -16.5, "vat_wood", 20), (38, -21, "rack", 0), (41, -21, "rack", 0), (44, -21, "rack", 0),
+                         (54, -18, "channel", 0), (58, -18, "channel", 0), (62, -18, "channel", 0), (62, -19.8, "wheel_frame", 0), (52, -22, "table", 10), (55.5, -13, "reams", -20),
+                         (34, -14, "rag_pile", 30), (35, -22, "rag_basket", 0), (66, -13, "rag_basket", 50), (41, -18.5, "line", 0), (60, -23, "line", 0)):
+        p.put("hold_cartai_" + k, x, z, yaw, 12.8 + (2.9 if k == "line" else 0.0))
+    p.put("hold_cartai_wheel", 62.0, -19.8, 0, 12.8 + 1.75)
+    for i in range(2):                                                       # la scalinata sale verso le mura nord
+        p.put("hold_lamp_stair", 46.0, -44.0 - 6.64 * i, 0, 12.8 + 3.0 * i)
+    for x, kind, y in ((37.0, "house", 0.0), (55.5, "workshop", 0.0), (64.5, "house", 0.0)):
+        p.put("hold_lamp_" + kind, x, -46.0, 0, 12.8 + y)
+    for x, z, k, dz in ((51.0, -41.5, "bench", 0), (58.5, -41.5, "rack", 0), (41.0, -41.5, "casks", 0), (61.5, -41.5, "ladder", 0)):
+        p.put("hold_lamp_" + k, x, z, 0, 12.8)
+    for i in range(3):
+        p.put("hold_lamp_row", 46.0, -40.0 - 4.5 * i, 0, 12.8 + 4.2 + 1.6 * i)
+    west, east, north, south = WALLS                                         # sulle mura
+    fit = ("brazier", "banner", "wall_lamp", "beacon", "hoarding", "banner", "watchpost", "wall_lamp", "ballista", "brazier", "mangonel", "cauldron")
+    for i, x in enumerate(range(-40, 88, 8)):
+        p.put("hold_muri_" + fit[i % 12], x, north, 180, 12.8)
+    for i, z in enumerate(range(80, -62, -8)):
+        p.put("hold_muri_" + fit[(i + 4) % 12], west, z, -90, terrace(z))
+        p.put("hold_muri_" + fit[(i + 8) % 12], east, z, 90, terrace(z))
+    for i, x in enumerate((-40, -32, -24, 24, 32, 40, 48)):
+        p.put("hold_muri_" + fit[(i * 5) % 12], x, south, 0, 0.0)
+    shops = ("inks", "binder", "seals", "lamps", "maps")                     # botteghe nel vicolo dietro il viale
+    for i, z in enumerate((68.0, 56.0, 44.0, 20.0, 12.0)):
+        p.put("hold_shop_" + shops[i], XE + 5.95, z, 90, level(XE + 6.4, z))
+    for x, z, yaw, k in ((XW + 1.3, 36.0, 90, "reading"), (XW + 1.3, 68.0, 90, "brazier"), (XW + 1.3, 52.0, 90, "bookcart"), (29.0, 9.6, 0, "press"), (66.0, 40.0, -90, "hoist")):
+        p.put("hold_ang_" + k, x, z, yaw)
+    for x, z, yaw, k in ((XW + 1.2, 24.0, 90, "clerk_desk"), (XW + 1.2, 15.0, 90, "drawer_cabinet"), (XW + 1.2, 6.0, 90, "crate_stack"), (31.0, 10.5, 0, "scroll_tubes_sacks")):
+        p.put("hold_" + k, x, z, yaw)
 
 
 def camp(p, ground):
@@ -397,6 +435,7 @@ def objects(ground, free):
     p = Placer()
     lamps = avenue(p) + square(p) + market(p) + garden(p)
     outer(p)
+    quarters(p)
     camp(p, ground)
     trees, tries = [], 0
     while len(trees) < 90 and tries < 9000:

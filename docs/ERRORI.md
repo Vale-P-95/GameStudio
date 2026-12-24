@@ -124,6 +124,15 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 10. **Mostrare ciò che il giocatore vedrà.** Video presi nel gioco, con clip e modello veri, prima a velocità normale e poi rallentati, con prima e dopo, dicendo cosa è ancora vecchio (E-68).
 11. **Ciò che Valerio nota va in un controllo automatico**, così non torna: scivolamento del piede, ginocchio, polso, pop-in. Il controllo non sostituisce l'occhio.
 
+## Strumenti provati e messi in cantina
+
+**Sculta (24/12/2026), modellazione 3D per AI senza Blender.** Esito: non lo adottiamo, ma Valerio vuole tenerlo da parte per qualcosa di specifico.
+
+- **Bene:** su un oggetto meccanico (carro a vela) la qualità è pari a Blender, con uno script più corto (circa 4.500 caratteri contro 7.200) ed esecuzione in meno di un secondo.
+- **Limiti:** la casa è venuta più piatta che in Blender; unire pezzi che si toccano perde le UV senza avvisare; non dipinge texture e non fa scheletri; non usa le nostre librerie di `village_kit`; è GPL, quindi non si copia il suo codice.
+- **Quando riprovarlo:** bozze veloci di meccanismi o pezzi a geometria precisa (ingranaggi, ruote, incastri) senza librerie nostre già pronte, o se una versione nuova risolve le UV.
+- **Scheda, misure, script e tavola:** [ricerche/sculta/README.md](ricerche/sculta/README.md).
+
 ## Know-how: animazioni del personaggio (stato al 23/12/2026)
 
 **Ordine di lavoro:** proporzioni contro il concept, pesi, scheletro in pose estreme, clip, transizioni nel motore, vestiti in movimento.
@@ -162,3 +171,4 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 | E-94 | 23/12 | Combattimento | Nei colpi d'asta il polso si piega fino a 150° | Il gioco riproduceva ancora le clip vecchie del corpo (`Pole_Thrust`), non quelle a due mani del pacchetto di combattimento | I colpi nuovi non sono mai stati visti in gioco | `UPGRADES` in `player_animator.gd` punta a `combat/Pole_*` quando il pacchetto le ha | Una clip nuova è finita solo quando il gioco la riproduce: verificarlo in gioco, non nel pacchetto | aperto fino all'arrivo del pacchetto (PR 570) |
 | E-101 | 24/12 | Tecniche nuove di rendering | Nel prototipo della memoria del suolo la terra battuta usciva di un tono diverso dall'originale | Godot converte in lineare **ogni** colore passato a un materiale 3D, anche senza `source_color`; il calcolo scritto a parte leggeva i valori grezzi | Tinta sbagliata, vista solo sulle Pianure vere e non sul terreno di prova, che non aveva tinte | Conversione aggiunta, con test (`test_ground_memory.gd`) | Chi porta un materiale di Godot in un compute shader converte i colori con `srgb_to_linear()` e confronta su una scena con tinte | Chiuso |
 | E-102 | 24/12 | Tecniche nuove di rendering | La precisione adattiva (VRS) era stimata a 1,5-3 ms dai dati di altri giochi; sulle Pianure salta solo l'11% dei colori, quasi tutti nel cielo | Stima presa da stili più lisci del nostro, che ha dettaglio quasi ovunque | Nessuno sul gioco, voce scesa in classifica | Prova della sola mappa sulla scena vera, senza bisogno della scheda | Prima di promettere un guadagno pubblicato da altri, si misura sulla nostra scena quanto lavoro toglierebbe davvero | Chiuso |
+| E-103 | 24/12 | Tecniche nuove di rendering | Nel prototipo dell'erba che sente chi passa la scia non si vedeva, e le spighe al bordo si strappavano | Il retro del corpo ripettinava i fili al contrario e annullava la piega; ogni vertice leggeva la griglia nel proprio punto invece che al piede del filo | Nessuno sul gioco: visto nel filmato di prova | Il corpo spinge solo in avanti e di lato; il piede del filo sta nelle UV | Un effetto che segue un corpo si prova con il corpo in cammino nelle due direzioni, su un prato vero, e si guarda la mappa oltre all'immagine | Chiuso |

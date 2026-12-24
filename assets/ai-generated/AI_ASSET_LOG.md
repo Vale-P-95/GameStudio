@@ -99,7 +99,7 @@ Legenda colonne:
 | `assets/art/concept/characters/wren/fantasy/wren_armi_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Tavola delle 8 famiglie di armi di Wren in stile fantasy medievale, riferimento look H (media 395b3352). Job f1beb178-18ae-44ca-b7d6-7b777c9d8653, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093747_f1beb178-18ae-44ca-b7d6-7b777c9d8653.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (armi). Ridotto a 2048 px, JPEG qualità 90 |
 | `assets/art/concept/characters/wren/fantasy/wren_outfit_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Wren nei 4 outfit (giacca rilegata, Fever, Water, Cold) in stile fantasy medievale, riferimento look H. Job 5cd44c8a-0bbd-4534-8a8d-21034d761134, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093749_5cd44c8a-0bbd-4534-8a8d-21034d761134.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (outfit). Ridotto a 2048 px, JPEG qualità 90 |
 | `assets/art/concept/characters/wren/fantasy/wren_oggetti_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Oggetti rapidi (esca, fumo, cetriolo, bende) e accessori da viaggio in stile fantasy medievale, riferimento look H. Job 3878135e-7dd3-4f66-8704-0b8f5ae90d06, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093749_3878135e-7dd3-4f66-8704-0b8f5ae90d06.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (oggetti). Didascalie generate per errore coperte a mano con la carta di fondo; ridotto a 2048 px, JPEG qualità 90 |
-| File di progetto `concept-flora-oggetti-2026-12-24/208…221-*.jpg` (14 tavole di flora e oggetti, 7 terre; da approvare) | Higgsfield, `muse_image_2_0` 2k (3,5 crediti) | [prompts/concept-flora-oggetti-2026-12-24.md](prompts/concept-flora-oggetti-2026-12-24.md) | 2026-12-24 | Piano Ultra, uso commerciale secondo i termini Higgsfield | Nessuna (conversione in JPEG) |
+| File di progetto `concept-flora-oggetti-2026-12-24/208…221-*.jpg` (16 tavole: flora, oggetti e macchine 208-223) | Higgsfield, `muse_image_2_0` 2k (4 crediti) | [prompts/concept-flora-oggetti-2026-12-24.md](prompts/concept-flora-oggetti-2026-12-24.md) | 2026-12-24 | Piano Ultra, uso commerciale secondo i termini Higgsfield | Nessuna (conversione in JPEG) |
 
 | 2026-12-21 | The Landing, concept A (villaggio dal molo, alba nebbiosa) | Higgsfield seedream_5_5, job a0a3c63b-ac9b-4088-a002-063824e5f65b, ~1.5 crediti | `assets/art/concept/environments/stillmere-the-landing-concept.jpg` | Prompt completo in `assets/ai-generated/prompts/ambientazioni-the-landing-2026-12-21.md` |
 | 2026-12-21 | The Landing, concept B (tavola prop: casa su palafitte, torre storta, rastrelliera, barca di canne) | Higgsfield seedream_5_5, job c49330db-3daf-4f87-87cf-bed7f7232dc3, ~1.5 crediti | `assets/art/concept/environments/stillmere-landing-props-sheet.jpg` | Prompt completo nello stesso file |
@@ -754,6 +754,7 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
 | `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
 | `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
+| 2026-12-24 | Basi 3D di donna del muschio, domovoj e klabautermann | Higgsfield hunyuan3d_v3_1_image_to_3d, 3 job (92d8ce9b, 906a459b, 0b41f0c9), 66 crediti | `assets/art/creatures/{donna_muschio,domovoj,klabautermann}/`; viste e prompt in `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` |
 
 ### Animali, luoghi nuovi e Sentina, scelti il 24/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
 | Asset | Richiesta |
@@ -776,3 +777,36 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `sfx_sentina_handwheel_01` | A large iron hand wheel turned a half turn, rusty squeal and two ratchet clacks, dry close, no music. |
 | `sfx_sentina_brake_peg_01` | A thick oak brake peg snapping under enormous load, one huge wooden crack with a short echo, no music. |
 | `sfx_sentina_vent_01` | A stone vent opening and releasing damp marsh gas, long low hiss fading out, echo, no music. |
+
+### Luoghi nuovi, tre creature e armi, scelti il 24/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_orchard_village_01` | Light dry wind through an abandoned fruit orchard, rustling leaves, an old linen sheet flapping now and then. Seamless loop, no birds, no music, no voices. |
+| `amb_city_canal_01..02` | A stone city canal with moored wooden barges: slow water slapping hulls, a soft wooden bump, a rope creaking. Seamless loop, no music, no voices. |
+| `amb_peat_bog_01` | A quiet peat bog: thick slow mud bubbles popping now and then, faint wet squelch, light wind. Seamless loop, no music, no voices. |
+| `amb_lock_house_01` | Water pushing and trickling through an old wooden lock gate, steady splashing, timber creaking softly. Seamless loop, no music, no voices. |
+| `amb_narrows_wreck_01..02` | A broken wooden shipwreck on rocks: deep timber groaning, water sucking in and out of the hull. Seamless loop, no gulls, no music, no voices. |
+| `sfx_drowned_bell_01..02` | One deep old church bell tolling once far away across a lake, muffled, long soft tail, no music. |
+| `sfx_moss_woman_voice_01` | A very old small woman giving a short soft wordless murmur, shy and dry like rustling leaves, close, no music. |
+| `sfx_moss_woman_step_01` | Soft moss and dry twigs rustling as a small creature shuffles with a bark basket creaking on its back, dry close, no music. |
+| `sfx_domovoj_voice_01` | A gruff little old man giving one low satisfied wordless grumble, warm and short, close, no music. |
+| `sfx_domovoj_step_01..02` | Small heavy bare feet padding four quick steps across old creaky floorboards, dry indoor close, no music. |
+| `sfx_klabautermann_knock_01..02` | Three muffled wooden mallet knocks from deep inside a ship hull, hollow, slow, no music, no voice. |
+| `sfx_weapon_blade_draw_01..02` | A short sword drawn quickly from a leather scabbard, one soft steel slide. Dry close, instant, no music. |
+| `sfx_weapon_blade_stow_01` | A short sword slid back into a leather scabbard with a soft final click. Dry close, no music. |
+| `sfx_weapon_twin_draw_01..02` | Two small daggers pulled at once from two leather sheaths, quick double steel whisper. Dry close, instant, no music. |
+| `sfx_weapon_twin_stow_01..02` | Two small daggers pushed back into two leather sheaths, soft double slide and tap. Dry close, no music. |
+| `sfx_weapon_maul_draw_01` | A very heavy iron banded maul heaved off the back, leather strap strain and a low heft. Dry close, no music. |
+| `sfx_weapon_maul_stow_01` | A very heavy iron banded maul settled onto a leather back harness, one dull heavy thunk. Dry close, no music. |
+| `sfx_weapon_flail_draw_01` | A wooden flail pulled from a belt loop, short chain links jingling once. Dry close, instant, no music. |
+| `sfx_weapon_flail_stow_01` | A wooden flail tucked back into a belt loop, chain links settling with a small wooden knock. Dry close, no music. |
+| `sfx_weapon_bow_stow_01` | A wooden short bow slung back over the shoulder, soft wood and cloth brush. Dry close, no music. |
+| `sfx_weapon_crossbow_draw_01` | A wooden crossbow unslung from the back, stock knocking a strap buckle. Dry close, no music. |
+| `sfx_weapon_crossbow_stow_01` | A wooden crossbow slung onto the back, soft wooden bump and leather strap. Dry close, no music. |
+| `sfx_weapon_sling_draw_01` | A leather sling pulled from a belt and a stone dropped into its pouch. Dry close, instant, no music. |
+| `sfx_weapon_pole_draw_01` | A heavy wooden staff swung up into two hands, a soft air whoosh ending in a firm palm slap on wood. Dry close, no music. |
+| `sfx_weapon_pole_stow_01` | A thick cloth rustle and one buckle snapping shut as a long tool is stowed on someone's back. Dry close, no music. |
+| `sfx_weapon_hookline_draw_01` | A small iron grappling hook swung once through the air on a rope, one bright metal ting and a quick whoosh. Dry close, no music. |
+| `sfx_weapon_hookline_stow_01` | Rough hemp rope sliding fast through gloved hands, then one dull iron tap against leather. Dry close, no music. |
+| `sfx_weapon_sling_stow_01..02` | A few small stones clicking together as a pouch flap is closed with a soft leather pat. Dry close, no music. |
+| `sfx_weapon_bow_draw_01` | Ricavato da `sfx_weapon_bow_stow_01` (ffmpeg, intonazione e velocità a 0,88). Nessuna generazione. |
