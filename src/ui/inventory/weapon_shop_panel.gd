@@ -5,6 +5,9 @@ extends CanvasLayer
 
 signal closed
 
+## Height of the list of pieces, on the 1080-line page: the rest scrolls.
+const LIST_HEIGHT := 520.0
+
 var _land: String
 var _goods: Array = []
 var _stores: Stores
@@ -37,8 +40,13 @@ func _ready() -> void:
 	_thanks = UiKit.label("", 26)
 	_thanks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_thanks)
+	var list := _list(column)
+	var kind := ""
 	for i in _goods.size():
-		var button := MenuSheet.button(column, "", buy.bind(i))
+		if _kind(i) != kind:
+			kind = _kind(i)
+			list.add_child(UiKit.label("UI.ARMS.KIND_" + kind, 28, UiKit.title_font()))
+		var button := MenuSheet.button(list, "", buy.bind(i))
 		button.focus_entered.connect(_describe.bind(i))
 		button.mouse_entered.connect(_describe.bind(i))
 		_buttons.append(button)
@@ -54,6 +62,27 @@ func _ready() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	(_buttons[0] if not _buttons.is_empty() else _close).grab_focus()
+
+
+## The scrolling list of the pieces; the focus of a pad brings its row into view.
+func _list(column: Container) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.y = UiKit.px(LIST_HEIGHT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	column.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", roundi(UiKit.px(10)))
+	scroll.add_child(list)
+	return list
+
+
+## The heading a piece stands under: MAJOR, or its family.
+func _kind(index: int) -> String:
+	if _goods[index].get("major", false):
+		return "MAJOR"
+	return String(_weapon(index).family.id).to_upper()
 
 
 func _unhandled_input(event: InputEvent) -> void:
