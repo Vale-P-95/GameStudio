@@ -45,4 +45,5 @@ Prompt: `assets/ai-generated/prompts/surfaces-shared-muse-2026-12-23.md`.
 ## Edifici di una terra
 
 `surface_atlas.py` compone da queste superfici l'atlante degli edifici di una terra, con la stessa
-disposizione di quello del villaggio. Stillmere: `assets/art/3d/environments/stillmere/stillmere_kit/`.
+disposizione di quello del villaggio. Stillmere, Scrivenhold, Floe e Hollow Plains hanno il loro in `assets/art/3d/environments/<terra>/<terra>_kit/`
+(ricette: `surface_atlas.py` e `atlas_<terra>.py`).

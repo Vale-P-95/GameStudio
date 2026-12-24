@@ -48,7 +48,12 @@ static func _dress(made: ShaderMaterial) -> void:
 	var land := _place if _place != "" else String(key[1])
 	var albedo: Texture2D = source.albedo_texture
 	var relief: Texture2D = source.normal_texture
-	if land != "":
+	# The house kit (fences, dry stone, hay) paints its boards with darker vertex colours of its
+	# own: the pale boards of this atlas would bleach them.
+	if (
+		land != ""
+		and not (land == "hollow_plains" and albedo.resource_path.contains("hp_house_kit"))
+	):
 		albedo = load(LAND_ATLAS % [land, land, land, "albedo"])
 		relief = load(LAND_ATLAS % [land, land, land, "relief"])
 	made.set_shader_parameter("albedo_atlas", albedo)
