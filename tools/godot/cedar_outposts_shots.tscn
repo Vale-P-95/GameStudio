@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/godot/cedar_outposts_shots.gd" id="1_o"]
+
+[node name="CedarOutpostsShots" type="Node"]
+script = ExtResource("1_o")
