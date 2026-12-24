@@ -300,7 +300,7 @@ func _turn_to(yaw: float, delta: float, speed_scale := 1.0) -> void:
 ## Moves of the ground only; the bough has its own rules.
 func pick_attack(distance: float) -> AttackData:
 	var pool: Array[AttackData] = [data.get_attack(RAKE), data.get_attack(SLAM)]
-	return AttackSelector.choose(pool, distance, phase, cooldowns)
+	return AttackSelector.next_for(self, pool, distance, phase)
 
 
 ## A blow cut short on the ground throws him back. Up on the bough the weight is already moving:

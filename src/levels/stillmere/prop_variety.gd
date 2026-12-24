@@ -24,6 +24,26 @@ const LOOSE := {
 }
 ## Built things that must keep their measures: only the weathering changes.
 const WEATHERED: Array[String] = [
+	"marsh_post_notched",
+	"marsh_marker_stakes",
+	"marsh_tether_stump",
+	"marsh_stone_cairn",
+	"marsh_offering_box",
+	"marsh_shell_chime",
+	"marsh_crag",
+	"marsh_peat_bank",
+	"marsh_menhir",
+	"marsh_log_bridge",
+	"marsh_snag",
+	"marsh_fungus_log",
+	"marsh_weir",
+	"marsh_sunk_roof",
+	"marsh_hull_ribs",
+	"marsh_old_posts",
+	"marsh_sluice",
+	"marsh_reed_mat",
+	"marsh_wattle",
+	"marsh_path_litter",
 	"marsh_house_small",
 	"marsh_house_two",
 	"marsh_house_gable",
@@ -61,7 +81,7 @@ static func turn_at(piece: String, at: Vector3) -> Vector3:
 	if not LOOSE.has(piece):
 		return Vector3.ZERO
 	var yaw := (_share(at, 3) * 2.0 - 1.0) * float(LOOSE[piece])
-	var lean := 0.0 if piece.ends_with("boat") or piece.ends_with("pads") else 2.5
+	var lean := 0.0 if "_boat" in piece or piece.ends_with("pads") else 2.5
 	return Vector3((_share(at, 4) * 2.0 - 1.0) * lean, yaw, (_share(at, 5) * 2.0 - 1.0) * lean)
 
 

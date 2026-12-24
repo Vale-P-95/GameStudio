@@ -7,7 +7,7 @@ coda e muggisce ad arco, con testa e coda fuori dall'acqua. I tempi dei colpi ar
 import math
 
 from clip_quadrupede import Channels, Clip, Rig, Steps, paw, reared, run_gait, run_slide, walk_channels
-from motore import LEGS, Gait, Settle, blend_feet, smooth
+from motore import LEGS, Fluida, Gait, Settle, blend_feet, smooth
 
 TAU = 2 * math.pi
 CROC_PHASES = {"hind.L": 0.0, "front.R": 0.40, "hind.R": 0.5, "front.L": 0.90}
@@ -93,6 +93,13 @@ def walk(rig, cfg):
 def tired_walk(rig, cfg):
     return crawl(rig, cfg, "TiredWalk", 2.0, .36, .70, .035, .85, {"z": -.075, "neck": 7.0, "head": 4.0, "tail": -6.0, "spine": 3.0},
                  lambda _c, t: 15.0 + 5.0 * math.sin(TAU * 2 * t / 2.0))
+
+
+def tired_run(rig, cfg):
+    """Insegue sfinito: striscia in fretta con il ventre basso e la bocca aperta, la colonna fa quasi tutto il lavoro."""
+    p = 0.8
+    return crawl(rig, cfg, "TiredRun", p, .50, .52, .050, 1.0, {"z": -.065, "neck": 5.0, "head": 3.0, "tail": -5.0, "spine": 3.0},
+                 lambda _c, t: 17.0 + 6.0 * math.sin(TAU * 2 * t / p))
 
 
 def tired_idle(rig, cfg):
@@ -384,7 +391,7 @@ def yield_(rig, cfg):
 def clips(sk, cfg):
     rig = Rig(sk, cfg)
     at = cfg["attacchi"]
-    out = [idle(rig, cfg), walk(rig, cfg), run(rig, cfg), hit(rig, cfg), yield_(rig, cfg), roar(rig, cfg), tired_idle(rig, cfg), tired_walk(rig, cfg)]
+    out = [idle(rig, cfg), walk(rig, cfg), run(rig, cfg), hit(rig, cfg), yield_(rig, cfg), roar(rig, cfg), tired_idle(rig, cfg), tired_walk(rig, cfg), tired_run(rig, cfg)]
     make = {
         "affondo": lambda t, n: lunge(rig, cfg, *t, n), "nebbia": lambda t, n: lunge(rig, cfg, *t, n, side=1.0),
         "morsi": lambda t, n: bite_pair(rig, cfg, *t, n), "schiocco": lambda t, n: tail_blow(rig, cfg, *t, n, low=False),
@@ -396,4 +403,5 @@ def clips(sk, cfg):
     out.append(lunge(rig, cfg, *at["affondo"]["tempi"], "Attack"))  # colpo di riserva di CreatureAnimator
     for clip in out:
         Settle(sk, clip)
+        Fluida(sk, clip)
     return out

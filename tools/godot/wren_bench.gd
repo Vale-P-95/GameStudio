@@ -86,7 +86,6 @@ var _skeleton: Skeleton3D
 var _cameras: Array[Camera3D] = []
 var _close: Camera3D
 var _label: Label
-var _first := 0
 
 
 func _ready() -> void:
@@ -118,7 +117,6 @@ func _ready() -> void:
 	if not swaps.is_empty():
 		_swap_clips(candidates, swaps)
 	await _hold({}, SETTLE)
-	_first = Engine.get_process_frames()
 	for move_name: String in names:
 		_reset()
 		await _hold({}, SETTLE)
@@ -126,7 +124,7 @@ func _ready() -> void:
 		print(
 			(
 				"BENCH %s start_frame=%d ms=%d"
-				% [move_name, Engine.get_process_frames() - _first, Time.get_ticks_msec()]
+				% [move_name, Engine.get_process_frames(), Time.get_ticks_msec()]
 			)
 		)
 		if move_name == "poses":
@@ -134,7 +132,7 @@ func _ready() -> void:
 		else:
 			for step: Array in MOVES[move_name]:
 				await _hold(step[1], int(step[0] * FPS))
-		print("BENCH %s end_frame=%d" % [move_name, Engine.get_process_frames() - _first])
+		print("BENCH %s end_frame=%d" % [move_name, Engine.get_process_frames()])
 		_label.text = ""
 	get_tree().quit()
 
@@ -165,7 +163,7 @@ func _show_poses() -> void:
 		mount.visible = false
 	for pose: String in POSES:
 		_label.text = pose
-		print("BENCH pose_%s start_frame=%d" % [pose, Engine.get_process_frames() - _first])
+		print("BENCH pose_%s start_frame=%d" % [pose, Engine.get_process_frames()])
 		var frames := int(POSE_SECONDS * FPS)
 		for i in frames:
 			var k := smoothstep(0.0, 0.5 * frames, i)
@@ -194,8 +192,8 @@ func _process(_delta: float) -> void:
 	if _player == null or _cameras.is_empty():
 		return
 	var at := _player.global_position
-	# Half the height of a jump: it still reads as rising and the head stays in frame.
-	at.y *= 0.5
+	# Most of the height of a jump: it still reads as rising and the head stays in frame.
+	at.y *= 0.75
 	for i in VIEWS.size():
 		var aim: Vector3 = at + Vector3(0.0, VIEWS[i][2], 0.0)
 		_cameras[i].look_at_from_position(aim + VIEWS[i][1], aim)

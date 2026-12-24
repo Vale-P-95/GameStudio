@@ -120,6 +120,10 @@ const UPGRADES := {
 	&"jump": &"combat/Move_Jump_Start",
 	&"fall": &"combat/Move_Jump",
 	&"land": &"combat/Move_Land",
+	# Pole: both hands on the haft, once the combat pack has these clips.
+	&"thrust": &"combat/Pole_Thrust",
+	&"spin": &"combat/Pole_Spin",
+	&"slam": &"combat/Pole_Slam",
 	# Third wave (design/art/wren-animazioni.md): traversal and interactions.
 	&"vault": &"Vault",
 	&"ledge": &"Ledge_Climb",
@@ -210,7 +214,7 @@ const GUARD_IDLES := {
 const PACK_LOOPS: Array[StringName] = [&"combat/Crossbow_Aim"]
 ## Grip idle of each weapon family: shown standing still and on guard.
 const FAMILY_IDLES := {
-	&"pole": &"Pole_Idle",
+	&"pole": &"Idle",
 	&"blade": &"combat/Blade_Guard",
 	&"twin": &"Twin_Idle",
 	&"maul": &"Maul_Idle",

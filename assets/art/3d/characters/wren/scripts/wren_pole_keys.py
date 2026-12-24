@@ -25,13 +25,13 @@ def _key(**changes):
 # Coil on the back leg, then the back hip drives the point out with a short step.
 THRUST = [
     (0.0, _STANCE),
-    (0.08, _key(hip=(-0.02, -0.13, -0.10), yaw=-48.0, twist=-18.0, lean=4.0,
+    (0.07, _key(hip=(-0.02, -0.13, -0.10), yaw=-48.0, twist=-18.0, lean=4.0,
                 rh=(-0.24, -0.13, -0.12), blade=(0.14, 0.08, 0.99), lshaft=0.36,
                 lf=(0.13, 0.14, 0.22), lfp=12.0)),
-    (0.15, _key(hip=(0.02, -0.17, 0.17), yaw=6.0, twist=16.0, lean=22.0,
+    (0.17, _key(hip=(0.02, -0.17, 0.17), yaw=6.0, twist=16.0, lean=22.0,
                 rh=(-0.05, -0.07, 0.38), blade=(0.04, 0.02, 1.0), lshaft=0.22,
                 lf=(0.13, 0.09, 0.44), rfy=-22.0, rfp=18.0)),
-    (0.22, _key(hip=(0.02, -0.18, 0.19), yaw=10.0, twist=18.0, lean=24.0,
+    (0.24, _key(hip=(0.02, -0.18, 0.19), yaw=10.0, twist=18.0, lean=24.0,
                 rh=(-0.04, -0.08, 0.41), blade=(0.03, -0.02, 1.0), lshaft=0.21,
                 lf=(0.13, 0.09, 0.44), rfy=-20.0, rfp=22.0)),
     (0.38, _key(hip=(0.0, -0.11, 0.06), yaw=-18.0, twist=-2.0, lean=13.0,

@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_fibre_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_fibre_normal.webp" id="3"]
+
+[resource]
+resource_name = "palerope"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.7216, 0.6784, 0.5882, 1)
+shader_parameter/contrast = 1.0
+shader_parameter/dark_colour = Color(0.4902, 0.4549, 0.3765, 1)
+shader_parameter/grime = 0.9
+shader_parameter/grime_colour = Color(0.2275, 0.1647, 0.1020, 1)
+shader_parameter/light_colour = Color(0.8471, 0.8157, 0.7412, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/relief = 0.9
+shader_parameter/roughness = 0.88
+shader_parameter/tiles = Vector2(12.0, 5.0)
+shader_parameter/wear = 0.35
+shader_parameter/worn_roughness = 0.8
