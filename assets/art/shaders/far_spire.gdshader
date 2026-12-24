@@ -36,9 +36,9 @@ void fragment() {
 	vec3 lit = colour * (sky_light + sun_light * max(dot(n, sun_way), 0.0)) * air_light;
 	// Alpha below one is the fortress: a warm light of its own and clearer air before it.
 	float warm = 1.0 - clamp(COLOR.a, 0.0, 1.0);
-	lit += colour * vec3(0.95, 0.72, 0.48) * warm * air_light;
+	lit += colour * vec3(0.75, 0.62, 0.50) * warm * air_light;
 	float away = length(world - CAMERA_POSITION_WORLD);
-	float air = (1.0 - exp2(-away / air_half)) * (1.0 - 0.7 * warm);
+	float air = (1.0 - exp2(-away / air_half)) * (1.0 - 0.3 * warm);
 	// The feet fade into the white of the clouds.
 	float foot = 1.0 - smoothstep(cloud_level, cloud_level + 16.0, world.y);
 	float gone = clamp(max(air, foot * 0.7), 0.0, 1.0);
