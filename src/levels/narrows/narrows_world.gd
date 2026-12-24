@@ -4,6 +4,8 @@
 class_name NarrowsWorld
 extends StillmereWorld
 
+## In the hull of the rowboat north of the Lee Harbour (S-PP3).
+const CAULKER_SPOT := Vector3(24.8, 10.5, 3.0)
 const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
@@ -162,6 +164,10 @@ func _build_level_content() -> void:
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	VillageLights.build(objects, layout.data, height_at)
+	var caulker := LittleDweller.create("klabautermann", CAULKER_SPOT, -54.0)
+	caulker.night_only = true
+	caulker.shy_radius = 7.0
+	add_child(caulker)
 	var walls := GorgeWalls.new()
 	walls.name = "RockWalls"
 	walls.use(ROCK_DIR, ROCK_TILES, DATA_DIR + "narrows_boulders.json")

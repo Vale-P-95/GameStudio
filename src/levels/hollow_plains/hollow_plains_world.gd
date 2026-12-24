@@ -5,6 +5,8 @@
 class_name HollowPlainsWorld
 extends StillmereWorld
 
+## Where the domovoj waits [x, z], by the loom.
+const DOMOVOJ_SPOT := Vector2(-90.4, 321.4)
 ## Warm cream of the walls and of the ruined keep, the lightest note of the village (concept
 ## hollow-plains-insieme-borgo-sotto-rovina.jpg).
 const STONE_TINT := Vector3(1.58, 1.38, 1.16)
@@ -137,8 +139,15 @@ func _build_level_content() -> void:
 	_add_land_bed()
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)
+	_add_house_spirit()
 	if show_poi_labels:
 		_build_creature_boxes()
+
+
+## The domovoj waits by the loom of the empty house (S-PP2).
+func _add_house_spirit() -> void:
+	var at := Vector3(DOMOVOJ_SPOT.x, height_at(DOMOVOJ_SPOT.x, DOMOVOJ_SPOT.y), DOMOVOJ_SPOT.y)
+	add_child(LittleDweller.create("domovoj", at, -45.0))
 
 
 ## The wind over the dry grass, with crows far away: the plains have no theme yet.
