@@ -17,7 +17,6 @@ for _file in ("cedar_deep/data/cedar_deep_objects.json", "hollow_plains/data/hol
         KINDS.update(_data.get("kinds", _data))
 
 # (centro x, z, distanza minima dal centro, pezzi)
-# Le rocce grandi (rock_* e slab_arch) restano fuori finché non sono fedeli alla tavola 100.
 GROUPS = [
     # il mercato dei boscaioli accanto al rifugio: cucina, mestieri e stoffe
     ((-150, 440), 17, ["cauldron_kitchen", "market_stall", "mushroom_rack", "berry_trays", "flour_sacks", "stump_table+served_food",
@@ -51,6 +50,12 @@ GROUPS = [
     ((-200, 40), 8, ["sawn_stump", "nurse_log", "fiddlehead_clump", "berry_bush"]),
     ((60, -260), 8, ["split_cedar", "flora_outcrop", "glow_caps"]),
     ((8, -240), 7, ["clacker_post", "boundary_post_d", "trail_rope_posts"]),
+    # le grandi rocce della tavola 100, nei luoghi appartati e lontano dalle viste misurate
+    ((-385, -125), 14, ["rock_root_cliff"]),
+    ((-345, 40), 12, ["rock_stairs", "rock_shards"]),
+    ((-52, -160), 16, ["slab_arch", "rock_flat_slab"]),
+    ((-290, 210), 18, ["rock_rooted_boulder", "rock_shards"]),
+    ((300, 120), 16, ["rock_rooted_boulder", "rock_flat_slab"]),
     # oggetti di storia: registro dei tagli e panca degli stivali ai boscaioli, spina di resina e santuario delle pigne lungo i sentieri
     ((-60, 120), 9, ["tally_board"]),
     ((-78, 112), 4, ["boot_bench"]),
@@ -119,7 +124,7 @@ def place(h, taken_objects, paths, river, people):
         out.append(dict(k=_name(kind), x=round(x, 2), z=round(z, 2), y=round(y if lift is None else lift, 2), yaw=round(yaw, 1), zone="props"))
         if lift is None:
             taken.append((x, z, r))
-            trodden.append([round(x, 1), round(z, 1), round(r + 0.8, 1)])
+            trodden.append([round(x, 1), round(z, 1), round(r + (2.5 if kind.startswith(("rock_", "slab_")) else 0.8), 1)])
         if kind in LIGHTS:
             up, colour, energy, reach = LIGHTS[kind]
             lamps.append([round(x, 2), round(z, 2), up, colour, energy, reach])
@@ -131,7 +136,7 @@ def place(h, taken_objects, paths, river, people):
             kind, _, on_top = piece.partition("+")
             r = _radius(_name(kind))
             tolerance = 0.12 if kind in FLAT else min(1.4, 0.25 + 0.16 * r)
-            if kind in ("hollow_cedar", "split_cedar", "sawn_stump"):  # le radici coprono il pendio
+            if kind in ("hollow_cedar", "split_cedar", "sawn_stump") or kind.startswith(("rock_", "slab_")):  # le radici coprono il pendio
                 tolerance = 2.8
             turn = rng.uniform(0, math.tau)
             for step in range(900):

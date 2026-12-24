@@ -18,6 +18,8 @@ const LANDS := {
 ## Pieces with these first words wear the atlas of their own land.
 const ATLAS_LANDS := {"forest": "cedar_deep", "mountain": "eight_vales"}
 const SOLID_MATERIAL := "M_HP_HouseKit"
+## The textured stone of Cedar Deep's great rocks, inked like the timber.
+const ROCK_MATERIAL := "M_CD_Rock"
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
@@ -151,7 +153,7 @@ static func _soak(target: Mesh, amount: float) -> void:
 static func _add_outline(target: Mesh) -> void:
 	for i in target.get_surface_count():
 		var material := target.surface_get_material(i)
-		if material != null and material.resource_name == SOLID_MATERIAL:
+		if material != null and material.resource_name in [SOLID_MATERIAL, ROCK_MATERIAL]:
 			target.surface_set_material(i, KitSurface.inked(material, LandDressing.ink_material()))
 
 
