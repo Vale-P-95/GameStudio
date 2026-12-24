@@ -1240,6 +1240,11 @@ def arm_hold(kind, side, k, arm, low):
                 low.lerp(Vector((sign * 0.1, -0.8, 0.55)), w).normalized())
     if kind not in WEAPON_ARM:
         return arm, low
+    if FREE:
+        # Both arms stay low and a little out, for balance rather than a shove.
+        w = 0.6
+        return (arm.lerp(Vector((sign * 0.35, -1.0, 0.05)), w).normalized(),
+                low.lerp(Vector((sign * 0.25, -0.8, 0.45)), w).normalized())
     if side == "R" and not FREE:
         w = WEAPON_ARM[kind]
         return (arm.lerp(Vector((sign * 0.3, -1.0, 0.1)), w).normalized(),
@@ -1301,6 +1306,7 @@ def straighten_wrist(side, keep=3.0):
         place(hand.name, turn.to_matrix() @ hand.matrix.to_3x3())
 
 
+STANCE = (0.11, 0.035)  # standing feet: half the width, and the left one ahead
 # Where the walk looks, degrees from level (negative is down). The exported head
 # reads 3 degrees higher than this, so -6 gives the wanted -3.
 WALK_GAZE = -6.0
@@ -1381,6 +1387,13 @@ def mocap_clip(kind, cyclic=True):
         looks = sorted((turn_of(q) @ vec(0.0, 0.0, 1.0)).normalized().z for q in turns["Head"])
         lift = WALK_GAZE - math.degrees(math.asin(looks[len(looks) // 2]))
 
+    standing = kind == "stand"
+    if standing:
+        # The captured stand shifts its weight mid-step: hold the body square instead.
+        turns = {k: [Quaternion()] * frames for k in turns}
+        mids = [Vector((0.0, STANDING_HIP, mean_mid.z))] * frames
+        drops = [0.0] * frames
+
     def gaze(f, name):
         q = turns["Head"][f]
         if name == "DEF-neck":
@@ -1428,11 +1441,17 @@ def mocap_clip(kind, cyclic=True):
             if cyclic and kind in GAITS.values():
                 # Seen from the front the knee stays over the hip-ankle line.
                 bend_to = turn_of(hips_turn) @ vec(0.04 * sign, 0.0, 1.0)
-            solve_limb("DEF-thigh." + side, "DEF-shin." + side, foot, ankle(prefix, f),
+            target = ankle(prefix, f)
+            if standing:
+                target = vec(sign * STANCE[0], ANKLE, sign * STANCE[1])
+                bend_to = vec(sign * 0.12, 0.0, 1.0)
+            solve_limb("DEF-thigh." + side, "DEF-shin." + side, foot, target,
                        bend_to, vec(0.0, 0.0, 1.0))
             d = data[prefix + "ToeBase"][f] - data[prefix + "Foot"][f]
             rest_foot = B[foot].matrix_local.to_3x3()
-            if not cyclic:
+            if standing:
+                place(foot, yaw_matrix(sign * 8.0) @ rest_foot)
+            elif not cyclic:
                 # Tumbling and flying, the foot keeps the actor's ankle angle to the shin:
                 # that never flips, however far the leg turns.
                 actor_shin = data[prefix + "Foot"][f] - data[prefix + "Leg"][f]
@@ -1467,7 +1486,13 @@ def mocap_clip(kind, cyclic=True):
             low = raised(low, ARM_RAISE * swung).normalized()
             arm.x += sign * 0.22 * swung
             # A touch wider than the actor, to clear Wren's coat and belt.
-            arm.x += sign * (0.07 if kind == "stand" else 0.16)
+            if standing:
+                # Arms hang easy; the left one clears the satchel.
+                arm = Vector((sign * (0.46 if side == "L" else 0.30), -1.0, 0.0))
+                low = Vector((sign * (0.26 if side == "L" else 0.16), -1.0, 0.22))
+            arm.x += sign * (0.0 if standing else 0.16)
+            if FREE and side == "L" and not standing:
+                arm.x += 0.14  # round the satchel on the left hip
             low.x += sign * 0.05
             if kind == "stop":
                 # Arms thrown ahead against the weight going back.
