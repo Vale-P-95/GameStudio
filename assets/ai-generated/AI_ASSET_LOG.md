@@ -851,4 +851,4 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 
 ## Tavole di varieta' per le sette terre (24/12/2026)
 
-38 tavole (32 muse_image_2_0, 6 gpt_image_2_6 alta), 20 crediti, in `assets/art/concept/variety-2026-12-24/`. Prompt, allegati e job: [prompts/tavole-varieta-2026-12-24.md](prompts/tavole-varieta-2026-12-24.md). Stato: da approvare.
+38 tavole (32 muse_image_2_0, 6 gpt_image_2_6 alta), 20 crediti, in `assets/art/concept/variety-2026-12-24/`. Prompt, allegati e job: [prompts/tavole-varieta-2026-12-24.md](prompts/tavole-varieta-2026-12-24.md). Stato: approvate le 7 tavole rocce-terreni (Valerio, 24/12/2026), le altre da approvare.

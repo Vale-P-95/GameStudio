@@ -1,6 +1,6 @@
 # Tavole di varieta' per le sette terre (24/12/2026)
 
-38 tavole 2k 16:9, 20 crediti: 32 `muse_image_2_0` (0,25) e 6 `gpt_image_2_6` qualita' alta (2, gli interni), scelta di Valerio dopo il confronto. Immagini in `assets/art/concept/variety-2026-12-24/`. Stato: **da approvare**, nessuna modellazione prima del si' di Valerio. Non sostituiscono le tavole precedenti.
+38 tavole 2k 16:9, 20 crediti: 32 `muse_image_2_0` (0,25) e 6 `gpt_image_2_6` qualita' alta (2, gli interni), scelta di Valerio dopo il confronto. Immagini in `assets/art/concept/variety-2026-12-24/`. Stato (Valerio, 24/12/2026: "Per il momento parti solo dai terreni"): **approvate le 7 tavole `*-1-rocce-terreni`**; le altre 31 restano **da approvare**, nessuna modellazione prima del si' di Valerio. Non sostituiscono le tavole precedenti.
 
 ## Allegati per tipo
 
@@ -8,46 +8,46 @@ Un riferimento per tavola: rocce-terreni e rive = veduta della terra (`estension
 
 ## Job
 
-| Tavola | Job |
-| --- | --- |
-| stillmere-1-rocce-terreni | `093628ab-d383-4927-a8e8-38207a04f05c` |
-| stillmere-2-alberi | `f769c35b-6b6f-4af5-adeb-14cb0b6439f9` |
-| stillmere-3-vita-villaggio | `6366dd00-2cf4-4f8b-aef2-63ba05cbad1f` |
-| stillmere-4-raccoglibili | `50edce9c-de9f-4598-91bb-449eb935f195` |
-| cedar-deep-1-rocce-terreni | `5c0ae396-fb7e-4c5a-95c4-197a0d72f36a` |
-| cedar-deep-2-alberi | `855942e3-bb67-4700-8498-6feb4015a6ce` |
-| cedar-deep-3-vita-villaggio | `eb982c1f-f7b2-4b90-b8ff-dade24443c62` |
-| cedar-deep-4-raccoglibili | `26929ffb-5439-4f96-8f73-3348aacfe855` |
-| hollow-plains-1-rocce-terreni | `b25b23c0-45e1-4fe8-b965-0df0b4d87cd9` |
-| hollow-plains-2-alberi | `b47ecf76-d4a7-481a-bfc3-056e09755e1c` |
-| hollow-plains-3-vita-villaggio | `ab82179b-31a0-469a-bc28-b8c60c4b4491` |
-| hollow-plains-4-raccoglibili | `ae3f6b1a-a1d9-4565-873c-250f94deac35` |
-| eight-vales-1-rocce-terreni | `bc34c3ad-549e-49c6-9171-aa6d6e9d33e7` |
-| eight-vales-2-alberi | `696e5b85-a61d-46f9-aa14-5ecdc9e3779a` |
-| eight-vales-3-vita-villaggio | `347e76f2-5e3e-4f0b-b1d2-65efb823d423` |
-| eight-vales-4-raccoglibili | `e6da2a39-2f63-4041-a7e0-4a17811e0fd2` |
-| narrows-1-rocce-terreni | `6ae97b27-0eec-4366-aa1f-f9805b50e9c0` |
-| narrows-2-alberi | `a6a582ac-7601-45fe-abcc-557cc693ddff` |
-| narrows-3-vita-villaggio | `c3a4faf3-27d3-47b9-aaf0-48f2b1f1f694` |
-| narrows-4-raccoglibili | `ccb202d3-031b-481a-91f6-3f82c459f076` |
-| floe-1-rocce-terreni | `5f742e9e-83d2-481a-b34b-8dbade5d1aa8` |
-| floe-2-alberi | `86a4d0c3-ee0a-45de-8a92-3f53610c42d5` |
-| floe-3-vita-villaggio | `d6b5c836-d4e1-48cb-af73-e4491fed5b85` |
-| floe-4-raccoglibili | `e69b03ff-afb4-427e-b098-77439bfd319b` |
-| scrivenhold-1-rocce-terreni | `919c4b6e-fdc4-46b1-b97a-1e2a9b0ce69d` |
-| scrivenhold-2-alberi | `a1ce0288-9687-4f7b-942f-5cb9d30cd522` |
-| scrivenhold-3-vita-villaggio | `64fd3435-49a9-4700-9881-820385ad4114` |
-| scrivenhold-4-raccoglibili | `f2aee210-6eb3-4360-97ff-975275e4aacd` |
-| narrows-5-rive | `c8749cf1-15c7-4366-894d-58368d3613d8` |
-| stillmere-5-rive | `94a57071-ca94-4f7f-a20b-e8405db44559` |
-| eight-vales-5-rive | `653d38a0-5f5a-4af2-b4b8-a0277ad474f2` |
-| floe-5-rive | `93d3e9eb-ebd2-45e6-9b2e-91cee4e6c6f1` |
-| stillmere-6-interno | `764e47ce-409b-4e77-afdf-e048a85d65a9` |
-| cedar-deep-6-interno | `468b3423-1dff-441b-a64d-c21f3e96fab8` |
-| hollow-plains-6-interno | `a0ba9c58-6a05-45b8-9317-8b964969a0fb` |
-| eight-vales-6-interno | `2a11c4e1-b072-41a4-91d0-21196e990c58` |
-| narrows-6-interno | `28c2d601-f666-4e60-bd11-7da1a3f2d631` |
-| scrivenhold-6-interno | `d87d99a0-9fc2-45b9-a1c2-40953ee2aa0a` |
+| Tavola | Job | Stato |
+| --- | --- | --- |
+| stillmere-1-rocce-terreni | `093628ab-d383-4927-a8e8-38207a04f05c` | approvata |
+| stillmere-2-alberi | `f769c35b-6b6f-4af5-adeb-14cb0b6439f9` | da approvare |
+| stillmere-3-vita-villaggio | `6366dd00-2cf4-4f8b-aef2-63ba05cbad1f` | da approvare |
+| stillmere-4-raccoglibili | `50edce9c-de9f-4598-91bb-449eb935f195` | da approvare |
+| cedar-deep-1-rocce-terreni | `5c0ae396-fb7e-4c5a-95c4-197a0d72f36a` | approvata |
+| cedar-deep-2-alberi | `855942e3-bb67-4700-8498-6feb4015a6ce` | da approvare |
+| cedar-deep-3-vita-villaggio | `eb982c1f-f7b2-4b90-b8ff-dade24443c62` | da approvare |
+| cedar-deep-4-raccoglibili | `26929ffb-5439-4f96-8f73-3348aacfe855` | da approvare |
+| hollow-plains-1-rocce-terreni | `b25b23c0-45e1-4fe8-b965-0df0b4d87cd9` | approvata |
+| hollow-plains-2-alberi | `b47ecf76-d4a7-481a-bfc3-056e09755e1c` | da approvare |
+| hollow-plains-3-vita-villaggio | `ab82179b-31a0-469a-bc28-b8c60c4b4491` | da approvare |
+| hollow-plains-4-raccoglibili | `ae3f6b1a-a1d9-4565-873c-250f94deac35` | da approvare |
+| eight-vales-1-rocce-terreni | `bc34c3ad-549e-49c6-9171-aa6d6e9d33e7` | approvata |
+| eight-vales-2-alberi | `696e5b85-a61d-46f9-aa14-5ecdc9e3779a` | da approvare |
+| eight-vales-3-vita-villaggio | `347e76f2-5e3e-4f0b-b1d2-65efb823d423` | da approvare |
+| eight-vales-4-raccoglibili | `e6da2a39-2f63-4041-a7e0-4a17811e0fd2` | da approvare |
+| narrows-1-rocce-terreni | `6ae97b27-0eec-4366-aa1f-f9805b50e9c0` | approvata |
+| narrows-2-alberi | `a6a582ac-7601-45fe-abcc-557cc693ddff` | da approvare |
+| narrows-3-vita-villaggio | `c3a4faf3-27d3-47b9-aaf0-48f2b1f1f694` | da approvare |
+| narrows-4-raccoglibili | `ccb202d3-031b-481a-91f6-3f82c459f076` | da approvare |
+| floe-1-rocce-terreni | `5f742e9e-83d2-481a-b34b-8dbade5d1aa8` | approvata |
+| floe-2-alberi | `86a4d0c3-ee0a-45de-8a92-3f53610c42d5` | da approvare |
+| floe-3-vita-villaggio | `d6b5c836-d4e1-48cb-af73-e4491fed5b85` | da approvare |
+| floe-4-raccoglibili | `e69b03ff-afb4-427e-b098-77439bfd319b` | da approvare |
+| scrivenhold-1-rocce-terreni | `919c4b6e-fdc4-46b1-b97a-1e2a9b0ce69d` | approvata |
+| scrivenhold-2-alberi | `a1ce0288-9687-4f7b-942f-5cb9d30cd522` | da approvare |
+| scrivenhold-3-vita-villaggio | `64fd3435-49a9-4700-9881-820385ad4114` | da approvare |
+| scrivenhold-4-raccoglibili | `f2aee210-6eb3-4360-97ff-975275e4aacd` | da approvare |
+| narrows-5-rive | `c8749cf1-15c7-4366-894d-58368d3613d8` | da approvare |
+| stillmere-5-rive | `94a57071-ca94-4f7f-a20b-e8405db44559` | da approvare |
+| eight-vales-5-rive | `653d38a0-5f5a-4af2-b4b8-a0277ad474f2` | da approvare |
+| floe-5-rive | `93d3e9eb-ebd2-45e6-9b2e-91cee4e6c6f1` | da approvare |
+| stillmere-6-interno | `764e47ce-409b-4e77-afdf-e048a85d65a9` | da approvare |
+| cedar-deep-6-interno | `468b3423-1dff-441b-a64d-c21f3e96fab8` | da approvare |
+| hollow-plains-6-interno | `a0ba9c58-6a05-45b8-9317-8b964969a0fb` | da approvare |
+| eight-vales-6-interno | `2a11c4e1-b072-41a4-91d0-21196e990c58` | da approvare |
+| narrows-6-interno | `28c2d601-f666-4e60-bd11-7da1a3f2d631` | da approvare |
+| scrivenhold-6-interno | `d87d99a0-9fc2-45b9-a1c2-40953ee2aa0a` | da approvare |
 
 ## Prompt
 
