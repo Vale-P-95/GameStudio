@@ -142,6 +142,12 @@ func _init() -> void:
 	ground.path_litter = 0.35
 
 
+## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
+func _build_environment() -> void:
+	CedarOutposts.merge_into(layout.data)
+	super._build_environment()
+
+
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
 func _terrain_layers() -> Array:
 	return [
@@ -192,6 +198,7 @@ func _build_level_content() -> void:
 	# The barrels, carts and tools of the villages are the ones of the Hollow Plains kit.
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	kinds.merge(layout.data.get(CedarOutposts.KINDS_KEY, {}), true)
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)

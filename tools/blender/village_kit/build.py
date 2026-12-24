@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(f"{HERE}/../hollow_plains_house_kit.py").read()
 exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), globals())
 exec(compile(_src[_src.index("import struct\ndef patch"):_src.index("from PIL import Image as PI")], "patch", "exec"), globals())
-for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "hold.py", "avenue.py", "gorge.py", "floe.py", "bamboo.py", "shrine.py", "farm.py", "sink.py", "hand.py", "floe_coast.py", "city.py", "linen.py", "tales.py", "cedar_rites.py", "cedar_homes.py", "sawmill.py", "boats.py", "cedar_marks.py", "cedar_camp.py", "cedar_stones.py", "little_folk.py", "scenery.py", "chancery.py", "eight_signs.py", "eight_goods.py", "signs.py", "eight_land.py", "eight_green.py", "eight_edge.py", "archive.py", "crafts_marsh.py", "base.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "hold.py", "avenue.py", "gorge.py", "floe.py", "bamboo.py", "shrine.py", "farm.py", "sink.py", "hand.py", "floe_coast.py", "city.py", "linen.py", "tales.py", "cedar_rites.py", "cedar_homes.py", "sawmill.py", "boats.py", "cedar_marks.py", "cedar_camp.py", "cedar_stones.py", "little_folk.py", "scenery.py", "chancery.py", "eight_signs.py", "eight_goods.py", "signs.py", "eight_land.py", "eight_green.py", "eight_edge.py", "archive.py", "crafts_marsh.py", "cedar_flora.py", "base.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 ONLY = [a for a in sys.argv[3:] if not a.startswith("--")]
 os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); sc = bpy.context.scene
 MATS.append(MATS[1].copy()); MATS[2].name = "M_HP_HouseLeaf"                                       # terza superficie: foglie a doppia faccia coi colori dei vertici, senza contorno
@@ -59,6 +59,7 @@ SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                 
 exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), globals()); ALL.update(PROPS_N)   # oggetti di scena dei Narrows, in coda: i semi degli altri pezzi non cambiano
 exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), globals()); ALL.update(STORY)   # oggetti di storia delle tavole 209-221, sempre in coda
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
+ALL.update(FLORA)
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
