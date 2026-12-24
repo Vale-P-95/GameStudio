@@ -59,6 +59,7 @@ static var _ink: ShaderMaterial
 
 var _rules: Array = []
 var _seed := 1
+var _history: ScatterHistory
 var _blocked: Dictionary[Vector2i, bool] = {}
 var _height_source: Callable
 var _half := 0.0
@@ -69,6 +70,7 @@ var _patches: Dictionary = {}
 ## Free radius (m) of the points of interest that do not keep the usual share of theirs.
 var _clearings: Dictionary = {}
 var _trunks: Dictionary[Vector2, CylinderShape3D] = {}
+var _lanes: WalkLanes
 ## Cells close to the objects of the layout, by distance (`off_objects`).
 var _by_objects: Dictionary[float, Dictionary] = {}
 var _hulls: Dictionary[Mesh, ConvexPolygonShape3D] = {}
@@ -104,8 +106,23 @@ func build(
 	_half = terrain_size / 2.0
 	_fields = layout.data.get("fields", [])
 	_mark_blocked(layout)
+	var base: Dictionary = layout.data.get("scatter_base", {})
+	if base.is_empty():
+		for rule: Dictionary in _rules:
+			_scatter(rule)
+		return
+	# One rejected candidate more would move every plant after it: see ScatterHistory.
+	var cleared := _blocked
+	_layout = ScatterHistory.before(layout, base)
+	_blocked = {}
+	_mark_blocked(_layout)
+	_history = ScatterHistory.new(cleared, _blocked, base.get("objects_later", []), CLEAR_CELL)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
+	_layout = layout
+	_blocked = cleared
+	_history = null
+	_by_objects.clear()
 
 
 ## Number of instances placed by the rule with this id (0 when unknown).
@@ -128,6 +145,7 @@ func is_kept_clear(x: float, z: float) -> bool:
 
 
 func _mark_blocked(layout: StillmereLayout) -> void:
+	_lanes = WalkLanes.new(layout)
 	var paths := layout.paths()
 	for key: String in paths:
 		var pts: Array = paths[key]["pts"]
@@ -268,6 +286,8 @@ func _scatter(rule: Dictionary) -> void:
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
+	if _history != null:
+		_history.drop(rule, transforms, colors)
 	if transforms.is_empty():
 		return
 	var cells := _split(transforms, _cell_side(rule))
@@ -462,7 +482,7 @@ static func _local(
 
 
 ## The instances of `members` that get a collider. A rule with `solid_from` leaves out the small
-## ones (scale under it) and those that reach into a path: a road is never closed by a stone.
+## ones (scale under it) and those that reach into a walk lane: a road is never closed by a stone.
 func _stopping(
 	rule: Dictionary, mesh: Mesh, members: PackedInt32Array, transforms: Array[Transform3D]
 ) -> PackedInt32Array:
@@ -473,14 +493,10 @@ func _stopping(
 	var kept := PackedInt32Array()
 	for i in members:
 		var size := transforms[i].basis.x.length()
+		var at := transforms[i].origin
 		if size < float(rule["solid_from"]):
 			continue
-		var at := transforms[i].origin
-		var reach := half * size
-		var clear := not _is_blocked(at.x, at.z)
-		for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
-			clear = clear and not _is_blocked(at.x + side.x * reach, at.z + side.y * reach)
-		if clear:
+		if _lanes.leaves_open(Vector2(at.x, at.z), half * size):
 			kept.append(i)
 	return kept
 

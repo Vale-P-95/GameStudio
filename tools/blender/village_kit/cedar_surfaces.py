@@ -25,6 +25,8 @@ def cs_slot(name, variant):
 def surf(mb, name, variant=None, scale=1.0, cyl=None):
     f0, v0 = len(mb.f), len(mb.v)
     yield
+    if C.lod and name in ("herb_bundle", "resin"):                 # minuti: da lontano basta la tinta del kit
+        return
     slot, tile = cs_slot(name, variant), CS_LIB.tile(name) * scale
     for fi in range(f0, len(mb.f)):
         p = [mb.v[i] for i in mb.f[fi]]
@@ -114,3 +116,36 @@ def check(me):
     out = sum(not (-.001 <= uvs[k].uv.x <= 1.001 and -.001 <= uvs[k].uv.y <= 1.001)
               for p in me.polygons if p.material_index < CS_BASE for k in p.loop_indices)
     return [bad, out, unused, nan]
+
+
+# Pezzi fitti dell'erbolaria e della sorgente (misura sul PC del 24/12): i due livelli vicini si
+# assottigliano unendo spigoli, senza toccare materiali, UV e tinte.
+# Un file per pezzo, cedar_light/<nome>.txt, con la quota di triangoli da tenere nel livello vicino.
+CS_LIGHT = {f[:-4]: float(open(f"{HERE}/cedar_light/{f}").read()) for f in os.listdir(f"{HERE}/cedar_light")}
+import bmesh
+
+cs_export_full = export
+
+
+def export(o, path, imgs=True):
+    ratio = CS_LIGHT.get(os.path.basename(path)[:-4].removesuffix("_LOD1").removesuffix("_LOD2"))
+    if imgs and ratio and ratio < 1 and not path.endswith("_LOD2.glb"):
+        mod = o.modifiers.new("light", "DECIMATE")
+        mod.ratio = ratio if "_LOD1" not in path else min(1.0, ratio + .15)
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        bm = bmesh.new()                       # il taglio lascia vertici sciolti e facce nulle
+        bm.from_mesh(o.data)
+        bmesh.ops.dissolve_degenerate(bm, dist=1e-5, edges=bm.edges)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < 1e-9], context="FACES_ONLY")
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+        uv = bm.loops.layers.uv[0]
+        for f in bm.faces:
+            if f.material_index < CS_BASE:     # l'atlante sta tutto in 0..1
+                for l in f.loops:
+                    l[uv].uv = (min(1.0, max(0.0, l[uv].uv.x)), min(1.0, max(0.0, l[uv].uv.y)))
+        bm.to_mesh(o.data)
+        bm.free()
+    cs_export_full(o, path, imgs)

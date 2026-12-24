@@ -494,7 +494,10 @@ def forest_log_chute(R):
     for x, sg in ((-2, 1), (-4.5, -1), (-8, 1), (-9.5, -1), (-.3, -1)):
         for i in range(L3(5, 3, 0)): cushion(mb, R, V3(x+R.uniform(-.4, .4), sg*1.1, z(x)+.04-.02), R.uniform(.09, .17), R.choice(MILL_MOSS))
     blade(mb, R, (-6.2, -1.9, -2.5), .25, .03, .4, 0, 1)
-    bx = [((-L, -1.2, 3.3), (0, 1.2, 3.6), z(-L)+.5, z0+.5, 'x')]+[((x-.15, sg*(sp*.7)-.3, -2.5), (x+.15, sg*(sp*.7)+.3, z(x)-.7)) for x, sp in ((-6.2, 1.9), (-10.3, 1.7), (-1.6, 1.35)) for sg in (-1, 1)]
+    # lastra inclinata sottile: sotto lo scivolo si passa (un cuneo pieno sarebbe un muro invisibile)
+    deck = [(x, y, z(x)+.5-d) for x in (-L, 0) for y in (-1.2, 1.2) for d in (.55, 0)]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    bx = [('mesh', deck, faces)]+[((x-.15, sg*(sp*.7)-.3, -2.5), (x+.15, sg*(sp*.7)+.3, z(x)-.7)) for x, sp in ((-6.2, 1.9), (-10.3, 1.7), (-1.6, 1.35)) for sg in (-1, 1)]
     return mb, no_tufts(bx)
 def forest_mill_walkway(R):
     """Passerella bassa di assi, modulo da 6 m lungo X largo 1,7 m, piano a z = 0; pali fino a -3."""
