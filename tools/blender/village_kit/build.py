@@ -55,6 +55,7 @@ def fix_uri(path):
 ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD, **AVENUE, **GORGE, **FLOE, **BAMBOO, **SHRINE, **FARM, **SINK, **HAND, **FLOE_COAST, 'marsh_lamp_post': marsh_lamp_post, 'marsh_gouged_stump': marsh_gouged_stump, 'marsh_reek_vent': marsh_reek_vent, **CITY}; ALL.update(LINEN); ALL.update(RITES); ALL.update(SAWMILL); ALL.update(CEDAR_HOMES); ALL.update(BOATS); ALL.update(EIGHT_SIGNS); ALL.update(EIGHT_GOODS); ALL.update(CRAG); ALL.update(FOLK); ALL.update(SCENERY); ALL.update(CHANCERY)                       # i panni stesi prendono il posto di quelli vecchi, stesso nome e stesso seme
 LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'joinery', 'tithe_barn', *(k for k in LINKS if k.startswith('row_'))) if k not in ('market_hall', 'house_bridge')}   # edifici con oggetti ai muri
 SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                                     # nato in parallelo agli oggetti della conca: tiene il seme con cui e' stato approvato
+exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), globals()); ALL.update(PROPS_N)   # oggetti di scena dei Narrows, in coda: i semi degli altri pezzi non cambiano
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue

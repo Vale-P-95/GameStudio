@@ -758,15 +758,7 @@
    "y": 15.85
   },
   {
-   "k": "marsh_net_rack",
-   "x": 38.6,
-   "z": -26.0,
-   "yaw": 90.0,
-   "zone": "harbour",
-   "y": 12.6
-  },
-  {
-   "k": "marsh_fish_rack",
+   "k": "coast_drying_rack",
    "x": 44.4,
    "z": -12.2,
    "yaw": 90.0,
@@ -774,7 +766,7 @@
    "y": 13.25
   },
   {
-   "k": "marsh_fish_rack",
+   "k": "coast_drying_rack",
    "x": 37.4,
    "z": 19.0,
    "yaw": 90.0,
@@ -798,7 +790,7 @@
    "y": 22.35
   },
   {
-   "k": "marsh_fish_rack",
+   "k": "coast_drying_rack",
    "x": 53.6,
    "z": 6.2,
    "yaw": 90.0,
@@ -854,7 +846,7 @@
    "y": 11.0
   },
   {
-   "k": "marsh_fish_rack",
+   "k": "coast_drying_rack",
    "x": -61.2,
    "z": 40.8,
    "yaw": 90.0,
@@ -972,6 +964,134 @@
    "yaw": 0.0,
    "zone": "harbour",
    "y": 9.86
+  },
+  {
+   "k": "coast_fish_stall",
+   "x": 40.4,
+   "z": -14.6,
+   "yaw": -90.0,
+   "zone": "harbour",
+   "y": 12.59
+  },
+  {
+   "k": "coast_shell_stall",
+   "x": 40.5,
+   "z": -2.0,
+   "yaw": -90.0,
+   "zone": "harbour",
+   "y": 12.61
+  },
+  {
+   "k": "coast_clay_oven",
+   "x": 43.4,
+   "z": -16.8,
+   "yaw": -60.0,
+   "zone": "harbour",
+   "y": 12.6
+  },
+  {
+   "k": "coast_salt_mats",
+   "x": 38.0,
+   "z": 22.4,
+   "yaw": 30.0,
+   "zone": "harbour",
+   "y": 12.6
+  },
+  {
+   "k": "coast_jar_cluster",
+   "x": 45.4,
+   "z": 18.0,
+   "yaw": -40.0,
+   "zone": "harbour",
+   "y": 12.73
+  },
+  {
+   "k": "coast_signal_post",
+   "x": 37.0,
+   "z": 25.2,
+   "yaw": 0.0,
+   "zone": "harbour",
+   "y": 12.57
+  },
+  {
+   "k": "coast_brazier",
+   "x": 41.4,
+   "z": -8.0,
+   "yaw": 0.0,
+   "zone": "harbour",
+   "y": 12.59
+  },
+  {
+   "k": "coast_sea_chest",
+   "x": 37.6,
+   "z": -19.4,
+   "yaw": -80.0,
+   "zone": "harbour",
+   "y": 12.61
+  },
+  {
+   "k": "coast_awning",
+   "x": 40.0,
+   "z": -24.2,
+   "yaw": -90.0,
+   "zone": "harbour",
+   "y": 12.61
+  },
+  {
+   "k": "coast_fish_stall",
+   "x": -62.6,
+   "z": 33.4,
+   "yaw": 90.0,
+   "zone": "harbour",
+   "y": 13.0
+  },
+  {
+   "k": "coast_shell_stall",
+   "x": -63.0,
+   "z": 11.6,
+   "yaw": 70.0,
+   "zone": "harbour",
+   "y": 12.99
+  },
+  {
+   "k": "coast_awning",
+   "x": -70.0,
+   "z": 27.0,
+   "yaw": 90.0,
+   "zone": "harbour",
+   "y": 12.99
+  },
+  {
+   "k": "coast_brazier",
+   "x": -61.6,
+   "z": 19.0,
+   "yaw": 0.0,
+   "zone": "harbour",
+   "y": 12.99
+  },
+  {
+   "k": "coast_sea_chest",
+   "x": -72.4,
+   "z": 23.2,
+   "yaw": 60.0,
+   "zone": "harbour",
+   "y": 12.39
+  },
+  {
+   "k": "coast_jar_cluster",
+   "x": -60.0,
+   "z": 27.6,
+   "yaw": 0.0,
+   "zone": "harbour",
+   "y": 13.0
+  },
+  {
+   "k": "coast_salt_mats",
+   "x": -64.6,
+   "z": 24.4,
+   "yaw": -20.0,
+   "zone": "harbour",
+   "y": 13.01
   },
   {
    "k": "barrel",
