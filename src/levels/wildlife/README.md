@@ -15,4 +15,4 @@ Da fare:
 1. Uccelli posati e scoiattoli restano coperti da erba, felci e arredi: spostarne i punti su tetti, pali e terra nuda.
 2. Guardare trote, libellule e farfalle da vicino.
 3. Misurare il costo per fotogramma sul PC (tetto 0,3 ms), su turno. Solo dopo, unire la PR.
-4. Collegare i suoni (`startled`) con la sessione audio.
+4. I versi sono collegati (`wildlife_voices.gd`, file `audio/sfx/sfx_wildlife_*` della PR 643): da ascoltare in gioco.

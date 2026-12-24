@@ -75,6 +75,10 @@ func _ready() -> void:
 		group.seed_value = hash("%s %d" % [group.kind, i])
 		groups.append(group)
 	_world = get_parent()
+	var voices := WildlifeVoices.new()
+	voices.name = "Voices"
+	add_child(voices)
+	voices.setup(self, _kinds)
 
 
 func _process(delta: float) -> void:

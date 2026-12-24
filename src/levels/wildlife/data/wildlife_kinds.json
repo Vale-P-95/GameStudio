@@ -29,7 +29,13 @@
    "peck_drop": 0.035,
    "tail_sway": 0.008
   },
-  "fly_model": "songbird_fly"
+  "fly_model": "songbird_fly",
+  "voice": "bird",
+  "pause": [
+   6,
+   16
+  ],
+  "calls": true
  },
  "squirrel": {
   "model": "squirrel",
@@ -89,7 +95,13 @@
    "peck_drop": 0.09,
    "tail_sway": 0.01
   },
-  "hop": 0.3
+  "hop": 0.3,
+  "voice": "hare",
+  "pause": [
+   10,
+   25
+  ],
+  "calls": false
  },
  "hen": {
   "model": "hen",
@@ -121,7 +133,13 @@
    "peck_drop": 0.17,
    "tail_sway": 0.012
   },
-  "stays": true
+  "stays": true,
+  "voice": "hen",
+  "pause": [
+   7,
+   18
+  ],
+  "calls": true
  },
  "duck": {
   "model": "duck",
@@ -150,7 +168,13 @@
    "tail_sway": 0.02
   },
   "stays": true,
-  "min_depth": 0.25
+  "min_depth": 0.25,
+  "voice": "duck",
+  "pause": [
+   9,
+   22
+  ],
+  "calls": true
  },
  "trout": {
   "model": "trout",
@@ -178,7 +202,13 @@
    "tail_sway": 0.045
   },
   "min_depth": 0.18,
-  "depth": 0.12
+  "depth": 0.12,
+  "voice": "trout",
+  "pause": [
+   12,
+   30
+  ],
+  "calls": false
  },
  "frog": {
   "model": "frog",
@@ -205,7 +235,13 @@
   "shader": {
    "peck_drop": 0.008,
    "stride": 0.03
-  }
+  },
+  "voice": "frog",
+  "pause": [
+   6,
+   15
+  ],
+  "calls": true
  },
  "butterfly": {
   "model": "butterfly",
@@ -265,6 +301,12 @@
    "flap_angle": 0.35,
    "wing_hinge": 0.006
   },
-  "min_depth": 0.02
+  "min_depth": 0.02,
+  "voice": "dragonfly",
+  "pause": [
+   10,
+   25
+  ],
+  "calls": true
  }
 }

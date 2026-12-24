@@ -37,3 +37,13 @@ func test_butterflies_stay_in_when_it_rains_or_at_night() -> void:
 
 func test_frogs_are_out_in_the_rain_at_night() -> void:
 	assert_bool(Wildlife.is_out(_kinds()["frog"], 23.0, true)).is_true()
+
+
+func test_every_voice_waits_a_long_and_uneven_time() -> void:
+	var kinds := _kinds()
+	for kind: String in kinds:
+		var spec: Dictionary = kinds[kind]
+		if spec.has("voice"):
+			var pause: Array = spec["pause"]
+			assert_float(float(pause[0])).is_greater_equal(5.0)
+			assert_float(float(pause[1])).is_greater(float(pause[0]))
