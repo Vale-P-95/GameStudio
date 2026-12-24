@@ -13,7 +13,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/art/3d/environments/sentina"
 TILE = {"wood_salt_scuro": 4.0, "wood_salt": 4.0, "wood_salt_muschio": 4.0, "iron_worn_nero": 0.5,
         "iron_worn_ruggine": 0.5, "rope": 1.0,
         "ashlar": 4.0, "ashlar_moss": 6.0, "rock": 6.0, "thatch": 3.0, "plaster": 3.0,
-        "cloth_sage": 2.0, "glow": 1.0, "dark": 1.0, "water": 2.0, "leaf": 1.0, "turf": 3.0}
+        "cloth_sage": 2.0, "glow": 1.0, "dark": 1.0, "water": 2.0, "leaf": 1.0, "turf": 3.0, "cloth_rust": 2.0, "pool": 2.0}
 
 
 class Model:

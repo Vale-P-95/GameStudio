@@ -149,3 +149,12 @@ Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno so
 - Il soffitto della sala grande passa da 12 a 15,5 m per la cappa del camino.
 - Evidenza: `production/qa/evidence/levels/sentina-rocca.jpg`.
 - Da rifinire: ponte e rupe contro il terreno vero di Stillmere, fluidità (rocca 231 mila triangoli, senza livelli di dettaglio).
+
+### Stanze e arredi (24/12/2026)
+
+- Muri, pavimenti e soffitti hanno le superfici dipinte (proiettate sui tre assi, quindi le pietre restano a misura): muschio nelle stanze basse e bagnate, pietra asciutta in alto.
+- Le rampe si vedono come scale di pietra; sotto resta il piano inclinato liscio. Ogni soglia ha il suo portale.
+- Kit e arredi in Blender (`tools/blender/sentina_furnishings.py`, tavole 307, 314, 316): letti a castello, tavolo, stufa, attaccapanni, botti, casse, funi, secchi, bracieri, lanterne, scudi, stendardi, lavagne dei turni, pilastri, grata, vasca e capriate.
+- La disposizione sta in `sentina_layout.json` (`dressing` e `dressing_solids`). Lanterne, bracieri e stufa fanno luce, senza ombre.
+- Evidenza: `production/qa/evidence/levels/sentina-stanze.jpg`. Percorso completo di Wren riprovato (3 casi).
+- Mancano: volte a botte vere, la Gola, il boss, la fluidità misurata sul PC.
