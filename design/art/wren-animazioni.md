@@ -168,3 +168,14 @@ Se cambiano le proporzioni dello scheletro, si rifà tutto dagli script: `wren_p
 uscito) che rimette le ginocchia nel loro piano e le dita a riposo. `PRO_M2M`, `PRO_UAL1` e `PRO_UAL2` indicano le librerie.
 
 - Criteri nuovi (PR 603): nelle andature la mano resta in linea con l'avambraccio (3°), il ginocchio resta sopra la linea anca-caviglia (1 cm); frenata con piede avanzato e busto indietro di 17°.
+
+## Da migliorare: estrazione delle armi (richiesta di Valerio, 24/12/2026)
+
+Difetti visti nei gesti attuali (`Draw_*`, `Stow_*`), correggibili senza crediti:
+
+- il braccio si apre di lato quasi disteso invece di passare sopra la spalla;
+- busto, testa e peso restano fermi;
+- con l'arco la mano destra va dietro la spalla e l'arco compare nella sinistra.
+
+Clip di riferimento Higgsfield (`seedance_2_0_mini`, 720p, 5 s, 5 crediti l'una, non ancora approvate): schiena a una mano,
+schiena a due mani (aste, balestra), arco, fianco (fionda). Due riprese per gruppo: 40 crediti. Doppie lame a parte: 10.
