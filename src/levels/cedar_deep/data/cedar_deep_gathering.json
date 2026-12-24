@@ -5,6 +5,11 @@
     {"id": "herbs_spring_b", "item": "herbs", "count": 2, "x": -196, "z": 483},
     {"id": "herbs_spring_c", "item": "herbs", "count": 2, "x": -182, "z": 475},
     {"id": "wood_colliers", "item": "oak_wood", "count": 2, "x": -219, "z": 434},
-    {"id": "wood_resin", "item": "ash_wood", "count": 1, "x": -211, "z": 452}
+    {"id": "wood_resin", "item": "ash_wood", "count": 1, "x": -211, "z": 452},
+    {"id": "honey_bench", "item": "honey", "count": 2, "x": -110.2, "z": 387.4},
+    {"id": "honey_hives_west", "item": "honey", "count": 1, "x": -119.6, "z": 390.7},
+    {"id": "honey_hives_south", "item": "honey", "count": 1, "x": -114.4, "z": 393.6},
+    {"id": "food_drying_rack", "item": "dried_food", "count": 2, "x": 72.2, "z": 440.6},
+    {"id": "food_game_table", "item": "dried_food", "count": 1, "x": 69.3, "z": 445.4}
   ]
 }

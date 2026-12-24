@@ -94,7 +94,7 @@ layout(set = 0, binding = 3) uniform sampler2D light_before;  // a quarter of th
 layout(rgba16f, set = 0, binding = 4) uniform restrict writeonly image2D seen_out;
 
 const float PI = 3.14159265;
-const int SLICES = 2;
+layout(constant_id = 0) const int SLICES = 2;
 const int STEPS = 5;
 const float WIDEST = 110.0;  // half pixels
 // Order of the turns in a square of 4 by 4, evened out by the pass that smooths.

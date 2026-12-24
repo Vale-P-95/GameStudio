@@ -75,7 +75,7 @@ THINGS = [
     ("mushroom_logs", (-17.6, 16.0), 15, 0), ("drying_pole", (-17.0, 26.8), 20, 0), ("bench", (30.2, 18.4), facing(-0.25, -0.97), 5),
     ("skein_rack", (33.2, 17.9), facing(-0.25, -0.97), 5), ("crate_apples", (26.0, 18.2), 15, 5), ("pot_iron", (20.6, 22.4), 0, 5),
     ("stool", (18.0, 20.4), 0, 5), ("forest_lantern_post", (-6.4, 11.2), 30, 0), ("forest_lantern_post", (3.0, 29.8), -20, 0),
-    ("forest_lantern_post", (12.6, 23.4), 10, 5), ("forest_lantern_post", (-6.2, 1.6), 60, 0), ("forest_lantern_post", (22.6, 17.4), 0, 5),
+    ("forest_lantern_post", (12.6, 23.4), 10, 3.75), ("forest_lantern_post", (-6.2, 1.6), 60, 0), ("forest_lantern_post", (22.6, 17.4), 0, 5),
     # primo piano: attrezzi e legna attorno alla strada e al fuoco
     ("spoke_barrel", (8.6, 6.9), 15, 0), ("barrel", (9.3, 7.5), 80, 0), ("trestle", (-1.4, 6.4), 65, 0), ("forest_stump_axe", (1.2, 6.6), 250, 0),
     ("basket_logs", (-0.6, 8.0), 130, 0), ("woodpile", (3.2, 21.4), 165, 0), ("spades", (-6.4, 6.0), 40, 0), ("bucket", (2.4, 7.2), 0, 0),
@@ -195,6 +195,8 @@ def objects(yard):
         item = dict(k=kind, x=x, z=z, yaw=round(yaw, 1), zone="yard")
         if not on_ground:
             item["y"] = round(yard + rise, 2)
+        if kind == "drying_pole":  # il modello ha l'origine in cima
+            item["y"] = 11.9
         out.append(item)
 
     def middle(p, way):
