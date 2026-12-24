@@ -1,0 +1,763 @@
+{
+ "water": {
+  "low": -2.3,
+  "mid": -0.1,
+  "high": 2.0,
+  "start": "mid",
+  "delay": 1.0,
+  "seconds": 3.0
+ },
+ "spawn": [
+  -46,
+  6.05,
+  11.5
+ ],
+ "spawn_yaw_deg": -90,
+ "spaces": [
+  {
+   "id": "approdo",
+   "name": "Porta dell'approdo",
+   "rect": [
+    -48,
+    7,
+    -38,
+    15
+   ],
+   "floor": 6.0,
+   "ceiling": 10.0
+  },
+  {
+   "id": "scala",
+   "name": "Scala bagnata",
+   "rect": [
+    -38,
+    9.5,
+    -26,
+    13.5
+   ],
+   "floor": 2.4,
+   "ceiling": 11.0
+  },
+  {
+   "id": "dormitorio",
+   "name": "Dormitorio dei turni",
+   "rect": [
+    -26,
+    8,
+    -8,
+    15
+   ],
+   "floor": 2.4,
+   "ceiling": 6.4
+  },
+  {
+   "id": "rampa_ruota",
+   "name": "",
+   "rect": [
+    -8,
+    9.5,
+    0,
+    13.5
+   ],
+   "floor": 0.0,
+   "ceiling": 6.4
+  },
+  {
+   "id": "ruota",
+   "name": "Sala della ruota",
+   "rect": [
+    0,
+    0,
+    24,
+    24
+   ],
+   "floor": 0.0,
+   "ceiling": 18.0
+  },
+  {
+   "id": "passo_chiuse",
+   "name": "",
+   "rect": [
+    24,
+    9.5,
+    26,
+    14.5
+   ],
+   "floor": 0.0,
+   "ceiling": 4.0
+  },
+  {
+   "id": "chiuse",
+   "name": "Galleria delle chiuse",
+   "rect": [
+    26,
+    5,
+    42,
+    19
+   ],
+   "floor": 0.0,
+   "ceiling": 8.0
+  },
+  {
+   "id": "passo_kappa",
+   "name": "",
+   "rect": [
+    42,
+    10,
+    44,
+    14
+   ],
+   "floor": 3.2,
+   "ceiling": 6.8
+  },
+  {
+   "id": "kappa",
+   "name": "Pozzo del kappa",
+   "rect": [
+    44,
+    5,
+    58,
+    19
+   ],
+   "floor": 0.0,
+   "ceiling": 9.0
+  },
+  {
+   "id": "porta_bassa_ovest",
+   "name": "",
+   "rect": [
+    3,
+    24,
+    7,
+    30
+   ],
+   "floor": -2.4,
+   "ceiling": 3.6
+  },
+  {
+   "id": "sala_di_sotto",
+   "name": "Sala di sotto",
+   "rect": [
+    -12,
+    30,
+    10,
+    40
+   ],
+   "floor": -2.4,
+   "ceiling": 1.6
+  },
+  {
+   "id": "porta_bassa_est",
+   "name": "",
+   "rect": [
+    17,
+    24,
+    21,
+    30
+   ],
+   "floor": -2.4,
+   "ceiling": 3.6
+  },
+  {
+   "id": "volte",
+   "name": "Volte della febbre",
+   "rect": [
+    14,
+    30,
+    40,
+    38
+   ],
+   "floor": -2.4,
+   "ceiling": 1.6
+  },
+  {
+   "id": "passo_gola",
+   "name": "",
+   "rect": [
+    40,
+    31,
+    44,
+    35
+   ],
+   "floor": -2.4,
+   "ceiling": 1.2
+  },
+  {
+   "id": "gola",
+   "name": "La Gola",
+   "rect": [
+    44,
+    24,
+    56,
+    54
+   ],
+   "floor": -2.4,
+   "ceiling": 9.0
+  },
+  {
+   "id": "salita_camino",
+   "name": "",
+   "rect": [
+    -19,
+    -4,
+    -15,
+    8
+   ],
+   "floor": 2.4,
+   "ceiling": 12.0
+  },
+  {
+   "id": "sala_grande",
+   "name": "Camino della sala grande",
+   "rect": [
+    -24,
+    -14,
+    -12,
+    -4
+   ],
+   "floor": 8.0,
+   "ceiling": 15.5
+  }
+ ],
+ "links": [
+  {
+   "a": "approdo",
+   "b": "scala",
+   "from": 9.5,
+   "to": 13.5,
+   "y0": 6.0,
+   "y1": 9.0
+  },
+  {
+   "a": "scala",
+   "b": "dormitorio",
+   "from": 9.5,
+   "to": 13.5,
+   "y0": 2.4,
+   "y1": 5.6
+  },
+  {
+   "a": "dormitorio",
+   "b": "rampa_ruota",
+   "from": 9.5,
+   "to": 13.5,
+   "y0": 2.4,
+   "y1": 5.6
+  },
+  {
+   "a": "rampa_ruota",
+   "b": "ruota",
+   "from": 9.5,
+   "to": 13.5,
+   "y0": 0.0,
+   "y1": 3.4
+  },
+  {
+   "a": "ruota",
+   "b": "passo_chiuse",
+   "from": 10,
+   "to": 14,
+   "y0": 0.0,
+   "y1": 3.4
+  },
+  {
+   "a": "passo_chiuse",
+   "b": "chiuse",
+   "from": 10,
+   "to": 14,
+   "y0": 0.0,
+   "y1": 3.4
+  },
+  {
+   "a": "chiuse",
+   "b": "passo_kappa",
+   "from": 10,
+   "to": 14,
+   "y0": 3.2,
+   "y1": 6.0
+  },
+  {
+   "a": "passo_kappa",
+   "b": "kappa",
+   "from": 10,
+   "to": 14,
+   "y0": 3.2,
+   "y1": 6.0
+  },
+  {
+   "a": "ruota",
+   "b": "porta_bassa_ovest",
+   "from": 3,
+   "to": 7,
+   "y0": 0.0,
+   "y1": 3.4
+  },
+  {
+   "a": "porta_bassa_ovest",
+   "b": "sala_di_sotto",
+   "from": 3,
+   "to": 7,
+   "y0": -2.4,
+   "y1": 0.0
+  },
+  {
+   "a": "ruota",
+   "b": "porta_bassa_est",
+   "from": 17,
+   "to": 21,
+   "y0": 0.0,
+   "y1": 3.4
+  },
+  {
+   "a": "porta_bassa_est",
+   "b": "volte",
+   "from": 17,
+   "to": 21,
+   "y0": -2.4,
+   "y1": 0.0
+  },
+  {
+   "a": "volte",
+   "b": "passo_gola",
+   "from": 31,
+   "to": 35,
+   "y0": -2.4,
+   "y1": 1.2
+  },
+  {
+   "a": "passo_gola",
+   "b": "gola",
+   "from": 31,
+   "to": 35,
+   "y0": -2.4,
+   "y1": 1.2
+  },
+  {
+   "a": "dormitorio",
+   "b": "salita_camino",
+   "from": -19,
+   "to": -15,
+   "y0": 2.4,
+   "y1": 5.6
+  },
+  {
+   "a": "salita_camino",
+   "b": "sala_grande",
+   "from": -19,
+   "to": -15,
+   "y0": 8.0,
+   "y1": 11.0
+  }
+ ],
+ "ramps": [
+  {
+   "from": [
+    -38,
+    6,
+    11.5
+   ],
+   "to": [
+    -26,
+    2.4,
+    11.5
+   ],
+   "width": 4
+  },
+  {
+   "from": [
+    -8,
+    2.4,
+    11.5
+   ],
+   "to": [
+    0,
+    0,
+    11.5
+   ],
+   "width": 4
+  },
+  {
+   "from": [
+    5,
+    0,
+    24
+   ],
+   "to": [
+    5,
+    -2.4,
+    29.4
+   ],
+   "width": 4
+  },
+  {
+   "from": [
+    19,
+    0,
+    24
+   ],
+   "to": [
+    19,
+    -2.4,
+    29.4
+   ],
+   "width": 4
+  },
+  {
+   "from": [
+    -17,
+    2.4,
+    8
+   ],
+   "to": [
+    -17,
+    8,
+    -4
+   ],
+   "width": 4
+  },
+  {
+   "from": [
+    32,
+    -2.4,
+    16.0
+   ],
+   "to": [
+    28,
+    0,
+    16.0
+   ],
+   "width": 2
+  },
+  {
+   "from": [
+    54.5,
+    0,
+    17.5
+   ],
+   "to": [
+    46.5,
+    3.2,
+    17.5
+   ],
+   "width": 3
+  },
+  {
+   "from": [
+    50,
+    -2.4,
+    44
+   ],
+   "to": [
+    50,
+    0,
+    40
+   ],
+   "width": 6
+  }
+ ],
+ "blocks": [
+  {
+   "id": "ballatoio",
+   "rect": [
+    39,
+    7,
+    42,
+    19
+   ],
+   "y0": 2.9,
+   "y1": 3.2
+  },
+  {
+   "id": "cengia_kappa",
+   "rect": [
+    44,
+    5,
+    46.5,
+    19
+   ],
+   "y0": 0.0,
+   "y1": 3.2
+  },
+  {
+   "id": "molo_gola",
+   "rect": [
+    47,
+    24,
+    53,
+    40
+   ],
+   "y0": -2.4,
+   "y1": 0.0
+  }
+ ],
+ "pits": [
+  {
+   "space": "chiuse",
+   "rect": [
+    28,
+    7,
+    39,
+    17
+   ],
+   "floor": -2.4
+  }
+ ],
+ "boat": {
+  "at": [
+   37.4,
+   8.6
+  ],
+  "size": [
+   3.0,
+   2.4
+  ],
+  "rest": -2.4
+ },
+ "gates": [
+  {
+   "id": "porta_kappa",
+   "rect": [
+    17,
+    28.6,
+    21,
+    29.2
+   ],
+   "y0": -2.4,
+   "y1": 0.0,
+   "flag": "kappa_libero"
+  },
+  {
+   "id": "grande_ruota",
+   "rect": [
+    40.6,
+    31,
+    41.2,
+    35
+   ],
+   "y0": -2.4,
+   "y1": 1.2,
+   "flag": "ruota_ferma"
+  },
+  {
+   "id": "camino",
+   "rect": [
+    -19,
+    7.4,
+    -15,
+    8
+   ],
+   "y0": 2.4,
+   "y1": 5.6,
+   "flag": "gola_vista"
+  }
+ ],
+ "points": [
+  {
+   "id": "volantino_bassa",
+   "at": [
+    29,
+    0,
+    6
+   ],
+   "water": "low",
+   "label": "Chiuse: acqua BASSA"
+  },
+  {
+   "id": "volantino_media",
+   "at": [
+    33,
+    0,
+    6
+   ],
+   "water": "mid",
+   "label": "Chiuse: acqua MEDIA"
+  },
+  {
+   "id": "volantino_alta",
+   "at": [
+    37.5,
+    0,
+    6
+   ],
+   "water": "high",
+   "label": "Chiuse: acqua ALTA"
+  },
+  {
+   "id": "kappa",
+   "at": [
+    52,
+    0,
+    10
+   ],
+   "flag": "kappa_libero",
+   "label": "Libera il kappa"
+  },
+  {
+   "id": "freno_ruota",
+   "at": [
+    20,
+    0,
+    12
+   ],
+   "flag": "ruota_ferma",
+   "needs": "kappa_libero",
+   "label": "Ferma la ruota (boss: da fare)"
+  },
+  {
+   "id": "montacarichi",
+   "at": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    -45,
+    6.05,
+    9
+   ],
+   "label": "Montacarichi"
+  },
+  {
+   "id": "leva_gola",
+   "at": [
+    50,
+    0,
+    26
+   ],
+   "flag": "gola_vista",
+   "label": "La grande chiusa"
+  }
+ ],
+ "wheel": {
+  "center": [
+   14,
+   7.2,
+   12
+  ],
+  "radius": 7.0,
+  "width": 3.0,
+  "buckets": [
+   9.5,
+   0,
+   19
+  ]
+ },
+ "models": [
+  {
+   "model": "water_gate",
+   "at": [
+    -47.6,
+    6.0,
+    11.0
+   ],
+   "turn": 90,
+   "solids": [
+    [
+     -2.9,
+     0.45,
+     0.9,
+     0.4
+    ],
+    [
+     2.9,
+     0.45,
+     0.9,
+     0.4
+    ],
+    [
+     -2.9,
+     0.45,
+     3.4,
+     0.4
+    ],
+    [
+     2.9,
+     0.45,
+     3.4,
+     0.4
+    ],
+    [
+     -2.9,
+     0.45,
+     6.0,
+     0.4
+    ],
+    [
+     2.9,
+     0.45,
+     6.0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "model": "hearth",
+   "at": [
+    -18,
+    8.0,
+    -13.6
+   ],
+   "turn": 0,
+   "solids": [
+    [
+     0,
+     1.5,
+     0.7,
+     5.9,
+     3.0,
+     1.7
+    ],
+    [
+     0,
+     0.5,
+     4.2,
+     4.2,
+     1.0,
+     1.2
+    ]
+   ]
+  }
+ ],
+ "props": [
+  {
+   "kind": "kappa",
+   "at": [
+    52,
+    0,
+    9
+   ]
+  },
+  {
+   "kind": "bed",
+   "at": [
+    -23,
+    2.4,
+    9
+   ]
+  },
+  {
+   "kind": "bed",
+   "at": [
+    -20,
+    2.4,
+    9
+   ]
+  },
+  {
+   "kind": "bed",
+   "at": [
+    -13,
+    2.4,
+    9
+   ]
+  },
+  {
+   "kind": "fire",
+   "at": [
+    -12,
+    2.4,
+    13.5
+   ]
+  }
+ ]
+}

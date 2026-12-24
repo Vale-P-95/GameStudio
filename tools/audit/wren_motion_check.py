@@ -38,7 +38,11 @@ LIMITS = {
 GAIT_LIMITS = {
     "knee_in_cm": 2.0,
     "knee_out_cm": 6.0,  # knee outside the hip-ankle line
-    "wrist_line": 8.0,  # hand off the line of the forearm
+    "wrist_line": 8.0,
+    "head_down": 8.0,  # gaze under level
+    "head_up": 10.0,
+    "head_tilt": 2.0,  # sideways lean of the head, averaged over the cycle
+    "walk_gaze": 5.0,  # average gaze off level in a walk  # hand off the line of the forearm
 }
 # Walk only: the sole must land on the heel and lie flat in mid stance.
 CONTACT_CM = 3.0  # a sole point this close to the ground is touching it
@@ -282,6 +286,14 @@ def check(sk, doc, blob, anim):
             local_arm = chest.T @ arm
             series.setdefault(("swing", s), []).append(np.degrees(np.arctan2(local_arm[2], -local_arm[1])))
         series.setdefault("pelvis", []).append(pos(world, "DEF-hips")[1])
+        head = sk.index["DEF-head"]
+        gaze = rot(world[head]) @ rot(rest_world[head]).T @ FORWARD
+        pitch = np.degrees(np.arcsin(np.clip(gaze[1], -1, 1)))
+        worse("head_down", -pitch, f)
+        worse("head_up", pitch, f)
+        crown = rot(world[head]) @ rot(rest_world[head]).T @ np.array([0.0, 1.0, 0.0])
+        series.setdefault("tilt", []).append(np.degrees(np.arctan2(crown[0], crown[1])))
+        series.setdefault("gaze", []).append(pitch)
         yaws = []
         for bone in ("DEF-hips", "DEF-spine.003"):
             turn = rot(world[sk.index[bone]]) @ rot(rest_world[sk.index[bone]]).T
@@ -297,6 +309,9 @@ def check(sk, doc, blob, anim):
     low = name.lower()
     gait = any(g in low for g in GAITS) and not any(x in low for x in ("stop", "start", "aim", "jump"))
     limits = {**LIMITS, **GAIT_LIMITS} if gait else LIMITS
+    worst["head_tilt"] = (abs(float(np.mean(series["tilt"]))), 0, "mean")
+    if "walk" in low:
+        worst["walk_gaze"] = (abs(float(np.mean(series["gaze"]))), 0, "mean")
     fails = [f"{k} {v:.0f} ({w} f{f})" for k, (v, f, w) in worst.items() if k in limits and v > limits[k]]
     if gait and "walk" in low:
         for s in "LR":
@@ -315,7 +330,7 @@ def check(sk, doc, blob, anim):
         extra = " | " + " ".join(f"{k}={v:.0f}" for k, v in got.items())
     else:
         extra = ""
-    peaks = " ".join(f"{k}={worst[k][0]:.0f}" for k in ("elbow_flex", "forearm_twist", "wrist_line", "knee_in_cm", "finger_bend", "pop") if k in worst)
+    peaks = " ".join(f"{k}={worst[k][0]:.0f}" for k in ("elbow_flex", "forearm_twist", "wrist_line", "knee_in_cm", "head_down", "head_tilt", "finger_bend", "pop") if k in worst)
     print(f"{'FAIL' if fails else 'ok  '} {name}: {peaks}{extra}")
     for line in fails:
         print("       ", line)

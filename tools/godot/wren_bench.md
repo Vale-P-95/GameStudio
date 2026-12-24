@@ -51,8 +51,17 @@ python3 -I tools/audit/wren_motion_check.py <clip.glb> [clip ...]
 | Polso (andature) | mano fuori dalla linea dell'avambraccio | 8° |
 | Camminata | chi tocca terra per primo | il tallone, di almeno 0,5 cm più basso dell'avampiede |
 | Camminata | pianta in appoggio | tallone e avampiede entro 2 cm |
+| Testa (andature) | sguardo sotto / sopra l'orizzonte | 8° / 10° |
+| Testa (andature) | inclinazione di lato, media sul ciclo | 2° |
+| Testa (camminata) | sguardo medio dall'orizzonte | 5° |
 | Rigido (andature) | ginocchio, oscillazione del braccio, gomito, bacino, torsione busto-bacino | almeno 50°, 20°, 10°, 2 cm, 6° |
 
 Una clip che non passa non entra nel video per Valerio, a meno che il numero sia spiegato dal gesto
 (per esempio il polso in un colpo di lama). I limiti non sostituiscono l'occhio: peso, anticipo, contatto
 dei piedi e silhouette si giudicano sul video.
+
+## Frenata
+
+`brake` rilascia lo stick e non suona nessuna clip di frenata. `Move_Stop` parte invertendo
+direzione: si prova con `--moves=turn_back`. L'animatore usa una copia rinforzata della clip,
+fatta all'avvio: per scambiarla si usa `--map=combat_Move_Stop:NuovaClip`.

@@ -529,7 +529,26 @@ SCENERY_WATER = [
     [("marsh_snag", 0, 0), ("marsh_crag", -5.0, 2.0), ("marsh_log_bridge", 4.5, -1.0)],
 ]
 SCENERY_EVERY = 34.0  # metri di strada fra un gruppo e il successivo
+SIGN_EVERY = 26.0  # metri di strada fra un segnale e il successivo
 SCENERY_VILLAGE = (-250.0, -100.0, 30.0, 150.0)  # qui il villaggio ha gia' i suoi oggetti
+
+
+# ------------------------------------------------- lumi, segnali e offerte (tavole 92-94)
+SIGN_ROAD = ("marsh_lamp_hanging", "marsh_post_notched", "marsh_marker_stakes", "marsh_shell_chime",
+             "marsh_heron_totem", "marsh_tether_stump", "marsh_stone_cairn", "marsh_lamp_crook")
+# luogo per luogo: (x, z, pezzo). Santuario sull'isola, imbocco della passerella, approdo, guado.
+SIGN_SPOTS = [
+    (150.0, 193.0, "marsh_heron_totem"), (146.5, 180.0, "marsh_wish_willow"),
+    (158.0, 160.0, "marsh_offering_box"), (170.0, 156.0, "marsh_stone_cairn"),
+    (172.0, 147.0, "marsh_fire_bowl"), (160.0, 146.0, "marsh_lamp_hanging"),
+    (141.0, 170.0, "marsh_offering_basket"), (153.0, 172.0, "marsh_offering_boats"),
+    (175.0, 165.0, "marsh_candle_raft"), (138.0, 160.0, "marsh_offering_boats"),
+    (-141.0, 74.5, "marsh_candle_raft"), (-157.0, 92.0, "marsh_offering_boats"),
+    (44.0, 236.0, "marsh_marker_stakes"), (32.0, 340.0, "marsh_marker_stakes"),
+    (-228.0, 112.0, "marsh_heron_totem"), (-262.0, 146.0, "marsh_wish_willow"),
+]
+SIGN_CLEAR = (-145.0, 442.0, 40.0)  # il mercatino del piccolo popolo sotto il ponte S02
+FLOATING = ("marsh_offering_basket", "marsh_offering_boats", "marsh_candle_raft")
 
 
 def scenery_pieces(h, taken):
@@ -602,6 +621,101 @@ def scenery_pieces(h, taken):
                               yaw + float(rng.uniform(-22, 22)), wet)
                 walked += SCENERY_EVERY
             walked -= length
+
+    def put_sign(piece, x, z, yaw):
+        floating = piece in FLOATING
+        y = sample_height(h, x, z)
+        if math.hypot(x - SIGN_CLEAR[0], z - SIGN_CLEAR[1]) < SIGN_CLEAR[2]:
+            return False
+        if (floating and y - WATER_Y > -0.15) or (not floating and not -0.7 <= y - WATER_Y):
+            return False
+        if any(math.hypot(x - a, z - b) < min(r, 2.0) for a, b, r in kept):
+            return False
+        kept.append((x, z, 2.0))
+        out.append(dict(piece=piece, x=round(x, 2), y=round(WATER_Y if floating else max(y, WATER_Y) - 0.04, 2),
+                        z=round(z, 2), yaw=round(yaw, 2), sy=1.0, solid=not floating, lift=0.0, pitch=0.0, doors=[]))
+        return True
+
+    for x, z, piece in SIGN_SPOTS:
+        # se il punto e' del terreno sbagliato, cerca li' attorno
+        for dx, dz in [(0, 0)] + [(r * math.cos(k * 0.8), r * math.sin(k * 0.8)) for r in (2.5, 5.0, 8.0) for k in range(8)]:
+            if road_gap(x + dx, z + dz) >= 1.6 and put_sign(piece, x + dx, z + dz, float(rng.uniform(-180, 180))):
+                break
+    count, side, walked = 0, 1, 12.0
+    for name in ("shore_road", "archive_road", "woods_path", "ford_road", "cutwoods_boardwalk", "deer_trail"):
+        pts = PATHS[name]["pts"]
+        for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+            length = math.hypot(bx - ax, bz - az)
+            ux, uz = (bx - ax) / length, (bz - az) / length
+            while walked < length:
+                off = 3.6 * side
+                x, z = ax + ux * walked - uz * off, az + uz * walked + ux * off
+                v = SCENERY_VILLAGE
+                if not (v[0] <= x <= v[1] and v[2] <= z <= v[3]) and road_gap(x, z) >= 3.0:
+                    if put_sign(SIGN_ROAD[count % len(SIGN_ROAD)], x, z, math.degrees(math.atan2(-uz, ux)) + (180.0 if side > 0 else 0.0)):
+                        count, side = count + 1, -side
+                walked += SIGN_EVERY
+            walked -= length
+    return out
+
+
+# ------------------------------------------------- oggetti del villaggio (tavole 88-91 e 95)
+VILLAGE_CRAFTS = ("marsh_fish_stall", "marsh_cook_pot", "marsh_eel_rack", "marsh_net_frame",
+                  "marsh_drying_line", "marsh_basket_stack", "marsh_barrel_table", "marsh_pantry",
+                  "marsh_tool_rack", "marsh_work_bench", "marsh_herb_stand", "marsh_chest",
+                  "marsh_cloak_stand", "marsh_backpack", "marsh_cradle", "marsh_rugs")
+CRAFT_HALF = {"marsh_fish_stall": 1.3, "marsh_drying_line": 1.7, "marsh_net_frame": 1.3,
+              "marsh_eel_rack": 1.1, "marsh_barrel_table": 1.2, "marsh_cradle": 1.1}
+
+
+def village_crafts(h, taken):
+    """Banchi, cucine e panni nei vuoti fra le case: all'asciutto, mai su porte, strade o punti di gioco."""
+    rng = np.random.default_rng(8895)
+    spots = placed_spots()
+    houses = [(p["x"], p["z"]) for p in taken if p["piece"] in HOUSE_FRONT]
+    solid = []
+    for p in taken:
+        r = 8.5 if p["piece"] in HOUSE_FRONT else 3.2
+        solid.append((p["x"], p["z"], r))
+    solid += [(x, z, r - 1.0) for x, z, r in spots if r <= 6]
+    roads = [np.array(v["pts"], float) for v in PATHS.values()]
+
+    def road_gap(x, z):
+        best = 1e9
+        for pts in roads:
+            a, b = pts[:-1], pts[1:]
+            d = b - a
+            t = np.clip(((np.array([x, z]) - a) * d).sum(1) / (d * d).sum(1), 0.0, 1.0)
+            best = min(best, float(np.hypot(*(a + d * t[:, None] - (x, z)).T).min()))
+        return best
+
+    v = SCENERY_VILLAGE
+    free = []
+    for x in np.arange(v[0], v[1], 2.0):
+        for z in np.arange(v[2], v[3], 2.0):
+            near = min(math.hypot(x - a, z - b) for a, b in houses)
+            if not 8.5 <= near <= 13.5 or sample_height(h, x, z) - WATER_Y < 0.3 or road_gap(x, z) < 3.2:
+                continue
+            if abs(sample_height(h, x + 1.5, z) - sample_height(h, x - 1.5, z)) > 0.35:
+                continue
+            free.append((float(x), float(z), near))
+    order = rng.permutation(len(free))
+    out, k = [], 0
+    for i in order:
+        x, z, _ = free[i]
+        piece = VILLAGE_CRAFTS[k % len(VILLAGE_CRAFTS)]
+        half = CRAFT_HALF.get(piece, 0.9)
+        if any(math.hypot(x - a, z - b) < r + half for a, b, r in solid):
+            continue
+        # il fronte guarda la casa piu' vicina
+        hx, hz = min(houses, key=lambda q: math.hypot(x - q[0], z - q[1]))
+        yaw = math.degrees(math.atan2(hx - x, hz - z)) + 180.0 + float(rng.uniform(-25, 25))
+        out.append(dict(piece=piece, x=round(x, 2), y=round(ground_y(x, z) - 0.02, 2), z=round(z, 2),
+                        yaw=round(yaw, 2), sy=1.0, solid=True, lift=0.0, pitch=0.0, doors=[]))
+        solid.append((x, z, half + 1.6))
+        k += 1
+        if k >= 32:
+            break
     return out
 
 
@@ -1144,7 +1258,7 @@ def main():
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + scenery_pieces(h, built)), f, indent=1)
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + scenery_pieces(h, built + crafts)), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)

@@ -3,6 +3,26 @@
 class_name StillmereLevels
 extends RefCounted
 
+## Village goods: the ground around them is trodden bare, so the tall grass does not hide them.
+## The value is the length of the bare strip, along the width of the piece.
+const YARDS: Dictionary[String, float] = {
+	"marsh_eel_rack": 1.6,
+	"marsh_fish_stall": 1.8,
+	"marsh_cook_pot": 0.8,
+	"marsh_pantry": 0.8,
+	"marsh_tool_rack": 1.4,
+	"marsh_work_bench": 1.0,
+	"marsh_barrel_table": 1.4,
+	"marsh_herb_stand": 0.8,
+	"marsh_cradle": 1.4,
+	"marsh_chest": 0.6,
+	"marsh_basket_stack": 1.0,
+	"marsh_backpack": 0.4,
+	"marsh_net_frame": 1.8,
+	"marsh_cloak_stand": 0.4,
+	"marsh_drying_line": 2.6,
+	"marsh_rugs": 1.6,
+}
 const DIR := "res://assets/art/3d/environments/stillmere/"
 ## The alders of the kit give way to those of the marsh (TreeLibrary).
 const ALDER_PIECE := "stillmere_alder_a"
@@ -19,6 +39,36 @@ const CLEAR_MODULE := 3.0
 const CLEAR_HOUSE := 6.0
 ## The low walls of the shrine are mossy: rocks and ferns grow right against them (concept 03).
 const CLEAR_WALL: Dictionary[String, float] = {
+	"marsh_eel_rack": 3.0,
+	"marsh_fish_stall": 4.0,
+	"marsh_cook_pot": 3.4,
+	"marsh_pantry": 2.6,
+	"marsh_tool_rack": 2.8,
+	"marsh_work_bench": 2.8,
+	"marsh_barrel_table": 3.2,
+	"marsh_herb_stand": 2.8,
+	"marsh_cradle": 3.0,
+	"marsh_chest": 2.4,
+	"marsh_basket_stack": 2.6,
+	"marsh_backpack": 2.0,
+	"marsh_net_frame": 3.0,
+	"marsh_cloak_stand": 2.2,
+	"marsh_drying_line": 3.2,
+	"marsh_rugs": 3.0,
+	"marsh_lamp_hanging": 1.0,
+	"marsh_lamp_crook": 1.2,
+	"marsh_candle_raft": 0.6,
+	"marsh_fire_bowl": 1.6,
+	"marsh_post_notched": 0.8,
+	"marsh_heron_totem": 1.2,
+	"marsh_shell_chime": 1.0,
+	"marsh_marker_stakes": 0.9,
+	"marsh_tether_stump": 1.2,
+	"marsh_offering_basket": 1.0,
+	"marsh_offering_boats": 1.0,
+	"marsh_offering_box": 1.4,
+	"marsh_stone_cairn": 1.2,
+	"marsh_wish_willow": 1.4,
 	"marsh_retain_250": 1.2,
 	"marsh_crag": 3.6,
 	"marsh_step_slabs": 1.8,
@@ -41,6 +91,33 @@ const CLEAR_WALL: Dictionary[String, float] = {
 }
 ## Distance where the small scenery pieces stop being drawn; the ones left out read from afar.
 const SEEN_UNTIL: Dictionary[String, float] = {
+	"marsh_eel_rack": 140,
+	"marsh_fish_stall": 200,
+	"marsh_cook_pot": 130,
+	"marsh_pantry": 90,
+	"marsh_tool_rack": 130,
+	"marsh_work_bench": 90,
+	"marsh_barrel_table": 130,
+	"marsh_herb_stand": 140,
+	"marsh_cradle": 130,
+	"marsh_chest": 100,
+	"marsh_basket_stack": 100,
+	"marsh_backpack": 80,
+	"marsh_net_frame": 160,
+	"marsh_cloak_stand": 120,
+	"marsh_drying_line": 160,
+	"marsh_rugs": 80,
+	"marsh_lamp_crook": 130,
+	"marsh_candle_raft": 110,
+	"marsh_fire_bowl": 170,
+	"marsh_post_notched": 170,
+	"marsh_shell_chime": 150,
+	"marsh_marker_stakes": 170,
+	"marsh_tether_stump": 130,
+	"marsh_offering_basket": 120,
+	"marsh_offering_boats": 100,
+	"marsh_offering_box": 110,
+	"marsh_stone_cairn": 130,
 	"marsh_step_slabs": 140,
 	"marsh_stump_hollow": 150,
 	"marsh_loosestrife": 120,
@@ -177,6 +254,21 @@ static func deck_lines(path: String) -> Array:
 		var length: float = DECKS.get(String(entry["piece"]), 0.0)
 		if length > 0.0:
 			var half := Vector2(0.0, length * 0.5).rotated(-deg_to_rad(float(entry["yaw"])))
+			var at := Vector2(float(entry["x"]), float(entry["z"]))
+			lines.append([[at.x - half.x, at.y - half.y], [at.x + half.x, at.y + half.y]])
+	return lines
+
+
+## Strips of trodden ground beside the village goods, along the width of each piece.
+static func yard_lines(path: String) -> Array:
+	var lines := []
+	if not FileAccess.file_exists(path):
+		return lines
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for entry: Dictionary in data["pieces"]:
+		var length: float = YARDS.get(String(entry["piece"]), 0.0)
+		if length > 0.0:
+			var half := Vector2(length * 0.5, 0.0).rotated(-deg_to_rad(float(entry["yaw"])))
 			var at := Vector2(float(entry["x"]), float(entry["z"]))
 			lines.append([[at.x - half.x, at.y - half.y], [at.x + half.x, at.y + half.y]])
 	return lines

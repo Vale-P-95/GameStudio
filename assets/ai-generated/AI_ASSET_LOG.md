@@ -99,6 +99,7 @@ Legenda colonne:
 | `assets/art/concept/characters/wren/fantasy/wren_armi_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Tavola delle 8 famiglie di armi di Wren in stile fantasy medievale, riferimento look H (media 395b3352). Job f1beb178-18ae-44ca-b7d6-7b777c9d8653, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093747_f1beb178-18ae-44ca-b7d6-7b777c9d8653.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (armi). Ridotto a 2048 px, JPEG qualità 90 |
 | `assets/art/concept/characters/wren/fantasy/wren_outfit_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Wren nei 4 outfit (giacca rilegata, Fever, Water, Cold) in stile fantasy medievale, riferimento look H. Job 5cd44c8a-0bbd-4534-8a8d-21034d761134, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093749_5cd44c8a-0bbd-4534-8a8d-21034d761134.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (outfit). Ridotto a 2048 px, JPEG qualità 90 |
 | `assets/art/concept/characters/wren/fantasy/wren_oggetti_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Oggetti rapidi (esca, fumo, cetriolo, bende) e accessori da viaggio in stile fantasy medievale, riferimento look H. Job 3878135e-7dd3-4f66-8704-0b8f5ae90d06, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093749_3878135e-7dd3-4f66-8704-0b8f5ae90d06.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (oggetti). Didascalie generate per errore coperte a mano con la carta di fondo; ridotto a 2048 px, JPEG qualità 90 |
+| File di progetto `concept-flora-oggetti-2026-12-24/208…221-*.jpg` (14 tavole di flora e oggetti, 7 terre; da approvare) | Higgsfield, `muse_image_2_0` 2k (3,5 crediti) | [prompts/concept-flora-oggetti-2026-12-24.md](prompts/concept-flora-oggetti-2026-12-24.md) | 2026-12-24 | Piano Ultra, uso commerciale secondo i termini Higgsfield | Nessuna (conversione in JPEG) |
 
 | 2026-12-21 | The Landing, concept A (villaggio dal molo, alba nebbiosa) | Higgsfield seedream_5_5, job a0a3c63b-ac9b-4088-a002-063824e5f65b, ~1.5 crediti | `assets/art/concept/environments/stillmere-the-landing-concept.jpg` | Prompt completo in `assets/ai-generated/prompts/ambientazioni-the-landing-2026-12-21.md` |
 | 2026-12-21 | The Landing, concept B (tavola prop: casa su palafitte, torre storta, rastrelliera, barca di canne) | Higgsfield seedream_5_5, job c49330db-3daf-4f87-87cf-bed7f7232dc3, ~1.5 crediti | `assets/art/concept/environments/stillmere-landing-props-sheet.jpg` | Prompt completo nello stesso file |
@@ -741,3 +742,37 @@ FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both a
 PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
 ```
 | 2026-12-23 | Suoni del mantello al rovescio: richiamo delle luci false (anello) e rivelazione | Higgsfield seed_audio con immagine di riferimento (tavola 209), 3 job (seed_audio 8a23d9ee per il richiamo, mirelo_text_to_sfx_2 c9d31b09 per la rivelazione; 3cb226f8 scartato perché lungo e senza gli eventi) | `audio/sfx/sfx_false_lights_loop_01.wav`, `sfx_turned_cloak_reveal_01.wav`; prompt in `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` |
+| 2026-12-23 | Nuovi vestiti di base di Wren: due tavole, sei proposte (fronte, lato, retro, dettagli) | Higgsfield muse_image_2_0 2k 1:1, job dfa47d82 e 70d1f4db, 0,50 crediti | `assets/art/concept/characters/wren/vestiti-base/` | Prompt completi in `assets/ai-generated/prompts/wren-vestiti-base-2026-12-23.md`; riferimento: corpo nuovo (proporzioni H) e volto. Approvate entrambe da Valerio (23/12) |
+| 2026-12-23 | Viste pulite per il nuovo Wren 3D: corpo base e vestito 1 (fronte, sinistra, retro, destra) | Higgsfield seedream_5_5 4K 21:9, job 350e4bbb (corpo) e da96b961 (vestito 1), 5 crediti | base dei modelli 3D, non spedite nel gioco | Prompt completi e aggiunte in `assets/ai-generated/prompts/wren-nuovo-3d-viste-2026-12-23.md` |
+
+### Sei suoni rifatti, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_sawmill_saw_01..02` | One person sawing a thick log with a large hand saw, long even strokes, back and forth. Dry, close, seamless loop, no music, no voices. |
+| `amb_sawmill_flume_01..02` | A steady stream of water running along a wooden gutter, soft even gurgle. Seamless loop, no music, no voices. |
+| `amb_room_weaver_01` | A quiet room where someone weaves by hand: soft wooden clack, then threads sliding, unhurried. Seamless loop, no music, no voices. |
+| `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
+| `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
+| `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
+
+### Animali, luoghi nuovi e Sentina, scelti il 24/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_little_market_01..02` | A tiny market under a wooden bridge: very small coins clinking, little wooden bowls set down, slow water lapping the posts. Quiet, seamless loop, no music, no voices. |
+| `amb_stump_clearing_01` | A quiet mossy forest clearing with old tree stumps: now and then tiny wooden tapping and a small cloth flapping on a line. Seamless loop, very soft, no music, no voices. |
+| `amb_brook_pools_01..02` | A forest brook spilling gently from a small pool to another, clear soft gurgling water. Seamless loop, no birds, no music, no voices. |
+| `amb_sentina_wheel_01` | A gigantic wooden water wheel turning slowly in a stone underground hall, deep groaning axle, heavy buckets of water pouring, long echo. Seamless loop, no music, no voices. |
+| `amb_sentina_wheel_runaway_01` | A huge wooden wheel spinning out of control in a stone hall, fast violent thudding paddles and churning water. Seamless loop, no music, no voices. |
+| `sfx_wildlife_hen_01..02` | A farm hen clucking softly twice while pecking, natural close field recording, no music, no other animals. |
+| `sfx_wildlife_duck_01` | A mallard duck giving two short natural quacks on a pond, close field recording, no music. |
+| `sfx_wildlife_frog_01..02` | One frog croaking once, clear and natural, close field recording at a marsh edge, no music. |
+| `sfx_wildlife_bird_01..02` | A small songbird singing one short bright phrase from a low branch, natural field recording, no music. |
+| `sfx_wildlife_hare_01..02` | A hare bounding away through dry grass, three quick soft thumps and a rustle, dry close recording, no music. |
+| `sfx_wildlife_trout_01..02` | A small fish jumping in a calm stream, one little plip splash, close recording, no music. |
+| `sfx_wildlife_dragonfly_01` | A dragonfly hovering and darting past close by, soft dry wing buzz, natural, no music. |
+| `sfx_moss_door_01..02` | A very small wooden door opening with one tiny creak and a soft latch click, dry close recording, no music. |
+| `sfx_sentina_water_rise_01` | Water rising fast inside a stone chamber, a swelling rush filling the room, echo, no music, no voices. |
+| `sfx_sentina_gate_01..02` | A heavy wooden sluice gate grinding open, iron chain pulling through a ring, stone echo, no music, no voices. |
+| `sfx_sentina_handwheel_01` | A large iron hand wheel turned a half turn, rusty squeal and two ratchet clacks, dry close, no music. |
+| `sfx_sentina_brake_peg_01` | A thick oak brake peg snapping under enormous load, one huge wooden crack with a short echo, no music. |
+| `sfx_sentina_vent_01` | A stone vent opening and releasing damp marsh gas, long low hiss fading out, echo, no music. |

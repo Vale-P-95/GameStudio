@@ -7,9 +7,13 @@ extends CanvasLayer
 signal closed
 ## The player asked the guides of the refuge to travel.
 signal travel_requested
+## The player wants to choose the weapons to carry.
+signal weapons_requested
 
 ## True when another refuge can be reached from here.
 var can_travel := false
+## True when the rack holds something to choose from.
+var can_choose_weapons := false
 
 var _stores: Stores
 var _catalog: ItemCatalog
@@ -98,6 +102,11 @@ func cycle_slot(slot: int) -> void:
 	_refresh()
 
 
+## Gives the focus back to the page when a sheet over it closes.
+func focus_close() -> void:
+	_close.grab_focus()
+
+
 func _build() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.0, 0.0, 0.0, 0.35)
@@ -138,6 +147,12 @@ func _build() -> void:
 		skills.text = tr("UI.SKILLS.OPEN")
 		skills.pressed.connect(open_skills)
 		list.add_child(skills)
+	if can_choose_weapons:
+		var weapons := Button.new()
+		weapons.text = tr("UI.ARMS.OPEN")
+		weapons.pressed.connect(weapons_requested.emit)
+		UiSounds.click(weapons)
+		list.add_child(weapons)
 	if can_travel:
 		var travel := Button.new()
 		travel.text = tr("UI.TRAVEL.OPEN")
