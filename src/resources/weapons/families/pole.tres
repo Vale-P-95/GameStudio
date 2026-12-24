@@ -26,3 +26,4 @@ dodge_move = ExtResource("10_sweep")
 counter_move = ExtResource("11_counter")
 page_strike_move = ExtResource("12_page")
 trail_span = Vector2(1.25, 1.75)
+stow_lift = 0.06
