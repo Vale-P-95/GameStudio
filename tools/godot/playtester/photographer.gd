@@ -17,6 +17,8 @@ const STANDS := [
 	[0.0, 2.0, 5.0],
 ]
 const SETTLE := 6
+## Nearer than this the camera would look at its own feet (m).
+const TOO_NEAR := 1.0
 ## On a software card: fewer frames, and nothing far away.
 const DRAFT_SETTLE := 2
 const DRAFT_FAR := 90.0
@@ -57,16 +59,55 @@ func shoot(findings: Array, folder: String, most: int) -> void:
 		if _world.player != null:
 			_world.player.global_position = at + Vector3.UP * 0.05
 		mark.global_position = at + Vector3.UP * 2.3
+		var room := _open_room(camera, finding["details"])
 		await _tree.physics_frame
-		_stand(camera, at)
+		if (finding["details"] as Dictionary).has("photo_from"):
+			_stand_at(camera, finding["details"])
+		else:
+			_stand(camera, at)
 		for i in settle:
 			await _tree.process_frame
 		await RenderingServer.frame_post_draw
 		var photo := "foto/difetto_%03d.jpg" % finding["id"]
 		_tree.root.get_texture().get_image().save_jpg("%s/%s" % [folder, photo], 0.85)
 		finding["photo"] = photo
+		if room != null:
+			camera.environment = null
+			room.queue_free()
 		print("photo %d of %d" % [finding["id"], mini(most, findings.size())])
 	mark.queue_free()
+
+
+## The room of a defect found indoors, built again where it was: it exists only while Wren is in it.
+func _open_room(camera: Camera3D, details: Dictionary) -> InteriorRoom:
+	if not details.has("origin"):
+		return null
+	var room := InteriorRoom.new()
+	room.position = _vector(details["origin"])
+	_world.add_child(room)
+	if not room.build(StringName(String(details["room"])), InteriorRoom.load_data()):
+		room.queue_free()
+		return null
+	var air := room.get_node_or_null("Environment") as WorldEnvironment
+	if air != null:
+		camera.environment = air.environment
+		room.remove_child(air)
+		air.queue_free()
+	return room
+
+
+## The place the check itself chose for the photo.
+func _stand_at(camera: Camera3D, details: Dictionary) -> void:
+	var eye := _vector(details["photo_from"])
+	var target := _vector(details["photo_at"])
+	if eye.distance_to(target) < TOO_NEAR:
+		eye += Vector3(1.0, 1.0, 1.0)
+	camera.global_position = eye
+	camera.look_at(target, Vector3.UP)
+
+
+static func _vector(at: Array) -> Vector3:
+	return Vector3(at[0], at[1], at[2])
 
 
 func _stand(camera: Camera3D, at: Vector3) -> void:

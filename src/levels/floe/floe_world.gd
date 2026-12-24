@@ -259,9 +259,9 @@ func _physics_process(delta: float) -> void:
 	if player == null or terrain == null:
 		return
 	var at := player.global_position
-	if at.y > layout.water_level() - COLD_DEPTH:
+	if is_indoors() or at.y > layout.water_level() - COLD_DEPTH:
 		_cold_time = 0.0
-		if at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
+		if not is_indoors() and at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
 			_last_dry = at
 		return
 	# The edge of the ice is too high to climb from the water, and the sea is deadly cold.

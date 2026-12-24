@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 const FindingBook := preload("res://tools/godot/playtester/finding_book.gd")
 const Track := preload("res://tools/godot/playtester/track.gd")
 const ReportWriter := preload("res://tools/godot/playtester/report_writer.gd")
+const MasterList := preload("res://tools/godot/playtester/master_list.gd")
 
 
 func _corner() -> Track:
@@ -89,3 +90,23 @@ func test_track_finds_where_the_line_comes_back_on_itself() -> void:
 	assert_float(track.turn_after(7.0, 1.6)).is_equal_approx(8.0, 0.001)
 	assert_float(track.turn_after(3.0, 1.6)).is_equal(INF)
 	assert_float(_corner().turn_after(9.0, 1.6)).is_equal(INF)
+
+
+func _run(land: String, spots: Array) -> Dictionary:
+	var book := FindingBook.new()
+	for spot: Vector3 in spots:
+		book.add("trappola", FindingBook.Severity.CRITICAL, spot, "fuori strada", "Non esce.")
+	book.add("avviso nel registro", FindingBook.Severity.MINOR, Vector3.ONE, "x", "Avviso.")
+	return {"land": land, "folder": "", "findings": book.ranked()}
+
+
+func test_master_list_tells_a_repeated_defect_once_for_each_land() -> void:
+	var runs: Array[Dictionary] = [
+		_run("floe", [Vector3(9, 0, 0), Vector3(50, 0, 0)]), _run("narrows", [Vector3(9, 0, 0)])
+	]
+	var rows := MasterList.rows_of(runs)
+	assert_int(rows.size()).is_equal(3)
+	assert_array(rows[0]["lands"]).is_equal(["floe"])
+	assert_array(rows[0]["places"]).has_size(2)
+	assert_array(rows[2]["lands"]).is_equal(["floe", "narrows"])
+	assert_str(MasterList.headline(rows)).starts_with("3 difetti diversi: 2 critici")

@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import gen_strait as g
+import gen_terraces as terraces
 from gen_strait import HALF, QUAY, SEA, SEED
 
 FRONT = 33.9                                                            # filo della banchina
@@ -236,6 +237,7 @@ def objects(ground, field, paths):
     scatter(["mountain_gorge_rock_a", "mountain_gorge_rock_b"], 150, 1.8, (0.5, 1.5), lambda p: sand(p) and foot(p), sunk=0.35)
     scatter(["mountain_gorge_rock_b"], 60, 1.2, (0.35, 0.8), lambda p: sand(p) and near(p), sunk=0.3)
     scatter(["mountain_gorge_rock_a", "mountain_gorge_rock_b"], 90, 2.0, (0.6, 1.7), reef, 0.0, "reef", 0.2)
+    terraces.objects(put)
     scatter(["basket", "barrel", "crate_empty"], 34, 0.7, (0.9, 1.1), lambda p: sand(p) and near(p), 0.8, sunk=0.05)
     # piante di costa sulle due rive vicine al paese, alghe sulla battigia e anemoni nelle pozze
     coast = lambda p: abs(p[0]) < 90 and -75 < p[1] < 135

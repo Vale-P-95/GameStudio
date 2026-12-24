@@ -295,7 +295,7 @@ func _physics_process(_delta: float) -> void:
 	if player == null or terrain == null:
 		return
 	var at := player.global_position
-	var level := water_surface_at(at.x, at.z)
+	var level := NAN if is_indoors() else water_surface_at(at.x, at.z)
 	var depth := level - height_at(at.x, at.z) if is_finite(level) else 0.0
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
