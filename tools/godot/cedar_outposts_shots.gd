@@ -11,6 +11,7 @@ const VIEWS := {
 	"erbolaria": [Vector3(-186, 7.5, 490), Vector3(-193, 0.5, 467), 62.0, "cedar_morning"],
 	"erbolaria_terra": [Vector3(-183, 4.0, 483), Vector3(-193, 1.0, 466), 60.0, "cedar_morning"],
 	"sorgente": [Vector3(-182, 2.6, 472), Vector3(-191, 0.4, 464), 65.0, "cedar_noon"],
+	"piattaforma": [Vector3(-190, 4.0, 436), Vector3(-196, 3.8, 420), 62.0, "cedar_morning"],
 	"nuclei_alto": [Vector3(-168, 48, 494), Vector3(-204, 0, 446), 58.0, "11.0"],
 }
 
