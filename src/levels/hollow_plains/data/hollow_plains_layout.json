@@ -29297,8 +29297,6 @@
   {"k": "patched_washing", "x": -31.9, "z": 327.9, "yaw": 227, "zone": "empty_village"},
   {"k": "patched_washing", "x": 224.8, "z": -126.5, "yaw": 329, "zone": "dry_stream"},
   {"k": "stall_food", "x": -57.0, "z": 268.7, "yaw": 6, "zone": "empty_village"},
-  {"k": "cushions_sacks", "x": -66.8, "z": 296.1, "yaw": 62, "zone": "empty_village"},
-  {"k": "cushions_sacks", "x": -58.2, "z": 306.4, "yaw": 194, "zone": "empty_village"},
   {"k": "cushions_sacks", "x": 237.7, "z": -78.2, "yaw": 251, "zone": "dry_stream"},
   {"k": "low_bed", "x": -51.4, "z": 264.6, "yaw": 343, "zone": "empty_village"},
   {"k": "low_bed", "x": 187.5, "z": -79.9, "yaw": 107, "zone": "dry_stream"},
