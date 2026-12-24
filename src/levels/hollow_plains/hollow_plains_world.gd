@@ -147,6 +147,7 @@ func _build_level_content() -> void:
 		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
+	RottenBoard.build(objects, layout.data.get("rotten_boards", []), LAYER_PLAYER_BODY)
 	_add_land_bed()
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)

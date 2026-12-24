@@ -7,7 +7,24 @@ extends GdUnitTestSuite
 const MAX_STEP := 100.0
 const RANGE := "res://src/levels/test_range/blade_range.tscn"
 
+
+## Keeps the pose as it goes to the screen: the last modifier of the skeleton.
+## Read from outside, the skeleton gives the pose before its modifiers, which
+## is not what is drawn (the inertial blend carries every change of clip).
+class Probe:
+	extends SkeletonModifier3D
+	var shown: Array[Quaternion] = []
+	var bones: Array[int] = []
+
+	func _process_modification_with_delta(_delta: float) -> void:
+		shown.clear()
+		for bone in bones:
+			var pose := get_skeleton().get_bone_global_pose(bone)
+			shown.append(pose.basis.get_rotation_quaternion())
+
+
 var _runner: GdUnitSceneRunner
+var _probe: Probe
 var _player: Player
 var _rig: Skeleton3D
 var _bones: Array[int] = []
@@ -26,14 +43,14 @@ func before_test() -> void:
 		var finger := bone.contains("thumb") or bone.contains("f_")
 		if bone.begins_with("DEF-") and not finger:
 			_bones.append(i)
+	_probe = auto_free(Probe.new())
+	_probe.bones = _bones
+	_rig.add_child(_probe)
 	await PhysicsTicks.run(self, 30)
 
 
 func _poses() -> Array[Quaternion]:
-	var result: Array[Quaternion] = []
-	for bone in _bones:
-		result.append(_rig.get_bone_global_pose(bone).basis.get_rotation_quaternion())
-	return result
+	return _probe.shown.duplicate()
 
 
 ## The largest turn of any bone between two ticks while `ticks` go by, with
