@@ -76,7 +76,7 @@ Secondo giro grafico (23/12, tavole 35 e 37):
 - pinnacoli con pini e vecchi ponti nel mare di nuvole (`far_spires.gd`, posizioni in `eight_vales_far.json`);
 - oggetti di scena variati accanto a case e sentieri: rastrelliere, ceste, covoni, legna, lanterne, fioriere (`vale_props.gd`, posizioni in `eight_vales_props.json`). Non hanno collisione.
 
-Terzo giro (23/12, tavole 136-149): 55 modelli Blender del kit del villaggio (`eight_signs.py`, `eight_goods.py`, `eight_land.py`, `eight_green.py`), con collisione dove serve. Sono piazzati da `place_props.py` (scrive `props_placed.json`), fuori dalla gola per non pesare lì; l'arco di roccia fa da porta della valle. Dalle vedute 150-153 mancano ancora: la fortezza sulla vetta, le ringhiere rosse, le catene sui paletti e i tratti innevati.
+Terzo giro (23/12, tavole 136-153): modelli Blender del kit del villaggio (`eight_signs.py`, `eight_goods.py`, `eight_land.py`, `eight_green.py`, `eight_edge.py`), con collisione dove serve. Sono piazzati da `place_props.py` (scrive `props_placed.json`), fuori dalla gola per non pesare lì; l'arco di roccia sta di lato rispetto al sentiero, verso la valle. Dalle vedute 150-153 sono entrati la fortezza sulla vetta (`far_spires.gd`), le ringhiere rosse, i paletti con catena e qualche chiazza di neve. Restano da migliorare: le pietre dell'arco, ancora sfaccettate e scure, e la neve, ancora poca.
 
 ## 5. Verifiche
 
