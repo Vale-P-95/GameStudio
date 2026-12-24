@@ -776,3 +776,31 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `sfx_sentina_handwheel_01` | A large iron hand wheel turned a half turn, rusty squeal and two ratchet clacks, dry close, no music. |
 | `sfx_sentina_brake_peg_01` | A thick oak brake peg snapping under enormous load, one huge wooden crack with a short echo, no music. |
 | `sfx_sentina_vent_01` | A stone vent opening and releasing damp marsh gas, long low hiss fading out, echo, no music. |
+
+### Luoghi nuovi, tre creature e armi, scelti il 24/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_orchard_village_01` | Light dry wind through an abandoned fruit orchard, rustling leaves, an old linen sheet flapping now and then. Seamless loop, no birds, no music, no voices. |
+| `amb_city_canal_01..02` | A stone city canal with moored wooden barges: slow water slapping hulls, a soft wooden bump, a rope creaking. Seamless loop, no music, no voices. |
+| `amb_peat_bog_01` | A quiet peat bog: thick slow mud bubbles popping now and then, faint wet squelch, light wind. Seamless loop, no music, no voices. |
+| `amb_lock_house_01` | Water pushing and trickling through an old wooden lock gate, steady splashing, timber creaking softly. Seamless loop, no music, no voices. |
+| `amb_narrows_wreck_01..02` | A broken wooden shipwreck on rocks: deep timber groaning, water sucking in and out of the hull. Seamless loop, no gulls, no music, no voices. |
+| `sfx_drowned_bell_01..02` | One deep old church bell tolling once far away across a lake, muffled, long soft tail, no music. |
+| `sfx_moss_woman_voice_01` | A very old small woman giving a short soft wordless murmur, shy and dry like rustling leaves, close, no music. |
+| `sfx_moss_woman_step_01` | Soft moss and dry twigs rustling as a small creature shuffles with a bark basket creaking on its back, dry close, no music. |
+| `sfx_domovoj_voice_01` | A gruff little old man giving one low satisfied wordless grumble, warm and short, close, no music. |
+| `sfx_domovoj_step_01..02` | Small heavy bare feet padding four quick steps across old creaky floorboards, dry indoor close, no music. |
+| `sfx_klabautermann_knock_01..02` | Three muffled wooden mallet knocks from deep inside a ship hull, hollow, slow, no music, no voice. |
+| `sfx_weapon_blade_draw_01..02` | A short sword drawn quickly from a leather scabbard, one soft steel slide. Dry close, instant, no music. |
+| `sfx_weapon_blade_stow_01` | A short sword slid back into a leather scabbard with a soft final click. Dry close, no music. |
+| `sfx_weapon_twin_draw_01..02` | Two small daggers pulled at once from two leather sheaths, quick double steel whisper. Dry close, instant, no music. |
+| `sfx_weapon_twin_stow_01..02` | Two small daggers pushed back into two leather sheaths, soft double slide and tap. Dry close, no music. |
+| `sfx_weapon_maul_draw_01` | A very heavy iron banded maul heaved off the back, leather strap strain and a low heft. Dry close, no music. |
+| `sfx_weapon_maul_stow_01` | A very heavy iron banded maul settled onto a leather back harness, one dull heavy thunk. Dry close, no music. |
+| `sfx_weapon_flail_draw_01` | A wooden flail pulled from a belt loop, short chain links jingling once. Dry close, instant, no music. |
+| `sfx_weapon_flail_stow_01` | A wooden flail tucked back into a belt loop, chain links settling with a small wooden knock. Dry close, no music. |
+| `sfx_weapon_bow_stow_01` | A wooden short bow slung back over the shoulder, soft wood and cloth brush. Dry close, no music. |
+| `sfx_weapon_crossbow_draw_01` | A wooden crossbow unslung from the back, stock knocking a strap buckle. Dry close, no music. |
+| `sfx_weapon_crossbow_stow_01` | A wooden crossbow slung onto the back, soft wooden bump and leather strap. Dry close, no music. |
+| `sfx_weapon_sling_draw_01` | A leather sling pulled from a belt and a stone dropped into its pouch. Dry close, instant, no music. |
+
