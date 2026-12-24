@@ -1,0 +1,25 @@
+{
+ "name": "tree_fantree_a",
+ "lods": [
+  {
+   "bark_tris": 3856,
+   "leaf_tris": 9396,
+   "bytes": 753216
+  },
+  {
+   "bark_tris": 1242,
+   "leaf_tris": 3536,
+   "bytes": 353232
+  },
+  {
+   "bark_tris": 360,
+   "leaf_tris": 672,
+   "bytes": 73820
+  }
+ ],
+ "size_m": [
+  11.19,
+  10.19,
+  13.21
+ ]
+}

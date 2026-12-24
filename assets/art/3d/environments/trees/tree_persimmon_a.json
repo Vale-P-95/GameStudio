@@ -1,0 +1,25 @@
+{
+ "name": "tree_persimmon_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2432,
+   "bytes": 107568
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 634,
+   "bytes": 34492
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 250,
+   "bytes": 13784
+  }
+ ],
+ "size_m": [
+  3.13,
+  2.3,
+  4.37
+ ]
+}
