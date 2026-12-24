@@ -57,3 +57,10 @@ Ogni scala sale 3,25 m su 7,8 m, come quelle del porto. I parapetti chiudono i c
 4. Wren va dal porto all'osservatorio a piedi, e dal gradone a 25,6 m alla terrazza a 32,1 m col montacarichi.
 
 I criteri 1-3 sono in `tests/unit/levels/test_narrows_terraces.gd`; il 4 si verifica in gioco.
+
+## 6. Prossimi passi (annotati il 24/12/2026, non iniziati)
+
+1. Terrazza delle vele fitta come nella tavola: fila di case e botteghe addossate alla rupe, portici e interni aperti.
+2. Pini contorti dal vento al posto degli abeti vicino ai cigli.
+3. Osservatorio a padiglione aperto con la ruota del cannocchiale (tavola 4), in alternativa alla torre a cupola.
+4. Prova del montacarichi con Wren guidata a mano e misura delle prestazioni sul PC.
