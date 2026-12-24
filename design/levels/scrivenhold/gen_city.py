@@ -115,6 +115,11 @@ def avenue(p):
             p.put("hold_kerb_400", -3.2, z, 0, y)
             p.put("hold_kerb_400", 7.0, z, 180, y)
     p.put("hold_canal_mouth", XC, 88, 180, 0)
+    # tavola 207: l'acquedotto scavalca il viale, le mescite con le tende rosse stanno sotto le case di destra
+    p.put("hold_aqueduct", XS, 36.2, 0, terrace(36.2))
+    for i, z in enumerate((68, 60, 45, 37, 13)):             # non davanti agli androni (z 76 e 28)
+        p.put("hold_tavern_" + "ab"[i % 2], XE - 0.05, z, -90, terrace(z))
+    warm = [(XE - 1.1, z) for z in (68, 60, 45, 37, 13)] + [(XS - 6.2, 38.0), (XS + 6.2, 38.0)]  # mescite e pile
     # tavola 204: chiatte sull'acqua, lampioni sulla riva ovest e paletti lungo il parapetto
     quay = []
     for i, z in enumerate((79, 62, 44, 28, 13)):                             # lontane da ponti e chiuse
@@ -148,7 +153,7 @@ def avenue(p):
     p.put("hold_handcart", 10.9, 68, 200)
     p.put("crate_empty", 11.5, 43.4, 30)
     p.put("barrel", 11.6, 44.6, 0)
-    return lamps + quay
+    return lamps + quay + warm
 
 
 def archive_yard(p):
