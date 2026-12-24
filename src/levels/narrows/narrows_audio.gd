@@ -28,6 +28,7 @@ var _players: Dictionary[String, AudioStreamPlayer3D] = {}
 var _places: Dictionary[String, Array] = {}
 var _waits: Dictionary[String, float] = {}
 var _night := false
+var _wreck: LandSpot
 var _clock: DayNightCycle
 
 
@@ -54,6 +55,10 @@ func setup(data: Dictionary, height_at: Callable, water_level: float) -> void:
 			winds += 1
 			var at := Vector3(float(poi["x"]), float(poi["y"]) + 6.0, float(poi["z"]))
 			_add_loop("cliff_wind", winds, at, 10.0, 70.0)
+	for piece: Dictionary in data["objects"]:
+		if piece["k"] == "coast_wreck":
+			var at := Vector3(float(piece["x"]), float(piece["y"]) + 1.5, float(piece["z"]))
+			_wreck = _add_loop("wreck", 1, at, 5.0, 40.0)
 	for voice: String in VOICES:
 		_add_voice(voice, data["objects"])
 
@@ -100,6 +105,12 @@ func set_night(night: bool) -> void:
 	for spot in _shore:
 		spot.stream = bed
 		spot.play(randf() * bed.get_length())
+	if _wreck != null:
+		# The hulk has its own creak by night.
+		var hulk: AudioStreamOggVorbis = load(BED % ["wreck", 2 if night else 1])
+		hulk.loop = true
+		_wreck.stream = hulk
+		_wreck.play(randf() * hulk.get_length())
 
 
 func _find_clock() -> void:
