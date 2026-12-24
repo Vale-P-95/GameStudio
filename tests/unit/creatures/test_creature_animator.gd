@@ -29,6 +29,48 @@ func test_scale_stays_readable() -> void:
 	assert_float(CreatureAnimator.locomotion_scale(&"Idle", 3.0, 1.2, 4.0)).is_equal(1.0)
 
 
+func test_turning_on_the_spot_moves_the_feet() -> void:
+	# 2 rad/s with the feet 0.9 m from the axis: they walk 1.8 m of arc a second.
+	assert_float(CreatureAnimator.feet_speed(0.0, 2.0, 0.9, 2.6)).is_equal_approx(1.8, 0.001)
+
+
+func test_a_fast_turn_walks_and_does_not_run() -> void:
+	var speed := CreatureAnimator.feet_speed(
+		0.0, 6.0, 0.9, CreatureAnimator.run_threshold(1.2, 4.0)
+	)
+	assert_str(String(CreatureAnimator.locomotion_clip(speed, 0.15, 1.2, 4.0))).is_equal("Walk")
+
+
+func test_turning_while_running_keeps_the_run() -> void:
+	assert_float(CreatureAnimator.feet_speed(5.0, 6.0, 0.9, 2.6)).is_equal(5.0)
+
+
+## The feet cover the ground at every pace the creature really uses: patrol,
+## chase, and both again with the posture cracked.
+func test_feet_keep_up_with_the_body() -> void:
+	for id: String in ["hodag", "kappa", "humbaba", "tarantasio"]:
+		var scene := load("res://src/gameplay/creatures/%s/%s.tscn" % [id, id]) as PackedScene
+		var creature := auto_free(scene.instantiate()) as Creature
+		var feet := creature.get_node("CreatureAnimator") as CreatureAnimator
+		for pace: float in [1.0, Creature.CRACKED_PACE]:
+			for speed: float in [creature.data.walk_speed * pace, creature.data.run_speed * pace]:
+				var clip := CreatureAnimator.locomotion_clip(
+					speed, feet.idle_threshold, feet.walk_speed, feet.run_speed
+				)
+				var natural := feet.walk_speed if clip == &"Walk" else feet.run_speed
+				var covered := (
+					natural
+					* CreatureAnimator.locomotion_scale(
+						clip, speed, feet.walk_speed, feet.run_speed
+					)
+				)
+				(
+					assert_float(covered)
+					. override_failure_message("%s a %.2f m/s copre %.2f" % [id, speed, covered])
+					. is_equal_approx(speed, 0.05)
+				)
+
+
 func test_attack_contact_lands_at_end_of_windup() -> void:
 	# 2 s clip, contact at 40 % (0.8 s), windup 0.4 s: play twice as fast.
 	assert_float(CreatureAnimator.attack_scale(2.0, 0.4, 0.4)).is_equal_approx(2.0, 0.001)

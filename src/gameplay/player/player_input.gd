@@ -9,6 +9,8 @@ class_name PlayerInput
 extends RefCounted
 
 const TAP_TIME := 0.2
+## Holding the switch button this long draws or puts away instead.
+const STOW_HOLD := 0.35
 
 var move := Vector2.ZERO
 var sprint := false
@@ -37,10 +39,13 @@ var tool_pressed := -1
 ## The bow gesture (a tale action for the kappa).
 var bow_pressed := false
 var switch_weapon_pressed := false
+## Draws the weapon or puts it away.
+var weapon_toggle_pressed := false
 var lock_on_pressed := false
 var lock_cycle := 0
 var _dodge_held_time := -1.0
 var _chorded := false
+var _switch_held_time := 0.0
 
 
 ## Reads the InputMap actions defined in project.godot.
@@ -63,7 +68,8 @@ func read_device(delta: float) -> void:
 	sling_pressed = Input.is_action_just_pressed("sling")
 	sling_held = Input.is_action_pressed("sling")
 	sling_ammo_pressed = Input.is_action_just_pressed("sling_ammo")
-	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
+	weapon_toggle_pressed = Input.is_action_just_pressed("weapon_toggle")
+	update_switch_button(Input.is_action_pressed("switch_weapon"), delta)
 	lock_on_pressed = Input.is_action_just_pressed("lock_on")
 	bow_pressed = Input.is_action_just_pressed("bow")
 	tool_pressed = -1
@@ -96,6 +102,20 @@ func _read_passage() -> void:
 			attack_heavy_pressed = false
 			attack_heavy_held = false
 	passage_pressed = Input.is_action_just_released("passage") and not _chorded
+
+
+## A tap of the switch button changes weapon on release; holding it draws or
+## puts away.
+func update_switch_button(held: bool, delta: float) -> void:
+	switch_weapon_pressed = false
+	if held:
+		var before := _switch_held_time
+		_switch_held_time += delta
+		if before < STOW_HOLD and _switch_held_time >= STOW_HOLD:
+			weapon_toggle_pressed = true
+	else:
+		switch_weapon_pressed = _switch_held_time > 0.0 and _switch_held_time < STOW_HOLD
+		_switch_held_time = 0.0
 
 
 ## Splits the shared dodge/sprint button into a tap (dodge) or hold (sprint).

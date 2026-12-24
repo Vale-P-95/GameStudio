@@ -56,3 +56,37 @@ func test_three_phase_thresholds() -> void:
 	assert_int(AttackSelector.phase_for(0.9, thresholds)).is_equal(1)
 	assert_int(AttackSelector.phase_for(0.5, thresholds)).is_equal(2)
 	assert_int(AttackSelector.phase_for(0.2, thresholds)).is_equal(3)
+
+
+func _next(attacks: Array[AttackData], last: AttackData, roll: float, draw: float) -> String:
+	return String(AttackSelector.next(attacks, 2.0, 1, {}, last, 0.65, roll, draw).id)
+
+
+func test_the_design_chain_comes_first() -> void:
+	var attacks := _attacks()
+	attacks[0].follow_ups = [&"sweep"]
+	assert_str(_next(attacks, attacks[0], 0.1, 0.0)).is_equal("sweep")
+
+
+func test_the_same_attack_never_comes_twice_while_another_reaches() -> void:
+	var attacks := _attacks()
+	for draw: float in [0.0, 0.5, 0.999]:
+		assert_str(_next(attacks, attacks[0], 0.9, draw)).is_equal("sweep")
+
+
+func test_the_draw_covers_every_attack_in_reach() -> void:
+	assert_str(_next(_attacks(), null, 0.9, 0.0)).is_equal("gore")
+	assert_str(_next(_attacks(), null, 0.9, 0.999)).is_equal("sweep")
+
+
+func test_a_lone_attack_may_repeat() -> void:
+	var lone: Array[AttackData] = [_attacks()[0]]
+	assert_str(_next(lone, lone[0], 0.1, 0.5)).is_equal("gore")
+
+
+func test_a_chain_on_cooldown_or_out_of_phase_is_skipped() -> void:
+	var attacks := _attacks()
+	attacks[0].follow_ups = [&"charge", &"sweep"]
+	assert_str(_next(attacks, attacks[0], 0.0, 0.0)).is_equal("sweep")
+	var next := AttackSelector.next(attacks, 2.0, 1, {&"sweep": 1.0}, attacks[0], 1.0, 0.0, 0.0)
+	assert_str(String(next.id)).is_equal("gore")

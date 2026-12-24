@@ -1,54 +1,24 @@
 {
- "source": "design/art/art-direction.md §9: aria chiara, verde giada, grigio ardesia, vermiglio, bianco neve; concept 04 e 06 (22/12/2026). L'orologio e' quello di Stillmere (D-056)",
+ "source": "design/art/art-direction.md \u00a79: aria chiara, verde giada, grigio ardesia, vermiglio, bianco neve; concept 04 e 06 (22/12/2026). L'orologio e' quello di Stillmere (D-056)",
  "atmosphere": {
   "vale_mist": {
-   "size": [
-    13,
-    6
-   ],
+   "size": [13, 6],
    "color": "#EAF4FA",
    "opacity": 0.2,
    "at": [
-    [
-     -2,
-     41,
-     123
-    ],
-    [
-     -6,
-     41,
-     125
-    ],
-    [
-     3,
-     41,
-     124
-    ],
-    [
-     -2,
-     49,
-     101
-    ],
-    [
-     -5,
-     49,
-     103
-    ],
-    [
-     2,
-     49,
-     102
-    ]
+    [-2, 41, 123],
+    [-6, 41, 125],
+    [3, 41, 124],
+    [-2, 49, 101],
+    [-5, 49, 103],
+    [2, 49, 102]
    ]
   }
  },
  "day_cycle": {
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
-  "noon_elevation": 46, "exposure": [
-   1.25,
-   0.95,
-   1.1
-  ],
+  "noon_elevation": 46,
+  "exposure": [1.2, 0.88, 1.1],
   "keys": [
    {
     "hour": 0,
@@ -145,7 +115,8 @@
    "vale_noon": 13.0,
    "vale_dusk": 17.8,
    "vale_night": 0.0
-  }
+  },
+  "fog_sun_scatter": 0.2
  },
  "presets": {
   "vale_dawn": {
@@ -165,19 +136,19 @@
    "energy": 2.6,
    "rot_x": -27,
    "rot_y": 45,
-   "ambient_color": "#6F88D0",
-   "ambient_energy": 0.46,
+   "ambient_color": "#9298BC",
+   "ambient_energy": 0.55,
    "fog_color": "#C6D2DC",
    "fog_density": 0.0004
   },
   "vale_noon": {
    "moment": 3,
-   "light_color": "#FFF0D2",
+   "light_color": "#FFE8C0",
    "energy": 2.1,
    "rot_x": -60,
    "rot_y": 5,
-   "ambient_color": "#90A8D0",
-   "ambient_energy": 0.55,
+   "ambient_color": "#8098C8",
+   "ambient_energy": 0.44,
    "fog_color": "#B4D0EA",
    "fog_density": 0.0003
   },

@@ -99,6 +99,7 @@ Legenda colonne:
 | `assets/art/concept/characters/wren/fantasy/wren_armi_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Tavola delle 8 famiglie di armi di Wren in stile fantasy medievale, riferimento look H (media 395b3352). Job f1beb178-18ae-44ca-b7d6-7b777c9d8653, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093747_f1beb178-18ae-44ca-b7d6-7b777c9d8653.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (armi). Ridotto a 2048 px, JPEG qualità 90 |
 | `assets/art/concept/characters/wren/fantasy/wren_outfit_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Wren nei 4 outfit (giacca rilegata, Fever, Water, Cold) in stile fantasy medievale, riferimento look H. Job 5cd44c8a-0bbd-4534-8a8d-21034d761134, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093749_5cd44c8a-0bbd-4534-8a8d-21034d761134.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (outfit). Ridotto a 2048 px, JPEG qualità 90 |
 | `assets/art/concept/characters/wren/fantasy/wren_oggetti_fantasy.jpg` | Higgsfield, modello seedream_5_5 (1,5 crediti) | Oggetti rapidi (esca, fumo, cetriolo, bende) e accessori da viaggio in stile fantasy medievale, riferimento look H. Job 3878135e-7dd3-4f66-8704-0b8f5ae90d06, https://d8j0ntlcm91z4.cloudfront.net/user_3Fu1G9MEjO0K7LUsw5kNmZDb0eA/hf_20261221_093749_3878135e-7dd3-4f66-8704-0b8f5ae90d06.png | 2026-12-21 | Piano Higgsfield a pagamento; concept | Prompt in `assets/ai-generated/prompts/wren-fantasy-2026-12-21.md` (oggetti). Didascalie generate per errore coperte a mano con la carta di fondo; ridotto a 2048 px, JPEG qualità 90 |
+| File di progetto `concept-flora-oggetti-2026-12-24/208…221-*.jpg` (14 tavole di flora e oggetti, 7 terre; da approvare) | Higgsfield, `muse_image_2_0` 2k (3,5 crediti) | [prompts/concept-flora-oggetti-2026-12-24.md](prompts/concept-flora-oggetti-2026-12-24.md) | 2026-12-24 | Piano Ultra, uso commerciale secondo i termini Higgsfield | Nessuna (conversione in JPEG) |
 
 | 2026-12-21 | The Landing, concept A (villaggio dal molo, alba nebbiosa) | Higgsfield seedream_5_5, job a0a3c63b-ac9b-4088-a002-063824e5f65b, ~1.5 crediti | `assets/art/concept/environments/stillmere-the-landing-concept.jpg` | Prompt completo in `assets/ai-generated/prompts/ambientazioni-the-landing-2026-12-21.md` |
 | 2026-12-21 | The Landing, concept B (tavola prop: casa su palafitte, torre storta, rastrelliera, barca di canne) | Higgsfield seedream_5_5, job c49330db-3daf-4f87-87cf-bed7f7232dc3, ~1.5 crediti | `assets/art/concept/environments/stillmere-landing-props-sheet.jpg` | Prompt completo nello stesso file |
@@ -307,14 +308,18 @@ Legenda colonne:
 | 2026-12-22 | fogli strappati e targhetta del kit | Higgsfield muse_image_2_0 2k, job 8bb328b9-f736-4f28-8018-8f6949d00440, 0,25 crediti | `assets/ui/kit/` (sheet_dialogue, page_menu, slip, ribbon_name) | Prompt completo in `assets/ai-generated/prompts/ui-kit-2026-12-22.md`. Ritagliati e ridotti: asset di gioco |
 | 2026-12-22 | ornamenti del kit (pennino, sottolineatura, cornice del ritratto, divisore, sigillo, edera) | Higgsfield muse_image_2_0 2k, job 11c48188-6e83-4966-9414-85d137a608be, 0,25 crediti | `assets/ui/kit/` | Prompt completo in `assets/ai-generated/prompts/ui-kit-2026-12-22.md`. Ritagliati e ridotti: asset di gioco |
 | 2026-12-22 | Strato di terreno lastricato di Hollow Plains (piazza e cortile) | Nessun credito: ricavato da `surface_hp_paving` con `tools/art/terrain_layer_from_surface.py` | `assets/art/environments/terrain/terrain_hp_paving_{albedo,normal}.png` | Stesso prompt della superficie di partenza. |
+| 2026-12-23 | Quattordici superfici condivise per le tavole 49-207 (legno di mare, corda, cuoio, ferro, bronzo, legno dipinto, tela rattoppata, giunco, tre rocce, muro di città, ghiaccio, osso) | Higgsfield muse_image_2_0 2k 1:1, 14 generazioni, 3,5 crediti; riferimento le tavole approvate | `painted/surface_*_muse.png`, finite in `surfaces/` (4096/2048 px, 30 varianti) con `shared_paintings.py`, `surface_materials.py`, `grade.py variants` | Prompt e job in `assets/ai-generated/prompts/surfaces-shared-muse-2026-12-23.md` |
 | 2026-12-22 | Tre tavole multivista dei paesani di Stillmere (Pim, uomo adulto, donna adulta) | Higgsfield muse_image_2_0 2k 16:9, job 775d1804-1528-407f-9035-fcc9445f92a9, d85fa21b-d8f4-4129-b87a-39e6d5324aa2, 5ff713f5-b1ac-4fad-8151-245ad3e2bb02, 0,75 crediti | `assets/art/concept/characters/paesani/{pim,uomo,donna}_tavola.jpg` | Prompt completi in `assets/ai-generated/prompts/paesani-2026-12-22.md`. Convertite in JPEG |
 | 2026-12-22 | Tre basi 3D dei paesani (da rifinire in Blender) | Higgsfield hunyuan3d_v3_1_image_to_3d, 500k facce, PBR, 4 viste, job 6abdbe05-3b46-4a24-a26d-b9bf0c02033c (Pim), e25d16a8-cd21-4040-892e-a5cc46e3c003 (uomo), c2953538-12cf-46d0-a9cb-891c43fa1185 (donna), 66 crediti | GLB grezzi fuori dal repo (cartella condivisa del progetto, `paesani/`) | Nessuna |
 | 2026-12-22 | Interni di Hollow Plains, seconda serie: otto ambienti in quattro tavole (granaio e cantina, bottaio e stanza del portale, campanile, sotterraneo e archivio del mastio) | Higgsfield muse_image_2_0 2k 16:9, 4 generazioni, 1 credito; job 705fd842-1c48-4dd0-b6b0-6dae042b2d54, 68066e93-ef1a-4fd0-9692-1f731ee8e874, 00b37074-b7e8-48e1-9dd4-5eb88f2a4ab1, 39b7bc88-a92b-45b4-a415-d4bcaa88be92 | `assets/art/concept/environments/hollow-plains-interni-9-granaio-cantina.jpg` … `hollow-plains-interni-12-mastio-sotterraneo.jpg` | Prompt completi, riferimenti e note in `assets/ai-generated/prompts/interni-hollow-plains-2026-12-22.md` |
 | 2026-12-22 | Kappa e Ḫumbaba: scheletro e clip nuovi | Nessuna generazione, 0 crediti: `tools/creature_pipeline/clip_incontri.py` sulle mesh già registrate | `assets/art/creatures/kappa/kappa_rigged.glb`, `assets/art/creatures/humbaba/humbaba_rigged.glb` | Sostituiscono i rig e le librerie Meshy del 21/12 (`assets/ai-generated/rigs/` e `<id>_clips.res`), tolti dal repository |
+| 2026-12-23 | Hodag, Tarantasio e Kappa: clip senza scatti ai piedi | Nessuna generazione, 0 crediti: `tools/creature_pipeline/animazione/applica_clip.py` sui GLB già registrati, che cambia solo le animazioni | `assets/art/creatures/hodag/hodag_rigged.glb`, `hodag_tired.glb`, `assets/art/creatures/tarantasio/tarantasio_rigged.glb`, `tarantasio_tired.glb`, `assets/art/creatures/kappa/kappa_rigged.glb` | Zampe di Hodag e Tarantasio in tutte le clip; per il Kappa solo `Run` |
+| 2026-12-23 | Hodag, Tarantasio, Kappa e Ḫumbaba: clip `TiredRun` (inseguire da sfiniti) | Nessuna generazione, 0 crediti: `applica_clip.py --aggiungi TiredRun`, che cambia solo le animazioni | `assets/art/creatures/hodag/hodag_tired.glb`, `assets/art/creatures/tarantasio/tarantasio_tired.glb`, `assets/art/creatures/kappa/kappa_rigged.glb`, `assets/art/creatures/humbaba/humbaba_rigged.glb` | Una clip in più per creatura, mesh e texture invariate |
 | 2026-12-22 | Terre mute e raccolta: 15 suoni (pianure, pioggia, tuoni, villaggi, ruscello, gola, raccolta) | ElevenLabs eleven_text_to_sound_v3, flow cnWQ8Bmp9XIxjbuYhDxd | `/mnt/project-files/audio/lotto-terre/originali/` | Prompt in `assets/ai-generated/prompts/audio-terre-2026-12-22.md`; versioni tenute da Valerio in `audio/ambience/` e `audio/sfx/`, loop con dissolvenza di 1 s e volume pareggiato (ffmpeg); interno di legno scartato |
 | 2026-12-22 | Wren, testa unica dal concept H: tavola multivista (fronte, sinistra, retro, destra, collo nudo) | Higgsfield seedream_5_5 4k 21:9, job 32b92184-3116-4c7a-a997-6df5e685076a, 2,5 crediti | `assets/art/concept/characters/wren/riferimenti-3d/tavola_multivista_testa.jpg` | Prompt completo in `assets/ai-generated/prompts/wren-testa-2026-12-22.md`; riferimenti media 523fe237 (primi piani del look H) e job 59d04766 (look H) |
 | 2026-12-22 | Wren, testa unica dal concept H: base 3D da quattro viste | Higgsfield hunyuan3d_v3_1_image_to_3d, 500k facce, PBR, job adcf1ea4-525f-44d5-ab5a-422b9ab4ac06, 22 crediti | base grezza fuori dal repo, rifinita negli outfit di `assets/art/3d/characters/wren/outfits/` | Viste ritagliate dalla tavola del job 32b92184; stesso file di prompt |
 | 2026-12-22 | Terreni della costa di Floe: neve portata dal vento, ghiaccio marino, neve calpestata | Higgsfield muse_image_2_0 2k 1:1, job 4d41152e, 4b79b264, 2a762f16, 0,75 crediti | `assets/art/environments/materials/painted/terrain_{snow,seaice,trodsnow}_muse.png`, finite in `assets/art/environments/terrain/terrain_{snow,seaice,trodsnow}_{albedo,normal}.png` (4096) | Prompt completi in `assets/ai-generated/prompts/terrain-floe-2026-12-22.md` |
+| 2026-12-23 | Roccia dei monti di Floe | Higgsfield muse_image_2_0 2k 1:1, job b28ae410, 0,25 crediti | `assets/art/environments/materials/painted/terrain_frostcliff_muse.png`, finita in `assets/art/environments/terrain/terrain_frostcliff_{albedo,normal}.png` (4096) | Prompt completo in `assets/ai-generated/prompts/terrain-floe-2026-12-22.md` |
 | 2026-12-22 | Interni di Hollow Plains, terza serie: dodici ambienti in sei tavole (sala dei capifamiglia e cantina, casa torre, casa nella collina, due torri, capanna, corte, ponte, gradoni, onda) | Higgsfield muse_image_2_0 2k 16:9, 6 generazioni, 1,5 crediti; job 95e9a8d5-f84b-43b7-a154-6e7908d8011b, 6c3f25fe-1329-4494-8322-dc8709e159db, 923dc5a4-ce61-4c73-be66-f6c93fb4d30c, f5ee976e-dc32-4234-bf89-81abb93abb8d, 2ee4d291-15bc-4f7e-921c-d3b3af601438, 9a4875f9-6022-44f8-ba1b-1d9230031232 | `assets/art/concept/environments/hollow-plains-interni-13-sala-capifamiglia-cantina.jpg` … `hollow-plains-interni-18-casa-gradoni-casa-onda.jpg` | Prompt completi e riferimenti in `assets/ai-generated/prompts/interni-hollow-plains-2026-12-22.md` |
 | 2026-12-22 | Arco di Wren: tavola con arco, due frecce, faretra, impugnatura, modo di portarlo e posa di tiro | Higgsfield muse_image_2_0 2k 16:9, job 4996fdf1-c135-46da-a8ab-9b1126f54422, 0,25 crediti | `assets/art/concept/characters/wren/fantasy/wren_arco_fantasy.jpg` | Prompt completo in `assets/ai-generated/prompts/wren-arco-2026-12-22.md`; riferimenti job f1beb178 (armi) e media 395b3352 (look H) |
 | 2026-12-22 | Video di riferimento per le pose della sequenza con le lame di Wren (guardia, tre colpi, passo indietro); non è nel gioco | Higgsfield seedance_2_0_mini, 720p, 5 s, senza audio, job 6e1f1c7a-6b87-4b9a-a245-2738bdd93532, immagine di partenza un render del gioco (media 0043e4d2-2787-4cbf-a15e-9baeccd3e2c5), 5 crediti | Nessun file nel repo: clip fatte a mano in `assets/art/3d/characters/wren/scripts/wren_blade_combat.py` | Motion-capture reference footage of the exact character in the start image: a slim young adult of average height (about 1.70 m, roughly 6.5 heads tall), short tousled dark brown hair, long cream-white split-tail coat with brown leather bracers, brown scarf, loose cream trousers, wrapped ankles, brown leather shoes, coiled rope and pouches at the hip, a curved hook blade slung on the back. The right hand grips a long slender curved pale jade-green sword by its wrapped handle, fist closed tightly around it at all times; the blade never leaves the hand, never changes length, never bends and is fully visible in every frame. The left hand is empty and used for balance. CAMERA: completely locked off, static tripod, no pan, no zoom, no cuts, no shake; full body from head to shoes always in frame with margin; three-quarter view as in the start image. BACKGROUND: the same flat neutral grey studio backdrop and even soft light, no scenery, no props, no effects, no motion trails, no particles, no text, no logos. PERFORMANCE, one continuous take, realistic weight and balance, smooth arcs, feet planted and stepping with intent, hips and shoulders leading each cut: (1) 0.0-0.6 s: settle into a ready fencing guard, right foot forward, knees soft, blade angled up toward the front, head up looking at the opponent off screen to the right. (2) 0.6-1.5 s: cut one, a clear wind-up with the blade drawn back over the right shoulder, weight on the back foot, then a fast diagonal slash from high right to low left while stepping forward, follow-through. (3) 1.5-2.4 s: cut two, a backhand slash returning from low left to high right, hips rotating the other way. (4) 2.4-3.4 s: cut three, a big committed horizontal sweep at waist height after a short coil, with a deep lunge. (5) 3.4-4.2 s: a quick low hop-step backwards to dodge, torso leaning away. (6) 4.2-5.0 s: recover smoothly into the same ready guard as at the start. Each strike has a readable anticipation, a sharp impact pose and a calm recovery; no floating feet, no sliding, no extra limbs, no deformation of hands or face. |
@@ -425,6 +430,10 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 | 2026-12-22 | Interni di Stillmere: quattordici ambienti in sette tavole (retaio e casa, cestaio e casa, barca-bottega, cantiere delle barche, sala dei barcaioli, casa della nonna di Pim, casa più antica, pescatore, torre di vedetta, ciabattino, affumicatoio e casa tonda) | Higgsfield muse_image_2_0 2k 16:9, 7 generazioni, 1,75 crediti; job f9f274b0-2f51-435f-a1cd-01ea8f2cfdce, a3c0d1b6-366c-4511-be23-e18eed107e30, 490f07ed-17e3-4e69-a0bb-86ccbaad1328, eef453f1-b123-4b6c-85f2-abc85b4463b1, 0b7a1ddc-fd0d-496d-ab6c-c47904378f38, e8c3f8d2-b92d-4f7d-8453-17ebfd71bbfc, f02b394f-fc1c-4191-b92b-61093fa93b83 | `assets/art/concept/environments/stillmere-interni-19-retaio-casa-sopra.jpg` … `stillmere-interni-25-affumicatoio-casa-tonda.jpg` | Prompt completi e riferimento in `assets/ai-generated/prompts/interni-stillmere-2026-12-22.md` |
 | 2026-12-22 | Interni della costa di Floe: avamposto della Cancelleria e ghiacciaia dei cacciatori in una tavola | Higgsfield muse_image_2_0 2k 16:9, 1 generazione, 0,25 crediti; job b4e1b09d-dd98-468b-b7d3-9386f0a5d4c6 | `assets/art/concept/environments/floe-interni-26-avamposto-ghiacciaia.jpg` | Prompt completo e riferimenti in `assets/ai-generated/prompts/interni-floe-2026-12-22.md` |
 
+### Video di riferimento per l'arco di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 720p, 5 s, 5 crediti (job `e4ae0b49-602a-43ae-a2cf-6972e59ed49b`, immagine di partenza `204093cb-d2fe-4aa2-8e8b-a079d8220270`). Solo riferimento per le pose scritte a mano in `wren_blade_combat.py`: il video non entra nel gioco. Termini: piano Higgsfield dell'utente, uso commerciale come da termini del servizio.
+- Prompt completo: "Motion-capture reference footage, ARCHERY SHOT CYCLE, of the exact character in the start image: a slim young adult of average height (about 1.70 m, roughly 6.5 heads tall), short tousled dark brown hair, brown scarf wrapped at the neck, long cream-white split-tail coat with buttons, brown leather bracers, loose cream trousers, ankles wrapped in cream cloth with brown straps, brown leather shoes, pouches and a shoulder strap, a quiver full of arrows and a curved hook blade carried on the back. The bow is a short wooden recurve hunting bow with a pale grip wrap and a single thin string; it stays in the LEFT hand for the whole clip, never changes hand, never changes length, never disappears, and its limbs flex only slightly when drawn. Arrows are drawn and loosed with the RIGHT hand only, one arrow, thin wooden shaft with small fletching, always straight and fully visible. CAMERA: completely locked off, static tripod, pure side view of the character's right side at waist height, long lens, no pan, no zoom, no cuts, no shake; the full body from hair to soles and the whole bow stay inside the frame with margin. The character faces screen right for the whole clip and aims at a target far off screen to the right. BACKGROUND: the same flat neutral grey studio backdrop and soft even light, no scenery, no floor texture, no props, no effects, no motion trails, no text, no logos, no motion blur. PERFORMANCE, one continuous take, realistic weight and balance, smooth arcs: (1) 0.0-0.6 s: stand relaxed, then step the left foot forward into a solid side-on archer stance, feet shoulder width apart, knees soft. (2) 0.6-1.3 s: the right hand reaches back to the quiver, takes one arrow, brings it over to the bow and nocks it on the string, eyes following the hands. (3) 1.3-2.4 s: the left arm raises the bow upright to shoulder height, arm almost straight, while the right hand draws the string smoothly back to the corner of the mouth, right elbow high and level behind the head, chest open, shoulders down, back muscles working. (4) 2.4-3.2 s: hold at full draw, still and focused, head upright looking down the arrow with a little breathing. (5) 3.2-3.5 s: clean release, the arrow flies off screen to the right, the right hand slips back past the ear, the bow arm stays up and the bow rocks slightly forward. (6) 3.5-5.0 s: follow through, then lower the bow smoothly and relax into a ready posture. The head and gaze move naturally with the torso; planted feet do not slide or float; coat tails, scarf and quiver follow with believable delay. No extra limbs, no extra bows or arrows, no deformation of hands, face or clothing."
+
 ### Oggetti delle case e stanze, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
 
 | Asset | Richiesta (gli effetti finiscono con «Dry close recording, instant attack, no music, no voice.», le stanze con «no music, no voices.») |
@@ -491,3 +500,279 @@ Seconda tornata (stesso modello; richieste complete in `/mnt/project-files/audio
 | `sfx_bell_tower` (2) | One single strike of a large deep bronze tower bell heard across a city, long natural decay. |
 | `sfx_bell_tower_peal` (2) | Three slow solemn strikes of one deep old bronze bell, far away, echoing between tall stone walls. |
 | `audio/ambience/amb_scrivenhold_01` | Quiet boulevard of a stone chancery city by day: distant cart wheels, pennants flapping, pigeons, a far closing shutter, echo between tall walls. Seamless loop. |
+
+### Parata e barcollo, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `audio/wren/wren_parry_01..03` | A steel sword parrying a heavy blow, one sharp bright metal clang with a very short ring. Dry close recording, instant attack, no music, no voice. |
+| `audio/sfx/sfx_combat_posture_break_01..03` | A very heavy large animal losing balance, two quick heavy foot stomps on packed earth. Dry close recording, no music, no voice. |
+
+### Colpi per materiale, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+Tutti con "Dry close recording, instant attack, no music, no voice."
+| Asset | Richiesta |
+|---|---|
+| `audio/sfx/sfx_combat_impact_flesh_01..03` | A steel blade striking a thick animal hide, one heavy dull leathery thwack. |
+| `audio/sfx/sfx_combat_impact_bark_01..02` | An axe blade biting into the thick bark of a living tree, one woody chop with a little splinter crack. |
+| `audio/sfx/sfx_combat_impact_shell_01..02` | A blade striking a large turtle shell, one hollow hard knock. |
+| `audio/sfx/sfx_combat_impact_scales_01..02` | A blade sliding across large hard reptile scales, one short rasping scrape ending in a dull hit. |
+
+## Concept mancanti, primo giro (23/12/2026)
+
+| File | Tool | Prompt | Data | Licenza/termini | Modifiche manuali |
+|---|---|---|---|---|---|
+| `assets/art/concept/environments/` e `creatures/{qalupalik,bakunawa,scilla}/` (21 tavole approvate; le 5 scartate restano nei file di progetto) | Higgsfield `seedream_5_5` (8 creature e 2 ritocchi) e `muse_image_2_0` (18 tavole e 1 ritocco), 19,75 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra, come le altre generazioni del registro | Nessuna |
+| 4 creature del secondo giro: Bulgasari, Mahaha e Anzû approvati (`assets/art/concept/creatures/`), tavola dell'Adaro non scelta | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 4 creature del terzo giro: Tupilaq e Níðhöggr approvati (`assets/art/concept/creatures/`), Vukub-Cakix e Boitatá scartati | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 6 tavole del mondo (Eight Vales, Cedar Deep, tre luoghi), approvate (`assets/art/concept/environments/`) | Higgsfield `muse_image_2_0`, 1,5 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 8 tavole dei mezzi di trasporto: approvate 41 e 43-48 (`assets/art/concept/transport/`), 42 scartata | Higgsfield `muse_image_2_0`, 2 crediti | `assets/ai-generated/prompts/concept-trasporti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 159 tavole di armi, ambienti, prop ed elementi di paesaggio (numeri 49-207): approvate tutte il 23/12/2026 (D-063), nei file di progetto `concept-2026-12-23/` | Higgsfield `muse_image_2_0`, 39,75 crediti | `assets/ai-generated/prompts/concept-mondo-armi-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| 10 tavole concept degli elementi fiabeschi (208-217), approvate 209, 210, 212, 213, 214, 216, `assets/art/concept/fiabeschi/` | Higgsfield `muse_image_2_0`, 2,5 crediti | `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+| Donna del muschio, domovoj, klabautermann: tavole a quattro viste e basi 3D | Higgsfield `seedream_5_5` (4,5 crediti) e `hunyuan3d_v3_1_image_to_3d` (66 crediti) | `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Rifinitura in Blender |
+| 4 creature del secondo giro, in attesa di approvazione (file di progetto, `concept/giro-2026-12-23/`) | Higgsfield `seedream_5_5`, 6 crediti | `assets/ai-generated/prompts/concept-mancanti-2026-12-23.md` | 2026-12-23 | Piano Higgsfield Ultra | Nessuna |
+
+### Porto dei Narrows, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_narrows_harbour_01` | Small sea harbour in a narrow strait: waves slapping moored hulls, ropes and masts creaking, gulls far off, wind. |
+| `amb_narrows_surf_01` | Sea surf in a narrow strait washing against a stone quay, slow regular swells and backwash. |
+| `amb_narrows_sea_night_01` | Calm night sea, tiny gentle wavelets lapping on a pebble shore. |
+| `amb_narrows_whirlpool_01` | A large sea whirlpool, deep swirling water sucking and gurgling continuously. |
+| `amb_narrows_cave_drips_01` | Inside a large sea cave: water drops falling into pools with long echo, faint swell at the entrance. |
+| `amb_narrows_cliff_wind_01..02` | Sea wind on high cliffs moving through pine branches, natural gusts. |
+| `amb_narrows_campfire_01` | A small beach campfire, dry driftwood crackling with soft flame. |
+| `sfx_narrows_gull_01` | Two or three seagull calls over a harbour, natural wildlife recording, some distance. |
+| `sfx_narrows_boat_knock_01..02` | A small wooden boat knocking once against a stone quay, one hollow wooden bump with a little water slap. |
+| `sfx_narrows_pier_creak_01..03` | Old wooden pier planks groaning once under slow weight, one long low wooden creak. |
+| `sfx_narrows_mooring_rope_01..03` | Thick wet mooring rope stretching tight on a wooden bollard, one slow straining creak. |
+| `sfx_narrows_laundry_01` | Damp linen laundry on a line flapping twice in a sea breeze. |
+| `sfx_narrows_rope_bridge_01..02` | An old rope and plank bridge creaking once as someone steps on it, ropes straining. |
+
+### Video di riferimento per il salto in corsa di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 720p, 5 s, senza audio, 2 riprese, 10 crediti (job `90c1d97b-2cde-40ad-966c-0633fa32b05c` e `8c90904b-6679-40b4-b1cc-7f654a9abea2`), solo testo, nessuna immagine di partenza. Solo sorgente di movimento (GEM-X, `tools/mocap/`): il video non entra nel gioco. File in `/mnt/project-files/animazioni/video-a-3d/salto-in-corsa/`.
+- Prompt completo: "Photorealistic motion-capture reference footage of one real adult parkour athlete performing a single RUNNING JUMP. SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. The clothing colours contrast clearly with the background so every joint (shoulders, elbows, wrists, hips, knees, ankles) stays readable. CAMERA: completely locked off on a tripod at waist height, long telephoto lens with almost no perspective distortion, side view turned very slightly (about 20 degrees) so that both arms and both legs stay distinguishable. No pan, no tilt, no zoom, no cuts, no shake, no slow motion, real-time speed. FRAMING: wide horizontal frame; the whole body from hair to soles is inside the frame in every single frame, with generous margin above the highest point of the jump and below the feet; the athlete occupies about half of the frame height. BACKGROUND: seamless flat light-grey studio cyclorama with a matte grey floor, soft even light from the front, one soft contact shadow under the feet, no lines, no objects, no other people, no text, no logos, no motion blur. PERFORMANCE, one continuous take, moving from screen left to screen right, realistic body weight and gravity: (1) 0.0-0.4 s: starts near the left edge already moving, two powerful running strides, torso leaning forward 10 degrees, bent arms pumping opposite to the legs. (2) 1.4-1.7 s window: the last stride is slightly longer and lower, the take-off foot plants heel to ball just ahead of the hips, knee and hip compress, both arms swing back. (3) take-off from ONE foot with a full triple extension of ankle, knee and hip, opposite knee driving up to hip height, both arms swinging forward and up to chest height. (4) flight of about 0.8 seconds in a clean natural arc, hips rising about 0.7 m, torso upright and slightly forward, front knee high, rear leg trailing bent, then both legs swinging forward and reaching down to the ground. (5) landing near the centre right on the balls of both feet, one slightly ahead of the other, ankles, knees and hips absorbing into a deep crouch, torso folding forward, arms coming down and forward for balance, feet planted without sliding. (6) drives out of the crouch straight into two more running strides toward the right. Every phase is clear and physically believable: no floating, no hovering, no foot sliding, no extra limbs, no deformed hands, constant body proportions."
+
+### Video di riferimento per capriola, camminata, corsa e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 5 crediti l'uno (20 in tutto). Solo sorgente di movimento (`tools/mocap/`).
+
+**Capriola di schivata in avanti (parkour shoulder roll)** (job `8744e3a8-7665-431d-ba54-e44c21f5362e`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing one forward dodge shoulder roll that flows straight into a running step. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: whole body from hair to soles inside every frame with generous margin, athlete about half of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): 0.0-0.8 s: standing in a light ready stance on the left third of the frame, facing right, feet hip width, knees soft, arms relaxed, eyes forward. 0.8-1.4 s: two quick low accelerating steps to the right, torso tipping forward, hips dropping. 1.4-1.7 s: push off the front foot and dive low and long, both arms reaching forward in a rounded frame, palms and fingers touching the floor first, elbows bending to absorb, chin tucked. 1.7-2.2 s: roll diagonally over the right shoulder across the back to the left hip, never over the head or the spine line, body in a tight compact ball, knees close to the chest, no pause on the ground. 2.2-2.6 s: the left shin and right foot catch the floor, momentum carries the hips up, chest lifts, one hand may brush the floor, rising straight onto the feet. 2.6-3.3 s: two decelerating steps forward out of the roll, arms swinging naturally, stopping on the right third of the frame. 3.3-5.0 s: stand balanced in the same ready stance, breathing, completely in frame. The roll itself is fast, fluid and committed, one single roll only.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```
+
+**Ciclo di camminata** (job `ea36a3ed-fc1d-4f29-bf6d-17266a706fb9`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing a steady brisk walk cycle on the spot, as on an invisible treadmill. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: whole body from hair to soles inside every frame with generous margin, athlete about half of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): the athlete faces right and stays at the exact centre of the frame for the whole clip, no treadmill or machine visible; each planted foot travels smoothly backwards under the body at walking speed (about 1.8 m/s), the swinging foot travels forward. One full cycle (two steps) lasts about 1.0 second, identical rhythm throughout. 0.0-1.0 s: cycle one, already walking: right heel strikes ahead with toes up, foot rolls flat, knee gives slightly, body passes over a nearly straight right leg, left toe pushes off and swings through with the knee bent about 60 degrees and toes clearing the floor, left heel strikes. 1.0-2.0 s: cycle two, hips rise a few centimetres at mid-stance and drop at heel strike, pelvis rotates a little, shoulders counter-rotate, each arm swings opposite to the leg with a soft elbow. 2.0-3.0 s: cycle three, torso upright with a very slight forward lean, head level, gaze ahead. 3.0-4.0 s: cycle four, same stride length and tempo, short double support at each step. 4.0-5.0 s: cycle five, continue walking without slowing down.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```
+
+**Ciclo di corsa a circa 6 m/s** (job `2726a72c-fedf-4ec4-98fe-bf951f4862fd`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing a fast steady running cycle at about 6 metres per second on the spot, as on an invisible treadmill. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: whole body from hair to soles inside every frame with generous margin, athlete about half of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): the athlete faces right and stays at the exact centre of the frame for the whole clip, no treadmill or machine visible; feet strike just ahead of the hips and drive quickly backwards. One full cycle (two steps) lasts about 0.6 seconds, roughly 200 steps per minute, identical rhythm throughout. 0.0-1.0 s: already at full speed: forefoot-to-midfoot strike, ground contact very short (about 0.17 s), knee flexing to absorb. 1.0-2.0 s: powerful push-off with hip, knee and ankle fully extending, then a clear flight phase with both feet off the floor. 2.0-3.0 s: recovery leg folds high with the heel close to the buttock, front knee drives forward to nearly hip height. 3.0-4.0 s: elbows bent about 90 degrees pumping front to back, hands reaching chest height in front and passing the hip behind, shoulders counter-rotating against the hips. 4.0-5.0 s: torso leaning forward about 10 degrees from the ankles, head stable, gaze ahead, same speed to the last frame.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```
+
+**Arresto dallo scatto (frenata)** (job `b0a1c803-0bb4-48e0-a638-29defc799546`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing a hard sprint stop from a fast run. One single continuous take, 5 seconds, 16:9, 720p, no audio. The athlete is fully inside the frame from the very first frame and never enters from off-screen or leaves it.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, wearing a plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights and flat mustard-yellow sneakers. Nothing loose: no coat, no scarf, no bag, no gloves, no props. Bare hands fully visible with relaxed, slightly curled fingers. Shoulders, elbows, wrists, hips, knees and ankles are clearly readable at all times; matte fabric, same face, body and clothes in every frame.
+
+CAMERA: completely locked off on a tripod at waist height, long telephoto lens, side view turned very slightly (about 20 degrees) so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion, real-time speed.
+
+FRAMING: wide shot, whole body from hair to soles inside every frame with generous margin, athlete about one third of frame height, the full run and stop happen inside the frame.
+
+BACKGROUND: seamless flat light-grey studio cyclorama with matte grey floor, soft even light, one soft contact shadow, no lines, objects, people, text, logos or motion blur.
+
+PERFORMANCE (second by second): 0.0-0.3 s: the athlete is already visible at the far left of the frame in a staggered sprint-ready crouch, facing right. 0.3-1.7 s: explosive acceleration to the right, short then longer strides, strong arm drive, torso rising from a forward lean, reaching a fast run by the middle of the frame. 1.7-2.0 s: penultimate step, hips drop, torso comes upright, arms widen for balance. 2.0-2.3 s: hard braking plant, the front foot lands well ahead of the hips, heel and sole flat, knee bending deeply, torso leaning back against the motion, rear knee low, arms thrown slightly forward and out. 2.3-2.7 s: one short second braking step, sole grips with at most a very small slide, momentum is absorbed by hips and knees, the chest rocks forward and settles. 2.7-3.5 s: low wide balanced stance on the right third of the frame, weight centred, then rising. 3.5-5.0 s: stand upright and relaxed, breathing, completely still in frame.
+
+PHYSICS: real human weight and balance, correct joint limits, exactly two arms and two legs, five fingers per hand, limbs keep constant length and never bend like rubber, never pass through each other or through the floor, planted feet do not slide.
+```
+
+### Nuove riprese di salto e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 5 crediti l'una.
+
+**Salto in corsa, spinta leggibile e braccia alte** (job `b30782d6-f1fe-45bc-85b0-9e258996d8c1`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete performing one RUNNING LONG JUMP from one foot, with a very readable take-off. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. No coat, no scarf, no bag, no gloves, no props. BOTH HANDS BARE AND OPEN for the whole clip, fingers long and relaxed and slightly apart, never a fist, never holding anything.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so both arms and legs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 45 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right: 0.0-1.2 s: starts ON THE GROUND at the far left and runs three fast strides, arms pumping in clear OPPOSITION to the legs (right arm forward with left leg, left arm forward with right leg), elbows bent 90 degrees, one hand in front at chest height while the other is behind the hip. 1.2-1.5 s: ANTICIPATION: a longer, lower penultimate stride, hips sink, both arms sweep down and back behind the hips. 1.5-1.7 s: TAKE-OFF: left foot flat on the floor, heel then ball then toes, knee and hip compressed, then an explosive push that fully extends ankle, knee and hip; the toes are the last to leave the floor; the right knee drives up to hip height. 1.7-2.1 s: the arms swing forward and then UP, one hand above head height and the other at shoulder height, clearly separated from each other, chest open. 2.1-2.6 s: quick natural fall with normal gravity, legs reaching forward, arms circling down. 2.6-3.0 s: two-foot landing into a deep crouch, hands forward for balance. 3.0-5.0 s: drives out of the crouch into running strides to the right.
+
+PHYSICS: normal Earth gravity, airborne for less than one second, no floating or hovering, real weight, correct joints, exactly five fingers per hand, no rubber limbs, no foot sliding.
+```
+
+**Scatto e arresto** (job `08e0a456-6575-48d0-919e-a31a652b8cde`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult sprinter performing a SPRINT AND HARD STOP, like a football player braking sharply. NOT A JUMP: the athlete never leaps, never hops, never crouches on all fours; after the braking starts at least one sole stays on the floor at every instant. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. Nothing loose, no props. Bare open hands with relaxed fingers.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 40 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right: 0.0-1.6 s: UPRIGHT sprint from the far left, long fast strides, arms pumping opposite to the legs, reaching top speed at the middle of the frame. 1.6-2.0 s: BRAKING: the right leg shoots far forward and plants heel first with the knee bending, the whole torso leans clearly BACKWARD, hips low and behind the front foot, arms swing forward and out for balance. 2.0-2.4 s: the front sole skids a few centimetres, the left foot comes down beside and behind it as a second braking step. 2.4-3.0 s: the chest rocks forward over the feet and settles. 3.0-5.0 s: stands upright, breathing, still.
+
+PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
+```
+
+### Urlo, guardia, caduta e rottura, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `sfx_mapinguari_howl_01..02` | The roar of a gigantic four metre jungle beast, one long deep open-throated bellow from a huge belly. |
+| `sfx_mapinguari_howl_03` | A huge angry bull elephant seal bellowing, deep wet gargling roar from a cavernous mouth, one long call. |
+| `wren_guard_block_01..02` | A sword blade catching a heavy wooden club strike, one solid thud of wood on steel. |
+| `wren_guard_block_03..04` | A heavy punch hitting a thick padded leather shield, one deep soft thump with a small grunt of creaking leather. |
+| `sfx_combat_fall_01` | A huge tree trunk hitting wet ground, one massive deep boom. |
+| `sfx_combat_fall_02` | A giant animal collapsing on its side on dry earth, knees first then the whole body, two heavy thuds. |
+| `sfx_combat_part_break_01..02` | A thick dry branch snapping in two, one loud sharp crack. |
+| `sfx_combat_part_break_03..04` | A large clay pot shell cracking open under a hammer blow, one crunchy break with a few shards. |
+
+### Segheria, interni e armi nuove, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_sawmill_wheel_01` | A large wooden water wheel turning slowly, paddles slapping water, old axle creaking. Seamless loop, no music, no voices. |
+| `amb_sawmill_cascade_01` | A small low cascade in a forest stream splashing over mossy stones. Seamless loop, no birds, no music, no voices. |
+| `amb_room_mill_01..02` | Inside an old water mill: wooden gears clacking steadily, millstone grinding, muffled water outside. Seamless loop, no music, no voices. |
+| `amb_room_bakery_01..02` | Inside a small village bakery: a wood fired bread oven crackling softly, now and then a wooden peel scraping stone. Seamless loop, quiet, no music, no voices. |
+| `amb_room_tea_01` | Inside a quiet teahouse: an iron kettle simmering on coals, a ceramic cup set down now and then. Seamless loop, quiet, no music, no voices. |
+| `sfx_weapon_maul_swing_01` | A very heavy oak mallet swung through the air, one deep slow whoosh. Dry, no impact, no music, no voice. |
+| `sfx_weapon_maul_hit_01..02` | An iron banded wooden maul slamming into a heavy body, one huge dull crunching thud. Dry close recording, no music, no voice. |
+| `sfx_weapon_flail_swing_01` | A wooden threshing flail swung in one circle, chain links rattling with a whirring whoosh. Dry, no impact, no music, no voice. |
+| `sfx_weapon_flail_hit_01..02` | A flail bar on a short chain cracking against a target, one sharp wooden whack with a chain jingle. Dry close recording, no music, no voice. |
+| `sfx_weapon_hookline_throw_01` | A small iron grapnel thrown on a rope, one whoosh and rope paying out fast. Dry, no music, no voice. |
+| `sfx_weapon_twin_swing_01..02` | Two short daggers slashing the air in quick succession, two light sharp swishes. Dry, no impact, no music, no voice. |
+| `sfx_weapon_twin_hit_01..02` | Two quick dagger cuts into leather hide, two short crisp hits. Dry close recording, no music, no voice. |
+| `sfx_weapon_crossbow_shot_01..02` | A wooden hunting crossbow firing one bolt, a hard string snap and a dull stock thunk. Dry close recording, no music, no voice. |
+| `sfx_weapon_crossbow_load_01` | Reloading a wooden crossbow by hand: string drawn back with creaking wood, one latch click, a bolt laid in the groove. Dry close recording, no music, no voice. |
+
+## Dungeon «La Sentina di Wyrmcrest» (23/12/2026)
+
+| Data | Asset | Strumento e costo | File | Note |
+|---|---|---|---|---|
+| 2026-12-23 | Dungeon «La Sentina di Wyrmcrest»: 25 tavole, 23 tenute (301-303 e 305-324), di esterni, ingressi, stanze, boss, arredi e pianta | Higgsfield muse_image_2_0 2k 16:9, 25 generazioni riuscite, 6,25 crediti (una fallita e rimborsata) | `assets/art/concept/environments/sentina-wyrmcrest/` | Prompt completi e job in `assets/ai-generated/prompts/dungeon-sentina-wyrmcrest-2026-12-23.md`; riferimenti: concept della rocca, look H di Wren, kappa, Tarantasio. Skill: level-design, game-bosses. Piano Higgsfield a pagamento; concept, in attesa della scelta di Valerio |
+
+### Terza ripresa di salto e frenata di Wren (23/12/2026)
+- Higgsfield `seedance_2_0_mini`, 16:9, 720p, 5 s, senza audio, solo testo, 10 crediti in due, approvati da Valerio.
+
+**Salto con raccolta e braccia contrapposte** (job `56003167-a74d-48ce-ae95-b2fd5146e79c`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult parkour athlete clearing an invisible knee-high obstacle with a RUNNING PRECISION JUMP, filmed like a biomechanics study. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, natural human proportions, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. No coat, no bag, no gloves, no props. Bare open relaxed hands, never fists.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 45 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right, four clearly readable key poses:
+1) RUN-UP (0.0-1.4 s): three running strides with normal sprinting arms, always OPPOSITE: when the left leg is forward the right arm is forward and the left arm is behind.
+2) LOAD AND PUSH (1.4-1.8 s): sinks on the left leg, knee and hip clearly bent, then drives up from the left foot; the RIGHT KNEE drives forward-up while the LEFT ARM punches forward-up to eye level and the RIGHT ARM swings back behind the hip. The two arms are NEVER parallel and never move together.
+3) APEX TUCK (1.8-2.2 s): compact tuck, BOTH knees pulled up under the chest together, feet close together under the hips, NO split legs, elbows bent and out to the sides for balance, one hand higher than the other.
+4) LANDING (2.2-3.0 s): legs extend down side by side, lands on the balls of both feet, sinks into a soft half squat with hands just in front of the knees, then immediately rises and steps out into a run to the right (3.0-5.0 s).
+
+PHYSICS: normal Earth gravity, airborne about 0.7 seconds, no floating, real weight and momentum, correct joints, five fingers per hand, no rubber limbs, no foot sliding.
+```
+
+**Frenata su una gamba** (job `08430b9c-8dfe-4896-9331-94f2c4cc6594`)
+
+```text
+Photorealistic motion-capture reference footage of one real adult athlete performing a SPRINT followed by an abrupt ONE-LEG BRAKING STOP, the way a tennis or football player stops to change direction. This is not a jump and not a squat. One single continuous take, real-time speed, 5 seconds, 16:9, 720p, no audio.
+
+SUBJECT: slim athletic young adult, 1.70 m tall, short dark hair, plain fitted dark teal long-sleeve compression shirt, plain fitted charcoal running tights, flat mustard-yellow sneakers. Nothing loose, no props. Bare open relaxed hands.
+
+CAMERA: locked off on a tripod at waist height, long telephoto lens, side view turned about 20 degrees so the left and right limbs stay distinguishable. No pan, tilt, zoom, cuts, shake or slow motion. Whole body inside the frame in every frame, athlete about 40 percent of frame height.
+
+BACKGROUND: seamless flat light-grey studio cyclorama, matte grey floor, soft even light, one soft contact shadow, no objects, text or logos.
+
+PERFORMANCE, left to right:
+1) 0.0-1.5 s: upright sprint, long strides, arms opposite to legs.
+2) 1.5-2.0 s: PLANT: the right leg reaches FAR FORWARD almost straight and its heel digs into the floor in front of the body; the torso leans clearly BACKWARD behind that foot; the hips stay high, never below knee height; the left leg stays behind, bent, toe touching the floor; arms are ASYMMETRIC: left arm forward, right arm out and back.
+3) 2.0-2.5 s: the front foot slides a few centimetres, the front knee bends moderately and takes the weight, the torso comes forward to vertical over it.
+4) 2.5-5.0 s: recovers to a tall upright standing position, left foot stepping up beside the right, arms relaxing down, then stands still and upright, legs almost straight.
+
+FORBIDDEN: no leap before stopping, no deep squat, no sitting posture, no both arms held straight forward.
+
+PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs, no rubber limbs, no floating.
+```
+| 2026-12-23 | Suoni del mantello al rovescio: richiamo delle luci false (anello) e rivelazione | Higgsfield seed_audio con immagine di riferimento (tavola 209), 3 job (seed_audio 8a23d9ee per il richiamo, mirelo_text_to_sfx_2 c9d31b09 per la rivelazione; 3cb226f8 scartato perché lungo e senza gli eventi) | `audio/sfx/sfx_false_lights_loop_01.wav`, `sfx_turned_cloak_reveal_01.wav`; prompt in `assets/ai-generated/prompts/concept-fiabeschi-2026-12-23.md` |
+| 2026-12-23 | Nuovi vestiti di base di Wren: due tavole, sei proposte (fronte, lato, retro, dettagli) | Higgsfield muse_image_2_0 2k 1:1, job dfa47d82 e 70d1f4db, 0,50 crediti | `assets/art/concept/characters/wren/vestiti-base/` | Prompt completi in `assets/ai-generated/prompts/wren-vestiti-base-2026-12-23.md`; riferimento: corpo nuovo (proporzioni H) e volto. Approvate entrambe da Valerio (23/12) |
+| 2026-12-23 | Viste pulite per il nuovo Wren 3D: corpo base e vestito 1 (fronte, sinistra, retro, destra) | Higgsfield seedream_5_5 4K 21:9, job 350e4bbb (corpo) e da96b961 (vestito 1), 5 crediti | base dei modelli 3D, non spedite nel gioco | Prompt completi e aggiunte in `assets/ai-generated/prompts/wren-nuovo-3d-viste-2026-12-23.md` |
+
+### Sei suoni rifatti, scelti il 23/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_sawmill_saw_01..02` | One person sawing a thick log with a large hand saw, long even strokes, back and forth. Dry, close, seamless loop, no music, no voices. |
+| `amb_sawmill_flume_01..02` | A steady stream of water running along a wooden gutter, soft even gurgle. Seamless loop, no music, no voices. |
+| `amb_room_weaver_01` | A quiet room where someone weaves by hand: soft wooden clack, then threads sliding, unhurried. Seamless loop, no music, no voices. |
+| `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
+| `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
+| `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
+
+### Animali, luoghi nuovi e Sentina, scelti il 24/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_little_market_01..02` | A tiny market under a wooden bridge: very small coins clinking, little wooden bowls set down, slow water lapping the posts. Quiet, seamless loop, no music, no voices. |
+| `amb_stump_clearing_01` | A quiet mossy forest clearing with old tree stumps: now and then tiny wooden tapping and a small cloth flapping on a line. Seamless loop, very soft, no music, no voices. |
+| `amb_brook_pools_01..02` | A forest brook spilling gently from a small pool to another, clear soft gurgling water. Seamless loop, no birds, no music, no voices. |
+| `amb_sentina_wheel_01` | A gigantic wooden water wheel turning slowly in a stone underground hall, deep groaning axle, heavy buckets of water pouring, long echo. Seamless loop, no music, no voices. |
+| `amb_sentina_wheel_runaway_01` | A huge wooden wheel spinning out of control in a stone hall, fast violent thudding paddles and churning water. Seamless loop, no music, no voices. |
+| `sfx_wildlife_hen_01..02` | A farm hen clucking softly twice while pecking, natural close field recording, no music, no other animals. |
+| `sfx_wildlife_duck_01` | A mallard duck giving two short natural quacks on a pond, close field recording, no music. |
+| `sfx_wildlife_frog_01..02` | One frog croaking once, clear and natural, close field recording at a marsh edge, no music. |
+| `sfx_wildlife_bird_01..02` | A small songbird singing one short bright phrase from a low branch, natural field recording, no music. |
+| `sfx_wildlife_hare_01..02` | A hare bounding away through dry grass, three quick soft thumps and a rustle, dry close recording, no music. |
+| `sfx_wildlife_trout_01..02` | A small fish jumping in a calm stream, one little plip splash, close recording, no music. |
+| `sfx_wildlife_dragonfly_01` | A dragonfly hovering and darting past close by, soft dry wing buzz, natural, no music. |
+| `sfx_moss_door_01..02` | A very small wooden door opening with one tiny creak and a soft latch click, dry close recording, no music. |
+| `sfx_sentina_water_rise_01` | Water rising fast inside a stone chamber, a swelling rush filling the room, echo, no music, no voices. |
+| `sfx_sentina_gate_01..02` | A heavy wooden sluice gate grinding open, iron chain pulling through a ring, stone echo, no music, no voices. |
+| `sfx_sentina_handwheel_01` | A large iron hand wheel turned a half turn, rusty squeal and two ratchet clacks, dry close, no music. |
+| `sfx_sentina_brake_peg_01` | A thick oak brake peg snapping under enormous load, one huge wooden crack with a short echo, no music. |
+| `sfx_sentina_vent_01` | A stone vent opening and releasing damp marsh gas, long low hiss fading out, echo, no music. |

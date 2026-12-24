@@ -321,6 +321,7 @@ numpy, si controlla in pochi secondi e solo alla fine si scrive in Blender. Segu
 | File | Cosa fa |
 | --- | --- |
 | `motore.py` | curve morbide, scheletro, zampe piantate con IK a due ossa e tallone che si alza da solo, `Settle` (testa, coda e pancia seguono in ritardo e non entrano nel terreno) |
+| `applica_clip.py` | riscrive solo le animazioni di un GLB già finito, senza Blender: pelle, texture e materiali restano identici |
 | `clip_quadrupede.py` | `Idle`, `Walk`, `Run`, `Hit`, `Yield`, `Roar`, `TiredIdle`, `TiredWalk` e gli attacchi `cornata`, `spazzata`, `carica` |
 | `clip_squonk.py` | esempio di clip di carattere, senza combattimento: `Weep`, `Notice`, `Tremble`, `Melt` con occhi, palpebre, orecchie e mento |
 | `clip_tarantasio.py` | Drago basso da 18 m: camminata con l'onda della colonna, mandibola, morsi, coda, fiato, schianto e carica |
@@ -337,6 +338,29 @@ python controlla_clip.py hodag.npz clip_quadrupede ../examples/hodag/hodag_rig.t
 blender -b hodag_parti.blend -P esporta_clip.py -- --npz hodag.npz --modulo clip_quadrupede \
   --config ../examples/hodag/hodag_rig.toml --out hodag_clip.blend --glb-out hodag_rigged.glb --tired-out hodag_tired.glb
 ```
+
+**Piedi senza scatti (23/12/2026).** `Fluida`, applicata dopo `Settle`, calcola il tallone su tutta la clip invece che fotogramma per fotogramma
+e in volo tiene la zampa piegata. `controlla_clip.py` stampa `scatto_piedi`, il cambio di velocità angolare più brusco tra due fotogrammi.
+Nelle rotazioni locali del GLB il picco peggiore è sceso da 33 a 5 gradi nel colpo subito dall'Hodag e da 35 a 3 in quello del Tarantasio.
+
+**Piedi che coprono il terreno in gioco.** `walk_speed` e `run_speed` di `CreatureAnimator` sono metri al secondo **dopo** la scala del modello:
+il Kappa aveva i valori prima della scala (0,647) e in corsa pattinava di quasi 2 m/s; la sua `Run` ora copre tre volte il terreno di prima (`raccogli` in `clip_incontri.py`). Il test `test_feet_keep_up_with_the_body` controlla passo e corsa,
+anche con la postura incrinata. Il passo sfinito si usa solo fino alla velocità che i suoi passi coprono; oltre parte `TiredRun`.
+Un colpo, una botta o la resa sfumano dalla posa in corso in 0,14 s: prima `AnimationPlayer.stop()` cancellava la posa e il corpo saltava in un fotogramma
+(`test_creature_transitions.gd`). `turn_radius` è la distanza in metri tra l'asse del corpo e i piedi: chi si gira sul posto cammina invece di ruotare da fermo.
+
+**Inseguire da sfiniti (`TiredRun`).** Con la postura incrinata una creatura insegue al 65% della corsa. Hodag, Tarantasio, Kappa e Ḫumbaba hanno per questo una
+corsa trascinata: corpo basso, testa che cade sul lato sano, appoggi più lunghi. `tired_run_speed` del `CreatureAnimator` è la velocità in m/s, dopo la scala, a cui i piedi non
+scivolano (3,18 / 3,77 / 2,07 / 3,85). Senza clip o senza valore resta l'andatura normale. Le pose vengono da `tired_run` (`clip_quadrupede.py`, `clip_tarantasio.py`) e da
+`marcia_*(corsa=True, stanco=True)` (`clip_incontri.py`); `applica_clip.py --aggiungi TiredRun` la aggiunge a un GLB finito. Prova: `test_a_worn_out_chase_limps`.
+
+**Guardare un duello a velocità normale.** `tools/film/combattimento_creature.tscn` mette Wren contro l'Hodag o il Tarantasio nello Stillmere, visti di lato (`vista=gioco` per la telecamera del gioco):
+`godot --path . --write-movie OUT.avi --fixed-fps 60 --resolution 1920x1080 res://tools/film/combattimento_creature.tscn -- creatura=hodag` (o `creatura=tarantasio`).
+Senza `--write-movie` stampa il registro di clip, attacchi e colpi. Le forzature (fase, postura, resa) sono scritte in testa allo script.
+
+**Quale attacco viene dopo.** `AttackSelector.next` non ripete la stessa mossa finché un'altra arriva a Wren. Con probabilità `CreatureData.follow_chance` (0,65) segue la catena
+del design (colonna "Poi" degli incontri, campo `follow_ups` di `AttackData`), altrimenti pesca fra le mosse a portata, le più forti più spesso. Un attacco nuovo va aggiunto alle catene.
+Prova: `test_attack_variety.gd`.
 
 **Zampe corte e pose basse.** `Settle(..., arm=(davanti, dietro))` cambia il braccio con cui testa e coda reagiscono, per i corpi piccoli.
 
@@ -426,7 +450,7 @@ python tools/creature_pipeline/texture_per_godot.py kappa_e.glb kappa_rigged.glb
 
 | Creatura | `walk_speed` | `run_speed` | `tired_stride` | `attack_contact` |
 | --- | --- | --- | --- | --- |
-| `kappa` | 0,531 | 1,812 | 0,33 | 0,33 |
+| `kappa` | 0,343 | 2,2 | 0,33 | 0,33 |
 | `humbaba` (scala 1,556) | 2,76 | 6,71 | 0,51 | 0,38 |
 
 Prova: `tests/integration/creatures/test_refined_bipeds.gd` (clip presenti, durata uguale ai dati, nessuno scatto fra due fotogrammi).

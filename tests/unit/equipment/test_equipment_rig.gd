@@ -140,5 +140,5 @@ func test_a_stowed_weapon_rests_on_the_back_of_the_outfit_worn() -> void:
 	_rig.apply_outfit(look)
 	var model := _rig.slot(&"DEF-spine.003").get_child(0) as Node3D
 	# the back faces -Z, and the weapon runs along it
-	assert_float(model.position.z).is_equal_approx(-0.3, 0.001)
+	assert_float(model.position.z).is_equal_approx(-0.3 - stowed[0].family.stow_lift, 0.001)
 	assert_float(model.transform.basis.z.z).is_equal_approx(0.0, 0.001)

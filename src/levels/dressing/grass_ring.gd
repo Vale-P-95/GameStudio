@@ -48,7 +48,8 @@ var _patches := FastNoiseLite.new()
 
 ## `spec`: cell (m), reach (cells on each side), per_cell (patches), kinds (names of
 ## GrassMeshes, from the shortest grass to the tallest), scale [min, max], colours (root, body,
-## tip, fresh, ear), freshness, sway, fade_in, fade_out. With `litter` the kinds are those of
+## tip, fresh, ear), freshness, sway, fade_in, fade_out,
+## thin_share and thin_over (see the shader). With `litter` the kinds are those of
 ## LitterMeshes, mixed at random (a repeated name comes up more often), and the colours are
 ## stone, wood, straw and leaf. `patches` is the block of GroundPatches.
 ## `height_at` is a Callable(x, z) -> float; `allowed` a Callable(x, z) -> float: 0 no grass
@@ -100,7 +101,8 @@ static func make_material(spec: Dictionary, patches: Dictionary) -> ShaderMateri
 	paint.set_shader_parameter("thins_out", float(spec.get("thins_out", 1.0)))
 	paint.set_shader_parameter("sway", float(spec.get("sway", 0.16)))
 	paint.set_shader_parameter("floats", float(spec.get("floats", 0.0)))
-	for key: String in ["fade_in", "fade_out"]:
+	paint.set_shader_parameter("thin_share", float(spec.get("thin_share", 0.0)))
+	for key: String in ["fade_in", "fade_out", "thin_over"]:
 		if spec.has(key):
 			paint.set_shader_parameter(key, Vector2(float(spec[key][0]), float(spec[key][1])))
 	GroundPatches.apply(paint, patches)
@@ -201,6 +203,8 @@ func _fill_next() -> bool:
 
 func _new_holder() -> Node3D:
 	var holder := Node3D.new()
+	# A cell used again elsewhere must jump there, not glide through the sky for a tick.
+	holder.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	for key: String in _meshes:
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D

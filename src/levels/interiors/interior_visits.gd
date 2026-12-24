@@ -22,6 +22,8 @@ const WALL := 0.5
 const DOOR_GAP := 0.35
 ## Rooms where Wren arrives closer than this to the door are too small for that space (m).
 const CURTAIN_FROM := 1.0
+## Farthest a street door stands from the edge of its room (m).
+const DOOR_IN_WALL := 0.9
 const DOOR_SOUND := "res://audio/sfx/sfx_door_%s_%02d.wav"
 const ROOM_TONE := "res://audio/ambience/amb_interior_wood_%02d.ogg"
 const ROOM_TONES := 3
@@ -34,6 +36,13 @@ const ROOM_BEDS := {
 	"tower_top": "tower",
 	"bell_": "tower",
 	"barn": "barn",
+	"mill": "mill",
+	"bakery": "bakery",
+	"teahouse": "tea",
+	"tea_shop": "tea",
+	"weaver": "weaver",
+	"hull_cabin": "hull",
+	"shell_shop": "shells",
 }
 const ROOM_BED := "res://audio/ambience/amb_room_%s_%02d.ogg"
 ## Hours the inn is full, and the hours it only has a few guests; asleep otherwise.
@@ -44,6 +53,10 @@ const BED_FADE := 4.0
 ## Camera pivot over the feet, and the free length behind it that makes a good view (m).
 const CAMERA_PIVOT := 1.5
 const CLEAR_VIEW := 1.5
+## Free length behind that still does in a corner, when the view ahead is open (m).
+const CLOSE_VIEW := 0.9
+## Free length ahead of somebody who has just walked through a door (m).
+const SIGHT := 2.2
 ## Turns of the view tried on the way into a room, and in front of a house on the way out: there
 ## the camera stands off the wall, so that neither the wall nor the eaves fill the screen (deg).
 const INDOOR_TURNS: Array[float] = [
@@ -102,7 +115,8 @@ func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
 
 
 ## Adds the way in of every door leaf of `building` that leads to a room. A door under a roof
-## that has no collision names in `view` the turn of the view on the way out (deg).
+## that has no collision names in `view` the turn of the view on the way out (deg). A room with
+## two street doors tells them apart by `way`: the name of the exit behind that leaf.
 func add_building(building: Node3D, doors: Array) -> void:
 	for door: Dictionary in doors:
 		if not door.has("room"):
@@ -114,6 +128,7 @@ func add_building(building: Node3D, doors: Array) -> void:
 		area.transform = doorstep(door)
 		area.position.y += DOOR_AREA.y * 0.5
 		area.set_meta(&"room", StringName(String(door["room"])))
+		area.set_meta(&"way", StringName(String(door.get("way", InteriorRoom.OUTSIDE))))
 		if door.has("view"):
 			area.set_meta(&"view", float(door["view"]))
 		var collider := CollisionShape3D.new()
@@ -126,11 +141,12 @@ func add_building(building: Node3D, doors: Array) -> void:
 
 
 ## The spot in front of a door leaf, looking away from the building, in building space. A door
-## on a narrow balcony names its own distance in `step`.
+## on a narrow balcony names its own distance in `step`; one at the top of a few stairs names in
+## `drop` how much lower the ground is, so that nobody lands in mid air.
 static func doorstep(door: Dictionary) -> Transform3D:
 	var frame := Basis(Vector3.UP, deg_to_rad(float(door["yaw"])))
 	var at: Array = door["at"]
-	var hinge := Vector3(float(at[0]), float(at[1]), float(at[2]))
+	var hinge := Vector3(float(at[0]), float(at[1]) - float(door.get("drop", 0.0)), float(at[2]))
 	var out := float(door.get("step", STEP_OUT))
 	var spot := hinge + frame * Vector3(float(door["width"]) * 0.5, 0.0, out)
 	return Transform3D(frame, spot)
@@ -155,7 +171,7 @@ func _process(_delta: float) -> void:
 	_prompt.visible = target != &""
 	if target != &"":
 		var id := "UI.DOOR.ENTER" if current_room == InteriorRoom.OUTSIDE else "UI.DOOR.PASS"
-		if target == InteriorRoom.OUTSIDE:
+		if InteriorRoom.is_way_out(target):
 			id = "UI.DOOR.LEAVE"
 		_prompt.label.text = tr(id).format({"key": HintData.key_label(&"interact")})
 
@@ -174,15 +190,17 @@ func use_door() -> void:
 		return
 	_busy = true
 	_door_open.play()
+	var way := current_room
 	if current_room == InteriorRoom.OUTSIDE:
 		_building = _way_in().get_parent() as Node3D
+		way = _way_in().get_meta(&"way", InteriorRoom.OUTSIDE)
 	var mode := player.process_mode
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	await _fade(1.0)
-	if target == InteriorRoom.OUTSIDE:
-		_leave()
+	if InteriorRoom.is_way_out(target):
+		_leave(target)
 	else:
-		await _enter(target)
+		await _enter(target, way)
 	player.process_mode = mode
 	_door_close.play()
 	await get_tree().physics_frame
@@ -191,8 +209,7 @@ func use_door() -> void:
 	room_changed.emit(current_room)
 
 
-func _enter(id: StringName) -> void:
-	var from := current_room
+func _enter(id: StringName, from: StringName) -> void:
 	var next := InteriorRoom.new()
 	next.position = Vector3(_building.global_position.x, ROOM_DEPTH, _building.global_position.z)
 	add_child(next)
@@ -243,21 +260,28 @@ func _close_perimeter(room: InteriorRoom, data: Dictionary) -> void:
 		wall.position = Vector3(at.x, tall * 0.5, at.y)
 		body.add_child(wall)
 	for way: Dictionary in data["exits"]:
-		var door := Vector2(float(way["at"][0]), float(way["at"][2]))
-		var inside := Vector2(float(way["arrive"][0]), float(way["arrive"][2]))
-		if way["to"] != String(InteriorRoom.OUTSIDE) or float(way["at"][1]) > ON_STAIRS:
-			continue
-		if door.distance_to(inside) >= CURTAIN_FROM:
-			body.add_child(_door_curtain(way, tall))
+		var board := _door_curtain(way, half, tall)
+		if board != null:
+			body.add_child(board)
 	room.add_child(body)
 
 
 ## Unseen board just inside a street door: the leaf has no collision, and the camera of someone
-## who has just come in would stand in it.
-func _door_curtain(way: Dictionary, tall: float) -> CollisionShape3D:
+## who has just come in would stand in it. Ladders and hatches away from the walls have none.
+func _door_curtain(way: Dictionary, half: Vector2, tall: float) -> CollisionShape3D:
 	var door := Vector3(float(way["at"][0]), 0.0, float(way["at"][2]))
-	var inwards := Vector3(float(way["arrive"][0]), 0.0, float(way["arrive"][2])) - door
-	inwards = inwards.normalized()
+	var arrive := Vector3(float(way["arrive"][0]), 0.0, float(way["arrive"][2]))
+	if not InteriorRoom.is_way_out(way["to"]) or float(way["at"][1]) > ON_STAIRS:
+		return null
+	if door.distance_to(arrive) < CURTAIN_FROM:
+		return null
+	var off_side := half.x - absf(door.x)
+	var off_end := half.y - absf(door.z)
+	if minf(off_side, off_end) > DOOR_IN_WALL:
+		return null
+	var inwards := Vector3.BACK * -signf(door.z)
+	if off_side < off_end:
+		inwards = Vector3.RIGHT * -signf(door.x)
 	var box := BoxShape3D.new()
 	box.size = Vector3(DOOR_AREA.x, tall, WALL)
 	var board := CollisionShape3D.new()
@@ -268,8 +292,8 @@ func _door_curtain(way: Dictionary, tall: float) -> CollisionShape3D:
 	return board
 
 
-func _leave() -> void:
-	var door := _door_of(current_room)
+func _leave(way: StringName) -> void:
+	var door := _door_of(current_room, way)
 	_return_outdoors()
 	if door != null:
 		var spot := door.global_transform
@@ -299,12 +323,15 @@ func _return_outdoors() -> void:
 
 
 ## The way to look at `spot` that leaves the camera room behind the player: the wanted one when
-## it is free, otherwise the closest turn, or the one with the longest view.
+## it is free, otherwise the closest turn, or the one with the longest view. Indoors the room
+## has to lie ahead, not a wall.
 func _clear_view(spot: Transform3D, turns: Array[float] = INDOOR_TURNS) -> Basis:
 	var space := get_world_3d().direct_space_state
 	var pivot := spot.origin + Vector3.UP * CAMERA_PIVOT
 	var best := spot.basis
 	var longest := 0.0
+	var near := spot.basis
+	var near_free := 0.0
 	for turn in turns:
 		var view := spot.basis.rotated(Vector3.UP, deg_to_rad(turn))
 		var ball := SphereShape3D.new()
@@ -315,12 +342,25 @@ func _clear_view(spot: Transform3D, turns: Array[float] = INDOOR_TURNS) -> Basis
 		sweep.transform.origin = pivot
 		sweep.motion = (view.z + Vector3.UP * 0.35).normalized() * indoor_spring
 		var free := space.cast_motion(sweep)[0] * indoor_spring
-		if free > longest + 0.2:
+		if longest < CLEAR_VIEW and free > longest + 0.2:
 			longest = free
 			best = view
-		if longest >= CLEAR_VIEW:
-			break
-	return best
+		if turns != INDOOR_TURNS:
+			if free >= CLEAR_VIEW:
+				return view
+		elif free >= CLOSE_VIEW and _sees_far(pivot, view):
+			if free >= CLEAR_VIEW:
+				return view
+			if near_free < free:
+				near_free = free
+				near = view
+	return near if near_free > 0.0 else best
+
+
+## Whether somebody at `pivot` who looks along `view` has the room ahead, not a wall.
+func _sees_far(pivot: Vector3, view: Basis) -> bool:
+	var ahead := PhysicsRayQueryParameters3D.create(pivot, pivot - view.z * SIGHT, 1)
+	return get_world_3d().direct_space_state.intersect_ray(ahead).is_empty()
 
 
 ## The closest free spot on the floor of the room to `top`, a step where neither the player nor
@@ -458,11 +498,13 @@ func _place_player(spot: Transform3D, spring: float, ceiling: float) -> void:
 		rig.snap()
 
 
-func _door_of(room: StringName) -> Area3D:
+func _door_of(room: StringName, way: StringName) -> Area3D:
 	if _building == null:
 		return null
 	for child in _building.get_children():
-		if child.is_in_group(&"way_in") and child.get_meta(&"room") == room:
+		if not child.is_in_group(&"way_in") or child.get_meta(&"room") != room:
+			continue
+		if child.get_meta(&"way", InteriorRoom.OUTSIDE) == way:
 			return child as Area3D
 	return null
 

@@ -6,6 +6,13 @@
 extends Node
 
 const VIEWS := {
+	"guglia": [Vector3(60, 30, -420), Vector3(150, 60, -735), 62.0, "plains_morning"],
+	"vicino_corso": [Vector3(-399, 3.0, -329), Vector3(-409, 0.2, -318), 60.0, "13.0"],
+	"sperone": [Vector3(-392, 5, -338), Vector3(-410, 0, -362), 70.0, "14.8"],
+	"sperone_alto": [Vector3(-402, 34, -332), Vector3(-409, 0, -360), 60.0, "14.8"],
+	"casello": [Vector3(1.6, 2.4, 565), Vector3(-1.4, 2.4, 546), 62.0, "plains_morning"],
+	"casello_vicino": [Vector3(-3.6, 1.8, 555), Vector3(-1.2, 2.4, 548), 68.0, "plains_morning"],
+	"ingresso": [Vector3(0.5, 2.2, 600), Vector3(-2.0, 2.0, 540), 62.0, "plains_morning"],
 	"arrivo": [Vector3(2, 2.2, 440), Vector3(-45, 2, 320), 65.0, "plains_morning"],
 	"villaggio_vuoto": [Vector3(-34, 5, 346), Vector3(-72, 1, 282), 70.0, "plains_morning"],
 	"villaggio_vuoto_alto": [Vector3(-20, 34, 400), Vector3(-65, 0, 290), 60.0, "plains_morning"],
@@ -27,6 +34,10 @@ const VIEWS := {
 	"borgo_scala": [Vector3(-390.60, 1.9, -347.84), Vector3(-411.12, 3.4, -367.65), 70.0, "14.8"],
 	"borgo_alto": [Vector3(-381.99, 24.0, -334.61), Vector3(-419.51, -4.0, -373.45), 58.0, "14.8"],
 	"borgo_corte": [Vector3(-408.38, 1.8, -366.82), Vector3(-428.76, 4.0, -370.08), 80.0, "14.8"],
+	"salita": [Vector3(-297.0, 2.6, -198.0), Vector3(-352.0, 5.0, -296.0), 62.0, "14.8"],
+	"salita_alto": [Vector3(-255.0, 38.0, -170.0), Vector3(-372.0, 0.0, -310.0), 58.0, "14.8"],
+	"grano": [Vector3(-277.0, 2.4, -296.0), Vector3(-303.0, 0.6, -311.0), 60.0, "14.8"],
+	"poggio": [Vector3(-318.0, 3.0, -236.0), Vector3(-294.0, 2.0, -258.0), 60.0, "14.8"],
 	"borgo_lontano": [Vector3(-322.0, 14.0, -262.0), Vector3(-424.0, 2.0, -374.0), 52.0, "14.8"],
 	"borgo_monte": [Vector3(-520.0, 9.0, -440.0), Vector3(-428.0, 6.0, -384.0), 62.0, "14.8"],
 	"borgo_arnie": [Vector3(-393.16, 2.2, -375.82), Vector3(-408.84, 1.6, -376.8), 75.0, "14.8"],

@@ -33,9 +33,15 @@ func test_every_clip_name_is_in_the_wren_body() -> void:
 
 
 func test_every_catalog_family_has_a_grip_idle() -> void:
-	for family: String in ["pole", "blade", "twin", "maul", "flail", "hook", "sling", "crossbow"]:
+	for family: String in ["blade", "twin", "maul", "flail", "hook", "sling", "crossbow"]:
 		var clip := PlayerAnimator.idle_clip(StringName(family), &"Idle")
 		assert_str(String(clip)).override_failure_message(family).is_not_equal("Idle")
+
+
+func test_the_pole_idles_with_a_free_arm() -> void:
+	# The two-handed library idle left the left hand open in the air and laid the haft
+	# through the coat: HaftCarry holds the pole over the plain idle instead.
+	assert_str(String(PlayerAnimator.idle_clip(&"pole", &"Idle"))).is_equal("Idle")
 
 
 func test_unknown_family_keeps_the_plain_idle() -> void:
@@ -58,9 +64,9 @@ func test_attack_without_family_clip_falls_back_to_the_swing() -> void:
 
 func test_gait_points_match_the_three_player_speeds() -> void:
 	var stats := PlayerStats.new()
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Walk"]).is_equal(stats.stroll_speed)
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Jog_Fwd"]).is_equal(stats.walk_speed)
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Sprint"]).is_equal(stats.sprint_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Walk"]).is_equal(stats.stroll_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Jog"]).is_equal(stats.walk_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Sprint"]).is_equal(stats.sprint_speed)
 
 
 func test_side_step_picks_its_direction() -> void:

@@ -1,0 +1,183 @@
+{
+ "source": "design/art/art-direction.md e concept 09 (22/12/2026): mare turchese, sole caldo del pomeriggio, ombre viola. Orologio di Stillmere (D-056)",
+ "atmosphere": {
+  "narrows_mist": {
+   "size": [13, 6],
+   "color": "#EAF4FA",
+   "opacity": 0.2,
+   "at": [
+    [-2, 41, 123],
+    [-6, 41, 125],
+    [3, 41, 124],
+    [-2, 49, 101],
+    [-5, 49, 103],
+    [2, 49, 102]
+   ]
+  }
+ },
+ "day_cycle": {
+  "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
+  "noon_elevation": 40,
+  "exposure": [1.2, 0.9, 1.1],
+  "keys": [
+   {
+    "hour": 0,
+    "preset": "narrows_night",
+    "sky_top": "#101A38",
+    "sky_horizon": "#2E4470",
+    "cloud_coverage": 0.25
+   },
+   {
+    "hour": 4.8,
+    "preset": "narrows_night",
+    "sky_top": "#1C2850",
+    "sky_horizon": "#5A6494",
+    "cloud_coverage": 0.25
+   },
+   {
+    "hour": 6.4,
+    "preset": "narrows_dawn",
+    "sky_top": "#5468AC",
+    "sky_horizon": "#FFB48C",
+    "cloud_light": "#FFDCC0",
+    "cloud_coverage": 0.3,
+    "horizon_curve": 0.6
+   },
+   {
+    "hour": 8.5,
+    "preset": "narrows_morning",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#C4E0E0",
+    "cloud_light": "#FFE6C2",
+    "cloud_coverage": 0.42,
+    "horizon_curve": 0.45,
+    "cloud_shade": "#A098C4"
+   },
+   {
+    "hour": 10.5,
+    "preset": "narrows_morning",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#C4E0E0",
+    "cloud_light": "#FFE6C2",
+    "cloud_coverage": 0.42,
+    "horizon_curve": 0.4,
+    "energy": 2.7,
+    "cloud_shade": "#A098C4"
+   },
+   {
+    "hour": 13,
+    "preset": "narrows_noon",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#CDE0D8",
+    "cloud_light": "#FFE6C2",
+    "cloud_coverage": 0.42,
+    "horizon_curve": 0.4,
+    "cloud_shade": "#A098C4"
+   },
+   {
+    "hour": 16,
+    "preset": "narrows_noon",
+    "light_color": "#FFC67C",
+    "sky_top": "#1F6CC0",
+    "sky_horizon": "#EAD9B8",
+    "cloud_light": "#FFE6C2",
+    "cloud_coverage": 0.45,
+    "horizon_curve": 0.5,
+    "cloud_shade": "#A098C4"
+   },
+   {
+    "hour": 17.8,
+    "preset": "narrows_dusk",
+    "sky_top": "#5460A4",
+    "sky_horizon": "#FFA468",
+    "cloud_light": "#FFD0A4",
+    "cloud_coverage": 0.34,
+    "horizon_curve": 0.6
+   },
+   {
+    "hour": 19.2,
+    "preset": "narrows_dusk",
+    "light_color": "#E88A6C",
+    "energy": 0.7,
+    "sky_top": "#36407C",
+    "sky_horizon": "#C47C84",
+    "cloud_light": "#E0A0A0",
+    "cloud_coverage": 0.32,
+    "horizon_curve": 0.6
+   },
+   {
+    "hour": 21.5,
+    "preset": "narrows_night",
+    "sky_top": "#141E40",
+    "sky_horizon": "#34487A",
+    "cloud_coverage": 0.25
+   }
+  ],
+  "preset_hours": {
+   "narrows_dawn": 6.4,
+   "narrows_morning": 9.0,
+   "narrows_noon": 13.0,
+   "narrows_dusk": 17.8,
+   "narrows_night": 0.0
+  },
+  "fog_sun_scatter": 0.25
+ },
+ "presets": {
+  "narrows_dawn": {
+   "moment": 1,
+   "light_color": "#FFB072",
+   "energy": 1.2,
+   "rot_x": -12,
+   "rot_y": 70,
+   "ambient_color": "#7C86BC",
+   "ambient_energy": 0.6,
+   "fog_color": "#C9BFD8",
+   "fog_density": 0.0009
+  },
+  "narrows_morning": {
+   "moment": 2,
+   "light_color": "#FFBE72",
+   "energy": 2.8,
+   "rot_x": -27,
+   "rot_y": 45,
+   "ambient_color": "#7C7CC8",
+   "ambient_energy": 0.5,
+   "fog_color": "#86BCC6",
+   "fog_density": 0.0009
+  },
+  "narrows_noon": {
+   "moment": 3,
+   "light_color": "#FFD294",
+   "energy": 2.6,
+   "rot_x": -60,
+   "rot_y": 5,
+   "ambient_color": "#857FC8",
+   "ambient_energy": 0.55,
+   "fog_color": "#7FB8C0",
+   "fog_density": 0.0009
+  },
+  "narrows_dusk": {
+   "moment": 4,
+   "light_color": "#FF9A54",
+   "energy": 1.4,
+   "rot_x": -10,
+   "rot_y": 280,
+   "ambient_color": "#8478B4",
+   "ambient_energy": 0.68,
+   "fog_color": "#D8AFA4",
+   "fog_density": 0.0008
+  },
+  "narrows_night": {
+   "moment": 5,
+   "light_color": "#8FA4DC",
+   "energy": 0.34,
+   "rot_x": -35,
+   "rot_y": 200,
+   "ambient_color": "#33436E",
+   "ambient_energy": 0.6,
+   "fog_color": "#2C3A5C",
+   "fog_density": 0.0008
+  }
+ },
+ "scene_presets": {}
+}

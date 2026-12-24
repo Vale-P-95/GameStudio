@@ -104,7 +104,10 @@ const BOARDWALK_LIFT := 0.35
 ## can halve it: under the crowns the shadows are soft anyway.
 @export var shadow_map_size: int = 4096
 ## Softness of the shadow edges: a finer one costs more where shadows fill the view.
-@export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+@export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+## Softness of the edge of the sun's shadow. MEDIUM reads 8 points in a circle 2 wide, HIGH reads
+## 16 in one 3 wide: 2.4 here gives the edge that HIGH had with 1.6, for half the readings.
+@export var sun_shadow_blur := 2.4
 ## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
 @export var shadow_distance: float = 190.0
 ## Light preset file of this land.
@@ -128,6 +131,11 @@ var dressing: LandDressing
 var ground := LandGround.new()
 ## Tint of the bare stone of the buildings (see KitSurface.set_stone_tint).
 var stone_tint := Vector3.ONE
+## Atlas that dresses all the kit pieces here (see KitSurface.set_place_atlas).
+var kit_atlas := ""
+## Weather painted on the kit pieces here (see KitSurface.set_weather): masonry grime, frost.
+var kit_grime := 0.0
+var kit_frost := 0.0
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -151,6 +159,8 @@ func _ready() -> void:
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	KitSurface.set_stone_tint(stone_tint)
+	KitSurface.set_place_atlas(kit_atlas)
+	KitSurface.set_weather(kit_grime, kit_frost)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
@@ -161,6 +171,11 @@ func _ready() -> void:
 	_build_level_content()
 	_build_triggers()
 	_build_rest_points()
+	# No fern takes root where the weapons of the land wait.
+	layout.data["trodden"] = (
+		layout.data.get("trodden", [])
+		+ WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
+	)
 	if dressing_path != "":
 		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
@@ -170,6 +185,11 @@ func _ready() -> void:
 	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
+
+
+func _exit_tree() -> void:
+	KitSurface.set_place_atlas("")
+	KitSurface.set_weather(0.0, 0.0)
 
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.
@@ -202,7 +222,9 @@ func _build_level_content() -> void:
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
 	# The pier too stands on bare mud, or tall grass comes up between its planks.
-	for line: Array in StillmereLevels.deck_lines(levels_path):
+	for line: Array in (
+		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
+	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
 	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
@@ -210,6 +232,8 @@ func _build_level_content() -> void:
 		StillmereLevels.footprints(levels_path)
 		+ HodagTraces.footprints()
 		+ FairyRing.footprints()
+		+ LittleFolkMarket.footprints()
+		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 	)
 	_build_hodag_arena()
@@ -228,7 +252,7 @@ func apply_quality(high: bool) -> void:
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		shadow_filter if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	)
-	sun.shadow_blur = 1.6 if high else 1.0
+	sun.shadow_blur = sun_shadow_blur if high else 1.0
 	var viewport := get_viewport()
 	viewport.msaa_3d = Viewport.MSAA_2X if high else Viewport.MSAA_DISABLED
 	viewport.anisotropic_filtering_level = (

@@ -581,3 +581,30 @@ Ogni zona è una scena separata. Il passaggio da una zona all'altra usa il caric
 `level-design` (metriche, ritmo, soft lock, struttura del blockout), `godot-genre-open-world` (densità dei POI, streaming a zone, MultiMesh, persistenza a variazioni), `quest-narrative-coherence` (controllo contro registro e lore), `godot-scene-management` (caricamento per zone e stato persistente).
 
 **Aggiornamento del 21 dicembre (sera).** Il guado sul percorso critico è sceso da 429 m a 89 m (circa 11 s persi): il letto dello Slow è rialzato lungo la pista del cervo e la risalita dal guado, tranne un tratto breve vicino al belvedere S07g e il guado dell'arena del kappa (decisione del coordinamento). Aggiunti: 23 trigger di scena (`Area3D` nel gruppo `scene_trigger`, uno per titolo di dialogo, con il nuovo `s1_road_page` al POI S03b), tre mostri segnaposto (scatole alla misura delle schede), interruttore `hodag_phase_2_enabled` (spento), strati di terreno segnaposto con la palette della bibbia visiva. Restano: texture vere, props, profilo su GTX 1660.
+
+## Suolo mosso e arredo (secondo giro grafico, 23/12/2026)
+
+- `floor_relief()` in `gen_layout.py` aggiunge dossi fino a 3,5 m, gobbe e spallette lungo i sentieri, solo sulla terra asciutta. Percorsi, POI, case, arene e punti di raccolta restano alla quota di prima.
+- `PropVariety` (`src/levels/stillmere/prop_variety.gd`) varia usura, misure, giro e inclinazione degli oggetti ripetuti; case e passerelle cambiano solo l'usura.
+- Oltre il bordo: colline con chiome (`horizon.woods` nel file di arredo) e la sagoma lontana della rocca (F01).
+
+
+## Barche e pontili del villaggio (23/12/2026)
+
+Dal concept 05 e dalla tavola 43 dei trasporti: cinque barche nuove oltre a quella di canne (con la polena
+ad airone, da pesca con rete e nasse, coperta, chiatta, barchetta color miele), un pontile con le reti, un
+pontiletto stretto e le bricole. Costruttori in `tools/blender/village_kit/boats.py`, posizioni in
+`moorings()` di `gen_layout.py`. Le barche non hanno collisione solida per non chiudere il passaggio; i
+pontili si camminano. Il suolo non cambia.
+
+Da tre edifici del villaggio (barca-bottega, affumicatoio, casa a due piani) sale il fumo, fino a 90 m (`CHIMNEYS` in `stillmere_levels.gd`), come nel concept 05.
+
+## Santuario infoltito (23/12/2026)
+
+Dal concept `03-stillmere-ontani`: corona di ontani nell'acqua, ninfee, canne, ceppi, tronchi, felci e rocce
+muschiose sull'isolotto (regole `shrine_*` in `stillmere_dressing.json`). Attorno ai muretti
+`marsh_retain_250` la vegetazione si ferma a 1,2 m invece di 3 (`CLEAR_WALL`).
+
+## Mercatino del piccolo popolo (concept 210, 23/12/2026)
+
+Sotto il Plank Bridge (S02), sulla riva sud fra il pilone e il muro: sette banchi di canne, foglie e gusci di chiocciola, lanterne di baccello e un selciato di lastre. I banchi si vedono sempre; dal tramonto all'alba si accendono le lanterne e tre fate stanno dietro ai banchi. Wren puo' avvicinarsi e accovacciarsi, non ci sta dentro. Codice: `src/levels/stillmere/little_folk_market.gd`; pezzi: `tools/blender/village_kit/little_folk.py`. Il leprecauno resta al suo banco sul molo del villaggio.

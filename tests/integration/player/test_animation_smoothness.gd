@@ -109,3 +109,17 @@ func test_guard_raises_wren_out_of_the_idle_pose() -> void:
 	for i in _bones.size():
 		most = maxf(most, rad_to_deg(idle[i].angle_to(guard[i])))
 	assert_float(most).is_greater(30.0)
+
+
+func test_the_arm_with_the_pole_stays_by_the_side_on_the_move() -> void:
+	var animator: PlayerAnimator = (
+		_runner.find_child("Player").find_children("*", "PlayerAnimator", true, false)[0]
+	)
+	_player.stats = _player.stats.duplicate()
+	var carried: Array[Weapon] = [load("res://src/resources/weapons/punt_pole.tres")]
+	_player.stats.melee_weapons = carried
+	_player.equip(0)
+	await PhysicsTicks.run(self, 10)
+	assert_str(String(_player.current_weapon().family.id)).is_equal("pole")
+	assert_bool(animator.has_road_run()).is_true()
+	assert_float(animator.tree.get(&"parameters/move/carry/blend_amount")).is_greater(0.5)

@@ -320,6 +320,9 @@ msgstr "Knife"
 msgid "UI.PROP.CHISEL"
 msgstr "Chisel"
 
+msgid "UI.PROP.MALLET"
+msgstr "Mallet"
+
 msgid "UI.PROP.COIL"
 msgstr "Rope coil"
 
@@ -517,6 +520,9 @@ msgstr "Reeds it is."
 
 msgid "Sit at the table"
 msgstr "Sit at the table"
+
+msgid "Turn the cloak"
+msgstr "Turn the cloak"
 
 msgid "The little hammer"
 msgstr "The little hammer"
@@ -1187,6 +1193,600 @@ msgstr "High"
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
 
+msgid "UI.FOOTER.CHOOSE"
+msgstr "Choose"
+
+msgid "UI.FOOTER.BACK"
+msgstr "Back"
+
+msgid "UI.COLL.FAMILY.KEEPSAKE"
+msgstr "Keepsakes"
+
+msgid "UI.COLL.FAMILY.TALE"
+msgstr "Tales"
+
+msgid "UI.COLL.FAMILY.SKETCH"
+msgstr "Sketches from life"
+
+msgid "UI.COLL.FAMILY.RECIPE"
+msgstr "Recipes"
+
+msgid "UI.COLL.FAMILY.TORN_PAGE"
+msgstr "Torn pages"
+
+msgid "UI.COLL.FOUND"
+msgstr "Added to the notebook: {name}"
+
+msgid "UI.COLL.FAMILY_DONE"
+msgstr "All the {name} of Stillmere are in the notebook."
+
+msgid "UI.HUD.OPEN_CHEST"
+msgstr "{key}  Open the chest"
+
+msgid "UI.HUD.OPEN_STALL"
+msgstr "{key}  Look at the weapons for sale"
+
+msgid "UI.ARMS.FOUND"
+msgstr "Found: {name}. Choose it at the bench of a refuge"
+
+msgid "UI.ARMS.COINS"
+msgstr "+{count} coins"
+
+msgid "UI.ARMS.THANKS"
+msgstr "Those who live with it thank you: +{count} coins"
+
+msgid "Woodcutters' bow"
+msgstr "Woodcutters' bow"
+
+msgid "Leather sling"
+msgstr "Leather sling"
+
+msgid "Punt pole"
+msgstr "Punt pole"
+
+msgid "UI.ARMS.STALL"
+msgstr "Weapon stall"
+
+msgid "UI.ARMS.RACK"
+msgstr "Weapon rack"
+
+msgid "UI.ARMS.OPEN"
+msgstr "Choose the weapons"
+
+msgid "UI.ARMS.PURSE"
+msgstr "Coins: {coins}"
+
+msgid "UI.ARMS.COUNT"
+msgstr "Weapons found: {count}"
+
+msgid "UI.ARMS.PRICE"
+msgstr "{name}  ·  {price} coins"
+
+msgid "UI.ARMS.FREE"
+msgstr "{name}  ·  a gift"
+
+msgid "UI.ARMS.OWNED"
+msgstr "{name}  ·  yours"
+
+msgid "UI.ARMS.BUNDLE"
+msgstr "From those who told you of the creature: {list}"
+
+msgid "UI.ARMS.DISCOUNT"
+msgstr "The complete pages of this land lower the price of the finest pieces."
+
+msgid "UI.ARMS.FREE_PIECE"
+msgstr "Every page of this land is complete: one of the finest pieces is a gift."
+
+msgid "UI.ARMS.SLOT_1"
+msgstr "First weapon: {name}"
+
+msgid "UI.ARMS.SLOT_2"
+msgstr "Second weapon: {name}"
+
+msgid "UI.ARMS.SLOT_SLING"
+msgstr "Sling: {name}"
+
+msgid "UI.ARMS.NONE"
+msgstr "none"
+
+msgid "UI.ARMS.NUMBERS"
+msgstr "Damage {damage} ({hit})  ·  Balance {posture}  ·  Reach {reach}%  ·  Pace {speed}%"
+
+msgid "UI.ARMS.SLASH"
+msgstr "cut"
+
+msgid "UI.ARMS.PIERCE"
+msgstr "point"
+
+msgid "UI.ARMS.BLUNT"
+msgstr "blow"
+
+msgid "UI.HUD.TAKE_KEEPSAKE"
+msgstr "{key}  Pick up: {name}"
+
+msgid "UI.HUD.READ_TALE"
+msgstr "{key}  Read: {name}"
+
+msgid "UI.HUD.DRAW_SKETCH"
+msgstr "{key}  Sketch: {name}"
+
+msgid "COLL.REED_WHISTLE.NAME"
+msgstr "Reed whistle"
+
+msgid "COLL.REED_WHISTLE.TEXT"
+msgstr "Cut from a green reed, never a yellow one. Children are told why before they are told their letters."
+
+msgid "COLL.REED_WHISTLE.HINT"
+msgstr "Where the children play by the reeds."
+
+msgid "COLL.SERPENT_TOKEN.NAME"
+msgstr "Serpent token"
+
+msgid "COLL.SERPENT_TOKEN.TEXT"
+msgstr "A lead badge with a coiled serpent, sold at the keep gate. The boatmen wear it facing inward."
+
+msgid "COLL.SERPENT_TOKEN.HINT"
+msgstr "On the road the keep has closed."
+
+msgid "COLL.FAIR_TICKET.NAME"
+msgstr "Fair ticket"
+
+msgid "COLL.FAIR_TICKET.TEXT"
+msgstr "A stamped scrap: ONE LOOK. The Terror of the Cut Woods. No refunds. Someone kept it sixty years."
+
+msgid "COLL.FAIR_TICKET.HINT"
+msgstr "Where the beast of the cut woods sleeps."
+
+msgid "COLL.RIBBON_LETTER.NAME"
+msgstr "A letter never sent"
+
+msgid "COLL.RIBBON_LETTER.TEXT"
+msgstr "Mother says the lake took her and to stop asking. Gran says still water gives back if you bring it something pretty. I am keeping my good ribbon."
+
+msgid "COLL.RIBBON_LETTER.HINT"
+msgstr "Among the racks where things are hung to dry."
+
+msgid "COLL.CHEESE_PRESS.NAME"
+msgstr "Herder's press"
+
+msgid "COLL.CHEESE_PRESS.TEXT"
+msgstr "Ask before you take. Thank before you go. Walk quiet in between. Cut inside the lid."
+
+msgid "COLL.CHEESE_PRESS.HINT"
+msgstr "High up, where the herders summer."
+
+msgid "COLL.BOAT_FLOAT.NAME"
+msgstr "Notched float"
+
+msgid "COLL.BOAT_FLOAT.TEXT"
+msgstr "Cork and ash, cut once for every winter the lake did not take its owner."
+
+msgid "COLL.BOAT_FLOAT.HINT"
+msgstr "By the punt's mooring in the village."
+
+msgid "COLL.POLE_FERRULE.NAME"
+msgstr "Pole ferrule"
+
+msgid "COLL.POLE_FERRULE.TEXT"
+msgstr "The iron shoe of a boatman's pole, worn thin on one side only."
+
+msgid "COLL.POLE_FERRULE.HINT"
+msgstr "Where the punt lands by the shrine."
+
+msgid "COLL.CHALK_STUB.NAME"
+msgstr "Stub of chalk"
+
+msgid "COLL.CHALK_STUB.TEXT"
+msgstr "One for the pole, two for the boat, three for the reeds where you never go alone."
+
+msgid "COLL.CHALK_STUB.HINT"
+msgstr "Near the hulls drawn up at the dock."
+
+msgid "COLL.OX_BELL.NAME"
+msgstr "Ox bell"
+
+msgid "COLL.OX_BELL.TEXT"
+msgstr "A dented bell on a chewed strap. The drover lost two oxen and heard only one."
+
+msgid "COLL.OX_BELL.HINT"
+msgstr "Out in the cattle pastures."
+
+msgid "COLL.WIRE_CLAW.NAME"
+msgstr "Wood and wire"
+
+msgid "COLL.WIRE_CLAW.TEXT"
+msgstr "A carved claw on a twist of wire. He said after that it was wood and wire. We had all seen it move."
+
+msgid "COLL.WIRE_CLAW.HINT"
+msgstr "A wagon that will not roll again."
+
+msgid "COLL.TALE_FORD_POST.NAME"
+msgstr "Post at the cattle ford"
+
+msgid "COLL.TALE_FORD_POST.TEXT"
+msgstr "BOW FIRST. Older than the village. Nobody remembers who carved it."
+
+msgid "COLL.TALE_FORD_POST.HINT"
+msgstr "Read before you cross with the cattle."
+
+msgid "COLL.TALE_LINTEL.NAME"
+msgstr "Lintel of the oldest house"
+
+msgid "COLL.TALE_LINTEL.TEXT"
+msgstr "I am a wild man by nature. Who wrongs me, I frighten. Beside it, a painted figure with a club, almost worn away."
+
+msgid "COLL.TALE_LINTEL.HINT"
+msgstr "Over the oldest door."
+
+msgid "COLL.TALE_LANDING_STONE.NAME"
+msgstr "Stone at the landing"
+
+msgid "COLL.TALE_LANDING_STONE.TEXT"
+msgstr "HERE THE LORD OF WYRMCREST LANDED THE SERPENT'S HEAD. Below, scratched with a nail: no he didnt."
+
+msgid "COLL.TALE_LANDING_STONE.HINT"
+msgstr "Where the boats come in."
+
+msgid "COLL.TALE_BONE_SHRINE.NAME"
+msgstr "Shrine by the reeds"
+
+msgid "COLL.TALE_BONE_SHRINE.TEXT"
+msgstr "These bones were great once. Leave the water where it lies."
+
+msgid "COLL.TALE_BONE_SHRINE.HINT"
+msgstr "Under a rib taller than a door."
+
+msgid "COLL.TALE_BOUNDARY_STONE.NAME"
+msgstr "Boundary stone"
+
+msgid "COLL.TALE_BOUNDARY_STONE.TEXT"
+msgstr "Felled by leave of the keep. Under it, in charcoal: it watches you do it."
+
+msgid "COLL.TALE_BOUNDARY_STONE.HINT"
+msgstr "At the edge of the felled trees."
+
+msgid "COLL.TALE_CHANCERY_NOTICE.NAME"
+msgstr "Chancery notice"
+
+msgid "COLL.TALE_CHANCERY_NOTICE.TEXT"
+msgstr "By order: tales concerning beasts are to be told as written. Longer tellings are to be reported."
+
+msgid "COLL.TALE_CHANCERY_NOTICE.HINT"
+msgstr "Nailed over older words, on the road in."
+
+msgid "COLL.SKETCH_VILLAGE_GLOW.NAME"
+msgstr "The village glow"
+
+msgid "COLL.SKETCH_VILLAGE_GLOW.TEXT"
+msgstr "Lamps under the mist, seen from the first plank bridge."
+
+msgid "COLL.SKETCH_VILLAGE_GLOW.HINT"
+msgstr "From the first bridge, look ahead."
+
+msgid "COLL.SKETCH_CUT_WOODS.NAME"
+msgstr "The cut woods"
+
+msgid "COLL.SKETCH_CUT_WOODS.TEXT"
+msgstr "Stumps to the edge of sight, drawn from the woodcutters' lookout."
+
+msgid "COLL.SKETCH_CUT_WOODS.HINT"
+msgstr "Climb where the woodcutters kept watch."
+
+msgid "COLL.SKETCH_HILL_CREST.NAME"
+msgstr "All of Stillmere"
+
+msgid "COLL.SKETCH_HILL_CREST.TEXT"
+msgstr "Lake, reeds, roofs and the far crag, on one page."
+
+msgid "COLL.SKETCH_HILL_CREST.HINT"
+msgstr "The highest ground of the wild man's woods."
+
+msgid "COLL.SKETCH_SHRINE.NAME"
+msgstr "The great rib"
+
+msgid "COLL.SKETCH_SHRINE.TEXT"
+msgstr "The shrine and its rib, taller than a door."
+
+msgid "COLL.SKETCH_SHRINE.HINT"
+msgstr "From the lantern where Pim likes to sit."
+
+msgid "COLL.SKETCH_DEER_WATER.NAME"
+msgstr "Where the deer drinks"
+
+msgid "COLL.SKETCH_DEER_WATER.TEXT"
+msgstr "Hoof marks in the mud, and the still water that keeps them."
+
+msgid "COLL.SKETCH_DEER_WATER.HINT"
+msgstr "Where hooves come down to drink."
+
+msgid "COLL.RECIPE_FEVER_BARK.NAME"
+msgstr "Fever bark"
+
+msgid "COLL.RECIPE_FEVER_BARK.TEXT"
+msgstr "Bitter bark, boiled twice. The boatmen say the recipe came from the river, and paid for it with an arm."
+
+msgid "COLL.RECIPE_FEVER_BARK.HINT"
+msgstr "In the groves where bark is stripped."
+
+msgid "COLL.RECIPE_HERDER_CHEESE.NAME"
+msgstr "Herder's cheese"
+
+msgid "COLL.RECIPE_HERDER_CHEESE.TEXT"
+msgstr "Hard, yellow, wrapped in a leaf. A hairy man taught their grandfathers to make it and asked for nothing but manners."
+
+msgid "COLL.RECIPE_HERDER_CHEESE.HINT"
+msgstr "In the glade where the wild man camps."
+
+msgid "COLL.PAGE_REGISTER.NAME"
+msgstr "Torn leaf of the register"
+
+msgid "COLL.PAGE_REGISTER.TEXT"
+msgstr "Page 12. Before: forty-one lines. After review: one line. Reason: clarity."
+
+msgid "COLL.PAGE_REGISTER.HINT"
+msgstr "Where the boatmen keep their tally."
+
+msgid "COLL.PAGE_HODAG_NOTE.NAME"
+msgstr "A note in the margin"
+
+msgid "COLL.PAGE_HODAG_NOTE.TEXT"
+msgstr "Short. I was young and in a hurry and somebody was shouting. Come back to this one."
+
+msgid "COLL.PAGE_HODAG_NOTE.HINT"
+msgstr "Among the gouged stumps."
+
+msgid "UI.NOTEBOOK.PAGES"
+msgstr "Pages"
+
+msgid "UI.NOTEBOOK.BENCH"
+msgstr "Bench"
+
+msgid "UI.NOTEBOOK.KIT"
+msgstr "Kit"
+
+msgid "UI.NOTEBOOK.COLLECTIONS"
+msgstr "Collections"
+
+msgid "UI.NOTEBOOK.BELT"
+msgstr "Belt"
+
+msgid "UI.NOTEBOOK.CARRIED"
+msgstr "Carried"
+
+msgid "UI.NOTEBOOK.EMPTY_SLOT"
+msgstr "empty"
+
+msgid "UI.NOTEBOOK.NOTHING"
+msgstr "Nothing yet."
+
+msgid "UI.NOTEBOOK.PANTRY"
+msgstr "Pantry"
+
+msgid "UI.NOTEBOOK.RACK"
+msgstr "Weapon parts (grade)"
+
+msgid "Ash punt pole"
+msgstr "Ash punt pole"
+
+msgid "Ash wood"
+msgstr "Ash wood"
+
+msgid "Bait"
+msgstr "Bait"
+
+msgid "Bandage linen"
+msgstr "Bandage linen"
+
+msgid "Bandage"
+msgstr "Bandage"
+
+msgid "Barbed bolts"
+msgstr "Barbed bolts"
+
+msgid "Beeswax"
+msgstr "Beeswax"
+
+msgid "Billhook blade"
+msgstr "Billhook blade"
+
+msgid "Binder's awl and knife"
+msgstr "Binder's awl and knife"
+
+msgid "Binder's mallet head"
+msgstr "Binder's mallet head"
+
+msgid "Blunt arrows"
+msgstr "Blunt arrows"
+
+msgid "Cane knife"
+msgstr "Cane knife"
+
+msgid "Cedar limbs"
+msgstr "Cedar limbs"
+
+msgid "Cedar resin"
+msgstr "Cedar resin"
+
+msgid "Clay shot"
+msgstr "Clay shot"
+
+msgid "Clay"
+msgstr "Clay"
+
+msgid "Colour balls"
+msgstr "Colour balls"
+
+msgid "Common ink"
+msgstr "Common ink"
+
+msgid "Copper"
+msgstr "Copper"
+
+msgid "Cucumber"
+msgstr "Cucumber"
+
+msgid "Fisher's harpoon"
+msgstr "Fisher's harpoon"
+
+msgid "Forked stick"
+msgstr "Forked stick"
+
+msgid "Grapnel"
+msgstr "Grapnel"
+
+msgid "Healing herbs"
+msgstr "Healing herbs"
+
+msgid "Hemp rope"
+msgstr "Hemp rope"
+
+msgid "Hemp"
+msgstr "Hemp"
+
+msgid "Herb remedy"
+msgstr "Herb remedy"
+
+msgid "Herbal remedy"
+msgstr "Herbal remedy"
+
+msgid "Heron feather"
+msgstr "Heron feather"
+
+msgid "Hide glue"
+msgstr "Hide glue"
+
+msgid "Hot broth"
+msgstr "Hot broth"
+
+msgid "Hunting arrows"
+msgstr "Hunting arrows"
+
+msgid "Hunting bolts"
+msgstr "Hunting bolts"
+
+msgid "Hunting stock"
+msgstr "Hunting stock"
+
+msgid "Iron bands"
+msgstr "Iron bands"
+
+msgid "Iron chain"
+msgstr "Iron chain"
+
+msgid "Iron pole cap"
+msgstr "Iron pole cap"
+
+msgid "Iron"
+msgstr "Iron"
+
+msgid "Lead"
+msgstr "Lead"
+
+msgid "Leather strap"
+msgstr "Leather strap"
+
+msgid "Leather"
+msgstr "Leather"
+
+msgid "Light linden stock"
+msgstr "Light linden stock"
+
+msgid "Linden wood"
+msgstr "Linden wood"
+
+msgid "Needle and wire cutter"
+msgstr "Needle and wire cutter"
+
+msgid "Oak pole"
+msgstr "Oak pole"
+
+msgid "Oak wood"
+msgstr "Oak wood"
+
+msgid "Ox bone"
+msgstr "Ox bone"
+
+msgid "Ox horn"
+msgstr "Ox horn"
+
+msgid "Ox-bone grip"
+msgstr "Ox-bone grip"
+
+msgid "Paper"
+msgstr "Paper"
+
+msgid "Paper-mill pestle"
+msgstr "Paper-mill pestle"
+
+msgid "Pitch"
+msgstr "Pitch"
+
+msgid "Pitchfork tines"
+msgstr "Pitchfork tines"
+
+msgid "Reed sickle"
+msgstr "Reed sickle"
+
+msgid "Reeds"
+msgstr "Reeds"
+
+msgid "River stones"
+msgstr "River stones"
+
+msgid "Rope"
+msgstr "Rope"
+
+msgid "Rushes"
+msgstr "Rushes"
+
+msgid "Serpent-tail blade"
+msgstr "Serpent-tail blade"
+
+msgid "Short oak handle"
+msgstr "Short oak handle"
+
+msgid "Sinew"
+msgstr "Sinew"
+
+msgid "Smoke pouch"
+msgstr "Smoke pouch"
+
+msgid "Smoke"
+msgstr "Smoke"
+
+msgid "Snare kit"
+msgstr "Snare kit"
+
+msgid "Snare"
+msgstr "Snare"
+
+msgid "Spiked weight"
+msgstr "Spiked weight"
+
+msgid "Steel"
+msgstr "Steel"
+
+msgid "Tale offering"
+msgstr "Tale offering"
+
+msgid "Tar"
+msgstr "Tar"
+
+msgid "Tarred hemp"
+msgstr "Tarred hemp"
+
+msgid "Threshing swingle"
+msgstr "Threshing swingle"
+
+msgid "Twisted sinew"
+msgstr "Twisted sinew"
+
+msgid "Waxed cord"
+msgstr "Waxed cord"
+
+msgid "Waxed thread"
+msgstr "Waxed thread"
+
 msgid "UI.TRAVEL.OPEN"
 msgstr "Ask the guides"
 
@@ -1255,3 +1855,672 @@ msgstr "East Road Shelter"
 
 msgid "UI.TRAVEL.REFUGE.HP09"
 msgstr "The Shelter"
+
+msgid "UI.COLL.LAND.STILLMERE"
+msgstr "Stillmere"
+
+msgid "UI.COLL.LAND.CEDAR_DEEP"
+msgstr "Cedar Deep"
+
+msgid "COLL.CD_STUB_GLOVE.NAME"
+msgstr "A two-fingered mitten"
+
+msgid "COLL.CD_STUB_GLOVE.TEXT"
+msgstr "Sewn narrow on purpose. Whoever wore it had stopped counting the fingers they lost."
+
+msgid "COLL.CD_STUB_GLOVE.HINT"
+msgstr "Where old hands still warm themselves by a fire."
+
+msgid "COLL.CD_AXE_HEAD.NAME"
+msgstr "A rusted axe head"
+
+msgid "COLL.CD_AXE_HEAD.TEXT"
+msgstr "It never touched the trunk. Someone buried it at the line and walked home without it."
+
+msgid "COLL.CD_AXE_HEAD.HINT"
+msgstr "Where the sound of axes stops."
+
+msgid "COLL.CD_CARVED_BIRD.NAME"
+msgstr "A carved bird"
+
+msgid "COLL.CD_CARVED_BIRD.TEXT"
+msgstr "Cedar, whittled small. A child was told it would call their father home."
+
+msgid "COLL.CD_CARVED_BIRD.HINT"
+msgstr "By the hut where bread is baked for someone lost."
+
+msgid "COLL.CD_TALLY_STICK.NAME"
+msgstr "A tally stick"
+
+msgid "COLL.CD_TALLY_STICK.TEXT"
+msgstr "Forty notches for trunks. Eleven shorter ones, on the other side."
+
+msgid "COLL.CD_TALLY_STICK.HINT"
+msgstr "Where a lord counts everything."
+
+msgid "COLL.CD_IRON_HOOK.NAME"
+msgstr "An iron hook"
+
+msgid "COLL.CD_IRON_HOOK.TEXT"
+msgstr "Not forged by anyone here. The bark around it was scored from above."
+
+msgid "COLL.CD_IRON_HOOK.HINT"
+msgstr "Look up, then look at your feet."
+
+msgid "COLL.CD_TEAR_VIAL.NAME"
+msgstr "A stoppered vial"
+
+msgid "COLL.CD_TEAR_VIAL.TEXT"
+msgstr "The water in it is salt, and warm, and nobody will say why they kept it."
+
+msgid "COLL.CD_TEAR_VIAL.HINT"
+msgstr "In the glade where something wept its way out of a sack."
+
+msgid "COLL.CD_HORN_CUP.NAME"
+msgstr "A horn cup"
+
+msgid "COLL.CD_HORN_CUP.TEXT"
+msgstr "Left full for a traveller. The traveller is late."
+
+msgid "COLL.CD_HORN_CUP.HINT"
+msgstr "A hunter's resting hollow before the last climb."
+
+msgid "COLL.CD_SALT_POUCH.NAME"
+msgstr "A pouch of salt"
+
+msgid "COLL.CD_SALT_POUCH.TEXT"
+msgstr "Tied with red thread. Bread and salt, so the road gives you back."
+
+msgid "COLL.CD_SALT_POUCH.HINT"
+msgstr "Near the stump where offerings are left."
+
+msgid "COLL.CD_CLAY_PIPE.NAME"
+msgstr "A clay pipe"
+
+msgid "COLL.CD_CLAY_PIPE.TEXT"
+msgstr "Still smells of resin. Someone waited out a storm here and left in a hurry."
+
+msgid "COLL.CD_CLAY_PIPE.HINT"
+msgstr "A shelter far to the east, where storms are announced."
+
+msgid "COLL.CD_FOX_PEARL.NAME"
+msgstr "A dull white bead"
+
+msgid "COLL.CD_FOX_PEARL.TEXT"
+msgstr "Worn smooth by a mouth, not by water."
+
+msgid "COLL.CD_FOX_PEARL.HINT"
+msgstr "At the far western shrine, on the fox's trail."
+
+msgid "COLL.CD_TALE_CAIRNS.NAME"
+msgstr "Eleven cairns"
+
+msgid "COLL.CD_TALE_CAIRNS.TEXT"
+msgstr "Eleven names, scratched with a nail. Under each one, the same word: sent."
+
+msgid "COLL.CD_TALE_CAIRNS.HINT"
+msgstr "Where the stones are piled, near the great cedars."
+
+msgid "COLL.CD_TALE_SEVEN.NAME"
+msgstr "The stone of seven marks"
+
+msgid "COLL.CD_TALE_SEVEN.TEXT"
+msgstr "Seven marks, one above another. Someone has struck through none of them."
+
+msgid "COLL.CD_TALE_SEVEN.HINT"
+msgstr "Beyond the keeper, where the forest is oldest."
+
+msgid "COLL.CD_TALE_CISTERN.NAME"
+msgstr "The cistern wall"
+
+msgid "COLL.CD_TALE_CISTERN.TEXT"
+msgstr "A margin, scratched in a slanted hand: what is short is not finished."
+
+msgid "COLL.CD_TALE_CISTERN.HINT"
+msgstr "Behind the refuge, where water is kept."
+
+msgid "COLL.CD_TALE_LEDGER.NAME"
+msgstr "Fell's ledger post"
+
+msgid "COLL.CD_TALE_LEDGER.TEXT"
+msgstr "Trunks in one column, wages in another. Nothing is written for the dead."
+
+msgid "COLL.CD_TALE_LEDGER.HINT"
+msgstr "A post in the timber yard."
+
+msgid "COLL.CD_TALE_SPRING.NAME"
+msgstr "The cutters' spring"
+
+msgid "COLL.CD_TALE_SPRING.TEXT"
+msgstr "A song in four lines. The last one asks the listener to leave the tall ones standing."
+
+msgid "COLL.CD_TALE_SPRING.HINT"
+msgstr "By a spring near the old camp."
+
+msgid "COLL.CD_SKETCH_ROW.NAME"
+msgstr "The felled row"
+
+msgid "COLL.CD_SKETCH_ROW.TEXT"
+msgstr "From here the trunks look like houses lying down."
+
+msgid "COLL.CD_SKETCH_ROW.HINT"
+msgstr "A vista over the cedars already cut."
+
+msgid "COLL.CD_SKETCH_MARKER.NAME"
+msgstr "The ridge climb"
+
+msgid "COLL.CD_SKETCH_MARKER.TEXT"
+msgstr "Rope, rock, and very far below, the thread of the run."
+
+msgid "COLL.CD_SKETCH_MARKER.HINT"
+msgstr "Where the rock is marked for climbing."
+
+msgid "COLL.CD_SKETCH_FIRES.NAME"
+msgstr "Seven fires, far off"
+
+msgid "COLL.CD_SKETCH_FIRES.TEXT"
+msgstr "The sound of the forest draws back. You draw what is left."
+
+msgid "COLL.CD_SKETCH_FIRES.HINT"
+msgstr "From here the seven fires can be seen."
+
+msgid "COLL.CD_SKETCH_GIANT.NAME"
+msgstr "The giant that fell alone"
+
+msgid "COLL.CD_SKETCH_GIANT.TEXT"
+msgstr "No axe. It was only very old."
+
+msgid "COLL.CD_SKETCH_GIANT.HINT"
+msgstr "A cedar as wide as a house, lying on the way back."
+
+msgid "COLL.CD_RECIPE_RESIN.NAME"
+msgstr "Cedar resin salve"
+
+msgid "COLL.CD_RECIPE_RESIN.TEXT"
+msgstr "Resin, tallow, a little ash. Spread thin; it pulls the splinter and keeps the wound."
+
+msgid "COLL.CD_RECIPE_RESIN.HINT"
+msgstr "Kept by the old cutters."
+
+msgid "COLL.CD_RECIPE_BREAD.NAME"
+msgstr "Bread for a road"
+
+msgid "COLL.CD_RECIPE_BREAD.TEXT"
+msgstr "Rye, coarse salt, baked flat. One piece to eat, one to leave."
+
+msgid "COLL.CD_RECIPE_BREAD.HINT"
+msgstr "The woodcutter's wife writes it down."
+
+msgid "COLL.CD_PAGE_WATCH.NAME"
+msgstr "A torn page: the watchman"
+
+msgid "COLL.CD_PAGE_WATCH.TEXT"
+msgstr "\"...he was not hired. He was given, as one gives a dog to a neighbour.\""
+
+msgid "COLL.CD_PAGE_WATCH.HINT"
+msgstr "Near the second rope bridge."
+
+msgid "COLL.CD_PAGE_KEEPER.NAME"
+msgstr "A torn page: the voices"
+
+msgid "COLL.CD_PAGE_KEEPER.TEXT"
+msgstr "\"...if it answers you in your own voice, do not ask it the way.\""
+
+msgid "COLL.CD_PAGE_KEEPER.HINT"
+msgstr "A hollow in the west that repeats what you say."
+
+msgid "Stillmere iron-shod spear"
+msgstr "Stillmere iron-shod spear"
+
+msgid "Eight Vales iron-shod spear"
+msgstr "Eight Vales iron-shod spear"
+
+msgid "Floe iron-shod spear"
+msgstr "Floe iron-shod spear"
+
+msgid "Stillmere bill halberd"
+msgstr "Stillmere bill halberd"
+
+msgid "Eight Vales bill halberd"
+msgstr "Eight Vales bill halberd"
+
+msgid "Floe bill halberd"
+msgstr "Floe bill halberd"
+
+msgid "Stillmere hay fork"
+msgstr "Stillmere hay fork"
+
+msgid "Eight Vales hay fork"
+msgstr "Eight Vales hay fork"
+
+msgid "Floe hay fork"
+msgstr "Floe hay fork"
+
+msgid "Stillmere reed spear"
+msgstr "Stillmere reed spear"
+
+msgid "Eight Vales reed spear"
+msgstr "Eight Vales reed spear"
+
+msgid "Floe reed spear"
+msgstr "Floe reed spear"
+
+msgid "Stillmere boathook"
+msgstr "Stillmere boathook"
+
+msgid "Eight Vales boathook"
+msgstr "Eight Vales boathook"
+
+msgid "Floe boathook"
+msgstr "Floe boathook"
+
+msgid "Stillmere scaled cleaver"
+msgstr "Stillmere scaled cleaver"
+
+msgid "Eight Vales scaled cleaver"
+msgstr "Eight Vales scaled cleaver"
+
+msgid "Floe scaled cleaver"
+msgstr "Floe scaled cleaver"
+
+msgid "Stillmere cane blade"
+msgstr "Stillmere cane blade"
+
+msgid "Eight Vales cane blade"
+msgstr "Eight Vales cane blade"
+
+msgid "Floe cane blade"
+msgstr "Floe cane blade"
+
+msgid "Stillmere sickle"
+msgstr "Stillmere sickle"
+
+msgid "Eight Vales sickle"
+msgstr "Eight Vales sickle"
+
+msgid "Floe sickle"
+msgstr "Floe sickle"
+
+msgid "Stillmere bone-hafted knife"
+msgstr "Stillmere bone-hafted knife"
+
+msgid "Eight Vales bone-hafted knife"
+msgstr "Eight Vales bone-hafted knife"
+
+msgid "Floe bone-hafted knife"
+msgstr "Floe bone-hafted knife"
+
+msgid "Stillmere cleaver"
+msgstr "Stillmere cleaver"
+
+msgid "Eight Vales cleaver"
+msgstr "Eight Vales cleaver"
+
+msgid "Floe cleaver"
+msgstr "Floe cleaver"
+
+msgid "Stillmere beam mallet"
+msgstr "Stillmere beam mallet"
+
+msgid "Eight Vales beam mallet"
+msgstr "Eight Vales beam mallet"
+
+msgid "Floe beam mallet"
+msgstr "Floe beam mallet"
+
+msgid "Stillmere binder's mallet"
+msgstr "Stillmere binder's mallet"
+
+msgid "Eight Vales binder's mallet"
+msgstr "Eight Vales binder's mallet"
+
+msgid "Floe binder's mallet"
+msgstr "Floe binder's mallet"
+
+msgid "Stillmere paper pestle"
+msgstr "Stillmere paper pestle"
+
+msgid "Eight Vales paper pestle"
+msgstr "Eight Vales paper pestle"
+
+msgid "Floe paper pestle"
+msgstr "Floe paper pestle"
+
+msgid "Stillmere root club"
+msgstr "Stillmere root club"
+
+msgid "Eight Vales root club"
+msgstr "Eight Vales root club"
+
+msgid "Floe root club"
+msgstr "Floe root club"
+
+msgid "Stillmere stone hammer"
+msgstr "Stillmere stone hammer"
+
+msgid "Eight Vales stone hammer"
+msgstr "Eight Vales stone hammer"
+
+msgid "Floe stone hammer"
+msgstr "Floe stone hammer"
+
+msgid "Stillmere cask mallet"
+msgstr "Stillmere cask mallet"
+
+msgid "Eight Vales cask mallet"
+msgstr "Eight Vales cask mallet"
+
+msgid "Floe cask mallet"
+msgstr "Floe cask mallet"
+
+msgid "Stillmere threshing flail"
+msgstr "Stillmere threshing flail"
+
+msgid "Eight Vales threshing flail"
+msgstr "Eight Vales threshing flail"
+
+msgid "Floe threshing flail"
+msgstr "Floe threshing flail"
+
+msgid "Stillmere spiked flail"
+msgstr "Stillmere spiked flail"
+
+msgid "Eight Vales spiked flail"
+msgstr "Eight Vales spiked flail"
+
+msgid "Floe spiked flail"
+msgstr "Floe spiked flail"
+
+msgid "Stillmere netted stone"
+msgstr "Stillmere netted stone"
+
+msgid "Eight Vales netted stone"
+msgstr "Eight Vales netted stone"
+
+msgid "Floe netted stone"
+msgstr "Floe netted stone"
+
+msgid "Stillmere bell flail"
+msgstr "Stillmere bell flail"
+
+msgid "Eight Vales bell flail"
+msgstr "Eight Vales bell flail"
+
+msgid "Floe bell flail"
+msgstr "Floe bell flail"
+
+msgid "Stillmere three-stick flail"
+msgstr "Stillmere three-stick flail"
+
+msgid "Eight Vales three-stick flail"
+msgstr "Eight Vales three-stick flail"
+
+msgid "Floe three-stick flail"
+msgstr "Floe three-stick flail"
+
+msgid "Stillmere harpoon"
+msgstr "Stillmere harpoon"
+
+msgid "Eight Vales harpoon"
+msgstr "Eight Vales harpoon"
+
+msgid "Floe harpoon"
+msgstr "Floe harpoon"
+
+msgid "Stillmere reel grapnel"
+msgstr "Stillmere reel grapnel"
+
+msgid "Eight Vales reel grapnel"
+msgstr "Eight Vales reel grapnel"
+
+msgid "Floe reel grapnel"
+msgstr "Floe reel grapnel"
+
+msgid "Stillmere chain hook"
+msgstr "Stillmere chain hook"
+
+msgid "Eight Vales chain hook"
+msgstr "Eight Vales chain hook"
+
+msgid "Floe chain hook"
+msgstr "Floe chain hook"
+
+msgid "Stillmere bone hook"
+msgstr "Stillmere bone hook"
+
+msgid "Eight Vales bone hook"
+msgstr "Eight Vales bone hook"
+
+msgid "Floe bone hook"
+msgstr "Floe bone hook"
+
+msgid "Stillmere boat anchor"
+msgstr "Stillmere boat anchor"
+
+msgid "Eight Vales boat anchor"
+msgstr "Eight Vales boat anchor"
+
+msgid "Floe boat anchor"
+msgstr "Floe boat anchor"
+
+msgid "Stillmere twin sickles"
+msgstr "Stillmere twin sickles"
+
+msgid "Eight Vales twin sickles"
+msgstr "Eight Vales twin sickles"
+
+msgid "Floe twin sickles"
+msgstr "Floe twin sickles"
+
+msgid "Stillmere binder's awls"
+msgstr "Stillmere binder's awls"
+
+msgid "Eight Vales binder's awls"
+msgstr "Eight Vales binder's awls"
+
+msgid "Floe binder's awls"
+msgstr "Floe binder's awls"
+
+msgid "Stillmere binder's knives"
+msgstr "Stillmere binder's knives"
+
+msgid "Eight Vales binder's knives"
+msgstr "Eight Vales binder's knives"
+
+msgid "Floe binder's knives"
+msgstr "Floe binder's knives"
+
+msgid "Stillmere sail needles"
+msgstr "Stillmere sail needles"
+
+msgid "Eight Vales sail needles"
+msgstr "Eight Vales sail needles"
+
+msgid "Floe sail needles"
+msgstr "Floe sail needles"
+
+msgid "Stillmere wire cutters"
+msgstr "Stillmere wire cutters"
+
+msgid "Eight Vales wire cutters"
+msgstr "Eight Vales wire cutters"
+
+msgid "Floe wire cutters"
+msgstr "Floe wire cutters"
+
+msgid "Stillmere chisels"
+msgstr "Stillmere chisels"
+
+msgid "Eight Vales chisels"
+msgstr "Eight Vales chisels"
+
+msgid "Floe chisels"
+msgstr "Floe chisels"
+
+msgid "Stillmere pruning hooks"
+msgstr "Stillmere pruning hooks"
+
+msgid "Eight Vales pruning hooks"
+msgstr "Eight Vales pruning hooks"
+
+msgid "Floe pruning hooks"
+msgstr "Floe pruning hooks"
+
+msgid "Stillmere corded knives"
+msgstr "Stillmere corded knives"
+
+msgid "Eight Vales corded knives"
+msgstr "Eight Vales corded knives"
+
+msgid "Floe corded knives"
+msgstr "Floe corded knives"
+
+msgid "Stillmere staff sling"
+msgstr "Stillmere staff sling"
+
+msgid "Eight Vales staff sling"
+msgstr "Eight Vales staff sling"
+
+msgid "Floe staff sling"
+msgstr "Floe staff sling"
+
+msgid "Stillmere strap sling"
+msgstr "Stillmere strap sling"
+
+msgid "Eight Vales strap sling"
+msgstr "Eight Vales strap sling"
+
+msgid "Floe strap sling"
+msgstr "Floe strap sling"
+
+msgid "Stillmere reed sling"
+msgstr "Stillmere reed sling"
+
+msgid "Eight Vales reed sling"
+msgstr "Eight Vales reed sling"
+
+msgid "Floe reed sling"
+msgstr "Floe reed sling"
+
+msgid "Stillmere shell sling"
+msgstr "Stillmere shell sling"
+
+msgid "Eight Vales shell sling"
+msgstr "Eight Vales shell sling"
+
+msgid "Floe shell sling"
+msgstr "Floe shell sling"
+
+msgid "Stillmere sack sling"
+msgstr "Stillmere sack sling"
+
+msgid "Eight Vales sack sling"
+msgstr "Eight Vales sack sling"
+
+msgid "Floe sack sling"
+msgstr "Floe sack sling"
+
+msgid "Stillmere tall bow"
+msgstr "Stillmere tall bow"
+
+msgid "Eight Vales tall bow"
+msgstr "Eight Vales tall bow"
+
+msgid "Floe tall bow"
+msgstr "Floe tall bow"
+
+msgid "Stillmere recurve bow"
+msgstr "Stillmere recurve bow"
+
+msgid "Eight Vales recurve bow"
+msgstr "Eight Vales recurve bow"
+
+msgid "Floe recurve bow"
+msgstr "Floe recurve bow"
+
+msgid "Stillmere wrapped bow"
+msgstr "Stillmere wrapped bow"
+
+msgid "Eight Vales wrapped bow"
+msgstr "Eight Vales wrapped bow"
+
+msgid "Floe wrapped bow"
+msgstr "Floe wrapped bow"
+
+msgid "Stillmere horn bow"
+msgstr "Stillmere horn bow"
+
+msgid "Eight Vales horn bow"
+msgstr "Eight Vales horn bow"
+
+msgid "Floe horn bow"
+msgstr "Floe horn bow"
+
+msgid "Stillmere dark bow"
+msgstr "Stillmere dark bow"
+
+msgid "Eight Vales dark bow"
+msgstr "Eight Vales dark bow"
+
+msgid "Floe dark bow"
+msgstr "Floe dark bow"
+
+msgid "Stillmere hunting crossbow"
+msgstr "Stillmere hunting crossbow"
+
+msgid "Eight Vales hunting crossbow"
+msgstr "Eight Vales hunting crossbow"
+
+msgid "Floe hunting crossbow"
+msgstr "Floe hunting crossbow"
+
+msgid "Stillmere light crossbow"
+msgstr "Stillmere light crossbow"
+
+msgid "Eight Vales light crossbow"
+msgstr "Eight Vales light crossbow"
+
+msgid "Floe light crossbow"
+msgstr "Floe light crossbow"
+
+msgid "Stillmere linden crossbow"
+msgstr "Stillmere linden crossbow"
+
+msgid "Eight Vales linden crossbow"
+msgstr "Eight Vales linden crossbow"
+
+msgid "Floe linden crossbow"
+msgstr "Floe linden crossbow"
+
+msgid "Stillmere crank crossbow"
+msgstr "Stillmere crank crossbow"
+
+msgid "Eight Vales crank crossbow"
+msgstr "Eight Vales crank crossbow"
+
+msgid "Floe crank crossbow"
+msgstr "Floe crank crossbow"
+
+msgid "Stillmere carved crossbow"
+msgstr "Stillmere carved crossbow"
+
+msgid "Eight Vales carved crossbow"
+msgstr "Eight Vales carved crossbow"
+
+msgid "Floe carved crossbow"
+msgstr "Floe carved crossbow"
+
+msgid "Stillmere lever crossbow"
+msgstr "Stillmere lever crossbow"
+
+msgid "Eight Vales lever crossbow"
+msgstr "Eight Vales lever crossbow"
+
+msgid "Floe lever crossbow"
+msgstr "Floe lever crossbow"
+
+msgid "Floe wrecker's pick"
+msgstr "Floe wrecker's pick"
+
+msgid "Stillmere warden's spear"
+msgstr "Stillmere warden's spear"

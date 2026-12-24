@@ -9,7 +9,7 @@ import math
 
 import numpy as np
 
-from motore import LEGS, Curve, Gait, Settle, blend_feet, rot, smooth
+from motore import LEGS, Curve, Fluida, Gait, Settle, blend_feet, rot, smooth
 
 TAU = 2 * math.pi
 WALK_PHASES = {"hind.L": 0.0, "front.L": 0.25, "hind.R": 0.5, "front.R": 0.75}
@@ -270,8 +270,8 @@ def gore(rig, w, act, rec, name="Attack"):
     c, e = w + act * 0.35, w + act + rec
     ch = Channels(
         y=[(0, 0), (w * .45, .05), (w * .82, .11), (c, -.24), (c + .12, -.26), (e - .45, -.03), (e, 0)],
-        z=[(0, 0), (w * .5, -.03), (w * .85, -.065), (c - .06, -.05), (c + .10, .0), (c + .30, -.055), (e - .3, -.005), (e, 0)],
-        pitch=[(0, 0), (w * .8, 1.5), (c - .04, 0), (c + .13, -10), (c + .33, 2), (e - .3, -.6), (e, 0)],
+        z=[(0, 0), (w * .5, -.03), (w * .85, -.065), (c - .06, -.05), (c + .10, .0), (c + .37, -.050), (e - .24, -.005), (e, 0)],
+        pitch=[(0, 0), (w * .8, 1.5), (c - .04, 0), (c + .11, -10), (c + .39, 2), (e - .3, -.6), (e, 0)],
         spine=[(0, 0), (w * .8, 5), (c - .05, -2), (c + .13, -13), (c + .34, 3), (e - .25, -1), (e, 0)],
         roll=[(0, 0), (w * .5, 3), (w * .85, -2), (c + .10, 5), (e - .4, -1), (e, 0)],
         bend=[(0, 0), (w * .75, -7), (c + .08, 9), (c + .40, -2), (e, 0)],
@@ -402,8 +402,8 @@ def bellow(rig, length=1.6, name="Roar"):
     e = length
     ch = Channels(
         y=[(0, 0), (.28, .05), (.52, .10), (.95, .10), (1.16, -.03), (e, 0)],
-        z=[(0, 0), (.28, -.07), (.52, .02), (.95, .025), (1.13, -.085), (1.32, .008), (e, 0)],
-        pitch=[(0, 0), (.28, 1.5), (.54, -21), (.95, -22), (1.15, 1.5), (1.32, -1.5), (e, 0)],
+        z=[(0, 0), (.28, -.07), (.52, .02), (.90, .025), (1.20, -.070), (1.40, .006), (e, 0)],
+        pitch=[(0, 0), (.26, 1.5), (.60, -21), (.88, -22), (1.24, 1.5), (1.40, -1.0), (e, 0)],
         spine=[(0, 0), (.28, 7), (.54, -13), (.95, -14), (1.16, 6), (1.34, -2), (e, 0)],
         neck=[(0, 0), (.28, 14), (.56, -24), (.95, -20), (1.17, 13), (1.38, -3), (e, 0)],
         head=[(0, 0), (.28, 9), (.58, -20), (.95, -16), (1.17, 12), (1.38, -2), (e, 0)],
@@ -515,11 +515,33 @@ def tired_walk(rig, cfg):
     return Clip("TiredWalk", g.period, pose, loop=True, speed=g.speed)
 
 
+def tired_run(rig, cfg):
+    """Insegue sfinito: trotto basso e zoppo. La testa cade a ogni appoggio dell'anteriore sano, l'altro tocca appena, la coda pende."""
+    phases = {"hind.L": 0.0, "front.R": 0.06, "hind.R": 0.5, "front.L": 0.54}
+    g = Gait(rig.sk, 0.5, 0.40, cfg.get("tired_run_stride", 0.78) * rig.h, 0.055 * rig.h, phases, narrow=0.88, heel=40, curl=60,
+             bias={"hind": 0.10 * rig.h, "front": -0.02 * rig.h})
+    base = walk_channels(cfg, g.period, 0.8, {"z": -.045, "neck": 10.0, "head": 5.0, "spine": 5.0, "tail": -12.0})
+
+    def ch(name, t):
+        a = TAU * t / g.period
+        extra = {"neck": 7.0 * math.cos(a - 3.6), "head": 4.0 * math.cos(a - 3.9), "roll": 2.6 * math.cos(a - 3.2),
+                 "z": 0.012 * math.cos(2 * a - 2.6), "pitch": 1.5 * math.cos(a - 3.4)}.get(name, 0.0)
+        return base(name, t) + extra
+
+    def pose(t):
+        p = rig.body(ch, t)
+        for leg in LEGS:
+            p["foot"][leg] = g.foot(leg, t)
+            p["slide"][leg] = (0.22 if leg.startswith("front") else 0.12) * (p["foot"][leg]["pos"][1] - rig.sk.ball[leg][1])
+        return p
+    return Clip("TiredRun", g.period, pose, loop=True, speed=g.speed)
+
+
 def clips(sk, cfg):
     rig = Rig(sk, cfg)
     at = cfg.get("attacchi", {})
     out = [idle(rig, cfg), walk(rig, cfg), run(rig, cfg), hit(rig, cfg), yield_(rig, cfg), bellow(rig),
-           tired_idle(rig, cfg), tired_walk(rig, cfg)]
+           tired_idle(rig, cfg), tired_walk(rig, cfg), tired_run(rig, cfg)]
     if "cornata" in at:
         # la stessa cornata vale per il suo attacco e come "Attack", il colpo di riserva di CreatureAnimator
         for name in ("Attack", at["cornata"].get("nome")):
@@ -531,4 +553,5 @@ def clips(sk, cfg):
         out.append(charge(rig, cfg, *at["carica"]["tempi"], at["carica"]["nome"]))
     for clip in out:
         Settle(sk, clip)
+        Fluida(sk, clip)
     return out

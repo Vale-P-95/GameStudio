@@ -1,0 +1,27 @@
+{
+	"items": [
+		{"id": "cd_stub_glove", "family": "keepsake", "x": -66, "z": 126, "model": "glove"},
+		{"id": "cd_axe_head", "family": "keepsake", "x": 12, "z": -266, "model": "axe"},
+		{"id": "cd_carved_bird", "family": "keepsake", "x": -171, "z": 293, "model": "bird"},
+		{"id": "cd_tally_stick", "family": "keepsake", "x": -41, "z": 409, "model": "tally"},
+		{"id": "cd_iron_hook", "family": "keepsake", "x": 96, "z": -96, "model": "hook"},
+		{"id": "cd_tear_vial", "family": "keepsake", "x": -282, "z": 219, "model": "vial"},
+		{"id": "cd_horn_cup", "family": "keepsake", "x": 34, "z": -197, "model": "cup"},
+		{"id": "cd_salt_pouch", "family": "keepsake", "x": -187, "z": 257, "model": "pouch"},
+		{"id": "cd_clay_pipe", "family": "keepsake", "x": 325, "z": 106, "model": "pipe"},
+		{"id": "cd_fox_pearl", "family": "keepsake", "x": -379, "z": -119, "model": "pearl"},
+		{"id": "cd_tale_cairns", "family": "tale", "x": -53, "z": -94, "model": "cairn"},
+		{"id": "cd_tale_seven", "family": "tale", "x": 21, "z": -326, "model": "seven"},
+		{"id": "cd_tale_cistern", "family": "tale", "x": -171, "z": 451, "model": "slab"},
+		{"id": "cd_tale_ledger", "family": "tale", "x": -31, "z": 397, "model": "notice"},
+		{"id": "cd_tale_spring", "family": "tale", "x": -35, "z": 146, "model": "slab"},
+		{"id": "cd_sketch_row", "family": "sketch", "x": -9, "z": 344, "model": "seat"},
+		{"id": "cd_sketch_marker", "family": "sketch", "x": 39, "z": 20, "model": "seat"},
+		{"id": "cd_sketch_fires", "family": "sketch", "x": 12, "z": -236, "model": "seat"},
+		{"id": "cd_sketch_giant", "family": "sketch", "x": -46, "z": -156, "model": "seat"},
+		{"id": "cd_recipe_resin", "family": "recipe", "x": -83, "z": 116, "model": "recipe"},
+		{"id": "cd_recipe_bread", "family": "recipe", "x": -158, "z": 280, "model": "recipe"},
+		{"id": "cd_page_watch", "family": "torn_page", "x": 74, "z": -64, "model": "page"},
+		{"id": "cd_page_keeper", "family": "torn_page", "x": -343, "z": 46, "model": "page"}
+	]
+}

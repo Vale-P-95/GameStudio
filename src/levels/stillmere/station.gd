@@ -11,9 +11,11 @@ const LAYER_PLAYER_BODY := 2
 const HEIGHT := 2.6
 
 var _slip := PromptSlip.new()
+var _prompt := ""
 var _inside := false
 
 
+## `prompt` may hold `{key}`, filled with the interact key or button.
 static func create(prompt: String, radius: float) -> Station:
 	var station := Station.new()
 	station.collision_layer = 0
@@ -28,7 +30,8 @@ static func create(prompt: String, radius: float) -> Station:
 	layer.name = "Screen"
 	layer.layer = 5
 	station.add_child(layer)
-	station._slip.write(prompt)
+	station._prompt = prompt
+	station._write()
 	station._slip.visible = false
 	layer.add_child(station._slip)
 	station.visibility_changed.connect(station._place)
@@ -62,6 +65,12 @@ func prompt_shown() -> bool:
 	return _slip.visible
 
 
+func _write() -> void:
+	var line := _prompt.format({"key": HintData.key_label(&"interact")})
+	if _slip.label.text != line:
+		_slip.write(line)
+
+
 func _on_body(body: Node3D, inside: bool) -> void:
 	if body.is_in_group(&"player"):
 		_inside = inside
@@ -73,6 +82,7 @@ func _place() -> void:
 	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
 	var spot := global_position + Vector3.UP * HEIGHT if is_inside_tree() else Vector3.ZERO
 	var seen := camera == null or not camera.is_position_behind(spot)
+	_write()
 	_slip.visible = _inside and is_visible_in_tree() and seen
 	if _slip.visible and camera != null:
 		_slip.position = camera.unproject_position(spot) - _slip.size * 0.5
