@@ -47,6 +47,7 @@ const LANDS: Array[String] = [
 ]
 ## What is checked without a land.
 const BENCHES: Array[String] = ["gear", "creatures", "sentina"]
+const FIRST_FRAMES := 10
 const SENTINA := "res://src/levels/sentina/sentina_graybox.tscn"
 const CHECKS: Array[String] = ["rooms", "uses", "creatures"]
 ## Kinds of path that nobody walks: the boat.
@@ -169,10 +170,7 @@ func _open_land(land: String, checks: PackedStringArray) -> void:
 	_world.show_poi_labels = false
 	add_child(_world)
 	await get_tree().process_frame
-	# The comfort screen of a first launch pauses the game and covers the view.
-	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
-		node.queue_free()
-	get_tree().paused = false
+	_close_first_screen()
 	# One light for the whole round: two rounds can be compared, and the photos are not at night.
 	for cycle: DayNightCycle in _world.find_children("*", "DayNightCycle", true, false):
 		cycle.day_minutes = 0.0
@@ -189,6 +187,13 @@ func _open_land(land: String, checks: PackedStringArray) -> void:
 			node.queue_free()
 	for i in 5:
 		await get_tree().physics_frame
+
+
+## The comfort screen of a first launch pauses the game and covers the view.
+func _close_first_screen() -> void:
+	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		node.queue_free()
+	get_tree().paused = false
 
 
 func _watch_creatures() -> int:
@@ -213,6 +218,10 @@ func _test_bench(words: PackedStringArray) -> int:
 			return 1
 		var dungeon: Node3D = load(SENTINA).instantiate()
 		add_child(dungeon)
+		# The first frames open the comfort screen and light the rooms.
+		for i in FIRST_FRAMES:
+			await get_tree().process_frame
+		_close_first_screen()
 		return await _shoot_plates(dungeon, words)
 	RenderingServer.render_loop_enabled = not Photographer.is_software()
 	match words[0]:
