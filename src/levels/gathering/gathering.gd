@@ -1,7 +1,7 @@
 ## The gathering points of a land, read from JSON (id, item, count, x, z). The
-## height always comes from the terrain, so the points follow it when the
-## levels change. Taken points grow back at a rest; picking goes straight into
-## the Stores.
+## height comes from the terrain, so the points follow it when the levels
+## change; a row with `y` stands on a floor of its own. Taken points grow back at
+## a rest; picking goes straight into the Stores.
 class_name Gathering
 extends Node3D
 
@@ -35,7 +35,9 @@ func build(path: String, ground: Callable, water_level: float, player_layer: int
 		point.name = row["id"]
 		var x := float(row["x"])
 		var z := float(row["z"])
-		point.position = Vector3(x, maxf(ground.call(x, z), water_level), z)
+		# `y` puts a point on a floor above the ground (a granary, a loft).
+		var height := float(row["y"]) if row.has("y") else maxf(ground.call(x, z), water_level)
+		point.position = Vector3(x, height, z)
 		add_child(point)
 		points.append(point)
 

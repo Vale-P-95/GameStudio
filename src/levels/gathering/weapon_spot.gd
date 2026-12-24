@@ -43,6 +43,8 @@ const SETS := {
 var id: StringName
 ## The weapon it gives, or empty for a chest with coins only.
 var weapon_id: StringName
+## A second, smaller weapon in the same chest, or empty.
+var also_id: StringName
 var coins := 0
 var is_chest := false
 var _motes: CPUParticles3D
@@ -55,6 +57,7 @@ static func create(row: Dictionary, chest: bool, player_layer: int) -> WeaponSpo
 	spot.id = StringName(row["id"])
 	spot.name = String(spot.id)
 	spot.weapon_id = StringName(row.get("weapon", ""))
+	spot.also_id = StringName(row.get("also", ""))
 	spot.coins = int(row.get("coins", 0))
 	spot.is_chest = chest
 	spot.rotation_degrees.y = float(row.get("yaw", 0.0))

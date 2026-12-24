@@ -2774,6 +2774,36 @@ msgstr "Piccone del relitto del Floe"
 msgid "Stillmere warden's spear"
 msgstr "Lancia dei guardiani di Stillmere"
 
+msgid "UI.ARMS.KIND_MAJOR"
+msgstr "Pezzi maggiori"
+
+msgid "UI.ARMS.KIND_POLE"
+msgstr "Aste"
+
+msgid "UI.ARMS.KIND_BLADE"
+msgstr "Lame"
+
+msgid "UI.ARMS.KIND_MAUL"
+msgstr "Magli"
+
+msgid "UI.ARMS.KIND_FLAIL"
+msgstr "Mazzafrusti"
+
+msgid "UI.ARMS.KIND_HOOK"
+msgstr "Ganci"
+
+msgid "UI.ARMS.KIND_TWIN"
+msgstr "Attrezzi gemelli"
+
+msgid "UI.ARMS.KIND_SLING"
+msgstr "Fionde"
+
+msgid "UI.ARMS.KIND_SHORTBOW"
+msgstr "Archi"
+
+msgid "UI.ARMS.KIND_CROSSBOW"
+msgstr "Balestre"
+
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Aziona la leva del ponte [{key}]"
 
