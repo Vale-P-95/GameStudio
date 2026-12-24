@@ -41,3 +41,8 @@ Corteccia: `bark_alder`, `bark_cedar`. Tetti: `thatch`, `hp_thatch`, `hp_turfroo
 `shared_paintings.py` (rende i dipinti senza giunture), `surface_materials.py` (ricette Material Maker),
 poi `grade.py variants <cartella> <nomi>`; tutto in `tools/art/material_maker/`.
 Prompt: `assets/ai-generated/prompts/surfaces-shared-muse-2026-12-23.md`.
+
+## Edifici di una terra
+
+`surface_atlas.py` compone da queste superfici l'atlante degli edifici di una terra, con la stessa
+disposizione di quello del villaggio. Stillmere: `assets/art/3d/environments/stillmere/stillmere_kit/`.
