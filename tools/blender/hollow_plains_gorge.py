@@ -89,12 +89,12 @@ def rock_wall(mb, R):
             pts.append(Vector((x, y, z)))
             cols.append(col)
             us.append(uv(stone_r, tri_wave(x / 5.5), tri_wave((z + y * .4) / 5.5)))
+    faces = []                  # una sola superficie a vertici condivisi: sfaccettature separate davano riquadri scuri
     for j in range(nz):
         for i in range(nx):
             a = j * (nx + 1) + i
-            f = (a, a + 1, a + nx + 2, a + nx + 1)
-            mb.add([pts[k] for k in f], [(0, 1, 2, 3)], lambda fi, q, f=f: us[f[q]], [cols[k] for k in f],
-                   smooth=LOD == 2)
+            faces.append((a, a + 1, a + nx + 2, a + nx + 1))
+    mb.add(pts, faces, us, cols, smooth=True)
     # cappello erboso: dal ciglio scende dietro fino a terra
     nc = (64, 32, 14)[LOD]
     rows = []
@@ -106,14 +106,14 @@ def rock_wall(mb, R):
             rough = n3(Vector((x / 5, back / 4, 0)), 1.0, 7.0) if k else 0.0
             row.append(Vector((x, front(x, top) + back + rough, max(-1.4, top * (1 - drop * .9) + rough * .8 - (.35 if k == 1 else 0)))))
         rows.append(row)
-    for k in range(len(rows) - 1):
-        for i in range(nc):
-            quad = [rows[k][i], rows[k][i + 1], rows[k + 1][i + 1], rows[k + 1][i]]
-            turf = k > 1
-            reg = TURF if turf else stone_r
-            tone = [(1.0, .92, .70)] * 4 if turf else [strata(p.x, p.z) for p in quad]
-            coords = [uv(reg, tri_wave(p.x / 7), tri_wave(p.y / 5)) for p in quad]
-            mb.add(quad, [(0, 1, 2, 3)], lambda fi, q, c=coords: c[q], tone, smooth=False)
+    for turf, lo, hi in ((False, 0, 2), (True, 2, len(rows) - 1)):   # roccia dietro il ciglio, poi la zolla
+        verts = [p for row in rows[lo:hi + 1] for p in row]
+        reg = TURF if turf else stone_r
+        tone = [(1.0, .92, .70) if turf else strata(p.x, p.z) for p in verts]
+        coords = [uv(reg, tri_wave(p.x / 7), tri_wave(p.y / 5)) for p in verts]
+        faces = [(k * (nc + 1) + i, k * (nc + 1) + i + 1, (k + 1) * (nc + 1) + i + 1, (k + 1) * (nc + 1) + i)
+                 for k in range(hi - lo) for i in range(nc)]
+        mb.add(verts, faces, coords, tone, smooth=True)
 
 
 def hearth_room(mb, R):
