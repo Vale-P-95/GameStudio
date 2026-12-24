@@ -644,3 +644,7 @@ Generate da `tools/blender/village_kit/machines.py`. Ogni macchina ha il corpo f
 e le parti mobili in `<nome>_part_<parte>.glb`, con l'origine nel perno. In `stats.json`, voce `parti`: `pos` (perno, in metri,
 assi Blender: Z in alto, fronte -Y; relativo alla parte indicata in `su`, se presente), `asse`, `moto` (`rot` in gradi o `slide`
 in metri) e `corsa`. Cosa fa ciascuna nel gioco: `design/mechanics/macchine.md`.
+
+Le macchine non usano l'atlante del villaggio: ogni superficie si chiama `m_<materia>` e prende le superfici 4K
+condivise secondo `src/levels/machines/materials.json` (letto sia da `machines.py` sia da `machine.gd`). Le UV sono in
+metri e si ripetono.
