@@ -143,6 +143,8 @@ func test_complete_land_gives_one_free_major_piece() -> void:
 
 func test_fit_equips_the_chosen_and_gives_back_the_own() -> void:
 	var player: Player = auto_free(Player.new())
+	# Out of the tree nobody adopts the ink veil, so it would stay as an orphan.
+	auto_free(player.get("_veil"))
 	player.stats = load("res://src/resources/player/player_stats.tres")
 	var own: PlayerStats = player.stats
 	ArsenalFit.note_own(player)
