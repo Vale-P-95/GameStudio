@@ -196,7 +196,7 @@ func test_it_waits_in_its_place_until_the_ground_has_collision() -> void:
 	assert_float(_hodag.global_position.y).is_equal_approx(40.0, 0.01)
 
 
-## The solid snout used to stop on Wren before the charge could touch her (E-103).
+## The solid snout used to stop on Wren before the charge could touch her (E-104).
 func test_the_charge_hurts_who_stands_in_its_way() -> void:
 	_hodag.bt_player.set_active(false)
 	_place_player_in_front(5.0)
