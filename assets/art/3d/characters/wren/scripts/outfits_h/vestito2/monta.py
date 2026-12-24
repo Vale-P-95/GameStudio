@@ -99,10 +99,10 @@ vf=[];fc=[];ide={}
 for a in range(48):
     for b in range(NT-1):
         qs=((a,b),(a,b+1),(a+1,b+1),(a+1,b))
-        if abs(TH[b])<math.radians(38) or any(np.isnan(med[q]) or np.isnan(HF[q]) for q in qs) or np.ptp([med[q] for q in qs])>.02: continue
+        if abs(TH[b])<math.radians(38) or any(np.isnan(med[q]) for q in qs) or np.ptp([med[q] for q in qs])>.03: continue
         f=[]
         for q in qs:
-            if q not in ide: ide[q]=len(vf); vf.append((Vector((0,CY,ZF[q[0]]))+dr_(TH[q[1]])*(min(med[q],HF[q])-.0014))[:])
+            if q not in ide: ide[q]=len(vf); vf.append((Vector((0,CY,ZF[q[0]]))+dr_(TH[q[1]])*(np.fmin(med[q],HF[q])-.0014))[:])
             f.append(ide[q])
         fc.append(f)
 mf=bpy.data.meshes.new('Fodera'); mf.from_pydata(vf,[],fc); fo=bpy.data.objects.new('Fodera',mf); col.objects.link(fo); inv={v:k for k,v in ide.items()}; ul=mf.uv_layers.new(name='UVMap'); print('fodera',len(fc))

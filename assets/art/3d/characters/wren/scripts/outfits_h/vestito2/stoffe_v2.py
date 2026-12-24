@@ -46,7 +46,8 @@ if verde.any():
     c=np.array([98,108,78],'f4')*(rel(verde,.55)*(1+.10*mac+.05*f3+.10*tin)*(.86+.17*hw))[...,None]; c*=1+np.array([.05,.01,-.06],'f4')*(f1*.8)[...,None]
     hh=.00016*hw+.00006*f3; rr=.90+.04*f2-.03*hw
     # trapuntatura a rombi, in fase con le pieghe gia' modellate
-    ps=.0967/2; qw=ss(abs(M[...,1]),.42,.66)*(aX<.150); s=np.ones_like(Z)
+    ps=.0967; qw=ss(abs(M[...,1]),.42,.66)*(aX<.150)*np.where(M[...,1]>0,.35,1)  # rombi grandi come le pieghe del modello; dietro appena accennati, come nella tavola
+    s=np.ones_like(Z)
     for kk in (1.3,-1.3):
         u=(Z-kk*aX-.972)/ps; d=abs(u-np.round(u))*ps/np.hypot(1,1.3); s=np.minimum(s,d)
     sol=np.exp(-(s/.0017)**2)*qw; bomb=np.clip(s/.013,0,1)**.6*qw
