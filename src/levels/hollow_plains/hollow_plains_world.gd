@@ -199,6 +199,27 @@ func _add_land_bed() -> void:
 		spot.max_distance = float(village["r"]) * 1.5
 		spot.position = Vector3(centre[0], height_at.call(centre[0], centre[1]) + 2.0, centre[1])
 		add_child(spot)
+	_add_orchard_sound(layout.data["objects"])
+
+
+## The abandoned orchard: heard from the middle of its fruit trees.
+func _add_orchard_sound(pieces: Array) -> void:
+	var sum := Vector2.ZERO
+	var trees := 0
+	for piece: Dictionary in pieces:
+		if piece["k"] == "orchard_tree":
+			sum += Vector2(float(piece["x"]), float(piece["z"]))
+			trees += 1
+	if trees == 0:
+		return
+	var at := sum / trees
+	var spot := LandSpot.new()
+	spot.name = "Orchard"
+	spot.stream = load("res://audio/ambience/amb_orchard_village_01.ogg")
+	spot.unit_size = 7.0
+	spot.max_distance = 40.0
+	spot.position = Vector3(at.x, height_at(at.x, at.y) + 2.0, at.y)
+	add_child(spot)
 
 
 ## The hill brook trickles at three points along its course.
