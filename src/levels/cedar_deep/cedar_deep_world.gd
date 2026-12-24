@@ -123,6 +123,7 @@ func _init() -> void:
 	shadow_map_size = 2048
 	# 0.8 ms less in the gorge on a GTX 1660 Super, with the same look.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	# The trunks and the mist close the view long before.
 	shadow_distance = 140.0
 	start_preset = "cedar_morning"
