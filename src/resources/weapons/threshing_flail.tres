@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="1_weapon"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/flail.tres" id="2_family"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_threshing_bar.tres" id="3_part"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_hemp_rope.tres" id="4_part"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_waxed_cord.tres" id="5_part"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_hero_flail.glb" id="6_hero"]
+
+[resource]
+script = ExtResource("1_weapon")
+display_name = "Threshing flail"
+family = ExtResource("2_family")
+head = ExtResource("3_part")
+haft = ExtResource("4_part")
+binding = ExtResource("5_part")
+hero_scene = ExtResource("6_hero")
+hero_head = ExtResource("3_part")
+hero_haft = ExtResource("4_part")
+hero_binding = ExtResource("5_part")

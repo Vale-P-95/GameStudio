@@ -89,8 +89,18 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
+	var views := VIEWS.duplicate()
+	for spec: Dictionary in world.layout.data.get("views", []):  # views of the zone files
+		var eye: Array = spec["eye"]
+		var target: Array = spec["target"]
+		views[spec["name"]] = [
+			Vector3(eye[0], eye[1], eye[2]), Vector3(target[0], target[1], target[2]),
+			float(spec.get("fov", 62.0)), String(spec.get("light", "plains_morning"))
+		]
+	if args.size() < 2:
+		wanted = PackedStringArray(views.keys())
 	for view_name in wanted:
-		var view: Array = VIEWS[view_name]
+		var view: Array = views[view_name]
 		camera.fov = view[2]
 		await _set_light(world, view[3])
 		camera.global_position = _above(world, view[0])

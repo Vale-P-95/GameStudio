@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SlingAmmoData" format=3]
+
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="1_ammo"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_barbed_bolt.tres" id="2_head"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_head_barbed_bolt.glb" id="3_model"]
+
+[resource]
+script = ExtResource("1_ammo")
+id = &"barbed_bolt"
+name_key = "ITEM.AMMO.BARBED_BOLT"
+head = ExtResource("2_head")
+consumable_id = &"barbed_bolt"
+shots_per_rest = 6
+effect = &"pin"
+colour = Color(0.4, 0.33, 0.25, 1)
+scene = ExtResource("3_model")
+scene_length = 0.2
