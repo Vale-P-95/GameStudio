@@ -777,3 +777,4 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `sfx_sentina_handwheel_01` | A large iron hand wheel turned a half turn, rusty squeal and two ratchet clacks, dry close, no music. |
 | `sfx_sentina_brake_peg_01` | A thick oak brake peg snapping under enormous load, one huge wooden crack with a short echo, no music. |
 | `sfx_sentina_vent_01` | A stone vent opening and releasing damp marsh gas, long low hiss fading out, echo, no music. |
+| 2026-12-24 | Estensione di Hollow Plains (prova): villaggio del frutteto allargato a borgo, mappa, veduta, granai, cisterna, moduli | Higgsfield muse_image_2_0 2k, 5 generazioni, 1,25 crediti; job 6a791522, 830c704d, 67e30cb4, da1d28e6, df6dc417; riferimenti schermate del gioco e concept | `assets/art/concept/environments/hollow-plains-estensione-*.jpg` | Prompt completi in `assets/ai-generated/prompts/estensione-hollow-plains-2026-12-24.md` |
