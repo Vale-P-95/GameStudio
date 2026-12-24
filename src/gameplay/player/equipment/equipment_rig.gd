@@ -298,7 +298,7 @@ func _on_weapon_drawn_changed(drawn: bool) -> void:
 	if player.stats.melee_weapons.is_empty():
 		return
 	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
-	var wait := animator.on_weapon_drawn(drawn) if animator != null else 0.0
+	var wait := animator.gestures.play(drawn) if animator != null else 0.0
 	_swap_serial += 1
 	_swap_pending = wait > 0.0
 	if not _swap_pending:
@@ -370,7 +370,7 @@ func _carry_weapon(delta: float) -> void:
 ## The draw or stow gesture moves the carrying arm by itself.
 func _gesturing() -> bool:
 	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
-	return animator != null and animator.is_gesturing()
+	return animator != null and animator.gestures.running()
 
 
 func _moving() -> bool:
