@@ -10,6 +10,7 @@ from . import rig
 
 ON_SPEED, OFF_SPEED = 0.6, 0.9  # m/s: a sole point slower than this starts / keeps a contact
 ON_HEIGHT, OFF_HEIGHT = 0.07, 0.11  # m above the local floor
+MAX_LIFT = 0.15  # m above the local floor: a given contact this high is a reading error
 FLAT = 0.012  # m: sole points within this of the lowest one carry weight together
 STRAIGHT = 0.985  # longest leg, as a share of thigh + shin, that a correction may ask for
 
@@ -32,6 +33,14 @@ def _without_belt(points, fps, belt):
     return out
 
 
+def heights(soles_by_side, fps):
+    """[T,2] height of each foot above the local floor (lowest sole within +-0.7 s)."""
+    lows = np.stack([p[..., 1].min(1) for p in soles_by_side], axis=1)
+    half = max(1, int(0.7 * fps))
+    floor = np.array([lows[max(0, t - half):t + half + 1].min() for t in range(len(lows))])
+    return lows - floor[:, None]
+
+
 def detect(soles_by_side, fps, belt=(0.0, 0.0), on_speed=ON_SPEED, off_speed=OFF_SPEED, min_len=2):
     """[T,2] bool foot contacts from speed and height of the slowest sole point, with hysteresis.
 
@@ -39,16 +48,14 @@ def detect(soles_by_side, fps, belt=(0.0, 0.0), on_speed=ON_SPEED, off_speed=OFF
     """
     T = len(soles_by_side[0])
     out = np.zeros((T, 2), bool)
-    lows = np.stack([p[..., 1].min(1) for p in soles_by_side], axis=1)
-    half = max(1, int(0.7 * fps))
-    floor = np.array([lows[max(0, t - half):t + half + 1].min() for t in range(T)])
+    above = heights(soles_by_side, fps)
     for s, points in enumerate(soles_by_side):
         p = _without_belt(points, fps, belt)
         v = np.gradient(p, axis=0) * fps if T > 1 else np.zeros_like(p)
         speed = np.linalg.norm(v, axis=2)
         near = p[..., 1] < p[..., 1].min(1, keepdims=True) + 0.04
         speed = np.where(near, speed, np.inf).min(1)
-        height = lows[:, s] - floor
+        height = above[:, s]
         strong = (speed < on_speed) & (height < ON_HEIGHT)
         weak = (speed < off_speed) & (height < OFF_HEIGHT)
         for a, b in rig.spans(weak):  # holes of one or two frames are flicker, not steps
@@ -86,7 +93,9 @@ def slide(points, a, b, fps, belt=(0.0, 0.0)):
 def level(soles_by_side, contacts, sigma=3.0):
     """[T] vertical offset that puts the supporting soles on y = 0 (flat ground assumed).
 
-    Between contacts (swing, flight) the offset is interpolated, so jump arcs keep their shape.
+    The offset is smoothed only inside each stretch of support, never across a take-off or a
+    touchdown (that would leave a landing hovering). In between (swing, flight) it is
+    interpolated, so jump arcs keep their shape.
     """
     T = len(contacts)
     lows = np.stack([p[..., 1].min(1) for p in soles_by_side], axis=1)
@@ -94,8 +103,15 @@ def level(soles_by_side, contacts, sigma=3.0):
     seen = np.isfinite(support)
     if not seen.any():
         return np.zeros(T)
-    offset = -np.interp(np.arange(T), np.flatnonzero(seen), support[seen])
-    return gaussian_filter1d(offset, sigma, mode="nearest")
+    raw = -np.interp(np.arange(T), np.flatnonzero(seen), support[seen])
+    joined = seen.copy()  # holes of up to three frames are flicker, not flight
+    for a, b in rig.spans(~seen):
+        if a > 0 and b < T - 1 and b - a < 3:
+            joined[a:b + 1] = True
+    smooth = raw.copy()
+    for a, b in rig.spans(joined):
+        smooth[a:b + 1] = gaussian_filter1d(raw[a:b + 1], sigma, mode="nearest")
+    return np.interp(np.arange(T), np.flatnonzero(joined), smooth[joined])
 
 
 def lock_targets(points, contact, fps, belt=(0.0, 0.0), ramp=5, skid=None):
@@ -109,9 +125,11 @@ def lock_targets(points, contact, fps, belt=(0.0, 0.0), ramp=5, skid=None):
     p = _without_belt(points, fps, belt)
     fix = np.zeros((T, 3))
     inside = np.zeros(T, bool)
+    grounded = p.copy()  # the pivot is chosen as it will be once the foot is set on the ground
+    grounded[..., 1] -= p[..., 1].min(1, keepdims=True)
     for a, b in rig.spans(contact):
         shift = np.zeros((b - a + 1, 2))
-        for t, k in pivots(p, a, b):
+        for t, k in pivots(grounded, a, b):
             free = skid is not None and skid[t] and skid[t - 1]
             shift[t - a] = shift[t - a - 1] - (0 if free else p[t, k, [0, 2]] - p[t - 1, k, [0, 2]])
         shift -= shift.mean(0)

@@ -30,7 +30,7 @@ from .clean.__main__ import pairs
 from .clean.pipeline import Options, apply_visibility, clean
 from .clean.rig import Roles, angle_between, load_kp2d, to_local
 from .clean.skid import parse as parse_skids
-from .motion import Motion
+from .motion import Motion, check_target
 from .retarget import body, export_glb, import_glb, load_rig, metrics, retarget
 from .retarget import constraints as grips_file
 
@@ -80,25 +80,31 @@ def find_character(character: str) -> Path:
 
 def gem_take(path: str, video: str, out: Path) -> Path:
     """The GEM input as a studio Motion file (converted when it is a raw extract.py result)."""
-    with np.load(path, allow_pickle=False) as data:
-        raw = "cam_P" in data.files
-    if raw:
-        from .from_gem import convert
+    from .from_gem import load
 
-        convert(path, video).save(str(out))
-    else:
-        Motion.load(path).save(str(out))
+    load(path, video).save(str(out))  # also repairs the pulse of takes made from 24 or 25 fps videos
     return out
 
 
 def run_gem(video: str, work: Path) -> Path:
     """GEM-X on this machine: tools/mocap/run.py then extract.py (needs GEM_DIR, and torch)."""
-    python = os.environ.get("GEM_PYTHON", sys.executable)
+    home = Path(os.environ["GEM_DIR"]).expanduser().resolve()  # config and weights are relative to it
+    if not (home / "weights" / "body_video_native77.yaml").is_file():
+        raise ValueError(f"GEM_DIR={home}: manca weights/body_video_native77.yaml (vedi studio/README.md)")
+    if not (home / "assets" / "soma" / "SOMA_neutral.npz").is_file():
+        raise ValueError(f"GEM_DIR={home}: mancano gli asset in assets/soma (vedi studio/README.md)")
+    python = os.environ.get("GEM_PYTHON", "")
+    if not python:  # the environment inside the GEM clone, if there is one
+        inside = [home / v / b for v in (".venv", "venv") for b in ("bin/python", "Scripts/python.exe")]
+        inside.append(home.parent / "venv" / "bin" / "python")
+        python = next((str(p) for p in inside if p.is_file()), sys.executable)
+    elif Path(python).is_file():
+        python = str(Path(python).absolute())  # absolute, not resolved: a venv python is a link
+    env = {**os.environ, "GEM_DIR": str(home)}
     tools = REPO / "tools" / "mocap"
     result, take = work / "gem.pt", work / "gem_grezzo.npz"
-    home = os.environ["GEM_DIR"]  # the GEM config may name its weights relative to its own folder
-    subprocess.run([python, str(tools / "run.py"), str(Path(video).resolve()), str(result)], check=True, cwd=home)
-    subprocess.run([python, str(tools / "extract.py"), str(result), str(take)], check=True, cwd=home)
+    for script, source, target in (("run.py", Path(video).resolve(), result), ("extract.py", result, take)):
+        subprocess.run([python, str(tools / script), str(source), str(target)], check=True, cwd=home, env=env)
     return take
 
 
@@ -196,6 +202,8 @@ def write_panel(out: Path, take: Motion, reading: Path) -> dict:
     script = folder / "apri_pannello.sh"
     script.write_text("#!/bin/sh\n" + command + "\n", encoding="utf-8")
     script.chmod(0o755)
+    windows = f'if not defined GODOT set GODOT=godot\r\n"%GODOT%" --path "{PANEL}" -- "--result={out}"\r\n'
+    (folder / "apri_pannello.bat").write_bytes(("@echo off\r\n" + windows).encode("utf-8"))
     return {"command": command, "offset_s": offset, "source_fps": source_fps,
             "outside_video": int(((times < -0.5 / source_fps)).sum())}
 
@@ -209,7 +217,7 @@ PARTS = (("bacino, busto, collo", ("pelvis", "chest", "neck")), ("testa", ("head
 
 ITEMS = {  # gate key: (name, unit, why it can be left unmeasured)
     "1_feet_still": ("Piedi fermi nei contatti", "cm", "nessun contatto del piede di almeno due fotogrammi"),
-    "2_ground": ("Piedi sotto il terreno", "cm", ""),
+    "2_ground": ("Piedi, mani e corpo sotto il terreno", "cm", ""),
     "3_pops": ("Scatti di un'articolazione", "°", "un solo fotogramma"),
     "4_jitter": ("Tremolio (busto e braccia)", "", "clip troppo corta"),
     "5_joints": ("Articolazioni", "fuori limite", "il controllo completo esiste solo per le ossa di Wren"),
@@ -217,7 +225,7 @@ ITEMS = {  # gate key: (name, unit, why it can be left unmeasured)
     "7_timing": ("Tempi delle pose chiave", "fotogrammi", "si misura solo con --keys"),
     "8_weight": ("Peso sui piedi da fermo", "cm", "nessun momento fermo con un piede a terra"),
     "9_grip": ("Impugnature", "cm", "la clip non ha punti di presa misurabili"),
-    "10_honesty": ("Onestà sulle parti non viste", "fotogrammi-giunto", "manca un riferimento 2D"),
+    "10_honesty": ("Onestà sulle parti non viste", "fotogrammi-giunto", "manca un riferimento 2D con le stesse articolazioni e tutti i fotogrammi"),
 }
 
 
@@ -279,6 +287,8 @@ def write_report(path: Path, facts: dict, result: dict, guessed: list) -> None:
     lines.extend([f"## Non misurate ({len(by['not-measurable'])})", ""])
     for key in by["not-measurable"]:
         name, _, why = ITEMS[key]
+        if items[key]["detail"].startswith("LOOK AT IT"):
+            why = "da guardare a occhio, il piede si muove vicino a terra senza essere di sicuro appoggiato"
         lines.append(f"- **{name}**: {why or 'non misurabile'}. Dettaglio: {items[key]['detail']}")
     if not by["not-measurable"]:
         lines.append("Nessuna voce.")
@@ -289,7 +299,8 @@ def write_report(path: Path, facts: dict, result: dict, guessed: list) -> None:
         lines.extend(f"| {part} | {n} su {result['frames']} | {where} |" for part, n, where in guessed)
     else:
         lines.append("Nessuna parte principale risulta sotto la soglia di confidenza. Non garantisce la profondità.")
-    lines.extend(["", "Le dita del personaggio hanno una posa rilassata fissa: non seguono il video."
+    lines.extend(["", "Le dita seguono il video dove la mano è stata vista; altrove hanno una posa rilassata, "
+                  "o si chiudono sulla presa."
                   + (f" {facts['rigid']} ossa (accessori, parti senza corrispondente nel video) restano rigide."
                      if facts["rigid"] else ""), "", "## Da sapere", ""])
     lines.extend(f"- {note}" for note in facts["notes"])
@@ -308,6 +319,7 @@ def run(settings: Settings, reader=read_video) -> dict:
         raise ValueError(f"video non trovato: {settings.video}")
     skeleton = find_character(settings.character)
     out = Path(settings.outdir).resolve()
+    check_target(out)
     work = out / "lavoro"
     work.mkdir(parents=True, exist_ok=True)
     name = settings.name or Path(settings.video).stem
@@ -361,13 +373,21 @@ def run(settings: Settings, reader=read_video) -> dict:
     wren = any(n.startswith("DEF-") for n in exported.names) and "wren" in skeleton.name.lower()
     result = gate.run(exported, kp2d=kp2d, source=moved if settings.keys else None,
                       keys=tuple(settings.keys), glb=str(glb) if wren else None, clip=name if wren else None,
-                      mapping=mapping)
+                      mapping=mapping, claimed=read)
     (out / "gate.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
 
     panel = write_panel(out, final, reading)
 
     gem = read.meta.get("from") == "gem-x+mediapipe"
     notes = []
+    fixed_clock = read.meta.get("retimed")
+    if fixed_clock:
+        old = "sample_fps" not in read.meta  # computed before run.py gave GEM the true pictures
+        notes.append(f"Movimento a scatti regolari (periodo {fixed_clock['period']} fotogrammi"
+                     f"{'' if old else ' del video'}): ritmo riparato, pulsazione da {fixed_clock['lag_before']} a "
+                     f"{fixed_clock['lag_after']}."
+                     + (" Rifare GEM-X dal video dà un risultato migliore." if old else
+                        " Lo scatto è nel filmato di partenza."))
     if not gem:
         notes.append("Solo MediaPipe: la profondità da una camera sola è debole. Con GEM-X il risultato è migliore.")
     error = read.meta.get("camera_error_px")
@@ -393,9 +413,10 @@ def run(settings: Settings, reader=read_video) -> dict:
         notes.append(f"Presa {grip['type']} {grip['hand']}: errore del palmo {grip['palm_error_cm_max']} cm "
                      f"nel retargeting ({'ok' if grip['ok'] else 'fuori limite'}); sul GLB vale la voce Impugnature.")
     report = final.meta["clean"]
-    if report.get("skids"):
-        notes.append(f"Sbandate lasciate scorrere: {report['skids']}. Quelle riconosciute in automatico "
-                     "vanno guardate a occhio.")
+    if final.meta.get("skids"):
+        notes.append(f"Sbandate lasciate scorrere dalla pulizia: {final.meta['skids']}. La voce Piedi fermi esenta "
+                     "solo quelle dichiarate con `--skid`: quelle riconosciute in automatico vengono giudicate "
+                     "e vanno guardate a occhio.")
     if dropped_fix:
         notes.append(f"**Correzione di corpo e terreno scartata**: introduceva uno scatto di {dropped_fix:.0f}° "
                      "(difetto di retarget/body.py). Controllare a occhio braccia contro busto e abiti.")

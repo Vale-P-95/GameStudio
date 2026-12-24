@@ -23,6 +23,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from ..motion import check_target
 from . import camera as cam
 from .scene import Stage
 
@@ -103,6 +104,7 @@ def main() -> None:
     if a.sheet_only:
         frames = range(first, min(last, total - 1) + 1, a.sheet_step)
     views = a.views.split(",")
+    check_target(a.out)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 
     fitted = None

@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from scipy import ndimage
 
-from ..motion import Motion
+from ..motion import Motion, check_target
 from . import observe as o
 from .confidence import fix_swaps, landmark_confidence, pixels_per_metre
 from .events import contacts_from_pixels, key_poses
@@ -163,7 +163,10 @@ def frames_paths(out: str) -> tuple[str, str]:
 
 def write_pictures(out: str, pictures, kp: np.ndarray, vis: np.ndarray, size, names=NAMES) -> str:
     """Write the JPEG frames and the 2D file. Returns the folder name, relative to the take."""
+    check_target(out)
     folder, kp_path = frames_paths(out)
+    check_target(folder)
+    check_target(kp_path)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     os.makedirs(folder, exist_ok=True)
     for name in os.listdir(folder):  # frames of an earlier, longer read

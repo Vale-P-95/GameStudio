@@ -27,7 +27,29 @@ pulizia → GLB → verifica **sul GLB esportato**.
 | `--constraints c.json` | prese e appoggi (`retarget/README.md`) |
 | `--no-body` | salta la correzione di abiti e terreno |
 
-`GEM_PYTHON` indica il Python dell'ambiente GEM-X, se diverso da quello dello studio.
+Lo studio e GEM-X usano due ambienti Python diversi. `GEM_PYTHON` indica quello di GEM-X; se manca si cerca
+`.venv`/`venv` dentro `GEM_DIR` (o accanto), poi si usa il Python dello studio.
+
+## Fotogrammi al secondo
+
+GEM-X lavora a 30 fps e da solo porterebbe un video a 24 fps a 30 ripetendo un fotogramma ogni 5: il
+movimento allora pulsa. `tools/mocap/run.py` gli dà invece ogni fotogramma vero una volta sola, e `from_gem`
+rimette la presa sui 30 fps per interpolazione. Il fotogramma `n` della clip è sempre il secondo `n/30` del video.
+Oltre i 45 fps si tiene un fotogramma ogni due (o tre).
+
+Anche il video può scattare di suo: nei filmati Higgsfield provati (`rj3`, `stop3`) un passo su quattro è
+circa un quinto più corto, già nei pixel. `from_gem` lo riconosce allo stesso modo, corregge il ritmo e
+`report.md` lo scrive.
+
+Le prese calcolate prima si riparano da sole quando passano da `--gem`, oppure:
+
+```sh
+python -m tools.mocap.studio.from_gem vecchia.npz pulita.npz
+```
+
+Il motivo ripetuto (periodo 4, 5 o 6) si riconosce dalla velocità delle articolazioni e il ritmo viene corretto;
+`report.md` lo segnala. La riparazione attenua il difetto ma non ricostruisce quello che GEM-X non ha visto:
+se c'è il video, meglio ricalcolare.
 
 Codice d'uscita: 0 superata, 1 non superata, 2 incompleta (niente fallisce, ma qualcosa non è misurabile),
 3 la catena si è interrotta.
@@ -40,7 +62,7 @@ Codice d'uscita: 0 superata, 1 non superata, 2 incompleta (niente fallisce, ma q
 | `gate.json` | gli stessi numeri, completi |
 | `<nome>.glb`, `<nome>.json` | clip per il gioco e durata, contatti, pose chiave |
 | `<nome>.npz` | la stessa clip nel formato `Motion` |
-| `pannello/` | fotogrammi, punti 2D, suggerimenti, `sync.json`, `apri_pannello.sh` |
+| `pannello/` | fotogrammi, punti 2D, suggerimenti, `sync.json`, `apri_pannello.sh` e `.bat` |
 | `lavoro/` | passaggi intermedi (si può cancellare) |
 
 Il fotogramma `i` è lo stesso in clip, npz, fotogrammi, punti 2D e suggerimenti, a 30 fps. Con `--keys` i
@@ -48,7 +70,11 @@ fotogrammi del pannello sono riordinati come la clip. `sync.json` dice a quale s
 corrisponde ogni fotogramma (`video_seconds`, `video_offset_s`).
 
 Il pannello si apre con `cartella/pannello/apri_pannello.sh` (`GODOT=/percorso/godot` se non è nel PATH).
+Su Windows si può anche trascinare la cartella risultato su `tools\godot\anim_studio\apri_risultato.bat`.
 Guida: `tools/godot/anim_studio/README.md`.
+
+Nessun comando dello studio scrive dentro `assets/` o `src/` del repository (né sopra il file di partenza):
+le clip approvate si copiano a mano.
 
 **Il verdetto non basta:** peso, anticipo, contatto e silhouette si giudicano a occhio (`QUALITA.md`).
 
@@ -66,8 +92,37 @@ Il comando unico non taglia la clip nelle fasi di gioco: per quello c'è `retarg
 
 ## Installazione
 
-`pip install mediapipe opencv-python-headless numpy scipy` e i due modelli MediaPipe in `~/models`
-(indirizzi in `read/README.md`). Per GEM-X vedi `tools/mocap/README.md`.
+Studio: `pip install mediapipe opencv-python-headless numpy scipy` e i due modelli MediaPipe in `~/models`
+(indirizzi in `read/README.md`).
+
+GEM-X (facoltativo, consigliato): Python 3.10+, `git`, `ffmpeg` nel PATH, circa 15 GB liberi. Dalla cartella
+in cui lo si vuole tenere:
+
+```sh
+git clone https://github.com/NVlabs/GEM-X
+cd GEM-X
+python -m venv .venv
+.venv/bin/python -m pip install -e ".[video]"      # Windows: .venv\Scripts\python
+.venv/bin/hf download nvidia/GEM-X body_s240000.ckpt vitpose.pth motion_native77_e774_s292175.ckpt motion_stats_raw.npz body_video_native77.yaml --local-dir weights
+.venv/bin/hf download nvidia/SOMA-X SOMA_neutral.npz SOMA_template_rig.usda SOMA_procedural_transforms.json --revision v0.3.3 --local-dir assets/soma
+```
+
+Il rilevatore di persone di GEM-X non serve (`run.py` ricava il riquadro dal fondo grigio). Se la rete blocca
+gli host `xethub` di Hugging Face, impostare `HF_HUB_DISABLE_XET=1`.
+
+### Windows (PowerShell)
+
+`ffmpeg`: `winget install Gyan.FFmpeg`, poi riaprire il terminale. Nei comandi sopra usare
+`.venv\Scripts\python` e `.venv\Scripts\hf`. Poi, dalla radice del repository:
+
+```powershell
+$env:GEM_DIR = "C:\percorso\GEM-X"
+python -m tools.mocap.studio.pipeline clip.mp4 cartella
+```
+
+Il pannello si apre con `cartella\pannello\apri_pannello.bat` (`GODOT` = percorso di Godot se non è nel PATH).
+`run.py` gira su CPU (4 thread): 10-15 minuti per un video di 4-5 s; servono circa 16 GB di RAM.
+Su Windows il percorso non è ancora stato provato.
 
 Test: `python -m unittest tools.mocap.studio.tests.test_pipeline` (senza modelli né video).
 

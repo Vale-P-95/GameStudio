@@ -31,6 +31,21 @@ Se `ffmpeg` è nel PATH, "Immagine / mp4…" lo fa da solo. Una singola immagine
 (`meta.video_offset_s`, `meta.source_fps`, oppure `pannello/sync.json`); le cartelle di fotogrammi `.frames` e
 `pannello/frames` sono già numerate come la presa (30 fps, scarto 0). `--video-offset` e `--video-fps` prevalgono.
 
+## Aprire un risultato (Windows)
+
+La cartella risultato è quella creata da `tools.mocap.studio.pipeline` (dentro ci sono `report.md`,
+il `.glb` e `pannello\`). Serve Godot 4.7.2.
+
+1. Una volta sola, se `godot` non è nel PATH, in un terminale (col percorso vero del tuo Godot):
+   `setx GODOT "C:\Godot\Godot_v4.7.2-stable_win64.exe"`
+2. Trascina la cartella risultato su `tools\godot\anim_studio\apri_risultato.bat`.
+   Da terminale: `tools\godot\anim_studio\apri_risultato.bat C:\lavoro\risultato`
+3. Nel pannello: scheda **Qualità** per le voci fallite; correggi, poi **Salva correzioni** (Ctrl+S)
+   o **Esporta GLB**. Tutto finisce in `risultato\pannello\correzioni`.
+
+Con il pannello già aperto basta **Apri cartella risultato…**. Il file `apri_pannello.sh` dentro la
+cartella è per Linux e macOS: su Windows non serve.
+
 ## Cartella risultato
 
 Riconosce la cartella di `tools.mocap.studio.pipeline` (si può scegliere anche la sua `pannello/`): clip `<nome>.glb`

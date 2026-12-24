@@ -10,7 +10,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from tools.mocap.studio.motion import Motion
-from tools.mocap.studio.clean import feet, filters, gate, grips, rig
+from tools.mocap.studio.clean import feet, filters, gate, grips, mesh, rig
 from tools.mocap.studio.clean.pipeline import Options, clean
 
 FPS = 30
@@ -126,7 +126,8 @@ class Cleanup(unittest.TestCase):
         self.assertIn(["LeftArm", 20, 29], out.meta["clean"]["filled"])
         self.assertLess(rig.angle_between(local(out, "LeftArm"), local(ideal, "LeftArm"))[20:30].max(), 6.0)
         self.assertLess(out.conf[25, NAMES.index("LeftArm")], 0.5)
-        self.assertEqual(gate.run(out)["items"]["10_honesty"]["status"], "pass")
+        # without a 2D file there is nothing to check the confidence against: never a pass
+        self.assertEqual(gate.run(out)["items"]["10_honesty"]["status"], "not-measurable")
 
     def test_joint_limit(self):
         elbow = np.zeros((30, 3))
@@ -299,6 +300,214 @@ class Audit(unittest.TestCase):
         full = import_glb(str(self.SKELETON), "Gait_Walk")
         item = gate.run(full, clip="Gait_Walk")["items"]["5_joints"]
         self.assertIn("Gait_Walk:", item["detail"], item)
+
+
+class ContactRegressions(unittest.TestCase):
+    """Defects the cleanup once added to a running jump."""
+
+    def test_an_unseen_planted_leg_is_not_filled(self):
+        Q, off = make(40, crouch=0.08)
+        bend = Rotation.from_euler("x", np.linspace(0, 25, 40)[:, None], degrees=True)
+        j = NAMES.index("LeftShin")
+        Q[:, j] = (Rotation.from_quat(Q[:, j]) * bend * bend).as_quat()  # a squat that deepens
+        conf = np.ones((40, len(NAMES)))
+        conf[5:35, j] = 0.1
+        take = motion(Q, off, conf=conf)
+        take.contacts[:, 0] = True
+        self.assertNotIn("LeftShin", [f[0] for f in clean(take).meta["clean"]["filled"]])
+        take.contacts[:, 0] = False
+        take.pos[:, :, 1] += 0.5 * np.sin(np.pi * np.arange(40) / 39)[:, None]  # in the air: fill it
+        take.contacts[[0, -1], 1] = True
+        self.assertIn(["LeftShin", 5, 34], clean(take).meta["clean"]["filled"])
+
+    def test_ground_levelling_stops_at_the_touchdown(self):
+        rest = np.zeros((60, 3, 3))
+        height = np.full(60, -0.03)  # sunk before take-off, on the ground on landing
+        height[20:40] = 0.4
+        height[40:] = 0.0
+        rest[..., 1] = height[:, None]
+        contacts = np.zeros((60, 2), bool)
+        contacts[:20] = contacts[40:] = True
+        lift = feet.level([rest, rest], contacts)
+        np.testing.assert_allclose(lift[:20], 0.03, atol=1e-9)
+        np.testing.assert_allclose(lift[40:], 0.0, atol=1e-9)
+
+    def test_given_contacts_are_kept_not_detected_again(self):
+        Q, off = make(40, crouch=0.08)
+        off[20:30, 0, 1] += np.linspace(0, 0.09, 10)  # read as planted although the 3D lifts it
+        off[30:, 0, 1] += 0.09
+        take = motion(Q, off)
+        take.contacts[:30, :2] = True
+        out = clean(take, Options(balance=False))
+        np.testing.assert_array_equal(out.contacts[:, :2], take.contacts[:, :2])
+        self.assertEqual(out.meta["clean"]["contacts_from"], "input")
+
+
+class BootMesh(unittest.TestCase):
+    SKELETON = gate.REPO / "assets/art/3d/characters/wren/char_wren_v01.glb"
+
+    def test_a_boot_tip_under_ground_fails_although_the_bones_are_not(self):
+        if not self.SKELETON.exists() or self.SKELETON.stat().st_size < 1000:
+            self.skipTest("Wren skeleton not pulled from LFS")
+        from tools.mocap.studio.retarget.rig import read_skeleton
+        skeleton = read_skeleton(str(self.SKELETON))
+        T, J = 12, len(skeleton.names)
+        take = Motion(FPS, list(skeleton.names), skeleton.parents, skeleton.rest_pos,
+                      np.tile(skeleton.rest_pos, (T, 1, 1)), np.tile([0.0, 0, 0, 1], (T, J, 1)),
+                      np.ones((T, J)), np.zeros((T, 4), bool), meta={"skeleton": str(self.SKELETON)})
+        roles = rig.Roles(take)
+        self.assertLess(-mesh.lowest(take, roles).min(), 0.005)
+        # both feet pitched toe-down about the ball bone: the bone points stay near the ground
+        turn = Rotation.from_euler("x", 45, degrees=True)
+        for side in "lr":
+            foot, toe = roles[side + "_foot"], roles[side + "_toe"]
+            ball = take.rest_pos[toe] * [1, 0, 1]
+            for j in (foot, toe):
+                take.rot[:, j] = turn.as_quat()
+                take.pos[:, j] = ball + turn.apply(take.rest_pos[j] - ball)
+        item = gate.run(take)["items"]["2_ground"]
+        self.assertEqual(item["status"], "fail", item)
+        self.assertGreater(item["value"], 2.0)
+
+
+class ReviewRegressions(unittest.TestCase):
+    """One case per finding of the review of 24/12."""
+
+    def test_a_short_declared_contact_does_not_hide_a_slide(self):
+        take = slide_take(frames=60, speed=0.25)  # both feet travel 49 cm
+        take.contacts[:] = False
+        take.contacts[:3, 0] = True
+        item = gate.run(take)["items"]["1_feet_still"]
+        self.assertEqual(item["status"], "fail", item)
+        self.assertGreater(item["value"], 40)
+
+    def test_an_automatic_skid_does_not_exempt_the_slide(self):
+        take = slide_take()
+        take.meta["skids"] = [dict(foot=f, frames=[0, 39], source="auto") for f in "lr"]
+        item = gate.run(take)["items"]["1_feet_still"]
+        self.assertEqual(item["status"], "fail", item)
+        self.assertIn("automatic skids", item["detail"])
+
+    def test_keys_retime_the_root_path(self):
+        take = motion(*make(30))
+        take.meta["root_path"] = [[0.0, i / 100] for i in range(30)]
+        out = clean(take, Options(keys=((0, 0), (20, 10), (29, 19))))
+        self.assertEqual(len(out.meta["root_path"]), out.frames)
+        self.assertAlmostEqual(out.meta["root_path"][10][1], 0.20, places=3)
+
+    def test_a_hand_under_the_floor_fails_the_ground(self):
+        take = motion(*make(30))
+        hand = NAMES.index("LeftHand")
+        take.pos[10:15, hand, 1] = -0.06
+        item = gate.run(take)["items"]["2_ground"]
+        self.assertEqual(item["status"], "fail", item)
+        self.assertIn("LeftHand", item["detail"])
+
+    def test_a_hand_of_the_mesh_under_the_floor_fails_the_ground(self):
+        path = BootMesh.SKELETON
+        if not path.exists() or path.stat().st_size < 1000:
+            self.skipTest("Wren skeleton not pulled from LFS")
+        from tools.mocap.studio.retarget.rig import read_skeleton
+        sk = read_skeleton(str(path))
+        T, J = 3, len(sk.names)
+        take = Motion(FPS, list(sk.names), sk.parents, sk.rest_pos, np.tile(sk.rest_pos, (T, 1, 1)),
+                      np.tile([0.0, 0, 0, 1], (T, J, 1)), np.ones((T, J)), np.zeros((T, 4), bool),
+                      meta={"skeleton": str(path)})
+        self.assertEqual(gate.run(take)["items"]["2_ground"]["status"], "pass")
+        arm = [n for n in sk.names if n.endswith(".L") and any(k in n for k in ("hand", "palm", "f_", "thumb"))]
+        ids = [sk.names.index(n) for n in arm]
+        take.pos[1, ids, 1] -= sk.rest_pos[sk.names.index("DEF-hand.L"), 1] + 0.03
+        item = gate.run(take)["items"]["2_ground"]
+        self.assertEqual(item["status"], "fail", item)
+        self.assertIn("hands and body (mesh", item["detail"])
+
+
+def filmed(take, folder, vis=None, names=None, rows=None, yaw=35):
+    """A 2D file of the take seen by a fixed camera."""
+    view = Rotation.from_euler("x", 180, degrees=True) * Rotation.from_euler("y", yaw, degrees=True)
+    cam = view.apply(take.pos.reshape(-1, 3)) + [0, 1, 4]
+    kp = (1200 * cam[:, :2] / cam[:, 2:] + [640, 360]).reshape(take.frames, -1, 2)
+    path = str(Path(folder) / "a.kp2d.npz")
+    np.savez(path, kp=kp[:rows], vis=(np.ones(kp.shape[:2]) if vis is None else vis)[:rows],
+             size=np.array([1280, 720]), names=np.array(names or take.names))
+    return path
+
+
+class Honesty(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = folder.name
+        self.take = motion(*make(30))
+
+    def status(self, **kw):
+        return gate.run(self.take, **kw)["items"]["10_honesty"]["status"]
+
+    def test_the_reading_that_claimed_an_unseen_joint_fails(self):
+        vis = np.ones((30, len(NAMES)))
+        vis[:, NAMES.index("RightHand")] = 0
+        path = filmed(self.take, self.folder, vis=vis)
+        claimed = motion(*make(30))
+        self.take.conf[:, NAMES.index("RightHand")] = 0  # lowered afterwards by the pipeline
+        self.assertEqual(self.status(kp2d=path), "pass")
+        self.assertEqual(self.status(kp2d=path, claimed=claimed), "fail")
+
+    def test_names_that_do_not_match_are_not_a_pass(self):
+        path = filmed(self.take, self.folder, names=[f"x{i}" for i in range(len(NAMES))])
+        self.assertEqual(self.status(kp2d=path), "not-measurable")
+
+    def test_a_short_2d_file_is_not_a_pass(self):
+        self.assertEqual(self.status(kp2d=filmed(self.take, self.folder, rows=10)), "not-measurable")
+
+
+class Similarity(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = folder.name
+
+    def item(self, take, path):
+        return gate.run(take, kp2d=path)["items"]["6_similarity"]
+
+    def test_an_arm_at_the_camera_against_one_held_sideways_fails(self):
+        side = motion(*make(30, LeftLeg=wave(30, 20, axis=0)))
+        forward = np.tile([0.0, -90, 0], (30, 1))  # left arm from +X to +Z, towards a front camera
+        at_camera = motion(*make(30, LeftLeg=wave(30, 20, axis=0), LeftArm=forward))
+        path = filmed(side, self.folder, yaw=0)
+        self.assertEqual(self.item(side, path)["status"], "pass")
+        item = self.item(at_camera, path)
+        self.assertEqual(item["status"], "fail", item)
+
+    def test_a_pose_no_camera_explains_fails_when_the_2d_points_are_good(self):
+        take = motion(*make(30))
+        path = filmed(take, self.folder)
+        with np.load(path) as d:
+            data = dict(d)
+        data["kp"] = np.random.default_rng(1).uniform(100, 600, data["kp"].shape)
+        np.savez(path, **data)
+        item = self.item(take, path)
+        self.assertEqual(item["status"], "fail", item)
+        take.meta["camera_moved"] = True
+        self.assertEqual(self.item(take, path)["status"], "not-measurable")
+
+
+class GameFiles(unittest.TestCase):
+    def test_nothing_is_written_inside_assets_or_src(self):
+        from tools.mocap.studio.clean.__main__ import main
+        from tools.mocap.studio.motion import REPO
+        from tools.mocap.studio.retarget.clip import export_glb
+        take = motion(*make(30))
+        with tempfile.TemporaryDirectory() as folder:
+            source = str(Path(folder) / "a.npz")
+            take.save(source)
+            link = Path(folder) / "link"
+            link.symlink_to(Path(REPO) / "assets", target_is_directory=True)
+            for target in (f"{REPO}/assets/zz_test.npz", f"{REPO}/src/zz_test.npz", str(link / "zz_test.npz")):
+                for write in (take.save, lambda t: main([source, t]), lambda t: gate.main([source, "--json", t]),
+                              lambda t: export_glb(take, source, t)):
+                    with self.assertRaisesRegex(ValueError, "refusing"):
+                        write(target)
+                self.assertFalse(Path(target).exists())
 
 
 class Gate(unittest.TestCase):

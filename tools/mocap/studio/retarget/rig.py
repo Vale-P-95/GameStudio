@@ -41,6 +41,7 @@ class Rig:
     spine: list[int] = field(default_factory=list)  # hips excluded, bottom to chest
     neck: list[int] = field(default_factory=list)
     fingers: dict = field(default_factory=dict)  # joint index -> curl in degrees about its local X
+    grip_fingers: dict = field(default_factory=dict)  # same, for a hand closed on a grip
     limits: dict = field(default_factory=dict)
     sockets: dict = field(default_factory=dict)  # "L"/"R" -> weapon socket in hand bone axes
     profile: str = "auto"
@@ -91,6 +92,12 @@ def normalise(name: str) -> tuple[str, str]:
             word, n = (a, b) if a.lower() in ("left", "right") else (b, a)
             side = word[0].upper()
     return re.sub(r"[^a-z0-9]", "", n.lower()), side
+
+
+def finger_bone(name: str) -> tuple[str, int, str] | None:
+    """("f_index", 2, "L") for "DEF-f_index.02.L", None for a name of another shape."""
+    m = re.match(r"^(?:DEF-)?(.*?)\.0?(\d)\.([LR])$", name)
+    return (m.group(1), int(m.group(2)), m.group(3)) if m else None
 
 
 def chain(rig: Rig, low: int, high: int) -> list[int]:
@@ -152,10 +159,12 @@ def load_rig(path: str, profile: str | dict | None = None) -> Rig:
     rig.neck = ([rig.index(n) for n in profile["neck"]] if "neck" in profile
                 else chain(rig, rig.spine[-1] if rig.spine else found["hips"], found["head"])[:-1])
     curls = profile.get("fingers", {})
+    closed = profile.get("grip_fingers", curls)
     for j, name in enumerate(rig.names):
-        m = re.match(r"^(?:DEF-)?(.*?)\.0?(\d)\.[LR]$", name)
-        if m and m.group(1) in curls:
-            rig.fingers[j] = float(curls[m.group(1)][int(m.group(2)) - 1])
+        m = finger_bone(name)
+        if m and m[0] in curls:
+            rig.fingers[j] = float(curls[m[0]][m[1] - 1])
+            rig.grip_fingers[j] = float(closed[m[0]][m[1] - 1])
     rig.limits = {**DEFAULTS, **profile.get("limits", {})}
     rig.sockets = profile.get("sockets", {})
     rig.profile = profile.get("name", "auto")

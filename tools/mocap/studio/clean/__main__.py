@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from ..motion import Motion
+from ..motion import Motion, check_target
 from .pipeline import Options, apply_visibility, clean
 from .skid import parse as parse_skids
 
@@ -29,6 +29,7 @@ def main(argv=None):
     for name in ("dejitter", "despike", "limits", "ground", "feet", "balance"):
         ap.add_argument(f"--no-{name}", action="store_true")
     a = ap.parse_args(argv)
+    check_target(a.output)  # before the work, not after it
     take = Motion.load(a.input)
     if a.keyposes:
         take.keyposes = __import__("numpy").array([int(v) for v in a.keyposes.split(",")])

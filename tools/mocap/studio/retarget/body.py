@@ -17,8 +17,9 @@ from ..clean import rig as kin
 from ..motion import Motion
 from . import gltf
 from .constraints import points_array, points_json
+from .mathutil import rate_limit
 from .rig import SIDES, Rig
-from .solve import frame, perp, two_bone, unit
+from .solve import FORWARD, perp, shortest_arc as shortest, unit
 
 # part: (from role, to role, how far past "to" as a share of the segment)
 SEGMENTS = {"pelvis": ("hips", "waist", 0.0), "chest": ("waist", "neck_base", 0.0), "head": ("head", "crown", 0.0)}
@@ -28,6 +29,8 @@ for _s in SIDES:
                      f"forearm.{_s}": (f"forearm.{_s}", f"hand.{_s}", 0.0),
                      f"hand.{_s}": (f"hand.{_s}", f"knuckle.{_s}", 0.8)})
 TARGETS = ["pelvis", "chest", "head"] + [f"{n}.{s}" for n in ("thigh", "shin") for s in SIDES]
+# most a correction may add from one frame to the next: arm joints, wrist offset, body lift
+STEP_DEG, STEP_PUSH, STEP_LIFT = 12.0, 0.025, 0.035
 FALLBACK = {"pelvis": (0.085, 0.065), "chest": (0.09, 0.068), "head": (0.065, 0.07), "thigh": (0.047, 0.047),
             "shin": (0.034, 0.034), "upper_arm": (0.028, 0.028), "forearm": (0.022, 0.022),
             "hand": (0.022, 0.014)}  # shares of the body height, for skeletons without a mesh
@@ -225,29 +228,50 @@ class _Take:
         upper, fore, hand = (self.rig.roles[f"{n}.{side}"] for n in ("upper_arm", "forearm", "hand"))
         r = self.rig.rest_pos
         a, b = np.linalg.norm(r[fore] - r[upper]), np.linalg.norm(r[hand] - r[fore])
+        d1 = unit(r[fore] - r[upper])
+        hinge = unit(np.cross(d1, unit(perp(FORWARD, d1))))  # elbow axis at rest (solve.arm_frames)
+        flex = np.radians(self.rig.limits["elbow_flex"])
         S, E, W = (self.pos[:, j] for j in (upper, fore, hand))
         D1, D2, D3 = (self.D[:, j] for j in (upper, fore, hand))
         N1, N2, N3 = D1.copy(), D2.copy(), D3.copy()
         for f in range(len(S)):
-            u0, v0 = unit(E[f] - S[f]), unit(W[f] - E[f])
             if np.linalg.norm(wrist[f] - W[f]) < 1e-5 and abs(swivel[f]) < 1e-5:
                 continue
-            line = unit(W[f] - S[f])
-            turn = Rotation.from_rotvec(line * swivel[f]).apply
+            # flex the elbow on its own hinge to the wanted distance, swing the whole arm there,
+            # then turn it about that line: every step is a continuous change of the take's arm
+            u0, v0 = unit(E[f] - S[f]), unit(W[f] - E[f])
+            n = unit(D1[f] @ hinge)
+            now = np.arctan2(np.cross(u0, v0) @ n, u0 @ v0)
+            dist = np.linalg.norm(wrist[f] - S[f])
+            want = np.arccos(np.clip((dist * dist - a * a - b * b) / (2 * a * b), -1, 1))
+            was = np.arccos(np.clip((np.sum((W[f] - S[f]) ** 2) - a * a - b * b) / (2 * a * b), -1, 1))
+            theta = np.clip(now + want - was, min(now, 0.0), max(now, flex))
+            elbow = Rotation.from_rotvec(n * (theta - now)).as_matrix()
+            bent = E[f] - S[f] + elbow @ (W[f] - E[f])
             to = unit(wrist[f] - S[f])
-            pole = perp(turn(E[f] - S[f]), to)
-            mid, end = two_bone(S[f], wrist[f], a, b, unit(pole))
-            u, v = unit(mid - S[f]), unit(end - mid)
-            n0 = unit(np.cross(u0, v0))
-            if np.linalg.norm(np.cross(u0, v0)) < 0.05:  # straight arm: take the plane from the rest hinge
-                n0 = unit(perp(D1[f] @ np.cross(unit(r[fore] - r[upper]), [0, 0, 1.0]), u0))
-            n = unit(np.cross(u, v)) if np.linalg.norm(np.cross(u, v)) > 0.05 else unit(perp(turn(n0), u))
-            if n @ turn(n0) < 0:
-                n = -n
-            N1[f] = frame(u, n) @ frame(u0, n0).T @ D1[f]
-            N2[f] = frame(v, n) @ frame(v0, n0).T @ D2[f]
+            swing = shortest(unit(bent), to)
+            turn = Rotation.from_rotvec(to * swivel[f]).as_matrix() @ swing
+            N1[f] = turn @ D1[f]
+            N2[f] = turn @ elbow @ D2[f]
             N3[f] = D3[f] if keep_hand[f] else N2[f] @ D2[f].T @ D3[f]
         return [N1, N2, N3]
+
+    def limit(self, side: str, before: list, loop: bool) -> None:
+        """Hold the correction (the change from `before`) to STEP_DEG a frame in every arm joint."""
+        upper, fore, hand = (self.rig.roles[f"{n}.{side}"] for n in ("upper_arm", "forearm", "hand"))
+        above = int(self.take.parents[upper])
+        top = self.D[:, above] if above >= 0 else np.tile(np.eye(3), (len(self.pos), 1, 1))
+        now = [self.D[:, j] for j in (upper, fore, hand)]
+        out, D = [], top
+        order = list(range(len(top))) * (2 if loop else 1)
+        for new, old, new_parent, old_parent in zip(now, before, [top, *now], [top, *before]):
+            free = old_parent.transpose(0, 2, 1) @ old
+            delta = new_parent.transpose(0, 2, 1) @ new @ free.transpose(0, 2, 1)
+            rate_limit(delta, np.radians(STEP_DEG), order)
+            rate_limit(delta, np.radians(STEP_DEG), order[::-1])
+            D = D @ delta @ free
+            out.append(D)
+        self.arm(side, out)
 
     def motion(self, meta: dict) -> Motion:
         rot = kin.quats(self.D)
@@ -281,13 +305,37 @@ def arm_depth(t: _Take, caps: dict, side: str, allowed: float):
     return depth, push
 
 
+def _envelope(size: np.ndarray, step: float) -> np.ndarray:
+    """Smallest curve over `size` [T] that changes by at most `step` a frame."""
+    k = np.arange(len(size))
+    return np.max(size[None, :] - step * np.abs(k[:, None] - k[None, :]), axis=1)
+
+
 def _ease(values: np.ndarray, sigma: float = 1.5) -> np.ndarray:
-    """Smooth [T,3] pushes without ever giving less than asked."""
+    """[T,3] pushes made continuous: they ramp in and out, and where neighbouring frames ask for
+    opposite ways the push fades instead of flipping."""
     size = np.linalg.norm(values, axis=1)
-    env = gaussian_filter1d(maximum_filter1d(size, 5, mode="nearest"), sigma, mode="nearest")
-    env = np.maximum(env, size)
-    direction = gaussian_filter1d(values, sigma, axis=0, mode="nearest")
-    return unit(direction) * env[:, None]
+    env = _envelope(size, STEP_PUSH)
+    env = np.maximum(gaussian_filter1d(env, sigma, mode="nearest"), env)
+    direction = gaussian_filter1d(values, 2 * sigma, axis=0, mode="nearest")
+    agree = np.linalg.norm(direction, axis=1) / np.maximum(gaussian_filter1d(size, 2 * sigma, mode="nearest"), 1e-9)
+    wide = gaussian_filter1d(maximum_filter1d(size, 9, mode="nearest"), 2 * sigma, mode="nearest") > 1e-6
+    return unit(direction) * (env * np.clip(2 * agree, 0, 1) * wide)[:, None]
+
+
+def _best_path(cost: np.ndarray, angles: np.ndarray) -> np.ndarray:
+    """[T] angle per frame with the least cost [A,T] plus a price for changing it."""
+    change = 0.03 * np.abs(angles[:, None] - angles[None, :])
+    total, back = cost[:, 0].copy(), np.zeros(cost.shape, int)
+    for t in range(1, cost.shape[1]):
+        options = total[None, :] + change
+        back[:, t] = options.argmin(1)
+        total = options.min(1) + cost[:, t]
+    path = np.zeros(cost.shape[1], int)
+    path[-1] = total.argmin()
+    for t in range(len(path) - 1, 0, -1):
+        path[t - 1] = back[path[t], t]
+    return angles[path]
 
 
 def _held(take: Motion, side: str) -> np.ndarray:
@@ -336,7 +384,8 @@ def fix(take: Motion, rig: Rig, caps: dict | None = None, allowed: float = 0.015
     if ground:
         need = _ground_depth(t, caps)["body"]
         if need.max() > 0:
-            lift = np.maximum(gaussian_filter1d(maximum_filter1d(need, 7), 1.5, mode="nearest"), need)
+            env = _envelope(maximum_filter1d(need, 7), STEP_LIFT)
+            lift = np.maximum(gaussian_filter1d(env, 1.5, mode="nearest"), _envelope(need, STEP_LIFT))
             moving = np.array([not (p < 0 and n.lower() == "root") for n, p in zip(take.names, take.parents)])
             t.pos[:, moving, 1] += lift[:, None]
             for k in np.flatnonzero(moving):  # joints hanging from a static one carry the lift
@@ -351,7 +400,7 @@ def fix(take: Motion, rig: Rig, caps: dict | None = None, allowed: float = 0.015
         start = [t.D[:, rig.roles[f"{n}.{s}"]].copy() for n in ("upper_arm", "forearm", "hand")]
         wrist0 = t.pos[:, hand].copy()
         total = np.zeros((T, 3))
-        for _ in range(6):
+        for _ in range(16):
             depth, push = arm_depth(t, caps, s, allowed) if arms else (zero, np.zeros((T, 3)))
             if ground:
                 under = _ground_depth(t, caps)[s]
@@ -375,9 +424,10 @@ def fix(take: Motion, rig: Rig, caps: dict | None = None, allowed: float = 0.015
                 options.append(arm_depth(t, caps, s, allowed)[0])
                 t.arm(s, base)
             options = np.array(options)
-            best = angles[np.argmin(options + 0.01 * np.abs(angles)[:, None], axis=0)]
+            best = _best_path(options + 0.01 * np.abs(angles)[:, None], angles)
             best = gaussian_filter1d(np.where(held, best, 0.0), 2.0, mode="nearest")
             t.arm(s, t.reach(s, t.pos[:, hand].copy(), best, held))
+        t.limit(s, start, bool(take.meta.get("loop")))
     out = t.motion({})
     if lift.any() and out.meta.get("grips"):  # what she carries rises with her
         up = lift[:, None] * [0.0, 1.0, 0.0]

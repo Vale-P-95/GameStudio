@@ -19,14 +19,16 @@ from scipy.optimize import least_squares
 from scipy.signal import butter, sosfiltfilt
 from scipy.spatial.transform import Rotation
 
-from ..motion import Motion
+from ..motion import Motion, check_target
 from ..retarget.clip import export_glb
-from . import feet, filters, grips, rig
+from . import feet, filters, grips, mesh, rig
 from . import skid as skids
 
 # Thresholds (see QUALITA.md for where they come from).
 SLIDE_CM = 2.0
+STILL = 0.5  # m/s: under this a foot on the floor is surely planted (same as from_gem)
 UNDER_CM = 1.0
+BODY_UNDER_CM = 2.0  # hands and the rest of the body: skin, hair and cloth give more than a sole
 POP_DEG = 45.0
 JITTER_UPPER = 0.065  # share of angular-velocity energy above 8 Hz: spine, neck, head, arms
 JITTER_LEGS = 0.20  # the same for thighs, shins and feet (foot strikes are real high frequency)
@@ -57,52 +59,95 @@ def unknown(detail):
 class Context:
     """What several items need: soles, contacts and the local pose."""
 
-    def __init__(self, take, mapping=None, contacts=None):
+    def __init__(self, take, mapping=None, contacts=None, skeleton=None):
         self.take = take
         self.roles = rig.Roles(take, mapping)
-        self.soles = [rig.sole_positions(rig.matrices(take.rot), take.pos, rig.soles(take, self.roles, s))
-                      for s in rig.SIDES]
+        self.skeleton = skeleton or take.meta.get("skeleton")
+        D = rig.matrices(take.rot)
+        self.soles = [rig.sole_positions(D, take.pos, p) for p in mesh.soles(take, self.roles, self.skeleton)]
         self.Q, self.off = rig.to_local(take)
         self.belt = feet.belt_velocity(self.soles, take.fps) if take.meta.get("in_place") else np.zeros(2)
+        # support: who holds the body (balance, impacts). contacts: what item 1 judges.
         if contacts is not None:
-            self.contacts, self.contact_source = contacts[:, :2], "given"
+            self.contacts = self.support = self.certain = contacts[:, :2]
+            self.contact_source = "given"
         else:
             # lenient on speed: a sliding foot must still count as a supporting foot
             seen = feet.detect(self.soles, take.fps, self.belt, on_speed=1.0, off_speed=1.6)
-            self.contacts = take.contacts[:, :2] | (seen & ~take.contacts[:, :2].any(0))
-            if not take.contacts[:, :2].any():
-                self.contact_source = "detected by the gate"
-            else:
-                self.contacts, self.contact_source = take.contacts[:, :2], "from the take"
+            declared = take.contacts[:, :2]
+            self.contacts = declared | seen
+            # surely planted: declared, or all but still. The rest of `seen` can be a touchdown or a step.
+            self.certain = declared | feet.detect(self.soles, take.fps, self.belt, on_speed=STILL, off_speed=STILL)
+            self.support = declared if declared.any() else seen
+            self.contact_source = "from the take and the gate" if declared.any() else "detected by the gate"
+        # only a declared skid is exempt: an automatic one is reported and judged like any contact
         self.skids = take.meta.get("skids", [])
-        self.skid = skids.mask(self.skids, take.frames)
-        self.impacts = sorted({a for s in range(2) for a, _ in rig.spans(self.contacts[:, s]) if a > 0})
+        self.declared = [e for e in self.skids if e.get("source") != "auto"]
+        self.skid = skids.mask(self.declared, take.frames)
+        self.impacts = sorted({a for s in range(2) for a, _ in rig.spans(self.support[:, s]) if a > 0})
 
 
 def check_slide(c):
-    found = []
-    for s, side in enumerate(rig.SIDES):
-        for x, y in rig.spans(c.contacts[:, s]):
-            for a, b in skids.planted_spans(x, y, c.skid[:, s]):
-                found.append((feet.slide(c.soles[s], a, b, c.take.fps, c.belt) * 100, side, a, b))
+    def slides(contacts):
+        return [(feet.slide(c.soles[s], a, b, c.take.fps, c.belt) * 100, side, a, b)
+                for s, side in enumerate(rig.SIDES) for x, y in rig.spans(contacts[:, s])
+                for a, b in skids.planted_spans(x, y, c.skid[:, s])]
+
+    found, sure = slides(c.contacts), slides(c.certain)
     note = ""
-    if c.skids:
-        note = "; skids left out: " + ", ".join(
-            f"{e['foot']} {e['frames'][0]}-{e['frames'][1]} ({e.get('source', 'declared')})" for e in c.skids)
+    listed = lambda entries: ", ".join(f"{e['foot']} {e['frames'][0]}-{e['frames'][1]}" for e in entries)  # noqa: E731
+    if c.declared:
+        note += f"; declared skids left out: {listed(c.declared)}"
+    automatic = [e for e in c.skids if e.get("source") == "auto"]
+    if automatic:
+        note += f"; automatic skids, still judged (declare them to exempt them): {listed(automatic)}"
     if not found:
         return unknown("no planted foot contact of two frames or more" + note)
-    worst = max(found)
-    over = sum(v[0] > SLIDE_CM for v in found)
-    return verdict(worst[0], SLIDE_CM, f"{len(found)} contacts ({c.contact_source}), {over} over; "
-                                       f"worst {worst[1]} foot frames {worst[2]}-{worst[3]}" + note)
+    worst = max(sure or found)
+    over = sum(v[0] > SLIDE_CM for v in sure or found)
+    detail = (f"{len(found)} contacts ({c.contact_source}), {over} over; "
+              f"worst {worst[1]} foot frames {worst[2]}-{worst[3]}" + note)
+    doubtful = [v for v in found if v[0] > SLIDE_CM]
+    if doubtful and not (sure and worst[0] > SLIDE_CM):
+        where = ", ".join(f"{v[1]} foot frames {v[2]}-{v[3]} ({v[0]:.1f} cm)" for v in doubtful)
+        return unknown(f"LOOK AT IT: the foot moves near the floor without being surely planted: {where}; " + detail)
+    return verdict(worst[0], SLIDE_CM, detail)
 
 
 def check_ground(c):
+    """The boots (bone soles and mesh), then hands and the rest of the body (mesh, else bones)."""
     lows = np.stack([p[..., 1].min(1) for p in c.soles], axis=1)
-    depth = max(0.0, float(-lows.min()) * 100)
+    skinned = mesh.lowest(c.take, c.roles, c.skeleton)
+    what = "bones only: no skinned mesh"
+    if skinned is not None:
+        bones = [rig.sole_positions(rig.matrices(c.take.rot), c.take.pos, rig.soles(c.take, c.roles, s))[..., 1].min(1)
+                 for s in rig.SIDES]
+        lows = np.minimum(skinned, np.stack(bones, axis=1))
+        what = f"boot mesh (deepest {max(0.0, float(-skinned.min()) * 100):.1f} cm)"
+    boots = max(0.0, float(-lows.min()) * 100)
     t, s = np.unravel_index(lows.argmin(), lows.shape)
-    return verdict(depth, UNDER_CM, f"lowest: {rig.SIDES[s]} foot frame {t}; "
-                                    f"{int((lows.min(1) < -UNDER_CM / 100).sum())} frames under")
+
+    skin = mesh.body_depth(c.take, c.roles, c.skeleton)
+    if skin is None:
+        take = c.take
+        feet_joints = set()
+        for side in rig.SIDES:
+            foot = c.roles[f"{side}_foot"]
+            feet_joints |= {foot} | rig.descendants(take.parents, foot)
+        others = np.array([j for j in range(len(take.names)) if j not in feet_joints], int)
+        under = np.minimum(take.rest_pos[others, 1], 0.0) - take.pos[:, others, 1]
+        depth, joint = under.max(1, initial=0.0), others[under.argmax(1)]
+        kind = "bones"
+    else:
+        (depth, joint), kind = skin, "mesh"
+    at = int(depth.argmax())
+    body = max(0.0, float(depth[at]) * 100)
+    detail = (f"lowest: {rig.SIDES[s]} foot frame {t}; {int((lows.min(1) < -UNDER_CM / 100).sum())} frames under; "
+              f"{what}; hands and body ({kind}, limit {BODY_UNDER_CM} cm): {body:.1f} cm"
+              + (f" at {c.take.names[joint[at]]} frame {at}, "
+                 f"{int((depth > BODY_UNDER_CM / 100).sum())} frames under" if body else ""))
+    value, limit = max(((boots, UNDER_CM), (body, BODY_UNDER_CM)), key=lambda v: v[0] / v[1])
+    return verdict(value, limit, detail)
 
 
 def check_pop(c):
@@ -260,7 +305,11 @@ def fit_camera(points, pixels, size):
         if best is None or sol.cost < best.cost:
             best = sol
     error = np.median(np.linalg.norm(project(best.x, points) - pixels, axis=1))
-    return (lambda x: project(best.x, x)), float(error)
+    def scale(x):  # pixels per metre at each point
+        z = (Rotation.from_rotvec(best.x[:3]).apply(x) + best.x[3:6])[:, 2]
+        return best.x[6] / np.maximum(z, 0.1)
+
+    return (lambda x: project(best.x, x)), float(error), scale
 
 
 def check_similarity(c, kp2d):
@@ -274,43 +323,65 @@ def check_similarity(c, kp2d):
     if len(frames) < 0.8 * take.frames:
         return unknown(f"the 2D file has {len(kp)} frames, the take needs {int(source.max()) + 1}")
     shared = [j for j in roles.major(take) if np.isfinite(vis[:, j]).any()]
-    X, U = [], []
+    X, U, J, asked = [], [], [], 0
     for t in frames[::max(1, len(frames) // 60)]:
         for j in shared:
+            asked += 1
             if vis[source[t], j] >= UNSEEN and np.isfinite(kp[source[t], j]).all():
                 X.append(take.pos[t, j])
                 U.append(kp[source[t], j])
+                J.append(j)
     if len(X) < 40:
         return unknown(f"only {len(X)} visible keypoints")
-    project, error = fit_camera(np.array(X), np.array(U), size)
+    project, error, pixels_per_metre = fit_camera(np.array(X), np.array(U), size)
     height = np.percentile(np.array(U)[:, 1], 98) - np.percentile(np.array(U)[:, 1], 2)
     if error > 0.08 * height:
-        return unknown(f"no static camera explains the 2D points (median error {error:.0f} px)")
-    per, coverage, unseen = {}, {}, []
+        why = (f"no static camera explains the 2D points (median error {error:.0f} px, "
+               f"limit {0.08 * height:.0f} px)")
+        if take.meta.get("camera_moved"):
+            return unknown(why + ": the video camera moves")
+        if len(X) < 0.5 * asked:
+            return unknown(why + f": only {len(X)} of {asked} 2D points visible")
+        return item("fail", limit=SIMILAR_DEG,
+                    detail=why + f" although {len(X)} of {asked} 2D points are visible: the pose does not match the video")
+    per, coverage, unseen, unread, views = {}, {}, [], [], {}
     for a, b in SEGMENTS:
         if a not in roles or b not in roles or not {roles[a], roles[b]} <= set(shared):
             unseen.append(a)
             continue
         ja, jb = roles[a], roles[b]
-        v = project(take.pos[frames, jb]) - project(take.pos[frames, ja])
+        # A limb is judged by a camera fitted without it: a camera fitted on its own points can turn
+        # until a wrong limb looks right (an arm at the lens read as one held sideways).
+        upper = roles[a.split("_")[0] + ("_upper_arm" if a.endswith("arm") or a.endswith("hand") else "_thigh")]
+        others = ~np.isin(J, list(rig.descendants(take.parents, upper)))
+        if upper not in views:
+            views[upper] = (fit_camera(np.array(X)[others], np.array(U)[others], size)
+                            if others.sum() >= 20 else (project, error, pixels_per_metre))
+        view, _, per_metre = views[upper]
+        v = view(take.pos[frames, jb]) - view(take.pos[frames, ja])
         u = kp[source[frames], jb] - kp[source[frames], ja]
         ok = (vis[source[frames], ja] >= UNSEEN) & (vis[source[frames], jb] >= UNSEEN)
         length = np.linalg.norm(take.rest_pos[jb] - take.rest_pos[ja])
-        scale = height / max(np.ptp(take.rest_pos[:, 1]), 0.5)
-        # a limb pointing at the camera has no readable direction
-        ok &= (np.linalg.norm(v, axis=1) > 0.35 * length * scale) & (np.linalg.norm(u, axis=1) > 0.25 * length * scale)
-        coverage[a] = int(ok.sum())
-        if ok.sum() < 3:
-            unseen.append(a)
+        full = length * (per_metre(take.pos[frames, ja]) + per_metre(take.pos[frames, jb])) / 2
+        nv, nu = np.linalg.norm(v, axis=1), np.linalg.norm(u, axis=1)
+        rv, ru = nv / full, nu / full  # share of the limb's length that shows in the picture
+        flat = ok & (rv > 0.35) & (ru > 0.25)  # both directions readable
+        # one of the two points at the camera and the other does not: compare the angles out of the picture
+        end_on = ok & (((rv <= 0.35) & (ru > 0.35)) | ((ru <= 0.25) & (rv > 0.35)))
+        coverage[a] = int((flat | end_on).sum())
+        if coverage[a] < 3:
+            (unseen if ok.sum() < 3 else unread).append(a)
             continue
-        cos = (v[ok] * u[ok]).sum(1) / np.linalg.norm(v[ok], axis=1) / np.linalg.norm(u[ok], axis=1)
-        per[a] = np.degrees(np.arccos(np.clip(cos, -1, 1)))
+        cos = (v[flat] * u[flat]).sum(1) / nv[flat] / nu[flat]
+        out = np.abs(np.arccos(np.clip(rv[end_on], 0, 1)) - np.arccos(np.clip(ru[end_on], 0, 1)))
+        per[a] = np.degrees(np.r_[np.arccos(np.clip(cos, -1, 1)), out])
     if len(per) < 4:
-        return unknown(f"fewer than four limb segments readable (skipped: {unseen})")
+        return unknown(f"fewer than four limb segments readable (skipped: {unseen + unread})")
     mean = float(np.concatenate(list(per.values())).mean())
     return verdict(mean, SIMILAR_DEG, f"camera fitted to the points (median {error:.0f} px); per segment "
                    + ", ".join(f"{k} {v.mean():.0f} ({coverage[k]}f)" for k, v in per.items())
-                   + (f"; skipped as hidden: {', '.join(unseen)}" if unseen else ""))
+                   + (f"; skipped as hidden: {', '.join(unseen)}" if unseen else "")
+                   + (f"; end-on in both, not read: {', '.join(unread)}" if unread else ""))
 
 
 def check_timing(c, source, keys):
@@ -338,13 +409,13 @@ def check_timing(c, source, keys):
 
 
 def check_balance(c):
-    still = feet.still_frames(c.take.pos, c.roles.major(c.take), c.take.fps) & c.contacts.any(1)
+    still = feet.still_frames(c.take.pos, c.roles.major(c.take), c.take.fps) & c.support.any(1)
     if not still.any():
         return unknown("no still stretch with a foot down (nothing to weigh)")
     com = feet.center_of_mass(c.take.pos, c.roles)
     worst, at = 0.0, int(np.flatnonzero(still)[0])
     for t in np.flatnonzero(still):
-        sole = np.concatenate([c.soles[s][t][:, [0, 2]] for s in range(2) if c.contacts[t, s]])
+        sole = np.concatenate([c.soles[s][t][:, [0, 2]] for s in range(2) if c.support[t, s]])
         dist = feet.outside_support(com[t, [0, 2]], sole)[0] * 100
         if dist > worst:
             worst, at = dist, t
@@ -383,36 +454,61 @@ def check_grip(c, source=None):
     return verdict(max(errors.values()), GRIP_CM, "worst per hand " + ", ".join(f"{s} {v} cm" for s, v in errors.items()))
 
 
-def check_honesty(c, kp2d):
-    """Unseen parts must carry low confidence, so nobody takes them for measurements."""
+def _overclaimed(take, roles, kp2d, frames):
+    """({joint: frames marked as measured although the video did not show it}, joints the 2D file
+    covers) over the 2D rows `frames`, which pick the frames of `take` too."""
+    _, vis, _ = rig.load_kp2d(kp2d, take, roles)
+    rows, conf = vis[frames[1]], take.conf[frames[0]]
+    cheat = (rows < UNSEEN) & (conf >= UNSEEN)
+    return ({take.names[j]: int(cheat[:, j].sum()) for j in roles.major(take) if cheat[:, j].any()},
+            np.isfinite(rows).any(0))
+
+
+def check_honesty(c, kp2d, claimed=None):
+    """Unseen parts must carry low confidence, so nobody takes them for measurements.
+
+    `claimed` is the reading as the reader wrote it, before anything lowered its confidence from
+    the 2D file: without it a pipeline that lowers the confidence itself could never fail.
+    """
     take = c.take
     low = take.conf < UNSEEN
-    listed = sorted({take.names[j] for j in np.flatnonzero(low.any(0))})
-    if kp2d:
-        _, vis, _ = rig.load_kp2d(kp2d, take, c.roles)
-        warp = take.meta.get("clean", {}).get("warp")
-        source = np.round(warp).astype(int) if warp else np.arange(take.frames)
-        frames = np.flatnonzero(source < len(vis))
-        unseen = (vis[source[frames]] < UNSEEN) & ~low[frames]
-        cheat = {take.names[j]: int(unseen[:, j].sum()) for j in c.roles.major(take) if unseen[:, j].any()}
-        return item("fail" if cheat else "pass", sum(cheat.values()), 0,
-                    f"unseen but marked as measured (joint: frames) {cheat}" if cheat
-                    else f"{int(low.sum())} joint-frames declared unseen: {listed}")
-    if low.any():
-        return item("pass", 0, 0, f"{int(low.sum())} joint-frames declared unseen: {listed}")
-    return unknown("every joint claims full confidence and there is no 2D file to check it "
-                   + str(take.meta.get("note", "")))
+    declared = f"{int(low.sum())} joint-frames declared unseen: {sorted({take.names[j] for j in np.flatnonzero(low.any(0))})}"
+    if not kp2d:
+        return unknown("no 2D file to check the confidence against; " + declared + " " + str(take.meta.get("note", "")))
+    warp = take.meta.get("clean", {}).get("warp")
+    source = np.round(warp).astype(int) if warp else np.arange(take.frames)
+    with np.load(kp2d, allow_pickle=False) as data:
+        rows = len(data["vis"])
+    if source.max() >= rows:
+        return unknown(f"the 2D file has {rows} frames, the take needs {int(source.max()) + 1}")
+    cheat, covered = _overclaimed(take, c.roles, kp2d, (np.arange(take.frames), source))
+    missing = [r for s in rig.SIDES for r in (f"{s}_{n}" for n in ("upper_arm", "forearm", "hand", "thigh", "shin", "foot"))
+               if r in c.roles and not covered[c.roles[r]]]
+    if claimed is not None:
+        if claimed.frames > rows:
+            return unknown(f"the 2D file has {rows} frames, the reading {claimed.frames}")
+        used = np.unique(np.minimum(source, claimed.frames - 1))
+        before, seen = _overclaimed(claimed, rig.Roles(claimed), kp2d, (used, used))
+        if not seen.any():
+            missing = missing or ["every joint of the reading"]
+        for name, n in before.items():
+            cheat[name] = max(n, cheat.get(name, 0))
+    if cheat:
+        return item("fail", sum(cheat.values()), 0, f"unseen but marked as measured (joint: frames) {cheat}")
+    if missing:
+        return unknown(f"the 2D file has no points for {missing}: joint names do not match")
+    return item("pass", 0, 0, declared + ("; checked against the reader's own confidence" if claimed is not None else ""))
 
 
 def run(take, kp2d=None, source=None, keys=(), glb=None, clip=None, mapping=None, contacts=None,
-        skeleton=None):
+        skeleton=None, claimed=None):
     """Return {"verdict": "PASS"|"FAIL"|"INCOMPLETE", "items": {name: item}}."""
     take.validate()
-    c = Context(take, mapping, contacts)
+    c = Context(take, mapping, contacts, skeleton or take.meta.get("skeleton") or glb)
     items = {"1_feet_still": check_slide(c), "2_ground": check_ground(c), "3_pops": check_pop(c),
              "4_jitter": check_jitter(c), "5_joints": check_joints(c, glb, clip, skeleton),
              "6_similarity": check_similarity(c, kp2d), "7_timing": check_timing(c, source, keys),
-             "8_weight": check_balance(c), "9_grip": check_grip(c, source), "10_honesty": check_honesty(c, kp2d)}
+             "8_weight": check_balance(c), "9_grip": check_grip(c, source), "10_honesty": check_honesty(c, kp2d, claimed)}
     states = [i["status"] for i in items.values()]
     overall = "FAIL" if "fail" in states else "INCOMPLETE" if "not-measurable" in states else "PASS"
     return {"verdict": overall, "frames": take.frames, "items": items}
@@ -434,6 +530,8 @@ def main(argv=None):
     ap.add_argument("--in-place", action="store_true", help="cycle on the spot: feet are judged on a moving ground")
     ap.add_argument("--contacts-from", help="take whose contacts are used (before/after comparisons)")
     a = ap.parse_args(argv)
+    if a.json:
+        check_target(a.json, a.take)
     keys = [tuple(int(v) for v in k.split(":")) for k in a.keys.split(",") if k]
     contacts = Motion.load(a.contacts_from).contacts if a.contacts_from else None
     take = Motion.load(a.take)

@@ -8,11 +8,25 @@ The same format holds the captured skeleton (stage "capture") and a game rig (st
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 
 import numpy as np
 
 CONTACTS = ("foot_l", "foot_r", "hand_l", "hand_r")
+
+REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+GAME = ("assets", "src")  # folders of the repository the studio never writes into
+
+
+def check_target(target, *sources) -> None:
+    """Raise ValueError when writing `target` would overwrite a source file or a game file."""
+    real = os.path.realpath(target)
+    if any(real == os.path.realpath(s) for s in sources):
+        raise ValueError(f"refusing to overwrite the input file: {target}")
+    for folder in GAME:
+        if (real + os.sep).lower().startswith((os.path.join(REPO, folder) + os.sep).lower()):
+            raise ValueError(f"refusing to write inside {folder}/ of the game: {target} (choose another folder)")
 
 
 @dataclass
@@ -61,6 +75,7 @@ class Motion:
     def save(self, path: str) -> None:
         """Write the take."""
         self.validate()
+        check_target(path)
         np.savez_compressed(path, fps=self.fps, names=np.array(self.names), parents=self.parents,
                             rest_pos=self.rest_pos, pos=self.pos, rot=self.rot, conf=self.conf,
                             contacts=self.contacts, keyposes=self.keyposes, meta=json.dumps(self.meta))

@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from ..motion import CONTACTS, Motion
+from ..motion import CONTACTS, Motion, check_target
 from . import gltf
 from .rig import load_rig, read_skeleton
 from .solve import spans
@@ -60,8 +60,8 @@ def export_clips(takes: dict, skeleton: str, out: str, keep: bool = False) -> di
 
 
 def _write_clips(takes: dict, skeleton: str, out: str, keep: bool) -> None:
-    if Path(out).resolve() == Path(skeleton).resolve():
-        raise ValueError("refusing to overwrite the skeleton file")
+    for target in (out, str(Path(out).with_suffix(".json"))):
+        check_target(target, skeleton)
     rig = read_skeleton(skeleton)
     if not takes or any(rig.names != t.names for t in takes.values()):
         raise ValueError("the take was not made for this skeleton (joint names differ)")

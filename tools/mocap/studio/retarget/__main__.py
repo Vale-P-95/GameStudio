@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-from ..motion import Motion
+from ..motion import Motion, check_target
 from . import body, constraints, metrics, phases
 from .clip import export_clips, export_glb, import_glb
 from .rig import load_rig
@@ -55,6 +55,7 @@ def main(argv: list[str]) -> None:
         clips = phases.cut(Motion.load(o.rig), rig, o.kind, phases.parse_knots(o.knots) if o.knots else None,
                            o.frames, o.takeoff, o.landing, not o.no_body)
         out = Path(o.out_dir)
+        check_target(out)
         out.mkdir(parents=True, exist_ok=True)
         for name, clip in clips.items():
             clip.save(str(out / f"{name}.npz"))

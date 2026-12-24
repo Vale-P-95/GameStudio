@@ -242,7 +242,10 @@ def cycle(take: Motion, rig: Rig, kind: str = "walk", knots: list | None = None)
         start, period = find_cycle(take, rig)
     part = sample(take, np.arange(start, start + period + 1))
     hips = rig.roles["hips"]
-    travel = part.pos[-1, hips] - part.pos[0, hips]
+    ground = part.pos[:, hips][:, [0, 2]]
+    if part.meta.get("root_path"):  # a take already on the spot keeps its travel here
+        ground = ground + np.array(part.meta["root_path"])
+    travel = ground[-1] - ground[0]  # [x, z]
     part = in_place(part, rig, linear=True)
 
     Q, off = kin.to_local(part)  # spread what is left of the difference over the cycle
@@ -269,11 +272,11 @@ def cycle(take: Motion, rig: Rig, kind: str = "walk", knots: list | None = None)
     q = (qa * Rotation.from_rotvec((qa.inv() * qb).as_rotvec() * np.repeat(t, J)[:, None])).as_quat()
     conf = closed.conf[a]
     contacts = closed.contacts[np.where(t < 0.5, a, b)]
-    path = np.outer(np.linspace(0, 1, out_frames), travel[[0, 2]])
+    path = np.outer(np.linspace(0, 1, out_frames), travel)
     meta = {k: v for k, v in closed.meta.items() if k != "source_frames"}
     meta.update(loop=True, in_place=True, root_path=np.round(path, 4).tolist(), cycle={
         "start": start, "period_frames": period, "captured_s": round(period / take.fps, 3),
-        "speed_m_s": round(float(np.linalg.norm(travel[[0, 2]]) / ((out_frames - 1) / take.fps)), 2)})
+        "speed_m_s": round(float(np.linalg.norm(travel) / ((out_frames - 1) / take.fps)), 2)})
     out = _rebuild(closed, kin.continuous(q.reshape(out_frames, J, 4)),
                    off[a] + (off[b] - off[a]) * t[:, None, None], conf=conf, contacts=contacts, meta=meta)
     return {GAITS[kind]: straighten_wrists(out, rig)}

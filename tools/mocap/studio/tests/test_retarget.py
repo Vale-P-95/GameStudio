@@ -286,6 +286,19 @@ class Retarget(unittest.TestCase):
         self.assertGreater(ahead[0], ahead.max() - 0.04, "frame 0 is the left foot forward")
         self.assertAlmostEqual(clip.meta["cycle"]["period_frames"], 24, delta=2)
 
+    def test_a_gait_cut_from_an_in_place_take_keeps_its_travel(self):
+        path = self.dir / "walk_in_place.glb"
+        skeleton(path)
+        rig = load_rig(str(path))
+        rig.roles.update({f"knuckle.{s}": -1 for s in "LR"})
+        speeds = []
+        for spot in (False, True):
+            take = retarget(walker(), rig, smooth=0, in_place=spot)
+            clip = phases.cut(take, rig, "walk", fix_body=False)["Gait_Walk"]
+            speeds.append(clip.meta["cycle"]["speed_m_s"])
+        self.assertGreater(speeds[0], 0.4)
+        self.assertAlmostEqual(speeds[1], speeds[0], delta=0.05)
+
     def test_hands_leave_the_body_and_nothing_stays_underground(self):
         path = self.dir / "body.glb"
         skeleton(path)
@@ -303,6 +316,56 @@ class Retarget(unittest.TestCase):
         fixed = body.fix(sunk, rig, caps)
         self.assertGreater(fixed.meta["body"]["before"]["under_ground_cm"], 5)
         self.assertLess(fixed.meta["body"]["after"]["under_ground_cm"], 1)
+
+    def test_body_correction_never_adds_a_snap(self):
+        path = self.dir / "snap.glb"
+        skeleton(path)
+        rig = load_rig(str(path))
+        inside = [{"type": "grip", "hand": "hand_l", "point": [0.02, 1.15, -0.02], "frames": [9, 10], "blend": 1}]
+        take = retarget(self.src, rig, inside, smooth=0)  # the hand dives through the chest in two frames
+        take.contacts[:, CONTACTS.index("hand_l")] = False
+        fixed = body.fix(take, rig)
+        added = turns(rig, fixed) - turns(rig, take)
+        self.assertLess(added.max(), body.STEP_DEG + 0.5)
+
+    def test_grip_eases_in_and_reports_what_it_cannot_reach(self):
+        path = self.dir / "ease.glb"
+        skeleton(path)
+        rig = load_rig(str(path))
+        src = performer(60)
+        free = retarget(src, rig, smooth=0)
+        for point in ([0.0, 3.0, 1.0], [0.3, 1.3, -0.6], [-0.6, 1.6, 0.0]):  # far, behind, across
+            take = retarget(src, rig, [{"type": "grip", "hand": "hand_r", "point": point, "frames": [20, 40],
+                                        "blend": 1}], smooth=0)
+            added = turns(rig, take) - turns(rig, free)
+            self.assertLess(added.max(), cons.STEP_DEG + 0.5, point)
+        report = retarget(src, rig, [{"type": "grip", "hand": "hand_r", "point": [0, 3.0, 1.0],
+                                      "frames": [20, 40]}], smooth=0).meta["grip_report"][0]
+        self.assertFalse(report["reachable"])
+        self.assertIn(30, report["unreachable_frames"])
+        self.assertGreater(report["reach_short_cm_max"], 50)
+
+    @unittest.skipUnless(WREN.exists() and WREN.stat().st_size > 1000, "needs the Wren model (git lfs)")
+    def test_fingers_follow_the_capture_only_where_the_hand_was_seen(self):
+        rig = load_rig(str(WREN))
+        src = performer(40)
+        bent = Rotation.from_euler("z", -60, degrees=True).as_matrix()  # the left index folds at its first joint
+        rot = Rotation.from_quat(src.rot.reshape(-1, 4)).as_matrix().reshape(src.frames, -1, 3, 3)
+        for n in ("2", "3", "4"):
+            j = src.index(f"LeftHandIndex{n}")
+            rot[:, j] = rot[:, src.index("LeftHandIndex1")] @ bent
+        src.rot = Rotation.from_matrix(rot.reshape(-1, 3, 3)).as_quat().reshape(src.frames, -1, 4)
+        j = rig.index("DEF-f_index.01.L")
+
+        def bend(take):
+            hand = Rotation.from_quat(take.rot[:, rig.roles["hand.L"]])
+            return np.degrees((hand.inv() * Rotation.from_quat(take.rot[:, j])).magnitude())
+
+        seen = bend(retarget(src, rig, smooth=0))
+        src.conf[:] = np.where(np.char.startswith(np.array(src.names), "LeftHandIndex"), 0.15, 1.0)
+        unseen = bend(retarget(src, rig, smooth=0))
+        self.assertGreater(seen.min(), 20)  # about 41 degrees in the capture, less the slack
+        np.testing.assert_allclose(unseen, abs(rig.fingers[j]), atol=0.1)
 
     def test_weapon_socket_and_second_hand_on_the_haft(self):
         _, rig, _ = self.run_on("weapon")
@@ -337,6 +400,16 @@ class Retarget(unittest.TestCase):
         np.testing.assert_allclose(profile["R"]["at"], v[9:], atol=1e-3)
         np.testing.assert_allclose(profile["R"]["axis"], -np.array(v[:9]).reshape(3, 3)[:, 2], atol=1e-3)
         self.assertIn("Vector3(%s, %s, 0.0)" % tuple(profile["L"]["at"][:2]), rig_code)
+
+
+def turns(rig, take):
+    """[T-1,6] degrees each arm joint turns against its parent from one frame to the next."""
+    joints = [rig.roles[f"{n}.{s}"] for n in ("upper_arm", "forearm", "hand") for s in "LR"]
+    out = []
+    for j in joints:
+        local = Rotation.from_quat(take.rot[:, take.parents[j]]).inv() * Rotation.from_quat(take.rot[:, j])
+        out.append(np.degrees((local[:-1].inv() * local[1:]).magnitude()))
+    return np.array(out).T
 
 
 def with_knuckles(rig, take):

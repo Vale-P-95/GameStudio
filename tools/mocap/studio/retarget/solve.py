@@ -13,11 +13,16 @@ from scipy.spatial.transform import Rotation
 from ..motion import CONTACTS, Motion
 from . import constraints as cons
 from .mathutil import slerp
-from .rig import SIDES, Rig
+from .rig import SIDES, Rig, finger_bone
 
 UP = np.array([0.0, 1.0, 0.0])
 FORWARD = np.array([0.0, 0.0, 1.0])
 SOURCE_SIDE = {"L": "Left", "R": "Right"}
+# rig finger family -> capture finger
+SOURCE_FINGER = {"thumb": "Thumb", "f_index": "Index", "f_middle": "Middle", "f_ring": "Ring", "f_pinky": "Pinky"}
+SEEN = 0.5  # capture confidence from which finger motion is believed
+FINGER_SLACK = 16.0  # degrees of measured bend already in the relaxed mesh (and MediaPipe's bias)
+FINGER_STEP = 10.0  # most a finger joint may move in a frame, degrees
 
 
 def unit(v: np.ndarray) -> np.ndarray:
@@ -100,6 +105,7 @@ class Solver:
         self.offset = np.array([rig.rest_pos[j] - rig.rest_pos[p] if p >= 0 else rig.rest_pos[j]
                                 for j, p in enumerate(rig.parents)])
         self.conf = np.zeros((self.T, self.J))
+        self.curls = {j: np.full(self.T, c) for j, c in rig.fingers.items()}  # [T] degrees
 
     # ---- helpers -----------------------------------------------------------------------------
     def si(self, name: str) -> int:
@@ -120,10 +126,11 @@ class Solver:
         for j, p in enumerate(self.rig.parents):
             if p >= 0 and not self.done[j]:
                 self.D[:, j] = self.D[:, p]
-                curl = self.rig.fingers.get(j)
-                if curl:
+                curl = self.curls.get(j)
+                if curl is not None:
                     R = self.rig.rest_rot[j]
-                    self.D[:, j] = self.D[:, p] @ (R @ Rotation.from_euler("x", curl, degrees=True).as_matrix() @ R.T)
+                    bend = Rotation.from_euler("x", curl[:, None], degrees=True).as_matrix()
+                    self.D[:, j] = self.D[:, p] @ (R @ bend @ R.T)
             if j == self.role("hips"):
                 pos[:, j] = hips
             elif p < 0:
@@ -394,6 +401,49 @@ class Solver:
             along = self.D[:, hand] @ (self.rig.rest_pos[knuckle] - self.rig.rest_pos[hand])
             self.D[:, hand] = wrist_line(line, along, degrees) @ self.D[:, hand]
 
+    # ---- fingers -----------------------------------------------------------------------------
+    def fingers(self) -> None:
+        """Relaxed curls from the profile; where the capture saw the hand, the bend of each of the
+        performer's finger joints instead, faded in and out."""
+        rest = self.src.rest_pos
+        for j, relaxed in self.rig.fingers.items():
+            family, k, side = finger_bone(self.rig.names[j])
+            if family not in SOURCE_FINGER:
+                continue
+            thumb = family == "thumb"
+            parts = ["1", "2", "3", "End"] if thumb else ["1", "2", "3", "4", "End"]
+            names = [f"{SOURCE_SIDE[side]}Hand{SOURCE_FINGER[family]}{n}" for n in parts]
+            # thumb.0k bends the capture's joint k against k-1 (the root stays relaxed);
+            # f_x.0k is the capture's phalanx k+1 against k (its first segment is in the palm)
+            at = k - 1 if thumb else k
+            if at < 1 or at + 1 >= len(names) or any(n not in self.src.names for n in names):
+                continue
+            a, b, c = (self.si(n) for n in names[at - 1:at + 2])
+            seen = self.src.conf[:, b] >= SEEN
+            if not seen.any():
+                continue
+            u, v = unit(self.S[:, a] @ (rest[b] - rest[a])), unit(self.S[:, b] @ (rest[c] - rest[b]))
+            still = np.arccos(np.clip(unit(rest[b] - rest[a]) @ unit(rest[c] - rest[b]), -1, 1))
+            bend = np.degrees(np.arccos(np.clip((u * v).sum(1), -1, 1)) - still) - FINGER_SLACK
+            bend = np.clip(bend * (0.6 if k == 3 else 1.0), -10.0, 70.0)
+            frames = np.arange(self.T)
+            bend = gaussian_filter1d(np.interp(frames, frames[seen], bend[seen]), 1.5, mode="nearest")
+            share = gaussian_filter1d(seen.astype(float), 2.5, mode="nearest")
+            curl = relaxed + share * (bend - relaxed)
+            for order in (range(1, self.T), range(self.T - 2, -1, -1)):
+                for f in order:
+                    before = curl[f - order.step]
+                    curl[f] = np.clip(curl[f], before - FINGER_STEP, before + FINGER_STEP)
+            self.curls[j] = curl
+            self.conf[:, j] = np.where(seen, self.src.conf[:, b], 0.0)
+
+    def close_fists(self, fist: dict) -> None:
+        """Close the fingers of a gripping hand; `fist`: side -> [T] 0..1."""
+        for j, closed in self.rig.grip_fingers.items():
+            side = finger_bone(self.rig.names[j])[2]
+            if side in fist:
+                self.curls[j] = self.curls[j] + fist[side] * (closed - self.curls[j])
+
     # ---- clean-up ----------------------------------------------------------------------------
     def limit_pops(self, degrees: float = 40.0) -> int:
         """Spread out single-frame snaps of the torso (limbs keep their contacts, grips and hinges)."""
@@ -431,6 +481,7 @@ def retarget(src: Motion, rig: Rig, constraints: list | None = None, in_place: b
     solver.arms()
     if gait:
         solver.align_wrists(rig.limits["wrist_line"])
+    solver.fingers()
     travel = solver.hip_path.copy()
     if in_place:  # the game moves the capsule: remove the ground path, keep height and sway
         rest = rig.rest_pos[rig.roles["hips"]]
@@ -441,6 +492,7 @@ def retarget(src: Motion, rig: Rig, constraints: list | None = None, in_place: b
     hips = solver.hip_path
     pos = solver.fk(hips)
     grips, pos = cons.apply(solver, pos, hips, constraints or [], travel - hips)
+    solver.close_fists(grips["fist"])
     popped = solver.limit_pops()
     pos = solver.fk(hips)
     points = cons.grip_points(solver, pos, grips)
@@ -453,7 +505,7 @@ def retarget(src: Motion, rig: Rig, constraints: list | None = None, in_place: b
         contacts[:, CONTACTS.index(f"foot_{side.lower()}")] = solver.pinned[side]
         contacts[:, CONTACTS.index(f"hand_{side.lower()}")] = grips["held"][side]
     for j, p in enumerate(rig.parents):  # bones that only follow are not "seen"
-        if not solver.done[j]:
+        if not solver.done[j] and j not in rig.fingers:
             solver.conf[:, j] = 0.0
     meta = dict(src.meta)
     meta.update({

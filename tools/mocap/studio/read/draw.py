@@ -6,7 +6,7 @@ import os
 import cv2
 import numpy as np
 
-from ..motion import Motion
+from ..motion import Motion, check_target
 from .build import frames_paths
 from .camera import project, robust_fit
 
@@ -60,4 +60,5 @@ def sheet(take_path: str, out: str, count: int = 8, columns: int = 4) -> None:
         cells.append(cell)
     while len(cells) % columns:
         cells.append(np.zeros_like(cells[0]))
+    check_target(out, take_path)
     cv2.imwrite(out, np.vstack([np.hstack(cells[i:i + columns]) for i in range(0, len(cells), columns)]))

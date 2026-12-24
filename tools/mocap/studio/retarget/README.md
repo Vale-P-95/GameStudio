@@ -24,7 +24,7 @@ python -m unittest tools.mocap.studio.tests.test_retarget
 | Busto, testa, spalle | rotazioni dell'attore; colonne con un altro numero di ossa vengono ripartite |
 | Gambe | IK verso bersagli in scala (passo sulla lunghezza della gamba, altezza su quella delle anche); ginocchio a cerniera |
 | Piedi | nei contatti la punta resta ferma; pianta mai sotto terra; il bacino si abbassa se la gamba non arriva |
-| Braccia | stesse direzioni dell'attore; gomito a cerniera, polso e torsione limitati, dita rilassate |
+| Braccia | stesse direzioni dell'attore; gomito a cerniera, polso e torsione limitati; dita: flessione misurata dove la cattura ha visto la mano (`conf` ≥ 0,5), altrimenti rilassate (`fingers`), chiuse sull'impugnatura (`grip_fingers`) |
 | Code, gonne, barbe, occhi, accessori | restano rigidi sul genitore (`rigid_bones` nel JSON) |
 
 ## Fasi del gioco (`phases`)
@@ -47,7 +47,7 @@ La scelta automatica delle andature non distingue camminata, corsa e scatto: la 
 ## Braccia nel corpo e terreno (`body`, attivo anche in retargeting e `phases`)
 
 Capsule ellittiche misurate dalla mesh (60° percentile, per non contare le falde del cappotto). Avambracci e mani
-vengono spinti fuori da busto, testa e gambe (oltre 1,5 cm, al massimo 12 cm di spostamento del polso); una mano
+vengono spinti fuori da busto, testa e gambe (oltre 1,5 cm, al massimo 12 cm di spostamento del polso; la correzione cambia di al più 12° a fotogramma per articolazione, quindi quello che non ci sta resta nel rapporto); una mano
 che impugna resta ferma e ruota solo il gomito. Sotto terra: le mani risalgono col braccio, per tutto il resto si
 alza il corpo (e i punti di presa con lui). `meta["body"]` riporta profondità prima e dopo. Non controlla braccio
 contro braccio, gamba contro gamba, abiti, né l'arma contro il corpo.
@@ -71,7 +71,9 @@ e `axis` orienta l'asta; il polso può piegarsi fino a 60°. Armi: `punt_pole`, 
 centro del palmo. In `two_hands` senza arma `axis` è dato a riposo e ruota con la mano che guida.
 
 Nel risultato `meta["grips"]` = `{"r": [[x,y,z] | null, ...]}` è dove deve stare il palmo, per il controllo (voce 9);
-`meta["grip_report"]` elenca le prese con errore (`ok` entro 2 cm) e scarto dell'asta. Sopravvivono a taglio in
+`meta["grip_report"]` elenca le prese con errore (`ok` entro 2 cm), scarto dell'asta e, se il bersaglio è
+fuori portata, `reachable: false` con `unreachable_frames` e `reach_short_cm_max` (il braccio si tende verso il punto).
+Ingresso, uscita e correzione non superano 15° a fotogramma per articolazione: oltre, impiegano più fotogrammi. Sopravvivono a taglio in
 fasi, `export` (nel `.json` accanto) e `import`. Nel gioco `HaftCarry` riposa comunque le braccia con le armi lunghe.
 
 ## Profili (`rigs/*.json`)

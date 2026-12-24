@@ -19,6 +19,7 @@ Uscita del controllo: 0 `PASS`, 1 `FAIL`, 2 `INCOMPLETE` (niente fallisce, qualc
 
 1. Tratti con confidenza sotto 0,3 (`--fill-below`): ricostruiti con una curva tra i fotogrammi visti; elencati
    in `meta["clean"]["filled"]`. La confidenza resta bassa: un tratto riempito non diventa "visto".
+   Le gambe non si riempiono mai nei fotogrammi in cui quel piede è in appoggio (il piede scivolerebbe).
 2. Scatti di uno o due fotogrammi che vanno e tornano e spiccano sul movimento intorno.
 3. `--loop`: chiude il ciclo (ultimo fotogramma = primo) e filtra con continuità ai bordi.
 4. Tremolio: filtro a fase zero solo dove il movimento è lento o incerto; fermo su pose chiave, impatti e appoggi;
@@ -26,10 +27,15 @@ Uscita del controllo: 0 `PASS`, 1 `FAIL`, 2 `INCOMPLETE` (niente fallisce, qualc
 5. `--keys sorgente:clip`: cambio di ritmo monotono.
 6. Limiti di gomiti, ginocchia e polsi (solo oltre il limite).
 7. Terreno piatto: toglie la deriva in altezza spostando tutto il corpo; tra gli appoggi interpola (i salti restano).
-8. Appoggi: ricavati da velocità e altezza di tallone, avampiede e punta.
+   La correzione è lisciata solo dentro ogni appoggio, mai a cavallo di uno stacco o di un atterraggio.
+8. Appoggi: quelli della presa in ingresso (letti sui pixel dal lettore) restano; si scarta solo un fotogramma
+   col piede a più di 15 cm dal terreno e non si accorciano. Solo se la presa non ne ha (o è un GEM grezzo)
+   sono ricavati da velocità e altezza del piede. `meta["clean"]["contacts_from"]`: `input` o `detected`.
+   Se la presa è su un `.glb` (`meta["skeleton"]`), la suola è quella della mesh (`mesh.py`), non i due punti
+   delle ossa: lo stivale di Wren sporge di 2 cm dietro il tallone e di 7 cm oltre l'avampiede.
 9. Peso nelle pose ferme: bacino riportato sopra i piedi (margine 8 cm, al massimo 10 cm di correzione).
 10. Piedi bloccati con IK a due ossa; il bacino scende al massimo di 5 cm; la gamba non viene mai tesa oltre
-    il 98,5% (un appoggio che lo richiederebbe è considerato finito) né piegata al contrario.
+    il 98,5% (un appoggio ricavato che lo richiederebbe è considerato finito) né piegata al contrario.
 
 11. Impugnature: le braccia tornano con IK sui punti di `meta["grips"]` (solo nei fotogrammi di
     `meta["grip_report"]`); la mano tiene il suo orientamento. Scrive `meta["grip_targets"]` ed errore in cm.
@@ -41,11 +47,13 @@ Ogni passo ha il suo `--no-...` (`dejitter`, `despike`, `limits`, `ground`, `fee
 Si dichiarano con `--skid piede:primo:ultimo` (fotogrammi della presa in ingresso, inclusi) o con
 `meta["skids"] = [{"foot": "l", "frames": [30, 55]}]`. In quei fotogrammi il piede resta a terra ma conserva
 il suo percorso, e il controllo non lo conta come scivolamento (lo scrive nel dettaglio della voce 1).
+Il controllo esenta solo le sbandate dichiarate.
 
 In automatico (`skid.py`) si riconosce solo il caso netto: almeno 0,2 s, piede oltre 0,2 m/s per almeno 10 cm,
 in linea retta, nella direzione del corpo, con il corpo sopra 0,5 m/s che rallenta di almeno il 20%. Lo
 scivolamento da cattura somiglia a una sbandata, quindi i casi dubbi restano bloccati: vanno dichiarati. Le
-sbandate trovate così sono segnate `auto` e vanno guardate a occhio.
+sbandate trovate così sono segnate `auto`: la pulizia le lascia scorrere, ma il controllo le giudica come
+appoggi (per esentarle vanno dichiarate).
 
 ## Controllo delle articolazioni
 

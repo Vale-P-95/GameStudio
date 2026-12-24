@@ -14,8 +14,12 @@
   "spine": ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"],
   "neck": ["DEF-neck"],
   "fingers": {
-    "f_index": [12, 22, 10], "f_middle": [18, 28, 14], "f_ring": [24, 34, 18],
-    "f_pinky": [30, 38, 20], "thumb": [0, 15, 12]
+    "f_index": [-6, -2, 0], "f_middle": [-5, 0, 0], "f_ring": [-4, 2, 1],
+    "f_pinky": [-3, 4, 2], "thumb": [0, 0, 0]
+  },
+  "grip_fingers": {
+    "f_index": [35, 55, 35], "f_middle": [42, 62, 40], "f_ring": [46, 66, 42],
+    "f_pinky": [50, 68, 44], "thumb": [0, 25, 30]
   },
   "sockets": {
     "R": {"at": [-0.028, 0.042, 0.0], "axis": [0.0, 0.4695, 0.8829]},

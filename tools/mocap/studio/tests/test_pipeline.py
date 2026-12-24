@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.mocap.studio import pipeline
+from tools.mocap.studio import from_gem, pipeline
 from tools.mocap.studio.motion import Motion
 from tools.mocap.studio.tests.test_retarget import performer, skeleton
 
@@ -94,6 +94,24 @@ class Chain(unittest.TestCase):
         self.assertNotIn("| braccio destro |", report)
         self.assertEqual(result["items"]["7_timing"]["status"], "not-measurable")
 
+    def test_an_output_folder_inside_the_game_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "refusing"):
+            pipeline.run(pipeline.Settings(str(self.video), str(pipeline.REPO / "assets" / "zz_test"),
+                                           character=str(self.skeleton)), reader=fake_reader)
+
+    def test_the_chain_fails_a_reader_that_claims_what_it_did_not_see(self):
+        def liar(settings, work):
+            out = fake_reader(settings, work)
+            take = Motion.load(str(out))
+            take.conf[:] = 1.0  # the 2D file still says the left arm was not shown
+            take.save(str(out))
+            return out
+
+        options = pipeline.Settings(str(self.video), str(self.dir / "out"), character=str(self.skeleton))
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = pipeline.run(options, reader=liar)
+        self.assertEqual(result["items"]["10_honesty"]["status"], "fail", result["items"]["10_honesty"])
+
     def test_keys_with_loop_is_refused(self):
         with self.assertRaises(ValueError):
             self.run_chain(keys=((0, 0),), loop=True)
@@ -105,6 +123,69 @@ class Chain(unittest.TestCase):
         self.assertEqual(a.skids[0]["foot"], "l")
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(pipeline.main(["missing.mp4", "o"]), pipeline.BROKEN)
+
+
+def gem_npz(path: Path, times: np.ndarray, **extra) -> None:
+    """A raw extract.py result: a performer walking and swinging, photographed at `times`."""
+    names = ["Root", *from_gem.PARENT_OF]
+    joints = len(names) - 1
+    rest = np.random.default_rng(0).uniform(0.1, 1.7, (joints, 3))
+    swing = np.sin(2 * np.pi * 0.7 * times)
+    pos = rest[None] + np.stack([1.5 * times, 0.2 * swing, 0 * times], 1)[:, None]
+    transforms = np.tile(np.eye(4), (len(times), joints + 1, 1, 1))
+    np.savez(path, names=np.array(names), rest_P=rest, rest_T=transforms[0], cam_P=pos, cam_T=transforms, **extra)
+
+
+class FrameRate(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.dir = Path(folder.name)
+
+    def steadiness(self, take: Motion) -> np.ndarray:
+        """Speed of the hips along the walk, ends left out."""
+        return np.diff(take.pos[:, take.index("Hips"), 0])[5:-5] * 30
+
+    def test_a_take_made_from_repeated_frames_is_retimed(self):
+        shown = np.floor(np.arange(151) * 0.8 + 0.5) / 24  # what ffmpeg fps=30 makes of 24 fps
+        gem_npz(self.dir / "old.npz", shown)
+        take = from_gem.load(str(self.dir / "old.npz"))
+        self.assertEqual((take.frames, take.fps), (151, 30.0))
+        self.assertEqual(take.meta["retimed"]["period"], 5)
+        self.assertGreater(take.meta["retimed"]["lag_before"], 0.8)
+        self.assertLess(abs(take.meta["retimed"]["lag_after"]), 0.3)
+        self.assertLess(np.abs(np.abs(self.steadiness(take)) - 1.5).max(), 0.1)
+
+    def test_an_old_converted_take_is_repaired_once(self):
+        shown = np.floor(np.arange(151) * 0.8 + 0.5) / 24
+        gem_npz(self.dir / "old.npz", shown)
+        pulse, from_gem.pulse = from_gem.pulse, lambda pos: None
+        try:
+            from_gem.convert(str(self.dir / "old.npz")).save(str(self.dir / "motion.npz"))
+        finally:
+            from_gem.pulse = pulse
+        take = from_gem.load(str(self.dir / "motion.npz"))
+        self.assertIn("retimed", take.meta)
+        self.assertIs(from_gem.repair(take), take)
+
+    def test_true_frames_are_put_on_the_30_fps_clock(self):
+        gem_npz(self.dir / "new.npz", np.arange(121) / 24, sample_fps=np.float64(24.0))
+        take = from_gem.load(str(self.dir / "new.npz"))
+        self.assertEqual((take.frames, take.fps), (151, 30.0))
+        self.assertNotIn("retimed", take.meta)
+        self.assertLess(np.abs(np.abs(self.steadiness(take)) - 1.5).max(), 0.01)
+
+    def test_a_video_that_stutters_by_itself_is_retimed(self):
+        step = np.tile([1.1, 1.1, 1.0, 0.8], 30)
+        gem_npz(self.dir / "new.npz", np.r_[0, np.cumsum(step)] / 24, sample_fps=np.float64(24.0))
+        take = from_gem.load(str(self.dir / "new.npz"))
+        self.assertEqual(take.meta["retimed"]["period"], 4)
+        self.assertLess(np.abs(np.abs(self.steadiness(take)) - 1.5).max(), 0.1)
+
+    def test_a_steady_take_is_left_alone(self):
+        gem_npz(self.dir / "clean.npz", np.arange(151) / 30)
+        take = from_gem.load(str(self.dir / "clean.npz"))
+        self.assertNotIn("retimed", take.meta)
 
 
 class Helpers(unittest.TestCase):

@@ -156,14 +156,29 @@ func _run() -> void:
 	var y: float = origin.y + line.ROW_H * 4.5
 	await _drag(Vector2(origin.x + line._x(10), y), Vector2(origin.x + line._x(70), y))
 	check(p.frame == 70, "trascinare sulla linea del tempo scorre (fotogramma %d)" % p.frame)
+	# una posa non scavalca le vicine: la prova usa il vuoto più largo tra le pose chiave
+	var at := 0
+	var gap := 0
+	for i in range(1, p.corr.keys.size()):
+		var width: int = p.corr.keys[i][1] - p.corr.keys[i - 1][1]
+		if width > gap:
+			gap = width
+			at = p.corr.keys[i - 1][1] + width / 2 - 3
+	check(gap >= 14, "spazio per la prova: %d fotogrammi tra due pose" % gap)
+	p.set_frame(at)
 	p.add_key()
-	var key: int = p.corr.key_at(70)
+	var key: int = p.corr.key_at(at)
 	var key_y: float = origin.y + line.ROW_H * 1.5
-	await _drag(Vector2(origin.x + line._x(70), key_y), Vector2(origin.x + line._x(76), key_y))
-	check(p.corr.keys[key][1] == 76 and is_equal_approx(p.corr.source_of(76), 70.0), "trascinare un rombo ritempora (%d)" % p.corr.keys[key][1])
-	await _drag(Vector2(origin.x + line._x(76), key_y), Vector2(origin.x + line._x(72), key_y), MOUSE_BUTTON_LEFT, true)
-	check(p.corr.keys[key][1] == 72, "Maiusc+trascina sposta il segno (%d)" % p.corr.keys[key][1])
+	await _drag(Vector2(origin.x + line._x(at), key_y), Vector2(origin.x + line._x(at + 6), key_y))
+	check(p.corr.keys[key][1] == at + 6 and is_equal_approx(p.corr.source_of(at + 6), at),
+			"trascinare un rombo ritempora (%d)" % p.corr.keys[key][1])
+	await _drag(Vector2(origin.x + line._x(at + 6), key_y), Vector2(origin.x + line._x(at + 2), key_y), MOUSE_BUTTON_LEFT, true)
+	check(p.corr.keys[key][1] == at + 2, "Maiusc+trascina sposta il segno (%d)" % p.corr.keys[key][1])
 	p.undo()
+	p.undo()
+	p.set_frame(at + 1)
+	p.add_key()
+	check(line._key_under(line._x(at + 1)) == p.corr.key_at(at + 1), "rombi sovrapposti: si prende il più vicino")
 	p.undo()
 	p.undo()
 	var last: int = p.corr.keys.size() - 1

@@ -76,18 +76,30 @@ func _draw() -> void:
 	draw_line(Vector2(_x(panel.frame), 0), Vector2(_x(panel.frame), size.y), Color(1.0, 0.3, 0.3), 2.0)
 
 
+## Il rombo più vicino a `x` (entro 8 px): con pose fitte più rombi si sovrappongono.
+func _key_under(x: float) -> int:
+	var best := -1
+	var near := 8.0
+	for i in panel.corr.keys.size():
+		var d := absf(_x(panel.corr.keys[i][1]) - x)
+		if d <= near:
+			best = i
+			near = d
+	return best
+
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			var p: Vector2 = event.position
 			if p.y >= ROW_H and p.y < ROW_H * 2:
-				for i in panel.corr.keys.size():
-					if absf(_x(panel.corr.keys[i][1]) - p.x) <= 8:
-						_drag_span = maxf(1.0, panel.total_frames() - 1)
-						_drag_key = i
-						scrubbed.emit(panel.corr.keys[i][1])
-						key_drag_started.emit(i)
-						return
+				var i := _key_under(p.x)
+				if i >= 0:
+					_drag_span = maxf(1.0, panel.total_frames() - 1)
+					_drag_key = i
+					scrubbed.emit(panel.corr.keys[i][1])
+					key_drag_started.emit(i)
+					return
 			_scrubbing = true
 			scrubbed.emit(_frame(p.x))
 		else:

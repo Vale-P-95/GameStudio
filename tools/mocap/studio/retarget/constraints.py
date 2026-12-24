@@ -27,7 +27,10 @@ import json
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from .mathutil import slerp
+from .mathutil import rate_limit, slerp, unwrapped
+
+# most a constraint may turn one arm joint, on top of the take, from one frame to the next
+STEP_DEG = 15.0
 
 # The weapons Wren carries (src/resources/weapons/*.tres): family and metres between the two
 # hands on the haft (HaftCarry.SPREAD for poles; None = one hand).
@@ -99,6 +102,7 @@ def apply(solver, pos: np.ndarray, hips: np.ndarray, items: list[dict], removed:
     rig, T = solver.rig, solver.T
     held = {s: np.zeros(T, bool) for s in ("L", "R")}
     report = []
+    fist = {}  # side -> [T] how closed the fingers are
     goals = {s: np.full((T, 3), np.nan) for s in ("L", "R")}  # where the gripping point must be
     offsets = {s: np.zeros(3) for s in ("L", "R")}
     haft = {s: np.zeros((T, 3)) for s in ("L", "R")}
@@ -165,22 +169,31 @@ def apply(solver, pos: np.ndarray, hips: np.ndarray, items: list[dict], removed:
         target = np.broadcast_to(target, (T, 3))
 
         a, b, *_ = solver.arms_rest[side]
-        error = np.zeros(T)
         _, roll = solver.arm_data[side]
         chest = rig.spine[-1] if rig.spine else rig.roles["hips"]
-        relaxed = np.array([0.6 if side == "L" else -0.6, -0.7, -0.45])  # elbow down, out and back
-        previous = None
+        sign = 1.0 if side == "L" else -1.0
+        relaxed = np.array([0.6 * sign, -0.7, -0.45])  # elbow down, out and back
         limits = dict(rig.limits)
         if weapon:  # a fist round a haft bends further than a free hand (wren_motion_check: 65)
             rig.limits["wrist_swing"] = max(limits["wrist_swing"], limits["grip_wrist_swing"])
-        for f in np.flatnonzero(w > 0):
+        chain = (upper, fore, hand)
+        above = (int(rig.parents[upper]), upper, fore)
+        free_D = solver.D[:, list(chain)].copy()
+        parent_D = solver.D[:, above[0]] if above[0] >= 0 else np.tile(np.eye(3), (T, 1, 1))
+        base = [parent_D, free_D[:, 0], free_D[:, 1]]
+        free_local = [p.transpose(0, 2, 1) @ free_D[:, k] for k, p in enumerate(base)]
+        # 1. the arm that fully obeys, on every frame the constraint touches, warm started
+        active = np.flatnonzero(w > 0)
+        full = free_D.copy()
+        previous, D3 = None, None
+        for f in active:
             previous = roll[f] if previous is None else previous
             goal = target[f]
             shoulder = pos[f, upper]
             bend = solver.D[f, chest] @ relaxed
-            free_D = solver.D[f, [upper, fore, hand]].copy()
-            Dh = free_D[2]
-            D3 = Dh
+            spare = solver.D[f, chest] @ np.array([sign, 0.0, 0.0])
+            Dh = free_D[f, 2]
+            D3 = Dh if D3 is None else D3
             forearm = pos[f, hand] - pos[f, fore]
             for _ in range(20):  # the wrist limit depends on the forearm: settle both
                 if aim is not None:
@@ -191,6 +204,8 @@ def apply(solver, pos: np.ndarray, hips: np.ndarray, items: list[dict], removed:
                 u = to / max(np.linalg.norm(to), 1e-9)
                 dist = np.clip(np.linalg.norm(to), abs(a - b) + 1e-4, (a + b) * 0.9995)
                 p = bend - u * (bend @ u)
+                q = spare - u * (spare @ u)  # takes over where the elbow hint runs along the arm
+                p = p + q * max(0.0, 0.5 - np.linalg.norm(p))
                 p = p / max(np.linalg.norm(p), 1e-9)
                 ca = np.clip((a * a + dist * dist - b * b) / (2 * a * dist), -1, 1)
                 mid = shoulder + u * a * ca + p * a * np.sqrt(1 - ca * ca)
@@ -198,23 +213,43 @@ def apply(solver, pos: np.ndarray, hips: np.ndarray, items: list[dict], removed:
                                                      -p, Dh, previous)
                 D3 = slerp(D3, new, 0.6)  # damped, or the wrist limit can oscillate
                 forearm = D2 @ solver.offset[hand]
-            previous = angle
-            D3 = new
-            mid = shoulder + D1 @ solver.offset[fore]
-            error[f] = np.linalg.norm(mid + D2 @ solver.offset[hand] + D3 @ off - goal)
-            for j, start, end in zip((upper, fore, hand), free_D, (D1, D2, D3)):
-                solver.D[f, j] = slerp(start, end, w[f])  # in and out of the grip in rotation space
-            if w[f] < 1:  # halfway between two elbow planes: make it a hinge again
-                D1, D2, D3 = solver.D[f, [upper, fore, hand]]
-                *again, previous = solver.pose_arm(side, f, D1 @ solver.offset[fore], D2 @ solver.offset[hand],
-                                                   D1 @ np.array([0.0, 0.0, 1.0]), D3, previous)
-                solver.D[f, [upper, fore, hand]] = again
+            previous, D3 = angle, new
+            full[f] = D1, D2, new
+        # 2. in and out of it as a share of each joint's turn (the elbow stays a hinge), never
+        #    faster than STEP_DEG a frame: a longer way in takes more frames, outside the range
+        full_local = [p.transpose(0, 2, 1) @ full[:, k]
+                      for k, p in enumerate([parent_D, full[:, 0], full[:, 1]])]
+        out_D = parent_D
+        for k, j in enumerate(chain):
+            turn = np.zeros((T, 3))
+            if len(active):
+                lo, hi = active[0], active[-1] + 1
+                turn[lo:hi] = unwrapped(full_local[k][lo:hi] @ free_local[k][lo:hi].transpose(0, 2, 1))
+            delta = Rotation.from_rotvec(turn * w[:, None]).as_matrix()
+            step = np.radians(STEP_DEG)
+            rate_limit(delta, step, range(first, last + 1))
+            rate_limit(delta, step, range(last, first - 1, -1))
+            rate_limit(delta, step, range(last, T))
+            rate_limit(delta, step, range(first, -1, -1))
+            out_D = out_D @ delta @ free_local[k]
+            solver.D[:, j] = out_D
         rig.limits = limits
+        if kind != "surface":  # a palm laid on a surface stays open
+            fist[side] = np.maximum(fist.get(side, 0.0), w)
+        error, short = np.zeros(T), np.zeros(T)
+        for f in range(first, last + 1):
+            D1, D2, new = solver.D[f, list(chain)]
+            mid = pos[f, upper] + D1 @ solver.offset[fore]
+            error[f] = np.linalg.norm(mid + D2 @ solver.offset[hand] + new @ off - target[f])
+            short[f] = max(np.linalg.norm(target[f] - new @ off - pos[f, upper]) - (a + b), 0.0)
         pos = solver.fk(hips)
         held[side][first:last + 1] = True
         worst = float(error[first:last + 1].max() * 100)
         entry = {"type": kind, "hand": f"hand_{side.lower()}", "frames": [first, last],
-                 "palm_error_cm_max": round(worst, 2), "ok": worst <= 2.0}
+                 "palm_error_cm_max": round(worst, 2), "ok": worst <= 2.0,
+                 "reachable": bool(short.max() <= 0.01),
+                 "unreachable_frames": [int(k) for k in np.flatnonzero(short > 0.01)],
+                 "reach_short_cm_max": round(float(short.max()) * 100, 1)}
         if weapon:
             entry["weapon"] = weapon
         if aim is not None:
@@ -225,7 +260,7 @@ def apply(solver, pos: np.ndarray, hips: np.ndarray, items: list[dict], removed:
         if kind != "surface":
             goals[side][first:last + 1] = target[first:last + 1]
             offsets[side] = off
-    return {"held": held, "report": report, "goals": goals, "offsets": offsets}, pos
+    return {"held": held, "report": report, "goals": goals, "offsets": offsets, "fist": fist}, pos
 
 
 def grip_points(solver, pos: np.ndarray, grips: dict) -> dict:
