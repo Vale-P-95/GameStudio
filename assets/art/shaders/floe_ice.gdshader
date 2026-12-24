@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/floe_triplanar.gdshaderinc"
 
 uniform sampler2D ice_albedo : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D ice_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -23,25 +24,19 @@ void vertex() {
 	facing = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
-vec4 three_ways(sampler2D map, vec3 p, vec3 share) {
-	return texture(map, p.zy) * share.x + texture(map, p.xz) * share.y + texture(map, p.xy) * share.z;
-}
-
 void fragment() {
 	vec3 normal = normalize(facing);
 	vec3 share = pow(abs(normal), vec3(6.0));
 	share /= share.x + share.y + share.z;
 	vec3 p = -at / metres;
+	vec3 dx = dFdx(p);
+	vec3 dy = dFdy(p);
 	// The veins seen a little under the surface slide as the eye moves: depth inside the ice.
 	vec3 eye = normalize(at - CAMERA_POSITION_WORLD);
-	vec4 top = three_ways(ice_albedo, p, share);
-	vec4 deep = three_ways(ice_albedo, (-at - eye * 0.35) / (metres * 1.9) + 0.43, share);
-	vec2 map_x = texture(ice_normal, p.zy).rg - 0.5;
-	vec2 map_z = texture(ice_normal, p.xy).rg - 0.5;
-	vec2 map_y = texture(ice_normal, p.xz).rg - 0.5;
-	vec3 bump = vec3(0.0, map_x.g, map_x.r) * share.x
-			+ vec3(map_z.r, map_z.g, 0.0) * share.z
-			+ vec3(map_y.r, 0.0, map_y.g) * share.y;
+	vec4 top = three_ways(ice_albedo, p, dx, dy, share);
+	vec3 q = (-at - eye * 0.35) / (metres * 1.9) + 0.43;
+	vec4 deep = three_ways(ice_albedo, q, dFdx(q), dFdy(q), share);
+	vec3 bump = three_bumps(ice_normal, p, dx, dy, share);
 	vec3 tex = mix(top.rgb, deep.rgb, 0.4);
 	vec3 detail = clamp(tex / mean, vec3(0.3), vec3(2.6));
 	vec3 base = COLOR.rgb * mix(vec3(1.0), detail, 0.55);

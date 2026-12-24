@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/floe_triplanar.gdshaderinc"
 
 uniform sampler2D grain_albedo : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D grain_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -32,20 +33,16 @@ void fragment() {
 	vec3 share = pow(abs(normal), vec3(6.0));
 	share /= share.x + share.y + share.z;
 	vec3 p = -at / metres;
-	vec2 limb = vec2(UV.y * 16.0, UV.x * 4.0 / metres);
-	vec3 tex = texture(grain_albedo, p.zy).rgb * share.x
-			+ texture(grain_albedo, p.xz).rgb * share.y
-			+ texture(grain_albedo, p.xy).rgb * share.z;
+	vec3 dx = dFdx(p);
+	vec3 dy = dFdy(p);
+	// Bark reads along the limb alone, bone from the three sides: never both.
+	vec3 tex;
 	if (along_uv) {
-		tex = texture(grain_albedo, limb).rgb;
+		tex = texture(grain_albedo, vec2(UV.y * 16.0, UV.x * 4.0 / metres)).rgb;
+	} else {
+		tex = three_ways(grain_albedo, p, dx, dy, share).rgb;
 	}
 	float detail = clamp(dot(tex, vec3(0.2126, 0.7152, 0.0722)) / mean, 0.35, 2.2);
-	vec2 map_x = texture(grain_normal, p.zy).rg - 0.5;
-	vec2 map_z = texture(grain_normal, p.xy).rg - 0.5;
-	vec2 map_y = texture(grain_normal, p.xz).rg - 0.5;
-	vec3 bump = vec3(0.0, map_x.g, map_x.r) * share.x
-			+ vec3(map_z.r, map_z.g, 0.0) * share.z
-			+ vec3(map_y.r, 0.0, map_y.g) * share.y;
 	if (along_uv) {
 		// The furrows of the bark as relief, from the slope of its own shade on screen.
 		vec3 across = dFdx(VERTEX);
@@ -57,6 +54,7 @@ void fragment() {
 		vec3 slope = sign(area) * (dFdx(deep) * r1 + dFdy(deep) * r2);
 		NORMAL = normalize(abs(area) * NORMAL - slope);
 	} else {
+		vec3 bump = three_bumps(grain_normal, p, dx, dy, share);
 		NORMAL = normalize((VIEW_MATRIX * vec4(normalize(normal + bump * relief), 0.0)).xyz);
 	}
 	ALBEDO = COLOR.rgb * mix(1.0, detail, strength) * gain;
