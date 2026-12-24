@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cmjhfc4eemxcu"
+path="res://.godot/imported/adaptive_shading.glsl-9e84d782e79e0b64bece84f1f8c50eee.res"
+
+[deps]
+
+source_file="res://src/rendering/adaptive_shading.glsl"
+dest_files=["res://.godot/imported/adaptive_shading.glsl-9e84d782e79e0b64bece84f1f8c50eee.res"]
+
+[params]
+
