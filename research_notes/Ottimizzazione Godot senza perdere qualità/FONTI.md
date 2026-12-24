@@ -939,6 +939,15 @@ Usate da `docs/tech/tecniche-nuove-rendering-2026-12.md`. Tipo di fonte fra pare
 - GodotGrass (codice MIT). https://github.com/2Retr0/GodotGrass
 - Impostori ottagonali per Godot (codice; licenza da verificare). https://github.com/SIsilicon/Godot-Octahedral-Impostors
 
+### Scelta di cosa disegnare fatta dalla scheda grafica (24/12/2026)
+Base del setaccio delle istanze, [docs/tech/setaccio-istanze.md](../../docs/tech/setaccio-istanze.md).
+
+- GPU-Driven Rendering Pipelines, Haar e Aaltonen (SIGGRAPH 2015): scelta per istanza e profondità del fotogramma prima, usata in Assassin's Creed Unity. https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf
+- Unity URP, GPU occlusion culling (manuale): la stessa idea come funzione di serie. https://docs.unity3d.com/Manual/urp/gpu-culling.html
+- Unity URP, GPU Resident Drawer (manuale). https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-resident-drawer.html
+- Godot 4.7.2, sorgente del disegno (licenza MIT): livello di dettaglio unico per MultiMesh, comandi indiretti, conteggio dei triangoli. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+- Godot 4.7.2, parametri per istanza degli shader (licenza MIT): due nomi nella stessa casella si sovrascrivono senza avviso. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/instance_uniforms.cpp
+
 ### Fisica ed effetti
 - Interactive Wind and Vegetation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1026036/Interactive-Wind-and-Vegetation-in
 - Wind Simulation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1025972/Wind-Simulation-in-God-of
