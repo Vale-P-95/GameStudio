@@ -106,8 +106,10 @@ func _ready() -> void:
 		var eye: Array = spec["eye"]
 		var target: Array = spec["target"]
 		views[spec["name"]] = [
-			Vector3(eye[0], eye[1], eye[2]), Vector3(target[0], target[1], target[2]),
-			float(spec.get("fov", 62.0)), String(spec.get("light", "plains_morning"))
+			Vector3(eye[0], eye[1], eye[2]),
+			Vector3(target[0], target[1], target[2]),
+			float(spec.get("fov", 62.0)),
+			String(spec.get("light", "plains_morning"))
 		]
 	if args.size() < 2:
 		wanted = PackedStringArray(views.keys())
