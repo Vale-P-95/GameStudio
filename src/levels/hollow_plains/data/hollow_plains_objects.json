@@ -207,6 +207,8 @@
   "cloth_posts": {"kit": "cloth_posts", "steps": [18, 45], "shape": "", "size": [4.8, 1.6, 1.0], "collide": "kit", "visible_to": 220, "shadow": true},
   "orchard_fruit": {"kit": "orchard_fruit", "steps": [25, 70], "shape": "", "size": [6.0, 6.0, 6.0], "collide": "none", "visible_to": 130, "shadow": false},
   "orchard_tree": {"shape": "", "size": [0.8, 3.0, 0.8], "collide": "box", "visible_to": 900, "shadow": true, "tree": {"model": ["tree_oak_a", "tree_oak_b"], "atlas": "oak", "scale": 0.7, "leaf_tint": "#F0D888", "visible_to": 900}},
+  "cave_cliff": {"kit": "cave_cliff", "steps": [45, 120], "shape": "", "size": [46, 16, 14], "collide": "kit", "visible_to": 900, "shadow": true},
+  "stone_arch": {"kit": "stone_arch", "steps": [200, 450], "shape": "", "size": [110, 70, 30], "collide": "none", "visible_to": 3200, "shadow": false},
   "tree_gold": {"shape": "", "size": [0.9, 4.0, 0.9], "collide": "box", "visible_to": 1100, "shadow": true, "tree": {"model": ["tree_oak_a", "tree_oak_great_a", "tree_oak_tall_a", "tree_oak_b", "tree_oak_bent_a", "tree_oak_tall_b", "tree_oak_a", "tree_oak_small_a"], "atlas": "oak", "scale": 1.4, "leaf_tint": "#FFCC70", "visible_to": 1100}},
   "boulder": {"shape": "", "size": [1.4, 0.9, 1.4], "collide": "box", "visible_to": 400, "shadow": true, "model": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A89684", "deep": "#6E5C58", "lichen": "#BDAE72", "dust": "#A98460"}},
   "toll_gate": {"kit": "toll_gate", "steps": [45, 110], "shape": "", "size": [10.48, 4.47, 3.16], "collide": "kit", "visible_to": 600, "shadow": true},

@@ -155,6 +155,8 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 
 Dalla tavola concept 133 (approvata il 23/12): al centro dell'aia sta una fontana asciutta con bacili di rame ossidato, attorno gli alberi da frutto del villaggio con la frutta caduta, una pergola con i teli e le funi con i panni lungo la via.
 
+Dalla tavola concept 134: sulla sponda est del torrente secco, poco a nord dell'attraversamento (226, -78), la parete di arenaria con le case nella roccia: grotte ad arco su tre quote, ballatoi di assi, scale a pioli, una grotta col focolare acceso, e un arco di roccia lontano a nord.
+
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
 | Edificio | Sotto | Accesso |
 | --- | --- | --- |
