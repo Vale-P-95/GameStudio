@@ -53,6 +53,8 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
 | Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
+| Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
+| Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -227,6 +229,24 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** nelle prove 2D e 3D differiscono sugli arti di 8-26 gradi (mediana): la profondità da una sola camera è debole.
 - **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
 - **Licenze e tecniche complete:** `docs/tech/studio-animazione-licenze.md` (PR 687). Le clip vanno dichiarate nel modulo IA di Steam.
+
+### Acqua viva
+- **Stato:** in prova (solo scena separata).
+- **Problema:** l'acqua del gioco ha tre onde da formula e cerchi disegnati: non reagisce davvero.
+- **Come funziona:** la scheda grafica simula le onde in una finestra che segue il giocatore; rive e rocce le fanno rimbalzare, i corpi fanno scie, la schiuma nasce e viene trasportata.
+- **Come si usa:** nodo `LivingWater`; vedi il README.
+- **Misurato:** cloud: 5 controlli numerici superati. Millisecondi sul PC **non misurati** (stima 0,3-0,6 ms).
+- **Limiti:** un solo livello d'acqua, niente cascate o fiumi in pendenza.
+- **Dove sta:** `prototypes/atmosfera-viva/acqua/`.
+
+### Meteo vivo
+- **Stato:** in prova (solo scena separata).
+- **Problema:** nuvole, ombre e pioggia sono indipendenti: piove ovunque con qualunque cielo.
+- **Come funziona:** una mappa del tempo di 4 km simulata sulla scheda grafica dice dove sono le nubi; cielo, ombre, cortine di pioggia, suolo bagnato, pozzanghere e arcobaleno leggono quella.
+- **Come si usa:** nodo `WeatherField`, con comandi per le scene di storia; vedi il README.
+- **Misurato:** cloud: 7 controlli superati; nella scena di prova pesa quasi quanto il resto. Millisecondi sul PC **non misurati**, probabilmente oltre 0,8 ms.
+- **Limiti:** la mappa si ripete ogni 4 km; pioggia anche sotto i tetti; bordi delle nubi da rifinire.
+- **Dove sta:** `prototypes/atmosfera-viva/meteo/`, ricerche in `docs/ricerche/acqua-cielo-meteo/`.
 
 ## Strumenti per misurare e controllare
 
