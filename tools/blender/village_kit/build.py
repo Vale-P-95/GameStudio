@@ -79,6 +79,7 @@ for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "c
 CEDAR_WEST = {**CHARCOAL, **HERBALIST, **SHOP_HERB, **SHOP_RESIN, **SHOP_WHET, **CORNER_COLLIERS, **CORNER_SPRING, **FLORA_WEST}   # nuclei di Cedar Deep
 ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumerate(CEDAR_WEST)})
 ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
+exec(compile(open(f"{HERE}/eight_zones.py").read(), "eight_zones.py", "exec"), globals())   # Eight Vales, in coda
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
