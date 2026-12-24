@@ -947,3 +947,17 @@ Base del setaccio delle istanze, [docs/tech/setaccio-istanze.md](../../docs/tech
 - Unity URP, GPU Resident Drawer (manuale). https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-resident-drawer.html
 - Godot 4.7.2, sorgente del disegno (licenza MIT): livello di dettaglio unico per MultiMesh, comandi indiretti, conteggio dei triangoli. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
 - Godot 4.7.2, parametri per istanza degli shader (licenza MIT): due nomi nella stessa casella si sovrascrivono senza avviso. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/instance_uniforms.cpp
+
+### Fisica ed effetti
+- Interactive Wind and Vegetation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1026036/Interactive-Wind-and-Vegetation-in
+- Wind Simulation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1025972/Wind-Simulation-in-God-of
+- Responsive Real-Time Grass Rendering for General 3D Scenes, Jahrmann e Wimmer (articolo, 2017). https://www.cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG/JAHRMANN-2017-RRTG-draft.pdf
+- Creating Interactive Grass in Unreal Engine 4, Kodeco (guida). https://www.kodeco.com/6314-creating-interactive-grass-in-unreal-engine-4?page=1
+- Snow Deformation (blog tecnico, 2025). https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html
+- Unity, six-way lighting per il fumo (blog tecnico). https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph
+- Unity 6, urti nel VFX Graph (discussione ufficiale). https://discussions.unity.com/t/unity-6-collision-improvements-in-vfx-graph/1557951
+- Godot, urti delle particelle 3D (manuale). https://docs.godotengine.org/ja/4.4/tutorials/3d/particles/collision.html
+- Small Steps in Physics Simulation, Macklin e altri (articolo, 2019). https://diglib.eg.org/handle/10.1145/3309486-3340247
+- Position-Based Simulation Methods (dispense Eurographics 2017). https://animation.rwth-aachen.de/media/papers/2017-EG-CourseNotes.pdf
+- Velvet, stoffa XPBD su GPU (codice; licenza da verificare). https://github.com/vitalight/Velvet
+- Unreal, Fluid Simulation overview (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/fluid-simulation-in-unreal-engine---overview

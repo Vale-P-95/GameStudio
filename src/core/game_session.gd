@@ -88,6 +88,7 @@ func _ready() -> void:
 	controls.load_saved()
 	graphics.load_saved()
 	graphics.apply_window(get_window())
+	add_child(AutoGraphicsDriver.new(graphics))
 	accessibility.load_assist()
 	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():
