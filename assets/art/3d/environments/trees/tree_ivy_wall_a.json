@@ -1,0 +1,25 @@
+{
+ "name": "tree_ivy_wall_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2484,
+   "bytes": 198884
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 866,
+   "bytes": 70292
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 112,
+   "bytes": 11032
+  }
+ ],
+ "size_m": [
+  3.46,
+  0.47,
+  3.43
+ ]
+}

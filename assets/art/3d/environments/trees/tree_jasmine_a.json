@@ -1,0 +1,25 @@
+{
+ "name": "tree_jasmine_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1536,
+   "bytes": 104308
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 560,
+   "bytes": 36604
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 140,
+   "bytes": 11996
+  }
+ ],
+ "size_m": [
+  1.76,
+  0.96,
+  1.47
+ ]
+}

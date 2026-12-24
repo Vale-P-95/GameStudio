@@ -1,0 +1,25 @@
+{
+ "name": "tree_cornflower_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1992,
+   "bytes": 114816
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 678,
+   "bytes": 42120
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 104,
+   "bytes": 7632
+  }
+ ],
+ "size_m": [
+  0.89,
+  0.38,
+  0.84
+ ]
+}

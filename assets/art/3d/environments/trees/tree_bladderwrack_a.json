@@ -1,0 +1,25 @@
+{
+ "name": "tree_bladderwrack_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1010,
+   "bytes": 45080
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 492,
+   "bytes": 25252
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 246,
+   "bytes": 14892
+  }
+ ],
+ "size_m": [
+  0.78,
+  0.33,
+  0.69
+ ]
+}

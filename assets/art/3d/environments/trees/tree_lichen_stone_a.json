@@ -1,0 +1,25 @@
+{
+ "name": "tree_lichen_stone_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1538,
+   "bytes": 60452
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 390,
+   "bytes": 18876
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 112,
+   "bytes": 6640
+  }
+ ],
+ "size_m": [
+  1.24,
+  0.63,
+  0.24
+ ]
+}

@@ -51,7 +51,9 @@ func test_dressing_lines_exist() -> void:
 	for rule: Dictionary in rules["rules"]:
 		assert_bool(rule.has("bush") or rule.has("grass") or rule.has("stone")).is_true()
 		if rule.has("near"):
-			assert_bool(lines.has(rule["near"]["line"])).is_true()
+			# "paths" is ScatterSource's name for the layout's roads and trails.
+			var line: String = rule["near"]["line"]
+			assert_bool(line == "paths" or lines.has(line)).is_true()
 
 
 func test_every_place_is_on_the_ice() -> void:

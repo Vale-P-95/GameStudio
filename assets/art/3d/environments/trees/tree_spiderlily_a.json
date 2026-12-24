@@ -1,0 +1,25 @@
+{
+ "name": "tree_spiderlily_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1824,
+   "bytes": 97004
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 504,
+   "bytes": 33876
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 144,
+   "bytes": 11228
+  }
+ ],
+ "size_m": [
+  1.09,
+  1.1,
+  1.18
+ ]
+}
