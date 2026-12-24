@@ -109,7 +109,7 @@ def objects(ground, shore, bluff, paths):
     spot = lambda along, side=0.0: (root[0] + out_to[0] * along + out_to[1] * side, root[1] + out_to[1] * along - out_to[0] * side)
     for i in range(coast.JETTY_PARTS):
         put("floe_jetty_300", spot(1.2 + 3 * i), yaw, y=SHELF, zone="jetty")
-    put("floe_jetty_end", spot(1.2 + 3 * coast.JETTY_PARTS + 1.2), yaw, y=SHELF, zone="jetty")
+    put("floe_jetty_end", spot(1.2 + 3 * coast.JETTY_PARTS), yaw, y=SHELF, zone="jetty")
     put("floe_umiak", spot(6.2, 3.4), yaw + 90, y=SEA - 0.28, zone="jetty")
     put("floe_kayak", spot(8.4, -2.7), yaw + 84, y=SEA - 0.16, zone="jetty")
     for along in range(0, 18, 3):

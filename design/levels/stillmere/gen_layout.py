@@ -719,6 +719,120 @@ def village_crafts(h, taken):
     return out
 
 
+# ------------------------------------------------- luoghi d'insieme (tavole 96-99)
+# (nome, centro cercato, membri): membro = (pezzo, destra, avanti verso la strada, rotazione, suolo, indispensabile)
+PLACE_SETS = (
+    ("torbiera", (-30.0, 268.0), (
+        ("marsh_peat_hut", 0.0, 0.0, 0.0, "land", True),
+        ("marsh_peat_stack", -5.6, 1.6, 20.0, "land", True),
+        ("marsh_peat_stack", 5.4, 2.2, -35.0, "land", False),
+        ("marsh_peat_stack", 6.4, -2.4, 75.0, "land", False),
+        ("marsh_eel_rack", -5.2, 6.0, 10.0, "land", False),
+        ("marsh_peat_bank", -8.5, -3.0, 90.0, "land", False),
+        ("marsh_tool_rack", 3.6, 5.4, -15.0, "land", False),
+        ("marsh_lamp_crook", 1.6, 7.6, 180.0, "land", False),
+    )),
+    ("capanne", (262.0, 214.0), (
+        ("marsh_round_hut", 0.0, 0.0, 0.0, "land", True),
+        ("marsh_round_hut", -9.5, -3.0, 25.0, "land", True),
+        ("marsh_round_hut", 9.0, -5.5, -30.0, "land", False),
+        ("marsh_round_hut", -3.0, -11.0, 8.0, "land", False),
+        ("marsh_cook_pot", -3.8, 5.2, 0.0, "land", False),
+        ("marsh_drying_line", 6.2, 2.4, -60.0, "land", False),
+        ("marsh_basket_stack", -7.0, 2.2, 40.0, "land", False),
+        ("marsh_wattle", 5.0, -11.5, 0.0, "land", False),
+        ("marsh_wattle", -11.0, -9.0, 70.0, "land", False),
+        ("marsh_lamp_crook", 2.2, 6.4, 180.0, "land", False),
+    )),
+    ("chiusa", (120.0, 222.0), (
+        ("marsh_peat_hut", 0.0, 0.0, 0.0, "land", True),
+        ("marsh_sluice", -7.5, 2.5, 0.0, "bank", True),
+        ("marsh_net_frame", -5.4, 2.5, 30.0, "land", False),
+        ("marsh_basket_stack", 4.8, 2.6, 0.0, "land", False),
+        ("marsh_wattle", 5.8, -2.5, 80.0, "land", False),
+        ("marsh_lamp_crook", -2.0, 6.0, 180.0, "land", False),
+    )),
+    ("campanile", (-112.0, -84.0), (
+        ("marsh_bell_tower", 0.0, 0.0, 0.0, "water", True),
+        ("marsh_pier_4", 0.0, 6.0, 0.0, "deck", False),
+        ("marsh_pier_4", 0.3, 10.0, 4.0, "deck", False),
+        ("marsh_pier_4", 1.4, 16.5, 16.0, "deck", False),
+        ("marsh_old_posts", -5.0, 4.0, 30.0, "water", False),
+        ("marsh_old_posts", 5.5, 11.0, -60.0, "water", False),
+        ("marsh_hull_ribs", -6.5, -3.5, 50.0, "water", False),
+        ("marsh_candle_raft", 4.0, 5.0, 0.0, "float", False),
+        ("marsh_candle_raft", -3.0, 13.0, 40.0, "float", False),
+    )),
+)
+PLACE_HALF = {"marsh_peat_hut": 4.0, "marsh_round_hut": 3.0, "marsh_bell_tower": 3.5, "marsh_pier_4": 1.5}
+
+
+def places(h, taken):
+    """Capanno del torbaiolo, villaggio di capanne tonde, casa della chiusa e campanile nella palude."""
+    spots = placed_spots()
+    solid = [(p["x"], p["z"], 3.0) for p in taken] + [(x, z, r - 1.0) for x, z, r in spots]
+    roads = [np.array(v["pts"], float) for v in PATHS.values()]
+
+    def nearest_road(x, z):
+        best = (1e9, x, z + 1.0)
+        for pts in roads:
+            a, b = pts[:-1], pts[1:]
+            d = b - a
+            t = np.clip(((np.array([x, z]) - a) * d).sum(1) / (d * d).sum(1), 0.0, 1.0)
+            q = a + d * t[:, None]
+            gap = np.hypot(*(q - (x, z)).T)
+            i = int(gap.argmin())
+            if gap[i] < best[0]:
+                best = (float(gap[i]), float(q[i][0]), float(q[i][1]))
+        return best
+
+    def fits(piece, x, z, ground):
+        y = sample_height(h, x, z) - WATER_Y
+        half = PLACE_HALF.get(piece, 1.2)
+        if ground == "land":
+            if y < 0.2 or nearest_road(x, z)[0] < half + 1.6:
+                return False
+            if max(abs(sample_height(h, x + half / 2, z) - sample_height(h, x - half / 2, z)),
+                   abs(sample_height(h, x, z + half / 2) - sample_height(h, x, z - half / 2))) > 0.45:
+                return False
+        elif ground == "bank":
+            if not -1.0 <= y <= 0.35:
+                return False
+        elif not -2.2 <= y <= -0.15:
+            return False
+        return all(math.hypot(x - a, z - b) >= r + half for a, b, r in solid)
+
+    out = []
+    rings = [(0.0, 0.0)] + [(r * math.cos(k * math.pi / 12), r * math.sin(k * math.pi / 12))
+                            for r in range(4, 81, 4) for k in range(24)]
+    for name, (cx, cz), members in PLACE_SETS:
+        for ox, oz in rings:
+            x0, z0 = cx + ox, cz + oz
+            _, rx, rz = nearest_road(x0, z0)
+            yaw = math.degrees(math.atan2(rx - x0, rz - z0))
+            c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            found, missing = [], False
+            for piece, right, fwd, turn, ground, needed in members:
+                x, z = x0 + right * c + fwd * s, z0 - right * s + fwd * c
+                if fits(piece, x, z, ground):
+                    y = dict(deck=0.47, float=WATER_Y, water=WATER_Y - 0.05, bank=WATER_Y).get(
+                        ground, sample_height(h, x, z) - 0.05)
+                    found.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2),
+                                      yaw=round(yaw + turn, 2), sy=1.0, solid=ground != "float",
+                                      lift=0.0, pitch=0.0, doors=[]))
+                elif needed:
+                    missing = True
+                    break
+            if not missing and len(found) >= (len(members) * 2 + 2) // 3:
+                out += found
+                solid += [(p["x"], p["z"], PLACE_HALF.get(p["piece"], 1.2)) for p in found]
+                print("luogo", name, "a", round(x0), round(z0), "pezzi", len(found))
+                break
+        else:
+            print("luogo", name, "senza posto")
+    return out
+
+
 # ------------------------------------------------------------ suolo mosso
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src",
                         "levels", "stillmere", "data")
@@ -1258,7 +1372,7 @@ def main():
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + scenery_pieces(h, built + crafts)), f, indent=1)
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + (spots_ := places(h, built + crafts)) + scenery_pieces(h, built + crafts + spots_)), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)
