@@ -1,0 +1,44 @@
+"""python -m tools.mocap.studio.clean <in.npz> <out.npz> [options]"""
+import argparse
+import json
+
+from ..motion import Motion
+from .pipeline import Options, apply_visibility, clean
+
+
+def pairs(text):
+    """"12:10,30:26" -> ((12, 10), (30, 26)): source frame : clip frame."""
+    return tuple(tuple(int(v) for v in item.split(":")) for item in text.split(",") if item)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m tools.mocap.studio.clean", description=__doc__)
+    ap.add_argument("input")
+    ap.add_argument("output")
+    ap.add_argument("--loop", action="store_true", help="the take is one cycle (last frame = first)")
+    ap.add_argument("--in-place", action="store_true", help="cycle on the spot: the ground moves")
+    ap.add_argument("--keys", type=pairs, default=(), help="time warp, source:clip[,source:clip...]")
+    ap.add_argument("--keyposes", default="", help="frames to protect from smoothing, comma separated")
+    ap.add_argument("--kp2d", help="2D reader file: unseen joints lose confidence")
+    ap.add_argument("--fill-below", type=float, default=0.3)
+    ap.add_argument("--map", help="preset (soma, wren) or JSON file role:joint")
+    for name in ("dejitter", "despike", "limits", "ground", "feet", "balance"):
+        ap.add_argument(f"--no-{name}", action="store_true")
+    a = ap.parse_args(argv)
+    take = Motion.load(a.input)
+    if a.keyposes:
+        take.keyposes = __import__("numpy").array([int(v) for v in a.keyposes.split(",")])
+    if a.kp2d:
+        take = apply_visibility(take, a.kp2d, a.map)
+    opt = Options(loop=a.loop, in_place=a.in_place, keys=a.keys, fill_below=a.fill_below, mapping=a.map,
+                  **{n: not getattr(a, f"no_{n}") for n in ("dejitter", "despike", "limits", "ground", "feet", "balance")})
+    out = clean(take, opt)
+    out.save(a.output)
+    report = dict(out.meta["clean"])
+    report.pop("warp", None)
+    report["filled"] = len(report["filled"])
+    print(json.dumps(report))
+
+
+if __name__ == "__main__":
+    main()

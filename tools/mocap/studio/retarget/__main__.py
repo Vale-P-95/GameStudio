@@ -1,0 +1,62 @@
+"""Command line. See README.md.
+
+python -m tools.mocap.studio.retarget capture.npz skeleton.glb rig.npz [options]
+python -m tools.mocap.studio.retarget export rig.npz skeleton.glb out.glb [--name N] [--keep]
+python -m tools.mocap.studio.retarget import clip.glb rig.npz [--clip NAME]
+"""
+import argparse
+import json
+import sys
+
+from ..motion import Motion
+from . import constraints, metrics
+from .clip import export_glb, import_glb
+from .rig import load_rig
+from .solve import retarget
+
+
+def main(argv: list[str]) -> None:
+    command = argv[0] if argv and argv[0] in ("export", "import") else "retarget"
+    args = argv[1:] if command != "retarget" else argv
+    p = argparse.ArgumentParser(prog=f"python -m tools.mocap.studio.retarget {command}")
+    if command == "export":
+        for a in ("rig", "skeleton", "out"):
+            p.add_argument(a)
+        p.add_argument("--name", default="", help="animation name (default: file name)")
+        p.add_argument("--keep", action="store_true", help="keep the skeleton's other animations")
+        o = p.parse_args(args)
+        info = export_glb(Motion.load(o.rig), o.skeleton, o.out, o.name, o.keep)
+        print(json.dumps({k: info[k] for k in ("name", "frames", "duration")}))
+    elif command == "import":
+        p.add_argument("glb")
+        p.add_argument("out")
+        p.add_argument("--clip", default="")
+        p.add_argument("--profile")
+        o = p.parse_args(args)
+        take = import_glb(o.glb, o.clip, profile=o.profile)
+        take.save(o.out)
+        print(json.dumps({"frames": take.frames, "clip": take.meta["clip"]}))
+    else:
+        for a in ("capture", "skeleton", "out"):
+            p.add_argument(a)
+        p.add_argument("--profile", help="JSON rig profile")
+        p.add_argument("--constraints", help="JSON grips and contacts")
+        p.add_argument("--in-place", action="store_true", help="remove the ground path (game loops)")
+        p.add_argument("--smooth", type=float, default=0.8, help="low-pass of the capture, in frames")
+        o = p.parse_args(args)
+        src = Motion.load(o.capture)
+        rig = load_rig(o.skeleton, o.profile)
+        take = retarget(src, rig, constraints.load(o.constraints) if o.constraints else None,
+                        o.in_place, o.smooth)
+        report = metrics.measure(take, rig, src)
+        take.meta["metrics"] = report
+        take.save(o.out)
+        print(json.dumps({"profile": rig.profile, **{k: take.meta[k] for k in (
+            "scale", "height_scale", "travel_m", "pelvis_drop_cm_max", "ankle_unreached_cm_max",
+            "pops_smoothed", "grips")}, **report}))
+
+
+try:
+    main(sys.argv[1:])
+except (ValueError, FileNotFoundError) as error:
+    sys.exit(f"error: {error}")
