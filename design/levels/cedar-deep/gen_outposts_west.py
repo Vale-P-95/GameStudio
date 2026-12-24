@@ -48,6 +48,21 @@ NEW = {
     "skunk_cabbage": (1.4, 0.8, 1.2, False, False, 60),
     "bark_slabs": (1.7, 0.5, 1.2, False, False, 60),
     "wild_ginger": (0.9, 0.4, 0.8, False, False, 45),
+    # secondo giro: arredi dell'erbolaria, rio, piattaforma, attrezzi e muri
+    "herb_fence": (2.7, 0.7, 0.6, False, True, 90),
+    "herb_lamp": (1.1, 2.1, 0.7, False, True, 110),
+    "herb_barrels": (2.0, 1.2, 1.1, False, True, 90),
+    "herb_steps": (3.1, 1.0, 2.8, False, True, 110),
+    "herb_dry_fence": (3.5, 1.8, 0.9, False, True, 110),
+    "herb_mossrocks": (2.6, 0.6, 2.0, False, True, 160),
+    "cascade": (4.4, 2.4, 8.6, False, True, 220),
+    "tree_platform": (5.1, 6.5, 3.8, False, True, 300),
+    "tools_collier": (2.1, 1.5, 1.1, False, True, 90),
+    "tools_resin": (1.9, 1.1, 0.8, False, True, 90),
+    "tools_herb": (1.9, 1.7, 0.7, False, True, 90),
+    "fence_twisted": (2.1, 1.4, 0.5, False, True, 110),
+    "wall_logs": (2.1, 1.2, 0.8, False, True, 110),
+    "wall_stone_moss": (2.1, 0.9, 0.8, False, True, 110),
 }
 
 # Sentieri stretti fra i nuclei; l'ultimo scende agli apicoltori del thread gemello.
@@ -86,6 +101,7 @@ THINGS = [
     # l'erbolaria con la sorgente
     ("herb_house", (-200.0, 466.0), 35, 0.6),
     ("spring_pool", (-188.0, 466.0), 0, 0.6),
+    ("cascade", None, 0, 0.6),  # alle spalle della pozza
     ("healing_bench", (-183.0, 470.0), -65, 0.4),
     ("mortar_stump", (-191.0, 471.0), 0, 0.4),
     ("herb_stand", (-197.0, 474.0), 60, 0.5),
@@ -114,6 +130,27 @@ THINGS = [
     ("spring_store", (-185.0, 459.0), 10, 0.5),
     ("herb_pots", (-193.0, 468.5), 0, 0.4),
     ("herb_pots", (-196.0, 459.0), 40, 0.5),
+    # arredi dell'erbolaria (tavola estensione 4)
+    ("herb_steps", (-178.0, 466.0), -25, 0.6),
+    ("herb_barrels", (-205.0, 473.0), 40, 0.5),
+    ("herb_dry_fence", (-205.0, 478.0), 60, 0.5),
+    ("herb_fence", (-197.0, 482.0), 5, 0.4),
+    ("herb_fence", (-192.0, 482.5), -8, 0.4),
+    ("herb_lamp", (-184.0, 478.0), -30, 0.5),
+    ("herb_lamp", (-180.0, 470.0), 40, 0.5),
+    ("herb_mossrocks", (-182.0, 463.0), 70, 0.6),
+    ("herb_mossrocks", (-195.0, 457.0), -20, 0.6),
+    # piattaforma sull'albero del campo, attrezzi e muri (tavole estensione 3 e 5, dettagli 2 e 5)
+    ("tree_platform", (-197.0, 420.0), -25, 1.4),
+    ("tools_collier", (-211.0, 436.0), 20, 0.5),
+    ("tools_resin", (-194.0, 445.0), -40, 0.5),
+    ("tools_herb", (-172.0, 463.0), -30, 0.5),
+    ("wall_logs", (-229.0, 420.0), 90, 0.6),
+    ("wall_logs", (-229.0, 422.0), 90, 0.6),
+    ("fence_twisted", (-221.0, 439.0), 35, 0.6),
+    ("fence_twisted", (-199.0, 438.0), -40, 0.6),
+    ("wall_stone_moss", (-210.0, 477.0), 70, 0.6),
+    ("wall_stone_moss", (-172.0, 473.0), -55, 0.6),
     # flora
     ("skunk_cabbage", (-184.0, 461.0), 0, 0.5),
     ("skunk_cabbage", (-192.0, 459.0), 120, 0.6),
@@ -177,8 +214,17 @@ def main():
     lines = [p for p in PATHS.values()]
     objects, taken, report = [], [], []
     trodden = [list(c) for c in CLEAR]
-    for name, (wx, wz), yaw, tolerance in THINGS:
+    for name, spot, yaw, tolerance in THINGS:
+        wx, wz = spot or (0.0, 0.0)
         k = "forest_" + name
+        if name == "cascade":
+            pool = next(o for o in objects if o["k"] == "forest_spring_pool")
+            cx, cz = pool["x"], pool["z"] - 6.0
+            objects.append({"k": k, "x": cx, "y": round(pool["y"] - 0.35, 2), "z": round(cz, 2), "yaw": 0, "zone": "west"})
+            taken.append((cx, cz, 3.6))
+            trodden.append([cx, round(cz, 1), 5.0])
+            report.append((name, cx, round(cz, 1), pool["y"], 0.0))
+            continue
         w, _, d = (kinds.get(k) or old[k])["size"]
         r = 0.42 * math.hypot(w, d)
         best = None
@@ -211,7 +257,7 @@ def main():
                  "visible_to": 1100},
         "shape": "", "size": [1.9, 34, 1.9], "collide": "trunk", "visible_to": 1100, "shadow": True,
     }
-    objects += [dict(o, k="forest_resin_trunk") for o in objects if o["k"] == "forest_resin_cedar"]
+    objects += [dict(o, k="forest_resin_trunk") for o in objects if o["k"] in ("forest_resin_cedar", "forest_tree_platform")]
 
     at = {o["k"]: o for o in objects}
     pool, kiln = at["forest_spring_pool"], at["forest_charcoal_kiln"]
@@ -228,6 +274,14 @@ def main():
             [kiln["x"] + 0.8, kiln["z"] + 2.0, 0.8, "#FF8A3A", 2.2, 7.0],
             [at["forest_collier_hut"]["x"], at["forest_collier_hut"]["z"] + 1.0, 2.3, "#FFB45A", 1.8, 7.0],
             [at["forest_herb_house"]["x"] + 0.8, at["forest_herb_house"]["z"] + 1.4, 2.3, "#FFB45A", 1.8, 7.0],
+            # luci calde locali delle tavole: botteghe, piattaforma, lanterne; cielo e luce generale restano
+            *[[at[f"forest_{n}"]["x"], at[f"forest_{n}"]["z"] + 1.2, 2.0, "#FFAE55", 1.6, 6.5]
+              for n in ("whet_shop", "resin_shop", "herb_shop")],
+            [at["forest_tree_platform"]["x"], at["forest_tree_platform"]["z"] + 2.4, 5.6, "#FFB45A", 2.0, 9.0],
+            [kiln["x"] - 4.0, kiln["z"] + 6.0, 2.6, "#FF9A45", 1.4, 11.0],
+            [pool["x"] - 3.0, pool["z"] + 3.0, 2.4, "#FFC070", 1.2, 9.0],
+            *[[o["x"], o["z"], 1.6, "#FFB45A", 1.6, 6.0]
+              for o in objects if o["k"] in ("forest_lantern_post", "forest_herb_lamp")],
         ],
         "pois": [{"id": "C12a", "name": "Herbalist's Spring", "zone": "West Cedars", "phase": "L", "kind": "rest",
                   "x": pool["x"] + 4.0, "y": pool["y"], "z": pool["z"] + 3.0, "r": 6, "quests": [], "dialogue": [],
