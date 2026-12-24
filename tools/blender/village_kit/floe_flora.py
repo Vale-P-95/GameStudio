@@ -77,7 +77,7 @@ def floe_cotton_grass(R):
         ball(mb, R, top+Vector((0, 0, .035)), R.uniform(.045, .065), '#F4F2EC', 1.25, L3(9, 7, 5), .18, 0)
         for j in range(L3(26, 8, 0)): v = Vector((R.gauss(0, 1), R.gauss(0, 1), R.gauss(.2, 1))).normalized(); lam(mb, top+Vector((0, 0, .035))+v*.035, v, R.uniform(.03, .055), .006, hx('#FFFDF6'), 1.3)
     return mb, []
-def grass_tuft(kind):
+def fl_grass_tuft(kind):
     def go(R):
         """Ciuffo alto 0,8 m di fili lunghi e ricurvi (a = paglia d'oro, b = verde azzurro)."""
         mb = MB(); cols = ('#C89C48', '#E0BC6C', '#A87E38', '#EED494') if kind == 'a' else ('#4E8486', '#6AA09C', '#3C6A74', '#A8BC8C')
@@ -101,7 +101,7 @@ def floe_fungus_log(R):
     """Ramo caduto di 1,8 m, legato con un osso, coperto di funghi a mensola e di funghetti azzurri."""
     mb = MB(); axis = [(-.9, .05, .13), (-.3, -.03, .17), (.35, .02, .16), (.9, .0, .22)]; woody(mb, R, axis, .17, .12, '#968974', n=12, groove=.24, twist=.6, frost=.6, tip=False)
     for x, y in ((-.55, .02), (.62, .0)): woody(mb, R, [(x, y, .2), (x+.12, y+.14, .34), (x+.30, y+.20, .46)], .06, .008, n=7)
-    painted(mb, M_BONE, lambda: bone(mb, R, [(-.20, -.26, .30), (-.02, -.02, .36), (.16, .22, .30)], (.055, .032, .050), TUSK, seg=L3(4, 2, 1))); lash(mb, (-.03, 0, .2), (1, 0, 0), .19, 3, .022)
+    painted(mb, M_BONE, lambda: bone(mb, R, [(-.20, -.26, .30), (-.02, -.02, .36), (.16, .22, .30)], (.055, .032, .050), TUSK, seg=L3(4, 2, 1))); fl_lash(mb, (-.03, 0, .2), (1, 0, 0), .19, 3, .022)
     B = ('#4A7CA8', '#7CB0D0', '#B8DCE8', '#E8F4F4', '#C8D8D8', '#A8B8B8')
     for x, sg, z, r in ((.10, -1, .22, .17), (.24, -1, .15, .14), (.40, -1, .24, .11), (-.45, -1, .20, .13), (-.60, 1, .18, .10), (.55, 1, .20, .15), (.70, -1, .15, .09)): cap(mb, R, (x, sg*.13, z), r, r*.28, B, -.12*sg, sg*90, True)
     for i, (x, y, h, r) in enumerate(((.28, .08, .34, .11), (.40, .14, .24, .08), (.50, .06, .17, .06), (-.66, -.14, .20, .07), (-.74, -.10, .12, .045), (.18, .12, .16, .05))):
@@ -128,4 +128,4 @@ def floe_blossom_cushion(R):
     for i in range(2): snow_heap(mb, R, R.uniform(-.5, .5), R.choice((-.4, .4)), .18, .13, .05, R.uniform(0, 180))
     blade(mb, R, (0, 0, -.1), .03, .01, 0, 0, 1, 1.); return mb, []
 FLOE_FLORA = {n_: no_skirt(f_) for n_, f_ in (("floe_frost_flowers", floe_frost_flowers), ("floe_shrub_blue", shrub('a')), ("floe_shrub_sage", shrub('b')), ("floe_lichen_red", lichen('a')), ("floe_lichen_gold", lichen('b')), ("floe_berry_bush", floe_berry_bush),
-                                                  ("floe_cotton_grass", floe_cotton_grass), ("floe_tuft_gold", grass_tuft('a')), ("floe_tuft_sage", grass_tuft('b')), ("floe_fungus_log", floe_fungus_log), ("floe_moss_mound", floe_moss_mound), ("floe_blossom_cushion", floe_blossom_cushion))}
+                                                  ("floe_cotton_grass", floe_cotton_grass), ("floe_tuft_gold", fl_grass_tuft('a')), ("floe_tuft_sage", fl_grass_tuft('b')), ("floe_fungus_log", floe_fungus_log), ("floe_moss_mound", floe_moss_mound), ("floe_blossom_cushion", floe_blossom_cushion))}

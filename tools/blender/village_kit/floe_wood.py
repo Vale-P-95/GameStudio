@@ -36,7 +36,7 @@ def fur_charm(mb, R, p, s=1.):
     cord(mb, [p+Vector((0, 0, .10*s)), p+Vector((0, 0, -.04*s))], .06*s, '#4A3424')
     for sg in (-1, 1): cord(mb, [p+Vector((sg*.04*s, -.14*s, .02)), p+Vector((sg*.09*s, -.17*s, -.55*s)), p+Vector((sg*.07*s, -.16*s, -.95*s))], .016*s, '#4A3424')
     painted(mb, M_BONE, lambda: bone(mb, R, [p+Vector((0, -.18*s, -.66*s)), p+Vector((0, -.19*s, -.78*s)), p+Vector((0, -.18*s, -.90*s))], (.02*s, .045*s, .015*s), TUSK, seg=3))
-def lash(mb, c, axis, r, k=5, rr=.035, col='#5A4330'):
+def fl_lash(mb, c, axis, r, k=5, rr=.035, col='#5A4330'):
     """Fasciatura di strisce di cuoio attorno a un asse qualunque, con due giri incrociati."""
     if C.lod == 2: return
     c = Vector(c); d = Vector(axis).normalized(); a_ = d.orthogonal().normalized(); b_ = d.cross(a_); m = L3(22, 12, 8)
@@ -73,9 +73,9 @@ def floe_tusk_arch(R):
         for i in range(L3(6, 4, 2)):
             a = 6.28*(i+R.uniform(-.2, .2))/L3(6, 4, 2); c, s_ = math.cos(a), math.sin(a); h = R.uniform(1.1, 2.3)
             woody(mb, R, [(bx_+c*r_*1.25, by_+s_*r_*1.1, -.15), (bx_+c*r_*.95, by_+s_*r_*.85, h*.45), (bx_+c*r_*1.02-s_*.2, by_+s_*r_*.9+c*.2, h*.75), (bx_+c*r_*1.45, by_+s_*r_*1.2, h)], .24, .04, n=9, frost=.3)
-        lash(mb, (bx_-.1*(1 if bx_ < 0 else -1), by_, 1.15), (.15*(1 if bx_ < 0 else -1), 0, 1), r_*.93, 6, .05)
+        fl_lash(mb, (bx_-.1*(1 if bx_ < 0 else -1), by_, 1.15), (.15*(1 if bx_ < 0 else -1), 0, 1), r_*.93, 6, .05)
         icy_foot(mb, R, r_*1.6, 9, 1.55, 10, bx_, by_)
-    lash(mb, (.95, -.25, 7.55), (1, 0, .05), .50, 5, .045)
+    fl_lash(mb, (.95, -.25, 7.55), (1, 0, .05), .50, 5, .045)
     fur_charm(mb, R, (1.0, -.78, 7.25), 1.7)
     for sg_, z in ((-1, .9), (-1, 1.5)): fur_charm(mb, R, (-3.0+sg_*.35, -1.35, z+.35), .9)
     for i, (a, b, r_) in enumerate((((-2.6, -.6, .95), (1.5, -2.5, .12), .34), ((-2.2, .1, 1.15), (2.6, -.9, .20), .28))):
@@ -109,11 +109,11 @@ def floe_rune_posts(R):
     for sg, h, lean in ((-1, 3.55, .42), (1, 3.05, .50)):
         foot, top = Vector((sg*.85, .05, -.2)), Vector((sg*(.85+lean+.30), .0, h)); woody(mb, R, [foot, foot.lerp(top, .5)+Vector((sg*R.uniform(-.06, .1), .04, 0)), top], .29, .035, '#A59880', n=12, groove=.14, twist=.8, frost=.5)
         d = (top-foot).normalized()
-        for t, k in ((.20, 6), (.68, 5)): lash(mb, foot.lerp(top, t), d, lerp(.29, .035, t**.85)+.035, k, .032)
+        for t, k in ((.20, 6), (.68, 5)): fl_lash(mb, foot.lerp(top, t), d, lerp(.29, .035, t**.85)+.035, k, .032)
         if sg > 0:
             a = foot.lerp(top, .68)+Vector((0, -.22, 0))
             for dx in (-.07, .10): cord(mb, [a, a+Vector((dx*.6, -.06, -.55)), a+Vector((dx, -.07, -1.0))], .024, '#4A3424'); fur_charm(mb, R, a+Vector((dx, -.07, -.95)), .3)
-    lash(mb, (-1.05, .02, .75), (-.25, 0, 1), .30, 4); fur_charm(mb, R, (-.05, -.42, 2.0), 1.0); cord(mb, [Vector((-.48, -.33, 2.25)), Vector((-.05, -.36, 2.05)), Vector((.48, -.33, 2.25))], .028, '#4A3424')
+    fl_lash(mb, (-1.05, .02, .75), (-.25, 0, 1), .30, 4); fur_charm(mb, R, (-.05, -.42, 2.0), 1.0); cord(mb, [Vector((-.48, -.33, 2.25)), Vector((-.05, -.36, 2.05)), Vector((.48, -.33, 2.25))], .028, '#4A3424')
     icy_foot(mb, R, 1.25, 8, 1.15, 10)
     return mb, [((-.55, -.4, -.2), (.55, .4, 4.6)), ((-1.45, -.3, -.2), (-.6, .4, 2.2)), ((.6, -.3, -.2), (1.45, .4, 2.0))]
 def floe_driftwood(R):

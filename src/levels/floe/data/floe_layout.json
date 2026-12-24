@@ -25245,6 +25245,2428 @@
    "zone": "water",
    "y": 10.0,
    "s": 0.91
+  },
+  {
+   "k": "floe_ruin_hut",
+   "x": -5.01,
+   "z": -89.93,
+   "yaw": 352.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_cairns",
+   "x": 15.45,
+   "z": 192.71,
+   "yaw": 65.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_cairns",
+   "x": -19.1,
+   "z": -105.74,
+   "yaw": 202.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_net_frame",
+   "x": 13.43,
+   "z": 64.79,
+   "yaw": 304.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_cold_hearth",
+   "x": 46.69,
+   "z": -73.96,
+   "yaw": 243.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_cold_hearth",
+   "x": -0.74,
+   "z": 129.05,
+   "yaw": 207.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 10.16,
+   "z": 219.08,
+   "yaw": 25.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 4.5,
+   "z": 238.51,
+   "yaw": 153.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 27.24,
+   "z": 195.15,
+   "yaw": 205.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 14.48,
+   "z": 209.19,
+   "yaw": 255.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 22.89,
+   "z": 190.46,
+   "yaw": 27.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 17.35,
+   "z": 185.64,
+   "yaw": 167.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 18.74,
+   "z": 166.4,
+   "yaw": 336.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 8.54,
+   "z": 162.39,
+   "yaw": 284.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 16.55,
+   "z": 155.97,
+   "yaw": 254.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -2.78,
+   "z": 133.73,
+   "yaw": 194.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 3.56,
+   "z": 137.94,
+   "yaw": 262.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 9.15,
+   "z": 129.0,
+   "yaw": 284.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 30.95,
+   "z": 125.43,
+   "yaw": 139.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 20.16,
+   "z": 130.41,
+   "yaw": 267.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pelts",
+   "x": 21.46,
+   "z": 114.64,
+   "yaw": 218.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 19.96,
+   "z": 105.92,
+   "yaw": 80.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 26.07,
+   "z": 102.67,
+   "yaw": 26.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 11.85,
+   "z": 89.03,
+   "yaw": 335.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": 28.18,
+   "z": 105.58,
+   "yaw": 29.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 20.94,
+   "z": 72.83,
+   "yaw": 263.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 4.15,
+   "z": 78.87,
+   "yaw": 252.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 7.84,
+   "z": 42.25,
+   "yaw": 307.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 10.52,
+   "z": 43.6,
+   "yaw": 29.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 12.57,
+   "z": 44.16,
+   "yaw": 48.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -3.73,
+   "z": 48.04,
+   "yaw": 335.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 19.62,
+   "z": 22.96,
+   "yaw": 133.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 2.41,
+   "z": 6.73,
+   "yaw": 62.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -2.82,
+   "z": 4.95,
+   "yaw": 17.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 3.92,
+   "z": 10.08,
+   "yaw": 240.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pelts",
+   "x": -4.09,
+   "z": -10.15,
+   "yaw": 226.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -3.17,
+   "z": -22.23,
+   "yaw": 340.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -0.61,
+   "z": -23.88,
+   "yaw": 75.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 6.67,
+   "z": -20.05,
+   "yaw": 171.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 8.23,
+   "z": -12.96,
+   "yaw": 24.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -7.54,
+   "z": -26.91,
+   "yaw": 303.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": 6.31,
+   "z": -15.33,
+   "yaw": 151.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 9.22,
+   "z": -28.68,
+   "yaw": 48.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_bone_bundle",
+   "x": 16.89,
+   "z": -42.58,
+   "yaw": 329.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 23.02,
+   "z": -52.51,
+   "yaw": 292.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 24.89,
+   "z": -41.92,
+   "yaw": 209.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 40.27,
+   "z": -67.67,
+   "yaw": 204.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 52.39,
+   "z": -70.14,
+   "yaw": 359.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 47.53,
+   "z": -81.53,
+   "yaw": 178.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 45.05,
+   "z": -107.48,
+   "yaw": 355.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_bone_bundle",
+   "x": 33.6,
+   "z": -106.84,
+   "yaw": 199.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 28.39,
+   "z": -113.67,
+   "yaw": 182.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 35.08,
+   "z": -117.59,
+   "yaw": 303.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 8.76,
+   "z": -141.38,
+   "yaw": 36.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 7.86,
+   "z": -143.97,
+   "yaw": 337.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -11.93,
+   "z": -159.42,
+   "yaw": 176.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -29.19,
+   "z": -162.69,
+   "yaw": 180.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -42.6,
+   "z": -175.0,
+   "yaw": 336.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -36.59,
+   "z": -171.62,
+   "yaw": 125.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -31.99,
+   "z": -183.76,
+   "yaw": 67.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -45.98,
+   "z": -203.3,
+   "yaw": 324.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -49.71,
+   "z": -199.82,
+   "yaw": 143.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -60.11,
+   "z": -210.0,
+   "yaw": 55.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -92.73,
+   "z": -221.03,
+   "yaw": 231.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -12.41,
+   "z": 15.21,
+   "yaw": 126.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 1.42,
+   "z": 15.58,
+   "yaw": 276.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -25.3,
+   "z": -5.53,
+   "yaw": 59.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -13.55,
+   "z": -5.2,
+   "yaw": 22.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_bone_bundle",
+   "x": -25.65,
+   "z": -23.26,
+   "yaw": 112.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -13.87,
+   "z": -18.1,
+   "yaw": 28.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -31.36,
+   "z": -25.75,
+   "yaw": 323.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -17.57,
+   "z": -29.83,
+   "yaw": 190.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -30.3,
+   "z": -33.18,
+   "yaw": 253.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -11.72,
+   "z": -56.55,
+   "yaw": 70.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -14.99,
+   "z": -55.25,
+   "yaw": 237.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -13.47,
+   "z": -51.29,
+   "yaw": 129.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -17.74,
+   "z": -57.68,
+   "yaw": 197.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": -32.97,
+   "z": -63.13,
+   "yaw": 68.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": -28.73,
+   "z": -55.21,
+   "yaw": 1.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -28.82,
+   "z": -62.29,
+   "yaw": 32.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -22.45,
+   "z": -69.51,
+   "yaw": 115.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -29.18,
+   "z": -59.18,
+   "yaw": 303.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": -29.13,
+   "z": -67.9,
+   "yaw": 292.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -21.19,
+   "z": -67.01,
+   "yaw": 342.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -15.23,
+   "z": -98.48,
+   "yaw": 351.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -24.44,
+   "z": -125.92,
+   "yaw": 238.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -39.58,
+   "z": -130.58,
+   "yaw": 285.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -40.83,
+   "z": -127.93,
+   "yaw": 6.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": -27.85,
+   "z": -123.7,
+   "yaw": 172.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -38.33,
+   "z": -132.79,
+   "yaw": 244.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -28.37,
+   "z": -153.05,
+   "yaw": 61.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -23.52,
+   "z": -154.73,
+   "yaw": 176.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": -38.27,
+   "z": -164.95,
+   "yaw": 325.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 59.82,
+   "z": -56.13,
+   "yaw": 195.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": 61.48,
+   "z": -58.79,
+   "yaw": 12.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": 79.31,
+   "z": -62.31,
+   "yaw": 98.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 82.87,
+   "z": -16.75,
+   "yaw": 171.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 89.16,
+   "z": -19.13,
+   "yaw": 269.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 81.66,
+   "z": -19.34,
+   "yaw": 14.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": 81.9,
+   "z": -35.99,
+   "yaw": 17.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 87.54,
+   "z": 19.29,
+   "yaw": 328.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 94.89,
+   "z": 39.23,
+   "yaw": 300.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 91.76,
+   "z": 43.77,
+   "yaw": 124.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": 94.11,
+   "z": 58.53,
+   "yaw": 322.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 99.86,
+   "z": 89.79,
+   "yaw": 39.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 99.36,
+   "z": 105.09,
+   "yaw": 181.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 80.28,
+   "z": 121.9,
+   "yaw": 262.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 99.61,
+   "z": 100.09,
+   "yaw": 340.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 81.66,
+   "z": 132.74,
+   "yaw": 294.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 69.46,
+   "z": 130.39,
+   "yaw": 237.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 78.93,
+   "z": 143.34,
+   "yaw": 56.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 64.22,
+   "z": 133.26,
+   "yaw": 165.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pelt_rail",
+   "x": 56.16,
+   "z": 136.92,
+   "yaw": 124.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 43.4,
+   "z": 154.82,
+   "yaw": 241.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pelts",
+   "x": 53.08,
+   "z": 150.0,
+   "yaw": 334.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 36.98,
+   "z": 138.13,
+   "yaw": 188.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 32.94,
+   "z": 133.85,
+   "yaw": 207.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 31.38,
+   "z": 128.32,
+   "yaw": 58.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_bone_bundle",
+   "x": 22.02,
+   "z": 142.27,
+   "yaw": 165.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 25.02,
+   "z": 128.71,
+   "yaw": 302.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 12.97,
+   "z": 4.84,
+   "yaw": 331.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 6.59,
+   "z": 17.04,
+   "yaw": 277.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 10.51,
+   "z": 8.09,
+   "yaw": 278.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pelt_rail",
+   "x": 1.52,
+   "z": 2.89,
+   "yaw": 264.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 10.44,
+   "z": 1.12,
+   "yaw": 277.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 26.84,
+   "z": 9.82,
+   "yaw": 310.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 31.67,
+   "z": -15.09,
+   "yaw": 201.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 49.94,
+   "z": -112.2,
+   "yaw": 129.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 56.01,
+   "z": -116.62,
+   "yaw": 294.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 42.38,
+   "z": -109.2,
+   "yaw": 87.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_bone_bundle",
+   "x": 48.32,
+   "z": -114.23,
+   "yaw": 142.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 88.76,
+   "z": -47.55,
+   "yaw": 123.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_bone_bundle",
+   "x": 77.5,
+   "z": -34.28,
+   "yaw": 55.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 72.45,
+   "z": -57.73,
+   "yaw": 144.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 79.22,
+   "z": -52.46,
+   "yaw": 141.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 101.89,
+   "z": 32.29,
+   "yaw": 6.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 101.16,
+   "z": 27.13,
+   "yaw": 332.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 111.27,
+   "z": 48.58,
+   "yaw": 348.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": 94.63,
+   "z": 30.84,
+   "yaw": 47.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": 94.11,
+   "z": 34.97,
+   "yaw": 100.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -3.41,
+   "z": 34.27,
+   "yaw": 176.4,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -23.48,
+   "z": 18.18,
+   "yaw": 358.2,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -27.48,
+   "z": 22.95,
+   "yaw": 38.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -27.35,
+   "z": 19.98,
+   "yaw": 253.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": -29.56,
+   "z": 26.19,
+   "yaw": 239.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -24.19,
+   "z": 16.56,
+   "yaw": 206.1,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -25.21,
+   "z": 31.95,
+   "yaw": 50.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -29.53,
+   "z": 22.32,
+   "yaw": 353.5,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -30.93,
+   "z": 32.16,
+   "yaw": 54.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_log_bundle",
+   "x": -32.55,
+   "z": 25.72,
+   "yaw": 284.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -28.57,
+   "z": 37.31,
+   "yaw": 348.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 22.22,
+   "z": 23.92,
+   "yaw": 218.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 15.72,
+   "z": 15.67,
+   "yaw": 114.7,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": 29.31,
+   "z": 17.91,
+   "yaw": 232.9,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 24.37,
+   "z": 82.42,
+   "yaw": 13.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 16.63,
+   "z": 75.06,
+   "yaw": 259.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_pebbles",
+   "x": 13.61,
+   "z": 74.43,
+   "yaw": 288.8,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_ice_chunks",
+   "x": 16.98,
+   "z": 61.45,
+   "yaw": 123.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": 2.37,
+   "z": 59.4,
+   "yaw": 286.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -7.24,
+   "z": 50.94,
+   "yaw": 92.3,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_white_grass",
+   "x": -9.73,
+   "z": 49.73,
+   "yaw": 63.6,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_wreck",
+   "x": 34,
+   "z": 108,
+   "yaw": 12.0,
+   "zone": "ruins"
+  },
+  {
+   "k": "floe_stall",
+   "x": -7.76,
+   "z": 53.2,
+   "yaw": 143.5,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_cook_tripod",
+   "x": 6.33,
+   "z": 45.03,
+   "yaw": 203.1,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_fish_frame",
+   "x": 1.44,
+   "z": 45.78,
+   "yaw": 153.3,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_larder",
+   "x": -6.41,
+   "z": 31.92,
+   "yaw": 51.9,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_cauldron",
+   "x": -3.01,
+   "z": 38.09,
+   "yaw": 86.5,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_berry_ice",
+   "x": -3.24,
+   "z": 34.56,
+   "yaw": 60.5,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_spear_rack",
+   "x": 0.82,
+   "z": 26.4,
+   "yaw": 358.5,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_tool_hide",
+   "x": 11.9,
+   "z": 44.91,
+   "yaw": 224.1,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_fish_frame",
+   "x": -13.93,
+   "z": 54.02,
+   "yaw": 62.0,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_ice_saw",
+   "x": -14.55,
+   "z": 50.9,
+   "yaw": 13.9,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_ice_auger",
+   "x": -9.76,
+   "z": 62.95,
+   "yaw": 184.5,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_spear_rack",
+   "x": 110.26,
+   "z": 35.33,
+   "yaw": 345.5,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_cauldron",
+   "x": 55.81,
+   "z": -116.59,
+   "yaw": 259.2,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_tool_hide",
+   "x": 81.57,
+   "z": -64.03,
+   "yaw": 16.0,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_ice_auger",
+   "x": -28.96,
+   "z": 13.36,
+   "yaw": 232.7,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_ice_saw",
+   "x": 26.81,
+   "z": -16.17,
+   "yaw": 322.3,
+   "zone": "camp_life"
+  },
+  {
+   "k": "floe_stove",
+   "x": 4.81,
+   "z": 32.73,
+   "yaw": 330.6,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_low_table",
+   "x": 7.69,
+   "z": 37.47,
+   "yaw": 296.5,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": 7.73,
+   "z": 38.73,
+   "yaw": 169.4,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": 6.79,
+   "z": 38.42,
+   "yaw": 132.4,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_drying_stand",
+   "x": 14.17,
+   "z": 35.07,
+   "yaw": 288.5,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_bed",
+   "x": 24.08,
+   "z": 38.47,
+   "yaw": 217.1,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_low_table",
+   "x": 19.51,
+   "z": 31.25,
+   "yaw": 203.8,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": 20.56,
+   "z": 30.52,
+   "yaw": 289.0,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": 18.21,
+   "z": 31.31,
+   "yaw": 76.5,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_drying_stand",
+   "x": 16.69,
+   "z": 22.4,
+   "yaw": 25.0,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stove",
+   "x": 108.94,
+   "z": 39.54,
+   "yaw": 344.9,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_bed",
+   "x": 113.49,
+   "z": 42.34,
+   "yaw": 298.4,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_low_table",
+   "x": 109.84,
+   "z": 49.35,
+   "yaw": 211.9,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": 108.81,
+   "z": 50.1,
+   "yaw": 108.6,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": 110.58,
+   "z": 48.35,
+   "yaw": 310.8,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_low_table",
+   "x": -16.51,
+   "z": -34.34,
+   "yaw": 166.8,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": -17.54,
+   "z": -35.09,
+   "yaw": 72.5,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_stool",
+   "x": -17.45,
+   "z": -33.45,
+   "yaw": 117.0,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_drying_stand",
+   "x": -14.18,
+   "z": -51.03,
+   "yaw": 1.1,
+   "zone": "furniture"
+  },
+  {
+   "k": "floe_chests",
+   "x": -2.96,
+   "z": 46.29,
+   "yaw": 140.1,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sacks",
+   "x": 3.11,
+   "z": 48.56,
+   "yaw": 166.4,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_buckets",
+   "x": -1.32,
+   "z": 35.07,
+   "yaw": 33.6,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_backpack",
+   "x": 5.08,
+   "z": 35.56,
+   "yaw": 330.5,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sled_chest",
+   "x": -9.85,
+   "z": 49.95,
+   "yaw": 347.5,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_buckets",
+   "x": -11.47,
+   "z": 52.09,
+   "yaw": 1.7,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_pack_sled",
+   "x": -6.12,
+   "z": 59.82,
+   "yaw": 207.8,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sacks",
+   "x": 13.46,
+   "z": 27.04,
+   "yaw": 75.2,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_backpack",
+   "x": 19.02,
+   "z": 23.53,
+   "yaw": 342.4,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_pack_sled",
+   "x": 114.57,
+   "z": 50.15,
+   "yaw": 217.4,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_chests",
+   "x": 112.34,
+   "z": 44.98,
+   "yaw": 265.3,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sacks",
+   "x": 113.17,
+   "z": 47.41,
+   "yaw": 249.8,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_buckets",
+   "x": 111.54,
+   "z": 50.08,
+   "yaw": 204.5,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sled_chest",
+   "x": -8.38,
+   "z": -35.58,
+   "yaw": 229.4,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sacks",
+   "x": -14.92,
+   "z": -29.42,
+   "yaw": 190.7,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_buckets",
+   "x": -12.11,
+   "z": -41.71,
+   "yaw": 282.0,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sled_chest",
+   "x": 29.61,
+   "z": 113.29,
+   "yaw": 122.4,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_chests",
+   "x": 41.15,
+   "z": 107.76,
+   "yaw": 274.4,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_pack_sled",
+   "x": -28.6,
+   "z": -35.92,
+   "yaw": 184.7,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_backpack",
+   "x": -34.18,
+   "z": -51.68,
+   "yaw": 41.1,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_buckets",
+   "x": 13.32,
+   "z": 68.06,
+   "yaw": 167.7,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_sacks",
+   "x": 12.63,
+   "z": 70.82,
+   "yaw": 161.4,
+   "zone": "cargo"
+  },
+  {
+   "k": "floe_great_brazier",
+   "x": 2.81,
+   "z": 31.81,
+   "yaw": 349.9,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_lantern",
+   "x": 2.85,
+   "z": 39.56,
+   "yaw": 208.6,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_oil_lamp",
+   "x": 0.86,
+   "z": 38.59,
+   "yaw": 153.2,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_hide_lantern",
+   "x": -4.71,
+   "z": 25.79,
+   "yaw": 95.8,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_lantern",
+   "x": -5.75,
+   "z": 22.86,
+   "yaw": 45.6,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_hide_lantern",
+   "x": 15.13,
+   "z": 21.49,
+   "yaw": 39.9,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_oil_lamp",
+   "x": 13.71,
+   "z": 29.17,
+   "yaw": 119.8,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_lantern",
+   "x": -7.59,
+   "z": 50.2,
+   "yaw": 5.2,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_hide_lantern",
+   "x": -4.21,
+   "z": 60.02,
+   "yaw": 247.4,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_great_brazier",
+   "x": 107.99,
+   "z": 48.76,
+   "yaw": 194.8,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_niche",
+   "x": 106.32,
+   "z": 40.22,
+   "yaw": 38.4,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_hide_lantern",
+   "x": 106.65,
+   "z": 47.49,
+   "yaw": 160.5,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_niche",
+   "x": -23.77,
+   "z": -36.8,
+   "yaw": 174.6,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_lantern",
+   "x": -14.67,
+   "z": -45.63,
+   "yaw": 278.5,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_oil_lamp",
+   "x": -26.87,
+   "z": -43.62,
+   "yaw": 86.0,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_lantern",
+   "x": 11.71,
+   "z": 67.58,
+   "yaw": 163.4,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_ice_niche",
+   "x": -26.48,
+   "z": -133.85,
+   "yaw": 246.6,
+   "zone": "lights"
+  },
+  {
+   "k": "floe_bell_tree",
+   "x": 11.82,
+   "z": 49.07,
+   "yaw": 226.1,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_bell_post",
+   "x": -11.59,
+   "z": -20.33,
+   "yaw": 329.8,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_flag_marker",
+   "x": -16.97,
+   "z": -17.66,
+   "yaw": 109.3,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_waymark_crystal",
+   "x": 2.47,
+   "z": 104.54,
+   "yaw": 138.8,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_wind_hoop",
+   "x": 2.81,
+   "z": 92.45,
+   "yaw": 4.6,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_waymark_menhir",
+   "x": 10.53,
+   "z": 202.36,
+   "yaw": 57.7,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_flag_marker",
+   "x": 15.93,
+   "z": 203.4,
+   "yaw": 309.2,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_waymark_antler",
+   "x": -29.19,
+   "z": -93.42,
+   "yaw": 16.9,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_tusk_chime",
+   "x": -18.96,
+   "z": -88.14,
+   "yaw": 261.5,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_bell_post",
+   "x": -35.65,
+   "z": -145.71,
+   "yaw": 13.3,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_waymark_crystal",
+   "x": -29.37,
+   "z": -132.4,
+   "yaw": 184.5,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_flag_marker",
+   "x": -51.32,
+   "z": -172.46,
+   "yaw": 299.3,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_waymark_menhir",
+   "x": -47.9,
+   "z": -166.38,
+   "yaw": 243.3,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_waymark_antler",
+   "x": 43.1,
+   "z": -84.56,
+   "yaw": 283.0,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_wind_hoop",
+   "x": 42.7,
+   "z": -86.4,
+   "yaw": 328.5,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_tusk_chime",
+   "x": 99.49,
+   "z": 47.57,
+   "yaw": 99.2,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_flag_marker",
+   "x": 100.51,
+   "z": 43.03,
+   "yaw": 82.3,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_waymark_menhir",
+   "x": -11.92,
+   "z": 126.25,
+   "yaw": 117.5,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_bell_post",
+   "x": -9.0,
+   "z": 128.97,
+   "yaw": 191.0,
+   "zone": "signs"
+  },
+  {
+   "k": "floe_memory_ring",
+   "x": -11.36,
+   "z": -52.85,
+   "yaw": 296.2,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_aurora_drum",
+   "x": -10.92,
+   "z": -46.72,
+   "yaw": 288.3,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_offering_ice",
+   "x": -16.49,
+   "z": -48.37,
+   "yaw": 342.9,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_aurora_drum",
+   "x": 11.07,
+   "z": 42.1,
+   "yaw": 300.2,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_rope_coils",
+   "x": 15.29,
+   "z": 49.36,
+   "yaw": 223.7,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_amulets",
+   "x": 104.77,
+   "z": 41.84,
+   "yaw": 351.0,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_rope_coils",
+   "x": 102.22,
+   "z": 51.91,
+   "yaw": 99.5,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_memory_ring",
+   "x": -21.07,
+   "z": -147.75,
+   "yaw": 235.7,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_offering_ice",
+   "x": -27.26,
+   "z": -150.52,
+   "yaw": 96.1,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_rope_coils",
+   "x": 19.98,
+   "z": 62.78,
+   "yaw": 289.6,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_offering_ice",
+   "x": -28.21,
+   "z": -96.14,
+   "yaw": 331.9,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_amulets",
+   "x": -29.79,
+   "z": -96.97,
+   "yaw": 354.1,
+   "zone": "rites"
+  },
+  {
+   "k": "floe_glacier_vault",
+   "x": -28,
+   "z": 226,
+   "yaw": 86.2,
+   "zone": "views",
+   "y": 12.44
+  },
+  {
+   "k": "floe_frozen_ship",
+   "x": -33.99,
+   "z": 225.6,
+   "yaw": 86.2,
+   "zone": "views",
+   "y": 12.54
+  },
+  {
+   "k": "floe_ice_spire",
+   "x": -13.37,
+   "z": 246.0,
+   "yaw": 324.1,
+   "zone": "views",
+   "y": 12.69
+  },
+  {
+   "k": "floe_rib_vault",
+   "x": 72,
+   "z": 182,
+   "yaw": 197.1,
+   "zone": "views",
+   "y": 20.81
+  },
+  {
+   "k": "floe_patch_tent",
+   "x": 74.68,
+   "z": 182.22,
+   "yaw": 197.1,
+   "zone": "views",
+   "y": 21.65
+  },
+  {
+   "k": "floe_woven_rugs",
+   "x": 68.36,
+   "z": 182.07,
+   "yaw": 217.1,
+   "zone": "views"
+  },
+  {
+   "k": "floe_boot_warmer",
+   "x": 69.25,
+   "z": 185.98,
+   "yaw": 157.1,
+   "zone": "views"
+  },
+  {
+   "k": "floe_spring_pool",
+   "x": 52,
+   "z": -4,
+   "yaw": 270.0,
+   "zone": "views",
+   "y": 19.15
+  },
+  {
+   "k": "floe_spring_screen",
+   "x": 53.5,
+   "z": -10.2,
+   "yaw": 0.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_spring_bench",
+   "x": 48.8,
+   "z": -9.4,
+   "yaw": 340.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_spring_vent",
+   "x": 55.8,
+   "z": 0.8,
+   "yaw": 270.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_spring_vent",
+   "x": 51.2,
+   "z": 1.8,
+   "yaw": 30.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_spring_rib_lamp",
+   "x": 45.4,
+   "z": -7.6,
+   "yaw": 270.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_spring_rib_lamp",
+   "x": 45.4,
+   "z": -0.4,
+   "yaw": 90.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_cape_rack",
+   "x": 58.4,
+   "z": -7.0,
+   "yaw": 280.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_small_tent",
+   "x": 56.6,
+   "z": 3.2,
+   "yaw": 230.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_ice_stair",
+   "x": -64,
+   "z": -214,
+   "yaw": 138.4,
+   "zone": "views",
+   "y": 11.58
+  },
+  {
+   "k": "floe_stair_ribs",
+   "x": -61.87,
+   "z": -216.39,
+   "yaw": 138.4,
+   "zone": "views",
+   "y": 11.58
+  },
+  {
+   "k": "floe_ice_landing",
+   "x": -67.79,
+   "z": -209.74,
+   "yaw": 138.4,
+   "zone": "views",
+   "y": 13.98
+  },
+  {
+   "k": "floe_sea_stack_a",
+   "x": -122.39,
+   "z": -188.01,
+   "yaw": 23.3,
+   "zone": "views",
+   "y": 9.7
+  },
+  {
+   "k": "floe_patch_screen",
+   "x": -6.67,
+   "z": 42.71,
+   "yaw": 99.8,
+   "zone": "views"
+  },
+  {
+   "k": "floe_net_rail",
+   "x": 7.21,
+   "z": 41.22,
+   "yaw": 229.4,
+   "zone": "views"
+  },
+  {
+   "k": "floe_woven_rugs",
+   "x": -9.55,
+   "z": 35.86,
+   "yaw": 87.4,
+   "zone": "views"
+  },
+  {
+   "k": "floe_small_tent",
+   "x": -13.55,
+   "z": -24.05,
+   "yaw": 36.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_cape_rack",
+   "x": -15.16,
+   "z": -16.08,
+   "yaw": 152.0,
+   "zone": "views"
+  },
+  {
+   "k": "floe_leanto",
+   "x": 115.92,
+   "z": 39.21,
+   "yaw": 302.6,
+   "zone": "views"
+  },
+  {
+   "k": "floe_net_rail",
+   "x": 101.26,
+   "z": 35.58,
+   "yaw": 57.7,
+   "zone": "views"
+  },
+  {
+   "k": "floe_boot_warmer",
+   "x": 99.7,
+   "z": 51.99,
+   "yaw": 131.2,
+   "zone": "views"
+  },
+  {
+   "k": "floe_patch_screen",
+   "x": -18.39,
+   "z": -28.4,
+   "yaw": 184.6,
+   "zone": "views"
+  },
+  {
+   "k": "floe_leanto",
+   "x": -10.09,
+   "z": -58.33,
+   "yaw": 314.3,
+   "zone": "views"
+  },
+  {
+   "k": "floe_net_rail",
+   "x": 9.82,
+   "z": 62.41,
+   "yaw": 14.4,
+   "zone": "views"
+  },
+  {
+   "k": "floe_small_tent",
+   "x": 17.79,
+   "z": 64.55,
+   "yaw": 295.6,
+   "zone": "views"
+  },
+  {
+   "k": "floe_camp_shelter",
+   "x": 18,
+   "z": -95,
+   "yaw": 0,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_camp_hearth",
+   "x": 18,
+   "z": -88,
+   "yaw": 0,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_gear_rack",
+   "x": 11,
+   "z": -92,
+   "yaw": 60,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_travel_sled",
+   "x": 10,
+   "z": -84,
+   "yaw": 120,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_camp_beacon",
+   "x": 24,
+   "z": -84,
+   "yaw": 0,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_spring_pool",
+   "x": 29,
+   "z": -91,
+   "yaw": 270,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_thin_crust",
+   "x": 35,
+   "z": -81,
+   "yaw": 0,
+   "zone": "camp_spring"
+  },
+  {
+   "k": "floe_sea_ice_a",
+   "x": -50.5,
+   "z": -68,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_a",
+   "x": -50.5,
+   "z": -62,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_a",
+   "x": -50.5,
+   "z": -56,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_a",
+   "x": -56.5,
+   "z": -68,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_a",
+   "x": -56.5,
+   "z": -62,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_a",
+   "x": -56.5,
+   "z": -56,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_a",
+   "x": -62.5,
+   "z": -62,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_b",
+   "x": -50.5,
+   "z": -72.5,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -68.5,
+   "z": -59,
+   "yaw": 20,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -71.5,
+   "z": -63.5,
+   "yaw": 70,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_ice_brittle",
+   "x": -56.5,
+   "z": -51,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_ice_crack",
+   "x": -56,
+   "z": -61,
+   "yaw": 35,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_shore_ramp",
+   "x": -40.6,
+   "z": -62,
+   "yaw": 270,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_rib_shelter",
+   "x": -62,
+   "z": -63,
+   "yaw": 90,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_fishing_hole",
+   "x": -55,
+   "z": -68,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_harpoon_sheaf",
+   "x": -60,
+   "z": -57,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_umiak_upturned",
+   "x": -52,
+   "z": -55,
+   "yaw": 15,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_rag_post",
+   "x": -49,
+   "z": -59.4,
+   "yaw": 90,
+   "zone": "camp_seal",
+   "y": 10.35
+  },
+  {
+   "k": "floe_beacon_rock",
+   "x": 146,
+   "z": 118,
+   "yaw": 241,
+   "zone": "camp_beacon",
+   "y": 19.4,
+   "s": 1.5
+  },
+  {
+   "k": "floe_beacon_tower",
+   "x": 147.71,
+   "z": 118.94,
+   "yaw": 241,
+   "zone": "camp_beacon",
+   "y": 23.9,
+   "s": 1.5
+  },
+  {
+   "k": "floe_beacon_shelter",
+   "x": 147.02,
+   "z": 114.62,
+   "yaw": 331,
+   "zone": "camp_beacon",
+   "y": 23.9,
+   "s": 1.5
+  },
+  {
+   "k": "floe_beacon_sight_stone",
+   "x": 142.13,
+   "z": 119.11,
+   "yaw": 241,
+   "zone": "camp_beacon",
+   "y": 23.9,
+   "s": 1.5
+  },
+  {
+   "k": "floe_beacon_pennants",
+   "x": 150.06,
+   "z": 120.25,
+   "yaw": 241,
+   "zone": "camp_beacon",
+   "y": 23.9,
+   "s": 1.5
+  },
+  {
+   "k": "floe_beacon_fuel",
+   "x": 144.94,
+   "z": 121.78,
+   "yaw": 331,
+   "zone": "camp_beacon",
+   "y": 23.9,
+   "s": 1.5
+  },
+  {
+   "k": "floe_sea_ice_b",
+   "x": -46.4,
+   "z": -62,
+   "yaw": 90,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -62,
+   "z": -68.8,
+   "yaw": 15,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -64.5,
+   "z": -66,
+   "yaw": 75,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -63,
+   "z": -55.5,
+   "yaw": 40,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -60.5,
+   "z": -52.5,
+   "yaw": 10,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -66.5,
+   "z": -69.5,
+   "yaw": 55,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -49,
+   "z": -49.5,
+   "yaw": 25,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -52,
+   "z": -76,
+   "yaw": 65,
+   "zone": "camp_seal",
+   "y": 10
+  },
+  {
+   "k": "floe_sea_ice_c",
+   "x": -66,
+   "z": -55,
+   "yaw": 0,
+   "zone": "camp_seal",
+   "y": 10
   }
  ],
  "decks": [
@@ -25305,6 +27727,29 @@
     24.0,
     11.28,
     -5.5
+   ]
+  ],
+  [
+   3.2,
+   [
+    -39.6,
+    11.25,
+    -62
+   ],
+   [
+    -40.6,
+    11.25,
+    -62
+   ],
+   [
+    -45.1,
+    10.35,
+    -62
+   ],
+   [
+    -48,
+    10.35,
+    -62
    ]
   ]
  ],
@@ -25548,7 +27993,13 @@
    "#4FD8F0",
    4.0,
    18.0
-  ]
+  ],
+  [2.85, 39.56, 0.6, "#FFB45C", 1.0, 6.0],
+  [-5.75, 22.86, 0.6, "#FFB45C", 1.0, 6.0],
+  [-7.59, 50.2, 0.6, "#FFB45C", 1.0, 6.0],
+  [-4.71, 25.79, 0.5, "#FFB45C", 1.1, 6.0],
+  [15.13, 21.49, 0.5, "#FFB45C", 1.1, 6.0],
+  [-4.21, 60.02, 0.5, "#FFB45C", 1.1, 6.0]
  ],
  "fires": [
   [
@@ -25586,6 +28037,42 @@
    31.8,
    1.35,
    0.45
+  ],
+  [
+   4.74,
+   32.85,
+   0.48,
+   0.45
+  ],
+  [
+   108.9,
+   39.68,
+   0.48,
+   0.45
+  ],
+  [
+   2.81,
+   31.81,
+   1.55,
+   1.0
+  ],
+  [
+   107.99,
+   48.76,
+   1.55,
+   1.0
+  ],
+  [
+   147.71,
+   118.94,
+   10.09,
+   3.0
+  ],
+  [
+   18,
+   -88,
+   0.25,
+   1.0
   ]
  ],
  "smokes": [

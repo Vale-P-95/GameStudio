@@ -11,6 +11,8 @@ const GLASS := {
 	"hold_street_lamp": {"height": 3.12, "half": Vector2(0.22, 0.26)},
 	"forest_lantern_post": {"height": 1.89, "half": Vector2(0.142, 0.18)},
 	"marsh_lamp_post": {"height": 2.125, "half": Vector2(0.135, 0.125)},
+	"floe_ice_lantern": {"height": 0.5, "half": Vector2(0.16, 0.28)},
+	"floe_hide_lantern": {"height": 0.4, "half": Vector2(0.14, 0.22)},
 }
 const MOTHS := 3
 const HALO_RADIUS := 0.8

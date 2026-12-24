@@ -59,8 +59,8 @@ LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'jo
 SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                                     # nato in parallelo agli oggetti della conca: tiene il seme con cui e' stato approvato
 exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), globals()); ALL.update(PROPS_N)   # oggetti di scena dei Narrows, in coda: i semi degli altri pezzi non cambiano
 # Floe, tavole 173-175: in coda e su righe proprie, cosi' chi aggiunge altri pezzi non va in conflitto
-for part in ("floe_wood.py", "floe_flora.py", "floe_water.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
-ALL.update(FLOE_WOOD); ALL.update(FLOE_FLORA); ALL.update(FLOE_WATER)
+for part in ("floe_wood.py", "floe_flora.py", "floe_water.py", "floe_ruins.py", "floe_ground.py", "floe_kitchen.py", "floe_tools.py", "floe_furniture.py", "floe_containers.py", "floe_lights.py", "floe_signs.py", "floe_rites.py", "floe_fabrics.py", "floe_shipcave.py", "floe_views.py", "floe_camp_spring.py", "floe_camp_seal.py", "floe_camp_light.py", "floe_shops.py", "floe_corners.py", "floe_walls.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for d_ in (FLOE_WOOD, FLOE_FLORA, FLOE_WATER, FLOE_RUINS, FLOE_GROUND, FLOE_KITCHEN, FLOE_TOOLS, FLOE_FURNITURE, FLOE_CONTAINERS, FLOE_LIGHTS, FLOE_SIGNS, FLOE_RITES, FLOE_FABRICS, FLOE_SHIPCAVE, FLOE_VIEWS, FLOE_CAMP_SPRING, FLOE_CAMP_SEAL, FLOE_CAMP_LIGHT, FLOE_SHOPS_PIECES, FLOE_CORNERS, FLOE_WALLS): ALL.update(d_)
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue

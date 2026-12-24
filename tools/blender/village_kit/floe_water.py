@@ -3,7 +3,7 @@ def bone_post(mb, R, x, y, h, lean=(0, 0)):
     """Paletto d'osso con la testa a nodo, fasciato di corda."""
     a, b = Vector((x, y, -.2)), Vector((x+lean[0], y+lean[1], h))
     painted(mb, M_BONE, lambda: bone(mb, R, [a, a.lerp(b, .5), a.lerp(b, .86), b, b+Vector((0, 0, .10))], (.12, .095, .10, .15, .05), TUSK))
-    lash(mb, a.lerp(b, .62), b-a, .125, 4, .022, '#8A7450')
+    fl_lash(mb, a.lerp(b, .62), b-a, .125, 4, .022, '#8A7450')
 def floe_hole_marker(R):
     """Due paletti d'osso con pelliccia e legni: segnano dove si pesca e dove riemerge la bestia."""
     mb = MB()
@@ -23,7 +23,7 @@ def floe_bridge(R):
     for x in (-2.35, 2.35):
         for y in (-1.02, 1.02): bone_post(mb, R, x, y, 1.15+(.2 if y > 0 else 0))
     woody(mb, R, [(-2.7, 1.05, .98), (-1.0, 1.0, 1.16), (.9, 1.06, 1.05), (2.7, 1.02, 1.22)], .085, .07, '#B8AE9C', n=10, frost=.4, tip=False); bone_post(mb, R, 0, 1.04, 1.05)
-    for x in (-2.35, 2.35): lash(mb, (x, 1.03, 1.08), (1, 0, 0), .10, 3, .024, '#8A7450')
+    for x in (-2.35, 2.35): fl_lash(mb, (x, 1.03, 1.08), (1, 0, 0), .10, 3, .024, '#8A7450')
     fur_charm(mb, R, (-2.35, .92, .85), .9)
     for x in (-2.1, .7, 1.9): snow_heap(mb, R, x, R.choice((-.8, .75)), .34, .18, .06, R.uniform(-20, 20), .32)
     for sg in (-1, 1): [ice_slab(mb, R, sg*R.uniform(2.9, 3.3), y, R.uniform(.45, .65), .45, R.uniform(.02, .10), .5, R.uniform(0, 180), R.uniform(-3, 3)) for y in (-.7, .1, .8)]

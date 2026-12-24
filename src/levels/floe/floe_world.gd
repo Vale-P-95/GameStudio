@@ -199,6 +199,14 @@ func _build_level_content() -> void:
 	aurora.name = "Aurora"
 	add_child(aurora)
 	_add_sounds()
+	_add_camps()
+
+
+func _add_camps() -> void:
+	var camps := FloeCamps.new()
+	camps.name = "Camps"
+	camps.setup(height_at)
+	add_child(camps)
 
 
 func _furnished_houses() -> Array[Node3D]:
