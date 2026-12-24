@@ -1,6 +1,6 @@
 # Proposta: il villaggio del frutteto diventa un borgo
 
-> **Stato (24/12/2026): proposta in attesa del parere di Valerio.** Nulla è ancora costruito. Le tavole sono un riferimento, non un rilievo:
+> **Stato (24/12/2026): tavole approvate da Valerio.** La costruzione, a partire dai granai, è seguita dal lavoro sulle Pianure. Le tavole sono un riferimento, non un rilievo:
 > misure, percorsi e quote si fissano in `gen_places.py` sulla pianta vera.
 
 Tavole: `assets/art/concept/environments/hollow-plains-estensione-*.jpg` (mappa, veduta, granai, cisterna, moduli).
