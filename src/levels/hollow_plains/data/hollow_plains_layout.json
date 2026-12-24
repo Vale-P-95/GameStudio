@@ -27091,7 +27091,7 @@
   {"k": "orchard_fruit", "x": -86, "z": 318, "yaw": 157, "zone": "empty_village", "s": 1.05},
   {"k": "orchard_tree", "x": -31, "z": 290, "yaw": 330, "zone": "empty_village", "s": 1.15},
   {"k": "orchard_fruit", "x": -31, "z": 290, "yaw": 47, "zone": "empty_village", "s": 1.15},
-  {"k": "orchard_tree", "x": -36, "z": 342, "yaw": 20, "zone": "empty_village", "s": 1.0},
+  {"k": "orchard_tree", "x": -22, "z": 345, "yaw": 20, "zone": "empty_village", "s": 1.0},
   {"k": "orchard_tree", "x": -76, "z": 341, "yaw": 210, "zone": "empty_village", "s": 0.9},
   {"k": "orchard_fruit", "x": -76, "z": 341, "yaw": 287, "zone": "empty_village", "s": 0.9},
   {"k": "orchard_tree", "x": -21, "z": 311, "yaw": 130, "zone": "empty_village", "s": 1.05},
