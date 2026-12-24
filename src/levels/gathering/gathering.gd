@@ -1,7 +1,7 @@
 ## The gathering points of a land, read from JSON (id, item, count, x, z). The
-## height comes from the terrain, so the points follow it when the
-## levels change; a row with `y` stands on a floor of its own. Taken points grow back at a rest; picking goes straight into
-## the Stores.
+## height comes from the terrain, so the points follow it when the levels
+## change; a row with `y` stands on a floor of its own. Taken points grow back at
+## a rest; picking goes straight into the Stores.
 class_name Gathering
 extends Node3D
 
