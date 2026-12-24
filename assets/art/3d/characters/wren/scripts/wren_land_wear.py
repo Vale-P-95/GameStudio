@@ -2,6 +2,7 @@
 Usage:
   blender -b char_wren_v01.blend --python wren_land_wear.py -- dump <uv.npz>
   python3 wren_land_wear.py <uv.npz> <out_dir>
+  python3 wren_land_wear.py unrolled <out_dir>
 
 Step one (inside Blender) dumps every triangle's UVs, rest positions and normals.
 Step two rasterizes them into UV space, so each texel knows its height on the body,
@@ -14,7 +15,11 @@ Each land writes T_Wren_Wear_<land>.png (RGB colour) and T_Wren_WearMask_<land>.
 (how much of it covers the base colour). Godot lays them over any coat as the body
 material's detail layer, so the four coat variants combine with every land.
 Head and hair (above the neck) are left clean. Colours come from the land palettes in
-design/art/art-direction.md."""
+design/art/art-direction.md.
+
+"unrolled" paints one picture per land for every outfit whose second UV is the unrolled
+body (u = angle around the body or the leg, v = height / 1.8 m): T_Wren_WearUnrolled_<land>.png,
+colour plus cover in the alpha. It needs no model, so new outfits get their dirt for free."""
 import sys, os
 
 SIZE = 1024
@@ -120,6 +125,41 @@ def hexrgb(h):
     return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
 
 
+def layered(pos, z, nz, body, li, layers):
+    """Colour and cover of one land, layer over layer."""
+    import numpy as np
+    col = np.zeros((*z.shape, 3), np.float32)
+    mask = np.zeros(z.shape, np.float32)
+    for k, (kind, hexc, a, b) in enumerate(layers):
+        c = np.array(hexrgb(hexc), np.float32)
+        seed = 100 * li + 10 * k
+        n = fbm(pos, 9.0, seed)
+        if kind == 'hem':
+            top = a + (n - 0.5) * 0.18     # ragged edge
+            m = np.clip((top - z) / 0.06, 0, 1) * b
+            # patchy, never a flat band: splashes thin out towards the top
+            patch = np.clip((fbm(pos, 22.0, seed + 5) - 0.3) / 0.35, 0, 1)
+            m *= 0.35 + 0.65 * patch
+        elif kind == 'top':
+            m = np.clip((nz - a) / 0.25, 0, 1) * b * (0.6 + 0.8 * n)
+        elif kind == 'speckle':
+            s = fbm(pos, 60.0, seed)
+            cut = 1 - a * 18                 # density -> threshold
+            m = np.clip((s - cut) / 0.03, 0, 1) * b
+        else:                                # bleach
+            m = np.clip((z - 0.5) / 0.8, 0, 1) * a * (0.7 + 0.6 * n)
+        m = np.clip(m, 0, 1) * body
+        col = col * (1 - m[..., None]) + c * m[..., None]
+        mask = mask + m * (1 - mask)
+    # keep colour defined everywhere the mask could be sampled (mip bleeding)
+    filled = mask > 0.001
+    if filled.any():
+        mean = col[filled].mean(0) / np.maximum(mask[filled].mean(), 1e-3)
+        col[~filled] = np.clip(mean, 0, 1)
+    col = np.where(filled[..., None], col / np.maximum(mask[..., None], 1e-3), col)
+    return col, mask
+
+
 def paint(npz, out_dir):
     import numpy as np
     from PIL import Image
@@ -129,42 +169,38 @@ def paint(npz, out_dir):
     body = cov & (z < NECK_Z)
     os.makedirs(out_dir, exist_ok=True)
     for li, (land, layers) in enumerate(LANDS.items()):
-        col = np.zeros((SIZE, SIZE, 3), np.float32)
-        mask = np.zeros((SIZE, SIZE), np.float32)
-        for k, (kind, hexc, a, b) in enumerate(layers):
-            c = np.array(hexrgb(hexc), np.float32)
-            seed = 100 * li + 10 * k
-            n = fbm(pos, 9.0, seed)
-            if kind == 'hem':
-                top = a + (n - 0.5) * 0.18     # ragged edge
-                m = np.clip((top - z) / 0.06, 0, 1) * b
-                # patchy, never a flat band: splashes thin out towards the top
-                patch = np.clip((fbm(pos, 22.0, seed + 5) - 0.3) / 0.35, 0, 1)
-                m *= 0.35 + 0.65 * patch
-            elif kind == 'top':
-                m = np.clip((nz - a) / 0.25, 0, 1) * b * (0.6 + 0.8 * n)
-            elif kind == 'speckle':
-                s = fbm(pos, 60.0, seed)
-                cut = 1 - a * 18                 # density -> threshold
-                m = np.clip((s - cut) / 0.03, 0, 1) * b
-            else:                                # bleach
-                m = np.clip((z - 0.5) / 0.8, 0, 1) * a * (0.7 + 0.6 * n)
-            m = np.clip(m, 0, 1) * body
-            col = col * (1 - m[..., None]) + c * m[..., None]
-            mask = mask + m * (1 - mask)
-        # keep colour defined everywhere the mask could be sampled (mip bleeding)
-        filled = mask > 0.001
-        if filled.any():
-            mean = col[filled].mean(0) / np.maximum(mask[filled].mean(), 1e-3)
-            col[~filled] = np.clip(mean, 0, 1)
-        col = np.where(filled[..., None], col / np.maximum(mask[..., None], 1e-3), col)
+        col, mask = layered(pos, z, nz, body, li, layers)
         Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8)).save(os.path.join(out_dir, f'T_Wren_Wear_{land}.png'))
         Image.fromarray((np.clip(mask, 0, 1) * 255).astype(np.uint8)).save(os.path.join(out_dir, f'T_Wren_WearMask_{land}.png'))
         print('wrote', land, 'cover', round(float((mask > 0.2).sum() / max(body.sum(), 1)), 3))
 
 
+def unrolled(out_dir):
+    """The body as a tube: every pixel gets a height, a rough 3D point for the noise and how much it faces up."""
+    import numpy as np
+    from PIL import Image
+    w, h = 1024, 2048
+    z = (1 - (np.arange(h) + 0.5) / h) * 1.8
+    a = ((np.arange(w) + 0.5) / w - 0.5) * 2 * np.pi
+    z, a = np.meshgrid(z, a, indexing='ij')
+    r = np.interp(z, [0, 0.3, 0.8, 0.95, 1.3, 1.4], [0.06, 0.06, 0.08, 0.15, 0.16, 0.08])
+    pos = np.stack([np.sin(a) * r, -np.cos(a) * r, z], -1).astype(np.float32) + 0.5
+    # toe caps, tops of the shoulders
+    nz = np.maximum(np.interp(z, [1.27, 1.37, 1.44], [0, 1, 1]), np.interp(z, [0, 0.05, 0.10], [0.7, 0.6, 0]) * np.clip(np.cos(a), 0, 1))
+    nz = np.where(nz > 0.05, nz + (fbm(pos, 16.0, 7) - 0.5) * 1.1, 0)  # ragged, not a band
+    cloth = z < 1.44
+    os.makedirs(out_dir, exist_ok=True)
+    for li, (land, layers) in enumerate(LANDS.items()):
+        col, mask = layered(pos, z, nz, cloth, li, layers)
+        rgba = np.dstack([col, mask])
+        Image.fromarray((np.clip(rgba, 0, 1) * 255).astype(np.uint8)).save(os.path.join(out_dir, f'T_Wren_WearUnrolled_{land}.png'))
+        print('wrote', land, 'cover', round(float((mask > 0.2).mean()), 3))
+
+
 if __name__ == '__main__':
-    if 'dump' in sys.argv:
+    if 'unrolled' in sys.argv:
+        unrolled(sys.argv[-1])
+    elif 'dump' in sys.argv:
         dump(sys.argv[-1])
     else:
         paint(sys.argv[-2], sys.argv[-1])
