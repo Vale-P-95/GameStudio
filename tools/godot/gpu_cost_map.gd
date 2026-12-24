@@ -15,6 +15,8 @@ const FEWEST_DRAWN := 3
 
 var _world: Node3D
 var _parts: Dictionary[String, Array] = {}
+## Pictures drawn besides the one on screen, whose time counts too.
+var _beside: Array[RID] = []
 
 
 func _ready() -> void:
@@ -109,6 +111,22 @@ func _settings(view_name: String) -> void:
 	await _switched(view_name, "senza volume", environment, "volumetric_fog_enabled", false)
 	await _switched(view_name, "senza MSAA", viewport, "msaa_3d", Viewport.MSAA_DISABLED)
 	await _switched(view_name, "meta pixel per lato", viewport, "scaling_3d_scale", 0.5)
+	# What drawing edges and colours apart could give: as many edge points as pixels on the
+	# screen, a quarter of the colours.
+	var edges := viewport.msaa_3d
+	viewport.msaa_3d = Viewport.MSAA_4X
+	await _switched(view_name, "meta pixel per lato, bordi 4x", viewport, "scaling_3d_scale", 0.5)
+	viewport.msaa_3d = edges
+	# The same, woven back into a full picture: what the player would really get and pay.
+	var split := SplitShading.new()
+	add_child(split)
+	var small := split.small.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(small, true)
+	_beside.append(small)
+	await _measure(view_name, "bordi e colori separati")
+	_beside.clear()
+	split.queue_free()
+	await get_tree().process_frame
 
 
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:
@@ -132,6 +150,8 @@ func _measure(view_name: String, variant: String) -> void:
 	for i in frames:
 		await get_tree().process_frame
 		total += RenderingServer.viewport_get_measured_render_time_gpu(viewport)
+		for other in _beside:
+			total += RenderingServer.viewport_get_measured_render_time_gpu(other)
 	var draws := RenderingServer.get_rendering_info(
 		RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME
 	)
