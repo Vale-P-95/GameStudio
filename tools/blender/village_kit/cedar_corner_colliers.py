@@ -26,7 +26,7 @@ def co_slope(mb, R, xr, zr, xe, ze, y0, y1):
     k = L3(8, 6, 3); W = (y1-y0)/k; top = Vector((xr, 0, zr))
     for i in range(k):
         y = y0+W*(i+.5)
-        for t0, t1, up in ((.42, 1.04, .035), (-.02, .52, .07)):
+        for t0, t1, up in ((.42, 1.04, .035), (-.02, .52, .07)) if C.lod < 2 else ((-.02, 1.04, .05),):
             a, b = t0*L, t1*L+R.uniform(-.07, .07); c = top+d*(a+b)/2+n*(up+R.uniform(-.008, .008))
             with tint(mb, R.choice(CO_ROOF)): plank(mb, R, (c.x, y+R.uniform(-.012, .012), c.z), (b-a, W-.014, .04), M, bev=.008)
     if C.lod < 2:
@@ -74,7 +74,9 @@ def forest_collier_shelter(R):
         for a, b in ((XL+.1, xr), (xr, XR-.1)): cc_beam(mb, R, (a, y, under(a)-.08), (b, y, under(b)-.08), .065, CC_DARK, seg=2)
     for x in (XL+.22, xr, XR-.28): cc_beam(mb, R, (x, y0+.05, under(x)-.04), (x, y1-.03, under(x)-.04), .06, CC_DARK, seg=2)
     for x, sg in ((-.40, 1), (-.40, -1), (1.45, -1)): cc_beam(mb, R, (x, YF, under(x)-.50), (x+sg*.34, YF, under(x+sg*.34)-.11), .038, CC_DARK, seg=1)
-    co_slope(mb, R, xr, zr, XL, zL, y0, y1); co_slope(mb, R, xr, zr, XR, zRr, y0, y1)
+    for xe, ze, var in ((XL, zL, "muschio"), (XR, zRr, None)):
+        f0 = len(mb.f); co_slope(mb, R, xr, zr, xe, ze, y0, y1)
+        S = Vector((xr-xe, 0, zr-ze)).normalized(); sr_skin(mb, f0, len(mb.f), "cedar_shakes", var, 1.3, (Vector((0, -1 if S.x > 0 else 1, 0)), S))
     with tint(mb, '#A0602E'): log(mb, R, (xr, y0-.06, zr+.09), (xr, y1+.04, zr+.09), .085, .08, wob=.08, seg=2)
     wrap(mb, xr, y0+.02, zr+.02, .11, 2) if C.lod == 0 else None
     for _ in range(L3(9, 4, 0)):
@@ -112,10 +114,15 @@ def forest_collier_shelter(R):
     # tronco inclinato contro il timpano
     with tint(mb, '#7E4626'): log(mb, R, (-1.68, -.90, .02), (-1.12, -.80, under(-1.12)+.01), .105, .085, wob=.14, seg=4)
     with tint(mb, '#6A3A22'): log(mb, R, (-1.72, -.52, .10), (-.90, -.78, .10), .10, .09, wob=.16, seg=2)
+    with surf(mb, "charcoal", scale=.6):                                                           # scorta di carbone sotto la falda di sinistra
+        mound(mb, R, -1.12, .16, .27, .27, .20, '#B0B0B0')
+        for _ in range(L3(42, 16, 5)):
+            a = R.uniform(0, 6.28); q = R.random()**.6; cc_coal(mb, R, (-1.12+math.cos(a)*q*.30, .16+math.sin(a)*q*.28, .21*(1-q*q)+.03), R.uniform(.06, .10)*L3(1, 1.3, 2), '#B0B0B0')
+    for x, y, rx, ry in ((.42, -.40, .46, .30), (-.95, -.62, .50, .28)): sr_shred(mb, R, x, y, rx, ry, .045)
     for _ in range(L3(26, 10, 0)): co_shard(mb, R, (R.uniform(-1.6, 1.6), R.uniform(-.9, -.15), .015), R.uniform(.09, .2), R.uniform(.025, .05), .018, R.uniform(0, 3.14))
     co_tufts(mb, R, ((-1.55, -.62), (-1.6, .35), (1.62, -.55), (1.58, .5), (-.3, -.82), (-1.0, .68), (.9, .68)), (7, 3, 2))
     b = [((-1.53, YW-.02, 0), (1.53, YW+.18, 2.0)), ((-.33, .08, 0), (1.25, .52, .82)), ((-.50, YF-.10, 0), (-.30, YF+.10, 2.2)), ((1.35, YF-.10, 0), (1.55, YF+.10, 1.75)),
-         ((-1.55, -.20, 0), (-1.35, .0, 1.75)), ((-.91, -.09, 0), (-.53, .29, .42)), ((.28, -.47, 0), (.56, -.19, .34)), ((-1.75, -.98, 0), (-1.40, -.70, .6)), ((-1.55, -.95, .5), (-1.25, -.72, 1.4))]
+         ((-1.55, -.20, 0), (-1.35, .0, 1.75)), ((-1.40, -.10, 0), (-.90, .42, .28)), ((-.91, -.09, 0), (-.53, .29, .42)), ((.28, -.47, 0), (.56, -.19, .34)), ((-1.75, -.98, 0), (-1.40, -.70, .6)), ((-1.55, -.95, .5), (-1.25, -.72, 1.4))]
     return mb, b
 # ---------- carriola di schegge
 def forest_wood_barrow(R):
@@ -151,7 +158,8 @@ def forest_wood_barrow(R):
     co_iron(mb, R, [(-.80, -.12, .22), (-.80, .12, .22)], .024)
     # carico: letto di riempimento e schegge alla rinfusa a colmo
     with tint(mb, '#7A4626'): mb.add([Vector((x, y, .60)) for x, y in ((-.55, -.33), (.46, -.33), (.46, .33), (-.55, .33))], [(0, 1, 2, 3)], [uv(PLASTER, .5, .5)]*4, [.8]*4, smooth=False)
-    for _ in range(L3(150, 60, 22)):
+    with surf(mb, "bark_shred", scale=.5), put(mb, 0, 0, .60): mound(mb, R, -.05, 0, .46, .30, .13, '#FFFFFF')
+    for _ in range(L3(130, 52, 20)):
         x, y = R.uniform(-.50, .40), R.uniform(-.27, .27); h = .15*max(0, 1-((x+.05)/.56)**2-(y/.42)**2); l = R.uniform(.16, .34)*L3(1, 1.15, 1.35)
         co_shard(mb, R, (x, y, .62+R.uniform(0, 1)*h+.02), l, R.uniform(.035, .07)*L3(1, 1.3, 1.9), R.uniform(.02, .035), R.gauss(0, .55), R.gauss(0, .24), R.uniform(-.5, .5))
     for x, y, a in ((-.2, -.15, .3), (.12, .12, -.6)):
@@ -171,17 +179,20 @@ def co_rake(mb, R, p, yaw, tilt):
 def forest_coal_heap(R):
     """Mucchio di carbone con il rastrello di ferro piantato e un sacco pieno."""
     mb = MB(); cx, cy, rx, ry, H = -.12, 0., .66, .55, .42
-    mound(mb, R, cx, cy, rx*.88, ry*.88, H*.72, '#1E181A')
-    for _ in range(L3(215, 80, 30)):
+    f0 = len(mb.f)
+    mound(mb, R, cx, cy, rx*.88, ry*.88, H*.72, '#B0B0B0')
+    for _ in range(L3(205, 80, 30)):
         a = R.uniform(0, 6.28); q = math.sqrt(R.random()); z = H*.78*max(0, 1-q**1.7)+R.uniform(.015, .06)
-        cc_coal(mb, R, (cx+math.cos(a)*q*rx*.92, cy+math.sin(a)*q*ry*.92, z), R.uniform(.075, .135)*L3(1, 1.45, 2.1))
+        cc_coal(mb, R, (cx+math.cos(a)*q*rx*.92, cy+math.sin(a)*q*ry*.92, z), R.uniform(.075, .135)*L3(1, 1.45, 2.1), R.choice(('#C0C0C0', '#A0A0A0', '#808080')))
     for _ in range(L3(34, 12, 4)):
-        a = R.uniform(0, 6.28); q = R.uniform(1., 1.3); cc_coal(mb, R, (cx+math.cos(a)*q*rx, cy+math.sin(a)*q*ry, .02), R.uniform(.03, .065))
+        a = R.uniform(0, 6.28); q = R.uniform(1., 1.3); cc_coal(mb, R, (cx+math.cos(a)*q*rx, cy+math.sin(a)*q*ry, .02), R.uniform(.03, .065), '#A0A0A0')
+    sr_skin_auto(mb, f0, "charcoal", .6)
     co_rake(mb, R, (cx+.02, cy-.34, H*.80), -16, 22)
     cp_puff(mb, R, (.66, .12, .24), (.44, .38, .52), '#B8925A', p=2.7, pinch=.42, n=L3(16, 10, 6), m=L3(9, 6, 4))
     cp_puff(mb, R, (.66, .12, .54), (.17, .15, .12), '#A07C48', p=2.4, n=L3(9, 7, 5), m=L3(5, 4, 3))
     wrap(mb, .66, .12, .49, .085, 2)
-    for k in range(3): cc_coal(mb, R, (.50+.11*k, -.20-.04*(k % 2), .035), .07)
+    with surf(mb, "charcoal", scale=.6):
+        for k in range(3): cc_coal(mb, R, (.50+.11*k, -.20-.04*(k % 2), .035), .07, '#A0A0A0')
     co_tufts(mb, R, ((-.82, .18), (-.6, -.46), (.45, -.45), (.85, .30), (.1, .60)), (8, 4, 2))
     return mb, [((cx-.52, cy-.43, 0), (cx+.52, cy+.43, .36)), ((.45, -.07, 0), (.87, .31, .55))]
 # ---------- tappeto di schegge
@@ -191,7 +202,9 @@ def forest_wood_chips(R):
     def spot(k=1.):
         a = R.uniform(0, 6.28); q = R.random()**.62*k; e = 1+.14*math.sin(3*a+1.3)+.08*math.sin(5*a)
         return math.cos(a)*q*1.17*e, math.sin(a)*q*.98*e
-    for _ in range(L3(120, 55, 24)):
+    with surf(mb, "bark_shred", scale=.6):                                                          # tappeto di segatura sotto le schegge
+        for x, y, rx, ry in ((-.12, .02, .90, .72), (.55, -.30, .48, .40), (-.50, .40, .42, .36)): mound(mb, R, x, y, rx, ry, .022+.004*x, '#FFFFFF')
+    for _ in range(L3(110, 50, 22)):
         x, y = spot(); cc_flake(mb, R, x, y, R.uniform(-.006, .012), R.uniform(.09, .2)*L3(1, 1.25, 1.6), R.choice(('#8A3E22', '#A04A28', '#7A3A20', '#B85C30', '#C9884C')))
     for _ in range(L3(96, 40, 14)):
         x, y = spot(.9); co_shard(mb, R, (x, y, R.uniform(.012, .04)), R.uniform(.09, .26)*L3(1, 1.2, 1.5), R.uniform(.024, .05)*L3(1, 1.3, 1.8), R.uniform(.014, .024), R.uniform(0, 3.14), R.gauss(0, .08), R.gauss(0, .15))

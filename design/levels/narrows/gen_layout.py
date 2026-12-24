@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw
 import gen_farshore as farshore
 import gen_harbour as harbour
 import gen_strait as g
+import gen_terraces as terraces
 from gen_strait import H_MAX, H_MIN, HALF, N, SEA, SEED
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -33,6 +34,7 @@ PATHS = {
     "sandbar": dict(kind="trail", pts=[(28, 62), *flat(g.BAR), (-50, 52), (-53, 34), (-53.6, 22.5)]),
     "windward": dict(kind="trail", pts=[(-53.6, 22.5), (-60, 22.5), (-63.6, 20), (-75.0, 20), (-76, 8), (-78, -1.6), *flat(g.WEST_WALK)]),
     "hut_walk": dict(kind="trail", pts=[(49, 122), (38, 122), (30.6, 122), (13.4, 122)]),
+    **terraces.PATHS,
 }
 LEGS = [("1", "La strada della costa fino al porto", ["south_road", "quay_walk"]), ("2", "Il porto a gradoni fino alla rupe", ["harbour_stairs"]), ("3", "Il cammino sopra lo stretto, verso il Floe", ["north_walk"])]
 
@@ -57,6 +59,9 @@ POIS = [
 ]
 
 
+POIS += [poi(id, name, kind, p, 5, note=note) for id, name, kind, p, note in terraces.POIS]
+
+
 def noise(seed, cell):
     """Rumore morbido N x N, ampiezza circa 1."""
     rng = np.random.default_rng(seed)
@@ -73,7 +78,9 @@ def noise(seed, cell):
 def build():
     ax = np.arange(N, dtype=np.float32) - HALF
     X, Z = np.meshgrid(ax, ax)
-    h, field = g.shape(X, Z, (noise(SEED, 110), noise(SEED + 1, 26), noise(SEED + 2, 7)))
+    grain = (noise(SEED, 110), noise(SEED + 1, 26), noise(SEED + 2, 7))
+    h, field = g.shape(X, Z, grain)
+    h = terraces.carve(X, Z, h, grain[2], g.box, g.ramps)
     h = farshore.shape(X, Z, h)
     return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32), field
 
@@ -101,7 +108,7 @@ def walk(h, pts):
 def decks(h):
     """Pavimenti invisibili dove terreno e pezzi non combaciano: piede e testa di ogni scala, i due capi del ponte."""
     out = []
-    for (x0, z0, y0), (x1, z1, y1) in g.STAIRS:
+    for (x0, z0, y0), (x1, z1, y1) in [*g.STAIRS, *terraces.STAIRS]:
         n = math.hypot(x1 - x0, z1 - z0)
         dx, dz = (x1 - x0) / n, (z1 - z0) / n
         spot = lambda at_, y: [round(x0 + dx * at_, 2), round(y, 3), round(z0 + dz * at_, 2)]
@@ -148,7 +155,10 @@ def main():
     objects = harbour.objects(ground, field, [v["pts"] for v in PATHS.values()])
     objects, far_pois, far_lamps = farshore.apply(objects, ground)
     PATHS["farshore"] = dict(kind="trail", pts=farshore.PATH)     # dopo gli oggetti: la semina di scogli e merci non cambia
+    terraces.trim_shadows(objects)
     lights = harbour.lights()
+    for key, more in terraces.lights().items():
+        lights[key] += more
     lights["lamps"] += far_lamps
     legs = []
     for num, name, keys in LEGS:
@@ -165,8 +175,8 @@ def main():
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
         terrain=dict(size_m=N, region_size=256, regions="2 x 2", vertex_spacing=1.0, height_range=[H_MIN, H_MAX], r16_file="narrows_height.r16",
                      r16_format="uint16 little-endian, righe da nord a sud, colonne da ovest a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)", water_level_y=SEA),
-        objects=objects, decks=decks(h), **lights, lines=rows, dry=farshore.DRY, trodden=[[x, z, 6.0] for _, x, z, _, y in harbour.HOMES if y > 12.7],
-        paved=[[*r] for r, _ in [*g.FLOORS, *g.WEST_FLOORS]], whirlpool=[*g.WHIRL, 9.0], cave=[*g.CAVE],
+        objects=objects, decks=decks(h), **lights, lift=terraces.LIFT, lines=rows, dry=farshore.DRY, trodden=[[x, z, 6.0] for _, x, z, _, y in harbour.HOMES if y > 12.7] + terraces.trodden(),
+        paved=[[*r] for r, _ in [*g.FLOORS, *g.WEST_FLOORS, *[f for f in terraces.FLOORS if f[1] < terraces.C]]], whirlpool=[*g.WHIRL, 9.0], cave=[*g.CAVE],
         paths={k: dict(kind=v["kind"], length_m=walk(h, v["pts"])[0], pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS] + far_pois, inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )

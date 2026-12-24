@@ -20,8 +20,8 @@ def hs_drawer(mb, R, x, y, z, w, h):
         hb_box(mb, R, (x, y-.068, z-.025), (.19, .026, .032), 0)
         for sg in (-1, 1): hb_box(mb, R, (x+sg*.082, y-.048, z-.002), (.034, .03, .072), 2)
 def hs_bunch(mb, R, x, y, z, L, cols):
-    """Mazzo appeso piu' pieno di hb_bunch."""
-    hb_bunch(mb, R, x, y, z, L, cols); hb_leaves(mb, R, (x, y, z-L*.72), (.085, .06, L*.34), 26, cols, L*.24, .036, -1.3)
+    """Mazzo appeso della bottega: il mazzo grande di hx_bunch."""
+    hx_bunch(mb, R, x, y, z, L*1.12, cols, 90 if x < -1.45 else 0)
 def hs_planks(mb, R, x0, x1, y, z0, z1, cols=('#96603A', '#A66C40', '#885232'), w=.20):
     """Parete di assi verticali sul piano y (fronte -Y, vista dai due lati)."""
     n = max(1, round((x1-x0)/L3(w, w*1.8, w*4)))
@@ -30,9 +30,10 @@ def hs_planks(mb, R, x0, x1, y, z0, z1, cols=('#96603A', '#A66C40', '#885232'), 
 def forest_herb_shop(R):
     """Banco dell'erborista: cassetti, ampolle, libro, mortaio, mazzi appesi, frontone con mantovana, stendardo azzurro, lanterna, vasi."""
     mb = MB(); X, Yf, Yb = 1.38, -1.05, 1.12; F, top = .14, 1.0
+    HB_FAR[0] = True
     # basamento di pietra, assito, lastricato e gradini
     for x0, y0, rz, w in face_sides(-1.46, 1.46, Yf-.12, Yb+.08):
-        with put(mb, x0, y0, 0, rz), tint(mb, '#8E9092'): stone_field(mb, R, 0, w, -.20, .10, .07, row=(.30, .31), wd=(.4, .75))
+        with surf(mb, 'moss_stone', None, 1.2), put(mb, x0, y0, 0, rz), tint(mb, '#8E9092'): stone_field(mb, R, 0, w, -.20, .10, .07, row=(.30, .31), wd=(.4, .75))
     with tint(mb, HB_WOOD):
         for i in range(L3(12, 8, 4)): k = L3(12, 8, 4); hb_box(mb, R, (lerp(-1.46, 1.46, (i+.5)/k), (Yf-.12+Yb+.08)/2, F-.03), (2.92/k-.012, Yb-Yf+.2, .06), 1)
     for x, y, sx, sy in ((-.55, -1.42, .50, .26), (-.02, -1.44, .48, .24), (.50, -1.41, .52, .27), (1.02, -1.43, .46, .24), (1.46, -1.34, .34, .26)):
@@ -60,7 +61,7 @@ def forest_herb_shop(R):
         return lambda u, v: Vector((sg*lerp(RX, 0, v), lerp(y0, y1, u), lerp(ze, zr, v)-.09*math.sin(math.pi*v)+.11*(2*u-1)**2*(1-v)**2+.05*(2*u-1)**4*v))
     for sg in (-1, 1):
         f = face(sg)
-        ch_shakes(mb, R, f, (0, 0, 1.9), ex=.26, w=.23, th=.042, cols=HB_SHAKES, lining=HB_LINING, moss=.04)
+        hx_shakes(mb, R, f, (0, 0, 1.9), ex=.26, w=.23, th=.042, cols=HB_SHAKES, lining=HB_LINING, moss=.04)
         for u, sy in ((0, -1), (1, 1)): ch_barge(mb, R, f, u, (0, sy*.04, .012), '#8E4C2A', L3(6, 4, 2), .15)
     with tint(mb, '#96542E'):
         n = L3(4, 3, 2); hz = lambda t: zr+.07+.05*(2*t-1)**4-.02*math.sin(math.pi*t)
@@ -117,7 +118,14 @@ def forest_herb_shop(R):
     for i, (x, z) in enumerate(((-.54, 2.70), (-.18, 2.80), (.18, 2.80), (.54, 2.70))): hs_bunch(mb, R, x, Yf-.20, z, .56, (HB_DRY[0], HB_DRY[1], HB_DRY[1], HB_PURPLE)[i])
     with tint(mb, HB_DARK): log(mb, R, (-1.52, -1.02, 2.02), (-1.52, .42, 2.02), .024, .024, wob=.04, seg=2)
     for i, y in enumerate((-.82, -.47, -.12, .23)): hs_bunch(mb, R, -1.52, y, 2.00, R.uniform(.48, .56), (HB_DRY[0], HB_DRY[1], HB_PURPLE, HB_DRY[3])[i])
-    for i, x in enumerate((-.72, -.28, .72)): hb_bunch(mb, R, x, .55, 2.20, .46, HB_DRY[(i+1) % 4])
+    for i, x in enumerate((-.72, -.28, .72)): hx_bunch(mb, R, x, .55, 2.20, .50, HB_DRY[(i+1) % 4])
+    # scorte: erbe secche sui ripiani, sacchetti, cesti sotto la gronda di destra del banco e merce fitta
+    for x, c in (() if C.lod == 2 else ((-1.02, 1), (-.62, 0), (-.20, 3), (.52, 1), (1.02, 2))):
+        hb_basket(mb, x, .98, F+.30, .15, .13); hb_leaves(mb, R, (x, .98, F+.40), (.12, .10, .08), 26, HB_DRY[c], .10, .030, .7)
+    for y, c in ((.62, 1), (.22, 0), (-.18, 3), (-.52, 2)):
+        hb_leaves(mb, R, (X-.17, y, 1.56), (.10, .15, .08), 30, HB_DRY[c], .11, .030, .4)
+    for x, y in (() if C.lod == 2 else ((-.95, -1.10), (.86, -1.14))): cp_puff(mb, R, (x, y, top+.07), (.17, .15, .16), '#C2A46E', p=3, rough=.08)
+    hb_jar(mb, R, .26, -.86, top, .07, .20, '#C98A4A'); hb_jar(mb, R, .80, -.86, top, .06, .16, '#5E7A68'); hb_mortar(mb, R, .95, -1.08, top, .08, '#B06A40')
     # stendardo azzurro e lanterna
     with put(mb, -1.56, .80, 2.0, -90): hb_banner(mb, R, .48, .92)
     with tint(mb, HB_DARK):

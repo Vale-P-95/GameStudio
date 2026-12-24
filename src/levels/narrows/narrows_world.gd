@@ -9,6 +9,7 @@ const CAULKER_SPOT := Vector3(24.8, 10.5, 3.0)
 ## The moon mirror stands on top of the Pine Spur, looking over the whole strait.
 const MIRROR_SPOT := Vector2(42.4, -61.0)
 const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
+const TERRACE_LIFT := preload("res://src/levels/narrows/terrace_lift.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
 const ROOMS_PATH := DATA_DIR + "narrows_rooms.json"
@@ -36,7 +37,7 @@ const TINTS: Dictionary[int, Color] = {
 const SAND_UNDER_SEA := 26.0
 const SAND_UNDER_CLIFF := 1.0
 ## Pieces of sculpted rock by place (gen_rock.py).
-const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7}
+const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7, "terraces": 4}
 const ROCK_LOOK := {
 	"rock_tint": Vector3(1.92, 1.68, 1.16),
 	"moss_gain": 0.22,
@@ -195,8 +196,17 @@ func _build_level_content() -> void:
 	add_child(cave)
 	cave.build((walls.get_child(0) as MeshInstance3D).material_override)
 	LevelDecks.build(self, layout.data["decks"])
+	_build_lift()
 	_build_whirlpool()
 	_add_sounds()
+
+
+## The hoist between the top step of the harbour and the sail terrace.
+func _build_lift() -> void:
+	var lift: Node3D = TERRACE_LIFT.new()
+	lift.name = "TerraceLift"
+	add_child(lift)
+	lift.build(layout.data["lift"])
 
 
 ## The houses of the harbour with a furnished inside, each with its doors in meta "doors".

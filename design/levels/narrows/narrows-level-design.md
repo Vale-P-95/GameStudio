@@ -105,8 +105,8 @@ A nord del villaggio sopravvento, fra la rupe e il mare: tre case su pali nell'a
 | Cosa | Funzione |
 | --- | --- |
 | Sentiero `farshore` | Porto → banco di sabbia → villaggio sopravvento → pontile: la riva si raggiunge a piedi |
-| N13 Salt Pans | Vista sulle saline; il sale spiega il pesce conservato sulle due rive |
-| N14 Stilt Houses | Secondo punto di riposo della terra (scorre la luce), di fronte al porto |
+| N15 Salt Pans | Vista sulle saline; il sale spiega il pesce conservato sulle due rive |
+| N16 Stilt Houses | Secondo punto di riposo della terra (scorre la luce), di fronte al porto |
 | Raccolta | Giunchi, canne e canapa (`narrows_farshore_gathering.json`) |
 
 Il sale non è ancora un materiale dell'inventario: aggiungerlo è una scelta di economia. Le porte delle palafitte sono soglie, senza interno.

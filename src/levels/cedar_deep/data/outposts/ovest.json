@@ -490,6 +490,244 @@
    ],
    "far_shadow": false
   },
+  "forest_herb_fence": {
+   "kit": "forest_herb_fence",
+   "shape": "",
+   "size": [
+    2.7,
+    0.7,
+    0.6
+   ],
+   "collide": "kit",
+   "visible_to": 90,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_herb_lamp": {
+   "kit": "forest_herb_lamp",
+   "shape": "",
+   "size": [
+    1.1,
+    2.1,
+    0.7
+   ],
+   "collide": "kit",
+   "visible_to": 110,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_herb_barrels": {
+   "kit": "forest_herb_barrels",
+   "shape": "",
+   "size": [
+    2.0,
+    1.2,
+    1.1
+   ],
+   "collide": "kit",
+   "visible_to": 90,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_herb_steps": {
+   "kit": "forest_herb_steps",
+   "shape": "",
+   "size": [
+    3.1,
+    1.0,
+    2.8
+   ],
+   "collide": "kit",
+   "visible_to": 110,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_herb_dry_fence": {
+   "kit": "forest_herb_dry_fence",
+   "shape": "",
+   "size": [
+    3.5,
+    1.8,
+    0.9
+   ],
+   "collide": "kit",
+   "visible_to": 110,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_herb_mossrocks": {
+   "kit": "forest_herb_mossrocks",
+   "shape": "",
+   "size": [
+    2.6,
+    0.6,
+    2.0
+   ],
+   "collide": "kit",
+   "visible_to": 160,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_cascade": {
+   "kit": "forest_cascade",
+   "shape": "",
+   "size": [
+    4.4,
+    2.4,
+    8.6
+   ],
+   "collide": "kit",
+   "visible_to": 220,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_tree_platform": {
+   "kit": "forest_tree_platform",
+   "shape": "",
+   "size": [
+    5.1,
+    6.5,
+    3.8
+   ],
+   "collide": "kit",
+   "visible_to": 300,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_tools_collier": {
+   "kit": "forest_tools_collier",
+   "shape": "",
+   "size": [
+    2.1,
+    1.5,
+    1.1
+   ],
+   "collide": "kit",
+   "visible_to": 90,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_tools_resin": {
+   "kit": "forest_tools_resin",
+   "shape": "",
+   "size": [
+    1.9,
+    1.1,
+    0.8
+   ],
+   "collide": "kit",
+   "visible_to": 90,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_tools_herb": {
+   "kit": "forest_tools_herb",
+   "shape": "",
+   "size": [
+    1.9,
+    1.7,
+    0.7
+   ],
+   "collide": "kit",
+   "visible_to": 90,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_fence_twisted": {
+   "kit": "forest_fence_twisted",
+   "shape": "",
+   "size": [
+    2.1,
+    1.4,
+    0.5
+   ],
+   "collide": "kit",
+   "visible_to": 110,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_wall_logs": {
+   "kit": "forest_wall_logs",
+   "shape": "",
+   "size": [
+    2.1,
+    1.2,
+    0.8
+   ],
+   "collide": "kit",
+   "visible_to": 110,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
+  "forest_wall_stone_moss": {
+   "kit": "forest_wall_stone_moss",
+   "shape": "",
+   "size": [
+    2.1,
+    0.9,
+    0.8
+   ],
+   "collide": "kit",
+   "visible_to": 110,
+   "shadow": true,
+   "steps": [
+    18,
+    45
+   ],
+   "far_shadow": false
+  },
   "forest_resin_trunk": {
    "tree": {
     "model": [
@@ -656,6 +894,14 @@
    "x": -188.0,
    "z": 466.0,
    "y": 8.76,
+   "yaw": 0,
+   "zone": "west"
+  },
+  {
+   "k": "forest_cascade",
+   "x": -188.0,
+   "y": 8.41,
+   "z": 460.0,
    "yaw": 0,
    "zone": "west"
   },
@@ -837,9 +1083,9 @@
   },
   {
    "k": "forest_spring_store",
-   "x": -185.0,
-   "z": 459.0,
-   "y": 8.1,
+   "x": -183.81,
+   "z": 458.03,
+   "y": 7.86,
    "yaw": 10,
    "zone": "west"
   },
@@ -860,18 +1106,170 @@
    "zone": "west"
   },
   {
-   "k": "forest_skunk_cabbage",
+   "k": "forest_herb_steps",
+   "x": -178.0,
+   "z": 466.0,
+   "y": 7.32,
+   "yaw": -25,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_barrels",
+   "x": -205.0,
+   "z": 473.0,
+   "y": 9.04,
+   "yaw": 40,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_dry_fence",
+   "x": -205.0,
+   "z": 478.0,
+   "y": 9.08,
+   "yaw": 60,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_fence",
+   "x": -196.6,
+   "z": 481.52,
+   "y": 8.14,
+   "yaw": 5,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_fence",
+   "x": -192.0,
+   "z": 482.5,
+   "y": 8.27,
+   "yaw": -8,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_lamp",
    "x": -184.0,
-   "z": 461.0,
-   "y": 7.99,
+   "z": 478.0,
+   "y": 8.28,
+   "yaw": -30,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_lamp",
+   "x": -179.8,
+   "z": 470.77,
+   "y": 8.15,
+   "yaw": 40,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_mossrocks",
+   "x": -182.8,
+   "z": 461.38,
+   "y": 7.75,
+   "yaw": 70,
+   "zone": "west"
+  },
+  {
+   "k": "forest_herb_mossrocks",
+   "x": -195.0,
+   "z": 457.0,
+   "y": 9.02,
+   "yaw": -20,
+   "zone": "west"
+  },
+  {
+   "k": "forest_tree_platform",
+   "x": -195.04,
+   "z": 420.3,
+   "y": 10.56,
+   "yaw": -25,
+   "zone": "west"
+  },
+  {
+   "k": "forest_tools_collier",
+   "x": -210.88,
+   "z": 437.7,
+   "y": 13.1,
+   "yaw": 20,
+   "zone": "west"
+  },
+  {
+   "k": "forest_tools_resin",
+   "x": -194.0,
+   "z": 445.0,
+   "y": 8.54,
+   "yaw": -40,
+   "zone": "west"
+  },
+  {
+   "k": "forest_tools_herb",
+   "x": -172.11,
+   "z": 462.68,
+   "y": 6.56,
+   "yaw": -30,
+   "zone": "west"
+  },
+  {
+   "k": "forest_wall_logs",
+   "x": -229.0,
+   "z": 420.0,
+   "y": 16.4,
+   "yaw": 90,
+   "zone": "west"
+  },
+  {
+   "k": "forest_wall_logs",
+   "x": -229.0,
+   "z": 422.0,
+   "y": 16.34,
+   "yaw": 90,
+   "zone": "west"
+  },
+  {
+   "k": "forest_fence_twisted",
+   "x": -221.0,
+   "z": 439.0,
+   "y": 14.29,
+   "yaw": 35,
+   "zone": "west"
+  },
+  {
+   "k": "forest_fence_twisted",
+   "x": -196.48,
+   "z": 437.63,
+   "y": 8.39,
+   "yaw": -40,
+   "zone": "west"
+  },
+  {
+   "k": "forest_wall_stone_moss",
+   "x": -210.0,
+   "z": 477.0,
+   "y": 9.61,
+   "yaw": 70,
+   "zone": "west"
+  },
+  {
+   "k": "forest_wall_stone_moss",
+   "x": -172.0,
+   "z": 473.0,
+   "y": 7.01,
+   "yaw": -55,
+   "zone": "west"
+  },
+  {
+   "k": "forest_skunk_cabbage",
+   "x": -184.5,
+   "z": 462.73,
+   "y": 8.19,
    "yaw": 0,
    "zone": "west"
   },
   {
    "k": "forest_skunk_cabbage",
-   "x": -192.0,
-   "z": 459.0,
-   "y": 8.61,
+   "x": -192.29,
+   "z": 458.91,
+   "y": 8.65,
    "yaw": 120,
    "zone": "west"
   },
@@ -945,6 +1343,14 @@
    "z": 453.0,
    "y": 9.29,
    "yaw": -10,
+   "zone": "west"
+  },
+  {
+   "k": "forest_resin_trunk",
+   "x": -195.04,
+   "z": 420.3,
+   "y": 10.56,
+   "yaw": -25,
    "zone": "west"
   }
  ],
@@ -1162,6 +1568,11 @@
    4.7
   ],
   [
+   -188.0,
+   460.0,
+   5.0
+  ],
+  [
    -183.5,
    469.3,
    2.1
@@ -1272,8 +1683,8 @@
    1.7
   ],
   [
-   -185.0,
-   459.0,
+   -183.8,
+   458.0,
    1.7
   ],
   [
@@ -1287,13 +1698,108 @@
    1.6
   ],
   [
-   -184.0,
-   461.0,
-   1.6
+   -178.0,
+   466.0,
+   2.6
+  ],
+  [
+   -205.0,
+   473.0,
+   1.8
+  ],
+  [
+   -205.0,
+   478.0,
+   2.3
+  ],
+  [
+   -196.6,
+   481.5,
+   2.0
   ],
   [
    -192.0,
-   459.0,
+   482.5,
+   2.0
+  ],
+  [
+   -184.0,
+   478.0,
+   1.3
+  ],
+  [
+   -179.8,
+   470.8,
+   1.3
+  ],
+  [
+   -182.8,
+   461.4,
+   2.2
+  ],
+  [
+   -195.0,
+   457.0,
+   2.2
+  ],
+  [
+   -195.0,
+   420.3,
+   3.5
+  ],
+  [
+   -210.9,
+   437.7,
+   1.8
+  ],
+  [
+   -194.0,
+   445.0,
+   1.7
+  ],
+  [
+   -172.1,
+   462.7,
+   1.7
+  ],
+  [
+   -229.0,
+   420.0,
+   1.7
+  ],
+  [
+   -229.0,
+   422.0,
+   1.7
+  ],
+  [
+   -221.0,
+   439.0,
+   1.7
+  ],
+  [
+   -196.5,
+   437.6,
+   1.7
+  ],
+  [
+   -210.0,
+   477.0,
+   1.7
+  ],
+  [
+   -172.0,
+   473.0,
+   1.7
+  ],
+  [
+   -184.5,
+   462.7,
+   1.6
+  ],
+  [
+   -192.3,
+   458.9,
    1.6
   ],
   [
@@ -1373,6 +1879,94 @@
    "#FFB45A",
    1.8,
    7.0
+  ],
+  [
+   -193.21,
+   437.55,
+   2.0,
+   "#FFAE55",
+   1.6,
+   6.5
+  ],
+  [
+   -190.12,
+   450.13,
+   2.0,
+   "#FFAE55",
+   1.6,
+   6.5
+  ],
+  [
+   -176.0,
+   460.2,
+   2.0,
+   "#FFAE55",
+   1.6,
+   6.5
+  ],
+  [
+   -195.04,
+   422.7,
+   5.6,
+   "#FFB45A",
+   2.0,
+   9.0
+  ],
+  [
+   -226.0,
+   427.0,
+   2.6,
+   "#FF9A45",
+   1.4,
+   11.0
+  ],
+  [
+   -191.0,
+   469.0,
+   2.4,
+   "#FFC070",
+   1.2,
+   9.0
+  ],
+  [
+   -209.4,
+   431.16,
+   1.6,
+   "#FFB45A",
+   1.6,
+   6.0
+  ],
+  [
+   -187.0,
+   476.0,
+   1.6,
+   "#FFB45A",
+   1.6,
+   6.0
+  ],
+  [
+   -168.0,
+   458.0,
+   1.6,
+   "#FFB45A",
+   1.6,
+   6.0
+  ],
+  [
+   -184.0,
+   478.0,
+   1.6,
+   "#FFB45A",
+   1.6,
+   6.0
+  ],
+  [
+   -179.8,
+   470.77,
+   1.6,
+   "#FFB45A",
+   1.6,
+   6.0
   ]
  ],
  "pois": [

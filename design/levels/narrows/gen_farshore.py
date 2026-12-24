@@ -70,8 +70,8 @@ def apply(objects, ground):
     for kind, x, z, yaw in FLORA:
         put("coast_far_" + kind, x, z, yaw)
     lamps += [[-50.0, -44.5, 2.4, "#FFB058", 1.8, 6.0], [-47.6, -2.0, round(SEA + 2.2 - ground(-47.6, -2.0), 2), "#FFB058", 2.0, 7.0]]
-    pois = [dict(id="N13", name="Salt Pans", zone="Windward Shore", phase="L", kind="vista", x=-56.6, z=-13.0, r=5, quests=[], dialogue=[], lore=[],
+    pois = [dict(id="N15", name="Salt Pans", zone="Windward Shore", phase="L", kind="vista", x=-56.6, z=-13.0, r=5, quests=[], dialogue=[], lore=[],
                  note="Le saline della riva di Dorric: il sale per il pesce"),
-            dict(id="N14", name="Stilt Houses", zone="Windward Shore", phase="L", kind="rest", x=-55.0, z=-22.0, r=4, quests=[], dialogue=[], lore=[],
+            dict(id="N16", name="Stilt Houses", zone="Windward Shore", phase="L", kind="rest", x=-55.0, z=-22.0, r=4, quests=[], dialogue=[], lore=[],
                  note="Riposo sul pontile fra le case sull'acqua, di fronte al porto")]
     return keep, [dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in pois], lamps
