@@ -115,9 +115,7 @@ def floe_cook_tripod(R):
         for j in range(n): a = 6.2832*(j+.5*row)/n; stone_(mb, R, (math.cos(a)*rr, math.sin(a)*rr, z), (.32, .23, .15), math.degrees(a)+90, R.choice(SLATE_C))
     with tint(mb, '#7C746C'): lathe(mb, [(.20, .24, .7), (.40, .34, 1.), (.38, .40, 1.1), (.28, .36, .8), (0, .34, .7)], PLASTER, n=L3(16, 10, 7))
     with tint(mb, '#C89A4A'): lathe(mb, [(.27, .375, 1.2), (0, .39, 1.5)], PLASTER, n=L3(16, 10, 7))
-    o = getattr(mb, 't', None); mb.t = None
-    for a in (0, 1.57): d = Vector((math.cos(a), math.sin(a), 0)); vs = [d*.035+Vector((0, 0, .39)), d*.05+Vector((0, 0, .47)), Vector((0, 0, .62)), -d*.05+Vector((0, 0, .47)), -d*.035+Vector((0, 0, .39))]; mb.add(vs, [(0, 1, 2, 3, 4), (4, 3, 2, 1, 0)], [uv(PLASTER, .5, .5)]*5, [(1.5, .9, .35), (1.7, 1.2, .5), (1.8, 1.6, .9), (1.7, 1.2, .5), (1.5, .9, .35)], mat=2, smooth=False)
-    mb.t = o
+    fl_flame(mb, R, 0, 0, .37, .34, mat=3)
     for a, b in (((-.75, -.5, .05), (-.25, -.62, .07)), ((.3, -.66, .06), (.8, -.42, .05))): woody(mb, R, [a, b], .06, .05, '#6E5236', n=8, tip=False)
     pelt(mb, R, lambda u, v: Vector((lerp(.80, 1.28, u)-.16*v, lerp(-.52, -.20, u)+.12*v, lerp(.02, .66, v))), '#B8A888', k=7, h=.16)
     ice_floor(mb, R, 1.05, .8, 12, 0, 0, (.25, .5))
