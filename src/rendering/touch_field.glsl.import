@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cveql2ehulxrn"
+path="res://.godot/imported/touch_field.glsl-061b5a2e1559f50fb9ae290fbc3b5016.res"
+
+[deps]
+
+source_file="res://src/rendering/touch_field.glsl"
+dest_files=["res://.godot/imported/touch_field.glsl-061b5a2e1559f50fb9ae290fbc3b5016.res"]
+
+[params]
+

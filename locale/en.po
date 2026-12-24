@@ -1190,6 +1190,21 @@ msgstr "Medium"
 msgid "UI.GRAPHICS.HIGH"
 msgstr "High"
 
+msgid "UI.GRAPHICS.AUTO"
+msgstr "Automatic graphics"
+
+msgid "UI.GRAPHICS.UPSCALER"
+msgstr "Image reconstruction"
+
+msgid "UI.GRAPHICS.UPSCALER_SIMPLE"
+msgstr "Simple"
+
+msgid "UI.GRAPHICS.UPSCALER_SHARP"
+msgstr "Sharp (FSR 1)"
+
+msgid "UI.GRAPHICS.UPSCALER_TEMPORAL"
+msgstr "Temporal (FSR 2.2)"
+
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
 
