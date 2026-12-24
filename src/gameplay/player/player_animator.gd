@@ -320,6 +320,8 @@ const STATE_CLIPS := {
 @export var animation_player: AnimationPlayer
 
 var tree: AnimationTree
+## Draw and stow of the weapon in hand.
+var gestures := WeaponGestures.new(self)
 var current: StringName = &""
 var _playback: AnimationNodeStateMachinePlayback
 var _machine: AnimationNodeStateMachine
@@ -343,6 +345,7 @@ func _ready() -> void:
 	if player == null or animation_player == null:
 		return
 	add_combat_clips(animation_player)
+	WeaponGestures.add_clips(animation_player)
 	_build_tree()
 	_add_string_hand()
 	_add_modifiers()
@@ -365,6 +368,7 @@ func _physics_process(delta: float) -> void:
 	_gait_speed = lerpf(_gait_speed, 0.0 if stepping else flat.length(), follow)
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
 	tree.set(&"parameters/move/carry/blend_amount", _carry)
+	gestures.follow(flat.length())
 	var gait_scale := gait_time_scale(_gait_speed)
 	if has_road_run():
 		gait_scale = road_time_scale(_gait_speed, gait_scale)
@@ -674,6 +678,8 @@ func _end_one_shot(id: StringName) -> void:
 
 
 func _on_state_changed(state: Player.State) -> void:
+	if state != Player.State.MOVE:
+		gestures.stop()
 	match state:
 		Player.State.DODGE:
 			var id := &"roll"
@@ -867,23 +873,30 @@ static func idle_clip(family: StringName, fallback: StringName) -> StringName:
 	return FAMILY_IDLES.get(family, fallback)
 
 
+## Takes the stance of the weapon Wren carries now.
+func settle() -> void:
+	_on_weapon_changed(player.current_weapon())
+
+
 ## Swaps the standing clip to the new weapon's grip.
 func _on_weapon_changed(weapon: Weapon) -> void:
 	if tree == null:
 		return
 	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
-	var idle := idle_clip(family, &"Idle")
-	if family in ARMED_STAND_FAMILIES and animation_player.has_animation(ARMED_STAND):
-		idle = ARMED_STAND
-	if GUARD_IDLES.has(family) and animation_player.has_animation(GUARD_IDLES[family]):
-		idle = GUARD_IDLES[family]
+	# With the weapon put away Wren stands empty-handed.
+	var idle := idle_clip(family, &"Idle") if player.weapon_drawn else &"Idle"
+	if player.weapon_drawn:
+		if family in ARMED_STAND_FAMILIES and animation_player.has_animation(ARMED_STAND):
+			idle = ARMED_STAND
+		if GUARD_IDLES.has(family) and animation_player.has_animation(GUARD_IDLES[family]):
+			idle = GUARD_IDLES[family]
 	if not animation_player.has_animation(idle):
 		idle = &"Idle"
 	_family = family
 	_dress_states(family)
 	_smooth_into(&"move")
 	_idle_node.animation = idle
-	_carry = CARRY_STILL.get(family, 0.0)
+	_carry = CARRY_STILL.get(family, 0.0) if player.weapon_drawn else 0.0
 
 
 ## Gives each state of FAMILY_CLIPS the family's clip, or back the default one.
@@ -940,11 +953,14 @@ func _build_tree() -> void:
 	move_tree.add_node(&"scale", AnimationNodeTimeScale.new())
 	move_tree.connect_node(&"scale", 0, &"gait")
 	AnimationEdits.add_carry_arm(move_tree, animation_player, LEG_BONES)
+	gestures.build(move_tree, &"carry")
 	_machine.add_node(&"move", move_tree)
 	_aim_walk = animation_player.has_animation(AIM_WALK_CLIP)
 	for id: StringName in CLIPS:
 		if id == &"aim" and _aim_walk:
-			_machine.add_node(id, AnimationEdits.gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
+			var aim := AnimationEdits.gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0})
+			gestures.build_reach(aim, &"scale")
+			_machine.add_node(id, aim)
 			continue
 		if id == &"archer_aim":
 			_machine.add_node(

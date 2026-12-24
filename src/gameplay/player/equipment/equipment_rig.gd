@@ -19,7 +19,9 @@ const PAIR_META := &"stow_pair"
 ## The second of two twin tools rides mirrored across the spine, this far over the first (m).
 const PAIR_LIFT := 0.035
 ## How fast the carrying arm takes over from the clip, and lets go, per second.
-const CARRY_EASE := 8.0
+const CARRY_EASE := 4.0
+## A blade's point halfway between the back and the hand: out to the right and up.
+const BLADE_PASS := Vector3(0.6, 0.75, -0.3)
 const ACCESSORY_GROUP := &"equipment_accessory"
 ## Group of the quick-tool model held during the gesture.
 const QUICK_TOOL_GROUP := &"quick_tool_visual"
@@ -101,6 +103,12 @@ var _bow: BowVisual
 var _crossbow: CrossbowVisual
 var _haft: HaftCarry
 var _hands_free := false
+## The weapon is still waiting for the hand to reach it (PlayerAnimator).
+var _swap_pending := false
+var _swap_serial := 0
+var _sling_serial := 0
+## Angle of the current weapon on the back, for the draw and stow gestures.
+var _seat := Quaternion.IDENTITY
 
 
 func _ready() -> void:
@@ -174,11 +182,17 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		copy.transform = off_hand_offset
 		off_hand.add_child(copy)
 	var back := slot(back_bone)
+	var current: Node3D = null
 	for i in stowed.size():
 		if stowed[i] == null or back == null:
 			continue
+		var first := back.get_child_count()
 		_stow(back, stowed[i])
+		if player != null and stowed[i] == player.current_weapon():
+			current = back.get_child(first)
 	_seat_stowed()
+	if current != null:
+		_seat = current.quaternion
 	var hip := slot(hip_bone)
 	if ranged != null and hip != null:
 		var model := WeaponVisual.build(ranged)
@@ -317,11 +331,29 @@ func _apply_body_scene(scene: PackedScene) -> void:
 	dressed.skeleton = dressed.get_path_to(skeleton)
 
 
-func _on_weapon_drawn_changed(_drawn: bool) -> void:
+func _on_weapon_drawn_changed(drawn: bool) -> void:
 	if player.stats.melee_weapons.is_empty():
 		return
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	var wait := animator.gestures.play(drawn) if animator != null else 0.0
+	_swap_serial += 1
+	_swap_pending = wait > 0.0
+	if not _swap_pending:
+		_show_drawn()
+		return
+	get_tree().create_timer(wait, false, true).timeout.connect(_finish_swap.bind(_swap_serial))
+
+
+func _finish_swap(serial: int) -> void:
+	if serial == _swap_serial and _swap_pending:
+		_show_drawn()
+
+
+func _show_drawn() -> void:
+	_swap_pending = false
 	_on_weapon_changed(player.current_weapon())
 	set_hands_free(_hands_free)
+	_ease_held()
 
 
 func _on_weapon_changed(weapon: Weapon) -> void:
@@ -370,7 +402,7 @@ func _carry_weapon(delta: float) -> void:
 	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
 	var wanted := HaftCarry.Stance.NONE
 	var shown := not _hands_free and player.state in [Player.State.MOVE, Player.State.BLOCK]
-	shown = shown and player.weapon_drawn
+	shown = shown and player.weapon_drawn and not _gesturing()
 	if shown and player.is_on_floor():
 		if carried_long.has(family):
 			var blocking := player.state == Player.State.BLOCK
@@ -385,8 +417,41 @@ func _carry_weapon(delta: float) -> void:
 	if wanted != HaftCarry.Stance.NONE:
 		_haft.stance = wanted
 	var target := 0.0 if wanted == HaftCarry.Stance.NONE else 1.0
-	_haft.influence = move_toward(_haft.influence, target, delta * CARRY_EASE)
-	_haft.active = _haft.influence > 0.0
+	_haft.weight = move_toward(_haft.weight, target, delta * CARRY_EASE)
+	_haft.active = _haft.weight > 0.0
+
+
+## During a draw or a stow the weapon in hand turns gradually from and to the
+## angle it has on the back.
+func _ease_held() -> void:
+	if player == null or hand_mount == null:
+		return
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	var back := slot(back_bone)
+	if animator == null or back == null:
+		return
+	var weapon := player.current_weapon()
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	var body := HaftCarry.body_frame(player.facing(), Vector3.UP)
+	var carry := body * HaftCarry.CARRY_AXIS if carried_long.has(family) else Vector3.ZERO
+	var via := body * BLADE_PASS if family == &"blade" else Vector3.ZERO
+	var off_hand := slot(off_hand_bone)
+	if family == &"shortbow" and off_hand != null:
+		for child in off_hand.get_children():
+			if child.is_in_group(WeaponVisual.GROUP) and not child.is_queued_for_deletion():
+				var model := child as Node3D
+				model.transform = off_hand_offset
+				var left := model.global_transform
+				animator.gestures.ease_bow(model, hand_mount, left, back, _seat)
+	for child in hand_mount.get_children():
+		if child.is_in_group(WeaponVisual.GROUP) and not child.is_queued_for_deletion():
+			animator.gestures.ease_weapon(child as Node3D, back, _seat, carry, via)
+
+
+## The draw or stow gesture moves the carrying arm by itself.
+func _gesturing() -> bool:
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	return animator != null and animator.gestures.owns_arms()
 
 
 func _moving() -> bool:
@@ -409,8 +474,9 @@ func _add_haft_carry() -> void:
 	_haft.right_fist = _fist(animator, &"Pole_Idle", ".R")
 	_haft.left_fist = _fist(animator, &"Punch_Enter", ".L")
 	_haft.active = false
-	_haft.influence = 0.0
 	skeleton.add_child(_haft)
+	# After the modifiers, so the weapon is turned against the hand as drawn.
+	skeleton.skeleton_updated.connect(_ease_held)
 
 
 ## The finger rotations of one hand at the end of `clip`.
@@ -603,9 +669,27 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 	reload.timeout.connect(show_stone_in_sling.bind(true))
 
 
+## Shows the sling in the hand once the hand has been to the belt for it.
+func _swap_sling(aiming: bool) -> void:
+	_sling_serial += 1
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	var wait := animator.gestures.reach_hip() if aiming and animator != null else 0.0
+	if wait <= 0.0:
+		show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
+		return
+	var serial := _sling_serial
+	get_tree().create_timer(wait, false, true).timeout.connect(
+		func() -> void:
+			if serial == _sling_serial:
+				show_sling_in_hand(player.stats.ranged_weapon)
+	)
+
+
 func _on_state_changed(state: Player.State) -> void:
+	if _swap_pending and state != Player.State.MOVE:
+		_show_drawn()
 	var aiming := state == Player.State.AIM and player != null and not player.shooter.has_bow()
-	show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
+	_swap_sling(aiming)
 	if state == Player.State.TOOL:
 		show_quick_tool(player.belt.tool_at(player.tools.slot) if player.belt != null else null)
 	else:
