@@ -28,7 +28,8 @@ const FLOE_BONE := "res://assets/art/environments/materials/floe/floe_bone_%s.we
 const FLOE_WOOD := "res://assets/art/environments/materials/floe/floe_wood_%s.webp"
 ## Surface of the GLB -> shader.
 const FLOE_SURFACES: Dictionary[String, String] = {
-	"M_HP_FloeRock": "floe_rock", "M_HP_FloeIce": "floe_ice",
+	"M_HP_FloeRock": "floe_rock",
+	"M_HP_FloeIce": "floe_ice",
 	"M_HP_FloeBone": "floe_grain",
 	"M_HP_FloeWood": "floe_grain",
 }
