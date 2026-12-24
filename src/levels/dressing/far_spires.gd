@@ -257,11 +257,11 @@ func _add_fortress(spot: Array) -> void:
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_smooth_group(-1)
 	# The base reaches down into the rock, so that no gap shows under it.
-	# Stepped courses that widen into the rock, so that the base does not read as one block.
-	for course in 4:
-		var low := -18.0 + 5.2 * course
-		var tone := FORTRESS_STONE.darkened(0.25 - 0.06 * course)
-		_add_tower(tool, Vector3(0, low, 0), 14.6 - 0.7 * course, 5.4, tone)
+	# Stepped courses that grow out of the needle: narrow at the foot, as wide as the keep on top.
+	for course in 6:
+		var low := -30.0 + 5.5 * course
+		var tone := FORTRESS_STONE.darkened(0.3 - 0.05 * course)
+		_add_tower(tool, Vector3(0, low, 0), 6.0 + 1.6 * course, 5.7, tone)
 	_add_tower(tool, Vector3(0, 3, 0), 15.0, 3.0, FORTRESS_STONE)
 	var level := 6.0
 	for storey in 3:
