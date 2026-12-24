@@ -4,6 +4,8 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_disabled;
 
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
 #include "res://assets/art/shaders/wind.gdshaderinc"
 
 uniform sampler2D paint_tex : source_color, filter_linear_mipmap, repeat_enable;
@@ -33,6 +35,7 @@ void vertex() {
 	NORMAL = normalize(mix(NORMAL * sign(dot(NORMAL, out_way) + 0.0001), out_way, 0.62));
 	v_open = clamp(up * 0.7 + 0.18 * length(VERTEX.xz), 0.0, 1.0);
 	v_tone = wind_hash(floor(world.xz * 1.6) + floor(world.y * 1.3)) * 0.6 + wind_hash(floor(origin.xz * 2.0)) * 0.4;
+	VERTEX *= far_shown(origin, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 }
 
 void fragment() {

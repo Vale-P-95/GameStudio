@@ -5,7 +5,7 @@ class_name LitterMeshes
 extends RefCounted
 
 const KINDS: PackedStringArray = [
-	"pebbles", "stones", "twigs", "straw", "leaves", "needles", "cones"
+	"pebbles", "stones", "twigs", "straw", "leaves", "needles", "cones", "duff", "fronds"
 ]
 const STONE := 0.0
 const WOOD := 1.0 / 3.0
@@ -36,6 +36,11 @@ static func patch(kind: String) -> ArrayMesh:
 				_add_leaf(surface, rng, _spot(rng, 0.6))
 		"needles":
 			_add_needles(surface, rng)
+		"duff":
+			_add_duff(surface, rng)
+		"fronds":
+			for i in 3:
+				_add_frond(surface, rng, _spot(rng, 0.45), rng.randf_range(0.34, 0.62))
 		"cones":
 			for i in 3:
 				_add_cone(surface, rng, _spot(rng, 0.5))
@@ -174,6 +179,56 @@ static func _add_needles(surface: SurfaceTool, rng: RandomNumberGenerator) -> vo
 				var next := at + turn * Vector3(length * 0.06, 0.0, 0.0)
 				for corner: Vector3 in [at, next, tip]:
 					_vertex(surface, corner, Vector3.UP, STRAW, tone, 0.8)
+
+
+## A drift of fallen needles: they lie on each other as on a low mound, thick in the middle and
+## scattered at the rim, the lower ones darker because they are wet.
+static func _add_duff(surface: SurfaceTool, rng: RandomNumberGenerator) -> void:
+	var phase := rng.randf() * TAU
+	for i in 230:
+		var a := rng.randf() * TAU
+		var ring := pow(rng.randf(), 0.62)
+		var reach := 0.70 * ring * (1.0 + 0.22 * sin(a * 2.0 + phase) + 0.14 * sin(a * 5.0 - phase))
+		var high := rng.randf() * (1.0 - ring * ring)
+		var middle := Vector3(cos(a) * reach, 0.008 + 0.055 * high, sin(a) * reach)
+		var turn := rng.randf() * TAU
+		var way := Vector3(cos(turn), rng.randf_range(-0.10, 0.22), sin(turn))
+		way *= rng.randf_range(0.035, 0.07)
+		var side := Vector3(-way.z, 0.0, way.x).normalized() * rng.randf_range(0.0022, 0.0040)
+		var tone := rng.randf() * 0.7 + 0.3 * high
+		for corner: Vector3 in [middle - way - side, middle - way + side, middle + way]:
+			_vertex(surface, corner, Vector3.UP, STRAW, tone, high)
+
+
+## A dead spray of a cedar on the ground: a bent rib with leaflets on both sides, that lift a
+## little at the tips.
+static func _add_frond(
+	surface: SurfaceTool, rng: RandomNumberGenerator, foot: Vector3, length: float
+) -> void:
+	const STEPS := 11
+	var heading := rng.randf() * TAU
+	var bend := rng.randf_range(-0.9, 0.9)
+	var tone := rng.randf_range(0.1, 0.9)
+	var at := foot + Vector3.UP * 0.012
+	for k in STEPS:
+		var share := float(k) / STEPS
+		var way := Vector3(cos(heading + bend * share), 0.0, sin(heading + bend * share))
+		var next := at + way * length / STEPS
+		next.y = foot.y + 0.012 + 0.05 * sin(share * PI)
+		var across := Vector3(-way.z, 0.0, way.x)
+		for corner: Vector3 in [at - across * 0.004, at + across * 0.004, next]:
+			_vertex(surface, corner, Vector3.UP, WOOD, tone, 0.6)
+		var reach := length * 0.30 * sin(PI * (0.18 + 0.78 * share))
+		for flip: float in [-1.0, 1.0]:
+			var out := (across * flip + way * 0.95).normalized()
+			var tip := at + out * reach + Vector3.UP * rng.randf_range(0.0, 0.03)
+			var wide := way * length * 0.034
+			var middle := at + out * reach * 0.5 + Vector3.UP * 0.010
+			for corner: Vector3 in [at, middle + wide, middle - wide]:
+				_vertex(surface, corner, Vector3.UP, LEAF, tone, 0.35)
+			for corner: Vector3 in [middle - wide, middle + wide, tip]:
+				_vertex(surface, corner, Vector3.UP, LEAF, tone * 0.8, 0.8)
+		at = next
 
 
 ## A cone of a cedar: a barrel of scales lying on its side, in the wood colour.

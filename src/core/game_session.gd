@@ -16,10 +16,15 @@ var save_service := SaveService.new()
 var bestiary := Bestiary.new()
 ## Coins, materials, kit and weapon rack. Saved under "stores".
 var stores := Stores.new()
+## Land weapons owned and carried. Saved under "arsenal".
+var arsenal := Arsenal.new()
+## What people give for the pages of their creatures (§14).
+var page_rewards := PageRewards.new(arsenal, stores, bestiary, data)
 ## Loose objects taken or moved. Saved under "props".
 var props := PropState.new()
 ## Wren's skills and points. Saved under "skills".
 var skills := SkillTree.new()
+var collection := Collection.new()
 ## Comfort options read by camera and feedback.
 var accessibility := AccessibilitySettings.new()
 ## Onboarding hints, shown once each. Saved under "hints".
@@ -47,14 +52,23 @@ var journey := Journey.new()
 ## Refuges read and roads walked (D-062). Saved under "travel".
 var travel := TravelLog.new()
 
+## Which device the player last used, for prompts and menu footers.
+var glyphs: InputGlyphs
+
 var _saveables: Dictionary[String, Object] = {}
 
 
 func _ready() -> void:
+	# Prompts follow the device even while a menu holds the game.
+	glyphs = InputGlyphs.new()
+	glyphs.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(glyphs)
 	register_saveable("bestiary", bestiary)
 	register_saveable("stores", stores)
+	register_saveable("arsenal", arsenal)
 	register_saveable("props", props)
 	register_saveable("skills", skills)
+	register_saveable("collection", collection)
 	register_saveable("hints", hints)
 	register_saveable("onboarding", onboarding)
 	register_saveable("map", map)
@@ -68,6 +82,7 @@ func _ready() -> void:
 	Events.game_saved.connect(func(_slot: int) -> void: _chime("ui_save"))
 	map.place_noted.connect(func(_id: StringName) -> void: _chime("ui_map_pin"))
 	Events.creature_catalogued.connect(skills.on_creature_catalogued)
+	Events.creature_catalogued.connect(_on_page_paid)
 	language.load_saved()
 	audio.load_saved()
 	controls.load_saved()
@@ -158,6 +173,13 @@ func load_game(slot: int = DEFAULT_SLOT) -> bool:
 static func _load_hints() -> Array[HintData]:
 	var catalog := load("res://src/resources/hints/onboarding_hints.tres") as HintCatalog
 	return catalog.hints if catalog != null else ([] as Array[HintData])
+
+
+## The people who live with the creature thank Wren, once per page.
+func _on_page_paid(creature: StringName) -> void:
+	var coins := page_rewards.pay_page(creature)
+	if coins > 0:
+		Events.margin_note_requested.emit(tr("UI.ARMS.THANKS").format({"count": coins}))
 
 
 ## A paper sound for something noted in the book.

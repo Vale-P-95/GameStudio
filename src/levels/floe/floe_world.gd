@@ -17,12 +17,12 @@ const PAINTED_PATHS := {
 	"road": [1.2, 1.6], "trail": [0.55, 1.0], "tracking": [0.35, 0.9], "steps": [0.6, 0.8]
 }
 const GROUND_UV_SCALE := 0.11
-const ROCK_UV_SCALE := 0.05
-const GROUND_NORMAL_DEPTH := 1.1
+const ROCK_UV_SCALE := 0.022
+const GROUND_NORMAL_DEPTH := 0.8
 const TINTS: Dictionary[int, Color] = {
-	0: Color(0.89, 0.95, 1.05),
-	LAYER_ROCK: Color(0.98, 0.92, 0.84),
-	LAYER_TROD: Color(0.89, 0.94, 1.05),
+	0: Color(0.80, 0.90, 1.10),
+	LAYER_ROCK: Color(0.98, 0.95, 0.98),
+	LAYER_TROD: Color(0.86, 0.94, 1.14),
 	LAYER_ICE: Color(0.72, 0.88, 1.12)
 }
 ## Pieces of sculpted rock by place (gen_rock.py).
@@ -40,20 +40,20 @@ const ROCK_LOOK := {
 	"ink_color": Color("#2A2624"),
 }
 const SEA_LOOK := {
-	"deep_color": Color("#06162E"),
+	"deep_color": Color("#0B2A52"),
 	"shallow_color": Color("#15506E"),
 	"foam_color": Color("#DDEFF6"),
 	"depth_fade": 2.4,
 	"alpha_shallow": 0.72,
 	"alpha_deep": 0.98,
-	"sky_shine": 0.3,
+	"sky_shine": 0.10,
 	"foam_distance": 0.16,
 	"foam_strength": 0.35,
 	"wave_scale": 0.055,
 	"wave_strength": 0.75,
 	"fresnel_strength": 0.20,
 	"fresnel_color": Color("#1C3860"),
-	"reflection_strength": 0.42,
+	"reflection_strength": 0.22,
 }
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0
@@ -84,6 +84,7 @@ func _init() -> void:
 	landing_path = ""
 	spawn_poi = "I01"
 	start_preset = "floe_dusk"
+	kit_frost = 0.9
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_TROD
@@ -105,7 +106,7 @@ func ground_floor(at: Vector3) -> String:
 func _terrain_layers() -> Array:
 	return [
 		["snow", Color("#C3DBEA")],
-		["slate", Color("#716D70")],
+		["frostcliff", Color("#716D70")],
 		["trodsnow", Color("#B7CCDD")],
 		["seaice", Color("#6FAFCE")],
 	]
@@ -124,7 +125,7 @@ func _make_terrain_assets() -> Terrain3DAssets:
 
 func _paint_ground() -> void:
 	# The broken edge of the shelf is bare ice, all the way down to the water.
-	ground.paint_line(layout.data["lines"]["coast"][0], 1.0, 1.3, LAYER_ICE)
+	ground.paint_line(layout.data["lines"]["coast"][0], 1.8, 2.4, LAYER_ICE)
 	ground.paint_paths()
 	for spot: Array in layout.data["trodden"]:
 		var at := [spot[0], spot[1]]

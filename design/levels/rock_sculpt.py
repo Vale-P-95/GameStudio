@@ -116,7 +116,8 @@ def sculpt(name, place, land, half, out_dir, seed):
 
     `land` e' la heightmap in metri, `half` meta' del suo lato. `place`: box (x0, x1, z0, z1); out, sporgenza delle
     lastre (min, max); paths, sentieri da lasciare liberi; ramps, liste di punti [x, z, quota] di scale; slides,
-    scivoli (testa, piede, quota in testa, dislivello); falls, salti d'acqua (x, z, mezza larghezza, mezza profondita').
+    scivoli (testa, piede, quota in testa, dislivello); falls, salti d'acqua (x, z, mezza larghezza, mezza profondita'
+    e, facoltative, le due quote fra cui vale: serve anche alle grotte).
     """
     rng = np.random.default_rng(seed)
     box = place["box"]
@@ -151,8 +152,10 @@ def sculpt(name, place, land, half, out_dir, seed):
         above = y - (start - drop * t)
         over = smoothstep(-1.6, -0.9, above) * smoothstep(2.6, 1.6, above)
         tight = np.minimum(tight, 9.0 - (9.0 - 2 * CRUST) * over * smoothstep(FREE_SLIDE + 1.0, FREE_SLIDE - 0.3, off))
-    for at, front, wide, deep in place.get("falls", ()):                       # dietro l'acqua la parete resta a filo
+    for at, front, wide, deep, *height in place.get("falls", ()):              # dietro l'acqua la parete resta a filo
         over = smoothstep(wide + 0.8, wide, np.abs(x - at)) * smoothstep(deep + 0.8, deep, np.abs(z - front))
+        if height:                                                             # solo fra due quote (bocca di una grotta)
+            over = over * smoothstep(height[0] - 1.5, height[0], y) * smoothstep(height[1] + 1.5, height[1], y)
         tight = np.minimum(tight, 9.0 - (9.0 - 0.06) * over)
     upright = 1 - smoothstep(0.45, 0.9, up[band])
 

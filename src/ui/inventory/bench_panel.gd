@@ -7,9 +7,13 @@ extends CanvasLayer
 signal closed
 ## The player asked the guides of the refuge to travel.
 signal travel_requested
+## The player wants to choose the weapons to carry.
+signal weapons_requested
 
 ## True when another refuge can be reached from here.
 var can_travel := false
+## True when the rack holds something to choose from.
+var can_choose_weapons := false
 
 var _stores: Stores
 var _catalog: ItemCatalog
@@ -98,6 +102,11 @@ func cycle_slot(slot: int) -> void:
 	_refresh()
 
 
+## Gives the focus back to the page when a sheet over it closes.
+func focus_close() -> void:
+	_close.grab_focus()
+
+
 func _build() -> void:
 	var shade := ColorRect.new()
 	shade.color = Color(0.0, 0.0, 0.0, 0.35)
@@ -138,6 +147,12 @@ func _build() -> void:
 		skills.text = tr("UI.SKILLS.OPEN")
 		skills.pressed.connect(open_skills)
 		list.add_child(skills)
+	if can_choose_weapons:
+		var weapons := Button.new()
+		weapons.text = tr("UI.ARMS.OPEN")
+		weapons.pressed.connect(weapons_requested.emit)
+		UiSounds.click(weapons)
+		list.add_child(weapons)
 	if can_travel:
 		var travel := Button.new()
 		travel.text = tr("UI.TRAVEL.OPEN")
@@ -165,7 +180,7 @@ func _refresh() -> void:
 						. format(
 							{
 								"need": item.recipe[material_id],
-								"name": material.display_name,
+								"name": tr(material.display_name),
 								"have": _stores.materials.get(material_id, 0),
 							}
 						)
@@ -177,7 +192,7 @@ func _refresh() -> void:
 			tr("UI.BENCH.RECIPE")
 			. format(
 				{
-					"name": item.display_name,
+					"name": tr(item.display_name),
 					"cost": ", ".join(costs),
 					"kit": _stores.kit.get(id, 0),
 					"limit": _stores.kit_limit(item),
@@ -189,5 +204,5 @@ func _refresh() -> void:
 	for slot in _slot_buttons.size():
 		var t := _belt.tool_at(slot)
 		_slot_buttons[slot].text = tr("UI.BENCH.SLOT").format(
-			{"n": slot + 1, "name": t.display_name if t != null else "-"}
+			{"n": slot + 1, "name": tr(t.display_name) if t != null else "-"}
 		)

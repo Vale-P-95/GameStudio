@@ -73,6 +73,21 @@ func test_nobody_stops_on_a_path_or_where_one_rests() -> void:
 					assert_float(away).override_failure_message(who).is_greater(reach)
 
 
+func test_the_box_of_a_thing_is_as_high_as_what_one_sees() -> void:
+	for land in LANDS:
+		var data := VillageLife.read(PEOPLE % [land, land])
+		for prop: Dictionary in data.get("props", []):
+			var thing := (
+				auto_free(VillageLife._prop(prop, _flat_ground, data["settings"])) as Node3D
+			)
+			var seen := AABB()
+			for mesh: MeshInstance3D in thing.find_children("*", "MeshInstance3D", true, false):
+				seen = seen.merge(mesh.transform * mesh.get_aabb())
+			var box := (thing.get_node("Body").get_child(0) as CollisionShape3D).shape as BoxShape3D
+			var gap := absf(seen.end.y - box.size.y)
+			assert_float(gap).override_failure_message(land).is_less(0.1)
+
+
 func test_feet_follow_a_slope_without_steps() -> void:
 	# Like the terrain: one height for each whole metre, along x and z.
 	var steps := func(x: float, z: float) -> float: return floorf(x) * 0.5 + floorf(z) * 0.2

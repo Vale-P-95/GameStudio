@@ -119,9 +119,9 @@ const FEET: Array[String] = ["foot.L", "foot.R"]
 var own_wear: Dictionary[StringName, float] = {GRAB: 12.0, DIVE: 10.0, DESCEND: 6.0, CLIMB: 16.0}
 
 @export_group("Look")
-## His coat is painted for the light of a studio: in the shade of the crowns it turned black and
-## hid his face. This brings back the brown of the concept.
-@export var coat := Color(2.1, 1.95, 1.8)
+## His coat is painted for the light of a studio and comes out darker than the concept: this brings
+## its brown back.
+@export var coat := Color(1.5, 1.42, 1.35)
 
 ## The bough under him. Without one he has nowhere to go back to.
 var bough: SasabonsamBough
@@ -192,7 +192,7 @@ func _ready() -> void:
 	_mark = SasabonsamMark.new()
 	_mark.name = "Mark"
 	add_child(_mark)
-	_wear_coat(model)
+	CreaturePaint.tint(model, coat)
 	_seat = global_position
 	_seat_yaw = visual.rotation.y
 	home = Vector3(_seat.x, _land(_seat), _seat.z)
@@ -300,7 +300,7 @@ func _turn_to(yaw: float, delta: float, speed_scale := 1.0) -> void:
 ## Moves of the ground only; the bough has its own rules.
 func pick_attack(distance: float) -> AttackData:
 	var pool: Array[AttackData] = [data.get_attack(RAKE), data.get_attack(SLAM)]
-	return AttackSelector.choose(pool, distance, phase, cooldowns)
+	return AttackSelector.next_for(self, pool, distance, phase)
 
 
 ## A blow cut short on the ground throws him back. Up on the bough the weight is already moving:
@@ -811,14 +811,6 @@ func _bone_point(bone: String) -> Vector3:
 func _find_bone(bone: String) -> int:
 	var found := _skeleton.find_bone(bone)
 	return found if found >= 0 else _skeleton.find_bone(bone.replace(".", "_"))
-
-
-func _wear_coat(model: Node3D) -> void:
-	for node in model.find_children("*", "MeshInstance3D", true, false):
-		# The copies made for the ink line, not the imported material.
-		var skin := (node as MeshInstance3D).get_surface_override_material(0) as BaseMaterial3D
-		if skin != null:
-			skin.albedo_color = coat
 
 
 func _wren() -> Node3D:

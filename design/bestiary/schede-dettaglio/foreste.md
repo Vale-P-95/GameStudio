@@ -63,6 +63,8 @@ Palette dell'ambiente (bosco di campagna vicino a un villaggio e a un piccolo te
 ---
 
 ### Boitatá
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026). La scheda resta come riferimento e nessun file si cancella.
 *Ambigua · Pact · grande, circa 12 m di lunghezza, sette volte Wren (1,70 m)*
 
 Palette dell'ambiente (foreste, campi e rive di fiumi e paludi, di notte): notte di palude `#1C2B30`, acqua scura `#2E4A48`, erba di riva `#5D6B3A`, fiamma `#F07A2A`, cuore della fiamma `#FFD27A`; notte quasi senza luna, la creatura è la sola fonte di luce, riflessi arancio sull'acqua ferma.
@@ -266,6 +268,8 @@ Palette dell'ambiente (foresta pluviale e sentiero di montagna, pioggia con il s
 ---
 
 ### Vukub-Cakix
+
+> **Fuori dal gioco** (scelta di Valerio, 23/12/2026). La scheda resta come riferimento e nessun file si cancella.
 *Ambigua · Pact · grande, circa 2,5 m appollaiato, oltre 6 m di apertura alare*
 
 Palette dell'ambiente (foresta dei tempi antichi, prima del vero sole): verde antico `#2F5A3A`, frutto maturo `#D9862F`, cielo senza sole `#5E6485`, ombra dei tronchi `#1E2A26`, scarlatto della creatura `#C8302A`; cielo di un crepuscolo che non finisce, nessun sole: la luce più forte viene dalla creatura stessa, dai suoi occhi e dai suoi denti.

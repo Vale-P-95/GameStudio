@@ -1,7 +1,7 @@
 """Uno strato di terreno per Terrain3D da un dipinto di Muse, senza Material Maker: taglia il dipinto perche' si ripeta,
 corregge la tinta, lo ripete 2 x 2 (4096 px) e ne ricava altezza (luminosita') e normale. Usato per la neve del Floe.
 
-Uso: python3 tools/art/ground_from_painting.py [snow seaice trodsnow]
+Uso: python3 tools/art/ground_from_painting.py [snow seaice trodsnow frostcliff]
 Legge materials/painted/terrain_<nome>_muse.png, scrive terrain/terrain_<nome>_{albedo,normal}.png.
 """
 import pathlib
@@ -21,6 +21,7 @@ SIZE = 2048
 RECIPES = {
     "snow": ("#CBDCE9", 0.50, 1.0, 5.0, 0.86),
     "seaice": ("#86BBD3", 0.62, 0.85, 3.0, 0.42),
+    "frostcliff": ("#7A7480", 0.80, 1.05, 5.0, 0.88),
     "trodsnow": ("#B4C8D9", 0.55, 1.0, 6.0, 0.90),
 }
 

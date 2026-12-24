@@ -1,5 +1,7 @@
 # Hollow Plains: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** Il qilin è fuori dal gioco: il suo incontro non si costruisce. Dettagli nelle schede del bestiario.
+
 > **Stato (22 dicembre 2026, 07:00):** Valerio ha approvato con "Ok" dimensioni (1,5 km), durata (60-75 minuti) e boss prima in campo aperto. Le altre
 > proposte della sezione 7 (creature in due fasi, numerazione quest, conferma scene) sono **scelte provvisorie**, da confermare.
 >

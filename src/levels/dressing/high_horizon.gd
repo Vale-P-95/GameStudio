@@ -21,6 +21,7 @@ const NIGHT_SHARE := 0.10
 
 var _stone := ShaderMaterial.new()
 var _clouds := ShaderMaterial.new()
+var _spires: FarSpires
 var _wait := 0.0
 
 
@@ -51,6 +52,14 @@ func setup(folder: String, cloud_level: float) -> void:
 	add_child(sheet)
 
 
+## Sets the needles of rock and their bridges in the clouds (`rules`: see FarSpires.setup).
+func add_spires(rules: Dictionary, cloud_level: float) -> void:
+	_spires = FarSpires.new()
+	_spires.name = "FarSpires"
+	_spires.setup(rules, cloud_level)
+	add_child(_spires)
+
+
 ## Takes sun, sky and hour from the land and hands them to clouds and mountains.
 func follow(sun: DirectionalLight3D, environment: Environment, hour: float) -> void:
 	var day := lerpf(1.0, NIGHT_SHARE, DayNightCycle.night_amount(hour))
@@ -65,6 +74,12 @@ func follow(sun: DirectionalLight3D, environment: Environment, hour: float) -> v
 	_clouds.set_shader_parameter("sun_way", Vector2(to_sun.x, to_sun.z))
 	_stone.set_shader_parameter("air_color", top.lerp(horizon, 0.62))
 	_stone.set_shader_parameter("air_light", day)
+	if _spires != null:
+		_spires.material.set_shader_parameter("air_color", top.lerp(horizon, 0.62))
+		_spires.material.set_shader_parameter("air_light", day)
+		_spires.material.set_shader_parameter("sun_way", to_sun.normalized())
+		_spires.material.set_shader_parameter("sun_light", sun.light_color)
+		_spires.material.set_shader_parameter("sky_light", top.lerp(horizon, 0.5))
 
 
 func _process(delta: float) -> void:

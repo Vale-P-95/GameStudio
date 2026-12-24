@@ -1,5 +1,7 @@
 # Eight Vales, la valle più bassa: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** Il Simurgh è fuori dal gioco: il nido visto da V12 (EV-8) è da ridefinire. Dettagli nelle schede del bestiario.
+
 *Capitolo 6, "Otto porte, otto tini". Pilota di 512 × 512 m, 22 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/capitoli-atto2.md` (EV-1…EV-8), `design/art/art-direction.md` §9 (giada, ardesia, vermiglio, neve), concept 04 "gola di bambù" e 06 "borgo sul pendio", approvati da Valerio il 22/12/2026.*
 
 **Skill usate:** `level-design`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
@@ -51,6 +53,30 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 - **Lontano.** `HighHorizon`: montagne dipinte dall'alto e mare di nuvole a quota 24, che seguono la luce dell'ora.
 - **Distanze di dettaglio.** Bambù, aceri e pini cambiano modello a 16 e 46 m, il sottobosco a 12 e 30 m (`lod` e `cell` in `eight_vales_objects.json`).
 - **Suoni.** Vento di montagna ovunque, lo scroscio ai piedi delle due cascate, il ruscello lungo il borgo. Sono i suoni già presenti di Pianure e Cedar Deep: la valle non ha ancora un tema suo.
+
+- **Interni.** Quattordici stanze per undici case, sulla tavola approvata `eight-vales-interni-concept.jpg`. Le porte stanno in `eight_vales_rooms.json`.
+
+| Casa | Stanze | Cosa racconta |
+| --- | --- | --- |
+| Casa verde | `ev_slope_house` | La casa sul pendio: il fianco della montagna fa da parete, il focolare sta nella roccia |
+| Forno | `ev_bakery` | Cucina a due bocche, cestelli per il vapore, panini piegati a mano |
+| Bottega d'angolo | `ev_corner_shop` | Sete, spezie, ombrelli di carta appesi; due porte sulla strada |
+| Mulino | `ev_water_mill`, `ev_mill_loft` | La ruota e le macine ci sono, la tramoggia e i sacchi sono vuoti (V08) |
+| Casa del tè | `ev_teahouse`, `ev_teahouse_up` | Banco sotto la tettoia d'ardesia, veduta sulle terrazze; sopra, stuoie per chi passa la notte |
+| Casa rossa del vicolo | `ev_weaver_house` | Chi tesse: telaio, arcolaio, matasse |
+| Casa rossa sul ripiano | `ev_elders_house` | Old Tam e Old Edda (EV-1): sette letti rifatti, sette nastri, sette paia di scarpine; i cuscini usati sono due |
+| Casa col balcone | `ev_balcony_house`, `ev_balcony_up` | Cucina sotto, camera e panni tinti sopra, con la porta sul balcone |
+| Bottega del tè | `ev_tea_shop` | Graticci di foglie, tavolo della cernita, bilancia; due porte |
+| Torretta della porta | `ev_gate_room` | Chi sta di guardia qui aspetta i viandanti: il gong per annunciarli, il registro dei passaggi, i mantelli di paglia, gli stivali in fila e le lanterne di carta da finire. |
+| Padiglione ottagonale | `ev_pavilion_room` | Il posto dove il villaggio si ferma: panche sotto le vetrate, una partita di pietre lasciata a metà, la cetra, i nastri con le campanelle. |
+
+Secondo giro grafico (23/12, tavole 35 e 37):
+
+- risaie con un velo d'acqua per campo e muretti a secco con bordo erboso (`rice_banks.gd`), niente prato dentro i campi;
+- pinnacoli con pini e vecchi ponti nel mare di nuvole (`far_spires.gd`, posizioni in `eight_vales_far.json`);
+- oggetti di scena variati accanto a case e sentieri: rastrelliere, ceste, covoni, legna, lanterne, fioriere (`vale_props.gd`, posizioni in `eight_vales_props.json`). Non hanno collisione.
+
+Terzo giro (23/12, tavole 136-153): modelli Blender del kit del villaggio (`eight_signs.py`, `eight_goods.py`, `eight_land.py`, `eight_green.py`, `eight_edge.py`), con collisione dove serve. Sono piazzati da `place_props.py` (scrive `props_placed.json`), fuori dalla gola per non pesare lì; l'arco di roccia sta di lato rispetto al sentiero, verso la valle. Dalle vedute 150-153 sono entrati la fortezza sulla vetta (`far_spires.gd`), le ringhiere rosse, i paletti con catena e qualche chiazza di neve. Restano da migliorare: le pietre dell'arco, ancora sfaccettate e scure, e la neve, ancora poca.
 
 ## 5. Verifiche
 

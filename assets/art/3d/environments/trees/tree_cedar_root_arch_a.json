@@ -1,0 +1,27 @@
+{
+ "name": "tree_cedar_root_arch_a",
+ "recipe": "root_arch",
+ "seed": 3,
+ "lods": [
+  {
+   "bark_tris": 1512,
+   "cut_tris": 0,
+   "bytes": 45292
+  },
+  {
+   "bark_tris": 420,
+   "cut_tris": 0,
+   "bytes": 14732
+  },
+  {
+   "bark_tris": 180,
+   "cut_tris": 0,
+   "bytes": 7528
+  }
+ ],
+ "size_m": [
+  6.57,
+  1.83,
+  1.07
+ ]
+}

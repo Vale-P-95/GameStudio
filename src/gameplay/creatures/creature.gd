@@ -73,11 +73,18 @@ var animated := false
 var phase := 1
 var home := Vector3.ZERO
 var current_attack: AttackData
+## The last attack started: the next one is a different one.
+var last_attack: AttackData
+## Draws the attacks. Tests seed it.
+var rng := RandomNumberGenerator.new()
 var cooldowns: Dictionary[StringName, float] = {}
 ## Seconds added to the running attack's tell (slower first parry).
 var extra_windup := 0.0
 ## Set by the CreatureAnimator when the rig has its own exhausted loops.
 var has_tired_clips := false
+## Seconds before the running attack strikes; negative once it has, or with
+## no attack.
+var strike_in := -1.0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _attack_time := -1.0
@@ -100,6 +107,9 @@ var _cracked_blend := 0.0
 ## the head. Optional.
 @onready var _snout: CollisionShape3D = get_node_or_null("SnoutShape")
 @onready var _snout_rest: Vector3 = _snout.position if _snout != null else Vector3.ZERO
+## Solid shape of the body. Only the visual turns, so a long box must be turned with it.
+@onready var _body_shape: CollisionShape3D = get_node_or_null("CollisionShape3D")
+@onready var _long_body := _body_shape != null and _body_shape.shape is BoxShape3D
 @onready var _tell_material: Material = _find_tell_material()
 
 
@@ -110,11 +120,13 @@ func _ready() -> void:
 	var model := get_node_or_null("Visual/Model") as Node3D
 	if model != null:
 		CreatureInk.apply(model)
+		CreaturePaint.apply(model)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)
 	resolve.damaged.connect(_on_damaged_interrupt)
 	resolve.damaged.connect(_on_damaged_flinch)
+	add_child(HitReaction.new())
 	Events.actor_died.connect(_on_actor_died)
 	if bt_player.behavior_tree == null:
 		bt_player.behavior_tree = CreatureBrain.build_hunter()
@@ -123,6 +135,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _snout != null:
 		_snout.position = _snout_rest.rotated(Vector3.UP, visual.rotation.y)
+	if _long_body:
+		_body_shape.rotation.y = visual.rotation.y
 	for id in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	_check_clues(delta)
@@ -222,7 +236,9 @@ func start_attack(attack: AttackData) -> bool:
 	if is_attacking() or resolve.is_incapacitated() or resolve.has_yielded():
 		return false
 	current_attack = attack
+	last_attack = attack
 	_attack_time = 0.0
+	strike_in = attack.windup
 	extra_windup = 0.0
 	if attack.parryable and not GameSession.onboarding.first_parry_done:
 		extra_windup = first_parry_extra_windup
@@ -261,6 +277,7 @@ func cancel_attack() -> void:
 	if current_attack != null and is_attacking():
 		_start_cooldown(current_attack)
 	_attack_time = -1.0
+	strike_in = -1.0
 	_hit_active = false
 	hitbox.deactivate()
 	_set_tell(true, false)
@@ -319,6 +336,7 @@ func _step_attack(delta: float) -> void:
 		stop()
 		return
 	var t := _attack_time - extra_windup
+	strike_in = a.windup - t if t < a.windup else -1.0
 	if t < a.windup:
 		stop()
 		if foe != null and t < a.windup * a.aim_cutoff:

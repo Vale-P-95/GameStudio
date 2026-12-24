@@ -1,5 +1,7 @@
 # Scrivenhold, la capitale: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** Lamassu e nunda sono fuori dal gioco: il nome e la funzione della porta (K03) e lo scontro finale sono da ridefinire. I basamenti restano vuoti. Dettagli nelle schede del bestiario.
+
 *Capitoli 12 e 13. Pilota di 512 × 512 m, 23 dicembre 2026, sessione Ambienti. Fonti: `docs/world-lore.md` (Scrivenhold, due lamassu alle porte, nue sul tetto della Cancelleria, cunicoli), `docs/quest-registry.md` (M-12, M-13, S-CA1), concept `assets/art/concept/environments/07-scrivenhold-viale.jpg` e `08-scrivenhold-mercato.jpg`.*
 
 **Skill usate:** `level-design`, `blender-environment-kits`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
@@ -46,6 +48,14 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 - **Peso.** Scatole di occlusione dentro le case (`occluders` nel layout): dalla strada, quello che sta dietro una fila di palazzi non viene disegnato. È attivo solo in questo livello.
 - **Strada sotto la pioggia.** `WetStreet` (`src/levels/dressing/wet_street.gd`) disegna le strisce dei lampioni (`streaks`) e le gocce da gallerie e gronde (`drips`), in due sole chiamate di disegno; la pioggia è `RainWeather`, accesa dal preset `hold_night`.
 - **Lampioni.** `lamp_fade` a 130 m: la fila di luci del viale si legge fino in cima.
+
+## Il cortile del Grande Archivio (tavole 195, 200, 202, 205; 23 dicembre 2026)
+
+Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cortile della tavola 205: lastricato a grandi lastre bagnate con le righe color ceralacca, medaglione col libro aperto sul portale, stendardi, lanterne a muro, cippi col sigillo e, contro i muri, il cantiere (impalcature, scale, castello di travi, gru a calcatrice, casse e risme). Il lampione di tutta la città è ora quello della tavola 200. Pezzi in `tools/blender/village_kit/chancery.py`, posa in `archive_yard` (`gen_city.py`).
+
+**Arena.** Il centro resta libero tra le due file di lampioni (circa 36 × 28 m; prima si contavano 46 × 28 m da muro a muro). La sessione dei combattimenti lo tenga presente.
+
+**Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,45). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
 
 ## 5. Verifiche
 

@@ -50,6 +50,9 @@ const WET_PIECES: Array[String] = [
 	"hold_cobbles_400_b",
 	"hold_kerb_400",
 	"hold_paving_grey",
+	"hold_flags_400",
+	"hold_flags_400_b",
+	"hold_square_inlay",
 	"hold_grand_stairs",
 	"hold_stair_block_160",
 	"hold_stair_block_320",
@@ -59,7 +62,7 @@ const WET_TINT := Color(0.74, 0.80, 0.95)
 const WETNESS := 0.85
 ## The market is dry and in full sun: its pale slabs lean to grey, or they burn out.
 const MARKET_PIECES: Array[String] = ["hold_paving_a", "hold_paving_b"]
-const MARKET_TINT := Color(0.80, 0.79, 0.84)
+const MARKET_TINT := Color(0.74, 0.72, 0.76)
 ## Glow of the glass of the street lamps.
 const LAMP_GLASS := 6.0
 const DRESSED := "scrivenhold_stone"
@@ -81,6 +84,7 @@ func _exit_tree() -> void:
 func _init() -> void:
 	# The streets are narrow: a shorter reach of the shadows is lighter and finer.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	shadow_distance = 120.0
 	layout_path = DATA_DIR + "scrivenhold_layout.json"
 	heightmap_path = DATA_DIR + "scrivenhold_height.r16"
@@ -89,6 +93,7 @@ func _init() -> void:
 	landing_path = ""
 	spawn_poi = "K01"
 	start_preset = "hold_dusk"
+	kit_grime = 0.85
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_GRAVEL

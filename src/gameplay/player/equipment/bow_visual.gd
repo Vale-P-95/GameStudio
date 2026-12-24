@@ -45,6 +45,12 @@ func follow(wanted: float, loosed: bool, delta: float) -> void:
 		draw = move_toward(draw, wanted, EASE_BACK * delta)
 
 
+## The middle of the string as it is drawn now, in global space.
+func string_point() -> Vector3:
+	var on_bow := STRING_AT_REST.lerp(STRING_DRAWN, draw)
+	return _mesh.global_transform * on_bow if _mesh != null else global_position
+
+
 ## True while an arrow lies on the string. For tests.
 func has_arrow() -> bool:
 	return _arrow != null and _arrow.visible

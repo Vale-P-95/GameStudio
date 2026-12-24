@@ -3,7 +3,7 @@
 ## the same bend of the road, turned towards the clue they have not read yet.
 ##
 ## Every 90 seconds a clue comes out. In between an old broken trunk among the others turns out to
-## be him, never nearer than 20 m, and points away from what Wren should look for. The trunk is put
+## be him, never nearer than 13 m, and points away from what Wren should look for. The trunk is put
 ## there, and taken away, only where Wren cannot see it. Bread and salt on the stump, or the
 ## coat inside out, give the path back; whoever strikes him, or a living tree, waits longer.
 ##
@@ -50,8 +50,8 @@ const MIST_OPENS := 2.6
 ## A step longer than this is not a step: Wren rested or travelled (m).
 const TRAVELLED := 8.0
 ## He shows himself this far from Wren (m), and goes when they come closer than NEVER_NEARER.
-const APPEARS := Vector2(25.0, 34.0)
-const NEVER_NEARER := 20.0
+const APPEARS := Vector2(17.0, 26.0)
+const NEVER_NEARER := 13.0
 ## Wren looks at the trunk this long before it moves (s).
 const TRUNK_TIME := 0.9
 ## Farther than this the mist of the ring hides a trunk (m).
@@ -81,6 +81,9 @@ const TURNED := 0.8
 const LAUGHS_FROM := 4.5
 const LAUGHS_AT: Array[float] = [0.7, -0.7, 1.05, -1.05, 1.5, -1.5, 1.9, -1.9, 2.4, -2.4, PI]
 const ROOM := 1.5
+## Reach of the roots of his trunk, and the most the ground may drop across them (m).
+const ROOTS := 0.8
+const ROOTS_DROP := 0.3
 ## Points of his trunk that must all be out of sight for it to come or go: aside, up (m).
 const TRUNK_POINTS: Array[Vector3] = [
 	Vector3(0.0, 0.2, 0.0),
@@ -305,8 +308,7 @@ func _build(arena: Dictionary) -> void:
 
 
 func _add_station(text: String, reach: float, at: Vector3, action: Callable) -> Station:
-	var key := HintData.key_label(&"interact")
-	var made := Station.create(tr(text).format({"key": key}), reach)
+	var made := Station.create(tr(text), reach)
 	made.position = at
 	made.used.connect(func(_player: Node3D) -> void: action.call())
 	add_child(made)
@@ -455,8 +457,9 @@ func _watch_wren(delta: float) -> void:
 		man.gesture(&"Mislead")
 	else:
 		var side := man.global_basis.x * _rng.randf_range(3.0, 4.5) * signf(_rng.randf() - 0.5)
-		var goal := man.global_position + side
-		man.walk([Vector2(goal.x, goal.z)] as Array[Vector2])
+		var goal := _flat(man.global_position + side)
+		if _has_room(goal):
+			man.walk([goal] as Array[Vector2])
 
 
 ## Where he waits for Wren when they are near the stump or the coat, or INF.
@@ -515,8 +518,10 @@ func _free_spot(from: Vector2, looks: Vector3, unseen := false) -> Vector2:
 	return from - _flat(looks) * LAUGHS_FROM
 
 
-## No trunk and no rock within ROOM.
+## No trunk and no rock within ROOM, and ground on which his feet and roots do not hang in the air.
 func _has_room(at: Vector2) -> bool:
+	if not _is_level(at):
+		return false
 	var room := SphereShape3D.new()
 	room.radius = ROOM
 	var query := PhysicsShapeQueryParameters3D.new()
@@ -525,6 +530,16 @@ func _has_room(at: Vector2) -> bool:
 	# Above the slope: only trunks and rocks reach this high.
 	query.transform.origin = _ground(at) + Vector3.UP * (ROOM + 0.9)
 	return _wren.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+func _is_level(at: Vector2) -> bool:
+	var low := INF
+	var high := -INF
+	for step in 8:
+		var y := _ground(at + Vector2.from_angle(TAU * step / 8.0) * ROOTS).y
+		low = minf(low, y)
+		high = maxf(high, y)
+	return high - low <= ROOTS_DROP
 
 
 ## True when a trunk can come or go at `at` and Wren would not notice.

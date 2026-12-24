@@ -127,12 +127,12 @@
   },
   "hold_morning": {
    "moment": 2,
-   "light_color": "#FFB868",
-   "energy": 2.2,
-   "rot_x": -36,
+   "light_color": "#FFAE58",
+   "energy": 2.7,
+   "rot_x": -26,
    "rot_y": 38,
-   "ambient_color": "#7084D0",
-   "ambient_energy": 0.42,
+   "ambient_color": "#6A6CC4",
+   "ambient_energy": 0.27,
    "fog_color": "#C8D4DE",
    "fog_density": 0.0006
   },
