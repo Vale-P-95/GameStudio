@@ -6,6 +6,9 @@ extends RefCounted
 ## Village goods: the ground around them is trodden bare, so the tall grass does not hide them.
 ## The value is the length of the bare strip, along the width of the piece.
 const YARDS: Dictionary[String, float] = {
+	"marsh_peat_hut": 6.5,
+	"marsh_round_hut": 4.5,
+	"marsh_peat_stack": 2.0,
 	"marsh_eel_rack": 1.6,
 	"marsh_fish_stall": 1.8,
 	"marsh_cook_pot": 0.8,
@@ -39,6 +42,10 @@ const CLEAR_MODULE := 3.0
 const CLEAR_HOUSE := 6.0
 ## The low walls of the shrine are mossy: rocks and ferns grow right against them (concept 03).
 const CLEAR_WALL: Dictionary[String, float] = {
+	"marsh_peat_hut": 7.0,
+	"marsh_round_hut": 5.0,
+	"marsh_peat_stack": 2.6,
+	"marsh_bell_tower": 5.0,
 	"marsh_eel_rack": 3.0,
 	"marsh_fish_stall": 4.0,
 	"marsh_cook_pot": 3.4,
@@ -91,6 +98,10 @@ const CLEAR_WALL: Dictionary[String, float] = {
 }
 ## Distance where the small scenery pieces stop being drawn; the ones left out read from afar.
 const SEEN_UNTIL: Dictionary[String, float] = {
+	"marsh_peat_hut": 320,
+	"marsh_round_hut": 300,
+	"marsh_peat_stack": 160,
+	"marsh_bell_tower": 700,
 	"marsh_eel_rack": 140,
 	"marsh_fish_stall": 200,
 	"marsh_cook_pot": 130,

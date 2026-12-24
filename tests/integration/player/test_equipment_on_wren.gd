@@ -53,14 +53,14 @@ func test_default_look_is_the_dressed_binder() -> void:
 func test_each_coat_variant_dresses_wren_in_its_own_body() -> void:
 	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
 	var meshes := {}
-	for variant: String in ["default", "water", "fever", "cold"]:
+	for variant: String in ["default", "laced", "water", "fever", "cold"]:
 		var look: Outfit = load("res://src/resources/equipment/outfits/outfit_%s.tres" % variant)
 		rig.apply_outfit(look)
 		await get_tree().process_frame
 		_assert_dressed(rig, variant)
 		meshes[rig.outfit_body().mesh] = variant
 		assert_int(rig.skeleton.find_children("OutfitBody*", "", false, false).size()).is_equal(1)
-	assert_int(meshes.size()).is_equal(4)
+	assert_int(meshes.size()).is_equal(5)
 
 
 func test_land_wear_lays_over_any_coat_and_cleans_off() -> void:

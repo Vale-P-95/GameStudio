@@ -21,7 +21,7 @@ const ROCK_UV_SCALE := 0.022
 const GROUND_NORMAL_DEPTH := 0.8
 const TINTS: Dictionary[int, Color] = {
 	0: Color(0.80, 0.90, 1.10),
-	LAYER_ROCK: Color(0.98, 0.95, 0.98),
+	LAYER_ROCK: Color(0.55, 0.68, 1.0),
 	LAYER_TROD: Color(0.86, 0.94, 1.14),
 	LAYER_ICE: Color(0.72, 0.88, 1.12)
 }
@@ -29,11 +29,12 @@ const TINTS: Dictionary[int, Color] = {
 const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
 const SNOW_ALBEDO := "res://assets/art/environments/terrain/terrain_snow_albedo.png"
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.20, 1.42, 0.98),
+	"rock_tint": Vector3(0.40, 0.52, 0.95),
+	"rock_metres": 6.0,
 	"shadow_tint": Color(0.46, 0.52, 0.72),
 	"mid_tint": Color(0.94, 0.93, 0.92),
 	"light_tint": Vector3(1.24, 1.18, 1.08),
-	"moss_gain": 0.10,
+	"moss_gain": 0.0,
 	"moss_metres": 5.0,
 	"moss_light": Color("#DCEBF3"),
 	"moss_deep": Color("#9DBFD8"),
@@ -187,6 +188,8 @@ func _build_level_content() -> void:
 	add_child(walls)
 	var look := ROCK_LOOK.duplicate()
 	look["moss_albedo"] = load(SNOW_ALBEDO)
+	look["rock_albedo"] = load(KitLibrary.FLOE_ROCK % "albedo")
+	look["rock_normal"] = load(KitLibrary.FLOE_ROCK % "normal")
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), look)
 	_build_decks()
 	var tracks := SnowTracks.new()
@@ -197,6 +200,14 @@ func _build_level_content() -> void:
 	aurora.name = "Aurora"
 	add_child(aurora)
 	_add_sounds()
+	_add_camps()
+
+
+func _add_camps() -> void:
+	var camps := FloeCamps.new()
+	camps.name = "Camps"
+	camps.setup(height_at)
+	add_child(camps)
 
 
 func _furnished_houses() -> Array[Node3D]:

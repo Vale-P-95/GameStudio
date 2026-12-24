@@ -10,3 +10,7 @@ Quattordici pezzi in `tools/blender/village_kit/signs.py`: due lumi, zattera con
 ## Oggetti del villaggio (tavole 88-91 e 95, 23/12/2026)
 
 Sedici pezzi in `tools/blender/village_kit/crafts_marsh.py` (banco del pesce, pentolone, rastrelliera delle anguille, telaio della rete, filo dei panni, ceste, tavolo su botti, conserve, attrezzi, banco di lavoro, erbe, cassapanca, mantello, zaino, culla, stuoie). `village_crafts()` in `gen_layout.py` li posa in 32 punti asciutti fra le case, lontano da porte, strade e punti di gioco; `StillmereLevels.YARDS` calpesta il terreno attorno perché l'erba alta non li nasconda.
+
+## Luoghi d'insieme (tavole 96-99, 24/12/2026)
+
+Quattro pezzi in `tools/blender/village_kit/places.py` (capanno del torbaiolo, catasta di torba, capanna tonda, campanile). `places()` in `gen_layout.py` compone quattro luoghi lontani da porte, strade e punti di gioco: la torbiera (-30, 268), le capanne tonde (264, 218), la casa della chiusa (116, 223) e il campanile nel lago (-112, -84). Le porte sono chiuse, senza stanze. Sotto i primi tre `pools.dry` in `stillmere_dressing.json` tiene il terreno asciutto, altrimenti le pozze della palude li allagherebbero.

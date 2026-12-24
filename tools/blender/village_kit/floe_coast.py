@@ -43,7 +43,7 @@ def skin_hull(mb, R, L, B, k, g, S_, panels, ribs, cols=OILSKIN, inside=True, wl
     return f
 
 
-def oar(mb, R, a, b, blade_=.62, w=.085, col='#A98458'):
+def floe_oar(mb, R, a, b, blade_=.62, w=.085, col='#A98458'):
     """Remo o pagaia da a (impugnatura) a b (pala)."""
     a, b = Vector(a), Vector(b); d = (b-a).normalized(); s_ = d.cross(Vector((0, 0, 1))); s_ = s_.normalized() if s_.length > .1 else Vector((1, 0, 0)); n = s_.cross(d)
     with tint(mb, col):
@@ -161,7 +161,7 @@ def floe_umiak(R):
     for i in range(n):
         for a, b in ((-2.3, -.15), (-.10, 2.2)):
             with tint(mb, R.choice(('#8A6A48', '#9A7A54', '#7E6040'))): plank(mb, R, ((a+b)/2, lerp(-.38, .38, (i+.5)/n), .115), (b-a, .76/n-.03, .024), long=0)
-    for s_, a, b in ((-1, (-2.3, -.52, .92), (1.1, -.98, .96)), (1, (-1.2, .50, .93), (2.2, .98, .97)), (1, (-2.4, .30, .72), (.9, .34, .71))): oar(mb, R, a, b)
+    for s_, a, b in ((-1, (-2.3, -.52, .92), (1.1, -.98, .96)), (1, (-1.2, .50, .93), (2.2, .98, .97)), (1, (-2.4, .30, .72), (.9, .34, .71))): floe_oar(mb, R, a, b)
     hide_roll(mb, R, (-1.45, .10, .13), .80, .20, HIDES[0], 84); hide_roll(mb, R, (-1.18, -.10, .13), .70, .17, '#9A7A58', 95); goods(mb, R, .13, (('basket', 1.15, .12), ('rope', 1.15, -.34)))
     seal_float(mb, R, (2.35, .02, .44), .17, .50, 80); harpoon(mb, R, (-.2, -.30, .72), (2.55, -.22, .80)); cord(mb, sag((L+.05, 0, g(1)), (L+.95, -.62, .03), .10)+[Vector((L+1.2, -.50, .03)), Vector((L+1.15, -.25, .03)), Vector((L+.95, -.33, .04))], .018)
     if C.lod < 2: [snow_heap(mb, R, x, y, .16, .09, .035, 0, z) for x, y, z in ((-.85, .30, .60), (1.75, -.25, .63))]
@@ -191,7 +191,7 @@ def kayak_body(mb, R, L=2.4, col=OILSKIN, gear=True):
     for x in (.45, .85, 1.35, -.95, -1.45)[:L3(5, 5, 0)]:                                            # elastici di coperta con bottoni d'osso
         P_ = [deck((x/L+1)/2, v)+Vector((0, 0, .010)) for v in (0, .2, .4, .6, .8, 1)]; cord(mb, P_, .007, '#4A3628')
         if C.lod == 0: [bone(mb, R, [p+Vector((-.012, 0, .006)), p+Vector((.012, 0, .006))], (.011, .011), seg=1) for p in (P_[1], P_[4])]
-    if gear: harpoon(mb, R, (-.05+cx+.45, .13, .345), (1.95, .06, .375)); seal_float(mb, R, (-1.15, 0, .43), .125, .42, 4); oar(mb, R, (-.35, -.18, .335), (1.40, -.20, .37), .50, .062); oar(mb, R, (.35, -.19, .36), (-1.40, -.17, .365), .50, .062)
+    if gear: harpoon(mb, R, (-.05+cx+.45, .13, .345), (1.95, .06, .375)); seal_float(mb, R, (-1.15, 0, .43), .125, .42, 4); floe_oar(mb, R, (-.35, -.18, .335), (1.40, -.20, .37), .50, .062); floe_oar(mb, R, (.35, -.19, .36), (-1.40, -.17, .365), .50, .062)
 
 
 def floe_kayak(R):
@@ -539,7 +539,7 @@ def floe_harpoon_stand(R):
     for i, x in enumerate((-.62, -.34, -.06, .22, .50)): harpoon(mb, R, (x+.03, .36, .04), (x-.02, -.09, R.uniform(2.10, 2.36))); 
     if C.lod < 2:                                                                                     # pioli d'osso che tengono le aste
         for x in (-.76, -.48, -.20, .08, .36, .64): bone(mb, R, [(x, .0, 1.44), (x, -.10, 1.47), (x, -.17, 1.55)], (.020, .017, .010), seg=2)
-    oar(mb, R, (.80, .34, .05), (.70, -.10, 1.86), .50, .075); seal_float(mb, R, (-.38, -.42, .17), .17, .50, 14); seal_float(mb, R, (.28, -.46, .15), .15, .44, -22, '#7E7768')
+    floe_oar(mb, R, (.80, .34, .05), (.70, -.10, 1.86), .50, .075); seal_float(mb, R, (-.38, -.42, .17), .17, .50, 14); seal_float(mb, R, (.28, -.46, .15), .15, .44, -22, '#7E7768')
     for x, z in ((-.95, 1.42), (.97, 1.43)):
         for q in range(L3(3, 2, 0)): cord(mb, [Vector((x+.03*q, -.055-.02*q+.05*math.sin(a), z-.22+.24*math.cos(a)*(1+.05*q))) for a in (6.283*i/L3(14, 8, 4) for i in range(L3(14, 8, 4)+1))], .014, '#C9AE7C')
     cord(mb, [Vector((-.10, -.44, .16)), Vector((.02, -.55, .03)), Vector((.10, -.42, .03)), Vector((-.02, -.30, .03)), Vector((-.33, .02, .8))], .012, '#C9AE7C')
