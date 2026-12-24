@@ -7,13 +7,19 @@ extends Node3D
 const SHADER := preload("res://assets/art/shaders/far_spire.gdshader")
 const NOISE := ChimneySmoke.FLOW_NOISE
 const SHAPES := 5
-const SIDES := 22
-const RINGS := 16
-const ROCK := Color(0.36, 0.40, 0.52)
-const ROCK_WARM := Color(0.54, 0.50, 0.50)
-const MOSS := Color(0.24, 0.36, 0.22)
+const SIDES := 24
+const RINGS := 20
+## The spires are drawn by sector around the valley, so those behind the eye cost nothing.
+const SECTORS := 6
+const PINES_PER_NEEDLE := 34
+const ROCK := Color(0.44, 0.50, 0.66)
+const ROCK_WARM := Color(0.66, 0.62, 0.60)
+const MOSS := Color(0.16, 0.30, 0.17)
 const PINE := Color(0.10, 0.23, 0.20)
 const MASONRY := Color(0.52, 0.52, 0.58)
+const LACQUER := Color(0.66, 0.22, 0.17)
+const SLATE := Color(0.24, 0.30, 0.44)
+const GILT := Color(0.86, 0.68, 0.30)
 
 ## Shared by rock, pines and bridges: HighHorizon hands it the colour of the air.
 var material := ShaderMaterial.new()
@@ -27,11 +33,9 @@ func setup(rules: Dictionary, cloud_level: float) -> void:
 	material.shader = SHADER
 	material.set_shader_parameter("grain", NOISE)
 	material.set_shader_parameter("cloud_level", cloud_level)
-	var places: Array[Array] = []
-	places.resize(SHAPES)
-	for i in SHAPES:
-		places[i] = []
-	var pines: Array = []
+	# Transforms by "sector/shape" and, for the pines, by sector.
+	var places: Dictionary[String, Array] = {}
+	var pines: Dictionary[int, Array] = {}
 	var shapes: Array[Dictionary] = []
 	for i in SHAPES:
 		shapes.append(_shape(i))
@@ -52,12 +56,22 @@ func setup(rules: Dictionary, cloud_level: float) -> void:
 				Vector3(wide, height, wide * _random.randf_range(0.75, 1.15))
 			)
 			var spot := Transform3D(basis, Vector3(at.x + way.x, foot, at.y + way.y))
-			places[kind].append(spot)
-			_dress(pines, shapes[kind], spot, wide)
-	for i in SHAPES:
-		_add_many("Needles%d" % i, shapes[i]["mesh"], places[i])
-	_add_many("Pines", _pine(), pines)
+			var sector := int(fposmod(at.angle(), TAU) / TAU * SECTORS)
+			var key := "%d/%d" % [sector, kind]
+			if not places.has(key):
+				places[key] = []
+			places[key].append(spot)
+			if not pines.has(sector):
+				pines[sector] = []
+			_dress(pines[sector], shapes[kind], spot, wide)
+	for key: String in places:
+		var kind := int(key.get_slice("/", 1))
+		_add_many("Needles%s" % key.replace("/", "_"), shapes[kind]["mesh"], places[key])
+	var pine := _pine()
+	for sector: int in pines:
+		_add_many("Pines%d" % sector, pine, pines[sector])
 	_add_bridges(rules.get("bridges", []), cloud_level)
+	_add_fortress(rules.get("fortress", []))
 
 
 ## A needle one metre across and one high, and the spots on it where pines can root.
@@ -77,34 +91,45 @@ func _shape(seed_offset: int) -> Dictionary:
 			var out := Vector2.from_angle(turn)
 			var rough := noise.get_noise_3d(out.x * 1.6, up * 2.2, out.y * 1.6)
 			var groove := noise.get_noise_3d(out.x * 4.0, up * 0.7, out.y * 4.0)
-			var reach := waist * (1.0 + 0.55 * rough + 0.34 * groove)
+			var reach := waist * (1.0 + 0.45 * rough + 0.42 * groove)
 			var level := up + 0.035 * noise.get_noise_2d(out.x * 3.0, out.y * 3.0 + up * 9.0)
 			row.append(Vector3(out.x * reach, level, out.y * reach))
 		rows.append(row)
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_smooth_group(-1)
+	tool.set_smooth_group(0)
 	var roots := PackedVector3Array()
 	var crown := Vector3(0.0, 1.03, 0.0)
+	# The colour belongs to the point, not to the face: it runs softly over the rock.
+	var tints: Array[PackedColorArray] = []
+	for ring in RINGS + 1:
+		var tones := PackedColorArray()
+		for side in SIDES:
+			var mix := clampf(noise.get_noise_2d(side * 0.5, ring) + 0.4, 0, 1)
+			var tint := ROCK.lerp(ROCK_WARM, mix)
+			# Where the rock steps in, a shelf holds moss and trees.
+			if ring > 4 and ring < RINGS:
+				var here := rows[ring][side]
+				var above := rows[ring + 1][side]
+				var step := Vector2(here.x, here.z).length() - Vector2(above.x, above.z).length()
+				tint = tint.lerp(MOSS, clampf(step * 6.0, 0.0, 0.75))
+				if step > 0.05:
+					roots.append(above)
+			tones.append(tint if ring < RINGS else MOSS)
+		tints.append(tones)
 	for ring in RINGS:
-		var low := rows[ring]
-		var high := rows[ring + 1]
 		for side in SIDES:
 			var next := (side + 1) % SIDES
-			var tint := ROCK.lerp(
-				ROCK_WARM, clampf(noise.get_noise_2d(side * 0.5, ring) + 0.4, 0, 1)
-			)
-			# Where the rock steps in, a shelf holds moss and trees.
-			var step := Vector2(low[side].x, low[side].z).length()
-			step -= Vector2(high[side].x, high[side].z).length()
-			if step > 0.1 and ring > 4:
-				tint = tint.lerp(MOSS, 0.75)
-				roots.append(high[side])
-			for corner: Vector3 in [
-				low[side], low[next], high[side], high[side], low[next], high[next]
+			for corner: Vector2i in [
+				Vector2i(side, ring),
+				Vector2i(next, ring),
+				Vector2i(side, ring + 1),
+				Vector2i(side, ring + 1),
+				Vector2i(next, ring),
+				Vector2i(next, ring + 1)
 			]:
-				tool.set_color(tint)
-				tool.add_vertex(corner)
+				tool.set_color(tints[corner.y][corner.x])
+				tool.add_vertex(rows[corner.y][corner.x])
 	var top := rows[RINGS]
 	for side in SIDES:
 		for corner: Vector3 in [top[side], top[(side + 1) % SIDES], crown]:
@@ -112,6 +137,7 @@ func _shape(seed_offset: int) -> Dictionary:
 			tool.add_vertex(corner)
 		roots.append(top[side].lerp(crown, _random.randf_range(0.1, 0.8)))
 		roots.append(top[side].lerp(crown, _random.randf_range(0.1, 0.8)))
+	tool.index()
 	tool.generate_normals()
 	tool.set_material(material)
 	return {"mesh": tool.commit(), "roots": roots}
@@ -119,10 +145,11 @@ func _shape(seed_offset: int) -> Dictionary:
 
 ## Pines on the head and the shelves of one needle.
 func _dress(pines: Array, shape: Dictionary, spot: Transform3D, wide: float) -> void:
-	for root: Vector3 in shape["roots"]:
-		if _random.randf() > 0.8:
-			continue
-		var tall := _random.randf_range(4.0, 9.0) * clampf(wide / 24.0, 0.5, 1.2)
+	var roots: PackedVector3Array = shape["roots"]
+	for i in mini(PINES_PER_NEEDLE, roots.size()):
+		# Spread over the whole list: head and shelves alike.
+		var root := roots[(i * roots.size()) / mini(PINES_PER_NEEDLE, roots.size())]
+		var tall := _random.randf_range(10.0, 20.0) * clampf(wide / 24.0, 0.5, 1.2)
 		var basis := Basis(Vector3.UP, _random.randf() * TAU).scaled_local(
 			Vector3(tall, tall * _random.randf_range(0.85, 1.3), tall)
 		)
@@ -134,7 +161,7 @@ func _pine() -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_smooth_group(-1)
-	var tips := 9
+	var tips := 6
 	for tier in 3:
 		var low := 0.06 + 0.27 * tier
 		var reach := 0.34 - 0.08 * tier
@@ -215,6 +242,97 @@ func _add_bridges(bridges: Array, cloud_level: float) -> void:
 	node.mesh = tool.commit()
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
+
+
+## The fortress on the highest near needle (boards 150-153): a stone base, a keep of three red
+## storeys under wide slate roofs and two lower towers. `spot` is [x, z, floor height, yaw].
+func _add_fortress(spot: Array) -> void:
+	if spot.size() < 4:
+		return
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	# The base reaches down into the rock, so that no gap shows under it.
+	_add_tower(tool, Vector3(0, -18, 0), 13.5, 21.0, MASONRY.darkened(0.25))
+	_add_tower(tool, Vector3(0, 3, 0), 15.0, 3.0, MASONRY)
+	var level := 6.0
+	for storey in 3:
+		var half := 13.0 - 3.0 * storey
+		_add_tower(tool, Vector3(0, level, 0), half, 9.0, LACQUER)
+		_add_windows(tool, level + 3.0, half + 0.15, 3 + (2 - storey))
+		_add_roof(tool, Vector3(0, level + 9.0, 0), half * 1.55, half * 0.55, 5.0)
+		level += 11.0
+	_add_tower(tool, Vector3(0, level, 0), 0.7, 11.0, GILT)
+	for side: float in [-1.0, 1.0]:
+		var at := Vector3(side * 19.0, -4.0, side * 3.0)
+		_add_tower(tool, at + Vector3.DOWN * 16.0, 4.6, 22.0, MASONRY.darkened(0.25))
+		_add_tower(tool, at + Vector3.UP * 6.0, 4.0, 8.0, LACQUER)
+		_add_roof(tool, at + Vector3.UP * 14.0, 7.0, 0.5, 8.0)
+	tool.generate_normals()
+	tool.set_material(material)
+	var node := MeshInstance3D.new()
+	node.name = "Fortress"
+	node.mesh = tool.commit()
+	node.position = Vector3(spot[0], spot[2], spot[1])
+	node.rotation.y = deg_to_rad(spot[3])
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+
+
+func _add_tower(tool: SurfaceTool, foot: Vector3, half: float, tall: float, tint: Color) -> void:
+	var ring: Array[Vector3] = [
+		Vector3(-half, 0, -half),
+		Vector3(half, 0, -half),
+		Vector3(half, 0, half),
+		Vector3(-half, 0, half)
+	]
+	for i in 4:
+		var a := foot + ring[i]
+		var b := foot + ring[(i + 1) % 4]
+		var up := Vector3.UP * tall
+		for corner: Vector3 in [a, b, b + up, a, b + up, a + up]:
+			tool.set_color(tint.darkened(0.08 * (i % 2)))
+			tool.add_vertex(corner)
+
+
+## Lit openings in a row on the four walls of a storey.
+func _add_windows(tool: SurfaceTool, low: float, out: float, count: int) -> void:
+	for wall in 4:
+		var turn := Basis(Vector3.UP, wall * PI / 2)
+		for i in count:
+			var x := ((i + 0.5) / count - 0.5) * out * 1.7
+			var a := turn * Vector3(x - 0.8, low, out)
+			var b := turn * Vector3(x + 0.8, low, out)
+			var up := Vector3.UP * 3.6
+			for corner: Vector3 in [a, a + up, b + up, a, b + up, b]:
+				tool.set_color(GILT)
+				tool.add_vertex(corner)
+
+
+## A hipped roof: eaves that turn up at the corners, `top` half as wide as its ridge.
+func _add_roof(tool: SurfaceTool, at: Vector3, eave: float, top: float, rise: float) -> void:
+	var rim: Array[Vector3] = []
+	var ridge: Array[Vector3] = []
+	for i in 4:
+		var corner := Vector2.from_angle(-TAU * (i + 2.5) / 4.0) * sqrt(2.0)
+		var next := Vector2.from_angle(-TAU * (i + 3.5) / 4.0) * sqrt(2.0)
+		var mid := (corner + next) * 0.5
+		rim.append(at + Vector3(corner.x * eave, eave * 0.12, corner.y * eave))
+		rim.append(at + Vector3(mid.x * eave * 0.92, 0, mid.y * eave * 0.92))
+		ridge.append(at + Vector3(corner.x * top, rise, corner.y * top))
+		ridge.append(at + Vector3(mid.x * top, rise, mid.y * top))
+	for i in 8:
+		var j := (i + 1) % 8
+		for corner: Vector3 in [rim[i], rim[j], ridge[j], rim[i], ridge[j], ridge[i]]:
+			tool.set_color(SLATE.lightened(0.05 * (i % 2)))
+			tool.add_vertex(corner)
+		# Flat cap over the ridge and the dark underside of the eaves.
+		for corner: Vector3 in [ridge[i], ridge[j], at + Vector3.UP * rise]:
+			tool.set_color(SLATE)
+			tool.add_vertex(corner)
+		for corner: Vector3 in [rim[j], rim[i], at + Vector3.UP * 0.5]:
+			tool.set_color(SLATE.darkened(0.4))
+			tool.add_vertex(corner)
 
 
 ## An upright block from `low` to `high`, half as long as `half` and half as deep as `side`.

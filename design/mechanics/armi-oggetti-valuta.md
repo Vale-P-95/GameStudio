@@ -101,7 +101,7 @@ L'arco è stato chiesto e il suo aspetto approvato da Valerio il 22/12/2026; ruo
 | Colpi | sassi infiniti | 8 | 4 |
 | Posto | sempre con sé | uno dei due posti delle armi principali | come l'altra |
 
-Le frecce che colpiscono una creatura si perdono, le altre restano dove si piantano per 90 secondi e si riprendono passandoci accanto. L'arco si trova a Cedar Deep, nel rifugio dei cacciatori (Hunter's Hollow): il punto esatto resta da mettere nel livello. L'identificativo è `shortbow`, perché `bow` nel codice è l'inchino. La famiglia non è ancora in `data/armi-oggetti.json`.
+Le frecce che colpiscono una creatura si perdono, le altre restano dove si piantano per 90 secondi e si riprendono passandoci accanto. L'arco si trova a Cedar Deep, nel rifugio dei cacciatori (Hunter's Hollow): il punto esatto resta da mettere nel livello. Dal 23/12/2026, su richiesta di Valerio, Wren parte con pertica e arco (`player_stats.tres`), così l'arco si prova subito; il roncone resta tra le armi montabili. L'identificativo è `shortbow`, perché `bow` nel codice è l'inchino. La famiglia non è ancora in `data/armi-oggetti.json`.
 
 ## 5. Catalogo dei pezzi
 
@@ -536,3 +536,23 @@ Con le pagine complete si compra in media un oggetto maggiore in più ogni tre t
 - `Bestiary.is_complete(catalog, id)`: già richiesto dalla §12.
 - Un registro delle ricompense prese, per pagina, nel salvataggio del giocatore (`page_rewards_claimed`), così nessuna si prende due volte.
 - Il prezzo degli oggetti maggiori dell'artigiano legge il numero di pagine complete della sua terra.
+
+**Nel codice (24/12/2026):** `src/gameplay/items/page_rewards.gd` paga la pagina catalogata, dà il fascio di materiali della pagina completa alla bottega, applica lo sconto e il pezzo in dono a terra completa. Il registro è nell'`Arsenal`, salvato sotto `arsenal`. Vale per le terre con creature nella tabella `weapon_finds.json`: oggi Stillmere.
+
+## 15. Dove si trovano le armi delle terre
+
+Le armi delle tavole 49-81 hanno tre finiture: Stillmere, Eight Vales e Floe. Ognuna si trova **solo nella sua terra**, così la finitura racconta il posto. La tabella con luoghi, prezzi e contenuti è `src/resources/weapons/regional/weapon_finds.json`; ogni arma ha una fonte sola.
+
+| Fonte | Per terra | Come | Regola di progetto |
+| --- | --- | --- | --- |
+| Lasciata nel mondo | 7 | Piantata a terra, in un ceppo, su uno zaino o una borsa, con le cose di chi l'ha lasciata; pulviscolo dorato, nessun segno sulla mappa | fonte `world` della §5 |
+| Cassa lunga | 3 o 4 | Il coperchio si apre e resta aperto; due casse per terra hanno anche 20 monete | le 40 monete di borse per terra della §8 |
+| Bottega | 7 pezzi comuni | Da 35 a 65 monete | fonte `recipe` della §5 |
+| Bottega, pezzi maggiori | 3 | 150, 200 e 250 monete, con sconto e dono della §14 | §8 e I-59 |
+
+- **Prezzi**: crescono del 25% per terra **giocata** (§14, regola 5): l'ordine delle terre visitate è salvato.
+- **Pezzi unici**: la lancia del Warden (tavola 80) è nella cassa della tana dell'hodag, il piccone del relitto (tavola 81) in quella della grotta di ghiaccio.
+- **Il gancio da barca** al fuoco dei boscaioli (S06f) è la pertica con roncola prevista dal livello di Stillmere.
+- **Scegliere le armi**: al banco di un rifugio, voce "Scegli le armi", con due posti per le mani e uno per la fionda. Un posto vuoto porta l'arma di partenza. I pezzi del calzolaio restano sulle armi di partenza.
+- **Mancano**: le finiture di Cedar Deep, Hollow Plains, Narrows e Scrivenhold, e mazze, fruste, uncini, coppie e balestre, che entrano nella tabella quando hanno le mosse.
+- **Economia**: con le missioni secondarie e la vendita dei materiali non ancora in gioco, in Stillmere si guadagnano 70 monete (tre pagine e due casse) delle 270 previste. Bastano per un pezzo comune o due; i maggiori restano lontani finché quelle entrate non arrivano, tranne quello in dono a terra completa.

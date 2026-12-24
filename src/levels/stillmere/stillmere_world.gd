@@ -168,6 +168,11 @@ func _ready() -> void:
 	_build_level_content()
 	_build_triggers()
 	_build_rest_points()
+	# No fern takes root where the weapons of the land wait.
+	layout.data["trodden"] = (
+		layout.data.get("trodden", [])
+		+ WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
+	)
 	if dressing_path != "":
 		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
@@ -222,6 +227,8 @@ func _build_level_content() -> void:
 		StillmereLevels.footprints(levels_path)
 		+ HodagTraces.footprints()
 		+ FairyRing.footprints()
+		+ LittleFolkMarket.footprints()
+		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 	)
 	_build_hodag_arena()

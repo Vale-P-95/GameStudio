@@ -15,8 +15,8 @@ const TASKS := "res://src/gameplay/creatures/tasks/"
 static func build_hunter() -> BehaviorTree:
 	var root := BTDynamicSelector.new()
 
-	root.add_child(_seq([_task("bt_is_yielded"), _task("bt_hold")]))
-	root.add_child(_seq([_task("bt_is_stunned"), _task("bt_hold")]))
+	root.add_child(_while("bt_is_yielded", "bt_hold"))
+	root.add_child(_while("bt_is_stunned", "bt_hold"))
 
 	var fight := _seq(
 		[
@@ -43,6 +43,15 @@ static func build_hunter() -> BehaviorTree:
 static func _task(script_name: String) -> BTTask:
 	var script: GDScript = load(TASKS + script_name + ".gd")
 	return script.new()
+
+
+## Runs `action` only as long as `condition` holds. A plain sequence resumes from the
+## running action without asking again: the creature would hold for ever after one stun.
+static func _while(condition: String, action: String) -> BTDynamicSequence:
+	var branch := BTDynamicSequence.new()
+	branch.add_child(_task(condition))
+	branch.add_child(_task(action))
+	return branch
 
 
 static func _seq(children: Array) -> BTSequence:

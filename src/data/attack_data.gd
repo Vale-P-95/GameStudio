@@ -36,6 +36,8 @@ extends Resource
 @export_group("AI")
 ## Seconds before a creature may use this attack again.
 @export var cooldown: float = 0.0
+## Attacks the creature likes to chain after this one, best first ("Poi" in the design).
+@export var follow_ups: Array[StringName] = []
 ## First boss phase (1-based) in which the attack is used.
 @export var min_phase: int = 1
 ## Last boss phase in which the attack is used (0: every phase from `min_phase`).

@@ -4,8 +4,10 @@
 class_name NarrowsWorld
 extends StillmereWorld
 
+const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
+const ROOMS_PATH := DATA_DIR + "narrows_rooms.json"
 const ROCK_DIR := "res://assets/art/3d/environments/narrows/narrows_rock_walls/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_ROCK := 1
@@ -54,6 +56,8 @@ const SEA_LOOK := {
 	"fresnel_color": Color("#4E9CC0"),
 	"reflection_strength": 0.35,
 }
+## Ground the tide flats are searched over (x, z, width, depth in metres).
+const FLATS_AREA := Rect2i(-96, -192, 192, 384)
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0
 const WHIRL_SHADER := preload("res://assets/art/shaders/whirlpool.gdshader")
@@ -123,8 +127,17 @@ func _paint_beach(shore: String, cliff: String, side: float) -> void:
 	ground.paint_area(edge + back, LAYER_SAND)
 
 
+## The wet flats of low water over both shores, from the quay to the sandbar and beyond.
+func _build_tide_flats() -> void:
+	var flats: Node3D = TIDE_FLATS.new()
+	flats.name = "TideFlats"
+	add_child(flats)
+	flats.build(FLATS_AREA, height_at, layout.water_level(), layout.data["paved"])
+
+
 ## The sea runs to the horizon, clear over the sand and deep blue in the strait.
 func _build_water() -> void:
+	_build_tide_flats()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * SEA_SIZE
 	var water := MeshInstance3D.new()
@@ -165,6 +178,11 @@ func _build_level_content() -> void:
 	LevelDecks.build(self, layout.data["decks"])
 	_build_whirlpool()
 	_add_sounds()
+
+
+## The houses of the harbour with a furnished inside, each with its doors in meta "doors".
+func _furnished_houses() -> Array[Node3D]:
+	return HouseRooms.furnish(objects, ROOMS_PATH)
 
 
 ## The whirl that drinks the sea down, [x, z, radius].

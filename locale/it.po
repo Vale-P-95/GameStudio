@@ -521,6 +521,9 @@ msgstr "Vada per le canne."
 msgid "Sit at the table"
 msgstr "Siediti a tavola"
 
+msgid "Turn the cloak"
+msgstr "Rivolta il mantello"
+
 msgid "The little hammer"
 msgstr "Il martelletto"
 
@@ -1286,6 +1289,87 @@ msgstr "Nel quaderno: {name}"
 
 msgid "UI.COLL.FAMILY_DONE"
 msgstr "{name} di Stillmere: raccolta completa."
+
+msgid "UI.HUD.OPEN_CHEST"
+msgstr "{key}  Apri la cassa"
+
+msgid "UI.HUD.OPEN_STALL"
+msgstr "{key}  Guarda le armi in vendita"
+
+msgid "UI.ARMS.FOUND"
+msgstr "Trovata: {name}. Si sceglie al banco di un rifugio"
+
+msgid "UI.ARMS.COINS"
+msgstr "+{count} monete"
+
+msgid "UI.ARMS.THANKS"
+msgstr "Chi vive con lei ti ringrazia: +{count} monete"
+
+msgid "Woodcutters' bow"
+msgstr "Arco dei boscaioli"
+
+msgid "Leather sling"
+msgstr "Fionda di cuoio"
+
+msgid "Punt pole"
+msgstr "Pertica da barca"
+
+msgid "UI.ARMS.STALL"
+msgstr "Bottega delle armi"
+
+msgid "UI.ARMS.RACK"
+msgstr "Rastrelliera"
+
+msgid "UI.ARMS.OPEN"
+msgstr "Scegli le armi"
+
+msgid "UI.ARMS.PURSE"
+msgstr "Monete: {coins}"
+
+msgid "UI.ARMS.COUNT"
+msgstr "Armi trovate: {count}"
+
+msgid "UI.ARMS.PRICE"
+msgstr "{name}  ·  {price} monete"
+
+msgid "UI.ARMS.FREE"
+msgstr "{name}  ·  in dono"
+
+msgid "UI.ARMS.OWNED"
+msgstr "{name}  ·  già tua"
+
+msgid "UI.ARMS.BUNDLE"
+msgstr "Da chi ti ha raccontato la creatura: {list}"
+
+msgid "UI.ARMS.DISCOUNT"
+msgstr "Le pagine complete di questa terra abbassano il prezzo dei pezzi più belli."
+
+msgid "UI.ARMS.FREE_PIECE"
+msgstr "Tutte le pagine di questa terra sono complete: uno dei pezzi più belli è un dono."
+
+msgid "UI.ARMS.SLOT_1"
+msgstr "Prima arma: {name}"
+
+msgid "UI.ARMS.SLOT_2"
+msgstr "Seconda arma: {name}"
+
+msgid "UI.ARMS.SLOT_SLING"
+msgstr "Fionda: {name}"
+
+msgid "UI.ARMS.NONE"
+msgstr "nessuna"
+
+msgid "UI.ARMS.NUMBERS"
+msgstr "Danno {damage} ({hit})  ·  Equilibrio {posture}  ·  Portata {reach}%  ·  Ritmo {speed}%"
+
+msgid "UI.ARMS.SLASH"
+msgstr "taglio"
+
+msgid "UI.ARMS.PIERCE"
+msgstr "punta"
+
+msgid "UI.ARMS.BLUNT"
+msgstr "urto"
 
 msgid "UI.HUD.TAKE_KEEPSAKE"
 msgstr "{key}  Raccogli: {name}"
@@ -2212,3 +2296,459 @@ msgstr "\"...se ti risponde con la tua voce, non chiedergli la strada.\""
 
 msgid "COLL.CD_PAGE_KEEPER.HINT"
 msgstr "Una conca a ovest che ripete ciò che dici."
+
+msgid "Stillmere iron-shod spear"
+msgstr "Lancia ferrata di Stillmere"
+
+msgid "Eight Vales iron-shod spear"
+msgstr "Lancia ferrata di Eight Vales"
+
+msgid "Floe iron-shod spear"
+msgstr "Lancia ferrata del Floe"
+
+msgid "Stillmere bill halberd"
+msgstr "Alabarda a roncola di Stillmere"
+
+msgid "Eight Vales bill halberd"
+msgstr "Alabarda a roncola di Eight Vales"
+
+msgid "Floe bill halberd"
+msgstr "Alabarda a roncola del Floe"
+
+msgid "Stillmere hay fork"
+msgstr "Forca da fieno di Stillmere"
+
+msgid "Eight Vales hay fork"
+msgstr "Forca da fieno di Eight Vales"
+
+msgid "Floe hay fork"
+msgstr "Forca da fieno del Floe"
+
+msgid "Stillmere reed spear"
+msgstr "Lancia di canne di Stillmere"
+
+msgid "Eight Vales reed spear"
+msgstr "Lancia di canne di Eight Vales"
+
+msgid "Floe reed spear"
+msgstr "Lancia di canne del Floe"
+
+msgid "Stillmere boathook"
+msgstr "Gancio da barca di Stillmere"
+
+msgid "Eight Vales boathook"
+msgstr "Gancio da barca di Eight Vales"
+
+msgid "Floe boathook"
+msgstr "Gancio da barca del Floe"
+
+msgid "Stillmere scaled cleaver"
+msgstr "Mannaia squamata di Stillmere"
+
+msgid "Eight Vales scaled cleaver"
+msgstr "Mannaia squamata di Eight Vales"
+
+msgid "Floe scaled cleaver"
+msgstr "Mannaia squamata del Floe"
+
+msgid "Stillmere cane blade"
+msgstr "Lama da canne di Stillmere"
+
+msgid "Eight Vales cane blade"
+msgstr "Lama da canne di Eight Vales"
+
+msgid "Floe cane blade"
+msgstr "Lama da canne del Floe"
+
+msgid "Stillmere sickle"
+msgstr "Falcetto di Stillmere"
+
+msgid "Eight Vales sickle"
+msgstr "Falcetto di Eight Vales"
+
+msgid "Floe sickle"
+msgstr "Falcetto del Floe"
+
+msgid "Stillmere bone-hafted knife"
+msgstr "Coltello col manico d'osso di Stillmere"
+
+msgid "Eight Vales bone-hafted knife"
+msgstr "Coltello col manico d'osso di Eight Vales"
+
+msgid "Floe bone-hafted knife"
+msgstr "Coltello col manico d'osso del Floe"
+
+msgid "Stillmere cleaver"
+msgstr "Mannaia di Stillmere"
+
+msgid "Eight Vales cleaver"
+msgstr "Mannaia di Eight Vales"
+
+msgid "Floe cleaver"
+msgstr "Mannaia del Floe"
+
+msgid "Stillmere beam mallet"
+msgstr "Maglio di trave di Stillmere"
+
+msgid "Eight Vales beam mallet"
+msgstr "Maglio di trave di Eight Vales"
+
+msgid "Floe beam mallet"
+msgstr "Maglio di trave del Floe"
+
+msgid "Stillmere binder's mallet"
+msgstr "Mazzuolo da legatore di Stillmere"
+
+msgid "Eight Vales binder's mallet"
+msgstr "Mazzuolo da legatore di Eight Vales"
+
+msgid "Floe binder's mallet"
+msgstr "Mazzuolo da legatore del Floe"
+
+msgid "Stillmere paper pestle"
+msgstr "Pestello da cartiera di Stillmere"
+
+msgid "Eight Vales paper pestle"
+msgstr "Pestello da cartiera di Eight Vales"
+
+msgid "Floe paper pestle"
+msgstr "Pestello da cartiera del Floe"
+
+msgid "Stillmere root club"
+msgstr "Clava di radice di Stillmere"
+
+msgid "Eight Vales root club"
+msgstr "Clava di radice di Eight Vales"
+
+msgid "Floe root club"
+msgstr "Clava di radice del Floe"
+
+msgid "Stillmere stone hammer"
+msgstr "Martello di pietra di Stillmere"
+
+msgid "Eight Vales stone hammer"
+msgstr "Martello di pietra di Eight Vales"
+
+msgid "Floe stone hammer"
+msgstr "Martello di pietra del Floe"
+
+msgid "Stillmere cask mallet"
+msgstr "Maglio a botte di Stillmere"
+
+msgid "Eight Vales cask mallet"
+msgstr "Maglio a botte di Eight Vales"
+
+msgid "Floe cask mallet"
+msgstr "Maglio a botte del Floe"
+
+msgid "Stillmere threshing flail"
+msgstr "Correggiato di Stillmere"
+
+msgid "Eight Vales threshing flail"
+msgstr "Correggiato di Eight Vales"
+
+msgid "Floe threshing flail"
+msgstr "Correggiato del Floe"
+
+msgid "Stillmere spiked flail"
+msgstr "Mazzafrusto chiodato di Stillmere"
+
+msgid "Eight Vales spiked flail"
+msgstr "Mazzafrusto chiodato di Eight Vales"
+
+msgid "Floe spiked flail"
+msgstr "Mazzafrusto chiodato del Floe"
+
+msgid "Stillmere netted stone"
+msgstr "Pietra nella rete di Stillmere"
+
+msgid "Eight Vales netted stone"
+msgstr "Pietra nella rete di Eight Vales"
+
+msgid "Floe netted stone"
+msgstr "Pietra nella rete del Floe"
+
+msgid "Stillmere bell flail"
+msgstr "Mazzafrusto a campana di Stillmere"
+
+msgid "Eight Vales bell flail"
+msgstr "Mazzafrusto a campana di Eight Vales"
+
+msgid "Floe bell flail"
+msgstr "Mazzafrusto a campana del Floe"
+
+msgid "Stillmere three-stick flail"
+msgstr "Mazzafrusto a tre legni di Stillmere"
+
+msgid "Eight Vales three-stick flail"
+msgstr "Mazzafrusto a tre legni di Eight Vales"
+
+msgid "Floe three-stick flail"
+msgstr "Mazzafrusto a tre legni del Floe"
+
+msgid "Stillmere harpoon"
+msgstr "Arpione di Stillmere"
+
+msgid "Eight Vales harpoon"
+msgstr "Arpione di Eight Vales"
+
+msgid "Floe harpoon"
+msgstr "Arpione del Floe"
+
+msgid "Stillmere reel grapnel"
+msgstr "Rampino a mulinello di Stillmere"
+
+msgid "Eight Vales reel grapnel"
+msgstr "Rampino a mulinello di Eight Vales"
+
+msgid "Floe reel grapnel"
+msgstr "Rampino a mulinello del Floe"
+
+msgid "Stillmere chain hook"
+msgstr "Gancio con catena di Stillmere"
+
+msgid "Eight Vales chain hook"
+msgstr "Gancio con catena di Eight Vales"
+
+msgid "Floe chain hook"
+msgstr "Gancio con catena del Floe"
+
+msgid "Stillmere bone hook"
+msgstr "Gancio d'osso di Stillmere"
+
+msgid "Eight Vales bone hook"
+msgstr "Gancio d'osso di Eight Vales"
+
+msgid "Floe bone hook"
+msgstr "Gancio d'osso del Floe"
+
+msgid "Stillmere boat anchor"
+msgstr "Ancora da barca di Stillmere"
+
+msgid "Eight Vales boat anchor"
+msgstr "Ancora da barca di Eight Vales"
+
+msgid "Floe boat anchor"
+msgstr "Ancora da barca del Floe"
+
+msgid "Stillmere twin sickles"
+msgstr "Falcetti gemelli di Stillmere"
+
+msgid "Eight Vales twin sickles"
+msgstr "Falcetti gemelli di Eight Vales"
+
+msgid "Floe twin sickles"
+msgstr "Falcetti gemelli del Floe"
+
+msgid "Stillmere binder's awls"
+msgstr "Lesine da legatore di Stillmere"
+
+msgid "Eight Vales binder's awls"
+msgstr "Lesine da legatore di Eight Vales"
+
+msgid "Floe binder's awls"
+msgstr "Lesine da legatore del Floe"
+
+msgid "Stillmere binder's knives"
+msgstr "Coltelli da legatore di Stillmere"
+
+msgid "Eight Vales binder's knives"
+msgstr "Coltelli da legatore di Eight Vales"
+
+msgid "Floe binder's knives"
+msgstr "Coltelli da legatore del Floe"
+
+msgid "Stillmere sail needles"
+msgstr "Aghi da vela di Stillmere"
+
+msgid "Eight Vales sail needles"
+msgstr "Aghi da vela di Eight Vales"
+
+msgid "Floe sail needles"
+msgstr "Aghi da vela del Floe"
+
+msgid "Stillmere wire cutters"
+msgstr "Tronchesi di Stillmere"
+
+msgid "Eight Vales wire cutters"
+msgstr "Tronchesi di Eight Vales"
+
+msgid "Floe wire cutters"
+msgstr "Tronchesi del Floe"
+
+msgid "Stillmere chisels"
+msgstr "Scalpelli di Stillmere"
+
+msgid "Eight Vales chisels"
+msgstr "Scalpelli di Eight Vales"
+
+msgid "Floe chisels"
+msgstr "Scalpelli del Floe"
+
+msgid "Stillmere pruning hooks"
+msgstr "Roncole da potatura di Stillmere"
+
+msgid "Eight Vales pruning hooks"
+msgstr "Roncole da potatura di Eight Vales"
+
+msgid "Floe pruning hooks"
+msgstr "Roncole da potatura del Floe"
+
+msgid "Stillmere corded knives"
+msgstr "Coltelli legati di Stillmere"
+
+msgid "Eight Vales corded knives"
+msgstr "Coltelli legati di Eight Vales"
+
+msgid "Floe corded knives"
+msgstr "Coltelli legati del Floe"
+
+msgid "Stillmere staff sling"
+msgstr "Fionda a bastone di Stillmere"
+
+msgid "Eight Vales staff sling"
+msgstr "Fionda a bastone di Eight Vales"
+
+msgid "Floe staff sling"
+msgstr "Fionda a bastone del Floe"
+
+msgid "Stillmere strap sling"
+msgstr "Fionda di cuoio di Stillmere"
+
+msgid "Eight Vales strap sling"
+msgstr "Fionda di cuoio di Eight Vales"
+
+msgid "Floe strap sling"
+msgstr "Fionda di cuoio del Floe"
+
+msgid "Stillmere reed sling"
+msgstr "Fionda di canne di Stillmere"
+
+msgid "Eight Vales reed sling"
+msgstr "Fionda di canne di Eight Vales"
+
+msgid "Floe reed sling"
+msgstr "Fionda di canne del Floe"
+
+msgid "Stillmere shell sling"
+msgstr "Fionda con conchiglie di Stillmere"
+
+msgid "Eight Vales shell sling"
+msgstr "Fionda con conchiglie di Eight Vales"
+
+msgid "Floe shell sling"
+msgstr "Fionda con conchiglie del Floe"
+
+msgid "Stillmere sack sling"
+msgstr "Fionda a sacchetto di Stillmere"
+
+msgid "Eight Vales sack sling"
+msgstr "Fionda a sacchetto di Eight Vales"
+
+msgid "Floe sack sling"
+msgstr "Fionda a sacchetto del Floe"
+
+msgid "Stillmere tall bow"
+msgstr "Arco alto di Stillmere"
+
+msgid "Eight Vales tall bow"
+msgstr "Arco alto di Eight Vales"
+
+msgid "Floe tall bow"
+msgstr "Arco alto del Floe"
+
+msgid "Stillmere recurve bow"
+msgstr "Arco ricurvo di Stillmere"
+
+msgid "Eight Vales recurve bow"
+msgstr "Arco ricurvo di Eight Vales"
+
+msgid "Floe recurve bow"
+msgstr "Arco ricurvo del Floe"
+
+msgid "Stillmere wrapped bow"
+msgstr "Arco fasciato di Stillmere"
+
+msgid "Eight Vales wrapped bow"
+msgstr "Arco fasciato di Eight Vales"
+
+msgid "Floe wrapped bow"
+msgstr "Arco fasciato del Floe"
+
+msgid "Stillmere horn bow"
+msgstr "Arco di corno di Stillmere"
+
+msgid "Eight Vales horn bow"
+msgstr "Arco di corno di Eight Vales"
+
+msgid "Floe horn bow"
+msgstr "Arco di corno del Floe"
+
+msgid "Stillmere dark bow"
+msgstr "Arco scuro di Stillmere"
+
+msgid "Eight Vales dark bow"
+msgstr "Arco scuro di Eight Vales"
+
+msgid "Floe dark bow"
+msgstr "Arco scuro del Floe"
+
+msgid "Stillmere hunting crossbow"
+msgstr "Balestra da caccia di Stillmere"
+
+msgid "Eight Vales hunting crossbow"
+msgstr "Balestra da caccia di Eight Vales"
+
+msgid "Floe hunting crossbow"
+msgstr "Balestra da caccia del Floe"
+
+msgid "Stillmere light crossbow"
+msgstr "Balestra leggera di Stillmere"
+
+msgid "Eight Vales light crossbow"
+msgstr "Balestra leggera di Eight Vales"
+
+msgid "Floe light crossbow"
+msgstr "Balestra leggera del Floe"
+
+msgid "Stillmere linden crossbow"
+msgstr "Balestra di tiglio di Stillmere"
+
+msgid "Eight Vales linden crossbow"
+msgstr "Balestra di tiglio di Eight Vales"
+
+msgid "Floe linden crossbow"
+msgstr "Balestra di tiglio del Floe"
+
+msgid "Stillmere crank crossbow"
+msgstr "Balestra a manovella di Stillmere"
+
+msgid "Eight Vales crank crossbow"
+msgstr "Balestra a manovella di Eight Vales"
+
+msgid "Floe crank crossbow"
+msgstr "Balestra a manovella del Floe"
+
+msgid "Stillmere carved crossbow"
+msgstr "Balestra intagliata di Stillmere"
+
+msgid "Eight Vales carved crossbow"
+msgstr "Balestra intagliata di Eight Vales"
+
+msgid "Floe carved crossbow"
+msgstr "Balestra intagliata del Floe"
+
+msgid "Stillmere lever crossbow"
+msgstr "Balestra a leva di Stillmere"
+
+msgid "Eight Vales lever crossbow"
+msgstr "Balestra a leva di Eight Vales"
+
+msgid "Floe lever crossbow"
+msgstr "Balestra a leva del Floe"
+
+msgid "Floe wrecker's pick"
+msgstr "Piccone del relitto del Floe"
+
+msgid "Stillmere warden's spear"
+msgstr "Lancia dei guardiani di Stillmere"

@@ -26,11 +26,16 @@ AFLOAT = [("coast_rowboat", 12.6, 36.0, 70), ("coast_smack", 4.0, 14.0, 80), ("c
 CATCH = [("coast_catch", 36.9, -14.6, -90, QUAY), ("coast_catch", 38.1, -6.2, -90, QUAY), ("coast_catch", 48.0, -8.6, 0, g.T1), ("coast_catch", 54.4, 8.0, -90, g.LEDGE), ("coast_catch", 60.8, -27.6, -90, g.T2), ("coast_catch", -61.4, 30.0, 90, 13.0),
          ("coast_catch", -77.6, 14.0, 90, 16.25), ("coast_catch", 49.4, 21.0, -90, g.T1)]
 # reti, pesce ad asciugare, nasse, panni e lampioni: pezzo, x, z, yaw
-YARD = [("marsh_net_rack", 38.6, -26.0, 90), ("marsh_fish_rack", 44.4, -12.2, 90), ("marsh_fish_rack", 37.4, 19.0, 90), ("marsh_net_rack", 63.0, -30.0, 60), ("marsh_laundry", 65.0, -28.4, 90),
-        ("marsh_fish_rack", 53.6, 6.2, 90), ("marsh_net_rack", 29.6, 19.4, 70), ("marsh_fish_traps", 30.4, -5.6, 20), ("marsh_fish_traps", 29.8, 12.2, 80), ("marsh_net_rack", 27.6, -24.6, 110),
-        ("marsh_laundry", 59.4, -30.4, 0), ("marsh_net_rack", -54.4, 34.0, 80), ("marsh_fish_rack", -61.2, 40.8, 90), ("marsh_laundry", -76.2, 29.6, 90), ("marsh_fish_traps", -53.6, 15.4, 40),
+YARD = [("coast_drying_rack", 44.4, -12.2, 90), ("coast_drying_rack", 37.4, 19.0, 90), ("marsh_net_rack", 63.0, -30.0, 60), ("marsh_laundry", 65.0, -28.4, 90),
+        ("coast_drying_rack", 53.6, 6.2, 90), ("marsh_net_rack", 29.6, 19.4, 70), ("marsh_fish_traps", 30.4, -5.6, 20), ("marsh_fish_traps", 29.8, 12.2, 80), ("marsh_net_rack", 27.6, -24.6, 110),
+        ("marsh_laundry", 59.4, -30.4, 0), ("marsh_net_rack", -54.4, 34.0, 80), ("coast_drying_rack", -61.2, 40.8, 90), ("marsh_laundry", -76.2, 29.6, 90), ("marsh_fish_traps", -53.6, 15.4, 40),
         ("marsh_lamp_post", 35.2, 3.4, -90), ("marsh_lamp_post", 35.2, -21.0, -90), ("marsh_lamp_post", 35.2, 16.6, -90), ("marsh_lamp_post", 47.4, -9.6, -90), ("marsh_lamp_post", 60.0, -31.0, -90), ("marsh_lamp_post", 57.4, 6.6, -90),
-        ("marsh_lamp_post", -58.8, 17.6, 90), ("marsh_lamp_post", -74.6, 23.4, 90), ("marsh_mooring_post", 20.6, 12.4, 0), ("marsh_mooring_post", 24.0, -17.6, 40), ("marsh_mooring_post", 23.6, 29.4, 80), ("marsh_mooring_post", -46.0, 24.0, 0)]
+        ("marsh_lamp_post", -58.8, 17.6, 90), ("marsh_lamp_post", -74.6, 23.4, 90), ("marsh_mooring_post", 20.6, 12.4, 0), ("marsh_mooring_post", 24.0, -17.6, 40), ("marsh_mooring_post", 23.6, 29.4, 80), ("marsh_mooring_post", -46.0, 24.0, 0),
+        # oggetti di scena delle tavole 160-167: il mercato del pesce sulla banchina e quello sopravvento
+        ("coast_fish_stall", 40.4, -14.6, -90), ("coast_shell_stall", 40.5, -2.0, -90), ("coast_clay_oven", 43.4, -16.8, -60), ("coast_salt_mats", 38.0, 22.4, 30), ("coast_jar_cluster", 45.4, 18.0, -40),
+        ("coast_signal_post", 37.0, 25.2, 0), ("coast_brazier", 41.4, -8.0, 0), ("coast_sea_chest", 37.6, -19.4, -80), ("coast_awning", 40.0, -24.2, -90),
+        ("coast_fish_stall", -62.6, 33.4, 90), ("coast_shell_stall", -63.0, 11.6, 70), ("coast_awning", -70.0, 27.0, 90), ("coast_brazier", -61.6, 19.0, 0), ("coast_sea_chest", -72.4, 23.2, 60),
+        ("coast_jar_cluster", -60.0, 27.6, 0), ("coast_salt_mats", -64.6, 24.4, -20)]
 GOODS = [("barrel", 37.6, -10.2), ("barrel", 38.2, -10.9), ("crate_empty", 38.4, -9.4), ("sack_pile", 43.6, -10.6), ("barrel_water", 37.4, 17.9), ("crate_empty", 37.2, 6.4), ("basket", 38.2, 6.0), ("barrel", 51.6, -10.2), ("basket", 51.8, -27.0),
          ("crate_empty", 46.4, -35.0), ("barrel", 46.9, 21.3), ("basket", 59.2, -25.4), ("barrel_water", 50.8, 6.6), ("bench", 66.6, -2.2), ("sack_pile", 64.4, 4.0), ("barrel", -62.0, 41.6), ("crate_empty", -61.6, 15.6), ("basket", -61.4, 7.6),
          ("bench", -77.2, 20.4), ("barrel", -77.6, 1.4), ("crate_apples", -78.0, 31.6), ("sack_pile", -71.8, 28.0), ("barrel", 9.0, 119.4), ("basket", 41.0, 3.2)]
