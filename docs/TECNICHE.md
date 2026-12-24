@@ -43,11 +43,12 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Fumo illuminato da sei lati | resa di fumo e polvere | spenta |
 | Ombre di contatto | erba e oggetti che toccano terra | spenta |
 | Impronte su neve e fango | tracce che restano e si seguono | spenta |
-| Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | in prova |
-| Superfici proprie di Stillmere | resa degli edifici | in prova |
+| Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
+| Superfici proprie di Stillmere | resa degli edifici | in uso |
+| Studio di animazione da video | movimenti di Wren presi da un video | in prova |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
-| Lente dei costi | oggetti più costosi e lavoro sprecato | in prova |
+| Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
 | Precisione di calcolo adattiva | fluidità | scartata |
@@ -109,6 +110,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
 - **Dove sta:** `src/levels/terrain_quality.gd`, PR 619.
 
+### Superfici proprie di Stillmere
+- **Stato:** in uso (PR 654).
+- **Problema:** gli edifici di Stillmere usavano le texture del villaggio delle Pianure.
+- **Come funziona:** un atlante 4K composto dalle superfici dipinte già esistenti, con la stessa disposizione, così nessun modello cambia.
+- **Come si usa:** `tools/art/material_maker/surface_atlas.py`.
+- **Misurato:** memoria video in più circa 45 MB.
+- **Limiti:** confrontato con un render di Blender, non nel gioco.
+- **Dove sta:** PR 654.
+
 ## Tecniche pronte ma spente
 
 ### Grafica automatica
@@ -139,7 +149,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Dove sta:** `src/rendering/touch_field.gd`, `touch_field.glsl`, `meadow_steps.gd` (PR 647); E-103.
 
 ### Bordi pieni, colori su un quarto dei punti
-- **Stato:** spenta.
+- **Stato:** spenta (in `main` dalla PR 661).
 - **Problema:** in QHD quasi tutto il tempo cresce con il numero di punti da colorare.
 - **Come funziona:** bordi e fili d'erba restano a piena risoluzione, i colori si calcolano su un quarto dei punti. L'immagine si ricompone usando anche i fotogrammi precedenti.
 - **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
@@ -177,22 +187,26 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 ## Tecniche in prova
 
 ### Scelta pianta per pianta sulla scheda grafica ("setaccio")
-- **Stato:** in prova, spento; non ancora pubblicato in una PR.
-- **Problema:** Godot sceglie cosa disegnare a blocchi di piante, quindi disegna anche ciò che è fuori vista, nascosto o troppo fine.
-- **Come funziona:** la scheda grafica controlla ogni pianta e disegna solo quelle che servono, con il dettaglio giusto.
-- **Come si usa:** comandi non ancora pubblicati.
-- **Misurato:** cloud, conteggi: cantiere di Cedar Deep da 4,0 a 2,5 milioni di triangoli e da 3665 a 1481 chiamate di disegno; borgo delle Pianure da 7,0 a 2,9 milioni. Millisecondi **non misurati**.
-- **Limiti:** riguarda alberi, oggetti e decorazione sparsa, non l'erba ad anelli. Il contatore dei triangoli di Godot non è affidabile con questi disegni.
-- **Dove sta:** `src/rendering/instance_sieve.gd` e `.glsl` (ramo ancora da pubblicare).
+- **Stato:** spento (in `main` dalla PR 669). Entra solo con almeno 1 ms in meno sul PC, senza picchi peggiori e dopo che Valerio ha visto il confronto.
+- **Problema:** Godot sceglie cosa disegnare a celle di piante, quindi disegna anche ciò che è fuori vista, nascosto o troppo fine.
+- **Come funziona:** la scheda grafica controlla ogni pianta e ogni sasso e disegna solo quelli che servono, con il dettaglio giusto. Alberi e cespugli tengono il dettaglio di oggi, perché cambiandolo perdono rami (E-105).
+- **Come si usa:** nessun livello lo usa. Prova sul PC: `tools/godot/instance_sieve_probe.tscn -- <terra> <viste> <cartella>`, lanciata con `tools/godot/model_lab/godot_forward.sh`.
+- **Misurato:** cloud, conteggi: triangoli in meno dal 21% al 58% (borgo delle Pianure da 7,0 a 2,9 milioni); al cantiere di Cedar Deep chiamate di disegno da 3665 a 1481. Millisecondi **non misurati**.
+- **Limiti:** non tocca ombre, collisioni, erba ad anelli e pezzi dei kit. Più memoria video (circa 50 MB nella prima prova sulle Pianure). Dopo una svolta secca un oggetto può comparire con un fotogramma di ritardo.
+- **Dove sta:** `src/rendering/instance_sieve.gd` e `.glsl`, `far_depth.gd`; [tech/setaccio-istanze.md](tech/setaccio-istanze.md).
 
-### Superfici proprie di Stillmere
-- **Stato:** in prova (PR 654 aperta).
-- **Problema:** gli edifici di Stillmere usavano le texture del villaggio delle Pianure.
-- **Come funziona:** un atlante 4K composto dalle superfici dipinte già esistenti, con la stessa disposizione, così nessun modello cambia.
-- **Come si usa:** `tools/art/material_maker/surface_atlas.py`.
-- **Misurato:** memoria video in più circa 45 MB.
-- **Limiti:** confrontato in Blender, non ancora nel gioco.
-- **Dove sta:** PR 654.
+## Tecniche in prova
+
+### Studio di animazione da video
+- **Stato:** in prova (PR 687 aperta).
+- **Problema:** i movimenti ricavati da un video hanno buchi, tremolio, piedi che scivolano e parti che la camera non ha visto.
+- **Come funziona:** un modello 3D (GEM-X) ricava il corpo, MediaPipe le dita e dice che cosa si è visto davvero. Ogni articolazione ha una confidenza: sotto 0,5 è "non misurata". Poi si pulisce in ordine: buchi, scatti, chiusura del ciclo, filtro dove il moto è lento, limiti delle articolazioni, terreno, peso, piedi. Infine si riporta sullo scheletro di Wren.
+- **Come si usa:** `tools/mocap/studio/` e il pannello di confronto `tools/godot/anim_studio/` (README sul ramo della PR).
+- **Trappola nota:** un video a 24 fps portato a 30 ripetendo un fotogramma fa pulsare il movimento ogni 5. Si passano solo i fotogrammi veri e si ricampiona a 30; di ogni clip si controlla il ritmo, non solo le pose (E-106, sul ramo della PR 687).
+- **Regole del video:** camera fissa, una persona, fondo liscio, abiti aderenti, figura intera.
+- **Misurato:** nelle prove 2D e 3D differiscono sugli arti di 8-26 gradi (mediana): la profondità da una sola camera è debole.
+- **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
+- **Licenze e tecniche complete:** `docs/tech/studio-animazione-licenze.md` (PR 687). Le clip vanno dichiarate nel modulo IA di Steam.
 
 ## Strumenti per misurare e controllare
 
@@ -215,13 +229,13 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Dove sta:** `tools/audit/gpu_cost_map.py`, `tools/godot/gpu_cost_map.gd` (PR 647).
 
 ### Lente dei costi
-- **Stato:** in prova, non ancora pubblicata.
+- **Stato:** in uso (PR 669).
 - **Problema:** la mappa dei costi dice quale parte pesa, non quali oggetti.
-- **Come funziona:** per ogni inquadratura elenca gli oggetti più costosi e quanto lavoro finisce fuori vista o nascosto.
-- **Come si usa:** comandi non ancora pubblicati.
-- **Misurato:** cloud: nel borgo da terra circa metà dei 7 milioni di triangoli è fuori inquadratura o più fine del necessario; al cantiere di Cedar Deep il 40% è nascosto.
+- **Come funziona:** per ogni inquadratura elenca gli oggetti in ordine di triangoli, con quanti sono fuori vista, nascosti o più fini del necessario, e il costo nelle ombre.
+- **Come si usa:** `tools/godot/cost_lens/cost_lens_run.tscn -- <terra> <viste> <cartella>`, lanciata con `tools/godot/model_lab/godot_forward.sh`. Funziona anche nel cloud.
+- **Misurato:** cloud: nel borgo delle Pianure circa metà dei triangoli è fuori inquadratura o più fine del necessario; al cantiere di Cedar Deep il 40% è nascosto.
 - **Limiti:** conta il lavoro, non i millisecondi.
-- **Dove sta:** stesso lavoro del setaccio.
+- **Dove sta:** `tools/godot/cost_lens/`; [tech/setaccio-istanze.md](tech/setaccio-istanze.md).
 
 ### Camminata anti pop-in (`popin_walk`)
 - **Stato:** in uso.
