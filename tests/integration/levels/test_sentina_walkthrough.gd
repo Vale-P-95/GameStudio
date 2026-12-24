@@ -19,7 +19,19 @@ func before_test() -> void:
 
 func test_wren_walks_the_whole_dungeon() -> void:
 	# Landing, wet stair, dormitory, wheel hall, sluice gallery.
-	await _walk([[-38, 11.5], [-26, 11.5], [-9, 11.5], [0.5, 11.5], [9, 5], [25, 12], [27, 12]])
+	await _walk(
+		[
+			[-38, 11.5],
+			[-26, 11.5],
+			[-9, 11.5],
+			[0.5, 11.5],
+			[9, 5],
+			[19, 5],
+			[19, 5],
+			[25, 12],
+			[27, 12]
+		]
+	)
 	await _walk([[27, 6.2], [33, 6.2]])
 	await _turn("volantino_media")
 	# Board the boat at middle water, then raise the lake and ride it to the balcony.

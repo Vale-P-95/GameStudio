@@ -41,7 +41,8 @@ var _placed: Dictionary[String, int] = {}
 ## (light, mid, dark, top), sizes (few: each has its own collision), clear_objects (m, when it is
 ## not the same as for the paths), depth (share of the thickness of the faces), folds (0-1, see
 ## the shader), skip (areas [x0, x1, z0, z1] with walls of their own), under_rim (true: no
-## face rises over the ground behind the wall).
+## face rises over the ground behind the wall), flush (areas [x0, x1, z0, z1] where the faces
+## sink until their tops meet the ground behind them).
 ## `height_at` is a Callable(x, z) -> float.
 func build(
 	spec: Dictionary,
@@ -108,7 +109,10 @@ func _find_places(groups: Dictionary[String, Array]) -> void:
 			var sink := maxf(0.4, FACE_HEIGHT - FACE_DEPTH * at.y) * size
 			if _spec.get("under_rim", false):
 				sink = maxf(sink, _over_rim(at, size))
-			_put(groups, String(faces[rng.randi() % faces.size()]), at, size, sink, rng)
+			var model := String(faces[rng.randi() % faces.size()])
+			if _within("flush", at):
+				sink = maxf(sink, _flush(model, at, size)) + 2.0
+			_put(groups, model, at, size, sink, rng)
 	_taken.clear()
 	var scree: Array = _spec["scree"]
 	for at in feet:
@@ -125,6 +129,33 @@ func _over_rim(at: Vector3, size: float) -> float:
 	for step: float in [1.5, 3.0, 4.5, 6.0]:
 		rim = maxf(rim, float(_height_source.call(at.x + up.x * step, at.z + up.y * step)))
 	return FACE_HEIGHT * size - (rim - here) - RIM_OVER
+
+
+## How deep a face must sink to end level with the lowest ground its rock reaches back to: on
+## a narrow spur the flat top of a face would hang in the air over the far side.
+func _flush(model: String, at: Vector3, size: float) -> float:
+	var mesh := mesh_of(model)
+	if mesh == null:
+		return 0.0
+	var box := mesh.get_aabb()
+	var up := _rise(at.x, at.z).normalized()
+	var side := Vector2(-up.y, up.x)
+	var here: float = _height_source.call(at.x, at.z)
+	var deep := -box.position.z * size * float(_spec.get("depth", 1.0))
+	var low := INF
+	for share: float in [0.4, 0.7, 1.0]:
+		for across: float in [-0.35, 0.0, 0.35]:
+			var back := Vector2(at.x, at.z) + up * deep * share + side * box.size.x * size * across
+			low = minf(low, float(_height_source.call(back.x, back.y)))
+	return box.end.y * size - (low - here) - RIM_OVER
+
+
+## True when `at` lies in one of the areas [x0, x1, z0, z1] listed under `key`.
+func _within(key: String, at: Vector3) -> bool:
+	for area: Array in _spec.get(key, []):
+		if at.x > area[0] and at.x < area[1] and at.z > area[2] and at.z < area[3]:
+			return true
+	return false
 
 
 ## Uphill direction with the slope (rise over run) as its length.
@@ -269,9 +300,8 @@ func _clear_disc(center: Vector2, radius: float) -> void:
 
 
 func _is_clear(at: Vector3) -> bool:
-	for area: Array in _spec.get("skip", []):
-		if at.x > area[0] and at.x < area[1] and at.z > area[2] and at.z < area[3]:
-			return false
+	if _within("skip", at):
+		return false
 	return not _clear.has(Vector2i(floori(at.x / 2.0), floori(at.z / 2.0)))
 
 
