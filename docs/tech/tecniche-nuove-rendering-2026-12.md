@@ -10,7 +10,7 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 
 | # | Tecnica | Da dove viene | Guadagno in QHD | Effetto sull'immagine | Rischio | Lavoro | Stato |
 |---|---|---|---|---|---|---|---|
-| 1 | **Memoria del suolo già dipinto** | Unreal (Runtime Virtual Texture), Battlefield 3, Far Cry 4 | stimato 2–5 ms dall'alto, meno di 1 ms a piedi nell'erba | uguale a occhio: differenza media 0,8 su 255, nitidezza 99–100% | medio: 1 GB di memoria video | fatto il prototipo | da misurare sul PC |
+| 1 | **Memoria del suolo già dipinto** | Unreal (Runtime Virtual Texture), Battlefield 3, Far Cry 4 | stimato 2–5 ms dall'alto, meno di 1 ms a piedi nell'erba | uguale a occhio: differenza media 0,8 su 255, nitidezza 99–100% | medio: circa 680 MB di memoria video | fatto il prototipo | da misurare sul PC |
 | 2 | **Ombra del sole con meno letture dove non serve** | GPU Gems 2, cap. 17 | stimato circa 1 ms | identica fuori dai bordi | medio: serve un Godot compilato da noi | 2–3 sessioni | la sonda ne misura già il tetto massimo |
 | 3 | **Ombre lontane aggiornate a turno** | Unity HDRP, Cyberpunk 2077, Insomniac | stimato 0,7–1 ms | piccoli scatti nelle ombre lontane che si muovono | medio-alto: Godot compilato da noi | 3–4 sessioni | rimandata |
 | 4 | **Erba scelta dalla scheda grafica** | Ghost of Tsushima | da stimare dopo la misura per parti in QHD | uguale, o più erba a parità di costo | medio | 3 sessioni | rimandata |
@@ -24,17 +24,20 @@ Le voci 1 e 5 si sommano solo in parte: agiscono entrambe sul costo per pixel de
 
 Il terreno è la voce più pesante delle Pianure (misurato: 5–6 ms in 1080p). A ogni pixel e a ogni fotogramma rimescola fino a quattro
 gruppi di texture. Quel miscuglio però non cambia mai: è sempre lo stesso prato e la stessa strada. Il prototipo lo dipinge una volta
-sola, visto dall'alto, in quattro anelli attorno alla camera (24, 48, 96 e 192 m), e poi lo rilegge. Camminando dipinge solo le strisce nuove.
+sola, visto dall'alto, in tre anelli attorno alla camera (48, 96 e 192 m), e poi lo rilegge. Camminando dipinge solo le strisce nuove.
 
 - Codice: `src/rendering/ground_memory.gd` e `ground_memory_code.gd`. Lo shader che dipinge è ricavato al volo da quello di Terrain3D,
   quindi il risultato è lo stesso anche se il plugin o le texture cambiano. Se una riga attesa manca, il terreno torna a disegnarsi come oggi.
-- Sotto i 12 m, sui pendii ripidi e dove la memoria non è ancora pronta, il terreno si disegna come oggi: nessun pop-in possibile.
+- Sotto i 20 m, sui pendii ripidi e dove la memoria non è ancora pronta, il terreno si disegna come oggi: nessun pop-in possibile.
 - Colori delle chiazze, sentieri, solchi, luce a tre toni e dettaglio vicino restano calcolati al pixel, non sono toccati.
-- Costo: circa 1 GB di memoria video (oggi ne usiamo 2 su 6) e al massimo 12 riquadri dipinti per fotogramma.
+- Costo: circa 680 MB di memoria video (calcolati; oggi le Pianure ne usano circa 2 GB su 6) e al massimo 12 riquadri dipinti per fotogramma.
+  La prima versione ne chiedeva 1 GB: tolto l'anello più vicino e messo in comune l'aspetto lontano, sul borgo la differenza dall'originale
+  resta la stessa. Una compressione BC7 fatta dalla scheda, come in Unreal, la porterebbe a circa 170 MB: è il passo successivo se il
+  guadagno in millisecondi c'è, e prima di proporre di accenderla.
 - Provata sulle Pianure vere (borgo dall'alto, 1280×720): differenza media 0,8 livelli su 255, l'1,2% dei pixel si scosta di oltre 8, solo nella
   grana del prato e della terra. Confronto: `production/qa/evidence/tecniche-rendering/memoria-del-suolo.jpg`. Immagini fatte senza filtro
   anisotropico, che il disegno software non regge: il confronto definitivo è quello del PC in QHD.
-- Limite, visto nella vista `arrivo`: a piedi l'erba copre quasi tutto il suolo e quello scoperto è spesso entro i 12 m. Il guadagno sta nelle viste
+- Limite, visto nella vista `arrivo`: a piedi l'erba copre quasi tutto il suolo e quello scoperto è spesso entro i 20 m. Il guadagno sta nelle viste
   dall'alto, nelle piazze e sulle strade, che sono anche quelle oltre i 16,7 ms.
 
 ## 5. Precisione adattiva
@@ -58,10 +61,10 @@ Un solo comando, circa cinque minuti, scrive immagini, mappe e `report.json`:
 godot --path . --resolution 2560x1440 res://tools/godot/rendering_ideas_probe.tscn -- <cartella>
 ```
 
-Confronta a turno: com'è oggi, precisione adattiva a tre soglie, ombra del sole a 4 letture (il tetto della voce 2), memoria del suolo,
-le prime due insieme, e una corsa in avanti di dieci secondi con e senza memoria del suolo (media, 95° percentile, picco).
+Confronta a turno: com'è oggi, precisione adattiva a tre soglie, ombra del sole a 4 letture (il tetto della voce 2), memoria del suolo (completa e leggera),
+le due insieme, e una corsa in avanti di dieci secondi con e senza memoria del suolo (media, 95° percentile, picco). Scrive anche la memoria video occupata.
 
-**Regola per decidere:** una tecnica entra solo se guadagna almeno 1 ms (il rumore fra due misure è circa 0,8 ms), non peggiora i picchi
+**Regola per decidere:** una tecnica entra solo se guadagna almeno 1 ms (il rumore fra due misure è circa 0,8 ms), la memoria video resta comoda nei 6 GB, non peggiora i picchi
 durante la corsa e Valerio ha visto il confronto. Nel gioco oggi sono **spente**: nessuna scena le usa.
 
 ## Già provato e scartato, da non rifare

@@ -65,7 +65,9 @@ func test_the_painter_takes_over_the_values_and_the_functions_of_the_terrain() -
 
 func test_the_reader_skips_the_blend_only_where_the_ground_is_kept() -> void:
 	var layers: Array[Vector2i] = [Vector2i(0, 0), Vector2i(1, 2)]
-	var code := GroundMemoryCode.reader(SHADER, PackedFloat32Array([48.0, 96.0]), layers, 12.0)
+	var code := GroundMemoryCode.reader(
+		SHADER, PackedFloat32Array([48.0, 96.0]), layers, 96.0, 12.0
+	)
 	assert_str(code).contains("if (!kept) accumulate_material(")
 	assert_str(code).contains("if (bilerp && !one_ground && !kept) {")
 	assert_str(code).contains("{48.0000, 96.0000}")

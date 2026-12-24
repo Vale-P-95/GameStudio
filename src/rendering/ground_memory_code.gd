@@ -126,6 +126,7 @@ uniform float ground_memory_ao_affect = 0.0;
 uniform float ground_memory_crispness = 1.0;
 const float GROUND_MEMORY_SPAN[RINGS] = SPANS;
 const ivec2 GROUND_MEMORY_LAYER[RINGS] = LAYERS;
+const float GROUND_MEMORY_FAR_SPAN = FAR_WIDE;
 
 int ground_memory_ring(vec2 spot) {
 	for (int i = 0; i < RINGS; i++) {
@@ -139,21 +140,25 @@ int ground_memory_ring(vec2 spot) {
 
 void recall_ground(int ring, vec2 spot, vec2 along_x, vec2 along_y, float far,
 		out vec4 colour, out vec4 shape) {
-	float shrink = 1.0 / GROUND_MEMORY_SPAN[ring];
 	ivec2 layer = GROUND_MEMORY_LAYER[ring];
-	spot *= shrink;
-	along_x *= shrink * ground_memory_crispness;
-	along_y *= shrink * ground_memory_crispness;
-	float only = float(layer.x);
-	if (layer.x != layer.y && far >= 1.0) {
-		only = float(layer.y);
+	along_x *= ground_memory_crispness;
+	along_y *= ground_memory_crispness;
+	bool two = layer.x != layer.y;
+	colour = vec4(0.0);
+	shape = vec4(0.0);
+	if (!two || far < 1.0) {
+		float shrink = 1.0 / GROUND_MEMORY_SPAN[ring];
+		vec3 here = vec3(spot * shrink, float(layer.x));
+		colour = textureGrad(ground_memory_colour, here, along_x * shrink, along_y * shrink);
+		shape = textureGrad(ground_memory_shape, here, along_x * shrink, along_y * shrink);
 	}
-	colour = textureGrad(ground_memory_colour, vec3(spot, only), along_x, along_y);
-	shape = textureGrad(ground_memory_shape, vec3(spot, only), along_x, along_y);
-	if (layer.x != layer.y && far > 0.0 && far < 1.0) {
-		vec3 there = vec3(spot, float(layer.y));
-		colour = mix(colour, textureGrad(ground_memory_colour, there, along_x, along_y), far);
-		shape = mix(shape, textureGrad(ground_memory_shape, there, along_x, along_y), far);
+	if (two && far > 0.0) {
+		float shrink = 1.0 / GROUND_MEMORY_FAR_SPAN;
+		vec3 there = vec3(spot * shrink, float(layer.y));
+		colour = mix(colour, textureGrad(ground_memory_colour, there,
+				along_x * shrink, along_y * shrink), far);
+		shape = mix(shape, textureGrad(ground_memory_shape, there,
+				along_x * shrink, along_y * shrink), far);
 	}
 }
 """
@@ -216,9 +221,14 @@ static func painter(code: String, value_of: Callable, lists: Array[String]) -> S
 
 
 ## The terrain shader that reads the memory from `kept_from` metres on. `spans` are the widths
-## of the rings in metres, `layers` where each ring keeps the near and the far look of the ground.
+## of the rings in metres, `layers` where each ring keeps the near and the far look of the ground,
+## `far_span` the width of the ring that holds the far look for all.
 static func reader(
-	code: String, spans: PackedFloat32Array, layers: Array[Vector2i], kept_from: float
+	code: String,
+	spans: PackedFloat32Array,
+	layers: Array[Vector2i],
+	far_span: float,
+	kept_from: float
 ) -> String:
 	var span_words := PackedStringArray()
 	var layer_words := PackedStringArray()
@@ -227,6 +237,7 @@ static func reader(
 		layer_words.append("ivec2(%d, %d)" % [layers[i].x, layers[i].y])
 	var head := READ_HEAD.replace("= SPANS", "= {%s}" % ", ".join(span_words))
 	head = head.replace("= LAYERS", "= {%s}" % ", ".join(layer_words))
+	head = head.replace("FAR_WIDE", "%.4f" % far_span)
 	head = head.replace("RINGS", str(spans.size()))
 	code = code.replace("void fragment() {", head + "\nvoid fragment() {")
 	code = code.replace(ONE_GROUND, READ_TEST.replace("KEPT_FROM", "%.3f" % kept_from))

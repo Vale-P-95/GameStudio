@@ -14,6 +14,9 @@ const WANTED := "borgo_alto,piazza_alto,arrivo,borgo"
 const ROUNDS := 3
 const WARMUP_FRAMES := 40
 const MEASURED_FRAMES := 120
+## Metres from which the ground memory is read, then its rings. The light one takes less memory.
+const FULL := [12.0, 24.0, 48.0, 96.0, 192.0]
+const LIGHT := [20.0, 48.0, 96.0, 192.0]
 const WALK_SPEED := 6.0
 const WALK_FRAMES := 600
 
@@ -72,6 +75,7 @@ func _ready() -> void:
 		if not software:
 			for round_index in ROUNDS:
 				_note(found, "off", await _measure(null))
+				found["video_mb_off"] = _video_mb()
 				for level in levels:
 					_note(found, str(level), await _measure(_effect(level)))
 				# What the soft edge of the sun's shadow costs: 16 readings a pixel against 4.
@@ -83,6 +87,11 @@ func _ready() -> void:
 				await _remember()
 				_note(found, "ground_memory", await _measure(null))
 				_note(found, "both", await _measure(_effect(0.02)))
+				found["video_mb_ground_memory"] = _video_mb()
+				_memory.forget()
+				await _remember(LIGHT)
+				_note(found, "ground_memory_light", await _measure(null))
+				found["video_mb_ground_memory_light"] = _video_mb()
 				_memory.forget()
 			AdaptiveShading.apply(get_viewport(), _node, null)
 			found["walk_off"] = await _walk()
@@ -122,7 +131,9 @@ func _effect(level: float) -> AdaptiveShading:
 
 
 ## Waits until the ground around the camera is all painted.
-func _remember() -> void:
+func _remember(from: Array = FULL) -> void:
+	_memory.rings = PackedFloat32Array(from.slice(1))
+	_memory.kept_from = from[0]
 	var by_frame := _memory.tiles_per_frame
 	_memory.tiles_per_frame = 256
 	if not _memory.keep(_world.terrain):
@@ -132,6 +143,10 @@ func _remember() -> void:
 		if i > 3 and _memory.missing() == 0:
 			break
 	_memory.tiles_per_frame = by_frame
+
+
+func _video_mb() -> float:
+	return snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, 1.0)
 
 
 ## Moves the camera forward at a run: mean, 95th percentile and worst time of the card.
@@ -209,6 +224,9 @@ func _pictures(view_name: String, levels: PackedFloat64Array, software: bool) ->
 	await _remember()
 	found["ground_missing"] = _memory.missing()
 	await _shoot("%s_ground_memory" % view_name, settle)
+	_memory.forget()
+	await _remember(LIGHT)
+	await _shoot("%s_ground_memory_light" % view_name, settle)
 	_memory.forget()
 	Engine.time_scale = 1.0
 	return found

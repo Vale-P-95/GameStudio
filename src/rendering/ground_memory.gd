@@ -18,11 +18,12 @@ const MARGIN := 24.0
 const SLICE_2D_ARRAY := 3
 const FAR_LOOK := 100000.0
 
-## Half the width of every ring, in metres.
-@export var rings: PackedFloat32Array = [24.0, 48.0, 96.0, 192.0]
+## Half the width of every ring, in metres. Each ring takes about 170 MB of video memory, and so
+## does the far look they share.
+@export var rings: PackedFloat32Array = [48.0, 96.0, 192.0]
 ## Nearer than this the terrain is always drawn in full: a kept pixel would be larger than a
 ## screen one.
-@export var kept_from := 12.0
+@export var kept_from := 20.0
 ## Tiles painted in one frame, at most. A tile costs about as much as 16,000 pixels of ground.
 @export var tiles_per_frame := 12
 
@@ -36,6 +37,7 @@ var _camera_override: Node3D
 var _spans := PackedFloat32Array()
 var _layers: Array[Vector2i] = []
 var _far_only: Array[bool] = []
+var _far_ring := -1
 var _homes: Array[Dictionary] = []
 var _kept: Array[Rect2i] = []
 var _original := ""
@@ -80,7 +82,9 @@ func keep(terrain: Terrain3D, eye: Node3D = null) -> bool:
 		terrain.assets.get_normal_array_rid(),
 	]
 	RenderingServer.call_on_render_thread(_prepare.bind(source, lists, maps))
-	material.shader_override.code = GroundMemoryCode.reader(code, _spans, _layers, kept_from)
+	material.shader_override.code = GroundMemoryCode.reader(
+		code, _spans, _layers, _spans[maxi(_far_ring, 0)], kept_from
+	)
 	material.set_shader_param("ground_memory_colour", _colour)
 	material.set_shader_param("ground_memory_shape", _shape)
 	material.set_shader_param("ground_memory_crispness", read_crispness)
@@ -157,7 +161,7 @@ func _process(_delta: float) -> void:
 		for tile in wanting:
 			_homes[ring][_slot(tile)] = tile
 			var texel := _spans[ring] / SIDE
-			for look in 2 if _layers[ring].x != _layers[ring].y else 1:
+			for look in 2 if ring == _far_ring else 1:
 				var seen_from := FAR_LOOK if look == 1 or _far_only[ring] else 0.0
 				var layer := _layers[ring][look]
 				orders.append(_order(tile, layer, texel, seen_from))
@@ -169,27 +173,28 @@ func _process(_delta: float) -> void:
 	_publish()
 
 
-## Rings wholly before or after the band where the ground changes scale need one look; the ones
-## across it keep both, and the terrain blends them by distance as it always did.
+## Rings wholly before or after the band where the ground changes scale need one look. The ones
+## across it need both, and the terrain blends them by distance as it always did; the far look is
+## a broader drawing, so neighbours share the one of the widest ring across the band.
 func _lay_rings(band_from: float, band_to: float) -> void:
 	_spans.clear()
 	_layers.clear()
 	_far_only.clear()
 	_homes.clear()
 	_kept.clear()
-	var next := 0
+	_far_ring = -1
 	for i in rings.size():
 		var inner := rings[i - 1] if i > 0 else 0.0
 		_spans.append(rings[i] * 2.0)
 		_far_only.append(inner >= band_to)
-		if rings[i] <= band_from or inner >= band_to:
-			_layers.append(Vector2i(next, next))
-			next += 1
-		else:
-			_layers.append(Vector2i(next, next + 1))
-			next += 2
 		_homes.append({})
 		_kept.append(Rect2i())
+		if rings[i] > band_from and inner < band_to:
+			_far_ring = i
+	for i in rings.size():
+		var inner := rings[i - 1] if i > 0 else 0.0
+		var across := rings[i] > band_from and inner < band_to
+		_layers.append(Vector2i(i, rings.size() if across else i))
 
 
 func _window(ring: int) -> Rect2i:
@@ -269,7 +274,7 @@ func _prepare(source: String, lists: Array[PackedByteArray], maps: Array[RID]) -
 	_folder = _compiled(rd, GroundMemoryCode.FOLD)
 	if not _painter.is_valid() or not _folder.is_valid():
 		return
-	var layer_count := _layers[-1].y + 1
+	var layer_count := rings.size() + (1 if _far_ring >= 0 else 0)
 	var colour := _blank(rd, layer_count)
 	var shape := _blank(rd, layer_count)
 	_paint_pipeline = _own(rd.compute_pipeline_create(_painter))
