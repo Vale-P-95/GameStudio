@@ -245,6 +245,8 @@ func water_at(x: float, z: float) -> float:
 ## A spot of the group's surface inside its circle, or null when the land has none there.
 func _find_spot(group: Group, rng: RandomNumberGenerator) -> Variant:
 	var surface := String(group.spec["surface"])
+	var raised := float(group.spec.get("raised", 0.0))
+	var low: Variant = null
 	for attempt in 60:
 		var around := Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * group.radius
 		var x := group.centre.x + around.x
@@ -260,13 +262,16 @@ func _find_spot(group: Group, rng: RandomNumberGenerator) -> Variant:
 			"shore":
 				if is_nan(water) and _near_water(x, z, 1.6):
 					return Vector3(x, ground, z)
-			"perch":
-				if is_nan(water):
-					return _top_at(x, z, ground)
 			_:
-				if is_nan(water):
-					return Vector3(x, _top_at(x, z, ground, 1.5).y, z)
-	return null
+				if not is_nan(water):
+					continue
+				var top := _top_at(x, z, ground, float(group.spec.get("climbs", 1.5)))
+				# Roofs, rails and stumps first: on the ground the grass hides them.
+				if top.y - ground >= raised:
+					return top
+				if low == null:
+					low = top
+	return low
 
 
 func _near_water(x: float, z: float, reach: float) -> bool:

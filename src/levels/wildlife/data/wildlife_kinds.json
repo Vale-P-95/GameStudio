@@ -35,7 +35,9 @@
    6,
    16
   ],
-  "calls": true
+  "calls": true,
+  "raised": 0.7,
+  "climbs": 7.0
  },
  "squirrel": {
   "model": "squirrel",
@@ -65,7 +67,9 @@
    "stride_speed": 22.0,
    "peck_drop": 0.05
   },
-  "hop": 0.12
+  "hop": 0.12,
+  "raised": 0.25,
+  "climbs": 2.0
  },
  "hare": {
   "model": "hare",
