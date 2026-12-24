@@ -1,0 +1,139 @@
+## How Wren carries a long weapon between blows. After the clips have posed
+## him, the arm that holds it is bent (two bone IK) so the haft stands clear of
+## legs and coat; on guard the other hand comes onto the haft too.
+##
+## The library clips were posed with empty hands, so without this the haft
+## lies across the coat and the second hand is left in the air.
+class_name HaftCarry
+extends SkeletonModifier3D
+
+enum Stance { NONE, CARRY, GUARD, BOW, LOW }
+
+const RIGHT: Array[StringName] = [&"DEF-upper_arm.R", &"DEF-forearm.R", &"DEF-hand.R"]
+const LEFT: Array[StringName] = [&"DEF-upper_arm.L", &"DEF-forearm.L", &"DEF-hand.L"]
+## Metres between the two hands on the haft, on guard.
+const SPREAD := 0.5
+## Turns of the hand about the haft tried to keep the wrist straight.
+const ROLLS := 36
+
+var stance := Stance.NONE
+## Facing of Wren in the world.
+var player: Player
+## Grip of the right hand, and of the left, on their hand bones.
+var right_socket := Transform3D.IDENTITY
+var left_socket := Transform3D.IDENTITY
+## Finger bone -> rotation of a closed hand, by side.
+var right_fist: Dictionary[StringName, Quaternion] = {}
+var left_fist: Dictionary[StringName, Quaternion] = {}
+
+
+func _process_modification_with_delta(_delta: float) -> void:
+	var skeleton := get_skeleton()
+	if stance == Stance.NONE or player == null or skeleton == null:
+		return
+	var to_skeleton := skeleton.global_basis.orthonormalized().inverse()
+	var fwd := to_skeleton * player.facing()
+	var up := to_skeleton * Vector3.UP
+	# A body frame: x to Wren's right, y up, z ahead.
+	var body := Basis(fwd.cross(up).normalized(), up.normalized(), fwd.normalized())
+	match stance:
+		Stance.CARRY:
+			var grip := _at(skeleton, RIGHT[0]) + body * Vector3(0.27, -0.37, 0.24)
+			var axis := (body * Vector3(0.06, 1.0, 0.30)).normalized()
+			_hold(skeleton, RIGHT, right_socket, grip, axis, body * Vector3(0.6, -0.6, -0.6))
+			_close(skeleton, right_fist)
+		Stance.GUARD:
+			var chest := _at(skeleton, &"DEF-spine.003")
+			var grip := chest + body * Vector3(0.20, -0.24, 0.30)
+			var axis := (body * Vector3(-0.72, 0.64, 0.24)).normalized()
+			_hold(skeleton, RIGHT, right_socket, grip, axis, body * Vector3(0.7, -0.7, -0.2))
+			_close(skeleton, right_fist)
+			var second := grip + axis * SPREAD
+			_hold(skeleton, LEFT, left_socket, second, axis, body * Vector3(-0.7, -0.7, -0.2))
+			_close(skeleton, left_fist)
+		Stance.LOW:
+			# A blade on the move: low, its point ahead and away from the legs.
+			var grip := _at(skeleton, RIGHT[0]) + body * Vector3(0.22, -0.44, 0.12)
+			var axis := (body * Vector3(0.40, -0.45, 0.80)).normalized()
+			_hold(skeleton, RIGHT, right_socket, grip, axis, body * Vector3(0.6, -0.4, -0.7))
+			_close(skeleton, right_fist)
+		Stance.BOW:
+			var grip := _at(skeleton, LEFT[0]) + body * Vector3(-0.38, -0.36, 0.24)
+			var axis := (body * Vector3(0.14, 1.0, 0.22)).normalized()
+			_hold(skeleton, LEFT, left_socket, grip, axis, body * Vector3(-0.6, -0.6, -0.6))
+			_close(skeleton, left_fist)
+
+
+func _at(skeleton: Skeleton3D, bone: StringName) -> Vector3:
+	return skeleton.get_bone_global_pose(skeleton.find_bone(bone)).origin
+
+
+## Puts the grip `socket` of an arm at `grip` with the weapon along `axis`,
+## the elbow toward `pole`. The hand turns about the haft to stay in line with
+## the forearm.
+func _hold(
+	skeleton: Skeleton3D,
+	arm: Array[StringName],
+	socket: Transform3D,
+	grip: Vector3,
+	axis: Vector3,
+	pole: Vector3
+) -> void:
+	var upper := skeleton.find_bone(arm[0])
+	var fore := skeleton.find_bone(arm[1])
+	var hand := skeleton.find_bone(arm[2])
+	if upper < 0 or fore < 0 or hand < 0:
+		return
+	var ahead := (socket.basis.orthonormalized() * Vector3.FORWARD).normalized()
+	var base := Basis(Quaternion(ahead, axis))
+	var turned := base
+	var forearm := (grip - skeleton.get_bone_global_pose(upper).origin).normalized()
+	for _pass in 3:
+		var best := -INF
+		for i in ROLLS:
+			var trial := Basis(axis, TAU * i / ROLLS) * base
+			var fit := trial.y.dot(forearm)
+			if fit > best:
+				best = fit
+				turned = trial
+		_reach(skeleton, upper, fore, hand, grip - turned * socket.origin, pole)
+		var elbow := skeleton.get_bone_global_pose(fore).origin
+		forearm = (skeleton.get_bone_global_pose(hand).origin - elbow).normalized()
+	var pose := skeleton.get_bone_global_pose(hand)
+	pose.basis = turned.scaled_local(pose.basis.get_scale())
+	skeleton.set_bone_global_pose(hand, pose)
+
+
+## Two bone IK: the wrist of the arm to `wrist`.
+func _reach(
+	skeleton: Skeleton3D, upper: int, fore: int, hand: int, wrist: Vector3, pole: Vector3
+) -> void:
+	var shoulder := skeleton.get_bone_global_pose(upper).origin
+	var elbow := skeleton.get_bone_global_pose(fore).origin
+	var end := skeleton.get_bone_global_pose(hand).origin
+	var near := shoulder.distance_to(elbow)
+	var far := elbow.distance_to(end)
+	var reach := clampf(shoulder.distance_to(wrist), absf(near - far) + 0.001, near + far - 0.001)
+	var aim := shoulder.direction_to(wrist)
+	var side := (pole - aim * aim.dot(pole)).normalized()
+	var along := (near * near + reach * reach - far * far) / (2.0 * reach)
+	var out := sqrt(maxf(near * near - along * along, 0.0))
+	var bend := shoulder + aim * along + side * out
+	_swing(skeleton, upper, elbow - shoulder, bend - shoulder)
+	elbow = skeleton.get_bone_global_pose(fore).origin
+	end = skeleton.get_bone_global_pose(hand).origin
+	_swing(skeleton, fore, end - elbow, wrist - elbow)
+
+
+func _swing(skeleton: Skeleton3D, bone: int, from: Vector3, to: Vector3) -> void:
+	var turn := Quaternion(from.normalized(), to.normalized())
+	var pose := skeleton.get_bone_global_pose(bone)
+	pose.basis = Basis(turn) * pose.basis
+	skeleton.set_bone_global_pose(bone, pose)
+
+
+func _close(skeleton: Skeleton3D, fist: Dictionary[StringName, Quaternion]) -> void:
+	for bone: StringName in fist:
+		var index := skeleton.find_bone(bone)
+		if index >= 0:
+			skeleton.set_bone_pose_rotation(index, fist[bone])
