@@ -1,5 +1,5 @@
 ## Open fires, warm lamps, chimney smoke and puddles of the villages, from the lists of a layout
-## file: `fires` [x, z, height, scale], `lamps` [x, z, height, colour, energy, range],
+## file: `fires` [x, z, height, scale], `lamps` [x, z, height, colour, energy, range, fade?],
 ## `smokes` [x, z, height, scale] and `puddles` [x, z, length, width, yaw].
 ## `lamp_fade` (m), when given, is the distance where the lamps start to fade.
 ## The lamps follow the clock of the land: low by day, full from dusk to dawn. All of them waver;
@@ -103,8 +103,10 @@ func _add_lamp(spec: Array, height_at: Callable) -> void:
 	light.light_energy = float(spec[4])
 	light.omni_range = float(spec[5])
 	light.distance_fade_enabled = true
-	light.distance_fade_begin = _fade
-	light.distance_fade_length = _fade * 0.4
+	# A seventh value ends an accent lamp sooner than the others.
+	var fade := float(spec[6]) if spec.size() > 6 else _fade
+	light.distance_fade_begin = fade
+	light.distance_fade_length = fade * 0.4
 	add_child(light)
 	_lamps.append(light)
 	_energies.append(light.light_energy)
