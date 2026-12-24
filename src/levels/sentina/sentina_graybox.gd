@@ -14,9 +14,9 @@ const WALL := 0.6
 const WORLD_LAYER := 1
 const SWIM_LAYER := 64
 const USE_RANGE := 2.2
-const WHEEL_BED := preload("res://audio/ambience/amb_sentina_wheel_01.ogg")
-const RISE_SOUND := preload("res://audio/sfx/sfx_sentina_water_rise_01.wav")
-const HANDWHEEL_SOUND := preload("res://audio/sfx/sfx_sentina_handwheel_01.wav")
+const WHEEL_BED := "res://audio/ambience/amb_sentina_wheel_01.ogg"
+const RISE_SOUND := "res://audio/sfx/sfx_sentina_water_rise_01.wav"
+const HANDWHEEL_SOUND := "res://audio/sfx/sfx_sentina_handwheel_01.wav"
 const GATE_SOUNDS := "res://audio/sfx/sfx_sentina_gate_%02d.wav"
 ## The boat deck over the water it floats on (m).
 const BOAT_FREEBOARD := 0.35
@@ -115,7 +115,7 @@ func use(id: String) -> bool:
 		if point.has("needs") and not has_flag(StringName(point["needs"])):
 			return false
 		if point.has("water"):
-			_play(HANDWHEEL_SOUND, _vec(point["at"]) + Vector3.UP)
+			_play(load(HANDWHEEL_SOUND), _vec(point["at"]) + Vector3.UP)
 			set_water(point["water"])
 		if point.has("flag"):
 			set_flag(StringName(point["flag"]))
@@ -137,7 +137,7 @@ func set_water(level: String) -> void:
 	_clock = 0.0
 	# Only the rising water has a voice for now.
 	if _to > _from:
-		_play(RISE_SOUND, Vector3(_water.position.x, _to, _water.position.z), 80.0)
+		_play(load(RISE_SOUND), Vector3(_water.position.x, _to, _water.position.z), 80.0)
 
 
 ## True while the water has not reached its new height.
@@ -401,7 +401,7 @@ func _build_wheel() -> void:
 	add_child(chain)
 	var voice := LandSpot.new()
 	voice.name = "WheelSound"
-	voice.stream = WHEEL_BED
+	voice.stream = load(WHEEL_BED)
 	voice.position = center
 	voice.unit_size = 6.0
 	voice.max_distance = 60.0
