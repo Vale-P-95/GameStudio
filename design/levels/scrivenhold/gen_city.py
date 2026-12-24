@@ -165,7 +165,7 @@ def avenue(p):
     p.put("barrel", 11.6, 44.6, 0)
     # le luci aggiunte sono accenti vicini: (energia, portata, distanza a cui si spengono). Portata corta = meno costo in QHD
     taverns, piers = warm[:-2], warm[-2:]
-    return (lamps + [(x, z, 5.5, 9.0, 45.0) for x, z in quay] + [(x, z, 5.0, 8.0, 45.0) for x, z in taverns]
+    return (lamps + [(x, z, 5.5, 9.0, 45.0) for x, z in quay] + [(x, z, 6.5, 9.0, 40.0) for x, z in taverns[::2]]
             + [(x, z, 8.0, 10.0, 60.0) for x, z in piers])
 
 
