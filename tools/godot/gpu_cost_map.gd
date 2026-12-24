@@ -109,6 +109,12 @@ func _settings(view_name: String) -> void:
 	await _switched(view_name, "senza volume", environment, "volumetric_fog_enabled", false)
 	await _switched(view_name, "senza MSAA", viewport, "msaa_3d", Viewport.MSAA_DISABLED)
 	await _switched(view_name, "meta pixel per lato", viewport, "scaling_3d_scale", 0.5)
+	# What drawing edges and colours apart could give: as many edge points as pixels on the
+	# screen, a quarter of the colours.
+	var edges := viewport.msaa_3d
+	viewport.msaa_3d = Viewport.MSAA_4X
+	await _switched(view_name, "meta pixel per lato, bordi 4x", viewport, "scaling_3d_scale", 0.5)
+	viewport.msaa_3d = edges
 
 
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:
