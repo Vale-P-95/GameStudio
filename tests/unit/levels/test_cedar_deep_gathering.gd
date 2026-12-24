@@ -26,7 +26,9 @@ func test_the_land_declares_its_gathering_list() -> void:
 func test_points_give_honey_and_food_at_their_hamlets() -> void:
 	var seen := {}
 	for point in _gathering.points:
-		assert_bool(HAMLETS.has(point.item_id)).is_true()
+		# The charcoal burners and the herbalist share the list: not this test's points.
+		if not HAMLETS.has(point.item_id):
+			continue
 		var at := Vector2(point.position.x, point.position.z)
 		assert_float(at.distance_to(HAMLETS[point.item_id])).is_less(HAMLET_RADIUS)
 		assert_float(point.position.y).is_equal(7.0)
