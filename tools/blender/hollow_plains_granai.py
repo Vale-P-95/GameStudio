@@ -465,7 +465,7 @@ def bread_oven(mb, R):
         x = R.uniform(-.30, .30)
         rock(mb, random.Random(R.random()), (x, mouth - .03 - R.random() * .05, 1.0), (.09, .07, .07),
              R.choice(((1.4, .45, .10), (1.3, .70, .15), (.30, .18, .14))), sq=3, chips=3, ground=None, n=(3, 2, 2))
-    lathe(mb, (0, .95, 1.90), [(.20, 0), (.17, .35), (.22, .40), (.001, .46)], K["TERRA"], (.9, .7, .55),
+    lathe(mb, (0, .95, 1.90), [(.20, 0), (.17, .35), (.22, .40), (.001, .46)], PLASTER, (.66, .50, .38),
           seg=(10, 8, 5))
     # panca, tavolo con le pagnotte, pala e legna
     plank(mb, r, (-1.75, -.1, .46), (.34, 1.7, .09), long=1)
@@ -542,9 +542,9 @@ def loft_ruin(mb, R):
     for x in (.0,):
         for y in (-1.45, 1.55):
             log(mb, r, (x, y, -.1), (x, y, LOFT - .25), .13, .11, wob=.12)
-    plank_floor(mb, R, -LW + .15, -.1, -LD + .2, LD - .2, LOFT, width=.30, skip=(4, 5))
+    plank_floor(mb, R, -LW + .15, -.1, -LD + .2, LD - .2, LOFT, width=.30, skip=(3, 4, 5))
     for y0, y1 in ((-LD + .2, -.45), (.65, LD - .2)):          # le due asse ai lati del buco
-        plank_floor(mb, R, -2.0 - .01, -1.40, y0, y1, LOFT, width=.30)
+        plank_floor(mb, R, -2.31, -1.40, y0, y1, LOFT, width=.30)
     ladder(mb, R, (.95, -1.3, -.05), (-.02, -1.3, LOFT + .22))
     # capriate e mezzo tetto di paglia rimasto sul fondo a sinistra
     ridge = 4.65
@@ -612,23 +612,23 @@ LOFT_BOXES = [
     aabb((DOOR_X + .7, -LD - .17, 0), (LW, -LD + .17, .9)),
     aabb((-.13, -1.58, 0), (.13, -1.32, LOFT - .2)), aabb((-.13, 1.42, 0), (.13, 1.68, LOFT - .2)),
     # solaio: il buco fra x -2.02 e -1.40, y -.45 .65 lo chiudono le asse marce (rotten_board)
-    aabb((-LW + .15, -LD + .2, LOFT - .15), (-2.02, LD - .2, LOFT)),
+    aabb((-LW + .15, -LD + .2, LOFT - .15), (-2.31, LD - .2, LOFT)),
     aabb((-1.40, -LD + .2, LOFT - .15), (-.1, LD - .2, LOFT)),
-    aabb((-2.02, -LD + .2, LOFT - .15), (-1.40, -.45, LOFT)),
-    aabb((-2.02, .65, LOFT - .15), (-1.40, LD - .2, LOFT)),
+    aabb((-2.31, -LD + .2, LOFT - .15), (-1.40, -.45, LOFT)),
+    aabb((-2.31, .65, LOFT - .15), (-1.40, LD - .2, LOFT)),
 ]
 
 
 # ---------- 6. l'asse marcia che cede (la muove src/levels/hollow_plains/rotten_board.gd)
 def rotten_board(mb, R):
     r = random.Random(R.random())
-    for i, x in enumerate((-.19, .02, .20)):
+    for i, x in enumerate((-.33, -.11, .11, .33)):
         base = len(mb.c)
         plank(mb, r, (x, r.uniform(-.02, .02), -.035 - .012 * (i == 1)), (.19, 1.12 - .1 * (i == 1), .07),
               Matrix.Rotation(r.uniform(-.03, .03), 4, 'Z'), long=1)
         mb.c[base:] = [(c[0] * .62, c[1] * .60, c[2] * .55) for c in mb.c[base:]]
     for _ in range(4):
-        blade(mb, random.Random(R.random()), (R.uniform(-.25, .25), R.uniform(-.5, .5), -.06), .10, .012, 1.2,
+        blade(mb, random.Random(R.random()), (R.uniform(-.38, .38), R.uniform(-.5, .5), -.06), .10, .012, 1.2,
               R.uniform(0, 6.3), 1, .7)
 
 

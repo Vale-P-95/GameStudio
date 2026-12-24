@@ -7,7 +7,7 @@ extends Node3D
 const HOLD := 0.45
 ## Seconds before a fallen board is back.
 const BACK_AFTER := 14.0
-const SIZE := Vector3(0.62, 0.08, 1.12)
+const SIZE := Vector3(0.9, 0.08, 1.12)
 const PIECE := "rotten_board"
 
 var broken := false
