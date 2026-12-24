@@ -20,8 +20,8 @@ func _tick(_delta: float) -> Status:
 		# Bosses with their own rules per phase (Ḫumbaba's fires).
 		attack = creature.call(&"pick_attack", creature.distance_to(foe))
 	else:
-		attack = AttackSelector.choose(
-			creature.data.attacks, creature.distance_to(foe), creature.phase, creature.cooldowns
+		attack = AttackSelector.next_for(
+			creature, creature.data.attacks, creature.distance_to(foe), creature.phase
 		)
 	if attack == null:
 		return FAILURE

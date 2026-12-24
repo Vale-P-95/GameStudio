@@ -49,6 +49,14 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 - **Strada sotto la pioggia.** `WetStreet` (`src/levels/dressing/wet_street.gd`) disegna le strisce dei lampioni (`streaks`) e le gocce da gallerie e gronde (`drips`), in due sole chiamate di disegno; la pioggia è `RainWeather`, accesa dal preset `hold_night`.
 - **Lampioni.** `lamp_fade` a 130 m: la fila di luci del viale si legge fino in cima.
 
+## Il cortile del Grande Archivio (tavole 195, 200, 202, 205; 23 dicembre 2026)
+
+Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cortile della tavola 205: lastricato a grandi lastre bagnate con le righe color ceralacca, medaglione col libro aperto sul timpano, stendardi, lanterne a muro, cippi col sigillo e, contro i muri, il cantiere (impalcature, scale, castello di travi, gru a calcatrice, casse e risme). Il lampione di tutta la città è ora quello della tavola 200. Pezzi in `tools/blender/village_kit/chancery.py`, posa in `archive_yard` (`gen_city.py`).
+
+**Arena.** Il centro resta libero tra le due file di lampioni (circa 36 × 28 m; prima si contavano 46 × 28 m da muro a muro). La sessione dei combattimenti lo tenga presente.
+
+**Ancora diverso dal concept:** le facciate sono di mattone caldo e non di calcare chiaro (materiali condivisi), e il corpo centrale è il palazzo di prima, non la torre a contrafforti.
+
 ## 5. Verifiche
 
 - `tools/godot/verify_scrivenhold.tscn`: una capsula delle dimensioni di Wren percorre i dieci sentieri nei due sensi, scale, ponticelli e androni compresi.

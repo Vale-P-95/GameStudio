@@ -70,11 +70,13 @@ script = ExtResource("3_resolve")
 
 [node name="CreatureAnimator" type="Node" parent="."]
 script = ExtResource("7_anim")
-walk_speed = 0.531
-run_speed = 1.812
+walk_speed = 0.343
+run_speed = 2.2
+turn_radius = 0.12
 attack_contact = 0.33
 tired_clips = ExtResource("6_model")
 tired_stride = 0.33
+tired_run_speed = 2.07
 
 [node name="Voice" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

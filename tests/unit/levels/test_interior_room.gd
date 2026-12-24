@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-const ROOM_COUNT := 72
+const ROOM_COUNT := 88
 
 
 func _sample() -> Dictionary:

@@ -32,7 +32,21 @@ LIMITS = {
     "finger_bend": 100.0,
     "finger_back": 20.0,
     "pop": 45.0,  # one joint turning more than this in 1/30 s
+    "knee_in_cm": 4.0,  # knee inside the hip-ankle line, seen from the front
 }
+# Stricter limits for walk, jog, run and sprint.
+GAIT_LIMITS = {
+    "knee_in_cm": 2.0,
+    "knee_out_cm": 6.0,  # knee outside the hip-ankle line
+    "wrist_line": 8.0,
+    "head_down": 8.0,  # gaze under level
+    "head_up": 10.0,
+    "head_tilt": 2.0,  # sideways lean of the head, averaged over the cycle
+    "walk_gaze": 5.0,  # average gaze off level in a walk  # hand off the line of the forearm
+}
+# Walk only: the sole must land on the heel and lie flat in mid stance.
+CONTACT_CM = 3.0  # a sole point this close to the ground is touching it
+FLAT_CM = 2.0  # most heel-to-ball height difference in mid stance
 # Locomotion must also move: below these a gait reads as a stick.
 LIVELY = {"knee_range": 50.0, "arm_swing": 20.0, "elbow_range": 10.0, "pelvis_cm": 2.0, "counter_twist": 6.0}
 GAITS = ("walk", "jog", "sprint", "run")
@@ -153,6 +167,40 @@ class Hinge:
         return flex, abs(off) if abs(flex) > 20 else 0.0
 
 
+def sole_points(sk, rest_world, side):
+    """Heel and ball of the foot on the ground at rest, in the foot bone's frame."""
+    foot = sk.index[f"DEF-foot.{side}"]
+    ankle = rest_world[foot][:3, 3]
+    toe = rest_world[sk.index[f"DEF-toe.{side}"]][:3, 3]
+    inverse = np.linalg.inv(rest_world[foot])
+    heel = np.array([ankle[0], 0.0, ankle[2] - 0.05, 1.0])
+    ball = np.array([toe[0], 0.0, toe[2], 1.0])
+    return inverse @ heel, inverse @ ball
+
+
+def walk_contacts(heel, ball):
+    """Faults of one foot over a looping walk, from heel and ball heights in metres."""
+    heel, ball = np.asarray(heel[:-1]), np.asarray(ball[:-1])
+    down = np.minimum(heel, ball) < min(heel.min(), ball.min()) + CONTACT_CM / 100
+    if down.all() or not down.any():
+        return ["walk: the foot never leaves or never touches the ground"]
+    first_up = int(np.argmin(down))
+    heel, ball, down = (np.roll(a, -first_up) for a in (heel, ball, down))
+    edges = np.flatnonzero(np.diff(np.r_[down, False].astype(int)))
+    out = []
+    for start, end in zip(edges[::2] + 1, edges[1::2] + 1):
+        if end - start < 3:
+            continue
+        lead = (ball[start] - heel[start]) * 100
+        if lead < 0.5:
+            out.append(f"walk: lands on the toes or flat (ball {lead:+.1f} cm over heel)")
+        mid = slice(start + int((end - start) * 0.3), start + int((end - start) * 0.6) + 1)
+        tilt = float(np.median(heel[mid] - ball[mid])) * 100
+        if abs(tilt) > FLAT_CM:
+            out.append(f"walk: sole not flat in stance (heel {tilt:+.1f} cm over ball)")
+    return out
+
+
 def check(sk, doc, blob, anim):
     channels = []
     end = 0.0
@@ -191,6 +239,7 @@ def check(sk, doc, blob, anim):
     for s in "LR":
         hinges["elbow", s] = Hinge(sk, rest_world, f"DEF-upper_arm.{s}", f"DEF-forearm.{s}", f"DEF-hand.{s}", FORWARD)
         hinges["knee", s] = Hinge(sk, rest_world, f"DEF-thigh.{s}", f"DEF-shin.{s}", f"DEF-foot.{s}", -FORWARD)
+    soles = {s: sole_points(sk, rest_world, s) for s in "LR"}
     segments = [(n, sk.nodes[sk.parent[i]]["name"]) for n, i in sk.index.items() if n.startswith("DEF-") and sk.nodes[sk.parent.get(i, i)].get("name", "").startswith("DEF-")]
     turning = [sk.index[n] for n in sk.index if n.startswith("DEF-")]
     for f, world in enumerate(frames):
@@ -206,6 +255,19 @@ def check(sk, doc, blob, anim):
             worse(f"{kind}_flex", flex, f, s)
         for s in "LR":
             fore, upper, hand = f"DEF-forearm.{s}", f"DEF-upper_arm.{s}", f"DEF-hand.{s}"
+            knuckle = f"DEF-f_middle.01.{s}"
+            line = angle(pos(world, hand) - pos(world, fore), pos(world, knuckle) - pos(world, hand))
+            worse("wrist_line", line, f, s)
+            hips = rot(rest_world[sk.index["DEF-hips"]]) @ rot(world[sk.index["DEF-hips"]]).T
+            top, mid, low = (pos(world, f"DEF-{b}.{s}") for b in ("thigh", "shin", "foot"))
+            thigh, leg = hips @ (mid - top), hips @ (low - top)
+            off = thigh - leg * np.dot(thigh, leg) / np.dot(leg, leg)
+            outward = off[0] * 100 * (1 if s == "L" else -1)  # left is +X
+            worse("knee_in_cm", -outward, f, s)
+            worse("knee_out_cm", outward, f, s)
+            heel, ball = (world[sk.index[f"DEF-foot.{s}"]] @ p for p in soles[s])
+            series.setdefault(("heel", s), []).append(heel[1])
+            series.setdefault(("ball", s), []).append(ball[1])
             _, twist = swing_twist(rel(rest_world, fore, upper), rel(world, fore, upper))
             worse("forearm_twist", abs(twist), f, s)
             bend, twist = swing_twist(rel(rest_world, hand, fore), rel(world, hand, fore))
@@ -224,6 +286,14 @@ def check(sk, doc, blob, anim):
             local_arm = chest.T @ arm
             series.setdefault(("swing", s), []).append(np.degrees(np.arctan2(local_arm[2], -local_arm[1])))
         series.setdefault("pelvis", []).append(pos(world, "DEF-hips")[1])
+        head = sk.index["DEF-head"]
+        gaze = rot(world[head]) @ rot(rest_world[head]).T @ FORWARD
+        pitch = np.degrees(np.arcsin(np.clip(gaze[1], -1, 1)))
+        worse("head_down", -pitch, f)
+        worse("head_up", pitch, f)
+        crown = rot(world[head]) @ rot(rest_world[head]).T @ np.array([0.0, 1.0, 0.0])
+        series.setdefault("tilt", []).append(np.degrees(np.arctan2(crown[0], crown[1])))
+        series.setdefault("gaze", []).append(pitch)
         yaws = []
         for bone in ("DEF-hips", "DEF-spine.003"):
             turn = rot(world[sk.index[bone]]) @ rot(rest_world[sk.index[bone]]).T
@@ -235,9 +305,19 @@ def check(sk, doc, blob, anim):
                 delta = rot(frames[f - 1][i]).T @ rot(world[i])
                 worse("pop", np.degrees(np.arccos(np.clip((np.trace(delta) - 1) / 2, -1, 1))), f, sk.nodes[i]["name"][4:])
 
-    fails = [f"{k} {v:.0f} ({w} f{f})" for k, (v, f, w) in worst.items() if k in LIMITS and v > LIMITS[k]]
     name = anim["name"]
-    if any(g in name.lower() for g in GAITS) and "stop" not in name.lower() and "start" not in name.lower() and "aim" not in name.lower():
+    low = name.lower()
+    gait = any(g in low for g in GAITS) and not any(x in low for x in ("stop", "start", "aim", "jump"))
+    limits = {**LIMITS, **GAIT_LIMITS} if gait else LIMITS
+    worst["head_tilt"] = (abs(float(np.mean(series["tilt"]))), 0, "mean")
+    if "walk" in low:
+        worst["walk_gaze"] = (abs(float(np.mean(series["gaze"]))), 0, "mean")
+    fails = [f"{k} {v:.0f} ({w} f{f})" for k, (v, f, w) in worst.items() if k in limits and v > limits[k]]
+    if gait and "walk" in low:
+        for s in "LR":
+            found = walk_contacts(series["heel", s], series["ball", s])
+            fails += [f"{line} ({s})" for line in dict.fromkeys(found)]
+    if gait:
         span = lambda key: float(np.ptp(series[key]))
         got = {
             "knee_range": min(span(("knee", s)) for s in "LR"),
@@ -250,7 +330,7 @@ def check(sk, doc, blob, anim):
         extra = " | " + " ".join(f"{k}={v:.0f}" for k, v in got.items())
     else:
         extra = ""
-    peaks = " ".join(f"{k}={worst[k][0]:.0f}" for k in ("elbow_flex", "forearm_twist", "wrist_twist", "wrist_bend", "finger_bend", "pop") if k in worst)
+    peaks = " ".join(f"{k}={worst[k][0]:.0f}" for k in ("elbow_flex", "forearm_twist", "wrist_line", "knee_in_cm", "head_down", "head_tilt", "finger_bend", "pop") if k in worst)
     print(f"{'FAIL' if fails else 'ok  '} {name}: {peaks}{extra}")
     for line in fails:
         print("       ", line)

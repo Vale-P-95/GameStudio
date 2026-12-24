@@ -158,16 +158,23 @@ func test_the_second_street_door_leads_back_to_its_own_step() -> void:
 	assert_float(player.position.distance_to(back)).is_less(0.2)
 
 
-func test_every_house_of_the_vales_opens_on_its_rooms() -> void:
+func test_every_listed_house_opens_on_its_rooms(
+	paths: Array,
+	_test_parameters := [
+		[[EightValesWorld.ROOMS_PATH, EightValesWorld.OBJECTS_PATH]],
+		[[NarrowsWorld.ROOMS_PATH, NarrowsWorld.OBJECTS_PATH]],
+		[[CedarDeepWorld.ROOMS_PATH, CedarDeepWorld.OBJECTS_PATH]],
+	]
+) -> void:
 	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
-	var table: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string(EightValesWorld.ROOMS_PATH)
-	)
-	var kinds := ObjectPlacer.load_kinds(EightValesWorld.OBJECTS_PATH)
+	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(paths[0]))
+	var kinds := ObjectPlacer.load_kinds(paths[1])
 	for kind: String in table["kinds"]:
-		var ways := EightValesWorld.ways_of(table, kind + "_0", Vector2.ZERO, kinds[kind]["doors"])
+		var ways := HouseRooms.ways_of(table, kind + "_0", Vector2.ZERO, kinds[kind]["doors"])
 		assert_array(ways).has_size((table["kinds"][kind] as Array).size())
 		for way: Dictionary in ways:
+			if not way.has("room"):
+				continue
 			var exits: Array = rooms[way["room"]]["exits"]
 			var name_out: String = way.get("way", "outside")
 			(
@@ -181,8 +188,8 @@ func test_the_elders_house_is_found_by_where_it_stands() -> void:
 		FileAccess.get_file_as_string(EightValesWorld.ROOMS_PATH)
 	)
 	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
-	var on_shelf := EightValesWorld.ways_of(table, "mountain_house_red_1", Vector2(18, -54), door)
-	var in_lane := EightValesWorld.ways_of(table, "mountain_house_red_0", Vector2(28, -17), door)
+	var on_shelf := HouseRooms.ways_of(table, "mountain_house_red_1", Vector2(18, -54), door)
+	var in_lane := HouseRooms.ways_of(table, "mountain_house_red_0", Vector2(28, -17), door)
 	assert_str(on_shelf[0]["room"]).is_equal("ev_elders_house")
 	assert_str(in_lane[0]["room"]).is_equal("ev_weaver_house")
-	assert_array(EightValesWorld.ways_of(table, "mill_0", Vector2.ZERO, door)).is_empty()
+	assert_array(HouseRooms.ways_of(table, "mill_0", Vector2.ZERO, door)).is_empty()

@@ -47,11 +47,13 @@ const AXE_RANGE := 140.0
 const MODEL_COVER := "forest_log_giant/forest_log_giant"
 const COVER_LENGTH := 9.0
 const PEOPLE_PATH := "res://src/levels/cedar_deep/data/cedar_deep_people.json"
+const ROOMS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_rooms.json"
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
 ## The water fills the groove that the terrain has for it.
+const SAWMILL_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_sawmill_boulders.json"
 const RIVER_WIDTH := 4.6
 const RIVER_LOOK := {
 	"water_color": Color("#17303A"),
@@ -94,6 +96,15 @@ const FIRE_BEDS := [
 ]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
+const WHEEL_BED := "ambience/amb_sawmill_wheel_01.ogg"
+const CASCADE_BED := "ambience/amb_sawmill_cascade_01.ogg"
+## Where the wheel turns, from the foot of the flume piece (m).
+const WHEEL_UNDER_FLUME := Vector3(-0.66, 1.7, 0.0)
+## The middle of the channel and the saw bench under its far end, from the same foot.
+const ALONG_FLUME := Vector3(4.0, 3.5, 0.0)
+const SAW_BENCH := Vector3(-9.0, 1.0, -2.0)
+const FLUME_BEDS := ["ambience/amb_sawmill_flume_01.ogg", "ambience/amb_sawmill_flume_02.ogg"]
+const SAW_BEDS := ["ambience/amb_sawmill_saw_01.ogg", "ambience/amb_sawmill_saw_02.ogg"]
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
 const CUTTERS_BED := "ambience/amb_cutters_village_01.ogg"
 const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
@@ -186,6 +197,7 @@ func _build_level_content() -> void:
 	walls.name = "GorgeWalls"
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
+	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
@@ -256,6 +268,45 @@ func _build_river() -> void:
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+
+
+## The moving water of the sawmill and the mossy boulders around its step in the stream.
+func _build_sawmill(patches: Dictionary) -> void:
+	var water := SawmillWater.new()
+	water.name = "SawmillWater"
+	water.setup(layout.data["sawmill_water"])
+	add_child(water)
+	_sound_sawmill(water, layout.data["sawmill_water"])
+	var stones := GorgeWalls.new()
+	stones.name = "SawmillBoulders"
+	stones.use(GorgeWalls.DIR, {}, SAWMILL_BOULDERS)
+	add_child(stones)
+	stones.build(patches)
+
+
+## The wheel under the mouth of the flume and the step of the stream below it.
+func _sound_sawmill(water: Node3D, data: Dictionary) -> void:
+	var flume: Array = data["flume"]
+	var wheel := Vector3(flume[0], flume[1], flume[2]) + WHEEL_UNDER_FLUME
+	_add_spot(water, "WheelSound", load(AUDIO_DIR + WHEEL_BED), wheel, 32.0)
+	var cascade: Array = data["cascade"]
+	var fall := Vector3(cascade[0], cascade[1] - float(cascade[5]) * 0.5, cascade[2])
+	_add_spot(water, "CascadeSound", load(AUDIO_DIR + CASCADE_BED), fall, 28.0)
+	var channel := Vector3(flume[0], flume[1], flume[2]) + ALONG_FLUME
+	_add_spot(water, "FlumeSound", _either(FLUME_BEDS), channel, 20.0)
+	# The blade works beside the wheel that drives it, and rests between two logs.
+	var bench := Vector3(flume[0], flume[1], flume[2]) + SAW_BENCH
+	_add_spot(water, "SawSound", _either(SAW_BEDS), bench, 36.0)
+
+
+## The houses of the hamlet with a furnished inside, each with its doors in meta "doors".
+func _furnished_houses() -> Array[Node3D]:
+	return HouseRooms.furnish(objects, ROOMS_PATH)
+
+
+## A looping stream that keeps one of `takes`, picked when the land loads.
+func _either(takes: Array) -> AudioStream:
+	return load(AUDIO_DIR + takes[randi() % takes.size()])
 
 
 func _build_timber_yard() -> void:

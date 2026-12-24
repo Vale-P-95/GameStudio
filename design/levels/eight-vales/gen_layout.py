@@ -183,6 +183,7 @@ def lines(flat):
         brook=[[list(w(p[:2])) for p in village.BROOK]],
         wall_foot=[[list(w(spec["poly"][i])), list(w(spec["poly"][(i + 1) % len(spec["poly"])]))] for spec in village.SHELVES for i in spec["walls"]],
         street=[[list(p) for p in PATHS["village_street"]["pts"]]],
+        trail_edges=[[list(p) for p in PATHS[k]["pts"]] for k in ("vale_path", "west_return", "gorge_cut")],
     )
 
 
@@ -219,6 +220,7 @@ def main():
     a = ap.parse_args()
     h, flat = build()
     objects = vale.objects() + village.objects()
+    objects += json.loads((HERE / "props_placed.json").read_text())      # tavole 142-149 (place_props.py)
     legs = []
     for num, name, keys in LEGS:
         pts = [list(p) for key in keys for p in PATHS[key]["pts"]]

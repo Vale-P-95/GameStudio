@@ -20,6 +20,12 @@ const VIEWS := {
 	"villaggio_alto": [Vector3(-34, 44, 436), Vector3(-22, 0, 388), 60.0, "9.5"],
 	"villaggio_strada": [Vector3(-31, 1.7, 401), Vector3(-34, 6, 372), 75.0, "cedar_morning"],
 	"villaggio_terrazza": [Vector3(-12, 1.8, 397), Vector3(-36, 3, 386), 75.0, "cedar_morning"],
+	# The water sawmill on the Cedar Run (plate 36).
+	"segheria": [Vector3(53.0, 4.5, 219.0), Vector3(50.0, 3.0, 196.0), 70.0, "cedar_morning"],
+	"segheria_fiume": [Vector3(70.0, 5.0, 216.0), Vector3(52.0, 1.0, 195.0), 66.0, "cedar_noon"],
+	"segheria_alto": [Vector3(28.0, 34.0, 246.0), Vector3(40.0, 0.0, 198.0), 60.0, "11.0"],
+	"capanna_radici": [Vector3(27.0, 2.2, 204.0), Vector3(12.0, 2.5, 195.0), 72.0, "cedar_morning"],
+	"capanne": [Vector3(34.0, 2.0, 232.0), Vector3(18.0, 3.0, 198.0), 72.0, "cedar_morning"],
 	"leshy": [Vector3(-150, 1.8, 280), Vector3(-190, 3, 250), 65.0, "cedar_noon"],
 	"cresta": [Vector3(58, 1.8, -38), Vector3(85, 14, -95), 70.0, "cedar_dusk"],
 	"grandi_cedri": [Vector3(5, 1.8, -245), Vector3(-28, 14, -318), 70.0, "cedar_fires"],
