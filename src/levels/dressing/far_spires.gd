@@ -17,6 +17,9 @@ const ROCK_WARM := Color(0.66, 0.62, 0.60)
 const MOSS := Color(0.16, 0.30, 0.17)
 const PINE := Color(0.10, 0.23, 0.20)
 const MASONRY := Color(0.52, 0.52, 0.58)
+const LACQUER := Color(0.66, 0.22, 0.17)
+const SLATE := Color(0.24, 0.30, 0.44)
+const GILT := Color(0.86, 0.68, 0.30)
 
 ## Shared by rock, pines and bridges: HighHorizon hands it the colour of the air.
 var material := ShaderMaterial.new()
@@ -68,6 +71,7 @@ func setup(rules: Dictionary, cloud_level: float) -> void:
 	for sector: int in pines:
 		_add_many("Pines%d" % sector, pine, pines[sector])
 	_add_bridges(rules.get("bridges", []), cloud_level)
+	_add_fortress(rules.get("fortress", []))
 
 
 ## A needle one metre across and one high, and the spots on it where pines can root.
@@ -238,6 +242,97 @@ func _add_bridges(bridges: Array, cloud_level: float) -> void:
 	node.mesh = tool.commit()
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
+
+
+## The fortress on the highest near needle (boards 150-153): a stone base, a keep of three red
+## storeys under wide slate roofs and two lower towers. `spot` is [x, z, floor height, yaw].
+func _add_fortress(spot: Array) -> void:
+	if spot.size() < 4:
+		return
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	# The base reaches down into the rock, so that no gap shows under it.
+	_add_tower(tool, Vector3(0, -18, 0), 13.5, 21.0, MASONRY.darkened(0.25))
+	_add_tower(tool, Vector3(0, 3, 0), 15.0, 3.0, MASONRY)
+	var level := 6.0
+	for storey in 3:
+		var half := 13.0 - 3.0 * storey
+		_add_tower(tool, Vector3(0, level, 0), half, 9.0, LACQUER)
+		_add_windows(tool, level + 3.0, half + 0.15, 3 + (2 - storey))
+		_add_roof(tool, Vector3(0, level + 9.0, 0), half * 1.55, half * 0.55, 5.0)
+		level += 11.0
+	_add_tower(tool, Vector3(0, level, 0), 0.7, 11.0, GILT)
+	for side: float in [-1.0, 1.0]:
+		var at := Vector3(side * 19.0, -4.0, side * 3.0)
+		_add_tower(tool, at + Vector3.DOWN * 16.0, 4.6, 22.0, MASONRY.darkened(0.25))
+		_add_tower(tool, at + Vector3.UP * 6.0, 4.0, 8.0, LACQUER)
+		_add_roof(tool, at + Vector3.UP * 14.0, 7.0, 0.5, 8.0)
+	tool.generate_normals()
+	tool.set_material(material)
+	var node := MeshInstance3D.new()
+	node.name = "Fortress"
+	node.mesh = tool.commit()
+	node.position = Vector3(spot[0], spot[2], spot[1])
+	node.rotation.y = deg_to_rad(spot[3])
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+
+
+func _add_tower(tool: SurfaceTool, foot: Vector3, half: float, tall: float, tint: Color) -> void:
+	var ring: Array[Vector3] = [
+		Vector3(-half, 0, -half),
+		Vector3(half, 0, -half),
+		Vector3(half, 0, half),
+		Vector3(-half, 0, half)
+	]
+	for i in 4:
+		var a := foot + ring[i]
+		var b := foot + ring[(i + 1) % 4]
+		var up := Vector3.UP * tall
+		for corner: Vector3 in [a, b, b + up, a, b + up, a + up]:
+			tool.set_color(tint.darkened(0.08 * (i % 2)))
+			tool.add_vertex(corner)
+
+
+## Lit openings in a row on the four walls of a storey.
+func _add_windows(tool: SurfaceTool, low: float, out: float, count: int) -> void:
+	for wall in 4:
+		var turn := Basis(Vector3.UP, wall * PI / 2)
+		for i in count:
+			var x := ((i + 0.5) / count - 0.5) * out * 1.7
+			var a := turn * Vector3(x - 0.8, low, out)
+			var b := turn * Vector3(x + 0.8, low, out)
+			var up := Vector3.UP * 3.6
+			for corner: Vector3 in [a, a + up, b + up, a, b + up, b]:
+				tool.set_color(GILT)
+				tool.add_vertex(corner)
+
+
+## A hipped roof: eaves that turn up at the corners, `top` half as wide as its ridge.
+func _add_roof(tool: SurfaceTool, at: Vector3, eave: float, top: float, rise: float) -> void:
+	var rim: Array[Vector3] = []
+	var ridge: Array[Vector3] = []
+	for i in 4:
+		var corner := Vector2.from_angle(-TAU * (i + 2.5) / 4.0) * sqrt(2.0)
+		var next := Vector2.from_angle(-TAU * (i + 3.5) / 4.0) * sqrt(2.0)
+		var mid := (corner + next) * 0.5
+		rim.append(at + Vector3(corner.x * eave, eave * 0.12, corner.y * eave))
+		rim.append(at + Vector3(mid.x * eave * 0.92, 0, mid.y * eave * 0.92))
+		ridge.append(at + Vector3(corner.x * top, rise, corner.y * top))
+		ridge.append(at + Vector3(mid.x * top, rise, mid.y * top))
+	for i in 8:
+		var j := (i + 1) % 8
+		for corner: Vector3 in [rim[i], rim[j], ridge[j], rim[i], ridge[j], ridge[i]]:
+			tool.set_color(SLATE.lightened(0.05 * (i % 2)))
+			tool.add_vertex(corner)
+		# Flat cap over the ridge and the dark underside of the eaves.
+		for corner: Vector3 in [ridge[i], ridge[j], at + Vector3.UP * rise]:
+			tool.set_color(SLATE)
+			tool.add_vertex(corner)
+		for corner: Vector3 in [rim[j], rim[i], at + Vector3.UP * 0.5]:
+			tool.set_color(SLATE.darkened(0.4))
+			tool.add_vertex(corner)
 
 
 ## An upright block from `low` to `high`, half as long as `half` and half as deep as `side`.
