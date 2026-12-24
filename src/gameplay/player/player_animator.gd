@@ -120,6 +120,9 @@ const UPGRADES := {
 	&"jump": &"combat/Move_Jump_Start",
 	&"fall": &"combat/Move_Jump",
 	&"land": &"combat/Move_Land",
+	&"thrust": &"combat/Pole_Thrust",
+	&"spin": &"combat/Pole_Spin",
+	&"slam": &"combat/Pole_Slam",
 	# Third wave (design/art/wren-animazioni.md): traversal and interactions.
 	&"vault": &"Vault",
 	&"ledge": &"Ledge_Climb",

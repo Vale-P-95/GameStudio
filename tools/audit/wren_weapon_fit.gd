@@ -28,6 +28,7 @@ var _weapons: Array = [
 ]
 var _outfits: Array = ["default", "cedar", "cold", "fever", "narrows", "scriven", "water"]
 var _poses: Array = POSES
+var _faces := {}
 var _shots := ""
 var _level: Node
 var _player: Node
@@ -243,6 +244,23 @@ func _axis(model: Node3D) -> PackedVector3Array:
 	return PackedVector3Array([model.global_transform * a, model.global_transform * b])
 
 
+## The edges of a weapon's triangles where they are now, in the world.
+func _edges(model: Node3D) -> Array:
+	var out := []
+	for node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh.mesh == null or not mesh.is_visible_in_tree():
+			continue
+		if not _faces.has(mesh.mesh):
+			_faces[mesh.mesh] = mesh.mesh.get_faces()
+		var faces: PackedVector3Array = _faces[mesh.mesh]
+		var at := mesh.global_transform
+		for i in range(0, faces.size(), 3):
+			out.append(PackedVector3Array([at * faces[i], at * faces[i + 1]]))
+			out.append(PackedVector3Array([at * faces[i + 1], at * faces[i + 2]]))
+	return out
+
+
 func _check(two_hands: bool) -> Dictionary:
 	var found := {}
 	var bodies := _bodies()
@@ -274,30 +292,47 @@ func _check(two_hands: bool) -> Dictionary:
 			var line := _axis(child)
 			if line.is_empty():
 				continue
-			var step := (line[1] - line[0]) / PIECES
-			var through := 0.0
-			for i in PIECES:
-				var from := line[0] + step * i
-				var to := from + step
-				var mid := (from + to) * 0.5
+			var length := line[0].distance_to(line[1])
+			var along := line[0].direction_to(line[1])
+			# The real surface of the weapon against the body: every edge of
+			# its triangles, gathered in pieces along its length.
+			var crossed := {}
+			for edge: PackedVector3Array in _edges(child as Node3D):
+				var mid := (edge[0] + edge[1]) * 0.5
 				if (
 					held
 					and hands.any(func(h: Vector3) -> bool: return h.distance_to(mid) < HAND_CLEAR)
 				):
 					continue
+				var piece := int((mid - line[0]).dot(along) / length * PIECES)
+				if crossed.has(piece):
+					continue
 				for body in bodies:
 					var local: Transform3D = body[1]
-					if not (
-						(body[0] as TriangleMesh)
-						. intersect_segment(local * from, local * to)
-						. is_empty()
-					):
-						through += 1.0
+					var mesh := body[0] as TriangleMesh
+					if not mesh.intersect_segment(local * edge[0], local * edge[1]).is_empty():
+						crossed[piece] = true
+						var f: Vector3 = _player.facing()
+						var r: Vector3 = mid - _player.global_position
+						print(
+							(
+								"HIT %s %s side %.2f up %.2f fwd %.2f along %d"
+								% [
+									where,
+									child.name,
+									r.dot(f.cross(Vector3.UP)),
+									r.y,
+									r.dot(f),
+									piece
+								]
+							)
+						)
 						break
-			# A piece that crosses the surface is at least its own length in it.
+			var through := float(crossed.size())
+			var step_length := length / PIECES
 			if through > 0.0:
 				found[where + "_through"] = maxf(
-					found.get(where + "_through", 0.0), through * step.length() * 100.0
+					found.get(where + "_through", 0.0), through * step_length * 100.0
 				)
 			if holder == _rig.hand_mount:
 				var grip := Geometry3D.get_closest_point_to_segment(hands[0], line[0], line[1])
