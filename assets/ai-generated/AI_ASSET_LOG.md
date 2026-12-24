@@ -803,4 +803,9 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `sfx_weapon_crossbow_draw_01` | A wooden crossbow unslung from the back, stock knocking a strap buckle. Dry close, no music. |
 | `sfx_weapon_crossbow_stow_01` | A wooden crossbow slung onto the back, soft wooden bump and leather strap. Dry close, no music. |
 | `sfx_weapon_sling_draw_01` | A leather sling pulled from a belt and a stone dropped into its pouch. Dry close, instant, no music. |
-
+| `sfx_weapon_pole_draw_01` | A heavy wooden staff swung up into two hands, a soft air whoosh ending in a firm palm slap on wood. Dry close, no music. |
+| `sfx_weapon_pole_stow_01` | A thick cloth rustle and one buckle snapping shut as a long tool is stowed on someone's back. Dry close, no music. |
+| `sfx_weapon_hookline_draw_01` | A small iron grappling hook swung once through the air on a rope, one bright metal ting and a quick whoosh. Dry close, no music. |
+| `sfx_weapon_hookline_stow_01` | Rough hemp rope sliding fast through gloved hands, then one dull iron tap against leather. Dry close, no music. |
+| `sfx_weapon_sling_stow_01..02` | A few small stones clicking together as a pouch flap is closed with a soft leather pat. Dry close, no music. |
+| `sfx_weapon_bow_draw_01` | Ricavato da `sfx_weapon_bow_stow_01` (ffmpeg, intonazione e velocità a 0,88). Nessuna generazione. |
