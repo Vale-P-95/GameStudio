@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"maul_light_1"
+display_name = "Swing"
+damage = 1.0
+poise_damage = 1.5
+knockback = 2.5
+windup = 0.2
+active = 0.1
+recovery = 0.55
+hitstop = 0.08
+shake = 0.3
+stamina_cost = 1.0
+reach = 2.2
+hit_width = 1.6
+anim = &"maul_swing"
+cancel_into_dodge = true
+trail_color = Color(0.12, 0.09, 0.06, 0.7)
+trail_life = 0.1

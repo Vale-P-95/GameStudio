@@ -40,6 +40,10 @@ const SNAP_BLEND := 0.14
 ## turn begins, at once when it ends, so the feet stop with the body.
 const TURN_EASE := 10.0
 const TURN_STOP_EASE := 25.0
+## Share of the Hit clip felt from the spine up during a blow of its own: the tell must
+## still be read.
+const FELT_IN_ATTACK := 0.4
+const FELT_IN_ATTACK_HEAVY := 0.7
 
 @export var library: AnimationLibrary
 ## Ground speed (m/s) at which the Walk clip's feet do not slide.
@@ -82,6 +86,8 @@ var _speed_after_contact := 1.0
 ## True while a clip named after the running attack plays.
 var _on_timeline := false
 var _last_yaw := 0.0
+var _hit_layer: HitLayer
+var _footing: CreatureFooting
 var _turn_rate := 0.0
 
 
@@ -108,6 +114,7 @@ func _ready() -> void:
 	_creature.animated = true
 	_last_yaw = _creature.visual.global_rotation.y
 	_add_tired_clips()
+	_add_body_layers()
 	_creature.attack_started.connect(_on_attack_started)
 	_creature.roar_started.connect(_on_roar_started)
 	_creature.resolve.damaged.connect(_on_damaged)
@@ -123,8 +130,31 @@ func _ready() -> void:
 	_play(IDLE, 1.0)
 
 
+## The two layers worked out over the clips: blows felt by the trunk, then feet that stand.
+func _add_body_layers() -> void:
+	var skeletons := _creature.visual.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return
+	var skeleton := skeletons[0] as Skeleton3D
+	_hit_layer = HitLayer.new()
+	_hit_layer.name = "HitLayer"
+	var clip := _player.get_animation(_full(HIT)) if _player.has_animation(_full(HIT)) else null
+	_hit_layer.configure(clip, skeleton)
+	skeleton.add_child(_hit_layer)
+	var footing := CreatureFooting.new()
+	footing.name = "Footing"
+	if not footing.configure(_creature, skeleton):
+		footing.free()
+		return
+	skeleton.add_child(footing)
+	_footing = footing
+
+
 func _physics_process(delta: float) -> void:
 	_measure_turn(delta)
+	_yield_to_the_steps()
+	if _footing != null:
+		_footing.in_gait = _one_shot == &"" and _ground_speed() > idle_threshold
 	if _holding:
 		var clip := _player.get_animation(_full(YIELD))
 		if (
@@ -141,9 +171,8 @@ func _physics_process(delta: float) -> void:
 			_contact_at = 0.0
 		return
 	_one_shot = &""
-	var v := _creature.velocity
 	var speed := feet_speed(
-		Vector2(v.x, v.z).length(), _turn_rate, turn_radius, run_threshold(walk_speed, run_speed)
+		_ground_speed(), _turn_rate, turn_radius, run_threshold(walk_speed, run_speed)
 	)
 	var clip := locomotion_clip(speed, idle_threshold, walk_speed, run_speed)
 	if _creature.has_tired_clips and _creature.resolve.is_cracked():
@@ -153,6 +182,20 @@ func _physics_process(delta: float) -> void:
 			return
 	var leaving := String(_player.current_animation).begins_with("%s/" % TIRED_LIBRARY)
 	_play(clip, locomotion_scale(clip, speed, walk_speed, run_speed), _blend(leaving))
+
+
+func _ground_speed() -> float:
+	return Vector2(_creature.velocity.x, _creature.velocity.z).length()
+
+
+## A body that walks off must move its legs: the roar or the reel that was playing gives way
+## to the gait, and the rest of the reel goes on from the spine up.
+func _yield_to_the_steps() -> void:
+	if _one_shot not in [HIT, ROAR] or _ground_speed() < idle_threshold * 2.0:
+		return
+	if _one_shot == HIT and _hit_layer != null:
+		_hit_layer.strike(0.0, false, 1.0, _player.current_animation_position, blend_time)
+	_clear_one_shot()
 
 
 func _measure_turn(delta: float) -> void:
@@ -314,10 +357,25 @@ func _on_posture_broken() -> void:
 	_play_one_shot(STAGGER if _player.has_animation(_full(STAGGER)) else HIT, 1.0)
 
 
-func _on_damaged(_info: DamageInfo) -> void:
-	if _creature.is_attacking() or _one_shot in [YIELD, STAGGER]:
+## Standing still the whole body reels; on the move, in a blow or already reeling only the
+## trunk does, over the clip that plays.
+func _on_damaged(info: DamageInfo) -> void:
+	if _one_shot == YIELD:
 		return
-	_play_one_shot(HIT, 1.0)
+	var busy := _creature.is_attacking()
+	var reeling := _one_shot in [HIT, STAGGER]
+	var whole := not busy and not reeling and _ground_speed() < idle_threshold * 2.0
+	if whole:
+		_play_one_shot(HIT, 1.0)
+	if _hit_layer == null:
+		return
+	var left := Vector3.UP.cross(_creature.facing())
+	var felt := 1.0
+	if whole:
+		felt = 0.0
+	elif busy:
+		felt = FELT_IN_ATTACK_HEAVY if info.heavy else FELT_IN_ATTACK
+	_hit_layer.strike(left.dot(info.direction), info.heavy, felt)
 
 
 func _play_one_shot(clip: StringName, speed: float) -> void:

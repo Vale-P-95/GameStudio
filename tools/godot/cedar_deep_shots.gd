@@ -41,6 +41,8 @@ const VIEWS := {
 	"oggetti_rovine": [Vector3(-40, 5.0, -142), Vector3(-54, 4.0, -162), 72.0, "cedar_noon"],
 	"oggetti_rupe": [Vector3(-36, 3.0, 128), Vector3(-50, 4.0, 138), 72.0, "cedar_noon"],
 	"oggetti_strada": [Vector3(-124, 2.0, 437), Vector3(-92, 1.0, 437), 72.0, "cedar_morning"],
+	"flora_ceppo": [Vector3(-322, 5.0, 70), Vector3(-336, 3.0, 55), 72.0, "cedar_noon"],
+	"flora_pozzo": [Vector3(66, 5.0, -244), Vector3(53, 3.0, -259), 72.0, "cedar_noon"],
 	"oggetti_rocce": [Vector3(-180, 4.0, 48), Vector3(-169, 3.0, 57), 72.0, "cedar_noon"],
 	"oggetti_arco": [Vector3(347, 3.0, 73), Vector3(357, 3.0, 79), 72.0, "cedar_noon"],
 	"leshy": [Vector3(-150, 1.8, 280), Vector3(-190, 3, 250), 65.0, "cedar_noon"],

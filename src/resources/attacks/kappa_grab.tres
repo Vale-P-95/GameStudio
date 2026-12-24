@@ -21,3 +21,4 @@ reach = 1.8
 cooldown = 0.0
 aim_cutoff = 0.45
 follow_ups = Array[StringName]([&"kappa_shove"])
+step_in = 0.4
