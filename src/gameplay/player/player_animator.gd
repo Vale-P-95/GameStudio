@@ -114,7 +114,10 @@ const COMBAT_LIBRARY := &"combat"
 const GESTURE_PACK := preload("res://assets/art/3d/characters/wren/char_wren_blade_gestures.glb")
 const GESTURE_LIBRARY := &"gesture"
 ## Family -> [draw clip, stow clip]; the others swap at once until they have one.
-const GESTURES := {&"blade": [&"gesture/Draw_Back", &"gesture/Stow_Back"]}
+const GESTURES := {
+	&"blade": [&"gesture/Draw_Back", &"gesture/Stow_Back"],
+	&"pole": [&"gesture/Draw_Pole", &"gesture/Stow_Pole"],
+}
 ## Share of the clip at which the weapon changes hands: draw, stow.
 const GESTURE_SWAP := [0.45, 0.55]
 ## Seconds into the gesture when the standing pose under it may change unseen.

@@ -3,8 +3,8 @@
 Usage: python wren_gesture_pack.py <generated_pack.glb> <combat_pack.glb> <out.glb>
 
 <generated_pack.glb> is the full output of wren_blade_combat.py (the version
-with video_gesture()). Only Draw_Back and Stow_Back are kept, and their armed
-end is eased onto the guard of the combat pack the game ships, so that the
+with video_gesture()). Only the gestures are kept, and the armed end of the
+blade ones is eased onto the guard of the combat pack the game ships, so that the
 handover between the two libraries does not pop.
 """
 
@@ -14,7 +14,8 @@ import sys
 
 import numpy as np
 
-KEEP = ("Draw_Back", "Stow_Back")
+KEEP = ("Draw_Back", "Stow_Back", "Draw_Pole", "Stow_Pole")
+GUARDED = ("Draw_Back", "Stow_Back")  # the pole is carried at ease, not in guard
 GUARD = "Blade_Guard_Loop"
 EASE = 0.3  # seconds blended between the gesture and the shipped guard
 FLOAT = 5126
@@ -88,7 +89,7 @@ def main(generated_path, combat_path, out_path):
             path = channel["target"]["path"]
             times = accessor(doc, blob, sampler["input"])[:, 0]
             values = accessor(doc, blob, sampler["output"])
-            if (bone, path) in guard and len(times) == len(values):
+            if name in GUARDED and (bone, path) in guard and len(times) == len(values):
                 values = eased(times, values, guard[bone, path], name.startswith("Draw"), path == "rotation")
             kind = doc["accessors"][sampler["output"]]["type"]
             channels.append({"sampler": len(samplers), "target": channel["target"]})
