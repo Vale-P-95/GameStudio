@@ -28,7 +28,44 @@ const LOOKS := {
 	"dark": ["", "", 1.0, 0.0, Color(0.05, 0.04, 0.05)],
 	"glow": ["", "", 1.0, 0.0, Color(1.0, 0.68, 0.3)],
 	"water": ["", "", 0.2, 0.0, Color(0.66, 0.78, 0.74, 0.75)],
+	# The exterior (tools/blender/sentina_exterior.py), after the cool light of plate 322.
+	"ashlar_cool": ["ashlar", "ashlar_normal", 0.95, 0.0, Color(0.72, 0.79, 0.84)],
+	"thatch_old": ["thatch", "thatch_normal", 1.0, 0.0, Color(0.7, 0.86, 0.68)],
+	"straw_dark": ["thatch", "thatch_normal", 1.0, 0.0, Color(0.44, 0.52, 0.45)],
+	"bark_dead": ["wood_dark", "wood_normal", 0.95, 0.0, Color(0.6, 0.7, 0.78)],
+	"plaster_2s": ["plaster", "plaster_normal", 0.95, 0.0, Color(0.6, 0.54, 0.47)],
+	"crag": ["rock", "rock_normal", 0.9, 0.0, Color(0.7, 0.66, 0.88)],
+	"crag_deep": ["rock", "rock_normal", 0.85, 0.0, Color(0.5, 0.42, 0.82)],
+	"crag_grey": ["rock", "rock_normal", 0.9, 0.0, Color(0.66, 0.68, 0.74)],
+	"moss": ["turf", "thatch_normal", 1.0, 0.0, Color(0.55, 0.68, 0.48)],
+	"banner_sage": ["", "", 0.95, 0.0, Color(0.42, 0.52, 0.3)],
+	"cream": ["", "", 0.95, 0.0, Color(0.8, 0.77, 0.58)],
+	"ivy": ["ivy", "", 1.0, 0.0, Color(0.95, 1.0, 0.9)],
+	"willow": ["willow", "", 1.0, 0.0, Color(0.92, 0.98, 0.95)],
+	"cattail": ["cattail", "", 1.0, 0.0, Color(0.85, 0.9, 0.85)],
 }
+## Painted cards with transparency (leaves): their pictures are PNG files next to the surfaces.
+const CARDS: Array[String] = ["ivy", "willow", "cattail"]
+## Cloth and straw made of single sheets, seen from both sides.
+const TWO_SIDED: Array[String] = ["thatch_old", "straw_dark", "plaster_2s", "banner_sage", "cream"]
+## Rock painted in world space, stretched upright so that the crag shows vertical strata (metres
+## covered by one tile).
+const STRATA: Array[String] = ["crag", "crag_deep", "crag_grey"]
+const STRATA_TILE := Vector3(4.0, 13.0, 4.0)
+## Looks without the ink line: flat colours and thin sheets.
+const NO_INK: Array[String] = [
+	"leaf",
+	"pool",
+	"water",
+	"glow",
+	"ivy",
+	"willow",
+	"cattail",
+	"banner_sage",
+	"cream",
+	"moss",
+	"straw_dark"
+]
 
 static var _materials: Dictionary[String, StandardMaterial3D] = {}
 
@@ -51,13 +88,28 @@ static func material(look: String) -> StandardMaterial3D:
 		var entry: Array = LOOKS[look]
 		var paint := StandardMaterial3D.new()
 		paint.resource_name = look
-		if entry[0] != "":
+		if look in CARDS:
+			paint.albedo_texture = load((PAINT % entry[0]).replace(".jpg", ".png"))
+			paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			paint.alpha_scissor_threshold = 0.45
+			paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+			# Light comes through the leaves, or the far side of a willow turns black.
+			paint.backlight_enabled = true
+			paint.backlight = Color(0.35, 0.4, 0.22)
+		elif entry[0] != "":
 			paint.albedo_texture = load(PAINT % entry[0])
 			paint.normal_enabled = true
 			paint.normal_texture = load(PAINT % entry[1])
 		paint.roughness = entry[2]
 		paint.metallic = entry[3]
 		paint.albedo_color = entry[4]
+		if look in TWO_SIDED:
+			paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+		if look in STRATA:
+			paint.normal_scale = 1.8
+			paint.uv1_triplanar = true
+			paint.uv1_world_triplanar = true
+			paint.uv1_scale = Vector3.ONE / STRATA_TILE
 		# Flat colours: the lit windows shine, the falling water lets light through; no ink on them.
 		if look == "glow":
 			paint.emission_enabled = true
@@ -65,7 +117,7 @@ static func material(look: String) -> StandardMaterial3D:
 			paint.emission_energy_multiplier = 1.6
 		elif look == "water":
 			paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		elif look != "leaf" and look != "pool":
+		if not look in NO_INK:
 			paint.next_pass = LandDressing.ink_material()
 		_materials[look] = paint
 	return _materials[look]
