@@ -28,7 +28,7 @@ const PAINTED_PATHS := {
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
-const DIRT_TINT := Color(1.38, 1.32, 1.26)
+const DIRT_TINT := Color(1.66, 1.62, 1.52)
 ## The earth of a kitchen garden: half length of its heart line and full width around it (m).
 const GARDEN_HALF := 1.0
 const GARDEN_CORE := 1.5

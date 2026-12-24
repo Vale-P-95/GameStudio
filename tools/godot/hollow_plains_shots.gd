@@ -6,6 +6,13 @@
 extends Node
 
 const VIEWS := {
+	"guglia": [Vector3(60, 30, -420), Vector3(150, 60, -735), 62.0, "plains_morning"],
+	"vicino_corso": [Vector3(-399, 3.0, -329), Vector3(-409, 0.2, -318), 60.0, "13.0"],
+	"sperone": [Vector3(-392, 5, -338), Vector3(-410, 0, -362), 70.0, "14.8"],
+	"sperone_alto": [Vector3(-402, 34, -332), Vector3(-409, 0, -360), 60.0, "14.8"],
+	"casello": [Vector3(1.6, 2.4, 565), Vector3(-1.4, 2.4, 546), 62.0, "plains_morning"],
+	"casello_vicino": [Vector3(-3.6, 1.8, 555), Vector3(-1.2, 2.4, 548), 68.0, "plains_morning"],
+	"ingresso": [Vector3(0.5, 2.2, 600), Vector3(-2.0, 2.0, 540), 62.0, "plains_morning"],
 	"arrivo": [Vector3(2, 2.2, 440), Vector3(-45, 2, 320), 65.0, "plains_morning"],
 	"villaggio_vuoto": [Vector3(-34, 5, 346), Vector3(-72, 1, 282), 70.0, "plains_morning"],
 	"villaggio_vuoto_alto": [Vector3(-20, 34, 400), Vector3(-65, 0, 290), 60.0, "plains_morning"],
