@@ -1,0 +1,17 @@
+# Interni degli ambienti nuovi (24/12/2026)
+
+Richiesta di Valerio: massimo 20 crediti, un ambiente alla volta, prompt con contesto e allegati. Modello `muse_image_2_0`, 2K, 16:9.
+
+## 1. Scrivenhold, bottega dei cartai e rilegatori (job f8a388e3, riferimenti e257ff1d, c54e03f3, 75848f0f)
+
+```text
+Interior design sheet for a stylized 3D fantasy action RPG: the INSIDE of the paper-makers and bookbinders' workshop whose open door and awning are on the far left of the first reference image (the canal street of the scholar city). The inside must match that outside exactly: the same pale cut-stone ground floor with timber upper floor, dark oak beams and curved brackets, leaded windows with warm light, plank door, red canvas awning at the entrance, iron lanterns, and the canal with its water wheel on the far side. Second reference: the city's small shops. Third reference: its real craft tools, reuse them.
+
+LAYOUT OF THE SHEET, one 16:9 image, no frames with writing: a LARGE MAIN VIEW on the left three quarters, a SIDE COLUMN on the right with a top-down cutaway floor plan and three close-up details.
+
+MAIN VIEW, eye level 1.7 metres, wide 24 mm lens, standing just inside the entrance looking in. A generous room about 9 by 12 metres, ceiling 4.2 metres with exposed oak joists, door 2.4 metres. A clear walkable aisle at least 3 metres wide runs from the door to the back, furniture only along walls and in two islands, nothing blocking the movement of one adult adventurer. Left wall: two round stone pulp vats with wooden paddles, a mould-and-deckle rack, a big screw press with stacked wet sheets (making paper, a use point). Centre island: a long binder's bench with sewing frame, awls, bone folder, threads, leather hides (repair and crafting bench, clearly the main interaction spot). Right wall: ink counter with shelves of indigo and black bottles, quills, sealing wax and brass seals (buy inks and supplies). Back wall: a tall window over the canal showing the turning water wheel, and a wooden shaft and cogs entering the room to drive a beater hammer (moving part, mild hazard). Right back corner: an open oak stair with landing to an upper drying loft where hundreds of cream sheets hang on cords (vertical route and hidden alcove with a small chest). A side door to a covered jetty with a bench and a lit stove (rest and save spot, shortcut to the canal). Wet paper scraps, wood shavings, a cat basket, rugs, crates, ladders.
+
+SIDE COLUMN: top, a clean orthographic top-down cutaway of the same room showing walls, door, windows, stair, vats, benches and the free aisle, same furniture positions as the main view. Below, three close-ups: the binder's bench with its tools; the screw press; the water-driven beater with its cogs.
+
+LIGHT: blue dusk through the windows, violet-blue shadows, warm amber from hanging brass lamps and iron lanterns, one soft pool of light on the central bench, a glow from the jetty stove, gentle dust in the air. MATERIALS very tactile and readable: chipped lime plaster, mortar joints, oak grain, iron rivets, brass wear, paper fibres, wet stone near the vats. STYLE: exactly the hand-painted storybook 3D look of the references, thin clean sepia ink outlines (never heavy black), three-tone cel shading with soft painted gradients, very high detail, rich depth, crisp and clean. No people, no creatures, no text, no letters, no numbers, no labels, no logos, no watermark, no UI, original design.
+```
