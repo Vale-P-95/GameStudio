@@ -25,6 +25,8 @@ const TURN_SPEED := 1.9
 ## Seconds to blend between two clips, and to get up to walking speed.
 const BLEND := 0.35
 const START_TIME := 0.5
+## Seconds in which the pace dies when something cuts the walk short.
+const STOP_TIME := 0.3
 ## Closer than this to a point of the walk, the next one is taken (m).
 const REACHED := 0.3
 ## He stops while Wren stands this close in front of him (m).
@@ -70,6 +72,7 @@ var _insult_left := 0.0
 var _wanted: Array[StringName] = []
 var _sounds: Dictionary[StringName, AudioStreamPlayer3D] = {}
 var _gaze := SasabonsamGaze.new()
+var _footing := CreatureFooting.new()
 
 @onready var _clips: AnimationPlayer = $Model.find_children("*", "AnimationPlayer", true, false)[0]
 @onready var _skeleton: Skeleton3D = $Model.find_children("*", "Skeleton3D", true, false)[0]
@@ -81,6 +84,9 @@ func _ready() -> void:
 		_clips.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_clips.animation_finished.connect(_on_clip_finished)
 	_gaze.name = "Gaze"
+	_footing.name = "Footing"
+	_footing.configure(self, _skeleton)
+	_skeleton.add_child(_footing)
 	_skeleton.add_child(_gaze)
 	CreatureInk.apply($Model)
 	CreaturePaint.apply($Model)
@@ -96,6 +102,9 @@ func _physics_process(delta: float) -> void:
 	_gaze.target = wren if near and not is_frightening() else null
 	if is_walking():
 		_walk(delta)
+	elif _pace > 0.0:
+		_coast(delta)
+	_footing.in_gait = is_walking() and current_clip() == &"Walk"
 	_run_cues()
 
 
@@ -156,6 +165,7 @@ func stand_at(at: Vector2, toward: Vector2, how: Rest = Rest.PLANTED) -> void:
 	_way.clear()
 	_queue.clear()
 	_wanted.clear()
+	_pace = 0.0
 	rest = how
 	position = Vector3(at.x, _height(at), at.y)
 	rotation.y = atan2(toward.x - at.x, toward.y - at.y)
@@ -268,11 +278,12 @@ func _walk(delta: float) -> void:
 	if left.length() < REACHED or passed:
 		_way.pop_front()
 		if _way.is_empty():
+			_coast(delta)
 			_play(&"ClubDown")
 			return
 		left = _way[0] - here
 	var blocked := _blocked(looks, left)
-	_pace = move_toward(_pace, 0.0 if blocked else 1.0, delta / START_TIME)
+	_pace = move_toward(_pace, 0.0 if blocked else _braking(left.length()), delta / START_TIME)
 	if (_pace == 0.0) != (current_clip() == &"CarryIdle"):
 		_play(&"CarryIdle" if _pace == 0.0 else &"Walk")
 	if current_clip() == &"Walk":
@@ -281,6 +292,21 @@ func _walk(delta: float) -> void:
 	rotation.y += clampf(turn, -TURN_SPEED * delta, TURN_SPEED * delta) * _pace
 	here += Vector2(sin(rotation.y), cos(rotation.y)) * WALK_SPEED * _pace * delta
 	position = Vector3(here.x, _height(here), here.y)
+
+
+## Nobody stops in one instant: the last of the pace dies while the next clip comes in.
+func _coast(delta: float) -> void:
+	_pace = move_toward(_pace, 0.0, delta / STOP_TIME)
+	var at := Vector2(position.x, position.z)
+	at += Vector2(sin(rotation.y), cos(rotation.y)) * WALK_SPEED * _pace * delta
+	position = Vector3(at.x, _height(at), at.y)
+
+
+## Share of the pace he may keep with `left` metres to go, to arrive already slow.
+func _braking(left: float) -> float:
+	if _way.size() > 1:
+		return 1.0
+	return clampf(sqrt(maxf(left - REACHED, 0.0) / (0.5 * WALK_SPEED * START_TIME)), 0.3, 1.0)
 
 
 ## Wren stands in his way: close, before him, and the way goes through them.
