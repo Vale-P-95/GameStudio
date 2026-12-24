@@ -15,8 +15,12 @@ const TRUNK_REACH := 1.0
 ## Lower or thinner than this it is a small prop: a minor matter (m).
 const SMALL_HEIGHT := 1.0
 const SMALL_WIDTH := 0.6
-## A triangle with no collider nearer than this can be walked through (m).
-const REACH := 0.35
+## The check of a point starts this far outside it and goes this deep, as wide as a body (m).
+const RUN_UP := 0.9
+const DEPTH := 1.0
+const BODY := 0.25
+## Share of the ways to the middle that are stopped when a thing has a solid core.
+const CORE := 0.75
 ## Share of the visible points without a collider that makes a thing hollow.
 const HOLLOW := 0.7
 ## A piece is near a path under this distance: the player will meet it (m).
@@ -46,32 +50,29 @@ func run() -> void:
 	_check_places()
 
 
-## Things to bump into that Wren walks through.
+## Things to bump into that Wren walks through. The colliders of the kits are shells of triangles,
+## and a shape inside a shell touches nothing: the check comes from outside, as a body does.
 func _check_solids() -> void:
-	var space := _world.get_world_3d().direct_space_state
-	var ball := SphereShape3D.new()
-	ball.radius = REACH
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = ball
-	query.collision_mask = StillmereWorld.LAYER_WORLD | StillmereWorld.LAYER_CREATURE_BODY
+	var wanted := _walked_through()
 	var pieces: Dictionary[String, Dictionary] = {}
 	for thing in _index.things:
-		if VisualIndex.is_soft(thing):
+		var piece_name := VisualIndex.name_of(thing)
+		if VisualIndex.is_soft(thing) or wanted.has(piece_name) or _is_find(thing.node):
 			continue
 		var seen := _points_of(thing)
 		if seen.size() < 4:
 			continue
 		var hollow := 0
-		for point in seen:
-			query.transform.origin = point
-			if space.intersect_shape(query, 1).is_empty():
-				hollow += 1
+		for point: Array in seen:
+			hollow += 0 if _is_stopped(point[0], point[1]) else 1
 		var piece: Dictionary = pieces.get_or_add(
-			VisualIndex.name_of(thing), {"copies": 0, "hollow": [], "size": thing.box.size}
+			piece_name, {"copies": 0, "hollow": [], "size": Vector3.ZERO}
 		)
 		piece["copies"] += 1
-		if hollow >= seen.size() * HOLLOW and not _has_core(thing, space):
-			(piece["hollow"] as Array).append(seen[0])
+		if hollow >= seen.size() * HOLLOW and not _has_core(thing):
+			(piece["hollow"] as Array).append(seen[0][0])
+			if thing.box.size.length() > (piece["size"] as Vector3).length():
+				piece["size"] = thing.box.size
 	for piece_name in pieces:
 		var piece := pieces[piece_name]
 		var places: Array = piece["hollow"]
@@ -97,26 +98,69 @@ func _check_solids() -> void:
 		)
 
 
+## True when a body that comes from `out` toward `point` is stopped before it is well inside.
+func _is_stopped(point: Vector3, out: Vector3) -> bool:
+	var side := out.cross(Vector3.UP) * BODY
+	for shift: Vector3 in [Vector3.ZERO, side, -side]:
+		if _blocked(point + shift + out * RUN_UP, point + shift - out * DEPTH):
+			return true
+	return false
+
+
 ## True when something solid stands in the middle of the thing, even if it is thinner than what is
-## drawn: the trunk among the roots, the log under its branches. A collider of the ground is not
-## of the thing.
-func _has_core(thing: VisualIndex.Thing, space: PhysicsDirectSpaceState3D) -> bool:
+## drawn: the trunk among the roots, the log under its branches.
+func _has_core(thing: VisualIndex.Thing) -> bool:
 	var middle := thing.box.get_center()
-	var size := thing.box.size * 0.7
+	var reach := Vector2(thing.box.size.x, thing.box.size.z).length() * 0.5
 	if _is_tree(thing):
 		middle = thing.place.origin
-		size = Vector3(TRUNK_REACH, 0.0, TRUNK_REACH) * 1.4
-	var ground := _world.height_at(middle.x, middle.z)
-	var box := BoxShape3D.new()
-	box.size = Vector3(size.x, 0.9, size.z)
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = box
-	query.collision_mask = StillmereWorld.LAYER_WORLD
-	query.transform.origin = Vector3(middle.x, ground + 0.95, middle.z)
-	for hit in space.intersect_shape(query, 8):
+		reach = TRUNK_REACH
+	middle.y = _world.height_at(middle.x, middle.z) + 0.5
+	var stopped := 0
+	for i in DIRECTIONS:
+		var out := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / DIRECTIONS)
+		stopped += 1 if _blocked(middle + out * (reach + 0.5), middle) else 0
+	return stopped >= DIRECTIONS * CORE
+
+
+## Something solid between two points, the ground left out.
+func _blocked(from: Vector3, to: Vector3) -> bool:
+	var layers := StillmereWorld.LAYER_WORLD | StillmereWorld.LAYER_CREATURE_BODY
+	var ray := PhysicsRayQueryParameters3D.create(from, to, layers)
+	ray.hit_from_inside = true
+	for i in 3:
+		var hit := _world.get_world_3d().direct_space_state.intersect_ray(ray)
+		if hit.is_empty():
+			return false
 		var body := hit["collider"] as Node
 		if body != null and body != _world.terrain and not _world.terrain.is_ancestor_of(body):
 			return true
+		ray.exclude += [hit["rid"]]
+	return false
+
+
+## The pieces that the land itself lists as having no collider, on purpose.
+func _walked_through() -> Dictionary[String, bool]:
+	var out: Dictionary[String, bool] = {}
+	var land := _world.scene_file_path.get_base_dir()
+	var path := "%s/data/%s_objects.json" % [land, land.get_file()]
+	if not FileAccess.file_exists(path):
+		return out
+	var kinds: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))["kinds"]
+	for kind: String in kinds:
+		if kinds[kind].get("collide", "") == "none":
+			out[kind] = true
+			out[String(kinds[kind].get("kit", kind))] = true
+	return out
+
+
+## A weapon or a pack to pick up is small on purpose and stops nobody.
+static func _is_find(node: Node) -> bool:
+	var at := node
+	while at != null:
+		if at is WeaponSpot:
+			return true
+		at = at.get_parent()
 	return false
 
 
@@ -124,9 +168,10 @@ func _is_tree(thing: VisualIndex.Thing) -> bool:
 	return thing.box.size.y > TREE_HEIGHT and thing.node is MultiMeshInstance3D
 
 
-## Points of the thing seen from outside at the height of a body, on dry reachable ground.
-func _points_of(thing: VisualIndex.Thing) -> PackedVector3Array:
-	var out := PackedVector3Array()
+## Points of the thing seen from outside at the height of a body, on dry reachable ground, each
+## with the way it was seen from.
+func _points_of(thing: VisualIndex.Thing) -> Array[Array]:
+	var out: Array[Array] = []
 	var centre := thing.box.get_center()
 	var reach := Vector2(thing.box.size.x, thing.box.size.z).length() * 0.5 + 0.5
 	# A bridge or a cliff is not one thing to bump into.
@@ -148,7 +193,7 @@ func _points_of(thing: VisualIndex.Thing) -> PackedVector3Array:
 			var point: Vector3 = found["position"]
 			var over := point.y - _world.height_at(point.x, point.z)
 			if over > 0.4 and over < 1.7 and point.y > _world.layout.water_level() + 0.2:
-				out.append(point)
+				out.append([point, out_there.normalized()])
 	return out
 
 

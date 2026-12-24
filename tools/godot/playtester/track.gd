@@ -2,6 +2,9 @@
 ## nearest to a spot. Pure maths, no nodes.
 extends RefCounted
 
+## Two stretches that meet with a cosine under this turn back (120 degrees).
+const TURN_BACK := -0.5
+
 var points: PackedVector2Array
 var length := 0.0
 
@@ -27,6 +30,18 @@ func at(metre: float) -> Vector2:
 			var part := (metre - _starts[i - 1]) / (_starts[i] - _starts[i - 1])
 			return points[i - 1].lerp(points[i], part)
 	return points[-1]
+
+
+## The metre of the first turn back after `metre`, no further than `reach`, or INF: where the line
+## comes back on itself a spot further on may be the one already reached.
+func turn_after(metre: float, reach: float) -> float:
+	for i in range(1, points.size() - 1):
+		if _starts[i] <= metre or _starts[i] > metre + reach:
+			continue
+		var before := points[i - 1].direction_to(points[i])
+		if before.dot(points[i].direction_to(points[i + 1])) < TURN_BACK:
+			return _starts[i]
+	return INF
 
 
 ## The metre of the line nearest to `spot`, looking only from `from` to `to`: a path that comes

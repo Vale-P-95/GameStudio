@@ -102,7 +102,7 @@ func _process(_delta: float) -> void:
 
 ## An error without its numbers: the same one from two nodes is one line of the report.
 static func _same_words(text: String) -> String:
-	return RegEx.create_from_string("\\d+").sub(text, "", true)
+	return RegEx.create_from_string("-?\\d+").sub(text, "", true)
 
 
 func _open_land(land: String) -> void:

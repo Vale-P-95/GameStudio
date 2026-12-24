@@ -1,6 +1,6 @@
 ## Does the playtester see what it must see? Puts known defects in a land (an unseen wall across
-## a path, a closed pen, a chest without a collider), sends Wren there and looks for them in the
-## book; then walks the same path without them, where the wall must not be reported.
+## a path, a closed pen, a chest without a collider next to a solid one), sends Wren there and
+## looks for them in the book. The same path without them, and there and back, must be clean.
 extends RefCounted
 
 const FindingBook := preload("res://tools/godot/playtester/finding_book.gd")
@@ -12,6 +12,9 @@ const LandSurvey := preload("res://tools/godot/playtester/land_survey.gd")
 const WALL := Vector3(40.0, 24.0, 0.4)
 const CHEST := Vector3(1.6, 1.4, 1.0)
 const CHEST_NAME := "CassaDiProva"
+## The same chest inside a shell of triangles, as the kits have: it does stop her.
+const SHELL_NAME := "CassaConGuscio"
+const SHELL := Vector3(0.24, 0.24, 0.24)
 
 var _world: StillmereWorld
 
@@ -32,12 +35,19 @@ func run(way: PackedVector2Array, height: Callable) -> PackedStringArray:
 	var index := VisualIndex.new()
 	index.build(_world, skip)
 	await HeroDriver.new(_world, clean, index).follow("prova pulita", way, height)
+	# There and back in one line, as the paths to a dead end are drawn.
+	var bend := way.duplicate()
+	bend.reverse()
+	bend = way + bend
+	await HeroDriver.new(_world, clean, index).follow("prova avanti e indietro", bend, height)
 	if not clean.findings.is_empty():
 		failed.append("strada libera: segnalati %d difetti" % clean.findings.size())
 
 	var book := FindingBook.new()
 	var wall := _block(WALL, middle, atan2(ahead.x, ahead.y))
-	var chest := _chest(track.at(3.0) + ahead.orthogonal() * 4.0)
+	var chest := _chest(CHEST_NAME, track.at(3.0) + ahead.orthogonal() * 4.0)
+	var solid := _chest(SHELL_NAME, track.at(3.0) - ahead.orthogonal() * 4.0)
+	_add_shell(solid)
 	await _world.get_tree().physics_frame
 	await _world.get_tree().physics_frame
 	index = VisualIndex.new()
@@ -54,6 +64,12 @@ func run(way: PackedVector2Array, height: Callable) -> PackedStringArray:
 	for side in pen:
 		side.free()
 	chest.free()
+	solid.free()
+	if book.findings.any(
+		func(f: Dictionary) -> bool:
+			return f["kind"] == "senza collisione" and f["subject"] == SHELL_NAME
+	):
+		failed.append("cassa solida segnalata come vuota")
 	for wanted: Array in [
 		["muro invisibile", "prova con muro"],
 		["trappola", "fuori strada"],
@@ -84,12 +100,23 @@ func _block(size: Vector3, at: Vector2, yaw: float) -> StaticBody3D:
 	return body
 
 
-func _chest(at: Vector2) -> MeshInstance3D:
+func _chest(chest_name: String, at: Vector2) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
 	mesh.size = CHEST
 	var chest := MeshInstance3D.new()
-	chest.name = CHEST_NAME
+	chest.name = chest_name
 	chest.mesh = mesh
 	chest.position = Vector3(at.x, _world.height_at(at.x, at.y) + CHEST.y * 0.5, at.y)
 	_world.add_child(chest)
 	return chest
+
+
+func _add_shell(chest: MeshInstance3D) -> void:
+	var skin := BoxMesh.new()
+	skin.size = CHEST + SHELL
+	var shape := CollisionShape3D.new()
+	shape.shape = skin.create_trimesh_shape()
+	var body := StaticBody3D.new()
+	body.collision_layer = StillmereWorld.LAYER_WORLD
+	body.add_child(shape)
+	chest.add_child(body)

@@ -64,6 +64,13 @@ const SOFT_WORDS: Array[String] = [
 	"lilies",
 	"poppy",
 	"daisy",
+	"irises",
+	"undergrowth",
+	"wild_bank",
+	"rice",
+	"toadstool",
+	"snow_drift",
+	"laundry",
 ]
 
 
@@ -138,6 +145,9 @@ static func name_of(thing: Thing) -> String:
 		return path.get_file().get_basename()
 	if thing.node is MultiMeshInstance3D:
 		return _cell_name.sub(String(thing.node.name), "")
+	var tree: Variant = TreeLibrary._meshes.find_key(thing.mesh)
+	if tree != null:
+		return String(tree).get_slice("|", 0).get_file().get_basename()
 	if thing.mesh.resource_name != "":
 		return thing.mesh.resource_name
 	var node: Node = thing.node

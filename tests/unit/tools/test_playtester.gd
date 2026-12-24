@@ -82,3 +82,10 @@ func test_finding_book_includes_a_defect_of_another_report_as_the_same_one() -> 
 	)
 	assert_int(book.findings.size()).is_equal(1)
 	assert_int(book.findings[0]["count"]).is_equal(5)
+
+
+func test_track_finds_where_the_line_comes_back_on_itself() -> void:
+	var track := Track.new(PackedVector2Array([Vector2(0, 0), Vector2(0, 8), Vector2(0, -10)]))
+	assert_float(track.turn_after(7.0, 1.6)).is_equal_approx(8.0, 0.001)
+	assert_float(track.turn_after(3.0, 1.6)).is_equal(INF)
+	assert_float(_corner().turn_after(9.0, 1.6)).is_equal(INF)

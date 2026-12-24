@@ -31,8 +31,12 @@ const WAYS := [
 	[1.0, 2.5, false, FindingBook.Severity.MEDIUM],
 	[-1.0, 2.5, false, FindingBook.Severity.MEDIUM],
 ]
+## This far under the way she is no longer on it (m).
+const OFF_FLOOR := 1.0
 ## Farther than this from the path she is no longer walking along it (m).
 const OFF_LINE := 6.0
+## A deck up to this far over the line of the path is the one to walk on (m).
+const DECK := 2.4
 ## Getting this far from a corner means that she is not trapped (m).
 const FREE := 3.0
 
@@ -70,9 +74,12 @@ func follow(path: String, line: PackedVector2Array, height: Callable) -> void:
 	var mark := best
 	var still := 0
 	while best < track.length - NEAR:
-		_steer(track.at(best + LOOK_AHEAD))
+		var turn := track.turn_after(best, LOOK_AHEAD)
+		if turn < INF and _flat().distance_to(track.at(turn)) < NEAR:
+			best = turn + 0.01
+		_steer(track.at(minf(best + LOOK_AHEAD, turn)))
 		await _tick()
-		best = maxf(best, _metre_on(track, best, 3.0))
+		best = maxf(best, minf(_metre_on(track, best, 3.0), turn))
 		if best - mark > STEP:
 			mark = best
 			still = 0
@@ -165,7 +172,7 @@ func place(at: Vector2, height: float) -> bool:
 		_hero.global_position = Vector3(at.x, top + 0.6, at.y)
 		await _tree.physics_frame
 	var ray := PhysicsRayQueryParameters3D.create(
-		Vector3(at.x, top + 1.2, at.y), Vector3(at.x, ground - 1.0, at.y), _hero.collision_mask
+		Vector3(at.x, top + DECK, at.y), Vector3(at.x, ground - 1.0, at.y), _hero.collision_mask
 	)
 	ray.exclude = [_hero.get_rid()]
 	var hit := _space().intersect_ray(ray)
@@ -194,6 +201,19 @@ func _place_on(track: Track, metre: float, height: Callable) -> float:
 ## Stuck on a path: tries the ways of a player and reports what it took.
 func _get_past(track: Track, best: float, height: Callable) -> float:
 	var stuck_at := _hero.global_position
+	var floor_height: float = height.call(track.at(best))
+	if stuck_at.y < floor_height - OFF_FLOOR:
+		_book.add(
+			"cade dal percorso",
+			FindingBook.Severity.MEDIUM,
+			Vector3(track.at(best).x, floor_height, track.at(best).y),
+			label,
+			(
+				"Sul percorso %s Wren finisce %.1f m sotto il piano del sentiero e resta lì."
+				% [label, floor_height - stuck_at.y]
+			)
+		)
+		return await _place_on(track, best + 3.0, height)
 	var wall := _wall_ahead(track.at(best + LOOK_AHEAD))
 	for way: Array in WAYS:
 		_hero.global_position = stuck_at
@@ -204,7 +224,7 @@ func _get_past(track: Track, best: float, height: Callable) -> float:
 			var how := "aggirandolo" if not way[2] else "saltando"
 			_book.add(
 				"intralcio",
-				way[3],
+				way[3] if wall["node"] != "" else FindingBook.Severity.MINOR,
 				stuck_at,
 				label,
 				(
@@ -215,23 +235,27 @@ func _get_past(track: Track, best: float, height: Callable) -> float:
 			)
 			return got
 	var unseen: bool = wall["unseen"]
-	_book.add(
-		"muro invisibile" if unseen else "blocco",
-		FindingBook.Severity.CRITICAL,
-		stuck_at,
-		label,
-		(
-			"Sul percorso %s Wren si ferma contro %s e non trova modo di passare."
-			% [label, wall["name"]]
-		),
-		wall
+	(
+		_book
+		. add(
+			"muro invisibile" if unseen else "blocco",
+			# Nothing in front of her: more likely the round went wrong than the land.
+			FindingBook.Severity.CRITICAL if wall["node"] != "" else FindingBook.Severity.MEDIUM,
+			stuck_at,
+			label,
+			(
+				"Sul percorso %s Wren si ferma contro %s e non trova modo di passare."
+				% [label, wall["name"]]
+			),
+			wall
+		)
 	)
 	return await _place_on(track, best + 3.0, height)
 
 
 ## The metre of the path she has reached, or `best` when she is not on it.
 func _metre_on(track: Track, best: float, ahead: float) -> float:
-	var metre := track.nearest(_flat(), best - 2.0, best + ahead)
+	var metre := track.nearest(_flat(), best, best + ahead)
 	return metre if track.at(metre).distance_to(_flat()) < OFF_LINE else best
 
 
@@ -303,9 +327,9 @@ func _breaks_free() -> bool:
 		_hero.velocity = Vector3.ZERO
 		_hero.stamina.configure(_hero.stats)
 		var way := Vector2.RIGHT.rotated(TAU * i / 8.0)
-		for tick in 100:
+		for tick in 200:
 			_steer(_flat() + way * 5.0)
-			_hero.input.jump_pressed = tick == 40
+			_hero.input.jump_pressed = tick % 40 == 39
 			await _tick()
 			if _fell_under():
 				await place(Vector2(corner.x, corner.z), NAN)
