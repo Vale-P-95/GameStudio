@@ -68,6 +68,10 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 - Sopracciglia di Cedar Deep, Narrows e Scrivenhold (22/12/2026): nella base il disegno era spostato rispetto al rilievo e restava un bordo chiaro. `scripts/head_from_base/brow_colour.py` colora il rilievo lungo il suo spigolo, senza toccare la texture.
 - Accessori dei nuovi look (22/12/2026): tre dei nove concept sono in 3D e montati sul loro outfit: cappuccio di Cedar Deep (`acc_cedar_cowl`), cappello cerato di Narrows (`acc_narrows_hat`), cartella di Scrivenhold (`acc_scriven_case`). Metodo D-051, texture 4K. Prova: `production/qa/evidence/wren-look-nuovi/04-tre-accessori-in-gioco.jpg`. Gli altri sei restano concept finchè Valerio non ha visto questi (`assets/art/concept/characters/wren/accessori/`).
 
+## Nuovi vestiti di base (23/12/2026, approvati)
+
+Il cappotto chiaro di base non convince Valerio, che chiede alternative che non falsino le proporzioni del corpo. Sei proposte aderenti, senza volumi su busto e spalle e con le gambe libere, in due tavole: `assets/art/concept/characters/wren/vestiti-base/`. 1 giacca corta ocra, 2 farsetto allacciato, 3 tunica incrociata, 4 maglione con imbracatura, 5 giacca con due code, 6 casacca da palude. Valerio le ha approvate entrambe (23/12) e vuole il 3D da zero: proporzioni e struttura in [wren-proporzioni-nuovo-3d.md](wren-proporzioni-nuovo-3d.md). Il cappotto attuale resta come provvisorio.
+
 ## Modelli 3D dai concept (21/12/2026, sostituiscono quelli da script)
 
 Valerio ha giudicato "orrendi" i pezzi costruiti via script. Armi, outfit e oggetti rapidi si rifanno con il metodo delle creature approvate (regola qualità 3D):
