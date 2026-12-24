@@ -52,27 +52,61 @@ def arch(x, z, cave):
 
 
 def strata(x, z):
-    t = z + 1.3 * n3(Vector((x / 11, z / 5, 0)), 1.0, 6.0)
-    base = (CREAM, SALMON, CREAM, CREAM, RED, SALMON)[int(t * .75) % 6]
+    t = (z + 1.3 * n3(Vector((x / 11, z / 5, 0)), 1.0, 6.0)) * .75 + 12.0
+    bands = (CREAM, SALMON, CREAM, CREAM, RED, SALMON)
+    f = min(1.0, max(0.0, (t % 1.0 - .7) / .3))                 # passaggio morbido fra gli strati, senza scalini
+    base = tuple(lerp(a, b, f) for a, b in zip(bands[int(t) % 6], bands[(int(t) + 1) % 6]))
     crack = max(0.0, 1.0 - abs(n3(Vector((x / 2.6, z / 11, 0)), 1.0, 12.0)) * 9.0)      # fessure verticali
     shade = -.34 * crack + .90 + .14 * n3(Vector((x / 2.3, z / 2.3, 0)), 1.0, 9.0)
     return tuple(min(1, c * shade) for c in base)
 
 
+def levels(top, counts):
+    """Quote di una colonna della parete: i due ripiani cadono sempre su una riga, cosi' il bordo e' dritto."""
+    out = []
+    edges = (-1.2, FLOOR1 - .04, FLOOR1 + .04, FLOOR2 - .04, FLOOR2 + .04, max(top, FLOOR2 + .05))
+    for (a, b), n in zip(zip(edges, edges[1:]), counts):
+        out += [a + (b - a) * k / n for k in range(n)]
+    out.append(edges[-1])
+    return [min(z, top) for z in out]
+
+
+def snap(x, z, step):
+    """Sposta il punto sul profilo dell'arco piu' vicino (bocca, fondo, ghiera): bocche tonde, non a gradini."""
+    for cave in CAVES:
+        inside = arch(x, z, cave)
+        for iso in (0.0, .28, -.62, -.36):
+            if abs(inside - iso) < step:
+                e = .02
+                gx = (arch(x + e, z, cave) - arch(x - e, z, cave)) / (2 * e)
+                gz = (arch(x, z + e, cave) - arch(x, z - e, cave)) / (2 * e)
+                g = gx * gx + gz * gz
+                if g > .1 and z > cave[1] + step:
+                    return x - (inside - iso) * gx / g, z - (inside - iso) * gz / g, cave, iso
+    return x, z, None, None
+
+
 def rock_wall(mb, R):
-    nx, nz = ((184, 66), (78, 30), (32, 12))[LOD]
+    nx = (248, 96, 36)[LOD]
+    counts = ((34, 1, 26, 1, 30), (13, 1, 10, 1, 12), (5, 1, 4, 1, 5))[LOD]
+    nz = sum(counts)
     stone_r = STONES[13]
     pts, cols, us = [], [], []
     for j in range(nz + 1):
         for i in range(nx + 1):
             x = -HALF + 2 * HALF * i / nx
             top = crest(x)
-            z = -1.2 + (top + 1.2) * j / nz
+            z = levels(top, counts)[j]
+            iso = cave_at = None
+            if 0 < j < nz and abs(z - FLOOR1) > .1 and abs(z - FLOOR2) > .1:
+                x, z, cave_at, iso = snap(x, z, .55 * 2 * HALF / nx)
             y = front(x, z)
             col = strata(x, z)
             for cave in CAVES:
                 inside = arch(x, z, cave)
-                if inside > 0 and z < top - .4:
+                if cave is cave_at:
+                    inside = iso                                      # sul profilo: niente errori di arrotondamento
+                if inside > 1e-4 and z < top - .4:
                     deep = min(1.0, inside / .28)
                     y = front(cave[0], cave[1] + 1.0) + 3.4 * deep
                     glow = (1.0, .50, .18) if cave[4] else (.10, .065, .055)
@@ -83,9 +117,10 @@ def rock_wall(mb, R):
                     k = min(1.0, inside / .5)
                     col = tuple(a * (1 - k) * .45 + b * k for a, b in zip(col, glow))
                     break
-                if inside > -.62 and z >= cave[1] - .05:           # la ghiera chiara attorno all'arco
-                    y -= .55
-                    col = tuple(min(1, c * 1.10) for c in CREAM)
+                if inside > -.62 and z >= cave[1] - .05:           # la ghiera chiara attorno all'arco, smussata
+                    ramp = min(1.0, (inside + .62) / .26)
+                    y -= .55 * ramp
+                    col = tuple(lerp(a, min(1, b * 1.10), ramp) for a, b in zip(col, CREAM))
             pts.append(Vector((x, y, z)))
             cols.append(col)
             us.append(uv(stone_r, tri_wave(x / 5.5), tri_wave((z + y * .4) / 5.5)))

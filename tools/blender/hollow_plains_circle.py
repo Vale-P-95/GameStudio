@@ -12,7 +12,7 @@ _src = open(f"{HERE}/hollow_plains_entry.py", encoding="utf-8").read()
 exec(compile(_src[:_src.index("\n# nome: (funzione")], "hollow_plains_entry.py", "exec"), globals())
 
 # nome: (altezza, larghezza, spessore, inclinazione, punta che pende)
-STONES_SPEC = {"menhir_a": (6.2, 1.7, 1.0, .04, .25), "menhir_b": (5.0, 1.9, .9, -.07, -.3), "menhir_c": (4.2, 1.5, 1.1, .11, .15)}
+STONES_SPEC = {"menhir_a": (6.2, 2.5, 1.45, .03, .2), "menhir_b": (5.2, 2.7, 1.35, -.05, -.22), "menhir_c": (4.4, 2.2, 1.55, .08, .12)}
 
 
 def menhir(mb, R, high, wide, thick, tilt, hook):
