@@ -149,6 +149,7 @@ func _build_level_content() -> void:
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
 	RottenBoard.build(objects, layout.data.get("rotten_boards", []), LAYER_PLAYER_BODY)
+	_build_machines()
 	for pool: Dictionary in layout.data.get("pools", []):
 		_add_pool(pool)
 	_add_land_bed()
@@ -182,6 +183,21 @@ func _add_pool(pool: Dictionary) -> void:
 func _add_house_spirit() -> void:
 	var at := Vector3(DOMOVOJ_SPOT.x, height_at(DOMOVOJ_SPOT.x, DOMOVOJ_SPOT.y), DOMOVOJ_SPOT.y)
 	add_child(LittleDweller.create("domovoj", at, -45.0))
+
+
+## The great machines of the plains (the sail wagon), where the zone files place them. "to" is
+## where a wagon rolls to, as an [x, z] offset on the ground.
+func _build_machines() -> void:
+	for spot: Dictionary in layout.data.get("machines", []):
+		var machine := Machine.create(spot["kind"], spot["key"])
+		var x := float(spot["x"])
+		var z := float(spot["z"])
+		var to: Array = spot.get("to", [0.0, 0.0])
+		var rise := height_at(x + float(to[0]), z + float(to[1])) - height_at(x, z)
+		machine.position = Vector3(x, height_at(x, z), z)
+		machine.rotation.y = deg_to_rad(float(spot["yaw"]))
+		machine.destination = Vector3(float(to[0]), rise, float(to[1]))
+		add_child(machine)
 
 
 ## The wind over the dry grass, with crows far away: the plains have no theme yet.

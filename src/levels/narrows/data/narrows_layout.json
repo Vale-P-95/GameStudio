@@ -651,7 +651,7 @@
    "z": -6.0,
    "yaw": 20.0,
    "zone": "boat",
-   "y": 9.74
+   "y": 10.02
   },
   {
    "k": "coast_rowboat",
@@ -1437,15 +1437,6 @@
    "y": 10.22
   },
   {
-   "k": "coast_fallen_light",
-   "x": -49.5,
-   "z": -27.0,
-   "yaw": 62.0,
-   "zone": "shore",
-   "y": 9.69,
-   "s": 1.1
-  },
-  {
    "k": "coast_ruin_arch",
    "x": -40.0,
    "z": 50.0,
@@ -1506,15 +1497,6 @@
    "y": 9.58
   },
   {
-   "k": "coast_driftlog",
-   "x": -50.0,
-   "z": -18.0,
-   "yaw": -20.0,
-   "zone": "shore",
-   "y": 9.77,
-   "s": 1.15
-  },
-  {
    "k": "coast_driftroot",
    "x": -52.0,
    "z": 90.0,
@@ -1530,15 +1512,6 @@
    "zone": "shore",
    "y": 10.42,
    "s": 0.8
-  },
-  {
-   "k": "coast_driftroot",
-   "x": -55.0,
-   "z": -34.0,
-   "yaw": 70.0,
-   "zone": "shore",
-   "y": 10.32,
-   "s": 1.2
   },
   {
    "k": "coast_stump",
@@ -2349,15 +2322,6 @@
    "zone": "reef",
    "y": 8.83,
    "s": 1.49
-  },
-  {
-   "k": "mountain_gorge_rock_b",
-   "x": -43.2,
-   "z": 1.06,
-   "yaw": 276.8,
-   "zone": "reef",
-   "y": 7.51,
-   "s": 0.96
   },
   {
    "k": "mountain_gorge_rock_a",
@@ -4427,30 +4391,21 @@
   },
   {
    "k": "coast_thrift",
-   "x": -60.94,
-   "z": -20.83,
-   "yaw": 114.5,
-   "zone": "plants",
-   "y": 10.49,
-   "s": 0.77
-  },
-  {
-   "k": "coast_thrift",
    "x": -65.16,
    "z": 2.57,
    "yaw": 72.3,
    "zone": "plants",
-   "y": 10.4,
+   "y": 10.36,
    "s": 1.05
   },
   {
    "k": "coast_thrift",
-   "x": 29.81,
-   "z": 2.67,
-   "yaw": 149.0,
+   "x": -55.78,
+   "z": -18.44,
+   "yaw": 151.2,
    "zone": "plants",
-   "y": 10.56,
-   "s": 0.73
+   "y": 10.33,
+   "s": 0.99
   },
   {
    "k": "coast_thrift",
@@ -4580,15 +4535,6 @@
   },
   {
    "k": "coast_thrift",
-   "x": -64.3,
-   "z": -23.57,
-   "yaw": 229.4,
-   "zone": "plants",
-   "y": 10.73,
-   "s": 1.12
-  },
-  {
-   "k": "coast_thrift",
    "x": 55.37,
    "z": 104.08,
    "yaw": 255.8,
@@ -4598,20 +4544,11 @@
   },
   {
    "k": "coast_thrift",
-   "x": -61.53,
-   "z": -27.36,
-   "yaw": 206.9,
-   "zone": "plants",
-   "y": 10.54,
-   "s": 1.08
-  },
-  {
-   "k": "coast_thrift",
    "x": -52.62,
    "z": -42.18,
    "yaw": 319.0,
    "zone": "plants",
-   "y": 10.4,
+   "y": 10.37,
    "s": 0.92
   },
   {
@@ -4739,15 +4676,6 @@
    "zone": "plants",
    "y": 10.32,
    "s": 1.17
-  },
-  {
-   "k": "coast_thrift",
-   "x": 53.77,
-   "z": 99.62,
-   "yaw": 74.6,
-   "zone": "plants",
-   "y": 11.93,
-   "s": 1.18
   },
   {
    "k": "coast_thrift",
@@ -5165,15 +5093,6 @@
   },
   {
    "k": "coast_succulent",
-   "x": -49.41,
-   "z": 78.65,
-   "yaw": 335.1,
-   "zone": "plants",
-   "y": 10.39,
-   "s": 0.86
-  },
-  {
-   "k": "coast_succulent",
    "x": 47.25,
    "z": 73.77,
    "yaw": 324.0,
@@ -5360,15 +5279,6 @@
    "zone": "plants",
    "y": 11.76,
    "s": 1.13
-  },
-  {
-   "k": "coast_succulent",
-   "x": 58.36,
-   "z": 129.72,
-   "yaw": 66.1,
-   "zone": "plants",
-   "y": 11.16,
-   "s": 1.1
   },
   {
    "k": "coast_succulent",
@@ -6096,7 +6006,7 @@
    "z": -39.17,
    "yaw": 39.2,
    "zone": "plants",
-   "y": 10.36,
+   "y": 10.34,
    "s": 0.83
   },
   {
@@ -6240,7 +6150,7 @@
    "z": -3.4,
    "yaw": 89.5,
    "zone": "plants",
-   "y": 9.77,
+   "y": 9.94,
    "s": 1.06
   },
   {
@@ -6267,7 +6177,7 @@
    "z": -0.82,
    "yaw": 358.6,
    "zone": "plants",
-   "y": 9.9,
+   "y": 10.34,
    "s": 0.76
   },
   {
@@ -6321,7 +6231,7 @@
    "z": -13.18,
    "yaw": 72.8,
    "zone": "plants",
-   "y": 9.87,
+   "y": 10.06,
    "s": 0.79
   },
   {
@@ -6332,24 +6242,6 @@
    "zone": "plants",
    "y": 10.13,
    "s": 1.1
-  },
-  {
-   "k": "coast_kelp",
-   "x": -63.48,
-   "z": -4.95,
-   "yaw": 180.2,
-   "zone": "plants",
-   "y": 9.94,
-   "s": 1.32
-  },
-  {
-   "k": "coast_kelp",
-   "x": -64.98,
-   "z": -6.14,
-   "yaw": 14.5,
-   "zone": "plants",
-   "y": 9.9,
-   "s": 1.2
   },
   {
    "k": "coast_kelp",
@@ -6413,15 +6305,6 @@
    "zone": "plants",
    "y": 9.83,
    "s": 1.29
-  },
-  {
-   "k": "coast_kelp",
-   "x": -57.87,
-   "z": -19.73,
-   "yaw": 203.6,
-   "zone": "plants",
-   "y": 10.34,
-   "s": 0.78
   },
   {
    "k": "coast_kelp",
@@ -6816,7 +6699,7 @@
    "z": -2.45,
    "yaw": 237.3,
    "zone": "plants",
-   "y": 9.76,
+   "y": 10.34,
    "s": 0.72
   },
   {
@@ -6888,7 +6771,7 @@
    "z": 3.2,
    "yaw": 215.4,
    "zone": "plants",
-   "y": 9.92,
+   "y": 10.09,
    "s": 1.0
   },
   {
@@ -6992,15 +6875,6 @@
   },
   {
    "k": "coast_corals",
-   "x": -63.64,
-   "z": -14.34,
-   "yaw": 167.6,
-   "zone": "plants",
-   "y": 9.84,
-   "s": 0.87
-  },
-  {
-   "k": "coast_corals",
    "x": 46.45,
    "z": 133.66,
    "yaw": 213.5,
@@ -7014,7 +6888,7 @@
    "z": -30.28,
    "yaw": 222.9,
    "zone": "plants",
-   "y": 10.07,
+   "y": 10.17,
    "s": 0.76
   },
   {
@@ -7025,15 +6899,6 @@
    "zone": "plants",
    "y": 10.21,
    "s": 0.98
-  },
-  {
-   "k": "coast_corals",
-   "x": -65.98,
-   "z": -13.29,
-   "yaw": 355.5,
-   "zone": "plants",
-   "y": 9.76,
-   "s": 1.08
   },
   {
    "k": "coast_corals",
@@ -7109,12 +6974,12 @@
   },
   {
    "k": "coast_anemones",
-   "x": -58.96,
-   "z": -6.14,
-   "yaw": 264.5,
+   "x": 34.37,
+   "z": 44.47,
+   "yaw": 200.5,
    "zone": "plants",
-   "y": 9.77,
-   "s": 0.92
+   "y": 9.63,
+   "s": 0.8
   },
   {
    "k": "coast_anemones",
@@ -7208,12 +7073,12 @@
   },
   {
    "k": "coast_anemones",
-   "x": -67.0,
-   "z": -1.63,
-   "yaw": 19.0,
+   "x": -49.82,
+   "z": 37.71,
+   "yaw": 166.3,
    "zone": "plants",
-   "y": 9.8,
-   "s": 0.79
+   "y": 9.92,
+   "s": 1.16
   },
   {
    "k": "coast_anemones",
@@ -7289,12 +7154,12 @@
   },
   {
    "k": "coast_anemones",
-   "x": -56.94,
-   "z": -0.36,
-   "yaw": 188.0,
+   "x": 20.17,
+   "z": 34.56,
+   "yaw": 132.8,
    "zone": "plants",
-   "y": 9.75,
-   "s": 1.08
+   "y": 9.93,
+   "s": 0.95
   },
   {
    "k": "coast_anemones",
@@ -7361,57 +7226,497 @@
   },
   {
    "k": "coast_anemones",
-   "x": -53.9,
-   "z": -2.07,
-   "yaw": 119.7,
+   "x": 18.53,
+   "z": -43.72,
+   "yaw": 206.5,
    "zone": "plants",
-   "y": 9.87,
-   "s": 1.01
+   "y": 9.55,
+   "s": 1.05
   },
   {
    "k": "coast_anemones",
-   "x": -43.72,
-   "z": 54.13,
-   "yaw": 325.2,
+   "x": 25.79,
+   "z": 21.95,
+   "yaw": 307.3,
    "zone": "plants",
-   "y": 9.94,
-   "s": 0.99
-  },
-  {
-   "k": "coast_anemones",
-   "x": -64.3,
-   "z": -7.52,
-   "yaw": 350.0,
-   "zone": "plants",
-   "y": 9.92,
+   "y": 10.0,
    "s": 0.86
   },
   {
    "k": "coast_anemones",
-   "x": -39.98,
-   "z": -57.77,
-   "yaw": 222.6,
+   "x": -34.29,
+   "z": 55.08,
+   "yaw": 337.5,
    "zone": "plants",
-   "y": 9.94,
-   "s": 1.1
+   "y": 9.81,
+   "s": 0.92
   },
   {
    "k": "coast_anemones",
-   "x": 21.96,
-   "z": 97.69,
-   "yaw": 331.9,
+   "x": 14.63,
+   "z": 88.02,
+   "yaw": 114.7,
    "zone": "plants",
-   "y": 9.78,
-   "s": 1.09
+   "y": 9.63,
+   "s": 1.04
   },
   {
    "k": "coast_anemones",
-   "x": -62.79,
-   "z": -2.76,
-   "yaw": 116.2,
+   "x": -44.0,
+   "z": -26.79,
+   "yaw": 101.0,
    "zone": "plants",
-   "y": 9.79,
-   "s": 1.17
+   "y": 9.7,
+   "s": 1.02
+  },
+  {
+   "k": "coast_anemones",
+   "x": 22.66,
+   "z": -67.26,
+   "yaw": 286.4,
+   "zone": "plants",
+   "y": 9.95,
+   "s": 0.75
+  },
+  {
+   "k": "coast_stilt_house_a",
+   "x": -48.2,
+   "z": -10.5,
+   "yaw": -90.0,
+   "zone": "farshore",
+   "y": 10.0
+  },
+  {
+   "k": "coast_stilt_house_b",
+   "x": -48.2,
+   "z": -21.5,
+   "yaw": -90.0,
+   "zone": "farshore",
+   "y": 10.0
+  },
+  {
+   "k": "coast_stilt_house_a",
+   "x": -45.2,
+   "z": -38.5,
+   "yaw": -90.0,
+   "zone": "farshore",
+   "y": 10.0
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -55.0,
+   "z": -2.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -55.0,
+   "z": -6.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -55.0,
+   "z": -10.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -55.0,
+   "z": -14.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -55.0,
+   "z": -18.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -55.0,
+   "z": -22.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -55.0,
+   "z": -26.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -51.8,
+   "z": -34.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "marsh_pier_4",
+   "x": -51.8,
+   "z": -38.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.86
+  },
+  {
+   "k": "coast_salt_pans_a",
+   "x": -59.6,
+   "z": -11.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_salt_pans_b",
+   "x": -59.6,
+   "z": -18.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_salt_pans_a",
+   "x": -59.6,
+   "z": -25.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_salt_pans_b",
+   "x": -64.3,
+   "z": -9.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_salt_pans_a",
+   "x": -64.3,
+   "z": -16.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_salt_mats",
+   "x": -58.6,
+   "z": -3.0,
+   "yaw": 20.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_awning",
+   "x": -63.5,
+   "z": -1.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_sea_chest",
+   "x": -63.0,
+   "z": -2.8,
+   "yaw": 70.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_jar_cluster",
+   "x": -60.8,
+   "z": 0.6,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "basket",
+   "x": -57.6,
+   "z": -21.6,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "barrel",
+   "x": -57.2,
+   "z": -7.4,
+   "yaw": 40.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "sack_pile",
+   "x": -62.0,
+   "z": -3.4,
+   "yaw": 10.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "marsh_net_rack",
+   "x": -59.0,
+   "z": 3.6,
+   "yaw": 80.0,
+   "zone": "farshore",
+   "y": 9.98
+  },
+  {
+   "k": "coast_drying_rack",
+   "x": -53.0,
+   "z": -14.8,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "marsh_fish_traps",
+   "x": -57.6,
+   "z": -30.4,
+   "yaw": 30.0,
+   "zone": "farshore",
+   "y": 10.09
+  },
+  {
+   "k": "marsh_lamp_post",
+   "x": -57.0,
+   "z": -0.4,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "marsh_lamp_post",
+   "x": -57.0,
+   "z": -29.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "marsh_mooring_post",
+   "x": -51.0,
+   "z": -3.0,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.64
+  },
+  {
+   "k": "coast_far_winch",
+   "x": -63.2,
+   "z": -22.8,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_restnook",
+   "x": -50.0,
+   "z": -44.5,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.41
+  },
+  {
+   "k": "coast_far_laundry",
+   "x": -53.8,
+   "z": -44.6,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.33
+  },
+  {
+   "k": "coast_far_landing",
+   "x": -47.6,
+   "z": -2.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.0
+  },
+  {
+   "k": "coast_rowboat_teal",
+   "x": -45.0,
+   "z": -0.4,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 9.8
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -56.6,
+   "z": -5.4,
+   "yaw": 20.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -56.4,
+   "z": -3.2,
+   "yaw": 130.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -60.4,
+   "z": -32.8,
+   "yaw": 250.0,
+   "zone": "farshore",
+   "y": 10.59
+  },
+  {
+   "k": "coast_far_samphire",
+   "x": -57.0,
+   "z": -33.0,
+   "yaw": 80.0,
+   "zone": "farshore",
+   "y": 10.35
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -59.0,
+   "z": 1.6,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -61.0,
+   "z": 4.6,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.17
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -53.2,
+   "z": -28.8,
+   "yaw": 40.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -46.0,
+   "z": -47.4,
+   "yaw": 170.0,
+   "zone": "farshore",
+   "y": 9.99
+  },
+  {
+   "k": "coast_far_marram",
+   "x": -56.6,
+   "z": -37.0,
+   "yaw": 10.0,
+   "zone": "farshore",
+   "y": 10.48
+  },
+  {
+   "k": "coast_far_barnacles",
+   "x": -47.0,
+   "z": -16.0,
+   "yaw": 30.0,
+   "zone": "farshore",
+   "y": 9.61
+  },
+  {
+   "k": "coast_far_barnacles",
+   "x": -46.2,
+   "z": -30.6,
+   "yaw": 200.0,
+   "zone": "farshore",
+   "y": 9.98
+  },
+  {
+   "k": "coast_far_mossrock",
+   "x": -52.6,
+   "z": -49.4,
+   "yaw": 60.0,
+   "zone": "farshore",
+   "y": 10.47
+  },
+  {
+   "k": "coast_far_mossrock",
+   "x": -66.4,
+   "z": 3.0,
+   "yaw": 300.0,
+   "zone": "farshore",
+   "y": 10.42
+  },
+  {
+   "k": "coast_far_fernrock",
+   "x": -66.4,
+   "z": -3.8,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.24
+  },
+  {
+   "k": "coast_far_herbbed",
+   "x": -53.0,
+   "z": -46.8,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.35
+  },
+  {
+   "k": "coast_far_lemonpot",
+   "x": -53.2,
+   "z": -40.6,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.36
+  },
+  {
+   "k": "coast_far_bougain",
+   "x": -57.2,
+   "z": 3.4,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 9.95
+  },
+  {
+   "k": "coast_far_ivybeam",
+   "x": -56.6,
+   "z": -40.0,
+   "yaw": 90.0,
+   "zone": "farshore",
+   "y": 10.5
+  },
+  {
+   "k": "coast_far_rosemary",
+   "x": -61.4,
+   "z": 2.4,
+   "yaw": 0.0,
+   "zone": "farshore",
+   "y": 10.3
+  },
+  {
+   "k": "coast_far_rosemary",
+   "x": -53.4,
+   "z": -36.6,
+   "yaw": 120.0,
+   "zone": "farshore",
+   "y": 10.36
   }
  ],
  "decks": [
@@ -8194,6 +8499,62 @@
    "#FFB058",
    3.0,
    11.0
+  ],
+  [
+   -49.800000000000004,
+   -10.5,
+   4.84,
+   "#FFB058",
+   2.6,
+   9.0
+  ],
+  [
+   -49.800000000000004,
+   -21.5,
+   4.29,
+   "#FFB058",
+   2.6,
+   9.0
+  ],
+  [
+   -46.800000000000004,
+   -38.5,
+   4.16,
+   "#FFB058",
+   2.6,
+   9.0
+  ],
+  [
+   -57.0,
+   -0.4,
+   2.3,
+   "#FFB058",
+   2.2,
+   8.0
+  ],
+  [
+   -57.0,
+   -29.0,
+   2.3,
+   "#FFB058",
+   2.2,
+   8.0
+  ],
+  [
+   -50.0,
+   -44.5,
+   2.4,
+   "#FFB058",
+   1.8,
+   6.0
+  ],
+  [
+   -47.6,
+   -2.0,
+   3.45,
+   "#FFB058",
+   2.0,
+   7.0
   ]
  ],
  "fires": [
@@ -11466,6 +11827,14 @@
    ]
   ]
  },
+ "dry": [
+  [
+   -68.0,
+   -31.0,
+   -56.0,
+   1.0
+  ]
+ ],
  "trodden": [
   [
    49.0,
@@ -12569,6 +12938,48 @@
      -10.0
     ]
    ]
+  },
+  "farshore": {
+   "kind": "trail",
+   "length_m": 64,
+   "pts": [
+    [
+     -53.6,
+     22.5
+    ],
+    [
+     -51.2,
+     17.0
+    ],
+    [
+     -51.6,
+     13.0
+    ],
+    [
+     -54.0,
+     8.0
+    ],
+    [
+     -55.0,
+     0.0
+    ],
+    [
+     -55.0,
+     -27.0
+    ],
+    [
+     -52.4,
+     -31.0
+    ],
+    [
+     -51.8,
+     -36.0
+    ],
+    [
+     -51.8,
+     -40.0
+    ]
+   ]
   }
  },
  "pois": [
@@ -12811,6 +13222,36 @@
    "lore": [],
    "note": "Il planetario delle maree e il cannocchiale sullo stretto",
    "y": 45.09
+  },
+  {
+   "id": "N15",
+   "name": "Salt Pans",
+   "zone": "Windward Shore",
+   "phase": "L",
+   "kind": "vista",
+   "x": -56.6,
+   "z": -13.0,
+   "r": 5,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Le saline della riva di Dorric: il sale per il pesce",
+   "y": 10.36
+  },
+  {
+   "id": "N16",
+   "name": "Stilt Houses",
+   "zone": "Windward Shore",
+   "phase": "L",
+   "kind": "rest",
+   "x": -55.0,
+   "z": -22.0,
+   "r": 4,
+   "quests": [],
+   "dialogue": [],
+   "lore": [],
+   "note": "Riposo sul pontile fra le case sull'acqua, di fronte al porto",
+   "y": 10.36
   }
  ],
  "inkwells": [],

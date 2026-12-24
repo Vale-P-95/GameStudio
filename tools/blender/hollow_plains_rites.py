@@ -551,10 +551,10 @@ def cushion(mb, R, c, w, d, th, tint, patch_tint, rot):
 
 
 def cushions_sacks(mb, R):
-    sack(mb, R, (-.62, .06, 0), .29, .25, .98, (.96, .70, .36), MADDER, yaw=.1)
+    sack(mb, R, (-.62, .06, 0), .29, .25, .98, (.74, .64, .46), MADDER, yaw=.1)
     sack(mb, R, (-.05, -.04, 0), .27, .24, .72, LINEN, MADDER, yaw=-.15, patches=1)
-    sack(mb, R, (.66, .18, 0), .27, .24, .86, (.70, .27, .11), SAND, yaw=-.35, patches=2, loop=True)
-    cushion(mb, R, (.33, -.40, .17), .66, .48, .28, (.78, .34, .13), LINEN,
+    sack(mb, R, (.66, .18, 0), .27, .24, .86, (.56, .40, .26), SAND, yaw=-.35, patches=2, loop=True)
+    cushion(mb, R, (.33, -.40, .17), .66, .48, .28, (.58, .28, .16), LINEN,
             Matrix.Rotation(.22, 4, 'Z') @ Matrix.Rotation(.20, 4, 'X'))
     rope(mb, R, (-.55, -.42, .02), (-.28, -.55, .02), r=.014)
     base_grass(mb, R, 1.02, .66, 15, (.14, .34))
