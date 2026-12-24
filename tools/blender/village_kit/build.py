@@ -58,16 +58,23 @@ LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'jo
 SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                                     # nato in parallelo agli oggetti della conca: tiene il seme con cui e' stato approvato
 exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), globals()); ALL.update(PROPS_N)   # oggetti di scena dei Narrows, in coda: i semi degli altri pezzi non cambiano
 exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), globals()); ALL.update(STORY)   # oggetti di storia delle tavole 209-221, sempre in coda
+exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
 ALL.update(PLACES)
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
     os.makedirs(f"{OUT}/{land(v)}/{v}", exist_ok=True)
     for lod in (0, 1, 2):
-        C = LodCfg(lod); DOORS.clear(); HANG.clear(); OPEN.clear(); SCARS.clear(); HOLES.clear(); COATS_.clear(); SKIP.clear(); mb, boxes = fn(random.Random(900+i*31)); (TALES[v](mb, random.Random(61+i)) if v in TALES else None); hang_up(mb, random.Random(7+i)); finish(mb); nb = line_backs(mb, v); print("FODERA", v, lod, nb) if nb else None; boxes = boxes+(clutter(mb, v, i, boxes[0], sides=(0, 2) if v.startswith('row_') else {'stables': (2, 3), 'joinery': (2,)}.get(v, (0, 1, 2, 3))) if v in LIVED else []); (None if v in CHANCERY or v in ARCHIVE or v in BARE else skirt(mb, random.Random(77+i), [q[:2] for q in boxes if len(q) == 2])); tidy(mb); o = mb.obj(v+("" if not lod else f"_LOD{lod}"), sc.collection); bpy.context.view_layer.update(); assert 'cobbles' in v or any(p.material_index == 1 for p in o.data.polygons), v
+        C = LodCfg(lod); DOORS.clear(); HANG.clear(); OPEN.clear(); SCARS.clear(); HOLES.clear(); COATS_.clear(); SKIP.clear(); MOVERS.clear(); mb, boxes = fn(random.Random(900+i*31)); (TALES[v](mb, random.Random(61+i)) if v in TALES else None); hang_up(mb, random.Random(7+i)); finish(mb); nb = line_backs(mb, v); print("FODERA", v, lod, nb) if nb else None; boxes = boxes+(clutter(mb, v, i, boxes[0], sides=(0, 2) if v.startswith('row_') else {'stables': (2, 3), 'joinery': (2,)}.get(v, (0, 1, 2, 3))) if v in LIVED else []); (None if v in CHANCERY or v in ARCHIVE or v in BARE else skirt(mb, random.Random(77+i), [q[:2] for q in boxes if len(q) == 2])); tidy(mb); o = mb.obj(v+("" if not lod else f"_LOD{lod}"), sc.collection); bpy.context.view_layer.update(); assert 'cobbles' in v or any(p.material_index == 1 for p in o.data.polygons), v
         export(o, f"{OUT}/{land(v)}/{v}/{v}{'' if not lod else f'_LOD{lod}'}.glb"); d = o.dimensions; e = stats.setdefault(v, {"tri": []}); e["tri"].append(tri(o.data)); e.setdefault("check", []).append(check(o.data))
         if lod == 0: e["misure"] = [round(d.x, 1), round(d.y, 1), round(max(c[2] for c in o.bound_box), 1)]
         o.hide_set(True)
+        if lod == 0 and MOVERS:                                                                      # coordinate Blender; perno relativo alla parte che la porta
+            e["parti"] = []
+            for name, pm, pos, axis, kind, lo, hi, parent in MOVERS:
+                tidy(pm); pn = f"{v}_part_{name}"; p_ = pm.obj(pn, sc.collection); bpy.context.view_layer.update(); export(p_, f"{OUT}/{land(v)}/{v}/{pn}.glb"); p_.hide_set(True)
+                base = next((m[2] for m in MOVERS if m[0] == parent), (0, 0, 0))
+                e["parti"].append({"file": pn+".glb", "pos": [round(a-b, 3) for a, b in zip(pos, base)], "asse": axis, "moto": kind, "corsa": [lo, hi], "tri": tri(p_.data), **({"su": parent} if parent else {})})
         if lod == 0 and DOORS:
             e["porte"] = []                                                                       # coordinate Blender: x, y, z e rotazione attorno a Z
             for k, (lf, pos, rot, w, h, *ap) in enumerate(DOORS): dn = f"{v}_door{k+1 if k else ''}"; d_ = lf.obj(dn, sc.collection); bpy.context.view_layer.update(); export(d_, f"{OUT}/{land(v)}/{v}/{dn}.glb"); d_.hide_set(True); e["porte"].append({"file": dn+".glb", "pos": pos, "rot_z": rot, "largh": w, "alt": h, "apri": ap[0] if ap else -70, **({"incl": ap[1]} if len(ap) > 1 else {}), "tri": tri(d_.data)})
