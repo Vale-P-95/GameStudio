@@ -66,6 +66,9 @@ const RIVER_LOOK := {
 	"threads": 1.0,
 	"flow": "cedar_run",
 }
+const SPRING_DEEP := Color("#1E5A66")
+const SPRING_SHALLOW := Color("#4FA3A0")
+const SPRING_VISIBLE_TO := 160.0
 const OBJECTS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_objects.json"
 ## Rope bridge of the kit and the span it is built for (m).
 const ROPE_BRIDGE := "forest_rope_bridge_18"
@@ -131,6 +134,7 @@ func _init() -> void:
 	# The trunks and the mist close the view long before.
 	shadow_distance = 140.0
 	start_preset = "cedar_morning"
+	gathering_path = "res://src/levels/cedar_deep/data/cedar_deep_gathering.json"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
@@ -140,6 +144,12 @@ func _init() -> void:
 	ground.path_ragged = 2.6
 	ground.path_threadbare = 0.45
 	ground.path_litter = 0.35
+
+
+## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
+func _build_environment() -> void:
+	CedarOutposts.merge_into(layout.data)
+	super._build_environment()
 
 
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
@@ -192,12 +202,14 @@ func _build_level_content() -> void:
 	# The barrels, carts and tools of the villages are the ones of the Hollow Plains kit.
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	kinds.merge(layout.data.get(CedarOutposts.KINDS_KEY, {}), true)
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	VillageLights.build(objects, layout.data, height_at)
 	_build_river()
+	_build_springs()
 	var walls := GorgeWalls.new()
 	walls.name = "GorgeWalls"
 	add_child(walls)
@@ -275,6 +287,33 @@ func _build_river() -> void:
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+
+
+## The still water of the springs of the outposts, a disc inside each stone rim.
+func _build_springs() -> void:
+	for spring: Array in layout.data.get("springs", []):
+		var disc := CylinderMesh.new()
+		disc.top_radius = float(spring[3])
+		disc.bottom_radius = disc.top_radius
+		disc.height = 0.02
+		disc.cap_bottom = false
+		disc.radial_segments = 32
+		var material := StorybookAtmosphere.make_water_material("river")
+		# A clear pool under the crowns: no march over the screen, the stones show through.
+		material.set_shader_parameter("deep_color", SPRING_DEEP)
+		material.set_shader_parameter("shallow_color", SPRING_SHALLOW)
+		material.set_shader_parameter("reflection_strength", 0.0)
+		material.set_shader_parameter("foam_strength", 0.0)
+		material.set_shader_parameter("shore_fade", 0.2)
+		material.set_shader_parameter("alpha_shallow", 0.6)
+		var water := MeshInstance3D.new()
+		water.name = "Spring"
+		water.mesh = disc
+		water.material_override = material
+		water.position = Vector3(float(spring[0]), float(spring[1]), float(spring[2]))
+		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		water.visibility_range_end = SPRING_VISIBLE_TO
+		add_child(water)
 
 
 ## The moving water of the sawmill and the mossy boulders around its step in the stream.

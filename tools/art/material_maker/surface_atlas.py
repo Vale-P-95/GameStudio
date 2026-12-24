@@ -22,9 +22,9 @@ LANDS = {
     "stillmere": {
         "timber": ("wood_salt", (124, 88, 60)),
         "paint": "paint_peeled",
-        "stone": ("rock_mountain", (146, 136, 116)),
+        "stone": ("hp_fieldstone", (146, 140, 124)),
         "lime": "hp_plaster",
-        "thatch": ("hp_thatch", (172, 138, 86)),
+        "thatch": ("hp_thatch", (176, 132, 80)),
         "moss": (92, 108, 48),
         "turf": (126, 134, 80),
     }
@@ -93,31 +93,41 @@ def main(source, surfaces, out_dir, land):
     timber_colour = rescale(timber[0], mean)
     # The painted boards keep the old brightness: the kit tints them with its own colours.
     # Their chips are calmed first, or every tint would turn them rust red.
-    calm = paint[0] + (paint[0].mean(-1, keepdims=True) - paint[0]) * 0.45
-    paint_colour = calm * (old(512, 0, 512, 4096).mean() / calm.mean())
+    light = paint[0].mean(-1, keepdims=True)
+    calm = 1 + np.clip(light / light.mean() - 1, -0.3, 0.12) * 0.35
+    paint_colour = np.repeat(calm, 3, -1) * old(512, 0, 512, 4096).mean()
     for colour, bumps, rows, picks in (
         (timber_colour, timber[1], (0, 256), (1, 6)),
         (paint_colour, paint[1], (512, 768), (2, 7)),
     ):
         first = joint_offset(colour, 256)
-        for y0, pick in zip(rows, picks):
+        for y0, pick, shift in zip(rows, picks, (0, 1360)):
             top = first + pick * 256
             put(
                 y0,
                 0,
-                wrapped(colour, top, 0, 256, 4096),
-                wrapped(bumps, top // factor, 0, 256 // factor, 4096 // factor),
+                wrapped(colour, top, shift, 256, 4096),
+                wrapped(bumps, top // factor, shift // factor, 256 // factor, 4096 // factor),
             )
 
-    # Stones: each cell is one face, cut from a different place of the rock.
+    # Stones: each cell is one rounded face of a painted field stone, mossy here and there.
+    from atlas_hollow_plains import stones  # imports this module, so not at the top
+
     name, mean = spec["stone"]
-    rock = Surface(surfaces, name).at(4096, 4096, factor)
+    field = Surface(surfaces, name)
+    boxes = stones(field, 16)
+    scale = field.albedo.width / 1024
     for k in range(16):
         y0, x0 = 1024 + (k // 8) * 512, (k % 8) * 512
         rng = np.random.default_rng(100 + k)
-        top, left = (int(v) * factor for v in rng.integers(0, 4096 // factor, 2))
-        colour = wrapped(rock[0], top, left, 512, 512)
-        bumps = wrapped(rock[1], top // factor, left // factor, 512 // factor, 512 // factor)
+        top, left, bottom, right = (int(v * scale) for v in boxes[k % len(boxes)])
+        inset_y, inset_x = (bottom - top) // 6, (right - left) // 6
+        box = (left + inset_x, top + inset_y, right - inset_x, bottom - inset_y)
+        cut = field.albedo.crop(box).resize((512, 512), Image.Resampling.LANCZOS)
+        colour = np.asarray(cut, np.float32) / 255
+        cut = field.normal.crop(box).resize((512 // factor,) * 2, Image.Resampling.LANCZOS)
+        bumps = np.asarray(cut, np.float32) / 127.5 - 1
+        colour = colour.mean((0, 1)) + (colour - colour.mean((0, 1))) * 0.55
         if k < 8:
             colour = rescale(colour, mean)
         else:  # tinted by the kit: neutral, as bright as before
@@ -125,7 +135,7 @@ def main(source, surfaces, out_dir, land):
             colour = colour * (old(y0, x0, 512, 512).mean() / colour.mean())
         height = None
         if k % 4 == 1:
-            colour, height = mossy(rng, colour, np.zeros((512, 512)), 0.7, spec["moss"])
+            colour, height = mossy(rng, colour, np.zeros((512, 512)), 0.95, spec["moss"])
         put(y0, x0, colour, bumps, height)
 
     # Daubed walls: the plaster surface, stained by the damp that climbs from the water.
@@ -148,14 +158,14 @@ def main(source, surfaces, out_dir, land):
 
     # Reed roof, weathered, with moss where the rain stays.
     name, mean = spec["thatch"]
-    reed = Surface(surfaces, name).at(1024, 1024, factor)
-    colour = np.tile(rescale(reed[0], mean), (1, 2, 1))
-    bumps = np.tile(reed[1], (1, 2, 1))
+    reed = Surface(surfaces, name).at(2048, 2048, factor)
+    colour = rescale(reed[0][:1024], mean)
+    bumps = reed[1][: 1024 // factor]
     rng = np.random.default_rng(11)
     grey = smooth(0.2, 0.9, band(rng, 1024, 2048, 130, 90))
-    colour = tone(colour, (128, 118, 100), grey * 0.35)
+    colour = tone(colour, (128, 118, 100), grey * 0.18)
     moss = smooth(0.95, 1.35, band(rng, 1024, 2048, 80, 50) + band(rng, 1024, 2048, 9, 14) * 0.6)
-    colour = tone(colour, spec["moss"], moss * 0.75)
+    colour = tone(colour, spec["moss"], moss * 0.45)
     put(3072, 0, colour, bumps, moss * 1.5)
 
     # Cut ends of the piles: the old rings, gone silver.
