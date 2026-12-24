@@ -70,7 +70,7 @@ Approvate 209, 210, 212, 213, 214, 216. Scartate 208, 211, 215, 217.
 
 ## Tavole a quattro viste e basi 3D
 
-Modello `seedream_5_5`, 2k, 16:9, 1,5 crediti, con il concept approvato come `image_references`. Basi `hunyuan3d_v3_1_image_to_3d`, PBR, 500.000 facce, `Normal`, 22 crediti, viste nell'ordine fronte, sinistra, retro, destra.
+Modello `seedream_5_5`, 2k, 16:9, 1,5 crediti, con il concept approvato come `image_references`. Basi `hunyuan3d_v3_1_image_to_3d`, PBR, 500.000 facce, `Normal`, 22 crediti, viste nell'ordine fronte, retro, sinistra, destra.
 
 | Creatura | Concept di riferimento (job) | Tavola (job) | Base 3D (job) |
 | --- | --- | --- | --- |
@@ -113,3 +113,7 @@ La rivelazione usata in gioco è di `mirelo_text_to_sfx_2`, 3 s (il take di seed
 ```text
 Video game one-shot, stylized storybook fantasy, no music, no voice. Four short soft puffs like candle wicks snuffing out in wet marsh air, falling in pitch; then a quick wet ink brush stroke racing away along the ground, a rising liquid swish; then a warm low wooden knock and a gentle breath of wind through dry reeds, settling to silence. Clear, restrained, clean ending.
 ```
+
+### Basi riuscite (24/12/2026)
+
+Viste convertite in JPG (qualità 94, circa 2 MB a creatura invece di 10) dopo due giri andati in timeout e rimborsati. Job riusciti, 22 crediti l'uno: donna_muschio `92d8ce9b-7958-46e2-acca-e0502d43c8fa`, domovoj `906a459b-a50b-44df-b3aa-a55470a87b51`, klabautermann `0b41f0c9-fa25-4e5a-997f-ad22c3f25dc2`. I job della tabella sopra sono falliti.

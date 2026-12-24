@@ -108,6 +108,9 @@ const BOARDWALK_LIFT := 0.35
 ## Softness of the edge of the sun's shadow. MEDIUM reads 8 points in a circle 2 wide, HIGH reads
 ## 16 in one 3 wide: 2.4 here gives the edge that HIGH had with 1.6, for half the readings.
 @export var sun_shadow_blur := 2.4
+## The grass parts where Wren and the creatures walk and rises again (MeadowSteps). Off until it
+## is measured on the reference PC.
+@export var grass_feels_steps := false
 ## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
 @export var shadow_distance: float = 190.0
 ## Light preset file of this land.
@@ -159,6 +162,9 @@ func _ready() -> void:
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	KitSurface.set_stone_tint(stone_tint)
+	# The marsh has its own walls, stones and reed roofs; the lands built on this one keep theirs.
+	if kit_atlas == "" and get_script() == StillmereWorld:
+		kit_atlas = "stillmere"
 	KitSurface.set_place_atlas(kit_atlas)
 	KitSurface.set_weather(kit_grime, kit_frost)
 	_build_environment()
@@ -185,6 +191,11 @@ func _ready() -> void:
 	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
+	if grass_feels_steps and not ground.grass.is_empty():
+		var steps := MeadowSteps.new()
+		steps.name = "MeadowSteps"
+		add_child(steps)
+		steps.setup(ground.grass, player)
 
 
 func _exit_tree() -> void:
