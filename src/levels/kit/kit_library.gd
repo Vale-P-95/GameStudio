@@ -158,7 +158,8 @@ static func _add_floe_surfaces(target: Mesh) -> void:
 			target.surface_set_material(i, _floe_material(plain.resource_name))
 
 
-## Bone and wood keep the thin sepia ink of the kit. No ink hull on slate and ice: on hard faceted blocks it opens at every edge and shows as broken strokes.
+## Bone and wood keep the thin sepia ink of the kit. No ink hull on slate and ice: on hard
+## faceted blocks it opens at every edge and shows as broken strokes.
 static func _floe_material(label: String) -> ShaderMaterial:
 	if _floe_materials.has(label):
 		return _floe_materials[label]
