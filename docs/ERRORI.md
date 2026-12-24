@@ -124,6 +124,15 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 10. **Mostrare ciò che il giocatore vedrà.** Video presi nel gioco, con clip e modello veri, prima a velocità normale e poi rallentati, con prima e dopo, dicendo cosa è ancora vecchio (E-68).
 11. **Ciò che Valerio nota va in un controllo automatico**, così non torna: scivolamento del piede, ginocchio, polso, pop-in. Il controllo non sostituisce l'occhio.
 
+## Strumenti provati e messi in cantina
+
+**Sculta (24/12/2026), modellazione 3D per AI senza Blender.** Esito: non lo adottiamo, ma Valerio vuole tenerlo da parte per qualcosa di specifico.
+
+- **Bene:** su un oggetto meccanico (carro a vela) la qualità è pari a Blender, con uno script più corto (circa 4.500 caratteri contro 7.200) ed esecuzione in meno di un secondo.
+- **Limiti:** la casa è venuta più piatta che in Blender; unire pezzi che si toccano perde le UV senza avvisare; non dipinge texture e non fa scheletri; non usa le nostre librerie di `village_kit`; è GPL, quindi non si copia il suo codice.
+- **Quando riprovarlo:** bozze veloci di meccanismi o pezzi a geometria precisa (ingranaggi, ruote, incastri) senza librerie nostre già pronte, o se una versione nuova risolve le UV.
+- **Scheda, misure, script e tavola:** [ricerche/sculta/README.md](ricerche/sculta/README.md).
+
 ## Know-how: animazioni del personaggio (stato al 23/12/2026)
 
 **Ordine di lavoro:** proporzioni contro il concept, pesi, scheletro in pose estreme, clip, transizioni nel motore, vestiti in movimento.
