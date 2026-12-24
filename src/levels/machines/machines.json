@@ -1,0 +1,531 @@
+{
+ "mountain_tip_bridge": {
+  "mode": "toggle",
+  "prompt": "UI.MACHINE.BRIDGE",
+  "control": [
+   4.9,
+   -1.55,
+   2.4
+  ],
+  "radius": 2.0,
+  "seconds": 2.5,
+  "states": [
+   {
+    "span": -20,
+    "lever": 0
+   },
+   {
+    "span": 0,
+    "lever": 45
+   }
+  ],
+  "solid": {
+   "span": [
+    [
+     [
+      -4.5,
+      -0.88,
+      -0.1
+     ],
+     [
+      4.5,
+      0.88,
+      0.03
+     ]
+    ],
+    [
+     [
+      -4.3,
+      -0.86,
+      0.03
+     ],
+     [
+      4.3,
+      -0.76,
+      0.85
+     ]
+    ],
+    [
+     [
+      -4.3,
+      0.76,
+      0.03
+     ],
+     [
+      4.3,
+      0.86,
+      0.85
+     ]
+    ]
+   ]
+  },
+  "parts": {
+   "span": {
+    "pos": [
+     0,
+     0,
+     2.4
+    ],
+    "axis": "y",
+    "move": "rot"
+   },
+   "lever": {
+    "pos": [
+     4.9,
+     -1.55,
+     2.6
+    ],
+    "axis": "y",
+    "move": "rot"
+   }
+  }
+ },
+ "hold_correcting_engine": {
+  "mode": "once",
+  "prompt": "UI.MACHINE.ENGINE",
+  "control": [
+   3.4,
+   1.3,
+   0
+  ],
+  "radius": 2.0,
+  "seconds": 6.0,
+  "states": [
+   {
+    "carriage": -2.6,
+    "wall": 0,
+    "wheel1": 0,
+    "wheel2": 0,
+    "wheel3": 0,
+    "wheel4": 0,
+    "brush_arm": 0,
+    "lens_arm": 0
+   },
+   {
+    "carriage": 2.6,
+    "wall": -2.9,
+    "wheel1": 931,
+    "wheel2": 931,
+    "wheel3": 931,
+    "wheel4": 931,
+    "brush_arm": 0,
+    "lens_arm": 35
+   }
+  ],
+  "swing": {
+   "brush_arm": 22
+  },
+  "solid": {
+   "wall": [
+    [
+     [
+      -1.8,
+      -0.21,
+      0
+     ],
+     [
+      1.8,
+      0.21,
+      2.9
+     ]
+    ]
+   ],
+   "carriage": [
+    [
+     [
+      -1.3,
+      -0.75,
+      0.3
+     ],
+     [
+      1.3,
+      0.75,
+      1.0
+     ]
+    ]
+   ]
+  },
+  "parts": {
+   "carriage": {
+    "pos": [
+     0,
+     0,
+     0.08
+    ],
+    "axis": "x",
+    "move": "slide"
+   },
+   "wheel1": {
+    "pos": [
+     -0.8,
+     -0.75,
+     0.31
+    ],
+    "axis": "y",
+    "move": "rot",
+    "on": "carriage"
+   },
+   "wheel2": {
+    "pos": [
+     0.8,
+     -0.75,
+     0.31
+    ],
+    "axis": "y",
+    "move": "rot",
+    "on": "carriage"
+   },
+   "wheel3": {
+    "pos": [
+     -0.8,
+     0.75,
+     0.31
+    ],
+    "axis": "y",
+    "move": "rot",
+    "on": "carriage"
+   },
+   "wheel4": {
+    "pos": [
+     0.8,
+     0.75,
+     0.31
+    ],
+    "axis": "y",
+    "move": "rot",
+    "on": "carriage"
+   },
+   "brush_arm": {
+    "pos": [
+     -0.72,
+     -0.42,
+     3.07
+    ],
+    "axis": "y",
+    "move": "rot",
+    "on": "carriage"
+   },
+   "lens_arm": {
+    "pos": [
+     -0.35,
+     -0.42,
+     3.02
+    ],
+    "axis": "z",
+    "move": "rot",
+    "on": "carriage"
+   },
+   "wall": {
+    "pos": [
+     -2.6,
+     -1.85,
+     0
+    ],
+    "axis": "z",
+    "move": "slide"
+   }
+  }
+ },
+ "hold_archive_carousel": {
+  "mode": "step",
+  "prompt": "UI.MACHINE.ARCHIVE",
+  "control": [
+   -0.35,
+   -3.7,
+   0
+  ],
+  "radius": 1.6,
+  "seconds": 1.6,
+  "step": {
+   "drum": 45,
+   "treadle": 360
+  },
+  "steps": 3,
+  "gives": {
+   "material": "paper",
+   "count": 4
+  },
+  "found": "UI.MACHINE.ARCHIVE_DRAWER",
+  "states": [
+   {}
+  ],
+  "parts": {
+   "drum": {
+    "pos": [
+     0,
+     0,
+     0.08
+    ],
+    "axis": "z",
+    "move": "rot"
+   },
+   "treadle": {
+    "pos": [
+     -0.35,
+     -3.05,
+     0.78
+    ],
+    "axis": "y",
+    "move": "rot"
+   }
+  }
+ },
+ "floe_sledge_house": {
+  "mode": "rest",
+  "refuge_id": "sledge_house",
+  "prompt": "",
+  "control": [
+   0.75,
+   -2.0,
+   0.6
+  ],
+  "radius": 2.2,
+  "seconds": 1.2,
+  "states": [
+   {
+    "door": 0
+   },
+   {
+    "door": -100
+   }
+  ],
+  "parts": {
+   "door": {
+    "pos": [
+     -1.29,
+     -1.07,
+     0.88
+    ],
+    "axis": "z",
+    "move": "rot"
+   }
+  }
+ },
+ "forest_listening_horn": {
+  "mode": "listen",
+  "prompt": "UI.MACHINE.HORN",
+  "control": [
+   1.55,
+   -2.3,
+   1.25
+  ],
+  "radius": 1.8,
+  "seconds": 3.0,
+  "states": [
+   {}
+  ],
+  "aim": "turntable",
+  "spin": {
+   "wheel": 720
+  },
+  "found": "UI.MACHINE.HORN_HEARD",
+  "nothing": "UI.MACHINE.HORN_SILENT",
+  "parts": {
+   "turntable": {
+    "pos": [
+     0,
+     0,
+     1.27
+    ],
+    "axis": "z",
+    "move": "rot"
+   },
+   "wheel": {
+    "pos": [
+     1.55,
+     -1.75,
+     2.1
+    ],
+    "axis": "y",
+    "move": "rot"
+   }
+  }
+ },
+ "coast_moon_mirror": {
+  "mode": "moon",
+  "prompt": "UI.MACHINE.MIRROR",
+  "control": [
+   0,
+   -3.0,
+   0
+  ],
+  "radius": 1.8,
+  "seconds": 3.5,
+  "states": [
+   {
+    "capstan": 0,
+    "turret": 0,
+    "dish": 0
+   },
+   {
+    "capstan": 360,
+    "turret": 60,
+    "dish": -25
+   }
+  ],
+  "light": [
+   0,
+   -0.6,
+   3.7
+  ],
+  "found": "UI.MACHINE.MIRROR_LIT",
+  "nothing": "UI.MACHINE.MIRROR_DAY",
+  "parts": {
+   "capstan": {
+    "pos": [
+     0,
+     0,
+     0.93
+    ],
+    "axis": "z",
+    "move": "rot"
+   },
+   "turret": {
+    "pos": [
+     0,
+     0,
+     0.22
+    ],
+    "axis": "z",
+    "move": "rot",
+    "on": "capstan"
+   },
+   "dish": {
+    "pos": [
+     0,
+     0,
+     2.55
+    ],
+    "axis": "x",
+    "move": "rot",
+    "on": "turret"
+   }
+  }
+ },
+ "marsh_stilt_dredger": {
+  "mode": "harvest",
+  "prompt": "UI.MACHINE.DREDGER",
+  "control": [
+   1.4,
+   -0.55,
+   3.65
+  ],
+  "radius": 1.1,
+  "seconds": 2.0,
+  "states": [
+   {
+    "boom": 0,
+    "crank": 0
+   },
+   {
+    "boom": 22,
+    "crank": 720
+   }
+  ],
+  "gives": {
+   "material": "clay",
+   "count": 3
+  },
+  "found": "UI.MACHINE.DREDGER_HAUL",
+  "nothing": "UI.MACHINE.DREDGER_EMPTY",
+  "parts": {
+   "crank": {
+    "pos": [
+     1.95,
+     -0.55,
+     4.15
+    ],
+    "axis": "x",
+    "move": "rot"
+   },
+   "boom": {
+    "pos": [
+     0,
+     -1.35,
+     3.95
+    ],
+    "axis": "x",
+    "move": "rot"
+   }
+  }
+ },
+ "field_wind_wagon": {
+  "mode": "ride",
+  "prompt": "UI.MACHINE.WAGON",
+  "control": [
+   -2.4,
+   0,
+   1.75
+  ],
+  "radius": 1.2,
+  "speed": 5.0,
+  "seconds": 1.5,
+  "states": [
+   {
+    "sail": 0,
+    "tiller": 0
+   },
+   {
+    "sail": 25,
+    "tiller": -12
+   }
+  ],
+  "wheel_radius": 0.95,
+  "parts": {
+   "sail": {
+    "pos": [
+     0.62,
+     0,
+     1.05
+    ],
+    "axis": "z",
+    "move": "rot"
+   },
+   "wheel1": {
+    "pos": [
+     -2.0,
+     -1.62,
+     0.95
+    ],
+    "axis": "y",
+    "move": "rot"
+   },
+   "wheel2": {
+    "pos": [
+     2.0,
+     -1.62,
+     0.95
+    ],
+    "axis": "y",
+    "move": "rot"
+   },
+   "wheel3": {
+    "pos": [
+     -2.0,
+     1.62,
+     0.95
+    ],
+    "axis": "y",
+    "move": "rot"
+   },
+   "wheel4": {
+    "pos": [
+     2.0,
+     1.62,
+     0.95
+    ],
+    "axis": "y",
+    "move": "rot"
+   },
+   "tiller": {
+    "pos": [
+     -2.75,
+     0,
+     1.8
+    ],
+    "axis": "z",
+    "move": "rot"
+   }
+  }
+ }
+}

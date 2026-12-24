@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/test_range/test_range.tscn" id="1_range"]
+[ext_resource type="Script" path="res://src/levels/test_range/loadout_override.gd" id="2_loadout"]
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="3_weapon"]
+[ext_resource type="Resource" path="res://src/resources/weapons/binder_mallet.tres" id="4_maul"]
+[ext_resource type="Resource" path="res://src/resources/weapons/threshing_flail.tres" id="5_flail"]
+[ext_resource type="Resource" path="res://src/resources/weapons/fishers_hook.tres" id="6_hook"]
+[ext_resource type="Resource" path="res://src/resources/weapons/binder_awl.tres" id="7_twin"]
+[ext_resource type="Resource" path="res://src/resources/weapons/hunting_crossbow.tres" id="8_crossbow"]
+
+[node name="WeaponRange" instance=ExtResource("1_range")]
+
+[node name="LoadoutOverride" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("2_loadout")
+player = NodePath("../Player")
+melee_weapons = Array[ExtResource("3_weapon")]([ExtResource("4_maul"), ExtResource("5_flail"), ExtResource("6_hook"), ExtResource("7_twin"), ExtResource("8_crossbow")])

@@ -15,3 +15,6 @@ extends Resource
 @export var albedo: Texture2D
 ## How much of the wear covers the coat (white = all), same layout.
 @export var mask: Texture2D
+## The same wear on the unrolled body (second UV of the clothes: angle around the body, height),
+## one picture for every outfit. Colour, and in the alpha how much of it covers the cloth.
+@export var unrolled: Texture2D
