@@ -392,8 +392,12 @@ def quarters(p):
             p.put(houses[(i + 2 * row) % 4], x, z, yaw, 12.8)
     for x, z, k, yaw in ((38, -16, "vat_stone", 0), (43, -16, "vat_stone", 0), (48, -16.5, "vat_wood", 20), (38, -21, "rack", 0), (41, -21, "rack", 0), (44, -21, "rack", 0),
                          (54, -18, "channel", 0), (58, -18, "channel", 0), (62, -18, "channel", 0), (62, -19.8, "wheel_frame", 0), (52, -22, "table", 10), (55.5, -13, "reams", -20),
-                         (34, -14, "rag_pile", 30), (35, -22, "rag_basket", 0), (66, -13, "rag_basket", 50), (41, -18.5, "line", 0), (60, -23, "line", 0)):
+                         (34, -14, "rag_pile", 30), (35, -22, "rag_basket", 0), (66, -13, "rag_basket", 50), (41, -18.5, "line", 0), (60, -23, "line", 0),
+                         (36, -12.5, "vat_wood", -25), (49, -23, "vat_wood", 50), (66, -18, "vat_stone", 90), (38, -24, "rack", 0), (41, -24, "rack", 0), (44, -24, "rack", 0), (66, -23, "rack", 90),
+                         (58, -23.5, "table", -5), (64, -12.8, "table", 0), (50, -12.6, "reams", 15), (34.5, -18, "reams", 80), (68, -15, "rag_basket", 0), (46, -12.8, "rag_pile", -40), (52, -12.6, "line", 0), (33.5, -24, "line", 90)):
         p.put("hold_cartai_" + k, x, z, yaw, 12.8 + (2.9 if k == "line" else 0.0))
+    for x in (38.0, 50.0, 62.0):                                             # festoni di lanterne sopra il cortile
+        p.put("hold_lamp_row", x, -19.0, 90, 12.8 + 4.6)
     p.put("hold_cartai_wheel", 62.0, -19.8, 0, 12.8 + 1.75)
     for i in range(2):                                                       # la scalinata sale verso le mura nord
         p.put("hold_lamp_stair", 46.0, -44.0 - 6.64 * i, 0, 12.8 + 3.0 * i)
@@ -415,7 +419,7 @@ def quarters(p):
     shops = ("inks", "binder", "seals", "lamps", "maps")                     # botteghe nel vicolo dietro il viale
     for i, z in enumerate((68.0, 56.0, 44.0, 20.0, 12.0)):
         p.put("hold_shop_" + shops[i], XE + 5.95, z, 90, level(XE + 6.4, z))
-    for x, z, yaw, k in ((XW + 1.3, 36.0, 90, "reading"), (XW + 1.3, 68.0, 90, "brazier"), (XW + 1.3, 52.0, 90, "bookcart"), (29.0, 9.6, 0, "press"), (66.0, 40.0, -90, "hoist")):
+    for x, z, yaw, k in ((XW + 1.3, 36.0, 90, "reading"), (36.0, -38.5, 0, "brazier"), (68.0, -38.5, 0, "bookcart"), (29.0, 9.6, 0, "press"), (66.0, 40.0, -90, "hoist")):
         p.put("hold_ang_" + k, x, z, yaw)
     for x, z, yaw, k in ((XW + 1.2, 24.0, 90, "clerk_desk"), (XW + 1.2, 15.0, 90, "drawer_cabinet"), (XW + 1.2, 6.0, 90, "crate_stack"), (31.0, 10.5, 0, "scroll_tubes_sacks")):
         p.put("hold_" + k, x, z, yaw)

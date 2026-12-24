@@ -8140,6 +8140,150 @@
    "y": 15.7
   },
   {
+   "k": "hold_cartai_vat_wood",
+   "x": 36,
+   "z": -12.5,
+   "yaw": -25,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_vat_wood",
+   "x": 49,
+   "z": -23,
+   "yaw": 50,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_vat_stone",
+   "x": 66,
+   "z": -18,
+   "yaw": 90,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_rack",
+   "x": 38,
+   "z": -24,
+   "yaw": 0,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_rack",
+   "x": 41,
+   "z": -24,
+   "yaw": 0,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_rack",
+   "x": 44,
+   "z": -24,
+   "yaw": 0,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_rack",
+   "x": 66,
+   "z": -23,
+   "yaw": 90,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_table",
+   "x": 58,
+   "z": -23.5,
+   "yaw": -5,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_table",
+   "x": 64,
+   "z": -12.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_reams",
+   "x": 50,
+   "z": -12.6,
+   "yaw": 15,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_reams",
+   "x": 34.5,
+   "z": -18,
+   "yaw": 80,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_rag_basket",
+   "x": 68,
+   "z": -15,
+   "yaw": 0,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_rag_pile",
+   "x": 46,
+   "z": -12.8,
+   "yaw": -40,
+   "zone": "city",
+   "y": 12.8
+  },
+  {
+   "k": "hold_cartai_line",
+   "x": 52,
+   "z": -12.6,
+   "yaw": 0,
+   "zone": "city",
+   "y": 15.7
+  },
+  {
+   "k": "hold_cartai_line",
+   "x": 33.5,
+   "z": -24,
+   "yaw": 90,
+   "zone": "city",
+   "y": 15.7
+  },
+  {
+   "k": "hold_lamp_row",
+   "x": 38.0,
+   "z": -19.0,
+   "yaw": 90,
+   "zone": "city",
+   "y": 17.4
+  },
+  {
+   "k": "hold_lamp_row",
+   "x": 50.0,
+   "z": -19.0,
+   "yaw": 90,
+   "zone": "city",
+   "y": 17.4
+  },
+  {
+   "k": "hold_lamp_row",
+   "x": 62.0,
+   "z": -19.0,
+   "yaw": 90,
+   "zone": "city",
+   "y": 17.4
+  },
+  {
    "k": "hold_cartai_wheel",
    "x": 62.0,
    "z": -19.8,
@@ -8765,19 +8909,19 @@
   },
   {
    "k": "hold_ang_brazier",
-   "x": -13.7,
-   "z": 68.0,
-   "yaw": 90,
+   "x": 36.0,
+   "z": -38.5,
+   "yaw": 0,
    "zone": "city",
-   "y": 0.0
+   "y": 12.8
   },
   {
    "k": "hold_ang_bookcart",
-   "x": -13.7,
-   "z": 52.0,
-   "yaw": 90,
+   "x": 68.0,
+   "z": -38.5,
+   "yaw": 0,
    "zone": "city",
-   "y": 1.6
+   "y": 12.8
   },
   {
    "k": "hold_ang_press",

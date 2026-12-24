@@ -8,6 +8,11 @@ extends Node
 const LEVEL := "res://src/levels/scrivenhold/scrivenhold_world.tscn"
 const VIEWS := {
 	# As in the two concepts: the avenue on a wet night, the market on a golden morning.
+	"cartai": [Vector3(33.5, 16.4, -10.0), Vector3(54.0, 14.4, -21.0), 72.0, "22.0"],
+	"cartai_alto": [Vector3(50.0, 40.0, 16.0), Vector3(50.0, 12.0, -28.0), 55.0, "22.0"],
+	"cartai_giorno": [Vector3(33.5, 16.4, -10.0), Vector3(54.0, 14.4, -21.0), 72.0, "11.0"],
+	"lampionai": [Vector3(46.0, 16.0, -31.0), Vector3(46.0, 19.0, -54.0), 68.0, "22.0"],
+	"botteghe": [Vector3(22.2, 2.4, 71.0), Vector3(18.6, 4.4, 56.0), 68.0, "22.0"],
 	"viale": [Vector3(1.5, 2.2, 81.0), Vector3(-0.8, 12.6, 40.0), 58.0, "22.0"],
 	"canale": [Vector3(-13.0, 2.6, 68.0), Vector3(-9.5, 6.0, 40.0), 66.0, "22.0"],
 	"canale_riva": [Vector3(-6.4, 4.3, 61.0), Vector3(-10.4, 1.0, 46.0), 66.0, "22.0"],

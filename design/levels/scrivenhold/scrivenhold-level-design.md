@@ -97,3 +97,12 @@ Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` i
 - `hold_shrine`, `hold_chest_stack`, `hold_ash_basin`, `hold_papers`, `hold_scales`, `hold_brazier` sul lato ovest del viale. Modelli in `tools/blender/village_kit/rites202.py`.
 - Il marciapiede ovest è il percorso `canal_walk` (x -13,2): gli oggetti stanno a x <= -14.
 - Prove in `production/qa/evidence/scrivenhold_riti/`.
+
+## Cartai, scalinata dei lampionai, mura e botteghe (tavole 197, 199 e tavole 3, 4, 6 dell'estensione; 24 dicembre 2026)
+
+- **Quartiere dei cartai** (nord-est, x 33..68, z -6..-30, quota 12,8): due file di case che si guardano sul cortile con vasche, canaletta, ruota ad acqua, stenditoi, risme, stracci e festoni di lanterne.
+- **Scalinata dei lampionai** (x 46, da z -44 verso le mura nord): due rampe con lanterne, casa e bottega del lampionaio, rastrelliere, scale e botti ai piedi.
+- **Mura:** bracieri, stendardi, lanterne, fari, garitte, caditoie, balliste, mangani e calderoni alternati sui quattro lati.
+- **Botteghe** nel vicolo dietro il viale (inchiostri, rilegatore, sigilli, lampade, mappe) e angoli di lettura, torchio, montacarichi e banchi di strada.
+- Costruzione: `quarters()` in `gen_city.py`; moduli `cartai3a/3b`, `lampstairs4`, `muri5`, `negozi1`, `angoli3`, `trades197`, `goods199` in `tools/blender/village_kit/`.
+- Verifica: percorsi di `verify_scrivenhold`; catture in `production/qa/evidence/scrivenhold_quartieri/`.
