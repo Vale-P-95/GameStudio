@@ -1,6 +1,6 @@
 # Scrigni e nascondigli: cosa si trova e dove
 
-> **Stato: proposta** (24/12/2026), su richiesta di Valerio. Niente è ancora nel gioco. Numeri e scelte vanno confermati.
+> **Stato: tavole approvate da Valerio (24/12/2026).** Niente è ancora nel gioco: i modelli partono dopo il controllo generale, dai sei contenitori e dalla nassa di Stillmere. Le quantità per terra restano da provare.
 > Tavole in `assets/art/concept/containers/`, prompt in `assets/ai-generated/prompts/scrigni-ricompense-2026-12-24.md`.
 > Non aggiunge trama, missioni, valute o materiali nuovi.
 
