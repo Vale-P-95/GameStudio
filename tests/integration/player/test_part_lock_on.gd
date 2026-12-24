@@ -87,9 +87,12 @@ func test_cracked_posture_plays_the_exhausted_clips_and_slows_the_walk() -> void
 		assert_int(skeleton.find_bone(path.get_concatenated_subnames())).is_greater_equal(0)
 	_hodag.resolve.poise_regen = 0.0
 	_hodag.resolve.damage_posture(_hodag.resolve.max_poise * 0.6)
-	await PhysicsTicks.run(self, 5)
+	# The body has weight: it takes a moment to come to rest, and to reach the pace.
+	await PhysicsTicks.run(self, 30)
 	assert_str(String(clips.current_animation)).is_equal("tired/TiredIdle")
-	_hodag.move_toward_point(_hodag.global_position + Vector3(10, 0, 0), 2.0, 0.016)
+	for tick in 60:
+		_hodag.move_toward_point(_hodag.global_position + Vector3(10, 0, 0), 2.0, 0.016)
+		await PhysicsTicks.run(self, 1)
 	assert_float(Vector2(_hodag.velocity.x, _hodag.velocity.z).length()).is_equal_approx(1.3, 0.01)
 	await PhysicsTicks.run(self, 1)
 	_hodag.stop()
