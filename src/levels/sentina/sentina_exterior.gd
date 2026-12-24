@@ -7,6 +7,8 @@ extends Node3D
 
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const LAYOUT := "res://src/levels/sentina/data/sentina_exterior.json"
+## Entries added by zone, on top of the layout.
+const EXTRAS := "res://src/levels/sentina/data/exterior/"
 const WORLD_LAYER := 1
 const SWIM_LAYER := 64
 ## Half side of the lake (m): beyond it the fog has swallowed everything.
@@ -44,6 +46,7 @@ var _rain: GPUParticles3D
 
 func _ready() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
+	_merge_extras()
 	if preset == "":
 		preset = data["preset"]
 	_build_sky()
@@ -165,6 +168,19 @@ func _plane(height: float, material: Material) -> void:
 
 
 ## The models of tools/blender and the props of the dungeon: [name, x, y, z, turn, size].
+## Every file of EXTRAS adds its own entries to the lists of the layout, one file per zone.
+func _merge_extras() -> void:
+	if not DirAccess.dir_exists_absolute(EXTRAS):
+		return
+	for file in DirAccess.get_files_at(EXTRAS):
+		if not file.ends_with(".json"):
+			continue
+		var zone: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(EXTRAS + file))
+		for key: String in zone:
+			if data.has(key) and data[key] is Array:
+				(data[key] as Array).append_array(zone[key])
+
+
 func _build_models() -> void:
 	for item: Array in data["models"]:
 		var model := SentinaProps.create(item[0])
