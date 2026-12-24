@@ -6,6 +6,8 @@ extends Node3D
 ## Ray from this far above the terrain, to land on decks and docks.
 const RAY_UP := 4.0
 const WORLD_LAYER := 1
+## Free of tall grass around a find or a chest, so that it shows from the path (m).
+const CLEAR := 2.6
 
 var land: String
 var spots: Array[WeaponSpot] = []
@@ -37,7 +39,7 @@ static func clearings(land_id: String) -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	var entry := WeaponFindsData.land(land_id)
 	for row: Dictionary in entry.get("finds", []) + entry.get("chests", []):
-		out.append(Vector3(float(row["x"]), float(row["z"]), 1.4))
+		out.append(Vector3(float(row["x"]), float(row["z"]), CLEAR))
 	if entry.has("shop"):
 		out.append(Vector3(float(entry["shop"]["x"]), float(entry["shop"]["z"]), 3.6))
 	return out
@@ -94,11 +96,12 @@ func take(spot: WeaponSpot, stores: Stores) -> bool:
 	if spot.coins > 0:
 		stores.add_coins(spot.coins)
 		Events.margin_note_requested.emit(tr("UI.ARMS.COINS").format({"count": spot.coins}))
-	if spot.weapon_id != &"" and _arsenal.add(spot.weapon_id):
-		var weapon := WeaponFindsData.weapon(spot.weapon_id)
-		Events.margin_note_requested.emit(
-			tr("UI.ARMS.FOUND").format({"name": tr(weapon.display_name)})
-		)
+	for id: StringName in [spot.weapon_id, spot.also_id]:
+		if id != &"" and _arsenal.add(id):
+			var weapon := WeaponFindsData.weapon(id)
+			Events.margin_note_requested.emit(
+				tr("UI.ARMS.FOUND").format({"name": tr(weapon.display_name)})
+			)
 	return true
 
 

@@ -314,6 +314,7 @@
   ]
  },
  "lanes": [
+  {"id": "circle_track", "width_m": 2.4, "pts": [[452, -158], [455.5, -170], [461, -181], [464, -193], [468, -205], [471.5, -217], [473, -228], [477, -238], [479, -246]]},
   {
    "id": "hill_lane",
    "width_m": 1.7,
@@ -22784,7 +22785,7 @@
   },
   "stream_trail": {
    "kind": "tracking",
-   "length_m": 463,
+   "length_m": 469,
    "pts": [
     [
      215,
@@ -22807,12 +22808,24 @@
      -38.1
     ],
     [
-     210.3,
-     -27.2
+     213.6,
+     -31.5
     ],
     [
-     208.4,
-     -14.1
+     218.0,
+     -25.0
+    ],
+    [
+     218.6,
+     -18.5
+    ],
+    [
+     215.0,
+     -12.0
+    ],
+    [
+     208.6,
+     -9.0
     ],
     [
      206.2,
@@ -24195,7 +24208,7 @@
    ],
    "lore": [],
    "note": "La scelta: campo aperto o farsi inghiottire",
-   "y": 40.66
+   "y": 45.16
   },
   {
    "id": "HP08",
@@ -26273,6 +26286,23 @@
  "max_distance_to_poi_m": 92,
  "walk_speed_mps": 4.5,
  "objects": [
+  {"k": "cave_cliff", "x": 232.5, "z": -118, "yaw": 253, "zone": "dry_stream", "s": 0.72},
+  {"k": "outcrop_a", "x": 226, "z": -49, "yaw": 285, "zone": "dry_stream", "s": 1.8},
+  {"k": "outcrop_b", "x": 223, "z": -44, "yaw": 200, "zone": "dry_stream", "s": 1.3},
+  {"k": "outcrop_a", "x": 229, "z": -101, "yaw": 250, "zone": "dry_stream", "s": 1.6},
+  {"k": "thorn_tree", "x": 231.5, "z": -90, "yaw": 30, "zone": "dry_stream", "up": 12.6, "s": 0.8},
+  {"k": "thorn_tree", "x": 232, "z": -70, "yaw": 210, "zone": "dry_stream", "up": 14.0, "s": 0.65},
+  {"k": "plank_bridge", "x": 208, "z": -64, "yaw": 0, "zone": "dry_stream"},
+  {"k": "cave_cliff", "x": 226.0, "z": -78.0, "yaw": 270, "zone": "dry_stream"},
+  {"k": "stone_arch", "x": 262, "z": -560, "yaw": 8, "zone": "dry_stream", "s": 1.3},
+  {"k": "cloth_pergola", "x": 196, "z": -48, "yaw": 100, "zone": "dry_stream"},
+  {"k": "cloth_pergola", "x": 192, "z": -62, "yaw": 80, "zone": "dry_stream"},
+  {"k": "ruin_wall_a", "x": 190, "z": -40, "yaw": 15, "zone": "dry_stream"},
+  {"k": "ruin_wall_b", "x": 187, "z": -55, "yaw": 100, "zone": "dry_stream"},
+  {"k": "ruin_wall_a", "x": 193, "z": -74, "yaw": 75, "zone": "dry_stream"},
+  {"k": "cloth_posts", "x": 222, "z": -42, "yaw": 20, "zone": "dry_stream"},
+  {"k": "outcrop_a", "x": 196, "z": -26, "yaw": 40, "zone": "dry_stream"},
+  {"k": "outcrop_b", "x": 218, "z": -102, "yaw": 200, "zone": "dry_stream"},
   {"k": "far_spire", "x": 150.0, "z": -720.0, "yaw": 8.0, "y": 6.0, "s": 1.55, "zone": "horizon"},
   {"k": "toll_gate", "x": -1.21, "z": 548.0, "yaw": 2.4, "zone": "entry_road"},
   {"k": "ruin_wall_a", "x": -7.25, "z": 546.95, "yaw": 358.5, "zone": "entry_road"},
@@ -27705,7 +27735,7 @@
   {"k": "shrine", "x": 160, "z": -10, "yaw": 0, "zone": "east_road"},
   {"k": "signpost", "x": 145, "z": 6, "yaw": 280, "zone": "east_road"},
   {"k": "rubble", "x": 290, "z": -136, "yaw": 0, "zone": "open_arena", "s": 1.4},
-  {"k": "plank_bridge", "x": 207, "z": -18.3, "yaw": 17, "zone": "dry_stream"},
+  {"k": "plank_bridge", "x": 207, "z": -18.3, "yaw": 17, "up": 1.2, "zone": "dry_stream"},
   {"k": "boulder", "x": 186.56, "z": -394.05, "yaw": 326.4, "zone": "dry_stream", "s": 1.0},
   {"k": "boulder", "x": 187.51, "z": -438.97, "yaw": 59.3, "zone": "dry_stream", "s": 0.59},
   {"k": "boulder", "x": 203.75, "z": -380.09, "yaw": 187.8, "zone": "dry_stream", "s": 0.61},
@@ -28679,7 +28709,6 @@
   {"k": "bones", "x": 306.78, "z": -9.44, "yaw": 260.5, "zone": "east_road"},
   {"k": "bones", "x": 263.07, "z": -78.12, "yaw": 12.3, "zone": "east_road"},
   {"k": "thorn_tree", "x": 277.51, "z": 1.08, "yaw": 265.7, "zone": "east_road", "s": 0.95},
-  {"k": "thorn_tree", "x": 221.37, "z": -60.08, "yaw": 74.5, "zone": "east_road", "s": 1.24},
   {"k": "thorn_tree", "x": 338.34, "z": -141.8, "yaw": 247.5, "zone": "east_road", "s": 1.03},
   {"k": "thorn_tree", "x": 286.18, "z": 12.98, "yaw": 192.0, "zone": "east_road", "s": 1.31},
   {"k": "thorn_tree", "x": 285.57, "z": -169.01, "yaw": 256.3, "zone": "east_road", "s": 1.02},
@@ -28693,18 +28722,52 @@
   {"k": "boundary_stone", "x": 306.32, "z": -7.24, "yaw": 156.5, "zone": "east_road"},
   {"k": "boundary_stone", "x": 284.32, "z": -88.72, "yaw": 281.6, "zone": "east_road"},
   {"k": "cart", "x": 306.99, "z": -49.45, "yaw": 325.4, "zone": "east_road"},
-  {"k": "standing_stone", "x": 477.98, "z": -224.08, "yaw": 50.5, "zone": "sky_edge", "s": 1.18},
-  {"k": "standing_stone", "x": 492.29, "z": -227.09, "yaw": 319.0, "zone": "sky_edge", "s": 0.85},
-  {"k": "standing_stone", "x": 502.23, "z": -236.52, "yaw": 320.7, "zone": "sky_edge", "s": 1.31},
-  {"k": "standing_stone", "x": 506.0, "z": -250.43, "yaw": 108.8, "zone": "sky_edge", "s": 1.23},
-  {"k": "standing_stone", "x": 501.36, "z": -264.83, "yaw": 208.3, "zone": "sky_edge", "s": 0.92},
-  {"k": "standing_stone", "x": 493.74, "z": -272.07, "yaw": 4.0, "zone": "sky_edge", "s": 0.78},
-  {"k": "standing_stone", "x": 480.86, "z": -275.99, "yaw": 256.7, "zone": "sky_edge", "s": 0.98},
-  {"k": "standing_stone", "x": 466.79, "z": -272.4, "yaw": 157.6, "zone": "sky_edge", "s": 1.09},
-  {"k": "standing_stone", "x": 457.46, "z": -262.97, "yaw": 309.8, "zone": "sky_edge", "s": 0.86},
-  {"k": "standing_stone", "x": 454.0, "z": -250.06, "yaw": 195.5, "zone": "sky_edge", "s": 1.18},
-  {"k": "standing_stone", "x": 456.67, "z": -238.52, "yaw": 30.0, "zone": "sky_edge", "s": 1.06},
-  {"k": "standing_stone", "x": 465.2, "z": -228.62, "yaw": 62.7, "zone": "sky_edge", "s": 1.0},
+  {"k": "altar_slab", "x": 480.0, "z": -250.0, "yaw": 25, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 452.0, "z": -158.0, "yaw": 0, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 455.5, "z": -162.1, "yaw": 71, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 456.0, "z": -166.2, "yaw": 142, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 454.7, "z": -170.4, "yaw": 213, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 455.7, "z": -174.5, "yaw": 284, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 459.5, "z": -178.6, "yaw": 355, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 462.7, "z": -182.7, "yaw": 66, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 462.6, "z": -186.8, "yaw": 137, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 461.5, "z": -190.9, "yaw": 208, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 463.0, "z": -195.1, "yaw": 279, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 467.0, "z": -199.2, "yaw": 350, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 469.7, "z": -203.3, "yaw": 61, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 469.2, "z": -207.4, "yaw": 132, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 468.3, "z": -211.5, "yaw": 203, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 470.4, "z": -215.6, "yaw": 274, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 474.5, "z": -219.8, "yaw": 345, "zone": "sky_edge"},
+  {"k": "flagstones_a", "x": 476.6, "z": -223.9, "yaw": 56, "zone": "sky_edge"},
+  {"k": "flagstones_b", "x": 475.8, "z": -228.0, "yaw": 127, "zone": "sky_edge"},
+  {"k": "flag_post", "x": 447, "z": -176, "yaw": 20, "zone": "sky_edge"},
+  {"k": "waymark_cairn", "x": 468, "z": -212, "yaw": 40, "zone": "sky_edge"},
+  {"k": "ruin_wall_a", "x": 443, "z": -171, "yaw": 108, "zone": "sky_edge"},
+  {"k": "ruin_wall_b", "x": 446, "z": -181, "yaw": 101, "zone": "sky_edge"},
+  {"k": "drystone_a", "x": 460, "z": -204, "yaw": 107, "zone": "sky_edge"},
+  {"k": "drystone_b", "x": 463, "z": -212, "yaw": 112, "zone": "sky_edge"},
+  {"k": "drystone_broken", "x": 466, "z": -219, "yaw": 100, "zone": "sky_edge"},
+  {"k": "house_thatch", "x": 424, "z": -224, "yaw": 60, "zone": "sky_edge"},
+  {"k": "house_ruin", "x": 412, "z": -206, "yaw": 150, "zone": "sky_edge"},
+  {"k": "house_ruin", "x": 432, "z": -248, "yaw": 95, "zone": "sky_edge"},
+  {"k": "thorn_tree", "x": 418, "z": -238, "yaw": 30, "zone": "sky_edge"},
+  {"k": "thorn_tree", "x": 436, "z": -200, "yaw": 200, "zone": "sky_edge"},
+  {"k": "fence_broken", "x": 430, "z": -214, "yaw": 35, "zone": "sky_edge"},
+  {"k": "fence_a", "x": 426, "z": -210, "yaw": 35, "zone": "sky_edge"},
+  {"k": "haystack", "x": 416, "z": -222, "yaw": 0, "zone": "sky_edge"},
+  {"k": "menhir_a", "x": 478.99, "z": -237.04, "yaw": 166.5, "zone": "sky_edge", "s": 1.4},
+  {"k": "menhir_c", "x": 486.14, "z": -238.55, "yaw": -151.8, "zone": "sky_edge", "s": 1.61},
+  {"k": "menhir_b", "x": 491.12, "z": -243.26, "yaw": -112.2, "zone": "sky_edge", "s": 1.29},
+  {"k": "menhir_a", "x": 493.0, "z": -250.22, "yaw": -98.1, "zone": "sky_edge", "s": 1.51},
+  {"k": "menhir_c", "x": 490.68, "z": -257.41, "yaw": -55.2, "zone": "sky_edge", "s": 1.4},
+  {"k": "menhir_b", "x": 486.87, "z": -261.03, "yaw": -22.9, "zone": "sky_edge", "s": 1.61},
+  {"k": "menhir_a", "x": 480.43, "z": -263.0, "yaw": -10.9, "zone": "sky_edge", "s": 1.29},
+  {"k": "menhir_c", "x": 473.39, "z": -261.2, "yaw": 30.5, "zone": "sky_edge", "s": 1.51},
+  {"k": "menhir_b", "x": 468.73, "z": -256.49, "yaw": 69.1, "zone": "sky_edge", "s": 1.4},
+  {"k": "menhir_a", "x": 467.0, "z": -250.03, "yaw": 80.9, "zone": "sky_edge", "s": 1.61},
+  {"k": "menhir_c", "x": 468.34, "z": -244.26, "yaw": 116.2, "zone": "sky_edge", "s": 1.29},
+  {"k": "menhir_b", "x": 472.6, "z": -239.31, "yaw": 154.3, "zone": "sky_edge", "s": 1.51},
   {"k": "bones", "x": 637.12, "z": -273.86, "yaw": 81.8, "zone": "open_arena"},
   {"k": "bones", "x": 486.47, "z": -385.61, "yaw": 214.1, "zone": "open_arena"},
   {"k": "bones", "x": 611.36, "z": -242.4, "yaw": 80.8, "zone": "open_arena"},
