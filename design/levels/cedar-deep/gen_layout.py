@@ -626,6 +626,8 @@ def main():
         critical_path=crit, critical_path_total_m=sum(c["length_m"] for c in crit),
         max_distance_to_poi_m=round(worst), walk_speed_mps=WALK_SPEED, machines=machines,
     )
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scatter_base.json"), encoding="utf-8") as f:
+        data["scatter_base"] = json.load(f)
     with open(os.path.join(a.out, "cedar_deep_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     svg_map(h, os.path.join(a.out, "cedar_deep_map.svg"), data)

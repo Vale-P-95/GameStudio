@@ -59,6 +59,7 @@ static var _ink: ShaderMaterial
 
 var _rules: Array = []
 var _seed := 1
+var _history: ScatterHistory
 var _blocked: Dictionary[Vector2i, bool] = {}
 var _height_source: Callable
 var _half := 0.0
@@ -104,8 +105,23 @@ func build(
 	_half = terrain_size / 2.0
 	_fields = layout.data.get("fields", [])
 	_mark_blocked(layout)
+	var base: Dictionary = layout.data.get("scatter_base", {})
+	if base.is_empty():
+		for rule: Dictionary in _rules:
+			_scatter(rule)
+		return
+	# One rejected candidate more would move every plant after it: see ScatterHistory.
+	var cleared := _blocked
+	_layout = ScatterHistory.before(layout, base)
+	_blocked = {}
+	_mark_blocked(_layout)
+	_history = ScatterHistory.new(cleared, _blocked, base.get("objects_later", []), CLEAR_CELL)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
+	_layout = layout
+	_blocked = cleared
+	_history = null
+	_by_objects.clear()
 
 
 ## Number of instances placed by the rule with this id (0 when unknown).
@@ -268,6 +284,8 @@ func _scatter(rule: Dictionary) -> void:
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
+	if _history != null:
+		_history.drop(rule, transforms, colors)
 	if transforms.is_empty():
 		return
 	var cells := _split(transforms, _cell_side(rule))
