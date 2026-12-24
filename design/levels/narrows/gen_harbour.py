@@ -17,6 +17,7 @@ HOMES = [("coast_fishmonger", 41.2, -20.4, -90, QUAY), ("coast_quay_house", 42.0
          ("coast_quay_house_teal", -66.8, 36.0, 90, 13.0), ("coast_boat_cabin_teal", -66.6, 11.4, 90, 13.0),
          ("coast_house_teal", -81.0, 7.4, 90, 16.25), ("coast_house_teal_long", -80.6, 26.6, 90, 16.25)]
 ROOM = dict(coast_fishmonger=5.4, coast_tide_tower=4.6)
+ROOM_LAND = dict(coast_wreck=5.5, coast_fallen_light=3.8, coast_ruin_arch=3.0, coast_windpine=2.0)
 # le case un poco piu' grandi, come nel concept: presenza dal mare e stanze ampie per Wren
 HOME_SCALE = 1.2
 SCALE = dict(coast_tide_tower=1.12)
@@ -39,6 +40,12 @@ YARD = [("coast_drying_rack", 44.4, -12.2, 90), ("coast_drying_rack", 37.4, 19.0
 GOODS = [("barrel", 37.6, -10.2), ("barrel", 38.2, -10.9), ("crate_empty", 38.4, -9.4), ("sack_pile", 43.6, -10.6), ("barrel_water", 37.4, 17.9), ("crate_empty", 37.2, 6.4), ("basket", 38.2, 6.0), ("barrel", 51.6, -10.2), ("basket", 51.8, -27.0),
          ("crate_empty", 46.4, -35.0), ("barrel", 46.9, 21.3), ("basket", 59.2, -25.4), ("barrel_water", 50.8, 6.6), ("bench", 66.6, -2.2), ("sack_pile", 64.4, 4.0), ("barrel", -62.0, 41.6), ("crate_empty", -61.6, 15.6), ("basket", -61.4, 7.6),
          ("bench", -77.2, 20.4), ("barrel", -77.6, 1.4), ("crate_apples", -78.0, 31.6), ("sack_pile", -71.8, 28.0), ("barrel", 9.0, 119.4), ("basket", 41.0, 3.2)]
+# paesaggio delle tavole 154-159 (coast_land.py): relitto, ancore, faro caduto, arco, legni e pini piegati dal vento. pezzo, x, z, yaw, affondo, scala
+LAND = [("coast_wreck", 17.0, 45.0, 40, -0.3, 1.0), ("coast_fallen_light", -49.5, -27.0, 62, 0.4, 1.1), ("coast_ruin_arch", -40.0, 50.0, 100, 0.0, 1.15), ("coast_anchors", 21.5, 33.0, -35, 0.1, 1.0), ("coast_anchors", -50.5, 61.0, 130, 0.15, 0.85),
+        ("coast_driftlog", -45.0, 74.0, 40, 0.05, 1.0), ("coast_driftlog", 27.0, 84.0, -65, 0.05, 1.2), ("coast_driftlog", -20.0, 56.5, 8, 0.1, 0.9), ("coast_driftlog", 22.0, -50.0, 100, 0.05, 1.0), ("coast_driftlog", -50.0, -18.0, -20, 0.08, 1.15),
+        ("coast_driftroot", -52.0, 90.0, 0, 0.1, 1.0), ("coast_driftroot", 20.0, 71.0, 150, 0.15, 0.8), ("coast_driftroot", -55.0, -34.0, 70, 0.1, 1.2),
+        ("coast_stump", -62.0, 108.0, 20, 0.08, 1.0), ("coast_stump", 40.0, 70.0, 200, 0.08, 0.9), ("coast_stump", -68.0, 57.0, 130, 0.08, 1.1),
+        ("coast_windpine", -73.0, 62.0, 15, 0.1, 1.15), ("coast_windpine", -68.0, 92.0, -30, 0.1, 0.95), ("coast_windpine", 47.0, 66.0, 160, 0.1, 1.2), ("coast_windpine", 52.0, 104.0, 200, 0.1, 1.0), ("coast_windpine", -71.0, 130.0, 40, 0.1, 1.3)]
 
 
 def dense(points, step=1.0):
@@ -116,6 +123,10 @@ def objects(ground, field, paths):
         put("marsh_pier_4", x, hz, 90, SEA - 0.1, zone="hut")
     taken.append((hx, hz, 7))
 
+    for kind, x, z, yaw, sunk, size in LAND:
+        put(kind, x, z, yaw, ground(x, z) - sunk * size, size, zone="shore")
+        taken.append((x, z, ROOM_LAND.get(kind, 1.4) * size))
+
     def scatter(kinds, count, room, sizes, test, path=1.6, zone="shore", sunk=0.1, area=250):
         done = tries = 0
         while done < count and tries < 12000:
@@ -136,6 +147,15 @@ def objects(ground, field, paths):
     scatter(["mountain_gorge_rock_b"], 60, 1.2, (0.35, 0.8), lambda p: sand(p) and near(p), sunk=0.3)
     scatter(["mountain_gorge_rock_a", "mountain_gorge_rock_b"], 90, 2.0, (0.6, 1.7), reef, 0.0, "reef", 0.2)
     scatter(["basket", "barrel", "crate_empty"], 34, 0.7, (0.9, 1.1), lambda p: sand(p) and near(p), 0.8, sunk=0.05)
+    # piante di costa sulle due rive vicine al paese, alghe sulla battigia e anemoni nelle pozze
+    coast = lambda p: abs(p[0]) < 90 and -75 < p[1] < 135
+    dry = lambda p: coast(p) and 10.35 < ground(*p) < 14.5 and ((at("es", p) > 0 and at("ec", p) <= 0) or (at("ws", p) > 0 and at("wc", p) <= 0))
+    tide = lambda p, a, b: coast(p) and a < ground(*p) < b
+    scatter(["coast_thrift"], 70, 0.5, (0.7, 1.3), dry, 0.7, "plants", 0.03, 140)
+    scatter(["coast_succulent"], 45, 0.5, (0.7, 1.3), dry, 0.7, "plants", 0.03, 140)
+    scatter(["coast_lavender"], 55, 0.5, (0.8, 1.3), lambda p: dry(p) and ground(*p) > 11.2, 0.7, "plants", 0.03, 140)
+    scatter(["coast_kelp"], 90, 0.5, (0.6, 1.4), lambda p: tide(p, 9.75, 10.45), 0.4, "plants", 0.02, 140)
+    scatter(["coast_anemones"], 40, 0.6, (0.7, 1.2), lambda p: tide(p, 9.55, 10.05), 0.6, "plants", 0.03, 140)
     return out
 
 
