@@ -24,14 +24,12 @@ GROUPS = [
                       "carved_chest", "open_barrel", "bark_basket", "plank_bench", "tool_wall", "blanket_rack", "shawl_rail",
                       "drum_frame", "bell_post", "shingle_lantern"]),
     # il rifugio
-    ((-150, 440), 8, ["rocking_chair", "plank_bench", "stump_table", "honey_pot", "shingle_lantern", "cloth_sacks", "frame_pack", "trunk_tent"]),
+    ((-150, 440), 8, ["rocking_chair", "plank_bench", "stump_table", "honey_pot", "shingle_lantern", "cloth_sacks", "frame_pack"]),
     # l'ingresso della terra
     ((-100, 470), 6, ["bell_frame", "boundary_post_a", "boundary_post_c", "boundary_rock"]),
     # il campo dei vecchi boscaioli
-    ((-60, 120), 6, ["ruin_saw_pit", "cauldron_hearth", "crosscut_saw", "tool_stump", "tool_rest", "trunk_tent", "rope_coils",
+    ((-60, 120), 6, ["ruin_saw_pit", "cauldron_hearth", "crosscut_saw", "tool_stump", "tool_rest", "rope_coils",
                      "cloth_sacks", "frame_pack", "blanket_stool", "clacker_post", "shingle_lantern"]),
-    # la segheria
-    ((44, 210), 4, ["tool_stump", "open_barrel", "rope_coils", "cloth_sacks", "crosscut_saw", "drum_frame", "shingle_lantern", "tool_rest"]),
     # ceppo di pane e sale: il santuario nel ceppo e le offerte
     ((-190, 250), 3.5, ["stump_shrine", "incense_bowl", "memory_cairn", "token_string", "ribboned_stump", "carved_face_stump"]),
     # gli undici cumuli
@@ -54,7 +52,7 @@ VERGE_EVERY = 31.0
 # Nessuna luce propria: tre lampade in più costavano circa un millisecondo in QHD; le fiamme restano emissive.
 LIGHTS = {}
 # Il cantiere del legname è già al limite dei 16,7 ms senza oggetti: nessun pezzo entro questo raggio (x, z, m).
-FULL = ((-28.0, 390.0, 70.0),)
+FULL = ((-28.0, 390.0, 70.0), (44.0, 215.0, 55.0))  # cantiere e segheria
 FLAT = ("trail_needle_carpet", "trail_litter_scatter", "trail_sawdust", "trail_mud_ruts", "token_string", "berry_trays")
 
 
