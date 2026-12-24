@@ -21,6 +21,14 @@ func test_every_gesture_has_a_clip_on_the_body_bones() -> void:
 				assert_bool(known.has(clip.track_get_path(track))).is_true()
 
 
+func test_the_sling_has_a_reach_to_the_belt() -> void:
+	var animations: AnimationPlayer = auto_free(AnimationPlayer.new())
+	WeaponGestures.add_clips(animations)
+	assert_bool(animations.has_animation(WeaponGestures.HIP_CLIP)).is_true()
+	var clip := animations.get_animation(WeaponGestures.HIP_CLIP)
+	assert_float(clip.length * WeaponGestures.HIP_SWAP).is_between(0.1, 0.4)
+
+
 func test_without_a_body_the_weapon_changes_hands_at_once() -> void:
 	var animator: PlayerAnimator = auto_free(PlayerAnimator.new())
 	assert_float(animator.gestures.play(true)).is_equal(0.0)

@@ -14,7 +14,7 @@ import sys
 
 import numpy as np
 
-KEEP = ("Draw_Back", "Stow_Back", "Draw_Pole", "Stow_Pole")
+KEEP = ("Draw_Back", "Stow_Back", "Draw_Pole", "Stow_Pole", "Draw_Bow", "Stow_Bow", "Draw_Hip")
 GUARDED = ("Draw_Back", "Stow_Back")  # the pole is carried at ease, not in guard
 GUARD = "Blade_Guard_Loop"
 EASE = 0.3  # seconds blended between the gesture and the shipped guard

@@ -958,7 +958,9 @@ func _build_tree() -> void:
 	_aim_walk = animation_player.has_animation(AIM_WALK_CLIP)
 	for id: StringName in CLIPS:
 		if id == &"aim" and _aim_walk:
-			_machine.add_node(id, AnimationEdits.gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0}))
+			var aim := AnimationEdits.gait_blend({CLIPS[id]: 0.0, AIM_WALK_CLIP: 1.0})
+			gestures.build_reach(aim, &"scale")
+			_machine.add_node(id, aim)
 			continue
 		if id == &"archer_aim":
 			_machine.add_node(

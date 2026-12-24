@@ -10,13 +10,23 @@ const LIBRARY := &"gesture"
 const CLIPS := {
 	&"blade": [&"gesture/Draw_Back", &"gesture/Stow_Back"],
 	&"pole": [&"gesture/Draw_Pole", &"gesture/Stow_Pole"],
+	&"crossbow": [&"gesture/Draw_Pole", &"gesture/Stow_Pole"],
+	&"shortbow": [&"gesture/Draw_Bow", &"gesture/Stow_Bow"],
 }
+## The sling off the hip, over the first moment of the aim.
+const HIP_CLIP := &"gesture/Draw_Hip"
+## Share of HIP_CLIP at which the sling leaves the belt.
+const HIP_SWAP := 0.45
+## Share of a bow gesture over which it goes from one hand to the other.
+const BOW_PASS := {true: Vector2(0.68, 0.84), false: Vector2(0.18, 0.4)}
 ## Share of the clip at which the weapon changes hands: draw, stow.
 const SWAP := [0.45, 0.55]
 ## Seconds into the gesture when the standing pose under it may change unseen.
 const STANCE_AT := [0.6, 0.2]
 ## Below this ground speed the gesture moves the whole body.
 const STILL_SPEED := 0.5
+## A bow keeps both arms until it has changed hands.
+const BOW_CARRY_FROM := 0.85
 ## Share of a draw from which the carry of long weapons takes the arm.
 const CARRY_FROM := 0.65
 const REST_META := &"gesture_rest"
@@ -26,6 +36,7 @@ var _layer: AnimationNodeOneShot
 var _clip: AnimationNodeAnimation
 var _serial := 0
 var _drawn := false
+var _carry_from := CARRY_FROM
 
 
 func _init(animator: PlayerAnimator) -> void:
@@ -50,7 +61,18 @@ func build(move_tree: AnimationNodeBlendTree, last: StringName) -> void:
 	_layer = AnimationNodeOneShot.new()
 	_layer.fadein_time = 0.15
 	_layer.fadeout_time = 0.25
-	var clip := _animator.animation_player.get_animation(_clip.animation)
+	_filter_above_pelvis(_layer, _clip.animation)
+	move_tree.disconnect_node(&"output", 0)
+	move_tree.add_node(&"gesture_clip", _clip)
+	move_tree.add_node(&"gesture", _layer)
+	move_tree.connect_node(&"gesture", 0, last)
+	move_tree.connect_node(&"gesture", 1, &"gesture_clip")
+	move_tree.connect_node(&"output", 0, &"gesture")
+
+
+## Leaves to `layer` only what `animation` does above the pelvis.
+func _filter_above_pelvis(layer: AnimationNodeOneShot, animation: StringName) -> void:
+	var clip := _animator.animation_player.get_animation(animation)
 	for track in clip.get_track_count():
 		var path := clip.track_get_path(track)
 		var bone := String(path.get_concatenated_subnames())
@@ -58,13 +80,35 @@ func build(move_tree: AnimationNodeBlendTree, last: StringName) -> void:
 			func(part: String) -> bool: return bone.contains(part)
 		)
 		if not leg and bone != "root" and bone != "DEF-spine" and not bone.contains("pelvis"):
-			_layer.set_filter_path(path, true)
-	move_tree.disconnect_node(&"output", 0)
-	move_tree.add_node(&"gesture_clip", _clip)
-	move_tree.add_node(&"gesture", _layer)
-	move_tree.connect_node(&"gesture", 0, last)
-	move_tree.connect_node(&"gesture", 1, &"gesture_clip")
-	move_tree.connect_node(&"output", 0, &"gesture")
+			layer.set_filter_path(path, true)
+	layer.filter_enabled = true
+
+
+## Adds the hip reach over `last` of the aim's own tree.
+func build_reach(aim_tree: AnimationNodeBlendTree, last: StringName) -> void:
+	if not _animator.animation_player.has_animation(HIP_CLIP):
+		return
+	var clip := AnimationNodeAnimation.new()
+	clip.animation = HIP_CLIP
+	var layer := AnimationNodeOneShot.new()
+	layer.fadein_time = 0.08
+	layer.fadeout_time = 0.2
+	_filter_above_pelvis(layer, HIP_CLIP)
+	aim_tree.disconnect_node(&"output", 0)
+	aim_tree.add_node(&"reach_clip", clip)
+	aim_tree.add_node(&"reach", layer)
+	aim_tree.connect_node(&"reach", 0, last)
+	aim_tree.connect_node(&"reach", 1, &"reach_clip")
+	aim_tree.connect_node(&"output", 0, &"reach")
+
+
+## The right hand goes to the belt for the sling. Returns the seconds after
+## which the sling is in it.
+func reach_hip() -> float:
+	if _animator.tree == null or _animator.tree.get(&"parameters/aim/reach/request") == null:
+		return 0.0
+	_animator.tree.set(&"parameters/aim/reach/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	return _animator.animation_player.get_animation(HIP_CLIP).length * HIP_SWAP
 
 
 ## Shows the weapon coming out or going back. Returns the seconds after which
@@ -84,6 +128,7 @@ func play(drawn: bool) -> float:
 		_animator.settle()
 		return 0.0
 	_drawn = drawn
+	_carry_from = BOW_CARRY_FROM if family == &"shortbow" else CARRY_FROM
 	var index := 0 if drawn else 1
 	var length := _animator.animation_player.get_animation(clips[index]).length
 	_clip.animation = clips[index]
@@ -143,6 +188,24 @@ func ease_weapon(
 	model.quaternion = local
 
 
+## A bow comes off the back in the right hand and goes on into the left:
+## `right` is the right hand's mount, `left` where it sits in the left.
+func ease_bow(
+	model: Node3D, right: Node3D, left: Transform3D, back: Node3D, seat: Quaternion
+) -> void:
+	if not running():
+		return
+	var at := _played()
+	var over := smoothstep(BOW_PASS[_drawn].x, BOW_PASS[_drawn].y, at)
+	var to_left := over if _drawn else 1.0 - over
+	var carried := back.global_basis.get_rotation_quaternion() * seat
+	var held := right.global_basis.get_rotation_quaternion()
+	var turn := carried.slerp(held, hand_weight(_drawn, at))
+	turn = turn.slerp(left.basis.get_rotation_quaternion(), to_left)
+	var origin := right.global_position.lerp(left.origin, to_left)
+	model.global_transform = Transform3D(Basis(turn).scaled(left.basis.get_scale()), origin)
+
+
 ## `turn` swung the shortest way until the model's `tip` axis points along `aim`.
 static func _aimed(turn: Quaternion, tip: Vector3, aim: Vector3) -> Quaternion:
 	return Quaternion((turn * tip).normalized(), aim.normalized()) * turn
@@ -151,7 +214,7 @@ static func _aimed(turn: Quaternion, tip: Vector3, aim: Vector3) -> Quaternion:
 ## True while the gesture alone places the arms. The end of a draw hands them
 ## over to the carry of long weapons, so the weapon rises straight into it.
 func owns_arms() -> bool:
-	return running() and (not _drawn or _played() < CARRY_FROM)
+	return running() and (not _drawn or _played() < _carry_from)
 
 
 ## Share of the gesture already played.

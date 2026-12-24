@@ -101,6 +101,7 @@ var _hands_free := false
 ## The weapon is still waiting for the hand to reach it (PlayerAnimator).
 var _swap_pending := false
 var _swap_serial := 0
+var _sling_serial := 0
 ## Angle of the current weapon on the back, for the draw and stow gestures.
 var _seat := Quaternion.IDENTITY
 
@@ -391,6 +392,14 @@ func _ease_held() -> void:
 	var body := HaftCarry.body_frame(player.facing(), Vector3.UP)
 	var carry := body * HaftCarry.CARRY_AXIS if carried_long.has(family) else Vector3.ZERO
 	var via := body * BLADE_PASS if family == &"blade" else Vector3.ZERO
+	var off_hand := slot(off_hand_bone)
+	if family == &"shortbow" and off_hand != null:
+		for child in off_hand.get_children():
+			if child.is_in_group(WeaponVisual.GROUP) and not child.is_queued_for_deletion():
+				var model := child as Node3D
+				model.transform = off_hand_offset
+				var left := model.global_transform
+				animator.gestures.ease_bow(model, hand_mount, left, back, _seat)
 	for child in hand_mount.get_children():
 		if child.is_in_group(WeaponVisual.GROUP) and not child.is_queued_for_deletion():
 			animator.gestures.ease_weapon(child as Node3D, back, _seat, carry, via)
@@ -617,11 +626,27 @@ func _on_stone_thrown(_stone: SlingStone) -> void:
 	reload.timeout.connect(show_stone_in_sling.bind(true))
 
 
+## Shows the sling in the hand once the hand has been to the belt for it.
+func _swap_sling(aiming: bool) -> void:
+	_sling_serial += 1
+	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
+	var wait := animator.gestures.reach_hip() if aiming and animator != null else 0.0
+	if wait <= 0.0:
+		show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
+		return
+	var serial := _sling_serial
+	get_tree().create_timer(wait, false, true).timeout.connect(
+		func() -> void:
+			if serial == _sling_serial:
+				show_sling_in_hand(player.stats.ranged_weapon)
+	)
+
+
 func _on_state_changed(state: Player.State) -> void:
 	if _swap_pending and state != Player.State.MOVE:
 		_show_drawn()
 	var aiming := state == Player.State.AIM and player != null and not player.shooter.has_bow()
-	show_sling_in_hand(player.stats.ranged_weapon if aiming else null)
+	_swap_sling(aiming)
 	if state == Player.State.TOOL:
 		show_quick_tool(player.belt.tool_at(player.tools.slot) if player.belt != null else null)
 	else:

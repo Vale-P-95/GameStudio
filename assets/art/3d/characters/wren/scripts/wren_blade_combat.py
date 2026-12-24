@@ -1818,6 +1818,10 @@ STOW_WARP = [(0.0, 66), (0.3, 83), (0.55, 95), (0.7, 104), (1.0, 118)]
 # reference before the guard it settles into.
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_draw_pole.json")) as ref:
     POLE_REF = json.load(ref)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_draw_bow.json")) as ref:
+    BOW_REF = json.load(ref)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wren_draw_hip.json")) as ref:
+    HIP_REF = json.load(ref)
 VIDEO = {
     # reference, grip along the back axis, weapon tip along (+) or against (-) it,
     # warps, whether the clip ends on the armed guard
@@ -1826,6 +1830,15 @@ VIDEO = {
              [(0.0, 0), (0.36, 14), (0.45, 24), (0.62, 40), (0.8, 52), (1.0, 60)],
              [(0.0, 60), (0.2, 52), (0.38, 40), (0.55, 24), (0.64, 14), (1.0, 0)],
              False),
+    # Over the shoulder by the upper limb, then both hands meet in front. The
+    # reference holds there, so the stow is the draw read backwards.
+    "bow": (BOW_REF, HAFT_REACH, 1.0,
+            [(0.0, 0), (0.36, 22), (0.45, 30), (0.6, 40), (0.75, 56), (0.88, 70), (1.0, 88)],
+            [(0.0, 88), (0.25, 56), (0.4, 40), (0.55, 30), (0.7, 22), (1.0, 0)],
+            False),
+    # The sling off the right hip and up, into the whirl that follows.
+    "hip": (HIP_REF, 0.0, 1.0, [(0.0, 0), (0.45, 17), (1.0, 30)],
+            [(0.0, 30), (0.55, 17), (1.0, 0)], False),
 }
 
 
@@ -1880,7 +1893,10 @@ def video_gesture(stow=False, seconds=1.1, kind="blade"):
 
             wrist = seen(frame)
             if side == "R":
-                grip = PB["DEF-spine.003"].matrix @ (BACK_GRIP + BACK_AXIS * reach_up)
+                if kind == "hip":
+                    grip = PB["DEF-hips"].matrix @ HIP_GRIP
+                else:
+                    grip = PB["DEF-spine.003"].matrix @ (BACK_GRIP + BACK_AXIS * reach_up)
                 hilt = grip + (shoulder - grip).normalized() * 0.06
                 wrist += (hilt - seen(video_frame(warp, grab))) * near
             if side == "R" and kind == "blade":
@@ -1905,7 +1921,7 @@ def video_gesture(stow=False, seconds=1.1, kind="blade"):
     pose(grab, 0.0)
     axis = tip * (PB["DEF-spine.003"].matrix.to_3x3() @ BACK_AXIS).normalized()
     now = (PB["DEF-hand.R"].matrix.to_3x3() @ SOCKET_FORWARD).normalized()
-    hold = Quaternion().slerp(now.rotation_difference(axis), 0.6)
+    hold = Quaternion().slerp(now.rotation_difference(axis), 0.0 if kind == "hip" else 0.6)
 
     arm = [n for n in ORDER if n.endswith((".R", ".L"))
            and any(part in n for part in ("upper_arm", "forearm", "hand"))]
@@ -1944,9 +1960,10 @@ record("Draw_Back", video_gesture(seconds=1.1))
 record("Stow_Back", video_gesture(stow=True, seconds=1.2))
 record("Draw_Pole", video_gesture(seconds=1.3, kind="pole"))
 record("Stow_Pole", video_gesture(stow=True, seconds=1.35, kind="pole"))
-for name, where, to_left in (("Hip", "hip", False), ("Bow", "back", True)):
-    record("Draw_" + name, gesture(where, to_left=to_left, seconds=1.15 if to_left else 0.9))
-    record("Stow_" + name, gesture(where, stow=True, to_left=to_left, seconds=1.15 if to_left else 0.9))
+record("Draw_Bow", video_gesture(seconds=1.25, kind="bow"))
+record("Stow_Bow", video_gesture(stow=True, seconds=1.3, kind="bow"))
+record("Draw_Hip", video_gesture(seconds=0.55, kind="hip"))
+record("Stow_Hip", video_gesture(stow=True, seconds=0.6, kind="hip"))
 
 for name, action in sorted(body_actions.items()):
     record(name, cleaned(name, action))
