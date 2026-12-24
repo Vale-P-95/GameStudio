@@ -1,0 +1,29 @@
+{
+  "name": "wren",
+  "match": ["DEF-hips", "DEF-spine.003", "DEF-f_index.01.L"],
+  "map": {
+    "hips": "DEF-hips", "head": "DEF-head",
+    "shoulder.L": "DEF-shoulder.L", "upper_arm.L": "DEF-upper_arm.L", "forearm.L": "DEF-forearm.L", "hand.L": "DEF-hand.L",
+    "shoulder.R": "DEF-shoulder.R", "upper_arm.R": "DEF-upper_arm.R", "forearm.R": "DEF-forearm.R", "hand.R": "DEF-hand.R",
+    "thigh.L": "DEF-thigh.L", "shin.L": "DEF-shin.L", "foot.L": "DEF-foot.L", "toe.L": "DEF-toe.L",
+    "thigh.R": "DEF-thigh.R", "shin.R": "DEF-shin.R", "foot.R": "DEF-foot.R", "toe.R": "DEF-toe.R",
+    "knuckle.L": "DEF-f_middle.01.L", "knuckle.R": "DEF-f_middle.01.R",
+    "index.L": "DEF-f_index.01.L", "index.R": "DEF-f_index.01.R",
+    "pinky.L": "DEF-f_pinky.01.L", "pinky.R": "DEF-f_pinky.01.R"
+  },
+  "spine": ["DEF-spine.001", "DEF-spine.002", "DEF-spine.003"],
+  "neck": ["DEF-neck"],
+  "fingers": {
+    "f_index": [-6, -2, 0], "f_middle": [-5, 0, 0], "f_ring": [-4, 2, 1],
+    "f_pinky": [-3, 4, 2], "thumb": [0, 0, 0]
+  },
+  "grip_fingers": {
+    "f_index": [35, 55, 35], "f_middle": [42, 62, 40], "f_ring": [46, 66, 42],
+    "f_pinky": [50, 68, 44], "thumb": [0, 25, 30]
+  },
+  "sockets": {
+    "R": {"at": [-0.028, 0.042, 0.0], "axis": [0.0, 0.4695, 0.8829]},
+    "L": {"at": [0.028, 0.042, 0.0], "axis": [0.0, 0.4695, 0.8829]}
+  },
+  "limits": {"wrist_swing": 30, "elbow_flex": 145, "knee_in": 0.035}
+}

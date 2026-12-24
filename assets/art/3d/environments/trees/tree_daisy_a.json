@@ -1,0 +1,25 @@
+{
+ "name": "tree_daisy_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 892,
+   "bytes": 60288
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 144,
+   "bytes": 13784
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 44,
+   "bytes": 5176
+  }
+ ],
+ "size_m": [
+  0.75,
+  0.65,
+  0.25
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "tree_gentian_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1334,
+   "bytes": 62900
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 732,
+   "bytes": 33640
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 208,
+   "bytes": 13692
+  }
+ ],
+ "size_m": [
+  0.88,
+  0.84,
+  1.02
+ ]
+}

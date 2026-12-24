@@ -1,0 +1,25 @@
+{
+ "name": "tree_saxifrage_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1776,
+   "bytes": 98516
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 288,
+   "bytes": 24296
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 154,
+   "bytes": 14088
+  }
+ ],
+ "size_m": [
+  1.15,
+  0.99,
+  0.49
+ ]
+}

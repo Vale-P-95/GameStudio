@@ -1,0 +1,92 @@
+# Collaudatore automatico
+
+Wren percorre da sola una terra con il suo vero controller (gradini, scavalcamenti, nuoto) e scrive un resoconto dei difetti in ordine di gravità, con posizione, mappa e foto. Riunisce ciò che facevano a pezzi `level_walker`, `verify_*`, `hollow_plains_walk` e `popin_walk`, che restano per i controlli mirati.
+
+I difetti sono osservazioni, non verdetti: il codice di uscita è 1 solo se il giro non si è potuto fare.
+
+## I comandi
+
+Nel cloud, senza scheda grafica (percorsi, collisioni, materiali, errori del registro):
+
+```sh
+godot --headless --fixed-fps 60 --path . res://tools/godot/playtester/playtester.tscn -- stillmere /tmp/giro
+```
+
+Un giro intero di Stillmere dura circa mezz'ora di calcolo: si divide in processi da 2 GB di memoria l'uno e si riunisce alla fine.
+
+```sh
+P="godot --headless --fixed-fps 60 --path . res://tools/godot/playtester/playtester.tscn -- stillmere"
+$P /tmp/giro/sentieri nosurvey grid=0 &
+$P /tmp/giro/fuori-1 nopaths nosurvey part=1/2 &
+$P /tmp/giro/fuori-2 nopaths nosurvey part=2/2 &
+wait
+# Gli oggetti: con la scheda simulata, perché senza scheda le copie dei massi non hanno posto.
+VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a godot --fixed-fps 60 --path . \
+  res://tools/godot/playtester/playtester.tscn -- stillmere /tmp/giro/oggetti nopaths grid=0 photos=0
+$P /tmp/giro/tutto merge=/tmp/giro/oggetti,/tmp/giro/sentieri,/tmp/giro/fuori-1,/tmp/giro/fuori-2
+```
+
+Le foto dello stesso giro, con la scheda simulata dal processore:
+
+```sh
+VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a godot --path . --rendering-method forward_plus \
+  --fixed-fps 60 --resolution 960x540 --audio-driver Dummy res://tools/godot/playtester/playtester.tscn \
+  -- stillmere /tmp/giro from=/tmp/giro/resoconto.json
+```
+
+Sul PC, i sentieri con foto e fluidità (dura quanto la camminata vera, circa mezz'ora per Stillmere). `grid=0` salta il fuori strada, che si fa nel cloud. Lo strumento mette da parte la sincronia verticale, il limite di fotogrammi e la finestra scelti dal giocatore, senza salvare nulla:
+
+```sh
+godot --path . res://tools/godot/playtester/playtester.tscn -- stillmere C:/Dev/gs_bench_out/giro size=2560x1440 grid=0
+```
+
+Sul PC, i lampi (legge ogni immagine, quindi non misura i tempi): la stessa riga con `--fixed-fps 60`, la parola `flashes` in fondo e **un'altra cartella di uscita**, altrimenti copre il resoconto dei tempi.
+
+Sul PC, un ramo contro main, in 1080p e QHD, a giri alternati, con verdetto:
+
+```sh
+godot --headless --path . --script res://tools/godot/playtester/compare_views.gd -- <cartella main> <cartella ramo> stillmere <cartella di uscita> views=village,hodag rounds=2
+```
+
+Tutte e due le cartelle devono contenere questo strumento. Basta Godot, Python non serve.
+
+Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narrows`, `scrivenhold`.
+
+| Parola | Cosa fa |
+| --- | --- |
+| `paths=a,b` | percorre solo questi sentieri |
+| `grid=<m>` | passo della griglia fuori strada (25; 0 la salta) |
+| `nosurvey` | salta il controllo degli oggetti |
+| `nopaths`, `part=<i>/<n>` | salta i sentieri; fa solo una parte del fuori strada: per dividere il giro in più processi |
+| `merge=<cartella>,<cartella>` | non apre la terra: un solo resoconto da quelli delle parti |
+| `photos=<n>` | numero massimo di foto (60) |
+| `from=<resoconto.json>` | non cammina: fotografa i difetti di un giro già fatto |
+| `size=<l>x<a>` | misura della finestra |
+| `limit=<minuti>` | dopo tanti minuti chiude il gioco, se il giro non è finito (180) |
+| `flashes` | cerca i lampi invece di misurare i tempi |
+| `selfcheck` | prova il collaudatore su difetti messi apposta; uscita 1 se non li vede |
+
+## Cosa segnala
+
+| Tipo | Gravità | Quando |
+| --- | --- | --- |
+| blocco, muro invisibile | critico | sul sentiero non passa in nessun modo; invisibile se lì non si vede nulla. Grave se girandogli intorno cade sotto il terreno, medio se davanti non c'è niente di riconoscibile |
+| trappola | critico | fuori strada non esce in otto direzioni, nemmeno saltando |
+| caduta sotto il terreno, stato bloccato | critico | finisce sotto la mappa, o resta 10 s nella stessa mossa |
+| cade dal percorso | medio | resta sotto il piano del sentiero |
+| caduta alta | medio o lieve | cade da circa 4 m o più |
+| posizione rotta | grave | un oggetto con posto o misura non validi |
+| spostata, avviso nel registro | lieve | una scena la porta altrove; un avviso del motore |
+| errore nel registro, materiale mancante, bordo aperto | grave | con lo script e la riga che lo causano |
+| intralcio | medio o lieve | passa solo aggirando o saltando |
+| senza collisione | medio o lieve | oggetto visibile all'altezza del corpo che Wren attraversa; medio se è grande e vicino a un sentiero |
+| pop-in | medio | sparisce di colpo quando a schermo è alto almeno 40 punti su 1080 |
+| scatto, zona pesante, lampo | grave o medio | solo con una scheda grafica vera |
+
+## Cosa non vede
+
+Creature, dialoghi e scene vengono tolti prima del giro; gli interni non vengono ancora visitati; la bellezza di un'inquadratura resta all'occhio. Le foto fatte con la scheda simulata hanno luci e ombre semplificate: servono a riconoscere il punto, non a giudicare la resa. Il salvataggio del giocatore non viene toccato (usa `user://playtester`).
+
+## Il PC di Valerio
+
+Le corse sul PC le lancia solo la sessione che gestisce le misure. L'uso automatico quando Valerio non c'è **non è attivo**: servono prima i suoi orari e il suo consenso.

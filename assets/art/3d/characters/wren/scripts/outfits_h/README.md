@@ -16,6 +16,7 @@ Blender 5.3 (`blender -b -P script.py`), Python di sistema con numpy, scipy, num
 | 8 | `accessori.py`, `ao.py` | Cintura, borsa con libro, boccette |
 | 9 | `monta.py`, `comuni/usura.py` | Gola, scollo, fodera, pesi finali e seconda UV "Usura" per lo sporco delle terre |
 | 10 | `comuni/pulisci.py` | Facce nulle, spigoli sciolti, isole rovesciate; scrive il GLB |
+| 11 | `comuni/falda.py`, `esporta.py` | Pesi della falda sotto la cintura sfumati, poi il GLB finale |
 
 Prove: `vestito2/gioco.sh` (12 animazioni in Forward+), `volto.sh` e `collo.sh` (primi piani).
 

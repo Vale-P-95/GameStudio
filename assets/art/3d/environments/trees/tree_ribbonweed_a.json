@@ -1,0 +1,25 @@
+{
+ "name": "tree_ribbonweed_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1664,
+   "bytes": 66600
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 262,
+   "bytes": 15300
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 60,
+   "bytes": 5120
+  }
+ ],
+ "size_m": [
+  2.55,
+  1.0,
+  0.49
+ ]
+}

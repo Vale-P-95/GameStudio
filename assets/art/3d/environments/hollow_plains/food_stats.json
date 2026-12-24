@@ -1,0 +1,86 @@
+{
+ "stall_food": {
+  "triangoli": [
+   27180,
+   13526,
+   5846
+  ],
+  "misure_m": [
+   3.09,
+   2.67,
+   1.61
+  ]
+ },
+ "grain_sacks": {
+  "triangoli": [
+   10954,
+   4477,
+   1839
+  ],
+  "misure_m": [
+   2.46,
+   1.02,
+   1.72
+  ]
+ },
+ "cheese_crate": {
+  "triangoli": [
+   6248,
+   1409,
+   767
+  ],
+  "misure_m": [
+   1.95,
+   0.62,
+   1.58
+  ]
+ },
+ "stump_tools": {
+  "triangoli": [
+   7330,
+   3476,
+   1011
+  ],
+  "misure_m": [
+   1.79,
+   1.02,
+   1.47
+  ]
+ },
+ "copper_lantern": {
+  "triangoli": [
+   4448,
+   2312,
+   1039
+  ],
+  "misure_m": [
+   0.88,
+   0.67,
+   0.9
+  ]
+ },
+ "candle_niche": {
+  "triangoli": [
+   11568,
+   5087,
+   1477
+  ],
+  "misure_m": [
+   1.36,
+   1.13,
+   0.89
+  ]
+ },
+ "oil_lamp_shelf": {
+  "triangoli": [
+   4964,
+   2115,
+   695
+  ],
+  "misure_m": [
+   1.14,
+   1.46,
+   0.92
+  ]
+ }
+}

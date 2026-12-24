@@ -11,12 +11,15 @@ render_mode cull_disabled, alpha_to_coverage;
 
 group_uniforms surface;
 uniform sampler2D leaves_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+// A fixed slot: the bark of the same tree numbers its own tint 0 and would write over this one.
 // Multiplies the painted leaves: one model gives green, olive and golden trees.
-instance uniform vec3 leaf_tint : source_color = vec3(1.0);
+instance uniform vec3 leaf_tint : source_color, instance_index(9) = vec3(1.0);
 uniform vec3 deep_tint : source_color = vec3(0.78, 0.76, 0.80);
 uniform vec3 sunny_tint : source_color = vec3(1.0, 0.97, 0.80);
 uniform float tone_variation : hint_range(0.0, 0.6) = 0.24;
 uniform float alpha_cut : hint_range(0.05, 0.95) = 0.45;
+// How much a card seen edge-on dissolves: 1 for leaf sprays, 0 for plants made of flat leaves.
+uniform float edge_dissolve : hint_range(0.0, 1.0) = 1.0;
 
 group_uniforms wind;
 // Sway of the top of the tree in metres at wind strength 1, and trembling of the leaves.
@@ -60,7 +63,7 @@ void fragment() {
 	// Mipmaps thin the leaves out: give the cover back with distance.
 	vec2 texel = UV * vec2(textureSize(leaves_tex, 0));
 	float mip = max(0.0, 0.5 * log2(max(dot(dFdx(texel), dFdx(texel)), dot(dFdy(texel), dFdy(texel)))));
-	ALPHA = clamp(tex.a * (1.0 + mip * 0.22) - edge_on * 0.7, 0.0, 1.0);
+	ALPHA = clamp(tex.a * (1.0 + mip * 0.22) - edge_on * 0.7 * edge_dissolve, 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
 	ALPHA_ANTIALIASING_EDGE = 0.3;
 	ALPHA_TEXTURE_COORDINATE = texel;

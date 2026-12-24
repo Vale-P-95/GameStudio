@@ -57,6 +57,10 @@ Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cort
 
 **Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,45). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
 
+## Il canale (tavola 204)
+
+Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` in `tools/blender/village_kit/canal204.py`): parapetto a pilastrini e pannelli di ferro, ponte ad arco con balaustra, lanterne e stendardi. Cinque chiatte (`hold_barge`, senza collisione), lampioni e paletti sulla riva ovest, lastre grandi sulla stessa riva. Pianta, quote e collisioni non cambiano: il canale resta largo 3,6 m, più stretto di quello della tavola.
+
 ## 5. Verifiche
 
 - `tools/godot/verify_scrivenhold.tscn`: una capsula delle dimensioni di Wren percorre i dieci sentieri nei due sensi, scale, ponticelli e androni compresi.
@@ -67,3 +71,23 @@ Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cort
 
 - Misura sul PC di Valerio contro i 16,7 ms.
 - Lamassu, nue e arena; interni delle case; abitanti.
+
+## La strada sotto l'acquedotto (tavola 207)
+
+- `hold_aqueduct`: 30 m in calcare a tre archi, cornice, parapetto di ferro, stendardi, lanterne e pinnacoli, sul viale a z 36,2. Modello in `tools/blender/village_kit/aqueduct207.py`.
+- `hold_tavern_a/b`: mescite con tenda rossa, tavolino, sgabelli, botti e lanterna, lungo il lato est a z 68, 60, 45, 37 e 13. Non vanno davanti agli androni (z 76 e 28), dove fermano le camminate.
+- Portale della torre dell'Archivio: androne profondo, due ante di quercia semiaperte e scaffali di faldoni in controluce.
+- Prova: `production/qa/evidence/scrivenhold_acquedotto/`. `verify_scrivenhold` passa.
+
+## Giardini pensili (tavola 206)
+
+- Nel giardino dell'orologio: quattro `hold_pergola`, aiuole `hold_bed_a/b`, graticci d'edera `hold_trellis` contro le case a nord e a est.
+- `hold_roof_chimney` sui tetti del viale e del giardino. Modelli in `tools/blender/village_kit/gardens206.py`.
+- Le aiuole stanno fuori dai percorsi: dopo ogni spostamento rilanciare `verify_scrivenhold`.
+- Prove in `production/qa/evidence/scrivenhold_giardini/`.
+
+## Arredi di strada (tavole 201 e 203)
+
+- `hold_sign_*` (libro, chiave, stivale, boccale, incudine) e `hold_awning_blue` sulle facciate est del viale; `hold_laundry` nel vicolo a x 22; `hold_bell_post` e `hold_chain_stones` sul marciapiede ovest. Modelli in `tools/blender/village_kit/street201.py`.
+- Il filo delle facciate est è a `XE - 0,75` (profondità dei palazzi 6,7 m): insegne, tende e mescite vanno lì, a `XE` finiscono dentro il muro.
+- Prove in `production/qa/evidence/scrivenhold_strada/`.

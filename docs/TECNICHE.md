@@ -40,6 +40,10 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Memoria del suolo | fluidità nelle viste dall'alto | spenta |
 | Terreno che sente chi passa | erba che reagisce ai corpi | spenta |
 | Bordi pieni, colori su un quarto dei punti | fluidità in QHD | spenta |
+| Fumo illuminato da sei lati | resa di fumo e polvere | spenta |
+| Ombre di contatto | erba e oggetti che toccano terra | spenta |
+| Impronte su neve e fango | tracce che restano e si seguono | spenta |
+| Luce del cielo che sa che cosa la copre | ombre profonde e viola-blu, incavi scuri | spenta |
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
@@ -152,7 +156,45 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
 - **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. Millisecondi **non ancora misurati** sul PC.
 - **Limiti:** immagine più morbida; non provata con Wren e creature in movimento; non va sommata all'FSR 2.
-- **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §8.
+- **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl` (PR 661); [tech](tech/tecniche-nuove-rendering-2026-12.md) §8.
+
+### Fumo illuminato da sei lati
+- **Stato:** spenta: nessuna scena la usa.
+- **Problema:** il fumo dei camini ha una luce finta e in controluce resta grigio; la nube di gas ignora le luci.
+- **Come funziona:** due texture dicono quanta luce attraversa lo sbuffo da destra, sinistra, alto, basso, davanti e dietro. Lo shader le mescola secondo la posizione di ogni luce.
+- **Come si usa:** `SixWaySmoke.chimney(misura)`, `.campfire()`, `.heavy_blow(raggio).burst(nodo, punto)`.
+- **Misurato:** cloud: rende in controluce e al tramonto, di lato e dall'alto è quasi pari a oggi. Letture per punto: 2,0 in media contro 2,3 di oggi, su un'area del 44% più piccola. Millisecondi **non misurati**.
+- **Limiti:** in controluce ogni sbuffo ha un bordo chiaro, troppo evidente nella polvere; non riceve ombra da case e alberi; non provato in una terra vera.
+- **Dove sta:** `src/vfx/six_way_smoke.gd`, `assets/art/shaders/six_way_smoke.gdshader`; le texture si rifanno con `tools/vfx/make_six_way_smoke.py`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §C.
+
+### Ombre di contatto
+- **Stato:** spenta: nessuno shader del gioco la legge.
+- **Problema:** l'erba non sta nella mappa delle ombre, quindi non fa ombra e sembra appoggiata.
+- **Come funziona:** prima dei colori un calcolo parte da ogni punto dello schermo e cerca verso il sole se qualcosa lo copre. Il risultato toglie solo la luce del sole: lampade, cielo e ciò che è già in ombra non cambiano.
+- **Come si usa:** `effect.sun = sole; ContactShadows.apply(world_environment, effect)`, e gli shader devono includere `contact_shade.gdshaderinc`.
+- **Misurato:** cloud: differenza 0 su muro in ombra, lampada e cielo; il prato si scurisce da 128 a 120 su 255. Millisecondi **non misurati**, stima 0,7-1,3 ms in QHD.
+- **Limiti:** le ombre dei fili sottili sono tratteggiate e da vicino sfarfallano di più (da 2,8 a 7,4 nella prova a 720p, ombre in movimento comprese). Per stivali e sassi vicini il guadagno è minimo. Agisce solo su ciò che è a schermo.
+- **Dove sta:** `src/rendering/contact_shadows.gd` e `.glsl`; prova `tools/godot/contact_shadows_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §6.
+
+### Impronte su neve e fango
+- **Stato:** spenta: il terreno del gioco non la legge ancora.
+- **Problema:** neve e fango restano intatti dove si cammina, e una pista non si può seguire (I-128).
+- **Come funziona:** ogni impronta sta in una lista con forma (stivale, zampa, zoccolo, solco), profondità ed età. Una mappa di 20 m attorno alla camera, 2 cm a punto, ridisegna solo i riquadri che cambiano. Tornando sul posto le impronte ci sono ancora, invecchiate.
+- **Come si usa:** nodo `FootprintField`, poi `dress(materiale)`, `lit_by(sole)` e `stamp(...)` a ogni piede che tocca terra.
+- **Misurato:** cloud: allontanandosi 60 m e tornando l'immagine è identica. Memoria 5,2 MB. Millisecondi **non misurati**, stima sotto 0,2 ms.
+- **Limiti:** tracce deboli sulla neve a sole alto; svaniscono a circa 14 m davanti alla camera; non si salvano su disco; non ancora legate ai piedi animati; zoccolo e `follow()` mai guardati a schermo.
+- **Dove sta:** `src/rendering/footprint_field.gd`, `.glsl`, `footprint_ground.gdshaderinc`; prova `tools/godot/footprint_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §B.
+
+### Luce del cielo che sa che cosa la copre
+- **Stato:** spenta. Resa approvata da Valerio il 24/12/2026; si accende se la misura sul PC rientra nei limiti (1080p sotto 16,7 ms; in QHD al massimo +0,8 ms, oppure comunque sotto 16,7 ms).
+- **Problema:** la luce d'ambiente è un colore caldo uguale ovunque: sotto gronde, chiome e muri non c'è buio, e l'ombra ha la tinta del sole.
+- **Come funziona:** dalla profondità dell'immagine si calcola, a metà risoluzione, quanto cielo è coperto attorno a ogni punto e quanta luce rimbalza dalle cose vicine. Il risultato va al motore al posto della sua occlusione, che resta spenta: vale per tutti i materiali senza toccarne gli shader. La luce d'ambiente vira al viola-blu ma tiene la forza decisa dall'ora e dal tempo.
+- **Come si usa:** `SkyShade.apply(world_environment, SkyShade.new())`; con `null` si toglie. Manopole: `radius`, `power`, `sky_hue`, `sky_share`, `sky_fill`, `on_lights`, `bounce`.
+- **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4% (rosso da 165 a 156 su 255 dopo la regolazione, prima 149). Di notte le ombre si approfondiscono senza perdere le finestre. Versione leggera, `SkyShade.new(1)`: a occhio uguale. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha le righe "con luce del cielo coperta, giri 2" (piena) e "giri 1" (leggera).
+- **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
+- **Dove sta:** `src/rendering/sky_shade.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §9.
+
+## Tecniche in prova
 
 ### Scelta pianta per pianta sulla scheda grafica ("setaccio")
 - **Stato:** spento (in `main` dalla PR 669). Entra solo con almeno 1 ms in meno sul PC, senza picchi peggiori e dopo che Valerio ha visto il confronto.

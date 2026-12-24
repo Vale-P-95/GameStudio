@@ -11,6 +11,7 @@ signal scene_triggered(scene_id: String)
 ## The player rested at a rest point and the light moved on to `preset_name`.
 signal rested(poi_id: String, preset_name: String)
 
+const GroundHeight := preload("res://src/levels/ground_height.gd")
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
@@ -171,6 +172,8 @@ func _ready() -> void:
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
+	# On the layer of the water, which only Wren adds to her mask.
+	add_child(EdgeWalls.new(layout.terrain_size(), LAYER_SWIM))
 	if layout.has_water():
 		_build_water()
 	_build_paths()
@@ -329,7 +332,7 @@ func _shape_terrain(_heights: Image) -> void:
 
 ## Terrain height at a world position, from Terrain3D.
 func height_at(x: float, z: float) -> float:
-	return terrain.data.get_height(Vector3(x, 0.0, z))
+	return GroundHeight.at(terrain, x, z)
 
 
 func _build_environment() -> void:

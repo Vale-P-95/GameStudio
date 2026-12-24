@@ -1598,6 +1598,12 @@ msgstr "Bandage"
 msgid "Barbed bolts"
 msgstr "Barbed bolts"
 
+msgid "Honey"
+msgstr "Honey"
+
+msgid "Dried meat and fish"
+msgstr "Dried meat and fish"
+
 msgid "Beeswax"
 msgstr "Beeswax"
 
@@ -2539,6 +2545,36 @@ msgstr "Floe wrecker's pick"
 
 msgid "Stillmere warden's spear"
 msgstr "Stillmere warden's spear"
+
+msgid "UI.ARMS.KIND_MAJOR"
+msgstr "Finest pieces"
+
+msgid "UI.ARMS.KIND_POLE"
+msgstr "Polearms"
+
+msgid "UI.ARMS.KIND_BLADE"
+msgstr "Blades"
+
+msgid "UI.ARMS.KIND_MAUL"
+msgstr "Mauls"
+
+msgid "UI.ARMS.KIND_FLAIL"
+msgstr "Flails"
+
+msgid "UI.ARMS.KIND_HOOK"
+msgstr "Hooks and lines"
+
+msgid "UI.ARMS.KIND_TWIN"
+msgstr "Twin tools"
+
+msgid "UI.ARMS.KIND_SLING"
+msgstr "Slings"
+
+msgid "UI.ARMS.KIND_SHORTBOW"
+msgstr "Bows"
+
+msgid "UI.ARMS.KIND_CROSSBOW"
+msgstr "Crossbows"
 
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Pull the bridge lever [{key}]"

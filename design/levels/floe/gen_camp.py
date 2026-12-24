@@ -49,6 +49,100 @@ BARE_ICE = [[24, 2, 9.0, 5.0], [24, -11, 7.5, 3.0], [-30, 4, 3.0, 6.0], [-14, 62
 TRODDEN = [[*FIRE, 6.5], *[[*p, 5.0] for _, p, _ in HOMES], [4, -3, 3.0], [-23.5, -42.5, 6.0], [*coast.LOOKOUT, 4.0], [*coast.OUTPOST, 7.0]]
 
 
+# di ogni modello, nei suoi metri: la cima e i punti estremi del fondo (x, y, z), presi dalla mesh
+_BASE = dict(
+    floe_ice_arch=(6.12, [(6.76, -0.36, -0.0), (6.69, -0.36, 0.55), (6.49, -0.36, 1.05), (4.42, -0.4, 2.19), (-3.96, -0.41, 2.48), (-5.22, -0.39, 2.38), (-6.01, -0.37, 1.96), (-6.42, -0.36, 1.65), (-6.64, -0.36, 1.14), (-6.62, -0.36, -0.54), (-5.37, -0.38, -2.98), (5.21, -0.39, -2.36), (5.55, -0.38, -2.05), (7.57, -0.05, 0.94), (7.48, -0.05, 1.21), (4.68, -0.05, 2.72), (-6.25, -0.05, 2.45), (-6.79, -0.05, 2.12), (-7.42, -0.05, -0.79), (-7.37, -0.05, -1.02), (6.26, -0.05, -2.33), (7.29, -0.05, -1.23)]),
+    floe_ice_crystals_a=(2.30, [(0.93, -0.19, -0.14), (0.91, -0.19, 0.28), (0.06, -0.28, 0.42), (-0.51, -0.28, 0.01), (-0.44, -0.28, -0.37), (0.1, -0.28, -0.61), (1.71, -0.04, 0.42), (1.64, -0.04, 0.57), (0.69, -0.04, 1.14), (-1.45, -0.04, 0.87), (-1.57, -0.04, 0.72), (-1.63, -0.04, -0.17), (-1.34, -0.04, -0.73), (-0.51, -0.04, -1.12), (0.98, -0.04, -1.13), (1.6, -0.04, -0.44)]),
+    floe_ice_crystals_b=(0.72, [(0.64, -0.27, -0.19), (0.28, -0.3, 0.08), (-0.3, -0.29, 0.36), (-0.8, -0.31, 0.27), (1.73, -0.04, 0.29), (1.67, -0.04, 0.59), (0.75, -0.04, 1.12), (-1.32, -0.05, 1.04), (-1.43, -0.05, 0.98), (-1.68, -0.04, -0.11), (-1.41, -0.04, -0.82), (-0.6, -0.04, -1.2), (0.71, -0.04, -1.0), (1.52, -0.04, -0.46)]),
+    floe_ice_plate_a=(0.63, [(1.62, -0.45, 0.03), (1.61, -0.42, 0.95), (0.99, -0.41, 1.25), (-0.34, -0.41, 1.4), (-0.88, -0.43, -1.12), (0.87, -0.41, -1.15), (2.68, -0.21, -0.38), (0.88, -0.23, 2.14), (0.77, -0.25, 2.2), (-2.25, -0.19, 1.34), (-2.53, -0.2, 1.22), (-2.59, -0.23, 0.79), (-2.51, -0.27, 0.56), (2.28, -0.24, -0.99), (2.64, -0.21, -0.81)]),
+    floe_ice_plate_b=(0.24, [(1.29, -0.23, 1.34), (1.27, -0.23, 1.56), (-0.32, -0.24, 0.96), (-1.24, -0.23, 0.05), (-0.86, -0.22, -0.82), (1.23, -0.22, -0.59), (2.05, -0.2, -0.42), (-1.54, -0.16, 1.38), (-1.83, -0.17, 1.13), (-1.93, -0.16, 0.8), (-1.55, -0.14, -0.95), (0.38, -0.13, -1.35), (1.95, -0.2, -0.73)]),
+    floe_snow_drift=(0.74, [(0.0, -0.12, -0.3), (2.3, -0.05, 0.26), (2.3, -0.05, 0.82), (2.14, -0.05, 0.89), (-2.3, -0.05, 0.6), (-2.3, -0.05, -0.52), (-1.31, -0.05, -1.01), (1.84, -0.02, -0.77), (2.3, -0.05, -0.3)]),
+    floe_snow_hill=(3.13, [(7.0, -0.4, -0.0), (6.77, -0.4, 1.39), (6.04, -0.4, 2.78), (4.77, -0.4, 4.02), (2.65, -0.4, 5.09), (-0.0, -0.4, 5.5), (-2.65, -0.4, 5.09), (-4.77, -0.4, 4.02), (-6.04, -0.4, 2.78), (-6.77, -0.4, 1.39), (-7.0, -0.4, -0.0), (-6.77, -0.4, -1.39), (-6.04, -0.4, -2.78), (-4.77, -0.4, -4.02), (-2.65, -0.4, -5.09), (-0.0, -0.4, -5.5), (2.65, -0.4, -5.09), (4.77, -0.4, -4.02), (6.04, -0.4, -2.78), (6.77, -0.4, -1.39), (5.09, 0.4, 4.17), (2.16, -0.07, 5.34), (-5.31, -0.0, -4.02)]),
+    floe_snow_rock_a=(2.40, [(1.75, -0.25, -0.0), (1.69, -0.25, 0.38), (1.49, -0.25, 0.76), (1.17, -0.25, 1.08), (0.65, -0.25, 1.35), (-0.0, -0.25, 1.45), (-0.65, -0.25, 1.35), (-1.17, -0.25, 1.08), (-1.49, -0.25, 0.76), (-1.69, -0.25, 0.38), (-1.75, -0.25, -0.0), (-1.69, -0.25, -0.38), (-1.49, -0.25, -0.76), (-1.17, -0.25, -1.08), (-0.65, -0.25, -1.35), (-0.0, -0.25, -1.45), (0.65, -0.25, -1.35), (1.17, -0.25, -1.08), (1.49, -0.25, -0.76), (1.69, -0.25, -0.38), (2.46, -0.06, 0.51), (1.99, 0.33, 1.23), (1.66, -0.06, 1.5), (-0.99, -0.06, 1.85), (-2.24, 0.41, 1.1), (-2.42, -0.06, -0.0), (-2.17, -0.06, -1.1), (-0.28, -0.06, -1.92), (0.6, -0.06, -2.03), (1.71, -0.06, -1.35)]),
+    floe_snow_rock_b=(0.99, [(1.3, -0.25, -0.0), (1.27, -0.25, 0.21), (1.14, -0.25, 0.46), (0.92, -0.25, 0.67), (0.53, -0.25, 0.87), (-0.0, -0.25, 0.95), (-0.53, -0.25, 0.87), (-0.92, -0.25, 0.67), (-1.14, -0.25, 0.46), (-1.27, -0.25, 0.21), (-1.3, -0.25, -0.0), (-1.27, -0.25, -0.21), (-1.14, -0.25, -0.46), (-0.92, -0.25, -0.67), (-0.53, -0.25, -0.87), (-0.0, -0.25, -0.95), (1.03, -0.21, -0.74), (1.27, -0.25, -0.21), (2.1, -0.06, -0.28), (1.57, -0.06, 1.02), (1.41, -0.06, 1.18), (-0.69, -0.06, 1.26), (-1.69, -0.06, 0.84), (-2.13, -0.06, -0.04), (-2.13, -0.06, -0.26), (-0.98, -0.06, -1.35), (1.45, -0.06, -1.11), (2.06, -0.06, -0.49)]),
+)
+
+
+def seat(out, ground, walks):
+    """Appoggia i pezzi a terra senza toglierne: segue il pendio, affonda quanto serve e, sull'orlo di un salto o
+    del ghiaccio, sposta di pochi metri. Non usa il caso: il resto del livello non cambia."""
+    rings = [(0.0, 0.0)] + [(r * math.cos(a), r * math.sin(a)) for r in np.arange(0.5, 12.1, 0.5) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
+    near_walk = lambda x, z: float(np.hypot(*(walks - (x, z)).T).min())
+    homes = [(o["x"], o["z"]) for o in out if o["zone"] == "home" and o["k"] not in _BASE]
+    for o in out:
+        if o["k"] not in _BASE:
+            continue
+        tall, rim = _BASE[o["k"]]
+        s, plate = o.get("s", 1.0), "plate" in o["k"]
+        if plate and o["zone"] == "drift":
+            continue
+        local = np.array(rim) * s
+
+        def shape(x, z, yaw, pitch):
+            a, b = math.radians(yaw), math.radians(pitch)
+            px = local[:, 0] * math.cos(b) - local[:, 1] * math.sin(b)
+            py = local[:, 0] * math.sin(b) + local[:, 1] * math.cos(b)
+            wx = x + px * math.cos(a) + local[:, 2] * math.sin(a)
+            wz = z - px * math.sin(a) + local[:, 2] * math.cos(a)
+            return py, np.array([ground(u, v) for u, v in zip(wx, wz)])
+
+        def base_y(x, z):
+            if o["zone"] in ("broken", "ridge") and o.get("pitch"):            # lastre: un poco dentro il ghiaccio
+                return ground(x, z) - (0.1 if o["zone"] == "broken" else 0.12) * s
+            return ground(x, z)
+
+        y0 = o["y"] if "y" in o else ground(o["x"], o["z"])
+        py, g = shape(o["x"], o["z"], o["yaw"], o.get("pitch", 0.0))
+        if plate and y0 <= SEA + 0.11:
+            if (y0 + tall * s > g + 0.05).any():                           # galleggia e si vede
+                continue
+        else:
+            foot = py <= py.min() + 0.1                                     # il lato piu' basso: li' si vede il vuoto
+            if (plate and y0 + py.min() <= SEA + 0.2) or ((y0 + py - g)[foot] > 0.3).mean() < 0.2:
+                continue
+        # il posto piu' vicino in cui sta bene: una lastra o tutta sul ghiaccio o tutta in acqua
+        best = None
+        for dx, dz in rings:
+            x, z = o["x"] + dx, o["z"] + dz
+            moved = math.hypot(dx, dz)
+            if moved and max(abs(x), abs(z)) > max(HALF - 2, abs(o["x"]), abs(o["z"])):
+                continue
+            if moved and (near_walk(x, z) < min(near_walk(o["x"], o["z"]), 3.0) or any(math.hypot(x - a, z - b) < min(math.hypot(o["x"] - a, o["z"] - b), 4.0) for a, b in homes)):
+                continue
+            yaw, pitch = o["yaw"], o.get("pitch", 0.0)
+            if not plate and "crystals" not in o["k"] and "arch" not in o["k"]:
+                reach = 2.0 * s
+                gx = (ground(x + reach, z) - ground(x - reach, z)) / (2 * reach)
+                gz = (ground(x, z + reach) - ground(x, z - reach)) / (2 * reach)
+                cap = 14.0 if "hill" in o["k"] else 28.0
+                if o["zone"] != "home":
+                    yaw = math.degrees(math.atan2(-gz, gx)) % 360           # il lato +X guarda a monte
+                a = math.radians(yaw)
+                pitch = max(-cap, min(cap, math.degrees(math.atan(gx * math.cos(a) - gz * math.sin(a)))))
+            py, g = shape(x, z, yaw, pitch)
+            if plate and (g <= SEA + 0.5).all():
+                best = (x, z, yaw, pitch, SEA + 0.1)
+                break
+            if plate and (g <= SEA + 0.5).any() and not (y0 + py.min() <= SEA + 0.2):
+                continue
+            y = min(base_y(x, z), float((g - py).min()) + 0.3)
+            seen = y + tall * s - ground(x, z)                              # quanto resta fuori
+            if seen >= (0.08 if plate else 0.45 * tall * s):
+                best = (x, z, yaw, pitch, y)
+                break
+        if best is None:
+            print("seat: nessun posto per", o["k"], o["x"], o["z"])
+            continue
+        x, z, yaw, pitch, y = best
+        o.update(x=round(float(x), 2), z=round(float(z), 2), yaw=round(float(yaw), 1))
+        if abs(pitch) >= 0.05:
+            o["pitch"] = round(float(pitch), 1)
+        else:
+            o.pop("pitch", None)
+        if "y" in o or y < ground(x, z) - 0.02:
+            o["y"] = round(float(y), 2)
+
+
 def dense(points, step=1.0):
     out = []
     for (x0, z0), (x1, z1) in zip(points[:-1], points[1:]):
@@ -109,7 +203,7 @@ def objects(ground, shore, bluff, paths):
     spot = lambda along, side=0.0: (root[0] + out_to[0] * along + out_to[1] * side, root[1] + out_to[1] * along - out_to[0] * side)
     for i in range(coast.JETTY_PARTS):
         put("floe_jetty_300", spot(1.2 + 3 * i), yaw, y=SHELF, zone="jetty")
-    put("floe_jetty_end", spot(1.2 + 3 * coast.JETTY_PARTS + 1.2), yaw, y=SHELF, zone="jetty")
+    put("floe_jetty_end", spot(1.2 + 3 * coast.JETTY_PARTS), yaw, y=SHELF, zone="jetty")
     put("floe_umiak", spot(6.2, 3.4), yaw + 90, y=SEA - 0.28, zone="jetty")
     put("floe_kayak", spot(8.4, -2.7), yaw + 84, y=SEA - 0.16, zone="jetty")
     for along in range(0, 18, 3):
@@ -187,6 +281,7 @@ def objects(ground, shore, bluff, paths):
         turn = math.radians(178 + i * 205 / 16)
         away = 780 + 120 * (i % 3)
         put("floe_mountain_" + "ab"[i % 2], (away * math.sin(turn), away * math.cos(turn)), rng.uniform(0, 360), float(rng.choice([1.75, 2.25, 2.75])), SEA - 2, zone="far")
+    seat(out, ground, walks)
     return out
 
 

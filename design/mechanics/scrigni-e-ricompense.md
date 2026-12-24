@@ -1,0 +1,55 @@
+# Scrigni e nascondigli: cosa si trova e dove
+
+> **Stato: tavole approvate da Valerio (24/12/2026).** Niente è ancora nel gioco: i modelli partono dopo il controllo generale, dai sei contenitori e dalla nassa di Stillmere. Le quantità per terra restano da provare.
+> Tavole in `assets/art/concept/containers/`, prompt in `assets/ai-generated/prompts/scrigni-ricompense-2026-12-24.md`.
+> Non aggiunge trama, missioni, valute o materiali nuovi.
+
+## Idea
+
+**La forma dice cosa c'è dentro, il materiale dice quanto vale, la terra dice chi l'ha fatto.** Il giocatore impara le sei
+sagome una volta e le riconosce in tutte le sette terre, ricostruite con i materiali del posto (tavola 00 e tavole dispari).
+
+| Contenitore | Ricompensa (sistema già esistente) | Come si apre | Per terra |
+| --- | --- | --- | --- |
+| Fagotto del viandante | monete: le «borse trovate nel mondo» ([armi e valuta](armi-oggetti-valuta.md) §8, 40 per terra) | si scioglie il nodo | 4 da 10 |
+| Cesta delle provviste | materiali comuni della terra, erbe, bende | si alza il coperchio | 6 |
+| Cassa lunga | armi ([armi e valuta](armi-oggetti-valuta.md) §15, c'è già) | coperchio che resta aperto | 3 o 4, come oggi |
+| Baule delle fogge | Fogge: vestiti e ornamenti | due fibbie | 3 |
+| Cofanetto dei ricordi | Ricordi e Racconti | si gira il medaglione | 4 |
+| Astuccio delle pagine | Pagine strappate e Mappe del tesoro | si rompe il sigillo di cera | 3 |
+
+Le famiglie di collezionabili sono quelle del [piano dell'inventario](piano-inventario-abilita-collezionabili.md) §4; non tutti
+i collezionabili stanno in un contenitore (persone, schizzi e incarichi restano come sono).
+
+**Valore, leggibile da lontano:** legno e corda (comune), fasce di ferro (buono), rame battuto con un pulviscolo d'oro
+`#D9A441` (unico).
+
+## Un nascondiglio speciale per terra
+
+Uno per terra, il premio di una Mappe del tesoro (un pezzo d'arma unico). Ognuno insegna a guardare il mondo in un modo diverso.
+
+| Terra | Nascondiglio | Segno da lontano | Come si apre | Il giocatore impara |
+| --- | --- | --- | --- | --- |
+| Stillmere | nassa affondata sotto un pontile | nodo con nastro rosso sul parapetto | si tira la corda | corde e galleggianti nascondono cose |
+| Cedar Deep | dispensa nel tronco cavo, su una piattaforma | tacca a forma d'ascia | la lanterna scioglie la resina | guardare in alto, usare il calore |
+| Hollow Plains | fossa d'argilla sotto una lastra con zolla | cerchio d'erba corta e bastone col nastro | la pertica fa leva | leggere il terreno |
+| Eight Vales | forziere appeso sotto una gronda sul vuoto | nappa e campanelli visti dalla valle | argano e contrappeso | ciò che si vede dal basso ha una via dall'alto |
+| The Narrows | cassa a scafo in una fessura | galleggiante di giorno, segno chiaro sotto la luna | bassa marea, poi la ruota | marea e luna cambiano dove si arriva |
+| The Floe | cassa dentro un blocco di ghiaccio, presso il relitto | ombra squadrata nel ghiaccio | la lampada a grasso scioglie | il calore apre ciò che il freddo tiene |
+| Scrivenhold | cassetto segreto di uno schedario | righe d'inchiostro spezzate | tre righelli finché la linea si unisce | piccolo enigma da guardare |
+
+## Regole
+
+1. Nessun contenuto a caso: ogni contenitore ha il suo, scritto nei dati (I-73 in `docs/IDEAS.md`).
+2. Si apre una volta sola e resta aperto, salvato.
+3. Nessun segnalino sulla mappa, nessuna trappola, nessun forziere-mostro.
+4. Nessuna parte di creature (D-020).
+5. Niente si perde per sempre (piano dell'inventario §4).
+
+## Da decidere o verificare
+
+- Quanti contenitori per terra: la tabella dà circa 25, da provare a Stillmere.
+- Il pezzo unico nella cassa di ghiaccio: oggi il piccone del relitto sta nella cassa lunga della grotta (§15); va spostato lì o scelto un altro pezzo.
+- Bassa marea, lampada che scioglie, argano e righelli sono meccaniche da costruire. Stillmere e Hollow Plains sono le più economiche.
+- La cera dei sigilli deve restare ambra: in alcune tavole esce rossa, che è il colore dei segni della Cancelleria.
+- Modelli 3D: si fanno in Blender, senza crediti, dopo l'approvazione.

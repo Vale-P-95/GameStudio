@@ -301,7 +301,56 @@ def steps_door():
     return m
 
 
+def brake_pin():
+    """Il perno del freno: il ceppo ferrato con il piolo di rovere, da spezzare con la pertica."""
+    m = Model(333)
+    m.box((0.8, 0.3, 0.8), (0, 0.15, 0), "ashlar", bevel=0.06)
+    m.box((0.34, 0.9, 0.34), (0, 0.75, 0), DARK, bevel=0.05)
+    m.beam((-0.55, 1.12, 0), (0.55, 1.34, 0), 0.16, 0.16, OAK, bevel=0.04)
+    for y in (0.45, 1.0):
+        m.box((0.4, 0.09, 0.4), (0, y, 0), IRON, bevel=0.015)
+    m.ring(0.13, 0.03, (0, 1.45, 0), RUST, "z", 12)
+    return m
+
+
+def float_bucket():
+    """Un secchio grande della catena, rovesciato a galla: ci si sale sopra."""
+    m = Model(334)
+    m.cylinder(0.82, 0.5, (0, 0.25, 0), DARK, "y", 14, 0.9, 0.03)
+    for y, r in ((0.08, 0.83), (0.4, 0.77)):
+        m.ring(r, 0.035, (0, y, 0), IRON, "y", 20, 5)
+    for i in range(5):
+        m.box((0.27, 0.06, 1.3 - abs(i - 2) * 0.18), (-0.56 + i * 0.28, 0.52, 0), OAK, bevel=0.015)
+    return m
+
+
+def great_sluice():
+    """La grande chiusa della Gola: paratoia di rovere e ferro tra due pile, argano e catene."""
+    m = Model(335)
+    for side in (-1.0, 1.0):
+        for row in range(14):
+            stone(m, (1.3 if row % 2 else 1.1, 0.6, 1.4), (side * 5.0, 0.3 + row * 0.62, 0), None, row < 6)
+    for i in range(20):
+        m.box((0.43, 6.6, 0.3), (-4.18 + i * 0.44, 3.3, 0), DARK if i % 3 else OAK, bevel=0.02)
+    for y in (0.6, 2.6, 4.6, 6.2):
+        m.box((8.9, 0.28, 0.14), (0, y, 0.2), IRON, bevel=0.03)
+        for i in range(22):
+            m.cylinder(0.06, 0.08, (-4.2 + i * 0.4, y, 0.29), RUST, "z", 6, bevel=0.01)
+    m.box((11.6, 0.6, 1.1), (0, 8.7, 0), DARK, bevel=0.09)
+    m.cylinder(0.3, 9.0, (0, 7.9, 0.45), OAK, "x", 12, bevel=0.04)
+    for x in (-3.4, 3.4):
+        m.ring(1.0, 0.09, (x, 7.9, 0.75), IRON, "z", 24, 6)
+        for k in range(6):
+            a = math.tau * k / 6
+            m.beam((x, 7.9, 0.75), (x + math.cos(a) * 1.0, 7.9 + math.sin(a) * 1.0, 0.75), 0.1, 0.1, OAK)
+        for k in range(9):
+            m.ring(0.13, 0.035, (x * 0.6, 7.6 - k * 0.22, 0.45), IRON, "z" if k % 2 else "x", 10, 5)
+    serpent(m, [Vector((math.sin(k / 40 * math.tau * 2) * 0.55, 6.2 - k / 40 * 4.6, 0.36)) for k in range(41)], 0.3)
+    return m
+
+
 ALL = {
+    "brake_pin": brake_pin, "float_bucket": float_bucket, "great_sluice": great_sluice,
     "bunk": bunk, "table": table, "stove": stove, "coat_rack": coat_rack, "barrel": barrel,
     "crate": crate, "rope_coil": rope_coil, "bucket": bucket, "brazier": brazier,
     "wall_lantern": wall_lantern, "shield": shield, "banner": hanging_banner,

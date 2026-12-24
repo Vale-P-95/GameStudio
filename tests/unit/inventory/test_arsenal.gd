@@ -34,6 +34,7 @@ func test_finds_every_land_weapon_has_one_source() -> void:
 		var entry := WeaponFindsData.land(land)
 		for list: Array in [entry["finds"], entry["chests"], entry["shop"]["goods"]]:
 			rows += list.size()
+			rows += list.filter(func(row: Dictionary) -> bool: return row.has("also")).size()
 		# No id twice, and three major pieces to choose from.
 		assert_int(sources.size()).is_equal(rows)
 		assert_int(sources.values().count("major")).is_equal(3)
@@ -51,7 +52,7 @@ func test_finds_leave_out_no_weapon_of_the_playable_families() -> void:
 		if file.trim_suffix(".remap").get_extension() != "tres" or placed.has(id):
 			continue
 		var family := String(WeaponFindsData.weapon(id).family.id)
-		assert_array(["pole", "blade", "shortbow", "sling"]).not_contains([family])
+		assert_str(family).override_failure_message("%s has no source" % id).is_empty()
 
 
 func test_finds_still_life_sets_exist() -> void:
