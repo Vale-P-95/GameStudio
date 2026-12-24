@@ -11,8 +11,9 @@ render_mode cull_disabled, alpha_to_coverage;
 
 group_uniforms surface;
 uniform sampler2D leaves_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+// A fixed slot: the bark of the same tree numbers its own tint 0 and would write over this one.
 // Multiplies the painted leaves: one model gives green, olive and golden trees.
-instance uniform vec3 leaf_tint : source_color = vec3(1.0);
+instance uniform vec3 leaf_tint : source_color, instance_index(9) = vec3(1.0);
 uniform vec3 deep_tint : source_color = vec3(0.78, 0.76, 0.80);
 uniform vec3 sunny_tint : source_color = vec3(1.0, 0.97, 0.80);
 uniform float tone_variation : hint_range(0.0, 0.6) = 0.24;

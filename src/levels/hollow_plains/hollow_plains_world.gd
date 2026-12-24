@@ -41,6 +41,7 @@ const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
 
 var objects: ObjectPlacer
+var _zones: Dictionary = {}
 
 
 func _init() -> void:
@@ -54,9 +55,19 @@ func _init() -> void:
 	landing_path = ""
 	gathering_path = DATA_DIR + "hollow_plains_gathering.json"
 	stone_tint = STONE_TINT
+	kit_atlas = "hollow_plains"
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
+
+
+func _prepare_layout() -> void:
+	_zones = HollowPlainsZones.load_all()
+	HollowPlainsZones.merge(layout.data, _zones)
+
+
+func _shape_terrain(heights: Image) -> void:
+	HollowPlainsZones.carve(heights, layout.data.get("carve", []))
 
 
 ## Dry grass on the flat, sienna earth on slopes and roads, stream gravel, ploughed fields.
@@ -128,7 +139,8 @@ func _build_level_content() -> void:
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
-	objects.build(layout.data["objects"], ObjectPlacer.load_kinds(OBJECTS_PATH), height_at)
+	var kinds := HollowPlainsZones.kinds_with(ObjectPlacer.load_kinds(OBJECTS_PATH), _zones)
+	objects.build(layout.data["objects"], kinds, height_at)
 	for course: Dictionary in layout.data.get("brooks", []):
 		var brook := Brook.new()
 		brook.name = String(course["id"]).to_pascal_case()
@@ -136,6 +148,7 @@ func _build_level_content() -> void:
 		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
+	RottenBoard.build(objects, layout.data.get("rotten_boards", []), LAYER_PLAYER_BODY)
 	_add_land_bed()
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)

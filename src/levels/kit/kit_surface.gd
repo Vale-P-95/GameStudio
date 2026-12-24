@@ -11,6 +11,10 @@ const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
 ## Atlas of the buildings of one land, same layout as the village one (tools land_atlas.py).
 const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s.png"
+## Atlas of the house kit (fences, dry stone, hay) of Hollow Plains, same layout as hp_house_kit
+## (tools atlas_house_kit.py).
+const PLAINS_HOUSE_DIR := "res://assets/art/3d/environments/hollow_plains/hollow_plains_house/"
+const PLAINS_HOUSE := PLAINS_HOUSE_DIR + "hollow_plains_house_%s.png"
 
 static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
@@ -48,11 +52,21 @@ static func _dress(made: ShaderMaterial) -> void:
 	var land := _place if _place != "" else String(key[1])
 	var albedo: Texture2D = source.albedo_texture
 	var relief: Texture2D = source.normal_texture
-	if land != "":
+	var orm: Texture2D = source.roughness_texture
+	# The house kit has a neutral vertex colour: it needs an atlas of its own, with brown boards.
+	# Its GLB has no ORM, and the shader reads an empty one as metal.
+	# A land atlas would bleach it, so in any other land it keeps the textures of its model.
+	var house := albedo.resource_path.contains("hp_house_kit")
+	if house and land == "hollow_plains":
+		albedo = load(PLAINS_HOUSE % "albedo")
+		relief = load(PLAINS_HOUSE % "relief")
+		orm = load(PLAINS_HOUSE % "orm")
+	elif not house and land != "":
 		albedo = load(LAND_ATLAS % [land, land, land, "albedo"])
 		relief = load(LAND_ATLAS % [land, land, land, "relief"])
 	made.set_shader_parameter("albedo_atlas", albedo)
 	made.set_shader_parameter("normal_atlas", relief)
+	made.set_shader_parameter("orm_atlas", orm)
 
 
 ## Paints the weather of a place over every kit piece, the ones already made included: `grime`
@@ -106,8 +120,6 @@ static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
 	made.set_shader_parameter("frost", _weather.y)
 	made.set_meta("kit_key", key)
 	_dress(made)
-	if source.roughness_texture != null:
-		made.set_shader_parameter("orm_atlas", source.roughness_texture)
 	if source.emission_enabled:
 		made.set_shader_parameter("glow_atlas", source.emission_texture)
 		made.set_shader_parameter("glow_colour", source.emission)

@@ -23,6 +23,8 @@ const TURN_SPEED := 1.7
 const BLEND := 0.35
 ## Seconds to get up to walking speed.
 const START_TIME := 0.5
+## Seconds in which the pace dies when something cuts the walk short.
+const STOP_TIME := 0.3
 ## Closer than this to a point of the walk, the next one is taken (m).
 const REACHED := 0.25
 ## How far to his right the clip "StepAside" leaves him (m).
@@ -73,6 +75,7 @@ var _bark := ShaderMaterial.new()
 var _leaves := LeafFall.new()
 var _sounds: Dictionary[StringName, AudioStreamPlayer3D] = {}
 var _gaze := SasabonsamGaze.new()
+var _footing := CreatureFooting.new()
 
 @onready var _model: Node3D = $Model
 @onready var _clips: AnimationPlayer = $Model.find_children("*", "AnimationPlayer", true, false)[0]
@@ -84,6 +87,9 @@ func _ready() -> void:
 		_clips.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_clips.animation_finished.connect(_on_clip_finished)
 	_gaze.name = "Gaze"
+	_footing.name = "Footing"
+	_footing.configure(self, _skeleton)
+	_skeleton.add_child(_footing)
 	_skeleton.add_child(_gaze)
 	CreatureInk.apply(_model)
 	CreaturePaint.apply(_model)
@@ -106,6 +112,9 @@ func _process(delta: float) -> void:
 	_grow_bark()
 	if is_walking():
 		_walk(delta)
+	elif _pace > 0.0:
+		_coast(delta)
+	_footing.in_gait = is_walking() and current_clip() == &"Walk"
 	_run_cues()
 
 
@@ -124,6 +133,7 @@ func is_leaving() -> bool:
 
 ## Puts the old trunk at `at` (x, z), turned as he will be when he comes out of it.
 func stand(at: Vector2, toward: Vector2) -> void:
+	_pace = 0.0
 	position = Vector3(at.x, _height(at), at.y)
 	rotation.y = atan2(toward.x - at.x, toward.y - at.y)
 	_way.clear()
@@ -269,6 +279,21 @@ func _set_bark(grown: float) -> void:
 	_bark.set_shader_parameter(&"moss_grown", smoothstep(MOSS_FROM, 1.0, grown))
 
 
+## Nobody stops in one instant: the last of the pace dies while the next clip comes in.
+func _coast(delta: float) -> void:
+	_pace = move_toward(_pace, 0.0, delta / STOP_TIME)
+	var at := Vector2(position.x, position.z)
+	at += Vector2(sin(rotation.y), cos(rotation.y)) * WALK_SPEED * _pace * delta
+	position = Vector3(at.x, _height(at), at.y)
+
+
+## Share of the pace he may keep with `left` metres to go, to arrive already slow.
+func _braking(left: float) -> float:
+	if _way.size() > 1:
+		return 1.0
+	return clampf(sqrt(maxf(left - REACHED, 0.0) / (0.5 * WALK_SPEED * START_TIME)), 0.3, 1.0)
+
+
 ## He always goes the way he looks, and turns as he goes: no foot ever slides sideways.
 func _walk(delta: float) -> void:
 	var at := Vector2(position.x, position.z)
@@ -277,12 +302,13 @@ func _walk(delta: float) -> void:
 	if left.length() < REACHED or (left.length() < 1.2 and left.dot(looks) < 0.0):
 		_way.pop_front()
 		if _way.is_empty():
+			_coast(delta)
 			_clips.speed_scale = 1.0
 			_play(_wanted.pop_front() if not _wanted.is_empty() else &"Watch", 0.5)
 			arrived.emit()
 			return
 		left = _way[0] - at
-	_pace = move_toward(_pace, 1.0, delta / START_TIME)
+	_pace = move_toward(_pace, _braking(left.length()), delta / START_TIME)
 	_clips.speed_scale = maxf(_pace, 0.3)
 	var turn := angle_difference(rotation.y, atan2(left.x, left.y))
 	rotation.y += clampf(turn, -TURN_SPEED * delta, TURN_SPEED * delta) * _pace
