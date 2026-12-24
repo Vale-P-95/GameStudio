@@ -10,6 +10,8 @@ const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
 const ROOMS_PATH := DATA_DIR + "narrows_rooms.json"
+## The pieces of the far shore: stilt houses and salt pans (gen_farshore.py).
+const FARSHORE_PATH := DATA_DIR + "narrows_farshore.json"
 const ROCK_DIR := "res://assets/art/3d/environments/narrows/narrows_rock_walls/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_ROCK := 1
@@ -75,6 +77,7 @@ func _init() -> void:
 	lighting_path = DATA_DIR + "narrows_light_presets.json"
 	dressing_path = DATA_DIR + "narrows_dressing.json"
 	landing_path = ""
+	gathering_path = DATA_DIR + "narrows_farshore_gathering.json"
 	spawn_poi = "N01"
 	start_preset = "narrows_noon"
 	kit_atlas = "narrows"
@@ -134,7 +137,9 @@ func _build_tide_flats() -> void:
 	var flats: Node3D = TIDE_FLATS.new()
 	flats.name = "TideFlats"
 	add_child(flats)
-	flats.build(FLATS_AREA, height_at, layout.water_level(), layout.data["paved"])
+	flats.build(
+		FLATS_AREA, height_at, layout.water_level(), layout.data["paved"] + layout.data["dry"]
+	)
 
 
 ## The sea runs to the horizon, clear over the sand and deep blue in the strait.
@@ -159,6 +164,7 @@ func _build_level_content() -> void:
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(CedarDeepWorld.OBJECTS_PATH), true)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	kinds.merge(ObjectPlacer.load_kinds(FARSHORE_PATH), true)
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)

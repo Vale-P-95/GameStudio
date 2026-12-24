@@ -95,3 +95,20 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 ## La bassa marea
 
 La sabbia scoperta dalla marea ha una pelle a parte (`src/levels/narrows/tide_flats.gd`, `assets/art/shaders/tide_flats.gdshader`): sabbia bagnata, pozze, bordi di schiuma, rigagnoli e onde lasciate nella sabbia, dal rumore in coordinate del mondo. Non ha collisioni e non cambia il terreno.
+
+## La riva ovest: palafitte e saline
+
+*24 dicembre 2026, tavole di estensione approvate da Valerio (PR 660, moduli “casa su palafitte” e “vasche del sale”). Skill usate: `level-design`.*
+
+A nord del villaggio sopravvento, fra la rupe e il mare: tre case su pali nell'acqua (ballatoio, scala sul pontile, reti e barili sotto), un pontile di assi a filo della sabbia e cinque moduli di vasche con rastrello, cassa e mucchi di sale. Le case seguono i colori della riva di Dorric (muri d'acqua, imposte corallo), non il rosa della tavola.
+
+| Cosa | Funzione |
+| --- | --- |
+| Sentiero `farshore` | Porto → banco di sabbia → villaggio sopravvento → pontile: la riva si raggiunge a piedi |
+| N13 Salt Pans | Vista sulle saline; il sale spiega il pesce conservato sulle due rive |
+| N14 Stilt Houses | Secondo punto di riposo della terra (scorre la luce), di fronte al porto |
+| Raccolta | Giunchi, canne e canapa (`narrows_farshore_gathering.json`) |
+
+Il sale non è ancora un materiale dell'inventario: aggiungerlo è una scelta di economia. Le porte delle palafitte sono soglie, senza interno.
+
+File: `gen_farshore.py` (piana, pezzi, sentiero, luoghi), `tools/blender/village_kit/coast_farshore.py` (quattro modelli), `narrows_farshore.json` (catalogo). Foto: `tools/godot/farshore_shots.tscn`; confronto in `production/qa/evidence/environments/narrows-riva-ovest-2026-12-24.jpg`. Non misurato sul PC.

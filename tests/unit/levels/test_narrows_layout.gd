@@ -32,6 +32,7 @@ func test_every_object_is_in_a_catalogue() -> void:
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(CedarDeepWorld.OBJECTS_PATH), true)
 	kinds.merge(ObjectPlacer.load_kinds(NarrowsWorld.OBJECTS_PATH), true)
+	kinds.merge(ObjectPlacer.load_kinds(NarrowsWorld.FARSHORE_PATH), true)
 	assert_array(ObjectPlacer.missing_kinds(_layout().data["objects"], kinds)).is_empty()
 
 
@@ -83,3 +84,22 @@ func test_the_two_shores_keep_their_colours() -> void:
 
 func test_the_critical_path_reaches_the_floe_road() -> void:
 	assert_int(_layout().critical_legs().size()).is_equal(3)
+
+
+func test_the_stilt_houses_stand_in_the_water_and_the_pans_on_dry_ground() -> void:
+	var layout := _layout()
+	var sea := layout.water_level()
+	var kinds := ObjectPlacer.load_kinds(NarrowsWorld.FARSHORE_PATH)
+	var seen: Dictionary[String, int] = {}
+	for item: Dictionary in layout.data["objects"]:
+		var kind := String(item["k"])
+		if not kinds.has(kind):
+			continue
+		seen[kind] = seen.get(kind, 0) + 1
+		if kind.begins_with("coast_stilt"):
+			assert_float(float(item["y"])).is_equal_approx(sea, 0.01)
+		else:
+			assert_float(float(item["y"])).is_between(sea + 0.2, sea + 0.6)
+	for kind: String in kinds:
+		assert_int(seen.get(kind, 0)).override_failure_message(kind).is_greater(0)
+		assert_bool(ResourceLoader.exists(KIT + "%s/%s.glb" % [kind, kind])).is_true()

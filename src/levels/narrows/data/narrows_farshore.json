@@ -1,0 +1,9 @@
+{
+  "source": "design/levels/narrows/gen_farshore.py; modelli in tools/blender/village_kit/coast_farshore.py (tavole di estensione, PR 660).",
+  "kinds": {
+    "coast_stilt_house_a": {"kit": "coast_stilt_house_a", "shape": "", "size": [7.3, 7.3, 8.3], "collide": "kit", "visible_to": 600, "shadow": true, "building": true, "lod": [26, 70], "door_shadows": false, "doors": [{"file": "coast_stilt_house_a_door", "at": [-0.49, 2.4, 0.995], "yaw": 0.0, "width": 0.98, "open": -70}]},
+    "coast_stilt_house_b": {"kit": "coast_stilt_house_b", "shape": "", "size": [8.4, 7.5, 8.3], "collide": "kit", "visible_to": 600, "shadow": true, "building": true, "lod": [26, 70], "door_shadows": false, "doors": [{"file": "coast_stilt_house_b_door", "at": [0.96, 2.4, 0.995], "yaw": 0.0, "width": 0.98, "open": -70}]},
+    "coast_salt_pans_a": {"kit": "coast_salt_pans_a", "shape": "", "size": [7.4, 1.4, 3.9], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+    "coast_salt_pans_b": {"kit": "coast_salt_pans_b", "shape": "", "size": [6.0, 1.4, 3.9], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]}
+  }
+}

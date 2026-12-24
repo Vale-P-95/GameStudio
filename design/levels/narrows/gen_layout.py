@@ -13,6 +13,7 @@ import shutil
 import numpy as np
 from PIL import Image, ImageDraw
 
+import gen_farshore as farshore
 import gen_harbour as harbour
 import gen_strait as g
 from gen_strait import H_MAX, H_MIN, HALF, N, SEA, SEED
@@ -73,6 +74,7 @@ def build():
     ax = np.arange(N, dtype=np.float32) - HALF
     X, Z = np.meshgrid(ax, ax)
     h, field = g.shape(X, Z, (noise(SEED, 110), noise(SEED + 1, 26), noise(SEED + 2, 7)))
+    h = farshore.shape(X, Z, h)
     return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32), field
 
 
@@ -144,6 +146,10 @@ def main():
     h, field = build()
     ground = lambda x, z: at(h, x, z)
     objects = harbour.objects(ground, field, [v["pts"] for v in PATHS.values()])
+    objects, far_pois, far_lamps = farshore.apply(objects, ground)
+    PATHS["farshore"] = dict(kind="trail", pts=farshore.PATH)     # dopo gli oggetti: la semina di scogli e merci non cambia
+    lights = harbour.lights()
+    lights["lamps"] += far_lamps
     legs = []
     for num, name, keys in LEGS:
         pts = [list(p) for key in keys for p in PATHS[key]["pts"]]
@@ -159,10 +165,10 @@ def main():
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
         terrain=dict(size_m=N, region_size=256, regions="2 x 2", vertex_spacing=1.0, height_range=[H_MIN, H_MAX], r16_file="narrows_height.r16",
                      r16_format="uint16 little-endian, righe da nord a sud, colonne da ovest a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)", water_level_y=SEA),
-        objects=objects, decks=decks(h), **harbour.lights(), lines=rows, trodden=[[x, z, 6.0] for _, x, z, _, y in harbour.HOMES if y > 12.7],
+        objects=objects, decks=decks(h), **lights, lines=rows, dry=farshore.DRY, trodden=[[x, z, 6.0] for _, x, z, _, y in harbour.HOMES if y > 12.7],
         paved=[[*r] for r, _ in [*g.FLOORS, *g.WEST_FLOORS]], whirlpool=[*g.WHIRL, 9.0], cave=[*g.CAVE],
         paths={k: dict(kind=v["kind"], length_m=walk(h, v["pts"])[0], pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
-        pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS], inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
+        pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS] + far_pois, inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )
     (HERE / "narrows_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "narrows_height.r16")
