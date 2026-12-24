@@ -294,6 +294,9 @@ func _scatter(rule: Dictionary) -> void:
 	var material := _material_for(rule)
 	for cell: Vector2i in cells:
 		var part := _add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
+		# A dead tree is a mesh of its own, not a bush: its trunk stops the player all the same.
+		if rule.has("trunk"):
+			_add_trunks(part, _local(cells[cell], transforms, part.position), rule)
 		if shade != null and rule.get("shadow", false):
 			_add_light_shadow(part, shade, _shadow_reach(rule))
 
@@ -434,10 +437,46 @@ func _add_cell(
 	)
 	add_child(instance)
 	if rule.get("solid", false):
-		_add_hulls(instance, mesh, members, transforms)
+		var stopping := _stopping(rule, mesh, members, transforms)
+		if not stopping.is_empty():
+			_add_hulls(instance, mesh, stopping, transforms)
 	if rule.get("outline", false):
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
 	return instance
+
+
+## The transforms of `members`, measured from `origin`.
+static func _local(
+	members: PackedInt32Array, transforms: Array[Transform3D], origin: Vector3
+) -> Array[Transform3D]:
+	var spots: Array[Transform3D] = []
+	for i in members:
+		spots.append(transforms[i].translated(-origin))
+	return spots
+
+
+## The instances of `members` that get a collider. A rule with `solid_from` leaves out the small
+## ones (scale under it) and those that reach into a path: a road is never closed by a stone.
+func _stopping(
+	rule: Dictionary, mesh: Mesh, members: PackedInt32Array, transforms: Array[Transform3D]
+) -> PackedInt32Array:
+	if not rule.has("solid_from"):
+		return members
+	var box := mesh.get_aabb()
+	var half := maxf(box.size.x, box.size.z) * 0.5
+	var kept := PackedInt32Array()
+	for i in members:
+		var size := transforms[i].basis.x.length()
+		if size < float(rule["solid_from"]):
+			continue
+		var at := transforms[i].origin
+		var reach := half * size
+		var clear := not _is_blocked(at.x, at.z)
+		for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			clear = clear and not _is_blocked(at.x + side.x * reach, at.z + side.y * reach)
+		if clear:
+			kept.append(i)
+	return kept
 
 
 ## The shadow of plants and stones comes from their lighter levels.
