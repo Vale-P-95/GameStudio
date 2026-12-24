@@ -41,6 +41,15 @@ GROUPS = [
     ((-52, -160), 11, ["ruin_tree_platform"]),
     ((-290, 210), 12, ["carved_face_stump"]),
     ((30, -205), 8, ["stump_table", "plank_bench", "boundary_post_b", "shingle_lantern"]),
+    # secondo lotto (tavole 101-103): ceppi, tronchi, arbusti e funghi nei luoghi appartati
+    ((-330, 60), 6, ["hollow_cedar", "sword_fern_giant", "fiddlehead_clump", "glow_caps"]),
+    ((-240, -30), 6, ["split_cedar", "berry_bush", "moss_mound"]),
+    ((-290, 190), 14, ["sawn_stump", "bracket_chunk", "sword_fern_giant"]),
+    ((-380, -110), 14, ["nurse_log", "glow_caps", "fiddlehead_clump", "flora_outcrop"]),
+    ((-40, -190), 8, ["log_stair", "berry_bush", "moss_mound"]),
+    ((300, 120), 8, ["hollow_cedar", "sword_fern_giant", "bracket_chunk", "glow_caps"]),
+    ((-200, 40), 8, ["sawn_stump", "nurse_log", "fiddlehead_clump", "berry_bush"]),
+    ((60, -260), 8, ["split_cedar", "flora_outcrop", "glow_caps"]),
     ((8, -240), 7, ["clacker_post", "boundary_post_d", "trail_rope_posts"]),
 ]
 # pezzi piccoli a bordo sentiero, in giro
@@ -115,6 +124,8 @@ def place(h, taken_objects, paths, river, people):
             kind, _, on_top = piece.partition("+")
             r = _radius(_name(kind))
             tolerance = 0.12 if kind in FLAT else min(1.4, 0.25 + 0.16 * r)
+            if kind in ("hollow_cedar", "split_cedar", "sawn_stump"):  # le radici coprono il pendio
+                tolerance = 2.8
             turn = rng.uniform(0, math.tau)
             for step in range(900):
                 dist = inner + step * 0.045

@@ -107,3 +107,23 @@ FACE CLEAR: forehead, eyes, nose, cheeks and mouth free in every view, hair in a
 
 LIGHT: flat, even, shadowless studio light from the front, no rim light, no highlights painted on the surfaces, so the colours read as pure local colour. STYLE: stylized storybook 3D look like a polished animated feature game model, fine thin sepia outlines, matte cloth and leather with visible weave, stitches and light wear, no film grain, no paper texture, no vignette. CONSTRAINTS: no bag, no strap across the chest, no bottles, no pouches, no weapons, no hat, no gloves, no cape, no extra views, no insets, no text, no numbers, no labels, no logos, no watermark, no existing franchise designs, original design.
 ```
+
+## Vestito 2, testo lanciato (24 dicembre 2026)
+
+Job `d10eca68-1e0d-44f0-b0aa-621e7772ec22`, 2,5 crediti. Primo riferimento: riga del vestito 2 della tavola approvata. Secondo: vista del vestito 1 (`da96b961`).
+
+```text
+Orthographic character turnaround plate of the playable hero of a stylized 3D fantasy action RPG, made as the exact reference for building a 3D model, one single 21:9 image on a plain flat neutral mid-grey background (#8C8C8C), no floor, no cast shadows. Four full-body views of the SAME person in one row, left to right: front view, left side view, back view, right side view. All four figures exactly the same height and scale, feet on the same baseline, generous empty space between figures, nothing overlapping, nothing cropped. True 90 degree profiles, not three-quarter views.
+
+REFERENCES: the FIRST image is the outfit to build, seen from front, side and back plus two close-ups. The SECOND image is the same hero in another outfit: copy from it ONLY the layout of the plate, the pose, the body proportions, the head, face and hair and the figure height; do NOT copy its ochre jacket, neckerchief, charcoal trousers or ankle boots.
+
+SUBJECT: Wren, young adult apprentice bookbinder, 1.70 m tall including hair, slim, about 6 heads tall, chin at 83 percent of the height, shoulder line at 77 percent, wrists at 54 percent, knees at 25 percent, ankles at 5 percent, half shoulder width 9 percent of the height. The outfit is exactly the one of the first image, without the bag, its strap, the belt and the ink bottles. Pose: neutral symmetric A-pose, arms straight at 28 degrees from vertical, fingers relaxed and clearly separated, legs apart so that light passes between them, mouth closed, identical pose in every view.
+
+CLOTHING, cut close to the body, shoulders, waist, elbows and knees readable, no volume that inflates chest or shoulders: "laced jerkin", a sleeveless fitted jerkin in sage-green quilted wool (#6F7D52, shadows #55663F) with diamond quilting about 7 cm wide, waist-fitted, short hem ending at the hip and split into flat tabs at front, sides and back, armholes sitting exactly on the natural shoulder with a narrow piped edge and no wing or flare, V-shaped front opening laced from the breastbone to the waist with thin waxed brown leather cord crossing in five X shapes through small eyelets like a sewn book spine, one small flat bow at the bottom; under it a slim cream linen shirt (#E6D9B8) with a small flat pointed collar open at the throat, slim sleeves following the arm, rolled flat in one narrow band just below the elbow, bare forearms; slim umber-brown wool trousers (#5A4638) with a stitched patch on each knee; soft brown leather boots reaching just below the knee, with a narrow folded cuff at the top, a few soft folds at the ankle and flat soles. Hands bare, fingers and fingertips stained black (#14110F) fading into skin at the wrist. One thin line of golden ink thread (#D9A441) along the left side seam of the jerkin only.
+
+FACE CLEAR: forehead, eyes, nose, cheeks and mouth free in every view, hair in a few thick compact locks behind the ears or at the sides, no thin strand in front of the skin, eyebrows as two soft solid shapes.
+
+LIGHT: flat, even, shadowless studio light from the front, no rim light, no highlights painted on the surfaces, so the colours read as pure local colour. STYLE: stylized storybook 3D look like a polished animated feature game model, fine thin sepia outlines, matte cloth and leather with visible weave, stitches and light wear, no film grain, no paper texture, no vignette. CONSTRAINTS: no bag, no strap across the chest, no belt, no bottles, no pouches, no neckerchief, no weapons, no hat, no gloves, no cape, no puffy sleeves, no extra views, no insets, no text, no numbers, no labels, no logos, no watermark, no existing franchise designs, original design.
+```
+
+I vestiti 3, 4, 5 e 6 non sono stati generati: il 24 dicembre Valerio ha scelto di fermarsi ai primi due.
