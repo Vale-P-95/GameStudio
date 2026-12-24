@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/data/equipment/coat_wear.gd" id="1_wear"]
 [ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/wear/T_Wren_Wear_floe.png" id="2_col"]
 [ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/wear/T_Wren_WearMask_floe.png" id="3_mask"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/characters/wren/wear/T_Wren_WearUnrolled_floe.png" id="4_unrolled"]
 
 [resource]
 script = ExtResource("1_wear")
@@ -12,3 +13,4 @@ display_name = "Frost"
 description = "Frost on the hem and on every surface facing the sky."
 albedo = ExtResource("2_col")
 mask = ExtResource("3_mask")
+unrolled = ExtResource("4_unrolled")

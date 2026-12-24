@@ -22,6 +22,8 @@ var arsenal := Arsenal.new()
 var page_rewards := PageRewards.new(arsenal, stores, bestiary, data)
 ## Loose objects taken or moved. Saved under "props".
 var props := PropState.new()
+## Where the great machines have been left. Saved under "machines".
+var machines := MachineState.new()
 ## Wren's skills and points. Saved under "skills".
 var skills := SkillTree.new()
 var collection := Collection.new()
@@ -67,6 +69,7 @@ func _ready() -> void:
 	register_saveable("stores", stores)
 	register_saveable("arsenal", arsenal)
 	register_saveable("props", props)
+	register_saveable("machines", machines)
 	register_saveable("skills", skills)
 	register_saveable("collection", collection)
 	register_saveable("hints", hints)
@@ -88,6 +91,7 @@ func _ready() -> void:
 	controls.load_saved()
 	graphics.load_saved()
 	graphics.apply_window(get_window())
+	add_child(AutoGraphicsDriver.new(graphics))
 	accessibility.load_assist()
 	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():
