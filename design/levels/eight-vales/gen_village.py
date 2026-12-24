@@ -88,6 +88,14 @@ THINGS = [
     ("eight_vales_wine_vat", (-1.9, 60.8), 0, "elder"), ("bench", (1.1, 52.3), -20, "elder"), ("garden_plot_herbs", (-17.5, 51.9), 0, "elder"), ("garden_plot_squash", (8.7, 58.7), 0, "elder"),
     ("eight_vales_stone_lantern", (-3.9, 51.5), 0, "elder"), ("eight_vales_stone_lantern", (12.6, 52.0), 0, "elder"),
 ]
+# correzioni di posa (oggetti dentro muri, gradini o terreno): (oggetto, posto in THINGS) -> (u, v, quota da BASE).
+# Si applicano dopo, cosi' THINGS resta com'e' per calpestio e cespugli.
+NUDGES = {
+    ("sack_pile", (-9.2, 4.0)): (-8.55, 4.5, -0.2), ("pot", (-8.9, 2.9)): (-8.6, 2.75, 0.0), ("pot", (-8.6, 1.7)): (-7.85, 2.36, 0.0),
+    ("big_jar", (-16.4, 2.7)): (-17.3, 3.7, 0.2), ("sack_pile", (-12.8, 13.3)): (-12.8, 13.3, 3.1), ("sack_pile", (-12.3, 19.9)): (-12.3, 19.9, 5.4),
+    ("pot", (-4.4, 21.3)): (-3.4, 22.45, 4 * R), ("pot", (-12.9, 22.4)): (-12.6, 22.4, 4 * R), ("big_jar", (-13.5, 26.0)): (-12.6, 26.0, 4 * R),
+    ("well", (-3.9, 36.7)): (-4.0, 37.85, 6 * R), ("big_jar", (-14.1, 38.7)): (-13.6, 38.7, 6 * R), ("eight_vales_stone_lantern", (19.9, 39.2)): (19.45, 39.2, 6 * R),
+}
 GREEN = [("mountain_maple_a", (-22.4, 9.6), 1.15), ("mountain_maple_a", (25.0, 8.6), 1.0), ("mountain_maple_b", (-9.0, 19.2), 1.2), ("mountain_maple_a", (-22.5, 30.0), 1.2), ("mountain_maple_a", (14.4, 58.6), 1.1),
          ("mountain_maple_b", (12.0, 28.6), 1.0), ("mountain_maple_a", (-18.0, 61.0), 1.1), ("mountain_maple_b", (24.6, 19.4), 1.1), ("mountain_maple_a", (-14.0, 45.4), 1.0), ("mountain_cliff_pine", (24.0, 29.4), 1.2),
          ("mountain_cliff_pine", (21.0, 6.6), 1.05), ("mountain_cliff_pine", (20.6, 47.0), 1.3), ("mountain_cliff_pine", (13.6, 48.8), 1.1), ("mountain_cliff_pine", (-14.4, 33.8), 1.2), ("mountain_bamboo_b", (-13.4, 20.0), 0.9),
@@ -165,7 +173,11 @@ def objects():
     for a, b in STAIRS:
         put("mountain_stairs", ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), climb(a, b), a[2])
     for kind, p, yaw, id in THINGS:
-        put(kind, p, yaw, level_at(id))
+        y = level_at(id)
+        if (kind, p) in NUDGES:
+            u, v, y = NUDGES[kind, p]
+            p = (u, v)
+        put(kind, p, yaw, y)
     x, z, yaw = 4.6, 15.6, 6
     put("clothesline_6", (x, z), yaw, level_at("lane") + 2.05)
     for side in (-2.96, 2.96):

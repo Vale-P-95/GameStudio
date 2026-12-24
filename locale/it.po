@@ -1668,6 +1668,12 @@ msgstr "Benda"
 msgid "Barbed bolts"
 msgstr "Quadrelli uncinati"
 
+msgid "Honey"
+msgstr "Miele"
+
+msgid "Dried meat and fish"
+msgstr "Carne e pesce essiccati"
+
 msgid "Beeswax"
 msgstr "Cera d'api"
 

@@ -2,8 +2,8 @@
 ## POI heights match the terrain, the critical path never needs deep water or a wall,
 ## and the player stands on the terrain. Exits with code 1 on any problem.
 ##
-## Usage: godot --headless --path . --script res://tools/godot/verify_stillmere.gd
-extends SceneTree
+## Usage: godot --headless --path . res://tools/godot/verify_stillmere.tscn
+extends Node
 
 const SAMPLE_STEP := 2.0
 ## Walkable slope limit from the design (5.1): 40 degrees.
@@ -16,19 +16,20 @@ const MAX_WADING_DELAY := 15.0
 const WALK_SPEED := 4.5
 
 
-func _initialize() -> void:
+func _ready() -> void:
 	var world: StillmereWorld = (
 		load("res://src/levels/stillmere/stillmere_world.tscn").instantiate()
 	)
-	root.add_child(world)
-	await process_frame
+	add_child(world)
+	await get_tree().process_frame
+	get_tree().paused = false
 	var problems := PackedStringArray()
 	problems.append_array(world.layout.validate())
 	_check_poi_heights(world, problems)
 	_check_critical_path(world, problems)
 	_check_scene_triggers(world, problems)
 	for i in 90:
-		await physics_frame
+		await get_tree().physics_frame
 	var ground := world.height_at(world.player.global_position.x, world.player.global_position.z)
 	var drift := absf(world.player.global_position.y - ground)
 	print("player rests %.2f m from the terrain at the spawn" % drift)
@@ -43,7 +44,7 @@ func _initialize() -> void:
 	for problem in problems:
 		printerr("PROBLEM: ", problem)
 	print("verify_stillmere: ", "OK" if problems.is_empty() else "%d problems" % problems.size())
-	quit(0 if problems.is_empty() else 1)
+	get_tree().quit(0 if problems.is_empty() else 1)
 
 
 func _check_poi_heights(world: StillmereWorld, problems: PackedStringArray) -> void:
@@ -110,7 +111,7 @@ func _check_scene_triggers(world: StillmereWorld, problems: PackedStringArray) -
 		for scene_id: String in entry["dialogue"]:
 			expected[scene_id] = true
 	var found := {}
-	for trigger in get_nodes_in_group("scene_trigger"):
+	for trigger in get_tree().get_nodes_in_group("scene_trigger"):
 		found[String(trigger.name)] = true
 	for scene_id: String in expected:
 		if not found.has(scene_id):
@@ -121,9 +122,9 @@ func _check_scene_triggers(world: StillmereWorld, problems: PackedStringArray) -
 		var preset: String = world.lighting.scene_presets[scene_id]
 		if not world.lighting.presets.has(preset):
 			problems.append("scene %s uses unknown light preset %s" % [scene_id, preset])
-	if get_nodes_in_group("creature_spawn").size() != 3:
+	if get_tree().get_nodes_in_group("creature_spawn").size() != 3:
 		problems.append("expected three creature placeholders")
-	var flats := get_nodes_in_group("thin_flats")
+	var flats: Variant = get_tree().get_nodes_in_group("thin_flats")
 	if flats.size() != 1:
 		problems.append("expected one thin flats area")
 	elif (flats[0] as Area3D).collision_mask != 4:

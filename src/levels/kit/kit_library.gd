@@ -23,6 +23,18 @@ const ROCK_MATERIAL := "M_CD_Rock"
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
+## Shared 4K surfaces (materials/surfaces/README.md) worn by the rock and the ice of the Floe.
+const FLOE_ROCK := "res://assets/art/environments/materials/floe/floe_rock_%s.webp"
+const FLOE_ICE := "res://assets/art/environments/materials/floe/floe_ice_%s.webp"
+const FLOE_BONE := "res://assets/art/environments/materials/floe/floe_bone_%s.webp"
+const FLOE_WOOD := "res://assets/art/environments/materials/floe/floe_wood_%s.webp"
+## Surface of the GLB -> shader.
+const FLOE_SURFACES: Dictionary[String, String] = {
+	"M_HP_FloeRock": "floe_rock",
+	"M_HP_FloeIce": "floe_ice",
+	"M_HP_FloeBone": "floe_grain",
+	"M_HP_FloeWood": "floe_grain",
+}
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
@@ -37,6 +49,7 @@ const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
+static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
 
 
 ## Mesh of a piece at a level of detail (0 near, 2 far); the nearest existing one when the
@@ -55,6 +68,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 		_soak(found, SOAKED[piece])
 	if found != null and level == 0:
 		_add_outline(found)
+	_add_floe_surfaces(found)
 	if found != null:
 		_face_with_limestone(found, level == 0)
 	if found != null and piece.begins_with(LEAF_LAND):
@@ -148,6 +162,45 @@ static func _soak(target: Mesh, amount: float) -> void:
 		var plain := target.surface_get_material(i) as ShaderMaterial
 		if plain != null and plain.resource_name == SOLID_MATERIAL:
 			target.surface_set_material(i, KitSurface.soaked(plain, amount))
+
+
+## The slate and the ice of the Floe: surfaces of their own with the shared textures.
+static func _add_floe_surfaces(target: Mesh) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i)
+		if plain != null and FLOE_SURFACES.has(plain.resource_name):
+			target.surface_set_material(i, _floe_material(plain.resource_name))
+
+
+## Bone and wood keep the thin sepia ink of the kit. No ink hull on slate and ice: on hard
+## faceted blocks it opens at every edge and shows as broken strokes.
+static func _floe_material(label: String) -> ShaderMaterial:
+	if _floe_materials.has(label):
+		return _floe_materials[label]
+	var made := ShaderMaterial.new()
+	made.resource_name = label
+	var file: String = FLOE_SURFACES[label]
+	made.shader = load("res://assets/art/shaders/%s.gdshader" % file)
+	if file == "floe_rock":
+		made.set_shader_parameter("rock_albedo", load(FLOE_ROCK % "albedo"))
+		made.set_shader_parameter("rock_normal", load(FLOE_ROCK % "normal"))
+		made.set_shader_parameter("snow_albedo", load(FloeWorld.SNOW_ALBEDO))
+	elif file == "floe_ice":
+		made.set_shader_parameter("ice_albedo", load(FLOE_ICE % "albedo"))
+		made.set_shader_parameter("ice_normal", load(FLOE_ICE % "normal"))
+	else:
+		var bony := label == "M_HP_FloeBone"
+		var path := FLOE_BONE if bony else FLOE_WOOD
+		made.set_shader_parameter("grain_albedo", load(path % "albedo"))
+		made.set_shader_parameter("grain_normal", load(path % "normal"))
+		# Linear luminance of the two albedo textures.
+		made.set_shader_parameter("mean", 0.616 if bony else 0.068)
+		made.set_shader_parameter("strength", 0.6 if bony else 0.55)
+		made.set_shader_parameter("along_uv", not bony)
+		# Not KitSurface.inked: its copies are re-dressed with the atlas of each land.
+		made.next_pass = LandDressing.ink_material()
+	_floe_materials[label] = made
+	return made
 
 
 static func _add_outline(target: Mesh) -> void:

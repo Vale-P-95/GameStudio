@@ -334,6 +334,10 @@ def build_height():
         if p["kind"] == "inkwell":
             dd = np.hypot(X - p["x"], Z - p["z"])
             h = h - 0.5 * smoothstep(p["r"], p["r"] * 0.3, dd)
+    # ripiano sotto la pozza dei boscaioli (C10c): la conca d'inchiostro deve appoggiare in piano
+    pool = next(p for p in POIS if p["id"] == "C10c")
+    w = smoothstep(20.0, 6.5, np.hypot(X - pool["x"], Z - pool["z"]))
+    h = h * (1 - w) + 34.18 * w
     return X, Z, gorge_info, np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
 
 
