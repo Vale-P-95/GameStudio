@@ -69,6 +69,7 @@ var _patches: Dictionary = {}
 ## Free radius (m) of the points of interest that do not keep the usual share of theirs.
 var _clearings: Dictionary = {}
 var _trunks: Dictionary[Vector2, CylinderShape3D] = {}
+var _lanes: WalkLanes
 ## Cells close to the objects of the layout, by distance (`off_objects`).
 var _by_objects: Dictionary[float, Dictionary] = {}
 var _hulls: Dictionary[Mesh, ConvexPolygonShape3D] = {}
@@ -128,6 +129,7 @@ func is_kept_clear(x: float, z: float) -> bool:
 
 
 func _mark_blocked(layout: StillmereLayout) -> void:
+	_lanes = WalkLanes.new(layout)
 	var paths := layout.paths()
 	for key: String in paths:
 		var pts: Array = paths[key]["pts"]
@@ -462,7 +464,7 @@ static func _local(
 
 
 ## The instances of `members` that get a collider. A rule with `solid_from` leaves out the small
-## ones (scale under it) and those that reach into a path: a road is never closed by a stone.
+## ones (scale under it) and those that reach into a walk lane: a road is never closed by a stone.
 func _stopping(
 	rule: Dictionary, mesh: Mesh, members: PackedInt32Array, transforms: Array[Transform3D]
 ) -> PackedInt32Array:
@@ -473,14 +475,10 @@ func _stopping(
 	var kept := PackedInt32Array()
 	for i in members:
 		var size := transforms[i].basis.x.length()
+		var at := transforms[i].origin
 		if size < float(rule["solid_from"]):
 			continue
-		var at := transforms[i].origin
-		var reach := half * size
-		var clear := not _is_blocked(at.x, at.z)
-		for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
-			clear = clear and not _is_blocked(at.x + side.x * reach, at.z + side.y * reach)
-		if clear:
+		if _lanes.leaves_open(Vector2(at.x, at.z), half * size):
 			kept.append(i)
 	return kept
 

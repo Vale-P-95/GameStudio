@@ -14,6 +14,10 @@ const POI_HEIGHT_TOLERANCE := 0.6
 ## The coordinator's limit: wading may cost at most this many extra seconds (design 2.4).
 const MAX_WADING_DELAY := 15.0
 const WALK_SPEED := 4.5
+## Highest rise between two samples of the route that a stair or a deck can account for (m).
+const STEP_UP := 1.6
+## Half length of a footprint (m).
+const FOOT := 0.15
 
 
 func _ready() -> void:
@@ -23,6 +27,9 @@ func _ready() -> void:
 	add_child(world)
 	await get_tree().process_frame
 	get_tree().paused = false
+	# The bridge and the stairs are bodies: they are in the physics space after a tick.
+	for i in 3:
+		await get_tree().physics_frame
 	var problems := PackedStringArray()
 	problems.append_array(world.layout.validate())
 	_check_poi_heights(world, problems)
@@ -49,9 +56,14 @@ func _ready() -> void:
 
 func _check_poi_heights(world: StillmereWorld, problems: PackedStringArray) -> void:
 	for entry: Dictionary in world.layout.pois():
-		var ground := world.height_at(float(entry["x"]), float(entry["z"]))
+		var x := float(entry["x"])
+		var z := float(entry["z"])
+		var ground := world.height_at(x, z)
+		# A point of interest lies on the terrain, or on a deck over it (the plank bridge).
 		if absf(ground - float(entry["y"])) > POI_HEIGHT_TOLERANCE:
-			problems.append("%s: JSON y %.2f, terrain %.2f" % [entry["id"], entry["y"], ground])
+			ground = _floor(world, x, z, float(entry["y"]))
+		if absf(ground - float(entry["y"])) > POI_HEIGHT_TOLERANCE:
+			problems.append("%s: JSON y %.2f, ground %.2f" % [entry["id"], entry["y"], ground])
 
 
 func _check_critical_path(world: StillmereWorld, problems: PackedStringArray) -> void:
@@ -63,14 +75,16 @@ func _check_critical_path(world: StillmereWorld, problems: PackedStringArray) ->
 		var steepest := 0.0
 		var deep := 0.0
 		var wading := 0.0
+		var previous := 0.0
 		for i in pts.size() - 1:
 			var a := Vector2(float(pts[i][0]), float(pts[i][1]))
 			var b := Vector2(float(pts[i + 1][0]), float(pts[i + 1][1]))
 			var steps := maxi(1, int(a.distance_to(b) / SAMPLE_STEP))
-			var previous := world.height_at(a.x, a.y)
+			if i == 0:
+				previous = world.height_at(a.x, a.y)
 			for s in range(1, steps + 1):
 				var p := a.lerp(b, float(s) / steps)
-				var h := world.height_at(p.x, p.y)
+				var h := _floor(world, p.x, p.y, previous)
 				steepest = maxf(steepest, absf(h - previous) / (a.distance_to(b) / steps))
 				previous = h
 				if h < world.layout.water_level() - DEEP_WATER:
@@ -103,6 +117,25 @@ func _check_critical_path(world: StillmereWorld, problems: PackedStringArray) ->
 	)
 	if delay > MAX_WADING_DELAY:
 		problems.append("wading costs %.0f s, over the %.0f s limit" % [delay, MAX_WADING_DELAY])
+
+
+## What Wren walks on at x, z, coming from height `from`: a deck or a stair where there is one,
+## otherwise the terrain. Read over the width of a foot: the planks of two spans do not touch.
+func _floor(world: StillmereWorld, x: float, z: float, from: float) -> float:
+	var top := world.height_at(x, z)
+	var space := world.get_world_3d().direct_space_state
+	for off: Vector2 in [Vector2.ZERO, Vector2(0.0, FOOT), Vector2(0.0, -FOOT)]:
+		var query := PhysicsRayQueryParameters3D.create(
+			Vector3(x + off.x, from + STEP_UP, z + off.y),
+			Vector3(x + off.x, from - STEP_UP, z + off.y),
+			StillmereWorld.LAYER_WORLD
+		)
+		query.exclude = [(world.player as CollisionObject3D).get_rid()]
+		var hit := space.intersect_ray(query)
+		# Only built pieces are floor: a boulder of the dressing is walked round.
+		if not hit.is_empty() and (hit["collider"] as Node).has_meta(&"floor"):
+			top = maxf(top, (hit["position"] as Vector3).y)
+	return top
 
 
 func _check_scene_triggers(world: StillmereWorld, problems: PackedStringArray) -> void:
