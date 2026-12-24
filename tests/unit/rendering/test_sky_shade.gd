@@ -46,3 +46,16 @@ func test_the_other_effects_stay_when_it_comes_and_goes() -> void:
 	assert_array(node.compositor.compositor_effects).has_size(3)
 	SkyShade.apply(node, null)
 	assert_array(node.compositor.compositor_effects).contains_exactly([other])
+
+
+func test_it_steps_aside_in_a_room() -> void:
+	var node: WorldEnvironment = auto_free(WorldEnvironment.new())
+	node.environment = Environment.new()
+	var open_air := node.environment
+	var effect := SkyShade.new()
+	SkyShade.apply(node, effect)
+	assert_bool(effect.is_outdoors()).is_true()
+	node.environment = Environment.new()
+	assert_bool(effect.is_outdoors()).is_false()
+	node.environment = open_air
+	assert_bool(effect.is_outdoors()).is_true()
