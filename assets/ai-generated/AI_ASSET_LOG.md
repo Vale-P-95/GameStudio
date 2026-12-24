@@ -813,3 +813,7 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `sfx_weapon_hookline_stow_01` | Rough hemp rope sliding fast through gloved hands, then one dull iron tap against leather. Dry close, no music. |
 | `sfx_weapon_sling_stow_01..02` | A few small stones clicking together as a pouch flap is closed with a soft leather pat. Dry close, no music. |
 | `sfx_weapon_bow_draw_01` | Ricavato da `sfx_weapon_bow_stow_01` (ffmpeg, intonazione e velocità a 0,88). Nessuna generazione. |
+
+## Scrigni e nascondigli (24/12/2026)
+
+15 tavole concept con `muse_image_2_0` 2k, 3,75 crediti, in `assets/art/concept/containers/`. Prompt completi e job: [prompts/scrigni-ricompense-2026-12-24.md](prompts/scrigni-ricompense-2026-12-24.md).
