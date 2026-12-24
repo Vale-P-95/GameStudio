@@ -1,0 +1,13 @@
+{
+ "entry": [2.5, 0.05, 11.5],
+ "respawn_delay": 2.5,
+ "pins": [[10.9, 0, 6.2], [10.9, 0, 17.8]],
+ "pin_health": 30,
+ "sweep": {"warn": 1.2, "active": 0.35, "damage": 18, "half_width": 4.5, "half_depth": 2.2},
+ "bucket": {"warn": 1.2, "pool": 3.0, "radius": 1.7, "damage": 10},
+ "pause": 1.6,
+ "water_cycle": ["high", "mid", "low", "mid"],
+ "water_hold": 7.0,
+ "plough": {"warn": 1.4, "roll": 2.0, "stuck": 2.6, "from": 7.2, "to": 16.8, "lanes": [6.0, 20.0],
+  "half_width": 1.9, "damage": 24, "hook_reach": 3.6, "hooks": 3}
+}

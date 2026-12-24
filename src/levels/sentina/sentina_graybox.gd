@@ -10,6 +10,8 @@ signal water_settled(level: String)
 signal flag_set(flag: StringName)
 
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
+## The Tarantasio that only watches in the Throat: its painted model and idle clip, no brain.
+const WATCHER := preload("res://assets/art/creatures/tarantasio/tarantasio_rigged.glb")
 const WALL := 0.6
 const WORLD_LAYER := 1
 const SWIM_LAYER := 64
@@ -57,6 +59,10 @@ var water_level := 0.0
 var water_name := "mid"
 var flags: Dictionary[StringName, bool] = {}
 var boat: AnimatableBody3D
+var boss: SentinaBoss
+## Buckets fallen off the chain: they float, and Wren rides them up to the balcony.
+var floats: Array[AnimatableBody3D] = []
+var watcher: Node3D
 
 var _water: MeshInstance3D
 var _swim: AnimatableBody3D
@@ -99,13 +105,21 @@ func _ready() -> void:
 		_build_dressing(item)
 	_build_boat()
 	_build_wheel()
+	_build_floats()
+	_build_watcher()
 	_build_water()
+	boss = SentinaBoss.new()
+	boss.name = "Boss"
+	add_child(boss)
+	boss.setup(self, _wheel)
 	if with_player:
 		_build_player()
 
 
 func _physics_process(delta: float) -> void:
-	_wheel.rotate_x(delta * (0.0 if has_flag(&"ruota_ferma") else 0.35))
+	# During the fight the boss drives the wheel itself.
+	if not boss.active:
+		_wheel.rotate_x(delta * (0.0 if has_flag(&"ruota_ferma") else 0.35))
 	if _clock >= 0.0:
 		_move_water(delta)
 	if player == null:
@@ -125,6 +139,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func interact() -> StringName:
 	if player == null:
 		return &""
+	if boss.hook():
+		return &"pertica"
 	for point: Dictionary in layout.data["points"]:
 		if player.global_position.distance_to(_vec(point["at"])) <= USE_RANGE:
 			return StringName(point["id"]) if use(point["id"]) else &""
@@ -138,6 +154,10 @@ func use(id: String) -> bool:
 			continue
 		if point.has("needs") and not has_flag(StringName(point["needs"])):
 			return false
+		if point.has("boss"):
+			boss.start()
+		if point.has("stops_water"):
+			return boss.stop_water()
 		if point.has("water"):
 			_play(load(HANDWHEEL_SOUND), _vec(point["at"]) + Vector3.UP)
 			set_water(point["water"])
@@ -206,6 +226,10 @@ func _place_water() -> void:
 	_swim.position.y = water_level - StillmereWater.DEEP_MIN - 0.5
 	var rest: float = layout.data["boat"]["rest"]
 	boat.position.y = maxf(rest + 0.3, water_level + BOAT_FREEBOARD) - 0.3
+	# Head and neck stay above the water, whatever its height.
+	watcher.position.y = water_level - float(layout.data["watcher"]["depth"])
+	for bucket in floats:
+		bucket.position.y = maxf(0.0, water_level + BOAT_FREEBOARD - 0.55)
 
 
 ## One sound at one place, freed when it ends.
@@ -417,7 +441,7 @@ func _label(text: String, at: Vector3) -> void:
 
 func _build_point(point: Dictionary) -> void:
 	var at := _vec(point["at"])
-	if point.has("water"):
+	if point.has("water") or point.has("stops_water"):
 		var sluice := SentinaProps.create("hand_wheel")
 		sluice.position = at
 		add_child(sluice)
@@ -500,6 +524,35 @@ func _build_wheel() -> void:
 	voice.max_distance = 60.0
 	add_child(voice)
 	_block(Vector3(2.6, 2.0, 4.6), chain.position + Vector3(0, 1.0, 1.4))
+
+
+## The dragon of the lake, on the far side of the Throat: it looks and does not strike.
+func _build_watcher() -> void:
+	var info: Dictionary = layout.data["watcher"]
+	watcher = WATCHER.instantiate()
+	watcher.name = "Watcher"
+	watcher.position = _vec(info["at"])
+	watcher.rotation_degrees.y = info["turn"]
+	add_child(watcher)
+	var clips := watcher.find_children("*", "AnimationPlayer", true, false)
+	if not clips.is_empty():
+		var player_of_clips := clips[0] as AnimationPlayer
+		player_of_clips.get_animation(&"Idle").loop_mode = Animation.LOOP_LINEAR
+		player_of_clips.play(&"Idle")
+
+
+func _build_floats() -> void:
+	for spot: Array in layout.data["floats"]:
+		var bucket := AnimatableBody3D.new()
+		bucket.collision_layer = WORLD_LAYER
+		bucket.collision_mask = 0
+		bucket.add_child(SentinaProps.create("float_bucket"))
+		var shape := _shape(Vector3(1.5, 0.55, 1.5))
+		shape.position.y = 0.275
+		bucket.add_child(shape)
+		bucket.position = Vector3(spot[0], 0.0, spot[1])
+		add_child(bucket)
+		floats.append(bucket)
 
 
 ## An unseen solid box: the collision of a model.

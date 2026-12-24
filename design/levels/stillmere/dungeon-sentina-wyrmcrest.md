@@ -158,3 +158,12 @@ Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno so
 - La disposizione sta in `sentina_layout.json` (`dressing` e `dressing_solids`). Lanterne, bracieri e stufa fanno luce, senza ombre.
 - Evidenza: `production/qa/evidence/levels/sentina-stanze.jpg`. Percorso completo di Wren riprovato (3 casi).
 - Mancano: volte a botte vere, la Gola, il boss, la fluidità misurata sul PC.
+
+### Il boss e la Gola nel gioco (24/12/2026)
+
+- La ruota in fuga (`sentina_boss.gd`, numeri in `data/sentina_boss.json`): fase 1 pala che spazza (si salta) e secchio rovesciato, con i due perni da spezzare con la pertica; fase 2 l'acqua cambia da sola e i secchi a galla portano al ballatoio con il fermo; fase 3 la ruota ara la corsia di Wren, resta incagliata e si aggancia tre volte.
+- Ogni colpo è annunciato in rosso a terra e non si para. Se Wren cade si riparte dalla fase raggiunta.
+- Alla vittoria l'acqua scende e la via per la Gola è asciutta.
+- La Gola ha la grande chiusa e il Tarantasio che guarda dall'acqua: modello e clip `Idle` esistenti, senza cervello e senza danni.
+- Differenze dalla scheda di sezione 7, da rifinire: niente nebbia dalla grata, la fase 1 non si accorcia con le tacche, mancano suoni e animazioni della rottura. La scelta di sezione 8 resta da approvare.
+- Prove: `test_sentina_boss.gd` (5 casi) e il percorso completo. Evidenza: `production/qa/evidence/levels/sentina-boss-gola.jpg`.
