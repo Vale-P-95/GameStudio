@@ -17,6 +17,7 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 | 5 | **Precisione di calcolo adattiva** (VRS guidato dal contenuto) | Gears 5, Unreal, NVIDIA Adaptive Shading | **misurato** 0: sul PC la mappa non toglie nulla | differenze sotto la soglia dell'occhio, regolabile | basso: si spegne con un interruttore | fatto il prototipo | accantonata |
 | 6 | **Ombre di contatto nello spazio schermo** | Bend Studio (Days Gone) | costa, non guadagna (stimato 0,3–0,6 ms) | **migliora**: fili d'erba, sassi e zampe toccano terra | basso | 1–2 sessioni | da fare quando c'è margine |
 | 7 | **Risoluzione dinamica** | Unreal, Unity | quanto serve | perde nitidezza nei momenti pesanti | medio: in Godot ogni cambio dà uno scatto | 2 sessioni | sconsigliata, solo rete di sicurezza |
+| 8 | **Bordi pieni, colori su un quarto dei punti** (sezione 8) | checkerboard di Battlefield 1 e Rainbow Six Siege, upscaler temporali di Unreal | da misurare: la mappa dei costi ha la riga | più vicina al nativo dell'FSR 2 a parità di pixel, ma più morbida del nativo | medio: cambia chi disegna la scena | fatto il prototipo | **prototipo 4**, spento |
 
 Le voci 2 e 5 si sommano solo in parte: agiscono entrambe sul costo per pixel del terreno.
 
@@ -103,6 +104,33 @@ fotogramma guardando quello precedente, riproiettato, e rimette tutto a piena pr
   costano già poco. Il nostro stile ha pennellate e fili d'erba ovunque, quindi l'83% dei riquadri resta a piena precisione anche alzando la
   soglia (0,01: 9%; 0,02: 11%; 0,03: 12%). Nella vista `arrivo` si sale al 27%, ma è tutto cielo. In QHD il risparmio può salire, perché lo stesso dettaglio copre più pixel, ma non
   arriveremo ai guadagni pubblicati per altri giochi. Per questo la voce è scesa nella classifica.
+
+## 8. Bordi pieni, colori su un quarto dei punti
+
+In QHD circa l'80% del tempo cresce con i pixel (stima dalle misure di Floe in 1080p e QHD): il guadagno grosso sta nel calcolare meno colori.
+`SplitShading` (`src/rendering/split_shading.gd`, `split_shading_eye.gd`, `split_shading.glsl`) disegna la terra in un'immagine con metà dei pixel
+per lato e quattro punti di bordo per pixel, cioè un punto per ogni pixel dello schermo. I bordi e i fili d'erba restano a piena risoluzione, i colori
+sono un quarto. Un calcolo ricompone l'immagine intera da quei punti e dai fotogrammi precedenti, ciascuno guardato da un quarto di pixel più in là.
+Toni, bagliore e interfaccia lavorano poi sull'immagine intera, che l'FSR 1 e il disegno ridotto di Godot non fanno.
+
+Si accende aggiungendo il nodo sotto la vista della terra e si spegne togliendolo. La camera del gioco resta la stessa. Nel gioco non è acceso.
+
+**Qualità**, disegno software a 1280 × 720, Pianure a mezzogiorno. Errore medio su 255 verso lo stesso fotogramma disegnato con 16 punti per pixel:
+
+| Prova | Nativo con bordi 4x | Bordi e colori separati | FSR 2 di Godot, metà pixel per lato |
+|---|---|---|---|
+| arrivo, camera ferma, erba al vento | 2,59 | 3,44–3,51 | 4,99 |
+| borgo, camera che gira di 0,35 gradi e cammina di 6 cm a fotogramma | 3,24 | 4,66–4,71 | 6,26 |
+
+Ritagli del borgo in movimento: `production/qa/evidence/tecniche-rendering/bordi-e-colori-separati.jpg`.
+
+- **Limite**: l'immagine è più morbida. La differenza fra pixel vicini è il 70–77% del riferimento, contro il 108–113% del nativo, che però ne ha di troppa
+  perché frigge. Non è quindi "identica": va giudicata da Valerio prima di entrare.
+- Il nativo del confronto ha i bordi 4x e non i 2x del gioco, perché la scheda software non sa fare i 2x: sul PC il distacco reale può essere minore.
+- **Non ancora provato**: Wren e creature in movimento (il calcolo segue la camera, non i corpi: dovrebbero ricadere sul solo fotogramma attuale),
+  sfocatura di campo, esposizione automatica, scatti di camera, altre terre. Otto fotogrammi per prova, non una corsa.
+- **Da non sommare** all'FSR 2: fanno lo stesso mestiere. Se rende, è un'alternativa per il gradino medio della qualità automatica.
+- Regolazioni: `patience` (fotogrammi raccolti), `leeway` (quanto il passato può scostarsi), `reach` (portata di un punto: meno è più nitido e più mosso).
 
 ## A. Terreno che sente chi passa
 
