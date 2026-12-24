@@ -1190,6 +1190,21 @@ msgstr "Media"
 msgid "UI.GRAPHICS.HIGH"
 msgstr "Alta"
 
+msgid "UI.GRAPHICS.AUTO"
+msgstr "Grafica automatica"
+
+msgid "UI.GRAPHICS.UPSCALER"
+msgstr "Ricostruzione immagine"
+
+msgid "UI.GRAPHICS.UPSCALER_SIMPLE"
+msgstr "Semplice"
+
+msgid "UI.GRAPHICS.UPSCALER_SHARP"
+msgstr "Nitida (FSR 1)"
+
+msgid "UI.GRAPHICS.UPSCALER_TEMPORAL"
+msgstr "Temporale (FSR 2.2)"
+
 msgid "UI.GRAPHICS.DONE"
 msgstr "Fatto"
 
