@@ -16,3 +16,7 @@ Tavole: `assets/art/concept/environments/eight-vales-estensione-*.jpg` (mappa, v
 - La gola è già al limite di 16,7 ms: niente di nuovo visibile da lì senza un guadagno misurato.
 - Oltre |x| circa 60 le pendenze non sono verificate.
 - Avvisare il lavoro su Eight Vales prima di toccare `place_props.py` o `gen_layout.py`.
+
+## Approvazione (24/12/2026)
+
+Valerio ha approvato la mappa corretta (`assets/art/concept/environments/eight-vales-estensione-6-mappa-corretta-e-veduta.jpg`) e le tavole di dettaglio: vanno in produzione così.

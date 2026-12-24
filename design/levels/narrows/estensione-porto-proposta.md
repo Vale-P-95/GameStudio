@@ -17,3 +17,7 @@ Tavole: `assets/art/concept/environments/narrows-estensione-*.jpg` (mappa, vedut
 - **Fluidità.** Il porto alto è già vicino a 16,7 ms a 1080p: serve un guadagno misurato prima di aggiungere edifici.
 - **Ponte di funi.** Il canale è largo circa 100 m: il ponte va dove le sponde si stringono, oppure resta fuori.
 - **Differenze tra le tavole.** La mappa mostra due ponti a nord, la veduta uno lontano: vale un solo ponte.
+
+## Approvazione (24/12/2026)
+
+Valerio ha approvato la mappa corretta (`assets/art/concept/environments/narrows-estensione-6-mappa-corretta-e-veduta.jpg`) e le tavole di dettaglio: vanno in produzione così.
