@@ -970,3 +970,13 @@ Base del setaccio delle istanze, [docs/tech/setaccio-istanze.md](../../docs/tech
 - An Excursion in Temporal Supersampling, Salvi (GDC 2016, presentazione). https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf
 - A Survey of Temporal Antialiasing Techniques, Yang e altri (2020). https://research.nvidia.com/labs/rtr/publication/yang2020survey
 - Decoupled Coverage Anti-Aliasing (HPG 2015). https://research.nvidia.com/sites/default/files/pubs/2015-08_Decoupled-Coverage-Anti-Aliasing/hpg15_DCAA.pdf
+
+### Ombre di contatto
+
+- Inside Bend: Screen Space Shadows (blog tecnico; codice Apache 2.0). https://www.bendstudio.com/blog/inside-bend-screen-space-shadows/
+- Contact Shadows in Unreal Engine (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/contact-shadows-in-unreal-engine
+
+### Luce del cielo coperta (occlusione e rimbalzo)
+
+- Screen Space Indirect Lighting with Visibility Bitmask, Therrien e altri (2023, articolo). https://arxiv.org/abs/2301.11376
+- Practical Realtime Strategies for Accurate Indirect Occlusion, Jimenez e altri (Activision, 2016, rapporto tecnico). https://www.iryoku.com/downloads/Practical-Realtime-Strategies-for-Accurate-Indirect-Occlusion.pdf
