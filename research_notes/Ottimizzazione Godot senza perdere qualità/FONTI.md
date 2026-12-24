@@ -901,3 +901,40 @@ Dettagli e tag [V]/[N]/[I]: [letteratura_2.md](letteratura_2.md).
 ### Non trovato in questa passata
 - JCGT, I3D 2024, HPG 2025: nessuna voce pertinente nei risultati di ricerca. Da cercare con titoli precisi.
 - GPU Gems capp. 6 e 16 (alberi, Crysis): compaiono nei risultati, non letti.
+
+## Tecniche nuove (24/12/2026)
+
+Usate da `docs/tech/tecniche-nuove-rendering-2026-12.md`. Tipo di fonte fra parentesi.
+
+### Precisione di calcolo adattiva (VRS)
+- Gears 5, VRS Tier 2 (blog tecnico Microsoft): 13,3 → 12,3 ms in 4K, qualità. https://devblogs.microsoft.com/directx/gears-vrs-tier2/
+- NVIDIA Adaptive Shading (articolo del produttore). https://www.nvidia.com/en-us/geforce/news/nvidia-adaptive-shading-a-deep-dive
+- Intel VALAR (articolo e codice; licenza da verificare). https://intel.com/content/www/us/en/developer/articles/technical/velocity-luminance-adaptive-rasterization-vrs-tier.html
+- AMD FidelityFX Variable Shading (codice MIT). https://gpuopen.com/fidelityfx-variable-shading/
+- Jindal e altri 2021, ALSaRR (articolo scientifico). https://www.cl.cam.ac.uk/~rkm38/pdfs/jindal2021_ALSaRR.pdf
+- Godot, Variable rate shading (manuale). https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html
+- Unity, Variable Rate Shading (manuale). https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/in-urp/variable-rate-shading/implementation
+- DOOM The Dark Ages, versione software (blog tecnico). https://developer.microsoft.com/en-us/games/articles/2026/04/variable-rate-compute-shaders-doom-the-dark-ages/
+- Call of Duty Modern Warfare, versione software (SIGGRAPH 2020). https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war
+
+### Memoria del suolo
+- Unreal, Runtime Virtual Texturing (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine
+- Terrain in Battlefield 3 (GDC 2012). https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf
+- Large Scale Terrain Rendering, Activision (SIGGRAPH 2023). https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf
+- Adaptive Virtual Texture in Far Cry 4 (GDC 2015, solo scheda). https://gdcvault.com/play/1021761/Adaptive-Virtual-Texture-Rendering-in
+- Terrain3D, shader del terreno (codice MIT). https://github.com/TokisanGames/Terrain3D
+
+### Ombre
+- GPU Gems 2, cap. 17 (libro). https://developer.nvidia.com/gpugems/GPUGems2/gpugems2_chapter17.html
+- Unity HDRP, Shadow update mode (manuale). https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@16.0/manual/shadow-update-mode.html
+- Cyberpunk 2077 (SIGGRAPH Talks 2021). https://history.siggraph.org/wp-content/uploads/2022/06/2021-Talks-Dybisz_Shadows-Optimizations-in-Cyberpunk-2077.pdf
+- CSM Scrolling, Insomniac (SIGGRAPH 2012). https://advances.realtimerendering.com/s2012/insomniac/Acton-CSM_Scrolling(Siggraph2012).pdf
+- Virtual Shadow Maps in Fortnite (blog tecnico): il sole che si muove impedisce di conservarle. https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4?lang=en-US
+- Screen space shadows, Bend Studio (blog tecnico e codice; licenza da verificare). https://bendstudio.com/blog/inside-bend-screen-space-shadows
+
+### Risoluzione dinamica, erba, impostori
+- Unity HDRP, Dynamic Resolution (manuale). https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.2/manual/Dynamic-Resolution.html
+- Proposta Godot 917 (discussione, non realizzata). https://github.com/godotengine/godot-proposals/issues/917
+- Procedural Grass in Ghost of Tsushima (GDC 2021, solo scheda). https://gdcvault.com/play/1027214
+- GodotGrass (codice MIT). https://github.com/2Retr0/GodotGrass
+- Impostori ottagonali per Godot (codice; licenza da verificare). https://github.com/SIsilicon/Godot-Octahedral-Impostors
