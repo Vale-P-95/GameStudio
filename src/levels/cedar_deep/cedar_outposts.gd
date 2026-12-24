@@ -1,13 +1,14 @@
 ## The small nuclei hidden among the cedars (approved boards of 24/12). Each one lives in its
 ## own file under `data/outposts/`, so that who builds one never touches the files of another.
 ## A file may carry `kinds` (object catalogue), `objects`, `paths`, `trodden`, `lamps`,
-## `smokes`, `puddles` (the same shapes as in the layout) and `earth`, `sawdust` (patches of
+## `smokes`, `puddles`, `pois` (the same shapes as in the layout), `springs` (still water as
+## [x, y, z, radius]) and `earth`, `sawdust` (patches of
 ## ground as [x, z, full radius, soft border]). Pure data, no nodes.
 class_name CedarOutposts
 extends RefCounted
 
 const DIR := "res://src/levels/cedar_deep/data/outposts/"
-const LISTS: Array[String] = ["objects", "trodden", "lamps", "smokes", "puddles"]
+const LISTS: Array[String] = ["objects", "trodden", "lamps", "smokes", "puddles", "pois", "springs"]
 const PAINTS: Array[String] = ["earth", "sawdust"]
 ## Where the merged object catalogue is left, inside the layout data.
 const KINDS_KEY := "outpost_kinds"
