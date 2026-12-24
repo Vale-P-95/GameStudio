@@ -52,6 +52,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
+| Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -119,6 +120,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** memoria video in più circa 45 MB.
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
+
+### Kit dei contenitori
+- **Stato:** in uso come strumento; i modelli non sono ancora posati nelle terre.
+- **Problema:** 56 contenitori con apertura propria, senza crediti e senza texture nuove.
+- **Come funziona:** script Blender sopra i kit di armi e oggetti; parti con perno e passi di un'unica animazione `open` (o una forma che si trasforma), superfici 4K condivise. Ai materiali morbidi (intrecci, corde, stoffe) si abbassa la maschera degli spigoli, altrimenti lo shader li consuma e li sbiadisce.
+- **Come si usa:** `tools/blender/containers/build.py`, poi `link_weapon_materials.py`; in gioco `ContainerModel.create(...)`.
+- **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
+- **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
+- **Dove sta:** `assets/art/3d/props/containers/`.
 
 ## Tecniche pronte ma spente
 
