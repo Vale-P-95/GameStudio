@@ -89,7 +89,12 @@ const STEP_CLIPS := {
 ## Clips from the Wren session that replace a stand-in when the .glb has them:
 ## state -> clip. The sprint brake replaces the landing used for the skid.
 const UPGRADES := {
-	&"skid": &"Sprint_Stop",
+	&"skid": &"combat/Move_Stop",
+	# Motion capture (design/art/wren-animazioni.md): tumble and jump.
+	&"roll": &"combat/Move_Roll",
+	&"jump": &"combat/Move_Jump_Start",
+	&"fall": &"combat/Move_Jump",
+	&"land": &"combat/Move_Land",
 	# Pole: both hands on the haft, once the combat pack has these clips.
 	&"thrust": &"combat/Pole_Thrust",
 	&"spin": &"combat/Pole_Spin",
@@ -162,6 +167,13 @@ const GAIT_SCALE_MAX := 2.0
 ## already flying when the clip starts, so it starts from here.
 const THROW_RELEASE := 0.17
 ## Seconds each one-shot lasts when not tied to a gameplay timer.
+## Starts and stops: the body pitches into its acceleration. A captured start
+## clip would slide, since Wren reaches full speed in a few ticks.
+const PUSH_PITCH_DEGREES := 9.0
+## Change of speed (m/s per second) that gives the whole pitch.
+const PUSH_FULL_ACCEL := 25.0
+## How fast the pitch follows, per second.
+const PUSH_RATE := 10.0
 const DEFAULT_TIMES := {&"jump": 0.25, &"land": 0.3, &"skid": 0.2, &"hit": 0.33}
 const XFADE := 0.12
 ## How fast the gait blend follows the ground speed, per second. A sudden
@@ -224,6 +236,7 @@ var _idle_node: AnimationNodeAnimation
 var _aim_walk := false
 var _aim_lift := 0.0
 var _carry := 0.0
+var _last_speed := 0.0
 var _string_hand: StringHand
 var _draw := 0.0
 var _gait_speed := 0.0
@@ -267,11 +280,15 @@ func _physics_process(delta: float) -> void:
 	elif _aim_lift > 0.0:
 		_lift_model(move_toward(_aim_lift, 0.0, delta))
 	_hold_string(delta)
+	_push_pitch(delta)
 	var wanted := pick(player.state, player.is_on_floor(), player.velocity.y)
 	# One-shots that end on their own (land, skid) return to "move" by timer.
 	if current in [&"land", &"skid", &"pickup", &"reach"] and wanted == &"move":
 		return
-	if wanted != current and wanted in [&"move", &"fall", &"guard"]:
+	# A jump leaves the state as it was, so the take-off is picked up here.
+	if wanted == &"jump" and current == &"move":
+		play_one_shot(&"jump")
+	elif wanted != current and wanted in [&"move", &"fall", &"guard"]:
 		_go(wanted)
 	_was_on_floor = player.is_on_floor()
 
@@ -321,6 +338,22 @@ func _hold_string(delta: float) -> void:
 				_string_hand.bow = node
 	_string_hand.influence = influence
 	_string_hand.active = influence > 0.0
+
+
+func _push_pitch(delta: float) -> void:
+	var speed := Vector2(player.velocity.x, player.velocity.z).length()
+	var accel := (speed - _last_speed) / delta
+	_last_speed = speed
+	var wanted := 0.0
+	if current == &"move" and player.is_on_floor():
+		wanted = push_pitch(accel)
+	var model := animation_player.get_node(animation_player.root_node) as Node3D
+	model.rotation.x = lerp_angle(model.rotation.x, wanted, 1.0 - exp(-PUSH_RATE * delta))
+
+
+## Forward pitch (radians) for a change of speed of `accel` m/s per second. Pure.
+static func push_pitch(accel: float) -> float:
+	return deg_to_rad(PUSH_PITCH_DEGREES) * clampf(accel / PUSH_FULL_ACCEL, -1.0, 1.0)
 
 
 func _lift_model(lift: float) -> void:
@@ -652,9 +685,9 @@ func _emphasise(id: StringName, factor: float, bones: Array[String]) -> void:
 	else:
 		library = AnimationLibrary.new()
 		animation_player.add_animation_library(EMPHASIS_LIBRARY, library)
-	var clip := node.animation
+	var clip := StringName(String(node.animation).replace("/", "_"))
 	if not library.has_animation(clip):
-		var source := animation_player.get_animation(clip)
+		var source := animation_player.get_animation(node.animation)
 		library.add_animation(clip, amplified(source, bones, factor))
 	node.animation = StringName("%s/%s" % [EMPHASIS_LIBRARY, clip])
 

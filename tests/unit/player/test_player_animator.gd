@@ -100,10 +100,17 @@ func test_gait_scale_matches_feet_to_ground_speed() -> void:
 	assert_float(PlayerAnimator.gait_time_scale(50.0)).is_equal(PlayerAnimator.GAIT_SCALE_MAX)
 
 
+func test_the_body_pitches_into_a_start_and_back_from_a_stop() -> void:
+	var full := deg_to_rad(PlayerAnimator.PUSH_PITCH_DEGREES)
+	assert_float(PlayerAnimator.push_pitch(100.0)).is_equal_approx(full, 0.001)
+	assert_float(PlayerAnimator.push_pitch(-100.0)).is_equal_approx(-full, 0.001)
+	assert_float(PlayerAnimator.push_pitch(0.0)).is_equal(0.0)
+
+
 func test_skid_uses_the_sprint_brake_when_wren_has_it() -> void:
-	var with_clip := func(clip: StringName) -> bool: return clip == &"Sprint_Stop"
+	var with_clip := func(clip: StringName) -> bool: return clip == &"combat/Move_Stop"
 	var without := func(_clip: StringName) -> bool: return false
-	assert_str(PlayerAnimator.clip_for(&"skid", with_clip)).is_equal("Sprint_Stop")
+	assert_str(PlayerAnimator.clip_for(&"skid", with_clip)).is_equal("combat/Move_Stop")
 	assert_str(PlayerAnimator.clip_for(&"skid", without)).is_equal("Jump_Land")
 	assert_str(PlayerAnimator.clip_for(&"roll", with_clip)).is_equal("Roll")
 
