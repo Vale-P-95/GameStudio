@@ -106,3 +106,10 @@ Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` i
 - **Botteghe** nel vicolo dietro il viale (inchiostri, rilegatore, sigilli, lampade, mappe) e angoli di lettura, torchio, montacarichi e banchi di strada.
 - Costruzione: `quarters()` in `gen_city.py`; moduli `cartai3a/3b`, `lampstairs4`, `muri5`, `negozi1`, `angoli3`, `trades197`, `goods199` in `tools/blender/village_kit/`.
 - Verifica: percorsi di `verify_scrivenhold`; catture in `production/qa/evidence/scrivenhold_quartieri/`.
+
+## Distretto degli archivi e borgo della cartiera (tavola 6 dell'estensione; 24 dicembre 2026)
+
+- **Ovest del viale:** al posto della fila di palazzi uguali, dall'alto in basso case degli studiosi, sala di copia, Torre degli Indici, arco del distretto, chiostro con giardino di lettura, montacarichi dei libri, mercato dei libri, fonderia di cere e sigilli.
+- **Fuori le mura, a ovest:** borgo della cartiera (mulino con ruota, capannone, due case, torre dei piccioni, stazione di posta, staccionata, vasche) con la postierla nelle mura.
+- Solo scenografia: rivelare la mappa, riposo, scambi, creazione, pericolo del fuoco, montacarichi e porta della postierla non hanno ancora logica di gioco; i tetti degli studiosi non sono collegati a un percorso verificato.
+- Costruzione: `west_district()` in `gen_city.py`; moduli `west_*.py` nel kit. Catture in `production/qa/evidence/scrivenhold_ovest/`.

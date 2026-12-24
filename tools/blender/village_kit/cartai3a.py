@@ -207,18 +207,26 @@ def c3a_balcony(mb, R, x, z, w, d):
 
 def c3a_house_a(R):
     """Bottega del cartaio: porta spalancata sul laboratorio, vetrina, tendone rosso, due piani a graticcio, gronda sul fronte con due abbaini. Circa 12 m."""
-    mb = MB(); X, Y, F = C3A_X, C3A_Y, C3A_F
+    mb = MB(); X, Y, F = C3A_X, C3A_Y, C3A_F; dz = F-3.5
     def front(mb, R):
         c3a_opendoor(mb, R, -2.9, -.9, 2.7); c3a_shopfront(mb, R, .5, 2.4, .95, 2.55); c3a_door(mb, R, 3.2, .85, 2.35)
         c3a_awning(mb, R, .3, 2.6, 3.2); wall_lamp(mb, R, -.25, 2.35); wall_lamp(mb, R, -3.5, 2.35)
     c3a_base(mb, R, -X, X, [(-2.9, -.9, -.3, 2.7), (.5, 2.4, .85, 2.55), (2.72, 3.68, -.3, 2.4)], front)
-    c3a_floor(mb, R, -X, X, F, 6.4, .22, C3A_PLA[0], [(-2.6, .8, 1.05, True), (-.3, 1.1, 1.05, True), (2.3, .8, 1.05, False)], 5, (0, 4), boxes=(1,))
-    c3a_floor(mb, R, -X, X, 6.4, 8.9, .30, C3A_PLA[2], [(-1.9, .7, .9, False), (1.2, .95, .9, True)], 4, (1, 2), back=1)
-    yf = -Y-.30; c3a_eaves_roof(mb, R, -X, X, yf, 8.9, 11.6, HROOF)
-    for x, z in ((-1.9, 9.55), (1.6, 9.35)): hold_dormer(mb, R, x, yf+.55, z, 0, 1.15, 1.9)
-    c3a_chimney(mb, R, 2.5, .9, 9.8, 12.0, .34)
+    c3a_floor(mb, R, -X, X, F, 6.4+dz, .22, C3A_PLA[0], [(-2.6, .8, 1.05, True), (-.3, 1.1, 1.05, True), (2.3, .8, 1.05, False)], 5, (0, 4), boxes=(1,))
+    c3a_floor(mb, R, -X, X, 6.4+dz, 8.9+dz, .30, C3A_PLA[2], [(-1.9, .7, .9, False), (1.2, .95, .9, True)], 4, (1, 2), back=1)
+    yf = -Y-.30; c3a_eaves_roof(mb, R, -X, X, yf, 8.9+dz, 11.6+dz, HROOF)
+    for x, z in ((-1.9, 9.55+dz), (1.6, 9.35+dz)): hold_dormer(mb, R, x, yf+.55, z, 0, 1.15, 1.9)
+    c3a_chimney(mb, R, 2.5, .9, 9.8+dz, 12.0+dz, .34)
     hidden_tuft(mb, R, 0, 1.0)
-    return mb, [((-X, -Y, -.3), (X, Y, F)), ((-X, -Y-.30, F), (X, Y, 9.2))]
+    return mb, [((-X, -Y, -.3), (X, Y, F)), ((-X, -Y-.30, F), (X, Y, 9.2+dz))]
+
+def c3a_bindery(R):
+    """La bottega dei cartai e rilegatori in cui si entra (tavola degli interni): la casa a, 9 x 12 m e pianterreno alto 4,2."""
+    global C3A_X, C3A_Y, C3A_F
+    old = C3A_X, C3A_Y, C3A_F
+    C3A_X, C3A_Y, C3A_F = 4.5, 6.0, 4.2
+    try: return c3a_house_a(R)
+    finally: C3A_X, C3A_Y, C3A_F = old
 
 def c3a_house_b(R):
     """Casa alta del legatore: a sinistra tre piani col timpano aguzzo e il balcone, a destra un'ala bassa con la gronda. Stendardo rosso. Circa 14,5 m."""
@@ -322,4 +330,4 @@ def c3a_loft(R):
     hidden_tuft(mb, R, 0, 1.0)
     return mb, [((-X, -Y, -.3), (X, Y, F)), ((-X, -Y, F), (X, -Y+.2, F+1.0)), ((-X, .9, F), (X, Y, H)), ((-X, -Y, H), (X, Y, H+1.6))]
 
-CARTAI3A = {"hold_paper_house_a": c3a_house_a, "hold_paper_house_b": c3a_house_b, "hold_paper_house_c": c3a_house_c, "hold_paper_loft": c3a_loft}
+CARTAI3A = {"hold_paper_house_a": c3a_house_a, "hold_paper_house_b": c3a_house_b, "hold_paper_house_c": c3a_house_c, "hold_paper_loft": c3a_loft, "hold_paper_bindery": c3a_bindery}

@@ -373,14 +373,13 @@ def outer(p):
     for x in range(16, 88, 8):
         p.put("hold_city_wall_800", x, south, 0, 0.0)
     for z in range(88, -62, -8):
-        p.put("hold_city_wall_800", west, z, -90, terrace(z))
+        p.put("hold_mill_postern" if z == 40 else "hold_city_wall_800", west, z, -90, terrace(z))
         p.put("hold_city_wall_800", east, z, 90, terrace(z))
     for x in range(-48, 88, 8):
         p.put("hold_city_wall_800", x, north, 180, 12.8)
     for x, z in ((west, south), (east, south), (west, north), (east, north), (west, 8), (east, 8), (50, south)):
         p.put("hold_wall_tower", x, z, 0, terrace(min(z, 92)) if z < south else 0.0)
     a, b, c = PALAZZI
-    p.row((a, b, c), -39.0, range(84, -46, -8), 90)
     p.row((b, c, a), 76.0, range(84, -46, -8), 90)
 
 
@@ -389,7 +388,8 @@ def quarters(p):
     houses = ("hold_paper_house_a", "hold_paper_house_b", "hold_paper_house_c", "hold_paper_loft")
     for row, (z, yaw) in enumerate(((-6.0, 180), (-30.0, 0))):              # due file che si guardano sul cortile delle vasche
         for i, x in enumerate((33.0, 41.6, 50.2, 58.8, 67.4)):
-            p.put(houses[(i + 2 * row) % 4], x, z, yaw, 12.8)
+            if row and i == 2: p.put("hold_paper_bindery", x, z - 2.9, yaw, 12.8)     # la bottega in cui si entra: stesso fronte, 12 m di fondo
+            else: p.put(houses[(i + 2 * row) % 4], x, z, yaw, 12.8)
     for x, z, k, yaw in ((38, -16, "vat_stone", 0), (43, -16, "vat_stone", 0), (48, -16.5, "vat_wood", 20), (38, -21, "rack", 0), (41, -21, "rack", 0), (44, -21, "rack", 0),
                          (54, -18, "channel", 0), (58, -18, "channel", 0), (62, -18, "channel", 0), (62, -19.8, "wheel_frame", 0), (52, -22, "table", 10), (55.5, -13, "reams", -20),
                          (34, -14, "rag_pile", 30), (35, -22, "rag_basket", 0), (66, -13, "rag_basket", 50), (41, -18.5, "line", 0), (60, -23, "line", 0),
@@ -425,6 +425,50 @@ def quarters(p):
         p.put("hold_" + k, x, z, yaw)
 
 
+def west_district(p, ground):
+    """Tavola 6: a ovest del viale il distretto degli archivi (al posto della fila di palazzi uguali), fuori le mura il borgo della cartiera."""
+    def arch(k, x, z, yaw=90, dy=0.0):
+        p.put("hold_arch_" + k, x, z, yaw, level(x, z) + dy)
+    for k, z in (("scholar_c", 84), ("scholar_a", 76), ("scholar_b", 68), ("copy_hall", 55.6), ("index_tower", 40), ("gate", 27)):
+        arch(k, -39.0 if k != "gate" else -31.0, z)
+    for z in (6.0, 10.0, 14.0):                                             # chiostro aperto verso il viale
+        arch("cloister_bay_b" if z == 10.0 else "cloister_bay_a", -46.5, z)
+    for x in (-43.0, -39.0, -35.0):
+        arch("cloister_bay_a", x, 2.5, 0)
+    arch("cloister_corner", -46.5, 2.5, 0)
+    arch("cloister_well", -40.0, 10.0, 0)
+    for k, x, z, yaw in (("garden_bench_a", -40, 17, 180), ("garden_bench_b", -34.5, 10, -90), ("garden_lectern", -36, 14, -90), ("garden_bed_a", -41, 20, 0), ("garden_bed_b", -35, 19, 0),
+                         ("garden_hedge", -45, 20, 0), ("garden_hedge", -31, 3, 90), ("garden_pergola", -33, 15, 90), ("garden_tree", -43.5, 13, 0), ("garden_tree", -36.5, 6, 0)):
+        arch(k, x, z, yaw)
+    for x in (-45.0, -43.0, -41.0, -37.0, -35.0, -33.0):                   # bordi di siepe, con il varco al centro
+        arch("garden_hedge", x, 23.0, 0); arch("garden_hedge", x, 16.0, 0) if x in (-45.0, -33.0) else None
+    for z in (7.0, 9.0, 11.0, 17.0, 19.0, 21.0):
+        arch("garden_hedge", -30.0, z, 90)
+    for k, x, z in (("bed_a", -41, 6.5), ("bed_a", -35.5, 6.5), ("bed_b", -44.5, 17.5), ("bed_b", -32.5, 21), ("tree", -43.5, 21), ("tree", -32.5, 7), ("tree", -37.5, 21.5), ("bench_b", -38.5, 14.5), ("bench_a", -41.5, 14)):
+        arch("garden_" + k, x, z, 0)
+    arch("bookhoist", -42.0, -8.0)
+    for k, x, z, yaw in (("stall_a", -44, -16, 90), ("stall_b", -44, -22, 90), ("stall_c", -36, -19, 0), ("stall_d", -44, -28, 90), ("bookbarrow", -35, -26, 40)):
+        arch(k, x, z, yaw)
+    arch("foundry", -42.0, -38.0)
+    for k, x, z, yaw in (("wax_cauldron_a", -34, -35, 0), ("wax_cauldron_b", -34, -41, 90), ("wax_rack", -45, -45, 90), ("wax_bench", -36, -46, 0), ("wax_press", -31, -38, 90), ("wax_channel", -30, -44, 90)):
+        arch(k, x, z, yaw)
+    arch("scholar_b", -39.0, -52.0)
+
+    def mill(k, x, z, yaw=90, dy=0.0):                                      # fuori le mura: il terreno decide la quota
+        p.put("hold_mill_" + k, x, z, yaw, ground(x, z) + dy, zone="outside")
+    mill("house", -66.0, 24.0)
+    mill("wheel", -66.0, 24.0 - 4.22, 90, 1.85)
+    mill("dryshed", -63.0, 52.0)
+    mill("cottage_a", -72.0, 40.0, 100)
+    mill("cottage_b", -74.0, 58.0, 80)
+    mill("pigeontower", -70.0, 10.0)
+    mill("post", -63.0, 70.0)
+    for i in range(10):
+        mill("fence", -79.0, 14.0 + 3.0 * i)
+    for i, (x, z, k) in enumerate(((-60, 14, "vat_stone"), (-60, 33, "vat_wood"), (-59, 58, "rack"), (-59, 62, "rack"), (-69, 30, "table"), (-68, 49, "reams"), (-61, 45, "rag_basket"))):
+        p.put("hold_cartai_" + k, x, z, 90 + 7 * i, ground(x, z), zone="outside")
+
+
 def camp(p, ground):
     """Il campo di chi e' arrivato a piedi dalle terre: fuochi, carretti, ceste. Le persone le mette la trama."""
     x, z = CAMP
@@ -441,6 +485,7 @@ def objects(ground, free):
     outer(p)
     quarters(p)
     camp(p, ground)
+    west_district(p, ground)
     trees, tries = [], 0
     while len(trees) < 90 and tries < 9000:
         tries += 1
