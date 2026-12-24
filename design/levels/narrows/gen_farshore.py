@@ -30,6 +30,7 @@ FLORA = [("samphire", -56.6, -5.4, 20), ("samphire", -56.4, -3.2, 130), ("samphi
          ("fernrock", -66.4, -3.8, 90), ("herbbed", -53.0, -46.8, 90), ("lemonpot", -53.2, -40.6, 0), ("bougain", -57.2, 3.4, 90),
          ("ivybeam", -56.6, -40.0, 90), ("rosemary", -61.4, 2.4, 0), ("rosemary", -53.4, -36.6, 120)]
 DRY = [[-68.0, -31.0, -56.0, 1.0]]                  # la bassa marea non bagna le saline
+PAN_AREA = (-67.0, -29.0, -57.0, -3.0)
 CLEAR = (-68.0, -43.0, -42.0, 5.0)                   # dentro non restano scogli e merci sparse
 
 
@@ -45,7 +46,9 @@ def shape(X, Z, h):
 def apply(objects, ground):
     """Aggiunge la riva ovest agli oggetti; restituisce (oggetti, luoghi, lanterne)."""
     x0, z0, x1, z1 = CLEAR
-    keep = [o for o in objects if not (o["zone"] in ("shore", "reef") and x0 < o["x"] < x1 and z0 < o["z"] < z1)]
+    px0, pz0, px1, pz1 = PAN_AREA                   # niente alghe e coralli del porto dentro le vasche asciutte
+    keep = [o for o in objects if not (o["zone"] in ("shore", "reef") and x0 < o["x"] < x1 and z0 < o["z"] < z1)
+            and not (o["zone"] == "plants" and px0 < o["x"] < px1 and pz0 < o["z"] < pz1)]
 
     def put(kind, x, z, yaw, y=None, zone="farshore"):
         keep.append(dict(k=kind, x=x, z=z, yaw=float(yaw), zone=zone, y=round(float(ground(x, z) if y is None else y), 2)))

@@ -67,10 +67,19 @@ CEDAR_WEST_SEED = len(ALL)   # i nuclei a ovest sono nati subito dopo STORY: ten
 exec(compile(open(f"{HERE}/machines.py").read(), "machines.py", "exec"), globals()); ALL.update(MACHINES)   # macchine delle tavole 222-223, con parti mobili
 ALL.update(FLORA)
 ALL.update(HIVES); ALL.update(HUNT); ALL.update(ROPES); ALL.update(LOFT)                             # i nuclei di Cedar Deep, sempre in coda
+AFTER = len(HIVES) + len(HUNT) + len(ROPES) + len(LOFT)
+exec(compile(open(f"{HERE}/coast_land.py").read(), "coast_land.py", "exec"), globals()); ALL.update(LAND_N); SEED_AT.update({k: list(ALL).index(k) - len(STORY) - len(MACHINES) - len(FLORA) - AFTER for k in LAND_N})   # paesaggio dei Narrows: tiene il seme con cui e' stato approvato
+exec(compile(open(f"{HERE}/coast_rocks.py").read(), "coast_rocks.py", "exec"), globals()); ALL.update(ROCKS_N); SEED_AT.update({k: list(ALL).index(k) - len(FLORA) - AFTER for k in ROCKS_N})   # rocce e sentiero dei Narrows, sempre in coda
+DETAIL = {}   # dettagli dei Narrows (PR 668): un file per famiglia, sempre in coda
+for _f in sorted(__import__("glob").glob(f"{HERE}/detail_*.py")):
+    try: exec(compile(open(_f).read(), os.path.basename(_f), "exec"), globals())
+    except Exception as e: print("DETAIL", _f, "non caricato:", repr(e))
+ALL.update(DETAIL)
 for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "cedar_shop_resin.py", "cedar_shop_whet.py", "cedar_corner_colliers.py", "cedar_corner_spring.py", "cedar_flora_west.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 CEDAR_WEST = {**CHARCOAL, **HERBALIST, **SHOP_HERB, **SHOP_RESIN, **SHOP_WHET, **CORNER_COLLIERS, **CORNER_SPRING, **FLORA_WEST}   # nuclei di Cedar Deep
 ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumerate(CEDAR_WEST)})
 ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
+exec(compile(open(f"{HERE}/eight_zones.py").read(), "eight_zones.py", "exec"), globals())   # Eight Vales, in coda
 exec(compile(open(f"{HERE}/coast_farshore.py").read(), "coast_farshore.py", "exec"), globals()); ALL.update(FARSHORE)   # palafitte e saline dei Narrows, sempre in coda
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
