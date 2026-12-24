@@ -8,6 +8,7 @@ signal interrupted
 const FindingBook := preload("res://tools/godot/playtester/finding_book.gd")
 const VisualIndex := preload("res://tools/godot/playtester/visual_index.gd")
 const Track := preload("res://tools/godot/playtester/track.gd")
+const FloorFlood := preload("res://tools/godot/playtester/floor_flood.gd")
 
 const NEAR := 0.8
 ## More than this in one tick is not a step: a scene of the land has moved her (m).
@@ -36,6 +37,22 @@ const WAYS := [
 	[1.0, 2.5, false, FindingBook.Severity.MEDIUM],
 	[-1.0, 2.5, false, FindingBook.Severity.MEDIUM],
 ]
+## A longer way round is looked for this far from the obstacle, on a grid of this size (m).
+const ROUND_REACH := 30.0
+const ROUND_CELL := 0.4
+## Where the path may be met again after the obstacle (m).
+const ROUND_MEETS: Array[float] = [4.0, 6.0, 8.0, 10.0, 13.0, 16.0, 20.0]
+## Farther from the path than this, a way round is a defect of its own (m).
+const ROUND_LONG := 12.0
+## Pressed into a wall there is no floor around her: the way round is also tried from this far
+## back along the path (m).
+const ROUND_BACKS: Array[float] = [0.0, 4.0, 8.0, 14.0]
+## A path that ends against something has brought her there: its last metres are not a block.
+const LAST_METRES := 4.0
+const HERO_RADIUS := 0.35
+const HERO_TALL := 1.7
+const HERO_STEP := 0.35
+const HERO_DROP := 1.0
 ## This far under the way she is no longer on it (m).
 const OFF_FLOOR := 1.0
 ## Farther than this from the path she is no longer walking along it (m).
@@ -258,7 +275,25 @@ func _get_past(track: Track, best: float, height: Callable) -> float:
 	var unseen: bool = wall["unseen"]
 	var severity := FindingBook.Severity.CRITICAL
 	var end := "non trova modo di passare"
-	if wall["node"] == "":
+	var again := best + 3.0
+	var way_round := {}
+	for back in ROUND_BACKS:
+		var start := track.at(maxf(best - back, 0.0))
+		var ground: float = height.call(start)
+		var from := stuck_at if back == 0.0 else Vector3(start.x, ground, start.y)
+		if way_round.is_empty() and not is_nan(ground):
+			way_round = _way_round(track, best, from)
+	if track.length - best < LAST_METRES:
+		severity = FindingBook.Severity.MINOR
+		end = "il sentiero finisce lì dentro"
+	elif not way_round.is_empty():
+		var far: float = way_round["far"]
+		again = way_round["metre"]
+		severity = FindingBook.Severity.MEDIUM
+		if far > ROUND_LONG:
+			severity = FindingBook.Severity.SERIOUS
+		end = "per passare deve allontanarsi di %.0f m dal sentiero" % far
+	elif wall["node"] == "":
 		# Nothing in front of her: more likely the round went wrong than the land.
 		severity = FindingBook.Severity.MEDIUM
 	elif _fell_trying:
@@ -272,7 +307,36 @@ func _get_past(track: Track, best: float, height: Callable) -> float:
 		"Sul percorso %s Wren si ferma contro %s e %s." % [label, wall["name"], end],
 		wall
 	)
-	return await _place_on(track, best + 3.0, height)
+	return await _place_on(track, again, height)
+
+
+## The floor around an obstacle, when it leads back to the path: the metre where it meets it and
+## how far from the path it goes. Empty when there is no such way.
+func _way_round(track: Track, best: float, from: Vector3) -> Dictionary:
+	var flood := FloorFlood.new(
+		_world.get_world_3d().direct_space_state,
+		StillmereWorld.LAYER_WORLD,
+		[_hero.get_rid()],
+		HERO_RADIUS,
+		HERO_TALL
+	)
+	var reach := Vector2(ROUND_REACH, ROUND_REACH)
+	var area := Rect2(Vector2(from.x, from.z) - reach, reach * 2.0)
+	if not flood.fill(from, area, ROUND_CELL, HERO_STEP, HERO_DROP):
+		return {}
+	for ahead in ROUND_MEETS:
+		var metre := best + ahead
+		if metre > track.length:
+			break
+		var goal := track.at(metre)
+		for i in flood.spots.size():
+			if Vector2(flood.spots[i].x, flood.spots[i].z).distance_to(goal) > NEAR:
+				continue
+			var far := 0.0
+			for spot in flood.way_to(i):
+				far = maxf(far, track.distance_to(Vector2(spot.x, spot.z)))
+			return {"metre": metre, "far": far}
+	return {}
 
 
 ## The metre of the path she has reached, or `best` when she is not on it.
