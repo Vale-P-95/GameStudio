@@ -37,12 +37,7 @@
   ],
   "meadow_strength": 0.55,
   "blend_sharpness": 0.6,
-  "relief": 1.0,
-  "wall": [
-   "#B49C88",
-   "#7C6660",
-   "#443842"
-  ]
+  "relief": 1.0
  },
  "grass_rings": [
   {
