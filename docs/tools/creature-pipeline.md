@@ -349,6 +349,25 @@ anche con la postura incrinata. Il passo sfinito si usa solo fino alla velocità
 Un colpo, una botta o la resa sfumano dalla posa in corso in 0,14 s: prima `AnimationPlayer.stop()` cancellava la posa e il corpo saltava in un fotogramma
 (`test_creature_transitions.gd`). `turn_radius` è la distanza in metri tra l'asse del corpo e i piedi: chi si gira sul posto cammina invece di ruotare da fermo.
 
+**Il corpo nel gioco, sopra le clip (24/12/2026).** Le clip da sole non bastano: nel gioco il corpo frena, gira, viene colpito. Tre cose lo tengono credibile, per ogni creatura:
+
+- *Peso.* `Creature` porta la velocità verso quella chiesta dal cervello con `speed_up` e `slow_down` (11 e 17 m/s²), e cammina dove guarda: se la meta è alle spalle prima si gira.
+- *Piedi a terra.* `CreatureFooting` (modificatore dello scheletro, creato da `CreatureAnimator`) tiene fermo nel mondo il piede che appoggia; se il corpo va troppo lontano il piede fa un passo.
+  Cerca anche il terreno sotto ogni piede: su quattro zampe il tronco si inclina con la pendenza, su due si abbassa. Costa 0,06-0,09 ms a creatura e si spegne oltre 45 m dalla telecamera.
+  Riconosce le zampe dai nomi delle ossa della pipeline. In una clip il piede d'appoggio deve stare sotto il 3% della lunghezza della gamba, quello in volo sopra il 6%.
+- *Colpi ricevuti.* Ferma, la creatura usa la clip `Hit` intera. In corsa, durante un attacco o già colpita, `HitLayer` somma la stessa clip solo dal tronco in su e torce il corpo dalla parte opposta al colpo.
+  Il primo fotogramma di `Hit` deve quindi essere la posa di riposo.
+
+*Leshy e Uomo Selvatico* non sono `Creature` (non combattono) ma usano lo stesso `CreatureFooting`: `configure(nodo, scheletro)` accetta qualunque nodo che si muove con l'origine a terra.
+Rallentano prima di arrivare e, se qualcosa interrompe il cammino, il passo si spegne in 0,3 s. Prova: `test_walkers_feet.gd`; fotogrammi su 14° in `production/qa/evidence/creature-pipeline/movimenti/leshy-uomo-selvatico-pendenza-2026-12-24.jpg`.
+
+`AttackData.step_in` sono i metri di cui il corpo si butta dentro il colpo (da 0,1 s prima a 0,2 s dopo il contatto), se il bersaglio lascia spazio. L'area di danno arretra della stessa misura: la portata non cambia.
+
+**Misurare i movimenti nel gioco.** `tools/godot/creature_motion_audit.tscn` fa combattere una creatura contro Wren su un piano e stampa, per ogni stato, quanto scivolano i piedi, i cambi di velocità bruschi e i salti di posa:
+`godot --headless --fixed-fps 60 --path . res://tools/godot/creature_motion_audit.tscn -- creatura=hodag` (`piedi=no` per il confronto, `pendenza=14` per una discesa; con `--write-movie` e `vista=lato` si guarda).
+Fotogrammi prima, dopo e nello Stillmere: `production/qa/evidence/creature-pipeline/movimenti/peso-e-piedi-2026-12-24.jpg`.
+Tempo passato a scivolare, prima e dopo: Hodag 51% e 0%, Kappa 55% e 8%, Ḫumbaba 57% e 3%, Tarantasio 46% e 7%, Mapinguari 47% e 4%, Sasabonsam a terra 38% e 0%.
+
 **Inseguire da sfiniti (`TiredRun`).** Con la postura incrinata una creatura insegue al 65% della corsa. Hodag, Tarantasio, Kappa e Ḫumbaba hanno per questo una
 corsa trascinata: corpo basso, testa che cade sul lato sano, appoggi più lunghi. `tired_run_speed` del `CreatureAnimator` è la velocità in m/s, dopo la scala, a cui i piedi non
 scivolano (3,18 / 3,77 / 2,07 / 3,85). Senza clip o senza valore resta l'andatura normale. Le pose vengono da `tired_run` (`clip_quadrupede.py`, `clip_tarantasio.py`) e da
