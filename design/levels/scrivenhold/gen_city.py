@@ -163,7 +163,10 @@ def avenue(p):
     p.put("hold_handcart", 10.9, 68, 200)
     p.put("crate_empty", 11.5, 43.4, 30)
     p.put("barrel", 11.6, 44.6, 0)
-    return lamps + quay + warm
+    # le luci aggiunte sono accenti vicini: (energia, portata, distanza a cui si spengono). Portata corta = meno costo in QHD
+    taverns, piers = warm[:-2], warm[-2:]
+    return (lamps + [(x, z, 5.5, 9.0, 45.0) for x, z in quay] + [(x, z, 5.0, 8.0, 45.0) for x, z in taverns]
+            + [(x, z, 8.0, 10.0, 60.0) for x, z in piers])
 
 
 def archive_yard(p):
