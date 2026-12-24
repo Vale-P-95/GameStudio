@@ -33,17 +33,18 @@ def export(o, path, imgs=True):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_vertex_color='ACTIVE', export_yup=True, export_animations=False)
     if imgs: patch(path, "hp_village_kit"); surface_maps(path, is_lit(o.data)); fix_uri(path)
+ORDER = {n: i for i, n in enumerate(("M_HP_HouseGrass", "M_HP_HouseKit", "M_HP_HouseLeaf", "M_HP_HouseCloth", "M_HP_Limestone"))}
 def surface_maps(path, lit=False):
     """Collega al materiale dell'atlante il rilievo pulito e la mappa ORM di Material Maker (occlusione, rugosita', metallo)."""
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
-    for me_ in j["meshes"]: me_["primitives"].sort(key=lambda p: ("M_HP_HouseGrass", "M_HP_HouseKit", "M_HP_HouseLeaf", "M_HP_HouseCloth", "M_HP_Limestone").index(j["materials"][p["material"]]["name"]) if "material" in p else 9)   # erba, kit, foglie: Godot non legge i colori sulla prima
-    for im in j["images"]: im["uri"] = im["uri"].replace("hp_house_kit/hp_house_kit_normal.png", "hp_village_kit/hp_village_kit_relief.png"); im["name"] = im["uri"].split("/")[-1][:-4]
+    for me_ in j["meshes"]: me_["primitives"].sort(key=lambda p: ORDER.get(j["materials"][p["material"]]["name"], 9) if "material" in p else 9)   # erba, kit, foglie: Godot non legge i colori sulla prima
+    for im in j.get("images", []): im["uri"] = im["uri"].replace("hp_house_kit/hp_house_kit_normal.png", "hp_village_kit/hp_village_kit_relief.png"); im["name"] = im["uri"].split("/")[-1][:-4]
     for m in j["materials"]:
         if m["name"] != "M_HP_HouseKit": continue
-        k = next((i for i, im in enumerate(j["images"]) if "orm" in im["uri"]), None)
-        if k is None: j["images"].append({"mimeType": "image/png", "name": "hp_house_kit_orm", "uri": "../hp_house_kit/hp_house_kit_orm.png"}); j["textures"].append({"sampler": 0, "source": len(j["images"])-1}); k = len(j["textures"])-1
+        k = next((i for i, im in enumerate(j.get("images", [])) if "orm" in im["uri"]), None)
+        if k is None: j.setdefault("images", []).append({"mimeType": "image/png", "name": "hp_house_kit_orm", "uri": "../hp_house_kit/hp_house_kit_orm.png"}); j.setdefault("textures", []).append({"sampler": 0, "source": len(j["images"])-1}); k = len(j["textures"])-1
         m["normalTexture"]["scale"] = 1.; m["occlusionTexture"] = {"index": k, "strength": .6}; m["pbrMetallicRoughness"].update(metallicRoughnessTexture={"index": k}, metallicFactor=1., roughnessFactor=1.)
-        if lit: j["images"].append({"mimeType": "image/png", "name": "hp_village_kit_glow", "uri": "../hp_village_kit/hp_village_kit_glow.png"}); j["textures"].append({"sampler": 0, "source": len(j["images"])-1}); m.update(emissiveTexture={"index": len(j["textures"])-1}, emissiveFactor=[1, 1, 1], extensions={**m.get("extensions", {}), "KHR_materials_emissive_strength": {"emissiveStrength": 1.5}}); j["extensionsUsed"] = sorted({*j.get("extensionsUsed", []), "KHR_materials_emissive_strength"})
+        if lit: j.setdefault("images", []).append({"mimeType": "image/png", "name": "hp_village_kit_glow", "uri": "../hp_village_kit/hp_village_kit_glow.png"}); j.setdefault("textures", []).append({"sampler": 0, "source": len(j["images"])-1}); m.update(emissiveTexture={"index": len(j["textures"])-1}, emissiveFactor=[1, 1, 1], extensions={**m.get("extensions", {}), "KHR_materials_emissive_strength": {"emissiveStrength": 1.5}}); j["extensionsUsed"] = sorted({*j.get("extensionsUsed", []), "KHR_materials_emissive_strength"})
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
 LAND = {"marsh": "stillmere", "forest": "cedar_deep", "mountain": "eight_vales", "coast": "narrows", "hold": "scrivenhold", "floe": "floe"}
 def land(v): return LAND.get(v.split("_")[0], "hollow_plains")
@@ -51,7 +52,7 @@ def fix_uri(path):
     """Gli edifici delle altre terre puntano agli atlanti condivisi nella cartella di Hollow Plains."""
     if land(os.path.basename(path)) == "hollow_plains": return
     b = open(path, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20+n])
-    for im in j["images"]: im["uri"] = "../../hollow_plains/" + im["uri"][3:]
+    for im in j.get("images", []): im["uri"] = "../../hollow_plains/" + im["uri"][3:]
     t = json.dumps(j, separators=(",", ":")).encode(); t += b" "*(-len(t) % 4); rest = b[20+n:]; open(path, "wb").write(b[:8]+struct.pack("<II", 20+len(t)+len(rest), len(t))+b[16:20]+t+rest)
 ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD, **AVENUE, **GORGE, **FLOE, **BAMBOO, **SHRINE, **FARM, **SINK, **HAND, **FLOE_COAST, 'marsh_lamp_post': marsh_lamp_post, 'marsh_gouged_stump': marsh_gouged_stump, 'marsh_reek_vent': marsh_reek_vent, **CITY}; ALL.update(LINEN); ALL.update(RITES); ALL.update(SAWMILL); ALL.update(CEDAR_HOMES); ALL.update(BOATS); ALL.update(CRAG); ALL.update(MARKS); ALL.update(CAMP); ALL.update(CEDAR_STONES); ALL.update(FOLK); ALL.update(SCENERY); ALL.update(CHANCERY); ALL.update(EIGHT_SIGNS); ALL.update(EIGHT_GOODS); ALL.update(SIGNS); ALL.update(EIGHT_LAND); ALL.update(EIGHT_GREEN); ALL.update(EIGHT_EDGE); ALL.update(ARCHIVE); ALL.update(CRAFTS_MARSH)                       # i panni stesi prendono il posto di quelli vecchi, stesso nome e stesso seme
 LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'joinery', 'tithe_barn', *(k for k in LINKS if k.startswith('row_'))) if k not in ('market_hall', 'house_bridge')}   # edifici con oggetti ai muri
