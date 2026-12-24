@@ -53,8 +53,9 @@ static func sources(land_id: String) -> Dictionary[StringName, String]:
 	for row: Dictionary in entry.get("finds", []):
 		out[StringName(row["weapon"])] = "find"
 	for row: Dictionary in entry.get("chests", []):
-		if row.has("weapon"):
-			out[StringName(row["weapon"])] = "chest"
+		for key: String in ["weapon", "also"]:
+			if row.has(key):
+				out[StringName(row[key])] = "chest"
 	for row: Dictionary in entry.get("shop", {}).get("goods", []):
 		out[StringName(row["weapon"])] = "major" if row.get("major", false) else "shop"
 	return out

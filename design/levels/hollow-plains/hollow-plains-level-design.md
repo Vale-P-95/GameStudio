@@ -155,6 +155,10 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 
 Dalla tavola concept 133 (approvata il 23/12): al centro dell'aia sta una fontana asciutta con bacili di rame ossidato, attorno gli alberi da frutto del villaggio con la frutta caduta, una pergola con i teli e le funi con i panni lungo la via.
 
+Dalla tavola concept 134: sulla sponda est del torrente secco, poco a nord dell'attraversamento (226, -78), la parete di arenaria con le case nella roccia: grotte ad arco su tre quote, ballatoi di assi, scale a pioli, una grotta col focolare acceso, e un arco di roccia lontano a nord.
+
+Dalla tavola concept 135: a Sky's Edge (480, -250) il cerchio di pietre sta su una collina bassa (+4,5 m), raggio circa 13 m, con la lastra al centro e un menhir caduto; ci si arriva da sud per una pista in terra con il palo dallo straccio rosso, muretti e mucchi di sassi, con una fattoria abbandonata a ovest.
+
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
 | Edificio | Sotto | Accesso |
 | --- | --- | --- |

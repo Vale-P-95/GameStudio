@@ -16,7 +16,11 @@ Pipeline `tools/creature_pipeline/examples/kappa/kappa.toml`. Export PASS sui tr
 ## Animazioni
 
 `Idle`, `Walk`, `Run`, `TiredIdle`, `TiredWalk`, `kappa_grab`, `kappa_shove`, `kappa_shell_spin`, `Hit`, `Yield` (l'inchino), `Roar` (il pestone da lottatore), `Attack` (= presa).
-Ogni colpo dura quanto il suo `AttackData`. Metodo in `docs/tools/creature-pipeline.md`, prove in `production/qa/evidence/creature-pipeline/kappa-humbaba-animati-2026-12-22/`.
+Ogni colpo dura quanto il suo `AttackData`.
+
+Dal 24/12 le clip del kappa vengono da `tools/creature_pipeline/animazione/clip_kappa.py` (non più da `clip_incontri.py`), passo e corsa compresi: attesa di 8 s con peso che si sposta, piede che si riassesta, sguardo, schiocchi di becco e controllo del piatto; passo ondeggiante e corsa a passetti con guscio e pancia in ritardo; presa a braccia spalancate, carica a palmi aperti, trottola con salto e capogiro; pestone da sumo a due gambe (`Roar`); inchino formale. `Hit` parte e finisce nella posa di riposo.
+Velocità in `kappa.tscn`: passo 0,343 m/s, corsa 2,2 m/s, passo sfinito 0,33 del passo, corsa sfinita 1,8 m/s. Per rigenerare: intestazione dello script; `applica_clip.py` riscrive solo le animazioni del GLB.
+Prove precedenti: metodo in `docs/tools/creature-pipeline.md`, prove in `production/qa/evidence/creature-pipeline/kappa-humbaba-animati-2026-12-22/`.
 
 **Piatto:** nel file animato è una conca vuota (`conca.py`). L'acqua la mette il gioco (`kappa_dish.gd`): ondeggia con la testa, scende a metà con il colpo pesante mentre barcolla e si versa tutta con l'inchino o la resa. Nei tre GLB statici resta dipinta.
 

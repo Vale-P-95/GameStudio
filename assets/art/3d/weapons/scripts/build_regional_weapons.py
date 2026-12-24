@@ -74,6 +74,7 @@ from weapon_kit import (  # noqa: E402
 
 import regional_arms  # noqa: E402,F401  (registers its weapons)
 import regional_export  # noqa: E402
+import regional_holder  # noqa: E402
 import regional_ranged as ranged  # noqa: E402
 import regional_uniques as uniques  # noqa: E402
 
@@ -417,6 +418,7 @@ RANGED = {
     "shortbow": list(ranged.BOWS),
     "quiver": list(ranged.QUIVERS),
     "crossbow": list(ranged.CROSSBOWS),
+    "holder": regional_holder.KINDS,
     "arrow": ["arrow_broad", "arrow_blunt", "bolt"],
 }
 KINDS = {kind: family for kind, (family, _) in WEAPONS.items()}
@@ -443,6 +445,8 @@ def build(name, out):
         tris = regional_export.write(path, [("Crossbow", rest)], {"Crossbow": full})
     elif family == "quiver":
         tris = regional_export.write(path, ranged.quiver(land, kind))
+    elif family == "holder":
+        tris = regional_export.write(path, [("Frog", regional_holder.frog(land).turned(STAND))])
     elif family == "arrow":
         piece = Piece(land, 97)
         ranged.bolt(piece) if kind == "bolt" else ranged.arrow(piece, kind.split("_")[1])
