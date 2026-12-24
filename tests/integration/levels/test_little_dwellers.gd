@@ -39,3 +39,8 @@ func test_each_keeps_its_things_by_its_side() -> void:
 		var dweller := auto_free(LittleDweller.create(creature, Vector3.ZERO, 0.0)) as LittleDweller
 		add_child(dweller)
 		assert_object(dweller.get_node_or_null(LittleDweller.THINGS[creature])).is_not_null()
+
+
+func test_their_chosen_sounds_are_in_the_game() -> void:
+	for format: String in LittleDweller.VOICES.values() + [LittleDweller.KNOCK]:
+		assert_object(Sfx.takes(format)).is_not_null()

@@ -19,3 +19,5 @@ hero_head = ExtResource("3")
 hero_haft = ExtResource("4")
 hero_binding = ExtResource("5")
 trail_span = Vector2(0.12, 0.3)
+stow_offset = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0.16)
+stow_roll_degrees = 90.0
