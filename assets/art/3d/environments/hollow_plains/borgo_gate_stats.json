@@ -1,0 +1,98 @@
+{
+ "borgo_bell_gate": {
+  "triangoli": [
+   52610,
+   26936,
+   4420
+  ],
+  "misure_m": [
+   9.22,
+   11.06,
+   3.17
+  ]
+ },
+ "borgo_town_wall": {
+  "triangoli": [
+   13125,
+   6708,
+   804
+  ],
+  "misure_m": [
+   4.04,
+   2.7,
+   1.54
+  ]
+ },
+ "borgo_town_wall_b": {
+  "triangoli": [
+   11478,
+   5748,
+   702
+  ],
+  "misure_m": [
+   4.06,
+   2.7,
+   1.61
+  ]
+ },
+ "borgo_wall_pillar": {
+  "triangoli": [
+   7548,
+   4164,
+   558
+  ],
+  "misure_m": [
+   1.41,
+   3.41,
+   1.84
+  ]
+ },
+ "borgo_burnt_fence": {
+  "triangoli": [
+   3284,
+   1128,
+   390
+  ],
+  "misure_m": [
+   3.19,
+   1.37,
+   0.96
+  ]
+ },
+ "borgo_burnt_tree": {
+  "triangoli": [
+   3604,
+   1808,
+   416
+  ],
+  "misure_m": [
+   2.44,
+   3.23,
+   2.12
+  ]
+ },
+ "borgo_burnt_ground": {
+  "triangoli": [
+   8482,
+   2476,
+   700
+  ],
+  "misure_m": [
+   4.84,
+   0.21,
+   5.13
+  ]
+ },
+ "borgo_shelter": {
+  "triangoli": [
+   24978,
+   9608,
+   2786
+  ],
+  "misure_m": [
+   4.47,
+   3.69,
+   3.74
+  ]
+ }
+}

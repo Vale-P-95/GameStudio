@@ -147,12 +147,33 @@ func _build_level_content() -> void:
 		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
+	for pool: Dictionary in layout.data.get("pools", []):
+		_add_pool(pool)
 	_add_land_bed()
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	_add_house_spirit()
 	if show_poi_labels:
 		_build_creature_boxes()
+
+
+## Still water in a stone basin: a flat rectangle at its own height, in its own colours.
+func _add_pool(pool: Dictionary) -> void:
+	var from := Vector2(float(pool["x0"]), float(pool["z0"]))
+	var to := Vector2(float(pool["x1"]), float(pool["z1"]))
+	var plane := PlaneMesh.new()
+	plane.size = to - from
+	var material := StorybookAtmosphere.make_water_material("lake")
+	material.set_shader_parameter("deep_color", Color(String(pool["deep"])))
+	material.set_shader_parameter("shallow_color", Color(String(pool["shallow"])))
+	var water := MeshInstance3D.new()
+	water.name = "Pool"
+	water.mesh = plane
+	water.material_override = material
+	var middle := (from + to) * 0.5
+	water.position = Vector3(middle.x, float(pool["y"]), middle.y)
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	objects.add_child(water)
 
 
 ## The domovoj waits by the loom of the empty house (S-PP2).

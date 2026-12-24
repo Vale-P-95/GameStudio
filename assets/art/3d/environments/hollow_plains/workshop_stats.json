@@ -1,0 +1,130 @@
+{
+ "workshop_forge": {
+  "triangoli": [
+   64514,
+   19823,
+   2129
+  ],
+  "misure_m": [
+   7.23,
+   3.65,
+   4.97
+  ],
+  "arredo": [
+   {
+    "kind": "forge_hearth",
+    "at": [
+     -1.95,
+     0.0,
+     -1.36
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "smith_bellows",
+    "at": [
+     -2.55,
+     0.0,
+     0.55
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "smith_bench",
+    "at": [
+     0.75,
+     0.0,
+     -1.12
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "smith_tools",
+    "at": [
+     0.9,
+     1.62,
+     -1.45
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "anvil",
+    "at": [
+     -0.95,
+     0.0,
+     0.45
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "grindstone",
+    "at": [
+     2.35,
+     0.0,
+     0.15
+    ],
+    "yaw": 0
+   }
+  ]
+ },
+ "workshop_kiln": {
+  "triangoli": [
+   26113,
+   8324,
+   3068
+  ],
+  "misure_m": [
+   4.69,
+   3.03,
+   4.81
+  ]
+ },
+ "workshop_clay_pit": {
+  "triangoli": [
+   20188,
+   5960,
+   1456
+  ],
+  "misure_m": [
+   4.22,
+   1.35,
+   3.69
+  ]
+ },
+ "workshop_rack": {
+  "triangoli": [
+   21542,
+   5875,
+   693
+  ],
+  "misure_m": [
+   3.3,
+   2.01,
+   1.36
+  ]
+ },
+ "workshop_walkway": {
+  "triangoli": [
+   69268,
+   19970,
+   3828
+  ],
+  "misure_m": [
+   9.03,
+   4.03,
+   7.3
+  ]
+ },
+ "workshop_lumber": {
+  "triangoli": [
+   6584,
+   1360,
+   612
+  ],
+  "misure_m": [
+   4.0,
+   0.85,
+   3.03
+  ]
+ }
+}
