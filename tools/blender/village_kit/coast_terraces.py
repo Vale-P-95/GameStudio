@@ -350,3 +350,9 @@ def terrace_herbs(R):
 TERRACES = {'coast_terrace_hoist': terrace_hoist, 'coast_terrace_lift_deck': terrace_lift_deck, 'coast_terrace_sail_loft': terrace_sail_loft,
             'coast_terrace_smokehouse': terrace_smokehouse, 'coast_terrace_observatory': terrace_observatory, 'coast_terrace_orrery': terrace_orrery,
             'coast_terrace_parapet': terrace_parapet, 'coast_terrace_herbs': terrace_herbs}
+
+
+# Verde e angoli dei ripiani, nei loro file: cosi' in build.py resta una sola riga per le terrazze.
+for _extra in ("coast_terrace_flora.py", "coast_terrace_corners.py"):
+    exec(compile(open(f"{HERE}/{_extra}").read(), _extra, "exec"), globals())
+TERRACES.update({**TERRACE_FLORA, **TERRACE_CORNERS})

@@ -71,8 +71,6 @@ CEDAR_WEST = {**CHARCOAL, **HERBALIST, **SHOP_HERB, **SHOP_RESIN, **SHOP_WHET, *
 ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumerate(CEDAR_WEST)})
 ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
 exec(compile(open(f"{HERE}/coast_terraces.py").read(), "coast_terraces.py", "exec"), globals()); ALL.update(TERRACES)   # terrazze sopra il porto dei Narrows, in coda
-for extra in ("coast_terrace_flora.py", "coast_terrace_corners.py"): exec(compile(open(f"{HERE}/{extra}").read(), extra, "exec"), globals()) if os.path.exists(f"{HERE}/{extra}") else None
-ALL.update(globals().get("TERRACE_FLORA", {})); ALL.update(globals().get("TERRACE_CORNERS", {}))
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
