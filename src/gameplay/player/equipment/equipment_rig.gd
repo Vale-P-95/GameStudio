@@ -9,7 +9,15 @@ extends Node
 
 ## Group of accessory models, so they can be cleared on outfit change.
 const FLAT_META := &"stow_flat"
+## Set on a stowed blade: hilt up over the right shoulder, where the hand draws it.
+const HILT_UP_META := &"stow_hilt_up"
+## How far a flipped blade slides up its own diagonal to cross the same back.
+const HILT_UP_SHIFT := Vector3(-0.5, 0.866, 0.0) * 0.56
 const LIFT_META := &"stow_lift"
+const OFFSET_META := &"stow_offset"
+const PAIR_META := &"stow_pair"
+## The second of two twin tools rides mirrored across the spine, this far over the first (m).
+const PAIR_LIFT := 0.035
 ## How fast the carrying arm takes over from the clip, and lets go, per second.
 const CARRY_EASE := 8.0
 const ACCESSORY_GROUP := &"equipment_accessory"
@@ -45,7 +53,9 @@ const OUTFIT_BODY := "OutfitBody"
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
 ## Long weapons, carried upright between blows and held in both hands on guard.
-@export var carried_long: Array[StringName] = [&"pole"]
+@export var carried_long: Array[StringName] = [&"pole", &"maul", &"flail", &"hook"]
+## Short two-handed-grip families whose point is kept low and clear of the coat.
+@export var carried_low: Array[StringName] = [&"twin", &"crossbow"]
 @export var back_bone: StringName = &"DEF-spine.003"
 ## Stowed weapons cross the back diagonally, 30 degrees from the spine, head up
 ## over the right shoulder. +Y points away from the back; how far out they ride
@@ -88,6 +98,7 @@ const OUTFIT_BODY := "OutfitBody"
 @export var wear: CoatWear
 
 var _bow: BowVisual
+var _crossbow: CrossbowVisual
 var _haft: HaftCarry
 var _hands_free := false
 
@@ -105,9 +116,11 @@ func _ready() -> void:
 
 
 ## Turns a stowed hero model about its haft from the hand's roll to the back's.
-func _lay_flat(model: Node3D, weapon: Weapon) -> void:
+func _lay_flat(model: Node3D, weapon: Weapon, extra := 0.0) -> void:
 	if weapon.shows_hero():
-		var turn := deg_to_rad(stow_roll_degrees - weapon.hero_roll_degrees)
+		var turn := deg_to_rad(
+			stow_roll_degrees + weapon.stow_roll_degrees - weapon.hero_roll_degrees + extra
+		)
 		model.transform.basis = model.transform.basis * Basis(Vector3.FORWARD, turn)
 
 
@@ -122,10 +135,21 @@ func _seat_stowed() -> void:
 		if not model.has_meta(FLAT_META) or model.is_queued_for_deletion():
 			continue
 		var lift: float = model.get_meta(LIFT_META)
-		var seat := back_offset.translated_local(Vector3(0.06 * row, depth + lift, 0.0))
+		# The second of a pair shares the place of the first.
+		var paired := model.has_meta(PAIR_META)
+		var place := row - 1 if paired else row
+		var seat := back_offset.translated_local(Vector3(0.06 * place, depth + lift, 0.0))
+		seat = seat * (model.get_meta(OFFSET_META) as Transform3D)
+		if paired:
+			var mirror := Transform3D.FLIP_X
+			seat = mirror * seat.translated_local(Vector3.UP * PAIR_LIFT) * mirror
+		else:
+			row += 1
 		seat.basis = seat.basis * (model.get_meta(FLAT_META) as Basis)
+		if model.has_meta(HILT_UP_META):
+			seat.basis = seat.basis * Basis(Vector3.UP, PI)
+			seat.origin += HILT_UP_SHIFT
 		(model as Node3D).transform = seat
-		row += 1
 
 
 ## Rebuilds every weapon model: `active` in the hand, `stowed` on the back,
@@ -137,8 +161,9 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 	_clear_weapons(slot(hip_bone))
 	var has_model := false
 	var is_bow := active != null and active.family != null and active.family.shot != null
+	is_bow = is_bow and not active.family.held_right
 	if active != null and hand_mount != null and not is_bow:
-		var model := WeaponVisual.build(active)
+		var model := WeaponVisual.build(active, true)
 		hand_mount.add_child(model)
 		has_model = model.get_child_count() > 0
 	if placeholder != null:
@@ -152,11 +177,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 	for i in stowed.size():
 		if stowed[i] == null or back == null:
 			continue
-		var model := WeaponVisual.build(stowed[i])
-		_lay_flat(model, stowed[i])
-		model.set_meta(FLAT_META, model.transform.basis)
-		model.set_meta(LIFT_META, stowed[i].family.stow_lift if stowed[i].family != null else 0.0)
-		back.add_child(model)
+		_stow(back, stowed[i])
 	_seat_stowed()
 	var hip := slot(hip_bone)
 	if ranged != null and hip != null:
@@ -166,6 +187,23 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 	var carried := stowed.duplicate()
 	carried.append(active)
 	_show_quiver(carried)
+
+
+## Hangs `weapon` on the back, with its strap; two of them for twin tools.
+func _stow(back: Node3D, weapon: Weapon) -> void:
+	for copy in 2 if is_two_handed(weapon) and weapon.stow_holder != null else 1:
+		var model := WeaponVisual.build(weapon)
+		# The second tool of a pair is turned over: curved blades mirror each other.
+		_lay_flat(model, weapon, 180.0 * copy)
+		WeaponVisual.add_holder(model, weapon)
+		model.set_meta(FLAT_META, model.transform.basis)
+		model.set_meta(LIFT_META, weapon.family.stow_lift if weapon.family != null else 0.0)
+		model.set_meta(OFFSET_META, weapon.stow_offset)
+		if weapon.family != null and weapon.family.id == &"blade":
+			model.set_meta(HILT_UP_META, true)
+		if copy > 0:
+			model.set_meta(PAIR_META, true)
+		back.add_child(model)
 
 
 ## True when `weapon` is held in both hands (one copy each).
@@ -294,6 +332,11 @@ func _on_weapon_changed(weapon: Weapon) -> void:
 			stowed.append(other)
 	show_weapons(in_hand, stowed, player.stats.ranged_weapon)
 	_bow = _held_bow()
+	_crossbow = null
+	if hand_mount != null:
+		for node in hand_mount.find_children("*", "Node3D", true, false):
+			if node is CrossbowVisual and not node.is_queued_for_deletion():
+				_crossbow = node
 	var quiver := player.shooter.quiver
 	if quiver != null and not quiver.changed.is_connected(_count_arrows):
 		quiver.changed.connect(_count_arrows)
@@ -304,6 +347,17 @@ func _process(delta: float) -> void:
 	_carry_weapon(delta)
 	if _bow != null and is_instance_valid(_bow) and player != null:
 		_bow.follow(player.shooter.draw_amount(), player.shooter.fired, delta)
+	if _crossbow != null and is_instance_valid(_crossbow) and player != null:
+		_wind_crossbow(delta)
+
+
+func _wind_crossbow(delta: float) -> void:
+	var weapon := player.current_weapon()
+	if weapon == null or weapon.family == null or weapon.family.shot == null:
+		return
+	var quiver := player.shooter.quiver
+	var supplied := quiver == null or quiver.count(quiver.current()) != 0
+	_crossbow.follow(player.shooter.fired, supplied, weapon.family.shot.reload_time, delta)
 
 
 ## Sets the arm that carries a long weapon, between blows (HaftCarry).
@@ -321,7 +375,10 @@ func _carry_weapon(delta: float) -> void:
 		if carried_long.has(family):
 			var blocking := player.state == Player.State.BLOCK
 			wanted = HaftCarry.Stance.GUARD if blocking else HaftCarry.Stance.CARRY
-		elif family == &"blade" and player.state == Player.State.MOVE and _moving():
+		elif (
+			player.state == Player.State.MOVE
+			and (carried_low.has(family) or (family == &"blade" and _moving()))
+		):
 			wanted = HaftCarry.Stance.LOW
 		elif family == &"shortbow" and player.state == Player.State.MOVE:
 			wanted = HaftCarry.Stance.BOW

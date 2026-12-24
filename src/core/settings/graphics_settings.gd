@@ -4,6 +4,9 @@ class_name GraphicsSettings
 extends RefCounted
 
 enum Quality { LOW, MEDIUM, HIGH }
+## How a picture drawn below the screen's size is brought up to it. At 100% nothing is rebuilt,
+## except with FSR 2.2, which then only smooths the edges over time.
+enum Upscaler { SIMPLE, SHARP, TEMPORAL }
 
 const SECTION := "graphics"
 ## Window sizes offered; zero keeps the size the game starts with.
@@ -17,6 +20,11 @@ const SIZES: Array[Vector2i] = [
 const SCALES: Array[float] = [1.0, 0.85, 0.75, 0.67, 0.5]
 const MSAA: Array[Viewport.MSAA] = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X]
 const FPS_LIMITS: Array[int] = [0, 30, 60, 120]
+const UPSCALERS: Array[Viewport.Scaling3DMode] = [
+	Viewport.SCALING_3D_MODE_BILINEAR,
+	Viewport.SCALING_3D_MODE_FSR,
+	Viewport.SCALING_3D_MODE_FSR2,
+]
 const KEYS: Array[StringName] = [
 	&"fullscreen",
 	&"window_size",
@@ -24,7 +32,10 @@ const KEYS: Array[StringName] = [
 	&"render_scale",
 	&"antialiasing",
 	&"vsync",
-	&"max_fps"
+	&"max_fps",
+	&"upscaler",
+	&"auto",
+	&"auto_step"
 ]
 
 var fullscreen := false
@@ -38,6 +49,14 @@ var antialiasing := 1
 var vsync := true
 ## Index in FPS_LIMITS.
 var max_fps := 0
+var upscaler := Upscaler.SHARP
+## The game picks quality and 3D resolution for this computer (AutoGraphics). `quality` and
+## `render_scale` keep the player's own choice for when it is switched off.
+var auto := false
+## The step reached last time, so a computer is not measured from scratch at every start.
+var auto_step := -1
+## Built by `apply_picture` while `auto` is on.
+var automatic: AutoGraphics
 
 var _path: String
 
@@ -66,6 +85,8 @@ func load_saved() -> void:
 	render_scale = clampi(render_scale, 0, SCALES.size() - 1)
 	antialiasing = clampi(antialiasing, 0, MSAA.size() - 1)
 	max_fps = clampi(max_fps, 0, FPS_LIMITS.size() - 1)
+	upscaler = clampi(upscaler, Upscaler.SIMPLE, Upscaler.TEMPORAL) as Upscaler
+	auto_step = maxi(auto_step, -1)
 
 
 ## Window mode, size, v-sync and frame limit.
@@ -89,16 +110,90 @@ func apply_window(window: Window) -> void:
 ## Quality, 3D scale and anti-aliasing. `land` is the level on screen, if any:
 ## its own quality switch sets shadows and glow first.
 func apply_picture(viewport: Viewport, land: Node = null) -> void:
-	if land != null and land.has_method("apply_quality"):
-		land.call("apply_quality", quality != Quality.LOW)
-	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size(land), true)
-	viewport.msaa_3d = MSAA[antialiasing]
-	viewport.scaling_3d_scale = SCALES[render_scale]
+	if auto:
+		_prepare_automatic(viewport)
+	else:
+		automatic = null
+	_apply_quality(viewport, land)
+	_apply_scale(viewport)
+
+
+## After AutoGraphics moved from the step `before`: applies what changed and remembers it.
+## The land's own switch is only thrown when the quality changes.
+func follow(viewport: Viewport, land: Node, before: Dictionary) -> void:
+	if before["quality"] != effective_quality():
+		_apply_quality(viewport, land)
+	_apply_scale(viewport)
+	auto_step = automatic.step
+	save()
+
+
+## The quality on screen: the automatic one, or the player's.
+func effective_quality() -> Quality:
+	if auto and automatic != null:
+		return automatic.ladder[automatic.step]["quality"]
+	return quality
+
+
+## The share of the screen the 3D picture is drawn at, automatic or chosen.
+func effective_scale() -> float:
+	if auto and automatic != null:
+		return automatic.ladder[automatic.step]["scale"]
+	return SCALES[render_scale]
+
+
+## Hands the two choices back to the player, starting from what is on screen.
+func stop_automatic() -> void:
+	if not auto:
+		return
+	quality = effective_quality()
+	var shown := effective_scale()
+	for i in SCALES.size():
+		if absf(SCALES[i] - shown) < absf(SCALES[render_scale] - shown):
+			render_scale = i
+	auto = false
+	automatic = null
 
 
 ## Side of the shadow map of the sun: a land may ask for a smaller one (`shadow_map_size`).
 func shadow_map_size(land: Node = null) -> int:
-	if quality != Quality.HIGH:
+	if effective_quality() != Quality.HIGH:
 		return 2048
 	var asked: Variant = land.get(&"shadow_map_size") if land != null else null
 	return int(asked) if asked != null else 4096
+
+
+func _apply_quality(viewport: Viewport, land: Node) -> void:
+	if land != null and land.has_method("apply_quality"):
+		land.call("apply_quality", effective_quality() != Quality.LOW)
+	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size(land), true)
+	viewport.msaa_3d = MSAA[antialiasing]
+
+
+func _apply_scale(viewport: Viewport) -> void:
+	var share := effective_scale()
+	var mode := UPSCALERS[upscaler]
+	if share >= 1.0 and upscaler != Upscaler.TEMPORAL:
+		mode = Viewport.SCALING_3D_MODE_BILINEAR
+	# Scale first when leaving an upscaler, mode first when taking one: no odd pair in between.
+	if mode == Viewport.SCALING_3D_MODE_BILINEAR:
+		viewport.scaling_3d_mode = mode
+		viewport.scaling_3d_scale = share
+	else:
+		viewport.scaling_3d_scale = share
+		viewport.scaling_3d_mode = mode
+
+
+func _prepare_automatic(viewport: Viewport) -> void:
+	var output := Vector2i(viewport.get_visible_rect().size)
+	if viewport is Window:
+		output = (viewport as Window).size
+	var next := AutoGraphics.new(output, FPS_LIMITS[max_fps])
+	var index := auto_step
+	if automatic != null:
+		index = automatic.step
+	elif index < 0:
+		index = next.first_guess(RenderingServer.get_video_adapter_type(), output)
+	next.start_at(index)
+	automatic = next
+	auto_step = next.step

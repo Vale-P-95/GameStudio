@@ -630,3 +630,21 @@ In `../../scrivenhold/`, script `city.py` (e `avenue.py` per il palazzo con andr
 | `hold_wall_tower` | torre delle mura | 7,4 x 7,6 x 19,9 | 36.736 / 10.278 / 5.415 |
 | `hold_city_gate` | porta della città con due torri | 22,3 x 7,8 x 23,1 | 87.035 / 26.218 / 14.175 |
 | `hold_guardian_plinth` | basamento di un lamassu | 4,4 x 5,9 x 1,5 | 2.005 / 544 / 293 |
+
+## Oggetti di storia (24/12/2026)
+
+Quindici oggetti dalle tavole 209-221 (`tools/blender/village_kit/story_props.py`), solo quelli che nel gioco non c'erano:
+`marsh_fog_horn`, `marsh_toy_boats`, `forest_tally_board`, `forest_boot_bench`, `forest_resin_tap`, `forest_cone_shrine`,
+`field_abandoned_table`, `mountain_lot_drum` (otto gettoni), `coast_shore_prows`, `coast_salt_trough`, `floe_story_box`,
+`floe_ice_fishing`, `hold_message_post`, `hold_page_bin`, `hold_sickbed`. Non sono ancora posati nei livelli.
+
+## Le otto macchine (tavole 222-223, 24/12/2026)
+
+Generate da `tools/blender/village_kit/machines.py`. Ogni macchina ha il corpo fisso (`<nome>.glb`, con LOD e collisione)
+e le parti mobili in `<nome>_part_<parte>.glb`, con l'origine nel perno. In `stats.json`, voce `parti`: `pos` (perno, in metri,
+assi Blender: Z in alto, fronte -Y; relativo alla parte indicata in `su`, se presente), `asse`, `moto` (`rot` in gradi o `slide`
+in metri) e `corsa`. Cosa fa ciascuna nel gioco: `design/mechanics/macchine.md`.
+
+Le macchine non usano l'atlante del villaggio: ogni superficie si chiama `m_<materia>` e prende le superfici 4K
+condivise secondo `src/levels/machines/materials.json` (letto sia da `machines.py` sia da `machine.gd`). Le UV sono in
+metri e si ripetono.

@@ -22,6 +22,8 @@ const LOOKS := {
 	"turf": ["turf", "thatch_normal", 1.0, 0.0, Color.WHITE],
 	"plaster": ["plaster", "plaster_normal", 0.95, 0.0, Color.WHITE],
 	"cloth_sage": ["cloth", "cloth_normal", 1.0, 0.0, Color(0.82, 0.9, 0.62)],
+	"cloth_rust": ["cloth", "cloth_normal", 1.0, 0.0, Color(0.86, 0.52, 0.34)],
+	"pool": ["", "", 0.1, 0.2, Color(0.1, 0.2, 0.2)],
 	"leaf": ["", "", 1.0, 0.0, Color(0.27, 0.36, 0.13)],
 	"dark": ["", "", 1.0, 0.0, Color(0.05, 0.04, 0.05)],
 	"glow": ["", "", 1.0, 0.0, Color(1.0, 0.68, 0.3)],
@@ -63,7 +65,7 @@ static func material(look: String) -> StandardMaterial3D:
 			paint.emission_energy_multiplier = 1.6
 		elif look == "water":
 			paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		elif look != "leaf":
+		elif look != "leaf" and look != "pool":
 			paint.next_pass = LandDressing.ink_material()
 		_materials[look] = paint
 	return _materials[look]
