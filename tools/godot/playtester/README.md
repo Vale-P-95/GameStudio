@@ -50,6 +50,29 @@ godot --headless --path . --script res://tools/godot/playtester/compare_views.gd
 
 Tutte e due le cartelle devono contenere questo strumento. Basta Godot, Python non serve.
 
+## Il controllo generale
+
+Oltre alle terre lo strumento prova ciò che sta loro intorno. Il piano è in `production/qa/piano-controllo-generale.md`.
+
+```sh
+G="godot --headless --fixed-fps 60 --path . res://tools/godot/playtester/playtester.tscn --"
+$G stillmere /tmp/giro/stillmere-dentro check=rooms,uses,creatures   # 2-5 minuti a terra
+$G gear /tmp/giro/gear             # vestiti, armi, oggetti e attrezzi di Wren
+$G creatures /tmp/giro/creatures   # le creature su un piano di prova
+$G sentina /tmp/giro/sentina       # il dungeon, dall'ingresso alla sala grande
+$G all /tmp/giro/elenco gather=/tmp/giro/stillmere/tutto,/tmp/giro/stillmere-dentro,/tmp/giro/gear
+```
+
+L'ultima riga scrive `elenco.md`, `elenco.json` e `elenco.html` (un file solo, con le foto): ogni difetto una volta, dal più grave, con tutte le sue posizioni. Se manca un resoconto si ferma, perché un elenco con un buco sembra un gioco senza difetti.
+
+Le zone accanto alle tavole, sul PC (nel cloud luci e ombre sono semplificate), con un elenco da compilare per ogni coppia:
+
+```sh
+godot --path . res://tools/godot/playtester/playtester.tscn -- narrows C:/Dev/gs_bench_out/tavole plates size=1920x1080
+```
+
+`plates=main` fa solo i posti principali. Coppie, inquadrature e tavole senza un posto nel gioco sono in `plates.json`.
+
 Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narrows`, `scrivenhold`.
 
 | Parola | Cosa fa |
@@ -64,6 +87,9 @@ Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narro
 | `size=<l>x<a>` | misura della finestra |
 | `limit=<minuti>` | dopo tanti minuti chiude il gioco, se il giro non è finito (180) |
 | `flashes` | cerca i lampi invece di misurare i tempi |
+| `check=rooms,uses,creatures` | non cammina: interni, oggetti usabili, creature della terra |
+| `plates`, `plates=main` | fotografa le zone accanto alle loro tavole |
+| `gather=<cartella>,<cartella>` | con `all` al posto della terra: l'elenco unico |
 | `selfcheck` | prova il collaudatore su difetti messi apposta; uscita 1 se non li vede |
 
 ## Cosa segnala
@@ -85,8 +111,8 @@ Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narro
 
 ## Cosa non vede
 
-Creature, dialoghi e scene vengono tolti prima del giro; gli interni non vengono ancora visitati; la bellezza di un'inquadratura resta all'occhio. Le foto fatte con la scheda simulata hanno luci e ombre semplificate: servono a riconoscere il punto, non a giudicare la resa. Il salvataggio del giocatore non viene toccato (usa `user://playtester`).
+Durante la camminata creature e scene sono tolte: le provano `check=creatures` e `check=uses`. I dialoghi si aprono ma non si leggono fino in fondo; lo scontro con la ruota della Sentina si avvia e si dà per vinto; la bellezza di un'inquadratura resta all'occhio. Le foto fatte con la scheda simulata hanno luci e ombre semplificate: servono a riconoscere il punto, non a giudicare la resa. Il salvataggio del giocatore non viene toccato (usa `user://playtester`).
 
 ## Il PC di Valerio
 
-Le corse sul PC le lancia solo la sessione che gestisce le misure. L'uso automatico quando Valerio non c'è **non è attivo**: servono prima i suoi orari e il suo consenso.
+Le corse sul PC le lancia solo la sessione che gestisce le misure. Valerio ha detto sì a una sola notte di prova, il 24/12/2026: ogni altro uso automatico chiede un nuovo consenso.

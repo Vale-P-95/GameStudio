@@ -14,6 +14,11 @@
 ## `merge=<folder>,<folder>` does not open the land: one report out of those of the shares.
 ## `size=<w>x<h>` size of the window, in place of the one the player chose; `limit=<minutes>` closes
 ## the game if the round is not over by then (180).
+## `check=rooms,uses,creatures` does not walk: only those checks of the open land. `plates` takes
+## the pictures of the places beside their concepts (`plates=main` the main ones).
+## In place of a land: `gear` tries what Wren wears and carries, `creatures` the creatures on a
+## bare floor, `sentina` walks the dungeon. `all <out> gather=<folder>,<folder>` makes one list out
+## of all the reports.
 ## `selfcheck` tries the playtester itself on defects made on purpose.
 ## Exit code 0 when the round is complete, 1 when it could not be done: defects are observations.
 extends Node
@@ -29,10 +34,21 @@ const ReportWriter := preload("res://tools/godot/playtester/report_writer.gd")
 const FrameMeter := preload("res://tools/godot/playtester/frame_meter.gd")
 const SelfCheck := preload("res://tools/godot/playtester/self_check.gd")
 const Photographer := preload("res://tools/godot/playtester/photographer.gd")
+const RoomSurvey := preload("res://tools/godot/playtester/room_survey.gd")
+const UseSurvey := preload("res://tools/godot/playtester/use_survey.gd")
+const CreatureSurvey := preload("res://tools/godot/playtester/creature_survey.gd")
+const GearSurvey := preload("res://tools/godot/playtester/gear_survey.gd")
+const DungeonSurvey := preload("res://tools/godot/playtester/dungeon_survey.gd")
+const PlateShots := preload("res://tools/godot/playtester/plate_shots.gd")
+const MasterList := preload("res://tools/godot/playtester/master_list.gd")
 
 const LANDS: Array[String] = [
 	"stillmere", "cedar_deep", "hollow_plains", "eight_vales", "floe", "narrows", "scrivenhold"
 ]
+## What is checked without a land.
+const BENCHES: Array[String] = ["gear", "creatures", "sentina"]
+const SENTINA := "res://src/levels/sentina/sentina_graybox.tscn"
+const CHECKS: Array[String] = ["rooms", "uses", "creatures"]
 ## Kinds of path that nobody walks: the boat.
 const NOT_WALKED: Array[String] = ["punt"]
 ## Off the paths she explores this far from them (m).
@@ -41,6 +57,9 @@ const GRID := 25.0
 ## Said only without a graphics card, by the engine's stand-in for it: not a defect of the game.
 const BLIND_NOISE: Array[String] = ["Multimesh that is a different size"]
 const LIMIT_MINUTES := 180.0
+const OWN_FOLDER := "tools/godot/playtester/"
+## Said of every model whose texture was imported anew: one line for all of them.
+const STALE_UID := "invalid UID"
 const SAVE_FOLDER := "user://playtester"
 
 var _book := FindingBook.new()
@@ -53,8 +72,11 @@ var _limit := LIMIT_MINUTES
 
 func _ready() -> void:
 	var words := OS.get_cmdline_user_args()
-	if words.size() < 2 or not LANDS.has(words[0]):
-		printerr("usage: -- <%s> <out folder> [word...]" % "|".join(LANDS))
+	if words.size() > 1 and words[0] == "all":
+		get_tree().quit(MasterList.write(words[1], _word(words, "gather", "").split(",")))
+		return
+	if words.size() < 2 or not (LANDS + BENCHES).has(words[0]):
+		printerr("usage: -- <%s> <out folder> [word...]" % "|".join(LANDS + BENCHES))
 		get_tree().quit(1)
 		return
 	if _word(words, "merge", "") != "":
@@ -66,7 +88,20 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(words[1])
 	# Never the player's own save.
 	GameSession.save_service = SaveService.new(SAVE_FOLDER)
-	await _open_land(words[0])
+	if BENCHES.has(words[0]):
+		# The root takes no new children until this scene is ready.
+		await get_tree().process_frame
+		var done := await _test_bench(words)
+		OS.remove_logger(_ear)
+		get_tree().quit(done)
+		return
+	var checks := _word(words, "check", "").split(",", false)
+	for check in checks:
+		if not CHECKS.has(check):
+			printerr("playtester: no check %s, only %s" % [check, ", ".join(CHECKS)])
+			get_tree().quit(1)
+			return
+	await _open_land(words[0], checks)
 	if _world.player == null:
 		printerr("playtester: %s has no player" % words[0])
 		get_tree().quit(1)
@@ -75,6 +110,10 @@ func _ready() -> void:
 	var code := 0
 	if words.has("selfcheck"):
 		code = await _check_itself()
+	elif not checks.is_empty():
+		code = await _run_checks(words, checks)
+	elif words.has("plates") or words.has("plates=main"):
+		code = await _shoot_plates(_world, words)
 	elif source != "":
 		code = await _photograph_report(source, words)
 	else:
@@ -94,6 +133,10 @@ func _process(_delta: float) -> void:
 			and BLIND_NOISE.any(func(noise: String) -> bool: return said.contains(noise))
 		):
 			continue
+		# A slip of the playtester is not a defect of the game: it goes in the log, not in the list.
+		if String(line["from"]).contains(OWN_FOLDER):
+			printerr("PLAYTESTER ERROR: %s, %s" % [said, line["from"]])
+			continue
 		var at := Vector3.ZERO
 		var place := "all'avvio della terra"
 		if _driver != null:
@@ -112,10 +155,12 @@ func _process(_delta: float) -> void:
 
 ## An error without its numbers: the same one from two nodes is one line of the report.
 static func _same_words(text: String) -> String:
+	if text.contains(STALE_UID):
+		return STALE_UID
 	return RegEx.create_from_string("-?\\d+").sub(text, "", true)
 
 
-func _open_land(land: String) -> void:
+func _open_land(land: String, checks: PackedStringArray) -> void:
 	# Minutes for each picture on a software card: nothing is drawn before the first photo.
 	RenderingServer.render_loop_enabled = not Photographer.is_software()
 	if Photographer.is_software():
@@ -133,12 +178,88 @@ func _open_land(land: String) -> void:
 		cycle.day_minutes = 0.0
 	# The ring of the leshy carries Wren away until his quest is done.
 	GameSession.story.leshy_path_open = true
+	if checks.has("creatures"):
+		_facts.append(["Creature della terra", str(await _watch_creatures())])
 	# Nobody to fight and no scene to watch: they would take Wren away from her round.
-	for group: String in ["creature_placeholder", "creature_spawn", "scene_trigger"]:
+	var gone: Array[String] = ["creature_placeholder", "creature_spawn"]
+	if not checks.has("uses"):
+		gone.append("scene_trigger")
+	for group in gone:
 		for node in get_tree().get_nodes_in_group(group):
 			node.queue_free()
 	for i in 5:
 		await get_tree().physics_frame
+
+
+func _watch_creatures() -> int:
+	return (await CreatureSurvey.new(get_tree(), _book).run_land(_world)).size()
+
+
+## The checks of an open land that need no walk along its paths.
+func _run_checks(words: PackedStringArray, checks: PackedStringArray) -> int:
+	if checks.has("uses"):
+		_tell("Oggetti usabili", await UseSurvey.new(_world, _book).run())
+	if checks.has("rooms"):
+		_tell("Interni", await RoomSurvey.new(_world, _book).run(PackedStringArray()))
+	_write_facts(words)
+	return 0
+
+
+## What is checked on its own: Wren's things, the creatures on a bare floor, the dungeon.
+func _test_bench(words: PackedStringArray) -> int:
+	if words.has("plates") or words.has("plates=main"):
+		if words[0] != "sentina":
+			printerr("playtester: no plates of ", words[0])
+			return 1
+		var dungeon: Node3D = load(SENTINA).instantiate()
+		add_child(dungeon)
+		return await _shoot_plates(dungeon, words)
+	RenderingServer.render_loop_enabled = not Photographer.is_software()
+	match words[0]:
+		"gear":
+			_tell("Controllati", await GearSurvey.new(get_tree(), _book).run())
+		"creatures":
+			var seen := await CreatureSurvey.new(get_tree(), _book).run_bench()
+			_facts.append(["Creature provate", ", ".join(seen.keys())])
+			RoomSurvey.report_unused(_book)
+		"sentina":
+			_tell("Percorso", await DungeonSurvey.new(get_tree(), _book).run())
+	_write_facts(words)
+	return 0
+
+
+## The numbers of a check, in one line of the report.
+func _tell(what: String, totals: Dictionary) -> void:
+	_facts.append([what, JSON.stringify(totals).replace('"', "").trim_prefix("{").trim_suffix("}")])
+
+
+func _write_facts(words: PackedStringArray) -> void:
+	_process(0.0)
+	var run := {
+		"land": words[0],
+		"totals": {},
+		"facts": _facts,
+		"paths": {},
+		"findings": _book.ranked(),
+	}
+	ReportWriter.write(words[1], run)
+	print("playtester %s: %s" % [words[0], ReportWriter.headline(run)])
+
+
+## Every place beside its concept, on one page for the land.
+func _shoot_plates(world: Node3D, words: PackedStringArray) -> int:
+	if _is_blind():
+		printerr("playtester: the plates need a renderer")
+		return 1
+	var plates := PlateShots.load_plates(words[0], words.has("plates=main"))
+	var pairs := await PlateShots.new(world).shoot(words[1], plates)
+	var page := FileAccess.open(words[1].path_join("tavole.html"), FileAccess.WRITE)
+	if page == null:
+		printerr("playtester: cannot write in ", words[1])
+		return 1
+	page.store_string(PlateShots.to_html(pairs))
+	page.close()
+	return 0
 
 
 func _test_land(words: PackedStringArray) -> int:
