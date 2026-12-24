@@ -1,0 +1,25 @@
+{
+ "name": "tree_lichen_coral_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2330,
+   "bytes": 96444
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 750,
+   "bytes": 40000
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 210,
+   "bytes": 14192
+  }
+ ],
+ "size_m": [
+  1.3,
+  0.62,
+  0.8
+ ]
+}
