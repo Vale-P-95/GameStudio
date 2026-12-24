@@ -26,6 +26,7 @@ static func create(row: Dictionary, player_layer: int) -> CollectibleSpot:
 	spot.id = StringName(row["id"])
 	spot.family = StringName(row["family"])
 	spot.name = String(spot.id)
+	spot.add_to_group(&"machine_hint")
 	spot.collision_layer = 0
 	spot.collision_mask = player_layer
 	var shape := SphereShape3D.new()
