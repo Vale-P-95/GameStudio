@@ -1,0 +1,25 @@
+{
+ "name": "tree_stonecrop_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2476,
+   "bytes": 104196
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 846,
+   "bytes": 42688
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 312,
+   "bytes": 17840
+  }
+ ],
+ "size_m": [
+  1.26,
+  0.77,
+  1.22
+ ]
+}

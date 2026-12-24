@@ -1,0 +1,25 @@
+{
+ "name": "tree_carrot_umbel_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1056,
+   "bytes": 54960
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 304,
+   "bytes": 18120
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 79,
+   "bytes": 5560
+  }
+ ],
+ "size_m": [
+  1.06,
+  0.86,
+  1.27
+ ]
+}

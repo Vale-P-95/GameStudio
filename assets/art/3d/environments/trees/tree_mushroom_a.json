@@ -1,0 +1,25 @@
+{
+ "name": "tree_mushroom_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1540,
+   "bytes": 55456
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 896,
+   "bytes": 34224
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 192,
+   "bytes": 10076
+  }
+ ],
+ "size_m": [
+  0.61,
+  0.49,
+  0.57
+ ]
+}

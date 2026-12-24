@@ -1,0 +1,25 @@
+{
+ "name": "tree_bellflower_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2414,
+   "bytes": 99744
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 776,
+   "bytes": 35188
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 192,
+   "bytes": 11680
+  }
+ ],
+ "size_m": [
+  1.02,
+  0.98,
+  0.95
+ ]
+}
