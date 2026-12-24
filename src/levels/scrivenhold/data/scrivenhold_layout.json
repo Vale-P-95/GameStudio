@@ -6412,6 +6412,318 @@
    "y": 5.985
   },
   {
+   "k": "hold_pergola",
+   "x": 33.0,
+   "z": 21.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_pergola",
+   "x": 57.6,
+   "z": 21.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_pergola",
+   "x": 37.6,
+   "z": 31.5,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_pergola",
+   "x": 53.0,
+   "z": 31.5,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_a",
+   "x": 33.0,
+   "z": 17.5,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_b",
+   "x": 60.0,
+   "z": 17.5,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_a",
+   "x": 33.0,
+   "z": 24.5,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_b",
+   "x": 60.0,
+   "z": 24.5,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_a",
+   "x": 29.0,
+   "z": 43.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_b",
+   "x": 33.0,
+   "z": 39.0,
+   "yaw": 90,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_a",
+   "x": 55.0,
+   "z": 43.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_b",
+   "x": 60.0,
+   "z": 43.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 32.4,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 27.6,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 40.4,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 35.6,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 48.4,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 43.6,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 56.4,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 51.6,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 64.4,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 59.6,
+   "z": 8.8,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 65.2,
+   "z": 10.5,
+   "yaw": -90,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 65.2,
+   "z": 17.0,
+   "yaw": -90,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_trellis",
+   "x": 65.2,
+   "z": 25.0,
+   "yaw": -90,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_a",
+   "x": 34.0,
+   "z": 10.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_b",
+   "x": 42.0,
+   "z": 10.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_a",
+   "x": 50.0,
+   "z": 10.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_bed_b",
+   "x": 58.0,
+   "z": 10.0,
+   "yaw": 0,
+   "zone": "city",
+   "y": 6.0
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 27.4,
+   "z": 4.6,
+   "yaw": 0,
+   "zone": "city",
+   "y": 22.2
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 40.4,
+   "z": 4.6,
+   "yaw": 0,
+   "zone": "city",
+   "y": 22.2
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 43.4,
+   "z": 4.6,
+   "yaw": 0,
+   "zone": "city",
+   "y": 22.2
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 56.4,
+   "z": 4.6,
+   "yaw": 0,
+   "zone": "city",
+   "y": 22.2
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 59.4,
+   "z": 4.6,
+   "yaw": 0,
+   "zone": "city",
+   "y": 22.2
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 16.4,
+   "z": 76,
+   "yaw": 90,
+   "zone": "city",
+   "y": 16.2
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": -18.4,
+   "z": 60,
+   "yaw": 90,
+   "zone": "city",
+   "y": 16.2
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 16.4,
+   "z": 44,
+   "yaw": 90,
+   "zone": "city",
+   "y": 17.8
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": -18.4,
+   "z": 28,
+   "yaw": 90,
+   "zone": "city",
+   "y": 21.0
+  },
+  {
+   "k": "hold_roof_chimney",
+   "x": 16.4,
+   "z": 12,
+   "yaw": 90,
+   "zone": "city",
+   "y": 24.2
+  },
+  {
    "k": "hold_street_lamp",
    "x": 42.0,
    "z": 14.0,

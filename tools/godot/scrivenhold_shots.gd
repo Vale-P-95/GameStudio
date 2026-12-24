@@ -15,6 +15,8 @@ const VIEWS := {
 	"canale_ponte": [Vector3(-9.5, 3.4, 61.0), Vector3(-9.5, 2.2, 45.0), 58.0, "22.0"],
 	"acquedotto": [Vector3(2.0, 3.6, 54.0), Vector3(1.5, 12.0, 28.0), 72.0, "22.0"],
 	"mescita": [Vector3(6.0, 3.6, 51.0), Vector3(13.0, 3.0, 43.0), 66.0, "22.0"],
+	"giardino_pensile": [Vector3(52.0, 13.0, 37.0), Vector3(42.0, 5.0, 12.0), 70.0, "22.0"],
+	"pergola": [Vector3(38, 7.6, 29), Vector3(31, 6.8, 19), 62.0, "22.0"],
 	"viale_alto": [Vector3(1.5, 46.0, 118.0), Vector3(1.5, 4.0, 10.0), 50.0, "22.0"],
 	"mercato": [Vector3(47.8, 8.0, 83.6), Vector3(43.8, 3.6, 67.0), 75.0, "9.5"],
 	"mercato_alto": [Vector3(66.0, 38.0, 104.0), Vector3(46.0, 2.0, 52.0), 52.0, "9.5"],

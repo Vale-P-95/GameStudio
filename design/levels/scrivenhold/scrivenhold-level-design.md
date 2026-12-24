@@ -78,3 +78,10 @@ Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` i
 - `hold_tavern_a/b`: mescite con tenda rossa, tavolino, sgabelli, botti e lanterna, lungo il lato est a z 68, 60, 45, 37 e 13. Non vanno davanti agli androni (z 76 e 28), dove fermano le camminate.
 - Portale della torre dell'Archivio: androne profondo, due ante di quercia semiaperte e scaffali di faldoni in controluce.
 - Prova: `production/qa/evidence/scrivenhold_acquedotto/`. `verify_scrivenhold` passa.
+
+## Giardini pensili (tavola 206)
+
+- Nel giardino dell'orologio: quattro `hold_pergola`, aiuole `hold_bed_a/b`, graticci d'edera `hold_trellis` contro le case a nord e a est.
+- `hold_roof_chimney` sui tetti del viale e del giardino. Modelli in `tools/blender/village_kit/gardens206.py`.
+- Le aiuole stanno fuori dai percorsi: dopo ogni spostamento rilanciare `verify_scrivenhold`.
+- Prove in `production/qa/evidence/scrivenhold_giardini/`.

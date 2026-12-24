@@ -316,6 +316,22 @@ def garden(p):
             p.put("hold_paving_a", x, z, 90, GARDEN - 0.02)
     for x in (*range(20, 42, 4), 51.4, 55.4, 59.4):
         p.put("hold_paving_b", x + (0.4 if x < 42 else 0), 28.0 if x < 30 else 21.0, 0)
+    # tavola 206: pergole, aiuole fiorite, graticci d'edera e comignoli accesi sui tetti
+    for x, z in ((33.0, 21.0), (57.6, 21.0), (37.6, 31.5), (53.0, 31.5)):
+        p.put("hold_pergola", x, z, 0, GARDEN)
+    for i, (x, z, yaw) in enumerate(((33.0, 17.5, 0), (60.0, 17.5, 0), (33.0, 24.5, 0), (60.0, 24.5, 0), (29.0, 43.0, 0), (33.0, 39.0, 90), (55.0, 43.0, 0), (60.0, 43.0, 0))):
+        p.put("hold_bed_" + "ab"[i % 2], x, z, yaw, GARDEN)
+    for x in (30.0, 38.0, 46.0, 54.0, 62.0):
+        p.put("hold_trellis", x + 2.4, 8.8, 0, GARDEN)
+        p.put("hold_trellis", x - 2.4, 8.8, 0, GARDEN)
+    for z in (10.5, 17.0, 25.0):                                              # verde fitto contro le case di levante
+        p.put("hold_trellis", 65.2, z, -90, GARDEN)
+    for i, x in enumerate((34.0, 42.0, 50.0, 58.0)):
+        p.put("hold_bed_" + "ab"[i % 2], x, 10.0, 0, GARDEN)
+    for i, x in enumerate((30, 38, 46, 54, 62)):
+        p.put("hold_roof_chimney", x + (-2.6, 2.4)[i % 2], 4.6, 0, GARDEN + 16.2)
+    for i, z in enumerate((76, 60, 44, 28, 12)):
+        p.put("hold_roof_chimney", (XW - 3.4) if i % 2 else (XE + 3.4), z, 90, terrace(z) + 16.2)
     lamps = [(42.0, 14.0), (49.0, 28.0), (28.8, 21.8), (39.6, 40.0), (58.4, 18.0), (24.4, 35.0), (24.4, 53.0)]
     for x, z in lamps:
         p.put("hold_street_lamp", x, z, 0)
