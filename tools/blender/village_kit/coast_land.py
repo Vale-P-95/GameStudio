@@ -84,10 +84,17 @@ def coast_wreck(R):
         silver_log(mb, R, [(.35, 0, .3), (.55, .05, 2.9), mt], .15, .085, '#8E6B48')
         silver_log(mb, R, [(-1.7, -.15, 3.55), (.55, .05, 3.85), (2.3, .2, 3.6)], .075, .05, '#8E6B48')
         sd = R.uniform(0, 6)
-        def sail(u, v):
-            x = lerp(-1.55, 2.15, u); torn = .55*abs(math.sin(u*11+sd))*(v**3)+.3*abs(math.sin(u*27))*(v**4)
-            return Vector((x, -.22-.35*math.sin(math.pi*u)*v, lerp(3.72, 2.1+.5*u, v)+torn))
-        patched_cloth(mb, R, sail, CREAM, [(.18, .2, .18, .28, '#D8C8A0'), (.66, .3, .16, .24, '#D8C8A0')], 26, 14, mat=3)
+        def sail(u, v):   # gonfia, afflosciata al centro, con pieghe verticali e l'orlo a lembi
+            x = lerp(-1.55, 2.15, u)*(1-.14*v*v) + .06*math.sin(u*19+sd)*v
+            top = 3.66+.16*u - .16*math.sin(math.pi*u)*(1-v)
+            drop = 1.5+.45*math.sin(math.pi*u*1.15) - .85*max(0, math.sin(u*13+sd))**3 - .28*abs(math.sin(u*31+sd))
+            belly = .5*math.sin(math.pi*min(1, v*1.15))*math.sin(math.pi*u)
+            fold = .09*math.sin(u*24+sd+v*2)*v
+            return Vector((x, -.2-belly-fold, top-drop*v))
+        with tint(mb, '#8E6B48'): cord(mb, [sail(i/12, 0) for i in range(13)], .035, '#8E6B48')
+        for u0, u1 in ((0, .36), (.372, .71), (.726, 1)):   # tre teli cuciti male: fra l'uno e l'altro si vede il cielo
+            patched_cloth(mb, R, lambda u, v, u0=u0, u1=u1: sail(lerp(u0, u1, u), v*(1-.1*abs(math.sin(u*3.1+u0*9))*v)), '#C7B48A',
+                          [(.2, .24, .3, .22, '#A89470')] if u0 != .372 else [(.45, .52, .34, .2, '#B9755C')], 16, 16, mat=3)
         for a, b in (((mt.x, mt.y, mt.z), (-L/2*.95, 0, gun(1)+.1)), ((mt.x, mt.y, mt.z), (L/2*.9, 0, gun(1))), ((.55, .05, 4.4), (-.6, half(0), gun(0))), ((-1.7, -.15, 3.55), (-2.6, -half(.6), gun(.6)))):
             cord(mb, sag(a, b, .14), .022)
         drape(mb, R, -L/2*.72, -half(.72)-.02, gun(.72)+.02, .8, .1, .95, CORAL)
