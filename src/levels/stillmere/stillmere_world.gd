@@ -157,6 +157,7 @@ func _ready() -> void:
 	if layout == null:
 		push_error("Stillmere: layout not found at %s" % layout_path)
 		return
+	_prepare_layout()
 	arena_state = StillmereArenaState.new()
 	arena_state.name = "ArenaState"
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
@@ -313,6 +314,16 @@ func lake_surface_at(at: Vector3) -> float:
 	return level if level > height_at(at.x, at.z) else NAN
 
 
+## A land may add to the loaded layout before anything is built from it.
+func _prepare_layout() -> void:
+	pass
+
+
+## A land may dig or level its heightmap before the terrain takes it.
+func _shape_terrain(_heights: Image) -> void:
+	pass
+
+
 ## Terrain height at a world position, from Terrain3D.
 func height_at(x: float, z: float) -> float:
 	return terrain.data.get_height(Vector3(x, 0.0, z))
@@ -381,6 +392,7 @@ func _build_terrain() -> void:
 	)
 	var rules := LandDressing.load_rules(dressing_path)
 	MarshPools.carve(image, layout, rules.get("pools", {}))
+	_shape_terrain(image)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
 	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.
