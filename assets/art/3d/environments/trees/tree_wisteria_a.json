@@ -1,0 +1,25 @@
+{
+ "name": "tree_wisteria_a",
+ "lods": [
+  {
+   "bark_tris": 900,
+   "leaf_tris": 1120,
+   "bytes": 111356
+  },
+  {
+   "bark_tris": 316,
+   "leaf_tris": 304,
+   "bytes": 40184
+  },
+  {
+   "bark_tris": 120,
+   "leaf_tris": 96,
+   "bytes": 15348
+  }
+ ],
+ "size_m": [
+  5.89,
+  5.74,
+  5.5
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "tree_silverbloom_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2264,
+   "bytes": 120768
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 780,
+   "bytes": 44932
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 250,
+   "bytes": 18108
+  }
+ ],
+ "size_m": [
+  2.31,
+  2.41,
+  2.11
+ ]
+}

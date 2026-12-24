@@ -1,0 +1,25 @@
+{
+ "name": "tree_avens_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1008,
+   "bytes": 47460
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 216,
+   "bytes": 13336
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 82,
+   "bytes": 5888
+  }
+ ],
+ "size_m": [
+  0.68,
+  0.61,
+  0.48
+ ]
+}

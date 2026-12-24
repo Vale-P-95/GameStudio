@@ -1,0 +1,161 @@
+{
+ "stall_bakery": {
+  "triangoli": [
+   58425,
+   24249,
+   6480
+  ],
+  "misure_m": [
+   5.7,
+   3.66,
+   4.5
+  ],
+  "arredo": [
+   {
+    "kind": "bread_peel",
+    "at": [
+     1.73,
+     0.0,
+     0.83
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "bread_peel",
+    "at": [
+     1.93,
+     0.0,
+     0.83
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "bread_peel",
+    "at": [
+     2.12,
+     0.0,
+     0.83
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "straw_basket",
+    "at": [
+     2.05,
+     0.0,
+     1.55
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "log_basket",
+    "at": [
+     1.85,
+     0.0,
+     -0.1
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "stall_lantern",
+    "at": [
+     -1.75,
+     1.95,
+     1.25
+    ],
+    "yaw": 0
+   }
+  ]
+ },
+ "stall_spice": {
+  "triangoli": [
+   48700,
+   20474,
+   5084
+  ],
+  "misure_m": [
+   5.44,
+   2.82,
+   4.02
+  ],
+  "arredo": [
+   {
+    "kind": "seed_shelf",
+    "at": [
+     -1.1,
+     0.0,
+     -1.14
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "sack_pile",
+    "at": [
+     0.95,
+     0.0,
+     -0.62
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "stall_stool",
+    "at": [
+     -1.0,
+     0.0,
+     1.72
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "stall_bucket",
+    "at": [
+     2.3,
+     0.0,
+     0.72
+    ],
+    "yaw": 0
+   }
+  ]
+ },
+ "stall_saddler": {
+  "triangoli": [
+   58426,
+   17084,
+   4610
+  ],
+  "misure_m": [
+   6.02,
+   3.61,
+   4.24
+  ],
+  "arredo": [
+   {
+    "kind": "stall_lantern",
+    "at": [
+     -0.18,
+     2.0,
+     0.9
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "stall_stool",
+    "at": [
+     0.82,
+     0.0,
+     1.35
+    ],
+    "yaw": 0
+   },
+   {
+    "kind": "stall_bucket",
+    "at": [
+     0.56,
+     0.0,
+     0.72
+    ],
+    "yaw": 0
+   }
+  ]
+ }
+}

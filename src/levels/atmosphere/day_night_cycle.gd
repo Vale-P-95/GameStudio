@@ -57,6 +57,10 @@ var _shadow_weight := 1.0
 var _cycle: Dictionary = {}
 ## Glow of the fog toward the sun, when the day cycle asks for one.
 var _sun_scatter := -1.0
+## Where a land hangs its moon ("moon": azimuth from north, elevation, size of the disc,
+## strength of its glint on the water).
+## Empty: the night light keeps the sun's path, as it always did.
+var _moon: Dictionary = {}
 var _rain: RainWeather
 var _rain_presets: Dictionary = {}
 var _showers: Dictionary = {}
@@ -120,8 +124,19 @@ func apply() -> void:
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
 	var to_light := (light["to_light"] as Vector3).rotated(Vector3.UP, deg_to_rad(sun_turn))
+	var moon_size := 1.0
+	if not _moon.is_empty() and not is_day(time_of_day):
+		to_light = moon_direction(_moon)
+		moon_size = float(_moon.get("size", 1.0))
 	sun.basis = Basis.looking_at(-to_light, Vector3.UP)
-	var glint := clampf(sun.light_energy, 0.0, 1.0) * (1.0 - 0.6 * night) * (1.0 - wet)
+	if env.sky != null and env.sky.sky_material is ShaderMaterial:
+		(env.sky.sky_material as ShaderMaterial).set_shader_parameter("moon_size", moon_size)
+	var glint := clampf(sun.light_energy, 0.0, 1.0) * (1.0 - 0.6 * night)
+	if moon_size > 1.0:
+		glint = float(_moon.get("glint", glint)) * float(light["fade"])
+	glint = minf(glint, 0.99) * (1.0 - wet)
+	if moon_size > 1.0 and glint > 0.0:
+		glint += 1.0  # tells the water that this is a moon of its own
 	RenderingServer.global_shader_parameter_set(
 		&"sun_glint", Vector4(to_light.x, to_light.y, to_light.z, glint)
 	)
@@ -167,7 +182,7 @@ static func apply_depth_fog(env: Environment, spec: Dictionary, density: float) 
 ## so the change between the two never pops; the light never goes under 6 degrees, which
 ## keeps the shadows stable.
 static func light_at(hour: float, noon_degrees: float) -> Dictionary:
-	var day := hour >= SUNRISE and hour < SUNSET
+	var day := is_day(hour)
 	var length := SUNSET - SUNRISE if day else 24.0 - (SUNSET - SUNRISE)
 	var d := fposmod(hour - (SUNRISE if day else SUNSET), 24.0) / length
 	var height := sin(PI * d)
@@ -176,6 +191,18 @@ static func light_at(hour: float, noon_degrees: float) -> Dictionary:
 	var flat := Vector3(cos(azimuth), 0.0, 0.35 + sin(azimuth) * 0.65).normalized()
 	var to_light := flat * cos(elevation) + Vector3.UP * sin(elevation)
 	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, 0.06, height)}
+
+
+static func is_day(hour: float) -> bool:
+	return hour >= SUNRISE and hour < SUNSET
+
+
+## Unit vector toward a fixed moon. Azimuth 0 is north (-Z), 90 is east.
+static func moon_direction(spec: Dictionary) -> Vector3:
+	var azimuth := deg_to_rad(float(spec.get("azimuth", 0.0)))
+	var elevation := deg_to_rad(float(spec.get("elevation", 30.0)))
+	var flat := Vector3(sin(azimuth), 0.0, -cos(azimuth))
+	return flat * cos(elevation) + Vector3.UP * sin(elevation)
 
 
 ## 0 by day, 1 at night, with dusk and dawn in between.
@@ -257,6 +284,7 @@ func _load() -> bool:
 	_showers = cycle.get("showers", {})
 	_fog_aerial = float(cycle.get("fog_aerial", -1.0))
 	_sun_scatter = float(cycle.get("fog_sun_scatter", -1.0))
+	_moon = cycle.get("moon", {})
 	_depth_fog = cycle.get("depth_fog", {})
 	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
 		_god_rays(_world.get("environment"), _world.get("sun"))

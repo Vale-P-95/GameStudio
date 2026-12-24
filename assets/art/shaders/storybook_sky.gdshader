@@ -46,6 +46,8 @@ uniform vec2 cloud_place = vec2(0.0);
 uniform vec4 great_cloud = vec4(0.0);
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
+// How much larger than the sun's disc the moon is drawn (1 = the same).
+uniform float moon_size : hint_range(1.0, 8.0) = 1.0;
 uniform float star_density : hint_range(0.0, 0.1) = 0.032;
 
 // `wind` is the direction on the ground. Minus: the pattern then travels downwind.
@@ -250,9 +252,16 @@ void sky() {
 			}
 		}
 		if (LIGHT0_ENABLED && dir.y > -0.02) {
-			float disc = smoothstep(1.0 - sun_disc_size, 1.0 - sun_disc_size * 0.6, sun_dot);
+			float disc_size = sun_disc_size * mix(1.0, moon_size, night_amount);
+			float disc = smoothstep(1.0 - disc_size, 1.0 - disc_size * 0.8, sun_dot);
 			// By night the same light is the moon: a paler, sharper disc.
 			vec3 disc_color = mix(sun_glow_color * 2.2, vec3(0.93, 0.95, 1.0), night_amount);
+			if (moon_size > 1.0 && night_amount > 0.0) {
+				// A large moon shows its seas, and wears a soft halo.
+				float seas = texture(cloud_noise, dir.xy * 5.5).r;
+				disc_color *= mix(1.0, 0.72 + 0.38 * smoothstep(0.3, 0.65, seas), night_amount);
+				col += vec3(0.42, 0.55, 0.85) * pow(sun_dot, 120.0) * 0.28 * night_amount;
+			}
 			col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35));
 			// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
 			float day = 1.0 - night_amount;

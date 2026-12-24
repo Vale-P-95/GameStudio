@@ -1,0 +1,25 @@
+{
+ "name": "tree_bilberry_dusky_a",
+ "lods": [
+  {
+   "bark_tris": 306,
+   "leaf_tris": 2072,
+   "bytes": 113244
+  },
+  {
+   "bark_tris": 204,
+   "leaf_tris": 512,
+   "bytes": 40380
+  },
+  {
+   "bark_tris": 30,
+   "leaf_tris": 200,
+   "bytes": 16008
+  }
+ ],
+ "size_m": [
+  2.08,
+  2.24,
+  1.58
+ ]
+}

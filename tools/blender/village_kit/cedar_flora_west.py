@@ -195,3 +195,11 @@ def forest_wild_ginger(R):
     cp_seed(mb); return mb, []
 FLORA_WEST.update({"forest_foxglove": forest_foxglove, "forest_skunk_cabbage": forest_skunk_cabbage, "forest_bark_slabs": forest_bark_slabs, "forest_wild_ginger": forest_wild_ginger})
 BARE.update(FLORA_WEST)                                                                            # la zolla e l'erba sono gia' nel pezzo
+
+
+# Secondo giro dei nuclei a ovest (superfici condivise, arredi, rio, piattaforma, attrezzi e muri): caricati
+# da qui, in coda a FLORA_WEST, cosi' build.py non cambia e i semi dei pezzi di prima restano gli stessi.
+for part_ in ("cedar_herb_extra.py", "cedar_cascade.py", "cedar_platform.py", "cedar_wall_tools.py"):
+    exec(compile(open(f"{HERE}/{part_}").read(), part_, "exec"), globals())
+for extra_ in (HERB_EXTRA, CASCADE, PLATFORM, WALL_TOOLS):
+    FLORA_WEST.update(extra_)

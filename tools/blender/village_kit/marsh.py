@@ -207,9 +207,9 @@ def marsh_smokehouse(R):
     return mb, [((x0, y0, F-.3), (x1, y1, F)), ((xl, -1.95, F), (xc+.4, 1.95, F2)), ((xl, -r, F2), (xc, r, top+.6)), ((xc, -r*.82, F2), (xc+r*.75, r*.82, top+.4)), ((xl-.35, -rb, F2-.25), (xc, rb, F2)), ((xc, -rb*.86, F2-.25), (xc+rb*.6, rb*.86, F2)), ((xc+rb*.6, -rb*.62, F2-.25), (xc+rb*.92, rb*.62, F2)), ((xl-.35, -rb, F2), (xc, -rb+.12, F2+1.))]+leg_boxes(xs, ys, F)
 def put_fish(mb, R, sx):
     with put(mb, sx*.04, -.65, .10, 90), tint(mb, '#D8B25E'): fish_sign(mb, R, '#D8B25E')
-def marsh_watchtower(R):
+def marsh_watchtower(R, LEAN=.15):
     """Torre di vedetta storta: quattro montanti legati, scala che gira fuori su quattro rampe, casotto con lanterna e cappello di canne a 9,2 m."""
-    mb = MB(); a, w = 1.75, 1.0; F, rise, n = .9, 2.1, 4; top = F+rise*n; e = a+.18+w; LEAN = .15
+    mb = MB(); a, w = 1.75, 1.0; F, rise, n = .9, 2.1, 4; top = F+rise*n; e = a+.18+w
     for sx in (-1, 1):
         for sy in (-1, 1):
             with tint(mb, BOAT2):

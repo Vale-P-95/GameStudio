@@ -1,0 +1,25 @@
+{
+ "name": "tree_treefern_a",
+ "lods": [
+  {
+   "bark_tris": 320,
+   "leaf_tris": 2088,
+   "bytes": 94524
+  },
+  {
+   "bark_tris": 126,
+   "leaf_tris": 610,
+   "bytes": 34912
+  },
+  {
+   "bark_tris": 60,
+   "leaf_tris": 128,
+   "bytes": 11824
+  }
+ ],
+ "size_m": [
+  4.7,
+  4.76,
+  3.9
+ ]
+}

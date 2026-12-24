@@ -20,6 +20,9 @@ const ATLAS_LANDS := {"forest": "cedar_deep", "mountain": "eight_vales"}
 const SOLID_MATERIAL := "M_HP_HouseKit"
 ## The textured stone of Cedar Deep's great rocks, inked like the timber.
 const ROCK_MATERIAL := "M_CD_Rock"
+const SURFACE_PREFIX := "M_surface_"
+## Faces of running water in a piece (the cascade of the spring): the river water of the game.
+const WATER_MATERIAL := "M_cedar_water"
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
@@ -71,6 +74,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	_add_floe_surfaces(found)
 	if found != null:
 		_face_with_limestone(found, level == 0)
+		_run_water(found)
 	if found != null and piece.begins_with(LEAF_LAND):
 		_enliven_leaves(found, piece.get_slice("_", 1))
 	_meshes[key] = found
@@ -157,6 +161,17 @@ static func _face_with_limestone(target: Mesh, inked: bool) -> void:
 			target.surface_set_material(i, KitSurface.limestone(inked))
 
 
+static func _run_water(target: Mesh) -> void:
+	for i in target.get_surface_count():
+		var flat := target.surface_get_material(i)
+		if flat != null and flat.resource_name == WATER_MATERIAL:
+			var water := StorybookAtmosphere.make_water_material("river")
+			water.set_shader_parameter("reflection_strength", 0.0)
+			water.set_shader_parameter("foam_strength", 0.0)
+			water.resource_name = WATER_MATERIAL
+			target.surface_set_material(i, water)
+
+
 static func _soak(target: Mesh, amount: float) -> void:
 	for i in target.get_surface_count():
 		var plain := target.surface_get_material(i) as ShaderMaterial
@@ -203,10 +218,22 @@ static func _floe_material(label: String) -> ShaderMaterial:
 	return made
 
 
+## The atlas faces and the faces with a shared surface of their own get the sepia outline;
+## the cut-out bunches of herbs do not.
+static func _is_solid(name: String) -> bool:
+	return (
+		name == SOLID_MATERIAL
+		or (name.begins_with(SURFACE_PREFIX) and not name.contains("herb_bundle"))
+	)
+
+
 static func _add_outline(target: Mesh) -> void:
 	for i in target.get_surface_count():
 		var material := target.surface_get_material(i)
-		if material != null and material.resource_name in [SOLID_MATERIAL, ROCK_MATERIAL]:
+		if (
+			material != null
+			and (material.resource_name == ROCK_MATERIAL or _is_solid(material.resource_name))
+		):
 			target.surface_set_material(i, KitSurface.inked(material, LandDressing.ink_material()))
 
 

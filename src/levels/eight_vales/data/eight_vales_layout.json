@@ -916,13 +916,6 @@
    "y": 39.88
   },
   {
-   "k": "mountain_gorge_rock_a",
-   "x": 11.79,
-   "z": 130.8,
-   "yaw": -72.0,
-   "zone": "gorge"
-  },
-  {
    "k": "mountain_pool_shore",
    "x": 8.31,
    "z": 127.45,
@@ -11226,6 +11219,328 @@
    "x": -3.44,
    "z": 41.05,
    "yaw": 21.5,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_stilt_stall",
+   "x": -10.0,
+   "z": 211.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_stilt_hut",
+   "x": -12.0,
+   "z": 220.5,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_stilt_deck",
+   "x": -13.5,
+   "z": 230.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_food_stall",
+   "x": 12.5,
+   "z": 211.5,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_stilt_stall",
+   "x": 10.5,
+   "z": 221.0,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_fabric_shop",
+   "x": 8.0,
+   "z": 230.5,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_basket_shop",
+   "x": 8.5,
+   "z": 240.0,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_boardwalk",
+   "x": -3.0,
+   "z": 207.5,
+   "yaw": -12.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_boardwalk",
+   "x": -4.0,
+   "z": 211.5,
+   "yaw": -14.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_boardwalk",
+   "x": -5.2,
+   "z": 215.4,
+   "yaw": -15.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_boardwalk",
+   "x": -6.4,
+   "z": 219.3,
+   "yaw": -15.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_boardwalk",
+   "x": -7.4,
+   "z": 223.2,
+   "yaw": -12.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_boardwalk",
+   "x": -8.0,
+   "z": 227.2,
+   "yaw": -6.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_boardwalk",
+   "x": -8.2,
+   "z": 231.2,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_lantern_pole",
+   "x": -0.5,
+   "z": 204.0,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_lantern_pole",
+   "x": -8.6,
+   "z": 236.0,
+   "yaw": 180.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_lotus_pond",
+   "x": 18.5,
+   "z": 217.0,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_lotus_pond",
+   "x": 17.0,
+   "z": 234.0,
+   "yaw": 140.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_lot_drum",
+   "x": 22.6,
+   "z": 132.2,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_farm_cottage",
+   "x": 17.75,
+   "z": 192.3,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_tea_kitchen",
+   "x": 13.37,
+   "z": 182.97,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_bread_oven",
+   "x": 16.0,
+   "z": 201.0,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_nook_mill",
+   "x": 12.04,
+   "z": 170.78,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_dye_vats",
+   "x": -11.0,
+   "z": 196.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_dye_rack",
+   "x": -12.0,
+   "z": 202.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_tea_bed",
+   "x": -10.0,
+   "z": 174.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_tea_bed",
+   "x": -10.0,
+   "z": 178.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_tea_bed",
+   "x": -10.0,
+   "z": 182.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_tea_basket",
+   "x": -7.0,
+   "z": 186.0,
+   "yaw": 30.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_mulberry_tree",
+   "x": -13.0,
+   "z": 190.0,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_mulberry",
+   "x": 24.0,
+   "z": 196.0,
+   "yaw": 40.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_orchard_tree",
+   "x": 20.06,
+   "z": 175.05,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_orchard_tree",
+   "x": 22.4,
+   "z": 184.5,
+   "yaw": 120.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_rice_paddy",
+   "x": -8.0,
+   "z": 167.0,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_golden_rice",
+   "x": -12.0,
+   "z": 167.0,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_golden_rice",
+   "x": 12.0,
+   "z": 163.0,
+   "yaw": 60.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_plow",
+   "x": 11.5,
+   "z": 197.0,
+   "yaw": 25.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_thresher",
+   "x": 12.0,
+   "z": 186.5,
+   "yaw": -70.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_tea_roaster",
+   "x": 12.0,
+   "z": 178.0,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_silk_reel",
+   "x": -7.0,
+   "z": 192.0,
+   "yaw": 90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_indigo_vat",
+   "x": -7.0,
+   "z": 199.0,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_rice_seedlings",
+   "x": -5.0,
+   "z": 170.0,
+   "yaw": 15.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_sickle",
+   "x": 13.0,
+   "z": 192.0,
+   "yaw": 40.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_chrysanthemums",
+   "x": 10.62,
+   "z": 181.23,
+   "yaw": -90.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_fern_clump",
+   "x": 22.0,
+   "z": 176.5,
+   "yaw": 0.0,
+   "zone": "vale"
+  },
+  {
+   "k": "mountain_wisteria_pergola",
+   "x": 11.1,
+   "z": 174.78,
+   "yaw": -90.0,
    "zone": "vale"
   }
  ],
