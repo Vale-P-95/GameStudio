@@ -753,3 +753,25 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 | `amb_room_hull_01..02` | Small waves heard through a wooden boat hull from inside, hollow soft slaps and a faint creak. Seamless loop, no music, no voices. |
 | `amb_room_shells_01` | A very quiet small wooden shop: now and then a seashell is picked up and set down on a wooden shelf. Seamless loop, no music, no voices. |
 | `sfx_weapon_hookline_catch_01..02` | An iron grappling hook landing and gripping a wooden beam, one solid metal thunk. Dry close recording, instant attack, no music, no voice. |
+
+### Animali, luoghi nuovi e Sentina, scelti il 24/12 (ElevenLabs, eleven_text_to_sound_v3, prompt_influence 0.5)
+| Asset | Richiesta |
+|---|---|
+| `amb_little_market_01..02` | A tiny market under a wooden bridge: very small coins clinking, little wooden bowls set down, slow water lapping the posts. Quiet, seamless loop, no music, no voices. |
+| `amb_stump_clearing_01` | A quiet mossy forest clearing with old tree stumps: now and then tiny wooden tapping and a small cloth flapping on a line. Seamless loop, very soft, no music, no voices. |
+| `amb_brook_pools_01..02` | A forest brook spilling gently from a small pool to another, clear soft gurgling water. Seamless loop, no birds, no music, no voices. |
+| `amb_sentina_wheel_01` | A gigantic wooden water wheel turning slowly in a stone underground hall, deep groaning axle, heavy buckets of water pouring, long echo. Seamless loop, no music, no voices. |
+| `amb_sentina_wheel_runaway_01` | A huge wooden wheel spinning out of control in a stone hall, fast violent thudding paddles and churning water. Seamless loop, no music, no voices. |
+| `sfx_wildlife_hen_01..02` | A farm hen clucking softly twice while pecking, natural close field recording, no music, no other animals. |
+| `sfx_wildlife_duck_01` | A mallard duck giving two short natural quacks on a pond, close field recording, no music. |
+| `sfx_wildlife_frog_01..02` | One frog croaking once, clear and natural, close field recording at a marsh edge, no music. |
+| `sfx_wildlife_bird_01..02` | A small songbird singing one short bright phrase from a low branch, natural field recording, no music. |
+| `sfx_wildlife_hare_01..02` | A hare bounding away through dry grass, three quick soft thumps and a rustle, dry close recording, no music. |
+| `sfx_wildlife_trout_01..02` | A small fish jumping in a calm stream, one little plip splash, close recording, no music. |
+| `sfx_wildlife_dragonfly_01` | A dragonfly hovering and darting past close by, soft dry wing buzz, natural, no music. |
+| `sfx_moss_door_01..02` | A very small wooden door opening with one tiny creak and a soft latch click, dry close recording, no music. |
+| `sfx_sentina_water_rise_01` | Water rising fast inside a stone chamber, a swelling rush filling the room, echo, no music, no voices. |
+| `sfx_sentina_gate_01..02` | A heavy wooden sluice gate grinding open, iron chain pulling through a ring, stone echo, no music, no voices. |
+| `sfx_sentina_handwheel_01` | A large iron hand wheel turned a half turn, rusty squeal and two ratchet clacks, dry close, no music. |
+| `sfx_sentina_brake_peg_01` | A thick oak brake peg snapping under enormous load, one huge wooden crack with a short echo, no music. |
+| `sfx_sentina_vent_01` | A stone vent opening and releasing damp marsh gas, long low hiss fading out, echo, no music. |
