@@ -61,6 +61,9 @@ enum Surface { FLESH, FUR, SCALES, SHELL, BARK }
 
 @export_group("Combat")
 @export var attacks: Array[AttackData] = []
+## How often it chains the attack the design puts after the last one
+## (`AttackData.follow_ups`) instead of drawing among those in reach.
+@export_range(0.0, 1.0) var follow_chance: float = 0.65
 ## Resolve fraction below which the creature enters its second phase.
 @export_range(0.0, 1.0) var phase_two_threshold: float = 0.5
 ## Speed multiplier in phase two.
