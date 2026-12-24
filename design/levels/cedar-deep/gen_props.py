@@ -17,6 +17,7 @@ for _file in ("cedar_deep/data/cedar_deep_objects.json", "hollow_plains/data/hol
         KINDS.update(_data.get("kinds", _data))
 
 # (centro x, z, distanza minima dal centro, pezzi)
+# Le rocce grandi (rock_* e slab_arch) restano fuori finché non sono fedeli alla tavola 100.
 GROUPS = [
     # il mercato dei boscaioli accanto al rifugio: cucina, mestieri e stoffe
     ((-150, 440), 17, ["cauldron_kitchen", "market_stall", "mushroom_rack", "berry_trays", "flour_sacks", "stump_table+served_food",
@@ -36,20 +37,17 @@ GROUPS = [
     # gli undici cumuli
     ((-58, -100), 2.5, ["memory_cairn"] * 6 + ["boundary_rock", "ribboned_stump"]),
     # rovine e rocce nei luoghi appartati
-    ((-385, -125), 9, ["ruin_shrine_plinth", "incense_bowl", "rock_shards", "rock_rooted_boulder"]),
-    ((330, 100), 10, ["slab_arch", "rock_stairs"]),
-    ((-250, -40), 8, ["rock_flat_slab", "rock_shards"]),
-    ((-345, 40), 6, ["rock_rooted_boulder", "trail_root_edge"]),
+    ((-385, -125), 9, ["ruin_shrine_plinth", "incense_bowl"]),
+    ((-345, 40), 6, ["trail_root_edge"]),
     ((-70, -88), 3, ["ruin_wall_roots"]),
-    ((-182, 45), 7, ["rock_root_cliff", "rock_flat_slab", "rock_shards"]),
-    ((-52, -160), 11, ["ruin_tree_platform", "rock_rooted_boulder"]),
-    ((-290, 210), 12, ["rock_root_cliff", "rock_rooted_boulder", "rock_shards", "carved_face_stump"]),
+    ((-52, -160), 11, ["ruin_tree_platform"]),
+    ((-290, 210), 12, ["carved_face_stump"]),
     ((30, -205), 8, ["stump_table", "plank_bench", "boundary_post_b", "shingle_lantern"]),
     ((8, -240), 7, ["clacker_post", "boundary_post_d", "trail_rope_posts"]),
 ]
 # pezzi piccoli a bordo sentiero, in giro
-VERGE = ["trail_kerb_dressed", "trail_litter_heap", "rock_shards", "trail_kerb_rough", "trail_litter_scatter", "boundary_post_a",
-         "trail_root_edge", "rock_rooted_boulder", "trail_rope_posts", "trail_needle_carpet", "trail_kerb_rough", "boundary_post_b",
+VERGE = ["trail_kerb_dressed", "trail_litter_heap", "trail_kerb_rough", "trail_litter_scatter", "boundary_post_a",
+         "trail_root_edge", "trail_rope_posts", "trail_needle_carpet", "trail_kerb_rough", "boundary_post_b",
          "trail_litter_heap", "boundary_rock", "trail_kerb_dressed", "trail_litter_scatter", "boundary_post_d"]
 VERGE_PATHS = ["road_gate_refuge", "road_refuge_yard", "yard_to_loop", "loop_to_glen", "glen_to_camp", "camp_to_watch", "pact_return"]
 VERGE_EVERY = 31.0
