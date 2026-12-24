@@ -20,7 +20,9 @@ func test_all_eight_families_are_listed() -> void:
 func test_only_families_with_a_moveset_are_playable() -> void:
 	assert_bool(_model.is_playable(&"pole")).is_true()
 	assert_bool(_model.is_playable(&"blade")).is_true()
-	assert_bool(_model.is_playable(&"maul")).is_false()
+	assert_bool(_model.is_playable(&"maul")).is_true()
+	_model.families[&"bare"] = WeaponFamily.new()
+	assert_bool(_model.is_playable(&"bare")).is_false()
 
 
 func test_parts_are_filtered_by_family_and_slot() -> void:
