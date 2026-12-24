@@ -1,0 +1,48 @@
+extends GdUnitTestSuite
+## SkyShade: the light of the sky keeps the strength of the land and takes our hue; the constants
+## fit the shader; the compositor is left as it was.
+
+
+func _luma(colour: Color) -> float:
+	return colour.get_luminance()
+
+
+func test_the_sky_is_as_strong_as_the_land_says() -> void:
+	var effect := SkyShade.new()
+	effect.sky_fill = 0.7
+	for ambient: Color in [Color(0.28, 0.23, 0.17), Color(0.02, 0.03, 0.05)]:
+		var light := effect.sky_light(ambient)
+		assert_float(_luma(light)).is_equal_approx(_luma(ambient) * 0.7, 0.002)
+
+
+func test_warm_land_light_turns_cool() -> void:
+	var light := SkyShade.new().sky_light(Color(0.28, 0.23, 0.17))
+	assert_float(light.b).is_greater(light.r)
+
+
+func test_no_light_stays_no_light() -> void:
+	var light := SkyShade.new().sky_light(Color.BLACK)
+	assert_float(light.r + light.g + light.b).is_equal(0.0)
+
+
+func test_the_constants_turn_depth_into_metres() -> void:
+	var lens := Projection.create_perspective(60.0, 1.5, 0.05, 1000.0)
+	var bytes := SkyShade.new().push_constant(Projection.IDENTITY, lens, Vector2i(150, 100))
+	assert_int(bytes.size()).is_equal(SkyShade.PUSH_BYTES)
+	for far: float in [0.5, 12.0, 300.0]:
+		var clip := lens * Vector4(0.0, 0.0, -far, 1.0)
+		var metres := bytes.decode_float(84) / (clip.z / clip.w + bytes.decode_float(80))
+		assert_float(metres).is_equal_approx(far, far * 0.01)
+
+
+func test_the_other_effects_stay_when_it_comes_and_goes() -> void:
+	var node: WorldEnvironment = auto_free(WorldEnvironment.new())
+	node.environment = Environment.new()
+	node.compositor = Compositor.new()
+	var other := CompositorEffect.new()
+	node.compositor.compositor_effects = [other]
+	SkyShade.apply(node, SkyShade.new())
+	SkyShade.apply(node, SkyShade.new())
+	assert_array(node.compositor.compositor_effects).has_size(3)
+	SkyShade.apply(node, null)
+	assert_array(node.compositor.compositor_effects).contains_exactly([other])

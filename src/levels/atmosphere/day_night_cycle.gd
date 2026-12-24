@@ -53,6 +53,8 @@ var _clouds: CloudShadows
 var _shadow_clouds := 0.0
 ## How much darker than usual those shadows are, and they keep it under a low sun.
 var _shadow_weight := 1.0
+## The land's `day_cycle` block, for the parts of the sky that do not change with the hour.
+var _cycle: Dictionary = {}
 ## Glow of the fog toward the sun, when the day cycle asks for one.
 var _sun_scatter := -1.0
 ## Where a land hangs its moon ("moon": azimuth from north, elevation, size of the disc,
@@ -267,6 +269,7 @@ func _load() -> bool:
 	# A pale land (Hollow Plains) asks for less opening up than a forest.
 	_shadow_clouds = float(cycle.get("cloud_shadow_bias", 0.0))
 	_shadow_weight = float(cycle.get("cloud_shadow_weight", 1.0))
+	_cycle = cycle
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
 	noon_elevation = float(cycle.get("noon_elevation", noon_elevation))
 	sun_turn = float(cycle.get("sun_turn", sun_turn))
@@ -315,9 +318,19 @@ func _material_under(node_name: String) -> ShaderMaterial:
 	return (root.get_child(0) as MeshInstance3D).material_override as ShaderMaterial
 
 
-func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
-	if env.sky == null or not env.sky.sky_material is ShaderMaterial:
-		return
+## The clouds of a land, whatever the hour, from its `day_cycle`: `cloud_place` [x, y] picks
+## them, `cumulus` how high the heaps climb (0.8 if absent) and `great_cloud` [bearing x,
+## bearing z, height, half width] adds one towering cloud.
+static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
+	var place: Array = cycle.get("cloud_place", [0.0, 0.0])
+	var great: Array = cycle.get("great_cloud", [0.0, 0.0, 0.0, 0.0])
+	sky.set_shader_parameter("cloud_place", Vector2(place[0], place[1]))
+	sky.set_shader_parameter("cumulus", float(cycle.get("cumulus", 0.8)))
+	sky.set_shader_parameter("great_cloud", Vector4(great[0], great[1], great[2], great[3]))
+
+
+## The sky's part of the values of an hour, as a light preset (colours as hex strings).
+static func sky_preset(values: Dictionary) -> Dictionary:
 	var preset := {
 		"light_color": (values["light_color"] as Color).to_html(false),
 		"ambient_color": (values["ambient_color"] as Color).to_html(false),
@@ -325,11 +338,18 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 		"cloud_coverage": values.get("cloud_coverage", 0.5),
 		"horizon_curve": values.get("horizon_curve", 0.7),
 	}
-	for key: String in ["sky_top", "sky_horizon", "cloud_light"]:
+	for key: String in ["sky_top", "sky_horizon", "cloud_light", "cloud_shade"]:
 		if values.has(key):
 			preset[key] = (values[key] as Color).to_html(false)
-	StorybookAtmosphere.apply_sky(env.sky, preset)
+	return preset
+
+
+func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
+	if env.sky == null or not env.sky.sky_material is ShaderMaterial:
+		return
+	StorybookAtmosphere.apply_sky(env.sky, sky_preset(values))
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
+	shape_sky(env.sky.sky_material as ShaderMaterial, _cycle)
 
 
 ## Thin volumetric haze that the sun lights: trees and walls cut shafts out of it.

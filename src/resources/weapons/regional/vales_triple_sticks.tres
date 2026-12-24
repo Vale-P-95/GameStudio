@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="1"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/flail.tres" id="2"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_threshing_bar.tres" id="3"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_hemp_rope.tres" id="4"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_iron_bands.tres" id="5"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_vales_triple_sticks.glb" id="6"]
+[ext_resource type="PackedScene" path="res://src/gameplay/player/equipment/regional/vales_triple_sticks_hand.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_vales_stow_frog.glb" id="8"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Eight Vales three-stick flail"
+family = ExtResource("2")
+head = ExtResource("3")
+haft = ExtResource("4")
+binding = ExtResource("5")
+hero_scene = ExtResource("6")
+hand_scene = ExtResource("7")
+stow_holder = ExtResource("8")
+hero_head = ExtResource("3")
+hero_haft = ExtResource("4")
+hero_binding = ExtResource("5")
+trail_span = Vector2(0.4, 0.64)
+stow_offset = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, 0, 0, -0.4)
+stow_holder_fit = Vector2(0.18, 0.95)
