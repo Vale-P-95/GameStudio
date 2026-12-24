@@ -9,6 +9,10 @@ extends Node
 
 ## Group of accessory models, so they can be cleared on outfit change.
 const FLAT_META := &"stow_flat"
+## Set on a stowed blade: hilt up over the right shoulder, where the hand draws it.
+const HILT_UP_META := &"stow_hilt_up"
+## How far a flipped blade slides up its own diagonal to cross the same back.
+const HILT_UP_SHIFT := Vector3(-0.5, 0.866, 0.0) * 0.56
 const LIFT_META := &"stow_lift"
 ## How fast the carrying arm takes over from the clip, and lets go, per second.
 const CARRY_EASE := 8.0
@@ -45,7 +49,9 @@ const OUTFIT_BODY := "OutfitBody"
 ## Families held in both hands.
 @export var two_handed_families: Array[StringName] = [&"twin"]
 ## Long weapons, carried upright between blows and held in both hands on guard.
-@export var carried_long: Array[StringName] = [&"pole"]
+@export var carried_long: Array[StringName] = [&"pole", &"maul", &"flail", &"hook"]
+## Short two-handed-grip families whose point is kept low and clear of the coat.
+@export var carried_low: Array[StringName] = [&"twin", &"crossbow"]
 @export var back_bone: StringName = &"DEF-spine.003"
 ## Stowed weapons cross the back diagonally, 30 degrees from the spine, head up
 ## over the right shoulder. +Y points away from the back; how far out they ride
@@ -123,6 +129,9 @@ func _seat_stowed() -> void:
 		var lift: float = model.get_meta(LIFT_META)
 		var seat := back_offset.translated_local(Vector3(0.06 * row, depth + lift, 0.0))
 		seat.basis = seat.basis * (model.get_meta(FLAT_META) as Basis)
+		if model.has_meta(HILT_UP_META):
+			seat.basis = seat.basis * Basis(Vector3.UP, PI)
+			seat.origin += HILT_UP_SHIFT
 		(model as Node3D).transform = seat
 		row += 1
 
@@ -156,6 +165,8 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		_lay_flat(model, stowed[i])
 		model.set_meta(FLAT_META, model.transform.basis)
 		model.set_meta(LIFT_META, stowed[i].family.stow_lift if stowed[i].family != null else 0.0)
+		if stowed[i].family != null and stowed[i].family.id == &"blade":
+			model.set_meta(HILT_UP_META, true)
 		back.add_child(model)
 	_seat_stowed()
 	var hip := slot(hip_bone)
@@ -312,7 +323,10 @@ func _carry_weapon(delta: float) -> void:
 		if carried_long.has(family):
 			var blocking := player.state == Player.State.BLOCK
 			wanted = HaftCarry.Stance.GUARD if blocking else HaftCarry.Stance.CARRY
-		elif family == &"blade" and player.state == Player.State.MOVE and _moving():
+		elif (
+			player.state == Player.State.MOVE
+			and (carried_low.has(family) or (family == &"blade" and _moving()))
+		):
 			wanted = HaftCarry.Stance.LOW
 		elif family == &"shortbow" and player.state == Player.State.MOVE:
 			wanted = HaftCarry.Stance.BOW
