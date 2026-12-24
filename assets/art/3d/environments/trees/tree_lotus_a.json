@@ -1,0 +1,25 @@
+{
+ "name": "tree_lotus_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1654,
+   "bytes": 68568
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 512,
+   "bytes": 26592
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 242,
+   "bytes": 13448
+  }
+ ],
+ "size_m": [
+  2.41,
+  2.47,
+  0.97
+ ]
+}

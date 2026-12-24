@@ -21,6 +21,12 @@ const SIZES: Array[float] = [0.8, 1.05, 1.4]
 const COME_OUT := 0.7
 ## A face kept under the rim may still show this much over it (m).
 const RIM_OVER := 0.25
+## A base goes this far under the lowest ground below it, so no side hangs in the air (m).
+const SEAT_MARGIN := 0.15
+## The most a piece sinks to seat its base, as a share of its height above its origin: the
+## rest stays in sight also where the ground drops away sharply.
+const FACE_SEAT := 0.35
+const SCREE_SEAT := 0.5
 ## Side of the groups drawn together (m).
 const CELL := 64.0
 
@@ -168,7 +174,7 @@ func _rise(x: float, z: float) -> Vector2:
 	return Vector2(east - west, south - north) / (b * 2.0)
 
 
-## Adds a piece that turns its back to the hill, `sink` metres into the ground.
+## Adds a piece that turns its back to the hill, at least `sink` metres into the ground.
 func _put(
 	groups: Dictionary[String, Array],
 	model: String,
@@ -183,11 +189,31 @@ func _put(
 	var thick := float(_spec.get("depth", 1.0))
 	var basis := Basis(Vector3.UP, turn).scaled_local(Vector3(size, size, size * thick))
 	var out := -rise.normalized() * (COME_OUT * thick if at.y > float(_spec["min_slope"]) else 0.0)
-	var spot := Transform3D(basis, Vector3(at.x + out.x, height - sink, at.z + out.y))
+	var spot := Transform3D(basis, Vector3(at.x + out.x, height, at.z + out.y))
+	spot.origin.y -= _seat(model, spot, size, sink)
 	var key := "%s_%d_%d" % [model, floori(at.x / CELL), floori(at.z / CELL)]
 	if not groups.has(key):
 		groups[key] = []
 	groups[key].append([model, size, spot])
+
+
+## `sink`, or more when the ground drops away under the width of the base of the piece. `spot`
+## is the piece before sinking, at the height of the ground of its place.
+func _seat(model: String, spot: Transform3D, size: float, sink: float) -> float:
+	var mesh := mesh_of(model)
+	if mesh == null:
+		return sink
+	var box := mesh.get_aabb()
+	var low := spot.origin.y
+	for share: float in [0.05, 0.275, 0.5, 0.725, 0.95]:
+		var x := box.position.x + box.size.x * share
+		for z: float in [box.position.z * 0.4, 0.0, box.end.z * 0.6]:
+			var under := spot * Vector3(x, 0.0, z)
+			low = minf(low, float(_height_source.call(under.x, under.z)))
+	# The bottom of the model is under its origin by box.position.y already.
+	var need := spot.origin.y - low + box.position.y * size + SEAT_MARGIN
+	var most := box.end.y * size * (SCREE_SEAT if _spec["scree"].has(model) else FACE_SEAT)
+	return maxf(sink, minf(need, most))
 
 
 func _add_group(key: String, pieces: Array) -> void:

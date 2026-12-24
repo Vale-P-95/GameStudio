@@ -1,0 +1,74 @@
+{
+ "corner_hoist": {
+  "triangoli": [
+   15119,
+   4383,
+   721
+  ],
+  "misure_m": [
+   1.64,
+   2.96,
+   0.81
+  ]
+ },
+ "corner_tarp_camp": {
+  "triangoli": [
+   40444,
+   13356,
+   4050
+  ],
+  "misure_m": [
+   4.02,
+   2.67,
+   2.69
+  ]
+ },
+ "corner_burnt_debris": {
+  "triangoli": [
+   11194,
+   4382,
+   2074
+  ],
+  "misure_m": [
+   2.74,
+   0.41,
+   1.86
+  ]
+ },
+ "corner_chain_bucket": {
+  "triangoli": [
+   5734,
+   2256,
+   454
+  ],
+  "misure_m": [
+   1.67,
+   0.82,
+   0.82
+  ]
+ },
+ "corner_apple_ladder": {
+  "triangoli": [
+   6114,
+   3026,
+   1304
+  ],
+  "misure_m": [
+   1.38,
+   2.46,
+   1.02
+  ]
+ },
+ "corner_puddle_slabs": {
+  "triangoli": [
+   15296,
+   5612,
+   3143
+  ],
+  "misure_m": [
+   3.23,
+   0.08,
+   2.6
+  ]
+ }
+}

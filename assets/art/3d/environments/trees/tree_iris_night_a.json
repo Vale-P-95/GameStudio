@@ -1,0 +1,25 @@
+{
+ "name": "tree_iris_night_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1404,
+   "bytes": 60404
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 348,
+   "bytes": 19500
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 180,
+   "bytes": 10728
+  }
+ ],
+ "size_m": [
+  0.72,
+  0.82,
+  1.32
+ ]
+}

@@ -15,8 +15,13 @@ const LEFT: Array[StringName] = [&"DEF-upper_arm.L", &"DEF-forearm.L", &"DEF-han
 const SPREAD := 0.5
 ## Turns of the hand about the haft tried to keep the wrist straight.
 const ROLLS := 36
+## Where the haft points when carried, in the body frame (x right, z ahead).
+const CARRY_AXIS := Vector3(0.06, 1.0, 0.30)
 
 var stance := Stance.NONE
+## Share of the carry pose laid over the clip's. Blended here because the
+## modifier's `influence` moves the whole arm at once on this rig.
+var weight := 0.0
 ## Facing of Wren in the world.
 var player: Player
 ## Grip of the right hand, and of the left, on their hand bones.
@@ -31,15 +36,30 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var skeleton := get_skeleton()
 	if stance == Stance.NONE or player == null or skeleton == null:
 		return
+	var clip: Dictionary[int, Quaternion] = {}
+	for bone: StringName in _bones():
+		var index := skeleton.find_bone(bone)
+		if index >= 0:
+			clip[index] = skeleton.get_bone_pose_rotation(index)
+	_pose(skeleton)
+	var share := smoothstep(0.0, 1.0, weight)
+	for index in clip:
+		var carried := skeleton.get_bone_pose_rotation(index)
+		skeleton.set_bone_pose_rotation(index, clip[index].slerp(carried, share))
+
+
+## Every bone the carry may turn: both arms and both fists.
+func _bones() -> Array:
+	return RIGHT + LEFT + right_fist.keys() + left_fist.keys()
+
+
+func _pose(skeleton: Skeleton3D) -> void:
 	var to_skeleton := skeleton.global_basis.orthonormalized().inverse()
-	var fwd := to_skeleton * player.facing()
-	var up := to_skeleton * Vector3.UP
-	# A body frame: x to Wren's right, y up, z ahead.
-	var body := Basis(fwd.cross(up).normalized(), up.normalized(), fwd.normalized())
+	var body := body_frame(to_skeleton * player.facing(), to_skeleton * Vector3.UP)
 	match stance:
 		Stance.CARRY:
 			var grip := _at(skeleton, RIGHT[0]) + body * Vector3(0.27, -0.37, 0.24)
-			var axis := (body * Vector3(0.06, 1.0, 0.30)).normalized()
+			var axis := (body * CARRY_AXIS).normalized()
 			_hold(skeleton, RIGHT, right_socket, grip, axis, body * Vector3(0.6, -0.6, -0.6))
 			_close(skeleton, right_fist)
 		Stance.GUARD:
@@ -62,6 +82,11 @@ func _process_modification_with_delta(_delta: float) -> void:
 			var axis := (body * Vector3(0.14, 1.0, 0.22)).normalized()
 			_hold(skeleton, LEFT, left_socket, grip, axis, body * Vector3(-0.6, -0.6, -0.6))
 			_close(skeleton, left_fist)
+
+
+## A body frame: x to Wren's right, y up, z ahead.
+static func body_frame(fwd: Vector3, up: Vector3) -> Basis:
+	return Basis(fwd.cross(up).normalized(), up.normalized(), fwd.normalized())
 
 
 func _at(skeleton: Skeleton3D, bone: StringName) -> Vector3:

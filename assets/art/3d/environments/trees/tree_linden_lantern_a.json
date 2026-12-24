@@ -1,0 +1,25 @@
+{
+ "name": "tree_linden_lantern_a",
+ "lods": [
+  {
+   "bark_tris": 2136,
+   "leaf_tris": 12114,
+   "bytes": 682376
+  },
+  {
+   "bark_tris": 436,
+   "leaf_tris": 3864,
+   "bytes": 269016
+  },
+  {
+   "bark_tris": 178,
+   "leaf_tris": 780,
+   "bytes": 56232
+  }
+ ],
+ "size_m": [
+  3.88,
+  3.9,
+  7.65
+ ]
+}

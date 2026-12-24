@@ -1,0 +1,25 @@
+{
+ "name": "tree_waterlily_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 712,
+   "bytes": 39604
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 446,
+   "bytes": 26804
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 126,
+   "bytes": 8880
+  }
+ ],
+ "size_m": [
+  1.38,
+  1.24,
+  0.26
+ ]
+}

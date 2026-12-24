@@ -1,0 +1,25 @@
+{
+ "name": "tree_hydrangea_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2256,
+   "bytes": 117476
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 724,
+   "bytes": 38552
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 232,
+   "bytes": 12516
+  }
+ ],
+ "size_m": [
+  3.18,
+  3.16,
+  1.87
+ ]
+}

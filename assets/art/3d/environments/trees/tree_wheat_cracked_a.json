@@ -1,0 +1,25 @@
+{
+ "name": "tree_wheat_cracked_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1570,
+   "bytes": 80288
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 604,
+   "bytes": 29840
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 150,
+   "bytes": 10512
+  }
+ ],
+ "size_m": [
+  0.93,
+  0.77,
+  1.34
+ ]
+}

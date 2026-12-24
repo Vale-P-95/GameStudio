@@ -11,6 +11,7 @@ signal scene_triggered(scene_id: String)
 ## The player rested at a rest point and the light moved on to `preset_name`.
 signal rested(poi_id: String, preset_name: String)
 
+const GroundHeight := preload("res://src/levels/ground_height.gd")
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
@@ -331,7 +332,7 @@ func _shape_terrain(_heights: Image) -> void:
 
 ## Terrain height at a world position, from Terrain3D.
 func height_at(x: float, z: float) -> float:
-	return terrain.data.get_height(Vector3(x, 0.0, z))
+	return GroundHeight.at(terrain, x, z)
 
 
 func _build_environment() -> void:
@@ -397,6 +398,7 @@ func _build_terrain() -> void:
 	)
 	var rules := LandDressing.load_rules(dressing_path)
 	MarshPools.carve(image, layout, rules.get("pools", {}))
+	MarshPools.round_off(image, layout)
 	_shape_terrain(image)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
