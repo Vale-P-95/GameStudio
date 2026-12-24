@@ -504,6 +504,10 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 
 ![Klabautermann, tavola multivista Higgsfield](../../assets/art/concept/creatures/klabautermann/klabautermann_tavola_multivista.jpg)
 
+![Klabautermann, modello 3D (vista 3/4)](../../assets/art/concept/creatures/klabautermann/klabautermann_modello_3d_34.jpg)
+
+![Klabautermann, modello 3D (primo piano)](../../assets/art/concept/creatures/klabautermann/klabautermann_modello_3d_volto.jpg)
+
 ### Menehune
 
 *Mari · benevola · piccola*
@@ -701,6 +705,10 @@ Ogni fata somiglia alla pianta vicino a cui vive. Gli uomini delle canne sono al
 **Immagini.**
 
 ![Donna del muschio, tavola multivista Higgsfield](../../assets/art/concept/creatures/donna_muschio/donna_muschio_tavola_multivista.jpg)
+
+![Donna del muschio, modello 3D (vista 3/4)](../../assets/art/concept/creatures/donna_muschio/donna_muschio_modello_3d_34.jpg)
+
+![Donna del muschio, modello 3D (primo piano)](../../assets/art/concept/creatures/donna_muschio/donna_muschio_modello_3d_volto.jpg)
 
 ### Eloko
 
@@ -1791,6 +1799,10 @@ Incontro in gioco: [incontro-leshy.md](../mechanics/incontro-leshy.md).
 **Immagini.**
 
 ![Domovoj, tavola multivista Higgsfield](../../assets/art/concept/creatures/domovoj/domovoj_tavola_multivista.jpg)
+
+![Domovoj, modello 3D (vista 3/4)](../../assets/art/concept/creatures/domovoj/domovoj_modello_3d_34.jpg)
+
+![Domovoj, modello 3D (primo piano)](../../assets/art/concept/creatures/domovoj/domovoj_modello_3d_volto.jpg)
 
 ### Kikimora
 
