@@ -1,0 +1,110 @@
+{
+ "granary_round_a": {
+  "triangoli": [
+   27671,
+   10367,
+   4828
+  ],
+  "misure_m": [
+   6.95,
+   7.61,
+   8.21
+  ]
+ },
+ "granary_round_b": {
+  "triangoli": [
+   22465,
+   7686,
+   3355
+  ],
+  "misure_m": [
+   6.68,
+   7.19,
+   8.04
+  ]
+ },
+ "granary_walk": {
+  "triangoli": [
+   3112,
+   1122,
+   624
+  ],
+  "misure_m": [
+   4.12,
+   3.21,
+   1.64
+  ]
+ },
+ "windmill_thatch": {
+  "triangoli": [
+   41832,
+   15119,
+   6113
+  ],
+  "misure_m": [
+   7.71,
+   9.29,
+   6.34
+  ]
+ },
+ "windmill_thatch_sails": {
+  "triangoli": [
+   5268,
+   1732,
+   652
+  ],
+  "misure_m": [
+   5.89,
+   2.94,
+   0.54
+  ]
+ },
+ "bread_oven": {
+  "triangoli": [
+   26185,
+   11181,
+   4409
+  ],
+  "misure_m": [
+   6.52,
+   4.79,
+   6.5
+  ]
+ },
+ "loft_ruin": {
+  "triangoli": [
+   87568,
+   45206,
+   19239
+  ],
+  "misure_m": [
+   8.21,
+   4.83,
+   7.38
+  ]
+ },
+ "rotten_board": {
+  "triangoli": [
+   144,
+   40,
+   40
+  ],
+  "misure_m": [
+   0.6,
+   0.01,
+   1.14
+  ]
+ },
+ "oven_shelter": {
+  "triangoli": [
+   26185,
+   11181,
+   4409
+  ],
+  "misure_m": [
+   6.52,
+   4.79,
+   6.5
+  ]
+ }
+}
