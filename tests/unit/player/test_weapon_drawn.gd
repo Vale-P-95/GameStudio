@@ -18,6 +18,8 @@ func test_holding_the_switch_button_draws_and_a_tap_switches() -> void:
 
 func test_the_weapon_starts_stowed_and_announces_each_change() -> void:
 	var player: Player = auto_free(Player.new())
+	# Made with the player and only added to the tree by _ready, which never runs here.
+	auto_free(player.get("_veil"))
 	var seen: Array[bool] = []
 	player.weapon_drawn_changed.connect(func(drawn: bool) -> void: seen.append(drawn))
 	assert_bool(player.weapon_drawn).is_false()
