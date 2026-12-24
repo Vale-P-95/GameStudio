@@ -1,6 +1,6 @@
 # Tavole di dettaglio delle sette terre (24/12/2026)
 Modello `muse_image_2_0`, 2K, 16:9. Cinque tavole per terra, allegando le tavole approvate di quella terra.
-Approvate da Valerio il 24/12/2026 (commenti sui riepiloghi): Hollow Plains, Narrows, Cedar Deep, Scrivenhold, Stillmere ed Eight Vales. Vanno in produzione così.
+Approvate da Valerio il 24/12/2026 (commenti sui riepiloghi): Hollow Plains, Narrows, Cedar Deep, Scrivenhold, Stillmere, Eight Vales e Floe (tutte e sette le terre). Vanno in produzione così.
 
 ## hollow-plains
 
