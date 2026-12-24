@@ -10,17 +10,50 @@ Finché una voce non è misurata sul PC, il guadagno è una stima.
 
 | # | Tecnica | Da dove viene | Guadagno in QHD | Effetto sull'immagine | Rischio | Lavoro | Stato |
 |---|---|---|---|---|---|---|---|
-| 1 | **Memoria del suolo già dipinto** | Unreal (Runtime Virtual Texture), Battlefield 3, Far Cry 4 | stimato 2–5 ms dall'alto, meno di 1 ms a piedi nell'erba | uguale a occhio: differenza media 0,8 su 255, nitidezza 99–100% | medio: circa 680 MB di memoria video | fatto il prototipo | da misurare sul PC |
-| 2 | **Ombra del sole con meno letture dove non serve** | GPU Gems 2, cap. 17 | stimato circa 1 ms | identica fuori dai bordi | medio: serve un Godot compilato da noi | 2–3 sessioni | la sonda ne misura già il tetto massimo |
+| 1 | **Ombra del sole con metà letture e la stessa morbidezza** | GPU Gems 2, cap. 17; sorgente di Godot | **misurato** 1,2–1,75 ms a 4 letture; a 8 stimato 0,8–1,2 ms, da misurare | identica a occhio, ferma e in movimento (differenza media 0,14 su 255) | basso: un'impostazione, si torna indietro con una riga | fatto | in attesa del sì di Valerio |
+| 2 | **Memoria del suolo già dipinto** | Unreal (Runtime Virtual Texture), Battlefield 3, Far Cry 4 | **misurato** 1,4–2,4 ms dall'alto, 0 a piedi | uguale a occhio: differenza media 0,8 su 255, nitidezza 99–100% | medio: circa 680 MB di memoria video | fatto il prototipo | misurata, spenta |
 | 3 | **Ombre lontane aggiornate a turno** | Unity HDRP, Cyberpunk 2077, Insomniac | stimato 0,7–1 ms | piccoli scatti nelle ombre lontane che si muovono | medio-alto: Godot compilato da noi | 3–4 sessioni | rimandata |
 | 4 | **Erba scelta dalla scheda grafica** | Ghost of Tsushima | da stimare dopo la misura per parti in QHD | uguale, o più erba a parità di costo | medio | 3 sessioni | rimandata |
-| 5 | **Precisione di calcolo adattiva** (VRS guidato dal contenuto) | Gears 5, Unreal, NVIDIA Adaptive Shading | stimato 0,3–1 ms (altrove 8–14%, da noi molto meno: vedi sotto) | differenze sotto la soglia dell'occhio, regolabile | basso: si spegne con un interruttore | fatto il prototipo | la sonda lo misura insieme al resto |
+| 5 | **Precisione di calcolo adattiva** (VRS guidato dal contenuto) | Gears 5, Unreal, NVIDIA Adaptive Shading | **misurato** 0: sul PC la mappa non toglie nulla | differenze sotto la soglia dell'occhio, regolabile | basso: si spegne con un interruttore | fatto il prototipo | accantonata |
 | 6 | **Ombre di contatto nello spazio schermo** | Bend Studio (Days Gone) | costa, non guadagna (stimato 0,3–0,6 ms) | **migliora**: fili d'erba, sassi e zampe toccano terra | basso | 1–2 sessioni | da fare quando c'è margine |
 | 7 | **Risoluzione dinamica** | Unreal, Unity | quanto serve | perde nitidezza nei momenti pesanti | medio: in Godot ogni cambio dà uno scatto | 2 sessioni | sconsigliata, solo rete di sicurezza |
 
-Le voci 1 e 5 si sommano solo in parte: agiscono entrambe sul costo per pixel del terreno.
+Le voci 2 e 5 si sommano solo in parte: agiscono entrambe sul costo per pixel del terreno.
 
-## 1. Memoria del suolo
+## Misure sul PC, 24/12/2026
+
+GTX 1660 Super, QHD, PR 638 (0d6976f1), millisecondi medi della scheda su tre giri. Fra due misure uguali il rumore è circa 0,8 ms.
+
+| Vista | Oggi | Suolo, completa | Suolo, leggera | Ombra a 4 letture |
+|---|---|---|---|---|
+| arrivo | 17,09 | 17,43 | 17,09 | 15,58 |
+| borgo | 19,79 | 19,96 | 19,78 | 18,55 |
+| borgo_alto | 24,90 | 23,11 | 23,46 | 23,15 |
+| piazza_alto | 23,87 | 21,68 | 21,48 | 22,16 |
+
+- **Corsa**, 95° percentile, oggi → suolo completa: arrivo 18,09 → 18,17; borgo 20,44 → 20,74; borgo_alto 25,26 → 23,90; piazza_alto 27,70 → 24,27.
+  Dipingere le strisce nuove non crea picchi, e dall'alto li abbassa.
+- **Memoria video**: 1969 MB oggi, 2823 completa, 2652 leggera. Picco della scheda 4667 MB su 6144. Stillmere sta già a 4,5–5 GB: lì non va accesa
+  senza la compressione BC7.
+- **Precisione adattiva**: sul PC la mappa resta tutta a piena precisione. Nel disegno software la stessa mappa risparmiava l'11–27%, quindi c'è un
+  difetto non cercato: anche corretta, agirebbe quasi solo sul cielo.
+- **Conclusione**: la memoria del suolo aiuta solo dall'alto, e in gioco si sta quasi sempre a piedi. Resta spenta finché non serve per una vista
+  precisa. L'ombra del sole vale in tutte le viste: è la voce 1.
+
+## 1. Ombra del sole
+
+Il bordo morbido dell'ombra si ottiene leggendo la mappa delle ombre in più punti attorno al pixel. Godot non cambia solo il numero di letture:
+a qualità alta le sparge su un cerchio largo 3, a qualità media su uno largo 2. Per questo abbassare la qualità, da solo, cambia l'ombra. Se si
+compensa la larghezza (`sun_shadow_blur` da 1,6 a 2,4) resta lo stesso bordo con metà delle letture.
+
+- Provato su `borgo` a 1920×1080, contro le 16 letture di oggi: con 8 la differenza media è 0,14 su 255 e lo 0,2% dei pixel si scosta di oltre 8;
+  con 4 è 0,37 e l'1,3%, e da vicino si vede la grana. Quindi 8.
+- Con la camera che avanza lo sfarfallio aggiunto è 0,12 contro 7,8 del movimento stesso.
+- Vale per Pianure, Stillmere, Narrows e Floe. Cedar Deep, Scrivenhold ed Eight Vales leggevano già 8 punti e restano come sono.
+- Confronto: `production/qa/evidence/tecniche-rendering/ombra-del-sole.jpg`.
+- L'ombra che salta le letture dove non serve, con un Godot compilato da noi, resta possibile ma ora vale meno: rimandata.
+
+## 2. Memoria del suolo
 
 Il terreno è la voce più pesante delle Pianure (misurato: 5–6 ms in 1080p). A ogni pixel e a ogni fotogramma rimescola fino a quattro
 gruppi di texture. Quel miscuglio però non cambia mai: è sempre lo stesso prato e la stessa strada. Il prototipo lo dipinge una volta
@@ -61,8 +94,10 @@ Un solo comando, circa cinque minuti, scrive immagini, mappe e `report.json`:
 godot --path . --resolution 2560x1440 res://tools/godot/rendering_ideas_probe.tscn -- <cartella>
 ```
 
-Confronta a turno: com'è oggi, precisione adattiva a tre soglie, ombra del sole a 4 letture (il tetto della voce 2), memoria del suolo (completa e leggera),
+Confronta a turno: com'è oggi, precisione adattiva a tre soglie, ombra del sole a 4 letture (voce 1), memoria del suolo (completa e leggera),
 le due insieme, e una corsa in avanti di dieci secondi con e senza memoria del suolo (media, 95° percentile, picco). Scrive anche la memoria video occupata.
+
+Con `borgo_alto,piazza_alto,arrivo,borgo 0.02 shadows` dopo la cartella misura solo l'ombra del sole a 16, 8 e 4 letture.
 
 **Regola per decidere:** una tecnica entra solo se guadagna almeno 1 ms (il rumore fra due misure è circa 0,8 ms), la memoria video resta comoda nei 6 GB, non peggiora i picchi
 durante la corsa e Valerio ha visto il confronto. Nel gioco oggi sono **spente**: nessuna scena le usa.
