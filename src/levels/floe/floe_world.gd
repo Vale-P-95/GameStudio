@@ -271,6 +271,9 @@ func _remember_ground(high: bool) -> void:
 	if ground_memory == null:
 		ground_memory = GroundMemory.new()
 		ground_memory.name = "GroundMemory"
+		# After a jump of the camera the whole memory is painted again: a few tiles a frame
+		# take longer but keep every frame in time, and meanwhile the ground draws itself.
+		ground_memory.tiles_per_frame = 4
 		add_child(ground_memory)
 	ground_memory.keep(terrain)
 
