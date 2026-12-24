@@ -1,0 +1,48 @@
+{
+  "questId": "S-PP4",
+  "name": "Tre tacche",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Dare un riparo alla donna del muschio segnando i ceppi prima del taglio",
+  "offer": {
+    "giverNpcId": null,
+    "note": "Si scopre nella radura dei ceppi: un ramo di erbe lasciato su un ceppo segnato"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-05",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_pp4_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_pp4_mark",
+          "type": "Custom",
+          "description": "Segna tre ceppi con tre tacche"
+        },
+        {
+          "objectiveId": "s_pp4_bread",
+          "type": "Custom",
+          "description": "Lascia pane senza cumino sul ceppo grande"
+        },
+        {
+          "objectiveId": "s_pp4_meet",
+          "type": "Custom",
+          "description": "Aspetta fermo che la donna del muschio si mostri"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti sulle erbe"
+    }
+  ],
+  "isFailable": false
+}

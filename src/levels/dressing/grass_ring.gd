@@ -171,6 +171,16 @@ func finish() -> void:
 		pass
 
 
+## The materials the blades of this ring wear.
+func materials() -> Array[ShaderMaterial]:
+	var out: Array[ShaderMaterial] = []
+	for mesh: Mesh in _meshes.values():
+		var paint := mesh.surface_get_material(0) as ShaderMaterial
+		if not out.has(paint):
+			out.append(paint)
+	return out
+
+
 ## Number of cells alive now.
 func cell_count() -> int:
 	return _cells.size()

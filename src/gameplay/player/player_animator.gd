@@ -215,12 +215,12 @@ const PACK_LOOPS: Array[StringName] = [&"combat/Crossbow_Aim"]
 const FAMILY_IDLES := {
 	&"pole": &"Idle",
 	&"blade": &"combat/Blade_Guard",
-	&"twin": &"Twin_Idle",
-	&"maul": &"Maul_Idle",
-	&"flail": &"Flail_Idle",
-	&"hook": &"Hook_Idle",
+	&"twin": &"Idle",
+	&"maul": &"Idle",
+	&"flail": &"Idle",
+	&"hook": &"Idle",
 	&"sling": &"Sling_Idle",
-	&"crossbow": &"Crossbow_Idle",
+	&"crossbow": &"Idle",
 }
 ## Blend points of the "move" state: clip -> ground speed in m/s. The three
 ## gaits match the player's speeds: slow walk (C), normal pace, sprint.
