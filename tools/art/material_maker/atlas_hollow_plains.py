@@ -137,7 +137,7 @@ def main(source, surfaces, out_dir):
         rng = np.random.default_rng(100 + k)
         scale = stone.albedo.width / 1024
         top, left, bottom, right = (int(v * scale) for v in boxes[k % len(boxes)])
-        inset_y, inset_x = (bottom - top) // 11, (right - left) // 11
+        inset_y, inset_x = (bottom - top) // 6, (right - left) // 6
         box = (left + inset_x, top + inset_y, right - inset_x, bottom - inset_y)
         cut = stone.albedo.crop(box).resize((512, 512), Image.Resampling.LANCZOS)
         colour = np.asarray(cut, np.float32) / 255
@@ -185,12 +185,11 @@ def main(source, surfaces, out_dir):
 
     # Thatch: the painted bundles of the village, gone deeper gold, with single straws laid
     # over them one by one, each with its shadow, so the roof still reads from under the eaves.
+    # The large uneven bundles of the village, gone towards the gold of the concept.
     name, mean = spec["thatch"]
-    # half the size of the village bundles: twice as many, still painted straw by straw
-    reed = Surface(surfaces, name).at(2048, 2048, factor)
-    colour = rescale(reed[0][:1024], mean)
+    colour = rescale(old(3072, 0, 1024, 2048), mean)
     colour = np.clip(0.55 + (colour - 0.55) * 1.15, 0, 1)
-    bumps = reed[1][: 1024 // factor]
+    bumps = normal[3072 // factor : 4096 // factor, 0 : 2048 // factor].copy()
     rng = np.random.default_rng(11)
     lit, shadow = straws(rng, 2048, 1024, 700)
     colour = colour * (1 - shadow * 0.3)[..., None]

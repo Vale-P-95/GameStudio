@@ -47,3 +47,13 @@ Prompt: `assets/ai-generated/prompts/surfaces-shared-muse-2026-12-23.md`.
 `surface_atlas.py` compone da queste superfici l'atlante degli edifici di una terra, con la stessa
 disposizione di quello del villaggio. Stillmere, Scrivenhold, Floe e Hollow Plains hanno il loro in `assets/art/3d/environments/<terra>/<terra>_kit/`
 (ricette: `surface_atlas.py` e `atlas_<terra>.py`).
+L'atlante di Eight Vales ora viene da `atlas_eight_vales.py` (non più da `land_atlas.py`), quello del kit
+delle case delle Pianure da `atlas_house_kit.py`.
+
+## Pelli, pelo e neve (`floe_cloth.py`)
+
+`hide` (2 m, pelle cucita), `fur` (1 m), `snow` (3 m), 4096 px.
+
+## Superfici da città
+
+Marmo, tegole smaltate, mattoni, ciottoli e dorato: vedi [README-urban.md](README-urban.md).

@@ -84,7 +84,7 @@ def dressed(rng, light):
     # the painted drips would turn into long stripes on the tall party walls: calm them
     drips = ndi.gaussian_filter(light, (24, 1.5)) - ndi.gaussian_filter(light, (24, 24))
     light = 1 + (light - drips * 0.8 - 1) * STONE_CONTRAST
-    colour = light * (1 + broad * 0.07 - pits * 0.07 - crack * 0.25)
+    colour = light * (1 + broad * 0.07 - pits * 0.07 - crack * 0.06)
     height = -pits * 1.4 - crack * 2.6
     colour = np.repeat(colour[..., None], 3, 2)
     # stones of one quarry are never one grey: cool blooms and warm stains
@@ -154,9 +154,9 @@ def main(source, surfaces, out_dir):
             colour = colour * before.mean((0, 1))
         else:
             cleave = band(rng, 512, 512, 150, 14)
-            colour = colour.mean(-1, keepdims=True) * (1 + cleave * 0.09)[..., None]
+            colour = colour.mean(-1, keepdims=True) * (1 + cleave * 0.03)[..., None]
             colour = colour / colour.mean() * before.mean() * np.array((0.98, 1.0, 1.02))
-            height = height + cleave * 2.2
+            height = height + cleave * 0.8
         put(y0, x0, colour, bumps * 0.55, height)
 
     # Block faces of the city walls (the plaster region).
@@ -168,7 +168,7 @@ def main(source, surfaces, out_dir):
     light = 1 + (light - 1) * 0.85
     colour, height = dressed(rng, light)
     level = old(2048, 0, 1024, 2048).mean()
-    colour = colour * level * np.array((0.975, 0.99, 1.025), np.float32)
+    colour = colour * level * np.array((1.0, 0.99, 0.985), np.float32)
     # rain keeps a few dark runs on the stone, as on the concept of the chancellery
     runs = smooth(0.45, 1.0, band(rng, 1024, 2048, 16, 190)) * smooth(
         0.1, 0.8, band(rng, 1024, 2048, 220, 180)

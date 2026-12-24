@@ -78,6 +78,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	super._exit_tree()
 	get_viewport().use_occlusion_culling = false
 
 

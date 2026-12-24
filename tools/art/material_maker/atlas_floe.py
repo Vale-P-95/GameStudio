@@ -1,10 +1,12 @@
 """Building atlas of the Floe (concept 10-floe-costa): same layout as the village atlas.
 
-The kit pieces of the Floe paint hides, snow, bone and canvas on the lime region of the atlas and
-tint it with their vertex colours, so that region must stay pale and even: soft creases of leather,
-no peeled plaster. Wood is sea-bleached driftwood, bare stone is blue slate without moss. The
-regions no Floe piece reads (thatch, turf, small cells) stay as in the village atlas. Rock, ice,
-bone and wood with materials of their own do not read this atlas.
+The kit pieces of the Floe paint hides, snow, bone, ice and canvas on the lime region of the atlas
+and tint it with their vertex colours, so that region stays pale: soft pelts and short fur
+(surface_hide, surface_fur) with the blue hollows of packed snow (surface_snow), and seams kept
+faint because the snow heaps read the same texels. The thatch region, which no Floe piece reads,
+holds the sewn hides alone at full strength, ready for when their UVs move there. Wood is
+sea-bleached driftwood, bare stone is blue slate without moss; turf and small cells stay as in the
+village atlas. Rock, ice, bone and wood with materials of their own do not read this atlas.
     python tools/art/material_maker/atlas_floe.py <dir with hp_village_kit_albedo.png and
     hp_village_kit_relief.png> <surfaces dir> <out_dir>
 writes <out_dir>/floe_kit_albedo.png and floe_kit_relief.png.
@@ -23,11 +25,10 @@ from village_surfaces import LIT_CELL, band, carve, smooth, tone
 LANDS["floe"] = {
     "timber": ("wood_salt", (122, 90, 68)),
     "stone": ("rock_mountain", (112, 122, 146)),
-    "hide": "leather",
     "rime": (226, 236, 246),
 }
-# Rows of the leather tile (0..1) between two of its seams: the hides bring their own stitches.
-SEAMLESS_LEATHER = (0.137, 0.357)
+# Strength of the hide painting on red, green and blue: seams shade cool, so snow stays clean.
+HIDE_DEPTH = (0.62, 0.57, 0.48)
 
 
 def light_of(colour):
@@ -82,7 +83,7 @@ def main(source, surfaces, out_dir):
         part = light_of(wrapped(rock[0], top, left, 512, 512))
         bumps = wrapped(rock[1], top // factor, left // factor, 512 // factor, 512 // factor)
         # The first three tinted cells also dress the whale skull: soft faces, or bone reads as rock.
-        soft = 0.2 if 8 <= k <= 10 else 0.65
+        soft = 0.2 if 8 <= k <= 10 else 0.25
         part = 1 + (part / part.mean() - 1) * soft
         if 8 <= k <= 10:
             bumps = bumps * np.array((0.2, 0.2, 1.0), np.float32)
@@ -97,26 +98,46 @@ def main(source, surfaces, out_dir):
         colour = tone(colour, spec["rime"], rime * (0.1 if 8 <= k <= 10 else 0.25))
         put(y0, x0, colour, bumps)
 
-    # Hides, snow, bone and canvas share this region: pale, with soft creases and brush marks.
-    hide = Surface(surfaces, spec["hide"])
-    top, bottom = (int(v * hide.albedo.height) for v in SEAMLESS_LEATHER)
-    cut = (0, top, hide.albedo.width, bottom)
-    crop = hide.albedo.crop(cut).resize((2048, 1024), Image.Resampling.LANCZOS)
-    mottle = light_of(np.asarray(crop, np.float32) / 255)
-    mottle = mottle / mottle.mean() - 1
-    bumps = hide.normal.crop(cut).resize((2048 // factor, 1024 // factor), Image.Resampling.LANCZOS)
-    bumps = np.asarray(bumps, np.float32) / 127.5 - 1
-    bumps = bumps * np.array((0.45, 0.45, 1.0), np.float32)
+    # Hides, snow, bone, ice and canvas share this region, 2 by 1 metres at about 1000 px a metre.
+    def shared(name, tile):
+        """Albedo and normals of a surface, `tile` px wide, repeated over the region."""
+        painted, bumps = Surface(surfaces, name).at(tile, tile, factor)
+        colour = wrapped(painted, 0, 0, 1024, 2048)
+        return colour, wrapped(bumps, 0, 0, 1024 // factor, 2048 // factor)
+
+    skins, skin_bumps = shared("hide", 2048)
+    fur, fur_bumps = shared("fur", 1024)
+    packed, packed_bumps = shared("snow", 2048)
     rng = np.random.default_rng(7)
-    broad = band(rng, 1024, 2048, 190, 130)
-    strokes = band(rng, 1024, 2048, 9, 70)
-    folds = band(rng, 1024, 2048, 55, 190) + band(rng, 1024, 2048, 24, 70) * 0.4
+    furred = smooth(-0.1, 0.9, band(rng, 1024, 2048, 260, 170) + band(rng, 1024, 2048, 40, 40) * 0.3)
+    sewn = light_of(skins) / np.median(light_of(skins)) - 1
+    hairs = light_of(fur)[..., 0]
+    soft = np.asarray(
+        Image.fromarray(hairs).resize((64, 32), Image.Resampling.BOX).resize((2048, 1024))
+    )
+    hairs = (hairs - soft)[..., None] / hairs.mean()
     before = old(2048, 0, 1024, 2048).reshape(-1, 3)
     pale = np.percentile(light_of(before), 75)
-    value = 1 + mottle * 0.5 + broad[..., None] * 0.05 + strokes[..., None] * 0.008
-    colour = pale * value * np.array((1.0, 1.0, 1.005), np.float32)
-    colour = tone(colour, (188, 196, 214), smooth(0.2, 1.4, -folds) * 0.3)
-    put(2048, 0, colour, bumps, folds * 0.9)
+    pelt = light_of(shared("fur", 2048)[0])
+    blotch = np.clip(pelt / pelt.mean() - 1, -0.4, 0.3)
+    hollows = packed / np.percentile(packed, 80, axis=(0, 1)) - 1
+    small = furred[::factor, ::factor][..., None]
+
+    def sewn_skins(seams, fur_depth, drifts, relief):
+        """Pale pelts: `seams` bounds the hide painting, `drifts` lays the blue hollows."""
+        colour = pale * (1 + np.clip(sewn, *seams) * np.array(HIDE_DEPTH, np.float32))
+        colour = colour * (1 + hairs * furred[..., None] * fur_depth) * (1 + blotch * 0.32)
+        colour = colour * (1 + hollows * drifts)
+        bumps = skin_bumps[..., :2] * relief + fur_bumps[..., :2] * small * 0.35
+        bumps = bumps + packed_bumps[..., :2] * drifts
+        bumps = np.concatenate((bumps, np.ones_like(small)), -1)
+        return colour, bumps / np.linalg.norm(bumps, axis=-1, keepdims=True)
+
+    # Shared by hides, snow, bone and ice: seams stay a whisper, or the snow heaps look sewn.
+    put(2048, 0, *sewn_skins((-0.07, 0.07), 0.55, 0.55, 0.12))
+    # No Floe piece reads the thatch region yet: it holds the hides alone, at full strength, for
+    # the day the kit moves their UVs one region down (v + 0.25).
+    put(3072, 0, *sewn_skins((-0.65, 0.45), 0.95, 0.0, 0.8))
 
     # Cut ends: old rings gone silver with salt.
     for x0 in (2048, 2560):
