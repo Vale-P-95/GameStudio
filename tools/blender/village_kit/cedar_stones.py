@@ -1180,3 +1180,5 @@ STONES_KIT_ = (forest_rock_root_cliff, forest_rock_rooted_boulder, forest_rock_s
                forest_trail_rope_posts, forest_trail_root_edge, forest_trail_litter_heap, forest_trail_litter_scatter, forest_trail_needle_carpet, forest_trail_sawdust, forest_trail_mud_ruts)
 STONES_NAMES_ = [f_.__name__ for f_ in STONES_KIT_]
 CEDAR_STONES = dict({n_: st_piece(f_, 9100+k_*17) for k_, (n_, f_) in enumerate(zip([f_.__name__ for f_ in STONES_KIT_], STONES_KIT_))})
+# le sei grandi rocce della tavola 100 hanno una seconda versione (tondeggiante e fratturata)
+exec(compile(open(f"{HERE}/cedar_rocks.py").read(), "cedar_rocks.py", "exec"), globals())
