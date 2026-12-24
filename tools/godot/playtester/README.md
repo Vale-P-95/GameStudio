@@ -96,7 +96,7 @@ Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narro
 
 | Tipo | Gravità | Quando |
 | --- | --- | --- |
-| blocco, muro invisibile | critico | sul sentiero non passa in nessun modo; invisibile se lì non si vede nulla. Grave se girandogli intorno cade sotto il terreno, medio se davanti non c'è niente di riconoscibile |
+| blocco, muro invisibile | critico | sul sentiero non passa in nessun modo; invisibile se lì non si vede nulla. Se esiste un giro più largo il testo dice quanto si allontana: grave oltre 12 m, medio sotto. Lieve se il sentiero finisce proprio lì. Grave se girandogli intorno cade sotto il terreno, medio se davanti non c'è niente di riconoscibile |
 | trappola | critico | fuori strada non esce in otto direzioni, nemmeno saltando |
 | caduta sotto il terreno, stato bloccato | critico | finisce sotto la mappa, o resta 10 s nella stessa mossa |
 | cade dal percorso | medio | resta sotto il piano del sentiero |
