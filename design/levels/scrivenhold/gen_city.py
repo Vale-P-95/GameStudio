@@ -130,6 +130,17 @@ def avenue(p):
     for z in (66, 30):
         p.put("hold_bell_post", -3.9, z, 90, terrace(z))
         p.put("hold_chain_stones", -3.9, z - 3.4, 90, terrace(z))
+    # tavole 202 e 200: edicole votive sulle facciate di ponente, forzieri sigillati e bracieri lungo il viale
+    for z in (60, 20):
+        p.put("hold_shrine", XW + 0.75, z, 90, terrace(z))
+    for z in (78, 45, 11):
+        p.put("hold_chest_stack", XW + 1.2, z, 90, terrace(z))
+    for z in (73, 57, 41):
+        p.put("hold_brazier", XW + 0.9, z, 0, terrace(z))
+    for z in (60, 20):
+        p.put("hold_ash_basin", XW + 1.4, z - 1.7, 0, terrace(z))
+    for z, kind in zip((78, 45, 11), ("hold_papers", "hold_scales", "hold_papers")):   # sul forziere piccolo di ogni pila
+        p.put(kind, XW + 1.16, z - 0.5, 90, terrace(z) + 0.46)
     # tavola 204: chiatte sull'acqua, lampioni sulla riva ovest e paletti lungo il parapetto
     quay = []
     for i, z in enumerate((79, 62, 44, 28, 13)):                             # lontane da ponti e chiuse

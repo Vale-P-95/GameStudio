@@ -91,3 +91,9 @@ Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` i
 - `hold_sign_*` (libro, chiave, stivale, boccale, incudine) e `hold_awning_blue` sulle facciate est del viale; `hold_laundry` nel vicolo a x 22; `hold_bell_post` e `hold_chain_stones` sul marciapiede ovest. Modelli in `tools/blender/village_kit/street201.py`.
 - Il filo delle facciate est è a `XE - 0,75` (profondità dei palazzi 6,7 m): insegne, tende e mescite vanno lì, a `XE` finiscono dentro il muro.
 - Prove in `production/qa/evidence/scrivenhold_strada/`.
+
+## Oggetti di rito e fuochi (tavole 202 e 200)
+
+- `hold_shrine`, `hold_chest_stack`, `hold_ash_basin`, `hold_papers`, `hold_scales`, `hold_brazier` sul lato ovest del viale. Modelli in `tools/blender/village_kit/rites202.py`.
+- Il marciapiede ovest è il percorso `canal_walk` (x -13,2): gli oggetti stanno a x <= -14.
+- Prove in `production/qa/evidence/scrivenhold_riti/`.

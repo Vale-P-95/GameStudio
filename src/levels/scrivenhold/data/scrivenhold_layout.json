@@ -2473,6 +2473,110 @@
    "y": 4.8
   },
   {
+   "k": "hold_shrine",
+   "x": -14.25,
+   "z": 60,
+   "yaw": 90,
+   "zone": "city",
+   "y": 0.0
+  },
+  {
+   "k": "hold_shrine",
+   "x": -14.25,
+   "z": 20,
+   "yaw": 90,
+   "zone": "city",
+   "y": 8.0
+  },
+  {
+   "k": "hold_chest_stack",
+   "x": -13.8,
+   "z": 78,
+   "yaw": 90,
+   "zone": "city",
+   "y": 0.0
+  },
+  {
+   "k": "hold_chest_stack",
+   "x": -13.8,
+   "z": 45,
+   "yaw": 90,
+   "zone": "city",
+   "y": 1.6
+  },
+  {
+   "k": "hold_chest_stack",
+   "x": -13.8,
+   "z": 11,
+   "yaw": 90,
+   "zone": "city",
+   "y": 8.0
+  },
+  {
+   "k": "hold_brazier",
+   "x": -14.1,
+   "z": 73,
+   "yaw": 0,
+   "zone": "city",
+   "y": 0.0
+  },
+  {
+   "k": "hold_brazier",
+   "x": -14.1,
+   "z": 57,
+   "yaw": 0,
+   "zone": "city",
+   "y": 0.0
+  },
+  {
+   "k": "hold_brazier",
+   "x": -14.1,
+   "z": 41,
+   "yaw": 0,
+   "zone": "city",
+   "y": 1.6
+  },
+  {
+   "k": "hold_ash_basin",
+   "x": -13.6,
+   "z": 58.3,
+   "yaw": 0,
+   "zone": "city",
+   "y": 0.0
+  },
+  {
+   "k": "hold_ash_basin",
+   "x": -13.6,
+   "z": 18.3,
+   "yaw": 0,
+   "zone": "city",
+   "y": 8.0
+  },
+  {
+   "k": "hold_papers",
+   "x": -13.84,
+   "z": 77.5,
+   "yaw": 90,
+   "zone": "city",
+   "y": 0.46
+  },
+  {
+   "k": "hold_scales",
+   "x": -13.84,
+   "z": 44.5,
+   "yaw": 90,
+   "zone": "city",
+   "y": 2.06
+  },
+  {
+   "k": "hold_papers",
+   "x": -13.84,
+   "z": 10.5,
+   "yaw": 90,
+   "zone": "city",
+   "y": 8.46
+  },
+  {
    "k": "hold_barge",
    "x": -9.95,
    "z": 79,
