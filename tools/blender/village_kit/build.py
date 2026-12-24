@@ -19,6 +19,7 @@ os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use
 MATS.append(MATS[1].copy()); MATS[2].name = "M_HP_HouseLeaf"                                       # terza superficie: foglie a doppia faccia coi colori dei vertici, senza contorno
 MATS.append(MATS[2].copy()); MATS[3].name = "M_HP_HouseCloth"                                      # quarta superficie: stoffa, nel gioco prende storybook_cloth.gdshader e si muove al vento
 MATS.append(MATS[2].copy()); MATS[4].name = "M_HP_Limestone"                                        # quinta superficie: calcare, nel gioco prende la superficie condivisa stone_city
+for n_ in ("M_HP_FloeRock", "M_HP_FloeIce", "M_HP_FloeBone", "M_HP_FloeWood"): MATS.append(MATS[2].copy()); MATS[-1].name = n_               # dalla sesta alla nona: ardesia, ghiaccio, osso e legno di Floe (triplanari nel gioco)
 from PIL import Image as PI
 SMALL = tempfile.mkdtemp()
 for im in list(bpy.data.images):
@@ -58,6 +59,9 @@ NEWCITY = {k for d in (WEST_INDEX, WEST_CLOISTER, WEST_SCHOLARS, WEST_BOOKMARKET
 ALL = {**SHOPS, **HOUSES, **STRUCT, **LANDS, **LINKS, **YARDS, **KEEP, **LEVELS, **CEDAR_DEEP, **RUINS, **MARSH, **VALES, **SQUARE, **COAST, **HOLD, **AVENUE, **GORGE, **FLOE, **BAMBOO, **SHRINE, **FARM, **SINK, **HAND, **FLOE_COAST, 'marsh_lamp_post': marsh_lamp_post, 'marsh_gouged_stump': marsh_gouged_stump, 'marsh_reek_vent': marsh_reek_vent, **CITY}; ALL.update(LINEN); ALL.update(RITES); ALL.update(SAWMILL); ALL.update(CEDAR_HOMES); ALL.update(BOATS); ALL.update(EIGHT_LAND); ALL.update(EIGHT_GREEN); ALL.update(EIGHT_EDGE); ALL.update(EIGHT_SIGNS); ALL.update(EIGHT_GOODS); ALL.update(CRAG); ALL.update(FOLK); ALL.update(SCENERY); ALL.update(CHANCERY); ALL.update(ARCHIVE); ALL.update(CANAL204); ALL.update(AQUEDUCT207); ALL.update(GARDENS206); ALL.update(SIGNS); ALL.update(STREET201); ALL.update(RITES202); ALL.update(TRADES197); ALL.update(GOODS199); ALL.update(LAMPSTAIRS4); ALL.update(CARTAI3A); ALL.update(CARTAI3B); ALL.update(NEGOZI1); ALL.update(ANGOLI3); ALL.update(MURI5); ALL.update(MARKS); ALL.update(CAMP); ALL.update(CEDAR_STONES); ALL.update(CRAFTS_MARSH)
 LIVED = {k for k in (*SHOPS, *HOUSES, 'elders_hall', 'stables', 'cooperage', 'joinery', 'tithe_barn', *(k for k in LINKS if k.startswith('row_'))) if k not in ('market_hall', 'house_bridge')}   # edifici con oggetti ai muri
 SEED_AT = {'marsh_lamp_post': list(ALL).index('marsh_islet_a')}                                     # nato in parallelo agli oggetti della conca: tiene il seme con cui e' stato approvato
+# Floe, tavole 173-189 ed estensione: su righe proprie, lontano dalla coda dove gli altri aggiungono pezzi, cosi' non va in conflitto
+for part in ("floe_wood.py", "floe_flora.py", "floe_water.py", "floe_ruins.py", "floe_ground.py", "floe_kitchen.py", "floe_tools.py", "floe_furniture.py", "floe_containers.py", "floe_lights.py", "floe_signs.py", "floe_rites.py", "floe_fabrics.py", "floe_shipcave.py", "floe_views.py", "floe_camp_spring.py", "floe_camp_seal.py", "floe_camp_light.py", "floe_shops.py", "floe_corners.py", "floe_walls.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+FLOE_LATE = {**FLOE_WOOD, **FLOE_FLORA, **FLOE_WATER, **FLOE_RUINS, **FLOE_GROUND, **FLOE_KITCHEN, **FLOE_TOOLS, **FLOE_FURNITURE, **FLOE_CONTAINERS, **FLOE_LIGHTS, **FLOE_SIGNS, **FLOE_RITES, **FLOE_FABRICS, **FLOE_SHIPCAVE, **FLOE_VIEWS, **FLOE_CAMP_SPRING, **FLOE_CAMP_SEAL, **FLOE_CAMP_LIGHT, **FLOE_SHOPS_PIECES, **FLOE_CORNERS, **FLOE_WALLS}
 exec(compile(open(f"{HERE}/coast_props.py").read(), "coast_props.py", "exec"), globals()); ALL.update(PROPS_N)   # oggetti di scena dei Narrows, in coda: i semi degli altri pezzi non cambiano
 exec(compile(open(f"{HERE}/story_props.py").read(), "story_props.py", "exec"), globals()); ALL.update(STORY)   # oggetti di storia delle tavole 209-221, sempre in coda
 CEDAR_WEST_SEED = len(ALL)   # i nuclei a ovest sono nati subito dopo STORY: tengono quel seme anche se altri entrano prima
@@ -66,6 +70,7 @@ ALL.update(FLORA)
 for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "cedar_shop_resin.py", "cedar_shop_whet.py", "cedar_corner_colliers.py", "cedar_corner_spring.py", "cedar_flora_west.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 CEDAR_WEST = {**CHARCOAL, **HERBALIST, **SHOP_HERB, **SHOP_RESIN, **SHOP_WHET, **CORNER_COLLIERS, **CORNER_SPRING, **FLORA_WEST}   # nuclei di Cedar Deep
 ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumerate(CEDAR_WEST)})
+ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
 ALL.update(WEST_INDEX); ALL.update(WEST_CLOISTER); ALL.update(WEST_SCHOLARS); ALL.update(WEST_BOOKMARKET); ALL.update(WEST_FOUNDRY); ALL.update(WEST_MILL)
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)

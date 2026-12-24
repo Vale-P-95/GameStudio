@@ -15,7 +15,7 @@ const DRY_KINDS: PackedStringArray = ["road", "trail", "tracking", "shortcut"]
 
 ## Changes `heights` (one float for each metre) in the areas of `spec`: areas ([x0, z0, x1, z1]),
 ## depth (m under the water), rise (m of the hummocks), metres (size of a pool), wet (0-1, share
-## of water), path (m kept on each side of a road).
+## of water), path (m kept on each side of a road), dry ([x, z, radius] under the hamlets).
 static func carve(heights: Image, layout: StillmereLayout, spec: Dictionary) -> void:
 	if spec.is_empty() or not layout.has_water():
 		return
@@ -34,6 +34,9 @@ static func carve(heights: Image, layout: StillmereLayout, spec: Dictionary) -> 
 		var box := Rect2i(int(area[0]), int(area[1]), 0, 0)
 		box.end = Vector2i(int(area[2]), int(area[3]))
 		var dry := _dry_map(box, layout, float(spec["path"]))
+		for spot: Array in spec.get("dry", []):
+			var centre := _spot(spot)
+			_keep(dry, box, centre, centre, float(spot[2]))
 		var half := heights.get_width() / 2
 		for z in range(box.position.y, box.end.y):
 			for x in range(box.position.x, box.end.x):

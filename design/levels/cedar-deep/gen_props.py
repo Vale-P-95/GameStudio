@@ -51,7 +51,14 @@ GROUPS = [
     ((-200, 40), 8, ["sawn_stump", "nurse_log", "fiddlehead_clump", "berry_bush"]),
     ((60, -260), 8, ["split_cedar", "flora_outcrop", "glow_caps"]),
     ((8, -240), 7, ["clacker_post", "boundary_post_d", "trail_rope_posts"]),
+    # oggetti di storia: registro dei tagli e panca degli stivali ai boscaioli, spina di resina e santuario delle pigne lungo i sentieri
+    ((-60, 120), 9, ["tally_board"]),
+    ((-78, 112), 4, ["boot_bench"]),
+    ((-150, 440), 21, ["resin_tap"]),
+    ((-58, -100), 6, ["cone_shrine"]),
 ]
+# macchine della terra: (chiave, tipo, centro x, z, raggio dell'ingombro, punto verso cui sta la scaletta)
+MACHINES = [("cedar_horn", "forest_listening_horn", (35.0, 15.0), 4.9)]
 # pezzi piccoli a bordo sentiero, in giro
 VERGE = ["trail_kerb_dressed", "trail_litter_heap", "trail_kerb_rough", "trail_litter_scatter", "boundary_post_a",
          "trail_root_edge", "trail_rope_posts", "trail_needle_carpet", "trail_kerb_rough", "boundary_post_b",
@@ -140,6 +147,21 @@ def place(h, taken_objects, paths, river, people):
             else:
                 print("senza posto:", kind, (cx, cz))
 
+    machines = []
+    for key, kind, (cx, cz), r in MACHINES:
+        for step in range(900):
+            dist, angle = 5.0 + step * 0.045, step * 2.39996
+            x, z = cx + dist * math.cos(angle), cz + dist * math.sin(angle)
+            if free(x, z, r, 1.0, 1.6):
+                y = min(_height(h, x + 2.0 * math.cos(a), z + 2.0 * math.sin(a)) for a in (0, 1.57, 3.14, 4.71))
+                yaw = math.degrees(math.atan2(cx - x, cz - z))
+                machines.append(dict(key=key, kind=kind, x=round(x, 2), z=round(z, 2), y=round(min(y, _height(h, x, z)), 2), yaw=round(yaw, 1)))
+                taken.append((x, z, r))
+                trodden.append([round(x, 1), round(z, 1), round(r + 1.2, 1)])
+                break
+        else:
+            print("senza posto:", key)
+
     count, side = 0, 1
     rng = random.Random(77)
     for name in VERGE_PATHS:
@@ -164,7 +186,7 @@ def place(h, taken_objects, paths, river, people):
                 side = -side
                 walked += VERGE_EVERY + rng.uniform(-7, 7)
             walked -= length
-    return out, trodden, lamps
+    return out, trodden, lamps, machines
 
 
 def _name(kind):

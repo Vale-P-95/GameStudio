@@ -600,7 +600,7 @@ def main():
         inkwells.append(dict(id=ink["id"], scale=ink["scale"], note=ink["note"], x=p["x"], y=p["y"], z=p["z"], r=p["r"],
                              states=dict(alive="inchiostro che si muove piano (D-042)", quiet="fermo: nessuna creatura legata")))
     built = gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS + moss_clearing()
-    prop_objects, prop_rooms, prop_lamps = props.place(h, built, PATHS, RIVER, props.people())
+    prop_objects, prop_rooms, prop_lamps, machines = props.place(h, built, PATHS, RIVER, props.people())
     data = dict(
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
         terrain=dict(size_m=N, region_size=256, regions="4 x 4", vertex_spacing=1.0, height_range=[H_MIN, H_MAX],
@@ -618,7 +618,7 @@ def main():
         pois=pois, inkwells=inkwells,
         arenas=dict(leshy=LESHY_ARENA, sasabonsam=WATCH_RIDGE, humbaba=GREAT_CEDAR_ARENA),
         critical_path=crit, critical_path_total_m=sum(c["length_m"] for c in crit),
-        max_distance_to_poi_m=round(worst), walk_speed_mps=WALK_SPEED,
+        max_distance_to_poi_m=round(worst), walk_speed_mps=WALK_SPEED, machines=machines,
     )
     with open(os.path.join(a.out, "cedar_deep_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)

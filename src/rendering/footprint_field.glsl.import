@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dft6aafoeyy0q"
+path="res://.godot/imported/footprint_field.glsl-200d86a4fc5c382dc51f85e36a104b7d.res"
+
+[deps]
+
+source_file="res://src/rendering/footprint_field.glsl"
+dest_files=["res://.godot/imported/footprint_field.glsl-200d86a4fc5c382dc51f85e36a104b7d.res"]
+
+[params]
+
