@@ -2,6 +2,7 @@
 ## Saved under "journey" by GameSession; "Continue" in the main menu reads it.
 class_name Journey
 extends RefCounted
+const SaveRead := preload("res://src/core/save/save_read.gd")
 
 ## Scene of the land, empty before the first save.
 var land := ""
@@ -22,6 +23,5 @@ func save_state() -> Dictionary:
 
 ## Save provider.
 func load_state(state: Dictionary) -> void:
-	land = String(state.get("land", ""))
-	var at: Array = state.get("spot", [0.0, 0.0, 0.0])
-	spot = Vector3(float(at[0]), float(at[1]), float(at[2]))
+	land = SaveRead.as_text(state.get("land"))
+	spot = SaveRead.as_vector3(state.get("spot"))

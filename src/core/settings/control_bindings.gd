@@ -77,11 +77,16 @@ static func binding(action: StringName, pad: bool) -> InputEvent:
 
 
 ## Binds `event` to `action` in place of the binding of the same device, gives
-## that old one to whoever had `event`, and saves.
-func rebind(action: StringName, event: InputEvent) -> void:
+## that old one to whoever had `event`, and saves. With no old binding to give
+## back, an input in use is refused (returns false) and nothing changes.
+func rebind(action: StringName, event: InputEvent) -> bool:
 	var chosen := _clean(event)
 	var pad := is_pad(chosen)
 	var old := binding(action, pad)
+	var taken := func(other: StringName) -> bool:
+		return other != action and InputMap.action_has_event(other, chosen)
+	if old == null and actions().any(taken):
+		return false
 	for other: StringName in actions():
 		if other == action or not InputMap.action_has_event(other, chosen):
 			continue
@@ -92,6 +97,7 @@ func rebind(action: StringName, event: InputEvent) -> void:
 		InputMap.action_erase_event(action, old)
 	InputMap.action_add_event(action, chosen)
 	save()
+	return true
 
 
 ## Back to the bindings the game ships with.

@@ -224,6 +224,8 @@ func open_bench() -> BenchPanel:
 	bench.travel_requested.connect(open_travel)
 	bench.can_choose_weapons = not GameSession.arsenal.owned.is_empty()
 	bench.weapons_requested.connect(open_rack.bind(bench))
+	# The rest saved before the bench opened: keep what was changed here too.
+	bench.closed.connect(GameSession.save_game)
 	add_child(bench)
 	return bench
 
@@ -239,6 +241,7 @@ func open_rack(bench: BenchPanel) -> ArsenalPanel:
 	panel.setup(GameSession.arsenal, weapons)
 	bench.add_child(panel)
 	panel.closed.connect(bench.focus_close)
+	panel.closed.connect(GameSession.save_game)
 	return panel
 
 
