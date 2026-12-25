@@ -111,7 +111,7 @@ static func _add_finds(field: FieldInteraction, out: Array[Target]) -> void:
 		return
 	for spot in field.weapon_finds.spots:
 		var target := _of_area(WEAPON, spot, String(spot.id))
-		target.words = [WeaponFinds.prompt_key(spot)]
+		target.words = [spot.prompt_key()]
 		var weapon := WeaponFindsData.weapon(spot.weapon_id)
 		if weapon != null:
 			target.words.append(weapon.display_name)
