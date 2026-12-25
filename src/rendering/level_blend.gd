@@ -589,7 +589,15 @@ func twin_of(material: Material) -> Material:
 		return twin
 	var painted := material as ShaderMaterial
 	for uniform: Dictionary in painted.shader.get_shader_uniform_list():
-		twin.set_shader_parameter(uniform["name"], painted.get_shader_parameter(uniform["name"]))
+		var key: String = uniform["name"]
+		var value: Variant = painted.get_shader_parameter(key)
+		twin.set_shader_parameter(key, value)
+		if value == null:
+			# A picture lent by its number (the ground array on the ice of the Floe) is known to
+			# the renderer alone.
+			value = RenderingServer.material_get_param(painted.get_rid(), key)
+			if value is RID:
+				RenderingServer.material_set_param(twin.get_rid(), key, value)
 	return twin
 
 

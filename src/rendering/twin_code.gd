@@ -84,7 +84,28 @@ static func with_phase(code: String) -> String:
 	var body := _body_of(code)
 	if body == null:
 		return code + "\nvoid fragment() {" + LEAVE_OUT + "}\n"
-	return code.insert(body.get_end(), LEAVE_OUT)
+	# Last of all: the pixels beside one that has left would lose their derivatives, and with
+	# them the right size of every texture read after it.
+	var from := body.get_end()
+	var to := _end_of(code, from)
+	var inside := code.substr(from, to - from)
+	var leaving := RegEx.create_from_string("\\breturn\\s*;")
+	inside = leaving.sub(inside, "{" + LEAVE_OUT + "\treturn;\n\t}", true)
+	return code.substr(0, from) + inside + LEAVE_OUT + code.substr(to)
+
+
+## Where the brace opened just before `from` closes. Braces in the comments do not count.
+static func _end_of(code: String, from: int) -> int:
+	var open := 1
+	var marks := RegEx.create_from_string("//[^\\n]*|/\\*[\\s\\S]*?\\*/|[{}]")
+	for mark in marks.search_all(code, from):
+		if mark.get_string() == "{":
+			open += 1
+		elif mark.get_string() == "}":
+			open -= 1
+			if open == 0:
+				return mark.get_start()
+	return code.length()
 
 
 static func _body_of(code: String) -> RegExMatch:

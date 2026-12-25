@@ -289,6 +289,12 @@ func _check_twins(world: Node, out: String) -> Dictionary:
 					var bare := StandardMaterial3D.new()
 					for k in mesh.get_surface_count():
 						copy.set_surface_override_material(k, with if k == i else bare)
+					if with != paint:
+						# Half and half, as in the middle of a change: together they are whole.
+						var rest := copy.duplicate() as MeshInstance3D
+						copy.add_sibling(rest)
+						copy.set_instance_shader_parameter(TwinCode.PHASE, 0.5)
+						rest.set_instance_shader_parameter(TwinCode.PHASE, -0.5)
 					shots.append(await _shoot(maxf(_reach([[node]]) * 2.5, 2.0)))
 				var found := difference(shots[0], shots[1])
 				if float(found["weight"]) > 1.0:

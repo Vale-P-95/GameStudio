@@ -116,6 +116,16 @@ func test_every_shader_of_the_game_can_leave_out_pixels() -> void:
 		assert_str(twin.code).override_failure_message(file).contains("discard")
 
 
+## A pixel that left before a texture was read would spoil its neighbours: too small a mip.
+func test_pixels_are_left_out_after_everything_else() -> void:
+	var code := "shader_type spatial;\nvoid fragment() {\n\tif (UV.x > 0.5) { // a brace }\n"
+	code += "\t\tALBEDO = vec3(1.0);\n\t\treturn;\n\t}\n\tALBEDO = vec3(0.5);\n}\nvoid light() {\n}\n"
+	var twin := TwinCode.with_phase(code)
+	assert_int(twin.count("discard")).is_equal(2)
+	assert_int(twin.rfind("discard")).is_greater(twin.find("vec3(0.5)"))
+	assert_int(twin.rfind("discard")).is_less(twin.find("void light"))
+
+
 func test_the_twin_of_a_plain_paint_has_all_its_values() -> void:
 	var paint := StandardMaterial3D.new()
 	paint.normal_enabled = true
