@@ -17,6 +17,9 @@ const GAIT_SPEED := {&"Walk": 0.75, &"Run": 6.7}
 const LEGS_HIDDEN := 1.7
 const BLEND := 0.3
 const TURN := 3.2
+## Pose memory of its wet body: how much it gives, how much the muscles swell, how quickly
+## it comes back (see CreatureData). The tail hangs by itself.
+const FLESH := Vector3(0.9, 0.2, 1.8)
 ## Where things are on it, from the ground under its belly (m).
 const BACK := Vector3(0.0, 1.62, 0.0)
 const HEAD_REACH := 1.55
@@ -28,6 +31,8 @@ const DRIPS: Array[Array] = [["neck_01", 0.24, 34], ["neck_02", 0.2, 30], ["tail
 var ground := Callable()
 var water_level := 0.0
 var clip := &""
+## The pose memory on its body; null when it is off.
+var living: LivingBody
 ## Metres walked since the last splash of a hoof.
 var _stride := 0.0
 var _goal := Vector2.INF
@@ -58,6 +63,9 @@ func _ready() -> void:
 	_skeleton.add_child(_footing)
 	CreatureInk.apply(_model)
 	CreaturePaint.apply(_model)
+	living = LivingBody.attach(_model, self)
+	if living != null:
+		living.tune(FLESH.x, FLESH.y, FLESH.z)
 	for drip in DRIPS:
 		_add_drip(drip[0], drip[1], drip[2])
 	_splash = _drops(70, 0.7, 0.45, Vector3(0, 1, 0), 45.0, Vector2(1.6, 3.6))
