@@ -53,7 +53,7 @@ FLUME_BED = 32.30
 LEAT_LENGTH = 7.75                      # cedar_leat.py
 LEAT_COUNT = 5
 # scoli dei pezzi in riva fino al torrente: (pezzo, bocca nel piano del pezzo, larghezza, fondo sotto la base del pezzo)
-RILLS = (("root_pool", (1.85, -2.1), 0.6, 0.3),)
+RILLS = (("root_pool", (1.85, -2.1), 0.4, 0.3),)
 # da dove parte l'acqua dentro il pezzo: (punto, quota del pelo sulla base, tratto piano, fine del salto)
 HEADS = {"root_pool": ((1.4, -1.54), 0.30, 0.62, 1.2)}
 FULL = ((-28.0, 390.0, 70.0), (44.0, 215.0, 55.0))  # cantiere e segheria, come gen_props
@@ -176,13 +176,16 @@ def rills(h, stream):
         i = min(range(len(course)), key=lambda j: math.dist(course[j], a))
         (bx, bz), (dx, dz) = _station(course, course[i][1] + 1.5)      # entra un poco a valle, come ogni affluente
         ex, ez = bx + (a[0] - bx) * 0.12, bz + (a[1] - bz) * 0.12
-        long = math.dist(a, (ex, ez))
-        nx, nz = -(ez - a[1]) / long, (ex - a[0]) / long
-        bend = min(long * 0.09, 1.1)
-        pts = [[a[0] + (ex - a[0]) * t + nx * bend * s, a[1] + (ez - a[1]) * t + nz * bend * s]
-               for t, s in ((0, 0), (0.3, 1), (0.65, -0.7), (1, 0))]
-        out_x, out_z = _world(x, z, yaw, *(q * 1.75 for q in spot))    # esce diritto dalla soglia, poi piega
-        pts.insert(1, [out_x, out_z])
+        # esce diritto dalla soglia e gira piano verso il torrente: una curva sola, senza gomiti
+        out_x, out_z = _world(x, z, yaw, *(q * 1.75 for q in spot))
+        push = math.dist(a, (ex, ez)) * 0.9 / math.dist(a, (out_x, out_z))
+        ux, uz = (out_x - a[0]) * push, (out_z - a[1]) * push
+        vx, vz = (bx - a[0]) * 0.8, (bz - a[1]) * 0.8
+        pts = []
+        for i in range(8):
+            t = i / 7
+            p, q, r, s = 2 * t**3 - 3 * t**2 + 1, t**3 - 2 * t**2 + t, 3 * t**2 - 2 * t**3, t**3 - t**2
+            pts.append([a[0] * p + ux * q + ex * r + vx * s, a[1] * p + uz * q + ez * r + vz * s])
         inside, over, flat, drop = HEADS[kind]
         head = dict(at=[round(q, 2) for q in _world(x, z, yaw, *inside)], y=round((_BASES.get(kind) or (0, 0, base))[2] + over, 2), flat=flat, drop=drop)
         out.append(dict(piece="forest_" + kind, pts=[[round(q, 2) for q in p] for p in pts], width_m=width, head=head, basin=[round(x, 2), round(z, 2), 3.2]))

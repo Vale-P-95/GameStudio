@@ -200,7 +200,26 @@ def dress(h_before, h, stream):
                 continue
             _stone(out, rng, rng.randrange(6), x, gen_water._height(h, x, z) + size * rng.uniform(0.35, 0.8), z, size)
     _crags(out, rng, h, pts, paths)
+    _rill_stones(out, h, stream, paths)
     return _settle(out, h), falls
+
+
+def _rill_stones(out, h, stream, paths):
+    """Sassi sui due bordi dei rigagnoli: rompono il filo dell'acqua, che altrimenti e' un nastro."""
+    rng = random.Random(SEED + 2)
+    for rill in gen_water.rills(h, stream):
+        for a, b in zip(rill["pts"], rill["pts"][1:]):
+            long = math.dist(a, b)
+            nx, nz = -(b[1] - a[1]) / long, (b[0] - a[0]) / long
+            for side in (-1, 1):
+                run = rng.uniform(0.0, 0.4)
+                while run < long:
+                    size = rng.choice((0.14, 0.18, 0.24, 0.34)) * rng.uniform(0.9, 1.15)
+                    off = side * (rill["width_m"] * rng.uniform(0.5, 0.9) + size * 0.6)
+                    x, z = a[0] + (b[0] - a[0]) * run / long + nx * off, a[1] + (b[1] - a[1]) * run / long + nz * off
+                    if _near_path(x, z, paths) > 1.9 + size:
+                        _stone(out, rng, rng.choice((1, 2, 3, 5)), x, gen_water._height(h, x, z) + size * rng.uniform(0.7, 1.1), z, size)
+                    run += size * rng.uniform(1.5, 3.5)
 
 
 def _settle(stones, h):

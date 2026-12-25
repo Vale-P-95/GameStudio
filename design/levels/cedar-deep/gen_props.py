@@ -215,6 +215,8 @@ def people():
         data = json.load(f)
     spots = [(p["at"][0], p["at"][1]) for p in data["props"]]
     for person in data["people"]:
-        for step in person["steps"]:
-            spots.append((step["at"][0], step["at"][1]))
+        turns = [person] if "steps" in person else person["day"]
+        for step in (step for turn in turns for step in turn["steps"]):
+            if "at" in step:
+                spots.append((step["at"][0], step["at"][1]))
     return spots

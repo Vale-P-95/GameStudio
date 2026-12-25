@@ -31,12 +31,8 @@ const LAYER_RED_EARTH := 5
 ## Trees that shed the litter: full radius and soft border of the needles, at scale 1 (m).
 const LITTER_TREES := {"giants": [4.6, 4.0], "columns": [1.6, 2.4]}
 const LITTER_STRENGTH := 0.8
-## The pebbles of the bed of the Cedar Run.
-const LAYER_GRAVEL := 6
 const RUT_WIDTH := 0.22
 const GROUND_NORMAL_DEPTH := 0.8
-## The pebbles of the bed are wet slate, not the pale gravel of a road.
-const GRAVEL_TINT := Color(0.40, 0.47, 0.52)
 ## The modelled cedars of the two arenas. They keep the cylinder of the blockout as collider.
 const RIDGE_CEDAR := {
 	"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"],
@@ -84,7 +80,7 @@ const RIVER_LOOK := {
 	"foam_color": Color("#E4EEE6"),
 	"mirror": 0.3,
 	"flow": "cedar_run",
-	# Clear water over pebbles (plate 103): the bed shows, foam rings the stones, the sun glints.
+	# Clear water (plate 103, D-068): the bed shows, foam rings the stones, the sun barely draws on it.
 	"uniforms":
 	{
 		"alpha_shallow": 0.42,
@@ -92,17 +88,17 @@ const RIVER_LOOK := {
 		"depth_fade": 1.1,
 		"foam_strength": 0.7,
 		"foam_distance": 0.17,
-		"glitter": 0.5,
-		"caustics": 0.26,
+		"glitter": 0.3,
+		"caustics": 0.12,
 	},
 }
 ## The spills that join the river: the same water, shallow and without its baked current.
 const RILL_LOOK := {
-	"water_color": Color("#0F4A52"),
-	"light_color": Color("#2F9A96"),
+	"water_color": Color("#23625F"),
+	"light_color": Color("#6FC0B4"),
 	"foam_color": Color("#E4EEE6"),
 	"mirror": 0.25,
-	"clearness": 0.6,
+	"clearness": 1.3,
 	"threads": 0.35,
 	"ragged": 0.7,
 }
@@ -205,8 +201,7 @@ func _terrain_layers() -> Array:
 		["cedar", Color("#7A5A46")],
 		["straw", Color("#C08A4E")],
 		["mud", Color("#3E2E26")],
-		["red_earth", Color("#8A3A1E")],
-		["gravel", Color("#5C6660")]
+		["red_earth", Color("#8A3A1E")]
 	]
 
 
@@ -220,7 +215,6 @@ func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := super._make_terrain_assets()
 	for i in assets.get_texture_count():
 		assets.get_texture_asset(i).normal_depth = GROUND_NORMAL_DEPTH
-	assets.get_texture_asset(LAYER_GRAVEL).albedo_color = GRAVEL_TINT
 	return assets
 
 
@@ -229,8 +223,6 @@ func _make_terrain_assets() -> Terrain3DAssets:
 func _paint_ground() -> void:
 	var river: Dictionary = layout.data["river"]
 	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 2.5, LAYER_MUD)
-	# The pebbles of the bed, that the water lets through.
-	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 1.0, LAYER_GRAVEL, 1.0, 0.4)
 	var walled: Array = LandDressing.load_rules(dressing_path)["cliffs"].get("skip", [])
 	_banks = RedBanks.new()
 	_banks.name = "RedBanks"
