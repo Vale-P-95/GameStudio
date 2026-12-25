@@ -190,7 +190,9 @@
   },
   "pine_frost": {
    "moss_amount": 0.0,
-   "ink_pixels": 3.0
+   "ink_pixels": 3.0,
+   "rime_amount": 0.8,
+   "rime_color": "#E4EEF4"
   },
   "linden_city": {
    "moss_amount": 0.08,
@@ -200,13 +202,59 @@
   },
   "poplar_banner": {
    "moss_amount": 0.0,
-   "ink_pixels": 3.0
+   "ink_pixels": 3.0,
+   "foot_reach": 0.6,
+   "foot_scale": 1.0,
+   "foot_tint": "#C4CCD6"
   },
   "fern_deep": {
    "moss_amount": 0.3,
    "moss_patches": 0.8,
    "moss_repeat": 2,
    "ink_pixels": 3.0
+  },
+  "cedar_salt": {
+   "moss_amount": 0.0,
+   "ink_pixels": 3.0,
+   "rime_amount": 0.45,
+   "rime_color": "#D8D4C8"
+  },
+  "cedar_salt_young": {
+   "moss_amount": 0.0,
+   "ink_pixels": 3.0,
+   "rime_amount": 0.45,
+   "rime_color": "#D8D4C8"
+  },
+  "cedar_vales": {
+   "moss_amount": 0.2,
+   "moss_patches": 0.8,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "cedar_vales_young": {
+   "moss_amount": 0.1,
+   "moss_patches": 0.8,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
   }
+ },
+ "lands": {
+  "narrows": {
+   "tree_cedar_a": "cedar_salt",
+   "tree_cedar_b": "cedar_salt",
+   "tree_cedar_wide_a": "cedar_salt",
+   "tree_cedar_wide_b": "cedar_salt",
+   "tree_cedar_young_a": "cedar_salt_young"
+  },
+  "eight_vales": {
+   "tree_cedar_a": "cedar_vales",
+   "tree_cedar_b": "cedar_vales",
+   "tree_cedar_wide_a": "cedar_vales",
+   "tree_cedar_wide_b": "cedar_vales",
+   "tree_cedar_young_a": "cedar_vales_young"
+  }
+ },
+ "feet": {
+  "poplar_banner": "oak_plains"
  }
 }

@@ -90,8 +90,19 @@
    "plate": [0.16, 1.1],
    "char": 0.85
   },
-  "fern_deep": {"land": "cedar_deep", "like": "cedar_young", "seed": 23, "plate": [0.022, 0.16], "relief": 0.022, "wobble": 0.6, "ragged": 0.35, "curl": 0.5, "tones": ["#2E211B", "#4C362A", "#6E5140", "#93745B"], "second": ["#5C6238", 0.2]},
-    "hemlock": {
+  "fern_deep": {
+   "land": "cedar_deep",
+   "like": "cedar_young",
+   "seed": 23,
+   "plate": [0.022, 0.16],
+   "relief": 0.022,
+   "wobble": 0.6,
+   "ragged": 0.35,
+   "curl": 0.5,
+   "tones": ["#2E211B", "#4C362A", "#6E5140", "#93745B"],
+   "second": ["#5C6238", 0.2]
+  },
+  "hemlock": {
    "land": "cedar_deep",
    "kind": "furrowed",
    "tile": 0.8,
@@ -268,10 +279,10 @@
    "land": "hollow_plains",
    "kind": "smooth",
    "tile": 1.0,
-   "relief": 0.02,
+   "relief": 0.016,
    "seed": 9,
-   "splits": [0.125, 0.2, 0.55, 0.85],
-   "lenticels": [0.05, 0.012, 0.2, 0.1],
+   "splits": [0.11, 0.12, 0.24, 0.4],
+   "lenticels": [0.07, 0.018, 0.42, 0.2],
    "swell": 0.08,
    "fibre": [0.004, 0.05, 0.03],
    "scan": {
@@ -280,9 +291,12 @@
     "much": 0.05,
     "tone": 0.05
    },
-   "tones": ["#8A8070", "#AEA48E", "#C8BEA6", "#DED6BE"],
-   "marks": "#40362E",
-   "second": ["#A3A080", 0.3]
+   "tones": ["#8A7C64", "#AEA286", "#C8BD9F", "#DCD3BA"],
+   "marks": "#7A624A",
+   "second": ["#A8A284", 0.3],
+   "marks_much": 0.6,
+   "wash": 0.34,
+   "lichen": ["#A9AE98", 0.14, 0.045]
   },
   "thorn_plains": {
    "land": "hollow_plains",
@@ -360,9 +374,9 @@
    "tile": 1.0,
    "relief": 0.03,
    "plate": [0.05, 0.5],
-   "bevel": 0.013,
+   "bevel": 0.019,
    "seed": 24,
-   "gap": 0.13,
+   "gap": 0.07,
    "jitter": 0.75,
    "wobble": 0.95,
    "ragged": 0.18,
@@ -375,9 +389,12 @@
     "much": 0.1,
     "tone": 0.08
    },
-   "tones": ["#584C42", "#867766", "#AA9A84", "#CCBEA4"],
-   "second": ["#8C8A92", 0.3],
-   "tight": 2.2
+   "tones": ["#806A54", "#988570", "#B2A08A", "#CCBEA4"],
+   "second": ["#9A9088", 0.3],
+   "tight": 2.2,
+   "floor": "#8A6446",
+   "shade": 0.65,
+   "ink": 0.1
   },
   "cherry_vales": {
    "land": "eight_vales",
@@ -486,11 +503,14 @@
    "relief": 0.032,
    "bevel": 0.012,
    "steps": 4,
-   "tones": ["#2E323E", "#4C5464", "#6E7888", "#9AA6B4"],
+   "tones": ["#464A56", "#5E6672", "#7C8692", "#A0AAB4"],
    "second": ["#6A5A5C", 0.3],
-   "floor": "#232631",
-   "lichen": ["#C8D6DC", 0.22, 0.03],
-   "scales": [[0.035, 0.05, 0.35]]
+   "floor": "#80604C",
+   "scales": [[0.035, 0.05, 0.35]],
+   "shade": 0.55,
+   "ink": 0.1,
+   "rim": ["#DDE7EE", 0.4],
+   "lichen": ["#C8D6DC", 0.0, 0.03]
   },
   "driftwood": {
    "land": "floe",
@@ -567,6 +587,44 @@
    "swell": 0.25,
    "tones": ["#26262E", "#3E3D49", "#5C5A66", "#807E8A"],
    "wobble": 0.9
+  },
+  "cedar_salt": {
+   "land": "narrows",
+   "like": "cedar_column",
+   "tones": ["#6A5D50", "#8E8273", "#ADA394", "#CDC6B8"],
+   "second": ["#A98A6C", 0.3],
+   "shade": 1.0,
+   "ink": 0.25,
+   "rim": ["#DAD6CA", 0.35],
+   "shreds": [0.035, 0.75, 0.2],
+   "wash": 0.2
+  },
+  "cedar_salt_young": {
+   "land": "narrows",
+   "like": "cedar_young",
+   "tones": ["#6E6052", "#938677", "#B0A595", "#CCC4B4"],
+   "second": ["#A98A6C", 0.3],
+   "shade": 1.0,
+   "ink": 0.25,
+   "wash": 0.2
+  },
+  "cedar_vales": {
+   "land": "eight_vales",
+   "like": "cedar_column",
+   "tones": ["#5A3A2E", "#80594A", "#9E7A68", "#BC9E8A"],
+   "second": ["#7E7A8C", 0.4],
+   "shade": 1.1,
+   "ink": 0.3,
+   "wash": 0.18
+  },
+  "cedar_vales_young": {
+   "land": "eight_vales",
+   "like": "cedar_young",
+   "tones": ["#64412F", "#8C6048", "#AA7F62", "#C6A284"],
+   "second": ["#7E7A8C", 0.3],
+   "shade": 1.1,
+   "ink": 0.3,
+   "wash": 0.18
   }
  }
 }

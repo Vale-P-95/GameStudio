@@ -237,7 +237,9 @@ def make(name, spec, out, size, scans):
         shade += weight * np.clip((blur(metres, reach / pixel) - metres) / reach, 0, 0.55)
     shade = np.clip(shade * spec.get("shade", 1.35), 0, 1)
     crest = np.clip((metres - blur(metres, 0.004 / pixel)) / 0.004 * 1.5, 0, 1)
-    colour = paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, shade, crest)
+    # The rounded borders of the plates, where frost and salt settle first.
+    brink = np.clip((metres - blur(metres, 0.014 / pixel)) / (relief * 0.22), 0, 1) if spec.get("rim") else None
+    colour = paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, shade, crest, brink)
     slope = spec.get("normal", 1.0) / pixel / 2
     dx = (np.roll(metres, -1, 1) - np.roll(metres, 1, 1)) * slope
     dy = (np.roll(metres, -1, 0) - np.roll(metres, 1, 0)) * slope
@@ -269,12 +271,12 @@ def tell_godot(picture, normal):
                         "process/fix_alpha_border=false\ndetect_3d/compress_to=0\n" % (1 if normal else 2))
 
 
-def paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, shade, crest):
+def paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, shade, crest, brink=None):
     """Four painted tones from the furrow to the crest, each block with a tone of its own."""
     tones = [rgb(c) for c in spec["tones"]]
     wash = tile.noise(tile.wide * 0.5, tile.tall * 0.3, 2)
     light = 0.12 + 0.62 * height + (ident - 0.5) * spec.get("patchwork", 0.34)
-    light += lines * 0.07 + fine * spec.get("scan", {}).get("tone", 0.06) + wash * 0.10
+    light += lines * 0.07 + fine * spec.get("scan", {}).get("tone", 0.06) + wash * spec.get("wash", 0.10)
     light = np.clip(light, 0, 0.999) * (len(tones) - 1)
     whole = light.astype(int)
     part = smooth(0.08, 0.92, light - whole)[..., None]
@@ -292,7 +294,7 @@ def paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, sh
         u = np.clip(under, 0, 1)[..., None]
         colour = colour * (1 - u) + fresh * u
     if spec.get("marks"):
-        m = np.clip(marks, 0, 1)[..., None] * 0.88
+        m = np.clip(marks, 0, 1)[..., None] * spec.get("marks_much", 0.88)
         colour = colour * (1 - m) + rgb(spec["marks"]) * m
     if spec.get("floor"):
         deep = smooth(0.42, 0.08, height)[..., None] * 0.75
@@ -313,9 +315,14 @@ def paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, sh
     colour = colour * (1 - 0.45 * hollow[..., None]) + np.array(INK, np.float32) * 0.45 * hollow[..., None]
     # Shade of the furrows, warm ink at the very bottom, a worn light line on the crests.
     colour = colour * (1 - shade[..., None] * np.array([0.42, 0.46, 0.46], np.float32))
-    ink = smooth(0.55, 1.0, shade)[..., None] * 0.50
+    ink = smooth(0.55, 1.0, shade)[..., None] * spec.get("ink", 0.50)
     colour = colour * (1 - ink) + np.array(INK, np.float32) * 0.72 * ink
     colour = colour * (1 + 0.20 * crest[..., None])
+    if brink is not None:
+        hue, much = spec["rim"]
+        grains = tile.noise(0.006, 0.006, 2) * 0.35 + tile.noise(0.12, 0.2, 2) * 0.45
+        dust = smooth(0.30, 0.75, brink + grains)[..., None] * much
+        colour = colour * (1 - dust) + rgb(hue) * dust
     return colour
 
 
