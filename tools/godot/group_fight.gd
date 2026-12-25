@@ -14,7 +14,7 @@ const START := 7.5
 const ANSWER := 0.12
 ## Slower than this a creature stands, m/s.
 const STILL := 0.3
-const HIGH := Vector3(0, 9.0, 12.5)
+const HIGH := Vector3(0, 7.2, 13.5)
 
 var _cast := PackedStringArray(["hodag", "kappa", "mapinguari"])
 var _attackers := 0
@@ -70,6 +70,8 @@ func _ready() -> void:
 		"Geometry/Wall"
 	]:
 		stage.get_node(path).free()
+	for layer: String in ["Hud", "BestiaryPanel"]:
+		(stage.get_node(layer) as CanvasLayer).visible = false
 	_player = stage.get_node("Player")
 	_player.read_device_input = false
 	(_player.get_node("CombatFeedback") as CombatFeedback).enable_hitstop = false

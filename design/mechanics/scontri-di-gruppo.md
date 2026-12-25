@@ -19,7 +19,7 @@ Fonte: [Evolving Combat in God of War](https://www.youtube.com/watch?v=hE5tWF-Ou
 
 Il turno copre il preavviso e il colpo. Mentre chi ha attaccato recupera, la prossima può già avvicinarsi: la pressione resta, i colpi non si sommano. Torna libero da solo: colpo finito, barcollo, resa, bersaglio perso, creatura scomparsa. Contano anche gli attacchi che un boss fa di testa sua.
 
-**Chi va dopo.** Vince chi ha più punti: è inquadrato (1,2), è vicino (fino a 0,8), è stato appena colpito mentre aspettava (1,5), aspetta da tempo (0,25 al secondo). Chi ha avuto l'ultimo turno perde 0,6 punti, e la fortuna ne dà fino a 1,6: così l'ordine non è mai fisso. I coraggiosi partono in vantaggio.
+**Chi va dopo.** Vince chi ha più punti: è inquadrato (1,2), è vicino (fino a 0,8), è stato appena colpito mentre aspettava (1,5), aspetta da tempo (0,12 al secondo). Chi ha avuto l'ultimo turno perde 0,6 punti, e la fortuna ne dà fino a 2: così l'ordine non è mai fisso. I coraggiosi partono in vantaggio.
 
 Colpire una creatura che aspetta ha quindi una conseguenza: di solito è lei la prossima.
 
@@ -59,7 +59,7 @@ Proposte per le nidiate di [creature-di-contorno.md](creature-di-contorno.md), d
 - Numeri comuni: `src/resources/creatures/group_rules.tres`.
 - Carattere: `group_temper` nella scheda di ogni creatura (`src/resources/creatures/*.tres`).
 - Codice: `src/gameplay/creatures/group/` e `src/gameplay/creatures/tasks/bt_wait_turn.gd`.
-- Prova e misura: `tools/godot/group_fight.tscn` (`attackers=99` riproduce il comportamento di prima).
+- Prova e misura: `tools/godot/group_fight.tscn` (`attackers=99` toglie il limite di attacchi insieme).
 
 ## 5. Criteri di accettazione
 

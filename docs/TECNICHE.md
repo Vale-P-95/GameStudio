@@ -46,6 +46,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Luce del cielo che sa che cosa la copre | ombre profonde e viola-blu, incavi scuri | spenta |
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
+| Turni d'attacco e caratteri di gruppo | scontri con più creature leggibili, senza file d'attesa | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
 | Memoria della posa | carne con inerzia e muscoli | nel gioco, su nove creature |
 | Passaggi per inerzia dei paesani | nessuno strappo tra un gesto e l'altro | nel gioco |
@@ -134,6 +135,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** memoria video in più circa 45 MB.
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
+
+### Turni d'attacco e caratteri di gruppo
+- **Stato:** in uso (PR 765). Oggi si vede solo se due creature combattono insieme: le nidiate non ci sono ancora.
+- **Problema:** ogni creatura attaccava per conto suo; con tre insieme i colpi si sovrapponevano e i corpi si attraversavano.
+- **Come funziona:** chi vuole attaccare chiede il turno con un punteggio (inquadrata, vicina, appena colpita, attesa, fortuna). Le altre girano, vanno alle spalle, entrano e scappano, minacciano od osservano, secondo il carattere scritto nella loro scheda.
+- **Come si usa:** `group_temper` nella scheda della creatura, numeri comuni in `src/resources/creatures/group_rules.tres`.
+- **Misurato:** cloud, hodag, kappa e mapinguari per 40 s con `tools/godot/group_fight.tscn`: due o più attacchi insieme dal 17% del tempo a mai; attacchi da 30 a 14; chi non attacca si muove il 63% del tempo invece del 45%.
+- **Limiti:** le creature non trovano la strada attorno a muri e burroni: se si bloccano, tornano indietro.
+- **Dove sta:** `src/gameplay/creatures/group/`, [scontri-di-gruppo.md](../design/mechanics/scontri-di-gruppo.md).
 
 ### Kit dei contenitori
 - **Stato:** in uso come strumento; i modelli non sono ancora posati nelle terre.

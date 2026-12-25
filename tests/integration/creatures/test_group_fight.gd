@@ -17,8 +17,8 @@ func before_test() -> void:
 	_player = _runner.find_child("Player")
 	_player.read_device_input = false
 	_runner.find_child("CombatFeedback").enable_hitstop = false
-	_runner.find_child("Hodag").free()
-	_runner.find_child("Kappa").free()
+	_runner.find_child("Hodag").queue_free()
+	_runner.find_child("Kappa").queue_free()
 	_player.global_position = Vector3(-22, 0.1, -20)
 	_pack.clear()
 
