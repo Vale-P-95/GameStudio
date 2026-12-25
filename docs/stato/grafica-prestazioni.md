@@ -1,0 +1,32 @@
+# Grafica, prestazioni e bug
+
+Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+
+## Stato
+- Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 89 materiali.
+- Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
+- In corso: aria con volume (732), geometria da vicino, rilievo vero, texture caricate quando servono.
+
+## Decisioni e perché
+- Obiettivo 1080p sotto 16,7 ms sulla GTX 1660 Super, memoria video sotto il tetto con Wren e armi in scena.
+- Jolt attivo; Terrain3D resta alla 1.1.0 (D-054).
+- Niente filtro carta (D-050).
+
+## PR
+- Unite: 297, 536, 650, 666, 696, 726, 728, 733, 741.
+- Aperte: 251, 523, 732, 759.
+
+## Problemi aperti
+- Molte tecniche non sono mai state misurate in millisecondi sul PC.
+- PR 523 (mipmap) e 251 (skill) aperte da giorni.
+- Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
+- Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
+
+## Prossimo passo
+Un giro unico di misure sul PC, poi decidere quali tecniche accendere.
+
+## Dove leggere
+- [tecniche](../TECNICHE.md)
+- [errori](../ERRORI.md)
+- [misure](../tech/misure-prestazioni.md)
+- [memoria texture](../tech/memoria-texture.md)

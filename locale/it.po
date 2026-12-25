@@ -476,6 +476,18 @@ msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "La pagina di questa cosa non parla di draghi."
 
+msgid "UI.KELPIE.MOUNT"
+msgstr "[{key}] Salire in groppa"
+
+msgid "UI.KELPIE.BRIDLE"
+msgstr "[{key}] Prendere la briglia"
+
+msgid "UI.KELPIE.PAGE"
+msgstr "[{key}] Scrivere il kelpie nel Bestiario"
+
+msgid "UI.KELPIE.STRUGGLE"
+msgstr "La sua pelle ti trattiene! Colpisci più volte, in fretta!"
+
 msgid "UI.LESHY.STUMP"
 msgstr "[{key}] Fermati al ceppo"
 
