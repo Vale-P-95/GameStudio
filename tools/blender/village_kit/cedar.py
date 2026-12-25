@@ -315,43 +315,61 @@ def rope_coil(mb, R, x, y, z, r=.26, k=4):
     m = L3(18, 10, 6); cord(mb, [Vector((x+math.cos(a)*(r+.015*math.sin(a*3)), y+math.sin(a)*r, z+.03+.045*a/6.28)) for a in (2*math.pi*i/m for i in range(m*(k if not C.lod else 2)+1))], .026)
 def sawlogs(mb, R, x, y0, y1, r, z=None): bark_log(mb, R, (x+R.uniform(-.02, .02), y0+R.uniform(-.14, .14), r if z is None else z), (x, y1+R.uniform(-.14, .14), r if z is None else z), r, r*R.uniform(.88, .98), col=R.choice((BARK, '#96543A', '#B0684A')), seg=L3(5, 2, 1))
 def forest_tool_shed(R):
-    """Tettoia degli attrezzi: segoni e lame appesi, banco, erbe a seccare, botti."""
-    mb = MB(); X, Y0, Y1 = 2.6, -1.6, 1.5; zF, zR, zB = 2.35, 3.65, 2.35; yr = .0
-    with tint(mb, CEDAR):
+    """Tettoia degli attrezzi: segoni e lame appesi contro la finestra accesa, banco, erbe a seccare, botti."""
+    mb = MB(); X, Y0, Y1 = 2.6, -1.6, 1.5; zF, zR, zB = 2.35, 4.12, 2.35; yr = .0; y = Y1-.10
+    f = swoop(X+.70, Y0-.85, 2.36, yr, zR, 1.6, .12, .34, .08); g = swoop(X+.70, Y1+.65, 2.44, yr, zR, 1.6, .12, .34, .08); roof = lambda q, u=.10: (f(u, 1-q/(Y0-.85)) if q < 0 else g(u, 1-q/(Y1+.65))).z
+    with tint(mb, BEAM_CD):
         for x in (-X, 0, X):
-            log(mb, R, (x, Y0, -.4), (x, Y0, zF), .13, .115, wob=.16)
-            if x: log(mb, R, (x, Y1, -.4), (x, Y1, zB), .13, .115, wob=.16); log(mb, R, (x, yr, zF-.05), (x, yr, zR-.12), .09, wob=.14)
+            log(mb, R, (x, Y0, -.4), (x, Y0, zF), .14, .12, wob=.16)
+            if x: log(mb, R, (x, Y1, -.4), (x, Y1, zB), .13, .115, wob=.16); log(mb, R, (x, yr, zF-.05), (x, yr, zR+.02), .09, wob=.14)
         for x in (-X, X): log(mb, R, (x, Y0-.05, zF-.16), (x, Y1+.05, zF-.16), .11, wob=.12); log(mb, R, (x, Y0, 1.55), (x, Y0+.75, zF-.1), .07, wob=.14); log(mb, R, (x*.98, Y0, 1.55), (x*.98-math.copysign(.75, x), Y0, zF-.02), .07, wob=.14)
         for sg in (-1, 1): log(mb, R, (0, Y0, 1.6), (sg*.7, Y0, zF-.02), .065, wob=.14)
-        for y, z in ((Y0, zF-.03), (Y1, zB-.03)): log(mb, R, (-X-.45, y, z), (X+.45, y, z), .12, wob=.12)
-        log(mb, R, (-X-.5, yr, zR), (X+.5, yr, zR), .13, wob=.1)
-    for sg in (-1, 1): horn(mb, R, Vector((sg*(X+.45), yr, zR)), (sg, 0, 0), .13, .8)
-    for i in range(L3(22, 13, 7)):                                                                # parete di fondo in assi verticali
-        n = L3(22, 13, 7); x = -X+2*X*(i+.5)/n
-        with tint(mb, R.choice(('#8A5E42', '#7C543C', '#9A6A48'))): plank(mb, R, (x, Y1+.05, 1.2), (2*X/n*.95, .045, 2.45+R.uniform(-.05, .05)), long=2)
+        for q, z in ((Y0, zF-.03), (Y1, zB-.03)): log(mb, R, (-X-.45, q, z), (X+.45, q, z), .13, wob=.12)
+    vano = (-2.12, -.42, 1.12, 2.06)                                                              # finestra bassa e larga di carta oliata: controluce per le lame
+    wall_boards(mb, R, -X, X, Y1+.09, -.02, 2.42, ('#C07E4C', '#A96A40', '#CC8E56'), .24, (vano,) if C.lod < 2 else ())
+    wa, wb, z0, z1 = vano; xc, ww = (wa+wb)/2, wb-wa
+    with put(mb, xc, Y1+.05, z0): win(mb, R, ww, z1-z0, frame='#8E5236', lit=True)
+    if C.lod < 2:
+        with put(mb, xc, Y1+.10, z0, 180): win(mb, R, ww, z1-z0, frame='#8E5236', lit=True)
+    for sg in (-1, 1) if C.lod == 0 else ():
+        with put(mb, xc+sg*(ww/2+.05), Y1+.17, z0, 180+sg*14): teal_leaf(mb, R, 0 if sg < 0 else -.42, .42, z1-z0, sg)
+    if C.lod < 2:                                                                                 # fodera a mezzo spessore: dalle fessure non passa il cielo
+        with tint(mb, '#5A3626'):
+            for a, b, c, d in ((-X, wa, 0, 2.38), (wb, X, 0, 2.38), (wa, wb, 0, z0), (wa, wb, z1, 2.38)): q = [(a, Y1+.09, c), (b, Y1+.09, c), (b, Y1+.09, d), (a, Y1+.09, d)]; quad(mb, q, PLASTER, .7); quad(mb, q[::-1], PLASTER, .7)
     if C.lod == 0:
-        with tint(mb, '#6E4A36'): [plank(mb, R, (0, Y1-.02, z), (2*X, .05, .12)) for z in (.45, 1.95)]
-    for sg, y in ((-1, Y0-.75), (1, Y1+.55)): zz = lambda y: zR+.12-(zR-zF-.02)*abs(y)/abs(Y0); f = lambda u, v, y=y, zz=zz: Vector((lerp(-X-.55, X+.55, u), lerp(y, 0, v), zz(lerp(y, 0, v))+.05*math.sin(u*math.pi)*-1)); plank_roof(mb, R, f, 2*X+1.1, 2, .32)
-    y = Y1-.10
-    for i, (x, z, L, a) in enumerate(((-1.75, 1.72, 1.5, 4), (-1.7, 1.38, 1.3, -3), (-.15, 1.80, 1.1, 88), (.15, 1.75, 1.0, 92))):
-        with put(mb, x, y, z, 0, 0, a): saw_blade(mb, L, .15); [log(mb, R, (sg*(L/2+.02), 0, -.10), (sg*(L/2+.02), 0, .20), .022, wob=.1, seg=1) for sg in (-1, 1)]
-    for x in (.55, .85, 1.15):
-        with put(mb, x, y-.03, 1.45, 0, 0, 0): axe(mb, R, (0, 0, 0), 0, -58+R.uniform(-6, 6), .6)
-    if C.lod < 2: [herbs(mb, R, x, zF-.02, y=Y0+.05) for x in (-2.0, -1.65, -.75, -.45, .8, 1.9)]
+        with tint(mb, '#8E5A3C'): [plank(mb, R, (0, Y1+.03, z), (2*X, .05, .12)) for z in (.45, 1.02)]
+    for sg in (-1, 1):                                                                            # timpani di assi sopra le travi di fianco
+        with put(mb, sg*X, 0, 0, 90*sg): wall_boards(mb, R, -1.72, 1.62, .0, zF-.10, lambda x, sg=sg: roof(x*sg)-.13, ('#B06A44', '#9A5A3C', '#C07A50'), .26)
+        gable_back(mb, sg*(X-.04), zF-.10, lambda q: roof(q)-.15, -1.70, 1.60, sg)
+    with tint(mb, BEAM_CD): log(mb, R, (-X, Y1-.38, 2.17), (.06, Y1-.38, 2.17), .055, wob=.12); log(mb, R, (.02, Y1-.38, 2.17), (.02, Y1+.06, 2.17), .05, wob=.1, seg=1)
+    for i, (x, L) in enumerate(((-2.18, 1.12), (-1.90, 1.30), (-1.60, 1.02), (-1.28, 1.24), (-.98, 1.10), (-.66, 1.28), (-.38, .98))):   # lame appese in fila: manico in alto, denti di lato
+        with put(mb, x, Y1-.42, 2.11-L/2-.06, R.uniform(-8, 8), 0, 90+R.uniform(-3, 3)): saw_blade(mb, L, .15+.03*(i % 2), 12); log(mb, R, (-L/2-.05, 0, -.02), (-L/2-.05, 0, .16), .028, wob=.1, seg=1) if not C.lod else None
+        if not C.lod: cord(mb, [Vector((x, Y1-.42, 2.06)), Vector((x, Y1-.45, 2.15)), Vector((x, Y1-.38, 2.235))], .014)
+    with put(mb, 1.42, y-.02, 1.95, 0, 0, 2): saw_blade(mb, 1.7, .17); [log(mb, R, (sg*.87, 0, -.10), (sg*.87, 0, .20), .024, wob=.1, seg=1) for sg in (-1, 1)]
+    for x in (.72, 1.25):
+        with put(mb, x, y-.03, 1.36, 0, 0, 0): axe(mb, R, (0, 0, 0), 0, -58+R.uniform(-6, 6), .6)
+    if C.lod < 2:
+        [herbs(mb, R, x, zF-.17, y=Y0+.05) for x in (-2.05, -.72, .78, 1.80)]; [herbs(mb, R, x, 2.08, y=Y1-.28) for x in (2.15,)]
+    porch_lantern(mb, R, -1.22, Y0+.02, zF-.16, .16, 1.05); porch_lantern(mb, R, 1.24, Y0+.02, zF-.16, .16, 1.05)
     with put(mb, 1.25, Y1-.65, 0):                                                                # banco con morsa, pialla e trucioli
-        with tint(mb, '#B98452'): [plank(mb, R, (0, dy, .84), (2.1, .22, .08)) for dy in (-.24, 0, .24)]
-        with tint(mb, CEDAR): [log(mb, R, (sx*.88, sy*.24, 0), (sx*.88, sy*.24, .82), .065, wob=.15) for sx in (-1, 1) for sy in (-1, 1)]; log(mb, R, (-.88, -.24, .25), (.88, -.24, .25), .045, wob=.12)
+        with tint(mb, '#D09458'): [plank(mb, R, (0, dy, .84), (2.1, .22, .08)) for dy in (-.24, 0, .24)]
+        with tint(mb, BEAM_CD): [log(mb, R, (sx*.88, sy*.24, 0), (sx*.88, sy*.24, .82), .065, wob=.15) for sx in (-1, 1) for sy in (-1, 1)]; log(mb, R, (-.88, -.24, .25), (.88, -.24, .25), .045, wob=.12)
         with tint(mb, '#C98A4C'): plank(mb, R, (-.35, -.05, .93), (.34, .09, .09)); plank(mb, R, (.45, .05, .90), (.75, .16, .04), Matrix.Rotation(.12, 4, 'Z'))
-        chips(mb, R, -.2, -.05, .3, 14, .885); chips(mb, R, 0, -.5, .6, 22); lantern(mb, R, .85, -.1, 1.28) if C.lod < 2 else None
+        chips(mb, R, -.2, -.05, .3, 14, .885); chips(mb, R, 0, -.5, .6, 22)
     for x, yb in ((-X+.35, Y1-.45), (-X-.45, -.9)):
         with put(mb, x, yb, 0): barrel(mb, R, .29, .74)
     merge(mb, basket(R, .26, .26), -1.55, Y1-.55, 0); rope_coil(mb, R, -.95, Y1-.6, 0); rope_coil(mb, R, X+.45, -1.2, 0, .22)
     with put(mb, X+.32, .6, 0, 90): merge(mb, woodpile(R, 1.5, 6), 0, 0, 0)
-    for x, h in ((-.55, 2.0), (-.38, 1.7)):
+    with tint(mb, '#A8703F'): [plank(mb, R, (X+.29, .6, z), (.04, 1.55, .27), long=1) for z in (.15, .45, .75)]
+    for x, h in ((-.20, 2.0), (-.02, 1.7)):
         with tint(mb, '#D9A864'): lay(mb, R, Vector((x, Y1-.45, .02)), Vector((x+.05, Y1-.05, h)), .15, .035, Vector((1, 0, 0)))
+    lamplight(mb, 0, ((-1.22, Y0, 1.9), (1.24, Y0, 1.9), (xc, Y1-.2, 1.6), (1.3, Y1-.5, 1.7)), 1.45, .95)
+    curved_roof(mb, R, f, 3, .32, moss=.75, rafters=7); curved_roof(mb, R, g, 3, .34, moss=.7)
+    horn_ridge(mb, R, f, .52, .50, .15); ridge_moss(mb, R, f, g, 2*X+1.4)
+    for u, sg in ((0, -1), (1, 1)): [scroll_beam(mb, R, [h(u, v)+Vector((sg*.08, 0, .01)) for v in (.97, .66, .36, .12, 0)], (0, s_, 0), .115, .17) for h, s_ in ((f, -1), (g, 1))]
     axe(mb, R, (-X-.25, -1.62, .62), 200, -18); bark_log(mb, R, (-X-.35, -1.62, -.15), (-X-.35, -1.62, .60), .26, .23, seg=2); mound(mb, R, .9, -.3, 1.1, .8, .05)
     for x, y in ((-X-.1, Y0-.35), (X+.2, Y0-.2), (X+.3, Y1+.3), (-X-.3, Y1+.2)): fern(mb, R, x, y, 0, .5)
-    return mb, [((x-.14, Y0-.14, 0), (x+.14, Y0+.14, zF)) for x in (-X, 0, X)]+[((-X-.1, Y1-.12, 0), (X+.1, Y1+.12, zF)), ((.2, Y1-1.05, 0), (2.3, Y1-.1, .9)), ((X+.3, -.2, 0), (X+1., 1.4, .95)), ((-X-.75, -1.9, 0), (-X-.1, -.6, .75)), ((-X-.6, Y0-.8, zF-.25), (X+.6, 0, zF), zF-.25, zR), ((-X-.6, 0, zF-.25), (X+.6, Y1+.6, zF), zR, zF-.25)]
+    return mb, [((x-.14, Y0-.14, 0), (x+.14, Y0+.14, zF)) for x in (-X, 0, X)]+[((-X-.1, Y1-.12, 0), (X+.1, Y1+.12, zF)), ((.2, Y1-1.05, 0), (2.3, Y1-.1, .9)), ((X+.3, -.2, 0), (X+1., 1.4, .95)), ((-X-.75, -1.9, 0), (-X-.1, -.6, .75)), ((-X-.6, Y0-.8, zF-.25), (X+.6, 0, zF), zF-.25, 3.65), ((-X-.6, 0, zF-.25), (X+.6, Y1+.6, zF), 3.65, zF-.25)]
 def forest_crane(R):
     """Gru a mano: palo con braccio e puntone, puleggia, rete di corda con i ceppi, argano a manovella."""
     mb = MB(); H = 4.7; A = 2.5
@@ -461,6 +479,146 @@ def forest_fire_ring(R):
     bx = [((-.9, -.9, 0), (.9, .9, .3))]
     for a, L in ((200, 1.9), (320, 1.7), (80, 1.8)): bx.append(((-L/2, -2.29, 0), (L/2, -1.81, .42), 'rot', a+90))
     return mb, bx
+# ---- tetti curvi e facciate calde delle quattro case (tavola 02-cedar-boscaioli)
+TEAL_CD = '#62AEAC'; RED_CD = '#C2734E'; BEAM_CD = '#B87A50'
+ROOF_CD = ('#55482F', '#464529', '#624C33', '#3E4129', '#6A5236', '#4D4E2E', '#5A432E', '#434729')
+@contextmanager
+def red_wood(col=RED_CD):
+    """Dentro il blocco le pareti di tronchi (log_wall, log_box) prendono il rosso caldo della tavola."""
+    global RED
+    old, RED = RED, col
+    try: yield
+    finally: RED = old
+def swoop(X, y0, z0, y1, z1, p=1.6, sag=.10, ends=.34, tip=.10, lift=.07):
+    """Falda f(u, v) dalla gronda (v = 0) al colmo (v = 1): ripida in alto e dolce in basso, colmo insellato che risale alle due estremita', gronda girata all'insu'."""
+    def f(u, v):
+        k = abs(2*u-1); e = max(0, 1-v/.22); return Vector((lerp(-X, X, u), lerp(y0, y1, v), lerp(z0, z1, v**p)+(ends*k**3.2-sag*(1-k*k))*v**1.5+tip*k**5*(1-v)**2+lift*e*e))
+    return f
+def swoop_n(f, u, v):
+    u, v, e = min(.99, max(.01, u)), min(.99, max(.01, v)), .01; n = (f(u+e, v)-f(u-e, v)).cross(f(u, v+e)-f(u, v-e)).normalized(); return n if n.z > 0 else -n
+def curved_roof(mb, R, f, rows=4, wide=.27, t=.075, first=.62, moss=1., rafters=0):
+    """Falda curva di assi scure lunghe, una per una: ogni fila sormonta quella sotto con testa spessa e in ombra dietro, gronda sfrangiata, muschio solo a chiazze in gronda.
+    first = lunghezza della fila di gronda rispetto alle altre; rafters = puntoni che sporgono sotto la gronda."""
+    W = (f(1, 0)-f(0, 0)).length; n = max(4, round(W/L3(wide, wide*1.75, wide*3.4))); K = rows if C.lod < 2 else min(rows, 3); q = [first]+[1.]*(K-1); V = [sum(q[:k])/sum(q) for k in range(K+1)]
+    for fl, o_, sh in ((0, -.035, .30), (1, -.105, 1.)):                                             # tavolato: sopra chiude le fessure, sotto si vede dal portico
+        g = lambda u, v, o_=o_: f(u, v)+swoop_n(f, u, v)*o_; b = (g(.6, .5)-g(.4, .5)).cross(g(.5, .6)-g(.5, .4)).z < 0; sheet(mb, g, L3(14, 9, 6), L3(8, 5, 4), W_NAT[1], sh*.78, lambda u, v: (tri_wave(u*3), tri_wave(v*2)), flip=b != bool(fl))
+    ou = lambda u: (f(u, 0)-f(u, .05)).normalized(); fa = lambda u, v: f(u, 0)+ou(u)*.012+swoop_n(f, u, 0)*lerp(-.15, .075, v); b = (fa(.6, .5)-fa(.4, .5)).cross(fa(.5, 1)-fa(.5, 0)).dot(ou(.5)) < 0
+    with tint(mb, '#8A5A3C'): sheet(mb, fa, L3(14, 9, 6), 1, W_PAINT[0], .85, lambda u, v: (tri_wave(u*W/2.2), .1+.3*v), flip=b)   # asse di gronda che chiude il tavolato
+    o = getattr(mb, 't', None)
+    for k in range(K):
+        S_ = L3((0, .45, .86, 1.), (0, .88, 1.), (0, 1.)); top = k == K-1
+        for i in range(n):
+            r = R.choice(W_PAINT); mb.t = hx(R.choice(ROOF_CD)); du = .5/n*R.uniform(.90, .985); uc = (i+.5)/n+R.uniform(-.04, .04)/n; sl = (R.uniform(.03, .20) if R.random() < .8 else R.uniform(.18, .27)) if k == 0 else R.uniform(-.03, .11); L_ = (f(uc, V[k+1])-f(uc, V[k])).length
+            v0, v1 = V[k], min(1., V[k+1]+.035); h0 = (.115 if k else .075)+R.uniform(0, .028); e = R.uniform(.80, 1.10); u0, w0 = R.uniform(0, .4), R.uniform(0, .45); vs, us, cs = [], [], []; J = len(S_)
+            if k: v0 -= sl/L_*(V[k+1]-V[k])
+            for j, s_ in enumerate(S_):
+                v = lerp(v0, v1, s_); vv = max(0, v); a, b = f(max(0, uc-du), vv), f(min(1, uc+du), vv); N = swoop_n(f, uc, vv); d = (f(uc, 0)-f(uc, .05)).normalized()*(sl if k == 0 and j == 0 else 0); h = lerp(h0, .022, s_); a, b = a+d+N*h, b+d+N*h; ed = (b-a)*.10; c = (1.10, 1., .92, .26)[j] if J == 4 else (1.06, .92, .28)[j] if J == 3 else (1.05, .62)[j]
+                if top and j == J-1: c = .75
+                P_ = [a-N*t, a-N*.012, a+ed, b-ed, b-N*.012, b-N*t] if C.lod == 0 else [a-N*t, a, b, b-N*t]; D = (.34, .62, 1., 1., .62, .34) if C.lod == 0 else (.45, .95, 1., .45)
+                vs += P_; cs += [e*c*q_ for q_ in D]; us += [uv(r, u0+s_*L_/2.4, w0+.5*x) for x in ((0, .05, .1, .9, .95, 1) if C.lod == 0 else (0, .05, .95, 1))]
+            m = len(vs)//J; F = [(j*m+x, j*m+x+1, (j+1)*m+x+1, (j+1)*m+x) for j in range(J-1) for x in range(m-1)]
+            if k == 0 and C.lod < 2: F += [(m-1, 0, m, 2*m-1)]                                        # la gronda sporge: si vede da sotto
+            mid = F[(m-1)//2]; nn = (vs[mid[1]]-vs[mid[0]]).cross(vs[mid[2]]-vs[mid[0]]); up = nn.dot(swoop_n(f, uc, max(0, V[k]))) > 0; F = F if up else [g_[::-1] for g_ in F]; mb.add(vs, F, us, cs, smooth=False)
+            B = vs[:m]; mb.add(B, [tuple(range(m))[::-1] if up else tuple(range(m))], [uv(ENDS[0], .35+.05*x, .3+.3*(x in (0, m-1))) for x in range(m)], [e*(.95 if 0 < x < m-1 else .55) for x in range(m)], smooth=False)
+    mb.t = o
+    if rafters and not C.lod:
+        with tint(mb, BEAM_CD):
+            for i in range(rafters): u = (i+.5)/rafters; log(mb, R, f(u, .02)+swoop_n(f, u, .02)*-.17+(f(u, 0)-f(u, .1)).normalized()*.05, f(u, .20)-swoop_n(f, u, .20)*.17, .055, .05, wob=.12, seg=1, ends=(1, 0))
+    if moss:
+        L_ = (f(.5, 1)-f(.5, 0)).length
+        def at(x, y):                                                                              # sotto la gronda il muschio pende
+            u, v = min(1, max(0, x/W)), y/L_
+            if v >= 0: N = swoop_n(f, u, v); return f(u, v)+N*(.10 if v < .97 else .07), N
+            N = swoop_n(f, u, 0); out = (f(u, 0)-f(u, .06)).normalized(); return f(u, 0)+N*.09+out*(.20+.05*min(1, -y*6))+Vector((0, 0, min(0, (y+.12)*.8))), (N+out*1.2).normalized()
+        x = R.uniform(.2, .7)
+        while x < W-.15:
+            a = R.uniform(.28, .80); roof_moss(mb, R, at, x, R.uniform(.04, .16), a, R.uniform(.14, .27), .075); x += a+R.uniform(.35, 1.5)/moss
+        for _ in range(L3(round(W*L_*.13*moss), round(W*L_*.08*moss), 1)): k = R.randrange(1, K) if K > 1 else 0; roof_moss(mb, R, at, R.uniform(.4, W-.4), V[k]*L_+R.uniform(-.02, .12), R.uniform(.22, .55), R.uniform(.10, .22), .05)
+def roof_moss(mb, R, at, x0, y0, a, b, h):
+    """Chiazza di muschio posata su at(x, y) -> (punto, normale), in metri: gobba bassa dal bordo irregolare, chiara in cima, con ciuffi d'erba."""
+    n, m = L3(17, 8, 5), L3(3, 2, 1); sd = R.uniform(0, 90); rs = S_PAINT[R.choice((0, 3, 4, 7))]; o = getattr(mb, 't', None); mb.t = None; dk, md, lt = hx('#2C381A'), hx('#5C7030'), hx('#A2A648'); vs, us, cs = [], [], []; g_ = R.uniform(.8, 1.1)
+    def put_(x, y, t):
+        p, N = at(x, y); l = .5+.5*n3((x*3.5, y*3.5, sd), 1.); vs.append(p+N*((h*(1-t**2.6)*(.65+.7*l)) if t < 1 else -.035)); us.append(uv(rs, tri_wave(x/.7), tri_wave(y/.7))); g = max(0, min(1, 1.05-.75*t**1.6+.5*(l-.5))); cs.append(tuple(g_*lerp(*(q[:2] if g < .5 else q[1:]), g*2 if g < .5 else g*2-1) for q in zip(dk, md, lt)))
+    put_(x0, y0, 0)
+    for j in range(1, m+1):
+        for i in range(n): w = 2*math.pi*i/n; t = j/m; k = t*(1+.60*n3((math.cos(w)*1.3, math.sin(w)*1.3, sd), 1.)+.42*t*n3((math.cos(w)*4, math.sin(w)*4, sd+5), 1.)); put_(x0+a*k*math.cos(w), y0+b*k*math.sin(w), t)
+    F = [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+(j-1)*n+i, 1+j*n+i, 1+j*n+(i+1) % n, 1+(j-1)*n+(i+1) % n) for j in range(1, m) for i in range(n)]
+    s_ = sum(((vs[g[1]]-vs[g[0]]).cross(vs[g[2]]-vs[g[0]]) for g in F[:n]), Vector()); F = F if s_.dot(at(x0, y0)[1]) > 0 else [g[::-1] for g in F]; mb.add(vs, F, us, cs); mb.t = o
+    for _ in range(L3(round(8+26*a), 3, 0)): p = vs[R.randrange(0, 1+n*(m-1))]; blade(mb, R, (p.x, p.y, p.z-.015), R.uniform(.05, .15), L3(.02, .04, .09), R.uniform(.3, 1.3), R.uniform(0, 6.28), 2, R.uniform(.5, .85))
+def ridge_moss(mb, R, f, g, W, keep=.62):
+    """Muschio a cavallo del colmo tra la falda davanti f e quella dietro g, a tratti: il legno resta scoperto in mezzo."""
+    Lf, Lg = (f(.5, 1)-f(.5, 0)).length, (g(.5, 1)-g(.5, 0)).length
+    def at(x, y):
+        u = min(.97, max(.03, x/W)); s_, L_ = (f, Lf) if y < 0 else (g, Lg); uu = u if s_ is f else (1-u if (g(0, 0)-g(1, 0)).x > 0 else u); v = 1-min(.5, abs(y)/L_); N = swoop_n(s_, uu, v); N = (N*min(1, abs(y)/.18)+Vector((0, 0, 1))*max(0, 1-abs(y)/.18)).normalized(); return s_(uu, v)+N*.10, N
+    x = R.uniform(.5, .9)
+    while x < W-.5:
+        a = R.uniform(.30, .75)
+        if R.random() < keep: roof_moss(mb, R, at, x, R.uniform(-.14, .04), a, R.uniform(.20, .42), .075)
+        x += a*1.2
+def gable_back(mb, x, z0, zt, y0, y1, sg):
+    """Fodera scura dietro le assi di un timpano (piano x, da z0 alla curva zt(y)): tra un'asse e l'altra non passa il cielo."""
+    m = L3(10, 6, 4); Q = [lerp(y0, y1, i/m) for i in range(m+1)]; F = [(i, i+1, m+2+i, m+1+i) for i in range(m)]
+    with tint(mb, '#4A2A20'): mb.add([(x, q, z0) for q in Q]+[(x, q, max(z0+.01, zt(q))) for q in Q], F if sg > 0 else [f[::-1] for f in F], [uv(W_NAT[0], .2+.02*i, .4) for i in range(2*m+2)], [.62]*(2*m+2), smooth=False)
+def scroll_beam(mb, R, P_, d, r=.13, k=.20, col=BEAM_CD):
+    """Trave lungo i punti P_ con la testa arricciata: in fondo prosegue verso d e si avvolge all'insu' in un ricciolo scolpito."""
+    P_ = [Vector(p) for p in P_]; d = Vector(d).normalized(); up = Vector((0, 0, 1)); e = P_[-1]; c = e+d*k*.55+up*k; Q = [c+(d*math.sin(a)-up*math.cos(a))*k*lerp(1., .42, a/5.2) for a in ((.3, 1.2, 2.2, 3.3, 4.4, 5.2) if C.lod < 2 else (.5, 1.8, 3.2))]
+    root(mb, R, P_+Q, r, r*.62, col, .10)
+def horn_ridge(mb, R, f, out=.55, rise=.62, r=.16, col=BEAM_CD, dz=.10):
+    """Trave di colmo che segue l'insellatura di f(u, 1) e prosegue alle due estremita' in un corno grosso, con la testa scolpita a becco."""
+    dz -= .06*(C.lod == 2)
+    for sg in (-1, 1):
+        P_ = [f(.5+sg*t*.5, 1)+Vector((0, 0, dz)) for t in ((-.02, .35, .65, .88, 1.) if C.lod < 2 else (-.02, .6, 1.))]; e = P_[-1]; X_ = Vector((sg, 0, 0)); up = Vector((0, 0, 1)); q = [e+X_*out*.45+up*rise*.16, e+X_*out*.85+up*rise*.52, e+X_*out*.92+up*rise*.86, e+X_*out*.62+up*rise]
+        root(mb, R, P_+q, r, r*.62, col, .12)
+        if C.lod < 2: root(mb, R, [e+X_*out*.55+up*rise*.18, e+X_*out*.98+up*rise*.18, e+X_*out*1.12+up*rise*.40], r*.62, r*.36, col, .10)   # dente sotto il corno
+    if C.lod < 2:                                                                                  # legatura di corda dove i due tronchi del colmo si incontrano
+        c = f(.5, 1)+Vector((0, 0, dz)); cord(mb, [c+Vector((-.13+.26*i/L3(40, 12, 1), math.cos(i*2*math.pi/L3(10, 6, 1))*(r+.035), math.sin(i*2*math.pi/L3(10, 6, 1))*(r+.035))) for i in range(L3(41, 13, 2))], .032)
+def lamplight(mb, v0, L, r=1.5, k=1.):
+    """Luce di lanterne e finestre dipinta nei colori: schiarisce e scalda i vertici da v0 in poi attorno ai punti L."""
+    L = [mb.M @ Vector(p) for p in L]
+    for i in range(v0, len(mb.v)):
+        p = mb.v[i]; g = k*min(1.15, sum(math.exp(-(p-l).length_squared/(r*r)) for l in L)); c = mb.c[i]; mb.c[i] = (min(1.5, c[0]*(1+1.05*g)), min(1.4, c[1]*(1+.72*g)), min(1.3, c[2]*(1+.28*g)))
+def porch_lantern(mb, R, x, y, z, drop=.30, s=1.):
+    """Lanterna grande a gabbia appesa con un gancio alla trave: z = sotto della trave."""
+    zt = z-drop; b = .115*s; h = .30*s
+    with tint(mb, '#3E342C'): log(mb, R, (x, y, z+.06), (x, y, zt), .014, wob=.02, seg=1, ends=(0, 0))
+    with put(mb, x, y, zt-h-.10*s):
+        mb.t, o = hx('#F6B04E'), getattr(mb, 't', None); lathe(mb, [(b*.72, .03*s, 1.), (b*.80, h*.5, 1.1), (b*.62, h, 1.)], FIRE, n=L3(8, 6, 4)); mb.t = o
+        lathe(mb, [(0, -.03*s, .7), (b*1.12, -.02*s, .8), (b*1.12, .035*s, 1.)], IRON, n=L3(8, 6, 4)); lathe(mb, [(b*1.25, h-.01*s, .8), (b*1.1, h+.03*s, 1.), (b*.34, h+.11*s, 1.1), (0, h+.13*s, 1.)], IRON, n=L3(8, 6, 4))
+        if C.lod == 0: [log(mb, R, (b*.98*math.cos(a), b*.98*math.sin(a), 0), (b*.98*math.cos(a), b*.98*math.sin(a), h), .010, wob=.02, seg=1, ends=(0, 0)) for a in (math.pi*(j/2+.25) for j in range(4))]
+def teal_leaf(mb, R, x0, w, h, hinge=-1, brace=True, col=TEAL_CD, y=0.):
+    """Anta di assi verde acqua da x0 a x0+w, faccia verso -Y: due traverse, saetta e bandelle di ferro dal lato dei cardini."""
+    k = L3(max(3, round(w/.16)), 2 if w < .6 else 3, 1)
+    with tint(mb, col):
+        for i in range(k): plank(mb, R, (x0+(i+.5)*w/k, y, h/2+R.uniform(-.006, .006)), (w/k-.012, .045, h), long=2, bev=.008)
+        if C.lod == 2: return
+        for z in (h*.17, h*.80): plank(mb, R, (x0+w/2, y-.038, z), (w*.96, .034, max(.07, h*.055)), bev=.006)
+        if brace and C.lod == 0: a, b = Vector((x0+(.10 if hinge < 0 else .90)*w, y-.036, h*.21)), Vector((x0+(.90 if hinge < 0 else .10)*w, y-.036, h*.76)); lay(mb, R, a, b, max(.06, w*.11), .030, Vector((1, 0, 0)), .005)
+    if C.lod == 0:
+        o, mb.t = getattr(mb, 't', None), None; e = x0+.01 if hinge < 0 else x0+w-.01; [iron_strap(mb, e, e-hinge*w*.74, z, y-.058, max(.035, min(.07, h*.034)), 3) for z in (h*.17, h*.80)]; mb.t = o
+def teal_door(mb, R, w=.96, h=1.98, peep=True):
+    """Porta chiusa a filo muro, fatta tutta di geometria del corpo: anta verde acqua con bandelle, anello, spioncino acceso e soglia. Centrata in x = 0, piano y = 0."""
+    opening(mb, w+.5, h+.35); quad(mb, [(-w/2-.12, .06, -.02), (w/2+.12, .06, -.02), (w/2+.12, .06, h+.12), (-w/2-.12, .06, h+.12)], PLASTER, (.10, .07, .05))
+    teal_leaf(mb, R, -w/2, w, h, -1, y=-.03)
+    if peep:                                                                                       # finestrella accesa con la croce di ferro
+        z = h*.56; s_ = .12
+        with tint(mb, '#8E5A3E'): plank(mb, R, (0, -.075, z+s_), (s_*2+.10, .05, s_*2+.10), bev=.01)
+        o, mb.t = getattr(mb, 't', None), hx('#F2B04E'); quad(mb, [(-s_, -.103, z), (s_, -.103, z), (s_, -.103, z+2*s_), (-s_, -.103, z+2*s_)], LITC, 1., [(.4, .3), (.8, .3), (.9, .6), (.5, .6)]); mb.t = o
+        if C.lod == 0:
+            with tint(mb, '#3A3430'): plank(mb, R, (0, -.108, z+s_), (.022, .014, 2*s_), long=2, bev=.002); plank(mb, R, (0, -.109, z+s_), (2*s_, .014, .022), bev=.002)
+    if C.lod < 2:
+        with put(mb, w*.36, -.075, h*.44, 0, 90): lathe(mb, [(.05, 0, .8), (.065, .012, 1.2), (.03, .026, .9), (0, .03, .9)], IRON, n=8)
+        with put(mb, 0, -.30, 0, 0, -90): stone(mb, R, -w*.60, -.30, w*1.2, .58, .10)
+def teal_window(mb, R, x, y, z, w, h, sw=.40, open_=16, frame='#9A5A3A'):
+    """Finestra accesa con davanzale e due imposte verde acqua spalancate contro il muro, ognuna sui suoi cardini."""
+    with put(mb, x, y, z):
+        win(mb, R, w, h, frame=frame, lit=True)
+        with tint(mb, frame): plank(mb, R, (0, -.11, -.05), (w+.26, .22, .08))
+        for sg in (-1, 1):
+            with put(mb, sg*(w/2+.055), -.09, -.01, -sg*open_): teal_leaf(mb, R, 0 if sg > 0 else -sw, sw, h+.05, -sg)
+def log_bench(mb, R, x, y, z, w=1.6, h=.46):
+    """Panca: mezzo tronco spianato su due ceppi."""
+    with tint(mb, '#C07A48'): plank(mb, R, (x, y, z+h-.05), (w, .36, .10), bev=.02)
+    with tint(mb, BEAM_CD): [log(mb, R, (x+sg*(w/2-.24), y, z-.03), (x+sg*(w/2-.24), y, z+h-.09), .12, .11, wob=.1, seg=1) for sg in (-1, 1)]
 # ---- case di Cedar Deep
 RED = '#B05A3E'; TEAL = '#4E8F86'
 def log_wall(mb, R, x0, x1, y, H, r=.16, gaps=(), z0=0., over=.34):
@@ -488,47 +646,49 @@ def glow(mb, R, x, y, z, w, h, sill=True):
     with tint(mb, '#8E5A3E'):
         if sill: plank(mb, R, (x, y-.10, z-.05), (w+.30, .22, .08))
 def forest_gallery_house(R):
-    """Casa lunga di tronchi rossi con la galleria davanti: porte verde acqua, colmo a corna, tetto d'assi muschiate, basamento di pietra."""
-    mb = MB(); X, Y, H, r, F, G = 4.4, 2.2, 2.5, .165, .55, 1.75; zE, zR = F+H-.18, F+H+2.05; yf = -Y-G
+    """Casa della loggia: tronchi rossi su un basamento di pietra, galleria davanti con porte e imposte verde acqua, tetto curvo d'assi scure col colmo a corna."""
+    mb = MB(); X, Y, H, r, F, G = 4.4, 2.2, 2.5, .165, .55, 1.75; zE, zR = F+H-.18, F+H+2.30; yf = -Y-G
+    f = swoop(X+.90, yf-.55, zE-.12, 0, zR, 1.75, .16, .42, .12, .10); g = swoop(X+.90, Y+.65, zE+.14, 0, zR, 1.45, .16, .42, .10); roof = lambda q, u=.08: (f(u, 1-q/(yf-.55)) if q < 0 else g(u, 1-q/(Y+.65))).z
     with rough():                                                                                 # basamento
         for x, y, rz, w in ((-X-.25, yf-.05, 0, 2*X+.5), (X+.25, yf-.05, 90, 2*Y+G+.3), (X+.25, Y+.25, 180, 2*X+.5), (-X-.25, Y+.25, -90, 2*Y+G+.3)):
-            with put(mb, x, y, 0, rz), tint(mb, '#A7A5AC'): stone_wall(mb, R, w, F-.06, row=(.22, .32), wd=(.32, .75))
-    deck(mb, R, -X-.3, X+.3, yf-.12, -Y+.1, F, 'x'); d0, d1 = -2.5, 1.35
-    gaps = [(d-.56, d+.56, 0, F+2.12) for d in (d0, d1)]+[(-1.35, .25, F+.92, F+1.92), (2.35, 3.65, F+.92, F+1.92), (-4.02, -3.42, F+1.0, F+1.8)]
-    log_box(mb, R, X, Y, H, r, gaps, F); quad(mb, [(-X, -Y+.62, F), (X, -Y+.62, F), (X, -Y+.62, F+H), (-X, -Y+.62, F+H)], PLASTER, (.16, .10, .07))
+            with put(mb, x, y, 0, rz), tint(mb, '#B9B4B6'): stone_wall(mb, R, w, F-.06, row=(.22, .32), wd=(.32, .75))
+    v0 = len(mb.v); deck(mb, R, -X-.3, X+.3, yf-.12, -Y+.1, F, 'x'); d0, d1 = -2.5, 1.35; W_ = ((-1.22, .12, F+.92, F+1.92), (2.55, 3.55, F+.92, F+1.92), (-4.10, -3.60, F+1.0, F+1.8))
+    with red_wood(): log_box(mb, R, X, Y, H, r, [(d-.56, d+.56, 0, F+2.12) for d in (d0, d1)]+list(W_), F)
+    quad(mb, [(-X, -Y+.62, F), (X, -Y+.62, F), (X, -Y+.62, F+H), (-X, -Y+.62, F+H)], PLASTER, (.16, .10, .07))
+    quad(mb, [(-X-.28, -Y-.1, F-.04), (X+.28, -Y-.1, F-.04), (X+.28, Y+.28, F-.04), (-X-.28, Y+.28, F-.04)], PLASTER, (.20, .14, .10))
+    with tint(mb, '#A87850'):                                                                     # banchina di legno fra il basamento e i tronchi
+        plank(mb, R, (0, Y+.10, F-.01), (2*X+.62, .42, .10)); [plank(mb, R, (sg*(X+.10), 0, F-.01), (.42, 2*Y-.1, .10), long=1) for sg in (-1, 1)]
     for d in (d0, d1):
-        with put(mb, d, -Y-.10, F+.02): door(mb, R, .96, 1.98, arch=False, col=TEAL, stones=False, step=False)
-        with tint(mb, '#8E5038'): [log(mb, R, (d+sg*.57, -Y-.10, F), (d+sg*.57, -Y-.10, F+2.1), .085, wob=.14) for sg in (-1, 1)]; log(mb, R, (d-.72, -Y-.12, F+2.12), (d+.72, -Y-.12, F+2.12), .105, wob=.14)
-    for a, b in ((-1.35, .25), (2.35, 3.65), (-4.02, -3.42)): glow(mb, R, (a+b)/2, -Y-.12, F+.97, b-a-.16, .88 if b-a > 1 else .72)
+        with put(mb, d, -Y-.12, F+.02): teal_door(mb, R, .96, 1.98, d == d1)
+        with tint(mb, BEAM_CD): [log(mb, R, (d+sg*.60, -Y-.14, F), (d+sg*.60, -Y-.14, F+2.1), .10, wob=.14) for sg in (-1, 1)]; log(mb, R, (d-.78, -Y-.16, F+2.14), (d+.78, -Y-.16, F+2.14), .12, wob=.14)
+    for (a, b, c, e), sw in zip(W_, (.40, .40, .25)): teal_window(mb, R, (a+b)/2, -Y-.12, c+.05, b-a-.12, e-c-.12, sw)
     px = (-X-.05, -1.75, 0.55, 2.15, X+.05)
-    with tint(mb, RED):
-        for x in px: log(mb, R, (x, yf+.12, F-.1), (x, yf+.12, zE-.28), .155, .14, wob=.13)
+    with tint(mb, BEAM_CD):
+        for x in px: log(mb, R, (x, yf+.12, F-.1), (x, yf+.12, zE-.28), .165, .15, wob=.13)
         for x in px[1:-1]: [log(mb, R, (x, yf+.12, zE-.95), (x+sg*.55, yf+.12, zE-.34), .07, wob=.14, seg=2) for sg in (-1, 1)]
-        log(mb, R, (-X-.75, yf+.12, zE-.25), (X+.75, yf+.12, zE-.25), .15, wob=.1); [log(mb, R, (sg*(X+.05), yf-.05, zE-.27), (sg*(X+.05), -Y+.1, zE+.22), .10, wob=.12) for sg in (-1, 1)]
-    for sg in (-1, 1):                                                                            # timpani e colmo
-        with put(mb, sg*X, 0, 0, 90*sg): wall_boards(mb, R, -Y, Y, .02, F+H-.05, lambda x: zR-.22-(zR-F-H-.05)*abs(x)/Y, ('#A2553C', '#8E4A36', '#B4634A')); glow(mb, R, 0, -.06, F+H+.45, .55, .55)
-        horn(mb, R, Vector((sg*(X+.6), 0, zR+.02)), (sg, 0, 0), .17, 1.15)
-    with tint(mb, RED): log(mb, R, (-X-.65, 0, zR), (X+.65, 0, zR), .17, wob=.1)
-    y0 = yf-.55; z0 = zE-.32; f = lambda u, v: Vector((lerp(-X-.75, X+.75, u), lerp(y0, 0, v), lerp(z0, zR+.12, v**1.18)-.07*math.sin(math.pi*u))); plank_roof(mb, R, f, 2*X+1.5, 4, .34, 1.25)
-    g = lambda u, v: Vector((lerp(X+.75, -X-.75, u), lerp(Y+.65, 0, v), lerp(zE-.02, zR+.12, v**1.1)-.07*math.sin(math.pi*u))); plank_roof(mb, R, g, 2*X+1.5, 3, .34, 1.)
-    with tint(mb, RED):                                                                           # travi di bordo che finiscono arricciate
-        for sg in (-1, 1): [log(mb, R, f((sg+1)/2, i/3)+Vector((sg*.06, 0, .02)), f((sg+1)/2, (i+1)/3)+Vector((sg*.06, 0, .02)), .10, wob=.1, seg=1, ends=(0, 0)) for i in range(3)]
-    for sg in (-1, 1): p = f((sg+1)/2, 0)+Vector((sg*.06, 0, .02)); root(mb, R, [p+Vector((0, .2, .1)), p+Vector((0, -.12, -.06)), p+Vector((0, -.36, .02)), p+Vector((0, -.42, .24)), p+Vector((0, -.28, .34))], .11, .055, CEDAR, .15)
-    with put(mb, d1, 0, 0), tint(mb, '#A8A4A6'): steps_stone(mb, R, yf-.08, 1.5, 3, .18, .32)
+        log(mb, R, (-X-.75, yf+.12, zE-.25), (X+.75, yf+.12, zE-.25), .165, wob=.1); [log(mb, R, (sg*(X+.05), yf-.05, zE-.27), (sg*(X+.05), -Y+.1, zE+.18), .10, wob=.12) for sg in (-1, 1)]
+    for sg in (-1, 1):                                                                            # timpani d'assi sotto la curva del tetto
+        with put(mb, sg*X, 0, 0, 90*sg): wall_boards(mb, R, -Y-.05, Y+.05, .02, F+H-.05, lambda x, sg=sg: max(F+H+.02, roof(x*sg)-.14), ('#B5613F', '#A05338', '#C87450')); teal_window(mb, R, 0, -.06, F+H+.42, .60, .66, .30, 14)
+        gable_back(mb, sg*(X-.10), F+H-.05, lambda q: roof(q)-.15, -Y, Y, sg)
+        with put(mb, sg*X, 0, 0, 90*sg), tint(mb, BEAM_CD): log(mb, R, (-Y-.2, -.05, F+H+.02), (Y+.2, -.05, F+H+.02), .10, wob=.12)
+    with put(mb, d1, 0, 0), tint(mb, '#B4B0B2'): steps_stone(mb, R, yf-.08, 1.5, 3, .18, .32)
     for a, b in ((-X-.05, -1.75), (-1.75, .55), (2.15, X+.05)): rail(mb, R, (a, yf+.12, F), (b, yf+.12, F), .85)
-    if C.lod < 2:
-        for x in (-3.2, -2.95, -1.2, -.9, .1, 2.6, 2.9, 3.9): herbs(mb, R, x, zE-.38, y=yf+.16)
-        lantern(mb, R, -1.75, yf-.10, zE-.55); lantern(mb, R, .62, -Y-.45, zE-.1)
-    with put(mb, -.55, -Y-.42, F), tint(mb, '#A2673F'): plank(mb, R, (0, 0, .44), (1.5, .36, .07)); [plank(mb, R, (sg*.6, 0, .21), (.09, .32, .42), long=2) for sg in (-1, 1)]
-    with put(mb, 3.0, -Y-.05, F): merge(mb, woodpile(R, 1.15, 4), 0, 0, 0)
-    for x in (-3.75, X-.25):
+    if C.lod < 2: [herbs(mb, R, x, zE-.40, y=yf+.16) for x in (-3.55, -3.25, -1.25, .05, 2.65, 3.75, 4.05)]
+    lp = [(-2.95, yf+.12), (-.60, yf+.12), (3.20, yf+.12)]; [porch_lantern(mb, R, x, y, zE-.40, .16, 1.15) for x, y in lp]
+    log_bench(mb, R, -.55, -Y-.46, F+.03, 1.5, .44)
+    with put(mb, 3.05, -Y-.22, F): merge(mb, woodpile(R, 1.15, 4), 0, 0, 0)
+    for x in (-3.86, X-.25):
         with put(mb, x, -Y-.55, F): barrel(mb, R, .27, .68)
-    with put(mb, -X+1.0, .75, zR-1.6): round_chimney(mb, R, .36, 2.35)
-    with put(mb, X+.17, .2, F+1.5, 90): saw_blade(mb, 1.5, .15); 
+    with put(mb, X+.17, -.55, F+1.5, 90): saw_blade(mb, 1.5, .15)
+    lamplight(mb, v0, [(x, y+.05, zE-.75) for x, y in lp]+[((a+b)/2, -Y-.35, F+1.4) for a, b, *_ in W_]+[(d1, -Y-.5, F+1.5), (d0, -Y-.5, F+1.5)], 1.35, .72)
+    curved_roof(mb, R, f, 4, .28, moss=1.05, rafters=12); curved_roof(mb, R, g, 3, .28, moss=1., rafters=9)
+    horn_ridge(mb, R, f, .72, .72, .19); ridge_moss(mb, R, f, g, 2*X+1.8, .7)
+    for u, sg in ((0, -1), (1, 1)): [scroll_beam(mb, R, [h(u, v)+Vector((sg*.09, 0, .01)) for v in (.97, .70, .44, .20, .06, 0)], (0, s_, 0), .14, .22) for h, s_ in ((f, -1), (g, 1))]
+    with put(mb, -X+1.0, .75, zR-1.9), tint(mb, '#C4BEBC'): round_chimney(mb, R, .42, 2.60, .34)
     for x, y in ((-X-.5, yf), (X+.55, yf+.1), (-1.2, yf-.35), (3.1, yf-.35), (X+.5, 1.2), (-X-.5, 1.4), (-3.2, yf-.3)): fern(mb, R, x, y, 0, .55)
     moss_run(mb, R, lambda t: Vector((lerp(-X, X, t), yf-.16, F-.08-.2*((t*31) % 1))), 26, (.07, .17))
     b = [((-X-.2, -Y-.2, 0), (X+.2, Y+.2, F+H)), ((-X-.3, yf-.12, 0), (X+.3, -Y, F)), ((d1-.8, yf-1.15, -.2), (d1+.8, yf-.1, 0), 0., F)]+[((x-.16, yf-.04, F), (x+.16, yf+.28, zE)) for x in px]+[((a, yf+.06, F), (c, yf+.18, F+.9)) for a, c in ((-X-.05, -1.75), (-1.75, .55), (2.15, X+.05))]
-    return mb, b+[((-X-.75, y0, zE-.5), (X+.75, 0, zE), z0, zR+.1), ((-X-.75, 0, zE-.5), (X+.75, Y+.65, zE), zR+.1, zE)]
+    return mb, b+[((-X-.75, yf-.55, zE-.5), (X+.75, 0, zE), zE-.32, 5.20), ((-X-.75, 0, zE-.5), (X+.75, Y+.65, zE), 5.20, zE)]
 def forest_bell_house(R):
     """Casa alta col tetto a campana: base di pietra, piano di assi sporgente, due balconi, colmo e gronde a corna."""
     mb = MB(); X, Y, S = 1.95, 2.5, 2.85; X2, H2 = 2.2, 2.6; Z2 = S+.18; zT = Z2+H2; XE, zE, zR = 3.35, Z2+1.45, Z2+7.9; YF, YB = -Y-.95, Y+.7
@@ -650,44 +810,52 @@ def forest_ring_house(R):
     k = 14; rot = [((r-.15, -.52, 0), (r+.12, .52, H), 'rot', 360*i/k) for i in range(k)]
     return mb, rot+[((0, -.80, -.3), (rd, .80, 0), 'rot', 360*i/14) for i in range(14)]+[((rd-.16, -.42, 0), (rd-.04, .42, .98), 'rot', a+7) for a, b in zip(seg, seg[1:]) if a is not None and b is not None]
 def forest_cliff_house(R):
-    """Deposito di pietra addossato alla roccia: falda unica d'assi muschiate, porta verde acqua, legnaia coperta. La parete di roccia sta in +Y."""
-    mb = MB(); X, Y, H = 2.5, 1.5, 2.45; zB = 3.75; dx = .75
+    """Dispensa di pietra e legno addossata alla roccia: una sola falda curva d'assi scure, porta verde acqua, legnaia coperta. La parete di roccia sta in +Y."""
+    mb = MB(); X, Y, H = 2.5, 1.5, 2.45; zB = 3.95; dx = .75
+    f_ = swoop(3.76, -Y-1.2, 2.34, Y+.45, zB, 1.28, .07, .20, .10, .09); f = lambda u, v: f_(u, v)+Vector((-.525, 0, 0)); roof = lambda q: f(.5, (q+Y+1.2)/(2*Y+1.65)).z
     with rough():
         for x, y, rz, w, k in ((-X, -Y, 0, 2*X, 1), (X, -Y, 90, 2*Y, 0), (-X, Y, -90, 2*Y, 0)):
-            with put(mb, x, y, 0, rz), tint(mb, '#A3A2AC'): stone_wall(mb, R, w, H, hole=(X+dx-.60, X+dx+.60, -1, 2.12) if k else None, row=(.26, .42), wd=(.36, .85), d=.15)
+            with put(mb, x, y, 0, rz), tint(mb, '#B7B4BA'): stone_wall(mb, R, w, H, hole=(X+dx-.60, X+dx+.60, -1, 2.12) if k else None, row=(.26, .42), wd=(.36, .85), d=.15)
     for sg in (-1, 1):                                                                            # fianchi sopra la pietra
-        with put(mb, sg*X, 0, 0, 90*sg): wall_boards(mb, R, -Y, Y, 0, H-.05, (lambda x, sg=sg: lerp(H+.02, zB-.12, (x*sg+Y)/(2*Y))))
-    with put(mb, dx, -Y-.12, .02): door(mb, R, 1.02, 1.98, arch=False, col=TEAL, stones=False)
-    with put(mb, -.72, -Y-.16, 1.08): win(mb, R, .62, .66, lit=True)
-    with tint(mb, '#8E5038'):
-        for sg in (-1, 1): log(mb, R, (dx+sg*.62, -Y-.16, 0), (dx+sg*.62, -Y-.16, 2.12), .10, wob=.14)
-        log(mb, R, (dx-.85, -Y-.18, 2.16), (dx+.85, -Y-.18, 2.16), .13, wob=.14)
-        for x in (-X-1.25, -X+.05, X+.1): log(mb, R, (x, -Y-.72, -.4), (x, -Y-.72, H-.42), .13, .115, wob=.15)
-        log(mb, R, (-X-1.6, -Y-.72, H-.40), (X+.5, -Y-.72, H-.40), .13, wob=.12)
-        for x in (-X-1.25, X+.1): log(mb, R, (x, -Y-.95, H-.46), (x, Y+.1, zB-.36), .10, wob=.12)
-        log(mb, R, (-X-1.25, Y, -.3), (-X-1.25, Y, zB-.25), .12, wob=.14)
-    f = lambda u, v: Vector((lerp(-X-1.65, X+.6, u), lerp(-Y-1.2, Y+.45, v), lerp(H-.32, zB+.05, v)-.08*math.sin(math.pi*u))); plank_roof(mb, R, f, 2*X+2.25, 3, .36, 1.7)
-    for sg in (-1, 1): 
-        with tint(mb, '#8A5238'): u = (sg+1)/2; lay(mb, R, f(u, 0)+Vector((sg*.05, -.1, -.02)), f(u, 1)+Vector((sg*.05, 0, -.02)), .12, .22, Vector((1, 0, 0)), .02)
-        p = f(u, 0)+Vector((sg*.05, -.05, 0)); root(mb, R, [p+Vector((0, .15, 0)), p+Vector((0, -.18, -.03)), p+Vector((0, -.36, .12)), p+Vector((0, -.32, .34))], .12, .055, '#9A5A3C', .15)
-    for i in range(L3(20, 11, 6)):                                                                # roccia attorno e sopra
-        s_ = R.uniform(.6, 1.15); a = R.random(); x = R.choice((-X-1.75, X+.55))+R.uniform(-.15, .15) if i % 2 else lerp(-X-1.6, X+.6, a); y = R.uniform(.9, 1.9) if i % 2 else Y+.75; z = R.uniform(0, 2.9) if i % 2 else R.uniform(1.6, 3.7)
-        with tint(mb, R.choice(('#7E7A88', '#8A8590', '#6E6C7C', '#94909A'))): chunk(mb, R, (x, y, z), (s_*.75, s_*.7, s_*1.05))
-    for i in range(L3(11, 7, 4)):
-        k = L3(11, 7, 4)
-        with tint(mb, R.choice(('#7E7A88', '#8A8590', '#94909A'))): chunk(mb, R, (lerp(-X-1.6, X+.6, (i+.5)/k), Y+.85, 3.30+R.uniform(-.1, .2)), (4.5/k*1.5, .62, .75))
-    moss_run(mb, R, lambda t: Vector((lerp(-X-1.7, X+.6, t), Y+.62, 3.9+.2*math.sin(t*9))), 16, (.16, .34)); [fern(mb, R, x, Y+.55, 3.9, .6) for x in (-3.2, -1.2, .9, 2.4)]
+        with put(mb, sg*X, 0, 0, 90*sg): wall_boards(mb, R, -Y, Y, 0, H-.05, (lambda x, sg=sg: max(H+.02, roof(x*sg)-.12)), ('#B5613F', '#A05338', '#C87450'))
+        gable_back(mb, sg*(X-.05), H-.05, lambda q: roof(q)-.13, -Y, Y, sg)
+    quad(mb, [(X, Y, -.3), (-X, Y, -.3), (-X, Y, roof(Y)-.13), (X, Y, roof(Y)-.13)], PLASTER, (.20, .16, .14))   # fondo chiuso contro la roccia
+    wall_boards(mb, R, -X, X, -Y-.02, H-.05, roof(-Y)-.10, ('#B5613F', '#A05338', '#C87450'))
+    with put(mb, dx, -Y-.14, .02): teal_door(mb, R, 1.02, 1.98)
+    teal_window(mb, R, -.80, -Y-.16, 1.08, .62, .66, .32, 14)
+    with tint(mb, BEAM_CD):
+        for sg in (-1, 1): log(mb, R, (dx+sg*.63, -Y-.18, 0), (dx+sg*.63, -Y-.18, 2.12), .11, wob=.14)
+        log(mb, R, (dx-.88, -Y-.20, 2.16), (dx+.88, -Y-.20, 2.16), .14, wob=.14)
+        for x in (-X-1.25, -X+.05, X+.1): log(mb, R, (x, -Y-.72, -.4), (x, -Y-.72, H-.38), .14, .125, wob=.15)
+        log(mb, R, (-X-1.6, -Y-.72, H-.34), (X+.5, -Y-.72, H-.34), .14, wob=.12)
+        for x in (-X-1.25, X+.1): log(mb, R, (x, -Y-.95, roof(-Y-.95)-.24), (x, Y+.1, roof(Y+.1)-.26), .10, wob=.12)
+        log(mb, R, (-X-1.25, Y, -.3), (-X-1.25, Y, roof(Y)-.2), .12, wob=.14)
+        for sg in (-1, 1): log(mb, R, (-X+.05, -Y-.72, 1.55), (-X+.05+sg*.6, -Y-.72, H-.38), .065, wob=.12, seg=2)
+    for sg in (-1, 1):                                                                            # roccia: due spalle che partono da terra, e il ciglio dietro la falda
+        for i in range(L3(9, 6, 3)):
+            m = L3(3, 3, 1); j, k = i//m if m > 1 else i, i % m; s_ = R.uniform(1.0, 1.25)
+            with tint(mb, R.choice(('#6A6070', '#746A78', '#5E5566', '#7A707C'))): chunk(mb, R, (sg*(X+.72)-(.85 if sg < 0 else .32)+R.uniform(-.10, .10), Y+.95-.42*(k == 0)*(j < 2)+R.uniform(-.08, .08)+(k-1)*.35, .45+j*L3(1.15, 1.5, 1.2)), (s_, s_, s_*L3(1.5, 1.9, 1.3)), C.lod == 0)
+    for i in range(L3(10, 7, 3)):
+        k = L3(10, 7, 3)
+        for j in range(L3(4, 3, 2)):
+            q = 3.9/L3(4, 3, 2)
+            with tint(mb, R.choice(('#6A6070', '#746A78', '#7A707C'))): chunk(mb, R, (lerp(-X-1.4, X+.5, (i+.5)/k), Y+.95+R.uniform(-.05, .05), (j+.5)*q+R.uniform(-.1, .1)), (4.5/k*L3(1.7, 1.7, 1.75), .85, q*L3(1.45, 1.35, 1.2)), C.lod == 0, False)
     with put(mb, -X-.62, .55, 0): merge(mb, woodpile(R, 1.15, 12), 0, 0, 0)
     with put(mb, -X-.62, -.35, 0): merge(mb, woodpile(R, 1.15, 7), 0, 0, 0)
     for x, y, h in ((-1.55, -Y-.55, .78), (-1.0, -Y-.62, .6), (2.0, -Y-.5, .8)):
         with put(mb, x, y, 0): barrel(mb, R, .22+h*.11, h)
     with put(mb, 1.95, -Y-1.25, 0, 14): crate(mb, R, .58, .42)
-    if C.lod < 2: lantern(mb, R, dx+.95, -Y-.62, H-.42); [herbs(mb, R, x, H-.50, y=-Y-.68) for x in (-2.0, -1.7, -.35, -.1)]
-    for x, L in ((-.30, 1.8), (-.15, 1.5)):
-        with tint(mb, '#D9A864'): lay(mb, R, Vector((x, -Y-.50, .02)), Vector((x+.04, -Y-.20, L)), .15, .035, Vector((1, 0, 0)))
+    lp = ((-.72, -Y-.72), (dx+.98, -Y-.72)); [porch_lantern(mb, R, x, y, H-.46, .14, 1.05) for x, y in lp]
+    if C.lod < 2: [herbs(mb, R, x, H-.48, y=-Y-.68) for x in (-2.05, -1.75, -.18, .10, 2.2)]
+    for x, L in ((-.12, 1.8), (.02, 1.5)):
+        with tint(mb, '#D9A864'): lay(mb, R, Vector((x, -Y-.50, .02)), Vector((x+.04, -Y-.20, L)), .12, .035, Vector((1, 0, 0)))
+    lamplight(mb, 0, [(x, y+.15, H-.85) for x, y in lp]+[(-.8, -Y-.4, 1.4)], 1.35, .80)
+    curved_roof(mb, R, f, 4, .30, first=.8, moss=1.25, rafters=9); horn_ridge(mb, R, f, .30, .34, .13)
+    for u, sg in ((0, -1), (1, 1)): scroll_beam(mb, R, [f(u, v)+Vector((sg*.09, 0, .01)) for v in (1, .75, .5, .25, .08, 0)], (0, -1, 0), .13, .19)
+    moss_run(mb, R, lambda t: Vector((lerp(-X-1.7, X+.6, t), Y+.62, 3.98+.1*math.sin(t*9))), 16, (.16, .34)); [fern(mb, R, x, Y+.62, 4.0, .6) for x in (-3.2, -1.2, .9, 2.4)]
     axe(mb, R, (-X-.55, -Y-1.55, .56), 160, -14, .8); bark_log(mb, R, (-X-.55, -Y-1.55, -.15), (-X-.55, -Y-1.55, .54), .29, .26, seg=2); chips(mb, R, -X-.5, -Y-1.5, .9, 26)
     for x, y in ((-X-1.7, -Y-.6), (X+.5, -Y-.7), (X+.55, .1), (-X+.4, -Y-1.0)): fern(mb, R, x, y, 0, .5)
-    return mb, [((-X-.15, -Y-.15, 0), (X+.15, Y+.3, H)), ((-X-1.25, -.95, 0), (-X-.1, Y+.3, 1.9)), ((-X-1.65, Y+.3, 0), (X+.8, Y+1.2, 3.9)), ((-X-1.65, -Y-1.2, H-.6), (X+.6, Y+.45, H-.1), H-.3, zB+.1)]+[((x-.14, -Y-.86, 0), (x+.14, -Y-.58, H-.3)) for x in (-X-1.25, -X+.05, X+.1)]+[((-1.85, -Y-.9, 0), (-.7, -Y-.2, .75)), ((1.65, -Y-1.55, 0), (2.3, -Y-.2, .75))]
+    return mb, [((-X-.15, -Y-.15, 0), (X+.15, Y+.3, H)), ((-X-1.25, -.95, 0), (-X-.1, Y+.3, 1.9)), ((-X-1.65, Y+.3, 0), (X+.8, Y+1.2, 3.9)), ((-X-1.65, -Y-1.2, H-.6), (X+.6, Y+.45, H-.1), H-.3, 3.85)]+[((x-.14, -Y-.86, 0), (x+.14, -Y-.58, H-.3)) for x in (-X-1.25, -X+.05, X+.1)]+[((-1.85, -Y-.9, 0), (-.7, -Y-.2, .75)), ((1.65, -Y-1.55, 0), (2.3, -Y-.2, .75))]
 CEDAR_DEEP = {"forest_log_bridge": forest_log_bridge, "forest_rope_bridge_18": forest_rope_bridge(18., 1.4, 1.), "forest_root_stairs": forest_root_stairs, "forest_log_slide": forest_log_slide, "forest_trunk_ring": forest_trunk_ring, "forest_spiral_stair": forest_spiral_stair,
               "forest_tool_shed": forest_tool_shed, "forest_crane": forest_crane, "forest_saw_trestle": forest_saw_trestle, "forest_log_pile": forest_log_pile, "forest_log_giant": forest_log_giant, "forest_stump_axe": forest_stump_axe, "forest_fire_ring": forest_fire_ring,
               "forest_ring_house": forest_ring_house, "forest_bell_house": forest_bell_house, "forest_gallery_house": forest_gallery_house, "forest_cliff_house": forest_cliff_house}
