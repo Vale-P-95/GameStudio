@@ -156,7 +156,7 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 		levels.append(ThinMesh.of(levels[-1]))
 	var joined := ArrayMesh.new()
 	for part: String in ["bark", "leaves", "cut"]:
-		LodMesh.join(joined, levels, ends, part)
+		LodMesh.join(joined, levels, ends, part, true)
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
 			if joined.surface_get_material(last) == null:
@@ -237,6 +237,7 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
+	tree.set_instance_shader_parameter("plant_size", tree.scale.y)
 	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1))
 	return tree
 
@@ -251,6 +252,7 @@ static func _add_shadow(tree: MeshInstance3D, light: Mesh) -> void:
 	caster.mesh = light
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	caster.visibility_range_end = tree.visibility_range_end
+	caster.set_instance_shader_parameter("plant_size", tree.scale.y)
 	tree.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	tree.add_child(caster)
 

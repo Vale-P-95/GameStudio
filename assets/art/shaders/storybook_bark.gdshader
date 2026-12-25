@@ -7,6 +7,7 @@ shader_type spatial;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/gradual.gdshaderinc"
 
 group_uniforms surface;
 uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -46,6 +47,8 @@ varying vec3 v_world;
 varying vec3 v_up;
 
 void vertex() {
+	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
+			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_up = normalize(MODEL_NORMAL_MATRIX * NORMAL);

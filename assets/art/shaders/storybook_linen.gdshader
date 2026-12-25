@@ -7,6 +7,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/gradual.gdshaderinc"
 
 // Metres of swing one metre below the line at wind strength 1.
 uniform float amplitude : hint_range(0.0, 0.5) = 0.11;
@@ -27,6 +28,8 @@ float swing(vec3 world, float below, float time) {
 }
 
 void vertex() {
+	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
+			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 	cloth_pattern = floor(UV.x * 4.0);
 	float across = (fract(UV.x * 4.0) - 0.5) * 2.4;
 	float below = UV.y * 2.0;

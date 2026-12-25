@@ -47,6 +47,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Ombra del sole con metà letture | adattata | in uso | 0,6-1,4 ms in meno sul PC | [scheda](#ombra-del-sole-con-metà-letture) |
 | Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
 | Stesso punto di misura per i dettagli | inventata | in uso | le case non spariscono correndo | [scheda](#stesso-punto-di-misura-per-i-livelli-di-dettaglio) |
+| Passaggio graduale tra i modelli delle piante | inventata | in uso | i cespugli non cambiano più forma di colpo | [scheda](#passaggio-graduale-tra-i-modelli-delle-piante) |
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
@@ -92,6 +93,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Mappa dei costi | inventata | in uso | stessa misura per ogni terra | [scheda](#mappa-dei-costi) |
 | Lente dei costi | inventata | in uso | trova gli oggetti sprecati | [scheda](#lente-dei-costi) |
 | Camminata anti pop-in | inventata | in uso | ha trovato uno scatto ogni 0,4 s | [scheda](#camminata-anti-pop-in-popin_walk) |
+| Camminata che trova i cambi improvvisi, banco delle piante | inventata | in uso | ha indicato da sola il cespuglio segnalato da Valerio | [scheda](#passaggio-graduale-tra-i-modelli-delle-piante) |
 | Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
 | Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
@@ -167,6 +169,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** 55 pezzi su 82 avevano centri diversi di oltre 2 cm (PR 486).
 - **Limiti:** vale solo per chi lo chiama.
 - **Dove sta:** `src/levels/dressing/lod_bounds.gd`.
+
+### Passaggio graduale tra i modelli delle piante
+- **Origine:** inventata.
+- **Stato:** in uso in tutte le terre.
+- **Problema:** ogni pianta ha tre modelli, da quello pieno a quello leggero, e il cambio avveniva in un solo fotogramma. Il modello lontano copriva dal 20 al 70% in meno, quindi il cespuglio cambiava forma e densità (E-154).
+- **Come funziona:** ogni vertice porta scritto dove sta il centro del suo stelo e a quale distanza lo stelo nasce e muore. Tra 0,84 e 1,09 volte la distanza del cambio, gli steli del modello pieno si assottigliano fino a zero mentre crescono quelli del modello leggero, uno alla volta. Il motore cambia modello solo alla fine, quando ciò che toglie è già invisibile. I modelli lontani hanno foglie e steli più larghi, per coprire quanto quello pieno, e nessuno stelo scende sotto un punto dello schermo.
+- **Come si usa:** agisce da sola su cespugli, alberi ed erba sparsa. Un pezzo del kit è trattato da pianta se una parola del suo nome sta in `GradualLevels.PLANTS`. Uno shader nuovo per piante deve chiamare `gradual(...)` all'inizio di `vertex()`, altrimenti il pezzo torna al cambio di colpo. Se il modello lontano è troppo diverso, `"rebuild": [1, 2]` nel catalogo lo rifà diradando quello precedente.
+- **Controlli:** `tools/godot/walk_check.tscn` cammina in una terra e segnala i fotogrammi in cui una zona dell'immagine cambia di colpo; `tools/godot/gradual_stage.tscn` misura copertura e tono di ogni pianta mentre la telecamera si avvicina.
+- **Misurato:** cloud, camminata nelle Pianure di 90 fotogrammi: al fotogramma del salto segnalato le zone cambiate di colpo passano da 8 a 0; quelle che restano nella camminata sono pali in primo piano e muri a secco. Banco: Banco, copertura che cambia fra un passo e il successivo: alberello potato di Scrivenhold da 43 a 6%, salice del Floe da 34 a 16%, fiori di brina da 55 a 19%, lavanda di Narrows da 43 a 30%. Triangoli nella stessa vista: da 3,86 a 4,37 milioni (+13%), perché attorno al cambio si disegnano due modelli e sono spente le semplificazioni automatiche che toglievano foglie.
+- **Limiti:** durante il passaggio si disegnano due modelli insieme. Millisecondi sul PC non misurati. Il modello vicino di `forest_sword_fern_giant` ha pochissime foglie rispetto a quello medio e va esportato di nuovo. Persico, salicornia e bocca di leone cambiano ancora un po' di colore o altezza, senza salti.
+- **Dove sta:** `src/levels/dressing/gradual_levels.gd`, `lod_mesh.gd`, `thin_mesh.gd`, `assets/art/shaders/gradual.gdshaderinc`; test `tests/unit/levels/test_gradual_levels.gd`.
 
 ### Effetti preparati in caricamento
 - **Stato:** in uso.

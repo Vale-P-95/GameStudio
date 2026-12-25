@@ -22,6 +22,8 @@ Valgono per le terre esistenti e per quelle nuove. Il lavoro lo fa da solo `Draw
 3. **Pezzi unici**: origine al piede, al centro della pianta.
 4. **Livelli di dettaglio**: `visibility_range_begin` del successivo uguale all'`end` del precedente,
    con la stessa origine; usare `LodBounds.share` perché misurino dallo stesso punto.
+   Le piante fanno eccezione: i due livelli restano accesi insieme e passano stelo per stelo
+   (`GradualLevels`). Uno shader di piante chiama `gradual(...)` all'inizio di `vertex()`.
 5. **Celle di vegetazione**: non più larghe di 64 m.
 6. **Controllo**: `tools/godot/popin_walk.tscn` lungo un percorso della terra, filmato a 1080p
    (vedi `misure-prestazioni.md`), prima di unire.
