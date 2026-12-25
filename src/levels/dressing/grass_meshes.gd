@@ -1,7 +1,8 @@
 ## Patches of grass built in code: each mesh is about one square metre of mixed tufts, so a few
 ## thousand instances make a thick meadow. Vertex colour feeds storybook_grass.gdshader:
-## R = height along the blade, G = random per blade, B = ear of the seed heads. While LightInMatter
-## is on, A = edge of the blade a corner is on (0 or 1; 0.5 for all the rest).
+## R = height along the blade, G = random per blade, B = ear of the seed heads, A = edge of the
+## blade a corner is on: 0.5 in the middle and for all the rest, and each side of it as far as the
+## blade is wide there (see EDGE_SPAN), or 0 and 1 while LightInMatter is on.
 class_name GrassMeshes
 extends RefCounted
 
@@ -108,6 +109,8 @@ const GOLDEN := 2.39996
 const TOP_BY_MEAN := 2.7
 ## Blades of a tight bush that count against the light: the others stand right behind them.
 const BUSH_SHARE := 0.4
+## Half width (m) of a blade whose edges would be written as 0 and 1.
+const EDGE_SPAN := 0.07
 ## Ground a patch covers (m²): its tufts stand within 0.62 m of the middle.
 const PATCH_GROUND := 1.2
 
@@ -339,15 +342,17 @@ static func _add_blade(
 		var low := side * width * (1.0 - stops[i] * 0.45)
 		var high := side * width * (1.0 - stops[i + 1] * 0.45)
 		var tip := i == stops.size() - 2
-		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.0)
-		_vertex(surface, centres[i] + low, normal, stops[i], tone, 0.0, 1.0)
+		var from := _edge(low.length())
+		var to := _edge(high.length())
+		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.5 - from)
+		_vertex(surface, centres[i] + low, normal, stops[i], tone, 0.0, 0.5 + from)
 		if tip:
 			_vertex(surface, centres[i + 1], normal, stops[i + 1], tone, 0.0)
 			continue
-		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 1.0)
-		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.0)
-		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 1.0)
-		_vertex(surface, centres[i + 1] - high, normal, stops[i + 1], tone, 0.0, 0.0)
+		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 0.5 + to)
+		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.5 - from)
+		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 0.5 + to)
+		_vertex(surface, centres[i + 1] - high, normal, stops[i + 1], tone, 0.0, 0.5 - to)
 
 
 ## A thin stalk with a feathered head that nods to one side.
@@ -364,8 +369,8 @@ static func _add_ear(
 	var neck := foot + out * 0.07 + Vector3.UP * tall * 0.78
 	var normal := (Vector3.UP + out * 0.5).normalized()
 	var thin := 0.0035 * bold
-	_vertex(surface, foot - side * thin, normal, 0.0, tone, 0.0)
-	_vertex(surface, foot + side * thin, normal, 0.0, tone, 0.0)
+	_vertex(surface, foot - side * thin, normal, 0.0, tone, 0.0, 0.5 - _stalk_edge(thin))
+	_vertex(surface, foot + side * thin, normal, 0.0, tone, 0.0, 0.5 + _stalk_edge(thin))
 	_vertex(surface, neck, normal, 0.8, tone, 0.2)
 	var spikes := int(ear[2])
 	for i in spikes:
@@ -703,6 +708,16 @@ static func _add_petals(
 		_vertex(surface, wide + side * half, normal, 1.0, tone, 1.0)
 
 
+## How far from 0.5 the two edges of a blade are written, for its half width (m) there.
+static func _edge(half_width: float) -> float:
+	return 0.5 if LightInMatter.is_on() else minf(half_width / EDGE_SPAN, 1.0) * 0.5
+
+
+## The same for the stalk of an ear: LightInMatter leaves it out.
+static func _stalk_edge(half_width: float) -> float:
+	return 0.0 if LightInMatter.is_on() else _edge(half_width)
+
+
 static func _vertex(
 	surface: SurfaceTool,
 	at: Vector3,
@@ -712,6 +727,6 @@ static func _vertex(
 	ear: float,
 	edge := 0.5
 ) -> void:
-	surface.set_color(Color(height, tone, ear, edge if LightInMatter.is_on() else 1.0))
+	surface.set_color(Color(height, tone, ear, edge))
 	surface.set_normal(normal)
 	surface.add_vertex(at)
