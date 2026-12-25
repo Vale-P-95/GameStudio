@@ -18,12 +18,20 @@ def recess(mb, R, w, h, d=.30, k=1., z0=0., col='#A8865E', back=.55, ring='#E0CD
         for p, q in zip(P, P[1:]): quad(mb, [(p[0], 0, p[1]), (q[0], 0, q[1]), (q[0], d, q[1]), (p[0], d, p[1])], PLASTER, dark)
         quad(mb, [(-w/2, 0, z0), (w/2, 0, z0), (w/2, d, z0), (-w/2, d, z0)], PLASTER, dark)
     if trim: arch_ring(mb, R, w, h, k, max(z0, 0), ring, t, front)
+STONE_CLEAR = [S_PAINT[i] for i in (0, 2, 3, 6)]                                                    # le pietre dell'atlante senza righe orizzontali, che da vicino sembrano legno
+def arch_stone(mb, R, c, s, col, rot=None, bev=.018):
+    """Come box(), ma la faccia e' di pietra."""
+    global WOODS, ENDS
+    with tint(mb, col):
+        keep_ = WOODS, ENDS; WOODS = ENDS = STONE_CLEAR
+        try: plank(mb, R, c, s, rot, 0, bev)
+        finally: WOODS, ENDS = keep_
 def arch_ring(mb, R, w, h, k, z0, col, t=.13, front=-.10, step=.19, dep=.20):
     """Giro di conci attorno a un'apertura ad arco."""
     P = arch_pts(w+t, h+t/2, k, z0); cols = col if isinstance(col, (list, tuple)) else (col,)
     for p, q in zip(P, P[1:]):
         L = math.dist(p, q); n = max(1, round(L/step)); an = -math.atan2(q[1]-p[1], q[0]-p[0])
-        for j in range(n): e = R.uniform(.95, 1.); box(mb, R, (lerp(p[0], q[0], (j+.5)/n), front, lerp(p[1], q[1], (j+.5)/n)), (L/n+.004, dep*e, t*R.uniform(.95, 1.08)), R.choice(cols), 0, Matrix.Rotation(an, 4, 'Y'), .018)
+        for j in range(n): e = R.uniform(.95, 1.); arch_stone(mb, R, (lerp(p[0], q[0], (j+.5)/n), front, lerp(p[1], q[1], (j+.5)/n)), (L/n+.004, dep*e, t*R.uniform(.95, 1.08)), R.choice(cols), Matrix.Rotation(an, 4, 'Y'))
 def block_wall(mb, R, w, h, cols, holes=(), bw=.40, bh=.21, d=.03, top=None, back='#8E7A60', z0=0., x0=0.):
     """Parete di conci squadrati con aperture ad arco (x, z0, w, h, k) e cima top(x)."""
     sk = lambda u, v: any(v > z and in_arch(u-x, v-z, a, b, k, .05) for x, z, a, b, k in holes) or (top is not None and v > top(u)+.03); Q = lambda u, v: Vector((u, 0, v)); brick_skin(mb, R, Q, (x0, x0+w), (z0, z0+h), bw, bh, cols, d, reg=S_PAINT[0], skip=sk, back=None)

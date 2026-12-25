@@ -37,6 +37,8 @@ const ROOM_BEDS := {
 	"bell_": "tower",
 	"barn": "barn",
 	"mill": "mill",
+	"paper_shop": "mill",
+	"granary": "barn",
 	"bakery": "bakery",
 	"teahouse": "tea",
 	"tea_shop": "tea",

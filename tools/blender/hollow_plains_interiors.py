@@ -40,6 +40,7 @@ def clip(poly, bound):
 def tile(mb, R, poly, col, reg, z=0., bev=.018, h=.03, gap=.006, wood=False, var=.13):
     """Piastrella, lastra o asse di pavimento: bordo smussato e fuga scura."""
     if len(poly) < 3: return
+    if reg is S_PAINT: reg = [S_PAINT[i] for i in (0, 1, 2, 3, 5, 6)]                               # senza le due pietre a righe, che sembrano assi
     cx, cy = sum(p[0] for p in poly)/len(poly), sum(p[1] for p in poly)/len(poly); n = len(poly); rad = max(math.dist(p, (cx, cy)) for p in poly)
     if rad < .03: return
     def ring(ins, zz): return [Vector((cx+(p[0]-cx)*max(0, 1-ins/max(.02, math.dist(p, (cx, cy)))), cy+(p[1]-cy)*max(0, 1-ins/max(.02, math.dist(p, (cx, cy)))), zz)) for p in poly]
@@ -568,7 +569,7 @@ FURNITURE = {
 STEPS = sorted((f for f in os.listdir(HERE) if f.startswith("hollow_plains_interiors_") and f.endswith(".py")), key=lambda f: int(f[24:-3]))                      # stanze e revisioni, in ordine di numero
 for path in (*STEPS, "hollow_plains_interior_props.py", "hollow_plains_interior_space.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
 LOOK = dict(background='#f3e6cf', ambient='#b79cae', ambient_energy=.34, light_gain=.95, range_gain=1.15, sun=dict(color='#ffe2c0', energy=.12, rotation=[-55, 40, 0]))
-GAIN = dict(inn_common=1., floe_outpost_room=1.25, floe_ice_cellar=1.1)                                                                             # la sala della locanda ha gia' il suo lampadario
+GAIN = dict(inn_common=1., floe_outpost_room=1.25, floe_ice_cellar=1.1, gate_room=1.25, herbalist=1.4, potter=1.35, cd_root_hut=1.35)                                                                             # la sala della locanda ha gia' il suo lampadario
 def grade(rm):
     """Luce della stanza come nei concept: lanterne e fuoco dominano e fanno ombra, i riempimenti e la luce fredda restano sotto."""
     def key(l): r, g, b = (int(l['color'][i:i+2], 16)/255 for i in (1, 3, 5)); return 'cool' if b >= r else 'fire' if b < .52 and r > .95 else 'fill'
@@ -576,6 +577,7 @@ def grade(rm):
     for l in rm.lights:
         k = key(l); l['energy'] = round(l['energy']*dict(cool=.50, fire=1.45*GAIN.get(rm.name, 1.75), fill=.42)[k], 3); l['range'] = round(l['range']*dict(cool=.95, fire=1.0 if rm.name in GAIN else 1.35, fill=1.)[k], 2)
         if k == 'fire': c = [int(l['color'][i:i+2], 16) for i in (1, 3, 5)]; l['color'] = '#%02X%02X%02X' % tuple(round(lerp(u, v, .8)) for u, v in zip(c, (255, 198, 144)))
+    for g, q in ((g, q) for t in (TONE.get(rm.name),) if t for g, q in (*((w, t[0]) for w in GROUPS if w.startswith('Wall')), ('Ceiling', t[1]))): rm.g[g].c = [tuple(min(1.6, u*v) for u, v in zip(c, q)) for c in rm.g[g].c]
     rm.lights.sort(key=lambda l: (dict(fire=0, cool=1, fill=2)[key(l)], -l['energy']))
 def occlude(rm, reach=1.15, n=16, depth=.86):
     """Ombre di contatto e angoli scuri salvati nel colore dei vertici: raggi in semisfera su tutta la stanza."""

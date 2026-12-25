@@ -32,6 +32,20 @@ const CUTAWAY := {
 	"corner": ["WallFront", "WallRight", "Ceiling", "Lamps"],
 }
 
+## Rooms paved with stone or tiles: a part of the id is enough.
+const STONE_FLOORS: Array[String] = [
+	"cellar",
+	"undercroft",
+	"smithy",
+	"bell_base",
+	"ev_gate_room",
+	"windmill_base",
+	"ev_water_mill",
+	"ev_tea_shop",
+	"paper_shop",
+]
+## Share of the highlight a lamp leaves: more than this and waxed boards look wet.
+const LAMP_SHINE := 0.35
 ## Room built on _ready(). Leave empty to call build() by hand.
 @export var room_id: StringName
 ## Adds the soft interior WorldEnvironment and fill light. Turn off when the level has its own.
@@ -196,7 +210,7 @@ static func is_way_out(to: StringName) -> bool:
 
 ## Cellars and workshops with a fire are paved; the other rooms have boards.
 static func floor_of_room(id: StringName) -> String:
-	for word: String in ["cellar", "undercroft", "smithy", "bell_base", "gate_room"]:
+	for word: String in STONE_FLOORS:
 		if String(id).contains(word):
 			return "stone"
 	return "wood"
@@ -253,6 +267,7 @@ func _add_lights(lights: Array, look: Dictionary) -> void:
 		light.light_energy = float(entry["energy"]) * float(look.get("light_gain", 1.0))
 		light.omni_range = float(entry["range"]) * float(look.get("range_gain", 1.0))
 		light.omni_attenuation = 1.35
+		light.light_specular = LAMP_SHINE
 		light.shadow_enabled = i < shadow_lights
 		light.shadow_blur = 1.8
 		light.shadow_bias = 0.05
