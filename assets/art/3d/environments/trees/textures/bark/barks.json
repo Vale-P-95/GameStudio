@@ -59,6 +59,11 @@
  },
  "looks": {
   "cedar_giant": {
+   "weathering": [
+    0.74,
+    1.2,
+    1.3
+   ],
    "moss_patches": 0.85,
    "moss_color": "#46582C",
    "moss_amount": 0.62,
@@ -67,6 +72,11 @@
    "ink_pixels": 3.0
   },
   "cedar_column": {
+   "weathering": [
+    0.78,
+    1.15,
+    1.25
+   ],
    "moss_patches": 0.85,
    "moss_color": "#46582C",
    "moss_amount": 0.62,
@@ -236,6 +246,36 @@
    "moss_patches": 0.8,
    "moss_repeat": 2,
    "ink_pixels": 3.0
+  },
+  "pine_vales": {
+   "moss_amount": 0.15,
+   "moss_patches": 0.8,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "pine_coast": {
+   "moss_amount": 0.0,
+   "lichen_amount": 0.25,
+   "ink_pixels": 3.0
+  },
+  "driftwood": {
+   "moss_amount": 0.0,
+   "ink_pixels": 3.0,
+   "rime_amount": 0.7,
+   "rime_color": "#E4EEF4",
+   "ink_width": 0.06
+  },
+  "maple_gorge": {
+   "moss_amount": 0.2,
+   "moss_patches": 0.8,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "maple_bent": {
+   "moss_amount": 0.2,
+   "moss_patches": 0.8,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
   }
  },
  "lands": {
@@ -251,7 +291,11 @@
    "tree_cedar_b": "cedar_vales",
    "tree_cedar_wide_a": "cedar_vales",
    "tree_cedar_wide_b": "cedar_vales",
-   "tree_cedar_young_a": "cedar_vales_young"
+   "tree_cedar_young_a": "cedar_vales_young",
+   "tree_oak_a": "maple_gorge",
+   "tree_oak_b": "maple_gorge",
+   "tree_oak_small_a": "maple_gorge",
+   "tree_oak_bent_a": "maple_bent"
   }
  },
  "feet": {

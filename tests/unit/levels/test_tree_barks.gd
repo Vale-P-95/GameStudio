@@ -48,3 +48,19 @@ func test_a_land_gives_its_own_bark_to_a_shared_tree() -> void:
 	var there := TreeLibrary.mesh("tree_cedar_a", "cedar")
 	assert_object(here.surface_get_material(0)).is_not_same(there.surface_get_material(0))
 	assert_object(here.surface_get_material(1)).is_same(there.surface_get_material(1))
+
+
+func test_the_village_trees_wear_the_bark_of_their_land() -> void:
+	var barks := {
+		"mountain_cliff_pine": "pine_vales",
+		"coast_brim_pine": "pine_coast",
+		"floe_dead_tree": "driftwood",
+	}
+	for piece: String in barks:
+		var worn := TreeLibrary.bark_material(barks[piece])
+		for level in KitLibrary.LOD_SUFFIXES.size():
+			var tree := KitLibrary.mesh(piece, level)
+			var found := range(tree.get_surface_count()).any(
+				func(i: int) -> bool: return tree.surface_get_material(i) == worn
+			)
+			assert_bool(found).override_failure_message("%s %d" % [piece, level]).is_true()
