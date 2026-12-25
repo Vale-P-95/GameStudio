@@ -79,7 +79,7 @@ func _process(_delta: float) -> void:
 	elif arms != null:
 		var found := WeaponFindsData.weapon(arms.weapon_id)
 		values["name"] = tr(found.display_name) if found != null else ""
-		text = tr(WeaponFinds.prompt_key(arms)).format(values)
+		text = tr(arms.prompt_key()).format(values)
 	elif weapon_finds != null and weapon_finds.at_stall(_player):
 		text = tr("UI.HUD.OPEN_STALL").format(values)
 	elif spot != null:
@@ -156,7 +156,7 @@ func _take_weapon_with_gesture() -> bool:
 	var spot := weapon_finds.in_reach(_player) if weapon_finds != null else null
 	if spot == null:
 		return false
-	_gesture(spot.global_position, weapon_finds.take.bind(spot, _stores))
+	_gesture(spot.global_position, weapon_finds.take.bind(spot, _stores, catalog))
 	return true
 
 
@@ -290,9 +290,11 @@ func _build_collectibles() -> void:
 ## The weapons left in the world, the chests and the stall of this land.
 func _build_weapon_finds() -> void:
 	var land := WeaponFindsData.land_id(_world.layout_path)
-	if WeaponFindsData.land(land).is_empty():
+	var with_weapons := not WeaponFindsData.land(land).is_empty()
+	if not with_weapons and WeaponFindsData.containers(land).is_empty():
 		return
-	GameSession.arsenal.enter(land)
+	if with_weapons:
+		GameSession.arsenal.enter(land)
 	for spot in WeaponFinds.clearings(land):
 		_world.ground.clearings.append(spot)
 	weapon_finds = WeaponFinds.new()

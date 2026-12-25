@@ -9834,6 +9834,126 @@
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
+  },
+  {
+   "piece": "marsh_tether_stump",
+   "x": -544.7,
+   "y": 40.77,
+   "z": 381.3,
+   "yaw": 40,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_fallen_log2",
+   "x": -117.8,
+   "y": 0.34,
+   "z": 165.6,
+   "yaw": 25,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_stone_cairn",
+   "x": -343.4,
+   "y": 1.44,
+   "z": 146.7,
+   "yaw": 70,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_fallen_log2",
+   "x": -349.9,
+   "y": 0.23,
+   "z": -98.6,
+   "yaw": -50,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_stone_cairn",
+   "x": -452.6,
+   "y": 40.99,
+   "z": 391.7,
+   "yaw": 20,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_kit_mooring",
+   "x": 139.8,
+   "y": 0.1,
+   "z": 140.9,
+   "yaw": 30,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_stump_step",
+   "x": -214,
+   "y": 0.95,
+   "z": 60,
+   "yaw": 15,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_barrel_table",
+   "x": -227,
+   "y": 0.95,
+   "z": 108,
+   "yaw": 0,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_work_bench",
+   "x": -247,
+   "y": 0.95,
+   "z": 63,
+   "yaw": -20,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_stump_step",
+   "x": -459.6,
+   "y": 0.43,
+   "z": -212.6,
+   "yaw": 35,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
   }
  ]
 }
