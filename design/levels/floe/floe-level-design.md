@@ -77,3 +77,10 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-floe-2026-12-25
 - `extra_ice.py`: le lastre della banchisa si incastrano come un mosaico rotto e diradano al largo; restano aperti il canale delle barche e l'acqua sotto l'umiak.
 - `extra_faro.py`: il segnale di fuoco sulla rupe, e il campo ricomposto per funzioni (focolare, armi, slitte, pelli). Gli oggetti lasciano libera la rete di passi dei paesani (`floe_people.json`, `ways` e `links`): chi li sposta la ricontrolla con `village_life_shots.tscn -- floe <cartella> check`.
 - `crevasse.py`: il crepaccio di marea fra villaggio e piano alto (concept `floe-estensione-1-mappa.jpg`), in tre tratti ai piedi della rupe: z 51-97, 118-136 e 153-256. Si passa al campo del relitto e alla rampa sud. Le pareti scendono a picco nell'acqua gelata: chi cade torna sul ghiaccio, come dalla riva. `gen_layout.py` lo scava per ultimo e toglie i pezzi sparsi sul vuoto; `python3 crevasse.py` stampa i contorni per `bare` in `floe_dressing.json`, dove non cresce niente. Immagine: `production/qa/evidence/terreni/floe-crepaccio.jpg`.
+
+### Secondo giro: il primo piano del campo
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-2-floe-2026-12-25.jpg`.
+
+- `extra_vita.py`: gruppi con una funzione, vicino a chi li usa. Stenditoi fra il banco del pesce e la cucina; sosta delle slitte dove la strada entra nel campo, con finimenti e casse scaricate; umiak rovesciato a riparare sulla riva; legna e racchette davanti alle tende.
+- `gen_camp.py`, `tracks()`: le piste battute e le orme seguono i giri veri dei paesani. Se un giro cambia, si rilancia `gen_layout.py --install`.

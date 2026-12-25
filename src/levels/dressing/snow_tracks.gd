@@ -9,7 +9,7 @@ const SHADER := preload("res://assets/art/shaders/snow_print.gdshader")
 ## prints along the way, and distance from the middle of the way (m).
 const KINDS := {
 	"wolf": {"shape": 0, "size": Vector2(0.44, 0.50), "step": 0.72, "side": 0.24},
-	"boots": {"shape": 1, "size": Vector2(0.17, 0.36), "step": 0.62, "side": 0.13},
+	"boots": {"shape": 1, "size": Vector2(0.27, 0.50), "step": 0.66, "side": 0.17},
 	"sled": {"shape": 2, "size": Vector2(1.10, 1.04), "step": 1.0, "side": 0.0},
 }
 ## Over the ground, so the card never sinks in it (m).
