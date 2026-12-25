@@ -1,0 +1,12 @@
+{
+ "family": "narrows",
+ "tile_m": 3.2,
+ "depth_m": 0.12,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Scoglio di bassa marea indaco con alghe, pozze turchesi e balani bianchi",
+ "px": 2048,
+ "normal_match": 0.9,
+ "normal_steepness": 1.87
+}

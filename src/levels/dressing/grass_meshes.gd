@@ -1,6 +1,7 @@
 ## Patches of grass built in code: each mesh is about one square metre of mixed tufts, so a few
 ## thousand instances make a thick meadow. Vertex colour feeds storybook_grass.gdshader:
-## R = height along the blade, G = random per blade, B = ear of the seed heads.
+## R = height along the blade, G = random per blade, B = ear of the seed heads. While LightInMatter
+## is on, A = edge of the blade a corner is on (0 or 1; 0.5 for all the rest).
 class_name GrassMeshes
 extends RefCounted
 
@@ -93,6 +94,45 @@ const THINNER := [[18.0, 2, 1.4], [42.0, 5, 2.1]]
 ## Triangles under which a patch is left whole.
 const SMALL_PATCH := 90
 const GOLDEN := 2.39996
+## The top of a stand of blades against the mean height of their area: its blades thin out upwards
+## like exp(-3.35 height / top) (meadow_light.gdshaderinc). Fitted on the grass of the Plains.
+const TOP_BY_MEAN := 2.7
+## Blades of a tight bush that count against the light: the others stand right behind them.
+const BUSH_SHARE := 0.4
+## Ground a patch covers (m²): its tufts stand within 0.62 m of the middle.
+const PATCH_GROUND := 1.2
+
+## Stands already measured, by kind (see `stand`).
+static var _stands: Dictionary[String, Vector2] = {}
+
+
+## True for the kinds made of standing blades: those that shade each other like a meadow. Flowers,
+## ferns, moss, mushrooms and water lilies are not.
+static func is_blades(kind: String) -> bool:
+	return KINDS.has(kind) and not FERNS.has(kind)
+
+
+## What a patch of blades is for the light: height (m) of the top of its grass and square metres
+## of blade it puts before the light, at size 1. Zero for the kinds that are not blades.
+static func stand(kind: String) -> Vector2:
+	if not is_blades(kind):
+		return Vector2.ZERO
+	if not _stands.has(kind):
+		var arrays := patch(kind).surface_get_arrays(0)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var area := 0.0
+		var heights := 0.0
+		for t in range(0, index.size(), 3):
+			var a := points[index[t]]
+			var b := points[index[t + 1]]
+			var c := points[index[t + 2]]
+			var piece := (b - a).cross(c - a).length() * 0.5
+			area += piece
+			heights += piece * (a.y + b.y + c.y) / 3.0
+		var in_the_way := area * (BUSH_SHARE if BUSHES.has(kind) else 1.0)
+		_stands[kind] = Vector2(TOP_BY_MEAN * heights / area, in_the_way)
+	return _stands[kind]
 
 
 ## Mesh of a kind with its simpler version inside, when there is one (see SIMPLER).
@@ -216,15 +256,15 @@ static func _add_blade(
 		var low := side * width * (1.0 - stops[i] * 0.45)
 		var high := side * width * (1.0 - stops[i + 1] * 0.45)
 		var tip := i == stops.size() - 2
-		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0)
-		_vertex(surface, centres[i] + low, normal, stops[i], tone, 0.0)
+		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.0)
+		_vertex(surface, centres[i] + low, normal, stops[i], tone, 0.0, 1.0)
 		if tip:
 			_vertex(surface, centres[i + 1], normal, stops[i + 1], tone, 0.0)
 			continue
-		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0)
-		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0)
-		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0)
-		_vertex(surface, centres[i + 1] - high, normal, stops[i + 1], tone, 0.0)
+		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 1.0)
+		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.0)
+		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 1.0)
+		_vertex(surface, centres[i + 1] - high, normal, stops[i + 1], tone, 0.0, 0.0)
 
 
 ## A thin stalk with a feathered head that nods to one side.
@@ -581,8 +621,14 @@ static func _add_petals(
 
 
 static func _vertex(
-	surface: SurfaceTool, at: Vector3, normal: Vector3, height: float, tone: float, ear: float
+	surface: SurfaceTool,
+	at: Vector3,
+	normal: Vector3,
+	height: float,
+	tone: float,
+	ear: float,
+	edge := 0.5
 ) -> void:
-	surface.set_color(Color(height, tone, ear))
+	surface.set_color(Color(height, tone, ear, edge if LightInMatter.is_on() else 1.0))
 	surface.set_normal(normal)
 	surface.add_vertex(at)

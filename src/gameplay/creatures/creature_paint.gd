@@ -54,5 +54,8 @@ static func tint(model: Node3D, color: Color) -> void:
 		var mesh := node as MeshInstance3D
 		for surface in mesh.get_surface_override_material_count():
 			var paint := mesh.get_surface_override_material(surface) as ShaderMaterial
-			if paint != null and paint.shader in [CLOSED, THIN]:
+			if (
+				paint != null
+				and (paint.shader in [CLOSED, THIN] or LivingBody.is_paint(paint.shader))
+			):
 				paint.set_shader_parameter(&"tint", color)

@@ -1,0 +1,12 @@
+{
+ "family": "land_floe",
+ "tile_m": 4.0,
+ "depth_m": 0.3,
+ "lands": [
+  "floe"
+ ],
+ "note": "Banchisa spezzata: lastroni innevati, schegge affondate e fenditure di ghiaccio blu",
+ "px": 2048,
+ "normal_match": 0.86,
+ "normal_steepness": 0.71
+}

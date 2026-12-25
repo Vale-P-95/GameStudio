@@ -1,7 +1,8 @@
 ## Keeps a creature's feet on the ground. After the clips have posed the body, a foot that
 ## stands is held where it landed, whatever the body above it does: brake, turn, reel from a
 ## blow, pass from one move to another. When the body has gone too far the foot lifts and
-## takes a short step. Feet also find the height of the land, and the trunk tilts with it.
+## takes a short step. Feet also find the height of the land, and the trunk tilts with it. Where
+## the land is drawn with relief (DrawnGround) the feet rest on the drawn stones.
 ##
 ## Works on any rig of the pipeline: `hind_upper/lower/foot/toe` and `front_*` for four legs,
 ## `thigh/shin/foot/toe` for two. Only what is seen from near is worth it (`reach_of_view`).
@@ -44,6 +45,17 @@ const CLEARANCE := 0.1
 const CLEARANCE_EASE := 18.0
 const MAX_TILT := 0.42
 const LAYER_WORLD := 1
+## Drawn relief: radius of a sole, in legs and in metres at least and at most, how fast the feet
+## follow it, and how fast the trunk does, which must not shake with every stone.
+const PAD := 0.06
+const PAD_LEAST := 0.025
+const PAD_MOST := 0.15
+const RELIEF_EASE := 20.0
+const TRUNK_EASE := 5.0
+## A sole that moved less than this (m) keeps the relief it found, for so many seconds: the drawn
+## ground around it still changes as Wren comes near.
+const RELIEF_SAME := 0.005
+const RELIEF_KEPT := 0.2
 
 
 ## One leg: its bones, and where its foot stands.
@@ -69,6 +81,11 @@ class Leg:
 	var last_sole := Vector3.INF
 	## Height of the land under the foot over the body's own ground.
 	var land := 0.0
+	## Drawn relief over that land, what was found last and where.
+	var relief := 0.0
+	var found := 0.0
+	var read_at := Vector2.INF
+	var read_ago := 0.0
 
 
 ## Metres from the camera within which the feet are cared for.
@@ -88,6 +105,7 @@ var _gait_time := 0.0
 var _rest_height := 0.0
 var _last_origin := Vector3.INF
 var _velocity := Vector3.ZERO
+var _trunk_relief := 0.0
 
 
 ## Finds the legs of `body`, the node that moves with its origin on the ground. False when the
@@ -126,6 +144,9 @@ func release() -> void:
 		leg.lift = 0.0
 		leg.last = Vector3.INF
 		leg.last_sole = Vector3.INF
+		leg.relief = 0.0
+		leg.read_at = Vector2.INF
+	_trunk_relief = 0.0
 	_last_origin = Vector3.INF
 
 
@@ -149,9 +170,10 @@ func _process_modification_with_delta(delta: float) -> void:
 	for leg in legs:
 		var sole := frame * skeleton.get_bone_global_pose(leg.sole).origin
 		_walk(leg, sole, ground.y, frame, delta)
-		_feel_land(leg, sole + leg.offset, ground, delta)
-		var shown := leg.offset + Vector3.UP * (leg.lift + leg.land)
+		_feel_land(leg, sole + leg.offset, ground, frame.basis.z, delta)
+		var shown := leg.offset + Vector3.UP * (leg.lift + leg.land + leg.relief)
 		aims.append(frame * skeleton.get_bone_global_pose(leg.foot).origin + shown)
+	_follow_relief(delta)
 	_tilt_trunk(skeleton, frame)
 	var to_skeleton := frame.affine_inverse()
 	for i in legs.size():
@@ -277,7 +299,7 @@ func _may_step(leg: Leg) -> bool:
 
 
 ## Looks for the land under the foot; the body itself stands on `ground`.
-func _feel_land(leg: Leg, at: Vector3, ground: Vector3, delta: float) -> void:
+func _feel_land(leg: Leg, at: Vector3, ground: Vector3, front: Vector3, delta: float) -> void:
 	var far := Vector2(at.x - ground.x, at.z - ground.z).length()
 	var reach := leg.length * LAND_REACH + far * STEEPEST
 	var top := Vector3(at.x, ground.y + reach, at.z)
@@ -290,6 +312,37 @@ func _feel_land(leg: Leg, at: Vector3, ground: Vector3, delta: float) -> void:
 	if not hit.is_empty() and hit["collider"] is not CharacterBody3D:
 		wanted = (hit["position"] as Vector3).y - ground.y
 	leg.land = lerpf(leg.land, wanted, 1.0 - exp(-LAND_EASE * delta))
+	var relief := 0.0
+	if DrawnGround.holds(hit.get("collider")):
+		leg.read_ago += delta
+		relief = _relief_under(leg, Vector2(at.x, at.z), Vector2(front.x, front.z).normalized())
+	elif leg.relief == 0.0:
+		return
+	leg.relief = lerpf(leg.relief, relief, 1.0 - exp(-RELIEF_EASE * delta))
+	if relief == 0.0 and absf(leg.relief) < 0.0005:
+		leg.relief = 0.0
+
+
+func _relief_under(leg: Leg, spot: Vector2, way: Vector2) -> float:
+	if leg.read_ago > RELIEF_KEPT or spot.distance_to(leg.read_at) > RELIEF_SAME:
+		leg.read_at = spot
+		leg.read_ago = 0.0
+		leg.found = DrawnGround.rest(spot, way, clampf(leg.length * PAD, PAD_LEAST, PAD_MOST))
+	return leg.found
+
+
+## The trunk goes up and down with the relief under its feet: the lowest on two legs, so that both
+## reach it, the mean on four.
+func _follow_relief(delta: float) -> void:
+	var lowest := INF
+	var sum := 0.0
+	for leg in legs:
+		lowest = minf(lowest, leg.relief)
+		sum += leg.relief
+	var wanted := lowest if legs.size() < 4 else sum / legs.size()
+	_trunk_relief = lerpf(_trunk_relief, wanted, 1.0 - exp(-TRUNK_EASE * delta))
+	if wanted == 0.0 and absf(_trunk_relief) < 0.0005:
+		_trunk_relief = 0.0
 
 
 ## The trunk sinks to its lowest foot on two legs; on four it leans along the slope.
@@ -302,7 +355,7 @@ func _tilt_trunk(skeleton: Skeleton3D, frame: Transform3D) -> void:
 		var lowest := INF
 		for leg in legs:
 			lowest = minf(lowest, leg.land)
-		hips.origin.y += lowest
+		hips.origin.y += lowest + _trunk_relief
 	else:
 		var heights := {true: 0.0, false: 0.0}
 		var middles := {true: Vector3.ZERO, false: Vector3.ZERO}
@@ -316,7 +369,8 @@ func _tilt_trunk(skeleton: Skeleton3D, frame: Transform3D) -> void:
 		var angle := atan2(heights[true] - heights[false], length.length())
 		var axis := length.normalized().cross(Vector3.UP).normalized()
 		var tilt := Basis(axis, clampf(angle, -MAX_TILT, MAX_TILT))
-		hips = Transform3D(tilt * hips.basis, hips.origin + Vector3.UP * heights[false])
+		var up: Vector3 = Vector3.UP * (heights[false] + _trunk_relief)
+		hips = Transform3D(tilt * hips.basis, hips.origin + up)
 	skeleton.set_bone_global_pose(_hips, frame.affine_inverse() * hips)
 
 

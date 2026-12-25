@@ -1,0 +1,12 @@
+{
+ "family": "land_cedar",
+ "tile_m": 2.4,
+ "depth_m": 0.07,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Tappeto di aghi color ruggine con pigne: il suolo principale del bosco",
+ "px": 2048,
+ "normal_match": 0.84,
+ "normal_steepness": 2.13
+}

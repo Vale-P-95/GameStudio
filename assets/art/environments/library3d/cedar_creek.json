@@ -1,0 +1,12 @@
+{
+ "family": "land_cedar",
+ "tile_m": 4.0,
+ "depth_m": 0.14,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Torrente basso: ciottoli viola sotto l'acqua blu, sassi asciutti, schiuma (scorre lungo U)",
+ "px": 2048,
+ "normal_match": 0.96,
+ "normal_steepness": 1.76
+}

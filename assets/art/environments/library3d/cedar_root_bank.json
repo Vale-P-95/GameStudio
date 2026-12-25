@@ -1,0 +1,12 @@
+{
+ "family": "land_cedar",
+ "tile_m": 3.2,
+ "depth_m": 0.2,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Scarpata di argilla rossa trattenuta dalle radici dei cedri (radici lungo V)",
+ "px": 2048,
+ "normal_match": 0.87,
+ "normal_steepness": 0.99
+}

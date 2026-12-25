@@ -1,0 +1,12 @@
+{
+ "family": "land_floe",
+ "tile_m": 4.0,
+ "depth_m": 0.16,
+ "lands": [
+  "floe"
+ ],
+ "note": "Neve pettinata dal vento: creste sinuose color crema, fianchi azzurri e conche viola",
+ "px": 2048,
+ "normal_match": 0.97,
+ "normal_steepness": 0.92
+}

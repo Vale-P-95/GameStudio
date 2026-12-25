@@ -171,6 +171,59 @@ void light() {
 }
 """
 
+## The ground at the bottom of the grass (LightInMatter): the blades that stand between it and the
+## sun take light away, spots under the open sky keep it. Everything but one exponential is worked
+## out per vertex, a metre apart. `meadow_clumped`: tufts leave more of the soil open than the
+## same blades spread evenly would (Nilson 1971), and the soil we see lies in those holes.
+const MEADOW_HEAD := """#include "res://assets/art/shaders/meadow_light.gdshaderinc"
+uniform sampler2D meadow_map : filter_linear, repeat_disable, hint_default_black;
+uniform float meadow_size = 1.0;
+uniform vec2 meadow_soil_seen = vec2(13.0, 54.0);
+uniform float meadow_clumped = 0.45;
+varying vec2 v_grass_depth;
+varying vec3 v_grass_bounced;
+varying vec3 v_under_grass;
+"""
+const MEADOW_VERTEX_AT := "	VERTEX = (VIEW_MATRIX * vec4(v_vertex + displacement, 1.0)).xyz;"
+## Half a metre of grass for all: the ground does not know its height, only how thick it is.
+const MEADOW_VERTEX := """
+	v_grass_depth = vec2(0.0);
+	v_grass_bounced = vec3(0.0);
+	vec3 grass_eye = v_camera_pos - v_vertex;
+	float grass_left = 1.0 - smoothstep(meadow_soil_seen.x, meadow_soil_seen.y, length(grass_eye));
+	if (grass_left > 0.0) {
+		vec3 sun = sun_glint.xyz;
+		float climb = meadow_climb(sun, vec2(0.0));
+		vec2 shade_at = v_vertex.xz + meadow_toward(sun, climb, 0.5);
+		float stands = textureLod(meadow_map, meadow_uv(shade_at, meadow_size), 0.0).r;
+		float area = meadow_above(0.0, 0.5, MEADOW_MOST_AREA * meadow_clumped * stands * grass_left);
+		vec3 eye = normalize(grass_eye);
+		float eye_climb = max(eye.y, MEADOW_LOWEST);
+		float facing = meadow_facing(sun, vec3(0.0, 1.0, 0.0));
+		float to_eye = meadow_facing(eye, vec3(0.0, 1.0, 0.0)) * area / eye_climb;
+		float apart = length(sun.xz / climb - eye.xz / eye_climb) * 0.5;
+		float shade = -log(max(meadow_sunlit(facing * area / climb, to_eye, apart), 1e-4));
+		v_grass_depth = vec2(shade * climb, area);
+		v_grass_bounced = meadow_bounced(area, facing, climb, vec3(0.72, 0.66, 0.54));
+	}
+"""
+## Bare earth holds few blades; a slope toward the sun lets it in sooner.
+const MEADOW_PAINT := """
+	float grass_here = 1.0 - 0.8 * patch.a;
+	float grass_climb = meadow_climb(sun_glint.xyz, -w_normal.xz / w_normal.y);
+	v_under_grass.x = exp(-v_grass_depth.x * grass_here / grass_climb);
+	// 0.8: what pale blades and the soil itself hand back to the sky that got in.
+	v_under_grass.y = meadow_sky(v_grass_depth.y * grass_here, 0.8);
+	v_under_grass.z = grass_here;
+"""
+const MEADOW_AO_AT := "	AO = clamp(mat.ao, 0., 1.);"
+const MEADOW_LIGHT_AT := "	float reach = LIGHT_IS_DIRECTIONAL"
+const MEADOW_LIGHT := """	if (LIGHT_IS_DIRECTIONAL) {
+		tone = mix(ground_shadow * v_under_grass.y, tone, v_under_grass.x);
+		tone += v_grass_bounced * v_under_grass.z * ATTENUATION;
+	}
+"""
+
 
 ## Applies every option to `terrain`. `detail_png` is the grey detail texture of the flat layer;
 ## `flat_layer` is that layer's index (it becomes the dual-scale texture). Call after the
@@ -327,3 +380,34 @@ static func paint_storybook(
 	var values := GroundPatches.values(patches)
 	for key: String in values:
 		mat.set_shader_param(key, values[key])
+
+
+## The shade of the grass on the ground it stands on (LightInMatter), gone where the ground itself
+## stands for the grass (MeadowMap.soil_seen). Call after `paint_storybook`; a land without the
+## storybook ground is left as it is.
+static func shade_under_grass(terrain: Terrain3D, meadow: MeadowMap) -> void:
+	var mat := terrain.material
+	if mat.shader_override == null:
+		return
+	var code := under_grass(mat.shader_override.code)
+	if code == mat.shader_override.code:
+		return
+	mat.shader_override.code = code
+	mat.set_shader_param("meadow_map", meadow.texture)
+	mat.set_shader_param("meadow_size", float(meadow.texture.get_width()))
+	mat.set_shader_param("meadow_soil_seen", meadow.soil_seen)
+
+
+## The storybook ground shader with the lines of the grass, or the same code if it has changed.
+static func under_grass(code: String) -> String:
+	for needed: String in [
+		STORYBOOK_HEAD, STORYBOOK_PAINT, MEADOW_VERTEX_AT, MEADOW_AO_AT, MEADOW_LIGHT_AT
+	]:
+		if code.count(needed) != 1:
+			push_warning("TerrainQuality: the ground shader changed, no shade under the grass")
+			return code
+	code = code.replace(STORYBOOK_HEAD, STORYBOOK_HEAD + MEADOW_HEAD)
+	code = code.replace(MEADOW_VERTEX_AT, MEADOW_VERTEX + MEADOW_VERTEX_AT)
+	code = code.replace(STORYBOOK_PAINT, STORYBOOK_PAINT + MEADOW_PAINT)
+	code = code.replace(MEADOW_AO_AT, "	AO = clamp(mat.ao, 0., 1.) * v_under_grass.y;")
+	return code.replace(MEADOW_LIGHT_AT, MEADOW_LIGHT + MEADOW_LIGHT_AT)

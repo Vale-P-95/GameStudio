@@ -1,0 +1,6 @@
+.godot/
+materiali/
+uscita/
+*.import
+*.uid
+addons/

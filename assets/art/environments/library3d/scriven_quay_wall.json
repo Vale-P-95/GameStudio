@@ -1,0 +1,12 @@
+{
+ "family": "land_scriven",
+ "tile_m": 2.4,
+ "depth_m": 0.12,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Muro di banchina: cimasa, conci, cordolo, alghe e piede bagnato; l'alto del tassello è il bordo del molo.",
+ "px": 2048,
+ "normal_match": 0.71,
+ "normal_steepness": 1.07
+}

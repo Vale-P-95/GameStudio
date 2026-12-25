@@ -1,0 +1,14 @@
+{
+ "family": "roof",
+ "tile_m": 1.6,
+ "depth_m": 0.08,
+ "lands": [
+  "cedar_deep",
+  "stillmere",
+  "narrows"
+ ],
+ "note": "Scandole di cedro sovrapposte con punte sollevate, alcune argentate e muschiose",
+ "px": 1024,
+ "normal_match": 0.9,
+ "normal_steepness": 1.3
+}
