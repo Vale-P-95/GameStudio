@@ -1668,12 +1668,6 @@ msgstr "Benda"
 msgid "Barbed bolts"
 msgstr "Quadrelli uncinati"
 
-msgid "Honey"
-msgstr "Miele"
-
-msgid "Dried meat and fish"
-msgstr "Carne e pesce essiccati"
-
 msgid "Beeswax"
 msgstr "Cera d'api"
 
@@ -2848,3 +2842,69 @@ msgstr "Sciogli la vela [{key}]"
 
 msgid "UI.TRAVEL.REFUGE.sledge_house"
 msgstr "La casa slitta"
+
+msgid "Terrible. Kills those who enter the forest."
+msgstr "Terribile. Uccide chi entra nella foresta."
+
+msgid "Set there to keep the trees and to frighten people. He watches without rest."
+msgstr "Posto lì a custodire gli alberi e a spaventare la gente. Veglia senza riposo."
+
+msgid "It is felling a great cedar that calls him. Not walking. Cutting."
+msgstr "A chiamarlo è l'abbattimento di un grande cedro. Non il camminare. Il tagliare."
+
+msgid "Seven splendours wrap him like armour. He lives with his seven sons."
+msgstr "Sette splendori lo avvolgono come un'armatura. Vive con i suoi sette figli."
+
+msgid "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+msgstr "Un re e il suo compagno vennero per la fama e per il legname. Uccisero lui e i suoi figli. Per questo il compagno fu condannato a morire."
+
+msgid "Devours."
+msgstr "Divora."
+
+msgid "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly."
+msgstr "Un gigante dal muso di scimmia, con pelo lungo e fitto, un solo occhio e una bocca dal naso al ventre."
+
+msgid "He walks upright on donkey hooves turned backward."
+msgstr "Cammina eretto su zoccoli d'asino rivolti all'indietro."
+
+msgid "Bullets bounce off his fur. His navel is his only weakness."
+msgstr "I proiettili rimbalzano sul suo pelo. L'ombelico è il suo unico punto debole."
+
+msgid "He bends palm trees to eat their fruit."
+msgstr "Piega le palme per mangiarne i frutti."
+
+msgid "Strikes from above."
+msgstr "Colpisce dall'alto."
+
+msgid "Tall, thin and hairy, with very long legs and hooked feet."
+msgstr "Alto, magro e peloso, con gambe lunghissime e piedi a uncino."
+
+msgid "He sits on high branches and lets his legs hang down."
+msgstr "Siede sui rami alti e lascia penzolare le gambe."
+
+msgid "He snatches hunters passing below."
+msgstr "Ghermisce i cacciatori che passano sotto."
+
+msgid "He prefers a hunter who walks alone."
+msgstr "Preferisce il cacciatore che cammina da solo."
+
+msgid "Bellow"
+msgstr "Muggito"
+
+msgid "A roar that staggers what is near and sends small creatures running."
+msgstr "Un ruggito che fa barcollare chi è vicino e mette in fuga le piccole creature."
+
+msgid "Leather wrap"
+msgstr "Fasciatura di cuoio"
+
+msgid "Glue and rope"
+msgstr "Colla e corda"
+
+msgid "Bundle of reeds"
+msgstr "Fascio di canne"
+
+msgid "Honey"
+msgstr "Miele"
+
+msgid "Dried meat and fish"
+msgstr "Carne e pesce secchi"

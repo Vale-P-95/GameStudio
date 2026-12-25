@@ -616,6 +616,12 @@ def patch(path):
     if all(k < len(used) for k in used): g["bufferViews"] = g["bufferViews"][:len(used)]; end += -end % 4; binb = binb[:end]; g["buffers"][0]["byteLength"] = end
     j = json.dumps(g, separators=(",", ":")).encode(); j += b" "*(-len(j) % 4); open(path, "wb").write(struct.pack("<4sII", b"glTF", 2, 28+len(j)+len(binb))+struct.pack("<I4s", len(j), b"JSON")+j+struct.pack("<I4s", len(binb), b"BIN\0")+binb)
     return tris
+def gentle_ramp(rm, p0, p1, w):
+    """Wren cammina fino a 45 gradi: una scala piu' ripida riceve in interiors.json un piano invisibile a 44 gradi, stessa cima e piede piu' lontano."""
+    run = Vector((p0.x-p1.x, p0.y-p1.y)); rise = p1.z-p0.z
+    if math.degrees(math.atan2(rise, run.length)) <= 45.5: return
+    run = run.normalized()*rise/math.tan(math.radians(44.)); foot = (p1.x+run.x, p1.y+run.y, p0.z)
+    rm.info.setdefault('ramps', []).append([*([round(q, 3) for q in (p.x, p.z, -p.y)] for p in (Vector(foot), p1)), round(w, 3)])
 def main():
     global C, MATS
     bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); g = bpy.data.materials.new("M_HP_InteriorGlow"); g.use_nodes = True; bs = g.node_tree.nodes["Principled BSDF"]; vc = g.node_tree.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"; g.node_tree.links.new(vc.outputs[0], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = 1.; MATS.append(g); g = g.copy(); g.name = 'M_HP_InteriorWindow'; MATS.append(g); C = LodCfg(0); C.stone_n, C.log_n = 14, 12; sc = bpy.context.scene; small = tempfile.mkdtemp()
@@ -634,7 +640,7 @@ def main():
         walk(rm, name); cb = MB(); vs, fs = [], []
         for M, a, b_ in (c_ for i_, c_ in enumerate(rm.col) if i_ not in getattr(rm, 'loose', ())): k = len(vs); vs += [M @ Vector((x, y, z)) for x in (a[0], b_[0]) for y in (a[1], b_[1]) for z in (a[2], b_[2])]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
         for key in ('ramp', 'stair'):
-            if key in rm.info: p0, p1, w = rm.info.pop(key); p0, p1 = Vector(p0), Vector(p1); s_ = Vector((-(p1-p0).y, (p1-p0).x, 0)).normalized()*w/2; k = len(vs); dn = Vector((0, 0, -.25)); vs += [p0-s_, p0+s_, p1+s_, p1-s_, p0-s_+dn, p0+s_+dn, p1+s_+dn, p1-s_+dn]; fs += [tuple(k+q for q in f) for f in ((0, 1, 2, 3)[::-1], (4, 5, 6, 7), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0))]
+            if key in rm.info: p0, p1, w = rm.info.pop(key); p0, p1 = Vector(p0), Vector(p1); gentle_ramp(rm, p0, p1, w); s_ = Vector((-(p1-p0).y, (p1-p0).x, 0)).normalized()*w/2; k = len(vs); dn = Vector((0, 0, -.25)); vs += [p0-s_, p0+s_, p1+s_, p1-s_, p0-s_+dn, p0+s_+dn, p1+s_+dn, p1-s_+dn]; fs += [tuple(k+q for q in f) for f in ((0, 1, 2, 3)[::-1], (4, 5, 6, 7), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0))]
         me = bpy.data.meshes.new("c"); me.from_pydata(vs, [], fs); o = bpy.data.objects.new(f"{name}_col-colonly", me); sc.collection.objects.link(o); export([o], f"{d}/{name}_collision.glb")
         data['rooms'][name] = dict(**rm.info, fires=[dict(pos=[round(q.x, 3), round(q.z, 3), round(-q.y, 3)], size=[round(w, 2), round(h, 2)]) for k in GROUPS for q, h, w in getattr(rm.g[k], 'fires', [])], exits=[{**e, 'at': [round(q, 2) for q in e['at']]} for e in rm.exits], lights=rm.lights, windows=[dict(pos=[round(q, 3) for q in ((W @ Vector((0, 0, h/2))).x, (W @ Vector((0, 0, h/2))).z, -(W @ Vector((0, 0, h/2))).y)], dir=[round(q, 3) for q in ((W.to_3x3() @ Vector((0, -1, 0))).x, (W.to_3x3() @ Vector((0, -1, 0))).z, -(W.to_3x3() @ Vector((0, -1, 0))).y)], size=[round(w, 2), round(h, 2)]) for W, w, h in rm.windows], triangles=n, total=sum(n.values()), props=rm.prop_data, probes=rm.probe) if 'SENZA_LUCE' not in os.environ else dict(**rm.info); print("STANZA", name, sum(n.values()), round(time.time()-T0, 1), flush=True)
     if not ONLY or 'furniture' in ONLY:
