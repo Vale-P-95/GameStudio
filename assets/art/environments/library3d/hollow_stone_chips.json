@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_ground",
+ "tile_m": 3.0,
+ "depth_m": 0.07,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Schegge di pietra rossa e crema su sabbia, con ombre azzurrate: piedi delle rupi e greti asciutti.",
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 0.55
+}

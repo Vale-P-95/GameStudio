@@ -1,5 +1,8 @@
 # Superfici condivise (4K) per tutte le terre
 
+> Per una superficie nuova guarda prima la [libreria 3D](../../library3d/README.md): 89 materiali con rilievo
+> vero e ombra propria, divisi per terra, con le superfici di qui che possono sostituire.
+
 Materiali ripetibili per oggetti, strutture e pietre. **Prima di dipingere un materiale nuovo, cercalo qui.**
 File: `surface_<nome>_albedo.png` e `surface_<nome>_normal.png` (+Y, stile Blender). Le varianti di
 colore sono `surface_<nome>_<variante>_albedo.jpg` e usano la stessa normale.
