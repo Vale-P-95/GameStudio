@@ -5,14 +5,17 @@
 ## `land` is a key of LANDS. The views are {"name": {"eye": [x, height above ground, z],
 ## "at": [x, y, z], "fov": 65, "light": "15.5"}}; `at` is in level coordinates and `light` is an
 ## hour of the day cycle or the name of a preset.
+## With "at_ground": true the height of `at` is above the ground too, as in the shots of each land.
 extends Node
 
 ## The scene of each land and the preset from which its day cycle starts.
 const LANDS := {
+	"cedar_deep": ["res://src/levels/cedar_deep/cedar_deep_world.tscn", "cedar_morning"],
 	"narrows": ["res://src/levels/narrows/narrows_world.tscn", "narrows_day"],
 	"eight_vales": ["res://src/levels/eight_vales/eight_vales_world.tscn", "vale_noon"],
 	"floe": ["res://src/levels/floe/floe_world.tscn", "floe_day"],
 	"hollow_plains": ["res://src/levels/hollow_plains/hollow_plains_world.tscn", "plains_noon"],
+	"scrivenhold": ["res://src/levels/scrivenhold/scrivenhold_world.tscn", "hold_noon"],
 	"stillmere": ["res://src/levels/stillmere/stillmere_world.tscn", ""],
 }
 const SETTLE_FRAMES := 5
@@ -62,6 +65,8 @@ func _build_land(land: String) -> void:
 func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:
 	var eye := Vector3(view["eye"][0], view["eye"][1], view["eye"][2])
 	var at := Vector3(view["at"][0], view["at"][1], view["at"][2])
+	if view.get("at_ground", false):
+		at.y += _world.height_at(at.x, at.z)
 	camera.fov = view.get("fov", 65.0)
 	await _set_light(view.get("light", "15.5"))
 	camera.global_position = Vector3(eye.x, _floor(eye.x, eye.z) + eye.y, eye.z)

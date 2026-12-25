@@ -115,8 +115,12 @@ vec4 cumulus_cloud(vec3 dir, vec3 sun_dir, float t, float off, float wide, float
 	float rough = textureLod(cloud_noise, uv, 0.0).r - 0.5;
 	float fine = textureLod(cloud_noise, uv * 3.3 + vec2(0.37, 0.11), 0.0).r - 0.5;
 	vec2 q = p + vec2(rough * 0.17, fine * 0.07);
-	vec2 centre = normalize(dir.xz + vec2(1e-5));
-	float side = dot(vec2(-centre.y, centre.x), sun_dir.xz) < 0.0 ? -1.0 : 1.0;
+	// The bearing of the middle of the heap: one heap has one lit side. Read at the pixel, the
+	// side flipped along the bearing of the sun and cut the heap in two. It turns by degrees, so
+	// a heap that drifts past the sun does not flip either.
+	vec2 ahead = normalize(dir.xz + vec2(1e-5));
+	vec2 centre = mat2(vec2(cos(off), -sin(off)), vec2(sin(off), cos(off))) * ahead;
+	float side = clamp(dot(vec2(-centre.y, centre.x), sun_dir.xz) * 4.0, -1.0, 1.0);
 	vec2 light_from = normalize(vec2(side * 0.7, 0.75));
 	float lit = 0.0;
 	float body = 0.0;
