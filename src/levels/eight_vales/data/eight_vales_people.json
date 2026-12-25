@@ -1,273 +1,535 @@
 {
-	"source": "design/levels/eight-vales/eight-vales-level-design.md; places taken from eight_vales_layout.json (rice terraces V05, valley road V01, village V07-V11), kept off paths, stairs, bridges and the place where one rests",
-	"settings": {
-		"active_distance": 45,
-		"visible_to": 100,
-		"turn_speed": 3.0,
-		"glance_distance": 4.5,
-		"hours": [
-			6,
-			21
-		]
-	},
+	"source": "design/levels/eight-vales/eight-vales-level-design.md; posti da eight_vales_layout.json. Strade: village_life_shots roads + tools/pipelines/village_roads.py",
+	"settings": {"active_distance": 45, "visible_to": 100, "turn_speed": 3.0, "glance_distance": 4.5, "hours": [6, 21]},
 	"props": [
 		{
 			"model": "res://assets/art/3d/environments/eight_vales/eight_vales_wine_vat/eight_vales_wine_vat_LOD1.glb",
-			"scale": 0.6,
-			"at": [
-				-10.36,
-				-4.35
-			],
+			"at": [-10.36, -4.35],
 			"yaw": 0,
-			"solid": [
-				0.95,
-				0.9,
-				0.95
-			]
+			"scale": 0.6,
+			"solid": [0.95, 0.9, 0.95]
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/stool_low/stool_low.glb",
+			"at": [-7.65, -4.75],
+			"yaw": 0,
+			"scale": 1,
+			"solid": [0.34, 0.35, 0.34],
+			"floor": 76.2
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/stool_low/stool_low.glb",
+			"at": [21.3, -17.2],
+			"yaw": 0,
+			"scale": 1,
+			"solid": [0.34, 0.35, 0.34],
+			"floor": 82.5
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/clothes_line/clothes_line.glb",
+			"at": [23.3, -17.6],
+			"yaw": 90,
+			"scale": 1,
+			"solid": [4.0, 1.93, 0.1],
+			"floor": 82.5
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/stool_low/stool_low.glb",
+			"at": [-9.6, 50.35],
+			"yaw": 0,
+			"scale": 1,
+			"solid": [0.34, 0.35, 0.34]
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/stool_low/stool_low.glb",
+			"at": [-9.6, 48.75],
+			"yaw": 0,
+			"scale": 1,
+			"solid": [0.34, 0.35, 0.34]
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/kneading_table/kneading_table.glb",
+			"at": [-15.9, 60.6],
+			"yaw": 75,
+			"scale": 1,
+			"solid": [1.25, 0.89, 0.6]
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/stool_low/stool_low.glb",
+			"at": [-15.6, 58.3],
+			"yaw": 0,
+			"scale": 1,
+			"solid": [0.34, 0.35, 0.34]
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/brazier/brazier.glb",
+			"at": [-20.05, 166.3],
+			"yaw": 0,
+			"scale": 1,
+			"solid": [0.5, 0.58, 0.5]
+		},
+		{
+			"model": "res://assets/art/3d/props/village_goods/stool_low/stool_low.glb",
+			"at": [-19.65, 167.05],
+			"yaw": 0,
+			"scale": 1,
+			"solid": [0.34, 0.35, 0.34]
+		}
+	],
+	"items": [
+		{
+			"id": "buns",
+			"model": "res://assets/art/3d/props/village_goods/tray_dumplings/tray_dumplings.glb",
+			"at": [7.67, 0.86, -4.72],
+			"yaw": 110,
+			"hold": "belly",
+			"grip": [0.2, 0.02],
+			"floor": 76.0
+		},
+		{
+			"id": "wood",
+			"model": "res://assets/art/3d/props/village_goods/firewood_armful/firewood_armful.glb",
+			"at": [2.95, 0, -3.55],
+			"yaw": 30,
+			"hold": "belly",
+			"grip": [0.17, 0.02],
+			"floor": 76.0,
+			"renew": 75
+		},
+		{"id": "bakery_broom", "tool": "broom", "at": [4.99, 1.05, -4.66], "yaw": 200.4, "lean": 8, "floor": 76.0},
+		{
+			"id": "apple_basket",
+			"model": "res://assets/art/3d/props/village_goods/basket_small/basket_small.glb",
+			"at": [12.62, 0, -4.35],
+			"yaw": 20,
+			"hold": "side",
+			"grip": [0.0, 0.35],
+			"floor": 76.0
+		},
+		{
+			"id": "jar",
+			"model": "res://assets/art/3d/props/village_goods/clay_jar/clay_jar.glb",
+			"at": [-8.75, 0, -3.75],
+			"yaw": 40,
+			"hold": "belly",
+			"grip": [0.13, 0.08],
+			"floor": 76.2,
+			"renew": 70
+		},
+		{"id": "tam_broom", "tool": "broom", "at": [15.21, 1.05, -53.9], "yaw": 84.3, "lean": 8, "floor": 102.0},
+		{"id": "edda_hoe", "tool": "hoe", "at": [15.36, 1.1, -55.4], "yaw": 84.3, "lean": 8, "floor": 102.0},
+		{
+			"id": "roots",
+			"model": "res://assets/art/3d/props/village_goods/crate_roots/crate_roots.glb",
+			"at": [16.35, 0, -57.55],
+			"yaw": -15,
+			"hold": "belly",
+			"grip": [0.19, 0.04],
+			"floor": 102.0,
+			"renew": 80
+		},
+		{"id": "rice_hoe", "tool": "hoe", "at": [-14.98, 1.1, 47.35], "yaw": 150, "lean": 8},
+		{
+			"id": "supper",
+			"model": "res://assets/art/3d/props/village_goods/crate_roots/crate_roots.glb",
+			"at": [20.9, 0, -17.75],
+			"yaw": 80,
+			"hold": "belly",
+			"grip": [0.19, 0.04],
+			"floor": 82.5,
+			"renew": 80
+		},
+		{
+			"id": "seedlings",
+			"model": "res://assets/art/3d/props/containers/prop_eight_vales_basket.glb",
+			"at": [-23.5, 0, 51.6],
+			"yaw": 15,
+			"hold": "belly",
+			"grip": [0.26, 0.2]
+		},
+		{
+			"id": "washing",
+			"model": "res://assets/art/3d/props/village_goods/basket_laundry/basket_laundry.glb",
+			"at": [22.75, 0, -17.55],
+			"yaw": 80,
+			"hold": "belly",
+			"grip": [0.18, 0.04],
+			"floor": 82.5,
+			"renew": 80
+		},
+		{
+			"id": "lunch",
+			"model": "res://assets/art/3d/props/village_goods/basket_small/basket_small.glb",
+			"at": [-8.6, 0, 50.2],
+			"yaw": 30,
+			"hold": "side",
+			"grip": [0, 0.25],
+			"scale": 0.7
+		},
+		{
+			"id": "eggs",
+			"model": "res://assets/art/3d/props/village_goods/basket_small/basket_small.glb",
+			"at": [24.2, 0, -14.95],
+			"yaw": 0,
+			"hold": "side",
+			"grip": [0, 0.25],
+			"floor": 82.5,
+			"renew": 60,
+			"scale": 0.7
+		},
+		{
+			"id": "cheese",
+			"model": "res://assets/art/3d/props/village_goods/cheese_wheels/cheese_wheels.glb",
+			"at": [-15.95, 0.78, 60.45],
+			"yaw": 75,
+			"hold": "belly",
+			"grip": [0.19, 0.02]
+		},
+		{
+			"id": "shop_cheese",
+			"model": "res://assets/art/3d/props/village_goods/cheese_wheels/cheese_wheels.glb",
+			"at": [28.25, 0.8, 2.42],
+			"yaw": 25,
+			"hold": "belly",
+			"grip": [0.19, 0.02],
+			"floor": 72.75
+		},
+		{"id": "road_shovel", "tool": "shovel", "at": [-20.2, 0.85, 167.55], "yaw": 70, "lean": 4},
+		{
+			"id": "planks",
+			"model": "res://assets/art/3d/props/village_goods/plank_pair/plank_pair.glb",
+			"at": [-19.85, 0, 168.6],
+			"yaw": -20,
+			"hold": "shoulder",
+			"grip": [0.0, 0.09]
 		}
 	],
 	"people": [
 		{
 			"id": "rice_farmer",
 			"figure": "rice_farmer",
-			"steps": [
+			"why": "Risaiola: sarchia e zappa le file basse; la sera monda le radici davanti a casa.",
+			"floor": "solid",
+			"home": [26.35, -14.75, 82.5],
+			"lines": ["Wet feet, dry humour.", "Rice grows if you look away. So, look away.", "My back has bent more than the bamboo."],
+			"day": [
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						-16.6,
-						49.5
-					],
-					"face": [
-						-16.9,
-						46.0
-					],
-					"seconds": [
-						14,
-						20
+					"from": 6,
+					"steps": [
+						{"clip": "Pick_Ground", "at": [-16.34, 49.15], "touch": [-16.76, 0.2, 49.0], "seconds": [12, 17], "by": "w1"},
+						{
+							"clip": "Pick_Ground",
+							"at": [-16.14, 47.35],
+							"touch": [-16.56, 0.2, 47.5],
+							"seconds": [11, 15],
+							"lines": ["Rice, rice, weed. Rice, rice, frog."],
+							"by": "w2"
+						},
+						{"take": "rice_hoe", "clip": "Lift_Table", "at": [-15.18, 47.65], "by": "w5"},
+						{"clip": "Hoe_Row", "at": [-16.4, 45.28], "touch": [-17.0, 0.05, 45.5], "seconds": [11, 15], "by": "w6"},
+						{"clip": "Hoe_Row", "at": [-16.7, 50.52], "touch": [-17.3, 0.05, 50.3], "seconds": [9, 13], "by": "w7"},
+						{"leave": "back", "clip": "Set_Table", "at": [-15.18, 47.65], "by": "w5"}
 					]
 				},
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						-16.3,
-						46.6
-					],
-					"face": [
-						-16.0,
-						43.5
-					],
-					"seconds": [
-						14,
-						20
+					"from": 12,
+					"steps": [
+						{
+							"clip": "Sitting_Eat",
+							"at": [-9.6, 50.35],
+							"sit": 0.31,
+							"face": [-8.45, 49.6],
+							"seconds": [24, 32],
+							"lines": ["Whose egg is this? Mine now."],
+							"by": "w3"
+						},
+						{"clip": "Pick_Ground", "at": [-16.34, 49.15], "touch": [-16.76, 0.2, 49.0], "seconds": [11, 15], "by": "w1"}
 					]
 				},
 				{
-					"clip": "",
-					"at": [
-						-16.6,
-						49.5
-					],
-					"face": [
-						-12,
-						50
-					],
-					"seconds": [
-						4,
-						7
+					"from": 17,
+					"steps": [
+						{
+							"clip": "Sitting_Peel",
+							"at": [21.3, -17.2, 82.5],
+							"sit": 0.34,
+							"face": [19.2, -15.6],
+							"seconds": [24, 34],
+							"lines": ["Peel thin. Peel is supper too."],
+							"by": "w8"
+						},
+						{"take": "supper", "at": [20.58, -17.59, 82.5], "by": "w9"},
+						{"leave": "away", "at": [26.35, -14.75, 82.5], "face": [26.55, -15.77], "by": "w4"}
 					]
 				}
-			]
+			],
+			"home_by": "w4"
 		},
 		{
 			"id": "rice_helper",
 			"figure": "rice_helper",
-			"steps": [
+			"why": "Vicina di risaia: ripianta i vuoti della terrazza alta; la sera ritira il bucato delle due case.",
+			"floor": "solid",
+			"home": [26.35, -14.75, 82.5],
+			"lines": ["Straight rows. More or less straight.", "The upper field gets the sun. I get the hat.", "She hoes, I plant, the frogs supervise."],
+			"day": [
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						-24.2,
-						47.4
-					],
-					"face": [
-						-24.0,
-						44.0
-					],
-					"seconds": [
-						12,
-						18
+					"from": 6,
+					"steps": [
+						{"take": "seedlings", "at": [-23.44, 51.24], "by": "w10"},
+						{"leave": [-23.55, 0, 49.0, 40], "at": [-23.65, 48.66], "by": "w11"},
+						{"clip": "Pick_Ground", "at": [-23.15, 48.38], "touch": [-22.75, 0.18, 48.6], "seconds": [12, 17], "by": "w13"},
+						{
+							"clip": "Pick_Ground",
+							"at": [-23.09, 47.28],
+							"touch": [-22.65, 0.18, 47.2],
+							"seconds": [11, 15],
+							"lines": ["In you go. No complaints."],
+							"by": "w14"
+						},
+						{"take": "seedlings", "at": [-23.65, 48.66], "by": "w11"},
+						{"leave": "back", "at": [-23.44, 51.24], "by": "w10"}
 					]
 				},
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						-24.6,
-						50.6
-					],
-					"face": [
-						-24.9,
-						54.0
-					],
-					"seconds": [
-						12,
-						18
+					"from": 12,
+					"steps": [
+						{"clip": "Sitting_Eat", "at": [-9.6, 48.75], "sit": 0.26, "face": [-8.45, 49.3], "seconds": [24, 32], "by": "w12"},
+						{"clip": "Pick_Ground", "at": [-23.15, 48.38], "touch": [-22.75, 0.18, 48.6], "seconds": [11, 15], "by": "w13"}
 					]
 				},
 				{
-					"clip": "Farm_PlantSeed",
-					"at": [
-						-24.6,
-						50.6
-					],
-					"face": [
-						-23.5,
-						53.0
-					],
-					"seconds": [
-						8,
-						12
+					"from": 17,
+					"steps": [
+						{
+							"clip": "Hang_Cloth",
+							"at": [22.93, -18.5, 82.5],
+							"touch": [23.3, 1.6, -18.5],
+							"seconds": [10, 14],
+							"lines": ["Dry on one side. That’s most of it."],
+							"by": "w15"
+						},
+						{"clip": "Hang_Cloth", "at": [22.93, -16.9, 82.5], "touch": [23.3, 1.6, -16.9], "seconds": [9, 13], "by": "w16"},
+						{"take": "washing", "at": [22.39, -17.52, 82.5], "by": "w17"},
+						{"leave": "away", "at": [25.55, -14.75, 82.5], "face": [26.55, -15.77], "by": "w18"}
 					]
 				}
-			]
+			],
+			"home_by": "w4"
 		},
 		{
 			"id": "vales_child",
 			"figure": "vales_child",
-			"steps": [
+			"why": "Figlia della risaiola: porta il pranzo ai campi, raccoglie erbe e la sera le uova in casa.",
+			"floor": "solid",
+			"home": [26.35, -14.75, 82.5],
+			"lines": ["I counted nine frogs. One was twice.", "I’m not small. The field is big.", "I carried it all the way. Only spilled some."],
+			"day": [
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						-18.4,
-						42.6
-					],
-					"face": [
-						-19.2,
-						41.6
-					],
-					"seconds": [
-						6,
-						9
+					"from": 6,
+					"steps": [
+						{"take": "lunch", "at": [-8.97, 50.11], "face": [-9.41, 47.19], "by": "w19"},
+						{
+							"clip": "",
+							"at": [-15.2, 50.4],
+							"face": [-16.4, 49.2],
+							"seconds": [6, 9],
+							"lines": ["Eggs! They were hot when I left."],
+							"by": "w20"
+						},
+						{"leave": "back", "at": [-8.97, 50.11], "face": [-9.41, 47.19], "by": "w19"},
+						{
+							"clip": "Pick_Ground",
+							"at": [-10.03, 47.1],
+							"touch": [-10.3, 0.12, 46.9],
+							"seconds": [8, 12],
+							"lines": ["This one’s a herb. Or it’s grass."],
+							"by": "w22"
+						}
 					]
 				},
 				{
-					"clip": "",
-					"at": [
-						-18.8,
-						45.0
-					],
-					"face": [
-						-16.3,
-						46.6
-					],
-					"seconds": [
-						4,
-						7
+					"from": 12,
+					"steps": [
+						{"clip": "", "at": [-8.6, 49.45], "face": [-9.6, 49.6], "seconds": [7, 10], "lines": ["Can I have the big egg?"], "by": "w21"},
+						{
+							"clip": "Fold_Cloth",
+							"at": [-8.66, 50.97],
+							"touch": [-8.35, 0.5, 51.0],
+							"seconds": [8, 11],
+							"lines": ["Fold, fold, sit on it. Flat."],
+							"by": "w23"
+						}
 					]
 				},
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						-19.2,
-						51.8
-					],
-					"face": [
-						-20.0,
-						52.6
-					],
-					"seconds": [
-						5,
-						8
+					"from": 17,
+					"steps": [
+						{
+							"clip": "Pick_Ground",
+							"at": [22.1, -15.34, 82.5],
+							"touch": [22.1, 0.3, -15.0],
+							"seconds": [8, 12],
+							"lines": ["Only the straight straws are mine."],
+							"by": "w24"
+						},
+						{"take": "eggs", "at": [24.2, -15.33, 82.5], "face": [27.2, -15.33], "by": "w25"},
+						{"leave": "away", "at": [27.1, -14.85, 82.5], "face": [26.55, -15.77], "by": "w26"}
 					]
 				}
-			]
+			],
+			"home_by": "w4"
 		},
 		{
 			"id": "goatherd",
 			"figure": "goatherd",
-			"steps": [
+			"why": "Capraio: stagiona il formaggio al fresco della torre, fila la lana mentre le capre sono in cresta.",
+			"floor": "solid",
+			"home": [22.05, -0.45, 72.75],
+			"lines": [
+				"The goats are uphill. They like the view.",
+				"Cheese needs three things. Cold, dark, patience.",
+				"Best cellar in the valley. No door, mind."
+			],
+			"day": [
 				{
-					"clip": "",
-					"at": [
-						-18.6,
-						61.0
-					],
-					"face": [
-						-22,
-						50
-					],
-					"seconds": [
-						14,
-						22
+					"from": 6,
+					"steps": [
+						{
+							"clip": "Rub_Polish",
+							"at": [-15.51, 60.56],
+							"touch": [-15.95, 0.98, 60.45],
+							"seconds": [12, 16],
+							"lines": ["Rub the rind or the rind rubs you."],
+							"by": "w27"
+						},
+						{"clip": "Spin_Thread", "at": [-16.6, 57.2], "face": [-14.0, 54.0], "seconds": [14, 20], "by": "w28"},
+						{
+							"clip": "Sitting_Whittle",
+							"at": [-15.6, 58.3],
+							"sit": 0.48,
+							"face": [-14.2, 56.0],
+							"seconds": [18, 26],
+							"lines": ["A spoon. Or a very small goat."],
+							"by": "w31"
+						},
+						{"clip": "Rub_Polish", "at": [-15.37, 60.97], "touch": [-15.8, 0.98, 60.85], "seconds": [9, 12], "by": "w32"}
 					]
 				},
 				{
-					"clip": "",
-					"at": [
-						-18.2,
-						67.2
-					],
-					"face": [
-						-30,
-						50
-					],
-					"seconds": [
-						14,
-						22
+					"from": 12,
+					"steps": [
+						{"take": "cheese", "at": [-15.57, 60.55], "by": "w29"},
+						{"leave": [-9.05, 0, 51.6, 20], "at": [-9.43, 51.66], "by": "w33"},
+						{
+							"clip": "Idle_Talking",
+							"at": [-9.75, 51.55],
+							"face": [-9.6, 50.35],
+							"seconds": [10, 14],
+							"lines": ["Cheese for an egg. That’s trade."],
+							"by": "w35"
+						},
+						{"take": "cheese", "at": [-9.43, 51.66], "by": "w33"},
+						{"leave": "back", "at": [-15.57, 60.55], "by": "w29"}
+					]
+				},
+				{
+					"from": 17,
+					"steps": [
+						{
+							"clip": "Spin_Thread",
+							"at": [21.4, 0.35, 72.75],
+							"face": [23.0, 3.5],
+							"seconds": [14, 20],
+							"lines": ["Wool for the weaver. Then bed."],
+							"by": "w34"
+						},
+						{
+							"clip": "Pick_Ground",
+							"at": [28.5, 0.76, 72.75],
+							"touch": [28.7, 0.33, 0.3],
+							"seconds": [8, 11],
+							"lines": ["One apple. Fine, two apples."],
+							"by": "w36"
+						},
+						{"clip": "Sort_Goods", "at": [28.48, 2.9, 72.75], "touch": [28.3, 0.95, 2.52], "seconds": [10, 14], "by": "w37"}
 					]
 				}
-			]
+			],
+			"home_by": "w30"
 		},
 		{
 			"id": "bridge_porter",
 			"figure": "bridge_porter",
-			"steps": [
+			"why": "Portatore e cantoniere: spala la strada del guado, tiene le assi per il fango e dorme accanto al suo braciere.",
+			"floor": "solid",
+			"walk": "Walk",
+			"idle": "Idle",
+			"lines": ["Everything up there came past my shoulder.", "The road’s fine. It’s the edges that go.", "Heavy? It’s only heavy uphill."],
+			"day": [
 				{
-					"clip": "",
-					"at": [
-						-19.4,
-						163.8
-					],
-					"face": [
-						-10,
-						150
-					],
-					"seconds": [
-						8,
-						12
-					],
-					"via": [
-						[
-							-29.9,
-							204.0
-						],
-						[
-							-23.1,
-							180.0
-						]
+					"from": 6,
+					"steps": [
+						{"take": "road_shovel", "clip": "Lift_Table", "at": [-19.82, 167.7], "by": "w38"},
+						{
+							"clip": "Shovel_Heap",
+							"at": [-19.03, 165.27],
+							"touch": [-19.75, 0.35, 165.1],
+							"seconds": [11, 15],
+							"lines": ["The hill comes down. I send it back up."],
+							"by": "w39"
+						},
+						{"clip": "Shovel_Heap", "at": [-18.32, 162.79], "touch": [-18.95, 0.35, 162.4], "seconds": [10, 14], "by": "w41"},
+						{"leave": "back", "clip": "Set_Table", "at": [-19.82, 167.7], "by": "w38"},
+						{"take": "planks", "at": [-20.24, 168.46], "by": "w42"},
+						{"leave": [-18.15, 0.22, 164.0, -20], "at": [-18.55, 163.91], "by": "w43"},
+						{
+							"clip": "Scrub_Knee",
+							"at": [-18.84, 164.19],
+							"touch": [-18.2, 0.32, 164.35],
+							"seconds": [8, 11],
+							"lines": ["Mud on planks is just a longer fall."],
+							"by": "w44"
+						},
+						{"take": "planks", "at": [-18.55, 163.91], "by": "w43"},
+						{"leave": "back", "at": [-20.24, 168.46], "by": "w42"}
 					]
 				},
 				{
-					"clip": "",
-					"at": [
-						-41.6,
-						224.8
-					],
-					"face": [
-						-42,
-						240
-					],
-					"seconds": [
-						8,
-						12
-					],
-					"via": [
-						[
-							-23.1,
-							180.0
-						],
-						[
-							-29.9,
-							204.0
-						]
+					"from": 12,
+					"steps": [
+						{
+							"clip": "Sitting_Eat",
+							"at": [-19.65, 167.05],
+							"sit": 0.39,
+							"face": [-18.6, 164.6],
+							"seconds": [22, 30],
+							"lines": ["Lunch weighs nothing. That’s its trouble."],
+							"by": "w40"
+						},
+						{"clip": "Stretch_Back", "at": [-19.15, 166.4], "face": [-16, 157], "seconds": [7, 10], "by": "w45"}
+					]
+				},
+				{
+					"from": 17,
+					"steps": [
+						{
+							"clip": "Warm_Hands",
+							"at": [-19.67, 166.25],
+							"touch": [-20.05, 0.8, 166.3],
+							"seconds": [12, 18],
+							"lines": ["Stay on the stones after dark."],
+							"by": "w46"
+						},
+						{
+							"clip": "Sitting_Mend",
+							"at": [-19.65, 167.05],
+							"sit": 0.39,
+							"face": [-18.6, 164.6],
+							"seconds": [24, 34],
+							"lines": ["One strap holds the whole valley up."],
+							"by": "w40"
+						}
 					]
 				}
 			]
@@ -275,329 +537,1229 @@
 		{
 			"id": "vales_baker",
 			"figure": "vales_baker",
-			"y": 76.06,
-			"home": [
-				4.49,
-				-3.94
-			],
-			"steps": [
+			"why": "Fornaia: impasta e tiene il banco; porta i panini al vapore all'anziano, che li assaggia per tutti.",
+			"floor": "solid",
+			"home": [4.27, -3.8, 76.0],
+			"walk": "Walk",
+			"idle": "Idle",
+			"lines": ["The oven woke up before I did.", "Buy two. The second one is for the road.", "If it’s flat, blame the damp. I do."],
+			"day": [
 				{
-					"clip": "",
-					"at": [
-						5.6,
-						-2.9
-					],
-					"face": [
-						9.5,
-						-1.6
-					],
-					"seconds": [
-						12,
-						18
+					"from": 6,
+					"steps": [
+						{"clip": "Knead", "at": [5.91, -4.65, 76.0], "touch": [6.05, 0.88, -4.27], "seconds": [14, 20], "by": "w47"},
+						{"clip": "Sort_Goods", "at": [6.65, -4.95, 76.0], "touch": [6.8, 0.96, -4.55], "seconds": [9, 13], "by": "w48"},
+						{"take": "buns", "at": [7.8, -4.37, 76.0], "by": "w51"},
+						{"leave": [13.5, 0.46, -3.3, 10], "at": [13.13, -3.35, 76.0], "by": "w52"},
+						{
+							"clip": "Idle_Talking",
+							"at": [12.75, -3.05, 76.0],
+							"face": [13.6, -2.45],
+							"seconds": [7, 10],
+							"lines": ["Tell me the truth, then tell me they’re good."],
+							"by": "w53"
+						},
+						{"take": "buns", "at": [13.13, -3.35, 76.0], "by": "w52"},
+						{"leave": "back", "at": [7.8, -4.37, 76.0], "by": "w51"},
+						{"take": "bakery_broom", "clip": "Lift_Table", "at": [5.12, -4.31, 76.0], "by": "w54"},
+						{"clip": "Sweep", "at": [5.55, -3.3, 76.0], "touch": [6.0, 0.05, -3.0], "seconds": [10, 14], "by": "w55"},
+						{"leave": "back", "clip": "Set_Table", "at": [5.12, -4.31, 76.0], "by": "w54"}
 					]
 				},
 				{
-					"clip": "Interact",
-					"at": [
-						6.95,
-						-3.12
-					],
-					"face": [
-						7.3,
-						-4.6
-					],
-					"seconds": [
-						6,
-						9
-					],
-					"rest": 1.5,
-					"via": [
-						[
-							5.7,
-							-2.6
-						]
-					],
-					"home_via": [
-						[
-							5.7,
-							-2.6
-						]
+					"from": 12,
+					"steps": [
+						{"clip": "Count_Goods", "at": [7.12, -4.96, 76.0], "touch": [7.22, 1.0, -4.7], "seconds": [8, 12], "by": "w49"},
+						{
+							"clip": "Drink",
+							"at": [6.3, -2.9, 76.0],
+							"face": [9.5, -3.5],
+							"seconds": [8, 12],
+							"lines": ["Two minutes. The dough can’t tell the time."],
+							"by": "w56"
+						},
+						{"clip": "Sort_Goods", "at": [6.37, -4.84, 76.0], "touch": [6.52, 0.96, -4.44], "seconds": [8, 12], "by": "w58"}
 					]
 				},
 				{
-					"clip": "PickUp_Table",
-					"at": [
-						2.4,
-						-3.2
-					],
-					"face": [
-						1.4,
-						-3.9
-					],
-					"seconds": [
-						4,
-						6
-					],
-					"rest": 2.0,
-					"via": [
-						[
-							5.7,
-							-2.6
-						]
+					"from": 17,
+					"steps": [
+						{"clip": "Rub_Polish", "at": [5.89, -4.69, 76.0], "touch": [6.05, 0.88, -4.27], "seconds": [10, 14], "by": "w57"},
+						{"take": "wood", "at": [3.24, -3.32, 76.0], "by": "w59"},
+						{"leave": "away", "at": [4.27, -3.8, 76.0], "face": [4.0, -4.54], "lines": ["Tomorrow’s fire goes in tonight."], "by": "w50"},
+						{"clip": "Sort_Goods", "at": [6.93, -5.05, 76.0], "touch": [7.08, 0.96, -4.65], "seconds": [9, 12], "by": "w60"}
 					]
 				}
-			]
+			],
+			"home_by": "w50"
 		},
 		{
 			"id": "vales_elder",
 			"figure": "vales_elder",
-			"y": 76.06,
-			"home": [
-				4.49,
-				-3.94
-			],
-			"home_via": [
-				[
-					11.6,
-					-2.5
-				],
-				[
-					5.4,
-					-2.4
-				]
-			],
-			"steps": [
+			"why": "Anziano della piazza: monda le mele per il forno, assaggia il pane e bada a chi passa.",
+			"home": [4.27, -3.8, 76.0],
+			"y": 76.0,
+			"lines": ["I sit here so the bench won’t be lonely.", "My knees say rain. My knees say that daily.", "Mind the third step. It minds you."],
+			"day": [
 				{
-					"clip": "Sitting_Idle",
-					"at": [
-						13.6,
-						-2.8
-					],
-					"face": [
-						10.0,
-						-3.4
-					],
-					"seconds": [
-						30,
-						45
-					],
-					"sit": 0.45
+					"from": 6,
+					"steps": [
+						{
+							"clip": "Pick_Ground",
+							"at": [11.89, -4.8, 76.0],
+							"touch": [12.0, 0.33, -5.3],
+							"seconds": [8, 11],
+							"lines": ["One bruised, one bruised, one for me."],
+							"by": "w61"
+						},
+						{"take": "apple_basket", "at": [12.24, -4.3, 76.0], "face": [11.85, -7.27], "by": "w62"},
+						{"leave": [12.98, 0, -1.98, 60], "at": [12.95, -2.36, 76.0], "face": [15.94, -2.6], "by": "w64"},
+						{
+							"clip": "Sitting_Peel",
+							"at": [13.66, -2.45, 76.0],
+							"sit": 0.45,
+							"face": [10.5, -3.0],
+							"seconds": [24, 34],
+							"lines": ["One long peel, never broken. Well, once."],
+							"by": "w63"
+						},
+						{"take": "apple_basket", "at": [12.95, -2.36, 76.0], "face": [15.94, -2.6], "by": "w64"},
+						{"leave": "back", "at": [12.24, -4.3, 76.0], "face": [11.85, -7.27], "by": "w62"}
+					]
 				},
 				{
-					"clip": "",
-					"at": [
-						11.8,
-						-2.6
-					],
-					"face": [
-						11.2,
-						6.0
-					],
-					"seconds": [
-						12,
-						18
+					"from": 12,
+					"steps": [
+						{
+							"clip": "Sitting_Eat",
+							"at": [13.66, -2.45, 76.0],
+							"sit": 0.45,
+							"face": [10.5, -3.0],
+							"seconds": [24, 34],
+							"lines": ["Good crust. Don’t tell her, she’ll charge more."],
+							"by": "w63"
+						},
+						{"clip": "Sitting_Idle", "at": [13.66, -2.45, 76.0], "sit": 0.45, "face": [10.5, -3.0], "seconds": [10, 16], "by": "w63"},
+						{
+							"clip": "Sort_Goods",
+							"at": [7.4, -4.09, 76.0],
+							"touch": [7.25, 0.98, -4.49],
+							"seconds": [10, 14],
+							"lines": ["Heaviest loaf to the back. It’s mine."],
+							"by": "w66"
+						}
+					]
+				},
+				{
+					"from": 17,
+					"steps": [
+						{
+							"clip": "Idle_Talking",
+							"at": [6.75, -2.75, 76.0],
+							"face": [6.0, -3.9],
+							"seconds": [9, 13],
+							"lines": ["Any bread that needs a home tonight?"],
+							"by": "w65"
+						},
+						{"clip": "Sitting_Idle", "at": [13.66, -2.45, 76.0], "sit": 0.45, "face": [10.5, -3.0], "seconds": [18, 26], "by": "w63"}
 					]
 				}
-			]
+			],
+			"home_by": "w50"
 		},
 		{
 			"id": "vat_brewer",
 			"figure": "vat_brewer",
-			"steps": [
+			"why": "Mastro dei tini: rimesta il vino di riso e porta gli orci pieni alla bottega d'angolo, dove dorme.",
+			"floor": "solid",
+			"home": [22.05, -0.45, 72.75],
+			"lines": ["Give it a month. Give it two. Go away.", "It hums when it’s happy. Listen.", "The baker gets the dregs. She calls it a gift."],
+			"day": [
 				{
-					"clip": "Stir",
-					"at": [
-						-9.65,
-						-4.05
-					],
-					"face": [
-						-10.25,
-						-4.3
-					],
-					"seconds": [
-						18,
-						26
+					"from": 6,
+					"steps": [
+						{"clip": "Stir", "at": [-9.65, -4.05, 76.2], "face": [-10.25, -4.3], "seconds": [16, 22], "by": "w67"},
+						{
+							"clip": "Pick_Ground",
+							"at": [-9.46, -3.35, 76.2],
+							"touch": [-9.95, 0.25, -3.2],
+							"seconds": [8, 12],
+							"lines": ["A little mint. She’ll never guess."],
+							"by": "w68"
+						},
+						{"clip": "Rub_Polish", "at": [-6.6, -5.89, 76.2], "touch": [-6.6, 0.88, -6.36], "seconds": [10, 14], "by": "w70"},
+						{"take": "jar", "at": [-8.52, -4.1, 76.2], "by": "w71"},
+						{
+							"leave": "away",
+							"at": [22.05, -0.45, 72.75],
+							"face": [22.49, -1.46],
+							"lines": ["One jar down. The stairs took their share."],
+							"by": "w30"
+						}
 					]
 				},
 				{
-					"clip": "",
-					"face": [
-						-6.6,
-						-7.2
-					],
-					"seconds": [
-						6,
-						9
+					"from": 12,
+					"steps": [
+						{"clip": "Sitting_Eat", "at": [-7.65, -4.75, 76.2], "sit": 0.34, "face": [-9.6, -4.4], "seconds": [22, 30], "by": "w69"},
+						{
+							"clip": "Drink",
+							"at": [-9.45, -4.25, 76.2],
+							"face": [-10.3, -4.35],
+							"seconds": [8, 11],
+							"lines": ["For quality. Only for quality."],
+							"by": "w72"
+						},
+						{"clip": "Stir", "at": [-9.65, -4.05, 76.2], "face": [-10.25, -4.3], "seconds": [12, 16], "by": "w67"}
+					]
+				},
+				{
+					"from": 17,
+					"steps": [
+						{"clip": "Rub_Polish", "at": [-6.03, -6.02, 76.2], "touch": [-6.2, 0.88, -6.46], "seconds": [10, 14], "by": "w73"},
+						{"clip": "Stir", "at": [-9.65, -4.05, 76.2], "face": [-10.25, -4.3], "seconds": [12, 18], "by": "w67"},
+						{"clip": "Pick_Ground", "at": [-9.46, -3.35, 76.2], "touch": [-9.95, 0.25, -3.2], "seconds": [8, 12], "by": "w68"}
 					]
 				}
-			]
+			],
+			"home_by": "w30"
 		},
 		{
 			"id": "old_tam",
 			"figure": "old_tam",
-			"home": [
-				16.8,
-				-50.95
-			],
-			"home_via": [
-				[
-					12.8,
-					-57.0
-				],
-				[
-					13.4,
-					-51.2
-				]
-			],
-			"steps": [
+			"why": "Padrone della casa in alto: spazza il cortile, lucida il gong e i tini, rilega le tavolette.",
+			"home": [16.46, -51.09, 102.0],
+			"y": 102.0,
+			"lines": ["Up here the wind does half the sweeping.", "Slow is a speed too.", "Edda grows it. I carry it. That’s marriage."],
+			"day": [
 				{
-					"clip": "",
-					"at": [
-						8.6,
-						-57.2
-					],
-					"face": [
-						8.5,
-						-58.8
-					],
-					"seconds": [
-						16,
-						24
-					],
-					"via": [
-						[
-							6.5,
-							-57.3
-						]
+					"from": 6,
+					"steps": [
+						{"take": "tam_broom", "clip": "Lift_Table", "at": [14.75, -53.87, 102.0], "by": "w74"},
+						{"clip": "Sweep", "at": [13.57, -51.31, 102.0], "touch": [13.0, 0.05, -51.6], "seconds": [11, 15], "by": "w75"},
+						{
+							"clip": "Sweep",
+							"at": [12.47, -53.91, 102.0],
+							"touch": [11.9, 0.05, -54.2],
+							"seconds": [10, 14],
+							"lines": ["Same leaf as yesterday. I know its face."],
+							"by": "w78"
+						},
+						{"leave": "back", "clip": "Set_Table", "at": [14.75, -53.87, 102.0], "by": "w74"},
+						{
+							"clip": "Rub_Polish",
+							"at": [13.29, -58.84, 102.0],
+							"touch": [13.8, 0.98, -58.96],
+							"seconds": [11, 15],
+							"lines": ["If it shines, it sounds. So my father said."],
+							"by": "w79"
+						},
+						{"clip": "Rub_Polish", "at": [8.5, -57.42, 102.0], "touch": [8.5, 0.88, -57.94], "seconds": [10, 14], "by": "w80"}
 					]
 				},
 				{
-					"clip": "",
-					"at": [
-						6.2,
-						-60.0
-					],
-					"face": [
-						8.1,
-						-60.8
-					],
-					"seconds": [
-						12,
-						18
-					],
-					"via": [
-						[
-							6.5,
-							-57.3
-						]
-					],
-					"home_via": [
-						[
-							6.5,
-							-57.3
-						],
-						[
-							12.8,
-							-57.0
-						],
-						[
-							13.4,
-							-51.2
-						]
+					"from": 12,
+					"steps": [
+						{
+							"clip": "Sitting_Eat",
+							"at": [10.71, -52.44, 102.0],
+							"sit": 0.45,
+							"face": [9.68, -49.62],
+							"seconds": [24, 32],
+							"lines": ["Squash again. I say it with love."],
+							"by": "w76"
+						},
+						{
+							"clip": "Reach_Shelf",
+							"at": [6.87, -55.81, 102.0],
+							"touch": [6.38, 1.35, -55.95],
+							"seconds": [9, 13],
+							"lines": ["The wind unties them. I tie them. We’re even."],
+							"by": "w81"
+						}
+					]
+				},
+				{
+					"from": 17,
+					"steps": [
+						{"clip": "Reach_Shelf", "at": [6.65, -55.04, 102.0], "touch": [6.16, 1.35, -55.18], "seconds": [8, 12], "by": "w82"},
+						{
+							"clip": "Sitting_Mend",
+							"at": [10.71, -52.44, 102.0],
+							"sit": 0.45,
+							"face": [9.68, -49.62],
+							"seconds": [24, 34],
+							"lines": ["This coat is more patch than coat now."],
+							"by": "w76"
+						}
 					]
 				}
-			]
+			],
+			"home_by": "w77"
 		},
 		{
 			"id": "old_edda",
 			"figure": "old_edda",
-			"home": [
-				16.8,
-				-50.95
-			],
-			"home_via": [
-				[
-					13.2,
-					-57.0
-				],
-				[
-					13.4,
-					-51.2
-				]
-			],
-			"steps": [
+			"why": "Tiene l'orto dietro casa: zappa, raccoglie le zucche, secca il peperoncino e porta tutto in cucina.",
+			"home": [16.46, -51.09, 102.0],
+			"y": 102.0,
+			"lines": ["The squash has opinions. All of them wide.", "Eat something. You look like string.", "Chillies on the line, that’s my calendar."],
+			"day": [
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						16.2,
-						-58.7
-					],
-					"face": [
-						17.6,
-						-58.7
-					],
-					"seconds": [
-						14,
-						20
+					"from": 6,
+					"steps": [
+						{"take": "edda_hoe", "clip": "Lift_Table", "at": [14.96, -55.45, 102.0], "by": "w83"},
+						{"clip": "Hoe_Row", "at": [16.32, -58.95, 102.0], "touch": [17.0, -0.03, -58.95], "seconds": [11, 15], "by": "w84"},
+						{
+							"clip": "Hoe_Row",
+							"at": [16.62, -59.37, 102.0],
+							"touch": [17.3, -0.03, -59.3],
+							"seconds": [9, 13],
+							"lines": ["Come out, weed. We both know you’re there."],
+							"by": "w86"
+						},
+						{"leave": "back", "clip": "Set_Table", "at": [14.96, -55.45, 102.0], "by": "w83"},
+						{"clip": "Pick_Ground", "at": [16.9, -58.31, 102.0], "touch": [17.35, 0.32, -58.4], "seconds": [10, 14], "by": "w87"},
+						{"take": "roots", "at": [15.95, -57.59, 102.0], "by": "w88"},
+						{"leave": "away", "at": [16.46, -51.09, 102.0], "face": [16.59, -52.33], "by": "w77"}
 					]
 				},
 				{
-					"clip": "Farm_Harvest",
-					"at": [
-						17.6,
-						-60.5
-					],
-					"face": [
-						17.6,
-						-59.2
-					],
-					"seconds": [
-						14,
-						20
-					],
-					"via": [
-						[
-							16.0,
-							-60.5
-						]
-					],
-					"home_via": [
-						[
-							16.0,
-							-60.5
-						],
-						[
-							13.2,
-							-57.0
-						],
-						[
-							13.4,
-							-51.2
-						]
+					"from": 12,
+					"steps": [
+						{
+							"clip": "Sitting_Eat",
+							"at": [11.49, -52.16, 102.0],
+							"sit": 0.45,
+							"face": [10.47, -49.34],
+							"seconds": [24, 32],
+							"lines": ["Chew, Tam. It isn’t soup."],
+							"by": "w85"
+						},
+						{"clip": "Hang_Cloth", "at": [14.55, -50.8, 102.0], "touch": [14.55, 1.5, -50.38], "seconds": [9, 13], "by": "w89"}
 					]
 				},
 				{
-					"clip": "",
-					"at": [
-						14.0,
-						-57.6
-					],
-					"face": [
-						8.5,
-						-58.8
-					],
-					"seconds": [
-						8,
-						12
-					],
-					"via": [
-						[
-							16.0,
-							-60.5
-						]
+					"from": 17,
+					"steps": [
+						{
+							"clip": "Hang_Cloth",
+							"at": [14.1, -50.8, 102.0],
+							"touch": [14.1, 1.5, -50.38],
+							"seconds": [9, 13],
+							"lines": ["In before the dew. Dew ruins everything."],
+							"by": "w90"
+						},
+						{
+							"clip": "Sitting_Peel",
+							"at": [11.49, -52.16, 102.0],
+							"sit": 0.45,
+							"face": [10.47, -49.34],
+							"seconds": [24, 34],
+							"lines": ["You missed a spot, Tam. Any spot."],
+							"by": "w85"
+						}
 					]
 				}
-			]
+			],
+			"home_by": "w77"
 		}
+	],
+	"ways": {
+		"w1": [-16.34, 49.15, 66.6],
+		"w2": [-16.14, 47.35, 66.6],
+		"w3": [-9.22, 50.1, 68.15],
+		"w4": [26.35, -14.75, 82.51],
+		"w5": [-15.18, 47.65, 66.6],
+		"w6": [-16.4, 45.28, 66.6],
+		"w7": [-16.7, 50.52, 66.6],
+		"w8": [20.94, -16.93, 82.5],
+		"w9": [20.58, -17.59, 82.5],
+		"w10": [-23.44, 51.24, 67.5],
+		"w11": [-23.65, 48.66, 67.5],
+		"w12": [-9.19, 48.94, 68.18],
+		"w13": [-23.15, 48.38, 67.5],
+		"w14": [-23.09, 47.28, 67.5],
+		"w15": [22.93, -18.5, 82.5],
+		"w16": [22.93, -16.9, 82.5],
+		"w17": [22.39, -17.52, 82.5],
+		"w18": [25.55, -14.75, 82.5],
+		"w19": [-8.97, 50.11, 68.18],
+		"w20": [-15.2, 50.4, 66.65],
+		"w21": [-8.6, 49.45, 68.24],
+		"w22": [-10.03, 47.1, 68.04],
+		"w23": [-8.66, 50.97, 68.18],
+		"w24": [22.1, -15.34, 82.5],
+		"w25": [24.2, -15.33, 82.5],
+		"w26": [27.1, -14.85, 82.65],
+		"w27": [-15.51, 60.56, 67.36],
+		"w28": [-16.6, 57.2, 67.03],
+		"w29": [-15.57, 60.55, 67.4],
+		"w30": [22.05, -0.45, 72.96],
+		"w31": [-15.37, 57.92, 66.94],
+		"w32": [-15.37, 60.97, 67.3],
+		"w33": [-9.43, 51.66, 68.09],
+		"w34": [21.4, 0.35, 72.75],
+		"w35": [-9.75, 51.55, 68.07],
+		"w36": [28.5, 0.76, 72.75],
+		"w37": [28.48, 2.9, 72.75],
+		"w38": [-19.82, 167.7, 41.83],
+		"w39": [-19.03, 165.27, 41.71],
+		"w40": [-19.47, 166.64, 41.69],
+		"w41": [-18.32, 162.79, 41.44],
+		"w42": [-20.24, 168.46, 41.84],
+		"w43": [-18.55, 163.91, 41.52],
+		"w44": [-18.84, 164.19, 41.45],
+		"w45": [-19.15, 166.4, 41.84],
+		"w46": [-19.67, 166.25, 41.52],
+		"w47": [5.91, -4.65, 76.0],
+		"w48": [6.65, -4.95, 76.0],
+		"w49": [7.12, -4.96, 76.0],
+		"w50": [4.27, -3.8, 76.0],
+		"w51": [7.8, -4.37, 76.0],
+		"w52": [13.13, -3.35, 76.0],
+		"w53": [12.75, -3.05, 76.0],
+		"w54": [5.12, -4.31, 76.0],
+		"w55": [5.55, -3.3, 76.0],
+		"w56": [6.3, -2.9, 76.0],
+		"w57": [5.89, -4.69, 76.0],
+		"w58": [6.37, -4.84, 76.0],
+		"w59": [3.24, -3.32, 76.0],
+		"w60": [6.93, -5.05, 76.0],
+		"w61": [11.89, -4.8, 76.0],
+		"w62": [12.24, -4.3, 76.0],
+		"w63": [13.22, -2.53, 76.0],
+		"w64": [12.95, -2.36, 76.0],
+		"w65": [6.75, -2.75, 76.0],
+		"w66": [7.4, -4.09, 76.0],
+		"w67": [-9.65, -4.05, 76.2],
+		"w68": [-9.46, -3.35, 76.2],
+		"w69": [-8.09, -4.67, 76.2],
+		"w70": [-6.6, -5.89, 76.2],
+		"w71": [-8.52, -4.1, 76.2],
+		"w72": [-9.45, -4.25, 76.2],
+		"w73": [-6.03, -6.02, 76.2],
+		"w74": [14.75, -53.87, 102.0],
+		"w75": [13.57, -51.31, 102.0],
+		"w76": [10.56, -52.02, 102.0],
+		"w77": [16.46, -51.09, 102.0],
+		"w78": [12.47, -53.91, 102.0],
+		"w79": [13.29, -58.84, 102.0],
+		"w80": [8.5, -57.42, 102.0],
+		"w81": [6.87, -55.81, 102.0],
+		"w82": [6.65, -55.04, 102.0],
+		"w83": [14.96, -55.45, 102.0],
+		"w84": [16.32, -58.95, 102.0],
+		"w85": [11.34, -51.74, 102.0],
+		"w86": [16.62, -59.37, 102.0],
+		"w87": [16.9, -58.31, 102.0],
+		"w88": [15.95, -57.59, 102.0],
+		"w89": [14.55, -50.8, 102.0],
+		"w90": [14.1, -50.8, 102.0],
+		"w91": [-9.5, 50.0, 68.13],
+		"w92": [-12.6, 49.0, 67.24],
+		"w93": [-6.5, 40.0, 69.4],
+		"w94": [3.5, 37.25, 70.37],
+		"w95": [6.0, 36.2, 69.93],
+		"w96": [9.25, 26.25, 71.03],
+		"w97": [10.3, 24.0, 71.2],
+		"w98": [10.25, 14.0, 72.22],
+		"w99": [8.6, 10.5, 72.51],
+		"w100": [8.5, 0.5, 75.96],
+		"w101": [8.4, -0.6, 75.95],
+		"w102": [10.0, -8.0, 76.01],
+		"w103": [19.4, -9.0, 79.25],
+		"w104": [28.6, -9.2, 82.5],
+		"w105": [29.2, -12.3, 82.5],
+		"w106": [21.5, -13.6, 82.5],
+		"w107": [-13.75, 46.5, 67.1],
+		"w108": [-11.5, 43.0, 67.82],
+		"w109": [-10.25, 50.5, 67.92],
+		"w110": [-10.0, 50.25, 68.07],
+		"w111": [-9.75, 50.0, 68.1],
+		"w112": [21.25, -16.5, 82.5],
+		"w113": [23.0, -15.25, 82.5],
+		"w114": [20.75, -17.25, 82.5],
+		"w115": [21.0, -17.0, 82.5],
+		"w116": [21.25, -16.75, 82.5],
+		"w117": [8.5, 9.5, 72.62],
+		"w118": [8.75, 20.5, 71.57],
+		"w119": [7.0, 34.0, 70.13],
+		"w120": [-4.0, 38.75, 69.85],
+		"w121": [-13.5, 51.0, 67.11],
+		"w122": [-13.5, 49.5, 67.17],
+		"w123": [-13.75, 48.75, 67.17],
+		"w124": [-9.75, 49.25, 68.05],
+		"w125": [-13.25, 48.5, 67.22],
+		"w126": [-13.25, 48.75, 67.2],
+		"w127": [-13.0, 47.75, 67.3],
+		"w128": [-10.0, 48.25, 67.97],
+		"w129": [-9.75, 48.5, 68.04],
+		"w130": [-9.5, 48.5, 68.09],
+		"w131": [-9.25, 48.75, 68.16],
+		"w132": [-13.0, 48.75, 67.24],
+		"w133": [-9.5, 49.0, 68.12],
+		"w134": [-9.75, 49.0, 68.07],
+		"w135": [-10.0, 49.25, 68.03],
+		"w136": [-20.0, 49.25, 66.6],
+		"w137": [22.75, -18.25, 82.5],
+		"w138": [23.0, -18.25, 82.5],
+		"w139": [23.0, -18.0, 82.5],
+		"w140": [23.0, -17.75, 82.5],
+		"w141": [23.0, -17.5, 82.5],
+		"w142": [23.0, -17.25, 82.5],
+		"w143": [23.25, -18.25, 82.5],
+		"w144": [23.5, -18.0, 82.5],
+		"w145": [23.75, -17.75, 82.5],
+		"w146": [25.25, -15.25, 82.5],
+		"w147": [23.25, -16.75, 82.5],
+		"w148": [23.5, -16.5, 82.5],
+		"w149": [23.75, -16.25, 82.5],
+		"w150": [22.75, -15.5, 82.5],
+		"w151": [-22.5, 50.75, 67.61],
+		"w152": [-14.5, 50.0, 66.9],
+		"w153": [-10.0, 50.0, 68.07],
+		"w154": [-9.25, 48.5, 68.17],
+		"w155": [-8.5, 50.75, 68.2],
+		"w156": [-9.0, 50.75, 68.16],
+		"w157": [-10.0, 50.75, 68.07],
+		"w158": [23.25, -15.25, 82.5],
+		"w159": [-15.5, 60.25, 67.33],
+		"w160": [-15.5, 60.0, 67.31],
+		"w161": [-15.25, 59.75, 67.12],
+		"w162": [-15.25, 60.25, 67.18],
+		"w163": [-15.25, 60.0, 67.16],
+		"w164": [-14.0, 57.5, 66.78],
+		"w165": [14.0, 5.6, 72.75],
+		"w166": [21.0, 2.4, 72.75],
+		"w167": [-15.5, 57.75, 66.95],
+		"w168": [-16.5, 60.0, 67.59],
+		"w169": [-16.25, 60.25, 67.6],
+		"w170": [-16.0, 60.25, 67.61],
+		"w171": [-15.75, 60.5, 67.49],
+		"w172": [-15.25, 58.25, 66.94],
+		"w173": [-15.25, 58.5, 66.96],
+		"w174": [-15.25, 58.75, 66.99],
+		"w175": [-15.0, 60.25, 67.03],
+		"w176": [-15.25, 60.75, 67.23],
+		"w177": [-14.25, 57.5, 66.78],
+		"w178": [-15.5, 60.75, 67.37],
+		"w179": [-15.0, 60.0, 67.01],
+		"w180": [-9.75, 52.25, 68.04],
+		"w181": [-9.5, 52.0, 68.08],
+		"w182": [24.5, 3.75, 73.12],
+		"w183": [25.5, 3.75, 73.12],
+		"w184": [27.0, 2.0, 72.75],
+		"w185": [28.75, 1.0, 72.75],
+		"w186": [29.0, 1.25, 72.75],
+		"w187": [29.25, 1.5, 72.75],
+		"w188": [29.75, 2.25, 72.9],
+		"w189": [29.25, 2.75, 72.9],
+		"w190": [29.0, 2.75, 72.75],
+		"w191": [28.75, 2.75, 72.75],
+		"w192": [24.25, 3.5, 73.0],
+		"w193": [28.25, 3.0, 72.75],
+		"w194": [28.0, 3.25, 72.79],
+		"w195": [27.5, 3.5, 72.91],
+		"w196": [-19.75, 167.5, 41.78],
+		"w197": [-19.5, 167.25, 41.8],
+		"w198": [-19.25, 166.5, 41.79],
+		"w199": [-19.5, 167.0, 42.08],
+		"w200": [-19.5, 166.5, 41.64],
+		"w201": [-19.25, 166.75, 41.8],
+		"w202": [-19.25, 167.0, 41.88],
+		"w203": [-19.5, 167.5, 41.81],
+		"w204": [-19.5, 166.25, 41.62],
+		"w205": [6.25, -4.75, 76.0],
+		"w206": [6.5, -4.75, 76.0],
+		"w207": [5.75, -4.5, 76.0],
+		"w208": [7.0, -4.75, 76.0],
+		"w209": [7.25, -4.75, 76.0],
+		"w210": [7.5, -4.5, 76.0],
+		"w211": [8.25, -4.25, 76.0],
+		"w212": [8.5, -4.0, 76.0],
+		"w213": [8.75, -3.75, 76.0],
+		"w214": [12.5, -3.75, 76.0],
+		"w215": [13.0, -3.5, 76.0],
+		"w216": [7.75, -4.0, 76.0],
+		"w217": [7.75, -3.75, 76.0],
+		"w218": [7.75, -3.5, 76.0],
+		"w219": [6.25, -3.0, 76.0],
+		"w220": [8.25, -5.25, 76.0],
+		"w221": [12.0, -3.75, 76.0],
+		"w222": [13.0, -3.25, 76.0],
+		"w223": [12.5, -3.0, 76.0],
+		"w224": [12.25, -3.0, 76.0],
+		"w225": [12.0, -3.25, 76.0],
+		"w226": [11.75, -3.5, 76.0],
+		"w227": [6.0, -3.0, 76.0],
+		"w228": [5.75, -3.25, 76.0],
+		"w229": [5.25, -4.0, 76.0],
+		"w230": [5.75, -4.25, 76.0],
+		"w231": [6.0, -4.5, 76.0],
+		"w232": [4.75, -4.0, 76.0],
+		"w233": [5.75, -3.5, 76.0],
+		"w234": [6.0, -3.75, 76.0],
+		"w235": [6.5, -4.0, 76.0],
+		"w236": [6.75, -4.25, 76.0],
+		"w237": [7.0, -4.5, 76.0],
+		"w238": [5.25, -4.25, 76.0],
+		"w239": [6.75, -3.75, 76.0],
+		"w240": [6.5, -3.5, 76.0],
+		"w241": [6.5, -3.25, 76.0],
+		"w242": [6.75, -5.0, 76.0],
+		"w243": [6.5, -5.0, 76.0],
+		"w244": [6.25, -3.25, 76.0],
+		"w245": [6.25, -3.5, 76.0],
+		"w246": [6.25, -4.0, 76.0],
+		"w247": [6.25, -4.25, 76.0],
+		"w248": [6.25, -4.5, 76.0],
+		"w249": [6.0, -4.25, 76.0],
+		"w250": [13.0, -2.75, 76.0],
+		"w251": [8.25, -3.5, 76.0],
+		"w252": [8.0, -3.75, 76.0],
+		"w253": [8.5, -3.5, 76.0],
+		"w254": [7.25, -3.75, 76.0],
+		"w255": [7.0, -3.5, 76.0],
+		"w256": [7.0, -3.25, 76.0],
+		"w257": [7.0, -4.25, 76.0],
+		"w258": [6.75, -4.5, 76.0],
+		"w259": [-9.75, -3.75, 76.2],
+		"w260": [-9.5, -3.5, 76.2],
+		"w261": [-9.5, -4.0, 76.2],
+		"w262": [-9.25, -4.25, 76.2],
+		"w263": [-9.0, -4.25, 76.2],
+		"w264": [-8.75, -4.25, 76.2],
+		"w265": [-10.0, -3.5, 76.2],
+		"w266": [-10.25, -3.25, 76.2],
+		"w267": [-12.0, -3.0, 76.2],
+		"w268": [-12.5, -4.0, 75.9],
+		"w269": [-18.0, -3.75, 75.35],
+		"w270": [-18.5, -3.25, 74.98],
+		"w271": [-18.5, -2.75, 74.7],
+		"w272": [-13.0, -0.75, 73.96],
+		"w273": [-3.0, 1.25, 71.99],
+		"w274": [5.0, 6.25, 73.04],
+		"w275": [6.25, 6.75, 73.0],
+		"w276": [6.5, 7.0, 73.25],
+		"w277": [10.25, 7.25, 73.15],
+		"w278": [10.5, 7.25, 72.84],
+		"w279": [20.5, 0.25, 72.75],
+		"w280": [-8.5, -3.5, 76.2],
+		"w281": [-8.0, -5.0, 76.2],
+		"w282": [-7.5, -5.5, 76.2],
+		"w283": [-7.25, -5.5, 76.2],
+		"w284": [-7.0, -5.75, 76.22],
+		"w285": [-6.75, -5.75, 76.21],
+		"w286": [-9.25, -3.5, 76.2],
+		"w287": [-9.0, -3.75, 76.2],
+		"w288": [-9.0, -4.0, 76.2],
+		"w289": [-7.25, -5.25, 76.2],
+		"w290": [-7.75, -5.25, 76.2],
+		"w291": [-8.5, -4.25, 76.2],
+		"w292": [-7.5, -5.0, 76.2],
+		"w293": [-7.75, -5.0, 76.2],
+		"w294": [-6.75, -6.0, 76.21],
+		"w295": [-7.0, -6.0, 76.22],
+		"w296": [-7.25, -5.75, 76.2],
+		"w297": [-17.0, -4.75, 75.62],
+		"w298": [-9.75, -5.25, 76.2],
+		"w299": [12.0, 6.0, 72.75],
+		"w300": [11.75, 6.25, 72.76],
+		"w301": [-3.5, 1.0, 72.3],
+		"w302": [-13.25, -0.75, 73.96],
+		"w303": [-13.5, -0.75, 73.96],
+		"w304": [-10.5, -5.25, 76.2],
+		"w305": [-8.75, -5.0, 76.2],
+		"w306": [-9.0, -4.5, 76.2],
+		"w307": [-7.5, -5.25, 76.2],
+		"w308": [-7.0, -5.5, 76.2],
+		"w309": [-6.5, -5.75, 76.2],
+		"w310": [-6.25, -6.0, 76.2],
+		"w311": [-10.0, -5.25, 76.2],
+		"w312": [-17.25, -4.5, 75.6],
+		"w313": [-9.5, -5.0, 76.2],
+		"w314": [-6.25, -5.75, 76.2],
+		"w315": [-6.75, -5.25, 76.2],
+		"w316": [-8.75, -4.5, 76.2],
+		"w317": [-6.5, -6.0, 76.2],
+		"w318": [12.0, -51.5, 102.0],
+		"w319": [11.0, -51.75, 102.0],
+		"w320": [15.0, -52.0, 102.0],
+		"w321": [11.5, -51.5, 102.0],
+		"w322": [11.0, -53.0, 102.0],
+		"w323": [10.75, -52.75, 102.0],
+		"w324": [10.5, -52.75, 102.0],
+		"w325": [10.25, -52.5, 102.0],
+		"w326": [10.5, -52.25, 102.0],
+		"w327": [16.0, -51.25, 102.0],
+		"w328": [13.0, -57.5, 102.0],
+		"w329": [13.0, -58.25, 102.0],
+		"w330": [9.75, -57.25, 102.0],
+		"w331": [8.75, -57.25, 102.0],
+		"w332": [10.75, -53.0, 102.0],
+		"w333": [13.0, -57.75, 102.0],
+		"w334": [8.5, -57.25, 102.0],
+		"w335": [10.0, -53.0, 102.0],
+		"w336": [10.25, -52.75, 102.0],
+		"w337": [15.5, -51.5, 102.0],
+		"w338": [10.25, -52.25, 102.0],
+		"w339": [10.0, -52.5, 102.0],
+		"w340": [11.75, -51.5, 102.0],
+		"w341": [10.0, -52.25, 102.0],
+		"w342": [12.25, -52.25, 102.0],
+		"w343": [12.0, -52.0, 102.0],
+		"w344": [11.75, -51.75, 102.0],
+		"w345": [11.5, -51.75, 102.0],
+		"w346": [15.25, -55.75, 102.0],
+		"w347": [15.25, -56.0, 102.0],
+		"w348": [15.5, -56.5, 102.0],
+		"w349": [15.25, -56.25, 102.0],
+		"w350": [12.0, -51.75, 102.0],
+		"w351": [13.75, -51.25, 102.0],
+		"w352": [14.0, -51.0, 102.0],
+		"w353": [14.25, -51.0, 102.0],
+		"w354": [13.5, -51.0, 102.0],
+		"w355": [13.75, -51.0, 102.0],
+		"w356": [14.25, -50.75, 102.0],
+		"w357": [14.75, -50.75, 102.0],
+		"w358": [15.0, -50.75, 102.0],
+		"w359": [15.25, -51.0, 102.0],
+		"w360": [16.25, -51.25, 102.0],
+		"w361": [13.75, -50.75, 102.0],
+		"w362": [13.5, -50.75, 102.0],
+		"w363": [14.75, -51.0, 102.0]
+	},
+	"links": [
+		["w1", "w2"],
+		["w1", "w5"],
+		["w1", "w91"],
+		["w1", "w92"],
+		["w2", "w3"],
+		["w2", "w5"],
+		["w2", "w92"],
+		["w3", "w5"],
+		["w3", "w91"],
+		["w3", "w92"],
+		["w5", "w6"],
+		["w5", "w7"],
+		["w5", "w92"],
+		["w6", "w7"],
+		["w7", "w92"],
+		["w8", "w9"],
+		["w10", "w11"],
+		["w10", "w121"],
+		["w10", "w122"],
+		["w10", "w151"],
+		["w11", "w13"],
+		["w11", "w14"],
+		["w11", "w123"],
+		["w12", "w121"],
+		["w12", "w124"],
+		["w12", "w131"],
+		["w12", "w133"],
+		["w13", "w14"],
+		["w13", "w136"],
+		["w16", "w17"],
+		["w18", "w4"],
+		["w19", "w21"],
+		["w19", "w91"],
+		["w19", "w92"],
+		["w20", "w21"],
+		["w20", "w92"],
+		["w21", "w22"],
+		["w21", "w23"],
+		["w21", "w92"],
+		["w22", "w92"],
+		["w24", "w4"],
+		["w24", "w26"],
+		["w25", "w4"],
+		["w25", "w26"],
+		["w26", "w4"],
+		["w27", "w29"],
+		["w30", "w34"],
+		["w33", "w35"],
+		["w33", "w92"],
+		["w35", "w92"],
+		["w38", "w42"],
+		["w39", "w41"],
+		["w40", "w45"],
+		["w43", "w44"],
+		["w48", "w49"],
+		["w49", "w50"],
+		["w50", "w55"],
+		["w50", "w56"],
+		["w50", "w59"],
+		["w50", "w65"],
+		["w52", "w53"],
+		["w54", "w55"],
+		["w57", "w58"],
+		["w61", "w62"],
+		["w62", "w64"],
+		["w63", "w64"],
+		["w67", "w72"],
+		["w69", "w71"],
+		["w74", "w75"],
+		["w74", "w78"],
+		["w75", "w77"],
+		["w75", "w78"],
+		["w77", "w81"],
+		["w77", "w82"],
+		["w81", "w82"],
+		["w83", "w84"],
+		["w83", "w86"],
+		["w84", "w86"],
+		["w87", "w88"],
+		["w92", "w93"],
+		["w93", "w94"],
+		["w94", "w95"],
+		["w95", "w96"],
+		["w96", "w97"],
+		["w97", "w98"],
+		["w98", "w99"],
+		["w100", "w99"],
+		["w100", "w101"],
+		["w101", "w102"],
+		["w101", "w117"],
+		["w102", "w103"],
+		["w103", "w104"],
+		["w104", "w105"],
+		["w105", "w106"],
+		["w106", "w4"],
+		["w106", "w24"],
+		["w106", "w112"],
+		["w106", "w137"],
+		["w107", "w3"],
+		["w107", "w6"],
+		["w108", "w6"],
+		["w108", "w93"],
+		["w109", "w7"],
+		["w109", "w110"],
+		["w110", "w111"],
+		["w111", "w91"],
+		["w111", "w152"],
+		["w111", "w153"],
+		["w112", "w8"],
+		["w113", "w4"],
+		["w113", "w8"],
+		["w113", "w18"],
+		["w113", "w116"],
+		["w113", "w150"],
+		["w114", "w9"],
+		["w114", "w115"],
+		["w115", "w116"],
+		["w117", "w99"],
+		["w118", "w97"],
+		["w118", "w99"],
+		["w119", "w95"],
+		["w119", "w97"],
+		["w120", "w93"],
+		["w120", "w95"],
+		["w122", "w92"],
+		["w123", "w92"],
+		["w123", "w124"],
+		["w124", "w125"],
+		["w125", "w13"],
+		["w126", "w13"],
+		["w126", "w92"],
+		["w127", "w14"],
+		["w127", "w128"],
+		["w128", "w129"],
+		["w129", "w130"],
+		["w130", "w131"],
+		["w132", "w14"],
+		["w132", "w92"],
+		["w133", "w134"],
+		["w134", "w135"],
+		["w135", "w92"],
+		["w135", "w136"],
+		["w137", "w15"],
+		["w138", "w15"],
+		["w138", "w139"],
+		["w139", "w140"],
+		["w140", "w141"],
+		["w141", "w142"],
+		["w142", "w16"],
+		["w143", "w15"],
+		["w143", "w144"],
+		["w144", "w145"],
+		["w145", "w18"],
+		["w145", "w146"],
+		["w146", "w4"],
+		["w147", "w16"],
+		["w147", "w148"],
+		["w148", "w149"],
+		["w149", "w4"],
+		["w150", "w17"],
+		["w151", "w92"],
+		["w152", "w20"],
+		["w153", "w20"],
+		["w154", "w19"],
+		["w154", "w22"],
+		["w155", "w21"],
+		["w155", "w23"],
+		["w156", "w23"],
+		["w156", "w157"],
+		["w157", "w92"],
+		["w158", "w24"],
+		["w158", "w25"],
+		["w159", "w27"],
+		["w159", "w29"],
+		["w159", "w160"],
+		["w159", "w163"],
+		["w160", "w161"],
+		["w161", "w28"],
+		["w161", "w33"],
+		["w161", "w163"],
+		["w161", "w164"],
+		["w161", "w174"],
+		["w162", "w27"],
+		["w162", "w29"],
+		["w162", "w163"],
+		["w162", "w179"],
+		["w163", "w164"],
+		["w164", "w28"],
+		["w164", "w92"],
+		["w164", "w176"],
+		["w164", "w177"],
+		["w165", "w99"],
+		["w165", "w166"],
+		["w166", "w30"],
+		["w166", "w34"],
+		["w167", "w28"],
+		["w167", "w31"],
+		["w168", "w28"],
+		["w168", "w169"],
+		["w169", "w170"],
+		["w170", "w171"],
+		["w171", "w29"],
+		["w172", "w31"],
+		["w172", "w173"],
+		["w173", "w174"],
+		["w174", "w175"],
+		["w175", "w176"],
+		["w176", "w32"],
+		["w177", "w31"],
+		["w178", "w27"],
+		["w178", "w29"],
+		["w178", "w32"],
+		["w179", "w180"],
+		["w180", "w181"],
+		["w181", "w33"],
+		["w182", "w30"],
+		["w182", "w34"],
+		["w182", "w183"],
+		["w182", "w195"],
+		["w183", "w184"],
+		["w183", "w192"],
+		["w184", "w36"],
+		["w185", "w36"],
+		["w185", "w186"],
+		["w186", "w187"],
+		["w187", "w188"],
+		["w188", "w189"],
+		["w189", "w190"],
+		["w190", "w191"],
+		["w191", "w37"],
+		["w192", "w30"],
+		["w193", "w37"],
+		["w193", "w194"],
+		["w194", "w195"],
+		["w196", "w38"],
+		["w196", "w42"],
+		["w196", "w197"],
+		["w197", "w38"],
+		["w197", "w198"],
+		["w197", "w199"],
+		["w198", "w39"],
+		["w199", "w40"],
+		["w199", "w201"],
+		["w200", "w39"],
+		["w200", "w40"],
+		["w200", "w41"],
+		["w200", "w43"],
+		["w200", "w44"],
+		["w200", "w46"],
+		["w201", "w41"],
+		["w202", "w42"],
+		["w202", "w43"],
+		["w203", "w42"],
+		["w203", "w43"],
+		["w204", "w45"],
+		["w204", "w46"],
+		["w205", "w47"],
+		["w205", "w57"],
+		["w205", "w206"],
+		["w205", "w243"],
+		["w206", "w48"],
+		["w206", "w49"],
+		["w206", "w50"],
+		["w206", "w58"],
+		["w206", "w242"],
+		["w206", "w258"],
+		["w207", "w47"],
+		["w207", "w50"],
+		["w207", "w57"],
+		["w207", "w59"],
+		["w207", "w238"],
+		["w208", "w48"],
+		["w208", "w49"],
+		["w208", "w209"],
+		["w208", "w237"],
+		["w209", "w49"],
+		["w209", "w210"],
+		["w210", "w51"],
+		["w211", "w51"],
+		["w211", "w212"],
+		["w212", "w213"],
+		["w213", "w214"],
+		["w213", "w221"],
+		["w214", "w63"],
+		["w214", "w64"],
+		["w214", "w65"],
+		["w214", "w215"],
+		["w214", "w219"],
+		["w214", "w250"],
+		["w214", "w251"],
+		["w214", "w253"],
+		["w215", "w52"],
+		["w216", "w51"],
+		["w216", "w66"],
+		["w216", "w217"],
+		["w216", "w252"],
+		["w217", "w218"],
+		["w218", "w219"],
+		["w219", "w50"],
+		["w219", "w61"],
+		["w219", "w62"],
+		["w219", "w221"],
+		["w219", "w228"],
+		["w220", "w49"],
+		["w220", "w52"],
+		["w220", "w226"],
+		["w221", "w52"],
+		["w222", "w52"],
+		["w222", "w53"],
+		["w223", "w53"],
+		["w223", "w224"],
+		["w224", "w225"],
+		["w225", "w226"],
+		["w226", "w227"],
+		["w227", "w50"],
+		["w228", "w229"],
+		["w229", "w54"],
+		["w229", "w55"],
+		["w230", "w54"],
+		["w230", "w231"],
+		["w231", "w49"],
+		["w231", "w50"],
+		["w231", "w57"],
+		["w231", "w58"],
+		["w231", "w249"],
+		["w232", "w50"],
+		["w232", "w54"],
+		["w233", "w55"],
+		["w233", "w234"],
+		["w234", "w235"],
+		["w235", "w236"],
+		["w236", "w237"],
+		["w237", "w239"],
+		["w238", "w54"],
+		["w239", "w240"],
+		["w240", "w241"],
+		["w241", "w56"],
+		["w242", "w49"],
+		["w242", "w60"],
+		["w242", "w243"],
+		["w244", "w56"],
+		["w244", "w245"],
+		["w245", "w246"],
+		["w246", "w247"],
+		["w246", "w249"],
+		["w247", "w248"],
+		["w248", "w58"],
+		["w250", "w61"],
+		["w250", "w62"],
+		["w250", "w63"],
+		["w251", "w252"],
+		["w252", "w253"],
+		["w254", "w66"],
+		["w254", "w255"],
+		["w255", "w256"],
+		["w256", "w65"],
+		["w257", "w66"],
+		["w257", "w258"],
+		["w259", "w67"],
+		["w259", "w260"],
+		["w259", "w265"],
+		["w260", "w68"],
+		["w261", "w67"],
+		["w261", "w262"],
+		["w262", "w72"],
+		["w262", "w263"],
+		["w262", "w306"],
+		["w263", "w264"],
+		["w263", "w316"],
+		["w264", "w69"],
+		["w264", "w71"],
+		["w264", "w288"],
+		["w264", "w298"],
+		["w265", "w266"],
+		["w266", "w267"],
+		["w267", "w68"],
+		["w267", "w268"],
+		["w268", "w269"],
+		["w269", "w270"],
+		["w269", "w304"],
+		["w270", "w271"],
+		["w270", "w297"],
+		["w270", "w312"],
+		["w271", "w272"],
+		["w271", "w302"],
+		["w271", "w303"],
+		["w272", "w273"],
+		["w273", "w274"],
+		["w274", "w275"],
+		["w274", "w301"],
+		["w275", "w276"],
+		["w276", "w277"],
+		["w277", "w278"],
+		["w278", "w279"],
+		["w278", "w300"],
+		["w279", "w30"],
+		["w280", "w68"],
+		["w280", "w281"],
+		["w281", "w282"],
+		["w281", "w290"],
+		["w281", "w291"],
+		["w282", "w283"],
+		["w282", "w296"],
+		["w282", "w297"],
+		["w283", "w72"],
+		["w283", "w284"],
+		["w283", "w308"],
+		["w284", "w285"],
+		["w285", "w70"],
+		["w285", "w289"],
+		["w285", "w308"],
+		["w285", "w309"],
+		["w285", "w317"],
+		["w286", "w68"],
+		["w286", "w287"],
+		["w287", "w288"],
+		["w289", "w290"],
+		["w289", "w292"],
+		["w290", "w308"],
+		["w290", "w315"],
+		["w290", "w316"],
+		["w291", "w71"],
+		["w292", "w293"],
+		["w293", "w69"],
+		["w293", "w307"],
+		["w294", "w70"],
+		["w294", "w295"],
+		["w295", "w296"],
+		["w297", "w298"],
+		["w297", "w308"],
+		["w299", "w30"],
+		["w299", "w300"],
+		["w301", "w302"],
+		["w301", "w303"],
+		["w304", "w305"],
+		["w305", "w69"],
+		["w306", "w69"],
+		["w307", "w308"],
+		["w309", "w310"],
+		["w310", "w73"],
+		["w310", "w317"],
+		["w311", "w69"],
+		["w311", "w312"],
+		["w311", "w313"],
+		["w313", "w72"],
+		["w314", "w73"],
+		["w314", "w315"],
+		["w318", "w74"],
+		["w318", "w319"],
+		["w319", "w76"],
+		["w320", "w74"],
+		["w320", "w77"],
+		["w320", "w83"],
+		["w320", "w333"],
+		["w320", "w346"],
+		["w320", "w347"],
+		["w320", "w349"],
+		["w321", "w75"],
+		["w321", "w76"],
+		["w322", "w78"],
+		["w322", "w323"],
+		["w323", "w324"],
+		["w324", "w325"],
+		["w324", "w332"],
+		["w325", "w326"],
+		["w325", "w336"],
+		["w326", "w76"],
+		["w327", "w77"],
+		["w327", "w78"],
+		["w328", "w74"],
+		["w328", "w329"],
+		["w329", "w79"],
+		["w330", "w79"],
+		["w330", "w331"],
+		["w331", "w74"],
+		["w331", "w80"],
+		["w331", "w337"],
+		["w332", "w79"],
+		["w333", "w79"],
+		["w334", "w80"],
+		["w334", "w335"],
+		["w335", "w336"],
+		["w337", "w77"],
+		["w338", "w76"],
+		["w338", "w339"],
+		["w338", "w341"],
+		["w339", "w81"],
+		["w339", "w82"],
+		["w340", "w76"],
+		["w340", "w77"],
+		["w340", "w345"],
+		["w340", "w352"],
+		["w340", "w362"],
+		["w341", "w82"],
+		["w342", "w83"],
+		["w342", "w84"],
+		["w342", "w86"],
+		["w342", "w87"],
+		["w342", "w88"],
+		["w342", "w343"],
+		["w343", "w344"],
+		["w344", "w345"],
+		["w344", "w350"],
+		["w345", "w85"],
+		["w346", "w84"],
+		["w347", "w86"],
+		["w347", "w88"],
+		["w348", "w83"],
+		["w348", "w87"],
+		["w349", "w87"],
+		["w350", "w77"],
+		["w350", "w351"],
+		["w350", "w354"],
+		["w351", "w352"],
+		["w352", "w353"],
+		["w352", "w356"],
+		["w353", "w89"],
+		["w354", "w355"],
+		["w355", "w90"],
+		["w356", "w89"],
+		["w356", "w90"],
+		["w357", "w89"],
+		["w357", "w358"],
+		["w358", "w359"],
+		["w359", "w360"],
+		["w360", "w77"],
+		["w360", "w363"],
+		["w361", "w90"],
+		["w361", "w362"],
+		["w363", "w89"]
 	]
 }

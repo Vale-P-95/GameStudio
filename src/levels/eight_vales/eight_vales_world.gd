@@ -21,31 +21,61 @@ const LAYER_STONE := 3
 const LAYER_MUD := 4
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {"road": [1.5, 1.8], "trail": [0.7, 1.1], "street": [1.3, 0.8]}
-const GROUND_UV_SCALE := 0.16
+## The steep sides of the trails: how far from the middle they are looked for (m), and how steep
+## (rise over run).
+const SIDE_REACH := 5.0
+const SIDE_SLOPE := 0.65
+const WALL_SLOPE := 0.8
+## The knolls west of the village (x, z, m) whose bare rock pierces the sculpted walls, and the drop
+## to the next point (m) from which their ground is all turf, and all slate.
+const BARE_KNOLL := Rect2i(-52, -27, 23, 24)
+const KNOLL_TURF := 0.35
+const KNOLL_ROCK := 0.75
+## The tone of its slate runs between these, as the folds of the sculpted wall do. Its leaves are
+## drawn finer than on the great slopes (percent, as Terrain3D counts it).
+const KNOLL_TONES: Array[Color] = [Color(0.64, 0.66, 0.78), Color(0.90, 0.91, 1.0)]
+const KNOLL_SCALE := -60.0
+## The plugin takes the texture of a steep side along the smoothed slope of each point. On a small
+## knoll the ground really faces elsewhere and the texture smears into stripes: there the side comes
+## from the triangle itself, and a flat top keeps the view from above. On a sharp crest the
+## smoothed normal looks up while both faces fall away: those are seen from the side too.
+const SIDE_TEST := "if (i_normal.y <= side_view) {"
+const SIDE_TEST_BY_FACE := """vec3 face = cross(base_ddy, base_ddx);
+	face = normalize(face + vec3(0.0, 1e-9, 0.0));
+	face *= face.y < 0.0 ? -1.0 : 1.0;
+	if (face.y < side_view || (i_normal.y <= side_view && face.y < 0.88)) {"""
+const SIDE_WAY := "round(normalize(-i_normal.xz) * 1.3065629648763765);"
+const SIDE_WAY_BY_FACE := """round(normalize(
+				i_normal.y > side_view || dot(normalize(i_normal.xz), normalize(face.xz)) < 0.8
+				? -face.xz : -i_normal.xz)
+				* 1.3065629648763765);"""
+const GRAIN := 0.1
 const GROUND_NORMAL_DEPTH := 0.9
-const STONE_UV_SCALE := 0.5
 const WIND_BED := "res://audio/ambience/amb_eight_vales_01.ogg"
 const FALL_BED := "res://audio/ambience/amb_cedar_gorge_01.ogg"
 const BROOK_BED := "res://audio/ambience/amb_brook_pools_%02d.ogg"
 ## One point of the brook out of this many has its sound.
 const BROOK_SOUND_STEP := 3
-## The moss of the vale is warmer than the painted terraces, its paths greyer than the gravel.
-const TINTS: Dictionary[int, Color] = {
-	0: Color(0.82, 0.76, 0.52),
-	LAYER_SLATE: Color(0.84, 0.98, 0.90),
-	LAYER_PATH: Color(0.70, 0.76, 0.84),
-	LAYER_MUD: Color(0.56, 0.66, 0.56)
-}
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"gorge": 4, "edge": 6, "crag": 5}
+## The walls wear the slate of the plate, the same that shows on the steep ground around them.
 const ROCK_LOOK := {
-	"rock_tint": Vector3(0.80, 1.06, 1.30),
-	"moss_gain": 0.24,
-	"moss_light": Color("#93A443"),
-	"moss_deep": Color("#3A5A34"),
-	"ink_color": Color("#2C3444"),
-	"shadow_tint": Color(0.40, 0.46, 0.80),
+	"rock_metres": 3.6,
+	"rock_tint": Vector3(0.62, 0.64, 0.72),
+	"moss_gain": 0.06,
+	"moss_metres": 5.0,
+	"moss_light": Color("#84B162"),
+	"moss_deep": Color("#4B7F41"),
+	"ink_color": Color("#2C3048"),
 }
+## The walls and stairs of the village are cut from the same slate: the stone of the building kit
+## comes out olive without this.
+const STONE_TINT := Vector3(0.96, 1.0, 1.38)
+## The loose rocks of the kit were painted brown: they fell from these walls too.
+const KIT_ROCKS: Array[String] = [
+	"mountain_gorge_rock_a", "mountain_gorge_rock_b", "mountain_ford_stone"
+]
+const KIT_ROCK_TINT := Color(0.95, 1.05, 1.24)
 ## Water of the vale: jade in the pool, clear and quick in the stream.
 const POOL_LOOK := {
 	"deep_color": Color("#035068"),
@@ -78,12 +108,18 @@ const SHELF_WIDTH := 4.6
 ## Side of a square of the pool mesh, and how far it runs under the shore (m).
 const POOL_CELL := 0.75
 const POOL_UNDER := 0.5
+## Where the pool runs out into the river (m from its middle): its sheet goes on there, and between
+## these two distances it sinks under the ribbon of the river.
+const POOL_OUTLET := Rect2(-5.5, 6.0, 12.0, 14.0)
+const POOL_SINKS := Vector2(14.0, 18.0)
 ## The arcs of colours in the spray of the two falls, radius in metres.
 const RAINBOWS: Array[float] = [6.5, 8.0]
 const CLOUD_LEVEL := 24.0
 
 var objects: ObjectPlacer
 
+## Surface and own material of each rock of the kit turned to slate.
+var _kit_paint: Dictionary[Mesh, Array] = {}
 var _rescue_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RESCUE_PATH))
 var _rescue := WedgeRescue.new(_rescue_data)
 
@@ -100,13 +136,16 @@ func _init() -> void:
 	landing_path = ""
 	spawn_poi = "V01"
 	start_preset = "vale_morning"
+	ground_plate = "eight_vales"
+	stone_tint = STONE_TINT
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_PATH
 	ground.bare_layers = [LAYER_STONE, LAYER_MUD]
 
 
-## Moss and grass, slate on the steep ground, gravel paths, village paving, mud of the rice.
+## Turf, slate on the steep ground, river gravel on beds and paths, slabs in the village, mud of the
+## rice: painted from the plate of the land (tools/art/ground_plates/eight_vales.json).
 func _terrain_layers() -> Array:
 	return [
 		["terrace", Color("#7F9A4E")],
@@ -117,14 +156,28 @@ func _terrain_layers() -> Array:
 	]
 
 
+## The leaves of the slate and the slabs of the village are longer than the step of the ground:
+## turned at every point, as the turf is against repeats, they would melt into each other.
+func _build_terrain() -> void:
+	super._build_terrain()
+	for i: int in [LAYER_SLATE, LAYER_STONE]:
+		var asset := terrain.assets.get_texture_asset(i)
+		asset.detiling_rotation = 0.0
+		asset.detiling_shift = 0.0
+	# The grain of the old photographic ground would cover the painted strokes.
+	terrain.material.set_shader_param("detail_strength", GRAIN)
+	var shader := terrain.material.shader_override
+	if shader != null and shader.code.contains(SIDE_TEST) and shader.code.contains(SIDE_WAY):
+		shader.code = shader.code.replace(SIDE_TEST, SIDE_TEST_BY_FACE).replace(
+			SIDE_WAY, SIDE_WAY_BY_FACE
+		)
+
+
 func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := super._make_terrain_assets()
 	for i in assets.get_texture_count():
 		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
-		asset.uv_scale = GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
-		asset.albedo_color = TINTS.get(i, Color.WHITE)
-	assets.get_texture_asset(LAYER_STONE).uv_scale = STONE_UV_SCALE
 	return assets
 
 
@@ -147,6 +200,9 @@ func _paint_ground() -> void:
 	var pool: Dictionary = data["pool"]
 	ground.paint_line([pool["c"], pool["c"]], float(pool["a"]), 2.0, LAYER_PATH)
 	ground.paint_paths()
+	_turf_on_the_steep_sides()
+	_turf_behind_the_walls()
+	_slate_on_the_knoll()
 	for spot: Array in data["paved"]:
 		var at := [spot[0], spot[1]]
 		ground.paint_line([at, at], float(spot[2]), float(spot[3]), LAYER_STONE)
@@ -154,7 +210,93 @@ func _paint_ground() -> void:
 	ground.paint_line(data["paths"]["shop_lane"]["pts"], 1.2, 0.7, LAYER_STONE)
 
 
+## Gravel does not lie on a steep side: where a trail runs along one, turf holds the earth and joins
+## the moss of the sculpted rock beside it, as on the top of the cliff of the plate.
+func _turf_on_the_steep_sides() -> void:
+	for path: Dictionary in layout.paths().values():
+		if not PAINTED_PATHS.has(path["kind"]):
+			continue
+		var line := PackedVector2Array()
+		for point: Array in path["pts"]:
+			line.append(Vector2(float(point[0]), float(point[1])))
+		for i in line.size() - 1:
+			var low := (line[i].min(line[i + 1]) - Vector2.ONE * SIDE_REACH).floor()
+			var high := (line[i].max(line[i + 1]) + Vector2.ONE * SIDE_REACH).ceil()
+			for x in range(int(low.x), int(high.x) + 1):
+				for z in range(int(low.y), int(high.y) + 1):
+					var at := Vector2(x, z)
+					var near := Geometry2D.get_closest_point_to_segment(at, line[i], line[i + 1])
+					if at.distance_to(near) < SIDE_REACH and _slope_at(at) > SIDE_SLOPE:
+						_lay_turf(at)
+
+
+## Where the sculpted walls stand, the steep ground behind them comes out here and there over their
+## top: it wears the turf of the top of a cliff, so it joins their moss.
+func _turf_behind_the_walls() -> void:
+	for area: Array in LandDressing.load_rules(dressing_path)["cliffs"]["skip"]:
+		for x in range(int(area[0]), int(area[1]) + 1):
+			for z in range(int(area[2]), int(area[3]) + 1):
+				if _slope_at(Vector2(x, z)) > WALL_SLOPE:
+					_lay_turf(Vector2(x, z))
+
+
+## The knoll is the same rock as the wall that wraps it: slate on every side that falls away, turf
+## only where earth can lie.
+func _slate_on_the_knoll() -> void:
+	var folds := FastNoiseLite.new()
+	folds.seed = 5
+	folds.frequency = 0.28
+	for x in range(BARE_KNOLL.position.x, BARE_KNOLL.end.x):
+		for z in range(BARE_KNOLL.position.y, BARE_KNOLL.end.y):
+			var drop := _drop_at(Vector2(x, z))
+			if drop <= KNOLL_TURF:
+				continue
+			# Tongues of moss come down the sides, as on the wall.
+			var tongue := smoothstep(0.15, 0.35, folds.get_noise_2d(x + 90.0, z))
+			var turf := maxf(1.0 - smoothstep(KNOLL_TURF, KNOLL_ROCK, drop), tongue)
+			_lay(Vector2(x, z), LAYER_SLATE, turf)
+			var tone := smoothstep(-0.35, 0.35, folds.get_noise_2d(x, z))
+			var spot := Vector3(x, 0.0, z)
+			var paint := KNOLL_TONES[0].lerp(KNOLL_TONES[1], tone).lerp(Color.WHITE, turf)
+			terrain.data.set_color(spot, paint)
+			terrain.data.set_control_scale(spot, KNOLL_SCALE)
+	terrain.data.update_maps(Terrain3DRegion.TYPE_COLOR)
+
+
+func _lay_turf(at: Vector2) -> void:
+	_lay(at, 0, 0.0)
+
+
+## One layer at a point of the ground, with a share of `turf` (0-1) over it.
+func _lay(at: Vector2, layer: int, turf: float) -> void:
+	var spot := Vector3(at.x, 0.0, at.y)
+	if not terrain.data.has_regionp(spot):
+		return
+	terrain.data.set_control_auto(spot, false)
+	terrain.data.set_control_base_id(spot, layer)
+	terrain.data.set_control_overlay_id(spot, 0)
+	terrain.data.set_control_blend(spot, turf)
+
+
+## Rise over run of the ground, on two metres.
+func _slope_at(at: Vector2) -> float:
+	var east := height_at(at.x + 1.0, at.y) - height_at(at.x - 1.0, at.y)
+	var south := height_at(at.x, at.y + 1.0) - height_at(at.x, at.y - 1.0)
+	return Vector2(east, south).length() * 0.5
+
+
+## How far the ground falls or climbs to the steepest of the four points beside this one (m): unlike
+## a slope across it, it sees both sides of a crest.
+func _drop_at(at: Vector2) -> float:
+	var here := height_at(at.x, at.y)
+	var drop := 0.0
+	for way: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]:
+		drop = maxf(drop, absf(height_at(at.x + way.x, at.y + way.y) - here))
+	return drop
+
+
 func _build_level_content() -> void:
+	_turn_kit_rocks_to_slate()
 	# The barrels, gardens and tools of the villages are the ones of the Hollow Plains kit.
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
@@ -168,7 +310,12 @@ func _build_level_content() -> void:
 	walls.name = "RockWalls"
 	walls.use(ASSET_DIR + "vale_rock_walls/", ROCK_TILES, DATA_DIR + "eight_vales_boulders.json")
 	add_child(walls)
-	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), ROCK_LOOK)
+	var look := ROCK_LOOK.duplicate()
+	look["rock_albedo"] = load(GroundPlates.path(ground_plate, "slate", "albedo"))
+	# The moss is the turf itself, so that no seam shows where rock and ground meet.
+	look["moss_albedo"] = load(GroundPlates.path(ground_plate, "terrace", "albedo"))
+	look["rock_normal"] = load(GroundPlates.path(ground_plate, "slate", "normal"))
+	walls.build(ground.patches(), look)
 	# Steep ground hides behind the sculpted walls, which cast its shadow already.
 	terrain.cast_shadows = RenderingServer.SHADOW_CASTING_SETTING_OFF
 	var horizon := HighHorizon.new()
@@ -182,7 +329,7 @@ func _build_level_content() -> void:
 	_build_pool()
 	var banks := RiceBanks.new()
 	banks.name = "RiceBanks"
-	banks.setup(layout.data["lines"]["rice_lips"], height_at)
+	banks.setup(layout.data["lines"]["rice_lips"], height_at, ground.patches())
 	add_child(banks)
 	var props := ValeProps.new()
 	props.name = "ValeProps"
@@ -190,6 +337,28 @@ func _build_level_content() -> void:
 	props.setup({}, height_at)
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_add_sounds()
+
+
+## The kit keeps one mesh per piece for the whole game, and the Narrows use the same rocks: they
+## get their own paint back when this land is left.
+func _turn_kit_rocks_to_slate() -> void:
+	for piece in KIT_ROCKS:
+		for level in KitLibrary.LOD_SUFFIXES.size():
+			var mesh := KitLibrary.mesh(piece, level)
+			if mesh == null or _kit_paint.has(mesh):
+				continue
+			for i in mesh.get_surface_count():
+				var paint := mesh.surface_get_material(i) as ShaderMaterial
+				if paint != null and paint.resource_name == KitLibrary.SOLID_MATERIAL:
+					_kit_paint[mesh] = [i, paint]
+					mesh.surface_set_material(i, KitSurface.tinted(paint, KIT_ROCK_TINT))
+
+
+func _exit_tree() -> void:
+	super._exit_tree()
+	for mesh in _kit_paint:
+		mesh.surface_set_material(_kit_paint[mesh][0], _kit_paint[mesh][1])
+	_kit_paint.clear()
 
 
 ## The houses of the village with a furnished inside, each with its doors in meta "doors".
@@ -266,12 +435,13 @@ func _build_pool() -> void:
 	var reach := Vector2(float(pool["a"]), float(pool["b"])) + Vector2.ONE * 3.0
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var count := Vector2i((reach * 2.0 / POOL_CELL).ceil())
+	var count := Vector2i(((reach + POOL_OUTLET.end.max(reach)) / POOL_CELL).ceil())
 	for i in count.x:
 		for j in count.y:
 			var from := Vector2(i, j) * POOL_CELL - reach
-			var middle := (from + Vector2.ONE * POOL_CELL * 0.5) / reach
-			if middle.length() > 1.0 or not _is_wet(from, pool, level):
+			var middle := from + Vector2.ONE * POOL_CELL * 0.5
+			var inside := (middle / reach).length() <= 1.0 or POOL_OUTLET.has_point(middle)
+			if not inside or not _is_wet(from, pool, level):
 				continue
 			for corner: Vector2 in [
 				Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN
@@ -279,7 +449,7 @@ func _build_pool() -> void:
 				var at := from + corner * POOL_CELL
 				tool.set_normal(Vector3.UP)
 				tool.set_tangent(Plane(1.0, 0.0, 0.0, 1.0))
-				tool.add_vertex(Vector3(at.x, 0.0, at.y))
+				tool.add_vertex(Vector3(at.x, _pool_sinks(at, pool, level), at.y))
 	tool.index()
 	var water := MeshInstance3D.new()
 	water.name = "Pool"
@@ -291,6 +461,16 @@ func _build_pool() -> void:
 	water.material_override = material
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+
+
+## How far under its level the sheet of the pool lies at `at` (m from its middle, 0 or less): at the
+## outlet it slides under the water of the river, along an uneven line.
+func _pool_sinks(at: Vector2, pool: Dictionary, level: float) -> float:
+	var share := smoothstep(POOL_SINKS.x, POOL_SINKS.y, at.y + 0.5 * sin(at.x * 1.9))
+	if share <= 0.0:
+		return 0.0
+	var bed := height_at(float(pool["c"][0]), float(pool["c"][1]) + at.y)
+	return share * minf(bed + Brook.DEPTH * 0.7 - level, 0.0)
 
 
 func _is_wet(from: Vector2, pool: Dictionary, level: float) -> bool:

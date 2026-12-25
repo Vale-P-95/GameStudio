@@ -131,3 +131,39 @@ func test_the_skin_bends_and_never_tears_between_rigid_and_loose() -> void:
 		var step := absf(map.decode_half(a * 8) - map.decode_half(b * 8))
 		worst = maxf(worst, step - vertices[a].distance_to(vertices[b]) / over)
 	assert_float(worst).is_less(0.01)
+
+
+func test_the_meek_ones_have_it_too() -> void:
+	var leshy: Leshy = (
+		(load("res://src/gameplay/creatures/leshy/leshy.tscn") as PackedScene).instantiate()
+	)
+	add_child(auto_free(leshy))
+	assert_object(leshy.living).is_not_null()
+	var man: WildMan = (
+		(load("res://src/gameplay/creatures/wild_man/wild_man.tscn") as PackedScene).instantiate()
+	)
+	add_child(auto_free(man))
+	assert_object(man.living).is_not_null()
+
+
+func test_the_squonk_swings_and_still_melts() -> void:
+	var squonk := SquonkBody.new()
+	add_child(auto_free(squonk))
+	assert_object(squonk.living).is_not_null()
+	var skin := squonk.find_child("Squonk", true, false) as MeshInstance3D
+	var paint := skin.get_surface_override_material(0) as ShaderMaterial
+	assert_object(paint.shader).is_same(SquonkBody.SKIN_LIVING)
+	assert_object(paint.get_shader_parameter(&"bone_data")).is_not_null()
+	squonk.set_melt(0.6)
+	assert_float(paint.get_shader_parameter(&"melt")).is_equal_approx(0.6, 0.001)
+
+
+func test_a_body_born_in_a_paused_game_keeps_its_shape() -> void:
+	# Nothing has run yet: what was sent must be the pose of the bones, not zeros.
+	var squonk: SquonkBody = auto_free(SquonkBody.new())
+	var sent: Image = squonk.living._image
+	for bone in sent.get_width():
+		for row in 3:
+			var still := Color(0.0, 0.0, 0.0, 0.0)
+			still[row] = 1.0
+			assert_that(sent.get_pixel(bone, row)).is_equal(still)
