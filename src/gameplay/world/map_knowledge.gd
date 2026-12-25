@@ -11,6 +11,7 @@ extends RefCounted
 ## A place was written on the map for the first time.
 signal place_noted(id: StringName)
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 const KEY_KNOWN := "known"
 const KEY_SHEETS := "sheets"
 
@@ -89,9 +90,9 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	_known.clear()
 	_sheets.clear()
-	for id: Variant in state.get(KEY_KNOWN, []):
+	for id in SaveRead.as_texts(state.get(KEY_KNOWN)):
 		_known.append(StringName(id))
-	for sheet: Variant in state.get(KEY_SHEETS, []):
+	for sheet in SaveRead.as_texts(state.get(KEY_SHEETS)):
 		_sheets.append(StringName(sheet))
 
 

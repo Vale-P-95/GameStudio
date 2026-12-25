@@ -13,6 +13,8 @@ signal shown(hint: HintData)
 ## The hint on screen went away (done, or replaced by nothing).
 signal cleared(hint: HintData)
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
+
 ## Every hint, in help-page order.
 var catalog: Array[HintData] = []
 ## The hint on screen now, or null.
@@ -79,5 +81,5 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	_shown.clear()
 	current = null
-	for id: Variant in state.get("shown", []):
-		_shown[StringName(str(id))] = true
+	for id in SaveRead.as_texts(state.get("shown")):
+		_shown[StringName(id)] = true
