@@ -26,6 +26,7 @@ from scipy.interpolate import CubicSpline, PchipInterpolator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bark_relief  # noqa: E402
+import limb_joint  # noqa: E402
 
 BARKS = Path(__file__).resolve().parents[3] / "assets/art/3d/environments/trees/textures/bark"
 UP = np.array([0.0, 0.0, 1.0])
@@ -255,7 +256,10 @@ def stilt_roots(spec, trunk, radii, rng):
 
 
 class Mesh:
-    def __init__(self):
+    """`coat`: bark of bark_relief.py worn by the tubes added here; `relief`: cut it into the trunks."""
+
+    def __init__(self, coat=None, relief=False):
+        self.coat, self.relief = coat, relief
         self.v, self.n, self.uv, self.c, self.f = [], [], [], [], []
 
     def add(self, v, n, uv, c, f):
@@ -271,11 +275,17 @@ def rounded(points, radii, times):
     """More rings on the same path: a curve through the points, without the knees between them."""
     t = np.linspace(0, 1, len(points))
     fine = np.linspace(0, 1, (len(points) - 1) * times + 1)
+    if times > 2:
+        # Close rings only where the limb leaves its parent; further on every second one is enough.
+        early = np.searchsorted(fine, 0.3)
+        fine = np.r_[fine[:early], fine[early:-1:2], 1.0]
     return CubicSpline(t, points)(fine), PchipInterpolator(t, radii)(fine)
 
 
-def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=False):
+def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=False, joints=None):
     points, radii = branch["p"], branch["r"]
+    if mesh.coat:
+        metres, shaped = mesh.coat.wide, True
     if times > 1:
         points, radii = rounded(points, radii, times)
     if skip > 1:
@@ -338,7 +348,18 @@ def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=F
         true /= np.maximum(np.linalg.norm(true, axis=2, keepdims=True), 1e-9)
         true[-2:] = np.array(norms).reshape(true.shape)[-2:]
         norms = list(true.reshape(-1, 3))
+    if joints:
+        moved, faced, _ = joints.join(branch, np.array(verts), np.array(norms))
+        verts, norms = list(moved), list(faced)
+        if not is_trunk and not branch.get("stilt"):
+            # A limb leaves the trunk with the shade and the sway of the trunk.
+            far = np.clip(joints.distance(moved, 0) / max(radii[0] * 2.5, 0.05), 0, 1)
+            cols = [(c[0] * (0.42 + 0.58 * k), 1.0 + (c[1] - 1.0) * k, c[2], c[3]) for c, k in zip(cols, far)]
+    start = len(mesh.v)
     mesh.add(verts, norms, uvs, cols, faces)
+    if is_trunk and mesh.relief and girth > 0.5:
+        bark_relief.roughen(mesh, start, len(points), sides, mesh.coat, round(9000 * min(1.0, girth / 2.5)), 1e3,
+                            max(0.012, girth / 180))
     return len(points)
 
 
@@ -452,6 +473,7 @@ def main():
     leaves.sort(key=lambda s: s["order"])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     coat = bark_relief.Bark(BARKS, args.bark) if args.bark else None
+    joints = limb_joint.Joints(branches, spec["radius"]) if coat else None
     materials = [bpy.data.materials.new("bark"), bpy.data.materials.new("leaves")]
     report = {"name": name, "recipe": args.recipe, "seed": args.seed, "lods": []}
     for level, lod in enumerate(LODS):
@@ -467,13 +489,16 @@ def main():
             # With a coat the limbs wide enough to show a knee from near are bent smoothly.
             times = 1
             if coat and level == 0 and not branch.get("trunk"):
-                times = 3 if branch.get("stilt") else 2 if thick > 0.06 else 1
+                times = 3 if branch.get("stilt") else 4 if thick > 0.12 else 2 if thick > 0.06 else 1
+                sides = max(sides, 14) if thick > 0.12 and "sides" not in spec else sides
             start = len(bark.v)
             rings = tube(bark, branch, sides, max(lod["skip"], spec.get("skip", 1)), spec["height"], crown,
-                         coat.wide if coat else 0.8, times, bool(coat))
-            if coat and level == 0 and branch.get("trunk"):
-                bark_relief.roughen(bark, start, rings, sides, coat, spec.get("relief_tris", 9000),
-                                    spec["trunk"] * 1.2, max(0.012, spec["radius"] * 0.035))
+                         coat.wide if coat else 0.8, times, bool(coat), None if level == 0 and branch.get("trunk") else joints)
+            # A bush has no trunk wide enough to show a relief; a thin trunk needs fewer triangles.
+            if coat and level == 0 and branch.get("trunk") and spec["radius"] > 0.08:
+                bark_relief.roughen(bark, start, rings, sides, coat, round(9000 * min(1.0, spec["radius"] / 0.4)),
+                                    spec["trunk"] * 1.2, max(0.012, spec["radius"] * 0.035),
+                                    lambda p, n, b=branch: joints.join(b, p, n))
         for spray in leaves[: int(len(leaves) * lod["keep"])]:
             card(foliage, spray, crown, reach, spec["height"], spec, lod["grow"], lod["fold"])
         obj = to_object(f"{name}_LOD{level}", [bark, foliage], materials)

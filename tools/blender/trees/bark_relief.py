@@ -56,11 +56,12 @@ class Bark:
         return self.at(u * few, v, soft) * (1 - more) + self.at(u * (few + 1), v, soft) * more
 
 
-def roughen(mesh, start, rows, sides, bark, budget, fine_to, cell):
+def roughen(mesh, start, rows, sides, bark, budget, fine_to, cell, join=None):
     """Replaces the grid added to `mesh` since vertex `start` with one that carries the relief.
 
     rows x (sides + 1) vertices; budget: triangles kept; fine_to: height (m) up to which the
-    relief is full, it fades out in the next half; cell: spacing of the points (m).
+    relief is full, it fades out in the next half; cell: spacing of the points (m); join: puts points and normals on the skin
+    shared with the limbs and tells how free of them each point is (limb_joint.py).
     """
     shape = (rows, sides + 1)
     v = np.array(mesh.v[start:], float).reshape(*shape, 3)
@@ -91,14 +92,18 @@ def roughen(mesh, start, rows, sides, bark, budget, fine_to, cell):
 
     p, nn = redraw(v, True), redraw(n, True)
     nn /= np.linalg.norm(nn, axis=2, keepdims=True) + 1e-9
+    free = 1.0
+    if join:
+        flat, faced, free = join(p.reshape(-1, 3), nn.reshape(-1, 3))
+        p, nn, free = flat.reshape(p.shape), faced.reshape(p.shape), free.reshape(p.shape[:2])
     tex, col = redraw(uv, False), np.clip(redraw(c, False), 0, 1)
     soft = 0.35 * cell / bark.wide
     h = bark.on_trunk(tex[..., 0], tex[..., 1], 1 + 3 * (1 - col[..., 3]), soft)
     fade = np.clip((fine_to * 1.5 - p[..., 2]) / (fine_to * 0.5), 0, 1)
     # Crests stand a little out, furrows go in: the trunk keeps its girth and its collision.
-    depth = (h - 0.62) * bark.relief * fade * min(1.0, girth.mean() / (bark.wide * 0.9))
-    # The top row must meet the untouched part of the trunk.
-    depth[-1] = 0
+    depth = (h - 0.62) * bark.relief * fade * free * min(1.0, girth.mean() / (bark.wide * 0.9))
+    # The end rows must meet what is not redrawn: the rest of the trunk, a sawn face.
+    depth[0] = depth[-1] = 0
     moved = p + nn * depth[..., None]
     moved[:, -1] = moved[:, 0]
     verts, faces = _decimate(moved, budget)

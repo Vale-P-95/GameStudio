@@ -88,18 +88,19 @@
    "like": "cedar_giant",
    "seed": 23,
    "plate": [0.16, 1.1],
-   "char": 0.62
+   "char": 0.85
   },
   "hemlock": {
    "land": "cedar_deep",
    "kind": "furrowed",
    "tile": 0.8,
    "relief": 0.024,
-   "plate": [0.045, 0.085],
+   "plate": [0.042, 0.15],
    "bevel": 0.006,
    "seed": 4,
-   "gap": 0.09,
-   "jitter": 0.62,
+   "gap": 0.07,
+   "tight": 2.0,
+   "jitter": 0.85,
    "wobble": 0.3,
    "ragged": 0.35,
    "uneven": 0.45,
@@ -114,7 +115,7 @@
    },
    "tones": ["#4C3A34", "#6B584C", "#8A7466", "#AC9684"],
    "second": ["#7A6A66", 0.3],
-   "floor": "#74301F",
+   "floor": "#6A4030",
    "scales": [[0.02, 0.03, 0.3]]
   },
   "alder_marsh": {
@@ -256,7 +257,7 @@
    "plate": [0.062, 0.36],
    "relief": 0.046,
    "gap": 0.11,
-   "tones": ["#5A4434", "#93775A", "#BA9C78", "#DCC49C"],
+   "tones": ["#5A4434", "#86694E", "#A3845F", "#BFA279"],
    "second": ["#A89C8C", 0.5],
    "tight": 2.4,
    "floor": "#5C4534",

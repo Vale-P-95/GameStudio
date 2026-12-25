@@ -26,11 +26,11 @@ from make_tree import BARKS, UP, Mesh, to_object, tube, unit  # noqa: E402
 # boughs per tier; droop: how far a bough falls, as a share of its length; roots: lobes of the
 # buttress, their reach and height against the radius of the trunk.
 RECIPES = {
-    "young": {"height": 6.2, "bole": 1.0, "radius": 0.11, "reach": 1.75, "tiers": 15, "boughs": 7,
+    "young": {"relief_tris": 2500, "height": 6.2, "bole": 1.0, "radius": 0.11, "reach": 1.75, "tiers": 15, "boughs": 7,
               "droop": 0.10, "lift": 0.42, "roots": (4, 0.7, 1.2), "shape": 0.85, "wide": 0.74},
-    "narrow": {"height": 17.0, "bole": 3.2, "radius": 0.36, "reach": 2.9, "tiers": 27, "boughs": 8,
+    "narrow": {"relief_tris": 5000, "height": 17.0, "bole": 3.2, "radius": 0.36, "reach": 2.9, "tiers": 27, "boughs": 8,
                "droop": 0.42, "lift": 0.18, "roots": (5, 0.9, 1.4), "shape": 0.72, "wide": 0.78},
-    "wide": {"height": 15.0, "bole": 1.5, "radius": 0.42, "reach": 4.7, "tiers": 23, "boughs": 9,
+    "wide": {"relief_tris": 5000, "height": 15.0, "bole": 1.5, "radius": 0.42, "reach": 4.7, "tiers": 23, "boughs": 9,
              "droop": 0.36, "lift": 0.24, "roots": (5, 1.0, 1.4), "shape": 0.80, "wide": 0.66},
     # Trunk of 3.5 m of radius at 12 m from the ground: the platforms of the Watch Ridge fit it.
     "giant": {"height": 54.0, "bole": 25.0, "radius": 3.4, "reach": 11.0, "tiers": 24, "boughs": 7,
@@ -148,9 +148,9 @@ def trunk(mesh, spec, rng, lod, bend, coat=None):
             faces.append((q, q + 1, q + w + 1, q + w))
     start = len(mesh.v)
     mesh.add(verts, norms, uvs, cols, faces)
-    if coat and lod["wood"] and not cut:
+    if coat and lod.get("wood", lod["rings"] == 1.0):
         # The relief is full where Wren walks and climbs; higher up the normal map is enough.
-        reach = min(spec["bole"] * 1.1, 3.0 + radius * 2.2)
+        reach = height if cut else min(spec["bole"] * 1.1, 3.0 + radius * 2.2)
         bark_relief.roughen(mesh, start, len(rings), sides, coat, spec.get("relief_tris", 9000),
                             reach, max(0.012, radius * (0.014 if giant else 0.04)))
     return grid[-1]

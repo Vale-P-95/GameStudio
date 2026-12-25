@@ -5,7 +5,44 @@
   "tree_alder_high_a": "alder_marsh",
   "tree_alder_tall_a": "willow_marsh",
   "tree_oak_a": "oak_plains",
-  "tree_oak_great_a": "oak_dry"
+  "tree_oak_great_a": "oak_dry",
+  "tree_cedar_giant_b": "cedar_giant",
+  "tree_cedar_great": "cedar_giant",
+  "tree_cedar_column_b": "cedar_mossy",
+  "tree_cedar_a": "cedar_column",
+  "tree_cedar_b": "hemlock",
+  "tree_cedar_wide_a": "cedar_column",
+  "tree_cedar_wide_b": "cedar_mossy",
+  "tree_cedar_young_a": "cedar_young",
+  "tree_cedar_log_a": "cedar_mossy",
+  "tree_cedar_log_b": "cedar_burnt",
+  "tree_cedar_root_a": "cedar_column",
+  "tree_cedar_root_b": "cedar_mossy",
+  "tree_cedar_root_arch_a": "cedar_mossy",
+  "tree_cedar_root_arch_b": "cedar_column",
+  "tree_cedar_stump_a": "cedar_column",
+  "tree_cedar_stump_great": "cedar_giant",
+  "tree_alder_a": "alder_marsh",
+  "tree_alder_b": "willow_marsh",
+  "tree_alder_high_b": "swamp_cypress",
+  "tree_alder_lean_a": "alder_marsh",
+  "tree_alder_tall_b": "alder_marsh",
+  "tree_alder_bush_a": "alder_marsh",
+  "tree_alder_stump_a": "alder_marsh",
+  "tree_alder_log_a": "willow_marsh",
+  "tree_alder_root_a": "alder_marsh",
+  "tree_alder_post_a": "swamp_cypress",
+  "tree_oak_b": "oak_plains",
+  "tree_oak_tall_a": "oak_plains",
+  "tree_oak_tall_b": "oak_dry",
+  "tree_oak_small_a": "oak_plains",
+  "tree_oak_bent_a": "thorn_plains",
+  "tree_dry_a": "thorn_plains",
+  "tree_bush_a": "oak_plains",
+  "tree_bush_b": "oak_plains",
+  "tree_maple_shadow_a": "maple_vales",
+  "tree_rotlog_coral_a": "cedar_mossy",
+  "tree_vine_heartleaf_a": "cedar_mossy"
  },
  "looks": {
   "cedar_giant": {
@@ -60,6 +97,65 @@
   "oak_dry": {
    "moss_amount": 0.12,
    "moss_patches": 0.8,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "cedar_mossy": {
+   "moss_patches": 0.35,
+   "moss_color": "#46582C",
+   "moss_amount": 0.66,
+   "moss_reach": 0.8,
+   "moss_repeat": 3,
+   "ink_pixels": 3.0
+  },
+  "cedar_young": {
+   "moss_patches": 0.85,
+   "moss_color": "#46582C",
+   "moss_amount": 0.3,
+   "moss_reach": 0.5,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "cedar_burnt": {
+   "moss_patches": 0.85,
+   "moss_color": "#46582C",
+   "moss_amount": 0.35,
+   "moss_reach": 0.5,
+   "moss_repeat": 3,
+   "ink_pixels": 3.0
+  },
+  "hemlock": {
+   "moss_patches": 0.85,
+   "moss_color": "#46582C",
+   "moss_amount": 0.45,
+   "moss_reach": 0.5,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "swamp_cypress": {
+   "moss_color": "#74803F",
+   "moss_amount": 0.75,
+   "shadow_tint": "#6B698F",
+   "mid_tint": "#CCBFB3",
+   "light_tint": [
+    1.12,
+    1.02,
+    0.84
+   ],
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "thorn_plains": {
+   "moss_amount": 0.12,
+   "moss_patches": 0.8,
+   "moss_repeat": 2,
+   "ink_pixels": 3.0
+  },
+  "maple_vales": {
+   "moss_amount": 0.35,
+   "moss_patches": 0.7,
+   "moss_color": "#46582C",
+   "moss_reach": 0.5,
    "moss_repeat": 2,
    "ink_pixels": 3.0
   }

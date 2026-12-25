@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bark_fields import Tile, blur, smooth, strips  # noqa: E402
 
 RECIPES = Path(__file__).resolve().parent / "barks.json"
-INK = (74, 48, 33)
+INK = (94, 62, 42)
 
 
 def rgb(text):
@@ -298,7 +298,9 @@ def paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, sh
         deep = smooth(0.42, 0.08, height)[..., None] * 0.75
         colour = colour * (1 - deep) + rgb(spec["floor"]) * deep
     if spec.get("char"):
-        burnt = smooth(-0.1, 0.35, tile.noise(tile.wide * 0.4, tile.tall * 0.35, 3) + spec["char"] - 0.5)[..., None]
+        # Fire climbs in tongues along the fibre and bites the crests first: no blot with an outline.
+        tongues = tile.noise(tile.wide * 0.09, tile.tall * 0.45, 4) * 0.55 + tile.noise(tile.wide * 0.5, tile.tall * 0.8, 2) * 0.35
+        burnt = smooth(-0.30, 0.55, tongues + (ident - 0.5) * 0.7 + (height - 0.5) * 0.4 + spec["char"] - 0.5)[..., None]
         colour = colour * (1 - burnt) + (np.array([34, 30, 34], np.float32) * (0.6 + 1.3 * height[..., None])) * burnt
     if spec.get("lichen"):
         hue, share, grain = spec["lichen"]
@@ -310,9 +312,9 @@ def paint(tile, spec, height, ident, body, marks, under, lines, fine, hollow, sh
         colour = colour * (1 - 0.42 * run)
     colour = colour * (1 - 0.45 * hollow[..., None]) + np.array(INK, np.float32) * 0.45 * hollow[..., None]
     # Shade of the furrows, warm ink at the very bottom, a worn light line on the crests.
-    colour = colour * (1 - shade[..., None] * np.array([0.60, 0.62, 0.54], np.float32))
-    ink = smooth(0.55, 1.0, shade)[..., None] * 0.55
-    colour = colour * (1 - ink) + np.array(INK, np.float32) * 0.55 * ink
+    colour = colour * (1 - shade[..., None] * np.array([0.42, 0.46, 0.46], np.float32))
+    ink = smooth(0.55, 1.0, shade)[..., None] * 0.50
+    colour = colour * (1 - ink) + np.array(INK, np.float32) * 0.72 * ink
     colour = colour * (1 + 0.20 * crest[..., None])
     return colour
 

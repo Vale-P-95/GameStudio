@@ -62,7 +62,7 @@ func _shoot(folder: String, model: String, atlas: String) -> void:
 	var facts: Dictionary = JSON.parse_string(
 		FileAccess.get_file_as_string("%s%s.json" % [TreeLibrary.DIR, model])
 	)
-	var radius := float(facts["trunk_radius_m"])
+	var radius := float(facts.get("trunk_radius_m", 0.8))
 	for view: Array in VIEWS:
 		# The sun comes from the side of the eye, except in the view against the light.
 		var back: bool = view[0] == "controluce"

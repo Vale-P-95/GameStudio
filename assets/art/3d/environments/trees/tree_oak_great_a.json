@@ -4,9 +4,9 @@
  "seed": 11,
  "lods": [
   {
-   "bark_tris": 27208,
+   "bark_tris": 40668,
    "leaf_tris": 7904,
-   "bytes": 1218744
+   "bytes": 1589028
   },
   {
    "bark_tris": 3218,

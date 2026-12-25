@@ -4,9 +4,9 @@
  "seed": 1,
  "lods": [
   {
-   "bark_tris": 738,
+   "bark_tris": 9234,
    "cut_tris": 1206,
-   "bytes": 70336
+   "bytes": 300772
   },
   {
    "bark_tris": 210,
@@ -20,8 +20,9 @@
   }
  ],
  "size_m": [
-  13.74,
+  13.77,
   2.93,
-  1.92
- ]
+  1.94
+ ],
+ "bark": "cedar_mossy"
 }
