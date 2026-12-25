@@ -133,6 +133,10 @@ const FLORA_ATLASES: Array[String] = [
 ## another outline), but to make out of the one before with as many triangles (ThinMesh.matched).
 const REBUILD: Dictionary[String, Array] = {
 	"tree_glasswort_a": [1, 2],
+	"tree_cedar_young_a": [1, 2],
+	"tree_treefern_a": [2],
+	"tree_lily_cream_a": [2],
+	"tree_foxglove_purple_a": [2],
 	"tree_thrift_a": [1, 2],
 	"tree_persimmon_a": [1, 2],
 	"tree_geranium_a": [1, 2],

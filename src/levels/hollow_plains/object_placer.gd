@@ -372,6 +372,7 @@ func _add_far_cells() -> void:
 		wide.multimesh = multi
 		_set_visibility(wide, info)
 		wide.visibility_range_begin = MERGE_FROM
+		wide.set_meta(DrawDistance.WIDE_CELL, true)
 		if not info.get("far_shadow", true):
 			wide.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(wide)

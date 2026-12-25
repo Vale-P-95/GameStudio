@@ -52,6 +52,9 @@ const THIN_STEM := 0.03
 const TRUNK_SHARE := 0.25
 ## A part this many times longer than wide thins out like a blade, the others shrink whole.
 const BLADE := 5.0
+## A corner is a tip when the shortest edge of its neighbour, squared, is under this share of
+## its own.
+const TIP := 0.2
 const THICKEST := 0.6
 ## A far level of the kit that covers less than this share of the one before has lost its leaves:
 ## it is made again out of that one (_fewer_parts).
@@ -152,6 +155,12 @@ const PLANTED: Array[String] = [
 	"mountain_tea_bed",
 	"mountain_wild_bank",
 	"mushroom_cluster",
+	"forest_moss_door",
+	"forest_glow_caps",
+	"forest_bracket_chunk",
+	"forest_moss_mound",
+	"forest_nurse_log",
+	"forest_flora_outcrop",
 	"coast_garden_beds",
 	"hold_bed_a",
 	"hold_bed_b",
@@ -325,7 +334,8 @@ static func _across(
 	high.resize(parts)
 	low.fill(Vector3.INF)
 	high.fill(-Vector3.INF)
-	# Width of a part: the mean of the shortest edges of its corners.
+	# Width of a part: the mean of the shortest edges of its corners, but for those of a tip: its
+	# edges are as long as the blade, and a blade of one triangle would never count as one.
 	var width := PackedFloat32Array()
 	var corners := PackedInt32Array()
 	width.resize(parts)
@@ -336,8 +346,9 @@ static func _across(
 			continue
 		low[own] = low[own].min(points[v])
 		high[own] = high[own].max(points[v])
-		width[own] += sqrt(nearest[v])
-		corners[own] += 1
+		if nearest[other[v]] > TIP * nearest[v]:
+			width[own] += sqrt(nearest[v])
+			corners[own] += 1
 	var ways := PackedVector3Array()
 	ways.resize(points.size())
 	for v in points.size():
@@ -346,7 +357,7 @@ static func _across(
 			continue
 		if (high[own] - low[own]).length() * corners[own] < BLADE * width[own]:
 			ways[v] = (low[own] + high[own]) * 0.5 - points[v]
-		elif nearest[other[v]] > 0.2 * nearest[v]:
+		elif nearest[other[v]] > TIP * nearest[v]:
 			ways[v] = (points[other[v]] - points[v]) * 0.5
 	return ways
 

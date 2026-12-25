@@ -15,6 +15,9 @@ const FARTHER := 1.15
 ## A thing starts to dissolve at this share of its vanishing distance.
 const FADE_FROM := 0.82
 const DONE := &"draw_distance_done"
+## Mark of the wide cells that draw many plants from afar (ObjectPlacer): they take over only from
+## their own small cells. A plant that ends at the same distance disappears, and must do it softly.
+const WIDE_CELL := &"wide_cell"
 ## A mesh wider than this (radius, m) is a river, a cliff or a paved strip: it cannot shrink into
 ## its origin, and it must live until its nearest edge is as far as the data asks.
 const LARGE := 12.0
@@ -133,6 +136,8 @@ func _takes_over(starts: PackedFloat32Array, end: float) -> bool:
 
 
 func _starts_at(node: Node, end: float) -> bool:
+	if node.has_meta(WIDE_CELL):
+		return false
 	return is_equal_approx((node as GeometryInstance3D).visibility_range_begin, end)
 
 
@@ -144,7 +149,9 @@ func _starts_of(holder: Node) -> PackedFloat32Array:
 	var starts := PackedFloat32Array()
 	for child in holder.get_children():
 		var other := child as GeometryInstance3D
-		if other != null and not starts.has(other.visibility_range_begin):
+		if other == null or other.has_meta(WIDE_CELL):
+			continue
+		if not starts.has(other.visibility_range_begin):
 			starts.append(other.visibility_range_begin)
 	if _whole_land:
 		_starts[holder] = starts
