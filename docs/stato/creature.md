@@ -12,7 +12,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## PR
 - Unite: 475, 680, 700, 739, 744, 746, 749.
-- Aperte: 761, 765. La fauna (542) è unita, senza misura del costo sul PC.
+- Unita: 761 (appoggio e peso), estesa al kelpie. Aperta: 765. La fauna (542) è unita, senza misura del costo sul PC.
 
 ## Problemi aperti
 - Curupira e volpe a nove code: modello pronto, mancano scheletro e clip (cartella condivisa notes/creature-prossime-curupira-volpe.md).

@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/floe/data/"
 const OBJECTS_PATH := DATA_DIR + "floe_objects.json"
+const SERVICES_PATH := DATA_DIR + "floe_services.json"
 const PEOPLE_PATH := DATA_DIR + "floe_people.json"
 const ASSET_DIR := "res://assets/art/3d/environments/floe/"
 ## Index of the ground layers in `_terrain_layers`.
@@ -187,6 +188,9 @@ func _paint_ground() -> void:
 		)
 	# The swell breaks the edge of the shelf in floes, all the way down to the water.
 	ground.paint_line(layout.data["lines"]["coast"][0], 1.8, 2.4, LAYER_ICE)
+	# The tide crack between the floating ice and the land: bare blue ice on the walls and the lips.
+	for crack: Array in layout.data["lines"].get("crevasse", []):
+		ground.paint_line(crack, 3.6, 1.6, LAYER_ICE)
 	ground.paint_paths()
 	for spot: Array in layout.data["trodden"]:
 		var at := [spot[0], spot[1]]
@@ -337,6 +341,7 @@ func _add_camps() -> void:
 	camps.name = "Camps"
 	camps.setup(height_at)
 	add_child(camps)
+	add_child(LandServices.create(SERVICES_PATH, height_at))
 
 
 func _furnished_houses() -> Array[Node3D]:

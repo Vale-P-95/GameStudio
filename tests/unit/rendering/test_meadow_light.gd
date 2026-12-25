@@ -99,14 +99,11 @@ func test_shadows_drawn_by_lot_keep_the_mean() -> void:
 # Off: nothing changes.
 
 
-func test_off_meshes_and_materials_are_those_of_always() -> void:
+func test_off_materials_are_those_of_always() -> void:
 	LightInMatter.use(false)
-	for kind: String in GrassMeshes.KINDS:
-		var colors: PackedColorArray = GrassMeshes.patch(kind).surface_get_arrays(0)[
-			Mesh.ARRAY_COLOR
-		]
-		for color in colors:
-			assert_float(color.a).is_equal(1.0)
+	# The alpha of a corner tells how wide its blade is, for MeadowShade: the shader of always must
+	# not read it, so the picture stays the same.
+	assert_str(GrassRing.SHADER.code).not_contains("COLOR.a")
 	var ring: GrassRing = auto_free(GrassRing.new())
 	ring.setup(RINGS[1], {}, _level, _everywhere)
 	for paint in ring.materials():

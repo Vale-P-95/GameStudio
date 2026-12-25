@@ -527,5 +527,124 @@
     "move": "rot"
    }
   }
+ },
+ "hold_arch_bookhoist": {
+  "mode": "toggle",
+  "prompt": "UI.MACHINE.HOIST",
+  "sound": "res://audio/sfx/sfx_narrows_mooring_rope_01.wav",
+  "control": [
+   0,
+   0,
+   0.9
+  ],
+  "control_on": "platform",
+  "radius": 0.8,
+  "seconds": 6.0,
+  "states": [
+   {
+    "platform": 0,
+    "rope": 0
+   },
+   {
+    "platform": 4.56,
+    "rope": 4.56
+   }
+  ],
+  "calls": [
+   {
+    "at": [
+     0,
+     -2.7,
+     1.0
+    ],
+    "radius": 1.2,
+    "prompt": "UI.MACHINE.HOIST_CALL",
+    "when": 1
+   },
+   {
+    "at": [
+     0,
+     2.6,
+     5.7
+    ],
+    "radius": 1.2,
+    "prompt": "UI.MACHINE.HOIST_CALL",
+    "when": 0
+   }
+  ],
+  "guard": {
+   "part": "platform",
+   "from": [
+    -0.85,
+    -0.85,
+    0.05
+   ],
+   "to": [
+    0.85,
+    0.85,
+    4.5
+   ]
+  },
+  "solid": {
+   "platform": [
+    [
+     [
+      -0.92,
+      -0.92,
+      -0.2
+     ],
+     [
+      0.92,
+      0.92,
+      0.04
+     ]
+    ],
+    [
+     [
+      -0.92,
+      -0.92,
+      0.04
+     ],
+     [
+      -0.82,
+      0.92,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.82,
+      -0.92,
+      0.04
+     ],
+     [
+      0.92,
+      0.92,
+      1.0
+     ]
+    ]
+   ]
+  },
+  "parts": {
+   "platform": {
+    "pos": [
+     0,
+     0,
+     0.24
+    ],
+    "axis": "z",
+    "move": "slide"
+   },
+   "rope": {
+    "pos": [
+     0,
+     0,
+     7.98
+    ],
+    "axis": "z",
+    "move": "stretch",
+    "long": 5.02
+   }
+  }
  }
 }
