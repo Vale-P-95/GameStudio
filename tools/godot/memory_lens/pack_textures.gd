@@ -53,6 +53,16 @@ func _init() -> void:
 	quit(0)
 
 
+## The pictures taken out of the models that are still uncompressed: the .import paths.
+static func unpacked() -> Array[String]:
+	var found: Array[String] = []
+	for path in _imports("res://assets"):
+		var text := FileAccess.get_file_as_string(path)
+		if text.contains(EXTRACTED) and _has(text, PLAIN):
+			found.append(path)
+	return found
+
+
 ## `text` with the settings `from` replaced by `to`.
 static func turned(
 	text: String, from: Dictionary[String, String], to: Dictionary[String, String]
@@ -90,7 +100,7 @@ func _store(path: String, text: String) -> void:
 	DirAccess.remove_absolute("res://.godot/imported".path_join(mark))
 
 
-func _imports(folder: String) -> Array[String]:
+static func _imports(folder: String) -> Array[String]:
 	var found: Array[String] = []
 	for sub in DirAccess.get_directories_at(folder):
 		found.append_array(_imports(folder.path_join(sub)))
