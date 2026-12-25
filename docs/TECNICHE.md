@@ -29,7 +29,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Chiome come volumi | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#chiome-come-volumi) |
 | Ombre di contatto | adattata | spenta | da vicino i fili d'erba sfarfallano | [scheda](#ombre-di-contatto) |
 | Micro-ombre a terra e prato più fermo | adattata | in prova | prato migliorato; micro-ombre mai avviate | [scheda](#prato-più-fermo-e-micro-ombre-a-terra) |
-| Geometria fitta da vicino | adattata | in prova | sassi e foglie veri danno il guadagno più forte | [scheda](#geometria-che-si-infittisce-da-vicino) |
+| Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
@@ -439,16 +439,19 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ## Tecniche in prova
 
 ### Geometria che si infittisce da vicino
-- **Stato:** in prova, sul ramo [`claude/project-thread-fjqqet`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-fjqqet/prototypes/geometria-fitta). Cinque prototipi, nessuno nel gioco.
-- **Problema:** da vicino il suolo è vuoto e i bordi dei modelli mostrano gli spigoli.
+- **Origine:** adattata
+- **Stato:** in prova, cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.
+- **Problema:** da vicino il suolo è vuoto, la pelle delle creature è dipinta e i bordi dei modelli mostrano gli spigoli.
 - **Come funziona ed esito nel cloud:**
-  - **Minuteria:** ciottoli, foglie, rametti ed erbette veri attorno alla camera, scelti a ogni fotogramma dalla scheda. È il guadagno visivo più forte: 546 mila triangoli in terza persona, 34 MB.
-  - **Scaglie:** scaglie e scandole che si alzano dalla superficie già dipinta, con la stessa vernice. Effetto netto sul Tarantasio, moderato sui tetti.
-  - **Suddivisione:** arrotonda oggetti tondi con pochi triangoli. Non serve a case e assi, da evitare sui personaggi.
-  - **Grappoli:** il dettaglio si sceglie pezzo per pezzo su modelli da 2 milioni di triangoli. Conviene solo entro circa 3 m: da 6 m in su i livelli di dettaglio di Godot costano la metà, contando i vertici.
-  - **Vertici che scivolano:** cambio di dettaglio senza salti (al massimo 1 su 255). Risparmia triangoli solo da vicino.
+  - **Minuteria:** cumuli di sassi, ghiaia, foglie, paglia e rametti veri, posati e scelti a ogni fotogramma dalla scheda grafica, senza comparse visibili. Provata nelle Pianure vere: si vede a colpo d'occhio su strada, cerchio di pietre e alberi, quasi niente in piazza ([prima e dopo](../prototypes/geometria-fitta/minuteria/gioco/prima-dopo.jpg)). In QHD fino a 307 mila triangoli, 98 MB.
+  - **Scaglie:** scaglie sovrapposte che crescono dalla pelle e seguono lo scheletro. Sul Tarantasio, in scena di prova, netto fino a 4 m ([confronto](../prototypes/geometria-fitta/scaglie/confronto.jpg)): 231 mila triangoli a 3 m, circa 60 MB. Scartata per i tetti.
+  - **Suddivisione:** arrotonda oggetti tondi con pochi triangoli (secchio, giara). Non serve a case e assi, da evitare sui personaggi. Ha difetti aperti con oggetti in movimento.
+  - **Grappoli** (ferma): il dettaglio si sceglie pezzo per pezzo su modelli da 2 milioni di triangoli. Nessun guadagno visibile sui livelli di Godot; contando i vertici conviene solo entro circa 3 m.
+  - **Vertici che scivolano** (ferma): cambio di dettaglio senza salti (al massimo 1 su 255), ma senza guadagno visibile.
+- **Come si usa:** README di ogni cartella. Sul PC: `minuteria/gioco/prova_pc.tscn` dopo `porta.sh`.
 - **Misurato:** solo cloud. Millisecondi **non misurati**.
-- **Prossimo passo:** minuteria sulle Pianure vere, poi misura sul PC.
+- **Limiti:** Wren affonda fino allo stinco nei cumuli (manca la collisione) e l'erba li attraversa; fra 12 e 30 m sul Tarantasio ricompaiono le vecchie celle dipinte; non provati TAA, corsa a cavallo e suolo in rilievo acceso.
+- **Dove sta:** `prototypes/geometria-fitta/` ([stato e difetti aperti](../prototypes/geometria-fitta/STATO.md)), [ricerche](ricerche/geometria-fitta/README.md), [limiti del motore](tech/geometria-gpu-godot-4.7.md).
 
 ### Texture caricate solo quando servono
 - **Stato:** in prova, sul ramo [`claude/project-thread-supmeb`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-supmeb/prototypes/flusso-texture). Non provato in una terra vera.

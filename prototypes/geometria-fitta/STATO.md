@@ -1,23 +1,29 @@
-# Geometria che si infittisce da vicino: stato al 25/12/2026
+# Geometria che si infittisce da vicino: stato al 25/12/2026, sera
 
-In pausa per il limite di consumo. Tutto è prototipo, spento nel gioco. Nessun millisecondo è stato misurato su una scheda vera.
+PROTOTYPE - NOT FOR PRODUCTION. Tutto spento nel gioco. Nessun millisecondo misurato su una scheda vera. In pausa per il ritmo di consumo.
 
-| Cartella | Esito nel cloud |
-|---|---|
-| `minuteria/` | Ciottoli, foglie, rametti ed erbette veri attorno alla camera: il guadagno visivo più forte. 546 mila triangoli in terza persona, 34 MB. Manca la prova su un terreno del gioco. |
-| `scaglie/` | Scaglie e scandole che escono dalla superficie già dipinta. Netto da vicino sul Tarantasio, moderato sul tetto. Molto da vicino il fianco ricorda l'acciottolato. |
-| `suddivisione/` | Arrotonda oggetti tondi con pochi triangoli (secchio, giara, sassi). Non serve a case e assi, da evitare sui personaggi. |
-| `grappoli/` | Modelli da 2 milioni di triangoli senza salti; conviene solo entro 3 m circa. |
-| `vertici-che-scivolano/` | Nessun salto né crepa con mesh normali; conviene solo da vicino su oggetti grandi e densi. |
-
-Studi: `docs/ricerche/geometria-fitta/`, `docs/tech/geometria-gpu-godot-4.7.md`.
-Viste vere del gioco e lanciatore: `/mnt/project-files/geometria-fitta/vista.tgz`. Lì il difetto peggiore è il suolo piatto, poi muri, tronchi e scale di pietra.
+| Cartella | Esito | Seguito |
+|---|---|---|
+| `minuteria/` | Nelle Pianure vere cambia a colpo d'occhio (`gioco/prima-dopo.jpg`) | avanti |
+| `scaglie/` | La pelle del Tarantasio diventa pelle di rettile fino a 4 m (`confronto.jpg`, scena di prova) | avanti |
+| `suddivisione/` | Guadagno piccolo ma pulito su secchi, giare, botti | solo una lista corta di oggetti |
+| `grappoli/` | Funziona, nessun guadagno visibile sui livelli di Godot | ferma |
+| `vertici-che-scivolano/` | Funziona, nessun guadagno visibile | ferma |
 
 ## Prossimi passi
 
-1. Controllo indipendente di matematica, codice e resa (3 sotto-agenti), non ancora fatto.
-2. `minuteria` sulle Pianure vere, con prima e dopo alla stessa inquadratura.
-3. `suddivisione` su una lista di oggetti tondi; `scaglie` su una seconda creatura.
-4. Scheda in `docs/TECNICHE.md`, indice delle fonti in `docs/ricerche/geometria-fitta/README.md`, pull request.
-5. Misura in QHD con Wren in scena e memoria video, solo per la versione finale.
-6. Da verificare: il margine fisso (1,2 m) di `src/rendering/instance_sieve.glsl` potrebbe scartare poco quando la camera si muove.
+1. Misura in QHD con Wren e memoria video: `minuteria/gioco/porta.sh <copia del gioco>`, `--import`, poi `prova_pc.tscn` (comando nel README di `minuteria/`). La fa la sessione "Eliminare scatti, pop-in e lampi". Decide se si va avanti.
+2. Minuteria: quota dei cumuli in `DrawnGround` (piedi e collisione), erba tolta dai cumuli, cumuli di centro strada più vari, prova con il suolo in rilievo acceso.
+3. Scaglie: ridipingere la pelle del Tarantasio sui nuovi semi (fra 12 e 30 m tornano le celle vecchie), tetto di triangoli con più draghi, prova nel gioco vero.
+4. Riscrittura in `src/` solo dopo la misura e il sì di Valerio.
+
+## Difetti trovati dal controllo indipendente e non corretti
+
+- `suddivisione/refine.glsl`: con un oggetto in movimento il controllo di profondità toglie pezzi visibili; manca un margine relativo (sfarfallio anche da fermo su una casa a 9 m); con scala non uniforme l'errore sale fino a 3 volte. Lo scalino del secchio viene da `refine_vertex.gdshaderinc:121`.
+- `grappoli/cluster_cut.glsl`: se la lista trabocca si leggono voci non scritte; margine di profondità corto agli angoli dell'immagine.
+- `suddivisione` e `grappoli` usano `firstInstance`, che con D3D12 Godot azzera: vanno solo con Vulkan.
+- Con due viste contemporanee la mappa di profondità condivisa si rifà a ogni disegno.
+- `src/rendering/instance_sieve.glsl` (nel gioco, spento) ha lo stesso margine fisso di 1,2 m: da verificare in movimento.
+- L'avviso di 2 texture non liberate all'uscita viene dal motore (`get_white_texture`) e non cresce.
+
+Viste vere del gioco e lanciatore: `/mnt/project-files/geometria-fitta/vista.tgz`.
