@@ -54,6 +54,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
 | Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
 | Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
+| Luce che attraversa i materiali | volume di chiome, prato, ghiaccio, stoffe e pelo | in prova |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -237,6 +238,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** cloud: 7 controlli superati; nella scena di prova pesa quasi quanto il resto. Millisecondi sul PC **non misurati**, probabilmente oltre 0,8 ms.
 - **Limiti:** la mappa si ripete ogni 4 km; pioggia anche sotto i tetti; bordi delle nubi da rifinire.
 - **Dove sta:** `prototypes/atmosfera-viva/meteo/`, ricerche in `docs/ricerche/acqua-cielo-meteo/`.
+
+### Luce che attraversa i materiali
+- **Stato:** in prova (solo scene separate).
+- **Problema:** la luce si ferma alla superficie. Foglie ed erba controluce usano un alone messo a mano, il ghiaccio brilla anche al buio, tende e lanterne sono cartoni opachi.
+- **Come funziona:** ogni vertice porta quattro numeri che dicono quanta materia c'è fra lui e l'aria aperta in ogni direzione. Dalla direzione del sole si ricava quanta luce arriva, e il suo colore si calcola dalla materia (Kubelka-Munk per i fogli sottili, assorbimento per ghiaccio e corpi spessi). Il prato fa lo stesso con una formula, senza dati in più.
+- **Come si usa:** le scene in `prototypes/luce-nei-materiali/`; vedi i README.
+- **Misurato:** cloud: le formule sono state confrontate con una simulazione esatta della luce (errore tipico 0,005-0,04 su 1). Istruzioni in più per punto, contate dal compilatore: ghiaccio 682, pelo 359, neve 245, rimbalzo sul suolo 172, stoffe quasi zero. Memoria: 4 byte per vertice, circa 2 MB per gli alberi. Millisecondi sul PC **non misurati**.
+- **Limiti:** chiome e prato più scuri di oggi in ombra piena; i raggi fra i ciuffi sono statistici; ogni modello va precalcolato. Sul viso e sui capelli di Wren non migliora: lì non si usa.
+- **Dove sta:** `prototypes/luce-nei-materiali/`, ricerche in `docs/ricerche/luce-nei-materiali/`.
 
 ## Strumenti per misurare e controllare
 

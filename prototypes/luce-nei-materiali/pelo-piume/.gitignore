@@ -1,0 +1,6 @@
+tmp_assets/
+.godot/
+*.uid
+*.import
+__pycache__/
+shots/_*
