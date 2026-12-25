@@ -9,6 +9,8 @@ Stato al 25/12/2026, ore 16 (Italia). Regole di caricamento: `docs/REGOLE.md`, r
 - **24/12:** budget Git LFS di 5 $ al mese, da usare il meno possibile.
 - **24/12:** sì a togliere da GitHub i sorgenti dei materiali. Si farà insieme alla pulizia: da solo non libera spazio. Fino ad allora restano anche su `main`.
 
+**Tetto in vigore dal 25/12:** 1 GiB al giorno per tutte le sessioni insieme (scelta del coordinatore, si può cambiare).
+
 ## Numeri
 
 GitHub conta tutte le versioni mai caricate e ne fa la media sul mese: 10 GiB gratuiti, poi circa 0,07 $ per GiB al mese (cifra da due fonti terze, non dalla pagina di GitHub).
@@ -24,10 +26,10 @@ Stime, senza pulizia:
 | Nuovi caricamenti | Fine dicembre | Costo di gennaio |
 | --- | --- | --- |
 | Nessuno | 9,1 GiB su 10 | 1,45 $ |
-| 1 GiB al giorno | 9,7 GiB su 10 | circa 3 $ |
+| **1 GiB al giorno (tetto attuale)** | 9,7 GiB su 10 | circa 3 $ |
 | 2 GiB al giorno | 10,4 GiB (pochi centesimi) | circa 4,50 $ |
 
-Il costo sale ogni mese, perché lo spazio occupato non scende mai. Arrivati al budget di 5 $ GitHub blocca i file pesanti fino al mese dopo.
+Il costo sale ogni mese, perché lo spazio occupato non scende mai. Arrivati al budget di 5 $ GitHub blocca i file pesanti fino al mese dopo: con 1 GiB al giorno può succedere già a febbraio, quindi la pulizia va decisa entro fine gennaio.
 
 Prossimo controllo: 15/01/2027. Il coordinatore va avvisato se la stima di fine mese supera 3 $.
 
