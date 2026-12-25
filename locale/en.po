@@ -272,6 +272,81 @@ msgstr "Candle"
 msgid "UI.PROP.STUB"
 msgstr "Candle stub"
 
+msgid "UI.PROP.TOY"
+msgstr "Toy"
+
+msgid "UI.PROP.PICTURE"
+msgstr "Small picture"
+
+msgid "UI.PROP.CHART"
+msgstr "Drawn chart"
+
+msgid "UI.PROP.KEEPSAKE"
+msgstr "Keepsake"
+
+msgid "UI.PROP.SHELL"
+msgstr "Shell"
+
+msgid "UI.PROP.BELL"
+msgstr "Little bell"
+
+msgid "UI.PROP.INSTRUMENT"
+msgstr "Instrument"
+
+msgid "UI.PROP.LANTERN"
+msgstr "Lantern"
+
+msgid "UI.PROP.SCOOP"
+msgstr "Scoop"
+
+msgid "UI.PROP.TOOL"
+msgstr "Tool"
+
+msgid "UI.PROP.HAT"
+msgstr "Hat"
+
+msgid "UI.PROP.CUSHION"
+msgstr "Cushion"
+
+msgid "UI.PROP.BALL"
+msgstr "Ball of wool"
+
+msgid "UI.PROP.SACK"
+msgstr "Small sack"
+
+msgid "UI.PROP.BOX"
+msgstr "Box"
+
+msgid "UI.PROP.HONEYPOT"
+msgstr "Honey pot"
+
+msgid "UI.PROP.SPOOL"
+msgstr "Spool"
+
+msgid "UI.PROP.LINEN"
+msgstr "Roll of linen"
+
+msgid "UI.PROP.DRIED"
+msgstr "Dried meat"
+
+msgid "UI.PROP.CLAYLUMP"
+msgstr "Lump of clay"
+
+msgid "UI.PROP.FEATHER"
+msgstr "Heron feather"
+
+msgid "UI.PROP.INGOT"
+msgstr "Ingot"
+
+msgid "UI.PROP.RESIN"
+msgstr "Resin"
+
+msgid "UI.PROP.BROTH"
+msgstr "Bowl of broth"
+
+msgid "UI.PROP.REMEDY"
+msgstr "Remedy"
+
 msgid "UI.PROP.TANKARD"
 msgstr "Tankard"
 

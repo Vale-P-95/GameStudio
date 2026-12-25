@@ -272,6 +272,81 @@ msgstr "Candela"
 msgid "UI.PROP.STUB"
 msgstr "Mozzicone"
 
+msgid "UI.PROP.TOY"
+msgstr "Giocattolo"
+
+msgid "UI.PROP.PICTURE"
+msgstr "Quadretto"
+
+msgid "UI.PROP.CHART"
+msgstr "Carta disegnata"
+
+msgid "UI.PROP.KEEPSAKE"
+msgstr "Ricordo"
+
+msgid "UI.PROP.SHELL"
+msgstr "Conchiglia"
+
+msgid "UI.PROP.BELL"
+msgstr "Campanella"
+
+msgid "UI.PROP.INSTRUMENT"
+msgstr "Strumento musicale"
+
+msgid "UI.PROP.LANTERN"
+msgstr "Lanterna"
+
+msgid "UI.PROP.SCOOP"
+msgstr "Sessola"
+
+msgid "UI.PROP.TOOL"
+msgstr "Attrezzo"
+
+msgid "UI.PROP.HAT"
+msgstr "Cappello"
+
+msgid "UI.PROP.CUSHION"
+msgstr "Cuscino"
+
+msgid "UI.PROP.BALL"
+msgstr "Gomitolo"
+
+msgid "UI.PROP.SACK"
+msgstr "Sacchetto"
+
+msgid "UI.PROP.BOX"
+msgstr "Cassetta"
+
+msgid "UI.PROP.HONEYPOT"
+msgstr "Vasetto di miele"
+
+msgid "UI.PROP.SPOOL"
+msgstr "Rocchetto"
+
+msgid "UI.PROP.LINEN"
+msgstr "Rotolo di lino"
+
+msgid "UI.PROP.DRIED"
+msgstr "Carne secca"
+
+msgid "UI.PROP.CLAYLUMP"
+msgstr "Pane d'argilla"
+
+msgid "UI.PROP.FEATHER"
+msgstr "Penna di airone"
+
+msgid "UI.PROP.INGOT"
+msgstr "Lingotto"
+
+msgid "UI.PROP.RESIN"
+msgstr "Resina"
+
+msgid "UI.PROP.BROTH"
+msgstr "Scodella di brodo"
+
+msgid "UI.PROP.REMEDY"
+msgstr "Rimedio"
+
 msgid "UI.PROP.TANKARD"
 msgstr "Boccale"
 
