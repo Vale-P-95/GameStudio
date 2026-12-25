@@ -26,6 +26,8 @@ static func dress(target: Mesh) -> int:
 
 
 static func _shared() -> ShaderMaterial:
+	if LightInCloth.is_on():
+		return KitSheets.washing()
 	if _cloth == null:
 		_cloth = ShaderMaterial.new()
 		_cloth.resource_name = CLOTH_MATERIAL

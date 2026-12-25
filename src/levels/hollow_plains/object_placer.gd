@@ -142,6 +142,8 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.mesh = mesh
+	var spots: Array[Transform3D] = []
+	KitSheets.prepare(multi, spots)
 	multi.instance_count = items.size()
 	var instance := MultiMeshInstance3D.new()
 	instance.name = key
@@ -158,7 +160,6 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 		body.collision_layer = LAYER_WORLD
 		body.position = origin
 		add_child(body)
-	var spots: Array[Transform3D] = []
 	for i in items.size():
 		var at := _transform_of(items[i], height_at)
 		at.origin -= origin
@@ -207,6 +208,7 @@ func _kit_group(
 	var multi := MultiMesh.new()
 	multi.transform_format = MultiMesh.TRANSFORM_3D
 	multi.mesh = _kit_mesh(info, level)
+	KitSheets.prepare(multi, spots)
 	multi.instance_count = spots.size()
 	for i in spots.size():
 		multi.set_instance_transform(i, spots[i])
@@ -325,8 +327,9 @@ func _add_far_cells() -> void:
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
 		multi.mesh = KitLibrary.mesh(String(info["kit"]), 2)
-		multi.instance_count = spots.size()
 		var origin := spots[0].origin
+		KitSheets.prepare(multi, spots, origin)
+		multi.instance_count = spots.size()
 		for i in spots.size():
 			multi.set_instance_transform(i, Transform3D(spots[i].basis, spots[i].origin - origin))
 		var wide := MultiMeshInstance3D.new()

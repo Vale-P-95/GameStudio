@@ -1,0 +1,12 @@
+{
+	"land": "narrows",
+	"pieces": {
+		"coast_awning": {
+			"kind": "canopy",
+			"look": "canvas",
+			"cloth": {"cells": ["cloth"]},
+			"thick": "skip",
+			"hem_held": true
+		}
+	}
+}

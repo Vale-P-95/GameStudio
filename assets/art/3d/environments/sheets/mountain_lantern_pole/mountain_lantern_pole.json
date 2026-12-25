@@ -1,0 +1,16 @@
+{
+	"look": "paper",
+	"paint": "M_HP_HouseKit",
+	"lamp": [
+		0.34,
+		1.727,
+		0.0,
+		0.3
+	],
+	"ribs": {
+		"every": 0.045,
+		"first": 0.0,
+		"radius": 0.0032,
+		"sink": 0.0025
+	}
+}

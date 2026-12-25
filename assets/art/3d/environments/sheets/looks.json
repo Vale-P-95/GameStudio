@@ -1,0 +1,62 @@
+{
+	"_doc": "Values of kit_sheet.gdshader by kind of sheet, read by KitSheets. A piece names its look in <piece>.json and may override single values under \"shader\". \"lamp_seen\" is the mean colour of a sheet around a lamp: it tints the light that gets out. \"washing\" is storybook_linen_lit.gdshader.",
+	"canvas": {
+		"paint_share": 0.95,
+		"layer_thickness": 1.8,
+		"loose_light": 0.05,
+		"small_folds": 0.12,
+		"yarn_depth": 0.4,
+		"lamp_seen": "#D6C6A4"
+	},
+	"linen": {
+		"paint_share": 0.92,
+		"layer_thickness": 1.4,
+		"loose_light": 0.03,
+		"gap_share": 0.012,
+		"small_folds": 0.12,
+		"yarn_depth": 0.5,
+		"lamp_seen": "#D8CDB6"
+	},
+	"hide": {
+		"paint_share": 0.9,
+		"layer_thickness": 1.6,
+		"loose_light": 0.05,
+		"small_folds": 0.12,
+		"cloud_depth": 0.6,
+		"yarn_depth": 0.0,
+		"hem_layers": 1.0,
+		"room_closed": 0.6,
+		"lamp_share": 0.6,
+		"lamp_seen": "#C9B893"
+	},
+	"wool": {
+		"paint_share": 0.95,
+		"layer_thickness": 2.4,
+		"loose_light": 0.03,
+		"gap_share": 0.02,
+		"small_folds": 0.3,
+		"cloud_depth": 0.3,
+		"yarn_depth": 0.6,
+		"lamp_seen": "#B9A07E"
+	},
+	"paper": {
+		"paint_share": 0.75,
+		"layer_thickness": 0.9,
+		"loose_light": 0.1,
+		"forward_share": 0.65,
+		"cloud_depth": 0.9,
+		"yarn_depth": 0.0,
+		"hem_layers": 0.0,
+		"room_closed": 0.5,
+		"lamp_share": 0.45,
+		"lamp_seen": "#D8C69B"
+	},
+	"washing": {
+		"layer_thickness": 1.6,
+		"loose_light": 0.05,
+		"front_gain": 1.2,
+		"small_folds": 0.45,
+		"gap_share": 0.012,
+		"yarn_depth": 0.4
+	}
+}

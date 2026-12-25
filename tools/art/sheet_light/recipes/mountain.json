@@ -1,0 +1,19 @@
+{
+	"land": "eight_vales",
+	"pieces": {
+		"mountain_banners": {
+			"kind": "banner",
+			"look": "linen",
+			"cloth": {"cells": ["cloth"]},
+			"min_area": 0.4,
+			"budget": 2.0
+		},
+		"mountain_lantern_pole": {
+			"kind": "lantern",
+			"look": "paper",
+			"cloth": {"pieces": [[0.34, 1.82, 0.0, 1.0]]},
+			"lamp": "auto",
+			"ribs": {"every": 0.045, "first": 0.0, "radius": 0.0032, "sink": 0.0025}
+		}
+	}
+}

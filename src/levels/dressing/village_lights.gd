@@ -31,6 +31,8 @@ var _glow: LampGlow
 var _time := 0.0
 var _share := 1.0
 var _night := 1.0
+## Lamps that burn inside a sheet of cloth or paper (KitSheets), by number.
+var _nested: Array[int] = []
 
 
 ## Adds everything the lists of `data` ask for to `host`. `height_at` is a
@@ -52,6 +54,8 @@ static func build(host: Node3D, data: Dictionary, height_at: Callable) -> Villag
 	lights._fade = float(data.get("lamp_fade", LAMP_FADE))
 	for spec: Array in data.get("lamps", []):
 		lights._add_lamp(spec, height_at)
+	if LightInCloth.is_on():
+		lights._nest_lamps(host)
 	lights._add_glow(data, height_at)
 	lights._add_puddles(data.get("puddles", []), height_at)
 	host.add_child(lights)
@@ -112,6 +116,13 @@ func _add_lamp(spec: Array, height_at: Callable) -> void:
 	_energies.append(light.light_energy)
 
 
+## The lamps that hang in a tent or a lantern of `host` light its cloth from inside.
+func _nest_lamps(host: Node3D) -> void:
+	_nested = KitSheets.nest(host, _lamps)
+	for i in _nested:
+		_energies[i] = _lamps[i].light_energy
+
+
 ## Fills the glass of every lantern that one of the lamps of `data` lights.
 func _add_glow(data: Dictionary, height_at: Callable) -> void:
 	var posts: Array = data.get("objects", []).filter(
@@ -132,7 +143,9 @@ func _add_glow(data: Dictionary, height_at: Callable) -> void:
 			var at := Vector3(x, foot + float(glass["height"]), z)
 			var colour := Color(String(specs[i][3]))
 			var moths := shown.size() % MOTHS_EVERY == 0
-			shown.append(LampGlow.lamp(at, colour, glass["half"], i, true, moths))
+			# Behind a sheet that lets the light through one sees the lamp itself, not a painted flame.
+			var flame := not _nested.has(i)
+			shown.append(LampGlow.lamp(at, colour, glass["half"], i, flame, moths))
 			break
 	if shown.is_empty():
 		return

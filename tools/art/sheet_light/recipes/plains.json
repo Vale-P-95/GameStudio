@@ -1,0 +1,21 @@
+{
+	"land": "hollow_plains",
+	"pieces": {
+		"cloth_tent": {
+			"kind": "canopy",
+			"look": "canvas",
+			"cloth": {"cells": ["cloth"]},
+			"thick": "skip",
+			"single": "skip"
+		},
+		"field_wind_wagon_part_sail": {
+			"source": "hollow_plains/field_wind_wagon/field_wind_wagon_part_sail",
+			"kind": "sail",
+			"look": "canvas",
+			"cloth": {"materials": ["m_canvas"]},
+			"thickness": 0.08,
+			"budget": 5.0,
+			"note": "One part of a wagon of many more triangles: the budget is that of the wagon, not of this part."
+		}
+	}
+}

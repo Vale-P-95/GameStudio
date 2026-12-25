@@ -65,8 +65,11 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	var found := LandDressing.mesh_from_scene(path)
 	if found == null and level > 0:
 		found = mesh(piece, level - 1, folder)
+	var land: String = ATLAS_LANDS.get(piece.get_slice("_", 0), "")
+	if LightInCloth.is_on():
+		found = KitSheets.companion(found, piece, LOD_SUFFIXES[level], land, level == 0)
 	KitCloth.dress(found)
-	_add_grain(found, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
+	_add_grain(found, land)
 	if found != null and SOAKED.has(piece):
 		_soak(found, SOAKED[piece])
 	if found != null and level == 0:
