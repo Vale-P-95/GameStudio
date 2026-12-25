@@ -82,6 +82,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 93 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 
 ### Strumenti di misura e controllo
@@ -95,6 +96,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
 | Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
+| Controllo delle radici sospese | inventata | in uso | ha trovato 8 cedri giganti con radici in aria | [scheda](#controllo-delle-radici-sospese) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 ### Scartate: non rifarle senza un motivo nuovo
@@ -327,6 +329,20 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
 - **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
 - **Dove sta:** `tools/blender/village_kit/lean.py`.
+
+### Ricomporre un borgo sulla sua tavola
+
+- **Che cosa fa:** avvicina un villaggio già costruito alla sua tavola senza rifarne i modelli.
+- **Come:** si mette una telecamera fissa nel punto da cui è disegnata la tavola (`villaggio_tavola` in `cedar_deep_shots.gd`), si elencano le differenze di posizione, quota e primo piano, poi si cambiano solo i dati di `gen_village.py`. Terreno, roccia, strade e percorsi dei paesani si rigenerano.
+- **Attenzioni:** la strada va scavata prima di alzare la terrazza, altrimenti taglia lo sperone; la zona di roccia scolpita sfuma negli ultimi 6 m, quindi va tenuta più larga della parete; i posti dei paesani (anche i punti di uscita) seguono l'edificio a cui appartengono; dove il cortile è battuto si aggiunge un poligono `bare` alle regole del verde.
+- **Dove:** `design/levels/cedar-deep/gen_village.py`, `gen_gorge_rock.py`, `tools/blender/village_kit/late_cedar*.py`.
+
+### Controllo delle radici sospese
+
+- **Che cosa fa:** dice di quanti metri le radici di un albero grande restano in aria vicino a un ciglio.
+- **Come:** si prendono i vertici bassi del modello, si girano e scalano come nella scena e si confronta la loro altezza con quella del terreno sotto. Si prova ogni rotazione a passi di 5° e si tiene la migliore; se non basta si arretra l'albero o si aggiunge un pendio di terra sotto le radici.
+- **Risultato:** a Cedar Deep 8 cedri giganti avevano radici in aria, fino a 7,7 m.
+- **Dove:** `CEDAR_TURN`, `ROOT_SLOPE` e `ROOT_FILL` in `design/levels/cedar-deep/gen_gorge.py`.
 
 ### Stanze con luce nei vertici e tabelle
 - **Origine:** inventata

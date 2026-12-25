@@ -1,13 +1,17 @@
 # Cedar Deep
 
-Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
 - Suolo del bosco con dossi e sentieri, carbonai, resina, erbolaria, villaggio sulle funi, collezionabili (23 pezzi).
+- Villaggio dei boscaioli ricomposto sulla tavola 02: sperone con la casa della campana, strada, ponti, parapetto, vedetta e primo piano da lavoro. Cedri della gola senza più radici sospese.
 - Segheria, chiusa, torrente a pozze e cascata in lavorazione (PR 727).
 
 ## Decisioni e perché
 - Il bosco usa fino a 65.536 nodi con valori propri, perché oltre il vecchio limite tronchi e ceppi uscivano rossi (E-50).
+
+- Terreno e layout si rigenerano da `design/levels/cedar-deep/gen_*.py`: chi unisce per secondo una modifica al terreno rilancia i generatori, non risolve a mano `layout.json` e `height.r16`.
+- Dopo ogni modifica al layout si lancia `scatter_note.py`, così il bosco già seminato non si rimescola.
 
 ## PR
 - Unite: 528, 540, 694, 707, 714.
@@ -16,6 +20,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Problemi aperti
 - Piattaforme del Watch Ridge T1-T5 invisibili, inghiottite dal tronco.
 - Cascata e polla della tavola 103 senza piano d'acqua: non fatte.
+- Villaggio ricomposto: misura sul PC da fare (nel cloud, progetto ridotto: 1877 → 1886 MB, chiamate di disegno +2% nella vista della tavola).
 - Misure sul PC non complete (erbolaria fino a 34k triangoli, cascata 31k).
 - Manca la clip per la strada conosciuta a 9 m/s (vedi wren.md).
 
