@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_rock",
+ "tile_m": 2.4,
+ "depth_m": 0.18,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Lastre piatte impilate viste di taglio: cataste, gradoni e bordi di pietra.",
+ "px": 2048,
+ "normal_match": 0.87,
+ "normal_steepness": 0.79
+}

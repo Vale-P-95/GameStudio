@@ -1,0 +1,12 @@
+{
+ "family": "land_scriven",
+ "tile_m": 3.6,
+ "depth_m": 0.05,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Selciato a colonne sfalsate con liste d'ottone incassate: strade principali della città.",
+ "px": 2048,
+ "normal_match": 0.97,
+ "normal_steepness": 4.64
+}

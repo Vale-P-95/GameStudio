@@ -1,0 +1,12 @@
+{
+ "family": "land_floe",
+ "tile_m": 3.0,
+ "depth_m": 0.03,
+ "lands": [
+  "floe"
+ ],
+ "note": "Ghiaccio nero trasparente con file di bolle intrappolate, crepe bianche e veli",
+ "px": 2048,
+ "normal_match": 0.97,
+ "normal_steepness": 3.84
+}

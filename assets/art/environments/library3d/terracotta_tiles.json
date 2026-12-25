@@ -1,0 +1,13 @@
+{
+ "family": "roof",
+ "tile_m": 1.6,
+ "depth_m": 0.11,
+ "lands": [
+  "hollow_plains",
+  "narrows"
+ ],
+ "note": "Coppi di terracotta con muschio nei canali",
+ "px": 1024,
+ "normal_match": 0.8,
+ "normal_steepness": 0.92
+}
