@@ -29,6 +29,8 @@ var _faded: Dictionary[String, BaseMaterial3D] = {}
 ## thousands of siblings: comparing each with all the others took minutes.
 var _starts: Dictionary[Node, PackedFloat32Array] = {}
 var _whole_land := false
+## Last value of `plant_reach` (gradual.gdshaderinc).
+var _reach := 0.0
 
 
 func _ready() -> void:
@@ -39,6 +41,27 @@ func _ready() -> void:
 	_whole_land = false
 	_starts.clear()
 	get_tree().node_added.connect(_on_node_added)
+
+
+func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or camera.projection != Camera3D.PROJECTION_PERSPECTIVE:
+		return
+	var reach := reach_of(
+		camera.get_camera_projection().x.x,
+		get_viewport().get_texture().get_width(),
+		get_viewport().mesh_lod_threshold
+	)
+	if not is_equal_approx(reach, _reach):
+		_reach = reach
+		RenderingServer.global_shader_parameter_set(&"plant_reach", reach)
+
+
+## How much farther than on the reference screen the engine swaps the levels of a mesh, for a
+## lens (first number of the projection) and a picture `width` pixels wide.
+static func reach_of(lens: float, width: float, threshold: float) -> float:
+	var pixel_at_one_metre := 2.0 / (lens * width)
+	return LodMesh.PIXEL_AT_ONE_METRE / (pixel_at_one_metre * maxf(threshold, 0.01))
 
 
 func _on_node_added(node: Node) -> void:

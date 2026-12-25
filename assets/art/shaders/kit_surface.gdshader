@@ -7,6 +7,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/gradual.gdshaderinc"
 
 uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap_anisotropic;
@@ -62,6 +63,8 @@ float noise(vec2 p) {
 }
 
 void vertex() {
+	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
+			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 	local_at = VERTEX;
 	foot_y = MODEL_MATRIX[3].y;
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);

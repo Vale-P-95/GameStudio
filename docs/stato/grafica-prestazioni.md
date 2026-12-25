@@ -6,6 +6,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 89 materiali.
 - Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
 - In corso: aria con volume (732), rilievo vero, texture caricate quando servono.
+- Cespugli, erba alta e alberi passano da un modello all'altro in modo graduale, in tutte le terre ([scheda](../TECNICHE.md#passaggio-graduale-tra-i-modelli-delle-piante), E-154). Costo in millisecondi sul PC da misurare.
 - Geometria da vicino: sassi e foglie veri nelle Pianure, scaglie del Tarantasio. Prototipi pronti, fermi in attesa della misura in QHD ([stato](../../prototypes/geometria-fitta/STATO.md)).
 
 ## Decisioni e perché
@@ -21,6 +22,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Molte tecniche non sono mai state misurate in millisecondi sul PC.
 - PR 523 (mipmap) e 251 (skill) aperte da giorni.
 - Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
+- I muri a secco cambiano ancora modello di colpo, in modo lieve; `forest_sword_fern_giant` ha un modello vicino da esportare di nuovo.
 - Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
 
 ## Prossimo passo

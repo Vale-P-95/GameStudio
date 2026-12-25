@@ -181,13 +181,14 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 func _add_kit_levels(
 	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary
 ) -> void:
-	var steps: Array = info.get("steps", info.get("lod", KIT_STEPS))
-	near.visibility_range_end = float(steps[0])
+	var steps := _steps_of(info)
 	var parts: Array = [near]
+	var gradual := is_gradual(info)
+	near.visibility_range_end = float(steps[0])
 	for level: int in [1, 2]:
 		var far := _kit_group(near, spots, info, level)
 		far.visibility_range_begin = float(steps[level - 1])
-		if info.get("lean", false):
+		if info.get("lean", false) and not gradual:
 			_drop_hidden_ink(far, spots)
 		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
 		if level == 2 and _is_merged(info):
@@ -196,9 +197,42 @@ func _add_kit_levels(
 		add_child(far)
 		parts.append(far)
 	LodBounds.share(self, parts)
+	if gradual:
+		_let_levels_overlap(parts, steps, spots)
 	near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if info["shadow"]:
 		_add_kit_shadow(near, spots, info, float(steps[0]))
+
+
+static func _steps_of(info: Dictionary) -> Array:
+	return info.get("steps", info.get("lod", KIT_STEPS))
+
+
+## The plants of the kit pass from one level to the next stem by stem (GradualLevels).
+static func is_gradual(info: Dictionary) -> bool:
+	var piece := String(info.get("kit", ""))
+	return GradualLevels.is_plant(piece) and GradualLevels.can_change(KitLibrary.mesh(piece, 0))
+
+
+## Each plant changes at its own distance, while a node is shown by the distance of the middle of
+## its box: the nodes of two levels stay on together for as long as any of their plants changes,
+## and no longer, because in that stretch both are drawn.
+func _let_levels_overlap(parts: Array, steps: Array, spots: Array[Transform3D]) -> void:
+	var near := parts[0] as MultiMeshInstance3D
+	var piece := near.multimesh.mesh.get_aabb()
+	var box := spots[0] * piece
+	for spot in spots:
+		box = box.merge(spot * piece)
+	var radius := 0.0
+	for spot in spots:
+		radius = maxf(radius, spot.origin.distance_to(box.get_center()))
+	for i in 2:
+		var before := parts[i] as MultiMeshInstance3D
+		var after := parts[i + 1] as MultiMeshInstance3D
+		before.visibility_range_end = float(steps[i]) * GradualLevels.LATER + radius
+		after.visibility_range_begin = maxf(float(steps[i]) * GradualLevels.FROM - radius, 0.0)
+		# They end by giving way to the next level, not by vanishing.
+		before.set_meta(DrawDistance.DONE, true)
 
 
 func _kit_group(
@@ -225,6 +259,9 @@ func _add_kit_shadow(
 ) -> void:
 	var shade := _kit_group(near, spots, info, SHADOW_LEVEL)
 	shade.name = "%s_shadow" % near.name
+	if is_gradual(info):
+		# One level at every distance: nothing changes over.
+		shade.multimesh.mesh = KitLibrary.mesh(String(info["kit"]), SHADOW_LEVEL)
 	if info.get("lean", false):
 		shade.multimesh.mesh = _one_surface(String(info["kit"]), shade.multimesh.mesh)
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
@@ -324,7 +361,7 @@ func _add_far_cells() -> void:
 		var spots: Array[Transform3D] = _far[key]["spots"]
 		var multi := MultiMesh.new()
 		multi.transform_format = MultiMesh.TRANSFORM_3D
-		multi.mesh = KitLibrary.mesh(String(info["kit"]), 2)
+		multi.mesh = _kit_mesh(info, 2)
 		multi.instance_count = spots.size()
 		var origin := spots[0].origin
 		for i in spots.size():
@@ -405,10 +442,13 @@ func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 
 ## One level of a kit piece, with the tint the catalogue asks for (the wheat is turned golden).
 func _kit_mesh(info: Dictionary, level: int) -> Mesh:
-	var mesh := KitLibrary.mesh(String(info["kit"]), level)
-	if info.has("tint"):
-		mesh = LandDressing.tinted(mesh, Color(info["tint"]) * float(info.get("brighten", 1.0)))
-	return mesh
+	var piece := String(info["kit"])
+	var tint := Color(info.get("tint", "#FFFFFF")) * float(info.get("brighten", 1.0))
+	if is_gradual(info):
+		var rebuild: Array = info.get("rebuild", [])
+		return GradualLevels.kit_mesh(piece, level, _steps_of(info), tint, rebuild)
+	var mesh := KitLibrary.mesh(piece, level)
+	return LandDressing.tinted(mesh, tint) if info.has("tint") else mesh
 
 
 ## The refined model when the catalogue names one that exists, else the blockout shape.

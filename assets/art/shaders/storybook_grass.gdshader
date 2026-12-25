@@ -6,6 +6,7 @@ shader_type spatial;
 render_mode cull_disabled;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/gradual.gdshaderinc"
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/ground_patches.gdshaderinc"
@@ -66,7 +67,14 @@ void vertex() {
 	if (fade_in.y > 0.0) {
 		shown *= smoothstep(fade_in.x, fade_in.y, away + (v_tone - 0.5) * (fade_in.y - fade_in.x));
 	}
-	shown *= far_shown(root, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	vec3 eye_at = MAIN_CAM_INV_VIEW_MATRIX[3].xyz;
+	shown *= far_shown(root, eye_at);
+	// Levels of detail: some blades lie down one by one, and those that stay widen.
+	if (CUSTOM2.w > 0.0) {
+		float passed = gradual_away(CUSTOM2.w, MODEL_MATRIX, root, eye_at);
+		shown *= gradual_share(CUSTOM3.xy, passed);
+		VERTEX -= CUSTOM2.xyz * (gradual_width(CUSTOM2.w, passed) - 1.0);
+	}
 	// The seed heads stay: they give the meadow its texture.
 	if (v_ear < 0.5 && fract(v_tone * 29.0) < thin_share) {
 		shown *= 1.0 - smoothstep(thin_over.x, thin_over.y, away + (v_tone - 0.5) * 8.0);
