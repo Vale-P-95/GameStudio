@@ -90,7 +90,8 @@
    "plate": [0.16, 1.1],
    "char": 0.85
   },
-  "hemlock": {
+  "fern_deep": {"land": "cedar_deep", "like": "cedar_young", "seed": 23, "plate": [0.022, 0.16], "relief": 0.022, "wobble": 0.6, "ragged": 0.35, "curl": 0.5, "tones": ["#2E211B", "#4C362A", "#6E5140", "#93745B"], "second": ["#5C6238", 0.2]},
+    "hemlock": {
    "land": "cedar_deep",
    "kind": "furrowed",
    "tile": 0.8,

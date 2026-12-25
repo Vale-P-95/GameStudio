@@ -10,46 +10,47 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `cedar_giant` | cedro rosso, antichissimo | piede e solchi, a chiazze | media | capi sfilacciati | `cedar_giant_a` (poi `_b`, `cedar_great`) | nel gioco |
-| `cedar_column` | cedro rosso, adulto | piede | media | nessuno | `cedar_column_a` (poi `_b`, `cedar_a/b`, `cedar_wide_a/b`) | nel gioco |
-| `cedar_mossy` | cedro vecchio e grigio | molto, più licheni | alta | strisce mancanti | da assegnare: tronchi caduti, `cedar_root_*` | ricetta |
-| `cedar_young` | cedro giovane | quasi niente | bassa | riccioli sottili | `cedar_young_a` | ricetta |
-| `cedar_burnt` | cedro bruciato | niente | secca | carbone a chiazze | cedro cavo della tavola, zona di Humbaba | ricetta |
-| `hemlock` | abete canadese, adulto | poco | media | scaglie piccole | abeti giovani sul tronco caduto | ricetta |
+| `cedar_giant` | cedro rosso, antichissimo | piede e solchi, a chiazze | media | capi sfilacciati | `cedar_giant_a`, `cedar_giant_b`, `cedar_great`, `cedar_stump_great` | nel gioco |
+| `cedar_column` | cedro rosso, adulto | piede | media | nessuno | `cedar_a`, `cedar_column_a`, `cedar_root_a`, `cedar_root_arch_b`, `cedar_stump_a`, `cedar_wide_a` | nel gioco |
+| `cedar_mossy` | cedro vecchio e grigio | molto, più licheni | alta | strisce mancanti | `cedar_column_b`, `cedar_log_a`, `cedar_root_arch_a`, `cedar_root_b`, `cedar_wide_b`, `rotlog_coral_a`, `vine_heartleaf_a` | nel gioco |
+| `cedar_young` | cedro giovane | quasi niente | bassa | riccioli sottili | `bilberry_dusky_a`, `cedar_young_a` | nel gioco |
+| `cedar_burnt` | cedro bruciato | niente | secca | carbone a chiazze | `cedar_log_b` | nel gioco |
+| `hemlock` | abete canadese, adulto | poco | media | scaglie piccole | `cedar_b` | nel gioco |
+| `fern_deep` | felce arborea | a chiazze | alta | fibre sfilacciate | `treefern_a` | nel gioco |
 
 ## Stillmere: grigio oliva, licheni e bagnato
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `alder_marsh` | ontano, adulto | sopra i rami e sulle radici | alta | crepe basse, licheni chiari | `alder_high_a` (poi `_b`, `alder_a/b`, `lean`, radici) | nel gioco |
-| `willow_marsh` | salice, vecchio | a ciuffi | alta | creste intrecciate, nodi | `alder_tall_a` (poi `_b`, `willow_*`) | nel gioco |
-| `swamp_cypress` | cipresso di palude, vecchio | piede | molto alta | nessuno | cipresso della tavola | ricetta |
+| `alder_marsh` | ontano, adulto | sopra i rami e sulle radici | alta | crepe basse, licheni chiari | `alder_a`, `alder_bush_a`, `alder_high_a`, `alder_lean_a`, `alder_root_a`, `alder_stump_a`, `alder_tall_b` | nel gioco |
+| `willow_marsh` | salice, vecchio | a ciuffi | alta | creste intrecciate, nodi | `alder_b`, `alder_log_a`, `alder_tall_a`, `willow_lantern_a`, `willow_lantern_b`, `willow_pollard_a` | nel gioco |
+| `swamp_cypress` | cipresso di palude, vecchio | piede | molto alta | nessuno | `alder_high_b`, `alder_post_a`, `myrtle_a` | nel gioco |
 | `birch_dead` | betulla morta | poco | alta | strappi e buchi | betulla con i funghi della tavola | ricetta |
 
 ## Hollow Plains: bruno caldo, secco, creste consumate
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `oak_plains` | quercia, adulta | piede, poco | bassa | spacchi profondi | `oak_a` (poi `_b`, `oak_tall_*`, `oak_small_a`) | nel gioco |
-| `oak_dry` | quercia monumentale | quasi niente | secca | sbiancata dal sole | `oak_great_a` (poi `oak_bent_a`, `dry_a`) | nel gioco |
-| `poplar_banner` | pioppo, giovane | niente | bassa | rombi scuri | `poplar_banner_a` | ricetta |
-| `thorn_plains` | biancospino, vecchio | niente | secca | ritorta dal vento | spino della tavola | ricetta |
+| `oak_plains` | quercia, adulta | piede, poco | bassa | spacchi profondi | `bush_a`, `bush_b`, `oak_a`, `oak_b`, `oak_small_a`, `oak_tall_a` | nel gioco |
+| `oak_dry` | quercia monumentale | quasi niente | secca | sbiancata dal sole | `oak_great_a`, `oak_tall_b` | nel gioco |
+| `poplar_banner` | pioppo, giovane | niente | bassa | rombi scuri | `poplar_banner_a` | nel gioco |
+| `thorn_plains` | biancospino, vecchio | niente | secca | ritorta dal vento | `dry_a`, `oak_bent_a`, `wisteria_a` | nel gioco |
 
 ## Eight Vales: contrasti forti, rossi e viola
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
 | `pine_vales` | pino di rupe, vecchio | niente | media | placche a gradini | pini di rupe | ricetta |
-| `maple_vales` | acero, adulto | niente | media | si sfoglia, arancio sotto | `maple_shadow_a` | ricetta |
-| `ginkgo_vales` | ginkgo, vecchio | poco | media | creste lunghe | ginkgo della tavola | ricetta |
-| `cherry_vales` | ciliegio e mandorlo | poco | media | anelli orizzontali | `almond_blossom_a` | ricetta |
+| `maple_vales` | acero, adulto | niente | media | si sfoglia, arancio sotto | `maple_shadow_a` | nel gioco |
+| `ginkgo_vales` | ginkgo, vecchio | poco | media | creste lunghe | `fana` | nel gioco |
+| `cherry_vales` | ciliegio e mandorlo | poco | media | anelli orizzontali | `almond_blossom_a` | nel gioco |
 
 ## Narrows: sale, vento e sole
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
 | `pine_coast` | pino di costa, adulto | niente | secca | sbiancata dal sale | pini di costa | ricetta |
-| `juniper_cliff` | ginepro, vecchio | niente | secca | nastri a spirale | `juniper_cliff_a` | ricetta |
+| `juniper_cliff` | ginepro, vecchio | niente | secca | nastri a spirale | `juniper_cliff_a` | nel gioco |
 | `fig_wall` | fico, adulto | niente | bassa | nodi e pieghe | fico dei muri, `fantree_a` | ricetta |
 
 ## Floe: gelo, chiari freddi e legno morto
@@ -57,15 +58,17 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
 | `birch_ice` | betulla dei ghiacci | niente | gelata | fogli arricciati | betulle del Floe | ricetta |
-| `pine_frost` | pino, adulto | niente | gelata | brina sulle placche | `pine_frost_a` | ricetta |
+| `pine_frost` | pino, adulto | niente | gelata | brina sulle placche | `pine_frost_a` | nel gioco |
 | `driftwood` | legno portato dal mare | niente | secca | senza corteccia, spaccato | legni di riva | ricetta |
 
 ## Scrivenhold: alberi di città, grigio viola
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `linden_city` | tiglio, adulto | niente | pioggia | nessuno | `linden_lantern_a` | ricetta |
+| `linden_city` | tiglio, adulto | niente | pioggia | nessuno | `linden_lantern_a` | nel gioco |
 | `plane_city` | platano, adulto | niente | pioggia | macchie che si staccano | viali | ricetta |
 | `knotted_city` | tiglio potato, vecchio | poco | pioggia | nodi delle potature | tiglio nella ringhiera rotta, spalliere | ricetta |
 
-Bambù, glicine, felci e palme non hanno una corteccia di questo tipo: restano fuori da questa lista.
+Bambù e palme non hanno una corteccia di questo tipo: restano fuori da questa lista. Il glicine usa la corteccia ritorta `thorn_plains`.
+
+**Ancora da fare.** Gli alberi unici del kit dei villaggi (`mountain_cliff_pine`, `mountain_maple_*`, `coast_brim_pine`, `coast_windpine`, `floe_birch_gold`, `floe_dead_tree`, `floe_bell_tree`, `hold_arch_garden_tree`) dipingono il tronco con il materiale comune del kit: per loro sono pronte le ricette `pine_vales`, `pine_coast`, `birch_ice`, `driftwood`, `fig_wall`, `plane_city`, `knotted_city`.

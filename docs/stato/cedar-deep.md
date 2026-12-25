@@ -3,7 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- Cortecce nuove con rilievo vero sui primi due alberi (cedro gigante e cedro colonna); gli altri alberi della terra sono da rifare: [elenco](../../design/art/cortecce-per-terra.md).
+- Cortecce nuove con rilievo vero su tutti i cedri, i ceppi, i tronchi caduti, le radici, l'acero e la felce arborea: otto cortecce diverse: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Suolo del bosco con dossi e sentieri, carbonai, resina, erbolaria, villaggio sulle funi, collezionabili (23 pezzi).
 - Segheria, chiusa, torrente a pozze e cascata in lavorazione (PR 727).
 

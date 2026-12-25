@@ -2,9 +2,9 @@
  "name": "tree_poplar_banner_a",
  "lods": [
   {
-   "bark_tris": 3364,
+   "bark_tris": 7178,
    "leaf_tris": 7150,
-   "bytes": 546116
+   "bytes": 653204
   },
   {
    "bark_tris": 752,
@@ -21,5 +21,6 @@
   11.0,
   3.22,
   10.39
- ]
+ ],
+ "bark": "poplar_banner"
 }
