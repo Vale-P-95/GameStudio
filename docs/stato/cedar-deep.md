@@ -15,7 +15,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Problemi aperti
 - Piattaforme del Watch Ridge T1-T5 invisibili, inghiottite dal tronco.
-- Cascata e polla della tavola 103 senza piano d'acqua: non fatte.
+- Cascata nella spaccatura della tavola 103: non fatta (la polla fra le radici è nella PR 727).
 - Misure sul PC non complete (erbolaria fino a 34k triangoli, cascata 31k).
 - Manca la clip per la strada conosciuta a 9 m/s (vedi wren.md).
 
