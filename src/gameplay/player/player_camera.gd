@@ -243,7 +243,7 @@ func _process(delta: float) -> void:
 func _turn(by: Vector2) -> void:
 	yaw -= by.x
 	if by.y > 0.0:
-		pitch = minf(pitch, maxf(_water_view.x, 0.0))
+		pitch = minf(pitch, _water_view.x)
 	pitch -= by.y
 
 
@@ -310,7 +310,7 @@ func _update_lock_view(delta: float) -> void:
 		var away := maxf(Vector2(gap.x, gap.z).length(), 0.01)
 		goal = asin(minf(lock_side / away, sin(deg_to_rad(lock_side_most)))) * _close_to_side
 		# Close by, the view over her shoulder already parts them, and a turn would lose the foe.
-		goal *= (1.0 - ease(aim_blend, -2.0)) * (1.0 - _close_blend)
+		goal *= 1.0 - _close_blend
 	var moved := MovementMath.smooth_damp(_lock_turn.x, goal, _lock_turn.y, lock_side_time, delta)
 	_lock_turn = moved
 	var held := 1.0 if _locked() else 0.0
@@ -374,7 +374,8 @@ func _look() -> Vector2:
 
 
 func _view_yaw() -> float:
-	return yaw + _lock_turn.x
+	# Straight at the foe as soon as she aims: the shot goes where the crosshair is.
+	return yaw + _lock_turn.x * (1.0 - ease(aim_blend, -2.0))
 
 
 ## Going from one side to the other the view passes over her head, not through it.
