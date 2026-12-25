@@ -89,9 +89,9 @@ const MIN_PIVOT := 0.7
 @export var close_shoulder := Vector3(0.34, 0.5, 0.0)
 ## How much it looks down from there, less when she looks up on purpose (degrees).
 @export var close_tilt := 24.0
-## Locked on a foe she would sink under the lower edge: the view is this much wider (degrees) and
-## goes over her head only by this share of `close_shoulder`.
-@export var close_lock_fov := 14.0
+## She would sink under the lower edge: the view is this much wider (degrees).
+@export var close_fov := 14.0
+## Locked on a foe it goes over her head only by this share of `close_shoulder`.
 @export_range(0.0, 1.0) var close_lock_height := 0.7
 ## Seconds to go there and back.
 @export var close_time := 0.35
@@ -558,12 +558,12 @@ func is_focused() -> bool:
 	return _focus_left > 0.0
 
 
-## How much wider the view is while she fights with a wall right behind the camera (degrees). Off
+## How much wider the view is with a wall right behind the camera (degrees). Off
 ## with the reduce-camera-motion option.
 func _wider() -> float:
 	if GameSession.accessibility.reduce_camera_motion:
 		return 0.0
-	return close_lock_fov * _close_blend * _lock_hold.x
+	return close_fov * _close_blend * (1.0 - ease(aim_blend, -2.0))
 
 
 ## Widens the view while sprinting: 0.3 s out, 0.5 s back. Off with the

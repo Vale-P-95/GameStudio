@@ -194,3 +194,9 @@ A Scrivenhold il giro non trova stanze. I secondi sott'acqua di Narrows sono in 
 
 - Cedar Deep (7, 52, 61): Per 1.6 s il nemico agganciato è fuori dall'inquadratura (vista stretta o distanza corta).
 - Eight Vales (27, 90, -31): Per 1.3 s il nemico agganciato è fuori dall'inquadratura (vista stretta o distanza corta).
+
+## Residui ripresi lo stesso giorno
+
+- **Nicchia tra le scale di Scrivenhold (50, 53):** la vista ora si allarga di 14 gradi ogni volta che un muro è subito dietro, non solo in combattimento. Si vedono testa e spalle di Wren invece dei soli capelli. La distanza resta sotto il metro: lo spazio è largo un metro e mezzo.
+- **Cedri giganti:** il tronco solido era largo 3,2-3,5 m, il legno disegnato alla base ne misura in media 5. I cedri sparsi e i cinque della cresta hanno ora una base solida di 4,8 m a scala 1. I cedri con scale e porte non sono toccati, perché la base larga le chiuderebbe. Nel giro dei sentieri di Cedar Deep gli scatti gravi passano da 3 a 1 e quelli critici da 1 a 0.
+- **Aperto:** vicino a (85, -118) il sentiero passa a 5,5 m dal centro del cedro T4, dentro le radici più sporgenti (fino a 6,7 m), e Wren resta coperta per 2,6 secondi. Si risolve spostando il sentiero di due metri.
