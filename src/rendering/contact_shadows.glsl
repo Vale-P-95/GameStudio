@@ -44,7 +44,7 @@ layout(push_constant, std430) uniform Params {
 	float distance_end;  // metres
 	float strength;
 	float pixel_angle;  // size of a pixel one metre away
-	float solid;  // 1 = only what fills its pixels, for the ground and the things on it
+	float spare_0;
 	float spare_1;
 }
 p;
@@ -55,7 +55,6 @@ const int MOST = 128;  // GROUP plus the longest march
 const float TORN = 0.025;
 // Width (m) of what is found torn, a blade: where a pixel is wider its shadow pales.
 const float FINE = 0.01;
-const float BROAD = 0.04;  // the same when only solid things count
 
 shared float near_by[MOST];  // 1 / metres, times depth_scale
 shared float covers[MOST];  // how much of the line that thing covers there
@@ -66,18 +65,7 @@ ivec2 on_screen(int along, int across) {
 
 float reading(int along, int across) {
 	ivec2 at = clamp(ivec2(along, across), ivec2(0), p.size - 1);
-	ivec2 pixel = on_screen(at.x, at.y);
-	float depth = texelFetch(depth_now, pixel, 0).r;
-#ifdef MANY_POINTS
-	if (p.solid > 0.5) {
-		// The farthest point of the pixel: a blade that does not fill it is not there, neither to
-		// give a shadow nor to take one, and what would flicker is left out.
-		for (int i = 1; i < textureSamples(depth_now); i++) {
-			depth = min(depth, texelFetch(depth_now, pixel, i).r);
-		}
-	}
-#endif
-	return depth - p.depth_far;
+	return texelFetch(depth_now, on_screen(at.x, at.y), 0).r - p.depth_far;
 }
 
 // The depth where the line crosses this column. Between two pixels of one surface it is weighed;
@@ -93,7 +81,7 @@ float on_line(int along, float line, out float own, out float part_covered) {
 		own = part < 0.5 ? a : b;
 		float metres = p.depth_scale / max(max(a, b), 1e-9);
 		part_covered = min(1.0, 1.5 * (a > b ? 1.0 - part : part));
-		part_covered *= min(1.0, (p.solid > 0.5 ? BROAD : FINE) / (metres * p.pixel_angle));
+		part_covered *= min(1.0, FINE / (metres * p.pixel_angle));
 		return max(a, b);
 	}
 	own = mix(a, b, part);

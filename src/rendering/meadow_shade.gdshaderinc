@@ -29,6 +29,13 @@ uniform float ms_ears : hint_range(0.0, 1.0) = 0.7;
 uniform float ms_far : hint_range(0.0, 1.0) = 0.6;
 // How far down its own height a blade follows the shade (0 = all of it as its tip).
 uniform float ms_depth : hint_range(0.0, 1.0) = 0.0;
+// Least width of a blade on the screen (pixels) and against its own width, however it is turned:
+// seen from the side it would be thinner than a pixel and flicker.
+uniform float ms_pixel : hint_range(0.0, 3.0) = 1.5;
+uniform float ms_side : hint_range(0.0, 1.0) = 0.4;
+// What stands behind a blade, against its own colour: a blade drawn wider than it is takes a part of
+// it, or the meadow would close its hollows and turn paler as it goes away.
+uniform vec3 ms_behind = vec3(0.72, 0.63, 0.65);
 uniform float ms_splay : hint_range(0.0, 1.5) = 0.6;
 
 float ms_shown(float away) {
@@ -84,4 +91,20 @@ float ms_hollowness(float ms_high) {
 vec3 ms_moved(float ms_high) {
 	vec3 tops = mix(vec3(1.0), ms_top, max(ms_high, 0.0));
 	return tops * mix(vec3(1.0), ms_hollow, ms_hollowness(ms_high));
+}
+
+// Metres to add to an edge of a blade, across the line of sight, so that it never gets thinner than
+// it should: `edge` = the way from the middle of the blade to that edge in the world, as long as the
+// blade is wide there, `sight` = the way from the eye, `pixel` = metres of a pixel at that distance.
+vec2 ms_widened(vec2 edge, vec2 sight, float pixel) {
+	vec2 across = normalize(vec2(-sight.y, sight.x) + vec2(1e-5, 0.0));
+	float wide = dot(edge, across);
+	float least = max(ms_pixel * pixel * 0.5, ms_side * length(edge));
+	return across * (wide < 0.0 ? -1.0 : 1.0) * max(least - abs(wide), 0.0);
+}
+
+// Which share of the blades so drawn is really there. The same for all those at one distance: told
+// blade by blade, or along a blade, it would flicker. The patches have wider blades farther off.
+float ms_there(float away, float pixel) {
+	return min(1.0, (0.005 + 0.00045 * away) / max(ms_pixel * pixel * 0.5, 1e-6));
 }
