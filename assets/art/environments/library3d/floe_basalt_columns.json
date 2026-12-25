@@ -1,0 +1,12 @@
+{
+ "family": "land_floe",
+ "tile_m": 3.0,
+ "depth_m": 0.32,
+ "lands": [
+  "floe"
+ ],
+ "note": "Colonne di basalto viste di fianco: prismi spezzati, giunti profondi e neve sui gradini",
+ "px": 2048,
+ "normal_match": 0.95,
+ "normal_steepness": 0.6
+}

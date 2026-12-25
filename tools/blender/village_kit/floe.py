@@ -2,12 +2,13 @@
 # Osso, pelli scure cucite, legno scarso, neve azzurrata e ghiaccio celeste. Quota 0 = neve calpestata; il mare sta a -1,2 m sotto il bordo della banchisa.
 BONE, HIDES, FWOOD, ICE_T, ICE_M, ICE_D = '#D9CDB2', ('#7E5A40', '#6B4C38', '#8E6A4A', '#5C4436'), '#7A5238', '#D8EEFB', '#62BEE2', '#17628E'
 FSNOW = '#DCE8F4'; FROCK = ('#3F465C', '#4B546C', '#333A50')
+SEPOLTI += ('floe_rock_tor', 'floe_serac_')   # coltre gia' chiusa da seal_snow: la fodera, tagliata sull'altra diagonale, ne bucava il dritto con triangoli bruni
 M_ROCK, M_ICE = 5, 6                                                                                # superfici "ardesia" e "ghiaccio": nel gioco hanno i materiali di Material Maker
 def slate(mb, f):
     """Tutto quello che f() aggiunge diventa ardesia: nel colore dei vertici R = chiaro e scuro, G = neve."""
     nf, nv = len(mb.f), len(mb.v); f(); C_ = mb.c[nv:]; mean = sum(sum(c) for c in C_)/max(1, 3*len(C_))
     mb.c[nv:] = [(min(1.6, max(.35, sum(c)/3/max(.01, mean))), 0., 0.) for c in C_]; mb.m[nf:] = [M_ROCK]*(len(mb.m)-nf)
-def snow_blanket(mb, R, P_, thick, flip=False, edge=.50):
+def snow_blanket(mb, R, P_, thick, flip=False, edge=.50, sealed=False):
     """Coltre di neve spessa posata sulle facce che guardano in su: bordo tondo che sporge di poco."""
     NI, NJ = len(P_)-1, len(P_[0])-1
     def tilt(i, j):                                                                                # media delle celle vicine: coltri larghe, non schegge sparse
@@ -27,6 +28,7 @@ def snow_blanket(mb, R, P_, thick, flip=False, edge=.50):
             lift = .012+thick*(w**1.6)*(.75+.5*n3((p.x*1.3, p.y*1.3, p.z*1.3), 1.)); ix[(i, j)] = len(V_); V_.append(p+Vector((0, 0, lift))); k = .80+.24*w; cs.append((k*.97, k*1.0, min(1.14, k*1.07)))
         return ix[(i, j)]
     F = [tuple(vert(*q) for q in ((i, j), (i+1, j), (i+1, j+1), (i, j+1))) for i, j in sorted(U)]
+    if sealed: F = seal_snow(P_, V_, F, ix, cs)
     if flip: F = [f[::-1] for f in F]
     o = getattr(mb, 't', None); mb.t = None
     mb.add(V_, F, [uv(PLASTER, tri_wave(v.x*.31), tri_wave(v.y*.31)) for v in V_], cs, smooth=True); mb.t = o
@@ -295,6 +297,25 @@ def floe_banner_post(R):
     if C.lod < 2: [cord(mb, [Vector((-.30+.09*i, 0, 3.24)), Vector((-.30+.09*i, .02, 3.0-.08*i))], .008) or bone(mb, R, [(-.30+.09*i, .02, 3.0-.08*i), (-.29+.09*i, 0, 2.90-.08*i), (-.30+.09*i, 0, 2.80-.08*i)], (.012, .018, .005)) for i in range(3)]
     f_rocks(mb, R, [(.30*math.cos(a), .30*math.sin(a)) for a in (.2, 1.4, 2.6, 3.7, 5.)], (.18, .28), .5); snow_strip(mb, R, lambda t: Vector((.55*math.cos(6.28*t), .5*math.sin(6.28*t), -.04)), 6, (.18, .32), .11); return mb, [((-.14, -.14, 0), (.14, .14, 3.5))]
 # ---- ghiaccio
+def seal_snow(P_, V_, F, ix, cs):
+    """Chiude la coltre sopra le rocce a guglie: la distende (le punte escono come roccia nuda), fa scendere l'orlo dentro la pietra e dove
+    un lembo resta rovesciato gli da' un dritto anche di la'. Aperta, il rovescio si vedrebbe bruno pieno per via del contorno.
+    Rende triangoli: dritto e rovescio devono essere tagliati sulla stessa diagonale."""
+    ties = {k: set() for k in range(len(V_))}
+    for f in F:
+        for a, b in zip(f, f[1:]+f[:1]): ties[a].add(b); ties[b].add(a)
+    for _ in range(3): V_[:] = [v.lerp(sum((V_[k] for k in ties[i]), Vector())/len(ties[i]), .55) for i, v in enumerate(V_)]
+    sides = [(a, b) for f in F for a, b in zip(f, f[1:]+f[:1])]; known = set(sides); hem = {}; mid = sum(V_, Vector())/len(V_)
+    at = {k: q for q, k in ix.items()}; T = [t for f in F for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]))]; skirt_ = []
+    for a, b in sides:
+        if (b, a) in known or C.lod == 2: continue
+        for k in (a, b):
+            if k not in hem:
+                q, p = V_[k], P_[at[k][0]][at[k][1]]; hem[k] = len(V_); cs.append(tuple(c*.86 for c in cs[k]))
+                V_.append(Vector((lerp(q.x, mid.x, .04), lerp(q.y, mid.y, .04), min(q.z, p.z)-.16)))
+        skirt_ += [(b, a, hem[a]), (b, hem[a], hem[b])]
+    def rise(t): n = (V_[t[1]]-V_[t[0]]).cross(V_[t[2]]-V_[t[0]]); return n.normalized().z if n.length > 1e-9 else 1
+    return T+skirt_+[t[::-1] for t in T if rise(t) < .06]
 def ice_add(mb, vs, F, k=None, zr=None):
     """Facce piane di ghiaccio: neve e celeste chiaro in alto, turchese a mezza altezza, blu in basso, con variazione per faccia."""
     z0, z1 = zr or (min(v.z for v in vs), max(v.z for v in vs)); T, M, D = hx(ICE_T), hx(ICE_M), hx(ICE_D); o = getattr(mb, 't', None); mb.t = None
@@ -570,7 +591,7 @@ def cliff_stairs(R):
     V = [(sg*x, y, z) for y, x1, x2, h in ((-.5, 1.75, 2.2, 0.), (5.5, 1.75, 3.7, 3.3), (12.5, 1.75, 5.3, 7.4)) for sg, x, z in ((-1, x2, -.3), (-1, x1, h), (1, x1, h), (1, x2, -.3))]
     F = [(j*4+i+1, j*4+i, (j+1)*4+i, (j+1)*4+i+1)[::-1] for j in range(2) for i in range(3)]; F = [F[k] for k in (0, 2, 3, 5)]+[(0, 1, 2, 3)[::-1]]
     return mb, [('mesh', V, F), ((-1.75, 0, -.4), (1.75, L+.34, 0), 0., 7.4), ((-1.75, L+.34, 6.6), (1.75, L+.9, 7.4))]
-def height_mass(mb, R, W, D, H, sd, n, ridge, col, snow_, moss_, amp, base=-.4, pw=1.25, peaks=((0, 0, 1.),), **kw):
+def height_mass(mb, R, W, D, H, sd, n, ridge, col, snow_, moss_, amp, base=-.4, pw=1.25, peaks=((0, 0, 1.),), sealed=False, **kw):
     """Massa di roccia, neve o ghiaccio su pianta ovale W x D, alta H: creste, spalle e canaloni; il bordo scende a base."""
     q = L3(n, n//2, n//4); cr = crag(R, -W/2, W/2, -D/2, D/2, (W/11, D/9), amp=amp); P_, T_ = [], []
     def pt(i, j):
@@ -580,7 +601,7 @@ def height_mass(mb, R, W, D, H, sd, n, ridge, col, snow_, moss_, amp, base=-.4, 
         return Vector((x+s_*n3((a*6, b*6, sd+5), 1.), y+s_*n3((a*6, b*6, sd+8), 1.), max(base, z))), (t, g)
     for i in range(q+1):
         c_ = [pt(i, j) for j in range(q+1)]; P_.append([a for a, _ in c_]); T_.append([b for _, b in c_])
-    rock_grid(mb, R, P_, T_, snow_, col, False, moss_, min(1, 14/W), **kw); snow_blanket(mb, R, P_, min(.9, .075*H+.08), edge=.46 if W < 40 else .42); return P_
+    rock_grid(mb, R, P_, T_, snow_, col, False, moss_, min(1, 14/W), **kw); snow_blanket(mb, R, P_, min(.9, .075*H+.08), edge=.46 if W < 40 else .42, sealed=sealed); return P_
 def mass_mesh(P_, k):
     I = list(range(0, len(P_)-1, k))+[len(P_)-1]; n = len(I); V = [tuple(P_[i][j]) for i in I for j in I]; return ('mesh', V, [(a*n+b, (a+1)*n+b, (a+1)*n+b+1, a*n+b+1) for a in range(n-1) for b in range(n-1)])
 def snow_hill(R):
@@ -604,7 +625,7 @@ def snow_rock(kind):
     def go(R):
         """Scoglio spaccato e innevato con erba secca. a = 3,4 x 2,8 m, alto 1,9; b = basso e largo, alto 0,8."""
         mb = MB(); W, D, H, sd, pk = (3.5, 2.9, 2.3, 4.2, ((-.12, .1, 1.), (.45, -.15, .62), (-.55, -.3, .45))) if kind == 'a' else (2.6, 1.9, 1.0, 9.3, ((-.3, .05, 1.), (.42, -.1, .72)))
-        P_ = height_mass(mb, R, W, D, H, sd, 38, .34, '#77706C', .80, .14, .30 if kind == 'a' else .17, -.25, .62, pk); rock_tufts(mb, R, P_, 12)
+        P_ = height_mass(mb, R, W, D, H, sd, 38, .34, '#77706C', .80, .14, .30 if kind == 'a' else .17, -.25, .62, pk, sealed=True); rock_tufts(mb, R, P_, 12)
         for a, h_ in ((-1.25, .95), (-.95, .55), (2.2, .75), (.9, .5)): ice_spike(mb, R, (W*.50*math.cos(a), D*.50*math.sin(a), -.08), h_*(1 if kind == 'a' else .65), h_*.34, (math.cos(a)*.45, math.sin(a)*.45), zr=(-.3, h_*1.2))
         f_rocks(mb, R, [(W*.56*math.cos(a), D*.56*math.sin(a)) for a in (-.6, -1.9, .5, 2.8)], (.20, .46), .5); snow_strip(mb, R, lambda t: Vector((W*.50*math.cos(6.28*t), D*.50*math.sin(6.28*t), -.06)), 11, (.30, .60), .16)
         [dead_grass(mb, R, x*W*.55, y*D*.55, 14, 1.2) for x, y in ((.8, -.6), (-.85, -.5), (.2, -1.))]; return mb, [mass_mesh(P_, L3(5, 3, 2))]
@@ -646,7 +667,7 @@ def serac(kind):
     def go(R):
         """Torri di ghiaccio azzurro coperte di neve. a = gruppo di 6,4 x 5,2 m, alto 5,6; b = gradino lungo 9,4 x 3,8 m, alto 2,5."""
         mb = MB(); a_ = kind == 'a'; W, D, H, sd, pk = (6.6, 5.4, 6.4, 5.1, ((-.25, .05, 1.), (.36, -.12, .72), (.05, .45, .56))) if a_ else (9.6, 4.0, 3.0, 2.7, ((-.5, 0, 1.), (0, .1, .86), (.5, -.05, .96)))
-        P_ = height_mass(mb, R, W, D, H, sd, 52, .30, '#69B2DA', .70, -2, .44 if a_ else .34, -.4, .34 if a_ else .26, pk)
+        P_ = height_mass(mb, R, W, D, H, sd, 52, .30, '#69B2DA', .70, -2, .44 if a_ else .34, -.4, .34 if a_ else .26, pk, sealed=True)
         for i in range(L3(15, 8, 2)): a = 6.28*(i+R.random()*.7)/L3(15, 8, 2); ice_spike(mb, R, (math.cos(a)*W*.50, math.sin(a)*D*.50, -.05), R.uniform(.35, 1.5 if a_ else .9), R.uniform(.18, .42), (math.cos(a)*.22, math.sin(a)*.22))
         for i in range(L3(6, 4, 0)): a = R.uniform(0, 6.28); ice_slab(mb, R, math.cos(a)*(W/2+.5), math.sin(a)*(D/2+.5), R.uniform(.5, 1.0), R.uniform(.35, .7), R.uniform(.15, .45), .5, R.uniform(0, 180), R.uniform(-16, 16))
         snow_strip(mb, R, lambda t: Vector((W*.50*math.cos(6.28*t), D*.52*math.sin(6.28*t), -.06)), 15, (.40, .85), .26); return mb, [mass_mesh(P_, L3(5, 3, 2))]
@@ -677,7 +698,7 @@ def ice_arch(R):
     return mb, [('mesh', [tuple(P_[i][j]) for i in I for j in J], [(a*k+b, (a+1)*k+b, (a+1)*k+b+1, a*k+b+1) for a in range(len(I)-1) for b in range(k-1)])]
 def rock_tor(R):
     """Torrione di roccia spaccata con cenge di neve, 7,4 x 5,8 m, alto 5,6: spezza i pendii del piano alto."""
-    mb = MB(); W, D = 7.6, 6.0; P_ = height_mass(mb, R, W, D, 6.6, 6.9, 54, .40, '#77706C', .74, .12, .62, -.6, .40, ((-.22, .10, 1.), (.40, -.18, .66), (.02, -.52, .46))); rock_tufts(mb, R, P_, 26)
+    mb = MB(); W, D = 7.6, 6.0; P_ = height_mass(mb, R, W, D, 6.6, 6.9, 54, .40, '#77706C', .74, .12, .62, -.6, .40, ((-.22, .10, 1.), (.40, -.18, .66), (.02, -.52, .46)), sealed=True); rock_tufts(mb, R, P_, 26)
     for a, h_ in ((-.9, 2.6), (-.7, 1.5), (-1.15, 1.2), (2.3, 1.9), (2.55, 1.0), (.25, 1.3)): ice_spike(mb, R, (W*.47*math.cos(a), D*.47*math.sin(a), -.1), h_*R.uniform(.85, 1.15), h_*.20, (math.cos(a)*.38, math.sin(a)*.38), zr=(-.4, h_*1.1))
     f_rocks(mb, R, [(W*.54*math.cos(a), D*.54*math.sin(a)) for a in (-.4, -1.2, -2.2, .7, 1.7, 2.8)], (.35, .85), .7); snow_strip(mb, R, lambda t: Vector((W*.50*math.cos(6.28*t), D*.50*math.sin(6.28*t), -.06)), 15, (.45, .95), .28)
     return mb, [mass_mesh(P_, L3(5, 3, 2))]

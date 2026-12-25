@@ -51,7 +51,7 @@ PATHS = {
     "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (146, 176), (155, 164), (166, 153), (166, 143)]),
     "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 72)]),
     "mill_creek_path": dict(kind="trail", slice=False, pts=[(-410, -150), (-470, -230), (-520, -300), (-545, -335)]),
-    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-160, 90), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
+    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-167, 92), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
     "old_goat_path": dict(kind="shortcut", slice=True, pts=[(-410, 308), (-370, 240), (-300, 160), (-262, 125)]),
 }
 STREAM = [(-500, 330), (-430, 375), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 350), (40, 310), (70, 262), (100, 215), (108, 182)]
@@ -407,7 +407,7 @@ def land_village(add):
         ("marsh_laundry", -219, 62, 25), ("marsh_net_rack", -194, 80, 90),
         ("marsh_fish_rack", -276, 93, 90), ("marsh_laundry", -276, 116, 0),
         ("marsh_net_rack", -258, 62, 90), ("marsh_laundry", -200, 120, 40),
-        ("marsh_fish_rack", -244, 118, 100),
+        ("marsh_fish_rack", -240, 119.5, 100),
     ]:
         add(piece, float(x), ground_y(x, z), float(z), float(yaw))
     for i, (x, z) in enumerate([(-214, 100), (-193, 77), (-245, 62), (-204, 63), (-236, 116),
@@ -466,8 +466,9 @@ def stilt_village(add):
     add("marsh_fish_rack", -168.0, deck, 75.3, 0.0)
     add("marsh_net_rack", -153.8, deck, 75.4, 0.0)
     add("marsh_laundry", -143.6, deck, 75.3, -6.0, solid=False)
-    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.0, 0), (-146.0, 69.3, 60),
-                      (-163.0, 75.0, 110), (-134.5, 69.6, 35)]:
+    # nessuna nassa attraverso gli slarghi: (-160.5, 69.4) sta sul bordo, (-159.3, 74.4) sulle assi
+    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.4, 90), (-146.0, 69.3, 60),
+                      (-159.3, 74.4, 100), (-134.5, 69.6, 35)]:
         add("marsh_fish_traps", x, deck, z, float(yaw))
     for x, z, yaw in [(-172, 68.6, 95), (-173.5, 76.0, 80), (-156.0, 92.0, 40),
                       (-133, 69.0, 82), (-133.5, 76.6, 120), (-167, 63.5, 20)]:
@@ -486,8 +487,10 @@ def moorings(add):
     """Barche e pontili fitti (concept 05, tavola 43): pontiletti, ormeggi e barche diverse."""
     # un molo sottile che scende a sud tra le case, col piano alla quota del pontile principale,
     # e due teste con le reti stese
-    for z in (77.9, 81.9):
-        add("marsh_jetty_narrow", -164.0, PIER_Y + 0.15, z, 0.0)
+    # il primo tratto lega il molo al pontile principale; 1 cm piu basso, per non sfarfallare
+    # dove le assi si sovrappongono
+    for z, y in [(75.5, PIER_Y + 0.14), (77.9, PIER_Y + 0.15), (81.9, PIER_Y + 0.15)]:
+        add("marsh_jetty_narrow", -164.0, y, z, 0.0)
     add("marsh_pier_nets", -164.0, PIER_Y, 85.9, 180.0)
     add("marsh_pier_nets", -130.6, PIER_Y, 68.7, 180.0)
     # prua verso +X a yaw 0; l'acqua comincia a est di x = -168

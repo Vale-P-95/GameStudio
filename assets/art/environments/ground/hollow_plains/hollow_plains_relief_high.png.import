@@ -1,0 +1,29 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://coeddqe8sdk3p"
+path.bptc="res://.godot/imported/hollow_plains_relief_high.png-b1fb64ae11da9257f6d6201db8c7bfd6.bptc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/art/environments/ground/hollow_plains/hollow_plains_relief_high.png"
+dest_files=["res://.godot/imported/hollow_plains_relief_high.png-b1fb64ae11da9257f6d6201db8c7bfd6.bptc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=true
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=6

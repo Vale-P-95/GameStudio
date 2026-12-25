@@ -11,6 +11,8 @@ const LevelWalker := preload("res://tools/godot/level_walker.gd")
 
 const POI_HEIGHT_TOLERANCE := 0.6
 const REST_POINTS := 2
+## Crevices between the gorge walls and the steep ground where Wren hung for good.
+const CREVICES: Array[Vector3] = [Vector3(-23.0, 56.0, 127.0), Vector3(-29.68, 112.13, -71.7)]
 
 
 func _ready() -> void:
@@ -41,6 +43,7 @@ func _ready() -> void:
 	if drift > 0.3:
 		problems.append("player does not stand on the terrain (%.2f m off)" % drift)
 	_check_colliders(world, problems)
+	await _check_crevices(world, problems)
 	# The ground follows the walker from here on: the hero waits.
 	world.player.process_mode = Node.PROCESS_MODE_DISABLED
 	var walker: LevelWalker = LevelWalker.new(world)
@@ -72,6 +75,21 @@ func _check_water(world: EightValesWorld, problems: PackedStringArray) -> void:
 		var top := world.height_at(float(spec["x"]), float(spec["z"]) - 1.5)
 		if absf(top - float(spec["top"])) > 1.0:
 			problems.append("fall at z %.0f: lip %.1f, bed %.1f" % [spec["z"], spec["top"], top])
+
+
+## Dropped into a crevice, Wren is back on a floor within a few seconds.
+func _check_crevices(world: EightValesWorld, problems: PackedStringArray) -> void:
+	var hero: Player = world.player
+	hero.read_device_input = false
+	for crevice in CREVICES:
+		hero.global_position = crevice
+		hero.velocity = Vector3.ZERO
+		for i in 300:
+			await get_tree().physics_frame
+		var out: bool = hero.is_on_floor() and hero.global_position.distance_to(crevice) > 3.0
+		print("crevice %s: left at %s" % [crevice, hero.global_position])
+		if not out:
+			problems.append("wedged in the crevice at %s" % crevice)
 
 
 ## One collider without a finite place breaks the search of the physics engine for everybody.
