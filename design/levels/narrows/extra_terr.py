@@ -34,6 +34,7 @@ MOVE = [
     (("crate_empty", 149.6, -1.4), dict(x=144.4, z=16.6)),
     (("coast_awning", 86.2, -29.6), dict(x=88.9, z=-27.4, yaw=-90.0)),                                    # il tendone stava sul sentiero
 ]
+PAVED = [[136, -3, 144, 7]]                                  # lastre attorno alla gradinata del planetario, come nella tavola
 CLEAR = [(144, -27, 9), (137, -26, 9), (144, 14, 10), (137, 16, 9), (157, -12, 9), (158, 3, 9), (156, 15, 8), (131, -14, 7), (131, 6, 7),
          (124, -9, 5), (124, -26, 5), (123, 6, 5), (100, -14, 5), (100, 5, 5)]
 
@@ -64,7 +65,7 @@ PINES = [(138.6, -24.6, 172, 1.0), (138.0, 21.0, 196, 1.08), (151.4, -19.6, 215,
 def objects(ground):
     out = [dict(k=k, x=x, z=z, yaw=float(yaw), zone="terrace_home", y=round(y, 2), **({"s": s} if s != 1.0 else {})) for k, x, z, yaw, y, s in HOMES]
     out += [dict(k=k, x=x, z=z, yaw=float(yaw), zone="terrace", y=round(y, 2)) for k, x, z, yaw, y in PROPS]
-    out += [dict(k="coast_paving", x=x, z=z, yaw=float(yaw), zone="terrace", y=round(C + 0.01, 2), s=0.8) for x, z, yaw in PAVING]
+    out += [dict(k="coast_paving", x=x, z=z, yaw=float(yaw), zone="terrace", y=round(C + 0.01, 2), s=0.8) for x, z, yaw in PAVING if not (135.5 < x < 144.5 and -3.5 < z < 7.5)]     # qui il pavimento e' gia' dipinto
     out += [dict(k="coast_terrace_parapet", x=135.9, z=z, yaw=90.0, zone="terrace_edge", y=round(C, 2)) for z in (8.6, 11.6, 14.6)]
     out += [dict(k="coast_brim_pine", x=x, z=z, yaw=float(yaw), zone="tree", y=round(ground(x, z) - 0.08, 2), s=s) for x, z, yaw, s in PINES]
     return out

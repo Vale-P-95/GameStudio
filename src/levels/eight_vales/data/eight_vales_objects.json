@@ -2,7 +2,7 @@
  "source": "design/levels/eight-vales/eight-vales-level-design.md. Misure in metri; i moduli sono in assets/art/3d/environments/eight_vales/. `lod` e `cell`: distanze dei livelli e lato dei gruppi per i pezzi pesanti",
  "kinds": {
   "mountain_tea_shop": {"kit": "mountain_tea_shop", "shape": "", "size": [10.6, 9.8, 9.0], "collide": "kit", "visible_to": 900, "shadow": true, "building": true, "doors": [{"file": "mountain_tea_shop_door", "at": [-1.62, 1.17, 2.095], "yaw": 0.0, "width": 0.92, "open": -70}, {"file": "mountain_tea_shop_door2", "at": [0.7, 1.17, 2.095], "yaw": 0.0, "width": 0.92, "open": -70}]},
-  "mountain_water_mill": {"kit": "mountain_water_mill", "shape": "", "size": [7.3, 8.3, 6.7], "collide": "kit", "visible_to": 900, "shadow": true, "building": true, "doors": [{"file": "mountain_water_mill_door", "at": [-1.775, 0.05, -0.475], "yaw": -90.0, "width": 0.95, "open": -70}, {"file": "mountain_water_mill_door2", "at": [-1.85, 3.32, 2.115], "yaw": 0.0, "width": 0.8, "open": -70}], "sails": {"at": [1.15, 1.25, 2.37], "file": "mountain_water_mill_wheel"}},
+  "mountain_water_mill": {"kit": "mountain_water_mill", "shape": "", "size": [7.3, 8.3, 6.5], "collide": "kit", "visible_to": 900, "shadow": true, "building": true, "doors": [{"file": "mountain_water_mill_door", "at": [-1.775, 0.05, -0.475], "yaw": -90.0, "width": 0.95, "open": -70}, {"file": "mountain_water_mill_door2", "at": [-1.85, 3.32, 2.115], "yaw": 0.0, "width": 0.8, "open": -70}], "sails": {"at": [1.15, 1.25, 2.37], "file": "mountain_water_mill_wheel"}},
   "mountain_house_green": {"kit": "mountain_house_green", "shape": "", "size": [6.2, 5.4, 6.3], "collide": "kit", "visible_to": 900, "shadow": true, "building": true, "doors": [{"file": "mountain_house_green_door", "at": [0.11, 0.54, 2.095], "yaw": 0.0, "width": 0.98, "open": -70}]},
   "mountain_house_red": {"kit": "mountain_house_red", "shape": "", "size": [7.2, 5.0, 5.1], "collide": "kit", "visible_to": 900, "shadow": true, "building": true, "doors": [{"file": "mountain_house_red_door", "at": [-1.24, 0.36, 1.795], "yaw": 0.0, "width": 0.98, "open": -70}]},
   "mountain_bakery": {"kit": "mountain_bakery", "shape": "", "size": [7.4, 5.0, 6.0], "collide": "kit", "visible_to": 900, "shadow": true, "building": true, "doors": [{"file": "mountain_bakery_door", "at": [-1.725, 0.0, 1.775], "yaw": 0.0, "width": 0.95, "open": -70}]},
@@ -16,13 +16,13 @@
   "mountain_bridge_arc": {"kit": "mountain_bridge_arc", "shape": "", "size": [6.4, 1.4, 2.4], "collide": "kit", "visible_to": 900, "shadow": true},
   "mountain_banners": {"kit": "mountain_banners", "shape": "", "size": [5.5, 3.9, 1.1], "collide": "kit", "visible_to": 420, "shadow": true},
   "mountain_retain_300_straight": {"kit": "mountain_retain_300_straight", "shape": "", "size": [3.7, 3.5, 1.7], "collide": "kit", "visible_to": 900, "shadow": true},
-  "mountain_retain_300_b": {"kit": "mountain_retain_300_b", "shape": "", "size": [3.7, 3.4, 1.8], "collide": "kit", "visible_to": 900, "shadow": true},
-  "mountain_retain_300_c": {"kit": "mountain_retain_300_c", "shape": "", "size": [3.6, 3.5, 1.8], "collide": "kit", "visible_to": 900, "shadow": true},
-  "mountain_retain_300_half": {"kit": "mountain_retain_300_half", "shape": "", "size": [2.3, 3.4, 1.7], "collide": "kit", "visible_to": 900, "shadow": true},
-  "mountain_retain_300_corner": {"kit": "mountain_retain_300_corner", "shape": "", "size": [2.4, 3.4, 2.4], "collide": "kit", "visible_to": 900, "shadow": true},
+  "mountain_retain_300_b": {"kit": "mountain_retain_300_b", "shape": "", "size": [3.7, 3.5, 1.6], "collide": "kit", "visible_to": 900, "shadow": true},
+  "mountain_retain_300_c": {"kit": "mountain_retain_300_c", "shape": "", "size": [3.9, 3.4, 1.6], "collide": "kit", "visible_to": 900, "shadow": true},
+  "mountain_retain_300_half": {"kit": "mountain_retain_300_half", "shape": "", "size": [2.3, 3.5, 1.7], "collide": "kit", "visible_to": 900, "shadow": true},
+  "mountain_retain_300_corner": {"kit": "mountain_retain_300_corner", "shape": "", "size": [2.5, 3.5, 2.5], "collide": "kit", "visible_to": 900, "shadow": true},
   "mountain_retain_300_end": {"kit": "mountain_retain_300_end", "shape": "", "size": [3.7, 3.4, 2.3], "collide": "kit", "visible_to": 900, "shadow": true},
-  "mountain_retain_120_straight": {"kit": "mountain_retain_120_straight", "shape": "", "size": [3.9, 1.6, 1.6], "collide": "kit", "visible_to": 900, "shadow": true},
-  "mountain_retain_120_b": {"kit": "mountain_retain_120_b", "shape": "", "size": [3.6, 1.6, 1.6], "collide": "kit", "visible_to": 900, "shadow": true},
+  "mountain_retain_120_straight": {"kit": "mountain_retain_120_straight", "shape": "", "size": [3.9, 1.7, 1.7], "collide": "kit", "visible_to": 900, "shadow": true},
+  "mountain_retain_120_b": {"kit": "mountain_retain_120_b", "shape": "", "size": [3.6, 1.7, 1.7], "collide": "kit", "visible_to": 900, "shadow": true},
   "mountain_stairs": {"kit": "mountain_stairs", "shape": "", "size": [4.9, 3.7, 8.4], "collide": "kit", "visible_to": 420, "shadow": true},
   "mountain_stairs_curve": {"kit": "mountain_stairs_curve", "shape": "", "size": [7.0, 3.4, 9.8], "collide": "kit", "visible_to": 420, "shadow": true},
   "mountain_stairs_curve_m": {"kit": "mountain_stairs_curve_m", "shape": "", "size": [7.2, 3.5, 9.8], "collide": "kit", "visible_to": 420, "shadow": true},
@@ -170,6 +170,8 @@
   "mountain_erem_rope_bridge": {"kit": "mountain_erem_rope_bridge", "shape": "", "size": [12.1, 1.7, 2.6], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [24, 70]},
   "mountain_erem_path": {"kit": "mountain_erem_path", "shape": "", "size": [4.9, 6.7, 17.9], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [24, 70]},
   "mountain_road_flags_up_a": {"kit": "mountain_road_flags_up_a", "shape": "", "size": [2.8, 0.2, 2.1], "collide": "none", "visible_to": 150, "shadow": true, "steps": [12, 30], "cell": 14, "far_shadow": false},
-  "mountain_road_flags_up_b": {"kit": "mountain_road_flags_up_b", "shape": "", "size": [2.9, 0.2, 2.1], "collide": "none", "visible_to": 150, "shadow": true, "steps": [12, 30], "cell": 14, "far_shadow": false}
+  "mountain_road_flags_up_b": {"kit": "mountain_road_flags_up_b", "shape": "", "size": [2.9, 0.2, 2.1], "collide": "none", "visible_to": 150, "shadow": true, "steps": [12, 30], "cell": 14, "far_shadow": false},
+  "mountain_fall_wall_high": {"kit": "mountain_fall_wall_high", "shape": "", "size": [10.2, 17.4, 10.0], "collide": "kit", "visible_to": 200, "shadow": true, "steps": [18, 45]},
+  "mountain_fall_wall_low": {"kit": "mountain_fall_wall_low", "shape": "", "size": [11.2, 7.2, 9.2], "collide": "kit", "visible_to": 200, "shadow": true, "steps": [18, 45]}
  }
 }

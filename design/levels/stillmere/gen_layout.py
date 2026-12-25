@@ -416,7 +416,7 @@ def land_village(add):
                                 (-257, 118), (-266, 100), (-190, 108), (-240, 50)]):
         add("marsh_fish_traps", float(x), ground_y(x, z), float(z), float(i * 71 % 360))
     for x, z, yaw in [(-190, 92, 25), (-188, 64, 100), (-203, 99, -60)]:
-        add("marsh_reed_boat", float(x), ground_y(x, z), float(z), float(yaw))
+        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw))
     for i, (x, z) in enumerate([(-227, 147), (-247, 141), (-242, 148), (-186, 122), (-188, 42),
                                 (-236, 40), (-286, 56), (-280, 64), (-292, 140), (-286, 148),
                                 (-214, 30), (-170, 122), (-188, 99), (-285, 80), (-287, 118)]):

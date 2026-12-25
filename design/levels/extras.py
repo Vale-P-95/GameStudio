@@ -4,7 +4,7 @@ Un file extra puo' definire:
   REMOVE = [(pezzo, x, z)]                    toglie l'oggetto di quel tipo piu' vicino al punto (entro 1,5 m)
   MOVE = [((pezzo, x, z), dict(x=, z=, ...))] cambia i campi dell'oggetto; con x o z nuovi la quota va data, se serve
   CLEAR = [(x, z, raggio)]                    radura: niente alberi e cespugli seminati nel cerchio (si aggiunge a `trodden`)
-  LAMPS, SMOKES, FIRES = [...]                nel formato della terra
+  LAMPS, SMOKES, FIRES, PAVED = [...]                nel formato della terra
   objects(ground) -> [dict(k=, x=, z=, yaw=, zone=, y=, s=)]
 Se nella cartella c'e' `placed.json` (pezzi posati a mano prima degli extra) entra per primo: {remove: [[pezzo, x, z]], add: {objects, lamps, ...}}.
 Un pezzo tolto o spostato che non si trova ferma il generatore: cosi' una correzione vecchia non resta appesa.
@@ -52,6 +52,6 @@ def apply(folder, data, ground):
         if hasattr(module, "objects"):
             items += module.objects(ground)
         data["trodden"] = data["trodden"] + [list(c) for c in getattr(module, "CLEAR", [])]
-        for key in ("lamps", "smokes", "fires"):
+        for key in ("lamps", "smokes", "fires", "paved"):
             if hasattr(module, key.upper()):
                 data[key] = data[key] + [list(v) for v in getattr(module, key.upper())]

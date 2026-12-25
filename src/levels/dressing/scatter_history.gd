@@ -79,12 +79,13 @@ func _newly_blocked(x: float, z: float) -> bool:
 
 ## Drops what fell inside `outline` ([x, z] corners): nobody leaves a boulder in a flooded field.
 ## It works on what is already placed, so everything else stays where it was.
-static func clear(outline: Array, transforms: Array[Transform3D], colors: Array[Color]) -> void:
-	var shape := PackedVector2Array()
-	for corner: Array in outline:
-		shape.append(Vector2(float(corner[0]), float(corner[1])))
-	for i in range(transforms.size() - 1, -1, -1):
-		var at := transforms[i].origin
-		if Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), shape):
-			transforms.remove_at(i)
-			colors.remove_at(i)
+static func clear(outlines: Array, transforms: Array[Transform3D], colors: Array[Color]) -> void:
+	for outline: Array in outlines:
+		var shape := PackedVector2Array()
+		for corner: Array in outline:
+			shape.append(Vector2(float(corner[0]), float(corner[1])))
+		for i in range(transforms.size() - 1, -1, -1):
+			var at := transforms[i].origin
+			if Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), shape):
+				transforms.remove_at(i)
+				colors.remove_at(i)

@@ -18,9 +18,11 @@ uniform float fade_from = 95.0;
 uniform float fade_to = 135.0;
 
 varying vec3 world;
+varying float slope;
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	slope = length(NORMAL.xz) / max(NORMAL.y, 0.05);
 }
 
 void fragment() {
@@ -61,6 +63,13 @@ void fragment() {
 	// the last wash of the sea on the edge of the shore
 	float edge = up - 0.05 - (small - 0.5) * 0.16;
 	float wash = (1.0 - smoothstep(0.006, 0.028, abs(edge))) * smoothstep(0.40, 0.66, froth.y);
+	// lace of foam along the waterline: its width follows the noise and not the height, so a steep
+	// bank gets it too and the straight edges of the 1 m terrain grid do not show
+	float reach = up / max(slope, 0.03);
+	float lap = 0.15 + small * 1.5;
+	float lace = (1.0 - smoothstep(0.02, 0.26, abs(reach - lap))) * smoothstep(0.34, 0.58, froth.y);
+	float spume = (1.0 - smoothstep(lap * 0.5, lap, reach)) * smoothstep(0.42, 0.62, froth.x) * 0.7;
+	wash = max(wash, max(lace, spume) * step(0.0, up));
 
 	float wet = max(ring, 1.0 - smoothstep(0.08, 0.42, up + (broad - 0.5) * 0.5));
 	float damp = smoothstep(0.44, 0.66, near.b) * (1.0 - wet);

@@ -286,8 +286,7 @@ func _scatter(rule: Dictionary) -> void:
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
-	for outline: Array in rule.get("bare", []):
-		ScatterHistory.clear(outline, transforms, colors)
+	ScatterHistory.clear(rule.get("bare", []), transforms, colors)
 	if _history != null:
 		_history.drop(rule, transforms, colors)
 	if transforms.is_empty():

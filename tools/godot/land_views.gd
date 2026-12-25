@@ -76,8 +76,12 @@ func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:
 		RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED
 	)
 	get_viewport().get_texture().get_image().save_png(path)
-	print("saved %s: %d draw calls, %d triangles, %.0f MB of textures"
-		% [path, draws, triangles, textures / 1048576.0])
+	print(
+		(
+			"saved %s: %d draw calls, %d triangles, %.0f MB of textures"
+			% [path, draws, triangles, textures / 1048576.0]
+		)
+	)
 
 
 ## Over the water the height is counted from its surface, not from its bed.

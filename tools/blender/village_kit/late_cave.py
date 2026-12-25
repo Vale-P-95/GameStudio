@@ -193,7 +193,7 @@ def _cave_drip(mb, R, p, z1, w):
     for a in ((.3, 1.9) if C.lod < 2 else (.3,)):
         s_ = Vector((math.cos(a), math.sin(a), 0)); vs, cs = [], []
         for j in range(m+1):
-            t = j/m; k = w*lerp(1, .45, t)*(1+.45*math.sin(t*17+sd)); e = Vector((x+.03*math.sin(t*4+sd), y+.03*math.sin(t*5+sd), lerp(z0, z1+(z0-z1)*.16, t)))
+            t = j/m; k = .38*w*lerp(1, .30, t)*max(.12, 1+.9*math.sin(t*17+sd)); e = Vector((x+.03*math.sin(t*4+sd), y+.03*math.sin(t*5+sd), lerp(z0, z1+(z0-z1)*.16, t)))
             vs += [e-s_*k, e+s_*k]; g = lerp(.80, 1.15, t); cs += [(.66*g, .86*g, .90*g), (.86*g, 1.0*g, 1.0*g)]
         mb.add(vs, [(2*j, 2*j+1, 2*j+3, 2*j+2) for j in range(m)], [uv(PLASTER, .5, .5)]*len(vs), cs, mat=2)
     for i in range(L3(7, 3, 0)):

@@ -12,7 +12,7 @@ uniform float metres = 3.0;
 // Linear mean of the albedo texture: the vertex colour keeps its value.
 uniform vec3 mean = vec3(0.042, 0.22, 0.50);
 uniform vec3 rim_colour : source_color = vec3(0.72, 0.90, 1.0);
-uniform vec3 snow_colour : source_color = vec3(0.90, 0.94, 0.98);
+uniform vec3 snow_colour : source_color = vec3(0.82, 0.89, 0.98);
 uniform float inner_light = 0.16;
 
 varying vec3 at;

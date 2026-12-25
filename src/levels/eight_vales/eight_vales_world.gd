@@ -255,8 +255,18 @@ func _build_streams() -> void:
 		var fall := Waterfall.new()
 		fall.name = "Waterfall%d" % i
 		fall.position = Vector3(float(spec["x"]), top, float(spec["z"]))
+		fall.throw = float(spec.get("throw", Waterfall.THROW))
 		fall.setup(float(spec["width"]), top - float(spec["foot"]), RAINBOWS[i])
 		add_child(fall)
+	for spec: Dictionary in data.get("spouts", []):
+		var jet := Waterfall.new()
+		jet.name = "Spout"
+		jet.lip = 0.12
+		jet.throw = float(spec["throw"])
+		jet.position = Vector3(float(spec["x"]), float(spec["y"]), float(spec["z"]))
+		jet.rotation_degrees.y = float(spec["yaw"])
+		jet.setup(float(spec["width"]), float(spec["drop"]), 0.0, false)
+		add_child(jet)
 
 
 ## The pool is a sheet of its own, at its own level: squares wherever the ground is under water.

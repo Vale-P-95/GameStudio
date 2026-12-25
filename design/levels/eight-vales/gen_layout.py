@@ -218,6 +218,23 @@ def picture(h, objects, path):
     im.save(path)
 
 
+def mill_spouts(h, objects):
+    """Getti del mulino (tavola 06): dalla canaletta sulla ruota, dalla ruota al ruscello, e il troppopieno accanto."""
+    mill = next(o for o in objects if o["k"] == "mountain_water_mill")
+    size, turn = mill.get("s", 1.0), math.radians(mill["yaw"])
+    found = []
+    # x, quota e z nel pezzo; giro rispetto al mulino; larghezza; salto (None: fino a terra); gettata
+    for x, y, z, yaw, width, drop, throw in ((0.12, 2.86, 2.37, 90, 0.50, 0.75, 0.40), (2.15, 1.20, 2.37, 90, 0.62, None, 0.35), (-0.85, 2.98, 2.62, 0, 0.60, None, 0.55)):
+        at_x = mill["x"] + size * (x * math.cos(turn) + z * math.sin(turn))
+        at_z = mill["z"] + size * (z * math.cos(turn) - x * math.sin(turn))
+        top = mill["y"] + y * size
+        facing = turn + math.radians(yaw)
+        foot = at(h, at_x + math.sin(facing) * throw, at_z + math.cos(facing) * throw)
+        found.append(dict(x=round(at_x, 2), y=round(top, 2), z=round(at_z, 2), yaw=round(mill["yaw"] + yaw, 1), width=width,
+                          drop=round(top - foot if drop is None else drop * size, 2), throw=throw))
+    return found
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--install", action="store_true", help="copia JSON e R16 in src/levels/eight_vales/data")
@@ -238,7 +255,8 @@ def main():
         terrain=dict(size_m=N, region_size=256, regions="2 x 2", vertex_spacing=1.0, height_range=[H_MIN, H_MAX], r16_file="eight_vales_height.r16",
                      r16_format="uint16 little-endian, righe da nord a sud, colonne da ovest a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)", water_level_y=None),
         pool=dict(c=list(g(vale.POOL["c"])), a=vale.POOL["a"], b=vale.POOL["b"], y=vale.POOL_Y), shelf_y=vale.SHELF_Y,
-        falls=[dict(x=f["u"], z=g((0, f["lip"]))[1], top=f["top"], foot=f["foot"], width=f["width"]) for f in (vale.LOWER_FALL, vale.UPPER_FALL)],
+        spouts=mill_spouts(h, objects),
+        falls=[dict(x=f["u"], z=g((0, f["lip"]))[1], top=f["top"], foot=f["foot"], width=f["width"], throw=f["throw"]) for f in (vale.LOWER_FALL, vale.UPPER_FALL)],
         river=dict(pts=[[x, z] for x, z, _ in vale.RIVER], width_m=vale.RIVER_HALF * 2), outflow=[list(g(p)) for p in vale.OUTFLOW], shelf_stream=[list(g((-2.0, v))) for v in (50.2, 46, 41, 36, 31, 30.1)],
         brook=[list(w(p[:2])) for p in village.BROOK],
         objects=objects, decks=decks(h), **village.lights(),

@@ -226,19 +226,19 @@ def ivy_post(mb, R):
 def straw_pile(mb, R):
     """Paglia sparsa: cupola bassa di fili incrociati, ci si cammina sopra."""
     base_grass(mb, R, 1.0, .95, 12, (.10, .24))
-    lathe(mb, (0, 0, -.04), [(.80, 0), (.52, .10), (.24, .17), (.02, .20)], PLASTER, (.30, .17, .06), seg=(16, 10, 8))
+    lathe(mb, (0, 0, -.04), [(.80, 0), (.52, .10), (.24, .21), (.02, .24)], PLASTER, (.62, .44, .21), seg=(16, 10, 8))
     count = (600, 230, 90)[LOD]
     for i in range(count):
         a, loose = R.uniform(0, 6.28), i % 6 == 0
         d = R.uniform(.85, 1.25) if loose else .95 * math.sqrt(R.random())
         low = i < count * .4                                                         # i fili di sotto restano in ombra
-        h = max(.014, .20 * (1 - (d / .95) ** 2))
+        h = max(.014, .24 * (1 - (d / .95) ** 2))
         p = Vector((d * math.cos(a), d * math.sin(a), h + (R.uniform(-.01, .01) if low else R.uniform(.01, .045))))
         t = R.uniform(0, 6.28)
         v = Vector((math.cos(t), math.sin(t), R.uniform(-.08, .12))) * R.uniform(.20, .46)
         side = Vector((-math.sin(t), math.cos(t), 0)) * R.uniform(.004, .007) * (1, 1.8, 3)[LOD]
-        shade = R.uniform(.42, .62) if low else R.uniform(.78, 1.12)
-        tint = tuple(min(1, c * shade) for c in D_STRAW)
+        shade = R.uniform(.62, .84) if low else R.uniform(.78, 1.12)
+        tint = tuple(min(1, c * shade) for c in (1.0, .84, .50))
         mb.add([p - v / 2 - side, p - v / 2 + side, p + v / 2 + side, p + v / 2 - side], [(0, 1, 2, 3), (3, 2, 1, 0)],
                [uv(PLASTER, .3, .3)] * 4, [tint] * 4, smooth=False)
 

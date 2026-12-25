@@ -42,6 +42,10 @@ REMOVE = [("coast_wall_door", -66.0, 64.0), ("coast_wall_porthole", -66.0, 67.6)
           ("coast_wall_slateroof", -73.7, 64.0), ("coast_wall_tileroof", -73.6, 67.7), ("coast_wall_tileroof", -64.6, 64.0), ("coast_wall_slateroof", -64.5, 67.7),
           ("coast_wall_tileroof", -72.0, 77.0), ("coast_alley_stoop", -72.2, 72.0), ("coast_alley_ladder", -71.3, 68.0), ("coast_plant_ivybeam", -66.2, 71.6),
           ("coast_plant_thrift", -65.6, 73.6), ("coast_lavender", -73.23, 61.42)]
+# campionario di muri, scale e tetti lasciato solo sulla spiaggia dei negozi: resta il cantiere delle barche, che ha un uso
+REMOVE += [("coast_wall_ropefence", 35.8, 62.0), ("coast_wall_quay", 39.0, 66.5), ("coast_wall_stonestair", 39.5, 73.0), ("coast_wall_rockstair", 45.5, 57.5),
+           ("coast_wall_hangingbox", 47.0, 52.6), ("coast_wall_pierposts", 34.6, 56.5), ("coast_wall_slateroof", 45.5, 72.0)]
+MOVE += [(("coast_windpine", x, z), dict(k="coast_brim_pine", s=s)) for x, z, s in ((-80.0, 60.0, 0.9), (-68.0, 92.0, 0.75), (47.0, 66.0, 1.0), (52.0, 104.0, 0.8), (-71.0, 130.0, 1.0))]
 CLEAR = [(-68.0, 64.0, 4.5), (-73.0, 66.0, 4.5), (-64.0, 66.0, 4.0), (-67.5, 74.0, 5.0), (-72.5, 77.0, 4.0), (-70.0, 53.0, 4.5),
          # niente ciuffi secchi, neri in controluce, al piede dei due lampioni del pontile
          (-57.0, -0.4, 1.2), (-57.0, -29.0, 1.2)]
@@ -64,3 +68,12 @@ SMOKES = [[-72.96, 68.5, 5.4, 0.45]]
 def objects(ground):
     out = [dict(k=k, x=x, z=z, yaw=float(yaw), zone="shore", y=round(ground(x, z) if y is None else y, 2), s=s) for k, x, z, y, yaw, s in LANE]
     return out + [dict(k="coast_late_tideline", x=x, z=z, yaw=float(yaw), zone="shore", y=SEA, s=s) for x, z, yaw, s in TIDE]
+
+
+# barche in secca davanti all'argano, che serve a tirarle su: chiglia nella sabbia, prua verso terra
+BOATS = [("coast_rowboat", 36.6, 53.4, 82.0), ("coast_rowboat_teal", 36.0, 62.4, 104.0), ("coast_smack", 37.4, 70.6, 95.0)]
+_shore_objects = objects
+
+
+def objects(ground):
+    return _shore_objects(ground) + [dict(k=k, x=x, z=z, yaw=yaw, zone="shore", y=round(ground(x, z) - 0.06, 2)) for k, x, z, yaw in BOATS]
