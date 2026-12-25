@@ -849,7 +849,8 @@ def crag():
         start = base + basis @ Vector((math.sin(a) * (HALF_W + 1.2), KEEP_UP - 0.2, math.cos(a) * (HALF_D + 1.2)))
         ivy_fall(m, start + out * 0.4, out, r.uniform(1.5, 4.0), 1.1)
         if i % 2:
-            tangle(m, start, out, r.uniform(2.5, 4.5), 0.18)
+            # La radice 13 sbucherebbe dagli archi fioriti: resta dentro la roccia.
+            tangle(m, start - out * (2.5 if i == 13 else 0.0), out, r.uniform(2.5, 4.5), 0.18)
     falls_dress(m)
     return m
 

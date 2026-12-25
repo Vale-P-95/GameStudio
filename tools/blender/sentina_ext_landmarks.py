@@ -858,10 +858,11 @@ def keep_porch(m):
 
     y, wall_z = TIER[1], ext.HALF_D + 0.55
     m.box((2.8, 0.25, 2.6), p(-2.0, y - 0.125, wall_z + 1.3), "stone_warm", basis, bevel=0.04)
-    # A destra il pianerottolo posa sugli archi fioriti (flower_arcade).
-    for x in (-3.1,):
-        m.beam(p(x, y - 2.0, wall_z), p(x, y - 0.3, wall_z + 2.2), 0.26, 0.3, DARK)
-        m.beam(p(x, y - 0.35, wall_z - 0.2), p(x, y - 0.35, wall_z + 2.5), 0.26, 0.26, DARK)
+    # Posa sugli archi fioriti (flower_arcade); lo sbalzo a sinistra va con due saette al loro primo pilastro.
+    for z in (wall_z + 0.95, wall_z + 2.15):
+        m.beam(p(-3.35, y - 0.38, z), p(-1.9, y - 0.38, z), 0.24, 0.26, DARK)
+        m.beam(p(-2.12, y - 1.75, z), p(-3.2, y - 0.45, z), 0.22, 0.24, DARK)
+        m.box((0.3, 0.3, 0.36), p(-2.3, y - 1.85, z), "stone_warm", basis, bevel=0.05)
     plank_door(m, p(-2.0, y, wall_z + 0.25), ext.LEAN, 1.4, 1.7)
     panel(m, p(-0.65, y, wall_z + 0.1), p(-0.65, y, wall_z + 2.5))
     panel(m, p(-0.65, y, wall_z + 2.5), p(-1.75, y, wall_z + 2.5))
@@ -954,6 +955,7 @@ def yard_works():
     tube(m, FOUNTAIN, [(YARD + 0.86, 1.15), (YARD + 0.861, 0.01)], "pool", 24)
     tube(m, FOUNTAIN, [(YARD + 0.6, 0.24), (YARD + 1.3, 0.16), (YARD + 1.45, 0.45), (YARD + 1.55, 0.5), (YARD + 1.5, 0.1)],
          "stone_warm", 12)
+    tube(m, FOUNTAIN, [(YARD + 1.52, 0.36), (YARD + 1.521, 0.004)], "pool", 12)
     for a in (0.0, math.pi / 2, math.pi, -math.pi / 2):
         d = Vector((math.sin(a), 0, math.cos(a)))
         c = Vector((fx, 0, fz))
@@ -1057,7 +1059,7 @@ def flower_arcade():
     for tier in range(2):
         y = tier * tall
         spring = 1.28
-        course_stones(m, (x1, face - deep - 0.15), (x0, face - deep - 0.15), y, y + tall, 0.35, 0.3)
+        course_stones(m, (x0, face - deep - 0.15), (x1, face - deep - 0.15), y, y + tall, 0.35, 0.3)
         for i in range(bays + 1):
             x = x0 + i * bay
             for k in range(3):
@@ -1083,7 +1085,7 @@ def flower_arcade():
                     m.box((v - u, crown - low, deep - 0.06), (c.x + (u + v) / 2, (crown + low) / 2, mid), "ashlar", bevel=0.0)
         m.box((x1 - x0 + pier + 0.12, 0.16, deep + 0.3), ((x0 + x1) / 2, y + tall - 0.07, mid + 0.05), "stone_warm", bevel=0.04)
     top = 2 * tall
-    m.box((x1 - x0, top - 0.1, 0.1), ((x0 + x1) / 2, top / 2, face - deep - 0.2), "dark", bevel=0.0)
+    m.box((x1 - x0, top - 0.1, 0.1), ((x0 + x1) / 2, top / 2, face - deep - 0.6), "dark", bevel=0.0)
     m.box((x1 - x0 + pier, 0.16, face - 4.2), ((x0 + x1) / 2, top - 0.08, (face + 4.2) / 2), "ashlar", bevel=0.02)
     # A terra: la porta del ripostiglio e tre aiuole; sopra: vasche su mensole; in cima la vasca lunga.
     door = x0 + 0.5 * bay
@@ -1104,8 +1106,6 @@ def flower_arcade():
             m.box((0.2, 0.3, 0.42), (c + s * half, tall - 0.22, face + 0.22), "stone_warm", bevel=0.05)
         trough(m, c - half - 0.1, c + half + 0.1, tall, face + 0.12, 0.62)
         flower_bed(m, c - half, c + half, tall + 0.42, face + 0.12, 0.5, 0.6)
-        if i % 2:
-            ext.window(m, (c, tall + 1.15, face - deep + 0.05), 0.0, True, 0.55, 0.8, False)
     trough(m, 0.0, x1 + 0.1, top, face - 0.15, 0.7, 0.5)
     flower_bed(m, 0.1, ARCADE_POOL[0] - 0.5, top + 0.5, face - 0.15, 0.58, 0.8)
     m.box((x1 - ARCADE_POOL[0] + 0.3, 0.04, 0.56), ((x1 + ARCADE_POOL[0] - 0.3) / 2, top + 0.47, face - 0.15), "pool", bevel=0.0)
