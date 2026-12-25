@@ -23,7 +23,7 @@ godot --headless --path . -s res://tools/godot/memory_lens/pack_textures.gd -- -
 godot --headless --path . --import                                                       # le rilegge, una volta
 ```
 
-Chiede BC7 solo per le immagini estratte dai modelli. Non tocca le immagini né i file in git. `--undo` al posto di `--write` torna indietro. Dopo un aggiornamento che porta modelli nuovi si ripete: quelle già fatte vengono saltate. Per una sola parte si aggiunge un pezzo di percorso, per esempio `cedar_deep`.
+Chiede BC7 per le immagini dei modelli: quelle estratte dai `.glb`, anche senza il segno di Godot, e quelle di `assets/art` che il codice carica da sole. Salta concept, render, sorgenti, maschere e le mappe in `tools/ci/texture_data_maps.txt`. Non tocca le immagini né i file in git. `--undo` al posto di `--write` torna indietro. Dopo un aggiornamento che porta modelli nuovi si ripete: quelle già fatte vengono saltate. Per una sola parte si aggiunge un pezzo di percorso, per esempio `cedar_deep`.
 
 ## Prova su Cedar Deep (cloud, 24/12/2026)
 
@@ -39,10 +39,10 @@ Chiede BC7 solo per le immagini estratte dai modelli. Non tocca le immagini né 
 ## Il limite e i controlli (25/12/2026, E-134)
 
 - Picco per terra, con Wren e le armi, a 1080p: 4500 MB su una scheda da 6 GB.
-- In un solo comando, dalla radice del progetto, dopo ogni aggiornamento: `tools/godot/memory_lens/import_compresso.bat` (Windows) o `.sh`. La prima volta dura circa 2 ore e mezza sul PC (1423 immagini, 24/12/2026): si lancia di notte, mai a sorpresa prima di giocare. Wren e le armi vanno per prime.
+- In un solo comando, dalla radice del progetto, dopo ogni aggiornamento: `tools/godot/memory_lens/import_compresso.bat` (Windows) o `.sh`. La prima volta dura diverse ore sul PC (Wren e armi, 451 immagini, circa due ore): si lancia di notte, mai a sorpresa prima di giocare. Wren e le armi vanno per prime.
 - Sulla scheda video: `godot --path . --resolution 1920x1080 res://tools/godot/verify_vram.tscn -- <terra>` esce con errore sopra il limite o se restano immagini dei modelli non compresse. Con `--headless` conta solo le immagini.
 - In CI: `tools/ci/check_texture_memory.py` blocca le texture 3D versionate non compresse. Le immagini estratte non sono in git e la CI non ha una scheda video: per quelle e per il picco vale `verify_vram` sul PC, a ogni giro di controllo notturno.
-- Le texture versionate nuove si salvano con `compress/mode=2`, `compress/high_quality=true`; le piccole mappe lette come dati stanno nell'elenco `DATA` del controllo.
+- Le texture versionate nuove si salvano con `compress/mode=2`, `compress/high_quality=true`; le piccole mappe lette come dati stanno in `tools/ci/texture_data_maps.txt`.
 
 ## Limiti e punti aperti
 
