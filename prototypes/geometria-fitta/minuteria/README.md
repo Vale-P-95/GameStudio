@@ -4,7 +4,7 @@ PROTOTYPE - NOT FOR PRODUCTION. Godot 4.7.2, Forward+.
 
 **Ipotesi.** Entro 25-30 m il terreno può essere coperto di cose minute con forma vera, decise ogni fotogramma dalla
 scheda grafica, senza salvare posizioni e senza comparse visibili.
-**Stato.** Funziona sulla scena di prova, su Vulkan software. **Nessun tempo misurato**: serve la 1660 Super.
+**Stato.** Funziona sulla scena di prova e sulle Hollow Plains vere (`gioco/`), su Vulkan software. **Nessun tempo misurato**: serve la 1660 Super.
 Immagini in `confronto.jpg` (il manichino è un segnaposto; tronchi, muro e luce sono solo scenografia).
 
 ## Provare
@@ -67,9 +67,39 @@ getta ombra dentro resta. Proiettano solo le cose larghe almeno 13 px (piene a 2
 
 ## Limiti
 - Nessun millisecondo misurato, nessuna prova con TAA o FSR, né con lampade e SDFGI. Senza antialiasing temporale i fili lontani sfarfallano.
-- **Terrain3D non provato**: nel contenitore il plugin è un puntatore LFS. `cuoci` è provato con un sostituto che risponde alle stesse funzioni (vertici ogni 0,25 m,
-  scarto massimo 5,6 cm dal terreno vero, 0,7 s di CPU per 512x512: da spezzare in più fotogrammi).
-- Le terre del gioco hanno vertici ogni metro: lì i solchi non esistono, e la ghiaia seguirà solo bordi, macchie e sassi grandi finché i solchi non entrano nella quota o nella maschera.
-- `aggiorna` provata solo con le stesse mappe e con quelle del sostituto, non spostando l'angolo: vicino al bordo il deposito può cambiare.
+- `TerrenoMinuteria.cuoci` (ostacoli come dischi) è provato solo con un sostituto di Terrain3D: sul gioco vero è superato da `gioco/terreno_vero.gd`.
+- `aggiorna` con la finestra spostata è provata una volta sola, sulla strada (sotto).
 - Le cose non si piegano al passaggio e non hanno collisioni.
 - All'uscita il motore segnala 2 texture non liberate; causa non trovata.
+
+## Sul gioco vero: `gioco/` (Hollow Plains)
+Coppie a pari camera in `gioco/prima-dopo.jpg`. Provare: `gioco/porta.sh <copia del gioco>`, `godot --path <copia> --import`, poi
+`hook=res://minuteria/gioco/minuteria_piane.gd` nel fotografo di viste, oppure `MinuteriaPiane.stendi(world, posizione)` e `accendi(world, false)`.
+- **Dove si può posare** (`terreno_vero.gd`, `mappe.glsl`): tre viste ortografiche dall'alto su 64 m. Una prende il colore non illuminato del terreno.
+  Una disegna gli oggetti e somma +1 per ogni faccia davanti e -1 per ogni faccia dietro sopra il suolo: se la somma non è zero quel punto è **dentro** un
+  solido (muri, scale, sassi), senza collisori; pavimenti e lastre bassi (3-55 cm) e acqua sono esclusi a parte. La terza trova le chiome. Poi una distanza esatta.
+- **Colori.** Ogni sasso prende la tinta dipinta entro 30 cm da lui (roccia, crosta chiara, ferro) o il grigio dei sassi del gioco, con lavature, vene e
+  strati come i loro. Nessun contorno seppia: i sassi piccoli del gioco non ce l'hanno.
+- **Dove** (`regole_piane.glslinc`): ghiaia in lingue, sul bordo della strada e attorno agli oggetti; scaglie d'argilla; paglia al bordo dell'erba;
+  foglie, cortecce e rametti sotto le chiome; nei lastricati solo granelli e paglia nei giunti e ai piedi delle cose.
+- **Profondità.** Usa `FarDepth` del gioco, quello già sul compositor o uno nuovo. Due righe aggiunte allo shader del terreno per l'ombra di contatto.
+
+| Vista (1920x1080) | Istanze | Triangoli | Triangoli d'ombra, per cascata |
+|---|---|---|---|
+| strada (fine cammino) | 15.300 | 70 mila | 4 mila |
+| suolo | 24.032 | 119 mila | 7 mila |
+| cerchio | 8.616 | 40 mila | 3 mila |
+| tronco | 8.297 | 70 mila | 33 mila |
+| boschetto | 19.439 | 109 mila | 23 mila |
+| piazza | 2.113 | 11 mila | 1 mila |
+
+- **Memoria:** 48 MB (liste 16,5, colore del terreno 22,4, contatto 5,2, mappe 3,1, forme e riquadri 1,2), più `FarDepth` se nessuno l'ha già acceso.
+- **Cammino** (20 passi da 10 cm sulla strada, 1080p, contro tutto a taglia piena): ciò che ancora manca sono macchie di 1,2 px in media, la più grande
+  28 px in tutto il percorso. La lista del ghiaino a taglia piena era satura (70.000), quindi il confronto non copre tutti i granelli più fini.
+- **Finestra ricotta** 1,9 m più avanti: sulla strada cambiano 4 pixel su 456 mila.
+
+**Che cosa resta debole.** Guadagno chiaro sotto gli alberi e sulla strada da vicino; a 5-10 m (cerchio) la ghiaia è solo una grana fine; nell'erba alta
+(boschetto) e in piazza si nota appena, per scelta rada. 
+**Non provato.** Millisecondi; `GroundRelief` acceso (la quota di `DrawnGround` è letta, ma mai eseguita: il gioco non lo accende e i suoi strati
+vanno cotti); lo scatto della cottura, che si ripete ogni 3 m e rilegge le immagini in CPU: da spezzare o cuocere prima; TAA; acqua e ponti; altre terre.
+Il suolo sotto tetti e tende segue la regola del solido chiuso: tende o maglie aperte tengono libero il suolo sotto di loro anche quando non serve.

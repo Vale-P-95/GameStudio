@@ -5,7 +5,7 @@
 class_name ProfonditaPrima
 extends CompositorEffect
 
-const CODE := preload("res://calcolo/profondita.glsl")
+const CODE := preload("profondita.glsl")
 
 ## The map and what it was seen with. Read them from the render thread.
 var map: RID

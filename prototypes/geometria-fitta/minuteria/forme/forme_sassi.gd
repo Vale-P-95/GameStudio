@@ -4,11 +4,12 @@
 class_name FormeSassi
 extends RefCounted
 
-## Rows: 0-9 broken stones, 10-13 pebbles, 14-17 clods, 18-21 bark.
-const RIGHE := 22
+## Rows: 0-9 broken stones, 10-13 pebbles, 14-17 clods, 18-21 bark, 22-25 flakes of dry clay.
+const RIGHE := 26
 const PRIMO_CIOTTOLO := 10
 const PRIMA_ZOLLA := 14
 const PRIMA_CORTECCIA := 18
+const PRIMA_SCAGLIA := 22
 const FACES := 11
 ## Width of the rounded edge between two faces of a stone.
 const EDGE := 0.018
@@ -24,6 +25,8 @@ static func punto(row: int, _part: int, at: Vector2) -> Vector3:
 	if out > 1e-6:
 		var quarter := absf(at.y) / out * PI * 0.5
 		turn = atan2(sin(quarter) * signf(at.y), cos(quarter) * signf(at.x))
+	if row >= PRIMA_SCAGLIA:
+		return _flake(row, out, turn)
 	if row >= PRIMA_CORTECCIA:
 		return _bark(row, out, turn)
 	var polar := out * FormeMinute.DOME_REACH
@@ -90,6 +93,30 @@ static func _bark(row: int, out: float, turn: float) -> Vector3:
 	top += 0.016 * sin(z * 62.0 + sin(x * 9.0) * 1.4) * (1.0 - flat * 0.4)
 	var down := smoothstep(0.72, 1.0, out)
 	return Vector3(x * (1.0 - 0.05 * down), top - down * 0.14, z * (1.0 - 0.08 * down))
+
+
+# A flake of mud that shrank as it dried: five or six straight sides, thin, the rim curled up
+# because the top dries first.
+static func _flake(row: int, out: float, turn: float) -> Vector3:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 4099 + row * 613
+	var sides := 5 + row % 2
+	var reach := 1.0
+	for i in sides:
+		var way := (i + dice.randf_range(-0.28, 0.28)) * TAU / sides
+		var facing := cos(turn - way)
+		var far := dice.randf_range(0.34, 0.46)
+		if facing > 0.05:
+			reach = minf(reach, far / facing)
+	reach = minf(reach, 0.56)
+	var flat := minf(out / 0.70, 1.0)
+	var curl := dice.randf_range(0.10, 0.22)
+	var x := cos(turn) * reach * flat
+	var z := sin(turn) * reach * flat
+	var top := 0.045 + curl * flat * flat * (0.7 + 0.3 * sin(turn * 2.0 + row))
+	top += 0.010 * _swell(Vector3(x * 5.0, 0.0, z * 5.0), row)
+	var down := smoothstep(0.70, 1.0, out)
+	return Vector3(x * (1.0 - 0.10 * down), top - down * (0.09 + curl * 0.75), z * (1.0 - 0.10 * down))
 
 
 static func _swell(at: Vector3, salt: int) -> float:

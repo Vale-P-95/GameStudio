@@ -4,6 +4,14 @@
 class_name GeneriMinuti
 extends RefCounted
 
+## The same tables as they are used: another project changes them (gioco/generi_piane.gd).
+var tutti: Array[Dictionary] = TUTTI
+var passi: Array[Vector4] = PASSI
+var ombra: PackedInt32Array = OMBRA
+var posti: Array[Array] = POSTI
+## Net of shapes of each of the four families.
+var forme: PackedInt32Array = [F.SASSI, F.FOGLIE, F.RAMETTI, F.TRIFOGLI]
+
 const F := FormeMinute.Famiglia
 
 ## cell: side of a cell (m), one thing each. low, high: sizes (m). power: how many more small than

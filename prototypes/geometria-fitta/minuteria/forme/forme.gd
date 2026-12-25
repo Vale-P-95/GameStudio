@@ -9,7 +9,7 @@
 class_name FormeMinute
 extends RefCounted
 
-enum Famiglia { SASSI, FOGLIE, RAMETTI, TRIFOGLI }
+enum Famiglia { SASSI, FOGLIE, RAMETTI, TRIFOGLI, PAGLIA }
 
 ## Texels for a vertex: place and cavity, normal and u, place in the coarser mesh, its normal and v.
 const TEXELS := 4
@@ -63,6 +63,12 @@ static func crea(famiglia: Famiglia) -> FormeMinute:
 				sheets.append([4, 2, false, false, true])
 			made._net_sheets(sheets, [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 4)])
 			made._fill(FormePiante.TRIFOGLI, FormePiante.trifoglio, 0)
+		Famiglia.PAGLIA:
+			var stalks := []
+			for i in FormePiante.GAMBI:
+				stalks.append([4, 4, true, false, true])
+			made._net_sheets(stalks, [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 2)])
+			made._fill(FormePiante.PAGLIE, FormePiante.paglia, 0)
 	return made
 
 

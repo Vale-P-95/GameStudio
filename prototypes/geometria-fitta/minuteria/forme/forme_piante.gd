@@ -7,6 +7,9 @@ extends RefCounted
 const FOGLIE := 24
 const RAMETTI := 8
 const TRIFOGLI := 10
+const PAGLIE := 10
+## Stalks of a pinch of straw.
+const GAMBI := 4
 ## Leaflets and stems of a tuft.
 const FOGLIOLINE := 15
 const STELI := 5
@@ -173,3 +176,29 @@ static func _blade(row: int, part: int, at: Vector2, across: float, dice: Random
 	var bent := lean + up * droop * 0.5
 	var body := foot + (face * sin(bent) + Vector3.UP * cos(bent)) * long * up
 	return body - face.cross(Vector3.UP) * wide * across + Vector3(0, 0.012 * absf(across) - 0.03, 0)
+
+
+## Straw: from one to four broken stalks that fell together, flattened tubes with a bend at a
+## knot; from the seventh row on one of them is broken and its end sticks up.
+static func paglia(row: int, part: int, at: Vector2) -> Vector3:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = row * 197 + part * 43 + 7
+	# The missing ones shrink to a point in the ground.
+	if part > [0, 1, 1, 2, 2, 3, 3, 0, 1, 2][row]:
+		return Vector3(0, -0.02, 0)
+	var way := dice.randfn(0.0, 0.42)
+	var long := dice.randf_range(0.45, 1.0) if part > 0 else 1.0
+	var middle := Vector3(dice.randf_range(-0.22, 0.22), 0.0, dice.randf_range(-0.16, 0.16)) if part > 0 else Vector3.ZERO
+	var bend := dice.randf_range(-0.30, 0.30)
+	var knot := dice.randf_range(0.42, 0.7)
+	var up := dice.randf_range(0.25, 0.55) if row >= 7 and part == 0 else 0.03
+	var along := (at.x - 0.5) * long
+	var past := maxf(at.x - knot, 0.0) * long
+	var turn := -at.y * TAU
+	var face := Vector3(cos(way), 0, sin(way))
+	var side := Vector3(-face.z, 0, face.x)
+	var wide := 0.017 * (1.0 - 0.45 * at.x) + 0.002
+	if at.x >= 0.999:
+		wide = 0.0
+	var body := middle + face * along + side * past * bend + Vector3.UP * (past * up + 0.012 + 0.008 * part)
+	return body + side * cos(turn) * wide + Vector3.UP * sin(turn) * wide * 0.55

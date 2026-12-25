@@ -10,6 +10,9 @@
 ##     small.prepara(height_image, mask_image, Vector2(-32, -32), 0.125, world_environment, sun)
 ## `TerrenoMinuteria` bakes the two images from a Terrain3D; `aggiorna` moves the window of land.
 ##     ground_material.set_shader_parameter("open_sky", small.cielo_aperto)
+## In another project (see gioco/): `generi`, `pittura` (shaders of stones and plants), `semina`
+## (the rules of where things lie), `profondita` (a depth pyramid that exists already), `letto` and
+## `suoli` may be set before `prepara`.
 ## Not thread-safe: call from the main thread. Needs Forward+ or Mobile.
 class_name Minuteria
 extends Node3D
@@ -56,6 +59,19 @@ const ROUNDS := 240
 @export var ombra_contatto := true
 ## Colours shared with the ground.
 @export var tavolozza := TavolozzaSuolo.new()
+## What lies on the ground. Null: the kinds of the prototype.
+var generi: GeneriMinuti
+## Shaders of stones and of plants, and the pass that sows, when they are not those of the prototype.
+var pittura: Array[Shader] = []
+var semina := ""
+## A compositor effect that keeps the farthest depth of the last frame, already in the scene
+## (`map`, `size`, `levels`, `view`, `eye`: src/rendering/far_depth.gd). Null: one of our own.
+var profondita: CompositorEffect
+## RIDs of the ground materials that read `contact_window`, where it is not a global of the project.
+var suoli: Array[RID] = []
+## Colour of the ground, 1024 or more texels a side over the same window (RGBA8), for the shaders.
+var colore: Texture2D
+
 ## Multiplies the room in the lists (the comparison needs more).
 @export var spazio := 1.0
 ## Side of the map of contact darkening and its texel (m).
@@ -71,7 +87,10 @@ var deposito := Texture2DRD.new()
 var forme: Array[FormeMinute] = []
 
 var _rd: RenderingDevice
-var _depth: ProfonditaPrima
+## FarDepth or ProfonditaPrima: the same members, no class in common.
+var _depth: Variant
+var _here := (get_script() as Script).resource_path.get_base_dir()
+var _bed: ImageTexture
 var _sun: DirectionalLight3D
 var _height: ImageTexture
 var _mask: ImageTexture
@@ -111,46 +130,56 @@ func _ready() -> void:
 ## Moves the window of land: maps of the same side for another corner. The things keep their places,
 ## because these depend on the world and not on the window; the litter settles again (242 dispatches
 ## in one frame), so call it before the camera comes within the limits of the border.
-func aggiorna(height: Image, mask: Image, corner: Vector2) -> void:
+func aggiorna(height: Image, mask: Image, corner: Vector2, bed: Image = null) -> void:
 	assert(height.get_width() == int(_land.w), "aggiorna: the side of the maps cannot change")
 	_height.update(height)
 	_mask.update(mask)
+	if bed != null:
+		_bed.update(bed)
 	_land.x = corner.x
 	_land.y = corner.y
 	var box := _box_of(height)
 	for node: MultiMeshInstance3D in _nodes + _shadow_nodes:
 		if node != null:
 			node.custom_aabb = box
+			_window(node.material_override as ShaderMaterial)
 	RenderingServer.call_on_render_thread(_settle)
 
 
 ## Builds shapes and lists for a square piece of land. `height`: FORMAT_RF, one texel per vertex of
 ## the drawn ground. `mask`: RGBA8 of the same side, path, grass, tree cover, free distance from
-## walls and trunks (1 = two metres or more). `corner` is the place of texel 0.
+## walls and trunks (1 = two metres or more). `corner` is the place of texel 0. `bed` (RF): the
+## height over which leaves and grit settle, when the ground has painted ruts that `height` ignores.
 func prepara(
-	height: Image, mask: Image, corner: Vector2, texel: float, world: WorldEnvironment, sun: DirectionalLight3D
+	height: Image, mask: Image, corner: Vector2, texel: float, world: WorldEnvironment, sun: DirectionalLight3D,
+	bed: Image = null
 ) -> void:
+	if generi == null:
+		generi = GeneriMinuti.new()
 	_sun = sun
 	_height = ImageTexture.create_from_image(height)
 	_mask = ImageTexture.create_from_image(mask)
+	_bed = ImageTexture.create_from_image(bed) if bed != null else _height
 	_land = Vector4(corner.x, corner.y, texel, height.get_width())
 	var box := _box_of(height)
 	for family in FAMILIES:
-		var made := FormeMinute.crea(family)
+		var made := FormeMinute.crea(generi.forme[family])
 		forme.append(made)
 		for level in 4:
-			var room := int(GeneriMinuti.POSTI[family][level] * spazio)
+			var room := int(generi.posti[family][level] * spazio)
 			_rooms.append(room)
 			_nodes.append(_list_node(made, family, level, room, box) if room > 0 else null)
-		var shadow_room := int(GeneriMinuti.POSTI[family][4] * spazio)
+		var shadow_room := int(generi.posti[family][4] * spazio)
 		_rooms.append(shadow_room)
-		var node := _list_node(made, family, GeneriMinuti.OMBRA[family], shadow_room, box)
+		var node := _list_node(made, family, generi.ombra[family], shadow_room, box)
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		_shadow_nodes.append(node)
-	if usa_profondita and world != null:
+	if usa_profondita and profondita != null:
+		_depth = profondita
+	elif usa_profondita and world != null:
 		if world.compositor == null:
 			world.compositor = Compositor.new()
-		_depth = ProfonditaPrima.new()
+		_depth = load(_here + "/profondita.gd").new()
 		world.compositor.compositor_effects += [_depth]
 	RenderingServer.call_on_render_thread(_build)
 	RenderingServer.force_sync()
@@ -227,7 +256,8 @@ func _list_node(made: FormeMinute, family: int, level: int, room: int, box: AABB
 	RenderingServer.multimesh_allocate_data(many.get_rid(), room, RenderingServer.MULTIMESH_TRANSFORM_3D, false, true, true)
 	many.mesh = made.meshes[level]
 	var paint := ShaderMaterial.new()
-	paint.shader = load("res://forme/sassi.gdshader" if family == 0 else "res://forme/piante.gdshader")
+	var own := "sassi" if family == 0 else "piante"
+	paint.shader = pittura[mini(family, 1)] if pittura else load("%s/../forme/%s.gdshader" % [_here, own])
 	paint.set_shader_parameter(&"shapes", made.shapes)
 	tavolozza.applica(paint)
 	paint.set_shader_parameter(&"newest", made.newest[level])
@@ -235,6 +265,9 @@ func _list_node(made: FormeMinute, family: int, level: int, room: int, box: AABB
 	paint.set_shader_parameter(&"swell", Vector2(made.swells[level], made.swells[coarser]))
 	if family > 0:
 		paint.set_shader_parameter(&"family", family)
+	if colore != null:
+		paint.set_shader_parameter(&"ground_colour", colore)
+	_window(paint)
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = many
 	node.material_override = paint
@@ -244,10 +277,14 @@ func _list_node(made: FormeMinute, family: int, level: int, room: int, box: AABB
 	return node
 
 
+func _window(paint: ShaderMaterial) -> void:
+	paint.set_shader_parameter(&"ground_window", Vector3(_land.x, _land.y, 1.0 / (_land.z * _land.w)))
+
+
 func _build() -> void:
 	_rd = RenderingServer.get_rendering_device()
 	for path: String in ["deposito", "riquadri", "semina", "ombra_contatto", "chiudi"]:
-		var file: RDShaderFile = load("res://calcolo/%s.glsl" % path)
+		var file: RDShaderFile = load(semina if path == "semina" and semina else "%s/%s.glsl" % [_here, path])
 		_shaders[path] = _keep(_rd.shader_create_from_spirv(file.get_spirv()))
 		_pipes[path] = _rd.compute_pipeline_create(_shaders[path])
 	_nearest = _keep(_rd.sampler_create(RDSamplerState.new()))
@@ -299,7 +336,7 @@ func _settle() -> void:
 		_picture(RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT, side),
 		_picture(RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT, side)
 	]
-	var height := RenderingServer.texture_get_rd_texture(_height.get_rid())
+	var height := RenderingServer.texture_get_rd_texture(_bed.get_rid())
 	var mask := RenderingServer.texture_get_rd_texture(_mask.get_rid())
 	var sets: Array[RID] = []
 	for turn in 2:
@@ -371,14 +408,17 @@ func _before_frame() -> void:
 	var middle := Vector2(place.origin.x, place.origin.z) + Vector2(ahead.x, ahead.z) * wide * 0.36
 	var corner := ((middle - Vector2.ONE * wide * 0.5) / texel_contatto).floor()
 	finestra_contatto = Vector3(corner.x * texel_contatto, corner.y * texel_contatto, 1.0 / wide)
-	RenderingServer.global_shader_parameter_set(&"contact_window", finestra_contatto)
+	for ground in suoli:
+		RenderingServer.material_set_param(ground, &"contact_window", finestra_contatto)
+	if suoli.is_empty():
+		RenderingServer.global_shader_parameter_set(&"contact_window", finestra_contatto)
 	RenderingServer.call_on_render_thread(
 		_sow.bind(camera.get_frustum(), place.origin, reach, corner, _sun.global_basis.z if _sun != null else Vector3.UP)
 	)
 
 
 func _sow(planes: Array[Plane], eye: Vector3, reach: float, corner: Vector2, sun: Vector3) -> void:
-	var hides := usa_profondita and _depth != null and _depth.map.is_valid()
+	var hides: bool = usa_profondita and _depth != null and _depth.map.is_valid()
 	var bytes_of := PackedByteArray()
 	bytes_of.resize(FRAME_BYTES)
 	if hides:
@@ -387,7 +427,7 @@ func _sow(planes: Array[Plane], eye: Vector3, reach: float, corner: Vector2, sun
 				bytes_of.encode_float((column * 4 + row) * 4, _depth.view[column][row])
 	for i in 6:
 		_floats(bytes_of, 64 + i * 16, [planes[i].normal.x, planes[i].normal.y, planes[i].normal.z, planes[i].d if usa_inquadratura else 1e6])
-	var moved := eye.distance_to(_depth.eye) if hides else 0.0
+	var moved: float = eye.distance_to(_depth.eye) if hides else 0.0
 	_floats(bytes_of, 160, [
 		eye.x, eye.y, eye.z, reach,
 		_depth.size.x if hides else 0, _depth.size.y if hides else 0, _depth.levels if hides else 0, 1.0 if hides else 0.0,
@@ -398,10 +438,10 @@ func _sow(planes: Array[Plane], eye: Vector3, reach: float, corner: Vector2, sun
 		pixel_nascita, pixel_primo, crescita, diradamento,
 	])
 	for family in FAMILIES:
-		var step := GeneriMinuti.PASSI[family]
+		var step := generi.passi[family]
 		_floats(bytes_of, 272 + family * 16, [step.x, step.y, step.z, step.w])
 	for i in KINDS:
-		var kind := GeneriMinuti.TUTTI[i]
+		var kind := generi.tutti[i]
 		_floats(bytes_of, 336 + i * 48, [
 			kind.cell, kind.low, kind.high, kind.power,
 			kind.family, kind.first, kind.shapes, _limit(kind, reach),
@@ -420,7 +460,7 @@ func _sow(planes: Array[Plane], eye: Vector3, reach: float, corner: Vector2, sun
 	_rd.compute_list_bind_uniform_set(list, find, 0)
 	_rd.compute_list_bind_uniform_set(list, _list_set, 1)
 	for i in KINDS:
-		var kind := GeneriMinuti.TUTTI[i]
+		var kind := generi.tutti[i]
 		var wide: float = kind.cell * 8.0
 		var limit := _limit(kind, reach)
 		var first := Vector2i(((Vector2(eye.x, eye.z) - Vector2.ONE * limit) / wide).floor())
@@ -437,7 +477,7 @@ func _sow(planes: Array[Plane], eye: Vector3, reach: float, corner: Vector2, sun
 	_rd.compute_list_bind_uniform_set(list, seed_set, 0)
 	_rd.compute_list_bind_uniform_set(list, _seed_set, 1)
 	for i in KINDS:
-		var family: int = GeneriMinuti.TUTTI[i].family
+		var family: int = generi.tutti[i].family
 		_rd.compute_list_bind_uniform_set(list, _out_sets[family], 2)
 		var push := PackedInt32Array([i, i * MOST_SQUARES, 0, 0])
 		push.append_array(_rooms.slice(family * LISTS, family * LISTS + LISTS))
@@ -465,13 +505,16 @@ func _frame_set(shader: String, hides: bool) -> RID:
 	one.uniform_type = RenderingDevice.UNIFORM_TYPE_UNIFORM_BUFFER
 	one.binding = 0
 	one.add_id(_frame)
-	return UniformSetCacheRD.get_cache(_shaders[shader], 0, [
+	var all: Array[RDUniform] = [
 		one,
 		_sampled(1, RenderingServer.texture_get_rd_texture(_height.get_rid()), _nearest),
 		_sampled(2, RenderingServer.texture_get_rd_texture(_mask.get_rid()), _smooth),
 		_sampled(3, _litter, _smooth),
 		_sampled(4, _depth.map if hides else white, _nearest),
-	])
+	]
+	if shader == "semina" and semina:
+		all.append(_sampled(5, RenderingServer.texture_get_rd_texture(colore.get_rid()), _nearest))
+	return UniformSetCacheRD.get_cache(_shaders[shader], 0, all)
 
 
 func _run(pipe: String, sets: Dictionary, push: PackedByteArray, groups: Vector3i) -> void:
