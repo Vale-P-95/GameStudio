@@ -6,13 +6,13 @@
 ##
 ## Usage (windowed, Forward+):
 ##   godot --path . --rendering-method forward_plus --resolution 2560x1440 \
-##     res://tools/godot/shade_compare.tscn -- <out_dir>
+##     res://tools/godot/shade_compare.tscn -- <out_dir> [<view,view> <hour,hour>]
 ## On software rendering (lavapipe) the milliseconds are left null.
 extends Node
 
 const Shots := preload("res://tools/godot/hollow_plains_shots.gd")
-const VIEWS: Array[String] = ["arrivo", "boschetto", "salita_alto", "panorama"]
-const HOURS: Array[String] = ["7.0", "17.8"]
+const ALL_VIEWS: Array[String] = ["arrivo", "boschetto", "salita_alto", "panorama"]
+const ALL_HOURS: Array[String] = ["7.0", "17.8"]
 const MODES: Dictionary[String, Array] = {
 	"prima": [],
 	"ombre_lunghe": ["HorizonShadows"],
@@ -26,6 +26,8 @@ const WARMUP := 30
 const MEASURED := 120
 const SHEET_WIDTH := 800
 
+var _views: PackedStringArray = ALL_VIEWS
+var _hours: PackedStringArray = ALL_HOURS
 var _world: HollowPlainsWorld
 var _camera: Camera3D
 var _shadows: HorizonShadows
@@ -35,6 +37,9 @@ var _software := false
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out := args[0] if args.size() > 0 else "user://shade_compare"
+	if args.size() > 2:
+		_views = args[1].split(",")
+		_hours = args[2].split(",")
 	DirAccess.make_dir_recursive_absolute(out)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
@@ -73,8 +78,8 @@ func _ready() -> void:
 			report["occluders"] = _shadows.occluders
 			report["build_ms"] = _shadows.build_ms
 			report["longest_slice_ms"] = _shadows.longest_slice_ms
-		for hour in HOURS:
-			for view_name in VIEWS:
+		for hour in _hours:
+			for view_name in _views:
 				var key := "%s_%s" % [view_name, hour]
 				var found: Dictionary = await _take(view_name, hour, viewport)
 				var picture := get_viewport().get_texture().get_image()
@@ -166,12 +171,12 @@ func _set_hour(hour: String) -> void:
 func _sheet(pictures: Dictionary) -> Image:
 	var first: Image = pictures.values()[0]
 	var high := SHEET_WIDTH * first.get_height() / first.get_width()
-	var rows := VIEWS.size() * HOURS.size()
+	var rows := _views.size() * _hours.size()
 	var sheet := Image.create(SHEET_WIDTH * 2 + 8, (high + 8) * rows - 8, false, Image.FORMAT_RGB8)
 	sheet.fill(Color.WHITE)
 	var row := 0
-	for hour in HOURS:
-		for view_name in VIEWS:
+	for hour in _hours:
+		for view_name in _views:
 			for i in SHOWN.size():
 				var small: Image = pictures["%s_%s%s" % [view_name, hour, SHOWN[i]]].duplicate()
 				small.resize(SHEET_WIDTH, high, Image.INTERPOLATE_LANCZOS)
