@@ -56,3 +56,7 @@ sight_angle = 160.0
 leash_range = 90.0
 attacks = Array[ExtResource("1_attack")]([ExtResource("2_t_reed_lunge"), ExtResource("3_t_bite_pair"), ExtResource("4_t_tail_slap"), ExtResource("5_t_fever_breath"), ExtResource("6_t_fog_lunge"), ExtResource("7_t_shore_slam"), ExtResource("8_t_tail_sweep"), ExtResource("9_t_beach_charge")])
 phase_thresholds = Array[float]([0.66, 0.33])
+living_flesh = true
+living_give = 1.0
+living_muscle = 0.12
+living_frequency = 1.0
