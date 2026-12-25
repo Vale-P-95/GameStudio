@@ -13,6 +13,9 @@ const CELL := Vector2i(640, 400)
 const COLUMNS := 3
 const SETTLE := 24
 const PAUSE := 8
+## How far a software card draws, and casts shadows (m).
+const NEAR_VIEW := 140.0
+const NEAR_SHADOWS := 30.0
 
 var _world: Node3D
 var _camera := Camera3D.new()
@@ -30,6 +33,8 @@ func _initialize() -> void:
 	# Only the frames that are kept get drawn: slow software renderers need it.
 	RenderingServer.render_loop_enabled = false
 	root.add_child.call_deferred(_world)
+	if _software() and root.has_node("PipelineWarmup"):
+		root.get_node("PipelineWarmup").queue_free()
 
 
 func _process(_delta: float) -> bool:
@@ -81,6 +86,32 @@ func _start() -> void:
 	_camera.fov = 45.0
 	_camera.far = 400.0
 	root.add_child(_camera)
+	if _software():
+		_go_light()
+
+
+## True on a card imitated by the processor (llvmpipe): right shapes, very slow.
+static func _software() -> bool:
+	return RenderingServer.get_video_adapter_name().contains("llvmpipe")
+
+
+## Leaves out what a software card cannot hold in memory; light, shadows and colours stay.
+func _go_light() -> void:
+	_camera.far = NEAR_VIEW
+	root.msaa_3d = Viewport.MSAA_DISABLED
+	(_world.get("sun") as DirectionalLight3D).directional_shadow_max_distance = NEAR_SHADOWS
+	var environment := _world.get("environment") as Environment
+	environment.volumetric_fog_enabled = false
+	environment.ssao_enabled = false
+	environment.ssil_enabled = false
+	environment.ssr_enabled = false
+	environment.sdfgi_enabled = false
+	for probe: Node3D in _world.find_children("*", "ReflectionProbe", true, false):
+		probe.visible = false
+	# It crashes on this filter of the ground (see playtester/photographer.gd).
+	var ground: Shader = _world.get("terrain").material.shader_override
+	if ground != null:
+		ground.code = ground.code.replace("_mipmap_anisotropic", "_mipmap")
 
 
 func _look_at(place: Node3D) -> void:
