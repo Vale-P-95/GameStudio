@@ -28,6 +28,7 @@ script = ExtResource("7_iitl6")
 id = &"hodag"
 display_name = "Hodag"
 surface = 2
+living_flesh = true
 page_as_found = "Savage."
 page_lines = Array[ExtResource("5_65wy7")]([SubResource("Resource_wnx1e"), SubResource("Resource_brd7t"), SubResource("Resource_uthjb")])
 passage = ExtResource("6_y4qea")
