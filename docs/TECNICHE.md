@@ -21,6 +21,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Rilievo vero: pietre ritagliate | adattata | in uso | muri e fontana delle Pianure senza cuscini gonfi | [scheda](#pietre-ritagliate-una-per-una) |
 | Rilievo vero: suolo | adattata | spenta | cambia a colpo d'occhio; manca la misura sul PC | [scheda](#rilievo-vero-delle-superfici) |
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
+| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 28 ricette, 20 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -119,6 +120,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Volume alle articolazioni (dual quaternion) | adattata | messa da parte | la differenza si nota poco | [scheda](#memoria-della-posa-animazione-viva) |
 | Luce in pelle e capelli di Wren, piume e ali | adattata | scartata | nessun guadagno visibile | [scheda](#luce-che-attraversa-i-materiali) |
 | Altre prove di alleggerimento | adattata | scartate | nessun guadagno, o immagine cambiata | [scheda](#altre-prove-di-alleggerimento) |
+| Corteccia da immagine generata o da scansione pura | adattata | scartata | luce dipinta, niente altezza vera, giunte e bande visibili | [prove](ricerche/cortecce/README.md) |
 
 ## Quando si aggiorna
 
@@ -275,6 +277,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
 
+### Cortecce con rilievo inciso nel tronco
+- **Origine:** adattata
+- **Stato:** in uso su tutti gli alberi di `trees/`; restano gli alberi unici del kit dei villaggi.
+- **Problema:** cortecce piatte a linee ondulate, tronchi lisci come tubi, muschio a macchie verdi.
+- **Come funziona:** uno script costruisce in metri placche, strisce o pelli, e usa scansioni libere solo come grana. La stessa altezza sposta la superficie del tronco; Blender poi mette i triangoli dove ci sono gli spigoli. Il muschio è fatto di cuscini che partono dai solchi. Dove un ramo nasce dal tronco, le due superfici diventano una pelle sola (minimo morbido delle distanze), con la stessa luce: niente taglio netto.
+- **Come si usa:** [tools/art/bark/README.md](../tools/art/bark/README.md); quale corteccia per quale terra in [design/art/cortecce-per-terra.md](../design/art/cortecce-per-terra.md).
+- **Misurato (cloud, 25/12/2026):** corteccia del primo livello dei tronchi da 5.000-17.200 a 9.700-44.900 triangoli; ceppi, tronchi caduti e radici da 400-1.900 a 6.600-10.100; gli altri livelli non crescono. Calcolati: 22 MB di memoria video per corteccia grande (2048×4096), 5,6 MB per quelle da 1024×2048, 1,4 MB per il muschio comune. Millisecondi sul PC non misurati.
+- **Limiti:** il rilievo vero c'è solo sul tronco e solo entro 28 metri; i rami hanno la sola texture. Gli export non portano tangenti: le calcola Godot all'importazione (`meshes/ensure_tangents`).
+- **Dove sta:** `tools/art/bark/`, `tools/blender/trees/bark_relief.py`, `storybook_bark.gdshader`, `docs/ricerche/cortecce/`.
+
 ### Turni d'attacco e caratteri di gruppo
 - **Stato:** in uso (PR 765). Oggi si vede solo se due creature combattono insieme: le nidiate non ci sono ancora.
 - **Problema:** ogni creatura attaccava per conto suo; con tre insieme i colpi si sovrapponevano e i corpi si attraversavano.
@@ -426,7 +438,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** prima dei colori un calcolo parte da ogni punto dello schermo e cerca verso il sole se qualcosa lo copre. Il risultato toglie solo la luce del sole: lampade, cielo e ciò che è già in ombra non cambiano.
 - **Come si usa:** `effect.sun = sole; ContactShadows.apply(world_environment, effect)`, e gli shader devono includere `contact_shade.gdshaderinc`.
 - **Misurato:** cloud: differenza 0 su muro in ombra, lampada e cielo; il prato si scurisce da 128 a 120 su 255. Millisecondi **non misurati**, stima 0,7-1,3 ms in QHD.
-- **Limiti:** le ombre dei fili sottili sono tratteggiate e da vicino sfarfallano di più (da 2,8 a 7,4 nella prova a 720p, ombre in movimento comprese). Per stivali e sassi vicini il guadagno è minimo. Agisce solo su ciò che è a schermo.
+- **Limiti:** le ombre dei fili sottili sono tratteggiate e da vicino sfarfallano di più (da 2,8 a 7,4 nella prova a 720p, ombre in movimento comprese). Per stivali e sassi vicini il guadagno è minimo. Il 25/12 provate nel borgo sui soli oggetti e sul suolo (`MicroShadows`, tolta): alla fontana cambia lo 0,1% dei punti, alla macina il 3,9%, e a occhio non si vede. **Scartate** per gli oggetti: quel compito resta a `SkyShade`. Nel cloud la profondità con bordi lisci 2x si legge vuota: provare con 4x o senza. Agisce solo su ciò che è a schermo.
 - **Dove sta:** `src/rendering/contact_shadows.gd` e `.glsl`; prova `tools/godot/contact_shadows_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §6.
 
 ### Orme disegnate lungo i giri dei paesani
@@ -470,7 +482,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** l'erba è un tappeto alto uguale, con la stessa luce alla radice e in punta.
 - **Come funziona:** un solo campo di altezze attorno a chi guarda decide quanto cresce ogni ciuffo e ferma il sole lungo il suo raggio. La luce non viene tolta ma spostata: misurata contro la media di pochi metri attorno, va sulle cime e lascia viola le conche. Vicino a strade e case l'erba tiene l'altezza di oggi.
 - **Come si usa:** `-- --meadow-shade`, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)`. Manopole: `shape`, `turn`, `splay`, `violet`, `ground_shade`.
-- **Misurato:** cloud, camminando a passi di 6 cm senza anti-sfarfallio nel tempo: differenza fra un fotogramma e l'altro 25,1 su 255 contro 22,4 di oggi (+12%). Quando la mappa si sposta con chi cammina, entro 25 m la luce non cambia affatto e la sua media al massimo dello 0,3%: nessun salto. Millisecondi sul PC **non misurati**.
+- **Contro lo sfarfallio (dal metodo di [Ghost of Tsushima](https://www.youtube.com/watch?v=Ibe1JBF5i5Y), minuto 14):** ogni filo porta scritta la propria larghezza e si allarga quando è di taglio o più sottile di 1,5 punti dello schermo (`ms_pixel`, `ms_side`); i fili di un ciuffo prendono una luce sola; spighe e fili lontani vanno verso il colore del ciuffo (`ms_ears`, `ms_far`).
+- **Misurato:** cloud, camminando a passi di 6 cm: differenza fra un fotogramma e l'altro 14,2 su 255 contro 15,6 di oggi (-9%; in lontananza -12%) con i bordi lisci 4x, 20,8 contro 22,3 (-7%) senza bordi lisci e con il vento. La prima versione era sopra oggi del 12%. Prato più chiaro del 3-4% a 720p. Quando la mappa si sposta con chi cammina, entro 25 m la luce non cambia affatto e la sua media al massimo dello 0,3%: nessun salto. Millisecondi sul PC **non misurati**: i fili più larghi coprono più punti, quindi la misura va rifatta con questa versione.
 - **Limiti:** a mezzogiorno si vede poco; in campo aperto l'erba più alta può coprire oggetti piccoli e creature.
 - **Dove sta:** `src/rendering/meadow_shade*`; prova in movimento `tools/godot/meadow_walk_check.tscn`; [confronti](../production/qa/evidence/ombre-e-volume/README.md).
 

@@ -4,24 +4,25 @@
  "seed": 4,
  "lods": [
   {
-   "bark_tris": 756,
-   "cut_tris": 756,
-   "bytes": 53984
+   "bark_tris": 9306,
+   "cut_tris": 774,
+   "bytes": 288372
   },
   {
-   "bark_tris": 196,
-   "cut_tris": 380,
-   "bytes": 25200
+   "bark_tris": 226,
+   "cut_tris": 390,
+   "bytes": 27200
   },
   {
-   "bark_tris": 92,
-   "cut_tris": 12,
-   "bytes": 7628
+   "bark_tris": 110,
+   "cut_tris": 18,
+   "bytes": 8896
   }
  ],
  "size_m": [
-  8.72,
+  8.75,
   2.18,
-  2.0
- ]
+  2.01
+ ],
+ "bark": "willow_marsh"
 }

@@ -105,3 +105,23 @@ func test_the_blades_take_the_horizon_shadows_and_give_them_back() -> void:
 	var both := HorizonShadowCode.dressed(grass)
 	assert_str(both).contains(HorizonShadowCode.INCLUDE)
 	assert_str(HorizonShadowCode.unpatched(both)).is_equal(grass)
+
+
+## The shader widens a blade seen from its side: it must read in the mesh how wide the blade is.
+func test_the_edges_of_a_blade_tell_its_width() -> void:
+	for kind: String in ["meadow", "mid_meadow", "far"]:
+		var arrays := GrassMeshes.patch(kind).surface_get_arrays(0)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		for corner in 6:
+			var a := index[corner * 3]
+			var b := index[corner * 3 + 1]
+			if colors[a].r > 0.0 or colors[b].r > 0.0:
+				continue
+			var way := Vector3(-normals[a].z, 0.0, normals[a].x).normalized()
+			var half := (points[b] - points[a]) * 0.5
+			var told := (colors[b].a * 2.0 - 1.0) * GrassMeshes.EDGE_SPAN
+			assert_float(half.dot(way)).append_failure_message(kind).is_equal_approx(told, 0.0008)
+			assert_float(half.length()).is_equal_approx(absf(told), 0.0008)

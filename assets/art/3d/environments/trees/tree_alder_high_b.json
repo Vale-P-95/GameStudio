@@ -4,9 +4,9 @@
  "seed": 9,
  "lods": [
   {
-   "bark_tris": 10364,
+   "bark_tris": 26048,
    "leaf_tris": 1632,
-   "bytes": 431756
+   "bytes": 864948
   },
   {
    "bark_tris": 2542,
@@ -24,5 +24,6 @@
   7.02,
   13.17
  ],
- "trunk_radius_m": 0.29
+ "trunk_radius_m": 0.29,
+ "bark": "swamp_cypress"
 }

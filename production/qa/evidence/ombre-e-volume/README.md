@@ -4,6 +4,8 @@ Tre tecniche, **tutte spente nel gioco**: ombre d'orizzonte, ciuffi e conche nel
 [TECNICHE.md](../../../../docs/TECNICHE.md).
 
 - `prima-e-dopo-7.0.jpg`, `prima-e-dopo-17.8.jpg`: stessa inquadratura, tecniche spente e tutte e tre accese.
+- `prato-piu-fermo.jpg`: oggi e prato a ciuffi con i fili allargati (25/12), alle 7, bordi lisci 4x; sotto, due ritagli
+  ingranditi. È la versione attuale del prato: le due immagini sopra mostrano quella prima.
 - `tre-versioni.jpg`: oggi, "Luce che attraversa i materiali", queste tecniche.
 
 Immagini fatte nel cloud (disegno del processore): valgono per l'aspetto, non per i millisecondi. Riaccese e spente di nuovo,

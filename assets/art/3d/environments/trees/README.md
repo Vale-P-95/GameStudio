@@ -34,4 +34,5 @@ Costruiti da script, senza crediti. Ogni modello ha tre livelli di dettaglio (`_
 - **Ombre:** nello scatter le ombre degli alberi vengono dal secondo e terzo livello di dettaglio (`LandDressing._add_shadow`). I solchi della corteccia dei cedri grandi ci sono solo nel primo livello; gli altri stanno sul fondo dei solchi, così l'ombra non sporca le creste.
 - **Alfa dei vertici della corteccia:** 1 dove la corteccia ha la sua larghezza, 0 dove è stirata quattro volte; `storybook_bark.gdshader` lì ripete le piastre.
 - **Corteccia dei cedri:** viene dal materiale `cedar_bark` di Material Maker (`tools/art/material_maker`), non da `tree_textures.py`.
-- **Prove a video:** `tools/godot/tree_stage.tscn` per un modello solo, `tools/godot/nature_shots.tscn` per le viste nel livello.
+- **Cortecce nuove** (`textures/bark/`): `make_tree.py` e `make_conifer.py` con `--bark NOME`; l'elenco dei modelli che le portano è `textures/bark/barks.json`. Guida: `tools/art/bark/README.md`. Chi rifà uno di quei modelli deve ripetere `--bark`.
+- **Prove a video:** `tools/godot/bark_stage.tscn` per il prima e dopo dei tronchi, `tools/godot/tree_stage.tscn` per un modello solo, `tools/godot/nature_shots.tscn` per le viste nel livello.
