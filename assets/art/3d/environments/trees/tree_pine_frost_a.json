@@ -2,14 +2,14 @@
  "name": "tree_pine_frost_a",
  "lods": [
   {
-   "bark_tris": 9222,
+   "bark_tris": 10122,
    "leaf_tris": 8556,
-   "bytes": 741332
+   "bytes": 767012
   },
   {
    "bark_tris": 1368,
    "leaf_tris": 1772,
-   "bytes": 205488
+   "bytes": 205492
   },
   {
    "bark_tris": 370,
