@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
 from atlas import INK, lerp, rgb  # noqa: E402
+from limb_joint import Joints  # noqa: E402
 from make_tree import UP, reach_for, side_axes, tube, unit  # noqa: E402
 from parts import export  # noqa: E402
 
@@ -456,14 +457,21 @@ def pine(plant, _):
     fine = 24 if level == 0 else 12
     line = np.array(smooth(trunk, fine))
     thick = np.interp(np.linspace(0, 1, fine + 1), np.linspace(0, 1, len(radii)), radii)
-    tube(plant.bark, {"p": line, "r": thick, "trunk": True}, (18, 10, 5)[level], (1, 1, 3)[level], plant.height, None)
-    # Heavy roots that grip the ground.
+    wood = [{"p": line, "r": thick, "trunk": True}]
+    # Heavy roots that grip the ground: they start inside the trunk, so the bark is one skin.
     for i in range(6 if level < 2 else 4):
         way = around(math.tau * i / 6 + 0.35)
         far = rng.uniform(0.85, 1.45)
-        path = np.array([line[1] * np.array([1, 1, 0]) + UP * 0.85 + way * 0.18, way * far * 0.45 + UP * 0.30,
-                         way * far * 0.8 + UP * 0.10, way * far * 1.15 - UP * 0.2])
-        tube(plant.bark, {"p": path, "r": np.array([0.26, 0.20, 0.14, 0.07])}, (7, 5, 3)[level], 1, plant.height, None)
+        core = np.array([np.interp(0.55, line[:, 2], line[:, 0]), np.interp(0.55, line[:, 2], line[:, 1]), 0.55])
+        path = np.array([core, core * [1, 1, 0] + way * far * 0.38 + UP * 0.32,
+                         core * [1, 1, 0] * 0.6 + way * far * 0.8 + UP * 0.10, way * far * 1.15 - UP * 0.2])
+        wood.append({"p": path, "r": np.array([0.22, 0.20, 0.14, 0.06])})
+    joints = Joints(wood, float(thick[0])) if level == 0 else None
+    for limb in wood:
+        trunk = limb.get("trunk", False)
+        sides = (18, 10, 5)[level] if trunk else (12, 5, 3)[level]
+        tube(plant.bark, limb, sides, (1, 1, 3)[level] if trunk else 1, plant.height, None,
+             times=1 if trunk or level else 4, joints=joints)
     keep = (1.0, 0.8, 0.22)[level]
     grow = (1.0, 1.15, 1.9)[level]
     for index, (x, y, r, depth) in enumerate(PADS):
