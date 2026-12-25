@@ -7,7 +7,7 @@ Super in QHD, con lo stile dipinto a tre toni.
 |---|---|---|
 | [letteratura-erba.md](letteratura-erba.md) | luce e ombra dentro l'erba | attenuazione lungo il raggio (Beer-Lambert) in una mappa attorno a chi guarda: `MeadowShade` |
 | [letteratura-lontano.md](letteratura-lontano.md) | ombre lunghe, chiome, macchie di sole | due raggi ai bordi del sole (`HorizonShadows`), spessore di foglie per vertice (`CanopyVolume`) |
-| [letteratura-contatto.md](letteratura-contatto.md) | micro-ombre dove le cose si toccano | non ancora sviluppata: è il prossimo candidato |
+| [letteratura-contatto.md](letteratura-contatto.md) | micro-ombre dove le cose si toccano | provata nel borgo e scartata: la differenza non si vede |
 | [verifica-matematica.md](verifica-matematica.md) | conti delle ombre lunghe contro raggi esatti | difetti della prima versione, poi corretti |
 | [revisione-codice.md](revisione-codice.md) | codice della prima versione, revisore diverso dall'autore | blocco all'accensione, chiome lette come muri, conflitto con `GroundMemory`: corretti |
 
@@ -20,3 +20,6 @@ fonte è stata letta o vista solo in un riassunto. I numeri "nostri" sono conti 
 
 **Provato e scartato.** Macchie di sole sotto le chiome come immagini del disco solare: sul prato fitto diventano rumore e
 la vista peggiora rispetto a oggi.
+
+Micro-ombre a terra su oggetti e suolo, senza l'erba (25/12): `ContactShadows` letto da tutti gli shader del borgo, raggio 0,6 m.
+L'ombra del sole di Godot copre già quei punti: cambia fra lo 0,1% e il 3,9% dei punti e a occhio le viste sono uguali.
