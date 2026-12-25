@@ -1,9 +1,12 @@
-## A sheet of the land weapons where they wait in a level: finds, chests and the stall.
+## A sheet of what waits in a level: weapons, chests, containers, collectibles and the stall.
 ##
 ## Usage (needs a display; in CI or a container wrap with xvfb-run):
 ##   godot --path . --fixed-fps 30 -s res://tools/godot/capture_finds.gd -- \
-##     <scene> <out.jpg> [name,...] [turn]
-## Without names every place is taken. <turn> moves the camera around it (degrees).
+##     <scene> <out.jpg> [name,...] [turn] [open] [hour]
+## Without names every weapon is taken. <turn> moves the camera around it (degrees). A name can
+## carry its own view, "name:turn:distance:height" (degrees, metres). "open" shows containers open.
+## With "-" for <out.jpg> it only prints, also without a display (--headless).
+## Prints for each place its height over the ground and the water, and what stands in it.
 extends SceneTree
 
 const CELL := Vector2i(640, 400)
@@ -15,6 +18,7 @@ var _world: Node3D
 var _camera := Camera3D.new()
 var _places: Array[Node3D] = []
 var _cells: Array[Image] = []
+var _views: Dictionary[String, PackedStringArray] = {}
 var _args: PackedStringArray
 var _frame := 0
 
@@ -34,6 +38,8 @@ func _process(_delta: float) -> bool:
 		return false
 	if _frame == SETTLE:
 		_start()
+		if _args[1] == "-":
+			return true
 	var step := (_frame - SETTLE) % PAUSE
 	var at := (_frame - SETTLE) / PAUSE
 	if step == 0:
@@ -57,10 +63,20 @@ func _start() -> void:
 		layer.visible = false
 	# No game types here: this script is read before the autoloads they need.
 	var finds := _world.get_node("WeaponFinds")
-	var wanted := _args[2].split(",", false) if _args.size() > 2 else PackedStringArray()
-	for place: Node3D in finds.get("spots") + [finds.get("stall")]:
-		if wanted.is_empty() or wanted.has(String(place.name)):
+	for entry in _args[2].split(",", false) if _args.size() > 2 else PackedStringArray():
+		_views[entry.get_slice(":", 0)] = entry.split(":")
+	var all: Array = (
+		finds.get("spots") + ([finds.get("stall")] if finds.get("stall") != null else [])
+	)
+	if not _views.is_empty() and _world.has_node("Collectibles"):
+		all += _world.get_node("Collectibles").get("spots")
+	for place: Node3D in all:
+		if _views.is_empty() or _views.has(String(place.name)):
 			_places.append(place)
+			_report(place)
+	if _args.size() > 5:
+		for cycle in root.find_children("*", "DayNightCycle", true, false):
+			cycle.set("time_of_day", float(_args[5]))
 	(_world.get("player") as Node3D).process_mode = Node.PROCESS_MODE_DISABLED
 	_camera.fov = 45.0
 	_camera.far = 400.0
@@ -69,14 +85,44 @@ func _start() -> void:
 
 func _look_at(place: Node3D) -> void:
 	var stall := place.name == &"WeaponStall"
+	var view: PackedStringArray = _views.get(String(place.name), PackedStringArray())
 	var turn := deg_to_rad(float(_args[3]) if _args.size() > 3 else 20.0)
+	var far := 6.0 if stall else 3.6
+	var high := 0.9
+	if view.size() == 4:
+		turn = deg_to_rad(float(view[1]))
+		far = float(view[2])
+		high = float(view[3])
+	if _args.size() > 4 and _args[4] == "open":
+		for box in place.get_children():
+			if box.has_method("open_time"):
+				box.call("open", false)
+				var clip := box.find_children("*", "AnimationPlayer", true, false)
+				if not clip.is_empty():
+					clip[0].call("advance", 20.0)
 	var out := place.global_basis * Vector3(sin(turn), 0.0, cos(turn))
 	var middle := place.global_position + Vector3.UP * (0.9 if stall else 0.55)
-	_camera.look_at_from_position(middle + out * (6.0 if stall else 3.6) + Vector3.UP * 0.9, middle)
+	_camera.look_at_from_position(middle + out * far + Vector3.UP * high, middle)
 	_camera.make_current()
 	# Wren beside it, for scale and so that the land draws its near detail here.
 	var wren := _world.get("player") as Node3D
 	wren.global_position = place.global_position - out * 0.6 + _camera.global_basis.x * -1.5
+
+
+func _report(place: Node3D) -> void:
+	var at := place.global_position
+	var ground: float = _world.call("height_at", at.x, at.z)
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.5, 0.3, 0.5)
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = box
+	query.transform.origin = at + Vector3.UP * 0.25
+	var inside: Array[String] = []
+	for hit in _world.get_world_3d().direct_space_state.intersect_shape(query):
+		var body: Node = hit.collider
+		if not place.is_ancestor_of(body):
+			inside.append(String(_world.get_path_to(body)))
+	print("PLACE %s y=%.2f ground=%.2f at=%s in=%s" % [place.name, at.y, ground, at, inside])
 
 
 func _save() -> void:

@@ -1,0 +1,16 @@
+{
+  "source": "design/mechanics/scrigni-e-ricompense.md; every row says who left it there (why)",
+  "containers": [
+    {"id": "bundle_lookout", "container": "stillmere_bundle", "coins": 10, "x": -360, "z": -168, "yaw": 30, "why": "A woodcutter on watch put the purse down on the platform and ran when the hodag bellowed; whoever climbs to look over the clearing finds it."},
+    {"id": "bundle_page_stop", "container": "stillmere_bundle", "coins": 10, "x": -176.5, "z": 282, "yaw": -60, "why": "A walker rested at the edge of the road where one stops to read, and left without the bundle; it is the first one met, two steps off the road."},
+    {"id": "bundle_footbridge", "container": "stillmere_bundle", "coins": 10, "x": 113.0, "z": 216.0, "yaw": 20, "why": "Someone put the load down on the dry bank after the footbridge to shake the water from the boots, and forgot it."},
+    {"id": "bundle_keep_road", "container": "stillmere_bundle", "coins": 10, "x": 384, "z": 63.5, "yaw": -90, "why": "The keep road is under water: a traveller came this far, turned back in a hurry and lost the purse where the dry ground ends."},
+    {"id": "basket_woodcutters", "container": "stillmere_basket", "items": {"ash_wood": 2, "oak_wood": 1}, "x": -348.5, "z": -97.5, "yaw": 40, "why": "The cutters' kindling, left by the fire of the camp they no longer sleep in since the hodag came."},
+    {"id": "basket_pasture", "container": "stillmere_basket", "items": {"beeswax": 2, "herbs": 1}, "x": -543, "z": 382, "yaw": 0, "why": "The herders use the high hut in summer only: wax and dry herbs from the last season."},
+    {"id": "basket_bark", "container": "stillmere_basket", "items": {"herbs": 3}, "x": -117, "z": 167, "yaw": 0, "why": "Bark peelers gather herbs between one trunk and the next, and left the full basket for the next trip."},
+    {"id": "basket_bell_tower", "container": "stillmere_basket", "items": {"reed": 3, "heron_feather": 1}, "x": -115.4, "z": -75.6, "yaw": 60, "why": "Reed cutters moored at the pier of the drowned bell tower and never came back for this one; it rewards who wades out there."},
+    {"id": "basket_peat", "container": "stillmere_basket", "items": {"clay": 2, "rush": 2}, "x": -26.5, "z": 263.5, "yaw": 0, "why": "Clay and rushes put aside at the edge of the peat digging, on the side where nobody cuts any more."},
+    {"id": "basket_brook", "container": "stillmere_basket", "items": {"river_stone": 3, "clay": 1}, "x": -342, "z": 146, "yaw": 0, "why": "Stones and clay picked from the brook to mend a hearth, too heavy to carry in one go."},
+    {"id": "cache_stillmere", "container": "stillmere_cache", "sign": [-0.9, 1.07, 0.0], "pit": [2.6, 1.2], "weapon": "stillmere_reel_grapnel", "x": -162.05, "y": 0, "z": 87.1, "yaw": 0, "why": "A boatman sank what the Chancery must not write down in an eel trap among eel traps, off the net pier, and tied a red ribbon to the post to know his own rope from the others. The bed has a hollow there, where the eels lie."}
+  ]
+}

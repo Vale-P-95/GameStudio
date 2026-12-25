@@ -182,10 +182,7 @@ func _ready() -> void:
 	_build_triggers()
 	_build_rest_points()
 	# No fern takes root where the weapons of the land wait.
-	layout.data["trodden"] = (
-		layout.data.get("trodden", [])
-		+ WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
-	)
+	WeaponFinds.tread(layout.data, WeaponFindsData.land_id(layout_path))
 	if dressing_path != "":
 		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
@@ -333,8 +330,8 @@ func _prepare_layout() -> void:
 
 
 ## A land may dig or level its heightmap before the terrain takes it.
-func _shape_terrain(_heights: Image) -> void:
-	pass
+func _shape_terrain(heights: Image) -> void:
+	WeaponFinds.dig(heights, WeaponFindsData.land_id(layout_path), layout.water_level())
 
 
 ## Terrain height at a world position, from Terrain3D.

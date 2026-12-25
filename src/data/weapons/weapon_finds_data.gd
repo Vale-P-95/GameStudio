@@ -6,8 +6,12 @@ extends RefCounted
 
 const PATH := "res://src/resources/weapons/regional/weapon_finds.json"
 const WEAPON := "res://src/resources/weapons/regional/%s.tres"
+## The bundles, the baskets and the hidden cache of a land, in a file of its own.
+const CONTAINERS := "res://src/levels/%s/data/%s_containers.json"
 
 static var _file: Dictionary = {}
+## Land -> its containers, read once.
+static var _containers: Dictionary[String, Array] = {}
 
 
 ## The whole table.
@@ -25,6 +29,17 @@ static func land_id(layout_path: String) -> String:
 ## The entry of `land` ("stillmere", ...), empty for a land with no weapons of its own yet.
 static func land(land_id: String) -> Dictionary:
 	return table()["lands"].get(land_id, {})
+
+
+## The containers of `land`, empty where none are placed yet.
+static func containers(land_id: String) -> Array:
+	if not _containers.has(land_id):
+		var path := CONTAINERS % [land_id, land_id]
+		var rows: Array = []
+		if FileAccess.file_exists(path):
+			rows = JSON.parse_string(FileAccess.get_file_as_string(path))["containers"]
+		_containers[land_id] = rows
+	return _containers[land_id]
 
 
 ## The weapon with that id, for example "stillmere_boathook", or null.
@@ -46,7 +61,7 @@ static func scaled(amount: float, rank: int) -> int:
 	return roundi(amount * pow(1.0 + float(table()["scale_per_land"]), rank))
 
 
-## Every weapon id of `land_id` with where it comes from: find, chest, shop or major.
+## Every weapon id of `land_id` with where it comes from: find, chest, cache, shop or major.
 static func sources(land_id: String) -> Dictionary[StringName, String]:
 	var out: Dictionary[StringName, String] = {}
 	var entry := land(land_id)
@@ -56,6 +71,9 @@ static func sources(land_id: String) -> Dictionary[StringName, String]:
 		for key: String in ["weapon", "also"]:
 			if row.has(key):
 				out[StringName(row[key])] = "chest"
+	for row: Dictionary in containers(land_id):
+		if row.has("weapon"):
+			out[StringName(row["weapon"])] = "cache"
 	for row: Dictionary in entry.get("shop", {}).get("goods", []):
 		out[StringName(row["weapon"])] = "major" if row.get("major", false) else "shop"
 	return out
