@@ -96,6 +96,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Pennellate ancorate in lontananza | inventata | scartata | Valerio: non basta pennellare, serve tridimensionalità | [scheda](#pennellate-ancorate-in-lontananza) |
 | Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
 | Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
+| Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
 | HairMesh | trovata | scartata per ora | capelli peggiori di quelli di oggi | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
@@ -612,6 +613,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funzionava:** immagini tonde del sole disegnate a terra e sull'erba dove la chioma ha un varco.
 - **Perché no:** cloud, 25/12/2026: sull'erba fitta diventano puntini, e la vista peggiora rispetto a oggi.
 - **Dove sta:** codice non unito; lo studio è in [ricerche/ombre](ricerche/ombre/README.md).
+
+### Acqua a strati dipinti
+- **Perché era stata proposta:** un video mostra l'acqua di Wind Waker, dipinta con pochi strati di schiuma, leggera per la scheda.
+- **Perché no:** Valerio (25/12/2026): non gli piace, vuole acqua «verosimile e realistica, proseguendo ciò che stavamo già facendo». Mai provata nel gioco.
+- **Che cosa si fa invece:** si prosegue con l'acqua di oggi (`storybook_water.gdshader`, `storybook_brook.gdshader`) e con [Acqua viva](#acqua-viva). Decisione D-068.
+- **Dove sta:** [ricerche/video-youtube](ricerche/video-youtube/README.md), secondo giro.
 
 ### Precisione di calcolo adattiva (VRS)
 - **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.
