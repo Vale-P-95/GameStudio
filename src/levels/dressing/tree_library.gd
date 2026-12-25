@@ -129,7 +129,40 @@ const FLORA_ATLASES: Array[String] = [
 	"scrivenhold_flora",
 ]
 
+## Levels (1, 2) not to take from the model, which has spoiled them (another colour, no flowers,
+## another outline), but to make out of the one before with as many triangles (ThinMesh.matched).
+const REBUILD: Dictionary[String, Array] = {
+	"tree_glasswort_a": [1, 2],
+	"tree_cedar_young_a": [1, 2],
+	"tree_treefern_a": [2],
+	"tree_lily_cream_a": [2],
+	"tree_foxglove_purple_a": [2],
+	"tree_thrift_a": [1, 2],
+	"tree_persimmon_a": [1, 2],
+	"tree_geranium_a": [1, 2],
+	"tree_marigold_a": [1, 2],
+	"tree_hydrangea_a": [1, 2],
+	"tree_starwort_a": [1, 2],
+	"tree_lotus_a": [1, 2],
+	"tree_lichen_coral_a": [1, 2],
+	"tree_iris_a": [1, 2],
+	"tree_wisteria_a": [1, 2],
+	"tree_spiderlily_a": [1, 2],
+	"tree_bellflower_a": [1, 2],
+	"tree_avens_a": [1, 2],
+	"tree_vine_heartleaf_a": [1, 2],
+	"tree_rotlog_coral_a": [1, 2],
+}
+## Pictures of the atlas that the spoiled level 2 of a model has well done: cells of
+## ThinMesh.PICTURES.
+const GOOD_PICTURES: Dictionary[String, Array] = {
+	"tree_thrift_a": [Vector2i(2, 7), Vector2i(3, 7)],  # The flowers.
+	"tree_spiderlily_a": [Vector2i(3, 7), Vector2i(8, 3)],  # Leaves and stems.
+	"tree_bellflower_a": [Vector2i(8, 3)],  # The stems.
+}
+
 static var _meshes: Dictionary[String, Mesh] = {}
+static var _rebuilt: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
 static var _barks: Dictionary = {}
 
@@ -143,15 +176,18 @@ static func level_count() -> int:
 ## live inside it, so one node or one MultiMesh is enough. Null when a file is missing.
 ## While LightInMatter is on, the leaves of a model with a baked CrownField wear crown_leaves.
 ## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
+## "cedar@narrows" is the atlas "cedar" with the bark that land gives to its trees.
 ## One more distance in `ends` than the models need adds a last level, made by ThinMesh.
 static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
 	var lit := LightInMatter.is_on()
+	var land := atlas.get_slice("@", 1) if atlas.contains("@") else ""
 	var key := "%s|%s|%s|%d%s" % [model, atlas, ends, finest, "|lit" if lit else ""]
 	if _meshes.has(key):
 		return _meshes[key]
+	atlas = atlas.get_slice("@", 0)
 	var levels: Array[Mesh] = []
 	for level in range(finest, LEVELS):
-		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
+		var source := _level(model, level)
 		if source == null:
 			return null
 		levels.append(source)
@@ -166,8 +202,8 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 				var paint: ShaderMaterial = null
 				if lit and part == "leaves":
 					paint = _crown_material(model, atlas)
-				if part == "bark" and not bark_of(model).is_empty():
-					paint = bark_material(bark_of(model))
+				if part == "bark" and not bark_of(model, land).is_empty():
+					paint = bark_material(bark_of(model, land))
 				joined.surface_set_material(last, paint if paint != null else material(part, atlas))
 	_meshes[key] = joined
 	return joined
@@ -175,8 +211,20 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 
 ## Triangles of one level of a mesh made by `mesh`; level 0 is the finest.
 static func triangles(model: String, level: int) -> int:
-	var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
+	var source := _level(model, level)
 	return source.get_faces().size() / 3 if source != null else 0
+
+
+## One level of a model, its own or the one that stands in for it (REBUILD).
+static func _level(model: String, level: int) -> Mesh:
+	var own := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
+	if own == null or level not in REBUILD.get(model, []):
+		return own
+	var key := "%s|%d" % [model, level]
+	if not _rebuilt.has(key):
+		var good: Array = GOOD_PICTURES.get(model, []) if level == 2 else []
+		_rebuilt[key] = ThinMesh.matched(_level(model, level - 1), own, level, good)
+	return _rebuilt[key]
 
 
 ## Shared material of a part of the trees that use `atlas`: "leaves", "bark", or "cut" (sawn faces
@@ -209,10 +257,16 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 
 
 ## Name of the bark a model wears ("oak_plains"), "" when it still wears the one of its atlas.
-static func bark_of(model: String) -> String:
+## A land can give its own bark to a model that grows in more than one ("lands" in BARKS_FILE).
+static func bark_of(model: String, land: String = "") -> String:
+	var own: Dictionary = (_bark_facts()["lands"] as Dictionary).get(land, {})
+	return String(own.get(model, (_bark_facts()["models"] as Dictionary).get(model, "")))
+
+
+static func _bark_facts() -> Dictionary:
 	if _barks.is_empty():
 		_barks = JSON.parse_string(FileAccess.get_file_as_string(BARKS_FILE))
-	return String((_barks["models"] as Dictionary).get(model, ""))
+	return _barks
 
 
 ## Shared material of a bark of BARKS_FILE. Moss, lichen and light come from its "look".
@@ -226,7 +280,12 @@ static func bark_material(bark: String) -> ShaderMaterial:
 	paint.set_shader_parameter("bark_tex", load(base + "_albedo.webp"))
 	paint.set_shader_parameter("bark_normal", load(base + "_normal.webp"))
 	paint.set_shader_parameter("moss_tex", load(DIR + "textures/bark/bark_moss.webp"))
-	var look: Dictionary = (_barks["looks"] as Dictionary).get(bark, {})
+	var foot := String((_bark_facts()["feet"] as Dictionary).get(bark, ""))
+	if not foot.is_empty():
+		var old := "%stextures/bark/tree_bark_%s" % [DIR, foot]
+		paint.set_shader_parameter("foot_tex", load(old + "_albedo.webp"))
+		paint.set_shader_parameter("foot_normal", load(old + "_normal.webp"))
+	var look: Dictionary = (_bark_facts()["looks"] as Dictionary).get(bark, {})
 	for value: String in look:
 		var given: Variant = look[value]
 		if given is String:

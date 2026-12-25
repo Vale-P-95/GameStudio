@@ -64,7 +64,7 @@ Regole controllate sul diagramma: si apre con riposo e dialogo (insegnamento); n
 | Zona | Centro | Funzione |
 | --- | --- | --- |
 | Approach / Refuge | (-100, 470) / (-150, 440) | Ingresso, A1 e 5.10, riposo R1 |
-| Timber Yard, villaggio dei boscaioli | (-22, 394), raggio 50 | Hub: Lord Fell, conti, riposo R4, lettura ad alta voce (5.7). Quattro quote: cortile, terrazza a +5 m, anelli e ponti di corda sui cedri |
+| Timber Yard, villaggio dei boscaioli | (-22, 394), raggio 50 | Hub: Lord Fell, conti, riposo R4, lettura ad alta voce (5.7). Quattro quote: cortile, terrazza a +5 m con lo sperone della casa della campana, anelli e ponti di corda sui cedri |
 | Gola del Cedar Run | da (-32, -32) a (30, 92) | Percorso critico su tre quote: fondo con torrente e ritorno, cigli a +15 m con ponte di tronco, ponte di corda in alto |
 | Lower Forest (leshy) | (-190, 250), anello r 120 | Labirinto, storm road |
 | Squonk Glen | (-290, 210) | Radura delle lacrime |
@@ -108,7 +108,9 @@ Viaggio rapido solo tra riposi già letti.
 
 ### 3.1 Refuge e Timber Yard
 - **C02a Refuge**: `a1_refuge`, `c5_rest`. **C02b** appunti sul muro, facoltativo.
-- **Com'è fatto (concept `02-cedar-boscaioli.jpg`)**: cortile di terra battuta con segatura, fuoco, cavalletto da sega e gru; casa dei boscaioli a sinistra, terrazza di roccia con casa della campana e casa con la loggia a destra, casa sull'albero e ponti di corda sopra la strada. La vecchia sala comune non c'è più.
+- **Com'è fatto (concept `02-cedar-boscaioli.jpg`, ricomposto il 25/12/2026)**: si arriva da un dosso da cui si vede tutto il villaggio, poi la strada piega a sinistra del cavalletto e passa fra i due cedri. A sinistra la casa dei boscaioli e le cataste; a destra la terrazza a +5 m, tutta in roccia, con la casa della loggia, lo scivolo e la gru. Uno **sperone** della terrazza porta la **casa alta** (tetto a falde curve, due balconi, finestre accese) accanto al cedro di destra, con la rimessa ai suoi piedi e la scala fra le due. È il segno che si riconosce da lontano. I due cedri del villaggio sono più grandi degli altri (scala 1,35): attorno al tronco, a 16,5 m, hanno un anello di legno con una **casa tonda** girata verso il cortile, e una **scala a chiocciola** che ci sale girando sul davanti. Il ponte basso (10 m) unisce il cedro di sinistra allo sperone, quello alto (16 m) unisce i due anelli dietro la casa. Undici cedri lontani, lo stesso modello girato e scalato, chiudono il cielo dietro al villaggio. In fondo alla strada c'è una seconda casa e, nella foschia, una vedetta su un cedro lontano.
+  - *A che serve ogni pezzo nuovo*: la casa alta è la sede dei boscaioli e domina il cortile; le case tonde sono dormitori lontani dall'umido; il cavalletto grande regge il tronco mentre in due tirano la sega, e la catasta grande aspetta lo scivolo; carretto col telo e barile d'asce portano gli attrezzi al taglio; corde e assi servono allo scivolo e alla rimessa; i barili tengono la resina; il parapetto protegge chi lavora sul ciglio; la vedetta ha lanterna e corno per avvisare quando cade un albero; le lanterne sono legate ai tronchi con cavicchi, mai inchiodate, perché i cedri sono sacri.
+  - *Vincoli*: i cedri giganti hanno radici di 12 m. Vicino a un ciglio si girano o si arretrano (`CEDAR_TURN` in `gen_gorge.py`) finché nessuna radice resta sospesa. Il tronco ferma Wren con un raggio che segue la scala del cedro.
 - **C03a Timber Yard**: hub con Lord Fell (`c5_lord_fell`); **C03b** tavolo del signore, dove si legge ad alta voce (`c5_yard_reading`, PATTO 5.7); **C03d** file di cedri abbattuti (scala di ciò che è in gioco); **C03e** conti dei morti; **C03c** fuoco R4.
 
 ### 3.2 Lower Forest: il labirinto del leshy (5.2)

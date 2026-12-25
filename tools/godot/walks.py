@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Walks every land with walk_check and puts the results in one table.
+"""Walks every land with land_walks and puts the results in one table.
 
 Usage, from the root of the project:
   walks.py <out> [land ...] [--noblend] [--godot "<command>"] [--size 1280x720] [--nojpg]
@@ -70,7 +70,7 @@ def main() -> int:
         command = [
             *asked.godot.split(), "--path", str(asked.project.resolve()),
             "--rendering-method", "forward_plus", "--fixed-fps", "30", "--resolution", asked.size,
-            "res://tools/godot/walk_check.tscn", "--", str(out), land, "all", *words,
+            "res://tools/godot/land_walks.tscn", "--", str(out), land, "all", *words,
         ]
         with (out / "log.txt").open("w") as log:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=False)

@@ -19,6 +19,32 @@ const BEHIND := 0.25
 const MOST_COVER := 1.5
 ## No corner moves by more than this share of the size of the plant to widen its part.
 const MOST_GROWTH := 0.02
+## In the plants of the kit the old parts go while the new ones come, all along the change: the
+## two levels show as much as each other (KIT_COVER), and together they never show more.
+const KIT_SPREAD := 0.75
+## The bodies of a plant of the kit (stones, trunks, pots) change first and at one time, the old
+## one BODY_BEHIND after the new one: a hole in one shows, and so do two together.
+const BODY_BEHIND := 0.12
+## A body has a volume over BODY times its surface to the power of 1.5 (a ball has 0.09, a stick
+## ten times longer than wide 0.04), and counts as large between these shares of the surface.
+const BODY := 0.025
+const LARGE := Vector2(0.04, 0.12)
+## The same two limits for the plants of the kit, matched by what is seen of them; one that
+## shows more than the level before is narrowed, down to LEAST_WIDTH.
+const KIT_COVER := 4.0
+const KIT_GROWTH := 0.035
+const LEAST_WIDTH := 0.5
+## How a plant is looked at to match its levels: sides, lines of sight for each, times the widths
+## are corrected, and size of a pixel one metre away (65 degrees, 1080 lines).
+const SIDES := 3
+const SIGHTS := 900
+const TRIES := 2
+const PIXEL := 0.0007
+## Same as GRADUAL_PIXELS and GRADUAL_WIDEST in the shader.
+const STEM_PIXELS := 1.15
+const STEM_WIDEST := 2.5
+## A material that shows less than this share of the plant is matched by its surface.
+const LITTLE_SEEN := 0.04
 ## Stems thicker than this (radius, m) keep their width: a trunk hides nothing by growing.
 const THIN_STEM := 0.03
 ## A part with more than this share of the triangles is a trunk: the new one is there first and
@@ -26,13 +52,28 @@ const THIN_STEM := 0.03
 const TRUNK_SHARE := 0.25
 ## A part this many times longer than wide thins out like a blade, the others shrink whole.
 const BLADE := 5.0
+## A corner is a tip when the shortest edge of its neighbour, squared, is under this share of
+## its own.
+const TIP := 0.2
 const THICKEST := 0.6
 ## A far level of the kit that covers less than this share of the one before has lost its leaves:
-## it is made again out of that one (ThinMesh).
-const BARE := 0.5
+## it is made again out of that one (_fewer_parts).
+const BARE := 0.45
 ## A list the importer simplified is kept while it covers this share of the surface: the others
 ## drop whole leaves, for a cell of plants at once.
 const SAME := 0.92
+## Share of the triangles that stays when a level is made again, and out of a level lighter than
+## LIGHT (triangles). They are chosen colour by colour: a cell of the atlas, COLOURS a side.
+const KEPT := 0.33
+const KEPT_OF_LIGHT := 0.48
+const LIGHT := 1000
+const COLOURS := 16.0
+## A small body of at least this many triangles (a fruit, a bud) becomes one with eight faces when
+## it is as round as a ball: its box at most BALL_LONG times longer than wide, and its surface
+## over BALL_FULL of the square of the diagonal of that box (a ball has 1.05, a leaf under 0.5).
+const BALL := 16
+const BALL_LONG := 2.0
+const BALL_FULL := 0.6
 const GOLDEN := 0.618034
 const FORMAT := (
 	(Mesh.ARRAY_CUSTOM_RGBA_HALF << Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT)
@@ -114,6 +155,12 @@ const PLANTED: Array[String] = [
 	"mountain_tea_bed",
 	"mountain_wild_bank",
 	"mushroom_cluster",
+	"forest_moss_door",
+	"forest_glow_caps",
+	"forest_bracket_chunk",
+	"forest_moss_mound",
+	"forest_nurse_log",
+	"forest_flora_outcrop",
 	"coast_garden_beds",
 	"hold_bed_a",
 	"hold_bed_b",
@@ -123,6 +170,8 @@ const PLANTED: Array[String] = [
 const BLADE_SHADER := "res://assets/art/shaders/kit_blades.gdshader"
 
 static var _kit: Dictionary[String, Mesh] = {}
+static var _sources: Dictionary[String, Mesh] = {}
+static var _widths: Dictionary[String, Dictionary] = {}
 static var _blades: Dictionary[BaseMaterial3D, ShaderMaterial] = {}
 
 
@@ -174,7 +223,10 @@ static func cover(whole: float, own: float) -> float:
 ## Adds the data to `arrays`, one level of a model. `span`: distances (m) where this level takes
 ## over from the one before and gives way to the next, 0 for none. `kind`: see CUSTOM2.w in the
 ## shader. `round`: the parts are stems with a body (bark), not blades and leaves.
-static func dress(arrays: Array, span: Vector2, kind: float, wider: float, round: bool) -> void:
+## `even`: a level of the kit, with the limits and the pace of those (KIT_GROWTH, KIT_SPREAD).
+static func dress(
+	arrays: Array, span: Vector2, kind: float, wider: float, round: bool, even := false
+) -> void:
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var part := PackedInt32Array()
@@ -185,14 +237,17 @@ static func dress(arrays: Array, span: Vector2, kind: float, wider: float, round
 		if round
 		else _across(points, index, part, weight.size())
 	)
-	var most := MOST_GROWTH * _size_of(points)
+	var most := (KIT_GROWTH if even else MOST_GROWTH) * _size_of(points)
+	var spread := KIT_SPREAD if even else SPREAD
+	var behind := 0.0 if even else BEHIND
+	var bodies := _bodies(arrays) if even else PackedFloat32Array()
 	var ways := PackedByteArray()
 	var spans := PackedByteArray()
 	ways.resize(points.size() * 8)
 	spans.resize(points.size() * 4)
 	for v in points.size():
 		var way := inward[v]
-		if wider > 1.0 and (not round or way.length() < THIN_STEM):
+		if wider != 1.0 and (not round or way.length() < THIN_STEM):
 			var grown := minf(wider, 1.0 + most / maxf(way.length(), 1e-5))
 			points[v] -= way * (grown - 1.0)
 			way *= grown
@@ -203,10 +258,13 @@ static func dress(arrays: Array, span: Vector2, kind: float, wider: float, round
 		var own := maxi(part[v], 0)
 		var turn := fposmod(own * GOLDEN, 1.0)
 		var trunk := part[v] >= 0 and weight[own] * 3 > index.size() * TRUNK_SHARE
+		var body := 1.0 if trunk else bodies[v] if even else 0.0
 		if span.x > 0.0:
-			spans.encode_half(v * 4, moment(span.x, 0.0 if trunk else turn * SPREAD))
+			spans.encode_half(v * 4, moment(span.x, turn * (1.0 - body) * spread))
 		if span.y > 0.0:
-			spans.encode_half(v * 4 + 2, moment(span.y, (1.0 if trunk else turn) * SPREAD + BEHIND))
+			var gone := turn * spread + behind
+			gone = lerpf(gone, BODY_BEHIND if even else spread + behind, body)
+			spans.encode_half(v * 4 + 2, moment(span.y, gone))
 	arrays[Mesh.ARRAY_VERTEX] = points
 	arrays[Mesh.ARRAY_CUSTOM2] = ways
 	arrays[Mesh.ARRAY_CUSTOM3] = spans
@@ -276,7 +334,8 @@ static func _across(
 	high.resize(parts)
 	low.fill(Vector3.INF)
 	high.fill(-Vector3.INF)
-	# Width of a part: the mean of the shortest edges of its corners.
+	# Width of a part: the mean of the shortest edges of its corners, but for those of a tip: its
+	# edges are as long as the blade, and a blade of one triangle would never count as one.
 	var width := PackedFloat32Array()
 	var corners := PackedInt32Array()
 	width.resize(parts)
@@ -287,8 +346,9 @@ static func _across(
 			continue
 		low[own] = low[own].min(points[v])
 		high[own] = high[own].max(points[v])
-		width[own] += sqrt(nearest[v])
-		corners[own] += 1
+		if nearest[other[v]] > TIP * nearest[v]:
+			width[own] += sqrt(nearest[v])
+			corners[own] += 1
 	var ways := PackedVector3Array()
 	ways.resize(points.size())
 	for v in points.size():
@@ -297,7 +357,7 @@ static func _across(
 			continue
 		if (high[own] - low[own]).length() * corners[own] < BLADE * width[own]:
 			ways[v] = (low[own] + high[own]) * 0.5 - points[v]
-		elif nearest[other[v]] > 0.2 * nearest[v]:
+		elif nearest[other[v]] > TIP * nearest[v]:
 			ways[v] = (points[other[v]] - points[v]) * 0.5
 	return ways
 
@@ -341,16 +401,15 @@ static func kit_mesh(
 	var span := Vector2(
 		float(steps[level - 1]) if level > 0 else 0.0, float(steps[level]) if level < 2 else 0.0
 	)
+	var widths := _matching_widths(piece, level, steps, rebuild, source)
 	if tint != Color.WHITE:
 		source = LandDressing.tinted(source, tint)
-	var whole := _areas(KitLibrary.mesh(piece, 0))
-	var own := _areas(source)
 	var made := ArrayMesh.new()
 	for i in source.get_surface_count():
 		var arrays := source.surface_get_arrays(i)
 		var paint := source.surface_get_material(i)
 		var label := paint.resource_name if paint != null else ""
-		dress(arrays, span, 0.0, cover(whole.get(label, 0.0), own[label]), false)
+		dress(arrays, span, 0.0, widths.get(label, 1.0), false, true)
 		var kept: int = source.surface_get_format(i) & LevelMeshes.KEPT_FORMAT
 		made.add_surface_from_arrays(
 			Mesh.PRIMITIVE_TRIANGLES, arrays, [], _lods_of(source, i), kept | FORMAT
@@ -360,16 +419,287 @@ static func kit_mesh(
 	return made
 
 
+## How much the parts of a far level are widened, by the name of their material, to show as much
+## as the level before does where the one gives way to the other.
+static func _matching_widths(
+	piece: String, level: int, steps: Array, rebuild: Array, source: Mesh
+) -> Dictionary:
+	if level == 0:
+		return {}
+	var key := "%s|%d|%s|%s" % [piece, level, steps, rebuild]
+	if _widths.has(key):
+		return _widths[key]
+	var before := kit_mesh(piece, level - 1, steps, Color.WHITE, rebuild)
+	var box := before.get_aabb().merge(source.get_aabb())
+	var pixel := float(steps[level - 1]) * PIXEL
+	var aim := _seen(_parts_of(before), {}, box, pixel)
+	var whole := _areas(before)
+	var own := _areas(source)
+	var parts := _parts_of(source)
+	var widths := {}
+	var all := _sum(aim)
+	for label: String in own:
+		widths[label] = clampf(whole.get(label, 0.0) / own[label], 1.0, MOST_COVER)
+	for i in TRIES:
+		var now := _seen(parts, widths, box, pixel)
+		for label: String in now:
+			if aim.get(label, 0.0) > LITTLE_SEEN * all:
+				var next: float = widths[label] * aim[label] / maxf(now[label], 1.0)
+				widths[label] = clampf(next, LEAST_WIDTH, KIT_COVER)
+	_widths[key] = widths
+	return widths
+
+
+## The surfaces of a mesh as _seen needs them: [material, corners, ways to the middle, indices].
+static func _parts_of(mesh: Mesh) -> Array[Array]:
+	var parts: Array[Array] = []
+	for i in mesh.get_surface_count():
+		var arrays := mesh.surface_get_arrays(i)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var ways := PackedVector3Array()
+		if arrays[Mesh.ARRAY_CUSTOM2] is PackedByteArray:
+			# A level that is made already: it has them.
+			var bytes: PackedByteArray = arrays[Mesh.ARRAY_CUSTOM2]
+			ways.resize(points.size())
+			for v in points.size():
+				ways[v] = Vector3(
+					bytes.decode_half(v * 8),
+					bytes.decode_half(v * 8 + 2),
+					bytes.decode_half(v * 8 + 4)
+				)
+		else:
+			var part := PackedInt32Array()
+			var weight := PackedInt32Array()
+			_part_of(index, points.size(), part, weight)
+			ways = _across(points, index, part, weight.size())
+		var paint := mesh.surface_get_material(i)
+		var label := paint.resource_name if paint != null else ""
+		parts.append([label, points, ways, index])
+	return parts
+
+
+## How many lines of sight, from SIDES sides, end on each material of a plant whose parts are
+## widened by `widths`. As in the shader, a stem is never thinner than `pixel` (m) allows.
+static func _seen(
+	parts: Array[Array], widths: Dictionary, box: AABB, pixel: float
+) -> Dictionary[String, float]:
+	var most := KIT_GROWTH * box.size.length()
+	var faces := PackedVector3Array()
+	var owners := PackedStringArray()
+	var ends := PackedInt32Array()
+	for part in parts:
+		var points: PackedVector3Array = part[1].duplicate()
+		var ways: PackedVector3Array = part[2]
+		var wider: float = widths.get(part[0], 1.0)
+		for v in points.size():
+			var half := ways[v].length()
+			if half > 1e-5:
+				var grown := minf(wider, 1.0 + most / half)
+				grown *= clampf(STEM_PIXELS * pixel / (2.0 * half * grown), 1.0, STEM_WIDEST)
+				points[v] -= ways[v] * (grown - 1.0)
+		for v: int in part[3]:
+			faces.append(points[v])
+		owners.append(part[0])
+		ends.append(faces.size() / 3)
+	var body := TriangleMesh.new()
+	body.create_from_faces(faces)
+	var found: Dictionary[String, float] = {}
+	var reach := box.size.length()
+	var side := ceili(sqrt(SIGHTS))
+	for turn in SIDES:
+		var ahead := Vector3.FORWARD.rotated(Vector3.UP, PI * turn / SIDES)
+		var right := ahead.cross(Vector3.UP)
+		var wide := absf(right.x) * box.size.x + absf(right.z) * box.size.z
+		for i in SIGHTS:
+			var across := (i % side + fposmod(i / side * GOLDEN, 1.0)) / side - 0.5
+			var up := (i / side + 0.5) / side - 0.5
+			var from := box.get_center() + right * across * wide + Vector3.UP * up * box.size.y
+			var hit := body.intersect_ray(from - ahead * reach, ahead)
+			if not hit.is_empty():
+				var owner := owners[ends.bsearch(int(hit["face_index"]), false)]
+				found[owner] = found.get(owner, 0.0) + 1.0
+	return found
+
+
 static func _kit_source(piece: String, level: int, rebuild: Array) -> Mesh:
 	var source := KitLibrary.mesh(piece, level)
 	if level == 0 or source == null:
 		return source
+	var key := "%s|%d|%s" % [piece, level, rebuild]
+	if _sources.has(key):
+		return _sources[key]
 	var closer := _kit_source(piece, level - 1, rebuild)
 	# JSON gives the numbers as floats.
 	var spoiled := rebuild.any(func(which: float) -> bool: return int(which) == level)
 	if spoiled or level == 2 and _sum(_areas(source)) < BARE * _sum(_areas(closer)):
-		return ThinMesh.of(closer, true)
+		source = _fewer_parts(closer)
+	_sources[key] = source
 	return source
+
+
+## A lighter copy of `source`: some parts of each colour of the atlas stay, the largest among
+## their neighbours, so the flowers stay and nothing grows out of the plant. What the others
+## covered comes back with the widths (_matching_widths). Stones and pots stay whole.
+static func _fewer_parts(source: Mesh) -> ArrayMesh:
+	var thin := ArrayMesh.new()
+	var wide := source.get_aabb().size.length() * ThinMesh.WIDE
+	var triangles := _triangles(source)
+	var share := KEPT_OF_LIGHT if triangles < LIGHT else KEPT
+	for i in source.get_surface_count():
+		var arrays := source.surface_get_arrays(i)
+		var budget: float = share * arrays[Mesh.ARRAY_INDEX].size()
+		_plain_balls(arrays)
+		var kept := PackedInt32Array()
+		var colours: Dictionary[Vector2i, Array] = {}
+		var loose := 0
+		for part in ThinMesh.blades(arrays):
+			var look := _look_of(arrays, part)
+			if look[1] > wide and look[0] > ThinMesh.SOLID * look[1] * look[1]:
+				kept.append_array(part)
+				continue
+			if not colours.has(look[2]):
+				colours[look[2]] = []
+			colours[look[2]].append([part, look[0]])
+			loose += part.size()
+		var left := clampf((budget - kept.size()) / maxf(loose, 1.0), 0.0, 1.0)
+		var owed := 0.0
+		for colour in colours:
+			owed = _keep_largest(colours[colour], left, owed, kept)
+		if kept.is_empty():
+			continue
+		arrays[Mesh.ARRAY_INDEX] = kept
+		var format: int = source.surface_get_format(i) & LevelMeshes.KEPT_FORMAT
+		thin.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, format)
+		thin.surface_set_material(thin.get_surface_count() - 1, source.surface_get_material(i))
+	return thin
+
+
+## The indices of a surface with one vertex for each place: the faces of a body do not share
+## vertices in the models of the kit, and the places of the corners tell which belong together.
+static func _joined(points: PackedVector3Array, index: PackedInt32Array) -> PackedInt32Array:
+	var places: Dictionary[Vector3i, int] = {}
+	var joined := index.duplicate()
+	for i in index.size():
+		var place := Vector3i((points[index[i]] * 2000.0).round())
+		joined[i] = places.get_or_add(place, index[i])
+	return joined
+
+
+## For each vertex how much its part is a large body (0 to 1): see BODY and LARGE.
+static func _bodies(arrays: Array) -> PackedFloat32Array:
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var joined := _joined(points, index)
+	var whole := arrays.duplicate()
+	whole[Mesh.ARRAY_INDEX] = joined
+	var share: Dictionary[int, float] = {}
+	var all := area(arrays)
+	for part in ThinMesh.blades(whole):
+		var middle := Vector3.ZERO
+		for v in part:
+			middle += points[v] / part.size()
+		var skin := 0.0
+		var volume := 0.0
+		for t in range(0, part.size(), 3):
+			var a := points[part[t]] - middle
+			var b := points[part[t + 1]] - middle
+			var c := points[part[t + 2]] - middle
+			skin += (b - a).cross(c - a).length() * 0.5
+			volume += a.dot(b.cross(c)) / 6.0
+		var large := 0.0
+		if absf(volume) > BODY * pow(skin, 1.5):
+			large = smoothstep(LARGE.x, LARGE.y, skin / all)
+		for v in part:
+			share[v] = large
+	var bodies := PackedFloat32Array()
+	bodies.resize(points.size())
+	for i in index.size():
+		bodies[index[i]] = share[joined[i]]
+	return bodies
+
+
+## Gives the balls of a surface eight faces, between the six corners farthest out.
+static func _plain_balls(arrays: Array) -> void:
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var joined := _joined(points, index)
+	var simple := PackedInt32Array()
+	var taken: Dictionary[int, bool] = {}
+	var whole := arrays.duplicate()
+	whole[Mesh.ARRAY_INDEX] = joined
+	for part in ThinMesh.blades(whole):
+		if part.size() < BALL * 3:
+			continue
+		var ends := PackedInt32Array([part[0], part[0], part[0], part[0], part[0], part[0]])
+		for v in part:
+			for axis in 3:
+				if points[v][axis] > points[ends[axis]][axis]:
+					ends[axis] = v
+				if points[v][axis] < points[ends[axis + 3]][axis]:
+					ends[axis + 3] = v
+		var box := Vector3.ZERO
+		for axis in 3:
+			box[axis] = points[ends[axis]][axis] - points[ends[axis + 3]][axis]
+		var look := _look_of(arrays, part)
+		var long := box[box.max_axis_index()] > BALL_LONG * box[box.min_axis_index()]
+		if long or look[0] < BALL_FULL * look[1] * look[1]:
+			continue
+		for v in part:
+			taken[v] = true
+		for face in 8:
+			var x := ends[0 if face & 1 else 3]
+			var y := ends[1 if face & 2 else 4]
+			var z := ends[2 if face & 4 else 5]
+			# Engine faces turn clockwise.
+			var turned := (face & 1) + (face >> 1 & 1) + (face >> 2 & 1)
+			simple.append_array([x, y, z] if turned % 2 == 0 else [x, z, y])
+	if taken.is_empty():
+		return
+	for t in range(0, index.size(), 3):
+		if not taken.has(joined[t]):
+			simple.append_array(index.slice(t, t + 3))
+	arrays[Mesh.ARRAY_INDEX] = simple
+
+
+## Of a part of a surface: its square metres, the diagonal of its box and its cell of the atlas.
+static func _look_of(arrays: Array, part: PackedInt32Array) -> Array:
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var box := AABB(points[part[0]], Vector3.ZERO)
+	var middle := Vector2.ZERO
+	var skin := 0.0
+	for t in range(0, part.size(), 3):
+		var a := points[part[t]]
+		var b := points[part[t + 1]]
+		var c := points[part[t + 2]]
+		box = box.expand(a).expand(b).expand(c)
+		skin += (b - a).cross(c - a).length() * 0.5
+		middle += uvs[part[t]] * 3.0 / part.size()
+	return [skin, box.size.length(), Vector2i(middle * COLOURS)]
+
+
+## Adds to `kept` a `share` of the triangles of `parts` ([indices, square metres], neighbours in
+## a row): out of each run the largest. `owed`: indices left over from the colour before; returns
+## those left for the next.
+static func _keep_largest(parts: Array, share: float, owed: float, kept: PackedInt32Array) -> float:
+	var best := []
+	for part: Array in parts:
+		owed += part[0].size() * share
+		if best.is_empty() or part[1] > best[1]:
+			best = part
+		if owed >= best[0].size() * 0.5:
+			kept.append_array(best[0])
+			owed -= best[0].size()
+			best = []
+	return owed
+
+
+static func _triangles(mesh: Mesh) -> int:
+	var sum := 0
+	for i in mesh.get_surface_count():
+		sum += mesh.surface_get_arrays(i)[Mesh.ARRAY_INDEX].size() / 3
+	return sum
 
 
 ## Square metres of the surfaces of a mesh, by the name of their material.

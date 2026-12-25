@@ -421,6 +421,7 @@ func _add_far_cells() -> void:
 		wide.multimesh = multi
 		_set_visibility(wide, info)
 		wide.visibility_range_begin = MERGE_FROM
+		wide.set_meta(DrawDistance.WIDE_CELL, true)
 		if not info.get("far_shadow", true):
 			wide.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(wide)
@@ -476,7 +477,8 @@ func _add_collider(body: StaticBody3D, kind: String, at: Transform3D) -> void:
 		collider.transform = at
 	elif info["collide"] == "trunk":
 		var trunk := CylinderShape3D.new()
-		trunk.radius = size.x * 0.5
+		var grown := at.basis.get_scale().y
+		trunk.radius = size.x * 0.5 * grown
 		trunk.height = size.y
 		collider.shape = trunk
 		collider.position = at.origin + Vector3(0.0, size.y * 0.5 - 1.0, 0.0)

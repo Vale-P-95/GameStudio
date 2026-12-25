@@ -21,7 +21,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Rilievo vero: pietre ritagliate | adattata | in uso | muri e fontana delle Pianure senza cuscini gonfi | [scheda](#pietre-ritagliate-una-per-una) |
 | Rilievo vero: suolo | adattata | spenta | cambia a colpo d'occhio; manca la misura sul PC | [scheda](#rilievo-vero-delle-superfici) |
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
-| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 28 ricette, 20 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
+| Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
+| Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
+| Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
+| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 29 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -48,6 +51,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Ombra del sole con metà letture | adattata | in uso | 0,6-1,4 ms in meno sul PC | [scheda](#ombra-del-sole-con-metà-letture) |
 | Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
 | Stesso punto di misura per i dettagli | inventata | in uso | le case non spariscono correndo | [scheda](#stesso-punto-di-misura-per-i-livelli-di-dettaglio) |
+| Cambio in dissolvenza fra modello vicino e lontano | inventata | in uso | case, rocce, oggetti e persone non cambiano più modello in un fotogramma | [scheda](#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) |
 | Passaggio graduale tra i modelli delle piante | inventata | in uso | i cespugli non cambiano più forma di colpo | [scheda](#passaggio-graduale-tra-i-modelli-delle-piante) |
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
@@ -84,6 +88,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 93 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 
 ### Strumenti di misura e controllo
@@ -92,12 +97,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 |---|---|---|---|---|
 | Sonda del borgo | inventata | in uso | dice quale parte pesa | [scheda](#sonda-del-borgo) |
 | Mappa dei costi | inventata | in uso | stessa misura per ogni terra | [scheda](#mappa-dei-costi) |
+| Laboratorio della luce | inventata | in uso | prova luce e colori di una terra senza ricaricarla | [scheda](#laboratorio-della-luce) |
 | Lente dei costi | inventata | in uso | trova gli oggetti sprecati | [scheda](#lente-dei-costi) |
 | Camminata anti pop-in | inventata | in uso | ha trovato uno scatto ogni 0,4 s | [scheda](#camminata-anti-pop-in-popin_walk) |
 | Camminata che trova i cambi improvvisi, banco delle piante | inventata | in uso | ha indicato da sola il cespuglio segnalato da Valerio | [scheda](#passaggio-graduale-tra-i-modelli-delle-piante) |
 | Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
 | Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
+| Controllo delle radici sospese | inventata | in uso | ha trovato 8 cedri giganti con radici in aria | [scheda](#controllo-delle-radici-sospese) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 ### Scartate: non rifarle senza un motivo nuovo
@@ -108,6 +115,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
 | Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
 | Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
+| Luce morbida cotta nei modelli | trovata | scartata | su paesano e casa la differenza quasi non si vede | [scheda](#luce-morbida-cotta-nei-modelli) |
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
 | HairMesh | trovata | scartata per ora | capelli peggiori di quelli di oggi | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
@@ -172,15 +180,27 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** vale solo per chi lo chiama.
 - **Dove sta:** `src/levels/dressing/lod_bounds.gd`.
 
+### Cambio in dissolvenza fra modello vicino e lontano
+- **Origine:** inventata.
+- **Stato:** in uso in tutte le terre, per tutto ciò che non è pianta.
+- **Problema:** case, rocce, oggetti e persone passavano dal modello vicino a quello lontano in un solo fotogramma. La sfumatura di Godot dipende dalla distanza: chi si ferma sul confine la vede a metà, e tiene sempre accesi materiali più costosi.
+- **Come funziona:** `LevelBlend` segue la distanza di ogni coppia di modelli. Al confine li mostra insieme per 0,45-1,2 secondi, più a lungo quanto più la cosa è grande sullo schermo: i punti che uno lascia sono quelli che l'altro prende. Solo in quel momento i due modelli indossano una copia della loro vernice che sa sfumare; prima e dopo hanno quella normale, senza costo. Le copie si preparano durante il caricamento, per non fermare il gioco al primo cambio. Il modello vicino torna via un poco più lontano di dove è arrivato (fino al 5%), così chi cammina sul confine non lo fa cambiare avanti e indietro.
+- **Come si usa:** un nodo `LevelBlend` nella terra; trova da solo le coppie. Una cosa che non può ritirarsi in altro modo ci entra con `LevelBlend.end_at(nodo, distanza)`. Regole per i gruppi in [tech/pop-in.md](tech/pop-in.md).
+- **Controlli:** `python3 tools/godot/walks.py <cartella> [terra]` cammina, corre e gira in ogni terra e segnala i fotogrammi in cui una zona cambia di colpo, con triangoli, oggetti disegnati e memoria video; `--compare prima dopo` mette a fianco due versioni. `tools/godot/level_check.tscn -- <terra> <cartella>` fotografa ogni coppia di modelli alla distanza del cambio e ogni vernice a metà cambio.
+- **Misurato:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; 164 cambi in 15 secondi senza fermi legati ai cambi. Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
+- **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo.
+- **Attenzioni:** i punti si scartano alla fine dello shader, altrimenti quelli accanto leggono le immagini alla grandezza sbagliata; un'immagine passata allo shader con il solo numero (`RID`) la conosce soltanto il renderer, e va chiesta a lui.
+- **Dove sta:** `src/rendering/level_blend.gd`, `src/rendering/twin_code.gd`; test `tests/unit/rendering/test_level_blend.gd`.
+
 ### Passaggio graduale tra i modelli delle piante
 - **Origine:** inventata.
 - **Stato:** in uso in tutte le terre.
-- **Problema:** ogni pianta ha tre modelli, da quello pieno a quello leggero, e il cambio avveniva in un solo fotogramma. Il modello lontano copriva dal 20 al 70% in meno, quindi il cespuglio cambiava forma e densità (E-154).
+- **Problema:** ogni pianta ha tre modelli, da quello pieno a quello leggero, e il cambio avveniva in un solo fotogramma. Il modello lontano copriva dal 20 al 70% in meno, quindi il cespuglio cambiava forma e densità (E-162).
 - **Come funziona:** ogni vertice porta scritto dove sta il centro del suo stelo e a quale distanza lo stelo nasce e muore. Tra 0,84 e 1,09 volte la distanza del cambio, gli steli del modello pieno si assottigliano fino a zero mentre crescono quelli del modello leggero, uno alla volta. Il motore cambia modello solo alla fine, quando ciò che toglie è già invisibile. I modelli lontani hanno foglie e steli più larghi, per coprire quanto quello pieno, e nessuno stelo scende sotto un punto dello schermo.
 - **Come si usa:** agisce da sola su cespugli, alberi ed erba sparsa. Un pezzo del kit è trattato da pianta se una parola del suo nome sta in `GradualLevels.PLANTS`. Uno shader nuovo per piante deve chiamare `gradual(...)` all'inizio di `vertex()`, altrimenti il pezzo torna al cambio di colpo. Se il modello lontano è troppo diverso, `"rebuild": [1, 2]` nel catalogo lo rifà diradando quello precedente.
-- **Controlli:** `tools/godot/walk_check.tscn` cammina in una terra e segnala i fotogrammi in cui una zona dell'immagine cambia di colpo; `tools/godot/gradual_stage.tscn` misura copertura e tono di ogni pianta mentre la telecamera si avvicina.
-- **Misurato:** cloud, camminata nelle Pianure di 90 fotogrammi: al fotogramma del salto segnalato le zone cambiate di colpo passano da 8 a 0; quelle che restano nella camminata sono pali in primo piano e muri a secco. Banco: Banco, copertura che cambia fra un passo e il successivo: alberello potato di Scrivenhold da 43 a 6%, salice del Floe da 34 a 16%, fiori di brina da 55 a 19%, lavanda di Narrows da 43 a 30%. Triangoli nella stessa vista: da 3,86 a 4,37 milioni (+13%), perché attorno al cambio si disegnano due modelli e sono spente le semplificazioni automatiche che toglievano foglie.
-- **Limiti:** durante il passaggio si disegnano due modelli insieme. Millisecondi sul PC non misurati. Il modello vicino di `forest_sword_fern_giant` ha pochissime foglie rispetto a quello medio e va esportato di nuovo. Persico, salicornia e bocca di leone cambiano ancora un po' di colore o altezza, senza salti.
+- **Controlli:** `tools/godot/walk_check.tscn` cammina, corre e gira la telecamera in una terra e salva i fotogrammi; `python3 tools/godot/walk_jumps.py` cerca ogni zona dell'immagine dove si è spostata nel fotogramma prima e dopo, e segnala solo ciò che cambia davvero di colpo (senza inseguire le zone, in corsa segnalava ogni oggetto vicino); `tools/godot/gradual_stage.tscn` misura copertura e tono di ogni pianta mentre la telecamera si avvicina.
+- **Misurato:** cloud, camminata nelle Pianure di 90 fotogrammi: al fotogramma del salto segnalato le zone cambiate di colpo passano da 8 a 0; quelle che restano nella camminata sono pali in primo piano e muri a secco. Banco, copertura che cambia fra un passo e il successivo: alberello potato di Scrivenhold da 43 a 6%, salice del Floe da 34 a 16%, fiori di brina da 55 a 19%, lavanda di Narrows da 43 a 13%, felce gigante da 19 a 8%, salicornia da 17 a 10%. Triangoli nella stessa vista: da 3,86 a 4,37 milioni (+13%), perché attorno al cambio si disegnano due modelli e sono spente le semplificazioni automatiche che toglievano foglie.
+- **Limiti:** durante il passaggio si disegnano due modelli insieme. Millisecondi sul PC non misurati. Il modello vicino di `forest_sword_fern_giant` ha pochissime foglie rispetto a quello medio e va esportato di nuovo. Restano sopra il 15% di cambio bambù b, iris del kit, `feather_grass_a`, ranuncolo d'acqua, ninfea e giglio crema. I modelli rifatti allungano di qualche secondo il caricamento: le larghezze si potrebbero salvare su file.
 - **Dove sta:** `src/levels/dressing/gradual_levels.gd`, `lod_mesh.gd`, `thin_mesh.gd`, `assets/art/shaders/gradual.gdshaderinc`; test `tests/unit/levels/test_gradual_levels.gd`.
 
 ### Effetti preparati in caricamento
@@ -246,6 +266,33 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** 68 materiali controllati solo su tavole piatte. Un materiale nuovo sostituisce il vecchio, non si aggiunge.
 - **Dove sta:** [README della libreria](../assets/art/environments/library3d/README.md), PR 733.
 
+### Tavolozza della terra
+- **Stato:** in uso; valori propri di ogni terra. Costo sul PC da misurare.
+- **Problema:** nelle tavole le ombre sono brune o blu profonde e i toni medi scuri; nel gioco erano viola e slavate.
+- **Come funziona:** una tabella 3D di colori (33 per lato) che il passaggio finale di Godot legge una volta per punto. Si calcola in OKLab, dove cambiare la luminosità non cambia la tinta: contrasto sopra e sotto un perno, viola delle ombre verso il bruno, azzurri più pieni. Di notte svanisce in 9 gradini.
+- **Come si usa:** blocco `grade` in `day_cycle` nel file dei preset di luce della terra; `--no-land-grade` la spegne per confrontare. I valori si provano con il [laboratorio della luce](#laboratorio-della-luce).
+- **Misurato:** cloud: circa 1 MB di memoria video a terra. Test in `tests/unit/rendering/test_land_grade.gd`.
+- **Limiti:** cambia tutta l'immagine, quindi corregge la tinta ma non può inventare una luce che manca. Non è il filtro abbandonato con D-050: niente grana, carta o vignetta. Fiori e stoffe viola restano viola.
+- **Dove sta:** `src/rendering/land_grade.gd`, `src/levels/atmosphere/day_night_cycle.gd`.
+
+### Luce d'ombra dal cielo dipinto
+- **Stato:** in uso nelle terre che la chiedono. Costo sul PC da misurare.
+- **Problema:** l'ombra aveva un colore solo, viola, uguale da ogni lato.
+- **Come funziona:** la luce ambiente viene in parte dal cielo già dipinto: chi guarda in su prende l'azzurro, chi guarda in giù il colore del suolo (`ground`), come un rimbalzo caldo.
+- **Come si usa:** `sky_light` (0-1), `ground_drop` e `ground` per ora, nei preset di luce.
+- **Limiti:** non sa se qualcosa copre il cielo: per quello c'è la PR 720, che si può sommare.
+- **Attenzione ai colori opposti:** un orizzonte arancio sotto un cielo blu dà malva anche in alto, e la neve lo prende. Al Floe l'orizzonte è grigio caldo e l'oro sta solo nell'alone del sole.
+- **Foschia blu su tronchi rossi:** dà viola e rosa. A Cedar Deep la foschia è grigio-azzurra (#4A707A di giorno) e si chiude già a 100 m: il colore dei cedri lontani scende da 0,10 a 0,03 di croma OKLab (tavola 0,02). Una foschia più verde toglie ancora viola ma porta tutto al turchese. Accorciando la distanza va abbassata la densità di notte, o il buio si schiarisce.
+- **Prima il verso del sole, poi i colori:** a Cedar Deep la tavola è in controluce. Girare il percorso del sole dietro il villaggio (`sun_turn` 115, `noon_elevation` 40) ha avvicinato luce e contrasto più di ogni tinta.
+- **Dove sta:** `src/levels/atmosphere/`, `assets/art/shaders/storybook_sky.gdshader`.
+
+### Sfumature senza bande
+- **Stato:** in uso. Costo sul PC da misurare (la guida di Godot lo dà per molto piccolo).
+- **Problema:** su foschia, neve e acqua le sfumature lente possono mostrare gradini di colore.
+- **Come funziona:** `rendering/anti_aliasing/quality/use_debanding`: un rumore sotto la soglia visibile, aggiunto dopo la tavolozza della terra, nello stesso passaggio.
+- **Misurato:** cloud: il cielo ingrandito non mostrava bande nemmeno prima, perché il suo shader ha già la correzione propria.
+- **Dove sta:** `project.godot`.
+
 ### Superfici proprie di Stillmere
 - **Stato:** in uso (PR 654).
 - **Problema:** gli edifici di Stillmere usavano le texture del villaggio delle Pianure.
@@ -257,12 +304,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Cortecce con rilievo inciso nel tronco
 - **Origine:** adattata
-- **Stato:** in uso su tutti gli alberi di `trees/`; restano gli alberi unici del kit dei villaggi.
+- **Stato:** in uso su tutti gli alberi di `trees/` e sui tre alberi del kit dei villaggi messi più spesso.
 - **Problema:** cortecce piatte a linee ondulate, tronchi lisci come tubi, muschio a macchie verdi.
-- **Come funziona:** uno script costruisce in metri placche, strisce o pelli, e usa scansioni libere solo come grana. La stessa altezza sposta la superficie del tronco; Blender poi mette i triangoli dove ci sono gli spigoli. Il muschio è fatto di cuscini che partono dai solchi. Dove un ramo nasce dal tronco, le due superfici diventano una pelle sola (minimo morbido delle distanze), con la stessa luce: niente taglio netto.
+- **Come funziona:** uno script costruisce in metri placche, strisce o pelli, e usa scansioni libere solo come grana. La stessa altezza sposta la superficie del tronco; Blender poi mette i triangoli dove ci sono gli spigoli. Il muschio è fatto di cuscini che partono dai solchi. Dove un ramo nasce dal tronco, le due superfici diventano una pelle sola (minimo morbido delle distanze), con la stessa luce: niente taglio netto. Brina e sale si posano sul lato del vento; la stessa forma cambia colore da una terra all'altra.
 - **Come si usa:** [tools/art/bark/README.md](../tools/art/bark/README.md); quale corteccia per quale terra in [design/art/cortecce-per-terra.md](../design/art/cortecce-per-terra.md).
 - **Misurato (cloud, 25/12/2026):** corteccia del primo livello dei tronchi da 5.000-17.200 a 9.700-44.900 triangoli; ceppi, tronchi caduti e radici da 400-1.900 a 6.600-10.100; gli altri livelli non crescono. Calcolati: 22 MB di memoria video per corteccia grande (2048×4096), 5,6 MB per quelle da 1024×2048, 1,4 MB per il muschio comune. Millisecondi sul PC non misurati.
 - **Limiti:** il rilievo vero c'è solo sul tronco e solo entro 28 metri; i rami hanno la sola texture. Gli export non portano tangenti: le calcola Godot all'importazione (`meshes/ensure_tangents`).
+- **Nel kit dei villaggi:** `tools/blender/village_kit/bark_limbs.py` raccoglie fusto, rami e radici mentre il pezzo si costruisce e li rifà con gli stessi tubi, senza toccare i sorteggi: chiome e collisioni restano uguali. `KitLibrary` riconosce la superficie `M_HP_Bark_<nome>`. `twist` fa girare la fibra del legno attorno al fusto. Il fusto scende 45 cm sotto terra, altrimenti su un pendio si vede il fondo aperto.
+- **Colore e luce:** una corteccia giusta da sola può diventare arancio sotto una luce calda. `weathering` nel suo `look` toglie rosso senza rifare la texture (cedri giganti di Cedar Deep).
 - **Dove sta:** `tools/art/bark/`, `tools/blender/trees/bark_relief.py`, `storybook_bark.gdshader`, `docs/ricerche/cortecce/`.
 
 ### Turni d'attacco e caratteri di gruppo
@@ -352,6 +401,24 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
 - **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
 - **Dove sta:** `tools/blender/village_kit/lean.py`.
+
+### Ricomporre un borgo sulla sua tavola
+
+- **Che cosa fa:** avvicina un villaggio già costruito alla sua tavola senza rifarne i modelli.
+- **Come:** si mette una telecamera fissa nel punto da cui è disegnata la tavola (`villaggio_tavola` in `cedar_deep_shots.gd`), si elencano le differenze di posizione, quota e primo piano, poi si cambiano solo i dati di `gen_village.py`. Terreno, roccia, strade e percorsi dei paesani si rigenerano.
+- **Attenzioni:** la strada va scavata prima di alzare la terrazza, altrimenti taglia lo sperone; la zona di roccia scolpita sfuma negli ultimi 6 m, quindi va tenuta più larga della parete; i posti dei paesani (anche i punti di uscita) seguono l'edificio a cui appartengono; dove il cortile è battuto si aggiunge un poligono `bare` alle regole del verde.
+- **Secondo giro, prima le masse:** spostare i pezzi non basta se le proporzioni non sono quelle della tavola. Si misura quanto occupa ogni massa nella tavola (altezza della casa, larghezza dei tronchi, cielo libero) e si cambiano solo quelle: una casa più alta, i due alberi scalati, pochi alberi lontani ripetuti per chiudere il cielo. I piccoli oggetti del primo piano si tolgono, non si aggiungono. Il confronto si fotografa nel formato della tavola, non in 16:9, altrimenti ai lati entra vuoto che la tavola non ha.
+- **Terzo giro, i conti prima delle foto:** posizione e quota di un pezzo si ricavano dalla tavola con la proiezione della telecamera (spostamento sullo schermo = distanza laterale x focale / profondità), poi si scatta una foto sola di conferma. Le distanze fra i pezzi si misurano sui vertici dei `.glb` messi al loro posto, prima di importare.
+- **Colore, trovare la causa:** stessa vista a bassa risoluzione, cambiando una cosa sola per volta (tinte della corteccia, poi foschia), e media dei colori negli stessi riquadri della tavola.
+- **Attenzioni alla scala:** un albero ingrandito ha radici, lanterne, anelli e corpo solido da ricalcolare; `object_placer.gd` ora scala anche il raggio solido del tronco.
+- **Dove:** `design/levels/cedar-deep/gen_village.py`, `gen_gorge_rock.py`, `tools/blender/village_kit/late_cedar*.py`.
+
+### Controllo delle radici sospese
+
+- **Che cosa fa:** dice di quanti metri le radici di un albero grande restano in aria vicino a un ciglio.
+- **Come:** si prendono i vertici bassi del modello, si girano e scalano come nella scena e si confronta la loro altezza con quella del terreno sotto. Si prova ogni rotazione a passi di 5° e si tiene la migliore; se non basta si arretra l'albero o si aggiunge un pendio di terra sotto le radici.
+- **Risultato:** a Cedar Deep 8 cedri giganti avevano radici in aria, fino a 7,7 m.
+- **Dove:** `CEDAR_TURN`, `ROOT_SLOPE` e `ROOT_FILL` in `design/levels/cedar-deep/gen_gorge.py`.
 
 ### Stanze con luce nei vertici e tabelle
 - **Origine:** inventata
@@ -707,11 +774,26 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** il giro completo su `main` era arrivato a 70 minuti su un limite di 75: 26 di test, 24 di import, 9 per salvare una cache mai ripresa.
 - **Come funziona:** `import_sidecars.sh` conserva nella cache anche i `.import` scritti da Godot; senza, il motore reimporta ogni modello che non li ha in git (circa 7000). Se un `.import` cambia in git, vince git. `run_tests.sh` divide i file di test in tre processi di durata simile, ognuno con la sua cartella `user://`, e fallisce se un file non è stato eseguito.
 - **Come si usa:** gira da solo. In locale, con Godot 4.7.2 nel percorso: `tools/ci/run_tests.sh 3`. I tempi in `tools/ci/test_seconds.txt` servono solo a bilanciare i gruppi.
-- **Misurato:** su un progetto di prova, da 5 modelli reimportati su 6 a nessuno; un modello cambiato viene reimportato. I tempi veri sono nella PR.
-- **Limiti:** dopo modifiche a molti modelli l'import torna lungo. I file LFS si riscaricano a ogni giro (11 GB, sopra il limite delle cache di GitHub).
+- **Misurato:** su un progetto di prova, da 5 modelli reimportati su 6 a nessuno; un modello cambiato viene reimportato. Nella CI, con la cache nuova: import da 30 a 4 minuti, test da 26 a 11, giro di una PR da circa 45 a 22 minuti (PR 787).
+- **Limiti:** dopo modifiche a molti modelli l'import torna lungo. Su `main` si aggiungono 4-5 minuti per salvare la cache. I file LFS si riscaricano a ogni giro (11 GB, sopra il limite delle cache di GitHub).
 - **Dove sta:** `tools/ci/`, `.github/workflows/godot-ci.yml`.
 
+### Laboratorio della luce
+- **Stato:** in uso.
+- **Problema:** ogni prova di luce ricostruiva la terra, un minuto e mezzo ogni volta.
+- **Come funziona:** costruisce la terra una volta e resta in attesa; ogni file `.job` nella cartella rifà le stesse viste con altri preset, altri valori dell'acqua o dei materiali.
+- **Come si usa:** `tools/godot/light_lab.tscn -- <terra> <cartella>`; il formato è in testa allo script. Funziona anche nel cloud.
+- **Misurato:** cloud: circa 30 secondi per vista a 960x540.
+- **Limiti:** dopo un cambio di ora aspetta che il cielo si ridipinga: senza, la notte usciva rosa. Non misura i tempi.
+- **Dove sta:** `tools/godot/light_lab.gd`.
+
 ## Scartate
+
+### Luce morbida cotta nei modelli
+- **Perché si era provata:** consigliata dalla ricerca sui video (terzo giro): un'ombra ambiente dolce già nel modello.
+- **Come funzionava:** luce del cielo e incavi calcolati in Blender; nella texture per un paesano (`net_mender`), nei colori dei vertici per una casa (`coast_house_pink`), perché le case condividono le texture. Nessuna memoria in più.
+- **Perché no:** sul paesano il cambiamento quasi non si vede, e i pezzi sovrapposti (scialle, occhi) uscivano neri e sono rimasti fuori. Sulla casa le pareti sotto il tetto sono un po' più profonde, ma ogni edificio e ogni suo livello di dettaglio andrebbe ricotto, e la PR 720 fa lo stesso lavoro mentre si gioca. Da riprendere solo se la 720 costa troppo.
+- **Dove sta:** non unita; confronto in `production/qa/evidence/environments/luce-morbida-2026-12-25.jpg`.
 
 ### Pennellate ancorate in lontananza
 - **Perché si era provata:** erba, chiome e suolo lontani sono masse uniformi.
@@ -751,6 +833,7 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 - **Ucupaint:** da codice il risultato è piatto e non segue le pietre. Va bene solo per ritocchi a mano.
 - **Sculta:** case più piatte che in Blender, niente texture né scheletri. Dettagli in fondo a [ERRORI.md](ERRORI.md).
 - **Marionette** (Animatica, 59 $ una volta, Blender 5.0+, solo schede lette): si trascina mano, piede o bacino e il corpo segue. Scartato il 25/12 (Valerio): è pensato per il mouse e noi animiamo da script, è fatto per corpi umani e non risultano i quadrupedi. Da riprendere solo se Valerio vorrà animare Wren a mano (prima verificare lo scheletro). Fonti: [sito](https://animatica.ai/marionette), [Digital Production](https://digitalproduction.com/2026/10/21/animatica-marionette-blender-motion-editing/), [80.lv](https://80.lv/articles/new-blender-add-on-makes-character-posing-much-easier/).
+- **MotionBricks** (NVIDIA, [progetto](https://github.com/NVlabs/motionbricks), solo letto): genera fuori dal gioco un movimento umano tra pose date, da 0,6 a 1,9 s a 30 Hz, su scheletro SOMA o robot G1. Annotato e non provato per scelta di Valerio (25/12). Vuole una scheda NVIDIA con TensorRT (gli autori usano una RTX 4090), nessuna integrazione con Godot trovata, solo corpi umani. Codice Apache 2.0, pesi NVIDIA Open Model Agreement con uso commerciale; i movimenti di esempio sono solo per prove.
 - **Solo valutati, non provati:** Auto UV (abbiamo xatlas), Easy HDRI, Realtime Materials (i materiali si perdono nel GLB), Alt Tab Ocean, Buildify, UniRig (vuole 8 GB di memoria video), UVgami, pesi aperti di Hunyuan3D (la licenza esclude l'Europa), Tweenery, Surface Weight Paint, BVH-Motion-Retargeter, Kimodo.
 - **Dove sta:** [addon provati](../tools/blender-addons/README.md), [otto addon valutati](ricerche/addon-blender/README.md), [altri addon e skill](ricerche/skill-video-e-addon/README.md).
 

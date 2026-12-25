@@ -328,7 +328,8 @@ def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=F
             out = a * math.cos(ang) + b * math.sin(ang)
             verts.append(p + out * r)
             norms.append(unit(out + (d * -0.0)))
-            uvs.append((s / sides * tiles, v_at / tall))
+            # `twist`: widths of the bark the grain turns per metre, for wood that grew in a spiral.
+            uvs.append((s / sides * tiles + branch.get("twist", 0.0) * v_at, v_at / tall))
             sway = min(1.0, max(0.0, p[2] / height)) ** 1.6 * (0.25 if is_trunk else 0.6)
             sway = 0.0 if branch.get("stilt") else sway
             open_ = 1.0 if is_trunk else 0.85 if branch.get("stilt") else 0.55
@@ -348,7 +349,9 @@ def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=F
         true /= np.maximum(np.linalg.norm(true, axis=2, keepdims=True), 1e-9)
         true[-2:] = np.array(norms).reshape(true.shape)[-2:]
         norms = list(true.reshape(-1, 3))
-    if joints:
+    # The relief of a trunk is cut first: its fine points are the ones that join the limbs.
+    relief = is_trunk and mesh.relief and girth > 0.5
+    if joints and not relief:
         moved, faced, _ = joints.join(branch, np.array(verts), np.array(norms))
         verts, norms = list(moved), list(faced)
         if not is_trunk and not branch.get("stilt"):
@@ -357,9 +360,9 @@ def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=F
             cols = [(c[0] * (0.42 + 0.58 * k), 1.0 + (c[1] - 1.0) * k, c[2], c[3]) for c, k in zip(cols, far)]
     start = len(mesh.v)
     mesh.add(verts, norms, uvs, cols, faces)
-    if is_trunk and mesh.relief and girth > 0.5:
+    if relief:
         bark_relief.roughen(mesh, start, len(points), sides, mesh.coat, round(9000 * min(1.0, girth / 2.5)), 1e3,
-                            max(0.012, girth / 180))
+                            max(0.012, girth / 180), joints and (lambda p, n: joints.join(branch, p, n)))
     return len(points)
 
 

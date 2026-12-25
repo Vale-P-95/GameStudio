@@ -40,6 +40,17 @@ func test_a_thing_taken_out_of_the_land_before_its_turn_is_still_softened() -> v
 	assert_float(lamp.visibility_range_end).is_greater(100.0)
 
 
+func test_a_plant_that_ends_where_a_wide_cell_starts_still_goes_softly() -> void:
+	var wide := _box(400.0)
+	wide.visibility_range_begin = 60.0
+	wide.set_meta(DrawDistance.WIDE_CELL, true)
+	_land.add_child(wide)
+	var fern := _box(60.0)
+	_land.add_child(fern)
+	_softener.soften(fern)
+	assert_float(fern.visibility_range_end).is_greater(60.0)
+
+
 func test_softening_twice_changes_nothing() -> void:
 	var rock := _box(100.0)
 	_land.add_child(rock)

@@ -24,6 +24,9 @@ const THIN_FLATS_DEPTH := 2.0
 const THIN_FLATS_HEIGHT := 2.0
 ## Slope (0-1) above which the auto shader shows the hill layer.
 const TERRAIN_AUTO_SLOPE := 1.0
+## The lake of the plates: peat green, darker where it is deep. The other lands have their own.
+const LAKE_DEEP := Color("#1B4A46")
+const LAKE_SHALLOW := Color("#468072")
 ## A scene trigger is never smaller than this (m).
 const TRIGGER_MIN_RADIUS := 4.0
 ## Terrain3D collision mode "Dynamic / Game" (the addon exposes no named constant).
@@ -449,6 +452,8 @@ func _build_water() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size, size)
 	var material := StorybookAtmosphere.make_water_material("lake")
+	material.set_shader_parameter("deep_color", LAKE_DEEP)
+	material.set_shader_parameter("shallow_color", LAKE_SHALLOW)
 	var water := MeshInstance3D.new()
 	water.name = "Water"
 	water.mesh = plane

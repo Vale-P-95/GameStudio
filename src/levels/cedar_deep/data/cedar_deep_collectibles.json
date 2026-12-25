@@ -13,7 +13,7 @@
 		{"id": "cd_tale_cairns", "family": "tale", "x": -53, "z": -94, "model": "cairn"},
 		{"id": "cd_tale_seven", "family": "tale", "x": 21, "z": -326, "model": "seven"},
 		{"id": "cd_tale_cistern", "family": "tale", "x": -171, "z": 451, "model": "slab"},
-		{"id": "cd_tale_ledger", "family": "tale", "x": -31, "z": 397, "model": "notice"},
+		{"id": "cd_tale_ledger", "family": "tale", "x": -34, "z": 401, "model": "notice"},
 		{"id": "cd_tale_spring", "family": "tale", "x": -35, "z": 146, "model": "slab"},
 		{"id": "cd_sketch_row", "family": "sketch", "x": -9, "z": 344, "model": "seat"},
 		{"id": "cd_sketch_marker", "family": "sketch", "x": 39, "z": 20, "model": "seat"},
