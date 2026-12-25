@@ -53,9 +53,11 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
 | Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | in prova |
-| Pennellate ancorate in lontananza | ciuffi in luce e in ombra lontano | in prova |
 | Regista del fotogramma | niente scatti da lavori pesanti | in prova |
 | Lontananza in cartolina | fluidità nelle vedute | in prova |
+| Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
+| Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
+| Pennellate ancorate in lontananza | ciuffi in luce e in ombra lontano | scartata |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -231,15 +233,6 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** serve uno shader per ogni materiale; Terrain3D non provato.
 - **Dove sta:** [prototypes/grafica-nuova/ombre-orizzonte](../prototypes/grafica-nuova/ombre-orizzonte/README.md).
 
-### Pennellate ancorate in lontananza
-- **Stato:** in prova (prototipo separato, non agganciato al gioco).
-- **Problema:** erba, chiome e suolo lontani sono masse uniformi.
-- **Come funziona:** un passaggio a schermo aggiunge masse di ciuffi ancorate alle superfici, di misura quasi costante.
-- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
-- **Misurato:** cloud: contrasto locale lontano 4,1 -> 7,4. Millisecondi sul PC non misurati.
-- **Limiti:** con MSAA 2x nel cloud non si vede; scivola sugli oggetti in movimento.
-- **Dove sta:** [prototypes/grafica-nuova/pennellate-stabili](../prototypes/grafica-nuova/pennellate-stabili/README.md).
-
 ### Regista del fotogramma
 - **Stato:** in prova (prototipo separato, non agganciato al gioco).
 - **Problema:** istanziare e costruire tutto insieme dà scatti.
@@ -257,6 +250,24 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** cloud: draw da circa 500 a 100 da fermi. Millisecondi sul PC non misurati.
 - **Limiti:** si rompe dall'alto; guadagno gonfiato dalla scena di prova.
 - **Dove sta:** [prototypes/grafica-nuova/lontananza-in-cartolina](../prototypes/grafica-nuova/lontananza-in-cartolina/README.md).
+
+### Acqua viva
+- **Stato:** in prova (solo scena separata).
+- **Problema:** l'acqua del gioco ha tre onde da formula e cerchi disegnati: non reagisce davvero.
+- **Come funziona:** la scheda grafica simula le onde in una finestra che segue il giocatore; rive e rocce le fanno rimbalzare, i corpi fanno scie, la schiuma nasce e viene trasportata.
+- **Come si usa:** nodo `LivingWater`; vedi il README.
+- **Misurato:** cloud: 5 controlli numerici superati. Millisecondi sul PC **non misurati** (stima 0,3-0,6 ms).
+- **Limiti:** un solo livello d'acqua, niente cascate o fiumi in pendenza.
+- **Dove sta:** `prototypes/atmosfera-viva/acqua/`.
+
+### Meteo vivo
+- **Stato:** in prova (solo scena separata).
+- **Problema:** nuvole, ombre e pioggia sono indipendenti: piove ovunque con qualunque cielo.
+- **Come funziona:** una mappa del tempo di 4 km simulata sulla scheda grafica dice dove sono le nubi; cielo, ombre, cortine di pioggia, suolo bagnato, pozzanghere e arcobaleno leggono quella.
+- **Come si usa:** nodo `WeatherField`, con comandi per le scene di storia; vedi il README.
+- **Misurato:** cloud: 7 controlli superati; nella scena di prova pesa quasi quanto il resto. Millisecondi sul PC **non misurati**, probabilmente oltre 0,8 ms.
+- **Limiti:** la mappa si ripete ogni 4 km; pioggia anche sotto i tetti; bordi delle nubi da rifinire.
+- **Dove sta:** `prototypes/atmosfera-viva/meteo/`, ricerche in `docs/ricerche/acqua-cielo-meteo/`.
 
 ## Strumenti per misurare e controllare
 
@@ -306,6 +317,12 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Dove sta:** `tools/godot/playtester/`.
 
 ## Scartate
+
+### Pennellate ancorate in lontananza
+- **Perché si era provata:** erba, chiome e suolo lontani sono masse uniformi.
+- **Come funzionava:** un passaggio del Compositor aggiungeva a schermo masse di ciuffi ancorate alle superfici.
+- **Perché no:** Valerio (25/12/2026): non basta «pennellare qui e là», servono tecniche che aggiungano dettaglio e tridimensionalità. Niente filtri o decorazioni sopra l'immagine.
+- **Dove sta:** codice tolto; si ritrova nella storia della PR 723.
 
 ### Precisione di calcolo adattiva (VRS)
 - **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.

@@ -539,38 +539,55 @@ def forest_stream_steps(R):
         for _ in range(L3(17, 9, 4)):
             q = rg.uniform(.3, .6); fl_cob(mb, R, (rg.uniform(-1.3, 1.3)+off, y+rg.uniform(.15, 1.9), z-.04), (q*1.25, q, q*.32), col=rg.choice(('#4A5266', '#5A6070', '#6A665E')))
         for sg in (-1, 1):
-            fl_wall(mb, R, sg*1.95+off, y+.05, sg*1.95+off+rg.uniform(-.15, .15), y+2.35, z+.42, moss=.65, row=.45, wd=.9)
+            fl_wall(mb, R, sg*1.95+off, sg*1.95+off+rg.uniform(-.15, .15), y+.05, y+2.35, z+.42, moss=.65, row=.45, wd=.9)
             for _ in range(2): fl_mossball(mb, R, (sg*(1.85+rg.uniform(0, .3))+off, y+rg.uniform(.3, 2.1), z+.4), rg.uniform(.26, .42), .15, .5)
         B.append(((-1.65+off, y, -.2), (1.65+off, y+2.4, max(.02, z))))
         for sg in (-1, 1): B.append(((min(sg*1.65, sg*2.3)+off, y, -.2), (max(sg*1.65, sg*2.3)+off, y+2.4, z+.42)))
     for sg, ys in ((1, (-2.6, 1.9)), (-1, (-.2, 3.5))):
         for k, y in enumerate(ys):
-            z = .4*int((y+4.8)/2.4)+.45
-            great_root(mb, [(sg*3.0, y+.7, z+.8), (sg*2.35, y+.3, z+.25), (sg*1.95, y-.1, z-.05), (sg*1.5, y-.45, z-.42), (sg*1.3, y-.9, z-.6)], lambda t: .24*(1-.75*t), L3(9, 7, 5), L3(14, 8, 5), y*9+sg)
-            great_root(mb, [(sg*3.0, y+.5, z+.6), (sg*2.5, y-.3, z), (sg*2.45, y-.9, .25), (sg*2.8, y-1.3, -.15)], lambda t: .2*(1-.75*t), L3(9, 7, 5), L3(10, 6, 4), y*7)
-    with tint(mb, FL_WOOD): log(mb, st_sub(R), (-3.1, -4.3, .14), (-1.5, -3.7, .2), .15, .13)
+            z = .4*int((y+4.8)/2.4)+.45; cx, cy = sg*2.9, y+.75; deck = sg > 0 and k == 1; top = 1.66 if deck else z+1.15+.4*k
+            # ceppo da cui escono le radici: segato sotto il pianerottolo, spezzato altrove
+            fl_bark(mb, R, (cx, cy, -.2), (cx+sg*.05, cy+.05, top), .62, .46, caps=(0, 0), seg=L3(4, 2, 1))
+            fl_saw_face(mb, R, (cx+sg*.05, cy+.05, 0), .47, top-.01, L3(18, 12, 8))
+            if not deck: st_splinters(mb, R, (cx+sg*.22, cy+.18, top-.1), .24, .34, k=4); fl_mossball(mb, R, (cx-sg*.08, cy-.08, top-.06), .42, .18, .8); fl_mossball(mb, R, (cx-sg*.42, cy-.2, top-.75), .24, .12, .7)
+            B.append(((cx-.5, cy-.5, -.2), (cx+.5, cy+.5, top)))
+            great_root(mb, [(cx, cy, z+.75), (sg*2.35, y+.3, z+.25), (sg*1.95, y-.1, z-.05), (sg*1.55, y-.45, z-.42), (sg*1.3, y-.9, z-.6)], lambda t: .27*(1-.75*t), L3(9, 7, 5), L3(14, 8, 5), y*9+sg)
+            great_root(mb, [(cx, cy-.2, z+.5), (sg*2.55, y-.3, z+.05), (sg*2.45, y-.9, .25), (sg*2.8, y-1.3, -.15)], lambda t: .22*(1-.75*t), L3(9, 7, 5), L3(10, 6, 4), y*7)
+            great_root(mb, [(cx, cy, .9), (cx+sg*.55, cy+.2, .35), (cx+sg*1.05, cy+.45, -.15)], lambda t: .2*(1-.7*t), L3(8, 6, 5), L3(9, 6, 4), y*5)
+    # pianerottolo di tronchi e assi sulla sponda destra (tavola 103)
+    for x in (2.2, 3.15):
+        with tint(mb, FL_WOOD): log(mb, st_sub(R), (x, 1.5, 1.74), (x, 4.6, 1.74), .13, .12)
+        st_lash(mb, x, 1.75, 1.74, .16, 3)
+    for i in range(8):
+        with tint(mb, rg.choice(('#B06A3C', '#9A5832', '#C07A48'))): plank(mb, st_sub(R), (2.68+rg.uniform(-.05, .05), 1.85+i*.36, 1.91), (1.5+rg.uniform(-.08, .1), .34, .08), long=1, bev=.02)
+    B.append(((1.95, 1.65, 1.65), (3.4, 4.55, 1.95)))
+    for x, y, z_ in ((-3.05, -4.35, .14), (-3.0, -4.0, .14), (-3.02, -4.18, .4)):                 # fascio di tronchi legati ai piedi
+        fl_wood(mb, R, (x, y, z_), (x+1.6, y+.62, z_+.04), .16, .14)
+    st_lash(mb, -2.35, -3.9, .2, .34, 3)
     st_ferns(mb, R, [(x, y, .4*int((y+4.8)/2.4)+.4, s) for x, y, s in ((-2.3, -3.6, .7), (2.35, -.8, .65), (-2.3, 1.2, .7), (2.3, 3.2, .7), (2.4, -4.3, .6))])
     fl_tuft(mb, R, [(sg*2.0, -4.6+1.3*i, .4*int(1.3*i/2.4+.08)+.42) for i in range(7) for sg in (-1, 1)], .9)
     fl_pebbles(mb, R, -1.5, 1.5, -5.6, -4.8, -.03, 12, (.15, .4))
     st_leaves(mb, R, -2.0, 2.0, -5.5, -4.9, 16)
     return mb, B
 def forest_fall_cleft(R):
-    """Spaccatura della cascata: due speroni con un cedro ciascuno e vasca ai piedi; larga 7 m, alta 6. Labbro della cascata a (0, 0.55, 5.0), pelo della vasca a z = 0,22."""
+    """Spaccatura della cascata: due speroni con un cedro ciascuno e vasca ai piedi; larga 7 m, i due cedri arrivano a 9,5. Labbro della cascata a (0, 0.55, 5.0), pelo della vasca a z = 0,22."""
     mb = MB(); rg = st_sub(R); B = []; ST_CFG.update(dens=1.6, cap=4, drapes=0, leaf=.25)
     for sg in (-1, 1):
         for pos, size in (((1.45, .9, -.2), (1.7, 1.9, 2.3)), ((1.25, 1.15, 1.95), (1.35, 1.5, 1.9)), ((1.15, 1.35, 3.7), (1.1, 1.2, 1.6)), ((2.6, .55, -.2), (1.3, 1.5, 1.4)), ((2.35, .2, -.2), (1.0, 1.0, .75))):
             B.append(fl_rock(mb, R, (sg*pos[0], pos[1], pos[2]), size, rz=sg*rg.uniform(-9, 9), moss=.45, cuts=6))
         for x, y, z, r in ((1.0, .1, 1.95, .5), (.85, .4, 3.75, .42), (2.6, -.15, 1.18, .48), (1.5, .55, 3.8, .45)): fl_mossball(mb, R, (sg*x, y, z), r, .2, .4)
         cx = sg*2.3
-        fl_bark(mb, R, (cx, 1.0, 1.3), (cx+sg*.15, 1.15, 6.6), .72, .52, caps=(0, 0), seg=L3(5, 3, 2))
+        fl_bark(mb, R, (cx, 1.0, 1.3), (cx+sg*.15, 1.15, 6.6), .72, .46, caps=(0, 0), seg=L3(5, 3, 2))
+        fl_bark(mb, R, (cx+sg*.15, 1.15, 6.55), (cx+sg*.22, 1.2, 9.4), .46, .04, caps=(0, 0), seg=L3(3, 2, 1))
         for k, (P_, r0) in enumerate((([(cx-sg*.3, .5, 3.0), (cx-sg*.8, .0, 2.2), (sg*1.3, -.3, 1.3), (sg*1.0, -.75, .4), (sg*.75, -1.1, -.1)], .25),
                        ([(cx, .4, 2.9), (cx+sg*.3, -.2, 1.8), (cx+sg*.1, -.6, .9), (cx+sg*.5, -1.15, -.15)], .29),
                        ([(cx+sg*.4, .8, 2.7), (cx+sg*1.0, .4, 1.5), (cx+sg*1.25, -.1, .6), (cx+sg*1.8, -.5, -.15)], .22),
                        ([(cx-sg*.5, .8, 5.6), (sg*1.0, .6, 5.1), (sg*.62, .55, 4.2), (sg*.75, .4, 3.0)], .17))):
             great_root(mb, P_, lambda t, r0=r0: r0*(1.15-.8*t), L3(9, 7, 5), L3(14, 8, 5), r0*90+k*3+sg)
-        for i in range(3):
-            a = -1.57+sg*(.3+i*.55); p = (cx+math.cos(a)*.6, 1.0+math.sin(a)*.6, 5.4+i*.45)
-            fl_pad(mb, rg, p, a+sg*.3, 1.5, .4); fl_pad(mb, rg, (p[0], p[1], p[2]+.25), a-sg*.4, 1.1, .3)
+        for i in range(14):                                                                       # palchi a spirale, sempre piu' corti
+            a = 2.39996*i+sg; z_ = 5.3+i*.29; l = 1.9*(1-i/19); p = (cx+sg*.17+math.cos(a)*.22, 1.15+math.sin(a)*.22, z_)
+            fl_pad(mb, rg, p, a, l*rg.uniform(.9, 1.15), .36)
+        for i in range(3): fl_pad(mb, rg, (cx+sg*.22, 1.2, 9.25), i*2.1, .6, .3)
     fl_rock(mb, R, (0, 1.55, -.2), (1.7, .9, 5.15), moss=0, cuts=4, col='#2E3448')                 # parete bagnata dietro il getto
     B.append(fl_rock(mb, R, (0, 1.0, 4.45), (1.1, .9, .55), moss=.2, cuts=3, col='#3E465C'))      # labbro
     for i in range(13):                                                                           # orlo della vasca
@@ -584,12 +601,13 @@ def forest_root_pool(R):
     """Polla cinta da grandi radici: diametro interno 4 m, scarico a destra davanti. Pelo dell'acqua a z = 0,30; fondo di ciottoli a z = 0."""
     mb = MB(); rg = st_sub(R); B = []; ST_CFG.update(dens=2.5, cap=5, drapes=1, leaf=.3)
     P = lambda r, a, z: (math.cos(math.radians(a))*r, math.sin(math.radians(a))*r*.86, z)
-    fl_bark(mb, R, (0, 3.0, -.2), (0, 3.15, 3.6), 1.05, .8, caps=(0, 0), seg=L3(4, 2, 1))
+    fl_bark(mb, R, (0, 3.0, -.2), (0, 3.15, 3.6), 1.05, .72, caps=(0, 0), seg=L3(4, 2, 1))
+    fl_bark(mb, R, (0, 3.15, 3.55), (0, 3.25, 7.2), .72, .05, caps=(0, 0), seg=L3(3, 2, 1))
     for i, (path, r0) in enumerate((
-            ([P(3.0, 90, 2.3), P(2.55, 122, 1.0), P(2.3, 158, .5), P(2.25, 195, .62), P(2.3, 228, .35), P(2.7, 250, -.1)], .40),
-            ([P(3.0, 90, 2.3), P(2.5, 60, 1.05), P(2.35, 25, .55), P(2.3, -12, .6), P(2.45, -35, .2), P(3.0, -48, -.15)], .38),
-            ([P(3.0, 95, 2.0), P(2.6, 130, .7), P(2.9, 165, .25), P(3.5, 185, -.15)], .28),
-            ([P(3.0, 85, 2.0), P(2.6, 48, .6), P(3.0, 15, .2), P(3.6, 2, -.15)], .26),
+            ([P(3.0, 90, 1.5), P(2.55, 122, .75), P(2.3, 158, .5), P(2.25, 195, .62), P(2.3, 228, .35), P(2.7, 250, -.1)], .40),
+            ([P(3.0, 90, 1.5), P(2.5, 60, .75), P(2.35, 25, .55), P(2.3, -12, .6), P(2.45, -35, .2), P(3.0, -48, -.15)], .38),
+            ([P(3.0, 95, 1.4), P(2.6, 130, .7), P(2.9, 165, .25), P(3.5, 185, -.15)], .28),
+            ([P(3.0, 85, 1.4), P(2.6, 48, .6), P(3.0, 15, .2), P(3.6, 2, -.15)], .26),
             ([P(2.35, 165, .75), P(2.05, 200, .45), P(2.05, 236, .55), P(2.2, 265, .25), P(2.3, 285, -.1)], .24),
             ([P(3.2, 110, 1.5), P(2.3, 115, .5), P(1.6, 128, .05)], .2), ([P(3.2, 70, 1.5), P(2.3, 66, .45), P(1.7, 50, .0)], .18))):
         great_root(mb, path, lambda t, r0=r0: r0*(1.15-.55*t), L3(11, 8, 5), L3(22, 12, 7), i*13+1)
@@ -603,7 +621,9 @@ def forest_root_pool(R):
     for a, r in ((140, .5), (175, .42), (215, .45), (255, .5), (20, .45), (-25, .4), (75, .5), (105, .55)): fl_mossball(mb, R, P(2.62, a, .36), r, .2, .45)
     for _ in range(L3(60, 26, 8)):
         r, a = 1.9*math.sqrt(rg.random()), rg.uniform(0, 360); q = rg.uniform(.16, .4); x, y, _ = P(r, a, 0); fl_cob(mb, R, (x, y, -.03), (q*1.3, q, q*.35), col=rg.choice(('#5A6070', '#6A665E', '#8A7A62', '#3E4A5E')))
-    for k, a in enumerate((55, 90, 125)): fl_pad(mb, rg, P(2.9, a, 3.0+.2*(k % 2)), math.radians(a), 1.7, .45); fl_pad(mb, rg, P(2.9, a+15, 3.45), math.radians(a+40), 1.2, .35)
+    for i in range(16):                                                                           # palchi attaccati al fusto
+        a = 2.39996*i; z_ = 2.9+i*.27; fl_pad(mb, rg, (math.cos(a)*.3, 3.18+math.sin(a)*.3, z_), a, 2.2*(1-i/21)*rg.uniform(.9, 1.15), .4)
+    for i in range(3): fl_pad(mb, rg, (0, 3.25, 7.05), i*2.1, .65, .3)
     st_ferns(mb, R, [(*P(3.0, a, 0)[:2], 0, s) for a, s in ((150, .65), (215, .55), (10, .6), (335, .5), (80, .6), (265, .4))])
     fl_tuft(mb, R, [P(3.0, a, 0) for a in (130, 190, 240, 275, 350, 30, 60)], 1.1)
     st_leaves(mb, R, -2.6, 2.0, -3.0, -2.4, 18)
@@ -639,27 +659,32 @@ def forest_arch_footbridge(R):
     B = [('mesh', V, F)]+[((-2.75, sg*.88-.06, .2), (2.75, sg*.88+.06, 0), 1.5, 1.5, 'x') for sg in (-1, 1) if False]
     return mb, B
 def forest_log_weir(R):
-    """Chiusa di tronchi legati: lunga 6 m in X, alta 1,05, stramazzo largo 1,4 al centro (soglia a z = 0,68). Monte = +Y (pelo a z = 0,8), valle = -Y."""
+    """Chiusa di tronchi legati: lunga 7,3 m in X con il bacino cinto di pietre, alta 1,05, stramazzo largo 1,4 al centro (soglia a z = 0,68). Monte = +Y (pelo a z = 0,8), valle = -Y."""
     mb = MB(); rg = st_sub(R); ST_CFG.update(dens=3., cap=6, drapes=1, leaf=.4); r = .175
     for i in range(3):
         z = r*(1.9*i+.85)
-        spans = ((-2.55, 2.55),) if i < 2 else ((-2.55, -.7), (.7, 2.55))
-        for x0, x1 in spans: fl_bark(mb, R, (x0+rg.uniform(-.1, .1), rg.uniform(-.04, .04)+.04*i, z), (x1+rg.uniform(-.1, .1), rg.uniform(-.04, .04)+.04*i, z), r*rg.uniform(.95, 1.08), r, col=rg.choice(('#8A4A2C', '#9A5632')), seg=L3(5, 3, 1))
-    for x in (-2.0, -.85, .85, 2.0):
-        for y in (-.27, .3):
-            h = 1.45 if abs(x) > 1 else 1.2; fl_post(mb, R, x, y, -.3, h, .1, rope=False)
-        for zz in (.45, .9):
-            st_rope(mb, [(x-.13, -.36, zz-.12), (x+.13, -.36, zz+.12)], .026); st_rope(mb, [(x+.13, -.36, zz-.12), (x-.13, -.36, zz+.12)], .026); st_lash(mb, x, -.27, zz, .12, 2)
-    for x in (-.62, .62): fl_wood(mb, R, (x, -.3, .66), (x, .35, .72), .07, seg=1)
-    for sg in (-1, 1):
-        fl_wall(mb, R, sg*2.55, -.45, sg*3.45, -.45, .8, moss=.8, row=.4, wd=.55); fl_wall(mb, R, sg*2.55, .35, sg*3.5, .45, 1.1, moss=.8, row=.45, wd=.55)
-        for x, y, z in ((2.8, -.4, .78), (3.25, .35, 1.08)): fl_mossball(mb, R, (sg*x, y, z), .4, .18, .6)
-        fl_rock(mb, R, (sg*3.55, -1.0, -.12), (.7, .65, .45), rz=sg*20)
+        spans = ((-2.75, 2.75),) if i < 2 else ((-2.75, -.68), (.68, 2.75))
+        for x0, x1 in spans: fl_bark(mb, R, (x0+rg.uniform(-.08, .08), rg.uniform(-.02, .02), z), (x1+rg.uniform(-.08, .08), rg.uniform(-.02, .02), z), r*rg.uniform(.98, 1.08), r, col=rg.choice(('#8A4A2C', '#9A5632')), seg=L3(6, 3, 1))
+    fl_bark(mb, R, (-2.7, .28, r), (2.7, .28, r), r, r, col='#7A4228', seg=L3(4, 2, 1))               # secondo corso a monte
+    for x in (-1.95, -.88, .88, 1.95):                                                            # pali a valle e a monte, con le fasce di canapo
+        h = 1.3 if abs(x) > 1.5 else 1.12
+        fl_post(mb, R, x, -.27, -.3, h, .095, rope=False); fl_post(mb, R, x, .29, -.3, h-.06, .095, rope=False)
+        for k in (-.05, .05): st_rope(mb, [(x+k, -.4, .1), (x+k, -.38, .6), (x+k, -.36, 1.02), (x+k, 0, 1.06), (x+k, .36, 1.0)], .024)
+        st_rope(mb, [(x-.13, -.41, .42), (x+.13, -.41, .68)], .026); st_rope(mb, [(x+.13, -.41, .42), (x-.13, -.41, .68)], .026)
+        st_lash(mb, x, -.27, h-.22, .12, 3)
+    for x in (-.62, .62): fl_wood(mb, R, (x, -.24, .66), (x, .34, .72), .07, seg=1)
+    for sg in (-1, 1):                                                                            # spalle di pietra e orlo del bacino a monte
+        fl_wall(mb, R, sg*2.7, sg*3.6, -.42, -.42, .8, moss=.8, row=.4, wd=.55); fl_wall(mb, R, sg*2.7, sg*3.65, .25, .35, 1.1, moss=.8, row=.45, wd=.55)
+        fl_wall(mb, R, sg*3.3, sg*3.05, .65, 2.4, .95, moss=.85, row=.42, wd=.65)
+        for x, y, z in ((3.05, -.4, .78), (3.3, .32, 1.08), (3.2, 1.3, .93), (3.05, 2.2, .9)): fl_mossball(mb, R, (sg*x, y, z), .36, .16, .6)
+        fl_rock(mb, R, (sg*3.65, -.95, -.12), (.7, .65, .45), rz=sg*20, moss=.6)
+        fl_rock(mb, R, (sg*2.7, -.85, -.12), (.6, .5, .35), rz=sg*55, moss=.6)
     fl_pebbles(mb, R, -2.0, 2.0, -1.4, -.6, -.03, 16)
-    for x in (-1.6, 1.4): fl_mossball(mb, R, (x, .06, r*5.3), .22, .09, .8)
-    st_ferns(mb, R, [(-3.2, -1.1, 0, .55), (3.1, -1.0, 0, .5), (-3.3, .9, 0, .6)])
-    fl_tuft(mb, R, [(-3.6, -.6), (-2.6, -.95), (2.7, -.9), (3.6, -.3), (3.0, .9), (-2.8, .9)], 1.0)
-    return mb, [((-2.55, -.4, -.3), (-.75, .45, 1.1)), ((.75, -.4, -.3), (2.55, .45, 1.1)), ((-.75, -.3, -.3), (.75, .35, .68)), ((-3.6, -.8, -.3), (-2.55, .75, 1.1)), ((2.55, -.8, -.3), (3.6, .75, 1.1))]
+    for x in (-2.45, -1.4, 1.4, 2.45): fl_mossball(mb, R, (x, .02, r*5.45), .24, .08, .8)
+    st_ferns(mb, R, [(-3.2, -1.1, 0, .55), (3.1, -1.0, 0, .5), (-3.9, .9, 0, .6), (3.85, 1.6, 0, .55)])
+    fl_tuft(mb, R, [(-3.9, -.6), (-2.6, -1.15), (2.7, -1.2), (3.9, -.3), (3.75, .9), (-3.7, 1.9)], 1.0)
+    return mb, [((-2.7, -.4, -.3), (-.68, .45, 1.1)), ((.68, -.4, -.3), (2.7, .45, 1.1)), ((-.68, -.3, -.3), (.68, .35, .68)), ((-3.7, -.75, -.3), (-2.7, .65, 1.1)), ((2.7, -.75, -.3), (3.7, .65, 1.1)),
+                ((-3.6, .65, -.3), (-2.75, 2.45, .95)), ((2.75, .65, -.3), (3.6, 2.45, .95))]
 def forest_ford_stones(R):
     """Guado a passi di pietra lungo Y: sette massi piatti (piano a 0,32 m) su 6,5 m, ghiaia fra l'uno e l'altro. Pelo dell'acqua consigliato a z = 0,16."""
     mb = MB(); rg = st_sub(R); B = []; ST_CFG.update(dens=4., cap=8, drapes=1, leaf=.4)
@@ -685,8 +710,8 @@ def forest_bank_edge(R):
         x += w
     for i in range(5): x = -1.6+i*.8; fl_mossball(mb, R, (x+rg.uniform(-.15, .15), .42, .42), rg.uniform(.42, .55), .22, .45)
     for i in range(6): s = rg.uniform(.22, .48); fl_rock(mb, R, (-1.7+i*.68, -.52+rg.uniform(-.18, .18), -.1), (s*1.3, s, s*.6), rz=rg.uniform(0, 180), moss=.25, cuts=4)
-    great_root(mb, [(.3, 1.0, .95), (.55, .35, .72), (.75, -.25, .45), (1.15, -.5, .2), (1.3, -.95, -.15)], lambda t: .19*(1-.7*t), L3(9, 7, 5), L3(14, 8, 5), 3.)
-    great_root(mb, [(.45, .7, .85), (-.2, .1, .62), (-.9, -.18, .45), (-1.4, -.5, -.12)], lambda t: .12*(1-.7*t), L3(8, 6, 5), L3(11, 6, 4), 8.)
+    great_root(mb, [(.3, 1.05, .0), (.45, .55, .6), (.7, -.05, .55), (1.1, -.45, .2), (1.3, -.95, -.15)], lambda t: .19*(1-.7*t), L3(9, 7, 5), L3(14, 8, 5), 3.)
+    great_root(mb, [(.55, .45, .55), (-.2, .05, .52), (-.9, -.2, .4), (-1.4, -.5, -.12)], lambda t: .12*(1-.7*t), L3(8, 6, 5), L3(11, 6, 4), 8.)
     fl_pebbles(mb, R, -2.0, 2.0, -1.15, -.65, -.03, 30)
     st_ferns(mb, R, [(-1.35, .35, .55, .6), (1.6, .3, .55, .5)])
     fl_tuft(mb, R, [(-1.9, .4, .55), (-.6, .45, .6), (.0, .3, .62), (.9, .5, .55), (1.85, .35, .5), (-1.1, -.75), (.5, -.8)], 1.0)

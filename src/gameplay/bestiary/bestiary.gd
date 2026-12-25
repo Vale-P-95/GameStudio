@@ -10,6 +10,7 @@ extends RefCounted
 ## Page states. Annotated, Rewritten and Returned come with Acts II and III.
 enum State { UNKNOWN, SIGHTED, STUDIED, CATALOGUED, REDACTED }
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 const KEY_STATE := "state"
 const KEY_LINES := "lines"
 const KEY_HEARD := "heard"
@@ -204,18 +205,27 @@ func load_state(state: Dictionary) -> void:
 	_passages.clear()
 	_notes.clear()
 	_pending_links.clear()
-	var entries: Dictionary = state.get("entries", {})
-	for key: String in entries:
+	var entries := SaveRead.as_dict(state.get("entries"))
+	for key: Variant in entries:
+		if not entries[key] is Dictionary:
+			continue
 		var entry: Dictionary = entries[key].duplicate(true)
-		entry[KEY_STATE] = int(entry.get(KEY_STATE, State.UNKNOWN))
-		_entries[StringName(key)] = entry
-	for p: String in state.get("passages", []):
+		entry[KEY_STATE] = SaveRead.as_int(entry.get(KEY_STATE), State.UNKNOWN)
+		entry[KEY_LINES] = Array(SaveRead.as_texts(entry.get(KEY_LINES)), TYPE_NIL, &"", null)
+		entry[KEY_HEARD] = Array(SaveRead.as_texts(entry.get(KEY_HEARD)), TYPE_NIL, &"", null)
+		_entries[StringName(str(key))] = entry
+	for p in SaveRead.as_texts(state.get("passages")):
 		_passages.append(StringName(p))
-	for n: String in state.get("notes", []):
+	for n in SaveRead.as_texts(state.get("notes")):
 		_notes.append(StringName(n))
-	var pending: Dictionary = state.get("pending_links", {})
-	for key: String in pending:
-		_pending_links[StringName(key)] = pending[key].duplicate(true)
+	var pending := SaveRead.as_dict(state.get("pending_links"))
+	for key: Variant in pending:
+		var links: Array = []
+		for link: Variant in SaveRead.as_array(pending[key]):
+			var pair := SaveRead.as_texts(link)
+			if pair.size() == 2:
+				links.append(Array(pair, TYPE_NIL, &"", null))
+		_pending_links[StringName(str(key))] = links
 
 
 func _entry(id: StringName) -> Dictionary:
