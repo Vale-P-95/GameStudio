@@ -188,3 +188,8 @@ Sponda e cortile ovest sono rifatti sulle tavole approvate da Valerio il 25/12, 
 
 Misure su Wren (1,70 m): rampe larghe 1,9 m con 2,4 m di altezza libera e pendenza di 23 gradi a metà passo; ponticelli 1,75 m; scale del porto 1,8 m; luce delle ruote 1,9 m. I percorsi sono stati provati con una capsula di 0,35 m di raggio che cammina sulle collisioni.
 Modelli in `tools/blender/sentina_ext_landmarks.py`; pose, luci e collisioni in `src/levels/sentina/data/exterior/porto.json` e `cortile.json`. Usciti di scena: vecchio molo, pozzo, carri, panni stesi, forgia, botti e casse sparse.
+
+Luce e colori (25/12/2026): la luce di partenza è `golden`, il pomeriggio limpido delle tavole 329 e 330; restano `day`, `dawn`, `night` e `rain`. Fuori, le pietre umide usano `ashlar_lichen` e la casa della gru `oak_dark`, così i colori delle stanze non cambiano.
+Fuochi: camino, bracieri e coppa del dormitorio hanno le fiamme di `src/vfx/hearth_fire.gd` (`FIRES` in `sentina_props.gd`); i modelli tengono solo le braci.
+Texture: tutte in BC7 con mipmap. Memoria video misurata a 960x540 con Wren, armi e Tarantasio in scena: interni da 3764 a 2471 MB, esterni da 3700 a 2535 MB. Circa 0,5 GB sono del castello e delle armi condivise; il calo viene dalle texture estratte dai modelli di Wren, delle armi e del Tarantasio, da comprimere su ogni computer con `tools/godot/memory_lens/pack_textures.gd` (`docs/tech/memoria-texture.md`).
+Prova dei percorsi: `tests/integration/levels/test_sentina_exterior.gd`. Foto: `production/qa/evidence/sentina-ambienti/`.
