@@ -195,8 +195,8 @@ func _hero(root: Node3D, at: Vector3) -> void:
 func _stage() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-38.0, -38.0, 0.0)
-	sun.light_color = Color(1.0, 0.93, 0.80)
-	sun.light_energy = 1.05
+	sun.light_color = Color("fff0d0")
+	sun.light_energy = 0.7
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 45.0
 	add_child(sun)
@@ -205,9 +205,12 @@ func _stage() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.55, 0.66, 0.80)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.50, 0.54, 0.72)
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color("93a0c4")
+	env.ambient_light_energy = 0.5
+	# light and exposure of noon in the Hollow Plains, as day_night_cycle.gd sets them
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_white = 4.0
+	env.tonemap_exposure = 0.9
 	env.ssao_enabled = true
 	world.environment = env
 	add_child(world)

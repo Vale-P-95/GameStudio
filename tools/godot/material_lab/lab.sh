@@ -18,4 +18,4 @@ cp -r "$repo/tools/godot/material_lab" "$lab/tools/godot/"
 if [[ -z "${VK_ICD_FILENAMES:-}" && -f /opt/lavapipe/lvp_icd.json ]]; then export VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json; fi
 "$godot" --headless --path "$lab" --import > "$lab/import.log" 2>&1
 SCREEN="${SCREEN:-1280x720}" GODOT="$godot" bash "$repo/tools/godot/model_lab/godot_forward.sh" \
-	--path "$lab" res://tools/godot/material_lab/showroom.tscn -- "$out" "$@" 2>&1 | grep -E "ERROR|shot" || true
+	--path "$lab" res://tools/godot/material_lab/showroom.tscn -- "$out" "$@" 2>&1 | grep --line-buffered -E "ERROR|shot" || true

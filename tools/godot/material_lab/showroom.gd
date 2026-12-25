@@ -23,7 +23,7 @@ func _ready() -> void:
 		for view: Array in [["near", Vector3(1.0, 1.55, 2.6), Vector3(-0.1, 0.9, -0.4)],
 				["far", Vector3(7.0, 5.0, 17.0), Vector3(0.0, 0.8, 0.0)]]:
 			camera.look_at_from_position(view[1], view[2])
-			for i in 6:
+			for i in 3:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_jpg("%s/%s_%s.jpg" % [out, name, view[0]], 0.9)
@@ -35,8 +35,8 @@ func _ready() -> void:
 func _stage() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-38.0, -48.0, 0.0)
-	sun.light_color = Color(1.0, 0.93, 0.80)
-	sun.light_energy = 1.05
+	sun.light_color = Color("fff0d0")
+	sun.light_energy = 0.7
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 40.0
 	add_child(sun)
@@ -45,9 +45,12 @@ func _stage() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.55, 0.66, 0.80)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.50, 0.54, 0.72)
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color("93a0c4")
+	env.ambient_light_energy = 0.5
+	# light and exposure of noon in the Hollow Plains, as day_night_cycle.gd sets them
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_white = 4.0
+	env.tonemap_exposure = 0.9
 	env.ssao_enabled = true
 	world.environment = env
 	add_child(world)
