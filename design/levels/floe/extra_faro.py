@@ -106,7 +106,7 @@ MOVE = [
     (("floe_cook_tripod", 6.33, 45.03), dict(x=-1.0, z=41.5, yaw=150)),
     (("floe_buckets", -1.32, 35.07), dict(x=-3.9, z=40.6, yaw=60)),
     (("floe_supplies", -2.5, 40.76), dict(x=-5.35, z=41.8, yaw=100)),
-    (("floe_log_pile", 11.26, 35.8), dict(x=9.9, z=21.8, yaw=100)),
+    (("floe_log_pile", 11.26, 35.8), dict(x=6.3, z=14.2, yaw=100)),
     (("floe_spear_rack", 0.82, 26.4), dict(x=4.35, z=18.4, yaw=103)),
     (("floe_harpoon_stand", 4.2, 27.32), dict(x=6.85, z=20.05, yaw=103)),
     (("floe_supplies", 4.03, 25.8), dict(x=5.2, z=25.2, yaw=30)),
