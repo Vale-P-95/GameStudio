@@ -7,6 +7,8 @@
   "narrows",
   "eight_vales"
  ],
- "note": "Ardesia a squame blu-grigie con licheni, per tetti di città",
- "px": 1024
+ "note": "Lastre di ardesia irregolari grigio-azzurre, con venature ruggine e muschio, per tetti di città",
+ "px": 1024,
+ "normal_match": 0.88,
+ "normal_steepness": 1.44
 }

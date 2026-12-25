@@ -7,5 +7,7 @@
   "floe"
  ],
  "note": "Scoglio scuro e bagnato con colonie di balani e alghe",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.97,
+ "normal_steepness": 1.1
 }

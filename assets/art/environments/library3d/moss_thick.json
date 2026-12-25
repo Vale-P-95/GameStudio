@@ -9,5 +9,7 @@
   "scrivenhold"
  ],
  "note": "Muschio folto a cuscini, usabile come copertura",
- "px": 1024
+ "px": 1024,
+ "normal_match": 0.97,
+ "normal_steepness": 2.11
 }

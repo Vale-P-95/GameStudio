@@ -12,5 +12,7 @@
   "scrivenhold"
  ],
  "note": "Tela grezza con cuciture e toppe, per tende, vele e teloni",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 2.74
 }

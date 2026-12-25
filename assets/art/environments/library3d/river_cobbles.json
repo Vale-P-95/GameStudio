@@ -6,5 +6,7 @@
   "stillmere"
  ],
  "note": "Ciottoli di fiume nella terra",
- "px": 1024
+ "px": 2048,
+ "normal_match": 1.0,
+ "normal_steepness": 1.89
 }

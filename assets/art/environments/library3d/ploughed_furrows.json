@@ -7,5 +7,7 @@
   "eight_vales"
  ],
  "note": "Solchi arati con zolle e stoppie, per i campi",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 0.95
 }

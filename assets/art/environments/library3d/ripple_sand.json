@@ -6,5 +6,7 @@
   "narrows"
  ],
  "note": "Sabbia umida increspata dalla marea, con ghiaino e conchiglie",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.89,
+ "normal_steepness": 2.73
 }

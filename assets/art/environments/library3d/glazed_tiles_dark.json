@@ -5,6 +5,8 @@
  "lands": [
   "eight_vales"
  ],
- "note": "Tegole curve invetriate blu ardesia, per padiglioni e portali",
- "px": 1024
+ "note": "Tegole curve invetriate grigio ardesia, per padiglioni e portali",
+ "px": 1024,
+ "normal_match": 0.81,
+ "normal_steepness": 0.93
 }

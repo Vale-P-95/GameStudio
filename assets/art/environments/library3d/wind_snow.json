@@ -6,5 +6,7 @@
   "floe"
  ],
  "note": "Neve compatta dal vento, con dune, creste e ghiaccio vivo",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 1.26
 }

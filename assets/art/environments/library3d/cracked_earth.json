@@ -6,5 +6,7 @@
   "hollow_plains"
  ],
  "note": "Terra arsa e crepata a placche, con sassolini",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 2.46
 }

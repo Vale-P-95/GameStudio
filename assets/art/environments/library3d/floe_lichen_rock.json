@@ -1,0 +1,12 @@
+{
+ "family": "land_floe",
+ "tile_m": 3.0,
+ "depth_m": 0.24,
+ "lands": [
+  "floe"
+ ],
+ "note": "Roccia grigio-azzurra fratturata con croste di licheni, macchie di ruggine e neve",
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 0.63
+}

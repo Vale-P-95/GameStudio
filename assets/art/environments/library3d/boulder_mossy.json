@@ -8,5 +8,7 @@
   "eight_vales"
  ],
  "note": "Massi tondeggianti con muschio nelle fughe",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 1.23
 }

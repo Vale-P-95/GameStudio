@@ -12,5 +12,7 @@
   "scrivenhold"
  ],
  "note": "Grandi lastre consumate con muschio a cuscinetti nei giunti: piazze, cortili, santuari, pavimenti.",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 2.98
 }

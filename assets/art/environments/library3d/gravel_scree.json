@@ -8,5 +8,7 @@
   "hollow_plains"
  ],
  "note": "Ghiaione di pietre spigolose con licheni, per pendii e frane",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 1.14
 }

@@ -9,5 +9,7 @@
   "narrows"
  ],
  "note": "Assi larghe e stagionate con fessure, nodi e teste di chiodo, per pareti, porte e staccionate",
- "px": 1024
+ "px": 1024,
+ "normal_match": 0.85,
+ "normal_steepness": 2.26
 }

@@ -8,5 +8,7 @@
   "eight_vales"
  ],
  "note": "Prato a ciuffi d'erba con chiazze di trifoglio e fiorellini",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.89,
+ "normal_steepness": 1.4
 }

@@ -7,5 +7,7 @@
   "narrows"
  ],
  "note": "Coppi di terracotta con muschio nei canali",
- "px": 1024
+ "px": 1024,
+ "normal_match": 0.8,
+ "normal_steepness": 0.92
 }

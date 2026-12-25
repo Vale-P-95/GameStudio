@@ -8,5 +8,7 @@
   "narrows"
  ],
  "note": "Scandole di cedro sovrapposte con punte sollevate, alcune argentate e muschiose",
- "px": 1024
+ "px": 1024,
+ "normal_match": 0.9,
+ "normal_steepness": 1.3
 }

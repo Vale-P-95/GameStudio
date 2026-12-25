@@ -8,5 +8,7 @@
   "stillmere"
  ],
  "note": "Pannelli di legno intagliati e dipinti, con la vernice consumata sui rilievi",
- "px": 1024
+ "px": 1024,
+ "normal_match": 0.99,
+ "normal_steepness": 2.29
 }

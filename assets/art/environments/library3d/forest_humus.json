@@ -6,5 +6,7 @@
   "cedar_deep"
  ],
  "note": "Terriccio scuro con radici affioranti e foglie morte: bosco fitto",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.89,
+ "normal_steepness": 1.52
 }

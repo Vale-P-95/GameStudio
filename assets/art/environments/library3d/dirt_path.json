@@ -8,5 +8,7 @@
   "narrows"
  ],
  "note": "Sentiero di terra battuta con pietre affondate e due solchi lungo l'asse V",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.85,
+ "normal_steepness": 1.82
 }

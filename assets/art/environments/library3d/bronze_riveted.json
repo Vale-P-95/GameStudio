@@ -8,5 +8,7 @@
   "narrows"
  ],
  "note": "Lastre di bronzo martellato e rivettato con verderame",
- "px": 1024
+ "px": 1024,
+ "normal_match": 0.72,
+ "normal_steepness": 1.82
 }

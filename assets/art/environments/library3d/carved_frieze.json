@@ -8,5 +8,7 @@
   "stillmere"
  ],
  "note": "Fascia scolpita con tralcio a girali, toro e dentelli: una ripetizione in altezza copre 1,2 m di muro.",
- "px": 1024
+ "px": 1024,
+ "normal_match": 0.89,
+ "normal_steepness": 1.21
 }

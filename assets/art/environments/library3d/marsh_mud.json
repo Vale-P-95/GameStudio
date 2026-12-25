@@ -6,5 +6,7 @@
   "stillmere"
  ],
  "note": "Fango di palude con pozze d'acqua e ceppi di canne: rive e acquitrini",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.87,
+ "normal_steepness": 2.09
 }

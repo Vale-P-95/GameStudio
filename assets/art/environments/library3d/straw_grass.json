@@ -6,5 +6,7 @@
   "hollow_plains"
  ],
  "note": "Erba secca color paglia a ciuffi, con chiazze di terra nuda",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.97,
+ "normal_steepness": 1.21
 }

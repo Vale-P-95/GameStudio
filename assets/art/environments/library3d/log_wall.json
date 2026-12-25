@@ -8,5 +8,7 @@
   "narrows"
  ],
  "note": "Parete di tronchi tondi sovrapposti, con resti di corteccia, muschio e argilla nelle fughe",
- "px": 2048
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 0.95
 }
