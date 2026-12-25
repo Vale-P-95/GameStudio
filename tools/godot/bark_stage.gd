@@ -1,5 +1,6 @@
 ## Before and after of a trunk, from the same three places: near, middle distance, against the sun.
 ## Usage: godot --path . res://tools/godot/bark_stage.tscn -- <out_dir> <model:atlas,...>
+##   (atlas "kit" for a tree of the villages)
 ##   [preset] [presets file]
 extends Node3D
 
@@ -57,12 +58,15 @@ func _ready() -> void:
 
 func _shoot(folder: String, model: String, atlas: String) -> void:
 	var tree := MeshInstance3D.new()
-	tree.mesh = TreeLibrary.mesh(model, atlas)
+	var kit := atlas == "kit"
+	tree.mesh = KitLibrary.mesh(model, 0) if kit else TreeLibrary.mesh(model, atlas)
 	add_child(tree)
-	var facts: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("%s%s.json" % [TreeLibrary.DIR, model])
-	)
-	var radius := float(facts.get("trunk_radius_m", 0.8))
+	var radius := 0.35
+	if not kit:
+		var facts: Dictionary = JSON.parse_string(
+			FileAccess.get_file_as_string("%s%s.json" % [TreeLibrary.DIR, model])
+		)
+		radius = float(facts.get("trunk_radius_m", 0.8))
 	for view: Array in VIEWS:
 		# The sun comes from the side of the eye, except in the view against the light.
 		var back: bool = view[0] == "controluce"

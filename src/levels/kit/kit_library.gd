@@ -52,6 +52,8 @@ const FLOE_SURFACES: Dictionary[String, String] = {
 }
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
+## Trunks and limbs of the village trees that wear a bark of tools/art/bark: the name follows.
+const BARK_PREFIX := "M_HP_Bark_"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 ## Pieces of this land have living leaves (wind, light through them), by the word after the
 ## land in their name; "" is the look of the others.
@@ -103,6 +105,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	if found == null and level > 0:
 		found = mesh(piece, level - 1, folder)
 	KitCloth.dress(found)
+	_wear_bark(found)
 	_add_grain(found, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
 	if found != null and SOAKED.has(piece):
 		_soak(found, SOAKED[piece])
@@ -188,6 +191,14 @@ static func dressed(source: Mesh) -> Mesh:
 
 
 ## The solid surface gets the grain of its matter up close and the stone colour of the land.
+static func _wear_bark(target: Mesh) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i)
+		if plain != null and plain.resource_name.begins_with(BARK_PREFIX):
+			var bark := plain.resource_name.trim_prefix(BARK_PREFIX)
+			target.surface_set_material(i, TreeLibrary.bark_material(bark))
+
+
 static func _add_grain(target: Mesh, land: String) -> void:
 	for i in target.get_surface_count() if target != null else 0:
 		var plain := target.surface_get_material(i) as BaseMaterial3D
