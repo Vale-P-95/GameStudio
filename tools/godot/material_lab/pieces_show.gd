@@ -1,6 +1,7 @@
 ## Photographs the modular pieces (library3d/pieces/*.glb, loaded at run time) wearing library
 ## materials by role, near and far, with a 1.70 m stand-in for the hero.
-## Usage (throwaway project): res://tools/godot/material_lab/pieces_show.tscn -- <out_dir> [groups ...]
+## Usage (throwaway project):
+## res://tools/godot/material_lab/pieces_show.tscn -- <out_dir> [groups ...]
 extends Node3D
 
 const Lib := preload("res://assets/art/environments/library3d/library3d.gd")
@@ -12,69 +13,233 @@ const ROLES := {
 	"joint": [["rock_mountain", "cliff_sandstone"], Color(0.45, 0.4, 0.36), {}],
 	"rock": [["boulder_mossy", "rock_mountain"], Color(1, 1, 1), {}],
 	"wood": [["timber_beams", "pier_decking"], Color(1, 1, 1), {}],
-	"post": [["weathered_planks"], Color(0.85, 0.72, 0.58), {"normal_strength": 0.5, "depth_m": 0.0}],
+	"post":
+	[["weathered_planks"], Color(0.85, 0.72, 0.58), {"normal_strength": 0.5, "depth_m": 0.0}],
 	"bark": [["timber_beams"], Color(0.8, 0.68, 0.56), {}],
 	"endgrain": [["log_ends"], Color(1.1, 1.0, 0.85), {}],
-	"shingle": [["weathered_planks"], Color(0.82, 0.58, 0.44), {"normal_strength": 0.3, "depth_m": 0.0}],
-	"shingle_dark": [["weathered_planks"], Color(0.52, 0.38, 0.33), {"normal_strength": 0.3, "depth_m": 0.0}],
+	"shingle":
+	[["weathered_planks"], Color(0.82, 0.58, 0.44), {"normal_strength": 0.3, "depth_m": 0.0}],
+	"shingle_dark":
+	[["weathered_planks"], Color(0.52, 0.38, 0.33), {"normal_strength": 0.3, "depth_m": 0.0}],
 	"soil": [["dirt_path"], Color(1, 1, 1), {}],
 	"ice": [["ice_glacier"], Color(1, 1, 1), {}],
 }
 ## Rocks of the lands, one per picture: piece -> [camera position, camera target, roles that differ
 ## from ROLES]. A second picture shows the _lod1 file.
 const LANDS := {
-	"plains_overhang": [Vector3(4.2, 5.0, 9.4), Vector3(0.1, 1.5, 0.0), {
-		"rock": [["hollow_sandstone", "cliff_sandstone"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "hollow_gold_grass",
-			"cover_amount": 0.45, "cover_upward": 1.0}]}],
-	"plains_cairn": [Vector3(2.2, 3.7, 5.6), Vector3(0.1, 1.1, 0.0), {
-		"rock": [["hollow_sandstone", "cliff_sandstone"], Color(1, 1, 1), {"tile_m": 2.4, "normal_strength": 0.5}]}],
-	"plains_millstone": [Vector3(0.6, 2.4, 4.4), Vector3(0.0, 0.7, 0.0), {
-		"stone": [["wind_snow"], Color(0.62, 0.55, 0.38), {"normal_strength": 0.5, "depth_m": 0.0}],
-		"rock": [["hollow_sandstone", "cliff_sandstone"], Color(1, 1, 1), {"tile_m": 2.4}],
-		"soil": [["hollow_gold_grass"], Color(1, 1, 1), {}]}],
-	"floe_basalt": [Vector3(0.6, 4.6, 8.0), Vector3(0.0, 1.1, 0.0), {
-		"rock": [["floe_basalt_columns"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "floe_combed_snow",
-			"cover_amount": 0.3, "cover_upward": 1.0}],
-		"ice": [["ice_glacier"], Color(1.3, 1.25, 1.2), {}]}],
-	"floe_ice_slabs": [Vector3(-3.6, 4.8, 9.0), Vector3(0.0, 1.4, 0.0), {
-		"ice": [["ice_glacier"], Color(1.3, 1.25, 1.2), {"tile_m": 8.0, "normal_strength": 0.6, "cover": "floe_combed_snow",
-			"cover_amount": 0.35, "cover_upward": 1.0}]}],
-	"stillmere_standing_stone": [Vector3(-1.4, 2.6, 5.0), Vector3(0.1, 1.1, 0.0), {
-		"stone": [["wind_snow"], Color(0.36, 0.38, 0.32), {"depth_m": 0.0, "normal_strength": 0.6, "cover": "moss_thick",
-			"cover_amount": 0.4, "cover_upward": 1.0}],
-		"rock": [["stillmere_grey_erratic"], Color(1, 1, 1), {}],
-		"soil": [["stillmere_marsh_turf"], Color(1, 1, 1), {"cover": "moss_thick", "cover_amount": 0.4}]}],
-	"cedar_split_rock": [Vector3(0.6, 4.2, 7.4), Vector3(0.0, 1.1, 0.0), {
-		"rock": [["cedar_cleft_rock"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "moss_thick",
-			"cover_amount": 0.42, "cover_upward": 0.7}],
-		"resin": [["ice_glacier"], Color(2.2, 0.9, 0.12), {"normal_strength": 0.5}]}],
-	"vales_slab_crag": [Vector3(-3.4, 4.6, 8.8), Vector3(-0.2, 1.4, 0.0), {
-		"rock": [["vales_cliff"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "moss_thick",
-			"cover_amount": 0.38, "cover_upward": 1.0}]}],
-	"narrows_arch": [Vector3(-2.6, 4.4, 9.4), Vector3(0.0, 1.7, 0.0), {
-		"rock": [["narrows_gorge_cliff"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "moss_thick",
-			"cover_amount": 0.36, "cover_upward": 1.0}]}],
-	"scrivenhold_ruin": [Vector3(-3.3, 4.0, 4.8), Vector3(0.0, 0.6, 0.0), {
-		"stone": [["vales_slab"], Color(1.0, 0.97, 0.95), {"tile_m": 6.0, "normal_strength": 0.4}],
-		"soil": [["cedar_path"], Color(1, 1, 1), {}]}],
+	"plains_overhang":
+	[
+		Vector3(4.2, 5.0, 9.4),
+		Vector3(0.1, 1.5, 0.0),
+		{
+			"rock":
+			[
+				["hollow_sandstone", "cliff_sandstone"],
+				Color(1, 1, 1),
+				{
+					"normal_strength": 0.6,
+					"cover": "hollow_gold_grass",
+					"cover_amount": 0.45,
+					"cover_upward": 1.0
+				}
+			]
+		}
+	],
+	"plains_cairn":
+	[
+		Vector3(2.2, 3.7, 5.6),
+		Vector3(0.1, 1.1, 0.0),
+		{
+			"rock":
+			[
+				["hollow_sandstone", "cliff_sandstone"],
+				Color(1, 1, 1),
+				{"tile_m": 2.4, "normal_strength": 0.5}
+			]
+		}
+	],
+	"plains_millstone":
+	[
+		Vector3(0.6, 2.4, 4.4),
+		Vector3(0.0, 0.7, 0.0),
+		{
+			"stone":
+			[["wind_snow"], Color(0.62, 0.55, 0.38), {"normal_strength": 0.5, "depth_m": 0.0}],
+			"rock": [["hollow_sandstone", "cliff_sandstone"], Color(1, 1, 1), {"tile_m": 2.4}],
+			"soil": [["hollow_gold_grass"], Color(1, 1, 1), {}]
+		}
+	],
+	"floe_basalt":
+	[
+		Vector3(0.6, 4.6, 8.0),
+		Vector3(0.0, 1.1, 0.0),
+		{
+			"rock":
+			[
+				["floe_basalt_columns"],
+				Color(1, 1, 1),
+				{
+					"normal_strength": 0.6,
+					"cover": "floe_combed_snow",
+					"cover_amount": 0.3,
+					"cover_upward": 1.0
+				}
+			],
+			"ice": [["ice_glacier"], Color(1.3, 1.25, 1.2), {}]
+		}
+	],
+	"floe_ice_slabs":
+	[
+		Vector3(-3.6, 4.8, 9.0),
+		Vector3(0.0, 1.4, 0.0),
+		{
+			"ice":
+			[
+				["ice_glacier"],
+				Color(1.3, 1.25, 1.2),
+				{
+					"tile_m": 8.0,
+					"normal_strength": 0.6,
+					"cover": "floe_combed_snow",
+					"cover_amount": 0.35,
+					"cover_upward": 1.0
+				}
+			]
+		}
+	],
+	"stillmere_standing_stone":
+	[
+		Vector3(-1.4, 2.6, 5.0),
+		Vector3(0.1, 1.1, 0.0),
+		{
+			"stone":
+			[
+				["wind_snow"],
+				Color(0.36, 0.38, 0.32),
+				{
+					"depth_m": 0.0,
+					"normal_strength": 0.6,
+					"cover": "moss_thick",
+					"cover_amount": 0.4,
+					"cover_upward": 1.0
+				}
+			],
+			"rock": [["stillmere_grey_erratic"], Color(1, 1, 1), {}],
+			"soil":
+			[["stillmere_marsh_turf"], Color(1, 1, 1), {"cover": "moss_thick", "cover_amount": 0.4}]
+		}
+	],
+	"cedar_split_rock":
+	[
+		Vector3(0.6, 4.2, 7.4),
+		Vector3(0.0, 1.1, 0.0),
+		{
+			"rock":
+			[
+				["cedar_cleft_rock"],
+				Color(1, 1, 1),
+				{
+					"normal_strength": 0.6,
+					"cover": "moss_thick",
+					"cover_amount": 0.42,
+					"cover_upward": 0.7
+				}
+			],
+			"resin": [["ice_glacier"], Color(2.2, 0.9, 0.12), {"normal_strength": 0.5}]
+		}
+	],
+	"vales_slab_crag":
+	[
+		Vector3(-3.4, 4.6, 8.8),
+		Vector3(-0.2, 1.4, 0.0),
+		{
+			"rock":
+			[
+				["vales_cliff"],
+				Color(1, 1, 1),
+				{
+					"normal_strength": 0.6,
+					"cover": "moss_thick",
+					"cover_amount": 0.38,
+					"cover_upward": 1.0
+				}
+			]
+		}
+	],
+	"narrows_arch":
+	[
+		Vector3(-2.6, 4.4, 9.4),
+		Vector3(0.0, 1.7, 0.0),
+		{
+			"rock":
+			[
+				["narrows_gorge_cliff"],
+				Color(1, 1, 1),
+				{
+					"normal_strength": 0.6,
+					"cover": "moss_thick",
+					"cover_amount": 0.36,
+					"cover_upward": 1.0
+				}
+			]
+		}
+	],
+	"scrivenhold_ruin":
+	[
+		Vector3(-3.3, 4.0, 4.8),
+		Vector3(0.0, 0.6, 0.0),
+		{
+			"stone":
+			[["vales_slab"], Color(1.0, 0.97, 0.95), {"tile_m": 6.0, "normal_strength": 0.4}],
+			"soil": [["cedar_path"], Color(1, 1, 1), {}]
+		}
+	],
 }
 ## group -> [[piece, position, yaw degrees], ...]
 const GROUPS := {
-	"walls": [["wall_drystone_a", Vector3(-2.4, 0, 0), 0.0], ["wall_drystone_b", Vector3(-0.4, 0, 0), 0.0],
-		["wall_drystone_c", Vector3(1.6, 0, 0), 0.0], ["wall_end_a", Vector3(3.0, 0, 0), 0.0],
-		["wall_pillar_a", Vector3(-3.75, 0, 0), 0.0], ["wall_pillar_b", Vector3(4.2, 0, 0.2), 15.0]],
-	"ground": [["flagstones_a", Vector3(-2.3, 0, 0), 0.0], ["flagstones_b", Vector3(-0.2, 0, 0), 0.0],
-		["kerb_cobble_a", Vector3(-2.3, 0, 1.45), 0.0], ["kerb_cobble_b", Vector3(-0.2, 0, 1.45), 0.0],
-		["platform_plank_a", Vector3(2.2, 0, 0), 0.0], ["platform_plank_b", Vector3(2.4, 0, -2.3), 0.0]],
-	"detail": [["log_stack_a", Vector3(-2.2, 0, 0.6), 35.0], ["roof_shingle_a", Vector3(0.2, 0, 0), 0.0],
-		["roof_shingle_b", Vector3(2.4, 0, 0), 0.0]],
-	"rocks": [["rock_cluster_a", Vector3(-3.0, 0, 1.0), 0.0], ["rock_cluster_b", Vector3(-1.0, 0, 1.2), 0.0],
-		["boulder_a", Vector3(-2.4, 0, -1.6), 20.0], ["boulder_b", Vector3(0.6, 0, -1.4), 0.0],
-		["boulder_c", Vector3(3.3, 0, -0.4), -15.0]],
-	"wood": [["log_stack_a", Vector3(-2.6, 0, 0), 25.0], ["log_stack_b", Vector3(-0.7, 0, 0.5), 65.0],
-		["fence_rail_a", Vector3(-2.0, 0, -1.8), 0.0], ["fence_rail_b", Vector3(0.0, 0, -1.8), 0.0],
-		["fence_rail_c", Vector3(2.0, 0, -1.8), 0.0], ["fence_post", Vector3(3.05, 0, -1.8), 0.0],
-		["roof_shingle_a", Vector3(1.2, 0, 0), 0.0], ["roof_shingle_b", Vector3(3.3, 0, 0), 0.0]],
+	"walls":
+	[
+		["wall_drystone_a", Vector3(-2.4, 0, 0), 0.0],
+		["wall_drystone_b", Vector3(-0.4, 0, 0), 0.0],
+		["wall_drystone_c", Vector3(1.6, 0, 0), 0.0],
+		["wall_end_a", Vector3(3.0, 0, 0), 0.0],
+		["wall_pillar_a", Vector3(-3.75, 0, 0), 0.0],
+		["wall_pillar_b", Vector3(4.2, 0, 0.2), 15.0]
+	],
+	"ground":
+	[
+		["flagstones_a", Vector3(-2.3, 0, 0), 0.0],
+		["flagstones_b", Vector3(-0.2, 0, 0), 0.0],
+		["kerb_cobble_a", Vector3(-2.3, 0, 1.45), 0.0],
+		["kerb_cobble_b", Vector3(-0.2, 0, 1.45), 0.0],
+		["platform_plank_a", Vector3(2.2, 0, 0), 0.0],
+		["platform_plank_b", Vector3(2.4, 0, -2.3), 0.0]
+	],
+	"detail":
+	[
+		["log_stack_a", Vector3(-2.2, 0, 0.6), 35.0],
+		["roof_shingle_a", Vector3(0.2, 0, 0), 0.0],
+		["roof_shingle_b", Vector3(2.4, 0, 0), 0.0]
+	],
+	"rocks":
+	[
+		["rock_cluster_a", Vector3(-3.0, 0, 1.0), 0.0],
+		["rock_cluster_b", Vector3(-1.0, 0, 1.2), 0.0],
+		["boulder_a", Vector3(-2.4, 0, -1.6), 20.0],
+		["boulder_b", Vector3(0.6, 0, -1.4), 0.0],
+		["boulder_c", Vector3(3.3, 0, -0.4), -15.0]
+	],
+	"wood":
+	[
+		["log_stack_a", Vector3(-2.6, 0, 0), 25.0],
+		["log_stack_b", Vector3(-0.7, 0, 0.5), 65.0],
+		["fence_rail_a", Vector3(-2.0, 0, -1.8), 0.0],
+		["fence_rail_b", Vector3(0.0, 0, -1.8), 0.0],
+		["fence_rail_c", Vector3(2.0, 0, -1.8), 0.0],
+		["fence_post", Vector3(3.05, 0, -1.8), 0.0],
+		["roof_shingle_a", Vector3(1.2, 0, 0), 0.0],
+		["roof_shingle_b", Vector3(3.3, 0, 0), 0.0]
+	],
 }
 
 var _materials := {}
@@ -104,13 +269,17 @@ func _ready() -> void:
 			piece.rotation_degrees.y = entry[2]
 			root.add_child(piece)
 		_hero(root, Vector3(4.6, 0, 1.4))
-		for view: Array in [["near", Vector3(0.3, 2.9, 6.2), Vector3(0.1, 0.35, -0.3)],
-				["far", Vector3(6.0, 4.5, 14.0), Vector3(0.0, 0.5, 0.0)]]:
+		for view: Array in [
+			["near", Vector3(0.3, 2.9, 6.2), Vector3(0.1, 0.35, -0.3)],
+			["far", Vector3(6.0, 4.5, 14.0), Vector3(0.0, 0.5, 0.0)]
+		]:
 			camera.look_at_from_position(view[1], view[2])
 			for i in 6:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_jpg("%s/%s_%s.jpg" % [out, group, view[0]], 0.9)
+			get_viewport().get_texture().get_image().save_jpg(
+				"%s/%s_%s.jpg" % [out, group, view[0]], 0.9
+			)
 		root.free()
 		print("shot ", group)
 	for piece: String in LANDS:
@@ -130,7 +299,9 @@ func _ready() -> void:
 			for i in 4:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_jpg("%s/%s%s.jpg" % [out, piece, suffix], 0.92)
+			get_viewport().get_texture().get_image().save_jpg(
+				"%s/%s%s.jpg" % [out, piece, suffix], 0.92
+			)
 			root.free()
 		print("shot ", piece)
 	get_tree().quit()
@@ -156,7 +327,9 @@ func _load(piece: String) -> Node3D:
 		var made := MeshInstance3D.new()
 		made.mesh = mesh
 		for i in mesh.get_surface_count():
-			made.set_surface_override_material(i, _material(mesh.surface_get_material(i).resource_name))
+			made.set_surface_override_material(
+				i, _material(mesh.surface_get_material(i).resource_name)
+			)
 		made.transform = node.transform
 		node.get_parent().add_child(made)
 		node.free()

@@ -20,13 +20,17 @@ func _ready() -> void:
 		if not wanted.is_empty() and not wanted.has(name):
 			continue
 		var pieces := _pieces(Lib.material(name))
-		for view: Array in [["near", Vector3(1.0, 1.55, 2.6), Vector3(-0.1, 0.9, -0.4)],
-				["far", Vector3(7.0, 5.0, 17.0), Vector3(0.0, 0.8, 0.0)]]:
+		for view: Array in [
+			["near", Vector3(1.0, 1.55, 2.6), Vector3(-0.1, 0.9, -0.4)],
+			["far", Vector3(7.0, 5.0, 17.0), Vector3(0.0, 0.8, 0.0)]
+		]:
 			camera.look_at_from_position(view[1], view[2])
 			for i in 3:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_jpg("%s/%s_%s.jpg" % [out, name, view[0]], 0.9)
+			get_viewport().get_texture().get_image().save_jpg(
+				"%s/%s_%s.jpg" % [out, name, view[0]], 0.9
+			)
 		pieces.free()
 		print("shot ", name)
 	get_tree().quit()
