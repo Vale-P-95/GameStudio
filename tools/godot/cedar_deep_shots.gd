@@ -18,6 +18,7 @@ const VIEWS := {
 	# The loggers' village at the Timber Yard, as in its concept and from the four levels.
 	"villaggio": [Vector3(-27.0, 3.2, 416.5), Vector3(-25, 5.0, 390), 70.0, "9.5"],
 	"villaggio_alto": [Vector3(-34, 44, 436), Vector3(-22, 0, 388), 60.0, "9.5"],
+	"cresta_sentiero": [Vector3(87.5, 1.8, -99), Vector3(89, 1.4, -124), 72.0, "cedar_noon"],
 	"villaggio_strada": [Vector3(-31, 1.7, 401), Vector3(-34, 6, 372), 75.0, "cedar_morning"],
 	"villaggio_terrazza": [Vector3(-12, 1.8, 397), Vector3(-36, 3, 386), 75.0, "cedar_morning"],
 	# The water sawmill on the Cedar Run (plate 36).

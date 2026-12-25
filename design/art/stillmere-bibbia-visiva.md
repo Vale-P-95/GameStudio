@@ -126,6 +126,7 @@ Densità: canneto 40.000 istanze (level design 5.4), visibilità 150 m, impostor
 
 ## 7. Acqua e nebbia
 
+- **Regola di Valerio (25/12/2026, D-068), per tutte le terre:** l'acqua è verosimile e realistica e prosegue quella già in uso. Niente acqua a strati dipinti alla Wind Waker. Dove i punti qui sotto dicono "dipinta", vince questa regola.
 - Piano d'acqua unico a Y = 0, colore profondo `#4F6B66`, basso fondale `#8FAEA3`, depth fade 1,5 m, schiuma di riva `#DDE8E2` a bande sottili dipinte. Niente rifrazione. Riflesso: gradiente del cielo, non planare.
 - Superficie con onde lente a due normali scorrevoli, ruvidezza 0,25. È l'unica superficie con un minimo di brillantezza.
 - Acqua del guado: più chiara e trasparente `#9AB8B0`, ciottoli visibili.

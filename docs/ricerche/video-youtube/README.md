@@ -49,7 +49,7 @@ In più del primo giro: per due video ho guardato anche un fotogramma (indicati 
 |---|---|---|---|
 | [Procedural Grass in Ghost of Tsushima](https://www.youtube.com/watch?v=Ibe1JBF5i5Y)* (GDC) | Contro lo sfarfallio lontano: allineare le normali dei fili a quella del ciuffo e togliere lucentezza. Contro i fili troppo sottili: allargarli un poco quando si vedono di taglio. Ciuffi (celle di Voronoi) per variare altezza, direzione e colore. Lontanissimo: una texture dipinta sul terreno | allargamento e sfarfallio 14, ciuffi 6, lontano 19 | `storybook_grass.gdshader`: la lucentezza è già a zero, l'allargamento di taglio non c'è |
 | [Genshin Impact: Crafting an Anime-Style Open World](https://www.youtube.com/watch?v=-JFyAdI_rO8) (GDC) | Ombra del viso da una maschera dipinta che segue il sole; erba che prende il colore del terreno; rocce con texture diverse per vicino, medio e lontano; chiome con normali sferiche | viso 13, erba 20, rocce 21, alberi 23 | Volto di Wren e dei paesani, rocce e mesa |
-| [How Wind Waker Builds Its Water Materials](https://www.youtube.com/watch?v=8NL9Cc05CYk)* | Acqua dipinta con pochi strati: schiuma a due scale unite tenendo il punto più chiaro, una texture che ne sposta un'altra, schiuma che sparisce in lontananza grazie alle mipmap scurite | tutto, 10 minuti circa | Acqua di Stillmere, rive e cascate: stile leggero, senza simulazioni |
+| [How Wind Waker Builds Its Water Materials](https://www.youtube.com/watch?v=8NL9Cc05CYk)* | Acqua dipinta con pochi strati: schiuma a due scale unite tenendo il punto più chiaro, una texture che ne sposta un'altra, schiuma che sparisce in lontananza grazie alle mipmap scurite | tutto, 10 minuti circa | Acqua di Stillmere, rive e cascate: **scartata da Valerio il 25/12/2026**: l'acqua resta verosimile e realistica (D-068) |
 | [A Guide to Good Combat Feel](https://www.youtube.com/watch?v=FpGgpUWEb_k) | Scaletta di un colpo: carica, reazione del nemico in circa 0,1 s, fermo di uno o pochi fotogrammi, scossa disattivabile, suono curato, recupero lungo | circa 1-5 | Controllo dei colpi: fermo e scosse li abbiamo già |
 | [Taking an Axe to God of War](https://www.youtube.com/watch?v=kX8Jn3XPoWQ) (GDC) | Il peso viene anche dalle reazioni diverse del nemico (spostamento e durata) e dall'arma che resta infissa prima di essere strappata | ascia 9, reazioni 25 | Reazioni ai colpi delle creature |
 | [Evolving Combat in God of War](https://www.youtube.com/watch?v=hE5tWF-Ou2k) (GDC) | Con la telecamera vicina: solo pochi nemici attaccano insieme (gettoni di aggressività, con precedenza a chi è inquadrato) e si dispongono per non coprirsi | circa 7-12 | Scontri con più nemici. L'indicatore fuori campo l'abbiamo già |
@@ -61,7 +61,7 @@ In più del primo giro: per due video ho guardato anche un fotogramma (indicati 
 1. **Texture streaming di Godot 4.8**, in un ramo di prova: è il rimedio più diretto alla memoria video. Da verificare prima
    se vale con i nostri shader e con Terrain3D (non l'ho potuto leggere nella documentazione) e se gli addon reggono la 4.8.
 2. **Erba: fili allargati di taglio e normali unite in lontananza.** Poche righe di shader, filmato prima e dopo.
-3. **Acqua a strati dipinti** su una riva, da confrontare con quella di oggi.
+3. ~~Acqua a strati dipinti su una riva~~: **scartata da Valerio il 25/12/2026**. L'acqua resta verosimile e realistica e prosegue quella già in uso (D-068).
 4. **Gettoni di aggressività** negli scontri di gruppo (nel codice non ne ho trovati).
 5. **Capelli di Wren** con ossa a molla: prima il `SpringBoneSimulator3D` di Godot, che usiamo già per la fionda; l'addon solo se non basta.
 
@@ -83,3 +83,34 @@ Nella ricerca di YouTube, in inglese: "godot 4.6 IK foot placement", "foot slidi
 "GDC procedural quadruped animation", "godot 4 painterly stylized lighting shader", "godot 4 stylized grass shimmering",
 "godot 4 cheap fog stylized atmosphere", "godot 4 optimization VRAM low end GPU", "godot 4.6 stylized water shader",
 "GDC inertialization", "quadruped walk cycle weight blender", "GDC painterly rendering talk".
+
+## Terzo giro (25/12/2026): Blender, AI per modellare, Claude Code con Godot
+
+Trascrizioni lette a brani; un fotogramma guardato (confronto di topologie, indicato con *). Niente installato o provato.
+
+| Video | Che cosa insegna | Minuto | Dove nel lavoro |
+|---|---|---|---|
+| [Personaggio in Blender con Claude Code](https://www.youtube.com/watch?v=F9fKaDhUS2I) (A. Santos) | Un corpo base fatto e approvato a mano, poi una skill che lo **copia e adatta** invece di partire da zero. Gli errori diventano regole: capelli a strati, toccare solo la parte richiesta, misurare le compenetrazioni prima di mostrare | 0-4 | Skill nostra per paesani e personaggi. Il link al suo plugin non l'ho trovato |
+| [Un artista 3D prova Claude in Blender](https://www.youtube.com/watch?v=cvrT57Z8f1Q) | Con immagini di riferimento da tutti i lati la forma viene bene, la topologia no: anelli che girano a caso, maglia densa | 2-8 | Controllare sempre la maglia, non solo il render |
+| [Claude che gioca e corregge un gioco Godot](https://www.youtube.com/watch?v=MY6c7ldhUTI) | Con un server MCP l'AI avvia il gioco, preme i tasti, fa screenshot e rifà la prova dopo ogni correzione. La sensazione di gioco resta da giudicare a mano | tutto, 4 minuti | [Godot MCP Runtime](https://raw.githubusercontent.com/Erodenn/godot-mcp-runtime/main/README.md): MIT, Godot 4.5+, Node 20+. Esegue codice con i permessi dell'utente |
+| [12 giorni per un gioco con Claude](https://www.youtube.com/watch?v=gxeMisB4J9E) | Rifinire il combattimento con capsule prima della grafica; dare un'immagine da raggiungere; una modifica alla volta | 12 | Conferma il nostro metodo |
+| [Workflow di gioco con Claude, Blender e Godot](https://www.youtube.com/watch?v=2k2rsxl7djM) (sponsorizzato da Higgsfield) | Video di riferimento in vista **divisa fronte e lato**, usati per animare i modelli | 0-2 | La profondità da una sola camera è il punto debole del nostro studio di animazione. Costa crediti |
+| [Topologia con l'AI: confronto](https://www.youtube.com/watch?v=3hagi51IxeY)* (11 mesi fa) | Fra gli strumenti provati Hunyuan dà la maglia più pulita, Tripo più dettagli; tutti lasciano difetti da correggere (vertici doppi, bordi aperti) | 8-13 | Basi image-to-3D: sempre pulizia e controllo |
+| [Personaggio dipinto a mano in Blender](https://www.youtube.com/watch?v=_w1Ya70diWU) | Cuocere nella texture solo una luce ambiente morbida (volume e incavi), senza ombre nette, poi dipingerci sopra; lo shader resta semplice | 6 e oltre | Volume dei paesani e degli oggetti senza costo nel gioco |
+| [Personaggio in stile dipinto](https://www.youtube.com/watch?v=puKOeNHl2RI) | Prima i colori di base, poi le ombre; separare bene le zone del viso con il valore | 2 | Volti |
+
+### Cosa proverei dal terzo giro, in ordine
+
+1. **Luce ambiente morbida cotta nella texture** su un solo paesano, prima e dopo nel gioco. Non aggiunge memoria se sta nella texture che c'è già.
+2. **Una skill "personaggio dal corpo base"** con le regole nate dagli errori (le nostre sono in `docs/ERRORI.md`).
+3. **Godot MCP Runtime** su una copia del progetto, per vedere se aggiunge qualcosa al collaudatore che abbiamo.
+
+### Visto e non proposto
+
+- **Mesh2Motion** (rig e animazioni gratis, [video](https://www.youtube.com/watch?v=XlPhdoRq_Gg)): già proposto in `docs/tech/ricerca-tecniche-godot-2026-12.md`.
+- **Buildify** (edifici con geometry nodes, [video](https://www.youtube.com/watch?v=PBWhl0lmBhc)): costruiamo già gli edifici con i nostri script; licenza non controllata.
+- **Creature stilizzate scolpite** ([video](https://www.youtube.com/watch?v=U94tQHEdHOA)): il metodo è manuale e per noi vale la base image-to-3D.
+- **Capelli con hair card:** non letti; c'è già HairMesh fra le proposte.
+
+Ricerche: Claude con Blender e MCP, Claude Code e Godot, pulizia e retopologia di modelli generati, auto-rigging, texture
+dipinte a mano, creature stilizzate, edifici con geometry nodes, capelli in Blender.

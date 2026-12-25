@@ -1,0 +1,25 @@
+{
+ "name": "tree_sunflower_plains_b",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 816,
+   "bytes": 35560
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 354,
+   "bytes": 19148
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 110,
+   "bytes": 8076
+  }
+ ],
+ "size_m": [
+  0.84,
+  0.56,
+  1.41
+ ]
+}
