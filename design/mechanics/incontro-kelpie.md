@@ -60,3 +60,7 @@ Corretto dopo averlo guardato: le impronte di giorno erano coperte dall'erba e q
 decalcomanie di fango bagnato, `hoof_print.gd`, su una pista senza piante); la scritta mentre trascina Wren era
 seppia sul buio (ora color carta); Wren compariva di colpo in groppa e, liberandosi, a riva (ora sale mentre il
 kelpie si rialza, e ricade con un arco).
+
+**Prossimo passo (25/12, in pausa):** guardare il filmato in 1080p (`tools/film/incontro_kelpie.tscn`, tenere solo i
+fotogrammi "FILM KEEP"), misurare i tempi sul PC con `kelpie_shots.tscn`, unire la PR 532 e avvisare la sessione
+"Inventare tecniche di animazione per Godot", che aggiunge la memoria della posa.
