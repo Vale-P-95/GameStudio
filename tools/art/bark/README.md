@@ -6,6 +6,8 @@ Una corteccia nasce da una ricetta in [barks.json](barks.json) e finisce su un a
 2. **Texture:** `python tools/art/bark/make_bark.py assets/art/3d/environments/trees/textures/bark oak_plains --size 2048`. Colore con l'altezza nell'alfa, normale, misure in metri e `.import` già in BC7. `moss` rifà i cuscini di muschio comuni; `--sheet foglio.jpg` disegna una tavola di controllo.
 3. **Albero:** `python tools/blender/trees/make_tree.py oak <cartella> --seed 1 --name tree_oak_a --bark oak_plains` (conifere: `make_conifer.py`). Il rilievo viene inciso nel tronco del primo livello di dettaglio. Poi si aggiunge il modello a `textures/bark/barks.json`: `models` dice quale corteccia porta, `looks` quanto muschio e quale luce.
 
+Prima del commit importa il progetto con Godot e salva i `.import` che riscrive: la CI vuole la riga `uid`.
+
 Servono `numpy scipy numba opencv-python-headless pillow` e, per l'albero, Blender o `bpy`.
 
 ## Ricetta
