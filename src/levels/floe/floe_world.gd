@@ -297,6 +297,7 @@ func _physics_process(delta: float) -> void:
 	if _cold_time > COLD_SECONDS and _last_dry.is_finite():
 		_cold_time = 0.0
 		player.global_position = _last_dry
+		player.reset_physics_interpolation()
 		player.set("velocity", Vector3.ZERO)
 
 

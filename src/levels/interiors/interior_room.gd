@@ -18,6 +18,8 @@ const OUTSIDE := &"outside"
 ## Physics layers "world" and "interactable" (project settings).
 const WORLD_LAYER := 1
 const PROP_LAYER := 32
+## Stops only the camera, never a body.
+const CAMERA_LAYER := 128
 ## Hanging lamps draw on this layer: the light born at their flames skips them, so it neither burns
 ## a white spot under the wheel nor throws its shadow all over the room.
 const LAMP_RENDER_LAYER := 1 << 9
@@ -185,6 +187,7 @@ func build(id: StringName, data: Dictionary) -> bool:
 		body.name = "Collision"
 		body.set_meta(&"floor", floor_of_room(id))
 		add_child(body)
+	_add_camera_walls()
 	_add_ramps(room.get("ramps", []), floor_of_room(id))
 	var look: Dictionary = data.get("look", {})
 	for fire: Dictionary in room.get("fires", []):
@@ -201,6 +204,27 @@ func build(id: StringName, data: Dictionary) -> bool:
 		_glowing.append(mesh as MeshInstance3D)
 	set_daylight(daylight_color, daylight)
 	return true
+
+
+## The walls and the ceiling as they are drawn, for the camera alone. The bodies meet simple boxes,
+## so that nothing catches Wren: the beams and the stones that stick out of them hid her.
+func _add_camera_walls() -> void:
+	var body := StaticBody3D.new()
+	body.name = "CameraWalls"
+	body.collision_layer = CAMERA_LAYER
+	body.collision_mask = 0
+	add_child(body)
+	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+		if not (mesh.name.begins_with("Wall") or mesh.name.begins_with("Ceiling")):
+			continue
+		var shape := CollisionShape3D.new()
+		shape.shape = mesh.mesh.create_trimesh_shape()
+		body.add_child(shape)
+		shape.transform = mesh.transform
+		var above := mesh.get_parent() as Node3D
+		while above != self:
+			shape.transform = above.transform * shape.transform
+			above = above.get_parent() as Node3D
 
 
 ## True for the exits to the street: &"outside", or &"outside_<name>" for a second street door.

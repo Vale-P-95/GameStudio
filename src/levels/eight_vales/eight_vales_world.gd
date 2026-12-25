@@ -303,6 +303,11 @@ func _is_wet(from: Vector2, pool: Dictionary, level: float) -> bool:
 	return false
 
 
+## The only deep water of this land.
+func lake_surface_at(at: Vector3) -> float:
+	return NAN if is_indoors() else water_surface_at(at.x, at.z)
+
+
 ## Height of the water at a point, NAN where the land is dry: only the pool is deep.
 func water_surface_at(x: float, z: float) -> float:
 	var pool: Dictionary = layout.data["pool"]
@@ -333,6 +338,7 @@ func _free_wedged(delta: float) -> void:
 	if not _rescue.is_wedged(delta, at, player.is_on_floor(), not player.state in held):
 		return
 	player.global_position = _rescue.refuge(at, _nearest_path_spot(at))
+	player.reset_physics_interpolation()
 	player.velocity = Vector3.ZERO
 	# No landing of a long fall for the step back onto the ground.
 	player.set(&"_was_on_floor", true)

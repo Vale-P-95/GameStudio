@@ -52,8 +52,12 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
+| Telecamera che prevede gli ostacoli | niente scatti, muri attraversati o Wren coperta | in uso |
+| Collaudatore della telecamera (`check=camera`) | misura la telecamera in ogni ambiente | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
-| Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | in prova |
+| Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | spenta |
+| Ciuffi e conche nel prato | prato con forme, luce e ombra | spenta |
+| Chiome come volumi | alberi con un lato in luce e uno in ombra | spenta |
 | Regista del fotogramma | niente scatti da lavori pesanti | in prova |
 | Lontananza in cartolina | fluidità nelle vedute | in prova |
 | Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
@@ -213,6 +217,33 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
 - **Dove sta:** `src/rendering/sky_shade.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §9.
 
+### Ombre d'orizzonte
+- **Stato:** spenta, solo Hollow Plains. Si accende se la misura sul PC la conferma.
+- **Problema:** oltre l'ombra di Godot gli oggetti sembrano appoggiati sul nulla, e disegnare ombre lontane costa caro.
+- **Come funziona:** la terra vista dall'alto diventa una mappa di altezze (suolo, case, chiome con la loro base). Un calcolo sulla scheda segue da ogni punto due raggi, al bordo alto e al bordo basso del sole: fra i due c'è la penombra. Entro 40-51 m resta l'ombra di Godot, oltre subentra la mappa. Si rifà solo quando il sole si sposta, a strisce, e sfuma dalla vecchia alla nuova. Gli shader si modificano in memoria, senza toccare i file.
+- **Come si usa:** `-- --horizon-shadows` all'avvio, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)` durante il gioco.
+- **Misurato:** cloud, alle 7: chiamate di disegno delle ombre all'arrivo da 1881 a 399, dall'alto da 782 a 21; triangoli nelle ombre da 1,18 milioni a 395 mila e da 631 a 114 mila. Millisecondi sul PC **non misurati**.
+- **Limiti:** celle da 1,5 m, quindi vicino alle case le ombre di alberi affiancati possono fondersi; i materiali standard di Godot e le mesa non la ricevono; ombre brune come quelle di oggi, non viola.
+- **Dove sta:** `src/rendering/horizon_*`; misura `tools/godot/shade_compare.tscn`; [confronti](../production/qa/evidence/ombre-e-volume/README.md); [ricerche](ricerche/ombre/README.md).
+
+### Ciuffi e conche nel prato
+- **Stato:** spenta, solo Hollow Plains. **Alternativa** alla parte prato di "Luce che attraversa i materiali": se quella è accesa, questa non parte.
+- **Problema:** l'erba è un tappeto alto uguale, con la stessa luce alla radice e in punta.
+- **Come funziona:** un solo campo di altezze attorno a chi guarda decide quanto cresce ogni ciuffo e ferma il sole lungo il suo raggio. La luce non viene tolta ma spostata: misurata contro la media di pochi metri attorno, va sulle cime e lascia viola le conche. Vicino a strade e case l'erba tiene l'altezza di oggi.
+- **Come si usa:** `-- --meadow-shade`, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)`. Manopole: `shape`, `turn`, `splay`, `violet`, `ground_shade`.
+- **Misurato:** cloud, camminando a passi di 6 cm senza anti-sfarfallio nel tempo: differenza fra un fotogramma e l'altro 25,1 su 255 contro 22,4 di oggi (+12%). Quando la mappa si sposta con chi cammina, entro 25 m la luce non cambia affatto e la sua media al massimo dello 0,3%: nessun salto. Millisecondi sul PC **non misurati**.
+- **Limiti:** a mezzogiorno si vede poco; in campo aperto l'erba più alta può coprire oggetti piccoli e creature.
+- **Dove sta:** `src/rendering/meadow_shade*`; prova in movimento `tools/godot/meadow_walk_check.tscn`; [confronti](../production/qa/evidence/ombre-e-volume/README.md).
+
+### Chiome come volumi
+- **Stato:** spenta, solo Hollow Plains. **Alternativa** alla parte chiome di "Luce che attraversa i materiali": se quella è accesa, questa non trova foglie da vestire.
+- **Problema:** le chiome sono un blocco di un solo verde.
+- **Come funziona:** per ogni foglia si calcola una volta quante foglie ha attorno in sei direzioni, e il numero sta in otto byte del vertice. Il sole si spegne attraversandole: lato chiaro, lato freddo, solchi scuri. Vale per tutti i livelli di dettaglio e non legge texture in più. Il calcolo si fa all'accensione, quindi un albero nuovo non va preparato.
+- **Come si usa:** `-- --canopy-volume`, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)`. Manopola: `density`.
+- **Misurato:** cloud: accensione 0,67 s, circa 0,4 MB più la copia delle mesh. Millisecondi sul PC **non misurati**.
+- **Limiti:** veste solo gli alberi presenti all'accensione; al tramonto il lato in ombra è quasi una tinta sola.
+- **Dove sta:** `src/rendering/canopy_*`; [confronti](../production/qa/evidence/ombre-e-volume/README.md).
+
 ## Tecniche in prova
 
 ### Scelta pianta per pianta sulla scheda grafica ("setaccio")
@@ -236,15 +267,6 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** nelle prove 2D e 3D differiscono sugli arti di 8-26 gradi (mediana): la profondità da una sola camera è debole.
 - **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
 - **Licenze e tecniche complete:** `docs/tech/studio-animazione-licenze.md` (PR 687). Le clip vanno dichiarate nel modulo IA di Steam.
-
-### Ombre d'orizzonte
-- **Stato:** in prova (prototipo separato, non agganciato al gioco).
-- **Problema:** lontano le ombre mancano, o costano care.
-- **Come funziona:** un calcolo sulla scheda scrive dall'alto dove arriva l'ombra di colline, case e chiome.
-- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
-- **Misurato:** cloud: draw d'ombra 21-50 contro 91-142. Millisecondi sul PC non misurati.
-- **Limiti:** serve uno shader per ogni materiale; Terrain3D non provato.
-- **Dove sta:** [prototypes/grafica-nuova/ombre-orizzonte](../prototypes/grafica-nuova/ombre-orizzonte/README.md).
 
 ### Regista del fotogramma
 - **Stato:** in prova (prototipo separato, non agganciato al gioco).
@@ -341,6 +363,24 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** `flicker` scatta anche per il solo movimento di erba e corpi.
 - **Dove sta:** `tools/godot/popin_walk.gd`.
 
+### Telecamera che prevede gli ostacoli
+- **Stato:** in uso in tutte le terre, negli interni e nella Sentina.
+- **Problema:** la molla di Phantom Camera accorciava la distanza nel fotogramma in cui toccava un muro. La vista saltava a ogni angolo, palo e porta, entrava nel corpo di Wren con un muro alle spalle e finiva sott'acqua guardando in alto dalla riva.
+- **Come funziona:** `CameraArm` spinge una sfera da Wren verso la telecamera dove la vista è adesso e dove sarà tra 0,08 e 0,6 secondi, se lei e la vista continuano così: comincia ad avvicinarsi prima che il muro arrivi. Torna indietro piano, e solo se nulla sta per spingerla di nuovo. Ciò che è sottile (un palo, un tronco giovane) le passa davanti senza muoverla; se resta lì, dopo 0,35 s la telecamera lo supera. Ciò che nessuno può prevedere la fa entrare veloce (18 m/s), non di colpo. Con un muro alle spalle la vista va sopra la spalla che ha più spazio e guarda più in basso. Con un nemico agganciato si sposta di lato quanto basta perché Wren non lo copra. Vicino all'acqua limita lo sguardo in alto. Nelle stanze incontra i muri e i soffitti come sono disegnati (livello fisico 8, `camera_only`), mentre i corpi incontrano scatole semplici.
+- **Come si usa:** da sola. Chi sposta Wren di colpo chiama `reset_physics_interpolation()` e `camera_rig.snap()`. Una terra con l'acqua assegna `camera_rig.water`. I valori da regolare sono negli export di `player_camera.gd` e nelle costanti di `camera_arm.gd`.
+- **Misurato:** cloud, 143 minuti di gioco in 7 terre, stanze e Sentina, stesso giro prima e dopo: scatti gravi da 3518 a 265, critici da 1793 a 15, secondi dentro il corpo di Wren da 291 a 12, sott'acqua da 41 a 14. Costo 0,09-0,18 ms per fotogramma sul processore del cloud; PC non misurato. Tabella ed elenco dei difetti in `production/qa/telecamera-2026-12-25.md`.
+- **Limiti:** sotto un metro di spazio (stanze minuscole, sottoscala) resta addosso a Wren. Non rende trasparenti gli oggetti: chiome grandi e mobili alti possono coprirla. Un giro della vista partito di scatto accanto allo stipite di una porta accorcia ancora la distanza in fretta.
+- **Dove sta:** `src/gameplay/player/camera_arm.gd`, `player_camera.gd`, `interior_room.gd` (`_add_camera_walls`); prove in `tests/unit/player/test_camera_arm.gd` e `tests/integration/player/test_camera_course.gd`.
+
+### Collaudatore della telecamera
+- **Stato:** in uso.
+- **Problema:** gli scatti della telecamera si vedevano solo giocando, e una correzione in un punto ne peggiorava un altro.
+- **Come funziona:** il collaudatore gioca la terra guardandosi intorno e a ogni fotogramma misura distanza, sobbalzi, muri, acqua, corpo di Wren, nemico e strada coperti. Un percorso di prova con muri, pali, vicolo, stanza bassa e scale gira nella CI a passo fisso.
+- **Come si usa:** `check=camera` (vedi `tools/godot/playtester/README.md`); `tools/godot/film_camera.tscn` filma lo stesso punto con due versioni.
+- **Misurato:** cloud, 3-4 minuti per terra e per gruppo di prove; a passo fisso due giri uguali danno gli stessi numeri.
+- **Limiti:** a passo fisso non misura i millisecondi. I modelli delle creature vere non ci sono: il nemico è finto.
+- **Dove sta:** `tools/godot/playtester/camera_*.gd`.
+
 ### Collaudatore automatico
 - **Stato:** in prova (PR 666 aperta).
 - **Problema:** blocchi, cadute e oggetti attraversabili si scoprivano solo giocando.
@@ -357,6 +397,12 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Come funzionava:** un passaggio del Compositor aggiungeva a schermo masse di ciuffi ancorate alle superfici.
 - **Perché no:** Valerio (25/12/2026): non basta «pennellare qui e là», servono tecniche che aggiungano dettaglio e tridimensionalità. Niente filtri o decorazioni sopra l'immagine.
 - **Dove sta:** codice tolto; si ritrova nella storia della PR 723.
+
+### Macchie di sole sotto le chiome
+- **Perché si era provata:** l'ombra degli alberi è una macchia piena, senza la luce che filtra.
+- **Come funzionava:** immagini tonde del sole disegnate a terra e sull'erba dove la chioma ha un varco.
+- **Perché no:** cloud, 25/12/2026: sull'erba fitta diventano puntini, e la vista peggiora rispetto a oggi.
+- **Dove sta:** codice non unito; lo studio è in [ricerche/ombre](ricerche/ombre/README.md).
 
 ### Precisione di calcolo adattiva (VRS)
 - **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.

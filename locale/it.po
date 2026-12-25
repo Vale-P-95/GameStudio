@@ -1383,6 +1383,39 @@ msgstr "{name} di Stillmere: raccolta completa."
 msgid "UI.HUD.OPEN_CHEST"
 msgstr "{key}  Apri la cassa"
 
+msgid "UI.HUD.UNTIE_BUNDLE"
+msgstr "{key}  Sciogli il fagotto"
+
+msgid "UI.HUD.OPEN_BASKET"
+msgstr "{key}  Apri la cesta"
+
+msgid "UI.HUD.PULL_ROPE"
+msgstr "{key}  Tira la corda"
+
+msgid "UI.HUD.OPEN_CASKET"
+msgstr "{key}  Apri il cofanetto"
+
+msgid "UI.HUD.BREAK_SEAL"
+msgstr "{key}  Rompi il sigillo"
+
+msgid "UI.HUD.MELT_RESIN"
+msgstr "{key}  Sciogli la resina"
+
+msgid "UI.HUD.LEVER_SLAB"
+msgstr "{key}  Fai leva sulla lastra"
+
+msgid "UI.HUD.LOWER_CHEST"
+msgstr "{key}  Cala il forziere"
+
+msgid "UI.HUD.TURN_WHEEL"
+msgstr "{key}  Gira la ruota"
+
+msgid "UI.HUD.MELT_ICE"
+msgstr "{key}  Sciogli il ghiaccio"
+
+msgid "UI.HUD.ALIGN_RULERS"
+msgstr "{key}  Allinea i righelli"
+
 msgid "UI.HUD.OPEN_STALL"
 msgstr "{key}  Guarda le armi in vendita"
 

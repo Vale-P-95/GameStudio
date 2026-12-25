@@ -16,7 +16,7 @@ from land_stillmere import R, T, circle, laid, round_weave, straw, stud
 
 CONTAINERS = {}
 SINK = 0.95
-DECK = 0.40
+DECK = 1.07  # the piers of the village stand this high over the water
 KNOT_HEIGHT = 0.86
 ANCHOR = Vector((-0.90, DECK + KNOT_HEIGHT, 0.075))
 SIGN_AT = (-0.90, DECK, 0.0)
@@ -92,26 +92,28 @@ def cache():
     # Inside: false floor, wet straw, the oilcloth parcel tied with cord, the lure.
     drum.put("barkcord", wk.lathe([(0, 0.275), (0.300, 0.275), (0.300, 0.295), (0, 0.298)], 40, 0.002))
     straw(drum, rng, 120, 0.22, 0.22, 0.298, 0.322, 0.13, 0.0034, ("mossreed", "reed", "seareed"))
+    goods = Piece("stillmere", 13)  # taken away once found
     parcel = T(-0.075, 0.362, -0.010) @ R(18) @ Matrix.Scale(1.12, 4)
-    drum.put("canvas", binder.soft_box((0, 0, 0), (0.230, 0.085, 0.190), 6, 0.15, 9, 18, 36), parcel)
-    drum.put("hemp", wk.sweep([(-0.118, 0.0, 0.0), (-0.085, 0.043, 0), (0.0, 0.047, 0), (0.085, 0.043, 0), (0.118, 0.0, 0)], 0.0055, 6), parcel)
-    drum.put("hemp", wk.sweep([(0, 0.0, -0.098), (0, 0.043, -0.068), (0, 0.047, 0), (0, 0.043, 0.068), (0, 0.0, 0.098)], 0.0055, 6), parcel)
+    goods.put("canvas", binder.soft_box((0, 0, 0), (0.230, 0.085, 0.190), 6, 0.15, 9, 18, 36), parcel)
+    goods.put("hemp", wk.sweep([(-0.118, 0.0, 0.0), (-0.085, 0.043, 0), (0.0, 0.047, 0), (0.085, 0.043, 0), (0.118, 0.0, 0)], 0.0055, 6), parcel)
+    goods.put("hemp", wk.sweep([(0, 0.0, -0.098), (0, 0.043, -0.068), (0, 0.047, 0), (0, 0.043, 0.068), (0, 0.0, 0.098)], 0.0055, 6), parcel)
     knot = Piece("stillmere", 3)
     binder.tie_ends(knot, (0, 0.052, 0), "hemp", 0.0045, 0.055, 4)
-    drum.take(knot, parcel)
+    goods.take(knot, parcel)
     lure = T(0.135, 0.352, 0.050) @ R(48) @ Matrix.Scale(1.2, 4)
     spindle = lambda pts: wk.lathe(pts, 20, 0.001)  # noqa: E731
-    drum.put("redcord", spindle([(0, 0.010), (0.028, 0.012), (0.026, 0.050), (0.015, 0.082), (0, 0.092)]), lure @ R(90, "X"))
-    drum.put("bone", spindle([(0, -0.095), (0.008, -0.090), (0.022, -0.040), (0.028, 0.008), (0, 0.012)]), lure @ R(90, "X"))
+    goods.put("redcord", spindle([(0, 0.010), (0.028, 0.012), (0.026, 0.050), (0.015, 0.082), (0, 0.092)]), lure @ R(90, "X"))
+    goods.put("bone", spindle([(0, -0.095), (0.008, -0.090), (0.022, -0.040), (0.028, 0.008), (0, 0.012)]), lure @ R(90, "X"))
     for s in (-1, 1):
-        drum.put("pitch", wk.pebble((s * 0.020, 0.012, 0.050), (0.006, 0.006, 0.006), 2, 0.0, 2), lure)
+        goods.put("pitch", wk.pebble((s * 0.020, 0.012, 0.050), (0.006, 0.006, 0.006), 2, 0.0, 2), lure)
     for z in (-0.092, 0.092):
         sign = 1 if z > 0 else -1
-        drum.put("marshiron", wk.torus((0, 0, z + sign * 0.008), 0.010, 0.0022, "Y", 16, 6), lure)
+        goods.put("marshiron", wk.torus((0, 0, z + sign * 0.008), 0.010, 0.0022, "Y", 16, 6), lure)
         for a in (-1, 0, 1):
             hook = [(0, 0, z + sign * 0.014), (a * 0.006, 0, z + sign * 0.040), (a * 0.022, 0, z + sign * 0.044), (a * 0.028 + (0.008 if not a else 0), 0.004, z + sign * 0.028)]
-            drum.put("marshiron", wk.sweep(wk.spline(hook, 14), lambda f: 0.0030 * (1 - 0.75 * f), 5), lure)
+            goods.put("marshiron", wk.sweep(wk.spline(hook, 14), lambda f: 0.0030 * (1 - 0.75 * f), 5), lure)
     trap.take(drum, low)
+    c.part("Goods", at(EYE), "Trap").take(goods, low)
     trap.move(0.0, 0.62, shift=(0, SINK, 0))
     trap.move(0.08, 0.30, turn=(0, 0, -17))
     trap.move(0.46, 0.64, turn=(0, 0, 17))

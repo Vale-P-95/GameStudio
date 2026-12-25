@@ -60,6 +60,7 @@ func _arrive(tree: SceneTree) -> void:
 		player.velocity = Vector3.ZERO
 		player.global_position = spot + Vector3.UP * 0.3
 		player.reset_physics_interpolation()
+		player.camera_rig.snap()
 	else:
 		# Out of the tree at once, so two lands are never alive together.
 		tree.root.remove_child(here)

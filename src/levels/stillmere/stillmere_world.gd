@@ -182,10 +182,7 @@ func _ready() -> void:
 	_build_triggers()
 	_build_rest_points()
 	# No fern takes root where the weapons of the land wait.
-	layout.data["trodden"] = (
-		layout.data.get("trodden", [])
-		+ WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
-	)
+	WeaponFinds.tread(layout.data, WeaponFindsData.land_id(layout_path))
 	if dressing_path != "":
 		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
@@ -324,7 +321,7 @@ func is_indoors() -> bool:
 ## Height of the lake over a world position, NAN where the ground is dry.
 func lake_surface_at(at: Vector3) -> float:
 	var level := layout.water_level()
-	return level if level > height_at(at.x, at.z) else NAN
+	return level if level > height_at(at.x, at.z) and not is_indoors() else NAN
 
 
 ## A land may add to the loaded layout before anything is built from it.
@@ -333,8 +330,8 @@ func _prepare_layout() -> void:
 
 
 ## A land may dig or level its heightmap before the terrain takes it.
-func _shape_terrain(_heights: Image) -> void:
-	pass
+func _shape_terrain(heights: Image) -> void:
+	WeaponFinds.dig(heights, WeaponFindsData.land_id(layout_path), layout.water_level())
 
 
 ## Terrain height at a world position, from Terrain3D.
@@ -873,6 +870,7 @@ func _spawn_player() -> void:
 	player.position = Vector3(spawn.x, spawn.y + 0.5, spawn.z)
 	player.set("collision_mask", int(player.get("collision_mask")) | LAYER_SWIM)
 	add_child(player)
+	(player as Player).camera_rig.water = lake_surface_at
 	terrain.collision_target = player
 	field = FieldInteraction.new()
 	field.name = "FieldInteraction"
