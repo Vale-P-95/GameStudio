@@ -1,6 +1,6 @@
 # Pietre ritagliate: muri, fontana e massi che esistono già
 
-PROTOTYPE - NOT FOR PRODUCTION. Stato: concluso su Vulkan software. **Nessun millisecondo misurato sulla 1660 Super, mai provato dentro il gioco.**
+PROTOTYPE - NOT FOR PRODUCTION. Stato: concluso su Vulkan software. **Nessun millisecondo misurato sulla 1660 Super.** Provato nelle Pianure vere scambiando le mesh in corsa: materiali, atlante e contorno restano quelli di oggi.
 
 **Domanda.** Come dare rilievo vero alle pietre già modellate delle Pianure, senza cambiarne l'ingombro?
 **Esito.** Muri e fontana: **sì**, con un ritaglio pietra per pietra, senza texture né shader nuovi. Massi isolati: **non ancora**, manca un materiale. Tavola: `tavola.jpg`.
@@ -56,6 +56,9 @@ Triangoli erba compresa. Il terzo livello resta quello di oggi. "Rientro": dista
 - **Scena** (questi 12 pezzi, tutto attorno, livelli di distanza di oggi, senza contorno né ombre; è un conto sui dati, non una misura del motore): alla fontana 640 000 -> 662 000 triangoli; posto mediano 474 000 -> 454 000; posto peggiore 1 274 000 -> 656 000.
 - **Memoria video** (stima, formato compresso di Godot): livello vicino dei 12 pezzi 4,2 -> 3,2 MB. Texture: 0 MB in più.
 - **Cottura:** 13 pezzi in 26 s con 3 processi.
+
+## Nel gioco
+Cotti 38 pezzi in 4 minuti. **Sì**: `borgo_town_wall*`, `borgo_wall_pillar`, `drystone_*`, `dry_fountain`, `dry_well`, `waymark_cairn`, massi del ciglio. **No**: `wall_retain_*`, che si appiattiscono. `wall_low_*`: poca differenza e macchie di muschio. [Tavola](../../../production/qa/evidence/rilievo-suolo/muri-prima-e-dopo.jpg).
 
 ## Limiti
 - A 5 m il guadagno è discreto sui muretti e quasi nullo sulla fontana. Si vede bene sotto i 3 m e sulle mura.
