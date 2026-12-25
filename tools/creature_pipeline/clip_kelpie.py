@@ -176,7 +176,8 @@ def tail(p, t, sway=9.0, rate=0.45, lift=0.0, wave=0.55):
     for i, bone in enumerate(TAIL):
         phase = 2 * np.pi * rate * t - i * wave
         p.add(bone, rz(sway * np.sin(phase) * (0.35 + 0.18 * i)))
-        p.add(bone, rx(-lift * (1.0 - 0.17 * i)))
+        # Positive turns what hangs towards the back: a lifted tail streams behind the croup.
+        p.add(bone, rx(lift * (1.0 - 0.17 * i)))
 
 
 def neck(p, low, high, head, turn=0.0, tilt=0.0):
@@ -280,7 +281,7 @@ def gallop(t, T):
     p.add("chest", rx(-3.0 * np.sin(a - 0.6)))
     # Head low and stretched out: it drives, it does not prance.
     neck(p, 24 - 9 * np.sin(a + 0.2), 2, -18 + 7 * np.sin(a - 0.4))
-    tail(p, t, 6.0, 2 / T, 34.0, 0.8)
+    tail(p, t, 6.0, 2 / T, 24.0, 0.8)
     return p
 
 
