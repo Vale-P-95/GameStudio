@@ -13,6 +13,8 @@ enum Size { SMALL, MEDIUM, LARGE, HUGE }
 ## What a blow throws off the body.
 enum Surface { FLESH, FUR, SCALES, SHELL, BARK }
 
+## Soft flesh that swings and muscles that swell (LivingBody). Tuned body by body.
+@export var living_flesh := false
 @export var id: StringName
 @export var display_name: String
 @export var disposition := Disposition.HOSTILE

@@ -47,7 +47,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
-| Memoria della posa | carne con inerzia e muscoli | in prova |
+| Memoria della posa | carne con inerzia e muscoli | nel gioco, sull'hodag |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
@@ -350,11 +350,13 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 Classifica con stime e fonti in [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md): impronte su neve e fango, fumo illuminato da sei lati, particelle che rimbalzano, ombre di contatto. Ricerche: [tech/ricerca-tecniche-godot-2026-12.md](tech/ricerca-tecniche-godot-2026-12.md), [tech/salto-grafico-godot-4.7.md](tech/salto-grafico-godot-4.7.md). Strumenti esterni provati e messi da parte: fine di [ERRORI.md](ERRORI.md).
 
 ### Memoria della posa (animazione viva)
-- **Stato:** in prova, in un progetto a sé (`prototypes/anim_viva/`). Il gioco non è cambiato.
+- **Stato:** nel gioco, sull'hodag; le altre creature si tarano una alla volta. Il prototipo resta in `prototypes/anim_viva/`.
 - **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
-- **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello.
-- **Come si usa:** `LivingBody.attach(modello)`.
-- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa). Costo sulla scheda video non misurato.
-- **Limiti:** va incluso negli shader delle creature del gioco; vettori di movimento (TAA, FSR2) non aggiornati, da provare; la mappa va preparata all'importazione.
+- **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello, quando Godot lo importa. Code, criniere e barbe sono catene: ogni osso ruota soltanto, appeso a quello prima, così tengono lunghezza e spessore, e si appoggiano a terra invece di affondare.
+- **Come si accende su una creatura:** `living_flesh = true` nel suo `.tres`, e `import_script/path="res://src/gameplay/creatures/living/living_import.gd"` nel `.glb.import` del modello con le ossa. Senza la seconda riga funziona lo stesso, ma il calcolo si fa al caricamento (circa mezzo secondo).
+- **Come si controlla:** `tools/film/memoria_posa.tscn` filma la creatura contro Wren con e senza (`memoria=si|no`).
+- **Attenzione:** uno strato steso sulla pelle (preavviso, macchia) va vestito con `creature.living.dress(materiale, variante)`, altrimenti resta fermo mentre la carne si muove.
+- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa); oltre 60 m dalla camera si spegne. Memoria video dell'hodag: +0,65 MB per specie (la mappa) e pochi KB per ogni creatura. Costo sulla scheda video non ancora misurato.
+- **Limiti:** vettori di movimento (TAA, FSR2) non aggiornati, da provare sul PC.
 - **Scartata:** la pennellata d'inchiostro sui colpi (Valerio, 25/12/2026): si leggeva come una macchia nera sul corpo. Vedi I-163.
 - **Dove sta:** `prototypes/anim_viva/README.md`.
