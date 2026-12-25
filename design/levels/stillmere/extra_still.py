@@ -61,7 +61,6 @@ MOVE = [
     (("marsh_moss_mound", -20.31, 257.32), dict(y=0.49)),
     (("marsh_fungus_stump", -45.43, 269.73), dict(y=0.13)),
     (("marsh_dead_snag2", -8.44, 259.1), dict(y=-0.4)),
-    (("marsh_mod_frame", -37.96, 253.66), dict(y=-0.28)),
     (("marsh_mod_plankwall", -23.03, 282.19), dict(y=0.29)),
     (("marsh_mod_stonebase", 127.62, 225.06), dict(y=0.2)),
     (("marsh_fallen_log2", 113.39, 232.65), dict(y=0.79)),
@@ -107,10 +106,17 @@ MOVE = [
     (("marsh_lamp_crook", -192.88, 436.57), dict(y=0.55)),
     (("marsh_chest", -113.21, -74.71), dict(x=-114.95, z=-74.43, y=1.07, yaw=-109.55)),
     (("marsh_kit_reedcut", -114.44, -70.88), dict(x=-116.51, z=-69.02, y=1.07)),
+    # barche rimesse a galla quando il villaggio ha avuto l'acqua sotto i pali
+    (("marsh_reed_boat", -190.0, 92.0), dict(y=0.02)), (("marsh_reed_boat", -188.0, 64.0), dict(y=0.02)), (("marsh_reed_boat", -203.0, 99.0), dict(y=0.02)),
+    # posto alla seconda casa-barca (vedi ADD, 13)
+    (("marsh_reed_boat", -172.0, 68.6), dict(x=-184.2, z=60.4, yaw=70.0)),
+    (("marsh_reed_bed", -175.0, 61.0), dict(x=-183.0, z=55.6)),
+    (("marsh_reed_bed", -178.0, 64.0), dict(x=-180.6, z=68.0)),
 ]
 
 # Nasse posate a cavallo del bordo dello slargo: tornano con le barche in secca (vedi ADD).
-REMOVE = [("marsh_fish_traps", -134.5, 69.6)]
+# Il telaio di pali in mezzo alla pozza della torbiera non reggeva niente: al suo posto c'e' il pontiletto (ADD, 14).
+REMOVE = [("marsh_fish_traps", -134.5, 69.6), ("marsh_mod_frame", -37.96, 253.66)]
 
 
 def _walk(x, z, heading, kinds):
@@ -212,6 +218,33 @@ ADD = [
     ("marsh_upturned_boat", -107.0, 418.6, 190, None), ("marsh_reed_boat", -101.8, 425.6, 100, None, dict(dy=0.29)),
     ("marsh_fire_bowl", -111.8, 421.6, 0, None), ("marsh_tether_stump", -107.6, 424.4, 0, None),
     ("marsh_alder_a", -112.6, 427.0, 250, None), ("marsh_net_frame", -114.6, 418.0, 70, None),
+
+    # 13. Seconda casa-barca, come nella tavola 05: lo scafo vecchio tirato sui pali accanto alla casa a due piani.
+    #     Ci si arriva dal molo con due campate; il ballatoio la lega alla casa vicina.
+    ("marsh_boat_house", -175.6, 59.8, 0, 0.475),
+    ("marsh_pier_4", -172.2, 68.0, 0, 0.465), ("marsh_pier_4", -172.2, 65.2, 0, 0.455),
+    ("marsh_catwalk_6", -168.4, 61.6, 90, 0.475), ("marsh_laundry", -172.4, 66.6, 90, 1.06),
+    ("marsh_fish_traps", -170.9, 64.4, 30, 1.05), ("marsh_boat_skiff", -177.6, 53.8, 172, 0.02),
+
+    # 14. Campo dei cavatori, come nella tavola della torbiera: dal fuoco al pontiletto, dove il barchino carica la torba.
+    ("marsh_jetty_narrow", -40.2, 257.6, 43, 0.3), ("marsh_jetty_narrow", -42.9, 254.7, 43, 0.29),
+    ("marsh_boat_skiff", -41.0, 253.0, 133, 0.02), ("marsh_mooring_cluster", -45.4, 252.0, 40, 0.0),
+    ("marsh_lamp_crook", -38.0, 260.2, 200, None), ("marsh_net_frame", -36.4, 257.6, -45, None),
+    ("marsh_gouged_stump", -35.2, 258.8, 30, None), ("marsh_stump_step", -32.6, 257.6, 0, None),
+    ("marsh_peat_stack", -28.4, 258.4, 20, None), ("marsh_peat_stack", -26.6, 260.0, -15, None), ("marsh_kit_peat", -30.2, 257.0, 60, None),
+    ("marsh_eel_rack", -37.4, 262.6, 40, None), ("marsh_basket_stack", -38.9, 260.9, 0, None),
+
+    # 15. Pezzi arrivati con altri lavori (segnavia e ponticelli), qui perche' rigenerare non li perda.
+    ("marsh_tether_stump", -544.7, 381.3, 40, 40.77),
+    ("marsh_fallen_log2", -117.8, 165.6, 25, 0.34),
+    ("marsh_stone_cairn", -343.4, 146.7, 70, 1.44),
+    ("marsh_fallen_log2", -349.9, -98.6, -50, 0.23),
+    ("marsh_stone_cairn", -452.6, 391.7, 20, 40.99),
+    ("marsh_kit_mooring", 139.8, 140.9, 30, 0.1),
+    ("marsh_stump_step", -214, 60, 15, 0.95),
+    ("marsh_barrel_table", -227, 108, 0, 0.95),
+    ("marsh_work_bench", -247, 63, -20, 0.95),
+    ("marsh_stump_step", -459.6, -212.6, 35, 0.43),
 ]
 
 
