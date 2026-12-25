@@ -254,6 +254,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** `sky_light` (0-1), `ground_drop` e `ground` per ora, nei preset di luce.
 - **Limiti:** non sa se qualcosa copre il cielo: per quello c'è la PR 720, che si può sommare.
 - **Attenzione ai colori opposti:** un orizzonte arancio sotto un cielo blu dà malva anche in alto, e la neve lo prende. Al Floe l'orizzonte è grigio caldo e l'oro sta solo nell'alone del sole.
+- **Prima il verso del sole, poi i colori:** a Cedar Deep la tavola è in controluce. Girare il percorso del sole dietro il villaggio (`sun_turn` 115, `noon_elevation` 40) ha avvicinato luce e contrasto più di ogni tinta.
 - **Dove sta:** `src/levels/atmosphere/`, `assets/art/shaders/storybook_sky.gdshader`.
 
 ### Sfumature senza bande
