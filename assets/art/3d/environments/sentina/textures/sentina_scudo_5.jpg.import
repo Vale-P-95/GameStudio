@@ -2,13 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bh08rgkuqcal1"
+path.bptc="res://.godot/imported/sentina_scudo_5.jpg-581d7cfa89ccf413800e8bcff16ee4e9.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_scudo_5.jpg"
+dest_files=["res://.godot/imported/sentina_scudo_5.jpg-581d7cfa89ccf413800e8bcff16ee4e9.bptc.ctex"]
 
 [params]
 

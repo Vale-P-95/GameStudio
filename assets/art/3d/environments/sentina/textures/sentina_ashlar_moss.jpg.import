@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0usg4jb2t3wm"
-path.s3tc="res://.godot/imported/sentina_ashlar_moss.jpg-3a5db1236493510bce98c08f000591ae.s3tc.ctex"
+path.bptc="res://.godot/imported/sentina_ashlar_moss.jpg-3a5db1236493510bce98c08f000591ae.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_ashlar_moss.jpg"
-dest_files=["res://.godot/imported/sentina_ashlar_moss.jpg-3a5db1236493510bce98c08f000591ae.s3tc.ctex"]
+dest_files=["res://.godot/imported/sentina_ashlar_moss.jpg-3a5db1236493510bce98c08f000591ae.bptc.ctex"]
 
 [params]
 

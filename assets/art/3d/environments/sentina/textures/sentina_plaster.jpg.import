@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ixh73ackg1u7"
-path.s3tc="res://.godot/imported/sentina_plaster.jpg-d300eab3f1ddf55c623879be4f2cc214.s3tc.ctex"
+path.bptc="res://.godot/imported/sentina_plaster.jpg-d300eab3f1ddf55c623879be4f2cc214.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_plaster.jpg"
-dest_files=["res://.godot/imported/sentina_plaster.jpg-d300eab3f1ddf55c623879be4f2cc214.s3tc.ctex"]
+dest_files=["res://.godot/imported/sentina_plaster.jpg-d300eab3f1ddf55c623879be4f2cc214.bptc.ctex"]
 
 [params]
 

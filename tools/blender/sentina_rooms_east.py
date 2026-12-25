@@ -910,7 +910,7 @@ def reed_brazier():
     for _ in range(7):
         x, z = r.uniform(-0.14, 0.14), r.uniform(-0.14, 0.14)
         high = r.uniform(0.2, 0.46)
-        m.cylinder(0.07, high, (x, 0.95 + high / 2, z), "glow", "y", 5, 0.05, 0.0)
+        m.cylinder(0.07, 0.04 + high * 0.1, (x, 0.97, z), "glow", "y", 5, 0.7, 0.0)  # le braci: la fiamma è HearthFire
     return m
 
 

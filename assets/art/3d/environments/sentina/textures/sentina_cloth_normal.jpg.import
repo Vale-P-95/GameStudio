@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b71ssk0ggxbf7"
-path.s3tc="res://.godot/imported/sentina_cloth_normal.jpg-1f4cc78b1ac9111d250882190a21efb7.s3tc.ctex"
+path.bptc="res://.godot/imported/sentina_cloth_normal.jpg-1f4cc78b1ac9111d250882190a21efb7.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_cloth_normal.jpg"
-dest_files=["res://.godot/imported/sentina_cloth_normal.jpg-1f4cc78b1ac9111d250882190a21efb7.s3tc.ctex"]
+dest_files=["res://.godot/imported/sentina_cloth_normal.jpg-1f4cc78b1ac9111d250882190a21efb7.bptc.ctex"]
 
 [params]
 

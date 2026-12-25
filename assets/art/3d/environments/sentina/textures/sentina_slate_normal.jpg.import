@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5xeypxxlni0u"
-path="res://.godot/imported/sentina_slate_normal.jpg-b990ee063ea48847132f662487a3de00.ctex"
+path.bptc="res://.godot/imported/sentina_slate_normal.jpg-b990ee063ea48847132f662487a3de00.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_slate_normal.jpg"
-dest_files=["res://.godot/imported/sentina_slate_normal.jpg-b990ee063ea48847132f662487a3de00.ctex"]
+dest_files=["res://.godot/imported/sentina_slate_normal.jpg-b990ee063ea48847132f662487a3de00.bptc.ctex"]
 
 [params]
 

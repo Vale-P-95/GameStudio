@@ -30,6 +30,11 @@ def turned(origin, yaw, x, z):
 
 def presets():
     return {
+        # Tavole 329 e 330: pomeriggio limpido, sole basso e dorato sulla pietra chiara.
+        "golden": {"light_color": "#FFDDB0", "energy": 1.4, "rot": [-32, 30], "ambient_color": "#A0A2C4",
+                   "ambient_energy": 0.62, "sky_top": "#4F82CC", "sky_horizon": "#EBD2B0", "cloud_light": "#FFEBD0",
+                   "cloud_coverage": 0.42, "fog_color": "#D8C6AE", "fog_density": 0.0018, "mist_color": "#EBD9BE",
+                   "mist": 0.16, "lamp": 0.9, "rain": False},
         # Tavola 322, veduta grande: cielo coperto azzurro, foschia, luce morbida.
         "day": {"light_color": "#D9DEF0", "energy": 0.85, "rot": [-36, 34], "ambient_color": "#6D77A8",
                 "ambient_energy": 0.62, "sky_top": "#536C92", "sky_horizon": "#97A9C6", "cloud_light": "#CBD4E4",
@@ -53,7 +58,7 @@ def presets():
 
 def layout():
     r = random.Random(1323)
-    data = {"presets": presets(), "preset": "day"}
+    data = {"presets": presets(), "preset": "golden"}
     models = data["models"] = []
     marsh = data["marsh"] = []
     solids = data["solids"] = []

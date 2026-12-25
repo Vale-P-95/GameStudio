@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s1b4k82k2wqi"
-path.s3tc="res://.godot/imported/sentina_iron_rust.jpg-df70fdc60f75e8402c09fd0721ce3e28.s3tc.ctex"
+path.bptc="res://.godot/imported/sentina_iron_rust.jpg-df70fdc60f75e8402c09fd0721ce3e28.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_iron_rust.jpg"
-dest_files=["res://.godot/imported/sentina_iron_rust.jpg-df70fdc60f75e8402c09fd0721ce3e28.s3tc.ctex"]
+dest_files=["res://.godot/imported/sentina_iron_rust.jpg-df70fdc60f75e8402c09fd0721ce3e28.bptc.ctex"]
 
 [params]
 

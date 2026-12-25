@@ -129,7 +129,7 @@ def fire_bowl():
     for k in range(12):
         x, z = m.random.uniform(-0.25, 0.25), m.random.uniform(-0.25, 0.25)
         high = m.random.uniform(0.2, 0.55) * (1.0 - math.hypot(x, z))
-        m.cylinder(0.08, high, (x, 0.74 + high / 2, z), "glow", "y", 6, 0.05, 0.0)
+        m.cylinder(0.08, 0.05 + high * 0.08, (x, 0.75, z), "glow", "y", 6, 0.7, 0.0)  # le braci: la fiamma è HearthFire
     return m
 
 

@@ -22,13 +22,28 @@ const FAR_LEAF := "#AFC0BC"
 ## Models seen only from far away: they cast no shadow.
 const NO_SHADOW: Array[String] = ["out_marsh_willow_far"]
 const RAIN_DROPS := 2600
+## Falls up to this width (m) are the clear jets of the heron spouts, not sheets of water.
+const THIN_JET := 0.5
+const JET_RADIUS := 0.028
+const JET_THROW := 0.55
+const JET_ROWS := 24
+const JET_SIDES := 8
 ## Big or far models drawn without the ink line: its second pass would double their triangles.
 const NO_INK: Array[String] = [
 	"out_castle", "out_crag", "out_causeway", "out_wheel_arch", "out_marsh_willow_far"
 ]
 
+## Looks of the dungeon that change in the daylight, and the dark oak of the crane house.
+const DAY_LOOKS: Dictionary[String, String] = {
+	"ashlar_moss": "ashlar_lichen", "plaster": "plaster_day"
+}
+const CRANE_LOOKS: Dictionary[String, String] = {
+	"wood_salt": "oak_dark", "wood_salt_scuro": "oak_dark"
+}
+
 @export var with_player := true
-## Light of the plates: "day", "dawn", "night" or "rain". Empty takes the one of the layout.
+## Light of the plates: "golden", "day", "dawn", "night" or "rain".
+## Empty takes the one of the layout.
 @export var preset := ""
 
 var data: Dictionary = {}
@@ -190,11 +205,24 @@ func _build_models() -> void:
 		model.rotation_degrees.y = item[4]
 		model.scale = Vector3.ONE * float(item[5])
 		add_child(model, true)
+		_swap_looks(model, DAY_LOOKS)
+		if item[0] == "out_crane_gate":
+			_swap_looks(model, CRANE_LOOKS)
 		if item[0] in NO_INK:
 			_without_ink(model)
 		if item[0] in NO_SHADOW:
 			for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _swap_looks(model: Node3D, looks: Dictionary[String, String]) -> void:
+	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		for i in part.mesh.get_surface_count():
+			var paint := part.get_surface_override_material(i)
+			if paint != null and looks.has(paint.resource_name):
+				part.set_surface_override_material(
+					i, SentinaProps.material(looks[paint.resource_name])
+				)
 
 
 func _without_ink(model: Node3D) -> void:
@@ -255,17 +283,48 @@ func _build_reeds() -> void:
 ## Water leaving the sluices [x, y, z, turn, width, drop] and smoke of the chimneys.
 func _build_water_and_smoke() -> void:
 	for item: Array in data["falls"]:
+		if item[4] <= THIN_JET:
+			_build_jet(item)
+			continue
 		var fall := Waterfall.new()
 		fall.position = _vec(item)
 		fall.rotation_degrees.y = item[3]
 		add_child(fall, true)
-		# Thin jets (the heron spouts) raise no cloud of spray.
-		fall.setup(item[4], item[5], 0.0, item[4] > 0.5)
+		fall.setup(item[4], item[5])
 	for at: Array in data["smoke"]:
 		var smoke := ChimneySmoke.new()
 		smoke.position = _vec(at)
 		smoke.size = 0.9
 		add_child(smoke, true)
+
+
+## A clear jet that leaves a spout in a curve and frays a little on the way down.
+func _build_jet(item: Array) -> void:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for row in JET_ROWS + 1:
+		var share := float(row) / JET_ROWS
+		var center := Vector3(0.0, -share * share * float(item[5]), share * JET_THROW)
+		var radius := JET_RADIUS * (1.0 + 0.7 * share + 0.22 * sin(share * 31.0))
+		for side in JET_SIDES + 1:
+			var out := Vector3.RIGHT.rotated(Vector3.UP, TAU * side / JET_SIDES)
+			tool.set_normal(out)
+			tool.add_vertex(center + out * radius)
+	for row in JET_ROWS:
+		for side in JET_SIDES:
+			var a := row * (JET_SIDES + 1) + side
+			for index: int in [
+				a, a + 1, a + JET_SIDES + 1, a + 1, a + JET_SIDES + 2, a + JET_SIDES + 1
+			]:
+				tool.add_index(index)
+	var jet := MeshInstance3D.new()
+	jet.name = "Jet"
+	jet.mesh = tool.commit()
+	jet.material_override = SentinaProps.material("water")
+	jet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	jet.position = _vec(item)
+	jet.rotation_degrees.y = item[3]
+	add_child(jet, true)
 
 
 ## Warm lights of lanterns and fires: [x, y, z, energy, reach].

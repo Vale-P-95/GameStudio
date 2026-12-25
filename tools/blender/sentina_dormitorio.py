@@ -439,7 +439,9 @@ def fire():
                0.085, 0.085, DARK, bevel=0.03)
     for k in range(13):
         a, d = r.uniform(0, math.tau), r.uniform(0.0, 0.27)
-        flame(m, math.sin(a) * d, 0.72, math.cos(a) * d, r.uniform(0.045, 0.085), r.uniform(0.2, 0.55) * (1 - d))
+        wide, high = r.uniform(0.045, 0.085), r.uniform(0.2, 0.55)
+        # Solo le braci: la fiamma è HearthFire.
+        m.cylinder(wide, 0.03 + high * 0.08, (math.sin(a) * d, 0.73, math.cos(a) * d), "glow", "y", 6, 0.7)
     for k in range(3):
         a = math.tau * k / 3 + 0.5
         m.beam((math.sin(a) * 0.82, 0.0, math.cos(a) * 0.82), (0, 1.92, 0), 0.04, 0.04, IRON, bevel=0.0)

@@ -32,24 +32,28 @@ const LOOKS := {
 	"daylight": ["", "", 0.9, 0.0, Color(0.85, 0.91, 0.98)],
 	"rock_grey": ["rock", "rock_normal", 0.92, 0.0, Color(0.46, 0.56, 0.5)],
 	"water": ["", "", 0.2, 0.0, Color(0.66, 0.78, 0.74, 0.75)],
-	# The exterior (tools/blender/sentina_exterior.py), after the cool light of plate 322.
-	"ashlar_cool": ["ashlar", "ashlar_normal", 0.95, 0.0, Color(0.72, 0.79, 0.84)],
+	# The exterior (tools/blender/sentina_exterior.py), after plates 322, 329 and 330.
+	"ashlar_cool": ["ashlar", "ashlar_normal", 0.95, 0.0, Color(1.08, 1.03, 0.96)],
 	"thatch_old": ["thatch", "thatch_normal", 1.0, 0.0, Color(0.7, 0.86, 0.68)],
 	"straw_dark": ["thatch", "thatch_normal", 1.0, 0.0, Color(0.44, 0.52, 0.45)],
 	"bark_dead": ["wood_dark", "wood_normal", 0.95, 0.0, Color(0.6, 0.7, 0.78)],
 	"plaster_2s": ["plaster", "plaster_normal", 0.95, 0.0, Color(0.54, 0.46, 0.37)],
-	"crag": ["rock", "rock_normal", 0.9, 0.0, Color(0.7, 0.66, 0.88)],
-	"crag_deep": ["rock", "rock_normal", 0.85, 0.0, Color(0.5, 0.42, 0.82)],
-	"crag_grey": ["rock", "rock_normal", 0.9, 0.0, Color(0.66, 0.68, 0.74)],
+	"crag": ["rock", "rock_normal", 0.9, 0.0, Color(1.05, 1.02, 0.78)],
+	"crag_deep": ["rock", "rock_normal", 0.85, 0.0, Color(0.66, 0.6, 0.72)],
+	"crag_grey": ["rock", "rock_normal", 0.9, 0.0, Color(1.0, 0.98, 0.78)],
 	"moss": ["turf", "thatch_normal", 1.0, 0.0, Color(0.55, 0.68, 0.48)],
 	"banner_sage": ["", "", 0.95, 0.0, Color(0.42, 0.52, 0.3)],
 	"cream": ["", "", 0.95, 0.0, Color(0.8, 0.77, 0.58)],
 	# The harbour gate and the stair tower (plates 329 and 330).
-	"brick": ["brick", "brick_normal", 0.95, 0.0, Color(0.74, 0.5, 0.48)],
+	"brick": ["brick", "brick_normal", 0.95, 0.0, Color(0.6, 0.38, 0.35)],
 	"slate": ["slate", "slate_normal", 0.8, 0.0, Color(0.86, 0.92, 1.0)],
 	"copper": ["iron_black", "iron_normal", 0.7, 0.3, Color(0.75, 1.5, 1.25)],
-	"stone_warm": ["ashlar", "ashlar_normal", 0.92, 0.0, Color(1.12, 1.04, 0.9)],
+	"stone_warm": ["ashlar", "ashlar_normal", 0.92, 0.0, Color(1.26, 1.18, 1.06)],
 	"oak_silver": ["wood", "wood_normal", 0.95, 0.0, Color(0.62, 0.76, 0.84)],
+	# In the sun the damp blocks are the same stone with a green breath, not dark patches.
+	"ashlar_lichen": ["ashlar", "ashlar_moss_normal", 0.95, 0.0, Color(0.88, 0.93, 0.74)],
+	"plaster_day": ["plaster", "plaster_normal", 0.95, 0.0, Color(0.7, 0.61, 0.48)],
+	"oak_dark": ["wood_dark", "wood_normal", 0.9, 0.0, Color(0.72, 0.66, 0.62)],
 	# The painted shields of plate 310.
 	"sotto_scudo_1": ["scudo_1", "", 0.8, 0.0, Color.WHITE],
 	"sotto_scudo_2": ["scudo_2", "", 0.8, 0.0, Color.WHITE],
@@ -85,6 +89,16 @@ const NO_INK: Array[String] = [
 	"straw_dark"
 ]
 
+## Models with a living fire on their embers: its place, width and height, and depth of the coals.
+const FIRES := {
+	"hearth": [Vector3(0.0, 0.3, 0.75), Vector2(1.5, 1.15), 0.5],
+	"brazier": [Vector3(0.0, 1.2, 0.0), Vector2(0.55, 0.62), 0.3],
+	"west_fire_bowl": [Vector3(0.0, 0.76, 0.0), Vector2(0.8, 0.7), 0.45],
+	"dormitorio_fire": [Vector3(0.0, 0.74, 0.0), Vector2(0.75, 0.6), 0.45],
+	"east_reed_brazier": [Vector3(0.0, 0.98, 0.0), Vector2(0.5, 0.6), 0.28],
+}
+## Beyond this the flames are not drawn (m).
+const FIRE_SEEN_FROM := 60.0
 ## Looks that shine by themselves, and how strongly.
 const EMISSIVE: Dictionary[String, float] = {"glow": 1.4, "glass_violet": 0.9, "daylight": 1.2}
 ## A beam of light: added on what is behind it, soft towards its silhouette, never inked.
@@ -122,7 +136,20 @@ static func create(piece: String) -> Node3D:
 				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			elif LOOKS.has(named.resource_name):
 				part.set_surface_override_material(i, material(named.resource_name))
+	if FIRES.has(piece):
+		model.add_child(_fire(FIRES[piece]))
 	return model
+
+
+static func _fire(entry: Array) -> HearthFire:
+	var fire := HearthFire.new()
+	fire.position = entry[0]
+	fire.size = entry[1]
+	fire.depth = entry[2]
+	fire.with_haze = false
+	fire.seen_from = FIRE_SEEN_FROM
+	fire.seed_from_place = true
+	return fire
 
 
 ## The shared material behind one material name of the models.

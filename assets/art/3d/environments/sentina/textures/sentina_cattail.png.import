@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck5bsp6mrp65a"
-path="res://.godot/imported/sentina_cattail.png-3affad1769790ad3938319adf40ba6a8.ctex"
+path.bptc="res://.godot/imported/sentina_cattail.png-3affad1769790ad3938319adf40ba6a8.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_cattail.png"
-dest_files=["res://.godot/imported/sentina_cattail.png-3affad1769790ad3938319adf40ba6a8.ctex"]
+dest_files=["res://.godot/imported/sentina_cattail.png-3affad1769790ad3938319adf40ba6a8.bptc.ctex"]
 
 [params]
 

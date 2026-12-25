@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6ltyoer67p5w"
-path="res://.godot/imported/sentina_willow.png-f75555c64950e68fa80d78eaf056022e.ctex"
+path.bptc="res://.godot/imported/sentina_willow.png-f75555c64950e68fa80d78eaf056022e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_willow.png"
-dest_files=["res://.godot/imported/sentina_willow.png-f75555c64950e68fa80d78eaf056022e.ctex"]
+dest_files=["res://.godot/imported/sentina_willow.png-f75555c64950e68fa80d78eaf056022e.bptc.ctex"]
 
 [params]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crx31ad8qm7rl"
-path="res://.godot/imported/sentina_brick_normal.jpg-bc205a8addce41b7b4599bd268437c46.ctex"
+path.bptc="res://.godot/imported/sentina_brick_normal.jpg-bc205a8addce41b7b4599bd268437c46.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/environments/sentina/textures/sentina_brick_normal.jpg"
-dest_files=["res://.godot/imported/sentina_brick_normal.jpg-bc205a8addce41b7b4599bd268437c46.ctex"]
+dest_files=["res://.godot/imported/sentina_brick_normal.jpg-bc205a8addce41b7b4599bd268437c46.bptc.ctex"]
 
 [params]
 
