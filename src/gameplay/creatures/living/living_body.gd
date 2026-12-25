@@ -13,7 +13,7 @@ const LIVING := {
 	PAINT_THIN: preload("res://assets/art/shaders/creature_paint_thin_living.gdshader"),
 	INK: preload("res://assets/art/shaders/creature_ink_living.gdshader"),
 }
-const ROWS := 4
+const ROWS := 6
 ## Farthest the flesh goes from the bone, as a share of the body's size.
 const MAX_OFFSET := 0.07
 ## Beyond this many metres from the camera a swing is a pixel or two: the body rests.
@@ -34,6 +34,7 @@ var _floats := PackedFloat32Array()
 var _image: Image
 var _texture: ImageTexture
 var _check_in := 0.0
+var _materials: Array[ShaderMaterial] = []
 
 
 ## Null when the model has no skinned body, or when [member enabled] is off.
@@ -72,10 +73,27 @@ func set_resting(resting: bool) -> void:
 		_send_rest()
 
 
+## Whether [param shader] is the storybook paint of a living body.
+static func is_paint(shader: Shader) -> bool:
+	return shader == LIVING[PAINT] or shader == LIVING[PAINT_THIN]
+
+
+## The character of this body, from its [CreatureData].
+func tune(give: float, muscle: float, frequency: float) -> void:
+	memory.frequency = frequency
+	for material in _materials:
+		material.set_shader_parameter(&"flesh_amount", give)
+		material.set_shader_parameter(&"muscle_amount", muscle)
+
+
 ## Makes [param material] (an overlay on the meshes) read this body's pose memory.
 func dress(material: ShaderMaterial, shader: Shader) -> void:
 	material.shader = shader
 	material.set_shader_parameter(&"bone_data", _texture)
+	_materials.append(material)
+	if _materials.size() > 1:
+		for amount: StringName in [&"flesh_amount", &"muscle_amount"]:
+			material.set_shader_parameter(amount, _materials[0].get_shader_parameter(amount))
 
 
 func _setup(target: Skeleton3D, model: Node3D, body: Node3D) -> bool:
@@ -140,6 +158,7 @@ func _living(material: Material) -> Material:
 	if LIVING.has(shaded.shader):
 		out.shader = LIVING[shaded.shader]
 		out.set_shader_parameter(&"bone_data", _texture)
+		_materials.append(out)
 	if shaded.next_pass != null:
 		out.next_pass = _living(shaded.next_pass)
 	return out
@@ -169,7 +188,18 @@ func _upload() -> void:
 			_floats[at + 2] = offset.basis.z[r]
 			_floats[at + 3] = offset.origin[r]
 		_floats[(3 * width + i) * 4] = memory.flex[bone]
+		var before := skeleton.get_bone_parent(bone)
+		if before >= 0:
+			_put(4, i, skeleton.get_bone_global_pose(before).origin)
+			_put(5, i, skeleton.get_bone_global_pose(bone).origin)
 	_send()
+
+
+func _put(row: int, column: int, value: Vector3) -> void:
+	var at := (row * _binds.size() + column) * 4
+	_floats[at] = value.x
+	_floats[at + 1] = value.y
+	_floats[at + 2] = value.z
 
 
 func _send() -> void:

@@ -64,3 +64,6 @@ leash_range = 45.0
 attacks = Array[ExtResource("1_attack")]([ExtResource("4_fist"), ExtResource("5_back"), ExtResource("6_stomp"), ExtResource("7_voice"), ExtResource("8_fire"), ExtResource("9_breath"), ExtResource("10_grasp")])
 phase_two_speed_scale = 1.0
 phase_thresholds = Array[float]([0.86, 0.71, 0.57, 0.43, 0.29, 0.14])
+living_flesh = true
+living_give = 0.75
+living_frequency = 1.5

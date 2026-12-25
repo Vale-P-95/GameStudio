@@ -31,7 +31,8 @@ signal updated
 @export var chain_step := 0.2
 ## Thickness of a chain resting on the ground: swinging down, it lies there, not below.
 @export var clearance := 0.1
-## A bone jumping faster than this (m/s) was teleported: nothing swings.
+## A body jumping faster than this (m/s) was teleported: nothing swings. Only the whole
+## body counts: the head of a giant can strike faster.
 @export var teleport_speed := 40.0
 
 ## Lagged world transform of every bone (the flesh) and joint bend (radians).
@@ -86,14 +87,8 @@ func advance(delta: float) -> void:
 	for i in count:
 		var move := (now[i].origin - _previous[i].origin) / delta
 		var turn := _turn_between(_previous[i].basis, now[i].basis) / delta
-		if move.length() > teleport_speed:
-			_pos[i].reset()
-			_rot[i].reset()
-			move = Vector3.ZERO
-			turn = Vector3.ZERO
-		else:
-			_pos[i].kick(move - _velocity[i])
-			_rot[i].kick(turn - _spin[i])
+		_pos[i].kick(move - _velocity[i])
+		_rot[i].kick(turn - _spin[i])
 		_velocity[i] = move
 		_spin[i] = turn
 		_pos[i].step(delta, frequency, damping)
