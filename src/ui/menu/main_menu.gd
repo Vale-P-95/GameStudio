@@ -41,7 +41,12 @@ func _ready() -> void:
 		_test_lands(_column)
 	_column.add_child(MenuFooter.create(false))
 	MenuSheet.reveal(_column)
-	ScreenFade.cover(get_tree()).lift.call_deferred()
+	_open_from_the_dark.call_deferred()
+
+
+## The window takes no new children while this scene is entering it: called once it has.
+func _open_from_the_dark() -> void:
+	ScreenFade.cover(get_tree()).lift()
 
 
 ## The first-launch comfort screen may take the focus: take it back after it.

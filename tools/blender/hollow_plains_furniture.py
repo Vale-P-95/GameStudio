@@ -233,7 +233,7 @@ def p_chair(R, col=WALNUT, cushion=TEAL):
     legs(mb, R, w-.07, d-.07, h-.04, .06, col, 'turned')
     for sx in (-1, 1): rod(mb, (sx*.18, d/2-.03, h), (sx*.19, d/2+.07, 1.0), .022, col, reg=W_PAINT[1])
     for z in (.66, .80): box(mb, R, (0, d/2+.025+(z-.6)*.12, z), (.36, .025, .07), col)
-    with put(mb, 0, d/2+.075, 1.0, 0, 90): turn(mb, [(.20, -.014, .8), (.21, 0, 1), (.20, .014, .8), (0, .014, 1)], col, n=16)
+    with put(mb, 0, d/2+.075, 1.0, 0, 90): turn(mb, [(0, -.014, .9), (.20, -.014, .8), (.21, 0, 1), (.20, .014, .8), (0, .014, 1)], col, n=16)
     return mb
 def p_chest(R, w=1.0, d=.55, h=.58, col=TEAL, trim=BRASS):
     """Cassapanca dipinta con fregi d'ottone."""

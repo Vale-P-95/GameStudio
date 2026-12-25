@@ -306,9 +306,38 @@ def lights():
 
 def tracks():
     """Strisce di orme: tipo e punti. Le disegna SnowTracks."""
-    walk = lambda *pts: dict(kind="boots", pts=[list(coast.snug(p)) for p in pts])          # il via vai fra tende, fuoco e rastrelliere
-    camp = [walk((3, 47), (9, 45), (16, 50)), walk((-1, 40), (-7, 41), (-12, 40), (-13, 37)), walk((4, 38), (12, 38), (17, 35)), walk((0, 45), (-6, 46), (-10, 50), (-9, 54)), walk((-3, 33), (-9, 27), (-15, 23)),
-            walk((6, 44), (10, 50), (11, 55)), walk((8, 30), (15, 25), (21, 22)), walk((-10, 24), (-13, 17), (-13, 13)), walk((22, 41), (26, 40), (28, 39.5)), walk((-6, 20), (-8, 12), (-8, 7))]
-    return camp + [dict(kind="wolf", pts=[list(p) for p in TRACKS]), dict(kind="sled", pts=[list(coast.snug((12, 58))), [16, 76], [23, 98], [27, 118]]), dict(kind="boots", pts=[list(coast.snug(p)) for p in ((4, 50), (9, 38), (10, 22), (7, 6))] + [[4, -3]]),
-            dict(kind="boots", pts=[list(coast.snug(p)) for p in ((-2, 44), (-9, 35), (-12, 20))] + [[-17, -4], [-22, -22], [-23, -36]]), dict(kind="boots", pts=[[9, 14], [18, 5], [24, -2]]), dict(kind="boots", pts=[list(coast.snug((-9, 33))), list(coast.snug((-20, 30))), [-29, 30]]), dict(kind="wolf", pts=[[-31, -30], [-35, -36], [-40, -40]]),
+    boots = lambda *pts: dict(kind="boots", pts=[list(p) for p in pts])
+
+    def beaten(*pts, wide=0.55, people=2):
+        """Via vai: piu' file di orme affiancate sulla stessa pista, larga `wide` da una parte e dall'altra."""
+        out = []
+        for i in range(people):
+            off = wide * (2 * i / (people - 1) - 1)
+            line = []
+            for k, (x, z) in enumerate(pts):
+                a, b = pts[max(k - 1, 0)], pts[min(k + 1, len(pts) - 1)]
+                n = math.hypot(b[0] - a[0], b[1] - a[1])
+                line.append((round(x - (b[1] - a[1]) / n * off, 2), round(z + (b[0] - a[0]) / n * off, 2)))
+            out.append(boots(*line))
+        return out
+
+    # le piste seguono i giri della gente (floe_people.json) e girano attorno a case, tavoli e rastrelliere
+    camp = [
+        *beaten((14, 84), (8, 64), (5, 52), (4.2, 43.5), (4.0, 39.6), wide=0.8, people=3),              # dalla strada sul ghiaccio al fuoco
+        *beaten((2.0, 38.9), (1.7, 44.0), (-2.2, 47.6), (-5.4, 50.2)),                                # fuoco, banco del pesce sulla riva
+        *beaten((-1.4, 34.2), (-6.2, 34.2), (-9.9, 33.6)),                                            # fuoco, tenda a ovest
+        *beaten((0.0, 32.4), (0.4, 29.6), (0.6, 27.6), wide=0.4),                                     # fuoco, porta della sala
+        *beaten((5.0, 36.4), (9.2, 34.9), (13.2, 33.4), (15.4, 31.2)), boots((14.6, 32.6), (20.0, 33.0), (24.2, 33.4)),   # fuoco, casa di zolle, ghiacciaia
+        *beaten((4.6, 41.2), (8.2, 43.9), (13.0, 44.4)), boots((12.4, 43.4), (14.6, 41.7), (21.6, 41.8), (24.0, 42.4)),   # bottega delle slitte, tenda a est
+        *beaten((-35.0, 28.6), (-27.0, 27.4), (-17.0, 27.8), (-10.0, 28.9), (-3.6, 30.4), (-0.6, 32.8)),                # molo, fuoco
+        boots((-26.0, 28.4), (-22.8, 32.0), (-20.6, 36.2), (-16.0, 42.6), (-12.4, 43.8)),                # molo, barche, stenditoi
+        *beaten((7.6, 35.0), (7.5, 31.6), (9.8, 27.0), (10.0, 19.0), (9.0, 12.0), (4.0, -3.0), wide=0.45),               # fuoco, scala della rupe
+        boots((9.4, 13.0), (12.0, 7.8), (18.0, 4.0), (24.0, -2.0)),                                    # grotta di ghiaccio
+        boots((-14.8, 21.2), (-17.0, 27.4), (-19.2, 32.6)), *beaten((-12.4, 13.4), (-9.8, 16.2), (-8.0, 22.0), (-5.6, 28.0), (-3.6, 30.8), wide=0.4),  # tende a nord-ovest
+        boots((10.2, 24.0), (14.9, 21.2), (18.4, 18.9)), boots((-12.2, 14.0), (-17.0, -4.0), (-22.0, -22.0), (-23.0, -36.0)), boots((-17.0, 27.0), (-29.0, 26.0)),
+        dict(kind="sled", pts=[[27, 118], [23, 98], [15, 80], [8.6, 65], [4.6, 57], [2.0, 53.6]]),       # le slitte cariche vanno alla sosta
+        dict(kind="sled", pts=[[8.9, 66], [10.4, 57.5], [11.6, 50.8]]),                                # quelle da riparare alla bottega
+        dict(kind="sled", pts=[[-5.0, 59.6], [-1.0, 57.6], [3.6, 58.8], [7.8, 64.2]]),                 # il pesce parte dal banco
+    ]
+    return camp + [dict(kind="wolf", pts=[list(p) for p in TRACKS]), dict(kind="wolf", pts=[[-31, -30], [-35, -36], [-40, -40]]),
             dict(kind="sled", pts=[[98, 60], [97, 80], [92, 98], [84, 121]])]
