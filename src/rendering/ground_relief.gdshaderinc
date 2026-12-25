@@ -224,7 +224,7 @@ Soil relief_soil(vec2 xz, float foot, vec4 w, ivec3 index[4], uvec4 control) {
 // 1 on flat ground, 0 where the terrain starts to take its textures from the side. One value for
 // each corner, so that nothing steps where a square of the land ends.
 float relief_firm(vec2 xz, vec4 ups, vec4 w) {
-	return dot(smoothstep(vec4(0.845), vec4(0.92), ups), w)
+	return dot(smoothstep(vec4(side_view + 0.005), vec4(side_view + 0.08), ups), w)
 			* (1.0 - smoothstep(relief_fade.x, relief_fade.y, distance(xz, relief_target)));
 }
 
@@ -373,7 +373,7 @@ void relief_paint(Pick pick, vec3 ddx, vec3 ddy, inout material mat) {
 	vec4 weights_id_1 = soil.share_1;
 	float relief_reads = 0.0;
 	material mat = material(vec4(0.0), vec4(0.0), 0.0, 0.0, 0.0, 0.0);
-	if (v_low_up <= 0.84) {
+	if (v_low_up <= side_view) {
 		// Steep ground takes its textures from the side, as the terrain does. No relief here.
 		vec2 id = floor(uv);
 		float h_a = get_height(id, vec2(1.0, 2.0));

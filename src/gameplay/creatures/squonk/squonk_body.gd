@@ -9,13 +9,18 @@ signal dissolved
 
 const MODEL := "res://assets/art/creatures/squonk/squonk_rigged.glb"
 const OUTLINE_SHADER := "res://assets/art/shaders/ink_outline.gdshader"
+const OUTLINE_LIVING: Shader = preload("res://assets/art/shaders/ink_outline_living.gdshader")
 const SKIN_SHADER: Shader = preload("squonk_skin.gdshader")
+const SKIN_LIVING: Shader = preload("squonk_skin_living.gdshader")
 ## The light of the game bleaches the baked skin: back to the brown grey of the concept.
 const SKIN_TONE := Color(0.84, 0.81, 0.82)
 const TEARS_SHADER: Shader = preload("squonk_tears.gdshader")
 const PUDDLE_SHADER: Shader = preload("squonk_puddle.gdshader")
 ## Size in the game: half a metre (design/art/proporzioni.md). The model keeps its own metres.
 const SIZE := 1.5
+## Pose memory of its loose, ill-fitting skin: how much it gives, how much the muscles swell,
+## how quickly it comes back (see CreatureData). Ears and tail hang by themselves.
+const FLESH := Vector3(1.5, 0.08, 2.6)
 const LOOPS: Array[StringName] = [&"Idle", &"Weep", &"Walk", &"Run", &"Tremble"]
 const BLENDS: Dictionary[StringName, float] = {
 	&"Idle": 0.35,
@@ -59,6 +64,8 @@ const CHEEK := Vector3(0.037, 0.078, 0.172)
 
 var melt := 0.0
 var voice := SquonkVoice.new()
+## The pose memory on its body; null when it is off.
+var living: LivingBody
 var _clips: AnimationPlayer
 var _skins: Array[ShaderMaterial] = []
 var _skin: ShaderMaterial
@@ -81,6 +88,8 @@ func _init() -> void:
 	_clips = model.find_children("*", "AnimationPlayer", true, false)[0]
 	for clip in LOOPS:
 		_clips.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+	# Before the skins: they are made here, already on the living shaders.
+	living = LivingBody.attach(model, self)
 	_dress(model)
 	_add_drips(model.find_children("*", "Skeleton3D", true, false)[0])
 	_rain = _make_rain()
@@ -179,6 +188,10 @@ func _dress(model: Node3D) -> void:
 			_skin = skin
 		mesh.set_surface_override_material(0, skin)
 		_skins.append(skin)
+	if living != null:
+		living.dress(_skin, SKIN_LIVING)
+		living.dress(_ink, OUTLINE_LIVING)
+		living.tune(FLESH.x, FLESH.y, FLESH.z)
 	set_melt(0.0)
 
 

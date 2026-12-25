@@ -88,6 +88,9 @@ Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narro
 | `limit=<minuti>` | dopo tanti minuti chiude il gioco, se il giro non è finito (180) |
 | `flashes` | cerca i lampi invece di misurare i tempi |
 | `check=rooms,uses,creatures` | non cammina: interni, oggetti usabili, creature della terra |
+| `check=camera` | non cerca blocchi: guarda la telecamera in tutta la terra (vedi sotto); con `sentina <cartella> camera` fa lo stesso nella Sentina |
+| `camera=walk,turn,fight,aim,shore,rooms` | con `check=camera`: solo quelle prove |
+| `paths=<nome>,<nome>`, `rooms=<nome>,<nome>` | con `check=camera`: solo quei sentieri, solo le porte che portano a quelle stanze |
 | `plates`, `plates=main` | fotografa le zone accanto alle loro tavole |
 | `gather=<cartella>,<cartella>` | con `all` al posto della terra: l'elenco unico |
 | `selfcheck` | prova il collaudatore su difetti messi apposta; uscita 1 se non li vede |
@@ -108,6 +111,28 @@ Terre: `stillmere`, `cedar_deep`, `hollow_plains`, `eight_vales`, `floe`, `narro
 | senza collisione | medio o lieve | oggetto visibile all'altezza del corpo che Wren attraversa; medio se è grande e vicino a un sentiero |
 | pop-in | medio | sparisce di colpo quando a schermo è alto almeno 40 punti su 1080 |
 | scatto, zona pesante, lampo | grave o medio | solo con una scheda grafica vera |
+
+## La telecamera
+
+`check=camera` gioca la terra guardandosi intorno come una persona e misura la telecamera a ogni fotogramma. Le prove: i sentieri (guardandosi intorno e poi solo avanti), un giro della vista sul posto, un nemico finto che gira intorno a Wren agganciato, la mira con la fionda, il bordo dell'acqua, le stanze arredate. I totali per prova sono in `telecamera.json`.
+
+| Tipo | Quando |
+| --- | --- |
+| scatto della telecamera | in un fotogramma la distanza da Wren cambia di colpo; conta la quota di distanza: critico oltre il 35%, grave oltre il 12%, medio sotto |
+| telecamera che trema | va avanti e indietro più volte in mezzo secondo |
+| sobbalzo | la vista si sposta di lato o in alto di colpo |
+| dentro un oggetto, sott'acqua, dentro Wren | l'obiettivo è in un muro, sotto la superficie, nel corpo |
+| addosso | sta a meno di un metro da Wren |
+| Wren fuori vista o nascosta | lei non si vede, o c'è qualcosa davanti |
+| nemico fuori vista, nascosto, dietro Wren | con l'aggancio attivo |
+| percorso nascosto, mira coperta | la strada davanti, o il punto mirato, coperti da qualcosa vicino alla telecamera |
+
+```bash
+$G hollow_plains /tmp/giro/telecamera check=camera camera=turn,fight   # 3-4 minuti
+$G hollow_plains /tmp/giro/case check=camera camera=rooms part=1/4      # un quarto delle stanze
+```
+
+Si lancia con `--headless --fixed-fps 60`: a passo fisso due giri uguali danno gli stessi numeri. Senza scheda grafica le copie degli oggetti ripetuti non hanno posto, quindi "per cosa" si spinge può mancare; le collisioni ci sono tutte. `tools/godot/film_camera.tscn` filma lo stesso punto con due versioni del gioco.
 
 ## Cosa non vede
 

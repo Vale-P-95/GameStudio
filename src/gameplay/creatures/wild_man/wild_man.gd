@@ -22,6 +22,9 @@ const REST_CLIPS: Array[StringName] = [&"Idle", &"SitIdle"]
 ## Ground speed of the clip "Walk" (m/s) and how fast he turns while walking (rad/s).
 const WALK_SPEED := 1.104
 const TURN_SPEED := 1.9
+## Pose memory of his body: how much it gives, how much the muscles swell, how quickly it
+## comes back (see CreatureData). Hair, beard and herbs hang by themselves.
+const FLESH := Vector3(0.9, 0.2, 1.9)
 ## Seconds to blend between two clips, and to get up to walking speed.
 const BLEND := 0.35
 const START_TIME := 0.5
@@ -62,6 +65,8 @@ var ground := Callable()
 ## Whom he watches; found in the group "player" when left empty.
 var wren: Node3D
 var rest := Rest.PLANTED
+## The pose memory on his body; null when it is off.
+var living: LivingBody
 
 var _queue: Array[StringName] = []
 var _way: Array[Vector2] = []
@@ -90,6 +95,9 @@ func _ready() -> void:
 	_skeleton.add_child(_gaze)
 	CreatureInk.apply($Model)
 	CreaturePaint.apply($Model)
+	living = LivingBody.attach($Model, self)
+	if living != null:
+		living.tune(FLESH.x, FLESH.y, FLESH.z)
 	for cue in CUES:
 		_add_sound(cue[2])
 	_play(_rest_clip(), 0.0)
