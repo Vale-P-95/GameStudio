@@ -156,3 +156,14 @@ func test_the_squonk_swings_and_still_melts() -> void:
 	assert_object(paint.get_shader_parameter(&"bone_data")).is_not_null()
 	squonk.set_melt(0.6)
 	assert_float(paint.get_shader_parameter(&"melt")).is_equal_approx(0.6, 0.001)
+
+
+func test_a_body_born_in_a_paused_game_keeps_its_shape() -> void:
+	# Nothing has run yet: what was sent must be the pose of the bones, not zeros.
+	var squonk: SquonkBody = auto_free(SquonkBody.new())
+	var sent: Image = squonk.living._image
+	for bone in sent.get_width():
+		for row in 3:
+			var still := Color(0.0, 0.0, 0.0, 0.0)
+			still[row] = 1.0
+			assert_that(sent.get_pixel(bone, row)).is_equal(still)
