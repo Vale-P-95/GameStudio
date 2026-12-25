@@ -142,7 +142,7 @@ Sono nel framework CCGS o nei pacchetti Blender e non erano in nessuna riga dell
 
 ## Skill copiate da fuori: versioni fissate
 
-- `keyframe-coach`: [Guilherme-M-Mateus/keyframe-coach](https://github.com/Guilherme-M-Mateus/keyframe-coach), commit `9d21312d4984f78188b7317df74c1890f64df812` (21/10/2026), MIT (`.claude/skills/LICENSE-keyframe-coach`), copiata senza modifiche il 25/12/2026. Codice letto: `scripts/audit.py` legge soltanto, non usa la rete.
+- `keyframe-coach`: [Guilherme-M-Mateus/keyframe-coach](https://github.com/Guilherme-M-Mateus/keyframe-coach), commit `9d21312d4984f78188b7317df74c1890f64df812` (21/10/2026), MIT (`.claude/skills/LICENSE-keyframe-coach`), copiata senza modifiche il 25/12/2026. Codice letto: `scripts/audit.py` legge soltanto, non usa la rete. Sui nostri GLB le righe `INTERPOLATION` e le giunte sotto 1 cm sono falsi allarmi: vedi la [prova del 25/12](ricerche/skill-video-e-addon/README.md).
 
 ## Manutenzione
 
