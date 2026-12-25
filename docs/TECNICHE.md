@@ -78,6 +78,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Dal concept al modello di una creatura | adattata | in uso | quattro viste evitano fianchi inventati | [scheda](#dal-concept-al-modello-di-una-creatura) |
 | Isole UV grandi con xatlas | trovata | in uso | niente migliaia di schegge | [scheda](#isole-uv-grandi-con-xatlas) |
 | Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
+| Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
@@ -256,6 +257,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
 - **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
 - **Dove sta:** `assets/art/3d/props/containers/`.
+
+### Luoghi con una funzione, letti da un elenco
+- **Stato:** in uso a Scrivenhold e a Floe.
+- **Problema:** i luoghi nuovi erano solo scenografia, e ogni terra avrebbe chiesto codice proprio.
+- **Come funziona:** `LandServices` (`src/levels/services/`) legge `<terra>_services.json` e costruisce segni sulla mappa, vedette, macchine, banchi, soste, lenze e cera calda; l'altezza viene dal terreno. I prezzi sono quelli del documento di design e una prova li confronta.
+- **Misurato:** cloud: Wren, mossa come da un giocatore, sale la torre, usa il montacarichi nei due sensi e raggiunge ogni banco (`tools/godot/verify_scrivenhold_services.tscn`). Millisecondi e memoria sul PC **non misurati**.
+- **Regole:** [luoghi-con-funzione.md](../design/mechanics/luoghi-con-funzione.md).
 
 ### Appoggio e peso delle creature
 - **Stato:** in uso su tutte le creature con `CreatureFooting`. Anche il kelpie (25/12/2026): il suo nodo resta in piano, la pendenza la dà l'appoggio.

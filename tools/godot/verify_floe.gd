@@ -10,7 +10,7 @@ extends Node
 const LevelWalker := preload("res://tools/godot/level_walker.gd")
 
 const POI_HEIGHT_TOLERANCE := 0.6
-const REST_POINTS := 1
+const REST_POINTS := 3
 const COLD_FRAMES := 150
 
 

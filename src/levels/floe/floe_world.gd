@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/floe/data/"
 const OBJECTS_PATH := DATA_DIR + "floe_objects.json"
+const SERVICES_PATH := DATA_DIR + "floe_services.json"
 const PEOPLE_PATH := DATA_DIR + "floe_people.json"
 const ASSET_DIR := "res://assets/art/3d/environments/floe/"
 ## Index of the ground layers in `_terrain_layers`.
@@ -340,6 +341,7 @@ func _add_camps() -> void:
 	camps.name = "Camps"
 	camps.setup(height_at)
 	add_child(camps)
+	add_child(LandServices.create(SERVICES_PATH, height_at))
 
 
 func _furnished_houses() -> Array[Node3D]:

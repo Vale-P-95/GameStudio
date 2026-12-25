@@ -212,7 +212,7 @@ func restock() -> void:
 		gathering.regrow()
 	var keys: Array[String] = []
 	for node in get_tree().get_nodes_in_group(Machine.GROUP):
-		keys.append((node as Machine).key)
+		keys.append(String(node.get("key")))
 	GameSession.machines.rested(keys)
 
 

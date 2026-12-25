@@ -10,11 +10,10 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Il montacarichi aspetta Wren se è sotto e si chiama dai due capi.
 
 ## PR
-- Unite: 702, 752.
-- Aperta: 762.
+- Unite: 702, 752, 762.
 
 ## Problemi aperti
-- Monete illeggibili in weapon_shop_panel.gd.
+- Da confermare: ricette a lotti della fonderia e prezzi di vendita (PR 762).
 - Fluidità in QHD del castello mai misurata (1,6-3,3 milioni di triangoli nelle viste esterne).
 
 ## Prossimo passo
