@@ -167,3 +167,30 @@ func test_a_body_born_in_a_paused_game_keeps_its_shape() -> void:
 			var still := Color(0.0, 0.0, 0.0, 0.0)
 			still[row] = 1.0
 			assert_that(sent.get_pixel(bone, row)).is_equal(still)
+
+
+func test_the_kelpie_keeps_its_hooves_before_its_flesh() -> void:
+	var kelpie: Kelpie = auto_free(Kelpie.new())
+	add_child(kelpie)
+	assert_object(kelpie.living).is_not_null()
+	await await_idle_frame()
+	# The flesh follows the pose that the footing leaves: its memory must come after it.
+	var layers := kelpie.living.skeleton
+	var footing := layers.get_node(^"Footing")
+	assert_int(kelpie.living.memory.get_index()).is_greater(footing.get_index())
+	assert_bool(kelpie.living.memory.hanging.is_empty()).is_false()
+
+
+func test_the_tail_of_the_kelpie_streams_behind_it() -> void:
+	# It was folded forward, through the belly, by a sign turned round in clip_kelpie.py.
+	var kelpie: Kelpie = auto_free(Kelpie.new())
+	add_child(kelpie)
+	var bones := kelpie.living.skeleton
+	var clips := kelpie.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	for gesture: String in ["gesti/Run", "gesti/Rear"]:
+		for step in 4:
+			clips.play(gesture)
+			clips.seek(clips.get_animation(gesture).length * step / 4.0, true)
+			var croup := bones.get_bone_global_pose(bones.find_bone("tail_01")).origin
+			var tip := bones.get_bone_global_pose(bones.find_bone("tail_05")).origin
+			assert_float(tip.z).is_less(croup.z)

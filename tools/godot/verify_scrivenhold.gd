@@ -12,7 +12,7 @@ const LEVEL := "res://src/levels/scrivenhold/scrivenhold_world.tscn"
 const LevelWalker := preload("res://tools/godot/level_walker.gd")
 
 const POI_HEIGHT_TOLERANCE := 0.6
-const REST_POINTS := 1
+const REST_POINTS := 2
 ## How far from the middle of the canal Wren counts as back on the quay (m), and the time given.
 const OUT_OF_CANAL := 2.2
 const CANAL_FRAMES := 600

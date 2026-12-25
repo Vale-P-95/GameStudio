@@ -18,7 +18,7 @@ const SURFACES := "res://assets/art/environments/materials/machines/"
 const HINT_GROUP := &"machine_hint"
 ## Nodes the moon mirror shows while it is lit.
 const MOON_GROUP := &"moon_hidden"
-## Group of every machine, so a rest can refill them.
+## Group of what a rest refills: the machines and whatever else has a `key`.
 const GROUP := &"machine"
 ## How far the mirror light finds hidden things (m).
 const MOON_REACH := 40.0
@@ -48,6 +48,9 @@ var _goals: Dictionary[String, float] = {}
 var _speeds: Dictionary[String, float] = {}
 var _home := Vector3.ZERO
 var _light: OmniLight3D
+## Stations that send for the machine from afar: [Station, position it is of use in].
+var _calls: Array[Array] = []
+var _speaker: AudioStreamPlayer3D
 var _near := 0
 
 
@@ -136,6 +139,8 @@ func _physics_process(delta: float) -> void:
 
 ## Moves the parts `delta` seconds towards where they are going.
 func advance(delta: float) -> void:
+	if _someone_under():
+		return
 	var swinging := false
 	for part: String in _goals:
 		if is_equal_approx(_values[part], _goals[part]):
@@ -187,10 +192,35 @@ func use() -> bool:
 	return true
 
 
+## True while the load would come down on Wren: it waits until she steps out.
+func _someone_under() -> bool:
+	var guard: Dictionary = _config.get("guard", {})
+	if guard.is_empty() or not is_inside_tree():
+		return false
+	var part: String = guard["part"]
+	if _goals[part] >= _values[part]:
+		return false
+	var from := to_godot(guard["from"])
+	var to := to_godot(guard["to"])
+	to.y = _parts[part].position.y - 0.3
+	if to.y <= from.y + 0.2:
+		return false
+	var box := BoxShape3D.new()
+	box.size = (to - from).abs()
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = box
+	query.transform = global_transform * Transform3D(Basis.IDENTITY, (from + to) * 0.5)
+	query.collision_mask = Station.LAYER_PLAYER_BODY
+	return not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
 func _go(state: int) -> void:
 	_state.positions[key] = state
 	_move(_config["states"][state], _config["seconds"])
 	_station_off(_config["mode"] == "once" and state == 1)
+	_offer_calls()
+	if _speaker != null:
+		_speaker.play()
 	used.emit(state)
 
 
@@ -313,6 +343,7 @@ func _restore() -> void:
 		position = _end_of(position_index())
 	if _config["mode"] == "moon":
 		_shine.call_deferred()
+	_offer_calls()
 	_station_off(_config["mode"] == "once" and position_index() == 1)
 
 
@@ -359,6 +390,10 @@ func _pose(part: String) -> void:
 	var base := to_godot(spec["pos"])
 	if spec["move"] == "slide":
 		node.position = base + axis * _values[part]
+	elif spec["move"] == "stretch":
+		# A rope that hangs from `pos`, `long` metres of it: hauling in shortens it.
+		node.position = base
+		node.scale.y = maxf(1.0 - _values[part] / float(spec["long"]), 0.01)
 	else:
 		node.position = base
 		node.basis = Basis(axis, deg_to_rad(_values[part]))
@@ -435,7 +470,18 @@ func _build_control() -> void:
 	_station = Station.create(tr(_config["prompt"]), radius)
 	_station.position = at
 	_station.used.connect(func(_player: Node3D) -> void: use())
-	add_child(_station)
+	# A control may ride on a part (the platform of a hoist): `control` is then from its pivot.
+	var holder: Node3D = _parts.get(_config.get("control_on", ""), self)
+	holder.add_child(_station)
+	_build_calls()
+	if _config.has("sound"):
+		_speaker = AudioStreamPlayer3D.new()
+		_speaker.stream = load(_config["sound"])
+		_speaker.bus = &"SFX"
+		_speaker.unit_size = 6.0
+		_speaker.max_distance = 40.0
+		_speaker.position = at
+		add_child(_speaker)
 	if _config["mode"] == "moon":
 		_light = OmniLight3D.new()
 		_light.position = to_godot(_config["light"])
@@ -444,6 +490,24 @@ func _build_control() -> void:
 		_light.omni_range = 18.0
 		_light.visible = false
 		add_child(_light)
+
+
+## The places from which the machine is sent for: each one speaks only while the machine is away.
+func _build_calls() -> void:
+	for spec: Dictionary in _config.get("calls", []):
+		var call_point := Station.create(tr(spec["prompt"]), float(spec["radius"]))
+		call_point.name = "Call%d" % _calls.size()
+		call_point.position = to_godot(spec["at"])
+		call_point.used.connect(func(_player: Node3D) -> void: use())
+		add_child(call_point)
+		_calls.append([call_point, int(spec["when"])])
+
+
+func _offer_calls() -> void:
+	for pair: Array in _calls:
+		var wanted: bool = position_index() == pair[1]
+		(pair[0] as Station).visible = wanted
+		(pair[0] as Station).set_process_unhandled_input(wanted)
 
 
 ## The sledge house is a rest point like any other: its door opens to whoever comes near.

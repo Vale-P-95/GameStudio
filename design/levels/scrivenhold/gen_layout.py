@@ -22,6 +22,7 @@ N, HALF, SEED = 512, 256, 1213
 H_MIN, H_MAX = -12.0, 48.0
 XS, XC = city.XS, city.XC
 WEST, EAST, NORTH, SOUTH = city.WALLS
+MILL_PADS = [(-66, 23, 7.0, 12), (-63, 52, 5.0, 9), (-72, 40, 4.0, 8), (-74, 58, 4.0, 8), (-70, 10, 3.5, 7), (-63, 70, 5.0, 9)]   # x, z, raggio piano, fine raccordo
 CX, CZ = city.CAMP
 
 # Rettangoli lastricati [x0, z0, x1, z1, strato]; il resto dentro le mura e' prato (il giardino dell'orologio).
@@ -38,6 +39,13 @@ PATHS = {
     "market_east": dict(kind="street", pts=[(42, 73.6), (45.2, 75.6), (47, 76), (54.4, 76), (54.4, 64.4), (54.0, 60.6), (50.3, 59.8), (50.3, 52), (50.3, 46), (50.2, 31)]),
     "garden_walk": dict(kind="street", pts=[(50.2, 31), (45.4, 27.4), (40.6, 24.6), (33, 23), (26, 28), (20, 28), (11, 28), (6.9, 35.2), (XS, 36.4)]),
     "back_lane": dict(kind="street", pts=[(22, 76), (22, 60), (22, 44), (22, 28), (22, 14)]),
+    # distretto degli archivi: dal fondo del viale su per le gradinate, dagli androni all'arco, dalla piazza al mercato dei libri
+    "archive_low": dict(kind="street", pts=[(-14.6, 78), (-14.6, 86), (-14.6, 90.2), (-24, 90.4), (-32, 90.4), (-32, 72), (-31.4, 69.4), (-31.4, 63), (-31.4, 56.4), (-31.4, 46.4), (-31.2, 36.0), (-34.0, 33.0), (-39.0, 32.8), (-39.0, 22.6), (-36.6, 17.6), (-33.0, 13.2)]),
+    "archive_gate": dict(kind="street", pts=[(XS, 38.2), (-6.2, 34), (XC, 34), (-13.2, 34), (-13.0, 28), (-21, city.WEST_GATE), (-31, city.WEST_GATE), (-34.6, 28.6), (-34.6, 33.0), (-39.0, 32.8)]),
+    "book_market": dict(kind="street", pts=[(-13.8, -20.0), (-18.5, -27.6), (-24.1, -27.8), (-29, -26), (-38.6, -20), (-40.6, -12), (-38.6, 0), (-33.0, 5.6)]),
+    "foundry_walk": dict(kind="street", pts=[(-29, -26), (-36.6, -30), (-36.8, -38), (-37.0, -43.2)]),
+    "postern_walk": dict(kind="street", pts=[(-32, 90.4), (-46.4, 90.0), (-46.4, 72), (-51, 72), (-57, 72), (-60, 66)]),
+    "mill_walk": dict(kind="trail", pts=[(-60, 66), (-57.4, 58), (-57.4, 46), (-57.4, 36.6), (-62, 36.6), (-65, 38)]),
     "square_walk": dict(kind="street", pts=[(XS, -4), (-13.5, -8), (-13.8, -20.0), (-6, -20.4), (12.0, -20.0), (11.4, -8), (XS, -4)]),
 }
 LEGS = [("1", "Dal campo alla porta dei guardiani", ["south_road"]), ("2", "Il viale fino alla Cancelleria", ["avenue"])]
@@ -54,6 +62,7 @@ POIS = [
     poi("K04", "The Lock", "quest", -6.4, 62, 5, ["M-12"], ["c12_canal"], "La chiusa bassa del canale: hodag corretto o barcaiolo di Wyrmcrest"),
     poi("K05", "Tannery Grating", "lore", 22, 84, 4, ["S-CA1"], ["c12_tunnels"], "Il vicolo dietro il viale: qui sbuca la via dei cunicoli"),
     poi("K06", "Two-Level Market", "rest", 41.4, 73.6, 6, zone="Market", note="Piazza bassa, fontana e banchi; riposo"),
+    poi("K11", "Copyists' Cloister", "rest", -43.0, 17.2, 3, note="Panca sotto le arcate del chiostro; riposo del distretto degli archivi"),
     poi("K07", "Clock Garden", "vista", 45.4, 27.4, 6, zone="Garden", note="Giardino alto dietro la torre dell'orologio, ricongiunge mercato e viale"),
     poi("K08", "The Physician's Door", "quest", 9, 34, 5, ["M-12"], ["c12_nue_warning"], "Quartiere alto: una lampada ogni tre finestre"),
     poi("K09", "Chancellery Square", "reserved", XS, -10, 14, ["M-12"], ["c12_nue_after"], "Arena del nue: 46 x 28 m, da progettare con la sessione dei combattimenti", phase="F"),
@@ -98,6 +107,13 @@ def build():
     land += 5.0 * np.exp(-((X - CX) ** 2 + (Z - CZ) ** 2) / (2 * 30 ** 2)) + 11 * smooth(60, -200, Z)
     land -= 1.5
     h = np.where(away > 0, inside - 0.3 + (land - inside) * smooth(6, 70, away), inside)
+    # A ovest, fuori le mura, i salti delle terrazze diventano un pendio; ogni edificio del borgo ha il suo piano.
+    ramp = np.mean([np.roll(h, s, 0) for s in range(-10, 11)], 0)
+    west = smooth(1, 5, WEST - X) * smooth(70, 45, WEST - X) * smooth(NORTH - 10, NORTH + 10, Z) * smooth(SOUTH + 12, SOUTH, Z)
+    h = h + (ramp - h) * west
+    for x, z, flat_r, blend_r in MILL_PADS:
+        far = np.hypot(X - x, Z - z)
+        h = h + (float(h[int(z + HALF), int(x + HALF)]) - h) * (1 - smooth(flat_r, blend_r, far)) * west
     near = road_distance(X, Z, PATHS["south_road"]["pts"])
     soft = h.copy()                                                         # la strada spiana le gobbe
     for _ in range(10):
@@ -106,6 +122,9 @@ def build():
     camp = np.hypot(X - CX, Z - CZ)
     flat = float(h[int(CZ + HALF), int(CX + HALF)])
     h = np.where(away > 0, flat + (h - flat) * smooth(8, 20, camp), h)
+    # Davanti alla postierla il terreno arriva a filo della soglia.
+    door = np.hypot(np.maximum(0, np.abs(X + 56.5) - 3.5), np.maximum(0, np.abs(Z - city.POSTERN) - 2.5))
+    h = np.where((away > 0) & (X < -50), h * smooth(0, 4, door), h)
     trough = (X >= XC - 1.6) & (X <= XC + 1.6) & (Z > 8) & (Z <= 90)
     h = np.where(trough, h - 2.3, h)
     return np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32), away

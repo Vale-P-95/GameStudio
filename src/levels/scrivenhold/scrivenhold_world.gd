@@ -8,6 +8,7 @@ extends StillmereWorld
 const DATA_DIR := "res://src/levels/scrivenhold/data/"
 const OBJECTS_PATH := DATA_DIR + "scrivenhold_objects.json"
 const PEOPLE_PATH := DATA_DIR + "scrivenhold_people.json"
+const SERVICES_PATH := DATA_DIR + "scrivenhold_services.json"
 const ASSET_DIR := "res://assets/art/3d/environments/scrivenhold/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_GRAVEL := 2
@@ -216,6 +217,7 @@ func _build_level_content() -> void:
 	voices.name = "CityVoices"
 	voices.setup(layout.data["objects"])
 	add_child(voices)
+	add_child(LandServices.create(SERVICES_PATH, height_at))
 
 
 ## The paper makers of the canal court: the only house of the city with a furnished inside so far.

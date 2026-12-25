@@ -12,6 +12,7 @@ Codice: `src/levels/machines/` (`Machine.create(tipo, chiave)`; numeri in `machi
 | Otto Valli | Ponte a bilico (`mountain_tip_bridge`) | La leva abbassa la campata e apre il passaggio. Resta abbassata. | leva della Sentina, stato salvato |
 | Scrivenhold | Macchina correttrice (`hold_correcting_engine`) | Il carrello scorre e il muro a sbarre nere sparisce: passaggio aperto, una volta sola. | leva, stato salvato |
 | Scrivenhold | Archivio girevole (`hold_archive_carousel`) | Ogni pedalata gira il tamburo; alla terza un cassetto dà 4 carte, una volta. | materiali del banco |
+| Scrivenhold | Montacarichi dei libri (`hold_arch_bookhoist`) | Porta Wren tra il chiostro e il mercato dei libri; si chiama dai due capi. | piattaforma, stato salvato |
 | Banchisa | Casa slitta (`floe_sledge_house`) | È un punto di sosta: la porta si apre a chi si avvicina. | sosta e banco |
 | Foresta dei cedri | Orecchio di cedro (`forest_listening_horn`) | La tromba si volta verso l'oggetto da collezione più vicino ancora da trovare e ne dice la distanza in passi. | oggetti da collezione |
 | Narrows | Specchio della luna (`coast_moon_mirror`) | Di notte fa luce e rende visibile ciò che è nascosto entro 40 m (gruppo `moon_hidden`). | ciclo giorno e notte |
