@@ -3,6 +3,7 @@
 // a second mesh for the outline.
 // Vertex colour: R = sway, G = openness, B = height on the trunk (0 ground, 1 at 1.2 m),
 // A = 1 where the bark has its own width, 0 where it is stretched four times.
+// Alpha of bark_tex: height, 0 at the bottom of a furrow, 1 on the crests (tools/art/bark).
 shader_type spatial;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
@@ -28,9 +29,16 @@ uniform float patch_metres = 1.6;
 uniform vec3 lichen_color : source_color = vec3(0.66, 0.68, 0.55);
 uniform float lichen_amount : hint_range(0.0, 1.0) = 0.0;
 
+// Cushions of moss with a body (tools/art/bark): slope in RG, height in B, tips in A.
+// Copies on one width of the bark, a whole number; 0 keeps the painted moss.
+uniform sampler2D moss_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float moss_repeat = 0.0;
+
 group_uniforms ink;
 uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
 uniform float ink_width : hint_range(0.0, 0.6) = 0.2;
+// Greatest width of the line in pixels, so a wide flat face does not turn all brown; 0 = no limit.
+uniform float ink_pixels : hint_range(0.0, 12.0) = 0.0;
 
 group_uniforms wind;
 uniform float sway_amplitude = 0.22;
@@ -73,14 +81,16 @@ void fragment() {
 	vec2 near_x = dFdx(UV);
 	vec2 near_y = dFdy(UV);
 	vec2 low = vec2(few, 1.0);
-	vec3 paint = textureGrad(bark_tex, UV * low, near_x * low, near_y * low).rgb;
+	vec4 coat = textureGrad(bark_tex, UV * low, near_x * low, near_y * low);
 	vec3 bump = textureGrad(bark_normal, UV * low, near_x * low, near_y * low).rgb;
 	if (more > 0.0) {
 		vec2 high = vec2(few + 1.0, 1.0);
-		paint = mix(paint, textureGrad(bark_tex, UV * high, near_x * high, near_y * high).rgb, more);
+		coat = mix(coat, textureGrad(bark_tex, UV * high, near_x * high, near_y * high), more);
 		bump = mix(bump, textureGrad(bark_normal, UV * high, near_x * high, near_y * high).rgb, more);
 	}
-	paint *= bark_tint * weathering;
+	vec3 paint = coat.rgb * bark_tint * weathering;
+	// Damp gathers in the furrows: moss starts there and leaves the crests bare.
+	float furrow = 1.0 - coat.a;
 	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
 	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
 	vec2 skin = vec2(v_world.x + v_world.z * 0.7, v_world.y * 0.8 + v_world.z * 0.35) / moss_metres;
@@ -91,9 +101,9 @@ void fragment() {
 	if (near > 0.0) {
 		nap = mix(0.5, tuft_noise(skin * 9.0) * 0.55 + tuft_noise(skin * 23.0 + 5.0) * 0.45, near);
 	}
-	float cover = moss_reach * (0.35 + 1.3 * tufts) - COLOR.b + (nap - 0.5) * 0.30;
+	float cover = moss_reach * (0.35 + 1.3 * tufts) - COLOR.b + (nap - 0.5) * 0.30 + furrow * 0.35;
 	float climb = smoothstep(mix(-0.40, -0.03, near), mix(0.35, 0.11, near), cover);
-	float above = v_up.y + (tufts - 0.5) * 0.9 + (nap - 0.5) * 0.4;
+	float above = v_up.y + (tufts - 0.5) * 0.9 + (nap - 0.5) * 0.4 + furrow * 0.25;
 	float moss = max(smoothstep(mix(0.35, 0.50, near), mix(0.8, 0.64, near), above) * 0.8, climb);
 	float patch_at = tuft_noise(skin * moss_metres / patch_metres + 3.0) * 0.7 + tufts * 0.3;
 	moss *= mix(1.0, smoothstep(0.46, 0.60, patch_at), moss_patches);
@@ -103,16 +113,36 @@ void fragment() {
 	crust += tuft_noise(turned.yx * 8.3 + 11.0) * 0.25;
 	float lichen = smoothstep(0.60, 0.68, crust);
 	paint = mix(paint, lichen_color * (0.7 + luma), lichen * lichen_amount);
-	float cushion = moss * moss_amount;
-	vec3 green = moss_color * mix(0.5 + luma * 1.2 + tufts * 0.4, 0.34 + luma * 0.6 + tufts * 0.4 + nap * 0.8, near);
-	green *= 1.0 - 0.45 * near * (1.0 - smoothstep(0.35, 0.95, moss));
-	paint = mix(paint, green, cushion);
-	vec2 tips = vec2(nap, tuft_noise(skin * 9.0 + 31.0)) - 0.5;
-	bump = mix(bump, vec3(0.5 + tips * 0.9, 1.0), cushion * near);
+	if (moss_repeat > 0.5) {
+		// Cushions grow from the furrows outwards and stand on the bark with a dark foot.
+		float grown = moss * moss_amount;
+		if (grown > 0.01) {
+			vec2 bed = low * vec2(1.0, 2.0) * moss_repeat;
+			vec4 pad = textureGrad(moss_tex, UV * bed, near_x * bed, near_y * bed);
+			float stand = pad.b * 0.50 + furrow * 0.60 + grown - 1.0;
+			float held = smoothstep(0.0, 0.25, grown);
+			float on = smoothstep(0.0, 0.10, stand) * held;
+			paint *= 1.0 - 0.45 * smoothstep(-0.16, 0.0, stand) * held;
+			vec3 green = moss_color * (0.62 + 0.45 * pad.b) * (0.55 + 0.90 * pad.a);
+			green = mix(green, green * vec3(1.32, 1.16, 0.72), pad.a * tufts);
+			paint = mix(paint, green, on);
+			bump = mix(bump, vec3(pad.rg, 1.0), on);
+		}
+	} else {
+		float cushion = moss * moss_amount;
+		vec3 green = moss_color * mix(0.5 + luma * 1.2 + tufts * 0.4, 0.34 + luma * 0.6 + tufts * 0.4 + nap * 0.8, near);
+		green *= 1.0 - 0.45 * near * (1.0 - smoothstep(0.35, 0.95, moss));
+		paint = mix(paint, green, cushion);
+		vec2 tips = vec2(nap, tuft_noise(skin * 9.0 + 31.0)) - 0.5;
+		bump = mix(bump, vec3(0.5 + tips * 0.9, 1.0), cushion * near);
+	}
 	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
 	float rim = clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
 	// The line keeps about the same width on screen near and far.
 	float line_width = ink_width + clamp(fwidth(rim) * 1.2, 0.0, 0.35);
+	if (ink_pixels > 0.0) {
+		line_width = min(line_width, fwidth(rim) * ink_pixels);
+	}
 	paint = mix(ink_color, paint, smoothstep(line_width * 0.55, line_width, rim));
 	ALBEDO = clamp(paint, 0.0, 1.0);
 	NORMAL_MAP = bump;

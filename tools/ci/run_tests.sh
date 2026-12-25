@@ -17,9 +17,9 @@ grep -rlE '^extends[[:space:]]+GdUnitTestSuite' tests --include='*.gd' | LC_ALL=
 total=$(wc -l < "$work/all")
 [ "$total" -gt 0 ] || { echo "::error::Nessun file di test trovato"; exit 1; }
 
-# Dal più lento al più veloce, ognuno nel gruppo più scarico. Chi non è in elenco vale 2 secondi.
+# Dal più lento al più veloce, ognuno nel gruppo più scarico. Chi non è in elenco vale 1 secondo.
 awk 'NR == FNR { if ($0 !~ /^#/ && NF == 2) cost[$1] = $2; next }
-     { print (($1 in cost) ? cost[$1] : 2), $1 }' "$times" "$work/all" \
+     { print (($1 in cost) ? cost[$1] : 1), $1 }' "$times" "$work/all" \
   | LC_ALL=C sort -k1,1nr -k2,2 \
   | awk -v n="$groups" -v dir="$work" '{
       best = 1

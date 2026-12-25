@@ -3,7 +3,8 @@ long roots that cross the ground, and the axe that the loggers leave standing. S
 surface, "cut" (texture tree_<species>_cut.png: growth rings on the left; fungi above
 and steel below on the right).
 
-Usage: python make_forest_floor.py <recipe> <out_dir> [--seed N] [--name NAME]
+Usage: python make_forest_floor.py <recipe> <out_dir> [--seed N] [--name NAME] [--bark NAME]
+--bark: as in make_tree.py; the relief is cut into stumps, logs and roots of the first level.
 Logs and roots lie along +X. A log and an arched root are centred on their middle; a root starts at the origin.
 """
 
@@ -17,8 +18,9 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bark_relief  # noqa: E402
 from make_conifer import trunk  # noqa: E402
-from make_tree import UP, Mesh, card, reach_for, side_axes, to_object, tube, unit  # noqa: E402
+from make_tree import BARKS, UP, Mesh, card, reach_for, side_axes, to_object, tube, unit  # noqa: E402
 
 RECIPES = {
     "stump": {"kind": "stump", "radius": 0.62, "cut": 0.95, "height": 60.0, "roots": (6, 1.5, 0.9), "moss": 1.0},
@@ -81,9 +83,16 @@ def hollow(bark, cut, ring, facing):
              [(0, 0.0, 1, 1)] * (count + 1), [(i, i + 1, count) for i in range(count - 1)])
 
 
-def pipe(mesh, points, radii, sides, metres, share, rough=None):
-    """A tube with a colour function; `share(point, out)` gives openness and mossy height."""
-    tiles = max(1, round(math.tau * float(np.max(radii)) / metres))
+def pipe(mesh, points, radii, sides, metres, share, rough=None, relief=None):
+    """A tube with a colour function; `share(point, out)` gives openness and mossy height.
+    `relief`: bark of bark_relief.py and the triangles it may spend, for the first level."""
+    if relief:
+        metres = relief[0].wide
+    girth = math.tau * float(np.max(radii))
+    tiles = max(1, round(girth / metres))
+    if relief:
+        # A root thinner than the picture wears it smaller, not squeezed.
+        metres = max(girth / tiles, 0.3 * metres)
     verts, norms, uvs, cols, faces, along = [], [], [], [], [], 0.0
     rings = []
     for i, p in enumerate(points):
@@ -110,8 +119,16 @@ def pipe(mesh, points, radii, sides, metres, share, rough=None):
         for s in range(sides):
             q = i * w + s
             faces.append((q, q + 1, q + w + 1, q + w))
+    start = len(mesh.v)
     mesh.add(verts, norms, uvs, cols, faces)
+    if relief and relief[1]:
+        bark_relief.roughen(mesh, start, len(points), sides, relief[0], relief[1], 1e3, max(0.012, girth / 220))
     return rings
+
+
+def relief_of(spec, lod, budget):
+    """What `pipe` needs for a bark: its picture at every level, its relief at the first."""
+    return (spec["coat"], budget if lod["step"] == 1 else 0) if spec.get("coat") else None
 
 
 def shelf(mesh, at, out, size, detail):
@@ -135,7 +152,7 @@ def shelf(mesh, at, out, size, detail):
 
 
 def stump(bark, cut, spec, rng, lod):
-    top = trunk(bark, spec, rng, lod, lambda z: np.zeros(2))
+    top = trunk(bark, spec, rng, lod, lambda z: np.zeros(2), spec.get("coat"))
     middle = top[:-1].mean(0)
     # The saw came from two sides: the face is tilted and a splinter stands on the hinge.
     tilt = np.array([0.10, 0.05])
@@ -182,7 +199,7 @@ def log(bark, cut, spec, rng, lod):
     def share(q, out):
         return 0.55 + 0.45 * min(1.0, max(0.0, out[2] * 0.6 + 0.6)), 0.55 + 0.45 * abs(out[2])
 
-    rings = pipe(bark, points, radii, sides, spec["bark_metres"], share, rough)
+    rings = pipe(bark, points, radii, sides, spec["bark_metres"], share, rough, relief_of(spec, lod, 9000))
     start = np.array(rings[0])
     disc(cut, start[::-1], start[:-1].mean(0), np.array([-1.0, 0, 0]))
     end = np.array(rings[-1])
@@ -196,7 +213,7 @@ def log(bark, cut, spec, rng, lod):
         steps = np.linspace(0, 1, 4 if lod["step"] == 1 else 2)[:, None]
         thick = rng.uniform(0.09, 0.16)
         pipe(bark, base + way * long * steps, np.linspace(thick, thick * 0.35, len(steps)), max(4, sides // 3),
-             0.6, lambda q, out: (0.9, 1.0))
+             0.6, lambda q, out: (0.9, 1.0), None, relief_of(spec, lod, 0))
     if not lod["fungi"]:
         return
     for _ in range(spec["fungi"]):
@@ -228,7 +245,8 @@ def root(bark, _cut, spec, rng, lod):
         z = r * 0.35 + 0.20 * thick / 0.36 * np.sin(2.3 * math.pi * t + phase * 0.5) * (1 - t) - 0.22 * t ** 4
         z[0] = start[2] if start[2] else z[0] + thick * 0.8
         points = np.stack([start[0] + x - x[0], start[1] + y - y[0], z], 1)
-        pipe(bark, points, r, max(5, lod["ring"] // 2), spec["bark_metres"], share)
+        pipe(bark, points, r, max(5, lod["ring"] // 2), spec["bark_metres"], share, None,
+             relief_of(spec, lod, 5000 * long / length))
         return points, r
 
     points, r = run(np.zeros(3), 0.0, length, radius)
@@ -257,7 +275,8 @@ def arch(bark, _cut, spec, rng, lod):
         z = spec["rise"] * big * up * (0.30 + 0.70 * np.abs(np.sin(humps * math.pi * t + phase)))
         z -= (thick + 0.16) * (1 - up) ** 1.2 + thick * 0.35
         r = thick * (0.62 + 0.38 * np.sin(math.pi * t)) * (1 + 0.12 * np.sin(9 * t + phase)) * (1 - 0.35 * t)
-        pipe(bark, np.stack([x, y, z], 1), r, max(5, lod["ring"] // 2), spec["bark_metres"], share)
+        pipe(bark, np.stack([x, y, z], 1), r, max(5, lod["ring"] // 2), spec["bark_metres"], share, None,
+             relief_of(spec, lod, 3000 * big))
 
 
 def axe(bark, cut, spec, _rng, lod):
@@ -361,11 +380,14 @@ def main():
     parser.add_argument("out")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--name", default="")
+    parser.add_argument("--bark", default="")
     args = parser.parse_args(argv)
     spec, name = RECIPES[args.recipe], args.name or f"tree_{args.recipe}"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    if args.bark:
+        spec = dict(spec, coat=bark_relief.Bark(BARKS, args.bark))
     materials = [bpy.data.materials.new(part) for part in ("bark", "cut") + (("leaves",) if "shoots" in spec else ())]
     report = {"name": name, "recipe": args.recipe, "seed": args.seed, "lods": []}
     for level, lod in enumerate(LODS):
@@ -386,6 +408,8 @@ def main():
         every = parts[0].v or parts[1].v
         low, high = np.min(every, 0), np.max(every, 0)
         report.setdefault("size_m", [round(float(v), 2) for v in high - low])
+    if args.bark:
+        report["bark"] = args.bark
     (out / f"{name}.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report))
 

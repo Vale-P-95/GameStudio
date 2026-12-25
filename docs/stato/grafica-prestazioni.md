@@ -6,8 +6,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 89 materiali.
 - Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
 - In corso: aria con volume (732), rilievo vero, texture caricate quando servono.
-- Cespugli, erba alta e alberi passano da un modello all'altro in modo graduale, in tutte le terre ([scheda](../TECNICHE.md#passaggio-graduale-tra-i-modelli-delle-piante), E-154). Costo in millisecondi sul PC da misurare.
+- Cespugli, erba alta e alberi passano da un modello all'altro in modo graduale, in tutte le terre ([scheda](../TECNICHE.md#passaggio-graduale-tra-i-modelli-delle-piante), E-160). Costo in millisecondi sul PC da misurare.
 - Geometria da vicino: sassi e foglie veri nelle Pianure, scaglie del Tarantasio. Prototipi pronti, fermi in attesa della misura in QHD ([stato](../../prototypes/geometria-fitta/STATO.md)).
+- Tavolozza per terra, luce d'ombra dal cielo e sfumature senza bande: accese in cinque terre, costo in QHD da misurare (si confronta con `--no-land-grade`).
 
 ## Decisioni e perché
 - Obiettivo 1080p sotto 16,7 ms sulla GTX 1660 Super, memoria video sotto il tetto con Wren e armi in scena.

@@ -15,7 +15,10 @@ render_mode use_debanding, use_half_res_pass;
 uniform vec3 sky_top_color : source_color = vec3(0.56, 0.71, 0.8);
 uniform vec3 sky_horizon_color : source_color = vec3(0.95, 0.89, 0.75);
 uniform vec3 ground_color : source_color = vec3(0.55, 0.58, 0.52);
-// Exponent of the gradient: higher keeps the pale horizon band thinner.
+// How far under the horizon (dir.y) the sky turns into the ground. Deeper where a sea mirrors the
+// sky: the waves tilt the mirror a little under the horizon, and brown ground stained the water.
+uniform float ground_drop : hint_range(0.01, 1.0) = 0.08;
+// Exponent of the gradient: lower keeps the pale horizon band thinner.
 uniform float horizon_curve : hint_range(0.1, 4.0) = 0.7;
 uniform vec3 sun_glow_color : source_color = vec3(1.0, 0.85, 0.66);
 uniform float sun_glow_size : hint_range(0.0, 1.0) = 0.35;
@@ -112,8 +115,12 @@ vec4 cumulus_cloud(vec3 dir, vec3 sun_dir, float t, float off, float wide, float
 	float rough = textureLod(cloud_noise, uv, 0.0).r - 0.5;
 	float fine = textureLod(cloud_noise, uv * 3.3 + vec2(0.37, 0.11), 0.0).r - 0.5;
 	vec2 q = p + vec2(rough * 0.17, fine * 0.07);
-	vec2 centre = normalize(dir.xz + vec2(1e-5));
-	float side = dot(vec2(-centre.y, centre.x), sun_dir.xz) < 0.0 ? -1.0 : 1.0;
+	// The bearing of the middle of the heap: one heap has one lit side. Read at the pixel, the
+	// side flipped along the bearing of the sun and cut the heap in two. It turns by degrees, so
+	// a heap that drifts past the sun does not flip either.
+	vec2 ahead = normalize(dir.xz + vec2(1e-5));
+	vec2 centre = mat2(vec2(cos(off), -sin(off)), vec2(sin(off), cos(off))) * ahead;
+	float side = clamp(dot(vec2(-centre.y, centre.x), sun_dir.xz) * 4.0, -1.0, 1.0);
 	vec2 light_from = normalize(vec2(side * 0.7, 0.75));
 	float lit = 0.0;
 	float body = 0.0;
@@ -208,7 +215,7 @@ void sky() {
 	} else {
 		float up = clamp(dir.y, 0.0, 1.0);
 		vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
-		col = mix(col, ground_color, smoothstep(0.0, -0.08, dir.y));
+		col = mix(col, ground_color, smoothstep(0.0, -ground_drop, dir.y));
 
 		if (dir.y > 0.0 && night_amount > 0.0) {
 			float star_time = AT_CUBEMAP_PASS ? 0.0 : TIME;

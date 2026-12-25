@@ -26,13 +26,20 @@ def facing(du, dv):
 
 
 ROAD_DROP, ROAD_HALF = 0.35, 1.7
-ROAD = [world(p) for p in [(-11, -12), (-4, -5), (-4, 6), (-3.5, 14), (-3, 22), (-2, 30), (-3.5, 38), (-10, 46), (-22, 54), (-39, 66)]]
-HUB = 4                     # punto di ROAD al centro del cortile
-TERRACE = [world(p) for p in [(10.6, 29.5), (11, 24), (13, 20), (17, 17.8), (25, 15.6), (35, 14.6), (43, 22), (44, 40), (32, 52), (15, 50), (10.6, 42)]]
+ROAD = [world(p) for p in [(-14, -14), (-6, -9), (-1.5, -3.5), (-1.6, 3), (-4.4, 9), (-5.4, 14.5), (-4.2, 21), (-2.4, 27), (-1.8, 33), (-3.4, 39), (-10, 46),
+                           (-22, 54), (-39, 66)]]
+HUB = 5                     # punto di ROAD al centro del cortile
+NORTH = 10                  # dove la strada lascia il villaggio verso l'anello del leshy
+# Dosso della strada all'arrivo: da li' si vede tutto il villaggio, come nella tavola. (u, v), altezza, raggio.
+HUMP, HUMP_RISE, HUMP_REACH = (-4.0, -8.5), 1.9, 7.5
+# Lo sperone a sinistra porta la casa alta sopra la strada; la parete gira attorno alla rimessa e alla dispensa.
+TERRACE = [world(p) for p in [(3.4, 27.0), (9.7, 26.6), (9.9, 22.4), (12.4, 20.6), (12.6, 16.0), (15.4, 13.6), (22, 12.2), (33, 12.4), (43, 20), (44, 40),
+                              (32, 52), (16, 50), (6.5, 44), (3.4, 36.5)]]
 TERRACE_RISE = 5.0
 TREE_RISE = 11.0
 RING_REACH = 5.6            # dal centro del tronco al varco della passerella
 BRIDGE = 18.0
+LOW_BRIDGE = 12.0           # dal cedro allo sperone
 
 
 def beyond(p, way, metres):
@@ -41,59 +48,67 @@ def beyond(p, way, metres):
     return (p[0] + way[0] / n * metres, p[1] + way[1] / n * metres)
 
 
-LOW_WAY, HIGH_WAY = (0.985, -0.17), (0.965, 0.26)
+LOW_WAY, HIGH_WAY = (0.96, -0.28), (0.98, 0.2)
 CEDAR_A = (-12.5, 33.5)
 CEDAR_B = beyond(CEDAR_A, HIGH_WAY, BRIDGE + 2 * RING_REACH)        # sulla terrazza, oltre il ponte alto
 CEDAR_C = beyond(CEDAR_A, LOW_WAY, -BRIDGE - 2 * RING_REACH)        # nel bosco, oltre il ponte basso
 CEDARS = [world(p) for p in (CEDAR_A, CEDAR_B, CEDAR_C)]
 CEDAR_PAD = 5.5
+FAR_CEDAR, FAR_RISE = (-9.0, 70.0), 10.0        # la vedetta nella nebbia, nel varco tra il cedro e la casa alta
 RING_HOUSE_OUT = 5.7        # l'asse del tronco sta 5,7 m dietro la casa tonda
-SLIDE = ((14.2, 20.6), (6.4, 11.5))         # dalla terrazza al cortile
-STAIR = ((3.2, 33.0), (11.2, 33.0))         # due moduli da 2,5 m
+SLIDE = ((14.0, 20.2), (6.2, 11.1))         # dalla terrazza al cortile
+STAIR = ((1.4, 24.4), (9.4, 24.4))         # due moduli da 2,5 m
 
 # Case, attrezzi e cose del villaggio: modulo, (u, v), rotazione, quota relativa.
 THINGS = [
-    ("forest_loggers_house", (-11.4, 19.6), facing(0.3, -0.95), 0), ("forest_loggers_house", (2.0, 48.5), facing(-0.55, -0.83), 0),
-    ("forest_tool_shed", (5.4, 22.6), facing(-0.25, -0.97), 0), ("forest_cliff_house", (22.4, 12.6), facing(-0.27, -0.96), 0),
-    ("forest_bell_house", (17.0, 31.5), facing(-0.6, -0.8), 5), ("forest_gallery_house", (29.0, 23.2), facing(-0.25, -0.97), 5),
-    ("forest_saw_trestle", (1.4, 12.2), -28, 0), ("forest_crane", (12.6, 13.6), facing(-0.6, -0.8), 0),
-    ("forest_log_giant", (-12.6, 7.4), -30, 0), ("forest_log_giant", (-13.6, 10.4), -24, 0),
-    ("forest_log_pile", (-19.5, 14.5), 35, 0), ("forest_log_pile", (-24.5, 9.5), 50, 0),
-    ("forest_stump_axe", (-7.6, 7.2), 20, 0), ("forest_stump_axe", (-8.0, 13.0), 200, 0), ("forest_stump_axe", (17.6, 3.0), 110, 0),
-    ("forest_fire_ring", (6.0, 5.2), 25, 0),
-    ("handcart", (11.0, 8.4), 215, 0), ("lumber_rack", (11.0, 17.2), facing(-0.8, -0.6), 0), ("grindstone", (0.4, 19.6), 30, 0),
-    ("spoke_barrel", (1.0, 25.6), 0, 0), ("barrel", (0.2, 24.7), 40, 0), ("cask", (15.4, 9.4), 80, 0), ("barrel", (16.4, 8.6), 10, 0),
-    ("spoke_barrel", (17.2, 9.8), 60, 0), ("barrel", (16.6, 5.0), 0, 0), ("barrel_water", (-6.0, 16.0), 0, 0),
-    ("woodpile", (-19.0, 20.6), 20, 0), ("woodpile", (-6.5, 47.0), 60, 0), ("basket_logs", (-4.6, 9.6), 0, 0), ("basket_logs", (3.4, 9.0), 40, 0),
-    ("trestle", (4.2, 16.6), 15, 0), ("trestle", (5.8, 17.0), 25, 0), ("stool", (-6.4, 14.4), 0, 0), ("bucket", (-6.6, 15.4), 0, 0),
-    ("bench", (-9.6, 13.6), facing(0.3, -0.95), 0), ("crate_empty", (18.8, 7.6), 20, 0), ("crate_apples", (19.6, 7.9), 55, 0),
-    ("packs", (23.8, 17.2), 10, 5), ("barrel", (22.6, 18.4), 0, 5), ("cask_table", (18.4, 21.4), 30, 5), ("bench", (17.0, 22.6), 60, 5),
-    ("basket_logs", (8.4, 8.8), 20, 0), ("basket_logs", (-10.2, 5.2), 70, 0), ("lumber_rack", (-17.6, 22.6), facing(-0.95, -0.3), 0),
-    ("grindstone", (-5.2, 18.4), 70, 0), ("trestle", (-1.6, 9.6), 80, 0), ("bucket", (3.6, 3.4), 0, 0), ("pot_iron", (8.6, 3.6), 0, 0),
-    ("stool", (8.8, 6.6), 0, 0), ("sack_pile", (17.8, 12.4), 40, 0), ("wheelbarrow_clay", (-1.2, 18.0), 120, 0), ("barrel", (10.2, 21.0), 0, 0),
-    ("cask", (9.6, 19.8), 40, 0), ("coal_bin", (9.4, 26.4), 0, 0), ("spades", (1.4, 27.4), 90, 0), ("cart", (-7.6, 27.6), 24, 0),
-    ("mushroom_logs", (-17.6, 16.0), 15, 0), ("drying_pole", (-17.0, 26.8), 20, 0), ("bench", (30.2, 18.4), facing(-0.25, -0.97), 5),
-    ("skein_rack", (33.2, 17.9), facing(-0.25, -0.97), 5), ("crate_apples", (26.0, 18.2), 15, 5), ("pot_iron", (20.6, 22.4), 0, 5),
-    ("stool", (18.0, 20.4), 0, 5), ("forest_lantern_post", (-6.4, 11.2), 30, 0), ("forest_lantern_post", (3.0, 29.8), -20, 0),
-    ("forest_lantern_post", (12.6, 23.4), 10, 3.75), ("forest_lantern_post", (-6.2, 1.6), 60, 0), ("forest_lantern_post", (22.6, 17.4), 0, 5),
+    ("forest_loggers_house", (-13.0, 20.5), facing(0.3, -0.95), 0), ("forest_loggers_house", (0.4, 50.6), facing(-0.2, -0.98), 0),
+    ("forest_tool_shed", (3.4, 18.0), facing(-0.12, -0.99), 0), ("forest_cliff_house", (16.8, 11.0), facing(-0.3, -0.95), 0),
+    ("forest_bell_house", (8.3, 32.3), facing(-0.3, -0.95), 5), ("forest_gallery_house", (19.4, 23.4), facing(-0.25, -0.97), 5),
+    ("forest_saw_trestle", (-0.8, 11.6), -28, 0), ("forest_crane", (10.4, 12.4), facing(-0.6, -0.8), 0),
+    ("forest_log_giant", (-12.6, 7.4), -30, 0), ("forest_log_giant", (-14.3, 10.7), -24, 0),
+    ("forest_log_pile", (-22.6, 13.4), 35, 0), ("forest_log_pile", (-24.5, 8.0), 50, 0),
+    ("forest_stump_axe", (-5.2, 4.4), 20, 0), ("forest_stump_axe", (-9.6, 13.9), 200, 0), ("forest_stump_axe", (13.8, 1.6), 110, 0),
+    ("forest_fire_ring", (3.4, 4.8), 25, 0),
+    ("handcart", (9.0, 9.2), 215, 0), ("lumber_rack", (8.7, 19.5), facing(-0.8, -0.6), 0), ("grindstone", (-1.2, 14.4), 30, 0),
+    ("spoke_barrel", (0.2, 26.6), 0, 0), ("barrel", (-0.4, 25.8), 40, 0), ("forest_barrel_stack", (12.6, 7.9), 25, 0), ("barrel", (13.6, 4.0), 0, 0), ("barrel_water", (-7.6, 16.9), 0, 0),
+    ("woodpile", (-20.6, 21.4), 20, 0), ("woodpile", (-6.0, 48.0), 60, 0), ("basket_logs", (-7.4, 9.4), 0, 0), ("basket_logs", (1.2, 8.6), 40, 0),
+    ("trestle", (3.0, 11.9), 15, 0), ("trestle", (4.5, 12.5), 25, 0), ("stool", (-8.0, 15.3), 0, 0), ("bucket", (-8.2, 16.3), 0, 0),
+    ("bench", (-11.2, 14.5), facing(0.3, -0.95), 0), ("crate_empty", (12.4, 6.0), 20, 0), ("crate_apples", (13.2, 6.2), 55, 0),
+    ("packs", (14.6, 17.6), 10, 5), ("barrel", (14.0, 18.6), 0, 5), ("cask_table", (11.8, 24.6), 30, 5), ("bench", (11.4, 26.2), 60, 5),
+    ("basket_logs", (6.6, 8.6), 20, 0), ("basket_logs", (-10.2, 5.2), 70, 0), ("lumber_rack", (-19.6, 23.4), facing(-0.95, -0.3), 0),
+    ("grindstone", (-8.2, 19.0), 70, 0), ("trestle", (-2.6, 9.4), 80, 0), ("bucket", (1.2, 2.8), 0, 0), ("pot_iron", (6.0, 3.2), 0, 0),
+    ("stool", (6.4, 6.2), 0, 0), ("wheelbarrow_clay", (-2.4, 15.8), 120, 0), ("barrel", (8.6, 17.4), 0, 0),
+    ("cask", (9.4, 17.9), 40, 0), ("coal_bin", (7.9, 16.2), 0, 0), ("spades", (0.6, 28.0), 90, 0), ("cart", (-9.6, 25.6), 24, 0),
+    ("mushroom_logs", (-19.4, 15.4), 15, 0), ("drying_pole", (-18.6, 27.4), 20, 0), ("bench", (20.6, 18.0), facing(-0.25, -0.97), 5),
+    ("skein_rack", (24.0, 17.2), facing(-0.25, -0.97), 5), ("crate_apples", (16.2, 18.6), 15, 5), ("pot_iron", (12.6, 22.8), 0, 5),
+    ("stool", (12.4, 23.6), 0, 5), ("forest_lantern_post", (-7.2, 11.8), 30, 0), ("forest_lantern_post", (0.6, 30.4), -20, 0),
+    ("forest_lantern_post", (10.4, 26.0), 10, 3.75), ("forest_lantern_post", (1.4, -2.0), 60, 0), ("forest_lantern_post", (13.4, 17.6), 0, 5),
     # primo piano: attrezzi e legna attorno alla strada e al fuoco
-    ("spoke_barrel", (8.6, 6.9), 15, 0), ("barrel", (9.3, 7.5), 80, 0), ("trestle", (-1.4, 6.4), 65, 0), ("forest_stump_axe", (1.2, 6.6), 250, 0),
-    ("basket_logs", (-0.6, 8.0), 130, 0), ("woodpile", (3.2, 21.4), 165, 0), ("spades", (-6.4, 6.0), 40, 0), ("bucket", (2.4, 7.2), 0, 0),
-    ("woodpile", (36.5, 21.5), 80, 5), ("spoke_barrel", (21.4, 27.0), 0, 5),
+    ("forest_tool_cart", (7.6, 4.2), -58, 0), ("forest_axe_barrel", (14.4, -0.8), 15, 0), ("forest_hauling_ropes", (6.4, -0.6), 200, 0),
+    ("forest_plank_offcuts", (5.4, 14.4), 12, 0), ("forest_axe_barrel", (0.2, 16.4), 120, 0), ("forest_hauling_ropes", (-4.0, 1.4), 70, 0), ("trestle", (1.0, 6.6), 65, 0), ("forest_stump_axe", (-0.4, 7.2), 250, 0),
+    ("basket_logs", (1.6, 10.2), 130, 0), ("woodpile", (0.0, 21.8), 165, 0), ("spades", (-7.6, 6.4), 40, 0), ("bucket", (0.4, 5.6), 0, 0),
+    ("woodpile", (26.2, 20.6), 80, 5), ("spoke_barrel", (13.2, 25.2), 0, 5),
 ]
+# Parapetto di tronchi sul ciglio: da, a (il vuoto sta a destra di chi va dal primo punto al secondo). Restano aperti ponte, scala e scivolo.
+EDGE_RAILS = [((4.8, 27.3), (8.8, 27.0)), ((13.0, 16.9), (15.6, 14.1)), ((15.6, 14.1), (19.4, 13.1)), ((19.4, 13.1), (23.4, 12.6)),
+              ((23.4, 12.6), (27.4, 12.6))]
+# Lanterne legate ai tronchi: cedro, verso (u, v), quota sopra il cortile, distanza dal centro a cui sta la corteccia.
+TRUNK_LANTERNS = [(CEDAR_A, (0.75, -0.66), 7.6, 3.2), (CEDAR_B, (-0.6, -0.8), 8.4, 3.25), (CEDAR_A, (0.98, 0.2), 1.6, 3.6)]
 # Fuochi e lanterne: (u, v), altezza sul terreno, poi scala della fiamma oppure colore, energia e raggio.
-FIRES = [((6.0, 5.2), 0.12, 0.75)]
-LAMPS = [((-9.8, 14.9), 2.3, "#FFB45A", 2.4, 8.0), ((4.6, 19.4), 2.4, "#FFA94E", 2.6, 8.5), ((14.6, 26.8), 2.6, "#FFB45A", 2.4, 8.0),
-         ((27.6, 18.4), 2.4, "#FFB45A", 2.6, 9.0), ((-0.6, 44.0), 2.3, "#FFB45A", 2.2, 8.0), ((21.4, 8.6), 2.2, "#FFB45A", 1.8, 7.0)]
+FIRES = [((3.4, 4.8), 0.12, 0.75)]
+LAMPS = [((-11.4, 15.8), 2.3, "#FFB45A", 2.4, 8.0), ((2.8, 14.9), 2.4, "#FFA94E", 2.6, 8.5), ((7.4, 29.2), 2.6, "#FFB45A", 2.4, 8.0),
+         ((18.2, 18.8), 2.4, "#FFB45A", 2.6, 9.0), ((-0.4, 46.0), 2.3, "#FFB45A", 2.2, 8.0), ((15.0, 6.9), 2.2, "#FFB45A", 1.8, 7.0)]
+LAMPS += [(beyond(cedar, way, bark + 0.8), up - 0.28 - (TERRACE_RISE if cedar is CEDAR_B else -1.0), "#FFB45A", 2.4, 8.5) for cedar, way, up, bark in TRUNK_LANTERNS]
+LAMPS += [((FAR_CEDAR[0] + 5.4, FAR_CEDAR[1] - 4.5), FAR_RISE + 2.4, "#FFA94E", 4.5, 14.0), ((FAR_CEDAR[0], FAR_CEDAR[1] - 7.0), FAR_RISE + 1.3, "#FFB45A", 2.0, 8.0)]
 LAMPS += [(p, 1.9, "#FFB45A", 2.2, 7.5) for kind, p, _, _ in THINGS if kind == "forest_lantern_post"]
 # Mezze misure dei muri, per il verde ai loro piedi (il davanti resta libero).
 FOOT = dict(forest_loggers_house=(4.6, 3.9), forest_tool_shed=(3.8, 2.5), forest_bell_house=(3.7, 3.6), forest_gallery_house=(5.6, 3.8))
 
 
 # Terra battuta e segatura attorno a chi lavora: (u, v), raggio pieno, sfumatura. Il resto del cortile e' muschio e aghi.
-EARTH = [((6.0, 5.2), 2.2, 2.2), ((-9.0, 16.4), 1.2, 2.0), ((4.8, 20.2), 1.8, 2.2), ((7.0, 10.5), 1.4, 2.4), ((14.0, 8.0), 1.0, 2.6), ((27.0, 18.2), 1.4, 2.0),
-         ((12.8, 26.4), 1.0, 1.8), ((2.0, 32.8), 0.9, 1.6)]
-SAWDUST = [((1.4, 11.8), 1.7, 2.0), ((-7.6, 7.6), 0.4, 1.6), ((-8.0, 13.2), 0.3, 1.4), ((-9.4, 7.2), 0.5, 1.8), ((10.4, 7.4), 0.3, 1.4)]
+EARTH = [((3.4, 4.8), 2.2, 2.2), ((-10.8, 17.2), 1.2, 2.0), ((3.0, 15.4), 1.8, 2.2), ((6.4, 10.0), 1.4, 2.4), ((11.4, 6.6), 1.0, 2.6), ((17.8, 18.4), 1.4, 2.0),
+         ((10.4, 26.0), 1.0, 1.8), ((0.4, 24.4), 0.9, 1.6), ((7.0, 28.6), 1.0, 1.6), ((12.2, 19.0), 0.8, 1.6)]
+SAWDUST = [((-0.8, 11.2), 1.7, 2.0), ((-5.2, 4.8), 0.4, 1.6), ((-9.6, 14.1), 0.3, 1.4), ((-8.8, 6.8), 0.5, 1.8), ((6.2, 9.2), 0.3, 1.4), ((-11.4, 2.2), 0.4, 1.4)]
 # Fumo dei comignoli: casa, punto della canna nel modulo (x, alto, z), larghezza dello sbuffo.
 CHIMNEYS = dict(forest_loggers_house=(-2.08, 5.2, -0.55, 0.6))
 PUDDLES = 11                # pozze nei solchi, dal primo tratto di strada in poi
@@ -144,8 +159,8 @@ def lines():
             (hx, hz), a, (x, z) = FOOT[kind], math.radians(yaw), world(p)
             feet.append([[round(x + lx * math.cos(a) + lz * math.sin(a), 2), round(z - lx * math.sin(a) + lz * math.cos(a), 2)]
                          for lx, lz in ((hx, hz), (hx, -hz), (-hx, -hz), (-hx, hz))])
-    front = [world(p) for p in [(10.6, 42), (10.6, 35.6)]], TERRACE[:6]
-    return dict(house_foot=feet, terrace_foot=[[list(p) for p in line] for line in front], yard_road=[[list(p) for p in ROAD[:8]]])
+    front = [world(p) for p in [(6.5, 44), (3.4, 36.5), (3.4, 27.6)]], TERRACE[2:7]
+    return dict(house_foot=feet, terrace_foot=[[list(p) for p in line] for line in front], yard_road=[[list(p) for p in ROAD[:NORTH + 1]]])
 
 
 def polygon_distance(X, Z, points):
@@ -168,11 +183,11 @@ def shape(X, Z, h, yard):
     run = 1.1 * front + 12.0 * (1 - front)                          # parete davanti, pendio dolce dietro
     t = np.clip((edge + run - rock * front * 0.5) / run, 0, 1)
     top = yard + TERRACE_RISE
-    h = np.maximum(h, h * (1 - t) + top * t)
-    h = np.where(edge > 0, top, h)
     for a, b in zip(ROAD[:-3], ROAD[1:-2]):
         d, _ = _segment(X, Z, a, b)
-        h = np.minimum(h, yard - ROAD_DROP + np.maximum(d - ROAD_HALF, 0.0) * 0.3)
+        h = np.minimum(h, yard - ROAD_DROP + np.maximum(d - ROAD_HALF, 0.0) * 0.3)                         # prima della terrazza: lo sperone le sta accanto e non va scavato
+    h = np.maximum(h, h * (1 - t) + top * t)
+    h = np.where(edge > 0, top, h)
     for (x, z), level in zip(CEDARS, (-1.0, TERRACE_RISE, -1.0)):
         d = np.hypot(X - x, Z - z)
         w = np.clip((CEDAR_PAD + 3.0 - d) / 3.0, 0, 1)
@@ -181,6 +196,8 @@ def shape(X, Z, h, yard):
     d, t = _segment(X, Z, top_end, foot_end)
     h = np.where((d < 1.5) & (t > 0.03), np.minimum(h, top + 1.0 - 6.0 * t - 0.8), h)
     h = np.where((d < 1.5) & (t > 0.75), np.maximum(h, yard - 0.3), h)
+    away = np.hypot(X - world(HUMP)[0], Z - world(HUMP)[1]) / HUMP_REACH
+    h = h + HUMP_RISE * np.exp(-away ** 2 * 1.4)
     d, t = _segment(X, Z, world(STAIR[0]), world(STAIR[1]))
     w = np.clip(2.2 - d, 0, 1)
     return (h * (1 - w) + (yard + TERRACE_RISE * t - 0.25 * (t < 0.98)) * w).astype(np.float32)
@@ -205,7 +222,7 @@ def objects(yard):
     low, high = yaw_along((0, 0), (LOW_WAY[0], -LOW_WAY[1])), yaw_along((0, 0), (HIGH_WAY[0], -HIGH_WAY[1]))
     for x, z in CEDARS:
         out.append(dict(k="giant_cedar", x=x, z=z, yaw=0, zone="yard"))
-    put("forest_rope_bridge_18", middle(CEDAR_A, LOW_WAY), TERRACE_RISE, low)
+    put("forest_rope_bridge_12", beyond(CEDAR_A, LOW_WAY, RING_REACH + LOW_BRIDGE / 2), TERRACE_RISE, low)
     put("forest_rope_bridge_18", middle(CEDAR_C, LOW_WAY), TERRACE_RISE, low)
     put("forest_rope_bridge_18", middle(CEDAR_A, HIGH_WAY), TREE_RISE, high)
     # chiocciole: arrivano al varco di sinistra (+180), dove il ponte non parte
@@ -217,6 +234,15 @@ def objects(yard):
     put("forest_ring_house", beyond(CEDAR_B, right, RING_HOUSE_OUT), TREE_RISE, facing(*right))
     for kind, p, yaw, rise in THINGS:
         put(kind, p, rise, yaw, not kind.startswith("forest_"))
+    out.append(dict(k="giant_cedar", x=world(FAR_CEDAR)[0], z=world(FAR_CEDAR)[1], yaw=85, zone="yard"))
+    put("forest_far_lookout", FAR_CEDAR, FAR_RISE, facing(0.13, -0.99))
+    for cedar, way, up, bark in TRUNK_LANTERNS:
+        put("forest_trunk_lantern", beyond(cedar, way, bark), up, facing(*way))
+    for a, b in EDGE_RAILS:                                          # moduli da 4 m, stretti quanto basta; un palo chiude la fila
+        du, dv = b[0] - a[0], b[1] - a[1]
+        put("forest_edge_rail_4", ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), TERRACE_RISE, facing(dv, -du))
+        if b not in [first for first, _ in EDGE_RAILS]:
+            put("forest_edge_post", b, TERRACE_RISE, facing(dv, -du))
     top, foot = world(SLIDE[0]), world(SLIDE[1])
     put("forest_log_slide", SLIDE[1], TERRACE_RISE + 1.0 - 6.0, yaw_climb(foot, top))
     for i in range(2):
@@ -227,9 +253,9 @@ def objects(yard):
 def decks(yard):
     """Superfici calpestabili sopra il terreno: ponti di corda e scala di radici."""
     out = []
-    for start, way, rise in ((CEDAR_A, LOW_WAY, TERRACE_RISE), (CEDAR_C, LOW_WAY, TERRACE_RISE), (CEDAR_A, HIGH_WAY, TREE_RISE)):
+    for start, way, rise, span in ((CEDAR_A, LOW_WAY, TERRACE_RISE, LOW_BRIDGE), (CEDAR_C, LOW_WAY, TERRACE_RISE, BRIDGE), (CEDAR_A, HIGH_WAY, TREE_RISE, BRIDGE)):
         level = round(yard + rise, 2)
-        out.append([*world(start), level, *world(beyond(start, way, RING_REACH + BRIDGE)), level, 0.9])
+        out.append([*world(start), level, *world(beyond(start, way, RING_REACH + span)), level, 0.9])
     out.append([*world(STAIR[0]), yard, *world(STAIR[1]), round(yard + TERRACE_RISE, 2), 1.4])
     return out
 
@@ -243,5 +269,5 @@ def lights():
 def rooms():
     """Piazzole (x, z, raggio) senza alberi ne' cespugli."""
     out = [(*world(p), 6 if "house" in kind or "shed" in kind else 3) for kind, p, _, _ in THINGS if kind.startswith("forest_")]
-    out += [(x, z, 7) for x, z in CEDARS] + [(*world(p), 4) for p in (*STAIR, *SLIDE)]
-    return out + [(*world(p), 7) for p in [(0, 4), (2, 12), (1, 20), (8, 10), (12, 4), (17, 25), (24, 18), (20, 44)]]
+    out += [(x, z, 7) for x, z in (*CEDARS, world(FAR_CEDAR))] + [(*world(p), 4) for p in (*STAIR, *SLIDE)]
+    return out + [(*world(p), 7) for p in [(0, 4), (0, 12), (-2, 20), (7, 9), (9, 3), (8, 28), (18, 18), (20, 44), (-3, -5), (-10, 3), (0, 46), (-1, 34)]]

@@ -80,13 +80,14 @@ def boulders(land, layout):
 def places(info, paths):
     """Luoghi da vestire: riquadro (x0, x1, z0, z1), sporgenza delle lastre; rampe, scivolo e sentieri da lasciare liberi."""
     yard = info["yard_y"]
-    corners = [village.world(p) for p in ((6.0, 12.0), (46.0, 52.0))]
+    corners = [village.world(p) for p in ((-6.0, 3.0), (50.0, 58.0))]
     (xa, za), (xb, zb) = corners
     return dict(
         gorge=dict(box=(-52.0, 50.0, -40.0, 104.0), out=(0.55, 2.1),
                    paths=[paths[k]["pts"] for k in ("pact_return", "camp_to_watch")], ramps=[info["stair"]],
                    slides=[(*gorge.SLIDE, info["landing_y"], gorge.SLIDE_DROP)]),
-        yard=dict(box=(min(xa, xb), max(xa, xb), min(za, zb), max(za, zb)), out=(0.25, 0.95), paths=[paths["pact_return"]["pts"]],
+        # il riquadro sfuma negli ultimi 6 m: deve superare la terrazza di altrettanto
+        yard=dict(box=(min(xa, xb), max(xa, xb), min(za, zb), max(za, zb)), out=(0.5, 1.15), paths=[paths["pact_return"]["pts"]],
                   ramps=[[[*village.world(village.STAIR[0]), yard], [*village.world(village.STAIR[1]), yard + village.TERRACE_RISE]]],
                   slides=[(village.world(village.SLIDE[0]), village.world(village.SLIDE[1]), yard + village.TERRACE_RISE + 1.0, 6.0)]))
 

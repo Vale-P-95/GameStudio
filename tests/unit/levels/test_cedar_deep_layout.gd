@@ -73,6 +73,8 @@ func test_dressing_scatters_on_flat_ground_and_skips_paths() -> void:
 		]
 	}
 	var dressing: LandDressing = auto_free(LandDressing.new())
+	# The plants dropped by later changes of the land are not what is counted here.
+	layout.data.erase("scatter_base")
 	dressing.build(rules, layout, 1024.0, func(_x: float, _z: float) -> float: return 3.0)
 	assert_int(dressing.placed("t")).is_equal(50)
 	assert_int(dressing.placed("missing")).is_equal(0)

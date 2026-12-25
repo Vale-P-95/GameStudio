@@ -32,7 +32,14 @@ Stime, senza pulizia:
 
 Il costo sale ogni mese, perché lo spazio occupato non scende mai. Arrivati al budget di 5 $ GitHub blocca i file pesanti fino al mese dopo: con 1 GiB al giorno può succedere già a febbraio, quindi entro fine gennaio va decisa la pulizia o un budget più alto.
 
-Prossimo controllo: 15/01/2027. Il coordinatore va avvisato se la stima di fine mese si avvicina a 5 $.
+Prossimo controllo: 15/01/2027. Si guarda anche la riga del traffico. Il coordinatore va avvisato se la stima di fine mese si avvicina a 5 $.
+
+## Traffico dei controlli automatici
+
+- Ogni giro che esegue i test scarica circa 11 GB di file LFS. La guida di GitHub dice che questi download contano (10 GiB gratuiti al mese, poi circa 0,0875 $ per GiB), ma **finora non vengono contati**: il 25/12 alle 15:42 la pagina segnava 0 GB di traffico e 0,19 $ lordi, cioè solo i 2,7 GB di spazio.
+- Le stime qui sopra non comprendono il traffico. Se un giorno contasse, bastano 5-6 giri per finire i GiB gratuiti e i 5 $, e GitHub bloccherebbe i file pesanti.
+- **Dove si guarda:** [Fatturazione](https://github.com/settings/billing), «Metered usage», scheda «Git LFS», riga «Git LFS bandwidth». Finché è 0 non si cambia nulla.
+- **Se supera 0 (proposta pronta, non applicata):** Valerio alza il limite della cache di Actions a circa 20 GB (circa 0,70 $ al mese) e in `godot-ci.yml` si rimette la cache LFS divisa per cartelle, salvata solo da `main`. Si scaricano solo i file nuovi e i controlli restano identici. Senza alzare il limite non basta: i 10 GB valgono per il totale e la cache di import ne occupa già 5,5.
 
 ## Quando si farà la pulizia
 

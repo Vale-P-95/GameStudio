@@ -18,6 +18,12 @@ const VIEWS := {
 	# The loggers' village at the Timber Yard, as in its concept and from the four levels.
 	"villaggio": [Vector3(-27.0, 3.2, 416.5), Vector3(-25, 5.0, 390), 70.0, "9.5"],
 	"villaggio_alto": [Vector3(-34, 44, 436), Vector3(-22, 0, 388), 60.0, "9.5"],
+	# From the hump of the road and from the four corners: the frames compared with the plate.
+	"villaggio_tavola": [Vector3(-27.0, 5.2, 421.0), Vector3(-25.0, 4.4, 390.0), 62.0, "9.5"],
+	"villaggio_arrivo": [Vector3(-33.0, 2.6, 427.0), Vector3(-25.0, 4.0, 390.0), 70.0, "9.5"],
+	"villaggio_cedri": [Vector3(-31.0, 1.7, 393.0), Vector3(-21.0, 9.0, 378.0), 80.0, "9.5"],
+	"villaggio_ritorno": [Vector3(-36.0, 1.7, 366.0), Vector3(-24.0, 5.0, 392.0), 75.0, "9.5"],
+	"villaggio_balconata": [Vector3(-9.6, 1.7, 400.6), Vector3(-34.0, -4.0, 392.0), 80.0, "9.5"],
 	"cresta_sentiero": [Vector3(87.5, 1.8, -99), Vector3(89, 1.4, -124), 72.0, "cedar_noon"],
 	"villaggio_strada": [Vector3(-31, 1.7, 401), Vector3(-34, 6, 372), 75.0, "cedar_morning"],
 	"villaggio_terrazza": [Vector3(-12, 1.8, 397), Vector3(-36, 3, 386), 75.0, "cedar_morning"],
@@ -130,7 +136,11 @@ func _ready() -> void:
 			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
 		)
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
-		print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
+		var memory := RenderingServer.get_rendering_info(
+			RenderingServer.RENDERING_INFO_VIDEO_MEM_USED
+		)
+		var report := "saved %s: %d draw calls, %d primitives, %d MB of video memory"
+		print(report % [view_name, draws, tris, memory / 1048576])
 	# The teardown of the level takes minutes on a software renderer: leave at once.
 	OS.kill(OS.get_process_id())
 
