@@ -122,3 +122,13 @@ File: `gen_farshore.py` (piana, pezzi, sentiero, luoghi), `tools/blender/village
 Prossimo passo, non fatto: usare le superfici 4K dei Narrows (PR 682: salt_crust, coral_plaster, fish_net) su saline e palafitte;
 grotta, pontile e scala dell'approdo come nella tavola; il sale come materiale d'inventario (scelta di economia); misura sul PC.
 
+## Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-narrows-2026-12-25.jpg`. I dati stanno in quattro file che `gen_layout.py` unisce in coda:
+
+- `extra_lee.py`: il quartiere rosa sul pendio, quattro strade in piano sostenute da muri a valle, scale fra una e l'altra.
+- `extra_terr.py`: terrazze con case a filo sul lato a monte e passeggiata verso il mare; osservatorio con gradinata, orto e pergola.
+- `extra_cave.py`: la grotta-approdo a ovest, raggiungibile a piedi dalla spiaggia.
+- `extra_shore.py`: scogli al posto delle rocce verdi, battigia non più dritta, vicolo a Ponente.
+
+In cima alla scala dell'affumicatoio una rampa invisibile di lato (`decks`) toglie un gradino di 23 cm che fermava chi scendeva.

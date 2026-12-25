@@ -103,20 +103,20 @@ def up(kind, right, back, yaw):
 OLD = dict(floe_beacon_shelter=(147.02, 114.62), floe_beacon_fuel=(144.94, 121.78), floe_beacon_sight_stone=(142.13, 119.11))
 TOWER = on_rock(0.0, 1.85)
 MOVE = [
-    (("floe_cook_tripod", 6.33, 45.03), dict(x=-1.7, z=39.4, yaw=150)),
+    (("floe_cook_tripod", 6.33, 45.03), dict(x=-1.0, z=41.5, yaw=150)),
     (("floe_buckets", -1.32, 35.07), dict(x=-3.9, z=40.6, yaw=60)),
-    (("floe_supplies", -2.5, 40.76), dict(x=-5, z=39, yaw=100)),
-    (("floe_log_pile", 11.26, 35.8), dict(x=10.6, z=27.4, yaw=100)),
+    (("floe_supplies", -2.5, 40.76), dict(x=-5.35, z=41.8, yaw=100)),
+    (("floe_log_pile", 11.26, 35.8), dict(x=9.9, z=21.8, yaw=100)),
     (("floe_spear_rack", 0.82, 26.4), dict(x=4.35, z=18.4, yaw=103)),
-    (("floe_harpoon_stand", 4.2, 27.32), dict(x=4.75, z=21.8, yaw=103)),
+    (("floe_harpoon_stand", 4.2, 27.32), dict(x=6.85, z=20.05, yaw=103)),
     (("floe_supplies", 4.03, 25.8), dict(x=5.2, z=25.2, yaw=30)),
-    (("floe_drying_stand", 14.17, 35.07), dict(x=-10.4, z=20.9, yaw=62)),
+    (("floe_drying_stand", 14.17, 35.07), dict(x=-10.75, z=18.8, yaw=62)),
     (("floe_sled", -9.04, 27), dict(x=-12.2, z=37.4, yaw=-24)),
     (("floe_sled", 9.45, 47), dict(x=10.2, z=48.8, yaw=24)),
     (("floe_bell_tree", 11.82, 49.07), dict(x=8.3, z=53.2, yaw=226)),
-    (("floe_low_table", 7.69, 37.47), dict(x=7.9, z=40.6, yaw=250)),
+    (("floe_low_table", 7.69, 37.47), dict(x=8.6, z=39.9, yaw=250)),
     (("floe_stool", 6.79, 38.42), dict(x=8.6, z=41.9, yaw=20)),
-    (("floe_stool", 7.73, 38.73), dict(x=7.6, z=39.3, yaw=200)),
+    (("floe_stool", 7.73, 38.73), dict(x=7.6, z=38.6, yaw=200)),
     up("floe_beacon_shelter", 3.7, 0.4, -90), up("floe_beacon_fuel", 1.5, -4.2, 178), up("floe_beacon_sight_stone", -2.6, -3.9, 0),
     (("floe_thin_crust", 35, -81), dict(x=25.0, z=-78.6, yaw=0)),            # stava su un pendio di 35 gradi: l'acqua sta in piano
 ]
@@ -141,7 +141,7 @@ _flame = (TOWER[0], TOWER[1])
 FIRES = [(*_flame, 16.6, 3.2)]
 SMOKES = [(*_flame, 19.1, 2.6)]
 LAMPS = [(*_flame, 18.1, "#FF8A3C", 12.0, 42.0, 240.0), (*_flame, 13.1, "#FF9A48", 3.0, 12.0, 120.0),
-         (14.75, -78.7, 2.15, "#FFB45C", 1.6, 8.0), (14.2, 38.9, 1.1, "#FFB45C", 1.4, 6.5)]
+         (14.75, -78.7, 2.15, "#FFB45C", 1.6, 8.0), (17.2, 37.3, 1.1, "#FFB45C", 1.4, 6.5)]
 
 
 def objects(ground):
@@ -150,6 +150,6 @@ def objects(ground):
         put("floe_faro_crag", *ROCK, TURN, y=FOOT),
         put("floe_faro_tower", *TOWER, TURN, y=TOP),
         put("floe_faro_waymark", *MARK, 28),
-        put("floe_faro_sled_den", 13.9, 37.0, -90, s=0.95),
+        put("floe_faro_sled_den", 19.1, 37.0, 180, s=0.95),
         put("floe_banner_post", 96.6, 86.6, 250),                          # bivio della strada alta: da qui si sale al faro
     ]

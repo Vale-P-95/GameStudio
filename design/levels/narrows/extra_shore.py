@@ -26,7 +26,7 @@ MOVE = [(("mountain_gorge_rock_" + old, x, z), dict(k="coast_late_reef_" + new, 
 MOVE += [
     # il pino attraversava la porta della capanna; il baule stava sul passo della pescheria
     (("mountain_cliff_pine", 47.0, -33.4), dict(x=51.4, z=-27.8, y=15.84)),
-    (("coast_sea_chest", 37.6, -19.4), dict(x=36.8, z=-17.4, y=12.60)),
+    (("coast_sea_chest", 37.6, -19.4), dict(x=38.55, z=-18.1, y=12.60)),
     # Ponente: panni all'imbocco del vicolo, lastre al centro, piante contro i muri
     (("coast_alley_laundry", -69.0, 65.8), dict(x=-67.9, z=60.6, y=11.62)),
     (("coast_paving", -69.0, 62.0), dict(x=-67.6, z=62.4, y=11.60, yaw=84.0)),

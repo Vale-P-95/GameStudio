@@ -32,6 +32,8 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 |---|---|---|
 | Ombra del sole con metà letture | fluidità | in uso |
 | Dissolvenza in lontananza | niente oggetti che compaiono di colpo | in uso |
+| Facce che nessuno vede | meno triangoli a pari aspetto | in uso |
+| Acqua sotto un villaggio | palafitte con i piedi nell'acqua | in uso |
 | Stesso punto di misura per i livelli di dettaglio | case che non spariscono | in uso |
 | Effetti preparati in caricamento | niente scatto al primo effetto | in uso |
 | Erba: ciuffi invisibili saltati e fili lontani coricati | fluidità | in uso |
@@ -143,6 +145,24 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
 - **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
 - **Dove sta:** `assets/art/3d/props/containers/`.
+
+### Facce che nessuno vede
+- **Stato:** in uso per i pezzi `late_*` del kit dei villaggi.
+- **Problema:** teste di trave dentro il muro, retro delle pietre, tavole sepolte: triangoli pagati e mai visti.
+- **Come funziona:** da ogni triangolo partono raggi sui due lati, e altri 500 mila arrivano da fuori. Se nessuno passa, la faccia si toglie.
+- **Come si usa:** automatico in `tools/blender/village_kit/build.py`, livelli di dettaglio 0 e 1.
+- **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
+- **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
+- **Dove sta:** `tools/blender/village_kit/lean.py`.
+
+### Acqua sotto un villaggio
+- **Stato:** in uso a Stillmere.
+- **Problema:** le palafitte stavano su un prato asciutto.
+- **Come funziona:** `MarshPools` scava pozze basse nell'area del villaggio e lascia asciutti i punti elencati in `dry` (oggetti, reperti, strade, passi dei paesani). Il file dell'altezza non cambia.
+- **Come si usa:** `python3 design/levels/stillmere/village_fen.py` dopo ogni spostamento nel borgo.
+- **Misurato:** nessuna texture in più. Millisecondi non misurati.
+- **Limiti:** l'acqua resta sotto 0,4 m: si guada, non si nuota.
+- **Dove sta:** `src/levels/stillmere/marsh_pools.gd`, chiave `pools.fens`.
 
 ## Tecniche pronte ma spente
 
