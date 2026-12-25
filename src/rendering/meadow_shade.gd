@@ -27,7 +27,7 @@ const RAKING := Vector2(0.35, 0.75)
 ## Light given back to the whole meadow, so that its mean stays what it was, and violet in the
 ## deepest hollows: under a raking sun (x) and a high one (y).
 @export var level := Vector2(1.19, 1.14)
-@export var violet := Vector2(0.36, 0.12)
+@export var violet := Vector2(0.24, 0.10)
 
 var map: ShadeMap
 ## Milliseconds it took to switch on, for the measures.
