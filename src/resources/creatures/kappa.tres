@@ -44,3 +44,7 @@ sight_range = 10.0
 sight_angle = 140.0
 leash_range = 16.0
 attacks = Array[ExtResource("1_attack")]([ExtResource("2_grab"), ExtResource("3_shove"), ExtResource("4_spin")])
+living_flesh = true
+living_give = 0.7
+living_muscle = 0.25
+living_frequency = 2.6
