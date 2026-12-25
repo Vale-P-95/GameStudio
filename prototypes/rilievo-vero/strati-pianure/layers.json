@@ -1,0 +1,55 @@
+{
+ "land": "hollow_plains",
+ "layers": [
+  {
+   "name": "straw",
+   "albedo_height": "straw_col.webp",
+   "normal_rough": "straw_nr.webp",
+   "tile_m": 4.5,
+   "depth_m": 0.0409,
+   "level": 0.4856,
+   "swell": 0.6,
+   "joints": 0
+  },
+  {
+   "name": "dirt",
+   "albedo_height": "dirt_col.webp",
+   "normal_rough": "dirt_nr.webp",
+   "tile_m": 3.2,
+   "depth_m": 0.0624,
+   "level": 0.2142,
+   "swell": 1.0,
+   "joints": 0
+  },
+  {
+   "name": "gravel",
+   "albedo_height": "gravel_col.webp",
+   "normal_rough": "gravel_nr.webp",
+   "tile_m": 5.0,
+   "depth_m": 0.052,
+   "level": 0.3959,
+   "swell": 1.0,
+   "joints": 0
+  },
+  {
+   "name": "furrows",
+   "albedo_height": "furrows_col.webp",
+   "normal_rough": "furrows_nr.webp",
+   "tile_m": 3.2,
+   "depth_m": 0.1433,
+   "level": 0.534,
+   "swell": 0.0,
+   "joints": 0
+  },
+  {
+   "name": "hp_paving",
+   "albedo_height": "hp_paving_col.webp",
+   "normal_rough": "hp_paving_nr.webp",
+   "tile_m": 2.2,
+   "depth_m": 0.0407,
+   "level": 0.7305,
+   "swell": 0.0,
+   "joints": 1
+  }
+ ]
+}
