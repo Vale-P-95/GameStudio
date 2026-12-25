@@ -399,20 +399,21 @@ func _at(place: Vector3, wide: float) -> Vector4:
 	return Vector4(place.x, place.y, place.z, wide)
 
 
-func _lamp(at: Vector3, colour: Color, energy: float, reach: float, size: float, through := false) -> void:
+func _lamp(at: Vector3, colour: Color, energy: float, reach: float, size: float, through := false, shadow := true) -> OmniLight3D:
 	var light := OmniLight3D.new()
 	light.position = at
 	light.light_color = colour
 	light.light_energy = energy
 	light.omni_range = reach
 	light.light_size = size
-	light.shadow_enabled = true
+	light.shadow_enabled = shadow
 	light.shadow_bias = 0.02
 	light.shadow_normal_bias = 1.0
 	if through:
 		# A paper lantern does not stop its own light, or the street under it would stay dark.
 		light.shadow_caster_mask &= ~SHEET_LAYER
 	_set.add_child(light)
+	return light
 
 
 func _paint(shader: String, values: Dictionary) -> ShaderMaterial:
@@ -579,8 +580,8 @@ func _box(size: Vector3, at: Vector3, colour: String) -> void:
 	_solid(shape, at, colour)
 
 
-func _ground(wide: float) -> void:
-	_box(Vector3(wide * 2.0, 0.1, wide * 2.0), Vector3(0.0, -0.05, 0.0), "#7F8A58")
+func _ground(wide: float, colour := "#7F8A58") -> void:
+	_box(Vector3(wide * 2.0, 0.1, wide * 2.0), Vector3(0.0, -0.05, 0.0), colour)
 
 
 func _solid(shape: Mesh, at: Vector3, colour: String) -> MeshInstance3D:

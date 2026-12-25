@@ -60,3 +60,46 @@ Costo, contato e non misurato su GPU:
 - Sulla neve il guadagno è in creste, sporgenze e buche. In piano non cambia quasi nulla, e nel crepuscolo l'ombra violetta del gioco è già così chiara che la buca si legge poco.
 - I cappucci di neve sulle rocce migliorano soprattutto perché prendono i toni del terreno, non per la luce che passa. "Prima" lì è un materiale semplificato, senza la grana di `kit_surface`.
 - Gli scintillii sono verificati con i numeri (3,4% di variazione massima per fotogramma), non in un video.
+
+## Secondo giro: ghiaccio
+
+Stato: concluso, spento nel gioco. Confronto: `shots/giro2_ghiaccio.jpg` (oggi, primo giro, secondo giro). File: `ghiaccio_2.*`, `demo_2.*`, `cuoci_2.py`, `prove_2.py`, `catalogo_2.json`.
+
+**Ipotesi**: il ghiaccio sembra profondo se dentro ci sono piani veri, ognuno con il suo posto e la sua inclinazione, e non una texture spostata.
+
+- **Piani interni**: il raggio dell'occhio, rifratto, attraversa una griglia di celle da 40 cm (al massimo 3, una oltre 30 m). Ogni cella ha un piano con posto e inclinazione propri. Il piano si accende quando il riflesso del raggio punta al sole, quindi i lampi cambiano mentre ci si muove.
+- **Bolle**: una sola maschera, dalla texture, sceglie tra ghiaccio limpido e bianco, e cambia insieme diffusione e assorbimento.
+- **Niente lampade dentro la parete**: alla luce che passa si toglie l'85% del raggio che va dritto (`exp(-(a+s)d)`), perché non gira verso l'occhio. Il ghiaccio sottile e limpido non si accende più, quello pieno di bolle sì.
+- **Spigoli**: ogni vertice sa quanto è sottile il ghiaccio verso i tre spigoli del suo triangolo; lì passa luce chiara, con una linea larga almeno un pixel.
+- **Modelli scalati**: con `v = M⁻¹w`, `d = (s + sqrt(s² + q²|v|²)) / |v|²`.
+- **Ombra**: `LIGHT_VERTEX` non serve più. Nella mappa delle ombre del sole il ghiaccio viene spostato sul suo lato lontano; lampade e nebbia non cambiano.
+
+```
+./prepara.sh <gioco con i file LFS>
+cp <gioco>/assets/art/3d/environments/floe/floe_ice_cave/floe_ice_cave.glb tmp_assets/
+godot --path . res://demo_2.tscn -- dump          # scrive le facce
+python3 cuoci_2.py demo                          # cuoce i campi (numpy ed embreex, cartella in cima al file)
+godot --path . res://demo_2.tscn -- shots=parete_controluce,arco_controluce looks=oggi,giro1,giro2
+python3 prove_2.py                               # esce con 1 se una prova fallisce
+```
+
+| Misura | Esito |
+|---|---|
+| Istruzioni vettoriali per pixel, compilato RADV, solo sole | oggi 1866, primo giro 2548, ora 2163 (+297) |
+| Istruzioni per vertice | 702 contro 252 |
+| Letture | come oggi, nessuna in più |
+| Memoria | 8 byte a vertice, 5,1 MB in tutto per 90 pezzi (solo livello vicino) |
+| Errore della luce passata | al massimo 0,157 su 90 pezzi, senza suddivisioni extra |
+| Mezzogiorno, luminosità rispetto a oggi | arco 0,989 · cristalli 0,973 · ghiaccioli 1,039 · grotta 0,949 · parete 1,050 |
+| Buio, pixel più chiaro | 0 |
+
+**Ombra colorata del ghiaccio: no.** La mappa delle ombre sa solo sì o no: bucarla a puntini dà un grigio rumoroso, senza colore. L'unico modo onesto è dividere il sole in due luci, una con il ghiaccio che fa ombra e una tinta senza: costa una seconda mappa intera e un secondo giro di luce. Non provato.
+
+**Limiti**
+
+- **L'arco alle 17,6 perde ancora contro oggi**: ora luccica, ma è più scuro (0,75) e meno turchese. Anche i ghiaccioli in controluce sono più scuri (0,81) e più uniformi. Di notte l'arco vale 0,34 di oggi, sotto una lampada 0,67: oggi quel chiarore è emissione.
+- L'errore sotto 0,2 non vuol dire preciso: in 50 pezzi su 90 supera la variazione naturale della luce (grotta 0,086 contro 0,070), cioè lì un valore medio unico sbaglierebbe meno. Il campo dà il volume in generale, non i dettagli, e suddividere di più aiuta poco.
+- Il contatore conta il ciclo dei piani una volta sola: da vicino possono girare 3 passi, circa 120-140 istruzioni in più. Nessuna misura su una scheda vera.
+- Resta una striscia di luce di pochi centimetri al piede della parete e qualche sfumatura chiara nei punti sottili.
+- Scelte di gusto, non misure: assorbimento del verde ridotto di un terzo, `SIDE_LIGHT`, `paint_gain`, la quota di neve che rimanda il sole (0,15).
+- I lampi in movimento non sono stati guardati in un video.

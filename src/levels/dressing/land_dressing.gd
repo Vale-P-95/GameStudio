@@ -375,7 +375,7 @@ func _material_for(rule: Dictionary) -> Material:
 		var spec: Dictionary = rule["grass"].duplicate()
 		var reach := float(rule.get("visible_to", DEFAULT_RANGE))
 		spec["fade_out"] = [reach * 0.72, reach * 0.95]
-		return GrassRing.make_material(spec, _patches)
+		return GrassRing.plant_material(spec, _patches, String(rule["shape"]))
 	if rule.has("stone"):
 		return stone_material(rule["stone"])
 	if rule.has("wind"):
@@ -446,7 +446,8 @@ func _add_cell(
 		at.origin -= origin
 		multi.set_instance_transform(i, at)
 		if grassy:
-			multi.set_instance_custom_data(i, colors[members[i]].srgb_to_linear())
+			var tint := colors[members[i]]
+			multi.set_instance_custom_data(i, GrassRing.plant_data(tint, at, rule["shape"]))
 		else:
 			multi.set_instance_color(i, colors[members[i]])
 	var instance := MultiMeshInstance3D.new()

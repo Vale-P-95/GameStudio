@@ -7,10 +7,10 @@ PROTOTIPO, NON PER LA PRODUZIONE. Il gioco non carica nulla da qui (`.gdignore`)
 
 | Cartella | Esito | Nota |
 |---|---|---|
-| `chiome/` | **vince** al secondo giro: masse in luce e in ombra al posto di un blocco | in ombra piena più scura di oggi |
-| `prato/` | **vince** con il sole basso, se cambia anche il suolo | circa 20% più scuro a 12 gradi |
-| `stoffe-cera/` | **vince** su vela, tenda, lanterna e candela | bucato: guadagno piccolo |
-| `neve-ghiaccio/` | **vince** il ghiaccio, che oggi brilla anche al buio | macchie chiare da rompere con fratture; neve quasi uguale |
+| `chiome/` | **vince** al secondo giro: masse in luce e in ombra al posto di un blocco | portata in `src/`, spenta (`light-in-matter`) |
+| `prato/` | **vince** con il sole basso, se cambia anche il suolo | portato in `src/`, spento; la versione del gioco non è più scura |
+| `stoffe-cera/` | **vince** su vela, tenda, lanterna e candela | secondo giro sui modelli del gioco; per portarlo servono superfici separate nei modelli |
+| `neve-ghiaccio/` | pareti e cristalli meglio di oggi e spenti al buio | secondo giro: arco e ghiaccioli al crepuscolo perdono ancora; neve quasi uguale |
 | `pelo-piume/` | buono in controluce sulle creature | perde sui capelli di Wren e sul tarabuso |
 | `rimbalzo/` | piccolo e credibile | sull'erba vira al grigio-verde; porta in controluce troppo scura |
 | `pelle/` | nessun guadagno sul viso di Wren, solo le orecchie delle creature | da non portare nel gioco per Wren |
@@ -26,6 +26,8 @@ I prototipi del primo giro usano `comune/light_path.gdshaderinc` (v1), che il ri
 4. Ghiaccio, neve, pelo, piume: il campo è sbagliato su modelli ingranditi.
 5. Stoffe: valori negativi possibili su carta molto chiara; niente luce avvolgente sui fogli sottili.
 6. `LIGHT_VERTEX` sposta anche le lampade: va usato solo con il sole.
+
+I punti 2, 4, 5 e 6 sono corretti nel secondo giro di ghiaccio e stoffe e nella versione del gioco di chiome e prato. Restano aperti in `pelle/`, `pelo-piume/`, nella neve e in `rimbalzo/`.
 
 ## Regole per ogni prototipo
 
