@@ -311,3 +311,20 @@ Barra di vita, suggerimenti, richieste di azione, note a margine, «Parla» e sc
 - **Audio:** stessa pagina degli altri menu, con cursori a goccia d'inchiostro.
 
 ![Schermate](../../production/qa/evidence/menu/tavola-schermate-1080p.jpg)
+
+## 17. Menu e sottomenu: la tavola illustrata (24/12)
+
+Valerio ha scelto lo stile **C** tra tre proposte: nessun foglio di carta, parole sul dipinto sotto un velo d'inchiostro, oro per ciò che è scelto, **Fraunces** per i titoli e **Alegreya Sans** per il resto (OFL, coprono Ḫ). Vale per i menu; scritte a schermo, dialoghi e quaderno restano in pergamena (§2). Sostituisce le regole del §2 solo per i menu.
+
+```text
+Titolo ─ Continua / Nuova partita / Carica / Opzioni / Crediti / Esci
+Pausa  ─ Riprendi / Opzioni / Torna all'ultima lettura / Menu principale / Esci   (le ultime tre chiedono conferma)
+Opzioni ─ Gioco · Video · Audio · Comandi · Accessibilità   (LB/RB, Q/E o clic)
+```
+
+- **Segnalibri:** tre, con terra, data e pagine; "Nuova partita" usa il primo vuoto, se sono pieni chiede quale sovrascrivere. Il salvataggio tiene una copia `.bak`.
+- **Comandi:** sensibilità e inversione della visuale, poi tutti i tasti.
+- **Codice:** `src/ui/menu/` (`menu_style.gd`, `menu_sheet.gd`, `options_hub.gd`, `options_page.gd`, `slots_screen.gd`, `confirm_dialog.gd`, `credits_screen.gd`). Foto: `tools/godot/capture_menus.tscn`.
+- **Non c'è ancora:** dimensione del testo, schermata di caricamento con una riga del Bestiario, regolazione di luminosità e area sicura.
+
+![Menu](../../production/qa/evidence/menu/tavola-menu-illustrata.jpg)
