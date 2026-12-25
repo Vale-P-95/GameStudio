@@ -50,7 +50,7 @@ func _ready() -> void:
 	_read_layers(args[0])
 	var report := {
 		"gpu": RenderingServer.get_video_adapter_name(),
-		"size": str(get_viewport().get_visible_rect().size),
+		"size": str(get_viewport().get_texture().get_size()),
 		"views": {},
 		"run": {},
 		"video_mb": {},
