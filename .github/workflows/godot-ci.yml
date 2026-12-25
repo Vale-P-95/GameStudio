@@ -237,6 +237,23 @@ jobs:
             *) echo "::error::GdUnit4 terminato con codice $code"; exit "$code" ;;
           esac
 
+      # Il percorso della telecamera si misura per intero solo a passo fisso: i fotogrammi di una
+      # macchina carica sono lunghi e diseguali, e lo stesso movimento fa passi più grandi.
+      - name: Prova la telecamera a passo fisso
+        shell: bash
+        run: |
+          set -uo pipefail
+          timeout 300 godot --headless --fixed-fps 60 --path . -s -d \
+            --remote-debug tcp://127.0.0.1:0 \
+            res://addons/gdUnit4/bin/GdUnitCmdTool.gd \
+            -a res://tests/integration/player/test_camera_course.gd --ignoreHeadlessMode \
+            2>&1 | tee camera.log
+          code=${PIPESTATUS[0]}
+          case "$code" in
+            0|101) echo "GdUnit4 terminato con codice $code" ;;
+            *) echo "::error::Telecamera: GdUnit4 terminato con codice $code"; exit "$code" ;;
+          esac
+
       # Il segno si lascia solo su main e solo se i test sono riusciti (vedi il job check).
       - name: Segna il codice provato
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -259,6 +276,7 @@ jobs:
             reports/
             import.log
             test.log
+            camera.log
           if-no-files-found: ignore
           retention-days: 14
 

@@ -637,6 +637,7 @@ func _build_player() -> void:
 	player.reset_physics_interpolation()
 	if player.camera_rig != null:
 		player.camera_rig.yaw = deg_to_rad(layout.data["spawn_yaw_deg"])
+		player.camera_rig.water = func(_at: Vector3) -> float: return water_level
 
 
 func _vec(value: Array) -> Vector3:

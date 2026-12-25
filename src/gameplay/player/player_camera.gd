@@ -1,11 +1,30 @@
 ## Drives a THIRD_PERSON PhantomCamera3D from mouse and right stick, and
 ## swings it toward the lock-on target while one is held.
+##
+## The addon only puts the camera where it is told: the point it hangs from is smoothed here, and
+## its distance comes from CameraArm, which foresees walls instead of jumping in front of them.
 class_name PlayerCamera
 extends Node
 
-## Frames without damping after a snap: the addon ignores a teleport while damping is on, and
-## the interpolated place of the player is still the old one in the first frame.
-const SNAP_FRAMES := 4
+## Physics ticks in which the view follows Wren exactly after a snap: her interpolated place is
+## still the old one in the first of them.
+const SNAP_TICKS := 3
+## Farther than this in one frame she has been moved, not walked: the view goes with her (m).
+const MOVED := 3.0
+## Height over the feet that is always inside her body, from which the pivot is reached (m).
+const CHEST := 0.9
+## With the camera nearer than this the view follows her more tightly (m).
+const LOOSE_FROM := 3.0
+## How much more room the other side of her head must give before the view goes there (m).
+const SIDE_GAIN := 0.6
+## The room behind her is asked this much ahead too, to be over her head in time (s).
+const CLOSE_AHEAD := 0.3
+## How much higher the view passes when it changes side (m).
+const OVER_HEAD := 0.2
+## Looking up beside the water brings the camera this near, and no nearer (m); the rest is a limit
+## to how far up it looks, which comes and goes in WATER_TIME seconds.
+const WATER_NEAR := 2.4
+const WATER_TIME := 0.12
 ## Lowest camera pivot over the feet of the player, under a low ceiling (m).
 const MIN_PIVOT := 0.7
 
@@ -24,6 +43,15 @@ const MIN_PIVOT := 0.7
 @export var focus_fov: float = 12.0
 ## Degrees the view narrows while aiming the sling (mossa 21).
 @export var aim_fov: float = 15.0
+@export_group("Locked on")
+## Room between Wren and the line to the foe, which would stand behind her otherwise (m).
+@export var lock_side := 0.9
+## Most the view turns aside for that, with the foe very near (degrees).
+@export var lock_side_most := 27.0
+## Seconds to turn aside and back.
+@export var lock_side_time := 0.3
+## Room kept between the foe and the top of the view when a wall presses it down (degrees).
+@export var lock_top := 10.0
 @export_group("Sling aim")
 ## Camera distance over the shoulder while aiming (piano animazioni, PR 5).
 @export var aim_spring_length: float = 2.2
@@ -41,6 +69,25 @@ const MIN_PIVOT := 0.7
 @export var aim_range: float = 60.0
 ## World (1) and creature hurtboxes (5).
 @export_flags_3d_physics var aim_mask: int = 1 | 16
+@export_group("Follow")
+## Seconds the view takes to follow her steps, on the flat and in height: stairs are not blows.
+@export var follow_time := 0.1
+@export var follow_time_up := 0.16
+## World layers that stop the camera.
+@export_flags_3d_physics var wall_mask := 1
+## Height kept over the water while she looks up from it (m).
+@export var water_gap := 0.2
+@export_group("Close to a wall")
+## With less room than this behind her the view starts to move beside her head (m).
+@export var close_from := 1.9
+## With less room than this it is all the way there (m).
+@export var close_to := 0.9
+## Where the view goes then: a little beside her head and over it (x = side, y = up).
+@export var close_shoulder := Vector3(0.34, 0.5, 0.0)
+## How much it looks down from there, less when she looks up on purpose (degrees).
+@export var close_tilt := 24.0
+## Seconds to go there and back.
+@export var close_time := 0.35
 @export_group("Closed places")
 ## Longest camera distance under a roof with walls around (m).
 @export var shelter_spring := 2.4
@@ -70,11 +117,40 @@ var pitch := deg_to_rad(-20.0)
 ## 0 = in the open, 1 = in a closed place.
 var shelter_blend := 0.0
 
+## Height of the water over a world position, NAN where there is none; set by the level.
+var water := Callable()
+
+var _arm := CameraArm.new()
+## The point the camera hangs from, smoothed, and its speed.
+var _hold := Vector3.INF
+var _hold_speed := Vector3.ZERO
+var _last_feet := Vector3.INF
+var _wanted := 5.0
+var _offset := Vector3.ZERO
+var _roof := INF
+## 0 = behind her, 1 = beside her head, because there is no room behind.
+var _close_blend := 0.0
+## Side of her head the view is on (1 right, -1 left), and the one it goes to.
+var _close_side := 1.0
+var _close_to_side := 1.0
+## Speed of the two above: of the blend (x) and of the side (y).
+var _close_speed := Vector2.ZERO
+## Highest pitch (x) and share of the distance (y) the water allows, and their speeds.
+var _water_view := Vector2(PI, 1.0)
+var _water_speed := Vector2.ZERO
 var _shelter_ceiling := INF
 var _giant: CreatureData
 var _base_fov := 75.0
 var _focus_left := 0.0
-var _snap_left := 0
+## The view goes to its place at once in the next frame, and until this physics tick.
+var _is_cut := false
+var _cut_until := 0
+## How much the view is turned aside while locked on (rad), and its speed.
+var _lock_turn := Vector2.ZERO
+## How much the foe holds the view up (0..1) and the lowest pitch that shows it, with their
+## speeds.
+var _lock_hold := Vector2.ZERO
+var _lock_floor := Vector2.ZERO
 ## The last thing the player touched was the gamepad.
 var _on_pad := false
 var _base_spring := 5.0
@@ -87,6 +163,11 @@ func _ready() -> void:
 		_base_fov = pcam.fov
 		_base_spring = pcam.spring_length
 		_base_offset = pcam.follow_offset
+		_wanted = _base_spring
+		_offset = _base_offset
+		# All that the addon did on its own is done here.
+		pcam.follow_damping = false
+		pcam.collision_mask = 0
 
 
 func _input(event: InputEvent) -> void:
@@ -110,8 +191,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				settings.mouse_sensitivity,
 				settings
 			)
-			yaw -= turn.x
-			pitch -= turn.y
+			_turn(turn)
 	elif event.is_action_pressed("pause"):
 		var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if captured else Input.MOUSE_MODE_CAPTURED
@@ -120,9 +200,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	if _snap_left > 0:
-		_snap_left -= 1
-		pcam.follow_damping = _snap_left == 0
 	if _locked():
 		var origin := pcam.follow_target.global_position
 		var to_target := lock_on.target_point() - origin
@@ -143,14 +220,22 @@ func _process(delta: float) -> void:
 		var turn := look_delta(
 			stick, stick_sensitivity * scale * delta, settings.stick_sensitivity, settings
 		)
-		yaw -= turn.x
-		pitch -= turn.y
+		_turn(turn)
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
-	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
 	_focus_left = maxf(_focus_left - delta, 0.0)
 	_update_fov(delta)
 	_update_giant_view(delta)
 	_update_aim_view(delta)
+	_update_lock_view(delta)
+	_place(delta)
+
+
+## Down from where the view is, not from where the water keeps it from going.
+func _turn(by: Vector2) -> void:
+	yaw -= by.x
+	if by.y > 0.0:
+		pitch = minf(pitch, maxf(_water_view.x, 0.0))
+	pitch -= by.y
 
 
 func _physics_process(delta: float) -> void:
@@ -158,10 +243,7 @@ func _physics_process(delta: float) -> void:
 	if feet == null:
 		return
 	var found := CameraShelter.ceiling_over(
-		feet.get_world_3d().direct_space_state,
-		feet.global_position,
-		pcam.collision_mask,
-		[feet.get_rid()]
+		feet.get_world_3d().direct_space_state, feet.global_position, wall_mask, [feet.get_rid()]
 	)
 	# The last ceiling is kept while the view pulls back out of a doorway.
 	var sheltered := is_finite(found)
@@ -202,16 +284,175 @@ func _update_aim_view(delta: float) -> void:
 		far = lerpf(_base_spring, _giant.lock_camera_length, g)
 		rise = _giant.lock_camera_rise * g
 	far = lerpf(far, minf(far, shelter_spring), ease(shelter_blend, -2.0))
-	var spring := minf(lerpf(far, aim_spring_length, t), spring_limit)
-	if absf(pcam.spring_length - spring) > 0.001:
-		pcam.spring_length = spring
-	var offset := _base_offset + Vector3.UP * rise + shoulder_offset(aim_shoulder, yaw) * t
-	var roof := minf(ceiling, _shelter_ceiling - shelter_head_room)
-	if is_finite(roof):
-		var room_above := roof - pcam.follow_target.global_position.y
-		offset.y = clampf(room_above, MIN_PIVOT, offset.y)
-	if not pcam.follow_offset.is_equal_approx(offset):
-		pcam.follow_offset = offset
+	_wanted = minf(lerpf(far, aim_spring_length, t), spring_limit)
+	_offset = _base_offset + Vector3.UP * rise
+	_roof = minf(ceiling, _shelter_ceiling - shelter_head_room)
+	if is_finite(_roof):
+		var room_above := _roof - pcam.follow_target.global_position.y
+		_offset.y = clampf(room_above, MIN_PIVOT, _offset.y)
+
+
+## Turns the view a little aside, so that the foe she is locked on is not behind her. Only the
+## view: steps and blows still go toward the foe. The large ones have a framing of their own.
+func _update_lock_view(delta: float) -> void:
+	var goal := 0.0
+	if _locked() and framing_of(lock_on.target) == null:
+		var gap := lock_on.target_point() - pcam.follow_target.global_position
+		var away := maxf(Vector2(gap.x, gap.z).length(), 0.01)
+		goal = asin(minf(lock_side / away, sin(deg_to_rad(lock_side_most)))) * _close_to_side
+		# Close by, the view over her shoulder already parts them, and a turn would lose the foe.
+		goal *= (1.0 - ease(aim_blend, -2.0)) * (1.0 - _close_blend)
+	var moved := MovementMath.smooth_damp(_lock_turn.x, goal, _lock_turn.y, lock_side_time, delta)
+	_lock_turn = moved
+	var held := 1.0 if _locked() else 0.0
+	_lock_hold = MovementMath.smooth_damp(_lock_hold.x, held, _lock_hold.y, lock_side_time, delta)
+	if _locked() and _hold.is_finite():
+		var eye := _hold + CameraArm.backward(Vector2(pitch, _view_yaw())) * _arm.length
+		var way := lock_on.target_point() - eye
+		var up := atan2(way.y, maxf(Vector2(way.x, way.z).length(), 0.5))
+		up -= deg_to_rad(maxf(_base_fov * 0.5 - lock_top, 5.0))
+		if _lock_hold.x < 0.05:
+			_lock_floor = Vector2(up, 0.0)
+		_lock_floor = MovementMath.smooth_damp(
+			_lock_floor.x, up, _lock_floor.y, lock_side_time, delta
+		)
+
+
+## Beside her head instead of in it, when a wall leaves no room behind. `room` is what there is
+## straight behind her: asked from her shoulder it would keep the view there by itself.
+func _update_close_view(space: PhysicsDirectSpaceState3D, middle: Vector3, delta: float) -> void:
+	# Without the tilt of the close view: over a low wall it would find room and undo itself.
+	var look := Vector2(minf(pitch, _water_view.x), _view_yaw())
+	var from := minf(close_from, _wanted)
+	var room := _arm.free_length(space, middle, look, from, true)
+	room = minf(room, _arm.free_length_after(CLOSE_AHEAD, space, middle, look, from))
+	var near := 1.0 - smoothstep(minf(close_to, from * 0.5), from, room)
+	near *= 1.0 - ease(aim_blend, -2.0)
+	var moved := MovementMath.smooth_damp(
+		_close_blend, near, _close_speed.x, close_time * 0.5, delta
+	)
+	_close_blend = moved.x
+	_close_speed.x = moved.y
+	if _close_blend < 0.01 and near == 0.0:
+		return
+	var beside := func(side: float) -> float:
+		var hold := _arm.slide(space, middle, middle + _shoulder(side))
+		return hold.distance_to(middle) + _arm.free_length(space, hold, look, from, true)
+	var gain: float = beside.call(-_close_to_side) - beside.call(_close_to_side)
+	if gain > (0.05 if _close_blend < 0.05 and not _locked() else SIDE_GAIN):
+		_close_to_side = -_close_to_side
+	if _close_blend < 0.05:
+		_close_side = _close_to_side
+	moved = MovementMath.smooth_damp(
+		_close_side, _close_to_side, _close_speed.y, close_time * 0.5, delta
+	)
+	_close_side = moved.x
+	_close_speed.y = moved.y
+
+
+## Where the view looks (pitch, yaw): as asked, and lower when it is squeezed over her head.
+func _look() -> Vector2:
+	var down := deg_to_rad(close_tilt) * _close_blend
+	down *= clampf(0.6 - pitch * 2.0, 0.2, 1.0)
+	var low := maxf(pitch - down, deg_to_rad(min_pitch_degrees))
+	# Not so low that the foe she is locked on goes over the top of the view.
+	low = lerpf(low, maxf(low, minf(pitch, _lock_floor.x)), _lock_hold.x)
+	return Vector2(minf(low, _water_view.x), _view_yaw())
+
+
+func _view_yaw() -> float:
+	return yaw + _lock_turn.x
+
+
+## Going from one side to the other the view passes over her head, not through it.
+func _shoulder(side: float) -> Vector3:
+	var beside := close_shoulder * Vector3(side, 1.0, 1.0)
+	beside.y += OVER_HEAD * (1.0 - side * side)
+	return shoulder_offset(beside, _view_yaw())
+
+
+## Hangs the camera: the smoothed point over Wren, kept out of walls, and the free length behind.
+func _place(delta: float) -> void:
+	var feet := pcam.follow_target.get_global_transform_interpolated().origin
+	var space := pcam.get_world_3d().direct_space_state
+	var cut := _is_cut or Engine.get_physics_frames() < _cut_until
+	_is_cut = false
+	if not _last_feet.is_finite() or feet.distance_to(_last_feet) > MOVED:
+		cut = true
+		_close_blend = 0.0
+		_close_speed = Vector2.ZERO
+	_last_feet = feet
+	# The nearer the camera, the less it may lag: a step would carry her out of the view.
+	var near := clampf(_arm.length / LOOSE_FROM, 0.15, 1.0)
+	_follow(feet + _offset, 0.0 if cut else delta, near)
+	_arm.mask = wall_mask
+	var body := pcam.follow_target as CollisionObject3D
+	if body != null:
+		_arm.exclude = [body.get_rid()]
+	var over := feet + Vector3.UP * CHEST
+	var middle := _arm.slide(space, _arm.rise(space, over, feet + _offset), _hold)
+	_update_close_view(space, middle, delta)
+	var beside := shoulder_offset(aim_shoulder * ease(aim_blend, -2.0), _view_yaw())
+	beside += _shoulder(_close_side) * _close_blend
+	var up := _arm.slide(space, middle, middle + Vector3.UP * beside.y)
+	_watch_water(0.0 if cut else delta)
+	var hold := _arm.slide(space, up, up + beside * Vector3(1.0, 0.0, 1.0))
+	var look := _look()
+	var wanted := _wanted * _water_view.y
+	if cut:
+		_arm.reset(space, hold, look, wanted)
+	else:
+		_arm.step(space, hold, look, wanted, delta)
+	pcam.set_third_person_rotation(Vector3(look.x, look.y, 0.0))
+	pcam.follow_offset = hold - feet
+	pcam.spring_length = _arm.length
+
+
+## Eases the point the camera hangs from toward `goal`; at once with no `delta`.
+func _follow(goal: Vector3, delta: float, loose: float) -> void:
+	if delta <= 0.0 or not _hold.is_finite():
+		_hold = goal
+		_hold_speed = Vector3.ZERO
+		return
+	for axis in 3:
+		var time := follow_time_up if axis == Vector3.AXIS_Y else follow_time
+		var moved := MovementMath.smooth_damp(
+			_hold[axis], goal[axis], _hold_speed[axis], time * loose, delta
+		)
+		_hold[axis] = moved.x
+		_hold_speed[axis] = moved.y
+
+
+## How far up she may look before the lens goes under the water, and how near the camera comes
+## for that. Both ease in and out: the shore is a line, the view must not feel it.
+func _watch_water(delta: float) -> void:
+	var up := deg_to_rad(max_pitch_degrees)
+	var share := 1.0
+	var surface := _surface_behind()
+	if not is_nan(surface):
+		var room := _hold.y - surface - water_gap
+		up = minf(up, asin(clampf(room / minf(WATER_NEAR, _wanted), -0.4, 1.0)))
+		var fall := -CameraArm.backward(_look()).y
+		if fall > 0.01:
+			share = clampf(room / fall / _wanted, minf(WATER_NEAR / _wanted, 1.0), 1.0)
+	if delta <= 0.0:
+		_water_view = Vector2(up, share)
+		_water_speed = Vector2.ZERO
+		return
+	var moved := MovementMath.smooth_damp(_water_view.x, up, _water_speed.x, WATER_TIME, delta)
+	_water_view.x = moved.x
+	_water_speed.x = moved.y
+	moved = MovementMath.smooth_damp(_water_view.y, share, _water_speed.y, WATER_TIME, delta)
+	_water_view.y = moved.x
+	_water_speed.y = moved.y
+
+
+## Height of the water where the camera stands with all its length, NAN where it is dry.
+func _surface_behind() -> float:
+	if not water.is_valid() or not _hold.is_finite():
+		return NAN
+	var at := _hold + CameraArm.backward(Vector2(pitch, _view_yaw())) * _wanted
+	return water.call(at)
 
 
 ## Puts the camera behind the player at once, without gliding there (doors, respawns).
@@ -219,10 +460,15 @@ func snap() -> void:
 	if pcam == null:
 		return
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
+	# The roof of the place she leaves is not over the one she comes to.
+	shelter_blend = 0.0
+	_shelter_ceiling = INF
 	_update_aim_view(0.0)
-	pcam.follow_damping = false
-	pcam.teleport_position()
-	_snap_left = SNAP_FRAMES
+	_is_cut = true
+	_cut_until = Engine.get_physics_frames() + SNAP_TICKS
+	_lock_turn = Vector2.ZERO
+	_close_blend = 0.0
+	_close_speed = Vector2.ZERO
 
 
 ## The shoulder offset turned to face where the camera looks.
