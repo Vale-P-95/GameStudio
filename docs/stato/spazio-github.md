@@ -8,8 +8,9 @@ Stato al 25/12/2026, ore 16 (Italia). Regole di caricamento: `docs/REGOLE.md`, r
 - **25/12:** la pulizia prevista per il 29/12 (ripartire da un progetto GitHub nuovo con la sola versione attuale) è **rimandata**, senza data. I lavori non si fermano e resta tutta la storia.
 - **24/12:** budget Git LFS di 5 $ al mese, da usare il meno possibile.
 - **24/12:** sì a togliere da GitHub i sorgenti dei materiali. Si farà insieme alla pulizia: da solo non libera spazio. Fino ad allora restano anche su `main`.
+- **25/12:** lo spazio non deve limitare qualità del gioco e resa grafica; se serve Valerio alza il budget.
 
-**Tetto in vigore dal 25/12:** 1 GiB al giorno per tutte le sessioni insieme (scelta del coordinatore, si può cambiare).
+**Soglia di avviso:** 1 GiB al giorno per tutte le sessioni insieme. Non è un blocco: un lavoro finito si carica subito a piena qualità.
 
 ## Numeri
 
@@ -26,12 +27,12 @@ Stime, senza pulizia:
 | Nuovi caricamenti | Fine dicembre | Costo di gennaio |
 | --- | --- | --- |
 | Nessuno | 9,1 GiB su 10 | 1,45 $ |
-| **1 GiB al giorno (tetto attuale)** | 9,7 GiB su 10 | circa 3 $ |
+| **1 GiB al giorno (soglia di avviso)** | 9,7 GiB su 10 | circa 3 $ |
 | 2 GiB al giorno | 10,4 GiB (pochi centesimi) | circa 4,50 $ |
 
-Il costo sale ogni mese, perché lo spazio occupato non scende mai. Arrivati al budget di 5 $ GitHub blocca i file pesanti fino al mese dopo: con 1 GiB al giorno può succedere già a febbraio, quindi la pulizia va decisa entro fine gennaio.
+Il costo sale ogni mese, perché lo spazio occupato non scende mai. Arrivati al budget di 5 $ GitHub blocca i file pesanti fino al mese dopo: con 1 GiB al giorno può succedere già a febbraio, quindi entro fine gennaio va decisa la pulizia o un budget più alto.
 
-Prossimo controllo: 15/01/2027. Il coordinatore va avvisato se la stima di fine mese supera 3 $.
+Prossimo controllo: 15/01/2027. Il coordinatore va avvisato se la stima di fine mese si avvicina a 5 $.
 
 ## Quando si farà la pulizia
 
