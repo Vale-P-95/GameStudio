@@ -60,7 +60,7 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `birch_ice` | betulla dei ghiacci | niente | gelata | fogli arricciati | betulle del Floe | ricetta |
+| `birch_ice` | betulla dei ghiacci | niente | gelata | fogli arricciati | `floe_birch_gold` | nel gioco |
 | `pine_frost` | pino, adulto | niente | gelata | brina sulle placche e sul lato del vento | `pine_frost_a` | nel gioco |
 | `driftwood` | legno morto, senza corteccia | niente | secca | nudo, spaccato, fibra che gira con il fusto | `floe_dead_tree` | nel gioco |
 
@@ -74,4 +74,31 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 
 Bambù e palme non hanno una corteccia di questo tipo: restano fuori da questa lista. Il glicine usa la corteccia ritorta `thorn_plains`.
 
-**Alberi unici dei villaggi.** Pino di rupe, pino del ciglio e albero morto della Floe sono costruiti dal kit (`tools/blender/village_kit/bark_limbs.py`): fusto, rami e radici prendono la corteccia della loro terra, chiome e collisioni restano quelle di prima. Restano con il colore del kit gli alberi messi una o due volte sola (`mountain_blossom_tree`, `mountain_mulberry_tree`, `mountain_orchard_tree`, `floe_bell_tree`, `floe_birch_gold`, `hold_arch_garden_tree`): una corteccia propria costerebbe circa 5 MB di memoria video per un solo albero.
+**Alberi unici dei villaggi.** Pino di rupe, pino del ciglio e albero morto della Floe sono costruiti dal kit (`tools/blender/village_kit/bark_limbs.py`): fusto, rami e radici prendono la corteccia della loro terra, chiome e collisioni restano quelle di prima. Allo stesso modo sono rifatti gli altri alberi, riusando cortecce già caricate nella loro terra:
+
+| Albero | Corteccia |
+|---|---|
+| `mountain_blossom_tree`, `mountain_cherry_a/b` | `cherry_vales` |
+| `mountain_mulberry`, `mountain_mulberry_tree` (gelsi) | `ginkgo_vales` |
+| `mountain_orchard_tree` | `maple_gorge` |
+| `mountain_ruin_wall_tree` | `thorn_plains` |
+| `mountain_wishing_tree` | `maple_bent` |
+| `floe_bell_tree`, `floe_willow_red` | `driftwood` |
+| `floe_birch_gold` | `birch_ice`, piccola (512×1024) |
+| `hold_arch_garden_tree` | `linden_city` |
+| `marsh_wish_willow` | `willow_marsh` |
+| `dead_tree` (Pianure) | `oak_dry` |
+
+**Ceppi, tronchi caduti, radici e rampicanti dei kit** (`tools/blender/village_kit/bark_of_<terra>.py`, un file per terra), sempre con cortecce già caricate:
+
+| Terra | Pezzi e corteccia |
+|---|---|
+| Pianure | `fallen_trunk`, `root_tangle`: `oak_dry`; `old_stump`: `oak_plains`; alberello ed edera di `castle_keep`: `thorn_plains` |
+| Eight Vales | `mountain_stump_sapling`: `maple_gorge`; `mountain_stump_fern`: `cedar_vales`; `mountain_log_roots`: `pine_vales`; `mountain_log_arch`: `ginkgo_vales` |
+| Narrows | `coast_driftlog`, `coast_driftroot`, legni di `coast_ruin_arch` e `coast_late_tideline`: `cedar_salt`; `coast_stump`: `pine_coast` |
+| Floe | `floe_driftwood`, `floe_stump_b`, `floe_log_seat`, legno di `floe_drift_cairn`: `driftwood`; `floe_stump_a`, `floe_fungus_log`, `floe_krummholz_a/b`: `pine_frost` |
+| Scrivenhold | alberelli in vaso `hold_topiary_a/b`, viti ed edere di pergole, chiostro, case degli studiosi e botteghe: `linden_city` |
+
+I semi con cui i pezzi stanno nel gioco sono fissati in `SEED_AT`: senza, una ricostruzione cambierebbe foglie e sassi.
+
+Restano fuori di proposito: `borgo_burnt_tree` (carbonizzato), legna tagliata e pali, arbusti dai rametti sottili e i salici esterni della Sentina, che usano un atlante proprio.

@@ -276,6 +276,12 @@
    "moss_patches": 0.8,
    "moss_repeat": 2,
    "ink_pixels": 3.0
+  },
+  "birch_ice": {
+   "moss_amount": 0.0,
+   "ink_pixels": 3.0,
+   "rime_amount": 0.35,
+   "rime_color": "#E4EEF4"
   }
  },
  "lands": {
