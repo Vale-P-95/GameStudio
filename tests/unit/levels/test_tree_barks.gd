@@ -38,3 +38,13 @@ func test_a_new_bark_wears_its_own_pictures_and_moss() -> void:
 
 func test_a_tree_off_the_list_keeps_the_bark_of_its_atlas() -> void:
 	assert_str(TreeLibrary.bark_of("tree_persimmon_a")).is_empty()
+
+
+func test_a_land_gives_its_own_bark_to_a_shared_tree() -> void:
+	assert_str(TreeLibrary.bark_of("tree_cedar_a", "narrows")).is_equal("cedar_salt")
+	assert_str(TreeLibrary.bark_of("tree_cedar_a", "eight_vales")).is_equal("cedar_vales")
+	assert_str(TreeLibrary.bark_of("tree_cedar_a")).is_equal("cedar_column")
+	var here := TreeLibrary.mesh("tree_cedar_a", "cedar@narrows")
+	var there := TreeLibrary.mesh("tree_cedar_a", "cedar")
+	assert_object(here.surface_get_material(0)).is_not_same(there.surface_get_material(0))
+	assert_object(here.surface_get_material(1)).is_same(there.surface_get_material(1))

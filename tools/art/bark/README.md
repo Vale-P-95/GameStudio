@@ -17,3 +17,8 @@ Servono `numpy scipy numba opencv-python-headless pillow` e, per l'albero, Blend
 - `tones`, `second`, `under`, `floor`, `lichen`, `wet`, `char`: colori, licheni, bagnato, bruciato.
 
 Controllo prima e dopo: `tools/godot/bark_stage.tscn -- <cartella> tree_oak_a:oak`. Quale corteccia va a quale terra: [design/art/cortecce-per-terra.md](../../../design/art/cortecce-per-terra.md).
+
+## Corteccia e terra
+In `textures/bark/barks.json`: `models` dice quale corteccia porta un albero, `looks` i parametri dello shader, `lands` la corteccia che una terra dà a un albero comune a più terre (nel file della vegetazione si scrive `"atlas": "cedar@narrows"`; le varianti usano le stesse forme e lo stesso `seed`, così il rilievo del tronco combacia), `feet` la corteccia vecchia che si apre alla base (`foot_reach`, senza altra memoria se quella corteccia è già nella terra).
+
+Brina e sale: nella ricetta `rim` (colore, quantità) li mette sui bordi delle placche; nello shader `rime_amount`, `rime_color` e `rime_from` li mettono sul lato da cui soffia il vento.
