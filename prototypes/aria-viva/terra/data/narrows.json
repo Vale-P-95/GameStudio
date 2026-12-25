@@ -1,0 +1,36 @@
+{
+ "source": "Aria dei Narrows: salsedine chiara e luminosa verso l'orizzonte, tersa sulle terrazze. Tinte dalle tavole 09-narrows-porto, narrows-estensione-2-veduta e narrows-estensione-3-terrazza: le rupi lontane diventano turchesi, le ombre vicine restano viola e nette. Quote dal pelo del mare. sigma in 1/m, tinte sRGB",
+ "clock_nodes": {"wind": "WindField", "rain": "RainWeather", "clock": "DayNightCycle"},
+ "off": {"nodes": ["LightShafts"], "engine_fog": true, "god_rays": true, "story_fog_end": 0.0},
+ "water": {"pools": [], "streams": [], "stream_depth_m": 0.0},
+ "wind": {"storm_gain": 0.8, "metres_per_second": 2.6, "in_forest": 0.8},
+ "air": {
+  "forward_g": 0.78, "back_g": -0.2, "back_share": 0.25,
+  "floor_on_water": true, "floor_reach_m": 60.0, "floor_share": 0.1, "floor_follow_s": 4.0
+ },
+ "keys": [
+  {"hour": 0.0, "sigma": 0.004752, "height": 12.0, "far_sigma": 0.00308, "sun_tint": "#A8C4EC", "shade_tint": "#4A74A8", "sun_gain": 0.3, "shade_gain": 0.8, "flow_gain": 0.5},
+  {"hour": 4.8, "sigma": 0.00594, "height": 12.0, "far_sigma": 0.003696, "sun_tint": "#D8C0C8", "shade_tint": "#7C94C4", "sun_gain": 1.0, "shade_gain": 0.9, "flow_gain": 0.6},
+  {"hour": 6.4, "sigma": 0.007722, "height": 12.0, "far_sigma": 0.004312, "sun_tint": "#FFD2AC", "shade_tint": "#86A8CC", "sun_gain": 0.7, "shade_gain": 1.1, "flow_gain": 0.7},
+  {"hour": 9.0, "sigma": 0.005346, "height": 13.0, "far_sigma": 0.004312, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 1.0, "shade_gain": 1.35, "flow_gain": 0.5},
+  {"hour": 13.0, "sigma": 0.004158, "height": 14.0, "far_sigma": 0.004004, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 0.8, "shade_gain": 1.35, "flow_gain": 0.3},
+  {"hour": 15.5, "sigma": 0.004455, "height": 14.0, "far_sigma": 0.004312, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 0.6, "shade_gain": 1.35, "flow_gain": 0.35},
+  {"hour": 17.8, "sigma": 0.00594, "height": 13.0, "far_sigma": 0.00462, "sun_tint": "#FFB47C", "shade_tint": "#8FA2D0", "sun_gain": 0.5, "shade_gain": 1.1, "flow_gain": 0.4},
+  {"hour": 19.2, "sigma": 0.00594, "height": 12.0, "far_sigma": 0.004312, "sun_tint": "#E8A494", "shade_tint": "#7C84B8", "sun_gain": 0.6, "shade_gain": 0.9, "flow_gain": 0.5},
+  {"hour": 21.5, "sigma": 0.004752, "height": 12.0, "far_sigma": 0.00308, "sun_tint": "#A8C4EC", "shade_tint": "#4A74A8", "sun_gain": 0.3, "shade_gain": 0.8, "flow_gain": 0.5}
+ ],
+ "mist": {
+  "rises": [18.0, 23.0], "burns": [6.5, 10.0], "left_at_noon": 0.3,
+  "sigma": 0.02, "depth_m": 2.0,
+  "birth_per_hour": 0.4, "death_per_hour": 1.0, "over_water": 6.0
+ },
+ "quality": 1,
+ "effect": {"cloud_on_ground": 0.6, "low_ramp": [8, 45], "fog_near": [2, 18], "high_ramp": [50, 420], "high_height": 40.0, "noise_strength": 0.3, "sun_fade": 0.0, "fog_gain": 0.8, "cloud_depth": 0.4, "fog_sun_gain": 1.3},
+ "flow": {
+  "numbers": {"cool_depth": 0.2, "loss_night": 0.003, "loss_day": 0.004, "evaporate": 0.004},
+  "water": {"over_water_m": 1.8, "over_land_m": 0.0, "grams": 0.12, "patch_m": 70.0, "born_in_s": 60.0, "every_s": 1.0},
+  "cool_at_noon": 0.4, "warm_frames": 30, "warm_steps": 16, "body": [0.5, 1.8], "body_reach_m": 40.0
+ },
+ "spray": {"gain": 0.16, "reach_m": 90.0, "most": 4, "wave_s": 5.5, "places": [[20.1, -230.6], [-21.9, -111.1], [-13.0, -156.3], [52.3, 209.0], [-16.5, -132.3], [-15.7, -178.1], [-63.6, 208.6], [56.9, 225.3], [-21.1, -222.9], [9.3, 14.2], [15.0, -42.3], [-44.8, 147.6], [-44.8, 126.1], [-61.7, 213.7], [19.5, -220.1], [-22.8, -77.3], [15.1, -156.6], [13.7, 76.9], [17.4, 99.8], [-24.8, -242.5], [9.7, -163.4], [13.8, 91.7], [11.3, 16.7], [15.2, -61.6], [-31.8, -50.1], [-15.0, -187.5], [-20.4, -239.5], [-18.5, -124.5], [-47.5, 142.3], [-53.7, 148.2], [-63.5, 235.1], [17.5, -14.3], [59.3, 214.7], [-50.8, 159.1], [-13.9, -182.3], [-33.4, -38.2], [10.7, -176.9], [19.7, -40.6], [-30.1, 77.4], [13.0, 37.5], [-20.9, -197.5], [-44.3, 116.3], [-56.0, 176.9], [18.6, -67.2], [23.2, -238.5], [45.1, 197.4], [58.2, 230.5], [32.5, 140.4], [8.6, -169.5], [58.4, 234.7], [8.8, -128.6], [56.9, 220.4], [32.4, 145.8], [-17.0, -120.0], [36.4, 159.2], [15.2, -93.3], [16.0, -207.3], [25.2, 141.2], [-10.9, -164.3], [20.7, -30.4], [48.0, 205.4], [-17.8, -189.4], [-20.4, -243.2], [11.2, 83.9], [9.6, 72.7], [-44.6, 130.4], [-11.9, -137.7], [39.0, 167.8], [-36.8, 87.2], [41.8, 188.1], [18.5, -79.1], [14.1, -147.0], [-41.5, 110.3], [11.4, 4.9], [-23.8, -238.0], [-40.5, -18.9], [-43.6, 138.2], [-21.7, -235.0], [26.5, -241.5], [-16.1, -164.0], [12.4, -132.1], [63.4, 232.8], [-19.2, -87.8], [-28.1, 71.5], [-36.4, 101.0], [-48.5, 138.2]]},
+ "rain": {"sigma_gain": 2.4, "height_gain": 1.5, "sun_gain": 0.25, "grey": 0.6, "mist_floor": 0.4, "washes_mist": 0.5}
+}

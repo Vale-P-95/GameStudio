@@ -101,6 +101,9 @@ func _shoot_land(land: String, views: Array[String]) -> void:
 		world.set("high_quality", false)
 		world.call("apply_quality", false)
 	_calm_ground(world)
+	# The game spreads the reflected sky over many frames: here the water of the night would
+	# still mirror the sky of the day.
+	(world.get("environment") as Environment).sky.process_mode = Sky.PROCESS_MODE_QUALITY
 	# The game asks for two edge points a pixel, but the software card only knows one and four:
 	# with two the depth reads all zero (sky everywhere) and nobody says so.
 	if root.msaa_3d == Viewport.MSAA_2X and OS.has_environment("VK_ICD_FILENAMES"):
@@ -154,7 +157,12 @@ static func _shot_of(view: Dictionary, shots: Dictionary) -> Array:
 func _aim(world: Node3D, shot: Array, target_above_ground: bool) -> void:
 	var eye: Vector3 = shot[0]
 	var target: Vector3 = shot[1]
-	eye.y += float(world.call("height_at", eye.x, eye.z))
+	var layout: Object = world.get("layout")
+	var ground := float(world.call("height_at", eye.x, eye.z))
+	if layout != null and layout.call("has_water"):
+		# Over a lake or the sea the height is counted from the water, as from a boat.
+		ground = maxf(ground, float(layout.call("water_level")))
+	eye.y += ground
 	if target_above_ground:
 		target.y += float(world.call("height_at", target.x, target.z))
 	_camera.fov = float(shot[2])

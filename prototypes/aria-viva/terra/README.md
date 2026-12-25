@@ -10,10 +10,13 @@ e nessun file del gioco è stato toccato. Si accende da fuori, si spegne, e tutt
 | `ground_top.gd` | dice all'aria dove appoggiarsi: quota del suolo (o dell'acqua) e cima di ciò che ferma il vento, in due mappe che seguono la camera: vicina 256² a 2 m, lontana 256² a 8 m |
 | `ground_job.gd` | il conto vero, fatto a parte per non fermare il gioco |
 | `air_settings.gd` | ora, sole, vento e pioggia del gioco → numeri dell'aria |
-| `data/cedar_deep.json`, `data/eight_vales.json` | tutti i numeri dell'aria di quelle due terre: **si tarano qui**, non nel codice |
+| `data/cedar_deep.json`, `eight_vales.json`, `stillmere.json`, `narrows.json` | tutti i numeri dell'aria di quelle quattro terre: **si tarano qui**, non nel codice |
 | `data/ground.json` | regole per case, ponti e alberi |
 | `attach.gd` | `LivingAir.apply(terra)` accende, `LivingAir.remove(terra)` spegne |
 | `land_flow.gd` | fa scorrere la nebbia di `flusso/` sul terreno vero e la passa ad `aria/` |
+| `land_effect.gd` | l'effetto di `aria/` che conosce il pelo dell'acqua: l'aria si ferma sulla superficie, non sul fondo né in cielo |
+| `water_breath.gd` | fa nascere la bruma sopra l'acqua, a chiazze |
+| `sea_spray.gd`, `data/spray.json` | gli spruzzi vicino agli scogli, al ritmo delle onde |
 | `frozen_air.gd` | solo per tarare: tiene ferma la scena e ridisegna la sola aria |
 | `scatti.gd`, `scatta.sh`, `data/views.json` | la stessa inquadratura prima e dopo |
 | `prova.gd` | prova di soli numeri |
@@ -48,6 +51,22 @@ Nelle stanze l'aria si fa da parte. Se manca la cartella `aria/`, `apply` non ca
   Se la camera salta (viaggio rapido, cambio di scena) prende subito il fondo nuovo e la nebbia si ridistribuisce.
 - **Mappa delle ombre.** L'effetto legge la dimensione dal progetto, ma ogni terra ha la sua: finché l'aria è accesa il progetto dice quella vera, poi torna com'era.
 
+## Le terre sull'acqua: Stillmere e Narrows
+
+L'acqua del gioco è trasparente e non lascia la sua profondità: per l'aria il mare era cielo e sulla riva restava uno stacco netto.
+`land_effect.gd` scrive il piano dell'acqua in una copia della profondità. Succede solo nelle terre con un'acqua unica: Cedar e le Eight Vales non passano di lì.
+
+- **Stillmere**: bruma fredda bassa sull'acqua, che entra poco fra le canne. Tavole seguite: `04-stillmere`, `03-stillmere-ontani`, `05-stillmere-palafitte`.
+- **Narrows**: foschia turchese chiara verso l'orizzonte, aria tersa in alto. Tavole seguite: `09-narrows-porto`, `narrows-estensione-2-veduta`, `narrows-estensione-3-terrazza`.
+
+| Voce nei dati | Che cosa regola |
+|---|---|
+| `air.floor_on_water` | le altezze della foschia si contano dal pelo dell'acqua |
+| `flow.water` | bruma che nasce: `over_water_m` e `over_land_m` (spessore sull'acqua e a riva), `grams` (quanta), `patch_m` (larghezza delle chiazze), `born_in_s`, `every_s` |
+| `spray` | spruzzi: `gain` (forza), `reach_m` (fin dove si accendono), `most` (quanti insieme), `wave_s` (ritmo), `places` (gli 86 scogli) |
+
+Se manca un blocco, quella parte resta spenta.
+
 ## Tarare
 
 In `data/<terra>.json`:
@@ -73,7 +92,7 @@ togliere `.gdignore`, né importare di nuovo.
 
 | Argomento | Valori | Se manca |
 |---|---|---|
-| `vista` | `gola`, `gola_guado`, `gola_sole`, `bosco_sole`, `villaggio` (Cedar), `gola_ponte` (Eight Vales), separate da virgola | tutte |
+| `vista` | `gola`, `gola_guado`, `gola_sole`, `bosco_sole`, `villaggio` (Cedar), `gola_ponte` (Eight Vales), `riva`, `lago`, `ontani` (Stillmere), `spiaggia`, `banchina`, `mare`, `terrazza` (Narrows), separate da virgola | tutte |
 | `ora` | per esempio `7` o `17.5` | quella scritta in `data/views.json` |
 | `modo` | `oggi`, `aria`, `ritorno` (dopo averla spenta: deve essere uguale a `oggi`) | `oggi,aria` |
 | `misura` | `960x540` | `960x540` |
@@ -92,7 +111,11 @@ Disegno delle quote: grigio = suolo (più chiaro = più alto), blu = acqua, ross
 ```
 godot --headless --path prototypes/aria-viva -s terra/prova.gd
 SIZE=320x180 LIMIT=900 ./scatto.sh terra/prova_aggancio.gd -- valle 7 8
+SIZE=320x180 LIMIT=900 ./scatto.sh terra/prova_aggancio.gd -- valle 7 8 stillmere
+SIZE=320x180 LIMIT=900 ./scatto.sh terra/prova_aggancio.gd -- valle 7 8 narrows
 ```
+
+Con il nome della terra la prova aggiunge un lago finto e controlla anche acqua, bruma e spruzzi.
 
 ## Stato
 
@@ -109,7 +132,17 @@ Ora la nebbia cresce fra 2 e 18 m (`fog_near`) e la foschia fra 8 e 45 m (`low_r
 bosco 1, guado 1, villaggio 4, letto della gola 5, gola dal sentiero 7 (qui il primo piano è al sole e le nuvole intanto si spostano).
 Gli altri bersagli di `metro/resa.py` vanno rimisurati con questa taratura. Tramonto e notte guardati in una vista ciascuno, con la nebbia non ancora ritirata da vicino: nessun difetto visto.
 
+**Stillmere e Narrows, 25/12 sera.** Foto in `out/` (`stillmere_*`, `narrows_*`): mattina, ora della tavola, tramonto e notte, non ogni vista a ogni ora.
+Il nero vicino (5% più scuro del quinto basso dell'immagine, misura diversa da quella di Cedar) cambia al massimo di 1,4 in su e 2,2 in giù.
+
 ## Difetti aperti
+
+- Stillmere: alle 8 dal lago la cima della bruma è un po' dritta.
+- Narrows: dalla banchina alle 9 la rupe lontana è velata poco rispetto alla tavola; gli spruzzi sono piccoli e, pulsando, non si vedono in ogni foto.
+- Narrows: una roccia sulla riva opposta è color arcobaleno anche senz'aria. Causa non trovata: può essere il banco.
+- Stillmere e Narrows: pioggia e movimento non guardati; costo sulla scheda video non misurato (una passata in più a schermo intero).
+- `land_effect.gd` e `water_breath.gd` usano parti interne di `aria/` e `flusso/`: se quelle cambiano, rifare `prova_aggancio.gd`.
+- Cedar ed Eight Vales: dopo queste aggiunte rifatta la prova di aggancio, non le foto nel gioco.
 
 - Eight Vales: guardata una sola inquadratura, alle 7:30 e alle 10:30. Lì `fog_near` non è ancora tarata, notte e tramonto non guardati; la pioggia in nessuna delle due terre.
 

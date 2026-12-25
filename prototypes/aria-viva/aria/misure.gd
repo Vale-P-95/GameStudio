@@ -2,17 +2,20 @@
 ## What the effect costs: reads of textures counted by the shaders themselves, and the time of each
 ## pass in software drawing (it says which way is faster, not how fast a card is).
 ## Reads are brought to QHD: each point costs the same, only their number grows.
-## ./scatto.sh aria/misure.gd -- letture [views] [q=0,1,2] [no_fog]
-## ./scatto.sh aria/misure.gd -- tempo [views] [q=0,1,2] [no_fog]
+## ./scatto.sh aria/misure.gd -- letture [views] [q=0,1,2] [no_fog] [moto]
+## ./scatto.sh aria/misure.gd -- tempo [views] [q=0,1,2] [no_fog] [moto]
+## `moto`: the camera walks as in moto.gd, or else it stands still.
 extends SceneTree
 
 const Scena := preload("scena.gd")
 const Kit := preload("gpu_kit.gd")
-const WARM := 6
+const WARM := 20
 const TIMED := 24
 const QHD := 2560.0 * 1440.0
 ## Passes with the same work at every size.
 const FIXED: Array[String] = ["blocks", "roof"]
+
+var _walker: Camera3D
 
 
 func _initialize() -> void:
@@ -29,12 +32,14 @@ func _initialize() -> void:
 	Kit.count_reads = "letture" in words
 	Kit.mark_time = not Kit.count_reads
 	var scene := Scena.new(root, views[0], "no_fog" not in words)
+	if "moto" in words:
+		_walker = scene.land.camera
 	for level in levels:
 		for view in views:
 			scene.hang(int(level))
 			scene.look(view)
 			for i in WARM:
-				await RenderingServer.frame_post_draw
+				await _next()
 			var told := "%s q%s " % [view, level]
 			if Kit.count_reads:
 				await _reads(scene.air, told)
@@ -44,13 +49,20 @@ func _initialize() -> void:
 	quit()
 
 
+func _next() -> void:
+	if _walker != null:
+		_walker.translate_object_local(Vector3(0.12, 0.0, -0.05))
+		_walker.rotate_y(deg_to_rad(-0.25))
+	await RenderingServer.frame_post_draw
+
+
 ## Mean of the frames, which differ: the point that is looked at moves.
 func _reads(air: Object, told: String) -> void:
 	var kit: Kit = air.get("_kit")
 	var before := kit.rd.buffer_get_data(kit.counters).to_int32_array()
 	const FRAMES := 2
 	for i in FRAMES:
-		await RenderingServer.frame_post_draw
+		await _next()
 	var after := kit.rd.buffer_get_data(kit.counters).to_int32_array()
 	var names: Array = (air.get("_shaders") as Dictionary).keys()
 	var total := 0.0
@@ -77,7 +89,7 @@ func _times(told: String) -> void:
 	var rd := RenderingServer.get_rendering_device()
 	var found: Dictionary[String, PackedFloat64Array] = {}
 	for i in TIMED:
-		await RenderingServer.frame_post_draw
+		await _next()
 		var last := 0
 		var sum := 0.0
 		for k in rd.get_captured_timestamps_count():

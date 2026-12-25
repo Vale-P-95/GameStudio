@@ -28,7 +28,7 @@ const HALVES := RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT
 const BYTE := RenderingDevice.DATA_FORMAT_R8_UNORM
 ## [pixels for a ray (side), pixels for a texel of the history (side), steps in the base air, most
 ## steps in the fog, shortest one (m)]
-const LEVELS: Array[Array] = [[3, 2, 8, 8, 1.5], [3, 3, 8, 8, 2.0], [4, 4, 6, 6, 3.0]]
+const LEVELS: Array[Array] = [[3, 2, 16, 8, 1.5], [3, 3, 16, 8, 2.0], [4, 4, 12, 6, 3.0]]
 ## Between two frames, more than this is a cut: the history is dropped.
 const JUMP_M := 6.0
 const JUMP_COS := 0.8
@@ -229,8 +229,8 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 	_run("march" if _fog_is_on() else "march_clear", air, small, puffs)
 	var resolve: Array[RDUniform] = [
 		given,
-		Kit.sampled(1, _sharp, _raw[0]),
-		Kit.sampled(2, _sharp, _raw[1]),
+		Kit.sampled(1, _soft, _raw[0]),
+		Kit.sampled(2, _soft, _raw[1]),
 		Kit.sampled(3, _soft, _past[before]),
 		Kit.sampled(4, _soft, _past[before + 1]),
 		Kit.image(5, _past[now]),

@@ -8,6 +8,9 @@ What a still picture hides: flicker, trails behind edges, steps and bands. In un
 CARTELLA holds the frames as PNG, in order of name, all of the same size.
 --nudi   same movement without air: tells the edges of things from defects of the air.
 --fermi  same camera on every frame, but with the air left to settle first: the true trail.
+         With the judge in its place the number also holds what the air misses when nothing moves
+         (at 640x360 the shafts as thin as a point: 1.8 L in `muro`): it can never pass the limit.
+         grana.py tells the two apart, and the grain from both.
 --rif    same movement with the reference: its own steps (real edges of shadow) are not counted.
 One frame is enough for the bands, three for the flicker, nine for the trails without --fermi.
 """

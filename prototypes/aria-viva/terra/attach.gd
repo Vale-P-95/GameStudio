@@ -18,7 +18,10 @@ const NAME := "LivingAir"
 const Ground := preload("ground_top.gd")
 const Settings := preload("air_settings.gd")
 const Flow := preload("land_flow.gd")
+const Spray := preload("sea_spray.gd")
 const EFFECT := "aria/living_air_effect.gd"
+const OVER_WATER := "terra/land_effect.gd"
+const LOCAL := "vapore/local_air.gd"
 const FLOW := "flusso/heavy_air.gd"
 const CLOUDS := ^"CloudShadows"
 const SESSION := ^"/root/GameSession"
@@ -38,6 +41,8 @@ var settings: Settings
 ## The LivingAirEffect in use, and HeavyAir on this land (null while off, or if it is missing).
 var effect: CompositorEffect
 var flow: Flow
+## Spray on the rocks, for lands with a block "spray" (null otherwise).
+var spray: Spray
 ## The last reading of the game, see `AirSettings.read`.
 var air: Dictionary = {}
 
@@ -135,6 +140,8 @@ func _process(delta: float) -> void:
 	numbers.set("time", float(numbers.get("time")) + delta)
 	if flow != null:
 		flow.drive(_world, delta, air)
+	if spray != null:
+		spray.drive(delta, ground.eye(), air)
 	_wait -= delta
 	if _wait <= 0.0:
 		_wait = EVERY
@@ -192,9 +199,12 @@ func _start() -> void:
 	_match_shadow_size()
 	_read_air()
 	_start_flow()
-	var made: CompositorEffect = (
-		(effect_instead if effect_instead != null else _piece(EFFECT)).new()
-	)
+	var made: CompositorEffect = _effect_script().new()
+	if "sheet" in made:
+		made.set("sheet", _sheet())
+	_start_spray()
+	if spray != null:
+		made.set("local", spray.air)
 	made.set("quality", int(settings.data["quality"]))
 	if flow != null:
 		made.set("heavy", flow.air)
@@ -204,6 +214,39 @@ func _start() -> void:
 		_holder.compositor = Compositor.new()
 	made.call("attach", _holder.compositor, _world.get("sun"))
 	started.emit()
+
+
+## The plain effect, or the one that knows of open water where the land has some.
+func _effect_script() -> GDScript:
+	if effect_instead != null:
+		return effect_instead
+	if _sheet() == Vector4.ZERO:
+		return _piece(EFFECT)
+	# As if it stood beside the effect it extends, that looks for its shaders in its own folder.
+	var root := (get_script() as Script).resource_path.get_base_dir().get_base_dir()
+	var made := GDScript.new()
+	made.source_code = FileAccess.get_file_as_string(root.path_join(OVER_WATER))
+	made.resource_path = root.path_join("aria/land_effect.gd")
+	return made if made.reload() == OK else _piece(EFFECT)
+
+
+## The sheet of water that covers the land, as `land_effect.gd` wants it; zero without one.
+func _sheet() -> Vector4:
+	var layout: Object = _world.get("layout")
+	var water := _world.get_node_or_null(^"Water") as MeshInstance3D
+	if layout == null or not layout.call("has_water") or water == null:
+		return Vector4.ZERO
+	var at := water.global_position
+	return Vector4(at.y, at.x, at.z, water.get_aabb().size.x * 0.5)
+
+
+func _start_spray() -> void:
+	var script := _piece(LOCAL)
+	if script == null or not settings.data.has("spray"):
+		return
+	var made := Spray.new()
+	if made.setup(script, settings.data["spray"], _sheet().x):
+		spray = made
 
 
 ## The flowing fog: without its folder, or if it does not start, there is none.
@@ -227,6 +270,9 @@ func _read_air() -> void:
 	var eye: Vector3 = ground.eye()
 	var reach := float(spec["floor_reach_m"])
 	var now := ground.floor_around(eye, reach, float(spec["floor_share"]))
+	if spec.get("floor_on_water", false):
+		# Mist of a lake or of the sea belongs to the water: a hill or a terrace stands out of it.
+		now = _sheet().x
 	var slow := 1.0 - exp(-EVERY / float(spec["floor_follow_s"]))
 	# A jump of the eye (a journey, a cut) takes the new valley at once, or it would start in fog.
 	var jumped := not is_nan(_floor) and eye.distance_to(_floor_at) > reach * 0.5
@@ -342,6 +388,7 @@ func _stop() -> void:
 	ProjectSettings.set_setting(SHADOW_SETTING, _shadow_size)
 	# In this order: who reads goes before what it reads.
 	effect = null
+	spray = null
 	if flow != null:
 		flow.release()
 		flow = null

@@ -19,6 +19,15 @@ const ivec2 AROUND[ALL] = ivec2[ALL](ivec2(0), ivec2(1, 0), ivec2(0, 1), ivec2(1
 // Reach (pixels) of a ray that lands close, and of the mean of the surroundings.
 const float CLOSE = 0.4 * float(SCALE);
 const float WIDE = 1.1 * float(SCALE);
+// In motion: how far (rays) from a texel the means of four rays are read, first and, for a young
+// history, second. Farther = less grain and softer shafts.
+const float FIRST = 0.7;
+const float SECOND = 1.8;
+const float YOUNG = 5.0;  // frames
+// In motion: pixels that the light of a ray may smear over by keeping the past, and the fewest frames
+// kept all the same.
+const float SMEAR = 12.0;
+const float FEWEST = 3.0;
 
 vec2 mean_a = vec2(0.0);
 vec4 mean_b = vec4(0.0);
@@ -28,9 +37,13 @@ vec2 near_a = vec2(0.0);
 vec4 near_b = vec4(0.0);
 float near_total = 0.0;
 float total = 0.0;
-float light_at = 0.0;
 float gap = 1e20;
 ivec2 lone;
+
+// Farther apart than this is another thing.
+float same_thing(float away, float here) {
+	return max(1.0 - abs(away - here) / (0.12 * here + 0.2), 0.0);
+}
 
 // Adds the rays `from`..`to` of AROUND to the means of a texel whose surface is at `here`.
 void add_rays(int from, int to, ivec2 home, vec2 turned, vec2 middle, float here) {
@@ -43,8 +56,7 @@ void add_rays(int from, int to, ivec2 home, vec2 turned, vec2 middle, float here
 			gap = off;
 			lone = q;
 		}
-		// Farther apart than this is another thing.
-		float alike = max(1.0 - off / (0.12 * here + 0.2), 0.0);
+		float alike = same_thing(a.z, here);
 		if (alike <= 0.0) {
 			continue;
 		}
@@ -56,12 +68,33 @@ void add_rays(int from, int to, ivec2 home, vec2 turned, vec2 middle, float here
 		square_a += w * a.xy * a.xy;
 		mean_b += w * b;
 		square_b += w * b * b;
-		light_at += w * a.w;
 		total += w;
 		float k = alike * exp(-far / (2.0 * CLOSE * CLOSE));
 		near_a += k * a.xy;
 		near_b += k * b;
 		near_total += k;
+	}
+}
+
+// When the picture moves: four reads between the rays, each the mean of four of them, `reach` rays
+// away. As many reads as four rays one by one, but twice as many rays count: less grain. What lies
+// across an edge has a depth of neither side, and is left out.
+void add_means(vec2 at, vec2 size, float reach, bool turned_45, float here) {
+	for (int i = 0; i < 4; i++) {
+		vec2 way = vec2(i & 1, i >> 1) * 2.0 - 1.0;
+		way = turned_45 ? vec2(way.x + way.y, way.x - way.y) * 0.5 : way;
+		vec2 uv = (at + way * reach + 0.5) / size;
+		vec4 a = textureLod(raw_a, uv, 0.0);
+		float w = same_thing(a.z, here);
+		if (w <= 0.0) {
+			continue;
+		}
+		vec4 b = textureLod(raw_b, uv, 0.0);
+		mean_a += w * a.xy;
+		square_a += w * a.xy * a.xy;
+		mean_b += w * b;
+		square_b += w * b * b;
+		total += w;
 	}
 }
 
@@ -84,8 +117,11 @@ void main() {
 	// The rays of this frame that pass around it.
 	vec2 turned = vec2(turn_place(SCALE)) + 0.5;
 	ivec2 home = ivec2(floor((middle - turned) / float(SCALE)));
-	add_rays(0, CLOSEST, home, turned, middle, here);
-	light_at = total > 1e-4 ? light_at / total : here;
+	vec2 among = (middle - turned) / float(SCALE);
+	vec2 rays = vec2(textureSize(raw_a, 0));
+	// How far the light comes from: one read, the mean of the four rays.
+	vec4 around = textureLod(raw_a, (among + 0.5) / rays, 0.0);
+	float light_at = same_thing(around.z, here) > 0.0 ? around.w : here;
 
 	// What was here a frame ago.
 	vec2 old_a = vec2(0.0);
@@ -93,6 +129,8 @@ void main() {
 	float old_count = 0.0;
 	float good = 0.0;
 	float moved = 0.0;
+	// Most frames kept.
+	float most = 2.0 / u.lobes.w;
 	if (u.past.w > 0.5) {
 		vec3 dir = normalize(mat3(u.cam) * v);
 		// Where the light of this ray was on screen, and how far the surface was.
@@ -103,6 +141,14 @@ void main() {
 			vec2 ndc = air.xy / (-air.z * u.past.xy);
 			vec2 at = (vec2(ndc.x, -ndc.y) * 0.5 + 0.5) * u.sizes.xy / float(HISTORY) - 0.5;
 			moved = distance(at, vec2(texel));
+			// The light of a ray comes from many distances and the past follows only the mean one: the
+			// others smear, by as much as what is halfway moves apart from it.
+			vec3 halfway = (u.prev_view * vec4(u.cam[3].xyz + dir * light_at * 0.5, 1.0)).xyz;
+			if (halfway.z < -0.05) {
+				vec2 apart = halfway.xy / (-halfway.z * u.past.xy) - ndc;
+				float smear = length(apart * 0.5 * u.sizes.xy);
+				most = clamp(SMEAR / max(smear, 1e-3), min(FEWEST, most), most);
+			}
 			ivec2 base = ivec2(floor(at));
 			vec2 f = at - vec2(base);
 			vec4 w = vec4((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y));
@@ -133,8 +179,23 @@ void main() {
 			}
 		}
 	}
-	if (good <= 0.05 || old_count < 3.0 * good) {
-		add_rays(CLOSEST, ALL, home, turned, middle, here);
+	bool bare = good <= 0.05 || old_count < 3.0 * good;
+	float moving = clamp(moved * 2.0, 0.0, 1.0);
+	bool smooth_way = good <= 0.05 || moving >= 1.0;
+	if (smooth_way) {
+		add_means(among, rays, FIRST, false, here);
+		if (total > 0.0 && (bare || old_count < min(YOUNG, 0.9 * most) * good)) {
+			add_means(among, rays, SECOND, true, here);
+		}
+		smooth_way = total > 1.0;
+	}
+	if (!smooth_way) {
+		mean_a = vec2(0.0);
+		square_a = vec2(0.0);
+		mean_b = vec4(0.0);
+		square_b = vec4(0.0);
+		total = 0.0;
+		add_rays(0, bare ? ALL : CLOSEST, home, turned, middle, here);
 	}
 	if (total <= 1e-4) {
 		// No ray fell on this thing: the one that came closest.
@@ -150,18 +211,17 @@ void main() {
 	vec4 value_b = mean_b;
 	float count = 0.5;
 	if (good > 0.05) {
-		// The past is held inside what the rays around say. Loosely when the picture stands still: four
-		// rays often miss a thin shaft that the past has seen.
-		float moving = clamp(moved * 2.0, 0.0, 1.0);
-		float loose = mix(4.0, 2.5, moving);
-		float least = mix(0.2, 0.08, moving);
+		// The past is held inside what the rays around say. Loosely: few rays often miss a thin shaft
+		// that the past has seen, and a tight hold would hand their grain on.
+		const float loose = 4.0;
+		const float least = 0.2;
 		vec2 room_a = loose * sqrt(max(square_a / total - mean_a * mean_a, 0.0)) + least;
 		vec4 room_b = loose * sqrt(max(square_b / total - mean_b * mean_b, 0.0)) + 0.6 * least;
 		vec2 kept_a = clamp(old_a / good, mean_a - room_a, mean_a + room_a);
 		vec4 kept_b = clamp(old_b / good, mean_b - room_b, mean_b + room_b);
 		// How much these rays know of this very texel, against all it has seen before.
-		float known = min(mix(near_total, 0.5 * total, moving), 1.0);
-		count = min(old_count / good + known, (2.0 - moving) / u.lobes.w);
+		float known = smooth_way ? 0.8 : min(mix(near_total, 0.5 * total, moving), 1.0);
+		count = min(old_count / good + known, min(most, (2.0 - moving) / u.lobes.w));
 		float weight = u.lobes.w >= 1.0 ? 1.0 : known / max(count, 1e-3);
 		vec2 fresh_a = near_total > 1e-4 ? near_a / near_total : mean_a;
 		vec4 fresh_b = near_total > 1e-4 ? near_b / near_total : mean_b;

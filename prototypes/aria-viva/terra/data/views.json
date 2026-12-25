@@ -2,7 +2,9 @@
  "source": "Viste del confronto prima e dopo (docs/ricerche/aria-volume/04, punto 7). Le inquadrature con \"shot\" si leggono dagli attrezzi del gioco; le altre sono qui: occhio e mira in metri (x, altezza sul suolo, z), all'altezza di Wren e controluce, per vedere i raggi",
  "lands": {
   "cedar_deep": {"scene": "res://src/levels/cedar_deep/cedar_deep_world.tscn", "shots": "res://tools/godot/cedar_deep_shots.gd", "target_above_ground": true, "clock_preset": "cedar_noon"},
-  "eight_vales": {"scene": "res://src/levels/eight_vales/eight_vales_world.tscn", "shots": "res://tools/godot/eight_vales_shots.gd", "target_above_ground": false, "clock_preset": "vale_noon"}
+  "eight_vales": {"scene": "res://src/levels/eight_vales/eight_vales_world.tscn", "shots": "res://tools/godot/eight_vales_shots.gd", "target_above_ground": false, "clock_preset": "vale_noon"},
+  "stillmere": {"scene": "res://src/levels/stillmere/stillmere_world.tscn", "shots": "res://tools/godot/stillmere_shots.gd", "target_above_ground": false, "clock_preset": "morning_hodag"},
+  "narrows": {"scene": "res://src/levels/narrows/narrows_world.tscn", "shots": "res://tools/godot/narrows_shots.gd", "target_above_ground": false, "clock_preset": "narrows_noon"}
  },
  "views": {
   "gola": {"land": "cedar_deep", "shot": "gola", "hour": 11.0},
@@ -10,7 +12,14 @@
   "gola_sole": {"land": "cedar_deep", "eye": [-6.0, 1.7, 14.0], "target": [12.0, 8.0, 44.0], "fov": 72.0, "hour": 8.5},
   "bosco_sole": {"land": "cedar_deep", "eye": [-58.0, 1.7, 103.0], "target": [-28.0, 7.0, 128.0], "fov": 72.0, "hour": 8.5},
   "villaggio": {"land": "cedar_deep", "shot": "villaggio_strada", "hour": 8.0},
-  "gola_ponte": {"land": "eight_vales", "shot": "gola_ponte", "hour": 10.5}
+  "gola_ponte": {"land": "eight_vales", "shot": "gola_ponte", "hour": 10.5},
+  "riva": {"land": "stillmere", "eye": [-215.0, 1.8, 35.0], "target": [-150.0, 1.0, 90.0], "fov": 70.0, "hour": 7.0},
+  "lago": {"land": "stillmere", "eye": [-110.0, 1.8, 20.0], "target": [-200.0, 8.0, 80.0], "fov": 60.0, "hour": 8.0},
+  "ontani": {"land": "stillmere", "eye": [118.0, 1.7, 150.0], "target": [166.0, 3.0, 128.0], "fov": 66.0, "hour": 7.0},
+  "spiaggia": {"land": "narrows", "shot": "spiaggia", "hour": 15.5},
+  "banchina": {"land": "narrows", "eye": [36.0, 1.8, -12.0], "target": [-10.0, 14.0, -120.0], "fov": 70.0, "hour": 9.0},
+  "mare": {"land": "narrows", "eye": [4.0, 1.8, 66.0], "target": [-5.0, 16.0, 180.0], "fov": 70.0, "hour": 15.5},
+  "terrazza": {"land": "narrows", "shot": "veleria", "hour": 15.5}
  },
  "wait_frames": 40,
  "far_m": 4000.0

@@ -1,6 +1,7 @@
 ## The hook tried on the test valley dressed up as a land of the game: on, off, and everything back
 ## in its place. It draws, so it needs a screen or xvfb. Exit code 1 = wrong.
-## Usage: SIZE=480x270 ./scatto.sh terra/prova_aggancio.gd -- [view] [hour] [frames]
+## Usage: SIZE=480x270 ./scatto.sh terra/prova_aggancio.gd -- [view] [hour] [frames] [land]
+## `land` stillmere or narrows: the valley with a lake, to try the open water and what lives on it.
 extends SceneTree
 
 const Living := preload("attach.gd")
@@ -14,8 +15,13 @@ class FakeLayout:
 	extends RefCounted
 	var data := {"river": {"pts": [[-14.0, -200.0], [-14.0, 200.0]]}}
 
+	var level := NAN
+
 	func has_water() -> bool:
-		return false
+		return not is_nan(level)
+
+	func water_level() -> float:
+		return level
 
 
 class FakeData:
@@ -73,6 +79,8 @@ func _run() -> void:
 	world.environment.fog_density = 0.004
 	RenderingServer.directional_shadow_atlas_set_size(world.shadow_map_size, true)
 	_make_ground(world)
+	if args.size() > 3:
+		_make_lake(world, args[3])
 	var shafts := Node3D.new()
 	shafts.name = "LightShafts"
 	world.add_child(shafts)
@@ -98,6 +106,12 @@ func _run() -> void:
 		var living := await _shot("aria", frames)
 		_check(_distance(today, living) > 0.004, "the air is seen")
 		print("flusso: ", air.get("flow") != null)
+		if args.size() > 3:
+			_check(not air.get("effect").get("_broken"), "the passes compile")
+			_check(
+				(air.get("effect").get("_covered") as RID).is_valid(), "the air stops on the water"
+			)
+			_check(air.get("flow").get("_breath") != null, "the water breathes")
 		await _with_portrait()
 		await _in_a_room(world, air)
 		var ground: Node = air.get("ground")
@@ -179,6 +193,22 @@ func _make_ground(world: FakeWorld) -> void:
 	shape.position = Vector3(0.0, Valle.height(0.0, 0.0) + box.size.y * 0.5, 0.0)
 	body.add_child(shape)
 	world.add_child(body)
+
+
+func _make_lake(world: FakeWorld, land: String) -> void:
+	world.lighting_path = "res://x/%s_light_presets.json" % land
+	world.layout.level = Valle.height(0.0, 0.0) - 1.0
+	var water := MeshInstance3D.new()
+	water.name = "Water"
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(800.0, 800.0)
+	water.mesh = plane
+	var look := StandardMaterial3D.new()
+	look.albedo_color = Color(0.1, 0.25, 0.3, 0.7)
+	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water.material_override = look
+	water.position.y = world.layout.level
+	world.add_child(water)
 
 
 func _state(world: FakeWorld) -> Dictionary:

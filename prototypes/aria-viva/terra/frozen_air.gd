@@ -3,7 +3,7 @@
 ## engine (colours, depth, shadow map) and from then on nothing else has to be drawn.
 ##
 ## A tool of `scatti.gd`, never for the game. It leans on private parts of LivingAirEffect.
-extends "../aria/living_air_effect.gd"
+extends "../terra/land_effect.gd"
 
 const COPY := """
 layout(set = 0, binding = 0) uniform sampler2D from;

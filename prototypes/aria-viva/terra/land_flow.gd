@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Ground := preload("ground_top.gd")
+const Breath := preload("water_breath.gd")
 const MOST_BODIES := 16
 const CREATURES := &"creature_spawn"
 
@@ -13,6 +14,8 @@ var _spec: Dictionary = {}
 var _rd: RenderingDevice
 var _moved := true
 var _warm := 0
+## The mist born over the water, only for lands with a block "water" in "flow".
+var _breath: Breath
 
 
 ## Makes HeavyAir from its script. False when a shader of it does not compile.
@@ -24,6 +27,10 @@ func setup(script: GDScript, ground: Ground, spec: Dictionary, state: Dictionary
 	_rd = RenderingServer.get_rendering_device()
 	if not air.call("setup", _rd):
 		return false
+	if spec.has("water"):
+		_breath = Breath.new()
+		if not _breath.setup(_rd, spec["water"]):
+			_breath = null
 	_ground.moved.connect(_on_moved)
 	settle(state)
 	return true
@@ -33,6 +40,8 @@ func setup(script: GDScript, ground: Ground, spec: Dictionary, state: Dictionary
 func renumber(spec: Dictionary) -> void:
 	_spec = spec
 	_take_numbers()
+	if _breath != null:
+		_breath.renumber(spec["water"])
 	air.call("refresh_settings")
 
 
@@ -46,7 +55,12 @@ func _take_numbers() -> void:
 func settle(state: Dictionary) -> void:
 	_send_ground()
 	air.call("follow", _ground.eye())
-	_lay_fog(float(state["mist"]["amount"]))
+	var amount := float(state["mist"]["amount"])
+	if _breath != null:
+		_lay_fog(0.0)
+		_breath.blow(air, _ground, amount, 1.0)
+	else:
+		_lay_fog(amount)
 	_warm = int(_spec["warm_frames"])
 
 
@@ -71,10 +85,14 @@ func drive(world: Node, delta: float, state: Dictionary) -> void:
 		air.call("advance", 1, maxi(int(_spec["warm_steps"]) / 4, 1))
 		air.call("advance", 0, int(_spec["warm_steps"]))
 	air.call("drive", _ground.eye(), delta, wind, night, _bodies(world))
+	if _breath != null:
+		_breath.drive(air, _ground, delta, float(state["mist"]["amount"]))
 
 
 ## Frees all it made on the card.
 func release() -> void:
+	if _breath != null:
+		_breath.release()
 	if air != null:
 		air.call("release")
 

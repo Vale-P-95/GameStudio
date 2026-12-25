@@ -1,0 +1,35 @@
+{
+ "source": "Aria di Stillmere: bruma fredda che nasce sull'acqua. Tinte e posto della foschia dalle tavole 04-stillmere, 05-stillmere-palafitte, 03-stillmere-ontani e stillmere-the-landing-concept (misure in docs/ricerche/aria-volume/04). Quote dal pelo dell'acqua. sigma in 1/m, tinte sRGB",
+ "clock_nodes": {"wind": "WindField", "rain": "RainWeather", "clock": "DayNightCycle"},
+ "off": {"nodes": ["LightShafts", "Mist"], "engine_fog": true, "god_rays": true, "story_fog_end": 0.0},
+ "water": {"pools": [], "streams": [], "stream_depth_m": 0.0},
+ "wind": {"storm_gain": 0.8, "metres_per_second": 1.2, "in_forest": 0.5},
+ "air": {
+  "forward_g": 0.72, "back_g": -0.2, "back_share": 0.3,
+  "floor_on_water": true, "floor_reach_m": 60.0, "floor_share": 0.1, "floor_follow_s": 4.0
+ },
+ "keys": [
+  {"hour": 0.0, "sigma": 0.006, "height": 8.0, "far_sigma": 0.0016, "sun_tint": "#9AACCB", "shade_tint": "#4A5B74", "sun_gain": 1.0, "shade_gain": 0.68, "flow_gain": 1.0},
+  {"hour": 5.0, "sigma": 0.0075, "height": 8.0, "far_sigma": 0.002, "sun_tint": "#D9C4B4", "shade_tint": "#7488A0", "sun_gain": 1.0, "shade_gain": 1.0, "flow_gain": 1.2},
+  {"hour": 7.0, "sigma": 0.008, "height": 9.0, "far_sigma": 0.0022, "sun_tint": "#F3DDB8", "shade_tint": "#93A5A6", "sun_gain": 1.2, "shade_gain": 1.12, "flow_gain": 1.2},
+  {"hour": 9.0, "sigma": 0.008, "height": 9.0, "far_sigma": 0.0018, "sun_tint": "#F0E0C0", "shade_tint": "#94A8A6", "sun_gain": 1.5, "shade_gain": 1.6, "flow_gain": 0.9},
+  {"hour": 12.5, "sigma": 0.0032, "height": 10.0, "far_sigma": 0.0012, "sun_tint": "#EDE6D2", "shade_tint": "#94AAA8", "sun_gain": 1.0, "shade_gain": 1.1, "flow_gain": 0.5},
+  {"hour": 16.0, "sigma": 0.0032, "height": 10.0, "far_sigma": 0.0013, "sun_tint": "#F0DAB4", "shade_tint": "#92A4AC", "sun_gain": 1.0, "shade_gain": 1.1, "flow_gain": 0.6},
+  {"hour": 18.0, "sigma": 0.0062, "height": 9.0, "far_sigma": 0.0018, "sun_tint": "#ECB98A", "shade_tint": "#8E94AC", "sun_gain": 1.1, "shade_gain": 0.95, "flow_gain": 0.9},
+  {"hour": 19.5, "sigma": 0.006, "height": 8.0, "far_sigma": 0.0018, "sun_tint": "#D0A79C", "shade_tint": "#717E9C", "sun_gain": 1.0, "shade_gain": 0.765, "flow_gain": 1.1},
+  {"hour": 21.5, "sigma": 0.006, "height": 8.0, "far_sigma": 0.0016, "sun_tint": "#9AACCB", "shade_tint": "#4C5C78", "sun_gain": 1.0, "shade_gain": 0.68, "flow_gain": 1.0}
+ ],
+ "mist": {
+  "rises": [17.0, 21.0], "burns": [8.0, 13.0], "left_at_noon": 0.35,
+  "sigma": 0.03, "depth_m": 3.0,
+  "birth_per_hour": 0.5, "death_per_hour": 0.6, "over_water": 6.0
+ },
+ "quality": 1,
+ "effect": {"cloud_on_ground": 0.5, "low_ramp": [8, 45], "fog_near": [2, 18], "high_ramp": [60, 420], "high_height": 45.0, "noise_strength": 0.4, "sun_fade": 0.0, "fog_gain": 0.8, "cloud_depth": 0.6, "fog_sun_gain": 1.2},
+ "flow": {
+  "numbers": {"cool_depth": 0.8, "loss_night": 0.002, "loss_day": 0.003, "evaporate": 0.003},
+  "water": {"over_water_m": 4.5, "over_land_m": 1.2, "grams": 0.10, "patch_m": 46.0, "born_in_s": 45.0, "every_s": 1.0},
+  "cool_at_noon": 0.4, "warm_frames": 30, "warm_steps": 24, "body": [0.5, 1.8], "body_reach_m": 40.0
+ },
+ "rain": {"sigma_gain": 1.8, "height_gain": 1.4, "sun_gain": 0.25, "grey": 0.6, "mist_floor": 0.4, "washes_mist": 0.6}
+}
