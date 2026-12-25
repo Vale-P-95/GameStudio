@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Blocks the textures of the models that would sit uncompressed in video memory (E-134).
+"""Blocks the textures of the models that would sit uncompressed in video memory (E-134),
+and those saved without their uid.
 
 Reads the versioned .import files of assets/art. The pictures Godot takes out of the .glb on
 each machine are not versioned: those are packed by tools/godot/memory_lens/import_compresso
@@ -22,6 +23,7 @@ def main() -> int:
          "assets/art/*.webp.import"], capture_output=True, text=True, check=True
     ).stdout.split()
     bad = []
+    lost = []
     for name in listed:
         if not Path(name).is_file() or name in DATA:
             continue
@@ -31,11 +33,17 @@ def main() -> int:
         mode = text.partition("\ncompress/mode=")[2].split("\n")[0]
         if mode not in PACKED:
             bad.append(name)
+        # Without a uid in git every copy makes up its own, and the models imported before keep
+        # asking for the old one ("invalid UID" at every start).
+        if name.startswith("assets/art/3d/") and '\nuid="uid://' not in text:
+            lost.append(name)
+    for name in lost:
+        print(f"::error file={name}::Manca la riga uid: salva il .import scritto da Godot.")
     for name in bad:
         print(f"::error file={name}::Texture 3D non compressa: imposta compress/mode=2 "
               "e compress/high_quality=true (docs/tech/memoria-texture.md).")
-    print(f"check_texture_memory: {len(bad)} texture non compresse")
-    return 1 if bad else 0
+    print(f"check_texture_memory: {len(bad)} texture non compresse, {len(lost)} senza uid")
+    return 1 if bad or lost else 0
 
 
 if __name__ == "__main__":
