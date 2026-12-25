@@ -17,7 +17,7 @@ const VIEWS := {
 	"quercia_vicino":
 	["tree_green", 12, Vector3(7, 1.8, 9), Vector3(0, 3.6, 0), 62.0, "plains_morning"],
 	"corteccia_quercia":
-	["village_oak", 0, Vector3(4, 1.8, 5), Vector3(0, 2.2, 0), 62.0, "plains_noon"],
+	["village_oak", 0, Vector3(-3.5, 1.9, 5.5), Vector3(0, 2.4, 0), 62.0, "plains_noon"],
 	"chioma": ["tree_green", 12, Vector3(3.5, 1.9, 4.5), Vector3(0, 5.0, 0), 60.0, "plains_noon"],
 	"albero_oro": ["tree_gold", 6, Vector3(-8, 1.8, 9), Vector3(0, 3.4, 0), 62.0, "plains_noon"],
 	"boschetto": ["tree_green", 2, Vector3(26, 3.0, 30), Vector3(0, 2.5, 0), 60.0, "plains_noon"],
@@ -80,9 +80,9 @@ const CEDAR_VIEWS := {
 	"cedar_strada":
 	["", Vector3(-150, 0, 285), Vector3(0, 1.7, 0), Vector3(-25, 2.4, -20), 68.0, "cedar_noon"],
 	"cedar_corteccia":
-	["giant_cedar", 10, Vector3(9, 1.8, 11), Vector3(0, 2.6, 0), 62.0, "cedar_noon"],
+	["giant_cedar", 10, Vector3(12, 1.9, 5), Vector3(0, 2.6, 0), 62.0, "cedar_noon"],
 	"cedar_corteccia_colonna":
-	["rule:columns", 40, Vector3(4, 1.8, 5), Vector3(0, 2.4, 0), 62.0, "cedar_noon"],
+	["rule:columns", 40, Vector3(-3, 1.8, 5.5), Vector3(0, 2.4, 0), 62.0, "cedar_noon"],
 	"cedar_sentiero":
 	["", Vector3(-62, 0, 112), Vector3(3, 1.7, 14), Vector3(-6, 2.0, -12), 68.0, "cedar_morning"],
 	"cedar_grande":
