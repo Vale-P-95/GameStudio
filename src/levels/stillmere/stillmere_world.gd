@@ -325,7 +325,7 @@ func is_indoors() -> bool:
 ## Height of the lake over a world position, NAN where the ground is dry.
 func lake_surface_at(at: Vector3) -> float:
 	var level := layout.water_level()
-	return level if level > height_at(at.x, at.z) else NAN
+	return level if level > height_at(at.x, at.z) and not is_indoors() else NAN
 
 
 ## A land may add to the loaded layout before anything is built from it.
@@ -874,6 +874,7 @@ func _spawn_player() -> void:
 	player.position = Vector3(spawn.x, spawn.y + 0.5, spawn.z)
 	player.set("collision_mask", int(player.get("collision_mask")) | LAYER_SWIM)
 	add_child(player)
+	(player as Player).camera_rig.water = lake_surface_at
 	terrain.collision_target = player
 	field = FieldInteraction.new()
 	field.name = "FieldInteraction"

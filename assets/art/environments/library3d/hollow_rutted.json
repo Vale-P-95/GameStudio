@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_rock",
+ "tile_m": 4.0,
+ "depth_m": 0.2,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Terra ocra solcata dalle ruote, con zolle, sassi e paglia: piste e carrarecce (solchi lungo v).",
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 1.26
+}
