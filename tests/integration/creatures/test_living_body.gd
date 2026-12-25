@@ -3,7 +3,6 @@ extends GdUnitTestSuite
 ## behind, and that the bones the fight relies on never give way.
 
 const HODAG := "res://src/gameplay/creatures/hodag/hodag.tscn"
-const KAPPA := "res://src/gameplay/creatures/kappa/kappa.tscn"
 
 
 func _creature(path: String) -> Creature:
@@ -18,7 +17,11 @@ func _meshes(creature: Creature) -> Array[MeshInstance3D]:
 
 func test_only_the_creatures_that_ask_for_it_have_it() -> void:
 	assert_object(_creature(HODAG).living).is_not_null()
-	assert_object(_creature(KAPPA).living).is_null()
+	var plain: Creature = auto_free((load(HODAG) as PackedScene).instantiate())
+	plain.data = plain.data.duplicate()
+	plain.data.living_flesh = false
+	add_child(plain)
+	assert_object(plain.living).is_null()
 
 
 func test_the_map_is_made_at_import_and_keeps_the_levels_of_detail() -> void:
@@ -37,6 +40,7 @@ func test_bellies_and_tails_give_way_heads_and_feet_do_not() -> void:
 	assert_float(LivingMesh.softness_of("Spine_1", 0.5, 0.5, -1.0)).is_less(0.15)
 	assert_float(LivingMesh.softness_of("Tail_3", 0.5, 0.5)).is_greater(0.5)
 	assert_float(LivingMesh.softness_of("Head", 0.5, 0.5)).is_equal(0.0)
+	assert_bool(LivingMesh.hangs_loose("forearm.L")).is_false()
 	assert_float(LivingMesh.softness_of("Front_Foot_L", 0.5, 0.5)).is_equal(0.0)
 
 
@@ -101,3 +105,65 @@ func test_a_swinging_tail_keeps_its_length() -> void:
 			var now := memory.lagged[parent].origin.distance_to(memory.lagged[bone].origin)
 			assert_float(now).is_equal_approx(before, 0.001)
 	assert_float(most).is_greater(0.05)
+
+
+func test_a_living_body_can_still_be_tinted() -> void:
+	var hodag := _creature(HODAG)
+	CreaturePaint.tint(hodag.get_node("Visual/Model"), Color.RED)
+	var skin := _meshes(hodag)[0].get_active_material(0) as ShaderMaterial
+	assert_that(skin.get_shader_parameter(&"tint")).is_equal(Color.RED)
+
+
+func test_the_skin_bends_and_never_tears_between_rigid_and_loose() -> void:
+	var model: Node = auto_free(
+		(load("res://assets/art/creatures/kappa/kappa_rigged.glb") as PackedScene).instantiate()
+	)
+	var body: MeshInstance3D = model.find_child("kappa", true, false)
+	var arrays := body.mesh.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var map: PackedByteArray = arrays[Mesh.ARRAY_CUSTOM0]
+	var over := LivingMesh.EASE * body.mesh.get_aabb().size.length()
+	var worst := 0.0
+	for i in range(0, indices.size() - 1, 3):
+		var a := indices[i]
+		var b := indices[i + 1]
+		var step := absf(map.decode_half(a * 8) - map.decode_half(b * 8))
+		worst = maxf(worst, step - vertices[a].distance_to(vertices[b]) / over)
+	assert_float(worst).is_less(0.01)
+
+
+func test_the_meek_ones_have_it_too() -> void:
+	var leshy: Leshy = (
+		(load("res://src/gameplay/creatures/leshy/leshy.tscn") as PackedScene).instantiate()
+	)
+	add_child(auto_free(leshy))
+	assert_object(leshy.living).is_not_null()
+	var man: WildMan = (
+		(load("res://src/gameplay/creatures/wild_man/wild_man.tscn") as PackedScene).instantiate()
+	)
+	add_child(auto_free(man))
+	assert_object(man.living).is_not_null()
+
+
+func test_the_squonk_swings_and_still_melts() -> void:
+	var squonk := SquonkBody.new()
+	add_child(auto_free(squonk))
+	assert_object(squonk.living).is_not_null()
+	var skin := squonk.find_child("Squonk", true, false) as MeshInstance3D
+	var paint := skin.get_surface_override_material(0) as ShaderMaterial
+	assert_object(paint.shader).is_same(SquonkBody.SKIN_LIVING)
+	assert_object(paint.get_shader_parameter(&"bone_data")).is_not_null()
+	squonk.set_melt(0.6)
+	assert_float(paint.get_shader_parameter(&"melt")).is_equal_approx(0.6, 0.001)
+
+
+func test_a_body_born_in_a_paused_game_keeps_its_shape() -> void:
+	# Nothing has run yet: what was sent must be the pose of the bones, not zeros.
+	var squonk: SquonkBody = auto_free(SquonkBody.new())
+	var sent: Image = squonk.living._image
+	for bone in sent.get_width():
+		for row in 3:
+			var still := Color(0.0, 0.0, 0.0, 0.0)
+			still[row] = 1.0
+			assert_that(sent.get_pixel(bone, row)).is_equal(still)

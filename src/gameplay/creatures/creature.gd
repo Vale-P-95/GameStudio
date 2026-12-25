@@ -148,8 +148,10 @@ func _ready() -> void:
 		CreaturePaint.apply(model)
 		if data.living_flesh:
 			living = LivingBody.attach(model, self)
-			if living != null and _tell_material is ShaderMaterial:
-				living.dress(_tell_material, TELL_LIVING_SHADER)
+			if living != null:
+				living.tune(data.living_give, data.living_muscle, data.living_frequency)
+				if _tell_material is ShaderMaterial:
+					living.dress(_tell_material, TELL_LIVING_SHADER)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)

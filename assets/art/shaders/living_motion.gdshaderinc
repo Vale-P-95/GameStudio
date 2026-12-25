@@ -4,7 +4,8 @@
 //
 // CUSTOM0 (LivingMesh): r softness, g muscle weight, b bind of the driving joint,
 // a distance from the bone. bone_data: one column per skin bind, rows 0-2 the offset
-// of the lagged pose (3x4), row 3 the bend of the joint.
+// of the lagged pose (3x4), row 3 the bend of the joint (r). Rows 4 and 5, in the column
+// of a joint, are the two ends of the bone before it, which the muscle wraps.
 
 uniform sampler2D bone_data : filter_nearest;
 uniform float flesh_amount : hint_range(0.0, 2.0) = 1.2;
@@ -31,7 +32,15 @@ void living_deform(inout vec3 vertex, inout vec3 normal, uvec4 bones, vec4 weigh
 	vec3 still = vertex;
 	if (info.g > 0.0) {
 		float bend = texelFetch(bone_data, ivec2(int(info.b + 0.5), 3), 0).r;
-		vertex += normal * (info.g * min(bend / 1.6, 1.0) * info.a * muscle_amount);
+		ivec2 joint = ivec2(int(info.b + 0.5), 4);
+		vec3 from = texelFetch(bone_data, joint, 0).xyz;
+		vec3 bone = texelFetch(bone_data, joint + ivec2(0, 1), 0).xyz - from;
+		float along = clamp(dot(vertex - from, bone) / max(dot(bone, bone), 1e-8), 0.0, 1.0);
+		vec3 out_from_bone = vertex - from - bone * along;
+		// Away from the bone and not along the normal: a tuft of fur moves out whole
+		// instead of inflating, and the two sides of a seam stay together.
+		vertex += out_from_bone / max(length(out_from_bone), 1e-5)
+				* (info.g * min(bend / 1.6, 1.0) * info.a * muscle_amount);
 	}
 	if (info.r > 0.0) {
 		vec3 moved = living_moved(still, bones, weights);

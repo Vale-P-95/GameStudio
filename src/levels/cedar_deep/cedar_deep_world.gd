@@ -20,17 +20,21 @@ const PAINTED_PATHS := {
 	"tracking": [0.35, 1.0],
 	"rope": [0.3, 1.0],
 }
-## Ground layers: moss and grass, needle litter on the steep ground, trodden red earth.
+## Ground layers: moss and grass, needle litter under the great cedars, trodden earth.
+const LAYER_NEEDLES := 1
 const LAYER_EARTH := 2
 ## Sawdust and chips where the loggers cut, wet mud in the cart ruts.
 const LAYER_SAWDUST := 3
 const LAYER_MUD := 4
-const LAYER_GRAVEL := 5
+## The red earth that a cut slope shows, under the banks held by roots.
+const LAYER_RED_EARTH := 5
+## Trees that shed the litter: full radius and soft border of the needles, at scale 1 (m).
+const LITTER_TREES := {"giants": [4.6, 4.0], "columns": [1.6, 2.4]}
+const LITTER_STRENGTH := 0.8
+## The pebbles of the bed of the Cedar Run.
+const LAYER_GRAVEL := 6
 const RUT_WIDTH := 0.22
-const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.8
-## The trodden earth of the concept is a brown under fallen needles, not a red.
-const EARTH_TINT := Color(0.56, 0.70, 0.82)
 ## The pebbles of the bed are wet slate, not the pale gravel of a road.
 const GRAVEL_TINT := Color(0.40, 0.47, 0.52)
 ## The modelled cedars of the two arenas. They keep the cylinder of the blockout as collider.
@@ -39,6 +43,7 @@ const RIDGE_CEDAR := {
 	"atlas": "cedar",
 	"lod_ends": [60.0, 170.0],
 	"visible_to": 1100.0,
+	"foot": [4.8, 3.5],
 }
 const GREAT_CEDAR := {
 	"model": "tree_cedar_great", "atlas": "cedar", "lod_ends": [140.0, 320.0], "visible_to": 1400.0
@@ -154,6 +159,9 @@ const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
 const SQUONK_HOLLOW := 0.95
 
 var objects: ObjectPlacer
+## The banks of red earth: their places are found when the ground is painted.
+var _banks: RedBanks
+var _bank_spots: Array[Transform3D] = []
 
 
 func _init() -> void:
@@ -172,6 +180,7 @@ func _init() -> void:
 	gathering_path = "res://src/levels/cedar_deep/data/cedar_deep_gathering.json"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""
+	ground_plate = "cedar_deep"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_EARTH
@@ -187,7 +196,8 @@ func _build_environment() -> void:
 	super._build_environment()
 
 
-## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
+## Forest floor, from the swatches of the plate cedar-deep-1-rocce-terreni: moss, needle litter
+## on the steep ground, trodden earth, chips of the loggers, wet mud, the red earth of the cuts.
 func _terrain_layers() -> Array:
 	return [
 		["humus", Color("#4A4034")],
@@ -195,27 +205,37 @@ func _terrain_layers() -> Array:
 		["cedar", Color("#7A5A46")],
 		["straw", Color("#C08A4E")],
 		["mud", Color("#3E2E26")],
+		["red_earth", Color("#8A3A1E")],
 		["gravel", Color("#5C6660")]
 	]
+
+
+## Rain washes the needles off the steep ground: red earth shows there, with moss on it.
+func _build_terrain() -> void:
+	super._build_terrain()
+	terrain.material.set_shader_param("auto_base_texture", LAYER_RED_EARTH)
 
 
 func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := super._make_terrain_assets()
 	for i in assets.get_texture_count():
-		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
-		asset.uv_scale = GROUND_UV_SCALE
-		asset.normal_depth = GROUND_NORMAL_DEPTH
-	assets.get_texture_asset(LAYER_EARTH).albedo_color = EARTH_TINT
+		assets.get_texture_asset(i).normal_depth = GROUND_NORMAL_DEPTH
 	assets.get_texture_asset(LAYER_GRAVEL).albedo_color = GRAVEL_TINT
 	return assets
 
 
-## Trodden earth in the yard and at the camps, the bed of the river, then the paths.
+## Wet mud where the river runs, red earth where a slope is cut, trodden earth in the yard and at
+## the camps, then the paths. The needles come later, when the trees stand (_paint_litter).
 func _paint_ground() -> void:
 	var river: Dictionary = layout.data["river"]
-	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 2.5, LAYER_EARTH)
+	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 2.5, LAYER_MUD)
 	# The pebbles of the bed, that the water lets through.
 	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 1.0, LAYER_GRAVEL, 1.0, 0.4)
+	var walled: Array = LandDressing.load_rules(dressing_path)["cliffs"].get("skip", [])
+	_banks = RedBanks.new()
+	_banks.name = "RedBanks"
+	_bank_spots = _banks.find(layout, height_at, walled)
+	RedBanks.paint(ground, _bank_spots, LAYER_RED_EARTH)
 	var yard: Dictionary = layout.data["yard_paint"]
 	_paint_spots(yard["earth"], LAYER_EARTH)
 	for poi: Dictionary in layout.pois():
@@ -228,6 +248,28 @@ func _paint_ground() -> void:
 	_paint_spots(yard["sawdust"], LAYER_SAWDUST)
 	for rut: Array in yard["ruts"]:
 		ground.paint_line(rut, RUT_WIDTH, 0.6, LAYER_MUD, 1.0)
+
+
+## Needles lie where they fall: round the foot of each great cedar, but not on paths and banks.
+func _paint_litter() -> void:
+	if dressing == null:
+		return
+	for part in dressing.get_children():
+		var reach: Array = LITTER_TREES.get(part.get_meta("rule_id", ""), [])
+		if reach.is_empty() or not part.has_meta("spots"):
+			continue
+		for spot: Transform3D in part.get_meta("spots"):
+			var at := (part as Node3D).position + spot.origin
+			var size := spot.basis.y.length()
+			var foot := [at.x, at.z]
+			ground.paint_line(
+				[foot, foot],
+				float(reach[0]) * size,
+				float(reach[1]) * size,
+				LAYER_NEEDLES,
+				LITTER_STRENGTH
+			)
+	ground.finish_paint()
 
 
 ## Round patches of one layer: [x, z, full radius, soft border].
@@ -250,6 +292,7 @@ func _build_level_content() -> void:
 	_build_machines()
 	_build_river()
 	_build_springs()
+	_build_cuts()
 	var walls := GorgeWalls.new()
 	walls.name = "GorgeWalls"
 	add_child(walls)
@@ -284,6 +327,7 @@ func _build_machines() -> void:
 ## the points of interest so the player meets them along the paths.
 func _build_atmosphere() -> void:
 	super._build_atmosphere()
+	_paint_litter()
 	if lighting == null:
 		return
 	var shafts: Dictionary = lighting.atmosphere.get("light_shafts", {})
@@ -365,6 +409,18 @@ func _spill_height(x: float, z: float, head: Dictionary) -> float:
 	var away := Vector2(x, z).distance_to(Vector2(head["at"][0], head["at"][1]))
 	var drop := smoothstep(float(head["flat"]), float(head["drop"]), away)
 	return maxf(ground, lerpf(float(head["y"]) + 0.01 - Brook.DEPTH, ground, drop))
+
+
+## The banks of red earth held by roots and the stones laid at the bare fords: nothing is solid.
+func _build_cuts() -> void:
+	if _banks != null:
+		add_child(_banks)
+		var patches: Dictionary = LandDressing.load_rules(dressing_path).get("patches", {})
+		_banks.build(_bank_spots, ground_plate, patches)
+	var stones := FordStones.new()
+	stones.name = "FordStones"
+	add_child(stones)
+	stones.build(layout, layout.data["river"]["pts"], height_at)
 
 
 ## The still water of the springs of the outposts, a disc inside each stone rim.
@@ -516,6 +572,10 @@ func _build_watch_ridge() -> void:
 			BARK
 		)
 		_dress_cedar(root, "Cedar_%s" % cedar["id"], ground_at, RIDGE_CEDAR)
+		var trunk := root.get_node("Cedar_%s" % cedar["id"]) as Node3D
+		var middle := Vector3.DOWN * CEDAR_HEIGHT * 0.5
+		var foot := TrunkBodies.new().foot(Transform3D(Basis(), middle), RIDGE_CEDAR["foot"])
+		trunk.find_children("*", "CollisionShape3D", true, false)[0].add_sibling(foot)
 		var top := ground_at + Vector3(0.0, float(cedar["platform_y"]), 0.0)
 		platform_tops[cedar["id"]] = top
 		_add_solid_cylinder(

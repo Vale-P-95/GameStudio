@@ -11,7 +11,11 @@ extends Node3D
 ## Steepest slope a patch follows (rise per metre).
 const MAX_SLOPE := 0.8
 const SHADER := preload("res://assets/art/shaders/storybook_grass.gdshader")
+## A plant on its own is lit from the sides too: this share of its blades stands in the way.
+const LONE_PLANT := 0.6
 const LITTER_SHADER := preload("res://assets/art/shaders/storybook_litter.gdshader")
+## The blades while LightInMatter is on. By path: a land with the light off must not load it.
+const MEADOW_SHADER := "res://assets/art/shaders/meadow_grass.gdshader"
 ## Cells refilled in one frame while the viewer walks.
 const CELLS_PER_FRAME := 2
 ## Time all the rings of a land share in one frame to fill cells while the viewer walks
@@ -44,6 +48,8 @@ var _waiting: Array[Vector2i] = []
 var _center := Vector2i(1 << 20, 0)
 var _zones: LandZones
 var _patches := FastNoiseLite.new()
+## Height of the grass by clump, handed to the patches while LightInMatter is on; null when off.
+var _meadow: MeadowMap
 
 
 ## `spec`: cell (m), reach (cells on each side), per_cell (patches), kinds (names of
@@ -53,15 +59,18 @@ var _patches := FastNoiseLite.new()
 ## LitterMeshes, mixed at random (a repeated name comes up more often), and the colours are
 ## stone, wood, straw and leaf. `patches` is the block of GroundPatches.
 ## `height_at` is a Callable(x, z) -> float; `allowed` a Callable(x, z) -> float: 0 no grass
-## (roads, fields), 1 full grass. `zones`, when given, colours it like the ground.
+## (roads, fields), 1 full grass. `zones`, when given, colours it like the ground. `meadow` is
+## the grass of the whole land for the light (LightInMatter), null when it is off.
 func setup(
 	spec: Dictionary,
 	patches: Dictionary,
 	height_at: Callable,
 	allowed: Callable,
-	zones: LandZones = null
+	zones: LandZones = null,
+	meadow: MeadowMap = null
 ) -> void:
 	_zones = zones
+	_meadow = meadow
 	_spec = spec
 	_height_source = height_at
 	_allowed = allowed
@@ -73,11 +82,16 @@ func setup(
 	var litter: bool = spec.get("litter", false)
 	var paint := litter_material(spec, patches) if litter else make_material(spec, patches)
 	_fade_inside_the_square(paint)
+	var blades := paint
+	if meadow != null:
+		blades = meadow_material(spec, patches)
+		_fade_inside_the_square(blades)
+		meadow.dress(blades)
 	for kind in _kinds:
 		if _meshes.has(kind):
 			continue
 		var mesh := LitterMeshes.patch(kind) if litter else GrassMeshes.patch_with_levels(kind)
-		mesh.surface_set_material(0, paint)
+		mesh.surface_set_material(0, blades if GrassMeshes.is_blades(kind) else paint)
 		_meshes[kind] = mesh
 
 
@@ -107,6 +121,37 @@ static func make_material(spec: Dictionary, patches: Dictionary) -> ShaderMateri
 			paint.set_shader_parameter(key, Vector2(float(spec[key][0]), float(spec[key][1])))
 	GroundPatches.apply(paint, patches)
 	return paint
+
+
+## The same material with the light of a meadow that has depth, for blades only.
+static func meadow_material(spec: Dictionary, patches: Dictionary) -> ShaderMaterial:
+	var paint := make_material(spec, patches)
+	paint.shader = load(MEADOW_SHADER)
+	return paint
+
+
+## Material of plants scattered one by one: blades take the light of a meadow while LightInMatter
+## is on, flowers, ferns and moss never do.
+static func plant_material(spec: Dictionary, patches: Dictionary, kind: String) -> ShaderMaterial:
+	if plant_top(kind) == 0.0:
+		return make_material(spec, patches)
+	var paint := meadow_material(spec, patches)
+	var blades := GrassMeshes.stand(kind).y / GrassMeshes.PATCH_GROUND
+	paint.set_shader_parameter("leaf_area", minf(blades * LONE_PLANT, MeadowMap.MOST_AREA))
+	return paint
+
+
+## Height (m) of a scattered patch at size 1, 0 for what keeps the light of always.
+static func plant_top(kind: String) -> float:
+	return GrassMeshes.stand(kind).x if LightInMatter.is_on() else 0.0
+
+
+## Custom data of a scattered patch: its colour and, while LightInMatter is on, how tall it stands.
+static func plant_data(tint: Color, at: Transform3D, kind: String) -> Color:
+	var data := tint.srgb_to_linear()
+	if plant_top(kind) > 0.0:
+		data.a = plant_top(kind) * at.basis.y.length()
+	return data
 
 
 ## Material of the small things on the ground, with the colours and distances of `spec`.
@@ -179,6 +224,14 @@ func materials() -> Array[ShaderMaterial]:
 		if not out.has(paint):
 			out.append(paint)
 	return out
+
+
+## The noise that picks tall or short patches, over a square land of `side` metres centred on the
+## origin: a texel per metre, 0 the shortest grass and 1 the tallest.
+func clump_image(side: int) -> Image:
+	var noise := _patches.duplicate() as FastNoiseLite
+	noise.offset = Vector3(-side * 0.5, -side * 0.5, 0.0)
+	return noise.get_image(side, side, false, false, false)
 
 
 ## Number of cells alive now.
@@ -285,7 +338,10 @@ func _fill(holder: Node3D, cell: Vector2i) -> void:
 		var count: int = counts.get(key, 0)
 		multi.set_instance_transform(count, _lay(x, z, turn, size, origin))
 		var tint := _zones.tint_at(x, z) if _zones != null else Color.WHITE
-		multi.set_instance_custom_data(count, tint.srgb_to_linear())
+		var custom := tint.srgb_to_linear()
+		if _meadow != null:
+			custom.a = _meadow.top(clump, share)
+		multi.set_instance_custom_data(count, custom)
 		counts[key] = count + 1
 	for part: MultiMeshInstance3D in holder.get_children():
 		var used: int = counts.get(String(part.name), 0)

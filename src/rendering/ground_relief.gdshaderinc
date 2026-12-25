@@ -25,12 +25,14 @@ uniform int relief_view = 0;              // 1 grey clay, 2 height reads / 20
 group_uniforms;
 
 const float RELIEF_LEFTOVER = 0.02;       // metres the full height may stray from the mesh
+const float RELIEF_TILE_HALF = 0.501;     // not 0.5: corners on the line go the same way on the CPU
 const float RELIEF_SOFT = 0.08;           // half width of the sun edge (radians)
 
 varying float v_lift;                     // relief of the material the mesh already has (m)
 varying float v_rise;                     // and the whole of it, ruts and hollows too
 varying vec3 v_ground;                    // smooth normal of the land, not unit length
 varying float v_low_up;                   // the steepest of the four corners around the vertex
+varying float v_firm;                     // relief left by the slope and by the distance, 0..1
 varying vec4 v_tint;                      // colour map
 
 // A texture that shows at a point, with the rigid turn that places it.
@@ -40,6 +42,7 @@ struct Pick {
 	vec2 turn;      // cos, sin from world xz to uv
 	float scale;
 	float weight;
+	float height;   // 0..1, as read for the blend
 };
 
 // Everything the control map says about a point.
@@ -54,6 +57,26 @@ struct Soil {
 	vec4 share_0;
 	vec4 share_1;
 };
+
+// Middle of the tile that turns as one. A texture that does not turn is one tile.
+vec2 relief_tile(vec2 spot, int id) {
+	return _texture_detile_array[id] == vec2(0.0) ? vec2(0.0) : floor(spot + RELIEF_TILE_HALF);
+}
+
+// Texture `id` at xz, with the turn painted on a corner and the chance of its tile.
+Pick relief_pick(vec2 xz, float texels, int id, vec2 cs, float size, vec2 centre) {
+	Pick pick;
+	vec2 chance = (random(centre) * 2.0 - 1.0) * _texture_detile_array[id] * TAU;
+	vec2 own = vec2(cos(chance.x), sin(chance.x));
+	pick.id = id;
+	pick.scale = _texture_uv_scale_array[id] * size;
+	pick.uv = rotate_vec2(rotate_vec2(xz, cs) * pick.scale - centre, own) + centre + chance.y - 0.5;
+	pick.turn = vec2(own.x * cs.x - own.y * cs.y, own.y * cs.x + own.x * cs.y);
+	pick.height = textureLod(_texture_array_albedo, vec3(pick.uv, float(id)),
+			log2(texels * pick.scale) - relief_mip_bias).a;
+	pick.weight = 1.0;
+	return pick;
+}
 
 float relief_texels() {
 	return float(textureSize(_texture_array_albedo, 0).x);
@@ -97,7 +120,7 @@ uvec4 relief_auto(uvec4 control, float up, float height) {
 // `foot` = metres one sample stands for.
 Soil relief_soil(vec2 xz, float foot, vec4 w, ivec3 index[4], uvec4 control) {
 	Soil soil;
-	soil.first = Pick(0, vec2(0.0), vec2(1.0, 0.0), 1.0, 0.0);
+	soil.first = Pick(0, vec2(0.0), vec2(1.0, 0.0), 1.0, 0.0, 0.0);
 	soil.second = soil.first;
 	soil.id_0 = ivec4(control >> uvec4(27u) & uvec4(0x1Fu));
 	soil.id_1 = ivec4(control >> uvec4(22u) & uvec4(0x1Fu));
@@ -106,13 +129,31 @@ Soil relief_soil(vec2 xz, float foot, vec4 w, ivec3 index[4], uvec4 control) {
 	soil.share_1 = over * w;
 	soil.lift = 0.0;
 	soil.swell = 0.0;
-	float sharpness = 60.0 * blend_sharpness + 4.0;
+	soil.seam = 0.0;
 	float texels = foot * relief_texels();
+	// Most of the land: four corners with one texture, turned as one.
+	if (all(equal(control, control.xxxx)) && (over.x <= 0.0 || over.x >= 1.0)) {
+		int id = over.x <= 0.0 ? soil.id_0.x : soil.id_1.x;
+		float size = DECODE_SCALE(control.x);
+		float angle = DECODE_ANGLE(control.x);
+		vec2 cs = vec2(cos(angle), sin(angle));
+		vec2 tiles[4];
+		for (int i = 0; i < 4; i++) {
+			tiles[i] = relief_tile(rotate_vec2((_region_locations[max(index[i].z, 0)] * _region_size
+					+ vec2(index[i].xy)) * _vertex_spacing * size, cs) * _texture_uv_scale_array[id], id);
+		}
+		if (tiles[0] == tiles[3] && tiles[1] == tiles[3] && tiles[2] == tiles[3]) {
+			soil.first = relief_pick(xz, texels, id, cs, size, tiles[3]);
+			soil.lift = (soil.first.height - relief_layer[id].y) * relief_layer[id].x;
+			soil.swell = relief_layer[id].z;
+			return soil;
+		}
+	}
+	float sharpness = 60.0 * blend_sharpness + 4.0;
 	float total = 0.0;
-	ivec3 keys[2] = {ivec3(-2), ivec3(-2)};
-	ivec3 last = ivec3(-1);
+	ivec4 keys[2] = {ivec4(-2), ivec4(-2)};
+	ivec4 last = ivec4(-1);
 	Pick now = soil.first;
-	float height = 0.0;
 	for (int i = 0; i < 4; i++) {
 		if (w[i] < 0.002) {
 			continue;
@@ -133,20 +174,13 @@ Soil relief_soil(vec2 xz, float foot, vec4 w, ivec3 index[4], uvec4 control) {
 			if (share < 0.06) {
 				continue;
 			}
-			float s = _texture_uv_scale_array[id];
-			vec2 centre = floor(spot * s + 0.5);
-			ivec3 key = ivec3(id, ivec2(centre));
+			vec2 centre = relief_tile(spot * _texture_uv_scale_array[id], id);
+			ivec4 key = ivec4(id, ivec2(centre), int(control[i] >> 7u & 0x7Fu));
 			if (key != last) {
-				vec2 chance = (random(centre) * 2.0 - 1.0) * _texture_detile_array[id] * TAU;
-				vec2 own = vec2(cos(chance.x), sin(chance.x));
-				now.id = id;
-				now.uv = rotate_vec2(rotate_vec2(xz * size, cs) * s - centre, own) + centre + chance.y - 0.5;
-				now.turn = vec2(own.x * cs.x - own.y * cs.y, own.y * cs.x + own.x * cs.y);
-				now.scale = s * size;
-				height = textureLod(_texture_array_albedo, vec3(now.uv, float(id)),
-						log2(texels * now.scale) - relief_mip_bias).a;
+				now = relief_pick(xz, texels, id, cs, size, centre);
 				last = key;
 			}
+			float height = now.height;
 			float score = exp2(sharpness * log2(w[i] + share + height)) * w[i];
 			total += score;
 			soil.lift += score * (height - relief_layer[id].y) * relief_layer[id].x;
@@ -187,9 +221,11 @@ Soil relief_soil(vec2 xz, float foot, vec4 w, ivec3 index[4], uvec4 control) {
 	return soil;
 }
 
-float relief_strength(vec2 xz, float up) {
-	return relief_gain * (1.0 - smoothstep(relief_fade.x, relief_fade.y, distance(xz, relief_target)))
-			* smoothstep(0.85, 0.93, up);
+// 1 on flat ground, 0 where the terrain starts to take its textures from the side. One value for
+// each corner, so that nothing steps where a square of the land ends.
+float relief_firm(vec2 xz, vec4 ups, vec4 w) {
+	return dot(smoothstep(vec4(side_view + 0.005), vec4(side_view + 0.08), ups), w)
+			* (1.0 - smoothstep(relief_fade.x, relief_fade.y, distance(xz, relief_target)));
 }
 
 // The ruts and the hollows that STORYBOOK_PAINT draws, as metres. Same functions, same places.
@@ -222,14 +258,13 @@ float relief_sun(vec4 lo, vec4 hi, vec3 light, float softness) {
 
 //@VERTEX
 void vertex() {
-	// UV = cell of its grid, UV2 = (grid, 1 on the inner border).
+	// VERTEX = (cell x, grid, cell z). A grid moves by two cells at a time: its vertices never
+	// change place in the world, and the ones that the next grid lacks have already slid onto it.
 	v_camera_pos = MAIN_CAM_INV_VIEW_MATRIX[3].xyz;
-	float s = relief_finest * exp2(UV2.x);
-	bool inner = UV2.y > 0.5;
-	float jump = inner ? s : 2.0 * s;
-	vec2 cell = floor(relief_target / jump) * (jump / s) + UV;
+	float s = relief_finest * exp2(VERTEX.y);
+	vec2 cell = floor(relief_target / (2.0 * s)) * 2.0 + VERTEX.xz;
 	vec2 d = abs(cell * s - relief_target) / s;
-	float a = inner ? 0.0 : smoothstep(relief_half * 0.62, relief_half - 3.0, max(d.x, d.y));
+	float a = smoothstep(relief_half * 0.62, relief_half - 3.0, max(d.x, d.y));
 	vec2 xz = (cell - mod(cell, 2.0) * a) * s;
 
 	ivec3 index[4];
@@ -254,7 +289,8 @@ void vertex() {
 		v_tint += w[i] * (index[i].z < 0 ? COLOR_MAP_DEF : texelFetch(_color_maps, index[i], 0));
 	}
 	uvec4 control = relief_control(index);
-	float strength = relief_strength(xz, v_low_up);
+	v_firm = relief_firm(xz, vec4(n0.y, n1.y, n2.y, n3.y), w);
+	float strength = v_firm * relief_gain;
 	v_lift = 0.0;
 	v_rise = 0.0;
 	if (strength > 0.0) {
@@ -283,7 +319,7 @@ varying vec3 v_even;      // view space normal of the smooth ground
 // falls in the last one. This shades it by its slope against the smooth ground, so that the ground
 // as a whole keeps the tone it has today.
 float relief_shape(vec3 n, vec3 l) {
-	return clamp(1.0 + relief_form * (max(dot(n, l), 0.0) - max(dot(v_even, l), 0.0)), 0.62, 1.22);
+	return clamp(1.0 + relief_form * v_firm * (max(dot(n, l), 0.0) - max(dot(v_even, l), 0.0)), 0.62, 1.22);
 }
 
 // Colour, normal and roughness of one pick, as accumulate_material() reads them.
@@ -329,7 +365,7 @@ void relief_paint(Pick pick, vec3 ddx, vec3 ddy, inout material mat) {
 
 	uvec4 control = relief_auto(relief_control(index), w_normal.y, v_vertex.y);
 	float r_foot = max(sqrt(max(abs(r_dx.x * r_dy.z - r_dx.z * r_dy.x), 1e-12)), 0.0008);
-	float r_strength = relief_strength(v_vertex.xz, v_low_up);
+	float r_strength = v_firm * relief_gain;
 	Soil soil = relief_soil(v_vertex.xz, r_foot, weights, index, control);
 	Pick top = soil.first;
 	ivec4 t_id[2] = {soil.id_0, soil.id_1};
@@ -337,7 +373,7 @@ void relief_paint(Pick pick, vec3 ddx, vec3 ddy, inout material mat) {
 	vec4 weights_id_1 = soil.share_1;
 	float relief_reads = 0.0;
 	material mat = material(vec4(0.0), vec4(0.0), 0.0, 0.0, 0.0, 0.0);
-	if (v_low_up <= 0.84) {
+	if (v_low_up <= side_view) {
 		// Steep ground takes its textures from the side, as the terrain does. No relief here.
 		vec2 id = floor(uv);
 		float h_a = get_height(id, vec2(1.0, 2.0));
@@ -377,31 +413,25 @@ void relief_paint(Pick pick, vec3 ddx, vec3 ddy, inout material mat) {
 			// Metres between the ray at t and the full surface.
 			#define OVER(t) (v_lift - rate * (t) - depth \
 					* (textureLod(_texture_array_albedo, vec3(top.uv + along * (t), float(top.id)), lod).a - rest))
-			float off = abs(OVER(0.0));
-			float span = min(min(1.5 * off + 0.002, RELIEF_LEFTOVER) * near_by / rate, 0.12);
-			int steps = clamp(int(ceil(span / 0.012)), 2, relief_steps);
-			float dt = 2.0 * span / float(steps);
-			float t = -span;
-			float gap = OVER(t);
-			relief_reads += 2.0;
-			for (int i = 0; i < 2 && gap <= 0.0; i++) {
-				t -= dt;
-				gap = OVER(t);
-				relief_reads += 1.0;
-			}
-			float hit = t;
-			float before = gap;
-			int spare = near_by > 0.5 ? 4 : 0;
-			for (int i = 0; i < steps + spare && gap > 0.0; i++) {
-				dt *= i >= steps ? 1.35 : 1.0;
+			// The blend has already read the surface under the mesh: over it or under it, the ray
+			// goes the way that meets the full surface.
+			float before = v_lift - depth * (top.height - rest);
+			float way = before > 0.0 ? 1.0 : -1.0;
+			float span = min(min(1.5 * abs(before) + 0.002, RELIEF_LEFTOVER) * near_by / rate, 0.12);
+			int steps = clamp(int(ceil(span / 0.012)), 2, max(relief_steps, 2));
+			float dt = 2.0 * span / float(steps) * way;
+			float t = 0.0;
+			float hit = 0.0;
+			for (int i = 0; i < steps; i++) {
 				t += dt;
-				before = gap;
-				gap = OVER(t);
+				float gap = OVER(t);
 				relief_reads += 1.0;
 				hit = t;
-			}
-			if (gap <= 0.0 && before > 0.0) {
-				hit = t - dt * gap / (gap - before);
+				if (gap * way <= 0.0) {
+					hit = t - dt * gap / (gap - before);
+					break;
+				}
+				before = gap;
 			}
 			top.uv += along * hit;
 		}
@@ -415,7 +445,7 @@ void relief_paint(Pick pick, vec3 ddx, vec3 ddy, inout material mat) {
 	v_sun = 1.0;
 	v_cavity = vec3(1.0);
 	v_even = mat3(VIEW_MATRIX) * normalize(w_normal);
-	if (r_strength > 0.0 && v_low_up > 0.84) {
+	if (r_strength > 0.0) {
 		vec2 r_du = rotate_vec2(r_dx.xz, top.turn) * top.scale;
 		vec2 r_dv = rotate_vec2(r_dy.xz, top.turn) * top.scale;
 		vec4 lo = textureGrad(relief_low, vec3(top.uv, float(top.id)), r_du, r_dv);

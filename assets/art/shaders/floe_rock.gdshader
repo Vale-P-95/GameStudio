@@ -11,7 +11,7 @@ uniform sampler2D rock_albedo : source_color, repeat_enable, filter_linear_mipma
 uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D snow_albedo : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float metres = 6.0;
-uniform vec3 slate : source_color = vec3(0.56, 0.66, 0.92);
+uniform vec3 slate : source_color = vec3(0.58, 0.63, 0.78);
 uniform vec3 snow_light : source_color = vec3(0.90, 0.93, 0.97);
 uniform vec3 snow_shade : source_color = vec3(0.66, 0.76, 0.92);
 
@@ -28,7 +28,10 @@ void fragment() {
 	vec3 normal = normalize(facing);
 	vec3 share = pow(abs(normal), vec3(6.0));
 	share /= share.x + share.y + share.z;
+	// The beds dip and wander, or the painted blocks would stand in rows like a wall.
 	vec3 p = -at / metres;
+	p.y += dot(p.xz, vec2(0.42, 0.30)) + 0.16 * sin(p.x * 3.1 + p.z * 2.3);
+	p.xz += 0.12 * sin(p.y * 2.7 + vec2(0.0, 1.9)) + p.y * vec2(0.22, -0.18);
 	vec3 dx = dFdx(p);
 	vec3 dy = dFdy(p);
 	vec3 rock = three_ways(rock_albedo, p, dx, dy, share).rgb;

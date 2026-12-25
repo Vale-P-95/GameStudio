@@ -13,13 +13,7 @@ from pathlib import Path
 # VRAM Compressed and Basis Universal stay compressed in video memory.
 PACKED = {"2", "4"}
 # Small maps read as data, where blocks would change the values.
-DATA = {
-    "assets/art/3d/environments/hollow_plains/interiors/interior_wear_noise.png.import",
-    "assets/art/3d/environments/hollow_plains/interiors/interior_window_cookie.png.import",
-    "assets/art/shaders/wren_socket_gain.png.import",
-    "assets/art/textures/water/flow_cedar_run.png.import",
-    "assets/art/textures/water/flow_hill_brook.png.import",
-}
+DATA = set(Path("tools/ci/texture_data_maps.txt").read_text(encoding="utf-8").split())
 
 
 def main() -> int:

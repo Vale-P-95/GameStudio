@@ -10,6 +10,7 @@ al posto di superfici piatte con una normal map. Ricerche: `docs/ricerche/riliev
 | `scolpito/` | muri, tetti e tronchi scolpiti dalla mappa di altezza, con triangoli solo dove servono | **sì** per i pezzi nuovi (gronde, spigoli, tetti) |
 | `pixel/` | rilievo e contorno nel pixel shader, senza cambiare la mesh | sì sulle mesh semplici |
 | `gioco/edifici/` | lo stesso sugli edifici veri delle Pianure | solo paglia e legno da vicino; pietra **no** |
+| `rocce/` | muri, fontana e massi esistenti ritagliati pietra per pietra, con UV ricotte e nessuna texture nuova | **sì** su mura e muretti sotto i 3 m; massi non ancora |
 | `luce/` | ombre proprie e cavità da orizzonti precalcolati a 8 direzioni | base comune degli altri |
 | `ibrido/` | altezze ricavate per gli atlanti degli edifici esistenti | usate da `gioco/edifici` |
 

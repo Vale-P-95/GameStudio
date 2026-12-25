@@ -265,6 +265,7 @@ locale/translations_pot_files=PackedStringArray("res://design/narrative/dialogue
 3d_physics/layer_5="creature_hurtbox"
 3d_physics/layer_6="interactable"
 3d_physics/layer_7="swim_depth"
+3d_physics/layer_8="camera_only"
 
 [physics]
 
@@ -277,6 +278,22 @@ limits/global_shader_variables/buffer_size=1048576
 
 [shader_globals]
 
+sky_farside={
+"type": "vec3",
+"value": Vector3(0.2, 0.22, 0.3)
+}
+sky_ground={
+"type": "vec3",
+"value": Vector3(0.2, 0.22, 0.3)
+}
+sky_sunward={
+"type": "vec3",
+"value": Vector3(0.2, 0.22, 0.3)
+}
+sky_zenith={
+"type": "vec3",
+"value": Vector3(0.2, 0.22, 0.3)
+}
 sun_glint={
 "type": "vec4",
 "value": Vector4(0.4, 0.7, 0.5, 1)
