@@ -72,6 +72,13 @@ const VIEWS := {
 	"bott_olio": [Vector3(-4.1, 2.8, 104.2), Vector3(-13.07, 12.6, 104.08), 65.0, "14.0"],
 	"bott_slitte": [Vector3(21.0, 2.8, 135.2), Vector3(25.63, 12.6, 142.86), 65.0, "14.0"],
 	"finestra": [Vector3(5.7, 1.8, 122.8), Vector3(8.44, 12.0, 126.37), 65.0, "14.0"],
+	# Ground, ice and rock, for the plate of rocks and terrains.
+	"riva_ghiaccio": [Vector3(-7.0, 5.0, 54.0), Vector3(-32.0, 10.5, 76.0), 72.0, "14.0"],
+	"costa_ghiaccio": [Vector3(-27.0, 4.0, -66.0), Vector3(-52.0, 10.5, -86.0), 72.0, "14.0"],
+	"basalto": [Vector3(-27.0, 4.0, -66.0), Vector3(-72.0, 11.0, -83.0), 20.0, "14.0"],
+	"piede": [Vector3(35.0, 2.0, 30.0), Vector3(43.5, 11.0, 50.0), 70.0, "14.0"],
+	"terra_neve": [Vector3(6.0, 2.2, 152.0), Vector3(0.0, 11.5, 128.0), 70.0, "14.0"],
+	"sorgente_vicina": [Vector3(20.5, 3.6, -83.0), Vector3(29.0, 16.4, -91.0), 65.0, "14.0"],
 	"notte": [Vector3(10.0, 1.8, 66.0), Vector3(-4.0, 20.0, 10.0), 78.0, "22.0"],
 }
 

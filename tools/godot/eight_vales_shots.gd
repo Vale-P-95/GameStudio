@@ -27,6 +27,11 @@ const VIEWS := {
 	"riva": [Vector3(2.5, 2.0, 60.0), Vector3(-3.0, 67.0, 30.0), 70.0, "9.5"],
 	"guado": [Vector3(3.0, 2.2, 156.0), Vector3(-2.0, 43.0, 130.0), 70.0, "10.5"],
 	"cresta": [Vector3(20.0, 1.8, -112.0), Vector3(6.0, 86.0, -20.0), 70.0, "17.6"],
+	# The rock faces and rubble of the outer banks, and the cobbles of the stream.
+	"parete_ovest": [Vector3(-36.0, 3.0, -8.0), Vector3(-62.0, 92.0, -26.0), 72.0, "9.5"],
+	"sassi": [Vector3(0.0, 2.4, 46.0), Vector3(-6.0, 66.0, 38.0), 62.0, "9.5"],
+	# A dry wall of the rice terraces from the field below, as close as Wren stands.
+	"muretto": [Vector3(-22.6, 1.5, 40.8), Vector3(-26.4, 66.9, 36.5), 62.0, "9.5"],
 	"oggetti": [Vector3(30.0, 2.6, 6.0), Vector3(23.0, 73.5, -3.0), 70.0, "9.5"],
 }
 
@@ -46,6 +51,9 @@ func _ready() -> void:
 	)
 	world.with_player = false
 	world.show_poi_labels = false
+	# Another dressing file, to picture the land before a change of its rules.
+	if OS.get_environment("SHOTS_DRESSING") != "":
+		world.dressing_path = OS.get_environment("SHOTS_DRESSING")
 	add_child(world)
 	if OS.get_environment("SHOTS_LOW") == "1":
 		world.apply_quality(false)
