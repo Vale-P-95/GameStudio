@@ -30,7 +30,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Ombre di contatto | adattata | spenta | da vicino i fili d'erba sfarfallano | [scheda](#ombre-di-contatto) |
 | Micro-ombre a terra e prato più fermo | adattata | in prova | prato migliorato; micro-ombre mai avviate | [scheda](#prato-più-fermo-e-micro-ombre-a-terra) |
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
-| Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
+| Aria con volume e nebbia | adattata | in prova | raggi e profondità netti a Cedar Deep; costo stimato 1-1,5 ms, non misurato | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
@@ -487,12 +487,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Prossimo passo:** Cedar Deep vera, con Wren e le armi.
 
 ### Aria con volume
-- **Stato:** in prova, PR 732 aperta: ha errori noti e non va ancora unita.
+
+- **Origine:** adattata; il modo di mettere i campioni e di unire nebbia, raggi e nuvole è nostro. Studi e fonti in `docs/ricerche/aria-volume/`.
+- **Stato:** in prova, PR 732 aperta; spenta nel gioco.
 - **Problema:** l'aria non ha corpo: niente raggi, nebbia che scorre o foschia che si illumina.
-- **Come funziona:** un effetto solo calcola quanta luce resta nell'aria lungo lo sguardo, con raggi, nebbia fredda che scende nelle conche, ombre delle nuvole e vapore. Due metodi in gara: una formula precisa ma cara, e una griglia di celle più leggera ma imprecisa oltre 160 m.
-- **Misurato:** cloud: errore della luce 0,5-0,6% con la formula, 4,5-10% con le celle. Millisecondi **non misurati**; stime da 2 a 5 ms contro 0,8-1,3, con un limite di circa 1 ms.
-- **Limiti:** D-026 e D-053 escludono la nebbia volumetrica: per accenderla serve la decisione di Valerio.
-- **Dove sta:** `prototypes/aria-viva/STATO.md` sul ramo [`claude/project-thread-cr4y6o`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-cr4y6o/prototypes/aria-viva).
+- **Come funziona:** un effetto solo segue lo sguardo di un punto ogni nove e chiede alle ombre del sole dove l'aria è illuminata. I tratti si mettono con una formula chiusa e si pesano con lo spessore esatto dell'aria, senza tentativi ripetuti; i fotogrammi vicini ricompongono l'immagine piena. La nebbia fredda è una piccola simulazione che scende nelle conche e gira attorno a rocce e case. Le nuvole fanno ombra insieme a terra e aria.
+- **Come si usa:** `LivingAir.apply(terra)` accende e `LivingAir.remove(terra)` spegne; i numeri di ogni terra stanno in `prototypes/aria-viva/terra/data/`. Per confrontare: `terra/scatta.sh`.
+- **Misurato:** letture in QHD da 135 a 56 milioni per fotogramma; errore medio della luce 0,8-2% contro il calcolo a 512 passi. Il tempo sulla scheda video (1-1,5 ms) è **stimato**, non misurato.
+- **Provato su:** Cedar Deep in cinque viste ed Eight Vales in una, in disegno software.
+- **Limiti:** scia e grana in movimento sopra il nostro limite; raggi deboli a mezzogiorno. D-026 e D-053 escludono la nebbia volumetrica: per accenderla nel gioco serve la decisione di Valerio.
+- **Dove sta:** `prototypes/aria-viva/` (stato in `STATO.md`), PR 732.
 
 ### Luce nelle stoffe
 - **Stato:** in prova, sul ramo [`claude/project-thread-djgbvp`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-djgbvp/tools/art/sheet_light), spenta. Pronti i primi sette pezzi.
