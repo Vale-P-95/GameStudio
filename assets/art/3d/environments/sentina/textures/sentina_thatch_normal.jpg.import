@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/sentina_thatch_normal.jpg-7d1f65838ab23be01ec
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

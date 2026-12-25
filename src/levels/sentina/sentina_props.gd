@@ -50,6 +50,12 @@ const LOOKS := {
 	"copper": ["iron_black", "iron_normal", 0.7, 0.3, Color(0.75, 1.5, 1.25)],
 	"stone_warm": ["ashlar", "ashlar_normal", 0.92, 0.0, Color(1.12, 1.04, 0.9)],
 	"oak_silver": ["wood", "wood_normal", 0.95, 0.0, Color(0.62, 0.76, 0.84)],
+	# The painted shields of plate 310.
+	"sotto_scudo_1": ["scudo_1", "", 0.8, 0.0, Color.WHITE],
+	"sotto_scudo_2": ["scudo_2", "", 0.8, 0.0, Color.WHITE],
+	"sotto_scudo_3": ["scudo_3", "", 0.8, 0.0, Color.WHITE],
+	"sotto_scudo_4": ["scudo_4", "", 0.8, 0.0, Color.WHITE],
+	"sotto_scudo_5": ["scudo_5", "", 0.8, 0.0, Color.WHITE],
 	"ivy": ["ivy", "", 1.0, 0.0, Color(0.95, 1.0, 0.9)],
 	"willow": ["willow", "", 1.0, 0.0, Color(0.92, 0.98, 0.95)],
 	"cattail": ["cattail", "", 1.0, 0.0, Color(0.85, 0.9, 0.85)],
@@ -142,8 +148,9 @@ static func material(look: String) -> Material:
 			paint.backlight = Color(0.35, 0.4, 0.22)
 		elif entry[0] != "":
 			paint.albedo_texture = load(PAINT % entry[0])
-			paint.normal_enabled = true
-			paint.normal_texture = load(PAINT % entry[1])
+			if entry[1] != "":
+				paint.normal_enabled = true
+				paint.normal_texture = load(PAINT % entry[1])
 		paint.roughness = entry[2]
 		paint.metallic = entry[3]
 		paint.albedo_color = entry[4]

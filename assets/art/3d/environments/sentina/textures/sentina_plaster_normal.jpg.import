@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/sentina_plaster_normal.jpg-b8fefeb1d8f2ef18b0
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -284,9 +284,6 @@ func _build_space(entry: Dictionary) -> void:
 		_slab(rect, high, high + WALL, "ceiling", false)
 	for side in SentinaLayout.SIDES:
 		_build_wall(entry, side, "wall_wet" if low < WET_BELOW else "wall")
-	if entry["name"] != "":
-		var at := rect.get_center()
-		_label(entry["name"], Vector3(at.x, low + 3.0, at.y))
 
 
 ## One wall of a space, just outside its footprint, with its doorways left open.

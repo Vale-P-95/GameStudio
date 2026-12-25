@@ -3,13 +3,12 @@ dipinti nelle cinque fasi, banco del pittore, finestre, camino franato. In Blend
 
 Uso:  python tools/blender/sentina_sala_di_sotto.py [uscita] [nomi...]
 Coordinate come in Godot (x, su, z), metri; a terra, sul filo del muro (fronte +z) per i pezzi a
-parete. Le superfici comuni sono solo nomi, vestiti nel gioco da SentinaProps. Gli scudi portano
-dentro il GLB la loro pittura (ritagliata dalla tavola 310), con nomi che SentinaProps non tocca.
+parete. Le superfici comuni sono solo nomi, vestiti nel gioco da SentinaProps. La pittura
+degli scudi (ritagliata dalla tavola 310) va in textures/sentina_scudo_N.jpg, vestita da SentinaProps.
 """
 import math
 import os
 import sys
-import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -56,7 +55,7 @@ def picture(stage):
             crop.paste(line, (int((HALF - full) * k), row))
         # Un filo più luminosa e viva: la sala è buia e il dipinto si deve leggere.
         crop = ImageEnhance.Brightness(ImageEnhance.Color(crop).enhance(1.12)).enhance(1.08)
-        path = os.path.join(tempfile.mkdtemp(), f"sotto_scudo_{stage}.jpg")
+        path = os.path.join(OUT, "textures", f"sentina_scudo_{stage}.jpg")
         crop.save(path, quality=90)
         _pictures[stage] = path
     return _pictures[stage]
@@ -120,7 +119,7 @@ class Painted(Model):
 def shield(m, stage, at=(0, 0, 0), basis=None, size=1.0, studs=True):
     """Scudo del casato: origine al centro, sul retro, fronte +z."""
     name = f"sotto_scudo_{stage}"
-    m.images[name] = picture(stage)
+    picture(stage)
     place = Matrix.Translation(Vector(at)) @ (basis or Matrix.Identity(3)).to_4x4()
     unit = TALL * size / (BOTTOM - TOP)
     rows = [y for y, _ in OUTLINE]
