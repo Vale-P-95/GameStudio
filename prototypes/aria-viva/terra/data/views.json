@@ -1,0 +1,14 @@
+{
+ "source": "Viste del confronto prima e dopo (docs/ricerche/aria-volume/04, punto 7). Le inquadrature si leggono dagli attrezzi del gioco, qui ci sono solo terra, nome e ora",
+ "lands": {
+  "cedar_deep": {"scene": "res://src/levels/cedar_deep/cedar_deep_world.tscn", "shots": "res://tools/godot/cedar_deep_shots.gd", "target_above_ground": true, "clock_preset": "cedar_noon"},
+  "eight_vales": {"scene": "res://src/levels/eight_vales/eight_vales_world.tscn", "shots": "res://tools/godot/eight_vales_shots.gd", "target_above_ground": false, "clock_preset": "vale_noon"}
+ },
+ "views": {
+  "gola": {"land": "cedar_deep", "shot": "gola", "hour": 11.0},
+  "gola_guado": {"land": "cedar_deep", "shot": "gola_guado", "hour": 12.5},
+  "gola_ponte": {"land": "eight_vales", "shot": "gola_ponte", "hour": 10.5}
+ },
+ "wait_frames": 40,
+ "far_m": 4000.0
+}

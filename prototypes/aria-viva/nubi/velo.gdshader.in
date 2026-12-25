@@ -1,0 +1,59 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Test pass: the far haze over what is drawn. With `bands` it paints distance bands to measure.
+shader_type spatial;
+render_mode unshaded, depth_draw_never, depth_test_disabled, cull_disabled, fog_disabled;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
+uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
+uniform sampler2D nubi_noise : filter_linear_mipmap, repeat_enable;
+uniform sampler2D nubi_map : filter_linear_mipmap, repeat_disable;
+uniform vec3 nubi_sun;
+uniform vec4 nubi_layer;
+uniform vec4 nubi_wind;
+uniform vec4 nubi_window;
+uniform vec4 nubi_shift;
+uniform vec4 far_low;
+uniform vec4 far_high;
+uniform vec3 far_low_ext;
+uniform vec3 far_high_ext;
+uniform vec3 far_low_albedo;
+uniform vec3 far_high_albedo;
+uniform vec3 far_sun;
+uniform vec3 far_sky;
+uniform vec2 far_clear;
+// Length of the rays that reach the sky (m).
+uniform float sky_reach = 900.0;
+uniform bool bands = false;
+//#NUBI
+//#LONTANO
+
+void vertex() {
+	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
+}
+
+void fragment() {
+	float depth = texture(depth_texture, SCREEN_UV).r;
+	vec4 view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depth, 1.0);
+	view.xyz /= view.w;
+	vec3 eye = INV_VIEW_MATRIX[3].xyz;
+	vec3 to_point = (INV_VIEW_MATRIX * vec4(view.xyz, 1.0)).xyz - eye;
+	float dist = length(to_point);
+	vec3 ray = to_point / dist;
+	bool is_sky = depth <= 0.000001;
+	if (is_sky) {
+		dist = sky_reach;
+	}
+	if (bands) {
+		vec3 code = vec3(1.0);
+		if (!is_sky) {
+			code = dist < 45.0 ? vec3(1.0, 0.0, 0.0) : dist < 240.0 ? vec3(0.0, 1.0, 0.0)
+					: dist < 385.0 ? vec3(0.0, 0.0, 1.0) : dist < 515.0 ? vec3(1.0, 1.0, 0.0)
+					: vec3(0.0, 1.0, 1.0);
+		}
+		ALBEDO = code;
+	} else {
+		// Here the whole ray is haze; a cell volume would take 0..FAR_END.
+		FarAir air = far_air(eye, ray, 0.0, dist);
+		ALBEDO = texture(screen_texture, SCREEN_UV).rgb * air.trans + air.light;
+	}
+}

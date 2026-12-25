@@ -1,0 +1,41 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// What stands between a point and the sun: clouds and things. Needs air_data and the samplers
+// `cloud_map` and `shadow_atlas`.
+
+float cloud_mean = -1.0;
+
+// The same as `sun_through` of nubi.glslinc in one read: the mean is read once a point and the
+// width of the penumbra picks the mip. `extra` widens it by the stretch of ray it stands for.
+float cloud_through(vec3 p, float extra) {
+	float climb = u.cloud.x - p.y;
+	float up = smoothstep(0.02, 0.1, u.sunward.y) * u.cloud.y;
+	if (climb <= 0.0 || up <= 0.0) {
+		return 1.0;
+	}
+	if (cloud_mean < 0.0) {
+		cloud_mean = textureLod(cloud_map, vec2(0.5), 16.0).r;
+	}
+	float slope = max(u.sunward.y, 0.1);
+	float away = climb / slope;
+	vec2 at = p.xz + u.sunward.xz * away;
+	vec2 uv = (at - u.cloud_shift.xy - u.cloud_window.xy) / u.cloud_window.z;
+	vec2 inside = min(uv, 1.0 - uv);
+	float radius = away * u.cloud.z / sqrt(slope) + extra;
+	// One read is a little sharper than their four: a wider mip makes up for it.
+	float lod = log2(max(1.35 * radius / u.cloud.w, 1.0));
+	float open = textureLod(cloud_map, uv, lod).r;
+	open = mix(cloud_mean, open, smoothstep(0.0, 0.06, min(inside.x, inside.y)));
+	return mix(1.0, open, up);
+}
+
+// Shadow of the scene from the engine's own atlas: 0 in shadow, 1 lit.
+float scene_lit(vec3 p) {
+	float z = dot(p - u.cam[3].xyz, -u.cam[2].xyz);
+	if (z >= u.splits.w) {
+		return 1.0;
+	}
+	int i = z < u.splits.x ? 0 : z < u.splits.y ? 1 : z < u.splits.z ? 2 : 3;
+	vec3 at = (u.shadow[i] * vec4(p, 1.0)).xyz;
+	float lit = at.z + 0.0004 >= textureLod(shadow_atlas, at.xy, 0.0).r ? 1.0 : 0.0;
+	return mix(lit, 1.0, smoothstep(0.85, 1.0, z / u.splits.w));
+}

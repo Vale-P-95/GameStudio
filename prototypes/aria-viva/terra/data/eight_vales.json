@@ -1,0 +1,35 @@
+{
+ "source": "Aria delle Eight Vales: tersa, con vapore alle cascate. Tinte dalle tavole misurate (docs/ricerche/aria-volume/04, punto 3); densità di partenza, da tarare a schermo. sigma in 1/m, quote e altezze in metri, tinte sRGB",
+ "clock_nodes": {"wind": "WindField", "rain": "RainWeather", "clock": "DayNightCycle"},
+ "off": {"nodes": ["Mist"], "engine_fog": true, "god_rays": true, "story_fog_end": 0.0},
+ "water": {
+  "pools": ["pool"],
+  "streams": [
+   {"key": "river", "width_m": 4.8}, {"key": "shelf_stream", "width_m": 4.6},
+   {"key": "outflow", "width_m": 4.6}, {"key": "brook", "width_m": 1.9}
+  ],
+  "stream_depth_m": 0.22
+ },
+ "wind": {"storm_gain": 0.8, "metres_per_second": 2.4, "in_forest": 0.6},
+ "air": {
+  "forward_g": 0.76, "back_g": -0.2, "back_share": 0.2,
+  "floor_y": 40.0,
+  "volume_length_m": 200.0
+ },
+ "keys": [
+  {"hour": 0.0,  "sigma": 0.0020, "height": 14.0, "far_sigma": 0.0009, "sun_tint": "#A0AED0", "shade_tint": "#4A5878", "sun_gain": 0.6, "shade_gain": 0.8},
+  {"hour": 5.0,  "sigma": 0.0045, "height": 12.0, "far_sigma": 0.0012, "sun_tint": "#D8BCB4", "shade_tint": "#7C86A8", "sun_gain": 0.8, "shade_gain": 0.9},
+  {"hour": 7.0,  "sigma": 0.0050, "height": 13.0, "far_sigma": 0.0012, "sun_tint": "#F0CFA8", "shade_tint": "#8E9AB4", "sun_gain": 1.0, "shade_gain": 1.0},
+  {"hour": 10.5, "sigma": 0.0024, "height": 20.0, "far_sigma": 0.0009, "sun_tint": "#D6D8DC", "shade_tint": "#94999F", "sun_gain": 1.0, "shade_gain": 1.0},
+  {"hour": 15.0, "sigma": 0.0018, "height": 24.0, "far_sigma": 0.0009, "sun_tint": "#DCD8D0", "shade_tint": "#949EAC", "sun_gain": 1.0, "shade_gain": 1.0},
+  {"hour": 18.0, "sigma": 0.0032, "height": 16.0, "far_sigma": 0.0011, "sun_tint": "#F0B484", "shade_tint": "#8C88B0", "sun_gain": 1.0, "shade_gain": 1.0},
+  {"hour": 20.5, "sigma": 0.0026, "height": 14.0, "far_sigma": 0.0010, "sun_tint": "#B8AEC4", "shade_tint": "#5A648A", "sun_gain": 0.7, "shade_gain": 0.8}
+ ],
+ "mist": {
+  "rises": [20.0, 5.5], "burns": [7.5, 10.0], "left_at_noon": 0.1,
+  "sigma": 0.025, "depth_m": 2.5,
+  "birth_per_hour": 0.45, "death_per_hour": 1.0, "over_water": 3.0
+ },
+ "flow": {"numbers": {"cool_depth": 5.0}, "warm_frames": 30, "warm_steps": 8, "body": [0.5, 1.8], "body_reach_m": 40.0},
+ "rain": {"sigma_gain": 2.2, "height_gain": 1.5, "sun_gain": 0.25, "grey": 0.6, "mist_floor": 0.4, "washes_mist": 0.5}
+}

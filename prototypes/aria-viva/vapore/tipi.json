@@ -1,0 +1,37 @@
+{
+	"pool_steam": {
+		"mass": 1.1, "start": [0.45, 0.35, 0.45], "spread": [0.42, 0.55, 0.42], "life": 6.5,
+		"fade_in": 0.5, "fade_out": 0.55, "rate": 2.4, "burst": 1,
+		"area": [1.3, 0.1, 0.9], "push": 0.35, "ring": 0.12, "jitter": 0.25,
+		"rise": 0.85, "rise_time": 5.0, "drag": 1.2, "wind": 0.45,
+		"floor": 0.1,
+		"tint": [0.97, 0.98, 1.0]
+	},
+	"fall_steam": {
+		"mass": 1.3, "start": [0.7, 0.5, 0.7], "spread": [0.9, 0.55, 0.9], "life": 5.0,
+		"fade_in": 0.35, "fade_out": 0.5, "rate": 5.0, "burst": 1,
+		"area": [1.6, 0.2, 0.7], "push": 1.6, "ring": 1.0, "jitter": 0.4,
+		"rise": 0.15, "rise_time": 2.0, "drag": 1.0, "wind": 0.6,
+		"floor": 0.2,
+		"tint": [0.97, 0.98, 1.0]
+	},
+	"low_smoke": {
+		"mass": 1.6, "start": [0.7, 0.3, 0.7], "spread": [0.75, 0.05, 0.75], "life": 11.0,
+		"fade_in": 1.2, "fade_out": 0.5, "rate": 1.3, "burst": 1,
+		"area": [0.6, 0.05, 0.6], "push": 0.05, "ring": 0.3, "jitter": 0.15,
+		"rise": 0.03, "rise_time": 6.0, "drag": 0.8, "wind": 0.35,
+		"floor": 0.35,
+		"tint": [0.8, 0.82, 0.87]
+	},
+	"landing_dust": {
+		"mass": 0.85, "start": [0.5, 0.28, 0.5], "spread": [0.75, 0.42, 0.75], "life": 3.6,
+		"fade_in": 0.06, "fade_out": 0.35, "rate": 0.0, "burst": 14,
+		"area": [0.25, 0.0, 0.25], "push": 0.75, "ring": 5.5, "jitter": 0.6,
+		"rise": 0.12, "rise_time": 1.0, "drag": 2.6, "wind": 0.5,
+		"floor": 0.3,
+		"tint": [0.86, 0.74, 0.58]
+	},
+	"room_dust": {
+		"density": 0.11, "veils": 0.95, "tint": [1.0, 0.92, 0.8]
+	}
+}

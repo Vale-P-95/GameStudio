@@ -1,0 +1,23 @@
+{
+ "source": "Regole per leggere suolo e ostacoli di una terra. Misure in metri. Valori di partenza, da tarare guardando 'quote_*.png'",
+ "near": {"cells": 256, "cell_m": 2.0, "step_cells": 8},
+ "far": {"cells": 256, "cell_m": 8.0, "step_cells": 8},
+ "collect_ms_per_frame": 3.0,
+ "collision_layer": 1,
+ "obstacles": {
+  "min_height_m": 0.8,
+  "min_side_m": 1.5,
+  "clearance_m": 1.8,
+  "closed_share": 0.7
+ },
+ "trees": {
+  "trunk_aspect": 1.5,
+  "crown_per_trunk": 6.0,
+  "crown_min_m": 2.0,
+  "crown_max_m": 9.0,
+  "soft_kinds": ["*bamboo*", "*maple*", "*pine*", "*shrub*", "*fern*", "*bush*", "*undergrowth*", "*irises*", "*plume*"],
+  "soft_rough_per_m": 0.25
+ },
+ "rough_full_per_m": 0.5,
+ "drag_per_rough": 0.6
+}

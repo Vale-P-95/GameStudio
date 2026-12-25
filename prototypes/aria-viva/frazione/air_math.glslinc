@@ -1,0 +1,52 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Closed forms of the air. Plain GLSL text: no #version, no layout, no bindings.
+// Density: two exponential layers, sigma(y) = s.x*exp(-b.x*(y - y_ref)) + s.y*exp(-b.y*(y - y_ref)).
+// `layers` = vec4(s1, b1, s2, b2) with s in 1/m and b (1 / scale height) > 0 in 1/m.
+// `o` is the ray origin with y measured from y_ref, `dy` the y of the unit direction.
+
+// (1 - exp(-x)) / x, by series where the subtraction would lose the digits.
+float air_expm1_over(float x) {
+	return abs(x) < 0.02 ? 1.0 - x * 0.5 + x * x / 6.0 : (1.0 - exp(-x)) / x;
+}
+
+// Density of each layer at height h above y_ref. The clamp only stops overflow far below ground.
+vec2 air_layers(vec4 layers, float h) {
+	return layers.xz * exp(clamp(-layers.yw * h, -80.0, 12.0));
+}
+
+// Optical depth from the origin over t metres.
+float air_tau(vec4 layers, float oh, float dy, float t) {
+	vec2 a = air_layers(layers, oh);
+	vec2 k = layers.yw * dy;
+	return a.x * t * air_expm1_over(max(k.x * t, -60.0))
+			+ a.y * t * air_expm1_over(max(k.y * t, -60.0));
+}
+
+// Distance at which the optical depth reaches `goal` (0 <= goal <= air_tau(..., t_max)).
+// Newton: tau is concave going up (start at 0) and convex going down (start at t_max),
+// so both walks approach from one side and never leave [0, t_max].
+float air_distance(vec4 layers, float oh, float dy, float goal, float t_max) {
+	float t = dy >= 0.0 ? 0.0 : t_max;
+	for (int i = 0; i < 7; i++) {
+		vec2 here = air_layers(layers, oh + dy * t);
+		float slope = max(here.x + here.y, 1e-7);
+		t = clamp(t - (air_tau(layers, oh, dy, t) - goal) / slope, 0.0, t_max);
+	}
+	return t;
+}
+
+// Part of the sun left after crossing the air above height h (flat layers, sine of sun height).
+float air_sun_left(vec4 layers, float h, float sin_sun) {
+	vec2 a = air_layers(layers, h);
+	return exp(-min((a.x / layers.y + a.y / layers.w) / max(sin_sun, 0.08), 20.0));
+}
+
+// Henyey-Greenstein, integral 1 over the sphere; mu = 1 looks into the sun.
+float air_hg(float mu, float g) {
+	float d = max(1.0 + g * g - 2.0 * g * mu, 1e-4);
+	return (1.0 - g * g) / (12.566370614 * d * sqrt(d));
+}
+
+float air_phase(float mu, float g_front, float g_back, float back_weight) {
+	return mix(air_hg(mu, g_front), air_hg(mu, g_back), back_weight);
+}

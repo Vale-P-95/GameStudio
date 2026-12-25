@@ -1,0 +1,15 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Lays the finished air over the picture (linear light, before the film curve); keeps the bare scene.
+#version 450
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0, rgba16f) uniform restrict image2D picture;
+layout(set = 0, binding = 1, rgba32f) uniform restrict readonly image2D air;
+layout(set = 0, binding = 2, rgba32f) uniform restrict writeonly image2D bare;
+void main() {
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(at, imageSize(picture)))) return;
+	vec4 was = imageLoad(picture, at);
+	vec4 a = imageLoad(air, at);
+	imageStore(bare, at, was);
+	imageStore(picture, at, vec4(was.rgb * a.a + a.rgb, was.a));
+}

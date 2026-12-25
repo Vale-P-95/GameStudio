@@ -1,0 +1,107 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Haze of the distance: two layers thinning with height, colour-dependent, lit by the sun
+// through the clouds and by the sky. Pure GLSL (also valid in a .gdshader).
+// Include AFTER nubi.glslinc. The host declares or #defines:
+//   vec4 far_low, far_high   x base height (m), y scale height (m), z extinction at the base (1/m)
+//   vec3 far_low_ext, far_high_ext        extinction per channel (times z above)
+//   vec3 far_low_albedo, far_high_albedo  share of the extinction that is scattered
+//   vec3 far_sun             sun irradiance as it arrives (linear; Godot colour * energy * PI;
+//                            the air's own dimming of the sun is already in that colour)
+//   vec3 far_sky             light of the sky on the air (radiance, linear)
+//   vec2 far_clear           distance from the eye (m) where the haze starts and where it is
+//                            full: the near ground keeps its blacks (the game's depth fog
+//                            does the same). (0, 0.001) turns it off.
+//
+// Segments of the ray (2 cloud reads of 1 or 4 taps each). The depth of each segment is exact.
+#ifndef FAR_STEPS
+#define FAR_STEPS 12
+#endif
+// The cell volume ends at FAR_END; its local air fades out from FAR_BLEND.
+const float FAR_BLEND = 120.0;
+const float FAR_END = 160.0;
+
+struct FarAir {
+	vec3 light;
+	vec3 trans;
+};
+
+// (1 - exp(-x)) / x for x >= 0.
+float far_expm(float x) {
+	return x < 1e-2 ? 1.0 - x * 0.5 + x * x / 6.0 : (1.0 - exp(-x)) / x;
+}
+
+// Density of one layer at height y.
+float far_density(vec4 layer, float y) {
+	return layer.z * exp(min((layer.x - y) / layer.y, 20.0));
+}
+
+// Exact depth of one layer along `len` metres from height ya to height yb. Written from the
+// denser end, so x is never negative and nothing can overflow (rays up, down or level).
+float far_depth(vec4 layer, float ya, float yb, float len) {
+	return far_density(layer, min(ya, yb)) * len * far_expm(abs(yb - ya) / layer.y);
+}
+
+// Two lobes: forward (gold toward the sun) and a little backward. Integrates to 1.
+float far_hg(float mu, float g) {
+	float d = 1.0 + g * g - 2.0 * g * mu;
+	return 0.0795774715 * (1.0 - g * g) / (d * sqrt(d));
+}
+
+float far_phase(float mu) {
+	return mix(far_hg(mu, 0.62), far_hg(mu, -0.2), 0.3);
+}
+
+// Share of the haze present at distance t from the eye.
+float far_ramp(float t) {
+	return smoothstep(far_clear.x, far_clear.y, t);
+}
+
+// Weight of the volume's LOCAL air at distance t (1 near, 0 from FAR_END on). The volume uses
+//   sigma = haze(p) + far_near_weight(t) * local(p)
+//   seen  = mix(1.0, scene_shadow(p), far_near_weight(t)),  times sun_through(p)
+// so at FAR_END it holds exactly this medium: value and slope go on with no step.
+float far_near_weight(float t) {
+	return 1.0 - smoothstep(FAR_BLEND, FAR_END, t);
+}
+
+// Air between distances t0 and t1 of the ray ro + rd * t (rd unit). Compose with
+//   colour = near.light + near.trans * (far.light + far.trans * surface)
+FarAir far_air(vec3 ro, vec3 rd, float t0, float t1) {
+	FarAir air;
+	air.light = vec3(0.0);
+	air.trans = vec3(1.0);
+	float span = max(t1 - t0, 0.0);
+	if (span <= 0.0) {
+		return air;
+	}
+	float phase = far_phase(dot(rd, nubi_sun));
+	// How fast the point where the sun ray meets the clouds runs along the view ray.
+	float run = length(rd.xz - nubi_sun.xz / max(nubi_sun.y, 0.1) * rd.y);
+	float ta = t0;
+	for (int i = 1; i <= FAR_STEPS; i++) {
+		float u = float(i) / float(FAR_STEPS);
+		float tb = t0 + span * u * sqrt(u);
+		float len = tb - ta;
+		float ya = ro.y + rd.y * ta;
+		float yb = ro.y + rd.y * tb;
+		// Two-point Gauss mean of the ramp over the segment.
+		float ramp = 0.5 * (far_ramp(ta + len * 0.2113) + far_ramp(ta + len * 0.7887));
+		float low = far_depth(far_low, ya, yb, len) * ramp;
+		float high = far_depth(far_high, ya, yb, len) * ramp;
+		vec3 ext = low * far_low_ext + high * far_high_ext;
+		vec3 sca = low * far_low_ext * far_low_albedo + high * far_high_ext * far_high_albedo;
+		// The column of air under a cloud is dark: two points of the segment, each wide
+		// as a quarter of what the segment sweeps on the cloud layer.
+		float wide = run * len * 0.25;
+		float seen = 0.5 * (nubi_through_wide(ro + rd * (ta + len * 0.25), wide)
+				+ nubi_through_wide(ro + rd * (ta + len * 0.75), wide));
+		vec3 source = far_sun * phase * seen + far_sky;
+		vec3 step_trans = exp(-ext);
+		// sca * (1 - exp(-ext)) / ext, safe for ext near 0.
+		vec3 share = vec3(far_expm(ext.r), far_expm(ext.g), far_expm(ext.b));
+		air.light += air.trans * sca * share * source;
+		air.trans *= step_trans;
+		ta = tb;
+	}
+	return air;
+}

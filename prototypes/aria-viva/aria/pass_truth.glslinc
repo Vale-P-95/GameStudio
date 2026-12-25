@@ -1,0 +1,57 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// The judge: STEPS steps along every full pixel, colour by colour, nothing shared with the fast way
+// but what the air is made of at a point. No closed form, no spans, no history.
+layout(rgba16f, set = 0, binding = 5) uniform restrict image2D color;
+layout(rgba32f, set = 0, binding = 6) uniform restrict writeonly image2D capture;
+
+float ramp(vec4 layer, float t) {
+	return clamp((t - layer.z) / max(layer.w - layer.z, 0.01), 0.0, 1.0);
+}
+
+void main() {
+	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pixel, imageSize(color)))) {
+		return;
+	}
+	vec3 v = view_ray((vec2(pixel) + 0.5) / u.sizes.xy, u.lens.xy);
+	float end = ray_distance(texelFetch(depth_map, pixel, 0).r, length(v));
+	vec3 dir = normalize(mat3(u.cam) * v);
+	vec3 eye = u.cam[3].xyz;
+	float mu = dot(dir, u.sunward.xyz);
+	vec3 lit = air_lit(mu);
+	vec3 fog_sunny = fog_lit(mu);
+	vec3 light = vec3(0.0);
+	vec3 tau = vec3(0.0);
+	float before = 0.0;
+	for (int i = 0; i < STEPS; i++) {
+		float after = end * pow(float(i + 1) / float(STEPS), 2.0);
+		float t = 0.5 * (before + after);
+		vec3 p = eye + dir * t;
+		vec2 here = air_layers(vec4(u.low.xy, u.high.xy), p.y - u.low_ext.w);
+		here *= vec2(ramp(u.low, t), ramp(u.high, t));
+		float fade = clamp(u.high_albedo.w / (after - before), 0.0, 1.0);
+		here.x *= 1.0 + u.low_albedo.w * fade * air_noise(p);
+		vec3 fog = u.fog_lobes.w > 0.5 && t < u.fog_sun.w ? fog_at(p) : vec3(0.0);
+		vec3 left;
+		vec4 own = puff_air(p, left);
+		vec3 sigma_low = here.x * u.low_ext.rgb;
+		vec3 sigma_high = here.y * u.high_ext.rgb;
+		vec3 x = (sigma_low + sigma_high + fog.x + own.a) * (after - before);
+		if (x.r + x.g + x.b > 1e-7) {
+			float open = scene_lit(p) * cloud_through(p, 0.0) * sun_left(p.y);
+			vec3 send = (sigma_low * u.low_albedo.rgb + sigma_high * u.high_albedo.rgb)
+					* mix(u.shade.rgb, lit, open);
+			send += fog.x * (fog_sunny * fog.y * open + u.fog_sky.rgb * fog.z);
+			send += own.a * own.rgb * (fog_sunny * left.x * open + u.fog_sky.rgb * left.z
+					+ u.fog_sun.rgb * 0.0795775 * left.y * open);
+			vec3 share = vec3(air_expm1_over(x.r), air_expm1_over(x.g), air_expm1_over(x.b));
+			light += exp(-tau) * share * (after - before) * send;
+			tau += x;
+		}
+		before = after;
+	}
+	vec3 through = exp(-tau);
+	vec4 old = imageLoad(color, pixel);
+	imageStore(capture, pixel, vec4(light, (through.r + through.g + through.b) / 3.0));
+	imageStore(color, pixel, vec4(old.rgb * through + light, old.a));
+}

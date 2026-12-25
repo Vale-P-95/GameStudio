@@ -1,0 +1,14 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pass 1: this frame's estimate of the sun visibility of every cell.
+layout(set = 0, binding = 2, r16f) uniform restrict writeonly image3D raw_vis;
+
+void main() {
+	ivec3 at = ivec3(gl_GlobalInvocationID);
+	ivec3 size = imageSize(raw_vis);
+	if (any(greaterThanEqual(at, size))) return;
+	vec3 v = air_cell_view((vec3(at) + 0.5) / vec3(size), size);
+	bool known = f.counts.z > 0.5 && air_inside(air_hist_unit((f.to_hist * vec4(v, 1.0)).xyz));
+	// Newly uncovered cells have nothing to average with: they get many more samples.
+	int count = int(known ? f.counts.x : f.counts.y);
+	imageStore(raw_vis, at, vec4(air_cell_visibility(at, size, count)));
+}

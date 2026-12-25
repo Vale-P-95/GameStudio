@@ -1,0 +1,151 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Checks of the real vapore.glslinc. Goes after it; prova.gd sets MODE and reads `o.v`.
+layout(local_size_x = 8) in;
+layout(set = 0, binding = 0, std430) restrict writeonly buffer Out {
+	float v[];
+} o;
+
+float rnd(float n) {
+	return fract(sin(n * 91.3458 + 3.1) * 47453.5453);
+}
+
+vec3 rnd3(float n) {
+	return vec3(rnd(n), rnd(n + 0.37), rnd(n + 0.71));
+}
+
+void main() {
+	int id = int(gl_GlobalInvocationID.x);
+	float seed = float(id);
+	uint n = uint(local_data.grid_lo.w);
+#if MODE == 0
+	// Mass: one row of a N^3 lattice around puff 0, with the curls on.
+	const int N = 144;
+	ivec2 row = ivec2(id % N, id / N);
+	float sum = 0.0;
+	LocalPuff p = local_data.puff[0];
+	float r = local_radius(p) * (local_is_room(p) ? 0.6 : 1.0);
+	float cell = 2.0 * r / float(N);
+	for (int i = 0; i < N; i++) {
+		vec3 at = (vec3(float(i), row) + 0.5) * cell - r;
+		vec3 q;
+		sum += row.y < N ? local_density(p, at + p.place.xyz, local_curl(at + p.place.xyz), q) : 0.0;
+	}
+	o.v[id] = sum * cell * cell * cell;
+#elif MODE == 1
+	// Closed form along a ray against 4000 steps, on a random piece of it, from near and far.
+	LocalPuff p = local_data.puff[id % int(n)];
+	float r = length(vec3(1.0 / length(p.rx.xyz), 1.0 / length(p.ry.xyz), 1.0 / length(p.rz.xyz)));
+	vec3 goal = p.place.xyz + (rnd3(seed) - 0.5) * r;
+	vec3 dir = normalize(rnd3(seed + 0.11) - 0.5);
+	float away = id % 3 == 0 ? 0.0 : r * exp2(rnd(seed + 0.5) * 6.0);
+	vec3 eye = goal - dir * away;
+	float t0 = max(away - r * rnd(seed + 0.2) * 1.5, 0.0);
+	float t1 = away + r * rnd(seed + 0.3) * 1.5;
+	const int S = 4000;
+	float sum = 0.0;
+	float some = 0.0;
+	float dt = (t1 - t0) / float(S);
+	vec3 q = local_turn(p, eye + dir * t0 - p.place.xyz);
+	vec3 d = local_turn(p, dir) * dt;
+	for (int i = 0; i < S; i++) {
+		vec3 at = q + d * (float(i) + 0.5);
+		float u = max(1.0 - dot(at, at), 0.0);
+		some += local_is_room(p) ? (all(lessThan(abs(at), vec3(1.0))) ? 1.0 : 0.0) : u * u;
+		if (i % 64 == 63 || i == S - 1) {  // sums in two levels keep the digits
+			sum += some;
+			some = 0.0;
+		}
+	}
+	o.v[id * 2] = local_depth(p, local_turn(p, eye - p.place.xyz), local_turn(p, dir), t0, t1) / (p.place.w * r);
+	o.v[id * 2 + 1] = sum * dt / r;
+#elif MODE == 2
+	// Grid against every puff, bit for bit; the same with the shading puffs.
+	vec3 size = vec3(LOCAL_GRID) / local_data.grid_rate.xyz;
+	vec3 at = local_data.grid_lo.xyz + size * (rnd3(seed) * 1.04 - 0.02);
+	if (id % 2 == 0) {
+		LocalPuff p = local_data.puff[id % int(max(n, 1u))];
+		at = p.place.xyz + (rnd3(seed) - 0.5) / vec3(length(p.rx.xyz), length(p.ry.xyz), length(p.rz.xyz));
+	}
+	uvec4 mask = local_cell_mask(at);
+	vec4 a = local_air(at);
+	vec4 b = local_air_of(at, local_all());
+	vec3 sun_a;
+	vec3 sun_b;
+	vec4 c = local_lit(at, sun_a);
+	vec4 e = local_lit_of(at, local_all(), sun_b);
+	bool wrong = any(notEqual(a, b)) || b.a > 0.0 && (any(notEqual(c, e)) || sun_a != sun_b);
+	o.v[id * 4] = wrong ? 1.0 : 0.0;
+	o.v[id * 4 + 1] = b.a;
+	o.v[id * 4 + 2] = float(bitCount(mask.x) + bitCount(mask.y));
+	o.v[id * 4 + 3] = float(bitCount(mask.z) + bitCount(mask.w));
+#elif MODE == 3
+	// Tile of the screen and occupied piece of the ray: nothing may be left out of them.
+	vec3 size = vec3(LOCAL_GRID) / local_data.grid_rate.xyz;
+	vec3 eye = local_data.grid_lo.xyz + size * (rnd3(floor(seed / 8.0)) * 3.0 - 1.0);
+	vec3 axis = normalize(rnd3(floor(seed / 8.0) + 0.4) - 0.5);
+	vec3 dir = normalize(axis + 0.05 * normalize(rnd3(seed + 0.9) - 0.5));
+	uvec2 tile = local_cone(eye, axis, cos(0.0501));
+	vec2 all_span;
+	vec2 span;
+	float far = length(size) * 2.0;
+	uvec2 brute = local_span(eye, dir, far, local_all(), all_span);
+	uvec2 found = local_span(eye, dir, far, tile, span);
+	float missed = any(notEqual(brute, found)) || span != all_span ? 1.0 : 0.0;
+	const int S = 600;
+	for (int i = 0; i < S; i++) {
+		float t = far * (float(i) + 0.5) / float(S);
+		float s = local_air(eye + dir * t).a;
+		if (s > 0.0 && (t < span.x || t > span.y)) {
+			missed = 2.0;
+		}
+	}
+	o.v[id * 4] = missed;
+	o.v[id * 4 + 1] = span.x < span.y ? (span.y - span.x) / far : 0.0;
+	o.v[id * 4 + 2] = float(bitCount(tile.x) + bitCount(tile.y));
+	o.v[id * 4 + 3] = float(bitCount(found.x) + bitCount(found.y));
+#elif MODE == 4
+	// Few steps in the occupied piece against 3000 over the whole ray.
+	LocalPuff p = local_data.puff[id % int(n)];
+	vec3 dir = normalize(vec3(rnd(seed) - 0.5, -0.4 * rnd(seed + 0.3), rnd(seed + 0.6) - 0.5));
+	vec3 eye = p.place.xyz - dir * 18.0 + 1.2 * (rnd3(seed + 0.8) - 0.5);
+	float far = 40.0;
+	const int S = 3000;
+	float through = 1.0;
+	float light = 0.0;
+	for (int i = 0; i < S; i++) {
+		vec3 at = eye + dir * far * (float(i) + 0.5) / float(S);
+		vec3 own;
+		vec4 air = local_lit(at, own);
+		float kept = exp(-air.a * far / float(S));
+		light += through * (1.0 - kept) * (own.x * 0.1 * LOCAL_SUN_SEEN(at, 0.0) + 0.3 * own.z);
+		through *= kept;
+	}
+	o.v[id * 4] = light;
+	o.v[id * 4 + 1] = through;
+	float middle;
+	vec4 one = local_march(eye, dir, far, local_all(), STEPS, rnd(seed + 0.7), vec3(1.0), 0.1, vec3(0.3), middle);
+	vec2 mean = vec2(0.0);
+	for (int i = 0; i < 16; i++) {
+		vec4 m = local_march(eye, dir, far, local_all(), STEPS, (float(i) + 0.5) / 16.0, vec3(1.0), 0.1,
+				vec3(0.3), middle);
+		mean += vec2(m.g / max(local_tint(p).g, 0.01), m.a) / 16.0;
+	}
+	o.v[id * 4 + 2] = one.a;
+	o.v[id * 4 + 3] = mean.y;
+#elif MODE == 5
+	// Bad places and directions: nothing may come out as NaN, infinite or negative.
+	LocalPuff p = local_data.puff[id % int(max(n, 1u))];
+	vec3 at = id % 5 == 0 ? p.place.xyz : (rnd3(seed) - 0.5) * pow(10.0, float(id % 7));
+	vec3 dir = vec3(id % 3 == 0, id % 3 == 1, id % 3 == 2);
+	vec2 span;
+	uvec2 found = local_span(at, dir, id % 4 == 0 ? 0.0 : 1e5, local_all(), span);
+	vec3 sun;
+	float middle;
+	vec4 air = local_lit(at, sun);
+	vec4 seen = local_march(at, dir, 50.0, found, 8, 0.0, vec3(1.0), 0.1, vec3(1.0), middle);
+	vec4 bad = air + seen + sun.x + sun.y + sun.z + middle;
+	bool ok = !any(isnan(bad)) && !any(isinf(bad)) && all(greaterThanEqual(air, vec4(0.0)))
+			&& all(greaterThanEqual(seen, vec4(0.0))) && seen.a <= 1.0;
+	o.v[id] = ok ? 0.0 : 1.0;
+#endif
+}

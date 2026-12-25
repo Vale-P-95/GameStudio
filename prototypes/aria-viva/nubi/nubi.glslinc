@@ -1,0 +1,92 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Painted clouds as one field on a flat layer, and the sun they let through to any point.
+// Pure GLSL (also valid inside a .gdshader): no #version, no layout.
+//
+// The host declares (uniforms) or #defines, before this file:
+//   sampler2D nubi_noise   the sky's noise (512, simplex, 4 octaves, seed 11), mipmaps, repeat
+//   sampler2D nubi_map     R8, transmission on the cloud layer, mipmaps, clamp (not needed
+//                          when NUBI_NO_MAP is defined, as in the bake pass)
+//   vec3 nubi_sun          unit vector toward the sun
+//   vec4 nubi_layer        x layer height (m), y metres per noise repeat, z coverage 0..1,
+//                          w vertical optical depth of a full cloud
+//   vec4 nubi_wind         xy wind direction on the ground (unit), z weather seconds,
+//                          w penumbra (radius per metre of distance from the cloud)
+//   vec4 nubi_window       xy map origin (x, z) on the layer, z side (m), w texels per side
+//   vec4 nubi_shift        xy metres the clouds moved since the bake, zw the sky's cloud_place
+//
+// Constants of storybook_sky.gdshader.
+const float NUBI_SPEED = 0.0063;
+const float NUBI_SOFT = 0.18;
+const float NUBI_BRUSH = 0.6;
+
+// The body of `cloud_density` of the painted sky, with an explicit mip level (`lod` is for
+// the first lookup; the finer ones add their own scale). lod <= -3 gives the sky's own
+// full-size reads.
+float nubi_sky_density(vec2 uv, vec2 wind, float t, float lod) {
+	vec2 drift = wind * NUBI_SPEED * t;
+	uv += nubi_shift.zw;
+	float a = textureLod(nubi_noise, uv - drift, lod).r;
+	float b = textureLod(nubi_noise, uv * 2.3 - drift * 1.7 + vec2(0.37, 0.11), lod + 1.2).r;
+	vec2 local = vec2(dot(uv - drift, wind), dot(uv - drift, vec2(-wind.y, wind.x)));
+	float stroke = textureLod(
+			nubi_noise, local * vec2(1.6, 7.0) + vec2(b, a) * 0.35, lod + 1.8).r;
+	float n = a * 0.68 + b * 0.32 + (stroke - 0.5) * 0.3 * NUBI_BRUSH;
+	float edge = 1.0 - nubi_layer.z;
+	return smoothstep(edge - NUBI_SOFT, edge + NUBI_SOFT, n);
+}
+
+// Cloud 0..1 at the point `at` (x, z) of the layer. The sky shader calls this with the point
+// where the view ray meets the layer, so sky, ground and air read one drawing.
+float nubi_density(vec2 at, float lod) {
+	return nubi_sky_density(at / nubi_layer.y, nubi_wind.xy, nubi_wind.z, lod);
+}
+
+// Sun left after crossing the layer at `at` (Beer). Longer path with a lower sun, at most x2.5.
+float nubi_beer(vec2 at, float lod) {
+	float path = min(1.0 / max(nubi_sun.y, 0.1), 2.5);
+	return exp(-nubi_layer.w * path * nubi_density(at, lod));
+}
+
+#ifndef NUBI_NO_MAP
+// Map read at a point of the layer; toward the borders it turns into the mean of the map.
+float nubi_read(vec2 at, float lod) {
+	vec2 uv = (at - nubi_shift.xy - nubi_window.xy) / nubi_window.z;
+	vec2 inside = min(uv, 1.0 - uv);
+	float near_edge = smoothstep(0.0, 0.06, min(inside.x, inside.y));
+	float mean = textureLod(nubi_map, vec2(0.5), 16.0).r;
+	return mix(mean, textureLod(nubi_map, uv, lod).r, near_edge);
+}
+
+// Sun through the clouds over a footprint of `radius` metres around `at`: 1 or 4 reads
+// (plus the mean, a constant that a compute host may hoist).
+float nubi_soft(vec2 at, float radius) {
+	float texel = nubi_window.z / nubi_window.w;
+	if (radius <= texel) {
+		return nubi_read(at, 0.0);
+	}
+	float lod = log2(radius / texel);
+	float h = radius * 0.5;
+	return 0.25 * (nubi_read(at + vec2(h, h * 0.4), lod) + nubi_read(at + vec2(-h * 0.4, h), lod)
+			+ nubi_read(at + vec2(-h, -h * 0.4), lod) + nubi_read(at + vec2(h * 0.4, -h), lod));
+}
+
+// The same for a point p, widened by `extra` metres (a stretch of ray that is averaged).
+float nubi_through_wide(vec3 p, float extra) {
+	float climb = nubi_layer.x - p.y;
+	float up = smoothstep(0.02, 0.1, nubi_sun.y);
+	if (climb <= 0.0 || up <= 0.0) {
+		return 1.0;
+	}
+	float slope = max(nubi_sun.y, 0.1);
+	float away = climb / slope;
+	vec2 at = p.xz + nubi_sun.xz * away;
+	// The penumbra grows with the distance from the cloud; a low sun stretches its footprint.
+	float radius = away * nubi_wind.w / sqrt(slope) + extra;
+	return mix(1.0, nubi_soft(at, radius), up);
+}
+
+// Sun that passes the clouds and reaches p (air or ground), 0..1.
+float sun_through(vec3 p) {
+	return nubi_through_wide(p, 0.0);
+}
+#endif

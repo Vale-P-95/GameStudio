@@ -1,0 +1,57 @@
+// Haze that thins with height and still mist on the real ground of a land (see land_fill.gd).
+// Set 1: 0 ground and top (RG32F, m), 1 marks (RGBA8, blue = water), 2 numbers.
+layout(set = 1, binding = 0) uniform sampler2D land_heights;
+layout(set = 1, binding = 1) uniform sampler2D land_marks;
+layout(set = 1, binding = 2, std430) restrict readonly buffer LandFill {
+	vec4 window; // corner x, corner z, side (m)
+	vec4 haze; // extinction at the floor (1/m), scale height (m), floor (m)
+	vec4 mist; // extinction (1/m), depth (m), gain over water
+	vec4 flow_near; // windows of HeavyAir: lowest x, lowest z, side, reference height
+	vec4 flow_far;
+	vec4 wind; // x, z (m/s), time (s)
+	vec4 flow_wake;
+}
+land;
+
+#ifdef LAND_FLOW
+layout(set = 1, binding = 3) uniform sampler2D flow_near;
+layout(set = 1, binding = 4) uniform sampler2D flow_far;
+layout(set = 1, binding = 5) uniform sampler2D flow_near_ground;
+layout(set = 1, binding = 6) uniform sampler2D flow_far_ground;
+layout(set = 1, binding = 7) uniform sampler3D flow_noise;
+layout(set = 1, binding = 8) uniform sampler2D flow_wake;
+#define HEAVY_NEAR flow_near
+#define HEAVY_FAR flow_far
+#define HEAVY_NEAR_GROUND flow_near_ground
+#define HEAVY_FAR_GROUND flow_far_ground
+#define HEAVY_NOISE flow_noise
+#define HEAVY_WAKE flow_wake
+#define HEAVY_NEAR_WINDOW land.flow_near
+#define HEAVY_FAR_WINDOW land.flow_far
+#define HEAVY_WAKE_WINDOW land.flow_wake
+#define HEAVY_WIND land.wind.xy
+#define HEAVY_TIME land.wind.z
+// Its function keeps its body and takes another name: ours adds the haze to it.
+#define heavy_sigma flowing_sigma
+//FLOW
+#undef heavy_sigma
+#endif
+
+float heavy_sigma(vec3 p) {
+	float sigma = land.haze.x * exp(-max(p.y - land.haze.z, 0.0) / land.haze.y);
+	vec2 uv = (p.xz - land.window.xy) / land.window.z;
+	vec2 rim = min(uv, 1.0 - uv);
+	float known = smoothstep(0.0, 0.08, min(rim.x, rim.y));
+	if (known > 0.0 && land.mist.x > 0.0) {
+		float above = p.y - textureLod(land_heights, uv, 0.0).r;
+		float gain = mix(1.0, land.mist.z, textureLod(land_marks, uv, 0.0).b);
+		// Full on the ground, gone at its depth: a cell bigger than the layer keeps its mean.
+		float depth = max(land.mist.y, air_cell);
+		sigma += land.mist.x * land.mist.y / depth * gain * known
+				* (1.0 - smoothstep(0.0, depth, above));
+	}
+#ifdef LAND_FLOW
+	sigma += flowing_sigma(p);
+#endif
+	return sigma;
+}

@@ -1,0 +1,168 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// The cold fog that flows, for whoever draws the air. Paste it into your own shader.
+//
+// Before pasting, define (names of your own bindings and constants):
+//   HEAVY_NEAR, HEAVY_FAR                 sampler2D, linear, REPEAT: HeavyAir.near_map / far_map
+//   HEAVY_NEAR_GROUND, HEAVY_FAR_GROUND   sampler2D, linear, REPEAT: near_ground / far_ground
+//   HEAVY_WAKE                            sampler2D, linear, REPEAT: HeavyAir.wake_map
+//   HEAVY_NOISE                           sampler3D, linear, REPEAT: HeavyAir.noise_map
+//   HEAVY_NEAR_WINDOW, HEAVY_FAR_WINDOW   vec4 (lowest x, lowest z, side, ref) from windows()
+//   HEAVY_WAKE_WINDOW                     vec4 (lowest x, lowest z, side, -)
+//   HEAVY_WIND                            vec2, m/s       HEAVY_TIME  float, s
+//
+// float heavy_sigma(vec3 p)               extinction per metre at p
+// HeavyColumn heavy_column(vec2 xz)       everything that does not depend on height: keep it when
+//                                         several points share a column
+// float heavy_sigma_in(HeavyColumn c, vec3 p)
+// vec2  heavy_sigma_depth(HeavyColumn c, vec3 p)   x = the same, y = optical depth above p under
+//                                         its own lump: lumps shade each other, no extra reads
+// float heavy_above(HeavyColumn c, float y)              optical depth from y straight up
+// float heavy_between(HeavyColumn c, float y0, float y1) optical depth between two heights
+// float heavy_sun_depth(HeavyColumn c, float y, float sun_y)  toward the sun, sun_y = sine of height
+
+#ifndef HEAVY_PERIOD
+#define HEAVY_PERIOD 9.0 // s before a copy of the detail starts again
+#endif
+// Light stopped by a layer that has all its water: thin film, more for each metre, at most (1/m).
+// They are water_* x extinction of HeavyAirSettings: define them if you change those.
+#ifndef HEAVY_FULL
+#define HEAVY_FULL vec3(0.0085, 0.00765, 0.068)
+#endif
+#define HEAVY_LUMP 26.0 // m before the detail repeats (four lumps)
+#define HEAVY_TURN 43.0 // m before the turning field repeats
+
+struct HeavyColumn {
+	float ground; // m
+	float thick; // m, 0 where there is no fog
+	float density; // mean extinction of the column, 1/m
+	vec2 flow; // m/s
+	vec4 wake;
+};
+
+float heavy_inside(vec2 xz, vec4 window, float rim) {
+	vec2 near = min(xz - window.xy, window.xy + window.z - xz);
+	return smoothstep(0.0, rim, min(near.x, near.y) - rim * 0.25);
+}
+
+HeavyColumn heavy_column(vec2 xz) {
+	float near = heavy_inside(xz, HEAVY_NEAR_WINDOW, 24.0);
+	vec4 air = vec4(0.0);
+	float ground = 0.0;
+	float known = 1.0;
+	if (near > 0.0) {
+		air = textureLod(HEAVY_NEAR, xz / HEAVY_NEAR_WINDOW.z, 0.0);
+		ground = textureLod(HEAVY_NEAR_GROUND, xz / HEAVY_NEAR_WINDOW.z, 0.0).x;
+	}
+	if (near < 1.0) {
+		vec4 wide = textureLod(HEAVY_FAR, xz / HEAVY_FAR_WINDOW.z, 0.0);
+		float below = textureLod(HEAVY_FAR_GROUND, xz / HEAVY_FAR_WINDOW.z, 0.0).x;
+		air = mix(wide, air, near);
+		ground = mix(below, ground, near);
+		known = max(near, heavy_inside(xz, HEAVY_FAR_WINDOW, 100.0));
+	}
+	HeavyColumn c;
+	c.ground = ground;
+	c.thick = max(0.0, air.x + HEAVY_NEAR_WINDOW.w - ground);
+	// A rim that has become thin becomes clear too: no hard shore.
+	c.density = max(0.0, air.y) * known * smoothstep(0.1, 1.5, c.thick);
+	c.flow = air.zw;
+	c.wake = vec4(0.0);
+	float seen = heavy_inside(xz, HEAVY_WAKE_WINDOW, 4.0);
+	if (seen > 0.0) {
+		c.wake = textureLod(HEAVY_WAKE, xz / HEAVY_WAKE_WINDOW.z, 0.0) * vec4(seen, 1.0, 1.0, 1.0);
+	}
+	return c;
+}
+
+// Share of the column under s = (y - ground) / thick; its derivative is the profile
+// 2 (1 - 3 s^2 + 2 s^3): full at the ground, zero with zero slope at the top.
+float heavy_below_share(float s) {
+	s = clamp(s, 0.0, 1.0);
+	return 2.0 * s - 2.0 * s * s * s + s * s * s * s;
+}
+
+float heavy_above(HeavyColumn c, float y) {
+	if (c.thick <= 0.0) {
+		return 0.0;
+	}
+	return c.density * c.thick * (1.0 - heavy_below_share((y - c.ground) / c.thick));
+}
+
+float heavy_between(HeavyColumn c, float y0, float y1) {
+	return heavy_above(c, min(y0, y1)) - heavy_above(c, max(y0, y1));
+}
+
+float heavy_sun_depth(HeavyColumn c, float y, float sun_y) {
+	return heavy_above(c, y) / max(sun_y, 0.08);
+}
+
+// Lumps that travel with the air. Two copies start again in turn, each one unseen when it does.
+// Between two starts a copy is carried by the flow and wound up by the turning field, so a lump
+// is born round, is drawn out and rolls into a curl.
+float heavy_lumps(vec3 p, HeavyColumn c, float s) {
+	vec3 at = p * vec3(1.0, 1.9, 1.0);
+	at.y -= c.ground * 1.9; // the detail lies on the slope, it is not cut by it
+	vec4 turn = textureLod(HEAVY_NOISE, at / HEAVY_TURN, 0.0);
+	vec3 curl = turn.gba * 2.0 - 1.0;
+	// Slow at the ground, the top goes with the wind.
+	vec2 speed = c.flow + c.wake.yz + (HEAVY_WIND * 0.35 - c.flow) * 0.5 * s * s;
+	float beat = HEAVY_TIME / HEAVY_PERIOD + 0.35 * turn.r;
+	float sum = 0.0;
+	float power = 0.0;
+	for (int k = 0; k < 2; k++) {
+		float age = fract(beat + 0.5 * float(k));
+		float round_number = floor(beat + 0.5 * float(k));
+		float weight = 1.0 - abs(2.0 * age - 1.0);
+		vec3 from = at - vec3(speed.x, 0.12, speed.y) * HEAVY_PERIOD * (age - 0.5);
+		from += curl * (1.2 + 4.2 * age);
+		from += fract(round_number * vec3(0.37, 0.71, 0.53) + 0.5 * float(k)) * HEAVY_LUMP;
+		sum += weight * (textureLod(HEAVY_NOISE, from / HEAVY_LUMP, 0.0).r - 0.5);
+		power += weight * weight;
+	}
+	return clamp(0.5 + sum / sqrt(power), 0.0, 1.0);
+}
+
+// How far the holes widen so that the share `wet` of the column is left (fitted on the noise).
+float heavy_tear(float wet) {
+	float gone = 1.0 - wet;
+	float square = gone * gone;
+	return 0.57 * gone + 0.1 * square * square * square;
+}
+
+// Share of its water that the column still has, 1 = whole. The rim, thin by nature, counts as whole.
+float heavy_wet(HeavyColumn c) {
+	float whole = min(HEAVY_FULL.x + HEAVY_FULL.y * c.thick, HEAVY_FULL.z);
+	whole *= smoothstep(0.1, 1.5, c.thick);
+	return clamp(c.density / max(0.85 * whole, 1e-6), 0.0, 1.0);
+}
+
+vec2 heavy_sigma_depth(HeavyColumn c, vec3 p) {
+	float up = p.y - c.ground;
+	if (c.density <= 0.0 || up >= c.thick * 1.45) {
+		return vec2(0.0);
+	}
+	float s = max(up, 0.0) / c.thick;
+	float lumps = heavy_lumps(p, c, min(s, 1.0));
+	// The top rises over a lump and sinks between two.
+	float lift = 0.45 + lumps;
+	s /= lift;
+	if (s >= 1.0) {
+		return vec2(0.0);
+	}
+	float body = c.density / lift * 2.0 * (1.0 - s * s * (3.0 - 2.0 * s));
+	// Toward the top and where the layer is thin only the heart of the lumps is left.
+	float thin = 1.0 - smoothstep(0.5, 3.0, c.thick);
+	float hole = mix(0.2, 0.52, max(s, 0.7 * thin));
+	// Fog that has lost water to the sun does not pale: the clear holes widen until only shreds are
+	// left, each as thick as before. The mean over the column stays c.density.
+	float wet = heavy_wet(c);
+	float tear = heavy_tear(wet);
+	body *= 1.25 * smoothstep(hole + tear - 0.14, hole + tear + 0.24, lumps) / max(wet, 0.12);
+	float opened = c.wake.x * (1.0 - smoothstep(0.6, 1.2, up / max(c.wake.a, 0.1)));
+	float above = c.density * c.thick * (1.0 - heavy_below_share(s));
+	return vec2(body * (1.0 - opened), above);
+}
+
+float heavy_sigma_in(HeavyColumn c, vec3 p) { return heavy_sigma_depth(c, p).x; }
+
+float heavy_sigma(vec3 p) { return heavy_sigma_in(heavy_column(p.xz), p); }

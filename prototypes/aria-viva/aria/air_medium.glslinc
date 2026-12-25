@@ -1,0 +1,24 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// What the air is made of at a point, and how the fog dims the light. Used by the fast march and by
+// the slow truth. Needs air_data, air_math, air_seen, aria_pesante and the hook of the puffs above it.
+
+float air_noise(vec3 p) {
+	vec3 q = (p - u.drift.xyz) / (u.high_albedo.w * float(textureSize(noise_map, 0).x));
+	return textureLod(noise_map, q, 0.0).r * 2.0 - 1.0;
+}
+
+// What the base air above height y leaves of the sun.
+float sun_left(float y) {
+	vec4 layers = vec4(u.low.xy, u.high.xy);
+	return mix(1.0, air_sun_left(layers, y - u.low_ext.w, u.sunward.w), u.drift.w);
+}
+
+// Fog at p: x = extinction, y = share of the sun that crosses the fog above, z = share of the sky.
+// Fog hands light on: a part comes through much deeper than one straight ray would.
+vec3 fog_at(vec3 p) {
+	vec2 fog = heavy_sigma_depth(heavy_column(p.xz), p) * u.fog_shape.x;
+	float shade = fog.y / max(u.sunward.w, 0.08);
+	float sunny = exp(-shade) + u.fog_shape.y * exp(-u.fog_shape.z * shade);
+	float sky = mix(u.fog_sky.w, 1.0, exp(-u.fog_shape.w * fog.y));
+	return vec3(fog.x, sunny, sky);
+}

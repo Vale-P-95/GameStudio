@@ -1,0 +1,38 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pass 2: temporal mean of the visibility (ours), then light and density into the fog history.
+layout(set = 0, binding = 2, r16f) uniform restrict readonly image3D raw_vis;
+layout(set = 0, binding = 3) uniform sampler3D old_vis;
+layout(set = 0, binding = 4, rg16f) uniform restrict writeonly image3D new_vis;
+layout(set = 0, binding = 5, rgba16f) uniform restrict writeonly image3D fog_history;
+
+void main() {
+	ivec3 at = ivec3(gl_GlobalInvocationID);
+	ivec3 size = imageSize(raw_vis);
+	if (any(greaterThanEqual(at, size))) return;
+	float now = imageLoad(raw_vis, at).r;
+	float lo = now;
+	float hi = now;
+	for (int axis = 0; axis < 3; axis++) {
+		for (int side = -1; side <= 1; side += 2) {
+			ivec3 o = at;
+			o[axis] = clamp(o[axis] + side, 0, size[axis] - 1);
+			float n = imageLoad(raw_vis, o).r;
+			lo = min(lo, n);
+			hi = max(hi, n);
+		}
+	}
+	vec3 v = air_cell_view((vec3(at) + 0.5) / vec3(size), size);
+	vec3 u = air_hist_unit((f.to_hist * vec4(v, 1.0)).xyz);
+	float vis = now;
+	float age = f.counts.y / f.counts.x;
+	if (f.counts.z > 0.5 && air_inside(u)) {
+		vec2 old = textureLod(old_vis, u, 0.0).rg;
+		// History outside what the neighbourhood shows now means the shadow moved.
+		float kept = clamp(old.r, lo - 0.04, hi + 0.04);
+		float young = old.g * (1.0 - clamp(abs(kept - old.r) * 4.0, 0.0, 1.0));
+		vis = mix(kept, now, air_blend(f.grid.z, young));
+		age = min(young + 1.0, 64.0);
+	}
+	imageStore(new_vis, at, vec4(vis, age, 0.0, 0.0));
+	imageStore(fog_history, at, air_shade(at, size, vis));
+}

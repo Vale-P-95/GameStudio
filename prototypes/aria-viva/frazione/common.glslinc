@@ -1,0 +1,52 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Data shared by the three passes of AirFraction (the effect adds #version and layout sizes).
+layout(set = 0, binding = 0, std430) restrict readonly buffer Data {
+	mat4 cam;  // view -> world
+	mat4 prev_view;  // world -> view of the frame before
+	mat4 shadow[4];  // world -> (atlas u, atlas v, depth)
+	vec4 splits;
+	vec4 lens;  // tan half fov x, y; view distance = z / (depth + w)
+	vec4 past;  // tan half fov x, y of the frame before, frame number, history usable
+	vec4 sunward;  // xyz toward the sun, w = sine of its height
+	vec4 layers;
+	vec4 reach;  // y_ref, start, sky distance, sun dimming by the air
+	vec4 drift;  // xyz noise offset (m), w = strength
+	vec4 tune;  // noise period (m), smallest history weight, samples, phase back weight
+	vec4 sun_light;  // rgb, w = g front
+	vec4 lit_tint;  // rgb ambient of sunlit air, w = g back
+	vec4 shade_tint;  // rgb ambient of air in shadow
+	vec4 sizes;  // full w, h, low w, h
+} u;
+
+// View-space ray of a point of the screen, z = -1.
+vec3 view_ray(vec2 uv, vec2 tan_half) {
+	return vec3((uv.x * 2.0 - 1.0) * tan_half.x, (1.0 - uv.y * 2.0) * tan_half.y, -1.0);
+}
+
+// Distance along the ray from the eye; reversed Z, 0 = nothing drawn (sky).
+float ray_distance(float depth, float stretch) {
+	if (depth <= 0.0) {
+		return u.reach.z;
+	}
+	return min(u.lens.z / (depth + u.lens.w) * stretch, u.reach.z);
+}
+
+// The full-resolution pixel each small texel stands for: nearest and farthest in a checkerboard,
+// so that both sides of an edge find a neighbour of their own depth when enlarging.
+ivec2 chosen_pixel(sampler2D depth, ivec2 texel, int scale) {
+	ivec2 size = textureSize(depth, 0);
+	bool nearest = ((texel.x + texel.y) & 1) == 0;
+	ivec2 best = min(texel * scale, size - 1);
+	float best_depth = texelFetch(depth, best, 0).r;
+	for (int y = 0; y < scale; y++) {
+		for (int x = 0; x < scale; x++) {
+			ivec2 at = min(texel * scale + ivec2(x, y), size - 1);
+			float d = texelFetch(depth, at, 0).r;
+			if (nearest ? d > best_depth : d < best_depth) {
+				best = at;
+				best_depth = d;
+			}
+		}
+	}
+	return best;
+}
