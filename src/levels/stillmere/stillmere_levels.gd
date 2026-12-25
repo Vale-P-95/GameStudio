@@ -212,7 +212,6 @@ const SEEN_UNTIL: Dictionary[String, float] = {
 	"marsh_fungus_stump": 100,
 	"marsh_dead_snag2": 220,
 	"marsh_fallen_log2": 120,
-	"marsh_mod_frame": 160,
 	"marsh_mod_plankwall": 140,
 	"marsh_mod_wattlewall": 140,
 	"marsh_mod_reedfence": 140,

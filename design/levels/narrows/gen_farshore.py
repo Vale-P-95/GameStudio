@@ -64,7 +64,8 @@ def apply(objects, ground):
     for kind, x, z, yaw in PROPS:
         put(kind, x, z, yaw)
         if kind == "marsh_lamp_post":
-            lamps.append([x, z, 2.3, "#FFB058", 2.2, 8.0])
+            a = math.radians(yaw)                   # la lanterna pende dal braccio, a 0,55 m dal palo e 2,12 m da terra
+            lamps.append([round(x + 0.55 * math.sin(a), 2), round(z + 0.55 * math.cos(a), 2), 2.12, "#FFB058", 2.2, 8.0])
     for kind, x, z, yaw, y in CORNERS:
         put(kind, x, z, yaw, y)
     for kind, x, z, yaw in FLORA:

@@ -214,7 +214,7 @@ def turf(plate, recipe):
 
 def mud(recipe):
     """The mud of the game with the colours of the rice bank of the plate."""
-    albedo, normal = plates.bring_along("mud")
+    albedo, normal = plates.bring_along("mud", (1, 1, 1))
     light = albedo[..., :3] @ plates.LUMA
     low, high = np.percentile(light, (2, 98))
     share = np.clip((light - low) / (high - low), 0, 1)

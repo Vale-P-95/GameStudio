@@ -53,6 +53,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 ## 4. Come è costruito
 
 - **Quote.** Il mare sta a 10 m. Banchina a 12,6 m, poi piani a 15,85, 19,1, 22,35, 25,6, 28,85 e 32,1 m: ogni salto è una scala del kit da 3,25 m su 7,8 m. La riva sopravvento ha due piani, a 13 e 16,25 m. `FLOORS`, `WEST_FLOORS` e `STAIRS` in `gen_strait.py` decidono tutto.
+- **Mare fondo.** Fuori dal banco lo stretto è profondo dieci metri: Wren lo nuota con la testa fuori (piano `SwimDepth`, come nel lago di Stillmere), non cammina sul fondo.
 - **Case.** 15 case fra porto (11) e riva sopravvento (4, color acqua), elencate in `HOMES` di `gen_harbour.py`. La torre delle maree è il faro.
 - **Banchine.** Moduli di 3 m, con scalette e pontili, sul filo delle due rive.
 - **Barche e mestieri.** Barche in secca e a galla, reti, pesce ad asciugare, nasse, panni e lampioni (pezzi `marsh_*` di Stillmere). Il ponte di corda viene da Cedar Deep, botti e panche da Hollow Plains.
@@ -122,3 +123,15 @@ File: `gen_farshore.py` (piana, pezzi, sentiero, luoghi), `tools/blender/village
 Prossimo passo, non fatto: usare le superfici 4K dei Narrows (PR 682: salt_crust, coral_plaster, fish_net) su saline e palafitte;
 grotta, pontile e scala dell'approdo come nella tavola; il sale come materiale d'inventario (scelta di economia); misura sul PC.
 
+## Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-narrows-2026-12-25.jpg`. I dati stanno in quattro file che `gen_layout.py` unisce in coda:
+
+- `extra_lee.py`: il quartiere rosa sul pendio, quattro strade in piano sostenute da muri a valle, scale fra una e l'altra.
+- `extra_terr.py`: terrazze con case a filo sul lato a monte e passeggiata verso il mare; osservatorio con gradinata, orto e pergola.
+- `extra_cave.py`: la grotta-approdo a ovest, raggiungibile a piedi dalla spiaggia.
+- `extra_shore.py`: scogli al posto delle rocce verdi, battigia non più dritta, vicolo a Ponente.
+
+In cima alla scala dell'affumicatoio una rampa invisibile di lato (`decks`) toglie un gradino di 23 cm che fermava chi scendeva.
+
+**Secondo giro.** Immagini: `terra-alla-tavola-2-narrows-2026-12-25.jpg`. In `extra_lee.py` le righe `LIFE` mettono nelle quattro strade rosa bucato, reti ad asciugare, casse, corde e vasi, sempre contro il muro o il parapetto: al centro si passa. Casse appena scaricate accanto all'argano.

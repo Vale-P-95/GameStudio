@@ -136,3 +136,28 @@ func test_no_blockout_shape_is_left_on_the_plains() -> void:
 	for item: Dictionary in layout.data["objects"]:
 		var info: Dictionary = kinds[item["k"]]
 		assert_str(String(info.get("shape", ""))).override_failure_message(item["k"]).is_empty()
+
+
+func test_stubble_stands_in_rows_around_the_haystacks() -> void:
+	var layout := StillmereLayout.load_file(LAYOUT)
+	layout.data["objects"] = [
+		{"k": "haystack", "x": 40.0, "z": -20.0, "yaw": 0, "zone": "field_1"},
+		{"k": "haystack", "x": 300.0, "z": 300.0, "yaw": 0, "zone": "lived_village"},
+	]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9
+	var rule := {
+		"around": {"kinds": ["haystack"], "zones": ["field"], "from": 1.0, "to": 5.0},
+		"rows": {"step": 1.2, "yaw": 10},
+	}
+	var source := ScatterSource.new(rule, layout, LAND_SIZE * 0.5, rng)
+	var seen: Dictionary[Vector2, bool] = {}
+	for n in 200:
+		var at := source.next()
+		if not at.is_finite():
+			continue
+		assert_bool(seen.has(at)).is_false()
+		seen[at] = true
+		# Snapping moves a place by half the diagonal of a step at most.
+		assert_float(at.distance_to(Vector2(40.0, -20.0))).is_less(5.0 + 0.86)
+	assert_int(seen.size()).is_greater(20)

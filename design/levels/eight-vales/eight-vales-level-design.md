@@ -87,3 +87,12 @@ Terzo giro (23/12, tavole 136-153): modelli Blender del kit del villaggio (`eigh
 - Risaie: i ripiani seguono le curve di livello del terreno (`gen_vale.py`, funzioni `rice_*`, con `skimage.measure.find_contours`); su ogni ciglio corre un argine di terra (`src/levels/eight_vales/rice_banks.gd`), le file di riso stanno solo sulla parte piana.
 - Peso (triangoli visibili più ombre, 720p): scala della gola 3,8 milioni, gola 3,4. Le pareti di roccia fanno ombra da un livello di dettaglio leggero (`GorgeWalls.SHADOW_DETAIL`) e il terreno non fa ombra propria. Bambù, iris e sottobosco stanno in celle da 10 m vicino al giocatore; oltre 60 m una cella da 40 m disegna tutto insieme (`ObjectPlacer`, `MERGE_FROM` e `MERGE_CELL`).
 - Le viste si scattano una per processo: con due viste di fila l'erba della prima resta sospesa nella seconda.
+
+## 6. Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-eight-vales-2026-12-25.jpg`.
+
+- `extra_gola.py`: roccia scavata dietro le due cascate, al posto del terreno a gradoni.
+- `extra_valle.py`: sei luoghi di lavoro lungo la strada e il rio (casa da tè, giardino della luna, tintoria e altri).
+- `extra_erem.py`: l'eremo del campanaro sul ciglio, dove prima c'era solo il pendio; si raggiunge dal sentiero della cresta.
+- Il mulino del borgo riceve l'acqua da un canale e la restituisce al rio.

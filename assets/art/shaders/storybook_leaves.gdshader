@@ -20,6 +20,9 @@ uniform float tone_variation : hint_range(0.0, 0.6) = 0.24;
 uniform float alpha_cut : hint_range(0.05, 0.95) = 0.45;
 // How much a card seen edge-on dissolves: 1 for leaf sprays, 0 for plants made of flat leaves.
 uniform float edge_dissolve : hint_range(0.0, 1.0) = 1.0;
+// Share of the sprays left out in slow waves through the crown: the leaves part in layers with sky
+// between them, in another place on every tree. 0 keeps the crown as it was modelled.
+uniform float cloud_gaps : hint_range(0.0, 1.0) = 0.0;
 
 group_uniforms wind;
 // Sway of the top of the tree in metres at wind strength 1, and trembling of the leaves.
@@ -40,6 +43,7 @@ uniform float through_strength : hint_range(0.0, 2.0) = 0.55;
 varying float v_open;
 varying float v_tone;
 varying flat vec3 v_tint;
+varying float v_gap;
 
 void vertex() {
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
@@ -48,6 +52,14 @@ void vertex() {
 	// A far block joins trees of several tints: theirs travels with each instance.
 	v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
 	vec3 origin = MODEL_MATRIX[3].xyz;
+	v_gap = 0.0;
+	if (cloud_gaps > 0.0) {
+		// Flat layers: the waves are twice as short upwards as they are wide.
+		vec3 at = VERTEX * vec3(1.5, 3.1, 1.5) + origin.xzx * vec3(1.7, 2.3, 0.9);
+		float field = sin(at.x + 1.3 * sin(at.z * 0.7)) * sin(at.z + sin(at.y * 0.6))
+				+ sin(at.y + 1.2 * sin(at.x * 0.8 + at.z * 0.5));
+		v_gap = smoothstep(1.35 - cloud_gaps * 1.6, 1.75 - cloud_gaps * 1.2, field);
+	}
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
 	float shake = sin(TIME * 5.3 + COLOR.b * 40.0 + dot(world, vec3(1.7, 2.3, 1.1)));
@@ -64,6 +76,8 @@ void fragment() {
 	vec2 texel = UV * vec2(textureSize(leaves_tex, 0));
 	float mip = max(0.0, 0.5 * log2(max(dot(dFdx(texel), dFdx(texel)), dot(dFdy(texel), dFdy(texel)))));
 	ALPHA = clamp(tex.a * (1.0 + mip * 0.22) - edge_on * 0.7 * edge_dissolve, 0.0, 1.0);
+	// Every spray gives way at its own moment, so the edge of a gap is leaves and not a cut.
+	ALPHA *= 1.0 - step(0.35 + 0.6 * fract(v_tone * 13.0), v_gap);
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;
 	ALPHA_ANTIALIASING_EDGE = 0.3;
 	ALPHA_TEXTURE_COORDINATE = texel;

@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="BestiaryPage" format=3]
+
+[ext_resource type="Script" path="res://src/data/bestiary/bestiary_page.gd" id="page"]
+[ext_resource type="Script" path="res://src/data/page_line_data.gd" id="line"]
+[ext_resource type="Script" path="res://src/data/bestiary/discovery_route.gd" id="route"]
+[ext_resource type="Script" path="res://src/data/bestiary/note_data.gd" id="note"]
+[ext_resource type="Script" path="res://src/data/bestiary/tale_version.gd" id="tale"]
+
+[sub_resource type="Resource" id="route_mane_0"]
+script = ExtResource("route")
+kind = 0
+key = &"kelpie_grazing"
+where = "Whisper Reeds, di notte, mentre bruca in fondo alla lingua di fango"
+
+[sub_resource type="Resource" id="route_mane_1"]
+script = ExtResource("route")
+kind = 1
+note_a = &"hoof_pools"
+note_b = &"grazing_horse"
+where = "le orme piene d'acqua lontane dal lago, e il cavallo che le lascia"
+
+[sub_resource type="Resource" id="line_mane"]
+script = ExtResource("line")
+id = &"mane"
+text = "A grey horse with a dripping mane of weed."
+category = 0
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_mane_0"), SubResource("route_mane_1")])
+reveals = Array[StringName]([&"map_hint:lair_F03"])
+
+[sub_resource type="Resource" id="route_gentle_0"]
+script = ExtResource("route")
+kind = 0
+key = &"kelpie_kneels"
+where = "Whisper Reeds: lo si vede abbassarsi davanti a chi passa"
+
+[sub_resource type="Resource" id="route_gentle_1"]
+script = ExtResource("route")
+kind = 3
+key = &"children_story"
+where = "la storia dei bambini che salirono uno dopo l'altro"
+
+[sub_resource type="Resource" id="line_gentle"]
+script = ExtResource("line")
+id = &"gentle"
+text = "It is gentle on the shore and asks you to ride."
+category = 2
+kind = 0
+routes = Array[ExtResource("route")]([SubResource("route_gentle_0"), SubResource("route_gentle_1")])
+reveals = Array[StringName]([&"hint:kelpie_mane_stops"])
+
+[sub_resource type="Resource" id="route_sticks_0"]
+script = ExtResource("route")
+kind = 3
+key = &"mothers"
+where = "le madri del villaggio che raccontano ai figli"
+
+[sub_resource type="Resource" id="route_sticks_1"]
+script = ExtResource("route")
+kind = 2
+key = &"dragged"
+where = "farsi trascinare dalla sua pelle"
+
+[sub_resource type="Resource" id="line_sticks"]
+script = ExtResource("line")
+id = &"sticks"
+text = "Whoever rides it sticks to its skin and is dragged under."
+category = 2
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_sticks_0"), SubResource("route_sticks_1")])
+reveals = Array[StringName]([&"hint:struggle"])
+
+[sub_resource type="Resource" id="route_bridle_0"]
+script = ExtResource("route")
+kind = 3
+key = &"boatmen"
+where = "i barcaioli che parlano di chi lo comanda"
+
+[sub_resource type="Resource" id="route_bridle_1"]
+script = ExtResource("route")
+kind = 2
+key = &"bridle_taken"
+where = "prendere la briglia dopo una carica"
+
+[sub_resource type="Resource" id="line_bridle"]
+script = ExtResource("line")
+id = &"bridle"
+text = "Take its bridle, and it must obey."
+category = 3
+kind = 1
+routes = Array[ExtResource("route")]([SubResource("route_bridle_0"), SubResource("route_bridle_1")])
+reveals = Array[StringName]([&"prompt:tale_action:bridle"])
+
+[sub_resource type="Resource" id="note_hoof_pools"]
+script = ExtResource("note")
+id = &"hoof_pools"
+text = "orme di zoccolo piene d'acqua, lontane dal lago (Whisper Reeds)"
+
+[sub_resource type="Resource" id="note_grazing_horse"]
+script = ExtResource("note")
+id = &"grazing_horse"
+text = "un cavallo grigio bruca di notte tra le canne, senza padrone"
+
+[sub_resource type="Resource" id="tale_whole"]
+script = ExtResource("tale")
+id = &"whole"
+teller = ""
+text = "One day some children were playing by a lake. They saw a fine grey horse, quiet, grazing on the shore. One after another they climbed on its back. The horse grew longer to take them all, and ran for the water. Since then mothers tell this story to keep their children away from the lochs."
+
+[resource]
+script = ExtResource("page")
+creature_id = &"kelpie"
+display_name = "Kelpie"
+as_found = "Gentle horse. Drowns riders."
+lines = Array[ExtResource("line")]([SubResource("line_mane"), SubResource("line_gentle"), SubResource("line_sticks"), SubResource("line_bridle")])
+notes = Array[ExtResource("note")]([SubResource("note_hoof_pools"), SubResource("note_grazing_horse")])
+tale_versions = Array[ExtResource("tale")]([SubResource("tale_whole")])
+curator_note = "Kelpie: water horse of Scottish folklore. The sticking hide, the children it carries into the loch and the bridle that masters it come from tales of the Highlands."
