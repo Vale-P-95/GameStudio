@@ -1083,6 +1083,7 @@ def flower_arcade():
                     m.box((v - u, crown - low, deep - 0.06), (c.x + (u + v) / 2, (crown + low) / 2, mid), "ashlar", bevel=0.0)
         m.box((x1 - x0 + pier + 0.12, 0.16, deep + 0.3), ((x0 + x1) / 2, y + tall - 0.07, mid + 0.05), "stone_warm", bevel=0.04)
     top = 2 * tall
+    m.box((x1 - x0, top - 0.1, 0.1), ((x0 + x1) / 2, top / 2, face - deep - 0.2), "dark", bevel=0.0)
     m.box((x1 - x0 + pier, 0.16, face - 4.2), ((x0 + x1) / 2, top - 0.08, (face + 4.2) / 2), "ashlar", bevel=0.02)
     # A terra: la porta del ripostiglio e tre aiuole; sopra: vasche su mensole; in cima la vasca lunga.
     door = x0 + 0.5 * bay
@@ -1129,7 +1130,7 @@ def flower_arcade():
         tube(m, (at.x, at.z), [(0.02, 0.13), (0.3, 0.12), (0.31, 0.1), (0.1, 0.09)], "copper", 12)
         m.beam(at + Vector((0.1, 0.08, 0)), at + Vector((0.32, 0.34, 0.04)), 0.035, 0.035, "copper", 0.0)
         m.ring(0.11, 0.014, at + Vector((-0.04, 0.32, 0)), "copper", "z", 10, 4)
-    for x, z, length in ((x0 - 0.2, face + 0.02, 3.8), (x1 + 0.2, face + 0.02, 4.4), (x0 + bay, face + 0.05, 1.6),
+    for x, z, length in ((x0 + 0.02, face + 0.1, 3.4), (x1 - 0.02, face + 0.1, 2.2), (x0 + bay, face + 0.05, 1.6),
                          (x0 + 3 * bay, face + 0.05, 1.8)):
         ivy_fall(m, (x, top - 0.1, z), (0, 0, 1), length, 0.62)
     lantern(m, (x0 + bay, 1.9, face + 0.06), 0.0)
