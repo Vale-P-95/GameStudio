@@ -12,6 +12,7 @@ const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
 const TERRACE_LIFT := preload("res://src/levels/narrows/terrace_lift.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
+const PEOPLE_PATH := DATA_DIR + "narrows_people.json"
 const ROOMS_PATH := DATA_DIR + "narrows_rooms.json"
 ## The pieces of the far shore: stilt houses and salt pans (gen_farshore.py).
 const FARSHORE_PATH := DATA_DIR + "narrows_farshore.json"
@@ -179,6 +180,7 @@ func _build_level_content() -> void:
 	)
 	add_child(mirror)
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	var caulker := LittleDweller.create("klabautermann", CAULKER_SPOT, -54.0)
 	caulker.night_only = true
 	caulker.shy_radius = 7.0

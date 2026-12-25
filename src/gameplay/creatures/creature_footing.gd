@@ -93,6 +93,8 @@ class Leg:
 
 ## Set by the animator: the clip on is a walk or a run at the body's pace.
 var in_gait := false
+## Seconds of a step under the body when it does not walk.
+var step_time := STEP_TIME
 ## Off while the creature is not on the ground (on a bough, in a leap).
 var grounded := true
 
@@ -157,8 +159,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	if not grounded or not _is_near():
 		release()
 		return
-	var frame := skeleton.get_global_transform_interpolated()
-	var ground := _body.get_global_transform_interpolated().origin
+	var frame := _shown_at(skeleton)
+	var ground := _shown_at(_body).origin
 	if _last_origin != Vector3.INF and ground.distance_to(_last_origin) > 2.0:
 		release()
 	_still = _still + delta if ground.is_equal_approx(_last_origin) else 0.0
@@ -178,6 +180,14 @@ func _process_modification_with_delta(delta: float) -> void:
 	var to_skeleton := frame.affine_inverse()
 	for i in legs.size():
 		_reach(skeleton, legs[i], to_skeleton * aims[i])
+
+
+## Where the engine draws `node` in this frame. One that is not interpolated must not be asked for
+## its interpolated place: it answers with an old one.
+static func _shown_at(node: Node3D) -> Transform3D:
+	if node.is_physics_interpolated_and_enabled():
+		return node.get_global_transform_interpolated()
+	return node.global_transform
 
 
 ## How fast the body goes over the ground; one without physics is seen from its steps.
@@ -253,11 +263,11 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 			elif far > SETTLE and _still > SETTLE_AFTER and _may_step(leg):
 				_step(leg)
 		Mode.STEPPING:
-			var time := STEP_TIME_IN_GAIT if in_gait else STEP_TIME
+			var time := STEP_TIME_IN_GAIT if in_gait else step_time
 			leg.progress = minf(leg.progress + delta / time, 1.0)
 			leg.offset = leg.from * (1.0 - smoothstep(0.0, 1.0, leg.progress))
 			var high := clampf(leg.from.length() / (leg.length * HOLD), 0.45, 1.0)
-			var rise := sin(leg.progress * PI) * STEP_LIFT * leg.length * high
+			var rise := _rise(leg.progress) * leg.length * high
 			leg.lift = maxf(leg.lift * exp(-CLEARANCE_EASE * delta), rise)
 			if leg.progress >= 1.0:
 				if height < LAND * leg.length and not leaving:
@@ -265,6 +275,11 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 				else:
 					leg.mode = Mode.FREE
 	leg.drift = (leg.offset - before) / delta
+
+
+## How high a stepping foot is, in legs, at each share of the step.
+func _rise(progress: float) -> float:
+	return sin(progress * PI) * STEP_LIFT
 
 
 ## True when the clip carries a low foot along with the body instead of letting it stand.
@@ -312,6 +327,11 @@ func _feel_land(leg: Leg, at: Vector3, ground: Vector3, front: Vector3, delta: f
 	if not hit.is_empty() and hit["collider"] is not CharacterBody3D:
 		wanted = (hit["position"] as Vector3).y - ground.y
 	leg.land = lerpf(leg.land, wanted, 1.0 - exp(-LAND_EASE * delta))
+	_feel_relief(leg, at, hit, front, delta)
+
+
+## The stones drawn over the land that `hit` found under the foot.
+func _feel_relief(leg: Leg, at: Vector3, hit: Dictionary, front: Vector3, delta: float) -> void:
 	var relief := 0.0
 	if DrawnGround.holds(hit.get("collider")):
 		leg.read_ago += delta
