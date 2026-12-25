@@ -98,6 +98,12 @@ func test_no_relief_on_a_slope_nor_outside_the_land() -> void:
 	assert_float(_probe.lift(Vector2(-300.0, 10.0))).is_equal(0.0)
 
 
+func test_a_land_that_stretches_its_ground_further_keeps_the_relief_on_the_slope() -> void:
+	var spot := Vector2(10.3, 56.3)
+	assert_float(_probe.lift(spot)).is_equal(0.0)
+	assert_float(absf(_probe_with({"side_view": 0.6}).lift(spot))).is_greater(0.001)
+
+
 func test_the_relief_under_a_foot_fades_with_the_drawn_one() -> void:
 	var stone := _joint()[0] + _joint()[1] * 0.3
 	_probe.follow(stone)

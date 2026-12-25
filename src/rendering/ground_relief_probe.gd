@@ -63,6 +63,8 @@ var _fade := Vector2(14.0, 22.0)
 var _march := Vector2(7.0, 12.0)
 var _sharpness := 34.0
 var _auto_slope := 1.0
+## Below this upward part of the normal the terrain takes its textures from the side.
+var _side_view := 0.84
 var _auto_fall := 0.0
 var _auto_control := 0
 var _cells: Dictionary[Vector2i, Cell] = {}
@@ -92,6 +94,7 @@ func setup(
 	_swell = float(values.get("swell", 0.35)) * float(values.get("relief", 0.0))
 	_sharpness = 60.0 * float(values.get("blend_sharpness", 0.5)) + 4.0
 	_auto_slope = values.get("auto_slope", 1.0)
+	_side_view = values.get("side_view", 0.84)
 	_auto_fall = values.get("auto_height_reduction", 0.0)
 	_auto_control = (
 		(int(values.get("auto_base_texture", 0)) & 0x1F) << 27
@@ -259,7 +262,7 @@ func _read(corner: Vector2i) -> Cell:
 			return cell
 		cell.heights.append(height)
 		cell.ups.append(up)
-		cell.firm.append(smoothstep(0.845, 0.92, up) * _gain)
+		cell.firm.append(smoothstep(_side_view + 0.005, _side_view + 0.08, up) * _gain)
 		cell.strength = maxf(cell.strength, cell.firm[i])
 		controls.append(_data.get_control(spot))
 	cell.road = _road_near(Vector2(corner) * _spacing)
