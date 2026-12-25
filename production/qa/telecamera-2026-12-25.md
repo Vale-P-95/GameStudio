@@ -6,21 +6,21 @@ Ogni casella: prima → dopo. Scatto grave: la distanza da Wren cambia di oltre 
 
 | Dove | Minuti | Scatti gravi o critici | di cui critici | Tremolii | Dentro Wren (s) | Sott'acqua (s) | Dentro oggetti (s) | Wren nascosta (s) | Nemico fuori vista (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pianure (Hollow), aperto | 20 | 175 → 5 | 93 → 0 | 6 → 0 | 4 → 0 | 0 → 0 | 4 → 1 | 2 → 1 | 0 → 0 |
+| Pianure (Hollow), aperto | 20 | 175 → 7 | 93 → 0 | 6 → 0 | 4 → 0 | 0 → 0 | 4 → 1 | 2 → 1 | 0 → 0 |
 | Stillmere, aperto | 18 | 60 → 0 | 41 → 0 | 1 → 0 | 0 → 0 | 2 → 0 | 2 → 1 | 1 → 1 | 0 → 0 |
-| Eight Vales, aperto | 9 | 266 → 5 | 156 → 0 | 15 → 1 | 1 → 0 | 0 → 1 | 15 → 7 | 11 → 6 | 1 → 1 |
-| Floe, aperto | 13 | 271 → 18 | 170 → 1 | 13 → 0 | 2 → 0 | 7 → 5 | 5 → 3 | 6 → 4 | 0 → 0 |
-| Narrows, aperto | 14 | 352 → 1 | 204 → 0 | 17 → 0 | 4 → 0 | 24 → 8 | 8 → 7 | 9 → 10 | 0 → 0 |
-| Scrivenhold, aperto | 9 | 322 → 22 | 210 → 0 | 4 → 0 | 17 → 3 | 0 → 0 | 14 → 11 | 22 → 14 | 0 → 0 |
+| Eight Vales, aperto | 9 | 266 → 5 | 156 → 0 | 15 → 0 | 1 → 0 | 0 → 1 | 15 → 7 | 11 → 6 | 1 → 1 |
+| Floe, aperto | 13 | 271 → 21 | 170 → 3 | 13 → 0 | 2 → 0 | 7 → 5 | 5 → 3 | 6 → 4 | 0 → 0 |
+| Narrows, aperto | 14 | 352 → 0 | 204 → 0 | 17 → 0 | 4 → 0 | 24 → 8 | 8 → 8 | 9 → 9 | 0 → 0 |
+| Scrivenhold, aperto | 9 | 322 → 19 | 210 → 0 | 4 → 0 | 17 → 2 | 0 → 0 | 14 → 11 | 22 → 14 | 0 → 0 |
 | Cedar Deep, aperto | 22 | 151 → 9 | 92 → 1 | 5 → 1 | 6 → 1 | 0 → 0 | 7 → 3 | 14 → 12 | 2 → 2 |
-| Sentina | 8 | 248 → 9 | 109 → 1 | 23 → 0 | 15 → 0 | 8 → 0 | 10 → 3 | 8 → 5 | 0 → 1 |
+| Sentina | 8 | 248 → 10 | 109 → 1 | 23 → 0 | 15 → 1 | 8 → 0 | 10 → 3 | 8 → 5 | 0 → 1 |
 | Pianure (Hollow), stanze | 11 | 666 → 51 | 275 → 2 | 8 → 2 | 122 → 2 | 0 → 0 | 42 → 16 | 25 → 11 | 0 → 0 |
 | Stillmere, stanze | 8 | 427 → 38 | 178 → 1 | 3 → 2 | 41 → 2 | 0 → 0 | 44 → 5 | 16 → 3 | 0 → 0 |
 | Eight Vales, stanze | 5 | 296 → 31 | 138 → 1 | 0 → 1 | 34 → 1 | 0 → 0 | 35 → 3 | 25 → 5 | 0 → 0 |
 | Floe, stanze | 1 | 19 → 5 | 10 → 0 | 0 → 1 | 12 → 0 | 0 → 0 | 8 → 4 | 5 → 3 | 0 → 0 |
 | Narrows, stanze | 3 | 150 → 51 | 67 → 5 | 1 → 2 | 18 → 2 | 0 → 0 | 26 → 9 | 21 → 8 | 0 → 0 |
 | Cedar Deep, stanze | 2 | 115 → 18 | 50 → 1 | 1 → 0 | 16 → 0 | 0 → 0 | 8 → 2 | 5 → 1 | 0 → 0 |
-| **Totale** | 143 | 3518 → 263 | 1793 → 13 | 97 → 10 | 291 → 11 | 41 → 14 | 226 → 78 | 169 → 84 | 3 → 4 |
+| **Totale** | 143 | 3518 → 265 | 1793 → 15 | 97 → 9 | 291 → 12 | 41 → 14 | 226 → 78 | 169 → 82 | 3 → 4 |
 
 Costo della telecamera nella Sentina, processore del cloud: 0,09-0,18 ms per fotogramma. Il PC non è ancora misurato. Un fotogramma intero, senza disegno, passa da 0,8 a 1,1 ms (mediana di 2100 fotogrammi accanto a una porta stretta).
 
@@ -114,7 +114,7 @@ A Scrivenhold il giro non trova stanze. I secondi sott'acqua di Narrows sono in 
 
 ## Difetti rimasti, i peggiori per tipo
 
-**Scatto della telecamera** (critico): 12 posti
+**Scatto della telecamera** (critico): 13 posti
 
 - Cedar Deep (-201, 12, 417): In un fotogramma la telecamera passa da 1.79 a 0.66 m da Wren (sentieri), per «forest_saw_rack».
 - Cedar Deep, stanze (51, -400, 196): In un fotogramma la telecamera passa da 1.18 a 0.52 m da Wren (interni), per «cd_saw_hall_col, che non si vede».
@@ -130,34 +130,34 @@ A Scrivenhold il giro non trova stanze. I secondi sott'acqua di Narrows sono in 
 
 **Telecamera dentro un oggetto** (critico): 1 posti
 
-- Narrows (38, 13, 11): Per 1.23 s la telecamera è dentro «coast_quay_house».
+- Narrows (38, 13, 11): Per 1.05 s la telecamera è dentro «coast_quay_house».
 
 **Telecamera sott'acqua** (critico): 1 posti
 
 - Narrows (-12, 8, 69): Per 7.4 s la telecamera è sotto la superficie.
 
-**Telecamera dentro un oggetto** (grave): 263 posti
+**Telecamera dentro un oggetto** (grave): 264 posti
 
-- Scrivenhold (-9, -1, 50): Per 0.90 s la telecamera è dentro «hold_canal_400_bridge».
+- Scrivenhold (-9, -1, 50): Per 0.83 s la telecamera è dentro «hold_canal_400_bridge».
 - Sentina (47, -2, 45): Per 0.80 s la telecamera è dentro «tarantasio_rigged».
+- Narrows (37, 13, -23): Per 0.78 s la telecamera è dentro «coast_fishmonger».
 - Cedar Deep (77, 79, -75): Per 0.78 s la telecamera è dentro «forest_log_giant».
-- Pianure, stanze (-338, -400, 86): Per 0.72 s la telecamera è dentro «smithy».
 
-**Scatto della telecamera** (grave): 132 posti
+**Scatto della telecamera** (grave): 130 posti
 
 - Stillmere, stanze (-157, -400, 76): In un fotogramma la telecamera passa da 1.53 a 1.14 m da Wren (interni), per «marsh_fisher_cabin_col, che non si vede».
 - Narrows, stanze (58, -400, -30): In un fotogramma la telecamera passa da 0.56 a 0.58 m da Wren (interni), per niente di vicino.
 - Floe, stanze (25, -400, 30): In un fotogramma la telecamera passa da 1.00 a 0.76 m da Wren (interni), per «floe_ice_cellar».
-- Floe (8, 11, 62): In un fotogramma la telecamera passa da 1.35 a 0.81 m da Wren (giro sul posto), per niente di vicino.
+- Scrivenhold (17, 5, 28): In un fotogramma la telecamera passa da 2.77 a 1.91 m da Wren (combattimento), per «hold_palazzo_800_arch».
 
-**Telecamera addosso** (grave): 41 posti
+**Telecamera addosso** (grave): 42 posti
 
 - Scrivenhold (50, 2, 53): Per 5.1 s la telecamera sta a meno di un metro da Wren, spinta da «hold_terrace_400_stair».
 - Pianure, stanze (-288, -400, 69): Per 4.7 s la telecamera sta a meno di un metro da Wren, spinta da niente di vicino.
 - Scrivenhold (36, 2, 53): Per 4.0 s la telecamera sta a meno di un metro da Wren, spinta da «hold_stairs_360».
 - Scrivenhold (36, 2, 53): Per 3.2 s la telecamera sta a meno di un metro da Wren, spinta da «Body, che non si vede».
 
-**Telecamera dentro Wren** (grave): 31 posti
+**Telecamera dentro Wren** (grave): 33 posti
 
 - Scrivenhold (50, 2, 53): Per 1.0 s la telecamera è nel corpo di Wren, spinta da «hold_terrace_400_stair».
 - Stillmere, stanze (-126, -400, 79): Per 0.7 s la telecamera è nel corpo di Wren, spinta da «marsh_watch_room_col, che non si vede».
@@ -178,7 +178,7 @@ A Scrivenhold il giro non trova stanze. I secondi sott'acqua di Narrows sono in 
 - Eight Vales, stanze (8, -400, -7): Per 1.7 s Wren non si vede: davanti c'è «ev_bakery».
 - Sentina (49, -2, 46): Per 1.5 s Wren non si vede: davanti c'è «tarantasio_rigged».
 
-**Telecamera che trema** (grave): 10 posti
+**Telecamera che trema** (grave): 9 posti
 
 - Narrows, stanze (54, -400, -32): La telecamera va avanti e indietro 5 volte in mezzo secondo (interni), per niente di vicino.
 - Narrows, stanze (58, -400, -30): La telecamera va avanti e indietro 5 volte in mezzo secondo (interni), per niente di vicino.
