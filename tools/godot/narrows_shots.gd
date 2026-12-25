@@ -44,6 +44,19 @@ const VIEWS := {
 	"affumicatoio": [Vector3(107.0, 2.6, -5.0), Vector3(116.0, 40.0, -19.0), 74.0, "15.5"],
 	"osservatorio": [Vector3(137.6, 3.0, 2.0), Vector3(145.0, 47.6, -12.0), 76.0, "15.5"],
 	"osservatorio_mare": [Vector3(152.0, 7.0, 0.0), Vector3(40.0, 14.0, 4.0), 66.0, "15.5"],
+	# Close to the ground: the shingle at the foot of the lee cliff and the windward headland.
+	"greto": [Vector3(30.0, 2.2, 74.0), Vector3(24.0, 10.0, 62.0), 66.0, "14.0"],
+	# On the first stone of a dressing rule: [rule, distance, eye height, fov, hour].
+	"ciottoli": ["east_shingle", 4.0, 1.7, 60.0, "14.0"],
+	"cirripedi": ["east_barnacles", 4.0, 1.7, 60.0, "14.0"],
+	# From the water, where the pinnacles of the first pass stood.
+	"faraglioni": [Vector3(-15.7, 3.0, -84.0), Vector3(30.0, 18.0, -112.0), 60.0, "14.0"],
+	# One stone of the reef from the water: the mark of the tide, its barnacles.
+	"scoglio": [Vector3(9.4, 1.6, 95.4), Vector3(13.8, 10.9, 91.65), 50.0, "14.0"],
+	# The crust around the salt pans, the turf on the lee headland, the bank of the windward shore.
+	"saline": [Vector3(-52.0, 2.4, -6.0), Vector3(-62.0, 10.4, -16.0), 62.0, "14.0"],
+	"zolle": [Vector3(58.0, 1.8, -140.0), Vector3(50.0, 38.0, -150.0), 66.0, "14.0"],
+	"secca": [Vector3(-3.0, 1.8, 70.0), Vector3(-14.0, 9.6, 56.0), 66.0, "14.0"],
 	"arrivo": [Vector3(84.0, 1.8, 208.0), Vector3(20.0, 14.0, 60.0), 66.0, "15.5"],
 }
 
@@ -76,6 +89,8 @@ func _ready() -> void:
 	get_tree().paused = false
 	for view_name in wanted:
 		var view: Array = VIEWS[view_name]
+		if view[0] is String:
+			view = _on_stone(world, view)
 		camera.fov = view[2]
 		await _set_light(world, view[3])
 		# As in the game, but the Compatibility renderer turns the glow into a dark frame.
@@ -103,6 +118,19 @@ func _ready() -> void:
 		print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
 	# The teardown of the level takes minutes on a software renderer: leave at once.
 	OS.kill(OS.get_process_id())
+
+
+## A view, as the others, of the first stone placed by a rule, seen from the south-west.
+func _on_stone(world: NarrowsWorld, spec: Array) -> Array:
+	for node in world.dressing.get_children():
+		if node.get_meta("rule_id", "") == spec[0]:
+			var at := (node as Node3D).position
+			var eye := at + Vector3(-0.6, 0.0, 0.8) * float(spec[1])
+			at.y = maxf(at.y, world.layout.water_level())
+			print("%s stands at %s" % [spec[0], at])
+			return [Vector3(eye.x, spec[2], eye.z), at, spec[3], spec[4]]
+	push_error("No stone of %s" % spec[0])
+	return VIEWS["greto"]
 
 
 func _above(world: NarrowsWorld, at: Vector3) -> Vector3:

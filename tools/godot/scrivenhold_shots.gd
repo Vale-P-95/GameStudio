@@ -52,6 +52,13 @@ const VIEWS := {
 	"corte": [Vector3(47.2, 1.9, 63.6), Vector3(39.0, 5.0, 50.0), 78.0, "9.5"],
 	"fontana": [Vector3(37.2, 1.9, 77.4), Vector3(46.5, 3.9, 68.0), 78.0, "9.5"],
 	"giorno": [Vector3(4.0, 1.8, 50.0), Vector3(-2.0, 10.0, 10.0), 76.0, "9.5"],
+	# Ground and cut stone, for the plate of rocks and terrains.
+	"lastricato": [Vector3(46.0, 3.2, 65.5), Vector3(39.0, 2.4, 57.0), 66.0, "11.0"],
+	"piede_mura": [Vector3(23.0, 2.2, 101.5), Vector3(29.0, 0.3, 95.5), 64.0, "11.0"],
+	"banchina": [Vector3(-10.6, 3.0, 66.5), Vector3(-7.8, -1.0, 60.0), 62.0, "11.0"],
+	"soglia": [Vector3(2.6, 3.0, 114.5), Vector3(2.0, 0.0, 104.0), 66.0, "11.0"],
+	"soglia_bordo": [Vector3(5.6, 2.0, 103.6), Vector3(12.0, -0.4, 104.2), 62.0, "11.0"],
+	"viale_giorno": [Vector3(4.5, 2.6, 68.5), Vector3(-1.0, 0.6, 60.0), 66.0, "11.0"],
 	"citta": [Vector3(-120.0, 70.0, 170.0), Vector3(20.0, 0.0, 10.0), 50.0, "16.0"],
 }
 
