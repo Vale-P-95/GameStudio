@@ -73,6 +73,7 @@ Non usare `godot-csharp`, `godot-multiplayer`, `godot-2d-movement` e `godot-tile
 | Topologia e UV per il gioco | `blender-retopology-uv`, `blender-texture-baking` |
 | Materiali | `blender-pbr-materials`, `blender-stylized-npr` (stile stilizzato) |
 | Scheletro e animazioni | `blender-character-rigging`, `blender-animation`, `blender-facial-shapekeys` |
+| Controllo di una clip (piedi che scivolano, giunte, rotazioni) e animazioni di creature a più zampe | `keyframe-coach` (alle sue due domande iniziali la risposta è: export Godot; stile dal documento d'arte, non chiedere a Valerio) |
 | Pelliccia, piume, vestiti | `blender-hair-grooming`, `blender-clothing` |
 | Ambienti e oggetti di scena | `blender-environment-kits`, `blender-hardsurface-modeling`, `blender-geometry-nodes` |
 | Controllo qualità prima dell'export | `blender-asset-qa`, `blender-game-optimization` |
@@ -138,6 +139,10 @@ Sono nel framework CCGS o nei pacchetti Blender e non erano in nessuna riga dell
 - **Traduzione dei testi di gioco** (italiano a inglese, con le voci dei personaggi): lo chiede il piano di localizzazione; la skill `localize` copre le stringhe, non la resa dei dialoghi.
 
 - **Misura dell'uso nelle sessioni cloud** (21/12/2026): `stay-within-limits` suggerisce `ccusage`, che legge i log locali e non funziona in cloud. Oggi il coordinatore legge lo stato del limite e il costo cumulato dai metadati delle sessioni; uno script che li riassuma per ondata renderebbe il controllo ripetibile.
+
+## Skill copiate da fuori: versioni fissate
+
+- `keyframe-coach`: [Guilherme-M-Mateus/keyframe-coach](https://github.com/Guilherme-M-Mateus/keyframe-coach), commit `9d21312d4984f78188b7317df74c1890f64df812` (21/10/2026), MIT (`.claude/skills/LICENSE-keyframe-coach`), copiata senza modifiche il 25/12/2026. Codice letto: `scripts/audit.py` legge soltanto, non usa la rete.
 
 ## Manutenzione
 
