@@ -4,13 +4,14 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - Riva dei cacciatori (16 pezzi), memoria del suolo all'accampamento, luoghi con una funzione (PR 762).
-- Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili.
 - Interni di avamposto e ghiacciaia arredati e visitabili (PR 756).
+- Banchisa a mosaico, segnale di fuoco, campo ricomposto per funzioni; primo piano riempito per gruppi e orme lungo i giri dei paesani (`extra_vita.py`, `tracks()` in `gen_camp.py`).
+- Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili (PR 774).
 
 ## Decisioni e perché
 
 ## PR
-- Unite: 474, 718, 753, 764.
+- Unite: 474, 718, 753, 771.
 - Aperte: 762, 774 (crepaccio).
 
 ## Problemi aperti
