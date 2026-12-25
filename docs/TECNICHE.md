@@ -47,6 +47,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
+| Appoggio e peso delle creature | piedi che toccano terra, corpo che anticipa le curve | nel gioco |
 | Memoria della posa | carne con inerzia e muscoli | nel gioco, su nove creature |
 | Passaggi per inerzia dei paesani | nessuno strappo tra un gesto e l'altro | nel gioco |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
@@ -426,6 +427,16 @@ Classifica con stime e fonti in [tech/tecniche-nuove-rendering-2026-12.md](tech/
 - **Misurato:** cloud, Pianure, 8 persone per 60 secondi: movimenti bruschi delle ossa da 51 a 11.
 - **Limiti:** costa solo nel mezzo secondo dopo un cambio; le creature e Wren hanno sistemi propri.
 - **Dove sta:** `src/gameplay/villagers/villager_blend.gd`; misura con `tools/godot/villager_motion_audit.tscn`.
+
+### Appoggio e peso delle creature
+- **Stato:** nel gioco su tutte le creature con `CreatureFooting`. Il kelpie (PR 532) lo riceverà quando entra; le sue piante sono già lette.
+- **Problema:** il gioco conosceva solo le ossa, non la pelle: tallone, dita e artigli finivano sotto terra (Humbaba fino a 28,7 cm quando parte), oppure il piede restava sospeso. Gambe tese al 100% con il ginocchio che scattava, corpo rigido nelle curve.
+- **Come funziona:** di ogni piede si conoscono i punti della pianta (`creature_soles.tres`). Se entrano nel terreno si piegano le dita, poi si alza il piede; un piede d'appoggio scende finché tocca. La gamba resiste dal 94,5% e non supera il 98,5% della lunghezza; il bacino si abbassa se serve; se la gamba non arriva più, la creatura fa un passo invece di trascinare il piede. `CreatureWeight` aggiunge testa e schiena che anticipano la curva e il tronco che si inclina in curva, in accelerazione e in frenata; durante un colpo si spegne da solo.
+- **Come si usa:** automatico. Se cambia il modello o lo scheletro di una creatura: `godot --headless --path . -s res://tools/godot/bake_creature_soles.gd -- nome`.
+- **Come si controlla:** `tools/godot/creature_weight_bench.gd` misura la pelle vera su un percorso fisso (affonda, galleggia, scivola, gamba tesa, scatto del ginocchio); `film_creature.gd` ha la vista `feet` e l'azione `wheel` (curva di corsa).
+- **Misurato (cloud, 25/12/2026), affondo massimo in camminata prima e dopo:** Humbaba 28,7 e 2,3 cm; Tarantasio 23,2 e 2,1; mapinguari 14,6 e 3,0; hodag 3,8 e 0,5. Costo per creatura vicina: circa 0,35 ms di processore per hodag (prima 0,12) e 0,26 per Humbaba (prima 0,08), solo entro 45 m dalla camera. Nessuna memoria video in più. Non misurato sul PC.
+- **Limiti:** il Tarantasio in corsa e in curva ha ancora qualche piede d'appoggio alto fino a 8-10 cm (gamba di 1,6 m), come prima. Il ginocchio di hodag e kappa scatta ancora in corsa, meno di prima: è nelle clip. La pianta non segue la pelle che appartiene soprattutto alla tibia.
+- **Dove sta:** `src/gameplay/creatures/creature_footing.gd`, `creature_weight.gd`, `creature_soles.gd`; immagini in `production/qa/evidence/appoggio-creature/`.
 
 ### Memoria della posa (animazione viva)
 - **Stato:** nel gioco su hodag, humbaba, kappa, mapinguari, sasabonsam, tarantasio, leshy, uomo selvatico e squonk. Manca il kelpie (non ancora nel gioco). Il prototipo resta in `prototypes/anim_viva/`.

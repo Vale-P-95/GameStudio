@@ -31,6 +31,8 @@ Ricerca del 25/12/2026, chiesta da Valerio. Sono riferimenti e idee: **niente è
    terreno anche quando è la clip a scendere sotto (kelpie, bonnacon, Humbaba: 5-7 cm).
 3. **Vento a due rumori** sull'erba, da confrontare con quello che abbiamo.
 
+**Stato (25/12/2026):** i punti 1 e 2 sono nel gioco per le creature, vedi "Appoggio e peso delle creature" in `docs/TECNICHE.md`.
+
 Ognuna va vista con un filmato prima e dopo, e misurata sul PC se aggiunge lavoro per fotogramma.
 
 ## Cercato senza un buon risultato
