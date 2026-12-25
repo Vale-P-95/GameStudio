@@ -20,7 +20,14 @@ const SLOTS := 32
 ## Horizons towards 180, 225, 270, 315 degrees.
 @export var high: TextureLayered
 ## Small copies of the heights in one column, first texture on top: feet and objects read them.
-@export var probes: Image
+@export var probes: Image:
+	set(value):
+		probes = value
+		_sizes.clear()
+
+## The probes as bytes, each texture at full size and then halved again and again.
+var _sizes: Array[PackedByteArray] = []
+var _side := 0
 
 
 ## The table of the shader: depth, level, swell, joints for every slot of the terrain.
@@ -32,21 +39,48 @@ func table() -> PackedVector4Array:
 	return values
 
 
-## Height (0..1) of texture `id` at `uv`, smooth between the texels.
-func height(id: int, uv: Vector2) -> float:
-	if probes == null or (id + 1) * probes.get_width() > probes.get_height():
+## Height (0..1) of texture `id` at `uv`, smooth between the texels. `blur`: width in uv of the
+## square that the height stands for, as the mipmap of the card.
+func height(id: int, uv: Vector2, blur := 0.0) -> float:
+	if _sizes.is_empty():
+		_unpack()
+	var side := _side
+	if side == 0 or id >= _sizes[0].size() / (side * side):
 		return level[id] if id < level.size() else 0.0
-	var side := probes.get_width()
-	var top := id * side
-	var at := uv * side - Vector2(0.5, 0.5)
-	var from := at.floor()
-	var part := at - from
-	var x := posmod(int(from.x), side)
-	var y := posmod(int(from.y), side)
-	var right := (x + 1) % side
-	var down := (y + 1) % side
-	return lerpf(
-		lerpf(probes.get_pixel(x, top + y).r, probes.get_pixel(right, top + y).r, part.x),
-		lerpf(probes.get_pixel(x, top + down).r, probes.get_pixel(right, top + down).r, part.x),
-		part.y
-	)
+	var size := 0
+	if blur * side > 1.0:
+		size = clampi(roundi(log(blur * side) / log(2.0)), 0, _sizes.size() - 1)
+		side >>= size
+	var bytes := _sizes[size]
+	var x := uv.x * side - 0.5
+	var y := uv.y * side - 0.5
+	var column := floorf(x)
+	var row := floorf(y)
+	var part := x - column
+	var left := posmod(int(column), side)
+	var right := left + 1 if left + 1 < side else 0
+	var high := posmod(int(row), side)
+	var top := (id * side + high) * side
+	var down := top + side if high + 1 < side else id * side * side
+	var near := bytes[top + left] * (1.0 - part) + bytes[top + right] * part
+	var far := bytes[down + left] * (1.0 - part) + bytes[down + right] * part
+	return (near + (far - near) * (y - row)) / 255.0
+
+
+func _unpack() -> void:
+	_side = probes.get_width() if probes != null else 0
+	_sizes = [PackedByteArray()]
+	if _side == 0:
+		return
+	var whole := probes.duplicate() as Image
+	whole.convert(Image.FORMAT_L8)
+	for i in whole.get_height() / _side:
+		var one := whole.get_region(Rect2i(0, i * _side, _side, _side))
+		one.generate_mipmaps()
+		var bytes := one.get_data()
+		for size in one.get_mipmap_count() + 1:
+			if size == _sizes.size():
+				_sizes.append(PackedByteArray())
+			var from := one.get_mipmap_offset(size)
+			var texels := (_side >> size) * (_side >> size)
+			_sizes[size].append_array(bytes.slice(from, from + texels))
