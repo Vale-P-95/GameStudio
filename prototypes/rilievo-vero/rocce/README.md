@@ -60,6 +60,8 @@ Triangoli erba compresa. Il terzo livello resta quello di oggi. "Rientro": dista
 ## Nel gioco
 Cotti 38 pezzi in 4 minuti. **Sì**: `borgo_town_wall*`, `borgo_wall_pillar`, `drystone_*`, `dry_fountain`, `dry_well`, `waymark_cairn`, massi del ciglio. **No**: `wall_retain_*`, che si appiattiscono. `wall_low_*`: poca differenza e macchie di muschio. [Tavola](../../../production/qa/evidence/rilievo-suolo/muri-prima-e-dopo.jpg).
 
+**Già nel gioco** (25/12/2026): `borgo_town_wall`, `borgo_town_wall_b`, `borgo_wall_pillar`, `drystone_a/b/broken/end`, `dry_fountain`, livelli vicino e medio; il livello lontano e le collisioni sono quelli di prima ([immagini](../../../production/qa/evidence/rilievo-suolo/muri-nel-gioco.jpg)). Memoria video delle mesh da 5,4 a 3,7 MB, texture invariate. Per tornare indietro basta rimettere i GLB dal commit precedente. Lo strumento va sempre lanciato sugli originali: ripassare un pezzo già ritagliato lo consuma.
+
 ## Limiti
 - A 5 m il guadagno è discreto sui muretti e quasi nullo sulla fontana. Si vede bene sotto i 3 m e sulle mura.
 - Con la luce a tre toni le facce al sole si appiattiscono: metà dell'effetto viene dalle UV pulite. Oggi nel gioco `kit_surface` usa la luce del motore, non i tre toni (ultima coppia di muretti nella tavola).

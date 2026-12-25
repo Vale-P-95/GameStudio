@@ -57,7 +57,15 @@ def read_glb(path):
     return parts
 
 
-def write_glb(path, name, parts):
+def looks(path):
+    """Materials of a GLB with the textures they name, which stay files of their own."""
+    raw = Path(path).read_bytes()
+    doc = json.loads(raw[20:20 + struct.unpack("<I", raw[12:16])[0]])
+    assert all("uri" in i for i in doc.get("images", [])), "textures inside the GLB"
+    return {k: doc[k] for k in ("materials", "textures", "images", "samplers", "extensionsUsed") if k in doc}
+
+
+def write_glb(path, name, parts, look=None):
     """Colours as 8 bit and UV as 16 bit, 24 bytes of geometry a vertex; returns GPU bytes."""
     blob, views, accs, prims, weight = b"", [], [], [], 0
 
@@ -88,6 +96,11 @@ def write_glb(path, name, parts):
            "nodes": [{"mesh": 0, "name": name}], "meshes": [{"primitives": prims, "name": name}],
            "materials": [{"name": p["material"]} for p in parts], "accessors": accs,
            "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
+    if look:
+        doc |= look
+        labels = [m["name"] for m in look["materials"]]
+        for p, prim in zip(parts, prims):
+            prim["material"] = labels.index(p["material"])
     text = json.dumps(doc).encode()
     text += b" " * (-len(text) % 4)
     Path(path).write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(blob))
@@ -538,7 +551,7 @@ def bake(path, out, seed, soil, rock, big, density):
         if level and not big and far_file.exists():
             others = [stone] + [p for p in read_glb(far_file) if p["material"] != stone["material"]]
         whole = [done if p is stone else p for p in others]
-        weight = write_glb(out / f"{name}{('', '_LOD1')[level]}.glb", name, whole)
+        weight = write_glb(out / f"{name}{('', '_LOD1')[level]}.glb", name, whole, looks(path))
         result[level] = [sum(len(p["F"]) for p in whole), round(weight / 1024)]
     far = np.array(in_far)
     stats |= {"stones": len(blocks), "kept_triangles": int(kept.sum()), "area_m2": round(float(area), 1),
