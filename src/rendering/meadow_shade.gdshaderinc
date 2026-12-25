@@ -14,7 +14,7 @@ uniform float ms_shape : hint_range(0.0, 1.0) = 1.0;
 // How far the light, and the blades themselves, follow the side of a tuft.
 uniform float ms_turn : hint_range(0.0, 3.0) = 2.2;
 // How much the blades of a tuft share one light.
-uniform float ms_together : hint_range(0.0, 1.0) = 0.8;
+uniform float ms_together : hint_range(0.0, 1.0) = 1.0;
 // What the light of the sun is multiplied by on the tops and in the hollows of the meadow, and what
 // brings the mean back to that of the meadow without the field.
 uniform vec3 ms_top = vec3(1.42, 1.18, 0.60);
@@ -23,9 +23,12 @@ uniform float ms_level = 1.0;
 // How far the pigment of the deepest blades turns to violet (0-1).
 uniform float ms_violet : hint_range(0.0, 1.0) = 0.0;
 // How much of the difference from one blade to the next is smoothed away (0-1).
-uniform float ms_calm : hint_range(0.0, 1.0) = 0.6;
+uniform float ms_calm : hint_range(0.0, 1.0) = 1.0;
+// How much the seed heads, and every blade far away, take the colour of their tuft (0-1).
+uniform float ms_ears : hint_range(0.0, 1.0) = 0.7;
+uniform float ms_far : hint_range(0.0, 1.0) = 0.6;
 // How far down its own height a blade follows the shade (0 = all of it as its tip).
-uniform float ms_depth : hint_range(0.0, 1.0) = 0.2;
+uniform float ms_depth : hint_range(0.0, 1.0) = 0.0;
 uniform float ms_splay : hint_range(0.0, 1.5) = 0.6;
 
 float ms_shown(float away) {

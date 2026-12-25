@@ -35,6 +35,10 @@ static var _declared := false
 @export_range(5.0, 200.0, 1.0) var distance_end := 45.0
 @export_range(0.0, 1.0, 0.05) var strength := 1.0
 
+## Only things that fill their pixels, for shaders of the ground and of what stands on it: blades
+## finer than a pixel neither give nor take a shadow (see MicroShadows). Needs MSAA to tell.
+@export var solid_only := false
+
 ## The light whose shadows these are.
 var sun: DirectionalLight3D
 
@@ -304,6 +308,7 @@ func push_constant(block: Dictionary, lens: Projection, size: Vector2i) -> Packe
 	bytes.encode_float(60, distance_end)
 	bytes.encode_float(64, strength)
 	bytes.encode_float(68, 2.0 / (absf(lens.y.y) * size.y))
+	bytes.encode_float(72, 1.0 if solid_only else 0.0)
 	return bytes
 
 

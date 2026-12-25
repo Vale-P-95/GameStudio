@@ -40,7 +40,12 @@ const TURNED := """
 	NORMAL = normalize(mix(NORMAL, normalize(ms_up + ms_lean * ms_turn), ms_mass));"""
 ## Fewer differences from blade to blade, so that the masses are read first.
 const GRAIN := "paint *= 0.86 + 0.28 * fract(v_tone * 13.0);"
-const CALMED := "\n	paint /= mix(1.0, 0.86 + 0.28 * fract(v_tone * 13.0), ms_mass * ms_calm);"
+const CALMED := """
+	paint /= mix(1.0, 0.86 + 0.28 * fract(v_tone * 13.0), ms_mass * ms_calm);
+	// Pale heads and dark feet thinner than a pixel flicker as one walks: they lean to the colour
+	// of the tuft, the heads everywhere and the rest as it goes away.
+	float ms_blur = max(v_ear * ms_ears, smoothstep(6.0, 30.0, -VERTEX.z) * ms_far);
+	paint = mix(paint, mix(blade, tip_color, 0.35), ms_mass * ms_blur);"""
 const SKY := "AO = mix(0.45, 1.0, smoothstep(0.0, 0.6, v_height));"
 const SKY_SHADED := """
 	AO = mix(AO, 1.0, ms_mass * ms_calm * 0.6) * (1.0 - 0.45 * ms_hollowness(ms_relief_here));
