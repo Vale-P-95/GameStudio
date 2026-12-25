@@ -1,6 +1,6 @@
 # Scrigni e nascondigli: cosa si trova e dove
 
-> **Stato: tavole approvate da Valerio (24/12/2026), modelli fatti (`assets/art/3d/props/containers/`).** Niente è ancora posato nelle terre. Le quantità per terra restano da provare.
+> **Stato: tavole approvate da Valerio (24/12/2026), modelli fatti (`assets/art/3d/props/containers/`).** **Posati a Stillmere (25/12/2026)**, con apertura e contenuto; i punti delle altre sei terre sono scritti e da provare nel gioco. Dati: `src/levels/<terra>/data/<terra>_containers.json`, dove ogni riga dice nel campo `why` chi l'ha lasciato lì.
 > Tavole in `assets/art/concept/containers/`, prompt in `assets/ai-generated/prompts/scrigni-ricompense-2026-12-24.md`.
 > Non aggiunge trama, missioni, valute o materiali nuovi.
 
@@ -46,10 +46,18 @@ Uno per terra, il premio di una Mappe del tesoro (un pezzo d'arma unico). Ognuno
 4. Nessuna parte di creature (D-020).
 5. Niente si perde per sempre (piano dell'inventario §4).
 
+## Com'è a Stillmere
+
+- 4 fagotti da 10 monete, 6 cesti di materiali, 4 casse lunghe, 4 cofanetti, 2 astucci e la nassa affondata.
+- Le 40 monete della terra stanno solo nei fagotti: prima erano in due casse lunghe.
+- La nassa è al pontile delle reti del villaggio, in una buca del fondale; il nodo col nastro rosso è sul palo. Dentro c'è il rampino a mulinello, che prima era in una borsa a terra: ogni arma ha una fonte sola.
+- Ogni contenitore sta accanto a qualcosa che lo spiega (ceppo, tronco, ormeggio, banco, mucchio di pietre) e la nassa non ha pulviscolo: la tradisce solo il segno.
+- Vuotato, resta aperto e senza niente dentro, anche riaprendo la partita.
+
 ## Da decidere o verificare
 
-- Quanti contenitori per terra: la tabella dà circa 25, da provare a Stillmere.
-- Il pezzo unico nella cassa di ghiaccio: oggi il piccone del relitto sta nella cassa lunga della grotta (§15); va spostato lì o scelto un altro pezzo.
+- **Bauli delle fogge e astucci delle mappe del tesoro**: non posati, perché vestiti come premio e mappe non sono ancora nel gioco.
+- **Nascondigli di Cedar Deep, Hollow Plains, Narrows e Scrivenhold**: il pezzo unico non esiste, perché mancano le finiture delle armi di quelle terre (armi e valuta §15). Il posto è scelto, il premio no.
+- Quanti contenitori per terra: a Stillmere sono 21; le altre terre seguono lo stesso conto.
 - Bassa marea, lampada che scioglie, argano e righelli sono meccaniche da costruire. Stillmere e Hollow Plains sono le più economiche.
 - La cera dei sigilli deve restare ambra: in alcune tavole esce rossa, che è il colore dei segni della Cancelleria.
-- Modelli 3D: fatti in Blender, senza crediti; restano da posare nelle terre e da collegare alle ricompense.

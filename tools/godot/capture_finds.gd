@@ -4,7 +4,8 @@
 ##   godot --path . --fixed-fps 30 -s res://tools/godot/capture_finds.gd -- \
 ##     <scene> <out.jpg> [name,...] [turn] [open] [hour]
 ## Without names every weapon is taken. <turn> moves the camera around it (degrees). A name can
-## carry its own view, "name:turn:distance:height" (degrees, metres). "open" shows containers open.
+## carry its own view, "name:turn:distance:height" (degrees, metres),
+## and can be there more than once. "open" shows containers open.
 ## With "-" for <out.jpg> it only prints, also without a display (--headless).
 ## Prints for each place its height over the ground and the water, and what stands in it.
 extends SceneTree
@@ -21,7 +22,8 @@ var _world: Node3D
 var _camera := Camera3D.new()
 var _places: Array[Node3D] = []
 var _cells: Array[Image] = []
-var _views: Dictionary[String, PackedStringArray] = {}
+## What each picture shows, beside the place of the same number: [name, turn, distance, height].
+var _views: Array[PackedStringArray] = []
 var _args: PackedStringArray
 var _frame := 0
 
@@ -51,7 +53,7 @@ func _process(_delta: float) -> bool:
 		if at >= _places.size():
 			_save()
 			return true
-		_look_at(_places[at])
+		_look_at(_places[at], _views[at])
 	elif step == PAUSE - 3:
 		RenderingServer.render_loop_enabled = true
 	elif step == PAUSE - 1:
@@ -68,17 +70,20 @@ func _start() -> void:
 		layer.visible = false
 	# No game types here: this script is read before the autoloads they need.
 	var finds := _world.get_node("WeaponFinds")
+	var asked: Array[PackedStringArray] = []
 	for entry in _args[2].split(",", false) if _args.size() > 2 else PackedStringArray():
-		_views[entry.get_slice(":", 0)] = entry.split(":")
+		asked.append(entry.split(":"))
 	var all: Array = (
 		finds.get("spots") + ([finds.get("stall")] if finds.get("stall") != null else [])
 	)
-	if not _views.is_empty() and _world.has_node("Collectibles"):
+	if not asked.is_empty() and _world.has_node("Collectibles"):
 		all += _world.get_node("Collectibles").get("spots")
 	for place: Node3D in all:
-		if _views.is_empty() or _views.has(String(place.name)):
-			_places.append(place)
-			_report(place)
+		if asked.is_empty():
+			_add(place, [])
+		for view in asked:
+			if view[0] == String(place.name):
+				_add(place, view)
 	if _args.size() > 5:
 		for cycle in root.find_children("*", "DayNightCycle", true, false):
 			cycle.set("time_of_day", float(_args[5]))
@@ -114,9 +119,14 @@ func _go_light() -> void:
 		ground.code = ground.code.replace("_mipmap_anisotropic", "_mipmap")
 
 
-func _look_at(place: Node3D) -> void:
+func _add(place: Node3D, view: PackedStringArray) -> void:
+	_places.append(place)
+	_views.append(view)
+	_report(place)
+
+
+func _look_at(place: Node3D, view: PackedStringArray) -> void:
 	var stall := place.name == &"WeaponStall"
-	var view: PackedStringArray = _views.get(String(place.name), PackedStringArray())
 	var turn := deg_to_rad(float(_args[3]) if _args.size() > 3 else 20.0)
 	var far := 6.0 if stall else 3.6
 	var high := 0.9

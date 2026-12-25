@@ -8586,6 +8586,30 @@
    "lift": 0.0,
    "pitch": 0.0,
    "doors": []
+  },
+  {
+   "piece": "marsh_work_bench",
+   "x": -247,
+   "y": 0.95,
+   "z": 63,
+   "yaw": -20,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
+  },
+  {
+   "piece": "marsh_stump_step",
+   "x": -459.6,
+   "y": 0.43,
+   "z": -212.6,
+   "yaw": 35,
+   "sy": 1.0,
+   "solid": true,
+   "lift": 0.0,
+   "pitch": 0.0,
+   "doors": []
   }
  ]
 }
