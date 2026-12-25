@@ -37,4 +37,4 @@ func test_a_new_bark_wears_its_own_pictures_and_moss() -> void:
 
 
 func test_a_tree_off_the_list_keeps_the_bark_of_its_atlas() -> void:
-	assert_str(TreeLibrary.bark_of("tree_bush_a")).is_empty()
+	assert_str(TreeLibrary.bark_of("tree_persimmon_a")).is_empty()
