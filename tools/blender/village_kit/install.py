@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 KIT = ROOT / "assets/art/3d/environments/hollow_plains/hp_house_kit"
-LANDS = {"coast": "narrows", "mountain": "eight_vales", "floe": "floe", "marsh": "stillmere"}
+LANDS = {"forest": "cedar_deep", "coast": "narrows", "mountain": "eight_vales", "floe": "floe", "marsh": "stillmere"}
 
 
 def linked_images(glb):

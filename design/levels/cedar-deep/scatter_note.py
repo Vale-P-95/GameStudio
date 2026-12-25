@@ -37,6 +37,9 @@ def main():
     ):
         was, now = [of(i) for i in old[key]], [of(i) for i in new[key]]
         _note(base, [i for i in now if i not in was], [i for i in was if i not in now], later, dropped)
+    for name, path in old["paths"].items():
+        if new["paths"].get(name) != path:
+            base.setdefault("paths", {}).setdefault(name, path)
     with open(BASE, "w", encoding="utf-8") as f:
         json.dump(base, f, ensure_ascii=False)
     print({k: len(v) for k, v in base.items() if isinstance(v, list)})

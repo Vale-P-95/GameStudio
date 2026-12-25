@@ -89,6 +89,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 93 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 
 ### Strumenti di misura e controllo
@@ -103,6 +104,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
 | Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
+| Controllo delle radici sospese | inventata | in uso | ha trovato 8 cedri giganti con radici in aria | [scheda](#controllo-delle-radici-sospese) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 ### Scartate: non rifarle senza un motivo nuovo
@@ -289,6 +291,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** `sky_light` (0-1), `ground_drop` e `ground` per ora, nei preset di luce.
 - **Limiti:** non sa se qualcosa copre il cielo: per quello c'è la PR 720, che si può sommare.
 - **Attenzione ai colori opposti:** un orizzonte arancio sotto un cielo blu dà malva anche in alto, e la neve lo prende. Al Floe l'orizzonte è grigio caldo e l'oro sta solo nell'alone del sole.
+- **Prima il verso del sole, poi i colori:** a Cedar Deep la tavola è in controluce. Girare il percorso del sole dietro il villaggio (`sun_turn` 115, `noon_elevation` 40) ha avvicinato luce e contrasto più di ogni tinta.
 - **Dove sta:** `src/levels/atmosphere/`, `assets/art/shaders/storybook_sky.gdshader`.
 
 ### Sfumature senza bande
@@ -404,6 +407,20 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
 - **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
 - **Dove sta:** `tools/blender/village_kit/lean.py`.
+
+### Ricomporre un borgo sulla sua tavola
+
+- **Che cosa fa:** avvicina un villaggio già costruito alla sua tavola senza rifarne i modelli.
+- **Come:** si mette una telecamera fissa nel punto da cui è disegnata la tavola (`villaggio_tavola` in `cedar_deep_shots.gd`), si elencano le differenze di posizione, quota e primo piano, poi si cambiano solo i dati di `gen_village.py`. Terreno, roccia, strade e percorsi dei paesani si rigenerano.
+- **Attenzioni:** la strada va scavata prima di alzare la terrazza, altrimenti taglia lo sperone; la zona di roccia scolpita sfuma negli ultimi 6 m, quindi va tenuta più larga della parete; i posti dei paesani (anche i punti di uscita) seguono l'edificio a cui appartengono; dove il cortile è battuto si aggiunge un poligono `bare` alle regole del verde.
+- **Dove:** `design/levels/cedar-deep/gen_village.py`, `gen_gorge_rock.py`, `tools/blender/village_kit/late_cedar*.py`.
+
+### Controllo delle radici sospese
+
+- **Che cosa fa:** dice di quanti metri le radici di un albero grande restano in aria vicino a un ciglio.
+- **Come:** si prendono i vertici bassi del modello, si girano e scalano come nella scena e si confronta la loro altezza con quella del terreno sotto. Si prova ogni rotazione a passi di 5° e si tiene la migliore; se non basta si arretra l'albero o si aggiunge un pendio di terra sotto le radici.
+- **Risultato:** a Cedar Deep 8 cedri giganti avevano radici in aria, fino a 7,7 m.
+- **Dove:** `CEDAR_TURN`, `ROOT_SLOPE` e `ROOT_FILL` in `design/levels/cedar-deep/gen_gorge.py`.
 
 ### Stanze con luce nei vertici e tabelle
 - **Origine:** inventata
@@ -759,8 +776,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** il giro completo su `main` era arrivato a 70 minuti su un limite di 75: 26 di test, 24 di import, 9 per salvare una cache mai ripresa.
 - **Come funziona:** `import_sidecars.sh` conserva nella cache anche i `.import` scritti da Godot; senza, il motore reimporta ogni modello che non li ha in git (circa 7000). Se un `.import` cambia in git, vince git. `run_tests.sh` divide i file di test in tre processi di durata simile, ognuno con la sua cartella `user://`, e fallisce se un file non è stato eseguito.
 - **Come si usa:** gira da solo. In locale, con Godot 4.7.2 nel percorso: `tools/ci/run_tests.sh 3`. I tempi in `tools/ci/test_seconds.txt` servono solo a bilanciare i gruppi.
-- **Misurato:** su un progetto di prova, da 5 modelli reimportati su 6 a nessuno; un modello cambiato viene reimportato. I tempi veri sono nella PR.
-- **Limiti:** dopo modifiche a molti modelli l'import torna lungo. I file LFS si riscaricano a ogni giro (11 GB, sopra il limite delle cache di GitHub).
+- **Misurato:** su un progetto di prova, da 5 modelli reimportati su 6 a nessuno; un modello cambiato viene reimportato. Nella CI, con la cache nuova: import da 30 a 4 minuti, test da 26 a 11, giro di una PR da circa 45 a 22 minuti (PR 787).
+- **Limiti:** dopo modifiche a molti modelli l'import torna lungo. Su `main` si aggiungono 4-5 minuti per salvare la cache. I file LFS si riscaricano a ogni giro (11 GB, sopra il limite delle cache di GitHub).
 - **Dove sta:** `tools/ci/`, `.github/workflows/godot-ci.yml`.
 
 ### Laboratorio della luce
@@ -818,6 +835,7 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 - **Ucupaint:** da codice il risultato è piatto e non segue le pietre. Va bene solo per ritocchi a mano.
 - **Sculta:** case più piatte che in Blender, niente texture né scheletri. Dettagli in fondo a [ERRORI.md](ERRORI.md).
 - **Marionette** (Animatica, 59 $ una volta, Blender 5.0+, solo schede lette): si trascina mano, piede o bacino e il corpo segue. Scartato il 25/12 (Valerio): è pensato per il mouse e noi animiamo da script, è fatto per corpi umani e non risultano i quadrupedi. Da riprendere solo se Valerio vorrà animare Wren a mano (prima verificare lo scheletro). Fonti: [sito](https://animatica.ai/marionette), [Digital Production](https://digitalproduction.com/2026/10/21/animatica-marionette-blender-motion-editing/), [80.lv](https://80.lv/articles/new-blender-add-on-makes-character-posing-much-easier/).
+- **MotionBricks** (NVIDIA, [progetto](https://github.com/NVlabs/motionbricks), solo letto): genera fuori dal gioco un movimento umano tra pose date, da 0,6 a 1,9 s a 30 Hz, su scheletro SOMA o robot G1. Annotato e non provato per scelta di Valerio (25/12). Vuole una scheda NVIDIA con TensorRT (gli autori usano una RTX 4090), nessuna integrazione con Godot trovata, solo corpi umani. Codice Apache 2.0, pesi NVIDIA Open Model Agreement con uso commerciale; i movimenti di esempio sono solo per prove.
 - **Solo valutati, non provati:** Auto UV (abbiamo xatlas), Easy HDRI, Realtime Materials (i materiali si perdono nel GLB), Alt Tab Ocean, Buildify, UniRig (vuole 8 GB di memoria video), UVgami, pesi aperti di Hunyuan3D (la licenza esclude l'Europa), Tweenery, Surface Weight Paint, BVH-Motion-Retargeter, Kimodo.
 - **Dove sta:** [addon provati](../tools/blender-addons/README.md), [otto addon valutati](ricerche/addon-blender/README.md), [altri addon e skill](ricerche/skill-video-e-addon/README.md).
 
