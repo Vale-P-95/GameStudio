@@ -53,6 +53,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 ## 4. Come è costruito
 
 - **Quote.** Il mare sta a 10 m. Banchina a 12,6 m, poi piani a 15,85, 19,1, 22,35, 25,6, 28,85 e 32,1 m: ogni salto è una scala del kit da 3,25 m su 7,8 m. La riva sopravvento ha due piani, a 13 e 16,25 m. `FLOORS`, `WEST_FLOORS` e `STAIRS` in `gen_strait.py` decidono tutto.
+- **Mare fondo.** Fuori dal banco lo stretto è profondo dieci metri: Wren lo nuota con la testa fuori (piano `SwimDepth`, come nel lago di Stillmere), non cammina sul fondo.
 - **Case.** 15 case fra porto (11) e riva sopravvento (4, color acqua), elencate in `HOMES` di `gen_harbour.py`. La torre delle maree è il faro.
 - **Banchine.** Moduli di 3 m, con scalette e pontili, sul filo delle due rive.
 - **Barche e mestieri.** Barche in secca e a galla, reti, pesce ad asciugare, nasse, panni e lampioni (pezzi `marsh_*` di Stillmere). Il ponte di corda viene da Cedar Deep, botti e panche da Hollow Plains.
