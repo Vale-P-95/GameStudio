@@ -2620,3 +2620,132 @@ msgstr "Loose the sail [{key}]"
 
 msgid "UI.TRAVEL.REFUGE.sledge_house"
 msgstr "The sledge house"
+
+msgid "UI.MENU.LOAD"
+msgstr "Load"
+
+msgid "UI.MENU.OPTIONS"
+msgstr "Options"
+
+msgid "UI.MENU.CREDITS"
+msgstr "Credits"
+
+msgid "UI.OPTIONS.TITLE"
+msgstr "Options"
+
+msgid "UI.OPTIONS.GAME"
+msgstr "Game"
+
+msgid "UI.OPTIONS.VIDEO"
+msgstr "Video"
+
+msgid "UI.OPTIONS.AUDIO"
+msgstr "Audio"
+
+msgid "UI.OPTIONS.CONTROLS"
+msgstr "Controls"
+
+msgid "UI.OPTIONS.ACCESS"
+msgstr "Accessibility"
+
+msgid "UI.OPTIONS.BACK"
+msgstr "Back"
+
+msgid "UI.OPTIONS.LANGUAGE"
+msgstr "Language"
+
+msgid "UI.OPTIONS.COMFORT"
+msgstr "Comfort"
+
+msgid "UI.FOOTER.TAB"
+msgstr "change tab"
+
+msgid "UI.PRESETS.SHORT_SIGHT"
+msgstr "Easier on the eyes"
+
+msgid "UI.PRESETS.SHORT_HEARING"
+msgstr "Sounds written on screen"
+
+msgid "UI.PRESETS.SHORT_MOTION"
+msgstr "Less motion"
+
+msgid "UI.CONTROLS.CAMERA"
+msgstr "Camera"
+
+msgid "UI.CONTROLS.KEYS"
+msgstr "Buttons"
+
+msgid "UI.CONTROLS.MOUSE_SPEED"
+msgstr "Mouse sensitivity"
+
+msgid "UI.CONTROLS.STICK_SPEED"
+msgstr "Stick sensitivity"
+
+msgid "UI.CONTROLS.INVERT_X"
+msgstr "Invert horizontal"
+
+msgid "UI.CONTROLS.INVERT_Y"
+msgstr "Invert vertical"
+
+msgid "UI.CONTROLS.TAKEN"
+msgstr "That input is taken: give this action one first."
+
+msgid "UI.PAUSE.LOAD"
+msgstr "Return to the last reading"
+
+msgid "UI.CONFIRM.YES"
+msgstr "Yes"
+
+msgid "UI.CONFIRM.NO"
+msgstr "No"
+
+msgid "UI.CONFIRM.OVERWRITE"
+msgstr "Overwrite this bookmark? The game in it will be lost."
+
+msgid "UI.CONFIRM.DELETE"
+msgstr "Delete this bookmark? It cannot be recovered."
+
+msgid "UI.CONFIRM.LOAD"
+msgstr "Return to the last reading? What happened since will be lost."
+
+msgid "UI.CONFIRM.MENU"
+msgstr "Return to the main menu? What happened since the last reading will be lost."
+
+msgid "UI.CONFIRM.QUIT"
+msgstr "Quit the game? What happened since the last reading will be lost."
+
+msgid "UI.SLOTS.LOAD"
+msgstr "Load"
+
+msgid "UI.SLOTS.NEW"
+msgstr "New game"
+
+msgid "UI.SLOTS.NAME"
+msgstr "Bookmark {number}"
+
+msgid "UI.SLOTS.EMPTY"
+msgstr "empty"
+
+msgid "UI.SLOTS.BROKEN"
+msgstr "damaged save"
+
+msgid "UI.SLOTS.PAGES"
+msgstr "pages: {count}"
+
+msgid "UI.SLOTS.DELETE"
+msgstr "Delete"
+
+msgid "UI.CREDITS.GAME"
+msgstr "A game by"
+
+msgid "UI.CREDITS.ENGINE"
+msgstr "Engine"
+
+msgid "UI.CREDITS.ADDONS"
+msgstr "Components"
+
+msgid "UI.CREDITS.FONTS"
+msgstr "Fonts"
+
+msgid "UI.KEY.ENTER"
+msgstr "Enter"

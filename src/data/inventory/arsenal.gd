@@ -8,6 +8,7 @@ extends RefCounted
 
 signal changed
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 const MELEE_SLOTS := 2
 
 var owned: Array[StringName] = []
@@ -108,15 +109,15 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> void:
-	_read(owned, state.get("owned", []))
-	_read(melee, state.get("melee", []))
+	_read(owned, state.get("owned"))
+	_read(melee, state.get("melee"))
 	melee.resize(MELEE_SLOTS)
-	ranged = StringName(state.get("ranged", ""))
-	_read(opened, state.get("opened", []))
-	lands.assign(state.get("lands", []))
-	_read(pages_paid, state.get("pages_paid", []))
-	_read(pages_gifted, state.get("pages_gifted", []))
-	free_made.assign(state.get("free_made", []))
+	ranged = StringName(SaveRead.as_text(state.get("ranged")))
+	_read(opened, state.get("opened"))
+	lands.assign(SaveRead.as_texts(state.get("lands")))
+	_read(pages_paid, state.get("pages_paid"))
+	_read(pages_gifted, state.get("pages_gifted"))
+	free_made.assign(SaveRead.as_texts(state.get("free_made")))
 	changed.emit()
 
 
@@ -124,7 +125,7 @@ static func _plain(ids: Array[StringName]) -> Array:
 	return ids.map(func(id: StringName) -> String: return String(id))
 
 
-static func _read(into: Array[StringName], from: Array) -> void:
+static func _read(into: Array[StringName], from: Variant) -> void:
 	into.clear()
-	for id: String in from:
+	for id in SaveRead.as_texts(from):
 		into.append(StringName(id))

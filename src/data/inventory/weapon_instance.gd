@@ -3,6 +3,8 @@
 class_name WeaponInstance
 extends RefCounted
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
+
 var uid: int
 var custom_name := ""
 var family_id: StringName
@@ -26,12 +28,12 @@ func to_dict() -> Dictionary:
 
 static func from_dict(data: Dictionary) -> WeaponInstance:
 	var weapon := WeaponInstance.new()
-	weapon.uid = int(data.get("uid", 0))
-	weapon.custom_name = data.get("custom_name", "")
-	weapon.family_id = StringName(data.get("family_id", ""))
-	weapon.head = PartInstance.from_dict(data.get("head", {}))
-	weapon.haft = PartInstance.from_dict(data.get("haft", {}))
-	weapon.binding = PartInstance.from_dict(data.get("binding", {}))
-	for entry: String in data.get("grafts", []):
+	weapon.uid = SaveRead.as_int(data.get("uid"))
+	weapon.custom_name = SaveRead.as_text(data.get("custom_name"))
+	weapon.family_id = StringName(SaveRead.as_text(data.get("family_id")))
+	weapon.head = PartInstance.from_dict(SaveRead.as_dict(data.get("head")))
+	weapon.haft = PartInstance.from_dict(SaveRead.as_dict(data.get("haft")))
+	weapon.binding = PartInstance.from_dict(SaveRead.as_dict(data.get("binding")))
+	for entry in SaveRead.as_texts(data.get("grafts")):
 		weapon.graft_ids.append(StringName(entry))
 	return weapon
