@@ -1,0 +1,23 @@
+# Eight Vales
+
+Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+
+## Stato
+- Erba alleggerita, risaie, pinnacoli, poderi e mercato, scrigni.
+- Roccia scavata dietro le cascate, valle coltivata, eremo del campanaro, acqua al mulino (PR 753).
+
+## Decisioni e perché
+- L'erba fuori dalle distanze di dissolvenza non viene calcolata: stessa immagine (0,05% di pixel diversi), meno lavoro.
+
+## PR
+- Unite: 560, 564, 573 (pinnacoli e oggetti variati), 753.
+
+## Problemi aperti
+- Collisioni di rastrelliere e legna; sentieri, lanterne sulle scale, prato mosso; ciglio dei muretti di risaia.
+- Gola vicino al limite di 16,7 ms.
+
+## Prossimo passo
+Vedi STATO.md nella cartella condivisa ambienti/eight-vales.
+
+## Dove leggere
+- [livelli](../../design/levels/eight-vales/)

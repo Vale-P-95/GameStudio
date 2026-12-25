@@ -1,7 +1,7 @@
 # Addon Blender e skill nuove, YouTube e Reddit
 
 Ricerca del 25/12/2026, chiesta da Valerio: cosa non abbiamo ancora che può migliorare grafica e animazioni, e come
-leggere video YouTube e post di Reddit. Niente è stato installato nel progetto o sul PC. Gli otto addon già valutati sono in
+leggere video YouTube e post di Reddit. Niente è stato installato sul PC. Su richiesta di Valerio, poi, `keyframe-coach` è stata aggiunta al progetto (vedi la prova sotto). Gli otto addon già valutati sono in
 [../addon-blender/README.md](../addon-blender/README.md).
 
 ## YouTube
@@ -29,10 +29,26 @@ Oggi non c'è una via da installare.
 
 | Skill | Cosa aggiunge | Parere |
 |---|---|---|
-| [keyframe-coach](https://github.com/Guilherme-M-Mateus/keyframe-coach) (MIT) | 12 principi per i giochi e un controllo automatico delle clip: piedi che scivolano, giunte dei cicli, rotazioni che saltano, chiavi lineari | **La più utile.** Lo script di controllo è di sola lettura e non usa la rete (letto tutto). Non eseguito |
+| [keyframe-coach](https://github.com/Guilherme-M-Mateus/keyframe-coach) (MIT) | 12 principi per i giochi e un controllo automatico delle clip: piedi che scivolano, giunte dei cicli, rotazioni che saltano, chiavi lineari | **Aggiunta al progetto** il 25/12 (commit 9d21312). Lo script di controllo è di sola lettura e non usa la rete. Provata, vedi sotto |
 | [blender-procedural-animation-skill](https://github.com/remi-kailli/blender-procedural-animation-skill) (MIT) | metodo di regia e animazione tutto in Python: pose chiave, peso, arti, mani e contatti, revisione | Utile il metodo per corpo e mani. Il flusso completo usa molti agenti: costa token. Non eseguito |
 | [blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills) | image-to-3D | L'abbiamo già, identica |
 | [claude-blender-skills](https://github.com/mromidev/claude-blender-skills) (MIT) | filmati e foreste in Blender | Non serve al gioco |
+
+## Prova di keyframe-coach sulle clip (25/12/2026)
+
+Modulo `bpy` 5.3.1 nel cloud: 66 clip di Wren (`char_wren_blade_combat.glb`), cavallo d'acqua (kelpie, 6), bonnacon (6), Humbaba (17).
+Nessuna rotazione ribaltata e nessuna chiave di scala.
+
+| Cosa | Misura | Quanto fidarsi |
+|---|---|---|
+| Zoccoli e piedi sotto il terreno in camminata e corsa | kelpie 6-7 cm, bonnacon 5-6 cm, Humbaba 5-6 cm (corsa stanca) | Alto: a riposo stanno a quota zero. Da guardare nel gioco, che può correggere l'appoggio |
+| Appoggio irregolare in camminata (il piede accelera e rallenta mentre tocca terra) | Humbaba da 3 a 25 cm per fotogramma; anche kelpie, bonnacon, Wren in jog e sprint | Indizio: può far sembrare che i piedi scivolino. Da guardare nel gioco |
+| `Climb_Loop` di Wren non torna al punto di partenza | anche 8,6 cm più in alto, avambraccio 10,9 cm | Da guardare: può essere la salita voluta, o uno scatto a ogni ciclo |
+| `Crouch_Fwd_Loop` di Wren | 1,8 cm di stacco sul piede | Piccolo, da correggere quando si tocca la clip |
+
+Falsi allarmi sulle nostre clip: le righe `INTERPOLATION` (le chiavi di un GLB importato sono tutte lineari); le giunte sotto 1 cm nei
+cicli da fermi; `Move_Jump_Run` e `Move_Land_Run`, che non sono cicli ma hanno "Run" nel nome; il piede "che scivola" di 5 mm da fermi.
+Il file di combattimento di Wren non contiene la mesh: i controlli sul terreno usano le ossa e valgono meno.
 
 ## Addon per Blender
 
@@ -40,12 +56,14 @@ Tutti GPL o MIT: si possono usare per un gioco venduto. **Nessuno è stato prova
 
 | Addon | A cosa ci servirebbe | Parere |
 |---|---|---|
-| Flow (extensions.blender.org, gratis) | ondeggiamento di code, mantelli, stendardi, rampicanti, cotto in fotogrammi chiave | Da provare |
-| [Ucupaint](https://github.com/ucupumar/ucupaint) (GPL) | livelli di pittura per ritoccare le texture dipinte | Da provare, lavoro in parte a mano |
-| [HairMesh](https://github.com/riel-gab/hairmesh) (GPL, Blender 5.1+) | capelli stilizzati per Wren e i paesani | Da provare su un solo personaggio |
+| [Flow](https://github.com/festivities/Flow) (GPL, gratis) | ondeggiamento di code, mantelli, stendardi, rampicanti, cotto in fotogrammi chiave | Provato il 25/12: tenere |
+| [Ucupaint](https://github.com/ucupumar/ucupaint) (GPL) | livelli di pittura per ritoccare le texture dipinte | Provato il 25/12: solo per ritocchi a mano |
+| [HairMesh](https://github.com/riel-gab/hairmesh) (GPL, Blender 5.1+) | capelli stilizzati per Wren e i paesani | Provato il 25/12: non adottare ora |
 | [Tweenery](https://github.com/veymasriahrad1987/tweenery-anim), [Surface Weight Paint](https://github.com/yukinashiGG/blender-surface-weight-paint) | ritocco a mano di animazioni e pesi | No: lavoriamo da script |
 | [BVH-Motion-Retargeter](https://github.com/BacteriaJun/BVH-Motion-Retargeter) (MIT) | retargeting di mocap | No: abbiamo già i nostri script |
 | Kimodo Blender Bridge | animazioni da testo | No: chiede 8 GB di memoria video |
+
+Versioni, licenze, prove con prima e dopo e parere: [tools/blender-addons/README.md](../../../tools/blender-addons/README.md).
 
 ## Fonti
 

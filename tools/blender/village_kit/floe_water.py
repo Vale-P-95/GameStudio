@@ -42,19 +42,29 @@ def floe_pancakes(R):
         rings()
     for i in range(L3(16, 8, 0)): a = R.uniform(0, 6.28); q = R.uniform(1.6, 3.6); ice_slab(mb, R, math.cos(a)*q, math.sin(a)*q, R.uniform(.10, .26), R.uniform(.08, .2), .03, .10, R.uniform(0, 180), 0, False)
     blade(mb, R, (0, 0, -.2), .03, .01, 0, 0, 1, 1.); return mb, []
+def crack_shard(mb, R, K_, z, dip=0.):
+    """Pezzo di lastra rotta: lati spezzati, labbro smussato, piano appena inclinato; dip = quanto scende per metro verso fuori, fino a filo di neve."""
+    m = L3(2, 1, 1); c = sum(K_, Vector())/len(K_); P_ = []
+    for a, b in zip(K_, K_[1:]+K_[:1]):
+        side = Vector((b.y-a.y, a.x-b.x, 0)); side = side.normalized() if side.length > 1e-6 else side
+        for j in range(m): t = 0 if j == 0 else (j+R.uniform(-.3, .3))/m; P_.append(a.lerp(b, t)-side*(0 if j == 0 else R.uniform(-.01, .07)))
+    tip = Vector((R.uniform(-.02, .02), R.uniform(-.02, .02), 0)); n = len(P_); up = lambda v: max(.03, z+(v-c).dot(tip)-dip*max(0, v.length-1.2))
+    ring = [[v+Vector((0, 0, -.1)) for v in P_], [v+Vector((0, 0, up(v)-.035)) for v in P_], [v.lerp(c, .035)+Vector((0, 0, up(v))) for v in P_]]; vs = [v for r in ring for v in r]+[Vector((c.x, c.y, up(c)+.008))]
+    flat = [1/(.90+.22*((q*37) % 11)/10) if q >= 2*n else 1 for q in range(3*n)]                      # il piano ha una tinta sola
+    ice_add(mb, vs, [(q*n+j, q*n+(j+1) % n, (q+1)*n+(j+1) % n, (q+1)*n+j) for q in range(2) for j in range(n)]+[(2*n+j, 2*n+(j+1) % n, 3*n) for j in range(n)], flat, (-.1, .42))
 def floe_steam_crack(R):
     """Fessura a tre bracci fra lastre spesse, col chiarore caldo dal fondo: sotto c'e' una sorgente. 5 m, una pelle stesa su un bordo."""
     mb = MB(); arms = (math.pi/2, math.pi*7/6, math.pi*11/6); gap = .24
     for k in range(3):
         a0, a1 = arms[k], arms[(k+1) % 3]+(6.283 if k == 2 else 0); e0 = Vector((-math.sin(a0), math.cos(a0), 0))*gap; e1 = Vector((math.sin(a1), -math.cos(a1), 0))*gap
         d0, d1 = Vector((math.cos(a0), math.sin(a0), 0)), Vector((math.cos(a1), math.sin(a1), 0)); am = (a0+a1)/2
-        for i, (t0, t1) in enumerate(((0, 1.15), (1.2, 2.5))):
-            K_ = [e0+d0*t0, e0+d0*t1, Vector((math.cos(am), math.sin(am), 0))*(t1*1.18), e1+d1*t1, e1+d1*t0]
-            if i: K_ += []
-            else: K_[2] = Vector((math.cos(am), math.sin(am), 0))*(t1*1.05)
-            z = .34-.12*i+R.uniform(-.03, .03); top = [v+Vector((0, 0, z+R.uniform(-.02, .02))) for v in K_]; low = [v*1.02+Vector((0, 0, -.1)) for v in K_]; n = len(K_)
-            ice_add(mb, low+top, [(j, (j+1) % n, n+(j+1) % n, n+j) for j in range(n)]+[tuple(range(n, 2*n))], None, (-.1, .42))
-        snow_heap(mb, R, math.cos(am)*1.7, math.sin(am)*1.7, .55, .40, .10, R.uniform(0, 180), .20)
+        rim = [2.45*R.uniform(.72, 1.10) for _ in range(4)]; mid_ = [1.15*R.uniform(.78, 1.12) for _ in range(3)]                   # raggi spezzati: niente orlo diritto
+        way = lambda t, e0=e0, e1=e1, a0=a0, a1=a1: Vector((math.cos(lerp(a0, a1, t)), math.sin(lerp(a0, a1, t)), 0))
+        off = lambda t, e0=e0, e1=e1: e0*(1-t)**3+e1*t**3; cut = R.uniform(.40, .60); g_ = .035
+        at = lambda t, r: way(t)*r+off(t)
+        crack_shard(mb, R, [way(.5)*gap*1.16, at(0, mid_[0]), at(.5, mid_[1]), at(1, mid_[2])], .25)
+        crack_shard(mb, R, [at(0, mid_[0]+.07), at(0, rim[0]), at(cut*.55, rim[1]), at(cut-g_, rim[1]*.93), at(cut-g_, mid_[1]+.09)], .22, .13)
+        crack_shard(mb, R, [at(cut+g_, mid_[1]+.09), at(cut+g_, rim[2]*.90), at(lerp(cut, 1, .5), rim[2]), at(1, rim[3]), at(1, mid_[2]+.07)], .22, .14)
     def glow():
         o = getattr(mb, 't', None); mb.t = None
         for k, a in enumerate(arms):

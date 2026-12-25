@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://myhig4m1ad5c"
+path="res://.godot/imported/profondita.glsl-fa1461ea56e48f7a9a18ac7a6cc467cd.res"
+
+[deps]
+
+source_file="res://calcolo/profondita.glsl"
+dest_files=["res://.godot/imported/profondita.glsl-fa1461ea56e48f7a9a18ac7a6cc467cd.res"]
+
+[params]
+

@@ -149,6 +149,10 @@ var _fired_triggers: Dictionary[String, bool] = {}
 
 
 func _init() -> void:
+	# Only here: a land built on this one names its own plate or keeps the old layers.
+	if get_script() == StillmereWorld:
+		ground_plate = "stillmere"
+		ground = MarshGround.new()
 	ground.painted_paths = MARSH_PATHS
 	ground.path_layer = LAYER_BANK
 
@@ -206,6 +210,7 @@ func _exit_tree() -> void:
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.
 func _paint_ground() -> void:
+	MarshMargins.paint(ground, terrain, layout, LandDressing.load_rules(dressing_path))
 	# Trodden mud around the houses, the fires and the landing.
 	for spot: Array in LandDressing.load_rules(dressing_path).get("worn", []):
 		var at := [spot[0], spot[1]]
@@ -223,9 +228,16 @@ func _paint_ground() -> void:
 
 
 ## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
-## Layer 0 is the flat ground, 1 the steep ground, 2 the banks. Subclasses override this.
+## Layer 0 is the flat ground, 1 the steep ground, 2 the beaten earth, 3 the mud that dries where
+## a pool draws back, 4 the stones that running water leaves (MarshMargins). Lands override this.
 func _terrain_layers() -> Array:
-	return [["marsh", Color("#7E8F5A")], ["bank", Color("#6A5238")], ["wetmud", Color("#4A3A2A")]]
+	var layers := [
+		["marsh", Color("#7E8F5A")], ["bank", Color("#6A5238")], ["wetmud", Color("#4A3A2A")]
+	]
+	# These two exist only in the ground painted from the plate.
+	if not ground_plate.is_empty():
+		layers.append_array([["cracked", Color("#70573D")], ["pebbles", Color("#3C4248")]])
+	return layers
 
 
 ## Hook for subclasses: a land's village, arenas and creature placeholders (here the Landing).
@@ -239,7 +251,6 @@ func _build_level_content() -> void:
 		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
 	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
-	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
 	layout.data["trodden"] = (
 		StillmereLevels.footprints(levels_path)
@@ -249,6 +260,7 @@ func _build_level_content() -> void:
 		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 	)
+	KelpieScenes.settle(self, LAYER_BANK)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()

@@ -472,42 +472,7 @@
     "to": 4.0
    }
   },
-  {
-   "id": "east_cliff_stones",
-   "shape": "rock",
-   "count": 440,
-   "avoid_paths": true,
-   "max_slope": 1.8,
-   "colors": [
-    "#FFFFFF",
-    "#E6E8F4"
-   ],
-   "scale": [
-    0.08,
-    0.5
-   ],
-   "cell": 32,
-   "visible_to": 90,
-   "shadow": true,
-   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
-   "stone": {
-    "stone": "#9A8C82",
-    "deep": "#4A3E44",
-    "lichen": "#8C9C40",
-    "dust": "#B49A70"
-   },
-   "far_meshes": [
-    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
-   ],
-   "far_from": [
-    14
-   ],
-   "near": {
-    "line": "east_cliff",
-    "from": 0.5,
-    "to": 9.0
-   }
-  },
+  {"id": "east_cliff_stones", "shape": "rock", "count": 440, "avoid_paths": true, "max_slope": 1.8, "colors": ["#FFFFFF", "#EEEAF8"], "scale": [0.08, 0.5], "cell": 32, "visible_to": 90, "shadow": true, "mesh": "res://assets/art/3d/environments/rocks/nw_crag_a_LOD0.glb", "stone": {"stone": "#B8B4B0", "deep": "#8A8690", "lichen": "#9A9A5C", "dust": "#B0ACA6"}, "far_meshes": ["res://assets/art/3d/environments/rocks/nw_crag_a_LOD1.glb", "res://assets/art/3d/environments/rocks/nw_crag_a_LOD2.glb"], "far_from": [14, 38], "near": {"line": "east_cliff", "from": 0.5, "to": 9.0}},
   {
    "id": "east_cliff_flowers",
    "shape": "daisy",
@@ -613,42 +578,7 @@
     "to": 4.0
    }
   },
-  {
-   "id": "west_cliff_stones",
-   "shape": "rock",
-   "count": 440,
-   "avoid_paths": true,
-   "max_slope": 1.8,
-   "colors": [
-    "#FFFFFF",
-    "#E6E8F4"
-   ],
-   "scale": [
-    0.08,
-    0.5
-   ],
-   "cell": 32,
-   "visible_to": 90,
-   "shadow": true,
-   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
-   "stone": {
-    "stone": "#9A8C82",
-    "deep": "#4A3E44",
-    "lichen": "#8C9C40",
-    "dust": "#B49A70"
-   },
-   "far_meshes": [
-    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
-   ],
-   "far_from": [
-    14
-   ],
-   "near": {
-    "line": "west_cliff",
-    "from": 0.5,
-    "to": 9.0
-   }
-  },
+  {"id": "west_cliff_stones", "shape": "rock", "count": 440, "avoid_paths": true, "max_slope": 1.8, "colors": ["#FFFFFF", "#EEEAF8"], "scale": [0.08, 0.5], "cell": 32, "visible_to": 90, "shadow": true, "mesh": "res://assets/art/3d/environments/rocks/nw_crag_b_LOD0.glb", "stone": {"stone": "#B8B4B0", "deep": "#8A8690", "lichen": "#9A9A5C", "dust": "#B0ACA6"}, "far_meshes": ["res://assets/art/3d/environments/rocks/nw_crag_b_LOD1.glb", "res://assets/art/3d/environments/rocks/nw_crag_b_LOD2.glb"], "far_from": [14, 38], "near": {"line": "west_cliff", "from": 0.5, "to": 9.0}},
   {
    "id": "west_cliff_flowers",
    "shape": "daisy",
@@ -682,42 +612,7 @@
     "to": 6.0
    }
   },
-  {
-   "id": "east_shingle",
-   "shape": "rock",
-   "count": 580,
-   "avoid_paths": false,
-   "max_slope": 1.8,
-   "colors": [
-    "#FFFFFF",
-    "#E6E8F4"
-   ],
-   "scale": [
-    0.05,
-    0.3
-   ],
-   "cell": 32,
-   "visible_to": 90,
-   "shadow": true,
-   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
-   "stone": {
-    "stone": "#A8988A",
-    "deep": "#4C4450",
-    "lichen": "#6E8C6A",
-    "dust": "#C8AC80"
-   },
-   "far_meshes": [
-    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
-   ],
-   "far_from": [
-    14
-   ],
-   "near": {
-    "line": "east",
-    "from": 0.0,
-    "to": 9.0
-   }
-  },
+  {"id": "east_shingle", "shape": "rock", "count": 580, "avoid_paths": true, "max_slope": 1.8, "colors": ["#FFFFFF", "#EEEAF8"], "scale": [0.35, 0.8], "cell": 32, "visible_to": 90, "shadow": true, "mesh": "res://assets/art/3d/environments/rocks/nw_cobble_a_LOD0.glb", "stone": {"stone": "#D8DCE0", "deep": "#B4B8C0", "lichen": "#C8CCC4", "dust": "#D0D2D2"}, "far_meshes": ["res://assets/art/3d/environments/rocks/nw_cobble_a_LOD1.glb", "res://assets/art/3d/environments/rocks/nw_cobble_a_LOD2.glb"], "far_from": [14, 38], "hug": true, "sink": 0.05, "min_h": 10.0, "max_h": 10.7, "near": {"line": "east", "from": 0.0, "to": 9.0}},
   {
    "id": "east_seaweed",
    "shape": "moss",
@@ -754,42 +649,7 @@
     "to": 13.0
    }
   },
-  {
-   "id": "west_shingle",
-   "shape": "rock",
-   "count": 580,
-   "avoid_paths": false,
-   "max_slope": 1.8,
-   "colors": [
-    "#FFFFFF",
-    "#E6E8F4"
-   ],
-   "scale": [
-    0.05,
-    0.3
-   ],
-   "cell": 32,
-   "visible_to": 90,
-   "shadow": true,
-   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
-   "stone": {
-    "stone": "#A8988A",
-    "deep": "#4C4450",
-    "lichen": "#6E8C6A",
-    "dust": "#C8AC80"
-   },
-   "far_meshes": [
-    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
-   ],
-   "far_from": [
-    14
-   ],
-   "near": {
-    "line": "west",
-    "from": 0.0,
-    "to": 9.0
-   }
-  },
+  {"id": "west_shingle", "shape": "rock", "count": 580, "avoid_paths": true, "max_slope": 1.8, "colors": ["#FFFFFF", "#EEEAF8"], "scale": [0.35, 0.8], "cell": 32, "visible_to": 90, "shadow": true, "mesh": "res://assets/art/3d/environments/rocks/nw_cobble_a_LOD0.glb", "stone": {"stone": "#D8DCE0", "deep": "#B4B8C0", "lichen": "#C8CCC4", "dust": "#D0D2D2"}, "far_meshes": ["res://assets/art/3d/environments/rocks/nw_cobble_a_LOD1.glb", "res://assets/art/3d/environments/rocks/nw_cobble_a_LOD2.glb"], "far_from": [14, 38], "hug": true, "sink": 0.05, "min_h": 10.0, "max_h": 10.7, "near": {"line": "west", "from": 0.0, "to": 9.0}},
   {
    "id": "west_seaweed",
    "shape": "moss",
@@ -1184,10 +1044,9 @@
     "shadow_level": 2
    }
   },
-    {"id": "flats_pebbles", "shape": "rock", "count": 1250, "avoid_paths": false, "max_slope": 0.8, "colors": ["#FFFFFF", "#E6E8F4"], "scale": [0.05, 0.2], "cell": 24, "visible_to": 60, "shadow": false, "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A8988A", "deep": "#4C4450", "lichen": "#6E8C6A", "dust": "#C8AC80"}, "far_meshes": ["res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"], "far_from": [14], "area": [-60, -60, 40, 110], "min_h": 10.04, "max_h": 10.9},
+    {"id": "flats_pebbles", "shape": "rock", "count": 450, "avoid_paths": false, "max_slope": 0.8, "colors": ["#FFFFFF", "#EEEAF8"], "scale": [0.18, 0.34], "cell": 24, "visible_to": 60, "shadow": false, "mesh": "res://assets/art/3d/environments/rocks/nw_cobble_a_LOD0.glb", "stone": {"stone": "#D8DCE0", "deep": "#B4B8C0", "lichen": "#C8CCC4", "dust": "#D0D2D2"}, "far_meshes": ["res://assets/art/3d/environments/rocks/nw_cobble_a_LOD1.glb", "res://assets/art/3d/environments/rocks/nw_cobble_a_LOD2.glb"], "far_from": [14, 38], "area": [-60, -60, 40, 110], "hug": true, "sink": 0.05, "min_h": 10.04, "max_h": 10.35},
     {"id": "flats_tufts", "shape": "tall", "count": 750, "avoid_paths": true, "max_slope": 0.8, "colors": ["#FFFFFF", "#EEF6DC"], "scale": [0.45, 0.85], "cell": 30, "visible_to": 115, "grass": {"colours": {"root": "#4A3A22", "body": "#7E7632", "tip": "#C0A452", "fresh": "#5E7A3A", "ear": "#B89A5A"}, "freshness": 0.45, "sway": 0.03, "thins_out": 0.0}, "far_shape": "mid_tall", "far_from": 16, "area": [-60, -60, 40, 110], "min_h": 10.16, "max_h": 10.9},
     {"id": "flats_weed", "shape": "moss", "count": 550, "avoid_paths": true, "max_slope": 0.8, "colors": ["#FFFFFF", "#EEF6DC"], "scale": [0.35, 0.9], "cell": 30, "visible_to": 65, "grass": {"colours": {"root": "#2A2E1C", "body": "#4E5A2A", "tip": "#7E7A38", "fresh": "#46663A", "ear": "#8A7A40"}, "freshness": 0.4, "sway": 0.02, "thins_out": 0.0}, "far_shape": "mid_moss", "far_from": 16, "area": [-60, -60, 40, 110], "min_h": 10.0, "max_h": 10.55},
-    {"id": "road_sailleaves", "count": 7, "near": {"line": "paths", "from": 7, "to": 18}, "min_h": 10.8, "max_slope": 0.5, "room": 4.0, "clear": 2.5, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.85, 1.15], "cell": 48, "bush": {"model": "tree_sailleaf_a", "atlas": "narrows_flora", "lod_ends": [24, 70, 600], "trunk": 0.4}},
     {"id": "cape_sailleaves", "count": 8, "min_h": 24, "max_slope": 0.6, "area": [-140, -200, 140, 160], "room": 5.0, "clear": 3.0, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.85, 1.2], "cell": 48, "bush": {"model": "tree_sailleaf_a", "atlas": "narrows_flora", "lod_ends": [24, 70, 600], "trunk": 0.4}},
     {"id": "silverblooms", "count": 150, "min_h": 12.5, "max_h": 45, "min_slope": 0.15, "max_slope": 1.1, "area": [-130, -200, 130, 180], "room": 1.1, "clear": 0.8, "clusters": {"count": 55, "radius": 4.5}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.05], "cell": 32, "bush": {"model": "tree_silverbloom_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160], "shadow": false}},
     {"id": "road_silverblooms", "count": 30, "near": {"line": "paths", "from": 3.5, "to": 8}, "min_h": 11.0, "max_slope": 0.9, "room": 1.1, "clear": 0.6, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.0], "cell": 32, "bush": {"model": "tree_silverbloom_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160], "shadow": false}},
@@ -1214,6 +1073,8 @@
     {"id": "trumpetvine_4", "count": 1, "area": [-72.32, 11.48, -72.28, 11.52], "avoid_paths": false, "max_slope": 20, "yaw": 90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
     {"id": "trumpetvine_5", "count": 1, "area": [-72.07, 2.48, -72.03, 2.52], "avoid_paths": false, "max_slope": 20, "yaw": 90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
     {"id": "trumpetvine_6", "count": 1, "area": [-85.07, 12.48, -85.03, 12.52], "avoid_paths": false, "max_slope": 20, "yaw": 90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
-    {"id": "trumpetvine_7", "count": 1, "area": [34.029999999999994, -59.02, 34.07, -58.98], "avoid_paths": false, "max_slope": 20, "yaw": -90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}}
+    {"id": "trumpetvine_7", "count": 1, "area": [34.029999999999994, -59.02, 34.07, -58.98], "avoid_paths": false, "max_slope": 20, "yaw": -90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
+    {"id": "east_barnacles", "count": 170, "avoid_paths": true, "max_slope": 1.6, "colors": ["#FFFFFF", "#EEEAF8"], "scale": [0.2, 0.42], "cell": 32, "visible_to": 100, "shadow": true, "mesh": "res://assets/art/3d/environments/rocks/nw_barnacle_a_LOD0.glb", "stone": {"stone": "#B8B4B0", "deep": "#8A8690", "lichen": "#9A9A5C", "dust": "#B0ACA6"}, "far_meshes": ["res://assets/art/3d/environments/rocks/nw_barnacle_a_LOD1.glb", "res://assets/art/3d/environments/rocks/nw_barnacle_a_LOD2.glb"], "far_from": [14, 38], "clusters": {"count": 34, "radius": 2.2}, "near": {"line": "east", "from": 0.0, "to": 5.0}, "min_h": 9.4, "max_h": 10.6},
+    {"id": "west_barnacles", "count": 170, "avoid_paths": true, "max_slope": 1.6, "colors": ["#FFFFFF", "#EEEAF8"], "scale": [0.2, 0.42], "cell": 32, "visible_to": 100, "shadow": true, "mesh": "res://assets/art/3d/environments/rocks/nw_barnacle_a_LOD0.glb", "stone": {"stone": "#B8B4B0", "deep": "#8A8690", "lichen": "#9A9A5C", "dust": "#B0ACA6"}, "far_meshes": ["res://assets/art/3d/environments/rocks/nw_barnacle_a_LOD1.glb", "res://assets/art/3d/environments/rocks/nw_barnacle_a_LOD2.glb"], "far_from": [14, 38], "clusters": {"count": 34, "radius": 2.2}, "near": {"line": "west", "from": 0.0, "to": 5.0}, "min_h": 9.4, "max_h": 10.6}
   ]
 }

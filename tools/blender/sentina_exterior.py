@@ -837,7 +837,7 @@ def crag():
                (-(p.x - KEEP[0]) * 0.1, -(p.z - KEEP[1]) * 0.1), 6, "crag", "moss", i + 300)
     # La cresta che si arrampica sul fianco del mastio, visibile sopra le mura (tavola 322).
     for x, z, high, rad in ((6.4, 0.2, 9.6, 1.7), (8.2, -2.2, 8.4, 1.9), (9.0, -5.8, 6.8, 1.8), (4.0, 1.6, 6.6, 1.3),
-                            (9.6, 1.4, 6.0, 1.5), (-3.4, 0.4, 3.4, 1.2)):
+                            (9.6, 1.4, 6.0, 1.5)):
         column(m, (x, z), rad, rad * 0.8, TOP - 0.3, TOP + high, (-(x - 2) * 0.16, -(z + 5) * 0.14), 7, "crag",
                "moss", x * 3, False)
         for k in range(3):
@@ -849,7 +849,8 @@ def crag():
         start = base + basis @ Vector((math.sin(a) * (HALF_W + 1.2), KEEP_UP - 0.2, math.cos(a) * (HALF_D + 1.2)))
         ivy_fall(m, start + out * 0.4, out, r.uniform(1.5, 4.0), 1.1)
         if i % 2:
-            tangle(m, start, out, r.uniform(2.5, 4.5), 0.18)
+            # La radice 13 sbucherebbe dagli archi fioriti: resta dentro la roccia.
+            tangle(m, start - out * (2.5 if i == 13 else 0.0), out, r.uniform(2.5, 4.5), 0.18)
     falls_dress(m)
     return m
 

@@ -1,6 +1,6 @@
 # ---------- villaggio su palafitte di Stillmere (concept 05-stillmere-palafitte): case di taglie diverse, torre, pontili, barche di canne
 # Quota 0 = pelo dell'acqua; i pali scendono a -2 m. Piani a 0,6 / 1,2 / 3 m, come i moduli marsh_ gia' esistenti.
-AQUA, GREY_, STRAW, LIME = '#4F9486', '#7E6A54', '#CFB9A6', '#D6C59C'
+AQUA, GREY_, MA_STRAW, MA_LIME = '#4F9486', '#7E6A54', '#A6B2D6', '#D6C59C'
 def slab(mb, R, x0, x1, y0, y1, F, m=.28):
     """Piano di assi con travi sotto e bordo; quota F al calpestio."""
     planks_y(mb, R, x0, x1, y0, y1, F)
@@ -54,7 +54,7 @@ def ridge_roll(mb, R, x0, x1, zz, n):
     return P_, rr
 def thatch_gable(mb, R, x0, x1, yh, zE, zR, sag=.16):
     """Tetto di canne a due falde: gronda spessa e irta, colmo fasciato da un rotolo legato e corna di legno alle punte (colmo lungo X)."""
-    with tint(mb, STRAW, False): gable_roof(mb, R, x0, x1, yh, zE, zR, 'thatch', sag=sag, flare=.10, ridge=False, T=.24)
+    with tint(mb, MA_STRAW, False): gable_roof(mb, R, x0, x1, yh, zE, zR, 'thatch', sag=sag, flare=.10, ridge=False, T=.24)
     zz = lambda u: zR+sag*(2*u-1)**2+.10; n = L3(14, 8, 4); P_, rr = ridge_roll(mb, R, x0-.05, x1+.05, zz, n)
     if C.lod < 2:
         for i in range(1, n, 2): p = P_[i]; cord(mb, [p+Vector((0, math.cos(a)*rr[i]*1.24, math.sin(a)*rr[i]*.96)) for a in (2*math.pi*q/10 for q in range(11))], .026, '#8A6A42')
@@ -62,7 +62,7 @@ def thatch_gable(mb, R, x0, x1, yh, zE, zR, sag=.16):
             for sg in (-1, 1): a = gable_f(x0, x1, sg*yh, zE, zR, sag, .10); q0, q1 = a(u, .93), a(u, .62); log(mb, R, q0+Vector((0, sg*.05, .24)), q1+Vector((0, sg*.10, .22)), .032, wob=.14, seg=2)
     for x, d in ((x0, -1), (x1, 1)):
         for sg in (-1, 1): log(mb, R, (x+d*.03, sg*.34, zR+sag-.30), (x+d*.10, -sg*.30, zR+sag+.52), .075, .055, wob=.14)
-def shell(mb, R, X, Y, z, H, wins=(), doors=(), col=LIME, wood=GREY_, trim=AQUA, bays=(3, 2)):
+def shell(mb, R, X, Y, z, H, wins=(), doors=(), col=MA_LIME, wood=GREY_, trim=AQUA, bays=(3, 2)):
     """Quattro muri di fango e canne chiari con telaio di legno grigio. wins e doors: (lato, x lungo il muro, ...); lati 0 fronte, 1 destra, 2 retro, 3 sinistra."""
     for q, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y, Y)):
         with put(mb, x, y, 0, rz):
@@ -151,14 +151,14 @@ def marsh_smokehouse(R):
     for i, (a, b) in enumerate(zip(O, O[1:])):                                                     # muri del piano alto, un pannello per lato
         w = math.hypot(b[0]-a[0], b[1]-a[1]); rz = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0]))
         with put(mb, a[0], a[1], 0, rz):
-            timber_wall(mb, R, w, H, F2, LIME, max(1, round(w/1.5)), brace=(), wood=GREY_)
+            timber_wall(mb, R, w, H, F2, MA_LIME, max(1, round(w/1.5)), brace=(), wood=GREY_)
             with tint(mb, AQUA): [beam(mb, R, (-.04, F2+z_), (w+.04, F2+z_), .17, .16) for z_ in (H-.10,)]
             if i == 1:
                 with put(mb, w*.5, -.05, F2): door(mb, R, .92, 1.80, arch=False, col='#C1502F', stones=False, step=False)
             elif w > .9:
                 for x_ in ((w*.27, w*.74) if w > 2.6 else (w/2,)):
                     with put(mb, x_, -.07, F2+.86): win(mb, R, min(.72, w*.62), .82, frame=AQUA, box=i in (0, 2), lit=True)
-    with put(mb, xl, r, 0, -90): timber_wall(mb, R, 2*r, H, F2, LIME, 3, brace=(0,), wood=GREY_)
+    with put(mb, xl, r, 0, -90): timber_wall(mb, R, 2*r, H, F2, MA_LIME, 3, brace=(0,), wood=GREY_)
     k = L3(15, 9, 4)                                                                              # solaio di assi sotto l'abitazione, con tre travi: da sotto il balcone si vede
     for q in range(k):
         y_ = lerp(-r, r, (q+.5)/k); e_ = xc+math.sqrt(max(0, r*r-min(abs(y_)+r/k, r)**2))+.10
@@ -180,7 +180,7 @@ def marsh_smokehouse(R):
     def f(u, v):                                                                                   # una sola falda che gira attorno al capo tondo
         s_ = min(max(u, 0), 1)*ln[-1]; i = next(i for i in range(1, len(ln)) if s_ <= ln[i]+1e-6); t = (s_-ln[i-1])/(ln[i]-ln[i-1]); x, y = lerp(T_[i-1][0], T_[i][0], t), lerp(T_[i-1][1], T_[i][1], t)
         return Vector((lerp(x, min(x, xc-.35), v), y*(1-v)+.015*(1-2*(y < 0)), top-.42+(rise+.42)*v**1.08+.07*math.sin(u*17)*(1-v)))
-    with tint(mb, STRAW, False): roof_face(mb, R, f, 'thatch', curved=3, T=.26)
+    with tint(mb, MA_STRAW, False): roof_face(mb, R, f, 'thatch', curved=3, T=.26)
     ridge_roll(mb, R, xl-.6, xc-.1, lambda u: top+rise+.12, n=L3(10, 6, 3))
     for i in range(L3(9, 4, 0)): x = lerp(xl-.3, xc-.5, i/8); cord(mb, [Vector((x, math.cos(a)*.25, top+rise+.11+math.sin(a)*.25)) for a in (2*math.pi*q/9 for q in range(10))], .026, '#8A6A42')
     with put(mb, xl, 0, 0, -90):                                                                   # timpano di assi
@@ -194,7 +194,7 @@ def marsh_smokehouse(R):
             with tint(mb, R.choice(('#8A6A4A', '#7A5C42', '#96764F'))):
                 for q in range(4):
                     with put(mb, 0, 0, z_, 90*q, 0): plank(mb, R, (0, -.55, 0), (1.22, .17, .05), Matrix.Rotation(math.radians(32), 4, 'X'))
-        with tint(mb, STRAW, False): roof_face(mb, R, cone_f(.98, .06, 1.20, .95, lambda v: (1-v)**1.05), 'thatch', curved=2, T=.12)
+        with tint(mb, MA_STRAW, False): roof_face(mb, R, cone_f(.98, .06, 1.20, .95, lambda v: (1-v)**1.05), 'thatch', curved=2, T=.12)
         log(mb, R, (0, 0, 2.0), (.03, 0, 2.45), .06, .045, wob=.1)
     log(mb, R, (-3.3, -2.45, F+2.45), (-.95, -2.45, F+2.45), .05, wob=.12); fishes(mb, R, (-3.2, -2.45, F+2.40), (-1.0, -2.45, F+2.40), 11, .62); log(mb, R, (-3.3, -2.80, F+2.25), (-1.3, -2.80, F+2.25), .045, wob=.12); fishes(mb, R, (-3.2, -2.80, F+2.20), (-1.4, -2.80, F+2.20), 8, .5)
     with put(mb, .95, -r-.12, F2-.95): fish_sign(mb, R, '#B98A54')
@@ -244,7 +244,7 @@ def marsh_watchtower(R, LEAN=.15):
                 if q == 1:
                     with put(mb, w_/2, -.03, top): door(mb, R, .8, 1.7, arch=False, col=AQUA, stones=False, step=False)
                 else: glow(mb, R, w_/2, -.02, top+.72, .86, .88)
-        with put(mb, 0, 0, top+H-.10, 45), tint(mb, STRAW, False): roof_face(mb, R, cone_f(2.45, .08, 0, 3.0, lambda v: (1-v)**1.10), 'thatch', curved=3, T=.22)
+        with put(mb, 0, 0, top+H-.10, 45), tint(mb, MA_STRAW, False): roof_face(mb, R, cone_f(2.45, .08, 0, 3.0, lambda v: (1-v)**1.10), 'thatch', curved=3, T=.22)
         log(mb, R, (0, 0, top+H+2.75), (.04, 0, top+H+3.35), .08, .05, wob=.1); cord(mb, [Vector((math.cos(t)*.16, math.sin(t)*.16, top+H+2.85)) for t in (2*math.pi*i/9 for i in range(10))], .035, '#8A6A42')
         lantern(mb, R, -.95, -X-.55, top+1.75); log(mb, R, (-.95, -X, top+1.95), (-.95, -X-.65, top+1.93), .04, wob=.1)
         boxes.append(((-X+.12, -X, top), (X+.12, X, top+H+1.2)))

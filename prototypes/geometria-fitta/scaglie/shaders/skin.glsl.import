@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cinrscuwtwryp"
+path="res://.godot/imported/skin.glsl-4859d368bda459c8816abda5262108eb.res"
+
+[deps]
+
+source_file="res://shaders/skin.glsl"
+dest_files=["res://.godot/imported/skin.glsl-4859d368bda459c8816abda5262108eb.res"]
+
+[params]
+

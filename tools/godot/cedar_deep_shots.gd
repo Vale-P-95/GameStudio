@@ -18,6 +18,7 @@ const VIEWS := {
 	# The loggers' village at the Timber Yard, as in its concept and from the four levels.
 	"villaggio": [Vector3(-27.0, 3.2, 416.5), Vector3(-25, 5.0, 390), 70.0, "9.5"],
 	"villaggio_alto": [Vector3(-34, 44, 436), Vector3(-22, 0, 388), 60.0, "9.5"],
+	"cresta_sentiero": [Vector3(87.5, 1.8, -99), Vector3(89, 1.4, -124), 72.0, "cedar_noon"],
 	"villaggio_strada": [Vector3(-31, 1.7, 401), Vector3(-34, 6, 372), 75.0, "cedar_morning"],
 	"villaggio_terrazza": [Vector3(-12, 1.8, 397), Vector3(-36, 3, 386), 75.0, "cedar_morning"],
 	# The water sawmill on the Cedar Run (plate 36).
@@ -59,6 +60,14 @@ const VIEWS := {
 	"scivolo": [Vector3(34.6, 2.5, 172), Vector3(36, 2.0, 188), 72.0, "cedar_noon"],
 	"oggetti_rocce": [Vector3(-180, 4.0, 48), Vector3(-169, 3.0, 57), 72.0, "cedar_noon"],
 	"oggetti_arco": [Vector3(347, 3.0, 73), Vector3(357, 3.0, 79), 72.0, "cedar_noon"],
+	# Ground and rock, for the plate of rocks and terrains.
+	"rupe": [Vector3(-41.8, 2.2, 175.0), Vector3(-43.3, 5.0, 160.0), 72.0, "cedar_noon"],
+	"rupe_leshy": [Vector3(-249, 2.2, 190), Vector3(-259, 3, 172), 72.0, "cedar_noon"],
+	"rupe_sud": [Vector3(-80.0, 2.2, 470.0), Vector3(-77.0, 5.0, 486.0), 72.0, "cedar_noon"],
+	"terra": [Vector3(-60, 3.0, 120), Vector3(-63, 0.0, 128), 70.0, "cedar_noon"],
+	"guado": [Vector3(48.5, 1.7, 150.0), Vector3(47.3, 0.0, 142.5), 65.0, "cedar_noon"],
+	"riva": [Vector3(47.5, 1.7, 145.5), Vector3(52.0, 0.9, 140.0), 65.0, "cedar_noon"],
+	"guado_nord": [Vector3(-45.0, 1.7, -150.0), Vector3(-50.5, 0.0, -156.0), 65.0, "cedar_noon"],
 	"leshy": [Vector3(-150, 1.8, 280), Vector3(-190, 3, 250), 65.0, "cedar_noon"],
 	"cresta": [Vector3(58, 1.8, -38), Vector3(85, 14, -95), 70.0, "cedar_dusk"],
 	"grandi_cedri": [Vector3(5, 1.8, -245), Vector3(-28, 14, -318), 70.0, "cedar_fires"],
@@ -99,7 +108,10 @@ func _ready() -> void:
 		warmup.queue_free()
 	get_tree().paused = false
 	for view_name in wanted:
-		var view: Array = VIEWS[view_name]
+		# "banco3" looks at the fourth bank of red earth from below.
+		var view: Array = VIEWS.get(view_name, [])
+		if view.is_empty():
+			view = _bank_view(world, view_name.trim_prefix("banco").to_int())
 		camera.fov = view[2]
 		await _set_light(world, view[3])
 		# The Compatibility renderer of these shots turns the glow into a dark frame.
@@ -140,3 +152,14 @@ func _set_light(world: CedarDeepWorld, light: String) -> void:
 	cycle.time_of_day = light.to_float()
 	cycle.apply()
 	cycle.holding = true
+
+
+## The bank of red earth number `index`, seen by a player five metres below it.
+func _bank_view(world: CedarDeepWorld, index: int) -> Array:
+	var spots: Array[Transform3D] = world.get("_bank_spots")
+	print("banks: %d" % spots.size())
+	var spot := spots[index % spots.size()]
+	var out := spot.basis.z.normalized()
+	var eye := spot.origin + Vector3(out.x, 0.0, out.z).normalized() * 4.6
+	var aim := spot.origin - out * 1.2
+	return [Vector3(eye.x + 1.0, 1.7, eye.z), Vector3(aim.x, 0.3, aim.z), 65.0, "cedar_noon"]

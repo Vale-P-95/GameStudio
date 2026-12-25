@@ -69,3 +69,17 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 - Rocce e ghiaccio contro la tavola 172: `floe-rocce-172-2026-12-23.jpg`.
 - Tavole 173-175: `floe-ossa-piante-rive-173-175-2026-12-24.jpg`.
 - Peso alla qualità ridotta: circa 1.000 chiamate di disegno e 1,1 milioni di triangoli sul campo, 2,9 milioni davanti alla grotta. Il tempo sulla GTX 1660 Super è da misurare con `eight_vales_bench` (livello `floe`).
+
+## 6. Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-floe-2026-12-25.jpg`.
+
+- `extra_ice.py`: le lastre della banchisa si incastrano come un mosaico rotto e diradano al largo; restano aperti il canale delle barche e l'acqua sotto l'umiak.
+- `extra_faro.py`: il segnale di fuoco sulla rupe, e il campo ricomposto per funzioni (focolare, armi, slitte, pelli). Gli oggetti lasciano libera la rete di passi dei paesani (`floe_people.json`, `ways` e `links`): chi li sposta la ricontrolla con `village_life_shots.tscn -- floe <cartella> check`.
+
+### Secondo giro: il primo piano del campo
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-2-floe-2026-12-25.jpg`.
+
+- `extra_vita.py`: gruppi con una funzione, vicino a chi li usa. Stenditoi fra il banco del pesce e la cucina; sosta delle slitte dove la strada entra nel campo, con finimenti e casse scaricate; umiak rovesciato a riparare sulla riva; legna e racchette davanti alle tende.
+- `gen_camp.py`, `tracks()`: le piste battute e le orme seguono i giri veri dei paesani. Se un giro cambia, si rilancia `gen_layout.py --install`.

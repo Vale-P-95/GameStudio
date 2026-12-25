@@ -1,0 +1,27 @@
+# Narrows
+
+Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+
+## Stato
+- Porto, terrazze, palafitte e saline della riva ovest, superfici 4K.
+- Quartiere rosa su quattro strade con bucato, reti e casse (`extra_lee.py`), osservatorio, grotta-approdo, scogli (PR 753 e 771).
+
+## Decisioni e perché
+
+## PR
+- Unite: 566, 682, 683, 693, 753, 764, 771.
+- Aperte: 716 (sentieri delle terrazze).
+
+## Problemi aperti
+- Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, bordo netto dell'acqua, ciuffi neri alla base del palo.
+- Vista terrazze in QHD 17,88 ms, sopra il limite.
+- Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
+- Dalla tavola mancano la fila di case contro la rupe, gli interni aperti, i pini contorti e l'osservatorio a padiglione.
+- L'argano sta sulla spiaggia: nella tavola è su una terrazza di pietra accanto a una casa.
+
+## Prossimo passo
+Correggere i difetti della riva ovest.
+
+## Dove leggere
+- [livelli](../../design/levels/narrows/)
+- cartella condivisa: notes/narrows-riva-ovest-prossimo-passo.md

@@ -30,6 +30,7 @@ const READ_BY_PROBE: Array[String] = [
 	"relief",
 	"blend_sharpness",
 	"auto_slope",
+	"side_view",
 	"auto_height_reduction",
 	"auto_base_texture",
 	"auto_overlay_texture"
