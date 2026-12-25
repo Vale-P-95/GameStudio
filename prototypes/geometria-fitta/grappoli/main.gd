@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Test bench: the same shot drawn by the clusters, by the dense mesh or by the engine's own levels
 ## of detail, one image a frame, with what the card counted. See README.md for the arguments.
 extends Node3D
@@ -83,6 +84,12 @@ func _run() -> void:
 			row["triangles"] = RenderingServer.viewport_get_render_info(
 				view,
 				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE,
+				RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME
+			)
+			# All the cascades together.
+			row["shadow_triangles"] = RenderingServer.viewport_get_render_info(
+				view,
+				RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW,
 				RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME
 			)
 		rows.append(JSON.stringify(row))

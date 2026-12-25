@@ -1,5 +1,6 @@
 #[compute]
 #version 450
+// PROTOTYPE - NOT FOR PRODUCTION
 
 // First pass: which squares of 8x8 cells of a kind can be seen. One invocation a square; the
 // survivors go in a list and become the work of the second pass (indirect dispatch).

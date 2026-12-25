@@ -86,9 +86,6 @@ static func _lathe(sides: int, strips: Array) -> ArrayMesh:
 
 ## Stone of 80 * 4^more triangles with soft normals.
 static func rock(more: int, seed_of := 7) -> ArrayMesh:
-
-
-
 	var noise := FastNoiseLite.new()
 	noise.seed = seed_of
 	noise.frequency = 0.9
@@ -155,7 +152,7 @@ static func _mesh(
 	return mesh
 
 
-## First mesh of a GLB read from any folder, with its texture; empty when the file is not there or
+## First mesh of a GLB read from any folder, with its materials (a skinned one in its rest pose); empty when the file is not there or
 ## is only a Git LFS pointer.
 static func from_file(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -170,12 +167,7 @@ static func from_file(path: String) -> Dictionary:
 		return {}
 	var found := {}
 	for node: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-		var paint := node.get_active_material(0) as BaseMaterial3D
-		found = {
-			"mesh": node.mesh,
-			"map": paint.albedo_texture if paint != null else null,
-			"tint": paint.albedo_color if paint != null else Color.WHITE
-		}
+		found = {"mesh": node.mesh}
 		break
 	root.free()
 	return found

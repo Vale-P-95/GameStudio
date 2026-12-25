@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Draws placed copies of a [ClusterAsset], cluster by cluster, with the engine's own materials,
 ## lights, shadows and fog.
 ##
@@ -19,12 +20,13 @@ extends Node3D
 
 const CODE := preload("res://cluster_cut.glsl")
 const WORKERS := 64
-## Triangles the instanced mesh has room for; the same limit is in the builder.
-const MOST_TRIANGLES := 128
-const LOOK_BYTES := 256
+const LOOK_BYTES := 352
+## Words of an indirect command, and the one that says where its instances start.
+const COMMAND_WORDS := 5
+const FIRST_INSTANCE := 4
 const TALLY: Array[StringName] = [
 	&"nodes_seen", &"clusters_seen", &"out_of_frame", &"facing_away", &"hidden", &"triangles",
-	&"no_room", &"clusters",
+	&"no_room", &"clusters", &"used_slots", &"run_slots",
 ]
 const FULL_FRAME := 0
 const SHADOWS := 1
@@ -68,12 +70,13 @@ var _warm := false
 class List:
 	extends RefCounted
 	var node: MultiMeshInstance3D
-	var room := 0
 	var look: RID
 	var tally: RID
 	var drawn: RID
 	var command: RID
 	var command_start := PackedByteArray()
+	## For every length of strip: slots, first place in the list, places.
+	var parts: Array[Vector3i] = []
 	var queues: Array[RID] = []
 	var arguments: Array[RID] = []
 	var steps: Array[RID] = []
@@ -98,7 +101,7 @@ func show_asset(
 		box = box.merge(place * asset.box())
 	asset.dress(paint)
 	asset.dress(shape_only)
-	var mesh := _corners_mesh()
+	var mesh := _strips_mesh(asset.lengths)
 	_lists = [_make_list(mesh, room, paint, box, false), _make_list(mesh, shadow_room, shape_only, box, true)]
 	RenderingServer.call_on_render_thread(_prepare)
 	RenderingServer.frame_pre_draw.connect(_before_frame)
@@ -153,7 +156,6 @@ func _ask(answers: Array[Dictionary]) -> void:
 		var row := {}
 		for i in TALLY.size():
 			row[TALLY[i]] = numbers[i]
-		row[&"drawn"] = _rd.buffer_get_data(list.command).to_int32_array()[1]
 		answers.append(row)
 
 
@@ -168,16 +170,36 @@ static func _rows_of(at: Array[Transform3D]) -> PackedFloat32Array:
 	return rows
 
 
-## Three numbered corners for each of the triangles a cluster may have; the shader moves them.
-static func _corners_mesh() -> ArrayMesh:
-	var points := PackedVector3Array()
-	points.resize(MOST_TRIANGLES * 3)
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = points
+## A surface for every length of strip. Its vertices only carry their number, the shader moves
+## them; its indices are the same for any strip, odd triangles turned.
+static func _strips_mesh(lengths: PackedInt32Array) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	for slots in lengths:
+		var points := PackedVector3Array()
+		points.resize(slots)
+		var indices := PackedInt32Array()
+		for i in slots - 2:
+			# Strips wind counterclockwise, the engine clockwise.
+			indices.append_array([i, i + 1, i + 2] if i % 2 == 1 else [i + 1, i, i + 2])
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = points
+		arrays[Mesh.ARRAY_INDEX] = indices
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
+
+
+## Splits `places` between the lengths: half as the asset wants them, half evenly, since a view may
+## ask for others. What overflows goes to a longer one.
+static func _parts_of(asset: ClusterAsset, places: int) -> Array[Vector3i]:
+	var parts: Array[Vector3i] = []
+	var first := 0
+	for i in asset.lengths.size():
+		var share := 0.5 * asset.shares[i] / asset.cluster_count + 0.5 / asset.lengths.size()
+		var some := int(places * share)
+		parts.append(Vector3i(asset.lengths[i], first, some))
+		first += some
+	return parts
 
 
 func _make_list(
@@ -190,7 +212,7 @@ func _make_list(
 	# After the room is made: the command is written for the mesh that comes in.
 	many.mesh = mesh
 	var list := List.new()
-	list.room = places
+	list.parts = _parts_of(_asset, places)
 	list.node = MultiMeshInstance3D.new()
 	list.node.name = "Shadows" if shadows else "Clusters"
 	list.node.multimesh = many
@@ -205,6 +227,11 @@ func _make_list(
 	list.node.top_level = true
 	add_child(list.node)
 	return list
+
+
+## The counters, then one a length.
+static func _tally_bytes() -> int:
+	return (TALLY.size() + ClusterAsset.LENGTHS) * 4
 
 
 func _prepare() -> void:
@@ -230,8 +257,10 @@ func _prepare() -> void:
 		list.drawn = RenderingServer.multimesh_get_buffer_rd_rid(many)
 		list.command = RenderingServer.multimesh_get_command_buffer_rd_rid(many)
 		list.command_start = _rd.buffer_get_data(list.command)
+		for i in list.parts.size():
+			list.command_start.encode_u32((i * COMMAND_WORDS + FIRST_INSTANCE) * 4, list.parts[i].y)
 		list.look = _rd.uniform_buffer_create(LOOK_BYTES)
-		list.tally = _rd.storage_buffer_create(TALLY.size() * 4)
+		list.tally = _rd.storage_buffer_create(_tally_bytes())
 		# Queues of the walk, one a level, then that of the clusters.
 		for level in _asset.depth:
 			list.queues.append(
@@ -314,9 +343,12 @@ func _pick(planes: Array[Plane], eye: Vector3, reach: float) -> void:
 		var list := _lists[which]
 		var error := pixel_error if which == FULL_FRAME else shadow_pixel_error
 		var look := _look_bytes(planes, eye, reach, error, hides, which == SHADOWS)
-		look.encode_u32(232, list.room)
+		for i in list.parts.size():
+			look.encode_u32(256 + i * 16, list.parts[i].x)
+			look.encode_u32(260 + i * 16, list.parts[i].y)
+			look.encode_u32(264 + i * 16, list.parts[i].z)
 		_rd.buffer_update(list.look, 0, LOOK_BYTES, look)
-		_rd.buffer_clear(list.tally, 0, TALLY.size() * 4)
+		_rd.buffer_clear(list.tally, 0, _tally_bytes())
 		_rd.buffer_update(list.command, 0, list.command_start.size(), list.command_start)
 		for i in range(1, list.queues.size()):
 			_rd.buffer_clear(list.queues[i], 0, 8)
@@ -361,6 +393,8 @@ func _look_bytes(
 		look.encode_float(184, _depth.levels)
 		look.encode_float(188, 1.0)
 		look.encode_float(192, eye.distance_to(_depth.eye))
+		look.encode_float(200, _depth.turn.x)
+		look.encode_float(204, _depth.turn.y)
 	look.encode_float(196, reach)
 	look.encode_float(208, shadow_distance if shadows else 0.0)
 	look.encode_float(212, 1.0 if skip_out_of_frame and not shadows else 0.0)

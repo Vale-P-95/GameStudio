@@ -1,6 +1,7 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Shared by the passes of the small things: the frame, the kinds, the ground and what hides.
 
-const int KINDS = 9;
+const int KINDS = 10;
 struct Kind {
 	vec4 grid; // side of a cell (m), smallest and largest size (m), exponent of the sizes
 	vec4 look; // family of meshes, first shape, shapes, distance limit (m)

@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 shader_type spatial;
 
 // Only the shape, for the shadow maps: one texture fewer to read.

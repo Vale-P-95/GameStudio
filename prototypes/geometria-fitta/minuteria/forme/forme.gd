@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## The shapes of the small things: stones, clods, bark, leaves, twigs, clover.
 ##
 ## All the shapes of a family share one net of triangles, and each coarser mesh uses a part of
@@ -46,7 +47,7 @@ static func crea(famiglia: Famiglia) -> FormeMinute:
 			made._net_dome()
 			made._fill(FormeSassi.RIGHE, FormeSassi.punto, 14)
 		Famiglia.FOGLIE:
-			made._net_sheets([[8, 4, false, true, true]], [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 2)])
+			made._net_sheets([[16, 4, false, true, true]], [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 2), Vector2i(8, 2)])
 			made._fill(FormePiante.FOGLIE, FormePiante.foglia, 0)
 		Famiglia.RAMETTI:
 			made._net_sheets(
@@ -57,10 +58,10 @@ static func crea(famiglia: Famiglia) -> FormeMinute:
 		Famiglia.TRIFOGLI:
 			var sheets := []
 			for i in FormePiante.FOGLIOLINE:
-				sheets.append([2, 2, false, true, false])
+				sheets.append([4, 4, false, true, false])
 			for i in FormePiante.STELI:
-				sheets.append([2, 2, false, false, true])
-			made._net_sheets(sheets, [Vector2i(1, 1), Vector2i(2, 2)])
+				sheets.append([4, 2, false, false, true])
+			made._net_sheets(sheets, [Vector2i(1, 1), Vector2i(2, 2), Vector2i(4, 4)])
 			made._fill(FormePiante.TRIFOGLI, FormePiante.trifoglio, 0)
 	return made
 
@@ -113,9 +114,9 @@ func _net_sheets(sheets: Array, steps: Array[Vector2i]) -> void:
 	var ids: Dictionary[Vector3i, int] = {}
 	for level in range(steps.size() - 1, -1, -1):
 		newest.append(_params.size())
-		var step := steps[level]
 		for number in sheets.size():
 			var sheet: Array = sheets[number]
+			var step := steps[level].min(Vector2i(sheet[0], sheet[1]))
 			for i in range(0, sheet[0] + 1, step.x):
 				for j in range(0, sheet[1] + 1, step.y):
 					var key := Vector3i(number, i, j)
@@ -126,16 +127,17 @@ func _net_sheets(sheets: Array, steps: Array[Vector2i]) -> void:
 					_part.append(number)
 					var parents := Vector2i(ids[key], ids[key])
 					if level < steps.size() - 1:
-						var up := steps[level + 1]
+						var up := steps[level + 1].min(Vector2i(sheet[0], sheet[1]))
 						var low := Vector2i(i - i % up.x, j - j % up.y)
 						var high := Vector2i(i if i % up.x == 0 else low.x + up.x, j if j % up.y == 0 else low.y + up.y)
 						parents = Vector2i(ids[Vector3i(number, low.x, low.y)], ids[Vector3i(number, high.x, high.y)])
 					_parents.append(parents)
 	newest.reverse()
-	for step in steps:
+	for wide in steps:
 		var list := PackedInt32Array()
 		for number in sheets.size():
 			var sheet: Array = sheets[number]
+			var step := wide.min(Vector2i(sheet[0], sheet[1]))
 			for i in range(0, sheet[0], step.x):
 				for j in range(0, sheet[1], step.y):
 					var a := ids[Vector3i(number, i, j)]

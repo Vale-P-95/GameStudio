@@ -1,5 +1,6 @@
-## Molte copie dello stesso oggetto, un MultiMesh per livello. La scelta è per copia, con la stessa regola del motore
-## (distanza dalla scatola); lo shader è lo stesso dei pezzi e non sa in quale livello si trova.
+# PROTOTIPO - NON PER LA PRODUZIONE (PROTOTYPE - NOT FOR PRODUCTION)
+## Molte copie dello stesso oggetto, un MultiMesh per livello. La scelta è per copia, con la regola del motore
+## (distanza dalla scatola), ma nello spazio della copia; lo shader è lo stesso dei pezzi e non sa in quale livello si trova.
 ## Qui la scelta è su CPU; con src/rendering/instance_sieve.gd la farebbe il compute, senza cambiare altro.
 class_name FollaScivolante
 extends Node3D
@@ -38,10 +39,11 @@ func aggiorna(camera: Vector3, k: float, ritocco := 1.0) -> int:
 	var secchi: Array[PackedFloat32Array] = []
 	secchi.resize(gradini.size())
 	var totale := 0
+	var scatola := dati.scatola(0)
 	for t: Transform3D in copie:
-		var s := t.basis.get_scale().x
-		var vicino := (t * dati.scatola(0))
-		var q := camera.clamp(vicino.position, vicino.end).distance_to(camera) / (k * s * ritocco)
+		# distanza dalla scatola nello spazio della copia: la rotazione non conta, la scala uniforme si semplifica
+		var c := t.affine_inverse() * camera
+		var q := c.clamp(scatola.position, scatola.end).distance_to(c) / (k * ritocco)
 		var l := 0
 		while not denso and l + 1 < gradini.size() and dati.chiave(l + 1) <= q:
 			l += 1

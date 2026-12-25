@@ -1,5 +1,6 @@
 #[compute]
 #version 450
+// PROTOTYPE - NOT FOR PRODUCTION
 
 // Where loose things end up. Run once when a piece of land loads, never while playing.
 // Leaves and grit are two masses on a grid. Between two neighbours flows
@@ -63,7 +64,20 @@ void main() {
 	}
 	vec4 here = imageLoad(before, at);
 	if (push.step == 2) {
-		float hollow = clamp(0.5 - here.z * 4.0, 0.0, 1.0);
+		// Two scales: the dips of the land and the ruts of a path (0.4 m around).
+		float around = 0.0;
+		float weight = 0.0;
+		int reach = clamp(int(ceil(0.5 / push.texel)), 1, 6);
+		for (int y = -reach; y <= reach; y++) {
+			for (int x = -reach; x <= reach; x++) {
+				float far = length(vec2(x, y)) * push.texel;
+				float w = exp(-far * far / 0.09);
+				around += w * height(at + ivec2(x, y));
+				weight += w;
+			}
+		}
+		float fine = height(at) - around / weight;
+		float hollow = clamp(0.5 - here.z * 2.5 - fine * 14.0, 0.0, 1.0);
 		float damp = clamp(hollow * 0.7 + mask.b * 0.5 - mask.r * 0.4, 0.0, 1.0);
 		imageStore(result, at, vec4(here.xy * 0.5, hollow, damp));
 		return;

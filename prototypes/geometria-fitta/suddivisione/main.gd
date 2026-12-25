@@ -3,16 +3,12 @@
 ## M geomorph, space stops the camera.
 extends Node3D
 
-const GAME := "/home/user/tools/game/assets/art/3d/environments/"
-const FILES := [
-	GAME + "hollow_plains/interiors/furniture/bucket.glb",
-	GAME + "hollow_plains/field_rocks/field_rocks_LOD1.glb"
-]
+const MODELS := ["secchio", "sassi", "giara_LOD1"]
 const FAR := 9.0
 const NEAR := 1.2
 const SPEED := 0.35
 
-var _refiners: Array[SurfaceRefiner] = []
+var _refiner := SurfaceRefiner.new()
 var _camera := Camera3D.new()
 var _label := Label.new()
 var _time := 0.0
@@ -26,15 +22,14 @@ func _ready() -> void:
 	_camera.fov = 50.0
 	add_child(_camera)
 	add_child(_label)
-	var things := Stage.things(FILES)
+	add_child(_refiner)
+	_refiner.environment = stage.environment
+	var things := Stage.things(MODELS)
 	var x := -0.55 * (things.size() - 1)
 	for thing in things:
-		var node := stage.put(thing, Vector3(x, 0, 0))
-		var refiner := SurfaceRefiner.new()
-		refiner.material = Stage.paint("res://refined.gdshader", thing)
-		add_child(refiner)
-		refiner.take([node], stage.environment)
-		_refiners.append(refiner)
+		var refusal := _refiner.refine(stage.put(thing, Vector3(x, 0, 0)))
+		if refusal != "":
+			push_warning("%s: %s" % [thing.name, refusal])
 		x += 1.1
 
 
@@ -52,11 +47,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	match key.keycode:
 		KEY_1, KEY_2:
-			for one in _refiners:
-				one.tolerance_px = 0.35 if key.keycode == KEY_1 else 1e6
+			_refiner.tolerance_px = 0.35 if key.keycode == KEY_1 else 1e6
 		KEY_M:
-			for one in _refiners:
-				one.morph = not one.morph
+			_refiner.morph = not _refiner.morph
 		KEY_W:
 			var now := get_viewport().debug_draw == Viewport.DEBUG_DRAW_WIREFRAME
 			get_viewport().debug_draw = (

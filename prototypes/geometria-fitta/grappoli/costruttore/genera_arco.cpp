@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Test asset: a ruined stone gateway, original design, sculpted by a signed distance field and
 // meshed with surface nets. Usage: genera_arco <out.src> [voxel metres] [threads]
 #include "formato.h"

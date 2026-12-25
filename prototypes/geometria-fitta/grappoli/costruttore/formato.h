@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Data shared by the generator, the builder and the checker. Little endian, no padding.
 #pragma once
 #include <cmath>
@@ -38,14 +39,19 @@ struct SourceMesh {
 	std::vector<uint32_t> indices;
 };
 
+// The instanced mesh of the engine has one surface a length: a cluster goes to the shortest strip
+// that holds it.
+const int LENGTHS = 6;
+
 // Head of the packed file; the sections follow in this order: nodes, clusters, vertex texels A,
-// vertex texels B, triangle texels.
+// vertex texels B, strip slots (a byte each).
 struct Head {
 	uint32_t magic = 0x50415247; // "GRAP"
-	uint32_t version = 1;
+	uint32_t version = 2;
 	uint32_t nodes = 0;
 	uint32_t clusters = 0;
 	uint32_t vertices = 0;
+	uint32_t slots = 0;
 	uint32_t triangles = 0;
 	uint32_t roots = 0; // one per level of the hierarchy, at the start of the nodes
 	uint32_t depth = 0; // passes needed to reach the deepest leaf
@@ -54,9 +60,11 @@ struct Head {
 	float step = 0; // metres of one unit of a packed position
 	float origin[3] = {};
 	float size[3] = {};
-	uint32_t spare[3] = {};
+	uint32_t lengths[LENGTHS] = {}; // slots, rising
+	uint32_t shares[LENGTHS] = {}; // clusters of each
+	uint32_t spare[2] = {};
 };
-static_assert(sizeof(Head) == 80, "head");
+static_assert(sizeof(Head) == 128, "head");
 
 // Node of the hierarchy of groups. Leaf: `first`/`count` are clusters, else nodes.
 struct Node {
@@ -75,8 +83,8 @@ struct PackedCluster {
 	float finer[4]; // sphere of the group it replaces, the same bytes that group's node has
 	float finer_error; // metres; 0 for the source geometry
 	uint32_t cone; // axis and cutoff, 4 x snorm8
-	uint32_t vertex_level; // 24 bits first vertex, 8 bits level
-	uint32_t triangle_count; // 24 bits first triangle, 8 bits triangles - 1
+	uint32_t vertex_first; // 24 bits first vertex, 8 bits triangles - 1
+	uint32_t strip_first; // 24 bits first slot, 8 bits half the slots - 1
 };
 static_assert(sizeof(PackedCluster) == 48, "cluster");
 

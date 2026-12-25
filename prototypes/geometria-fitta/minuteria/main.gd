@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Test scene of the small things. Keys: M on and off, V ground truth, C contact darkening,
 ## 1-3 the three views, arrows walk along the path. Run with `-- prove=...` it makes the evidence
 ## (see prove/prove.gd).
@@ -28,10 +29,16 @@ func _ready() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("spazio="):
 			minuteria.spazio = float(argument.get_slice("=", 1))
+	minuteria.altezza = ImageTexture.create_from_image(luogo.height)
+	minuteria.maschera = ImageTexture.create_from_image(luogo.mask)
+	minuteria.angolo = LuogoProva.CORNER
+	minuteria.passo = LuogoProva.TEXEL
+	minuteria.ambiente = ambiente
+	minuteria.sole = sole
 	add_child(minuteria)
-	minuteria.prepara(luogo.height, luogo.mask, LuogoProva.CORNER, LuogoProva.TEXEL, ambiente, sole)
 	luogo.ground.set_shader_parameter(&"open_sky", minuteria.cielo_aperto)
 	luogo.ground.set_shader_parameter(&"litter_map", minuteria.deposito)
+	minuteria.tavolozza.applica(luogo.ground)
 	luogo.ground.set_shader_parameter(&"thinning", minuteria.diradamento)
 	accendi(true)
 	vista("occhi")
@@ -104,6 +111,7 @@ func _add_light() -> void:
 	sole.directional_shadow_split_1 = 0.07
 	sole.directional_shadow_split_2 = 0.18
 	sole.directional_shadow_split_3 = 0.45
+	sole.light_angular_distance = 0.4
 	sole.shadow_normal_bias = 1.0
 	sole.shadow_bias = 0.03
 	sole.rotation_degrees = Vector3(-36, -118, 0)

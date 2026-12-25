@@ -1,4 +1,5 @@
 #!/bin/sh
+# PROTOTIPO - NON PER LA PRODUZIONE (PROTOTYPE - NOT FOR PRODUCTION)
 # Compila il costruttore e rigenera i dati. Uso: costruisci.sh [cartella meshoptimizer] [cartella dati]
 set -e
 QUI=$(cd "$(dirname "$0")" && pwd)
@@ -6,7 +7,7 @@ MESHOPT=${1:-/home/user/tools/meshoptimizer}
 DATI=${2:-/home/user/tools/data/vertici-che-scivolano}
 mkdir -p "$DATI"
 # Due agganci nel semplificatore: la mappa di ogni passata, e la soglia d'errore seguente quando una si esaurisce.
-python3 - "$MESHOPT/src/simplifier.cpp" "$DATI/simplifier_agganci.cpp" <<'P'
+python3 -I - "$MESHOPT/src/simplifier.cpp" "$DATI/simplifier_agganci.cpp" <<'P'
 import sys
 s = open(sys.argv[1]).read()
 def cambia(s, a, b):
@@ -20,4 +21,10 @@ open(sys.argv[2], "w").write(s)
 P
 g++ -O2 -std=c++17 -I"$MESHOPT/src" -DSIMPLIFIER="\"$DATI/simplifier_agganci.cpp\"" "$QUI/scivola.cpp" \
 	"$MESHOPT/src/allocator.cpp" "$MESHOPT/src/vcacheoptimizer.cpp" "$MESHOPT/src/indexanalyzer.cpp" -o "$DATI/scivola"
-for F in ${FORME:-roccia trave sasso}; do "$DATI/scivola" $F "$DATI"; done
+for F in ${FORME:-roccia trave sasso makara}; do
+	case $F in # modelli del gioco: prima leggi_glb.py (vedi README)
+		makara) "$DATI/scivola" makara "$DATI" 0 40 0.0030 1.6 1 ;;
+		cedro) "$DATI/scivola" cedro "$DATI" 0 40 0.0100 5.0 1 ;;
+		*) "$DATI/scivola" $F "$DATI" ;;
+	esac
+done

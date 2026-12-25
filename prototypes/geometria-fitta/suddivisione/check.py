@@ -57,6 +57,8 @@ def dolly(folder):
     names = sorted({os.path.basename(p).split("_dolly_")[0] for p in glob.glob(folder + "/*_dolly_*.png")})
     for name in names:
         for kind in ("morph", "salto"):
+            if not glob.glob(f"{folder}/{name}_dolly_{kind}_*.png"):
+                continue
             before, gaps, jumps, spots = None, [], [], []
             for i in range(len(glob.glob(f"{folder}/{name}_dolly_{kind}_*.png"))):
                 off = (load(f"{folder}/{name}_dolly_{kind}_{i:03d}.png") - load(f"{folder}/{name}_dolly_dense_{i:03d}.png")).sum(2) / 3.0

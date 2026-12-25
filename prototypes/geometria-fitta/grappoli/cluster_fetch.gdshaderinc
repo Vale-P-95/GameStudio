@@ -1,9 +1,10 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Vertices of a cluster, read from textures: the instance says where the cluster starts, VERTEX_ID
-// which corner of which of its triangles this is.
+// which slot of its strip this is.
 
 uniform usampler2D cluster_places : filter_nearest, repeat_disable;
 uniform usampler2D cluster_frames : filter_nearest, repeat_disable;
-uniform usampler2D cluster_corners : filter_nearest, repeat_disable;
+uniform sampler2D cluster_slots : filter_nearest, repeat_disable;
 uniform vec3 cluster_origin;
 uniform float cluster_step;
 
@@ -13,20 +14,12 @@ ivec2 cluster_texel(int at) {
 	return ivec2(at % CLUSTER_ROW, at / CLUSTER_ROW);
 }
 
-// Texel of the vertex. The mesh has room for the largest cluster: what is left over folds on the
-// last triangle, on one point, and draws nothing.
+// Texel of the vertex. The mesh is at least as long as the strip: the slots left over stand on the
+// last one and draw nothing.
 ivec2 cluster_vertex(int id, vec4 cluster) {
-	int triangle = id / 3;
-	int corner = id % 3;
-	int count = int(cluster.z);
-	if (triangle >= count) {
-		triangle = count - 1;
-		corner = 0;
-	}
-	uvec2 parts = texelFetch(cluster_corners, cluster_texel(int(cluster.y) + triangle), 0).rg;
-	// The source winds counterclockwise, the engine clockwise: the last two change places.
-	uint local = corner == 0 ? parts.r & 255u : (corner == 1 ? parts.g : parts.r >> 8u);
-	return cluster_texel(int(cluster.x) + int(local));
+	int slot = int(cluster.y) + min(id, int(cluster.z) - 1);
+	int local = int(texelFetch(cluster_slots, cluster_texel(slot), 0).r * 255.0 + 0.5);
+	return cluster_texel(int(cluster.x) + local);
 }
 
 vec3 cluster_place(uvec4 parts) {

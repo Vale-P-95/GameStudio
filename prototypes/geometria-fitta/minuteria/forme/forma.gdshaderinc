@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Takes a vertex from the texture of the shapes and bends it towards the coarser mesh.
 // INSTANCE_CUSTOM: shape, how far bent (0-1), chance, kind.
 
@@ -5,7 +6,7 @@ uniform sampler2D shapes : filter_nearest, repeat_disable;
 uniform vec2 swell = vec2(1.0); // size of this mesh and of the coarser one: same outline area
 uniform int newest = 0; // first vertex that the coarser mesh does not have
 
-varying flat vec2 v_who; // shape, chance
+varying flat vec3 v_who; // shape, chance, kind + share of path
 varying vec4 v_spot; // u, v, height over the ground of the shape, how hollow it is there
 
 vec4 shape_vertex(int id, vec4 custom, out vec3 place, out vec3 normal) {

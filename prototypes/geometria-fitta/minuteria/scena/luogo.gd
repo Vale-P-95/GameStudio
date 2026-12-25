@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## The test place: a wood's edge with a beaten path, hollows, trunks, boulders and a dry wall.
 ## Heights and masks are what the game would bake from its own land (see README).
 class_name LuogoProva
@@ -167,9 +168,9 @@ func _add_trunks() -> void:
 		node.position = Vector3(trunk.x, at(Vector2(trunk.x, trunk.y)), trunk.y)
 		add_child(node)
 		# A crown that only casts shadow: dappled light on the ground.
-		for i in 620:
+		for i in 1000:
 			var way := Vector3(dice.randfn(), dice.randfn() * 0.5, dice.randfn()).limit_length(2.2) * 1.8
-			crowns.append(Transform3D(Basis.from_euler(Vector3(dice.randf() * 3.0, dice.randf() * 6.0, 0)).scaled(Vector3.ONE * dice.randf_range(0.14, 0.42)), node.position + Vector3(0, 9.0, 0) + way))
+			crowns.append(Transform3D(Basis.from_euler(Vector3(dice.randf() * 3.0, dice.randf() * 6.0, 0)).scaled(Vector3.ONE * dice.randf_range(0.08, 0.26)), node.position + Vector3(0, 9.0, 0) + way))
 	var card := QuadMesh.new()
 	var both := StandardMaterial3D.new()
 	both.cull_mode = BaseMaterial3D.CULL_DISABLED

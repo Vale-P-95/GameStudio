@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Stones, round pebbles, clods and bark chips: surfaces over a diamond of parameters
 ## (0 = top, |x|+|y| = 1 the rim, under the ground). One metre wide, ground at y = 0.
 class_name FormeSassi

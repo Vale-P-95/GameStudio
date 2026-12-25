@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Keeps the depth of the last frame in ever coarser copies, each holding the farthest value of
 ## the four under it (a "hierarchical depth buffer"). InstanceSieve asks it whether something was
 ## wholly hidden a frame ago. Costs about as much as reading the depth once.

@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 shader_type spatial;
 
 #include "res://cluster_fetch.gdshaderinc"

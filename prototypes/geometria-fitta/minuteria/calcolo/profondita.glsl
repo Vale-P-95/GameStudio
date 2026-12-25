@@ -1,5 +1,6 @@
 #[compute]
 #version 450
+// PROTOTYPE - NOT FOR PRODUCTION
 
 // Halves a depth map keeping the farthest value of every four: 0 is far, so the smallest.
 // Sides round up, and the last column or row repeats: no texel of the finer map is forgotten.

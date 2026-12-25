@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Compares two folders of frames of the bench, or a folder with itself for the pops.
 
   confronta.py error <clusters> <dense>   every frame against the dense mesh
@@ -49,7 +50,7 @@ for row in rows:
     mine = load(first / f"{name}.png")
     extra = f"{row['distance']:5.2f} m"
     if "camera" in row:
-        extra += f"  tri {row['camera']['triangles']:>8} shadow {row['shadows']['triangles']:>7} lost {row['camera']['no_room']}"
+        extra += f"  tri {row['camera']['triangles']:>8} shadow {row['shadows']['triangles']:>7} lost {row['camera']['no_room']}+{row['shadows']['no_room']}"
     else:
         extra += f"  tri {row['triangles']}"
     if what == "error":

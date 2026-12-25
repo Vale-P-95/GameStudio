@@ -3,6 +3,22 @@
 class_name Stage
 extends Node3D
 
+## Models of the game put here by prendi_modelli.py; without them only the made-up things show.
+const FOLDER := "/home/user/tools/data/suddivisione/models/"
+const MODELS := {
+	"secchio": "environments/hollow_plains/interiors/furniture/bucket.glb",
+	"sassi": "environments/hollow_plains/field_rocks/field_rocks_LOD1.glb",
+	"giara": "environments/hollow_plains/jar_rope/jar_rope.glb",
+	"giara_LOD1": "environments/hollow_plains/jar_rope/jar_rope_LOD1.glb",
+	"tronco": "environments/hollow_plains/fallen_trunk/fallen_trunk.glb",
+	"tronco_LOD1": "environments/hollow_plains/fallen_trunk/fallen_trunk_LOD1.glb",
+	"ruota": "environments/scrivenhold/hold_mill_wheel/hold_mill_wheel.glb",
+	"carretto": "environments/scrivenhold/hold_handcart/hold_handcart.glb",
+	"roccia": "environments/cedar_deep/forest_boundary_rock/forest_boundary_rock.glb",
+	"casa": "environments/scrivenhold/hold_mill_cottage_a/hold_mill_cottage_a.glb",
+	"wren": "characters/wren/char_wren_v01.glb"
+}
+
 var environment := WorldEnvironment.new()
 var sun := DirectionalLight3D.new()
 var floor_node := MeshInstance3D.new()
@@ -30,8 +46,9 @@ func _init() -> void:
 	add_child(floor_node)
 
 
-## The things: name, mesh, colour, texture, and the true shape where there is one.
-static func things(files: Array) -> Array[Dictionary]:
+## The things: name, mesh, colour, and the true shape where there is one.
+## `models`: names in MODELS to add.
+static func things(models: Array) -> Array[Dictionary]:
 	var list: Array[Dictionary] = [
 		{
 			"name": "barile", "mesh": Shapes.barrel(10, 3), "tint": Color(0.55, 0.36, 0.2),
@@ -43,31 +60,26 @@ static func things(files: Array) -> Array[Dictionary]:
 		},
 		{"name": "sasso", "mesh": Shapes.rock(1), "tint": Color(0.5, 0.52, 0.5)}
 	]
-	for path: String in files:
-		var found := Shapes.from_file(path)
+	for name: String in models:
+		var found := Shapes.from_file(FOLDER + MODELS[name])
 		if found.is_empty():
-			push_warning("Not a real model on this disk: %s" % path)
+			push_warning("Not on this disk: %s" % MODELS[name])
 			continue
-		found["name"] = path.get_file().get_basename()
+		found["name"] = name
 		list.append(found)
 	return list
 
 
-## A material of one of the shaders of the prototype with the colours of `thing`.
-static func paint(shader: String, thing: Dictionary) -> ShaderMaterial:
-	var one := ShaderMaterial.new()
-	one.shader = load(shader)
-	one.set_shader_parameter(&"tint", thing.tint)
-	if thing.get("map") != null:
-		one.set_shader_parameter(&"albedo_map", thing.map)
-	return one
-
-
-## Puts the source mesh of `thing` in the scene.
-func put(thing: Dictionary, at: Vector3) -> MeshInstance3D:
+## Puts `thing` in the scene as the game would: a node, a mesh, its own materials.
+func put(thing: Dictionary, at := Vector3.ZERO) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
+	node.name = thing.name
 	node.mesh = thing.mesh
-	node.material_override = paint("res://plain.gdshader", thing)
 	node.position = at
+	if thing.has("tint"):
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = thing.tint
+		paint.roughness = 0.75
+		node.material_override = paint
 	add_child(node)
 	return node

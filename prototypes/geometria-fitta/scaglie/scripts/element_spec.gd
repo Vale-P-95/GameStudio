@@ -3,7 +3,8 @@
 class_name ElementSpec
 extends Resource
 
-enum Kind { SCALE, SHINGLE, FEATHER }
+## CELL = outlines read from a .celle file, the others are drawn by formulas.
+enum Kind { SCALE, SHINGLE, FEATHER, CELL }
 
 @export var kind := Kind.SCALE
 ## Length of an element over the distance between two rows: 2 = each point is covered twice.
@@ -29,6 +30,15 @@ enum Kind { SCALE, SHINGLE, FEATHER }
 @export var roughness := 0.55
 ## Share of the cavity shading that also darkens direct light.
 @export_range(0.0, 1.0) var cavity := 0.55
+
+@export_group("Cells")
+## Height of the edge at the root and at the tip, bulge of the middle.
+@export var rise := Vector3(0.025, 0.10, 0.04)
+## Share of the radius where the edge starts to fall, and the four rings of the mesh.
+@export var edge_from := 0.78
+## Depth of the rim under the skin: more for boards that bridge steps.
+@export var sink := 0.03
+@export var rings := Vector4(0.45, 0.8, 0.93, 1.0)
 
 
 ## Slope of an element at rest: it leans on the row beneath, one pitch further.
@@ -128,4 +138,26 @@ static func feather() -> ElementSpec:
 	one.flex = 1.0
 	one.jitter = Vector3(0.18, 0.12, 0.5)
 	one.roughness = 0.7
+	return one
+
+
+## Horny scales in the cells painted on a skin.
+static func painted_scale() -> ElementSpec:
+	var one := ElementSpec.new()
+	one.kind = Kind.CELL
+	one.overlap = 1.0
+	one.width_fill = 1.0
+	one.jitter = Vector3.ZERO
+	return one
+
+
+## Split boards in the cells painted on a roof.
+static func painted_shake() -> ElementSpec:
+	var one := ElementSpec.painted_scale()
+	one.rise = Vector3(0.012, 0.085, 0.006)
+	one.sink = 0.2
+	one.edge_from = 0.95
+	one.rings = Vector4(0.5, 0.95, 0.985, 1.0)
+	one.flex = 0.0
+	one.roughness = 0.9
 	return one

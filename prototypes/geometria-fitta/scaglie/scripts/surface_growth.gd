@@ -17,10 +17,14 @@ extends Node3D
 ## NORMAL = the technique. ALL = every element whole with the finest mesh (reference). SNAP = the
 ## same choice without growth and without morphing (what a plain switch would show).
 enum Mode { NORMAL, ALL, SNAP }
+## Who casts the shadows. SEEN = the elements the camera sees, with their mesh. APART = a list of its
+## own with one coarse mesh, that keeps what is out of view.
+enum Shadows { NONE, SEEN, APART }
 
 const SKIN := preload("res://shaders/skin.glsl")
 const SELECT := preload("res://shaders/select.glsl")
 const ELEMENT := preload("res://shaders/element.gdshader")
+const CELL := preload("res://shaders/element_cell.gdshader")
 const HOST := preload("res://shaders/host.gdshader")
 const FLAT := preload("res://shaders/flat.gdshader")
 const BARE := preload("res://shaders/bare.gdshader")
@@ -44,7 +48,11 @@ const MAP_FORMAT := Image.FORMAT_RGBA8
 @export var room := Vector3i(6000, 24000, 60000)
 ## Side of the map drawn for the host.
 @export var map_side := Vector2i(1024, 2048)
-@export var cast_shadows := true
+## NONE by default: on bodies and roofs the shadow of the host already hides that of its elements.
+@export var shadows := Shadows.NONE
+## Mesh of the shadow list (0 finest) and instances that fit in it.
+@export_range(0, 2) var shadow_level := 2
+@export var shadow_room := 24000
 
 var mode := Mode.NORMAL
 ## Shapes, seeds and maps, for tests and tools.
@@ -53,6 +61,7 @@ var shape: ElementShape
 var hosts: Array[Host] = []
 
 var _colour: Texture2D
+var _skin: Dictionary[StringName, Variant] = {}
 var _environment: WorldEnvironment
 var _depth: FarDepth
 var _nodes: Array[MultiMeshInstance3D] = []
@@ -87,34 +96,84 @@ class Host:
 
 
 ## Chooses the element and the texture that colours both skin and elements. Call it first.
-func setup(what: ElementSpec, colour: Texture2D) -> void:
+## `skin` holds more parameters of element_cell.gdshader (normal, roughness, patches).
+func setup(
+	what: ElementSpec, colour: Texture2D, skin: Dictionary[StringName, Variant] = {}
+) -> void:
 	spec = what
 	_colour = colour
+	_skin = skin
 	shape = ElementShape.of(what)
 	var bounds := AABB(Vector3.ONE * -1e4, Vector3.ONE * 2e4)
-	for level in ElementShape.LEVELS:
+	for list in _lists():
 		var many := MultiMesh.new()
 		RenderingServer.multimesh_allocate_data(
-			many.get_rid(), room[level], RenderingServer.MULTIMESH_TRANSFORM_3D, true, true, true
+			many.get_rid(), _room_of(list), RenderingServer.MULTIMESH_TRANSFORM_3D, true, true, true
 		)
-		many.mesh = shape.meshes[level]
-		var paint := _paint(ELEMENT)
-		paint.set_shader_parameter(&"shape_map", shape.map)
-		paint.set_shader_parameter(&"own_colour", spec.own_colour)
-		paint.set_shader_parameter(&"rest_tilt", spec.rest_tilt())
-		paint.set_shader_parameter(&"flex", spec.flex)
+		many.mesh = shape.meshes[list if list < ElementShape.LEVELS else shadow_level]
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
-		node.material_override = paint
+		node.material_override = _element_paint()
 		node.custom_aabb = bounds
-		node.cast_shadow = (
-			GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-			if cast_shadows
-			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		)
+		if list == ElementShape.LEVELS:
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		elif shadows == Shadows.SEEN:
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		else:
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		add_child(node)
 		_nodes.append(node)
+
+
+## The three meshes, then the shadows.
+func _lists() -> int:
+	return ElementShape.LEVELS + 1
+
+
+func _room_of(list: int) -> int:
+	if list < ElementShape.LEVELS:
+		return room[list]
+	return shadow_room if shadows == Shadows.APART else 1
+
+
+func _element_paint() -> ShaderMaterial:
+	if spec.kind == ElementSpec.Kind.CELL:
+		var skin := ShaderMaterial.new()
+		skin.shader = CELL
+		skin.set_shader_parameter(&"host_colour", _colour)
+		skin.set_shader_parameter(&"base_roughness", spec.roughness)
+		skin.set_shader_parameter(&"rise", spec.rise)
+		skin.set_shader_parameter(&"edge_from", spec.edge_from)
+		skin.set_shader_parameter(&"rings", spec.rings)
+		skin.set_shader_parameter(&"sink", spec.sink)
+		skin.set_shader_parameter(&"flex", spec.flex)
+		for key in _skin:
+			skin.set_shader_parameter(key, _skin[key])
+		return skin
+	var paint := _paint(ELEMENT)
+	paint.set_shader_parameter(&"shape_map", shape.map)
+	paint.set_shader_parameter(&"own_colour", spec.own_colour)
+	paint.set_shader_parameter(&"rest_tilt", spec.rest_tilt())
+	paint.set_shader_parameter(&"flex", spec.flex)
+	return paint
+
+
+## A host whose elements were sown offline in the cells painted on it: mesh and material stay as they
+## are. One such host for each SurfaceGrowth (copies of it can share it with `like`).
+func add_painted_host(node: MeshInstance3D, cells: CellSeeds, closed := false, like: Host = null) -> Host:
+	var host := Host.new()
+	host.node = node
+	host.plain_mesh = node.mesh
+	host.closed = closed
+	host.seeds = cells if like == null else like.seeds
+	hosts.append(host)
+	for one in _nodes:
+		var paint := one.material_override as ShaderMaterial
+		paint.set_shader_parameter(&"still", cells.still)
+		paint.set_shader_parameter(&"outline", cells.outline)
+	return host
 
 
 ## Sows a host, or shares the seeds of `like` when it has the same mesh. The mesh and the material
@@ -160,7 +219,7 @@ func start(environment: WorldEnvironment = null) -> void:
 
 ## Instances and triangles drawn by each level in the last frame. It stops the card: tests only.
 func chosen() -> Dictionary:
-	var row := {"instances": [], "triangles": 0}
+	var row := {"instances": [], "triangles": 0, "shadow_instances": 0, "shadow_triangles": 0}
 	RenderingServer.call_on_render_thread(_ask.bind(row))
 	RenderingServer.force_sync()
 	return row
@@ -169,8 +228,8 @@ func chosen() -> Dictionary:
 ## Bytes on the card, by use.
 func bytes() -> Dictionary:
 	var sum := {"lists": 0, "anchors": 0, "vertices": 0, "indices": 0, "maps": 0}
-	for level in ElementShape.LEVELS:
-		sum.lists += room[level] * INSTANCE_BYTES
+	for list in _lists():
+		sum.lists += _room_of(list) * INSTANCE_BYTES
 	var seen: Array[AnchorSeeder] = []
 	for host in hosts:
 		sum.vertices += host.seeds.vertex_count * 32
@@ -180,7 +239,10 @@ func bytes() -> Dictionary:
 		sum.anchors += host.seeds.anchors.size()
 		sum.vertices += host.seeds.vertices.size()
 		sum.indices += host.seeds.indices.size()
-		sum.maps += host.relief.get_image().get_data_size()
+		if host.relief != null:
+			sum.maps += host.relief.get_image().get_data_size()
+		if host.seeds is CellSeeds:
+			sum.maps += (host.seeds as CellSeeds).texture_bytes
 	return sum
 
 
@@ -201,7 +263,7 @@ func skinned_places(host: Host) -> PackedVector3Array:
 ## Paints each mesh with its own colour (tools only).
 func show_levels(on: bool) -> void:
 	var tints: Array[Color] = [Color(0.8, 0.1, 0.05), Color(0.85, 0.6, 0.05), Color(0.05, 0.3, 0.8)]
-	for level in _nodes.size():
+	for level in ElementShape.LEVELS:
 		tints[level].a = 0.65 if on else 0.0
 		(_nodes[level].material_override as ShaderMaterial).set_shader_parameter(
 			&"level_tint", tints[level]
@@ -341,6 +403,8 @@ func _build() -> void:
 		for level in ElementShape.LEVELS:
 			all.append(_buffer(5 + level, lists[level]))
 			all.append(_buffer(8 + level, _commands[level]))
+		all.append(_buffer(11, lists[ElementShape.LEVELS]))
+		all.append(_buffer(12, _commands[ElementShape.LEVELS]))
 		host.select_set = _rd.uniform_set_create(all, _select_shader, 0)
 	_ready_on_card = true
 
@@ -472,7 +536,8 @@ func _push(list: int, host: Host, close: int, drift: float) -> void:
 		PackedFloat32Array(
 			[
 				seeds.uv_low.x, seeds.uv_low.y, seeds.uv_size.x, seeds.uv_size.y, drift,
-				1.0 if host.closed else 0.0
+				1.0 if host.closed else 0.0,
+				0.0 if seeds is CellSeeds else -1.0, 1.0 if shadows == Shadows.APART else 0.0, 0.0, 0.0
 			]
 		).to_byte_array()
 	)
@@ -496,10 +561,12 @@ func _view_bytes(
 	numbers.append_array([grow_from, grown_at, finest_at, middle_at])
 	numbers.append_array([eye.distance_to(_depth.eye) if hides else 0.0, inner_share, 0.0, how])
 	var highest := spec.crown + spec.keel + spec.clearance + spec.rest_tilt()
+	if spec.kind == ElementSpec.Kind.CELL:
+		highest = maxf(spec.rise.x, spec.rise.y) + spec.rise.z
 	numbers.append_array([spec.clearance, spec.overlap, spec.flex, highest])
 	numbers.append_array([spec.stretch_limits.x, spec.stretch_limits.y, morph_width, spec.jitter.x])
 	var data := numbers.to_byte_array()
-	data.append_array(PackedInt32Array([room.x, room.y, room.z, 0]).to_byte_array())
+	data.append_array(PackedInt32Array([room.x, room.y, room.z, shadow_room]).to_byte_array())
 	return data
 
 
@@ -520,5 +587,9 @@ func _look_uniforms(hides: bool) -> RID:
 func _ask(row: Dictionary) -> void:
 	for level in _commands.size():
 		var numbers := _rd.buffer_get_data(_commands[level]).to_int32_array()
+		if level == ElementShape.LEVELS:
+			row.shadow_instances = numbers[1]
+			row.shadow_triangles = numbers[0] / 3 * numbers[1]
+			continue
 		row.instances.append(numbers[1])
 		row.triangles += numbers[0] / 3 * numbers[1]

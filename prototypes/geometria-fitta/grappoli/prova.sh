@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# PROTOTYPE - NOT FOR PRODUCTION
 # Runs the bench on the software renderer. Usage: prova.sh mode=clusters out=/tmp/x from=9 to=2 frames=8 ...
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json LP_NUM_THREADS="${LP_NUM_THREADS:-2}"

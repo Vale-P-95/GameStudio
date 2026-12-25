@@ -1,6 +1,8 @@
-## Keeps the depth of the last frame in ever coarser copies, each holding the farthest value of
-## the four under it (a "hierarchical depth buffer"). InstanceSieve asks it whether something was
-## wholly hidden a frame ago. Costs about as much as reading the depth once.
+# PROTOTYPE - NOT FOR PRODUCTION
+## Keeps the depth of the last frame in ever coarser copies, each holding the farthest and the
+## nearest value of the four under it (a "hierarchical depth buffer"). ClusterGeometry asks it
+## whether something was wholly hidden a frame ago. Grown from src/rendering/far_depth.gd, which
+## keeps the farthest only: the nearest tells how much the view can shift when the eye moves.
 class_name FarDepth
 extends CompositorEffect
 
@@ -12,6 +14,8 @@ var size := Vector2i.ZERO
 var levels := 0
 var view := Projection()
 var eye := Vector3.ZERO
+## Metres from the depth d in the map: turn.y / (d - turn.x).
+var turn := Vector2.ZERO
 
 var _rd: RenderingDevice
 var _shader: RID
@@ -88,6 +92,8 @@ func _render_callback(_type: int, data: RenderData) -> void:
 	# The engine has already turned it to the texture: y down, 1 near, 0 far.
 	view = scene.get_cam_projection() * Projection(from.affine_inverse())
 	eye = from.origin
+	var lens := scene.get_cam_projection()
+	turn = Vector2(-lens.z.z, lens.w.z)
 
 
 ## The smallest sides of a texture halve rounding down, ours round up: each copy is a texture of
@@ -97,7 +103,7 @@ func _make_map(full: Vector2i) -> void:
 	size = full
 	levels = levels_for(full)
 	var form := RDTextureFormat.new()
-	form.format = RenderingDevice.DATA_FORMAT_R32_SFLOAT
+	form.format = RenderingDevice.DATA_FORMAT_R32G32_SFLOAT
 	form.width = nearest_po2(full.x)
 	form.height = nearest_po2(full.y)
 	form.mipmaps = levels

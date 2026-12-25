@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 void fragment() {
 	float open = COLOR.r;
 	float tint = COLOR.g;

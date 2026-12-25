@@ -1,5 +1,6 @@
 #[compute]
 #version 450
+// PROTOTYPE - NOT FOR PRODUCTION
 
 // Picks, for every placed copy of an asset, which clusters of its hierarchy to draw.
 // Stage 0 walks the tree of groups one level a dispatch, from a queue to the next. Stage 1 judges
@@ -11,6 +12,9 @@
 // never two layers.
 
 layout(local_size_x = 64) in;
+
+// Lengths of strip that the instanced mesh offers, one surface and one command each.
+const uint LENGTHS = 6u;
 
 struct Node {
 	vec4 sphere;
@@ -24,8 +28,8 @@ struct Cluster {
 	vec4 finer;
 	float finer_error;
 	uint cone;
-	uint vertex_level;
-	uint triangle_count;
+	uint vertex_first; // 24 bits first vertex, 8 bits triangles - 1
+	uint strip_first; // 24 bits first slot, 8 bits half the slots - 1
 };
 struct Placed {
 	vec4 rows[3];
@@ -41,10 +45,11 @@ layout(set = 1, binding = 0, std140) uniform Look {
 	vec4 planes[6]; // outwards normal, distance
 	vec4 eye; // w: pixels of a metre at a metre, over the threshold
 	vec4 depth_size; // pixels of the depth map, its levels, 0 = do not look at it
-	vec4 slack; // x: metres the eye moved since the depth map, y: pixels of a metre at a metre
+	vec4 slack; // x: metres the eye moved since the depth map, y: pixels of a metre at a metre, zw: depth to metres
 	vec4 rules; // x: farthest distance, 0 = any; y: 1 = only the frame; z: 1 = drop what faces away
-	uvec4 rooms; // places in: node queue, cluster queue, drawn list
+	uvec4 rooms; // places in: node queue, cluster queue
 	vec4 cut_eye; // where the detail is judged from: the eye, but for tests
+	uvec4 lengths[LENGTHS]; // x: slots, y: first place in the list, z: places
 } look;
 layout(set = 1, binding = 1) uniform sampler2D far_depth;
 layout(set = 1, binding = 2, std430) restrict writeonly buffer Drawn { float drawn[]; };
@@ -57,7 +62,10 @@ layout(set = 1, binding = 4, std430) restrict buffer Tally {
 	uint hidden;
 	uint triangles;
 	uint no_room; // more than 0: something is missing on screen
-	uint asked; // clusters that wanted to be drawn
+	uint drawn_clusters;
+	uint used_slots; // of the strips
+	uint run_slots; // of the mesh they are drawn with
+	uint asked[LENGTHS]; // clusters that came for every length
 } tally;
 
 layout(set = 2, binding = 0, std430) restrict readonly buffer From { uint from_count; uint from_pad; uvec2 from_items[]; };
@@ -71,8 +79,6 @@ layout(push_constant, std430) uniform Push { uint stage; uint pad0; uint pad1; u
 const uint WORKERS = 64u;
 const uint LEAF = 0x80000000u;
 const float NEAR = 0.05;
-// Nothing solid stands closer than this to the eye (m).
-const float NEAREST = 0.5;
 
 vec4 to_world(uint copy, vec4 sphere) {
 	precise vec4 world;
@@ -106,7 +112,31 @@ bool outside(vec4 world) {
 	return false;
 }
 
-// As in the instance sieve of the game: wholly behind what the last frame showed.
+// Farthest (x) and nearest (y) depth of the last frame between two corners, in pixels.
+vec2 depth_between(vec2 from, vec2 to) {
+	vec2 size = look.depth_size.xy;
+	from = clamp(from, vec2(0.0), size - 1.0);
+	to = clamp(to, vec2(0.0), size - 1.0);
+	vec2 span = to - from;
+	int level = clamp(int(ceil(log2(max(max(span.x, span.y), 1.0)))), 0, int(look.depth_size.z) - 1);
+	ivec2 edge = (ivec2(size) + (1 << level) - 1) / (1 << level) - 1;
+	ivec2 a = min(ivec2(from) >> level, edge);
+	ivec2 b = min(ivec2(to) >> level, edge);
+	vec2 one = texelFetch(far_depth, a, level).rg;
+	vec2 two = texelFetch(far_depth, b, level).rg;
+	vec2 three = texelFetch(far_depth, ivec2(a.x, b.y), level).rg;
+	vec2 four = texelFetch(far_depth, ivec2(b.x, a.y), level).rg;
+	return vec2(min(min(one.x, two.x), min(three.x, four.x)), max(max(one.y, two.y), max(three.y, four.y)));
+}
+
+// Pixels that what stands at this depth can shift by, for the way the eye made since then.
+float shift_at(float depth) {
+	float metres = max(look.slack.w / max(depth - look.slack.z, 1e-7) - look.slack.x, NEAR);
+	return look.slack.x * look.slack.y / metres;
+}
+
+// Wholly behind what the last frame showed, whatever the eye did since. The margin starts from the
+// nearest thing of the whole frame, then is taken again from the nearest thing within it.
 bool behind(vec4 world) {
 	if (look.depth_size.w == 0.0) {
 		return false;
@@ -128,19 +158,22 @@ bool behind(vec4 world) {
 	if (any(lessThan(low, vec2(-1.0))) || any(greaterThan(high, vec2(1.0)))) {
 		return false;
 	}
-	vec2 size = look.depth_size.xy;
-	float grow = 1.0 + look.slack.x / NEAREST * look.slack.y;
-	vec2 from = clamp((low * 0.5 + 0.5) * size - grow, vec2(0.0), size - 1.0);
-	vec2 to = clamp((high * 0.5 + 0.5) * size + grow, vec2(0.0), size - 1.0);
-	vec2 span = to - from;
-	int level = clamp(int(ceil(log2(max(max(span.x, span.y), 1.0)))), 0, int(look.depth_size.z) - 1);
-	ivec2 edge = (ivec2(size) + (1 << level) - 1) / (1 << level) - 1;
-	ivec2 a = min(ivec2(from) >> level, edge);
-	ivec2 b = min(ivec2(to) >> level, edge);
-	float farthest = min(
-			min(texelFetch(far_depth, a, level).r, texelFetch(far_depth, b, level).r),
-			min(texelFetch(far_depth, ivec2(a.x, b.y), level).r, texelFetch(far_depth, ivec2(b.x, a.y), level).r));
-	return nearest < farthest;
+	vec2 from = (low * 0.5 + 0.5) * look.depth_size.xy - 1.0;
+	vec2 to = (high * 0.5 + 0.5) * look.depth_size.xy + 1.0;
+	if (nearest >= depth_between(from, to).x) {
+		return false;
+	}
+	float grow = 0.0;
+	if (look.slack.x > 0.0) {
+		grow = shift_at(texelFetch(far_depth, ivec2(0), int(look.depth_size.z) - 1).g);
+		for (int i = 0; i < 2; i++) {
+			grow = min(grow, shift_at(depth_between(from - grow, to + grow).y));
+		}
+	}
+	if (any(lessThan(from - grow, vec2(0.0))) || any(greaterThan(to + grow, look.depth_size.xy))) {
+		return false; // it may come in from the side
+	}
+	return nearest < depth_between(from - grow, to + grow).x;
 }
 
 bool faces_away(uint copy, vec4 world, uint cone) {
@@ -219,14 +252,27 @@ void judge() {
 		atomicAdd(tally.hidden, 1u);
 		return;
 	}
-	uint place = atomicAdd(tally.asked, 1u);
-	if (place >= look.rooms.z) {
+	uint slots = ((cluster.strip_first >> 24) + 1u) * 2u;
+	uint place = 0xffffffffu;
+	// The shortest strip that holds it; when its part of the list is full, any longer one will do.
+	for (uint k = 0u; k < LENGTHS && place == 0xffffffffu; k++) {
+		if (look.lengths[k].x < slots) {
+			continue;
+		}
+		uint at = atomicAdd(tally.asked[k], 1u);
+		if (at < look.lengths[k].z) {
+			atomicMax(command[k * 5u + 1u], at + 1u);
+			atomicAdd(tally.run_slots, look.lengths[k].x);
+			place = look.lengths[k].y + at;
+		}
+	}
+	if (place == 0xffffffffu) {
 		atomicAdd(tally.no_room, 1u);
 		return;
 	}
-	atomicMax(command[1], place + 1u);
-	uint count = (cluster.triangle_count >> 24) + 1u;
-	atomicAdd(tally.triangles, count);
+	atomicAdd(tally.drawn_clusters, 1u);
+	atomicAdd(tally.used_slots, slots);
+	atomicAdd(tally.triangles, (cluster.vertex_first >> 24) + 1u);
 	uint at = place * 16u;
 	for (uint row = 0u; row < 3u; row++) {
 		for (uint i = 0u; i < 4u; i++) {
@@ -234,10 +280,10 @@ void judge() {
 		}
 	}
 	// Whole numbers below 2^24: a float holds them exactly.
-	drawn[at + 12u] = float(cluster.vertex_level & 0xffffffu);
-	drawn[at + 13u] = float(cluster.triangle_count & 0xffffffu);
-	drawn[at + 14u] = float(count);
-	drawn[at + 15u] = float(cluster.vertex_level >> 24);
+	drawn[at + 12u] = float(cluster.vertex_first & 0xffffffu);
+	drawn[at + 13u] = float(cluster.strip_first & 0xffffffu);
+	drawn[at + 14u] = float(slots);
+	drawn[at + 15u] = 0.0;
 }
 
 void main() {

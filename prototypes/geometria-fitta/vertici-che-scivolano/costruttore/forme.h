@@ -1,3 +1,4 @@
+// PROTOTIPO - NON PER LA PRODUZIONE (PROTOTYPE - NOT FOR PRODUCTION)
 // Forme di prova procedurali: una roccia scalpellata e una trave intagliata, chiuse (senza bordi aperti).
 // UV divise in 6 isole (cuciture); la trave ha anche gli spigoli vivi (normali separate).
 #pragma once

@@ -1,5 +1,6 @@
 #[compute]
 #version 450
+// PROTOTYPE - NOT FOR PRODUCTION
 
 // More things than room: the count goes back to what was really written. Also turns the squares
 // found into work for the second pass.

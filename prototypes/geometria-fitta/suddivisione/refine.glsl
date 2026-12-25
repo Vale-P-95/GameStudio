@@ -2,7 +2,7 @@
 #version 450
 
 // PROTOTYPE - NOT FOR PRODUCTION
-// One pass over the source triangles of an object. A triangle out of the frame, turned away or
+// Over the source triangles of an object. A triangle out of the frame, turned away or
 // hidden a frame ago is dropped; the others get a level for each edge and one for the inside, and
 // go in the list of the patch that has that many cuts.
 //
@@ -12,18 +12,10 @@
 
 layout(local_size_x = 64) in;
 
-layout(set = 0, binding = 0, std430) restrict writeonly buffer Out0 { vec4 v[]; } out0;
-layout(set = 0, binding = 1, std430) restrict writeonly buffer Out1 { vec4 v[]; } out1;
-layout(set = 0, binding = 2, std430) restrict writeonly buffer Out2 { vec4 v[]; } out2;
-layout(set = 0, binding = 3, std430) restrict writeonly buffer Out3 { vec4 v[]; } out3;
-layout(set = 0, binding = 4, std430) restrict writeonly buffer Out4 { vec4 v[]; } out4;
-layout(set = 0, binding = 5, std430) restrict writeonly buffer Out5 { vec4 v[]; } out5;
-layout(set = 0, binding = 6, std430) restrict buffer Cmd0 { uint v[]; } cmd0;
-layout(set = 0, binding = 7, std430) restrict buffer Cmd1 { uint v[]; } cmd1;
-layout(set = 0, binding = 8, std430) restrict buffer Cmd2 { uint v[]; } cmd2;
-layout(set = 0, binding = 9, std430) restrict buffer Cmd3 { uint v[]; } cmd3;
-layout(set = 0, binding = 10, std430) restrict buffer Cmd4 { uint v[]; } cmd4;
-layout(set = 0, binding = 11, std430) restrict buffer Cmd5 { uint v[]; } cmd5;
+// All the patches share one list: each reads its own stretch, from its firstInstance on.
+layout(set = 0, binding = 0, std430) restrict writeonly buffer List { vec4 v[]; } list;
+// Five numbers a patch: indices, instances, first index, vertex offset, first instance.
+layout(set = 0, binding = 1, std430) restrict buffer Commands { uint v[]; } commands;
 
 layout(set = 1, binding = 0, std140) uniform Look {
 	mat4 last_view; // world to the screen of the frame before
@@ -42,8 +34,16 @@ layout(push_constant, std430) uniform Object {
 	vec4 row0;
 	vec4 row1;
 	vec4 row2;
-	uvec4 span; // first triangle, how many, number of the object
+	uvec4 span; // first triangle, how many, number of the object, marks: see below
 } object;
+
+const uint DROP_BACK = 1u;
+const uint MIRRORED = 2u;
+// What the pass does, in bits 8 and 9: count the triangles of each patch, give each patch its
+// stretch of the list, fill it. Counting and filling make the same choices: same code, same input.
+const uint COUNT = 0u;
+const uint SHARE = 1u;
+const uint PATCHES = 6u;
 
 const int FLOAT_WIDTH = 4096;
 const int HALF_WIDTH = 3072;
@@ -144,9 +144,9 @@ bool unseen(vec3 a, vec3 b, vec3 c, float grow, float cone) {
 			return true;
 		}
 	}
-	if (look.mode.z > 0.5) {
+	if (look.mode.z > 0.5 && (object.span.w & DROP_BACK) != 0u) {
 		// Winding of Godot: the front has its corners clockwise.
-		vec3 up = normalize(cross(c - a, b - a));
+		vec3 up = normalize(cross(c - a, b - a)) * ((object.span.w & MIRRORED) != 0u ? -1.0 : 1.0);
 		float spread = sqrt(max(1.0 - cone * cone, 0.0));
 		if (look.tune.z > 0.0) {
 			// Sine of the sum of the two angles.
@@ -166,6 +166,18 @@ bool unseen(vec3 a, vec3 b, vec3 c, float grow, float cone) {
 }
 
 void main() {
+	uint work = object.span.w >> 8;
+	if (work == SHARE) {
+		if (gl_GlobalInvocationID.x == 0u) {
+			uint sum = 0u;
+			for (uint i = 0u; i < PATCHES; i++) {
+				commands.v[i * 5u + 4u] = sum;
+				sum += commands.v[i * 5u + 1u];
+				commands.v[i * 5u + 1u] = 0u;
+			}
+		}
+		return;
+	}
 	if (gl_GlobalInvocationID.x >= object.span.y) {
 		return;
 	}
@@ -208,15 +220,11 @@ void main() {
 		inner = look.mode.x;
 	}
 	uint patch_level = uint(ceil(inner));
-	vec4 first = vec4(float(tri), float(object.span.z), levels[0], levels[1]);
-	vec4 second = vec4(levels[2], inner, 0.0, 0.0);
-	uint at;
-	switch (patch_level) {
-		case 0u: at = atomicAdd(cmd0.v[1], 1u) * 2u; out0.v[at] = first; out0.v[at + 1u] = second; break;
-		case 1u: at = atomicAdd(cmd1.v[1], 1u) * 2u; out1.v[at] = first; out1.v[at + 1u] = second; break;
-		case 2u: at = atomicAdd(cmd2.v[1], 1u) * 2u; out2.v[at] = first; out2.v[at + 1u] = second; break;
-		case 3u: at = atomicAdd(cmd3.v[1], 1u) * 2u; out3.v[at] = first; out3.v[at + 1u] = second; break;
-		case 4u: at = atomicAdd(cmd4.v[1], 1u) * 2u; out4.v[at] = first; out4.v[at + 1u] = second; break;
-		default: at = atomicAdd(cmd5.v[1], 1u) * 2u; out5.v[at] = first; out5.v[at + 1u] = second; break;
+	uint place = atomicAdd(commands.v[patch_level * 5u + 1u], 1u);
+	if (work == COUNT) {
+		return;
 	}
+	place = (place + commands.v[patch_level * 5u + 4u]) * 2u;
+	list.v[place] = vec4(float(tri), float(object.span.z), levels[0], levels[1]);
+	list.v[place + 1u] = vec4(levels[2], inner, 0.0, 0.0);
 }

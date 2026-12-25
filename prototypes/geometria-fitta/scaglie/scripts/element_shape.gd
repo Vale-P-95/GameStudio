@@ -23,8 +23,11 @@ static func of(what: ElementSpec) -> ElementShape:
 	var shape := ElementShape.new()
 	shape.spec = what
 	for level in LEVELS:
-		shape.meshes.append(_mesh(what, 1 << level))
-	shape.map = _map(what)
+		shape.meshes.append(
+			_lattice(1 << level) if what.kind == ElementSpec.Kind.CELL else _mesh(what, 1 << level)
+		)
+	if what.kind != ElementSpec.Kind.CELL:
+		shape.map = _map(what)
 	return shape
 
 
@@ -89,6 +92,45 @@ static func _mesh(what: ElementSpec, step: int) -> ArrayMesh:
 	mesh.add_surface_from_arrays(
 		Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
 		Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+	)
+	return mesh
+
+
+## The mesh of a cell: only places on a square lattice (-4..4), the shader gives them the outline. In
+## CUSTOM0 the two points of the next mesh between which each one lies.
+static func _lattice(step: int) -> ArrayMesh:
+	var places := PackedVector3Array()
+	var ends := PackedFloat32Array()
+	var indices := PackedInt32Array()
+	var side := SIDE / step
+	var middle := SIDE / 2
+	for k in side + 1:
+		for i in side + 1:
+			var odd_i := step if i % 2 == 1 and step < 4 else 0
+			var odd_k := step if k % 2 == 1 and step < 4 else 0
+			var x := i * step - middle
+			var z := k * step - middle
+			places.append(Vector3(x, 0, z))
+			# The diagonals fall from the middle to the four corners, on every mesh.
+			var turned := odd_i > 0 and odd_k > 0 and (x < 0) != (z < 0)
+			var flip := -1 if turned else 1
+			ends.append_array([x - odd_i, z - odd_k * flip, x + odd_i, z + odd_k * flip])
+	for k in side:
+		for i in side:
+			var at := k * (side + 1) + i
+			if (i * 2 < side) == (k * 2 < side):
+				indices.append_array([at, at + 1, at + side + 2, at, at + side + 2, at + side + 1])
+			else:
+				indices.append_array([at, at + 1, at + side + 1, at + 1, at + side + 2, at + side + 1])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = places
+	arrays[Mesh.ARRAY_CUSTOM0] = ends
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(
+		Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
+		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
 	)
 	return mesh
 

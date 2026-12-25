@@ -1,11 +1,14 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Fills the ground around the camera with stones, leaves, twigs and tufts of real geometry.
 ##
 ## Nothing is stored: the graphics card works out again, every frame, what lies in each cell of a
 ## grid fixed to the world, and writes only what can be seen in a few indirect MultiMeshes.
-## Example:
+## Give it the maps in the inspector (`altezza`, `maschera`, `angolo`, `passo`, `sole`, `ambiente`) and
+## it starts by itself, or from code:
 ##     var small := Minuteria.new()
 ##     add_child(small)
 ##     small.prepara(height_image, mask_image, Vector2(-32, -32), 0.125, world_environment, sun)
+## `TerrenoMinuteria` bakes the two images from a Terrain3D; `aggiorna` moves the window of land.
 ##     ground_material.set_shader_parameter("open_sky", small.cielo_aperto)
 ## Not thread-safe: call from the main thread. Needs Forward+ or Mobile.
 class_name Minuteria
@@ -13,17 +16,30 @@ extends Node3D
 
 const LISTS := 5
 const FAMILIES := 4
-const KINDS := 9
+const KINDS := 10
+## Room over and under the ground for the box of the lists (m).
+const ROOM_HIGH := 1.0
 const FRAME_BYTES := 64 + 96 + 16 * 7 + 64 + KINDS * 48
 const MOST_SQUARES := 8192
 const COMMAND := 5
 const FLOATS := 16
 const ROUNDS := 240
 
+@export_group("Terreno")
+## Height of the ground, one texel a vertex (RF), the mask (RGBA8: path, grass, tree cover, free
+## distance / 2 m), the place x, z of texel 0 and the metres of a texel.
+@export var altezza: Texture2D
+@export var maschera: Texture2D
+@export var angolo := Vector2(-32, -32)
+@export var passo := 0.125
+@export var sole: DirectionalLight3D
+## Its compositor gets the pass that keeps the depth of the last frame. Without it nothing is hidden.
+@export var ambiente: WorldEnvironment
+@export_group("Resa")
 ## Pixels a thing is wide when it appears.
 @export var pixel_nascita := 1.5
 ## Small things may appear once they would be this wide at full size.
-@export var pixel_primo := 3.0
+@export var pixel_primo := 2.2
 ## Share of the distance over which a thing grows to its size.
 @export_range(0.1, 0.9) var crescita := 0.45
 ## The first things of a kind are missing from this share of its distance on.
@@ -35,7 +51,11 @@ const ROUNDS := 240
 ## Everything at full size within the limits, nothing hidden: to compare against.
 @export var verita := false
 @export var usa_profondita := true
+## Off: things outside the view are written too. Only to count what the frustum saves.
+@export var usa_inquadratura := true
 @export var ombra_contatto := true
+## Colours shared with the ground.
+@export var tavolozza := TavolozzaSuolo.new()
 ## Multiplies the room in the lists (the comparison needs more).
 @export var spazio := 1.0
 ## Side of the map of contact darkening and its texel (m).
@@ -83,6 +103,27 @@ var _close_counts: RID
 var _ready_to_go := false
 
 
+func _ready() -> void:
+	if altezza != null and maschera != null and not _ready_to_go:
+		prepara(altezza.get_image(), maschera.get_image(), angolo, passo, ambiente, sole)
+
+
+## Moves the window of land: maps of the same side for another corner. The things keep their places,
+## because these depend on the world and not on the window; the litter settles again (242 dispatches
+## in one frame), so call it before the camera comes within the limits of the border.
+func aggiorna(height: Image, mask: Image, corner: Vector2) -> void:
+	assert(height.get_width() == int(_land.w), "aggiorna: the side of the maps cannot change")
+	_height.update(height)
+	_mask.update(mask)
+	_land.x = corner.x
+	_land.y = corner.y
+	var box := _box_of(height)
+	for node: MultiMeshInstance3D in _nodes + _shadow_nodes:
+		if node != null:
+			node.custom_aabb = box
+	RenderingServer.call_on_render_thread(_settle)
+
+
 ## Builds shapes and lists for a square piece of land. `height`: FORMAT_RF, one texel per vertex of
 ## the drawn ground. `mask`: RGBA8 of the same side, path, grass, tree cover, free distance from
 ## walls and trunks (1 = two metres or more). `corner` is the place of texel 0.
@@ -93,7 +134,7 @@ func prepara(
 	_height = ImageTexture.create_from_image(height)
 	_mask = ImageTexture.create_from_image(mask)
 	_land = Vector4(corner.x, corner.y, texel, height.get_width())
-	var box := AABB(Vector3(corner.x, -100, corner.y), Vector3(_land.w * texel, 200, _land.w * texel))
+	var box := _box_of(height)
 	for family in FAMILIES:
 		var made := FormeMinute.crea(family)
 		forme.append(made)
@@ -170,6 +211,17 @@ func bytes() -> Dictionary:
 	}
 
 
+# A tight box: the sun fits the depth of its shadow maps to the boxes of what casts.
+func _box_of(height: Image) -> AABB:
+	var low := INF
+	var high := -INF
+	for one in height.get_data().to_float32_array():
+		low = minf(low, one)
+		high = maxf(high, one)
+	var side := _land.w * _land.z
+	return AABB(Vector3(_land.x, low - ROOM_HIGH, _land.y), Vector3(side, high - low + 2.0 * ROOM_HIGH, side))
+
+
 func _list_node(made: FormeMinute, family: int, level: int, room: int, box: AABB) -> MultiMeshInstance3D:
 	var many := MultiMesh.new()
 	RenderingServer.multimesh_allocate_data(many.get_rid(), room, RenderingServer.MULTIMESH_TRANSFORM_3D, false, true, true)
@@ -177,6 +229,7 @@ func _list_node(made: FormeMinute, family: int, level: int, room: int, box: AABB
 	var paint := ShaderMaterial.new()
 	paint.shader = load("res://forme/sassi.gdshader" if family == 0 else "res://forme/piante.gdshader")
 	paint.set_shader_parameter(&"shapes", made.shapes)
+	tavolozza.applica(paint)
 	paint.set_shader_parameter(&"newest", made.newest[level])
 	var coarser := mini(level + 1, made.swells.size() - 1)
 	paint.set_shader_parameter(&"swell", Vector2(made.swells[level], made.swells[coarser]))
@@ -320,7 +373,7 @@ func _before_frame() -> void:
 	finestra_contatto = Vector3(corner.x * texel_contatto, corner.y * texel_contatto, 1.0 / wide)
 	RenderingServer.global_shader_parameter_set(&"contact_window", finestra_contatto)
 	RenderingServer.call_on_render_thread(
-		_sow.bind(camera.get_frustum(), place.origin, reach, corner, _sun.global_basis.z)
+		_sow.bind(camera.get_frustum(), place.origin, reach, corner, _sun.global_basis.z if _sun != null else Vector3.UP)
 	)
 
 
@@ -333,7 +386,7 @@ func _sow(planes: Array[Plane], eye: Vector3, reach: float, corner: Vector2, sun
 			for row in 4:
 				bytes_of.encode_float((column * 4 + row) * 4, _depth.view[column][row])
 	for i in 6:
-		_floats(bytes_of, 64 + i * 16, [planes[i].normal.x, planes[i].normal.y, planes[i].normal.z, planes[i].d])
+		_floats(bytes_of, 64 + i * 16, [planes[i].normal.x, planes[i].normal.y, planes[i].normal.z, planes[i].d if usa_inquadratura else 1e6])
 	var moved := eye.distance_to(_depth.eye) if hides else 0.0
 	_floats(bytes_of, 160, [
 		eye.x, eye.y, eye.z, reach,

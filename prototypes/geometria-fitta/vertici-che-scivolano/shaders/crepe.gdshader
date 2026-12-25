@@ -1,11 +1,12 @@
+// PROTOTIPO - NON PER LA PRODUZIONE (PROTOTYPE - NOT FOR PRODUCTION)
 shader_type spatial;
 render_mode cull_disabled, unshaded, shadows_disabled;
 
-// Prova delle crepe: da fuori, in una superficie chiusa non si vede mai un retro. Ogni pixel magenta è un buco.
+// Prova delle crepe: magenta = retro in vista, cioè un buco oppure una piega (li distingue crepe_buchi.gdshader).
 #include "scivola.gdshaderinc"
 
 void vertex() {
-	scivola(VERTEX, NORMAL, UV, CUSTOM0, CUSTOM1, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	scivola(VERTEX, NORMAL, TANGENT, BINORMAL, UV, CUSTOM0, CUSTOM1, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 }
 
 void fragment() {

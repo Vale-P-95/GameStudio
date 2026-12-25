@@ -1,5 +1,6 @@
 #[compute]
 #version 450
+// PROTOTYPE - NOT FOR PRODUCTION
 
 // Turns the added logarithms into a share of open sky (R8) and softens them by a texel, then
 // empties the sums for the next frame.

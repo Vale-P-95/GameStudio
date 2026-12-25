@@ -16,6 +16,28 @@ extends RefCounted
 const WELD := 1e-5
 ## Normals of two faces closer than this (cosine, about 8 degrees) make a smooth edge.
 const SMOOTH := 0.99
+## Two faces that turn more than this (degrees) make a hard edge even if their normals are merged.
+const CREASE := 80.0
+## Hard lines between flat faces and open borders of flat cards: an octagon (22.5 between tangent
+## and chord) becomes round, a hexagon (30) was drawn as a hexagon.
+const LINE_FULL := 24.0
+const LINE_NONE := 29.0
+## The normals at the ends of a hard line part by more than this (cosine, 5 degrees): the face at
+## its side is round, so the line is too, up to the wider limits above.
+const ROUND_SIDE := 0.9962
+## The turn at a corner belongs to the shorter of the two pieces that meet there: a face much
+## longer than the bevel at its side is flat. Curvature (or length) of one over the other.
+const SHARE_NONE := 0.2
+const SHARE_FULL := 0.45
+## The same between flat faces, where only the outline speaks: it must be nearly regular.
+const EVEN_NONE := 0.6
+const EVEN_FULL := 0.85
+## At the end of a strip nothing lies beyond to compare with: the turn there may be this many
+## times that of the other end. Else the lid of a beam, felt in its normals, bends the whole beam.
+const END_MOST := 2.0
+## What lies beyond a corner counts as the same skin, even across a hard edge, when its normal is
+## within 60 degrees (cosine): a bevel does, the lid of a barrel does not.
+const NEXT_FACE := 0.5
 ## Between these angles (degrees) of tangent and chord the curve goes back to straight: a cube with
 ## soft normals (45) must not become a ball, a five-sided branch (36) must become round.
 const BEND_FULL := 37.0
@@ -34,6 +56,12 @@ var points := PackedVector3Array()
 var normals := PackedVector3Array()
 var tangents := PackedFloat32Array()
 var uvs := PackedVector2Array()
+var colours := PackedColorArray()
+var second_uvs := PackedVector2Array()
+var has_colours := false
+var has_second_uvs := false
+## First triangle of every surface, and the end.
+var surface_starts := PackedInt32Array()
 ## Six a triangle: edge k has 2k (near its first end in canonical order) and 2k+1.
 var bends := PackedVector3Array()
 var pushes := PackedVector3Array()
@@ -70,6 +98,9 @@ func _gather(mesh: Mesh, corners: PackedInt32Array) -> void:
 	var known: Dictionary[Vector3i, int] = {}
 	var places := PackedVector3Array()
 	for surface in mesh.get_surface_count():
+		surface_starts.append(corners.size() / 3)
+		if mesh.surface_get_primitive_type(surface) != Mesh.PRIMITIVE_TRIANGLES:
+			continue
 		var arrays := mesh.surface_get_arrays(surface)
 		var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var way: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
@@ -77,6 +108,15 @@ func _gather(mesh: Mesh, corners: PackedInt32Array) -> void:
 		if arrays[Mesh.ARRAY_TEX_UV] != null:
 			uv = arrays[Mesh.ARRAY_TEX_UV]
 		uv.resize(at.size())
+		var tone := PackedColorArray()
+		if arrays[Mesh.ARRAY_COLOR] != null:
+			tone = arrays[Mesh.ARRAY_COLOR]
+			has_colours = true
+		var uv2 := PackedVector2Array()
+		if arrays[Mesh.ARRAY_TEX_UV2] != null:
+			uv2 = arrays[Mesh.ARRAY_TEX_UV2]
+			has_second_uvs = true
+		uv2.resize(at.size())
 		var side := PackedFloat32Array()
 		if arrays[Mesh.ARRAY_TANGENT] != null:
 			side = arrays[Mesh.ARRAY_TANGENT]
@@ -106,10 +146,13 @@ func _gather(mesh: Mesh, corners: PackedInt32Array) -> void:
 				points.append(places[weld[i]])
 				normals.append(way[i].normalized())
 				uvs.append(uv[i])
+				colours.append(tone[i] if not tone.is_empty() else Color.WHITE)
+				second_uvs.append(uv2[i])
 				for slot in 4:
 					var given: float = side[i * 4 + slot] if not side.is_empty() else [1, 0, 0, 1][slot]
 					tangents.append(given)
 	count = corners.size() / 3
+	surface_starts.append(count)
 
 
 func _shape(corners: PackedInt32Array, top_level: int) -> void:
@@ -126,8 +169,14 @@ func _shape(corners: PackedInt32Array, top_level: int) -> void:
 			if not edges.has(key):
 				edges[key] = PackedInt32Array()
 			edges[key].append(t * 3 + k)
+	var faces := PackedVector3Array()
+	for t in count:
+		faces.append(_face(points[t * 3], points[t * 3 + 1], points[t * 3 + 2]))
 	var facing: Array[PackedVector3Array] = []
 	facing.resize(places)
+	# Corners (triangle * 3 + k) that meet at each place.
+	var fans: Array[PackedInt32Array] = []
+	fans.resize(places)
 	var owner_uv := PackedVector2Array()
 	owner_uv.resize(places)
 	var mixed_uv := PackedByteArray()
@@ -144,6 +193,7 @@ func _shape(corners: PackedInt32Array, top_level: int) -> void:
 		elif not owner_uv[w].is_equal_approx(uvs[i]):
 			mixed_uv[w] = 1
 		facing[w].append(normals[i])
+		fans[w].append(i)
 	# Hard edges, and the lines they make.
 	var hard: Dictionary[Vector2i, bool] = {}
 	var lines: Array[PackedInt32Array] = []
@@ -152,6 +202,7 @@ func _shape(corners: PackedInt32Array, top_level: int) -> void:
 		var sides := edges[key]
 		var is_hard := sides.size() != 2
 		if not is_hard:
+			is_hard = faces[sides[0] / 3].dot(faces[sides[1] / 3]) < cos(deg_to_rad(CREASE))
 			for w: int in [key.x, key.y]:
 				if _normal_at(corners, sides[0], w).dot(_normal_at(corners, sides[1], w)) < SMOOTH:
 					is_hard = true
@@ -167,6 +218,13 @@ func _shape(corners: PackedInt32Array, top_level: int) -> void:
 		var gap := far / (1 << top_level)
 		room[key.x] = maxf(room[key.x], gap)
 		room[key.y] = maxf(room[key.y], gap)
+	# Corners of one place that are the same skin: joined by smooth edges.
+	var skin := PackedInt32Array(range(corners.size()))
+	for key in edges:
+		if not hard[key]:
+			for w: int in [key.x, key.y]:
+				var one := _root(skin, _corner_of(corners, edges[key][0], w))
+				skin[one] = _root(skin, _corner_of(corners, edges[key][1], w))
 	var push := PackedVector3Array()
 	push.resize(places)
 	for w in places:
@@ -183,19 +241,30 @@ func _shape(corners: PackedInt32Array, top_level: int) -> void:
 		var from := place[key.x]
 		var to := place[key.y]
 		var ways: Array[Vector3] = []
-		for end in 2:
-			var here: int = key.x if end == 0 else key.y
-			var other: int = key.y if end == 0 else key.x
-			var chord := (place[other] - place[here])
-			if hard[key]:
+		var full := BEND_FULL
+		var none := BEND_NONE
+		if hard[key]:
+			if not _round_side(corners, sides, key):
+				full = LINE_FULL
+				none = LINE_NONE
+			var shares := Vector2.ONE
+			for end in 2:
+				var here: int = key.x if end == 0 else key.y
+				var other: int = key.y if end == 0 else key.x
 				ways.append(_line_tangent(place, lines[here], here, other))
-			else:
-				var up := (
-					_normal_at(corners, sides[0], here) + _normal_at(corners, sides[1], here)
-				).normalized()
-				ways.append(chord - up * chord.dot(up))
-		var first := _bend(to - from, ways[0])
-		var second := _bend(from - to, ways[1])
+				shares[end] = _line_share(place, lines[here], here, other, full == LINE_FULL)
+			if full == LINE_FULL:
+				shares = Vector2.ONE * minf(shares.x, shares.y)
+			ways[0] = ways[0].normalized() * shares.x
+			ways[1] = ways[1].normalized() * shares.y
+		else:
+			var chord := to - from
+			var near := _lean(corners, faces, fans[key.x], skin, sides, key.x, chord)
+			var far := _lean(corners, faces, fans[key.y], skin, sides, key.y, -chord)
+			ways.append(_smooth_tangent(chord, near, far, not lines[key.x].is_empty()))
+			ways.append(_smooth_tangent(-chord, far, near, not lines[key.y].is_empty()))
+		var first := _bend(to - from, ways[0], full, none)
+		var second := _bend(from - to, ways[1], full, none)
 		var off := 0.0
 		for i in range(1, 16):
 			var t := i / 16.0
@@ -274,6 +343,14 @@ func _miter(facing: PackedVector3Array) -> Vector3:
 	return sum * minf(1.0 / maxf(least, 1e-3), MITER_MOST)
 
 
+## True when a face beside the hard edge has normals that turn along it.
+func _round_side(corners: PackedInt32Array, sides: PackedInt32Array, key: Vector2i) -> bool:
+	for side in sides:
+		if _normal_at(corners, side, key.x).dot(_normal_at(corners, side, key.y)) < ROUND_SIDE:
+			return true
+	return false
+
+
 ## Tangent at `here` towards `other` of the circle through the two neighbours on a hard line.
 func _line_tangent(
 	place: PackedVector3Array, line: PackedInt32Array, here: int, other: int
@@ -285,15 +362,111 @@ func _line_tangent(
 	return chord / chord.length_squared() + back / back.length_squared()
 
 
-## Control point near the start of `chord`, as a distance from its first third.
-func _bend(chord: Vector3, tangent: Vector3) -> Vector3:
+## How much of the turn at `here` belongs to the piece towards `other`, from the lengths of the two.
+func _line_share(
+	place: PackedVector3Array, line: PackedInt32Array, here: int, other: int, flat: bool
+) -> float:
+	if line.size() != 2:
+		return 0.0
+	var long := place[other].distance_to(place[here])
+	var back := place[here].distance_to(place[line[0] if line[1] == other else line[1]])
+	if flat:
+		return smoothstep(EVEN_NONE, EVEN_FULL, minf(back, long) / maxf(back, long))
+	return smoothstep(SHARE_NONE, SHARE_FULL, back / long)
+
+
+## How the surface leans at one end of an edge.
+class Lean:
+	extends RefCounted
+	var up := Vector3.ZERO
+	## Sine of the angle between chord and tangent: from the normals of the artist, and as much of
+	## it as the faces confirm (a flat card lit as a ball is flat).
+	var claimed := 0.0
+	var sure := 0.0
+	## Part of the turn that belongs to this side and not to a bevel beyond the corner.
+	var share := 1.0
+
+
+## Tangent along `chord` on a smooth surface; its length says how much of the turn is to be used.
+## Past a border the faces lean to their side and confirm nothing. But an arc leans at both ends:
+## there the normals are believed up to END_MOST times the lean of the other end. Else the lid of
+## a beam, felt in its normals, bends the whole beam.
+func _smooth_tangent(chord: Vector3, here: Lean, there: Lean, border: bool) -> Vector3:
+	var lean := here.sure
+	if border:
+		var most := there.sure * there.share * END_MOST
+		lean = clampf(here.claimed, minf(minf(lean, most), 0.0), maxf(maxf(lean, most), 0.0))
+	if is_zero_approx(lean):
+		return Vector3.ZERO
+	var on := chord.normalized()
+	var side := (here.up - on * here.up.dot(on)).normalized()
+	return (on * sqrt(1.0 - lean * lean) - side * lean) * here.share
+
+
+func _lean(
+	corners: PackedInt32Array,
+	faces: PackedVector3Array,
+	fan: PackedInt32Array,
+	skin: PackedInt32Array,
+	sides: PackedInt32Array,
+	here: int,
+	chord: Vector3
+) -> Lean:
+	var one := Lean.new()
+	var on := chord.normalized()
+	one.up = (_normal_at(corners, sides[0], here) + _normal_at(corners, sides[1], here)).normalized()
+	one.claimed = one.up.dot(on)
+	var built := _true_normal(faces, fan, skin, _corner_of(corners, sides[0], here)).dot(on)
+	if one.claimed * built > 0.0:
+		one.sure = signf(built) * minf(absf(one.claimed), absf(built))
+	# The piece on the other side of the corner, straight on: is the turn its own?
+	var back := (one.up * one.claimed - on).normalized()
+	var side := back.cross(one.up)
+	for corner in fan:
+		if normals[corner].dot(one.up) < NEXT_FACE:
+			continue
+		var p := points[corner / 3 * 3 + (corner % 3 + 1) % 3] - points[corner]
+		var q := points[corner / 3 * 3 + (corner % 3 + 2) % 3] - points[corner]
+		var p_off := p.dot(side)
+		var q_off := q.dot(side)
+		if p_off * q_off > 0.0 or is_equal_approx(p_off, q_off):
+			continue
+		var hit := p.lerp(q, p_off / (p_off - q_off))
+		if hit.dot(back) <= 0.0:
+			continue
+		var beyond := hit.dot(one.up) / hit.length_squared()
+		var own := one.claimed / chord.length()
+		if own * beyond > 0.0:
+			one.share = smoothstep(SHARE_NONE, SHARE_FULL, own / beyond)
+		break
+	return one
+
+
+## Mean of the faces of the same skin as `own` around a corner, weighted by their angle.
+func _true_normal(
+	faces: PackedVector3Array, fan: PackedInt32Array, skin: PackedInt32Array, own: int
+) -> Vector3:
+	var sum := Vector3.ZERO
+	var root := _root(skin, own)
+	for corner in fan:
+		if _root(skin, corner) == root:
+			var t := corner / 3
+			var p := points[t * 3 + (corner % 3 + 1) % 3] - points[corner]
+			var q := points[t * 3 + (corner % 3 + 2) % 3] - points[corner]
+			sum += faces[t] * p.angle_to(q)
+	return sum.normalized()
+
+
+## Control point near the start of `chord`, as a distance from its first third. The length of
+## `tangent` is the part of it to keep.
+func _bend(chord: Vector3, tangent: Vector3, full: float, none: float) -> Vector3:
 	if tangent.length_squared() < 1e-20:
 		return Vector3.ZERO
 	var way := tangent.normalized()
 	var turn := clampf(way.dot(chord.normalized()), -1.0, 1.0)
 	if turn <= 0.0:
 		return Vector3.ZERO
-	var kept := 1.0 - smoothstep(BEND_FULL, BEND_NONE, rad_to_deg(acos(turn)))
+	var kept := tangent.length() * (1.0 - smoothstep(full, none, rad_to_deg(acos(turn))))
 	return (way * chord.length() * 2.0 / (3.0 * (1.0 + turn)) - chord / 3.0) * kept
 
 
@@ -322,6 +495,10 @@ func _bounds(t: int) -> void:
 		most = maxf(most, bends[t * 6 + k].length())
 		middle += bends[t * 6 + k]
 	bulges.append(maxf(most, middle.length() * 0.25))
+	if most == 0.0:
+		depths.append(0.0)
+		cones.append(_least_turn(t, flat) - 0.05)
+		return
 	var deepest := 0.0
 	for i in range(1, CONE_STEPS * 2):
 		for j in range(1, CONE_STEPS * 2 - i):
@@ -332,23 +509,27 @@ func _bounds(t: int) -> void:
 			deepest = maxf(deepest, point_at(t, b).distance_to(level_at))
 	depths.append(deepest)
 	worst = maxf(worst, deepest)
+	var least := _least_turn(t, flat)
+	for i in CONE_STEPS:
+		for j in CONE_STEPS - i:
+			for up in 2:
+				if up == 1 and i + j > CONE_STEPS - 2:
+					continue
+				var o := Vector2(i + up, j + up)
+				var s := -1.0 if up == 1 else 1.0
+				var a := _grid(t, o.x, o.y)
+				var b := _grid(t, o.x + s, o.y)
+				var c := _grid(t, o.x, o.y + s)
+				least = minf(least, flat.dot(_face(a, b, c)))
+	# A little wider: the cone was sampled.
+	cones.append(maxf(least - 0.05, -1.0))
+
+
+func _least_turn(t: int, flat: Vector3) -> float:
 	var least := 1.0
 	for k in 3:
 		least = minf(least, flat.dot(normals[t * 3 + k]))
-	if most > 0.0:
-		for i in CONE_STEPS:
-			for j in CONE_STEPS - i:
-				for up in 2:
-					if up == 1 and i + j > CONE_STEPS - 2:
-						continue
-					var o := Vector2(i + up, j + up)
-					var s := -1.0 if up == 1 else 1.0
-					var a := _grid(t, o.x, o.y)
-					var b := _grid(t, o.x + s, o.y)
-					var c := _grid(t, o.x, o.y + s)
-					least = minf(least, flat.dot(_face(a, b, c)))
-	# A little wider: the cone was sampled.
-	cones.append(maxf(least - 0.05, -1.0))
+	return least
 
 
 func _grid(t: int, i: float, j: float) -> Vector3:
@@ -361,15 +542,13 @@ func _face(a: Vector3, b: Vector3, c: Vector3) -> Vector3:
 	return (c - a).cross(b - a).normalized()
 
 
-## Appends the floats and the half floats of the records, as the shaders read them. `seam_start`:
-## rows already in the seam table.
-func pack(floats: PackedFloat32Array, halves: PackedByteArray, seam_start: int) -> void:
-	var at := floats.size()
-	floats.resize(at + count * FLOATS)
-	var to := halves.size()
-	halves.resize(to + count * HALVES * 2)
+## Fills the floats and the half floats of the records, as the shaders read them.
+func pack(floats: PackedFloat32Array, halves: PackedByteArray) -> void:
+	var at := 0
+	floats.resize(count * FLOATS)
+	var to := 0
+	halves.resize(count * HALVES * 2)
 	for t in count:
-		var row := seam_rows[t] + seam_start if seam_rows[t] > 0 else 0
 		var uv := [uvs[t * 3], uvs[t * 3 + 1], uvs[t * 3 + 2]]
 		var fourth := [uv[0].x, uv[0].y, uv[1].x]
 		for k in 3:
@@ -379,7 +558,7 @@ func pack(floats: PackedFloat32Array, halves: PackedByteArray, seam_start: int) 
 		floats[at + 12] = uv[1].y
 		floats[at + 13] = uv[2].x
 		floats[at + 14] = uv[2].y
-		floats[at + 15] = flips[t] + seam_edges[t] * 8 + row * 64
+		floats[at + 15] = flips[t] + seam_edges[t] * 8 + seam_rows[t] * 64
 		at += FLOATS
 		var h := PackedFloat32Array()
 		for k in 6:
@@ -426,14 +605,36 @@ func _oct(n: Vector3) -> Vector2:
 
 
 ## The whole mesh with every triangle cut in 4^level, worked out here and not on the card: the
-## reference the technique is compared with. `height` (uv, point, lod) may be an empty Callable.
+## reference the technique is compared with. No height.
 func dense(level: int) -> ArrayMesh:
 	var n := 1 << level
 	var at := PackedVector3Array()
 	var way := PackedVector3Array()
 	var uv := PackedVector2Array()
+	var tone := PackedColorArray()
+	var side := PackedFloat32Array()
 	var order := PackedInt32Array()
-	for t in count:
+	var mesh := ArrayMesh.new()
+	for t in count + 1:
+		if t in surface_starts and t > 0 and not order.is_empty():
+			var arrays := []
+			arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = at
+			arrays[Mesh.ARRAY_NORMAL] = way
+			arrays[Mesh.ARRAY_TEX_UV] = uv
+			arrays[Mesh.ARRAY_TANGENT] = side
+			if has_colours:
+				arrays[Mesh.ARRAY_COLOR] = tone
+			arrays[Mesh.ARRAY_INDEX] = order
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			at = PackedVector3Array()
+			way = PackedVector3Array()
+			uv = PackedVector2Array()
+			tone = PackedColorArray()
+			side = PackedFloat32Array()
+			order = PackedInt32Array()
+		if t == count:
+			break
 		var start := at.size()
 		var row := PackedInt32Array()
 		for j in n + 1:
@@ -446,6 +647,15 @@ func dense(level: int) -> ArrayMesh:
 					. normalized()
 				)
 				uv.append(uvs[t * 3] * b.x + uvs[t * 3 + 1] * b.y + uvs[t * 3 + 2] * b.z)
+				tone.append(
+					colours[t * 3] * b.x + colours[t * 3 + 1] * b.y + colours[t * 3 + 2] * b.z
+				)
+				for slot in 4:
+					side.append(
+						tangents[t * 12 + slot] * b.x
+						+ tangents[t * 12 + 4 + slot] * b.y
+						+ tangents[t * 12 + 8 + slot] * b.z
+					)
 		for j in n:
 			for i in n - j:
 				var a := start + row[j] + i
@@ -453,20 +663,12 @@ func dense(level: int) -> ArrayMesh:
 				order.append_array([a, a + 1, c])
 				if i + j < n - 1:
 					order.append_array([a + 1, c + 1, c])
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = at
-	arrays[Mesh.ARRAY_NORMAL] = way
-	arrays[Mesh.ARRAY_TEX_UV] = uv
-	arrays[Mesh.ARRAY_INDEX] = order
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
 
 
 ## The pieces of `mesh` that close on themselves (every edge between an even number of
-## triangles), one mesh each: only on these does a hole mean a crack.
-static func closed_parts(mesh: Mesh) -> Array[ArrayMesh]:
+## triangles), in one mesh: only on these does a hole mean a crack. Null when there is none.
+static func closed_parts(mesh: Mesh) -> ArrayMesh:
 	var source := RefineSource.new()
 	source.box = mesh.get_aabb()
 	var corners := PackedInt32Array()
@@ -490,16 +692,16 @@ static func closed_parts(mesh: Mesh) -> Array[ArrayMesh]:
 		if not open.has(root):
 			lists[root] = lists.get(root, PackedInt32Array())
 			lists[root].append(i)
-	var parts: Array[ArrayMesh] = []
+	if lists.is_empty():
+		return null
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for root in lists:
-		var tool := SurfaceTool.new()
-		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for i in lists[root]:
 			tool.set_normal(source.normals[i])
 			tool.set_uv(source.uvs[i])
 			tool.add_vertex(source.points[i])
-		parts.append(tool.commit())
-	return parts
+	return tool.commit()
 
 
 static func _root(group: PackedInt32Array, one: int) -> int:

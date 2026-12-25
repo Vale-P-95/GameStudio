@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // The look of the test stone, shared by the clusters and by the dense mesh they are compared with.
 // COLOR.r: how open the place is; COLOR.g: tint of the stone, 0 = mortar.
 

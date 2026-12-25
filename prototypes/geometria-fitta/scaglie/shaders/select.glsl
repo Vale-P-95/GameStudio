@@ -23,6 +23,10 @@ layout(set = 0, binding = 8, std430) restrict buffer Cmd0 { uint v[]; } cmd0;
 layout(set = 0, binding = 9, std430) restrict buffer Cmd1 { uint v[]; } cmd1;
 layout(set = 0, binding = 10, std430) restrict buffer Cmd2 { uint v[]; } cmd2;
 
+// What only the shadows see: not culled by the camera, one coarse mesh.
+layout(set = 0, binding = 11, std430) restrict writeonly buffer Out3 { vec4 v[]; } out3;
+layout(set = 0, binding = 12, std430) restrict buffer Cmd3 { uint v[]; } cmd3;
+
 layout(set = 1, binding = 0, std140) uniform View {
 	mat4 last; // world to the screen of the frame before
 	vec4 planes[6]; // outwards normal, distance
@@ -36,7 +40,7 @@ layout(set = 1, binding = 0, std140) uniform View {
 } view;
 layout(set = 1, binding = 1) uniform sampler2D far_depth;
 
-layout(push_constant, std430) uniform Push { uint count; uint close; vec2 uv_low; vec2 uv_size; float drift; float closed; } push;
+layout(push_constant, std430) uniform Push { uint count; uint close; vec2 uv_low; vec2 uv_size; float drift; float closed; float cells; float shadows; vec2 pad; } push;
 
 const float MODE_ALL = 1.0; // the reference: every element, whole, with its finest mesh
 const float MODE_SNAP = 2.0; // the usual switch, to measure what the growth buys
@@ -99,6 +103,7 @@ void main() {
 			cmd0.v[1] = min(cmd0.v[1], view.room.x);
 			cmd1.v[1] = min(cmd1.v[1], view.room.y);
 			cmd2.v[1] = min(cmd2.v[1], view.room.z);
+			cmd3.v[1] = min(cmd3.v[1], view.room.w);
 		}
 		return;
 	}
@@ -131,12 +136,13 @@ void main() {
 	size.x *= 1.0 + view.stretch.w * (chance(id) * 2.0 - 1.0);
 	float lift = float(anchor.x >> 24) * LIFT_STEP;
 	float radius = size.x * max(1.0, 0.5 + view.shape.w * lift) + size.y * 0.5;
-	if (!all) {
-		for (int i = 0; i < 6; i++) {
-			if (dot(view.planes[i].xyz, root) - view.planes[i].w > radius) {
-				return;
-			}
-		}
+	bool painted = push.cells >= 0.0; // the outline comes from the paint: the root is the middle
+	bool in_view = true;
+	for (int i = 0; i < 6 && !all; i++) {
+		in_view = in_view && dot(view.planes[i].xyz, root) - view.planes[i].w <= radius;
+	}
+	if (!in_view && push.shadows == 0.0) {
+		return;
 	}
 	vec3 n0 = turn(skinned.v[corner.x * 2u + 1u].xyz);
 	vec3 n1 = turn(skinned.v[corner.y * 2u + 1u].xyz);
@@ -170,18 +176,19 @@ void main() {
 
 	vec3 sight = to_eye / away;
 	float facing = dot(n, sight);
-	if (!all) {
+	if (!all && in_view) {
 		// On a closed body, what is past the outline by more than its own height is hidden by the
 		// body: a height h over a curvature k shows until the normal turns by sqrt(2 h k).
 		float roundness = max(max(bend_along, bend_across * size.x * size.x / (size.y * size.y)), 0.0);
 		float show = 0.1 + sqrt(2.0 * view.shape.w * lift * roundness) + max(bend_along, 0.0) + radius / away;
 		if (push.closed > 0.0 && facing < -show) {
-			return;
+			in_view = false;
 		}
-		vec3 middle = root + dir * size.x * 0.5;
-		if (hidden(middle, radius * 0.6 + push.drift)) {
-			return;
-		}
+		vec3 middle = painted ? root : root + dir * size.x * 0.5;
+		in_view = in_view && !hidden(middle, radius * 0.6 + push.drift);
+	}
+	if (!in_view && push.shadows == 0.0) {
+		return;
 	}
 
 	// On the outline the relief is what one sees; face on, the normal map says nearly the same.
@@ -200,28 +207,6 @@ void main() {
 	}
 	if (grown <= 0.0) {
 		return;
-	}
-
-	uint at = 0u;
-	if (level == 0u) {
-		at = atomicAdd(cmd0.v[1], 1u);
-		if (at >= view.room.x) {
-			level = 1u;
-			morph = 0.0;
-		}
-	}
-	if (level == 1u) {
-		at = atomicAdd(cmd1.v[1], 1u);
-		if (at >= view.room.y) {
-			level = 2u;
-			morph = 0.0;
-		}
-	}
-	if (level == 2u) {
-		at = atomicAdd(cmd2.v[1], 1u);
-		if (at >= view.room.z) {
-			return;
-		}
 	}
 
 	vec2 uv0 = push.uv_low + unpackUnorm2x16(vertices.v[corner.x].uv) * push.uv_size;
@@ -244,6 +229,53 @@ void main() {
 			uintBitsToFloat(packHalf2x16(vec2(bend_along, bend_across))),
 			uintBitsToFloat(packHalf2x16(uv_along)),
 			uintBitsToFloat(packHalf2x16(uv_across)));
+	if (painted) {
+		// The element covers its painted cell however the skin stretches.
+		float mean = sqrt(size.x * size.y);
+		vec3 wide = e1 * cd.x + e2 * cd.y;
+		basis = mat3(side * mean * clamp(length(wide) / scale, view.stretch.x, view.stretch.y), n * mean, dir * mean * stretch);
+		packed[0] = vec4(basis[0].x, basis[1].x, basis[2].x, root.x);
+		packed[1] = vec4(basis[0].y, basis[1].y, basis[2].y, root.y);
+		packed[2] = vec4(basis[0].z, basis[1].z, basis[2].z, root.z);
+		packed[3] = vec4(grown, morph, lift, push.cells + float(id));
+		packed[4] = vec4(size.y / mean * 0.5, size.x / mean * 0.5, 0.0, 0.0);
+	}
+	if (push.shadows > 0.0) {
+		uint shade = atomicAdd(cmd3.v[1], 1u);
+		if (shade < view.room.w) {
+			for (uint i = 0u; i < 5u; i++) {
+				out3.v[shade * 5u + i] = packed[i];
+			}
+			// The coarse mesh is already itself.
+			out3.v[shade * 5u + 3u] = vec4(grown, 0.0, packed[3].zw);
+		}
+		if (!in_view) {
+			return;
+		}
+	}
+
+	uint at = 0u;
+	if (level == 0u) {
+		at = atomicAdd(cmd0.v[1], 1u);
+		if (at >= view.room.x) {
+			level = 1u;
+			packed[3].y = 0.0;
+		}
+	}
+	if (level == 1u) {
+		at = atomicAdd(cmd1.v[1], 1u);
+		if (at >= view.room.y) {
+			level = 2u;
+			packed[3].y = 0.0;
+		}
+	}
+	if (level == 2u) {
+		at = atomicAdd(cmd2.v[1], 1u);
+		if (at >= view.room.z) {
+			return;
+		}
+	}
+
 	at *= 5u;
 	for (uint i = 0u; i < 5u; i++) {
 		if (level == 0u) {
