@@ -18,7 +18,42 @@ func test_every_door_with_a_room_leads_to_one_that_opens_outside() -> void:
 				func(exit: Dictionary) -> String: return exit["to"]
 			)
 			assert_array(ways).contains([String(InteriorRoom.OUTSIDE)])
-	assert_int(found).is_greater_equal(14)
+	assert_int(found).is_greater_equal(16)
+
+
+## Doors of the mill, of the round granaries and of the paper makers, each with its own room.
+func test_the_mill_the_granaries_and_the_bindery_open_on_their_rooms(
+	path: String,
+	kind: String,
+	room: String,
+	_test_parameters := [
+		[OBJECTS, "windmill_stone", "windmill_base"],
+		[OBJECTS, "windmill_stone", "windmill_top"],
+		[
+			"res://src/levels/hollow_plains/data/zones/granai.json",
+			"granary_round_a",
+			"granary_room"
+		],
+		[
+			"res://src/levels/scrivenhold/data/scrivenhold_objects.json",
+			"hold_paper_bindery",
+			"paper_shop"
+		],
+	]
+) -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var entry: Dictionary = data["kinds"][kind]
+	var doors: Array = (entry.get("doors", []) + entry.get("ways", [])).filter(
+		func(d: Dictionary) -> bool: return d.get("room", "") == room
+	)
+	assert_array(doors).has_size(1)
+	var exits: Array = InteriorRoom.load_data()["rooms"][room]["exits"]
+	var name_out: String = doors[0].get("way", "outside")
+	(
+		assert_bool(exits.any(func(e: Dictionary) -> bool: return e["to"] == name_out))
+		. override_failure_message("%s has no way %s" % [room, name_out])
+		. is_true()
+	)
 
 
 func test_the_doorstep_is_in_front_of_the_middle_of_the_leaf() -> void:
