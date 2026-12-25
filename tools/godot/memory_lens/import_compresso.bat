@@ -6,12 +6,12 @@ setlocal
 if "%GODOT%"=="" set "GODOT=godot"
 echo.
 echo  Preparo le immagini del gioco per la scheda video.
-echo  La prima volta dura circa 2 ore e mezza: meglio di notte. Se la interrompi, al giro dopo riprende.
+echo  La prima volta dura diverse ore: meglio di notte. Se la interrompi, al giro dopo riprende.
 echo  Wren e le armi vengono per prime, le volte dopo si lavorano solo le immagini nuove.
 echo.
 echo [1/3] Lettura dei file nuovi... %TIME:~0,5%
 "%GODOT%" --headless --path . --import || goto :failed
-echo [2/3] Wren e le armi, circa un'ora... %TIME:~0,5%
+echo [2/3] Wren e le armi, circa due ore... %TIME:~0,5%
 "%GODOT%" --headless --path . -s res://tools/godot/memory_lens/pack_textures.gd -- --write characters/wren weapons/hero || goto :failed
 "%GODOT%" --headless --path . --import || goto :failed
 echo [3/3] Tutto il resto... %TIME:~0,5%
