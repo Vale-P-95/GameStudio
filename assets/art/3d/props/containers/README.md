@@ -2,7 +2,7 @@
 
 56 modelli costruiti in Blender via script, senza crediti, dalle 15 tavole approvate (`assets/art/concept/containers/`):
 per ognuna delle sette terre i sei contenitori, il nascondiglio e il segno che lo tradisce da lontano.
-Superfici 4K condivise con le armi; nessuna texture propria. Progetto: `design/mechanics/scrigni-e-ricompense.md`.
+Superfici 4K condivise con le armi, importate compresse (BC7, le normali RGTC) con mipmap; nessuna texture propria. Progetto: `design/mechanics/scrigni-e-ricompense.md`.
 
 - **Rifarli:** `python build.py <cartella> [nomi]` in `tools/blender/containers/` (serve `bpy` 5.3), poi
   `link_weapon_materials.py`. Anteprima senza Godot: `preview.py`. Nel motore: `tools/godot/container_shots.gd`.

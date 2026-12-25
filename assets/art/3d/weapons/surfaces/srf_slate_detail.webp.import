@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/srf_slate_detail.webp-1e95353ec683ba06c76fa91
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
