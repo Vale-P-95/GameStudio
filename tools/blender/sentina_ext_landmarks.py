@@ -1,7 +1,7 @@
 """Porto e cortile di Wyrmcrest (tavole 329 e 330): solo pezzi che funzionano davvero.
 
 Uso:  python tools/blender/sentina_ext_landmarks.py [uscita] [nomi...]
-Scrive out_crane_gate, out_harbour, out_stair_tower, out_yard_works (.glb) e i file di zona
+Scrive out_crane_gate, out_harbour, out_stair_tower, out_yard_works, out_flower_arcade (.glb) e i file di zona
 src/levels/sentina/data/exterior/{porto,cortile}.json con pose, luci, cadute d'acqua e collisioni.
 Coordinate come in Godot (x, su, z), metri, lago a y = 0, Wren alta 1,70 m.
 
@@ -28,7 +28,8 @@ from sentina_exterior_layout import GATE, GATE_TURN, YARD, turned
 import bmesh
 
 ZONES = os.path.join(ext.ROOT, "src/levels/sentina/data/exterior")
-sentina_model.TILE.update({"brick": 2.4, "slate": 4.0, "copper": 2.0, "stone_warm": 4.0, "oak_silver": 4.0, "glass_violet": 1.0})
+sentina_model.TILE.update({"brick": 2.4, "slate": 4.0, "copper": 2.0, "stone_warm": 4.0, "oak_silver": 4.0, "glass_violet": 1.0,
+                           "petal_white": 1.0, "petal_blue": 1.0})
 DARK, OAK = "wood_salt_scuro", "wood_salt"
 QUAY = 0.9
 FLOOR = 9.2  # piano della casa della gru e del cortile
@@ -176,6 +177,59 @@ def panel(m, a, b, high=1.0):
                 m.beam(u, v + (v - u) * 0.12, 0.075, 0.06, "oak_silver", 0.012)
 
 
+def interlace(m, a, b, normal, high, surface="oak_silver", pitch=0.5, thick=0.05):
+    """Un nastro intrecciato in rilievo da a a b, alto `high`, su una faccia di normale `normal`."""
+    a, b, n = Vector(a), Vector(b), Vector(normal).normalized()
+    along = (b - a).normalized()
+    across = n.cross(along)
+    turns = max(round((b - a).length / pitch), 1)
+    steps = turns * 6
+    for side in (0.0, math.pi):
+        points = [a.lerp(b, k / steps) + across * math.sin(side + math.tau * turns * k / steps) * high * 0.4 +
+                  n * (0.012 * math.cos(side / 2 + math.pi * turns * k / steps)) for k in range(steps + 1)]
+        for u, v in zip(points, points[1:]):
+            m.beam(u, v + (v - u) * 0.15, thick, thick, surface, 0.0)
+    for s in (-0.5, 0.5):
+        m.beam(a + across * s * high, b + across * s * high, thick, thick, surface, 0.0)
+
+
+def strap(m, at, size, axis="z"):
+    """Reggetta di ferro coi chiodi ribattuti sulla faccia davanti."""
+    at = Vector(at)
+    m.box(size, at, "iron_worn_nero", bevel=0.012)
+    for dx in (-0.3, 0.3):
+        for dy in (-0.25, 0.25):
+            p = at + Vector((dx * size[0], dy * size[1], size[2] / 2))
+            m.cylinder(0.028, 0.03, p, "iron_worn_ruggine", "z", 6, bevel=0.0)
+
+
+def carved_bracket(m, x, foot, head, wide=0.26):
+    """Mensola curva di quercia: arco, testa a rotoli, pennacchio pieno col ricciolo sui due fianchi."""
+    (y0, z0), (y1, z1) = foot, head
+    points = []
+    for k in range(8):
+        t = k / 7
+        y = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * (y0 + (y1 - y0) * 0.72) + t * t * y1
+        z = (1 - t) ** 2 * z0 + 2 * t * (1 - t) * (z0 + (z1 - z0) * 0.08) + t * t * z1
+        points.append(Vector((x, y, z)))
+    for a, b in zip(points, points[1:]):
+        m.beam(a, b + (b - a) * 0.12, wide, 0.27, DARK)
+        rise = y1 - (a.y + b.y) / 2
+        if rise > 0.12:
+            m.box((wide * 0.5, rise, abs(b.z - a.z) + 0.02), (x, y1 - rise / 2, (a.z + b.z) / 2), DARK, bevel=0.0)
+    for k, rad in enumerate((0.17, 0.14, 0.11)):
+        m.cylinder(rad, wide + 0.1 - k * 0.02, (x, y1 - 0.02 - k * 0.2, z1 + 0.12 - k * 0.1), DARK, "x", 12, bevel=0.02)
+        for s in (-1, 1):
+            m.ring(rad * 0.55, 0.022, (x + s * (wide / 2 + 0.05 - k * 0.01), y1 - 0.02 - k * 0.2, z1 + 0.12 - k * 0.1),
+                   "oak_silver", "x", 10, 4)
+    reach = z1 - z0
+    for s in (-1, 1):
+        for dz, dy, rad in ((0.62, 0.2, 0.15), (0.38, 0.27, 0.2), (0.16, 0.42, 0.13)):
+            m.ring(rad, 0.024, (x + s * (wide * 0.25 + 0.015), y1 - dy, z0 + reach * dz), "oak_silver", "x", 12, 4)
+    middle = points[3]
+    strap(m, middle, (wide + 0.05, 0.2, 0.34))
+
+
 def plank_door(m, at, angle, width=1.5, spring=1.6):
     arch(m, at, width, spring, 0.7, angle, 0.34, "plank")
 
@@ -305,7 +359,7 @@ def crane_house(m):
     for x in (-2.7, -1.35, 0.0, 1.35, 2.7):
         m.beam((x, FLOOR - 0.32, z0), (x, FLOOR - 0.32, z1 + 0.25), 0.26, 0.34, DARK)
         if x:
-            m.beam((x, 6.4, 1.15), (x, FLOOR - 0.45, z1 - 0.1), 0.26, 0.3, DARK)
+            carved_bracket(m, x, (6.45, 1.2), (FLOOR - 0.55, z1 - 0.05))
             m.box((0.34, 0.5, 0.4), (x, 6.3, 1.25), "ashlar", bevel=0.05)
     z = z0
     while z < z1:
@@ -350,6 +404,7 @@ def crane_house(m):
         for x in (-1.5, 0.0, 1.5):
             m.beam((x, top, z + out * 0.08), (x, top + 3.2 * (1 - abs(x) / w), z + out * 0.08), 0.18, 0.14, DARK)
     slate_roof(m, -w, w, z0, z1, top, ridge, 0.6)
+    carve_front(m, w, z1, top, ridge)
     # Le due ruote: chi cammina entra dal fianco aperto, un gradino sopra la corsia.
     ends = []
     for side in (-1, 1):
@@ -383,6 +438,50 @@ def crane_house(m):
         m.ring(0.4, 0.05, AXLE + Vector((-0.4 + k * 0.1, 0, 0)), "rope", "x", 14, 5)
     lantern(m, (-2.75, FLOOR + 2.2, -1.0), math.pi / 2)
     lantern(m, (2.75, FLOOR + 2.2, -1.0), -math.pi / 2)
+
+
+def carve_front(m, w, z1, top, ridge):
+    """Gli intagli della tavola 330 e lo sporto del capomastro, che da lì vede il carico e chiama le ruote."""
+    face = z1 + 0.3
+    m.box((w * 2 + 0.3, 0.52, 0.09), (0, FLOOR - 0.34, face), DARK, bevel=0.02)
+    interlace(m, (-w - 0.05, FLOOR - 0.34, face + 0.055), (w + 0.05, FLOOR - 0.34, face + 0.055), (0, 0, 1), 0.36)
+    for x in (-w, w):
+        for y in (FLOOR + 0.62, top - 0.55):
+            strap(m, (x, y, z1), (0.33, 0.24, 0.33))
+    # I cantinelloni del timpano, coi nastri, e il pendaglio al colmo.
+    slope = (ridge - top) / w
+    for z, n in ((z1 + 0.6, 1), (-4.3 - 0.6, -1)):
+        for s in (-1, 1):
+            low = Vector((s * (w + 0.5), top - slope * 0.5 - 0.12, z))
+            high = Vector((s * 0.12, ridge - slope * 0.12 - 0.12, z))
+            m.beam(low, high, 0.1, 0.42, DARK, 0.02)
+            interlace(m, low + Vector((0, 0, n * 0.065)), high + Vector((0, 0, n * 0.065)), (0, 0, n), 0.3, pitch=0.46)
+        m.cylinder(0.1, 1.1, (0, ridge - 0.25, z + n * 0.05), DARK, "y", 8, 0.7)
+        m.cylinder(0.14, 0.2, (0, ridge - 0.85, z + n * 0.05), DARK, "y", 8, 0.4)
+    low, high, half, front = top + 0.85, top + 2.05, 0.85, z1 + 0.86
+    middle = (z1 + front) / 2
+    m.box((half * 2 + 0.16, 0.12, front - z1 + 0.1), (0, low, middle), DARK, bevel=0.02)
+    for s in (-1, 1):
+        carved_bracket(m, s * 0.68, (low - 0.85, z1 + 0.05), (low - 0.1, front - 0.16), 0.16)
+        for z in (z1 + 0.08, front):
+            m.beam((s * half, low, z), (s * half, high, z), 0.13, 0.13, DARK)
+        m.box((0.07, 0.46, front - z1), (s * half, low + 0.26, middle), DARK, bevel=0.0)
+        m.box((0.05, 0.7, front - z1 - 0.1), (s * half, low + 0.84, middle), "glow", bevel=0.0)
+        m.beam((s * (half + 0.03), low + 0.5, middle), (s * (half + 0.03), high, middle), 0.05, 0.05, DARK)
+    m.box((half * 2, 0.46, 0.07), (0, low + 0.26, front), DARK, bevel=0.0)
+    interlace(m, (-half + 0.08, low + 0.27, front + 0.05), (half - 0.08, low + 0.27, front + 0.05), (0, 0, 1), 0.3, pitch=0.4)
+    m.box((half * 2, 0.7, 0.05), (0, low + 0.84, front - 0.02), "glow", bevel=0.0)
+    for y in (low + 0.5, high):
+        m.beam((-half, y, front), (half, y, front), 0.12, 0.12, DARK)
+    for x in (-0.28, 0.28):
+        m.beam((x, low + 0.5, front), (x, high, front), 0.09, 0.09, DARK)
+    for cx in (-0.56, 0.0, 0.56):
+        for spin in (-1, 1):
+            for k in (-0.5, 0.5):
+                c = Vector((cx, low + 0.85 + k * 0.32, front + 0.02))
+                m.beam(c + Vector((-0.23, -0.19 * spin, 0)), c + Vector((0.23, 0.19 * spin, 0)), 0.022, 0.03,
+                       "iron_worn_nero", 0.0)
+    slate_roof(m, -half, half, z1 + 0.3, front, high + 0.05, high + 0.72, 0.2)
 
 
 def crane_jib(m, front):
@@ -759,7 +858,8 @@ def keep_porch(m):
 
     y, wall_z = TIER[1], ext.HALF_D + 0.55
     m.box((2.8, 0.25, 2.6), p(-2.0, y - 0.125, wall_z + 1.3), "stone_warm", basis, bevel=0.04)
-    for x in (-3.1, -2.0, -0.9):
+    # A destra il pianerottolo posa sugli archi fioriti (flower_arcade).
+    for x in (-3.1,):
         m.beam(p(x, y - 2.0, wall_z), p(x, y - 0.3, wall_z + 2.2), 0.26, 0.3, DARK)
         m.beam(p(x, y - 0.35, wall_z - 0.2), p(x, y - 0.35, wall_z + 2.5), 0.26, 0.26, DARK)
     plank_door(m, p(-2.0, y, wall_z + 0.25), ext.LEAN, 1.4, 1.7)
@@ -882,30 +982,158 @@ def runnel(m, a, b):
     m.box((0.26, 0.03, (b - a).length), a.lerp(b, 0.5) + UP * 0.1, "pool", basis, bevel=0.0)
 
 
-def heron(m, at):
+def heron(m, at, basis=None):
     """Il doccione di rame: airone col collo teso, l'acqua esce dal becco lontano dal muro."""
+    turned_by = basis or Matrix.Identity(3)
     bones = [((-0.35, -0.02, 0), 0.1), ((0.0, 0.05, 0), 0.2), ((0.32, 0.1, 0), 0.22), ((0.6, 0.18, 0), 0.13),
              ((0.76, 0.4, 0), 0.085), ((0.84, 0.62, 0), 0.075), ((1.0, 0.7, 0), 0.1), ((1.14, 0.62, 0), 0.075)]
-    pts = [(at + Vector(p), rad) for p, rad in bones]
+    pts = [(at + turned_by @ Vector(p), rad) for p, rad in bones]
     rings = []
     for i, (p, rad) in enumerate(pts):
         d = (pts[min(i + 1, len(pts) - 1)][0] - pts[max(i - 1, 0)][0]).normalized()
-        n = Vector((0, 0, 1))
+        n = turned_by @ Vector((0, 0, 1))
         u = n.cross(d)
         rings.append([p + (u * math.cos(-math.tau * k / 10) + n * math.sin(-math.tau * k / 10)) * rad for k in range(10)])
     m.poly([ring[::-1] for ring in rings], "copper")
-    beak = at + Vector((1.18, 0.6, 0))
+    beak = at + turned_by @ Vector((1.18, 0.6, 0))
     for y in (0.035, -0.035):
-        m.beam(beak + UP * y, beak + Vector((0.42, -0.2 + y * 0.6, 0)), 0.05, 0.045, "copper", 0.012)
-    m.beam(at + Vector((0.98, 0.78, 0)), at + Vector((0.6, 0.86, 0)), 0.03, 0.03, "copper", 0.0)
+        m.beam(beak + UP * y, beak + turned_by @ Vector((0.42, -0.2 + y * 0.6, 0)), 0.05, 0.045, "copper", 0.012)
+    m.beam(at + turned_by @ Vector((0.98, 0.78, 0)), at + turned_by @ Vector((0.6, 0.86, 0)), 0.03, 0.03, "copper", 0.0)
     for s in (-1, 1):
         for k in range(4):
-            m.beam(at + Vector((0.42 - k * 0.1, 0.16 - k * 0.02, s * 0.19)), at + Vector((-0.32 - k * 0.06, 0.12 - k * 0.09, s * 0.17)),
+            m.beam(at + turned_by @ Vector((0.42 - k * 0.1, 0.16 - k * 0.02, s * 0.19)), at + turned_by @ Vector((-0.32 - k * 0.06, 0.12 - k * 0.09, s * 0.17)),
                    0.12, 0.03, "copper", 0.01)
-    m.beam(at + Vector((-0.2, -0.45, 0)), at + Vector((0.35, -0.08, 0)), 0.08, 0.1, "iron_worn_nero")
+    m.beam(at + turned_by @ Vector((-0.2, -0.45, 0)), at + turned_by @ Vector((0.35, -0.08, 0)), 0.08, 0.1, "iron_worn_nero")
 
 
 GARDEN = (-13.0, -4.6)
+
+
+ARCADE = (-2.0, 5.2, 6.75)  # x0, x1, faccia: nel riferimento del mastio, davanti alla sua porta
+ARCADE_POOL = (4.2, 8.62)
+
+
+def flower_bed(m, x0, x1, y, z, deep, spill=0.5):
+    """Verde fitto e fiori bianchi e azzurri in una vasca lunga da x0 a x1; `spill` quanto trabocca."""
+    r = m.random
+    m.box((x1 - x0, 0.06, deep), ((x0 + x1) / 2, y - 0.03, z), "moss", bevel=0.0)
+    x = x0 + 0.08
+    while x < x1 - 0.04:
+        for _ in range(3):
+            ext.leaf_card(m, (x + r.uniform(-0.1, 0.1), y + r.uniform(0.1, 0.24), z + r.uniform(-0.3, 0.3) * deep),
+                          (r.uniform(-0.7, 0.7), r.uniform(0.2, 0.7), 1), r.uniform(0.34, 0.6))
+        petal = "petal_white" if math.sin(x * 2.3 + y * 1.7) > -0.1 else "petal_blue"
+        for _ in range(4):
+            root = Vector((x + r.uniform(-0.12, 0.12), y, z + r.uniform(-0.35, 0.4) * deep))
+            tip = root + Vector((r.uniform(-0.12, 0.12), r.uniform(0.26, 0.52), r.uniform(0.0, 0.2)))
+            m.beam(root, tip, 0.016, 0.016, "leaf", 0.0)
+            for _ in range(2):
+                m.cylinder(r.uniform(0.03, 0.05), 0.03, tip + Vector((r.uniform(-0.05, 0.05), r.uniform(-0.05, 0.03), 0.02)),
+                           petal, "z", 5, 0.45, 0.0)
+        if r.random() < spill:
+            ivy_fall(m, (x, y + 0.02, z + deep / 2 + 0.1), (0, 0, 1), r.uniform(0.4, 1.0), 0.45)
+        x += r.uniform(0.2, 0.3)
+
+
+def trough(m, x0, x1, y, z, deep, high=0.42):
+    """Vasca di pietra col bordo a toro."""
+    m.box((x1 - x0, high, deep), ((x0 + x1) / 2, y + high / 2, z), "stone_warm", bevel=0.03)
+    m.box((x1 - x0 + 0.08, 0.09, 0.12), ((x0 + x1) / 2, y + high - 0.02, z + deep / 2), "stone_warm", bevel=0.035)
+    for s, x in ((-1, x0), (1, x1)):
+        m.box((0.1, 0.09, deep), (x, y + high - 0.02, z), "stone_warm", bevel=0.03)
+
+
+def flower_arcade():
+    """Gli archi fioriti della tavola 329. Tengono la rupe e reggono il pianerottolo del mastio; dietro il
+    primo arco c'è il ripostiglio del giardiniere. La gronda del mastio riempie la vasca in alto, l'airone
+    versa il di più nella vasca a terra, dove si attingono gli annaffiatoi. Origine: centro del mastio, YARD."""
+    m = Piece(3290)
+    r = m.random
+    x0, x1, face = ARCADE
+    bays, tall, deep = 4, 2.5, 0.8
+    bay = (x1 - x0) / bays
+    pier, mid = 0.44, face - deep / 2
+    half = (bay - pier) / 2
+    for tier in range(2):
+        y = tier * tall
+        spring = 1.28
+        course_stones(m, (x1, face - deep - 0.15), (x0, face - deep - 0.15), y, y + tall, 0.35, 0.3)
+        for i in range(bays + 1):
+            x = x0 + i * bay
+            for k in range(3):
+                stone(m, (pier + (0.05 if k % 2 else 0.0), spring / 3 - 0.015, deep), (x, y + (k + 0.5) * spring / 3, mid),
+                      None, tier == 0 and k == 0)
+            m.box((pier + 0.16, 0.13, deep + 0.14), (x, y + spring + 0.05, mid), "stone_warm", bevel=0.03)
+        for i in range(bays):
+            c = Vector((x0 + (i + 0.5) * bay, y + spring + 0.1, mid))
+            for k in range(9):
+                a = math.pi * (k + 0.5) / 9
+                key = k == 4
+                rad = half + 0.12
+                m.box((math.pi * rad / 9 * 0.96, 0.24 + 0.06 * key, deep + 0.05 + 0.07 * key),
+                      c + Vector((-math.cos(a) * rad, math.sin(a) * rad, 0)), "stone_warm",
+                      Matrix.Rotation(a - math.pi / 2, 3, "Z").inverted(), bevel=0.025)
+            # I pennacchi fino alla cornice.
+            crown = y + tall - 0.14
+            for k in range(8):
+                u, v = (-bay / 2 + bay * j / 8 for j in (k, k + 1))
+                near = min(abs(u), abs(v))
+                low = c.y + math.sqrt(max((half + 0.2) ** 2 - near * near, 0.0)) if near < half + 0.2 else c.y
+                if crown - low > 0.03:
+                    m.box((v - u, crown - low, deep - 0.06), (c.x + (u + v) / 2, (crown + low) / 2, mid), "ashlar", bevel=0.0)
+        m.box((x1 - x0 + pier + 0.12, 0.16, deep + 0.3), ((x0 + x1) / 2, y + tall - 0.07, mid + 0.05), "stone_warm", bevel=0.04)
+    top = 2 * tall
+    m.box((x1 - x0 + pier, 0.16, face - 4.2), ((x0 + x1) / 2, top - 0.08, (face + 4.2) / 2), "ashlar", bevel=0.02)
+    # A terra: la porta del ripostiglio e tre aiuole; sopra: vasche su mensole; in cima la vasca lunga.
+    door = x0 + 0.5 * bay
+    m.box((half * 2, 2.1, 0.12), (door, 1.05, face - deep), "dark", bevel=0.0)
+    for k in range(5):
+        x = door - half + (k + 0.5) * half * 2 / 5
+        high = 1.38 + math.sqrt(max(half * half - (x - door) ** 2, 0.0))
+        m.box((half * 2 / 5 - 0.02, high, 0.09), (x, high / 2, face - deep + 0.12), DARK, bevel=0.012)
+    for y in (0.4, 1.25):
+        m.box((half * 1.9, 0.1, 0.04), (door, y, face - deep + 0.19), "iron_worn_nero", bevel=0.01)
+    m.ring(0.07, 0.016, (door + half * 0.6, 0.95, face - deep + 0.22), "iron_worn_nero", "z", 10, 5)
+    for i in range(bays):
+        c = x0 + (i + 0.5) * bay
+        if i:
+            trough(m, c - half + 0.02, c + half - 0.02, 0.0, face - 0.1, 0.75)
+            flower_bed(m, c - half + 0.08, c + half - 0.08, 0.42, face - 0.1, 0.62, 0.3)
+        for s in (-0.5, 0.5):
+            m.box((0.2, 0.3, 0.42), (c + s * half, tall - 0.22, face + 0.22), "stone_warm", bevel=0.05)
+        trough(m, c - half - 0.1, c + half + 0.1, tall, face + 0.12, 0.62)
+        flower_bed(m, c - half, c + half, tall + 0.42, face + 0.12, 0.5, 0.6)
+        if i % 2:
+            ext.window(m, (c, tall + 1.15, face - deep + 0.05), 0.0, True, 0.55, 0.8, False)
+    trough(m, 0.0, x1 + 0.1, top, face - 0.15, 0.7, 0.5)
+    flower_bed(m, 0.1, ARCADE_POOL[0] - 0.5, top + 0.5, face - 0.15, 0.58, 0.8)
+    m.box((x1 - ARCADE_POOL[0] + 0.3, 0.04, 0.56), ((x1 + ARCADE_POOL[0] - 0.3) / 2, top + 0.47, face - 0.15), "pool", bevel=0.0)
+    # Il pluviale di rame dalla gronda del mastio alla vasca.
+    pipe = x1 - 0.35
+    m.cylinder(0.075, 6.5, (pipe, top + 4.4, 4.45), "copper", "y", 8, bevel=0.0)
+    m.beam((pipe, top + 1.2, 4.45), (pipe, top + 0.62, face - 0.3), 0.13, 0.13, "copper")
+    for y in (2.2, 4.4, 6.6):
+        m.box((0.24, 0.07, 0.2), (pipe, top + y, 4.45), "iron_worn_nero", bevel=0.01)
+    px, pz = ARCADE_POOL
+    heron(m, Vector((px, top + 0.62, face + 0.1)), Matrix.Rotation(-math.pi / 2, 3, "Y"))
+    tube(m, (px, pz), [(0.0, 0.86), (0.12, 0.86), (0.13, 0.7), (0.62, 0.74), (0.72, 0.78), (0.73, 0.58), (0.4, 0.56)],
+         "stone_warm", 16, True)
+    tube(m, (px, pz), [(0.6, 0.58), (0.601, 0.01)], "pool", 16)
+    # Il troppopieno finisce nella grata; due annaffiatoi di rame aspettano sul bordo.
+    m.box((0.2, 0.08, 0.3), (px + 0.8, 0.6, pz), "stone_warm", bevel=0.02)
+    m.box((0.5, 0.05, 0.5), (px + 1.15, 0.03, pz), "dark", bevel=0.0)
+    for k in range(5):
+        m.box((0.05, 0.04, 0.52), (px + 0.95 + k * 0.1, 0.07, pz), "iron_worn_nero", bevel=0.0)
+    for dx, dz in ((-0.95, -0.55), (-1.15, -0.2)):
+        at = Vector((px + dx, 0.0, pz + dz))
+        tube(m, (at.x, at.z), [(0.02, 0.13), (0.3, 0.12), (0.31, 0.1), (0.1, 0.09)], "copper", 12)
+        m.beam(at + Vector((0.1, 0.08, 0)), at + Vector((0.32, 0.34, 0.04)), 0.035, 0.035, "copper", 0.0)
+        m.ring(0.11, 0.014, at + Vector((-0.04, 0.32, 0)), "copper", "z", 10, 4)
+    for x, z, length in ((x0 - 0.2, face + 0.02, 3.8), (x1 + 0.2, face + 0.02, 4.4), (x0 + bay, face + 0.05, 1.6),
+                         (x0 + 3 * bay, face + 0.05, 1.8)):
+        ivy_fall(m, (x, top - 0.1, z), (0, 0, 1), length, 0.62)
+    lantern(m, (x0 + bay, 1.9, face + 0.06), 0.0)
+    return m
 
 
 def hanging_garden(m):
@@ -1076,6 +1304,19 @@ def yard_zone():
     yaw = math.degrees(ext.LEAN)
     zone.box(c.x - 5.4, c.x + 5.4, YARD, YARD + 4.4, c.z - 5.0, c.z + 5.0, yaw)
     zone.box(c.x - 4.65, c.x + 4.65, YARD, YARD + 22, c.z - 4.25, c.z + 4.25, yaw)
+    # Gli archi fioriti sotto la porta del mastio, con la vasca dell'airone.
+    zone.put("out_flower_arcade", c.x, YARD, c.z, yaw)
+    x0, x1, face = ARCADE
+    frame = turn(ext.LEAN)
+    for a, b, low, high, tall in ((x0 - 0.25, x1 + 0.25, 4.5, face + 0.3, 5.0), (0.0, x1 + 0.1, face - 0.5, face + 0.2, 5.5),
+                                  (ARCADE_POOL[0] - 0.7, ARCADE_POOL[0] + 0.7, ARCADE_POOL[1] - 0.7, ARCADE_POOL[1] + 0.7, 0.75)):
+        at = c + frame @ Vector(((a + b) / 2, 0, (low + high) / 2))
+        w, d = (b - a) / 2, (high - low) / 2
+        zone.box(at.x - w, at.x + w, YARD, YARD + tall, at.z - d, at.z + d, yaw)
+    beak = c + frame @ Vector((ARCADE_POOL[0], 0, face + 1.32))
+    zone.data["falls"].append([round(beak.x, 2), round(YARD + 6.0, 2), round(beak.z, 2), round(yaw, 1), 0.16, 5.4])
+    glow = c + frame @ Vector((x0 + 1.8, 0, face + 0.6))
+    zone.lamp(glow.x, YARD + 1.7, glow.z, 0.9, 5.0)
     # La torre: ogni rampa a tratti di venti gradi, parapetti dentro e fuori.
     span = math.radians(15)
     for start, halves, gates in FLIGHTS.values():
@@ -1149,6 +1390,8 @@ def yard_zone():
         "tavola_329": [[1.5, 17.5, 12.0], [-10.5, 13.6, -2.0], 68],
         "cortile_terra": [[0.5, 11.0, 10.6], [-10.5, 13.0, -1.5], 72],
         "scala_dentro": [[-9.5, 10.6, -1.2], [-9.4, 18.0, -1.1], 80],
+        "archi_fioriti": [[-6.8, 11.2, 8.6], [1.0, 12.0, -0.4], 62],
+        "intagli_gru": [[9.5, 5.4, 34.5], [13.2, 10.6, 25.5], 58],
         "ballatoio": [[-16.1, 13.5, 9.0], [-15.6, 13.1, -4.0], 70],
     })
     zone.write("cortile")
@@ -1156,7 +1399,8 @@ def yard_zone():
 
 POSTERN = turned(GATE, GATE_TURN, -0.4, BRIDGE_END)[0]
 MODELS = {"out_crane_gate": crane_gate, "out_harbour": harbour, "out_causeway_stair": causeway_stair,
-          "out_stair_tower": stair_tower, "out_yard_works": yard_works}
+          "out_stair_tower": stair_tower, "out_yard_works": yard_works,
+          "out_flower_arcade": flower_arcade}
 
 if __name__ == "__main__":
     wanted = sys.argv[2:] or list(MODELS) + ["zone"]

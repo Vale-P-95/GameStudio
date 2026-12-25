@@ -837,7 +837,7 @@ def crag():
                (-(p.x - KEEP[0]) * 0.1, -(p.z - KEEP[1]) * 0.1), 6, "crag", "moss", i + 300)
     # La cresta che si arrampica sul fianco del mastio, visibile sopra le mura (tavola 322).
     for x, z, high, rad in ((6.4, 0.2, 9.6, 1.7), (8.2, -2.2, 8.4, 1.9), (9.0, -5.8, 6.8, 1.8), (4.0, 1.6, 6.6, 1.3),
-                            (9.6, 1.4, 6.0, 1.5), (-3.4, 0.4, 3.4, 1.2)):
+                            (9.6, 1.4, 6.0, 1.5)):
         column(m, (x, z), rad, rad * 0.8, TOP - 0.3, TOP + high, (-(x - 2) * 0.16, -(z + 5) * 0.14), 7, "crag",
                "moss", x * 3, False)
         for k in range(3):
