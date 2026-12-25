@@ -702,6 +702,7 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 
 ## Trovate, non ancora provate
 
+- **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).
 - **Debanding di Godot** (`use_debanding`): toglie le bande del cielo, costo dato per molto basso. Vedi [difetti grafici](ricerche/difetti-grafici/README.md).
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
