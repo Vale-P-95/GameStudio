@@ -13,6 +13,8 @@ al posto di superfici piatte con una normal map. Ricerche: `docs/ricerche/riliev
 | `luce/` | ombre proprie e cavità da orizzonti precalcolati a 8 direzioni | base comune degli altri |
 | `ibrido/` | altezze ricavate per gli atlanti degli edifici esistenti | usate da `gioco/edifici` |
 
+**Il suolo è passato in `src/rendering/ground_relief.gd`, riscritto e ancora spento**: scheda in `docs/TECNICHE.md`. Qui resta la prima versione.
+
 Le tavole prima e dopo sono in `tavole/`. **Nessun millisecondo è misurato sulla GTX 1660 Super**: tutto è stato disegnato
 dal processore. La stima del revisore per il suolo così com'è è 3-5 ms in QHD: troppo, va alleggerito prima di accenderlo.
 

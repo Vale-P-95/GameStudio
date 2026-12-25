@@ -283,14 +283,14 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Dove sta:** `prototypes/atmosfera-viva/meteo/`, ricerche in `docs/ricerche/acqua-cielo-meteo/`.
 
 ### Rilievo vero delle superfici
-- **Stato:** in prova (solo prototipi, il gioco non cambia).
+- **Stato:** in prova. Suolo pronto in `src/`, ma nessuna terra lo accende; edifici e tronchi solo prototipi.
 - **Problema:** terra, selciati, tetti e tronchi sono piatti con una normal map: niente spessore, niente contorno.
-- **Come funziona:** suolo: un anello di triangoli fitti segue Wren e si sposta con l'altezza delle superfici; il dettaglio più fine lo trova una ricerca corta nel pixel; orizzonti precalcolati dicono dove il rilievo si fa ombra da solo. Pezzi nuovi: mesh scolpite dalla mappa di altezza, con triangoli solo dove servono.
-- **Come si usa:** `prototypes/rilievo-vero/README.md`. Vuole altezze vere (1 = sporgente): la luminanza del dipinto non basta.
-- **Misurato:** cloud: nelle Pianure vere selciato e strada cambiano a colpo d'occhio, 156 mila triangoli, nessun buco in 4 viste. Millisecondi sul PC **non misurati**; stima 3-5 ms in QHD, da ridurre.
-- **Limiti:** nullo sui pendii; i piedi e gli oggetti stanno ancora sul suolo liscio (fino a 12 cm nei solchi). Sui muri di pietra esistenti non rende: le pietre sono già pezzi piani.
+- **Come funziona:** un anello di triangoli fitti (1,6 cm ai piedi) segue Wren e si sposta con l'altezza delle texture del suolo; il dettaglio più fine lo trova una ricerca corta nel pixel; orizzonti precalcolati dicono dove il rilievo si fa ombra da solo. Pezzi nuovi: mesh scolpite dalla mappa di altezza.
+- **Come si usa:** `tools/relief/bake_ground_relief.py` cuoce orizzonti e altezze di una terra; poi `GroundRelief.apply(terreno, sole, strati)` dopo `paint_storybook`, `follow(posizione)` a ogni fotogramma, `lift_at(punto)` per piedi e oggetti. Vuole altezze vere nell'alfa del colore (1 = sporgente): la luminanza del dipinto non basta. Lastre e selciati senza rotazione anti-ripetizione, altrimenti le pietre si tagliano.
+- **Misurato:** cloud: selciato, strada e greto delle Pianure cambiano a colpo d'occhio ([prima e dopo](../production/qa/evidence/rilievo-suolo/prima-e-dopo.jpg)); 88 mila triangoli; 3,3 MB di memoria video per cinque strati; `lift_at` 0,06 ms e combacia con la forma disegnata. Millisecondi sul PC **non misurati**. La prima versione era stimata 3-5 ms in QHD; questa sceglie le texture prima di leggerle e non rifà i conti del terreno.
+- **Limiti:** nullo sui pendii; piedi, erba e fisica di Wren stanno ancora sul suolo liscio (fino a 10 cm nei solchi). Sui muri di pietra esistenti non rende: le pietre sono già pezzi piani.
 - **Scartati per strada:** mappe di coni (12-16% di letture in più), tessellazione di Terrain3D (arrotonda i sassi, più triangoli), ritaglio del contorno sui tronchi del gioco (scopre il guscio dell'inchiostro).
-- **Dove sta:** `prototypes/rilievo-vero/`; [ricerche](ricerche/rilievo-superfici/README.md).
+- **Dove sta:** `src/rendering/ground_relief*`, `tools/relief/`, `prototypes/rilievo-vero/`; [ricerche](ricerche/rilievo-superfici/README.md).
 
 ## Strumenti per misurare e controllare
 

@@ -35,7 +35,7 @@ LAYERS = {
     "gravel": (None, None, 50, 0.25),
     "gravel_library": ("gravel_scree", None, 50, 0.25),
     "furrows": ("ploughed_furrows", None, 50, 0.0),
-    "hp_paving": (None, None, 60, 0.25),
+    "hp_paving": (None, None, 60, 0.0),
     "hp_paving_library": ("mossy_flagstones", None, 60, 0.0),
 }
 
@@ -183,14 +183,14 @@ def sculpt_paving(today, tile, n=1024):
     jj, ii = np.mgrid[:lab.shape[0], :lab.shape[1]]
     dx, dy = (ii - centre[lab, 1]) * tile / n, (jj - centre[lab, 0]) * tile / n
     lean = dx * (0.035 * np.sin(5 * cx + 3 * cy))[lab] + dy * (0.035 * np.cos(4 * cy - 2 * cx))[lab]
-    round_edge = 0.020 * np.clip(1.0 - edge / 0.030, 0.0, 1.0) ** 2.2
-    top = 0.043 + 0.006 * rise[lab] + np.clip(lean, -0.007, 0.007) - round_edge
-    h = np.where(stone, top, 0.004)[pad:-pad, pad:-pad]
+    round_edge = 0.013 * np.clip(1.0 - edge / 0.020, 0.0, 1.0) ** 1.6
+    top = 0.030 + 0.004 * rise[lab] + np.clip(lean, -0.005, 0.005) - round_edge
+    h = np.where(stone, top, 0.002)[pad:-pad, pad:-pad]
     light = value / gaussian_filter(value, 8, mode="wrap") - 1.0
     h = h + 0.010 * gaussian_filter(moss.astype(np.float32), 2.0, mode="wrap") * (h < 0.01)
-    h = h + 0.010 * np.clip(light, -0.3, 0.3) + 0.003 * noise(np.random.default_rng(5), 32, n)
+    h = h + 0.004 * np.clip(light, -0.3, 0.3) + 0.002 * noise(np.random.default_rng(5), 32, n)
     tone = (1.0 + 0.07 * rise)[lab][pad:-pad, pad:-pad]
-    return gaussian_filter(h, 0.7, mode="wrap").astype(np.float32), np.where(h > 0.018, tone, 0.85)
+    return gaussian_filter(h, 0.7, mode="wrap").astype(np.float32), np.where(h > 0.014, tone, 1.0)
 
 
 def normal_of(h, depth, tile, steeper):
@@ -216,6 +216,7 @@ def main(names):
             tile = {"dirt": 3.2, "straw": 4.5, "gravel": 5.0, "hp_paving": 2.2}[name]
             if name == "dirt":
                 h, mask, tone = sculpt_earth(painted, tile)
+                h = h * 0.7
                 colour = paint_earth(painted, h, mask, tone)
             elif name == "straw":  # soft mounds under the blades of the game: light tufts stand higher
                 light = np.asarray(Image.fromarray(painted.mean(-1)).resize((1024, 1024), Image.BOX))
