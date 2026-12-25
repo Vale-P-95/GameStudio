@@ -9,6 +9,8 @@ class_name PlayerInput
 extends RefCounted
 
 const TAP_TIME := 0.2
+## Holding the switch button this long draws or puts away instead.
+const STOW_HOLD := 0.35
 
 var move := Vector2.ZERO
 var sprint := false
@@ -37,16 +39,24 @@ var tool_pressed := -1
 ## The bow gesture (a tale action for the kappa).
 var bow_pressed := false
 var switch_weapon_pressed := false
+## Draws the weapon or puts it away.
+var weapon_toggle_pressed := false
 var lock_on_pressed := false
 var lock_cycle := 0
 var _dodge_held_time := -1.0
 var _chorded := false
+var _switch_held_time := 0.0
+var _read_frame := 0
+## A dodge button already down when play resumed does nothing until released.
+var _dodge_swallowed := false
 
 
 ## Reads the InputMap actions defined in project.godot.
 func read_device(delta: float) -> void:
 	move = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	update_dodge_button(Input.is_action_pressed("dodge_sprint"), delta)
+	var dodge_held := Input.is_action_pressed("dodge_sprint")
+	note_read(Engine.get_physics_frames(), dodge_held)
+	update_dodge_button(dodge_held, delta)
 	if Input.is_action_just_pressed("dodge"):
 		dodge_pressed = true
 	if Input.is_action_just_pressed("walk_toggle"):
@@ -63,7 +73,15 @@ func read_device(delta: float) -> void:
 	sling_pressed = Input.is_action_just_pressed("sling")
 	sling_held = Input.is_action_pressed("sling")
 	sling_ammo_pressed = Input.is_action_just_pressed("sling_ammo")
-	switch_weapon_pressed = Input.is_action_just_pressed("switch_weapon")
+	weapon_toggle_pressed = Input.is_action_just_pressed("weapon_toggle")
+	var switch_held := Input.is_action_pressed("switch_weapon")
+	# On the pad both sit on L3: aiming loads the next ammunition, else it switches.
+	if switch_held and Input.is_action_pressed("sling_ammo"):
+		if sling_held:
+			switch_held = false
+		else:
+			sling_ammo_pressed = false
+	update_switch_button(switch_held, delta)
 	lock_on_pressed = Input.is_action_just_pressed("lock_on")
 	bow_pressed = Input.is_action_just_pressed("bow")
 	tool_pressed = -1
@@ -98,9 +116,35 @@ func _read_passage() -> void:
 	passage_pressed = Input.is_action_just_released("passage") and not _chorded
 
 
+## A tap of the switch button changes weapon on release; holding it draws or
+## puts away.
+func update_switch_button(held: bool, delta: float) -> void:
+	switch_weapon_pressed = false
+	if held:
+		var before := _switch_held_time
+		_switch_held_time += delta
+		if before < STOW_HOLD and _switch_held_time >= STOW_HOLD:
+			weapon_toggle_pressed = true
+	else:
+		switch_weapon_pressed = _switch_held_time > 0.0 and _switch_held_time < STOW_HOLD
+		_switch_held_time = 0.0
+
+
+## Physics frames skipped since the last read mean a menu held the game: the
+## B that closed it must not dodge when let go.
+func note_read(frame: int, dodge_held: bool) -> void:
+	if frame - _read_frame > 1:
+		_dodge_held_time = -1.0
+		_dodge_swallowed = dodge_held
+	_read_frame = frame
+
+
 ## Splits the shared dodge/sprint button into a tap (dodge) or hold (sprint).
 func update_dodge_button(held: bool, delta: float) -> void:
 	sprint = false
+	if _dodge_swallowed:
+		_dodge_swallowed = held
+		return
 	if held:
 		_dodge_held_time = 0.0 if _dodge_held_time < 0.0 else _dodge_held_time + delta
 		sprint = _dodge_held_time >= TAP_TIME

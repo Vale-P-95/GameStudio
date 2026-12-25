@@ -1,5 +1,7 @@
 # Scrivenhold, la capitale: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** Lamassu e nunda sono fuori dal gioco: il nome e la funzione della porta (K03) e lo scontro finale sono da ridefinire. I basamenti restano vuoti. Dettagli nelle schede del bestiario.
+
 *Capitoli 12 e 13. Pilota di 512 × 512 m, 23 dicembre 2026, sessione Ambienti. Fonti: `docs/world-lore.md` (Scrivenhold, due lamassu alle porte, nue sul tetto della Cancelleria, cunicoli), `docs/quest-registry.md` (M-12, M-13, S-CA1), concept `assets/art/concept/environments/07-scrivenhold-viale.jpg` e `08-scrivenhold-mercato.jpg`.*
 
 **Skill usate:** `level-design`, `blender-environment-kits`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
@@ -47,6 +49,18 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 - **Strada sotto la pioggia.** `WetStreet` (`src/levels/dressing/wet_street.gd`) disegna le strisce dei lampioni (`streaks`) e le gocce da gallerie e gronde (`drips`), in due sole chiamate di disegno; la pioggia è `RainWeather`, accesa dal preset `hold_night`.
 - **Lampioni.** `lamp_fade` a 130 m: la fila di luci del viale si legge fino in cima.
 
+## Il cortile del Grande Archivio (tavole 195, 200, 202, 205; 23 dicembre 2026)
+
+Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cortile della tavola 205: lastricato a grandi lastre bagnate con le righe color ceralacca, medaglione col libro aperto sul portale, stendardi, lanterne a muro, cippi col sigillo e, contro i muri, il cantiere (impalcature, scale, castello di travi, gru a calcatrice, casse e risme). Il lampione di tutta la città è ora quello della tavola 200. Pezzi in `tools/blender/village_kit/chancery.py`, posa in `archive_yard` (`gen_city.py`).
+
+**Arena.** Il centro resta libero tra le due file di lampioni (circa 36 × 28 m; prima si contavano 46 × 28 m da muro a muro). La sessione dei combattimenti lo tenga presente.
+
+**Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,45). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
+
+## Il canale (tavola 204)
+
+Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` in `tools/blender/village_kit/canal204.py`): parapetto a pilastrini e pannelli di ferro, ponte ad arco con balaustra, lanterne e stendardi. Cinque chiatte (`hold_barge`, senza collisione), lampioni e paletti sulla riva ovest, lastre grandi sulla stessa riva. Pianta, quote e collisioni non cambiano: il canale resta largo 3,6 m, più stretto di quello della tavola.
+
 ## 5. Verifiche
 
 - `tools/godot/verify_scrivenhold.tscn`: una capsula delle dimensioni di Wren percorre i dieci sentieri nei due sensi, scale, ponticelli e androni compresi.
@@ -57,3 +71,45 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 
 - Misura sul PC di Valerio contro i 16,7 ms.
 - Lamassu, nue e arena; interni delle case; abitanti.
+
+## La strada sotto l'acquedotto (tavola 207)
+
+- `hold_aqueduct`: 30 m in calcare a tre archi, cornice, parapetto di ferro, stendardi, lanterne e pinnacoli, sul viale a z 36,2. Modello in `tools/blender/village_kit/aqueduct207.py`.
+- `hold_tavern_a/b`: mescite con tenda rossa, tavolino, sgabelli, botti e lanterna, lungo il lato est a z 68, 60, 45, 37 e 13. Non vanno davanti agli androni (z 76 e 28), dove fermano le camminate.
+- Portale della torre dell'Archivio: androne profondo, due ante di quercia semiaperte e scaffali di faldoni in controluce.
+- Prova: `production/qa/evidence/scrivenhold_acquedotto/`. `verify_scrivenhold` passa.
+
+## Giardini pensili (tavola 206)
+
+- Nel giardino dell'orologio: quattro `hold_pergola`, aiuole `hold_bed_a/b`, graticci d'edera `hold_trellis` contro le case a nord e a est.
+- `hold_roof_chimney` sui tetti del viale e del giardino. Modelli in `tools/blender/village_kit/gardens206.py`.
+- Le aiuole stanno fuori dai percorsi: dopo ogni spostamento rilanciare `verify_scrivenhold`.
+- Prove in `production/qa/evidence/scrivenhold_giardini/`.
+
+## Arredi di strada (tavole 201 e 203)
+
+- `hold_sign_*` (libro, chiave, stivale, boccale, incudine) e `hold_awning_blue` sulle facciate est del viale; `hold_laundry` nel vicolo a x 22; `hold_bell_post` e `hold_chain_stones` sul marciapiede ovest. Modelli in `tools/blender/village_kit/street201.py`.
+- Il filo delle facciate est è a `XE - 0,75` (profondità dei palazzi 6,7 m): insegne, tende e mescite vanno lì, a `XE` finiscono dentro il muro.
+- Prove in `production/qa/evidence/scrivenhold_strada/`.
+
+## Oggetti di rito e fuochi (tavole 202 e 200)
+
+- `hold_shrine`, `hold_chest_stack`, `hold_ash_basin`, `hold_papers`, `hold_scales`, `hold_brazier` sul lato ovest del viale. Modelli in `tools/blender/village_kit/rites202.py`.
+- Il marciapiede ovest è il percorso `canal_walk` (x -13,2): gli oggetti stanno a x <= -14.
+- Prove in `production/qa/evidence/scrivenhold_riti/`.
+
+## Cartai, scalinata dei lampionai, mura e botteghe (tavole 197, 199 e tavole 3, 4, 6 dell'estensione; 24 dicembre 2026)
+
+- **Quartiere dei cartai** (nord-est, x 33..68, z -6..-30, quota 12,8): due file di case che si guardano sul cortile con vasche, canaletta, ruota ad acqua, stenditoi, risme, stracci e festoni di lanterne.
+- **Scalinata dei lampionai** (x 46, da z -44 verso le mura nord): due rampe con lanterne, casa e bottega del lampionaio, rastrelliere, scale e botti ai piedi.
+- **Mura:** bracieri, stendardi, lanterne, fari, garitte, caditoie, balliste, mangani e calderoni alternati sui quattro lati.
+- **Botteghe** nel vicolo dietro il viale (inchiostri, rilegatore, sigilli, lampade, mappe) e angoli di lettura, torchio, montacarichi e banchi di strada.
+- Costruzione: `quarters()` in `gen_city.py`; moduli `cartai3a/3b`, `lampstairs4`, `muri5`, `negozi1`, `angoli3`, `trades197`, `goods199` in `tools/blender/village_kit/`.
+- Verifica: percorsi di `verify_scrivenhold`; catture in `production/qa/evidence/scrivenhold_quartieri/`.
+
+## Distretto degli archivi e borgo della cartiera (tavola 6 dell'estensione; 24 dicembre 2026)
+
+- **Ovest del viale:** al posto della fila di palazzi uguali, dall'alto in basso case degli studiosi, sala di copia, Torre degli Indici, arco del distretto, chiostro con giardino di lettura, montacarichi dei libri, mercato dei libri, fonderia di cere e sigilli.
+- **Fuori le mura, a ovest:** borgo della cartiera (mulino con ruota, capannone, due case, torre dei piccioni, stazione di posta, staccionata, vasche) con la postierla nelle mura.
+- Solo scenografia: rivelare la mappa, riposo, scambi, creazione, pericolo del fuoco, montacarichi e porta della postierla non hanno ancora logica di gioco; i tetti degli studiosi non sono collegati a un percorso verificato.
+- Costruzione: `west_district()` in `gen_city.py`; moduli `west_*.py` nel kit. Catture in `production/qa/evidence/scrivenhold_ovest/`.

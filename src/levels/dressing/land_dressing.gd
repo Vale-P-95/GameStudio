@@ -22,6 +22,11 @@ const AFLOAT := 0.03
 const PATH_CLEARANCE := 3.0
 ## Sample distance for the slope check (m).
 const SLOPE_STEP := 2.0
+## Points around a trunk where the ground is read (`seat`).
+const SEAT_POINTS := 8
+## A patch that hugs the ground reads the slope over this step (m) and never leans more.
+const HUG_STEP := 0.6
+const HUG_LIMIT := 0.9
 ## Attempts per requested instance before the rule gives up.
 const ATTEMPTS_PER_INSTANCE := 6
 ## The same for a rule that grows only in one zone, where most candidates fall outside.
@@ -54,6 +59,7 @@ static var _ink: ShaderMaterial
 
 var _rules: Array = []
 var _seed := 1
+var _history: ScatterHistory
 var _blocked: Dictionary[Vector2i, bool] = {}
 var _height_source: Callable
 var _half := 0.0
@@ -64,6 +70,7 @@ var _patches: Dictionary = {}
 ## Free radius (m) of the points of interest that do not keep the usual share of theirs.
 var _clearings: Dictionary = {}
 var _trunks: Dictionary[Vector2, CylinderShape3D] = {}
+var _lanes: WalkLanes
 ## Cells close to the objects of the layout, by distance (`off_objects`).
 var _by_objects: Dictionary[float, Dictionary] = {}
 var _hulls: Dictionary[Mesh, ConvexPolygonShape3D] = {}
@@ -99,8 +106,23 @@ func build(
 	_half = terrain_size / 2.0
 	_fields = layout.data.get("fields", [])
 	_mark_blocked(layout)
+	var base: Dictionary = layout.data.get("scatter_base", {})
+	if base.is_empty():
+		for rule: Dictionary in _rules:
+			_scatter(rule)
+		return
+	# One rejected candidate more would move every plant after it: see ScatterHistory.
+	var cleared := _blocked
+	_layout = ScatterHistory.before(layout, base)
+	_blocked = {}
+	_mark_blocked(_layout)
+	_history = ScatterHistory.new(cleared, _blocked, base.get("objects_later", []), CLEAR_CELL)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
+	_layout = layout
+	_blocked = cleared
+	_history = null
+	_by_objects.clear()
 
 
 ## Number of instances placed by the rule with this id (0 when unknown).
@@ -123,6 +145,7 @@ func is_kept_clear(x: float, z: float) -> bool:
 
 
 func _mark_blocked(layout: StillmereLayout) -> void:
+	_lanes = WalkLanes.new(layout)
 	var paths := layout.paths()
 	for key: String in paths:
 		var pts: Array = paths[key]["pts"]
@@ -245,14 +268,26 @@ func _scatter(rule: Dictionary) -> void:
 			continue
 		if rule.get("afloat", false):
 			h = float_level()
+		if rule.has("seat"):
+			h = _seat(x, z, h, float(rule["seat"]) * scale)
 		h -= float(rule.get("sink", 0.0)) * scale
-		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
+		# `yaw` (degrees, with `yaw_jitter`): all the instances face one way, like trees that a
+		# wind has bent; without it every instance turns at random.
+		var turn := rng.randf() * TAU
+		if rule.has("yaw"):
+			var jitter := float(rule.get("yaw_jitter", 0.0))
+			turn = deg_to_rad(float(rule["yaw"]) + (turn / TAU * 2.0 - 1.0) * jitter)
+		var basis := Basis(Vector3.UP, turn).scaled(Vector3(1, flat, 1) * scale)
 		if rule.has("tilt"):
 			var lean := deg_to_rad(rng.randf_range(0.0, float(rule["tilt"])))
 			basis = basis.rotated(Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU), lean)
+		if rule.get("hug", false):
+			basis = _along_the_ground(x, z) * basis
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
+	if _history != null:
+		_history.drop(rule, transforms, colors)
 	if transforms.is_empty():
 		return
 	var cells := _split(transforms, _cell_side(rule))
@@ -285,6 +320,9 @@ func _scatter(rule: Dictionary) -> void:
 	var material := _material_for(rule)
 	for cell: Vector2i in cells:
 		var part := _add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
+		# A dead tree is a mesh of its own, not a bush: its trunk stops the player all the same.
+		if rule.has("trunk"):
+			_add_trunks(part, _local(cells[cell], transforms, part.position), rule)
 		if shade != null and rule.get("shadow", false):
 			_add_light_shadow(part, shade, _shadow_reach(rule))
 
@@ -425,10 +463,42 @@ func _add_cell(
 	)
 	add_child(instance)
 	if rule.get("solid", false):
-		_add_hulls(instance, mesh, members, transforms)
+		var stopping := _stopping(rule, mesh, members, transforms)
+		if not stopping.is_empty():
+			_add_hulls(instance, mesh, stopping, transforms)
 	if rule.get("outline", false):
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
 	return instance
+
+
+## The transforms of `members`, measured from `origin`.
+static func _local(
+	members: PackedInt32Array, transforms: Array[Transform3D], origin: Vector3
+) -> Array[Transform3D]:
+	var spots: Array[Transform3D] = []
+	for i in members:
+		spots.append(transforms[i].translated(-origin))
+	return spots
+
+
+## The instances of `members` that get a collider. A rule with `solid_from` leaves out the small
+## ones (scale under it) and those that reach into a walk lane: a road is never closed by a stone.
+func _stopping(
+	rule: Dictionary, mesh: Mesh, members: PackedInt32Array, transforms: Array[Transform3D]
+) -> PackedInt32Array:
+	if not rule.has("solid_from"):
+		return members
+	var box := mesh.get_aabb()
+	var half := maxf(box.size.x, box.size.z) * 0.5
+	var kept := PackedInt32Array()
+	for i in members:
+		var size := transforms[i].basis.x.length()
+		var at := transforms[i].origin
+		if size < float(rule["solid_from"]):
+			continue
+		if _lanes.leaves_open(Vector2(at.x, at.z), half * size):
+			kept.append(i)
+	return kept
 
 
 ## The shadow of plants and stones comes from their lighter levels.
@@ -501,6 +571,10 @@ func _add_bushes(
 		var at := transforms[members[i]]
 		if spec.has("lying"):
 			at = _laid(at.origin, at.basis, float(spec["lying"]) * 0.5)
+			# `middle`: how far the middle of the model is from its origin; `sink`: how deep it
+			# lies in the ground. Both in metres at scale 1.
+			at.origin -= at.basis.x * float(spec.get("middle", 0.0))
+			at.origin.y -= float(spec.get("sink", 0.0)) * at.basis.y.length()
 		at.origin -= middle
 		multi.set_instance_transform(i, at)
 		spots.append(at)
@@ -519,7 +593,11 @@ func _add_bushes(
 	var level := int(spec.get("shadow_level", 1))
 	var shade := steps.slice(0, steps.size() - level)
 	shade.append(maxf(THIN_SHADOW, float(shade[-1]) * 1.5 if shade else 0.0))
-	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+	# `shadow`: false for the small plants of a marsh, whose shade nobody misses.
+	if spec.get("shadow", true):
+		_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+	else:
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if spec.has("trunk"):
 		_add_trunks(part, spots, spec)
 	if spec.has("roots"):
@@ -631,6 +709,32 @@ func _laid(at: Vector3, basis: Basis, half: float) -> Transform3D:
 	return Transform3D(frame, (ends[0] + ends[1]) * 0.5)
 
 
+## Height of a trunk `radius` metres wide on uneven ground: the lowest of its foot, so that no
+## side of it hangs in the air.
+func _seat(x: float, z: float, h: float, radius: float) -> float:
+	var low := h
+	for i in SEAT_POINTS:
+		var way := Vector2.from_angle(TAU * i / SEAT_POINTS) * radius
+		var level := float(_height_source.call(x + way.x, z + way.y))
+		if is_finite(level):
+			low = minf(low, level)
+	return low
+
+
+## Shears a flat patch along the slope under it: a mat of moss follows a mound, blades stay up.
+func _along_the_ground(x: float, z: float) -> Basis:
+	var h := float(_height_source.call(x, z))
+	var rise_x := (float(_height_source.call(x + HUG_STEP, z)) - h) / HUG_STEP
+	var rise_z := (float(_height_source.call(x, z + HUG_STEP)) - h) / HUG_STEP
+	if not is_finite(rise_x + rise_z):
+		return Basis.IDENTITY
+	return Basis(
+		Vector3(1.0, clampf(rise_x, -HUG_LIMIT, HUG_LIMIT), 0.0),
+		Vector3.UP,
+		Vector3(0.0, clampf(rise_z, -HUG_LIMIT, HUG_LIMIT), 1.0)
+	)
+
+
 ## Long roots that leave the trees of a cell and cross the ground. `spec`: model (list), each
 ## (roots per tree), from (distance from the axis at scale 1, m), length (m), scale (range, over
 ## the scale of the tree), visible_to (m).
@@ -692,7 +796,8 @@ func _add_trunks(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dic
 			shape.basis = at.basis.orthonormalized()
 			shape.position = at.origin + at.basis.y * radius * 0.74
 		else:
-			var tall := float(spec.get("trunk_height", TRUNK_HEIGHT / size)) * size
+			# The cylinder starts a metre under the ground: a low stump still stands out of it.
+			var tall := float(spec.get("trunk_height", TRUNK_HEIGHT / size)) * size + 1.0
 			shape.shape = _trunk_shape(snappedf(radius * size, TRUNK_STEP), snappedf(tall, 0.1))
 			shape.position = at.origin + Vector3.UP * (tall * 0.5 - 1.0)
 		body.add_child(shape)

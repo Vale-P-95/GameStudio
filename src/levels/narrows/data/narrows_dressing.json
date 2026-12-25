@@ -1,0 +1,1219 @@
+{
+ "source": "design/art/art-direction.md e concept 09 (22/12/2026). Numeri di ambientazione, non di gioco",
+ "seed": 909,
+ "clearings": {
+  "N04": 5,
+  "N09": 7,
+  "N10": 6
+ },
+ "patches": {
+  "metres": 34,
+  "strength": 1.0,
+  "saturation": 1.0,
+  "zone_strength": 0.0,
+  "bare": 0.2,
+  "bare_color": "#A08A5C",
+  "gold": [
+   1.12,
+   1.04,
+   0.8
+  ],
+  "olive": [
+   0.88,
+   1.0,
+   0.82
+  ],
+  "sienna": [
+   1.04,
+   0.96,
+   0.8
+  ]
+ },
+ "ground": {
+  "meadow_color": "#7E9048",
+  "meadow_from_to": [
+   45,
+   120
+  ],
+  "meadow_strength": 0.55,
+  "blend_sharpness": 0.6,
+  "relief": 1.0
+ },
+ "grass_rings": [
+  {
+   "litter": true,
+   "seed": 81,
+   "cell": 5,
+   "reach": 4,
+   "per_cell": 34,
+   "scale": [
+    0.8,
+    1.6
+   ],
+   "kinds": [
+    "pebbles",
+    "leaves",
+    "leaves",
+    "twigs",
+    "pebbles",
+    "leaves",
+    "stones"
+   ],
+   "fade_out": [
+    15,
+    21
+   ],
+   "colours": {
+    "stone": "#8A8C9C",
+    "wood": "#6E523C",
+    "straw": "#C8A85A",
+    "leaf": "#A08048"
+   }
+  },
+  {
+   "seed": 808,
+   "cell": 5,
+   "reach": 3,
+   "per_cell": 66,
+   "scale": [
+    0.7,
+    1.15
+   ],
+   "clump_metres": 8,
+   "kinds": [
+    "dry",
+    "meadow",
+    "moss",
+    "meadow",
+    "ferns_small",
+    "dry",
+    "tall"
+   ],
+   "fade_out": [
+    13,
+    18
+   ],
+   "freshness": 0.55,
+   "sway": 0.12,
+   "colours": {
+    "root": "#3C4020",
+    "body": "#66783C",
+    "tip": "#8E9A52",
+    "fresh": "#587A40",
+    "ear": "#D2C48C"
+   }
+  },
+  {
+   "seed": 808,
+   "cell": 12,
+   "reach": 4,
+   "per_cell": 150,
+   "scale": [
+    0.8,
+    1.25
+   ],
+   "clump_metres": 8,
+   "kinds": [
+    "mid_dry",
+    "mid_meadow",
+    "mid_moss",
+    "mid_meadow",
+    "mid_fern",
+    "mid_tall"
+   ],
+   "fade_in": [
+    12,
+    17
+   ],
+   "fade_out": [
+    42,
+    54
+   ],
+   "freshness": 0.55,
+   "sway": 0.12,
+   "colours": {
+    "root": "#3C4020",
+    "body": "#66783C",
+    "tip": "#8E9A52",
+    "fresh": "#587A40",
+    "ear": "#D2C48C"
+   }
+  },
+  {
+   "seed": 808,
+   "cell": 32,
+   "reach": 4,
+   "per_cell": 320,
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "clump_metres": 10,
+   "kinds": [
+    "far"
+   ],
+   "fade_in": [
+    40,
+    52
+   ],
+   "fade_out": [
+    100,
+    132
+   ],
+   "freshness": 0.5,
+   "sway": 0.12,
+   "colours": {
+    "root": "#3C4020",
+    "body": "#66783C",
+    "tip": "#8E9A52",
+    "fresh": "#587A40",
+    "ear": "#D2C48C"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "id": "lee_pines",
+   "count": 210,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0",
+    "#DCECD8"
+   ],
+   "scale": [
+    0.8,
+    1.7
+   ],
+   "cell": 26,
+   "room": 1.5,
+   "clear": 0,
+   "bush": {
+    "model": [
+     "tree_cedar_a",
+     "tree_cedar_b"
+    ],
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     55,
+     900
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   },
+   "max_slope": 1.1,
+   "area": [
+    44,
+    -250,
+    250,
+    250
+   ],
+   "min_h": 27
+  },
+  {
+   "id": "lee_wide_pines",
+   "count": 90,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0",
+    "#DCECD8"
+   ],
+   "scale": [
+    0.8,
+    1.6
+   ],
+   "cell": 26,
+   "room": 2.0,
+   "clear": 0,
+   "bush": {
+    "model": [
+     "tree_cedar_wide_a",
+     "tree_cedar_wide_b"
+    ],
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     55,
+     900
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   },
+   "max_slope": 1.1,
+   "area": [
+    44,
+    -250,
+    250,
+    250
+   ],
+   "min_h": 27
+  },
+  {
+   "id": "windward_pines",
+   "count": 180,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0",
+    "#DCECD8"
+   ],
+   "scale": [
+    0.8,
+    1.6
+   ],
+   "cell": 26,
+   "room": 1.5,
+   "clear": 0,
+   "bush": {
+    "model": [
+     "tree_cedar_a",
+     "tree_cedar_b"
+    ],
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     55,
+     900
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   },
+   "max_slope": 1.1,
+   "area": [
+    -250,
+    -250,
+    -30,
+    250
+   ],
+   "min_h": 22
+  },
+  {
+   "id": "windward_wide_pines",
+   "count": 80,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0",
+    "#DCECD8"
+   ],
+   "scale": [
+    0.8,
+    1.6
+   ],
+   "cell": 26,
+   "room": 2.0,
+   "clear": 0,
+   "bush": {
+    "model": [
+     "tree_cedar_wide_a",
+     "tree_cedar_wide_b"
+    ],
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     55,
+     900
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   },
+   "max_slope": 1.1,
+   "area": [
+    -250,
+    -250,
+    -30,
+    250
+   ],
+   "min_h": 22
+  },
+  {
+   "id": "lee_saplings",
+   "count": 110,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0",
+    "#DCECD8"
+   ],
+   "scale": [
+    0.4,
+    0.9
+   ],
+   "cell": 26,
+   "room": 0.8,
+   "clear": 0,
+   "bush": {
+    "model": "tree_cedar_young_a",
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     60,
+     260
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   },
+   "max_slope": 1.2,
+   "area": [
+    44,
+    -250,
+    140,
+    250
+   ],
+   "min_h": 22
+  },
+  {
+   "id": "windward_saplings",
+   "count": 90,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0",
+    "#DCECD8"
+   ],
+   "scale": [
+    0.4,
+    0.9
+   ],
+   "cell": 26,
+   "room": 0.8,
+   "clear": 0,
+   "bush": {
+    "model": "tree_cedar_young_a",
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     60,
+     260
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   },
+   "max_slope": 1.2,
+   "area": [
+    -140,
+    -250,
+    -30,
+    250
+   ],
+   "min_h": 18
+  },
+  {
+   "id": "east_cliff_grass",
+   "shape": "tall",
+   "count": 1200,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.6,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#3E4224",
+     "body": "#707C3C",
+     "tip": "#96985A",
+     "fresh": "#5E7C3C",
+     "ear": "#C8BA7C"
+    },
+    "freshness": 0.3,
+    "sway": 0.2,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_tall",
+   "far_from": 16,
+   "near": {
+    "line": "east_cliff",
+    "from": 0.3,
+    "to": 5.0
+   }
+  },
+  {
+   "id": "east_cliff_ferns",
+   "shape": "fern",
+   "count": 400,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.5,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#243A20",
+     "body": "#4C6E34",
+     "tip": "#7C9248",
+     "fresh": "#4A7440",
+     "ear": "#98A456"
+    },
+    "freshness": 0.45,
+    "sway": 0.06,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_fern",
+   "far_from": 14,
+   "near": {
+    "line": "east_cliff",
+    "from": 0.3,
+    "to": 4.0
+   }
+  },
+  {
+   "id": "east_cliff_stones",
+   "shape": "rock",
+   "count": 440,
+   "avoid_paths": true,
+   "max_slope": 1.8,
+   "colors": [
+    "#FFFFFF",
+    "#E6E8F4"
+   ],
+   "scale": [
+    0.08,
+    0.5
+   ],
+   "cell": 32,
+   "visible_to": 90,
+   "shadow": true,
+   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
+   "stone": {
+    "stone": "#9A8C82",
+    "deep": "#4A3E44",
+    "lichen": "#8C9C40",
+    "dust": "#B49A70"
+   },
+   "far_meshes": [
+    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
+   ],
+   "far_from": [
+    14
+   ],
+   "near": {
+    "line": "east_cliff",
+    "from": 0.5,
+    "to": 9.0
+   }
+  },
+  {
+   "id": "east_cliff_flowers",
+   "shape": "daisy",
+   "count": 140,
+   "avoid_paths": true,
+   "max_slope": 1.0,
+   "colors": [
+    "#FFFFFF"
+   ],
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "cell": 40,
+   "visible_to": 70,
+   "grass": {
+    "colours": {
+     "root": "#2C3C20",
+     "body": "#566A38",
+     "tip": "#94944E",
+     "fresh": "#4E6E44",
+     "ear": "#FFFDF0"
+    },
+    "freshness": 0.5,
+    "sway": 0.12,
+    "thins_out": 0.0
+   },
+   "near": {
+    "line": "east_cliff",
+    "from": 0.5,
+    "to": 6.0
+   }
+  },
+  {
+   "id": "west_cliff_grass",
+   "shape": "tall",
+   "count": 1200,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.6,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#3E4224",
+     "body": "#707C3C",
+     "tip": "#96985A",
+     "fresh": "#5E7C3C",
+     "ear": "#C8BA7C"
+    },
+    "freshness": 0.3,
+    "sway": 0.2,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_tall",
+   "far_from": 16,
+   "near": {
+    "line": "west_cliff",
+    "from": 0.3,
+    "to": 5.0
+   }
+  },
+  {
+   "id": "west_cliff_ferns",
+   "shape": "fern",
+   "count": 400,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.5,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#243A20",
+     "body": "#4C6E34",
+     "tip": "#7C9248",
+     "fresh": "#4A7440",
+     "ear": "#98A456"
+    },
+    "freshness": 0.45,
+    "sway": 0.06,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_fern",
+   "far_from": 14,
+   "near": {
+    "line": "west_cliff",
+    "from": 0.3,
+    "to": 4.0
+   }
+  },
+  {
+   "id": "west_cliff_stones",
+   "shape": "rock",
+   "count": 440,
+   "avoid_paths": true,
+   "max_slope": 1.8,
+   "colors": [
+    "#FFFFFF",
+    "#E6E8F4"
+   ],
+   "scale": [
+    0.08,
+    0.5
+   ],
+   "cell": 32,
+   "visible_to": 90,
+   "shadow": true,
+   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
+   "stone": {
+    "stone": "#9A8C82",
+    "deep": "#4A3E44",
+    "lichen": "#8C9C40",
+    "dust": "#B49A70"
+   },
+   "far_meshes": [
+    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
+   ],
+   "far_from": [
+    14
+   ],
+   "near": {
+    "line": "west_cliff",
+    "from": 0.5,
+    "to": 9.0
+   }
+  },
+  {
+   "id": "west_cliff_flowers",
+   "shape": "daisy",
+   "count": 140,
+   "avoid_paths": true,
+   "max_slope": 1.0,
+   "colors": [
+    "#FFFFFF"
+   ],
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "cell": 40,
+   "visible_to": 70,
+   "grass": {
+    "colours": {
+     "root": "#2C3C20",
+     "body": "#566A38",
+     "tip": "#94944E",
+     "fresh": "#4E6E44",
+     "ear": "#FFFDF0"
+    },
+    "freshness": 0.5,
+    "sway": 0.12,
+    "thins_out": 0.0
+   },
+   "near": {
+    "line": "west_cliff",
+    "from": 0.5,
+    "to": 6.0
+   }
+  },
+  {
+   "id": "east_shingle",
+   "shape": "rock",
+   "count": 580,
+   "avoid_paths": false,
+   "max_slope": 1.8,
+   "colors": [
+    "#FFFFFF",
+    "#E6E8F4"
+   ],
+   "scale": [
+    0.05,
+    0.3
+   ],
+   "cell": 32,
+   "visible_to": 90,
+   "shadow": true,
+   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
+   "stone": {
+    "stone": "#A8988A",
+    "deep": "#4C4450",
+    "lichen": "#6E8C6A",
+    "dust": "#C8AC80"
+   },
+   "far_meshes": [
+    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
+   ],
+   "far_from": [
+    14
+   ],
+   "near": {
+    "line": "east",
+    "from": 0.0,
+    "to": 9.0
+   }
+  },
+  {
+   "id": "east_seaweed",
+   "shape": "moss",
+   "count": 650,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.5,
+    1.1
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#2A2E1C",
+     "body": "#4E5A2A",
+     "tip": "#7E7A38",
+     "fresh": "#46663A",
+     "ear": "#8A7A40"
+    },
+    "freshness": 0.4,
+    "sway": 0.02,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_moss",
+   "far_from": 16,
+   "near": {
+    "line": "east",
+    "from": 0.2,
+    "to": 13.0
+   }
+  },
+  {
+   "id": "west_shingle",
+   "shape": "rock",
+   "count": 580,
+   "avoid_paths": false,
+   "max_slope": 1.8,
+   "colors": [
+    "#FFFFFF",
+    "#E6E8F4"
+   ],
+   "scale": [
+    0.05,
+    0.3
+   ],
+   "cell": 32,
+   "visible_to": 90,
+   "shadow": true,
+   "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb",
+   "stone": {
+    "stone": "#A8988A",
+    "deep": "#4C4450",
+    "lichen": "#6E8C6A",
+    "dust": "#C8AC80"
+   },
+   "far_meshes": [
+    "res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"
+   ],
+   "far_from": [
+    14
+   ],
+   "near": {
+    "line": "west",
+    "from": 0.0,
+    "to": 9.0
+   }
+  },
+  {
+   "id": "west_seaweed",
+   "shape": "moss",
+   "count": 650,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.5,
+    1.1
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#2A2E1C",
+     "body": "#4E5A2A",
+     "tip": "#7E7A38",
+     "fresh": "#46663A",
+     "ear": "#8A7A40"
+    },
+    "freshness": 0.4,
+    "sway": 0.02,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_moss",
+   "far_from": 16,
+   "near": {
+    "line": "west",
+    "from": 0.2,
+    "to": 13.0
+   }
+  },
+  {
+   "id": "east_terrace_grass",
+   "shape": "tall",
+   "count": 750,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.6,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#3E4224",
+     "body": "#707C3C",
+     "tip": "#96985A",
+     "fresh": "#5E7C3C",
+     "ear": "#C8BA7C"
+    },
+    "freshness": 0.3,
+    "sway": 0.2,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_tall",
+   "far_from": 16,
+   "area": [
+    40,
+    -46,
+    80,
+    46
+   ],
+   "min_h": 12.8
+  },
+  {
+   "id": "east_terrace_ferns",
+   "shape": "fern",
+   "count": 260,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.5,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#243A20",
+     "body": "#4C6E34",
+     "tip": "#7C9248",
+     "fresh": "#4A7440",
+     "ear": "#98A456"
+    },
+    "freshness": 0.45,
+    "sway": 0.06,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_fern",
+   "far_from": 14,
+   "area": [
+    40,
+    -46,
+    80,
+    46
+   ],
+   "min_h": 12.8
+  },
+  {
+   "id": "east_terrace_flowers",
+   "shape": "daisy",
+   "count": 90,
+   "avoid_paths": true,
+   "max_slope": 1.0,
+   "colors": [
+    "#FFFFFF"
+   ],
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "cell": 40,
+   "visible_to": 70,
+   "grass": {
+    "colours": {
+     "root": "#2C3C20",
+     "body": "#566A38",
+     "tip": "#94944E",
+     "fresh": "#4E6E44",
+     "ear": "#FFFDF0"
+    },
+    "freshness": 0.5,
+    "sway": 0.12,
+    "thins_out": 0.0
+   },
+   "area": [
+    40,
+    -46,
+    80,
+    46
+   ],
+   "min_h": 12.8
+  },
+  {
+   "id": "east_terrace_shrubs",
+   "count": 70,
+   "max_slope": 1.3,
+   "avoid_paths": true,
+   "colors": [
+    "#D8D890",
+    "#C8D898",
+    "#E0CC98"
+   ],
+   "scale": [
+    0.5,
+    1.15
+   ],
+   "cell": 20,
+   "room": 0.8,
+   "area": [
+    40,
+    -46,
+    80,
+    46
+   ],
+   "min_h": 12.8,
+   "bush": {
+    "model": "tree_bush_b",
+    "atlas": "shrub",
+    "lod_ends": [
+     22,
+     62,
+     220
+    ]
+   }
+  },
+  {
+   "id": "east_terrace_pines",
+   "count": 26,
+   "max_slope": 1.3,
+   "avoid_paths": true,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0"
+   ],
+   "scale": [
+    0.45,
+    1.0
+   ],
+   "cell": 26,
+   "room": 1.2,
+   "area": [
+    40,
+    -46,
+    80,
+    46
+   ],
+   "min_h": 14.5,
+   "bush": {
+    "model": "tree_cedar_young_a",
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     60,
+     260
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   }
+  },
+  {
+   "id": "west_terrace_grass",
+   "shape": "tall",
+   "count": 750,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.6,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#3E4224",
+     "body": "#707C3C",
+     "tip": "#96985A",
+     "fresh": "#5E7C3C",
+     "ear": "#C8BA7C"
+    },
+    "freshness": 0.3,
+    "sway": 0.2,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_tall",
+   "far_from": 16,
+   "area": [
+    -92,
+    -10,
+    -58,
+    50
+   ],
+   "min_h": 12.8
+  },
+  {
+   "id": "west_terrace_ferns",
+   "shape": "fern",
+   "count": 260,
+   "avoid_paths": true,
+   "max_slope": 1.6,
+   "colors": [
+    "#FFFFFF",
+    "#EEF6DC"
+   ],
+   "scale": [
+    0.5,
+    1.2
+   ],
+   "cell": 30,
+   "visible_to": 80,
+   "grass": {
+    "colours": {
+     "root": "#243A20",
+     "body": "#4C6E34",
+     "tip": "#7C9248",
+     "fresh": "#4A7440",
+     "ear": "#98A456"
+    },
+    "freshness": 0.45,
+    "sway": 0.06,
+    "thins_out": 0.0
+   },
+   "far_shape": "mid_fern",
+   "far_from": 14,
+   "area": [
+    -92,
+    -10,
+    -58,
+    50
+   ],
+   "min_h": 12.8
+  },
+  {
+   "id": "west_terrace_flowers",
+   "shape": "daisy",
+   "count": 90,
+   "avoid_paths": true,
+   "max_slope": 1.0,
+   "colors": [
+    "#FFFFFF"
+   ],
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "cell": 40,
+   "visible_to": 70,
+   "grass": {
+    "colours": {
+     "root": "#2C3C20",
+     "body": "#566A38",
+     "tip": "#94944E",
+     "fresh": "#4E6E44",
+     "ear": "#FFFDF0"
+    },
+    "freshness": 0.5,
+    "sway": 0.12,
+    "thins_out": 0.0
+   },
+   "area": [
+    -92,
+    -10,
+    -58,
+    50
+   ],
+   "min_h": 12.8
+  },
+  {
+   "id": "west_terrace_shrubs",
+   "count": 70,
+   "max_slope": 1.3,
+   "avoid_paths": true,
+   "colors": [
+    "#D8D890",
+    "#C8D898",
+    "#E0CC98"
+   ],
+   "scale": [
+    0.5,
+    1.15
+   ],
+   "cell": 20,
+   "room": 0.8,
+   "area": [
+    -92,
+    -10,
+    -58,
+    50
+   ],
+   "min_h": 12.8,
+   "bush": {
+    "model": "tree_bush_b",
+    "atlas": "shrub",
+    "lod_ends": [
+     22,
+     62,
+     220
+    ]
+   }
+  },
+  {
+   "id": "west_terrace_pines",
+   "count": 26,
+   "max_slope": 1.3,
+   "avoid_paths": true,
+   "colors": [
+    "#F4F6D0",
+    "#E6F2D4",
+    "#FFF4D0"
+   ],
+   "scale": [
+    0.45,
+    1.0
+   ],
+   "cell": 26,
+   "room": 1.2,
+   "area": [
+    -92,
+    -10,
+    -58,
+    50
+   ],
+   "min_h": 14.5,
+   "bush": {
+    "model": "tree_cedar_young_a",
+    "atlas": "cedar",
+    "lod_ends": [
+     20,
+     60,
+     260
+    ],
+    "trunk": 0.4,
+    "shadow_level": 2
+   }
+  },
+    {"id": "flats_pebbles", "shape": "rock", "count": 1250, "avoid_paths": false, "max_slope": 0.8, "colors": ["#FFFFFF", "#E6E8F4"], "scale": [0.05, 0.2], "cell": 24, "visible_to": 60, "shadow": false, "mesh": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A8988A", "deep": "#4C4450", "lichen": "#6E8C6A", "dust": "#C8AC80"}, "far_meshes": ["res://assets/art/3d/environments/rocks/rock_field_a_LOD1.glb"], "far_from": [14], "area": [-60, -60, 40, 110], "min_h": 10.04, "max_h": 10.9},
+    {"id": "flats_tufts", "shape": "tall", "count": 750, "avoid_paths": true, "max_slope": 0.8, "colors": ["#FFFFFF", "#EEF6DC"], "scale": [0.45, 0.85], "cell": 30, "visible_to": 115, "grass": {"colours": {"root": "#4A3A22", "body": "#7E7632", "tip": "#C0A452", "fresh": "#5E7A3A", "ear": "#B89A5A"}, "freshness": 0.45, "sway": 0.03, "thins_out": 0.0}, "far_shape": "mid_tall", "far_from": 16, "area": [-60, -60, 40, 110], "min_h": 10.16, "max_h": 10.9},
+    {"id": "flats_weed", "shape": "moss", "count": 550, "avoid_paths": true, "max_slope": 0.8, "colors": ["#FFFFFF", "#EEF6DC"], "scale": [0.35, 0.9], "cell": 30, "visible_to": 65, "grass": {"colours": {"root": "#2A2E1C", "body": "#4E5A2A", "tip": "#7E7A38", "fresh": "#46663A", "ear": "#8A7A40"}, "freshness": 0.4, "sway": 0.02, "thins_out": 0.0}, "far_shape": "mid_moss", "far_from": 16, "area": [-60, -60, 40, 110], "min_h": 10.0, "max_h": 10.55},
+    {"id": "road_sailleaves", "count": 7, "near": {"line": "paths", "from": 7, "to": 18}, "min_h": 10.8, "max_slope": 0.5, "room": 4.0, "clear": 2.5, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.85, 1.15], "cell": 48, "bush": {"model": "tree_sailleaf_a", "atlas": "narrows_flora", "lod_ends": [24, 70, 600], "trunk": 0.4}},
+    {"id": "cape_sailleaves", "count": 8, "min_h": 24, "max_slope": 0.6, "area": [-140, -200, 140, 160], "room": 5.0, "clear": 3.0, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.85, 1.2], "cell": 48, "bush": {"model": "tree_sailleaf_a", "atlas": "narrows_flora", "lod_ends": [24, 70, 600], "trunk": 0.4}},
+    {"id": "silverblooms", "count": 150, "min_h": 12.5, "max_h": 45, "min_slope": 0.15, "max_slope": 1.1, "area": [-130, -200, 130, 180], "room": 1.1, "clear": 0.8, "clusters": {"count": 55, "radius": 4.5}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.05], "cell": 32, "bush": {"model": "tree_silverbloom_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160], "shadow": false}},
+    {"id": "road_silverblooms", "count": 30, "near": {"line": "paths", "from": 3.5, "to": 8}, "min_h": 11.0, "max_slope": 0.9, "room": 1.1, "clear": 0.6, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.0], "cell": 32, "bush": {"model": "tree_silverbloom_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160], "shadow": false}},
+    {"id": "east_thrift", "count": 170, "near": {"line": "east_cliff", "from": 2, "to": 26}, "min_h": 22, "max_slope": 0.9, "clusters": {"count": 45, "radius": 3.5}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.15], "cell": 32, "bush": {"model": "tree_thrift_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "west_thrift", "count": 170, "near": {"line": "west_cliff", "from": 2, "to": 26}, "min_h": 22, "max_slope": 0.9, "clusters": {"count": 45, "radius": 3.5}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.15], "cell": 32, "bush": {"model": "tree_thrift_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "road_thrift", "count": 60, "near": {"line": "paths", "from": 2.4, "to": 5.5}, "min_h": 24, "max_slope": 0.9, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.55, 0.95], "cell": 32, "bush": {"model": "tree_thrift_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "east_stonecrop", "count": 100, "near": {"line": "east_cliff", "from": 0.2, "to": 7}, "min_h": 10.4, "max_slope": 1.5, "clusters": {"count": 36, "radius": 2.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.55, 1.1], "cell": 32, "bush": {"model": "tree_stonecrop_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "west_stonecrop", "count": 100, "near": {"line": "west_cliff", "from": 0.2, "to": 7}, "min_h": 10.4, "max_slope": 1.5, "clusters": {"count": 36, "radius": 2.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.55, 1.1], "cell": 32, "bush": {"model": "tree_stonecrop_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "road_stonecrop", "count": 50, "near": {"line": "paths", "from": 2.0, "to": 4.5}, "min_h": 10.6, "max_slope": 1.2, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.45, 0.85], "cell": 32, "bush": {"model": "tree_stonecrop_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "east_seaholly", "count": 90, "near": {"line": "east", "from": 1, "to": 16, "side": 1}, "min_h": 10.25, "max_h": 12.5, "max_slope": 0.8, "clusters": {"count": 34, "radius": 3.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.05], "cell": 32, "bush": {"model": "tree_seaholly_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "west_seaholly", "count": 90, "near": {"line": "west", "from": 1, "to": 16, "side": -1}, "min_h": 10.25, "max_h": 12.5, "max_slope": 0.8, "clusters": {"count": 34, "radius": 3.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.05], "cell": 32, "bush": {"model": "tree_seaholly_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "flats_glasswort", "count": 260, "area": [-60, -60, 40, 110], "min_h": 10.06, "max_h": 10.6, "max_slope": 0.6, "clusters": {"count": 70, "radius": 3.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.15], "cell": 32, "bush": {"model": "tree_glasswort_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 100], "shadow": false}},
+    {"id": "east_plumegrass", "count": 80, "near": {"line": "east", "from": 5, "to": 24, "side": 1}, "min_h": 10.5, "max_h": 14, "max_slope": 0.8, "clusters": {"count": 28, "radius": 3.5}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.65, 1.1], "cell": 32, "bush": {"model": "tree_plumegrass_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 110], "shadow": false}},
+    {"id": "west_plumegrass", "count": 80, "near": {"line": "west", "from": 5, "to": 24, "side": -1}, "min_h": 10.5, "max_h": 14, "max_slope": 0.8, "clusters": {"count": 28, "radius": 3.5}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.65, 1.1], "cell": 32, "bush": {"model": "tree_plumegrass_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 110], "shadow": false}},
+    {"id": "road_plumegrass", "count": 60, "near": {"line": "paths", "from": 3.0, "to": 7}, "min_h": 10.4, "max_h": 20, "max_slope": 0.8, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.55, 0.95], "cell": 32, "bush": {"model": "tree_plumegrass_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 110], "shadow": false}},
+    {"id": "east_bladderwrack", "count": 170, "near": {"line": "east", "from": 0, "to": 10}, "min_h": 9.6, "max_h": 10.3, "max_slope": 1.2, "clusters": {"count": 55, "radius": 2.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.7, 1.3], "cell": 32, "bush": {"model": "tree_bladderwrack_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 80], "shadow": false}},
+    {"id": "west_bladderwrack", "count": 170, "near": {"line": "west", "from": 0, "to": 10}, "min_h": 9.6, "max_h": 10.3, "max_slope": 1.2, "clusters": {"count": 55, "radius": 2.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.7, 1.3], "cell": 32, "bush": {"model": "tree_bladderwrack_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 80], "shadow": false}},
+    {"id": "reef_bladderwrack", "count": 60, "area": [-78, 92, -42, 132], "avoid_paths": false, "min_h": 9.4, "max_h": 10.5, "max_slope": 1.5, "clusters": {"count": 18, "radius": 2.5}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.7, 1.3], "cell": 32, "bush": {"model": "tree_bladderwrack_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 80], "shadow": false}},
+    {"id": "east_ribbonweed", "count": 130, "near": {"line": "east", "from": 0, "to": 14}, "min_h": 9.3, "max_h": 9.85, "max_slope": 0.8, "yaw": 90, "yaw_jitter": 18, "clusters": {"count": 40, "radius": 3.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.05], "cell": 32, "bush": {"model": "tree_ribbonweed_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 80], "shadow": false}},
+    {"id": "west_ribbonweed", "count": 130, "near": {"line": "west", "from": 0, "to": 14}, "min_h": 9.3, "max_h": 9.85, "max_slope": 0.8, "yaw": 90, "yaw_jitter": 18, "clusters": {"count": 40, "radius": 3.0}, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.6, 1.05], "cell": 32, "bush": {"model": "tree_ribbonweed_a", "atlas": "narrows_flora", "lod_ends": [15, 34, 80], "shadow": false}},
+    {"id": "trumpetvine_1", "count": 1, "area": [56.98, -7.52, 57.02, -7.48], "avoid_paths": false, "max_slope": 20, "yaw": -90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
+    {"id": "trumpetvine_2", "count": 1, "area": [72.03, -36.02, 72.07, -35.98], "avoid_paths": false, "max_slope": 20, "yaw": -90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
+    {"id": "trumpetvine_3", "count": 1, "area": [73.98, -24.52, 74.02, -24.48], "avoid_paths": false, "max_slope": 20, "yaw": -90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
+    {"id": "trumpetvine_4", "count": 1, "area": [-72.32, 11.48, -72.28, 11.52], "avoid_paths": false, "max_slope": 20, "yaw": 90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
+    {"id": "trumpetvine_5", "count": 1, "area": [-72.07, 2.48, -72.03, 2.52], "avoid_paths": false, "max_slope": 20, "yaw": 90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
+    {"id": "trumpetvine_6", "count": 1, "area": [-85.07, 12.48, -85.03, 12.52], "avoid_paths": false, "max_slope": 20, "yaw": 90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}},
+    {"id": "trumpetvine_7", "count": 1, "area": [34.029999999999994, -59.02, 34.07, -58.98], "avoid_paths": false, "max_slope": 20, "yaw": -90, "colors": ["#FFFFFF", "#F2F4E8", "#FFF6E0"], "scale": [0.95, 1.1], "cell": 24, "bush": {"model": "tree_trumpetvine_a", "atlas": "narrows_flora", "lod_ends": [18, 45, 160]}}
+  ]
+}

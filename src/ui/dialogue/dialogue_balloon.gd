@@ -16,6 +16,7 @@ const PORTRAITS := "res://assets/ui/portraits/%s.png"
 const SHEET := Vector2(1350, 265)
 const _BOTTOM_GAP := 30.0
 const _TEXT_WIDTH := 940.0
+const _RISE_TIME := 0.25
 
 ## 1.0, 1.25 or 1.5 (UiKit.TEXT_SCALES); the sheet grows with it.
 var text_scale := 1.0
@@ -32,9 +33,12 @@ var _portrait: Control
 var _picture: TextureRect
 var _initial: Label
 var _quill: TextureRect
+var _next_key: Label
 var _answers: VBoxContainer
 var _pointer: TextureRect
 var _stage: Control
+## Mouse mode to give back once the answers are gone, -1 while untouched.
+var _mouse_before := -1
 
 
 ## Adds a balloon to `parent` and starts `resource` at `cue`.
@@ -60,8 +64,17 @@ func _ready() -> void:
 func start(resource: DialogueResource, cue: String, states: Array = []) -> void:
 	_resource = resource
 	_states = states
+	_clear_the_view()
 	_stage.hide()
 	await _go(cue)
+
+
+## The HUD steps aside while people talk, and comes back with the balloon gone.
+func _clear_the_view() -> void:
+	for hud: CanvasLayer in get_tree().get_nodes_in_group(Hud.GROUP):
+		if hud.visible:
+			hud.hide()
+			tree_exiting.connect(hud.show)
 
 
 ## Text of the line on screen, "" between lines. For tests.
@@ -110,10 +123,26 @@ func advance() -> void:
 func _process(_delta: float) -> void:
 	if _line != null:
 		_quill.visible = not _text.is_typing and _line.responses.is_empty()
+		_next_key.text = HintData.key_label(&"ui_accept")
 		if _answers.visible == _text.is_typing:
 			_answers.visible = not _text.is_typing
 			_focus_first_answer()
+	_show_mouse(_line != null and _answers.visible and not answers().is_empty())
 	_mark_choice()
+
+
+func _exit_tree() -> void:
+	_show_mouse(false)
+
+
+## The pointer is there while there is something to click.
+func _show_mouse(on: bool) -> void:
+	if on and _mouse_before < 0:
+		_mouse_before = Input.mouse_mode
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif not on and _mouse_before >= 0:
+		Input.mouse_mode = _mouse_before as Input.MouseMode
+		_mouse_before = -1
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -133,6 +162,10 @@ func _go(id: String) -> void:
 	_line = null
 	var next: DialogueLine = await _resource.get_next_dialogue_line(id, _states)
 	if next == null:
+		# The press that closed the box must not also make Wren jump.
+		_stage.hide()
+		for i in 2:
+			await get_tree().physics_frame
 		finished.emit()
 		queue_free()
 		return
@@ -141,7 +174,9 @@ func _go(id: String) -> void:
 
 
 func _show_line() -> void:
-	_stage.show()
+	if not _stage.visible:
+		_stage.show()
+		_rise()
 	UiSounds.play(self, "ui_dialogue")
 	var spoken := not _line.character.is_empty()
 	_ribbon.visible = spoken
@@ -157,6 +192,19 @@ func _show_line() -> void:
 	_fit_sheet()
 	_text.type_out()
 	line_shown.emit(_line.character)
+
+
+## The box comes up from below as a conversation opens.
+func _rise() -> void:
+	var tween := create_tween().set_parallel()
+	_stage.modulate.a = 0.0
+	tween.tween_property(_stage, "modulate:a", 1.0, _RISE_TIME)
+	if GameSession.accessibility.reduce_camera_motion:
+		return
+	_stage.offset_transform_enabled = true
+	_stage.offset_transform_position = Vector2(0.0, UiKit.px(40))
+	var rise := tween.tween_property(_stage, "offset_transform_position", Vector2.ZERO, _RISE_TIME)
+	rise.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 func _show_portrait(character: String) -> void:
@@ -269,6 +317,12 @@ func _build() -> void:
 	_quill.offset_right = -UiKit.px(28)
 	_quill.offset_bottom = 0.0
 	_body.add_child(_quill)
+	_next_key = UiKit.label("", 24, null, UiKit.INK_SOFT)
+	_next_key.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_next_key.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_next_key.offset_right = -UiKit.px(16)
+	_next_key.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_quill.add_child(_next_key)
 	_portrait = _art("portrait_ring", Vector2(270, 285))
 	_stage.add_child(_portrait)
 	_picture = TextureRect.new()

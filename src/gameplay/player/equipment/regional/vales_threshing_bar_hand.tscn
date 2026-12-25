@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_vales_threshing_bar.glb" id="1_model"]
+[ext_resource type="Script" path="res://src/gameplay/player/equipment/sling_swing.gd" id="2_swing"]
+
+[node name="Swing" type="Node3D"]
+script = ExtResource("2_swing")
+stiffness = 0.12
+drag = 0.06
+weight = 1.2
+pouch_length = 0.25
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

@@ -11,6 +11,7 @@ signal scene_triggered(scene_id: String)
 ## The player rested at a rest point and the light moved on to `preset_name`.
 signal rested(poi_id: String, preset_name: String)
 
+const GroundHeight := preload("res://src/levels/ground_height.gd")
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
@@ -104,7 +105,13 @@ const BOARDWALK_LIFT := 0.35
 ## can halve it: under the crowns the shadows are soft anyway.
 @export var shadow_map_size: int = 4096
 ## Softness of the shadow edges: a finer one costs more where shadows fill the view.
-@export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+@export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+## Softness of the edge of the sun's shadow. MEDIUM reads 8 points in a circle 2 wide, HIGH reads
+## 16 in one 3 wide: 2.4 here gives the edge that HIGH had with 1.6, for half the readings.
+@export var sun_shadow_blur := 2.4
+## The grass parts where Wren and the creatures walk and rises again (MeadowSteps). Off until it
+## is measured on the reference PC.
+@export var grass_feels_steps := false
 ## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
 @export var shadow_distance: float = 190.0
 ## Light preset file of this land.
@@ -128,6 +135,11 @@ var dressing: LandDressing
 var ground := LandGround.new()
 ## Tint of the bare stone of the buildings (see KitSurface.set_stone_tint).
 var stone_tint := Vector3.ONE
+## Atlas that dresses all the kit pieces here (see KitSurface.set_place_atlas).
+var kit_atlas := ""
+## Weather painted on the kit pieces here (see KitSurface.set_weather): masonry grime, frost.
+var kit_grime := 0.0
+var kit_frost := 0.0
 
 ## Gathering points, pick-ups, the rest key and the bench (D-057).
 var field: FieldInteraction
@@ -146,14 +158,22 @@ func _ready() -> void:
 	if layout == null:
 		push_error("Stillmere: layout not found at %s" % layout_path)
 		return
+	_prepare_layout()
 	arena_state = StillmereArenaState.new()
 	arena_state.name = "ArenaState"
 	arena_state.inkwell_changed.connect(_on_inkwell_changed)
 	add_child(arena_state)
 	KitSurface.set_stone_tint(stone_tint)
+	# The marsh has its own walls, stones and reed roofs; the lands built on this one keep theirs.
+	if kit_atlas == "" and get_script() == StillmereWorld:
+		kit_atlas = "stillmere"
+	KitSurface.set_place_atlas(kit_atlas)
+	KitSurface.set_weather(kit_grime, kit_frost)
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
+	# On the layer of the water, which only Wren adds to her mask.
+	add_child(EdgeWalls.new(layout.terrain_size(), LAYER_SWIM))
 	if layout.has_water():
 		_build_water()
 	_build_paths()
@@ -161,6 +181,11 @@ func _ready() -> void:
 	_build_level_content()
 	_build_triggers()
 	_build_rest_points()
+	# No fern takes root where the weapons of the land wait.
+	layout.data["trodden"] = (
+		layout.data.get("trodden", [])
+		+ WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
+	)
 	if dressing_path != "":
 		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
@@ -170,6 +195,16 @@ func _ready() -> void:
 	add_child(DrawDistance.new())
 	if with_player:
 		_spawn_player()
+	if grass_feels_steps and not ground.grass.is_empty():
+		var steps := MeadowSteps.new()
+		steps.name = "MeadowSteps"
+		add_child(steps)
+		steps.setup(ground.grass, player)
+
+
+func _exit_tree() -> void:
+	KitSurface.set_place_atlas("")
+	KitSurface.set_weather(0.0, 0.0)
 
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.
@@ -201,8 +236,11 @@ func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
+	LandSpot.add_marsh(self, height_at, layout.water_level())
 	# The pier too stands on bare mud, or tall grass comes up between its planks.
-	for line: Array in StillmereLevels.deck_lines(levels_path):
+	for line: Array in (
+		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
+	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
 	# The tongue of mud out to the Whisper Reeds, where the kelpie grazes.
 	ground.paint_line(KelpieScenes.TONGUE, 1.4, 1.6, LAYER_BANK)
@@ -212,6 +250,8 @@ func _build_level_content() -> void:
 		StillmereLevels.footprints(levels_path)
 		+ HodagTraces.footprints()
 		+ FairyRing.footprints()
+		+ LittleFolkMarket.footprints()
+		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 		+ KelpieScenes.footprints()
 	)
@@ -232,7 +272,7 @@ func apply_quality(high: bool) -> void:
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		shadow_filter if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	)
-	sun.shadow_blur = 1.6 if high else 1.0
+	sun.shadow_blur = sun_shadow_blur if high else 1.0
 	var viewport := get_viewport()
 	viewport.msaa_3d = Viewport.MSAA_2X if high else Viewport.MSAA_DISABLED
 	viewport.anisotropic_filtering_level = (
@@ -273,10 +313,16 @@ func _physics_process(_delta: float) -> void:
 		return
 	# Measured from Wren's feet: on a pier over the lake she is dry.
 	var at := player.global_position
-	var depth := layout.water_level() - maxf(at.y, height_at(at.x, at.z))
+	# Rooms sit far under the land (InteriorVisits): no water there, whatever lies above.
+	var depth := -1.0 if is_indoors() else layout.water_level() - maxf(at.y, height_at(at.x, at.z))
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 	player.set("water_surface_y", layout.water_level() if depth > 0.0 else NAN)
+
+
+## True while Wren is in one of the rooms behind a door.
+func is_indoors() -> bool:
+	return visits != null and visits.current_room != InteriorRoom.OUTSIDE
 
 
 ## Height of the lake over a world position, NAN where the ground is dry.
@@ -285,9 +331,19 @@ func lake_surface_at(at: Vector3) -> float:
 	return level if level > height_at(at.x, at.z) else NAN
 
 
+## A land may add to the loaded layout before anything is built from it.
+func _prepare_layout() -> void:
+	pass
+
+
+## A land may dig or level its heightmap before the terrain takes it.
+func _shape_terrain(_heights: Image) -> void:
+	pass
+
+
 ## Terrain height at a world position, from Terrain3D.
 func height_at(x: float, z: float) -> float:
-	return terrain.data.get_height(Vector3(x, 0.0, z))
+	return GroundHeight.at(terrain, x, z)
 
 
 func _build_environment() -> void:
@@ -353,6 +409,8 @@ func _build_terrain() -> void:
 	)
 	var rules := LandDressing.load_rules(dressing_path)
 	MarshPools.carve(image, layout, rules.get("pools", {}))
+	MarshPools.round_off(image, layout)
+	_shape_terrain(image)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
 	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.

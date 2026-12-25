@@ -4,6 +4,8 @@
 shader_type spatial;
 render_mode cull_front, shadows_disabled;
 
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
 uniform vec3 ink : source_color = vec3(0.486, 0.353, 0.259);
 // Metres: near the camera, growth per metre, ceiling.
 uniform float width : hint_range(0.0, 0.05) = 0.002;
@@ -14,10 +16,13 @@ uniform vec2 fade_out = vec2(12.0, 30.0);
 uniform float setback = 0.015;
 
 void vertex() {
+	float shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	VERTEX *= shown;
 	float dist = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	float w = min(width + dist * distance_gain, max_width);
 	w *= 1.0 - smoothstep(fade_out.x, fade_out.y, dist);
 	w *= 1.0 + 0.35 * sin(dot(VERTEX, vec3(7.1, 11.3, 5.7)));
+	w *= shown;
 	// The width is in metres of the world: a piece placed at twice its size keeps the same line.
 	VERTEX += NORMAL * w / max(length(MODEL_MATRIX[1].xyz), 0.001);
 	vec3 view = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;

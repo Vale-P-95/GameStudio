@@ -189,7 +189,7 @@ def dati(p='/home/user/GameStudio/src/resources/villagers/villagers.json'):
         F[n]=d
     F['pim']['height']=1.25; F['farm_girl']['height']=round(F['farm_girl']['height']-.09,3)      # testa ridotta
     for n,(da,*_) in CAMBI.items(): F[n]=dict(F[da],model=da)
-    json.dump(dict(settings=dict(blend_time=.25,roughness=.85,specular=.3,lod_distances=[0,14,32,0],outline=dict(color='#4a3021',width=.0022,distance_gain=.0003,max_width=.006,head_factor=.32)),figures=F),open(p,'w'),indent='\t'); print('dati scritti',len(F))
+    json.dump(dict(settings=dict(blend_time=.25,roughness=.85,lod_distances=[0,14,32,0],outline=dict(color='#4a3021',width=.0022,distance_gain=.0003,max_width=.006,head_factor=.32)),figures=F),open(p,'w'),indent='\t'); print('dati scritti',len(F))
 def dati3(p='/home/user/GameStudio/src/resources/villagers/villagers.json'):
     """aggiunge le figure delle Eight Vales al JSON, senza toccare le altre voci"""
     from paesani3 import TUTTI3,CAMBI3; D=json.load(open(p)); F=D['figures']

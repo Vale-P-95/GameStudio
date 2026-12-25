@@ -901,3 +901,82 @@ Dettagli e tag [V]/[N]/[I]: [letteratura_2.md](letteratura_2.md).
 ### Non trovato in questa passata
 - JCGT, I3D 2024, HPG 2025: nessuna voce pertinente nei risultati di ricerca. Da cercare con titoli precisi.
 - GPU Gems capp. 6 e 16 (alberi, Crysis): compaiono nei risultati, non letti.
+
+## Tecniche nuove (24/12/2026)
+
+Usate da `docs/tech/tecniche-nuove-rendering-2026-12.md`. Tipo di fonte fra parentesi.
+
+### Precisione di calcolo adattiva (VRS)
+- Gears 5, VRS Tier 2 (blog tecnico Microsoft): 13,3 → 12,3 ms in 4K, qualità. https://devblogs.microsoft.com/directx/gears-vrs-tier2/
+- NVIDIA Adaptive Shading (articolo del produttore). https://www.nvidia.com/en-us/geforce/news/nvidia-adaptive-shading-a-deep-dive
+- Intel VALAR (articolo e codice; licenza da verificare). https://intel.com/content/www/us/en/developer/articles/technical/velocity-luminance-adaptive-rasterization-vrs-tier.html
+- AMD FidelityFX Variable Shading (codice MIT). https://gpuopen.com/fidelityfx-variable-shading/
+- Jindal e altri 2021, ALSaRR (articolo scientifico). https://www.cl.cam.ac.uk/~rkm38/pdfs/jindal2021_ALSaRR.pdf
+- Godot, Variable rate shading (manuale). https://docs.godotengine.org/en/stable/tutorials/3d/variable_rate_shading.html
+- Unity, Variable Rate Shading (manuale). https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/in-urp/variable-rate-shading/implementation
+- DOOM The Dark Ages, versione software (blog tecnico). https://developer.microsoft.com/en-us/games/articles/2026/04/variable-rate-compute-shaders-doom-the-dark-ages/
+- Call of Duty Modern Warfare, versione software (SIGGRAPH 2020). https://research.activision.com/publications/2020-09/software-based-variable-rate-shading-in-call-of-duty--modern-war
+
+### Memoria del suolo
+- Unreal, Runtime Virtual Texturing (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/runtime-virtual-texturing-in-unreal-engine
+- Terrain in Battlefield 3 (GDC 2012). https://media.contentapi.ea.com/content/dam/eacom/frostbite/files/gdc12-terrain-in-battlefield3.pdf
+- Large Scale Terrain Rendering, Activision (SIGGRAPH 2023). https://advances.realtimerendering.com/s2023/Etienne%28ATVI%29-Large%20Scale%20Terrain%20Rendering%20with%20notes%20%28Advances%202023%29.pdf
+- Adaptive Virtual Texture in Far Cry 4 (GDC 2015, solo scheda). https://gdcvault.com/play/1021761/Adaptive-Virtual-Texture-Rendering-in
+- Terrain3D, shader del terreno (codice MIT). https://github.com/TokisanGames/Terrain3D
+
+### Ombre
+- GPU Gems 2, cap. 17 (libro). https://developer.nvidia.com/gpugems/GPUGems2/gpugems2_chapter17.html
+- Unity HDRP, Shadow update mode (manuale). https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@16.0/manual/shadow-update-mode.html
+- Cyberpunk 2077 (SIGGRAPH Talks 2021). https://history.siggraph.org/wp-content/uploads/2022/06/2021-Talks-Dybisz_Shadows-Optimizations-in-Cyberpunk-2077.pdf
+- CSM Scrolling, Insomniac (SIGGRAPH 2012). https://advances.realtimerendering.com/s2012/insomniac/Acton-CSM_Scrolling(Siggraph2012).pdf
+- Virtual Shadow Maps in Fortnite (blog tecnico): il sole che si muove impedisce di conservarle. https://www.unrealengine.com/tech-blog/virtual-shadow-maps-in-fortnite-battle-royale-chapter-4?lang=en-US
+- Screen space shadows, Bend Studio (blog tecnico e codice; licenza da verificare). https://bendstudio.com/blog/inside-bend-screen-space-shadows
+
+### Risoluzione dinamica, erba, impostori
+- Unity HDRP, Dynamic Resolution (manuale). https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.2/manual/Dynamic-Resolution.html
+- Proposta Godot 917 (discussione, non realizzata). https://github.com/godotengine/godot-proposals/issues/917
+- Procedural Grass in Ghost of Tsushima (GDC 2021, solo scheda). https://gdcvault.com/play/1027214
+- GodotGrass (codice MIT). https://github.com/2Retr0/GodotGrass
+- Impostori ottagonali per Godot (codice; licenza da verificare). https://github.com/SIsilicon/Godot-Octahedral-Impostors
+
+### Scelta di cosa disegnare fatta dalla scheda grafica (24/12/2026)
+Base del setaccio delle istanze, [docs/tech/setaccio-istanze.md](../../docs/tech/setaccio-istanze.md).
+
+- GPU-Driven Rendering Pipelines, Haar e Aaltonen (SIGGRAPH 2015): scelta per istanza e profondità del fotogramma prima, usata in Assassin's Creed Unity. https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf
+- Unity URP, GPU occlusion culling (manuale): la stessa idea come funzione di serie. https://docs.unity3d.com/Manual/urp/gpu-culling.html
+- Unity URP, GPU Resident Drawer (manuale). https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-resident-drawer.html
+- Godot 4.7.2, sorgente del disegno (licenza MIT): livello di dettaglio unico per MultiMesh, comandi indiretti, conteggio dei triangoli. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+- Godot 4.7.2, parametri per istanza degli shader (licenza MIT): due nomi nella stessa casella si sovrascrivono senza avviso. https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/instance_uniforms.cpp
+
+### Fisica ed effetti
+- Interactive Wind and Vegetation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1026036/Interactive-Wind-and-Vegetation-in
+- Wind Simulation in God of War (GDC 2019, solo scheda). https://gdcvault.com/play/1025972/Wind-Simulation-in-God-of
+- Responsive Real-Time Grass Rendering for General 3D Scenes, Jahrmann e Wimmer (articolo, 2017). https://www.cg.tuwien.ac.at/research/publications/2017/JAHRMANN-2017-RRTG/JAHRMANN-2017-RRTG-draft.pdf
+- Creating Interactive Grass in Unreal Engine 4, Kodeco (guida). https://www.kodeco.com/6314-creating-interactive-grass-in-unreal-engine-4?page=1
+- Snow Deformation (blog tecnico, 2025). https://pappaniels.github.io/posts/2025/01/23/Snow-Deformation.html
+- Unity, six-way lighting per il fumo (blog tecnico). https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph
+- Unity 6, urti nel VFX Graph (discussione ufficiale). https://discussions.unity.com/t/unity-6-collision-improvements-in-vfx-graph/1557951
+- Godot, urti delle particelle 3D (manuale). https://docs.godotengine.org/ja/4.4/tutorials/3d/particles/collision.html
+- Small Steps in Physics Simulation, Macklin e altri (articolo, 2019). https://diglib.eg.org/handle/10.1145/3309486-3340247
+- Position-Based Simulation Methods (dispense Eurographics 2017). https://animation.rwth-aachen.de/media/papers/2017-EG-CourseNotes.pdf
+- Velvet, stoffa XPBD su GPU (codice; licenza da verificare). https://github.com/vitalight/Velvet
+- Unreal, Fluid Simulation overview (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/fluid-simulation-in-unreal-engine---overview
+
+### Bordi pieni, colori su un quarto dei punti (trovate con una ricerca web il 24/12/2026, non lette per intero)
+
+- Rendering Rainbow Six Siege, El Mansouri (GDC 2016, presentazione). https://archive.org/download/GDC2016Mansouri/GDC2016-Mansouri.pdf
+- 4K Checkerboard in Battlefield 1 and Mass Effect Andromeda, DICE (presentazione). https://es.slideshare.net/DICEStudio/4k-checkerboard-in-battlefield-1-and-mass-effect-andromeda
+- Checkerboard Rendering for Real-Time Upscaling on Intel Integrated Graphics (articolo tecnico). https://intel.com/content/dam/develop/external/us/en/documents/checkerboard-rendering-for-real-time-upscaling-on-intel-integrated-graphics.pdf
+- An Excursion in Temporal Supersampling, Salvi (GDC 2016, presentazione). https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf
+- A Survey of Temporal Antialiasing Techniques, Yang e altri (2020). https://research.nvidia.com/labs/rtr/publication/yang2020survey
+- Decoupled Coverage Anti-Aliasing (HPG 2015). https://research.nvidia.com/sites/default/files/pubs/2015-08_Decoupled-Coverage-Anti-Aliasing/hpg15_DCAA.pdf
+
+### Ombre di contatto
+
+- Inside Bend: Screen Space Shadows (blog tecnico; codice Apache 2.0). https://www.bendstudio.com/blog/inside-bend-screen-space-shadows/
+- Contact Shadows in Unreal Engine (manuale). https://dev.epicgames.com/documentation/en-us/unreal-engine/contact-shadows-in-unreal-engine
+
+### Luce del cielo coperta (occlusione e rimbalzo)
+
+- Screen Space Indirect Lighting with Visibility Bitmask, Therrien e altri (2023, articolo). https://arxiv.org/abs/2301.11376
+- Practical Realtime Strategies for Accurate Indirect Occlusion, Jimenez e altri (Activision, 2016, rapporto tecnico). https://www.iryoku.com/downloads/Practical-Realtime-Strategies-for-Accurate-Indirect-Occlusion.pdf

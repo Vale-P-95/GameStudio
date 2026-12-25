@@ -21,6 +21,12 @@ const SIZES: Array[float] = [0.8, 1.05, 1.4]
 const COME_OUT := 0.7
 ## A face kept under the rim may still show this much over it (m).
 const RIM_OVER := 0.25
+## A base goes this far under the lowest ground below it, so no side hangs in the air (m).
+const SEAT_MARGIN := 0.15
+## The most a piece sinks to seat its base, as a share of its height above its origin: the
+## rest stays in sight also where the ground drops away sharply.
+const FACE_SEAT := 0.35
+const SCREE_SEAT := 0.5
 ## Side of the groups drawn together (m).
 const CELL := 64.0
 
@@ -41,7 +47,8 @@ var _placed: Dictionary[String, int] = {}
 ## (light, mid, dark, top), sizes (few: each has its own collision), clear_objects (m, when it is
 ## not the same as for the paths), depth (share of the thickness of the faces), folds (0-1, see
 ## the shader), skip (areas [x0, x1, z0, z1] with walls of their own), under_rim (true: no
-## face rises over the ground behind the wall).
+## face rises over the ground behind the wall), flush (areas [x0, x1, z0, z1] where the faces
+## sink until their tops meet the ground behind them).
 ## `height_at` is a Callable(x, z) -> float.
 func build(
 	spec: Dictionary,
@@ -108,7 +115,10 @@ func _find_places(groups: Dictionary[String, Array]) -> void:
 			var sink := maxf(0.4, FACE_HEIGHT - FACE_DEPTH * at.y) * size
 			if _spec.get("under_rim", false):
 				sink = maxf(sink, _over_rim(at, size))
-			_put(groups, String(faces[rng.randi() % faces.size()]), at, size, sink, rng)
+			var model := String(faces[rng.randi() % faces.size()])
+			if _within("flush", at):
+				sink = maxf(sink, _flush(model, at, size)) + 2.0
+			_put(groups, model, at, size, sink, rng)
 	_taken.clear()
 	var scree: Array = _spec["scree"]
 	for at in feet:
@@ -127,6 +137,33 @@ func _over_rim(at: Vector3, size: float) -> float:
 	return FACE_HEIGHT * size - (rim - here) - RIM_OVER
 
 
+## How deep a face must sink to end level with the lowest ground its rock reaches back to: on
+## a narrow spur the flat top of a face would hang in the air over the far side.
+func _flush(model: String, at: Vector3, size: float) -> float:
+	var mesh := mesh_of(model)
+	if mesh == null:
+		return 0.0
+	var box := mesh.get_aabb()
+	var up := _rise(at.x, at.z).normalized()
+	var side := Vector2(-up.y, up.x)
+	var here: float = _height_source.call(at.x, at.z)
+	var deep := -box.position.z * size * float(_spec.get("depth", 1.0))
+	var low := INF
+	for share: float in [0.4, 0.7, 1.0]:
+		for across: float in [-0.35, 0.0, 0.35]:
+			var back := Vector2(at.x, at.z) + up * deep * share + side * box.size.x * size * across
+			low = minf(low, float(_height_source.call(back.x, back.y)))
+	return box.end.y * size - (low - here) - RIM_OVER
+
+
+## True when `at` lies in one of the areas [x0, x1, z0, z1] listed under `key`.
+func _within(key: String, at: Vector3) -> bool:
+	for area: Array in _spec.get(key, []):
+		if at.x > area[0] and at.x < area[1] and at.z > area[2] and at.z < area[3]:
+			return true
+	return false
+
+
 ## Uphill direction with the slope (rise over run) as its length.
 func _rise(x: float, z: float) -> Vector2:
 	var b := SLOPE_BASE
@@ -137,7 +174,7 @@ func _rise(x: float, z: float) -> Vector2:
 	return Vector2(east - west, south - north) / (b * 2.0)
 
 
-## Adds a piece that turns its back to the hill, `sink` metres into the ground.
+## Adds a piece that turns its back to the hill, at least `sink` metres into the ground.
 func _put(
 	groups: Dictionary[String, Array],
 	model: String,
@@ -152,11 +189,31 @@ func _put(
 	var thick := float(_spec.get("depth", 1.0))
 	var basis := Basis(Vector3.UP, turn).scaled_local(Vector3(size, size, size * thick))
 	var out := -rise.normalized() * (COME_OUT * thick if at.y > float(_spec["min_slope"]) else 0.0)
-	var spot := Transform3D(basis, Vector3(at.x + out.x, height - sink, at.z + out.y))
+	var spot := Transform3D(basis, Vector3(at.x + out.x, height, at.z + out.y))
+	spot.origin.y -= _seat(model, spot, size, sink)
 	var key := "%s_%d_%d" % [model, floori(at.x / CELL), floori(at.z / CELL)]
 	if not groups.has(key):
 		groups[key] = []
 	groups[key].append([model, size, spot])
+
+
+## `sink`, or more when the ground drops away under the width of the base of the piece. `spot`
+## is the piece before sinking, at the height of the ground of its place.
+func _seat(model: String, spot: Transform3D, size: float, sink: float) -> float:
+	var mesh := mesh_of(model)
+	if mesh == null:
+		return sink
+	var box := mesh.get_aabb()
+	var low := spot.origin.y
+	for share: float in [0.05, 0.275, 0.5, 0.725, 0.95]:
+		var x := box.position.x + box.size.x * share
+		for z: float in [box.position.z * 0.4, 0.0, box.end.z * 0.6]:
+			var under := spot * Vector3(x, 0.0, z)
+			low = minf(low, float(_height_source.call(under.x, under.z)))
+	# The bottom of the model is under its origin by box.position.y already.
+	var need := spot.origin.y - low + box.position.y * size + SEAT_MARGIN
+	var most := box.end.y * size * (SCREE_SEAT if _spec["scree"].has(model) else FACE_SEAT)
+	return maxf(sink, minf(need, most))
 
 
 func _add_group(key: String, pieces: Array) -> void:
@@ -269,9 +326,8 @@ func _clear_disc(center: Vector2, radius: float) -> void:
 
 
 func _is_clear(at: Vector3) -> bool:
-	for area: Array in _spec.get("skip", []):
-		if at.x > area[0] and at.x < area[1] and at.z > area[2] and at.z < area[3]:
-			return false
+	if _within("skip", at):
+		return false
 	return not _clear.has(Vector2i(floori(at.x / 2.0), floori(at.z / 2.0)))
 
 

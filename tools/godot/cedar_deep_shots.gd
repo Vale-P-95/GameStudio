@@ -20,6 +20,45 @@ const VIEWS := {
 	"villaggio_alto": [Vector3(-34, 44, 436), Vector3(-22, 0, 388), 60.0, "9.5"],
 	"villaggio_strada": [Vector3(-31, 1.7, 401), Vector3(-34, 6, 372), 75.0, "cedar_morning"],
 	"villaggio_terrazza": [Vector3(-12, 1.8, 397), Vector3(-36, 3, 386), 75.0, "cedar_morning"],
+	# The water sawmill on the Cedar Run (plate 36).
+	"segheria": [Vector3(53.0, 4.5, 219.0), Vector3(50.0, 3.0, 196.0), 70.0, "cedar_morning"],
+	"segheria_fiume": [Vector3(70.0, 5.0, 216.0), Vector3(52.0, 1.0, 195.0), 66.0, "cedar_noon"],
+	"segheria_alto": [Vector3(28.0, 34.0, 246.0), Vector3(40.0, 0.0, 198.0), 60.0, "11.0"],
+	"capanna_radici": [Vector3(27.0, 2.2, 204.0), Vector3(12.0, 2.5, 195.0), 72.0, "cedar_morning"],
+	"capanne": [Vector3(34.0, 2.0, 232.0), Vector3(18.0, 3.0, 198.0), 72.0, "cedar_morning"],
+	# The small nuclei among the cedars (plates of 24/12): rope village, apiary, hunters.
+	"funi": [Vector3(2.0, 2.4, 278.0), Vector3(-12.0, 8.0, 248.0), 75.0, "cedar_morning"],
+	"funi_alto": [Vector3(-4.0, 13.0, 276.0), Vector3(-13.0, 6.0, 248.0), 72.0, "11.0"],
+	"funi_ponte": [Vector3(14.0, 8.2, 259.0), Vector3(-30.0, 6.0, 243.0), 75.0, "cedar_noon"],
+	"apicoltori": [Vector3(-108.0, 3.6, 398.0), Vector3(-117.0, 0.8, 387.0), 70.0, "cedar_morning"],
+	"apicoltori_alto": [Vector3(-108.0, 10.0, 401.0), Vector3(-116.0, 0.0, 388.0), 65.0, "11.0"],
+	"cacciatori": [Vector3(70.0, 3.2, 452.0), Vector3(66.0, 2.0, 437.0), 72.0, "cedar_morning"],
+	"cacciatori_alto": [Vector3(72.0, 10.0, 451.0), Vector3(66.0, 0.0, 438.0), 68.0, "11.0"],
+	# Objects of plates 100-113.
+	"oggetti_cantiere": [Vector3(-20, 6.0, 414), Vector3(-28, 1.0, 388), 72.0, "cedar_morning"],
+	"oggetti_campo": [Vector3(-46, 5.0, 134), Vector3(-61, 1.0, 119), 72.0, "cedar_noon"],
+	"oggetti_santuario": [Vector3(-183, 3.0, 253), Vector3(-192, 2.0, 265), 72.0, "cedar_noon"],
+	"oggetti_rovine": [Vector3(-40, 5.0, -142), Vector3(-54, 4.0, -162), 72.0, "cedar_noon"],
+	"oggetti_rupe": [Vector3(-36, 3.0, 128), Vector3(-50, 4.0, 138), 72.0, "cedar_noon"],
+	"oggetti_strada": [Vector3(-124, 2.0, 437), Vector3(-92, 1.0, 437), 72.0, "cedar_morning"],
+	"flora_ceppo": [Vector3(-322, 5.0, 70), Vector3(-336, 3.0, 55), 72.0, "cedar_noon"],
+	"flora_pozzo": [Vector3(58, 6.0, -268), Vector3(58, 1.5, -256), 72.0, "cedar_noon"],
+	"corno": [Vector3(28, 4.0, 24), Vector3(40, 3.0, 15), 72.0, "cedar_noon"],
+	"storia_registro": [Vector3(-55, 2.5, 126), Vector3(-51.5, 1.2, 123), 72.0, "cedar_noon"],
+	"storia_panca": [Vector3(-78, 2.5, 112), Vector3(-74.7, 0.8, 114.3), 72.0, "cedar_noon"],
+	"storia_resina": [Vector3(-129, 2.5, 431), Vector3(-132.4, 1.0, 428.5), 72.0, "cedar_noon"],
+	"storia_pigne": [Vector3(-58.5, 2.5, -93), Vector3(-61.7, 0.6, -95.1), 72.0, "cedar_noon"],
+	"roccia_dirupo": [Vector3(-398, 6, -96), Vector3(-411, 4, -104), 72.0, "cedar_noon"],
+	"roccia_gradini": [Vector3(-348, 4, 40), Vector3(-357, 1.5, 41.4), 72.0, "cedar_noon"],
+	"roccia_arco": [Vector3(-49, 3.5, -162), Vector3(-38.6, 2, -169), 72.0, "cedar_noon"],
+	"roccia_masso": [Vector3(-297, 4, 208), Vector3(-305, 2, 200), 72.0, "cedar_noon"],
+	"acqua_gradoni": [Vector3(-44, 5, -92), Vector3(-47, 2, -105), 72.0, "cedar_noon"],
+	"acqua_guado": [Vector3(-24, 4, -51), Vector3(-33, 2, -56), 72.0, "cedar_noon"],
+	"acqua_chiusa": [Vector3(122, 4, 365), Vector3(114, 1, 356), 72.0, "cedar_noon"],
+	"acqua_ponte": [Vector3(133, 3.5, 385), Vector3(122, 1.5, 392), 72.0, "cedar_noon"],
+	"scivolo": [Vector3(34.6, 2.5, 172), Vector3(36, 2.0, 188), 72.0, "cedar_noon"],
+	"oggetti_rocce": [Vector3(-180, 4.0, 48), Vector3(-169, 3.0, 57), 72.0, "cedar_noon"],
+	"oggetti_arco": [Vector3(347, 3.0, 73), Vector3(357, 3.0, 79), 72.0, "cedar_noon"],
 	"leshy": [Vector3(-150, 1.8, 280), Vector3(-190, 3, 250), 65.0, "cedar_noon"],
 	"cresta": [Vector3(58, 1.8, -38), Vector3(85, 14, -95), 70.0, "cedar_dusk"],
 	"grandi_cedri": [Vector3(5, 1.8, -245), Vector3(-28, 14, -318), 70.0, "cedar_fires"],
@@ -53,6 +92,11 @@ func _ready() -> void:
 	# The comfort preset screen opens on a first launch: it pauses the game and covers the view.
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
+	# The shader warm-up screen would cover the first views with black.
+	var warmup := get_node_or_null("/root/PipelineWarmup")
+	# The warm-up also draws effects and creatures in front of the camera: away with it.
+	if warmup != null:
+		warmup.queue_free()
 	get_tree().paused = false
 	for view_name in wanted:
 		var view: Array = VIEWS[view_name]

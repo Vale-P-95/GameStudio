@@ -160,7 +160,7 @@ class Skeleton:
                 ball[2] = max(ball[2], self.ball[leg][2])  # mentre si stacca, con il petto basso, non scava nel terreno
             a = np.linalg.norm(self.H[lo] - self.H[u])
             b = np.linalg.norm(self.H[ft] - self.H[lo])
-            reach = 0.985 * (a + b)
+            reach = pose.get("reach", 0.985) * (a + b)
 
             def leg_at(phi):
                 turn = yaw @ rot(phi, 0, f.get("roll", 0.0))
@@ -182,6 +182,13 @@ class Skeleton:
                 else:
                     phi = min(tries)[1]
                 Df, ankle, d = leg_at(phi)
+            soft = f.get("soft", 0.0)
+            if soft > 0:  # in volo la zampa non è mai una stecca tesa: vicino al limite cede a poco a poco e il ginocchio resta piegato
+                near, far = 0.80 * (a + b), 0.95 * (a + b)
+                if d > near:
+                    bent = near + (far - near) * (1 - math.exp((near - d) / (far - near)))
+                    ankle = hip + (ankle - hip) * ((1 - soft) + soft * bent / d)
+                    d = np.linalg.norm(ankle - hip)
             line = ankle - hip
             over = max(0.0, d - reach)
             pull = line * (over / d) if over > 0 else np.zeros(3)
@@ -203,7 +210,7 @@ class Skeleton:
             D[toe] = yaw @ rot(f.get("toe", 0.0))
             X[u], X[lo], X[ft] = hip, knee, ankle
             X[toe] = ankle + Df @ (self.H[toe] - self.H[ft])
-            info[leg] = {"over": over, "pull": pull, "ball": X[toe].copy(), "stance": f.get("stance", False),
+            info[leg] = {"over": over, "phi": phi, "pull": pull, "ball": X[toe].copy(), "stance": f.get("stance", False),
                          "ground": f.get("ground", 0.0)}
         return D, X, info
 
@@ -252,7 +259,7 @@ class Gait:
         up = math.sin(math.pi * s ** 0.8) ** 2
         phi0 = self.heel * smooth(1.0, 0.62, 1.12)
         phi = Curve([(0, phi0), (0.35, self.curl), (0.8, -6), (1, 0)])(s)
-        return {"pos": (x * self.narrow, y + yy, z + self.lift * up), "phi": phi, "toe": phi * 0.55 * (1 - s) + 6 * up,
+        return {"pos": (x * self.narrow, y + yy, z + self.lift * up), "phi": phi, "toe": (phi * 0.55 * (1 - s)) * smooth(s, 0, 0.4) + 6 * up,
                 "stance": False}
 
 
@@ -336,7 +343,80 @@ class Settle:
         return p
 
 
+class Fluida:
+    """Toglie gli scatti ai piedi: il tallone che si alza per arrivare a terra parte prima e segue una curva morbida.
+
+    `Skeleton.solve` cerca fotogramma per fotogramma il tallone minimo con cui la zampa arriva: con la gamba quasi tesa
+    quel minimo cambia di colpo, e caviglia e dita scattano a ogni passo. Qui la ricerca si fa una volta su tutta la clip,
+    si allarga e si sfuma nel tempo, e `solve` riceve angoli già morbidi. Va applicata dopo `Settle`.
+    `tesa` è la quota di gamba tesa a cui il tallone comincia a cedere: sotto 0,985 il ginocchio non arriva mai allo schiocco.
+    """
+
+    FPS = 60
+
+    def __init__(self, sk, clip, sigma=2.0, spread=3, tesa=0.95):
+        self.inner, self.loop, self.n = clip.pose, clip.loop, clip.frames(self.FPS) + 1
+        self.angles = {leg: {} for leg in LEGS}
+        given = {leg: {"phi": np.zeros(self.n), "toe": np.zeros(self.n), "need": np.zeros(self.n), "air": np.zeros(self.n)}
+                 for leg in LEGS}
+        walks = any(not foot.get("stance", False) for f in range(self.n) for foot in self.inner(f / self.FPS)["foot"].values())
+        for f in range(self.n):
+            pose = self.inner(f / self.FPS)
+            pose["reach"] = tesa if walks else 0.985  # da fermo il tallone non deve lavorare a ogni respiro
+            info = sk.solve(pose)[2]
+            for leg in LEGS:
+                foot, g = pose["foot"][leg], given[leg]
+                g["phi"][f], g["toe"][f] = foot["phi"], foot.get("toe", 0.0)
+                g["need"][f] = info[leg]["phi"] - foot["phi"]
+                g["air"][f] = not foot.get("stance", False)
+        for leg, g in given.items():
+            need = self._padded(g["need"], spread + 12)
+            wide = np.array([need[max(0, i - spread):i + spread + 1].max() for i in range(len(need))])[spread + 12:-(spread + 12)]
+            self.angles[leg]["phi"] = self._smooth(g["phi"], sigma) + self._smooth(wide, sigma)
+            self.angles[leg]["toe"] = self._smooth(g["toe"], sigma)
+            self.angles[leg]["soft"] = self._airborne(g["air"])
+        clip.pose = self.pose
+
+    def _airborne(self, air, ramp=6):
+        """0 con il piede a terra, 1 da `ramp` fotogrammi dopo lo stacco a `ramp` prima dell'appoggio, con passaggi morbidi."""
+        a = self._padded(air, ramp)
+        near = [min((abs(k) for k in range(-ramp, ramp + 1) if not a[i + ramp + k]), default=ramp) for i in range(self.n)]
+        return np.array([smooth(d, 0, ramp) for d in near])
+
+    def _padded(self, a, pad):
+        ix = np.arange(-pad, self.n + pad)
+        return a[ix % (self.n - 1)] if self.loop else a[np.clip(ix, 0, self.n - 1)]
+
+    def _smooth(self, a, sigma):
+        k = np.exp(-0.5 * (np.arange(-10, 11) / sigma) ** 2)
+        return np.convolve(self._padded(a, 10), k / k.sum(), mode="valid")
+
+    def pose(self, t):
+        p = self.inner(t)
+        x = min(max(t * self.FPS, 0.0), self.n - 1.0)
+        for leg in LEGS:
+            for part, curve in self.angles[leg].items():
+                p["foot"][leg][part] = float(np.interp(x, np.arange(self.n), curve))
+        return p
+
+
 # ---------------------------------------------------------------- misure
+def foot_snap(sk, frames):
+    """Cambio di velocità angolare più brusco fra due fotogrammi, nelle ossa delle zampe: (gradi per fotogramma, osso, fotogramma)."""
+    best = (0.0, "", 0)
+    for k, name in enumerate(sk.names):
+        if not name.startswith(("front_", "hind_")):
+            continue
+        D = np.array([f[0][k] for f in frames])
+        rel = np.einsum("fji,fjk->fik", D[:-1], D[1:])
+        w = np.degrees(np.stack([rel[:, 2, 1] - rel[:, 1, 2], rel[:, 0, 2] - rel[:, 2, 0], rel[:, 1, 0] - rel[:, 0, 1]], axis=1) / 2)
+        w = np.einsum("fij,fj->fi", D[:-1], w)
+        a = np.linalg.norm(np.diff(w, axis=0), axis=1)
+        if len(a) and a.max() > best[0]:
+            best = (float(a.max()), name, int(a.argmax()) + 1)
+    return best
+
+
 def measure(sk, clip, fps):
     """Difetti misurabili di una clip: strappi, scatti, piedi che scivolano o entrano nel terreno, IK corta, chiusura."""
     frames = [sk.solve(clip.pose(i / fps)) for i in range(clip.frames(fps) + 1)]
@@ -353,6 +433,7 @@ def measure(sk, clip, fps):
     if len(acc):
         f, k = np.unravel_index(acc.argmax(), acc.shape)
         jerk = (float(acc[f, k]), f"{sk.names[k]} @{f / fps:.2f}s")
+    snap = foot_snap(sk, frames)
     slip = over = 0.0
     low = 1.0
     for f in range(len(frames)):
@@ -370,6 +451,6 @@ def measure(sk, clip, fps):
         close = float(np.abs(frames[0][1] - frames[-1][1]).max())
     return {"clip": clip.name, "durata": round(clip.length, 3), "velocita": round(clip.speed, 3),
             "gradi_per_60esimo": [round(worst[0], 1), worst[1]], "salto_velocita": [round(jerk[0], 2), jerk[1]],
-            "scivolamento_m_s": round(slip, 3), "ik_corta_m": round(over, 3), "sotto_terra_m": round(-min(0, low), 3),
+            "scatto_piedi": [round(snap[0], 1), f"{snap[1]} @{snap[2] / fps:.2f}s"], "scivolamento_m_s": round(slip, 3), "ik_corta_m": round(over, 3), "sotto_terra_m": round(-min(0, low), 3),
             "chiusura_m": round(close, 4),
             "corpo_in_terra_m": [round(max(0.0, -belly[0]), 3), f"{belly[1]} @{belly[2]:.2f}s"]}

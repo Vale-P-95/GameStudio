@@ -43,6 +43,8 @@ Il banco da sega di Cedar Deep (`../../environments/cedar_deep/sawbuck/`) è fat
 
 Dieci figure dai concept 04 e 06 (giacche incrociate, fasce, paglia): `old_tam`, `old_edda`, `vales_elder`, `vales_baker`, `vat_brewer`, `goatherd`, `bridge_porter`, `rice_farmer`, `vales_child` e `rice_helper`, che riusa il modello di `rice_farmer` con altre tinte. Si fanno con `paesani3.py <figura>`, poi `esporta.py <figura>` e `esporta.py dati3`, che aggiunge le voci al JSON senza toccare le altre. Il corpo nascosto sotto la giacca viene tolto (`togli_coperte`), così nei gesti ampi non la buca. Maren manca: dalla base di Pim sembrava un bambino, le serve una base propria.
 
+I posti stanno in `src/levels/eight_vales/data/eight_vales_people.json`: cinque tra risaie e gola, cinque nel borgo. La fornaia e l'anziano della piazza hanno `"y": 76.06`, perché camminano sulle lastre, che non hanno collisione; se la piazza del forno cambia quota va cambiato anche quel numero. Il tino piccolo del mastro è un `props` con `"scale"`: lo stesso modello dei tini grandi, al 60%.
+
 ## Come si usano
 
 ```gdscript
@@ -60,6 +62,7 @@ Va usata la classe `Villager` (`src/gameplay/villagers/villager.gd`), non il `.g
 - `<figura>/<figura>.glb`: `Body_LOD0` (36-82 mila triangoli), `Body_LOD1` (15 mila), `Body_LOD2` (4,5 mila) e, se c'è, `Tool` (remo, ascia, bastone, cesta), visibile solo nelle clip che lo tengono in mano. Cambio a 10 e 24 m; `Body_LOD2` è senza contorno.
 - Colore: testa 4K, corpo 2K, accessori 2K. Rilievo in comune in `shared/`, uno per base; `net_mender` e `reed_cutter` hanno il proprio per il volto più giovane.
 - `villager_anims.glb`: 34 clip per lo scheletro a 53 ossa del manichino UAL (CC0, `../mannequin/`), usate da tutte le figure. Quattro sono scritte a mano (`scripts/gesti.py`): `Hammer` (piano di lavoro a 90 cm), `Saw` (tronco a 65 cm), `Stir`, `Sitting_Whittle`. Solo il bacino si sposta, scalato con `motion_scale` sulla lunghezza delle gambe.
+- Materiale: `CreaturePaint` (`src/gameplay/creatures/creature_paint.gd`), lo stesso delle creature: in ombra volti e vestiti tengono i loro colori.
 - Contorno: `ink_outline.gdshader`, seppia `#4a3021`, sul volto un terzo dello spessore del corpo.
 
 ## Come si rifanno

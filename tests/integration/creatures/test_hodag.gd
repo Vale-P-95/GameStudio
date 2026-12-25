@@ -42,6 +42,20 @@ func test_posture_break_stuns_hodag() -> void:
 	assert_bool(_hodag.is_attacking()).is_false()
 
 
+## A broken posture is a pause, not the end of the fight.
+func test_hodag_fights_again_after_the_stun() -> void:
+	_place_player_in_front(3.0)
+	await PhysicsTicks.run(self, 90)
+	_hodag.resolve.damage_posture(_hodag.data.max_poise + 1.0)
+	await PhysicsTicks.run(self, 5)
+	assert_bool(_hodag.is_attacking()).is_false()
+	var state := {"attacks": 0}
+	_hodag.attack_started.connect(func(_a: AttackData) -> void: state.attacks += 1)
+	await PhysicsTicks.run(self, ceili((_hodag.resolve.stun_time + 4.0) * 60.0))
+	assert_bool(_hodag.resolve.is_stunned()).is_false()
+	assert_int(state.attacks).is_greater(0)
+
+
 func test_zero_resolve_yields_and_stops_attacking() -> void:
 	var state := {"yielded": false}
 	Events.creature_yielded.connect(func(_id: StringName) -> void: state.yielded = true)
@@ -180,3 +194,55 @@ func test_it_waits_in_its_place_until_the_ground_has_collision() -> void:
 	_hodag.velocity = Vector3.ZERO
 	await PhysicsTicks.run(self, 60)
 	assert_float(_hodag.global_position.y).is_equal_approx(40.0, 0.01)
+
+
+## The solid snout used to stop on Wren before the charge could touch her (E-104).
+func test_the_charge_hurts_who_stands_in_its_way() -> void:
+	_hodag.bt_player.set_active(false)
+	_place_player_in_front(5.0)
+	_player.global_position = _hodag.global_position + _hodag.facing() * 5.0
+	await PhysicsTicks.run(self, 5)
+	for attack in _hodag.data.attacks:
+		if attack.travel_speed > 0.0:
+			_hodag.start_attack(attack)
+	await PhysicsTicks.run(self, 120)
+	assert_float(_player.health.current).is_less(_player.stats.max_health)
+
+
+## A body of half a ton neither starts nor stops in one frame.
+func test_the_body_gathers_speed_and_loses_it() -> void:
+	_hodag.bt_player.set_active(false)
+	var goal := _hodag.global_position + _hodag.facing() * 30.0
+	var fastest := 0.0
+	var before := 0.0
+	for i in 60:
+		_hodag.move_toward_point(goal, 5.0, 1.0 / 60.0)
+		await PhysicsTicks.run(self, 1)
+		var pace := Vector2(_hodag.velocity.x, _hodag.velocity.z).length()
+		fastest = maxf(fastest, pace - before)
+		before = pace
+	assert_float(before).is_equal_approx(5.0, 0.1)
+	assert_float(fastest).is_less(1.5)
+	_hodag.stop()
+	await PhysicsTicks.run(self, 2)
+	assert_float(Vector2(_hodag.velocity.x, _hodag.velocity.z).length()).is_between(2.0, 4.95)
+	await PhysicsTicks.run(self, 30)
+	assert_float(Vector2(_hodag.velocity.x, _hodag.velocity.z).length()).is_equal_approx(0.0, 0.01)
+
+
+## Struck while it runs, it keeps running: only the trunk reels.
+func test_a_blow_on_the_run_leaves_the_legs_to_the_gait() -> void:
+	_hodag.bt_player.set_active(false)
+	var goal := _hodag.global_position + _hodag.facing() * 40.0
+	var info := DamageInfo.new()
+	info.amount = 1.0
+	info.direction = _hodag.facing().cross(Vector3.UP)
+	for i in 64:
+		_hodag.move_toward_point(goal, 5.0, 1.0 / 60.0)
+		if i == 60:
+			_hodag.resolve.apply_damage(info)
+		await PhysicsTicks.run(self, 1)
+	var player := _hodag.visual.find_children("*", "AnimationPlayer", true, false)[0]
+	assert_str((player as AnimationPlayer).current_animation).is_equal("Run")
+	var layer := _hodag.visual.find_children("HitLayer", "", true, false)[0] as HitLayer
+	assert_bool(layer.is_playing()).is_true()

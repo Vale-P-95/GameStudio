@@ -117,7 +117,7 @@ static func validate(data: Dictionary) -> Array[String]:
 			var to: String = exit["to"]
 			if not exit.has("arrive"):
 				problems.append("%s -> %s: cannot be reached" % [id, to])
-			if to == String(OUTSIDE):
+			if is_way_out(to):
 				continue
 			if not rooms.has(to):
 				problems.append("%s -> %s: unknown room" % [id, to])
@@ -184,6 +184,11 @@ func build(id: StringName, data: Dictionary) -> bool:
 		_glowing.append(mesh as MeshInstance3D)
 	set_daylight(daylight_color, daylight)
 	return true
+
+
+## True for the exits to the street: &"outside", or &"outside_<name>" for a second street door.
+static func is_way_out(to: StringName) -> bool:
+	return String(to).begins_with(String(OUTSIDE))
 
 
 ## Cellars and workshops with a fire are paved; the other rooms have boards.

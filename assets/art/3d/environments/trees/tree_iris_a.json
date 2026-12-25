@@ -1,0 +1,25 @@
+{
+ "name": "tree_iris_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1104,
+   "bytes": 48112
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 268,
+   "bytes": 16208
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 120,
+   "bytes": 8036
+  }
+ ],
+ "size_m": [
+  0.79,
+  0.65,
+  1.12
+ ]
+}

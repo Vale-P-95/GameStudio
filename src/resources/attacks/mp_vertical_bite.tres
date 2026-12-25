@@ -21,3 +21,5 @@ min_phase = 1
 cooldown = 0.0
 aim_cutoff = 0.6
 hit_type = 1
+follow_ups = Array[StringName]([&"mp_howl"])
+step_in = 0.5

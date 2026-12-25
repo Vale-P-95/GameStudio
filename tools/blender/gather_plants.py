@@ -14,7 +14,7 @@ import bpy  # must come first: it provides bmesh and mathutils
 import bmesh
 from mathutils import Matrix, Vector
 
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("assets/art/3d/props/gather")
+OUT = Path("assets/art/3d/props/gather")
 
 
 def rgb(code):
@@ -93,7 +93,8 @@ class Model:
         faces = [f if n % 2 == 0 else [i + back for i in f] for n, f in enumerate(faces)]
         self.add(verts, faces, colour)
 
-    def export(self, name):
+    def export(self, name, out=None):
+        out = out or OUT
         bpy.ops.wm.read_factory_settings(use_empty=True)
         mesh = bpy.data.meshes.new(name)
         mesh.from_pydata(self.verts, [], self.faces)
@@ -112,8 +113,8 @@ class Model:
         mesh.update()
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.collection.objects.link(obj)
-        OUT.mkdir(parents=True, exist_ok=True)
-        bpy.ops.export_scene.gltf(filepath=str(OUT / f"{name}.glb"), export_format="GLB", export_yup=True)
+        out.mkdir(parents=True, exist_ok=True)
+        bpy.ops.export_scene.gltf(filepath=str(out / f"{name}.glb"), export_format="GLB", export_yup=True)
         print(name, len(self.faces), "faces")
 
 
@@ -282,10 +283,62 @@ def offering(m):
             m.leaf(top, top + out * 0.6 + side * spread, 0.13, "568C3A" if i % 2 else "497A32", 0.04, 4)
 
 
-for index, build in enumerate(
-    [herbs, rush, reed, clay, river_stone, ash_wood, oak_wood, beeswax, heron_feather, offering]
-):
-    random.seed(57 + index)
-    model = Model()
-    build(model)
-    model.export("gather_" + build.__name__)
+def honey(m):
+    """A clay crock brimming with honey, a comb leaning on it and a wooden dipper."""
+    m.tube([(0, 0, 0), (0, 0, 0.05), (0, 0, 0.17), (0, 0, 0.27), (0, 0, 0.31)],
+           [0.11, 0.165, 0.175, 0.11, 0.13], "A4573A", 14, "E8A21C")
+    m.tube([(0, 0, 0.255), (0, 0, 0.275)], [0.118, 0.118], "7A4A28", 14)
+    m.blob((0, 0, 0.314), (0.1, 0.1, 0.022), "F0AE22", 0.04, 2)
+    m.tube([(0.02, 0, 0.32), (0.13, -0.03, 0.45), (0.2, -0.05, 0.52)], [0.012, 0.012, 0.014], "C99A62", 6)
+    for k in range(4):
+        at = Vector((0.03, 0.0, 0.33)).lerp(Vector((0.08, -0.015, 0.39)), k / 3)
+        m.blob(at, (0.032, 0.032, 0.008), "8A5E36", 0.05, 1)
+    for i in range(-3, 4):
+        for j in range(5):
+            x, z = i * 0.048 + (j % 2) * 0.024, 0.035 + j * 0.043
+            if x * x + (z - 0.08) ** 2 > 0.018:
+                continue
+            m.tube([(-0.25 + x, -0.1, z), (-0.25 + x, -0.05, z + 0.01)], [0.027, 0.027],
+                   "E0A52C", 6, "A86E14" if (i + j) % 3 else "F2C95A")
+    for k in range(3):
+        m.blob((0.11 + 0.012 * k, -0.12, 0.25 - 0.08 * k), (0.018, 0.018, 0.034), "F0B93A", 0.1, 2)
+
+
+def dried_food(m):
+    """A small trestle with dark strips of meat and split fish hung on it to dry."""
+    for x in (-0.36, 0.36):
+        for y in (-0.13, 0.13):
+            m.tube([(x, y, 0), (x, 0, 0.62)], [0.022, 0.018], "6B5036", 6)
+    m.tube([(-0.43, 0, 0.61), (0.43, 0, 0.61)], [0.022, 0.022], "8A6A48", 8, "C99A62")
+    for i, x in enumerate([-0.27, -0.17, -0.07]):
+        low = 0.28 + 0.04 * (i % 2)
+        m.tube([(x, 0, 0.62), (x + 0.012, 0.012, 0.47), (x - 0.008, -0.006, low)],
+               [0.018, 0.034, 0.012], "7A3B2A" if i % 2 else "8E4A32", 5)
+    for i, x in enumerate([0.07, 0.21]):
+        top = 0.57 - 0.02 * i
+        m.tube([(x, 0, 0.63), (x, 0, top)], [0.006, 0.006], "D8C49A", 4)
+        m.blob((x, 0, top - 0.12), (0.055, 0.022, 0.125), "C08A4E", 0.06, 2)
+        m.blob((x, -0.02, top - 0.12), (0.012, 0.008, 0.1), "8A5E36", 0.05, 1)
+        for side in (-1, 1):
+            tail = Vector((x, 0, top - 0.235))
+            m.leaf(tail, tail + Vector((side * 0.055, 0, -0.07)), 0.05, "9C6B3C", 0.0, 3)
+    m.blob((0.06, -0.2, 0.045), (0.14, 0.11, 0.05), "BCA766", 0.12, 2)
+    for k in range(3):
+        m.blob((-0.02 + 0.08 * k, -0.2, 0.095), (0.05, 0.035, 0.025), "7A3B2A", 0.25, 1)
+
+
+def main():
+    for index, build in enumerate(
+        [herbs, rush, reed, clay, river_stone, ash_wood, oak_wood, beeswax, heron_feather, offering,
+         honey, dried_food]
+    ):
+        random.seed(57 + index)
+        model = Model()
+        build(model)
+        model.export("gather_" + build.__name__)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        OUT = Path(sys.argv[1])
+    main()

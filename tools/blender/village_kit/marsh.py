@@ -133,7 +133,7 @@ def marsh_house_two(R):
     planks_y(mb, R, -X-.25, X+.25, yb, -Y+.05, F2-.06); quad(mb, [(-X, -Y, F2-.12), (X, -Y, F2-.12), (X, Y, F2-.12), (-X, Y, F2-.12)][::-1], W_NAT[1], .5)
     zR = cabin(mb, R, X+.12, Y+.12, F2-.02, 2.42, 2.1, 'eave', over=.50, doors=((0, 2.5, '#A8794C'),), wins=((0, .95), (0, 3.9), (1, 1.9), (3, 1.9)), bays=(4, 2)); zb = F2-.05
     rail(mb, R, (-X-.18, yb+.08, zb), (-.35, yb+.08, zb), .92, 2); rail(mb, R, (.45, yb+.08, zb), (X+.18, yb+.08, zb), .92, 2); [rail(mb, R, (sg*(X+.18), yb+.08, zb), (sg*(X+.18), -Y-.1, zb), .92, 1) for sg in (-1, 1)]
-    ladder(mb, R, (.05, yb-.80, F), (.05, yb-.02, zb+.85), .56); stovepipe(mb, R, 1.35, .75, F2+2.6, zR+.7); lantern(mb, R, -.2, -Y-.40, F2+1.75); lantern(mb, R, 1.95, -Y-.36, F+1.9)
+    ladder(mb, R, (.05, yb-.80, F), (.05, yb-.02, zb+.85), .56); stovepipe(mb, R, 1.35, .75, F2+2.6, zR+1.5); lantern(mb, R, -.2, -Y-.40, F2+1.75); lantern(mb, R, 1.95, -Y-.36, F+1.9)
     hung_net(mb, R, -X, -.6, yb+.04, zb+.88, 1.9, 3.); hung_net(mb, R, x0+.1, x0+1.0, y0+.4, F+1.5, 1.2, 5.); [log(mb, R, (x, y0+.4, F-.1), (x, y0+.4, F+1.65), .05, wob=.16) for x in (x0+.05, x0+1.05)]; log(mb, R, (x0-.05, y0+.4, F+1.58), (x0+1.15, y0+.4, F+1.58), .04, wob=.12)
     bunches(mb, R, (.6, yb+.5, F2-.34), (2.1, yb+.5, F2-.34), 5, ('#8C7A46', '#A98A4A', '#7E8F4E')); fishes(mb, R, (-2.2, -Y-.32, F2+1.45), (-1.05, -Y-.32, F2+1.45), 4, .34)
     goods(mb, R, F+.01, (('barrel', 2.75, -2.1), ('barrel', 2.75, -2.75), ('crate', 1.6, -2.85), ('basket', 1.9, -2.3), ('trap', -2.75, -2.0), ('trap', -2.7, -1.2), ('rope', -1.7, -2.9), ('pot', .45, -2.1))); goods(mb, R, zb+.01, (('basket', 1.9, -2.55), ('pot', 1.2, -2.7)))
@@ -207,9 +207,9 @@ def marsh_smokehouse(R):
     return mb, [((x0, y0, F-.3), (x1, y1, F)), ((xl, -1.95, F), (xc+.4, 1.95, F2)), ((xl, -r, F2), (xc, r, top+.6)), ((xc, -r*.82, F2), (xc+r*.75, r*.82, top+.4)), ((xl-.35, -rb, F2-.25), (xc, rb, F2)), ((xc, -rb*.86, F2-.25), (xc+rb*.6, rb*.86, F2)), ((xc+rb*.6, -rb*.62, F2-.25), (xc+rb*.92, rb*.62, F2)), ((xl-.35, -rb, F2), (xc, -rb+.12, F2+1.))]+leg_boxes(xs, ys, F)
 def put_fish(mb, R, sx):
     with put(mb, sx*.04, -.65, .10, 90), tint(mb, '#D8B25E'): fish_sign(mb, R, '#D8B25E')
-def marsh_watchtower(R):
+def marsh_watchtower(R, LEAN=.15):
     """Torre di vedetta storta: quattro montanti legati, scala che gira fuori su quattro rampe, casotto con lanterna e cappello di canne a 9,2 m."""
-    mb = MB(); a, w = 1.75, 1.0; F, rise, n = .9, 2.1, 4; top = F+rise*n; e = a+.18+w; LEAN = .15
+    mb = MB(); a, w = 1.75, 1.0; F, rise, n = .9, 2.1, 4; top = F+rise*n; e = a+.18+w
     for sx in (-1, 1):
         for sy in (-1, 1):
             with tint(mb, BOAT2):

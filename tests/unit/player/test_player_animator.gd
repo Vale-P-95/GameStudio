@@ -32,16 +32,6 @@ func test_every_clip_name_is_in_the_wren_body() -> void:
 	body.free()
 
 
-func test_every_catalog_family_has_a_grip_idle() -> void:
-	for family: String in ["pole", "blade", "twin", "maul", "flail", "hook", "sling", "crossbow"]:
-		var clip := PlayerAnimator.idle_clip(StringName(family), &"Idle")
-		assert_str(String(clip)).override_failure_message(family).is_not_equal("Idle")
-
-
-func test_unknown_family_keeps_the_plain_idle() -> void:
-	assert_str(String(PlayerAnimator.idle_clip(&"lute", &"Idle"))).is_equal("Idle")
-
-
 func test_attack_uses_its_own_anim_first() -> void:
 	assert_str(String(PlayerAnimator.attack_state(&"thrust", &"pole"))).is_equal("thrust")
 
@@ -58,9 +48,9 @@ func test_attack_without_family_clip_falls_back_to_the_swing() -> void:
 
 func test_gait_points_match_the_three_player_speeds() -> void:
 	var stats := PlayerStats.new()
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Walk"]).is_equal(stats.stroll_speed)
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Jog_Fwd"]).is_equal(stats.walk_speed)
-	assert_float(PlayerAnimator.MOVE_POINTS[&"Sprint"]).is_equal(stats.sprint_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Walk"]).is_equal(stats.stroll_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Jog"]).is_equal(stats.walk_speed)
+	assert_float(PlayerAnimator.MOVE_POINTS[&"combat/Gait_Sprint"]).is_equal(stats.sprint_speed)
 
 
 func test_side_step_picks_its_direction() -> void:
@@ -94,10 +84,17 @@ func test_gait_scale_matches_feet_to_ground_speed() -> void:
 	assert_float(PlayerAnimator.gait_time_scale(50.0)).is_equal(PlayerAnimator.GAIT_SCALE_MAX)
 
 
+func test_the_body_pitches_into_a_start_and_back_from_a_stop() -> void:
+	var full := deg_to_rad(PlayerAnimator.PUSH_PITCH_DEGREES)
+	assert_float(PlayerAnimator.push_pitch(100.0)).is_equal_approx(full, 0.001)
+	assert_float(PlayerAnimator.push_pitch(-100.0)).is_equal_approx(-full, 0.001)
+	assert_float(PlayerAnimator.push_pitch(0.0)).is_equal(0.0)
+
+
 func test_skid_uses_the_sprint_brake_when_wren_has_it() -> void:
-	var with_clip := func(clip: StringName) -> bool: return clip == &"Sprint_Stop"
+	var with_clip := func(clip: StringName) -> bool: return clip == &"combat/Move_Stop"
 	var without := func(_clip: StringName) -> bool: return false
-	assert_str(PlayerAnimator.clip_for(&"skid", with_clip)).is_equal("Sprint_Stop")
+	assert_str(PlayerAnimator.clip_for(&"skid", with_clip)).is_equal("combat/Move_Stop")
 	assert_str(PlayerAnimator.clip_for(&"skid", without)).is_equal("Jump_Land")
 	assert_str(PlayerAnimator.clip_for(&"roll", with_clip)).is_equal("Roll")
 
@@ -150,3 +147,22 @@ func test_trimmed_keeps_only_the_middle_of_a_clip() -> void:
 	assert_float(cut.length).is_equal_approx(1.0, 0.001)
 	assert_float(cut.position_track_interpolate(0, 0.0).x).is_equal_approx(0.5, 0.001)
 	assert_float(cut.position_track_interpolate(0, 1.0).x).is_equal_approx(1.5, 0.001)
+
+
+func test_take_off_lasts_until_the_apex() -> void:
+	assert_float(PlayerAnimator.rise_time(5.0, 10.0)).is_equal_approx(0.5, 0.001)
+	assert_float(PlayerAnimator.rise_time(1.0, 10.0)).is_equal(PlayerAnimator.RISE_TIME_MIN)
+	assert_float(PlayerAnimator.rise_time(20.0, 10.0)).is_equal(PlayerAnimator.RISE_TIME_MAX)
+
+
+func test_the_landing_spring_dips_and_returns() -> void:
+	var offset := 0.0
+	var speed := -6.0 * FootPlanter.DIP_GAIN
+	var deepest := 0.0
+	for i in 90:
+		var next := FootPlanter.dip_step(offset, speed, 1.0 / 60.0)
+		offset = next[0]
+		speed = next[1]
+		deepest = minf(deepest, offset)
+	assert_float(deepest).is_between(-FootPlanter.DIP_MAX, -0.08)
+	assert_float(offset).is_equal_approx(0.0, 0.005)

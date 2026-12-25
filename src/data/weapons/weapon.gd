@@ -34,6 +34,16 @@ const MAX_GRAFTS := 3
 ## Where the swing trail starts and ends along the weapon, in metres from the
 ## grip. Zero uses the family's span.
 @export var trail_span := Vector2.ZERO
+@export_group("Carried on the back")
+## Moves the stowed weapon from the rig's seat (head on -Z, +Y away from the back).
+@export var stow_offset := Transform3D.IDENTITY
+## Extra turn about its own length on the back, so that a hook or a blade lies flat on the coat.
+@export_range(-180.0, 180.0, 1.0) var stow_roll_degrees := 0.0
+## Strap that holds the stowed weapon (axis +Y, wearer on -Z). Null: none.
+@export var stow_holder: PackedScene
+## Where the strap goes along the weapon, in metres from the grip, and how many times wider
+## than its model the haft is there.
+@export var stow_holder_fit := Vector2(0.0, 1.0)
 
 
 ## Start and end of the swing trail along the weapon, in metres from the grip.

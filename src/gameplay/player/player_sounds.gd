@@ -19,8 +19,8 @@ const TAKES := {
 	&"wren_jump_land": 2,
 	&"wren_sling_shot": 1,
 	&"wren_hit_weak_spot": 2,
-	&"wren_parry": 2,
-	&"wren_guard_block": 1,
+	&"wren_parry": 3,
+	&"wren_guard_block": 4,
 	&"wren_hurt": 2,
 	&"wren_quill_write": 2,
 	&"wren_bandage": 2,
@@ -55,6 +55,31 @@ const TAKES := {
 	&"wren_perfect_dodge": 1,
 	&"wren_ladder": 1,
 }
+## Recorded takes of the weapon families that have their own sound. A family
+## or a moment without takes keeps Wren's usual sound.
+const WEAPON_DIR := "res://audio/sfx/sfx_weapon_%s_%%02d.wav"
+const WEAPON_SOUNDS: Dictionary[StringName, Dictionary] = {
+	&"maul": {&"swing": &"maul_swing", &"hit": &"maul_hit"},
+	&"flail": {&"swing": &"flail_swing", &"hit": &"flail_hit"},
+	&"hook": {&"swing": &"hookline_throw"},
+	&"twin": {&"swing": &"twin_swing", &"hit": &"twin_hit"},
+	&"crossbow": {&"shot": &"crossbow_shot", &"load": &"crossbow_load"},
+}
+## Taking a weapon out and putting it back: the name of its takes and the
+## seconds from the start of each to its loudest part, draw then stow.
+const CARRY_SOUNDS: Dictionary[StringName, Array] = {
+	&"blade": ["blade", 0.14, 0.04],
+	&"twin": ["twin", 0.3, 0.28],
+	&"maul": ["maul", 0.03, 0.05],
+	&"flail": ["flail", 0.38, 0.6],
+	&"shortbow": ["bow", 0.12, 0.11],
+	&"crossbow": ["crossbow", 0.0, 0.0],
+	&"pole": ["pole", 0.03, 0.17],
+	&"hook": ["hookline", 0.01, 0.26],
+	&"sling": ["sling", 0.15, 0.1],
+}
+## Seconds after a crossbow shot when the string is drawn back again.
+const CROSSBOW_LOAD_AT := 0.6
 ## Metres climbed between two rungs of a ladder.
 const RUNG := 0.4
 ## The sound of each carried skill, heard with its blow in place of the swing.
@@ -140,6 +165,9 @@ var _strikes: Dictionary[Animation, float] = {}
 var _counter_left := 0.0
 var _skill: StringName = &""
 var _rung_height := 0.0
+var _carry: Dictionary[String, AudioStreamRandomizer] = {}
+var _carry_serial := 0
+var _sling_out := false
 
 @onready var player := get_parent() as Player
 
@@ -154,6 +182,17 @@ func _ready() -> void:
 		for i in TAKES[sound]:
 			takes.add_stream(-1, load(DIR % [sound, i + 1]))
 		_streams[sound] = takes
+	for moments: Dictionary in WEAPON_SOUNDS.values():
+		for sound: StringName in moments.values():
+			var recorded := Sfx.takes(WEAPON_DIR % sound, 1.04)
+			if recorded != null:
+				_streams[sound] = recorded
+	for family: StringName in CARRY_SOUNDS:
+		for move: String in ["draw", "stow"]:
+			var key := "%s_%s" % [CARRY_SOUNDS[family][0], move]
+			var carried := Sfx.takes(WEAPON_DIR % key, 1.03)
+			if carried != null:
+				_carry[key] = carried
 	# The parent fills its nodes only when it is ready, after its children.
 	player.ready.connect(_listen, CONNECT_ONE_SHOT)
 
@@ -174,6 +213,54 @@ func _listen() -> void:
 	if _contacts != null:
 		add_child(_contacts)
 		_contacts.planted.connect(_on_foot_planted)
+
+
+## The melee weapon comes out or goes back and changes hands in `wait` seconds.
+func weapon_moved(drawn: bool, wait: float) -> void:
+	var weapon := player.current_weapon()
+	if weapon != null and weapon.family != null:
+		_carry_weapon(weapon.family.id, drawn, wait)
+
+
+## The sling leaves the belt for an aim, or goes back to it after one.
+func sling_moved(aiming: bool, wait: float) -> void:
+	if aiming == _sling_out:
+		return
+	_sling_out = aiming
+	_carry_weapon(&"sling", aiming, wait)
+
+
+## Seconds to hold a draw or a stow back, so that its loudest part falls when the
+## weapon changes hands.
+static func carry_delay(family: StringName, drawn: bool, wait: float) -> float:
+	var entry: Array = CARRY_SOUNDS.get(family, [])
+	if entry.is_empty():
+		return 0.0
+	var peak: float = entry[1 if drawn else 2]
+	return maxf(wait - peak, 0.0)
+
+
+func _carry_weapon(family: StringName, drawn: bool, wait: float) -> void:
+	if not CARRY_SOUNDS.has(family):
+		return
+	var key := "%s_%s" % [CARRY_SOUNDS[family][0], "draw" if drawn else "stow"]
+	if not _carry.has(key):
+		return
+	_carry_serial += 1
+	var delay := carry_delay(family, drawn, wait)
+	if delay <= 0.0:
+		_play_carry(key, _carry_serial)
+		return
+	get_tree().create_timer(delay, false, true).timeout.connect(
+		_play_carry.bind(key, _carry_serial)
+	)
+
+
+func _play_carry(key: String, serial: int) -> void:
+	if serial != _carry_serial:
+		return
+	_page.stream = _carry[key]
+	_page.play()
 
 
 ## Which step sound a floor gives, from what is said of the body under Wren.
@@ -211,14 +298,16 @@ func _watch_actions() -> void:
 			attack == player.get(&"_heavy_attack") or attack == player.get(&"_heavy_followup")
 		)
 		var sound := &"wren_swing_heavy" if heavy else &"wren_swing_light"
-		_start_swing(attack, _skill if _skill != &"" else sound)
+		_start_swing(attack, _skill if _skill != &"" else _weapon_sound(&"swing", sound))
 		_skill = &""
 	_watch_swing(state)
 	_watch_ladder(state)
 	_watch_formula(state, entered)
 	if entered and state == Player.State.AIM:
 		var bow := player.shooter.has_bow()
-		_play(_body, &"wren_bow_draw" if bow else &"wren_sling_stretch")
+		var draw := &"wren_bow_draw" if bow else &"wren_sling_stretch"
+		if _weapon_sound(&"shot", &"") == &"":
+			_play(_body, draw)
 		if not bow:
 			_play(_page, &"wren_sling_whirl")
 	elif entered and (state == Player.State.CLIMB or state == Player.State.LEDGE):
@@ -239,7 +328,12 @@ func _watch_actions() -> void:
 	var fired := player.shooter.fired
 	if fired and not _sling_fired:
 		var bow := player.shooter.has_bow()
-		_play(_body, &"wren_bow_release" if bow else &"wren_sling_shot")
+		var release := &"wren_bow_release" if bow else &"wren_sling_shot"
+		_play(_body, _weapon_sound(&"shot", release) if bow else release)
+		if bow and _weapon_sound(&"load", &"") != &"":
+			get_tree().create_timer(CROSSBOW_LOAD_AT).timeout.connect(
+				_play.bind(_page, _weapon_sound(&"load", &""))
+			)
 	_sling_fired = fired
 	_last_state = state
 	_last_attack = attack
@@ -260,7 +354,7 @@ func _start_swing(attack: AttackData, sound: StringName) -> void:
 	_swing_at = 0.0
 	if attack == null:
 		return
-	_swing_at = maxf(strike_time(attack) - SWING_LEAD[sound], 0.0)
+	_swing_at = maxf(strike_time(attack) - SWING_LEAD.get(sound, 0.1), 0.0)
 	# A held blow waits at the end of its windup: swing when it lets go.
 	if attack.charge_time > 0.0:
 		_swing_at = maxf(_swing_at, attack.windup + 0.01)
@@ -358,10 +452,20 @@ func _on_damaged(info: DamageInfo) -> void:
 func _on_hit_confirmed(info: DamageInfo) -> void:
 	if info.weak_point:
 		_play(_body, &"wren_hit_weak_spot")
+	elif player.state == Player.State.ATTACK and _weapon_sound(&"hit", &"") != &"":
+		_play(_body, _weapon_sound(&"hit", &""))
 	elif _is_light_blade_blow():
 		_play(_body, &"wren_blade_hit")
 	elif player.state == Player.State.ATTACK:
 		_play(_body, &"wren_blade_heavy")
+
+
+## The recorded sound of the weapon in hand for `moment`, or `fallback`.
+func _weapon_sound(moment: StringName, fallback: StringName) -> StringName:
+	var weapon := player.current_weapon()
+	var family: StringName = weapon.family.id if weapon != null and weapon.family != null else &""
+	var sound: StringName = WEAPON_SOUNDS.get(family, {}).get(moment, &"")
+	return sound if _streams.has(sound) else fallback
 
 
 ## A light blow of the melee weapon; the heavy one lands with its own sound.

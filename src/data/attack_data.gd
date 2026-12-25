@@ -36,6 +36,8 @@ extends Resource
 @export_group("AI")
 ## Seconds before a creature may use this attack again.
 @export var cooldown: float = 0.0
+## Attacks the creature likes to chain after this one, best first ("Poi" in the design).
+@export var follow_ups: Array[StringName] = []
 ## First boss phase (1-based) in which the attack is used.
 @export var min_phase: int = 1
 ## Last boss phase in which the attack is used (0: every phase from `min_phase`).
@@ -45,6 +47,9 @@ extends Resource
 @export_range(0.0, 1.0) var aim_cutoff: float = 0.6
 ## Forward speed during the active window (charges, lunges), m/s.
 @export var travel_speed: float = 0.0
+## Metres the body throws itself into the blow while it lands, when the target leaves room.
+## Only the body: the reach of the blow stays where the tell put it.
+@export var step_in: float = 0.0
 
 @export_group("Player moveset")
 ## Animation state the attack plays (see PlayerAnimator.CLIPS).
@@ -80,6 +85,11 @@ extends Resource
 @export var interrupts_charge := false
 ## A thrown stone, not a swing: reaches parts only a shot can (breath sacs).
 @export var ranged := false
+## Special mechanic of the blow, resolved by WeaponEffects: "drop", "whirl",
+## "hook", "stitch" or "pin". Empty: none.
+@export var effect: StringName
+## Defence points ignored when the blow lands on a part still standing.
+@export var defense_pierce: float = 0.0
 @export_group("Trail")
 ## Colour of the weapon trail drawn during the active window.
 @export var trail_color := Color(0.12, 0.09, 0.06, 0.85)

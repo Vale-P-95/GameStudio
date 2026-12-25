@@ -37,7 +37,8 @@ EAST_PATH = [(42, -72, 25.0), (62, -62, 26.0), (78, -40, 26.2), (90, -8, 25.2), 
 LOOKOUT = (-3.5, -25.5)
 OUTPOST, FAMILY, DEN = (84, -56), (108, 44), (52, -118)
 JETTY_AT, JETTY_PARTS = (-34.0, 29.0), 3               # attacco cercato sulla riva, moduli da 3 m
-RIDGES = [([(-76, 252), (70, 252), (96, 252)], 3.8), ([(-16, 178), (8, 172), (30, 178), (52, 172)], 3.6), ([(-26, 146), (-6, 140), (12, 146)], 3.0), ([(18, 124), (40, 118), (54, 124)], 2.6)]   # creste di pressione, altezza
+RIDGES = [([(-76, 252), (70, 252), (96, 252)], 3.8), ([(-16, 178), (8, 172), (30, 178), (52, 172)], 3.6), ([(-26, 146), (-6, 140), (12, 146)], 3.0), ([(18, 124), (40, 118), (54, 124)], 2.6),
+          ([(-28, 92), (6, 99), (30, 94), (46, 90)], 2.3), ([(-48, -116), (-37, -119), (-21, -117), (-12, -114)], 2.6)]   # creste di pressione, altezza
 
 
 def snug(p):
@@ -90,6 +91,15 @@ def shape(X, Z, noise):
     # banchisa: neve portata dal vento, piu' mossa lontano dal campo
     calm = smoothstep(46, 78, np.hypot(X + 2, Z - 28))
     h = SHELF + 0.05 + (0.10 + 0.34 * calm) * np.clip(mid + 0.5 * big, -0.6, 1.4) * smoothstep(1.0, 7.0, shore) + 0.05 * fine * calm
+    # dune di vento, col dorso lungo sopravvento, e gradini di ghiaccio dove la banchisa si e' spaccata
+    ways = np.minimum.reduce([line_field(X, Z, [(*p[:2], 0.0) for p in line])[0] for line in (NORTH_RAMP, SOUTH_RAMP)])
+    open_ = calm * smoothstep(4, 16, ways) * smoothstep(2.5, 9.0, shore) * smoothstep(-1.0, -7.0, bluff)
+    t = ((X * 0.82 + Z * 0.57) / 12.5 + 0.55 * mid + 1.1 * big) % 1.0
+    dune = np.where(t < 0.7, smoothstep(0, 0.7, t), smoothstep(1.0, 0.7, t))
+    h += open_ * 1.5 * dune * np.clip(0.55 + 0.9 * mid, 0.12, 1.2)
+    h += open_ * 0.07 * np.sin((X * 0.82 + Z * 0.57) * 1.55 + 5 * mid + 2 * fine)
+    crack = 1.1 * big + 0.45 * mid + 0.06 * fine
+    h += open_ * (1.3 * smoothstep(0.0, 0.24, crack) + 1.1 * smoothstep(0.38, 0.62, crack) - 0.12 * smoothstep(-0.28, -0.36, crack))
     for line, tall in RIDGES:
         away, along = line_field(X, Z, [(*p, i) for i, p in enumerate(line)])
         gap = 1 - 0.9 * np.exp(-((along - 1.5) / 0.22) ** 2)                 # il varco da cui si passa
@@ -110,7 +120,7 @@ def shape(X, Z, noise):
     h = np.where(d > 0, h * (1 - np.minimum(d, 1)) + np.minimum(d, 1) * SHELF + wall + hills + peaks, h)
     for line in (RIM_PATH, EAST_PATH):                                    # sul piano alto i pendii si raccordano al sentiero
         away, level = line_field(X, Z, line)
-        near = np.where(d > 0, smoothstep(24, 2.2, away), 0)
+        near = np.where(d > 0, smoothstep(14, 2.2, away), 0)
         h = h * (1 - near) + level * near
     for line in (SOUTH_RAMP, NORTH_RAMP):                                 # le rampe tagliano la rupe e poggiano sulla banchisa
         away, level = line_field(X, Z, line)

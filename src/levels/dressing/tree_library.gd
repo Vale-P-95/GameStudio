@@ -12,11 +12,26 @@ const LEVELS := 3
 ## 65 degree camera on a 1080 line screen. The engine scales it for other screens and sizes.
 const LOD_ENDS: Array[float] = [28.0, 75.0]
 ## Leaf atlases that wear the bark of another species.
-const BARK_OF := {"shrub": "oak", "maple": "oak"}
+const BARK_OF := {
+	"shrub": "oak",
+	"maple": "oak",
+	"stillmere_flora": "alder",
+	"cedar_deep_flora": "cedar",
+	"hollow_plains_flora": "alder",
+	"eight_vales_flora": "oak",
+	"narrows_flora": "cedar",
+	"floe_flora": "alder",
+	"scrivenhold_flora": "oak"
+}
 ## Looks that use the pictures of another species.
 const PICTURES_OF := {"fallen_cedar": "cedar"}
 ## Moss and lichen of the bark by species, over the values of the shader.
 const BARK_LOOK := {
+	# Barks of the flora of a land that borrows the pictures of another species (BARK_OF): the
+	# pale poplar of the plains, the blue grey pine of the ice, the near black linden.
+	"hollow_plains_flora": {"weathering": Vector3(1.55, 1.5, 1.42), "moss_amount": 0.2},
+	"floe_flora": {"weathering": Vector3(0.72, 0.86, 1.08), "moss_amount": 0.0},
+	"scrivenhold_flora": {"weathering": Vector3(0.42, 0.42, 0.58), "moss_amount": 0.15},
 	# Dead wood on the ground: the red has washed out to grey brown and moss covers the top.
 	"fallen_cedar":
 	{
@@ -54,6 +69,19 @@ const BARK_LOOK := {
 ## Light on the leaves by species, over the values of the shader: a cedar wood is dark, its
 ## shadows are blue and little light comes through the needles.
 const LEAF_LOOK := {
+	# The small plants of a land (tools/blender/flora): flat leaves and petals keep their own
+	# colours, and are not dissolved when seen edge-on like the sprays of a crown.
+	"stillmere_flora":
+	{
+		"deep_tint": Color(0.62, 0.62, 0.70),
+		"sunny_tint": Color(1.0, 0.98, 0.90),
+		"tone_variation": 0.18,
+		"shadow_tint": Color(0.38, 0.40, 0.56),
+		"mid_tint": Color(0.66, 0.68, 0.66),
+		"light_tint": Vector3(0.98, 0.95, 0.82),
+		"through_strength": 0.22,
+		"edge_dissolve": 0.0,
+	},
 	"maple":
 	{
 		"deep_tint": Color(0.34, 0.24, 0.36),
@@ -86,6 +114,16 @@ const LEAF_LOOK := {
 		"through_strength": 0.3,
 	},
 }
+
+## The lands whose small plants wear the look of "stillmere_flora".
+const FLORA_ATLASES: Array[String] = [
+	"cedar_deep_flora",
+	"hollow_plains_flora",
+	"eight_vales_flora",
+	"narrows_flora",
+	"floe_flora",
+	"scrivenhold_flora",
+]
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
@@ -132,9 +170,10 @@ static func triangles(model: String, level: int) -> int:
 ## Shared material of a part of the trees that use `atlas`: "leaves", "bark", or "cut" (sawn faces
 ## and shelf fungi).
 static func material(part: String, atlas: String) -> ShaderMaterial:
+	var wearer := atlas
 	if part == "bark":
 		atlas = BARK_OF.get(atlas, atlas)
-	var key := "%s|%s" % [part, atlas]
+	var key := "%s|%s" % [part, wearer if part == "bark" and BARK_LOOK.has(wearer) else atlas]
 	if _materials.has(key):
 		return _materials[key]
 	var paint := ShaderMaterial.new()
@@ -146,11 +185,13 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 		paint.set_shader_parameter("moss_amount", 0.0)
 		paint.set_shader_parameter("normal_depth", 0.0)
 	if part == "leaves":
-		_set_look(paint, LEAF_LOOK.get(atlas, {}))
+		var look := "stillmere_flora" if atlas in FLORA_ATLASES else atlas
+		_set_look(paint, LEAF_LOOK.get(look, {}))
 	if part == "bark":
 		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, pictures]
 		paint.set_shader_parameter("bark_normal", load(normal))
 		_set_look(paint, BARK_LOOK.get(atlas, {}))
+		_set_look(paint, BARK_LOOK.get(wearer, {}) if wearer != atlas else {})
 	_materials[key] = paint
 	return paint
 

@@ -1,0 +1,25 @@
+{
+ "name": "tree_thistle_globe_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1980,
+   "bytes": 105468
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 600,
+   "bytes": 35020
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 164,
+   "bytes": 8396
+  }
+ ],
+ "size_m": [
+  0.8,
+  0.81,
+  1.18
+ ]
+}

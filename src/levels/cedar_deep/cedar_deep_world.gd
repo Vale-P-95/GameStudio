@@ -8,6 +8,8 @@
 class_name CedarDeepWorld
 extends StillmereWorld
 
+## Where the moss woman stands [x, z].
+const MOSS_WOMAN_SPOT := Vector2(-45.0, 458.2)
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {
 	"road": [1.3, 1.7],
@@ -47,11 +49,13 @@ const AXE_RANGE := 140.0
 const MODEL_COVER := "forest_log_giant/forest_log_giant"
 const COVER_LENGTH := 9.0
 const PEOPLE_PATH := "res://src/levels/cedar_deep/data/cedar_deep_people.json"
+const ROOMS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_rooms.json"
 const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
 ## The water fills the groove that the terrain has for it.
+const SAWMILL_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_sawmill_boulders.json"
 const RIVER_WIDTH := 4.6
 const RIVER_LOOK := {
 	"water_color": Color("#17303A"),
@@ -62,6 +66,9 @@ const RIVER_LOOK := {
 	"threads": 1.0,
 	"flow": "cedar_run",
 }
+const SPRING_DEEP := Color("#1E5A66")
+const SPRING_SHALLOW := Color("#4FA3A0")
+const SPRING_VISIBLE_TO := 160.0
 const OBJECTS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_objects.json"
 ## Rope bridge of the kit and the span it is built for (m).
 const ROPE_BRIDGE := "forest_rope_bridge_18"
@@ -94,6 +101,17 @@ const FIRE_BEDS := [
 ]
 const SAW_TAKES := ["sfx/sfx_amb_saw_far_01.wav", "sfx/sfx_amb_saw_far_02.wav"]
 const YARD_BED := "ambience/amb_timber_yard_01.ogg"
+const WHEEL_BED := "ambience/amb_sawmill_wheel_01.ogg"
+const CASCADE_BED := "ambience/amb_sawmill_cascade_01.ogg"
+const GLADE_BED := "ambience/amb_stump_clearing_01.ogg"
+const MOSS_DOORS := ["sfx/sfx_moss_door_01.wav", "sfx/sfx_moss_door_02.wav"]
+## Where the wheel turns, from the foot of the flume piece (m).
+const WHEEL_UNDER_FLUME := Vector3(-0.66, 1.7, 0.0)
+## The middle of the channel and the saw bench under its far end, from the same foot.
+const ALONG_FLUME := Vector3(4.0, 3.5, 0.0)
+const SAW_BENCH := Vector3(-9.0, 1.0, -2.0)
+const FLUME_BEDS := ["ambience/amb_sawmill_flume_01.ogg", "ambience/amb_sawmill_flume_02.ogg"]
+const SAW_BEDS := ["ambience/amb_sawmill_saw_01.ogg", "ambience/amb_sawmill_saw_02.ogg"]
 const GORGE_BED := "ambience/amb_cedar_gorge_01.ogg"
 const CUTTERS_BED := "ambience/amb_cutters_village_01.ogg"
 const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
@@ -112,14 +130,26 @@ func _init() -> void:
 	shadow_map_size = 2048
 	# 0.8 ms less in the gorge on a GTX 1660 Super, with the same look.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	# The trunks and the mist close the view long before.
 	shadow_distance = 140.0
 	start_preset = "cedar_morning"
+	gathering_path = "res://src/levels/cedar_deep/data/cedar_deep_gathering.json"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_EARTH
+	# Forest paths: moss eats into them, needles cover them.
+	ground.path_ragged = 2.6
+	ground.path_threadbare = 0.45
+	ground.path_litter = 0.35
+
+
+## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
+func _build_environment() -> void:
+	CedarOutposts.merge_into(layout.data)
+	super._build_environment()
 
 
 ## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
@@ -172,17 +202,23 @@ func _build_level_content() -> void:
 	# The barrels, carts and tools of the villages are the ones of the Hollow Plains kit.
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	kinds.merge(layout.data.get(CedarOutposts.KINDS_KEY, {}), true)
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	VillageLights.build(objects, layout.data, height_at)
+	_build_machines()
 	_build_river()
+	_build_springs()
 	var walls := GorgeWalls.new()
 	walls.name = "GorgeWalls"
 	add_child(walls)
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
+	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
+	_sound_stump_clearing()
+	_add_moss_woman()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
@@ -193,6 +229,15 @@ func _build_level_content() -> void:
 	var camp := layout.poi_position("C06a") + Vector3.UP * 3.0
 	_add_spot(self, "CuttersVillage", load(AUDIO_DIR + CUTTERS_BED), camp, 55.0)
 	_build_squonk_glen()
+
+
+## The great machines of the forest, where the layout places them.
+func _build_machines() -> void:
+	for spot: Dictionary in layout.data.get("machines", []):
+		var machine := Machine.create(spot["kind"], spot["key"])
+		machine.position = Vector3(spot["x"], spot["y"], spot["z"])
+		machine.rotation.y = deg_to_rad(spot["yaw"])
+		add_child(machine)
 
 
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
@@ -252,6 +297,89 @@ func _build_river() -> void:
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+
+
+## The still water of the springs of the outposts, a disc inside each stone rim.
+func _build_springs() -> void:
+	for spring: Array in layout.data.get("springs", []):
+		var disc := CylinderMesh.new()
+		disc.top_radius = float(spring[3])
+		disc.bottom_radius = disc.top_radius
+		disc.height = 0.02
+		disc.cap_bottom = false
+		disc.radial_segments = 32
+		var material := StorybookAtmosphere.make_water_material("river")
+		# A clear pool under the crowns: no march over the screen, the stones show through.
+		material.set_shader_parameter("deep_color", SPRING_DEEP)
+		material.set_shader_parameter("shallow_color", SPRING_SHALLOW)
+		material.set_shader_parameter("reflection_strength", 0.0)
+		material.set_shader_parameter("foam_strength", 0.0)
+		material.set_shader_parameter("shore_fade", 0.2)
+		material.set_shader_parameter("alpha_shallow", 0.6)
+		var water := MeshInstance3D.new()
+		water.name = "Spring"
+		water.mesh = disc
+		water.material_override = material
+		water.position = Vector3(float(spring[0]), float(spring[1]), float(spring[2]))
+		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		water.visibility_range_end = SPRING_VISIBLE_TO
+		add_child(water)
+
+
+## The moving water of the sawmill and the mossy boulders around its step in the stream.
+func _build_sawmill(patches: Dictionary) -> void:
+	var water := SawmillWater.new()
+	water.name = "SawmillWater"
+	water.setup(layout.data["sawmill_water"])
+	add_child(water)
+	_sound_sawmill(water, layout.data["sawmill_water"])
+	var stones := GorgeWalls.new()
+	stones.name = "SawmillBoulders"
+	stones.use(GorgeWalls.DIR, {}, SAWMILL_BOULDERS)
+	add_child(stones)
+	stones.build(patches)
+
+
+## The wheel under the mouth of the flume and the step of the stream below it.
+func _sound_sawmill(water: Node3D, data: Dictionary) -> void:
+	var flume: Array = data["flume"]
+	var wheel := Vector3(flume[0], flume[1], flume[2]) + WHEEL_UNDER_FLUME
+	_add_spot(water, "WheelSound", load(AUDIO_DIR + WHEEL_BED), wheel, 32.0)
+	var cascade: Array = data["cascade"]
+	var fall := Vector3(cascade[0], cascade[1] - float(cascade[5]) * 0.5, cascade[2])
+	_add_spot(water, "CascadeSound", load(AUDIO_DIR + CASCADE_BED), fall, 28.0)
+	var channel := Vector3(flume[0], flume[1], flume[2]) + ALONG_FLUME
+	_add_spot(water, "FlumeSound", _either(FLUME_BEDS), channel, 20.0)
+	# The blade works beside the wheel that drives it, and rests between two logs.
+	var bench := Vector3(flume[0], flume[1], flume[2]) + SAW_BENCH
+	_add_spot(water, "SawSound", _either(SAW_BEDS), bench, 36.0)
+
+
+## The houses of the hamlet with a furnished inside, each with its doors in meta "doors".
+func _furnished_houses() -> Array[Node3D]:
+	return HouseRooms.furnish(objects, ROOMS_PATH)
+
+
+## A looping stream that keeps one of `takes`, picked when the land loads.
+func _either(takes: Array) -> AudioStream:
+	return load(AUDIO_DIR + takes[randi() % takes.size()])
+
+
+## The moss woman stands by the great notched stump (S-PP4).
+func _add_moss_woman() -> void:
+	var at := _ground(MOSS_WOMAN_SPOT.x, MOSS_WOMAN_SPOT.y)
+	add_child(LittleDweller.create("donna_muschio", at, 40.0))
+
+
+## The Notched Stump Clearing: the hush of the moss folk and, now and then, one of their doors.
+func _sound_stump_clearing() -> void:
+	var at := layout.poi_position("C11d")
+	var here := _ground(at.x, at.z)
+	_add_spot(self, "StumpClearing", load(AUDIO_DIR + GLADE_BED), here + Vector3.UP, 26.0)
+	var doors := AudioStreamRandomizer.new()
+	for take: String in MOSS_DOORS:
+		doors.add_stream(-1, load(AUDIO_DIR + take))
+	_add_spot(self, "MossDoor", doors, here + Vector3.UP * 0.2, 14.0, Vector2(9.0, 24.0))
 
 
 func _build_timber_yard() -> void:

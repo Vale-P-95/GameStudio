@@ -8,6 +8,8 @@ render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specula
 #include "res://assets/art/shaders/wind.gdshaderinc"
 // Seconds of the water clock, shared with WaterWaves on the CPU so boats ride these waves.
 global uniform float water_time;
+// Toward the sun (xyz) and how hard it shines (w), set by DayNightCycle.
+global uniform vec4 sun_glint;
 // 0 keeps the surface flat (rivers), 1 is the lake swell.
 uniform float wave_height = 0.0;
 
@@ -39,6 +41,9 @@ uniform float roughness : hint_range(0.0, 1.0) = 0.05;
 // Brighter, sky-coloured edge where the water is seen at a grazing angle.
 // Share of the open sky the surface gives back: low for a shaded pool that shows its bed.
 uniform float sky_shine : hint_range(0.0, 1.0) = 0.5;
+// Stars of sun on the waves, thickest toward the sun: 0 off.
+uniform float glitter : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 glitter_color : source_color = vec3(1.0, 0.95, 0.8);
 uniform float fresnel_power = 4.0;
 uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.12;
 uniform vec3 fresnel_color : source_color = vec3(0.82, 0.86, 0.82);
@@ -165,6 +170,30 @@ void vertex() {
 	NORMAL = normalize(vec3(-grad.x * wave_height, 1.0, -grad.y * wave_height));
 }
 
+// One four-pointed star per cell of the sea, each twinkling in its own time. The cells double
+// with the distance, so the stars stay a few pixels wide instead of turning into noise.
+float star_field(vec2 at, float away) {
+	float size = 0.3 * pow(2.0, floor(log2(max(away / 14.0, 1.0))));
+	vec2 id = floor(at / size);
+	float luck = fract(sin(dot(id, vec2(127.1, 311.7))) * 43758.5453);
+	float other = fract(luck * 71.7);
+	vec2 p = fract(at / size) - 0.5 - (vec2(luck, other) - 0.5) * 0.5;
+	float star = smoothstep(0.012, 0.0, abs(p.x * p.y)) * smoothstep(0.26, 0.02, length(p));
+	float twinkle = pow(max(sin(TIME * (1.6 + other * 2.4) + luck * 6.2831853), 0.0), 8.0);
+	return star * twinkle * step(0.45, fract(luck * 13.3));
+}
+
+// Smooth value noise, for the broken road of the moon.
+float moon_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec4 h = fract(sin(vec4(
+			dot(i, vec2(127.1, 311.7)), dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7)),
+			dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7)), dot(i + vec2(1.0), vec2(127.1, 311.7)))) * 43758.5453);
+	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+}
+
 void fragment() {
 	// Water depth along the view ray: scene depth behind the surface minus the surface depth.
 	float raw = texture(depth_texture, SCREEN_UV).r;
@@ -207,6 +236,8 @@ void fragment() {
 			+ texture(normal_b, world_xz * 0.73 - wind_field.xy * TIME * 0.02).g * 0.45;
 	foam *= smoothstep(0.47, 0.56, tear) * foam_strength;
 	bool river = flow_length > 0.0;
+	// How far a stretch of river is, for the eye: 0 near, 1 across the plain.
+	float distant = 0.0;
 	vec2 along = vec2((UV.x - 0.5) * flow_width, UV.y);
 	vec2 velocity = vec2(0.0);
 	if (river) {
@@ -218,9 +249,23 @@ void fragment() {
 				+ carried(normal_b, along, velocity, vec2(1.3, 0.45)).g * 0.4;
 		// The channels of a normal map stay close to 0.5: spread them before the cut.
 		lace = (lace - 0.5) * 3.0 + 0.5;
+		// Far away the threads are thinner than a pixel and break into dashes: their mean.
+		float far = clamp(fwidth(UV.y) * 1.6 - 0.15, 0.0, 1.0);
+		lace = mix(lace, 0.5, far);
 		float wanted = clamp(flow.b + smoothstep(0.25, 0.9, fall), 0.0, 1.0);
 		float threads = smoothstep(0.66 - wanted * 0.3, 0.74 - wanted * 0.24, lace);
 		foam = max(foam, threads * mix(0.4, 0.95, wanted));
+		// A fall stays one white sheet from any distance.
+		// Never a flat white stripe: the sheet thins and thickens as it slides.
+		float slide = carried(normal_a, along, velocity, vec2(0.2, 0.07)).g;
+		foam = max(foam, smoothstep(0.3, 0.9, fall) * far * clamp(0.4 + (slide - 0.5) * 3.0, 0.1, 0.65));
+		// From across the plain the whole course would be one white scratch: only short falls
+		// stay white, with water between them.
+		float away = smoothstep(15.0, 55.0, -VERTEX.z);
+		float steps = smoothstep(0.1, 0.8, sin(UV.y * 0.8 + sin(UV.y * 0.23) * 2.0));
+		foam *= mix(1.0, 0.12 + 0.6 * steps * smoothstep(0.2, 0.6, fall), away);
+		col = mix(col, shallow_color * 0.8, away * 0.6);
+		distant = away;
 		// Darker and paler bands slide with the water, so the current reads even where it is calm.
 		col = mix(col, shallow_color * 1.5, smoothstep(0.5, 0.75, lace) * 0.3);
 	}
@@ -255,13 +300,40 @@ void fragment() {
 		seen = hit.rgb;
 	}
 
+	// From far off the sky and the sun on the thin course drew it as one white scratch.
+	mirror *= 1.0 - distant;
 	ALBEDO = col * (1.0 - mirror);
 	EMISSION = seen * mirror;
-	ROUGHNESS = mix(roughness, 1.0, foam);
-	SPECULAR = sky_shine;
+	ROUGHNESS = mix(roughness, 1.0, max(foam, distant));
+	SPECULAR = sky_shine * (1.0 - distant);
+	if (glitter > 0.0 && sun_glint.w > 0.0) {
+		vec3 to_eye = CAMERA_POSITION_WORLD - (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float toward = dot(normalize(-to_eye.xz), normalize(sun_glint.xz + vec2(1e-4)));
+		// A broad path under the sun and a few strays everywhere else.
+		float path = 0.12 + pow(max(toward, 0.0), 6.0);
+		// Over 1 the light is a land's own moon: it also lays a broken silver road on the sea.
+		float moon = step(1.0, sun_glint.w);
+		float shine = sun_glint.w - moon;
+		EMISSION += glitter_color * glitter * shine * path * 4.0
+				* star_field(world_xz + wind_field.xy * TIME * 0.1, length(to_eye));
+		if (moon > 0.0) {
+			// Short strokes of light across the road, irregular like brush marks.
+			vec2 at = vec2(world_xz.x * 0.45, world_xz.y * 1.5 + sin(world_xz.x * 0.23) * 2.0);
+			float strokes = moon_noise(at + vec2(TIME * 0.35, TIME * 0.6))
+					* moon_noise(at * 0.47 - vec2(TIME * 0.2, TIME * 0.31) + 17.0);
+			float road = pow(max(toward, 0.0), 120.0) * smoothstep(12.0, 45.0, length(to_eye));
+			EMISSION += vec3(0.5, 0.64, 0.86) * shine * road * smoothstep(0.22, 0.52, strokes) * 0.9;
+		}
+	}
 	float body = mix(alpha_shallow, alpha_deep, deep);
 	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));
 	// The ribbon of a river thins out at its own edges.
-	float rim_fade = river ? smoothstep(1.0, 0.86, abs(UV.x - 0.5) * 2.0) : 1.0;
+	float rim_fade = 1.0;
+	if (river) {
+		// The course swells and pinches as it runs, or it reads as a pipe of one width.
+		float bank = 0.74 + 0.18 * sin(UV.y * 1.7) * sin(UV.y * 0.53 + 2.0)
+				+ 0.08 * sin(UV.y * 4.3 + UV.x * 2.0);
+		rim_fade = smoothstep(bank, bank - 0.2, abs(UV.x - 0.5) * 2.0);
+	}
 	ALPHA = clamp(body + foam, 0.0, 1.0) * rim_fade;
 }

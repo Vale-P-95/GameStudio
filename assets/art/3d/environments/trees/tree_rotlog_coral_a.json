@@ -1,0 +1,25 @@
+{
+ "name": "tree_rotlog_coral_a",
+ "lods": [
+  {
+   "bark_tris": 192,
+   "leaf_tris": 1982,
+   "bytes": 99928
+  },
+  {
+   "bark_tris": 100,
+   "leaf_tris": 692,
+   "bytes": 39700
+  },
+  {
+   "bark_tris": 60,
+   "leaf_tris": 190,
+   "bytes": 14084
+  }
+ ],
+ "size_m": [
+  2.63,
+  1.14,
+  1.16
+ ]
+}

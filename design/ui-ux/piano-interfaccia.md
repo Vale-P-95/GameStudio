@@ -111,7 +111,7 @@ Stato: **C'è** (nel gioco, da vestire con lo stile), **Parziale**, **Da fare**.
 
 | ID | Elemento | Stato | Fase |
 | --- | --- | --- | --- |
-| C01 | Cornice del quaderno con schede laterali | Da fare | 3 |
+| C01 | Cornice del quaderno con schede laterali | Parziale (schede Pagine, Banco, Kit, Mappa in alto, anche con LB/RB) | 3 |
 | C02 | Indice delle creature per terra | Parziale | 3 |
 | C03 | Pagina della creatura (tre stati) | C'è | 3 |
 | C04 | Appunti e collegamento di una riga | Parziale | 3 |
@@ -119,11 +119,11 @@ Stato: **C'è** (nel gioco, da vestire con lo stile), **Parziale**, **Da fare**.
 | C06 | Racconti raccolti e fonti | Da fare | 3 |
 | C07 | Mappa | C'è | 3 |
 | C08 | Pagina di Wren: Passage e slot | Da fare | 3 |
-| C09 | Albero delle abilità (con inventario) | Da fare | 3 |
-| C10 | Kit da caccia (con inventario) | Da fare | 3 |
+| C09 | Albero delle abilità (con inventario) | C'è (si apre dalla scheda Kit) | 3 |
+| C10 | Kit da caccia (con inventario) | C'è (scheda Kit: cintura, scorte, rastrelliera) | 3 |
 | C11 | Banco delle armi (con inventario) | Parziale | 3 |
 | C12 | Aspetto e vestiti di Wren | C'è | 3 |
-| C13 | Collezionabili per terra (con inventario) | Da fare | 3 |
+| C13 | Collezionabili per terra (con inventario) | C'è a Stillmere (25 pezzi, pagina Raccolte); altre terre e interni da fare | 3 |
 | C14 | Pagine d'aiuto | Parziale | 3 |
 | C15 | Statistiche e tempo di gioco | Da fare | 4 |
 
@@ -301,3 +301,30 @@ Barra di vita, suggerimenti, richieste di azione, note a margine, «Parla» e sc
 ![Stillmere](../../production/qa/evidence/menu/pergamena-stillmere.jpg)
 
 ![Pianure](../../production/qa/evidence/menu/pergamena-pianure.jpg)
+
+## 16. Menu, gamepad e transizioni a 1080p (23/12)
+
+- **Menu iniziale:** il dipinto di Stillmere (concept 03, `assets/ui/menu/backdrop.jpg`) si muove lentissimo dietro la pagina, che sta a sinistra. Voci a 34 px.
+- **Gamepad:** A sceglie e B torna indietro in ogni menu (`ui_accept` e `ui_cancel` in `project.godot`). Richieste a schermo, suggerimenti e piè di pagina dei menu nominano il tasto dell'ultimo dispositivo usato (`GameSession.glyphs`, `HintData.key_label`).
+- **Transizioni:** menu, pausa e riquadro di dialogo salgono in dissolvenza; tra menu e terre c'è il buio del libro chiuso (`ScreenFade`). Con «riduci movimento» restano solo le dissolvenze.
+- **Dialoghi:** mentre si parla la barra, la mappa e i suggerimenti si nascondono.
+- **Audio:** stessa pagina degli altri menu, con cursori a goccia d'inchiostro.
+
+![Schermate](../../production/qa/evidence/menu/tavola-schermate-1080p.jpg)
+
+## 17. Menu e sottomenu: la tavola illustrata (24/12)
+
+Valerio ha scelto lo stile **C** tra tre proposte: nessun foglio di carta, parole sul dipinto sotto un velo d'inchiostro, oro per ciò che è scelto, **Fraunces** per i titoli e **Alegreya Sans** per il resto (OFL, coprono Ḫ). Vale per i menu; scritte a schermo, dialoghi e quaderno restano in pergamena (§2). Sostituisce le regole del §2 solo per i menu.
+
+```text
+Titolo ─ Continua / Nuova partita / Carica / Opzioni / Crediti / Esci
+Pausa  ─ Riprendi / Opzioni / Torna all'ultima lettura / Menu principale / Esci   (le ultime tre chiedono conferma)
+Opzioni ─ Gioco · Video · Audio · Comandi · Accessibilità   (LB/RB, Q/E o clic)
+```
+
+- **Segnalibri:** tre, con terra, data e pagine; "Nuova partita" usa il primo vuoto, se sono pieni chiede quale sovrascrivere. Il salvataggio tiene una copia `.bak`.
+- **Comandi:** sensibilità e inversione della visuale, poi tutti i tasti.
+- **Codice:** `src/ui/menu/` (`menu_style.gd`, `menu_sheet.gd`, `options_hub.gd`, `options_page.gd`, `slots_screen.gd`, `confirm_dialog.gd`, `credits_screen.gd`). Foto: `tools/godot/capture_menus.tscn`.
+- **Non c'è ancora:** dimensione del testo, schermata di caricamento con una riga del Bestiario, regolazione di luminosità e area sicura.
+
+![Menu](../../production/qa/evidence/menu/tavola-menu-illustrata.jpg)

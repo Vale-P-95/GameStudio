@@ -25,3 +25,5 @@ aim_cutoff = 0.6
 travel_speed = 0.0
 hit_width = 3.0
 hit_centered = false
+follow_ups = Array[StringName]([&"t_bite_pair"])
+step_in = 1.9

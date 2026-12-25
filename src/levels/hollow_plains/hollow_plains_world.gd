@@ -5,6 +5,8 @@
 class_name HollowPlainsWorld
 extends StillmereWorld
 
+## Where the domovoj waits [x, z], by the loom.
+const DOMOVOJ_SPOT := Vector2(-90.4, 321.4)
 ## Warm cream of the walls and of the ruined keep, the lightest note of the village (concept
 ## hollow-plains-insieme-borgo-sotto-rovina.jpg).
 const STONE_TINT := Vector3(1.58, 1.38, 1.16)
@@ -28,7 +30,7 @@ const PAINTED_PATHS := {
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.9
 ## The painted earth is darker than the dusty roads of the concept (#A97A50).
-const DIRT_TINT := Color(1.38, 1.32, 1.26)
+const DIRT_TINT := Color(1.66, 1.62, 1.52)
 ## The earth of a kitchen garden: half length of its heart line and full width around it (m).
 const GARDEN_HALF := 1.0
 const GARDEN_CORE := 1.5
@@ -39,6 +41,7 @@ const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
 
 var objects: ObjectPlacer
+var _zones: Dictionary = {}
 
 
 func _init() -> void:
@@ -52,9 +55,19 @@ func _init() -> void:
 	landing_path = ""
 	gathering_path = DATA_DIR + "hollow_plains_gathering.json"
 	stone_tint = STONE_TINT
+	kit_atlas = "hollow_plains"
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
+
+
+func _prepare_layout() -> void:
+	_zones = HollowPlainsZones.load_all()
+	HollowPlainsZones.merge(layout.data, _zones)
+
+
+func _shape_terrain(heights: Image) -> void:
+	HollowPlainsZones.carve(heights, layout.data.get("carve", []))
 
 
 ## Dry grass on the flat, sienna earth on slopes and roads, stream gravel, ploughed fields.
@@ -126,7 +139,8 @@ func _build_level_content() -> void:
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
-	objects.build(layout.data["objects"], ObjectPlacer.load_kinds(OBJECTS_PATH), height_at)
+	var kinds := HollowPlainsZones.kinds_with(ObjectPlacer.load_kinds(OBJECTS_PATH), _zones)
+	objects.build(layout.data["objects"], kinds, height_at)
 	for course: Dictionary in layout.data.get("brooks", []):
 		var brook := Brook.new()
 		brook.name = String(course["id"]).to_pascal_case()
@@ -134,11 +148,56 @@ func _build_level_content() -> void:
 		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
+	RottenBoard.build(objects, layout.data.get("rotten_boards", []), LAYER_PLAYER_BODY)
+	_build_machines()
+	for pool: Dictionary in layout.data.get("pools", []):
+		_add_pool(pool)
 	_add_land_bed()
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)
+	_add_house_spirit()
 	if show_poi_labels:
 		_build_creature_boxes()
+
+
+## Still water in a stone basin: a flat rectangle at its own height, in its own colours.
+func _add_pool(pool: Dictionary) -> void:
+	var from := Vector2(float(pool["x0"]), float(pool["z0"]))
+	var to := Vector2(float(pool["x1"]), float(pool["z1"]))
+	var plane := PlaneMesh.new()
+	plane.size = to - from
+	var material := StorybookAtmosphere.make_water_material("lake")
+	material.set_shader_parameter("deep_color", Color(String(pool["deep"])))
+	material.set_shader_parameter("shallow_color", Color(String(pool["shallow"])))
+	var water := MeshInstance3D.new()
+	water.name = "Pool"
+	water.mesh = plane
+	water.material_override = material
+	var middle := (from + to) * 0.5
+	water.position = Vector3(middle.x, float(pool["y"]), middle.y)
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	objects.add_child(water)
+
+
+## The domovoj waits by the loom of the empty house (S-PP2).
+func _add_house_spirit() -> void:
+	var at := Vector3(DOMOVOJ_SPOT.x, height_at(DOMOVOJ_SPOT.x, DOMOVOJ_SPOT.y), DOMOVOJ_SPOT.y)
+	add_child(LittleDweller.create("domovoj", at, -45.0))
+
+
+## The great machines of the plains (the sail wagon), where the zone files place them. "to" is
+## where a wagon rolls to, as an [x, z] offset on the ground.
+func _build_machines() -> void:
+	for spot: Dictionary in layout.data.get("machines", []):
+		var machine := Machine.create(spot["kind"], spot["key"])
+		var x := float(spot["x"])
+		var z := float(spot["z"])
+		var to: Array = spot.get("to", [0.0, 0.0])
+		var rise := height_at(x + float(to[0]), z + float(to[1])) - height_at(x, z)
+		machine.position = Vector3(x, height_at(x, z), z)
+		machine.rotation.y = deg_to_rad(float(spot["yaw"]))
+		machine.destination = Vector3(float(to[0]), rise, float(to[1]))
+		add_child(machine)
 
 
 ## The wind over the dry grass, with crows far away: the plains have no theme yet.
@@ -156,16 +215,36 @@ func _add_land_bed() -> void:
 		spot.max_distance = float(village["r"]) * 1.5
 		spot.position = Vector3(centre[0], height_at.call(centre[0], centre[1]) + 2.0, centre[1])
 		add_child(spot)
+	_add_orchard_sound(layout.data["objects"])
+
+
+## The abandoned orchard: heard from the middle of its fruit trees.
+func _add_orchard_sound(pieces: Array) -> void:
+	var sum := Vector2.ZERO
+	var trees := 0
+	for piece: Dictionary in pieces:
+		if piece["k"] == "orchard_tree":
+			sum += Vector2(float(piece["x"]), float(piece["z"]))
+			trees += 1
+	if trees == 0:
+		return
+	var at := sum / trees
+	var spot := LandSpot.new()
+	spot.name = "Orchard"
+	spot.stream = load("res://audio/ambience/amb_orchard_village_01.ogg")
+	spot.unit_size = 7.0
+	spot.max_distance = 40.0
+	spot.position = Vector3(at.x, height_at(at.x, at.y) + 2.0, at.y)
+	add_child(spot)
 
 
 ## The hill brook trickles at three points along its course.
 func _add_brook_sound(points: Array) -> void:
-	var stream: AudioStream = load("res://audio/ambience/amb_plains_stream_01.ogg")
 	for i in [2, points.size() / 2, points.size() - 3]:
 		var at := Vector2(float(points[i][0]), float(points[i][1]))
 		var spot := LandSpot.new()
 		spot.name = "Brook%d" % i
-		spot.stream = stream
+		spot.stream = load("res://audio/ambience/amb_brook_pools_%02d.ogg" % (i % 2 + 1))
 		spot.position = Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y)
 		spot.unit_size = 3.0
 		spot.max_distance = 25.0

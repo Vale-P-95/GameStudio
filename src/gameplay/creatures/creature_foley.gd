@@ -15,6 +15,17 @@ const STRIDES: Dictionary[StringName, float] = {
 	&"hodag": 2.2, &"kappa": 0.9, &"humbaba": 3.6, &"tarantasio": 0.0, &"mapinguari": 1.1
 }
 
+## What the blade lands on, heard with its blow. Fur sounds like hide.
+const IMPACT_DIR := "res://audio/sfx/sfx_combat_impact_%s_%%02d.wav"
+const IMPACTS: Dictionary[int, String] = {
+	CreatureData.Surface.FLESH: "flesh",
+	CreatureData.Surface.FUR: "flesh",
+	CreatureData.Surface.SCALES: "scales",
+	CreatureData.Surface.SHELL: "shell",
+	CreatureData.Surface.BARK: "bark",
+}
+## Creatures whose breaking parts have a sound of their own elsewhere.
+const OWN_BREAK: Array[StringName] = [&"sasabonsam"]
 const TELL_DIR := "res://audio/sfx/sfx_tell_%s_%s_01.wav"
 var tell: AudioStreamPlayer3D
 var players: Dictionary[StringName, AudioStreamPlayer3D] = {}
@@ -69,13 +80,23 @@ func _listen() -> void:
 			_contacts.min_gap = 0.18
 			add_child(_contacts)
 			_contacts.planted.connect(_on_foot_planted)
+	var impact := Sfx.takes(IMPACT_DIR % IMPACTS[_creature.data.surface])
+	if impact != null:
+		players[&"impact"] = _make_player(impact)
 	Events.hit_landed.connect(_on_hit_landed)
 	for moment: StringName in [&"posture_break", &"yield"]:
 		var takes := Sfx.takes("res://audio/sfx/sfx_combat_" + moment + "_%02d.wav")
 		if takes != null:
 			players[moment] = _make_player(takes)
+	var breaking := players.get(&"spine_break") as AudioStreamPlayer3D
+	if breaking == null and not OWN_BREAK.has(_creature.data.id):
+		breaking = _make_player(Sfx.takes("res://audio/sfx/sfx_combat_part_break_%02d.wav"))
+		players[&"spine_break"] = breaking
+	# A big body that gives up goes down with all its weight.
+	if _creature.data.size >= CreatureData.Size.LARGE:
+		players[&"fall"] = _make_player(Sfx.takes("res://audio/sfx/sfx_combat_fall_%02d.wav"))
 	Events.creature_stunned.connect(_on_moment.bind(&"posture_break"))
-	Events.creature_yielded.connect(_on_moment.bind(&"yield"))
+	Events.creature_yielded.connect(_on_yielded)
 	tell = _make_player(null)
 	_creature.attack_started.connect(_on_attack_started)
 	for part in _creature.find_children("*", "BreakablePart", true, false):
@@ -115,13 +136,23 @@ func _on_attack_started(attack: AttackData) -> void:
 
 
 func _on_hit_landed(info: DamageInfo) -> void:
-	if info.target == _creature:
-		play(&"hurt")
+	if info.target != _creature:
+		return
+	play(&"hurt")
+	# Arrows and stones have their own arrival; a stopped blow never reaches the skin.
+	if not (info.ranged or info.blocked or info.parried):
+		play(&"impact")
 
 
 func _on_moment(creature_id: StringName, moment: StringName) -> void:
 	if creature_id == _creature.data.id:
 		play(moment)
+
+
+## One connection for both sounds: Godot refuses a second one with another bound argument.
+func _on_yielded(creature_id: StringName) -> void:
+	_on_moment(creature_id, &"yield")
+	_on_moment(creature_id, &"fall")
 
 
 func _on_dive_changed(diving: bool) -> void:

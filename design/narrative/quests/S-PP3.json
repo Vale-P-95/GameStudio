@@ -1,0 +1,48 @@
+{
+  "questId": "S-PP3",
+  "name": "Tre colpi nello scafo",
+  "type": "Side",
+  "questKind": "discovery",
+  "goal": "Aiutare il klabautermann a calafatare una barca senza mai guardarlo",
+  "offer": {
+    "giverNpcId": null,
+    "note": "Si sente di notte: tre colpi dentro uno scafo tirato in secca"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-10",
+      "state": "Active"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_pp3_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_pp3_listen",
+          "type": "Custom",
+          "description": "Ascolta i tre colpi e trova la falla"
+        },
+        {
+          "objectiveId": "s_pp3_supply",
+          "type": "Custom",
+          "description": "Lascia pece e stoppa sul ponte"
+        },
+        {
+          "objectiveId": "s_pp3_leave",
+          "type": "Custom",
+          "description": "Allontanati senza voltarti"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti sul klabautermann; la barca torna in acqua"
+    }
+  ],
+  "isFailable": false
+}

@@ -137,6 +137,9 @@ static func patch(kind: String) -> ArrayMesh:
 	rng.seed = hash(SAME_LAY.get(kind, kind))
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# UV holds the foot of the blade in the patch (x, z), so that a whole blade gives way together
+	# when something treads on it. What sets no foot moves with the middle of the patch.
+	surface.set_uv(Vector2.ZERO)
 	if FLOWERS.has(kind):
 		_add_flowers(surface, rng, FLOWERS[kind])
 		return surface.commit()
@@ -198,6 +201,7 @@ static func _add_blade(
 	tone: float,
 	bends: int
 ) -> void:
+	surface.set_uv(Vector2(foot.x, foot.z))
 	var side := Vector3(-out.z, 0.0, out.x)
 	# Mostly upright normals: the meadow takes the light of the ground it stands on.
 	var normal := (Vector3.UP * 1.6 + out * 0.7).normalized()
@@ -227,6 +231,7 @@ static func _add_blade(
 static func _add_ear(
 	surface: SurfaceTool, rng: RandomNumberGenerator, foot: Vector3, ear: Array
 ) -> void:
+	surface.set_uv(Vector2(foot.x, foot.z))
 	var tall := float(ear[1]) * rng.randf_range(0.8, 1.1)
 	var bold := float(ear[3])
 	var angle := rng.randf() * TAU

@@ -911,4 +911,5 @@ def paint_flap(h, w):
     return Patch(ink(col, np.exp(-((near / 0.03) ** 2)) * 0.5), height, 0.62)
 
 
-main()
+if __name__ == "__main__":
+    main()

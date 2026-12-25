@@ -17,43 +17,44 @@ const PAINTED_PATHS := {
 	"road": [1.2, 1.6], "trail": [0.55, 1.0], "tracking": [0.35, 0.9], "steps": [0.6, 0.8]
 }
 const GROUND_UV_SCALE := 0.11
-const ROCK_UV_SCALE := 0.05
-const GROUND_NORMAL_DEPTH := 1.1
+const ROCK_UV_SCALE := 0.022
+const GROUND_NORMAL_DEPTH := 0.8
 const TINTS: Dictionary[int, Color] = {
-	0: Color(0.89, 0.95, 1.05),
-	LAYER_ROCK: Color(0.98, 0.92, 0.84),
-	LAYER_TROD: Color(0.89, 0.94, 1.05),
+	0: Color(0.80, 0.90, 1.10),
+	LAYER_ROCK: Color(0.55, 0.68, 1.0),
+	LAYER_TROD: Color(0.86, 0.94, 1.14),
 	LAYER_ICE: Color(0.72, 0.88, 1.12)
 }
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
 const SNOW_ALBEDO := "res://assets/art/environments/terrain/terrain_snow_albedo.png"
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.20, 1.42, 0.98),
+	"rock_tint": Vector3(0.40, 0.52, 0.95),
+	"rock_metres": 6.0,
 	"shadow_tint": Color(0.46, 0.52, 0.72),
 	"mid_tint": Color(0.94, 0.93, 0.92),
 	"light_tint": Vector3(1.24, 1.18, 1.08),
-	"moss_gain": 0.10,
+	"moss_gain": 0.0,
 	"moss_metres": 5.0,
 	"moss_light": Color("#DCEBF3"),
 	"moss_deep": Color("#9DBFD8"),
 	"ink_color": Color("#2A2624"),
 }
 const SEA_LOOK := {
-	"deep_color": Color("#06162E"),
+	"deep_color": Color("#0B2A52"),
 	"shallow_color": Color("#15506E"),
 	"foam_color": Color("#DDEFF6"),
 	"depth_fade": 2.4,
 	"alpha_shallow": 0.72,
 	"alpha_deep": 0.98,
-	"sky_shine": 0.3,
+	"sky_shine": 0.10,
 	"foam_distance": 0.16,
 	"foam_strength": 0.35,
 	"wave_scale": 0.055,
 	"wave_strength": 0.75,
 	"fresnel_strength": 0.20,
 	"fresnel_color": Color("#1C3860"),
-	"reflection_strength": 0.42,
+	"reflection_strength": 0.22,
 }
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0
@@ -71,6 +72,7 @@ const SHORE_SOUND_REACH := 42.0
 const COLD_DEPTH := 0.9
 const COLD_SECONDS := 1.4
 
+var ground_memory: GroundMemory
 var objects: ObjectPlacer
 var _last_dry := Vector3.INF
 var _cold_time := 0.0
@@ -84,6 +86,8 @@ func _init() -> void:
 	landing_path = ""
 	spawn_poi = "I01"
 	start_preset = "floe_dusk"
+	kit_frost = 0.9
+	kit_atlas = "floe"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_TROD
@@ -105,7 +109,7 @@ func ground_floor(at: Vector3) -> String:
 func _terrain_layers() -> Array:
 	return [
 		["snow", Color("#C3DBEA")],
-		["slate", Color("#716D70")],
+		["frostcliff", Color("#716D70")],
 		["trodsnow", Color("#B7CCDD")],
 		["seaice", Color("#6FAFCE")],
 	]
@@ -124,7 +128,7 @@ func _make_terrain_assets() -> Terrain3DAssets:
 
 func _paint_ground() -> void:
 	# The broken edge of the shelf is bare ice, all the way down to the water.
-	ground.paint_line(layout.data["lines"]["coast"][0], 1.0, 1.3, LAYER_ICE)
+	ground.paint_line(layout.data["lines"]["coast"][0], 1.8, 2.4, LAYER_ICE)
 	ground.paint_paths()
 	for spot: Array in layout.data["trodden"]:
 		var at := [spot[0], spot[1]]
@@ -185,6 +189,8 @@ func _build_level_content() -> void:
 	add_child(walls)
 	var look := ROCK_LOOK.duplicate()
 	look["moss_albedo"] = load(SNOW_ALBEDO)
+	look["rock_albedo"] = load(KitLibrary.FLOE_ROCK % "albedo")
+	look["rock_normal"] = load(KitLibrary.FLOE_ROCK % "normal")
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), look)
 	_build_decks()
 	var tracks := SnowTracks.new()
@@ -195,6 +201,14 @@ func _build_level_content() -> void:
 	aurora.name = "Aurora"
 	add_child(aurora)
 	_add_sounds()
+	_add_camps()
+
+
+func _add_camps() -> void:
+	var camps := FloeCamps.new()
+	camps.name = "Camps"
+	camps.setup(height_at)
+	add_child(camps)
 
 
 func _furnished_houses() -> Array[Node3D]:
@@ -241,14 +255,37 @@ func _add_sounds() -> void:
 		add_child(spot)
 
 
+## At high quality the ground is painted once around the camera and read back (GroundMemory):
+## the same picture for less work at every pixel, which the camp seen from the bluff needs.
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	# The first call comes before the terrain is built: wait for the end of _ready.
+	_remember_ground.call_deferred(high)
+
+
+func _remember_ground(high: bool) -> void:
+	if not high:
+		if ground_memory != null:
+			ground_memory.forget()
+		return
+	if ground_memory == null:
+		ground_memory = GroundMemory.new()
+		ground_memory.name = "GroundMemory"
+		# After a jump of the camera the whole memory is painted again: a few tiles a frame
+		# take longer but keep every frame in time, and meanwhile the ground draws itself.
+		ground_memory.tiles_per_frame = 4
+		add_child(ground_memory)
+	ground_memory.keep(terrain)
+
+
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if player == null or terrain == null:
 		return
 	var at := player.global_position
-	if at.y > layout.water_level() - COLD_DEPTH:
+	if is_indoors() or at.y > layout.water_level() - COLD_DEPTH:
 		_cold_time = 0.0
-		if at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
+		if not is_indoors() and at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
 			_last_dry = at
 		return
 	# The edge of the ice is too high to climb from the water, and the sea is deadly cold.

@@ -439,13 +439,6 @@
    "zone": "gorge"
   },
   {
-   "k": "forest_offering_stump",
-   "x": -190.0,
-   "z": 250.0,
-   "yaw": 38,
-   "zone": "leshy"
-  },
-  {
    "k": "giant_cedar",
    "x": -16.4,
    "z": 24.2,
@@ -512,27 +505,27 @@
    "k": "cedar_root",
    "x": -2.18,
    "z": 71.22,
-   "y": 64.02,
+   "y": 64.05,
    "zone": "gorge",
    "s": 0.92,
    "yaw": -60.9,
-   "pitch": -12.6
+   "pitch": -11.2
   },
   {
    "k": "cedar_root",
    "x": -4.9,
    "z": 71.9,
-   "y": 63.15,
+   "y": 63.5,
    "zone": "gorge",
    "s": 1.17,
    "yaw": -91.0,
-   "pitch": -19.9
+   "pitch": -18.8
   },
   {
    "k": "cedar_root",
    "x": -6.77,
    "z": 61.47,
-   "y": 65.07,
+   "y": 65.14,
    "zone": "gorge",
    "s": 0.95,
    "yaw": 111.4,
@@ -552,111 +545,111 @@
    "k": "cedar_root",
    "x": 31.63,
    "z": 40.9,
-   "y": 65.15,
+   "y": 65.66,
    "zone": "gorge",
    "s": 1.3,
    "yaw": -88.6,
-   "pitch": -16.4
+   "pitch": -17.7
   },
   {
    "k": "cedar_root",
    "x": 27.6,
    "z": 39.24,
-   "y": 66.34,
+   "y": 66.29,
    "zone": "gorge",
    "s": 0.91,
    "yaw": -136.2,
-   "pitch": 2.3
+   "pitch": 2.6
+  },
+  {
+   "k": "cedar_root",
+   "x": 27.29,
+   "z": 32.12,
+   "y": 67.59,
+   "zone": "gorge",
+   "s": 1.37,
+   "yaw": 141.3,
+   "pitch": -0.8
   },
   {
    "k": "cedar_root",
    "x": 29.5,
    "z": 30.49,
-   "y": 67.83,
+   "y": 68.45,
    "zone": "gorge",
    "s": 1.17,
    "yaw": 111.8,
-   "pitch": 4.1
+   "pitch": 0.8
   },
   {
    "k": "cedar_root",
    "x": 34.27,
    "z": 30.87,
-   "y": 67.6,
+   "y": 67.37,
    "zone": "gorge",
    "s": 1.53,
    "yaw": 59.1,
-   "pitch": 8.3
-  },
-  {
-   "k": "cedar_root",
-   "x": 36.66,
-   "z": 33.89,
-   "y": 66.19,
-   "zone": "gorge",
-   "s": 1.43,
-   "yaw": 17.3,
-   "pitch": -7.0
+   "pitch": 10.1
   },
   {
    "k": "cedar_root",
    "x": 36.63,
    "z": 37.18,
-   "y": 65.03,
+   "y": 65.15,
    "zone": "gorge",
    "s": 1.19,
    "yaw": -18.2,
-   "pitch": -17.2
+   "pitch": -16.5
   },
   {
    "k": "cedar_root",
    "x": 34.17,
    "z": 40.19,
-   "y": 64.91,
+   "y": 65.36,
    "zone": "gorge",
    "s": 1.46,
    "yaw": -60.4,
-   "pitch": -22.6
+   "pitch": -20.8
   },
   {
    "k": "cedar_root",
    "x": 40.58,
    "z": 55.95,
-   "y": 58.32,
+   "y": 58.57,
    "zone": "gorge",
    "s": 0.99,
    "yaw": 48.5,
-   "pitch": 5.2
+   "pitch": 1.4
   },
   {
    "k": "cedar_root",
    "x": 42.07,
    "z": 58.14,
-   "y": 57.44,
+   "y": 57.29,
    "zone": "gorge",
    "s": 1.44,
    "yaw": 20.2,
-   "pitch": -9.8
+   "pitch": -9.7
   },
   {
    "k": "cedar_root",
    "x": 40.96,
    "z": 63.67,
-   "y": 56.73,
+   "y": 56.87,
    "zone": "gorge",
    "s": 1.09,
    "yaw": -42.8,
-   "pitch": -16.4
+   "pitch": -16.5
   },
   {
    "k": "cedar_root",
    "x": 39.5,
    "z": 64.79,
-   "y": 57.55,
+   "y": 57.58,
    "zone": "gorge",
    "s": 1.31,
    "yaw": -62.4,
-   "pitch": -14.6
+   "pitch": -14.0
   },
   {
    "k": "cedar_root",
@@ -672,371 +665,361 @@
    "k": "cedar_root",
    "x": 33.44,
    "z": 55.94,
-   "y": 60.47,
+   "y": 60.55,
    "zone": "gorge",
    "s": 1.47,
    "yaw": 131.2,
-   "pitch": 20.2
-  },
-  {
-   "k": "cedar_root",
-   "x": 37.28,
-   "z": 54.61,
-   "y": 59.8,
-   "zone": "gorge",
-   "s": 0.86,
-   "yaw": 87.1,
-   "pitch": 13.7
+   "pitch": 19.9
   },
   {
    "k": "cedar_root",
    "x": 25.38,
    "z": 7.58,
-   "y": 69.84,
+   "y": 70.75,
    "zone": "gorge",
    "s": 0.99,
    "yaw": 4.5,
-   "pitch": 6.5
+   "pitch": 0.6
   },
   {
    "k": "cedar_root",
    "x": 25.01,
    "z": 10.01,
-   "y": 70.04,
+   "y": 71.06,
    "zone": "gorge",
    "s": 0.98,
    "yaw": -21.9,
-   "pitch": 1.3
+   "pitch": -5.3
   },
   {
    "k": "cedar_root",
    "x": 21.64,
    "z": 13.15,
-   "y": 69.13,
+   "y": 69.7,
    "zone": "gorge",
    "s": 1.27,
    "yaw": -72.3,
-   "pitch": -3.4
+   "pitch": -6.3
   },
   {
    "k": "cedar_root",
    "x": 17.49,
    "z": 12.78,
-   "y": 67.22,
+   "y": 67.26,
    "zone": "gorge",
    "s": 1.03,
    "yaw": -117.7,
-   "pitch": -8.1
+   "pitch": -8.3
   },
   {
    "k": "cedar_root",
    "x": 14.68,
    "z": 7.09,
-   "y": 64.11,
+   "y": 64.14,
    "zone": "gorge",
    "s": 1.35,
    "yaw": 170.3,
-   "pitch": -3.8
+   "pitch": -4.0
   },
   {
    "k": "cedar_root",
    "x": 17.34,
    "z": 3.3,
-   "y": 66.49,
+   "y": 66.29,
    "zone": "gorge",
    "s": 1.19,
    "yaw": 119.5,
-   "pitch": -7.0
+   "pitch": -4.8
   },
   {
    "k": "cedar_root",
    "x": 19.46,
    "z": 2.63,
-   "y": 67.55,
+   "y": 67.24,
    "zone": "gorge",
    "s": 1.19,
    "yaw": 95.8,
-   "pitch": -2.6
+   "pitch": 2.2
   },
   {
    "k": "cedar_root",
    "x": 23.15,
    "z": 3.61,
-   "y": 68.97,
+   "y": 69.07,
    "zone": "gorge",
    "s": 1.45,
    "yaw": 54.3,
-   "pitch": 9.5
+   "pitch": 11.0
   },
   {
    "k": "cedar_root",
    "x": -24.6,
    "z": 40.14,
-   "y": 56.53,
+   "y": 57.44,
    "zone": "gorge",
    "s": 1.41,
    "yaw": -1.5,
-   "pitch": 17.0
+   "pitch": 13.2
   },
   {
    "k": "cedar_root",
    "x": -25.6,
    "z": 43.13,
-   "y": 56.46,
+   "y": 57.75,
    "zone": "gorge",
    "s": 1.33,
    "yaw": -35.4,
-   "pitch": 15.2
+   "pitch": 10.0
   },
   {
    "k": "cedar_root",
    "x": -27.96,
    "z": 45.0,
-   "y": 55.92,
+   "y": 57.69,
    "zone": "gorge",
    "s": 1.02,
    "yaw": -67.8,
-   "pitch": 7.6
+   "pitch": 2.4
   },
   {
    "k": "cedar_root",
    "x": -32.78,
    "z": 44.63,
-   "y": 54.72,
+   "y": 56.7,
    "zone": "gorge",
    "s": 1.23,
    "yaw": -121.0,
-   "pitch": -9.5
+   "pitch": -15.0
   },
   {
    "k": "cedar_root",
    "x": -35.05,
    "z": 41.92,
-   "y": 54.39,
+   "y": 56.07,
    "zone": "gorge",
    "s": 1.53,
    "yaw": -159.2,
-   "pitch": -14.5
-  },
-  {
-   "k": "cedar_root",
-   "x": -35.37,
-   "z": 39.47,
-   "y": 54.35,
-   "zone": "gorge",
-   "s": 1.37,
-   "yaw": 174.4,
-   "pitch": -12.3
+   "pitch": -15.9
   },
   {
    "k": "cedar_root",
    "x": -33.31,
    "z": 35.74,
-   "y": 54.78,
+   "y": 55.94,
    "zone": "gorge",
    "s": 0.93,
    "yaw": 127.9,
-   "pitch": -10.9
+   "pitch": -15.4
   },
   {
    "k": "cedar_root",
    "x": -29.36,
    "z": 34.64,
-   "y": 55.52,
+   "y": 56.77,
    "zone": "gorge",
    "s": 1.37,
    "yaw": 83.1,
-   "pitch": -6.0
+   "pitch": -11.7
   },
   {
    "k": "cedar_root",
    "x": -25.85,
    "z": 36.55,
-   "y": 56.06,
+   "y": 56.83,
    "zone": "gorge",
    "s": 1.12,
    "yaw": 39.7,
-   "pitch": 7.0
+   "pitch": 2.6
   },
   {
    "k": "cedar_root",
    "x": -18.11,
    "z": 79.03,
-   "y": 57.34,
+   "y": 58.14,
    "zone": "gorge",
    "s": 1.39,
    "yaw": 113.0,
-   "pitch": -3.9
+   "pitch": -6.2
   },
   {
    "k": "cedar_root",
    "x": -11.47,
    "z": 81.06,
-   "y": 58.52,
+   "y": 58.56,
    "zone": "gorge",
    "s": 1.54,
    "yaw": 32.9,
-   "pitch": 19.0
+   "pitch": 19.2
   },
   {
    "k": "cedar_root",
    "x": -10.6,
    "z": 83.88,
-   "y": 58.64,
+   "y": 58.86,
    "zone": "gorge",
    "s": 0.93,
    "yaw": 1.2,
-   "pitch": 8.1
+   "pitch": 11.3
   },
   {
    "k": "cedar_root",
    "x": -11.62,
    "z": 87.16,
-   "y": 58.49,
+   "y": 59.04,
    "zone": "gorge",
    "s": 1.04,
    "yaw": -35.8,
-   "pitch": 4.6
+   "pitch": 1.2
   },
   {
    "k": "cedar_root",
    "x": -14.97,
    "z": 89.3,
-   "y": 58.08,
+   "y": 58.87,
    "zone": "gorge",
    "s": 1.33,
    "yaw": -79.0,
-   "pitch": -7.2
+   "pitch": -9.6
   },
   {
    "k": "cedar_root",
    "x": -18.71,
    "z": 88.67,
-   "y": 57.85,
+   "y": 57.76,
    "zone": "gorge",
    "s": 1.04,
    "yaw": -120.2,
-   "pitch": -10.0
+   "pitch": -8.9
   },
   {
    "k": "cedar_root",
    "x": -21.05,
    "z": 85.91,
-   "y": 57.37,
+   "y": 57.66,
    "zone": "gorge",
    "s": 1.27,
    "yaw": -159.3,
-   "pitch": -6.2
+   "pitch": 0.7
   },
   {
    "k": "cedar_root",
    "x": -20.85,
    "z": 81.63,
-   "y": 57.18,
+   "y": 57.82,
    "zone": "gorge",
    "s": 1.19,
    "yaw": 153.9,
-   "pitch": -7.1
+   "pitch": -9.1
   },
   {
    "k": "cedar_root",
    "x": 5.58,
    "z": 101.13,
-   "y": 57.1,
+   "y": 58.46,
    "zone": "gorge",
    "s": 1.48,
    "yaw": 32.1,
-   "pitch": 5.3
+   "pitch": -0.5
   },
   {
    "k": "cedar_root",
    "x": 6.35,
    "z": 103.27,
-   "y": 56.49,
+   "y": 57.39,
    "zone": "gorge",
    "s": 1.18,
    "yaw": 7.7,
-   "pitch": -4.3
+   "pitch": -9.1
   },
   {
    "k": "cedar_root",
    "x": 5.15,
    "z": 107.45,
-   "y": 55.16,
+   "y": 55.22,
    "zone": "gorge",
    "s": 0.85,
    "yaw": -39.8,
-   "pitch": -18.8
+   "pitch": -21.1
   },
   {
    "k": "cedar_root",
    "x": 2.81,
    "z": 109.09,
-   "y": 54.67,
+   "y": 55.33,
    "zone": "gorge",
    "s": 0.86,
    "yaw": -70.5,
-   "pitch": -22.5
+   "pitch": -24.8
   },
   {
    "k": "cedar_root",
    "x": -1.43,
    "z": 108.82,
-   "y": 54.8,
+   "y": 55.26,
    "zone": "gorge",
    "s": 1.18,
    "yaw": -116.7,
-   "pitch": -16.6
+   "pitch": -17.9
   },
   {
    "k": "cedar_root",
    "x": -3.65,
    "z": 106.75,
-   "y": 55.51,
+   "y": 55.23,
    "zone": "gorge",
    "s": 1.42,
    "yaw": -149.4,
-   "pitch": -8.4
+   "pitch": -6.0
   },
   {
    "k": "cedar_root",
    "x": -3.87,
    "z": 101.68,
-   "y": 56.89,
+   "y": 56.74,
    "zone": "gorge",
    "s": 1.14,
    "yaw": 154.5,
-   "pitch": 3.3
+   "pitch": 4.2
+  },
+  {
+   "k": "cedar_root",
+   "x": -1.54,
+   "z": 99.24,
+   "y": 57.24,
+   "zone": "gorge",
+   "s": 1.5,
+   "yaw": 118.1,
+   "pitch": 8.8
   },
   {
    "k": "cedar_root",
    "x": -19.75,
    "z": 28.43,
-   "y": 57.3,
+   "y": 57.25,
    "zone": "gorge",
    "s": 0.91,
    "yaw": -128.4,
-   "pitch": -8.6
+   "pitch": -6.2
   },
   {
    "k": "cedar_root",
    "x": -21.51,
    "z": 25.95,
-   "y": 57.3,
+   "y": 57.2,
    "zone": "gorge",
    "s": 1.0,
    "yaw": -161.0,
-   "pitch": -16.2
+   "pitch": -11.7
   },
   {
    "k": "cedar_root",
    "x": -21.09,
    "z": 21.52,
-   "y": 57.3,
+   "y": 57.28,
    "zone": "gorge",
    "s": 1.04,
    "yaw": 150.2,
-   "pitch": -19.3
+   "pitch": -19.1
   },
   {
    "k": "cedar_root",
@@ -1046,7 +1029,7 @@
    "zone": "gorge",
    "s": 0.9,
    "yaw": -91.0,
-   "pitch": 8.9
+   "pitch": 8.8
   },
   {
    "k": "cedar_root",
@@ -1066,27 +1049,27 @@
    "zone": "gorge",
    "s": 0.97,
    "yaw": 84.7,
-   "pitch": 1.1
+   "pitch": 1.0
   },
   {
    "k": "cedar_root",
    "x": 9.14,
    "z": 1.15,
-   "y": 63.3,
+   "y": 63.33,
    "zone": "gorge",
    "s": 1.42,
    "yaw": 59.5,
-   "pitch": 12.0
+   "pitch": 16.8
   },
   {
    "k": "cedar_root",
    "x": 11.56,
    "z": 4.2,
-   "y": 63.3,
+   "y": 63.35,
    "zone": "gorge",
    "s": 1.11,
    "yaw": 17.2,
-   "pitch": 25.6
+   "pitch": 24.3
   },
   {
    "k": "forest_rope_rail",
@@ -1926,7 +1909,8 @@
    "x": -44.0,
    "z": 389.2,
    "yaw": 20,
-   "zone": "yard"
+   "zone": "yard",
+   "y": 11.9
   },
   {
    "k": "bench",
@@ -1985,7 +1969,7 @@
    "z": 392.6,
    "yaw": 10,
    "zone": "yard",
-   "y": 14.25
+   "y": 13.0
   },
   {
    "k": "forest_lantern_post",
@@ -2097,6 +2081,1493 @@
    "yaw": -90.0,
    "zone": "yard",
    "y": 11.75
+  },
+  {
+   "k": "forest_sawmill",
+   "x": 52.0,
+   "z": 196.0,
+   "y": 28.8,
+   "yaw": 0.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_flume",
+   "x": 64.45,
+   "z": 198.0,
+   "y": 28.8,
+   "yaw": 0.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_chute",
+   "x": 47.0,
+   "z": 189.7,
+   "y": 28.8,
+   "yaw": -20.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_mill_walkway",
+   "x": 41.75,
+   "z": 200.45,
+   "y": 28.45,
+   "yaw": 0.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_mill_walkway",
+   "x": 35.75,
+   "z": 200.45,
+   "y": 28.45,
+   "yaw": 0.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_long_house",
+   "x": 19.0,
+   "z": 214.0,
+   "y": 27.58,
+   "yaw": 90.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_a_frame_hut",
+   "x": 21.0,
+   "z": 178.0,
+   "y": 34.19,
+   "yaw": 62.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_root_hut",
+   "x": 13.0,
+   "z": 196.0,
+   "y": 29.4,
+   "yaw": 100.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_stilt_hut",
+   "x": 48.0,
+   "z": 224.0,
+   "y": 26.43,
+   "yaw": -68.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_stack",
+   "x": 37.0,
+   "z": 213.0,
+   "y": 28.22,
+   "yaw": 28.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_stack",
+   "x": 41.0,
+   "z": 181.0,
+   "y": 32.87,
+   "yaw": -72.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_cradle",
+   "x": 27.0,
+   "z": 222.0,
+   "y": 27.49,
+   "yaw": 105.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_cradle",
+   "x": 33.0,
+   "z": 180.0,
+   "y": 33.38,
+   "yaw": 64.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_plank_stack",
+   "x": 46.0,
+   "z": 209.0,
+   "y": 28.77,
+   "yaw": -15.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_plank_stack",
+   "x": 25.0,
+   "z": 188.0,
+   "y": 32.14,
+   "yaw": 96.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_sled",
+   "x": 23.0,
+   "z": 204.0,
+   "y": 28.26,
+   "yaw": 35.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_saw_rack",
+   "x": 40.5,
+   "z": 206.5,
+   "y": 28.8,
+   "yaw": 8.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_stump_axe",
+   "x": 37.5,
+   "z": 203.0,
+   "y": 28.8,
+   "yaw": 140.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "basket_logs",
+   "x": 43.5,
+   "z": 205.0,
+   "y": 28.8,
+   "yaw": 20.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_log_giant",
+   "x": 34.0,
+   "z": 170.0,
+   "y": 34.99,
+   "yaw": -38.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "woodpile",
+   "x": 17.0,
+   "z": 205.0,
+   "y": 28.29,
+   "yaw": 80.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "barrel",
+   "x": 44.0,
+   "z": 204.5,
+   "y": 28.8,
+   "yaw": 0.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "trestle",
+   "x": 35.0,
+   "z": 207.0,
+   "y": 28.79,
+   "yaw": 70.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "handcart",
+   "x": 30.0,
+   "z": 207.5,
+   "y": 28.79,
+   "yaw": -110.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_lantern_post",
+   "x": 35.0,
+   "z": 199.0,
+   "y": 29.03,
+   "yaw": 20.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_lantern_post",
+   "x": 27.0,
+   "z": 213.0,
+   "y": 27.62,
+   "yaw": -40.0,
+   "zone": "sawmill"
+  },
+  {
+   "k": "forest_offering_stump",
+   "x": -190.0,
+   "z": 250.0,
+   "yaw": 38,
+   "zone": "leshy"
+  },
+  {
+   "k": "forest_notch_stump_big",
+   "x": -46.39,
+   "z": 456.55,
+   "yaw": -165,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_notch_stump_a",
+   "x": -42.25,
+   "z": 458.03,
+   "yaw": -151,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_notch_stump_b",
+   "x": -42.37,
+   "z": 461.08,
+   "yaw": -183,
+   "zone": "moss",
+   "s": 1.1
+  },
+  {
+   "k": "forest_notch_stump_c",
+   "x": -39.84,
+   "z": 461.96,
+   "yaw": -156,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_notch_stump_a",
+   "x": -42.76,
+   "z": 465.03,
+   "yaw": -176,
+   "zone": "moss",
+   "s": 0.85
+  },
+  {
+   "k": "forest_notch_stump_b",
+   "x": -48.42,
+   "z": 460.21,
+   "yaw": -144,
+   "zone": "moss",
+   "s": 0.95
+  },
+  {
+   "k": "forest_notch_stump_c",
+   "x": -48.15,
+   "z": 463.57,
+   "yaw": -173,
+   "zone": "moss",
+   "s": 0.9
+  },
+  {
+   "k": "forest_notch_stump_b",
+   "x": -45.77,
+   "z": 464.69,
+   "yaw": -159,
+   "zone": "moss",
+   "s": 0.85
+  },
+  {
+   "k": "forest_notch_stump_a",
+   "x": -50.35,
+   "z": 461.56,
+   "yaw": -187,
+   "zone": "moss",
+   "s": 0.9
+  },
+  {
+   "k": "forest_moss_door",
+   "x": -38.38,
+   "z": 459.28,
+   "yaw": -77,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "giant_cedar",
+   "x": -35.36,
+   "z": 458.56,
+   "yaw": 0,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_moss_door",
+   "x": -51.3,
+   "z": 464.62,
+   "yaw": 121,
+   "zone": "moss",
+   "s": 0.9
+  },
+  {
+   "k": "giant_cedar",
+   "x": -53.95,
+   "z": 466.23,
+   "yaw": 0,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_moss_door",
+   "x": -43.93,
+   "z": 468.05,
+   "yaw": -170,
+   "zone": "moss",
+   "s": 1.1
+  },
+  {
+   "k": "giant_cedar",
+   "x": -43.38,
+   "z": 471.1,
+   "yaw": 0,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_herb_rack",
+   "x": -38.23,
+   "z": 462.57,
+   "yaw": -103,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_herb_rack",
+   "x": -49.79,
+   "z": 467.13,
+   "yaw": 144,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_herb_rack",
+   "x": -46.8,
+   "z": 468.2,
+   "yaw": 168,
+   "zone": "moss",
+   "s": 1.0
+  },
+  {
+   "k": "forest_ford_stones",
+   "x": -32.56,
+   "z": -55.98,
+   "y": 56.04,
+   "yaw": 115.9,
+   "zone": "water"
+  },
+  {
+   "k": "forest_arch_footbridge",
+   "x": 122.54,
+   "z": 391.93,
+   "y": 7.6,
+   "yaw": 11.3,
+   "zone": "water"
+  },
+  {
+   "k": "forest_cauldron_kitchen",
+   "x": -162.34,
+   "z": 451.82,
+   "y": 6.53,
+   "yaw": 125.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_market_stall",
+   "x": -166.97,
+   "z": 439.06,
+   "y": 6.55,
+   "yaw": 90.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_mushroom_rack",
+   "x": -155.19,
+   "z": 456.19,
+   "y": 6.76,
+   "yaw": 168.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_berry_trays",
+   "x": -157.0,
+   "z": 424.41,
+   "y": 6.43,
+   "yaw": 25.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_flour_sacks",
+   "x": -165.66,
+   "z": 446.63,
+   "y": 6.55,
+   "yaw": 130.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_stump_table",
+   "x": -158.8,
+   "z": 454.54,
+   "y": 6.65,
+   "yaw": 164.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_served_food",
+   "x": -158.8,
+   "z": 454.54,
+   "y": 7.55,
+   "yaw": 164.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_carved_chest",
+   "x": -162.67,
+   "z": 428.66,
+   "y": 6.83,
+   "yaw": 39.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_open_barrel",
+   "x": -148.11,
+   "z": 423.11,
+   "y": 6.4,
+   "yaw": 5.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_bark_basket",
+   "x": -163.97,
+   "z": 430.31,
+   "y": 7.05,
+   "yaw": 72.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_plank_bench",
+   "x": -140.39,
+   "z": 425.98,
+   "y": 6.52,
+   "yaw": -38.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_tool_wall",
+   "x": -150.64,
+   "z": 423.01,
+   "y": 6.36,
+   "yaw": 16.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_blanket_rack",
+   "x": -137.24,
+   "z": 428.76,
+   "y": 6.74,
+   "yaw": -63.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_shawl_rail",
+   "x": -166.49,
+   "z": 435.53,
+   "y": 6.56,
+   "yaw": 83.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_drum_frame",
+   "x": -147.21,
+   "z": 457.23,
+   "y": 6.84,
+   "yaw": -153.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_bell_post",
+   "x": -135.57,
+   "z": 430.76,
+   "y": 7.04,
+   "yaw": -45.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_shingle_lantern",
+   "x": -133.89,
+   "z": 434.42,
+   "y": 6.72,
+   "yaw": -80.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rocking_chair",
+   "x": -147.05,
+   "z": 432.57,
+   "y": 6.67,
+   "yaw": -11.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_plank_bench",
+   "x": -158.04,
+   "z": 439.64,
+   "y": 6.66,
+   "yaw": 81.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_stump_table",
+   "x": -146.18,
+   "z": 447.03,
+   "y": 6.64,
+   "yaw": -161.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_honey_pot",
+   "x": -154.08,
+   "z": 446.88,
+   "y": 6.66,
+   "yaw": 145.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_shingle_lantern",
+   "x": -144.37,
+   "z": 434.25,
+   "y": 6.68,
+   "yaw": -29.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_cloth_sacks",
+   "x": -153.63,
+   "z": 432.87,
+   "y": 6.66,
+   "yaw": 39.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_frame_pack",
+   "x": -155.91,
+   "z": 434.61,
+   "y": 6.67,
+   "yaw": 34.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_bell_frame",
+   "x": -94.15,
+   "z": 471.52,
+   "y": 5.59,
+   "yaw": -104.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_a",
+   "x": -96.23,
+   "z": 465.33,
+   "y": 6.06,
+   "yaw": -51.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_c",
+   "x": -104.94,
+   "z": 473.63,
+   "y": 5.47,
+   "yaw": 118.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_rock",
+   "x": -106.03,
+   "z": 470.36,
+   "y": 5.64,
+   "yaw": 87.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_ruin_saw_pit",
+   "x": -63.25,
+   "z": 114.38,
+   "y": 51.92,
+   "yaw": 37.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_cauldron_hearth",
+   "x": -55.68,
+   "z": 124.61,
+   "y": 51.89,
+   "yaw": -140.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_crosscut_saw",
+   "x": -63.67,
+   "z": 124.75,
+   "y": 51.88,
+   "yaw": 139.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_tool_stump",
+   "x": -56.63,
+   "z": 114.61,
+   "y": 51.94,
+   "yaw": -34.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_tool_rest",
+   "x": -53.75,
+   "z": 120.54,
+   "y": 51.92,
+   "yaw": -108.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rope_coils",
+   "x": -66.3,
+   "z": 119.11,
+   "y": 51.88,
+   "yaw": 98.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_cloth_sacks",
+   "x": -65.67,
+   "z": 124.24,
+   "y": 51.85,
+   "yaw": 137.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_frame_pack",
+   "x": -57.44,
+   "z": 113.01,
+   "y": 51.94,
+   "yaw": -19.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_blanket_stool",
+   "x": -61.68,
+   "z": 126.23,
+   "y": 51.87,
+   "yaw": 181.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_clacker_post",
+   "x": -62.7,
+   "z": 128.18,
+   "y": 51.84,
+   "yaw": 168.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_shingle_lantern",
+   "x": -57.75,
+   "z": 126.95,
+   "y": 51.88,
+   "yaw": -150.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_stump_shrine",
+   "x": -194.43,
+   "z": 266.41,
+   "y": 26.75,
+   "yaw": 179.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_incense_bowl",
+   "x": -193.48,
+   "z": 250.41,
+   "y": 28.04,
+   "yaw": 105.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_memory_cairn",
+   "x": -189.52,
+   "z": 246.53,
+   "y": 27.76,
+   "yaw": -21.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_token_string",
+   "x": -195.48,
+   "z": 240.29,
+   "y": 29.16,
+   "yaw": 35.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_ribboned_stump",
+   "x": -191.16,
+   "z": 253.49,
+   "y": 27.43,
+   "yaw": 144.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_carved_face_stump",
+   "x": -194.07,
+   "z": 246.46,
+   "y": 28.39,
+   "yaw": 45.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_memory_cairn",
+   "x": -60.47,
+   "z": -100.38,
+   "y": 63.55,
+   "yaw": 68.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_memory_cairn",
+   "x": -54.53,
+   "z": -98.55,
+   "y": 63.31,
+   "yaw": -97.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_memory_cairn",
+   "x": -60.57,
+   "z": -103.45,
+   "y": 63.97,
+   "yaw": 33.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_memory_cairn",
+   "x": -60.94,
+   "z": -97.59,
+   "y": 63.14,
+   "yaw": 123.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_memory_cairn",
+   "x": -62.88,
+   "z": -100.17,
+   "y": 63.38,
+   "yaw": 98.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_memory_cairn",
+   "x": -54.47,
+   "z": -95.88,
+   "y": 62.91,
+   "yaw": -135.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_rock",
+   "x": -63.05,
+   "z": -96.65,
+   "y": 62.91,
+   "yaw": 141.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_ribboned_stump",
+   "x": -60.53,
+   "z": -106.62,
+   "y": 64.23,
+   "yaw": 29.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_ruin_shrine_plinth",
+   "x": -417.48,
+   "z": -118.29,
+   "y": 134.27,
+   "yaw": 109.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_incense_bowl",
+   "x": -386.47,
+   "z": -135.7,
+   "y": 126.9,
+   "yaw": 20.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_root_edge",
+   "x": -337.27,
+   "z": 44.89,
+   "y": 89.35,
+   "yaw": -139.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_ruin_wall_roots",
+   "x": -80.41,
+   "z": -94.33,
+   "y": 62.87,
+   "yaw": 72.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_ruin_tree_platform",
+   "x": -32.33,
+   "z": -184.69,
+   "y": 81.72,
+   "yaw": -25.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_carved_face_stump",
+   "x": -287.55,
+   "z": 198.21,
+   "y": 57.0,
+   "yaw": -22.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_stump_table",
+   "x": 22.11,
+   "z": -203.21,
+   "y": 84.5,
+   "yaw": 109.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_plank_bench",
+   "x": 37.99,
+   "z": -205.36,
+   "y": 84.51,
+   "yaw": -71.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_b",
+   "x": 28.12,
+   "z": -197.23,
+   "y": 84.51,
+   "yaw": 166.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_shingle_lantern",
+   "x": 23.88,
+   "z": -199.77,
+   "y": 84.51,
+   "yaw": 122.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_hollow_cedar",
+   "x": -335.36,
+   "z": 55.59,
+   "y": 87.76,
+   "yaw": 68.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_sword_fern_giant",
+   "x": -325.37,
+   "z": 63.81,
+   "y": 84.93,
+   "yaw": -133.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_fiddlehead_clump",
+   "x": -329.39,
+   "z": 66.01,
+   "y": 84.6,
+   "yaw": -187.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_glow_caps",
+   "x": -325.68,
+   "z": 55.71,
+   "y": 85.28,
+   "yaw": -55.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_split_cedar",
+   "x": -234.12,
+   "z": -28.82,
+   "y": 63.16,
+   "yaw": -105.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_berry_bush",
+   "x": -241.15,
+   "z": -23.97,
+   "y": 65.27,
+   "yaw": 162.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_moss_mound",
+   "x": -239.99,
+   "z": -37.71,
+   "y": 66.1,
+   "yaw": -4.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_sawn_stump",
+   "x": -276.1,
+   "z": 191.69,
+   "y": 56.93,
+   "yaw": -89.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_bracket_chunk",
+   "x": -303.12,
+   "z": 195.01,
+   "y": 57.28,
+   "yaw": 96.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_sword_fern_giant",
+   "x": -276.05,
+   "z": 186.42,
+   "y": 57.48,
+   "yaw": -73.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_nurse_log",
+   "x": -359.07,
+   "z": -110.26,
+   "y": 113.79,
+   "yaw": -104.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_glow_caps",
+   "x": -383.8,
+   "z": -96.53,
+   "y": 119.86,
+   "yaw": 176.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_fiddlehead_clump",
+   "x": -369.14,
+   "z": -119.19,
+   "y": 117.96,
+   "yaw": -55.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_flora_outcrop",
+   "x": -403.1,
+   "z": -75.91,
+   "y": 123.9,
+   "yaw": 145.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_log_stair",
+   "x": -36.66,
+   "z": -197.86,
+   "y": 83.11,
+   "yaw": -5.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_berry_bush",
+   "x": -41.57,
+   "z": -182.11,
+   "y": 81.38,
+   "yaw": 181.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_moss_mound",
+   "x": -40.07,
+   "z": -178.9,
+   "y": 81.12,
+   "yaw": 196.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_hollow_cedar",
+   "x": 325.87,
+   "z": 127.71,
+   "y": 71.91,
+   "yaw": -116.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_sword_fern_giant",
+   "x": 296.59,
+   "z": 111.78,
+   "y": 66.47,
+   "yaw": 31.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_bracket_chunk",
+   "x": 310.72,
+   "z": 122.34,
+   "y": 70.73,
+   "yaw": -118.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_glow_caps",
+   "x": 304.67,
+   "z": 112.48,
+   "y": 68.68,
+   "yaw": -16.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_sawn_stump",
+   "x": -204.38,
+   "z": 33.3,
+   "y": 53.06,
+   "yaw": 27.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_nurse_log",
+   "x": -208.36,
+   "z": 42.92,
+   "y": 53.13,
+   "yaw": 105.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_fiddlehead_clump",
+   "x": -200.75,
+   "z": 48.1,
+   "y": 52.11,
+   "yaw": 190.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_berry_bush",
+   "x": -193.27,
+   "z": 35.27,
+   "y": 50.6,
+   "yaw": -71.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_split_cedar",
+   "x": 66.39,
+   "z": -255.18,
+   "y": 83.04,
+   "yaw": -133.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_flora_outcrop",
+   "x": 52.17,
+   "z": -258.35,
+   "y": 83.61,
+   "yaw": 96.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_glow_caps",
+   "x": 55.8,
+   "z": -253.19,
+   "y": 83.41,
+   "yaw": 141.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_clacker_post",
+   "x": 1.12,
+   "z": -241.52,
+   "y": 83.95,
+   "yaw": 79.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_d",
+   "x": 13.95,
+   "z": -243.78,
+   "y": 83.81,
+   "yaw": -60.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_rope_posts",
+   "x": 15.12,
+   "z": -239.62,
+   "y": 83.8,
+   "yaw": -103.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_root_cliff",
+   "x": -410.8,
+   "z": -104.15,
+   "y": 129.6,
+   "yaw": 114.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_stairs",
+   "x": -356.96,
+   "z": 41.44,
+   "y": 92.94,
+   "yaw": 104.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_shards",
+   "x": -335.68,
+   "z": 32.37,
+   "y": 89.53,
+   "yaw": -60.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_slab_arch",
+   "x": -38.62,
+   "z": -168.78,
+   "y": 79.25,
+   "yaw": -71.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_flat_slab",
+   "x": -67.93,
+   "z": -158.48,
+   "y": 75.27,
+   "yaw": 110.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_rooted_boulder",
+   "x": -305.28,
+   "z": 200.49,
+   "y": 57.1,
+   "yaw": 65.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_shards",
+   "x": -295.93,
+   "z": 227.04,
+   "y": 56.67,
+   "yaw": 176.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_rooted_boulder",
+   "x": 309.47,
+   "z": 107.11,
+   "y": 71.16,
+   "yaw": -21.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_rock_flat_slab",
+   "x": 315.02,
+   "z": 125.5,
+   "y": 69.98,
+   "yaw": -93.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_tally_board",
+   "x": -51.87,
+   "z": 123.96,
+   "y": 51.91,
+   "yaw": -120.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boot_bench",
+   "x": -77.86,
+   "z": 108.0,
+   "y": 51.75,
+   "yaw": -3.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_resin_tap",
+   "x": -168.53,
+   "z": 430.12,
+   "y": 7.53,
+   "yaw": 62.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_cone_shrine",
+   "x": -61.07,
+   "z": -94.84,
+   "y": 62.75,
+   "yaw": 145.2,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_dressed",
+   "x": -113.81,
+   "z": 457.06,
+   "y": 5.86,
+   "yaw": 153.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_litter_heap",
+   "x": -141.92,
+   "z": 448.36,
+   "y": 6.61,
+   "yaw": -34.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_rough",
+   "x": -131.04,
+   "z": 440.93,
+   "y": 6.56,
+   "yaw": 361.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_b",
+   "x": -84.87,
+   "z": 335.23,
+   "y": 12.32,
+   "yaw": -54.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_litter_heap",
+   "x": -108.47,
+   "z": 306.94,
+   "y": 15.01,
+   "yaw": 128.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_rock",
+   "x": -140.76,
+   "z": 291.26,
+   "y": 18.56,
+   "yaw": -30.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_dressed",
+   "x": -165.41,
+   "z": 264.45,
+   "y": 22.01,
+   "yaw": 138.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_d",
+   "x": -120.0,
+   "z": 184.14,
+   "y": 27.62,
+   "yaw": 141.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_dressed",
+   "x": -146.63,
+   "z": 168.76,
+   "y": 31.47,
+   "yaw": -32.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_litter_heap",
+   "x": -170.38,
+   "z": 158.05,
+   "y": 35.83,
+   "yaw": 151.9,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_a",
+   "x": -246.11,
+   "z": 184.87,
+   "y": 49.32,
+   "yaw": 45.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_root_edge",
+   "x": -266.45,
+   "z": 201.05,
+   "y": 54.36,
+   "yaw": 26.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_rope_posts",
+   "x": -276.06,
+   "z": 197.19,
+   "y": 56.25,
+   "yaw": 215.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_rough",
+   "x": -216.49,
+   "z": 160.66,
+   "y": 45.36,
+   "yaw": 398.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_b",
+   "x": -193.22,
+   "z": 143.79,
+   "y": 41.51,
+   "yaw": 373.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_litter_heap",
+   "x": -161.31,
+   "z": 133.49,
+   "y": 37.15,
+   "yaw": 206.7,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_rock",
+   "x": -135.85,
+   "z": 132.51,
+   "y": 36.02,
+   "yaw": 357.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_dressed",
+   "x": -101.85,
+   "z": 120.42,
+   "y": 42.62,
+   "yaw": 182.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_d",
+   "x": -44.72,
+   "z": 109.11,
+   "y": 52.24,
+   "yaw": 199.0,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_dressed",
+   "x": -10.15,
+   "z": 98.96,
+   "y": 57.06,
+   "yaw": 389.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_litter_heap",
+   "x": 8.07,
+   "z": 77.38,
+   "y": 63.71,
+   "yaw": -47.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_a",
+   "x": 41.12,
+   "z": 3.64,
+   "y": 71.04,
+   "yaw": 425.5,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_root_edge",
+   "x": 58.74,
+   "z": -26.32,
+   "y": 74.84,
+   "yaw": 418.4,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_rope_posts",
+   "x": 68.28,
+   "z": -63.05,
+   "y": 77.84,
+   "yaw": 238.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_rough",
+   "x": -28.2,
+   "z": -282.88,
+   "y": 84.24,
+   "yaw": 253.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_b",
+   "x": -30.88,
+   "z": -244.53,
+   "y": 84.21,
+   "yaw": 68.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_litter_heap",
+   "x": -46.01,
+   "z": -209.35,
+   "y": 83.84,
+   "yaw": 264.1,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_d",
+   "x": -62.2,
+   "z": -87.38,
+   "y": 61.88,
+   "yaw": 254.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_dressed",
+   "x": -46.57,
+   "z": -63.33,
+   "y": 59.56,
+   "yaw": 111.3,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_litter_heap",
+   "x": -34.83,
+   "z": -28.83,
+   "y": 56.88,
+   "yaw": 307.8,
+   "zone": "props"
+  },
+  {
+   "k": "forest_trail_kerb_dressed",
+   "x": 42.15,
+   "z": 277.63,
+   "y": 17.86,
+   "yaw": 88.6,
+   "zone": "props"
+  },
+  {
+   "k": "forest_boundary_post_d",
+   "x": 13.92,
+   "z": 330.5,
+   "y": 14.06,
+   "yaw": 61.2,
+   "zone": "props"
   }
  ],
  "fires": [
@@ -2227,6 +3698,22 @@
    "#FFB45A",
    2.2,
    8.0
+  ],
+  [
+   49.0,
+   197.0,
+   3.2,
+   "#FFB45A",
+   2.0,
+   8.0
+  ],
+  [
+   55.5,
+   195.0,
+   3.0,
+   "#FFA94E",
+   1.8,
+   7.0
   ]
  ],
  "yard_paint": {
@@ -2649,8 +4136,41 @@
    365.89,
    5.2,
    0.6
+  ],
+  [
+   18.0,
+   214.0,
+   5.0,
+   0.45
+  ],
+  [
+   12.02,
+   196.17,
+   5.0,
+   0.45
+  ],
+  [
+   48.93,
+   223.63,
+   5.0,
+   0.45
   ]
  ],
+ "sawmill_water": {
+  "flume": [
+   64.45,
+   28.8,
+   198.0
+  ],
+  "cascade": [
+   66.9,
+   25.94,
+   205.0,
+   16.7,
+   2.7,
+   1.76
+  ]
+ },
  "puddles": [
   [
    -36.39,
@@ -3356,6 +4876,886 @@
    -7.0,
    372.0,
    7
+  ],
+  [
+   40.0,
+   196.0,
+   15.0
+  ],
+  [
+   44.0,
+   208.0,
+   8.0
+  ],
+  [
+   30.0,
+   205.0,
+   7.0
+  ],
+  [
+   21.0,
+   214.0,
+   8.0
+  ],
+  [
+   21.0,
+   178.0,
+   7.0
+  ],
+  [
+   14.0,
+   196.0,
+   8.0
+  ],
+  [
+   47.0,
+   223.0,
+   7.0
+  ],
+  [
+   37.0,
+   182.0,
+   6.0
+  ],
+  [
+   54.0,
+   214.0,
+   10.0
+  ],
+  [
+   58.0,
+   230.0,
+   9.0
+  ],
+  [
+   68.0,
+   186.0,
+   8.0
+  ],
+  [
+   73.0,
+   200.0,
+   11.0
+  ],
+  [
+   75.0,
+   215.0,
+   10.0
+  ],
+  [
+   46.0,
+   238.0,
+   8.0
+  ],
+  [
+   -162.3,
+   451.8,
+   3.1
+  ],
+  [
+   -167.0,
+   439.1,
+   2.4
+  ],
+  [
+   -155.2,
+   456.2,
+   2.0
+  ],
+  [
+   -157.0,
+   424.4,
+   1.9
+  ],
+  [
+   -165.7,
+   446.6,
+   1.6
+  ],
+  [
+   -158.8,
+   454.5,
+   1.8
+  ],
+  [
+   -162.7,
+   428.7,
+   1.6
+  ],
+  [
+   -148.1,
+   423.1,
+   1.4
+  ],
+  [
+   -164.0,
+   430.3,
+   1.2
+  ],
+  [
+   -140.4,
+   426.0,
+   1.9
+  ],
+  [
+   -150.6,
+   423.0,
+   1.9
+  ],
+  [
+   -137.2,
+   428.8,
+   1.9
+  ],
+  [
+   -166.5,
+   435.5,
+   1.6
+  ],
+  [
+   -147.2,
+   457.2,
+   3.2
+  ],
+  [
+   -135.6,
+   430.8,
+   1.9
+  ],
+  [
+   -133.9,
+   434.4,
+   1.2
+  ],
+  [
+   -147.0,
+   432.6,
+   1.4
+  ],
+  [
+   -158.0,
+   439.6,
+   1.9
+  ],
+  [
+   -146.2,
+   447.0,
+   1.8
+  ],
+  [
+   -154.1,
+   446.9,
+   1.2
+  ],
+  [
+   -144.4,
+   434.3,
+   1.2
+  ],
+  [
+   -153.6,
+   432.9,
+   1.4
+  ],
+  [
+   -155.9,
+   434.6,
+   1.4
+  ],
+  [
+   -94.1,
+   471.5,
+   3.8
+  ],
+  [
+   -96.2,
+   465.3,
+   1.6
+  ],
+  [
+   -104.9,
+   473.6,
+   1.6
+  ],
+  [
+   -106.0,
+   470.4,
+   1.8
+  ],
+  [
+   -63.2,
+   114.4,
+   5.3
+  ],
+  [
+   -55.7,
+   124.6,
+   2.8
+  ],
+  [
+   -63.7,
+   124.7,
+   1.8
+  ],
+  [
+   -56.6,
+   114.6,
+   1.6
+  ],
+  [
+   -53.8,
+   120.5,
+   2.6
+  ],
+  [
+   -66.3,
+   119.1,
+   1.6
+  ],
+  [
+   -65.7,
+   124.2,
+   1.4
+  ],
+  [
+   -57.4,
+   113.0,
+   1.4
+  ],
+  [
+   -61.7,
+   126.2,
+   1.2
+  ],
+  [
+   -62.7,
+   128.2,
+   2.0
+  ],
+  [
+   -57.8,
+   127.0,
+   1.2
+  ],
+  [
+   -194.4,
+   266.4,
+   4.8
+  ],
+  [
+   -193.5,
+   250.4,
+   1.7
+  ],
+  [
+   -189.5,
+   246.5,
+   1.9
+  ],
+  [
+   -195.5,
+   240.3,
+   1.6
+  ],
+  [
+   -191.2,
+   253.5,
+   2.5
+  ],
+  [
+   -194.1,
+   246.5,
+   2.8
+  ],
+  [
+   -60.5,
+   -100.4,
+   1.9
+  ],
+  [
+   -54.5,
+   -98.6,
+   1.9
+  ],
+  [
+   -60.6,
+   -103.4,
+   1.9
+  ],
+  [
+   -60.9,
+   -97.6,
+   1.9
+  ],
+  [
+   -62.9,
+   -100.2,
+   1.9
+  ],
+  [
+   -54.5,
+   -95.9,
+   1.9
+  ],
+  [
+   -63.0,
+   -96.7,
+   1.8
+  ],
+  [
+   -60.5,
+   -106.6,
+   2.5
+  ],
+  [
+   -417.5,
+   -118.3,
+   4.0
+  ],
+  [
+   -386.5,
+   -135.7,
+   1.7
+  ],
+  [
+   -337.3,
+   44.9,
+   2.3
+  ],
+  [
+   -80.4,
+   -94.3,
+   5.8
+  ],
+  [
+   -32.3,
+   -184.7,
+   7.1
+  ],
+  [
+   -287.6,
+   198.2,
+   2.8
+  ],
+  [
+   22.1,
+   -203.2,
+   1.8
+  ],
+  [
+   38.0,
+   -205.4,
+   1.9
+  ],
+  [
+   28.1,
+   -197.2,
+   1.5
+  ],
+  [
+   23.9,
+   -199.8,
+   1.2
+  ],
+  [
+   -335.4,
+   55.6,
+   6.5
+  ],
+  [
+   -325.4,
+   63.8,
+   1.9
+  ],
+  [
+   -329.4,
+   66.0,
+   1.3
+  ],
+  [
+   -325.7,
+   55.7,
+   1.6
+  ],
+  [
+   -234.1,
+   -28.8,
+   4.8
+  ],
+  [
+   -241.2,
+   -24.0,
+   1.8
+  ],
+  [
+   -240.0,
+   -37.7,
+   2.2
+  ],
+  [
+   -276.1,
+   191.7,
+   4.0
+  ],
+  [
+   -303.1,
+   195.0,
+   1.9
+  ],
+  [
+   -276.0,
+   186.4,
+   1.9
+  ],
+  [
+   -359.1,
+   -110.3,
+   3.8
+  ],
+  [
+   -383.8,
+   -96.5,
+   1.6
+  ],
+  [
+   -369.1,
+   -119.2,
+   1.3
+  ],
+  [
+   -403.1,
+   -75.9,
+   3.0
+  ],
+  [
+   -36.7,
+   -197.9,
+   6.8
+  ],
+  [
+   -41.6,
+   -182.1,
+   1.8
+  ],
+  [
+   -40.1,
+   -178.9,
+   2.2
+  ],
+  [
+   325.9,
+   127.7,
+   6.5
+  ],
+  [
+   296.6,
+   111.8,
+   1.9
+  ],
+  [
+   310.7,
+   122.3,
+   1.9
+  ],
+  [
+   304.7,
+   112.5,
+   1.6
+  ],
+  [
+   -204.4,
+   33.3,
+   4.0
+  ],
+  [
+   -208.4,
+   42.9,
+   3.8
+  ],
+  [
+   -200.7,
+   48.1,
+   1.3
+  ],
+  [
+   -193.3,
+   35.3,
+   1.8
+  ],
+  [
+   66.4,
+   -255.2,
+   4.8
+  ],
+  [
+   52.2,
+   -258.4,
+   3.0
+  ],
+  [
+   55.8,
+   -253.2,
+   1.6
+  ],
+  [
+   1.1,
+   -241.5,
+   2.0
+  ],
+  [
+   13.9,
+   -243.8,
+   1.6
+  ],
+  [
+   15.1,
+   -239.6,
+   2.3
+  ],
+  [
+   -410.8,
+   -104.1,
+   8.7
+  ],
+  [
+   -357.0,
+   41.4,
+   4.7
+  ],
+  [
+   -335.7,
+   32.4,
+   4.3
+  ],
+  [
+   -38.6,
+   -168.8,
+   5.7
+  ],
+  [
+   -67.9,
+   -158.5,
+   4.6
+  ],
+  [
+   -305.3,
+   200.5,
+   4.8
+  ],
+  [
+   -295.9,
+   227.0,
+   4.3
+  ],
+  [
+   309.5,
+   107.1,
+   4.8
+  ],
+  [
+   315.0,
+   125.5,
+   4.6
+  ],
+  [
+   -51.9,
+   124.0,
+   1.9
+  ],
+  [
+   -77.9,
+   108.0,
+   2.2
+  ],
+  [
+   -168.5,
+   430.1,
+   1.6
+  ],
+  [
+   -61.1,
+   -94.8,
+   1.6
+  ],
+  [
+   40.0,
+   15.0,
+   6.1
+  ],
+  [
+   -113.8,
+   457.1,
+   2.0
+  ],
+  [
+   -141.9,
+   448.4,
+   1.8
+  ],
+  [
+   -131.0,
+   440.9,
+   2.4
+  ],
+  [
+   -84.9,
+   335.2,
+   1.5
+  ],
+  [
+   -108.5,
+   306.9,
+   1.8
+  ],
+  [
+   -140.8,
+   291.3,
+   1.8
+  ],
+  [
+   -165.4,
+   264.5,
+   2.0
+  ],
+  [
+   -120.0,
+   184.1,
+   1.6
+  ],
+  [
+   -146.6,
+   168.8,
+   2.0
+  ],
+  [
+   -170.4,
+   158.1,
+   1.8
+  ],
+  [
+   -246.1,
+   184.9,
+   1.6
+  ],
+  [
+   -266.5,
+   201.1,
+   2.3
+  ],
+  [
+   -276.1,
+   197.2,
+   2.3
+  ],
+  [
+   -216.5,
+   160.7,
+   2.4
+  ],
+  [
+   -193.2,
+   143.8,
+   1.5
+  ],
+  [
+   -161.3,
+   133.5,
+   1.8
+  ],
+  [
+   -135.8,
+   132.5,
+   1.8
+  ],
+  [
+   -101.9,
+   120.4,
+   2.0
+  ],
+  [
+   -44.7,
+   109.1,
+   1.6
+  ],
+  [
+   -10.1,
+   99.0,
+   2.0
+  ],
+  [
+   8.1,
+   77.4,
+   1.8
+  ],
+  [
+   41.1,
+   3.6,
+   1.6
+  ],
+  [
+   58.7,
+   -26.3,
+   2.3
+  ],
+  [
+   68.3,
+   -63.1,
+   2.3
+  ],
+  [
+   -28.2,
+   -282.9,
+   2.4
+  ],
+  [
+   -30.9,
+   -244.5,
+   1.5
+  ],
+  [
+   -46.0,
+   -209.4,
+   1.8
+  ],
+  [
+   -62.2,
+   -87.4,
+   1.6
+  ],
+  [
+   -46.6,
+   -63.3,
+   2.0
+  ],
+  [
+   -34.8,
+   -28.8,
+   1.8
+  ],
+  [
+   42.1,
+   277.6,
+   2.0
+  ],
+  [
+   13.9,
+   330.5,
+   1.6
+  ],
+  [
+   -32.56,
+   -55.98,
+   4.0
+  ],
+  [
+   122.54,
+   391.93,
+   4.0
+  ],
+  [
+   -196.0,
+   246.0,
+   2.2
+  ],
+  [
+   -193.8,
+   246.2,
+   2.2
+  ],
+  [
+   -191.5,
+   246.4,
+   2.2
+  ],
+  [
+   -188.8,
+   247.0,
+   2.2
+  ],
+  [
+   -186.0,
+   247.6,
+   2.2
+  ],
+  [
+   -184.5,
+   249.8,
+   2.2
+  ],
+  [
+   -183.0,
+   251.9,
+   2.2
+  ],
+  [
+   -181.5,
+   254.1,
+   2.2
+  ],
+  [
+   -180.0,
+   256.2,
+   2.2
+  ],
+  [
+   -178.5,
+   258.4,
+   2.2
+  ],
+  [
+   -177.0,
+   260.5,
+   2.2
+  ],
+  [
+   -174.9,
+   262.5,
+   2.2
+  ],
+  [
+   -172.8,
+   264.5,
+   2.2
+  ],
+  [
+   -170.7,
+   266.5,
+   2.2
+  ],
+  [
+   -168.6,
+   268.5,
+   2.2
+  ],
+  [
+   -166.5,
+   270.5,
+   2.2
+  ],
+  [
+   -165.8,
+   273.2,
+   2.2
+  ],
+  [
+   -165.1,
+   275.9,
+   2.2
+  ],
+  [
+   -164.4,
+   278.6,
+   2.2
+  ],
+  [
+   -163.7,
+   281.3,
+   2.2
+  ],
+  [
+   -163,
+   284,
+   2.2
   ]
  ],
  "paths": {
@@ -3421,7 +5821,7 @@
   },
   "yard_to_loop": {
    "kind": "road",
-   "length_m": 202,
+   "length_m": 203,
    "pts": [
     [
      -30.0,
@@ -3452,12 +5852,52 @@
      332
     ],
     [
+     -91.53,
+     327.72
+    ],
+    [
+     -97.13,
+     321.16
+    ],
+    [
+     -102.47,
+     314.29
+    ],
+    [
      -110,
      310
     ],
     [
+     -115.96,
+     304.06
+    ],
+    [
+     -122.16,
+     298.43
+    ],
+    [
+     -129.13,
+     293.84
+    ],
+    [
+     -136.62,
+     289.94
+    ],
+    [
+     -143.82,
+     285.65
+    ],
+    [
      -150,
      280
+    ],
+    [
+     -159.29,
+     275.33
+    ],
+    [
+     -166.59,
+     267.9
     ],
     [
      -175,
@@ -3467,65 +5907,249 @@
   },
   "leshy_loop": {
    "kind": "loop",
-   "length_m": 735,
+   "length_m": 737,
    "pts": [
     [
-     -77.27527445831453,
-     291.14773689465414
+     -78.92,
+     290.55
     ],
     [
-     -139.38742595077164,
-     358.8042616266081
+     -88.7,
+     311.6
     ],
     [
-     -231.14773689465417,
-     362.7247255416855
+     -102.08,
+     330.72
     ],
     [
-     -298.8042616266081,
-     300.6125740492284
+     -120.59,
+     344.85
     ],
     [
-     -302.7247255416855,
-     208.85226310534586
+     -141.99,
+     353.2
     ],
     [
-     -240.6125740492284,
-     141.19573837339198
+     -163.41,
+     359.12
     ],
     [
-     -148.8522631053459,
-     137.27527445831453
+     -185.11,
+     364.46
     ],
     [
-     -81.19573837339196,
-     199.38742595077156
+     -207.96,
+     365.95
     ],
     [
-     -77.27527445831451,
-     291.1477368946541
+     -230.36,
+     360.57
+    ],
+    [
+     -250.92,
+     350.18
+    ],
+    [
+     -270.31,
+     337.48
+    ],
+    [
+     -287.71,
+     321.5
+    ],
+    [
+     -299.26,
+     300.83
+    ],
+    [
+     -303.45,
+     277.65
+    ],
+    [
+     -303.75,
+     254.86
+    ],
+    [
+     -302.92,
+     232.51
+    ],
+    [
+     -298.73,
+     210.31
+    ],
+    [
+     -288.64,
+     190.02
+    ],
+    [
+     -274.45,
+     172.47
+    ],
+    [
+     -258.78,
+     156.02
+    ],
+    [
+     -240.69,
+     141.03
+    ],
+    [
+     -218.81,
+     131.78
+    ],
+    [
+     -195.1,
+     130.67
+    ],
+    [
+     -172.14,
+     134.71
+    ],
+    [
+     -150.12,
+     140.75
+    ],
+    [
+     -129.34,
+     150.24
+    ],
+    [
+     -112.06,
+     165.11
+    ],
+    [
+     -98.87,
+     183.31
+    ],
+    [
+     -87.09,
+     202.13
+    ],
+    [
+     -76.11,
+     222.24
+    ],
+    [
+     -69.96,
+     244.87
+    ],
+    [
+     -71.67,
+     268.33
+    ],
+    [
+     -78.92,
+     290.55
     ]
    ]
   },
   "loop_to_glen": {
    "kind": "trail",
-   "length_m": 238,
+   "length_m": 242,
    "pts": [
     [
      -90,
      215
     ],
     [
+     -95.74,
+     207.4
+    ],
+    [
+     -101.32,
+     199.66
+    ],
+    [
+     -109.22,
+     194.22
+    ],
+    [
+     -117.95,
+     189.62
+    ],
+    [
+     -124.71,
+     183.05
+    ],
+    [
      -130,
      175
+    ],
+    [
+     -137.93,
+     169.9
+    ],
+    [
+     -146.25,
+     165.71
+    ],
+    [
+     -155.55,
+     163.9
+    ],
+    [
+     -165.13,
+     162.75
+    ],
+    [
+     -173.89,
+     159.61
+    ],
+    [
+     -181.78,
+     154.43
     ],
     [
      -190,
      150
     ],
     [
+     -196.94,
+     155.34
+    ],
+    [
+     -203.75,
+     160.9
+    ],
+    [
+     -211.18,
+     165.38
+    ],
+    [
+     -219.41,
+     168.5
+    ],
+    [
+     -227.95,
+     171.1
+    ],
+    [
+     -236.05,
+     174.46
+    ],
+    [
+     -243.32,
+     179.22
+    ],
+    [
      -250,
      185
+    ],
+    [
+     -257.1,
+     191.45
+    ],
+    [
+     -264.7,
+     197.08
+    ],
+    [
+     -273.79,
+     200.33
+    ],
+    [
+     -282.76,
+     203.79
     ],
     [
      -290,
@@ -3535,23 +6159,119 @@
   },
   "glen_to_camp": {
    "kind": "trail",
-   "length_m": 254,
+   "length_m": 257,
    "pts": [
     [
      -290,
      210
     ],
     [
+     -282.66,
+     204.53
+    ],
+    [
+     -274.59,
+     199.98
+    ],
+    [
+     -266.68,
+     195.22
+    ],
+    [
+     -259.54,
+     189.5
+    ],
+    [
+     -253.16,
+     182.84
+    ],
+    [
+     -246.95,
+     175.96
+    ],
+    [
      -240,
      170
+    ],
+    [
+     -230.75,
+     166.53
+    ],
+    [
+     -222.13,
+     162.0
+    ],
+    [
+     -215.22,
+     154.64
+    ],
+    [
+     -208.05,
+     147.69
+    ],
+    [
+     -199.11,
+     143.7
     ],
     [
      -190,
      140
     ],
     [
+     -181.24,
+     139.69
+    ],
+    [
+     -172.41,
+     139.8
+    ],
+    [
+     -163.95,
+     137.72
+    ],
+    [
+     -155.8,
+     133.75
+    ],
+    [
+     -147.53,
+     130.55
+    ],
+    [
+     -138.85,
+     129.78
+    ],
+    [
      -130,
      130
+    ],
+    [
+     -121.38,
+     127.84
+    ],
+    [
+     -112.84,
+     125.15
+    ],
+    [
+     -104.16,
+     123.39
+    ],
+    [
+     -95.27,
+     123.12
+    ],
+    [
+     -86.25,
+     123.75
+    ],
+    [
+     -77.29,
+     123.98
+    ],
+    [
+     -68.53,
+     122.8
     ],
     [
      -60,
@@ -3647,11 +6367,15 @@
   },
   "watch_to_hollow": {
    "kind": "trail",
-   "length_m": 128,
+   "length_m": 129,
    "pts": [
     [
      85,
      -95
+    ],
+    [
+     85.5,
+     -120
     ],
     [
      75,
@@ -3691,7 +6415,7 @@
   },
   "pact_return": {
    "kind": "return",
-   "length_m": 773,
+   "length_m": 774,
    "pts": [
     [
      -20,
@@ -3752,6 +6476,14 @@
     [
      45,
      170
+    ],
+    [
+     35,
+     183
+    ],
+    [
+     34.5,
+     190
     ],
     [
      30,
@@ -3819,11 +6551,23 @@
   },
   "basajaun_trail": {
    "kind": "tracking",
-   "length_m": 322,
+   "length_m": 342,
    "pts": [
     [
      30,
      200
+    ],
+    [
+     34.5,
+     190
+    ],
+    [
+     36,
+     176
+    ],
+    [
+     62,
+     175
     ],
     [
      130,
@@ -3894,6 +6638,28 @@
     [
      290,
      300
+    ]
+   ]
+  },
+  "moss_trail": {
+   "kind": "trail",
+   "length_m": 22,
+   "pts": [
+    [
+     -53,
+     432
+    ],
+    [
+     -52,
+     440
+    ],
+    [
+     -49,
+     447
+    ],
+    [
+     -47,
+     453
     ]
    ]
   }
@@ -4111,7 +6877,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Indizio del labirinto 1: un segno d'ascia, sempre sullo stesso albero",
-   "y": 19.64
+   "y": 19.67
   },
   {
    "id": "C04e",
@@ -4156,7 +6922,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Indizio 4: un ceppo senza ombra",
-   "y": 53.05
+   "y": 52.93
   },
   {
    "id": "C04h",
@@ -4171,7 +6937,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Indizio 5: le voci dei boscaioli, da lontano",
-   "y": 48.76
+   "y": 48.75
   },
   {
    "id": "C04i",
@@ -4203,7 +6969,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Uscita verso la Squonk Glen: si apre dopo l'offerta o il cappotto rovesciato",
-   "y": 50.23
+   "y": 50.24
   },
   {
    "id": "C05a",
@@ -4297,6 +7063,23 @@
    ],
    "note": "Sorgente del campo, facoltativa",
    "y": 45.04
+  },
+  {
+   "id": "C11d",
+   "name": "Notched Stump Clearing",
+   "zone": "Road",
+   "phase": "L",
+   "kind": "lore",
+   "x": -46,
+   "z": 458,
+   "r": 11,
+   "quests": [],
+   "dialogue": [],
+   "lore": [
+    "Tre tacche parallele: il ceppo e' delle donne del muschio"
+   ],
+   "note": "Radura dei ceppi (concept 213): rifugio del piccolo popolo del muschio fuori dalla strada; facoltativa",
+   "y": 7.3
   },
   {
    "id": "C06d",
@@ -4394,7 +7177,7 @@
    ],
    "lore": [],
    "note": "Arena del sasabonsam: cedri enormi, piattaforme, ganci. [da allineare: redazione]",
-   "y": 80.9
+   "y": 80.91
   },
   {
    "id": "C07f",
@@ -4541,7 +7324,7 @@
     "Black pool by the road"
    ],
    "note": "Sorgente minore lungo la strada: landmark (I-14, I-28), si legge una riga, niente ricarica",
-   "y": 12.36
+   "y": 12.41
   },
   {
    "id": "C10c",
@@ -4673,7 +7456,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Il mapinguari, ostile: riservato",
-   "y": 33.93
+   "y": 33.48
   },
   {
    "id": "F02",
@@ -4688,7 +7471,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Corte della volpe: riservato",
-   "y": 129.37
+   "y": 129.34
   },
   {
    "id": "F03",
@@ -4703,7 +7486,7 @@
    "dialogue": [],
    "lore": [],
    "note": "Passo verso gli altri paesi: riservato",
-   "y": 131.29
+   "y": 131.8
   }
  ],
  "inkwells": [
@@ -4725,7 +7508,7 @@
    "scale": "minor",
    "note": "Landmark sulla strada",
    "x": -135,
-   "y": 12.36,
+   "y": 12.41,
    "z": 345,
    "r": 7,
    "states": {
@@ -5061,7 +7844,7 @@
   {
    "leg": "2",
    "name": "Timber Yard al labirinto del leshy (A2 la tempesta, 5.2)",
-   "length_m": 202,
+   "length_m": 203,
    "climb_m": 15,
    "pts": [
     [
@@ -5093,12 +7876,52 @@
      332
     ],
     [
+     -91.53,
+     327.72
+    ],
+    [
+     -97.13,
+     321.16
+    ],
+    [
+     -102.47,
+     314.29
+    ],
+    [
      -110,
      310
     ],
     [
+     -115.96,
+     304.06
+    ],
+    [
+     -122.16,
+     298.43
+    ],
+    [
+     -129.13,
+     293.84
+    ],
+    [
+     -136.62,
+     289.94
+    ],
+    [
+     -143.82,
+     285.65
+    ],
+    [
      -150,
      280
+    ],
+    [
+     -159.29,
+     275.33
+    ],
+    [
+     -166.59,
+     267.9
     ],
     [
      -175,
@@ -5109,7 +7932,7 @@
   {
    "leg": "3",
    "name": "Dal labirinto alla Squonk Glen (5.3)",
-   "length_m": 238,
+   "length_m": 242,
    "climb_m": 33,
    "pts": [
     [
@@ -5117,16 +7940,104 @@
      215
     ],
     [
+     -95.74,
+     207.4
+    ],
+    [
+     -101.32,
+     199.66
+    ],
+    [
+     -109.22,
+     194.22
+    ],
+    [
+     -117.95,
+     189.62
+    ],
+    [
+     -124.71,
+     183.05
+    ],
+    [
      -130,
      175
+    ],
+    [
+     -137.93,
+     169.9
+    ],
+    [
+     -146.25,
+     165.71
+    ],
+    [
+     -155.55,
+     163.9
+    ],
+    [
+     -165.13,
+     162.75
+    ],
+    [
+     -173.89,
+     159.61
+    ],
+    [
+     -181.78,
+     154.43
     ],
     [
      -190,
      150
     ],
     [
+     -196.94,
+     155.34
+    ],
+    [
+     -203.75,
+     160.9
+    ],
+    [
+     -211.18,
+     165.38
+    ],
+    [
+     -219.41,
+     168.5
+    ],
+    [
+     -227.95,
+     171.1
+    ],
+    [
+     -236.05,
+     174.46
+    ],
+    [
+     -243.32,
+     179.22
+    ],
+    [
      -250,
      185
+    ],
+    [
+     -257.1,
+     191.45
+    ],
+    [
+     -264.7,
+     197.08
+    ],
+    [
+     -273.79,
+     200.33
+    ],
+    [
+     -282.76,
+     203.79
     ],
     [
      -290,
@@ -5137,7 +8048,7 @@
   {
    "leg": "4",
    "name": "Dalla Glen al campo dei vecchi boscaioli (5.4)",
-   "length_m": 254,
+   "length_m": 257,
    "climb_m": 16,
    "pts": [
     [
@@ -5145,16 +8056,112 @@
      210
     ],
     [
+     -282.66,
+     204.53
+    ],
+    [
+     -274.59,
+     199.98
+    ],
+    [
+     -266.68,
+     195.22
+    ],
+    [
+     -259.54,
+     189.5
+    ],
+    [
+     -253.16,
+     182.84
+    ],
+    [
+     -246.95,
+     175.96
+    ],
+    [
      -240,
      170
+    ],
+    [
+     -230.75,
+     166.53
+    ],
+    [
+     -222.13,
+     162.0
+    ],
+    [
+     -215.22,
+     154.64
+    ],
+    [
+     -208.05,
+     147.69
+    ],
+    [
+     -199.11,
+     143.7
     ],
     [
      -190,
      140
     ],
     [
+     -181.24,
+     139.69
+    ],
+    [
+     -172.41,
+     139.8
+    ],
+    [
+     -163.95,
+     137.72
+    ],
+    [
+     -155.8,
+     133.75
+    ],
+    [
+     -147.53,
+     130.55
+    ],
+    [
+     -138.85,
+     129.78
+    ],
+    [
      -130,
      130
+    ],
+    [
+     -121.38,
+     127.84
+    ],
+    [
+     -112.84,
+     125.15
+    ],
+    [
+     -104.16,
+     123.39
+    ],
+    [
+     -95.27,
+     123.12
+    ],
+    [
+     -86.25,
+     123.75
+    ],
+    [
+     -77.29,
+     123.98
+    ],
+    [
+     -68.53,
+     122.8
     ],
     [
      -60,
@@ -5225,12 +8232,16 @@
   {
    "leg": "6",
    "name": "Dalla cresta al Hunter's Hollow e ai Great Cedars (5.6)",
-   "length_m": 236,
+   "length_m": 237,
    "climb_m": 5,
    "pts": [
     [
      85,
      -95
+    ],
+    [
+     85.5,
+     -120
     ],
     [
      75,
@@ -5261,7 +8272,7 @@
   {
    "leg": "7",
    "name": "Via PATTO: ritorno al Timber Yard (5.7) e di nuovo ai cedri (5.8)",
-   "length_m": 773,
+   "length_m": 774,
    "climb_m": 1,
    "pts": [
     [
@@ -5325,6 +8336,14 @@
      170
     ],
     [
+     35,
+     183
+    ],
+    [
+     34.5,
+     190
+    ],
+    [
      30,
      200
     ],
@@ -5367,7 +8386,415 @@
    ]
   }
  ],
- "critical_path_total_m": 2198,
+ "critical_path_total_m": 2208,
  "max_distance_to_poi_m": 102,
- "walk_speed_mps": 4.5
+ "walk_speed_mps": 4.5,
+ "machines": [
+  {
+   "key": "cedar_horn",
+   "kind": "forest_listening_horn",
+   "x": 40.0,
+   "z": 15.0,
+   "y": 70.2,
+   "yaw": -90.0
+  }
+ ],
+ "scatter_base": {
+  "note": "Lo sfondo di main: la semina del bosco legge questi valori, così i suoi numeri casuali non si spostano; i sentieri, i terreni battuti e gli oggetti nuovi tolgono poi solo le piante che ci cadono sopra (land_dressing.gd).",
+  "paths": {
+   "watch_to_hollow": {
+    "kind": "trail",
+    "length_m": 128,
+    "pts": [
+     [
+      85,
+      -95
+     ],
+     [
+      75,
+      -150
+     ],
+     [
+      50,
+      -190
+     ],
+     [
+      30,
+      -205
+     ]
+    ]
+   },
+   "pact_return": {
+    "kind": "return",
+    "length_m": 773,
+    "pts": [
+     [
+      -20,
+      -300
+     ],
+     [
+      -45,
+      -200
+     ],
+     [
+      -60,
+      -80
+     ],
+     [
+      -30.8,
+      -28.3
+     ],
+     [
+      -18.1,
+      -14.7
+     ],
+     [
+      -18.0,
+      3.4
+     ],
+     [
+      -9,
+      12
+     ],
+     [
+      -1,
+      18
+     ],
+     [
+      3.3,
+      30.6
+     ],
+     [
+      11.7,
+      44.9
+     ],
+     [
+      13.8,
+      58.5
+     ],
+     [
+      26.4,
+      70.0
+     ],
+     [
+      38,
+      97
+     ],
+     [
+      48,
+      135
+     ],
+     [
+      45,
+      170
+     ],
+     [
+      30,
+      200
+     ],
+     [
+      40,
+      290
+     ],
+     [
+      6,
+      336
+     ],
+     [
+      -8,
+      341
+     ],
+     [
+      -20,
+      352
+     ],
+     [
+      -33,
+      358
+     ],
+     [
+      -37.0,
+      370.0
+     ],
+     [
+      -30.5,
+      378.0
+     ],
+     [
+      -29.0,
+      386.0
+     ],
+     [
+      -30.0,
+      394.0
+     ]
+    ]
+   },
+   "basajaun_trail": {
+    "kind": "tracking",
+    "length_m": 322,
+    "pts": [
+     [
+      30,
+      200
+     ],
+     [
+      130,
+      190
+     ],
+     [
+      230,
+      160
+     ],
+     [
+      330,
+      100
+     ]
+    ]
+   }
+  },
+  "trodden_later": [
+   [
+    -53.8,
+    120.5,
+    2.6
+   ],
+   [
+    -57.8,
+    127.0,
+    1.2
+   ],
+   [
+    -410.8,
+    -104.1,
+    8.7
+   ],
+   [
+    -357.0,
+    41.4,
+    4.7
+   ],
+   [
+    -335.7,
+    32.4,
+    4.3
+   ],
+   [
+    -38.6,
+    -168.8,
+    5.7
+   ],
+   [
+    -67.9,
+    -158.5,
+    4.6
+   ],
+   [
+    -305.3,
+    200.5,
+    4.8
+   ],
+   [
+    -295.9,
+    227.0,
+    4.3
+   ],
+   [
+    309.5,
+    107.1,
+    4.8
+   ],
+   [
+    315.0,
+    125.5,
+    4.6
+   ],
+   [
+    -51.9,
+    124.0,
+    1.9
+   ],
+   [
+    -77.9,
+    108.0,
+    2.2
+   ],
+   [
+    -168.5,
+    430.1,
+    1.6
+   ],
+   [
+    -61.1,
+    -94.8,
+    1.6
+   ],
+   [
+    42.1,
+    277.6,
+    2.0
+   ],
+   [
+    13.9,
+    330.5,
+    1.6
+   ],
+   [
+    -32.56,
+    -55.98,
+    4.0
+   ],
+   [
+    122.54,
+    391.93,
+    4.0
+   ]
+  ],
+  "trodden_dropped": [
+   [
+    -53.8,
+    120.5,
+    1.6
+   ],
+   [
+    -53.2,
+    122.4,
+    1.2
+   ],
+   [
+    -51.5,
+    123.1,
+    1.9
+   ],
+   [
+    -74.7,
+    114.3,
+    2.2
+   ],
+   [
+    -132.4,
+    428.5,
+    1.6
+   ],
+   [
+    -61.7,
+    -95.1,
+    1.6
+   ],
+   [
+    42.2,
+    278.5,
+    2.0
+   ],
+   [
+    13.4,
+    331.2,
+    1.6
+   ]
+  ],
+  "objects_later": [
+   [
+    -410.8,
+    -104.15
+   ],
+   [
+    -356.96,
+    41.44
+   ],
+   [
+    -335.68,
+    32.37
+   ],
+   [
+    -305.28,
+    200.49
+   ],
+   [
+    -295.93,
+    227.04
+   ],
+   [
+    -168.53,
+    430.12
+   ],
+   [
+    -77.86,
+    108.0
+   ],
+   [
+    -67.93,
+    -158.48
+   ],
+   [
+    -61.07,
+    -94.84
+   ],
+   [
+    -57.75,
+    126.95
+   ],
+   [
+    -51.87,
+    123.96
+   ],
+   [
+    -38.62,
+    -168.78
+   ],
+   [
+    -32.56,
+    -55.98
+   ],
+   [
+    13.92,
+    330.5
+   ],
+   [
+    42.15,
+    277.63
+   ],
+   [
+    122.54,
+    391.93
+   ],
+   [
+    309.47,
+    107.11
+   ],
+   [
+    315.02,
+    125.5
+   ]
+  ],
+  "objects_dropped": [
+   [
+    -132.45,
+    428.47
+   ],
+   [
+    -74.75,
+    114.33
+   ],
+   [
+    -61.66,
+    -95.13
+   ],
+   [
+    -53.24,
+    122.4
+   ],
+   [
+    -51.52,
+    123.14
+   ],
+   [
+    13.42,
+    331.17
+   ],
+   [
+    42.24,
+    278.46
+   ]
+  ]
+ }
 }

@@ -1,5 +1,7 @@
 # Costa di Floe: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** L'akhlut è fuori dal gioco: l'arena I11 e le orme (I05) sono da riassegnare a un'altra creatura. Dettagli nelle schede del bestiario.
+
 *Capitolo 11, il ghiaccio. Pilota di 512 × 512 m, 22 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/capitoli-atto3.md` (capitolo 11), `design/narrative/act3-narrows-floe-script.md` (11.1–11.4), `design/art/art-direction.md` (ghiaccio, blu notte, osso, aurora), concept 10 "costa di Floe", approvato da Valerio il 22/12/2026.*
 
 **Skill usate:** `level-design`, `blender-environment-kits`, `godot-genre-open-world`, `godot-scene-management`, `quest-narrative-coherence`.
@@ -44,8 +46,12 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 
 ## 4. Come è costruito
 
-- **Terreno.** Quattro strati dipinti: neve, roccia sui pendii, neve calpestata, ghiaccio marino. La neve ha toni di luce suoi (`tones` nel file di vegetazione), così l'ombra è blu e non viola.
+- **Terreno.** Quattro strati dipinti: neve, roccia a lastroni sui pendii (`terrain_frostcliff`, un disegno ogni 45 m circa), neve calpestata, ghiaccio marino. La neve ha toni di luce suoi (`tones` nel file di vegetazione), così l'ombra è blu e non viola.
 - **Riva.** Una spezzata con denti di qualche metro; il bordo è fatto con i pezzi `floe_shelf_edge_*`, e le lastre che si staccano gli stanno addosso.
+- **Neve mossa.** Dune di vento, gradini di ghiaccio e creste di pressione fra un luogo e l'altro; vicino alle rampe il terreno resta dolce. Sul cammino: scheletro di balena, due archi di ghiaccio, torri di ghiaccio, torrioni di roccia sul piano alto. Il bordo della banchisa è coperto di lastre accavallate, mai dove si cammina.
+- **Roccia e ghiaccio dei pezzi (tavola concept 172).** Lastroni blu notte e ghiaccio sfaccettato con le superfici condivise `rock_mountain` e `ice_glacier` (copie in `materials/floe/`, rifatte da `tools/art/material_maker/floe_surfaces.py`), shader `floe_rock` e `floe_ice` senza contorno sui due materiali (il contorno si apriva sugli spigoli vivi), coltri di neve spessa dal costruttore `floe.py`.
+- **Ossa, legni, piante e rive (tavole 173-175).** Archi di zanne, alberi morti, pali incisi, tronchi, ceppi e cespugli (`floe_wood.py`), fiori di gelo, arbusti, licheni, erbe e funghi (`floe_flora.py`), passerelle, paletti del buco da pesca, frittelle di ghiaccio e fessure fumanti (`floe_water.py`). Grana di osso e corteccia dalle superfici condivise (shader `floe_grain`). Posati nel layout con `zone` `wood`, `flora`, `water`.
+- **Mare.** Blu scuro come nel concept: riflette poco il cielo viola (`SEA_LOOK`), resta la striscia d'oro sotto il sole.
 - **Riva dei cacciatori.** Pontile di tre moduli e testata con la barca da carico e il kayak in acqua, dritto davanti alle tende; rimessa sotto lo scafo rovesciato (si entra), bottega delle slitte, ghiacciaia, tamburo, telai di pelli e rastrelliere di arpioni attorno al fuoco; il buco nel ghiaccio sta a I12.
 - **Rocce.** Rupe e gradoni del piano alto scolpiti in coordinate di livello (`rock_sculpt.py`), con la neve al posto del muschio.
 - **Mare gelido.** Il bordo è alto 1,2 m e dall'acqua non si risale: dopo 1,4 secondi in acqua fonda Wren torna sull'ultimo punto asciutto. Valori `COLD_*` in `floe_world.gd`, da confermare con la sessione delle meccaniche.
@@ -59,5 +65,7 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 - `tools/godot/verify_floe.tscn`: quote dei luoghi, ritorno dal mare gelido, riposo e una capsula delle dimensioni di Wren che percorre tutti i sentieri nei due sensi, scala e grotta comprese.
 - `tests/unit/levels/test_floe_layout.gd`: catalogo, luoghi all'asciutto, orme, ore dell'aurora.
 - `tools/godot/floe_shots.tscn`: l'inquadratura del concept e le altre viste.
-- Immagini: `production/qa/evidence/environments/floe-concept-2026-12-23.jpg`.
-- Peso alla qualità ridotta: circa 700 chiamate di disegno e 1,5 milioni di triangoli sul campo, 2,9 milioni davanti alla grotta. Il tempo sulla GTX 1660 Super è da misurare.
+- Immagini: `production/qa/evidence/environments/floe-concept-2026-12-23.jpg`; concept, prima e dopo in `floe-prima-dopo-2026-12-23.jpg`.
+- Rocce e ghiaccio contro la tavola 172: `floe-rocce-172-2026-12-23.jpg`.
+- Tavole 173-175: `floe-ossa-piante-rive-173-175-2026-12-24.jpg`.
+- Peso alla qualità ridotta: circa 1.000 chiamate di disegno e 1,1 milioni di triangoli sul campo, 2,9 milioni davanti alla grotta. Il tempo sulla GTX 1660 Super è da misurare con `eight_vales_bench` (livello `floe`).

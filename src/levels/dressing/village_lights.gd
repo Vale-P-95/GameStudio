@@ -1,8 +1,9 @@
 ## Open fires, warm lamps, chimney smoke and puddles of the villages, from the lists of a layout
-## file: `fires` [x, z, height, scale], `lamps` [x, z, height, colour, energy, range],
+## file: `fires` [x, z, height, scale], `lamps` [x, z, height, colour, energy, range, fade?],
 ## `smokes` [x, z, height, scale] and `puddles` [x, z, length, width, yaw].
 ## `lamp_fade` (m), when given, is the distance where the lamps start to fade.
-## The lamps follow the clock of the land: low by day, full from dusk to dawn.
+## The lamps follow the clock of the land: low by day, full from dusk to dawn. All of them waver;
+## those that hang in a lantern of the `objects` list also show their flame (LampGlow).
 class_name VillageLights
 extends Node3D
 
@@ -16,12 +17,20 @@ const DAY_SHARE := 0.45
 const UPDATE_EVERY := 0.2
 ## A puddle lies this much above the ground (m).
 const PUDDLE_LIFT := 0.03
+## A lamp this close to a lantern on the ground plane (m) burns inside it.
+const IN_LANTERN := 0.5
+## One lantern in this many draws moths.
+const MOTHS_EVERY := 3
 
 var _fade := LAMP_FADE
 var _lamps: Array[OmniLight3D] = []
 var _energies: Array[float] = []
 var _clock: DayNightCycle
 var _wait := 0.0
+var _glow: LampGlow
+var _time := 0.0
+var _share := 1.0
+var _night := 1.0
 
 
 ## Adds everything the lists of `data` ask for to `host`. `height_at` is a
@@ -43,6 +52,7 @@ static func build(host: Node3D, data: Dictionary, height_at: Callable) -> Villag
 	lights._fade = float(data.get("lamp_fade", LAMP_FADE))
 	for spec: Array in data.get("lamps", []):
 		lights._add_lamp(spec, height_at)
+	lights._add_glow(data, height_at)
 	lights._add_puddles(data.get("puddles", []), height_at)
 	host.add_child(lights)
 	return lights
@@ -54,18 +64,25 @@ static func lamp_share(hour: float) -> float:
 
 
 func _process(delta: float) -> void:
+	_time += delta
 	_wait -= delta
-	if _wait > 0.0:
-		return
-	_wait = UPDATE_EVERY
+	if _wait <= 0.0:
+		_wait = UPDATE_EVERY
+		_follow_clock()
+	for i in _lamps.size():
+		_lamps[i].light_energy = _energies[i] * _share * LampGlow.flicker(_time, i)
+	if _glow != null:
+		_glow.tick(_time, _night)
+
+
+## Day and night share of the lamps; without a clock they stay full.
+func _follow_clock() -> void:
 	if _clock == null:
 		_clock = _find_clock()
 		if _clock == null:
-			set_process(false)
 			return
-	var share := lamp_share(_clock.time_of_day)
-	for i in _lamps.size():
-		_lamps[i].light_energy = _energies[i] * share
+	_share = lamp_share(_clock.time_of_day)
+	_night = DayNightCycle.night_amount(_clock.time_of_day)
 
 
 ## The clock is a child of the land that holds this node.
@@ -86,11 +103,41 @@ func _add_lamp(spec: Array, height_at: Callable) -> void:
 	light.light_energy = float(spec[4])
 	light.omni_range = float(spec[5])
 	light.distance_fade_enabled = true
-	light.distance_fade_begin = _fade
-	light.distance_fade_length = _fade * 0.4
+	# A seventh value ends an accent lamp sooner than the others.
+	var fade := float(spec[6]) if spec.size() > 6 else _fade
+	light.distance_fade_begin = fade
+	light.distance_fade_length = fade * 0.4
 	add_child(light)
 	_lamps.append(light)
 	_energies.append(light.light_energy)
+
+
+## Fills the glass of every lantern that one of the lamps of `data` lights.
+func _add_glow(data: Dictionary, height_at: Callable) -> void:
+	var posts: Array = data.get("objects", []).filter(
+		func(item: Dictionary) -> bool: return LampGlow.GLASS.has(item.get("k", ""))
+	)
+	var shown: Array[Dictionary] = []
+	var specs: Array = data.get("lamps", [])
+	for i in specs.size():
+		var spot := Vector2(float(specs[i][0]), float(specs[i][1]))
+		for post: Dictionary in posts:
+			var x := float(post["x"])
+			var z := float(post["z"])
+			if spot.distance_to(Vector2(x, z)) > IN_LANTERN:
+				continue
+			var glass: Dictionary = LampGlow.GLASS[post["k"]]
+			# The foot of the lantern, placed as ObjectPlacer places it.
+			var foot := float(post["y"]) if post.has("y") else float(height_at.call(x, z))
+			var at := Vector3(x, foot + float(glass["height"]), z)
+			var colour := Color(String(specs[i][3]))
+			var moths := shown.size() % MOTHS_EVERY == 0
+			shown.append(LampGlow.lamp(at, colour, glass["half"], i, true, moths))
+			break
+	if shown.is_empty():
+		return
+	_glow = LampGlow.create(shown)
+	add_child(_glow)
 
 
 func _add_puddles(specs: Array, height_at: Callable) -> void:

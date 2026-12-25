@@ -36,6 +36,9 @@ const SLAM := &"s_slam"
 const DESCEND := &"Descend"
 const CLIMB := &"Climb"
 const FALL := &"Fall"
+## Share of the Hit clip felt from the hips up when he is struck on the ground.
+const FELT_LIGHT := 0.6
+const FELT_HEAVY := 1.0
 const LOOPS: Array[StringName] = [PERCHED, LURKING, IDLE, WALK, TIRED, TIRED_WALK]
 
 ## From the top of the bark to the ground, as the clips are written (CADUTA in
@@ -133,6 +136,8 @@ var _clips: AnimationPlayer
 var _skeleton: Skeleton3D
 var _gaze: SasabonsamGaze
 var _hooks: SasabonsamHooks
+var _reel: HitLayer
+var _footing: CreatureFooting
 var _mark: SasabonsamMark
 var _bones: Dictionary[String, int] = {}
 var _rng := RandomNumberGenerator.new()
@@ -189,6 +194,15 @@ func _ready() -> void:
 	_hooks = SasabonsamHooks.new()
 	_hooks.name = "Hooks"
 	_skeleton.add_child(_hooks)
+	_reel = HitLayer.new()
+	_reel.name = "HitLayer"
+	_reel.configure(_clips.get_animation(HIT), _skeleton)
+	_skeleton.add_child(_reel)
+	_footing = CreatureFooting.new()
+	_footing.name = "Footing"
+	_footing.configure(self, _skeleton)
+	_footing.grounded = false
+	_skeleton.add_child(_footing)
 	_mark = SasabonsamMark.new()
 	_mark.name = "Mark"
 	add_child(_mark)
@@ -217,6 +231,9 @@ func _physics_process(delta: float) -> void:
 			_live_on_ground(delta)
 	_carry()
 	super._physics_process(delta)
+	var stands := place == Place.GROUND and (_move == &"" or not TRAVEL.has(_move))
+	_footing.grounded = stands
+	_footing.in_gait = stands and _move == &"" and _clips.current_animation in [WALK, TIRED_WALK]
 	if place == Place.GROUND:
 		_show_steps()
 		_make_room()
@@ -300,7 +317,7 @@ func _turn_to(yaw: float, delta: float, speed_scale := 1.0) -> void:
 ## Moves of the ground only; the bough has its own rules.
 func pick_attack(distance: float) -> AttackData:
 	var pool: Array[AttackData] = [data.get_attack(RAKE), data.get_attack(SLAM)]
-	return AttackSelector.choose(pool, distance, phase, cooldowns)
+	return AttackSelector.next_for(self, pool, distance, phase)
 
 
 ## A blow cut short on the ground throws him back. Up on the bough the weight is already moving:
@@ -571,6 +588,7 @@ static func fall_second(height: float) -> float:
 
 func _fall(delta: float) -> void:
 	if place != Place.GROUND:
+		stop()
 		velocity = Vector3.ZERO
 		return
 	super._fall(delta)
@@ -645,6 +663,7 @@ func _on_clip_finished(clip: StringName) -> void:
 func _arrive(clip: StringName) -> void:
 	visual.rotation.y = _yaw_to
 	global_position = _move_from + _slack + _travel_of(clip)
+	stop()
 	velocity = Vector3.ZERO
 	if clip == CLIMB:
 		place = Place.BOUGH
@@ -743,6 +762,10 @@ func _on_damaged_interrupt(info: DamageInfo) -> void:
 
 func _on_struck(info: DamageInfo) -> void:
 	if place != Place.BOUGH:
+		if not resolve.has_yielded() and _move != FALL:
+			var left := Vector3.UP.cross(facing())
+			var felt := FELT_HEAVY if info.heavy else FELT_LIGHT
+			_reel.strike(left.dot(info.direction), info.heavy, felt)
 		return
 	if bough != null:
 		bough.strike(stone_wear if info.ranged else blow_wear)

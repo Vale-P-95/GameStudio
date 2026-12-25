@@ -6,8 +6,35 @@
 extends Node
 
 const VIEWS := {
+	"guglia": [Vector3(60, 30, -420), Vector3(150, 60, -735), 62.0, "plains_morning"],
+	"vicino_corso": [Vector3(-399, 3.0, -329), Vector3(-409, 0.2, -318), 60.0, "13.0"],
+	"sperone": [Vector3(-392, 5, -338), Vector3(-410, 0, -362), 70.0, "14.8"],
+	"sperone_alto": [Vector3(-402, 34, -332), Vector3(-409, 0, -360), 60.0, "14.8"],
+	"casello": [Vector3(1.6, 2.4, 565), Vector3(-1.4, 2.4, 546), 62.0, "plains_morning"],
+	"casello_vicino": [Vector3(-3.6, 1.8, 555), Vector3(-1.2, 2.4, 548), 68.0, "plains_morning"],
+	"ingresso": [Vector3(0.5, 2.2, 600), Vector3(-2.0, 2.0, 540), 62.0, "plains_morning"],
 	"arrivo": [Vector3(2, 2.2, 440), Vector3(-45, 2, 320), 65.0, "plains_morning"],
 	"villaggio_vuoto": [Vector3(-34, 5, 346), Vector3(-72, 1, 282), 70.0, "plains_morning"],
+	"frutteto": [Vector3(-50.5, 3.4, 327), Vector3(-60, 1.6, 298), 66.0, "plains_morning"],
+	"fontana": [Vector3(-52, 2.0, 309), Vector3(-61, 1.2, 299), 66.0, "plains_morning"],
+	"frutto_vicino": [Vector3(-61, 2.0, 330), Vector3(-67, 2.6, 319), 66.0, "plains_morning"],
+	"gola": [Vector3(199, 5.0, -38), Vector3(232, 6.0, -88), 66.0, "14.8"],
+	"gola_vicino": [Vector3(214, 2.6, -68), Vector3(236, 6.0, -82), 68.0, "14.8"],
+	"gola_fronte": [Vector3(196, 9.0, -74), Vector3(230, 6.0, -80), 66.0, "14.8"],
+	"cerchio": [Vector3(462, 7.0, -212), Vector3(480, 3.0, -250), 66.0, "14.8"],
+	"cerchio_vicino": [Vector3(473, 3.0, -232), Vector3(481, 3.0, -251), 66.0, "14.8"],
+	"prop_cloth_tent": [Vector3(-24.9, 2.0, 324.3), Vector3(-28.0, 1.0, 318.0), 60.0, "plains_morning"],
+	"prop_offering_shrine": [Vector3(-38.3, 2.0, 375.8), Vector3(-40.2, 1.0, 372.0), 60.0, "plains_morning"],
+	"prop_millstone_remains": [Vector3(11.5, 2.0, 404.9), Vector3(9.0, 1.0, 400.0), 60.0, "14.8"],
+	"prop_layered_pillar": [Vector3(126.2, 5.0, 122.7), Vector3(118.5, 4.0, 107.4), 60.0, "14.8"],
+	"prop_net_rack": [Vector3(221.9, 2.0, -56.2), Vector3(220.0, 1.0, -60.0), 60.0, "14.8"],
+	"prop_dead_tree": [Vector3(259.9, 5.3, 242.3), Vector3(255.0, 2.0, 232.4), 60.0, "14.8"],
+	"prop_fallen_trunk": [Vector3(455.4, 2.0, -205.4), Vector3(453.2, 0.5, -209.9), 60.0, "14.8"],
+	"prop_root_tangle": [Vector3(-433.0, 1.4, 76.2), Vector3(-434.6, 0.3, 73.0), 60.0, "14.8"],
+	"prop_sage_bush": [Vector3(-377.7, 1.2, -375.7), Vector3(-378.9, 0.4, -378.0), 60.0, "14.8"],
+	"prop_red_bush": [Vector3(-374.5, 1.2, -302.2), Vector3(-375.7, 0.4, -304.5), 60.0, "14.8"],
+	"prop_aia": [Vector3(-52, 6.0, 326), Vector3(-60, 0.8, 296), 74.0, "plains_morning"],
+	"prop_gola": [Vector3(204, 6.0, -60), Vector3(222, 0.8, -84), 74.0, "14.8"],
 	"villaggio_vuoto_alto": [Vector3(-20, 34, 400), Vector3(-65, 0, 290), 60.0, "plains_morning"],
 	"villaggio_abitato": [Vector3(-262, 24, 150), Vector3(-312, 2, 70), 62.0, "plains_noon"],
 	"sala_capifamiglia": [Vector3(-290, 2.2, 78), Vector3(-318, 4, 98), 65.0, "plains_noon"],
@@ -27,6 +54,10 @@ const VIEWS := {
 	"borgo_scala": [Vector3(-390.60, 1.9, -347.84), Vector3(-411.12, 3.4, -367.65), 70.0, "14.8"],
 	"borgo_alto": [Vector3(-381.99, 24.0, -334.61), Vector3(-419.51, -4.0, -373.45), 58.0, "14.8"],
 	"borgo_corte": [Vector3(-408.38, 1.8, -366.82), Vector3(-428.76, 4.0, -370.08), 80.0, "14.8"],
+	"salita": [Vector3(-297.0, 2.6, -198.0), Vector3(-352.0, 5.0, -296.0), 62.0, "14.8"],
+	"salita_alto": [Vector3(-255.0, 38.0, -170.0), Vector3(-372.0, 0.0, -310.0), 58.0, "14.8"],
+	"grano": [Vector3(-277.0, 2.4, -296.0), Vector3(-303.0, 0.6, -311.0), 60.0, "14.8"],
+	"poggio": [Vector3(-318.0, 3.0, -236.0), Vector3(-294.0, 2.0, -258.0), 60.0, "14.8"],
 	"borgo_lontano": [Vector3(-322.0, 14.0, -262.0), Vector3(-424.0, 2.0, -374.0), 52.0, "14.8"],
 	"borgo_monte": [Vector3(-520.0, 9.0, -440.0), Vector3(-428.0, 6.0, -384.0), 62.0, "14.8"],
 	"borgo_arnie": [Vector3(-393.16, 2.2, -375.82), Vector3(-408.84, 1.6, -376.8), 75.0, "14.8"],
@@ -70,8 +101,20 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
+	var views := VIEWS.duplicate()
+	for spec: Dictionary in world.layout.data.get("views", []):  # views of the zone files
+		var eye: Array = spec["eye"]
+		var target: Array = spec["target"]
+		views[spec["name"]] = [
+			Vector3(eye[0], eye[1], eye[2]),
+			Vector3(target[0], target[1], target[2]),
+			float(spec.get("fov", 62.0)),
+			String(spec.get("light", "plains_morning"))
+		]
+	if args.size() < 2:
+		wanted = PackedStringArray(views.keys())
 	for view_name in wanted:
-		var view: Array = VIEWS[view_name]
+		var view: Array = views[view_name]
 		camera.fov = view[2]
 		await _set_light(world, view[3])
 		camera.global_position = _above(world, view[0])

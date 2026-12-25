@@ -1,0 +1,25 @@
+{
+ "name": "tree_redgrass_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1376,
+   "bytes": 74632
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 444,
+   "bytes": 25832
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 144,
+   "bytes": 9464
+  }
+ ],
+ "size_m": [
+  1.9,
+  1.8,
+  1.97
+ ]
+}

@@ -28,6 +28,8 @@ Scrivi il prompt in inglese, come un brief da art director, in questo ordine. Og
 
 Lunghezza: 200–300 parole. Meno non basta, più fa ignorare le ultime righe: le cose che contano stanno all'inizio e alla fine.
 
+**Funzione e terra (regola di Valerio, 24/12/2026).** Ciò che si crea non è fine a se stesso: ogni prompt dice a cosa serve nel gioco (che cosa fa il giocatore o la gente del luogo) e lega forma, materiali e meccanismo alla sua macroambientazione. Se `muse_image_2_0` diventa ripetitivo, si può provare un altro modello non costoso, stimando prima.
+
 ## 3. Viste e riquadri per tavola
 
 | Soggetto | Layout consigliato (16:9) |
@@ -49,6 +51,8 @@ Metti sempre i numeri che contano ("seven light shafts", "eight gates"): i model
 - Un solo verbo per l'azione, una sola emozione, un solo punto focale.
 - Colore come segnale (bibbia visiva §1): giallo e rosso solo per pericolo o magia, il resto resta nelle terre della zona.
 - Nessun filtro carta, grana o vignetta sul mondo 3D (D-050): chiedilo esplicitamente ("no film grain, no paper texture, no vignette"). La carta resta solo in interfaccia e nel Bestiario.
+
+**Gusto di Valerio per le creature** (dalle scelte del 23/12/2026, indicazione per i prossimi prompt): tiene creature cupe e inquietanti, fatte di materia e di dettaglio (ossa, legacci, ferro, lame, piume scure, capelli), con sagoma insolita e un'idea forte. Scarta quelle colorate, luminose o simpatiche e gli animali reali con poche modifiche. È una deduzione dalle scelte, non una sua frase: la sua scelta sulla singola tavola vince sempre.
 
 ## 5. Vincoli ed esclusioni
 

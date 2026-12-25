@@ -52,3 +52,20 @@ La copia convertita [AmmarkoV/SAM3DBody-cpp-onnx-models](https://huggingface.co/
 Non verificato: i diritti sul video prodotto da Higgsfield secondo i loro termini.
 
 Skill usate: `verifica-fonti`.
+
+## Aggiornamento del 23/12/2026: GEM-X provato e adottato come percorso candidato
+
+La prova nel cloud ha superato i due limiti scritti sopra: la versione "Body Motion" di GEM-X non richiede una GPU
+(4 core, circa 8 minuti per 4 s di video, sotto i 15 GB di RAM) e i pesi si scaricano senza account. Script e passi in
+`tools/mocap/`. Dà movimento continuo di corpo e radice; le dita restano quelle della clip di riposo di Wren.
+
+| Componente | Licenza | Fonte |
+| --- | --- | --- |
+| Codice GEM-X | Apache 2.0 | https://github.com/NVlabs/GEM-X |
+| Pesi GEM-X | NVIDIA Open Model License, "ready for commercial or non-commercial use"; dati propri o con licenze compatibili | https://huggingface.co/nvidia/GEM-X |
+| Corpo SOMA-X | Apache 2.0 | https://github.com/NVlabs/SOMA-X |
+| Rilevatore YOLOX HumanArt | non usato (dati Human-Art non adatti all'uso commerciale, da verificare) | — |
+
+Da confermare prima del rilascio: la scheda di GEM-X non cita la licenza del backbone DINOv3 contenuto nel checkpoint
+di posa. I pesi non vengono ridistribuiti: nel gioco entrano solo le animazioni.
+

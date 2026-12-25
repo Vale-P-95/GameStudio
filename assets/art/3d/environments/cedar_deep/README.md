@@ -50,3 +50,22 @@ Il cedro maturo è in `cedar_mature/`.
 | `cedar_deep_boulders/` massi muschiosi | alti 1,6 m | 6.000 | 1,4 |
 
 Confronto: `production/qa/evidence/environments/cedar-deep-elementi-2026-12-21.jpg`.
+
+## Radura dei ceppi (23/12/2026)
+
+`forest_notch_stump_big/_a/_b/_c`, `forest_moss_door`, `forest_herb_rack`: pezzi del kit in Blender, senza crediti, dal
+concept `assets/art/concept/fiabeschi/213-radura-dei-ceppi.jpg`. Sorgente `tools/blender/village_kit/little_folk.py`.
+LOD0 da 1.700 a 9.900 triangoli, tre livelli e collisione, atlante condiviso delle case. Render di confronto in
+`production/qa/evidence/environments/radura-ceppi/`.
+
+## Nuclei a ovest: carbonai, resina ed erbolaria
+
+Pezzi `forest_*` dei tre nuclei nascosti (tavole `cedar-deep-estensione-3` e `-4`, dettagli in
+`cedar-deep-dettagli`). Si costruiscono con `tools/blender/village_kit/build.py` (moduli `cedar_charcoal.py`,
+`cedar_herbalist.py`, `cedar_shop_*.py`, `cedar_corner_*.py`, `cedar_flora_west.py`) e si piazzano con
+`design/levels/cedar-deep/gen_outposts_west.py`, che scrive `src/levels/cedar_deep/data/outposts/ovest.json`.
+
+`forest_resin_cedar` è un guscio di corteccia inciso: va sempre nello stesso punto di un cedro
+`tree_cedar_column`, che continua il fusto verso l'alto.
+
+Screenshot di controllo: `tools/godot/cedar_outposts_shots.tscn`.

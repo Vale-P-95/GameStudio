@@ -128,6 +128,8 @@ La gola (concept `01-cedar-ponti.jpg`) sta fra il campo e la cresta. Dal ciglio 
 ### 3.6 Facoltativi
 **C11a** altare della volpe (S-BO3), **C11b** rifugio del basajaun (avvisa della tempesta), **C11c** tana del curupira; **F01** palude del mapinguari (dal 23/12 è lì, in agguato verso la pista); **F02-F03** riservati (corte della volpe, passo verso le altre terre).
 
+**C11d** radura dei ceppi (concept 213, Valerio 23/12/2026): a 27 m dalla strada fra Refuge e Timber Yard, per un sentiero breve. Nove ceppi di cedro con tre tacche d'ascia parallele, un pane sul ceppo grande, tre porte del piccolo popolo del muschio fra le radici di tre cedri e tre stenditoi di erbe. Facoltativa; i pezzi sono in `tools/blender/village_kit/little_folk.py`, la disposizione in `gen_layout.py` (`moss_clearing`).
+
 ### 3.7 Missioni nel livello
 
 | Missione | Dove | Note di livello |
@@ -183,6 +185,8 @@ Le stesse di Stillmere (`design/levels/stillmere/stillmere-level-design.md` 5.1,
 ### 5.2 Terreno (Terrain3D 1.1.0)
 Heightmap R16 1024 × 1024, intervallo -4..180 m, 4 × 4 regioni da 256 m, importazione a (-512, 0, -512). `gen_layout.py` produce il file; per ora non è in `src/`: il blockout lo copia in `src/levels/cedar_deep/data/` come per Stillmere. Il terreno ha: valle che sale da 8 a circa 80 m, plateau dei cedri piatto a 84 m, cresta della Watch Ridge a circa +16 m, fiume incassato di 3,4 m, terrazzi per rifugio, campo, Hollow e radura, sentieri levigati.
 
+**Suolo del bosco (`gen_floor.py`, 23 dicembre).** Dossi e buche entrano nella heightmap, quindi in `height_at` e nella collisione: cumuli di 6,5-12 m alti fino a 2,4 m, zolle di 2,6-5,8 m, sponde di 0,85 m ai lati dei sentieri, che ondeggiano (`winding`, `ring`). Restano com'erano: il battuto dei sentieri, il raggio dei luoghi, gola e villaggio, i punti del leshy (`STILL`) e il passo dei boscaioli (`WOODCUTTERS`). Le arene hanno un terzo del rilievo o meno. Prove: `tests/unit/levels/test_cedar_deep_floor.gd`.
+
 ### 5.3 Acqua
 Il fiume Cedar Run non è un lago: ruscello (4-9 m di larghezza) con ribbon e rallentamento nei tratti sotto 0,9 m. Nessun piano d'acqua globale (`water_level_y` è null nel JSON).
 
@@ -196,7 +200,19 @@ Il fiume Cedar Run non è un lago: ruscello (4-9 m di larghezza) con ribbon e ra
 ### 5.5 Moduli (priorità P0 per il blockout)
 P0: cedro gigante (tronco cilindrico 3,5 e 7 m di raggio), tronco caduto, ceppo, ponte di corda, piattaforma a 12 m, scivolo dei tronchi, capanna. P1: casa del cantiere, segheria, fuochi. P2: rifiniture.
 
+**Segheria sul Cedar Run (tavola 36).** `gen_sawmill.py` mette sulla sponda ovest, attorno a (52, 196), la segheria con la ruota che gira nel fiume, il canale, lo scivolo dei tronchi e la passerella, quattro capanne diverse lungo il sentiero del ritorno, cataste, cavalletti e attrezzi. Spiana un piano sotto ogni costruzione e tiene gli alberi lontani con dischi di terra battuta. L'acqua scorre nel canale e cade sulla ruota (`sawmill_water.gd`), sotto la ruota il torrente fa un gradino bianco fra massi muschiosi, e due boscaioli lavorano alla sega e alle assi (`cedar_deep_people.json`).
+
 ---
+
+**Interni.** Cinque stanze sulla tavola approvata `cedar-deep-interni-concept.jpg`. Le porte stanno in `cedar_deep_rooms.json`. Confronto con la tavola: `production/qa/evidence/environments/cedar-deep-interni-2026-12-23.jpg`.
+
+| Casa | Stanza | Cosa racconta |
+| --- | --- | --- |
+| Casa lunga | `cd_long_house` | La squadra mangia e dorme insieme: tavolo apparecchiato sul tappeto intrecciato, camino di pietra, seghe e asce in fila, letti a soppalco. |
+| Capanna fra le radici | `cd_root_hut` | Chi raccoglie erbe, sotto il ceppo: radici che scendono dal soffitto, erbe e vasetti, il letto chiuso nell'armadio. |
+| Capanna a spioventi | `cd_a_frame` | Un taglialegna solo: stufa di ferro, pelle a terra, ceppo per tavolo, racchette da neve al muro. |
+| Capanna sui pali | `cd_stilt_hut` | Chi lavora le pelli: quelle tese ad asciugare, corna, coperta di pezze e il banco per la concia. |
+| Segheria | `cd_saw_hall` | La sala delle ruote dietro la porta rossa sul fondo: ingranaggi mossi dal fiume, il tronco sul carrello, assi, segatura. |
 
 ## 6. Piano di blockout (sessione prototipo)
 Stessa pipeline di Stillmere (`src/levels/stillmere/`: `StillmereLayout`, `StillmereWorld`, `StillmereArenaState`). Passi proposti:
@@ -251,3 +267,16 @@ Screenshot (renderer Compatibility) in `production/qa/evidence/cedar-deep/`.
 | Gola e villaggio dei boscaioli dai concept 01 e 02 (22 dicembre) | fatto: moduli, pareti scolpite, verde, luci; confronto in `production/qa/evidence/environments/` |
 | Fumo dai comignoli, lampade che seguono l'orologio, pozze nei solchi (`village_lights.gd`, `chimney_smoke.gd`, `puddle.gdshader`; dati nelle chiavi `lamps`, `smokes`, `puddles` del layout) | fatto |
 | Profilo GTX 1660 | da rifare con le ombre leggere della PR 435: prima misura 20,7-22,6 ms (limite 16,7); viste più piene: villaggio 5.491 chiamate di disegno e 7,8 M di primitive, gola 5.781 e 10,7 M, oltre il budget del §5.4 |
+
+### 8.1 Grandi Cedri e Watch Ridge: da dove riprendere (23 dicembre)
+
+Confronto con `cedar-deep-great-cedars-concept.jpg` e `cedar-deep-watch-ridge-concept.jpg`: sono i luoghi più lontani dal concept rimasti nel livello. Ai Grandi Cedri il cedro sta in una piana aperta sotto molto cielo; il concept è un bosco fitto e scuro, con radici enormi e fuochi vicini.
+
+**Fatto:** sette pezzi in `tools/blender/village_kit/cedar_rites.py`, già esportati in `assets/art/3d/environments/cedar_deep/` ma non ancora posati né provati in Godot.
+
+**Da fare**
+1. Posare `forest_great_roots` al grande cedro (-30, -322): il varco verso -Y del pezzo, 12 gradi a destra, è per la pozza nera (C09b). Se le punte si staccano dal tronco, scala 0,95.
+2. Bosco fitto attorno: il vuoto di C09a in `cedar_deep_dressing.json` è di 58 m; i sette fuochi stanno a circa 70 m dal centro dell'arena e devono restare liberi (raggio 16).
+3. `forest_cairn_axe` per gli undici cumuli (C10f), `forest_fallen_giant` per il cedro caduto (C10e).
+4. Cresta: `forest_hook_chain` ai tre `hook_anchors`, `forest_rope_ladder` e `forest_claw_bark` sui cinque cedri (raggio 3,5 m), `forest_fungus_log` a terra. La posa dello scatto `cresta` va cambiata: oggi l'immagine esce nera.
+5. Luce `cedar_fires` più scura e azzurra, da concordare con la sessione delle luci.

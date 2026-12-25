@@ -1,5 +1,7 @@
 # Hollow Plains: design del livello
 
+> **Scelta di Valerio, 23/12/2026.** Il qilin è fuori dal gioco: il suo incontro non si costruisce. Dettagli nelle schede del bestiario.
+
 > **Stato (22 dicembre 2026, 07:00):** Valerio ha approvato con "Ok" dimensioni (1,5 km), durata (60-75 minuti) e boss prima in campo aperto. Le altre
 > proposte della sezione 7 (creature in due fasi, numerazione quest, conferma scene) sono **scelte provvisorie**, da confermare.
 >
@@ -150,6 +152,16 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, granaio grande, pollaio, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
 | Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
 | Borgo sotto la rovina | collina nord-ovest (-430, -380) | Collina di 26 m con otto quote irregolari tra 0 e -10,9 m, muri a secco con edera, scala consumata in due rampe da 3,25 m, ruscello a curve con felci e ciottoli, orto rotondo delle arnie, case nella collina, mura di cresta continue che scendono dal mastio, grande arco d'ingresso, mastio squarciato su un rialzo di 4,6 m | Luogo facoltativo, landmark visibile da lontano |
+
+Dalla tavola concept 133 (approvata il 23/12): al centro dell'aia sta una fontana asciutta con bacili di rame ossidato, attorno gli alberi da frutto del villaggio con la frutta caduta, una pergola con i teli e le funi con i panni lungo la via.
+
+Dalla tavola concept 134: sulla sponda est del torrente secco, poco a nord dell'attraversamento (226, -78), la parete di arenaria con le case nella roccia: grotte ad arco su tre quote, ballatoi di assi, scale a pioli, una grotta col focolare acceso, e un arco di roccia lontano a nord.
+
+Dalla tavola concept 135: a Sky's Edge (480, -250) il cerchio di pietre sta su una collina bassa (+4,5 m), raggio circa 13 m, con la lastra al centro e un menhir caduto; ci si arriva da sud per una pista in terra con il palo dallo straccio rosso, muretti e mucchi di sassi, con una fattoria abbandonata a ovest.
+
+Dalle tavole 118-131: campana su palo, rastrelliera delle cipolle, paiolo su treppiede, cavalletto degli attrezzi, tappeto steso, tenda di toppe ed edicola delle offerte nel villaggio; reti, paioli, fiaccole e tenda alla gola; anello delle offerte, pali dei nastri e braciere sulla collina del cerchio; lanterna di confine e resti di macina sulla strada d'ingresso; massi in bilico e guglie a strati come mete in campo aperto.
+
+Secondo lotto (tavole 118-131): rocce a tavolo, lastroni, pietraie, cordoli e acciottolati; fontanile, guado, passerella, pozzo asciutto, canne e cascata asciutta; rovine con arco, fornace e angolo di casa; mobili, contenitori, cibo, lumi, cippi, tappeti e stenditoi; alberi secchi, tronchi, ceppi, radici, cespugli e funghi. In campo aperto nulla dentro le arene.
 
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
 | Edificio | Sotto | Accesso |
@@ -311,3 +323,5 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.
 2. P0 pronti: pozzi, carri, alberi di spine, staccionate semplici.
 3. P1 dopo il blockout approvato; P2 in rifinitura. Nessuna nuova base Hunyuan per ora (decisione di Valerio del 22 dicembre).
+
+**Dettagli delle tavole approvate (24/12).** `data/zones/dettagli.json`: girasoli secchi, achillea, fichi d'India, pali con edera, paglia, argano da corda, mantice, tavolo abbandonato, pere al posto delle arance su quattro alberi e il carro a vela su 36 m di piano a sud-ovest del borgo (`machines`, costruito da `hollow_plains_world.gd`). Negozi, muri e angoli sono nei kit di botteghe, granai e porta. Il sentiero `evening_return` ora gira attorno alla parete della gola.

@@ -144,13 +144,13 @@ def p_camp_bed(R, L=1.92, w=.80):
     x0 = L/2-.56; [box(mb, R, (x0-.08*i-.05, -w/2-.025, .500+.006*i), (.15, w-.03, .012), q_, 1, bev=.005) for i, q_ in enumerate(('#8A959E', '#B9C0C4'))]
     with tint(mb, '#A3ADB4'): both_sheet(mb, lambda u, v: Vector((x0-.17-.34*v, -w/2-.025+(u-.5)*(w-.06)*(1-v*.96), .505)), 10, 8, .003)
     soft(mb, (L/2-.24, -w/2-.025, .46), (.36, w-.18, .13), '#E4E0D6', 4, .04, 22, 10); return mb
-def p_fur_hide(R, s=1., cols=('#A47E5C', '#8A6646', '#C2A07A', '#745438')):
+def p_fur_hide(R, s=1., cols=('#A47E5C', '#8A6646', '#C2A07A', '#745438'), n=6400):
     """Pelle di renna stesa a terra: contorno con zampe e collo, pelo lungo a ciocche."""
     mb = MB(); lob = ((25, .34, 12), (155, .34, 12), (208, .40, 13), (332, .40, 13), (90, .16, 20), (270, .22, 12)); rr = lambda a: s*(.66*(1+.22*abs(math.cos(math.radians(a)))**1.6)+sum(k*math.exp(-((((a-c+180) % 360)-180)/w)**2) for c, k, w in lob)+.02*math.sin(math.radians(a*13)))
     hz = lambda q: .055*(1-q**5)+.006
     def cc(u, v): k = n3((math.cos(u*6.283)*v*4, math.sin(u*6.283)*v*4, 2), 1.4); a, b = hx(cols[0]), hx(cols[1] if k < 0 else cols[2]); t = min(1, abs(k)*2.2); return tuple(lerp(p, q, t)*(.80+.2*min(1, v*1.2)) for p, q in zip(a, b))
     sheet(mb, lambda u, v: (lambda a, q: Vector((rr(a)*q*math.cos(math.radians(a)), rr(a)*q*math.sin(math.radians(a))*.80, hz(q))))(u*360, 1-v), 120, 12, PLASTER, cc, lambda u, v: (.2+.5*tri_wave(u*3), .2+.5*v), flip=False)
-    for i in range(6400):
+    for i in range(n):
         a = R.uniform(0, 360); q = R.random()**.5*.985 if i > 1100 else R.uniform(.94, 1.); x, y = rr(a)*q*math.cos(math.radians(a)), rr(a)*q*math.sin(math.radians(a))*.80; sw = n3((x*2.2, y*2.2, 5), 1.3); t = math.radians(a)+sw*.9+R.gauss(0, .16); L = R.uniform(.045, .085); w = R.uniform(.0045, .0075); dx, dy = math.cos(t), math.sin(t)*.9; z = hz(q)-.002; e = z+R.uniform(.002, .009) if q < .9 else .006; m = (x+dx*L*.5, y+dy*L*.5, (z+e)/2+.010)
         k = n3((x*5, y*5, 2), 1.4)+R.gauss(0, .22); c = cols[2] if k > .35 else cols[1] if k < -.35 else cols[3] if abs(y) < .05 and R.random() < .6 else cols[0]
         with tint(mb, c): mb.add([(x-dy*w, y+dx*w, z), (x+dy*w, y-dx*w, z), (m[0]+dy*w*.8, m[1]-dx*w*.8, m[2]), (m[0]-dy*w*.8, m[1]+dx*w*.8, m[2]), (x+dx*L, y+dy*L, e)], [(0, 1, 2, 3), (3, 2, 4)], [uv(PLASTER, .4, .4)]*5, [.88, .88, 1, 1, 1.10], smooth=True)

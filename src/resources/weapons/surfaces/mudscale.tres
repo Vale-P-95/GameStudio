@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/shaders/weapon_part.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_slate_detail.webp" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/weapons/surfaces/srf_slate_normal.webp" id="3"]
+
+[resource]
+resource_name = "mudscale"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/detail_map = ExtResource("2")
+shader_parameter/relief_map = ExtResource("3")
+shader_parameter/colour = Color(0.4196, 0.3255, 0.1882, 1)
+shader_parameter/contrast = 1.25
+shader_parameter/dark_colour = Color(0.2275, 0.1725, 0.0980, 1)
+shader_parameter/grime = 0.75
+shader_parameter/light_colour = Color(0.5961, 0.4784, 0.2902, 1)
+shader_parameter/metallic = 0.1
+shader_parameter/relief = 1.2
+shader_parameter/roughness = 0.4
+shader_parameter/tiles = Vector2(5.0, 5.0)
+shader_parameter/wear = 0.45
+shader_parameter/worn_colour = Color(0.7255, 0.6039, 0.4078, 1)
+shader_parameter/worn_roughness = 0.42

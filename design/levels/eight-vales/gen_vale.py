@@ -358,7 +358,8 @@ def objects():
         put("mountain_" + kind, (x, z), rng.uniform(0, 360), None, rng.uniform(low, high), "vale")
     put("mountain_banners", (32.0, 40.0), 80, None, 1.0, "vale")
     put("bench", (30.0, 42.0), 90, None, 1.0, "vale")
-    return out
+    # Il masso della riva est a (11.8, 130.8) sporgeva nel vuoto con tre sassi sospesi.
+    return [o for o in out if not (o["k"] == "mountain_gorge_rock_a" and math.dist((o["x"], o["z"]), (11.8, 130.8)) < 0.5)]
 
 
 def rice_curves(want, flat, inner=0.0, space=1.2, shortest=3.0):

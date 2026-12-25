@@ -8,6 +8,8 @@ extends StillmereWorld
 const DATA_DIR := "res://src/levels/eight_vales/data/"
 const PEOPLE_PATH := DATA_DIR + "eight_vales_people.json"
 const OBJECTS_PATH := DATA_DIR + "eight_vales_objects.json"
+const FAR_PATH := DATA_DIR + "eight_vales_far.json"
+const ROOMS_PATH := DATA_DIR + "eight_vales_rooms.json"
 const LEDGES_PATH := DATA_DIR + "eight_vales_ledges.json"
 const ASSET_DIR := "res://assets/art/3d/environments/eight_vales/"
 ## Index of the ground layers in `_terrain_layers`.
@@ -22,21 +24,21 @@ const GROUND_NORMAL_DEPTH := 0.9
 const STONE_UV_SCALE := 0.5
 const WIND_BED := "res://audio/ambience/amb_eight_vales_01.ogg"
 const FALL_BED := "res://audio/ambience/amb_cedar_gorge_01.ogg"
-const BROOK_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
+const BROOK_BED := "res://audio/ambience/amb_brook_pools_%02d.ogg"
 ## One point of the brook out of this many has its sound.
 const BROOK_SOUND_STEP := 3
 ## The moss of the vale is warmer than the painted terraces, its paths greyer than the gravel.
 const TINTS: Dictionary[int, Color] = {
 	0: Color(0.82, 0.76, 0.52),
 	LAYER_SLATE: Color(0.84, 0.98, 0.90),
-	LAYER_PATH: Color(0.86, 0.84, 0.78),
-	LAYER_MUD: Color(0.80, 0.86, 0.72)
+	LAYER_PATH: Color(0.70, 0.76, 0.84),
+	LAYER_MUD: Color(0.56, 0.66, 0.56)
 }
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"gorge": 4, "edge": 6, "crag": 5}
 const ROCK_LOOK := {
-	"rock_tint": Vector3(0.94, 1.15, 1.17),
-	"moss_gain": 0.16,
+	"rock_tint": Vector3(0.80, 1.06, 1.30),
+	"moss_gain": 0.24,
 	"moss_light": Color("#93A443"),
 	"moss_deep": Color("#3A5A34"),
 	"ink_color": Color("#2C3444"),
@@ -84,6 +86,7 @@ var objects: ObjectPlacer
 func _init() -> void:
 	# As in Cedar Deep: the walls of the gorge close the view, and a shorter reach is lighter.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	sun_shadow_blur = 1.6
 	shadow_distance = 140.0
 	layout_path = DATA_DIR + "eight_vales_layout.json"
 	heightmap_path = DATA_DIR + "eight_vales_height.r16"
@@ -124,6 +127,15 @@ func _paint_ground() -> void:
 	var data := layout.data
 	for row: Array in data["lines"]["rice_rows"]:
 		ground.paint_line(row, 0.35, 0.35, LAYER_MUD)
+	# The whole of every field is mud under water: no meadow grows in it.
+	for lip: Array in data["lines"]["rice_lips"]:
+		var field := RiceBanks.field_of(lip, height_at)
+		var far: PackedVector2Array = field["far"]
+		far.reverse()
+		var shape: Array = []
+		for spot: Vector2 in (field["near"] as PackedVector2Array) + far:
+			shape.append([spot.x, spot.y])
+		ground.paint_area(shape, LAYER_MUD)
 	ground.paint_line(data["river"]["pts"], float(data["river"]["width_m"]) * 0.5, 1.4, LAYER_PATH)
 	ground.paint_line(data["outflow"], 3.2, 2.0, LAYER_PATH)
 	ground.paint_line(data["brook"], BROOK_WIDTH * 0.6, 0.8, LAYER_PATH)
@@ -158,6 +170,7 @@ func _build_level_content() -> void:
 	horizon.name = "HighHorizon"
 	horizon.setup(ASSET_DIR + "vale_mountains/", CLOUD_LEVEL)
 	add_child(horizon)
+	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL)
 	_build_decks()
 	_build_streams()
 	_build_pool()
@@ -165,8 +178,17 @@ func _build_level_content() -> void:
 	banks.name = "RiceBanks"
 	banks.setup(layout.data["lines"]["rice_lips"], height_at)
 	add_child(banks)
+	var props := ValeProps.new()
+	props.name = "ValeProps"
+	add_child(props)
+	props.setup({}, height_at)
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_add_sounds()
+
+
+## The houses of the village with a furnished inside, each with its doors in meta "doors".
+func _furnished_houses() -> Array[Node3D]:
+	return HouseRooms.furnish(objects, ROOMS_PATH)
 
 
 ## Unseen floors where the pieces and the ground do not meet: ford, ledges, sills of stairs and
@@ -273,7 +295,7 @@ func _physics_process(_delta: float) -> void:
 	if player == null or terrain == null:
 		return
 	var at := player.global_position
-	var level := water_surface_at(at.x, at.z)
+	var level := NAN if is_indoors() else water_surface_at(at.x, at.z)
 	var depth := level - height_at(at.x, at.z) if is_finite(level) else 0.0
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
@@ -306,7 +328,9 @@ func _add_sounds() -> void:
 	var brook: Array = layout.data["brook"]
 	for i in range(1, brook.size(), BROOK_SOUND_STEP):
 		var at := Vector2(float(brook[i][0]), float(brook[i][1]))
-		_add_water_sound(BROOK_BED, Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y), 25.0)
+		_add_water_sound(
+			BROOK_BED % (i % 2 + 1), Vector3(at.x, height_at(at.x, at.y) + 0.3, at.y), 25.0
+		)
 
 
 func _add_water_sound(path: String, at: Vector3, reach: float) -> void:

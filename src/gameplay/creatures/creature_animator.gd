@@ -30,12 +30,29 @@ const STAGGER := &"Stagger"
 const TIRED_LIBRARY := &"tired"
 const TIRED_IDLE := &"TiredIdle"
 const TIRED_WALK := &"TiredWalk"
+const TIRED_RUN := &"TiredRun"
+## Slowest and fastest playback of a gait that still reads as a gait.
+const SLOWEST_GAIT := 0.5
+const FASTEST_GAIT := 1.8
+## Longest crossfade into a blow, a hit or a yield, seconds.
+const SNAP_BLEND := 0.14
+## How fast the measured turn rate follows the body, per second: gently when a
+## turn begins, at once when it ends, so the feet stop with the body.
+const TURN_EASE := 10.0
+const TURN_STOP_EASE := 25.0
+## Share of the Hit clip felt from the spine up during a blow of its own: the tell must
+## still be read.
+const FELT_IN_ATTACK := 0.4
+const FELT_IN_ATTACK_HEAVY := 0.7
 
 @export var library: AnimationLibrary
 ## Ground speed (m/s) at which the Walk clip's feet do not slide.
 @export var walk_speed: float = 1.2
 ## Ground speed (m/s) at which the Run clip's feet do not slide.
 @export var run_speed: float = 4.0
+## Metres from the body's axis to its feet: turning on the spot walks them round
+## at this radius instead of spinning a standing body. 0 = the clip stays Idle.
+@export var turn_radius: float = 0.0
 ## Below this speed the creature stands.
 @export var idle_threshold: float = 0.15
 ## Fraction of the Attack clip where the blow connects.
@@ -50,6 +67,9 @@ const TIRED_WALK := &"TiredWalk"
 @export var tired_library: AnimationLibrary
 ## Ground speed at which the TiredWalk feet do not slide, as a share of walk_speed.
 @export var tired_stride: float = 0.5
+## Ground speed (m/s) at which the TiredRun feet do not slide: the limping chase
+## of a cracked posture. 0 = no such clip, the normal gait takes over.
+@export var tired_run_speed: float = 0.0
 ## Crossfade into and out of the exhausted loops, seconds.
 @export var tired_blend_time: float = 0.6
 ## Share of the Yield clip where a held pose stops (down on one knee).
@@ -65,6 +85,10 @@ var _contact_at := 0.0
 var _speed_after_contact := 1.0
 ## True while a clip named after the running attack plays.
 var _on_timeline := false
+var _last_yaw := 0.0
+var _hit_layer: HitLayer
+var _footing: CreatureFooting
+var _turn_rate := 0.0
 
 
 func _ready() -> void:
@@ -88,7 +112,9 @@ func _ready() -> void:
 			if _player.has_animation(clip):
 				_player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	_creature.animated = true
+	_last_yaw = _creature.visual.global_rotation.y
 	_add_tired_clips()
+	_add_body_layers()
 	_creature.attack_started.connect(_on_attack_started)
 	_creature.roar_started.connect(_on_roar_started)
 	_creature.resolve.damaged.connect(_on_damaged)
@@ -104,7 +130,31 @@ func _ready() -> void:
 	_play(IDLE, 1.0)
 
 
-func _physics_process(_delta: float) -> void:
+## The two layers worked out over the clips: blows felt by the trunk, then feet that stand.
+func _add_body_layers() -> void:
+	var skeletons := _creature.visual.find_children("*", "Skeleton3D", true, false)
+	if skeletons.is_empty():
+		return
+	var skeleton := skeletons[0] as Skeleton3D
+	_hit_layer = HitLayer.new()
+	_hit_layer.name = "HitLayer"
+	var clip := _player.get_animation(_full(HIT)) if _player.has_animation(_full(HIT)) else null
+	_hit_layer.configure(clip, skeleton)
+	skeleton.add_child(_hit_layer)
+	var footing := CreatureFooting.new()
+	footing.name = "Footing"
+	if not footing.configure(_creature, skeleton):
+		footing.free()
+		return
+	skeleton.add_child(footing)
+	_footing = footing
+
+
+func _physics_process(delta: float) -> void:
+	_measure_turn(delta)
+	_yield_to_the_steps()
+	if _footing != null:
+		_footing.in_gait = _one_shot == &"" and _ground_speed() > idle_threshold
 	if _holding:
 		var clip := _player.get_animation(_full(YIELD))
 		if (
@@ -121,25 +171,67 @@ func _physics_process(_delta: float) -> void:
 			_contact_at = 0.0
 		return
 	_one_shot = &""
-	var v := _creature.velocity
-	var speed := Vector2(v.x, v.z).length()
+	var speed := feet_speed(
+		_ground_speed(), _turn_rate, turn_radius, run_threshold(walk_speed, run_speed)
+	)
 	var clip := locomotion_clip(speed, idle_threshold, walk_speed, run_speed)
 	if _creature.has_tired_clips and _creature.resolve.is_cracked():
-		_play_tired(clip, speed)
-		return
+		var tired := tired_clip(speed)
+		if tired != &"":
+			_play_tired(tired, speed)
+			return
 	var leaving := String(_player.current_animation).begins_with("%s/" % TIRED_LIBRARY)
 	_play(clip, locomotion_scale(clip, speed, walk_speed, run_speed), _blend(leaving))
 
 
+func _ground_speed() -> float:
+	return Vector2(_creature.velocity.x, _creature.velocity.z).length()
+
+
+## A body that walks off must move its legs: the roar or the reel that was playing gives way
+## to the gait, and the rest of the reel goes on from the spine up.
+func _yield_to_the_steps() -> void:
+	if _one_shot not in [HIT, ROAR] or _ground_speed() < idle_threshold * 2.0:
+		return
+	if _one_shot == HIT and _hit_layer != null:
+		_hit_layer.strike(0.0, false, 1.0, _player.current_animation_position, blend_time)
+	_clear_one_shot()
+
+
+func _measure_turn(delta: float) -> void:
+	var yaw := _creature.visual.global_rotation.y
+	if delta > 0.0:
+		var rate := absf(angle_difference(_last_yaw, yaw)) / delta
+		var ease_rate := TURN_EASE if rate > _turn_rate else TURN_STOP_EASE
+		_turn_rate = lerpf(_turn_rate, rate, 1.0 - exp(-ease_rate * delta))
+	_last_yaw = yaw
+
+
+## The exhausted loop whose steps cover `speed`: idle, the dragged walk, then the
+## limping chase. Empty when none does, and the caller keeps the normal gait.
+func tired_clip(speed: float) -> StringName:
+	if speed < idle_threshold:
+		return TIRED_IDLE
+	if speed <= walk_speed * tired_stride * FASTEST_GAIT:
+		return TIRED_WALK
+	var can_chase := tired_run_speed > 0.0 and speed <= tired_run_speed * FASTEST_GAIT
+	return TIRED_RUN if can_chase and _player.has_animation(_tired(TIRED_RUN)) else &""
+
+
 func _play_tired(clip: StringName, speed: float) -> void:
-	var tired := TIRED_IDLE if clip == IDLE else TIRED_WALK
 	var scale := 1.0
-	if tired == TIRED_WALK:
-		scale = clampf(speed / (walk_speed * tired_stride), 0.6, 1.8)
-	var full := StringName("%s/%s" % [TIRED_LIBRARY, tired])
+	if clip == TIRED_WALK:
+		scale = clampf(speed / (walk_speed * tired_stride), SLOWEST_GAIT, FASTEST_GAIT)
+	elif clip == TIRED_RUN:
+		scale = clampf(speed / tired_run_speed, SLOWEST_GAIT, FASTEST_GAIT)
+	var full := _tired(clip)
 	if _player.current_animation != full:
 		_player.play(full, tired_blend_time)
 	_player.speed_scale = scale
+
+
+func _tired(clip: StringName) -> StringName:
+	return StringName("%s/%s" % [TIRED_LIBRARY, clip])
 
 
 func _blend(leaving_tired: bool) -> float:
@@ -158,7 +250,7 @@ func _add_tired_clips() -> void:
 	var found := scene.find_children("*", "AnimationPlayer", true, false)
 	var library_of_tired := AnimationLibrary.new()
 	if not found.is_empty():
-		for clip in [TIRED_IDLE, TIRED_WALK]:
+		for clip in [TIRED_IDLE, TIRED_WALK, TIRED_RUN]:
 			var source := found[0] as AnimationPlayer
 			if not source.has_animation(clip):
 				continue
@@ -166,19 +258,30 @@ func _add_tired_clips() -> void:
 			copy.loop_mode = Animation.LOOP_LINEAR
 			library_of_tired.add_animation(clip, copy)
 	scene.free()
-	if library_of_tired.get_animation_list().size() == 2:
+	if library_of_tired.has_animation(TIRED_IDLE) and library_of_tired.has_animation(TIRED_WALK):
 		_player.add_animation_library(TIRED_LIBRARY, library_of_tired)
 		_creature.has_tired_clips = true
 
 
-## Idle, Walk or Run for a ground speed: Run past the midpoint of the two
-## natural speeds.
+## Ground speed the feet must cover: the body's own, or the arc they walk when it
+## turns on the spot. A turn alone never breaks into a run (`run_from`).
+static func feet_speed(speed: float, turn_rate: float, radius: float, run_from: float) -> float:
+	return maxf(speed, minf(turn_rate * radius, run_from * 0.99))
+
+
+## Speed where the walk gives way to the run: the midpoint of the two natural
+## speeds, or sooner when short legs cannot walk that fast.
+static func run_threshold(walk_natural: float, run_natural: float) -> float:
+	return minf((walk_natural + run_natural) * 0.5, walk_natural * FASTEST_GAIT)
+
+
+## Idle, Walk or Run for a ground speed.
 static func locomotion_clip(
 	speed: float, idle_below: float, walk_natural: float, run_natural: float
 ) -> StringName:
 	if speed < idle_below:
 		return IDLE
-	if speed < (walk_natural + run_natural) * 0.5:
+	if speed < run_threshold(walk_natural, run_natural):
 		return WALK
 	return RUN
 
@@ -189,9 +292,9 @@ static func locomotion_scale(
 ) -> float:
 	match clip:
 		WALK:
-			return clampf(speed / walk_natural, 0.6, 1.8)
+			return clampf(speed / walk_natural, SLOWEST_GAIT, FASTEST_GAIT)
 		RUN:
-			return clampf(speed / run_natural, 0.6, 1.8)
+			return clampf(speed / run_natural, SLOWEST_GAIT, FASTEST_GAIT)
 	return 1.0
 
 
@@ -254,18 +357,42 @@ func _on_posture_broken() -> void:
 	_play_one_shot(STAGGER if _player.has_animation(_full(STAGGER)) else HIT, 1.0)
 
 
-func _on_damaged(_info: DamageInfo) -> void:
-	if _creature.is_attacking() or _one_shot in [YIELD, STAGGER]:
+## Standing still the whole body reels; on the move, in a blow or already reeling only the
+## trunk does, over the clip that plays.
+func _on_damaged(info: DamageInfo) -> void:
+	if _one_shot == YIELD:
 		return
-	_play_one_shot(HIT, 1.0)
+	var busy := _creature.is_attacking()
+	var reeling := _one_shot in [HIT, STAGGER]
+	var whole := not busy and not reeling and _ground_speed() < idle_threshold * 2.0
+	if whole:
+		_play_one_shot(HIT, 1.0)
+	if _hit_layer == null:
+		return
+	var left := Vector3.UP.cross(_creature.facing())
+	var felt := 1.0
+	if whole:
+		felt = 0.0
+	elif busy:
+		felt = FELT_IN_ATTACK_HEAVY if info.heavy else FELT_IN_ATTACK
+	_hit_layer.strike(left.dot(info.direction), info.heavy, felt)
 
 
 func _play_one_shot(clip: StringName, speed: float) -> void:
 	_contact_at = 0.0
 	_on_timeline = false
 	_one_shot = clip
-	_player.stop()
-	_play(clip, speed)
+	# stop() also throws away the pose to blend from: only for the same clip again,
+	# or every blow would cut in from the walk in a single frame.
+	if _player.current_animation == _full(clip):
+		_player.stop()
+	_play(clip, speed, blend_into(speed))
+
+
+## Crossfade into a one-shot, seconds: quick clips take over sooner, so the tell
+## still reads from its first frames.
+func blend_into(speed: float) -> float:
+	return minf(blend_time, SNAP_BLEND / maxf(speed, 0.5))
 
 
 func _clear_one_shot() -> void:

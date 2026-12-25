@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 from clip_piccolo_popolo import chiavi, corpo_da, dita, dondolio, mira_braccio, onda, punte_a_terra
 from movimento import FPS, Moto, Sorgente, X, Y, Z, altezze, anello, capsule_corpo, controlla, frazione, gambe, marcia, molle, pianta, riadatta, rot
 
@@ -111,6 +112,30 @@ def fremito(T, dal, al, ampiezza, hz=9.0, seme=0):
     w = chiavi(T, (-0.01, 0), (dal, 0), (dal + 0.18, 1), (al - 0.25, 1), (al, 0), (T / FPS + 0.01, 0))
     f = sum(np.sin(2 * np.pi * hz * k * t + seme + 2.1 * i) * a for i, (k, a) in enumerate(((1, 0.5), (1.37, 0.3), (0.61, 0.35))))
     return ampiezza * w * f
+
+
+def zoppica(m, gradi):
+    """Una gamba fa male: a ogni giro il busto cade verso quel lato e la testa lo segue in ritardo."""
+    f = onda(m.T, 1, 0.1)
+    m.aggiungi("spine", Y, gradi * 0.5 * f)
+    m.aggiungi("chest", X, gradi * 0.6 * onda(m.T, 1, 0.05))
+    m.aggiungi("neck", Y, gradi * 0.5 * onda(m.T, 1, 0.0))
+    m.aggiungi("neck", X, gradi * onda(m.T, 1, -0.05))
+
+
+def raccogli(m, dietro, alto):
+    """Falcata lunga su gambe corte: il piede in volo non calcia fino all'anca. Metri (inizio, limite) dietro l'anca e sopra il suolo."""
+
+    def limite(x, da, a):
+        return np.where(x > da, da + (a - da) * np.tanh((x - da) / (a - da)), x)
+
+    for lato, _ in LATI:
+        p, anca = m.piedi[lato], m.c.testa[f"thigh.{lato}"][1]
+        suolo = p[:, 2].min()
+        p[:, 1] = anca + limite(p[:, 1] - anca, *dietro)
+        p[:, 2] = suolo + limite(p[:, 2] - suolo, *alto)
+        sotto = (-altezze(m, lato, p).min(1)).clip(0)                # la punta che pende non striscia nel terreno
+        p[:, 2] += np.maximum(gaussian_filter1d(sotto, 1.5, mode="wrap"), sotto)
 
 
 def chiudi(m, ciclo, ginocchia, vento=0.0, liscia=1.2):
@@ -256,12 +281,19 @@ def kappa(c, S):
     def marcia_kappa(sorg, corsa=False, stanco=False):
         car = dict(KAPPA)
         if corsa:
-            car.update(ritmo=1.22, passo=1.30, alza=0.95, rimbalzo=1.25, dondola=5.0, braccia=1.0, basso=0.02)
-        if stanco:
+            # insegue a 4 m/s su gambe di 13 cm: falcata lunga e cadenza alta, altrimenti i piedi pattinano
+            car.update(ritmo=1.35, passo=2.3, suola=0.15, alza=0.9, rimbalzo=1.25, dondola=5.0, braccia=1.0, basso=0.015)
+        if corsa and stanco:                                         # insegue sfinito: stessa falcata, busto che crolla, braccia a peso morto
+            car.update(ritmo=1.25, dondola=9.0, basso=0.03, rimbalzo=1.4, braccia=0.6, posa={"upper_arm": (8, -4, 0), "forearm": (10, 0, 6)})
+        elif stanco:
             car.update(ritmo=0.70, passo=0.70, alza=0.62, rimbalzo=1.2, dondola=8.5, basso=0.045, braccia=0.55, posa={"upper_arm": (8, -4, 0), "forearm": (10, 0, 6)})
-        m = cammina(c, S, car, sorg, tronco=0.45, corsa=corsa, curva=10 if corsa else 9 if stanco else 0)
+        m = cammina(c, S, car, sorg, tronco=0.45, corsa=corsa, curva=17 if corsa and stanco else 10 if corsa else 9 if stanco else 0)
+        if corsa:
+            raccogli(m, dietro=(0.09, 0.14), alto=(0.03, 0.05))
         if stanco:
             m.aggiungi("neck", X, 9 + 3 * onda(m.T, 2, 0.1))
+        if corsa and stanco:                                         # zoppica: a ogni giro cede da un lato solo
+            zoppica(m, 7.0)
         dita(m, 10)
         bocca(m, 9 + 5 * onda(m.T, 2) if stanco else 3 + 2 * onda(m.T, 2))
         coda(m, 16 * onda(m.T, 1, 0.12), n=1, ampio=1.5 if corsa else 1.0)
@@ -270,6 +302,7 @@ def kappa(c, S):
     r["Walk"] = marcia_kappa("Walk_Loop")
     r["Run"] = marcia_kappa("Jog_Fwd_Loop", corsa=True)
     r["TiredWalk"] = marcia_kappa("Walk_Loop", stanco=True)
+    r["TiredRun"] = marcia_kappa("Jog_Fwd_Loop", corsa=True, stanco=True)
 
     m = base(c, 5.0, True)
     f = onda(m.T, 3)
@@ -458,12 +491,16 @@ def humbaba(c, S):
         car = dict(HUMBABA)
         if corsa:
             car.update(ritmo=0.62, passo=0.84, alza=0.85, rimbalzo=0.95, basso=0.018, dondola=4.5, braccia=0.85, posa={"upper_arm": (0, 8, 0), "forearm": (30, 0, 6)})
-        if stanco:
+        if corsa and stanco:
+            car.update(ritmo=0.52, passo=0.58, alza=0.62, rimbalzo=1.1, basso=0.030, dondola=6.5, braccia=0.5, posa={"upper_arm": (14, -2, 0), "forearm": (12, 0, 2)})
+        elif stanco:
             car.update(ritmo=0.46, passo=0.74, alza=0.55, rimbalzo=1.3, basso=0.028, dondola=6.0, braccia=0.45, posa={"upper_arm": (14, -2, 0), "forearm": (8, 0, 2)})
-        m = cammina(c, S, car, sorg, tronco=0.75, corsa=corsa, curva=11 if corsa else 14 if stanco else 4)
+        m = cammina(c, S, car, sorg, tronco=0.75, corsa=corsa, curva=18 if corsa and stanco else 11 if corsa else 14 if stanco else 4)
         m.aggiungi("head", X, (2.2 if not corsa else 3.0) * onda(m.T, 2, 0.10))      # la testa accusa ogni passo
         if stanco:
             m.aggiungi("neck", X, 9)
+        if corsa and stanco:
+            zoppica(m, 5.0)
         dita(m, 26 if corsa else 14)
         bocca(m, 9 + 4 * onda(m.T, 2) if corsa else 10 + 5 * onda(m.T, 2) if stanco else 3 + 2 * onda(m.T, 2))
         return chiudi(m, True, car["ginocchia"], vento=0.5 if corsa else 0.15, liscia=1.2)
@@ -471,6 +508,7 @@ def humbaba(c, S):
     r["Walk"] = marcia_h("Walk_Loop")
     r["Run"] = marcia_h("Jog_Fwd_Loop", corsa=True)
     r["TiredWalk"] = marcia_h("Walk_Loop", stanco=True)
+    r["TiredRun"] = marcia_h("Jog_Fwd_Loop", corsa=True, stanco=True)
 
     m = base(c, 6.0, True)
     f = onda(m.T, 2)

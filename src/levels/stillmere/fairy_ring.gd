@@ -57,6 +57,9 @@ const COLOURS := {
 }
 const NO_TINT := Color(1.0, 1.0, 1.0)
 const GLOW := Color(0.86, 0.95, 0.62)
+## Sparks of the dance, and how far they are drawn (m).
+const SPARKS := 34
+const SPARKS_SEEN := 40.0
 const PASS := "res://audio/sfx/sfx_fairy_pass_%02d.wav"
 ## Seconds between two passes that are heard while they dance.
 const PASS_EVERY := Vector2(4.5, 9.0)
@@ -72,7 +75,8 @@ var _greeted := false
 var _was_dancing_hour := false
 var _clock: DayNightCycle
 var _light: OmniLight3D
-var _motes: CPUParticles3D
+var _sparks: InkSparks
+var _glint := 0.0
 ## A rustle of wings on each fairy, and whether it has set off since the mood changed.
 var _wings: Array[AudioStreamPlayer3D] = []
 var _off: Array[bool] = []
@@ -103,7 +107,7 @@ static func create(ground: Callable) -> FairyRing:
 			Transform3D(Basis(Vector3.UP, i * 2.4).scaled(size), at + Vector3.UP * level.call(at))
 		)
 	ring.add_child(_plant("Cattails", GrassMeshes.patch("cattail"), paint, clumps))
-	ring._add_glow()
+	ring._add_glow(level)
 	for i in MODELS.size():
 		var fairy := Fairy.new()
 		fairy.name = "Fairy%d" % (i + 1)
@@ -270,10 +274,13 @@ func _shine(delta: float) -> void:
 	var lit := mood == Mood.DANCING
 	_light.light_energy = move_toward(_light.light_energy, 0.55 if lit else 0.0, delta * 0.25)
 	_light.visible = _light.light_energy > 0.0
-	_motes.emitting = lit
+	_glint = move_toward(_glint, 1.0 if lit else 0.0, delta * 0.45)
+	_sparks.set_strength(_glint)
 
 
-func _add_glow() -> void:
+## The light of the dance: a faint lamp, sparks of gold ink that spiral up and a ring of light
+## brushed on the ground. `level` is Callable(point) -> height of the ground round the ring.
+func _add_glow(level: Callable) -> void:
 	_light = OmniLight3D.new()
 	_light.light_color = GLOW
 	_light.light_energy = 0.0
@@ -282,49 +289,11 @@ func _add_glow() -> void:
 	_light.distance_fade_enabled = true
 	_light.distance_fade_begin = 45.0
 	add_child(_light)
-	var dot := StandardMaterial3D.new()
-	dot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	dot.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	dot.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	dot.vertex_color_use_as_albedo = true
-	var puff := GradientTexture2D.new()
-	puff.width = 32
-	puff.height = 32
-	puff.fill = GradientTexture2D.FILL_RADIAL
-	puff.fill_from = Vector2(0.5, 0.5)
-	puff.fill_to = Vector2(0.5, 0.02)
-	puff.gradient = Gradient.new()
-	puff.gradient.colors = PackedColorArray([Color.WHITE, Color(1.0, 1.0, 1.0, 0.0)])
-	dot.albedo_texture = puff
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.022, 0.022)
-	quad.material = dot
-	var fade := Gradient.new()
-	fade.offsets = PackedFloat32Array([0.0, 0.25, 0.7, 1.0])
-	fade.colors = PackedColorArray(
-		[Color(GLOW, 0.0), Color(GLOW, 0.85), Color(GLOW, 0.6), Color(GLOW, 0.0)]
-	)
-	_motes = CPUParticles3D.new()
-	_motes.name = "Pollen"
-	_motes.mesh = quad
-	_motes.amount = 34
-	_motes.lifetime = 4.5
-	_motes.emitting = false
-	_motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
-	_motes.emission_ring_axis = Vector3.UP
-	_motes.emission_ring_radius = RADIUS
-	_motes.emission_ring_inner_radius = 0.6
-	_motes.emission_ring_height = 0.5
-	_motes.position.y = 0.45
-	_motes.direction = Vector3.UP
-	_motes.spread = 40.0
-	_motes.gravity = Vector3(0.0, 0.03, 0.0)
-	_motes.initial_velocity_min = 0.05
-	_motes.initial_velocity_max = 0.16
-	_motes.orbit_velocity_min = 0.0
-	_motes.color_ramp = fade
-	_motes.visibility_range_end = 40.0
-	add_child(_motes)
+	var look := {"inner_radius": 0.6, "outer_radius": RADIUS, "ground_radius": RADIUS}
+	_sparks = InkSparks.create(SPARKS, look, level)
+	_sparks.visibility_range_end = SPARKS_SEEN
+	_sparks.set_strength(0.0)
+	add_child(_sparks)
 
 
 func _hour() -> float:

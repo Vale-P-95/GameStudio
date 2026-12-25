@@ -6,6 +6,8 @@
 shader_type spatial;
 render_mode ambient_light_disabled, diffuse_burley, specular_schlick_ggx;
 
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
 uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap_anisotropic;
 // R = occlusion, G = roughness, B = metal (iron only), and the shared grain of the village materials.
@@ -13,6 +15,12 @@ uniform sampler2D orm_atlas : hint_default_white, filter_linear_mipmap_anisotrop
 uniform sampler2D grain_albedo : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D grain_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform float grain_scale = 1.6;
+// The shared 4K surfaces, 1024 px a layer (tools/art/interior_detail.py): 0 wicker, 1 log end,
+// 2 beaten iron, 3 linen, 4 plaster. The first two replace their cell of the atlas; the others
+// are shades around DETAIL_GREY that multiply the colour under them.
+uniform sampler2DArray detail_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray detail_normal : filter_linear_mipmap_anisotropic, repeat_enable;
+const float DETAIL_GREY = 0.40;
 // R = soft clouds, G = fine grain, B = long scratches. Tiles in every direction.
 uniform sampler2D wear_noise : filter_linear_mipmap, repeat_enable;
 uniform float bounce_energy : hint_range(0.0, 4.0) = 1.55;
@@ -34,6 +42,7 @@ varying vec4 baked;
 varying vec3 baked_day;
 
 void vertex() {
+	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize(mat3(MODEL_MATRIX) * NORMAL);
 	baked = CUSTOM0;
@@ -57,6 +66,50 @@ void fragment() {
 	vec3 base = texture(albedo_atlas, UV).rgb * COLOR.rgb * mix(1.0, orm.r, 0.5);
 	vec4 grain = texture(grain_albedo, plane * grain_scale);
 	base *= mix(vec3(1.0), grain.rgb * 2.0, grain.a * 0.8);
+
+	// Which shared surface this point is made of, from its cell in the atlas and its material.
+	float layer = -1.0;
+	vec2 spot = vec2(0.0);
+	float share = 1.0;
+	float tile = 1.0;
+	bool lower = UV.y > 0.75 && UV.y < 0.875;
+	if (lower && UV.x > 0.875) {
+		layer = 0.0;
+		spot = (UV - vec2(0.875, 0.75)) * 8.0;
+	} else if (lower && UV.x > 0.5 && UV.x < 0.75) {
+		layer = 1.0;
+		spot = fract((UV - vec2(0.5, 0.75)) * 8.0);
+	} else if (metal > 0.5) {
+		layer = 2.0;
+		tile = 2.0;
+		share = 0.75;
+	} else if (cloth > 0.5) {
+		layer = 3.0;
+		tile = 1.4;
+		share = 0.85;
+	} else if (UV.x < 0.5 && UV.y > 0.5 && UV.y < 0.75) {
+		layer = 4.0;
+		tile = 0.42;
+		share = 0.8;
+	}
+	if (layer > 1.5) {
+		spot = plane * tile;
+	}
+	vec2 detail_bump = vec2(0.5);
+	// The gradients come from the unbroken coordinates: no seams where the cell or the plane changes.
+	bool own_cell = layer == 0.0 || layer == 1.0;
+	vec3 across = dFdx(world_pos) * tile;
+	vec3 along = dFdy(world_pos) * tile;
+	bool flat_lying = axis.y > axis.x && axis.y > axis.z;
+	vec2 step_x = own_cell ? dFdx(UV) * 8.0
+			: (flat_lying ? across.xz : (axis.x > axis.z ? across.zy : across.xy));
+	vec2 step_y = own_cell ? dFdy(UV) * 8.0
+			: (flat_lying ? along.xz : (axis.x > axis.z ? along.zy : along.xy));
+	if (layer >= 0.0) {
+		vec3 detail = textureGrad(detail_albedo, vec3(spot, layer), step_x, step_y).rgb;
+		detail_bump = textureGrad(detail_normal, vec3(spot, layer), step_x, step_y).rg;
+		base = layer < 1.5 ? detail * COLOR.rgb : base * mix(vec3(1.0), detail / DETAIL_GREY, share);
+	}
 
 	// Dirt settles in hollows, near the floor and in broad uneven patches.
 	float hollow = clamp(baked.a, 0.0, 1.0);
@@ -82,7 +135,7 @@ void fragment() {
 	METALLIC = metal * (1.0 - grime * 0.35);
 	ROUGHNESS = rough;
 	SPECULAR = mix(mix(0.42, 0.20, matte), 0.18, cloth);
-	vec2 relief = texture(normal_atlas, UV).rg + (texture(grain_normal, plane * grain_scale).rg - 0.5) * 0.7;
+	vec2 relief = (own_cell ? vec2(0.5) : texture(normal_atlas, UV).rg) + (detail_bump - 0.5) * 1.3 + (texture(grain_normal, plane * grain_scale).rg - 0.5) * 0.7;
 	NORMAL_MAP = vec3(clamp(relief, 0.0, 1.0), 1.0);
 	NORMAL_MAP_DEPTH = normal_depth * (1.0 - cloth * 0.4);
 

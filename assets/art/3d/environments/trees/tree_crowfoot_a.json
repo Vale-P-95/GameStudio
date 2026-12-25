@@ -1,0 +1,25 @@
+{
+ "name": "tree_crowfoot_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 380,
+   "bytes": 26728
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 52,
+   "bytes": 5868
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 22,
+   "bytes": 3280
+  }
+ ],
+ "size_m": [
+  1.79,
+  2.05,
+  0.12
+ ]
+}
