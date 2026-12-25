@@ -6,6 +6,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Cortecce: i cedri hanno una variante propria, grigio argento e consumata dal sale: [elenco](../../design/art/cortecce-per-terra.md).
 - Porto, terrazze, palafitte e saline della riva ovest, superfici 4K.
 - Quartiere rosa su quattro strade con bucato, reti e casse (`extra_lee.py`), osservatorio, grotta-approdo, scogli (PR 753 e 771).
+- Luce portata verso le tavole: ombre calde invece di viola, cielo e mare più pieni (`narrows_light_presets.json`, blocco `grade`).
 
 ## Decisioni e perché
 

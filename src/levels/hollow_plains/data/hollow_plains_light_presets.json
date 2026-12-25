@@ -12,137 +12,30 @@
  "atmosphere": {"leaves": {"amount": 28, "colors": ["#D2AA55", "#B58A3E", "#C9B878"]}},
   "day_cycle": {
   "source": "le Hollow Plains seguono lo stesso orologio di Stillmere (D-056); esposizione più bassa perché la terra è chiara; alba e tramonto dorati e velati (concept hollow-plains), giorno azzurro con ombre viola (concept del Villaggio Vuoto)",
-  "exposure": [
-    1.35,
-    0.9,
-    0.8
-  ],
+  "exposure": [1.25, 0.82, 0.8],
   "showers": {"chance": 0.3, "hours": 2.0, "peak": 0.8},
   "depth_fog": {"begin": 60, "end": 650, "strength": 400},
   "fog_aerial": 0.5,
   "great_cloud": [0.07, -1.0, 0.56, 0.46],
   "cloud_shadow_bias": 0.2,
   "cloud_shadow_weight": 2.2,
-    "keys": [
-    {
-      "hour": 0.0,
-      "preset": "plains_night",
-      "horizon_curve": 0.7
-    },
-    {
-      "hour": 5.0,
-      "preset": "plains_night",
-      "horizon_curve": 0.7
-    },
-    {
-      "hour": 6.3,
-      "preset": "plains_edge",
-      "sky_top": "#5C6CA6",
-      "sky_horizon": "#FFA25C",
-      "cloud_light": "#FFE4BC",
-      "light_color": "#FF9E52",
-      "ambient_color": "#7670B4",
-      "fog_color": "#EFC596",
-      "fog_density": 0.001,
-      "ambient_energy": 0.55,
-      "energy": 1.25,
-      "horizon_curve": 0.7
-    },
-    {
-      "hour": 7.8,
-      "preset": "plains_morning",
-      "sky_top": "#93B0C0",
-      "sky_horizon": "#F8E2AE",
-      "cloud_light": "#FFF3D6",
-      "light_color": "#FFCB7D",
-      "ambient_color": "#B9A993",
-      "fog_color": "#F1D7A4",
-      "fog_density": 0.0007,
-      "horizon_curve": 0.7
-    },
-    {
-      "hour": 10.0,
-      "preset": "plains_morning",
-      "energy": 1.9,
-      "cloud_coverage": 0.2,
-      "sky_top": "#2F7CCB",
-      "ambient_color": "#99A6C4",
-      "ambient_energy": 0.66,
-      "horizon_curve": 0.3,
-      "sky_horizon": "#CFE0EA",
-      "light_color": "#FFD491"
-    },
-    {
-      "hour": 12.5,
-      "preset": "plains_noon",
-      "energy": 2.2,
-      "cloud_coverage": 0.2,
-      "sky_top": "#2F7CCB",
-      "ambient_color": "#99A6C4",
-      "ambient_energy": 0.66,
-      "horizon_curve": 0.3,
-      "sky_horizon": "#CFE0EA",
-      "light_color": "#FFDDA4"
-    },
-    {
-      "hour": 14.8,
-      "preset": "plains_morning",
-      "light_color": "#FFCE88",
-      "energy": 2.45,
-      "sky_top": "#2F7CCB",
-      "ambient_color": "#99A6C4",
-      "fog_density": 0.0004,
-      "cloud_coverage": 0.2,
-      "ambient_energy": 0.66,
-      "horizon_curve": 0.3,
-      "sky_horizon": "#CFE0EA"
-    },
-    {
-      "hour": 15.5,
-      "preset": "plains_dust",
-      "horizon_curve": 0.7
-    },
-    {
-      "hour": 17.6,
-      "preset": "plains_edge",
-      "sky_top": "#56639E",
-      "sky_horizon": "#FF9748",
-      "cloud_light": "#FFDDAE",
-      "light_color": "#FF9440",
-      "ambient_color": "#B08C8A",
-      "fog_color": "#E9B883",
-      "fog_density": 0.0009,
-      "ambient_energy": 0.72,
-      "energy": 1.35,
-      "horizon_curve": 0.7
-    },
-    {
-      "hour": 18.6,
-      "preset": "plains_evening",
-      "sky_top": "#47508A",
-      "sky_horizon": "#FF8450",
-      "cloud_light": "#F8C29A",
-      "light_color": "#FF7E3A",
-      "ambient_color": "#B08C8A",
-      "fog_color": "#CF947E",
-      "fog_density": 0.0009,
-      "ambient_energy": 0.72,
-      "energy": 1.1,
-      "horizon_curve": 0.7
-    },
-    {
-      "hour": 22.0,
-      "preset": "plains_night",
-      "horizon_curve": 0.7
-    }
-  ],
-  "preset_hours": {
-    "plains_morning": 7.8,
-    "plains_noon": 12.0,
-    "plains_dust": 15.5,
-    "plains_edge": 17.6,
-    "plains_evening": 18.6,
-    "plains_night": 0.0
-  }
-}
+  "preset_hours": {"plains_morning": 7.8, "plains_noon": 12.0, "plains_dust": 15.5, "plains_edge": 17.6, "plains_evening": 18.6, "plains_night": 0.0},
+  "sky_light": 0.5,
+  "ground_drop": 0.4,
+  "lamp_day": 0.9,
+  "grade": {"contrast": 0.26, "depth": 0.26, "pivot": 0.66, "umber": 0.6, "shadow": [0.005, 0.006], "light": [-0.001, -0.003], "saturation": 0.8, "sea_sky": 1.7},
+  "keys": [
+   {"hour": 0.0, "preset": "plains_night", "horizon_curve": 0.7},
+   {"hour": 5.0, "preset": "plains_night", "horizon_curve": 0.7},
+   {"hour": 6.3, "preset": "plains_edge", "sky_top": "#5C6CA6", "sky_horizon": "#FFA25C", "cloud_light": "#FFE4BC", "light_color": "#FF9E52", "ambient_color": "#7670B4", "fog_color": "#EFC596", "fog_density": 0.001, "ambient_energy": 0.55, "energy": 1.25, "horizon_curve": 0.7},
+   {"hour": 7.8, "preset": "plains_morning", "sky_top": "#93B0C0", "sky_horizon": "#F8E2AE", "cloud_light": "#FFF3D6", "light_color": "#FFCB7D", "ambient_color": "#B9A993", "fog_color": "#F1D7A4", "fog_density": 0.0007, "horizon_curve": 0.7},
+   {"hour": 10.0, "preset": "plains_morning", "energy": 1.9, "cloud_coverage": 0.2, "sky_top": "#1C66BE", "ambient_color": "#A29EA8", "ambient_energy": 0.78, "horizon_curve": 0.3, "sky_horizon": "#BCD8EC", "light_color": "#FFC488", "ground": "#7E6648"},
+   {"hour": 12.5, "preset": "plains_noon", "energy": 2.2, "cloud_coverage": 0.2, "sky_top": "#1C66BE", "ambient_color": "#A29EA8", "ambient_energy": 0.78, "horizon_curve": 0.3, "sky_horizon": "#BCD8EC", "light_color": "#FFC488", "ground": "#7E6648"},
+   {"hour": 14.8, "preset": "plains_morning", "light_color": "#FFC488", "energy": 2.45, "sky_top": "#1C66BE", "ambient_color": "#A29EA8", "fog_density": 0.0004, "cloud_coverage": 0.2, "ambient_energy": 0.78, "horizon_curve": 0.3, "sky_horizon": "#BCD8EC", "ground": "#7E6648"},
+   {"hour": 15.5, "preset": "plains_dust", "horizon_curve": 0.7},
+   {"hour": 17.6, "preset": "plains_edge", "sky_top": "#56639E", "sky_horizon": "#FF9748", "cloud_light": "#FFDDAE", "light_color": "#FF9440", "ambient_color": "#B08C8A", "fog_color": "#E9B883", "fog_density": 0.0009, "ambient_energy": 0.72, "energy": 1.35, "horizon_curve": 0.7},
+   {"hour": 18.6, "preset": "plains_evening", "sky_top": "#47508A", "sky_horizon": "#FF8450", "cloud_light": "#F8C29A", "light_color": "#FF7E3A", "ambient_color": "#B08C8A", "fog_color": "#CF947E", "fog_density": 0.0009, "ambient_energy": 0.72, "energy": 1.1, "horizon_curve": 0.7},
+   {"hour": 22.0, "preset": "plains_night", "horizon_curve": 0.7}
+  ]
+ }
 }
