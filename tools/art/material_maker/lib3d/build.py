@@ -25,6 +25,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import horizon  # noqa: E402
 from common import OUT, Graph  # noqa: E402
 
 LAVAPIPE = "/opt/lavapipe/lvp_icd.json"
@@ -120,6 +121,8 @@ def finish(name, mat, work):
         return Image.open(os.path.join(work, "%s_%s.png" % (name, kind))).convert(mode)
 
     albedo = np.asarray(load("albedo", "RGB"), np.float32) / 255
+    grey = albedo @ np.array([0.30, 0.59, 0.11], np.float32)
+    albedo = np.clip((grey[..., None] + (albedo - grey[..., None]) * mat.saturation) * mat.value, 0, 1)
     size = albedo.shape[0]
     # the Godot export of Material Maker writes the depth: the library keeps the height (1 = highest)
     height = 1.0 - np.asarray(load("heightmap", "L").resize((size, size)), np.float32) / 255
@@ -134,6 +137,8 @@ def finish(name, mat, work):
     albedo = albedo * (1 - shade + shade * ink)
     crest = np.clip((height - blurred(height, size * 0.03)) * 3.0, 0, 1)[..., None] * mat.cavity
     albedo = albedo + crest * np.array([0.10, 0.08, 0.04], np.float32) * (1 - albedo)
+    if mat.ink:  # #2B1D14 of the art direction: a soft floor, so no crevice falls to black
+        albedo = (np.clip(albedo, 0, 1) ** 4 + np.array([0.169, 0.114, 0.078], np.float32) ** 4) ** 0.25
     rgb = (np.clip(albedo, 0, 1) * 255 + 0.5).astype(np.uint8)
     ah = np.dstack([rgb, (height * 255 + 0.5).astype(np.uint8)])
     nr = np.dstack([normal, rough])
@@ -191,6 +196,7 @@ def pack(name, mat, ah, nr, folder, px, quality):
                    "lands": list(mat.lands), "note": mat.note, "px": px,
                    "normal_match": round(match, 2), "normal_steepness": round(steep, 2)}, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    horizon.write(os.path.join(folder, name), mat.tile_m, mat.depth_m)
     for suffix in ("albedo_height", "normal_rough"):
         imp = os.path.join(folder, "%s_%s.webp.import" % (name, suffix))
         if not os.path.exists(imp):  # VRAM compressed with mipmaps, even though no editor sees it

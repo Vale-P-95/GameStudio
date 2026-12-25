@@ -258,17 +258,15 @@ def cracked_earth(g):
 
 def gravel_scree(g):
     ground = fbm(g, 301, 8, 5, 0.6)
-    a, b, c = sprite_rock(g, 311, 5), sprite_rock(g, 321, 6, 0.11), sprite_rock(g, 331, 7)
+    a, b, c = sprite_rock(g, 311, 4), sprite_rock(g, 321, 5, 0.11), sprite_rock(g, 331, 5)
     fine = scatter(g, c, 302, 40, 0.046, keep=0.05, low=0.45, jitter=0.95)
-    mid = scatter(g, b, 303, 15, 0.125, keep=0.12, low=0.55, jitter=0.95)
-    big = scatter(g, a, 304, 6, 0.27, keep=0.38, low=0.65, jitter=0.95)
-    big2 = scatter(g, b, 305, 3, 0.4, keep=0.5, low=0.8, jitter=0.9)
+    mid = scatter(g, b, 303, 15, 0.145, keep=0.12, low=0.55, jitter=0.95, aspect=0.65)
+    big = scatter(g, a, 304, 7, 0.30, keep=0.30, low=0.65, jitter=0.95, aspect=0.65)
     height = times(g, ground, 0.2)
     col = g.colorize(g.warp(fbm(g, 306, 2, 4), ground, 0.05), [(0.35, "#54473C"), (0.65, "#8C7760")])
     layers = [(fine, 0.36, ["#8E8A86", "#A39A8C", "#716E72", "#B4AA98"]),
               (mid, 0.66, ["#96928F", "#ABA294", "#7C7B84", "#B9AC93", "#877B70"]),
-              (big, 0.9, ["#A19C96", "#B7AD9C", "#858591", "#AA9A84"]),
-              (big2, 1.0, ["#ABA59C", "#8D8C98", "#BBAE96"])]
+              (big, 0.9, ["#A19C96", "#B7AD9C", "#858591", "#AA9A84"])]
     for i, (layer, k, colors) in enumerate(layers):
         h = times(g, layer, k)
         c_l = shade(g, tint(g, layer, colors), layer, [(0.0, 0.55), (0.4, 0.88), (1.0, 1.08)])
@@ -279,55 +277,6 @@ def gravel_scree(g):
     lichen = g.math(lichen, g.remap(height, [(0.0, 0.0), (0.45, 0.0), (0.65, 1.0), (1.0, 1.0)]), op=2)
     col = g.blend(g.node("uniform", color={"r": 0.62, "g": 0.6, "b": 0.3, "a": 1, "type": "Color"}), col, lichen)
     material(g, col, height, roughness=g.remap(ground, [(0.0, 0.72), (1.0, 0.94)]), normal_strength=0.9)
-
-
-def meadow_turf(g):
-    soil_h, soil = earth(g, 401, ["#3B2C1C", "#514023", "#66522E"])
-    short = scatter(g, sprite_tuft(g, 411, 30, 3, 0.2, 0.085, 0.42), 412, 17, 0.16, keep=0.0, low=0.6,
-                    jitter=0.95)
-    tall = scatter(g, sprite_tuft(g, 421, 44, 4, 0.24, 0.07, 0.5), 422, 8, 0.27, keep=0.45, low=0.7,
-                   jitter=0.95)
-    leaf = g.node("circle_splatter", seed=431, count=3, rings=1, inputs=0, scale_x=0.42, scale_y=0.46,
-                  radius=0.2, spiral=0.0, i_rotate=1.0, i_scale=0.0, rotate=6.0, scale=0.05, value=0.1,
-                  variations=False)
-    g.link(g.node("shape", shape=0, sides=6, radius=1.0, edge=0.5), leaf)
-    patch = g.remap(fbm(g, 432, 3, 3), [(0.0, 0.0), (0.52, 0.0), (0.58, 1.0), (1.0, 1.0)])
-    clover = scatter(g, buffered(g, leaf), 433, 22, 0.07, keep=0.1, low=0.75, patches=patch, jitter=0.9)
-    petals = g.node("circle_splatter", seed=441, count=6, rings=1, inputs=0, scale_x=0.24, scale_y=0.42,
-                    radius=0.22, spiral=0.0, i_rotate=1.0, i_scale=0.0, rotate=4.0, scale=0.05, value=0.05,
-                    variations=False)
-    g.link(g.node("shape", shape=0, sides=6, radius=1.0, edge=0.3), petals)
-    flower = buffered(g, petals)
-    heart = buffered(g, g.node("shape", shape=0, sides=6, radius=0.24, edge=0.3))
-    drift = g.remap(fbm(g, 442, 4, 3), [(0.0, 0.15), (0.45, 0.15), (0.55, 1.0), (1.0, 1.0)])
-    blade = buffered(g, g.node("shape", shape=0, sides=6, radius=1.0, edge=0.8))
-    mat = scatter(g, blade, 402, 46, 0.1, aspect=0.17, keep=0.02, low=0.5, jitter=1.0, overlap=2)
-    base = times(g, soil_h, 0.25)
-    col = soil
-    for layer, k, colors in [(mat, 0.42, ["#55752A", "#6D8A32", "#46662A", "#85933C"]),
-                             (short, 0.56, ["#4F7A2A", "#628C30", "#7A9C36", "#436C30"]),
-                             (clover, 0.66, ["#3F7A3C", "#4E8A42", "#2F6638"]),
-                             (tall, 0.86, ["#76962F", "#8FAA3A", "#5C852C", "#A9AE48"])]:
-        h = times(g, layer, k)
-        c_l = shade(g, tint(g, layer, colors), layer, [(0.0, 0.45), (0.4, 0.8), (0.8, 1.08), (1.0, 1.15)])
-        col = g.blend(c_l, col, above(g, h, base))
-        base = buffered(g, maxi(g, base, h), 11)
-    height = base
-    col = speckle(g, col, 451, 60, "#2F4A22", "#E6EE9A", 0.55)
-    for i, (color, core, count, size, keep) in enumerate([("#F4EEDC", "#E8A92E", 15, 0.056, 0.62),
-                                                          ("#F2C73C", "#C77A1E", 19, 0.044, 0.64),
-                                                          ("#9C7BC8", "#F0D27A", 17, 0.048, 0.66)]):
-        # the same seed lays petals and heart on the same spots
-        f = scatter(g, flower, 460 + i, count, size, keep=keep, low=0.8, patches=drift, jitter=0.9)
-        e = scatter(g, heart, 460 + i, count, size, keep=keep, low=0.8, patches=drift, jitter=0.9)
-        on = g.remap(f, [(0.0, 0.0), (0.04, 0.0), (0.1, 1.0), (1.0, 1.0)])
-        paint = shade(g, g.node("uniform", color=_rgb(color)), f, [(0.0, 0.62), (0.5, 1.0), (1.0, 1.0)])
-        paint = g.blend(g.node("uniform", color=_rgb(core)), paint,
-                        g.remap(e, [(0.0, 0.0), (0.1, 0.0), (0.3, 1.0), (1.0, 1.0)]))
-        col = g.blend(paint, col, on)
-        height = maxi(g, height, g.math(plus(g, times(g, f, 0.14), g.node("uniform_greyscale", color=0.78)), on, op=2))
-    material(g, col, height, roughness=g.remap(fbm(g, 452, 16), [(0.0, 0.72), (1.0, 0.94)]),
-               normal_strength=0.7)
 
 
 def _rgb(color):
@@ -424,16 +373,14 @@ def granite_setts(g):
 
 
 MATERIALS = {
-    "straw_grass": Material(straw_grass, 3.0, 0.12, "ground_dry", ("hollow_plains",),
-                            "Erba secca color paglia a ciuffi, con chiazze di terra nuda", cavity=0.45),
+    "straw_grass": Material(straw_grass, 3.0, 0.12, "ground_dry", (),
+                            "Superato da hollow_gold_grass, da non usare in scene nuove. Erba secca color paglia a ciuffi, con chiazze di terra nuda", cavity=0.45),
     "ploughed_furrows": Material(ploughed_furrows, 3.2, 0.18, "ground_dry", ("hollow_plains", "eight_vales"),
                                  "Solchi arati con zolle e stoppie, per i campi", cavity=0.5),
-    "cracked_earth": Material(cracked_earth, 3.0, 0.07, "ground_dry", ("hollow_plains",),
+    "cracked_earth": Material(cracked_earth, 3.0, 0.07, "ground_dry", (),
                               "Terra arsa e crepata a placche, con sassolini", cavity=0.45),
     "gravel_scree": Material(gravel_scree, 3.2, 0.16, "ground_dry", ("eight_vales", "floe", "hollow_plains"),
                              "Ghiaione di pietre spigolose con licheni, per pendii e frane"),
-    "meadow_turf": Material(meadow_turf, 3.0, 0.09, "ground_dry", ("eight_vales",),
-                            "Prato di montagna con trifoglio e fiorellini, per i terrazzamenti", cavity=0.45),
     "wind_snow": Material(wind_snow, 4.0, 0.16, "ground_dry", ("floe",),
                           "Neve compatta dal vento, con dune, creste e ghiaccio vivo", cavity=0.12),
     "granite_setts": Material(granite_setts, 3.0, 0.05, "ground_dry", ("scrivenhold",),

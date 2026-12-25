@@ -118,7 +118,7 @@ void hg_tufts(vec2 uv, float n, float len, float wid, int blades, float s, float
         float ang = hg_wind(at) + (b.x - 0.5) * 0.7 - (grey ? 0.35 : 0.0);
         float L = len * mix(0.62, 1.0, a.z) * (grey ? mix(0.45, 0.72, b.y) : 1.0);
         float fan = grey ? 1.7 : mix(0.7, 1.35, b.y);
-        int many = grey ? blades + 8 : blades;
+        int many = grey ? blades + 18 : blades;
         for (int k = 0; k < many; k++) {
             vec4 e = hg_r(id + vec2(float(k) * 7.0, 3.0), s + 6.0);
             float u = (mod(float(k) * 7.0, float(many)) + e.x) / float(many) - 0.5;
@@ -131,7 +131,7 @@ void hg_tufts(vec2 uv, float n, float len, float wid, int blades, float s, float
             float bend = (grey ? 0.06 : 0.24) + (e.z - 0.4) * (grey ? 0.85 : 0.42);
             float y = dot(q, vec2(-dir.y, dir.x)) - bend * t * t * l;
             y /= sqrt(1.0 + 4.0 * bend * bend * t * t);
-            float w = wid * mix(0.7, 1.2, e.w) * (grey ? 0.95 * pow(sin(3.1416 * pow(t, 0.62)), 0.9) + 0.08
+            float w = wid * mix(0.7, 1.2, e.w) * (grey ? 0.50 * pow(sin(3.1416 * pow(t, 0.62)), 0.9) + 0.08
                                                        : pow(1.0 - t, 0.62) * (0.55 + 0.45 * smoothstep(0.0, 0.3, t)));
             float d = abs(y);
             col *= 1.0 - 0.055 * (1.0 - smoothstep(w, w * 2.6 + wid * 0.6, d)) * smoothstep(0.0, 0.2, t) * (1.0 - t);

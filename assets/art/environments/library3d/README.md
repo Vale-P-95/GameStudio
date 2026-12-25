@@ -8,6 +8,7 @@ occupano memoria.
 | --- | --- |
 | `<nome>_albedo_height.webp` | colore, con le fessure già scurite; altezza lineare in alfa (1 = punto più sporgente) |
 | `<nome>_normal_rough.webp` | normali OpenGL (+Y); rugosità in alfa |
+| `<nome>_shade_low.webp`, `_shade_high.webp` | orizzonti del rilievo in 8 direzioni (512 px): con questi il rilievo getta la propria ombra |
 | `<nome>.json` | `tile_m` metri per tassello, `depth_m` metri di rilievo fra altezza 0 e 1, terre, nota |
 | `pieces/*.glb` | pezzi modulari con geometria vera, senza UV né texture: il materiale si applica in Godot |
 
@@ -20,20 +21,33 @@ rock.material_override = Library3D.material("rock_mountain", {"cover": "moss_thi
 
 Le opzioni sono i parametri di `assets/art/shaders/library3d.gdshader`: `object_space` per oggetti che si
 muovono o sono ruotati, `tint`, `wet`, `cover` (muschio, neve, foglie che si posano su ciò che guarda in
-alto e nelle fessure). Lo shader proietta su tre assi (niente UV), scava il rilievo fino a 14-24 m, moltiplica
+alto e nelle fessure). Lo shader proietta su tre assi (niente UV), scava il rilievo fino a 14-24 m, gli fa gettare
+l'ombra propria (`shade_strength`, 0 per spegnerla), moltiplica
 il colore dei vertici e da lontano rompe la ripetizione. Come strato di **Terrain3D** si usano gli stessi due
 file: tutti gli strati di una terra devono avere la stessa misura, quindi quelli da 2048.
 
 ## Memoria sulla scheda video
 
-Importazione in BC7 con mipmap, un byte per pixel, due texture per materiale:
+Importazione in BC7 con mipmap, un byte per pixel, due texture per materiale più gli orizzonti (0,7 MB):
 
 | Lato | Per materiale | Chi |
 | --- | --- | --- |
-| 2048 px | 10,7 MB | terreni, rocce, tasselli sopra i 2 m |
-| 1024 px | 2,7 MB | tasselli fino a 2 m (almeno 512 px per metro) |
+| 2048 px | 11,3 MB | terreni, rocce, tasselli sopra i 2 m |
+| 1024 px | 3,3 MB | tasselli fino a 2 m (almeno 512 px per metro) |
 
 La scheda di Valerio ha 6 GB: un materiale nuovo **sostituisce** quello vecchio, non si aggiunge.
+
+| Terra | Entra | Al posto di |
+| --- | --- | --- |
+| Piana Cava | `hollow_gold_grass`, `hollow_red_earth` | `straw_grass`, `cracked_earth` |
+| Piana Cava | `hollow_sandstone`, `hollow_plaster`, `hollow_fieldstone` | `cliff_sandstone`, `cracked_lime_plaster`, `drystone_wall` |
+| Stillmere | `stillmere_marsh_turf`, `stillmere_dark_pebbles`, `stillmere_cracked_mud` | `meadow_tufts`, `pebble_shore` e `river_cobbles`, `marsh_mud` |
+| Cedar Deep | `cedar_needles`, `cedar_path`, `cedar_cleft_rock` | `needle_litter`, `dirt_path`, `boulder_mossy` |
+| Eight Vales | `vales_meadow`, `vales_gravel`, `vales_terrace_wall` | `meadow_tufts`, `gravel_scree`, `drystone_wall` |
+| Narrows | `narrows_tide_pebbles` | `pebble_shore` |
+| Floe | `floe_combed_snow` | `wind_snow` |
+
+I materiali comuni restano di riserva, per i luoghi che non ne hanno uno proprio.
 
 ## Rifare o aggiungere un materiale
 
@@ -49,12 +63,13 @@ tools/godot/material_lab/lab.sh /tmp/foto <nomi>     # vicino e lontano, in un p
 `build.py` ripete l'esportazione se Material Maker scrive normali piatte (succede a macchina carica) e segnala
 `CHECK` se altezza e normali non concordano: l'esportazione per Godot scrive la profondità, non l'altezza.
 `--size 4096 --master <cartella>` fa anche la copia grande, da tenere fuori dal repository.
+`horizon.py` rifà i soli orizzonti, `readme_list.py` l'elenco qui sotto.
 I pezzi si rifanno con `tools/blender/library3d_pieces.py` e si fotografano con `pieces_show.tscn`, che contiene
 anche gli abbinamenti consigliati fra pezzi e materiali.
 
 ## Elenco
 
-### Piana Cava (10 materiali, 107 MB se caricati tutti)
+### Piana Cava (10 materiali, 113 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -69,7 +84,7 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `hollow_slabs` | 2.4 m | 18 cm | 2048 | Lastre piatte impilate viste di taglio: cataste, gradoni e bordi di pietra. |
 | `hollow_stone_chips` | 3 m | 7 cm | 2048 | Schegge di pietra rossa e crema su sabbia, con ombre azzurrate: piedi delle rupi e greti asciutti. |
 
-### Stillmere (6 materiali, 64 MB se caricati tutti)
+### Stillmere (6 materiali, 68 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -80,7 +95,7 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `stillmere_marsh_turf` | 3.2 m | 14 cm | 2048 | Erba di palude piegata a ciuffi, trifoglio e chiazze di torba nuda |
 | `stillmere_peat_bank` | 2.4 m | 18 cm | 2048 | Taglio verticale della torba: strati bruni, ocra e una vena nera |
 
-### Cedar Deep (6 materiali, 64 MB se caricati tutti)
+### Cedar Deep (7 materiali, 71 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -90,8 +105,9 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `cedar_needles` | 2.4 m | 7 cm | 2048 | Tappeto di aghi color ruggine con pigne: il suolo principale del bosco |
 | `cedar_path` | 3.2 m | 6 cm | 2048 | Sentiero di terra bruna battuta, con ciottoli e aghi sparsi |
 | `cedar_root_bank` | 3.2 m | 20 cm | 2048 | Scarpata di argilla rossa trattenuta dalle radici dei cedri (radici lungo V) |
+| `cedar_shingles` | 1.6 m | 8 cm | 1024 | Scandole di cedro sovrapposte con punte sollevate, alcune argentate e muschiose |
 
-### Eight Vales (6 materiali, 64 MB se caricati tutti)
+### Eight Vales (6 materiali, 68 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -102,7 +118,7 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `vales_slab` | 4 m | 12 cm | 2048 | Lastrone di roccia grigio-azzurra a grandi placche, muschio nelle fessure |
 | `vales_terrace_wall` | 2.4 m | 14 cm | 2048 | Muro di terrazza a secco in blocchi squadrati grigio-azzurri |
 
-### Narrows (6 materiali, 64 MB se caricati tutti)
+### Narrows (6 materiali, 68 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -113,7 +129,7 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `narrows_slipway_slabs` | 3 m | 9 cm | 2048 | Lastre d'ardesia dello scalo, con sabbia ocra ed erba nelle fughe |
 | `narrows_tide_pebbles` | 2.4 m | 13 cm | 2048 | Battigia: sabbia ocra con ciottoli blu e verde mare, conchiglie e stelle marine |
 
-### Floe (6 materiali, 64 MB se caricati tutti)
+### Floe (6 materiali, 68 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -124,7 +140,7 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `floe_lichen_rock` | 3 m | 24 cm | 2048 | Roccia grigio-azzurra fratturata con croste di licheni, macchie di ruggine e neve |
 | `floe_pack_ice` | 4 m | 30 cm | 2048 | Banchisa spezzata: lastroni innevati, schegge affondate e fenditure di ghiaccio blu |
 
-### Scrivenhold (5 materiali, 45 MB se caricati tutti)
+### Scrivenhold (5 materiali, 49 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -134,7 +150,7 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `scriven_ruin` | 4 m | 10 cm | 2048 | Lastricato in rovina: lastroni spaccati, terra sabbiosa, erbacce, ciottoli e cocci di mattone. |
 | `scriven_street` | 3.6 m | 5 cm | 2048 | Selciato a colonne sfalsate con liste d'ottone incassate: strade principali della città. |
 
-### Comuni (45 materiali, 328 MB se caricati tutti)
+### Comuni (43 materiali, 343 MB se caricati tutti)
 
 | Nome | Tassello | Rilievo | Lato | Che cos'è |
 | --- | --- | --- | --- | --- |
@@ -143,7 +159,6 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `canvas_patched` | 2.4 m | 5 cm | 2048 | Tela grezza con cuciture e toppe, per tende, vele e teloni |
 | `carved_frieze` | 1.2 m | 6 cm | 1024 | Fascia scolpita con tralcio a girali, toro e dentelli: una ripetizione in altezza copre 1,2 m di muro. |
 | `carved_painted_panel` | 1.6 m | 4 cm | 1024 | Pannelli di legno intagliati e dipinti, con la vernice consumata sui rilievi |
-| `cedar_shingles` | 1.6 m | 8 cm | 1024 | Scandole di cedro sovrapposte con punte sollevate, alcune argentate e muschiose |
 | `city_ashlar` | 2.4 m | 5 cm | 2048 | Conci squadrati di pietra chiara con giunti sottili e spigoli scheggiati: mura, torri e palazzi di città. |
 | `cliff_sandstone` | 4 m | 22 cm | 2048 | Parete di arenaria a strati orizzontali, con cenge e giunti verticali |
 | `conifer_bark` | 1.2 m | 7 cm | 1024 | Corteccia di conifera a solchi profondi, per tronchi giganti e radici |
@@ -162,7 +177,6 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `log_wall` | 2.1 m | 13 cm | 2048 | Parete di tronchi tondi sovrapposti, con resti di corteccia, muschio e argilla nelle fughe |
 | `marsh_mud` | 3.5 m | 10 cm | 2048 | Fango di palude con pozze d'acqua e ceppi di canne: rive e acquitrini |
 | `meadow_tufts` | 3.2 m | 12 cm | 2048 | Prato a ciuffi d'erba con chiazze di trifoglio e fiorellini |
-| `meadow_turf` | 3 m | 9 cm | 2048 | Prato di montagna con trifoglio e fiorellini, per i terrazzamenti |
 | `mortared_fieldstone` | 2 m | 8 cm | 1024 | Pietre di campo tondeggianti annegate in malta sabbiosa: case rustiche, camini, muretti. |
 | `moss_thick` | 1 m | 5 cm | 1024 | Muschio folto a cuscini, usabile come copertura |
 | `mossy_flagstones` | 2.8 m | 6 cm | 2048 | Grandi lastre consumate con muschio a cuscinetti nei giunti: piazze, cortili, santuari, pavimenti. |

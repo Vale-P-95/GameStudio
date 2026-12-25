@@ -287,7 +287,7 @@ def old_brick(g):
 PLASTER = r"""
 	vec2 p = msn_warp(uv, 12.0, 0.05, 3.0);
 	float big = msn_f(p, 3.0, 77.0) + 0.22 * (msn_f(uv, 14.0, 5.0) - 0.5);
-	float hole = smoothstep(0.537, 0.543, big);
+	float hole = smoothstep(0.575, 0.581, big);
 	float near = smoothstep(0.48, 0.54, big);
 	/* lath in the upper half of the tile, stones elsewhere */
 	float lath = step(fract(uv.y + 0.42 + 0.08 * msn_n(uv, vec2(3.0), 2.0)), 0.5);
@@ -317,7 +317,7 @@ def lime_plaster(g):
 	return vec4(clamp(h, 0.0, 1.0), c.y, hole, crack * (1.0 - hole));
 """, ("x", "y", "z", "w"),
                 more=(PLASTER + r"""
-	float lip = smoothstep(0.515, 0.532, big) * (1.0 - hole);
+	float lip = smoothstep(0.553, 0.570, big) * (1.0 - hole);
 	return vec4(lath * hole, body * hole, lip, near);
 """, ("x", "y", "z")))
     grain = noise(g, 51, 64, 4, 0.62)

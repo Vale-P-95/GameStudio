@@ -193,7 +193,7 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 
 
 # 2. Clifftop turf: bright combed grass, violet-grey slabs breaking through, broad-leaved plants ---
-_TURF = arrays(pack(5, [(0, 5, 0.052, 0.066, 0.62), (0, 11, 0.034, 0.048, 0.66), (0, 9, 0.024, 0.032, 0.7)], clump=0.75)) + """
+_TURF = arrays(pack(5, [(0, 16, 0.022, 0.032, 0.7)], clump=0.75)) + """
 void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 	float low = rk_f(uv, ivec2(3), 3, 3), mid = rk_f(uv, ivec2(9), 3, 5), fine = rk_n(uv, ivec2(220), 6);
 	// slabs: cells sheared to lean the same way, two sizes, each a tilted plane
@@ -211,17 +211,17 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 	rc = mix(rc, rk_rgb(0x5A5084), 0.55 * (1.0 - smoothstep(0.0, 0.03, vein)));
 
 	// where the turf stops: patches with a frayed rim, joints kept green near it
-	float open_ = rk_f(rk_warp(uv, ivec2(5), 3, 0.05, 25), ivec2(3), 3, 27) + 0.10 * (joint - 0.7) + 0.05 * a.rnd.x;
+	float open_ = rk_f(rk_warp(uv, ivec2(5), 3, 0.05, 25), ivec2(6), 3, 27) + 0.10 * (joint - 0.7) + 0.05 * a.rnd.x;
 	float flow = 1.75 + 1.1 * rk_n(uv, ivec2(4), 31) + 0.35 * rk_n(uv, ivec2(9), 32);
 	vec3 k1, k2; float t1, t2;
-	float g1 = nr_blades(uv, 30, 1.95, 0.26, flow, 0.8, 33, k1, t1);      // soft combed mass
-	float g2 = nr_blades(uv + 0.37, 30, 1.95, 0.075, flow + 0.1, 1.0, 34, k2, t2);   // single blades over it
+	float g1 = nr_blades(uv, 54, 1.95, 0.13, flow, 0.8, 33, k1, t1);      // soft combed mass
+	float g2 = nr_blades(uv + 0.37, 60, 1.95, 0.06, flow + 0.1, 1.0, 34, k2, t2);   // single blades over it
 	g2 *= step(0.45, k2.x);
 	float comb = max(g1 * 0.86, g2);
 	bool top = g2 >= g1 * 0.86;
 	vec3 kk = top ? k2 : k1;
 	float tt = top ? t2 : t1;
-	float rim = open_ - 0.17 - 0.10 * comb;                       // blades hang over the rock
+	float rim = open_ - 0.24 - 0.10 * comb;                       // blades hang over the rock
 	float turf = 1.0 - smoothstep(-0.01, 0.012, rim);
 	float edge_in = smoothstep(-0.30, 0.0, rim);                   // 1 at the rim
 	float cushion = 0.40 + 0.13 * low + 0.07 * mid - 0.10 * edge_in;
@@ -241,7 +241,7 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 		vec2 d = nr_near(uv, A[i].xy);
 		float R = A[i].z * 1.25;
 		float l0 = length(d) / R;
-		if (l0 > 1.15 || open_ > 0.20) continue;
+		if (l0 > 1.15 || open_ > 0.27) continue;
 		c = mix(c, c * vec3(0.55, 0.66, 0.60), smoothstep(1.15, 0.5, l0) * 0.6);
 		for (int st = 0; st < 2; st++) {
 			float n = st == 0 ? 7.0 : 5.0, s = 6.2831853 / n;
@@ -280,7 +280,7 @@ def _barnacles(seed):
     rng = random.Random(seed)
     out = []
     for x, y, _, _, _, _, _, _ in pack(seed, [(0, 13, 0.05, 0.075, 1.0)]):
-        size, turn = 0.021 + 0.015 * rng.random(), rng.random() * math.tau
+        size, turn = 0.010 + 0.007 * rng.random(), rng.random() * math.tau
         for k in range(rng.choice((1, 2, 2, 3, 4))):
             a = turn + k * 2.2 + rng.random() * 0.5
             d = 0.0 if k == 0 else size * (1.45 + 0.3 * rng.random())
@@ -309,8 +309,8 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 	float wm = rk_f(rk_warp(uv, ivec2(8), 3, 0.03, 15), ivec2(4, 9), 4, 17);
 	float flow = 0.45 * rk_n(uv, ivec2(4), 19) + 0.25 * rk_n(uv, ivec2(9), 20);
 	vec3 k1, k2; float t1, t2;
-	float g1 = nr_blades(uv, 24, 1.85, 0.12, flow, 0.9, 21, k1, t1);
-	float g2 = nr_blades(uv + 0.43, 40, 1.85, 0.17, flow + 3.1416, 1.3, 22, k2, t2);
+	float g1 = nr_blades(uv, 40, 1.85, 0.12, flow, 0.9, 21, k1, t1);
+	float g2 = nr_blades(uv + 0.43, 64, 1.85, 0.17, flow + 3.1416, 1.3, 22, k2, t2);
 	float comb = max(g1, g2 * 0.85);
 	vec3 kk = g1 >= g2 * 0.85 ? k1 : k2;
 	float weed = smoothstep(-0.02, 0.03, wm - 0.12 + 0.24 * comb);
@@ -379,9 +379,9 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 	rk_cell a = rk_vor(w, N, 0.95, 11);
 	float edge = nr_soft_edge(w, N, 0.95, 11, 22.0);
 	rk_cell b = rk_vor(rk_warp(uv, ivec2(9), 4, 0.04, 4) + 0.21, ivec2(9, 10), 1.0, 13);
-	float low = rk_f(uv, ivec2(2, 2), 3, 5), mid = rk_f(uv, ivec2(10), 4, 7), fine = rk_n(uv, ivec2(260), 9);
+	float low = rk_f(uv, ivec2(4, 4), 3, 5), mid = rk_f(uv, ivec2(10), 4, 7), fine = rk_n(uv, ivec2(260), 9);
 	float frost = rk_f(uv, ivec2(44), 3, 15);
-	float bed = 0.10 * (a.rnd.z - 0.5) + 0.60 * low - 0.01;           // height of the plate over the brine
+	float bed = 0.10 * (a.rnd.z - 0.5) + 0.40 * low - 0.01;           // height of the plate over the brine
 	float e = edge + 0.012 * mid - 0.014 * (0.5 + a.rnd.y);
 	float body = 1.0 - exp(-max(e, 0.0) * 17.0);
 	float vein = (1.0 - smoothstep(0.0, 0.030, b.edge)) * step(0.55, b.rnd.x) * smoothstep(0.04, 0.2, e);

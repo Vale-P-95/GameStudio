@@ -28,6 +28,10 @@ static func material(name: String, options: Dictionary = {}) -> ShaderMaterial:
 	made.shader = SHADER
 	made.set_shader_parameter("albedo_height", load(FOLDER + name + "_albedo_height.webp"))
 	made.set_shader_parameter("normal_rough", load(FOLDER + name + "_normal_rough.webp"))
+	# the relief throws its own shadow
+	made.set_shader_parameter("shade_low", load(FOLDER + name + "_shade_low.webp"))
+	made.set_shader_parameter("shade_high", load(FOLDER + name + "_shade_high.webp"))
+	made.set_shader_parameter("shade_strength", 0.85)
 	made.set_shader_parameter("tile_m", float(data["tile_m"]))
 	made.set_shader_parameter("depth_m", float(data["depth_m"]))
 	# normals steeper than the relief itself blacken the faces when the sun is low

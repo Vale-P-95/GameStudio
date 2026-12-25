@@ -23,4 +23,7 @@ class Material:
     lands: tuple = ()       # stillmere, cedar_deep, hollow_plains, eight_vales, narrows, floe, scrivenhold
     note: str = ""          # one line, in Italian: what it is and where it goes
     cavity: float = 0.55    # how strongly the crevices are painted into the colour (0..1)
+    saturation: float = 1.0 # final grade of the colour, before the cavities are painted
+    value: float = 1.0      # final grade of the brightness
+    ink: bool = True        # keep the darkest crevices at the sepia of the ink, never black
     runtime: int = 2048     # pixels of the game texture; use 4096 only when tile_m > 4

@@ -369,7 +369,7 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 
 # Grey erratic: one mass of broad blue-grey planes, warm where the sun wears it, moss and grass on it.
 _ERRATIC = _MARSH + """
-float sm_moss(vec2 uv) { return rk_f(rk_warp(uv, ivec2(5), 3, 0.05, 302), ivec2(4, 5), 4, 303) + 0.20 * rk_f(uv, ivec2(22), 3, 301) - 0.09; }
+float sm_moss(vec2 uv) { return rk_f(rk_warp(uv, ivec2(5), 3, 0.05, 302), ivec2(7, 8), 4, 303) + 0.20 * rk_f(uv, ivec2(22), 3, 301) - 0.09; }
 float sm_grow(vec2 uv) { return smoothstep(-0.01, 0.04, sm_moss(uv)); }
 """ + _TUFTS + """
 // Hewn faces: the lowest of many tilted, slightly hollow planes. Returns height, distance to the crease, tone.
@@ -452,5 +452,5 @@ MATERIALS = {
         "Taglio verticale della torba: strati bruni, ocra e una vena nera", 0.5),
     "stillmere_grey_erratic": Material(
         _recipe(_ERRATIC, 1.5), 3.0, 0.20, "land_stillmere", ("stillmere",),
-        "Masso erratico grigio azzurro a piani larghi, con muschio ed erba", 0.45),
+        "Masso erratico grigio azzurro a piani larghi, con muschio ed erba", 0.45, saturation=0.75, value=0.8),
 }

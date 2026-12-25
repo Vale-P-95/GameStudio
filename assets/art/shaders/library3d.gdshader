@@ -13,18 +13,12 @@ uniform vec3 mid_tint : source_color = vec3(0.98, 0.95, 0.90);
 uniform vec3 light_tint = vec3(1.26, 1.19, 1.05);
 uniform float relief_light : hint_range(0.0, 1.0) = 0.65;
 
-void light() {
-	float facing = dot(NORMAL, LIGHT);
-	float lit = clamp(facing * 0.72 + 0.28, 0.0, 1.0) * ATTENUATION;
-	vec3 tone = mix(shadow_tint, mid_tint, smoothstep(0.10, 0.32, lit));
-	tone = mix(tone, light_tint, smoothstep(0.48, 0.78, lit));
-	tone *= mix(1.0, 0.35 + 0.95 * clamp(facing, 0.0, 1.0), relief_light);
-	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
-	DIFFUSE_LIGHT += LIGHT_COLOR * tone * reach * (1.0 / PI);
-}
-
 uniform sampler2D albedo_height : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_rough : filter_linear_mipmap_anisotropic, repeat_enable;
+// horizon maps: the relief throws its own shadow (0 = off, no texture needed)
+uniform sampler2D shade_low : filter_linear_mipmap, repeat_enable, hint_default_black;
+uniform sampler2D shade_high : filter_linear_mipmap, repeat_enable, hint_default_black;
+uniform float shade_strength : hint_range(0.0, 1.0) = 0.0;
 uniform float tile_m = 2.0;
 uniform float depth_m : hint_range(0.0, 0.5) = 0.05;
 uniform bool object_space = false;
@@ -38,6 +32,8 @@ uniform float macro_m = 7.0;
 // from afar, patches of the surface read another part of the tile, so the repetition breaks
 uniform float far_break : hint_range(0.0, 1.0) = 1.0;
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
+// march steps per tile of sideways slide
+uniform float march_density = 90.0;
 uniform float parallax_from = 14.0;
 uniform float parallax_to = 24.0;
 
@@ -52,6 +48,34 @@ group_uniforms;
 
 varying vec3 at;
 varying vec3 face;
+// written by fragment() for light(): the horizons here and the axes of the texture, in view space
+varying vec4 rise_low;
+varying vec4 rise_high;
+varying vec3 sun_u;
+varying vec3 sun_v;
+varying vec3 sun_up;
+
+// Which part of the relief the sun reaches: horizon maps, tangents towards k * 45 degrees in uv.
+float reached(vec3 to_light) {
+	vec3 l = vec3(dot(to_light, sun_u), dot(to_light, sun_v), dot(to_light, sun_up));
+	float flat_len = max(length(l.xy), 1e-4);
+	float a = fract(atan(l.y, l.x + 1e-5) / TAU + 1.0) * 8.0;
+	int k = int(a) & 7;
+	int n = (k + 1) & 7;
+	float t = mix(k < 4 ? rise_low[k] : rise_high[k - 4], n < 4 ? rise_low[n] : rise_high[n - 4], fract(a));
+	return smoothstep(-0.10, 0.10, (l.z - t * flat_len) * inversesqrt(1.0 + t * t));
+}
+
+void light() {
+	float facing = dot(NORMAL, LIGHT);
+	float own = shade_strength > 0.0 ? mix(1.0, reached(LIGHT), shade_strength) : 1.0;
+	float lit = clamp(facing * 0.72 + 0.28, 0.0, 1.0) * ATTENUATION * own;
+	vec3 tone = mix(shadow_tint, mid_tint, smoothstep(0.10, 0.32, lit));
+	tone = mix(tone, light_tint, smoothstep(0.48, 0.78, lit));
+	tone *= mix(1.0, 0.36 + 0.62 * clamp(facing, 0.0, 1.0) * own, relief_light);
+	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
+	DIFFUSE_LIGHT += LIGHT_COLOR * tone * reach * (1.0 / PI);
+}
 
 void vertex() {
 	if (object_space) {
@@ -78,23 +102,38 @@ float noise(vec3 x) {
 			mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }
 
-// Parallax occlusion: the texture coordinate where the view ray meets the relief.
-vec2 march(vec2 uv, vec3 view_ts, vec2 dx, vec2 dy, float strength) {
-	float layers = mix(32.0, 10.0, clamp(view_ts.z, 0.0, 1.0));
-	vec2 shift = -view_ts.xy / max(view_ts.z, 0.25) * (depth_m / tile_m) * strength / layers;
-	float step_d = 1.0 / layers;
-	float ray = 0.0;
-	float surface = 1.0 - textureGrad(albedo_height, uv, dx, dy).a;
-	float before = surface;
-	for (int i = 0; i < 32 && ray < surface; i++) {
-		before = surface - ray;
-		uv += shift;
-		ray += step_d;
-		surface = 1.0 - textureGrad(albedo_height, uv, dx, dy).a;
+// Parallax occlusion: the texture coordinate where the view ray meets the relief. The number of
+// steps follows how far the ray slides sideways inside the relief, not the angle, so a shallow
+// surface seen from above costs two or three reads. One mip for the whole march.
+vec2 march(vec2 uv, vec3 view_ts, float lod, float strength) {
+	vec2 slide = -view_ts.xy / max(view_ts.z, 0.25) * (depth_m / tile_m) * strength;
+	int steps = clamp(int(ceil(length(slide) * march_density)), 2, 24);
+	float ds = 1.0 / float(steps);
+	float sa = 0.0;
+	float ga = 1.0 - textureLod(albedo_height, uv, lod).a;  // gap between the ray and the relief
+	if (ga <= 0.004) {
+		return uv;
 	}
-	float after = surface - ray;
-	float back = clamp(after / min(after - before, -0.0001), 0.0, 1.0);
-	return uv - shift * back;
+	float sb = 0.0;
+	float gb = ga;
+	for (int i = 1; i <= steps; i++) {
+		sb = ds * float(i);
+		gb = 1.0 - sb - textureLod(albedo_height, uv + slide * sb, lod).a;
+		if (gb <= 0.0) {
+			break;
+		}
+		sa = sb;
+		ga = gb;
+	}
+	// one more read where the straight line between the two sides would meet, then the line again
+	float s = mix(sa, sb, clamp(ga / max(ga - gb, 1e-4), 0.0, 1.0));
+	float g = 1.0 - s - textureLod(albedo_height, uv + slide * s, lod).a;
+	if (g > 0.0) {
+		s = mix(s, sb, clamp(g / max(g - gb, 1e-4), 0.0, 1.0));
+	} else {
+		s = mix(sa, s, clamp(ga / max(ga - g, 1e-4), 0.0, 1.0));
+	}
+	return uv + slide * s;
 }
 
 void fragment() {
@@ -119,6 +158,12 @@ void fragment() {
 	float height = 0.0;
 	float rough = 0.0;
 	vec3 bent = vec3(0.0);
+	float most = 0.0;
+	rise_low = vec4(0.0);
+	rise_high = vec4(0.0);
+	sun_u = vec3(1.0, 0.0, 0.0);
+	sun_v = vec3(0.0, 1.0, 0.0);
+	sun_up = vec3(0.0, 0.0, 1.0);
 	for (int axis = 0; axis < 3; axis++) {
 		float weight = w[axis];
 		if (weight < 0.01) {
@@ -133,7 +178,20 @@ void fragment() {
 		vec2 dx = vec2(dot(dpx, t), dot(dpx, v)) / tile_m;
 		vec2 dy = vec2(dot(dpy, t), dot(dpy, v)) / tile_m;
 		if (pom > 0.0 && depth_m > 0.0) {
-			uv = march(uv, vec3(dot(view, t), dot(view, v), dot(view, up)), dx, dy, pom);
+			vec2 size = vec2(textureSize(albedo_height, 0));
+			float lod = max(0.5 * log2(max(abs(dx.x * dy.y - dx.y * dy.x) * size.x * size.y, 1e-9)), 0.0);
+			uv = march(uv, vec3(dot(view, t), dot(view, v), dot(view, up)), lod, pom);
+		}
+		if (shade_strength > 0.0 && weight > most) {
+			most = weight;
+			rise_low = textureGrad(shade_low, uv, dx, dy);
+			rise_high = textureGrad(shade_high, uv, dx, dy);
+			rise_low *= rise_low * 2.0;
+			rise_high *= rise_high * 2.0;
+			mat3 to_view = mat3(VIEW_MATRIX) * to_world;
+			sun_u = to_view * t;
+			sun_v = to_view * v;
+			sun_up = to_view * up;
 		}
 		vec4 ah = textureGrad(albedo_height, uv, dx, dy);
 		vec4 nr = textureGrad(normal_rough, uv, dx, dy);

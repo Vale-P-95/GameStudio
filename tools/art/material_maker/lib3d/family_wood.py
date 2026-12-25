@@ -300,7 +300,7 @@ Wd wd_planks(vec2 uv) {
 
     vec3 base = wd_pick(wd_hash(id + 6.6), vec3(0.60, 0.47, 0.33), vec3(0.50, 0.39, 0.29), vec3(0.66, 0.56, 0.43),
                         vec3(0.56, 0.50, 0.42), vec3(0.46, 0.32, 0.22));
-    vec3 c = wd_drawn(base, g, lift, uv) * (0.86 + 0.26 * wd_hash(id + 12.3));
+    vec3 c = wd_drawn(base, g, lift, uv) * (0.94 + 0.12 * wd_hash(id + 12.3));
     // silver weathering in broad patches, warm wood where it is sheltered
     float silver = smoothstep(0.42, 0.72, wd_fbm(uv + wd_hash2(id), vec2(6.0, 3.0)));
     float lum = dot(c, vec3(0.35, 0.45, 0.2));
@@ -806,7 +806,7 @@ MATERIALS = {
     "conifer_bark": Material(
         _recipe("bark", BARK, 1.0), 1.2, 0.07, "wood",
         ("cedar_deep", "stillmere", "narrows"),
-        "Corteccia di conifera a solchi profondi, per tronchi giganti e radici"),
+        "Corteccia di conifera a solchi profondi, per tronchi giganti e radici", saturation=0.8),
     "carved_painted_panel": Material(
         _recipe("panel", PANEL, 1.0), 1.6, 0.045, "wood",
         ("eight_vales", "scrivenhold", "stillmere"),

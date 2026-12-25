@@ -163,7 +163,7 @@ def mottled(g, src, colors):
 
 # 1. Marsh mud ------------------------------------------------------------------------------
 def marsh_mud(g):
-    low = noise(g, 11, 4, it=3)
+    low = noise(g, 11, 7, it=3)
     clods = displace(g, cells(g, 12, 14), 13, 0.02, 10)
     clods = g.remap(clods, [(0.0, 1.0), (0.45, 0.65), (0.8, 0.0), (1.0, 0.0)])
     mid = noise(g, 15, 16)
@@ -200,8 +200,8 @@ def marsh_mud(g):
     stems = [mul(g, move(g, stem, tx=tx, ty=ty, rot=a, sx=0.09, sy=k * 1.3), h) for tx, ty, a, k, h in (
         (-0.1, -0.08, 24, 0.46, 0.95), (0.11, -0.14, 312, 0.36, 0.8), (0.07, 0.16, 71, 0.42, 0.9),
         (-0.17, 0.2, 158, 0.3, 0.75), (-0.2, -0.03, 101, 0.34, 0.85))]
-    splay = blade_tuft(g, 3, 7)
-    reed = buf(g, mmax(g, mul(g, splay, 0.45), *stubs, *stems))
+    splay = blade_tuft(g, 3, 16)
+    reed = buf(g, mmax(g, mul(g, splay, 0.45), *stubs))
     r_h, r_id = scatter(g, reed, 12, 0.13, 0.15, 30, size_var=0.55, density=0.5)
     clump = step(g, noise(g, 26, 5, it=2), 0.46, 0.5)
     r_h = buf(g, times(g, r_h, clump))
@@ -544,7 +544,7 @@ _LAKES = ("stillmere", "narrows")
 MATERIALS = {
     "marsh_mud": Material(marsh_mud, 3.5, 0.10, "ground", ("stillmere",),
                           "Fango di palude con pozze d'acqua e ceppi di canne: rive e acquitrini", cavity=0.45),
-    "meadow_tufts": Material(meadow_tufts, 3.2, 0.12, "ground", ("stillmere", "narrows", "eight_vales"),
+    "meadow_tufts": Material(meadow_tufts, 3.2, 0.12, "ground", ("stillmere", "narrows"),
                              "Prato a ciuffi d'erba con chiazze di trifoglio e fiorellini", cavity=0.55),
     "needle_litter": Material(needle_litter, 3.0, 0.09, "ground", ("cedar_deep",),
                               "Lettiera di aghi color ruggine con rametti, pigne e muschio: sotto i cedri", cavity=0.5),

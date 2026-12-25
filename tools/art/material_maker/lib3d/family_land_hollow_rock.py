@@ -181,7 +181,7 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 	hr_blk b = hr_block(q.x + 0.010 * rk_f(uv, ivec2(9, 14), 3, 11), nb, a.id, 0.7, 413);
 	// metres (tile 2.4 m): each slab is a box, a little wedge shaped, with its own gap
 	float my = 2.4 / 15.0, mx = 2.4 / float(nb);
-	float tilt = (b.rnd.x - 0.5) * 0.05 * (b.dl - b.dr);
+	float tilt = (b.rnd.x - 0.5) * 0.10 * (b.dl - b.dr);
 	float gap = 0.003 + 0.020 * b.rnd.y * smoothstep(-0.3, 0.5, rk_f(uv, ivec2(4, 9), 2, 15));
 	float t = a.dt * my - gap - max(tilt, 0.0), d = a.db * my - max(-tilt, 0.0);
 	float box = hr_box(b.dl * mx - 0.006, b.dr * mx - 0.006, t, d, 0.022);
@@ -291,7 +291,7 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 	vec2 q = rk_warp(uv, ivec2(6), 4, 0.022, 3);
 	rk_cell p = rk_vor(q, ivec2(7, 6), 1.0, 5);
 	float weak = 0.62 * rk_f(uv, ivec2(5, 4), 2, 87) + 0.16 * rk_f(q, ivec2(12), 3, 88) + 0.34 * (p.rnd.x - 0.5);
-	float lim = 0.24;
+	float lim = 0.32;
 	float bare = smoothstep(lim, lim + 0.012, weak);
 	float rim = smoothstep(lim - 0.09, lim, weak) * (1.0 - bare);
 	float under = smoothstep(lim, lim + 0.10, weak);
@@ -394,7 +394,7 @@ MATERIALS = {
         recipe(_CUTBANK, (1.08, 1.05, 0.84)), 4.0, 0.16, "land_hollow_rock", _LAND,
         "Scarpata tagliata a bande crema e ruggine, con ciottoli: argini, pareti dei pozzi naturali, trincee.", cavity=0.5),
     "hollow_slabs": Material(
-        recipe(_SLABS, (0.94, 0.90, 0.88)), 2.4, 0.18, "land_hollow_rock", _LAND,
+        recipe(_SLABS, (1.05, 1.04, 0.94)), 2.4, 0.18, "land_hollow_rock", _LAND,
         "Lastre piatte impilate viste di taglio: cataste, gradoni e bordi di pietra.", cavity=0.55),
     "hollow_rutted": Material(
         recipe(_RUTTED, (1.13, 1.12, 1.04)), 4.0, 0.20, "land_hollow_rock", _LAND,

@@ -313,7 +313,7 @@ vec3 fl_stone_tone(vec4 s, float grit) {
     return c * (0.72 + 0.50 * s.w) * (0.86 + 0.28 * grit);
 }
 // where the weed lies, 0..1
-float fl_weed(vec2 u) { return fl_sat(0.5 + 1.15 * fl_g(u, vec2(2.0, 2.0), 3.0) + 0.5 * fl_g(u, vec2(5.0, 5.0), 4.0)); }
+float fl_weed(vec2 u) { return fl_sat(0.5 + 1.15 * fl_g(u, vec2(4.0, 4.0), 3.0) + 0.5 * fl_g(u, vec2(5.0, 5.0), 4.0)); }
 
 // fronds: (height, across -1..1, along 0..1, id)
 vec4 fl_kelp(vec2 uv, float f, float s) {
@@ -335,7 +335,7 @@ vec4 fl_kelp(vec2 uv, float f, float s) {
         if (t < 0.0 || t > 1.0) continue;
         float ph = fl_hash(w + s + 8.0) * 6.28;
         float mid = 0.20 * sin(t * 4.0 + ph) + 0.035 * sin(t * 10.0 + ph * 2.0);
-        float wide = (0.13 + 0.17 * fl_hash(w + s + 10.0)) * smoothstep(0.0, 0.22, t) * sqrt(fl_sat((1.0 - t) / 0.35));
+        float wide = (0.075 + 0.09 * fl_hash(w + s + 10.0)) * smoothstep(0.0, 0.22, t) * sqrt(fl_sat((1.0 - t) / 0.35));
         wide *= 1.0 + 0.20 * sin(t * 30.0 + ph) * sin(t * 11.0 + ph * 3.0);
         float a = (d.y - mid) / max(wide, 0.001);
         if (abs(a) > 1.0) continue;
@@ -368,18 +368,18 @@ Fl fl_gravel(vec2 uv) {
         }
     }
     // frozen film: fills the low ground with milky ice, thin and broken at its edge
-    float film = fl_fbm(uv + 0.02 * fl_g2(uv, vec2(10.0, 10.0), 40.0), vec2(3.0, 3.0), 41.0);
+    float film = fl_fbm(uv + 0.02 * fl_g2(uv, vec2(10.0, 10.0), 40.0), vec2(6.0, 6.0), 41.0);
     float level = 0.08 + 0.52 * smoothstep(0.46, 0.80, film);
     float ice = smoothstep(-0.015, 0.05, level - h) * smoothstep(0.47, 0.56, film);
     float shine = fl_fbm(uv, vec2(12.0, 16.0), 42.0);
     vec3 icec = mix(GR_ICE, GR_FROST, smoothstep(0.35, 0.65, shine));
-    c = mix(c, icec, ice * 0.90);
+    c = mix(c, icec, ice * 0.60);
     h = mix(h, max(h, level * 0.92 + (shine - 0.5) * 0.02), ice);
     r = mix(r, 0.28 + 0.35 * shine, ice);
     // kelp thrown on the beach
     float weed = fl_weed(uv);
-    vec4 k1 = fl_kelp(uv, 10.0, 300.0);
-    vec4 k2 = fl_kelp(uv, 15.0, 400.0);
+    vec4 k1 = fl_kelp(uv, 14.0, 300.0);
+    vec4 k2 = fl_kelp(uv, 22.0, 400.0);
     vec4 k = k1.x * 1.08 > k2.x ? k1 : k2;
     float under = smoothstep(0.50, 0.70, weed);
     c = mix(c, GR_KELP * 0.5, under * 0.45);
@@ -550,9 +550,10 @@ Fl fl_lichen(vec2 uv) {
     vec4 k = fl_cells(w + vec2(0.0, 0.0), vec2(3.0, 2.0), 7.0);
     float kw = 0.004 + 0.040 * smoothstep(-0.1, 0.4, fl_g(uv, vec2(3.0, 3.0), 8.0));
     float crack = 1.0 - smoothstep(kw * 0.5, kw + 0.012, k.x);
+    crack *= smoothstep(0.50, 0.60, fl_fbm(uv, vec2(5.0, 5.0), 9.0));  // most joints stay closed
     float edge = 1.0 - smoothstep(0.0, 0.035, a.w);
     float edge2 = 1.0 - smoothstep(0.0, 0.03, b.w);
-    float h = 0.22 + a.x * 0.62 + (b.x - 0.5) * 0.22 + (rough - 0.5) * 0.12 + vein * 0.035 + grain * 0.012;
+    float h = 0.14 + a.x * 0.80 + (b.x - 0.5) * 0.22 + (rough - 0.5) * 0.12 + vein * 0.035 + grain * 0.012;
     float base = h;
     h -= crack * 0.40;
     vec3 c = mix(LI_DARK, LI_MID, fl_sat(rough * 0.75 + 0.55 * fl_hash(a.yz + 2.0) - 0.15));
@@ -566,7 +567,7 @@ Fl fl_lichen(vec2 uv) {
     c = mix(c, LI_RUST, rust * 0.72 * (1.0 - crack));
     // snow in the hollows and along the upper lips
     float sn = fl_fbm(uv + 0.02 * fl_g2(uv, vec2(8.0, 8.0), 50.0), vec2(11.0, 17.0), 51.0) + (0.45 - base) * 0.45 + edge * 0.06;
-    float snow = smoothstep(0.69, 0.74, sn) ;
+    float snow = smoothstep(0.74, 0.79, sn) ;
     c = mix(c, mix(LI_ICE, LI_SNOW, fl_fbm(uv, vec2(10.0, 12.0), 52.0)), snow * 0.92);
     h += snow * 0.05;
     // lichen: crusts of small lobes, thick and pale in the middle, on the dry crowns
@@ -604,7 +605,7 @@ PALETTES = {
     "gravel": ((1.10, 1.32, 1.42), {
         "GR_A": (142, 124, 104), "GR_B": (112, 108, 106), "GR_C": (120, 98, 78), "GR_D": (96, 82, 84), "GR_E": (160, 148, 130),
         "GR_SAND": (168, 148, 126), "GR_EARTH": (92, 76, 60), "GR_ICE": (134, 146, 158), "GR_FROST": (190, 180, 182),
-        "GR_KELP": (42, 27, 9), "GR_GOLD": (102, 62, 18)}),
+        "GR_KELP": (42, 27, 9), "GR_GOLD": (74, 50, 22)}),
     "basalt": ((0.90, 0.95, 0.90), {
         "BA_DARK": (30, 32, 40), "BA_MID": (70, 74, 86), "BA_BROWN": (84, 70, 62), "BA_EDGE": (124, 116, 112), "BA_TOP": (92, 84, 80),
         "BA_ICE": (116, 144, 184), "BA_SNOW": (190, 200, 222)}),
@@ -642,10 +643,10 @@ def surface(key, code, normal_strength):
 MATERIALS = {
     "floe_combed_snow": Material(
         surface("snow", SNOW, 0.6), 4.0, 0.16, "land_floe", ("floe",),
-        "Neve pettinata dal vento: creste sinuose color crema, fianchi azzurri e conche viola", cavity=0.25),
+        "Neve pettinata dal vento: creste sinuose color crema, fianchi azzurri e conche viola", cavity=0.25, saturation=0.6),
     "floe_black_ice": Material(
         surface("ice", BLACK_ICE, 0.6), 3.0, 0.03, "land_floe", ("floe",),
-        "Ghiaccio nero trasparente con file di bolle intrappolate, crepe bianche e veli", cavity=0.2),
+        "Ghiaccio nero trasparente con file di bolle intrappolate, crepe bianche e veli", cavity=0.2, ink=False),
     "floe_pack_ice": Material(
         surface("pack", PACK, 0.9), 4.0, 0.30, "land_floe", ("floe",),
         "Banchisa spezzata: lastroni innevati, schegge affondate e fenditure di ghiaccio blu", cavity=0.35),
