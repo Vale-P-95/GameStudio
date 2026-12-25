@@ -6,7 +6,7 @@ render_mode blend_mix, depth_draw_never, cull_back;
 
 // 0 wolf, 1 boot, 2 runners of a sled.
 uniform int shape = 0;
-uniform vec3 hollow_color : source_color = vec3(0.36, 0.52, 0.70);
+uniform vec3 hollow_color : source_color = vec3(0.24, 0.40, 0.62);
 uniform vec3 rim_color : source_color = vec3(0.80, 0.88, 0.95);
 uniform float depth = 0.55;
 uniform float fade_from = 35.0;
@@ -26,7 +26,10 @@ float pressed(vec2 at) {
 		return max(deep, pad(at, vec2(0.21, -0.46), vec2(0.18, 0.28)));
 	}
 	if (shape == 1) {
-		return max(pad(at, vec2(0.0, -0.32), vec2(0.62, 0.52)), pad(at, vec2(0.0, 0.52), vec2(0.48, 0.34)));
+		// One hole: broad sole, narrower heel, and between them the snow that the boot dragged down.
+		float sole = 1.0 - smoothstep(0.35, 1.15, length((at - vec2(0.0, -0.30)) / vec2(0.66, 0.62)));
+		float heel = 1.0 - smoothstep(0.35, 1.15, length((at - vec2(0.0, 0.48)) / vec2(0.54, 0.46)));
+		return clamp(sole + heel * (1.0 - sole * 0.4), 0.0, 1.0);
 	}
 	return 1.0 - smoothstep(0.04, 0.13, abs(abs(at.x) - 0.72));
 }
@@ -45,5 +48,5 @@ void fragment() {
 	float near = 1.0 - smoothstep(fade_from, fade_to, length(VERTEX));
 	// From afar the runners would shrink to two ruled lines.
 	near *= shape == 2 ? 1.0 - smoothstep(10.0, 34.0, length(VERTEX)) : 1.0;
-	ALPHA = smoothstep(0.02, 0.45, deep) * near * mix(0.6, 1.0, depth);
+	ALPHA = smoothstep(0.02, shape == 1 ? 0.85 : 0.45, deep) * near * mix(0.6, 1.0, depth);
 }
