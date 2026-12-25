@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Mulino di pietra e primo granaio tondo visitabili (PR 756).
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
 
@@ -11,7 +12,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Ogni zona del borgo ha il suo file in data/zones, per lavorare in parallelo.
 
 ## PR
-- Unite: 521, 692, 697, 711, 736, 737.
+- Unite: 521, 692, 697, 711, 736, 737, 753 (pagliai, balle, covoni e girasoli rifatti).
 - Aperta: 720.
 
 ## Problemi aperti

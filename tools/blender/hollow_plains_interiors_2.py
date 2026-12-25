@@ -5,7 +5,7 @@ esterno: abbaino del forno sopra la porta, grate a filo terra, botola sul fianco
 def vouss(g, R, p, T, N, L, w, d, col):
     """Concio di costolone: T lungo l'arco, N verso l'interno."""
     T, N = Vector(T).normalized(), Vector(N); N = (N-T*N.dot(T)).normalized(); W = N.cross(T); o = g.M.copy(); g.M = o @ Matrix.Translation(p) @ Matrix((T, W, N)).transposed().to_4x4()
-    tile(g, R, rect_poly(-L/2, L/2, -w/2, w/2), col, S_PAINT, d/2, bev=.025, h=d, gap=.003); g.M = o
+    tile(g, R, rect_poly(-L/2, L/2, -w/2, w/2), col, [S_PAINT[i] for i in (0, 2, 3, 6)], d/2, bev=.025, h=d, gap=.003); g.M = o
 def leaves(mb, R, f, k, s=.12, cols=('#6F9A3E', '#8DB04C', '#557F34', '#7DA648')):
     """Foglie cuoriformi piegate lungo la nervatura su una superficie f(u, v) -> (punto, normale), senza contorno."""
     sh = ((0, 0, 0), (.42, -.08, .10), (.50, .28, .12), (.26, .66, .06), (0, 1.0, -.10), (-.26, .66, .06), (-.50, .28, .12), (-.42, -.08, .10), (0, .4, 0))

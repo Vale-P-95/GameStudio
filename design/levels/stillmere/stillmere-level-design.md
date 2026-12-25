@@ -616,3 +616,5 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-stillmere-2026-
 - **Acqua sotto le palafitte.** `village_fen.py` scrive `pools.fens` in `stillmere_dressing.json`: canali e pozze profondi 0,36 m, che si guadano. Resta asciutto sotto oggetti, reperti, strade e passi dei paesani. Si rilancia quando si spostano oggetti o paesani del borgo.
 - `extra_still.py`: torbiera con la capanna dello scavatore, barche di canne in acqua, piccoli luoghi con una funzione nei vuoti lungo i percorsi.
 - Riva più scura e meno erba dorata, come nella tavola.
+
+**Secondo giro.** Immagini: `terra-alla-tavola-2-stillmere-2026-12-25.jpg`. In `extra_still.py`: seconda casa a scafo su pali con le sue passerelle, bucato e nasse; alla torbiera pontile, barca ormeggiata e cataste di torba. Il file contiene ora anche dieci pezzi che stavano solo nei dati installati, così rilanciare il generatore non li perde.
