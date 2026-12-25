@@ -75,7 +75,8 @@ var _changing: Array[Switch] = []
 var _walked := 0.0
 var _seen_to := 0
 var _eye := Vector3.INF
-var _wait := 0.0
+## Index of the last mover looked at.
+var _mover := 0
 var _waiting: Array[Node] = []
 ## Paints that leave out pixels, by the paint they stand for, and their shaders by code.
 var _twins: Dictionary[Material, ShaderMaterial] = {}
@@ -133,10 +134,7 @@ func _process(delta: float) -> void:
 				_look(switch, view)
 				_put_off(switch)
 	_seen_to = int(_walked)
-	_wait -= delta
-	if _wait <= 0.0:
-		_wait = MOVER_WAIT
-		_look_at_movers(view)
+	_look_at_movers(view, ceili(_movers.size() * delta / MOVER_WAIT))
 
 
 ## The switches of a land, one for each border between two levels of a thing, or between a thing
@@ -347,9 +345,12 @@ func _is_alive(switch: Switch) -> bool:
 	return true
 
 
-func _look_at_movers(view: Array[Plane]) -> void:
+## Looks at the next `count` movers: a few at every frame, so the work never piles up.
+func _look_at_movers(view: Array[Plane], count: int) -> void:
 	var gone := false
-	for switch in _movers:
+	for i in mini(count, _movers.size()):
+		_mover = (_mover + 1) % _movers.size()
+		var switch := _movers[_mover]
 		if not _is_alive(switch):
 			gone = true
 			continue

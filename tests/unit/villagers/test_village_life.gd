@@ -133,6 +133,13 @@ func test_walks_to_the_next_place_at_the_pace_of_the_feet() -> void:
 func test_people_far_away_move_a_few_times_a_second() -> void:
 	var life: VillageLife = auto_free(VillageLife.new())
 	life._settings = {"active_distance": 45.0, "visible_to": 100.0}
+	add_child(life)
+	life.set_process(false)
+	var camera := Camera3D.new()
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	life.add_child(camera)
+	camera.position.z = 60.0
+	camera.current = true
 	var routine := _add(_person([{"clip": "Hammer", "at": [0, 0], "face": [0, 1], "seconds": 9}]))
 	life.routines = [routine]
 	life.update_near(routine.villager.global_position + Vector3.RIGHT * 60.0)
@@ -142,7 +149,14 @@ func test_people_far_away_move_a_few_times_a_second() -> void:
 	for i in 10:
 		life._move_the_far(STEP, null)
 	var moved := routine.villager.animator.current_animation_position - from
-	assert_float(moved).is_between(0.2, 0.34)
+	# A third of a second, less or more one beat: each starts at its own moment.
+	assert_float(moved).is_between(0.2, 0.45)
+	# Behind the camera nobody pays for them.
+	camera.rotation.y = PI
+	from = routine.villager.animator.current_animation_position
+	for i in 10:
+		life._move_the_far(STEP, null)
+	assert_float(routine.villager.animator.current_animation_position).is_equal(from)
 	var gone := 101.0 + VillageLife.GONE_BY
 	life.update_near(routine.villager.global_position + Vector3.RIGHT * gone)
 	assert_bool(routine.visible).is_false()

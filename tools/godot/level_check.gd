@@ -8,7 +8,7 @@
 ## Writes levels.json, one line for each pair: name, distance (m), `shape` = pixels covered by one
 ## level and not by the other, `colour` = mean difference where both are (0 to 255), `weight` =
 ## the whole difference in pixels, `tone` = change of the mean colour. The worst pairs are saved
-## as pictures: near level, far level, difference.
+## as pictures, near level and far level; so are the twins that differ, after their paints.
 extends Node
 
 const HEIGHT := 3000.0
@@ -46,7 +46,7 @@ func _ready() -> void:
 	get_tree().paused = false
 	var pairs := _pairs_of(world, only)
 	_build_stand(world)
-	var twins := await _check_twins(world)
+	var twins := await _check_twins(world, out)
 	var largest := pairs.keys()
 	largest.sort_custom(
 		func(a: String, b: String) -> bool: return _size(pairs[a]) > _size(pairs[b])
@@ -252,7 +252,7 @@ func _save(row: Dictionary, path: String) -> void:
 
 
 ## Every different plain paint of the borders of a land beside its twin, on the mesh that wears it.
-func _check_twins(world: Node) -> Dictionary:
+func _check_twins(world: Node, out: String) -> Dictionary:
 	var seen: Dictionary[String, bool] = {}
 	var refused: Dictionary[String, int] = {}
 	var worst := {}
@@ -292,6 +292,9 @@ func _check_twins(world: Node) -> Dictionary:
 					shots.append(await _shoot(maxf(_reach([[node]]) * 2.5, 2.0)))
 				var found := difference(shots[0], shots[1])
 				if float(found["weight"]) > 1.0:
+					found["shots"] = shots
+					_save(found, "%s/twin_%02d.png" % [out, worst.size()])
+					found.erase("shots")
 					worst["%s (%s)" % [paint.resource_name, node.name]] = found
 	blend.free()
 	print(

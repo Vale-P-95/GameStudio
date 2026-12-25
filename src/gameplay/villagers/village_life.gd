@@ -168,9 +168,11 @@ func update_near(eye: Vector3) -> void:
 			_far[routine] = before.get(routine, FAR_BEAT * randf())
 
 
-## Each on its own frame, so the work never piles up.
+## Each on its own frame, so the work never piles up. Whoever is out of the picture waits.
 func _move_the_far(delta: float, wren: Node3D) -> void:
 	for routine in _far:
+		if not _is_in_view(routine.villager.global_position, INF):
+			continue
 		_far[routine] += delta
 		if _far[routine] < FAR_BEAT:
 			continue
