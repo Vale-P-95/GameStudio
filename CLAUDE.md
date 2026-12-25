@@ -107,6 +107,7 @@ Le regole che le sessioni condividono stanno in un solo posto, per non duplicarl
 - **[docs/REGOLE.md](docs/REGOLE.md)**: tutte le regole date da Valerio (merge, skill, coerenza, Higgsfield, qualità 3D, consumi). Ogni sessione lo legge prima di ogni compito.
 - **[docs/SKILLS.md](docs/SKILLS.md)**: quali skill usare per ogni disciplina. Le skill si **eseguono** (passi, modelli, script), non si leggono soltanto, e il riepilogo finale le elenca.
 
+- **[docs/TECNICHE.md](docs/TECNICHE.md)**: tutte le tecniche e gli strumenti trovati, provati, usati, inventati o scartati, con il perché. **Regola di Valerio (25/12/2026): chi trova, prova, usa, inventa o scarta una tecnica aggiorna questa pagina nella stessa PR.** Prima di provarne una, controlla nella tabella che non sia già stata scartata. Errori e correzioni vanno in [docs/ERRORI.md](docs/ERRORI.md).
 - **[docs/IDEAS.md](docs/IDEAS.md)**: registro delle idee e ispirazioni tratte da altri giochi (mai copiate), con destinatario, priorità e stato. Consultalo prima di lavorare sulla tua area e aggiorna lo stato con una PR.
 
 Prima di ogni compito leggi COORDINATION.md (§1 e §8) e DECISIONS.md. Chi aggiunge o rimuove una skill aggiorna `docs/SKILLS.md` nella stessa pull request.
