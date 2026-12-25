@@ -200,7 +200,18 @@ func _follow_clock(hour: float) -> void:
 		if night:
 			routine.go_home(not _is_hidden(routine))
 		else:
-			routine.come_out(_is_near(routine.villager.global_position))
+			routine.come_out(_is_seen_coming_out(routine))
+
+
+## True when Wren is close to the door, or can see it or the first place of the day from afar.
+func _is_seen_coming_out(routine: VillagerRoutine) -> bool:
+	var reach := float(_settings["visible_to"])
+	var door := routine.villager.global_position
+	return (
+		_is_near(door)
+		or _is_in_view(door, reach)
+		or _is_in_view(routine.to_global(routine.first_place()), reach)
+	)
 
 
 func _is_near(at: Vector3) -> bool:

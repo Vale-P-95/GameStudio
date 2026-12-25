@@ -35,6 +35,10 @@ const HEIGHT := 1.2
 ## Within this distance of the middle Wren is caught in the round.
 const CAUGHT_WITHIN := 18.0
 const SHOWN_WITHIN := 90.0
+const GLOW_ENERGY := 0.7
+## Seconds the gleams take to light or go out, and the true way to draw itself.
+const LIGHTING := 0.8
+const WAY_TIME := 1.6
 const LURE := "res://audio/sfx/sfx_false_lights_loop_01.wav"
 const REVEAL := "res://audio/sfx/sfx_turned_cloak_reveal_01.wav"
 const HEARD_WITHIN := 25.0
@@ -44,6 +48,10 @@ var state := State.ASLEEP
 var lights: Array[Node3D] = []
 var way: InkTrail
 
+var _glow := OmniLight3D.new()
+## How much of the gleams and of the true way shows, 0..1.
+var _lit := 0.0
+var _way_shown := 0.0
 var _station: Station
 var _angle := 0.0
 var _time := 0.0
@@ -74,6 +82,7 @@ static func create(ground: Callable) -> MarshLights:
 	marsh._station.used.connect(marsh.turn)
 	marsh.add_child(marsh._station)
 	marsh._show(State.ASLEEP)
+	marsh._shine(0.0)
 	return marsh
 
 
@@ -95,6 +104,7 @@ func _process(delta: float) -> void:
 ## One step, `hour` on the clock and `wren` possibly null.
 func advance(delta: float, wren: Node3D, hour: float) -> void:
 	_time += delta
+	_shine(delta)
 	if not FairyRing.is_dance_hour(hour):
 		if state != State.ASLEEP:
 			_show(State.ASLEEP)
@@ -130,12 +140,24 @@ func _drift(delta: float, wren: Node3D) -> void:
 		lights[i].position = Vector3(x, y + HEIGHT + 0.25 * sin(_time * 1.7 + i), z)
 
 
+func _is_luring() -> bool:
+	return state == State.LURING or state == State.TURNING
+
+
+## The gleams grow and go out, and the way draws itself, a little at each frame.
+func _shine(delta: float) -> void:
+	_lit = move_toward(_lit, 1.0 if _is_luring() else 0.0, delta / LIGHTING)
+	_glow.light_energy = GLOW_ENERGY * _lit
+	for i in lights.size():
+		lights[i].visible = _lit > 0.0
+		lights[i].scale = Vector3.ONE * maxf((1.0 - 0.15 * i) * _lit, 0.001)
+	_way_shown = move_toward(_way_shown, 1.0 if state == State.REVEALED else 0.0, delta / WAY_TIME)
+	way.unroll(_way_shown)
+
+
 func _show(next: State) -> void:
 	state = next
-	var luring := next == State.LURING or next == State.TURNING
-	for light in lights:
-		light.visible = luring
-	way.visible = next == State.REVEALED
+	var luring := _is_luring()
 	if luring != _lure.playing and _lure.is_inside_tree():
 		_lure.playing = luring
 	if next == State.REVEALED and _reveal.is_inside_tree():
@@ -161,19 +183,16 @@ func _add_lights() -> void:
 		var light := MeshInstance3D.new()
 		light.name = "Gleam%d" % (i + 1)
 		light.mesh = gleam
-		light.scale = Vector3.ONE * (1.0 - 0.15 * i)
 		light.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		light.visibility_range_end = SHOWN_WITHIN
 		add_child(light)
 		lights.append(light)
 	# One lamp for all, on the leading gleam: the look of many at the cost of one.
-	var glow := OmniLight3D.new()
-	glow.light_color = COLOUR
-	glow.light_energy = 0.7
-	glow.omni_range = 4.0
-	glow.distance_fade_enabled = true
-	glow.distance_fade_begin = 45.0
-	lights[0].add_child(glow)
+	_glow.light_color = COLOUR
+	_glow.omni_range = 4.0
+	_glow.distance_fade_enabled = true
+	_glow.distance_fade_begin = 45.0
+	lights[0].add_child(_glow)
 
 
 ## The lure comes from the leading gleam; the reveal from where the way starts.

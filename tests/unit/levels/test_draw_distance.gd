@@ -179,3 +179,10 @@ func test_every_scatter_shader_dissolves_far_away() -> void:
 	]:
 		var path := "res://assets/art/shaders/%s.gdshader" % shader
 		assert_str((load(path) as Shader).code).contains("far_shown(")
+
+
+## A line that skips the shadows stays in full sun inside a vault: orange wedges and specks.
+func test_the_line_of_the_stones_takes_the_shadows() -> void:
+	var line := load(LandDressing.OUTLINE_SHADER) as Shader
+	assert_str(line.code).not_contains("shadows_disabled;")
+	assert_str(line.code).contains("LIGHT_VERTEX")

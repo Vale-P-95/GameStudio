@@ -33,3 +33,33 @@ func test_layers_can_be_turned_off() -> void:
 	add_child(fire)
 	assert_int(fire.get_child_count()).is_equal(3)
 	assert_float(fire.level).is_between(0.72, 1.22)
+
+
+func test_flames_and_chimney_smoke_are_gone_before_they_stop_being_drawn() -> void:
+	var camera: Camera3D = auto_free(Camera3D.new())
+	add_child(camera)
+	camera.make_current()
+	var fire: HearthFire = auto_free(HearthFire.new())
+	fire.seen_from = 90.0
+	add_child(fire)
+	fire.set_process(false)
+	var smoke: ChimneySmoke = auto_free(ChimneySmoke.new())
+	add_child(smoke)
+	smoke.set_process(false)
+	var was := 1.0
+	for step in 200:
+		camera.global_position.z = step * 0.7
+		fire._process(0.0)
+		smoke._process(1.0)
+		var shown := fire._cards[0].scale.x
+		assert_float(was - shown).is_between(-0.0001, 0.12)
+		was = shown
+		if camera.global_position.z > 89.0:
+			assert_float(shown).is_less(0.01)
+	assert_float(smoke._shown).is_less(0.02)
+	assert_float(smoke._look.get_shader_parameter("density")).is_less(0.02)
+	camera.global_position.z = 20.0
+	fire._process(0.0)
+	smoke._process(1.0)
+	assert_float(fire._cards[0].scale.x).is_equal(1.0)
+	assert_float(smoke._look.get_shader_parameter("density")).is_equal(ChimneySmoke.DENSITY)

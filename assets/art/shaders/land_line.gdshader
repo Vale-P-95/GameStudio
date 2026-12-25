@@ -2,7 +2,9 @@
 // ink_outline.gdshader, but the line takes the light of the place (it never glows at night), sits
 // behind the piece (no net of lines in the joints of a wall) and thins out to nothing with distance.
 shader_type spatial;
-render_mode cull_front, shadows_disabled;
+// The line takes the shadows too: without them it stayed in full sun inside a vault or a joint and
+// showed as orange wedges and specks.
+render_mode cull_front;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
 #include "res://assets/art/shaders/gradual.gdshaderinc"
@@ -15,6 +17,9 @@ uniform float max_width : hint_range(0.0, 0.05) = 0.007;
 uniform vec2 fade_out = vec2(12.0, 30.0);
 // How far (m) the line is pushed back along the view ray.
 uniform float setback = 0.015;
+// How far (m) toward the eye the shadow is read: the hull lies behind the piece it surrounds and
+// would be shaded by it on a sunlit silhouette.
+uniform float shade_lift = 0.06;
 
 void vertex() {
 	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
@@ -38,6 +43,7 @@ void vertex() {
 }
 
 void fragment() {
+	LIGHT_VERTEX = VERTEX - normalize(VERTEX) * shade_lift;
 	ALBEDO = ink;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
