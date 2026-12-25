@@ -71,7 +71,11 @@ const SHORE_SOUND_REACH := 42.0
 ## Water deeper than this is too cold to swim in: after a moment she is back on the ice (m, s).
 const COLD_DEPTH := 0.9
 const COLD_SECONDS := 1.4
+## The loose plates of ice are no place to give her back to: there may be no way off them. Their
+## colliders carry this in the name.
+const LOOSE_ICE := "floe_ice_plate"
 
+var ground_memory: GroundMemory
 var objects: ObjectPlacer
 var _last_dry := Vector3.INF
 var _cold_time := 0.0
@@ -254,6 +258,29 @@ func _add_sounds() -> void:
 		add_child(spot)
 
 
+## At high quality the ground is painted once around the camera and read back (GroundMemory):
+## the same picture for less work at every pixel, which the camp seen from the bluff needs.
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	# The first call comes before the terrain is built: wait for the end of _ready.
+	_remember_ground.call_deferred(high)
+
+
+func _remember_ground(high: bool) -> void:
+	if not high:
+		if ground_memory != null:
+			ground_memory.forget()
+		return
+	if ground_memory == null:
+		ground_memory = GroundMemory.new()
+		ground_memory.name = "GroundMemory"
+		# After a jump of the camera the whole memory is painted again: a few tiles a frame
+		# take longer but keep every frame in time, and meanwhile the ground draws itself.
+		ground_memory.tiles_per_frame = 4
+		add_child(ground_memory)
+	ground_memory.keep(terrain)
+
+
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if player == null or terrain == null:
@@ -262,7 +289,8 @@ func _physics_process(delta: float) -> void:
 	if is_indoors() or at.y > layout.water_level() - COLD_DEPTH:
 		_cold_time = 0.0
 		if not is_indoors() and at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
-			_last_dry = at
+			if not _on_loose_ice(at):
+				_last_dry = at
 		return
 	# The edge of the ice is too high to climb from the water, and the sea is deadly cold.
 	_cold_time += delta
@@ -270,3 +298,12 @@ func _physics_process(delta: float) -> void:
 		_cold_time = 0.0
 		player.global_position = _last_dry
 		player.set("velocity", Vector3.ZERO)
+
+
+## True if the ground under `at` is one of the loose plates.
+func _on_loose_ice(at: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(
+		at + Vector3.UP * 0.5, at + Vector3.DOWN * 0.5, LAYER_WORLD
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return not hit.is_empty() and String((hit["collider"] as Node).name).begins_with(LOOSE_ICE)

@@ -3,7 +3,7 @@
 Usage: python link_weapon_materials.py   (from the repository root, after Godot has imported the
 GLBs once; import again afterwards)
 
-Every `M_<name>` slot of the GLBs in parts/, regional/ and props/binder_kit/ becomes
+Every `M_<name>` slot of the GLBs in parts/, regional/ and props/binder_kit/ and props/containers/ becomes
 src/resources/weapons/surfaces/<name>.tres, a ShaderMaterial over weapon_part.gdshader and the
 shared surfaces. Colours here are sRGB, as a painter picks them. Edit this table, not the .tres."""
 
@@ -16,7 +16,7 @@ import struct
 SURFACES = "assets/art/3d/weapons/surfaces/srf_%s_%s.webp"
 MATERIALS = "src/resources/weapons/surfaces"
 SHADER = "assets/art/shaders/weapon_part.gdshader"
-PARTS = ("assets/art/3d/weapons/parts/*.glb", "assets/art/3d/weapons/regional/*.glb", "assets/art/3d/props/binder_kit/*.glb")
+PARTS = ("assets/art/3d/weapons/parts/*.glb", "assets/art/3d/weapons/regional/*.glb", "assets/art/3d/props/binder_kit/*.glb", "assets/art/3d/props/containers/*.glb")
 
 # name: (surface, tiles per metre (across, along), colour, light, dark, roughness, metallic, extras)
 STEEL = {"wear": 0.55, "worn_colour": "f0f1ef", "worn_roughness": 0.22, "grime": 0.5, "contrast": 1.3}
@@ -148,7 +148,7 @@ TABLE = {
 
 
 # Slots that need real transparency use a plain material: base colour, alpha, roughness.
-CLEAR = {"glass": ("c9d3b0", 0.30, 0.06)}
+CLEAR = {"glass": ("c9d3b0", 0.30, 0.06), "clearice": ("a9d6ee", 0.42, 0.08)}
 
 
 def colour(text):

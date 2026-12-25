@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/srf_rust_detail.webp-13b0b6f6deae25acf13a8985
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

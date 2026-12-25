@@ -1598,12 +1598,6 @@ msgstr "Bandage"
 msgid "Barbed bolts"
 msgstr "Barbed bolts"
 
-msgid "Honey"
-msgstr "Honey"
-
-msgid "Dried meat and fish"
-msgstr "Dried meat and fish"
-
 msgid "Beeswax"
 msgstr "Beeswax"
 
@@ -2620,3 +2614,198 @@ msgstr "Loose the sail [{key}]"
 
 msgid "UI.TRAVEL.REFUGE.sledge_house"
 msgstr "The sledge house"
+
+msgid "Terrible. Kills those who enter the forest."
+msgstr "Terrible. Kills those who enter the forest."
+
+msgid "Set there to keep the trees and to frighten people. He watches without rest."
+msgstr "Set there to keep the trees and to frighten people. He watches without rest."
+
+msgid "It is felling a great cedar that calls him. Not walking. Cutting."
+msgstr "It is felling a great cedar that calls him. Not walking. Cutting."
+
+msgid "Seven splendours wrap him like armour. He lives with his seven sons."
+msgstr "Seven splendours wrap him like armour. He lives with his seven sons."
+
+msgid "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+msgstr "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+
+msgid "Devours."
+msgstr "Devours."
+
+msgid "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly."
+msgstr "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly."
+
+msgid "He walks upright on donkey hooves turned backward."
+msgstr "He walks upright on donkey hooves turned backward."
+
+msgid "Bullets bounce off his fur. His navel is his only weakness."
+msgstr "Bullets bounce off his fur. His navel is his only weakness."
+
+msgid "He bends palm trees to eat their fruit."
+msgstr "He bends palm trees to eat their fruit."
+
+msgid "Strikes from above."
+msgstr "Strikes from above."
+
+msgid "Tall, thin and hairy, with very long legs and hooked feet."
+msgstr "Tall, thin and hairy, with very long legs and hooked feet."
+
+msgid "He sits on high branches and lets his legs hang down."
+msgstr "He sits on high branches and lets his legs hang down."
+
+msgid "He snatches hunters passing below."
+msgstr "He snatches hunters passing below."
+
+msgid "He prefers a hunter who walks alone."
+msgstr "He prefers a hunter who walks alone."
+
+msgid "Bellow"
+msgstr "Bellow"
+
+msgid "A roar that staggers what is near and sends small creatures running."
+msgstr "A roar that staggers what is near and sends small creatures running."
+
+msgid "Leather wrap"
+msgstr "Leather wrap"
+
+msgid "Glue and rope"
+msgstr "Glue and rope"
+
+msgid "Bundle of reeds"
+msgstr "Bundle of reeds"
+
+msgid "Honey"
+msgstr "Honey"
+
+msgid "Dried meat and fish"
+msgstr "Dried meat and fish"
+
+msgid "UI.MENU.LOAD"
+msgstr "Load"
+
+msgid "UI.MENU.OPTIONS"
+msgstr "Options"
+
+msgid "UI.MENU.CREDITS"
+msgstr "Credits"
+
+msgid "UI.OPTIONS.TITLE"
+msgstr "Options"
+
+msgid "UI.OPTIONS.GAME"
+msgstr "Game"
+
+msgid "UI.OPTIONS.VIDEO"
+msgstr "Video"
+
+msgid "UI.OPTIONS.AUDIO"
+msgstr "Audio"
+
+msgid "UI.OPTIONS.CONTROLS"
+msgstr "Controls"
+
+msgid "UI.OPTIONS.ACCESS"
+msgstr "Accessibility"
+
+msgid "UI.OPTIONS.BACK"
+msgstr "Back"
+
+msgid "UI.OPTIONS.LANGUAGE"
+msgstr "Language"
+
+msgid "UI.OPTIONS.COMFORT"
+msgstr "Comfort"
+
+msgid "UI.FOOTER.TAB"
+msgstr "change tab"
+
+msgid "UI.PRESETS.SHORT_SIGHT"
+msgstr "Easier on the eyes"
+
+msgid "UI.PRESETS.SHORT_HEARING"
+msgstr "Sounds written on screen"
+
+msgid "UI.PRESETS.SHORT_MOTION"
+msgstr "Less motion"
+
+msgid "UI.CONTROLS.CAMERA"
+msgstr "Camera"
+
+msgid "UI.CONTROLS.KEYS"
+msgstr "Buttons"
+
+msgid "UI.CONTROLS.MOUSE_SPEED"
+msgstr "Mouse sensitivity"
+
+msgid "UI.CONTROLS.STICK_SPEED"
+msgstr "Stick sensitivity"
+
+msgid "UI.CONTROLS.INVERT_X"
+msgstr "Invert horizontal"
+
+msgid "UI.CONTROLS.INVERT_Y"
+msgstr "Invert vertical"
+
+msgid "UI.CONTROLS.TAKEN"
+msgstr "That input is taken: give this action one first."
+
+msgid "UI.PAUSE.LOAD"
+msgstr "Return to the last reading"
+
+msgid "UI.CONFIRM.YES"
+msgstr "Yes"
+
+msgid "UI.CONFIRM.NO"
+msgstr "No"
+
+msgid "UI.CONFIRM.OVERWRITE"
+msgstr "Overwrite this bookmark? The game in it will be lost."
+
+msgid "UI.CONFIRM.DELETE"
+msgstr "Delete this bookmark? It cannot be recovered."
+
+msgid "UI.CONFIRM.LOAD"
+msgstr "Return to the last reading? What happened since will be lost."
+
+msgid "UI.CONFIRM.MENU"
+msgstr "Return to the main menu? What happened since the last reading will be lost."
+
+msgid "UI.CONFIRM.QUIT"
+msgstr "Quit the game? What happened since the last reading will be lost."
+
+msgid "UI.SLOTS.LOAD"
+msgstr "Load"
+
+msgid "UI.SLOTS.NEW"
+msgstr "New game"
+
+msgid "UI.SLOTS.NAME"
+msgstr "Bookmark {number}"
+
+msgid "UI.SLOTS.EMPTY"
+msgstr "empty"
+
+msgid "UI.SLOTS.BROKEN"
+msgstr "damaged save"
+
+msgid "UI.SLOTS.PAGES"
+msgstr "pages: {count}"
+
+msgid "UI.SLOTS.DELETE"
+msgstr "Delete"
+
+msgid "UI.CREDITS.GAME"
+msgstr "A game by"
+
+msgid "UI.CREDITS.ENGINE"
+msgstr "Engine"
+
+msgid "UI.CREDITS.ADDONS"
+msgstr "Components"
+
+msgid "UI.CREDITS.FONTS"
+msgstr "Fonts"
+
+msgid "UI.KEY.ENTER"
+msgstr "Enter"

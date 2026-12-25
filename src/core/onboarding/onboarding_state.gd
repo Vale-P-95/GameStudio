@@ -9,6 +9,8 @@ signal first_parry
 ## A creature beat Wren for the first time.
 signal first_defeat
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
+
 ## True once Wren has parried: the slower first tell is over.
 var first_parry_done := false
 ## True once a creature has beaten Wren: the flight on the first defeat is spent.
@@ -41,5 +43,5 @@ func save_state() -> Dictionary:
 
 ## Save provider.
 func load_state(state: Dictionary) -> void:
-	first_parry_done = bool(state.get("first_parry", false))
-	first_defeat_done = bool(state.get("first_defeat", false))
+	first_parry_done = SaveRead.as_bool(state.get("first_parry"))
+	first_defeat_done = SaveRead.as_bool(state.get("first_defeat"))

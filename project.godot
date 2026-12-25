@@ -12,8 +12,8 @@ config_version=5
 
 config/name="The Last Word of the Bestiary"
 config/description="Fantasy RPG open world 3D con creature da mitologie e folklore."
-config/features=PackedStringArray("4.7", "Forward Plus")
 run/main_scene="res://src/ui/menu/main_menu.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
@@ -23,14 +23,18 @@ Events="*res://src/core/events.gd"
 GameSession="*res://src/core/game_session.gd"
 PipelineWarmup="*res://src/vfx/pipeline_warmup.gd"
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
-
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
+
+[filesystem]
+
+import/blender/enabled=false
 
 [gui]
 
@@ -38,7 +42,6 @@ theme/custom="res://assets/ui/theme.tres"
 
 [input]
 
-; The engine gives menus no gamepad button to choose or go back: add A and B.
 ui_accept={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194309,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
@@ -148,13 +151,15 @@ lock_on={
 ]
 }
 lock_target_prev={
-"deadzone": 0.2,
+"deadzone": 0.6,
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":4,"canceled":false,"pressed":false,"double_click":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":2,"axis_value":-1.0,"script":null)
 ]
 }
 lock_target_next={
-"deadzone": 0.2,
+"deadzone": 0.6,
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":5,"canceled":false,"pressed":false,"double_click":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":2,"axis_value":1.0,"script":null)
 ]
 }
 passage={
@@ -207,7 +212,7 @@ sling_ammo={
 switch_weapon={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
-, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":11,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":7,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
 weapon_toggle={
@@ -218,7 +223,7 @@ weapon_toggle={
 tool_1={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":49,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
-, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":13,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":11,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
 tool_2={
@@ -236,38 +241,20 @@ tool_3={
 tool_4={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":52,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":13,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
 bow={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":71,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":15,"pressure":0.0,"pressed":false,"script":null)
 ]
 }
 
 [internationalization]
 
 locale/translations=PackedStringArray("res://locale/en.po", "res://locale/it.po")
-locale/translations_pot_files=PackedStringArray("res://design/narrative/dialogue/vertical_slice.dialogue", "res://design/narrative/dialogue/act2_eight_vales.dialogue", "res://design/narrative/dialogue/act2_hollow_plains.dialogue", "res://design/narrative/dialogue/act2_cedar_deep.dialogue", "res://design/narrative/dialogue/act3_narrows_floe.dialogue", "res://design/narrative/dialogue/act3_scrivenhold_ending.dialogue", "res://design/narrative/dialogue/act3_pulpwater_stillmere.dialogue")
-
-[shader_globals]
-
-sun_glint={
-"type": "vec4",
-"value": Vector4(0.4, 0.7, 0.5, 1)
-}
-street_drying={
-"type": "float",
-"value": 0.0
-}
-
-wind_field={
-"type": "vec4",
-"value": Vector4(0.94, 0.33, 1, 0)
-}
-water_time={
-"type": "float",
-"value": 0.0
-}
+locale/translations_pot_files=PackedStringArray("res://design/narrative/dialogue/vertical_slice.dialogue", "res://design/narrative/dialogue/act2_eight_vales.dialogue", "res://design/narrative/dialogue/act2_hollow_plains.dialogue", "res://design/narrative/dialogue/act2_cedar_deep.dialogue", "res://design/narrative/dialogue/act3_narrows_floe.dialogue", "res://design/narrative/dialogue/act3_scrivenhold_ending.dialogue", "res://design/narrative/dialogue/act3_pulpwater_stillmere.dialogue", "res://src/levels/stillmere/dialogue/stillmere_hearth.dialogue", "res://src/data/dialogue/vertical_slice.dialogue", "res://src/data/dialogue/act2_cedar_deep.dialogue")
 
 [layer_names]
 
@@ -281,13 +268,28 @@ water_time={
 
 [physics]
 
-common/physics_interpolation=true
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
 limits/global_shader_variables/buffer_size=1048576
 
-[filesystem]
+[shader_globals]
 
-import/blender/enabled=false
+sun_glint={
+"type": "vec4",
+"value": Vector4(0.4, 0.7, 0.5, 1)
+}
+street_drying={
+"type": "float",
+"value": 0.0
+}
+wind_field={
+"type": "vec4",
+"value": Vector4(0.94, 0.33, 1, 0)
+}
+water_time={
+"type": "float",
+"value": 0.0
+}
