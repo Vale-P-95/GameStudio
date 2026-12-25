@@ -63,6 +63,22 @@ NEW = {
     "fence_twisted": (2.1, 1.4, 0.5, False, True, 110),
     "wall_logs": (2.1, 1.2, 0.8, False, True, 110),
     "wall_stone_moss": (2.1, 0.9, 0.8, False, True, 110),
+    # terzo giro: passerella e moduli di parete (tavole estensione 3, 4 e 5, dettagli 5)
+    "rope_bridge": (9.2, 5.6, 2.4, False, False, 220),
+    "wall_planks": (2.0, 2.0, 0.8, False, True, 90),
+    "wall_door": (2.0, 2.6, 1.9, False, True, 90),
+    "wall_window": (2.0, 2.1, 0.6, False, True, 90),
+    "roof_leanto": (2.2, 2.8, 1.5, False, True, 90),
+    "palisade": (2.0, 1.6, 0.6, False, True, 90),
+}
+
+# Pezzi bassi e minuti: l'ombra non si vede quasi e costa un disegno a testa (misura sul PC del 24/12).
+NO_SHADOW_UNDER = 0.8
+
+# File di moduli a passo 2 m: nome del posto -> pezzi per modulo (la tettoia sta sopra il suo muro).
+ROWS = {
+    "shed_row": [("wall_window", "roof_leanto"), ("wall_planks", "roof_leanto"), ("wall_door",)],
+    "palisade_row": [("palisade",), ("palisade",), ("palisade",)],
 }
 
 # Sentieri stretti fra i nuclei; l'ultimo scende agli apicoltori del thread gemello.
@@ -151,6 +167,9 @@ THINGS = [
     ("fence_twisted", (-199.0, 438.0), -40, 0.6),
     ("wall_stone_moss", (-210.0, 477.0), 70, 0.6),
     ("wall_stone_moss", (-172.0, 473.0), -55, 0.6),
+    # ricovero di assi e palizzata al campo dei carbonai (lontano dall'erbolaria, che e' al limite)
+    ("shed_row", (-212.0, 410.0), 0, 0.7),
+    ("palisade_row", (-228.0, 434.0), 60, 0.8),
     # flora
     ("skunk_cabbage", (-184.0, 461.0), 0, 0.5),
     ("skunk_cabbage", (-192.0, 459.0), 120, 0.6),
@@ -203,7 +222,7 @@ def main():
     kinds = {}
     for name, (w, tall, d, building, collide, far) in NEW.items():
         kind = {"kit": "forest_" + name, "shape": "", "size": [w, tall, d], "collide": "kit" if collide else "none",
-                "visible_to": far, "shadow": True}
+                "visible_to": far, "shadow": building or tall > NO_SHADOW_UNDER}
         if building:
             kind["building"] = True
         else:
@@ -220,12 +239,12 @@ def main():
         if name == "cascade":
             pool = next(o for o in objects if o["k"] == "forest_spring_pool")
             cx, cz = pool["x"], pool["z"] - 6.0
-            objects.append({"k": k, "x": cx, "y": round(pool["y"] - 0.35, 2), "z": round(cz, 2), "yaw": 0, "zone": "west"})
+            objects.append({"k": k, "x": cx, "y": round(pool["y"] - 0.1, 2), "z": round(cz, 2), "yaw": 0, "zone": "west"})
             taken.append((cx, cz, 3.6))
             trodden.append([cx, round(cz, 1), 5.0])
             report.append((name, cx, round(cz, 1), pool["y"], 0.0))
             continue
-        w, _, d = (kinds.get(k) or old[k])["size"]
+        w, _, d = (2.0 * len(ROWS[name]), 0, 1.5) if name in ROWS else (kinds.get(k) or old[k])["size"]
         r = 0.42 * math.hypot(w, d)
         best = None
         for step in range(700):
@@ -246,10 +265,29 @@ def main():
         _, x, z, ys, span = best
         # Gli edifici stanno a meta' pendio (il pavimento ha zoccolo e rampa), il resto appoggia in basso.
         y = (min(ys) + max(ys)) / 2 if name in ("collier_hut", "herb_house", "whet_shop", "resin_shop", "herb_shop") else float(np.percentile(ys, 25))
-        objects.append({"k": k, "x": round(x, 2), "z": round(z, 2), "y": round(y, 2), "yaw": yaw, "zone": "west"})
+        if name in ROWS:
+            turn = math.radians(yaw)
+            for i, pieces in enumerate(ROWS[name]):
+                off = 2.0 * (i - (len(ROWS[name]) - 1) / 2)
+                objects += [{"k": "forest_" + piece, "x": round(x + off * math.cos(turn), 2),
+                             "z": round(z - off * math.sin(turn), 2), "y": round(y, 2), "yaw": yaw, "zone": "west"}
+                            for piece in pieces]
+        else:
+            objects.append({"k": k, "x": round(x, 2), "z": round(z, 2), "y": round(y, 2), "yaw": yaw, "zone": "west"})
         taken.append((x, z, r))
         trodden.append([round(x, 1), round(z, 1), round(r + 0.8, 1)])
         report.append((name, round(x, 1), round(z, 1), round(y, 2), round(span, 2)))
+
+    # La passerella parte dalla piattaforma (x +5,78 e z +0,7 nel suo riferimento) e arriva a un secondo cedro.
+    deck = next(o for o in objects if o["k"] == "forest_tree_platform")
+    turn = math.radians(deck["yaw"])
+    along = lambda x, z: (round(deck["x"] + x * math.cos(turn) + z * math.sin(turn), 2),
+                          round(deck["z"] - x * math.sin(turn) + z * math.cos(turn), 2))
+    bx, bz = along(5.78, 0.7)
+    objects.append({"k": "forest_rope_bridge", "x": bx, "y": deck["y"], "z": bz, "yaw": deck["yaw"], "zone": "west"})
+    ex, ez = along(10.28, 0.7)
+    mast = {"k": "forest_resin_trunk", "x": ex, "y": round(height(h, ex, ez), 2), "z": ez, "yaw": 0, "zone": "west"}
+    trodden += [[bx, bz, 4.0], [ex, ez, 3.0]]
 
     # Il guscio inciso della resina avvolge il piede di un cedro vivo: l'albero sta nello stesso punto.
     kinds["forest_resin_trunk"] = {
@@ -258,6 +296,7 @@ def main():
         "shape": "", "size": [1.9, 34, 1.9], "collide": "trunk", "visible_to": 1100, "shadow": True,
     }
     objects += [dict(o, k="forest_resin_trunk") for o in objects if o["k"] in ("forest_resin_cedar", "forest_tree_platform")]
+    objects.append(mast)
 
     at = {o["k"]: o for o in objects}
     pool, kiln = at["forest_spring_pool"], at["forest_charcoal_kiln"]
@@ -279,8 +318,7 @@ def main():
               for n in ("whet_shop", "resin_shop", "herb_shop")],
             [at["forest_tree_platform"]["x"], at["forest_tree_platform"]["z"] + 2.4, 5.6, "#FFB45A", 2.0, 9.0],
             [kiln["x"] - 4.0, kiln["z"] + 6.0, 2.6, "#FF9A45", 1.4, 11.0],
-            [pool["x"] - 3.0, pool["z"] + 3.0, 2.4, "#FFC070", 1.2, 9.0],
-            *[[o["x"], o["z"], 1.6, "#FFB45A", 1.6, 6.0]
+            *[[o["x"], o["z"], 1.6, "#FFB45A", 1.6, 6.0 if o["k"] == "forest_lantern_post" else 4.5]
               for o in objects if o["k"] in ("forest_lantern_post", "forest_herb_lamp")],
         ],
         "pois": [{"id": "C12a", "name": "Herbalist's Spring", "zone": "West Cedars", "phase": "L", "kind": "rest",

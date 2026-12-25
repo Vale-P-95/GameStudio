@@ -201,7 +201,7 @@
   "keep_road": {
    "kind": "road",
    "slice": false,
-   "length_m": 500,
+   "length_m": 492,
    "pts": [
     [
      395,
@@ -220,8 +220,8 @@
      -380
     ],
     [
-     430,
-     -430
+     428,
+     -421
     ]
    ]
   },
@@ -394,15 +394,15 @@
   "punt_lane": {
    "kind": "punt",
    "slice": true,
-   "length_m": 314,
+   "length_m": 317,
    "pts": [
     [
      -180,
      76
     ],
     [
-     -160,
-     90
+     -167,
+     92
     ],
     [
      -110,

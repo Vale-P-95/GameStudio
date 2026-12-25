@@ -30,6 +30,16 @@ func _ready() -> void:
 	_sight.grab_focus.call_deferred()
 
 
+## B or Esc leaves a screen opened over the game or the book, changing
+## nothing. At the first launch a choice is still asked for.
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	get_viewport().set_input_as_handled()
+	if _was_paused:
+		_close()
+
+
 ## Saves the switches as they are and closes.
 func confirm() -> void:
 	presets.sight = _sight.button_pressed
@@ -49,49 +59,31 @@ func keep_default() -> void:
 func _finish() -> void:
 	presets.apply(settings)
 	presets.save()
+	_close()
+
+
+func _close() -> void:
 	get_tree().paused = _was_paused
 	closed.emit()
 	queue_free()
 
 
 func _build() -> void:
-	var shade := ColorRect.new()
-	shade.color = Color(UiPalette.PAPER, 0.96)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	var centre := CenterContainer.new()
-	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(centre)
-	var column := VBoxContainer.new()
-	column.custom_minimum_size.x = 560
-	column.add_theme_constant_override("separation", 14)
-	centre.add_child(column)
-	var title := Label.new()
-	title.text = "UI.PRESETS.TITLE"
-	title.add_theme_font_size_override("font_size", 32)
-	title.add_theme_color_override("font_color", UiPalette.SEPIA)
-	column.add_child(title)
-	var note := Label.new()
-	note.text = "UI.PRESETS.NOTE"
+	var column := MenuSheet.build(self, Color(0, 0, 0, 0.9), "UI.PRESETS.TITLE", 1200)
+	var note := MenuStyle.label("UI.PRESETS.NOTE", 28, MenuStyle.CREAM_SOFT)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.add_theme_color_override("font_color", UiPalette.GRAPHITE)
 	column.add_child(note)
+	column.add_child(MenuSheet.spacer(20))
 	_sight = _switch(column, "UI.PRESETS.SIGHT", presets.sight)
 	_hearing = _switch(column, "UI.PRESETS.HEARING", presets.hearing)
 	_motion = _switch(column, "UI.PRESETS.MOTION", presets.motion)
+	column.add_child(MenuSheet.spacer(30))
 	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 16)
+	buttons.add_theme_constant_override("separation", roundi(UiKit.px(32)))
 	column.add_child(buttons)
-	var start := Button.new()
-	start.text = "UI.PRESETS.START"
-	start.pressed.connect(confirm)
-	UiSounds.click(start)
-	buttons.add_child(start)
-	var keep := Button.new()
-	keep.text = "UI.PRESETS.KEEP_DEFAULT"
-	keep.pressed.connect(keep_default)
-	UiSounds.click(keep)
-	buttons.add_child(keep)
+	MenuSheet.button(buttons, "UI.PRESETS.START", confirm)
+	MenuSheet.button(buttons, "UI.PRESETS.KEEP_DEFAULT", keep_default)
+	MenuSheet.reveal(column)
 
 
 func _switch(parent: Container, key: String, on: bool) -> CheckButton:
@@ -99,7 +91,6 @@ func _switch(parent: Container, key: String, on: bool) -> CheckButton:
 	button.text = key
 	button.button_pressed = on
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.add_theme_color_override("font_color", UiPalette.SEPIA)
-	button.add_theme_color_override("font_pressed_color", UiPalette.LIVING_INK)
+	button.add_theme_font_size_override("font_size", roundi(UiKit.px(32)))
 	parent.add_child(button)
 	return button

@@ -46,6 +46,24 @@ const ALDER := {
 	"lod_ends": [32.0, 90.0],
 	"visible_to": 560.0,
 }
+## Goods whose kit has no collision mesh: a box as large as the model stops Wren.
+const BOXED: Array[String] = ["marsh_backpack", "marsh_pantry"]
+## Flat or leafy pieces Wren walks over, whatever the data ask.
+const WALKED_OVER: Array[String] = [
+	"marsh_loosestrife",
+	"marsh_rugs",
+	"marsh_moss_mound",
+	"marsh_kit_mudshoes",
+	"marsh_fever_reeds_a",
+	"marsh_fever_reeds_b",
+	"marsh_tuft_cattail",
+	"marsh_tuft_cottongrass",
+	"marsh_tuft_iris",
+	"marsh_tuft_marigold",
+]
+## Solid stem of those alders at scale 1, in metres.
+const ALDER_TRUNK_RADIUS := 0.4
+const ALDER_TRUNK_HEIGHT := 4.0
 ## Distance in metres at which each level of detail takes over.
 const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 ## Metres around a module, and around a house or a tower, where no plant grows.
@@ -395,7 +413,11 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			leaf.rotation_degrees.y = float(door["yaw"])
 			leaf.scale = scale
 			body.add_child(leaf)
-	var solid := _instance(piece, "_collision") if bool(entry["solid"]) else null
+	var stops: bool = bool(entry["solid"]) and not WALKED_OVER.has(piece)
+	if stops and BOXED.has(piece):
+		_add_box(body)
+		stops = false
+	var solid := _instance(piece, "_collision") if stops else null
 	if solid != null:
 		# The "-colonly" suffix makes the importer turn the mesh into a ready collision shape.
 		for node in solid.find_children("*", "CollisionShape3D", true, false):
@@ -417,6 +439,23 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 	return body
 
 
+## One box around the meshes already under `body`.
+static func _add_box(body: StaticBody3D) -> void:
+	var around := AABB()
+	for node in body.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		var part := _local_to(mesh, body) * mesh.mesh.get_aabb()
+		around = part if around.size == Vector3.ZERO else around.merge(part)
+	if around.size == Vector3.ZERO:
+		return
+	var box := BoxShape3D.new()
+	box.size = around.size
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	shape.position = around.get_center()
+	body.add_child(shape)
+
+
 ## An alder of the marsh in place of the round crown of the kit, picked by where it stands.
 static func _build_alder(entry: Dictionary) -> Node3D:
 	var foot := Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
@@ -427,7 +466,24 @@ static func _build_alder(entry: Dictionary) -> Node3D:
 	spec["scale"] = grow
 	var tree := TreeLibrary.build(spec, Transform3D(turn, foot), variant)
 	tree.name = ALDER_PIECE
+	if bool(entry.get("solid", false)):
+		tree.add_child(_alder_trunk())
 	return tree
+
+
+## Solid stem of a hand-placed alder, in the tree's own frame: the tree carries the scale.
+static func _alder_trunk() -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = "Trunk"
+	body.collision_layer = StillmereWorld.LAYER_WORLD
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = ALDER_TRUNK_RADIUS
+	cylinder.height = ALDER_TRUNK_HEIGHT
+	var shape := CollisionShape3D.new()
+	shape.shape = cylinder
+	shape.position = Vector3.UP * ALDER_TRUNK_HEIGHT * 0.5
+	body.add_child(shape)
+	return body
 
 
 static func _instance(piece: String, suffix: String) -> Node3D:

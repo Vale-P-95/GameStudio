@@ -195,6 +195,9 @@ static func _add_combat(holder: Node3D, world: Node) -> void:
 	# The stain is an extra pass over a creature's own mesh: same mesh, same pipeline.
 	var stain := ShaderMaterial.new()
 	stain.shader = CreatureMark.STAIN_SHADER
+	# Bodies with pose memory wear the variant that swings with them.
+	var living_stain := ShaderMaterial.new()
+	living_stain.shader = CreatureMark.STAIN_LIVING_SHADER
 	var stained := {}
 	for node in world.find_children("*", "MeshInstance3D", true, false):
 		var body := node as MeshInstance3D
@@ -202,7 +205,7 @@ static func _add_combat(holder: Node3D, world: Node) -> void:
 			continue
 		stained[body.mesh] = true
 		var copy := _add_mesh(holder, "Stain%d" % stained.size(), body.mesh, null)
-		copy.material_overlay = stain
+		copy.material_overlay = living_stain if LivingMesh.is_mapped(body.mesh) else stain
 
 	var bursts := 0
 	for node in world.find_children("*", "", true, false):

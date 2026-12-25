@@ -103,8 +103,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		var motion: InputEventMouseMotion = event
 		if not _locked():
 			var scale := lerpf(1.0, aim_sensitivity, aim_blend)
-			yaw -= motion.screen_relative.x * mouse_sensitivity * scale
-			pitch -= motion.screen_relative.y * mouse_sensitivity * scale
+			var settings := GameSession.camera
+			var turn := look_delta(
+				motion.screen_relative,
+				mouse_sensitivity * scale,
+				settings.mouse_sensitivity,
+				settings
+			)
+			yaw -= turn.x
+			pitch -= turn.y
 	elif event.is_action_pressed("pause"):
 		var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if captured else Input.MOUSE_MODE_CAPTURED
@@ -132,8 +139,12 @@ func _process(delta: float) -> void:
 		var scale := lerpf(1.0, aim_sensitivity, aim_blend)
 		if aiming and stick != Vector2.ZERO and aim_pull() != null:
 			scale *= 1.0 - aim_pull_slowdown * GameSession.accessibility.aim_assist
-		yaw -= stick.x * stick_sensitivity * scale * delta
-		pitch -= stick.y * stick_sensitivity * scale * delta
+		var settings := GameSession.camera
+		var turn := look_delta(
+			stick, stick_sensitivity * scale * delta, settings.stick_sensitivity, settings
+		)
+		yaw -= turn.x
+		pitch -= turn.y
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
 	pcam.set_third_person_rotation(Vector3(pitch, yaw, 0.0))
 	_focus_left = maxf(_focus_left - delta, 0.0)
@@ -217,6 +228,15 @@ func snap() -> void:
 ## The shoulder offset turned to face where the camera looks.
 static func shoulder_offset(shoulder: Vector3, view_yaw: float) -> Vector3:
 	return shoulder.rotated(Vector3.UP, view_yaw)
+
+
+## Turn asked by `raw` input at `speed`, with the player's sensitivity and
+## inversion (x = yaw, y = pitch).
+static func look_delta(
+	raw: Vector2, speed: float, multiplier: float, settings: CameraSettings
+) -> Vector2:
+	var flip := Vector2(-1.0 if settings.invert_x else 1.0, -1.0 if settings.invert_y else 1.0)
+	return raw * flip * speed * multiplier
 
 
 ## The target the gamepad's light aim help leans toward, or null: only with the

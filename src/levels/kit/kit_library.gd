@@ -18,6 +18,8 @@ const LANDS := {
 ## Pieces with these first words wear the atlas of their own land.
 const ATLAS_LANDS := {"forest": "cedar_deep", "mountain": "eight_vales"}
 const SOLID_MATERIAL := "M_HP_HouseKit"
+## The textured stone of Cedar Deep's great rocks, inked like the timber.
+const ROCK_MATERIAL := "M_CD_Rock"
 const SURFACE_PREFIX := "M_surface_"
 ## Faces of running water in a piece (the cascade of the spring): the river water of the game.
 const WATER_MATERIAL := "M_cedar_water"
@@ -228,7 +230,10 @@ static func _is_solid(name: String) -> bool:
 static func _add_outline(target: Mesh) -> void:
 	for i in target.get_surface_count():
 		var material := target.surface_get_material(i)
-		if material != null and _is_solid(material.resource_name):
+		if (
+			material != null
+			and (material.resource_name == ROCK_MATERIAL or _is_solid(material.resource_name))
+		):
 			target.surface_set_material(i, KitSurface.inked(material, LandDressing.ink_material()))
 
 

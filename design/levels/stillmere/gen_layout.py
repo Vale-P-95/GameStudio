@@ -44,14 +44,14 @@ PATHS = {
     "shore_road": dict(kind="road", slice=True, pts=[(-215, 118), (-150, 175), (-60, 215), (40, 230), (110, 207), (150, 190), (230, 172), (320, 118), (395, 58)]),
     "ford_road": dict(kind="road", slice=True, pts=[(40, 228), (38, 290), (25, 340)]),
     "drove_road": dict(kind="road", slice=False, pts=[(25, 345), (80, 420), (150, 520), (230, 600)]),
-    "keep_road": dict(kind="road", slice=False, pts=[(395, 58), (440, -40), (455, -200), (440, -380), (430, -430)]),
+    "keep_road": dict(kind="road", slice=False, pts=[(395, 58), (440, -40), (455, -200), (440, -380), (428, -421)]),
     "woods_path": dict(kind="trail", slice=True, pts=[(-235, 105), (-265, 150), (-310, 205), (-355, 258), (-410, 308)]),
     "deer_trail": dict(kind="tracking", slice=True, pts=[(-410, 312), (-385, 360), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 352)]),
     "cutwoods_boardwalk": dict(kind="boardwalk", slice=True, pts=[(-250, 32), (-295, 5), (-335, -35), (-370, -80), (-395, -125), (-410, -150)]),
     "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (146, 176), (155, 164), (166, 153), (166, 143)]),
     "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 72)]),
     "mill_creek_path": dict(kind="trail", slice=False, pts=[(-410, -150), (-470, -230), (-520, -300), (-545, -335)]),
-    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-160, 90), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
+    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-167, 92), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
     "old_goat_path": dict(kind="shortcut", slice=True, pts=[(-410, 308), (-370, 240), (-300, 160), (-262, 125)]),
 }
 STREAM = [(-500, 330), (-430, 375), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 350), (40, 310), (70, 262), (100, 215), (108, 182)]
@@ -260,7 +260,7 @@ def shrine_pieces(add):
         piece = "marsh_alder_b" if i % 2 else "marsh_alder_a"
         add(piece, float(x), 0.0, float(z), float(i * 97 % 360))
     for i, (x, z, y) in enumerate([(175.5, 120, 2.8), (157, 127, 2.8), (171.5, 118, 4.85)]):
-        add("stillmere_alder_a", float(x), y, float(z), float(i * 137 % 360), solid=False)
+        add("stillmere_alder_a", float(x), y, float(z), float(i * 137 % 360))
     for i, (x, z) in enumerate([(148, 136), (144, 142), (184, 121), (181, 140), (150, 172),
                                 (170, 165), (148, 112), (167, 101)]):
         add("marsh_lily_pads", float(x), 0.02, float(z), float(i * 71 % 360), solid=False)
@@ -407,20 +407,18 @@ def land_village(add):
         ("marsh_laundry", -219, 62, 25), ("marsh_net_rack", -194, 80, 90),
         ("marsh_fish_rack", -276, 93, 90), ("marsh_laundry", -276, 116, 0),
         ("marsh_net_rack", -258, 62, 90), ("marsh_laundry", -200, 120, 40),
-        ("marsh_fish_rack", -244, 118, 100),
+        ("marsh_fish_rack", -240, 119.5, 100),
     ]:
         add(piece, float(x), ground_y(x, z), float(z), float(yaw))
     for i, (x, z) in enumerate([(-214, 100), (-193, 77), (-245, 62), (-204, 63), (-236, 116),
                                 (-257, 118), (-266, 100), (-190, 108), (-240, 50)]):
-        add("marsh_fish_traps", float(x), ground_y(x, z), float(z), float(i * 71 % 360),
-            solid=False)
+        add("marsh_fish_traps", float(x), ground_y(x, z), float(z), float(i * 71 % 360))
     for x, z, yaw in [(-190, 92, 25), (-188, 64, 100), (-203, 99, -60)]:
         add("marsh_reed_boat", float(x), ground_y(x, z), float(z), float(yaw))
     for i, (x, z) in enumerate([(-227, 147), (-247, 141), (-242, 148), (-186, 122), (-188, 42),
                                 (-236, 40), (-286, 56), (-280, 64), (-292, 140), (-286, 148),
                                 (-214, 30), (-170, 122), (-188, 99), (-285, 80), (-287, 118)]):
-        add("stillmere_alder_a", float(x), ground_y(x, z) - 0.15, float(z), float(i * 97 % 360),
-            solid=False)
+        add("stillmere_alder_a", float(x), ground_y(x, z) - 0.15, float(z), float(i * 97 % 360))
     for i, (x, z) in enumerate([(-184, 92), (-176, 100), (-186, 58), (-181, 48), (-183, 112)]):
         add("stillmere_driftwood", float(x), ground_y(x, z), float(z), float(i * 63 % 360),
             solid=False)
@@ -468,12 +466,14 @@ def stilt_village(add):
     add("marsh_fish_rack", -168.0, deck, 75.3, 0.0)
     add("marsh_net_rack", -153.8, deck, 75.4, 0.0)
     add("marsh_laundry", -143.6, deck, 75.3, -6.0, solid=False)
-    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.0, 0), (-146.0, 69.3, 60),
-                      (-163.0, 75.0, 110), (-134.5, 69.6, 35)]:
-        add("marsh_fish_traps", x, deck, z, float(yaw), solid=False)
+    # nessuna nassa attraverso gli slarghi: (-160.5, 69.4) sta sul bordo, (-159.3, 74.4) sulle assi
+    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.4, 90), (-146.0, 69.3, 60),
+                      (-159.3, 74.4, 100), (-134.5, 69.6, 35)]:
+        add("marsh_fish_traps", x, deck, z, float(yaw))
     for x, z, yaw in [(-172, 68.6, 95), (-173.5, 76.0, 80), (-156.0, 92.0, 40),
                       (-133, 69.0, 82), (-133.5, 76.6, 120), (-167, 63.5, 20)]:
-        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw), solid=False)
+        # la barca in (-156, 92) sta sulla rotta del barchino: resta attraversabile
+        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw), solid=(x, z) != (-156.0, 92.0))
     moorings(add)
     reeds = [(-168, 60), (-161, 60.5), (-154, 60), (-147, 60), (-136, 59), (-166, 80),
              (-154, 82.5), (-143.5, 82), (-134, 82), (-121, 74), (-129, 66), (-171, 83),
@@ -487,8 +487,10 @@ def moorings(add):
     """Barche e pontili fitti (concept 05, tavola 43): pontiletti, ormeggi e barche diverse."""
     # un molo sottile che scende a sud tra le case, col piano alla quota del pontile principale,
     # e due teste con le reti stese
-    for z in (77.9, 81.9):
-        add("marsh_jetty_narrow", -164.0, PIER_Y + 0.15, z, 0.0)
+    # il primo tratto lega il molo al pontile principale; 1 cm piu basso, per non sfarfallare
+    # dove le assi si sovrappongono
+    for z, y in [(75.5, PIER_Y + 0.14), (77.9, PIER_Y + 0.15), (81.9, PIER_Y + 0.15)]:
+        add("marsh_jetty_narrow", -164.0, y, z, 0.0)
     add("marsh_pier_nets", -164.0, PIER_Y, 85.9, 180.0)
     add("marsh_pier_nets", -130.6, PIER_Y, 68.7, 180.0)
     # prua verso +X a yaw 0; l'acqua comincia a est di x = -168
@@ -507,10 +509,11 @@ def moorings(add):
         ("marsh_boat_fisher", -147.0, 84.6, 4),
         ("marsh_boat_skiff", -139.6, 83.6, 176),
     ]:
-        add(piece, x, 0.02, z, float(yaw), solid=False)
+        add(piece, x, 0.02, z, float(yaw))
     for x, z, yaw in [(-160.5, 90.0, 0), (-120.5, 71.0, 70), (-149.0, 57.5, 140),
                       (-129.0, 87.0, 215), (-167.0, 56.0, 300)]:
-        add("marsh_mooring_cluster", x, 0.0, z, float(yaw), solid=False)
+        # il primo ormeggio e sulla rotta del barchino
+        add("marsh_mooring_cluster", x, 0.0, z, float(yaw), solid=(x, z) != (-160.5, 90.0))
 
 
 # ------------------------------------------------------------ paesaggio (tavole 82-87)

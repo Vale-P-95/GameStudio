@@ -7,6 +7,7 @@ extends RefCounted
 
 signal changed
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 const DATA := "res://src/data/skills/skill_tree.json"
 
 ## Points ever earned.
@@ -138,17 +139,18 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> void:
-	points = int(state.get("points", 0))
+	points = SaveRead.as_int(state.get("points"))
 	_sources.clear()
-	for source: String in state.get("sources", []):
+	for source in SaveRead.as_texts(state.get("sources")):
 		_sources[StringName(source)] = true
 	unlocked.clear()
-	for id: String in state.get("unlocked", []):
+	for id in SaveRead.as_texts(state.get("unlocked")):
 		if _nodes.has(StringName(id)):
 			unlocked.append(StringName(id))
 	equipped.fill(&"")
-	var saved: Array = state.get("equipped", [])
+	var saved := SaveRead.as_array(state.get("equipped"))
 	for slot in mini(saved.size(), equipped.size()):
-		if is_unlocked(StringName(saved[slot])):
-			equipped[slot] = StringName(saved[slot])
+		var id := StringName(SaveRead.as_text(saved[slot]))
+		if is_unlocked(id):
+			equipped[slot] = id
 	changed.emit()

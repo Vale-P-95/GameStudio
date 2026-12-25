@@ -1668,12 +1668,6 @@ msgstr "Benda"
 msgid "Barbed bolts"
 msgstr "Quadrelli uncinati"
 
-msgid "Honey"
-msgstr "Miele"
-
-msgid "Dried meat and fish"
-msgstr "Carne e pesce essiccati"
-
 msgid "Beeswax"
 msgstr "Cera d'api"
 
@@ -2848,3 +2842,198 @@ msgstr "Sciogli la vela [{key}]"
 
 msgid "UI.TRAVEL.REFUGE.sledge_house"
 msgstr "La casa slitta"
+
+msgid "Terrible. Kills those who enter the forest."
+msgstr "Terribile. Uccide chi entra nella foresta."
+
+msgid "Set there to keep the trees and to frighten people. He watches without rest."
+msgstr "Posto lì a custodire gli alberi e a spaventare la gente. Veglia senza riposo."
+
+msgid "It is felling a great cedar that calls him. Not walking. Cutting."
+msgstr "A chiamarlo è l'abbattimento di un grande cedro. Non il camminare. Il tagliare."
+
+msgid "Seven splendours wrap him like armour. He lives with his seven sons."
+msgstr "Sette splendori lo avvolgono come un'armatura. Vive con i suoi sette figli."
+
+msgid "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+msgstr "Un re e il suo compagno vennero per la fama e per il legname. Uccisero lui e i suoi figli. Per questo il compagno fu condannato a morire."
+
+msgid "Devours."
+msgstr "Divora."
+
+msgid "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly."
+msgstr "Un gigante dal muso di scimmia, con pelo lungo e fitto, un solo occhio e una bocca dal naso al ventre."
+
+msgid "He walks upright on donkey hooves turned backward."
+msgstr "Cammina eretto su zoccoli d'asino rivolti all'indietro."
+
+msgid "Bullets bounce off his fur. His navel is his only weakness."
+msgstr "I proiettili rimbalzano sul suo pelo. L'ombelico è il suo unico punto debole."
+
+msgid "He bends palm trees to eat their fruit."
+msgstr "Piega le palme per mangiarne i frutti."
+
+msgid "Strikes from above."
+msgstr "Colpisce dall'alto."
+
+msgid "Tall, thin and hairy, with very long legs and hooked feet."
+msgstr "Alto, magro e peloso, con gambe lunghissime e piedi a uncino."
+
+msgid "He sits on high branches and lets his legs hang down."
+msgstr "Siede sui rami alti e lascia penzolare le gambe."
+
+msgid "He snatches hunters passing below."
+msgstr "Ghermisce i cacciatori che passano sotto."
+
+msgid "He prefers a hunter who walks alone."
+msgstr "Preferisce il cacciatore che cammina da solo."
+
+msgid "Bellow"
+msgstr "Muggito"
+
+msgid "A roar that staggers what is near and sends small creatures running."
+msgstr "Un ruggito che fa barcollare chi è vicino e mette in fuga le piccole creature."
+
+msgid "Leather wrap"
+msgstr "Fasciatura di cuoio"
+
+msgid "Glue and rope"
+msgstr "Colla e corda"
+
+msgid "Bundle of reeds"
+msgstr "Fascio di canne"
+
+msgid "Honey"
+msgstr "Miele"
+
+msgid "Dried meat and fish"
+msgstr "Carne e pesce secchi"
+
+msgid "UI.MENU.LOAD"
+msgstr "Carica"
+
+msgid "UI.MENU.OPTIONS"
+msgstr "Opzioni"
+
+msgid "UI.MENU.CREDITS"
+msgstr "Crediti"
+
+msgid "UI.OPTIONS.TITLE"
+msgstr "Opzioni"
+
+msgid "UI.OPTIONS.GAME"
+msgstr "Gioco"
+
+msgid "UI.OPTIONS.VIDEO"
+msgstr "Video"
+
+msgid "UI.OPTIONS.AUDIO"
+msgstr "Audio"
+
+msgid "UI.OPTIONS.CONTROLS"
+msgstr "Comandi"
+
+msgid "UI.OPTIONS.ACCESS"
+msgstr "Accessibilità"
+
+msgid "UI.OPTIONS.BACK"
+msgstr "Indietro"
+
+msgid "UI.OPTIONS.LANGUAGE"
+msgstr "Lingua"
+
+msgid "UI.OPTIONS.COMFORT"
+msgstr "Comfort"
+
+msgid "UI.FOOTER.TAB"
+msgstr "cambia scheda"
+
+msgid "UI.PRESETS.SHORT_SIGHT"
+msgstr "Riguardo per la vista"
+
+msgid "UI.PRESETS.SHORT_HEARING"
+msgstr "Suoni scritti a schermo"
+
+msgid "UI.PRESETS.SHORT_MOTION"
+msgstr "Meno movimento"
+
+msgid "UI.CONTROLS.CAMERA"
+msgstr "Visuale"
+
+msgid "UI.CONTROLS.KEYS"
+msgstr "Tasti"
+
+msgid "UI.CONTROLS.MOUSE_SPEED"
+msgstr "Sensibilità del mouse"
+
+msgid "UI.CONTROLS.STICK_SPEED"
+msgstr "Sensibilità della levetta"
+
+msgid "UI.CONTROLS.INVERT_X"
+msgstr "Inverti orizzontale"
+
+msgid "UI.CONTROLS.INVERT_Y"
+msgstr "Inverti verticale"
+
+msgid "UI.CONTROLS.TAKEN"
+msgstr "Quel tasto è già usato: prima assegnane uno a questa azione."
+
+msgid "UI.PAUSE.LOAD"
+msgstr "Torna all'ultima lettura"
+
+msgid "UI.CONFIRM.YES"
+msgstr "Sì"
+
+msgid "UI.CONFIRM.NO"
+msgstr "No"
+
+msgid "UI.CONFIRM.OVERWRITE"
+msgstr "Sovrascrivere questo segnalibro? La partita che contiene andrà persa."
+
+msgid "UI.CONFIRM.DELETE"
+msgstr "Cancellare questo segnalibro? Non si può recuperare."
+
+msgid "UI.CONFIRM.LOAD"
+msgstr "Tornare all'ultima lettura? Quello che è successo dopo andrà perso."
+
+msgid "UI.CONFIRM.MENU"
+msgstr "Tornare al menu principale? Quello che è successo dopo l'ultima lettura andrà perso."
+
+msgid "UI.CONFIRM.QUIT"
+msgstr "Uscire dal gioco? Quello che è successo dopo l'ultima lettura andrà perso."
+
+msgid "UI.SLOTS.LOAD"
+msgstr "Carica"
+
+msgid "UI.SLOTS.NEW"
+msgstr "Nuova partita"
+
+msgid "UI.SLOTS.NAME"
+msgstr "Segnalibro {number}"
+
+msgid "UI.SLOTS.EMPTY"
+msgstr "vuoto"
+
+msgid "UI.SLOTS.BROKEN"
+msgstr "salvataggio rovinato"
+
+msgid "UI.SLOTS.PAGES"
+msgstr "pagine: {count}"
+
+msgid "UI.SLOTS.DELETE"
+msgstr "Cancella"
+
+msgid "UI.CREDITS.GAME"
+msgstr "Un gioco di"
+
+msgid "UI.CREDITS.ENGINE"
+msgstr "Motore"
+
+msgid "UI.CREDITS.ADDONS"
+msgstr "Componenti"
+
+msgid "UI.CREDITS.FONTS"
+msgstr "Caratteri"
+
+msgid "UI.KEY.ENTER"
+msgstr "Invio"

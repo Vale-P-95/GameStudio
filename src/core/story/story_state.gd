@@ -3,6 +3,7 @@
 ## "story" by GameSession.
 class_name StoryState
 extends RefCounted
+const SaveRead := preload("res://src/core/save/save_read.gd")
 
 ## Every value a script writes, with the one a new game starts from.
 const DEFAULTS := {
@@ -82,4 +83,14 @@ func save_state() -> Dictionary:
 ## Values missing from an older save go back to those of a new game.
 func load_state(state: Dictionary) -> void:
 	for key: StringName in DEFAULTS:
-		set(key, state.get(String(key), DEFAULTS[key]))
+		set(key, _read(state.get(String(key)), DEFAULTS[key]))
+
+
+static func _read(value: Variant, fallback: Variant) -> Variant:
+	match typeof(fallback):
+		TYPE_BOOL:
+			return SaveRead.as_bool(value, fallback)
+		TYPE_INT:
+			return SaveRead.as_int(value, fallback)
+		_:
+			return SaveRead.as_text(value, fallback)

@@ -37,6 +37,8 @@ var _next_key: Label
 var _answers: VBoxContainer
 var _pointer: TextureRect
 var _stage: Control
+## Mouse mode to give back once the answers are gone, -1 while untouched.
+var _mouse_before := -1
 
 
 ## Adds a balloon to `parent` and starts `resource` at `cue`.
@@ -125,7 +127,22 @@ func _process(_delta: float) -> void:
 		if _answers.visible == _text.is_typing:
 			_answers.visible = not _text.is_typing
 			_focus_first_answer()
+	_show_mouse(_line != null and _answers.visible and not answers().is_empty())
 	_mark_choice()
+
+
+func _exit_tree() -> void:
+	_show_mouse(false)
+
+
+## The pointer is there while there is something to click.
+func _show_mouse(on: bool) -> void:
+	if on and _mouse_before < 0:
+		_mouse_before = Input.mouse_mode
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif not on and _mouse_before >= 0:
+		Input.mouse_mode = _mouse_before as Input.MouseMode
+		_mouse_before = -1
 
 
 func _unhandled_input(event: InputEvent) -> void:
