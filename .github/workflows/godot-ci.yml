@@ -202,7 +202,7 @@ jobs:
           timeout 900 godot --headless --path . --import
           du -sh .godot
           timeout 600 godot --headless --path . -s tools/ci/check_extracted.gd
-          echo "File reimportati: $(grep -c 'reimport | ' import.log || true)"
+          echo "File reimportati: $(sed 's|\x1b\[[0-9;]*m||g' import.log | grep 'reimport | ' | grep -vc 'Started' || true)"
           tools/ci/import_sidecars.sh save
 
       - name: Salva la cache dell'import (solo main)
