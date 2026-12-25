@@ -112,6 +112,8 @@ func _setup(target: Skeleton3D, model: Node3D, body: Node3D) -> bool:
 		_binds.size(), ROWS, false, Image.FORMAT_RGBAF, _floats.to_byte_array()
 	)
 	_texture = ImageTexture.create_from_image(_image)
+	# Until the first pose arrives (a game that starts paused) the flesh stays on the bones.
+	_send_rest()
 	var size := 0.5
 	for mesh in meshes:
 		size = maxf(size, mesh.mesh.get_aabb().size.length() * 0.6)
