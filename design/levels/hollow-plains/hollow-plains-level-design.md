@@ -325,3 +325,7 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 3. P1 dopo il blockout approvato; P2 in rifinitura. Nessuna nuova base Hunyuan per ora (decisione di Valerio del 22 dicembre).
 
 **Dettagli delle tavole approvate (24/12).** `data/zones/dettagli.json`: girasoli secchi, achillea, fichi d'India, pali con edera, paglia, argano da corda, mantice, tavolo abbandonato, pere al posto delle arance su quattro alberi e il carro a vela su 36 m di piano a sud-ovest del borgo (`machines`, costruito da `hollow_plains_world.gd`). Negozi, muri e angoli sono nei kit di botteghe, granai e porta. Il sentiero `evening_return` ora gira attorno alla parete della gola.
+
+## 10. Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-hollow-plains-2026-12-25.jpg`. Pagliai, balle, covoni e girasoli rifatti senza texture nuove (`tools/blender/hollow_plains_hay_install.py`). La memoria video della terra non cambia.

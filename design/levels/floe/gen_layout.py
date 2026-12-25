@@ -9,6 +9,7 @@ import json
 import math
 import pathlib
 import shutil
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -18,6 +19,9 @@ import gen_coast as coast
 from gen_coast import H_MAX, H_MIN, HALF, N, SEA, SEED
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import extras  # noqa: E402  (aggiunte tematiche: extra_*.py)
+
 DATA = HERE.parents[2] / "src/levels/floe/data"
 flat = lambda line: [tuple(p[:2]) for p in line]
 
@@ -148,6 +152,17 @@ def picture(h, objects, path):
     im.save(path)
 
 
+def settle(data):
+    """Le correzioni fatte sul terreno a lastre e cumuli (floe_settle.json): un pezzo tolto o spostato da un tema resta com'e'."""
+    rules = json.loads((HERE / "floe_settle.json").read_text(encoding="utf-8"))
+    spots = {(o["k"], o["x"], o["z"]): o for o in data["objects"]}
+    for kind, x, z, fields in rules["changes"]:
+        if (kind, x, z) in spots:
+            spots[kind, x, z].update(fields)
+    data["objects"] += rules["add"]
+    data["fields"] = rules["fields"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--install", action="store_true", help="copia JSON e R16 in src/levels/floe/data")
@@ -172,6 +187,8 @@ def main():
         paths={k: dict(kind=v["kind"], length_m=walk(h, v["pts"])[0], pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS], inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )
+    extras.apply(HERE, data, ground)
+    settle(data)
     (HERE / "floe_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "floe_height.r16")
     picture(h, objects, HERE / "floe_map.png")

@@ -5,7 +5,8 @@
 [ext_resource type="Resource" path="res://src/resources/bestiary/page_hodag.tres" id="p_hodag"]
 [ext_resource type="Resource" path="res://src/resources/bestiary/page_kappa.tres" id="p_kappa"]
 [ext_resource type="Resource" path="res://src/resources/bestiary/page_tarantasio.tres" id="p_tarantasio"]
+[ext_resource type="Resource" path="res://src/resources/bestiary/page_kelpie.tres" id="p_kelpie"]
 
 [resource]
 script = ExtResource("catalog")
-pages = Array[ExtResource("page")]([ExtResource("p_hodag"), ExtResource("p_kappa"), ExtResource("p_tarantasio")])
+pages = Array[ExtResource("page")]([ExtResource("p_hodag"), ExtResource("p_kappa"), ExtResource("p_tarantasio"), ExtResource("p_kelpie")])

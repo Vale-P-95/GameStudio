@@ -69,3 +69,10 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 - Rocce e ghiaccio contro la tavola 172: `floe-rocce-172-2026-12-23.jpg`.
 - Tavole 173-175: `floe-ossa-piante-rive-173-175-2026-12-24.jpg`.
 - Peso alla qualità ridotta: circa 1.000 chiamate di disegno e 1,1 milioni di triangoli sul campo, 2,9 milioni davanti alla grotta. Il tempo sulla GTX 1660 Super è da misurare con `eight_vales_bench` (livello `floe`).
+
+## 6. Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-floe-2026-12-25.jpg`.
+
+- `extra_ice.py`: le lastre della banchisa si incastrano come un mosaico rotto e diradano al largo; restano aperti il canale delle barche e l'acqua sotto l'umiak.
+- `extra_faro.py`: il segnale di fuoco sulla rupe, e il campo ricomposto per funzioni (focolare, armi, slitte, pelli). Gli oggetti lasciano libera la rete di passi dei paesani (`floe_people.json`, `ways` e `links`): chi li sposta la ricontrolla con `village_life_shots.tscn -- floe <cartella> check`.

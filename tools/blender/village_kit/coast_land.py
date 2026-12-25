@@ -1,7 +1,7 @@
 import bmesh
 # ---------- paesaggio di Narrows (tavole 155, 156, 158): relitto, ancore, faro caduto, arco in rovina, legni di mare, ceppi, piante di riva e pino del vento
 # Quota 0 = sabbia. Scogli blu ardesia con i denti di cane, legni sbiancati, ruggine e verde acqua. Usa le funzioni di coast_props.py.
-SLATE_B, DRIFT_P, DRIFT_D, RUST, KELP, SUCC, ANEM = ('#4F6478', '#5E7486', '#445868'), '#B9A58C', '#8D7862', '#8A4A2C', ('#24483E', '#2F5A46', '#3A5E30'), ('#3E8A78', '#4FA08A', '#2F7466'), '#E8603C'
+SLATE_B, DRIFT_P, DRIFT_D, RUST, KELP, SUCC, ANEM = ('#4F6478', '#5E7486', '#445868'), '#B9A58C', '#8D7862', '#8A4A2C', ('#A08A3C', '#8C7A34', '#B59A4A'), ('#8CB88A', '#A4C896', '#78A67C'), '#E8603C'
 
 def rocks(mb, R, x, y, r, k, z=0.):
     """Gruppo di scogli d'ardesia con i denti di cane chiari sui fianchi."""
@@ -256,6 +256,17 @@ def coast_windpine(R):
     rocks(mb, R, .1, 0, .9, 8)
     return mb, [((-.45, -.4, 0), (.45, .4, 2.2))]
 
+def lit_blades(fn):
+    """L'erba a doppia faccia nel gioco e' nera vista da dietro (normale girata verso terra): qui ogni filo diventa due facce opposte sulla superficie del kit."""
+    def go(R):
+        mb, boxes = fn(R); grass = [i for i, m in enumerate(mb.m) if m == 1]
+        for i in grass[1:]:                                                       # il primo filo resta erba: il kit vuole quella superficie
+            f = mb.f[i]; k = len(mb.v); mb.v += [mb.v[q].copy() for q in f]; mb.c += [tuple(min(1., c*1.25) for c in mb.c[q]) for q in f]
+            for q in f: mb.c[q] = tuple(min(1., c*1.25) for c in mb.c[q])
+            mb.m[i] = 0; mb.sm[i] = False; mb.f.append([k+j for j in range(len(f))][::-1]); mb.uv.append(list(mb.uv[i])[::-1]); mb.m.append(0); mb.sm.append(False)
+        return mb, boxes
+    return go
+
 def coast_kelp(R):
     """Mucchio di alghe brune con le vesciche, lasciato dalla marea."""
     mb = MB()
@@ -331,3 +342,4 @@ LAND_N = {"coast_wreck": coast_wreck, "coast_anchors": coast_anchors, "coast_fal
           "coast_driftlog": coast_driftlog, "coast_driftroot": coast_driftroot, "coast_stump": coast_stump, "coast_windpine": coast_windpine,
           "coast_kelp": coast_kelp, "coast_anemones": coast_anemones, "coast_thrift": coast_thrift, "coast_succulent": coast_succulent, "coast_lavender": coast_lavender}
 LAND_N = {n_: grassy(f_) for n_, f_ in LAND_N.items()}
+LAND_N.update({n_: lit_blades(LAND_N[n_]) for n_ in ('coast_kelp', 'coast_succulent', 'coast_thrift')})

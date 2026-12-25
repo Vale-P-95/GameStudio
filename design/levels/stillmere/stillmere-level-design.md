@@ -608,3 +608,11 @@ muschiose sull'isolotto (regole `shrine_*` in `stillmere_dressing.json`). Attorn
 ## Mercatino del piccolo popolo (concept 210, 23/12/2026)
 
 Sotto il Plank Bridge (S02), sulla riva sud fra il pilone e il muro: sette banchi di canne, foglie e gusci di chiocciola, lanterne di baccello e un selciato di lastre. I banchi si vedono sempre; dal tramonto all'alba si accendono le lanterne e tre fate stanno dietro ai banchi. Wren puo' avvicinarsi e accovacciarsi, non ci sta dentro. Codice: `src/levels/stillmere/little_folk_market.gd`; pezzi: `tools/blender/village_kit/little_folk.py`. Il leprecauno resta al suo banco sul molo del villaggio.
+
+## Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-stillmere-2026-12-25.jpg`.
+
+- **Acqua sotto le palafitte.** `village_fen.py` scrive `pools.fens` in `stillmere_dressing.json`: canali e pozze profondi 0,36 m, che si guadano. Resta asciutto sotto oggetti, reperti, strade e passi dei paesani. Si rilancia quando si spostano oggetti o paesani del borgo.
+- `extra_still.py`: torbiera con la capanna dello scavatore, barche di canne in acqua, piccoli luoghi con una funzione nei vuoti lungo i percorsi.
+- Riva più scura e meno erba dorata, come nella tavola.
