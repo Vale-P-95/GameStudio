@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 # Points closer than this are one (m).
-SAME = 0.22
+SAME = 0.08
 
 
 def compact(value, depth=0) -> str:
@@ -70,7 +70,7 @@ def main() -> None:
             last = len(road) - 1
             names = [graph.node([float(n) for n in p], i in (0, last)) for i, p in enumerate(road)]
             graph.links |= {tuple(sorted(pair)) for pair in zip(names, names[1:]) if pair[0] != pair[1]}
-        data["ways"] = {name: at[:2] for name, at in graph.points.items()}
+        data["ways"] = {name: at[:3] for name, at in graph.points.items()}
         data["links"] = sorted(map(list, graph.links), key=lambda pair: [int(n[1:]) for n in pair])
         print(land, len(graph.points), "points,", len(graph.links), "links")
     path.write_text(compact(data) + "\n")

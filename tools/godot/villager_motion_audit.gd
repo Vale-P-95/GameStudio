@@ -12,9 +12,15 @@ const SLIDES := 0.2
 ## A person does not gain or lose speed faster than this (m/s2), nor spin (rad/s2).
 const HARD := 12.0
 const HARD_TURN := 60.0
+## Farthest the hips of who stands are from the middle of the feet: beyond it one would fall (m).
+const BALANCE := 0.3
 ## A bone that changes speed by more than this in a frame (m per frame).
 const JUMP := 0.05
 const FEET: Array[String] = ["DEF-toe.L", "DEF-toe.R"]
+const LINE := (
+	"%-16s cammina %3.0f%%  scivola %4.1f%% (%.2f m)  bruschi %d (max %.0f m/s2)  "
+	+ "scatti di giro %d  passo congelato %d  salti %d  sbilanciato %d (%.2f m %s)  mani %.2f m"
+)
 const SKIP := ["DEF-f_", "thumb", "MCH", "ORG"]
 
 var _life: VillageLife
@@ -59,6 +65,7 @@ func _ready() -> void:
 			"turns": 0,
 			"frozen": 0,
 			"jumps": 0,
+			"falls": 0,
 			"worst_change": 0.0,
 			"hands": 0.0,
 			"clips": {}
@@ -148,6 +155,8 @@ func _compare(routine: VillagerRoutine, row: Dictionary, last: Dictionary) -> vo
 	last["old"] = now
 	if routine.phase == VillagerRoutine.Phase.STAY and routine.has_method("carried"):
 		_hands(routine, row)
+		if not routine._seated:
+			_balance(routine, row, now["bones"])
 
 
 func _jump(
@@ -165,9 +174,23 @@ func _jump(
 			where = name
 	if worst > JUMP:
 		row["jumps"] += 1
-		(row.get_or_add("where", {}) as Dictionary)["%s %s" % [routine.villager.animator.current_animation, where]] = snappedf(
-			worst, 0.001
-		)
+		var key := "%s %s" % [routine.villager.animator.current_animation, where]
+		(row.get_or_add("where", {}) as Dictionary)[key] = snappedf(worst, 0.001)
+
+
+## Counts the frames in which the body hangs out of its feet.
+func _balance(routine: VillagerRoutine, row: Dictionary, bones: PackedVector3Array) -> void:
+	var skeleton := routine.villager.skeleton
+	var feet := Vector3.ZERO
+	for name in FEET:
+		feet += bones[skeleton.find_bone(name)] * 0.25
+		feet += bones[skeleton.find_bone(name.replace("toe", "foot"))] * 0.25
+	var out := bones[skeleton.find_bone("DEF-hips")] - feet
+	var far := Vector2(out.x, out.z).length()
+	row["falls"] += int(far > BALANCE)
+	if far > float(row.get("off", 0.0)):
+		row["off"] = far
+		row["off_clip"] = String(routine.villager.animator.current_animation)
 
 
 ## Distance of the hands from the point of work at the moment they touch it.
@@ -198,7 +221,14 @@ func _hands(routine: VillagerRoutine, row: Dictionary) -> void:
 
 func _report(land: String, path: String) -> void:
 	var total := {
-		"frames": 0, "walking": 0, "slide": 0, "hard": 0, "turns": 0, "frozen": 0, "jumps": 0
+		"frames": 0,
+		"walking": 0,
+		"slide": 0,
+		"hard": 0,
+		"turns": 0,
+		"frozen": 0,
+		"jumps": 0,
+		"falls": 0
 	}
 	print("== ", land)
 	for who in _rows:
@@ -207,7 +237,7 @@ func _report(land: String, path: String) -> void:
 			total[key] += row[key]
 		print(
 			(
-				"%-16s cammina %3.0f%%  scivola %4.1f%% (%.2f m)  bruschi %d (max %.0f m/s2)  scatti di giro %d  passo congelato %d  salti %d  mani %.2f m"
+				LINE
 				% [
 					who,
 					100.0 * row["walking"] / row["frames"],
@@ -218,6 +248,9 @@ func _report(land: String, path: String) -> void:
 					row["turns"],
 					row["frozen"],
 					row["jumps"],
+					row["falls"],
+					row.get("off", 0.0),
+					row.get("off_clip", ""),
 					row["hands"]
 				]
 			)

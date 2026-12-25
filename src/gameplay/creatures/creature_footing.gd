@@ -159,8 +159,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	if not grounded or not _is_near():
 		release()
 		return
-	var frame := skeleton.get_global_transform_interpolated()
-	var ground := _body.get_global_transform_interpolated().origin
+	var frame := _shown_at(skeleton)
+	var ground := _shown_at(_body).origin
 	if _last_origin != Vector3.INF and ground.distance_to(_last_origin) > 2.0:
 		release()
 	_still = _still + delta if ground.is_equal_approx(_last_origin) else 0.0
@@ -180,6 +180,14 @@ func _process_modification_with_delta(delta: float) -> void:
 	var to_skeleton := frame.affine_inverse()
 	for i in legs.size():
 		_reach(skeleton, legs[i], to_skeleton * aims[i])
+
+
+## Where the engine draws `node` in this frame. One that is not interpolated must not be asked for
+## its interpolated place: it answers with an old one.
+static func _shown_at(node: Node3D) -> Transform3D:
+	if node.is_physics_interpolated_and_enabled():
+		return node.get_global_transform_interpolated()
+	return node.global_transform
 
 
 ## How fast the body goes over the ground; one without physics is seen from its steps.
@@ -319,6 +327,11 @@ func _feel_land(leg: Leg, at: Vector3, ground: Vector3, front: Vector3, delta: f
 	if not hit.is_empty() and hit["collider"] is not CharacterBody3D:
 		wanted = (hit["position"] as Vector3).y - ground.y
 	leg.land = lerpf(leg.land, wanted, 1.0 - exp(-LAND_EASE * delta))
+	_feel_relief(leg, at, hit, front, delta)
+
+
+## The stones drawn over the land that `hit` found under the foot.
+func _feel_relief(leg: Leg, at: Vector3, hit: Dictionary, front: Vector3, delta: float) -> void:
 	var relief := 0.0
 	if DrawnGround.holds(hit.get("collider")):
 		leg.read_ago += delta

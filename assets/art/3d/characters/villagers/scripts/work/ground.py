@@ -380,5 +380,5 @@ CLIPS = {
     "Rake_Yard": Gesture(rake_yard, 7.4, at=0.17, hand="both", tool="rake", tip=-RAKE),
     "Shovel_Heap": Gesture(shovel_heap, 8.0, at=0.165, hand="both", tool="shovel", tip=-SHOVEL),
     "Scrub_Knee": Gesture(scrub_knee, 6.0, at=0.10, tool="rolling_cloth"),
-    "Pick_Ground": Gesture(pick_ground, 8.2, at=0.165),
+    "Pick_Ground": Gesture(pick_ground, 9.6, at=0.165),
 }

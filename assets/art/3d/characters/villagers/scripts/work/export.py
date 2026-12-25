@@ -28,6 +28,18 @@ MOST_TURN = 14.0
 # The common walk turns its shins this much by itself.
 MOST_TURN_WALKING = 16.0
 STEPS_ON_PURPOSE = ("Walk", "Sweep")
+# When and with what hand the clips of the common library touch the work.
+# `speed` slows down a clip made for a fight or for show: nobody chops for an hour at that pace.
+COMMON = {
+    "Farm_Harvest": {"at": 0.45, "hand": "R"},
+    "Hammer": {"at": 0.05, "hand": "R"},
+    "Interact": {"at": 0.4, "hand": "L"},
+    "PickUp_Table": {"at": 0.3, "hand": "L"},
+    "Saw": {"at": 0.45, "hand": "R"},
+    "Sitting_Whittle": {"at": 0.2, "hand": "R"},
+    "Stir": {"at": 0.3, "hand": "R"},
+    "TreeChopping": {"at": 0.25, "hand": "R", "speed": 0.72},
+}
 
 
 def gestures() -> dict[str, Gesture]:
@@ -198,7 +210,7 @@ def main() -> None:
     glb.write(OUT)
     up, front = handle_axes(base(), "R")
     grip = {"up": up.round(5).tolist(), "front": front.round(5).tolist()}
-    DATA.write_text(json.dumps({"grip": grip, "clips": data}, indent="\t") + "\n")
+    DATA.write_text(json.dumps({"grip": grip, "clips": COMMON | data}, indent="\t") + "\n")
     print(len(data), "clips,", OUT.stat().st_size // 1024, "KB")
     sys.exit(0 if good else 1)
 

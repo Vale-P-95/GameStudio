@@ -14,6 +14,10 @@ const HIGHEST_STEP := 0.26
 ## People who shift a foot hardly lift it (legs).
 const STEP_RISE := 0.095
 
+## How far the body is over the floor its feet are on, for who sits (m): their legs are lowered
+## by SeatedLegs, and not here.
+var drop := 0.0
+
 var _sink := 0.0
 var _delta := 0.0
 
@@ -40,11 +44,12 @@ func _tilt_trunk(skeleton: Skeleton3D, frame: Transform3D) -> void:
 	var lowest := INF
 	for leg in legs:
 		lowest = minf(lowest, leg.land)
+	lowest += _trunk_relief
 	var most := 0.0
 	for leg in legs:
 		var hip := frame * skeleton.get_bone_global_pose(leg.upper).origin
 		var foot := frame * skeleton.get_bone_global_pose(leg.foot).origin
-		var goal := foot + leg.offset + Vector3.UP * (leg.lift + leg.land - lowest)
+		var goal := foot + leg.offset + Vector3.UP * (leg.lift + leg.land + leg.relief - lowest)
 		var flat := Vector2(goal.x - hip.x, goal.z - hip.z).length()
 		var longest := leg.length * maxf(STRAIGHT, minf(hip.distance_to(foot) / leg.length, 0.999))
 		var room := sqrt(maxf(longest * longest - flat * flat, 0.0))
@@ -79,7 +84,8 @@ func _rise(progress: float) -> float:
 
 
 ## The floor under the foot: stairs and uneven ground, but no furniture the foot passes over.
-func _feel_land(leg: Leg, at: Vector3, ground: Vector3, delta: float) -> void:
+func _feel_land(leg: Leg, at: Vector3, ground: Vector3, front: Vector3, delta: float) -> void:
+	ground.y -= drop
 	var top := Vector3(at.x, ground.y + HIGHEST_STEP, at.z)
 	var query := PhysicsRayQueryParameters3D.create(
 		top, top + Vector3.DOWN * (HIGHEST_STEP + leg.length * LAND_REACH), LAYER_WORLD
@@ -87,3 +93,4 @@ func _feel_land(leg: Leg, at: Vector3, ground: Vector3, delta: float) -> void:
 	var hit := _body.get_world_3d().direct_space_state.intersect_ray(query)
 	var wanted := 0.0 if hit.is_empty() else (hit["position"] as Vector3).y - ground.y
 	leg.land = lerpf(leg.land, wanted, 1.0 - exp(-LAND_EASE * delta))
+	_feel_relief(leg, at, hit, front, delta)

@@ -115,6 +115,7 @@ func _process(delta: float) -> void:
 		_follow_clock(_hour())
 		for item: VillageItem in items.values():
 			item.wait(CHECK, _is_seen)
+			item.tidy(_is_seen)
 	for routine in _near:
 		routine.advance(delta, wren)
 	barks.advance(delta, _near, wren)
@@ -122,12 +123,23 @@ func _process(delta: float) -> void:
 
 ## True when the camera could see `at` from near enough to notice a thing appear.
 func _is_seen(at: Vector3) -> bool:
+	return _is_in_view(at, float(_settings["active_distance"]))
+
+
+func _is_in_view(at: Vector3, reach: float) -> bool:
 	var camera := get_viewport().get_camera_3d()
 	return (
 		camera != null
-		and camera.global_position.distance_to(at) < float(_settings["active_distance"])
+		and camera.global_position.distance_to(at) < reach
 		and camera.is_position_in_frustum(at)
 	)
+
+
+## True when a person can change place at once and nobody would notice.
+func _is_hidden(routine: VillagerRoutine) -> bool:
+	if _near.has(routine):
+		return false
+	return not _is_in_view(routine.villager.global_position, float(_settings["visible_to"]))
 
 
 ## Wakes the people within "active_distance" of `eye` and hides those beyond "visible_to".
@@ -143,21 +155,29 @@ func update_near(eye: Vector3) -> void:
 
 
 func _follow_clock(hour: float) -> void:
-	for routine in routines:
-		routine.follow_hour(hour, not _near.has(routine))
 	var night := is_night(hour, _settings["hours"])
+	for routine in routines:
+		var hidden := _is_hidden(routine)
+		routine.follow_hour(hour, hidden)
+		# Whoever was on the way home when Wren left is in by now.
+		if night and _night and hidden:
+			routine.go_home(false)
 	if night == _night:
 		return
 	_night = night
-	for routine in routines:
-		if night:
-			routine.go_home(_near.has(routine))
-		else:
-			routine.come_out()
 	if not night:
 		for item: VillageItem in items.values():
-			if item.carrier == null:
-				item.back_to_start()
+			item.is_new_day = true
+	for routine in routines:
+		if night:
+			routine.go_home(not _is_hidden(routine))
+		else:
+			routine.come_out(_is_near(routine.villager.global_position))
+
+
+func _is_near(at: Vector3) -> bool:
+	var wren := get_tree().get_first_node_in_group(&"player") as Node3D
+	return at.distance_to(_eye(wren)) < float(_settings["active_distance"])
 
 
 ## `hours` are the first and the last hour outdoors.

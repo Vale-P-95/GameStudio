@@ -12,7 +12,7 @@ python3 preview.py foglio.png Knead --figure market_woman --box 0,0.42,0.45,0.9,
 | File | Contenuto |
 |---|---|
 | `rig.py` | Scheletro, curve (`keys`), posa (`Pose`) e `Gesture` |
-| `carry.py`, `rest.py` | Portare, sollevare e posare; pause e piccoli gesti |
+| `carry.py`, `rest.py` | Portare, sollevare e posare (davanti, in spalla, di lato, `Staff_Take` e `Staff_Set` per un attrezzo lungo); pause e piccoli gesti |
 | `bench.py` | Lavori in piedi a un banco |
 | `ground.py`, `hang.py` | Lavori a terra con un manico lungo; in alto, corde e argani |
 | `craft.py` | Mestieri da seduti e lavori con attrezzi a due mani |
@@ -35,6 +35,14 @@ Spazio: metri, Y in alto, la figura guarda +Z e la sua sinistra è +X. Il manich
    nella destra, mai a parte.
 6. Niente che attraversa il corpo, gomiti mai rovesciati (il `pole` è dietro e fuori), polsi
    naturali. I piedi non scivolano: alla fine si chiama sempre `plant`.
+
+**Clip della libreria comune usate per lavorare** (`Hammer`, `Saw`, `TreeChopping`...): il momento
+del contatto si scrive in `COMMON` di `export.py`. `speed` rallenta quelle nate per altro.
+
+**Carichi in spalla:** durante `Shoulder_Lift` e `Shoulder_Set` il carico segue le mani, gira da
+traverso a lungo il corpo e solo alla fine passa alla spalla. I tempi stanno in due posti che devono
+restare uguali: `shoulder_lift` e `shoulder_set` in `carry.py`, `ROLL`, `SWING`, `LAND` e `DOWN` in
+`src/gameplay/villagers/villager_hands.gd`.
 
 Attrezzi in `assets/art/3d/props/village_tools/<nome>/<nome>.glb`: origine dove stringe la mano,
 manico lungo +Y, parte frontale verso +Z. `tip` è la distanza dal pugno alla parte che lavora.

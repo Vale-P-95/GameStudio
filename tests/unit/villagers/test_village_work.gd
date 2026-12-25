@@ -47,15 +47,22 @@ func test_a_crate_goes_from_the_ground_to_its_new_place() -> void:
 		{"leave": [3, 0, 0.42, 90], "at": [3, 0]},
 		{"clip": "", "at": [0, -2], "face": [0, 1], "seconds": 5},
 	]
-	var routine := _add({"steps": steps}, [crate])
+	var routine := _add({"steps": steps, "home": [0, -4]}, [crate])
 	var item := routine.items["crate"]
 	assert_bool(_until(routine, func() -> bool: return routine.carried() == item)).is_true()
 	assert_str(String(routine._idle())).is_equal("Carry_Idle")
 	assert_bool(_until(routine, func() -> bool: return routine.step == 2)).is_true()
 	assert_object(routine.carried()).is_null()
 	assert_vector(item.position).is_equal_approx(Vector3(3, 0, 0.42), Vector3.ONE * 0.01)
-	# There is nothing to take at the old place: that step and the next are passed over.
-	assert_bool(_until(routine, func() -> bool: return routine.step != 2)).is_true()
+	# It does not fly back to the hands from afar: that step and the next are passed over.
+	assert_bool(_until(routine, func() -> bool: return routine.step != 2)).is_false()
+	assert_object(routine.carried()).is_null()
+	# A new part of the day out of sight begins with free hands and everything in its place.
+	item.back_to_start()
+	assert_bool(_until(routine, func() -> bool: return routine.carried() == item)).is_true()
+	routine.go_home(false)
+	assert_object(item.carrier).is_null()
+	assert_vector(item.position).is_equal_approx(Vector3(0, 0, 0.42), Vector3.ONE * 0.01)
 
 
 func test_what_is_taken_away_comes_back_only_when_nobody_looks() -> void:
@@ -196,3 +203,113 @@ func test_what_they_say_is_short_and_translated() -> void:
 				assert_int(line.length()).override_failure_message(line).is_less_equal(LONGEST_LINE)
 				var key := 'msgid "%s"' % line.c_escape()
 				assert_bool(italian.contains(key)).override_failure_message(line).is_true()
+
+
+func test_who_sat_is_on_their_feet_when_the_hour_changes_unseen() -> void:
+	var routine := _add(
+		{
+			"day":
+			[
+				{
+					"from": 0.0,
+					"steps":
+					[
+						{
+							"at": [0, 0],
+							"face": [0, 1],
+							"sit": 0.5,
+							"clip": "Sitting_Idle",
+							"time": 900.0
+						}
+					]
+				},
+				{"from": 12.0, "steps": [{"at": [3, 0], "clip": "Idle", "time": 900.0}]},
+			]
+		}
+	)
+	routine.follow_hour(6.0, true)
+	assert_bool(routine._seated).is_true()
+	routine.follow_hour(13.0, true)
+	assert_bool(routine._seated).is_false()
+	assert_float(routine.villager.feet.drop).is_equal(0.0)
+	assert_float(routine.villager.animator.speed_scale).is_equal(1.0)
+
+
+func test_who_is_called_home_walks_with_free_hands() -> void:
+	var routine := _add(
+		{
+			"home": [0, 6],
+			"steps":
+			[
+				{
+					"at": [0, 0],
+					"face": [0, 1],
+					"touch": [0.2, 0.9, 0.5],
+					"clip": "Hammer",
+					"time": 900.0
+				}
+			]
+		}
+	)
+	(
+		assert_bool(
+			_until(
+				routine, func() -> bool: return routine.villager.hands._wanted["R"] != Vector3.ZERO
+			)
+		)
+		. is_true()
+	)
+	routine.go_home(true)
+	(
+		assert_bool(
+			_until(routine, func() -> bool: return routine.phase == VillagerRoutine.Phase.WALK)
+		)
+		. is_true()
+	)
+	assert_vector(routine.villager.hands._wanted["R"]).is_equal(Vector3.ZERO)
+	# Wren goes away: nobody is left standing in the dark.
+	routine.go_home(false)
+	assert_bool(routine.at_home).is_true()
+
+
+func test_a_load_goes_up_with_the_hands_and_rests_on_the_shoulder() -> void:
+	var sack := {"id": "sack", "model": CRATE, "at": [0, 0, 0.42], "yaw": 90, "hold": "shoulder"}
+	var routine := _add(
+		{
+			"steps":
+			[
+				{"at": [0, 0], "face": [0, 1], "take": "sack"},
+				{"at": [0, 0], "clip": "Idle", "time": 900.0}
+			]
+		},
+		[sack]
+	)
+	var item := routine.items["sack"]
+	assert_bool(_until(routine, func() -> bool: return item.carrier != null)).is_true()
+	assert_float(routine.villager.hands.heave).is_less(0.5)
+	assert_bool(_until(routine, func() -> bool: return routine.step == 1)).is_true()
+	assert_float(routine.villager.hands.heave).is_equal(1.0)
+
+
+func test_a_load_does_not_spin_when_it_is_put_down() -> void:
+	var item := auto_free(VillageItem.new()) as VillageItem
+	item.data = {"hold": "shoulder"}
+	for yaw: float in [70.0, 250.0]:
+		var place := Transform3D(Basis(Vector3.UP, deg_to_rad(yaw)), Vector3.ZERO)
+		assert_float(item.across(place, Vector3.RIGHT).basis.z.dot(Vector3.RIGHT)).is_greater(0.9)
+
+
+func test_a_new_gesture_starts_from_where_the_body_is() -> void:
+	var villager := auto_free(Villager.create(&"smith")) as Villager
+	add_child(villager)
+	var skeleton := villager.skeleton
+	var hand := skeleton.find_bone("DEF-upper_arm.R")
+	villager.blend._process_modification_with_delta(STEP)
+	villager.blend._process_modification_with_delta(STEP)
+	var before := skeleton.get_bone_pose_rotation(hand)
+	villager.play(&"Hammer")
+	var jump := before.angle_to(skeleton.get_bone_pose_rotation(hand))
+	villager.blend._process_modification_with_delta(STEP)
+	var shown := before.angle_to(skeleton.get_bone_pose_rotation(hand))
+	assert_float(jump).is_greater(0.2)
+	assert_float(shown).is_less(jump * 0.25)

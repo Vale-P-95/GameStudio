@@ -8,7 +8,7 @@ const STEP := 0.32
 ## Radius and height of the free space around who walks.
 const ROOM := Vector2(0.34, 1.55)
 ## The lowest of it does not count: thresholds, stones, planks.
-const LOW := 0.38
+const LOW := 0.33
 const LAYER_WORLD := 1
 const MOST_CELLS := 60000
 const AROUND: Array[Vector2i] = [

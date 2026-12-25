@@ -466,6 +466,32 @@ def bucket_lift(t: float):
     return pose
 
 
+# The grip of a broom that leans on a wall or a bench.
+LEANING = np.array([-0.16, 1.05, 0.50])
+
+
+def staff_take(t: float):
+    """A step of the trunk towards a long handle, the fist closes, and it comes upright beside."""
+    end = base().pose("Idle_Staff_Loop", 0.0)
+    _, pose = _rising(t, end, 0.50, 0.94)
+    act(
+        pose, t, False,
+        x={0.0: 0, 0.34: -0.02, 0.52: -0.02, 0.92: 0.0},
+        y={0.0: 0, 0.20: -0.015, 0.42: -0.03, 0.70: -0.01, 0.94: 0.0},
+        z={0.0: 0, 0.38: 0.035, 0.50: 0.035, 0.80: -0.01, 0.97: 0.0},
+        lean={0.0: 0, 0.10: 2, 0.40: 11, 0.50: 10, 0.78: -2, 0.97: 0},
+        turn={0.0: 0, 0.40: 9, 0.50: 8, 0.80: -4, 0.97: 0},
+        gaze={0.0: 0, 0.14: -9, 0.46: -8, 0.80: 0},
+        up={0.0: 0, 0.14: -9, 0.46: -5, 0.80: 0},
+    )
+    handle = lambda: held(pose, "R", LEANING, (0.0, 1.0, 0.10), FRONT, (-0.6, -0.7, -0.5), free=True)
+    travel(pose, "R", t, [
+        (0.05, None), (0.42, handle, (-0.06, 0.02, 0.03)), (0.50, handle),
+        (0.93, lambda: hand_of(end, "R"), (-0.05, 0.05, 0.0)),
+    ])
+    return pose
+
+
 def _back(lift, pace: dict):
     """The same road back with a pace of its own: {phase now: phase of `lift`}."""
     return lambda t: lift(keys(pace, t, loop=False)[0])
@@ -476,6 +502,7 @@ set_low = _back(lift_low, {0.0: 1.0, 0.52: 0.52, 0.62: 0.40, 1.0: 0.0})
 set_table = _back(lift_table, {0.0: 1.0, 0.50: 0.50, 0.62: 0.38, 1.0: 0.0})
 shoulder_set = _back(shoulder_lift, {0.0: 1.0, 0.15: 0.90, 0.64: 0.38, 0.72: 0.30, 1.0: 0.0})
 bucket_set = _back(bucket_lift, {0.0: 1.0, 0.52: 0.50, 0.62: 0.38, 1.0: 0.0})
+staff_set = _back(staff_take, {0.0: 1.0, 0.50: 0.50, 0.60: 0.42, 1.0: 0.0})
 
 _WALK, _IDLE = base().seconds("Walk_Loop"), base().seconds("Idle_Loop")
 
@@ -494,4 +521,6 @@ CLIPS = {
     "Shoulder_Set": Gesture(shoulder_set, 4.8, loop=False, at=0.65, hand="both"),
     "Bucket_Lift": Gesture(bucket_lift, 2.4, loop=False, at=0.46),
     "Bucket_Set": Gesture(bucket_set, 2.4, loop=False, at=0.54),
+    "Staff_Take": Gesture(staff_take, 1.9, loop=False, at=0.46),
+    "Staff_Set": Gesture(staff_set, 2.0, loop=False, at=0.54),
 }

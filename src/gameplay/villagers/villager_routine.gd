@@ -13,7 +13,8 @@
 ##   "glance"   false when the gesture keeps the eyes on the work
 ##   "touch"    [x, height over the floor, z] the point the hands work at: they reach it whatever
 ##              the size of the figure
-##   "take"     id of the VillageItem to pick up here; the step lasts as long as the gesture
+##   "take"     id of the VillageItem to pick up here; the step lasts as long as the gesture, and
+##              is passed over when the thing is not here
 ##   "leave"    where to put down what is carried: [x, height, z, yaw], "back" for where it was in
 ##              the morning, or "away" for out of sight
 ##   "by"       point of the village's "ways" next to this place: the walk goes along the ways
@@ -61,14 +62,24 @@ const LIFTS := {
 	"shoulder":
 	{"take": [&"Shoulder_Lift", &"Shoulder_Lift"], "leave": [&"Shoulder_Set", &"Shoulder_Set"]},
 	"side": {"take": [&"Bucket_Lift", &"Bucket_Lift"], "leave": [&"Bucket_Set", &"Bucket_Set"]},
-	"hand": {"take": [&"PickUp_Table", &"PickUp_Table"], "leave": [&"Interact", &"Interact"]},
+	"hand": {"take": [&"Staff_Take", &"Staff_Take"], "leave": [&"Staff_Set", &"Staff_Set"]},
 }
+## The thing in hand comes to its place in the last of this time before it is let go (s).
+const SET_EASE := 0.45
+## So near a corner of the way one already turns to the next (m).
+const CORNER := 0.25
 ## Hands higher than this over the floor pick from a table (m).
 const TABLE := 0.55
+## Farther than this from the place of a step, its thing cannot be picked up (m).
+const AT_HAND := 1.3
 ## On decks and stairs: how far over and under the feet the floor is looked for (m), and how
-## fast the body rises and sinks to it.
-const FLOOR_UP := 0.6
+## fast the body rises and sinks to it. The highest stair, and lower than any seat.
+const FLOOR_UP := 0.32
 const FLOOR_DOWN := 1.2
+## Widest crack between two floors that one walks over without falling in (m).
+const CRACK := 0.35
+## The floor in front of a seat, from its middle (m).
+const BEFORE_SEAT := 0.45
 const FLOOR_EASE := 10.0
 const LAYER_WORLD := 1
 const SIT_DOWN := &"Sitting_Enter"
@@ -109,6 +120,7 @@ var _spin := 0.0
 var _restless := 6.0
 var _handled := false
 var _floor := NAN
+var _firm := Vector2.INF
 
 
 ## `data` is one entry of "people"; the villager starts at the first step, or at "start".
@@ -170,6 +182,7 @@ func follow_hour(hour: float, at_once := false) -> void:
 	_part = _next_part
 	step = 0
 	if not at_home:
+		_empty_hands()
 		_place()
 
 
@@ -179,7 +192,8 @@ func advance(delta: float, wren: Node3D) -> void:
 		return
 	_look(wren)
 	# Whoever has something in hand puts it down first.
-	if _called and phase in [Phase.TURN, Phase.STAY] and carried() == null:
+	var setting := phase == Phase.STAY and current().has("leave") and _left > 0.0
+	if _called and not setting and phase in [Phase.TURN, Phase.STAY] and carried() == null:
 		_called = false
 		_going_home = true
 		_leave(_way_home(step), _point(person["home"]))
@@ -209,7 +223,7 @@ func stand_at_step(index: int) -> void:
 ## Sends the villager home for the night, through `home` ([x, z] of the door); without a home
 ## they stay out. `seen` false: nobody watches, so they are gone at once.
 func go_home(seen: bool) -> void:
-	if at_home or _going_home or not person.has("home"):
+	if at_home or (_going_home and seen) or not person.has("home"):
 		return
 	# Whoever is walking gets to their place first: the way home is known only from there.
 	_called = seen
@@ -218,8 +232,8 @@ func go_home(seen: bool) -> void:
 
 
 ## Morning: the villager comes out of the door and takes up the first step, by the same way
-## they go home from there.
-func come_out() -> void:
+## they go home from there. `seen` false: nobody watches, so they are already at work.
+func come_out(seen := true) -> void:
 	_called = false
 	if not at_home and not _going_home:
 		return
@@ -230,6 +244,9 @@ func come_out() -> void:
 	_part = _next_part
 	step = 0
 	_by = person.get("home_by", "")
+	if not seen:
+		_place()
+		return
 	if _uses_ways(current()):
 		_go_to_step()
 		return
@@ -257,17 +274,22 @@ func _uses_ways(data: Dictionary) -> bool:
 func _enter() -> void:
 	at_home = true
 	_going_home = false
-	_seated = false
-	villager.reach_down(0.0)
-	_floor = _written_height(person["home"])
-	if carried() != null:
-		carried().back_to_start()
-		villager.hands.item = null
+	_at_ease()
+	_floor = _height_of(person["home"], person.get("home_by", ""))
+	_empty_hands()
 	var door := _point(person["home"])
 	villager.position = _on_ground(door)
 	villager.play(_idle())
 	_body_on(false)
 	hide()
+
+
+## Puts what is carried back where it was in the morning.
+func _empty_hands() -> void:
+	if carried() == null:
+		return
+	carried().back_to_start()
+	villager.hands.item = null
 
 
 func _stay(delta: float) -> void:
@@ -296,8 +318,7 @@ func _next_step() -> int:
 	for i in steps().size():
 		next = (next + 1) % steps().size()
 		var data: Dictionary = steps()[next]
-		var free := data.has("take") and items[data["take"]].is_free()
-		if data.has("take") and (in_hand or not free):
+		if data.has("take") and (in_hand or not _is_at_hand(data)):
 			continue
 		if data.has("leave") and not in_hand:
 			continue
@@ -305,20 +326,36 @@ func _next_step() -> int:
 	return next
 
 
+## True when the thing of a step is free, and near enough to its place to be picked up.
+func _is_at_hand(data: Dictionary) -> bool:
+	var item := items[data["take"]]
+	var from := _point(data["at"]) if data.has("at") else _flat(villager.position)
+	var there := global_transform.affine_inverse() * item.global_position
+	return item.is_free() and from.distance_to(_flat(there)) < AT_HAND
+
+
 ## At the right moment of the gesture the thing passes to the hands, or from them.
 func _handle() -> void:
-	if _handled or not (current().has("take") or current().has("leave")):
+	if not (current().has("take") or current().has("leave")):
 		return
 	var animator := villager.animator
+	var clip := StringName(animator.current_animation)
 	var length := animator.current_animation_length
-	var at := float(Villager.work_of(StringName(animator.current_animation)).get("at", 0.5))
-	if animator.current_animation_position < at * length:
+	villager.hands.follow_heave(clip, animator.current_animation_position / maxf(length, 0.01))
+	if _handled:
+		return
+	var at := float(Villager.work_of(clip).get("at", 0.5)) * length
+	var before := at - animator.current_animation_position
+	if before > 0.0:
+		if current().has("leave") and carried() != null and not _goes_away():
+			villager.hands.goal = global_transform * _leave_place(carried())
+			villager.hands.nearness = 1.0 - smoothstep(0.0, SET_EASE, before)
 		return
 	_handled = true
 	villager.hands.free_hands()
 	if current().has("take"):
 		var item := items[current()["take"]]
-		if item.is_free():
+		if _is_at_hand(current()):
 			item.taken_by(villager)
 			villager.hands.item = item
 		return
@@ -326,14 +363,23 @@ func _handle() -> void:
 	villager.hands.item = null
 	if item == null:
 		return
-	if current()["leave"] is String and current()["leave"] == "away":
+	if _goes_away():
 		item.put_away()
 	else:
 		item.put_down(global_transform * _leave_place(item))
 
 
+## True when what is left is carried out of sight.
+func _goes_away() -> bool:
+	return current()["leave"] is String and current()["leave"] == "away"
+
+
 ## Where the thing in hand goes down, in the space of the village.
 func _leave_place(item: VillageItem) -> Transform3D:
+	return item.across(_place_of(item), villager.basis.x)
+
+
+func _place_of(item: VillageItem) -> Transform3D:
 	if current()["leave"] is String:
 		return item.start()
 	var spot: Array = current()["leave"]
@@ -379,6 +425,7 @@ func _go_to_step(via: Array = current().get("via", [])) -> void:
 
 ## Sets out, after standing up if they were seated.
 func _leave(via: Array, goal: Vector2) -> void:
+	villager.hands.free_hands()
 	if not _seated:
 		_set_out(via, goal)
 		return
@@ -424,8 +471,8 @@ func _walk_clip() -> StringName:
 func _walk(delta: float, wren: Node3D) -> void:
 	var here := _flat(villager.position)
 	var toward := _way[0] - here
-	if toward.length() < REACHED:
-		_way.pop_front()
+	if toward.length() < (REACHED if _way.size() == 1 else CORNER):
+		_find_floor(_way.pop_front())
 		if _way.is_empty():
 			_arrive()
 			return
@@ -443,10 +490,18 @@ func _walk(delta: float, wren: Node3D) -> void:
 	_show_walk(_pace / speed)
 	var way := Vector2(sin(villager.rotation.y), cos(villager.rotation.y))
 	# The last bit goes straight to the point, or they would circle around it.
-	if toward.length() < 0.5:
-		way = toward.normalized()
+	if _way.size() == 1:
+		var near := 1.0 - smoothstep(0.15, 0.7, toward.length())
+		way = way.lerp(toward.normalized(), near).normalized()
 	var next := here + way * minf(_pace * delta, toward.length())
 	villager.position = _follow_floor(next, delta)
+
+
+## Under a deck, or over it, for having missed its edge: the points of the ways know their floor.
+func _find_floor(point: Vector2) -> void:
+	var known := ways.height_of(point) if ways != null else NAN
+	if not is_nan(known) and not is_nan(_floor) and absf(known - _floor) > FLOOR_UP * 0.6:
+		_floor = known
 
 
 ## Metres still to walk.
@@ -508,6 +563,14 @@ func _turn(heading: float, delta: float) -> bool:
 
 
 func _start_gesture() -> void:
+	villager.hands.free_hands()
+	if current().has("take") and not _is_at_hand(current()):
+		# Somebody else was quicker.
+		var next := _next_step()
+		if next != step:
+			step = next
+			_go_to_step()
+			return
 	if current().has("sit") and not _seated:
 		phase = Phase.SIT_DOWN
 		_begin_change(SIT_DOWN)
@@ -534,7 +597,7 @@ func _work_point() -> Variant:
 		var item := items[data["take"]]
 		return global_transform.affine_inverse() * item.global_position + Vector3.UP * item.grip().y
 	if data.has("leave"):
-		if carried() == null or (data["leave"] is String and data["leave"] == "away"):
+		if carried() == null or _goes_away():
 			return null
 		return _leave_place(carried()).origin + Vector3.UP * carried().grip().y
 	if not data.has("touch"):
@@ -546,7 +609,9 @@ func _work_point() -> Variant:
 ## Starts to sit down or to stand up: the clip moves the body, this the height of the seat.
 func _begin_change(clip: StringName) -> void:
 	_change = 0.0
-	_low = _on_ground(_flat(villager.position)).y
+	# Who stands up goes back to the floor they sat down from: the step is already the next one.
+	if clip == SIT_DOWN:
+		_low = _before_seat(current()).y
 	_high = _seat_spot(current()).y if clip == SIT_DOWN else villager.position.y
 	villager.play(clip)
 
@@ -557,14 +622,32 @@ func _change_height(delta: float) -> void:
 	if phase == Phase.STAND_UP:
 		raised = 1.0 - raised
 	villager.position.y = lerpf(_low, _high, raised)
-	villager.reach_down(maxf(villager.position.y - _low, 0.0))
+	_lower_legs(villager.position.y - _low)
 	if _change < 1.0:
 		return
 	_seated = phase == Phase.SIT_DOWN
 	if _seated:
 		_start_gesture()
 	else:
+		_lower_legs(0.0)
 		_walk_off()
+
+
+## The feet of who sits stay on the floor, `drop` metres under the body.
+func _lower_legs(drop: float) -> void:
+	villager.reach_down(maxf(drop, 0.0))
+	villager.feet.drop = drop
+
+
+## On their feet with free hands, whatever they were doing.
+func _at_ease() -> void:
+	_seated = false
+	_lower_legs(0.0)
+	villager.hands.free_hands()
+	villager.hands.heave = 1.0
+	villager.blend.forget()
+	villager.feet.in_gait = false
+	villager.animator.speed_scale = 1.0
 
 
 ## Seated at once, with no change of pose.
@@ -573,12 +656,20 @@ func _sit() -> void:
 	var way := _toward_face(current())
 	var place := global_transform * seat
 	var facing := global_basis * Vector3(way.x, 0.0, way.y)
-	villager.sit(place, facing, _clip(), (global_transform * _on_ground(_flat(seat))).y)
+	_low = _before_seat(current()).y
+	villager.sit(place, facing, _clip(), global_position.y + _low)
+	villager.feet.drop = villager.position.y - _low
 	_seated = true
 
 
 func _seat(data: Dictionary) -> Vector3:
-	return _on_ground(_point(data["at"])) + Vector3.UP * float(data["sit"])
+	var at := _point(data["at"])
+	return Vector3(at.x, _before_seat(data).y + float(data["sit"]), at.y)
+
+
+## Where the feet of who sits rest: on the floor in front, never on the seat itself.
+func _before_seat(data: Dictionary) -> Vector3:
+	return _on_ground(_point(data["at"]) + _toward_face(data) * BEFORE_SEAT)
 
 
 func _seat_spot(data: Dictionary) -> Vector3:
@@ -588,8 +679,9 @@ func _seat_spot(data: Dictionary) -> Vector3:
 
 ## Straight to the current step, with no walk: at the start and out of sight.
 func _place() -> void:
+	_at_ease()
 	if current().has("at"):
-		_floor = _written_height(current()["at"])
+		_floor = _height_of(current()["at"], current().get("by", ""))
 		villager.position = _on_ground(_point(current()["at"]))
 	_by = current().get("by", _by)
 	villager.rotation.y = _facing()
@@ -663,7 +755,7 @@ static func _eyes_of(wren: Node3D) -> Node3D:
 
 
 func _facing() -> float:
-	if not current().has("face"):
+	if not current().has("face") and not current().has("sit"):
 		var work: Variant = _work_point()
 		if work == null:
 			return villager.rotation.y
@@ -677,7 +769,12 @@ func _facing() -> float:
 
 
 func _toward_face(data: Dictionary) -> Vector2:
-	return (_point(data["face"]) - _point(data["at"])).normalized()
+	var to: Vector2 = (
+		_point(data["face"])
+		if data.has("face")
+		else Vector2(float(data["touch"][0]), float(data["touch"][2]))
+	)
+	return (to - _point(data["at"])).normalized()
 
 
 func _seconds(value: Variant) -> float:
@@ -694,9 +791,11 @@ func _on_ground(at: Vector2) -> Vector3:
 	return Vector3(at.x, ground_height(height_at, at), at.y)
 
 
-## The height a point is written with, or NAN.
-static func _written_height(point: Array) -> float:
-	return float(point[2]) if point.size() > 2 else NAN
+## The height a point is written with, or the one its point of the ways has, or NAN.
+func _height_of(point: Array, by: String) -> float:
+	if point.size() > 2:
+		return float(point[2])
+	return ways.height_of(_point(point)) if ways != null and by != "" else NAN
 
 
 ## Decks and stairs: what is under the feet, looked for around the height they are at now.
@@ -710,11 +809,16 @@ func _solid_height(at: Vector2) -> float:
 	)
 	query.exclude = [(villager.get_node("Body") as AnimatableBody3D).get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	if hit.is_empty():
-		# Away from Wren the terrain has no body to hit, while decks and stairs always do.
-		_floor = NAN
-		return ground_height(height_at, at)
-	_floor = (global_transform.affine_inverse() * (hit["position"] as Vector3)).y
+	# Away from Wren the terrain has no body to hit, while decks and stairs always do.
+	var under := ground_height(height_at, at)
+	if not hit.is_empty():
+		under = (global_transform.affine_inverse() * (hit["position"] as Vector3)).y
+	# The ray went through a crack between two planks: nobody falls there.
+	var is_crack := not is_nan(_floor) and under < _floor - FLOOR_UP
+	if is_crack and at.distance_to(_firm) < CRACK:
+		return _floor
+	_firm = at
+	_floor = under
 	return _floor
 
 

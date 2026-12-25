@@ -141,7 +141,7 @@ static func _parts(person: Dictionary) -> Array:
 
 func _check(routine: VillagerRoutine) -> void:
 	var found := {}
-	var worst := {"floor": 0.0, "hands": 0.0}
+	var worst := {"floor": 0.0, "hands": 0.0, "where": "", "who": ""}
 	var never := []
 	var parts := _parts(routine.person)
 	for part: Array in parts:
@@ -161,6 +161,7 @@ func _check(routine: VillagerRoutine) -> void:
 		for i in (part[1] as Array).size():
 			if not seen.has(i):
 				never.append("%s:%d" % [part[0], i])
+	var seats := _seats(routine, parts)
 	var lost := []
 	if routine.person.has("home"):
 		for i in routine.steps().size():
@@ -182,10 +183,41 @@ func _check(routine: VillagerRoutine) -> void:
 			routine.come_out()
 	print(
 		(
-			"CHECK %s: floor gap %.3f, hands %.2f from the work, touches %s, never %s, lost %s"
-			% [routine.name, worst["floor"], worst["hands"], found, never, lost]
+			"CHECK %s: floor gap %.3f %s, hands %.2f %s, touches %s, never %s, lost %s, seats %s"
+			% [
+				routine.name,
+				worst["floor"],
+				worst["where"],
+				worst["hands"],
+				worst["who"],
+				found,
+				never,
+				lost,
+				seats
+			]
 		)
 	)
+
+
+## The seats that are not as high as "sit" says: [part, step, height of the seat over the floor].
+func _seats(routine: VillagerRoutine, parts: Array) -> Array:
+	var wrong := []
+	for p in parts.size():
+		var steps: Array = parts[p][1]
+		for i in steps.size():
+			if not steps[i].has("sit"):
+				continue
+			var at := Vector2(steps[i]["at"][0], steps[i]["at"][1])
+			routine._floor = routine._height_of(steps[i]["at"], steps[i].get("by", ""))
+			var low := routine._before_seat(steps[i]).y
+			var top := _ground.floor_at(Vector3(at.x, low, at.y), 0.8, 0.3)
+			if (
+				not is_nan(top)
+				and top > low + 0.05
+				and absf(top - low - float(steps[i]["sit"])) > 0.03
+			):
+				wrong.append([p, i, snappedf(top - low, 0.01)])
+	return wrong
 
 
 ## Adds to `found` what the person bumps into here, to `worst` how far the feet are off.
@@ -197,21 +229,25 @@ func _probe(routine: VillagerRoutine, moment: String, found: Dictionary, worst: 
 			var key := "%s %s" % [body, moment]
 			if not found.has(key):
 				found[key] = Vector2(at.x, at.z).snappedf(0.1)
-	if routine.current().has("sit"):
+	if routine.phase != VillagerRoutine.Phase.WALK:
 		return
-	var height := _ground.floor_at(at, 1.0, 1.0)
+	var height := _ground.floor_at(at, VillagerRoutine.FLOOR_UP, 1.0)
 	if not is_nan(height):
-		worst["floor"] = maxf(worst["floor"], absf(at.y - height))
+		if absf(at.y - height) > worst["floor"]:
+			worst["floor"] = absf(at.y - height)
+			worst["where"] = "%s %s" % [moment, at.snappedf(0.1)]
 
 
 ## How much farther than the arms go the point of work is.
 func _measure_hands(routine: VillagerRoutine, worst: Dictionary) -> void:
 	var work: Variant = routine._work_point()
-	if work == null:
+	if work == null or routine._handled:
 		return
 	var spot := routine.villager.work_spot(routine._clip())
 	var gap := (work as Vector3) - routine.villager.position - routine.villager.basis * spot
-	worst["hands"] = maxf(worst["hands"], gap.length())
+	if gap.length() > worst["hands"]:
+		worst["hands"] = gap.length()
+		worst["who"] = "%s %s" % [routine._clip(), work]
 
 
 ## Every walk of a day: from each step to the next, from each to the next part, to the door.
@@ -369,16 +405,22 @@ func _strip(routine: VillagerRoutine) -> void:
 ## In front of the person, from the first side where nothing hides them.
 func _frame(routine: VillagerRoutine) -> void:
 	var at := routine.villager.global_position
-	var space := _world.get_world_3d().direct_space_state
-	for side: float in SIDES:
-		var turn := routine.villager.global_rotation.y + side
-		var eye := at + Vector3(sin(turn) * 2.6, 1.6, cos(turn) * 2.6)
-		eye.y = maxf(eye.y, _world.height_at(eye.x, eye.z) + 1.2)
-		_camera.look_at_from_position(eye, at + Vector3.UP * 0.8)
-		var ray := PhysicsRayQueryParameters3D.create(eye, at + Vector3.UP * 0.9)
-		ray.exclude = [(routine.villager.get_node("Body") as AnimatableBody3D).get_rid()]
-		if space.intersect_ray(ray).is_empty():
-			return
+	var body := (routine.villager.get_node("Body") as AnimatableBody3D).get_rid()
+	for far: float in [2.6, 1.9, 3.4]:
+		for side: float in SIDES:
+			var turn := routine.villager.global_rotation.y + side
+			var eye := at + Vector3(sin(turn) * far, 1.6, cos(turn) * far)
+			eye.y = maxf(eye.y, _world.height_at(eye.x, eye.z) + 1.2)
+			_camera.look_at_from_position(eye, at + Vector3.UP * 0.8)
+			if _sees(eye, at + Vector3.UP * 0.9, body) and _sees(at + Vector3.UP * 1.3, eye, body):
+				return
+
+
+## Nothing between two points, looked for from the first: from inside a wall it is not seen.
+func _sees(from: Vector3, to: Vector3, but: RID) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(from, to)
+	ray.exclude = [but]
+	return _world.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 func _views(suffix: String) -> void:

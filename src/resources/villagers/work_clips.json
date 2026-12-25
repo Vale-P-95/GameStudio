@@ -12,6 +12,39 @@
 		]
 	},
 	"clips": {
+		"Farm_Harvest": {
+			"at": 0.45,
+			"hand": "R"
+		},
+		"Hammer": {
+			"at": 0.05,
+			"hand": "R"
+		},
+		"Interact": {
+			"at": 0.4,
+			"hand": "L"
+		},
+		"PickUp_Table": {
+			"at": 0.3,
+			"hand": "L"
+		},
+		"Saw": {
+			"at": 0.45,
+			"hand": "R"
+		},
+		"Sitting_Whittle": {
+			"at": 0.2,
+			"hand": "R"
+		},
+		"Stir": {
+			"at": 0.3,
+			"hand": "R"
+		},
+		"TreeChopping": {
+			"at": 0.25,
+			"hand": "R",
+			"speed": 0.72
+		},
 		"Adze_Beam": {
 			"at": 0.18888888888888888,
 			"hand": "both",
@@ -288,8 +321,16 @@
 			"at": 0.5,
 			"hand": "R"
 		},
+		"Staff_Set": {
+			"at": 0.54,
+			"hand": "R"
+		},
 		"Staff_Shift": {
 			"at": 0.7,
+			"hand": "R"
+		},
+		"Staff_Take": {
+			"at": 0.46,
 			"hand": "R"
 		},
 		"Stamp_Ledger": {

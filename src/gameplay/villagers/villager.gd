@@ -33,6 +33,8 @@ static var _file: Dictionary = {}
 static var _work: Dictionary = {}
 static var _clips: AnimationLibrary
 static var _materials: Dictionary[String, ShaderMaterial] = {}
+static var _tools: Dictionary[String, PackedScene] = {}
+static var _tools_paint: Material
 
 ## Which villager this is: a key of villagers.json.
 @export var figure: StringName = &"pim"
@@ -46,6 +48,7 @@ static var _materials: Dictionary[String, ShaderMaterial] = {}
 var model: Node3D
 var skeleton: Skeleton3D
 var animator: AnimationPlayer
+var blend: VillagerBlend
 var feet: VillagerFooting
 var hands: VillagerHands
 
@@ -64,6 +67,9 @@ static func create(who: StringName, clip: StringName = &"") -> Villager:
 	villager.name = String(who).to_pascal_case()
 	villager.figure = who
 	villager.start_clip = clip
+	# They move with the frames and not with the physics: between two ticks the engine would show
+	# them where they were, and their feet would be looked for there.
+	villager.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	return villager
 
 
@@ -85,6 +91,10 @@ func _ready() -> void:
 	skeleton.motion_scale = _data["motion_scale"]
 	_dress()
 	_proportion()
+	blend = VillagerBlend.new()
+	blend.name = "Blend"
+	skeleton.add_child(blend)
+	blend.configure(skeleton, _settings["blend_time"])
 	feet = VillagerFooting.new()
 	feet.name = "Feet"
 	skeleton.add_child(feet)
@@ -97,7 +107,6 @@ func _ready() -> void:
 	animator.name = "AnimationPlayer"
 	model.add_child(animator)
 	animator.add_animation_library(&"", _library())
-	animator.playback_default_blend_time = _settings["blend_time"]
 	play(start_clip if start_clip != &"" else StringName(_data["idle"]))
 	add_child(WorkSounds.new(self))
 
@@ -107,7 +116,12 @@ func _ready() -> void:
 func play(clip: StringName, speed: float = 1.0) -> bool:
 	if not animator.has_animation(clip):
 		return false
-	animator.play(clip, -1.0, speed)
+	var changes := animator.current_animation != String(clip)
+	animator.play(clip, 0.0, speed * float(work_of(clip).get("speed", 1.0)))
+	if changes:
+		# At once in the pose of the new clip, so that the blend measures the gap from it.
+		animator.advance(0.0)
+		blend.start()
 	var held := hands.item.tool_name() if hands.item != null else ""
 	var wanted: String = work_of(clip).get("tool", "")
 	_take_tool(wanted if wanted != held else "")
@@ -180,10 +194,15 @@ func _take_tool(tool_name: String) -> void:
 
 ## A tool of village_tools, painted.
 static func tool_model(tool_name: String, visible_to: float) -> Node3D:
-	var made := (load(TOOLS % [tool_name, tool_name]) as PackedScene).instantiate() as Node3D
+	# Kept until the land is left: tools change at every step of the day.
+	if not _tools.has(tool_name):
+		_tools[tool_name] = load(TOOLS % [tool_name, tool_name])
+	if _tools_paint == null:
+		_tools_paint = load(TOOLS_PAINT)
+	var made := _tools[tool_name].instantiate() as Node3D
 	for mesh: MeshInstance3D in made.find_children("*", "MeshInstance3D", true, false):
 		mesh.visibility_range_end = visible_to
-		mesh.material_override = load(TOOLS_PAINT)
+		mesh.material_override = _tools_paint
 	return made
 
 
@@ -217,6 +236,8 @@ func walk_clip() -> StringName:
 ## video card, and the lands have different people.
 static func forget() -> void:
 	_materials.clear()
+	_tools.clear()
+	_tools_paint = null
 
 
 ## The clip of the figure at rest.

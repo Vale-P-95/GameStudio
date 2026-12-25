@@ -21,6 +21,7 @@ const CLIPS := {
 }
 ## Seconds to pass from the ground to the hands and back.
 const PASS := 0.18
+const PASS_HEAVY := 0.4
 const RENEW := 90.0
 ## The goods and benches of the villages share one paint, with the thin line around them.
 const GOODS := "/village_goods/"
@@ -28,6 +29,8 @@ const GOODS_PAINT := "res://assets/art/3d/props/village_goods/village_goods.tres
 
 var data: Dictionary = {}
 var carrier: Node3D
+## Set in the morning: it goes back to its place as soon as nobody looks.
+var is_new_day := false
 
 var _start := Transform3D.IDENTITY
 var _from := Transform3D.IDENTITY
@@ -39,6 +42,7 @@ var _gone := 0.0
 static func create(entry: Dictionary, place: Transform3D, visible_to: float) -> VillageItem:
 	var item := VillageItem.new()
 	item.data = entry
+	item.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	item.name = String(entry["id"]).to_pascal_case()
 	item._start = place
 	item.transform = place
@@ -79,14 +83,23 @@ func grip() -> Vector2:
 
 func taken_by(who: Node3D) -> void:
 	carrier = who
-	_from = global_transform
+	_from = across(global_transform, who.global_basis.x)
 	_passing = 0.0
 	show()
 
 
+## What goes on the shoulder lies across the body before and after: either way round, since its
+## ends are the same, so that it never spins in the hands. `side` is the left of who carries it.
+func across(place: Transform3D, side: Vector3) -> Transform3D:
+	if hold() == "shoulder" and place.basis.z.dot(side) < 0.0:
+		place.basis = Basis(Vector3.UP, PI) * place.basis
+	return place
+
+
 ## Follows the hands: `held` is where they have it now.
 func follow(held: Transform3D, delta: float) -> void:
-	_passing = minf(_passing + delta / PASS, 1.0)
+	var seconds := PASS_HEAVY if hold() == "shoulder" else PASS
+	_passing = minf(_passing + delta / seconds, 1.0)
 	global_transform = _from.interpolate_with(held, smoothstep(0.0, 1.0, _passing))
 
 
@@ -126,3 +139,14 @@ func wait(delta: float, seen: Callable) -> void:
 	_gone -= delta
 	if _gone <= 0.0 and not seen.call(get_parent_node_3d().global_transform * _start.origin):
 		back_to_start()
+
+
+## Puts it back in the morning, when nobody looks at it nor at its place.
+func tidy(seen: Callable) -> void:
+	if not is_new_day or carrier != null:
+		return
+	var place := get_parent_node_3d().global_transform * _start.origin
+	if seen.call(global_position) or seen.call(place):
+		return
+	is_new_day = false
+	back_to_start()
