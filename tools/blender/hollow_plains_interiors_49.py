@@ -1,0 +1,3 @@
+# Quanti oggetti che si toccano tiene ogni stanza: ogni cosa in vista ha un motivo, il riempimento non copre i pezzi scelti a mano.
+FEW.update({n: 16 for n in ('bakery', 'bakery_cellar', 'bakery_loft', 'windmill_base', 'windmill_top', 'paper_shop', 'paper_loft', 'cd_long_house', 'cd_root_hut', 'cd_saw_hall', 'gate_room', 'keep_archive', 'ev_gate_room', 'ev_pavilion_room',
+    'ev_water_mill', 'ev_slope_house', 'ev_weaver_house', 'ev_tea_shop', 'floe_ice_cellar', 'floe_outpost_room', 'nr_shell_up', 'herbalist', 'potter', 'inn_landing', 'granary_room', 'tower_top')}, elders_hall=26, house_courtyard=22, house_wavy=20, ev_teahouse=20)

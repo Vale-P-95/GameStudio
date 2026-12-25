@@ -637,7 +637,7 @@ def main():
     rd = lambda f, d: json.load(open(f"{OUT}/{f}")) if os.path.exists(f"{OUT}/{f}") else d; data = rd("interiors.json", dict(rooms={})); data['look'] = LOOK; furn = rd("furniture.json", {}); zlib = __import__('zlib')
     for name, fn in ROOMS.items():
         if ONLY and name not in ONLY: continue
-        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); grow(rm, *SPACE.get(name, (1, 1))); settle(rm, random.Random(name+"vita")); rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
+        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); grow(rm, *(q*w for q, w in zip(SPACE.get(name, (1, 1)), WIDER.get(name, (1, 1))))); settle(rm, random.Random(name+"vita")); rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
         walk(rm, name); cb = MB(); vs, fs = [], []
         for M, a, b_ in (c_ for i_, c_ in enumerate(rm.col) if i_ not in getattr(rm, 'loose', ())): k = len(vs); vs += [M @ Vector((x, y, z)) for x in (a[0], b_[0]) for y in (a[1], b_[1]) for z in (a[2], b_[2])]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
         for key in ('ramp', 'stair'):

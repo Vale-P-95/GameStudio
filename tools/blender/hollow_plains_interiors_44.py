@@ -44,12 +44,18 @@ def f44_cloth(mb, prof, col, c, n=26, wob=.05):
 F44_S, F44_C = (2.22, 1.95), (1.35, 1.34)                                                          # albero in piedi e asse delle macine, misure finali
 def f44_water_mill(R):
     rm = Room('ev_water_mill'); X, Y, h = 2.75, 3.1, 3.05; k, kv = SPACE['ev_water_mill']; S, C_ = F44_S, F44_C
-    F = vale_room(rm, R, X, Y, h, [('WallLeft', Y, '#6E8A5E', '#7A4E2C', 'outside')], [('WallFront', 3.9, 1.15, .95, .95), ('WallBack', 1.0, 1.25, .80, .80)], '#6E4A30', {'*': '#D2C6AC', 'WallRight': '#B9B2A6'}, dado=.95, fcol=('#9A948E', '#8A8690', '#A69E92', '#7E7A84'), n=3, hole=(2.47/k, 2.89/k, .88/k, 3.02/k))
+    F = vale_room(rm, R, X, Y, h, [('WallLeft', Y, '#6E8A5E', '#7A4E2C', 'outside')], [('WallFront', 3.9, 1.15, .95, .95), ('WallBack', 1.0, 1.25, .80, .80)], '#6E4A30', {'*': '#CDC6AC', 'WallRight': '#AEB09C'}, foot='#87907A', dado=.95, fcol=('#9A948E', '#8A8690', '#A69E92', '#7E7A84'), n=3, hole=(2.47/k, 2.89/k, .88/k, 3.02/k))
     # luce sulla gora: il muro si apre davvero sulla ruota
     m = rm.g['WallRight']; y0, y1, z0, z1 = 1.38/k, 2.52/k, 1.34/kv, 2.28/kv; near = lambda v: abs(v.x-X) < .10 and y0-.13 < v.y < y1+.13 and z0-.13 < v.z < z1+.13
     for i, v in enumerate(m.v):
         if near(v): m.v[i] = Vector((v.x, *(min((a, b), key=lambda e: abs(e-q)) if min(abs(q-a), abs(q-b)) < .125 else q for q, a, b in ((v.y, y0, y1), (v.z, z0, z1)))))
     ok = [i for i, f in enumerate(m.f) if not (all(near(m.v[j]) for j in f) and y0 < sum(m.v[j].y for j in f)/len(f) < y1 and z0 < sum(m.v[j].z for j in f)/len(f) < z1)]; m.f, m.uv, m.m, m.sm = ([L[i] for i in ok] for L in (m.f, m.uv, m.m, m.sm))
+    for g, (x, y, rz, L) in F.items():                                                               # muschio sullo zoccolo: tanto dalla parte della gora, poco alla porta
+        with put(rm.g[g], x, y, 0, rz):
+            for _ in range({'WallRight': 60, 'WallBack': 40, 'WallFront': 34}.get(g, 22)):
+                t, z = R.uniform(.15, L-.15), .92*R.random()**1.5+.02
+                if g == 'WallLeft' and abs(t-Y) < .85: continue
+                q = R.uniform(.10, .30); soft(rm.g[g], (t, -.105, z), (q, .075, q*R.uniform(.22, .42)), R.choice(('#5E7A3E', '#6E8A46', '#4E6A3A', '#7E9450')), 2.2, .22, 8, 4)
     W = lambda a, x: Matrix.Translation((x, S[1]/k, z0)) @ Matrix.Rotation(math.radians(a), 4, 'Z'); n = len(WINDOWS); place_at(rm, p_f44_race(R), 3.245, S[1], -90, 0, 'WallRight', False); del WINDOWS[n:]; WINDOWS.append((W(-90, X), (y1-y0), z1-z0)); rm.open = [(W(90, X+.12), (y1-y0)*.9, z1-z0)]
     place_at(rm, p_f44_pit(R), 2.68, 1.95, 0, 0, 'Base', False); place_at(rm, p_f44_pit_wheel(R), *S); place_at(rm, p_f44_stones(R), *C_); place_at(rm, p_f44_overhead(R), *S, 0, 0, 'Base', False); place_at(rm, p_f44_sack_stand(R), C_[0]-.362, C_[1]-.995, 0, solid=.8); place_at(rm, p_f44_hopper_step(R), C_[0]-.98, C_[1]+.02, -90)
     place_at(rm, p_f44_trap(R), 1.95, -1.35, 0, 0, 'Base', False); place_at(rm, p_f44_hoist_hook(R), 1.95, -1.35, 0, 0, 'Base', False)
@@ -58,8 +64,10 @@ def f44_water_mill(R):
     # arrivo: pesa, taglie dei clienti, carretto; fondo: macina da battere; vicino alla scala l'angolo del mugnaio
     place_at(rm, p_scale_bench(R), -2.90, 2.25, 90); place_at(rm, p_f44_tallies(R), -3.19, 2.25, 90, 1.62, 'WallLeft', False); place_at(rm, p_handcart(R), -1.70, 2.95, 0); place_at(rm, p_f44_dressing(R), -.15, 3.58, 0); place_at(rm, p_dead_sacks(R), -.15, 3.60, 0, 2.42, 'WallBack', False)
     place_at(rm, p_grain_bin(R, .30, .80), .98, 3.22, 0); place_at(rm, p_f44_rest(R), -2.95, -1.75, 90); place_at(rm, p_pegs(R, .7, ((-.16, .32, .95, '#8A8E7E'), (.16, .28, .5, STRAWC))), -3.19, -2.95, 90, 1.85, 'WallLeft', False); m = MB(); merge(m, p_flour_sieves(R), 0, 0, 1.46); place_at(rm, m, 1.62, -2.52, 180, 0, 'Base', False)
+    place_at(rm, p_wall_lantern(R), 3.19, -2.72, -90, 1.72, 'WallRight', False); warm_at(rm, 2.62, -2.80, 1.46, '#FFB45E', 1.15, 3.4)                         # lume del sottoscala: i sacchi si contano anche li'
     b = rm.g['Base']; dust(b, R, .95/k, .10/k, .017, 1.5, .9, ground='#8A8690', k=260); dust(b, R, 1.6/k, -.65/k, .017, .8, 1.2, ground='#8A8690', k=120)
     for x, y, z, d, e in ((.62, .30, 3.02, .70, 1.5), (-2.05, 1.30, 3.02, .62, 1.2), (-1.55, -1.65, 3.02, .75, 1.3), (2.70, -.85, 3.02, .62, 1.2)): place_at(rm, p_hex_lantern(R, d), x, y, R.uniform(-20, 20), z, 'Ceiling', False); warm_at(rm, x, y, z-d-.30, '#FFB45E', e, 4.6)
+    m = MB(); prop(m, 'spool', 'f44_spago', lambda o, Q: spool(o, Q, 0, 0, 0, '#D9C49A'), 0, 0, 0); place_at(rm, m, .72, -3.08, 0, .345, solid=False)      # lo spago per legare i sacchi
     rm.exits += [dict(to='ev_mill_loft', at=[xs+1.36, h, Y-.54])]; return rm
 def p_f44_race(R):
     """La gora vista dal varco: telaio, spalle profonde, sbarre, ruota a pale sotto la doccia, acqua. x lungo il muro, +Y fuori."""
@@ -346,6 +354,7 @@ def p_f44_tea_ring(R):
         mb.cls = o; x, y = P(r1-.03, a0); seg(mb, R, (x*.985, y*.985, h-.05), (x*.985, y*.985, 0), (.085, .085), PINEG, .018); soft(mb, (x*.985, y*.985, .0), (.12, .12, .06), '#2E5E44', 2.6, 0, 12, 7)
         x2, y2 = P(r1-.05, a1); x3, y3 = P(r1-.05, a0); seg(mb, R, (x3, y3, h-.10), (x2, y2, h-.10), (.030, .085), PINEG, .010)
         f44_wedge(mb, .33, .425, T*(i-.5)/8+.006, T*(i+.5)/8-.006, 0, h+.045, ('#A39C96', '#928C94', '#B2A89C')[i % 3], 3, reg=S_PAINT[0])
+    for i in range(12): f44_wedge(mb, .305, .455, T*i/12+.012, T*(i+1)/12-.012, h+.040, h+.040+R.uniform(.050, .060), ('#B8AFA4', '#A39C96', '#C2B8AA')[i % 3], 2, reg=S_PAINT[0])      # cornice di pietra: tiene braci e cenere lontane dal legno
     turn(mb, [(.335, .36, .5), (.24, .365, .8), (.10, .385, .95), (0, .39, 1)], '#8A7C74', reg=PLASTER, n=28, wob=.05)
     for i in range(34):                                                                             # carbone acceso
         a, q = 2.4*i, .25*((i+.5)/34)**.5; z = .375+.055*(1-q/.25); lit = q < .19 and i % 5
@@ -364,6 +373,19 @@ def f44_tea_bowl(m, c):
 def f44_teapot(m, Q):
     """Teierina panciuta di smalto verde acqua col manico di canna."""
     turn(m, [(0, 0, .5), (.050, 0, .6), (.078, .025, .9), (.086, .060, 1), (.070, .095, 1), (.040, .110, .9), (.042, .115, 1.1), (.020, .128, 1), (0, .130, 1)], '#4E9A94', reg=PLASTER, n=26, sm=1); soft(m, (0, 0, .127), (.020, .020, .020), '#E8D9B0', 2, 0, 10, 7); tube(m, [(.072, 0, .055), (.105, 0, .070), (.125, 0, .105)], .015, .008, '#4E9A94', 9, PLASTER); tube(m, [(-.060, 0, .095), (-.058, 0, .165), (0, 0, .195), (.058, 0, .165), (.060, 0, .095)], .007, col='#C79C56', n=7, reg=PLASTER); [ring_rod(m, (x, 0, z), .009, .003, '#8A6A34', 8, 'y') for x, z in ((-.058, .150), (.058, .150), (0, .195))]
+def p_f44_smoke_cap(R):
+    """Lo sfiato al colmo: collare annerito dal fumo, stecche inclinate con il cielo in mezzo, tappo di tavole rialzato. Origine sul collare."""
+    mb = MB(); n = 16
+    with glow(mb, '#D6E6EE'): sheet(mb, lambda u, v: Vector((.365*math.cos(6.2832*u), .365*math.sin(6.2832*u), .03+.17*v)), 24, 1, PLASTER, 1., lambda u, v: (.4, .4), flip=True)
+    turn(mb, [(.36, -.03, .6), (.44, -.06, .9), (.45, .00, 1), (.35, .035, .8), (.33, .01, .6), (.36, -.03, .6)], '#4A4038', n=8, reg=W_PAINT[1]); turn(mb, [(.37, .20, .6), (.32, .215, .7), (0, .225, .6)][::-1], '#6E5A48', n=8, reg=W_PAINT[1])
+    for i in range(n): a = 6.2832*(i+.5)/n; box(mb, R, (.345*math.cos(a), .345*math.sin(a), .115), (.016, .050, .19), '#3E6A50', 2, Matrix.Rotation(a, 4, 'Z'), .003)
+    for z in (.085, .145): ring_rod(mb, (0, 0, z), .338, .008, '#3E6A50', 24)
+    rod(mb, (-.34, 0, .02), (.34, 0, .02), .020, IRONC, n=8); return mb
+def p_f44_ribbon(R, i):
+    """Uno degli otto nastri delle valli, annodato alla trave, col suo campanellino."""
+    mb = MB(); c = EIGHTC[i]; L = .46+.09*((i*3) % 4);
+    with tint(mb, c): both_sheet(mb, lambda u, v: Vector(((u-.5)*.10, .030*math.sin(v*6+i), -L*v)), 3, 12, .003)
+    soft(mb, (0, 0, -.025), (.07, .05, .05), c, 2, 0, 9, 6); turn(mb, [(.026, -.03, .8), (.022, .005, 1), (.010, .020, 1), (0, .023, 1)], BRASS, (0, .030*math.sin(6+i), -L-.01), n=12); return mb
 def p_f44_great_kettle(R, top=4.05):
     """Il bollitore grande di rame, appeso al lanternino del tetto con corda, canna di bambu' e gancio che si alza e si abbassa."""
     mb = MB(); z = .588
@@ -401,6 +423,10 @@ def p_f44_spring(R):
     with put(mb, -.07, 0, .80, 0, 100): turn(mb, [(.034, -.03, .8), (.034, .185, 1), (.026, .186, .6), (.024, .10, .3)], '#C79C56', reg=PLASTER, n=14); [ring_rod(mb, (0, 0, z), .035, .005, '#8A6A34', 14) for z in (.03, .12)]
     box(mb, R, (-.07, -.015, .80), (.20, .035, .20), PINEG, 0, bev=.010)
     with put(mb, .36, -.02, h-.045, 0, 100): turn(mb, [(.028, -.08, .8), (.028, .05, 1)], '#C79C56', reg=PLASTER, n=12)                                  # troppo pieno
+    xd, yd = -w/2-.20, -.20; o = getattr(mb, 'cls', None)                                                                                       # scarico: dalla vasca una canna porta l'acqua nella bocchetta di pietra a terra
+    tube(mb, [(-w/2+.10, yd, h-.075), (-w/2-.02, yd, h-.080), (xd-.01, yd, h-.115)], .024, col='#C79C56', n=9, reg=PLASTER, k=3); [ring_rod(mb, (x, yd, z), .026, .004, '#8A6A34', 12, 'x') for x, z in ((-w/2-.03, h-.081), (xd+.03, h-.105))]; seg(mb, R, (xd+.03, yd+.02, h-.13), (xd+.03, 0, h-.20), (.028, .030), PINEG, .006)
+    mb.cls = GLAZE; tube(mb, [(xd-.012, yd, h-.118), (xd-.030, yd, h-.17), (xd-.034, yd, .25), (xd-.034, yd, .012)], .010, .015, '#D6EEEA', 6, PLASTER, 4); mb_quad(mb, [(xd-.12, yd-.10, .012), (xd+.06, yd-.10, .012), (xd+.06, yd+.10, .012), (xd-.12, yd+.10, .012)], '#4E7A7A'); mb.cls = o
+    [tile(mb, R, P, c, S_PAINT, .045, .012, .05, .002) for P, c in ((rect_poly(xd-.20, xd+.14, yd-.18, yd-.10), g), (rect_poly(xd-.20, xd+.14, yd+.10, yd+.18), '#9E9A96'), (rect_poly(xd-.20, xd-.12, yd-.10, yd+.10), '#7E868A'), (rect_poly(xd+.06, xd+.14, yd-.10, yd+.10), g))]; [rod(mb, (xd-.12+.045*i, yd-.11, .036), (xd-.12+.045*i, yd+.11, .036), .006, IRONC, n=6) for i in range(1, 4)]
     prop(mb, 'scoop', 'f44_mestolo', f44_ladle, .26, -d+.05, h+.001, 100); prop(mb, 'toy', 'f44_barchetta', f44_leaf_boat, .16, -.20, h-.083, 40); return mb
 def f44_ladle(m, Q):
     turn(m, [(0, 0, .5), (.038, .001, .7), (.040, .055, 1), (.036, .056, .9), (.034, .008, .4), (0, .008, .35)], '#C79C56', reg=PLASTER, n=18); rod(m, (.034, 0, .035), (.30, 0, .040), .006, '#A87E40', n=8)
@@ -435,7 +461,8 @@ def p_f44_tea_bush(R):
 def _(rm, R, F):                                                                                    # il te' dei viandanti: si entra, ci si sciacqua le mani, si siede, si beve; chi resta gioca o suona guardando la valle
     f44_drop(rm, lambda p: p['nome'] in ('rug_round', 'stone_game', 'low_table_ev', 'round_stove_small', 'big_jar', 'ribbon_ring')); f44_drop(rm, lambda p: any(f44_near(.92*math.cos(q), .10+.92*math.sin(q), .03)(p) for q in (0, 1.5708, 3.14159, 4.71239))); f44_drop(rm, lambda p: p['nome'] == 'hex_lantern' and f44_near(0, .35)(p)); f44_unlight(rm, 0, .35); f44_unlight(rm, -1.35, -1.35); f44_drop(rm, lambda p: p['nome'] == 'window_bench')
     f44_drop(rm, lambda p: p['nome'] == '-' and not p['wall'] and f44_near(2.45*math.cos(math.radians(315)), 2.45*math.sin(math.radians(315)), .25)(p)); at = ringer(rm, 3.05); place = lambda m, r, deg, rz=0, solid=True, z=0.: place_at(rm, m, r*math.cos(math.radians(deg)), r*math.sin(math.radians(deg)), rz, z, 'Base', solid)
-    rm.put(p_f44_mats(R), 0, .03, 0, .010, solid=False); rm.put(p_f44_tea_ring(R), 0, .03, 0, solid=.92); rm.put(p_f44_great_kettle(R), 0, .03, 160, solid=False); rm.put(p_ribbon_ring(R), 0, .03, 0, 3.85, 'Ceiling', False); rm.light('omni', (0, -.02, 1.24), '#FF9A48', 1.9, 5.0, True); rm.info['sky'] = 1.5
+    rm.put(p_f44_mats(R), 0, .03, 0, .010, solid=False); rm.put(p_f44_tea_ring(R), 0, .03, 0, solid=.92); rm.put(p_f44_great_kettle(R), 0, .03, 160, solid=False); rm.light('omni', (0, -.02, 1.24), '#FF9A48', 1.9, 5.0, True); rm.info['sky'] = 1.5
+    place_at(rm, p_f44_smoke_cap(R), 0, 0, 0, 4.50, 'Ceiling', False); [place_at(rm, p_f44_ribbon(R, i), 1.40*math.cos(.7854*i), 1.40*math.sin(.7854*i), 45*i+90, 3.95, 'Ceiling', False) for i in range(8)]      # i nastri stanno alla corona di travi, lontani dalla verticale del fuoco
     for i in range(8): m = MB(); pad(m, R, 0, 0, 0, .46, .46, F44_C8[i], 0, None, .11); a = 45*i+R.uniform(-3, 3); place(m, 1.36, a, a+R.uniform(-8, 8), False, .022)
     at(p_f44_tea_cabinet(R), 225, .03); at(p_f44_spring(R), 315, .03); place(p_stone_game(R), 2.30, 45, 20, .85); m = MB(); pad(m, R, 0, 0, 0, .44, .44, '#D8B26A', 0, None, .11); place(m, 2.42, 180, 4, False, .012)
     for d, c in ((45, '#3E7A4E'), (90, '#4E6A8E'), (135, '#3E7A4E')): at(p_f44_low_bench(R, 1.90, c), d, .08)

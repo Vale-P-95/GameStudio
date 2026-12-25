@@ -65,13 +65,14 @@ THEMES = dict(
     bakery=('flour loaf knife bowl jar crumbs spoon stub rag jug flour'.split(), 'flour straw crumbs bucket sack logs'.split()), store=('stub jar bottle coil rag veg key jug bowl'.split(), 'straw pebbles coil sack bucket veg'.split()), inn=('tankard plate stub jug coins crumbs bottle tankard apple rag'.split(), 'straw crumbs logs bucket'.split()), bed=('books candle folded sheets jug apple bowl key rag'.split(), 'boots folded straw books leaves'.split()),
     herbs=('herbs mortar bottle jar sheets books stub herbs knife bowl quill'.split(), 'leaves sack straw books bucket leaves'.split()), wood=('shavings mallet chisel nails sheets tankard stub shavings rag coil'.split(), 'shavings shavings nails logs coil sack bucket shavings'.split()), clay=('bowl jar jug rag stub spoon bowl sheets'.split(), 'pebbles bucket straw rag sack'.split()), dye=('bowl jar folded bottle stub sheets folded coil'.split(), 'folded bucket sack leaves'.split()), scribe=('books sheets quill stub books key candle coins'.split(), 'books sheets leaves'.split()), guard=('tankard plate stub key coins sheets knife bottle'.split(), 'straw boots logs bucket pebbles coil'.split()))
 THEME_OF = dict(bakery='bakery', bakery_cellar='store', bakery_loft='bed', inn_common='inn', inn_cellar='store', inn_landing='bed', inn_guest='bed', inn_attic='store', herbalist='herbs', herbalist_cellar='store', cartwright='wood', potter='clay', potter_cellar='clay', dyer='dye', dyer_attic='dye', tithe_barn='store', barn_cellar='store', cooperage='wood', gate_room='guard', bell_base='store', bell_ringer='guard', keep_undercroft='guard', keep_archive='scribe')
+FEW = {}                                                                                            # stanza: quanti oggetti sciolti al massimo, contando quelli scelti a mano
 def settle(rm, R, tops=26, floors=20):
     """Posa gli oggetti piccoli nei posti liberi. Ritorna quanti ne ha messi."""
     from mathutils.bvhtree import BVHTree
     gather(rm); A, B_ = THEMES[THEME_OF.get(rm.name, 'store')]; vs, fs, own = [], [], []
     for g in GROUPS:
         m = rm.g[g]; k = len(vs); vs += m.v; q = [f for f, s in zip(m.f, m.m) if s != 1 or True]; fs += [[k+i for i in f] for f in q]; own += [(g, i) for i, _ in enumerate(q)]
-    T = BVHTree.FromPolygons(vs, fs); dn, up = Vector((0, 0, -1)), Vector((0, 0, 1)); X = [v.x for v in vs]; Y = [v.y for v in vs]; bx = (min(X)+.1, max(X)-.1, min(Y)+.1, max(Y)-.1); done, count = [], [0, 0]; way = []; seen = {}; most = dict(stub=2, candle=1, jar=3, bowl=2, tankard=4, books=2, jug=2, bucket=2, basket=2, logs=2)
+    T = BVHTree.FromPolygons(vs, fs); dn, up = Vector((0, 0, -1)), Vector((0, 0, 1)); X = [v.x for v in vs]; Y = [v.y for v in vs]; bx = (min(X)+.1, max(X)-.1, min(Y)+.1, max(Y)-.1); done, count, more = [], [0, 0], 0; way = []; seen = {}; most = dict(stub=2, candle=1, jar=3, bowl=2, tankard=4, books=2, jug=2, bucket=2, basket=2, logs=2)
     for key in ('ramp', 'stair'):
         if key in rm.info: p0, p1, w = rm.info[key]; way.append((Vector(p0), Vector(p1), w/2+.12))
     gates = [Vector((e['at'][0], -e['at'][2])) for e in rm.exits]; gates.append(Vector((rm.info['spawn'][0], -rm.info['spawn'][2]))) if 'spawn' in rm.info else None
@@ -112,8 +113,9 @@ def settle(rm, R, tops=26, floors=20):
             else: continue
             if seen.get(name, 0) >= most.get(name, 5): continue                                      # niente file di candele uguali
             fn, r, h = _T[name]
+            if len(rm.loose_items)+more >= FEW.get(rm.name, 999) and name not in ('flour', 'straw', 'crumbs', 'pebbles', 'leaves', 'shavings', 'nails'): continue      # briciole e trucioli sono parte della stanza, il resto si tocca
             if lim and wall > .60 and h > .06: continue                                             # in mezzo alla stanza niente che faccia inciampare
-            if free(p, r, h): fn(rm.g['Base' if g in ('Ceiling',) else g], R, p.x, p.y, p.z); done.append((p.copy(), r)); count[lim] += 1; seen[name] = seen.get(name, 0)+1; break
+            if free(p, r, h): m_ = rm.g['Base' if g in ('Ceiling',) else g]; n_ = len(getattr(m_, 'props', [])); fn(m_, R, p.x, p.y, p.z); more += len(getattr(m_, 'props', []))-n_; done.append((p.copy(), r)); count[lim] += 1; seen[name] = seen.get(name, 0)+1; break
     rm.info['small_props'] = sum(count); gather(rm); return count
 # ---------- stoffe appese con pieghe profonde al posto dei teli piatti
 def drape(mb, w, h, col, over=.0, d=.0, folds=3, amp=.03, seed=0):

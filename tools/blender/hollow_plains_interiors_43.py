@@ -43,7 +43,7 @@ def e43_catena(mb, pts, s=.06, t=.011, col=IRONC):
         a, b = Vector(a), Vector(b); v = b-a; n = max(1, round(v.length/(s*1.45))); Q = v.to_track_quat('X', 'Z').to_matrix().to_4x4()
         for i in range(n):
             o = mb.M.copy(); mb.M = o @ Matrix.Translation(a+v*(i+.5)/n) @ Q @ Matrix.Rotation(math.pi/2*(k % 2), 4, 'X'); k += 1; c = [(s*math.cos(6.2832*j/8), s*.62*math.sin(6.2832*j/8), math.cos(6.2832*j/8), math.sin(6.2832*j/8)) for j in range(8)]
-            with tint(mb, col): mb.add([(x+t*u*math.cos(g), y+t*w*math.cos(g), t*math.sin(g)) for x, y, u, w in c for g in (6.2832*q/5 for q in range(5))], [(5*j+q, 5*((j+1) % 8)+q, 5*((j+1) % 8)+(q+1) % 5, 5*j+(q+1) % 5) for j in range(8) for q in range(5)], [uv(PLASTER, .4, .4)]*40, [.75+.25*math.sin(6.2832*q/5) for _ in range(8) for q in range(5)])
+            with tint(mb, col): mb.add([(x+t*u*math.cos(g), y+t*w*math.cos(g), t*math.sin(g)) for x, y, u, w in c for g in (6.2832*q/5 for q in range(5))], [(5*j+q, 5*((j+1) % 8)+q, 5*((j+1) % 8)+(q+1) % 5, 5*j+(q+1) % 5) for j in range(8) for q in range(5)], [uv(PLASTER, .38+.004*j, .38+.006*q) for j in range(8) for q in range(5)], [.75+.25*math.sin(6.2832*q/5) for _ in range(8) for q in range(5)])
             mb.M = o
 def e43_fascia(mb, r0, r1, t, col, n=48, z=0.):
     """Anello piatto di metallo o legno attorno a Z."""
@@ -170,6 +170,16 @@ def p_e43_tavolo(R):
     for i, (x, y) in enumerate(((-.145, -.145), (0, -.095), (.145, 0), (.045, .045), (-.095, .095), (0, .145), (.095, -.095), (-.145, 0), (.045, -.045), (-.045, 0), (.145, .145))): soft(mb, (.02+x, -.04+y, h+.024), (.030, .028, .014), ('#EADDBE', '#6E4A3A')[i % 2], 2, .08, 10, 6)
     [soft(mb, (.25+R.uniform(-.03, .03), .10+R.uniform(-.04, .04), h), (.028, .026, .013), q, 2, .08, 10, 6) for q in ('#6E4A3A', '#6E4A3A', '#EADDBE')]
     prop(mb, 'tankard', 'e43_a', lambda m, Q: mug(m, 0, 0, 0, '#8A5A3A', 1.1), -.20, -.27, h, 40); prop(mb, 'tankard', 'e43_b', lambda m, Q: mug(m, 0, 0, 0, '#5F7A42', 1.1), .30, .27, h, 210); prop(mb, 'toy', 'e43_carretto', e43_carretto, .47, -.10, h, 28); prop(mb, 'dried', 'e43_mele', e43_mele, -.12, .27, h, 15); candle(mb, R, -.50, -.24, h, .10); curls(mb, R, .46, -.13, h, .20, 14); knife(mb, R, .44, -.29, h, 14); return mb
+def p_e43_lastra(R, w=1.16, d=1.25):
+    """Focolare di lastre sotto la stufa, sporgente davanti: la brace che cade non trova legno. Origine sotto la stufa."""
+    mb = MB(); q = '#8E8478'
+    for j in range(3):
+        for i in range(2+j % 2): n = 2+j % 2; e43_pietra(mb, (lerp(-w/2, w/2, (i+.5)/n), -.74+d*(j+.5)/3, .026), (w/n-.008, d/3-.008, .060), tuple_hex(q, R.uniform(.88, 1.10)), .012)
+    return mb
+def p_e43_braccio(R):
+    """Braccio di ferro sull'architrave della grata: tiene la lanterna sopra il tamburo dell'argano. Origine sotto il centro dell'architrave."""
+    mb = MB(); z = 2.60; box(mb, R, (0, .118, z-.03), (.09, .022, .26), IRONC, 2, bev=.005); seg(mb, R, (0, .11, z), (0, .92, z), (.034, .034), IRONC, .006); curve_seg(mb, R, (0, .12, z-.14), (0, .30, z-.10), (0, .46, z-.01), (.026, .026), IRONC, 6)
+    ring_rod(mb, (0, .90, z-.045), .030, .007, IRONC, 12, 'x'); ring_rod(mb, (0, .90, z-.095), .030, .007, IRONC, 12, 'y'); ship_lantern(mb, R, 0, .90, z-.575, 1.32, **RUSTL); return mb
 @enrich('gate_room')
 def _(rm, R, F):
     for n in ('windlass', 'table', 'floor_grate', 'notice_board'): e43_muovi(rm, n, 0, None, 0)
@@ -177,9 +187,13 @@ def _(rm, R, F):
     place_at(rm, p_e43_androne(R), .6, -1.4, solid=False); place_at(rm, p_e43_grata(R), 0, -2.05, solid=False); e43_ferma(rm, ((-1.62, -.62, 0), (1.62, .26, 1.8))); place_at(rm, p_e43_argano(R), 0, -1.29, solid=False); e43_ferma(rm, ((-1.17, -.40, 0), (1.17, .42, 1.45))); place_at(rm, p_e43_botola(R), 1.95, -.97, solid=False)
     place_at(rm, p_e43_tavolo(R), -2.62, 1.50, 4); e43_muovi(rm, 'rug', 0, -2.40, .98, 8); [e43_muovi(rm, 'stool', k, x, y, a) for k, (x, y, a) in enumerate(((-2.95, .72, 0), (-1.55, 1.62, 40), (2.05, -1.80, 0)))]
     e43_muovi(rm, 'shelf', 0, -3.50, -2.665+.078, 0); e43_muovi(rm, 'horn', 0, 3.25, -1.72, 170)
+    p = e43_pezzo(rm, 'iron_stove'); e43_muovi(rm, 'iron_stove', 0, -.24, 2.08); g = rm.g[p['g']]
+    for i in range(p['a'][0], p['b'][0]): g.v[i] = g.v[i]+Vector((0, 0, .055))                      # la stufa sale sulla sua lastra
+    q = hx('#F08A2A', 1., 1.); [g.c.__setitem__(i, hx('#B83C08', 1., 1.)) for i in range(p['a'][0], p['b'][0]) if max(abs(u-v) for u, v in zip(g.c[i], q)) < .02]
+    place_at(rm, p_e43_lastra(R), -.24, 2.02, solid=False); e43_muovi(rm, 'logs', 0, -1.42, 2.47); e43_muovi(rm, 'bucket', 0, .30, 2.34, 20); e43_muovi(rm, 'pole_rack', 0, 1.26, 2.665-.05); place_at(rm, p_e43_braccio(R), 0, -1.88, solid=False)
     m = MB(); prop(m, 'chart', 'e43_passaggi', e43_passaggi, 0, -.016, 0); place_at(rm, m, 3.52, -2.665+.05, 180, 1.12, 'WallFront', False)
     x, y = e43_pezzo(rm, 'desk')['at'][:2]; m = MB(); prop(m, 'key', 'e43_grata', e43_chiave, 0, 0, 0); rm.put(m, x+.02, y+.17, 12, .771, solid=False)
-    for X, Y, z, e, r, fl in ((.28, 1.60, .5, 2.2, 3.0, True), (-3.0, 1.62, 1.42, 1.1, 3.6, False), (-3.82, .05, 1.62, 1.3, 3.8, False), (0, -2.36, 1.62, 1.6, 5.6, False), (3.80, .20, 1.62, 1.1, 3.6, False), (2.45, -.98, -.78, 1.5, 2.8, True)): warm_at(rm, X, Y, z, '#FF8A3A' if z < 1 else '#FFB45E', e, r, fl)
+    for X, Y, z, e, r, fl in ((-.24, 1.58, .42, 1.1, 3.0, True), (0, -.98, 1.98, 1.7, 4.2, False), (-3.0, 1.62, 1.42, 1.1, 3.6, False), (-3.82, .05, 1.62, 1.3, 3.8, False), (0, -2.36, 1.62, .9, 4.6, False), (3.80, .20, 1.62, 1.1, 3.6, False), (2.45, -.98, -.78, 1.5, 2.8, True)): warm_at(rm, X, Y, z, '#FF7020' if fl and z > 0 else '#FF8A3A' if z < 1 else '#FFB45E', e, r, fl)
 # ---------- sala dei capifamiglia: qui si vota mettendo il proprio peso su un piatto della bilancia
 E43_CASE = ('#A8432F', '#4E6A8A', '#7E8A4A', '#C9973E', '#8A4258', '#4F7F78', '#B8673A', '#5E7F96', '#A34B38', '#D0A654', '#6A7F4A', '#7A4668')   # i colori dei dodici seggi
 E43_VUOTE = (4, 5, 7, 8)                                                                       # seggi coperti: nessuno viene piu'
@@ -274,8 +288,9 @@ def p_e43_misure(R, w=1.72, d=.52, h=.88):
     m = MB(); tied_sack(m, R, 0, 0, .95, '#A8432F'); merge(mb, m, -.22, -d*.52, 0); m = p_basket(R, .17, .20); soft(m, (0, 0, .07), (.28, .28, .13), '#D8AE52', 3, .05, 14, 7); merge(mb, m, .20, -d*.56, 0); return mb
 def p_e43_passo(R, L=2.0):
     """Il passo comune murato nel pavimento: una stecca d'ottone con le tacche, per misurare tela, corda e pertiche davanti a tutti."""
-    mb = MB(); box(mb, R, (0, 0, .004), (.045, L, .018), BRASS, 1, bev=.003); [box(mb, R, (0, lerp(-L/2, L/2, i/8), .005), (.17 if i in (0, 4, 8) else .10, .016, .018), COPPER, 0, bev=.003) for i in range(9)]
-    for s_ in (-1, 1): turn(mb, [(0, .013, 1), (.062, .012, 1), (.070, .004, .8)][::-1], BRASS, (0, s_*(L/2+.085), 0), PLASTER, 20); star(mb, Vector((0, s_*(L/2+.085), .0145)), .045, '#7A4A2E')
+    mb = MB(); n = 4; [e43_pietra(mb, (0, lerp(-L/2-.16, L/2+.16, (i+.5)/n), .003), (.40, (L+.32)/n-.006, .022), tuple_hex('#4E5866', (1., .92, 1.06, .96)[i]), .006) for i in range(n)]; box(mb, R, (0, 0, .016), (.085, L, .018), BRASS, 1, bev=.004)
+    [box(mb, R, (0, lerp(-L/2, L/2, i/8), .0175), (.30 if i in (0, 4, 8) else .18, .026, .019), COPPER if i % 4 else '#E0B85C', 0, bev=.003) for i in range(9)]
+    for s_ in (-1, 1): turn(mb, [(0, .027, 1), (.058, .026, 1), (.066, .014, .8)][::-1], BRASS, (0, s_*(L/2+.080), 0), PLASTER, 20); star(mb, Vector((0, s_*(L/2+.080), .0285)), .043, '#7A4A2E')
     return mb
 def p_e43_trecce(R, ys):
     """La spiga dell'ultimo raccolto di ogni casa, intrecciata e appesa al ballatoio col nastro del suo colore; quattro sono scolorite."""
@@ -286,7 +301,39 @@ def p_e43_trecce(R, ys):
         turn(mb, [(.026, -.018, .8), (.036, 0, 1), (.026, .018, .9)], c, (x, -.055, -.335), PLASTER, 10); [wheat_ear(mb, R, (x+.012*q, -.055-.006*(q % 2), -.33), (q*.13, -.03, -1), .17+.03*(3-abs(q))*.6, g[(q+3) % 3]) for q in range(-3, 4)]; [soft(mb, (x+.012*q+q*.13*l_, -.055-.03*l_, -.33-l_-.055), (.032, .032, .125), g[(q+3) % 3], 2, .16, 7, 6) for q in range(-3, 4) for l_ in (.17+.018*(3-abs(q)),)]
         with tint(mb, c): [both_sheet(mb, lambda u, v, s_=s_: Vector((x+s_*(.012+.055*v)+(u-.5)*.030, -.092-.012*math.sin(v*6+i), -.335-.25*v)), 1, 6, .003) for s_ in (-1, 1)]
     return mb
-e43_base('elders_hall', p_council_table=lambda old: p_e43_consiglio, candle=e43_fermo)
+def e43_zoccolo(mb, R, w, h=1.02, col='#B98A45', gaps=()):
+    """Zoccolo della sala: riquadri dipinti di verde salvia dentro telai color miele."""
+    X = [0]+[q for g in sorted(gaps) for q in g]+[w]
+    for x0, x1 in zip(X[::2], X[1::2]):
+        if x1-x0 < .12: continue
+        n = max(1, round((x1-x0)/.52)); c = (x0+x1)/2; k = (x1-x0)/n; box(mb, R, (c, -.045, h/2), (x1-x0, .05, h), '#4E6644', 0, bev=.004)
+        for z, t, d in ((.07, .14, .11), (h-.03, .08, .15), (h-.13, .10, .09)): box(mb, R, (c, -.05-d/4, z), (x1-x0, d, t), col, bev=.012)
+        for i in range(n+1): box(mb, R, (min(x1-.05, max(x0+.05, lerp(x0, x1, i/n))), -.075, h/2), (.10, .06, h-.10), R.choice((col, '#AC7E3E')), 2, bev=.010)
+        for i in range(n): box(mb, R, (x0+k*(i+.5), -.078, .49), (k-.20, .024, .50), R.choice(('#66805A', '#5E7852', '#6E8860')), 2, bev=.012)
+def p_e43_arazzo(R, f=0, w=.86, h=1.62):
+    """Arazzo di lana appeso a un'asta: covone (f = 0) o ruota del mulino (f = 1) color miele su campo verde, bordo a denti e frangia. Origine all'asta, muro y = 0."""
+    mb = MB(); nu, nv = 28, 46
+    def c(u, v):
+        x, z = (u-.5)*w, v*h; e = min(w/2-abs(x), z, h-z)
+        if e < .035: return '#B98A3A'
+        if e < .085: return '#E0B85C' if (int((x+9)/.043)+int(z/.043)) % 2 else '#3E5A3A'
+        if e < .105: return '#8A4A2E'
+        q = z-h*.50; r = math.hypot(x, q)
+        if f:
+            a = math.atan2(q, x) % (math.pi/4)
+            if .215 < r < .262 or r < .055 or (r < .22 and min(a, math.pi/4-a)*r < .015) or (.262 <= r < .300 and abs(a-math.pi/8) > .22): return '#E0B45A' if r < .262 else '#C98A3A'
+            if z < .36 and abs(z-.24+.025*math.sin(x*22)) < .017 or abs(z-.17+.025*math.sin(x*22+1)) < .013: return '#8FB4B0'
+        else:
+            k = abs(x)/(.045+abs(q)*.62)
+            if abs(q) < .032 and abs(x) < .075: return '#A8432F'
+            if -.36 < q < .25 and k < 1: return '#E0B45A' if int(x/(.05+abs(q)*.62)*9+20) % 2 else '#C08A34'
+            if .25 <= q < .44 and any(((x-m*.075)/.030)**2+((q-.335+abs(m)*.022)/.070)**2 < 1 for m in (-2, -1, 0, 1, 2)): return '#F0CE78'
+        return '#567448' if (int(x/.024+90)+int(z/.024)) % 2 else '#5E7E50'
+    P = lambda u, v: Vector(((u-.5)*w, -.045-.016*math.sin(u*19)*(1.1-v)-.010*(1-v), -h*(1-v))); o, mb.t = getattr(mb, 't', None), None; oc = getattr(mb, 'cls', None); mb.cls = CLOTH_
+    sheet(mb, P, nu, nv, PLASTER, lambda u, v: tuple(q*(.90+.14*math.sin(u*19+1.2)) for q in hx(c(u, v))), lambda u, v: (.2+.3*u, .2+.3*v), flip=False); mb.cls, mb.t = oc, o
+    rod(mb, (-w/2-.09, -.045, .018), (w/2+.09, -.045, .018), .019, '#8A5A34', n=10, reg=W_PAINT[1]); [soft(mb, (s*(w/2+.10), -.045, -.010), (.055, .055, .055), '#C9973E', 2, 0, 10, 7) for s in (-1, 1)]; [rod(mb, (s*w*.40, 0, .03), (s*w*.40, -.07, .034), .010, IRONC, n=6) for s in (-1, 1)]
+    [rod(mb, tuple(P((i+.5)/18, 0)), tuple(P((i+.5)/18, 0)+Vector((R.uniform(-.008, .008), 0, -.075))), .008, '#D9B060', .004, 4) for i in range(18)]; return mb
+e43_base('elders_hall', p_council_table=lambda old: p_e43_consiglio, candle=e43_fermo, wainscot=lambda old: e43_zoccolo)
 @enrich('elders_hall')
 def _(rm, R, F):
     X, Y = 5.75, 4.255; cx, cy = 1.235, .214; [e43_muovi(rm, n, 0, None, 0) for n in ('bench', 'tossed_cloak')]
@@ -302,6 +349,8 @@ def _(rm, R, F):
         for sy in (-1, 1): m = MB(); e43_pietra(m, (0, 0, 1.95), (.10, .10, 3.9), '#A08A60'); place_at(rm, m, sx*(X+.02), sy*(Y+.02), 0, 0, g, False)
     for l in rm.lights[2:]:
         if l['pos'][1] > 1.7: l['energy'] *= .72
+    rm.lights[1]['energy'] *= .55; rm.lights[1]['range'] *= .85; rm.lights[3]['energy'] *= .8                    # il fuoco resta il centro di luce; lontano la sala scende in penombra
+    [place_at(rm, p_e43_arazzo(R, i), X-.02, y, -90, 2.92, 'WallRight', False) for i, y in enumerate((.80, -.80))]
 # ---------- archivio sotto il mastio: chi tiene in ordine il cielo e i raccolti
 def e43_volta(a, v, k=.985):
     """Punto sull'interno della cupola gia' allargata: a in gradi, v da 0 (cornice) a 1 (colmo)."""
@@ -355,15 +404,31 @@ def p_e43_fune(R, a=292.5):
     mb = MB(); s = Vector((0, -.1, 0)); d = Vector((math.cos(math.radians(a)), math.sin(math.radians(a)), 0)); P = [d*.05+Vector((0, 0, 4.50))]+[e43_volta(a, v, .955) for v in (.93, .8, .65, .5, .35, .22)]+[d*3.70+Vector((0, 0, 2.75)), d*3.695+Vector((0, 0, 1.44))]
     tube(mb, [p+s for p in P], .011, col='#C9A468', n=6, reg=PLASTER, k=3); c = d*3.72+s+Vector((0, 0, 1.40)); t = Vector((-d.y, d.x, 0)); seg(mb, R, tuple(c-t*.085-d*.045), tuple(c+t*.085-d*.045), (.030, .030), '#7A4A2E', .008); seg(mb, R, tuple(c-d*.05), tuple(c+d*.14), (.045, .06), '#7A4A2E', .008)
     tube(mb, [c-d*.075+t*(.055*math.sin(q*1.571))+Vector((0, 0, .028*math.sin(q*3.1416)+.004*q)) for q in (i*.25 for i in range(17))], .010, col='#C9A468', n=5, reg=PLASTER, k=2); [tube(mb, [c-d*.085+t*(.045*math.cos(q+j))+Vector((0, 0, -.16-.13*math.sin(q+j)*(1 if math.sin(q+j) > 0 else 1)-.012*j)) for q in (i*.785 for i in range(9))], .010, col='#C9A468', n=5, reg=PLASTER, k=2) for j in range(3)]; return mb
+@contextmanager
+def e43_vetro(mb):
+    """Superficie liscia come vetro bagnato."""
+    o = getattr(mb, 'cls', None); mb.cls = (0., .04)
+    try: yield
+    finally: mb.cls = o
 def p_e43_lume_acqua(R):
     """Lume da lettura: la fiamma sta chiusa nel vetro, una boccia d'acqua ne raccoglie la luce sulla pagina."""
     mb = MB(); g = BRASS; turn(mb, [(0, 0, .6), (.060, 0, .7), (.064, .012, 1), (.030, .024, .9), (.011, .05, .9), (.010, .40, 1), (.016, .41, 1), (0, .43, 1)], g, reg=PLASTER, n=18); tube(mb, [(0, 0, .19), (.05, 0, .165), (.085, 0, .20)], .007, col=g, n=6, reg=PLASTER); tube(mb, [(0, 0, .39), (-.05, .0, .42), (-.17, 0, .40), (-.185, 0, .345)], .007, col=g, n=6, reg=PLASTER)
     turn(mb, [(0, .195, .8), (.036, .20, .9), (.040, .225, 1), (0, .228, .8)], g, (.085, 0, 0), PLASTER, 14); turn(mb, [(.022, .335, .8), (.030, .345, 1), (.012, .372, 1), (0, .375, .9)], g, (.085, 0, 0), PLASTER, 12)
     with glow(mb, '#FFFFFF'):
         mb.t = None
-        for (cx, z0), Z in (((.085, 0), ((.228, .024, '#C8600E'), (.250, .034, '#FFC65A'), (.285, .036, '#FFE9A6'), (.315, .028, '#FFBE4A'), (.338, .020, '#B9520F'))), ((-.185, 0), ((.165, .004, '#8FB4B8'), (.176, .040, '#A8CCD0'), (.205, .070, '#C9E0DC'), (.245, .083, '#F6E9C0'), (.285, .070, '#BFD8D6'), (.315, .038, '#8FB4B8'), (.330, .020, '#6E9498')))):
+        for (cx, z0), Z in (((.085, 0), ((.228, .024, '#C8600E'), (.250, .034, '#FFC65A'), (.285, .036, '#FFE9A6'), (.315, .028, '#FFBE4A'), (.338, .020, '#B9520F'))),):
             n = 18; mb.add([(cx+q*math.cos(6.2832*i/n), q*math.sin(6.2832*i/n), z) for z, q, _ in Z for i in range(n)], [(n*j+i, n*j+(i+1) % n, n*j+n+(i+1) % n, n*j+n+i) for j in range(len(Z)-1) for i in range(n)], [uv(PLASTER, .4, .4)]*(n*len(Z)), [tuple(v*(1.0 if cx > 0 else lerp(.72, 1.05, max(0, math.cos(6.2832*i/n)))) for v in hx(c)) for _, _, c in Z for i in range(n)])
+    with e43_vetro(mb): turn(mb, [(.004, .165, 1.25), (.034, .172, 1.15), (.058, .190, .80), (.078, .222, .66), (.082, .258, .74), (.067, .290, .98), (.038, .315, 1.15), (.020, .330, 1.)], '#B9AE8C', (-.185, 0, 0), PLASTER, 24, sm=1)
+    with glow(mb, '#F6E2A8'):                                                                       # l'acqua e' chiara: si vede il buio dietro, la fiamma capovolta in basso e un filo di luce sul bordo
+        for a in range(4): t = math.radians(90*a+20); q = Vector((math.cos(t), math.sin(t), 0)); s = Vector((-q.y, q.x, 0)); o = Vector((-.185, 0, 0)); tube(mb, [o+q*.0665*math.cos(u)+s*(-.048)+Vector((0, 0, .245+.066*math.sin(u))) for u in (-.5, -.1, .3, .7)], .0022, .0010, '#F6E2A8', 4, PLASTER, 2); soft(mb, tuple(o+q*.066+Vector((0, 0, .198))), (.020, .020, .026), '#F6C060', 2, 0, 8, 6)
     turn(mb, [(.020, .326, .8), (.026, .332, 1), (.022, .352, 1), (0, .356, .9)], g, (-.185, 0, 0), PLASTER, 12); return mb
+def p_e43_cunicolo(R):
+    """Oltre la breccia: tre gradini rotti che salgono, massi, e in fondo il chiarore freddo che scende dal sotterraneo. Origine sulla parete, y positiva verso fuori."""
+    mb = MB(); C_ = ('#8E9CB2', '#7E8CA2', '#9CA8BC')
+    with put(mb, -.76, 1.07, 0): block_wall(mb, R, 1.52, 2.14, ('#76849A', '#6A788E', '#8290A6'), (), .36, .24, .04, back='#3A424E')
+    for k, (y, z) in enumerate(((.38, .17), (.62, .35), (.86, .53))): [e43_pietra(mb, (x, y+.14, z/2), (w, .34, z), C_[(k+j) % 3], .024) for j, (x, w) in enumerate(((-.40+.06*k, .62-.05*k), (.22+.03*k, .60-.07*k)))]
+    for x, y, z, a, b, h in ((-.60, .30, 0, .34, .30, .30), (.62, .34, 0, .36, .34, .42), (-.62, .66, .15, .32, .34, .56), (.66, .74, .30, .30, .32, .46), (.40, .16, 0, .19, .17, .13), (-.30, .20, 0, .13, .15, .09), (-.58, .92, .55, .34, .26, .50)): soft(mb, (x, y, z), (a, b, h), R.choice(C_), 3.6, .22, 11, 8, S_PAINT[0])
+    return mb
 def e43_carta_cielo(m, R):
     """La carta del cielo di questa stagione, dipinta per meta': il blu si ferma a un dito dal covone."""
     a, b = .56, .40; f = lambda u, v: Vector((a*(u-.5), b*(v-.5), .004+.020*abs(2*u-1)**9))
@@ -428,8 +493,9 @@ def _(rm, R, F):
     for g, m in (('WallBack', p_e43_costellazioni(R, fig((90, 'covone'), (45, 'falce'), (135, 'aratro'), (12, 'secchio'), (168, 'ruota')))), ('Ceiling', p_e43_costellazioni(R, fig((225, 'casa'), (315, 'ruota'), (270, 'falce'))))): m.v = [v-Vector((0, .1, 0)) for v in m.v]; place_at(rm, m, 0, .1, 0, 0, g, False)
     place_at(rm, p_e43_sfera(R), 0, .20, 0, 4.50, 'Ceiling', False); m = p_e43_sole(R); m.hung = True; place_at(rm, m, 0, .20, 0, 2.88, 'Ceiling', False); place_at(rm, p_e43_fune(R), 0, .1, 0, 0, 'Ceiling', False)
     rm.put(p_e43_lume_acqua(R), .37*math.cos(2.2), .15+.37*math.sin(2.2), -54, .866, solid=False); m = MB(); prop(m, 'book', 'e43_registro', e43_registro, 0, 0, 0); rm.put(m, .98*math.cos(.9), .15+.98*math.sin(.9), -38, .462, solid=False); m = MB(); prop(m, 'cushion', 'e43_archivio', lambda m, Q: soft(m, (0, 0, 0), (.36, .34, .11), '#C9973E', 4.5, .04, 20, 9), 0, 0, 0); rm.put(m, .98*math.cos(2.35), .15+.98*math.sin(2.35), 20, .455, solid=False)
-    at(p_e43_carte(R), 225, .10, -1.02); at(p_e43_annate(R), 315, .06, 1.01, .92, 'WallFront', False)
+    at(p_e43_cunicolo(R), 270, 0, 0, 0, 'WallFront', False); at(p_e43_carte(R), 225, .10, -1.02); at(p_e43_annate(R), 315, .06, 1.01, .92, 'WallFront', False)
     [at(e43_terra(d == 270), d, 0, 0, 0, 'WallBack' if d <= 180 else 'WallFront', False) for d in range(0, 360, 45)]
     m = p_bucket(R, .15, .27, '#CDB48A'); at(m, 315, .24, 1.22)
     m = MB(); [prop(m, 'book', f'e43_{k}', lambda q, Q, c=c, s=s: book(q, Q, 0, 0, 0, c, s), .02*k, .01*k, z, a) for k, (c, s, z, a) in enumerate((('#34507E', (.25, .19, .050), 0, 6), ('#8E3E34', (.22, .16, .040), .052, -14)))]; place_at(rm, m, 2.80, 1.86, 34, 1.528, solid=False)
-    rm.lights[3].update(pos=[0, 2.88/1.1, -.15], energy=1.5, flicker=True); warm_at(rm, -.10, .42, 1.22, '#FFB45E', .45, 1.8)
+    rm.lights[3].update(pos=[0, 2.88/1.1, -.15], energy=.90, flicker=True); warm_at(rm, .12, -4.42, 1.78, '#7FA8D8', 1.0, 2.6); [warm_at(rm, 3.12*math.cos(a), 3.12*math.sin(a), 1.80, '#FFB45E', .95, 3.6) for a in (math.radians(45), math.radians(135))]
+    rm.cool = True                                                                                  # tiene il chiarore freddo del cunicolo; il sole della sfera e' piu' debole dei lumi, cosi' resta fuori dalle quattro luci con ombra e gli anelli non rigano la cupola

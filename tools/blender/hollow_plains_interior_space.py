@@ -7,6 +7,9 @@ SPACE = {n: (1.3, 1.15) for n in ROOMS if n.startswith('marsh_')} | dict(floe_ou
     house_courtyard=(1.3, 1.12), house_bridge=(1.25, 1.12), house_wavy=(1.3, 1.15),
     ev_water_mill=(1.18, 1.08), ev_pavilion_room=(1.12, 1.06),
     ev_slope_house=(1.15, 1.05), ev_weaver_house=(1.15, 1.05))                                                                                      # stanza: (pianta, altezza) del guscio; la casa vista da fuori cresce uguale
+# secondo allargamento delle stanze piu' strette: si applica sopra SPACE, cosi' gli arredi posati nelle misure finali restano al loro posto lungo i muri
+WIDER = dict(ev_elders_house=(1.16, 1.04), tower_house=(1.14, 1.04), ev_mill_loft=(1.18, 1.05), marsh_cobbler_cabin=(1.14, 1.04), marsh_whistle_cabin=(1.14, 1.04), marsh_duck_cabin=(1.14, 1.04), marsh_watch_room=(1.14, 1.04),
+    marsh_wash_home=(1.10, 1.03), marsh_candle_cabin=(1.12, 1.03), marsh_fisher_cabin=(1.12, 1.03), cd_stilt_hut=(1.16, 1.05), house_hill=(1.12, 1.04), nr_hull_cabin=(1.12, 1.04), bell_ringer=(1.12, 1.04))
 WREN_R, WALL_BAND = .35, .75                                                                    # raggio del corpo nel gioco; fascia lungo i muri che non si stira
 SHIFT = dict(elders_cellar={'weights_table': (-.45, -.1), 'stool': (-.3, 0)}, potter={'stool': (-.45, .1), 'clay_table': (-.40, 0)}, barn_cellar={'crate 5': (1.05, .1)}, dyer={'dye_tub': (-.40, 0), 'bucket': (-.40, 0)}, gate_room={'table': (1.1, 0), 'stool': (1.1, 0)},
              house_aframe={'table': (.15, .35), 'bench': (.15, .35), 'carver_bench': (-.05, -.12)}, house_stepped={'round_table': (1.3, -.3)})                                                                                      # stanza: {'arredo n': (dx, dy)} in metri, dopo l'allargamento; senza n vale per tutti gli arredi con quel nome

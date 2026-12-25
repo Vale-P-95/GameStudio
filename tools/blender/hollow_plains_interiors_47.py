@@ -1,6 +1,6 @@
 # Quarta revisione delle stanze, gruppo J (eseguito da hollow_plains_interiors.py).
 # Erborista con la serra, bottega del vasaio, pianerottolo della locanda.
-THEMES.update(j47_erbe=(['bowl', 'crumbs'], ['leaves']), j47_creta=(['bowl'], ['pebbles']), j47_scale=(['jug'], ['leaves']))
+THEMES.update(j47_erbe=(['bowl', 'crumbs'], ['leaves']), j47_creta=(['bowl'], ['pebbles']), j47_scale=(['h46_nulla'], ['leaves']))
 THEME_OF.update(herbalist='j47_erbe', potter='j47_creta', inn_landing='j47_scale')
 # ---------- togliere e spostare cio' che c'era
 def j47_pick(rm, nome, which=None): Q = [p for p in rm.pieces if p['nome'] == nome]; return Q if which is None else [Q[i] for i in which]
@@ -240,7 +240,9 @@ def p_j47_counter(R):
         for i in range(13): a = R.uniform(-.16, .16); rod(mb, (-.17, a*.12, .010+.004*(i % 3)), (.06, a*.35, .014+.004*(i % 3)), .003, '#7E9054', n=4); [j47_blade(mb, (.02+.03*k, a*(.3+.15*k), .016+.004*(i % 3)), (1, a*3+R.uniform(-.8, .8), R.uniform(0, .5)), .040, .020, R.choice(('#8A5CC0', '#A47AD2', '#7448A8')), .1) for k in range(5)]
         tube(mb, [(-.05, -.03, .006), (-.05, -.01, .034), (-.05, .03, .020), (-.02, .07, .004), (.08, .11, .004)], .0028, col='#C9A46A', n=5, reg=PLASTER)
     j47_twine_at(mb, R, .06, .15, z); prop(mb, 'book', 'j47_erbario', j47_herbal, .785, -.03, z, 40); prop(mb, 'remedy', 'j47_unguento', j47_salve, -.66, .13, z, 0)
-    j47_oil(mb, R, -.86, .02, z); return mb
+    j47_oil(mb, R, -.86, .02, z)
+    with put(mb, -.43, -.41, z, -28): j47_alembic(mb, R)
+    return mb
 def j47_sack(mb, R, x, y, z, s, col, tie):
     """Sacchetto di tela legato: pancia, strozzatura, ciuffo aperto."""
     turn(mb, [(0, 0, .5), (.17*s, 0, .55), (.225*s, .12*s, .9), (.215*s, .28*s, 1), (.14*s, .41*s, .9), (.062*s, .46*s, .6), (.105*s, .54*s, 1.05), (.085*s, .55*s, .9), (0, .50*s, .4)], col, (x, y, z), PLASTER, 12, 1, wob=.10, seed=x*20); ring_rod(mb, (x, y, z+.455*s), .068*s, .016*s, tie, 9)
@@ -278,9 +280,28 @@ def p_j47_mantel(R):
     for i, (x, c, h) in enumerate(((-.50, '#A9682A', .17), (-.35, '#8E3A2A', .20), (-.20, '#C99A3E', .16), (.22, '#5E7E3E', .19), (.38, '#7A4A6E', .15))):
         r = .052; jar(mb, x, 0, 0, c, h, r*1.15, .74); turn(mb, [(r*1.02, h*.90, .75), (r*.90, h*.99, 1), (0, h*1.04, 1.05)], ('#E6D8B8', '#D9A2A0', '#C9D2B0')[i % 3], (x, 0, 0), PLASTER, 14, wob=.10); ring_rod(mb, (x, 0, h*.94), r*.93, .003, '#B0463A', 12)
     prop(mb, 'picture', 'j47_quadrifoglio', j47_clover, .01, .075, 0); return mb
+def p_j47_chimney(R, w=.80, d=.27, z0=1.13, z1=2.76, col='#B9A689'):
+    """Canna di pietra dalla mensola al tetto, e la bocca del camino annerita dalla fuliggine. Schiena sul muro, y = 0."""
+    mb = MB()
+    with tint(mb, '#5E5246'): quad(mb, [(-w/2, -d, z0), (w/2, -d, z0), (w/2, -d, z1), (-w/2, -d, z1)], PLASTER, .6); [quad(mb, [(g*w/2, -d, z0), (g*w/2, .05, z0), (g*w/2, .05, z1), (g*w/2, -d, z1)][::g], PLASTER, .6) for g in (-1, 1)]
+    with put(mb, -w/2, -d+.02, 0), tint(mb, col): stone_field(mb, R, 0, w, z0, z1, .07, row=(.18, .25), wd=(.22, .42))
+    for x, y, a in ((-w/2+.02, .02, -90), (w/2-.02, -d-.02, 90)):
+        with put(mb, x, y, 0, a), tint(mb, col): stone_field(mb, R, 0, d+.04, z0, z1, .07, row=(.18, .25), wd=(.16, .28))
+    with tint(mb, '#2A211C'): sheet(mb, lambda u, v: Vector((-.335+.67*u, -.165-.16*max(0, v-.75), .02+.84*v)), 8, 8, PLASTER, lambda u, v: .62+1.1*max(0, 1-math.hypot((u-.5)*2.4, v*1.9))+.12*n3((u*4, v*4, 1.), 1.)); [sheet(mb, lambda u, v, g=g: Vector((g*.300, -.46+.41*u, .02+.80*v)), 5, 6, PLASTER, lambda u, v: .95-.45*v, flip=g > 0) for g in (-1, 1)]; sheet(mb, lambda u, v: Vector((-.31+.62*u, -.50+.45*v, .775)), 4, 4, PLASTER, .5, flip=True)
+    return mb
+def p_j47_backboard(R, w=1.66, z0=1.30, z1=2.30):
+    """Schienale dritto dell'armadio delle bottiglie, davanti alla curva del muro."""
+    mb = MB(); n = 6; [box(mb, R, (-w/2+w*(i+.5)/n, 0, (z0+z1)/2), (w/n-.004, .018, z1-z0), ('#6A4230', '#744A34')[i % 2], 2, bev=.004) for i in range(n)]; return mb
+def j47_alembic(mb, R):
+    """Alambicco di rame da banco: fornellino di coccio, caldaia, cappello a pera, collo di cigno e ampolla che raccoglie l'olio."""
+    c, c2 = '#D07A42', '#E09A5E'; turn(mb, [(0, 0, .5), (.078, 0, .7), (.084, .012, 1), (.070, .055, .95), (.074, .068, 1), (.050, .070, .6), (0, .060, .4)], '#A8583A', (0, 0, 0), PLASTER, 18)
+    turn(mb, [(0, .062, .5), (.050, .064, .6), (.084, .088, .85), (.092, .125, 1), (.082, .162, 1), (.046, .186, .9), (.040, .200, .8)], c, (0, 0, 0), PLASTER, 22, 1); [ring_rod(mb, (0, 0, z), r_, .0050, c2, 20, reg=PLASTER) for z, r_ in ((.125, .093), (.196, .043))]
+    turn(mb, [(.038, .198, .8), (.058, .232, 1), (.060, .262, 1.05), (.040, .300, 1.05), (.020, .322, 1)], c2, (0, 0, 0), PLASTER, 20, 1); tube(mb, [(0, 0, .315), (.008, 0, .352), (.050, 0, .368), (.110, 0, .335), (.190, 0, .215), (.236, 0, .150)], .016, .0065, c, 10, PLASTER, 5)
+    turn(mb, [(0, 0, .5), (.036, 0, .7), (.046, .024, .95), (.040, .052, 1), (.016, .078, 1), (.015, .118, 1), (.021, .124, 1.1), (.012, .124, .7), (.011, .080, .5), (0, .06, .5)], '#A9C4B4', (.246, 0, .030), PLASTER, 18); turn(mb, [(.043, .008, .8), (.046, .024, 1), (.043, .034, 1), (0, .035, 1.1)], '#D9B23A', (.246, 0, .032), PLASTER, 16); turn(mb, [(0, 0, .6), (.060, 0, .7), (.060, .030, 1), (0, .030, .95)], '#8A5A36', (.246, 0, 0), W_PAINT[1], 18)
+    for s_ in (-1, 1): tube(mb, [(-.02*s_, s_*.085, .105), (-.02*s_, s_*.122, .120), (.02*s_, s_*.122, .120), (.02*s_, s_*.085, .105)], .0055, col=BRASS, n=6, reg=PLASTER, k=3)
 @enrich('herbalist')
 def _(rm, R, F):
-    ap = 3.1*math.cos(math.pi/8)*1.25; b = rm.g['Base']; rm.lights[0]['energy'] = 1.9                                 # il camino bruciava le pietre
+    ap = 3.1*math.cos(math.pi/8)*1.25; b = rm.g['Base']; rm.lights[0]['energy'] = 1.14                                # il camino bruciava le pietre
     for n, w in (('greenhouse', None), ('straw', None), ('shelf', None), ('herbal_counter', None), ('basket', None), ('stool', None), ('-', None)): j47_cut(rm, n, w)
     j47_wipe(rm, 'Base', lambda c, s, m: s == CLOTH_ and c.z < .05 and c.length < 1.6); j47_glasshouse(rm, R)
     def at(p, deg, inset, side=0., z=0., g=None, solid=True, rz=0): t = math.radians(deg); q = ap-inset; place_at(rm, p, q*math.cos(t)+side*math.sin(t), q*math.sin(t)-side*math.cos(t), deg-90+rz, z, g or ('Base' if z < .3 else 'WallBack' if deg <= 180 else 'WallFront'), solid)
@@ -291,7 +312,7 @@ def _(rm, R, F):
     place_at(rm, p_rug_round(R, 1.22, ('#5E8A4A', '#7E9A4E', '#4E7A5A', '#C9B26A', '#6E9058')), .60, .12, 0, .004, solid=False); place_at(rm, p_j47_counter(R), .60, .30)
     t = math.radians(67.5); q = 3.66; place_at(rm, p_j47_herbwheel(R, 2.30, (q*math.cos(t)/1.25, q*math.sin(t)/1.25, 2.50-2.73, 1.30-2.73)), 0, 0, 0, 3.06/1.12, solid=False)
     at(p_shelf(R, 1.75, 4, .24, .37, '#7E4E32', fill_bottles), 45, .02, 0, .62, 'WallBack'); at(p_j47_trays(R), 135, .03); at(p_j47_herbarium(R), 225, .03, -.05, 1.66, 'WallFront', False); at(p_j47_arrive(R), 315, .04, .15)
-    place_at(rm, p_j47_mantel(R), -3.22, .02, 90, 1.13, solid=False)
+    place_at(rm, p_j47_mantel(R), -3.10, .02, 90, 1.13, solid=False); at(p_j47_chimney(R), 180, 0, g='WallBack', solid=False); q = j47_pick(rm, 'apothecary')[0]; k = slice(q['a'][1], q['b'][1]); c = rm.col[k]; j47_move(rm, 'apothecary', 0, 0, ap-.09); rm.col[k] = c; at(p_j47_backboard(R), 90, .135, g='WallBack', solid=False)
     place_at(rm, p_rug_oval(R, .72, .46, ('#7E9A4E', '#D9C49A', '#A8653E')), -1.95, -.35, 60, .006, solid=False)
     m = MB(); j47_potted(m, R, 'bell', 0, 0, 0, 1.5, '#C06C40', .15); at(m, 292.5, .28, 0, solid=False); m = MB(); j47_potted(m, R, 'fern', 0, 0, 0, 1.25, '#4F8A8B', .16); at(m, 112.5, .30, 0, solid=False); m = MB(); j47_potted(m, R, 'sage', 0, 0, 0, 1.3, '#C98A5A', .15); at(m, 202.5, .30, 0, solid=False)
     m = MB(); [j47_blade(m, (x, y, .012), (math.cos(x*9), math.sin(y*7), .1), R.uniform(.03, .05), .022, R.choice(('#8A5CC0', '#E2AE34', '#E6DAB8', '#8FA27C', '#C4402E')), .1) for x, y in ((R.gauss(0, .75), R.gauss(0, .75)) for _ in range(110)) if .2 < math.hypot(x, y) < 1.9]; place_at(rm, m, 0, 0, 0, 0, solid=False)
@@ -344,13 +365,14 @@ def p_j47_kiln(R, top=2.68):
                 for g in (-1, 1): x = g*(r+.070); z = z0+(zc-z0)*(i+.5)/m; box(mb, R, (x, cy-math.sqrt(rad(z)**2-x*x)+dp*.36, z), (.150, dp, (zc-z0)/m-.006), tuple_hex('#B9603C', R.uniform(.78, 1.12)), 0, bev=.013)
     # camera: pareti roventi, ripiani, vasi ancora rossi
     def shade(z, a, lo, hi): t = min(1, max(0, (1.55-z)/.95))*(.70+.30*math.sin(a)); return tuple(lerp(p, q, t) for p, q in zip(lo, hi))
-    lo, hi = hx('#3A1408', 1., 1.), hx('#D9551A', 1., 1.); m = 18; G = [(.84*math.cos(math.pi*i/m), .74*math.sin(math.pi*i/m)) for i in range(m+1)]
+    lo, hi = (tuple(.42*q for q in hx(c, 1., 1.)) for c in ('#3A1408', '#D9551A')); m = 18; G = [(.84*math.cos(math.pi*i/m), .74*math.sin(math.pi*i/m)) for i in range(m+1)]
     with glow(mb, '#FFFFFF'):
         mb.t = None; W = [(x, cy-.18+y, z) for z in (.66, .85, 1.05, 1.25, 1.56) for x, y in G]; mb.add(W, [(j*(m+1)+i+1, j*(m+1)+i, (j+1)*(m+1)+i, (j+1)*(m+1)+i+1) for j in range(4) for i in range(m)], [uv(PLASTER, .4, .4)]*len(W), [shade(z, math.pi*i/m, lo, hi) for z in (.66, .85, 1.05, 1.25, 1.56) for i in range(m+1)], smooth=False); mb.add([(.80*math.cos(.2618*i), cy+.80*math.sin(.2618*i), 1.56) for i in range(24)], [tuple(range(24))[::-1]], [uv(PLASTER, .4, .4)]*24, [lo]*24, smooth=False)
-    mb.add([(1.0*math.cos(.2618*i), cy+1.0*math.sin(.2618*i), .705) for i in range(24)], [tuple(range(24))], [uv(PLASTER, .4, .4)]*24, [.35]*24, smooth=False)
+    with tint(mb, '#8A4A32'): mb.add([(1.0*math.cos(.2618*i), cy+1.0*math.sin(.2618*i), .705) for i in range(24)], [tuple(range(24))], [uv(PLASTER, .4, .4)]*24, [.35]*24, smooth=False)
     def hot(form, x, y, z, h, r, c):
-        P = J47_FORMS[form]
+        P = J47_FORMS[form]; k = len(mb.v); o = mb.M.inverted()
         with glow(mb, c): lathe(mb, [(0, 0, .5)]+[(r*a, h*q, .62+.38*(1-q)) for a, q in P]+[(0, h*.8, .25)], PLASTER, (x, y, z), n=14)
+        for i in range(k, len(mb.c)): v = o @ mb.v[i]; t = math.atan2(v.y-y, v.x-x); g = (.09+.36*(.5+.5*math.cos(t+.55))**1.7)*(1.15-.45*min(1, max(0, (v.z-z)/h))); mb.c[i] = tuple(q*g*w for q, w in zip(mb.c[i], (1.12, .74, .60)))      # la bocca li prende da destra e da sotto
     for z in (.715, 1.13):
         if z > 1: box(mb, R, (0, cy-.30, z-.022), (1.36, .66, .034), '#4A2418', 0, bev=.006); [box(mb, R, (x, y, (z+.70)/2-.01), (.07, .07, z-.74), '#5A2A1A', 2, bev=.008) for x, y in ((-.36, cy-.56), (.36, cy-.56), (0, cy-.06))]
         for i, (fm, x, y, h, r) in enumerate((('vase', -.27, -.45, .30, .115), ('bowl', .02, -.52, .11, .13), ('pitch', .24, -.44, .27, .10), ('amph', -.02, -.20, .33, .11), ('jug', -.42, -.18, .28, .11), ('vase', .42, -.18, .32, .12)) if z < 1 else (('cyl', -.24, -.46, .17, .075), ('cyl', -.05, -.47, .15, .075), ('vase', .19, -.42, .25, .10), ('bowl', -.14, -.20, .12, .14))): hot(fm, x, cy+y, z, h, r, ('#E8601A', '#F07A26', '#D94E16', '#C8440F')[i % 4])
@@ -542,6 +564,19 @@ def p_j47_claymarks(R):
     P = [(-3.10, -1.98), (-2.95, -1.70), (-2.68, -1.72), (-2.42, -1.44), (-2.12, -1.48), (-1.84, -1.18), (-1.55, -1.20), (-1.26, -.92)]
     for i, (x, y) in enumerate(P): q = P[min(i+1, len(P)-1)]; p = P[max(0, i-1)]; j47_foot(mb, x, y, math.atan2(q[1]-p[1], q[0]-p[0]), 1.0-.02*i, j47_mix('#A8967F', '#BCA488', i/8), .0125, 1 if i % 2 else -1)
     return mb
+def j47_jamb(rm, R, x=1.0, w=1.0, h=2.0):
+    """Porta d'uscita: via le pietre scheggiate, al loro posto conci tondi levigati a mano, uno per uno."""
+    m = rm.g['WallFront']; y = -rm.info['size'][1]/2; own = set(i for p in rm.pieces if p['g'] == 'WallFront' for i in range(p['a'][0], p['b'][0])); r_ = w/2; zc = h-r_
+    def bad(f):
+        if f[0] in own: return False
+        c = sum((m.v[i] for i in f), Vector())/len(f); d = abs(c.x-x) if c.z < zc else math.hypot(c.x-x, c.z-zc); return r_-.02 < d < r_+.42 and y+.07 < max(m.v[i].y for i in f) < y+.45      # l'intonaco ondula meno di 5 cm
+    h46_cut(m, bad)
+    with put(m, x, y+.02, 0, 180):
+        for s_ in (-1, 1):
+            for i in range(6): soft(m, (s_*(r_+.10+R.uniform(-.012, .012)), -.075, .01+zc*i/6), (R.uniform(.20, .29), .23, zc/6-.010), tuple_hex('#D9B08C', R.uniform(.86, 1.08)), 5.5, .06, 14, 8, dark=.80)
+        for i in range(9):
+            a = math.pi*(i+.5)/9
+            with put(m, (r_+.10)*math.cos(a), -.075, zc+(r_+.10)*math.sin(a), 0, 0, 90-math.degrees(a)): soft(m, (0, 0, -.115), (.205, .23, R.uniform(.22, .28)), tuple_hex('#D9B08C', R.uniform(.86, 1.08)), 5.5, .06, 14, 8, dark=.80)
 @enrich('potter')
 def _(rm, R, F):
     b = rm.g['Base']
@@ -549,8 +584,8 @@ def _(rm, R, F):
     j47_cut(rm, 'logs', [1]); j47_cut(rm, 'straw')
     j47_wipe(rm, 'Base', lambda c, s, m: .012 < c.z < .45 and any(math.hypot(c.x-x, c.y-y) < r for x, y, r in ((1.6, -.85, .20), (.1, -1.0, .18), (2.25, .25, .42))) or .0045 < c.z < .05 and any(abs(c.x-x) < .46 and abs(c.y-y) < .32 for x, y in ((1.55, .15), (1.0, -1.75))))
     rm.lights = rm.lights[1:]; X, Y = 4.29, 3.12
-    place_at(rm, p_j47_kiln(R), 1.50, Y-.02, 0); place_at(rm, p_j47_apron(R), 1.50, 1.20, 0, .001, solid=False); warm_at(rm, 1.50, .88, 1.02, '#FF8A3A', 3.3, 4.6, True)
-    place_at(rm, p_logs(R, .85, 4), -.34, Y-.05, 0); place_at(rm, p_j47_rack(R), -2.72, Y-.05, 0)
+    place_at(rm, p_j47_kiln(R), 1.50, Y-.02, 0); place_at(rm, p_j47_apron(R), 1.50, 1.20, 0, .001, solid=False); warm_at(rm, 1.50, .88, 1.02, '#FF8A3A', 2.4, 4.6, True); j47_jamb(rm, R)
+    place_at(rm, p_logs(R, .85, 4), -1.67, Y-.04, 0); place_at(rm, p_j47_rack(R), -2.72, Y-.05, 0)
     place_at(rm, p_j47_soak(R), -2.10, -Y+.05, 180); place_at(rm, p_j47_wedge(R), -3.86, -1.66, 90); place_at(rm, p_j47_wheel(R), -.45, -.25, 14, solid=.9); place_at(rm, p_j47_ceilrack(R), -1.45, .95, 0, 2.65, solid=False); place_at(rm, p_j47_reedmat(R), -1.45, .98, 0, .004, solid=False)
     place_at(rm, p_j47_glaze(R), X-.02, .55, -90); place_at(rm, p_j47_stall(R), -.33, -Y+.03, 180); place_at(rm, p_j47_claymarks(R), .03, .03, 0, 0, solid=False)
     place_at(rm, p_big_jar(R), 3.78, -.98, 0); place_at(rm, p_j47_hand(R), X-.03, -2.02, -90, 1.41, solid=False)
@@ -746,8 +781,8 @@ def p_j47_prints(R):
 @enrich('inn_landing')
 def _(rm, R, F):
     X, Y = 5.04, 2.10; j47_cut(rm, 'rug'); j47_cut(rm, 'rug_round'); j47_cut(rm, 'cloaks'); j47_cut(rm, 'console', [1]); j47_cut(rm, '-'); j47_cut(rm, 'straw')
-    j47_move(rm, 'trunk', 0, -2.32, -1.74); j47_move(rm, 'laundry_cart', 0, 4.04, -1.70, -8); j47_pipe(rm, R); j47_bathdoor(rm, R)
-    place_at(rm, p_j47_geyser(R), 2.98, -Y+.04, 180); warm_at(rm, 2.98, -1.02, .62, '#FF8A3A', 1.5, 3.2, True); place_at(rm, p_bucket(R, .15, .27, '#A8BCC0'), 3.35, -1.36, 0, .034, solid=False)
+    j47_move(rm, 'trunk', 0, -2.32, -1.74); j47_move(rm, 'laundry_cart', 0, 4.69, -1.46, 82); j47_move(rm, 'stick_stand', 0, 3.98, -1.86); q = j47_pick(rm, 'boot_bench')[0]['at']; j47_move(rm, 'boot_bench', 0, X+q.x-rm.info['size'][0]/2+.08, -.36); j47_pipe(rm, R); j47_bathdoor(rm, R)
+    place_at(rm, p_j47_geyser(R), 2.98, -Y+.04, 180); warm_at(rm, 2.98, -1.02, .62, '#FF8A3A', 1.5, 3.2, True); place_at(rm, p_bucket(R, .15, .27, '#A8BCC0'), 3.331, -1.365, 0, .034, solid=False)
     place_at(rm, p_j47_waitbench(R), 1.86, -Y+.05, 180); place_at(rm, p_j47_gifts(R), -X+.04, .72, 90, 1.02, 'WallLeft', False); place_at(rm, p_j47_bells(R), -X+.04, .72, 90, 2.56, 'WallLeft', False)
     place_at(rm, p_rug(R, 2.5, 1.05), -1.02, .02, 0, .003, solid=False); place_at(rm, p_j47_rollrug(R), .30, .02, 0, .002, solid=False); place_at(rm, p_j47_dust(R), 1.62, .30, 96, .002, solid=False)
     place_at(rm, p_j47_maid(R), 3.36, Y-.12, 0, solid=False); place_at(rm, p_j47_prints(R), .03, .03, 0, 0, solid=False)

@@ -193,6 +193,13 @@ def p_c37_gudgeon(R):
     mb = MB(); [box(mb, R, (.30*math.cos(a), -.06, .30*math.sin(a)), (.17, .13, .255), C37_ST[i % 5], 2, Matrix.Rotation(-a, 4, 'Y'), .016) for i, a in enumerate(6.2832*(k+.5)/8 for k in range(8))]
     with put(mb, 0, 0, 0, 0, 90): turn(mb, [(.095, .0, .4), (.21, .0, .6), (.21, .070, .9), (.195, .085, 1), (.115, .090, 1.05), (.115, .125, 1), (.092, .130, .9), (.090, .03, .4)], '#54525A', reg=PLASTER, n=22); turn(mb, [(.092, .125, .7), (.106, .128, 1), (.106, .150, 1.05), (.088, .152, .9)], BRASS, reg=PLASTER, n=22)
     [rod(mb, (.165*math.cos(a), -.080, .165*math.sin(a)), (.165*math.cos(a), -.100, .165*math.sin(a)), .015, '#77757C', .010, 7) for a in (1.0472*k+.3 for k in range(6))]; return mb
+def p_c37_cams(R, z=1.05):
+    """Albero a camme in vista: becchi di bronzo lucidi dove alzano i manici e coda dell'albero fin dentro la bronzina del muro. Asse lungo Y."""
+    mb, o = MB(), MB(); tip = [(.250+.046*math.cos(a), .046*math.sin(a)) for a in (math.radians(d) for d in range(-75, 76, 25))]
+    for x, g in ((.085, 90), (-.275, 0)):
+        for q in (0, 180):
+            with put(o, rx=g+q): sh_B_ext(o, [(.115, -.060)]+tip+[(.115, .060)], x-.050, x+.050, '#C9963E', .006)
+    sh_B_on(mb, o, 0, -.595, z); rod(mb, (0, -.06, z), (0, .10, z), .072, '#5E3E28', n=16, reg=W_PAINT[2]); return mb
 def p_c37_main_pipe(R, drop=1.30):
     """Condotta dell'acqua: bocca di pietra nel muro in alto, tubo di rame con collari e volantino che scende al tubo della macchina. z = 0 e' la bocca, muro y = 0."""
     mb = MB(); [box(mb, R, (x, -.045, z), (a, .10, b), C37_ST[2], 0, bev=.014) for x, z, a, b in ((0, .16, .42, .11), (0, -.16, .42, .11), (-.16, 0, .11, .22), (.16, 0, .11, .22))]
@@ -335,22 +342,22 @@ def paper_shop(R):
     # scala
     rm.put(p_c37_stairs(R, h), 0, 0, 0, 0, 'Base', False); rm.info['ramp'] = [[.75, 4.95, 0], [3.10, 4.95, 2.05], .92]; rm.info['stair'] = [[3.65, 4.42, 2.05], [3.65, 2.26, h], .92]; rm.box((3.10, 4.45, 0), (X, Y, 2.05)); [rm.box((x0, 4.46, 0), (x1, Y, z)) for x0, x1, z in ((1.5, 2.0, .60), (2.0, 2.5, 1.05), (2.5, 3.1, 1.45))]
     # bagnato: stracci, magli, tini, telai, torchio
-    rm.put(c37_lite(p_sh_beater, R), bx, Y-.10, 0); on_wall(rm, F, 'WallBack', p_c37_gudgeon(R), bx-.50+X, 1.05, 0, False); on_wall(rm, F, 'WallBack', p_c37_main_pipe(R, 1.30), bx+1.55+X, 2.60, 0, False)
+    rm.put(c37_lite(p_sh_beater, R), bx, Y-.10, 0); on_wall(rm, F, 'WallBack', p_c37_gudgeon(R), bx-.50+X, 1.05, 0, False); rm.put(p_c37_cams(R), bx+.30, Y-.10, 0, solid=False); on_wall(rm, F, 'WallBack', p_c37_gudgeon(R), bx+.30+X, 1.05, 0, False); on_wall(rm, F, 'WallBack', p_c37_main_pipe(R, 1.30), bx+1.55+X, 2.60, 0, False)
     with put(b, bx, Y-.10, 0): tube(b, [(1.55, -.07, 1.30), (1.55, -.17, 1.22), (1.44, -.17, 1.10), (1.20, -.12, 1.06), (.87, -.09, 1.06)], .036, col=COPPER, n=12, reg=PLASTER, k=4)
     on_wall(rm, F, 'WallLeft', p_c37_rag_table(R), Y+4.55, out=.10); rm.put(c37_lite(p_sh_scrap_basket, R, .30), -3.42, 3.62, 40, solid=.8)
     for y, pd, dr in ((2.62, (205, 318), None), (1.22, (150, 262, 20), ((-1.32, .012, .034), (-1.9, .47, .020), (-.5, .60, .017)))): rm.put(c37_lite(p_sh_pulp_vat, R, 1., pd, *([dr] if dr else [])), -X+.82, y, 78, solid=.9)
     rm.put(c37_lite(p_sh_vat_drain, R, 2.75), -X+1.62, 1.92, 90, .006, solid=False)
     on_wall(rm, F, 'WallLeft', c37_lite(p_sh_mould_rack, R), Y-.02, out=.50); on_wall(rm, F, 'WallLeft', c37_lite(p_sh_screw_press, R), Y-2.05, out=.60); on_wall(rm, F, 'WallLeft', c37_lite(p_sh_wall_tools, R, 1.10), Y-.12, 3.30, .05, False)
-    rm.put(p_c37_barrow(R), -1.02, 2.55, 84); on_wall(rm, F, 'WallRight', c37_lite(p_sh_canal_map, R, 1.25, .86), Y-3.05, 1.78, .06, False); rm.put(p_mat(R, 1.55, .85, '#A8874E', '#7E6238'), -1.9, -4.35, 0, .012, solid=False)
+    rm.put(p_c37_barrow(R), -1.02, 2.55, 84); on_wall(rm, F, 'WallRight', c37_lite(p_sh_canal_map, R, 1.02, .76), Y+.62, 2.0, .06, False); rm.put(p_mat(R, 1.55, .85, '#A8874E', '#7E6238'), -1.9, -4.35, 0, .012, solid=False)
     on_wall(rm, F, 'WallLeft', p_c37_aprons(R), Y-4.10, 0, .05); m = MB(); merge(m, c37_lite(p_sh_paper_bale, R, .72, .50, .42, '#B8A88C'), 0, 0, 0, 4); merge(m, c37_lite(p_sh_paper_bale, R, .60, .42, .34, '#93A0A8'), .02, .02, .43, -8); rm.put(m, -3.62, -5.12, 0)
     rm.put(c37_lite(p_sh_water_barrel, R, .33, .80), -.62, Y-.52, 200, solid=.9)
     [rm.put(p_sh_sheet_line(R, L, n), -X+.12, y, a, z, 'Ceiling', False) for L, n, y, a, z in ((3.1, 8, -.42, 0, 3.50), (3.1, 8, .28, 0, 3.42))]
     # asciutto: banco, bancone, vetrina, stufa e panca sotto la scala
     rm.put(p_c37_runner(R, .92, 5.6), .42, -1.35, 0, .003, solid=False); rm.put(c37_lite(p_sh_binder_bench, R), 1.72, -1.75, 90); m = c37_lite(p_sh_brass_lamp, R); rm.put(m, 1.98, -.42, 60, .86, solid=False); [rm.put(p_stool(R, .19, .47, c), x, y, a) for x, y, a, c in ((2.62, -1.25, 20, '#8A5A36'), (2.60, -2.45, 70, '#7E5232'), (.90, -2.75, 10, '#8A5A36'))]
-    on_wall(rm, F, 'WallRight', c37_lite(p_sh_ink_counter, R), Y+2.62, out=.05); on_wall(rm, F, 'WallRight', c37_lite(p_sh_ink_shelves, R), Y+2.42, 2.72, .05, False); on_wall(rm, F, 'WallRight', c37_lite(p_sh_hide_rack, R, 1.05), Y+.64, 2.30, .05, False); on_wall(rm, F, 'WallRight', c37_lite(p_sh_iron_chest, R), Y+.60, out=.32)
+    on_wall(rm, F, 'WallRight', c37_lite(p_sh_ink_counter, R), Y+2.62, out=.05); on_wall(rm, F, 'WallRight', c37_lite(p_sh_ink_shelves, R), Y+2.42, 2.72, .05, False); on_wall(rm, F, 'WallRight', c37_lite(p_sh_hide_rack, R, 1.05), Y-2.95, 2.42, .05, False); on_wall(rm, F, 'WallRight', c37_lite(p_sh_iron_chest, R), Y+.60, out=.32)
     on_wall(rm, F, 'WallFront', p_c37_display(R), X-1.45, out=.06); on_wall(rm, F, 'WallFront', c37_lite(p_sh_feather_banner, R, .5, 1.3), X+.22, 3.02, .06, False); on_wall(rm, F, 'WallRight', c37_lite(p_sh_feather_banner, R, .46, 1.15, 'flame', 'point'), Y+4.35, 3.10, .06, False)
-    on_wall(rm, F, 'WallRight', c37_lite(p_sh_tile_stove, R, 4.2), Y-.55, out=.04); on_wall(rm, F, 'WallRight', c37_lite(p_sh_padded_bench, R, 2.3), Y-3.12, out=.05); rm.put(c37_lite(p_sh_cat_basket, R), 2.95, 1.50, 30, solid=.8)
-    rm.put(c37_lite(p_sh_ivy, R, 3.4), -X+.05, 4.0-.32, 90, 0, 'WallLeft', False); [rm.put(p_sh_scrap_floor(R, w_, d_, n), x, y, a, .006, solid=False) for x, y, a, w_, d_, n in ((-2.9, -.75, 80, 1.4, 1.0, 9), (2.55, -3.55, 20, 1.3, .9, 8))]
+    on_wall(rm, F, 'WallRight', c37_lite(p_sh_tile_stove, R, 4.2), Y-.55, out=.04); on_wall(rm, F, 'WallRight', c37_lite(p_sh_padded_bench, R, 2.3), Y-3.12, out=.05); rm.put(c37_lite(p_sh_cat_basket, R), 2.62, 2.22, 30, solid=.8)
+    rm.put(c37_lite(p_sh_ivy, R, 3.4), -X+.05, 4.0-.32, 90, 0, 'WallLeft', False); [rm.put(p_sh_scrap_floor(R, w_, d_, n), x, y, a, .006, solid=False) for x, y, a, w_, d_, n in ((-2.9, -.75, 80, 1.2, .9, 4), (2.75, -3.75, 20, 1.0, .7, 3))]
     # luci: fiamma o finestra, mai nel vuoto
     L = rm.light; L('omni', (2.72, .55, .70), '#FF8A3A', .95, 4.4, True)
     for x, y, d, e in ((.30, -2.60, .62, 1.45), (-1.70, 1.05, .55, 1.35), (1.55, 1.55, .60, 1.1)): rm.put(c37_lite(p_sh_pendant_lamp, R, d), x, y, 0, h-.12, 'Ceiling', False); L('omni', (x, y, h-.12-d-.34), C37_GOLD, e, 5.4)
@@ -398,7 +405,7 @@ def paper_loft(R):
     # stufa e canne: quella di sotto sale e scalda anche qui
     on_wall(rm, F, 'WallRight', c37_lite(p_sh_iron_stove, R, 3.6), Y+1.45, out=.10); rm.put(c37_flue(R, 3.6), *C37_FLUE, 0, 0, 'Base', False); rm.box((C37_FLUE[0]-.10, C37_FLUE[1]-.10, 0), (X, C37_FLUE[1]+.10, 2.2)); on_wall(rm, F, 'WallRight', c37_lite(p_sh_iron_chest, R), Y+3.55, out=.32); on_wall(rm, F, 'WallRight', p_c37_tpoles(R), Y+2.62, 0, .05)
     rm.put(c37_lite(p_sh_plaid_stool, R), 2.72, -2.05, 200); on_wall(rm, F, 'WallFront', c37_lite(p_sh_feather_banner, R, .5, 1.3), X, 2.62, .10, False)
-    rm.put(p_c37_runner(R, .95, 5.2), 0, -1.05, 0, .003, solid=False); m = MB(); merge(m, c37_lite(p_sh_paper_bale, R), -.32, -.30, 0, 6); merge(m, c37_lite(p_sh_paper_bale, R, .62, .44, .34), .40, -.30, 0, -5); merge(m, c37_lite(p_sh_paper_bale, R, .60, .44, .32), .02, -.30, .43, 3); on_wall(rm, F, 'WallFront', m, X+2.75, out=.10)
+    rm.put(p_c37_drying_frame(R, 1.9), .05, .0, 0, solid=.72); m = MB(); merge(m, c37_lite(p_sh_paper_bale, R), -.32, -.30, 0, 6); merge(m, c37_lite(p_sh_paper_bale, R, .62, .44, .34), .40, -.30, 0, -5); merge(m, c37_lite(p_sh_paper_bale, R, .60, .44, .32), .02, -.30, .43, 3); on_wall(rm, F, 'WallFront', m, X+2.75, out=.10)
     rm.put(c37_lite(p_sh_scrap_basket, R, .30), -3.72, -1.35, 0, solid=.8); [rm.put(p_sh_scrap_floor(R, w_, d_, n), x, y, a, .006, solid=False) for x, y, a, w_, d_, n in ((-1.35, 2.35, 20, 1.3, .9, 9),)]
     L = rm.light; L('omni', (3.05, -1.45, .62), '#FF8A3A', 1.55, 4.8, True); [L('omni', p_, '#D6E4F2', 3.0, 5.4) for p_ in ((-3.72, 1.36, 2.05), (-3.72, -1.36, 2.05))]          # giorno che entra dalle lamelle: rischiara il rovescio dei fogli
     for x, y, z, d, e in ((0, -1.36, 3.05, .30, 1.6), (0, 1.36, 3.05, .30, 1.5)): rm.put(p_sh_pendant_lamp(R, d), x, y, 0, h+.02, 'Ceiling', False); L('omni', (x, y, h+.02-d-.30), C37_GOLD, e, 5.2)
@@ -414,8 +421,10 @@ def c37_open_rim(rm, R, B, w0, w2, w3):
     finally: G['under'] = u
     X, Y = B[2]; [u(rm.g['Base'], q, '#3A2E26', -.045) for q in (rect_poly(-X-.1, w0, -Y-.1, Y+.1), rect_poly(w0, X+.1, -Y-.1, w2), rect_poly(w0, X+.1, w3, Y+.1))]
 def c37_flue(R, H):
-    """Canna di ferro della stufa di sotto: collare di pietra nel pavimento, anelli, staffa al muro."""
-    mb = MB(); [box(mb, R, (sx*.135, sy*.135, .02), (.262, .262, .05), C37_ST[(sx+sy) % 5], 0, bev=.014) for sx in (-1, 1) for sy in (-1, 1)]; turn(mb, [(.120, .04, .6), (.120, .07, 1), (.084, .10, .9), (.082, .12, .8), (.082, H, 1)], '#54525A', reg=PLASTER, n=22); [turn(mb, [(.082, z-.02, .6), (.097, z-.016, .9), (.097, z+.016, 1), (.082, z+.02, .8)], '#5E5854', reg=PLASTER, n=22) for z in (.9, 1.9, 2.9)]; box(mb, R, (.24, 0, 1.55), (.36, .05, .035), IRONC, 0, bev=.006); return mb
+    """Canna della stufa di maiolica di sotto: buca il tavolato dentro una flangia di ferro avvitata, collare a cono, anelli, due staffe al muro. Origine al centro della canna."""
+    mb = MB(); q = .23; [box(mb, R, (x, y, .012), (a, b, .034), C37_WD[2], 0 if a > b else 1, bev=.008) for x, y, a, b in ((0, -q, 2*q+.07, .07), (0, q, 2*q+.07, .07), (-q, 0, .07, 2*q-.07), (q, 0, .07, 2*q-.07))]; box(mb, R, (0, 0, .006), (2*q-.07, 2*q-.07, .024), '#3E3A3C', 0, bev=.004)
+    turn(mb, [(.185, .016, .6), (.187, .032, 1), (.135, .038, .9), (.128, .060, 1), (.104, .150, 1), (.086, .185, .9), (.082, .186, .7), (.082, H, 1)], '#54525A', reg=PLASTER, n=24); [soft(mb, (.160*math.cos(a), .160*math.sin(a), .028), (.030, .030, .018), '#77757C', 2, 0, 7, 4) for a in (1.0472*k+.5 for k in range(6))]
+    [turn(mb, [(.082, z-.02, .6), (.097, z-.016, .9), (.097, z+.016, 1), (.082, z+.02, .8)], '#5E5854', reg=PLASTER, n=22) for z in (.9, 1.9, 2.9)]; [box(mb, R, (.19, 0, z), (.24, .05, .035), IRONC, 0, bev=.006) for z in (.9, 1.9)]; return mb
 def c37_roof(rm, R, X, Y, h, zr):
     """Tetto a due falde col colmo lungo Y: tavolato, arcarecci, puntoni e quattro capriate con catena, monaco e saette curve."""
     mc = rm.g['Ceiling']; an = math.atan2(zr-h, X); S = math.hypot(X, zr-h); n = 14

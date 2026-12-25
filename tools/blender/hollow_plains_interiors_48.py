@@ -108,10 +108,13 @@ def k48_floor(rm, R, r):
                 l = R.uniform(1.5, 2.7); t1 = min(t+l, c0); t1 = c0 if c0-t1 < .35 else t1; jag = br and t1 == c0; k = [R.uniform(-.09, .05) for _ in range(3)] if jag else (0, 0, 0)
                 P = clip([(x0, max(t, Y)), (x1, max(t, Y)), (x1, t1+k[0]), (lerp(x0, x1, .62), t1+k[1]), (lerp(x0, x1, .3), t1+k[2]), (x0, t1)] if jag else rect_poly(x0, x1, max(t, Y), t1), ngon(r, 48)); tile(b, R, P, R.choice(cols), W_PAINT, 0., bev=.010, h=.032, gap=.003, wood=True, var=.16); t = t1
             Y = c1
-    under(b, ngon(2.75, 26), '#C2B45E', -1.92)                                                 # l'erba sotto il granaio
-    with tint(rm.g['WallFront'], '#C2B45E'): f = rm.g['WallFront']; q = [6.2832*i/26 for i in range(26)]; f.add([(k*math.cos(a), k*math.sin(a), -1.92) for k in (2.7, 8.5) for a in q], [(i, 26+i, 26+(i+1) % 26, (i+1) % 26) for i in range(26)], [uv(PLASTER, .4, .4)]*52, [1.]*52)
-    for _ in range(90):
-        q = R.choice(((hx_, hy, .8), ((px0+px1)/2, (py0+py1)/2, .9))); x, y = q[0]+R.uniform(-1, 1)*q[2], q[1]+R.uniform(-1, 1)*q[2]; a = R.uniform(0, 6.28); leaf_to(b, R, Vector((x, y, -1.92)), Vector((x+.10*math.cos(a), y+.10*math.sin(a), -1.92+R.uniform(.12, .30))), ('#8E9A4A', '#A8A050', '#C0A858'))
+                                                                                                 # sotto il granaio: terra in ombra, sassi, ciuffi secchi verso la luce
+    b41_heap(b, lambda u, v: (lambda a, q: Vector((q*math.cos(a), q*math.sin(a), -1.95+.07*n3((q*math.cos(a)*1.3, q*math.sin(a)*1.3, 4), 1.4)+.03*n3((q*math.cos(a)*4, q*math.sin(a)*4, 9), 1.))))(6.2832*u, 2.8*(1-v)+.001), 36, 12, '#5E4A34', '#7E6646')
+    for _ in range(14): q = R.choice(((hx_, hy, .75), ((px0+px1)/2, (py0+py1)/2, .85))); x, y, s_ = q[0]+R.uniform(-1, 1)*q[2], q[1]+R.uniform(-1, 1)*q[2], R.uniform(.05, .16); soft(b, (x, y, -1.94), (s_*1.3, s_, s_*.6), R.choice(('#6E665C', '#7E7264', '#5A5048')), 2.4, .15, 8, 5)
+    f = rm.g['WallFront']; q = [6.2832*i/26 for i in range(26)]; K_ = ((2.7, '#5A4630'), (3.6, '#6E5A3A'), (4.8, '#B0A256'), (8.5, '#C2B45E'))
+    with tint(f, '#FFFFFF'): f.t = None; f.add([(k*math.cos(a), k*math.sin(a), -1.92) for k, _ in K_ for a in q], [(26*j+i, 26*j+26+i, 26*j+26+(i+1) % 26, 26*j+(i+1) % 26) for j in range(3) for i in range(26)], [uv(PLASTER, .3+.02*i, .3+.1*j) for j in range(4) for i in range(26)], [hx(c) for _, c in K_ for _ in q])
+    for _ in range(46):
+        q = R.choice(((hx_, hy, .8), ((px0+px1)/2, (py0+py1)/2, .9))); x, y = q[0]+R.uniform(-1, 1)*q[2], q[1]+R.uniform(-1, 1)*q[2]; a = R.uniform(0, 6.28); leaf_to(b, R, Vector((x, y, -1.92)), Vector((x+.10*math.cos(a), y+.10*math.sin(a), -1.92+R.uniform(.12, .30))), ('#7E7A42', '#94824A', '#A08A50'))
     for x in (-1.86-.72, -1.86+.72, px0-.10, (px0+px1)/2+.04, px1+.10): box(b, R, (x, 0, -.13), (.13, 2*math.sqrt(r*r-x*x)-.1, .19), '#6E4A2E', 1, bev=.015)
     box(b, R, ((px0+px1)/2, (py0+py1)/2+.12, -.33), (2.2, .20, .22), '#7A5232', 0, bev=.02); box(b, R, (hx_, hy+.86, -.33), (2.0, .20, .22), '#7A5232', 0, bev=.02)
     for x, y in (((px0+px1)/2+.18, (py0+py1)/2+.12), (hx_-.62, hy+.86), (hx_+.60, hy+.86)):                 # palo e disco di pietra: il topo che sale trova il soffitto
@@ -125,7 +128,7 @@ def k48_hatch(rm, R):
     for a in (.4, 1.9, 3.3, 5.1): [sh_a_torus(m, ((r+.055)*math.cos(a+.05*k), (r+.055)*math.sin(a+.05*k), .035), .094, .012, ROPE, 12, 5, 'y' if abs(math.cos(a)) > .7 else 'x') for k in range(3)]
     for s_ in (-1, 1): rod(m, (s_*.19, -.10, -1.90), (s_*.17, .34, .62), .030, '#9A6A3E', .026, 9, W_PAINT[1])
     for i in range(9): t = (i+.4)/9; rod(m, (-.23, lerp(-.10, .34, t), lerp(-1.90, .62, t)), (.23, lerp(-.10, .34, t), lerp(-1.90, .62, t)), .017, '#B98A52', n=7, reg=W_PAINT[1])
-    rm.put(m, K48H[0], K48H[1], 14, 0, 'Base', False); q = r+.04; rm.box((K48H[0]-q, K48H[1]-q, 0), (K48H[0]+q, K48H[1]+q, .95))
+    rm.put(m, K48H[0], K48H[1], 14, 0, 'Base', False); q = (r+.09)*.76; [rm.col.append((Matrix.Translation((K48H[0], K48H[1], 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z'), [-q, -q, 0], [q, q, .95])) for a in (0, 45)]
     m = MB(); k48_lid(m, R, .60); M = MB()
     with put(M, 0, -.20, .60, 0, -11): merge(M, m)
     return M
@@ -194,11 +197,31 @@ def k48_winnow(R):
         rod(mb, (x, .02, z+r_-.03), (x, -.12, z+r_-.015), .012, '#7A4A2A', n=7)
     with put(mb, .74, -.20, -1.42, 0, -8): rod(mb, (0, 0, .42), (0, 0, 1.62), .020, '#B8854E', .018, 9, W_PAINT[1]); box(mb, R, (0, 0, .24), (.28, .024, .44), '#C08C52', 2, bev=.008); [box(mb, R, (s_*.14, -.022, .24), (.018, .06, .42), '#A8733E', 2, bev=.005) for s_ in (-1, 1)]; box(mb, R, (0, 0, 1.63), (.15, .034, .032), '#A8733E', 0, bev=.010)
     return mb
+def k48_cob(mb, R, r, h, a0, a1, col='#7C573A'):
+    """Muro di terra cruda: i giunti fra un'alzata e l'altra e la paglia dell'impasto che affiora. Segue la gobba di radial_wall."""
+    P = lambda a, z, d=.004: (lambda q: Vector((math.cos(a)*q, math.sin(a)*q, z)))(r-d-.035*n3((math.cos(a)*3, math.sin(a)*3, z/h*3), 1.5)); n = max(3, round((a1-a0)/5))
+    for z in (.44, .84, 1.20, 2.10): tube(mb, [P(math.radians(lerp(a0, a1, i/n)), z+.022*math.sin(i*1.7+z*9)) for i in range(n+1)], .013, col=col, n=5, reg=PLASTER, k=1)
+    for _ in range(round((a1-a0)*.7)):
+        a, z, g, L = math.radians(R.uniform(a0+1, a1-1)), R.uniform(.12, h-.2), R.uniform(-1.2, 1.2), R.uniform(.02, .045); t = Vector((-math.sin(a)*math.cos(g), math.cos(a)*math.cos(g), math.sin(g))); u = Vector((-math.sin(a)*-math.sin(g), math.cos(a)*-math.sin(g), math.cos(g))); p = P(a, z, .010)
+        with tint(mb, R.choice(('#D9B470', '#C49A54', '#8A6238'))): quad(mb, [p+t*L-u*.004, p-t*L-u*.004, p-t*L+u*.004, p+t*L+u*.004], PLASTER, 1.)
+def k48_hung_sieve(R, H=1.36, r=.37):
+    """Il setaccio grande sospeso alla catena del tetto: lo si dondola sopra il mucchio e la pula resta su. Origine sotto la trave, il vaglio pende H piu' in basso."""
+    mb = MB(); [tube(mb, [(x, -.13, -.02), (x, -.13, .27), (x, .13, .27), (x, .13, -.02), (x*.4, 0, -.05), (x, -.13, -.02)], .012, col=ROPE, n=5, reg=PLASTER, k=2) for x in (-.03, 0, .03)]; rope(mb, (0, 0, -.02), (0, 0, -H+.62), ROPE, .016); ring_rod(mb, (0, 0, -H+.60), .035, .009, IRONC, 14, 'x')
+    with put(mb, 0, 0, -H, 0, 7, 5):
+        turn(mb, [(r-.014, -.06, .6), (r+.004, -.055, .85), (r+.006, .055, 1), (r-.008, .062, 1.05), (r-.018, .055, .8), (r-.018, -.05, .5)], '#A8703E', reg=W_PAINT[1], n=32); [ring_rod(mb, (0, 0, z), r+.007, .007, '#7E4E2C', 30) for z in (-.035, .035)]
+        for i in range(-6, 7): q = i*r/7; g = math.sqrt(r*r-q*q)-.02; rod(mb, (q, -g, -.045), (q, g, -.045), .0035, '#C9A05A', n=4); rod(mb, (-g, q, -.041), (g, q, -.041), .0035, '#B98A46', n=4)
+        k48_grain(mb, R, .03, .02, -.040, .20, .055, 6, 1.0)
+    for a in (.5, 2.6, 4.7): tube(mb, [(0, 0, -H+.58), (r*.5*math.cos(a), r*.5*math.sin(a), -H+.33), (r*math.cos(a), r*math.sin(a), -H+.03+.05*math.sin(a))], .009, col=ROPE, n=6, reg=PLASTER, k=2)
+    return mb
+def k48_heap_shovel(mb, R):
+    """La pala di legno piantata nel mucchio, dove l'ha lasciata chi rivolta il grano."""
+    with put(mb, 0, 0, 0, 0, -24): rod(mb, (0, 0, .30), (0, 0, 1.22), .019, '#B8854E', .017, 10, W_PAINT[1]); box(mb, R, (0, 0, .10), (.27, .026, .42), '#C99A5E', 2, bev=.008); [box(mb, R, (s_*.135, -.022, .10), (.018, .06, .40), '#A8733E', 2, bev=.005) for s_ in (-1, 1)]; box(mb, R, (0, 0, 1.23), (.15, .034, .032), '#A8733E', 0, bev=.010)
 def granary_room(R):
     """Granaio tondo su pali. Il grano sale dalla botola, si asciuga nella cesta grande, si chiude nelle giare."""
-    rm = Room('granary_room'); r, h = 3.62, 2.42; b = rm.g['Base']; B = ngon(r, 40); wood = '#8A5A34'; at = ringer(rm, r); lime = '#E8D9B8'; k48_floor(rm, R, r); rim(rm, R, B, wood, t=.24); poly_box(rm, B, 3.); wb, wf = rm.g['WallBack'], rm.g['WallFront']; dg = math.degrees(math.asin(.70/r))
+    rm = Room('granary_room'); r, h = 3.62, 2.42; b = rm.g['Base']; B = ngon(r, 40); wood = '#8A5A34'; at = ringer(rm, r); lime = '#A98058'; k48_floor(rm, R, r); rim(rm, R, B, wood, t=.24); poly_box(rm, B, 3.); wb, wf = rm.g['WallBack'], rm.g['WallFront']; dg = math.degrees(math.asin(.70/r))
     radial_wall(wb, R, r, h, lime, 0, 180); radial_wall(wf, R, r, h, lime, 180, 270-dg); radial_wall(wf, R, r, h, lime, 270+dg, 360)
     with put(wf, 0, 0, 2.30): radial_wall(wf, R, r, h-2.30, lime, 270-dg-1, 270+dg+1, 1.)
+    k48_cob(wb, R, r, h, 0, 180); k48_cob(wf, R, r, h, 180, 270-dg); k48_cob(wf, R, r, h, 270+dg, 360)
     cone_roof(rm, R, r, h, 2.45, n=9)
     for g, a0 in (('WallBack', 0), ('Ceiling', math.pi)):                                          # fodera scura: tra una falda e l'altra non si vede il cielo
         with tint(rm.g[g], '#8A6428'): sheet(rm.g[g], lambda u, v: (lambda a, q: Vector((math.cos(a)*q, math.sin(a)*q, h+.33+2.62*v)))(a0-.03+(math.pi+.06)*u, lerp(r+.22, .02, v)), 24, 4, THATCH, .55, lambda u, v: (tri_wave(u*4), v), flip=True)
@@ -213,8 +236,10 @@ def granary_room(R):
     m = MB(); J = ((-.66, .30, .86, .29, '#B8543A', '#E8D8B2', '#34507E'), (-.10, .32, .98, .31, '#3E5E8A', '#D9713A', '#E8D8B2'), (.48, .31, .80, .27, '#C0603C', '#34507E', '#E8D8B2'), (-.36, .80, .62, .21, '#D9A24A', '#8E2E28', '#E8D8B2'), (.17, .78, .58, .20, '#4E6E9A', '#E8D8B2', '#B8432F'))
     for x, y, h_, r_, c, a, z_ in J: k48_seed_jar(m, R, x, -y, 0, h_, r_, c, a, z_)
     at(m, 90, .04); m = MB(); k48_sack(m, R, 0, 0, 0, 1.12); k48_sack(m, R, .50, .10, 0, 1.0, 30, '#D6BE94'); k48_grain(m, R, .20, -.36, .002, .30, .09, 60, 1.7); at(m, 58, .48)
-    m = MB(); k48_coil_basket(m, R, 0, 0, 0, .34, .56, .30, '#C08C48', 7); k48_grain(m, R, 0, 0, .22, .51, .26, 90, 1.05); rm.put(m, -.42, 1.34, 0, 0, 'Base', .78); m = MB(); k48_grain(m, R, 0, 0, .002, .34, .10, 90, 2.0); rm.put(m, -.80, .62, 0, 0, 'Base', False)       # la cesta grande dove il grano finisce di asciugare
-    m = p_table(R, .52, .46, .56, '#A8733E'); at(m, 141, .46); at(k48_night_bed(R), 117, .42, rz=4); at(p_sack_pile(R, (3, 2), '#D6BE94'), 14, .52, rz=6); at(p_crate(R, .56, .40), 337, .52, rz=10)
+    m = MB(); k48_coil_basket(m, R, 0, 0, 0, .38, .61, .33, '#C08C48', 7); k48_grain(m, R, 0, 0, .24, .56, .39, 44, 1.03)
+    with put(m, -.26, .18, .40, 62): k48_heap_shovel(m, R)
+    rm.put(m, .03, .50, 0, 0, 'Base', False); [rm.col.append((Matrix.Translation((.03, .50, 0)) @ Matrix.Rotation(math.radians(a), 4, 'Z'), [-.42, -.42, 0], [.42, .42, .62])) for a in (0, 45)]; rm.put(k48_hung_sieve(R), .24, .06, 8, z-.13, 'WallBack', False); m = MB(); k48_grain(m, R, 0, 0, .002, .34, .10, 90, 2.0); rm.put(m, .92, 1.22, 0, 0, 'Base', False)       # la cesta grande dove il grano finisce di asciugare
+    m = p_table(R, .52, .46, .56, '#A8733E'); at(m, 141, .46); at(k48_night_bed(R), 117, .42, rz=4); at(p_sack_pile(R, (3, 2), '#D6BE94'), 14, .52, rz=6); at(p_crate(R, .56, .40), 337, .44, rz=10)
     at(k48_beam_sheaves(R, 5, 1.5), 90, .04, 2.12, 'WallBack', solid=False); m = k48_hung_basket(R, .52); rm.put(m, 1.62, .06, 0, z-.12, 'WallBack', False); m = k48_hung_basket(R, .40); rm.put(m, -1.45, .06, 0, z-.12, 'WallBack', False)
     m = MB(); [sh_a_torus(m, (.01*i, -.06-.012*i, -.17-.01*i), .15, .013, ROPE, 20, 5, 'y') for i in range(5)]; rod(m, (0, .02, -.01), (0, -.14, .0), .016, wood, reg=W_PAINT[1]); at(m, 318, .02, 1.72, solid=False)
     at(p_wall_lantern(R), 296, .10, 1.80, solid=False); at(p_wall_lantern(R), 146, .13, 1.62, solid=False); at(p_straw(R, 'ring'), 229, .03, 1.65, solid=False)
@@ -222,13 +247,13 @@ def granary_room(R):
     m = MB(); t = .56; prop(m, 'lantern', 'k48_guardia', lambda q, Q: lamp(q, Q, 0, 0, .42, 1.0), -.12, .08, t); prop(m, 'chart', 'k48_turni', k48_tally, .04, -.10, t, 12); at(m, 141, .46, 0, 'Base', solid=False)
     def scoop_(q, Q): tube(q, [(-.30, 0, .04), (-.18, 0, .035), (-.08, 0, .03)], .015, col='#8A5A34', n=7, reg=W_PAINT[1]); k48_loft(q, [[(x, w*math.cos(t_), .012+.055*(1+math.sin(t_)*1.0)*(1 if math.sin(t_) < 0 else .02)+.0) for t_ in (3.1416+3.1416*i/8 for i in range(9))]+[(x, w*.86*math.cos(t_), .022+.050*(1+math.sin(t_))) for t_ in (6.2832-3.1416*i/8 for i in range(9))] for x, w in ((-.09, .045), (-.05, .070), (.06, .080), (.13, .078))], '#A8703E')
     def hat_(q, Q): turn(q, [(.20, .004, .7), (.205, .012, 1), (.11, .022, 1), (.10, .10, 1), (.07, .125, 1), (0, .13, 1)], '#DDB65C', reg=THATCH, n=22); turn(q, [(.108, .026, .9), (.112, .030, 1), (.106, .056, 1), (.102, .058, .9)], '#8E3A2E', reg=PLASTER, n=22)
-    prop(b, 'scoop', 'k48_paletta', scoop_, .16, .78, .004, 205); prop(b, 'boots', 'k48_scarponi', lambda q, Q: boots(q, Q, 0, 0, 0, '#6E4430', 0), -.72, 2.32, .003, 160); prop(b, 'coil', 'k48_corda', lambda q, Q: coil(q, Q, 0, 0, 0, .14), 1.95, .42, .003)
+    prop(b, 'scoop', 'k48_paletta', scoop_, .62, 1.42, .004, 205); prop(b, 'boots', 'k48_scarponi', lambda q, Q: boots(q, Q, 0, 0, 0, '#6E4430', 0), -.72, 2.32, .003, 160); prop(b, 'coil', 'k48_corda', lambda q, Q: coil(q, Q, 0, 0, 0, .14), 1.95, .42, .003)
     prop(b, 'sack', 'k48_vuoti', lambda q, Q: [soft(q, (.01*i, .01*(i % 2), .045*i), (.46-.02*i, .36, .055), ('#CDB083', '#D9C49A', '#C2A272')[i], 5, .05, 16, 6) for i in range(3)], 2.62, -1.62, .003, 40); prop(b, 'stool', 'k48_sgabello', lambda q, Q: merge(q, p_stool(Q, .17, .40, '#A8733E')), -1.62, 1.72, .003)
-    m = MB(); prop(m, 'dried', 'k48_mele', lambda q, Q: (bowl(q, 0, 0, 0, .11, '#A86A3C'), [sh_a_torus(q, (Q.uniform(-.05, .05), Q.uniform(-.05, .05), .055+.012*i), .026, .010, ('#E2B878', '#D9A25E')[i % 2], 10, 5) for i in range(9)]), 0, 0, .40); at(m, 337, .52, 0, 'Base', solid=False, rz=10)
+    m = MB(); prop(m, 'dried', 'k48_mele', lambda q, Q: (bowl(q, 0, 0, 0, .11, '#A86A3C'), [sh_a_torus(q, (Q.uniform(-.05, .05), Q.uniform(-.05, .05), .055+.012*i), .026, .010, ('#E2B878', '#D9A25E')[i % 2], 10, 5) for i in range(9)]), 0, 0, .40); at(m, 337, .44, 0, 'Base', solid=False, rz=10)
     m = MB(); prop(m, 'hat', 'k48_paglia', hat_, -.42, -.05, .178, 20); at(m, 117, .42, 0, 'Base', solid=False, rz=4)
     at(k48_winnow(R), 190, .02, 1.46, solid=False); at(k48_staddle(R), 214, .34, solid=.6)
     straw_litter(b, R, -1.1, 1.2, .2, 2.4, 60, .004, K48_GRAIN); straw_litter(b, R, -1.3, 1.2, -3.0, -1.0, 40, .004, K48_GRAIN)
-    rm.light('omni', (-2.10, 1.70, 1.20), '#FFB45E', 1.8, 3.8, True); rm.light('omni', (1.36, -2.70, 1.60), '#FFB45E', 1.8, 3.8, True); rm.light('omni', (.4, -.4, -.95), '#FFC27A', 1.7, 4.2)
+    rm.light('omni', (-2.10, 1.70, 1.20), '#FFB45E', 1.9, 4.2, True); rm.light('omni', (1.36, -2.70, 1.60), '#FFB45E', 1.8, 4.0, True); rm.light('omni', (.4, -.4, -.95), '#FFC27A', 1.1, 3.6)
     rm.exits += [dict(to='outside', at=[0, 0, r-.35])]; rm.info = dict(size=[2*r, 2*r, 4.9], spawn=[0, .05, 2.75], cam='front', sky=2.4); return rm
 ROOMS.update(granary_room=granary_room); k48_theme('granary_room', 'rag crumbs bowl', 'straw straw leaves')
 # ---------- casa a corte: i limonai
@@ -362,6 +387,16 @@ def k48_sprout(mb, R):
 def k48_lemon_boat(mb, R):
     """Barchetta: mezzo limone secco, uno stecco, una foglia per vela."""
     turn(mb, [(0, 0, .6), (.030, .006, .8), (.050, .035, 1), (.052, .046, 1), (.044, .044, .8), (.030, .018, .6), (0, .014, .6)], '#D9A62A', reg=PLASTER, n=16); rod(mb, (0, 0, .014), (0, 0, .15), .003, '#A8733E', n=5); f = lambda u, v: Vector((.050*math.sin(3.1416*v)*(2*u-1), -.018*math.sin(3.1416*u), .055+.085*v)); tn = tint(mb, '#6A9444'); tn.__enter__(); both_sheet(mb, f, 6, 6, .001); tn.__exit__(None, None, None)
+def k48_low_fire(base):
+    """Fuoco da cucina: braci e fiamme basse sotto la pentola, non un falo'."""
+    return lambda mb, R, h=.3, w=.16, k=3: base(mb, R, h*(.52 if h > .45 else 1.), w*(.85 if h > .45 else 1.), k)
+a40_swap('house_courtyard', flame=k48_low_fire(flame))
+def k48_backsplash(R, L=3.3, z=.866):
+    """Paraschizzi di pietra dietro il piano: due corsi bassi per tutto il banco, lastre alte dietro il fuoco. Stessa origine del focolare."""
+    mb = MB(); cs = ('#C2B092', '#B4A284', '#CDBC9E', '#A89678'); x0, xa, xb = -L/2, -1.28, .04
+    for j in range(2):
+        for lo, hi, n in ((x0, xa, 1), (xb, L/2, 5)): [a40_brick(mb, R, (lerp(lo, hi, (i+.5)/n), -.045, z+.09+.175*j), ((hi-lo)/n-.005, .055, .170), cs[(i+2*j) % 4], 0, S_PAINT[0], .012) for i in range(n)]
+    [a40_brick(mb, R, (lerp(xa, xb, (i+.5)/3), -.055, z+.32), ((xb-xa)/3-.006, .060, .63), tuple_hex(cs[i], .80), 0, S_PAINT[0], .014) for i in range(3)]; box(mb, R, ((xb+L/2)/2, -.050, z+.375), (L/2-xb, .085, .035), '#B8623E', 0, bev=.010); return mb
 @enrich('house_courtyard')
 def _(rm, R, F):                                                                                        # la gelata e' vicina: il limone e' rientrato e la marmellata va chiusa stasera
     [k48_drop(rm, n, i) for n, i in (('big_jar', 1), ('big_jar', 0), ('shelf', 2), ('shelf', 0), ('drying_pole', 0), ('-', 5), ('wall_lantern', 2), ('bucket', 0), ('stool', 0), ('crate', 1), ('-', 15), ('bench', 1), ('bench', 0), ('crate', 0), ('-', 15))]; at = lambda p, X, Y, rz=0, z=0., g='Base', solid=True: k48_at(rm, p, X, Y, rz, z, g, solid)
@@ -369,7 +404,7 @@ def _(rm, R, F):                                                                
     b = rm.g['Base']; m = MB(); [leaf_to(m, R, Vector((x, y, .008)), Vector((x+.09*math.cos(a), y+.09*math.sin(a), .016)), K48_LEAF) for x, y, a in ((R.gauss(0, .55), R.gauss(-.35, .40), R.uniform(0, 6.28)) for _ in range(16))]; k48_lemon(m, R, .52, -.72, .004, .043); k48_lemon(m, R, -.38, -.92, .004, .040); at(m, -1.02, 3.56, 0, 0, 'Base', False)
     at(k48_wash(R), -4.90, -2.62, 90); at(p_bucket(R, .17, .28, '#5E4630'), -4.58, -1.80); at(p_shelf(R, 1.36, 2, .20, .33, '#8A5A36', k48_jam_fill), -4.90, -2.60, 90, 1.38, 'WallLeft', False)
     at(k48_jam_bench(R), -2.60, -4.40, 180); at(k48_crates(R), -.92, -4.14, 180); at(k48_orchard_ladder(R), -.16, -3.62, -90, 0, 'Base', False); at(k48_picker(R), -.86, -4.38, 180, 1.78, 'WallFront', False)
-    at(p_wall_lantern(R), -1.56, -4.41, 180, 1.70, 'WallFront', False); [at(k48_slices(R, 4.70, s_, 30), -2.53, y, 0, 2.80, 'WallBack', False) for y, s_ in ((-1.35, .30), (.10, .24))]; at(k48_wardrobe(R), 4.90, 1.30, -90)
+    at(p_wall_lantern(R), -1.56, -4.41, 180, 1.70, 'WallFront', False); [at(k48_slices(R, 4.70, s_, 30), -2.53, y, 0, 2.80, 'WallBack', False) for y, s_ in ((-1.35, .30), (-.78, .24))]; p = next(q for q in rm.pieces if q['nome'] == 'masonry_hearth')['at'].copy(); rm.put(k48_backsplash(R), p.x, p.y, 90, 0, 'Base', False); at(k48_wardrobe(R), 4.90, 1.30, -90)
     at(p_bench(R, 1.9, .30, .44, '#8A5A34'), -2.84, -.42, 90); m = MB(); prop(m, 'chart', 'k48_innesti', k48_graft_up, 0, -.004, 0); at(m, -4.91, -.72, 90, 1.36, 'WallLeft', False); m = MB(); prop(m, 'keepsake', 'k48_seme', k48_sprout, .80, -.42, .822, 0); prop(m, 'dried', 'k48_scorze', lambda q, Q: (bowl(q, 0, 0, 0, .095, '#4E72A0'), [tube(q, [(.045*math.cos(a), .045*math.sin(a), .040), (.02*math.cos(a+1), .02*math.sin(a+1), .062), (-.045*math.cos(a+.4), -.045*math.sin(a+.4), .050)], .006, col=('#E8B83A', '#D9861E')[i % 2], n=5, reg=PLASTER, k=3) for i, a in enumerate(.7*q_ for q_ in range(9))]), .22, -.46, .822); at(m, -2.60, -4.40, 180, 0, 'Base', False)
     m = MB(); prop(m, 'toy', 'k48_barca', k48_lemon_boat, 0, 0, 0, 40); at(m, -4.86, -3.10, 0, .62, 'Base', False)
     l = rm.lights[2]; l['pos'] = [l['pos'][0]-.95, 1.75, l['pos'][2]]; rm.lights[4]['energy'] *= 1.5; rm.light('omni', (-1.24, -2.95, 1.40), '#FFB45E', 1.5, 3.6); k48_keep_takes(rm)
@@ -403,9 +438,9 @@ def k48_harp(R):
             if i >= 9: rod(mb, (x, -.048, zt+.015), (x, 0, zb), .0030, ('#EFE3C4', '#EFE3C4', '#B8342A', '#EFE3C4', '#EFE3C4', '#34507E', '#EFE3C4')[i % 7], n=4)
             elif i % 3 == 1: tube(mb, [(x, -.050, zt+.01), (x+.02, -.062, zt-.14), (x-.03, -.055, zt-.26), (x+.025, -.06, zt-.36)], .0028, col='#EFE3C4', n=4, reg=PLASTER, k=4); sh_a_torus(mb, (x+.02, -.06, zt-.40), .038, .004, '#EFE3C4', 12, 4, 'y')
     curls(mb, R, .30, -.45, .118, .35, 16); prop(mb, 'resin', 'k48_pece', lambda q, Q: (soft(q, (0, 0, 0), (.075, .055, .035), '#C9781E', 4, .06, 12, 7), box(q, Q, (0, 0, .006), (.10, .075, .010), '#7E4E2C', bev=.002)), .46, -.30, .116, 25); return mb
-def k48_bowl_back(mb, R, L, W, D, cols, face=False):
-    """Guscio di liuto a doghe, appeso per la punta: origine in alto, pancia verso -Y. face = tavola gia' incollata."""
-    n = 9; pr = lambda v: math.sin(3.1416*min(1, .03+.97*v)**.72)**.80 if v < 1 else 0; f = lambda u, v: Vector((W/2*pr(v)*math.sin(1.5708*(2*u-1)), -.02-D*pr(v)*math.cos(1.5708*(2*u-1)), -L*v))
+def k48_bowl_back(mb, R, L, W, D, cols, face=False, rev=False):
+    """Guscio di liuto a doghe, appeso per la punta: origine in alto, pancia verso -Y. face = tavola gia' incollata; rev = in piedi sul fondo, col manico in alto."""
+    n = 9; p0 = lambda v: math.sin(3.1416*min(1, .03+.97*v)**.72)**.80 if v < 1 else 0; pr = (lambda v: p0(1-v)) if rev else p0; f = lambda u, v: Vector((W/2*pr(v)*math.sin(1.5708*(2*u-1)), -.02-D*pr(v)*math.cos(1.5708*(2*u-1)), -L*v))
     if face:
         P = [(W/2*pr(i/18), -L*i/18) for i in range(19)]; cut_solid(mb, [(-x, z) for x, z in P[1:]]+[(x, z) for x, z in P[::-1]], -.05, .022, '#E2BC78'); tn = tint(mb, '#4A2A1A'); tn.__enter__(); P = [(0, -.0515, -L*.47)]+[(W*.13*math.cos(6.2832*i/16), -.0515, -L*.47+W*.13*math.sin(6.2832*i/16)) for i in range(16)]; mb.add(P, [(0, 1+i, 1+(i+1) % 16) for i in range(16)], [uv(PLASTER, .4, .4)]*17, [.7]*17, smooth=False); tn.__exit__(None, None, None); [ring_rod(mb, (0, -.053, -L*.47), W*q, .004, c, 16, 'y') for q, c in ((.145, '#8E3E2A'), (.175, '#C9973E'))]; box(mb, R, (0, -.058, -L*.80), (W*.42, .016, .020), '#5E3420', 0, bev=.003); return
     for i in range(n):
@@ -468,11 +503,30 @@ def k48_chair_back(col):
     mb = MB()
     with put(mb, 0, .285, 1.0, 0, 90): turn(mb, [(0, -.0150, 1), (.10, -.0150, .95), (.201, -.0142, .85)], col, n=16)
     return mb
+def k48_lute_stand(R, w=1.04):
+    """Cavalletto dei lavori a meta', fra l'arpa e la tavola: sul panno blu un liuto con la tavola appena incollata e un guscio stretto dalle fasce mentre asciuga."""
+    mb = MB(); c = '#7E4A2C'; zt = 1.22; sl = lambda z: -.30*(1-z/zt)
+    for s_ in (-1, 1): [seg(mb, R, (s_*w/2, y, 0), (s_*w/2, 0, zt+.05), (.050, .055), c, .012) for y in (-.32, .32)]; box(mb, R, (s_*w/2, 0, .36), (.040, .46, .05), c, 1, bev=.008)
+    rod(mb, (-w/2-.06, 0, zt), (w/2+.06, 0, zt), .024, '#A8733E', n=10, reg=W_PAINT[1]); box(mb, R, (0, -.225, .36), (w-.04, .25, .030), '#A8733E', 0, bev=.008); box(mb, R, (0, -.345, .385), (w-.04, .022, .070), c, 0, bev=.006); box(mb, R, (0, .20, .36), (w-.04, .05, .05), c, 0, bev=.008)
+    o = getattr(mb, 'cls', None); mb.cls = CLOTH_
+    def f(u, v): t = 2*v-1; q = min(1, abs(t)*1.03); z = zt+.030-q*(.80 if t < 0 else .62)-.012*math.sin(u*9)*q; y = sl(z)+.012 if t < 0 else -sl(z); return Vector(((w-.13)*(u-.5), y*min(1, abs(t)*7)+.014*math.sin(u*23+2*t)*q, z))
+    for a, b, k in ((0, .06, '#E8D8B0'), (.06, .94, '#2F62A0'), (.94, 1, '#E8D8B0')):
+        with tint(mb, k): both_sheet(mb, lambda u, v: f(u, lerp(a, b, v)), 26, 3 if b-a < .1 else 22, .005)
+    mb.cls = o
+    with put(mb, -.24, -.180, 1.00, 0, -11):                                                       # liuto: tavola chiara, rosa intagliata, manico; mancano le corde
+        with put(mb, 0, -.030, 0, 180): k48_bowl_back(mb, R, .60, .38, .10, ('#A8602E', '#6E3420'), False, True)
+        with put(mb, 0, .025, 0): k48_bowl_back(mb, R, .60, .38, .10, None, True, True)
+        box(mb, R, (0, -.022, .16), (.058, .036, .46), '#8A4A2A', 2, bev=.008); [box(mb, R, (0, -.043, .02+.055*i), (.060, .006, .006), '#E2C48E', 0, bev=.001) for i in range(6)]; box(mb, R, (0, .010, .43), (.062, .028, .16), '#5E3420', 2, Matrix.Rotation(-.5, 4, 'X'), .006); [rod(mb, (s_*.03, .010+.022*i, .40+.045*i), (s_*.075, .010+.022*i, .40+.045*i), .006, '#D9B070', n=6) for s_ in (-1, 1) for i in range(3)]
+    with put(mb, .24, -.175, .97, 0, -11):                                                          # guscio nudo: doghe chiare e scure, tre fasce blu a tenerle strette
+        k48_bowl_back(mb, R, .57, .37, .13, ('#E0B878', '#8A4A2A', '#D28A48'), False, True); pr = lambda v: math.sin(3.1416*(.03+.97*(1-v))**.72)**.80
+        for v in (.24, .50, .76): tube(mb, [(.187*pr(v)*math.sin(t), -.024-.134*pr(v)*math.cos(t), -.57*v) for t in (lerp(-1.5, 1.5, i/12) for i in range(13))], .010, col='#2F62A0', n=6, reg=PLASTER, k=1); soft(mb, (0, -.034-.134*pr(v), -.57*v-.016), (.036, .024, .032), BRASS, 2.4, 0, 8, 5)
+        box(mb, R, (0, -.015, .05), (.050, .032, .16), '#C98A4A', 2, bev=.006)
+    return mb
 @enrich('house_wavy')
 def _(rm, R, F):                                                                                        # l'arpa del raduno dev'essere pronta: meta' delle corde e' tesa, il resto aspetta sul piolo
     [k48_drop(rm, n, i) for n, i in (('shelf', 3), ('shelf', 1), ('shelf', 0), ('rug', 0), ('music_stand', 0), ('drum', 0), ('stool', 0), ('plant_divider', 0), ('trunk', 0), ('logs', 0), ('-', 1), ('-', 6), ('-', 3), ('-', 4))]; k48_unpetal(rm, ((-2.25, -.10, 1.0), (1.95, -1.22, 1.25))); at = lambda p, X, Y, rz=0, z=0., g='Base', solid=True: k48_at(rm, p, X, Y, rz, z, g, solid); b = rm.g['Base']
     at(k48_harp(R), -1.30, 1.92, -6, 0, 'Base', .84); at(k48_runner(R, ((.30, -2.25), (.50, -1.45), (-.02, -.40), (-.30, .45), (-.12, 1.30), (-.62, 2.20)), 1.0), -.50, -1.10, 0, 0, 'Base', False)
-    at(k48_body_row(R), -5.42, .56, 90, 2.10, 'WallLeft', False); at(k48_luthier_bench(R), -3.55, -3.52, 180); at(k48_tonewood(R), -5.40, -2.82, 90); at(p_stool(R, .18, .52, '#8A5A34', '#B8502E'), -3.25, -2.86); at(p_wall_lantern(R), -3.62, -3.54, 180, 1.70, 'WallFront', False)
+    at(k48_lute_stand(R), .92, 1.06, -14, 0, 'Base', .78); at(k48_body_row(R), -5.42, .56, 90, 2.10, 'WallLeft', False); at(k48_luthier_bench(R), -3.55, -3.52, 180); at(k48_tonewood(R), -5.40, -2.82, 90); at(p_stool(R, .18, .52, '#8A5A34', '#B8502E'), -3.25, -2.86); at(p_wall_lantern(R), -3.62, -3.54, 180, 1.70, 'WallFront', False)
     at(p_shelf(R, .95, 2, .20, .34, '#8E5E34', lambda mb, R, w, k: [bowl(mb, -w/2+.14+.22*i, 0, 0, .085, c) if (i+k) % 2 else jar(mb, -w/2+.14+.22*i, 0, 0, c, .15, .055) for i, c in enumerate(('#5E7F96', '#B8593A', '#C98A4A', '#5E8A7A'))]), 1.58, 3.54, 0, 1.38, 'WallBack', False)
     m = MB(); prop(m, 'chart', 'k48_disegno', k48_plan, .10, -.44, .826, -8); prop(m, 'keepsake', 'k48_chiave', k48_key, .74, -.17, .824, 30); prop(m, 'mallet', 'k48_banco', lambda q, Q: mallet(q, Q, 0, 0, 0), -.70, -.44, .822, 70); at(m, -3.55, -3.52, 180, 0, 'Base', False)
     prop(b, 'instrument', 'k48_zucca', k48_kid_lute, 3.10, -.02, .004, 35); at(p_candle_stand(R), -.74, 3.02); m = MB(); curls(m, R, 0, 0, .004, 1.0, 40); curls(m, R, 2.3, 4.2, .004, .8, 22); at(m, -3.5, -2.75, 0, 0, 'Base', False)
@@ -568,6 +622,20 @@ def k48_whirligig(mb, R):
     for i in range(4):
         with put(mb, 0, -.012, .235, 0, 0, 90*i+12): V = [(0, 0, 0), (.075, -.004, .010), (.062, -.022, .058), (.006, -.010, .055)]; tn = tint(mb, ('#C0482E', '#E6B23A', '#3E608C', '#EADFC4')[i]); tn.__enter__(); mb.add(V, [(0, 1, 2, 3), (3, 2, 1, 0)], [uv(PLASTER, .4, .4)]*4, [.8, 1, 1, 1], smooth=False); tn.__exit__(None, None, None)
     soft(mb, (0, -.026, .227), (.016, .014, .016), BRASS, 2, 0, 7, 5)
+def k48_tower_window(base):
+    """Le finestre della torre, una diversa dall'altra. Quella del cannocchiale (x = 2) e' libera: vetrata aperta, solo cielo, due sportelli blu contro il muro."""
+    def f(mb, R, x, z, w, h, frame, sill=None, muntins=(1, 2), **k):
+        n = round(x*100); base(mb, R, x, z, w, h, frame, muntins=(0, 0) if n == 200 else muntins, **k)
+        with put(mb, x, 0, z):
+            if n == 200:
+                for s_ in (-1, 1):
+                    cx = s_*(w/2+.30); [box(mb, R, (cx-.135+.09*i, -.055, h/2), (.086, .026, h), ('#3E608C', '#466A96')[i % 2], 2, bev=.005) for i in range(4)]; [box(mb, R, (cx, -.078, q), (.35, .022, .07), '#E6D6AE', 0, bev=.005) for q in (.16, h-.16)]; [box(mb, R, (s_*(w/2+.13), -.092, q), (.14, .010, .030), IRONC, 0, bev=.002) for q in (.16, h-.16)]
+            elif n == 105: plant(mb, R, -.17, -.17, -.01, .80, '#F0E8D0', 1.2); jar(mb, .17, -.17, -.01, '#4E72A0', .17, .06, .6)
+            elif n == 455: plant(mb, R, .20, -.17, -.01, .50); jar(mb, -.22, -.17, -.01, '#7E8A5A', .24, .07, .5); jar(mb, -.06, -.18, -.01, '#C9973E', .13, .055, .6)
+            elif n == 220: plant(mb, R, -.20, -.17, -.01, .62, '#D9A23A', 1.4); plant(mb, R, .19, -.17, -.01, .44)
+            else: jar(mb, -.20, -.17, -.01, '#B8693E', .20, .08, .6); [wheat_ear(mb, R, (-.20+.012*i, -.17, .16), (.10*(i-2), .06*(i % 2), 1), .22) for i in range(5)]; plant(mb, R, .16, -.17, -.01, .66, '#8E6AA8', 1.)
+    return f
+a40_swap('tower_top', window_in=k48_tower_window(window_in), curtain=None)
 @enrich('tower_top')
 def _(rm, R, F):                                                                                        # il temporale si vede da qui un'ora prima: si guarda, si segna la nuvola, si alza la bandiera
     [k48_drop(rm, n, i) for n, i in (('spyglass', 0), ('stool', 0), ('basket', 0), ('trunk', 0), ('-', 1))]; at = lambda p, X, Y, rz=0, z=0., g='Base', solid=True: k48_at(rm, p, X, Y, rz, z, g, solid); b = rm.g['Base']; a, e = K48T

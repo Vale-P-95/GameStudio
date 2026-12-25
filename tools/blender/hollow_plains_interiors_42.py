@@ -180,7 +180,7 @@ def d42_saw(R, xs, yl, xa=-4.72, xb=2.30, x0=-2.95, x1=.18, r=.285):
         for j in range(K):
             p, q = P[j], P[(j+1) % K]; bark = j != m and j != K-1
             if math.dist(p, q) < 1e-4: continue
-            with tint(mb, '#7A4A34' if bark else ('#E2A472', '#D9905E', '#E6AE7C', '#D9905E')[i]): mb.add([(xs+.03, yl+p[0], zc+p[1]), (L_, yl+p[0]+sp, zc+p[1]), (L_, yl+q[0]+sp, zc+q[1]), (xs+.03, yl+q[0], zc+q[1])], [(0, 1, 2, 3)], [uv(W_PAINT[1], .1+.7*e[0], .2+.6*e[1]) for e in ((0, .2), (1, .2), (1, .8), (0, .8))], [.95 if not bark else (1.05 if j % 2 else .62)]*4, smooth=False)
+            with tint(mb, '#94604A' if bark else ('#E2A472', '#D9905E', '#E6AE7C', '#D9905E')[i]): mb.add([(xs+.03, yl+p[0], zc+p[1]), (L_, yl+p[0]+sp, zc+p[1]), (L_, yl+q[0]+sp, zc+q[1]), (xs+.03, yl+q[0], zc+q[1])], [(0, 1, 2, 3)], [uv(W_PAINT[1], .1+.7*e[0], .2+.6*e[1]) for e in ((0, .2), (1, .2), (1, .8), (0, .8))], [.95 if not bark else (1.05 if j % 2 else .62)]*4, smooth=False)
         o, mb.t = getattr(mb, 't', None), None; G = 14; V = [(L_, yl+y+sp, zc+lerp(-h_(y), h_(y), g/G)) for y in Y_ for g in range(G+1)]; mb.add(V, [(j*(G+1)+g, j*(G+1)+G+1+g, j*(G+1)+G+2+g, j*(G+1)+g+1) for j in range(m) for g in range(G)], [uv(PLASTER, .4+v[1]-yl, .4+v[2]-zc) for v in V], [d42_cedar(min(1, math.hypot(v[1]-yl-sp, v[2]-zc)/r), math.atan2(v[2]-zc, v[1]-yl), 6.) for v in V], smooth=False); mb.t = o
     xr, yr, zr = xs+.60, yl-.98, .40; T_ = [q for i in range(24) for q in (((.30)*math.cos(6.28319*i/24), .30*math.sin(6.28319*i/24)), (.255*math.cos(6.28319*(i+.12)/24), .255*math.sin(6.28319*(i+.12)/24)))]   # cricchetto
     o = MB(); sh_B_ext(o, T_, -.022, .022, D42_MOVE, .003); sh_B_turnx(o, [(0, .02, .8), (.07, .02, .9), (.07, .05, 1), (0, .055, 1)], '#54525A'); sh_B_on(mb, o, xr, yr, zr, 5); rod(mb, (xr, yr+.02, zr), (xr, yl+.50, zr), .030, '#54525A'); [box(mb, R, (xr, y, .20), (.14, .10, .40), dk, 2, bev=.014) for y in (yr+.13, yl+.56)]; turn_y_at(mb, (xr, yl+.05, zr), .09, .10, D42_MOVE); box(mb, R, ((x0+x1)/2+.05, yl, .50), (x1-x0+.70, .06, .035), '#54525A', 0, bev=.004)
@@ -219,7 +219,7 @@ def d42_log_gate(mb, R, x, w=1.85, h=2.05):
     rod(mb, (x-w/2-.30, y, h+.17), (x+w/2+.30, y, h+.17), .024, IRONC); [(turn_y_at(mb, (x0+s_*W*.36, y+.02, h+.215), .055, .04, '#77757C'), box(mb, R, (x0+s_*W*.36, y-.045, h+.06), (.05, .012, .32), IRONC, 2, bev=.003)) for s_ in (-1, 1)]; [box(mb, R, (x+s_*(w/2+.27), -.12, h+.17), (.06, .24, .10), IRONC, 1, bev=.006) for s_ in (-1, 1)]; ring_rod(mb, (x0-W/2+.14, y-.075, 1.08), .062, .011, IRONC, 18, 'y')
 def d42_waiting_logs(R):
     """Due tronchi gia' scortecciati a chiazze, fermi sui travetti in discesa: il prossimo rotola da solo verso il carrello."""
-    mb = MB(); [seg(mb, R, (x, -.52, .10), (x, .55, .22), (.13, .12), '#8A6C46', .018) for x in (-.85, .85)]; [(d42_log(mb, R, -1.28+q, 1.26+q, y, z, r, c), None) for y, z, r, c, q in ((-.24, .385, .225, '#7A4A34', 0), (.26, .430, .215, '#8A5A40', .07))]; [box(mb, R, (x, -.50, .22), (.13, .10, .20), '#8A6C46', 2, bev=.014) for x in (-.85, .85)]; return mb
+    mb = MB(); [seg(mb, R, (x, -.72, .078), (x, .82, .250), (.17, .15), '#8A6C46', .020) for x in (-1.06, 1.06)]; [(d42_log(mb, R, -1.28+q, 1.26+q, y, z, r, c), None) for y, z, r, c, q in ((-.24, .385, .225, '#7A4A34', 0), (.26, .430, .215, '#8A5A40', .07))]; [box(mb, R, (x, -.55, .24), (.15, .11, .22), '#8A6C46', 2, bev=.014) for x in (-1.06, 1.06)]; return mb
 def d42_fresh_stack(R, L, w, n, cols, k=4):
     """Assi appena uscite dalla sega, coi listelli in mezzo perche' l'aria passi; l'ultima fila e' ancora da completare."""
     mb = MB(); z = 0.
@@ -248,7 +248,7 @@ def d42_shovel(m, Q): tube(m, [(0, 0, .03), (-.35, 0, .05), (-.75, 0, .045)], .0
 def cd_saw_hall(R):
     """Sala delle ruote della segheria: l'acqua entra a sinistra, la ruota gira, la forza corre in rosso fin sopra la sega; i tronchi entrano dal portone e le assi escono a destra."""
     rm = Room('cd_saw_hall'); X, Y, h = 4.8, 3.9, 3.30; D = X+2.9; fr = '#A8845A'; xs, yl, zs, xw, zw = -.90, -1.20, 2.70, -1.295, 1.62
-    F = port_room(rm, R, X, Y, h, [('WallFront', D, '#8E9AA0', '#8A6C46', 'outside')], [('WallBack', 7.2, 1.15, 1.3, 1.25, '#A8845A'), ('WallLeft', 4.875, 1.15, 1.05, 1.15, '#A8845A'), ('WallRight', 5.85, 1.35, 1.1, 1.0, '#A8845A')], {'*': ('tavole', ('#DCC294', '#D2B684', '#E4CCA2', '#CDB07E'))}, pane=wood_pane, paint={'tavole': d42_boards}, wood=fr, dado=0, floor='x', fcol=('#94897A', '#867C6E', '#A0958A', '#7C7266'), ext='#7E7C86', n=4, planks=('#C4A676', '#CDB082', '#B89A6C'))
+    F = port_room(rm, R, X, Y, h, [('WallFront', D, '#8E9AA0', '#8A6C46', 'outside')], [('WallBack', 7.2, 1.15, 1.3, 1.25, '#A8845A'), ('WallLeft', 4.875, 1.15, 1.05, 1.15, '#A8845A'), ('WallRight', 5.85, 1.35, 1.1, 1.0, '#A8845A')], {'*': ('tavole', ('#A3987F', '#9A8F76', '#A89E88', '#94886F'))}, pane=wood_pane, paint={'tavole': d42_boards}, wood=fr, dado=0, floor='x', fcol=('#94897A', '#867C6E', '#A0958A', '#7C7266'), ext='#7E7C86', n=4, planks=('#C4A676', '#CDB082', '#B89A6C'))
     m = rm.g['WallBack']; x, y, rz, _ = F['WallBack']
     with put(m, x, y, 0, rz): d42_opening(m, R, xw+X, .72, 2.5, 1.95, fr, lambda u, v: d42_stream_col(u, v))
     m = rm.g['WallLeft']; x, y, rz, _ = F['WallLeft']
@@ -335,17 +335,18 @@ def d42_nest_bed(R):
     cushion(mb, (-L/2+.24, -d/2, .72), .52, '#E6DCC0', -58, 90, .15); cushion(mb, (-L/2+.40, -d/2-.12, .74), .34, '#E0A44A', -52, 78, .12); mossy(mb, R, [(L/2-.2, -d+.02, .36), (-.3, -d+.0, .30), (-L/2+.1, -d+.02, .12)], 1.); return mb
 def d42_resin_stove(R, H):
     """Il fornello della resina: focolare chiuso di sasso, bacinella di rame a fuoco basso, coperchio per soffocare la fiamma, canna di ferro al tetto."""
-    mb = MB(); w, d, h = .98, .72, .70; ow, oh = .40, .36
-    for x, y, rz, L, hole in ((-w/2, -d, 0, w, (w/2-ow/2, w/2+ow/2, -1, oh)), (w/2, -d, 90, d, None), (-w/2, 0, -90, d, None)):
+    mb = MB(); w, d, h = .98, .72, .74; ow, oh = .36, .42                                                                                         # bocca 36 x 30 cm, sopra la soglia della cenere
+    for x, y, rz, L, hole in ((-w/2, -d, 0, w, (w/2-ow/2-.13, w/2+ow/2+.13, -1, oh+.12)), (w/2, -d, 90, d, None), (-w/2, 0, -90, d, None)):
         with put(mb, x, y, 0, rz), tint(mb, D42_SLATE[0]): stone_field(mb, R, 0, L, -.02, h, .11, row=(.14, .22), wd=(.18, .34), hole=hole)
-    pw = (w-ow)/2-.01; [box(mb, R, (s_*(ow/2+pw/2), -d/2+.02, h/2), (pw, d-.05, h), '#4E5462', 2, bev=.015) for s_ in (-1, 1)]; box(mb, R, (0, -d/2+.02, (h+oh)/2), (ow+.06, d-.05, h-oh), '#4E5462', 0, bev=.015); box(mb, R, (0, -.10, .2), (ow+.06, .10, .5), '#3A3436', 0, bev=.01)
+    pw = (w-ow)/2-.01; [box(mb, R, (s_*(ow/2+pw/2), -d/2+.02, h/2), (pw, d-.05, h), '#4E5462', 2, bev=.015) for s_ in (-1, 1)]; box(mb, R, (0, -d/2+.02, (h+oh)/2), (ow+.06, d-.05, h-oh), '#4E5462', 0, bev=.015); box(mb, R, (0, -.10, .2), (ow+.06, .10, .5), '#7E4A34', 0, bev=.01)
+    [sh_B_block(mb, R, (s_*(ow/2+.075), -d-.045, z), (.150, .17, dz), D42_SLATE[k], .020) for s_ in (-1, 1) for z, dz, k in ((.095, .19, 1), (.305, .22, 2))]; sh_B_block(mb, R, (0, -d-.055, oh+.070), (ow+.40, .20, .135), D42_SLATE[2], .026); sh_B_block(mb, R, (0, -d-.07, .055), (ow-.01, .22, .11), '#5C606C', .018)      # spalle, architrave e soglia
     n = 5; [sh_B_block(mb, R, (lerp(-w/2-.05, w/2+.05, (i+.5)/n), -d/2-.02, h+.03), ((w+.1)/n-.01, d+.14, .07), tuple_hex(D42_SLATE[2], R.uniform(.9, 1.08)), .018, 1) for i in range(n)]
-    with put(mb, 0, -.48, .02): embers(mb, R, .34, .34, 18, .055, .7); flame(mb, R, .26, .28, 3)
+    with put(mb, 0, -.54, .11): embers(mb, R, .32, .30, 20, .055, .7); flame(mb, R, .24, .28, 3)
     with put(mb, .02, -d/2-.06, h+.065):
         turn(mb, [(0, 0, .6), (.17, 0, .7), (.27, .05, .95), (.31, .15, 1), (.335, .165, 1.1), (.325, .175, 1), (.295, .155, .8), (.27, .10, .5), (0, .095, .4)], COPPER, n=30); [tube(mb, [(s_*.30, -.05, .14), (s_*.38, -.05, .19), (s_*.38, .05, .19), (s_*.30, .05, .14)], .012, col=COPPER, n=7, reg=PLASTER, k=4) for s_ in (-1, 1)]
         with d42_cls(mb, (0., .06)), glow(mb, '#9A4A08'): turn(mb, [(.284, .128, .50), (.24, .132, .72), (.12, .133, .90), (0, .134, 1.)], '#9A4A08', reg=PLASTER, n=26)
         [soft(mb, (.15*math.cos(a), .15*math.sin(a), .126), (.04, .04, .018), '#F6BC4C', 2, 0, 9, 5) for a in (.4, 1.9, 3.1, 4.6)]
-    tube(mb, [(-.30, -.15, h), (-.30, -.15, 1.6), (-.30, -.15, H)], .062, col='#4A4442', n=14, reg=PLASTER, k=2); [ring_rod(mb, (-.30, -.15, z), .068, .010, '#54525A', 18) for z in (h+.10, 1.55)]
+    tube(mb, [(-.30, -.15, h), (-.30, -.15, 1.6), (-.30, -.15, H)], .062, col='#4A4442', n=14, reg=PLASTER, k=2); turn(mb, [(.150, h+.060, .6), (.152, h+.078, 1), (.105, h+.086, .9), (.088, h+.150, 1), (.066, h+.205, .9)], '#54525A', (-.30, -.15, 0), PLASTER, 20); [soft(mb, (-.30+.128*math.cos(a), -.15+.128*math.sin(a), h+.074), (.022, .022, .014), '#77757C', 2, 0, 7, 4) for a in (.8, 2.37, 3.94, 5.5)]; ring_rod(mb, (-.30, -.15, 1.55), .068, .010, '#54525A', 18)       # flangia avvitata al piano, raccordo a cono
     with put(mb, w/2+.13, -.30, .33, 0, 0, 74): turn(mb, [(.33, -.012, .8), (.335, 0, 1), (.10, .05, 1), (0, .055, 1)], '#54525A', n=26); ring_rod(mb, (0, 0, .085), .035, .008, IRONC, 14, 'y')
     return mb
 def d42_mould_table(R, w=1.30):
@@ -416,10 +417,19 @@ def d42_gerla(m, Q):
     [tube(m, [(-.10, .05, .36), (-.16, .10, .52), (-.12+.05*i, .16, .66-.05*i)], .014, .004, '#C9A078', 6, W_PAINT[1], 3) for i in range(3)]; [tube(m, [(s_*.10, .16, .40), (s_*.13, .26, .24), (s_*.09, .15, .06)], .013, col='#6E4830', n=6, reg=PLASTER, k=4) for s_ in (-1, 1)]
 def d42_trapped_fern(m, Q):
     """La goccia piu' bella non si vende: dentro c'e' una foglia di felce piegata, chiusa da chissa' quando."""
-    turn(m, [(0, 0, .6), (.055, 0, .8), (.060, .012, 1), (.042, .024, 1), (0, .024, .9)], '#6E4E38', reg=W_PAINT[1], n=18)
-    with d42_cls(m, (0., .05)), glow(m, D42_LIT[0]), put(m, 0, .004, .020): d42_lit_soft(m, (.095, .050, .135), hx(D42_LIT[2], 1., 1.), 18, 13, 2.1)
-    P = [(-.012, -.026, .050), (-.004, -.030, .085), (.012, -.027, .122)]; tube(m, P, .0018, col='#4E3A1C', n=5, reg=PLASTER, k=4)
-    for i in range(6): z = .055+.011*i; w = .020-.0022*i; [m.add([(-.010+.0035*i, -.031, z), (-.010+.0035*i+s_*w, -.027, z+.010), (-.008+.0035*i, -.031, z+.007)], [(0, 1, 2), (2, 1, 0)], [uv(PLASTER, .4, .4)]*3, [.55]*3, smooth=False) for s_ in (-1, 1)]
+    turn(m, [(0, 0, .6), (.062, 0, .8), (.067, .014, 1), (.060, .026, .95), (.048, .034, 1), (.042, .034, .7), (0, .030, .6)], '#6E4E38', reg=W_PAINT[1], n=22, wob=.05); a_, b_, c_ = .074, .042, .116; z0 = .024+c_
+    E = lambda x, z, q=1.: b_*math.sqrt(max(0., 1-(x/a_)**2-((z-z0)/(c_*q))**2)); n, k = 28, 18; V, C_ = [], []
+    s_y = lambda y: 3 if y > 0 else 0
+    for j in range(k+1):
+        for i in range(n+1):
+            p, t = math.pi*j/k, 6.28319*(i % n)/n; s, z = math.sin(p)*(1-.16*max(0, -math.cos(p))**2), -math.cos(p); x, y = s*math.cos(t), s*math.sin(t); V.append((a_*x*(1-.10*z), b_*y*(1-.10*z), z0+c_*z)); q = max(0., 1-x*x-z*z*.9)**.7; k_ = n3((x*2.2, z*2.6, 4+s_y(y)), 1.); C_.append(d42_mix(d42_mix(hx('#4A1604', 1., 1.), hx('#96400A', 1., 1.), min(1, q*1.8)), hx('#D88A24', 1., 1.), max(0, min(1, (q-.45)*1.1+.45*z+.9*k_))))      # chiara dove la luce attraversa, bruna sugli orli
+    with d42_cls(m, (0., .05)), glow(m, D42_LIT[0]): m.t = None; m.add(V, [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(k) for i in range(n)], [uv(PLASTER, .4, .4)]*len(V), C_); [soft(m, (x, s_*(E(x, z)*.99), z), (r, .003, r*1.2), '#F0C060', 2, 0, 8, 5) for s_ in (-1, 1) for x, z, r in ((-.042, .185, .010), (.046, .092, .007), (.030, .205, .005))]
+    S = lambda t: (-.022+.030*t+.012*math.sin(t*3.6), .050+.165*t)                                                                     # la felce: stelo curvo e foglioline che si accorciano, sulle due facce della goccia
+    for s_ in (-1, 1):
+        P = lambda x, z: (x, s_*(E(x, z)*(1-.10*(z-z0)/c_)+.0022), z); tube(m, [P(*S(t/8)) for t in range(9)], .0024, .0010, '#1E1608', 4, PLASTER, 1, caps=False)
+        for i in range(10):
+            t = .08+.086*i; x, z = S(t); w = .046*(1-t)**.75+.005
+            for r_ in (-1, 1): Q = [P(x, z), P(x+r_*w*.45, z+.002+w*.10), P(x+r_*w, z+.010+w*.42), P(x+r_*w*.40, z+.011+w*.30)]; both(m, Q, [(0, 1, 2, 3)], [uv(PLASTER, .4, .4)]*4, [hx('#20180A')]*4)
 def d42_bark_map(m, Q):
     """Carta su corteccia di betulla: il sentiero e i posti buoni, un segno di colore per ogni raccolta."""
     with tint(m, '#EADFC6'): both_sheet(m, lambda u, v: Vector((.34*(u-.5), .24*(v-.5), .006+.030*abs(2*u-1)**3)), 14, 4, .002)
@@ -434,7 +444,7 @@ def cd_root_hut(R):
     F = port_room(rm, R, X, Y, h, [('WallFront', D, '#5E7A46', rt, 'outside')], [('WallFront', 1.35, 1.10, .85, .85, rt), ('WallFront', 5.35, 1.10, .85, .85, rt)], {'*': ('sasso', D42_SLATE)}, pane=wood_pane, wood=rt, dado=0, floor='slab', fcol=('#667A96', '#5A6E8A', '#7486A0', '#50627E'), ext='#6E7078', n=3, planks=('#4A3C38', '#544440', '#403430'))
     root, arms = d42_great_root(R, X, Y, h); rm.put(root, 0, dy, solid=False); rm.put(arms, 0, dy, 0, 0, 'Ceiling', False); [rm.box((x-.22, y-.20+dy, 0), (x+.22, y+.24+dy, 1.9)) for x, y in ((.42, 1.84), (2.94, 1.76), (-1.08, 2.08))]
     on_wall(rm, F, 'WallBack', d42_amber_niche(R), 3.03, out=.08); rm.light('omni', (-.32, Y-1.02, 1.12), '#FFA23A', 1.7, 4.2, True)
-    on_wall(rm, F, 'WallBack', d42_nest_bed(R), 5.07, out=.06); on_wall(rm, F, 'WallBack', d42_resin_stove(R, h), .95, out=.10); rm.light('omni', (-2.40, Y-1.15, .55), '#FF8A3A', 1.8, 4.6, True)
+    on_wall(rm, F, 'WallBack', d42_nest_bed(R), 5.07, out=.06); on_wall(rm, F, 'WallBack', d42_resin_stove(R, h), .95, out=.10); rm.light('omni', (-2.40, Y-1.02, .33), '#FF6A1E', 1.05, 4.6, True)
     on_wall(rm, F, 'WallLeft', d42_mould_table(R), 3.30, out=.10); on_wall(rm, F, 'WallLeft', d42_resin_shelf(R), 3.30, 1.36, .10, False); rm.put(d42_sieves(R, h), -2.84, 1.55, 15, h-.02, 'Ceiling', False)
     on_wall(rm, F, 'WallRight', d42_shroom_logs(R), 3.85, out=.06); on_wall(rm, F, 'WallFront', d42_root_wash(R), 5.35, out=.10); on_wall(rm, F, 'WallLeft', d42_root_bunches(R), 1.15, 1.95, .10, False)
     m = MB(); box(m, R, (0, -.03, 0), (1.0, .06, .11), rt, 0, bev=.014); [seg(m, R, (x, -.03, 0), (x, -.15, .05), (.028, .028), '#8E6E50', .006) for x in (-.36, -.12, .12, .36)]; cloak(m, R, -.24, .02, 1.05, 1.05, '#5E7A46', -.13, '#D9C08A'); on_wall(rm, F, 'WallFront', m, 2.50, 1.62, .10, False)
@@ -443,7 +453,7 @@ def cd_root_hut(R):
     for (x, y), k in (((-.20, .20), 0), ((.05, .28), 1), ((.27, .12), 2)):                                                                 # la cernita: tre mucchi
         for i in range(8): a, q = 2.4*i, .085*((i+.5)/8)**.5; d42_shroom(m, *T(x+q*math.cos(a), y+q*math.sin(a)), R.uniform(.05, .075), (('#C98A4A', '#B8743A'), ('#E0A44A', '#EBBE6E'), ('#A89AC0', '#BCAED0'))[k][i % 2], '#EADFC4', R.uniform(-.8, .8))
     prop(m, 'chart', 'd42_betulla', d42_bark_map, *T(-.05, -.24), 12); knife(m, R, *T(.02, .02), 60); [prop(m, 'tankard', f'd42_h{i}', lambda o, Q, c=c: mug(o, 0, 0, 0, c), *T(x, y), 40*i) for i, (x, y, c) in enumerate(((.31, -.16, '#7E8EA0'), (-.33, -.06, '#E0A44A')))]
-    prop(m, 'keepsake', 'd42_felce', d42_trapped_fern, -X+.42, -.335, .783, 80); prop(m, 'instrument', 'd42_flauto', d42_root_flute, 1.66, 2.17, .672, 8)
+    prop(m, 'keepsake', 'd42_felce', d42_trapped_fern, -X+.42, -.328, .783, 96); prop(m, 'instrument', 'd42_flauto', d42_root_flute, 1.66, 2.17, .672, 8)
     prop(m, 'resin', 'd42_grani', lambda o, Q: d42_cup(o, Q, 0, 0, 0), -X+.38, .98, .78); prop(m, 'basket', 'd42_gerla', d42_gerla, 1.32, -Y+.36, 0, 160); prop(m, 'scoop', 'd42_mestolo', lambda o, Q: (soft(o, (.10, 0, 0), (.10, .09, .045), COPPER, 2.4, 0, 14, 7), tube(o, [(.06, 0, .035), (-.06, 0, .05), (-.22, 0, .02)], .008, col='#8E6E50', n=7, reg=W_PAINT[1])), -X+.52, .62, .78, 70); rm.put(m, 0, 0, solid=False)
     m = rm.g['Base']; mossy(m, R, [(lerp(-X, X, R.random())*.94, s_*(Y-.10), 0) for s_ in (-1, 1) for _ in range(7)]+[(s_*(X-.10), lerp(-Y, Y, R.random())*.9, 0) for s_ in (-1, 1) for _ in range(6)]+[(1.35, .55, .0), (-1.25, -.15, .0), (.95, -1.5, 0), (-.75, -1.7, 0), (-1.1, 1.05, 0), (1.9, -.9, 0)], 1.15); rm.put(p_bucket(R, .16, .28), -1.36, -2.20, 30)
     for x, y, z, d, s in ((1.30, -.75, h-.10, .22, .72), (-1.55, -.55, h-.10, .30, .78), (1.95, .75, h-.10, .26, .66)): rm.put(d42_resin_lamp(R, d, s), x, y, 0, z, 'Ceiling', False); rm.light('omni', (x, y, z-d-.18), '#FFB040', 1.9*s, 4.6)
@@ -482,19 +492,19 @@ def d42_bunk_wall(R, L=5.64, d=.98, top=2.44):
         for mb, a, b in ((lo, 0, 1.24), (up, 1.24, top)):
             with tint(mb, H): log(mb, R, (x, -d, a), (x, -d, b), .068, .066, wob=.06, ends=(1, 1)); [box(mb, R, (x, -d+.10+.155*(j+.5), (a+b)/2), (.04, .150, b-a-.01), tuple_hex('#A87846', R.uniform(.88, 1.06)), 2, bev=.006) for j in range(6)]
         if 0 < i < n:                                                                                                                      # pioli per salire
-            for mb, Z in ((lo, (.30, .62, .94)), (up, (1.28, 1.72))): [rod(mb, (x-.17, -d-.045, z), (x+.17, -d-.045, z), .019, '#D0A468', n=9, reg=W_PAINT[1]) for z in Z]
+            for mb, Z in ((lo, (.30, .62, .94)), (up, (1.28, 1.72))): [(rod(mb, (x-.125, -d-.083, z), (x+.125, -d-.083, z), .019, '#D0A468', n=9, reg=W_PAINT[1]), soft(mb, (x, -d-.104, z-.012), (.026, .016, .026), IRONC, 2, 0, 7, 5)) for z in Z]
     for r_, (mb, z) in enumerate(((lo, zb[0]), (up, zb[1]))):
         box(mb, R, (0, -d/2, z-.05), (L-.08, d-.06, .06), dk, 0, bev=.010); box(mb, R, (0, -.02, z+.45), (L-.08, .03, .92), '#8E4426', 0, bev=.008)
         for i in range(n):
             x = -L/2+k*(i+.5); w = k-.16; c = CU[r_][i]; q = QC[r_][i]; s_ = -1 if (i+r_) % 2 else 1; box(mb, R, (x, -d, z+.02), (w+.02, .055, .20), H, 0, bev=.016); box(mb, R, (x, -d, z+.90), (w+.02, .06, .14), H, 0, bev=.016)
             P = [(x-w/2+w*j/16, z+.86-.045*abs(math.sin(math.pi*4*j/16))) for j in range(17)]; cut_shape(mb, [(x+w/2, z+.90), (x-w/2, z+.90)]+P, -d-.045, .02, dk)                                                   # smerlo della mantovana
-            soft(mb, (x, -d/2, z), (w-.02, d-.12, .16), '#E8DCC0', 5, .03, 22, 7); cushion(mb, (x-s_*(w/2-.20), -d/2, z+.25), .44, '#F0E6CC', -60, s_*90, .13)
+            soft(mb, (x, -d/2, z), (w-.02, d-.22, .16), '#E8DCC0', 5, .03, 22, 7); cushion(mb, (x-s_*(w/2-.20), -d/2+.06, z+.23), .42, '#F0E6CC', -60, s_*90, .13)
             if (r_, i) != (1, 2):
-                with put(mb, x-s_*(w/2-.44), -d/2, z-.33, s_*90): quilt(mb, d-.16, w-.52, .52, q, (5, 6), .04, .05)
+                with put(mb, x-s_*(w/2-.44), -d/2, z-.33, s_*90): quilt(mb, d-.36, w-.52, .52, q, (5, 6), .04, .05)
             else: soft(mb, (x+.35, -d/2, z+.15), (.62, .34, .30), '#8E9AA0', 3, .05, 18, 10); [ring_rod(mb, (x+.35+q_, -d/2, z+.30), .165, .010, '#7E4A34', 16, 'x') for q_ in (-.16, .16)]           # la cuccetta libera: coperta arrotolata
             for j, side in enumerate((-1, 1)):
                 if (r_, i) == (0, 0) and side > 0: continue
-                curtain(mb, x+side*(w/2-.16), z+.88, .34, .80, c, side, -d+.075)
+                curtain(mb, x+side*(w/2-.215), z+.88, .34, .80, c, side, -d+.075)
             box(mb, R, (x-s_*(w/2-.16), -.10, z+.62), (.30, .18, .028), H, 0, bev=.006)
     [box(up, R, (0, y, top+.03), (L+.06, .17, .05), tuple_hex(H, c), 0, bev=.010) for y, c in ((-.10, .9), (-.28, 1.0), (-.46, .95), (-.64, 1.04), (-.82, .92), (-1.0, 1.0))]
     for i in range(n):                                                                                                                     # cassoni sotto i letti, uno a testa, col segno intagliato
@@ -536,7 +546,10 @@ def cd_long_house(R):
     """Casa lunga dei taglialegna: si entra, si appende il mantello, si asciugano le calze al focolare, si mangia insieme, si gioca, si dorme nella parete delle cuccette."""
     rm = Room('cd_long_house'); X, Y, h, zr = 3.9, 3.1, 2.60, 4.35; D = X+1.25
     F = cedar_room(rm, R, X, Y, h, [('WallFront', D, '#46603A', '#8E5E34', 'outside')], [('WallFront', 6.825, .95, .9, 1.0, HONEYC), ('WallLeft', .775, 1.05, .85, 1.0, HONEYC), ('WallLeft', 5.425, 1.05, .85, 1.0, HONEYC)], n=4, top='x', zr=zr)
-    with d42_still(): m = p_logger_hearth(R, h)
+    G = globals(); st = G['stub']; G['stub'] = lambda mb, R, x, y, z: st(mb, R, -.90, y+.10, z)                                         # la candela sta in fondo alla mensola, lontana dalla pelle
+    try:
+        with d42_still(): m = p_logger_hearth(R, h)
+    finally: G['stub'] = st
     for x, a, b in ((-.80, '#A8432F', '#E8DCC0'), (-.62, '#A8432F', '#E8DCC0'), (.60, '#46603A', '#D9A23A'), (.80, '#4E7C8C', '#E8DCC0')): knit_sock(m, x, -1.005, 1.405, 1.15, a, b, -90); rod(m, (x, -.95, 1.43), (x, -1.01, 1.44), .007, IRONC, n=6)
     on_wall(rm, F, 'WallBack', m, 2.35, out=.03); rm.light('omni', (-X+2.35, Y-1.60, .80), '#FF8A3A', 1.7, 6., True)
     on_wall(rm, F, 'WallBack', p_tool_wall(R, 2.2), 4.65, 1.0, .06, False); on_wall(rm, F, 'WallBack', p_pan_rack(R, .8), .75, 1.75, .06, False); on_wall(rm, F, 'WallBack', p_logs(R, .95, 4), .72, out=.06); on_wall(rm, F, 'WallBack', p_split_basket(R), 3.75, out=.42); on_wall(rm, F, 'WallBack', p_bench(R, 1.35, .32, .45, '#A87440'), 5.05, out=.24)

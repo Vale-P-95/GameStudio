@@ -2,7 +2,7 @@
 # Le quattro stanze sono riscritte qui per intero: la bottega e la casa del te' non hanno piu' un solo mobile in comune.
 g45_CANE, g45_LACQ, g45_GOLD, g45_HUSK = '#C2A24E', '#9E3426', '#D9B45A', '#C9AE74'
 g45_FRESH, g45_WILT, g45_DRY = ('#6E9A3A', '#86B04A', '#557F2E', '#9CBC5C'), ('#4E6E30', '#5E7E38', '#6E8A44'), ('#3A4A2C', '#4A5230', '#5E5A34', '#33402A')
-THEMES.update(g45_shop=(('bowl',), ('leaves',)), g45_tea=(('rag',), ('leaves',)), g45_slope=(('rag', 'bowl'), ('straw', 'leaves')), g45_weave=(('folded',), ('leaves',)))
+THEMES.update(g45_shop=(('bowl',), ('leaves',)), g45_tea=(('rag',), ('leaves',)), g45_slope=(('rag', 'bowl'), ('straw', 'leaves')), g45_weave=(('h46_nulla',), ('leaves',)))
 # ---------- attrezzi comuni
 def g45_hearth_drum(mb, R, rr, h, col, m0, zm, trim, k=18, w=.26):
     """Fornello tondo di terra, bocca ad arco verso -Y col fuoco dentro; rr(z) = raggio, m0 = mezzo angolo della bocca, zm = altezza dell'arco, w = mezza larghezza del vano."""
@@ -29,7 +29,7 @@ def g45_tray(mb, R, x, y, z, r=.42, cols=g45_FRESH, k=70, c=None, under_=False):
     """Graticcio tondo leggero colmo di foglie."""
     c = c or R.choice(('#D2AA66', '#C49A54')); turn(mb, [(0, .004, 1.1), (r*.92, .004, 1.1), (r, .046, 1), (r*.98, .054, 1.05), (r*.93, .018, .7), (0, .014, .8)], c, (x, y, z), PLASTER, 26); ring_rod(mb, (x, y, z+.050), r*.995, .008, '#9A7234', 22)
     if under_:
-        with put(mb, x, y, z): [seg(mb, R, *(((t, -u, -.002), (t, u, -.002)) if q else ((-u, t, -.007), (u, t, -.007))), (.034, .005), ('#F0D494', '#DDB86E')[q], .001) for t, u in ((r*(-.84+.21*i), r*math.sqrt(1-(-.84+.21*i)**2)*.95) for i in range(9)) for q in (0, 1)]; [leaf_to(mb, R, Vector((r*.97*math.cos(t), r*.97*math.sin(t), .054)), Vector((r*1.12*math.cos(t+.05), r*1.12*math.sin(t+.05), R.uniform(-.02, .05))), cols) for t in (R.uniform(0, 6.28) for _ in range(34))]
+        with put(mb, x, y, z): [seg(mb, R, *(((t, -u, -.002), (t, u, -.002)) if q else ((-u, t, -.007), (u, t, -.007))), (.034, .005), ('#FFE09A', '#E9B750')[q], .001) for t, u in ((r*(-.84+.21*i), r*math.sqrt(1-(-.84+.21*i)**2)*.95) for i in range(9)) for q in (0, 1)]; [leaf_to(mb, R, Vector((r*.97*math.cos(t), r*.97*math.sin(t), .054)), Vector((r*1.12*math.cos(t+.05), r*1.12*math.sin(t+.05), R.uniform(-.02, .05))), cols) for t in (R.uniform(0, 6.28) for _ in range(34))]
     if cols: turn(mb, [(r*.90, .018, .8), (r*.66, .040, 1), (r*.30, .052, 1.05), (0, .054, 1)], cols[0], (x, y, z), PLASTER, 20, wob=.05); g45_leaves(mb, R, g45_disc(x, y, z+.024, r*.86, .034), k, cols)
 def g45_mound(mb, R, x, y, z, w, d, h, cols, k, s=(.045, .075)):
     """Mucchio di foglie: anima morbida e foglie vere sopra."""
@@ -148,12 +148,12 @@ def p_g45_wither_rack(R, w=1.95, d=.66, H=1.86):
             with tint(mb, tuple_hex(c[0], .70)): sheet(mb, lambda u, v: f(.03+.94*u, .04+.92*v)+Vector((0, 0, up(u, v))), 14, 7, PLASTER, lambda u, v: .86+.35*n3((u*6, v*5, j), 2.))
             g45_leaves(mb, R, lambda u, v: f(.05+.90*u, .06+.88*v)+Vector((0, 0, up(u, v)+.002)), 190, c, (.055, .095), .020)
     return mb
-def p_g45_sky_trays(R, D=((0, 0, .22, .42), (.05, .03, .42, .50))):
+def p_g45_sky_trays(R, D=((0, 0, .48, .42), (.05, .03, .74, .50))):
     """Graticci alzati al soffitto con una carrucola: il calore dei fornelli sale e asciuga l'ultima foglia. Origine alla trave."""
     mb = MB(); turn_y_at(mb, (0, 0, -.08), .062, .040, '#94663E'); rod(mb, (0, 0, .02), (0, 0, -.08), .010, IRONC, n=6); z0 = -.15
     for i, (x, y, dz, r) in enumerate(D):
-        g45_tray(mb, R, x, y, -dz, r, (g45_WILT, g45_FRESH, g45_WILT)[i], 60, '#D9B672', True); p = [Vector((x+r*.98*math.cos(t), y+r*.98*math.sin(t), -dz+.05)) for t in (.5, 2.594, 4.689)]
-        for j, q in enumerate(p): n = D[i-1] if i else None; up = Vector((0, 0, z0)) if i == 0 else Vector((n[0]+n[3]*.98*math.cos(.5+2.0944*j), n[1]+n[3]*.98*math.sin(.5+2.0944*j), -n[2]+.02)); rod(mb, q, up, .005, ROPE, n=5)
+        g45_tray(mb, R, x, y, -dz, r, (g45_WILT, g45_FRESH, g45_WILT)[i], 60, '#E6B653', True); p = [Vector((x+r*.98*math.cos(t), y+r*.98*math.sin(t), -dz+.05)) for t in (.5, 2.594, 4.689)]
+        for j, q in enumerate(p): n = D[i-1] if i else None; up = Vector((0, 0, z0)) if i == 0 else Vector((n[0]+n[3]*.98*math.cos(.5+2.0944*j), n[1]+n[3]*.98*math.sin(.5+2.0944*j), -n[2]+.02)); rod(mb, q, up, .011, '#E2C894', n=6)
     return mb
 def p_g45_sieve(R, H=2.78, r=.43):
     """Setaccio a dondolo: appeso alla trave, si scuote con due dita; sotto, il cesto largo raccoglie la polvere buona per le mattonelle."""
@@ -191,7 +191,7 @@ def ev_tea_shop(R):
     on_wall(rm, F, 'WallBack', p_g45_firing_stove(R, h), X+2.42, out=.03); on_wall(rm, F, 'WallBack', p_g45_press(R), X-.95, out=.04)
     on_wall(rm, F, 'WallRight', p_g45_wither_rack(R), 4.58, out=.05); m = p_g45_sieve(R); rm.put(m, 3.33, .28); rm.put(p_g45_rolling(R), 1.10, -.10, 4)
     on_wall(rm, F, 'WallFront', p_g45_packing(R), X, out=.12); on_wall(rm, F, 'WallLeft', p_g45_cake_rack(R), Y+1.80, out=.04); rm.put(p_g45_sale_desk(R), -2.98, -.15, 90); rm.put(p_g45_bales(R), -3.62, -2.08, 90)
-    for x, y, k in ((1.10, -.05, 0), (.67, 1.15, 1)): m = p_g45_sky_trays(R) if k == 0 else p_g45_sky_trays(R, ((0, 0, .20, .33), (.02, .02, .38, .40))); m.hung = True; rm.put(m, x if k else .67, y, 40*k, 2.78, 'Ceiling', False)
+    for x, y, k in ((1.10, -.05, 0), (.67, 1.15, 1)): m = p_g45_sky_trays(R) if k == 0 else p_g45_sky_trays(R, ((0, 0, .46, .33), (.02, .02, .70, .40))); rm.put(m, x if k else .67, y, 40*k, 2.78, 'Ceiling', False)
     m = MB(); g45_backbasket(m, R); rm.put(m, 2.88, -2.70, 200, solid=.9); m = MB(); g45_backbasket(m, R, r=.22, h=.48, k=90); rm.put(m, 3.62, -.45, 160, solid=.9)
     m = MB(); prop(m, 'basket', 'g45_picker', lambda o, Q: (wick(o, [(0, .010, .5), (.15, .004, .7), (.20, .10, 1), (.215, .19, 1), (.20, .19, .8), (.17, .10, .5)], '#C49A54', n=20), g45_mound(o, Q, 0, 0, .14, .36, .36, .08, g45_FRESH, 70), tube(o, [(-.20, 0, .18), (-.14, 0, .36), (.14, 0, .36), (.20, 0, .18)], .010, col='#8E6430', n=6, reg=PLASTER)), 0, 0, 0, 0); rm.put(m, 2.72, -2.10, 30, solid=False)
     [on_wall(rm, F, 'WallFront', p_charm(R, .9), t, 2.2, .06, False) for t in (D1-.95, D2+.95)]; on_wall(rm, F, 'WallLeft', p_scroll(R, .52, 1.10, 0), .95, 2.42, .03, False)
@@ -444,10 +444,15 @@ def g45_yarn(col):
     """Gomitolo a giri incrociati."""
     def f(m, Q): r = .062; soft(m, (0, 0, 0), (2*r, 2*r, 2*r), tuple_hex(col, .85), 2, 0, 14, 9); [tube(m, [tuple(Vector((0, 0, r))+(Matrix.Rotation(a, 3, 'Z') @ Matrix.Rotation(b_, 3, 'X') @ Vector((r*1.02*math.cos(t), r*1.02*math.sin(t), 0)))) for t in (.5236*i for i in range(13))], .0045, col=col, n=4, reg=PLASTER, k=1) for a, b_ in ((0, .5), (.7, 1.0), (1.5, .8), (2.3, 1.2), (3.0, .6), (.3, 1.5))]; tube(m, [(r, 0, .02), (.12, .03, .004), (.17, -.02, .004), (.21, .02, .004)], .003, col=col, n=4, reg=PLASTER, k=3)
     return f
+def p_g45_skein_pegs(R, w=.46):
+    """Assicella coi pioli: le matasse d'indaco e di robbia appena strizzate finiscono di asciugare accanto alle pezze. Origine ai pioli."""
+    mb = MB(); box(mb, R, (0, -.022, .02), (w, .036, .085), '#5E3A24', 2, bev=.008)
+    for x, c, L in ((-.12, '#2E4A86', .60), (.11, '#A8342E', .52)): rod(mb, (x, -.03, .012), (x, -.165, .030), .012, '#A8744A', n=8); hank(mb, R, x, .012, L, c, 10, .072)
+    return mb
 def ev_weaver_house(R):
     """Lana e seta girano la stanza: ruota, orditoio, telaio, stanga delle pezze. Si mangia sul tappeto e si dorme dietro le tende."""
     rm = Room('ev_weaver_house'); X, Y, h, zr = 3.15, 2.75, 2.6, 4.3; D = X+1.10
-    F = vale_room(rm, R, X, Y, h, [('WallFront', D, VERMV, '#6E4628', 'outside')], [('WallFront', 1.45, 1.05, 1.1, 1.1, VERMV), ('WallLeft', 1.5, 1.1, .95, .95, VERMV)], '#6A442C', {'*': BLUEV, 'WallBack': '#6E96B4'}, floor='x', fcol=('#9A6A44', '#8A5C3A', '#A8784E', '#7E5434'), top='x', zr=zr, n=4)
+    F = vale_room(rm, R, X, Y, h, [('WallFront', D, VERMV, '#6E4628', 'outside')], [('WallFront', 1.45, 1.05, 1.1, 1.1, VERMV), ('WallLeft', 1.5, 1.1, .95, .95, VERMV)], '#4A2E20', {'*': '#4A6CB0', 'WallBack': '#3E60AC'}, floor='x', fcol=('#9A6A44', '#8A5C3A', '#A8784E', '#7E5434'), top='x', zr=zr, n=4)
     on_wall(rm, F, 'WallBack', p_vale_range(R, 1.9, .80, .78, '#8E5238', True, h, False), 1.25, out=.03); on_wall(rm, F, 'WallRight', p_skein_rack(R), 1.95, out=.14); on_wall(rm, F, 'WallLeft', p_spinning_wheel(R), 2.75, out=.36)
     rm.put(p_rug(R, 2.5, 1.6, ('#4E6480', '#E0C890', '#A8402E', '#8AA0B0', '#5E7894')), -.85, -.45, 0, .003, solid=False); rm.put(p_low_table_ev(R, .95, .68), -.95, -.45, 6); cushions(rm, R, -.95, -.45, .85, .70, (5, 95, 185, 275), ('#B8402C', '#E4D4AE', '#4E6A8E', '#D8B26A'))
     on_wall(rm, F, 'WallFront', p_pegs(R, .7, ((-.16, .32, .9, '#7A3E4A'), (.17, .3, .8, '#4E6A5E'))), D+.95, 1.8, .06, False); flower_pot(rm, R, F, 'WallLeft', .50, .50, '#E2A03A'); on_wall(rm, F, 'WallBack', p_scroll(R, .52, 1.10, 1), 2.75, 2.3, .03, False)
@@ -459,7 +464,7 @@ def _(rm, R, F):                                                                
     m = MB(); prop(m, 'chart', 'g45_draft', g45_draft, 0, 0, 0, 0); place_at(rm, m, .95, Y-.05, 0, 1.30, 'WallBack', False); m = MB(); prop(m, 'keepsake', 'g45_ribbon', g45_first_ribbon, 0, 0, 0, 0); place_at(rm, m, .52, Y-.05, 0, 1.26, 'WallBack', False)
     m = p_rice_basket(R, .27, .30, False, '#C9698A'); [soft(m, (.13*math.cos(a), .13*math.sin(a), .255), (.12, .12, .12), c, 2, .03, 12, 8) for a, c in ((0, g45_LACQ), (1.26, '#D9A03A'), (2.5, '#5E9450'), (3.8, '#4E6A9A'), (5.0, '#EADFC0'))]; place_at(rm, m, .30, -Y+.38, solid=.85)
     for k, c, x, y in ((0, '#D9A03A', .78, -2.62), (1, '#4E6A9A', -2.35, .92), (2, '#A8342E', 1.05, -.15)): m = MB(); prop(m, 'ball', f'g45_{k}', g45_yarn(c), 0, 0, 0, 0); place_at(rm, m, x, y, 70*k, .004, solid=False)
-    place_at(rm, p_g45_bolts(R), X-.05, -1.95, -90, 1.42, 'WallRight', False)
+    place_at(rm, p_g45_bolts(R), X-.05, -1.95, -90, 1.42, 'WallRight', False); place_at(rm, p_g45_skein_pegs(R), X-.05, -2.80, -90, 1.96, 'WallRight', False)
 # ---------- casa sul pendio: due fuochi, uno cuoce e uno scalda il letto
 def p_g45_kang_duct(R, L=1.12, d=.80, h=.45):
     """Il condotto di sasso che porta il fumo caldo dalla vasca sotto il letto-panca: serranda di legno per dosare il tepore, sportellino della cenere, i panni ad asciugare sopra."""
@@ -473,6 +478,25 @@ def p_g45_kang_duct(R, L=1.12, d=.80, h=.45):
 def p_g45_clay_flue(R, H=3.1):
     """La canna del letto-panca: il fumo ha gia' ceduto il calore e sale dall'angolo lontano dal fuoco."""
     mb = MB(); turn(mb, [(.155, 0, .7), (.150, .06, .9), (.120, .16, 1), (.112, H*.5, 1), (.106, H, .9)], '#B06A48', reg=PLASTER, n=18, wob=.04); [turn(mb, [(.112, z-.022, .7), (.134, z, 1), (.112, z+.022, .8)], '#8E5038', reg=PLASTER, n=18) for z in (.55, 1.15, 1.75)]; return mb
+def p_g45_pit_hood(R, bx=.46, by=.53, z0=1.27, z1=1.80, dy=.24, yw=1.02, xd=.70, zd=.45):
+    """Cappa di terracotta sopra la vasca: raccoglie il fumo e lo manda, lungo la parete, dentro il condotto del letto. Origine al centro della vasca; yw = asse della canna, xd e zd = dove entra nel condotto."""
+    mb = MB(); r = .105
+    def P(t, v, q=0.):
+        c, s_ = math.cos(t), math.sin(t); k = max(abs(c), abs(s_))**.72; w = v**.80
+        return Vector((lerp(bx*c/k, r*c, w)*(1-q), lerp(by*s_/k, r*s_, w)*(1-q)+dy*w, lerp(z0, z1, v)-q*.3*(1-v)))
+    with tint(mb, '#B06A48'): sheet(mb, lambda u, v: P(6.2832*u, v), 40, 8, PLASTER, lambda u, v: .74+.26*v+.10*n3((u*7, v*3, 2.), 1.4), lambda u, v: (tri_wave(u*3), .1+.7*v))
+    with tint(mb, '#3A2820'): sheet(mb, lambda u, v: P(6.2832*u, v*.98, .05), 32, 4, PLASTER, .7, flip=True)
+    tube(mb, [P(6.2832*i/32, .0)+Vector((0, 0, .006)) for i in range(33)], .028, col='#8E5038', n=7, reg=PLASTER, k=1)
+    L = [(0, dy, z1-.03), (0, dy+.02, z1+.10), (.02, yw-.26, z1+.20), (.10, yw-.04, z1+.24), (.24, yw, z1+.245), (xd-.20, yw, z1+.245), (xd-.05, yw, z1+.20), (xd, yw, z1+.06), (xd, yw, z1-.10), (xd, yw, zd)]; tube(mb, L, r*.94, col='#B06A48', n=14, reg=PLASTER, k=3)
+    for z in (z1-.12, 1.12): turn(mb, [(r*.92, -.024, .7), (r*1.17, 0, 1), (r*.92, .024, .8)], '#8E5038', (xd, yw, z), PLASTER, 16)
+    turn(mb, [(r*1.55, 0, .8), (r*1.5, .05, 1), (r*.95, .11, .9)], '#8E5038', (xd, yw, zd), PLASTER, 18, wob=.04); turn(mb, [(r*.92, -.03, .7), (r*1.2, 0, 1), (r*.92, .03, .8)], '#8E5038', (0, dy, z1), PLASTER, 18)
+    zc = next(P(-1.5708, v/60).z for v in range(61) if P(-1.5708, v/60).y >= 0); ring_rod(mb, (0, 0, zc+.004), .036, .010, IRONC, 14); [tube(mb, [P(a, .42, -.02), P(a, .42, -.02)+Vector((0, 0, .05)), (.10*sg, .02, 2.64)], .009, col=IRONC, n=6, reg=PLASTER, k=2) for a, sg in ((.35, 1), (2.79, -1))]
+    return mb
+def p_g45_straw_mat(R, w=1.30, d=.80, c=('#D9BE7C', '#C4A25E'), b='#4E6A46'):
+    """Stuoia di giunco intrecciata a spina, orlo di tela cucito."""
+    mb = MB(); n, m = round(w/.055), round(d/.055); f = lambda u, v: Vector((w*(u-.5), d*(v-.5), .012+.003*n3((u*5, v*4, w), 1.)))
+    g45_weave(mb, f, n, m, lambda i, j: c[((i+(j if (j//6) % 2 else -j)) % 6) // 3], .004); [box(mb, R, (0, s_*(d/2-.012), .012), (w+.012, .050, .013), b, 0, bev=.004) for s_ in (-1, 1)]; [box(mb, R, (s_*(w/2-.012), 0, .012), (.050, d, .012), b, 0, bev=.004) for s_ in (-1, 1)]
+    return mb
 def p_g45_kaki_curtain(R, w=1.62, n=12):
     """La tenda dei cachi: dodici file sbucciate a mano, in alto quelle di ieri ancora lucide, in basso quelle gia' brune con la loro polvere di zucchero. Origine alla trave."""
     mb = MB(); g45_cane(mb, (-w/2-.10, 0, -.12), (w/2+.10, 0, -.12), .024); [lash(mb, (s_*w*.40, 0, -.05), .055, (1, 0, 0), 4, .011) for s_ in (-1, 1)]; [rod(mb, (s_*w*.40, 0, .06), (s_*w*.40, 0, -.12), .010, ROPE, n=6) for s_ in (-1, 1)]
@@ -521,7 +545,9 @@ def _(rm, R, F):                                                                
     m = p_g45_kaki_curtain(R); m.hung = True; place_at(rm, m, -2.50, -1.66, 0, 2.66, 'Ceiling', False); place_at(rm, p_g45_peeling(R), -.42, -2.16, 14, .024, solid=False)
     m = MB(); prop(m, 'picture', 'g45_seeds', g45_seed_terraces, 0, 0, 0, 0); place_at(rm, m, -.80, -Y+.05, 180, 1.24, 'WallFront', False); m = MB(); prop(m, 'keepsake', 'g45_years', g45_years, 0, 0, 0, 0); place_at(rm, m, X-.05, .88, -90, 1.14, 'WallRight', False)
     m = MB(); prop(m, 'toy', 'g45_top', g45_top, 0, 0, 0, 0); place_at(rm, m, .70, .30, 0, .012, solid=False); place_at(rm, p_g45_harvest_pegs(R), X-.05, -2.12, -90, 1.98, 'WallRight', False)
-    m = MB(); g45_backbasket(m, R, r=.23, h=.50, cols=g45_FRESH, k=80); place_at(rm, m, 3.20, -1.18, 200, solid=.9); m = MB(); prop(m, 'dried', 'g45_kaki_string', g45_kaki_string, 0, 0, 0, 0); place_at(rm, m, -.98, Y-.75, 6, .456, solid=False)
+    m = MB(); g45_backbasket(m, R, r=.23, h=.50, cols=g45_FRESH, k=80); place_at(rm, m, 3.20, -1.18, 200, solid=.9); m = MB(); prop(m, 'dried', 'g45_kaki_string', g45_kaki_string, 0, 0, 0, 0); place_at(rm, m, -1.04, 2.72, 80, .458, solid=False)
+    place_at(rm, p_g45_pit_hood(R), -2.276, 2.07, solid=False); j47_cut(rm, 'rug')
+    for x, y, rz, w, d in ((1.03, -2.62, 2, 1.25, .80), (2.36, -2.36, -7, .95, .70), (.95, .92, 0, 2.30, .72)): place_at(rm, p_g45_straw_mat(R, w, d), x, y, rz, .006, solid=False)
 def g45_kaki_string(m, Q):
     """Una filza di cachi gia' secchi, legata per il viaggio."""
     [soft(m, (-.11+.055*i, .012*(-1)**i, 0), (.060, .056, .040), c, 2.3, .08, 10, 6) for i, c in enumerate(('#A84A22', '#98441F', '#B8521E', '#8A3E1E', '#A84A22'))]; tube(m, [(-.16, 0, .010), (-.06, .02, .040), (.05, -.01, .040), (.15, .01, .012), (.19, .04, .004)], .004, col=ROPE, n=5, reg=PLASTER, k=3)

@@ -115,12 +115,12 @@ def h46_ladle(m, Q):
     """Mestolo ricavato da un corno, per togliere l'acqua dal solco."""
     turn(m, [(0, .002, .5), (.030, 0, .6), (.048, .018, .85), (.054, .044, 1), (.050, .046, 1.05), (.042, .020, .55), (0, .010, .45)], '#B08E5E', reg=PLASTER, n=18, sm=1); tube(m, [(.048, 0, .036), (.13, .010, .060), (.24, -.010, .034), (.32, 0, .010)], .012, .008, '#8A6844', 9, PLASTER, 5)
 _T['h46_nulla'] = (lambda *a: None, .1, .1)                                                            # gli oggetti sono tutti scelti a mano: settle() aggiunge solo qualche ciotola
-for _s, _a in (('floe_ice_cellar', ['h46_nulla']), ('floe_outpost_room', ['bowl']), ('nr_shell_up', ['jar'])): THEMES['h46_'+_s] = (_a, ['h46_nulla']); THEME_OF[_s] = 'h46_'+_s
+for _s, _a in (('floe_ice_cellar', ['h46_nulla']), ('floe_outpost_room', ['bowl']), ('nr_shell_up', ['h46_nulla'])): THEMES['h46_'+_s] = (_a, ['h46_nulla']); THEME_OF[_s] = 'h46_'+_s
 @enrich('floe_ice_cellar')
 def _(rm, R, F):
     """Lo slittino scende dalla rampa, il blocco si sega accanto alla porta, le tenaglie lo calano nel pozzo; sopra le provviste, ognuna col segno della famiglia che la reclama."""
     b = rm.g['Base']; T = lambda a, q: (q*math.cos(math.radians(a)), q*math.sin(math.radians(a))); P = T(154, 2.74); D = [h46_piece(rm, '-', i) for i in (1, 2, 3)]
-    h46_drop(rm, *D, *(h46_piece(rm, n) for n in ('ice_stack', 'ham_pole', 'orca_toy'))); own = set(i for p in rm.pieces if p['g'] == 'Base' for i in range(p['a'][0], p['b'][0])); k = SPACE[rm.name][0]
+    h46_drop(rm, *D, *(h46_piece(rm, n) for n in ('ice_stack', 'ham_pole', 'orca_toy', 'fur_rolls'))); own = set(i for p in rm.pieces if p['g'] == 'Base' for i in range(p['a'][0], p['b'][0])); k = SPACE[rm.name][0]
     h46_cut(b, lambda f: f[0] not in own and all(math.hypot(b.v[i].x*k-P[0], b.v[i].y*k-P[1]) < .70 and b.v[i].z < .20 for i in f))
     U = next(f for f in b.f if len(f) > 20 and max(b.v[i].z for i in f) < 0); O = [Vector(b.v[i][:2]) for i in U]; z = b.v[U[0]].z; h46_cut(b, lambda f: f is U or f == U); c = Vector(P)/k; V = []      # il sottofondo in un pezzo solo si riapre ad anello attorno al pozzo
     for i in range(48):
@@ -275,20 +275,54 @@ def h46_tide_strip(m, Q):
 def p_h46_pallet_bits(R):
     """Accanto alla pelle: lo sgabello basso della partita a dama con le due tazze."""
     mb = MB(); turn(mb, [(0, 0, .6), (.24, 0, .7), (.25, .03, .9), (.235, .30, 1), (.27, .32, 1.02), (.27, .355, 1.05), (.25, .365, 1), (0, .365, 1)], '#8E6240', reg=W_PAINT[1], n=30); [ring_rod(mb, (0, 0, z), .247, .010, IRONC, 30) for z in (.07, .25)]; return mb
+def p_h46_stove_base(R, w=1.44, d=1.74):
+    """Base di pietra pulita sotto la stufa: lastre larghe con la cornice, per braci e legna."""
+    mb = MB(); nx, ny = 4, 5
+    for i in range(nx):
+        for j in range(ny): e = i == 0 or j in (0, ny-1); slab_in(mb, R, (-w/2+w*(i+.5)/nx, -d/2+d*(j+.5)/ny, .012), (w/nx-.008, d/ny-.008, .036), tuple_hex('#6E6A6C' if e else '#9A928C', R.uniform(.94, 1.05)), .008)
+    return mb
+def p_h46_bed_warmth(R, w=.80):
+    """La branda vissuta: coperta di lana a righe che scende sul fianco, pelle di renna ai piedi, secondo cuscino, baule basso sotto la rete. Stessa origine della branda."""
+    mb = MB(); C_ = ('#A8402E', '#A8402E', '#E4D8BC', '#2F6470', '#2F6470', '#E4D8BC', '#C98F2E', '#E4D8BC'); N, L0, L1 = 24, -.92, .10
+    def f(u, v): s_ = 1.12*v; y = -.04-min(s_, w+.01); z = .508-max(0, s_-w-.01)+.004*math.sin(u*17+v*5); return Vector((lerp(L0, L1, u), y-(.012+.010*math.sin(u*23))*(s_ > w+.01), z))
+    [sheet_cell(mb, f, i/N, (i+1)/N, j/14, (j+1)/14, C_[i % 8], .004) for i in range(N) for j in range(14)]; [rod(mb, f((i+.5)/40, 1.), f((i+.5)/40, 1.)-Vector((0, 0, .05)), .004, '#E4D8BC', .002, 4) for i in range(40)]
+    k = len(mb.v); merge(mb, p_fur_hide(R, .56, n=1800), -.50, -.50, .512, 84)
+    for i in range(k, len(mb.v)):
+        v = mb.v[i]; q = -v.y-w-.02
+        if q > 0: mb.v[i] = Vector((v.x, -w-.02-(v.z-.512)-.012, .512-q))
+    soft(mb, (.62, -.50, .560), (.30, .46, .13), '#A8402E', 4, .05, 20, 10); merge(mb, p_trunk(R, .66, .44, .29, '#3E6A72', BRASS), -.40, -.74, 0); return mb
+def h46_melted(rm, X, Y, r=2.05):
+    """Vicino alla stufa non resta ghiaccio: via neve, brina e ghiaccioli entro r metri (misure finali)."""
+    k = SPACE[rm.name][0]; x, y = grown_xy(rm, X, Y)
+    for g in ('WallRight', 'WallBack', 'Ceiling'):
+        m = rm.g[g]; h46_cut(m, lambda f: all(m.c[i][1] > .58 and m.c[i][2] >= m.c[i][0] for i in f) and m.m[0] is not None and min(math.hypot(m.v[i].x-x, m.v[i].y-y) for i in f)*k < r)
+def h46_snow_view(rm):
+    """Fuori dalle finestre: cielo grigio azzurro, crinale lontano, linea di neve. Sostituisce il vetro bianco."""
+    x0, y0 = (q/2 for q in rm.info['size'][:2]); lum = lambda c, q=1.: tuple(a*q for a in hx(c))
+    for g in ('WallBack', 'WallFront', 'WallLeft', 'WallRight'): m = rm.g[g]; K = [q != 3 for q in m.m]; m.f, m.uv, m.sm, m.m = ([a for a, s_ in zip(L, K) if s_] for L in (m.f, m.uv, m.sm, m.m))
+    for n, (M, w, h) in enumerate(rm.windows if getattr(rm, 'windows', None) else WINDOWS):
+        t = M.translation; g = ('WallRight' if t.x > 0 else 'WallLeft') if abs(t.x)/x0 > abs(t.y)/y0 else 'WallBack' if t.y > 0 else 'WallFront'; m = rm.g[g]; o, s_, tn = m.M, getattr(m, 'sky', False), getattr(m, 't', None); m.sky = True; N = 14
+        snow = lambda u: .30+.05*n3((u*1.6, n, 0), 1.)+.03*math.sin(u*4+n); ridge = lambda u: snow(u)+.17+.13*n3((u*2.4, n, 5), 1.3)
+        with glow(m, '#FFFFFF'):
+            m.t = None; m.M = M
+            for v0, v1, a, b in ((lambda u: 0, snow, '#B4C6D2', '#E2ECF2'), (snow, lambda u: ridge(u)-.05, '#7C96AA', '#8AA3B5'), (lambda u: ridge(u)-.05, ridge, '#C2D2DC', '#CFDCE4'), (ridge, lambda u: .75, '#B4C8D4', '#98B2C4'), (lambda u: .75, lambda u: 1., '#98B2C4', '#7E9CB4')):
+                m.add([(-w/2+w*i/N, 0, h*(v0, v1)[j](i/N)) for i in range(N+1) for j in (0, 1)], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(N)], [uv(PLASTER, .4, .4)]*(2*N+2), [lum((a, b)[j]) for i in range(N+1) for j in (0, 1)], smooth=False)
+        m.M, m.sky, m.t = o, s_, tn
 @enrich('floe_outpost_room')
 def _(rm, R, F):
     """Caldo a destra (stufa, branda, panni ad asciugare), freddo a sinistra (neve, venti, maree), la scrivania in mezzo raccoglie le misure."""
     g = lambda n, i=0: h46_piece(rm, n, i); lan, bits = ([p for p in rm.pieces if p['nome'] == n] for n in ('wall_lantern', '-'))
     h46_to(rm, g('straight_chair'), .07, 1.04); h46_to(rm, g('camp_bed'), 3.60, -1.86, 180); h46_to(rm, g('barrel'), -3.24, -1.52); h46_to(rm, bits[4], -3.24, -1.52); h46_to(rm, g('paper_crate', 1), -2.42, -2.69, 17, .375); h46_to(rm, g('coal'), 3.36, .70); h46_to(rm, g('logs'), 3.51, 2.42); h46_to(rm, bits[1], 3.51, 2.42)
-    h46_drop(rm, lan[0], lan[1], bits[2]); h46_to(rm, g('coat_stand'), -3.18, -.98, 150); h46_to(rm, g('fur_hide'), 1.72, 1.12, -62); h46_to(rm, bits[3], 1.72, 1.12, -62); h46_to(rm, g('bone_lantern'), 1.30, 2.18)
+    h46_drop(rm, lan[0], lan[1], bits[2], bits[3], g('fur_hide')); h46_to(rm, g('coat_stand'), -3.18, -.98, 150); h46_to(rm, g('bone_lantern'), 1.30, 2.18)
     place_at(rm, p_h46_tide_engine(R), -2.95, 2.30, 45, solid=.64); place_at(rm, p_h46_wind_dial(R), -2.95, 2.30, 45, 2.55, solid=False); place_at(rm, p_h46_snow_bench(R), -3.56, .30, 90); place_at(rm, p_h46_airer(R), 1.55, 1.05, 90, 3.30, 'Ceiling', False); place_at(rm, p_h46_flake_rug(R), 0, .42, 0, .002, solid=False); place_at(rm, p_h46_portiere(R), 0, -2.74, 180, 2.62, 'WallFront', False)
     place_at(rm, p_h46_pallet_bits(R), 2.06, 2.62); m = MB(); prop(m, 'keepsake', 'h46_draughts', h46_draughts, 2.06, 2.62, .367, 24); [cup(m, x, y, .368, c) for x, y, c in ((1.86, 2.50, '#7E5A40'), (2.26, 2.74, '#8C9296'))]
     prop(m, 'picture', 'h46_flakes', h46_flakes, -3.34, .47, .798, 82); prop(m, 'instrument', 'h46_cups', h46_cups, .02, .76, .741, 10); prop(m, 'chart', 'h46_tide', h46_tide_strip, -2.33, 2.30, .897, 45); prop(m, 'broth', 'h46_flask', h46_flask, 3.10, 1.62, .785, 200); prop(m, 'lantern', 'h46_store', lambda o, Q: ship_lantern(o, Q, 0, 0, 0, .9, BRASS, '#3E5E7A'), -3.12, -2.22, .556, 0)
-    prop(m, 'folded', 'h46_wool', lambda o, Q: folded(o, Q, 0, 0, 0, .34, .26, 3, ('#D29A2E', '#4E7E78', '#E9DFCA')), 3.20, -1.14, .494, 90); h46_props(rm, m)
-    h46_light(rm, 2, 1.32, 2.14, .42, .65); h46_light(rm, 3, -2.38, 2.62, 1.66, 1.25); h46_light(rm, 6, -.4, -.6, 2.7, .55); h46_light(rm, 7, -2.6, -.2, 2.2, .80); h46_light(rm, 0, 2.52, 1.42, .55, .95); del rm.lights[4]; rm.info['sky'] = 1.6
+    prop(m, 'folded', 'h46_wool', lambda o, Q: folded(o, Q, 0, 0, 0, .34, .26, 3, ('#D29A2E', '#4E7E78', '#E9DFCA')), 3.20, -1.14, .518, 90); h46_props(rm, m)
+    place_at(rm, p_h46_stove_base(R), 2.84, 1.69, solid=False); place_at(rm, p_basket(R, .23, .32, 'logs'), 2.52, 2.24, 30, .03, solid=False); place_at(rm, p_h46_bed_warmth(R), 3.60, -1.86, -90, solid=False); h46_melted(rm, 2.99, 1.445); h46_snow_view(rm)
+    h46_light(rm, 2, 1.32, 2.14, .42, .65); h46_light(rm, 3, -2.38, 2.62, 1.66, 1.25); h46_light(rm, 6, -.4, -.6, 2.7, .55); h46_light(rm, 7, -2.6, -.2, 2.2, .80); h46_light(rm, 0, 2.44, 1.42, .36, .62); rm.lights[0]['color'] = '#FF6A1E'; del rm.lights[4]; rm.info['sky'] = 1.6
 # ---------- camera sopra la bottega: la tenda della marea
 def p_h46_shell_curtain(R, W=1.62, n=43):
-    """La tenda di conchiglie che chiude l'alcova: ogni sera qualche filo in piu'. Le valve scelte per colore disegnano il sole che scende nella marea; gli ultimi fili sono a meta', con l'ago che pende. Origine al ramo, X lungo il ramo."""
+    """La tenda di conchiglie che fa da paravento al letto: ogni sera qualche filo in piu'. Le valve scelte per colore disegnano il sole che scende nella marea; gli ultimi fili sono a meta', con l'ago che pende. Origine al ramo, X lungo il ramo."""
     mb = MB(); tube(mb, [(-W/2-.24, 0, .00), (-W/2+.1, .015, .012), (0, -.01, -.006), (W/2-.1, .01, .010), (W/2+.36, 0, .00)], .046, .036, '#A8906E', 12, W_PAINT[1], 6, .07); [tube(mb, [(x, 0, .02), (x+.05, -.03, .10), (x+.12, -.05, .13)], .017, .008, '#9A8262', 7, W_PAINT[1]) for x in (-.55, .38)]
     sky = lambda x, z: '#FFF3E4' if z < .20 else '#F8DCCB' if z < .42 else '#F0BFAE' if z < .66 else '#E9A596'
     def tone(x, z):
@@ -318,7 +352,7 @@ def h46_shells(mb, R, x, y, z, r, k, cols, s=.030):
     """Mucchietto di valve piccole, mezze per dritto e mezze rovesce."""
     for i in range(k): a, q = R.uniform(0, 6.283), r*R.random()**.6; h46_fan(mb, (x+q*math.cos(a), y+q*math.sin(a), z+s*.35+s*1.0*(1-q/r)*R.random()), s*R.uniform(.75, 1.15), R.choice(cols), .42, (R.gauss(0, .5), R.gauss(0, .5), 1), 7)
 def p_h46_drill_bench(R, w=1.42, d=.50, h=.66):
-    """Il banco sotto la finestra: vassoio a petali per dividere le valve, trapano a pompa che le fora sulla sabbia, fili pronti sui pioli. Schiena su y = 0."""
+    """Il banco in mezzo alla stanza: vassoio a petali per dividere le valve, trapano a pompa che le fora sulla sabbia, fili pronti sui pioli. Schiena su y = 0."""
     mb = MB(); G = '#9A8264'; [pole(mb, R, (sx*(w/2-.10), -d/2+sy*.17, 0), (sx*(w/2-.14), -d/2+sy*.13, h-.05), .042, '#8A7458', .08) for sx in (-1, 1) for sy in (-1, 1)]; [pole(mb, R, (sx*(w/2-.115), -.06, .20), (sx*(w/2-.115), -d+.06, .20), .026, '#8A7458', .06) for sx in (-1, 1)]; pole(mb, R, (-w/2+.10, -d/2, .20), (w/2-.10, -d/2, .20), .028, '#8A7458', .05)
     [box(mb, R, (0, -d*(i+.5)/3, h-.026), (w-R.uniform(0, .03), d/3-.005, .052), ('#B49A78', G, '#A89070')[i], 0, bev=.010) for i in range(3)]; soft(mb, (.36, -.26, h-.004), (.40, .34, .014), '#F6EDE0', 2.2, .25, 20, 6)
     # vassoio a petali
@@ -382,8 +416,10 @@ def h46_shell_box(m, Q):
     [h46_fan(m, (-.084+.021*i, -.066, z), .0100, ('#F0BFAE', '#FFF3E4')[(i+q) % 2], .4, (0, -1, 0), 7) for i in range(9) for q, z in enumerate((.022, .046, .070))]; soft(m, (.060, .040, .104), (.050, .036, .006), '#EFE0B8', 2, .2, 10, 4)
 @enrich('nr_shell_up')
 def _(rm, R, F):
-    """La cesta della bassa marea sale dalla scala, le valve si dividono e si forano sotto la finestra, si infilano sedute sul tappeto e la sera finiscono sulla tenda davanti al letto."""
-    g = lambda n, i=0: h46_piece(rm, n, i); h46_drop(rm, g('rug_round')); h46_to(rm, g('wave_bed'), -3.16, .74); h46_to(rm, g('ship_lantern', 1), -2.35, .0); h46_to(rm, g('ship_lantern'), 1.75, 0); h46_light(rm, 2, -2.35, 0, 1.79, .80); h46_light(rm, 1, 1.75, 0, 1.79, .75)
-    rm.put(p_h46_shell_curtain(R), -.90, .82, 90, 2.215, 'Ceiling', False); rm.put(p_h46_scallop_rug(R), -.28, .12, 52, .003, solid=False); on_wall(rm, F, 'WallFront', p_h46_drill_bench(R), .88, out=.13); on_wall(rm, F, 'WallFront', p_h46_clam_lamp(R), 1.86, 1.42, .07, False); rm.light('omni', (1.44, -2.42, 1.46), '#FFB45E', .55, 3.2, True)
-    m = MB(); P = lambda *a: prop(m, *a); P('chart', 'h46_coves', h46_cove_chart, -1.72, .30, .604, 98); P('shell', 'h46_ear', h46_ear, -2.98, -.80, .621, 40); P('toy', 'h46_boat', h46_mussel_boat, 1.02, -.30, .357, 150); P('keepsake', 'h46_box', h46_shell_box, 3.02, -1.62, .567, -90)
-    P('spool', 'h46_thread', lambda o, Q: spool(o, Q, 0, 0, 0, '#EADFC6'), 2.46, -2.36, .659, 0); P('basket', 'h46_tide', lambda o, Q: (reed_basket(o, Q, 'bowl', 0, 0, 0, 1.5), h46_shells(o, Q, 0, 0, .10, .17, 60, ('#CDBBA6', '#24304E', '#8E8A90', '#D9C8B4', '#B0705E'), .036)), .62, 2.05, 0, 0); P('stool', 'h46_low', lambda o, Q: merge(o, p_stool(Q, .17, .36, '#8A6A4C')), 2.02, -2.08, .004, 10); h46_props(rm, m)
+    """La cesta della bassa marea sale dalla scala, le valve si dividono e si forano al banco in mezzo alla stanza, si infilano sedute sul tappeto e la sera finiscono sulla tenda che fa da paravento al letto."""
+    g = lambda n, i=0: h46_piece(rm, n, i); h46_drop(rm, g('rug_round')); h46_to(rm, g('wave_bed'), -3.16, .74); h46_to(rm, g('ship_lantern', 1), -2.35, 1.93); h46_to(rm, g('ship_lantern'), .72, 0); h46_light(rm, 2, -2.35, 1.80, 1.79, .80); h46_light(rm, 1, .72, 0, 1.79, .90)
+    rm.put(p_h46_shell_curtain(R), -2.06, -.07, 180, 2.11, 'Ceiling', False); rm.put(p_h46_scallop_rug(R), -.28, .12, 52, .003, solid=False); rm.put(p_h46_drill_bench(R), .345, -.727, 155); on_wall(rm, F, 'WallFront', p_h46_clam_lamp(R), 1.86, 1.42, .07, False); rm.light('omni', (1.44, -2.42, 1.46), '#FFB45E', .55, 3.2, True)
+    m = MB(); P = lambda *a: prop(m, *a); P('chart', 'h46_coves', h46_cove_chart, -1.72, .30, .604, 98); P('shell', 'h46_ear', h46_ear, -2.98, -.80, .621, 40); P('toy', 'h46_boat', h46_mussel_boat, 2.46, -1.98, .357, 150); P('keepsake', 'h46_box', h46_shell_box, 3.02, -1.62, .567, -90)
+    P('spool', 'h46_thread', lambda o, Q: spool(o, Q, 0, 0, 0, '#EADFC6'), .555, -.372, .659, 0); P('basket', 'h46_tide', lambda o, Q: (reed_basket(o, Q, 'bowl', 0, 0, 0, 1.5), h46_shells(o, Q, 0, 0, .10, .17, 60, ('#CDBBA6', '#24304E', '#8E8A90', '#D9C8B4', '#B0705E'), .036)), .62, 2.05, 0, 0); P('stool', 'h46_low', lambda o, Q: merge(o, p_stool(Q, .17, .36, '#8A6A4C')), .274, .067, .012, 10)
+    for k, (y, c, r) in enumerate(((-1.56, '#4FA79F', .055), (-1.36, '#D9968C', .046))): P('jar', f'h46_pot{k}', lambda o, Q, c=c, r=r: turn(o, [(0, 0, .6), (r*.72, 0, .7), (r, r*.9, 1), (r*.86, r*1.8, 1), (r*.58, r*2.2, .9), (r*.70, r*2.45, 1.05), (r*.52, r*2.4, .6), (0, r*1.9, .4)], c, reg=PLASTER, n=20), -3.03, y, .621, 0)
+    h46_to(rm, g('tea_table'), 2.18, -2.22); h46_to(rm, g('floor_cushion'), 2.10, -1.46, 60); h46_to(rm, g('floor_cushion', 1), 1.42, -2.10, 30); h46_to(rm, g('shell_mobile'), 2.30, -2.05); h46_props(rm, m)

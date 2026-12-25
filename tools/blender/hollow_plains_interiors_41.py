@@ -395,6 +395,13 @@ def b41_rim(mb, R, B, col='#D2C4A6'):
     for a, b in zip(B, B[1:]+B[:1]):
         an = math.atan2(b[1]-a[1], b[0]-a[0]); q = .096
         with put(mb, a[0]+math.sin(an)*q, a[1]-math.cos(an)*q, 0, math.degrees(an)), tint(mb, col): stone_field(mb, R, -.03, math.dist(a, b)+.03, -.30, .02, .16, row=(.3, .32), wd=(.25, .5))
+def b41_plinth(mb, R, r, skip, w=.36):
+    """Zoccolo basso di pietra al piede del muro tondo: copre lo stacco fra le lastre dritte e la curva. skip = (da, a) in gradi, i vani."""
+    n = round(2*math.pi*r/w)
+    for i in range(n):
+        a, b = 360*i/n, 360*(i+1)/n
+        if any(p < (a+b)/2 < q for p, q in skip): continue
+        k = r-R.uniform(.095, .115); z = R.uniform(.105, .150); tile(mb, R, [b41_xy(k, a+.12), b41_xy(r+.07, a+.12), b41_xy(r+.07, b-.12), b41_xy(k, b-.12)], R.choice(B41_STONE), S_PAINT[0], z, bev=.022, h=z+.045, gap=.002)
 def b41_shell(rm, R, h, holes, doors, lime):
     """Muro tondo coi ritti, le saette curve e la trave ad anello."""
     for g, a0, a1 in (('WallBack', 0, 180), ('WallFront', 180, 360)):
@@ -414,7 +421,7 @@ def windmill_base(R):
     sl = ('#A79C98', '#B8AA94', '#9A92A2', '#C6B596', '#A89A88', '#8E8A9E', '#BBAA8E'); under(b, B, '#7E6248'); fl_slabs(b, R, B, .50, sl, .34, .016, lambda x, y: math.hypot(x, y) > 1.98); rim(rm, R, B, OAK, '#D2C4A6', .24)
     a, c = hx('#B08A5C'), hx('#8E6A46')                                                             # la terra battuta dove il mugnaio gira attorno al palmento
     sheet(b, lambda u, v: Vector((*b41_xy(lerp(1.0, 2.36+.10*math.sin(u*31)+.07*math.sin(u*75), v), 360*u), -.004-.016*max(0, v-.72)/.28+.010*n3((math.cos(6.283*u)*v*3, math.sin(6.283*u)*v*3, 0), 1.6))), 72, 10, PLASTER, lambda u, v: (lambda t, g: tuple(lerp(p, q, t)*g for p, q in zip(a, c)))(min(1, max(0, .5+1.5*n3((math.cos(6.283*u)*v*2.4, math.sin(6.283*u)*v*2.4, 3), 1.))), .92+.25*n3((math.cos(6.283*u)*v*6, math.sin(6.283*u)*v*6, 5), 1.)), lambda u, v: (tri_wave(u*7), v*.8), flip=True)
-    holes = [(270, 1.12, 0, 2.12), (127, .62, 1.18, 1.92), (174, .60, 1.10, 1.86)]; b41_shell(rm, R, h, holes, (270,), lime)
+    holes = [(270, 1.12, 0, 2.12), (127, .62, 1.18, 1.92), (174, .60, 1.10, 1.86)]; b41_shell(rm, R, h, holes, (270,), lime); b41_plinth(b, R, r, ((261, 279),))
     with on_in(wf, r, 270): b41_doorway(wf, R, 1.12, 2.12, '#8A6038', False, .4)
     for d, w, z, H_ in ((127, .62, 1.18, .74), (174, .60, 1.10, .76)):
         with on_in(wb, r, d): b41_window(wb, R, w, H_, z, d == 127, '#6E8E8C')
@@ -489,12 +496,13 @@ def p_b41_bins(R):
             if e < 0 and i < 2: continue
             for k, z in enumerate((.02, .20)):
                 with put(mb, *b41_xy(rf, a), z, a-90), tint(mb, st[(i+k) % 4]): stone(mb, R, -.17, 0, .34, .20 if k else .18, .13, y=.03)
-                b41_sec(mb, rf+.02, rb, a-3.0, a+3.0, z, z+.18, st[(i+k+1) % 4], 1, S_PAINT[0])
+                b41_sec(mb, rf+.02, rb, a-3.0, a+3.0, z, z+.18, st[(i+k+1) % 4], 1, PLASTER)
             b41_sec(mb, rf+.01, rb, a-.55, a+.55, zb, zt+.13, '#96683C', 1)
         if i != 1:                                                                                    # fianchi in vista: muratura anche di lato
-            a, t = (a0, -1) if i == 0 else (a1, 1); q = math.radians(a); T = Vector((-math.sin(q), math.cos(q), 0))*t
-            for z0, z1, o in ((.02, .47, .165), (zb+.01, zt-.01, .035)):
-                with put(mb, *(Vector((*b41_xy(rb if t > 0 else rf, a), 0))+T*o)[:2], 0, a+(180 if t > 0 else 0)), tint(mb, st[i]): stone_field(mb, R, 0, rb-rf-.03, z0, z1, .06, y=.0, row=(.17, .22), wd=(.22, .36)); b41_mortar(mb, 0, rb-rf-.03, z0, z1)
+            a, t = (a0, -1) if i == 0 else (a1, 1); q = math.radians(a)
+            e = a+3.1*t; b41_sec(mb, rf+.035, rb, min(a, e), max(a, e), 0, zt, '#A89A80', 1, PLASTER); b41_sec(mb, rf-.045, rb, min(a, e+.5*t), max(a, e+.5*t), zt, zt+.050, '#A87848', 1)       # spalla piena da terra al bordo, col suo cappello di legno
+            with put(mb, *b41_xy(rb if t > 0 else rf+.01, e), 0, e+(180 if t > 0 else 0)), tint(mb, st[i]): stone_field(mb, R, 0, rb-rf-.02, .02, zt-.005, .055, y=.0, row=(.17, .22), wd=(.22, .36))
+            with put(mb, *b41_xy(rf+.035, a+1.6*t), 0, a+1.6*t-90), tint(mb, st[(i+1) % 4]): [stone(mb, R, -.088, .40+.186*j, .176, .184, .075) for j in range(3)]
         b41_sec(mb, rf+.02, rb, a0, a1, zb-.05, zb, '#74502F', 4, shade=(.4, 1.)); fill, c0, c1 = ((.62, '#B8743A', '#D99A58'), (.86, '#DDA030', '#FFD468'), (.80, '#D8BE84', '#F2E2B0'))[i]
         g = lambda u, v, a0=a0, a1=a1, fill=fill, i=i: (lambda a, q: Vector((*b41_xy(q, a), fill+.15*v*math.sin(math.pi*u)**.7-(.18*math.exp(-((u-.5)**2*22+v*v*7)) if i == 2 else .10*math.exp(-((u-.3)**2*18+(v-.2)**2*14)))+.008*n3((u*17, v*17, i), 1.))))(lerp(a0+.6, a1-.6, u), lerp(rf+.06, rb-.01, v)); b41_heap(mb, g, 24, 14, c0, c1, True)
     m = (A[2]+A[3])/2
@@ -578,9 +586,15 @@ def windmill_top(R):
         with put(wf, 0, .30, .20), tint(wf, '#8E7A5C'): quad(wf, [(-.39, 0, 0), (.39, 0, 0), (.39, 0, .62), (-.39, 0, .62)], PLASTER, .6)
         box(wf, R, (0, .0, .86), (1.02, .16, .11), B41_W, 0, bev=.02); prop(wf, 'keepsake', 'b41_chest', b41_chest, -.12, .14, .202, 6)
         with put(wf, .47, -.20, .0, 0, -11, 17): [box(wf, R, (-.12+.155*i, 0, .42), (.150, .030, .84), ('#8A6038', '#9A6E42', '#80562F')[i], 2, bev=.007) for i in range(3)]; [box(wf, R, (.03, -.028, z), (.42, .024, .07), '#6E4828', 0, bev=.006) for z in (.20, .66)]
-    m = p_ladder(R, 2.98, .44, .58, '#8A5C36'); rm.put(m, -1.68, -.78, 90, 0, 'Base', False); rm.box((-2.35, -1.02, 0), (-1.98, -.54, 1.5))
+    m = p_ladder(R, 3.10, .42, .52, '#8A5C36'); rm.put(m, -2.735, -.27, -90, 0, 'Base', False); rm.box((-3.30, -.52, 0), (-2.90, -.02, 1.5))       # sale al ballatoio da fuori: lontana dai denti e da chi arriva
+    m = MB()                                                                                        # dal paranco alle casse: i sacchi in fila aspettano, e il grano perso segna la strada
+    for x, y, a, k in ((1.43, -.72, 86, '#3E5E92'), (1.40, -.02, 94, '#A8432F')): b41_lying(m, R, x, y, 0, a, .64, .38, .24, band=k); rm.box((x-.19, y-.31, 0), (x+.19, y+.31, .24))
+    b41_lying(m, R, 1.41, -.38, .225, 92, .60, .36, .22, band='#A8432F'); b41_sack(m, R, 1.36, .54, 0, .20, .46, B41_GRAIN, '#BC9C68', '#3E5E92'); rm.box((1.20, .38, 0), (1.52, .70, .5)); rm.put(m, 0, 0, 0, 0, 'Base', False)
+    P = [(1.24, .78), (1.14, 1.22), (.94, 1.60), (.62, 1.94), (.30, 2.18), (-.06, 2.38), (-.40, 2.60)]; [b41_grains(b, R, *p, .34-.03*i, .34-.03*i, 60, .004) for i, p in enumerate(P)]
+    def scia(u, v): t = u*(len(P)-1)*.9999; k = int(t); x, y = (lerp(P[k][e], P[k+1][e], t-k) for e in (0, 1)); g = 2*v-1; w = (.17-.09*u)*(1+.45*math.sin(u*17)+.30*math.sin(u*41))*min(1, u*9+.3)*min(1, (1-u)*5+.05); return Vector((x+.83*g*w+.05*math.sin(u*11), y+.55*g*w, .003+.034*(1-g*g)*(1-.6*u)))
+    b41_heap(b, scia, 44, 6, '#D09428', '#FFD87A', True)
     m = MB(); pole(m, R, (-.62, -.10, 0), (.62, -.10, 0), .024, '#8A5C36', .08); [bunch(m, R, x, -.10, -.02, c, L, .10) for x, c, L in ((-.44, '#8E9A4E', .46), (-.14, '#D9A84A', .42), (.16, '#C98A3E', .44), (.44, '#E0B85E', .40))]; [rod(m, (s*.55, 0, .02), (s*.55, -.12, .02), .012, IRONC, n=7) for s in (-1, 1)]; at(m, 233, .02, 1.88, 'WallFront', False)
-    m = MB(); box(m, R, (0, -.10, 0), (.34, .20, .035), '#8A5F3A', 0, bev=.010); seg(m, R, (0, -.02, -.18), (0, -.17, -.015), (.04, .04), '#6E4828', .008); prop(m, 'instrument', 'b41_vane', b41_vane, 0, -.10, .0175, 0); at(m, 186, .02, 1.22, 'WallFront', False)
+    m = MB(); box(m, R, (0, -.10, 0), (.34, .20, .035), '#8A5F3A', 0, bev=.010); seg(m, R, (0, -.02, -.18), (0, -.17, -.015), (.04, .04), '#6E4828', .008); prop(m, 'instrument', 'b41_vane', b41_vane, 0, -.10, .0175, 0); at(m, 201, .02, 1.22, 'WallFront', False)
     prop(b, 'basket', 'b41_ears', lambda m, Q: merge(m, p_basket(Q, .20, .26, 'straw')), *b41_xy(3.42, 153), .004, 30); at(p_straw(R, 'broom'), 60, .13, 1.55, 'WallBack', False); at(p_rope_coils(R), 318, .03, 1.62, 'WallFront', False); prop(b, 'coil', 'b41', lambda m, Q: coil(m, Q, 0, 0, 0, .15), .55, -2.55, .004, 10); at(p_crate(R, .42, .32, None, '#9A6A3E'), 351, .40, rz=8)
     prop(b, 'scoop', 'b41_grain', lambda m, Q: b41_scoop(m, Q, B41_GRAIN), *b41_xy(2.98, 96), .982, 200); prop(b, 'sack', 'b41', lambda m, Q: b41_sack(m, Q, 0, 0, 0, .19, .44, B41_GRAIN, B41_SACKC, None, 0), *b41_xy(2.66, 90), .004, 0); scatter_straw(b, R, -2.2, 0, -2.6, -1.0, 80, .006); scatter_straw(b, R, .6, 2.6, -1.2, -.6, 50, .006); b41_grains(b, R, .2, 1.1, .9, .6, 200, .004)
     # verso le casse e il paranco: barile, cesta larga del grano da vagliare, stuoia, mucchio caduto da un sacco

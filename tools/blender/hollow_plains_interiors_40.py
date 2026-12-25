@@ -256,11 +256,26 @@ def p_a40_aprons(R):
         with put(mb, x, -.085, -.06): garment(mb, w, h, c, x*9, b)
     turn(mb, [(.095, -.10, .7), (.10, -.085, .95), (.098, -.05, .9), (.115, -.02, 1), (.09, .03, 1), (0, .045, 1.05)], '#F2EAD8', (.29, -.14, -.02), PLASTER, 20, sm=1, wob=.10); return mb
 THEMES['a40_forno'] = ('flour crumbs flour'.split(), 'flour crumbs flour'.split()); THEMES['a40_macina'] = ('flour crumbs'.split(), 'flour straw flour'.split()); THEMES['a40_camera'] = ('rag folded'.split(), 'straw'.split()); THEME_OF.update(bakery='a40_forno', bakery_cellar='a40_macina', bakery_loft='a40_camera')
-a40_swap('bakery', p_bread_oven=p_a40_oven, p_bread_rack=p_a40_rack, p_kneading_table=None, p_dough_trough=None, p_basket=None, p_bench=None, sack=None)
+def p_a40_landing(R, W=1.34, D=1.08):
+    """Il passo verso la camera di sopra: pianerottolo di assi su due saette, botola aperta con lo sportello che pende, vano buio che sale nella paglia. Origine al muro, z = 0 sul tavolato."""
+    mb = MB(); w = '#7E5638'; pl = ('#A87848', '#94663F', '#B08252'); x1, y0, y1 = .36, -.86, -.16; top = lambda y: .46-.62*y
+    for s_ in (-1, 1): box(mb, R, (s_*(W/2-.06), -D/2+.04, -.085), (.10, D+.06, .13), w, 1, bev=.014); seg(mb, R, (s_*(W/2-.06), .02, -.66), (s_*(W/2-.06), -.74, -.13), (.085, .085), w, .012); box(mb, R, (s_*(x1+.035), (y0+y1)/2, -.05), (.07, y1-y0+.14, .11), '#6E4630', 1, bev=.010)
+    box(mb, R, (0, -D+.03, -.085), (W+.08, .10, .15), w, 0, bev=.016); [box(mb, R, (0, y, -.05), (2*x1+.02, .07, .11), '#6E4630', 0, bev=.010) for y in (y0-.035, y1+.035)]
+    [box(mb, R, (0, y, 0), (W, d-.006, .035), pl[i % 3], 0, bev=.006) for i, (y, d) in enumerate((((-D+y0)/2, D+y0), ((y1+.05)/2, .05-y1)))]; [box(mb, R, (s_*(x1+W/2)/2, y0+(y1-y0)*(i+.5)/4, 0), (W/2-x1, (y1-y0)/4-.006, .035), pl[(i+s_) % 3], 0, bev=.006) for s_ in (-1, 1) for i in range(4)]
+    a, b, X = y0-.03, y1+.03, x1+.03                                                                                     # il cassero: assi in piedi fuori, buio dentro, tagliato sulla falda
+    for s_ in (-1, 1): [box(mb, R, (s_*(X+.015), lerp(a, b, (i+.5)/4), top(lerp(a, b, (i+.5)/4))/2), (.028, (b-a)/4-.006, top(lerp(a, b, (i+.5)/4))), pl[(i+1) % 3], 2, bev=.006) for i in range(4)]
+    [box(mb, R, (lerp(-X, X, (i+.5)/4), a-.015, top(a)/2), (2*X/4-.006, .028, top(a)), pl[i % 3], 2, bev=.006) for i in range(4)]
+    with tint(mb, '#3A2A20'):
+        for P in ([(-X, a, 0), (-X, b, 0), (-X, b, top(b)), (-X, a, top(a))], [(X, b, 0), (X, a, 0), (X, a, top(a)), (X, b, top(b))], [(X, a, 0), (-X, a, 0), (-X, a, top(a)), (X, a, top(a))], [(-X, b, 0), (X, b, 0), (X, b, top(b)), (-X, b, top(b))], [(-X, a, top(a)-.02), (-X, b, top(b)-.02), (X, b, top(b)-.02), (X, a, top(a)-.02)]): quad(mb, P, PLASTER, .35); quad(mb, P[::-1], PLASTER, .35)
+    with put(mb, -x1-.02, (y0+y1)/2, -.10, 0, 0, 6):                                                                       # sportello spalancato in giu', con le bandelle e la maniglia
+        [box(mb, R, (0, -.33+.165*(i+.5), -.34), (.034, .158, .66), pl[i % 3], 2, bev=.007) for i in range(4)]; [box(mb, R, (.028, 0, z), (.024, .60, .08), '#6E4630', 1, bev=.007) for z in (-.14, -.54)]; [box(mb, R, (.018, y, .00), (.012, .06, .16), IRONC, 2, bev=.003) for y in (-.22, .22)]; tube(mb, [(.03, -.08, -.60), (.075, -.05, -.60), (.075, .05, -.60), (.03, .08, -.60)], .010, col=IRONC, n=6, reg=PLASTER)
+    return mb
+a40_swap('bakery', p_bread_oven=p_a40_oven, p_bread_rack=p_a40_rack, p_kneading_table=None, p_dough_trough=None, p_basket=None, p_bench=None, sack=None, p_ladder=None, plant=None)
 @enrich('bakery')
 def _(rm, R, F):
     X, Y = (3.75-.98)*math.cos(math.radians(83)), (3.75-.98)*math.sin(math.radians(83)); place_at(rm, p_a40_hood(R), X, Y, -7, 0, 'Base', False); place_at(rm, p_a40_apron(R), X, Y, -7, 0, 'Base', False)
     place_at(rm, p_a40_table(R), .06, -.70, 12, solid=.87); a40_on(rm, p_dough_trough(R), 17, .38); a40_on(rm, p_a40_proof(R), 40, .34, solid=.9); a40_on(rm, p_a40_broom(R), 63.5, .30, solid=False); a40_on(rm, p_a40_tally(R), 190.5, .03, 1.52, solid=False); a40_on(rm, p_a40_counter(R), 171, .10, 0, solid=False); a40_on(rm, p_a40_aprons(R), 291, .03, 1.62, solid=False)
+    a40_on(rm, p_a40_landing(R), 200, 0, 2.70, solid=False, g='WallFront'); a40_on(rm, p_ladder(R, 3.05, .46, .48), 200, .31); m = MB(); plant(m, R, 0, 0, 0, .9); a40_on(rm, m, 146, .32, solid=False)
     a40_on(rm, p_a40_seed_shelf(R), 343, .03, 1.28, solid=False); a40_on(rm, p_a40_water(R), 315, .34, solid=.78); a40_on(rm, p_flour_sieves(R), 322, .03, 1.75, solid=False)
     for d, q, s_, c, t in ((328, .30, 1.08, '#E9DEC4', '#B4472E'), (338, .30, 1.02, '#E2D2AE', '#5E7896'), (348, .29, .92, '#EFE6D0', '#D9A23A')): m = MB(); a40_sack(m, R, 0, 0, 0, s_, c, t, R.uniform(-20, 20)); a40_on(rm, m, d, q-.03, solid=.78)
     rm.lights[0]['energy'] *= .68                                                                                    # brace, non incendio: la massa sul banco resta color pane crudo
@@ -568,10 +583,16 @@ def p_a40_wool(R):
         tube(mb, [(x-.034, -.10, -L*.72), (x, -.142, -L*.72), (x+.034, -.10, -L*.72)], .008, col='#8A5F3C', n=5, reg=PLASTER, k=3)
     with put(mb, .29, -.10, .018): drape(mb, .32, .66, '#C9693A', 0, -.02, 4, .026, 5)
     return mb
+def p_a40_towel(R):
+    """Il panno di casa asciuga al suo pertichino, a un passo e mezzo dal fuoco."""
+    mb = MB(); box(mb, R, (0, -.015, 0), (.50, .028, .08), '#7E5638', bev=.008); [seg(mb, R, (s_*.21, -.02, 0), (s_*.21, -.14, .02), (.028, .032), '#7E5638', .006) for s_ in (-1, 1)]; rod(mb, (-.25, -.13, .02), (.25, -.13, .02), .013, '#B98A56', n=8, reg=W_PAINT[1])
+    with put(mb, .01, -.13, .036): towel(mb, .33, .40, CREAM, over=.02)
+    return mb
 a40_swap('bakery_loft', p_brick_hearth=None, p_nightstand=None, p_clothes_rail=None, p_proof_shelf=None, p_rocking_chair=None, p_stool=None, p_table=None, plant=None, jar=None, bed=None, p_basket=None, p_trunk=None, p_wall_lantern=None, p_rug_oval=p_a40_rug)
 @enrich('bakery_loft')
 def _(rm, R, F):
-    a40_on(rm, p_brick_hearth(R, 2.9), 86, .14); a40_on(rm, p_a40_shoulders(R), 86, .10); a40_on(rm, p_a40_box_bed(R), 144, .20); a40_on(rm, p_a40_night(R), 116, .36)
+    with a40_with(towel=None): m = p_brick_hearth(R, 2.9)
+    a40_on(rm, p_a40_towel(R), 63, .02, 1.22, solid=False); a40_on(rm, m, 86, .14); a40_on(rm, p_a40_shoulders(R), 86, .10); a40_on(rm, p_a40_box_bed(R), 144, .20); a40_on(rm, p_a40_night(R), 116, .36)
     a40_on(rm, p_a40_madia_bed(R), 34, .52); a40_on(rm, p_a40_salt_dough(R), 34, .05, 1.62, solid=False); a40_on(rm, p_a40_wedding(R), 111, .03, 1.28, solid=False)
     a40_on(rm, p_trunk(R, .92, .54, .60, '#A8432F', IRONC, BRASS), 5, .40); a40_on(rm, p_clothes_rail(R, ((-.60, .34, .78, CREAM, None), (-.18, .32, .82, '#D3A03C', None), (.24, .36, .80, '#A8432F', '#5E4030'), (.64, .26, .54, '#5E7896', '#D9A23A'))), 5, .02, 1.64, solid=False)
     a40_on(rm, p_washstand(R), 243, .32); a40_on(rm, p_a40_aprons(R), 218, .03, 1.58, solid=False); a40_on(rm, p_a40_clogs(R), 218, .03, 0, solid=False)
