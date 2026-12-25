@@ -1,0 +1,128 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://qao8fd757w51"
+path="res://.godot/imported/prop_hollow_plains_trunk.glb-3b6732f2970327752e67463a431404ac.scn"
+
+[deps]
+
+source_file="res://assets/art/3d/props/containers/prop_hollow_plains_trunk.glb"
+dest_files=["res://.godot/imported/prop_hollow_plains_trunk.glb-3b6732f2970327752e67463a431404ac.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"M_barkcord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
+},
+"M_blackwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/blackwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/blackwood.tres"
+},
+"M_canvas": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/canvas.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/canvas.tres"
+},
+"M_castiron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
+},
+"M_copper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/copper.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/copper.tres"
+},
+"M_golddust": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/golddust.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/golddust.tres"
+},
+"M_greyfur": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/greyfur.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/greyfur.tres"
+},
+"M_hemp": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
+},
+"M_leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+},
+"M_linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/linen.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/linen.tres"
+},
+"M_navycloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
+},
+"M_ochrecord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
+},
+"M_redcord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redcord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redcord.tres"
+},
+"M_reed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/reed.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/reed.tres"
+},
+"M_rustcap": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/rustcap.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/rustcap.tres"
+},
+"M_saddle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/saddle.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/saddle.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

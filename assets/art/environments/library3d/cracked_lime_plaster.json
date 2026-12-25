@@ -1,0 +1,15 @@
+{
+ "family": "masonry",
+ "tile_m": 2.8,
+ "depth_m": 0.06,
+ "lands": [
+  "hollow_plains",
+  "eight_vales",
+  "scrivenhold",
+  "narrows"
+ ],
+ "note": "Intonaco a calce crepato, caduto a chiazze su pietre e listelli di legno: pareti di case, anche interne.",
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 2.65
+}

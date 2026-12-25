@@ -45,7 +45,8 @@ var _placed: Dictionary[String, int] = {}
 ## `spec`: seed, faces and scree (names of models), min_slope (rise over run), spacing (m),
 ## scree_spacing (m), clear (m kept free around paths and objects), visible_to (m), colours
 ## (light, mid, dark, top), sizes (few: each has its own collision), clear_objects (m, when it is
-## not the same as for the paths), depth (share of the thickness of the faces), folds (0-1, see
+## not the same as for the paths), bed_metres (height of the painted beds), depth (share of the
+## thickness of the faces), folds (0-1, see
 ## the shader), skip (areas [x0, x1, z0, z1] with walls of their own), under_rim (true: no
 ## face rises over the ground behind the wall), flush (areas [x0, x1, z0, z1] where the faces
 ## sink until their tops meet the ground behind them).
@@ -65,6 +66,8 @@ func build(
 	for key: String in spec.get("colours", {}):
 		_material.set_shader_parameter("%s_color" % key, Color(spec["colours"][key]))
 	_material.set_shader_parameter("folds", float(spec.get("folds", 0.0)))
+	if spec.has("bed_metres"):
+		_material.set_shader_parameter("bed_metres", float(spec["bed_metres"]))
 	GroundPatches.apply(_material, patches)
 	_keep_clear(layout)
 	var groups: Dictionary[String, Array] = {}

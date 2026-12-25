@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/scrivenhold/data/"
 const OBJECTS_PATH := DATA_DIR + "scrivenhold_objects.json"
+const PEOPLE_PATH := DATA_DIR + "scrivenhold_people.json"
 const ASSET_DIR := "res://assets/art/3d/environments/scrivenhold/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_GRAVEL := 2
@@ -44,6 +45,14 @@ const CANAL_LOOK := {
 const CITY_BED := "res://audio/ambience/amb_scrivenhold_01.ogg"
 const CANAL_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
 const LOCK_REACH := 30.0
+## Unseen ledge under the water, along both walls of the canal: from the bed (2.2 m under the quay)
+## the parapet is out of reach, so Wren could never leave the water.
+const CANAL_LEDGE_WIDTH := 0.6
+const CANAL_LEDGE_DEPTH := 0.35
+const CANAL_HALF_CLEAR := 1.66
+const CANAL_BED_DROP := 2.2
+## Height of the quay over the water (m).
+const CANAL_QUAY_RISE := 1.27
 ## Pieces of the street that keep the rain: they mirror the lamps.
 const WET_PIECES: Array[String] = [
 	"hold_cobbles_400",
@@ -145,6 +154,7 @@ func _build_level_content() -> void:
 	_dress_the_stone()
 	_build_occluders()
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	WetStreet.build(self, layout.data)
 	LevelDecks.build(self, layout.data["decks"])
 	_build_canal()
@@ -216,6 +226,29 @@ func _build_canal() -> void:
 		var middle := (float(reach["south"]) + float(reach["north"])) * 0.5
 		water.position = Vector3(float(reach["x"]), float(reach["y"]), middle)
 		add_child(water)
+	_build_canal_ledges()
+
+
+## The ledge of every stretch of the canal (CANAL_LEDGE_WIDTH): a slab from the bed to just
+## under the water, against each wall.
+func _build_canal_ledges() -> void:
+	var body := StaticBody3D.new()
+	body.name = "CanalLedges"
+	body.collision_layer = ObjectPlacer.LAYER_WORLD
+	add_child(body)
+	for reach: Dictionary in layout.data["canal"]:
+		var bed := float(reach["y"]) + CANAL_QUAY_RISE - CANAL_BED_DROP
+		var top := float(reach["y"]) - CANAL_LEDGE_DEPTH
+		var box := BoxShape3D.new()
+		var length := float(reach["south"]) - float(reach["north"])
+		box.size = Vector3(CANAL_LEDGE_WIDTH, top - bed, length)
+		var middle := (float(reach["south"]) + float(reach["north"])) * 0.5
+		for side: float in [-1.0, 1.0]:
+			var part := CollisionShape3D.new()
+			part.shape = box
+			var x := float(reach["x"]) + side * (CANAL_HALF_CLEAR - CANAL_LEDGE_WIDTH * 0.5)
+			part.position = Vector3(x, (top + bed) * 0.5, middle)
+			body.add_child(part)
 
 
 func _build_locks() -> void:

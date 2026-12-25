@@ -12,9 +12,6 @@ const SHADOW_REACH := 75.0
 const CLEAR_CELL := 4.0
 ## Side of the squares that hold the rooms of the trunks: no room is wider (m).
 const ROOM_CELL := 16.0
-## Height of the cylinder that stops the player at a trunk, and step of its radius (m).
-const TRUNK_HEIGHT := 12.0
-const TRUNK_STEP := 0.1
 const LAYER_WORLD := 1
 ## Height of the floating leaves over still water (m).
 const AFLOAT := 0.03
@@ -69,7 +66,7 @@ var _zones: LandZones
 var _patches: Dictionary = {}
 ## Free radius (m) of the points of interest that do not keep the usual share of theirs.
 var _clearings: Dictionary = {}
-var _trunks: Dictionary[Vector2, CylinderShape3D] = {}
+var _trunks := TrunkBodies.new()
 var _lanes: WalkLanes
 ## Cells close to the objects of the layout, by distance (`off_objects`).
 var _by_objects: Dictionary[float, Dictionary] = {}
@@ -322,7 +319,7 @@ func _scatter(rule: Dictionary) -> void:
 		var part := _add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
 		# A dead tree is a mesh of its own, not a bush: its trunk stops the player all the same.
 		if rule.has("trunk"):
-			_add_trunks(part, _local(cells[cell], transforms, part.position), rule)
+			add_child(_trunks.body(part, _local(cells[cell], transforms, part.position), rule))
 		if shade != null and rule.get("shadow", false):
 			_add_light_shadow(part, shade, _shadow_reach(rule))
 
@@ -375,7 +372,7 @@ func _material_for(rule: Dictionary) -> Material:
 		var spec: Dictionary = rule["grass"].duplicate()
 		var reach := float(rule.get("visible_to", DEFAULT_RANGE))
 		spec["fade_out"] = [reach * 0.72, reach * 0.95]
-		return GrassRing.make_material(spec, _patches)
+		return GrassRing.plant_material(spec, _patches, String(rule["shape"]))
 	if rule.has("stone"):
 		return stone_material(rule["stone"])
 	if rule.has("wind"):
@@ -446,7 +443,8 @@ func _add_cell(
 		at.origin -= origin
 		multi.set_instance_transform(i, at)
 		if grassy:
-			multi.set_instance_custom_data(i, colors[members[i]].srgb_to_linear())
+			var tint := colors[members[i]]
+			multi.set_instance_custom_data(i, GrassRing.plant_data(tint, at, rule["shape"]))
 		else:
 			multi.set_instance_color(i, colors[members[i]])
 	var instance := MultiMeshInstance3D.new()
@@ -544,7 +542,7 @@ func _add_hulls(
 ## A cell of trees or bushes: `bush` is a spec of TreeLibrary (model, or a list the cells take
 ## in turn; atlas; lod_ends, the last one is where they vanish; trunk, radius of its collider;
 ## trunk_height, m; lying, length (m) of a log that rests on the ground at both ends; roots, see
-## _add_roots). The whole cell takes one of the colours of the rule.
+## _add_roots; foot, see TrunkBodies). The whole cell takes one of the colours of the rule.
 func _add_bushes(
 	rule: Dictionary,
 	cell: Vector2i,
@@ -599,7 +597,7 @@ func _add_bushes(
 	else:
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if spec.has("trunk"):
-		_add_trunks(part, spots, spec)
+		add_child(_trunks.body(part, spots, spec))
 	if spec.has("roots"):
 		_add_roots(part, spots, spec["roots"])
 	return part
@@ -776,42 +774,6 @@ func _add_roots(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dict
 		roots.multimesh = many
 		roots.visibility_range_end = float(spec["visible_to"])
 		add_child(roots)
-
-
-## Colliders that stop the player at the trunks of a cell: standing cylinders, `trunk` metres of
-## radius at scale 1, or boxes along the logs that lie on the ground.
-func _add_trunks(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dictionary) -> void:
-	var radius := float(spec["trunk"])
-	var body := StaticBody3D.new()
-	body.name = "%s_trunks" % part.name
-	body.collision_layer = LAYER_WORLD
-	body.position = part.position
-	for at in trees:
-		var size := at.basis.y.length()
-		var shape := CollisionShape3D.new()
-		if spec.has("lying"):
-			var box := BoxShape3D.new()
-			box.size = Vector3(float(spec["lying"]), radius * 1.7, radius * 1.7) * size
-			shape.shape = box
-			shape.basis = at.basis.orthonormalized()
-			shape.position = at.origin + at.basis.y * radius * 0.74
-		else:
-			# The cylinder starts a metre under the ground: a low stump still stands out of it.
-			var tall := float(spec.get("trunk_height", TRUNK_HEIGHT / size)) * size + 1.0
-			shape.shape = _trunk_shape(snappedf(radius * size, TRUNK_STEP), snappedf(tall, 0.1))
-			shape.position = at.origin + Vector3.UP * (tall * 0.5 - 1.0)
-		body.add_child(shape)
-	add_child(body)
-
-
-func _trunk_shape(radius: float, tall: float) -> CylinderShape3D:
-	var key := Vector2(radius, tall)
-	if not _trunks.has(key):
-		var shape := CylinderShape3D.new()
-		shape.radius = radius
-		shape.height = tall
-		_trunks[key] = shape
-	return _trunks[key]
 
 
 ## The thin line of stones, walls and houses: a warm sepia that stays brown in full sun and

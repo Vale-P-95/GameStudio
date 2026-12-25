@@ -1,0 +1,12 @@
+{
+ "family": "land_vales",
+ "tile_m": 3.0,
+ "depth_m": 0.1,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Prato alto delle terrazze: ciuffi arcuati, trifoglio, fiori gialli e bianchi, chiazze viola",
+ "px": 2048,
+ "normal_match": 0.82,
+ "normal_steepness": 0.46
+}

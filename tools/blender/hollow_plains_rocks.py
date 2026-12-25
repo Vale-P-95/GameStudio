@@ -11,6 +11,8 @@ from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(f"{HERE}/hollow_plains_entry.py", encoding="utf-8").read()
 exec(compile(_src[:_src.index("\n# nome: (funzione")], "hollow_plains_entry.py", "exec"), globals())
+exec(compile(open(f"{HERE}/hollow_plains_sandstone.py", encoding="utf-8").read(), "hollow_plains_sandstone.py", "exec"),
+     globals())
 
 # arenaria della tavola 118 (tinte moltiplicate sulla pietra dell'atlante)
 SAND, HONEY, ROSE, PALEST = (1.0, .82, .56), (.98, .72, .44), (.86, .55, .37), (1.0, .92, .72)
@@ -344,13 +346,13 @@ def box(w, d, h):
 
 # nome: (funzione, scatole di collisione (min, max), seme)
 PIECES = {
-    "table_rock": (table_rock, [((-1.3, -1.0, 0), (1.3, 1.0, 1.0)), ((-1.55, -1.2, 1.0), (1.55, 1.2, 1.55)),
+    "table_rock": (ochre(table_rock), [((-1.3, -1.0, 0), (1.3, 1.0, 1.0)), ((-1.55, -1.2, 1.0), (1.55, 1.2, 1.55)),
                                 ((-1.8, -1.33, 1.55), (1.8, 1.33, 2.1))], 311),
-    "slab_platform": (slab_platform, [((-1.5, -1.0, 0), (1.55, 1.1, .58))], 313),
-    "strata_wall": (strata_wall, [((-1.95, -.52, 0), (1.95, .52, 1.3)), ((-1.75, -.42, 1.3), (1.1, .42, 2.15)),
+    "slab_platform": (ochre(slab_platform), [((-1.5, -1.0, 0), (1.55, 1.1, .58))], 313),
+    "strata_wall": (ochre(strata_wall), [((-1.95, -.52, 0), (1.95, .52, 1.3)), ((-1.75, -.42, 1.3), (1.1, .42, 2.15)),
                                   ((-2.5, -.45, 0), (-1.95, .4, .7)), ((1.95, -.45, 0), (2.5, .4, .7))], 317),
     "dry_bed": (dry_bed, [((-1.6, -2.0, 0), (-1.15, 1.9, .28)), ((1.15, -2.0, 0), (1.6, 1.9, .28))], 331),
-    "scree_pile": (scree_pile, [((-1.1, -.95, 0), (1.1, .95, .35)), ((-.5, -.45, .35), (.5, .45, .7))], 337),
+    "scree_pile": (ochre(scree_pile), [((-1.1, -.95, 0), (1.1, .95, .35)), ((-.5, -.45, .35), (.5, .45, .7))], 337),
     "cracked_earth": (cracked_earth, None, 347),
     "cobble_patch": (lambda mb, R: cobble_path(mb, R, 1.45, 1.05, .34, 16), None, 349),
     "cobble_strip": (lambda mb, R: cobble_path(mb, R, 1.5, .46, .29, 10), None, 353),
@@ -362,3 +364,4 @@ PIECES = {
 _base = open(f"{HERE}/hollow_plains_roadside.py", encoding="utf-8").read()
 _tail = _base[_base.index("def build(name, fn"):].replace("roadside_stats.json", "rocks_stats.json")
 exec(compile(_tail, "hollow_plains_roadside.py", "exec"), globals())
+finish_pieces(OUT)

@@ -223,3 +223,8 @@ the textures: they live in the table of `link_weapon_materials.py`.
 painted surfaces and replace the `narrows` and `cedar_deep` branches of `land_atlas.py`: do not run
 those two branches again, they would bring the old atlases back. `narrows_materials.py` and
 `cedar_materials.py` make the new surfaces; `surface_library.py` turns any surface into a Blender material.
+
+## Libreria di materiali 3D
+
+`lib3d/` contiene le ricette, l'esportazione e le mappe di orizzonte della libreria: istruzioni in
+`assets/art/environments/library3d/README.md`.

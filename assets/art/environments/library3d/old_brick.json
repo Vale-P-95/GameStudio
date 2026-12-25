@@ -1,0 +1,14 @@
+{
+ "family": "masonry",
+ "tile_m": 1.6,
+ "depth_m": 0.035,
+ "lands": [
+  "scrivenhold",
+  "hollow_plains",
+  "eight_vales"
+ ],
+ "note": "Mattoni vecchi scheggiati, con qualche vuoto, efflorescenze e fuliggine: case, forni, magazzini.",
+ "px": 1024,
+ "normal_match": 0.97,
+ "normal_steepness": 2.97
+}

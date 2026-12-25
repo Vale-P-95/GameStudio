@@ -101,13 +101,19 @@ func build(host: Node3D) -> LandDressing:
 		cliffs.name = "Cliffs"
 		host.add_child(cliffs)
 		cliffs.build(_rules["cliffs"], patches(), _layout, size, _height_at)
+	var meadow: MeadowMap = null
+	if LightInMatter.is_on() and _rules.has("grass_rings"):
+		meadow = _meadow_map()
+		TerrainQuality.shade_under_grass(_terrain, meadow)
 	for spec: Dictionary in _rules.get("grass_rings", []):
 		var ring := GrassRing.new()
 		ring.name = "GrassRing%d" % grass.size()
 		var allowed := holds_litter if spec.get("litter", false) else grows_grass
 		if spec.get("reeds", false):
 			allowed = grows_reeds
-		ring.setup(spec, patches(), _height_at, allowed, zones)
+		# Pebbles are no grass, and the reeds stand in the water, out of the map.
+		var is_grass: bool = not spec.get("litter", false) and not spec.get("reeds", false)
+		ring.setup(spec, patches(), _height_at, allowed, zones, meadow if is_grass else null)
 		host.add_child(ring)
 		grass.append(ring)
 	return dressing
@@ -270,6 +276,18 @@ func _painted_lines() -> Array:
 		if not band.is_empty():
 			lines.append([paths[key]["pts"], band])
 	return lines
+
+
+## The grass of the land as the light sees it: the same rules as `grows_grass`, all at once.
+func _meadow_map() -> MeadowMap:
+	var discs := clearings.map(
+		func(disc: Vector3) -> Array: return [Vector2(disc.x, disc.y), disc.z, 0.55]
+	)
+	for spot in bare_spots:
+		discs.append([Vector2(spot.x, spot.y), spot.z, 0.7])
+	var map := MeadowMap.new(_rules["grass_rings"], _layout.terrain_size())
+	map.read_ground(_terrain.data, discs, water_level + SHORE)
+	return map
 
 
 func _road_map() -> Image:

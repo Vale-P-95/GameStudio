@@ -61,6 +61,8 @@ Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cort
 
 Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` in `tools/blender/village_kit/canal204.py`): parapetto a pilastrini e pannelli di ferro, ponte ad arco con balaustra, lanterne e stendardi. Cinque chiatte (`hold_barge`, senza collisione), lampioni e paletti sulla riva ovest, lastre grandi sulla stessa riva. Pianta, quote e collisioni non cambiano: il canale resta largo 3,6 m, più stretto di quello della tavola.
 
+Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto in `scrivenhold_world.gd`.
+
 ## 5. Verifiche
 
 - `tools/godot/verify_scrivenhold.tscn`: una capsula delle dimensioni di Wren percorre i dieci sentieri nei due sensi, scale, ponticelli e androni compresi.

@@ -1,5 +1,6 @@
 ## One collectible in the world (D-057): a thing to pick up, an inscription to
 ## read or a view to sketch. Unlike a gathering point it never grows back.
+## A row with "container" is kept in one (ContainerModel.place): it opens and stays there, open.
 class_name CollectibleSpot
 extends Area3D
 
@@ -13,12 +14,16 @@ const OUTLINE_WIDTH := 0.003
 const OUTLINE_GAIN := 0.0006
 ## What the interact key does with each family.
 const PROMPTS := {&"tale": "UI.HUD.READ_TALE", &"sketch": "UI.HUD.DRAW_SKETCH"}
+## And with each kind of container.
+const OPENINGS := {"casket": "UI.HUD.OPEN_CASKET", "page_case": "UI.HUD.BREAK_SEAL"}
 
 var id: StringName
 var family: StringName
 ## Gold motes rising over what is still to be found: seen above the grass,
 ## without a mark on any map.
 var _motes: CPUParticles3D
+var _box: ContainerModel
+var _kind := ""
 
 
 static func create(row: Dictionary, player_layer: int) -> CollectibleSpot:
@@ -35,21 +40,39 @@ static func create(row: Dictionary, player_layer: int) -> CollectibleSpot:
 	collider.shape = shape
 	collider.position.y = 0.8
 	spot.add_child(collider)
-	spot._build_look(String(row["model"]))
+	if row.has("container"):
+		spot.rotation_degrees.y = float(row.get("yaw", 0.0))
+		spot._box = ContainerModel.place(row, spot)
+		spot._kind = ContainerModel.kind_of(row["container"])
+	else:
+		spot._build_look(String(row["model"]))
 	spot._motes = make_motes()
 	spot.add_child(spot._motes)
 	return spot
 
 
 func prompt_key() -> String:
-	return PROMPTS.get(family, "UI.HUD.TAKE_KEEPSAKE")
+	return PROMPTS.get(family, OPENINGS.get(_kind, "UI.HUD.TAKE_KEEPSAKE"))
 
 
-## Things picked up leave the world; inscriptions and views stay where they are.
-func on_found() -> void:
+## Seconds before what is inside shows, once opened.
+func reveal_time() -> float:
+	return _box.open_time() * WeaponSpot.SEEN_AT if _box != null else 0.0
+
+
+## Once the words are said the pages are in Wren's bag.
+func clear_out() -> void:
+	if _box != null:
+		_box.empty()
+
+
+## Things picked up leave the world; inscriptions, views and containers stay where they are.
+func on_found(at_once := false) -> void:
 	set_deferred("monitoring", false)
 	_motes.visible = false
-	if not PROMPTS.has(family):
+	if _box != null:
+		_box.open(at_once or not is_inside_tree())
+	elif not PROMPTS.has(family):
 		visible = false
 
 

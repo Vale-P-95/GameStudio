@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/srf_leather_normal.webp-bc0d30dd77da94d4faab9
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

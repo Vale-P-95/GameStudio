@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/floe/data/"
 const OBJECTS_PATH := DATA_DIR + "floe_objects.json"
+const PEOPLE_PATH := DATA_DIR + "floe_people.json"
 const ASSET_DIR := "res://assets/art/3d/environments/floe/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_ROCK := 1
@@ -71,6 +72,9 @@ const SHORE_SOUND_REACH := 42.0
 ## Water deeper than this is too cold to swim in: after a moment she is back on the ice (m, s).
 const COLD_DEPTH := 0.9
 const COLD_SECONDS := 1.4
+## The loose plates of ice are no place to give her back to: there may be no way off them. Their
+## colliders carry this in the name.
+const LOOSE_ICE := "floe_ice_plate"
 
 var ground_memory: GroundMemory
 var objects: ObjectPlacer
@@ -183,6 +187,7 @@ func _build_level_content() -> void:
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	var walls := GorgeWalls.new()
 	walls.name = "RockWalls"
 	walls.use(ASSET_DIR + "floe_rock_walls/", ROCK_TILES, DATA_DIR + "floe_boulders.json")
@@ -286,11 +291,22 @@ func _physics_process(delta: float) -> void:
 	if is_indoors() or at.y > layout.water_level() - COLD_DEPTH:
 		_cold_time = 0.0
 		if not is_indoors() and at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
-			_last_dry = at
+			if not _on_loose_ice(at):
+				_last_dry = at
 		return
 	# The edge of the ice is too high to climb from the water, and the sea is deadly cold.
 	_cold_time += delta
 	if _cold_time > COLD_SECONDS and _last_dry.is_finite():
 		_cold_time = 0.0
 		player.global_position = _last_dry
+		player.reset_physics_interpolation()
 		player.set("velocity", Vector3.ZERO)
+
+
+## True if the ground under `at` is one of the loose plates.
+func _on_loose_ice(at: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(
+		at + Vector3.UP * 0.5, at + Vector3.DOWN * 0.5, LAYER_WORLD
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return not hit.is_empty() and String((hit["collider"] as Node).name).begins_with(LOOSE_ICE)

@@ -1,0 +1,12 @@
+{
+ "family": "land_scriven",
+ "tile_m": 2.0,
+ "depth_m": 0.09,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Fascia scolpita a rombi e galloni con intarsio blu e ottone: vasche, basamenti, parapetti.",
+ "px": 1024,
+ "normal_match": 0.86,
+ "normal_steepness": 1.42
+}

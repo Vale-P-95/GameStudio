@@ -20,22 +20,19 @@ const LAYER_DIRT := 1
 const LAYER_GRAVEL := 2
 const LAYER_PLOUGHED := 3
 const LAYER_STONE := 4
+## Earth that lay under water and cracked as it dried.
+const LAYER_CLAY := 5
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {
 	"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5, 1.4], "tracking": [0.3, 1.0]
 }
 
-## Ground texture: metres per repeat are 1 / scale. The three-tone light of paint_storybook
-## keeps the low sun from drawing every straw as a black line, so the relief stays strong.
-const GROUND_UV_SCALE := 0.14
+## The three-tone light of paint_storybook keeps the low sun from drawing every
+## straw as a black line, so the relief stays strong.
 const GROUND_NORMAL_DEPTH := 0.9
-## The painted earth is darker than the dusty roads of the concept (#A97A50).
-const DIRT_TINT := Color(1.66, 1.62, 1.52)
 ## The earth of a kitchen garden: half length of its heart line and full width around it (m).
 const GARDEN_HALF := 1.0
 const GARDEN_CORE := 1.5
-## The pale flagstones of the squares, about a metre each.
-const STONE_UV_SCALE := 0.55
 ## Width of the grass that grows over the border of a field, and of its trodden margin (m).
 const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
@@ -47,7 +44,7 @@ var _zones: Dictionary = {}
 func _init() -> void:
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_DIRT
-	ground.bare_layers = [LAYER_PLOUGHED, LAYER_STONE]
+	ground.bare_layers = [LAYER_PLOUGHED, LAYER_STONE, LAYER_CLAY]
 	layout_path = DATA_DIR + "hollow_plains_layout.json"
 	heightmap_path = DATA_DIR + "hollow_plains_height.r16"
 	lighting_path = DATA_DIR + "hollow_plains_light_presets.json"
@@ -56,6 +53,7 @@ func _init() -> void:
 	gathering_path = DATA_DIR + "hollow_plains_gathering.json"
 	stone_tint = STONE_TINT
 	kit_atlas = "hollow_plains"
+	ground_plate = "hollow_plains"
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
@@ -70,7 +68,8 @@ func _shape_terrain(heights: Image) -> void:
 	HollowPlainsZones.carve(heights, layout.data.get("carve", []))
 
 
-## Dry grass on the flat, sienna earth on slopes and roads, stream gravel, ploughed fields.
+## Dry grass on the flat, pale sand on slopes and roads, broken stone in the stream bed and
+## cracked mud beside it, ploughed fields.
 func _terrain_layers() -> Array:
 	return [
 		["straw", Color("#D8B35A")],
@@ -78,6 +77,7 @@ func _terrain_layers() -> Array:
 		["gravel", Color("#8C8478")],
 		["furrows", Color("#7A4A30")],
 		["hp_paving", Color("#C9A077")],
+		["clay", Color("#B9733A")],
 	]
 
 
@@ -85,16 +85,19 @@ func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := super._make_terrain_assets()
 	for i in assets.get_texture_count():
 		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
-		asset.uv_scale = GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
-	assets.get_texture_asset(LAYER_DIRT).albedo_color = DIRT_TINT
-	assets.get_texture_asset(LAYER_STONE).uv_scale = STONE_UV_SCALE
 	return assets
 
 
 ## The terrain with the colour of each zone multiplied over the painted ground.
 func _build_terrain() -> void:
 	super._build_terrain()
+	# On the slopes the rain washed the sand off and the rust earth shows.
+	terrain.material.set_shader_param("auto_base_texture", LAYER_CLAY)
+	# The turn that hides the repeat of the other grounds would cut the flagstones.
+	var paving := terrain.assets.get_texture_asset(LAYER_STONE)
+	paving.detiling_rotation = 0.0
+	paving.detiling_shift = 0.0
 	ground.zones = LandZones.load_from(TINT_PATH, ZONES_PATH, layout.terrain_size())
 	if ground.zones == null:
 		return
@@ -153,6 +156,9 @@ func _build_level_content() -> void:
 	for pool: Dictionary in layout.data.get("pools", []):
 		_add_pool(pool)
 	_add_land_bed()
+	add_child(HorizonShadows.new(false))  # long shadows from a map: true turns them on
+	add_child(MeadowShade.new(false))  # tufts and the shade inside the grass: true turns it on
+	add_child(CanopyVolume.new(false))  # crowns shaded as bodies: true turns them on
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	_add_house_spirit()
@@ -255,7 +261,10 @@ func _add_brook_sound(points: Array) -> void:
 ## the roads on top.
 func _paint_ground() -> void:
 	var stream: Dictionary = layout.data["stream"]
-	ground.paint_line(stream["pts"], float(stream["width_m"]) * 0.4, 3.0, LAYER_GRAVEL)
+	# The stream shrank as it dried: cracked mud where the water used to reach, stones in its bed.
+	var bed := float(stream["width_m"])
+	ground.paint_line(stream["pts"], bed * 0.75, 2.5, LAYER_CLAY)
+	ground.paint_line(stream["pts"], bed * 0.4, 1.5, LAYER_GRAVEL)
 	for village: Dictionary in layout.data["villages"]:
 		ground.paint_line(
 			[village["c"], village["c"]], float(village["r"]) * 0.45, 16.0, LAYER_DIRT
