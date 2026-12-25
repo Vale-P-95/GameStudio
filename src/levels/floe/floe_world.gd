@@ -27,7 +27,7 @@ const GROUND_NORMAL_DEPTH := 1.0
 const TINTS: Dictionary[int, Color] = {
 	LAYER_SNOW: Color(1.02, 1.07, 1.20),
 	LAYER_ROCK: Color(0.55, 0.68, 1.0),
-	LAYER_TROD: Color(0.93, 0.98, 1.10),
+	LAYER_TROD: Color(0.80, 0.88, 1.04),
 	LAYER_ICE: Color(1.0, 1.04, 1.20),
 	LAYER_BLACK_ICE: Color(0.78, 0.90, 1.12),
 	LAYER_SHINGLE: Color(1.10, 1.08, 1.10),

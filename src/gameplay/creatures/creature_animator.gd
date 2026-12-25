@@ -155,6 +155,8 @@ func _physics_process(delta: float) -> void:
 	_yield_to_the_steps()
 	if _footing != null:
 		_footing.in_gait = _one_shot == &"" and _ground_speed() > idle_threshold
+		# A blow, a fall or a roar has weight of its own.
+		_footing.weight.share = 1.0 if _one_shot == &"" else 0.0
 	if _holding:
 		var clip := _player.get_animation(_full(YIELD))
 		if (
