@@ -3,9 +3,11 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cortecce nuove con rilievo vero su tutti gli ontani, i salici e il mirto: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Terra giocabile con menu di partenza, prime scene, suolo mosso, sentieri vestiti, incontro con il kelpie alle Whisper Reeds, scrigni posati.
 - La Sentina (dungeon di Wyrmcrest) ha ambienti interni ed esterni, archi fioriti e intagli (PR 734 e 752).
 - Acqua bassa sotto le palafitte (`village_fen.py`), due case a scafo su pali, torbiera con pontile e barca (`extra_still.py`).
+- Luce portata verso le tavole: alba più scura e dorata, lago verde torba, meno foschia chiara.
 
 ## Decisioni e perché
 - Meccaniche del dungeon rimandate, nessuna scelta della leva nella Gola, nessun legame con inchiostro o trama nelle tavole (Valerio; finora scritto solo negli appunti del thread).

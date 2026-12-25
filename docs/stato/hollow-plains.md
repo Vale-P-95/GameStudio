@@ -3,9 +3,11 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cortecce nuove con rilievo vero su tutte le querce, il pioppo e il mandorlo: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Mulino di pietra e primo granaio tondo visitabili (PR 756).
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
+- Luce portata verso le tavole: meno giallo, più toni scuri, cielo più pieno.
 
 ## Decisioni e perché
 - I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737).

@@ -1,6 +1,8 @@
 """Builds a game tree (trunk, limbs, leaf sprays) with its LODs and exports one GLB per LOD.
 
-Usage: python make_tree.py <recipe> <out_dir> [--seed N] [--name NAME]
+Usage: python make_tree.py <recipe> <out_dir> [--seed N] [--name NAME] [--bark NAME]
+--bark takes a bark of tools/art/bark (textures/bark/tree_bark_<NAME>_*): its width sets the UVs
+of every limb and its relief is cut into the trunk of the first level (bark_relief.py).
 Runs with Blender (`blender -b --python make_tree.py -- ...`) or with the `bpy` module.
 
 The crown is made of alpha-cut leaf sprays set on rounded clumps, like the masses of leaves of
@@ -20,7 +22,13 @@ from pathlib import Path
 
 import bpy
 import numpy as np
+from scipy.interpolate import CubicSpline, PchipInterpolator
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bark_relief  # noqa: E402
+import limb_joint  # noqa: E402
+
+BARKS = Path(__file__).resolve().parents[3] / "assets/art/3d/environments/trees/textures/bark"
 UP = np.array([0.0, 0.0, 1.0])
 
 # crown: half width and half height of the dome (m) and height of its centre. masses: clumps on
@@ -248,7 +256,10 @@ def stilt_roots(spec, trunk, radii, rng):
 
 
 class Mesh:
-    def __init__(self):
+    """`coat`: bark of bark_relief.py worn by the tubes added here; `relief`: cut it into the trunks."""
+
+    def __init__(self, coat=None, relief=False):
+        self.coat, self.relief = coat, relief
         self.v, self.n, self.uv, self.c, self.f = [], [], [], [], []
 
     def add(self, v, n, uv, c, f):
@@ -260,8 +271,23 @@ class Mesh:
         self.f += [tuple(i + base for i in face) for face in f]
 
 
-def tube(mesh, branch, sides, skip, height, crown):
+def rounded(points, radii, times):
+    """More rings on the same path: a curve through the points, without the knees between them."""
+    t = np.linspace(0, 1, len(points))
+    fine = np.linspace(0, 1, (len(points) - 1) * times + 1)
+    if times > 2:
+        # Close rings only where the limb leaves its parent; further on every second one is enough.
+        early = np.searchsorted(fine, 0.3)
+        fine = np.r_[fine[:early], fine[early:-1:2], 1.0]
+    return CubicSpline(t, points)(fine), PchipInterpolator(t, radii)(fine)
+
+
+def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=False, joints=None):
     points, radii = branch["p"], branch["r"]
+    if mesh.coat:
+        metres, shaped = mesh.coat.wide, True
+    if times > 1:
+        points, radii = rounded(points, radii, times)
     if skip > 1:
         pick = sorted(set(list(range(0, len(points), skip)) + [len(points) - 1]))
         points, radii = points[pick], radii[pick]
@@ -276,7 +302,10 @@ def tube(mesh, branch, sides, skip, height, crown):
         d = unit(points[-1] - points[-2])
         points = np.vstack([points, points[-1] + d * radii[-1] * 0.45, points[-1] + d * radii[-1] * 0.7])
         radii = np.concatenate([radii, [radii[-1] * 0.72, 0.01]])
-    tiles = max(1, round(math.tau * float(np.mean(radii)) / 0.8))
+    girth = math.tau * float(np.mean(radii))
+    tiles = max(1, round(girth / metres))
+    # A limb thinner than the picture wears it smaller, not squeezed: young bark is finer.
+    tall = 1.6 if metres == 0.8 else 2 * max(girth / tiles, 0.3 * metres)
     d0 = unit(points[1] - points[0])
     a, _ = side_axes(d0)
     rows, v_at = [], 0.0
@@ -299,7 +328,7 @@ def tube(mesh, branch, sides, skip, height, crown):
             out = a * math.cos(ang) + b * math.sin(ang)
             verts.append(p + out * r)
             norms.append(unit(out + (d * -0.0)))
-            uvs.append((s / sides * tiles, v_at / 1.6 / max(1.0, 1.0)))
+            uvs.append((s / sides * tiles, v_at / tall))
             sway = min(1.0, max(0.0, p[2] / height)) ** 1.6 * (0.25 if is_trunk else 0.6)
             sway = 0.0 if branch.get("stilt") else sway
             open_ = 1.0 if is_trunk else 0.85 if branch.get("stilt") else 0.55
@@ -309,7 +338,29 @@ def tube(mesh, branch, sides, skip, height, crown):
         for s in range(sides):
             q = i * w + s
             faces.append((q, q + 1, q + w + 1, q + w))
+    if shaped and is_trunk:
+        # The foot flares into roots: a normal that only points outwards would show their sides
+        # as an edge seen from the eye, and the ink of the outline would fill them.
+        grid = np.array(verts).reshape(len(points), w, 3)
+        along = np.gradient(grid, axis=0)
+        ring = np.concatenate([grid[:, -2:-1], grid, grid[:, 1:2]], 1)
+        true = np.cross(ring[:, 2:] - ring[:, :-2], along)
+        true /= np.maximum(np.linalg.norm(true, axis=2, keepdims=True), 1e-9)
+        true[-2:] = np.array(norms).reshape(true.shape)[-2:]
+        norms = list(true.reshape(-1, 3))
+    if joints:
+        moved, faced, _ = joints.join(branch, np.array(verts), np.array(norms))
+        verts, norms = list(moved), list(faced)
+        if not is_trunk and not branch.get("stilt"):
+            # A limb leaves the trunk with the shade and the sway of the trunk.
+            far = np.clip(joints.distance(moved, 0) / max(radii[0] * 2.5, 0.05), 0, 1)
+            cols = [(c[0] * (0.42 + 0.58 * k), 1.0 + (c[1] - 1.0) * k, c[2], c[3]) for c, k in zip(cols, far)]
+    start = len(mesh.v)
     mesh.add(verts, norms, uvs, cols, faces)
+    if is_trunk and mesh.relief and girth > 0.5:
+        bark_relief.roughen(mesh, start, len(points), sides, mesh.coat, round(9000 * min(1.0, girth / 2.5)), 1e3,
+                            max(0.012, girth / 180))
+    return len(points)
 
 
 def sprays(spec, clumps, rng):
@@ -408,6 +459,7 @@ def main():
     parser.add_argument("out")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--name", default="")
+    parser.add_argument("--bark", default="")
     args = parser.parse_args(argv)
     spec = RECIPES[args.recipe]
     name = args.name or f"tree_{args.recipe}"
@@ -420,6 +472,8 @@ def main():
     reach = np.array([np.abs(c - crown) + r for c, r in clumps]).max(0)
     leaves.sort(key=lambda s: s["order"])
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    coat = bark_relief.Bark(BARKS, args.bark) if args.bark else None
+    joints = limb_joint.Joints(branches, spec["radius"]) if coat else None
     materials = [bpy.data.materials.new("bark"), bpy.data.materials.new("leaves")]
     report = {"name": name, "recipe": args.recipe, "seed": args.seed, "lods": []}
     for level, lod in enumerate(LODS):
@@ -432,7 +486,19 @@ def main():
             if branch.get("trunk") and level == 0:
                 sides = 20
             sides = min(sides, spec.get("sides", sides))
-            tube(bark, branch, sides, max(lod["skip"], spec.get("skip", 1)), spec["height"], crown)
+            # With a coat the limbs wide enough to show a knee from near are bent smoothly.
+            times = 1
+            if coat and level == 0 and not branch.get("trunk"):
+                times = 3 if branch.get("stilt") else 4 if thick > 0.12 else 2 if thick > 0.06 else 1
+                sides = max(sides, 14) if thick > 0.12 and "sides" not in spec else sides
+            start = len(bark.v)
+            rings = tube(bark, branch, sides, max(lod["skip"], spec.get("skip", 1)), spec["height"], crown,
+                         coat.wide if coat else 0.8, times, bool(coat), None if level == 0 and branch.get("trunk") else joints)
+            # A bush has no trunk wide enough to show a relief; a thin trunk needs fewer triangles.
+            if coat and level == 0 and branch.get("trunk") and spec["radius"] > 0.08:
+                bark_relief.roughen(bark, start, rings, sides, coat, round(9000 * min(1.0, spec["radius"] / 0.4)),
+                                    spec["trunk"] * 1.2, max(0.012, spec["radius"] * 0.035),
+                                    lambda p, n, b=branch: joints.join(b, p, n))
         for spray in leaves[: int(len(leaves) * lod["keep"])]:
             card(foliage, spray, crown, reach, spec["height"], spec, lod["grow"], lod["fold"])
         obj = to_object(f"{name}_LOD{level}", [bark, foliage], materials)
@@ -447,6 +513,8 @@ def main():
         report["lods"].append({"bark_tris": tris[0], "leaf_tris": tris[1], "bytes": path.stat().st_size})
     report["size_m"] = [round(float(x), 2) for x in (reach[0] * 2, reach[1] * 2, spec["height"])]
     report["trunk_radius_m"] = spec["radius"]
+    if coat:
+        report["bark"] = coat.name
     (out / f"{name}.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report))
 

@@ -4,9 +4,9 @@
  "seed": 3,
  "lods": [
   {
-   "bark_tris": 4160,
+   "bark_tris": 13378,
    "leaf_tris": 3032,
-   "bytes": 294528
+   "bytes": 548400
   },
   {
    "bark_tris": 792,
@@ -24,5 +24,6 @@
   7.61,
   6.33
  ],
- "trunk_radius_m": 0.31
+ "trunk_radius_m": 0.31,
+ "bark": "thorn_plains"
 }
