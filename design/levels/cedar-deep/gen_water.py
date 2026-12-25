@@ -28,11 +28,12 @@ CHANNEL = [
     ("ford_stones", -56.0, 90.0),       # asse Y di traverso alla corrente
     ("arch_footbridge", 392.0, 0.0),    # asse X di traverso: porta all'inizio della pista del mapinguari
 ]
-# in riva: (pezzo, z, lato, distanza dal filo dell'acqua); lato +1 = a destra guardando a monte (est dove scorre a sud)
+# fra le radici di un cedro gigante gia' in piedi: (pezzo, fusto, verso della polla, distanza dal fusto)
 # la cascata (fall_cleft) resta fuori: nella gola i due cedri e la lama sembrano un oggetto posato davanti alla parete
-SHORE = [
-    ("root_pool", 334.0, -1, 17.0),     # spiazzo piano, lo scarico guarda il torrente
+ROOTS = [
+    ("root_pool", (102.84, 356.58), 0.0, 5.3),      # ripiano quasi piano (0,4 m di dislivello), lo scarico guarda il torrente
 ]
+BASIN = 2.6                             # raggio spianato sotto la vasca
 # sponde modulari: (z del primo, lato, quanti), una ogni 4 m di corrente
 # sponde modulari (bank_edge) fuori: nel gioco sembravano oggetti posati e pesavano sulle viste d'acqua
 BANKS = []
@@ -136,12 +137,10 @@ def _yaw(dx, dz):
 
 
 def _shore(h, course):
-    """Pezzi in riva: tipo -> (x, z, y, yaw), la base sulla quota piu' bassa della vasca."""
+    """Pezzi fra le radici: tipo -> (x, z, y, yaw), la base sulla quota piu' bassa della vasca."""
     out = {}
-    for kind, station, side, offset in SHORE:
-        (x, z), (dx, dz) = _station(course, station)
-        px, pz = x + dz * side * offset, z - dx * side * offset
-        yaw = _yaw(x - px, z - pz)
+    for kind, (x, z), yaw, offset in ROOTS:
+        px, pz = _world(x, z, yaw, 0.0, -offset)
         front = (BOXES[kind][0] * 0.6, BOXES[kind][1] * 0.6, BOXES[kind][2], 0.6)     # la vasca: li' non deve galleggiare
         out[kind] = (px, pz, min(_height(h, *p) for p in _grid(px, pz, yaw, front, 5)), yaw)
     return out
@@ -193,12 +192,12 @@ def rills(h, stream):
 
 
 def wet(h, stream):
-    """Dischi senza piante lungo gli scoli: [x, z, raggio]."""
+    """Dischi senza piante lungo gli scoli: [x, z, raggio, 1]; il quarto valore lascia in piedi i cedri vicini (ScatterHistory)."""
     out = []
     for rill in rills(h, stream):
         for a, b in zip(rill["pts"], rill["pts"][1:]):
             n = max(int(math.dist(a, b)), 1)
-            out += [[round(a[k] + (b[k] - a[k]) * i / n, 2) for k in (0, 1)] + [1.2] for i in range(n)]
+            out += [[round(a[k] + (b[k] - a[k]) * i / n, 2) for k in (0, 1)] + [1.2, 1] for i in range(n)]
     return out
 
 
@@ -244,6 +243,10 @@ def shape(X, Z, h, stream):
     k = line[1]
     d = np.minimum(d, np.hypot(X - k[0], Z - k[1]))
     out = np.where((d < 7.0) & (np.abs(east) >= 3.0), np.minimum(out, GATE_BED - 0.45 + np.maximum(d - 1.2, 0.0) * 0.55), out)
+    # la vasca: il terreno piu' alto entrerebbe nell'acqua
+    for x, z, y, _ in _BASES.values():
+        d = np.hypot(X - x, Z - z)
+        out = np.where(d < BASIN + 2.0, np.minimum(out, y - 0.02 + np.maximum(d - BASIN, 0.0) * 0.6), out)
     # scoli: un solco che scende sempre fino al pelo del torrente
     for rill, (kind, _, _, under) in zip(rills(h, stream), RILLS):
         pts = rill["pts"]

@@ -626,7 +626,7 @@ def main():
         terrace=[list(p) for p in village.TERRACE],
         gorge=gorge_info, objects=built + water + prop_objects, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps() + prop_lamps, yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
                 sawmill_water=sawmill.water(h), rills=gen_water.rills(h, RIVER), falls=stream_falls, puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF), banks=gen_stream.banks(RIVER)),
-        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 4.0] for o in water] + gen_water.wet(h, RIVER) + floor.walked(),
+        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 3.4, 1] if o["k"] == "forest_root_pool" else [o["x"], o["z"], 4.0] for o in water] + gen_water.wet(h, RIVER) + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,
         arenas=dict(leshy=LESHY_ARENA, sasabonsam=WATCH_RIDGE, humbaba=GREAT_CEDAR_ARENA),

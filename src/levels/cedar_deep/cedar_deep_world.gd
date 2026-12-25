@@ -94,13 +94,14 @@ const RIVER_LOOK := {
 }
 ## The spills that join the river: the same water, shallow and without its baked current.
 const RILL_LOOK := {
-	"water_color": Color("#23625F"),
-	"light_color": Color("#6FC0B4"),
+	"water_color": Color("#2B4F48"),
+	"light_color": Color("#6E9C8E"),
 	"foam_color": Color("#E4EEE6"),
-	"mirror": 0.25,
-	"clearness": 1.3,
-	"threads": 0.35,
+	"mirror": 0.05,
+	"clearness": 1.6,
+	"threads": 0.9,
 	"ragged": 0.7,
+	"strokes": 0.35,
 }
 const SPRING_DEEP := Color("#1E5A66")
 const SPRING_SHALLOW := Color("#4FA3A0")
@@ -428,7 +429,7 @@ func _build_springs() -> void:
 		# A clear pool under the crowns: no march over the screen, the stones show through.
 		material.set_shader_parameter("deep_color", SPRING_DEEP)
 		material.set_shader_parameter("shallow_color", SPRING_SHALLOW)
-		material.set_shader_parameter("reflection_strength", 0.0)
+		StorybookAtmosphere.drop_mirror(material)
 		material.set_shader_parameter("foam_strength", 0.0)
 		material.set_shader_parameter("shore_fade", 0.2)
 		material.set_shader_parameter("alpha_shallow", 0.6)

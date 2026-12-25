@@ -175,7 +175,7 @@ static func _run_water(target: Mesh) -> void:
 		var flat := target.surface_get_material(i)
 		if flat != null and flat.resource_name == WATER_MATERIAL:
 			var water := StorybookAtmosphere.make_water_material("river")
-			water.set_shader_parameter("reflection_strength", 0.0)
+			StorybookAtmosphere.drop_mirror(water)
 			water.set_shader_parameter("foam_strength", 0.0)
 			for key: String in WATER_LOOK:
 				water.set_shader_parameter(key, WATER_LOOK[key])
