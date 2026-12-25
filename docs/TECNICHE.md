@@ -220,7 +220,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Problema:** oltre l'ombra di Godot gli oggetti sembrano appoggiati sul nulla, e disegnare ombre lontane costa caro.
 - **Come funziona:** la terra vista dall'alto diventa una mappa di altezze (suolo, case, chiome con la loro base). Un calcolo sulla scheda segue da ogni punto due raggi, al bordo alto e al bordo basso del sole: fra i due c'è la penombra. Entro 40-51 m resta l'ombra di Godot, oltre subentra la mappa. Si rifà solo quando il sole si sposta, a strisce, e sfuma dalla vecchia alla nuova. Gli shader si modificano in memoria, senza toccare i file.
 - **Come si usa:** `-- --horizon-shadows` all'avvio, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)` durante il gioco.
-- **Misurato:** cloud, prima versione: chiamate di disegno delle ombre all'arrivo da 1887 a 399, dall'alto da 789 a 21. Millisecondi sul PC **non misurati**.
+- **Misurato:** cloud, alle 7: chiamate di disegno delle ombre all'arrivo da 1881 a 399, dall'alto da 782 a 21; triangoli nelle ombre da 1,18 milioni a 395 mila e da 631 a 114 mila. Millisecondi sul PC **non misurati**.
 - **Limiti:** celle da 1,5 m, quindi vicino alle case le ombre di alberi affiancati possono fondersi; i materiali standard di Godot e le mesa non la ricevono; ombre brune come quelle di oggi, non viola.
 - **Dove sta:** `src/rendering/horizon_*`; misura `tools/godot/shade_compare.tscn`; [confronti](../production/qa/evidence/ombre-e-volume/README.md); [ricerche](ricerche/ombre/README.md).
 
