@@ -119,6 +119,8 @@ const BOARDWALK_LIFT := 0.35
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
 @export var hodag_phase_2_enabled: bool = false
 
+## Folder of the ground painted from the plate of the land (GroundPlates); empty for the old layers.
+var ground_plate := ""
 var terrain_detail := "res://assets/art/environments/terrain/detail/terrain_marsh_detail.png"
 var layout: StillmereLayout
 var terrain: Terrain3D
@@ -392,6 +394,7 @@ func _build_terrain() -> void:
 	terrain.vertex_spacing = 1.0
 	# Blockout: no texture layers yet, but a real renderer needs an assets list and a material.
 	terrain.assets = _make_terrain_assets()
+	GroundPlates.apply(terrain.assets, ground_plate)
 	terrain.material = Terrain3DMaterial.new()
 	terrain.material.auto_shader_enabled = true
 	add_child(terrain)
@@ -438,6 +441,8 @@ func _make_terrain_assets() -> Terrain3DAssets:
 ## fallback when the file is missing. Albedo and normal must share one size for Terrain3D.
 func _layer_texture(layer: String, kind: String, color: Color, noisy: bool) -> Texture2D:
 	var path := "%s/terrain_%s_%s.png" % [TERRAIN_TEXTURE_DIR, layer, kind]
+	if not ground_plate.is_empty():
+		path = GroundPlates.path(ground_plate, layer, kind)
 	if ResourceLoader.exists(path):
 		return load(path)
 	return _flat_texture(color, noisy)

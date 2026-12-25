@@ -8,6 +8,15 @@ extends Node
 const VIEWS := {
 	"guglia": [Vector3(60, 30, -420), Vector3(150, 60, -735), 62.0, "plains_morning"],
 	"vicino_corso": [Vector3(-399, 3.0, -329), Vector3(-409, 0.2, -318), 60.0, "13.0"],
+	# Ground and rock, for the plate of rocks and terrains.
+	"parete_a": [Vector3(-453.6, 2.0, -317.6), Vector3(-446.0, 6.0, -324.9), 66.0, "14.8"],
+	"parete_b": [Vector3(-345.2, 2.0, -356.0), Vector3(-354.8, 6.0, -361.0), 66.0, "14.8"],
+	"parete_c": [Vector3(-438.7, 2.0, -312.8), Vector3(-436.8, 6.0, -323.0), 66.0, "14.8"],
+	"lastre": [Vector3(419.6, 1.7, 23.9), Vector3(414.9, 0.8, 20.3), 62.0, "14.8"],
+	"lastre_b": [Vector3(-480.6, 1.9, 501.4), Vector3(-488.2, 0.6, 496.4), 62.0, "14.8"],
+	"strada": [Vector3(-206, 2.0, 184), Vector3(-196, 0.0, 197.3), 66.0, "14.8"],
+	"letto": [Vector3(196.5, 2.0, -212), Vector3(198.5, 0.0, -233.9), 66.0, "14.8"],
+	"prato": [Vector3(-277.3, 1.7, -94.3), Vector3(-272, 0.0, -90), 66.0, "14.8"],
 	"sperone": [Vector3(-392, 5, -338), Vector3(-410, 0, -362), 70.0, "14.8"],
 	"sperone_alto": [Vector3(-402, 34, -332), Vector3(-409, 0, -360), 60.0, "14.8"],
 	"casello": [Vector3(1.6, 2.4, 565), Vector3(-1.4, 2.4, 546), 62.0, "plains_morning"],
@@ -23,8 +32,10 @@ const VIEWS := {
 	"gola_fronte": [Vector3(196, 9.0, -74), Vector3(230, 6.0, -80), 66.0, "14.8"],
 	"cerchio": [Vector3(462, 7.0, -212), Vector3(480, 3.0, -250), 66.0, "14.8"],
 	"cerchio_vicino": [Vector3(473, 3.0, -232), Vector3(481, 3.0, -251), 66.0, "14.8"],
-	"prop_cloth_tent": [Vector3(-24.9, 2.0, 324.3), Vector3(-28.0, 1.0, 318.0), 60.0, "plains_morning"],
-	"prop_offering_shrine": [Vector3(-38.3, 2.0, 375.8), Vector3(-40.2, 1.0, 372.0), 60.0, "plains_morning"],
+	"prop_cloth_tent":
+	[Vector3(-24.9, 2.0, 324.3), Vector3(-28.0, 1.0, 318.0), 60.0, "plains_morning"],
+	"prop_offering_shrine":
+	[Vector3(-38.3, 2.0, 375.8), Vector3(-40.2, 1.0, 372.0), 60.0, "plains_morning"],
 	"prop_millstone_remains": [Vector3(11.5, 2.0, 404.9), Vector3(9.0, 1.0, 400.0), 60.0, "14.8"],
 	"prop_layered_pillar": [Vector3(126.2, 5.0, 122.7), Vector3(118.5, 4.0, 107.4), 60.0, "14.8"],
 	"prop_net_rack": [Vector3(221.9, 2.0, -56.2), Vector3(220.0, 1.0, -60.0), 60.0, "14.8"],
