@@ -59,6 +59,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
 | Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
 | Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
+| Luce che attraversa i materiali | volume di chiome e prato; ghiaccio, tende e lanterne in prototipo | in prova |
 | Rilievo vero delle superfici | pietre, terra, tetti e tronchi con spessore, contorno e ombre propri | in prova |
 | Pennellate ancorate in lontananza | ciuffi in luce e in ombra lontano | scartata |
 | Precisione di calcolo adattiva | fluidità | scartata |
@@ -281,6 +282,16 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** cloud: 7 controlli superati; nella scena di prova pesa quasi quanto il resto. Millisecondi sul PC **non misurati**, probabilmente oltre 0,8 ms.
 - **Limiti:** la mappa si ripete ogni 4 km; pioggia anche sotto i tetti; bordi delle nubi da rifinire.
 - **Dove sta:** `prototypes/atmosfera-viva/meteo/`, ricerche in `docs/ricerche/acqua-cielo-meteo/`.
+
+### Luce che attraversa i materiali
+- **Stato:** in prova. Chiome e prato sono pronti in `src/`, spenti. Ghiaccio, tende, lanterne, pelo e neve sono solo prototipi.
+- **Problema:** la luce si ferma alla superficie. Le chiome sono un blocco unico, l'erba è chiara fino alla radice, il ghiaccio brilla anche al buio, tende e lanterne sono cartoni opachi.
+- **Come funziona:** per ogni punto quattro numeri dicono quanta materia c'è fra lui e l'aria aperta, in ogni direzione. Dal sole si ricava quanta luce arriva e con che colore, calcolato dalla materia e non scelto a mano (Kubelka-Munk per i fogli sottili, assorbimento per ghiaccio e corpi spessi). Ogni modello di albero porta un piccolo volume; il prato usa una formula e una mappa di dove cresce l'erba, fatta al caricamento.
+- **Come si usa:** aggiungere `-- light-in-matter` all'avvio, oppure `LightInMatter.use(true)` prima di caricare una terra. Un albero nuovo si prepara con `tools/art/crown_light/bake_crowns.py`; senza, tiene l'aspetto di oggi. Confronti: `tools/godot/light_in_matter_shots.tscn`.
+- **Misurato:** cloud: nelle Pianure la luminosità media resta entro il 2% di oggi di giorno, con masse di foglie in luce e in ombra e steli scuri alla base ([prima e dopo](../production/qa/evidence/luce-nei-materiali/pianure-prima-e-dopo.jpg)). Chiome: 237 operazioni per punto contro 256, ma 718 per vertice contro 230. Erba: 2236 per punto contro 2185, circa 1620 per vertice contro 1219. Suolo: 7006 contro 6859. Memoria: al massimo 66 KB per modello di albero, 2,4 MB per la mappa del prato. Millisecondi e memoria video sul PC **non misurati**.
+- **Limiti:** il guadagno è netto da vicino e a mezzogiorno, piccolo da lontano e sulle querce verdi con il sole dietro. L'erba sfarfalla un po' di più (55-70% in più sui dettagli fini). Di giorno le lampade non illuminano le chiome. Canne, felci e fiori restano come oggi.
+- **Scartati per strada:** pelle e capelli di Wren, piume, membrane delle ali: nessun guadagno visibile. Il ghiaccio perde ancora contro oggi al crepuscolo.
+- **Dove sta:** `src/rendering/light_in_matter.gd`, `src/rendering/crown_field.gd`, `src/levels/dressing/meadow_map.gd`, `assets/art/shaders/crown_*` e `meadow_*`, `prototypes/luce-nei-materiali/`, ricerche in `docs/ricerche/luce-nei-materiali/`.
 
 ### Rilievo vero delle superfici
 - **Stato:** suolo pronto in `src/`, ma nessuna terra lo accende; mura, muretti a secco e fontana delle Pianure **in gioco**; edifici e tronchi solo prototipi.

@@ -1,0 +1,20 @@
+; PROTOTYPE - NOT FOR PRODUCTION
+config_version=5
+
+[application]
+config/name="Luce nella pelle (prototipo)"
+run/main_scene="res://demo.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+
+[rendering]
+renderer/rendering_method="forward_plus"
+
+[shader_globals]
+sun_glint={
+"type": "vec4",
+"value": Vector4(0.4, 0.7, 0.5, 1)
+}
