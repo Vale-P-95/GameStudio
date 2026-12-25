@@ -37,7 +37,7 @@ group_uniforms distance;
 // The blades sink into the ground between these distances from the eye (m).
 uniform vec2 fade_out = vec2(60.0, 80.0);
 uniform vec2 fade_in = vec2(0.0, 0.0);
-uniform vec2 near_clear = vec2(0.8, 1.7);
+uniform vec2 near_clear = vec2(0.7, 2.4);
 // Past these distances a share of the blades lies down, one blade at a time: far off they are
 // thinner than a pixel and cost more than they show. Off with thin_share 0.
 uniform vec2 thin_over = vec2(20.0, 32.0);
