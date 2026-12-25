@@ -1,7 +1,8 @@
 ## Films a creature against Wren on the test range, with or without the pose memory: run it
+## `prova=si` makes it go through its attacks one after the other, for those that wait. Run it
 ## twice, with `memoria=si` and `memoria=no`, and put the frames side by side. Used to tune a body.
 ## godot --path . --fixed-fps 60 --resolution 960x1080 res://tools/film/memoria_posa.tscn --
-##   creatura=hodag memoria=si cartella=/tmp/si [secondi=15] [distanza=6.5] [giro=0.6]
+##   creatura=hodag memoria=si cartella=/tmp/si [secondi=15] [distanza=6.5] [giro=0.6] [altezza=0.8]
 extends Node
 
 const RANGE := "res://src/levels/test_range/test_range.tscn"
@@ -10,12 +11,15 @@ const SCENE := "res://src/gameplay/creatures/%s/%s.tscn"
 const LEAD_IN := 30
 const KEPT: Array[StringName] = [&"WorldEnvironment", &"Sun", &"Geometry", &"Player"]
 const LOOK_EASE := 0.12
+const PAUSE := 0.8
 
 var _camera := Camera3D.new()
 var _foe: Creature
 var _wren: Player
 var _frame := 0
 var _look := Vector3.ZERO
+var _idle := 0.0
+var _next_attack := 0
 var _set := {
 	"creatura": "hodag",
 	"memoria": "si",
@@ -23,6 +27,8 @@ var _set := {
 	"secondi": "15",
 	"distanza": "6.5",
 	"giro": "0.6",
+	"altezza": "0.8",
+	"prova": "no",
 }
 
 
@@ -61,10 +67,12 @@ func _close_first_launch() -> void:
 	get_tree().paused = false
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_frame += 1
+	if _set["prova"] == "si":
+		_rehearse(delta)
 	_wren.health.current = _wren.health.max_health
-	_look = _look.lerp(_foe.global_position + Vector3.UP * 0.8, LOOK_EASE)
+	_look = _look.lerp(_foe.global_position + Vector3.UP * float(_set["altezza"]), LOOK_EASE)
 	var turn := float(_set["giro"])
 	var away := Vector3(cos(turn), 0.28, sin(turn)) * float(_set["distanza"])
 	_camera.look_at_from_position(_look + away, _look)
@@ -79,3 +87,12 @@ func _process(_delta: float) -> void:
 		get_viewport().get_texture().get_image().save_jpg(path, 0.93)
 	if _frame >= LEAD_IN + int(float(_set["secondi"]) * 60.0):
 		get_tree().quit()
+
+
+func _rehearse(delta: float) -> void:
+	_idle = 0.0 if _foe.is_attacking() else _idle + delta
+	if _idle < PAUSE or _foe.data.attacks.is_empty():
+		return
+	_idle = 0.0
+	_foe.start_attack(_foe.data.attacks[_next_attack % _foe.data.attacks.size()])
+	_next_attack += 1
