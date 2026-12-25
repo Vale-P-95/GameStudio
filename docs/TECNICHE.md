@@ -35,6 +35,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
 | Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
+| Orme disegnate lungo i giri dei paesani | inventata | in uso a Floe | le piste dicono dove si cammina, senza calcoli mentre si gioca | [scheda](#orme-disegnate-lungo-i-giri-dei-paesani) |
 | Erba che sente chi passa | adattata | spenta | manca la prova in uno scontro vero | [scheda](#terreno-che-sente-chi-passa) |
 | Acqua sotto un villaggio | adattata | in uso | palafitte con i piedi nell'acqua | [scheda](#acqua-sotto-un-villaggio) |
 
@@ -349,6 +350,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: differenza 0 su muro in ombra, lampada e cielo; il prato si scurisce da 128 a 120 su 255. Millisecondi **non misurati**, stima 0,7-1,3 ms in QHD.
 - **Limiti:** le ombre dei fili sottili sono tratteggiate e da vicino sfarfallano di più (da 2,8 a 7,4 nella prova a 720p, ombre in movimento comprese). Per stivali e sassi vicini il guadagno è minimo. Agisce solo su ciò che è a schermo.
 - **Dove sta:** `src/rendering/contact_shadows.gd` e `.glsl`; prova `tools/godot/contact_shadows_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §6.
+
+### Orme disegnate lungo i giri dei paesani
+- **Stato:** in uso a Floe.
+- **Problema:** le orme sparse a caso non portano da nessuna parte.
+- **Come funziona:** il generatore legge i percorsi veri dei paesani e posa più file di orme lungo ciascuno, più fitte dove passano in tanti. Ogni orma è un solo incavo, suola e tacco, con il fondo più scuro.
+- **Come si usa:** si rilancia `design/levels/floe/gen_layout.py --install` quando cambia un percorso.
+- **Misurato:** cloud: memoria delle texture uguale (1266 MB). Millisecondi non misurati.
+- **Limiti:** sono fisse; non registrano i passi di chi gioca.
+- **Dove sta:** `design/levels/floe/gen_camp.py` (`tracks`), `src/levels/dressing/snow_tracks.gd`, `assets/art/shaders/snow_print.gdshader`.
 
 ### Impronte su neve e fango
 - **Stato:** spenta: il terreno del gioco non la legge ancora.

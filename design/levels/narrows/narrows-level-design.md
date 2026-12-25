@@ -132,3 +132,5 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-narrows-2026-12
 - `extra_shore.py`: scogli al posto delle rocce verdi, battigia non più dritta, vicolo a Ponente.
 
 In cima alla scala dell'affumicatoio una rampa invisibile di lato (`decks`) toglie un gradino di 23 cm che fermava chi scendeva.
+
+**Secondo giro.** Immagini: `terra-alla-tavola-2-narrows-2026-12-25.jpg`. In `extra_lee.py` le righe `LIFE` mettono nelle quattro strade rosa bucato, reti ad asciugare, casse, corde e vasi, sempre contro il muro o il parapetto: al centro si passa. Casse appena scaricate accanto all'argano.
