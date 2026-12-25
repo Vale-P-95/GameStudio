@@ -37,13 +37,13 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Erba: ciuffi invisibili saltati e fili lontani coricati | fluidità | in uso |
 | Terreno: un passaggio dove il suolo è uniforme | fluidità | in uso |
 | Grafica automatica | fluidità su computer diversi | spenta |
-| Memoria del suolo | fluidità nelle viste dall'alto | spenta |
+| Memoria del suolo | fluidità nelle viste dall'alto | accesa nelle Hollow Plains |
 | Terreno che sente chi passa | erba che reagisce ai corpi | spenta |
 | Bordi pieni, colori su un quarto dei punti | fluidità in QHD | spenta |
 | Fumo illuminato da sei lati | resa di fumo e polvere | spenta |
 | Ombre di contatto | erba e oggetti che toccano terra | spenta |
 | Impronte su neve e fango | tracce che restano e si seguono | spenta |
-| Luce del cielo che sa che cosa la copre | ombre profonde e viola-blu, incavi scuri | spenta |
+| Luce del cielo che sa che cosa la copre | ombre profonde e viola-blu, incavi scuri | accesa nelle Hollow Plains |
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
@@ -134,10 +134,10 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Dove sta:** `src/core/settings/auto_graphics.gd` e `auto_graphics_driver.gd`; [note di prova](../production/qa/evidence/grafica-automatica/README.md).
 
 ### Memoria del suolo
-- **Stato:** spenta.
+- **Stato:** accesa nelle Hollow Plains insieme alla luce del cielo, con qualità media e alta; spenta altrove.
 - **Problema:** il terreno rimescola a ogni fotogramma le stesse texture, che non cambiano mai.
 - **Come funziona:** dipinge il suolo una volta, visto dall'alto, in tre anelli attorno alla camera, poi lo rilegge. Camminando dipinge solo le strisce nuove.
-- **Come si usa:** nessuna scena la usa. Si prova con `tools/godot/rendering_ideas_probe.tscn`.
+- **Come si usa:** `LandFinish` (`src/rendering/land_finish.gd`) la accende con la qualità grafica; nelle Hollow Plains basta `fine_finish`. Si prova da sola con `tools/godot/rendering_ideas_probe.tscn`.
 - **Misurato:** PC, QHD: 1,4-2,4 ms in meno nelle viste dall'alto, niente a piedi. Memoria video in più: circa 680-850 MB (PR 638).
 - **Limiti:** in gioco si sta quasi sempre a piedi, dove l'erba copre il suolo. A Stillmere la memoria video è già quasi al limite.
 - **Dove sta:** `src/rendering/ground_memory.gd` e `ground_memory_code.gd`; E-101; [tech](tech/tecniche-nuove-rendering-2026-12.md) §2.
@@ -188,7 +188,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Dove sta:** `src/rendering/footprint_field.gd`, `.glsl`, `footprint_ground.gdshaderinc`; prova `tools/godot/footprint_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §B.
 
 ### Luce del cielo che sa che cosa la copre
-- **Stato:** spenta. Resa approvata da Valerio il 24/12/2026; si accende se la misura sul PC rientra nei limiti (1080p sotto 16,7 ms; in QHD al massimo +0,8 ms, oppure comunque sotto 16,7 ms).
+- **Stato:** accesa nelle Hollow Plains (`fine_finish`) con qualità media e alta, insieme alla memoria del suolo che ne ripaga il costo; spenta altrove. Resa approvata da Valerio il 24/12/2026. Le altre terre una alla volta, dopo la misura sul PC.
 - **Problema:** la luce d'ambiente è un colore caldo uguale ovunque: sotto gronde, chiome e muri non c'è buio, e l'ombra ha la tinta del sole.
 - **Come funziona:** dalla profondità dell'immagine si calcola, a metà risoluzione, quanto cielo è coperto attorno a ogni punto. Il risultato va al motore al posto della sua occlusione, che resta spenta: vale per tutti i materiali senza toccarne gli shader. Mentre si disegna, la luce d'ambiente vira al viola-blu, forte quanto decidono l'ora e il tempo.
 - **Come si usa:** `SkyShade.apply(world_environment, SkyShade.new())`; con `null` si toglie. Manopole: `radius`, `power`, `sky_hue`, `sky_share`, `sky_fill`, `on_lights`.

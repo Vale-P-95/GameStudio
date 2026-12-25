@@ -40,8 +40,12 @@ const STONE_UV_SCALE := 0.55
 const FIELD_GRASS := 1.2
 const FIELD_MARGIN := 4.0
 
+## Shade that knows what covers it, over a ground kept painted (LandFinish).
+@export var fine_finish := true
+
 var objects: ObjectPlacer
 var _zones: Dictionary = {}
+var _finish: LandFinish
 
 
 func _init() -> void:
@@ -59,6 +63,22 @@ func _init() -> void:
 	spawn_poi = "HP01"
 	start_preset = "plains_morning"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
+
+
+func _ready() -> void:
+	super()
+	if fine_finish and terrain != null:
+		_finish = LandFinish.new()
+		_finish.name = "LandFinish"
+		add_child(_finish)
+		_finish.setup(get_node("WorldEnvironment") as WorldEnvironment, terrain, high_quality)
+
+
+## The finish goes with the rest of the high quality.
+func apply_quality(high: bool) -> void:
+	super(high)
+	if _finish != null:
+		_finish.set_shown(high)
 
 
 func _prepare_layout() -> void:
