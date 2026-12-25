@@ -9,6 +9,8 @@ const GESTURES := "res://assets/art/creatures/kelpie/kelpie_gesti.glb"
 const DIR := "res://audio/sfx/"
 ## design/art/proporzioni.md: 1.6 m at the withers.
 const SCALE := 1.2
+## Its weight presses the hooves this deep in the mud (m).
+const SINK := 0.03
 const LIBRARY := &"gesti"
 const LOOPS: Array[StringName] = [&"Graze", &"Idle", &"Walk", &"Run", &"InviteHold", &"Bowed"]
 ## Ground speed (m/s) at which the hooves of a gait stay put, at SCALE (clip_kelpie.py).
@@ -43,6 +45,7 @@ var _breath_wait := 3.0
 func _ready() -> void:
 	_model = (load(MODEL) as PackedScene).instantiate() as Node3D
 	_model.scale = Vector3.ONE * SCALE
+	_model.position.y = -SINK
 	add_child(_model)
 	_clips = _model.find_children("*", "AnimationPlayer", true, false)[0]
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]

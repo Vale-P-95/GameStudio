@@ -4,6 +4,8 @@
 ## Usage (Forward+, the graphics of the game):
 ##   tools/godot/model_lab/godot_forward.sh --path . --fixed-fps 30 \
 ##     --write-movie <file.avi> res://tools/film/incontro_kelpie.tscn -- [from=<shot>] [to=<shot>]
+## A film is as large as the project window, 1152x648: for 1080p put an override.cfg in the copy
+## that films, with window/size/viewport_width=1920 and viewport_height=1080 under [display].
 ## The frames between shots are not drawn; it prints "FILM KEEP <first> <last>" for those to keep.
 extends Node
 
@@ -47,6 +49,8 @@ func _ready() -> void:
 		elif arg.begins_with("to="):
 			_to = SHOTS.find(StringName(arg.trim_prefix("to=")))
 	seed(7)
+	# Words keep the share of the screen that they have in the game.
+	get_window().content_scale_size = Vector2i(1152, 648)
 	RenderingServer.render_loop_enabled = false
 	_world = load(WORLD).instantiate()
 	_world.show_poi_labels = false
@@ -222,7 +226,7 @@ func _shot_charge() -> void:
 
 
 func _shot_bridle() -> void:
-	await _roll(_beside.bind(48.0, 4.6, 1.5, 1.1))
+	await _roll(_head_view.bind(4.8, 42.0))
 	await _seconds(1.0)
 	_scenes.take_bridle()
 	await _seconds(3.6)
@@ -266,7 +270,7 @@ func _beside(angle: float, far: float, up: float, aim_up: float) -> Array:
 
 
 ## Near its head, which it follows as it comes up from the grass.
-func _head_view() -> Array:
+func _head_view(far := 4.0, angle := -28.0) -> Array:
 	var skeleton := _scenes.kelpie.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var bone := skeleton.get_bone_global_pose(skeleton.find_bone("head"))
 	var head := skeleton.to_global(bone.origin)
@@ -274,7 +278,7 @@ func _head_view() -> Array:
 	var kelpie := _scenes.kelpie.global_position
 	if _cut:
 		_side = (_wren.global_position - kelpie).slide(Vector3.UP).normalized()
-	var from := kelpie + _side.rotated(Vector3.UP, deg_to_rad(-28.0)) * 4.0 + Vector3.UP * 1.2
+	var from := kelpie + _side.rotated(Vector3.UP, deg_to_rad(angle)) * far + Vector3.UP * 1.2
 	return [from, head.lerp(kelpie + Vector3.UP, 0.3)]
 
 

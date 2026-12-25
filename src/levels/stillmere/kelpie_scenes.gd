@@ -542,6 +542,8 @@ func _hoofprints() -> Node3D:
 			Basis(normal.cross(ahead), normal, ahead),
 			Vector3(at.x, _world.height_at(at.x, at.y), at.y)
 		)
+		# No two steps fall the same.
+		mark.rotate_object_local(Vector3.UP, 0.17 * sin(i * 2.3))
 		root.add_child(mark)
 	var clue := Area3D.new()
 	clue.collision_layer = 0
