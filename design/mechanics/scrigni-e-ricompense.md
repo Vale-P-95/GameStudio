@@ -1,6 +1,6 @@
 # Scrigni e nascondigli: cosa si trova e dove
 
-> **Stato: tavole approvate da Valerio (24/12/2026), modelli fatti (`assets/art/3d/props/containers/`).** **Posati a Stillmere (25/12/2026)**, con apertura e contenuto; i punti delle altre sei terre sono scritti e da provare nel gioco. Dati: `src/levels/<terra>/data/<terra>_containers.json`, dove ogni riga dice nel campo `why` chi l'ha lasciato lì.
+> **Stato: tavole approvate da Valerio (24/12/2026), modelli fatti (`assets/art/3d/props/containers/`).** **Posati nelle sette terre (25/12/2026)**, con apertura e contenuto, provati uno per uno dal collaudatore. Dati: `src/levels/<terra>/data/<terra>_containers.json`, dove ogni riga dice nel campo `why` chi l'ha lasciato lì.
 > Tavole in `assets/art/concept/containers/`, prompt in `assets/ai-generated/prompts/scrigni-ricompense-2026-12-24.md`.
 > Non aggiunge trama, missioni, valute o materiali nuovi.
 
@@ -54,10 +54,18 @@ Uno per terra, il premio di una Mappe del tesoro (un pezzo d'arma unico). Ognuno
 - Ogni contenitore sta accanto a qualcosa che lo spiega (ceppo, tronco, ormeggio, banco, mucchio di pietre) e la nassa non ha pulviscolo: la tradisce solo il segno.
 - Vuotato, resta aperto e senza niente dentro, anche riaprendo la partita.
 
+## Com'è nelle altre terre
+
+- In ogni terra 4 fagotti (40 monete) e 6 cesti di materiali. Floe ed Eight Vales hanno anche le loro casse lunghe col modello della terra; Cedar Deep 4 cofanetti e un astuccio, posati su ceppi diversi.
+- **Eight Vales**: il forziere è appeso all'argano sopra il torrente e dà il mazzafrusto a campana, che prima era in una borsa.
+- **Floe**: la cassa è nel ghiaccio davanti alla prua del relitto e dà il piccone del relitto. Sciolto il ghiaccio resta la cassa, e ci si può camminare accanto.
+- **Cedar Deep, Hollow Plains, Narrows, Scrivenhold**: il nascondiglio ha il suo posto nei dati ma il campo `waits` lo tiene fuori dal gioco finché non c'è il premio.
+  Quando arriva: Hollow Plains vuole una fossa nel terreno e un orlo di zolle sul modello; Cedar Deep, Narrows e Scrivenhold le collisioni in `WeaponSpot.SOLID`; Cedar Deep anche una portata più lunga, perché l'assito sporge.
+
 ## Da decidere o verificare
 
 - **Bauli delle fogge e astucci delle mappe del tesoro**: non posati, perché vestiti come premio e mappe non sono ancora nel gioco.
 - **Nascondigli di Cedar Deep, Hollow Plains, Narrows e Scrivenhold**: il pezzo unico non esiste, perché mancano le finiture delle armi di quelle terre (armi e valuta §15). Il posto è scelto, il premio no.
-- Quanti contenitori per terra: a Stillmere sono 21; le altre terre seguono lo stesso conto.
+- Quanti contenitori per terra: a Stillmere sono 21, da 10 a 15 nelle altre.
 - Bassa marea, lampada che scioglie, argano e righelli sono meccaniche da costruire. Stillmere e Hollow Plains sono le più economiche.
 - La cera dei sigilli deve restare ambra: in alcune tavole esce rossa, che è il colore dei segni della Cancelleria.

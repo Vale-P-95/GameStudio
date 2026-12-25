@@ -2,7 +2,7 @@
 ## ready to be placed: the value trim chosen, the thin sepia outline, and the opening motion.
 ## Only the model: what is inside and when it opens belong to whoever places it.
 ## A row of the land's data places one: "container" (the model), "tier", and
-## - "on": [model path, scale], the thing it stands on;
+## - "on": [model path, scale, height of its top in the model], the thing it stands on;
 ## - "sign": [x, y, z], where the sign that gives a cache away stands;
 ## - "with": [[prop of the binder's kit, x, z, turn, scale], ...], what its owner left there.
 class_name ContainerModel
@@ -66,8 +66,9 @@ static func place(row: Dictionary, parent: Node3D) -> ContainerModel:
 		var stand := (load(row["on"][0]) as PackedScene).instantiate() as Node3D
 		stand.scale = Vector3.ONE * float(row["on"][1])
 		parent.add_child(WeaponSpot.near_only(stand))
-		box.position.y = WeaponSpot.bounds(stand).end.y
-		parent.add_child(WeaponSpot.solid(WeaponSpot.bounds(stand).size))
+		box.position.y = float(row["on"][2]) * stand.scale.y
+		var size := WeaponSpot.bounds(stand).size
+		parent.add_child(WeaponSpot.solid(Vector3(size.x, box.position.y, size.z)))
 	if row.has("sign"):
 		# Drawn from any distance: it is there to be noticed.
 		var mark := create(model_id + "_sign")

@@ -104,7 +104,7 @@
 			],
 			"chests": [
 				{"id": "chest_red_bridge", "container": "eight_vales_long_case", "tier": "iron", "weapon": "vales_longbow", "coins": 0, "x": -15.2, "z": 100.5, "yaw": 90, "also": "vales_cutter"},
-				{"id": "chest_vale_road", "container": "eight_vales_long_case", "tier": "iron", "weapon": "vales_strap_sling", "coins": 0, "x": -44.3, "z": 245, "yaw": 45, "also": "vales_anchor"},
+				{"id": "chest_vale_road", "container": "eight_vales_long_case", "tier": "iron", "with": [["bedroll", -1.15, 0.1, 75, 1.3], ["cord_hank", 1.0, 0.25, 20, 1.3]], "weapon": "vales_strap_sling", "coins": 0, "x": -44.3, "z": 245, "yaw": 45, "also": "vales_anchor"},
 				{"id": "chest_poisoned_pass", "container": "eight_vales_long_case", "tier": "copper", "weapon": "vales_cleaver", "coins": 0, "x": -35.45, "z": -112.12, "yaw": 74, "also": "vales_triple_sticks"}
 			],
 			"shop": {
@@ -171,8 +171,8 @@
 			],
 			"chests": [
 				{"id": "chest_snowbank", "container": "floe_long_case", "tier": "iron", "weapon": "floe_longbow", "coins": 0, "x": 56, "z": -114, "yaw": 0, "also": "floe_pruning_hook"},
-				{"id": "chest_scrivenhold_road", "container": "floe_long_case", "tier": "iron", "weapon": "floe_staff_sling", "coins": 0, "x": -89, "z": -229, "yaw": 0, "also": "floe_reel_grapnel"},
-				{"id": "chest_wolfs_door", "container": "floe_long_case", "tier": "iron", "weapon": "floe_reed_knife", "coins": 0, "x": -40, "z": -162, "yaw": 60, "also": "floe_spiked_ball"},
+				{"id": "chest_scrivenhold_road", "container": "floe_long_case", "tier": "iron", "with": [["bedroll", -1.15, 0.1, 80, 1.3], ["tied_planks", 1.2, -0.25, 65, 1.5]], "weapon": "floe_staff_sling", "coins": 0, "x": -89, "z": -229, "yaw": 0, "also": "floe_reel_grapnel"},
+				{"id": "chest_wolfs_door", "container": "floe_long_case", "tier": "iron", "with": [["cord_hank", 1.05, 0.2, 20, 1.3], ["hide_brown", -1.1, -0.1, 60, 1.2]], "weapon": "floe_reed_knife", "coins": 0, "x": -40, "z": -162, "yaw": 60, "also": "floe_spiked_ball"},
 				{"id": "chest_ice_cave", "container": "floe_long_case", "tier": "iron", "weapon": "floe_hunting_crossbow", "coins": 0, "x": 27, "z": -6, "yaw": 0}
 			],
 			"shop": {
