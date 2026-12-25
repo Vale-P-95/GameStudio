@@ -130,6 +130,25 @@ func test_walks_to_the_next_place_at_the_pace_of_the_feet() -> void:
 	assert_float(before.y).is_equal_approx(2.0, 0.001)
 
 
+func test_people_far_away_move_a_few_times_a_second() -> void:
+	var life: VillageLife = auto_free(VillageLife.new())
+	life._settings = {"active_distance": 45.0, "visible_to": 100.0}
+	var routine := _add(_person([{"clip": "Hammer", "at": [0, 0], "face": [0, 1], "seconds": 9}]))
+	life.routines = [routine]
+	life.update_near(routine.villager.global_position + Vector3.RIGHT * 60.0)
+	assert_bool(routine.visible).is_true()
+	assert_bool(routine.villager.animator.active).is_false()
+	var from := routine.villager.animator.current_animation_position
+	for i in 10:
+		life._move_the_far(STEP, null)
+	var moved := routine.villager.animator.current_animation_position - from
+	assert_float(moved).is_between(0.2, 0.34)
+	var gone := 101.0 + VillageLife.GONE_BY
+	life.update_near(routine.villager.global_position + Vector3.RIGHT * gone)
+	assert_bool(routine.visible).is_false()
+	assert_int(life._far.size()).is_equal(0)
+
+
 func test_sits_down_and_stands_up_without_jumps() -> void:
 	var steps := [
 		{"clip": "", "at": [0, 2], "face": [0, 3], "seconds": 0.5},

@@ -1,6 +1,6 @@
 ## The people of a village: builds the routines of a JSON file and moves only those that Wren
-## can see. Far away they stand still, farther still they are hidden; at night whoever has a
-## home goes in.
+## can see. Far away they move a few times a second, farther still they are hidden; at night
+## whoever has a home goes in.
 ##
 ## The file: {"settings": {...}, "props": [...], "people": [{"id", "figure", "steps", ...}]},
 ## see VillagerRoutine for the steps, VillageItem for "items" and VillageWays for "ways".
@@ -11,6 +11,11 @@ extends Node3D
 
 ## Seconds between two looks at distances and hours.
 const CHECK := 0.4
+## Seconds between two moves of a person beyond "active_distance". Stopped, they stood on one leg
+## until Wren came near, then walked off all together.
+const FAR_BEAT := 0.1
+## Metres past "visible_to" where a person is no longer drawn at all.
+const GONE_BY := 10.0
 
 var routines: Array[VillagerRoutine] = []
 var items: Dictionary[String, VillageItem] = {}
@@ -18,6 +23,8 @@ var barks := VillageBarks.new()
 
 var _settings: Dictionary = {}
 var _near: Array[VillagerRoutine] = []
+## People in sight but far, and for how long each has waited for its next move (s).
+var _far: Dictionary[VillagerRoutine, float] = {}
 var _wait := 0.0
 var _night := false
 var _clock: DayNightCycle
@@ -118,6 +125,7 @@ func _process(delta: float) -> void:
 			item.tidy(_is_seen)
 	for routine in _near:
 		routine.advance(delta, wren)
+	_move_the_far(delta, wren)
 	barks.advance(delta, _near, wren)
 
 
@@ -142,16 +150,34 @@ func _is_hidden(routine: VillagerRoutine) -> bool:
 	return not _is_in_view(routine.villager.global_position, float(_settings["visible_to"]))
 
 
-## Wakes the people within "active_distance" of `eye` and hides those beyond "visible_to".
+## Wakes the people within "active_distance" of `eye`, slows down those farther away and hides
+## those beyond "visible_to".
 func update_near(eye: Vector3) -> void:
 	_near.clear()
+	var before := _far
+	_far = {}
 	for routine in routines:
 		var gap := routine.villager.global_position.distance_to(eye)
 		var awake := gap < float(_settings["active_distance"]) and not routine.at_home
 		if awake:
 			_near.append(routine)
 		routine.villager.animator.active = awake
-		routine.visible = gap < float(_settings["visible_to"]) and not routine.at_home
+		# LevelBlend takes them away at "visible_to"; past its change they are switched off.
+		routine.visible = gap < float(_settings["visible_to"]) + GONE_BY and not routine.at_home
+		if routine.visible and not awake:
+			_far[routine] = before.get(routine, FAR_BEAT * randf())
+
+
+## Each on its own frame, so the work never piles up.
+func _move_the_far(delta: float, wren: Node3D) -> void:
+	for routine in _far:
+		_far[routine] += delta
+		if _far[routine] < FAR_BEAT:
+			continue
+		var passed := _far[routine]
+		_far[routine] = 0.0
+		routine.advance(passed, wren)
+		routine.villager.animator.advance(passed)
 
 
 func _follow_clock(hour: float) -> void:

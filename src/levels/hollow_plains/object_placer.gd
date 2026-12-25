@@ -21,6 +21,9 @@ const MERGE_CELL := 40.0
 ## The sepia line of the kit has no width beyond this distance (land_line.gdshader, fade_out), so
 ## a level that only shows further off need not be drawn a second time for it.
 const INK_GONE := 30.0
+## A kind without `far_shadow` keeps its shadow for this many times its largest side: at the end
+## of the near level it was still wide on the screen, and it went in one frame.
+const SHADOW_SIZES := 8.0
 
 var _kinds: Dictionary = {}
 var _meshes: Dictionary[String, Mesh] = {}
@@ -266,12 +269,27 @@ func _add_kit_shadow(
 		shade.multimesh.mesh = _one_surface(String(info["kit"]), shade.multimesh.mesh)
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	shade.visibility_range_end = (
-		float(info["visible_to"]) if info.get("far_shadow", true) else near_end
+		float(info["visible_to"])
+		if info.get("far_shadow", true)
+		else shadow_end(info, spots, near_end)
 	)
 	if _is_merged(info):
 		shade.visibility_range_end = minf(shade.visibility_range_end, MERGE_FROM + MERGE_CELL)
 	shade.visibility_range_end = minf(shade.visibility_range_end, float(info.get("shadow_to", INF)))
 	add_child(shade)
+
+
+## Where the shadow of a kind without `far_shadow` ends (m).
+static func shadow_end(info: Dictionary, spots: Array[Transform3D], near_end: float) -> float:
+	var side := 0.0
+	for metres: float in info.get("size", [0.0]):
+		side = maxf(side, metres)
+	var largest := 1.0
+	for spot in spots:
+		largest = maxf(largest, spot.basis.get_scale().x)
+	return clampf(
+		side * largest * SHADOW_SIZES, near_end, maxf(float(info["visible_to"]), near_end)
+	)
 
 
 ## Takes the ink off a far level when every piece of it is out of the reach of the line.

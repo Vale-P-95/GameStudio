@@ -194,6 +194,7 @@ func _ready() -> void:
 		apply_preset(start_preset)
 	_build_atmosphere()
 	add_child(DrawDistance.new())
+	add_child(LevelBlend.new())
 	if with_player:
 		_spawn_player()
 	if grass_feels_steps and not ground.grass.is_empty():
