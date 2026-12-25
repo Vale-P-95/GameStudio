@@ -153,6 +153,13 @@ con `bpy` 5.3. Usa `tools/blender/village_kit/`. Lo script controlla anche che o
 di quattro viste per stanza. Prima misura (GTX 1660 Super, 1920 x 1061): locanda 8,3-8,8 ms, carradore 3,8-5,0, forno 4,6-6,0, fucina 4,3-5,2,
 contro un limite di 16,7 ms.
 
+### Tabelle che regolano le stanze
+
+- `SPACE` e `WIDER` (`hollow_plains_interior_space.py`): quanto si allargano pianta e altezza. `WIDER` si moltiplica a `SPACE` per le stanze
+  che erano ancora strette. L'interno può essere un poco più grande del guscio esterno: la porta è un passaggio, non una finestra.
+- `FEW` (`hollow_plains_interiors_49.py`): numero massimo di oggetti sciolti, per lasciare i piani leggibili.
+- `TONE` (stesso file): schiarisce o scurisce muri e soffitto. `GAIN` (`hollow_plains_interiors.py`): forza della luce del fuoco.
+
 ## Miglioramenti futuri
 
 Fuoco della locanda con lingue più profonde attorno ai ciocchi e braci più larghe; qualcosa dentro la pentola; bancone con le botti come
@@ -165,6 +172,9 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 `InteriorVisits` (`src/levels/interiors/interior_visits.gd`) porta Wren dentro e fuori: la stanza si costruisce quando si entra e si libera quando si esce, quindi all'aperto non pesa.
 
 - **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
+  Il mulino di pietra ha due ante: quella a terra dà su `windmill_base`, quella sul ballatoio su `windmill_top`. Dei due granai tondi
+  (`data/zones/granai.json`) si entra nel primo, `granary_round_a`, salendo la scala a pioli; l'altro ha l'anta chiusa.
+- **Scrivenhold**: `ways` di `hold_paper_bindery` in `scrivenhold_objects.json`, sulla bottega dei cartai (`paper_shop`, con la soffitta `paper_loft`).
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
 - **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
 - **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda).
