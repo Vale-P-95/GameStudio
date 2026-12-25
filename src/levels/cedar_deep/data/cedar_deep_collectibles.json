@@ -2,14 +2,14 @@
 	"items": [
 		{"id": "cd_stub_glove", "family": "keepsake", "x": -66, "z": 126, "model": "glove"},
 		{"id": "cd_axe_head", "family": "keepsake", "x": 12, "z": -266, "model": "axe"},
-		{"id": "cd_carved_bird", "family": "keepsake", "x": -171, "z": 293, "model": "bird"},
+		{"id": "cd_carved_bird", "family": "keepsake", "x": -171, "z": 293, "model": "bird", "container": "cedar_deep_casket", "on": ["res://assets/art/3d/environments/cedar_deep/forest_stump_table/forest_stump_table.glb", 0.5], "yaw": 0},
 		{"id": "cd_tally_stick", "family": "keepsake", "x": -41, "z": 409, "model": "tally"},
 		{"id": "cd_iron_hook", "family": "keepsake", "x": 96, "z": -96, "model": "hook"},
-		{"id": "cd_tear_vial", "family": "keepsake", "x": -282, "z": 219, "model": "vial"},
+		{"id": "cd_tear_vial", "family": "keepsake", "x": -282, "z": 219, "model": "vial", "container": "cedar_deep_casket", "on": ["res://assets/art/3d/environments/cedar_deep/forest_stump_table/forest_stump_table.glb", 0.5], "yaw": 0},
 		{"id": "cd_horn_cup", "family": "keepsake", "x": 34, "z": -197, "model": "cup"},
-		{"id": "cd_salt_pouch", "family": "keepsake", "x": -187, "z": 257, "model": "pouch"},
+		{"id": "cd_salt_pouch", "family": "keepsake", "x": -187, "z": 257, "model": "pouch", "container": "cedar_deep_casket", "on": ["res://assets/art/3d/environments/cedar_deep/forest_stump_table/forest_stump_table.glb", 0.5], "yaw": 0},
 		{"id": "cd_clay_pipe", "family": "keepsake", "x": 325, "z": 106, "model": "pipe"},
-		{"id": "cd_fox_pearl", "family": "keepsake", "x": -379, "z": -119, "model": "pearl"},
+		{"id": "cd_fox_pearl", "family": "keepsake", "x": -379, "z": -119, "model": "pearl", "container": "cedar_deep_casket", "on": ["res://assets/art/3d/environments/cedar_deep/forest_stump_table/forest_stump_table.glb", 0.5], "tier": "copper", "yaw": 0},
 		{"id": "cd_tale_cairns", "family": "tale", "x": -53, "z": -94, "model": "cairn"},
 		{"id": "cd_tale_seven", "family": "tale", "x": 21, "z": -326, "model": "seven"},
 		{"id": "cd_tale_cistern", "family": "tale", "x": -171, "z": 451, "model": "slab"},
@@ -22,6 +22,6 @@
 		{"id": "cd_recipe_resin", "family": "recipe", "x": -83, "z": 116, "model": "recipe"},
 		{"id": "cd_recipe_bread", "family": "recipe", "x": -158, "z": 280, "model": "recipe"},
 		{"id": "cd_page_watch", "family": "torn_page", "x": 74, "z": -64, "model": "page"},
-		{"id": "cd_page_keeper", "family": "torn_page", "x": -343, "z": 46, "model": "page"}
+		{"id": "cd_page_keeper", "family": "torn_page", "x": -343, "z": 46, "model": "page", "container": "cedar_deep_page_case", "yaw": 0}
 	]
 }

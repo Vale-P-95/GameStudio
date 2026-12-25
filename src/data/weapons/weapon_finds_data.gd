@@ -31,13 +31,15 @@ static func land(land_id: String) -> Dictionary:
 	return table()["lands"].get(land_id, {})
 
 
-## The containers of `land`, empty where none are placed yet.
+## The containers of `land`, empty where none are placed yet. A row with "waits" has its place but
+## not yet its prize (the unique weapon of its land is still to be made): it is left out.
 static func containers(land_id: String) -> Array:
 	if not _containers.has(land_id):
 		var path := CONTAINERS % [land_id, land_id]
 		var rows: Array = []
 		if FileAccess.file_exists(path):
 			rows = JSON.parse_string(FileAccess.get_file_as_string(path))["containers"]
+			rows = rows.filter(func(row: Dictionary) -> bool: return not row.get("waits", false))
 		_containers[land_id] = rows
 	return _containers[land_id]
 

@@ -14,8 +14,17 @@ const LID_TIME := 0.7
 ## Drawn up to this distance (m).
 const VISIBLE_TO := 70.0
 const CHEST_SIZE := Vector3(1.34, 0.36, 0.42)
-## What Wren bumps into, by kind of container. The others are small enough to step over.
-const SOLID := {"long_case": Vector3(1.40, 0.38, 0.50), "basket": Vector3(0.50, 0.38, 0.50)}
+## What Wren bumps into, by kind of container or by model. The others are small enough to step over.
+const SOLID := {
+	"long_case": Vector3(1.40, 0.38, 0.50),
+	"basket": Vector3(0.50, 0.38, 0.50),
+	"eight_vales_cache": Vector3(0.60, 1.20, 0.95),
+	"floe_cache": Vector3(1.25, 0.95, 1.20),
+}
+## Where that box stands, when not in the middle: the winch beside its chest.
+const SOLID_AT := {"eight_vales_cache": Vector3(-1.45, 0.0, 0.0)}
+## What is left to bump into once open: the ice has melted round the chest.
+const SOLID_OPEN := {"floe_cache": Vector3(0.76, 0.46, 0.50)}
 ## What the interact key says for each kind of container, and for the cache of each land.
 const PROMPTS := {
 	"bundle": "UI.HUD.UNTIE_BUNDLE",
@@ -75,6 +84,7 @@ var is_chest := false
 var fixed_height := false
 var _motes: CPUParticles3D
 var _held: Node3D
+var _body: StaticBody3D
 var _lid: Node3D
 var _box: ContainerModel
 
@@ -169,6 +179,10 @@ func on_taken(at_once: bool = false) -> void:
 		_held.visible = false
 	if _box != null:
 		_box.open(at_once or not is_inside_tree())
+	if SOLID_OPEN.has(model_id):
+		_body.queue_free()
+		_body = solid(SOLID_OPEN[model_id])
+		add_child.call_deferred(_body)
 	if _lid == null:
 		return
 	if at_once or not is_inside_tree():
@@ -182,8 +196,11 @@ func _build_container(row: Dictionary) -> void:
 	model_id = row["container"]
 	kind = ContainerModel.kind_of(model_id)
 	_box = ContainerModel.place(row, self)
-	if SOLID.has(kind):
-		add_child(solid(SOLID[kind]))
+	var size: Vector3 = SOLID.get(model_id, SOLID.get(kind, Vector3.ZERO))
+	if size != Vector3.ZERO:
+		_body = solid(size)
+		_body.position = SOLID_AT.get(model_id, Vector3.ZERO)
+		add_child(_body)
 
 
 func _build_chest() -> void:
