@@ -17,11 +17,11 @@
  },
  "day_cycle": {
   "cloud_place": [0.73, 0.21],
-  "cumulus": 0.55,
+  "cumulus": 1.1,
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
   "noon_elevation": 40,
   "moon": {"azimuth": 12, "elevation": 15, "size": 1.6, "glint": 0.9},
-  "exposure": [1.2, 0.9, 1.1],
+  "exposure": [1.12, 0.77, 1.1],
   "keys": [
    {
     "hour": 0,
@@ -49,44 +49,47 @@
    {
     "hour": 8.5,
     "preset": "narrows_morning",
-    "sky_top": "#1F6CC0",
-    "sky_horizon": "#C4E0E0",
-    "cloud_light": "#FFE6C2",
-    "cloud_coverage": 0.42,
+    "sky_top": "#0A4CAE",
+    "sky_horizon": "#A8D4E8",
+    "cloud_light": "#FFF6E6",
+    "cloud_coverage": 0.38,
     "horizon_curve": 0.45,
-    "cloud_shade": "#A098C4"
+    "cloud_shade": "#B0B8D0",
+    "ground": "#947A64"
    },
    {
     "hour": 10.5,
     "preset": "narrows_morning",
-    "sky_top": "#1F6CC0",
-    "sky_horizon": "#C4E0E0",
-    "cloud_light": "#FFE6C2",
-    "cloud_coverage": 0.42,
+    "sky_top": "#0A4CAE",
+    "sky_horizon": "#A8D4E8",
+    "cloud_light": "#FFF6E6",
+    "cloud_coverage": 0.38,
     "horizon_curve": 0.4,
-    "energy": 2.7,
-    "cloud_shade": "#A098C4"
+    "cloud_shade": "#B0B8D0",
+    "ground": "#947A64"
    },
    {
     "hour": 13,
     "preset": "narrows_noon",
-    "sky_top": "#1F6CC0",
-    "sky_horizon": "#CDE0D8",
-    "cloud_light": "#FFE6C2",
-    "cloud_coverage": 0.42,
+    "sky_top": "#0A4CAE",
+    "sky_horizon": "#A8D4E8",
+    "cloud_light": "#FFF6E6",
+    "cloud_coverage": 0.38,
     "horizon_curve": 0.4,
-    "cloud_shade": "#A098C4"
+    "cloud_shade": "#B0B8D0",
+    "ground": "#947A64"
    },
    {
     "hour": 16,
     "preset": "narrows_noon",
-    "light_color": "#FFC67C",
-    "sky_top": "#1F6CC0",
-    "sky_horizon": "#EAD9B8",
-    "cloud_light": "#FFE6C2",
-    "cloud_coverage": 0.45,
+    "light_color": "#FFBE74",
+    "sky_top": "#0A4CAE",
+    "sky_horizon": "#A8D4E8",
+    "cloud_light": "#FFF6E6",
+    "cloud_coverage": 0.38,
     "horizon_curve": 0.5,
-    "cloud_shade": "#A098C4"
+    "cloud_shade": "#B0B8D0",
+    "ground": "#947A64"
    },
    {
     "hour": 17.8,
@@ -95,7 +98,8 @@
     "sky_horizon": "#FFA468",
     "cloud_light": "#FFD0A4",
     "cloud_coverage": 0.34,
-    "horizon_curve": 0.6
+    "horizon_curve": 0.6,
+    "ground": "#947A64"
    },
    {
     "hour": 19.2,
@@ -123,7 +127,21 @@
    "narrows_dusk": 17.8,
    "narrows_night": 0.0
   },
-  "fog_sun_scatter": 0.25
+  "fog_sun_scatter": 0.12,
+  "grade": {
+   "contrast": 0.36,
+   "pivot": 0.69,
+   "umber": 0.6,
+   "shadow": [0.003, 0.006],
+   "light": [0, 0.002],
+   "saturation": 0.95,
+   "sea_sky": 1.35,
+   "depth": 0.15
+  },
+  "sky_light": 0.6,
+  "sun_turn": -38,
+  "lamp_day": 0.9,
+  "ground_drop": 0.3
  },
  "presets": {
   "narrows_dawn": {
@@ -139,25 +157,25 @@
   },
   "narrows_morning": {
    "moment": 2,
-   "light_color": "#FFBE72",
-   "energy": 2.8,
+   "light_color": "#FFC27C",
+   "energy": 3.0,
    "rot_x": -27,
    "rot_y": 45,
-   "ambient_color": "#7C7CC8",
-   "ambient_energy": 0.5,
-   "fog_color": "#86BCC6",
-   "fog_density": 0.0009
+   "ambient_color": "#B0A9AC",
+   "ambient_energy": 1.4,
+   "fog_color": "#8CC4D8",
+   "fog_density": 0.0007
   },
   "narrows_noon": {
    "moment": 3,
-   "light_color": "#FFD294",
-   "energy": 2.6,
+   "light_color": "#FFCB86",
+   "energy": 3.0,
    "rot_x": -60,
    "rot_y": 5,
-   "ambient_color": "#857FC8",
-   "ambient_energy": 0.55,
-   "fog_color": "#7FB8C0",
-   "fog_density": 0.0009
+   "ambient_color": "#B0A9AC",
+   "ambient_energy": 1.4,
+   "fog_color": "#8CC4D8",
+   "fog_density": 0.0007
   },
   "narrows_dusk": {
    "moment": 4,
@@ -165,7 +183,7 @@
    "energy": 1.4,
    "rot_x": -10,
    "rot_y": 280,
-   "ambient_color": "#8478B4",
+   "ambient_color": "#9C88A4",
    "ambient_energy": 0.68,
    "fog_color": "#D8AFA4",
    "fog_density": 0.0008
@@ -177,7 +195,7 @@
    "rot_x": -35,
    "rot_y": 200,
    "ambient_color": "#44689C",
-   "ambient_energy": 0.82,
+   "ambient_energy": 0.95,
    "fog_color": "#3A5C86",
    "fog_density": 0.0008
   }

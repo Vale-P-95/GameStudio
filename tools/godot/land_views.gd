@@ -34,8 +34,17 @@ func _ready() -> void:
 	camera.far = 4000.0
 	add_child(camera)
 	camera.current = true
-	_day_preset = LANDS[args[0]][1]
-	_world = (load(LANDS[args[0]][0]) as PackedScene).instantiate()
+	await _build_land(args[0])
+	for view_name in wanted:
+		await _shoot(camera, views[view_name], "%s/%s.png" % [args[1], view_name])
+	# The teardown of the level takes minutes on a software renderer: leave at once.
+	OS.kill(OS.get_process_id())
+
+
+## Builds the land without Wren and leaves it ready for its pictures.
+func _build_land(land: String) -> void:
+	_day_preset = LANDS[land][1]
+	_world = (load(LANDS[land][0]) as PackedScene).instantiate()
 	_world.with_player = false
 	_world.show_poi_labels = false
 	add_child(_world)
@@ -48,10 +57,6 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
-	for view_name in wanted:
-		await _shoot(camera, views[view_name], "%s/%s.png" % [args[1], view_name])
-	# The teardown of the level takes minutes on a software renderer: leave at once.
-	OS.kill(OS.get_process_id())
 
 
 func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:

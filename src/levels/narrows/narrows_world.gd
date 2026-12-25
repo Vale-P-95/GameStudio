@@ -58,8 +58,8 @@ const ROCK_LOOK := {
 	"shadow_tint": Color(0.42, 0.43, 0.88),
 }
 const SEA_LOOK := {
-	"deep_color": Color("#0C5A72"),
-	"shallow_color": Color("#5CD0C4"),
+	"deep_color": Color("#08506E"),
+	"shallow_color": Color("#38BDB8"),
 	"foam_color": Color("#F4FBF4"),
 	"depth_fade": 4.2,
 	"alpha_shallow": 0.5,
@@ -70,8 +70,8 @@ const SEA_LOOK := {
 	"glitter": 1.0,
 	"wave_scale": 0.07,
 	"wave_strength": 0.85,
-	"fresnel_strength": 0.24,
-	"fresnel_color": Color("#4E9CC0"),
+	"fresnel_strength": 0.3,
+	"fresnel_color": Color("#3A86BE"),
 	"reflection_strength": 0.35,
 }
 ## Ground the tide flats are searched over (x, z, width, depth in metres).
