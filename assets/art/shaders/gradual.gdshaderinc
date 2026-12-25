@@ -17,6 +17,8 @@ const float GRADUAL_WIDTH = 0.06;
 // Pixels under which a stem is not drawn thinner, and how much it may widen for it.
 const float GRADUAL_PIXELS = 1.15;
 const float GRADUAL_WIDEST = 2.5;
+// The same for a blade seen from its side: it grows mostly in depth, where nobody sees it.
+const float GRADUAL_WIDEST_ASIDE = 5.0;
 
 // How far a plant is for its levels of detail (m).
 float gradual_away(float kind, mat4 model, vec3 from, vec3 eye) {
@@ -62,10 +64,16 @@ vec3 gradual(vec3 vertex, vec4 inward, vec2 span, mat4 model, vec3 eye, float le
 	}
 	float wide = 1.0;
 	if (lines > 0.0) {
-		float across = 2.0 * length(mat3(model) * inward.xyz);
-		float pixel = 2.0 * distance((model * vec4(vertex, 1.0)).xyz, eye) / (abs(lens) * lines);
-		if (across > 1e-5) {
-			wide = clamp(GRADUAL_PIXELS * pixel / across, 1.0, GRADUAL_WIDEST);
+		vec3 way = mat3(model) * inward.xyz;
+		vec3 sight = (model * vec4(vertex, 1.0)).xyz - eye;
+		float away = length(sight);
+		float across = 2.0 * length(way);
+		if (across > 1e-5 && away > 1e-3) {
+			// What the eye sees of the width: a blade turned to its side shows less of it.
+			float seen = 2.0 * length(way - sight * (dot(way, sight) / (away * away)));
+			float widest = mix(GRADUAL_WIDEST_ASIDE, GRADUAL_WIDEST, seen / across);
+			float pixel = 2.0 * away / (abs(lens) * lines);
+			wide = clamp(GRADUAL_PIXELS * pixel / max(seen, 1e-5), 1.0, widest);
 		}
 	}
 	return vertex + inward.xyz * (1.0 - share * wide);

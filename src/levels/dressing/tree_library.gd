@@ -129,7 +129,36 @@ const FLORA_ATLASES: Array[String] = [
 	"scrivenhold_flora",
 ]
 
+## Levels (1, 2) not to take from the model, which has spoiled them (another colour, no flowers,
+## another outline), but to make out of the one before with as many triangles (ThinMesh.matched).
+const REBUILD: Dictionary[String, Array] = {
+	"tree_glasswort_a": [1, 2],
+	"tree_thrift_a": [1, 2],
+	"tree_persimmon_a": [1, 2],
+	"tree_geranium_a": [1, 2],
+	"tree_marigold_a": [1, 2],
+	"tree_hydrangea_a": [1, 2],
+	"tree_starwort_a": [1, 2],
+	"tree_lotus_a": [1, 2],
+	"tree_lichen_coral_a": [1, 2],
+	"tree_iris_a": [1, 2],
+	"tree_wisteria_a": [1, 2],
+	"tree_spiderlily_a": [1, 2],
+	"tree_bellflower_a": [1, 2],
+	"tree_avens_a": [1, 2],
+	"tree_vine_heartleaf_a": [1, 2],
+	"tree_rotlog_coral_a": [1, 2],
+}
+## Pictures of the atlas that the spoiled level 2 of a model has well done: cells of
+## ThinMesh.PICTURES.
+const GOOD_PICTURES: Dictionary[String, Array] = {
+	"tree_thrift_a": [Vector2i(2, 7), Vector2i(3, 7)],  # The flowers.
+	"tree_spiderlily_a": [Vector2i(3, 7), Vector2i(8, 3)],  # Leaves and stems.
+	"tree_bellflower_a": [Vector2i(8, 3)],  # The stems.
+}
+
 static var _meshes: Dictionary[String, Mesh] = {}
+static var _rebuilt: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
 static var _barks: Dictionary = {}
 
@@ -151,7 +180,7 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 		return _meshes[key]
 	var levels: Array[Mesh] = []
 	for level in range(finest, LEVELS):
-		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
+		var source := _level(model, level)
 		if source == null:
 			return null
 		levels.append(source)
@@ -175,8 +204,20 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 
 ## Triangles of one level of a mesh made by `mesh`; level 0 is the finest.
 static func triangles(model: String, level: int) -> int:
-	var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
+	var source := _level(model, level)
 	return source.get_faces().size() / 3 if source != null else 0
+
+
+## One level of a model, its own or the one that stands in for it (REBUILD).
+static func _level(model: String, level: int) -> Mesh:
+	var own := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
+	if own == null or level not in REBUILD.get(model, []):
+		return own
+	var key := "%s|%d" % [model, level]
+	if not _rebuilt.has(key):
+		var good: Array = GOOD_PICTURES.get(model, []) if level == 2 else []
+		_rebuilt[key] = ThinMesh.matched(_level(model, level - 1), own, level, good)
+	return _rebuilt[key]
 
 
 ## Shared material of a part of the trees that use `atlas`: "leaves", "bark", or "cut" (sawn faces

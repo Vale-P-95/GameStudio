@@ -51,7 +51,7 @@
   "floe_driftwood": {"kit": "floe_driftwood", "lean": true, "shape": "", "size": [7.3, 2.9, 3.7], "collide": "kit", "visible_to": 240, "shadow": true, "steps": [22, 60], "far_shadow": false},
   "floe_stump_a": {"kit": "floe_stump_a", "lean": true, "shape": "", "size": [4.2, 1.4, 4.1], "collide": "kit", "visible_to": 180, "shadow": true, "steps": [18, 45], "far_shadow": false},
   "floe_stump_b": {"kit": "floe_stump_b", "lean": true, "shape": "", "size": [4.0, 1.3, 4.3], "collide": "kit", "visible_to": 180, "shadow": true, "steps": [18, 45], "far_shadow": false},
-  "floe_krummholz_a": {"kit": "floe_krummholz_a", "rebuild": [1], "lean": true, "shape": "", "size": [4.2, 1.2, 4.1], "collide": "kit", "visible_to": 170, "shadow": true, "steps": [16, 42], "far_shadow": false},
+  "floe_krummholz_a": {"kit": "floe_krummholz_a", "lean": true, "shape": "", "size": [4.2, 1.2, 4.1], "collide": "kit", "visible_to": 170, "shadow": true, "steps": [16, 42], "far_shadow": false},
   "floe_krummholz_b": {"kit": "floe_krummholz_b", "lean": true, "shape": "", "size": [6.0, 1.5, 2.8], "collide": "kit", "visible_to": 170, "shadow": true, "steps": [16, 42], "far_shadow": false},
   "floe_frost_flowers": {"kit": "floe_frost_flowers", "rebuild": [1, 2], "lean": true, "shape": "", "size": [1.0, 0.8, 1.0], "collide": "none", "visible_to": 80, "shadow": false, "steps": [14, 34], "far_shadow": false},
   "floe_shrub_blue": {"kit": "floe_shrub_blue", "lean": true, "shape": "", "size": [1.3, 0.8, 1.5], "collide": "none", "visible_to": 100, "shadow": true, "steps": [14, 34], "far_shadow": false},
