@@ -1,0 +1,8 @@
+{"land": "hollow_plains", "layers": [
+  {"albedo_height": "assets/art/environments/ground/hollow_plains/straw_albedo_height.webp", "normal_rough": "assets/art/environments/ground/hollow_plains/straw_normal_rough.webp", "tile_m": 4.0, "depth_m": 0.05, "swell": 0.6, "joints": 0},
+  {"albedo_height": "assets/art/environments/ground/hollow_plains/dirt_albedo_height.webp", "normal_rough": "assets/art/environments/ground/hollow_plains/dirt_normal_rough.webp", "tile_m": 5.0, "depth_m": 0.04, "swell": 1, "joints": 0},
+  {"albedo_height": "assets/art/environments/ground/hollow_plains/gravel_albedo_height.webp", "normal_rough": "assets/art/environments/ground/hollow_plains/gravel_normal_rough.webp", "tile_m": 2.4, "depth_m": 0.07, "swell": 1, "joints": 0},
+  {"albedo_height": "assets/art/environments/ground/hollow_plains/furrows_albedo_height.webp", "normal_rough": "assets/art/environments/ground/hollow_plains/furrows_normal_rough.webp", "tile_m": 7.14, "depth_m": 0.12, "swell": 0, "joints": 0},
+  {"albedo_height": "assets/art/environments/ground/hollow_plains/hp_paving_albedo_height.webp", "normal_rough": "assets/art/environments/ground/hollow_plains/hp_paving_normal_rough.webp", "tile_m": 1.82, "depth_m": 0.055, "swell": 0, "joints": 1},
+  {"albedo_height": "assets/art/environments/ground/hollow_plains/clay_albedo_height.webp", "normal_rough": "assets/art/environments/ground/hollow_plains/clay_normal_rough.webp", "tile_m": 2.6, "depth_m": 0.07, "swell": 1, "joints": 0}
+]}

@@ -16,8 +16,8 @@ POOL_Y, SHELF_Y, TOP_Y, BRIDGE_Y = 40.0, 47.8, 66.0, 53.2
 STEP_RISE, STEP_RUN = 1.2, 3.6              # mountain_path_steps
 STAIR_RISE, STAIR_RUN = 3.25, 7.8           # mountain_stairs
 
-LOWER_FALL = dict(u=-2.0, lip=30.0, top=SHELF_Y, foot=POOL_Y, width=5.4)
-UPPER_FALL = dict(u=-2.0, lip=52.0, top=TOP_Y - 0.5, foot=SHELF_Y, width=4.6)
+LOWER_FALL = dict(u=-2.0, lip=30.0, top=SHELF_Y, foot=POOL_Y, width=5.4, throw=2.2)
+UPPER_FALL = dict(u=-2.0, lip=52.0, top=TOP_Y - 0.5, foot=SHELF_Y, width=4.6, throw=3.0)
 POOL = dict(c=(-2.0, 14.5), a=12.5, b=13.5)
 BRIDGE_SIZE = 1.35                          # il ponte vermiglio domina la gola: 19 m, come nella tavola
 BRIDGE = ((-11.45, 38.0), (7.45, 38.0))

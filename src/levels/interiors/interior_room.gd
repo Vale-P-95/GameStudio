@@ -18,6 +18,8 @@ const OUTSIDE := &"outside"
 ## Physics layers "world" and "interactable" (project settings).
 const WORLD_LAYER := 1
 const PROP_LAYER := 32
+## Stops only the camera, never a body.
+const CAMERA_LAYER := 128
 ## Hanging lamps draw on this layer: the light born at their flames skips them, so it neither burns
 ## a white spot under the wheel nor throws its shadow all over the room.
 const LAMP_RENDER_LAYER := 1 << 9
@@ -32,6 +34,20 @@ const CUTAWAY := {
 	"corner": ["WallFront", "WallRight", "Ceiling", "Lamps"],
 }
 
+## Rooms paved with stone or tiles: a part of the id is enough.
+const STONE_FLOORS: Array[String] = [
+	"cellar",
+	"undercroft",
+	"smithy",
+	"bell_base",
+	"ev_gate_room",
+	"windmill_base",
+	"ev_water_mill",
+	"ev_tea_shop",
+	"paper_shop",
+]
+## Share of the highlight a lamp leaves: more than this and waxed boards look wet.
+const LAMP_SHINE := 0.35
 ## Room built on _ready(). Leave empty to call build() by hand.
 @export var room_id: StringName
 ## Adds the soft interior WorldEnvironment and fill light. Turn off when the level has its own.
@@ -171,6 +187,7 @@ func build(id: StringName, data: Dictionary) -> bool:
 		body.name = "Collision"
 		body.set_meta(&"floor", floor_of_room(id))
 		add_child(body)
+	_add_camera_walls()
 	_add_ramps(room.get("ramps", []), floor_of_room(id))
 	var look: Dictionary = data.get("look", {})
 	for fire: Dictionary in room.get("fires", []):
@@ -189,6 +206,27 @@ func build(id: StringName, data: Dictionary) -> bool:
 	return true
 
 
+## The walls and the ceiling as they are drawn, for the camera alone. The bodies meet simple boxes,
+## so that nothing catches Wren: the beams and the stones that stick out of them hid her.
+func _add_camera_walls() -> void:
+	var body := StaticBody3D.new()
+	body.name = "CameraWalls"
+	body.collision_layer = CAMERA_LAYER
+	body.collision_mask = 0
+	add_child(body)
+	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+		if not (mesh.name.begins_with("Wall") or mesh.name.begins_with("Ceiling")):
+			continue
+		var shape := CollisionShape3D.new()
+		shape.shape = mesh.mesh.create_trimesh_shape()
+		body.add_child(shape)
+		shape.transform = mesh.transform
+		var above := mesh.get_parent() as Node3D
+		while above != self:
+			shape.transform = above.transform * shape.transform
+			above = above.get_parent() as Node3D
+
+
 ## True for the exits to the street: &"outside", or &"outside_<name>" for a second street door.
 static func is_way_out(to: StringName) -> bool:
 	return String(to).begins_with(String(OUTSIDE))
@@ -196,7 +234,7 @@ static func is_way_out(to: StringName) -> bool:
 
 ## Cellars and workshops with a fire are paved; the other rooms have boards.
 static func floor_of_room(id: StringName) -> String:
-	for word: String in ["cellar", "undercroft", "smithy", "bell_base", "gate_room"]:
+	for word: String in STONE_FLOORS:
 		if String(id).contains(word):
 			return "stone"
 	return "wood"
@@ -253,6 +291,7 @@ func _add_lights(lights: Array, look: Dictionary) -> void:
 		light.light_energy = float(entry["energy"]) * float(look.get("light_gain", 1.0))
 		light.omni_range = float(entry["range"]) * float(look.get("range_gain", 1.0))
 		light.omni_attenuation = 1.35
+		light.light_specular = LAMP_SHINE
 		light.shadow_enabled = i < shadow_lights
 		light.shadow_blur = 1.8
 		light.shadow_bias = 0.05

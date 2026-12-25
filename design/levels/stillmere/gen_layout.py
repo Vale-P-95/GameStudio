@@ -26,6 +26,8 @@ import random
 import numpy as np
 from PIL import Image
 
+import extra_still
+
 # ----------------------------------------------------------------- costanti
 N = 1536                     # campioni per lato = metri (vertex_spacing 1.0)
 HALF = N // 2                # 768
@@ -109,7 +111,7 @@ POIS = [
     poi("S08f", "Kappa Inkwell", "The Ford", "S", "inkwell", 46, 304, 7, lore=["Black spring in the Slow"], note="Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio"),
     poi("S10i", "Tarantasio Inkwell", "The Sink", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
     poi("F01", "Keep of Wyrmcrest", "Wyrmcrest Crag", "F", "reserved", 430, -440, 40, ["M-03", "M-04"], note="Rocca di Lady Ilda: nello slice solo sagoma lontana"),
-    poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie corretto, di notte"),
+    poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie, di notte: lingua di fango e polla profonda"),
     poi("F04", "Still Pool", "West Bog", "F", "reserved", -515, -40, 30, ["S-AQ1"], note="Rusalka"),
     poi("F05", "Open Lake (cuero)", "The Sink", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
     poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 7)"),
@@ -414,7 +416,7 @@ def land_village(add):
                                 (-257, 118), (-266, 100), (-190, 108), (-240, 50)]):
         add("marsh_fish_traps", float(x), ground_y(x, z), float(z), float(i * 71 % 360))
     for x, z, yaw in [(-190, 92, 25), (-188, 64, 100), (-203, 99, -60)]:
-        add("marsh_reed_boat", float(x), ground_y(x, z), float(z), float(yaw))
+        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw))
     for i, (x, z) in enumerate([(-227, 147), (-247, 141), (-242, 148), (-186, 122), (-188, 42),
                                 (-236, 40), (-286, 56), (-280, 64), (-292, 140), (-286, 148),
                                 (-214, 30), (-170, 122), (-188, 99), (-285, 80), (-287, 118)]):
@@ -983,6 +985,7 @@ def floor_relief(X, Z, h):
         road = np.minimum(road, dist_to_polyline(X, Z, p["pts"]))
     mask *= calm(dist_to_polyline(X, Z, STREAM), 9, 17)
     mask *= calm(dist_to_polyline(X, Z, FORD_ROUTE), 3, 10)
+    mask *= calm(dist_to_polyline(X, Z, KELPIE_TONGUE), 5, 14)
     for x, z, r in placed_spots():
         i0, i1 = max(int(z - r - 9) + HALF, 0), min(int(z + r + 10) + HALF, N)
         j0, j1 = max(int(x - r - 9) + HALF, 0), min(int(x + r + 10) + HALF, N)
@@ -990,7 +993,7 @@ def floor_relief(X, Z, h):
         mask[i0:i1, j0:j1] *= calm(d, r, r + 8)
     # villaggio, arene e banco del santuario
     for cx, cz, rx, rz in [(-235, 80, 58, 52), (-425, -178, HODAG["rx"] + 6, HODAG["rz"] + 6),
-                           (20, 350, 34, 34), (SHRINE[0], 150, 34, 52)]:
+                           (20, 350, 34, 34), (248, -240, 44, 44), (SHRINE[0], 150, 34, 52)]:
         mask *= calm(np.hypot((X - cx) / rx, (Z - cz) / rz), 1.0, 1.3)
     dry = smoothstep(0.25, 0.75, h).astype(np.float32)
 
@@ -1031,6 +1034,29 @@ def dist_to_polyline(X, Z, pts):
         t = np.clip(((X - x0) * dx + (Z - z0) * dz) / L2, 0, 1)
         d = np.minimum(d, np.hypot(X - (x0 + t * dx), Z - (z0 + t * dz)))
     return d
+
+# Whisper Reeds (kelpie): a tongue of mud from the north shore to the edge of a deep black pool,
+# with tussocks around it, so the shallows are not one flat floor.
+KELPIE_POOL = dict(c=(232.0, -224.0), r=17.0, bed=-2.6)
+KELPIE_TONGUE = [(292, -283), (276, -270), (266, -258), (254, -250), (247, -241)]
+
+
+def whisper_reeds(X, Z, h):
+    wobble, grain = fbm(SEED + 41, 14, 3), fbm(SEED + 43, 5, 2)
+    near = smoothstep(62, 44, np.hypot(X - 248, Z + 240))
+    # tussocks and channels in the shallows around the arena
+    lumps = smoothstep(0.08, 0.55, wobble) * 0.55 - smoothstep(0.1, 0.6, -wobble) * 0.28
+    h = h + near * (lumps + 0.07 * grain)
+    # the tongue of mud, humped and uneven
+    dt = dist_to_polyline(X, Z, KELPIE_TONGUE) + 1.6 * wobble
+    w = smoothstep(7.5, 2.0, dt)
+    h = h * (1 - w) + np.maximum(h, 0.2 + 0.09 * wobble + 0.05 * grain) * w
+    # the pool: an irregular bowl with a steep lip
+    cx, cz = KELPIE_POOL["c"]
+    d = np.hypot(X - cx, Z - cz) * (1 + 0.16 * wobble) / KELPIE_POOL["r"]
+    w = smoothstep(1.05, 0.55, d)
+    return h * (1 - w) + (KELPIE_POOL["bed"] + 0.15 * grain) * w
+
 
 def build_height():
     ax = np.arange(N, dtype=np.float32) - HALF
@@ -1136,6 +1162,7 @@ def build_height():
     h = add_levels(X, Z, h)
     h = shrine_levels(X, Z, h)
     h = floor_relief(X, Z, h)
+    h = whisper_reeds(X, Z, h)
     # cresta di bordo che chiude il mondo
     edge = np.maximum(np.abs(X), np.abs(Z))
     rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)
@@ -1486,7 +1513,9 @@ def main():
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + (spots_ := places(h, built + crafts)) + scenery_pieces(h, built + crafts + spots_) + road_verge(h, built + crafts + spots_)), f, indent=1)
+        pieces = (built := level_pieces()) + (crafts := village_crafts(h, built)) + (spots_ := places(h, built + crafts)) + scenery_pieces(h, built + crafts + spots_) + road_verge(h, built + crafts + spots_)
+        extra_still.apply(pieces, lambda x, z: sample_height(h, x, z), doors)
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=pieces), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)

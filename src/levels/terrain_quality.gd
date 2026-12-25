@@ -7,9 +7,10 @@ extends RefCounted
 const DETILE_ROTATION := 0.25
 const DETILE_SHIFT := 0.25
 ## Banks and terrace steps take the texture from the side, or it would smear. The plugin starts
-## at 45 degrees of the smoothed normal, too late for a step one metre wide.
+## at 45 degrees of the smoothed normal, too late for a step one metre wide: `side_view` sets it,
+## as the upward part of the normal. On a long gentle slope a lower value stretches less.
 const PLUGIN_SIDE_VIEW := "i_normal.y <= 0.7071067811865475"
-const SIDE_VIEW := "i_normal.y <= 0.84"
+const SIDE_VIEW := "i_normal.y <= side_view"
 const DETAIL_METRES := 2.5
 const DETAIL_STRENGTH := 0.55
 const DETAIL_FADE := Vector2(4.0, 22.0)
@@ -266,6 +267,7 @@ static func _detail(terrain: Terrain3D, detail_png: String) -> void:
 			"varying vec3 v_vertex;",
 			"""varying vec3 v_vertex;
 uniform sampler2D detail_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float side_view = 0.84;
 uniform float detail_metres = 2.5;
 uniform float detail_strength = 0.5;
 uniform vec2 detail_fade = vec2(4.0, 22.0);"""
@@ -358,6 +360,7 @@ static func paint_storybook(
 	mat.set_shader_param("meadow_color", Color(spec["meadow_color"]))
 	var band: Array = spec["meadow_from_to"]
 	mat.set_shader_param("meadow_band", Vector2(float(band[0]), float(band[1])))
+	mat.set_shader_param("side_view", float(spec.get("side_view", 0.84)))
 	mat.set_shader_param("meadow_strength", float(spec.get("meadow_strength", 0.7)))
 	mat.set_shader_param("relief", float(spec.get("relief", 0.0)))
 	if spec.has("wall"):

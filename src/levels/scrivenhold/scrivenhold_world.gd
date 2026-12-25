@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/scrivenhold/data/"
 const OBJECTS_PATH := DATA_DIR + "scrivenhold_objects.json"
+const PEOPLE_PATH := DATA_DIR + "scrivenhold_people.json"
 const ASSET_DIR := "res://assets/art/3d/environments/scrivenhold/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_GRAVEL := 2
@@ -17,15 +18,9 @@ const PAVED_LAYERS := {"cobble": LAYER_COBBLE, "paving": LAYER_PAVING}
 ## Half width of the painted band and of its soft border, by path kind (m). The streets are
 ## paved already by the `paved` areas.
 const PAINTED_PATHS := {"road": [2.0, 1.8], "trail": [0.8, 1.1]}
-const GROUND_UV_SCALE := 0.16
-const STONE_UV_SCALE := 0.34
 const GROUND_NORMAL_DEPTH := 1.0
-const TINTS: Dictionary[int, Color] = {
-	0: Color(0.86, 0.84, 0.62),
-	LAYER_GRAVEL: Color(0.90, 0.86, 0.78),
-	LAYER_COBBLE: Color(0.40, 0.46, 0.60),
-	LAYER_PAVING: Color(0.50, 0.49, 0.52),
-}
+## The grain of the hills close to the camera, kept faint: on cut stone it reads as orange peel.
+const GRAIN_STRENGTH := 0.15
 ## Ink-blue water between stone banks, still enough to mirror the lamps.
 const CANAL_LOOK := {
 	"deep_color": Color("#101A48"),
@@ -54,8 +49,6 @@ const CANAL_BED_DROP := 2.2
 const CANAL_QUAY_RISE := 1.27
 ## Pieces of the street that keep the rain: they mirror the lamps.
 const WET_PIECES: Array[String] = [
-	"hold_cobbles_400",
-	"hold_cobbles_400_b",
 	"hold_kerb_400",
 	"hold_paving_grey",
 	"hold_flags_400",
@@ -68,11 +61,30 @@ const WET_PIECES: Array[String] = [
 ## The light stone of the kit under the blue evening of the avenue.
 const WET_TINT := Color(0.74, 0.80, 0.95)
 const WETNESS := 0.85
-## The market is dry and in full sun: its pale slabs lean to grey, or they burn out.
-const MARKET_PIECES: Array[String] = ["hold_paving_a", "hold_paving_b"]
-const MARKET_TINT := Color(0.74, 0.72, 0.76)
+## The avenue is laid with the setts of the plate: the ones of the ground layer, so they cost no
+## video memory, with their relief. They take the place of the old modelled slabs, piece by piece.
+const SETTS := "hold_cobbles_400"
+const SETTS_SHADER := preload("res://assets/art/shaders/library3d.gdshader")
+const SETTS_TOP := 0.06
+const SETTS_DEPTH := 0.03
+const SETTS_TINT := Color(0.90, 0.92, 0.84)
+## Setts of the avenue after the rain, by night; the sun dries them.
+const SETTS_WET := 0.6
+## Outside the walls the pavement lasts where carts and feet kept the meadow off it: whole beside
+## the road through the gate, eaten by grass farther away (m from the middle of the road).
+const GATE_ROAD := 1.5
+const GATE_WHOLE := 4.0
+const GATE_GONE := 15.0
+## South of this line lies the ground outside the walls, and here the setts give way to the gravel.
+const WALL_FOOT := 95.6
+const APRON_END := 110.0
+const APRON_FADE := 5.0
+## Setts that still show through the grass at the foot of the wall.
+const OVERGROWN := 0.34
 ## Glow of the glass of the street lamps.
 const LAMP_GLASS := 6.0
+## Relief of the pale limestone: at full strength its brush strokes read as rust in the low sun.
+const LIMESTONE_RELIEF := 0.35
 const DRESSED := "scrivenhold_stone"
 
 var objects: ObjectPlacer
@@ -104,6 +116,7 @@ func _init() -> void:
 	start_preset = "hold_dusk"
 	kit_grime = 0.85
 	kit_atlas = "scrivenhold"
+	ground_plate = "scrivenhold"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_GRAVEL
@@ -111,7 +124,8 @@ func _init() -> void:
 
 
 ## Meadow outside the walls and in the clock garden, slate on steep ground, gravel on the road,
-## cobbles of the avenue, warm paving of the market.
+## slate setts of the city, flags of the market. Painted from the plate of the rocks and terrains
+## (tools/art/scrivenhold_masonry.py), which also gives their size.
 func _terrain_layers() -> Array:
 	return [
 		["terrace", Color("#7F9A4E")],
@@ -126,10 +140,19 @@ func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := super._make_terrain_assets()
 	for i in assets.get_texture_count():
 		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
-		asset.uv_scale = STONE_UV_SCALE if i >= LAYER_COBBLE else GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
-		asset.albedo_color = TINTS.get(i, Color.WHITE)
 	return assets
+
+
+## The anti-repetition of the lands turns and shifts a texture from one cell to the next: right for
+## earth and grass, but it breaks the courses of a pavement in the middle of a stone.
+func _build_terrain() -> void:
+	super._build_terrain()
+	for i: int in [LAYER_COBBLE, LAYER_PAVING]:
+		var paving := terrain.assets.get_texture_asset(i)
+		paving.detiling_rotation = 0.0
+		paving.detiling_shift = 0.0
+	terrain.material.set_shader_param("detail_strength", GRAIN_STRENGTH)
 
 
 func _paint_ground() -> void:
@@ -139,6 +162,32 @@ func _paint_ground() -> void:
 		var high := Vector2(area[2], area[3])
 		var corners := [[low.x, low.y], [high.x, low.y], [high.x, high.y], [low.x, high.y]]
 		ground.paint_area(corners, PAVED_LAYERS[area[4]])
+	_wear_the_apron()
+
+
+## The pavement in front of the gate has no straight edge: the grass grows back between the setts
+## where nobody walks, and the gravel of the road is trodden into its last courses.
+func _wear_the_apron() -> void:
+	var data := terrain.data
+	for area: Array in layout.data["paved"]:
+		if float(area[3]) <= WALL_FOOT or PAVED_LAYERS[area[4]] != LAYER_COBBLE:
+			continue
+		for x in range(ceili(area[0]), floori(area[2]) + 1):
+			for z in range(ceili(WALL_FOOT), floori(area[3]) + 1):
+				var spot := Vector3(x, 0.0, z)
+				var worn := ground.wear.get_noise_2d(x * 1.7, z * 1.7)
+				var away := absf(x - GATE_ROAD) + worn * 6.0
+				var kept := 1.0 - smoothstep(GATE_WHOLE, GATE_GONE, away)
+				# Its far end, all but the lane of the wheels, thins out too.
+				var to_end := APRON_END - z + worn * 4.0
+				kept *= smoothstep(-0.5, APRON_FADE, to_end)
+				kept = maxf(
+					kept, OVERGROWN * smoothstep(-0.1, 0.5, worn) * smoothstep(0.0, 3.0, to_end)
+				)
+				if absf(x - GATE_ROAD) < PAINTED_PATHS["road"][0] + 1.0 + worn:
+					_wear_the_lane(spot, kept)
+				else:
+					data.set_control_blend(spot, kept)
 
 
 func _build_level_content() -> void:
@@ -151,8 +200,10 @@ func _build_level_content() -> void:
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	_dress_the_stone()
+	_lay_the_setts()
 	_build_occluders()
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	WetStreet.build(self, layout.data)
 	LevelDecks.build(self, layout.data["decks"])
 	_build_canal()
@@ -167,14 +218,71 @@ func _build_level_content() -> void:
 	add_child(voices)
 
 
-## The materials of the city: wet stone on the avenue, since it has just rained, greyer slabs in
-## the market, brighter glass in the street lamps.
+## The paper makers of the canal court: the only house of the city with a furnished inside so far.
+func _furnished_houses() -> Array[Node3D]:
+	var houses: Array[Node3D] = []
+	for house in objects.buildings():
+		for door: Dictionary in house.get_meta(&"doors"):
+			if door.has("room") and not house in houses:
+				houses.append(house)
+	return houses
+
+
+## The materials of the city: wet stone on the avenue, since it has just rained, and brighter
+## glass in the street lamps.
 func _dress_the_stone() -> void:
 	for piece in WET_PIECES:
 		_retouch(piece, WET_TINT, "wet", WETNESS)
-	for piece in MARKET_PIECES:
-		_retouch(piece, MARKET_TINT, "wet", 0.0)
+	for inked: bool in [false, true]:
+		KitSurface.limestone(inked).normal_scale = LIMESTONE_RELIEF
 	_retouch("hold_street_lamp", Color.WHITE, "glow_energy", LAMP_GLASS)
+
+
+## Under the wheels setts turn into gravel, never into grass: the stronger of the two is the
+## overlay, and it always holds more than a meadow would grow on.
+func _wear_the_lane(spot: Vector3, kept: float) -> void:
+	var stone := kept >= 0.5
+	terrain.data.set_control_base_id(spot, LAYER_GRAVEL if stone else LAYER_COBBLE)
+	terrain.data.set_control_overlay_id(spot, LAYER_COBBLE if stone else LAYER_GRAVEL)
+	terrain.data.set_control_blend(
+		spot, maxf(kept if stone else 1.0 - kept, LandGround.GRASS_PAINT_LIMIT)
+	)
+
+
+## One flat sheet for every slab of the avenue, at every distance: the relief is in the material,
+## which follows the world, so the courses run on from one sheet to the next.
+func _lay_the_setts() -> void:
+	var setts := ShaderMaterial.new()
+	setts.shader = SETTS_SHADER
+	for pair: Array in [["albedo_height", "albedo"], ["normal_rough", "normal"]]:
+		setts.set_shader_parameter(
+			pair[0], load(GroundPlates.path(ground_plate, "cobble", pair[1]))
+		)
+	# As the terrain, which halves the scale of its layers.
+	setts.set_shader_parameter("tile_m", GroundPlates.metres(ground_plate)["cobble"] * 2.0)
+	setts.set_shader_parameter("depth_m", SETTS_DEPTH)
+	setts.set_shader_parameter("tint", SETTS_TINT)
+	# Reading another part of the tile from afar would lay the courses over one another.
+	setts.set_shader_parameter("far_break", 0.0)
+	var sheet := PlaneMesh.new()
+	sheet.size = Vector2.ONE * 4.0
+	sheet.center_offset.y = SETTS_TOP
+	sheet.material = setts
+	for group in objects.find_children(SETTS + "*", "MultiMeshInstance3D", true, false):
+		(group as MultiMeshInstance3D).multimesh.mesh = sheet
+	var clock := Timer.new()
+	clock.name = "SettsDrying"
+	clock.wait_time = WetStreet.UPDATE_EVERY
+	clock.autostart = true
+	clock.timeout.connect(_dry_the_setts.bind(setts))
+	add_child(clock)
+
+
+func _dry_the_setts(setts: ShaderMaterial) -> void:
+	var day := get_node_or_null("DayNightCycle") as DayNightCycle
+	if day != null:
+		var sunny := 1.0 - WetStreet.streak_share(day.time_of_day)
+		setts.set_shader_parameter("wet", SETTS_WET * (1.0 - sunny))
 
 
 ## Gives the solid surfaces of a piece their own copy of the kit material.

@@ -184,6 +184,9 @@ Sponda e cortile ovest sono rifatti sulle tavole approvate da Valerio il 25/12, 
 | Rampa A | Abitanti: ballatoio delle torri d'angolo, poi porta del mastio | Base a est | Otto pilastri fuori, otto colonnine attorno al vuoto | |
 | Rampa B | Guardie: cammino di ronda, poi vedetta sotto la lanterna | Base a ovest | Come sopra | |
 | Ballatoi | Uniscono le due torri d'angolo, a due piani | Ponticelli dalla torre | Pilastrini di pietra, travi nel muro | |
+| Archi fioriti sotto la porta del mastio | Tengono la rupe e reggono il pianerottolo del mastio; il giardiniere cura le vasche e tiene gli attrezzi dietro la porticina del primo arco | Dal cortile; le vasche alte dal pianerottolo | Pilastri, due ordini di archi di pietra, muro contro la rupe | Gronda del mastio, pluviale di rame, vasca in cima, airone, vasca a terra dove si riempiono gli annaffiatoi, grata |
+| Mensole curve e intagli della casa della gru | Portano lo sporto della casa sul muro di sponda; reggette chiodate serrano i nodi | | Beccatelli di pietra nel muro | Al muro di sponda |
+| Sporto col vetro | Il capomastro vede il carico e chiama chi cammina nelle ruote | Dal solaio sopra le ruote | Due mensoline intagliate | Alla trave del timpano |
 | Aironi, fontana, orto | Acqua per l'orto e per il cortile | | Staffe sulla grondaia | Falda e cisterna, grondaia, aironi, canaletta, fontana, troppopieno, grata nel muro, scarico nel lago |
 
 Misure su Wren (1,70 m): rampe larghe 1,9 m con 2,4 m di altezza libera e pendenza di 23 gradi a metà passo; ponticelli 1,75 m; scale del porto 1,8 m; luce delle ruote 1,9 m. I percorsi sono stati provati con una capsula di 0,35 m di raggio che cammina sulle collisioni.

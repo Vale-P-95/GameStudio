@@ -181,12 +181,16 @@ void fragment() {
 		vec2 face = facing_up > 0.5 ? ground_at.xz : vec2(ground_at.x + ground_at.z, ground_at.y);
 		float broad = noise(face * 1.6);
 		float fine = noise(face * 11.0);
+		// the snow modelled on the pieces is painted on the cream of the plaster: cold it down
+		float painted = smoothstep(0.0, 0.04, COLOR.b - COLOR.r) * smoothstep(0.50, 0.62, COLOR.g);
+		ALBEDO = mix(ALBEDO, COLOR.rgb * vec3(0.76, 0.80, 0.88), painted);
 		// summer green turns to frozen straw
 		float green = clamp((ALBEDO.g - max(ALBEDO.r, ALBEDO.b)) * 9.0, 0.0, 1.0);
 		float grey = dot(ALBEDO, vec3(0.3, 0.6, 0.1));
 		ALBEDO = mix(ALBEDO, vec3(grey) * vec3(1.20, 1.08, 0.88), green * frost);
 		// snow lies on what faces up, thin and broken on the slopes; rime climbs from the foot
-		float lie = smoothstep(0.35, 0.85, facing_up + (broad - 0.5) * 0.7 + (fine - 0.5) * 0.3);
+		// steep hides and roofs shed it: on the board the tents are dark leather with a little white
+		float lie = smoothstep(0.66, 1.0, facing_up + (broad - 0.5) * 0.7 + (fine - 0.5) * 0.3);
 		float climb = 1.0 - smoothstep(0.0, 0.9, ground_at.y - foot_y + (broad - 0.5) * 0.9);
 		float rime = smoothstep(0.70, 0.95, fine * 0.55 + broad * 0.5);
 		float snow = clamp(max(lie, max(climb * 0.85, rime * 0.55)) * frost, 0.0, 1.0);

@@ -372,6 +372,7 @@ func formula_candidate() -> Node3D:
 ## at the spawn point otherwise.
 func respawn() -> void:
 	global_transform = _restart.point_or(_spawn)
+	reset_physics_interpolation()
 	velocity = Vector3.ZERO
 	health.reset()
 	stamina.configure(stats)

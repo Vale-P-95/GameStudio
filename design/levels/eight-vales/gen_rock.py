@@ -144,9 +144,7 @@ def main():
                 old.unlink()
             print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
     if "boulders" in wanted:
-        rng = np.random.default_rng(SEED)
-        for n in range(ROCKS):
-            rock.write_glb(OUT / f"boulder_{n}.glb", *rock.boulder(rng))
+        # i modelli boulder_0..5.glb vengono da tools/blender/rocks/make_vales_rocks.py --kind boulder
         spots = boulders(land)
         rock.write_boulders(DATA, "gen_rock.py", spots)
         print("ok:", len(spots), "massi")

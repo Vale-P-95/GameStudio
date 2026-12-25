@@ -22,8 +22,6 @@ const THIN_FLATS_SCRIPT := "res://src/gameplay/creatures/tarantasio/thin_flats.g
 const THIN_FLATS_SIDES := 24
 const THIN_FLATS_DEPTH := 2.0
 const THIN_FLATS_HEIGHT := 2.0
-const TERRAIN_TEXTURE_SIZE := 64
-const TERRAIN_TEXTURE_DIR := "res://assets/art/environments/terrain"
 ## Slope (0-1) above which the auto shader shows the hill layer.
 const TERRAIN_AUTO_SLOPE := 1.0
 ## A scene trigger is never smaller than this (m).
@@ -119,6 +117,8 @@ const BOARDWALK_LIFT := 0.35
 ## The hodag's second phase (charge and roar) is off the first time, as the onboarding asks.
 @export var hodag_phase_2_enabled: bool = false
 
+## Folder of the ground painted from the plate of the land (GroundPlates); empty for the old layers.
+var ground_plate := ""
 var terrain_detail := "res://assets/art/environments/terrain/detail/terrain_marsh_detail.png"
 var layout: StillmereLayout
 var terrain: Terrain3D
@@ -149,6 +149,10 @@ var _fired_triggers: Dictionary[String, bool] = {}
 
 
 func _init() -> void:
+	# Only here: a land built on this one names its own plate or keeps the old layers.
+	if get_script() == StillmereWorld:
+		ground_plate = "stillmere"
+		ground = MarshGround.new()
 	ground.painted_paths = MARSH_PATHS
 	ground.path_layer = LAYER_BANK
 
@@ -182,10 +186,7 @@ func _ready() -> void:
 	_build_triggers()
 	_build_rest_points()
 	# No fern takes root where the weapons of the land wait.
-	layout.data["trodden"] = (
-		layout.data.get("trodden", [])
-		+ WeaponFinds.footprints(WeaponFindsData.land_id(layout_path))
-	)
+	WeaponFinds.tread(layout.data, WeaponFindsData.land_id(layout_path))
 	if dressing_path != "":
 		dressing = ground.build(self)
 	lighting = StillmereLighting.load_file(lighting_path)
@@ -209,6 +210,7 @@ func _exit_tree() -> void:
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.
 func _paint_ground() -> void:
+	MarshMargins.paint(ground, terrain, layout, LandDressing.load_rules(dressing_path))
 	# Trodden mud around the houses, the fires and the landing.
 	for spot: Array in LandDressing.load_rules(dressing_path).get("worn", []):
 		var at := [spot[0], spot[1]]
@@ -226,9 +228,16 @@ func _paint_ground() -> void:
 
 
 ## Ground layers as [name, colour] pairs, from the colour palette of the visual bible.
-## Layer 0 is the flat ground, 1 the steep ground, 2 the banks. Subclasses override this.
+## Layer 0 is the flat ground, 1 the steep ground, 2 the beaten earth, 3 the mud that dries where
+## a pool draws back, 4 the stones that running water leaves (MarshMargins). Lands override this.
 func _terrain_layers() -> Array:
-	return [["marsh", Color("#7E8F5A")], ["bank", Color("#6A5238")], ["wetmud", Color("#4A3A2A")]]
+	var layers := [
+		["marsh", Color("#7E8F5A")], ["bank", Color("#6A5238")], ["wetmud", Color("#4A3A2A")]
+	]
+	# These two exist only in the ground painted from the plate.
+	if not ground_plate.is_empty():
+		layers.append_array([["cracked", Color("#70573D")], ["pebbles", Color("#3C4248")]])
+	return layers
 
 
 ## Hook for subclasses: a land's village, arenas and creature placeholders (here the Landing).
@@ -242,7 +251,6 @@ func _build_level_content() -> void:
 		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
 	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
-	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
 	layout.data["trodden"] = (
 		StillmereLevels.footprints(levels_path)
@@ -252,6 +260,7 @@ func _build_level_content() -> void:
 		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 	)
+	KelpieScenes.settle(self, LAYER_BANK)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -324,7 +333,7 @@ func is_indoors() -> bool:
 ## Height of the lake over a world position, NAN where the ground is dry.
 func lake_surface_at(at: Vector3) -> float:
 	var level := layout.water_level()
-	return level if level > height_at(at.x, at.z) else NAN
+	return level if level > height_at(at.x, at.z) and not is_indoors() else NAN
 
 
 ## A land may add to the loaded layout before anything is built from it.
@@ -333,8 +342,8 @@ func _prepare_layout() -> void:
 
 
 ## A land may dig or level its heightmap before the terrain takes it.
-func _shape_terrain(_heights: Image) -> void:
-	pass
+func _shape_terrain(heights: Image) -> void:
+	WeaponFinds.dig(heights, WeaponFindsData.land_id(layout_path), layout.water_level())
 
 
 ## Terrain height at a world position, from Terrain3D.
@@ -392,6 +401,7 @@ func _build_terrain() -> void:
 	terrain.vertex_spacing = 1.0
 	# Blockout: no texture layers yet, but a real renderer needs an assets list and a material.
 	terrain.assets = _make_terrain_assets()
+	GroundPlates.apply(terrain.assets, ground_plate)
 	terrain.material = Terrain3DMaterial.new()
 	terrain.material.auto_shader_enabled = true
 	add_child(terrain)
@@ -426,34 +436,11 @@ func _make_terrain_assets() -> Terrain3DAssets:
 	for i in layers.size():
 		var asset := Terrain3DTextureAsset.new()
 		asset.name = layers[i][0]
-		asset.albedo_texture = _layer_texture(layers[i][0], "albedo", layers[i][1], true)
-		asset.normal_texture = _layer_texture(layers[i][0], "normal", Color(0.5, 0.5, 1.0), false)
+		GroundPlates.dress(asset, ground_plate, layers[i][1])
 		asset.uv_scale = MARSH_UV_SCALE
 		asset.albedo_color = GROUND_TINTS.get(layers[i][0], Color.WHITE)
 		assets.set_texture_asset(i, asset)
 	return assets
-
-
-## The painted texture of a ground layer (tools/art/make_terrain_textures.py), or the flat
-## fallback when the file is missing. Albedo and normal must share one size for Terrain3D.
-func _layer_texture(layer: String, kind: String, color: Color, noisy: bool) -> Texture2D:
-	var path := "%s/terrain_%s_%s.png" % [TERRAIN_TEXTURE_DIR, layer, kind]
-	if ResourceLoader.exists(path):
-		return load(path)
-	return _flat_texture(color, noisy)
-
-
-func _flat_texture(color: Color, noisy: bool) -> ImageTexture:
-	var image := Image.create(TERRAIN_TEXTURE_SIZE, TERRAIN_TEXTURE_SIZE, true, Image.FORMAT_RGBA8)
-	image.fill(color)
-	if noisy:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = hash(color.to_html())
-		for y in TERRAIN_TEXTURE_SIZE:
-			for x in TERRAIN_TEXTURE_SIZE:
-				image.set_pixel(x, y, color.lightened(rng.randf_range(-0.06, 0.06)))
-	image.generate_mipmaps()
-	return ImageTexture.create_from_image(image)
 
 
 func _build_water() -> void:
@@ -873,6 +860,7 @@ func _spawn_player() -> void:
 	player.position = Vector3(spawn.x, spawn.y + 0.5, spawn.z)
 	player.set("collision_mask", int(player.get("collision_mask")) | LAYER_SWIM)
 	add_child(player)
+	(player as Player).camera_rig.water = lake_surface_at
 	terrain.collision_target = player
 	field = FieldInteraction.new()
 	field.name = "FieldInteraction"

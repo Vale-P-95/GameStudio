@@ -12,39 +12,50 @@ const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
 const TERRACE_LIFT := preload("res://src/levels/narrows/terrace_lift.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
+const PEOPLE_PATH := DATA_DIR + "narrows_people.json"
 const ROOMS_PATH := DATA_DIR + "narrows_rooms.json"
 ## The pieces of the far shore: stilt houses and salt pans (gen_farshore.py).
 const FARSHORE_PATH := DATA_DIR + "narrows_farshore.json"
 const ROCK_DIR := "res://assets/art/3d/environments/narrows/narrows_rock_walls/"
+## Boulders that stand lower than this over the low sea are washed by spray (m), and the moss of
+## the cliffs does not live on them.
+const SPRAY := 1.2
+const SPRAY_MOSS := -0.35
 ## Index of the ground layers in `_terrain_layers`.
-const LAYER_ROCK := 1
 const LAYER_SAND := 2
-const LAYER_PATH := 3
+const LAYER_SHINGLE := 3
 const LAYER_STONE := 4
+const LAYER_SALT := 5
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {"road": [1.2, 1.8], "trail": [0.6, 1.0], "street": [0.9, 0.8]}
-const GROUND_UV_SCALE := 0.16
-const STONE_UV_SCALE := 0.42
 const GROUND_NORMAL_DEPTH := 0.9
-const TINTS: Dictionary[int, Color] = {
-	0: Color(0.84, 0.76, 0.66),
-	LAYER_ROCK: Color(0.98, 0.86, 0.80),
-	LAYER_SAND: Color(1.07, 0.98, 1.16),
-	LAYER_PATH: Color(1.00, 0.90, 0.74),
-	LAYER_STONE: Color(0.86, 0.82, 0.96)
-}
+## The waves leave their cobbles in a bank between these heights over the low sea (m): the first
+## and the last are its soft ends.
+const SHINGLE_BAND: Array[float] = [-0.10, 0.12, 0.45, 0.85]
+## How far from the water line the bank is looked for (m), and how long its cusps are (m).
+const SHINGLE_REACH := 14
+const SHINGLE_CUSPS := 17.0
+## Nobody wades through loose cobbles twice: the paths stay clear of them (m).
+const SHINGLE_OFF_PATHS := 2.2
+## Share of the overlay from which a ground vertex holds the shingle, and grows no grass.
+const SHINGLE_LEAST := 0.62
+## Brine splashes and dries this far around a salt pan or a drying mat (m).
+const SALT_SPILL := {"coast_salt_pans": 4.4, "coast_salt_mats": 2.2}
 ## Sand reaches this far under the sea and under the foot of the cliffs (m).
 const SAND_UNDER_SEA := 26.0
 const SAND_UNDER_CLIFF := 1.0
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7, "terraces": 4}
+## The rock of the plate narrows-1: big grey-buff slabs, violet-blue in the shade.
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.92, 1.68, 1.16),
-	"moss_gain": 0.22,
-	"moss_light": Color("#98A050"),
-	"moss_deep": Color("#56703A"),
-	"ink_color": Color("#3A2A2C"),
-	"shadow_tint": Color(0.64, 0.58, 0.55),
+	"rock_tint": Vector3(1.66, 1.78, 1.46),
+	"rock_metres": 4.5,
+	"relief": 1.5,
+	"moss_gain": 0.20,
+	"moss_light": Color("#A4BC48"),
+	"moss_deep": Color("#4C6C38"),
+	"ink_color": Color("#2C2648"),
+	"shadow_tint": Color(0.42, 0.43, 0.88),
 }
 const SEA_LOOK := {
 	"deep_color": Color("#0C5A72"),
@@ -69,6 +80,16 @@ const FLATS_AREA := Rect2i(-96, -192, 192, 384)
 const SEA_SIZE := 6000.0
 const WHIRL_SHADER := preload("res://assets/art/shaders/whirlpool.gdshader")
 const WHIRL_RINGS := 40
+## The stones of the reef and of the beach: small sea stacks with the mark of the tide on them, in
+## place of the mossy stones of the gorges (narrows_objects.json gives them their model).
+const REEF_SHADER := preload("res://assets/art/shaders/narrows_reef.gdshader")
+const REEF_KINDS := "mountain_gorge_rock"
+## How much the grey detail of the old ground shows over the painted plate, which has its own.
+const GROUND_DETAIL := 0.12
+## The paving comes from the library, warmer than the slabs of the plate.
+const PAVING_TINT := Color(0.86, 0.82, 0.96)
+## Salt is white under the warm light of the land.
+const SALT_TINT := Color(0.92, 0.97, 1.20)
 const HARBOUR_BED := "res://audio/ambience/amb_narrows_harbour_01.ogg"
 
 var objects: ObjectPlacer
@@ -84,31 +105,38 @@ func _init() -> void:
 	spawn_poi = "N01"
 	start_preset = "narrows_noon"
 	kit_atlas = "narrows"
-	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_hill_detail.png"
+	ground_plate = "narrows"
+	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_mud_detail.png"
 	ground.painted_paths = PAINTED_PATHS
-	ground.path_layer = LAYER_PATH
-	ground.bare_layers = [LAYER_STONE, LAYER_SAND]
+	ground.path_layer = LAYER_SAND
+	ground.bare_layers = [LAYER_STONE, LAYER_SAND, LAYER_SHINGLE, LAYER_SALT]
 
 
-## Dry headland grass, rock on the steep ground, sand, beaten earth, slabs of the terraces.
+## Headland turf with its rock teeth, rock on the steep ground, sand on the beaches and where feet
+## wore the thin turf away, the shingle of the waves, slabs of the terraces, salt of the pans.
 func _terrain_layers() -> Array:
 	return [
 		["terrace", Color("#A09A50")],
 		["slate", Color("#8C7A70")],
 		["silt", Color("#D8B888")],
-		["dirt", Color("#A88C64")],
+		["shingle", Color("#7E8C84")],
 		["hp_paving", Color("#B0A090")],
+		["salt", Color("#E4DED2")],
 	]
 
 
 func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := super._make_terrain_assets()
 	for i in assets.get_texture_count():
-		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
-		asset.uv_scale = STONE_UV_SCALE if i == LAYER_STONE else GROUND_UV_SCALE
-		asset.normal_depth = GROUND_NORMAL_DEPTH
-		asset.albedo_color = TINTS.get(i, Color.WHITE)
+		assets.get_texture_asset(i).normal_depth = GROUND_NORMAL_DEPTH
 	return assets
+
+
+func _build_terrain() -> void:
+	super._build_terrain()
+	terrain.material.set_shader_param("detail_strength", GROUND_DETAIL)
+	terrain.assets.get_texture_asset(LAYER_STONE).albedo_color = PAVING_TINT
+	terrain.assets.get_texture_asset(LAYER_SALT).albedo_color = SALT_TINT
 
 
 func _paint_ground() -> void:
@@ -116,6 +144,9 @@ func _paint_ground() -> void:
 	_paint_beach("east", "east_sand", 1.0)
 	_paint_beach("west", "west_sand", -1.0)
 	ground.paint_line(layout.data["paths"]["sandbar"]["pts"], 16.0, 4.0, LAYER_SAND)
+	for shore: String in ["east", "west"]:
+		_paint_shingle(layout.data["lines"][shore][0])
+	_paint_salt()
 	for floor_rect: Array in layout.data["paved"]:
 		var from := Vector2(floor_rect[0], floor_rect[1])
 		var to := Vector2(floor_rect[2], floor_rect[3])
@@ -133,6 +164,90 @@ func _paint_beach(shore: String, cliff: String, side: float) -> void:
 		back.append([float(point[0]) + side * SAND_UNDER_CLIFF, point[1]])
 	back.reverse()
 	ground.paint_area(edge + back, LAYER_SAND)
+
+
+## The bank of cobbles the waves throw up along the water line: in cusps, thinning out seawards,
+## where the ebb drags the small ones back, and landwards, where only storms reach.
+func _paint_shingle(shore: Array) -> void:
+	var sea := layout.water_level()
+	var done: Dictionary[Vector2i, bool] = {}
+	for i in range(1, shore.size()):
+		var a := Vector2(shore[i - 1][0], shore[i - 1][1])
+		var b := Vector2(shore[i][0], shore[i][1])
+		for step in ceili(a.distance_to(b)):
+			var on := Vector2i(a.move_toward(b, step).round())
+			for x in range(on.x - SHINGLE_REACH, on.x + SHINGLE_REACH + 1):
+				for z in range(on.y - 1, on.y + 2):
+					if done.has(Vector2i(x, z)):
+						continue
+					done[Vector2i(x, z)] = true
+					_shingle_at(Vector2(x, z), sea)
+
+
+func _shingle_at(at: Vector2, sea: float) -> void:
+	var data := terrain.data
+	var spot := Vector3(at.x, 0.0, at.y)
+	if not data.has_regionp(spot) or data.get_control_auto(spot):
+		return
+	if data.get_control_overlay_id(spot) != LAYER_SAND or data.get_control_blend(spot) < 0.9:
+		return
+	var over := height_at(at.x, at.y) - sea
+	var held := smoothstep(SHINGLE_BAND[0], SHINGLE_BAND[1], over)
+	held *= 1.0 - smoothstep(SHINGLE_BAND[2], SHINGLE_BAND[3], over)
+	if held <= 0.0:
+		return
+	held *= smoothstep(0.0, 1.5, _off_paths(at) - SHINGLE_OFF_PATHS)
+	held *= (
+		0.75 + 0.45 * sin(at.y * TAU / SHINGLE_CUSPS + ground.wear.get_noise_2d(at.y, 0.0) * 5.0)
+	)
+	held += ground.wear.get_noise_2d(at.x * 0.8, at.y * 0.8) * 0.25
+	if held < 0.32:
+		return
+	data.set_control_base_id(spot, LAYER_SAND)
+	data.set_control_overlay_id(spot, LAYER_SHINGLE)
+	data.set_control_blend(spot, clampf(held + 0.25, SHINGLE_LEAST, 1.0))
+
+
+## Distance from the nearest path (m).
+func _off_paths(at: Vector2) -> float:
+	var nearest := INF
+	var paths := layout.paths()
+	for key: String in paths:
+		var points: Array = paths[key]["pts"]
+		for i in range(1, points.size()):
+			var a := Vector2(points[i - 1][0], points[i - 1][1])
+			var b := Vector2(points[i][0], points[i][1])
+			var on := Geometry2D.get_closest_point_to_segment(at, a, b)
+			nearest = minf(nearest, at.distance_to(on))
+	return nearest
+
+
+## White crust where sea water dries: around the salt pans and under the mats of the beach.
+func _paint_salt() -> void:
+	var data := terrain.data
+	for item: Dictionary in layout.data["objects"]:
+		var spill := 0.0
+		for kind: String in SALT_SPILL:
+			if String(item["k"]).begins_with(kind):
+				spill = SALT_SPILL[kind]
+		if spill <= 0.0:
+			continue
+		var middle := Vector2(item["x"], item["z"])
+		var reach := ceili(spill) + 2
+		for x in range(floori(middle.x) - reach, ceili(middle.x) + reach + 1):
+			for z in range(floori(middle.y) - reach, ceili(middle.y) + reach + 1):
+				var spot := Vector3(x, 0.0, z)
+				if data.get_control_overlay_id(spot) == LAYER_STONE:
+					continue
+				var away := Vector2(x, z).distance_to(middle)
+				away += ground.wear.get_noise_2d(x, z) * 2.4
+				var crust := 1.0 - smoothstep(spill - 0.8, spill + 1.0, away)
+				if crust < 0.3:
+					continue
+				data.set_control_auto(spot, false)
+				data.set_control_base_id(spot, LAYER_SAND)
+				data.set_control_overlay_id(spot, LAYER_SALT)
+				data.set_control_blend(spot, maxf(crust, SHINGLE_LEAST))
 
 
 ## The wet flats of low water over both shores, from the quay to the sandbar and beyond.
@@ -160,6 +275,8 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	# Off the sandbar the strait is ten metres deep: she swims it, she does not walk on its bed.
+	_build_swim_depth()
 
 
 func _build_level_content() -> void:
@@ -172,6 +289,7 @@ func _build_level_content() -> void:
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
+	_dress_reef()
 	_build_limbs(kinds)
 	var mirror := Machine.create("coast_moon_mirror", "narrows_mirror")
 	mirror.position = Vector3(
@@ -179,6 +297,7 @@ func _build_level_content() -> void:
 	)
 	add_child(mirror)
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	var caulker := LittleDweller.create("klabautermann", CAULKER_SPOT, -54.0)
 	caulker.night_only = true
 	caulker.shy_radius = 7.0
@@ -192,6 +311,7 @@ func _build_level_content() -> void:
 	(walls.get_child(0) as MeshInstance3D).material_override.set_shader_parameter(
 		"skip_unseen", true
 	)
+	_scour_boulders(walls)
 	var cave := ScyllaCave.new()
 	cave.name = "ScyllaCave"
 	add_child(cave)
@@ -200,6 +320,31 @@ func _build_level_content() -> void:
 	_build_lift()
 	_build_whirlpool()
 	_add_sounds()
+
+
+## The boulders of the beach are bare rock: spray and salt keep the moss of the cliffs off them.
+func _scour_boulders(walls: GorgeWalls) -> void:
+	var bare: ShaderMaterial = null
+	for node in walls.find_children("Boulders_*", "MultiMeshInstance3D", false, false):
+		var group := node as MultiMeshInstance3D
+		var top := -INF
+		for i in group.multimesh.instance_count:
+			top = maxf(top, group.multimesh.get_instance_transform(i).origin.y)
+		if top > layout.water_level() + SPRAY:
+			continue
+		if bare == null:
+			bare = group.material_override.duplicate()
+			bare.set_shader_parameter("moss_gain", SPRAY_MOSS)
+		group.material_override = bare
+
+
+## The stones of the reef wear the mark of the tide.
+func _dress_reef() -> void:
+	var rock := ShaderMaterial.new()
+	rock.shader = REEF_SHADER
+	rock.set_shader_parameter("sea", layout.water_level())
+	for group in objects.find_children(REEF_KINDS + "*", "MultiMeshInstance3D", true, false):
+		(group as MultiMeshInstance3D).material_override = rock
 
 
 ## Solid limbs for the kinds that bend out of their collision box (the twisted pines): a capsule

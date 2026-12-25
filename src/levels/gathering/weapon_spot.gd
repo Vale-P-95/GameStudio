@@ -1,5 +1,7 @@
-## A land weapon waiting in the world, or a long chest that holds one: a small still
+## A land weapon waiting in the world, or a container that holds something: a small still
 ## life of the binder's props around it. WeaponFinds builds the ones not yet taken.
+## A row with "container" (design/mechanics/scrigni-e-ricompense.md) wears that model: a bundle,
+## a basket, a long case or the hidden cache of the land. Without it, the plain long chest.
 class_name WeaponSpot
 extends Area3D
 
@@ -12,6 +14,31 @@ const LID_TIME := 0.7
 ## Drawn up to this distance (m).
 const VISIBLE_TO := 70.0
 const CHEST_SIZE := Vector3(1.34, 0.36, 0.42)
+## What Wren bumps into, by kind of container or by model. The others are small enough to step over.
+const SOLID := {
+	"long_case": Vector3(1.40, 0.38, 0.50),
+	"basket": Vector3(0.50, 0.38, 0.50),
+	"eight_vales_cache": Vector3(0.60, 1.20, 0.95),
+	"floe_cache": Vector3(1.25, 0.95, 1.20),
+}
+## Where that box stands, when not in the middle: the winch beside its chest.
+const SOLID_AT := {"eight_vales_cache": Vector3(-1.45, 0.0, 0.0)}
+## What is left to bump into once open: the ice has melted round the chest.
+const SOLID_OPEN := {"floe_cache": Vector3(0.76, 0.46, 0.50)}
+## What the interact key says for each kind of container, and for the cache of each land.
+const PROMPTS := {
+	"bundle": "UI.HUD.UNTIE_BUNDLE",
+	"basket": "UI.HUD.OPEN_BASKET",
+	"stillmere_cache": "UI.HUD.PULL_ROPE",
+	"cedar_deep_cache": "UI.HUD.MELT_RESIN",
+	"hollow_plains_cache": "UI.HUD.LEVER_SLAB",
+	"eight_vales_cache": "UI.HUD.LOWER_CHEST",
+	"narrows_cache": "UI.HUD.TURN_WHEEL",
+	"floe_cache": "UI.HUD.MELT_ICE",
+	"scrivenhold_cache": "UI.HUD.ALIGN_RULERS",
+}
+## Share of the opening after which one sees what is inside.
+const SEEN_AT := 0.75
 ## The props of each still life: name, place on the ground, turn (degrees) and scale.
 const SETS := {
 	"camp":
@@ -46,10 +73,20 @@ var weapon_id: StringName
 ## A second, smaller weapon in the same chest, or empty.
 var also_id: StringName
 var coins := 0
+## Materials inside, by id.
+var items: Dictionary[StringName, int] = {}
+## "bundle", "basket", "long_case", "cache", or empty for the plain chest.
+var kind := ""
+## The model of the container, "stillmere_basket", or empty.
+var model_id := ""
 var is_chest := false
+## The row gives its height: it does not settle on the ground.
+var fixed_height := false
 var _motes: CPUParticles3D
 var _held: Node3D
+var _body: StaticBody3D
 var _lid: Node3D
+var _box: ContainerModel
 
 
 static func create(row: Dictionary, chest: bool, player_layer: int) -> WeaponSpot:
@@ -60,6 +97,7 @@ static func create(row: Dictionary, chest: bool, player_layer: int) -> WeaponSpo
 	spot.also_id = StringName(row.get("also", ""))
 	spot.coins = int(row.get("coins", 0))
 	spot.is_chest = chest
+	spot.fixed_height = row.has("y")
 	spot.rotation_degrees.y = float(row.get("yaw", 0.0))
 	spot.collision_layer = 0
 	spot.collision_mask = player_layer
@@ -69,14 +107,39 @@ static func create(row: Dictionary, chest: bool, player_layer: int) -> WeaponSpo
 	collider.shape = shape
 	collider.position.y = 0.8
 	spot.add_child(collider)
-	if chest:
+	for item: String in row.get("items", {}):
+		spot.items[StringName(item)] = int(row["items"][item])
+	if row.has("container"):
+		spot._build_container(row)
+	elif chest:
 		spot._build_chest()
 	else:
 		spot._build_set(String(row["set"]))
 	spot._motes = CollectibleSpot.make_motes()
 	spot._motes.position.y = 0.6
+	# A cache is told by its sign alone.
+	spot._motes.visible = spot.kind != "cache"
 	spot.add_child(spot._motes)
 	return spot
+
+
+## What the interact key says here.
+func prompt_key() -> String:
+	return PROMPTS.get(
+		model_id if kind == "cache" else kind,
+		"UI.HUD.OPEN_CHEST" if is_chest else "UI.HUD.TAKE_KEEPSAKE"
+	)
+
+
+## Seconds before what is inside shows, once opened.
+func reveal_time() -> float:
+	return _box.open_time() * SEEN_AT if _box != null else 0.0
+
+
+## Once the words are said the goods are in Wren's bag.
+func clear_out() -> void:
+	if _box != null:
+		_box.empty()
 
 
 ## A prop of the binder's kit.
@@ -114,6 +177,12 @@ func on_taken(at_once: bool = false) -> void:
 	_motes.visible = false
 	if _held != null:
 		_held.visible = false
+	if _box != null:
+		_box.open(at_once or not is_inside_tree())
+	if SOLID_OPEN.has(model_id):
+		_body.queue_free()
+		_body = solid(SOLID_OPEN[model_id])
+		add_child.call_deferred(_body)
 	if _lid == null:
 		return
 	if at_once or not is_inside_tree():
@@ -121,6 +190,17 @@ func on_taken(at_once: bool = false) -> void:
 		return
 	var swing := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	swing.tween_property(_lid, "rotation:x", LID_OPEN, LID_TIME)
+
+
+func _build_container(row: Dictionary) -> void:
+	model_id = row["container"]
+	kind = ContainerModel.kind_of(model_id)
+	_box = ContainerModel.place(row, self)
+	var size: Vector3 = SOLID.get(model_id, SOLID.get(kind, Vector3.ZERO))
+	if size != Vector3.ZERO:
+		_body = solid(size)
+		_body.position = SOLID_AT.get(model_id, Vector3.ZERO)
+		add_child(_body)
 
 
 func _build_chest() -> void:
