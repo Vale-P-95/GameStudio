@@ -78,6 +78,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Stanze con luce nei vertici e tabelle | inventata | in uso | 93 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 
 ### Strumenti di misura e controllo
 
@@ -293,6 +294,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
 - **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
 - **Dove sta:** `tools/blender/village_kit/lean.py`.
+
+### Stanze con luce nei vertici e tabelle
+- **Origine:** inventata
+- **Stato:** in uso nei 93 interni.
+- **Problema:** stanze strette, troppi oggetti piccoli sui piani, muri troppo chiari o scuri.
+- **Come funziona:** la luce si calcola in Blender e si salva nei colori dei vertici. Quattro tabelle per stanza regolano ampiezza (`SPACE`, `WIDER`), numero di oggetti sciolti (`FEW`) e tinta di muri e soffitto (`TONE`), senza rifare gli arredi.
+- **Come si usa:** `tools/blender/hollow_plains_interiors.py`. Prima si prova con luce rapida, poi si fa quella finale (`CAMPIONI=96`).
+- **Misurato:** luce finale 3-12 minuti per stanza, cloud, 25/12/2026. Millisecondi e memoria video sul PC non misurati.
+- **Limiti:** ogni spostamento di un arredo fisso chiede di rifare la luce. L'interno allargato può superare il guscio esterno.
+- **Dove sta:** README degli interni, PR 756.
 
 ### Acqua sotto un villaggio
 - **Stato:** in uso a Stillmere.
