@@ -492,7 +492,7 @@ def hearth():
     for k in range(13):
         at = (m.random.uniform(-0.55, 0.55), 0.0, 0.75 + m.random.uniform(-0.25, 0.25))
         high = (0.75 - abs(at[0])) * m.random.uniform(0.7, 1.2)
-        m.cylinder(0.12, high, (at[0], 0.26 + high / 2, at[2]), "glow", "y", 6, 0.05)
+        m.cylinder(0.12, 0.07 + high * 0.06, (at[0], 0.3, at[2]), "glow", "y", 6, 0.7)  # le braci: la fiamma è HearthFire
     for side in (-1.0, 1.0):
         banner(m, (side * 3.9, 3.9, 0.05), 0.0, 1.1, 2.9)
         lantern(m, (side * 3.0, 2.3, 0.2))

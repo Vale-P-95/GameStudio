@@ -3,25 +3,26 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drkjchky1i7m4"
-path="res://.godot/imported/T_Wren_BC_cold.png-bb01b6463c8a5cf360622bd07bca98d1.ctex"
+path.bptc="res://.godot/imported/T_Wren_BC_cold.png-bb01b6463c8a5cf360622bd07bca98d1.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/characters/wren/outfits/T_Wren_BC_cold.png"
-dest_files=["res://.godot/imported/T_Wren_BC_cold.png-bb01b6463c8a5cf360622bd07bca98d1.ctex"]
+dest_files=["res://.godot/imported/T_Wren_BC_cold.png-bb01b6463c8a5cf360622bd07bca98d1.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1

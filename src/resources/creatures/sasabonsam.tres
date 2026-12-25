@@ -62,3 +62,7 @@ sight_angle = 320.0
 leash_range = 26.0
 attacks = Array[ExtResource("1_attack")]([ExtResource("4_grab"), ExtResource("5_dive"), ExtResource("6_rake"), ExtResource("7_slam")])
 phase_two_speed_scale = 1.15
+living_flesh = true
+living_give = 0.8
+living_muscle = 0.22
+living_frequency = 2.4

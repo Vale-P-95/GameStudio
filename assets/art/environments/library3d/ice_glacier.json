@@ -1,0 +1,12 @@
+{
+ "family": "rock",
+ "tile_m": 4.0,
+ "depth_m": 0.22,
+ "lands": [
+  "floe"
+ ],
+ "note": "Ghiaccio di ghiacciaio con crepacci, venature e brina",
+ "px": 2048,
+ "normal_match": 0.82,
+ "normal_steepness": 1.09
+}

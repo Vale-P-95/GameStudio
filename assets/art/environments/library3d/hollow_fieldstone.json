@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_rock",
+ "tile_m": 2.4,
+ "depth_m": 0.1,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Blocchi color miele in corsi irregolari con giunti stretti: muretti, pozzi, basamenti e scale.",
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 1.54
+}

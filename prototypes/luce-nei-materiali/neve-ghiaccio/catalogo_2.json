@@ -1,0 +1,722 @@
+[
+{
+"piece": "floe_barrel_nook",
+"today": 196,
+"corners": 252,
+"levels": 0,
+"error": 0.069,
+"spread": 0.062
+},
+{
+"piece": "floe_berry_ice",
+"today": 1650,
+"corners": 2310,
+"levels": 0,
+"error": 0.077,
+"spread": 0.087
+},
+{
+"piece": "floe_blue_ice_wall",
+"today": 1296,
+"corners": 1884,
+"levels": 0,
+"error": 0.081,
+"spread": 0.079
+},
+{
+"piece": "floe_breathing_hole",
+"today": 4486,
+"corners": 6258,
+"levels": 0,
+"error": 0.079,
+"spread": 0.072
+},
+{
+"piece": "floe_bridge",
+"today": 1018,
+"corners": 1422,
+"levels": 0,
+"error": 0.112,
+"spread": 0.105
+},
+{
+"piece": "floe_cairns",
+"today": 3026,
+"corners": 4230,
+"levels": 0,
+"error": 0.089,
+"spread": 0.105
+},
+{
+"piece": "floe_camp_shelter",
+"today": 56,
+"corners": 72,
+"levels": 0,
+"error": 0.036,
+"spread": 0.007
+},
+{
+"piece": "floe_cauldron",
+"today": 2158,
+"corners": 2982,
+"levels": 0,
+"error": 0.093,
+"spread": 0.104
+},
+{
+"piece": "floe_cliff_600_a",
+"today": 840,
+"corners": 1080,
+"levels": 0,
+"error": 0.09,
+"spread": 0.093
+},
+{
+"piece": "floe_cliff_600_b",
+"today": 840,
+"corners": 1080,
+"levels": 0,
+"error": 0.077,
+"spread": 0.091
+},
+{
+"piece": "floe_cold_hearth",
+"today": 3026,
+"corners": 4230,
+"levels": 0,
+"error": 0.099,
+"spread": 0.109
+},
+{
+"piece": "floe_cook_tripod",
+"today": 1980,
+"corners": 2772,
+"levels": 0,
+"error": 0.1,
+"spread": 0.095
+},
+{
+"piece": "floe_dead_tree",
+"today": 1835,
+"corners": 2529,
+"levels": 0,
+"error": 0.113,
+"spread": 0.107
+},
+{
+"piece": "floe_driftwood",
+"today": 2855,
+"corners": 3897,
+"levels": 0,
+"error": 0.104,
+"spread": 0.107
+},
+{
+"piece": "floe_fish_frame",
+"today": 2310,
+"corners": 3234,
+"levels": 0,
+"error": 0.105,
+"spread": 0.108
+},
+{
+"piece": "floe_fishing_hole",
+"today": 240,
+"corners": 360,
+"levels": 0,
+"error": 0.086,
+"spread": 0.08
+},
+{
+"piece": "floe_frost_flowers",
+"today": 2364,
+"corners": 3918,
+"levels": 0,
+"error": 0.039,
+"spread": 0.045
+},
+{
+"piece": "floe_frozen_ship",
+"today": 8022,
+"corners": 10578,
+"levels": 0,
+"error": 0.082,
+"spread": 0.086
+},
+{
+"piece": "floe_fungus_log",
+"today": 56,
+"corners": 72,
+"levels": 0,
+"error": 0.107,
+"spread": 0.079
+},
+{
+"piece": "floe_gear_rack",
+"today": 56,
+"corners": 72,
+"levels": 0,
+"error": 0.1,
+"spread": 0.081
+},
+{
+"piece": "floe_glacier_vault",
+"today": 22091,
+"corners": 25581,
+"levels": 0,
+"error": 0.07,
+"spread": 0.048
+},
+{
+"piece": "floe_harpoon_float",
+"today": 42,
+"corners": 54,
+"levels": 0,
+"error": 0.123,
+"spread": 0.101
+},
+{
+"piece": "floe_ice_arch",
+"today": 14684,
+"corners": 15588,
+"levels": 0,
+"error": 0.065,
+"spread": 0.08
+},
+{
+"piece": "floe_ice_auger",
+"today": 2562,
+"corners": 3630,
+"levels": 0,
+"error": 0.068,
+"spread": 0.097
+},
+{
+"piece": "floe_ice_brittle",
+"today": 360,
+"corners": 540,
+"levels": 0,
+"error": 0.09,
+"spread": 0.061
+},
+{
+"piece": "floe_ice_cave",
+"today": 8454,
+"corners": 10296,
+"levels": 0,
+"error": 0.086,
+"spread": 0.072
+},
+{
+"piece": "floe_ice_chunks",
+"today": 826,
+"corners": 1062,
+"levels": 0,
+"error": 0.068,
+"spread": 0.083
+},
+{
+"piece": "floe_ice_crack",
+"today": 784,
+"corners": 1008,
+"levels": 0,
+"error": 0.044,
+"spread": 0.046
+},
+{
+"piece": "floe_ice_crystals_a",
+"today": 637,
+"corners": 819,
+"levels": 0,
+"error": 0.07,
+"spread": 0.08
+},
+{
+"piece": "floe_ice_crystals_b",
+"today": 887,
+"corners": 1197,
+"levels": 0,
+"error": 0.099,
+"spread": 0.096
+},
+{
+"piece": "floe_ice_landing",
+"today": 624,
+"corners": 828,
+"levels": 0,
+"error": 0.094,
+"spread": 0.085
+},
+{
+"piece": "floe_ice_plate_a",
+"today": 730,
+"corners": 1014,
+"levels": 0,
+"error": 0.126,
+"spread": 0.106
+},
+{
+"piece": "floe_ice_plate_b",
+"today": 990,
+"corners": 1386,
+"levels": 0,
+"error": 0.115,
+"spread": 0.105
+},
+{
+"piece": "floe_ice_saw",
+"today": 2053,
+"corners": 2847,
+"levels": 0,
+"error": 0.07,
+"spread": 0.105
+},
+{
+"piece": "floe_ice_spire",
+"today": 2588,
+"corners": 3516,
+"levels": 0,
+"error": 0.103,
+"spread": 0.072
+},
+{
+"piece": "floe_ice_stair",
+"today": 1572,
+"corners": 2268,
+"levels": 0,
+"error": 0.09,
+"spread": 0.088
+},
+{
+"piece": "floe_iceberg_a",
+"today": 15309,
+"corners": 15903,
+"levels": 0,
+"error": 0.087,
+"spread": 0.064
+},
+{
+"piece": "floe_iceberg_b",
+"today": 15309,
+"corners": 15903,
+"levels": 0,
+"error": 0.095,
+"spread": 0.074
+},
+{
+"piece": "floe_icicle_ledge",
+"today": 952,
+"corners": 1224,
+"levels": 0,
+"error": 0.083,
+"spread": 0.099
+},
+{
+"piece": "floe_jetty_300",
+"today": 1976,
+"corners": 2616,
+"levels": 0,
+"error": 0.103,
+"spread": 0.099
+},
+{
+"piece": "floe_jetty_end",
+"today": 2502,
+"corners": 3330,
+"levels": 0,
+"error": 0.108,
+"spread": 0.103
+},
+{
+"piece": "floe_jetty_ramp",
+"today": 140,
+"corners": 180,
+"levels": 0,
+"error": 0.102,
+"spread": 0.063
+},
+{
+"piece": "floe_kelp_ice",
+"today": 495,
+"corners": 693,
+"levels": 0,
+"error": 0.137,
+"spread": 0.106
+},
+{
+"piece": "floe_knives",
+"today": 70,
+"corners": 90,
+"levels": 0,
+"error": 0.038,
+"spread": 0.019
+},
+{
+"piece": "floe_krummholz_a",
+"today": 1586,
+"corners": 2190,
+"levels": 0,
+"error": 0.089,
+"spread": 0.094
+},
+{
+"piece": "floe_krummholz_b",
+"today": 2621,
+"corners": 3615,
+"levels": 0,
+"error": 0.119,
+"spread": 0.103
+},
+{
+"piece": "floe_larder",
+"today": 1980,
+"corners": 2772,
+"levels": 0,
+"error": 0.105,
+"spread": 0.098
+},
+{
+"piece": "floe_log_bundle",
+"today": 28,
+"corners": 36,
+"levels": 0,
+"error": 0.063,
+"spread": 0.072
+},
+{
+"piece": "floe_mountain_a",
+"today": 50784,
+"corners": 50784,
+"levels": 0,
+"error": 0.075,
+"spread": 0.018
+},
+{
+"piece": "floe_mountain_b",
+"today": 50784,
+"corners": 50784,
+"levels": 0,
+"error": 0.076,
+"spread": 0.025
+},
+{
+"piece": "floe_net_frame",
+"today": 3649,
+"corners": 5031,
+"levels": 0,
+"error": 0.103,
+"spread": 0.107
+},
+{
+"piece": "floe_outpost",
+"today": 672,
+"corners": 864,
+"levels": 0,
+"error": 0.075,
+"spread": 0.092
+},
+{
+"piece": "floe_pancakes",
+"today": 2640,
+"corners": 3696,
+"levels": 0,
+"error": 0.066,
+"spread": 0.094
+},
+{
+"piece": "floe_pelt_rail",
+"today": 56,
+"corners": 72,
+"levels": 0,
+"error": 0.087,
+"spread": 0.084
+},
+{
+"piece": "floe_rib_vault",
+"today": 2224,
+"corners": 3048,
+"levels": 0,
+"error": 0.111,
+"spread": 0.113
+},
+{
+"piece": "floe_rock_tor",
+"today": 231,
+"corners": 297,
+"levels": 0,
+"error": 0.087,
+"spread": 0.097
+},
+{
+"piece": "floe_ruin_hut",
+"today": 3496,
+"corners": 4872,
+"levels": 0,
+"error": 0.108,
+"spread": 0.109
+},
+{
+"piece": "floe_rune_posts",
+"today": 1958,
+"corners": 2706,
+"levels": 0,
+"error": 0.096,
+"spread": 0.1
+},
+{
+"piece": "floe_sea_ice_a",
+"today": 192,
+"corners": 288,
+"levels": 0,
+"error": 0.105,
+"spread": 0.051
+},
+{
+"piece": "floe_sea_ice_b",
+"today": 144,
+"corners": 216,
+"levels": 0,
+"error": 0.108,
+"spread": 0.053
+},
+{
+"piece": "floe_sea_ice_c",
+"today": 120,
+"corners": 180,
+"levels": 0,
+"error": 0.109,
+"spread": 0.059
+},
+{
+"piece": "floe_sea_ice_field",
+"today": 568,
+"corners": 852,
+"levels": 0,
+"error": 0.113,
+"spread": 0.042
+},
+{
+"piece": "floe_sea_stack_a",
+"today": 2772,
+"corners": 4056,
+"levels": 0,
+"error": 0.085,
+"spread": 0.073
+},
+{
+"piece": "floe_sea_stack_b",
+"today": 2310,
+"corners": 3354,
+"levels": 0,
+"error": 0.096,
+"spread": 0.084
+},
+{
+"piece": "floe_serac_a",
+"today": 17802,
+"corners": 18366,
+"levels": 0,
+"error": 0.078,
+"spread": 0.084
+},
+{
+"piece": "floe_serac_b",
+"today": 17774,
+"corners": 18330,
+"levels": 0,
+"error": 0.08,
+"spread": 0.082
+},
+{
+"piece": "floe_shelf_edge_400_a",
+"today": 890,
+"corners": 1302,
+"levels": 0,
+"error": 0.157,
+"spread": 0.099
+},
+{
+"piece": "floe_shelf_edge_400_b",
+"today": 1220,
+"corners": 1764,
+"levels": 0,
+"error": 0.149,
+"spread": 0.097
+},
+{
+"piece": "floe_shop_bone",
+"today": 2310,
+"corners": 3234,
+"levels": 0,
+"error": 0.091,
+"spread": 0.086
+},
+{
+"piece": "floe_shop_furs",
+"today": 2310,
+"corners": 3234,
+"levels": 0,
+"error": 0.089,
+"spread": 0.077
+},
+{
+"piece": "floe_shop_oils",
+"today": 2310,
+"corners": 3234,
+"levels": 0,
+"error": 0.091,
+"spread": 0.092
+},
+{
+"piece": "floe_shop_sleds",
+"today": 2310,
+"corners": 3234,
+"levels": 0,
+"error": 0.082,
+"spread": 0.082
+},
+{
+"piece": "floe_shore_ramp",
+"today": 40,
+"corners": 60,
+"levels": 0,
+"error": 0.057,
+"spread": 0.037
+},
+{
+"piece": "floe_skin_rail",
+"today": 28,
+"corners": 36,
+"levels": 0,
+"error": 0.07,
+"spread": 0.058
+},
+{
+"piece": "floe_sled_shop",
+"today": 252,
+"corners": 324,
+"levels": 0,
+"error": 0.082,
+"spread": 0.083
+},
+{
+"piece": "floe_snow_nook",
+"today": 84,
+"corners": 108,
+"levels": 0,
+"error": 0.097,
+"spread": 0.084
+},
+{
+"piece": "floe_snow_rock_a",
+"today": 140,
+"corners": 180,
+"levels": 0,
+"error": 0.093,
+"spread": 0.112
+},
+{
+"piece": "floe_snow_rock_b",
+"today": 168,
+"corners": 216,
+"levels": 0,
+"error": 0.092,
+"spread": 0.111
+},
+{
+"piece": "floe_snow_roof",
+"today": 756,
+"corners": 972,
+"levels": 0,
+"error": 0.104,
+"spread": 0.092
+},
+{
+"piece": "floe_snowbank_den",
+"today": 196,
+"corners": 252,
+"levels": 0,
+"error": 0.072,
+"spread": 0.07
+},
+{
+"piece": "floe_spear_bundle",
+"today": 168,
+"corners": 216,
+"levels": 0,
+"error": 0.056,
+"spread": 0.095
+},
+{
+"piece": "floe_spear_rack",
+"today": 469,
+"corners": 603,
+"levels": 0,
+"error": 0.101,
+"spread": 0.103
+},
+{
+"piece": "floe_stall",
+"today": 2801,
+"corners": 3903,
+"levels": 0,
+"error": 0.111,
+"spread": 0.109
+},
+{
+"piece": "floe_steam_crack",
+"today": 150,
+"corners": 234,
+"levels": 0,
+"error": 0.082,
+"spread": 0.067
+},
+{
+"piece": "floe_stump_a",
+"today": 1751,
+"corners": 2421,
+"levels": 0,
+"error": 0.095,
+"spread": 0.098
+},
+{
+"piece": "floe_stump_b",
+"today": 1863,
+"corners": 2565,
+"levels": 0,
+"error": 0.101,
+"spread": 0.103
+},
+{
+"piece": "floe_tool_hide",
+"today": 161,
+"corners": 207,
+"levels": 0,
+"error": 0.099,
+"spread": 0.093
+},
+{
+"piece": "floe_tusk_arch",
+"today": 4301,
+"corners": 5907,
+"levels": 0,
+"error": 0.101,
+"spread": 0.106
+},
+{
+"piece": "floe_whale_bones",
+"today": 1260,
+"corners": 1620,
+"levels": 0,
+"error": 0.09,
+"spread": 0.093
+},
+{
+"piece": "floe_wreck",
+"today": 9177,
+"corners": 12591,
+"levels": 0,
+"error": 0.108,
+"spread": 0.109
+}
+]
