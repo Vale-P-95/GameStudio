@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cixd70iijupto"
+path="res://.godot/imported/horizon_shadow.glsl-ebe46c0e67e16747f12c3e3d81d327ce.res"
+
+[deps]
+
+source_file="res://src/rendering/horizon_shadow.glsl"
+dest_files=["res://.godot/imported/horizon_shadow.glsl-ebe46c0e67e16747f12c3e3d81d327ce.res"]
+
+[params]
+

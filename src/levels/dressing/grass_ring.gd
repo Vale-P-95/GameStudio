@@ -226,6 +226,14 @@ func materials() -> Array[ShaderMaterial]:
 	return out
 
 
+## The noise that picks tall or short patches, over a square land of `side` metres centred on the
+## origin: a texel per metre, 0 the shortest grass and 1 the tallest.
+func clump_image(side: int) -> Image:
+	var noise := _patches.duplicate() as FastNoiseLite
+	noise.offset = Vector3(-side * 0.5, -side * 0.5, 0.0)
+	return noise.get_image(side, side, false, false, false)
+
+
 ## Number of cells alive now.
 func cell_count() -> int:
 	return _cells.size()
