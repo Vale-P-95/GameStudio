@@ -4,7 +4,7 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 
 ## Come si usa
 
-- **Come funzionano le tecniche e gli strumenti** sta in [TECNICHE.md](TECNICHE.md). Qui restano errori e correzioni.
+- **Le tecniche** trovate, provate, usate, inventate o scartate, con il perché, stanno in [TECNICHE.md](TECNICHE.md). Qui restano errori e correzioni. Se un errore nasce da una tecnica, la sua scheda cita il numero.
 - **È il registro del know-how del progetto** (richiesta di Valerio, ribadita il 23/12/2026). Non raccoglie solo gli errori delle sessioni: ci va **ogni correzione che Valerio chiede** guardando il gioco, i video o le immagini. La riga si apre subito (`Aperto`), si completa con causa, soluzione e verifica, e si chiude quando il difetto non c'è più. Una strada provata e bocciata si scrive lo stesso, con il perché. Le lezioni riusabili vanno nelle sezioni in fondo.
 - **Ogni sessione registra qui i propri errori**, appena la causa è chiara, con una PR (o la propone al coordinatore). Non si cancellano righe: un errore risolto cambia stato.
 - **Un errore senza regola non è chiuso.** Se la soluzione è una regola, va in REGOLE.md e qui si indica il punto; se è solo una correzione una tantum, si scrive "nessuna regola" e perché.
@@ -146,6 +146,8 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 
 ## Strumenti provati e messi in cantina
 
+Gli strumenti provati dal 25/12/2026 stanno in [TECNICHE.md](TECNICHE.md#scartate).
+
 **Sculta (24/12/2026), modellazione 3D per AI senza Blender.** Esito: non lo adottiamo, ma Valerio vuole tenerlo da parte per qualcosa di specifico.
 
 - **Bene:** su un oggetto meccanico (carro a vela) la qualità è pari a Blender, con uno script più corto (circa 4.500 caratteri contro 7.200) ed esecuzione in meno di un secondo.
@@ -206,3 +208,8 @@ Richiesto da Valerio il 21/12/2026: ogni errore commesso, una volta trovata la s
 | E-139 | 25/12 | Creature, tutte | Piedi, talloni e artigli sotto terra fino a 28 cm quando la creatura parte; poi, corretto quello, piedi d'appoggio sospesi | L'appoggio guardava le ossa e non la pelle; il primo banco di misura contava solo l'affondo, non il piede alto | Peso finto, visibile da vicino | Piante lette dal modello (`creature_soles.tres`), `creature_weight_bench.gd` con affondo e altezza | Un controllo sull'appoggio misura la pelle nei due versi, e il filmato si guarda sempre oltre ai numeri | risolto |
 | E-140 | 25/12 | Wren, scalata | Uno scatto a ogni giro della scalata: l'ultima posa era 8,6 cm più in alto della prima | La clip `Climb` si ripete ma non si chiude | Scatto ogni 1,5 s | `AnimationEdits.close_loop` | Ogni clip che si ripete ha prima e ultima posa uguali (`test_loop_closing.gd`) | risolto |
 | E-141 | 25/12 | Lavoro nel cloud | Scaricati circa 3,4 GB di file pesanti non necessari, su un limite mensile di 10 GB | Schema largo (`assets/art/creatures/*`) in `git lfs pull` | Traffico consumato | Nessuna, non si recupera | Con LFS si elencano i file esatti, mai una cartella intera | chiuso |
+| E-142 | 25/12 | Rilievo delle superfici | Nei solchi delle Pianure la normal map era al contrario dell'altezza su tutti e due gli assi | Difetto già presente nel vecchio `terrain_furrows_normal.png`, passato nello strato nuovo senza un confronto fra altezza e normali | Rilievo illuminato al rovescio | Altezza e normali rifatte (PR 748) | `bake_ground_relief.py` si ferma se normali e altezza non concordano. Rilanciare `ground_from_plate.py` sui solchi riporta il difetto | Chiuso |
+| E-143 | 25/12 | Pietre ritagliate | I muri ritagliati uscivano bianchi in Godot | `spacca.py` non conservava i riferimenti alle texture nel modello riscritto | Pezzi senza superficie | Lo script ora li conserva (PR 737) | Uno script che riscrive un GLB si controlla con l'importazione vera in Godot, non solo sulla forma | Chiuso |
+| E-144 | 25/12 | Addon di Blender (Flow) | Con i valori predefiniti la coda saltava di 30 cm fra la fine e l'inizio del ciclo | Frequenza per durata della clip non dava un numero intero di onde | Ciclo che scatta; visto in prova, mai nel gioco | `tools/blender-addons/flow_sway.py` sceglie la frequenza che chiude il ciclo (PR 755) | Un moto aggiunto a una clip ciclica deve compiere un numero intero di onde | Chiuso |
+| E-145 | 25/12 | Memoria della posa | Una creatura comparsa a gioco in pausa perdeva la carne fino alla ripresa | A gioco fermo la prima posa non era ancora arrivata agli shader | Corpo incompleto, per esempio nella schermata del primo avvio | Corpo intero anche in pausa e prova dedicata in `test_living_body` (PR 739) | Ogni effetto che si aggiorna a ogni fotogramma si prova anche facendolo nascere in pausa | Chiuso |
+| E-146 | 25/12 | Flusso delle texture | Il risparmio della compressione sembrava del 23%, era del 13% | Una regola saltava il limite di errore quando la perdita "sembrava rumore": tre mappe passavano con un errore quattro volte sopra il limite | Numero sbagliato in un prototipo, corretto prima dell'uso | Il limite vale per tutte le mappe, con una prova che lo controlla | Un'eccezione a un limite va provata con dettagli veri che somigliano all'eccezione | Chiuso |

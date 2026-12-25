@@ -85,3 +85,34 @@ Nella ricerca di YouTube, in inglese: "godot 4.6 IK foot placement", "foot slidi
 "GDC procedural quadruped animation", "godot 4 painterly stylized lighting shader", "godot 4 stylized grass shimmering",
 "godot 4 cheap fog stylized atmosphere", "godot 4 optimization VRAM low end GPU", "godot 4.6 stylized water shader",
 "GDC inertialization", "quadruped walk cycle weight blender", "GDC painterly rendering talk".
+
+## Terzo giro (25/12/2026): Blender, AI per modellare, Claude Code con Godot
+
+Trascrizioni lette a brani; un fotogramma guardato (confronto di topologie, indicato con *). Niente installato o provato.
+
+| Video | Che cosa insegna | Minuto | Dove nel lavoro |
+|---|---|---|---|
+| [Personaggio in Blender con Claude Code](https://www.youtube.com/watch?v=F9fKaDhUS2I) (A. Santos) | Un corpo base fatto e approvato a mano, poi una skill che lo **copia e adatta** invece di partire da zero. Gli errori diventano regole: capelli a strati, toccare solo la parte richiesta, misurare le compenetrazioni prima di mostrare | 0-4 | Skill nostra per paesani e personaggi. Il link al suo plugin non l'ho trovato |
+| [Un artista 3D prova Claude in Blender](https://www.youtube.com/watch?v=cvrT57Z8f1Q) | Con immagini di riferimento da tutti i lati la forma viene bene, la topologia no: anelli che girano a caso, maglia densa | 2-8 | Controllare sempre la maglia, non solo il render |
+| [Claude che gioca e corregge un gioco Godot](https://www.youtube.com/watch?v=MY6c7ldhUTI) | Con un server MCP l'AI avvia il gioco, preme i tasti, fa screenshot e rifà la prova dopo ogni correzione. La sensazione di gioco resta da giudicare a mano | tutto, 4 minuti | [Godot MCP Runtime](https://raw.githubusercontent.com/Erodenn/godot-mcp-runtime/main/README.md): MIT, Godot 4.5+, Node 20+. Esegue codice con i permessi dell'utente |
+| [12 giorni per un gioco con Claude](https://www.youtube.com/watch?v=gxeMisB4J9E) | Rifinire il combattimento con capsule prima della grafica; dare un'immagine da raggiungere; una modifica alla volta | 12 | Conferma il nostro metodo |
+| [Workflow di gioco con Claude, Blender e Godot](https://www.youtube.com/watch?v=2k2rsxl7djM) (sponsorizzato da Higgsfield) | Video di riferimento in vista **divisa fronte e lato**, usati per animare i modelli | 0-2 | La profondità da una sola camera è il punto debole del nostro studio di animazione. Costa crediti |
+| [Topologia con l'AI: confronto](https://www.youtube.com/watch?v=3hagi51IxeY)* (11 mesi fa) | Fra gli strumenti provati Hunyuan dà la maglia più pulita, Tripo più dettagli; tutti lasciano difetti da correggere (vertici doppi, bordi aperti) | 8-13 | Basi image-to-3D: sempre pulizia e controllo |
+| [Personaggio dipinto a mano in Blender](https://www.youtube.com/watch?v=_w1Ya70diWU) | Cuocere nella texture solo una luce ambiente morbida (volume e incavi), senza ombre nette, poi dipingerci sopra; lo shader resta semplice | 6 e oltre | Volume dei paesani e degli oggetti senza costo nel gioco |
+| [Personaggio in stile dipinto](https://www.youtube.com/watch?v=puKOeNHl2RI) | Prima i colori di base, poi le ombre; separare bene le zone del viso con il valore | 2 | Volti |
+
+### Cosa proverei dal terzo giro, in ordine
+
+1. **Luce ambiente morbida cotta nella texture** su un solo paesano, prima e dopo nel gioco. Non aggiunge memoria se sta nella texture che c'è già.
+2. **Una skill "personaggio dal corpo base"** con le regole nate dagli errori (le nostre sono in `docs/ERRORI.md`).
+3. **Godot MCP Runtime** su una copia del progetto, per vedere se aggiunge qualcosa al collaudatore che abbiamo.
+
+### Visto e non proposto
+
+- **Mesh2Motion** (rig e animazioni gratis, [video](https://www.youtube.com/watch?v=XlPhdoRq_Gg)): già proposto in `docs/tech/ricerca-tecniche-godot-2026-12.md`.
+- **Buildify** (edifici con geometry nodes, [video](https://www.youtube.com/watch?v=PBWhl0lmBhc)): costruiamo già gli edifici con i nostri script; licenza non controllata.
+- **Creature stilizzate scolpite** ([video](https://www.youtube.com/watch?v=U94tQHEdHOA)): il metodo è manuale e per noi vale la base image-to-3D.
+- **Capelli con hair card:** non letti; c'è già HairMesh fra le proposte.
+
+Ricerche: Claude con Blender e MCP, Claude Code e Godot, pulizia e retopologia di modelli generati, auto-rigging, texture
+dipinte a mano, creature stilizzate, edifici con geometry nodes, capelli in Blender.
