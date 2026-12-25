@@ -114,60 +114,59 @@ def boat_shop(R):
     with put(mb, -2.4, -2.1, 0): barrel(mb, R, .3, .72)
     return mb, [((x0-.1, yf-.05, -.4), (x1+.1, yb, 3.)), ((-2.6, -1.9, 1.3), (2.8, 1.9, 3.7)), ((-1.6, -1.1, -.2), (1.6, 1.1, 1.3)), ((-4.0, -1., 2.7), (4.0, 1., 4.0)), ((1.6, -3.8, 0), (4.8, -2.9, .6))]+[((x-.18, y-.18, -.4), (x+.18, y+.18, 3.)) for x in (-2.7, 3.0) for y in (-1.7, 1.7)]
 def loggers_house(R):
-    mb = MB(); X, Y, r = 3.7, 2.0, .165; rd = '#B8623E'; N = 7; H = N*r*1.9; dx0, dx1 = -.55, .45
-    with tint(mb, rd):
+    """Casa dei boscaioli: bassa e lunga, tronchi rossi incastrati, portico con panche, comignolo di pietra, tetto curvo d'assi scure col colmo che risale a corna."""
+    mb = MB(); X, Y, r = 3.7, 2.0, .165; N = 7; H = N*r*1.9; dx0, dx1 = -.55, .45; yp = -Y-1.55; zR = H+2.02
+    f = swoop(X+.85, yp-.35, H+.02, 0, zR, 1.65, .15, .40, .12, .09); g = swoop(X+.85, Y+.75, H-.02, 0, zR, 1.35, .15, .40, .10); roof = lambda q, u=.09: (f(u, 1-q/(yp-.35)) if q < 0 else g(u, 1-q/(Y+.75))).z
+    with tint(mb, RED_CD):
         for k in range(N):
             z = r+k*r*1.9
             for y in (-Y, Y):
                 hole = y < 0 and z < 2.05
                 for a, b in (((-X-.42, dx0), (dx1, X+.42)) if hole else ((-X-.42, X+.42),)): log(mb, R, (a, y, z), (b, y, z), r, wob=.10, ends=(a < -X, b > X), seg=L3(4, 3, 1))
             for x in (-X, X): log(mb, R, (x, -Y-.42, z+r*.95), (x, Y+.42, z+r*.95), r, wob=.10, seg=L3(4, 3, 1))
-    yp = -Y-1.55; zE, zR = H+.12, H+1.75
-    with put(mb, (dx0+dx1)/2, -Y-.02, .02): door(mb, R, .88, 1.95, arch=False, col='#7A5238')
-    for x in (-2.2, 2.1):
-        with put(mb, x, -Y-r-.02, .95): win(mb, R, .75, .65, lit=True)
-    for x in (-X-.35, -1.35, 1.35, X+.35):
-        with tint(mb, rd): log(mb, R, (x, yp+.15, -.4), (x, yp+.15, H-.45), .20, .18, wob=.12)
-    with tint(mb, rd):
-        log(mb, R, (-X-.8, yp+.15, H-.38), (X+.8, yp+.15, H-.38), .18, wob=.1)
-        for sg in (-1, 1):
-            with put(mb, sg*X, 0, 0, 90*sg):
-                for k in range(5): z = H+.12+k*.31; w = Y*(1-(z-H)/1.62); log(mb, R, (-w, 0, z), (w, 0, z), r, wob=.1, seg=2, ends=(0, 0)) if w > .2 else None
-            for s_, ye in ((-1, yp-.35), (1, Y+.75)):                                              # correnti di gronda con le teste scolpite
-                x = sg*(X+.72); z0 = zE-.52 if s_ < 0 else zE-.35; log(mb, R, (x, ye, z0), (x, 0, zR+.05), .14, wob=.08)
-                log(mb, R, (x, ye+.05*s_*-1, z0+.02), (x, ye+s_*.38, z0+.10), .14, .10, wob=.1, seg=2); log(mb, R, (x, ye+s_*.36, z0+.09), (x, ye+s_*.52, z0+.36), .10, .05, wob=.1, seg=2)
-            log(mb, R, (sg*(X+.4), 0, zR+.10), (sg*(X+1.0), 0, zR+.24), .15, .12, wob=.1, seg=2); log(mb, R, (sg*(X+.98), 0, zR+.22), (sg*(X+1.2), 0, zR+.62), .12, .05, wob=.1, seg=2)
-        log(mb, R, (-X-.7, 0, zR+.08), (X+.7, 0, zR+.08), .13, wob=.1)
-    for sg, ye, z0 in ((-1, yp-.35, zE-.52), (1, Y+.75, zE-.35)):                                  # falde di scandole scure sfalsate, coperte di muschio
-        f = lambda u, v: Vector((lerp(-X-.65, X+.65, u), ye*(1-v), lerp(z0, zR, v)-.07*math.sin(math.pi*u)*v)); plank_roof(mb, R, f, 2*X+1.3, 4, .36, 1.45, hang=.17)
-    with put(mb, -2.1, .55, H+.4):
-        with tint(mb, '#9AA0A0'): round_chimney(mb, R, .50, 2.15, .40)
-    for x0, x1 in ((-3.6, -1.6), (1.6, 3.6)): plank(mb, R, ((x0+x1)/2, yp+.12, .48), (x1-x0, .38, .10)); [log(mb, R, (x, yp+.12, -.05), (x, yp+.12, .44), .11, wob=.1, seg=1) for x in (x0+.25, x1-.25)]
-    merge(mb, woodpile(R, 1.6, 6), -X-1.2, -.1, 0, 90)
+    with put(mb, (dx0+dx1)/2, -Y-.08, .02): teal_door(mb, R, .88, 1.95)
+    with tint(mb, BEAM_CD): [log(mb, R, ((dx0+dx1)/2+sg*.54, -Y-.14, 0), ((dx0+dx1)/2+sg*.54, -Y-.14, 2.0), .10, wob=.14) for sg in (-1, 1)]; log(mb, R, (dx0-.24, -Y-.16, 2.04), (dx1+.24, -Y-.16, 2.04), .12, wob=.14)
+    for x in (-2.2, 2.1): teal_window(mb, R, x, -Y-r-.02, .95, .75, .65, .33)
+    with tint(mb, BEAM_CD):
+        for x in (-X-.35, -1.35, 1.35, X+.35): log(mb, R, (x, yp+.15, -.4), (x, yp+.15, H-.20), .20, .18, wob=.12)
+        log(mb, R, (-X-.8, yp+.15, H-.16), (X+.8, yp+.15, H-.16), .18, wob=.1); [log(mb, R, (x, yp+.10, H-.02), (x, -Y+.1, H+.10), .10, wob=.1, seg=2) for x in (-X-.1, X+.1)]
+    for sg in (-1, 1):                                                                            # timpani di tronchi, ognuno lungo quanto lascia la curva del tetto
+        with put(mb, sg*X, 0, 0, 90*sg):
+            with tint(mb, RED_CD):
+                for k in range(6):
+                    z = H+.12+k*.30; E_ = [next((s_*q/40 for q in range(82, 0, -1) if roof(s_*q/40) > z+.24), 0) for s_ in (-1, 1)]; a, b = sorted((E_[0]*sg, E_[1]*sg))
+                    if b-a > .35: log(mb, R, (a, 0, z), (b, 0, z), r, wob=.1, seg=2, ends=(1, 1))
+    with put(mb, -2.1, .55, H+.4), tint(mb, '#BEB8B4'): round_chimney(mb, R, .52, 2.45, .42)
+    for x0, x1 in ((-3.6, -1.6), (1.6, 3.6)): log_bench(mb, R, (x0+x1)/2, yp+.12, 0, x1-x0, .53)
+    merge(mb, woodpile(R, 1.6, 6), -X-.18, -.1, 0, -90)
     with tint(mb, '#4A2A20'):                                                                     # stoppa scura fra i tronchi: niente luce che passa
         for sg in (-1, 1):
-            with put(mb, sg*X, 0, 0, 90*sg): mb.add([(-Y, .03, .02), (Y, .03, .02), (Y, .03, H+.1), (0, .03, H+1.55), (-Y, .03, H+.1)], [(0, 1, 2, 3, 4)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(5)], [.62]*5, smooth=False)
+            Q = [q*Y/6 for q in range(-6, 7)]
+            with put(mb, sg*X, 0, 0, 90*sg): mb.add([(q, .03, .02) for q in Q]+[(q, .03, max(H+.1, roof(q*sg)-.13)) for q in Q], [(i, i+1, 14+i, 13+i) for i in range(12)], [uv(W_NAT[0], .2+.02*i, .4) for i in range(26)], [.62]*26, smooth=False)
         for x0, x1 in ((-X, dx0), (dx1, X)): mb.add([(x0, -Y-.03, .02), (x1, -Y-.03, .02), (x1, -Y-.03, H), (x0, -Y-.03, H)], [(0, 1, 2, 3)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(4)], [.62]*4, smooth=False)
         mb.add([(X, Y+.03, .02), (-X, Y+.03, .02), (-X, Y+.03, H), (X, Y+.03, H)], [(0, 1, 2, 3)], [uv(W_NAT[0], .2+.15*i, .4) for i in range(4)], [.62]*4, smooth=False)
     for k in range(L3(3, 3, 2)):                                                                  # catasta di ceppi contro la parete di destra
         for i in range(9-k): y = lerp(-1.35, 1.35, (i+.5+k*.5)/9); bark_log(mb, R, (X+.30+R.uniform(-.03, .03), y, .17+k*.27), (X+1.02+R.uniform(-.06, .06), y, .17+k*.27), .148*R.uniform(.88, 1.04), seg=1)
-    with tint(mb, rd): [log(mb, R, (X+.62, y, -.3), (X+.62, y, 1.05), .07, wob=.14) for y in (-1.62, 1.62)]
+    with tint(mb, RED_CD): [log(mb, R, (X+.62, y, -.3), (X+.62, y, 1.05), .07, wob=.14) for y in (-1.62, 1.62)]
     if C.lod < 2:                                                                                 # attrezzi appesi sotto il portico
         zt = 1.62
-        for x, k in ((-3.28, 0), (-1.30, 1), (.86, 0), (3.28, 1)):
+        for x, k in ((-3.30, 0), (-1.20, 1), (1.05, 0), (3.28, 1)):
             with put(mb, x, -Y-r-.055, zt): plank(mb, R, (0, 0, .10), (.34, .05, .09), bev=.012); log(mb, R, (-.08, 0, .09), (-.08, -.15, .13), .017, seg=1); log(mb, R, (.08, 0, .09), (.08, -.15, .13), .017, seg=1)
             if k: [cord(mb, [Vector((x+math.sin(a)*w_, -Y-r-.12-.02*q, zt-.17-math.cos(a)*h_)) for a in [6.2832*i/12 for i in range(13)]], .020) for q, (w_, h_) in enumerate(((.13, .27), (.15, .30), (.11, .25)))]
             else:
                 with put(mb, x-.02, -Y-r-.13, zt+.02): mb.M = mb.M @ Matrix.Rotation(math.radians(90), 4, 'Y'); axe(mb, R, (0, 0, -.18), 0, 0, .95)
-        for x in (-2.95, -2.6, -.95, .72, 1.08, 2.62, 2.95): herbs(mb, R, x+R.uniform(-.05, .05), H-.56, yp+.16)
-        lantern(mb, R, -1.0, yp+.12, H-.55)
-        for x, L_ in ((-3.52, 1.7), (-3.38, 1.45), (3.50, 1.6)): lay(mb, R, Vector((x, -Y-.62, .02)), Vector((x+.05, -Y-.22, L_)), .14, .035, Vector((1, 0, 0)))
+        for x in (-3.15, -.85, .85, 3.15): herbs(mb, R, x+R.uniform(-.05, .05), H-.36, yp+.16)
+        for x, L_ in ((-3.56, 1.7), (-3.44, 1.45), (3.56, 1.6)): lay(mb, R, Vector((x, -Y-.62, .02)), Vector((x+.05, -Y-.22, L_)), .12, .035, Vector((1, 0, 0)))
         with put(mb, 1.22, -Y-.55, 0): barrel(mb, R, .27, .74)
-        rope_coil(mb, R, -.95, yp-.35, .03, .24, 4); chips(mb, R, 1.3, yp-1.2, 1.0, 34)
+        rope_coil(mb, R, -.95, yp-.35, .03, .24, 4)
+    lp = [(-2.35, yp+.15), (0., yp+.15), (2.35, yp+.15)]; [porch_lantern(mb, R, x, y, H-.33, .08, 1.) for x, y in lp]
+    lamplight(mb, 0, [(x, y+.1, H-.6) for x, y in lp]+[(-2.2, -Y-.4, 1.3), (2.1, -Y-.4, 1.3), (-.05, -Y-.5, 1.3)], 1.25, .72)
+    curved_roof(mb, R, f, 4, .27, moss=1., rafters=10); curved_roof(mb, R, g, 3, .27, moss=1., rafters=8)
+    horn_ridge(mb, R, f, .46, .56, .17); ridge_moss(mb, R, f, g, 2*X+1.7)
+    for u, sg in ((0, -1), (1, 1)): [scroll_beam(mb, R, [h(u, v)+Vector((sg*.09, 0, .01)) for v in (.97, .70, .44, .20, .06, 0)], (0, s_, 0), .14, .21) for h, s_ in ((f, -1), (g, 1))]
+    chips(mb, R, 1.3, yp-1.2, 1.0, 34)
     for x, y, h in ((-1.0, yp-.75, .42), (-2.2, yp-.9, .5), (1.2, yp-1.2, .38), (3.6, yp-.6, .45)): bark_log(mb, R, (x, y, -.05), (x, y, h), .25, .22, seg=2)
     axe(mb, R, (1.2, yp-1.2, .40), 25, -14, .85); [log(mb, R, (R.uniform(.4, 2.4), yp-1.5+R.uniform(-.3, .4), .07), (R.uniform(.4, 2.4), yp-1.2+R.uniform(-.3, .4), .07), .07, seg=1) for _ in range(L3(6, 3, 1))]
-    for x in (-3.0, -2.75, 2.8, 3.0): herbs(mb, R, x, 1.95, -Y-r-.15)
-    lantern(mb, R, 1.35, yp+.0, 1.75)
     return mb, [((-X-.2, -Y-.2, -.4), (X+.2, Y+.2, H+.4)), ((-X, -1.2, H+.4), (X, 1.2, H+1.5)), ((X+.2, -1.6, 0), (X+1.05, 1.6, .85)), ((-3.6, yp-.1, 0), (-1.6, yp+.32, .52)), ((1.6, yp-.1, 0), (3.6, yp+.32, .52))]+[((x-.2, yp-.05, -.4), (x+.2, yp+.35, H)) for x in (-X-.35, -1.35, 1.35, X+.35)]
 def tree_house(R):
     mb = MB(); F = 3.5; bark = '#8E6E54'
