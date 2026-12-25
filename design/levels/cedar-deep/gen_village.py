@@ -35,15 +35,15 @@ NORTH = 10                  # dove la strada lascia il villaggio verso l'anello 
 HUMP, HUMP_RISE, HUMP_REACH = (-4.0, -8.5), 1.9, 7.5
 # Lo sperone a sinistra porta la casa alta sopra la strada; la parete gira attorno alla rimessa e alla dispensa.
 TERRACE = [world(p) for p in [(2.2, 27.2), (9.7, 26.6), (9.9, 22.4), (12.4, 20.6), (12.6, 16.0), (15.4, 13.6), (22, 12.2), (33, 12.4), (43, 20), (44, 40),
-                              (32, 52), (16, 52.5), (9.8, 49.2), (6.2, 45.2), (2.0, 43.2), (2.2, 36.5)]]
+                              (32, 52), (15.5, 53.5), (8.0, 51.0), (6.0, 45.6), (2.0, 43.2), (2.2, 36.5)]]
 TERRACE_RISE = 5.0
-TREE_RISE = 14.0
+TREE_RISE = 16.5
 GROWN = 1.35                # i due cedri del villaggio e i giganti dello sfondo
 RING_REACH = 6.65           # dal centro del tronco grosso al varco della passerella
 FAR_REACH = 5.6             # lo stesso per il cedro C, di grossezza normale
 BRIDGE = 18.0
 LOW_BRIDGE = 10.3           # dal cedro allo sperone
-HIGH_BRIDGE = 14.4          # fra i due cedri, dietro la casa alta
+HIGH_BRIDGE = 16.4          # fra i due cedri, dietro la casa alta
 
 
 def beyond(p, way, metres):
@@ -52,13 +52,13 @@ def beyond(p, way, metres):
     return (p[0] + way[0] / n * metres, p[1] + way[1] / n * metres)
 
 
-LOW_WAY, HIGH_WAY = (0.9375, -0.348), (0.978, 0.209)
+LOW_WAY, HIGH_WAY = (0.9375, -0.348), (0.970, 0.242)
 CEDAR_A = (-12.5, 33.5)
 CEDAR_B = beyond(CEDAR_A, HIGH_WAY, HIGH_BRIDGE + 2 * RING_REACH)          # sulla terrazza, oltre il ponte alto
 CEDAR_C = beyond(CEDAR_A, LOW_WAY, -BRIDGE - RING_REACH - FAR_REACH)       # nel bosco, oltre il ponte basso
 CEDARS = [world(p) for p in (CEDAR_A, CEDAR_B, CEDAR_C)]
 CEDAR_PAD = 6.5
-CEDAR_YAW = (0, 305, 0)       # radici girate dove non restano sospese ne' chiudono la strada
+CEDAR_YAW = (0, 320, 0)       # radici girate dove non restano sospese ne' chiudono la strada
 # Cedri giganti che chiudono il cielo dietro il villaggio, come nella tavola: (u, v), scala, giro.
 BACK_CEDARS = [((35.0, 60.0), 1.4, 210), ((47.0, 49.8), 1.25, 60), ((2.5, 84.0), 1.5, 65), ((18.0, 88.0), 1.45, 65),
                ((44.3, 72.0), 1.5, 90), ((-33.9, 79.4), 1.45, 110), ((-43.1, 88.9), 1.5, 205), ((-48.8, 57.9), 1.3, 120), ((-8.2, 103.4), 1.6, 220),
@@ -236,15 +236,17 @@ def objects(yard):
         out.append(dict(k="giant_cedar", x=world(p)[0], z=world(p)[1], yaw=turn, zone="yard", s=size))
     put("forest_rope_bridge_10", beyond(CEDAR_A, LOW_WAY, RING_REACH + LOW_BRIDGE / 2), TERRACE_RISE, low)
     put("forest_rope_bridge_18", beyond(CEDAR_A, LOW_WAY, -RING_REACH - BRIDGE / 2), TERRACE_RISE, low)
-    put("forest_rope_bridge_14", beyond(CEDAR_A, HIGH_WAY, RING_REACH + HIGH_BRIDGE / 2), TREE_RISE, high)
+    put("forest_rope_bridge_16", beyond(CEDAR_A, HIGH_WAY, RING_REACH + HIGH_BRIDGE / 2), TREE_RISE, high)
     put("forest_trunk_ring_hatch", CEDAR_C, 5.0, low + 180)                 # la chiocciola arriva al varco opposto al ponte
     put("forest_spiral_stair", CEDAR_C, -1.0, low + 180)
     put("forest_great_ring_hatch", CEDAR_A, TERRACE_RISE, low)
     put("forest_great_spiral_6", CEDAR_A, -1.0, low)
-    left, right = (-HIGH_WAY[0], -HIGH_WAY[1]), HIGH_WAY
-    for cedar, turn, way in ((CEDAR_A, high, left), (CEDAR_B, high + 180, right)):      # la scala arriva al ponte, la casa sta dall'altra parte
-        put("forest_great_ring_hatch_house", cedar, TREE_RISE, turn)
-        put("forest_great_spiral_9", cedar, TERRACE_RISE, turn)
+    # La scala arriva al ponte; le due case si girano verso il cortile, una a sinistra e una a destra, come nella tavola.
+    for cedar, turn, ring, at in ((CEDAR_A, high, "forest_great_ring_west", 234), (CEDAR_B, high + 180, "forest_great_ring_east", 148)):
+        angle = math.radians(turn + at)
+        way = (math.cos(angle), math.sin(angle))
+        put(ring, cedar, TREE_RISE, turn)
+        put("forest_great_spiral_11", cedar, TERRACE_RISE, turn)
         put("forest_great_ring_house", beyond(cedar, way, RING_HOUSE_OUT), TREE_RISE, facing(*way))
     for kind, p, yaw, rise in THINGS:
         put(kind, p, rise, yaw, not kind.startswith("forest_"))
