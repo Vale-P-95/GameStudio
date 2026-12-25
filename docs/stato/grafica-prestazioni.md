@@ -19,6 +19,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Problemi aperti
 - Molte tecniche non sono mai state misurate in millisecondi sul PC.
 - PR 523 (mipmap) e 251 (skill) aperte da giorni.
+- Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
 - Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
 
 ## Prossimo passo
