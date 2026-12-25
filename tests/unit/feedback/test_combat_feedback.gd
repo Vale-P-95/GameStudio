@@ -14,8 +14,12 @@ func after_test() -> void:
 	Engine.time_scale = 1.0
 
 
+## Waits on the clock that the feedback reads: a timer started in a slow frame counts that whole
+## frame too and rings early.
 func _wait_real(seconds: float) -> void:
-	await get_tree().create_timer(seconds, true, false, true).timeout
+	var until := Time.get_ticks_usec() + int(seconds * 1_000_000.0)
+	while Time.get_ticks_usec() < until:
+		await get_tree().process_frame
 	await get_tree().process_frame
 
 
