@@ -47,6 +47,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
+| Memoria della posa | carne con inerzia e muscoli | in prova |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
@@ -55,6 +56,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | in prova |
 | Regista del fotogramma | niente scatti da lavori pesanti | in prova |
 | Lontananza in cartolina | fluidità nelle vedute | in prova |
+| Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
 | Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
 | Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
 | Pennellate ancorate in lontananza | ciuffi in luce e in ombra lontano | scartata |
@@ -125,6 +127,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** memoria video in più circa 45 MB.
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
+
+### Kit dei contenitori
+- **Stato:** in uso come strumento; i modelli non sono ancora posati nelle terre.
+- **Problema:** 56 contenitori con apertura propria, senza crediti e senza texture nuove.
+- **Come funziona:** script Blender sopra i kit di armi e oggetti; parti con perno e passi di un'unica animazione `open` (o una forma che si trasforma), superfici 4K condivise. Ai materiali morbidi (intrecci, corde, stoffe) si abbassa la maschera degli spigoli, altrimenti lo shader li consuma e li sbiadisce.
+- **Come si usa:** `tools/blender/containers/build.py`, poi `link_weapon_materials.py`; in gioco `ContainerModel.create(...)`.
+- **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
+- **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
+- **Dove sta:** `assets/art/3d/props/containers/`.
 
 ## Tecniche pronte ma spente
 
@@ -240,6 +251,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Come si usa:** progetto Godot autonomo, comandi nel suo README.
 - **Misurato:** cloud, resto del gioco simulato: fotogrammi oltre 16,7 ms da 229 a 2. Millisecondi sul PC non misurati.
 - **Limiti:** non accorcia un passo grosso; l'anticipo sul movimento non ha dato vantaggi.
+- **Verdetto per ora (25/12/2026):** non si aggancia. Nelle misure esistenti nessuno scatto del gioco viene dal creare oggetti mentre si gioca; l'erba ha già il suo limite di 3 ms. Da riaprire se `popin_walk bench` sul PC mostra picchi con `process_ms` alto e nodi nuovi.
 - **Dove sta:** [prototypes/grafica-nuova/regista-fotogramma](../prototypes/grafica-nuova/regista-fotogramma/README.md).
 
 ### Lontananza in cartolina
@@ -336,3 +348,13 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 ## Idee non ancora provate
 
 Classifica con stime e fonti in [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md): impronte su neve e fango, fumo illuminato da sei lati, particelle che rimbalzano, ombre di contatto. Ricerche: [tech/ricerca-tecniche-godot-2026-12.md](tech/ricerca-tecniche-godot-2026-12.md), [tech/salto-grafico-godot-4.7.md](tech/salto-grafico-godot-4.7.md). Strumenti esterni provati e messi da parte: fine di [ERRORI.md](ERRORI.md).
+
+### Memoria della posa (animazione viva)
+- **Stato:** in prova, in un progetto a sé (`prototypes/anim_viva/`). Il gioco non è cambiato.
+- **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
+- **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello.
+- **Come si usa:** `LivingBody.attach(modello)`.
+- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa). Costo sulla scheda video non misurato.
+- **Limiti:** va incluso negli shader delle creature del gioco; vettori di movimento (TAA, FSR2) non aggiornati, da provare; la mappa va preparata all'importazione.
+- **Scartata:** la pennellata d'inchiostro sui colpi (Valerio, 25/12/2026): si leggeva come una macchia nera sul corpo. Vedi I-163.
+- **Dove sta:** `prototypes/anim_viva/README.md`.

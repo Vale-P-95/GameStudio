@@ -50,13 +50,15 @@ func in_reach(body: Node3D) -> GatherPoint:
 	return null
 
 
-## Display name of what a point gives.
+## Display name of what a point gives, in the current language.
 static func item_name(point: GatherPoint, catalog: ItemCatalog) -> String:
 	var material := catalog.get_material(point.item_id)
 	if material != null:
-		return material.display_name
+		return TranslationServer.translate(material.display_name)
 	var consumable := catalog.get_consumable(point.item_id)
-	return consumable.display_name if consumable != null else String(point.item_id)
+	if consumable == null:
+		return String(point.item_id)
+	return TranslationServer.translate(consumable.display_name)
 
 
 ## Puts the point's yield, `times` over, in the stores. False if already taken.

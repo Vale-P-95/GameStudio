@@ -24,6 +24,8 @@ var draw := 0.0:
 
 var _mesh: MeshInstance3D
 var _arrow: Node3D
+## Where the string was last, in global space, for when the bow is out of the tree.
+var _last_string_point := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -45,10 +47,14 @@ func follow(wanted: float, loosed: bool, delta: float) -> void:
 		draw = move_toward(draw, wanted, EASE_BACK * delta)
 
 
-## The middle of the string as it is drawn now, in global space.
+## The middle of the string as it is drawn now, in global space. A bow already
+## put away (weapon changed while the hand lets go) keeps its last point.
 func string_point() -> Vector3:
+	if not is_inside_tree():
+		return _last_string_point
 	var on_bow := STRING_AT_REST.lerp(STRING_DRAWN, draw)
-	return _mesh.global_transform * on_bow if _mesh != null else global_position
+	_last_string_point = (_mesh.global_transform * on_bow if _mesh != null else global_position)
+	return _last_string_point
 
 
 ## True while an arrow lies on the string. For tests.
