@@ -5,42 +5,23 @@
    "kind": "stringy",
    "tile": 2.6,
    "relief": 0.11,
-   "plate": [
-    0.17,
-    2.0
-   ],
+   "plate": [0.17, 2.0],
    "seed": 3,
    "wobble": 0.42,
    "ragged": 0.1,
    "curl": 0.45,
    "cover": 1.8,
    "wave": 0.32,
-   "shreds": [
-    0.07,
-    1.0,
-    0.26
-   ],
-   "fibre": [
-    0.012,
-    0.42,
-    0.045
-   ],
+   "shreds": [0.07, 1.0, 0.26],
+   "fibre": [0.012, 0.42, 0.045],
    "scan": {
     "name": "metasequoia_bark",
     "metres": 1.3,
     "much": 0.05,
     "tone": 0.08
    },
-   "tones": [
-    "#43201A",
-    "#7A3C28",
-    "#A3583A",
-    "#C98258"
-   ],
-   "second": [
-    "#8C6A58",
-    0.3
-   ],
+   "tones": ["#43201A", "#7A3C28", "#A3583A", "#C98258"],
+   "second": ["#8C6A58", 0.3],
    "shade_reach": 2.2,
    "shade": 1.6
   },
@@ -49,154 +30,84 @@
    "kind": "stringy",
    "tile": 1.7,
    "relief": 0.05,
-   "plate": [
-    0.085,
-    1.1
-   ],
+   "plate": [0.085, 1.1],
    "seed": 5,
    "wobble": 0.34,
    "ragged": 0.12,
    "curl": 0.4,
    "cover": 1.7,
    "wave": 0.28,
-   "shreds": [
-    0.035,
-    0.55,
-    0.28
-   ],
-   "fibre": [
-    0.007,
-    0.3,
-    0.05
-   ],
+   "shreds": [0.035, 0.55, 0.28],
+   "fibre": [0.007, 0.3, 0.05],
    "scan": {
     "name": "chinese_cedar_bark",
     "metres": 1.7,
     "much": 0.05,
     "tone": 0.08
    },
-   "tones": [
-    "#4A261C",
-    "#86482F",
-    "#AE6845",
-    "#CF946A"
-   ],
-   "second": [
-    "#7C6858",
-    0.22
-   ],
+   "tones": ["#4A261C", "#86482F", "#AE6845", "#CF946A"],
+   "second": ["#7C6858", 0.22],
    "shade_reach": 1.3
   },
   "cedar_mossy": {
    "land": "cedar_deep",
    "like": "cedar_column",
    "seed": 15,
-   "plate": [
-    0.11,
-    1.2
-   ],
+   "plate": [0.11, 1.2],
    "relief": 0.065,
-   "tones": [
-    "#38302A",
-    "#5E5248",
-    "#83766A",
-    "#A99C8C"
-   ],
-   "second": [
-    "#6C7048",
-    0.35
-   ],
+   "tones": ["#38302A", "#5E5248", "#83766A", "#A99C8C"],
+   "second": ["#6C7048", 0.35],
    "floor": "#465026",
-   "lichen": [
-    "#A9B08C",
-    0.26,
-    0.05
-   ]
+   "lichen": ["#A9B08C", 0.26, 0.05]
   },
   "cedar_young": {
    "land": "cedar_deep",
    "kind": "stringy",
    "tile": 0.8,
    "relief": 0.012,
-   "plate": [
-    0.035,
-    0.65
-   ],
+   "plate": [0.035, 0.65],
    "seed": 8,
    "wobble": 0.35,
    "ragged": 0.1,
    "curl": 0.9,
    "cover": 1.5,
    "wave": 0.3,
-   "shreds": [
-    0.012,
-    0.35,
-    0.4
-   ],
-   "fibre": [
-    0.003,
-    0.2,
-    0.05
-   ],
+   "shreds": [0.012, 0.35, 0.4],
+   "fibre": [0.003, 0.2, 0.05],
    "scan": {
     "name": "metasequoia_bark",
     "metres": 0.8,
     "much": 0.04,
     "tone": 0.06
    },
-   "tones": [
-    "#6A3622",
-    "#96532F",
-    "#B87144",
-    "#D79C68"
-   ],
-   "second": [
-    "#8A7360",
-    0.25
-   ]
+   "tones": ["#6A3622", "#96532F", "#B87144", "#D79C68"],
+   "second": ["#8A7360", 0.25]
   },
   "cedar_burnt": {
    "land": "cedar_deep",
    "like": "cedar_giant",
    "seed": 23,
-   "plate": [
-    0.16,
-    1.1
-   ],
+   "plate": [0.16, 1.1],
    "char": 0.85
   },
   "fern_deep": {
    "land": "cedar_deep",
    "like": "cedar_young",
    "seed": 23,
-   "plate": [
-    0.022,
-    0.16
-   ],
+   "plate": [0.022, 0.16],
    "relief": 0.022,
    "wobble": 0.6,
    "ragged": 0.35,
    "curl": 0.5,
-   "tones": [
-    "#2E211B",
-    "#4C362A",
-    "#6E5140",
-    "#93745B"
-   ],
-   "second": [
-    "#5C6238",
-    0.2
-   ]
+   "tones": ["#2E211B", "#4C362A", "#6E5140", "#93745B"],
+   "second": ["#5C6238", 0.2]
   },
   "hemlock": {
    "land": "cedar_deep",
    "kind": "furrowed",
    "tile": 0.8,
    "relief": 0.024,
-   "plate": [
-    0.042,
-    0.15
-   ],
+   "plate": [0.042, 0.15],
    "bevel": 0.006,
    "seed": 4,
    "gap": 0.07,
@@ -206,50 +117,25 @@
    "ragged": 0.35,
    "uneven": 0.45,
    "steps": 2,
-   "cross": [
-    0.022,
-    0.022,
-    0.18
-   ],
-   "fibre": [
-    0.003,
-    0.04,
-    0.05
-   ],
+   "cross": [0.022, 0.022, 0.18],
+   "fibre": [0.003, 0.04, 0.05],
    "scan": {
     "name": "bark_platanus",
     "metres": 0.8,
     "much": 0.08,
     "tone": 0.1
    },
-   "tones": [
-    "#4C3A34",
-    "#6B584C",
-    "#8A7466",
-    "#AC9684"
-   ],
-   "second": [
-    "#7A6A66",
-    0.3
-   ],
+   "tones": ["#4C3A34", "#6B584C", "#8A7466", "#AC9684"],
+   "second": ["#7A6A66", 0.3],
    "floor": "#6A4030",
-   "scales": [
-    [
-     0.02,
-     0.03,
-     0.3
-    ]
-   ]
+   "scales": [[0.02, 0.03, 0.3]]
   },
   "alder_marsh": {
    "land": "stillmere",
    "kind": "furrowed",
    "tile": 0.8,
    "relief": 0.018,
-   "plate": [
-    0.075,
-    0.2
-   ],
+   "plate": [0.075, 0.2],
    "bevel": 0.007,
    "seed": 2,
    "gap": 0.05,
@@ -258,46 +144,20 @@
    "ragged": 0.3,
    "uneven": 0.35,
    "lean": 0.1,
-   "cross": [
-    0.03,
-    0.05,
-    0.16
-   ],
-   "fibre": [
-    0.003,
-    0.03,
-    0.03
-   ],
+   "cross": [0.03, 0.05, 0.16],
+   "fibre": [0.003, 0.03, 0.03],
    "scan": {
     "name": "japanese_zelkova_bark",
     "metres": 0.8,
     "much": 0.05,
     "tone": 0.08
    },
-   "tones": [
-    "#423D33",
-    "#696350",
-    "#8B836A",
-    "#ADA388"
-   ],
-   "second": [
-    "#6C7449",
-    0.38
-   ],
-   "lichen": [
-    "#C4C9B4",
-    0.4,
-    0.022
-   ],
+   "tones": ["#423D33", "#696350", "#8B836A", "#ADA388"],
+   "second": ["#6C7449", 0.38],
+   "lichen": ["#C4C9B4", 0.4, 0.022],
    "wet": 0.5,
    "tight": 1.5,
-   "scales": [
-    [
-     0.035,
-     0.05,
-     0.22
-    ]
-   ],
+   "scales": [[0.035, 0.05, 0.22]],
    "floor": "#3C3A2E"
   },
   "willow_marsh": {
@@ -305,10 +165,7 @@
    "kind": "furrowed",
    "tile": 1.0,
    "relief": 0.045,
-   "plate": [
-    0.062,
-    0.42
-   ],
+   "plate": [0.062, 0.42],
    "bevel": 0.014,
    "seed": 12,
    "gap": 0.17,
@@ -317,32 +174,16 @@
    "ragged": 0.12,
    "uneven": 0.35,
    "lean": 0.25,
-   "cross": [
-    0.05,
-    0.1,
-    0.25
-   ],
-   "fibre": [
-    0.004,
-    0.08,
-    0.06
-   ],
+   "cross": [0.05, 0.1, 0.25],
+   "fibre": [0.004, 0.08, 0.06],
    "scan": {
     "name": "bark_willow_02",
     "metres": 1.0,
     "much": 0.12,
     "tone": 0.1
    },
-   "tones": [
-    "#4A4036",
-    "#776954",
-    "#9C8C70",
-    "#C2B392"
-   ],
-   "second": [
-    "#7A7C58",
-    0.3
-   ],
+   "tones": ["#4A4036", "#776954", "#9C8C70", "#C2B392"],
+   "second": ["#7A7C58", 0.3],
    "tight": 1.8
   },
   "swamp_cypress": {
@@ -350,42 +191,23 @@
    "kind": "stringy",
    "tile": 1.2,
    "relief": 0.032,
-   "plate": [
-    0.06,
-    0.9
-   ],
+   "plate": [0.06, 0.9],
    "seed": 31,
    "wobble": 0.45,
    "ragged": 0.12,
    "curl": 0.2,
    "cover": 1.8,
    "wave": 0.6,
-   "shreds": [
-    0.022,
-    0.4,
-    0.3
-   ],
-   "fibre": [
-    0.005,
-    0.2,
-    0.05
-   ],
+   "shreds": [0.022, 0.4, 0.3],
+   "fibre": [0.005, 0.2, 0.05],
    "scan": {
     "name": "metasequoia_bark",
     "metres": 1.2,
     "much": 0.05,
     "tone": 0.08
    },
-   "tones": [
-    "#46342A",
-    "#76594A",
-    "#9C7C64",
-    "#C2A488"
-   ],
-   "second": [
-    "#6E7254",
-    0.25
-   ],
+   "tones": ["#46342A", "#76594A", "#9C7C64", "#C2A488"],
+   "second": ["#6E7254", 0.25],
    "wet": 0.7
   },
   "birch_dead": {
@@ -394,28 +216,10 @@
    "tile": 0.8,
    "relief": 0.007,
    "seed": 6,
-   "lenticels": [
-    0.085,
-    0.016,
-    0.34,
-    0.35
-   ],
-   "splits": [
-    0.3,
-    0.2,
-    0.22,
-    0.8
-   ],
-   "fibre": [
-    0.03,
-    0.004,
-    0.03
-   ],
-   "peels": [
-    0.45,
-    0.17,
-    0.1
-   ],
+   "lenticels": [0.085, 0.016, 0.34, 0.35],
+   "splits": [0.3, 0.2, 0.22, 0.8],
+   "fibre": [0.03, 0.004, 0.03],
+   "peels": [0.45, 0.17, 0.1],
    "loose": 0.3,
    "scan": {
     "name": "sakura_bark",
@@ -423,33 +227,18 @@
     "much": 0.05,
     "tone": 0.05
    },
-   "tones": [
-    "#8E8C86",
-    "#B4B2A8",
-    "#CCCAC0",
-    "#E0DED4"
-   ],
+   "tones": ["#8E8C86", "#B4B2A8", "#CCCAC0", "#E0DED4"],
    "marks": "#4A443E",
    "under": "#B49C80",
-   "second": [
-    "#8E9A7A",
-    0.3
-   ],
-   "lichen": [
-    "#A7B089",
-    0.22,
-    0.02
-   ]
+   "second": ["#8E9A7A", 0.3],
+   "lichen": ["#A7B089", 0.22, 0.02]
   },
   "oak_plains": {
    "land": "hollow_plains",
    "kind": "furrowed",
    "tile": 1.0,
    "relief": 0.045,
-   "plate": [
-    0.058,
-    0.3
-   ],
+   "plate": [0.058, 0.3],
    "bevel": 0.009,
    "seed": 7,
    "gap": 0.13,
@@ -458,72 +247,33 @@
    "ragged": 0.24,
    "uneven": 0.42,
    "lean": 0.2,
-   "cross": [
-    0.036,
-    0.05,
-    0.3
-   ],
-   "fibre": [
-    0.004,
-    0.07,
-    0.05
-   ],
+   "cross": [0.036, 0.05, 0.3],
+   "fibre": [0.004, 0.07, 0.05],
    "scan": {
     "name": "bark_brown_02",
     "metres": 0.5,
     "much": 0.09,
     "tone": 0.1
    },
-   "tones": [
-    "#4A3426",
-    "#7A5A40",
-    "#A07C56",
-    "#C6A478"
-   ],
-   "second": [
-    "#8E8272",
-    0.35
-   ],
+   "tones": ["#4A3426", "#7A5A40", "#A07C56", "#C6A478"],
+   "second": ["#8E8272", 0.35],
    "floor": "#38261E",
    "tight": 2.6,
    "steps": 3,
-   "scales": [
-    [
-     0.03,
-     0.06,
-     0.22
-    ]
-   ]
+   "scales": [[0.03, 0.06, 0.22]]
   },
   "oak_dry": {
    "land": "hollow_plains",
    "like": "oak_plains",
    "seed": 17,
-   "plate": [
-    0.062,
-    0.36
-   ],
+   "plate": [0.062, 0.36],
    "relief": 0.046,
    "gap": 0.11,
-   "tones": [
-    "#5A4434",
-    "#86694E",
-    "#A3845F",
-    "#BFA279"
-   ],
-   "second": [
-    "#A89C8C",
-    0.5
-   ],
+   "tones": ["#5A4434", "#86694E", "#A3845F", "#BFA279"],
+   "second": ["#A89C8C", 0.5],
    "tight": 2.4,
    "floor": "#5C4534",
-   "scales": [
-    [
-     0.026,
-     0.07,
-     0.26
-    ]
-   ]
+   "scales": [[0.026, 0.07, 0.26]]
   },
   "poplar_banner": {
    "land": "hollow_plains",
@@ -531,69 +281,36 @@
    "tile": 1.0,
    "relief": 0.016,
    "seed": 9,
-   "splits": [
-    0.11,
-    0.12,
-    0.24,
-    0.4
-   ],
-   "lenticels": [
-    0.07,
-    0.018,
-    0.42,
-    0.2
-   ],
+   "splits": [0.11, 0.12, 0.24, 0.4],
+   "lenticels": [0.07, 0.018, 0.42, 0.2],
    "swell": 0.08,
-   "fibre": [
-    0.004,
-    0.05,
-    0.03
-   ],
+   "fibre": [0.004, 0.05, 0.03],
    "scan": {
     "name": "japanese_hackberry_bark",
     "metres": 1.0,
     "much": 0.05,
     "tone": 0.05
    },
-   "tones": [
-    "#8A7C64",
-    "#AEA286",
-    "#C8BD9F",
-    "#DCD3BA"
-   ],
+   "tones": ["#8A7C64", "#AEA286", "#C8BD9F", "#DCD3BA"],
    "marks": "#7A624A",
-   "second": [
-    "#A8A284",
-    0.3
-   ],
+   "second": ["#A8A284", 0.3],
    "marks_much": 0.6,
    "wash": 0.34,
-   "lichen": [
-    "#A9AE98",
-    0.14,
-    0.045
-   ]
+   "lichen": ["#A9AE98", 0.14, 0.045]
   },
   "thorn_plains": {
    "land": "hollow_plains",
    "kind": "stringy",
    "tile": 0.8,
    "relief": 0.022,
-   "plate": [
-    0.06,
-    0.7
-   ],
+   "plate": [0.06, 0.7],
    "seed": 19,
    "wobble": 1.1,
    "ragged": 0.08,
    "curl": 0.1,
    "cover": 1.7,
    "wave": 1.1,
-   "fibre": [
-    0.004,
-    0.12,
-    0.06
-   ],
+   "fibre": [0.004, 0.12, 0.06],
    "scan": {
     "name": "bark_willow_02",
     "metres": 0.8,
@@ -601,26 +318,15 @@
     "tone": 0.08
    },
    "twist": 1,
-   "tones": [
-    "#55382E",
-    "#8A6450",
-    "#B08A70",
-    "#D4B294"
-   ],
-   "second": [
-    "#8C7E80",
-    0.35
-   ]
+   "tones": ["#55382E", "#8A6450", "#B08A70", "#D4B294"],
+   "second": ["#8C7E80", 0.35]
   },
   "pine_vales": {
    "land": "eight_vales",
    "kind": "furrowed",
    "tile": 1.2,
    "relief": 0.05,
-   "plate": [
-    0.15,
-    0.34
-   ],
+   "plate": [0.15, 0.34],
    "bevel": 0.022,
    "seed": 10,
    "gap": 0.055,
@@ -630,46 +336,19 @@
    "uneven": 0.35,
    "lean": 0.3,
    "steps": 6,
-   "cross": [
-    0.06,
-    0.07,
-    0.08
-   ],
-   "fibre": [
-    0.006,
-    0.03,
-    0.03
-   ],
+   "cross": [0.06, 0.07, 0.08],
+   "fibre": [0.006, 0.03, 0.03],
    "scan": {
     "name": "pine_bark",
     "metres": 1.2,
     "much": 0.06,
     "tone": 0.08
    },
-   "tones": [
-    "#7A3C2A",
-    "#7E5A50",
-    "#8C7672",
-    "#AC9A92"
-   ],
-   "second": [
-    "#6E6A80",
-    0.4
-   ],
+   "tones": ["#7A3C2A", "#7E5A50", "#8C7672", "#AC9A92"],
+   "second": ["#6E6A80", 0.4],
    "floor": "#6E2E1E",
    "tight": 1.4,
-   "scales": [
-    [
-     0.07,
-     0.1,
-     0.42
-    ],
-    [
-     0.035,
-     0.05,
-     0.22
-    ]
-   ]
+   "scales": [[0.07, 0.1, 0.42], [0.035, 0.05, 0.22]]
   },
   "maple_vales": {
    "land": "eight_vales",
@@ -677,44 +356,24 @@
    "tile": 0.9,
    "relief": 0.012,
    "seed": 14,
-   "flakes": [
-    0.085,
-    0.14,
-    0.3,
-    0.55
-   ],
-   "fibre": [
-    0.003,
-    0.06,
-    0.05
-   ],
+   "flakes": [0.085, 0.14, 0.3, 0.55],
+   "fibre": [0.003, 0.06, 0.05],
    "scan": {
     "name": "trident_maple_bark",
     "metres": 0.9,
     "much": 0.09,
     "tone": 0.09
    },
-   "tones": [
-    "#5C5650",
-    "#7E766E",
-    "#9C948A",
-    "#BAB2A6"
-   ],
+   "tones": ["#5C5650", "#7E766E", "#9C948A", "#BAB2A6"],
    "under": "#B0683E",
-   "second": [
-    "#7C8468",
-    0.3
-   ]
+   "second": ["#7C8468", 0.3]
   },
   "ginkgo_vales": {
    "land": "eight_vales",
    "kind": "furrowed",
    "tile": 1.0,
    "relief": 0.03,
-   "plate": [
-    0.05,
-    0.5
-   ],
+   "plate": [0.05, 0.5],
    "bevel": 0.019,
    "seed": 24,
    "gap": 0.07,
@@ -722,32 +381,16 @@
    "wobble": 0.95,
    "ragged": 0.18,
    "uneven": 0.3,
-   "cross": [
-    0.03,
-    0.09,
-    0.16
-   ],
-   "fibre": [
-    0.004,
-    0.06,
-    0.05
-   ],
+   "cross": [0.03, 0.09, 0.16],
+   "fibre": [0.004, 0.06, 0.05],
    "scan": {
     "name": "bark_brown_01",
     "metres": 0.5,
     "much": 0.1,
     "tone": 0.08
    },
-   "tones": [
-    "#806A54",
-    "#988570",
-    "#B2A08A",
-    "#CCBEA4"
-   ],
-   "second": [
-    "#9A9088",
-    0.3
-   ],
+   "tones": ["#806A54", "#988570", "#B2A08A", "#CCBEA4"],
+   "second": ["#9A9088", 0.3],
    "tight": 2.2,
    "floor": "#8A6446",
    "shade": 0.65,
@@ -759,97 +402,46 @@
    "tile": 0.8,
    "relief": 0.009,
    "seed": 16,
-   "lenticels": [
-    0.1,
-    0.018,
-    0.55,
-    0.3
-   ],
-   "peels": [
-    0.5,
-    0.13,
-    0.16
-   ],
+   "lenticels": [0.1, 0.018, 0.55, 0.3],
+   "peels": [0.5, 0.13, 0.16],
    "loose": 0.5,
-   "fibre": [
-    0.04,
-    0.004,
-    0.05
-   ],
+   "fibre": [0.04, 0.004, 0.05],
    "scan": {
     "name": "sakura_bark",
     "metres": 0.8,
     "much": 0.1,
     "tone": 0.08
    },
-   "tones": [
-    "#4E302C",
-    "#744A42",
-    "#966A5C",
-    "#BA9280"
-   ],
+   "tones": ["#4E302C", "#744A42", "#966A5C", "#BA9280"],
    "marks": "#C09A7C",
    "under": "#A4603E",
-   "second": [
-    "#7C7270",
-    0.4
-   ],
-   "lichen": [
-    "#B4BC9C",
-    0.18,
-    0.03
-   ]
+   "second": ["#7C7270", 0.4],
+   "lichen": ["#B4BC9C", 0.18, 0.03]
   },
   "pine_coast": {
    "land": "narrows",
    "like": "pine_vales",
    "seed": 20,
-   "plate": [
-    0.11,
-    0.36
-   ],
-   "tones": [
-    "#6A4A38",
-    "#86705E",
-    "#A6927C",
-    "#C8B69C"
-   ],
-   "second": [
-    "#8A9088",
-    0.4
-   ],
+   "plate": [0.11, 0.36],
+   "tones": ["#6A4A38", "#86705E", "#A6927C", "#C8B69C"],
+   "second": ["#8A9088", 0.4],
    "floor": "#54362A",
-   "lichen": [
-    "#B6C2A4",
-    0.25,
-    0.035
-   ]
+   "lichen": ["#B6C2A4", 0.25, 0.035]
   },
   "juniper_cliff": {
    "land": "narrows",
    "kind": "stringy",
    "tile": 0.8,
    "relief": 0.024,
-   "plate": [
-    0.05,
-    0.85
-   ],
+   "plate": [0.05, 0.85],
    "seed": 21,
    "wobble": 0.8,
    "ragged": 0.1,
    "curl": 0.5,
    "cover": 1.7,
    "wave": 0.9,
-   "shreds": [
-    0.018,
-    0.45,
-    0.35
-   ],
-   "fibre": [
-    0.004,
-    0.2,
-    0.07
-   ],
+   "shreds": [0.018, 0.45, 0.35],
+   "fibre": [0.004, 0.2, 0.07],
    "scan": {
     "name": "japanese_cedar_bark",
     "metres": 0.8,
@@ -857,16 +449,8 @@
     "tone": 0.06
    },
    "twist": 1,
-   "tones": [
-    "#4E4842",
-    "#7A736A",
-    "#A29A8E",
-    "#CCC5B6"
-   ],
-   "second": [
-    "#96705A",
-    0.28
-   ]
+   "tones": ["#4E4842", "#7A736A", "#A29A8E", "#CCC5B6"],
+   "second": ["#96705A", 0.28]
   },
   "fig_wall": {
    "land": "narrows",
@@ -875,45 +459,19 @@
    "relief": 0.016,
    "seed": 22,
    "swell": 0.5,
-   "lenticels": [
-    0.04,
-    0.012,
-    0.3,
-    0.1
-   ],
-   "splits": [
-    0.33,
-    0.2,
-    0.18,
-    0.3
-   ],
-   "fibre": [
-    0.05,
-    0.008,
-    0.05
-   ],
-   "knots": [
-    3,
-    0.06,
-    0.5
-   ],
+   "lenticels": [0.04, 0.012, 0.3, 0.1],
+   "splits": [0.33, 0.2, 0.18, 0.3],
+   "fibre": [0.05, 0.008, 0.05],
+   "knots": [3, 0.06, 0.5],
    "scan": {
     "name": "fever_tree_bark",
     "metres": 1.0,
     "much": 0.08,
     "tone": 0.05
    },
-   "tones": [
-    "#77695A",
-    "#9C8C78",
-    "#BAAA92",
-    "#D4C8AE"
-   ],
+   "tones": ["#77695A", "#9C8C78", "#BAAA92", "#D4C8AE"],
    "marks": "#5C4C40",
-   "second": [
-    "#8E9478",
-    0.3
-   ]
+   "second": ["#8E9478", 0.3]
   },
   "birch_ice": {
    "land": "floe",
@@ -921,135 +479,67 @@
    "tile": 0.8,
    "relief": 0.008,
    "seed": 26,
-   "lenticels": [
-    0.1,
-    0.018,
-    0.36,
-    0.3
-   ],
-   "peels": [
-    0.4,
-    0.2,
-    0.2
-   ],
+   "lenticels": [0.1, 0.018, 0.36, 0.3],
+   "peels": [0.4, 0.2, 0.2],
    "loose": 0.4,
-   "splits": [
-    0.4,
-    0.25,
-    0.2,
-    0.9
-   ],
-   "fibre": [
-    0.04,
-    0.004,
-    0.03
-   ],
+   "splits": [0.4, 0.25, 0.2, 0.9],
+   "fibre": [0.04, 0.004, 0.03],
    "scan": {
     "name": "sakura_bark",
     "metres": 0.8,
     "much": 0.04,
     "tone": 0.04
    },
-   "tones": [
-    "#B4AEA6",
-    "#D2CCC0",
-    "#E4DCCB",
-    "#F2ECDE"
-   ],
+   "tones": ["#B4AEA6", "#D2CCC0", "#E4DCCB", "#F2ECDE"],
    "marks": "#544A48",
    "under": "#D39A78",
-   "second": [
-    "#B4C0CE",
-    0.35
-   ]
+   "second": ["#B4C0CE", 0.35]
   },
   "pine_frost": {
    "land": "floe",
    "like": "pine_vales",
    "seed": 27,
-   "plate": [
-    0.075,
-    0.16
-   ],
+   "plate": [0.075, 0.16],
    "relief": 0.032,
    "bevel": 0.012,
    "steps": 4,
-   "tones": [
-    "#464A56",
-    "#5E6672",
-    "#7C8692",
-    "#A0AAB4"
-   ],
-   "second": [
-    "#6A5A5C",
-    0.3
-   ],
+   "tones": ["#464A56", "#5E6672", "#7C8692", "#A0AAB4"],
+   "second": ["#6A5A5C", 0.3],
    "floor": "#80604C",
-   "scales": [
-    [
-     0.035,
-     0.05,
-     0.35
-    ]
-   ],
+   "scales": [[0.035, 0.05, 0.35]],
    "shade": 0.55,
    "ink": 0.1,
-   "rim": [
-    "#DDE7EE",
-    0.4
-   ],
-   "lichen": [
-    "#C8D6DC",
-    0.0,
-    0.03
-   ]
+   "rim": ["#DDE7EE", 0.4],
+   "lichen": ["#C8D6DC", 0.0, 0.03]
   },
   "driftwood": {
    "land": "floe",
    "kind": "stringy",
    "tile": 1.0,
    "relief": 0.012,
-   "plate": [
-    0.1,
-    1.6
-   ],
+   "plate": [0.1, 1.6],
    "seed": 28,
    "wobble": 0.6,
    "ragged": 0.03,
    "curl": 0,
    "cover": 2.2,
    "wave": 0.5,
-   "fibre": [
-    0.004,
-    0.35,
-    0.16
-   ],
+   "fibre": [0.004, 0.35, 0.16],
    "scan": {
     "name": "metasequoia_bark",
     "metres": 1.0,
     "much": 0.08,
     "tone": 0.06
    },
-   "tones": [
-    "#837A70",
-    "#ACA396",
-    "#CBC3B4",
-    "#E4DECF"
-   ],
-   "second": [
-    "#A6B0BC",
-    0.3
-   ]
+   "tones": ["#837A70", "#ACA396", "#CBC3B4", "#E4DECF"],
+   "second": ["#A6B0BC", 0.3]
   },
   "linden_city": {
    "land": "scrivenhold",
    "kind": "furrowed",
    "tile": 0.9,
    "relief": 0.02,
-   "plate": [
-    0.042,
-    0.45
-   ],
+   "plate": [0.042, 0.45],
    "bevel": 0.009,
    "seed": 29,
    "gap": 0.12,
@@ -1057,32 +547,16 @@
    "wobble": 0.8,
    "ragged": 0.14,
    "uneven": 0.25,
-   "cross": [
-    0.024,
-    0.08,
-    0.12
-   ],
-   "fibre": [
-    0.003,
-    0.06,
-    0.05
-   ],
+   "cross": [0.024, 0.08, 0.12],
+   "fibre": [0.003, 0.06, 0.05],
    "scan": {
     "name": "tree_bark_03",
     "metres": 0.45,
     "much": 0.1,
     "tone": 0.06
    },
-   "tones": [
-    "#2C2B36",
-    "#474555",
-    "#656374",
-    "#8C8A98"
-   ],
-   "second": [
-    "#585044",
-    0.35
-   ],
+   "tones": ["#2C2B36", "#474555", "#656374", "#8C8A98"],
+   "second": ["#585044", 0.35],
    "tight": 2.2
   },
   "plane_city": {
@@ -1091,97 +565,45 @@
    "tile": 1.2,
    "relief": 0.01,
    "seed": 30,
-   "flakes": [
-    0.12,
-    0.17,
-    0.42,
-    0.5
-   ],
-   "fibre": [
-    0.006,
-    0.02,
-    0.03
-   ],
+   "flakes": [0.12, 0.17, 0.42, 0.5],
+   "fibre": [0.006, 0.02, 0.03],
    "scan": {
     "name": "japanese_sycamore",
     "metres": 1.2,
     "much": 0.06,
     "tone": 0.04
    },
-   "tones": [
-    "#5A5A5C",
-    "#74746F",
-    "#8E8E84",
-    "#AAAA9C"
-   ],
+   "tones": ["#5A5A5C", "#74746F", "#8E8E84", "#AAAA9C"],
    "under": "#B9B594",
-   "second": [
-    "#5E5E70",
-    0.4
-   ]
+   "second": ["#5E5E70", 0.4]
   },
   "knotted_city": {
    "land": "scrivenhold",
    "like": "linden_city",
    "seed": 33,
-   "plate": [
-    0.055,
-    0.26
-   ],
+   "plate": [0.055, 0.26],
    "relief": 0.035,
-   "knots": [
-    4,
-    0.07,
-    0.6
-   ],
+   "knots": [4, 0.07, 0.6],
    "swell": 0.25,
-   "tones": [
-    "#26262E",
-    "#3E3D49",
-    "#5C5A66",
-    "#807E8A"
-   ],
+   "tones": ["#26262E", "#3E3D49", "#5C5A66", "#807E8A"],
    "wobble": 0.9
   },
   "cedar_salt": {
    "land": "narrows",
    "like": "cedar_column",
-   "tones": [
-    "#6A5D50",
-    "#8E8273",
-    "#ADA394",
-    "#CDC6B8"
-   ],
-   "second": [
-    "#A98A6C",
-    0.3
-   ],
+   "tones": ["#6A5D50", "#8E8273", "#ADA394", "#CDC6B8"],
+   "second": ["#A98A6C", 0.3],
    "shade": 1.0,
    "ink": 0.25,
-   "rim": [
-    "#DAD6CA",
-    0.35
-   ],
-   "shreds": [
-    0.035,
-    0.75,
-    0.2
-   ],
+   "rim": ["#DAD6CA", 0.35],
+   "shreds": [0.035, 0.75, 0.2],
    "wash": 0.2
   },
   "cedar_salt_young": {
    "land": "narrows",
    "like": "cedar_young",
-   "tones": [
-    "#6E6052",
-    "#938677",
-    "#B0A595",
-    "#CCC4B4"
-   ],
-   "second": [
-    "#A98A6C",
-    0.3
-   ],
+   "tones": ["#6E6052", "#938677", "#B0A595", "#CCC4B4"],
+   "second": ["#A98A6C", 0.3],
    "shade": 1.0,
    "ink": 0.25,
    "wash": 0.2
@@ -1189,16 +611,8 @@
   "cedar_vales": {
    "land": "eight_vales",
    "like": "cedar_column",
-   "tones": [
-    "#5A3A2E",
-    "#80594A",
-    "#9E7A68",
-    "#BC9E8A"
-   ],
-   "second": [
-    "#7E7A8C",
-    0.4
-   ],
+   "tones": ["#5A3A2E", "#80594A", "#9E7A68", "#BC9E8A"],
+   "second": ["#7E7A8C", 0.4],
    "shade": 1.1,
    "ink": 0.3,
    "wash": 0.18
@@ -1206,16 +620,8 @@
   "cedar_vales_young": {
    "land": "eight_vales",
    "like": "cedar_young",
-   "tones": [
-    "#64412F",
-    "#8C6048",
-    "#AA7F62",
-    "#C6A284"
-   ],
-   "second": [
-    "#7E7A8C",
-    0.3
-   ],
+   "tones": ["#64412F", "#8C6048", "#AA7F62", "#C6A284"],
+   "second": ["#7E7A8C", 0.3],
    "shade": 1.1,
    "ink": 0.3,
    "wash": 0.18
