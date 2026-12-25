@@ -156,6 +156,9 @@ func _build_level_content() -> void:
 	for pool: Dictionary in layout.data.get("pools", []):
 		_add_pool(pool)
 	_add_land_bed()
+	add_child(HorizonShadows.new(false))  # long shadows from a map: true turns them on
+	add_child(MeadowShade.new(false))  # tufts and the shade inside the grass: true turns it on
+	add_child(CanopyVolume.new(false))  # crowns shaded as bodies: true turns them on
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	_add_house_spirit()

@@ -22,8 +22,6 @@ const THIN_FLATS_SCRIPT := "res://src/gameplay/creatures/tarantasio/thin_flats.g
 const THIN_FLATS_SIDES := 24
 const THIN_FLATS_DEPTH := 2.0
 const THIN_FLATS_HEIGHT := 2.0
-const TERRAIN_TEXTURE_SIZE := 64
-const TERRAIN_TEXTURE_DIR := "res://assets/art/environments/terrain"
 ## Slope (0-1) above which the auto shader shows the hill layer.
 const TERRAIN_AUTO_SLOPE := 1.0
 ## A scene trigger is never smaller than this (m).
@@ -326,7 +324,7 @@ func is_indoors() -> bool:
 ## Height of the lake over a world position, NAN where the ground is dry.
 func lake_surface_at(at: Vector3) -> float:
 	var level := layout.water_level()
-	return level if level > height_at(at.x, at.z) else NAN
+	return level if level > height_at(at.x, at.z) and not is_indoors() else NAN
 
 
 ## A land may add to the loaded layout before anything is built from it.
@@ -429,36 +427,11 @@ func _make_terrain_assets() -> Terrain3DAssets:
 	for i in layers.size():
 		var asset := Terrain3DTextureAsset.new()
 		asset.name = layers[i][0]
-		asset.albedo_texture = _layer_texture(layers[i][0], "albedo", layers[i][1], true)
-		asset.normal_texture = _layer_texture(layers[i][0], "normal", Color(0.5, 0.5, 1.0), false)
+		GroundPlates.dress(asset, ground_plate, layers[i][1])
 		asset.uv_scale = MARSH_UV_SCALE
 		asset.albedo_color = GROUND_TINTS.get(layers[i][0], Color.WHITE)
 		assets.set_texture_asset(i, asset)
 	return assets
-
-
-## The painted texture of a ground layer (tools/art/make_terrain_textures.py), or the flat
-## fallback when the file is missing. Albedo and normal must share one size for Terrain3D.
-func _layer_texture(layer: String, kind: String, color: Color, noisy: bool) -> Texture2D:
-	var path := "%s/terrain_%s_%s.png" % [TERRAIN_TEXTURE_DIR, layer, kind]
-	if not ground_plate.is_empty():
-		path = GroundPlates.path(ground_plate, layer, kind)
-	if ResourceLoader.exists(path):
-		return load(path)
-	return _flat_texture(color, noisy)
-
-
-func _flat_texture(color: Color, noisy: bool) -> ImageTexture:
-	var image := Image.create(TERRAIN_TEXTURE_SIZE, TERRAIN_TEXTURE_SIZE, true, Image.FORMAT_RGBA8)
-	image.fill(color)
-	if noisy:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = hash(color.to_html())
-		for y in TERRAIN_TEXTURE_SIZE:
-			for x in TERRAIN_TEXTURE_SIZE:
-				image.set_pixel(x, y, color.lightened(rng.randf_range(-0.06, 0.06)))
-	image.generate_mipmaps()
-	return ImageTexture.create_from_image(image)
 
 
 func _build_water() -> void:
@@ -878,6 +851,7 @@ func _spawn_player() -> void:
 	player.position = Vector3(spawn.x, spawn.y + 0.5, spawn.z)
 	player.set("collision_mask", int(player.get("collision_mask")) | LAYER_SWIM)
 	add_child(player)
+	(player as Player).camera_rig.water = lake_surface_at
 	terrain.collision_target = player
 	field = FieldInteraction.new()
 	field.name = "FieldInteraction"

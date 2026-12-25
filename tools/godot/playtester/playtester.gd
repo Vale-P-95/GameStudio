@@ -14,11 +14,13 @@
 ## `merge=<folder>,<folder>` does not open the land: one report out of those of the shares.
 ## `size=<w>x<h>` size of the window, in place of the one the player chose; `limit=<minutes>` closes
 ## the game if the round is not over by then (180).
-## `check=rooms,uses,creatures` does not walk: only those checks of the open land. `plates` takes
-## the pictures of the places beside their concepts (`plates=main` the main ones).
+## `check=rooms,uses,creatures` does not walk: only those checks of the open land. `check=camera`
+## plays the land with the eye on the camera (`camera=walk,turn,fight,aim,shore,rooms` only some
+## parts, `part=<i>/<n>` a share of the paths and rooms; numbers in `telecamera.json`).
+## `plates` takes the pictures of the places beside their concepts (`plates=main` the main ones).
 ## In place of a land: `gear` tries what Wren wears and carries, `creatures` the creatures on a
-## bare floor, `sentina` walks the dungeon. `all <out> gather=<folder>,<folder>` makes one list out
-## of all the reports.
+## bare floor, `sentina` walks the dungeon (`sentina <out> camera` with the eye on the camera).
+## `all <out> gather=<folder>,<folder>` makes one list out of all the reports.
 ## `selfcheck` tries the playtester itself on defects made on purpose.
 ## Exit code 0 when the round is complete, 1 when it could not be done: defects are observations.
 extends Node
@@ -39,6 +41,8 @@ const UseSurvey := preload("res://tools/godot/playtester/use_survey.gd")
 const CreatureSurvey := preload("res://tools/godot/playtester/creature_survey.gd")
 const GearSurvey := preload("res://tools/godot/playtester/gear_survey.gd")
 const DungeonSurvey := preload("res://tools/godot/playtester/dungeon_survey.gd")
+const CameraTour := preload("res://tools/godot/playtester/camera_tour.gd")
+const CameraDungeon := preload("res://tools/godot/playtester/camera_dungeon.gd")
 const PlateShots := preload("res://tools/godot/playtester/plate_shots.gd")
 const MasterList := preload("res://tools/godot/playtester/master_list.gd")
 
@@ -49,7 +53,7 @@ const LANDS: Array[String] = [
 const BENCHES: Array[String] = ["gear", "creatures", "sentina"]
 const FIRST_FRAMES := 10
 const SENTINA := "res://src/levels/sentina/sentina_graybox.tscn"
-const CHECKS: Array[String] = ["rooms", "uses", "creatures"]
+const CHECKS: Array[String] = ["rooms", "uses", "creatures", "camera"]
 ## Kinds of path that nobody walks: the boat.
 const NOT_WALKED: Array[String] = ["punt"]
 ## Off the paths she explores this far from them (m).
@@ -206,8 +210,41 @@ func _run_checks(words: PackedStringArray, checks: PackedStringArray) -> int:
 		_tell("Oggetti usabili", await UseSurvey.new(_world, _book).run())
 	if checks.has("rooms"):
 		_tell("Interni", await RoomSurvey.new(_world, _book).run(PackedStringArray()))
+	if checks.has("camera"):
+		await _watch_camera(words)
 	_write_facts(words)
 	return 0
+
+
+## The whole land played with the eye on the camera, with its numbers in a file of their own.
+func _watch_camera(words: PackedStringArray) -> void:
+	var parts := _word(words, "camera", ",".join(CameraTour.PARTS)).split(",", false)
+	var part := _word(words, "part", "1/1")
+	var share: Array[int] = [int(part.get_slice("/", 0)), int(part.get_slice("/", 1))]
+	var tour := CameraTour.new(_world, _book)
+	tour.only_rooms = _word(words, "rooms", "").split(",", false)
+	var began := Time.get_ticks_msec()
+	var totals := await tour.run(_ways(_word(words, "paths", "")), parts, share)
+	print("camera round: %.0f s" % _since(began))
+	_write_camera(words, totals, tour.meter.worst)
+
+
+func _watch_dungeon(words: PackedStringArray) -> void:
+	var dungeon := CameraDungeon.new(get_tree(), _book)
+	var totals := await dungeon.run()
+	_write_camera(words, totals, [])
+	_write_facts(words)
+
+
+func _write_camera(words: PackedStringArray, totals: Dictionary, worst: Array) -> void:
+	for phase: String in totals:
+		_tell("Telecamera, %s" % phase, totals[phase])
+	var file := FileAccess.open(words[1].path_join("telecamera.json"), FileAccess.WRITE)
+	if file == null:
+		printerr("playtester: cannot write in ", words[1])
+		return
+	file.store_string(JSON.stringify({"totals": totals, "worst": worst}, "\t"))
+	file.close()
 
 
 ## What is checked on its own: Wren's things, the creatures on a bare floor, the dungeon.
@@ -232,6 +269,9 @@ func _test_bench(words: PackedStringArray) -> int:
 			_facts.append(["Creature provate", ", ".join(seen.keys())])
 			RoomSurvey.report_unused(_book)
 		"sentina":
+			if words.has("camera"):
+				await _watch_dungeon(words)
+				return 0
 			_tell("Percorso", await DungeonSurvey.new(get_tree(), _book).run())
 	_write_facts(words)
 	return 0

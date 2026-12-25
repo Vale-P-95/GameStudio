@@ -52,6 +52,8 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
+| Telecamera che prevede gli ostacoli | niente scatti, muri attraversati o Wren coperta | in uso |
+| Collaudatore della telecamera (`check=camera`) | misura la telecamera in ogni ambiente | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
 | Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | spenta |
 | Ciuffi e conche nel prato | prato con forme, luce e ombra | spenta |
@@ -360,6 +362,24 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** ha trovato uno scatto di 11,6 ms ogni 0,4 s nelle Pianure, poi corretto (PR 521, E-72).
 - **Limiti:** `flicker` scatta anche per il solo movimento di erba e corpi.
 - **Dove sta:** `tools/godot/popin_walk.gd`.
+
+### Telecamera che prevede gli ostacoli
+- **Stato:** in uso in tutte le terre, negli interni e nella Sentina.
+- **Problema:** la molla di Phantom Camera accorciava la distanza nel fotogramma in cui toccava un muro. La vista saltava a ogni angolo, palo e porta, entrava nel corpo di Wren con un muro alle spalle e finiva sott'acqua guardando in alto dalla riva.
+- **Come funziona:** `CameraArm` spinge una sfera da Wren verso la telecamera dove la vista è adesso e dove sarà tra 0,08 e 0,6 secondi, se lei e la vista continuano così: comincia ad avvicinarsi prima che il muro arrivi. Torna indietro piano, e solo se nulla sta per spingerla di nuovo. Ciò che è sottile (un palo, un tronco giovane) le passa davanti senza muoverla; se resta lì, dopo 0,35 s la telecamera lo supera. Ciò che nessuno può prevedere la fa entrare veloce (18 m/s), non di colpo. Con un muro alle spalle la vista va sopra la spalla che ha più spazio e guarda più in basso. Con un nemico agganciato si sposta di lato quanto basta perché Wren non lo copra. Vicino all'acqua limita lo sguardo in alto. Nelle stanze incontra i muri e i soffitti come sono disegnati (livello fisico 8, `camera_only`), mentre i corpi incontrano scatole semplici.
+- **Come si usa:** da sola. Chi sposta Wren di colpo chiama `reset_physics_interpolation()` e `camera_rig.snap()`. Una terra con l'acqua assegna `camera_rig.water`. I valori da regolare sono negli export di `player_camera.gd` e nelle costanti di `camera_arm.gd`.
+- **Misurato:** cloud, 143 minuti di gioco in 7 terre, stanze e Sentina, stesso giro prima e dopo: scatti gravi da 3518 a 265, critici da 1793 a 15, secondi dentro il corpo di Wren da 291 a 12, sott'acqua da 41 a 14. Costo 0,09-0,18 ms per fotogramma sul processore del cloud; PC non misurato. Tabella ed elenco dei difetti in `production/qa/telecamera-2026-12-25.md`.
+- **Limiti:** sotto un metro di spazio (stanze minuscole, sottoscala) resta addosso a Wren. Non rende trasparenti gli oggetti: chiome grandi e mobili alti possono coprirla. Un giro della vista partito di scatto accanto allo stipite di una porta accorcia ancora la distanza in fretta.
+- **Dove sta:** `src/gameplay/player/camera_arm.gd`, `player_camera.gd`, `interior_room.gd` (`_add_camera_walls`); prove in `tests/unit/player/test_camera_arm.gd` e `tests/integration/player/test_camera_course.gd`.
+
+### Collaudatore della telecamera
+- **Stato:** in uso.
+- **Problema:** gli scatti della telecamera si vedevano solo giocando, e una correzione in un punto ne peggiorava un altro.
+- **Come funziona:** il collaudatore gioca la terra guardandosi intorno e a ogni fotogramma misura distanza, sobbalzi, muri, acqua, corpo di Wren, nemico e strada coperti. Un percorso di prova con muri, pali, vicolo, stanza bassa e scale gira nella CI a passo fisso.
+- **Come si usa:** `check=camera` (vedi `tools/godot/playtester/README.md`); `tools/godot/film_camera.tscn` filma lo stesso punto con due versioni.
+- **Misurato:** cloud, 3-4 minuti per terra e per gruppo di prove; a passo fisso due giri uguali danno gli stessi numeri.
+- **Limiti:** a passo fisso non misura i millisecondi. I modelli delle creature vere non ci sono: il nemico è finto.
+- **Dove sta:** `tools/godot/playtester/camera_*.gd`.
 
 ### Collaudatore automatico
 - **Stato:** in prova (PR 666 aperta).
