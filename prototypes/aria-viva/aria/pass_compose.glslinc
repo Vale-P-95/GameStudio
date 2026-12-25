@@ -76,6 +76,7 @@ void main() {
 	air += (fog_lit(mu) * b.y + u.fog_sky.rgb * b.z) * mix(vec3(1.0), u.dust.rgb, b.w)
 			* air_expm1_over(max(b.x, 0.0));
 	through *= exp(-b.x);
+	air = air_shoulder(air);
 	vec4 old = imageLoad(color, pixel);
 	if (depth > 0.0 && u.dust.w > 0.0 && u.cloud.y > 0.0) {
 		// Clouds take away only the direct sun, and only where it arrives.

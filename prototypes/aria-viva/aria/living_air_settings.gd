@@ -32,6 +32,8 @@ extends Resource
 ## 1 = light scattered once, as physics has it. The rest stands for the light that the mist hands
 ## on inside itself and for the eye, which opens up in the shade: it is a choice of the look.
 @export var sun_gain := 2.1
+## Most light the air can send to the eye, before the exposure of the picture; 0 = no end.
+@export var light_most := 0.0
 @export var sun_irradiance := Vector3.ZERO
 ## How much the air above dims the sun. 0: the colour of the sun is what arrives at the ground,
 ## the same that lights the things (as in volume/, nubi/, riferimento/). Above 0 it is dimmed twice.
@@ -69,6 +71,9 @@ extends Resource
 ## Part of the sun that finds a gap, and how wide the gaps are (m).
 @export var canopy_open := 0.4
 @export var canopy_gap := 6.0
+## From the first to the second distance from the eye (m) the wood closes: no more sun comes in, so
+## the air far between the trunks keeps the colour of the shade. Zero = it never closes.
+@export var canopy_closes := Vector2.ZERO
 
 @export_group("Clouds")
 @export var clouds_on := true

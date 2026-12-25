@@ -151,6 +151,8 @@ alzata, di quanto lo dice solo la scheda.
 
 **Chiome** (`canopy_height`, `canopy_open`, `canopy_gap`; altezza 0 = spente). Gli alberi disegnati hanno poche foglie grandi, e oltre 160 m non fanno ombra nell'aria.
 Un disegno di vuoti, fermo nel mondo e portato giù lungo il sole, lascia passare solo una parte della luce sotto l'altezza data: raggi fra i tronchi e aria in ombra nel fondo.
+`canopy_closes` (da, a, in metri dall'occhio) chiude il bosco in lontananza: senza, un raggio lungo somma sole fino a farsi giallo chiaro.
+`light_most` è la luce più forte che l'aria può mandare all'occhio (0 = nessun tetto); la tinta non cambia.
 Non segue i singoli alberi: è una media del bosco, da usare solo dove il bosco è fitto.
 
 ## Limiti

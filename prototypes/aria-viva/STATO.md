@@ -17,11 +17,14 @@ Corretti gli errori 1, 3, 4, 6 e 7 di `controlli/matematica.md`. Restano solo ne
 
 ## Prova d'insieme su Cedar Deep (25/12 sera)
 
-Villaggio ricomposto (PR 786), luce e colori (792, con le tinte della 796), cortecce (782) e aria accesa, nell'inquadratura della tavola 02.
+Villaggio al secondo giro con case tonde e bosco fitto (PR 793, 795), luce e colori (792, 796), cortecce (797) e aria accesa, nell'inquadratura della tavola 02.
 - La taratura di prima, con la luce nuova, sbiadiva il villaggio. Ora le tinte dell'aria vengono dalla terra (`land_colours`): chi cura la luce decide i colori, l'aria solo quanto.
 - Raggi fra le chiome anche oltre la mappa delle ombre: i vuoti del bosco si proiettano lungo il sole (`canopy_*`), fermi nel mondo.
 - Niente doppi: nebbia del motore, raggi dipinti, fogli di nebbia e ombre dipinte delle nuvole si spengono con l'aria.
-- La tavola resta il riferimento. Differenza che l'aria non copre: nella tavola le chiome chiudono il cielo, nel gioco il cielo dietro è aperto e chiaro.
+- Con raggi forti i vuoti fra i tronchi diventavano giallo chiaro. Ora oltre una certa distanza il bosco si chiude (`canopy_closes`) e il fondo resta blu; i raggi stanno vicino.
+- `light_most` mette un tetto alla luce dell'aria: una radura al sole resta un velo e i raggi sottili restano forti. Giallo chiaro nella metà alta del villaggio: 0,03% dei punti (0,08% ad aria spenta).
+- **Difetto aperto:** al margine del bosco alle 8:30 il cielo aperto diventa color sabbia.
+- Ogni volta che il bosco cambia, i `canopy_*` vanno rivisti: gli alberi veri fanno già ombra, e due ombre insieme spengono i raggi.
 
 ## Prossimi passi, in ordine
 

@@ -26,6 +26,13 @@ float cloud_through(vec3 p, float extra) {
 	return mix(1.0, open, up);
 }
 
+// The air never gets brighter than `most`: a clearing full of sun stays a veil and thin shafts keep their
+// strength. The hue does not change.
+vec3 air_shoulder(vec3 light) {
+	float over = u.canopy_far.z * dot(light, vec3(0.2126, 0.7152, 0.0722));
+	return light / sqrt(1.0 + over * over);
+}
+
 // The gaps of a wood, carried down along the sun: fixed to the world, so shafts stand still while one
 // walks. Two sizes of smooth noise cut at the height that leaves the wanted part open.
 float gap_hash(vec2 at) {
@@ -42,7 +49,8 @@ float gap_noise(vec2 at) {
 			mix(gap_hash(cell + vec2(0.0, 1.0)), gap_hash(cell + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-float canopy_through(vec3 p) {
+// `t` = metres from the eye: the drawn trees shade the near air by themselves, the many behind them do not.
+float canopy_through(vec3 p, float t) {
 	float under = clamp((u.canopy.x - p.y) * u.canopy.y, 0.0, 1.0);
 	if (under <= 0.0) {
 		return 1.0;
@@ -50,7 +58,8 @@ float canopy_through(vec3 p) {
 	vec2 at = (p.xz - u.sunward.xz * p.y / max(u.sunward.y, 0.15)) * u.canopy.w;
 	float leaves = 0.65 * gap_noise(at) + 0.35 * gap_noise(at * 2.3 + 17.0);
 	float cut = 0.5 + 0.62 * (0.5 - u.canopy.z);
-	return mix(1.0, smoothstep(cut - 0.09, cut + 0.09, leaves), under);
+	float deep = u.canopy_far.w * smoothstep(u.canopy_far.x, u.canopy_far.y, t);
+	return mix(1.0, smoothstep(cut - 0.09, cut + 0.09, leaves) * (1.0 - deep), under);
 }
 
 // Shadow of the scene from the engine's own atlas: 0 in shadow, 1 lit.

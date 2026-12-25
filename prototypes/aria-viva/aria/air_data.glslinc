@@ -34,6 +34,7 @@ layout(set = 0, binding = 0, std430) restrict readonly buffer Data {
 	vec4 wind;  // x, z (m/s), z = time (s)
 	vec4 sizes;  // full w, h, small w, h
 	vec4 canopy;  // top of the crowns (m, world; far below = none), 1 / their depth, part open, 1 / gap (m)
+	vec4 canopy_far;  // the wood closes from here to there (m from the eye; w = 1: it does); z = 1 / most light of the air, 0 = no end
 } u;
 
 // View-space ray of a point of the screen, z = -1.

@@ -40,7 +40,7 @@ void main() {
 		vec3 sigma_high = here.y * u.high_ext.rgb;
 		vec3 x = (sigma_low + sigma_high + fog.x + own.a) * (after - before);
 		if (x.r + x.g + x.b > 1e-7) {
-			float open = scene_lit(p) * cloud_through(p, 0.0) * sun_left(p.y) * canopy_through(p);
+			float open = scene_lit(p) * cloud_through(p, 0.0) * sun_left(p.y) * canopy_through(p, t);
 			vec3 send = (sigma_low * u.low_albedo.rgb + sigma_high * u.high_albedo.rgb)
 					* mix(u.shade.rgb, lit, open);
 			send += fog.x * (fog_sunny * fog.y * open + u.fog_sky.rgb * fog.z);
@@ -52,6 +52,7 @@ void main() {
 		}
 		before = after;
 	}
+	light = air_shoulder(light);
 	vec3 through = exp(-tau);
 	vec4 old = imageLoad(color, pixel);
 	if (depth > 0.0 && u.dust.w > 0.0 && u.cloud.y > 0.0) {
