@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_rock",
+ "tile_m": 2.8,
+ "depth_m": 0.06,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Calce crema caduta a scaglie sopra terra cruda e paglia: muri di case e fornaci.",
+ "px": 2048,
+ "normal_match": 0.91,
+ "normal_steepness": 2.73
+}

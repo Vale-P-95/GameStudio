@@ -28,12 +28,15 @@ uniform sampler2D normal_rough : filter_linear_mipmap_anisotropic, repeat_enable
 uniform float tile_m = 2.0;
 uniform float depth_m : hint_range(0.0, 0.5) = 0.05;
 uniform bool object_space = false;
+// also multiplied by the vertex colour (white when the mesh has none): one tone per stone or board
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float normal_strength : hint_range(0.0, 3.0) = 1.0;
 // relief gets stronger with distance, to make up for the detail the mipmaps average away
 uniform float far_boost : hint_range(0.0, 2.0) = 0.7;
 uniform float macro_amount : hint_range(0.0, 1.0) = 0.35;
 uniform float macro_m = 7.0;
+// from afar, patches of the surface read another part of the tile, so the repetition breaks
+uniform float far_break : hint_range(0.0, 1.0) = 1.0;
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
 uniform float parallax_from = 14.0;
 uniform float parallax_to = 24.0;
@@ -110,6 +113,8 @@ void fragment() {
 	vec3 dpx = dFdx(at);
 	vec3 dpy = dFdy(at);
 
+	float swap = far_break * smoothstep(7.0, 16.0, dist) * smoothstep(0.44, 0.56, noise(at / (tile_m * 1.7) + 11.0));
+
 	vec3 colour = vec3(0.0);
 	float height = 0.0;
 	float rough = 0.0;
@@ -132,6 +137,12 @@ void fragment() {
 		}
 		vec4 ah = textureGrad(albedo_height, uv, dx, dy);
 		vec4 nr = textureGrad(normal_rough, uv, dx, dy);
+		if (swap > 0.0) {
+			// along the courses only on walls, so the rows of bricks and boards stay level
+			vec2 other = uv + (axis == 1 ? vec2(0.37, 0.61) : vec2(0.43, 0.0));
+			ah = mix(ah, textureGrad(albedo_height, other, dx, dy), swap);
+			nr = mix(nr, textureGrad(normal_rough, other, dx, dy), swap);
+		}
 		vec3 m = nr.xyz * 2.0 - 1.0;
 		m.xy *= strength;
 		m = normalize(m);
@@ -145,7 +156,7 @@ void fragment() {
 	// broad, slow changes of tone and warmth: what the eye still reads from across the square
 	float broad = noise(at / macro_m) * 0.65 + noise(at / (macro_m * 0.31) + 7.0) * 0.35;
 	vec3 warmth = mix(vec3(0.84, 0.86, 0.95), vec3(1.13, 1.07, 0.93), smoothstep(0.3, 0.7, broad));
-	colour *= tint * mix(vec3(1.0), warmth, macro_amount);
+	colour *= tint * COLOR.rgb * mix(vec3(1.0), warmth, macro_amount);
 
 	if (cover_amount > 0.0) {
 		// planar from above on flat faces, along the wall on the upright ones

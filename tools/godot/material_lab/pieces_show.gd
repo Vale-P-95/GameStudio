@@ -17,6 +17,46 @@ const ROLES := {
 	"endgrain": [["log_ends"], Color(1.1, 1.0, 0.85), {}],
 	"shingle": [["weathered_planks"], Color(0.82, 0.58, 0.44), {"normal_strength": 0.3, "depth_m": 0.0}],
 	"shingle_dark": [["weathered_planks"], Color(0.52, 0.38, 0.33), {"normal_strength": 0.3, "depth_m": 0.0}],
+	"soil": [["dirt_path"], Color(1, 1, 1), {}],
+	"ice": [["ice_glacier"], Color(1, 1, 1), {}],
+}
+## Rocks of the lands, one per picture: piece -> [camera position, camera target, roles that differ
+## from ROLES]. A second picture shows the _lod1 file.
+const LANDS := {
+	"plains_overhang": [Vector3(4.2, 5.0, 9.4), Vector3(0.1, 1.5, 0.0), {
+		"rock": [["hollow_sandstone", "cliff_sandstone"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "hollow_gold_grass",
+			"cover_amount": 0.45, "cover_upward": 1.0}]}],
+	"plains_cairn": [Vector3(2.2, 3.7, 5.6), Vector3(0.1, 1.1, 0.0), {
+		"rock": [["hollow_sandstone", "cliff_sandstone"], Color(1, 1, 1), {"tile_m": 2.4, "normal_strength": 0.5}]}],
+	"plains_millstone": [Vector3(0.6, 2.4, 4.4), Vector3(0.0, 0.7, 0.0), {
+		"stone": [["wind_snow"], Color(0.62, 0.55, 0.38), {"normal_strength": 0.5, "depth_m": 0.0}],
+		"rock": [["hollow_sandstone", "cliff_sandstone"], Color(1, 1, 1), {"tile_m": 2.4}],
+		"soil": [["hollow_gold_grass"], Color(1, 1, 1), {}]}],
+	"floe_basalt": [Vector3(0.6, 4.6, 8.0), Vector3(0.0, 1.1, 0.0), {
+		"rock": [["floe_basalt_columns"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "floe_combed_snow",
+			"cover_amount": 0.3, "cover_upward": 1.0}],
+		"ice": [["ice_glacier"], Color(1.3, 1.25, 1.2), {}]}],
+	"floe_ice_slabs": [Vector3(-3.6, 4.8, 9.0), Vector3(0.0, 1.4, 0.0), {
+		"ice": [["ice_glacier"], Color(1.3, 1.25, 1.2), {"tile_m": 8.0, "normal_strength": 0.6, "cover": "floe_combed_snow",
+			"cover_amount": 0.35, "cover_upward": 1.0}]}],
+	"stillmere_standing_stone": [Vector3(-1.4, 2.6, 5.0), Vector3(0.1, 1.1, 0.0), {
+		"stone": [["wind_snow"], Color(0.36, 0.38, 0.32), {"depth_m": 0.0, "normal_strength": 0.6, "cover": "moss_thick",
+			"cover_amount": 0.4, "cover_upward": 1.0}],
+		"rock": [["stillmere_grey_erratic"], Color(1, 1, 1), {}],
+		"soil": [["stillmere_marsh_turf"], Color(1, 1, 1), {"cover": "moss_thick", "cover_amount": 0.4}]}],
+	"cedar_split_rock": [Vector3(0.6, 4.2, 7.4), Vector3(0.0, 1.1, 0.0), {
+		"rock": [["cedar_cleft_rock"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "moss_thick",
+			"cover_amount": 0.42, "cover_upward": 0.7}],
+		"resin": [["ice_glacier"], Color(2.2, 0.9, 0.12), {"normal_strength": 0.5}]}],
+	"vales_slab_crag": [Vector3(-3.4, 4.6, 8.8), Vector3(-0.2, 1.4, 0.0), {
+		"rock": [["vales_cliff"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "moss_thick",
+			"cover_amount": 0.38, "cover_upward": 1.0}]}],
+	"narrows_arch": [Vector3(-2.6, 4.4, 9.4), Vector3(0.0, 1.7, 0.0), {
+		"rock": [["narrows_gorge_cliff"], Color(1, 1, 1), {"normal_strength": 0.6, "cover": "moss_thick",
+			"cover_amount": 0.36, "cover_upward": 1.0}]}],
+	"scrivenhold_ruin": [Vector3(-3.3, 4.0, 4.8), Vector3(0.0, 0.6, 0.0), {
+		"stone": [["vales_slab"], Color(1.0, 0.97, 0.95), {"tile_m": 6.0, "normal_strength": 0.4}],
+		"soil": [["cedar_path"], Color(1, 1, 1), {}]}],
 }
 ## group -> [[piece, position, yaw degrees], ...]
 const GROUPS := {
@@ -38,6 +78,8 @@ const GROUPS := {
 }
 
 var _materials := {}
+## Roles of the land piece on stage that differ from ROLES.
+var _overrides := {}
 
 
 func _ready() -> void:
@@ -71,6 +113,26 @@ func _ready() -> void:
 			get_viewport().get_texture().get_image().save_jpg("%s/%s_%s.jpg" % [out, group, view[0]], 0.9)
 		root.free()
 		print("shot ", group)
+	for piece: String in LANDS:
+		if not wanted.is_empty() and not wanted.has(piece):
+			continue
+		_overrides = LANDS[piece][2]
+		_materials.clear()
+		for suffix: String in ["", "_lod1"]:
+			var root := Node3D.new()
+			add_child(root)
+			var made := _load(piece + suffix)
+			if made != null:
+				root.add_child(made)
+			if suffix.is_empty():
+				_hero(root, Vector3(LANDS[piece][1].x + 0.42 * LANDS[piece][0].length(), 0, 1.0))
+			camera.look_at_from_position(LANDS[piece][0] * 0.88, LANDS[piece][1])
+			for i in 4:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg("%s/%s%s.jpg" % [out, piece, suffix], 0.92)
+			root.free()
+		print("shot ", piece)
 	get_tree().quit()
 
 
@@ -103,7 +165,7 @@ func _load(piece: String) -> Node3D:
 
 func _material(role: String) -> Material:
 	if not _materials.has(role):
-		var choice: Array = ROLES.get(role, ROLES["stone"])
+		var choice: Array = _overrides.get(role, ROLES.get(role, ROLES["stone"]))
 		var have := Lib.names()
 		var picked := "river_cobbles"
 		for name: String in choice[0]:

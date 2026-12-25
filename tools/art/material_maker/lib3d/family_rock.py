@@ -16,7 +16,7 @@ vec3 rk_h3(ivec2 c, int s) {
 	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
 	return vec3(v >> 8u) / 16777215.0;
 }
-ivec2 rk_wrap(ivec2 c, ivec2 n) { return ivec2((c.x % n.x + n.x) % n.x, (c.y % n.y + n.y) % n.y); }
+ivec2 rk_wrap(ivec2 c, ivec2 n) { return c - n * ivec2(floor((vec2(c) + 0.5) / vec2(n))); }
 // value noise in -1..1 with f cells across the tile
 float rk_n(vec2 uv, ivec2 f, int s) {
 	vec2 p = uv * vec2(f);
@@ -62,6 +62,29 @@ rk_cell rk_vor(vec2 uv, ivec2 n, float jitter, int s) {
 	}
 	return rk_cell(edge, sqrt(best), rk_h3(rk_wrap(i + bg, n), s + 7), -br);
 }
+// Voronoi with straight sides on slanted rows: the rows climb r rows over one tile
+rk_cell rk_slab(vec2 uv, ivec2 n, int r, float jitter, int s) {
+	vec2 p = vec2(uv.x * float(n.x), uv.y * float(n.y) + uv.x * float(r));
+	ivec2 i = ivec2(floor(p));
+	vec2 f = fract(p);
+	float best = 1e9; vec2 br = vec2(0.0); ivec2 bg = ivec2(0); ivec2 id = ivec2(0);
+	for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+		ivec2 c = i + ivec2(x, y);
+		c.y -= r * int(floor(float(c.x) / float(n.x)));
+		c = rk_wrap(c, n);
+		vec2 d = vec2(float(x), float(y)) + 0.5 + (rk_h3(c, s).xy - 0.5) * jitter - f;
+		if (dot(d, d) < best) { best = dot(d, d); br = d; bg = ivec2(x, y); id = c; }
+	}
+	float edge = 1e9;
+	for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+		ivec2 c = i + bg + ivec2(x, y);
+		c.y -= r * int(floor(float(c.x) / float(n.x)));
+		c = rk_wrap(c, n);
+		vec2 d = vec2(bg + ivec2(x, y)) + 0.5 + (rk_h3(c, s).xy - 0.5) * jitter - f;
+		if (dot(d - br, d - br) > 1e-5) edge = min(edge, dot(0.5 * (br + d), normalize(d - br)));
+	}
+	return rk_cell(edge, sqrt(best), rk_h3(id, s + 7), -br);
+}
 vec3 rk_pick(float t, vec3 a, vec3 b, vec3 c, vec3 d, vec3 e) {
 	return t < 0.2 ? a : (t < 0.4 ? b : (t < 0.6 ? c : (t < 0.8 ? d : e)));
 }
@@ -94,22 +117,28 @@ float rk_out_r(vec2 uv) { float h; vec3 c; float r; rk_mat(fract(uv), h, c, r); 
 
 _SANDSTONE = """
 void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
-	const int N = 11;
+	// Beds: every bed top is its own wavy line and the later beds cut the earlier ones, so the
+	// layers swell, thin out and end instead of running as parallel stripes.
+	const int N = 9;
 	vec2 q = rk_warp(uv, ivec2(5), 5, 0.012, 3);
-	float y = q.y + 0.055 * rk_f(uv, ivec2(3, 2), 3, 9) + 0.012 * rk_f(uv, ivec2(24, 12), 3, 12);
+	float y = q.y + 0.050 * rk_f(uv, ivec2(2, 2), 3, 9) + 0.010 * rk_f(uv, ivec2(24, 12), 3, 12);
 	float yy = fract(y) * float(N);
-	int k = int(floor(yy));
-	// uneven layer thickness: jittered boundaries
-	float lo = float(k) + 0.7 * (rk_h3(ivec2(k % N, 0), 21).x - 0.5);
-	if (yy < lo) { k -= 1; lo = float(k) + 0.7 * (rk_h3(ivec2((k + N) % N, 0), 21).x - 0.5); }
-	float hi = float(k + 1) + 0.7 * (rk_h3(ivec2((k + 1) % N, 0), 21).x - 0.5);
-	if (yy >= hi) { k += 1; lo = hi; hi = float(k + 1) + 0.7 * (rk_h3(ivec2((k + 1) % N, 0), 21).x - 0.5); }
-	int L = (k + N) % N;
+	int k = int(floor(yy)) + 3;
+	float lo = 0.0, hi = 1e9;
+	for (int i = 0; i < 8; i++) {
+		int l = (k + 2 * N) % N;
+		float top = float(k) + 1.5 * (rk_h3(ivec2(l, 0), 21).x - 0.5) + 0.62 * rk_f(vec2(q.x, 0.13 * float(l)), ivec2(3, 8), 4, 22)
+			+ 0.22 * (rk_h3(ivec2(int(floor(q.x * 7.0 + 0.6 * uv.y)) % 7, l), 23).x - 0.5);
+		if (top <= yy) { lo = top; break; }
+		hi = min(hi, top);
+		k -= 1;
+	}
+	int L = (k + 2 * N) % N;
 	vec3 lr = rk_h3(ivec2(L, 3), 33);
-	float thick = hi - lo;
+	float thick = max(hi - lo, 0.05);
 	float a = (yy - lo) / thick;                       // 0 top of the ledge, 1 its foot
 	// vertical joints that split the layer into blocks of different depth
-	int nb = 2 + int(lr.x * 4.0);
+	int nb = 2 + int(lr.x * 5.0);
 	float x = fract(q.x + lr.y + (a - 0.5) * 0.09 * (lr.z - 0.5) + 0.030 * rk_f(uv, ivec2(14), 4, 40)) * float(nb);
 	int b = int(floor(x));
 	float jl = float(b) + 0.6 * (rk_h3(ivec2(b % nb, L), 51).x - 0.5);
@@ -120,23 +149,29 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 	float jopen = smoothstep(-0.10, 0.20, rk_f(uv, ivec2(6, 9), 3, 41));
 	float dj = min(x - jl, jr - x) / float(nb);        // tile units
 	float dt = a * thick / float(N), db = (1.0 - a) * thick / float(N);
-	float prot = ((L % 2 == 0) ? 0.30 : 0.66) + 0.26 * lr.z + 0.34 * (br.x - 0.5);
+	// a bed stands out in one place and is eaten back in another; buttresses cross all the beds
+	float butt = rk_f(rk_warp(uv, ivec2(4), 3, 0.05, 63), ivec2(4, 2), 4, 64);
+	float prot = 0.34 + 0.34 * lr.z + 0.42 * (br.x - 0.5) + 0.55 * butt;
 	float bevel = sqrt(clamp(dt / 0.030, 0.0, 1.0)) * smoothstep(0.0, 0.008, db);
 	float joint = mix(1.0, sqrt(clamp(dj / (0.012 + 0.04 * br.z), 0.0, 1.0)), jopen);
 	float chunk = rk_f(q, ivec2(9, 14), 5, 70) - 0.5 * (1.0 - abs(rk_f(q, ivec2(6, 9), 4, 71)) * 2.0) * 0.4;
 	rk_cell chip = rk_vor(rk_warp(uv, ivec2(12), 3, 0.02, 80), ivec2(14, 22), 0.9, 81);
 	float facet = dot(chip.to, chip.rnd.xy - 0.5);
-	float lam = sin((a * (2.0 + floor(lr.y * 4.0)) + 0.35 * rk_f(uv, ivec2(6, 3), 3, 90)) * 6.2832);
+	// thin laminae only in some places, at an angle to the bed
+	float lam = sin((a * thick * (2.0 + 4.0 * lr.y) + (lr.x - 0.5) * 2.0 * a + 0.6 * rk_f(uv, ivec2(5, 3), 4, 90)) * 6.2832)
+		* smoothstep(-0.05, 0.30, rk_f(uv, ivec2(5, 6), 3, 91) + 0.3 * (lr.y - 0.5));
 	float grain = rk_f(uv, ivec2(150), 3, 95);
 	float pit = smoothstep(0.30, 0.05, rk_vor(rk_warp(uv, ivec2(30), 2, 0.008, 97), ivec2(46), 1.0, 98).f1)
 		* smoothstep(0.1, 0.45, rk_f(uv, ivec2(6), 3, 99));
 	h = 0.12 + (prot * (0.35 + 0.65 * bevel) * (0.45 + 0.55 * joint) - 0.1) * 0.95
-		+ 0.17 * chunk + 0.14 * facet * bevel + 0.028 * lam + 0.02 * grain - 0.07 * pit
+		+ 0.17 * chunk + 0.14 * facet * bevel + 0.014 * lam + 0.02 * grain - 0.07 * pit
 		+ 0.07 * (br.y - 0.5) * (x - jl - 0.5) * jopen - 0.05 * a;
 	float tone = fract(lr.x * 7.13 + float(L) * 0.381);
+	float along = smoothstep(-0.12, 0.18, rk_f(uv, ivec2(4, 5), 4, 105));
 	c = rk_pick(tone, rk_rgb(0xC0905A), rk_rgb(0x9C5F40), rk_rgb(0xD1AE7C), rk_rgb(0x7E5B48), rk_rgb(0xB57A4C));
-	c *= 0.90 + 0.20 * br.z;
-	c = mix(c, rk_rgb(0xDCC196), 0.35 * smoothstep(0.2, 0.7, lam) * step(0.4, lr.y));
+	c = mix(c, rk_pick(fract(tone + 0.4), rk_rgb(0xC0905A), rk_rgb(0xA8714A), rk_rgb(0xCDA468), rk_rgb(0x94664A), rk_rgb(0xC08A50)), along * 0.85);
+	c *= (0.88 + 0.24 * br.z) * (1.0 + 0.30 * butt);
+	c = mix(c, rk_rgb(0xDCC196), 0.35 * smoothstep(0.2, 0.7, lam) );
 	c = mix(c, rk_rgb(0x70442F), 0.30 * smoothstep(0.35, 0.8, -lam));
 	c *= 1.0 + 0.16 * rk_f(uv, ivec2(14, 30), 4, 110) + 0.10 * grain + 0.14 * facet;
 	c = mix(c, rk_rgb(0xE6CDA0), 0.30 * (1.0 - smoothstep(0.0, 0.016, dt)) * step(0.012, dj + (1.0 - jopen)));   // worn lip
@@ -277,43 +312,59 @@ void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
 
 _ICE = """
 void rk_mat(vec2 uv, out float h, out vec3 c, out float r) {
-	vec2 q = rk_warp(uv, ivec2(3), 5, 0.055, 41);
-	rk_cell a = rk_vor(q, ivec2(4, 2), 1.0, 42);
-	rk_cell b = rk_vor(rk_warp(uv, ivec2(6), 4, 0.03, 43), ivec2(8, 9), 0.95, 44);
-	float soft = rk_f(uv, ivec2(9), 4, 45);
-	float grain = rk_f(uv, ivec2(90), 3, 46);
-	float ea = a.edge / 3.5, eb = b.edge / 8.5;
-	// big glassy facets, scalloped by melt
-	float folds = 1.0 - abs(rk_f(rk_warp(uv, ivec2(3), 3, 0.06, 40), ivec2(6, 3), 4, 39));
-	float facet = 0.22 + 0.45 * folds * folds + 0.20 * (a.rnd.x - 0.5) + dot(a.to, a.rnd.yz - 0.5) * 0.35
-		+ (0.04 * (b.rnd.x - 0.5) + dot(b.to, b.rnd.yz - 0.5) * 0.10) * sqrt(clamp(eb / 0.03, 0.0, 1.0));
-	rk_cell sc = rk_vor(rk_warp(uv, ivec2(12), 2, 0.02, 47), ivec2(19, 16), 0.9, 48);
-	float scallop = sc.f1 * sc.f1;
-	// wide wedge fissures, only along some of the borders
-	float open = smoothstep(-0.05, 0.25, rk_f(uv, ivec2(3), 4, 49));
-	float width = 0.004 + 0.045 * open;
+	// flat broken slabs lying on slanted beds, all with straight edges
+	vec2 q = uv + 0.0035 * vec2(rk_f(uv, ivec2(16), 3, 41), rk_f(uv, ivec2(16), 3, 42));
+	rk_cell a = rk_slab(q, ivec2(2, 7), 3, 0.95, 43);
+	rk_cell b = rk_slab(q, ivec2(8, 11), 4, 1.0, 45);
+	rk_cell d = rk_slab(q + 0.21, ivec2(5, 4), -2, 1.0, 47);
+	float grain = rk_f(uv, ivec2(110), 3, 46);
+	float ea = a.edge / 6.0, eb = b.edge / 10.0, ed = d.edge / 4.5;
+	// each slab leans its own way; chips break its face into smaller planes
+	float lean = dot(a.to, vec2(0.55, 0.9) * (a.rnd.yz - vec2(0.5, 0.15)));
+	float chipped = smoothstep(0.35, 0.65, d.rnd.x);
+	float chip = (b.rnd.x - 0.5) * 0.20 + dot(b.to, b.rnd.yz - 0.5) * 0.42;
+	float plane = 0.46 + 0.50 * (a.rnd.x - 0.5) + 0.42 * lean + chip * (0.35 + 0.65 * chipped);
+	float open = smoothstep(0.16, 0.42, rk_f(uv, ivec2(4), 3, 49));
+	float width = 0.0016 + 0.011 * open;
 	float fis = clamp(ea / width, 0.0, 1.0);
-	float hair = (1.0 - smoothstep(0.0, 0.004, eb)) * smoothstep(0.18, 0.40, rk_f(uv, ivec2(5), 3, 50));
-	h = facet * mix(1.0, 0.30 + 0.70 * pow(fis, 0.6), 0.15 + 0.85 * open) + 0.05 * scallop + 0.06 * soft + 0.012 * grain - 0.06 * hair;
-	float depth = clamp((facet - 0.35) * 1.8 + 0.45 * soft, 0.0, 1.0);
-	c = mix(rk_rgb(0x4F8DB4), rk_rgb(0x93C4D6), depth);
-	c = mix(c, rk_rgb(0x6FB6BE), 0.45 * smoothstep(0.0, 0.5, rk_f(uv, ivec2(4), 3, 51)));
-	c = mix(c, rk_rgb(0x3F6D9E), 0.45 * step(a.rnd.z, 0.25));
-	c *= 1.0 + 0.10 * (b.rnd.y - 0.5) + 0.05 * grain;
-	// white veins and trapped bubbles inside the ice
-	float vein = 1.0 - smoothstep(0.0, 0.07, abs(rk_f(rk_warp(uv, ivec2(4), 3, 0.08, 52), ivec2(5, 8), 4, 53)));
-	c = mix(c, rk_rgb(0xD6ECEF), 0.55 * vein * smoothstep(-0.1, 0.3, rk_f(uv, ivec2(7), 3, 54)));
-	rk_cell bu = rk_vor(uv, ivec2(60), 1.0, 55);
-	float bubble = smoothstep(0.22, 0.10, bu.f1) * step(0.6, bu.rnd.x) * smoothstep(0.0, 0.3, rk_f(uv, ivec2(8), 3, 56));
-	c = mix(c, rk_rgb(0xDDF0F2), 0.7 * bubble);
-	c = mix(c, rk_rgb(0x1F4772), (1.0 - smoothstep(0.1, 0.9, fis)) * (0.2 + 0.8 * open));
-	c = mix(c, rk_rgb(0xCDE9EE), 0.55 * smoothstep(0.85, 1.1, ea / width) * (1.0 - smoothstep(1.1, 2.0, ea / width)));
-	c = mix(c, rk_rgb(0xBFDDE6), 0.55 * hair);
-	float frost = smoothstep(0.16, 0.42, rk_f(uv, ivec2(5), 5, 57) + (h - 0.62) * 0.5);
-	c = mix(c, rk_rgb(0xDCE6EC) * (1.0 + 0.06 * grain), frost * 0.85);
-	h += 0.02 * frost;
-	c *= vec3(0.86, 0.89, 0.93);
-	r = mix(0.12 + 0.10 * abs(grain) + 0.15 * scallop, 0.75, frost);
+	h = plane * mix(1.0, 0.35 + 0.65 * fis, 0.10 + 0.90 * open) + 0.008 * grain;
+	// colour goes with the slab: pale where it is thin and high, ink blue to violet where it is deep
+	float t = 0.50 + 0.62 * (a.rnd.x - 0.5) + 0.55 * lean + (0.22 * (b.rnd.x - 0.5) + 0.40 * dot(b.to, b.rnd.yz - 0.5)) * (0.4 + 0.6 * chipped)
+		+ 0.32 * rk_f(uv, ivec2(3), 3, 51);
+	t = clamp(t, 0.0, 1.0);
+	vec3 violet = rk_rgb(0x3C46A0), ink = rk_rgb(0x2C6DB2), sky = rk_rgb(0x4C9FD0), pale = rk_rgb(0x96CBE2), white = rk_rgb(0xDCEBF0);
+	c = t < 0.22 ? mix(violet, ink, t / 0.22) : (t < 0.5 ? mix(ink, sky, (t - 0.22) / 0.28)
+		: (t < 0.78 ? mix(sky, pale, (t - 0.5) / 0.28) : mix(pale, white, (t - 0.78) / 0.22)));
+	// brushed streaks inside the ice, straight, in a direction of their own in every slab
+	float ang = 0.5 + 1.3 * b.rnd.z;
+	vec2 m = mat2(vec2(cos(ang), -sin(ang)), vec2(sin(ang), cos(ang))) * b.to;
+	float brush = rk_n((m + b.rnd.xy * 9.0) * vec2(1.6, 11.0) / 256.0 + 0.5, ivec2(256), 52);
+	float hair = rk_n((m + b.rnd.yx * 9.0) * vec2(0.9, 34.0) / 256.0 + 0.5, ivec2(256), 53);
+	c *= 1.0 + 0.10 * brush + 0.04 * grain;
+	c = mix(c, white, 0.50 * smoothstep(0.62, 0.92, hair) * smoothstep(0.0, 0.5, brush + 0.2));
+	// healed cracks seen through the ice, and strings of bubbles
+	float seen = (1.0 - smoothstep(0.0, 0.0030, ed)) * smoothstep(-0.2, 0.2, rk_f(uv, ivec2(6), 2, 54));
+	c = mix(c, rk_rgb(0xC9E6F0), 0.60 * seen);
+	rk_cell bu = rk_vor(uv, ivec2(64), 1.0, 55);
+	float br = 0.10 + 0.16 * bu.rnd.y;
+	float bubble = (1.0 - smoothstep(br * 0.8, br, bu.f1)) * step(0.62, bu.rnd.x) * smoothstep(0.12, 0.35, rk_f(uv, ivec2(7), 3, 56));
+	c = mix(c, rk_rgb(0xD5EDF4), bubble * mix(0.35, 0.85, smoothstep(br * 0.4, br * 0.9, bu.f1)));
+	// bright broken edges, dark open joints
+	float rim = (1.0 - smoothstep(0.002, 0.010, eb)) * (0.25 + 0.75 * chipped) * smoothstep(-0.25, 0.25, rk_f(uv, ivec2(9), 3, 57));
+	c = mix(c, white, 0.34 * rim);
+	// only the upper edge of a slab catches the light, as a melting white ledge
+	float upper = smoothstep(0.05, 0.45, -a.to.y);
+	float ledge = (1.0 - smoothstep(0.0, 0.026 + 0.018 * rk_f(uv, ivec2(12), 4, 59), ea)) * upper;
+	c = mix(c, white, 0.72 * ledge);
+	h += 0.05 * ledge;
+	c = mix(c, c * vec3(0.70, 0.76, 0.90), (1.0 - smoothstep(0.0, 0.05, ea)) * smoothstep(0.05, 0.45, a.to.y));
+	c = mix(c, rk_rgb(0x223F86), (1.0 - smoothstep(0.2, 1.0, fis)) * (0.25 + 0.75 * open));
+	// wind snow caught on the high slabs, with a crisp edge
+	float frost = smoothstep(0.02, 0.10, rk_f(uv, ivec2(5, 7), 5, 58) - 0.40 + (h - 0.45) * 0.75);
+	c = mix(c, rk_rgb(0xE6ECEF) * (1.0 + 0.05 * grain), frost * 0.92);
+	h += 0.045 * frost;
+	c *= vec3(0.90, 0.92, 0.94);
+	r = mix(0.13 + 0.10 * abs(grain) + 0.10 * rim, 0.80, frost);
 }
 """
 

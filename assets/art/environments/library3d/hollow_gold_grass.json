@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_ground",
+ "tile_m": 3.0,
+ "depth_m": 0.05,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Erba dorata pettinata dal vento in ciocche curve, con ciuffi di salvia grigio-azzurra: prateria aperta.",
+ "px": 2048,
+ "normal_match": 0.93,
+ "normal_steepness": 0.29
+}

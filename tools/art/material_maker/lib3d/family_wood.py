@@ -67,6 +67,33 @@ vec3 wd_cells(vec2 uv, vec2 f) {
     return vec3(border, id);
 }
 
+// wd_cells with the border distance measured as if the cells were not stretched: slim times
+// longer than wide, so the gaps at the ends are as narrow as the ones along the sides. (distance to the border, id.x, id.y)
+vec3 wd_plates(vec2 uv, vec2 f, float slim) {
+    vec2 p = uv * f;
+    vec2 i = floor(p);
+    float d1 = 9.0;
+    vec2 m1 = vec2(0.0);
+    vec2 id = vec2(0.0);
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+        vec2 c = i + vec2(float(x), float(y));
+        vec2 w = mod(c, f);
+        vec2 s = c + 0.12 + 0.76 * wd_hash2(w + f) - p;
+        float d = dot(s, s);
+        if (d < d1) { d1 = d; m1 = s; id = w; }
+    }
+    float border = 9.0;
+    for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+        vec2 c = i + vec2(float(x), float(y));
+        vec2 s = c + 0.12 + 0.76 * wd_hash2(mod(c, f) + f) - p;
+        if (dot(s - m1, s - m1) > 0.0001) {
+            vec2 e = normalize(s - m1);
+            border = min(border, dot(0.5 * (m1 + s), e) / length(e / vec2(1.0, slim)));
+        }
+    }
+    return vec3(border, id);
+}
+
 // Figure of a sawn face. a: metres across the board (from its centre), b: metres along it,
 // uva: uv with y along the grain. Returns (latewood line, knot body, knot ring phase, fibre).
 vec4 wd_grain(float a, float b, vec2 uva, vec2 id, float width, float len, float knots, float T) {
@@ -103,6 +130,71 @@ vec4 wd_grain(float a, float b, vec2 uva, vec2 id, float width, float len, float
     float fibre = wd_noise(uva + vec2((ak - a) / T, 0.0), vec2(260.0, 14.0));
     return vec4(late, knot, kring, fibre);
 }
+
+// Separate tapered strokes along the grain, like pen marks: x across and b along the board in
+// metres. gap: spacing, seg: longest stroke, wide: half width, chance: share of the places used.
+float wd_strokes(float x, float b, vec2 id, float gap, float seg, float wide, float chance) {
+    float i = floor(x / gap);
+    float v = 0.0;
+    for (int k = -1; k <= 1; k++) {
+        float j = i + float(k);
+        vec2 h = wd_hash2(id * 3.7 + vec2(j * 1.31 + gap * 91.0, j * 0.73 + 2.0));
+        float y = b / seg + h.x * 7.0;
+        vec2 key = vec2(j + h.y * 40.0, floor(y)) + id * 5.1;
+        if (wd_hash(key + 3.0) > chance) continue;
+        vec2 r = wd_hash2(key);
+        float l = 0.16 + 0.32 * r.y;
+        float t = (fract(y) - 0.5) / l;
+        if (abs(t) >= 1.0) continue;
+        // thick near one end, a hairline at the other
+        float taper = (1.0 - t * t) * (0.45 + 0.55 * (r.x > 0.5 ? t : -t) * 0.9 + 0.1);
+        float centre = (j + 0.5 + (r.x - 0.5) * 0.8) * gap + (fract(y) - 0.5) * (h.y - 0.5) * gap * 0.9;
+        float w = wide * wd_sat(taper) * (0.6 + 0.8 * h.x);
+        v = max(v, (1.0 - smoothstep(w * 0.5, w + 0.0012, abs(x - centre))) * smoothstep(0.0, 0.12, taper));
+    }
+    return v;
+}
+
+// Drawn figure of a sawn face, calm with few marks: same outputs as wd_grain, but the lines are
+// broken strokes that flow around the knots, and only some boards show the nested arches.
+vec4 wd_figure(float a, float b, vec2 uva, vec2 id, float width, float len, float knots, float T) {
+    float ak = a + (wd_noise(uva + wd_hash2(id), vec2(5.0, 3.0)) - 0.5) * 0.045
+                 + (wd_noise(uva, vec2(13.0, 9.0)) - 0.5) * 0.012;
+    float knot = 0.0, kring = 0.0, around = 0.0;
+    if (wd_hash(id * 5.7) < knots) {
+        vec2 h = wd_hash2(id * 3.1);
+        float R = 0.016 + 0.018 * wd_hash(id + 3.0);
+        float da = a - (h.x - 0.5) * width * 0.55;
+        float db = b - (0.12 + 0.76 * h.y) * len;
+        ak -= (da >= 0.0 ? 1.0 : -1.0) * R * 1.5 * exp(-pow(db / (R * 5.0), 2.0)) * exp(-abs(da) / (R * 2.4));
+        float e = length(vec2(da, db / 1.5)) / R + (wd_noise(uva, vec2(60.0, 40.0)) - 0.5) * 0.35;
+        knot = 1.0 - smoothstep(0.85, 1.12, e);
+        kring = e;
+        around = 1.0 - smoothstep(1.0, 3.2, e);
+    }
+    float dense = wd_noise(uva + wd_hash2(id + 6.0), vec2(9.0, 4.0));
+    float fine = wd_strokes(ak, b, id, 0.015, 0.30, 0.0022, 0.30 + 0.45 * dense + 0.3 * around);
+    float bold = wd_strokes(ak + 0.007, b, id + 50.0, 0.038, 0.62, 0.0046, 0.38);
+    // nested arches, on some boards only, with rings of uneven spacing
+    float arch = 0.0;
+    if (wd_hash(id + 14.0) < 0.45) {
+        float top = (0.2 + 0.6 * wd_hash(id + 15.0)) * len;
+        float s = (b - top) * (wd_hash(id + 16.0) < 0.5 ? 1.0 : -1.0);
+        float v = abs(ak - (wd_hash(id + 4.2) - 0.5) * width * 0.3);
+        float ring = (s - (sqrt(v * v + 0.0002) - 0.0141) * 6.0) / 0.085;
+        ring += (wd_noise(vec2(ring / 64.0, 0.3), vec2(45.0, 1.0)) - 0.5) * 0.9;
+        float t = abs(fract(ring) - 0.5) * 2.0;
+        float slope = 1.0 + 5.0 * v / sqrt(v * v + 0.0002); // keeps the line equally thin on the flanks
+        arch = (1.0 - smoothstep(0.02, 0.06 * slope, t)) * smoothstep(0.28, 0.6, wd_noise(uva, vec2(12.0, 14.0)));
+        arch *= smoothstep(-0.10, 0.05, s) * (1.0 - smoothstep(0.28, 0.55, s)) * (1.0 - smoothstep(0.35, 0.5, v / width));
+    }
+    float line = max(max(fine * 0.62, bold), arch * 0.6) * (1.0 - knot);
+    float fibre = wd_noise(uva + vec2((ak - a) / T, 0.0), vec2(150.0, 9.0)) * 0.55
+                + wd_noise(uva + vec2((ak - a) / T, 0.3), vec2(44.0, 4.0)) * 0.45;
+    return vec4(line, knot, kring, fibre);
+}
+
+vec3 wd_iron(float dome) { return mix(vec3(0.13, 0.12, 0.13), vec3(0.42, 0.38, 0.37), dome * dome); }
 
 // Boards side by side. u across (cycles the tile), v along. n boards, m boards in length.
 // out: id, a (from board centre), width, b (from board start), len
@@ -173,6 +265,17 @@ vec3 wd_wood(vec3 base, vec4 g, float tone, vec2 uva) {
     knot = mix(knot, vec3(0.16, 0.10, 0.08), smoothstep(0.75, 1.0, g.z));
     return mix(c, knot, g.y);
 }
+// colour for wd_figure: ink-like strokes on a calm face with broad warm and cool streaks
+vec3 wd_drawn(vec3 base, vec4 g, float tone, vec2 uva) {
+    vec3 c = base * vec3(1.13, 1.05, 0.93) * (0.80 + 0.40 * g.w);
+    c *= 0.86 + 0.28 * wd_fbm(uva + 0.31, vec2(11.0, 3.0));
+    c = mix(c, c * vec3(1.08, 0.96, 0.84), smoothstep(0.45, 0.75, wd_fbm(uva + 0.6 + tone, vec2(13.0, 3.0))));
+    c *= mix(vec3(1.0), vec3(0.42, 0.34, 0.32), g.x * 0.85);
+    float rings = 0.5 + 0.5 * sin(g.z * 15.0);
+    vec3 knot = mix(base * 0.40, base * 0.80, rings * smoothstep(0.1, 0.9, g.z));
+    knot = mix(knot, base * 0.28, smoothstep(0.72, 1.0, g.z));
+    return mix(c, knot, g.y);
+}
 """
 
 PLANKS = """
@@ -186,22 +289,22 @@ Wd wd_planks(vec2 uv) {
     float gap = 0.008 + 0.006 * wd_noise(uv, vec2(16.0, 4.0));
     float inside = smoothstep(gap * 0.5, gap * 0.5 + 0.004, edge + chip) * smoothstep(0.004, 0.009, end);
     float bevel = smoothstep(0.0, 0.035, edge + chip - gap * 0.5) * 0.6 + smoothstep(0.0, 0.02, end) * 0.4;
-    vec4 g = wd_grain(a, b, uv, id, width, len, 0.62, T);
+    vec4 g = wd_figure(a, b, uv, id, width, len, 0.62, T);
     float crack = wd_check(a, b, len, uv, id, width, 0.55, 0.007);
     float lift = wd_hash(id + 1.7);
     float tilt = (wd_hash(id + 9.1) - 0.5) * 2.0;
     float h = 0.50 + lift * 0.22 + tilt * a / width * 0.16 + (b / len - 0.5) * (wd_hash(id + 2.0) - 0.5) * 0.12;
     h += bevel * 0.20 - 0.06;
-    h += g.x * 0.055 + (g.w - 0.5) * 0.05 + g.y * 0.05 + (wd_fbm(uv, vec2(12.0, 6.0)) - 0.5) * 0.07;
+    h += (0.5 - g.x) * 0.075 + (g.w - 0.5) * 0.06 + g.y * 0.05 + (wd_fbm(uv, vec2(12.0, 6.0)) - 0.5) * 0.07;
     h -= crack * 0.30;
 
     vec3 base = wd_pick(wd_hash(id + 6.6), vec3(0.60, 0.47, 0.33), vec3(0.50, 0.39, 0.29), vec3(0.66, 0.56, 0.43),
                         vec3(0.56, 0.50, 0.42), vec3(0.46, 0.32, 0.22));
-    vec3 c = wd_wood(base, g, lift, uv) * (0.80 + 0.38 * wd_hash(id + 12.3));
+    vec3 c = wd_drawn(base, g, lift, uv) * (0.86 + 0.26 * wd_hash(id + 12.3));
     // silver weathering in broad patches, warm wood where it is sheltered
     float silver = smoothstep(0.42, 0.72, wd_fbm(uv + wd_hash2(id), vec2(6.0, 3.0)));
     float lum = dot(c, vec3(0.35, 0.45, 0.2));
-    c = mix(c, vec3(lum) * vec3(1.05, 1.02, 0.97) + 0.03, silver * 0.6);
+    c = mix(c, vec3(lum) * vec3(1.05, 1.02, 0.97) + 0.03, silver * 0.42);
     // damp darkening near the ends
     c *= mix(vec3(0.72, 0.68, 0.68), vec3(1.0), smoothstep(0.0, 0.16, end + (wd_fbm(uv, vec2(30.0, 12.0)) - 0.5) * 0.12));
     c = mix(c, vec3(0.18, 0.12, 0.10), crack * 0.85);
@@ -213,7 +316,7 @@ Wd wd_planks(vec2 uv) {
     vec2 nd = vec2(a - side * width * 0.24, nb - (wd_hash(id + side) - 0.5) * 0.03);
     vec3 nail = wd_nail(nd, 0.016, vec2(0.0, 1.0));
     c = mix(c, c * vec3(0.78, 0.52, 0.36), nail.z * (1.0 - nail.y));
-    c = mix(c, mix(vec3(0.24, 0.19, 0.18), vec3(0.50, 0.40, 0.33), nail.x * nail.x), nail.y);
+    c = mix(c, wd_iron(nail.x), nail.y);
     h += nail.x * 0.09;
     r = mix(r, 0.5, nail.y);
 
@@ -238,17 +341,17 @@ Wd wd_deck(vec2 uv) {
     float gap = 0.016 + 0.012 * wd_noise(q, vec2(20.0, 5.0));
     float inside = smoothstep(gap * 0.5, gap * 0.5 + 0.004, edge + chip) * smoothstep(0.005, 0.011, end);
     float bevel = smoothstep(0.0, 0.045, edge + chip - gap * 0.5) * 0.65 + smoothstep(0.0, 0.03, end) * 0.35;
-    vec4 g = wd_grain(a, b, q, id, width, len, 0.55, T);
+    vec4 g = wd_figure(a, b, q, id, width, len, 0.55, T);
     float crack = wd_check(a, b, len, q, id, width, 0.6, 0.007);
     float lift = wd_hash(id + 1.7);
     float h = 0.48 + lift * 0.22 + (wd_hash(id + 9.1) - 0.5) * a / width * 0.20;
     h += bevel * 0.24 - 0.08;
-    h += g.x * 0.06 + (g.w - 0.5) * 0.055 + g.y * 0.06 + (wd_fbm(q, vec2(10.0, 7.0)) - 0.5) * 0.09;
+    h += (0.5 - g.x) * 0.08 + (g.w - 0.5) * 0.06 + g.y * 0.06 + (wd_fbm(q, vec2(10.0, 7.0)) - 0.5) * 0.09;
     h -= crack * 0.28;
 
     vec3 base = wd_pick(wd_hash(id + 3.1), vec3(0.52, 0.39, 0.27), vec3(0.42, 0.32, 0.25), vec3(0.58, 0.48, 0.36),
                         vec3(0.47, 0.43, 0.36), vec3(0.50, 0.33, 0.21));
-    vec3 c = wd_wood(base, g, lift, q);
+    vec3 c = wd_drawn(base, g, lift, q);
     // trodden crowns are paler, pale and dry
     float worn = smoothstep(0.4, 0.8, wd_fbm(uv + 0.2, vec2(4.0, 4.0))) * smoothstep(0.01, 0.05, edge);
     c = mix(c, c * 1.18 + vec3(0.05, 0.045, 0.035), worn * 0.7);
@@ -273,7 +376,7 @@ Wd wd_deck(vec2 uv) {
     vec3 n2 = wd_nail(vec2(nb, na), 0.015, vec2(1.0, 0.0));
     vec3 nail = max(n1, n2);
     c = mix(c, c * vec3(0.76, 0.50, 0.36), nail.z * (1.0 - nail.y));
-    c = mix(c, mix(vec3(0.22, 0.18, 0.18), vec3(0.50, 0.41, 0.34), nail.x * nail.x), nail.y);
+    c = mix(c, wd_iron(nail.x), nail.y);
     h += nail.x * 0.08;
     r = mix(r, 0.4, nail.y);
 
@@ -300,7 +403,7 @@ Wd wd_beams(vec2 uv) {
     // chamfered, rounded arrises
     float round_e = sqrt(wd_sat((edge + chip - gap * 0.5) / 0.06));
     float round_n = sqrt(wd_sat(end / 0.04));
-    vec4 g = wd_grain(a, b, q, id, width, len, 0.75, T);
+    vec4 g = wd_figure(a, b, q, id, width, len, 0.75, T);
     float crack = max(wd_check(a, b, len, q, id, width, 0.85, 0.014), wd_check(a, b, len, q, id + 31.0, width, 0.5, 0.006));
     // adze strokes: irregular shallow facets, each tilted its own way
     vec2 aw = uv + (vec2(wd_noise(uv, vec2(17.0, 17.0)), wd_noise(uv + 0.3, vec2(17.0, 17.0))) - 0.5) * 0.035;
@@ -311,12 +414,12 @@ Wd wd_beams(vec2 uv) {
     float lift = wd_hash(id + 1.7);
     float h = 0.18 + round_e * (0.42 + lift * 0.18) * (0.6 + 0.4 * round_n);
     h += facet * 0.030 + tone * 0.035 + slope * 0.02;
-    h += g.x * 0.035 + (g.w - 0.5) * 0.04 + g.y * 0.055 + (wd_fbm(q, vec2(8.0, 5.0)) - 0.5) * 0.08;
+    h += (0.5 - g.x) * 0.055 + (g.w - 0.5) * 0.04 + g.y * 0.055 + (wd_fbm(q, vec2(8.0, 5.0)) - 0.5) * 0.08;
     h -= crack * 0.34;
 
     vec3 base = wd_pick(wd_hash(id + 2.4), vec3(0.54, 0.38, 0.24), vec3(0.44, 0.31, 0.22), vec3(0.60, 0.45, 0.30),
                         vec3(0.48, 0.38, 0.29), vec3(0.50, 0.32, 0.20));
-    vec3 c = wd_wood(base, g, lift, q);
+    vec3 c = wd_drawn(base, g, lift, q);
     c *= (0.91 + 0.18 * tone) * (0.76 + 0.50 * wd_hash(id + 12.3));
     c *= mix(0.90, 1.0, facet);
     float silver = smoothstep(0.48, 0.75, wd_fbm(uv + wd_hash2(id), vec2(3.0, 6.0)));
@@ -406,45 +509,50 @@ Wd wd_logs(vec2 uv) {
 
 BARK = """
 Wd wd_bark(vec2 uv) {
+    // everything sways together, so the plates flow up the trunk
     vec2 w = uv;
-    w.x += (wd_noise(uv, vec2(5.0, 4.0)) - 0.5) * 0.085 + (wd_noise(uv, vec2(17.0, 13.0)) - 0.5) * 0.028
-         + (wd_noise(uv, vec2(61.0, 40.0)) - 0.5) * 0.008;
-    w.y += (wd_noise(uv + 0.3, vec2(6.0, 3.0)) - 0.5) * 0.08;
-    // ridges: about 17 cm wide and 60 cm long on a 1.2 m tile
-    vec3 big = wd_cells(w, vec2(7.0, 2.0));
-    float wide = 0.11 + 0.13 * wd_noise(uv, vec2(11.0, 6.0));
-    float ridge = smoothstep(wide * 0.45, wide + 0.13, big.x);
-    float crown = smoothstep(wide, 0.48, big.x);
-    // finer splits inside each ridge
-    vec2 w2 = w + vec2((wd_noise(uv, vec2(24.0, 9.0)) - 0.5) * 0.03, 0.0);
-    vec3 small = wd_cells(w2 + 0.37, vec2(19.0, 5.0));
-    float split = 1.0 - smoothstep(0.02, 0.17, small.x);
-    // fibrous strands and stacked flakes
-    float fibre = wd_noise(w, vec2(90.0, 9.0)) * 0.6 + wd_noise(w, vec2(210.0, 22.0)) * 0.4;
-    float layer = wd_fbm(w + wd_hash2(big.yz), vec2(14.0, 8.0)) * 4.0;
-    float flake = (floor(layer) + smoothstep(0.0, 0.18, fract(layer))) / 4.0;
-    float lip = 1.0 - smoothstep(0.0, 0.2, fract(layer));
-    float lift = wd_hash(big.yz + 0.3);
-    float h = 0.08 + ridge * (0.40 + lift * 0.17) + crown * 0.10;
-    h += ridge * (flake - 0.5) * 0.30;
-    h += (fibre - 0.5) * 0.14 - split * 0.13 * (0.4 + 0.6 * ridge);
+    w.x += (wd_noise(uv, vec2(3.0, 2.0)) - 0.5) * 0.10 + (wd_noise(uv, vec2(7.0, 5.0)) - 0.5) * 0.050
+         + (wd_noise(uv, vec2(27.0, 13.0)) - 0.5) * 0.016 + (wd_noise(uv, vec2(70.0, 38.0)) - 0.5) * 0.006;
+    // long plates 10-15 cm wide that split and join again
+    // the ends of the plates are staggered, or the rows of cells would show as bands
+    float stag = wd_noise(vec2(w.x, 0.5), vec2(5.0, 1.0)) * 0.45;
+    vec3 big = wd_plates(w + vec2(0.0, stag), vec2(10.0, 2.0), 5.0);
+    vec3 mid = wd_plates(w + vec2(0.31, 0.17 + stag * 0.6), vec2(21.0, 4.0), 5.0);
+    float wide = 0.02 + 0.13 * wd_noise(uv, vec2(13.0, 5.0));
+    float ridge = smoothstep(wide * 0.3, wide + 0.09, big.x);
+    float crown = smoothstep(0.05, 0.45, big.x);
+    float open = smoothstep(0.35, 0.65, wd_noise(uv + 0.4, vec2(11.0, 6.0)));
+    float split = (1.0 - smoothstep(0.02, 0.05 + 0.13 * open, mid.x)) * (0.25 + 0.75 * open);
+    // pen strokes and fibres along the plate
+    float ax = w.x * 1.2;
+    float ink = max(wd_strokes(mod(ax, 1.2), uv.y * 1.2, vec2(3.0, 5.0), 0.0240, 0.20, 0.0028, 0.55),
+                    wd_strokes(mod(ax, 1.2), uv.y * 1.2, vec2(8.0, 2.0), 0.0100, 0.12, 0.0014, 0.45) * 0.55);
+    ink *= smoothstep(0.0, 0.02, fract(w.x)) * smoothstep(0.0, 0.02, 1.0 - fract(w.x))
+         * smoothstep(0.0, 0.02, uv.y) * smoothstep(0.0, 0.02, 1.0 - uv.y);
+    float fibre = wd_noise(w, vec2(64.0, 7.0)) * 0.55 + wd_noise(w, vec2(150.0, 15.0)) * 0.45;
+    // loose ends: the plate breaks in ragged steps along its length
+    float saw = w.y * 5.0 + wd_noise(w, vec2(30.0, 5.0)) * 1.8 + wd_hash(mid.yz) * 5.0;
+    float step_h = fract(saw);
+    float lip = 1.0 - smoothstep(0.0, 0.07, step_h);
+    float lift = wd_hash(big.yz + 0.3), lift2 = wd_hash(mid.yz + 1.3);
+    float h = 0.08 + ridge * (0.40 + lift * 0.10 + lift2 * 0.12) + crown * 0.16;
+    h += ridge * (step_h - 0.5) * 0.11 + (fibre - 0.5) * 0.12;
+    h -= split * 0.20 * (0.3 + 0.7 * ridge) + ink * 0.09;
 
-    vec3 base = wd_pick(wd_hash(big.yz + 5.0), vec3(0.55, 0.32, 0.22), vec3(0.47, 0.28, 0.21), vec3(0.60, 0.38, 0.25),
-                        vec3(0.50, 0.34, 0.27), vec3(0.43, 0.25, 0.19));
-    vec3 c = base * (0.74 + 0.65 * fibre) * (0.80 + 0.48 * wd_hash(big.yz + 9.0));
-    c *= 0.78 + 0.44 * wd_fbm(w + 0.5, vec2(19.0, 7.0));
-    c *= mix(0.82, 1.15, flake);
-    c = mix(c, c * 1.3 + 0.03, lip * ridge * 0.35);
-    // weathered grey on the crowns
-    float grey = smoothstep(0.45, 0.75, wd_fbm(uv + 0.71, vec2(6.0, 4.0))) * crown;
-    c = mix(c, vec3(0.50, 0.41, 0.36) * (0.7 + 0.6 * fibre), grey * 0.5);
-    vec3 deep = mix(vec3(0.11, 0.06, 0.07), vec3(0.25, 0.13, 0.10), fibre);
+    vec3 base = wd_pick(wd_hash(mid.yz + 5.0), vec3(0.64, 0.31, 0.17), vec3(0.58, 0.27, 0.16), vec3(0.68, 0.36, 0.20),
+                        vec3(0.60, 0.33, 0.21), vec3(0.54, 0.25, 0.16));
+    vec3 c = base * (0.90 + 0.52 * fibre) * (0.93 + 0.14 * lift);
+    c *= 0.84 + 0.32 * wd_fbm(w + 0.5, vec2(17.0, 5.0));
+    c *= mix(0.80, 1.10, crown);
+    c = mix(c, c * 1.22 + 0.03, lip * ridge * 0.6);
+    vec3 deep = mix(vec3(0.16, 0.08, 0.08), vec3(0.31, 0.14, 0.10), fibre);
     c = mix(deep, c, smoothstep(0.05, 0.75, ridge));
-    c = mix(c, deep * 1.2, split * 0.6);
-    // moss and pale lichen
-    float moss = smoothstep(0.64, 0.76, wd_fbm(uv + 0.2, vec2(5.0, 5.0))) * (0.5 + 0.5 * wd_noise(uv, vec2(120.0, 120.0)));
-    c = mix(c, mix(vec3(0.25, 0.30, 0.11), vec3(0.51, 0.52, 0.22), wd_noise(uv, vec2(150.0, 150.0))), moss * (1.0 - 0.6 * split));
-    h += moss * 0.04;
+    c = mix(c, deep, max(split * 0.75, ink * 0.70));
+    // moss: many small cushions in the furrows, none large enough to be a landmark
+    float moss = smoothstep(0.71, 0.78, wd_fbm(uv + 0.2, vec2(11.0, 7.0)) + (0.45 - h) * 0.20);
+    float tuft = wd_fbm(uv, vec2(67.0, 59.0));
+    c = mix(c, mix(vec3(0.27, 0.24, 0.09), vec3(0.52, 0.47, 0.19), tuft), moss * (0.55 + 0.45 * tuft));
+    h += moss * (0.03 + 0.05 * tuft);
     Wd o;
     o.h = wd_sat(h);
     o.c = c;
@@ -580,11 +688,11 @@ Wd wd_ends(vec2 uv) {
             vec2 c = vec2(floor(p.x) + float(x), row);
             vec2 id = mod(c, n) + float(set) * 17.0;
             // set 1: small splits that fill the holes between the logs
-            float R = set == 0 ? 0.47 + 0.14 * wd_hash(id + 2.0) : 0.20 + 0.09 * wd_hash(id + 2.0);
-            vec2 centre = c + off + (wd_hash2(id + 5.0) - 0.5) * (set == 0 ? 0.16 : 0.10);
+            float R = set == 0 ? 0.47 + 0.15 * wd_hash(id + 2.0) : 0.22 + 0.13 * wd_hash(id + 2.0);
+            vec2 centre = c + off + (wd_hash2(id + 5.0) - 0.5) * (set == 0 ? 0.26 : 0.16);
             vec2 d = p - centre;
             float an = atan(d.y, d.x);
-            float e = length(d) / (R * (1.0 + 0.05 * sin(an * 3.0 + wd_hash(id) * 6.0) + 0.035 * sin(an * 5.0 + wd_hash(id + 1.0) * 6.0)));
+            float e = length(d) / (R * (1.0 + 0.06 * sin(an * 2.0 + wd_hash(id) * 6.0) + 0.035 * sin(an * 5.0 + wd_hash(id + 1.0) * 6.0)));
             if (e < 1.0) {
                 // the log that sticks out more covers the other
                 float z = (set == 0 ? 0.55 + 0.30 * wd_hash(id + 9.0) : 0.30 + 0.20 * wd_hash(id + 9.0));
@@ -602,24 +710,29 @@ Wd wd_ends(vec2 uv) {
         return o;
     }
     float an = atan(bd.y, bd.x);
-    float barkw = 0.11 + 0.05 * wd_noise(uv, vec2(50.0, 50.0));
+    float barkw = 0.07 + 0.07 * wd_noise(uv, vec2(50.0, 50.0));
     float bark = smoothstep(1.0 - barkw - 0.015, 1.0 - barkw + 0.015, be);
     vec2 pith = (wd_hash2(bid + 12.0) - 0.5) * bR * 0.45;
     vec2 q = bd - pith * (1.0 - be);
     float rr = length(q) / n * T;           // metres from the pith
     float warp = (wd_noise(uv, vec2(30.0, 30.0)) - 0.5) * 0.9 + (wd_noise(uv, vec2(9.0, 9.0)) - 0.5) * 1.2;
-    float ring = rr / 0.0135 + warp;
-    float t = fract(ring);
-    float late = smoothstep(0.45, 0.8, t) * (1.0 - smoothstep(0.85, 0.99, t));
+    // rings drift apart and bunch up, and are drawn as broken arcs
+    float drift = wd_noise(vec2(rr * 3.0 + wd_hash(bid + 21.0), 0.5), vec2(12.0, 1.0));
+    float ring = rr / (0.0175 + 0.006 * wd_hash(bid + 22.0)) + warp * 1.3 + drift * 2.6;
+    float t = abs(fract(ring) - 0.5) * 2.0;
+    float arc = wd_noise(vec2(an / 6.28318 + 0.5, floor(ring) / 32.0), vec2(9.0, 32.0));
+    float late = (1.0 - smoothstep(0.10, 0.42, t)) * smoothstep(0.25, 0.60, arc) * (0.55 + 0.45 * wd_hash(vec2(floor(ring), bid.x)));
+    float band = wd_noise(vec2(rr * 2.0 + wd_hash(bid + 31.0), 0.2), vec2(14.0, 1.0));
     // radial drying splits, widest at the heart or at the rim
     float crack = 0.0;
-    for (int k = 0; k < 4; k++) {
+    for (int k = 0; k < 6; k++) {
         float ha = wd_hash(bid + float(k) * 4.4) * 6.28318;
         if (k > 0 && wd_hash(bid + float(k) * 8.1) > 0.7) continue;
         float da = atan(sin(an - ha), cos(an - ha));
-        float reach = k == 0 ? 1.0 : 0.45 + 0.4 * wd_hash(bid + float(k));
-        float rn = length(q) / bR;
-        float wide = (k == 0 ? 0.035 : 0.018) * bR * wd_sat(1.0 - rn / reach);
+        // from the heart outwards (0, 1) or from the rim inwards
+        float reach = 0.35 + 0.55 * wd_hash(bid + float(k));
+        float rn = k < 2 ? length(q) / bR : 1.0 - length(q) / bR;
+        float wide = (k == 2 ? 0.060 : 0.026) * bR * wd_sat(1.0 - rn / reach);
         float dist = abs(da + (wd_noise(uv, vec2(36.0, 36.0)) - 0.5) * 0.25) * length(q);
         crack = max(crack, (1.0 - smoothstep(wide * 0.4, wide + 0.004, dist)) * step(rn, reach));
     }
@@ -627,11 +740,12 @@ Wd wd_ends(vec2 uv) {
     float tilt = dot(bd / bR, wd_hash2(bid + 3.0) - 0.5);
     float saw = wd_noise(uv + vec2(uv.y, 0.0), vec2(70.0, 9.0));
     float h = z + tilt * 0.16 + sqrt(wd_sat((1.0 - be) / 0.14)) * 0.10 - 0.05;
-    h += late * 0.035 + (saw - 0.5) * 0.035;
+    h += (0.5 - late) * 0.045 + (saw - 0.5) * 0.045 + (wd_fbm(uv, vec2(22.0, 22.0)) - 0.5) * 0.06;
     h -= crack * 0.28;
-    vec3 base = wd_pick(wd_hash(bid + 6.0), vec3(0.76, 0.56, 0.33), vec3(0.68, 0.47, 0.28), vec3(0.80, 0.63, 0.41),
-                        vec3(0.60, 0.45, 0.31), vec3(0.72, 0.49, 0.30));
-    vec3 c = base * mix(vec3(1.0), vec3(0.62, 0.50, 0.44), late);
+    vec3 base = wd_pick(wd_hash(bid + 6.0), vec3(0.70, 0.45, 0.27), vec3(0.62, 0.36, 0.22), vec3(0.74, 0.53, 0.33),
+                        vec3(0.55, 0.37, 0.26), vec3(0.66, 0.39, 0.23));
+    vec3 c = base * mix(vec3(1.0), vec3(0.48, 0.38, 0.34), late * 0.85) * (0.80 + 0.36 * band);
+    c *= 0.84 + 0.32 * wd_fbm(uv + 0.23, vec2(15.0, 15.0));
     float heartwood = 1.0 - smoothstep(0.30, 0.55, length(q) / bR + (grit - 0.5) * 0.15);
     c *= mix(vec3(1.0), vec3(0.83, 0.67, 0.58), heartwood);
     c *= 0.86 + 0.20 * saw + 0.14 * (wd_noise(uv, vec2(180.0, 180.0)) - 0.5);

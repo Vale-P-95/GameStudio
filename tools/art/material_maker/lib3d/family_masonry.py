@@ -139,33 +139,33 @@ def flat(g, stops, seed=90, scale=24):
 def drystone_wall(g):
     st = layout(g, r"""
 	vec2 p = msn_warp(uv, 9.0, 0.022, 3.0);
-	vec4 c = msn_course(p, 11.0, 5.0, 0.9, 0.85, 0.65, 0.9, 0.022, 0.0, 0.30, 5.0);
+	vec4 c = msn_course(p, 10.0, 6.0, 0.85, 0.95, 0.40, 0.8, 0.026, 0.0, 0.34, 5.0);
 	float id = c.y, i2 = fract(id * 7.31), i3 = fract(id * 13.77);
-	float d = c.x - 0.0075 * msn_f(uv, 28.0, 9.0) * 1.6 + 0.0035;
+	float d = c.x - 0.0075 * msn_f(uv, 28.0, 9.0) * 1.2 + 0.0035;
 	float m = smoothstep(0.0015, 0.0042, d);
 	float t = clamp(d / 0.020, 0.0, 1.0);
 	float dome = 1.0 - (1.0 - t) * (1.0 - t);
 	float h = 0.30 + 0.32 * dome + 0.30 * i2 + 0.30 * (i3 - 0.5) * c.z + 0.22 * (i2 - 0.5) * c.w;
 	float lump = msn_f(uv + id, 14.0, 21.0);
-	h += (abs(lump - 0.5) * -0.45 + 0.07) * dome;
+	h += (abs(lump - 0.5) * -0.30 + 0.05) * dome;
 	h = mix(0.04 + 0.14 * msn_f(uv, 40.0, 30.0), h, m);
 	return vec4(clamp(h, 0.0, 1.0), id, m, c.w + 0.5);
 """, ("x", "y", "z"))
     grain = noise(g, 11, 60, 4, 0.65)
-    height = add(g, st, grain, 0.09)
+    height = add(g, st, grain, 0.05)
     stone = g.colorize(st, [
-        (0.0, "#8A8070"), (0.14, "#BCA988"), (0.28, "#66605A"), (0.42, "#AD9672"),
-        (0.56, "#858479"), (0.70, "#8E6E52"), (0.84, "#C2B698"), (1.0, "#5F6666")],
+        (0.0, "#B49A70"), (0.14, "#D8B884"), (0.28, "#948470"), (0.42, "#C9A56E"),
+        (0.56, "#AA9C7E"), (0.70, "#B58A5C"), (0.84, "#DEC492"), (1.0, "#8A8474")],
         src_port=1, interpolation=0)
-    stone = mottle(g, stone, 12, 7, "#584A42", "#BCAE92", 0.6)
-    stone = mottle(g, stone, 13, 44, "#4E4642", "#B8B0A0", 0.5)
-    stone = patches(g, stone, flat(g, [(0.3, "#A9A78C"), (0.7, "#C9C4A2")]), 14, 9, 0.60, 0.66, 0.85)
-    stone = patches(g, stone, flat(g, [(0.3, "#9C7A34"), (0.7, "#C09A46")], 91), 15, 13, 0.65, 0.69, 0.9)
+    stone = mottle(g, stone, 12, 7, "#5E5048", "#D0B88C", 0.5)
+    stone = mottle(g, stone, 13, 30, "#5C5048", "#B8AC98", 0.35)
+    stone = patches(g, stone, flat(g, [(0.3, "#B0A888"), (0.7, "#CEC29C")]), 14, 9, 0.60, 0.68, 0.7)
+    stone = patches(g, stone, flat(g, [(0.3, "#9C7E42"), (0.7, "#B8964E")], 91), 15, 13, 0.67, 0.73, 0.6)
     gap = flat(g, [(0.3, "#2A2119"), (0.7, "#544330")])
     albedo = g.blend(stone, gap, g.link(st, g.node("math", op=2, default_in1=0, default_in2=1.0, clamp=True), 2, 0))
     moss = flat(g, [(0.3, "#46501F"), (0.55, "#6B7328"), (0.75, "#98963C")], 92, 60)
     low = g.remap(height, [(0.0, 1.0), (0.3, 1.0), (0.62, 0.0), (1.0, 0.0)])
-    albedo = patches(g, albedo, moss, 16, 4, 0.56, 0.65, 1.0, within=low)
+    albedo = patches(g, albedo, moss, 16, 4, 0.60, 0.69, 0.95, within=low)
     rough = g.remap(grain, [(0.0, 0.78), (1.0, 0.96)])
     g.material(albedo, height, roughness=rough, normal_strength=1.0)
 
@@ -250,14 +250,14 @@ def fieldstone_mortar(g):
 def old_brick(g):
     st = layout(g, r"""
 	vec2 p = msn_warp(uv, 14.0, 0.011, 3.0);
-	vec4 c = msn_course(p, 18.0, 6.0, 0.12, 0.16, 0.22, 0.02, 0.006, 0.5, 0.0, 61.0);
+	vec4 c = msn_course(p, 18.0, 6.0, 0.12, 0.16, 0.14, 0.02, 0.008, 0.5, 0.0, 61.0);
 	float id = c.y, i2 = fract(id * 7.31), i3 = fract(id * 13.77), i4 = fract(id * 29.13);
-	float bite = max(msn_f(uv, 20.0, 9.0) - 0.54, 0.0) * (i4 > 0.7 ? 0.11 : 0.035);
+	float bite = max(msn_f(uv, 20.0, 9.0) - 0.54, 0.0) * (i4 > 0.8 ? 0.08 : 0.022);
 	float d = c.x - 0.0022 - bite - 0.003 * (msn_f(uv, 56.0, 4.0) - 0.5);
 	float m = smoothstep(0.0, 0.0022, d);
 	float t = clamp(d / 0.009, 0.0, 1.0);
 	float h = 0.45 + 0.24 * sqrt(t) + 0.24 * (i2 - 0.5) + 0.22 * (i3 - 0.5) * c.z + 0.16 * (i4 - 0.5) * c.w;
-	h += (msn_f(uv + id, 24.0, 21.0) - 0.5) * 0.30;
+	h += (msn_f(uv + id, 24.0, 21.0) - 0.5) * 0.20;
 	if (i4 < 0.055) h -= 0.24;
 	h -= bite * 4.0;
 	float mortar = 0.26 + 0.20 * msn_f(uv, 36.0, 30.0);
@@ -267,15 +267,15 @@ def old_brick(g):
     grain = noise(g, 41, 80, 4, 0.65)
     height = add(g, st, grain, 0.09)
     brick = g.colorize(st, [
-        (0.0, "#A0533A"), (0.11, "#B46A45"), (0.22, "#874336"), (0.33, "#BC7A4C"),
-        (0.45, "#94503C"), (0.57, "#6E3E3A"), (0.69, "#AA5E3E"), (0.80, "#C08A62"),
-        (0.90, "#5C3A34"), (1.0, "#A8603F")], src_port=1, interpolation=0)
-    brick = mottle(g, brick, 42, 10, "#4A2A24", "#E0A878", 0.85)
-    brick = mottle(g, brick, 43, 64, "#3A2420", "#E8C4A0", 0.7)
+        (0.0, "#9C5F47"), (0.11, "#B47C58"), (0.22, "#865043"), (0.33, "#BC8C62"),
+        (0.45, "#94604C"), (0.57, "#70504A"), (0.69, "#AA6E50"), (0.80, "#C29C78"),
+        (0.90, "#66504A"), (1.0, "#A87252")], src_port=1, interpolation=0)
+    brick = mottle(g, brick, 42, 9, "#5E4038", "#C09A80", 0.6)
+    brick = mottle(g, brick, 43, 48, "#584440", "#B8A090", 0.35)
     mortar = flat(g, [(0.3, "#9A8770"), (0.7, "#C2AF92")], 93, 50)
     albedo = g.blend(brick, mortar, g.link(st, g.node("math", op=2, default_in1=0, default_in2=1.0, clamp=True), 2, 0))
     albedo = patches(g, albedo, flat(g, [(0.3, "#C9BBA6"), (0.7, "#DDD0BA")]), 44, 5, 0.60, 0.74, 0.6)
-    albedo = patches(g, albedo, flat(g, [(0.3, "#41302E"), (0.7, "#5A433C")]), 45, 3, 0.55, 0.72, 0.65)
+    albedo = patches(g, albedo, flat(g, [(0.3, "#4A3A36"), (0.7, "#64504A")]), 45, 3, 0.55, 0.72, 0.4)
     moss = flat(g, [(0.3, "#55592A"), (0.7, "#86823A")], 92, 70)
     low = g.remap(height, [(0.0, 1.0), (0.45, 1.0), (0.6, 0.0), (1.0, 0.0)])
     albedo = patches(g, albedo, moss, 46, 4, 0.60, 0.68, 0.9, within=low)

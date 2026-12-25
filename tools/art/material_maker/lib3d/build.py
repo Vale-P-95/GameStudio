@@ -11,12 +11,15 @@ alpha) and <name>_normal_rough.webp (+Y normal, roughness in alpha), plus <name>
 --sheet writes one row per material: tiled 2x2 near, the same seen from far, and lit.
 """
 import argparse
+import contextlib
+import fcntl
 import glob
 import importlib
 import json
 import os
 import subprocess
 import sys
+import time
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -31,12 +34,35 @@ def registry():
     out = {}
     here = os.path.dirname(os.path.abspath(__file__))
     for path in sorted(glob.glob(os.path.join(here, "family_*.py"))):
-        module = importlib.import_module(os.path.basename(path)[:-3])
+        try:
+            module = importlib.import_module(os.path.basename(path)[:-3])
+        except Exception as error:  # a broken family must not stop the others
+            print("skipped %s: %r" % (os.path.basename(path), error), file=sys.stderr)
+            continue
         for name, mat in module.MATERIALS.items():
             if name in out:
                 raise SystemExit("material %r defined twice" % name)
             out[name] = mat
     return out
+
+
+@contextlib.contextmanager
+def slot(count=3):
+    """One of `count` places to run Material Maker, shared by every build on this machine."""
+    while True:
+        for i in range(count):
+            f = open("/tmp/lib3d_slot_%d" % i, "w")
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                f.close()
+                continue
+            try:
+                yield
+            finally:
+                f.close()
+            return
+        time.sleep(0.5)
 
 
 def export(name, mat, work, size, godot, mm):
@@ -57,7 +83,17 @@ def export(name, mat, work, size, godot, mm):
         cmd = ["xvfb-run", "-a"] + cmd
     for stale in glob.glob(os.path.join(work, name + "_*.png")):
         os.remove(stale)
-    log = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=1800)
+    for _ in range(4):
+        with slot():
+            log = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=1800)
+        # on a busy machine the export now and then writes a flat normal map without any error
+        normal = os.path.join(work, name + "_normal.png")
+        if os.path.isfile(normal):
+            small = Image.open(normal).convert("RGB").resize((512, 512), Image.NEAREST)
+            if np.asarray(small)[..., :2].std() > 1.0:
+                break
+    else:
+        raise RuntimeError("flat normal map four times for %s" % name)
     if not os.path.isfile(os.path.join(work, name + "_albedo.png")):
         raise RuntimeError("Material Maker wrote nothing for %s:\n%s" % (name, (log.stdout + log.stderr)[-3000:]))
 
@@ -85,7 +121,8 @@ def finish(name, mat, work):
 
     albedo = np.asarray(load("albedo", "RGB"), np.float32) / 255
     size = albedo.shape[0]
-    height = np.asarray(load("heightmap", "L").resize((size, size)), np.float32) / 255
+    # the Godot export of Material Maker writes the depth: the library keeps the height (1 = highest)
+    height = 1.0 - np.asarray(load("heightmap", "L").resize((size, size)), np.float32) / 255
     normal = np.asarray(load("normal", "RGB").resize((size, size)))
     rough = np.asarray(load("orm", "RGB").resize((size, size)))[..., 1]
     # Cavities at two scales: the joints (2 % of the tile) and the big forms (10 %), so the
@@ -115,6 +152,8 @@ def resize(img, px, how=Image.LANCZOS):
 
 def game_px(mat):
     """Side of the game texture: 1024 px already give 512 px/m or more on tiles up to 2 m."""
+    if mat.family.startswith("ground"):
+        return 2048  # Terrain3D wants every layer of a land at one size
     return min(mat.runtime, 1024 if mat.tile_m <= 2.0 else 2048)
 
 
@@ -125,15 +164,32 @@ def repack(name, mat, master, out):
     pack(name, mat, ah, nr, out, game_px(mat), 86)
 
 
+def relief_report(ah, nr, mat):
+    """(correlation of the normals with the slope of the height, how many times steeper they are)."""
+    px = 1024
+    h = np.asarray(resize(ah, px, Image.BOX).getchannel("A"), np.float32) / 255 * mat.depth_m
+    n = np.asarray(resize(nr, px, Image.BOX), np.float32)[..., :3] / 127.5 - 1
+    step = 2 * mat.tile_m / px
+    gx = -(np.roll(h, -1, 1) - np.roll(h, 1, 1)) / step
+    gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / step
+    z = np.maximum(n[..., 2], 0.05)
+    a, b = np.concatenate([gx.ravel(), gy.ravel()]), np.concatenate([(n[..., 0] / z).ravel(), (n[..., 1] / z).ravel()])
+    return float(np.corrcoef(a, b)[0, 1]), float(b.std() / max(a.std(), 1e-6))
+
+
 def pack(name, mat, ah, nr, folder, px, quality):
     os.makedirs(folder, exist_ok=True)
     for img, suffix, q in ((ah, "albedo_height", quality), (nr, "normal_rough", quality + 2)):
         img = resize(img, px)
         img.save(os.path.join(folder, "%s_%s.webp" % (name, suffix)), quality=q,
                  alpha_quality=95, method=4, exact=True)
+    match, steep = relief_report(ah, nr, mat)
+    if match < 0.2:
+        print("CHECK %s: normals and height disagree (%.2f)" % (name, match), flush=True)
     with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as f:
         json.dump({"family": mat.family, "tile_m": mat.tile_m, "depth_m": mat.depth_m,
-                   "lands": list(mat.lands), "note": mat.note, "px": px}, f, ensure_ascii=False, indent=1)
+                   "lands": list(mat.lands), "note": mat.note, "px": px,
+                   "normal_match": round(match, 2), "normal_steepness": round(steep, 2)}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     for suffix in ("albedo_height", "normal_rough"):
         imp = os.path.join(folder, "%s_%s.webp.import" % (name, suffix))

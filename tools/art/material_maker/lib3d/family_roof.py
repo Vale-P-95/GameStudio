@@ -36,7 +36,17 @@ vec3 rf_hex(int v) { return vec3(float((v >> 16) & 255), float((v >> 8) & 255), 
 """
 
 
-def surface(body, normal_strength=1.0, depth_scale=0.6):
+SIN_HASH = "return fract(sin(dot(p + s * 7.31, vec2(127.1, 311.7))) * 43758.5453);"
+# The sine hash multiplies rounding errors: inside an unrolled loop the same input could give another
+# value, seen as a straight line under a tile's lip. This one has no such amplification.
+STABLE = LIB.replace(SIN_HASH, """
+    vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973) + s * 0.1373);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+""")
+
+
+def surface(body, normal_strength=1.0, depth_scale=0.6, lib=STABLE):
     """A recipe from GLSL: `body` is the inside of a function that fills col, h and rough."""
     def recipe(g):
         fn = "rf_" + g.name
@@ -49,7 +59,7 @@ def surface(body, normal_strength=1.0, depth_scale=0.6):
         node = g.node("shader")
         g.nodes[-1]["shader_model"] = {
             "code": "", "instance": "", "inputs": [], "parameters": [], "name": g.name,
-            "global": (LIB + code).split("\n"),
+            "global": (lib + code).split("\n"),
             "outputs": [{"rgb": "%s_c($uv)" % fn, "type": "rgb"},
                         {"f": "%s_h($uv)" % fn, "type": "f"},
                         {"f": "%s_r($uv)" % fn, "type": "f"}],
@@ -106,68 +116,80 @@ THATCH = """
     rough = 0.86 + 0.12 * r1;
 """
 
-# Cedar shingles: split boards of uneven width, ends lifted, some weathered silver, a few curled.
+# Cedar shingles: long flat split boards with a thick sawn end, cracks running up from the end.
 SHINGLES = """
-    const float ROWS = 6.0, COLS = 8.0;
+    const float ROWS = 5.0, COLS = 6.0;
     float y = uv.y * ROWS;
     float k = floor(y) - 1.0, end = 0.0;
     vec3 c = vec3(0.0);
-    float x = uv.x + (rf_n(uv, vec2(9.0, 9.0), 1.0) - 0.5) * 0.012;
+    float x = uv.x + (rf_n(uv, vec2(5.0, 10.0), 1.0) - 0.5) * 0.008;
     for (int i = 0; i < 3; i++) {
         float kk = mod(k, ROWS);
-        c = rf_cell(x * COLS + rf_h(vec2(kk, 3.0), 2.0) * COLS, kk, COLS, 0.66, 3.0);
-        float slant = (rf_h(vec2(c.x, kk), 14.0) - 0.5) * 0.14;
-        end = k + 1.0 + (rf_h(vec2(c.x, kk), 4.0) - 0.5) * 0.26 + slant * (c.y - 0.5)
-              + (rf_n(uv, vec2(70.0, 6.0), 5.0) - 0.5) * 0.07;
+        c = rf_cell(x * COLS + rf_h(vec2(kk, 3.0), 2.0) * COLS, kk, COLS, 0.72, 3.0);
+        float slant = (rf_h(vec2(c.x, kk), 14.0) - 0.5) * 0.12;
+        end = k + 1.0 + (rf_h(vec2(c.x, kk), 4.0) - 0.5) * 0.34 + slant * (c.y - 0.5)
+              + (rf_n(uv, vec2(40.0, 5.0), 5.0) - 0.5) * 0.035;
         if (y < end) break;
         k += 1.0;
     }
     float kk = mod(k, ROWS);
     vec2 id = vec2(c.x, kk);
-    float q = clamp((y - (end - 1.2)) / 1.2, 0.0, 1.0);
+    float s = rf_h(id, 7.0) * 40.0;
+    float q = clamp((y - (end - 1.25)) / 1.25, 0.0, 1.0);
     float side = min(c.y, 1.0 - c.y) * c.z;                  // in columns
-    float gap = 1.0 - smoothstep(0.018, 0.05, side);
-    float round_side = smoothstep(0.02, 0.16, side);
-    float round_end = smoothstep(0.0, 0.07, end - y);
-    float grain_x = uv.x * 96.0 + (rf_n(uv, vec2(14.0, 5.0), 6.0) - 0.5) * 5.0 + rf_h(id, 7.0) * 9.0;
-    float groove = pow(abs(sin(grain_x * 3.14159 * 0.5)), 0.5) * (0.5 + rf_n(uv, vec2(48.0, 4.0), 8.0));
-    float split = (1.0 - smoothstep(0.0, 0.035, abs(c.y - 0.3 - 0.4 * rf_h(id, 9.0)
-                  + (rf_n(uv, vec2(8.0, 24.0), 10.0) - 0.5) * 0.12))) * step(0.6, rf_h(id, 11.0))
-                  * smoothstep(0.35, 0.8, q);
-    float curl = rf_h(id, 12.0) > 0.7 ? pow(abs(c.y * 2.0 - 1.0), 2.0) * 0.14 * q : 0.0;
-    float thick = rf_h(id, 13.0) * 0.12;
-    h = 0.24 + 0.52 * pow(q, 1.3) + thick + curl;
-    h *= 0.86 + 0.14 * round_side;
-    h -= 0.10 * (1.0 - round_end);
-    h += (groove - 0.6) * 0.07 - split * 0.14;
+    float gap = 1.0 - smoothstep(0.012, 0.034, side);
+    float below = end - y;                                   // in rows
+    float face = smoothstep(0.050, 0.066, below);            // 0 on the thick sawn end
+    // wood grain: drawn fibres, not grooves
+    float gx = uv.x + (rf_n(uv, vec2(7.0, 5.0), 6.0) - 0.5) * 0.030;
+    float fibre = rf_n(vec2(gx, uv.y), vec2(150.0, 5.0), 8.0) * 0.6 + rf_n(vec2(gx, uv.y), vec2(64.0, 3.0), 9.0) * 0.4;
+    float broad = rf_f(vec2(gx, uv.y), vec2(18.0, 3.0), 10.0);
+    // cracks open at the end and close further up, each board has its own
+    float crack = 0.0;
+    for (int i = 0; i < 4; i++) {
+        float fi = float(i) + 20.0;
+        float at = (float(i) + 0.15 + 0.7 * rf_h(id, fi)) / 4.0;
+        float len = 0.12 + 0.75 * pow(rf_h(id, fi + 10.0), 2.0);
+        float w = 0.020 * (1.0 - clamp(below / len, 0.0, 1.0));
+        float dx = abs((c.y - at) * c.z + (rf_n(uv, vec2(6.0, 28.0), fi) - 0.5) * 0.07);
+        crack = max(crack, (1.0 - smoothstep(w * 0.4, w + 0.002, dx)) * step(0.0005, w));
+    }
+    float cup = (c.y * 2.0 - 1.0) * (c.y * 2.0 - 1.0) * (rf_h(id, 12.0) - 0.4) * 0.12 * q;
+    float tilt = (c.y - 0.5) * (rf_h(id, 18.0) - 0.5) * 0.14;
+    h = 0.20 + 0.52 * q + rf_h(id, 13.0) * 0.15 + cup + tilt;
+    h -= 0.07 * (1.0 - smoothstep(0.02, 0.10, side));
+    h -= 0.13 * (1.0 - face) * smoothstep(0.08, 0.0, below);
+    h += (fibre - 0.5) * 0.030 + (broad - 0.5) * 0.05 - crack * 0.15;
     h = mix(h, 0.08, gap);
-    float r = rf_h(id, 15.0);
-    col = rf_pick(r, rf_hex(0x6B3A26), rf_hex(0x9A5430), rf_hex(0x7E452E), rf_hex(0xB06A3A));
-    col = mix(col, rf_hex(0x8C8178), step(0.72, rf_h(id, 16.0)) * (0.45 + 0.45 * smoothstep(0.3, 1.0, q)));
-    col *= 0.68 + 0.45 * groove;
-    col *= 0.82 + 0.36 * rf_f(uv, vec2(12.0, 12.0), 17.0);
-    col = mix(col, vec3(dot(col, vec3(0.333))), 0.12) * 0.88 * (0.90 + 0.20 * rf_h(vec2(kk, 1.0), 21.0));
-    float moss = smoothstep(0.60, 0.72, rf_f(uv, vec2(6.0, 6.0), 18.0)) * (1.0 - smoothstep(0.1, 0.5, q));
-    col = mix(col, rf_hex(0x66702F) * (0.7 + 0.7 * rf_n(uv, vec2(90.0, 90.0), 19.0)), moss);
-    col = mix(col * vec3(0.43, 0.35, 0.37), col, smoothstep(0.02, 0.40, q));
-    col *= 1.0 + 0.14 * smoothstep(0.6, 0.95, q);
-    col = mix(col, rf_hex(0xD49A62), (1.0 - smoothstep(0.02, 0.09, end - y)) * 0.55);
-    col = mix(col, rf_hex(0x2A1914), max(gap, split * 0.7));
-    rough = 0.74 + 0.2 * rf_n(uv, vec2(30.0, 30.0), 20.0) + moss * 0.1;
+    col = rf_pick(rf_h(id, 15.0), rf_hex(0x684330), rf_hex(0x93603F), rf_hex(0x7C4E37), rf_hex(0xA6734B));
+    col = mix(col, rf_hex(0x857867), step(0.80, rf_h(id, 16.0)) * (0.35 + 0.35 * broad));
+    col *= 0.70 + 0.34 * fibre + 0.30 * broad;
+    col = mix(col, rf_hex(0xB98A60), smoothstep(0.62, 0.80, fibre) * 0.35);
+    float moss = smoothstep(0.58, 0.64, rf_f(uv, vec2(6.0, 6.0), 18.0) + (rf_f(uv, vec2(48.0, 48.0), 19.0) - 0.5) * 0.24 + 0.05 * gap) * (1.0 - smoothstep(0.35, 0.72, q));
+    col = mix(col, rf_hex(0x6B6E33) * (0.45 + 1.1 * rf_f(uv, vec2(48.0, 48.0), 19.0)), moss);
+    h += moss * 0.05 * rf_n(uv, vec2(70.0, 70.0), 19.0);
+    col = mix(col * vec3(0.43, 0.36, 0.37), col, smoothstep(0.06, 0.42, q));
+    // worn light arris above the darker end grain
+    col = mix(col, rf_hex(0xC99B70), face * (1.0 - smoothstep(0.070, 0.115, below)) * 0.55);
+    col = mix(col * 0.62, col, face);
+    col = mix(col, rf_hex(0x2A1C17), max(gap, crack * 0.85));
+    rough = 0.76 + 0.18 * fibre + moss * 0.1;
 """
 
-# Slate: rounded scales, chipped, blue to violet-grey with an odd moss or rust one.
+# Slate: split slabs of uneven width and length, rounded corners, brushed blue-grey with rusty streaks.
 SLATE = """
     const float ROWS = 8.0, COLS = 7.0;
     float y = uv.y * ROWS;
     float k = floor(y) - 1.0, end = 0.0;
     vec3 c = vec3(0.0);
+    float x = uv.x + (rf_n(uv, vec2(6.0, 14.0), 1.0) - 0.5) * 0.008;
     for (int i = 0; i < 3; i++) {
         float kk = mod(k, ROWS);
-        c = rf_cell(uv.x * COLS + mod(kk, 2.0) * 0.5, kk, COLS, 0.22, 3.0);
-        float u = c.y * 2.0 - 1.0;
-        end = k + 0.82 + 0.42 * pow(max(0.0, 1.0 - u * u), 0.5) + (rf_h(vec2(c.x, kk), 4.0) - 0.5) * 0.16
-              + (rf_n(uv, vec2(56.0, 56.0), 5.0) - 0.5) * 0.09;
+        c = rf_cell(x * COLS + rf_h(vec2(kk, 3.0), 2.0) * COLS, kk, COLS, 0.55, 3.0);
+        float u = abs(c.y * 2.0 - 1.0);
+        vec2 e = vec2(c.x, kk);
+        end = k + 1.02 + (rf_h(e, 4.0) - 0.5) * 0.30 + (rf_h(e, 14.0) - 0.5) * 0.16 * (c.y - 0.5)
+              - 0.22 * pow(u, 7.0) + (rf_f(uv, vec2(18.0, 18.0), 5.0) - 0.5) * 0.11;
         if (y < end) break;
         k += 1.0;
     }
@@ -175,38 +197,44 @@ SLATE = """
     vec2 id = vec2(c.x, kk);
     float q = clamp((y - (end - 1.3)) / 1.3, 0.0, 1.0);
     float side = min(c.y, 1.0 - c.y) * c.z;
-    float gap = 1.0 - smoothstep(0.012, 0.035, side);
-    float tilt = (c.y - 0.5) * (rf_h(id, 6.0) - 0.5) * 0.22;
-    float flake = floor(rf_f(uv, vec2(14.0, 18.0), 7.0 + rf_h(id, 8.0)) * 7.0) / 7.0;
-    h = 0.22 + 0.50 * pow(q, 1.2) + rf_h(id, 9.0) * 0.14 + tilt + (flake - 0.5) * 0.11;
-    h -= 0.10 * (1.0 - smoothstep(0.0, 0.07, end - y));
-    h *= 0.90 + 0.10 * smoothstep(0.01, 0.12, side);
-    h = mix(h, 0.12, gap);
-    col = rf_pick(rf_h(id, 10.0), rf_hex(0x2F3F5C), rf_hex(0x54698A), rf_hex(0x45506A), rf_hex(0x6A7C93));
-    if (rf_h(id, 11.0) > 0.93) col = rf_hex(0x5C5266);
-    col *= 0.78 + 0.44 * rf_f(uv, vec2(10.0, 10.0), 12.0);
-    col *= 0.90 + 0.24 * flake;
-    col *= 0.86;
-    float lichen = smoothstep(0.70, 0.79, rf_f(uv, vec2(9.0, 9.0), 13.0));
-    col = mix(col, rf_hex(0x6F7A50) * (0.8 + 0.5 * rf_n(uv, vec2(110.0, 110.0), 14.0)), lichen * 0.85);
-    col = mix(col * vec3(0.43, 0.39, 0.46), col, smoothstep(0.02, 0.38, q));
-    col *= 1.0 + 0.16 * smoothstep(0.6, 0.95, q);
-    col = mix(col, rf_hex(0xA9B6C4), (1.0 - smoothstep(0.02, 0.08, end - y)) * 0.55);
-    col = mix(col, rf_hex(0x1C1E2A), gap);
-    rough = 0.50 + 0.3 * rf_f(uv, vec2(8.0, 8.0), 15.0) + lichen * 0.2;
+    float gap = 1.0 - smoothstep(0.010, 0.030, side);
+    float below = end - y;
+    float tilt = (c.y - 0.5) * (rf_h(id, 6.0) - 0.5) * 0.20;
+    // cleft surface: long low steps along the slab
+    float cleft = rf_f(uv, vec2(16.0, 2.0), 7.0 + floor(rf_h(id, 8.0) * 5.0));
+    float ledge = smoothstep(0.50, 0.53, cleft) + smoothstep(0.62, 0.65, cleft);
+    float gx = uv.x + (rf_n(uv, vec2(6.0, 6.0), 17.0) - 0.5) * 0.03;
+    float brush = rf_n(vec2(gx, uv.y), vec2(80.0, 7.0), 18.0) * 0.55 + rf_n(vec2(gx, uv.y), vec2(34.0, 5.0), 19.0) * 0.45;
+    h = 0.20 + 0.50 * q + rf_h(id, 9.0) * 0.17 + tilt + (ledge - 0.6) * 0.022 + (brush - 0.5) * 0.035;
+    h -= 0.11 * (1.0 - smoothstep(0.0, 0.075, below));
+    h -= 0.06 * (1.0 - smoothstep(0.01, 0.09, side));
+    h = mix(h, 0.10, gap);
+    col = rf_pick(rf_h(id, 10.0), rf_hex(0x34445A), rf_hex(0x566B82), rf_hex(0x445669), rf_hex(0x6B7E90));
+    if (rf_h(id, 11.0) > 0.88) col = rf_hex(0x5C5A5C);
+    col *= 0.72 + 0.52 * brush + 0.04 * ledge;
+    float rust = smoothstep(0.56, 0.74, rf_n(vec2(gx, uv.y), vec2(26.0, 4.0), 20.0) * 0.6 + 0.4 * rf_f(uv, vec2(5.0, 5.0), 21.0));
+    col = mix(col, rf_hex(0x70604F), rust * 0.45);
+    col = mix(col, rf_hex(0x8FA3B0), smoothstep(0.68, 0.86, brush) * 0.45);
+    float moss = smoothstep(0.62, 0.67, rf_f(uv, vec2(7.0, 7.0), 13.0) + (rf_f(uv, vec2(48.0, 48.0), 14.0) - 0.5) * 0.24 + 0.06 * gap) * (1.0 - smoothstep(0.45, 0.85, q));
+    col = mix(col, rf_hex(0x6D7240) * (0.45 + 1.1 * rf_f(uv, vec2(48.0, 48.0), 14.0)), moss * 0.9);
+    col = mix(col * vec3(0.46, 0.42, 0.46), col, smoothstep(0.04, 0.38, q));
+    col = mix(col, rf_hex(0xB4BEC0), (1.0 - smoothstep(0.02, 0.085, below)) * 0.50);
+    col = mix(col, rf_hex(0x22222A), gap);
+    rough = 0.55 + 0.28 * (1.0 - brush) + moss * 0.2;
 """
 
 # Curved tiles: convex covers over sunk channels, each course ending in a thick round lip.
 BARREL = """
-    const float ROWS = 4.0, COLS = 6.0;
-    float wx = uv.x * COLS + (rf_n(uv, vec2(6.0, 8.0), 1.0) - 0.5) * 0.09;
+    const float ROWS = 5.0, COLS = 5.0;
+    float wx = uv.x * COLS + (rf_n(uv, vec2(6.0, 8.0), 1.0) - 0.5) * 0.035;
     float col_i = mod(floor(wx), COLS);
     float u = fract(wx);
-    bool cover = u < 0.64;
-    float a = cover ? u / 0.64 * 2.0 - 1.0 : (u - 0.64) / 0.36 * 2.0 - 1.0;
+    bool cover = u < COVER;
+    float a = cover ? u / COVER * 2.0 - 1.0 : (u - COVER) / (1.0 - COVER) * 2.0 - 1.0;
     float arc = sqrt(max(0.0, 1.0 - a * a));
     float y = uv.y * ROWS + (cover ? 0.0 : 0.5);
     float lane = col_i * 2.0 + (cover ? 0.0 : 1.0);
+    y += (rf_h(vec2(lane, 9.0), 12.0) - 0.5) * 0.30;            // no two lanes end level
     float k = floor(y) - 1.0, end = 0.0;
     for (int i = 0; i < 3; i++) {
         float kk = mod(k, ROWS);
@@ -217,22 +245,25 @@ BARREL = """
     }
     float kk = mod(k, ROWS);
     vec2 id = vec2(lane, kk);
-    float q = clamp((y - (end - 1.1)) / 1.1, 0.0, 1.0);
+    float q = clamp((y - (end - 1.25)) / 1.25, 0.0, 1.0);
     float lip = 1.0 - smoothstep(0.0, 0.09, end - y);
-    float pit = smoothstep(0.62, 0.8, rf_f(uv, vec2(36.0, 36.0), 4.0));
-    if (cover) h = 0.40 + 0.34 * arc + 0.24 * q;
-    else h = 0.06 + 0.18 * (1.0 - arc) + 0.22 * q;
+    float pit = smoothstep(0.68, 0.84, rf_f(uv, vec2(36.0, 36.0), 4.0));
+    float brush = rf_n(uv, vec2(72.0, 5.0), 13.0) * 0.5 + rf_n(uv, vec2(30.0, 7.0), 14.0) * 0.5;
+    if (cover) h = 0.36 + 0.36 * arc + 0.24 * q;
+    else h = PAN + 0.18 * (1.0 - arc) + 0.22 * q;
     h += (rf_h(id, 5.0) - 0.5) * 0.08 - pit * 0.03 - lip * lip * 0.09;
     float tone = rf_h(id, 6.0);
     col = rf_pick(tone, TONE_A, TONE_B, TONE_C, TONE_D);
-    col *= 0.80 + 0.40 * rf_f(uv, vec2(9.0, 14.0), 7.0);
-    col *= 1.0 - pit * 0.22;
+    col *= 0.88 + 0.24 * rf_h(id, 15.0);
+    col *= 0.70 + 0.28 * rf_f(uv, vec2(9.0, 14.0), 7.0) + 0.34 * brush;
+    col = mix(col, EDGE, smoothstep(0.62, 0.82, brush) * 0.30);   // dry brush along the tile
+    col *= 1.0 - pit * 0.16;
     float soot = smoothstep(0.5, 0.75, rf_f(uv, vec2(5.0, 5.0), 8.0));
     col = mix(col, DIRT, soot * (cover ? 0.3 : 0.6));
     float moss = smoothstep(0.58, 0.70, rf_f(uv, vec2(7.0, 7.0), 9.0)) * (cover ? 1.0 - smoothstep(0.1, 0.5, q) : 0.8);
     moss *= MOSS;
     col = mix(col, rf_hex(0x6C7332) * (0.7 + 0.7 * rf_n(uv, vec2(90.0, 90.0), 10.0)), moss);
-    if (!cover) col *= vec3(0.74, 0.68, 0.70);
+    if (!cover) col *= PAN_TINT;
     col = mix(col * vec3(0.42, 0.34, 0.39), col, smoothstep(0.02, 0.34, q));
     col *= 1.0 + 0.18 * smoothstep(0.65, 0.95, q);
     col = mix(col, EDGE, lip * 0.55 * (cover ? 1.0 : 0.4));
@@ -240,8 +271,10 @@ BARREL = """
 """
 
 
-def barrel(tones, dirt, edge, moss, rough):
-    body = BARREL
+def barrel(tones, dirt, edge, moss, rough, cover, pan, pan_tint):
+    """cover: share of the width under the convex tile; pan, pan_tint: height and colour of the channel."""
+    body = BARREL.replace("COVER", "%.2f" % cover).replace("PAN_TINT", "vec3(%.2f, %.2f, %.2f)" % pan_tint)
+    body = body.replace("PAN +", "%.2f +" % pan)
     for key, value in zip(("TONE_A", "TONE_B", "TONE_C", "TONE_D"), tones):
         body = body.replace(key, "rf_hex(0x%s)" % value)
     body = body.replace("DIRT", "rf_hex(0x%s)" % dirt).replace("EDGE", "rf_hex(0x%s)" % edge)
@@ -249,48 +282,56 @@ def barrel(tones, dirt, edge, moss, rough):
         "ROUGH +", "%.2f +" % rough)
 
 
-# Wicker: paired withies woven in front of and behind upright stakes.
+# Wicker: thin tapering withies that wander, cross and pass in front of or behind upright stakes.
 WICKER = """
-    const float STAKES = 6.0, ROWS = 16.0;
-    float xs = uv.x * STAKES + (rf_n(uv, vec2(6.0, 8.0), 1.0) - 0.5) * 0.14;
-    float yy = uv.y * ROWS + (rf_n(uv, vec2(12.0, 4.0), 2.0) - 0.5) * 0.4;
-    // stake: thick upright rod with bark ridges
-    float sd = (fract(xs) - 0.5) / 0.15;
+    const float STAKES = 4.0, ROWS = 52.0;
+    float xs = uv.x * STAKES + (rf_n(uv, vec2(4.0, 4.0), 1.0) - 0.5) * 0.10;
+    float yy = uv.y * ROWS;
     float sid = mod(floor(xs), STAKES);
-    float stake = abs(sd) < 1.0 ? 0.34 + 0.30 * sqrt(1.0 - sd * sd) : 0.0;
-    float best = 0.20, vv = 0.0, wz = 0.0;
-    vec2 wid = vec2(0.0);
-    for (int i = -1; i <= 1; i++) {
+    float sd = (fract(xs) - 0.5) / (0.085 + 0.03 * rf_h(vec2(sid, 2.0), 3.0));
+    float stake = abs(sd) < 1.0 ? 0.24 + 0.26 * sqrt(1.0 - sd * sd) : 0.0;
+    float best = 0.06, vv = 0.0, wz = 0.0, tip = 0.0, butt = 0.0, jd = 0.0;
+    for (int i = -4; i <= 4; i++) {
         float j = floor(yy) + float(i);
         float jj = mod(j, ROWS);
-        float thick = 0.66 + 0.24 * rf_h(vec2(jj, 0.0), 3.0);
-        float v = (yy - j - 0.5 - (rf_n(uv, vec2(18.0, 1.0), 4.0 + jj) - 0.5) * 0.2) / thick;
+        // every rod is one tile long: thick cut butt, thin tip hidden under the next butt
+        float t = fract(uv.x + rf_h(vec2(jj, 1.0), 4.0));
+        float thick = mix(1.02, 0.66, t) * smoothstep(-0.02, 0.012, t) * (0.85 + 0.30 * rf_h(vec2(jj, 2.0), 5.0));
+        float bend = (rf_n(vec2(uv.x, 0.0), vec2(4.0, 1.0), 10.0 + jj) - 0.5) * 3.8
+                     + (rf_n(vec2(uv.x, 0.0), vec2(11.0, 1.0), 50.0 + jj) - 0.5) * 0.45
+                     + (t - 0.5) * 1.1 * step(0.5, rf_h(vec2(jj, 3.0), 6.0));
+        float v = (yy - j - 0.5 - bend) / thick;
         if (abs(v) >= 1.0) continue;
-        float z = sin(3.14159 * (xs + jj));         // +1 in front of a stake, -1 behind the next
-        float top = 0.46 + 0.24 * z + 0.26 * sqrt(1.0 - v * v);
-        if (top > best) { best = top; vv = v; wz = z; wid = vec2(jj, floor(mod(xs * 0.5 + jj * 0.37, 3.0))); }
+        float z = sin(3.14159 * (xs + jj));          // +1 in front of a stake, -1 behind the next
+        float top = 0.40 + 0.21 * z + 0.07 * (rf_h(vec2(jj, 4.0), 7.0) - 0.5) + 0.24 * sqrt(1.0 - v * v);
+        if (top > best) { best = top; vv = v; wz = z; tip = t; butt = 1.0 - smoothstep(0.004, 0.009, t); jd = jj; }
     }
-    bool is_stake = stake > best;
-    float bark = rf_n(uv, vec2(40.0, 160.0), 5.0);
-    if (is_stake) {
-        bark = rf_n(uv, vec2(160.0, 24.0), 6.0);
-        h = stake + 0.08 * bark;
-        col = rf_pick(rf_h(vec2(sid, 1.0), 7.0), rf_hex(0x5E452B), rf_hex(0x76573A), rf_hex(0x665038), rf_hex(0x806243));
-        col *= (0.65 + 0.6 * bark) * (0.75 + 0.25 * sqrt(max(0.0, 1.0 - sd * sd)));
-    } else if (best > 0.21) {
-        float knot = smoothstep(0.84, 0.94, rf_n(uv, vec2(36.0, 48.0), 8.0));
-        h = best + 0.05 * bark + knot * 0.05;
-        col = rf_pick(rf_h(wid, 9.0), rf_hex(0x7A5530), rf_hex(0xB58C50), rf_hex(0x937044), rf_hex(0xC9A766));
-        col *= 0.72 + 0.55 * bark;
-        col *= 0.70 + 0.30 * sqrt(1.0 - vv * vv);
-        col *= 0.70 + 0.38 * smoothstep(-1.0, 0.6, wz);
-        col = mix(col, rf_hex(0x4A321F), knot * 0.35);
+    if (stake > best) {
+        float bark = rf_n(uv, vec2(130.0, 9.0), 6.0) * 0.6 + rf_n(uv, vec2(60.0, 20.0), 7.0) * 0.4;
+        h = stake + 0.05 * (bark - 0.5);
+        col = rf_pick(rf_h(vec2(sid, 1.0), 7.0), rf_hex(0x5A4632), rf_hex(0x745C42), rf_hex(0x655240), rf_hex(0x806A4E));
+        col *= (0.62 + 0.62 * bark) * (0.60 + 0.40 * sqrt(max(0.0, 1.0 - sd * sd)));
+        rough = 0.82 + 0.12 * bark;
+    } else if (best > 0.061) {
+        float round_v = sqrt(1.0 - vv * vv);
+        float bark = rf_n(vec2(uv.x, vv * 0.4 + 0.5), vec2(14.0, 5.0), 20.0 + jd) * 0.65
+                     + rf_n(vec2(uv.x, vv * 0.4 + 0.5), vec2(60.0, 7.0), 60.0 + jd) * 0.35;
+        float knot = smoothstep(0.90, 0.97, rf_n(vec2(uv.x, 0.0), vec2(40.0, 1.0), 90.0 + jd));
+        h = best + 0.03 * (bark - 0.5) + knot * 0.03;
+        col = rf_pick(rf_h(vec2(jd, 5.0), 9.0), rf_hex(0x80603F), rf_hex(0xB89060), rf_hex(0x9C7850), rf_hex(0xD0AC78));
+        col *= 0.66 + 0.62 * bark;
+        col *= 0.52 + 0.48 * smoothstep(0.0, 0.75, round_v);       // drawn outline
+        col *= 0.66 + 0.40 * smoothstep(-1.0, 0.5, wz);
+        col = mix(col, rf_hex(0xD8BC90), smoothstep(0.80, 1.0, round_v) * smoothstep(0.55, 0.8, bark) * 0.40);
+        col = mix(col, rf_hex(0xD2B48A), butt * 0.35);
+        col = mix(col, rf_hex(0x463222), knot * 0.5);
+        rough = 0.66 + 0.22 * bark;
     } else {
-        h = 0.20;
-        col = rf_hex(0x5A4029) * (0.8 + 0.5 * bark);
+        h = 0.05;
+        col = rf_hex(0x35281E);
+        rough = 0.95;
     }
-    col = mix(col, rf_hex(0x7D7660) * (0.7 + 0.5 * bark), smoothstep(0.55, 0.75, rf_f(uv, vec2(3.0, 3.0), 10.0)) * 0.6);
-    rough = 0.70 + 0.25 * bark;
+    col = mix(col, rf_hex(0x7A7660) * (0.45 + 0.8 * dot(col, vec3(0.45))), smoothstep(0.52, 0.72, rf_f(uv, vec2(3.0, 3.0), 10.0)) * 0.45);
 """
 
 # Canvas: heavy weave, sagging folds, sewn seams and patches of other cloth.
@@ -354,7 +395,7 @@ CANVAS = """
     rough = 0.90 + 0.08 * slub - stain * 0.08;
 """
 
-# Hammered plate: overlapping sheets, rows of domed rivets, dents and weathering in the seams.
+# Hammered plate: overlapping sheets, rows of domed rivets, soft planishing marks, streaked weathering.
 PLATE = """
     const float ROWS = 3.0, COLS = 2.0;
     float y = uv.y * ROWS;
@@ -374,17 +415,19 @@ PLATE = """
     float right = (1.0 - c.y) * c.z / COLS;
     float below = (end - y) / ROWS;                     // tile units above the lower edge
     float above = 1.0 / ROWS - below;
-    // hammer dents: periodic cells, each a shallow bowl
-    vec2 p = uv * 18.0 + (vec2(rf_n(uv, vec2(18.0, 18.0), 6.0), rf_n(uv, vec2(18.0, 18.0), 7.0)) - 0.5) * 0.6;
-    float f1 = 9.0, dent_r = 0.0;
-    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    // planishing marks: overlapping round blows that melt into each other (no cell borders)
+    vec2 p = uv * 24.0;
+    float sum = 0.0;
+    for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
         vec2 g = floor(p) + vec2(float(i), float(j));
-        vec2 o = vec2(rf_h(mod(g, 18.0), 8.0), rf_h(mod(g, 18.0), 9.0));
-        float d = length(p - g - o);
-        if (d < f1) { f1 = d; dent_r = rf_h(mod(g, 18.0), 10.0); }
+        vec2 o = vec2(0.14) + 0.72 * vec2(rf_h(mod(g, 24.0), 8.0), rf_h(mod(g, 24.0), 9.0));
+        float d2 = dot(p - g - o, p - g - o);
+        sum += exp(-13.0 * d2 - 1.6 * rf_h(mod(g, 24.0), 10.0));
     }
-    float dent = min(f1 * f1 * 1.2, 1.0);
-    h = 0.30 + 0.30 * pow(q, 1.2) + rf_h(id, 11.0) * 0.10 + dent * 0.085;
+    float dent = clamp((-log(sum) / 13.0) * 2.0, 0.0, 1.0);      // 0 in the bowl, 1 on the soft rim
+    dent = mix(0.35, dent, 0.35 + 0.65 * smoothstep(0.30, 0.60, rf_f(uv, vec2(4.0, 4.0), 23.0)));
+    float brush = rf_n(uv, vec2(110.0, 6.0), 20.0) * 0.6 + rf_n(uv, vec2(40.0, 5.0), 21.0) * 0.4;
+    h = 0.30 + 0.30 * pow(q, 1.2) + rf_h(id, 11.0) * 0.10 + (dent - 0.35) * 0.13;
     // wide raised strap on the left edge of each sheet
     float strap = 1.0 - smoothstep(0.040, 0.047, side);
     h += strap * 0.14;
@@ -399,25 +442,25 @@ PLATE = """
     float d2 = length(vec2(side - 0.022, (fract(uv.y * 15.0) - 0.5) / 15.0));
     float d = (side > 0.052 && right > 0.014) ? d1 : 9.0;
     if (side < 0.045 && below > 0.012) d = d2;
-    const float R = 0.0155;
+    const float R = 0.0125;
     float dome = d < R ? sqrt(1.0 - (d / R) * (d / R)) : 0.0;
     float collar = (1.0 - smoothstep(0.0, 0.006, abs(d - R - 0.003)));
     h += dome * 0.24 - collar * 0.05;
     float blot = rf_f(uv, vec2(5.0, 5.0), 12.0);
     col = rf_pick(rf_h(id, 13.0), BASE_A, BASE_B, BASE_C, BASE_D);
     col *= 0.78 + 0.44 * rf_f(uv, vec2(9.0, 9.0), 14.0);
-    col *= 0.90 + 0.24 * dent_r;
-    float worn = max(smoothstep(0.5, 1.0, dent) * step(0.45, dent_r), 1.0 - smoothstep(0.004, 0.018, below));
+    col *= 0.76 + 0.24 * dent + 0.30 * brush;
+    float worn = max(smoothstep(0.52, 0.80, dent) * 0.55 * brush * 1.6, 1.0 - smoothstep(0.004, 0.018, below));
     worn = max(worn, smoothstep(0.25, 0.85, dome));
     col = mix(col, WORN, worn * 0.6);
     col = mix(col, WORN, step(0.001, dome) * 0.35);
     float near_joint = max(1.0 - smoothstep(0.0, 0.07, above), max(collar, seam));
-    float crust = smoothstep(0.56, 0.68, blot + near_joint * 0.17 + (rf_n(uv, vec2(60.0, 60.0), 15.0) - 0.5) * 0.18)
+    float crust = smoothstep(CRUST_LOW, CRUST_LOW + 0.12, blot * 0.72 + 0.28 * rf_n(uv, vec2(22.0, 3.0), 22.0) + near_joint * 0.17 + (rf_n(uv, vec2(60.0, 60.0), 15.0) - 0.5) * 0.18)
                   * (1.0 - 0.7 * smoothstep(0.1, 0.5, dome));
     vec3 crust_c = mix(CRUST_A, CRUST_B, rf_f(uv, vec2(24.0, 24.0), 16.0) * 1.5 - 0.25);
     col = mix(col, crust_c, crust * 0.92);
     h += crust * (rf_n(uv, vec2(120.0, 120.0), 17.0) - 0.4) * 0.035;
-    float scratch = step(0.86, rf_n(vec2(uv.x + uv.y, uv.y), vec2(12.0, 180.0), 18.0));
+    float scratch = smoothstep(0.88, 0.96, rf_n(vec2(uv.x + uv.y, uv.y), vec2(12.0, 260.0), 18.0));
     col = mix(col, WORN, scratch * 0.3 * (1.0 - crust));
     col = mix(col, col * 0.45, seam);
     col = mix(col, col * 0.6, collar);
@@ -425,8 +468,9 @@ PLATE = """
 """
 
 
-def plate(base, worn, crust, rough):
-    body = PLATE
+def plate(base, worn, crust, rough, crust_low=0.56):
+    """crust_low: noise level where rust or verdigris starts (lower = more of it)."""
+    body = PLATE.replace("CRUST_LOW", "%.2f" % crust_low)
     for key, value in zip(("BASE_A", "BASE_B", "BASE_C", "BASE_D"), base):
         body = body.replace(key, "rf_hex(0x%s)" % value)
     body = body.replace("CRUST_A", "rf_hex(0x%s)" % crust[0]).replace("CRUST_B", "rf_hex(0x%s)" % crust[1])
@@ -436,27 +480,27 @@ def plate(base, worn, crust, rough):
 ALL = ("stillmere", "cedar_deep", "hollow_plains", "eight_vales", "narrows", "floe", "scrivenhold")
 
 MATERIALS = {
-    "thatch_layered": Material(surface(THATCH, 1.1), 2.0, 0.16, "roof", ("stillmere", "hollow_plains"),
+    "thatch_layered": Material(surface(THATCH, 1.1, lib=LIB), 2.0, 0.16, "roof", ("stillmere", "hollow_plains"),
                                "Paglia spessa a strati, per tetti di capanne e fienili"),
     "cedar_shingles": Material(surface(SHINGLES, 1.0), 1.6, 0.08, "roof", ("cedar_deep", "stillmere", "narrows"),
                                "Scandole di cedro sovrapposte con punte sollevate, alcune argentate e muschiose"),
     "slate_scales": Material(surface(SLATE, 1.0), 1.6, 0.07, "roof", ("scrivenhold", "narrows", "eight_vales"),
-                             "Ardesia a squame blu-grigie con licheni, per tetti di città"),
+                             "Lastre di ardesia irregolari grigio-azzurre, con venature ruggine e muschio, per tetti di città"),
     "terracotta_tiles": Material(
-        surface(barrel(("8A412D", "AE5F39", "974E33", "BD7A4A"), "5A3A30", "D99C6C", 0.65, 0.66), 1.0),
+        surface(barrel(("8F5236", "BC7A48", "A5623E", "C29252"), "64493C", "D2A47C", 0.65, 0.72, 0.72, 0.06, (0.70, 0.65, 0.66)), 1.0),
         1.6, 0.11, "roof", ("hollow_plains", "narrows"), "Coppi di terracotta con muschio nei canali"),
     "glazed_tiles_dark": Material(
-        surface(barrel(("26385A", "385478", "303F66", "456283"), "252A3A", "8FA6C4", 0.10, 0.22), 1.0),
-        1.6, 0.11, "roof", ("eight_vales",), "Tegole curve invetriate blu ardesia, per padiglioni e portali"),
+        surface(barrel(("3D4F62", "5C7690", "4C6076", "728A9C"), "383E48", "9DB2C0", 0.18, 0.30, 0.46, 0.06, (0.76, 0.77, 0.80)), 1.0),
+        1.6, 0.11, "roof", ("eight_vales",), "Tegole curve invetriate grigio ardesia, per padiglioni e portali"),
     "wicker_weave": Material(surface(WICKER, 1.0), 1.2, 0.07, "roof", ALL,
                              "Vimini intrecciato su paletti, per recinti, graticci e ceste"),
-    "canvas_patched": Material(surface(CANVAS, 0.9), 2.4, 0.05, "roof", ALL,
+    "canvas_patched": Material(surface(CANVAS, 0.9, lib=LIB), 2.4, 0.05, "roof", ALL,
                                "Tela grezza con cuciture e toppe, per tende, vele e teloni"),
     "iron_riveted": Material(
-        surface(plate(("4A4C55", "65646A", "55535A", "6E6C6C"), "A9A5A0", ("64352A", "8C5032"), 0.50), 1.0),
+        surface(plate(("4B4A49", "65625E", "56534F", "716C66"), "A39C92", ("5C3E31", "87593F"), 0.52), 1.0),
         1.6, 0.05, "roof", ALL, "Lamiere di ferro martellate e rivettate con ruggine"),
     "bronze_riveted": Material(
-        surface(plate(("64482A", "85602F", "715229", "926E3A"), "C39E62", ("3F7A68", "78A890"), 0.42), 1.0),
+        surface(plate(("624E34", "846A41", "705938", "8F7648"), "BEA26C", ("3F6E60", "77A08A"), 0.44, 0.49), 1.0),
         1.6, 0.05, "roof", ("scrivenhold", "eight_vales", "narrows"),
         "Lastre di bronzo martellato e rivettato con verderame"),
 }

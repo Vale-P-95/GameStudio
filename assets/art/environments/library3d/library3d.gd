@@ -30,6 +30,8 @@ static func material(name: String, options: Dictionary = {}) -> ShaderMaterial:
 	made.set_shader_parameter("normal_rough", load(FOLDER + name + "_normal_rough.webp"))
 	made.set_shader_parameter("tile_m", float(data["tile_m"]))
 	made.set_shader_parameter("depth_m", float(data["depth_m"]))
+	# normals steeper than the relief itself blacken the faces when the sun is low
+	made.set_shader_parameter("normal_strength", clampf(2.0 / float(data.get("normal_steepness", 2.0)), 0.5, 1.0))
 	for key: String in options:
 		if key == "cover":
 			var cover: String = options[key]
