@@ -1,7 +1,8 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Highest top of the fog in blocks of 8x8 cells, near level (rows 0-31) and far level (32-63):
-// a ray then skips the empty land and never misses a bank. Texel (32, 0) = highest of all.
-// Pass 0a makes the blocks, 0b (ROOF) the highest.
+// a ray then skips the empty land and never misses a bank. Texel (32, 0) = highest of all; from
+// (32, 8) the near level again in 8x8 cells of 64 m, to skip in long strides.
+// Pass 0a makes the blocks, 0b (ROOF) the highest and the long strides.
 layout(set = 0, binding = 1) uniform sampler2D near_map;
 layout(set = 0, binding = 2) uniform sampler2D far_map;
 layout(set = 0, binding = 3) uniform sampler2D near_ground;
@@ -12,10 +13,18 @@ const float NONE = -1e6;
 
 void main() {
 #ifdef ROOF
-	if (gl_GlobalInvocationID.xy != uvec2(0)) {
+	ivec2 cell = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(cell, ivec2(8)))) {
 		return;
 	}
 	float roof = NONE;
+	for (int i = 0; i < 16; i++) {
+		roof = max(roof, imageLoad(blocks, cell * 4 + ivec2(i & 3, i >> 2)).r);
+	}
+	imageStore(blocks, cell + ivec2(32, 8), vec4(roof));
+	if (cell != ivec2(0)) {
+		return;
+	}
 	for (int y = 0; y < 64; y++) {
 		for (int x = 0; x < 32; x++) {
 			roof = max(roof, imageLoad(blocks, ivec2(x, y)).r);

@@ -1,0 +1,81 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Slices of equal light along a ray, with nothing to solve. A few knots are laid halfway between a
+// plain spacing (short steps near the eye) and the inverse of each layer taken alone, so they gather
+// where the air is even when one looks down from high above. The closed form gives the exact light at
+// the knots; between two it is a parabola, and each slice is found by proportion. All the slices
+// together hold exactly the light of the closed form. Needs air_ramp.glslinc.
+const int KNOTS = 10;
+
+float slice_share;  // light of the whole ray, 1 - exp(-total)
+float slice_total;  // depth of the whole ray
+float slice_before;  // depth where the next slice begins
+int slice_knot;
+float knot_t[KNOTS + 1];  // m
+float knot_light[KNOTS + 1];
+float knot_low[KNOTS + 1];
+float knot_all[KNOTS + 1];
+
+struct AirSlice {
+	float t;  // where to look (m)
+	float thick;  // depth, exact
+	float metres;  // length
+	float mist;  // part of it that is low mist
+};
+
+// Call once a ray, when there is air in it.
+void slices_begin(AirLayer low, AirLayer high, float end) {
+	float all_low = air_layer_tau(low, end);
+	float all_high = air_layer_tau(high, end);
+	slice_total = all_low + all_high;
+	slice_share = 1.0 - exp(-min(slice_total, 9.0));
+	slice_before = 0.0;
+	slice_knot = 0;
+	float first = min(min(low.from, high.from), end * 0.5);
+	float weight = all_low / max(slice_total, 1e-7);
+	knot_t[0] = first;
+	knot_light[0] = 0.0;
+	knot_low[0] = 0.0;
+	knot_all[0] = 0.0;
+	for (int k = 1; k <= KNOTS; k++) {
+		float even = float(k) / float(KNOTS);
+		float t = end;
+		if (k < KNOTS) {
+			float part = -log(1.0 - even * slice_share) / max(slice_total, 1e-7);
+			float alone = pow(air_layer_find(low, part, all_low, end) + 1e-3, weight)
+					* pow(air_layer_find(high, part, all_high, end) + 1e-3, 1.0 - weight);
+			t = 0.5 * (first + (end - first) * even * even + clamp(alone, first, end));
+		}
+		knot_t[k] = t;
+		knot_low[k] = air_layer_tau(low, t);
+		knot_all[k] = knot_low[k] + air_layer_tau(high, t);
+		knot_light[k] = 1.0 - exp(-knot_all[k]);
+	}
+}
+
+// Slice `i` of `n`, in order from 0; `jitter` in 0..1 is the place inside it.
+AirSlice slice_next(int i, int n, float jitter) {
+	float goal = slice_share * (float(i) + jitter) / float(n);
+	while (slice_knot < KNOTS - 1 && knot_light[slice_knot + 1] < goal) {
+		slice_knot++;
+	}
+	int k = slice_knot;
+	float grow = max(knot_light[k + 1] - knot_light[k], 1e-7);
+	float wide = knot_t[k + 1] - knot_t[k];
+	float after = i + 1 == n ? slice_total : -log(1.0 - slice_share * float(i + 1) / float(n));
+	AirSlice s;
+	// Light grows along a parabola from knot to knot: it leaves the first from nothing, the others
+	// with the mean of the two slopes around them. A straight line would look too close to the eye.
+	float g = clamp((goal - knot_light[k]) / grow, 0.0, 1.0);
+	float lean = 0.0;
+	if (k > 0) {
+		float last = (knot_light[k] - knot_light[k - 1]) / max(knot_t[k] - knot_t[k - 1], 1e-4);
+		lean = min(0.5 + 0.5 * last * wide / grow, 2.0);
+	}
+	float part = 2.0 * g / max(lean + sqrt(max(lean * lean + 4.0 * (1.0 - lean) * g, 0.0)), 1e-6);
+	s.t = knot_t[k] + wide * min(part, 1.0);
+	s.thick = after - slice_before;
+	s.metres = wide * slice_share / (float(n) * grow);
+	s.mist = (knot_low[k + 1] - knot_low[k]) / max(knot_all[k + 1] - knot_all[k], 1e-7);
+	slice_before = after;
+	return s;
+}

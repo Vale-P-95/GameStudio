@@ -19,7 +19,7 @@ const WEATHER := {
 	"bosco":
 	{
 		"base_y": 9.0,
-		"low_sigma": 0.03,
+		"low_sigma": 0.026,
 		"low_ramp": Vector2(5.0, 22.0),
 		"cloud_coverage": 0.2,
 	},

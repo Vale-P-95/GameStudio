@@ -159,7 +159,8 @@ vec2 heavy_sigma_depth(HeavyColumn c, vec3 p) {
 	float tear = heavy_tear(wet);
 	body *= 1.25 * smoothstep(hole + tear - 0.14, hole + tear + 0.24, lumps) / max(wet, 0.12);
 	float opened = c.wake.x * (1.0 - smoothstep(0.6, 1.2, up / max(c.wake.a, 0.1)));
-	float above = c.density * c.thick * (1.0 - heavy_below_share(s));
+	// A shred is as thick as before the drying, for the light that crosses it too.
+	float above = c.density * c.thick * (1.0 - heavy_below_share(s)) / max(wet, 0.12);
 	return vec2(body * (1.0 - opened), above);
 }
 

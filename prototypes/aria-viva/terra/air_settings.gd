@@ -114,6 +114,23 @@ func read(world: Node) -> Dictionary:
 	return out
 
 
+## Numbers of the effect itself (`aria/living_air_settings.gd`) chosen for this land: the block
+## "effect" of its file, where lists of two and three numbers are vectors; "flow_gain" of the hour
+## thickens the flowing fog.
+func effect_numbers(state: Dictionary) -> Dictionary:
+	var out := {}
+	var spec: Dictionary = data["effect"]
+	for key: String in spec:
+		var value: Variant = spec[key]
+		if value is Array and value.size() == 2:
+			value = Vector2(value[0], value[1])
+		elif value is Array:
+			value = Vector3(value[0], value[1], value[2])
+		out[StringName(key)] = value
+	out[&"fog_gain"] = float(spec["fog_gain"]) * float(state.get("flow_gain", 1.0))
+	return out
+
+
 ## Values at an hour, blended between the two keys around it; the day wraps at midnight. Strings
 ## are colours.
 static func blend(keys: Array, hour: float) -> Dictionary:

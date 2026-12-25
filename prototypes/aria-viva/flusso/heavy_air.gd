@@ -190,6 +190,9 @@ func follow(eye: Vector3) -> void:
 	var shifted := not _placed or absf(eye.y - _reference) > 80.0
 	if shifted:
 		_reference = anchor
+		if _placed:
+			# New near cells start from the wide map: it must speak of the new reference first.
+			_read(Level.FAR, true)
 	for level: int in [Level.FAR, Level.NEAR]:
 		_move(level, _origin_for(at, CELL[level], SIDE))
 	_wake_origin = _origin_for(at, WAKE_CELL, WAKE_SIDE)

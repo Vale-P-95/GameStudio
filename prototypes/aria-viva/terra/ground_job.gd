@@ -49,6 +49,8 @@ var top: PackedFloat32Array
 var done_ms := 0
 var closed_cells := 0
 var open_cells := 0
+## Cells of the brink of a cliff.
+var brinks := 0
 
 var _cell := 2.0
 var _span_low: PackedFloat32Array
@@ -351,7 +353,7 @@ func _pack() -> void:
 		wide.x, wide.y, false, Image.FORMAT_RGF, pairs.to_byte_array()
 	)
 	near_marks = Image.create_from_data(wide.x, wide.y, false, Image.FORMAT_RGBA8, marks)
-	near_flow = _with_drag(pairs, marks, wide, full)
+	near_flow = _with_drag(_with_berms(pairs, wide), marks, wide, full)
 	_pack_far(int(far["cells"]) / 2, roundi(float(far["cell_m"]) / _cell), full)
 
 
@@ -397,6 +399,24 @@ func _pack_far(pad: int, ratio: int, full: float) -> void:
 	)
 	far_marks = Image.create_from_data(wide.x, wide.y, false, Image.FORMAT_RGBA8, marks)
 	far_flow = _with_drag(pairs, marks, wide, full)
+
+
+## A cliff is one cell wide on this grid and becomes a steep ramp in the drawing: the fog of the
+## plateau that ran down it hung in mid air before the rock. A low bank on the brink holds it.
+func _with_berms(pairs: PackedFloat32Array, wide: Vector2i) -> PackedFloat32Array:
+	var out := pairs.duplicate()
+	var drop := float(rules["cliffs"]["drop_m"])
+	var bank := float(rules["cliffs"]["bank_m"])
+	for j in range(1, wide.y - 1):
+		for i in range(1, wide.x - 1):
+			var at := (j * wide.x + i) * 2
+			var least := minf(pairs[at - 2], pairs[at + 2])
+			least = minf(least, minf(pairs[at - wide.x * 2], pairs[at + wide.x * 2]))
+			if pairs[at] - least > drop:
+				out[at] += bank
+				out[at + 1] += bank
+				brinks += 1
+	return out
 
 
 func _with_drag(

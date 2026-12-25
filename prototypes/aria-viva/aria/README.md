@@ -7,18 +7,21 @@ con l'ordine giusto fra chi sta davanti e chi dietro, senza velo grigio.
 
 ## Come funziona, in parole semplici
 
-1. **A risoluzione piccola** (metà, un terzo o un quarto) si chiede solo "quanta della luce arriva?". Prima si cammina nella nebbia, e solo dove c'è: una mappa di
-   quadrati da 16 m dice subito dove il raggio passa sopra la nebbia. Poi si cammina negli sbuffi, poi nell'aria di base. Ognuno sa quanta roba ha davanti.
-2. **A risoluzione piena** si moltiplica per formule esatte, un colore alla volta: per questo i bordi restano netti e le creste lontane diventano azzurre.
-3. L'aria di base **cresce con la distanza**: vicino all'occhio non c'è, così i neri restano neri. Anche questo tratto ha una formula esatta.
-4. La nebbia si fa ombra da sola: verso il sole e verso il cielo. Cima chiara, ventre blu.
-5. Gira dopo le trasparenze: acqua, contorni e materiali "senza nebbia" ricevono l'aria come il resto.
+1. **Pochi raggi**: uno ogni 3×3 punti (4×4 nella leggera). Ogni raggio parte da un punto vero, che cambia a ogni fotogramma, e chiede solo "quanta luce arriva?".
+2. **Una storia più fine** (ogni 2×2 punti in qualità piena) ricompone i raggi di più fotogrammi. Si butta dove la profondità non torna o la luce è cambiata troppo;
+   dove manca, il filtro legge un anello di raggi in più.
+3. **La nebbia si cammina solo dove c'è**: una mappa a due livelli (blocchi da 16 m e gruppi di 8×8) salta il vuoto, e il raggio si ferma quando dietro non si vede più nulla.
+   Se nell'inquadratura non può essercene, gira una variante senza nebbia.
+4. **L'aria di base sta in formule esatte, senza tentativi ripetuti**: 10 nodi lungo il raggio (metà distanziati a occhio, metà presi dall'inversa di un solo strato),
+   i pesi esatti ai nodi e una parabola in mezzo. Ogni strato è scritto partendo dal suo capo più denso, così un raggio che scende da 500 m non perde cifre.
+5. **A risoluzione piena** si moltiplica per le formule esatte, un colore alla volta: bordi netti, creste lontane azzurre, neri vicini neri.
+6. La nebbia si fa ombra da sola, verso il sole e verso il cielo. L'effetto gira dopo le trasparenze.
 
 ## Come si usa
 
 ```gdscript
 var air := LivingAirEffect.new()
-air.quality = LivingAirEffect.Quality.MEDIUM   # FULL 1/2, MEDIUM 1/3, LIGHT 1/4: prima di attach
+air.quality = LivingAirEffect.Quality.MEDIUM   # FULL, MEDIUM, LIGHT (vedi Costo): prima di attach
 air.heavy = heavy_air                          # HeavyAir già pronta, o null
 air.local = local_air                          # LocalAir, o null: prima di attach
 air.attach(world_environment.compositor, sun)
@@ -41,7 +44,9 @@ air.detach(world_environment.compositor)       # spegne e libera tutto
 SIZE=320x180 ./scatto.sh aria/prova_vita.gd       # accendi, spegni, finestra, MSAA, salti, memoria
 ./scatto.sh aria/prova_riferimento.gd -- muro     # contro riferimento/, 512 passi; poi metro/confronta.py ... --severo
 ./scatto.sh aria/foto.gd -- muro misura           # foto; "senza", "vero=512", "q=2", "msaa=4", "sbuffi"
-./scatto.sh aria/moto.gd -- q0                    # 24 fotogrammi per metro/moto.py ("nuda", "ferme", "q2")
+./scatto.sh aria/moto.gd -- q0                    # 24 fotogrammi per metro/moto.py ("nuda", "vero", "q2")
+./scatto.sh aria/misure.gd -- letture             # letture di texture per punto e in QHD, contate dagli shader
+./scatto.sh aria/misure.gd -- tempo muro q=0      # tempi di ogni passaggio in disegno software
 python3 aria/foglio.py                            # out/aria/foglio.jpg
 ```
 
@@ -49,71 +54,92 @@ Le prime due e `confronta.py --severo` escono con errore se qualcosa non torna. 
 
 ## Misurato (disegno software, 640×360)
 
-**Contro `riferimento/`** (codice di altri, 512 passi, stessa aria grigia con nebbia e raggi, vista muro). Errore medio e al 95% dei punti:
+"Prima" è la tecnica precedente con gli stessi numeri d'aria di adesso, salvo dove è scritto altro.
 
-| Qualità | Luce | Trasmittanza | Chiarezza vista (0-100) | Limiti di `metro/` |
+**Contro il nostro giudice a 512 passi**, errore della luce medio / 95% (limite 1,5 / 5%):
+
+| Vista | piena, prima | **piena** | media | leggera |
 |---|---|---|---|---|
-| piena 1/2 | 0,8% / 3,2% | 0,002 / 0,007 | 0,14 / 0,56 | passa |
-| media 1/3 | 1,2% / 4,9% | 0,003 / 0,012 | 0,20 / 0,84 | passa |
-| leggera 1/4 | 1,8% / 7,2% | 0,004 / 0,018 | 0,30 / 1,21 | **non passa** (di poco) |
+| muro | 2,04 / 7,1% | 2,03 / 6,7% | 2,07 / 6,9% | 2,67 / 9,1% |
+| valle | 1,22 / 4,8% | 1,22 / 4,9% | 1,25 / 5,1% | 1,58 / 6,5% |
+| creste | 1,10 / 5,0% | 0,76 / 3,5% | 0,76 / 3,6% | 0,90 / 4,0% |
+| bosco | 0,67 / 3,3% | 0,84 / 3,7% | 0,84 / 3,8% | 0,95 / 4,3% |
+| casa | 1,25 / 5,2% | 1,46 / 6,7% | 1,46 / 6,7% | 2,08 / 10,4% |
 
-**Contro il nostro giudice a 512 passi** (aria finale, a colori, con nuvole e ricci), errore della luce medio / 95%:
+Muro e casa restano fuori limite; bosco e casa sono un po' peggio di prima. Con gli sbuffi (muro): 2,2 / 7,7%. Punti rotti: 0.
 
-| Vista | piena | media | leggera |
+**Contro `riferimento/`** (codice di altri, aria grigia, muro): piena 0,85 / 3,2% passa; media 0,88 / 3,3% passa; leggera 1,32 / 5,1% **non passa**, di poco.
+
+**In moto** (24 fotogrammi, muro, contro il giudice fotogramma per fotogramma: `moto.gd -- vero`):
+
+| | piena, prima | media, prima | **piena** | media | leggera | limite |
+|---|---|---|---|---|---|---|
+| sfarfallio (95%) | 0,30 | 0,32 | 0,32 | 0,33 | 0,30 | 0,5 |
+| scia (95%) | 2,21 | 2,85 | 2,56 | 2,75 | 3,78 | 1,0 |
+| gradini | 0,72% | 0,96% | **1,65%** | 1,18% | 1,98% | 0,5% |
+
+La scia sta fra la vecchia piena e la vecchia media; la grana ("gradini") è peggio di entrambe. Il confronto è più severo di quello usato in passato
+(allora si misurava contro lo stesso effetto fermo), perciò i numeri non si paragonano con quelli vecchi. Nessuna versione rientra nel limite della scia.
+
+**Formule** (`prova.gd`): i casi difficili di `controlli/matematica.md` (occhio a 10 m pendenza -0,05 per 1500 m; a 30 m pendenza -0,7; verticale da 470, 490, 520 e 700 m)
+danno un errore di 0,000005 (limite 0,0005). **Vita** (`prova_vita.gd`): 0 byte rimasti, 0 numeri rotti, camera ferma 120 fotogrammi: deriva 0,0003.
+
+**Resa** (`metro/resa.py`, qualità piena):
+
+| | voluto | prima | adesso |
 |---|---|---|---|
-| muro | 1,6 / 6,1% | 2,2 / 8,1% | 2,8 / 10,4% |
-| valle | 1,3 / 5,0% | 1,7 / 6,3% | 2,0 / 8,3% |
-| creste | 1,2 / 5,2% | 1,4 / 6,4% | 1,5 / 6,5% |
-| bosco | 0,6 / 3,0% | 0,7 / 3,4% | 0,8 / 3,5% |
-| casa | 1,2 / 5,2% | 1,7 / 7,8% | 1,9 / 9,0% |
+| bosco: aria al sole meno in ombra | 18-28 | 11 | 23,6 |
+| bosco: raggio contro aria accanto | 3-6 | 1,8 | 3,3 |
+| casa: raggio contro aria accanto | 1,8-2,5 | - | 2,3 (piede 3,2, troppo) |
+| creste: aria al sole meno in ombra | 18-28 | 6 | 15,7 |
+| valle: aria al sole meno in ombra | 18-28 | 10 | **7,2** (bocciato) |
+| muro: aria al sole meno in ombra | 18-28 | bocciato | **6,3** (bocciato) |
+| muro: raggio contro aria accanto | 3-6 | 1,4 | **1,8** (fuori) |
+| neri vicini, quanto salgono | fino a 2 | 0 / 0,03 / -1,3 | uguale (bosco, muro, casa) |
 
-Il limite è 1,5 / 5%: con la qualità piena muro lo supera su entrambi, creste e casa di un soffio sul secondo. Con gli sbuffi (muro): 2,0 / 7,8%.
-
-**In moto** (24 fotogrammi, vista muro):
-
-| | piena | leggera | limite |
-|---|---|---|---|
-| sfarfallio (95%) | 0,17 | 0,20 | 0,5 |
-| scia (95%) | 0,94 | 2,08 | 1,0 |
-| gradini | 0,32% | 0,64% | 0,5% |
-
-La scia si misura contro la stessa camera lasciata assestare in qualità piena: per la leggera il numero contiene anche la sua minore finezza.
-
-**Altro**: strato in formula esatta contro 8192 passi, errore 0,0001; nuvole con una lettura contro le quattro di `nubi/`, 0,012 col sole a 14° e 0,002 a 44°;
-accesa e spenta sei volte, con finestre e MSAA diversi: **0 byte** rimasti sulla scheda, nessun numero rotto. Nero vicino: bosco +0,0, muro +0,03, casa -1,3.
+In muro i riquadri del metro cadono in parte sul banco di nebbia.
 
 ## Costo
 
-Letture di texture per punto, contate nel codice (massimo con nebbia vicina; "senza nebbia" fra parentesi):
-
-| | piena 1/2 | media 1/3 | leggera 1/4 |
+| | piena | media | leggera |
 |---|---|---|---|
-| passi aria + nebbia | 10 + 10 | 8 + 8 | 8 + 6 |
-| marcia, per punto piccolo | 80 + 38 + fino a 40 quadrati (39) | 64 + 37 + quadrati (38) | 48 + 44 + quadrati (45) |
-| filtro e storia, per punto piccolo | 31 (63 se nuovo) | 36 | 43 |
-| finale, per punto pieno | 9, più 3 con le nuvole sul suolo | uguale | uguale |
-| memoria in QHD | 46 MB | 21 MB | 13 MB |
+| un raggio ogni / storia ogni | 3×3 / 2×2 | 3×3 / 3×3 | 4×4 / 4×4 |
+| passi aria + nebbia | 8 + 8 | 8 + 8 | 6 + 6 |
+| letture per raggio (muro, media) | 54 | 54 | 42 |
+| letture QHD: muro / valle / bosco / casa | 56 / 52 / 52 / 40 milioni | 51 / 47 / 46 / 35 | 38 / 37 / 35 / 28 |
+| prima | 135 / 128 / 126 / 106 | 83 / 81 / 77 / 71 | 67 / 66 / 62 / 61 |
+| tempo software muro / valle / bosco / casa | 45 / 55 / 46 / 37 ms | 34 / 32 / 26 / 18 | 22 / 22 / 20 / 15 |
+| prima | 76 / 76 / 73 / 61 | 50 / 32 / 26 / 36 | 35 / 41 / 37 / 33 |
+| memoria in QHD, circa | 38 MB | 21 MB | 13 MB |
 
-A parte: `HeavyAir` circa 10 MB; mappa delle nuvole rifatta 2 volte al secondo (5 milioni di letture in quel fotogramma, da spalmare se si vede un picco).
+I tempi sono il migliore di 2 o 3 giri alternati su processori condivisi con altri lavori: ballano anche del 50%, valgono solo come confronto.
+Le letture sono contate a 640×360 e riportate in QHD. A parte: `HeavyAir` circa 10 MB; mappa delle nuvole rifatta 2 volte al secondo.
 
-**Stima, non misura**, per 1660 Super in QHD: piena 2-3 ms, media 1-1,7 ms, leggera 0,8-1,3 ms. Quindi l'obiettivo di 1 ms lo sfiora solo la leggera;
-la proposta è **media** come partenza e la misura vera sul PC prima di scegliere.
+**Stima, non misura**, per 1660 Super in QHD: piena **1-1,5 ms** (era 2-3), media 0,8-1,2, leggera 0,6-0,9. Viene dalla vecchia stima ridotta secondo letture (2,4 volte meno)
+e tempo software (1,4-1,7 volte meno): l'obiettivo di 1 ms è vicino, **non dimostrato**. Va misurato sul PC. Si parte da **piena**.
+
+## Numeri scelti
+
+`low_sigma` 0,024 1/m (visibilità circa 160 m, foschia del mattino), `sun_gain` 2,1, ombra più azzurra e scura, lobo avanti 0,72. `high_extinction` segue l'azzurro dell'aria.
+`sun_fade` ora è 0: il colore del sole è già quello che arriva a terra, come negli altri pezzi del prototipo; attenuarlo di nuovo lo contava due volte (errore 6).
+`take_land` non è cambiato: `terra/` tiene i propri numeri.
 
 ## Limiti
 
 - **Muri sottili**: le celle della nebbia sono di 2 m, quindi in una stanza la nebbia entrerebbe attraverso i muri. Nelle stanze `fog_on` va spento.
 - Oltre la distanza delle ombre del motore (160 m) i monti non fanno ombra nell'aria: ci arrivano solo le nuvole.
 - Serve il sole con 4 cascate. Senza ombre l'aria resta, ma tutta al sole.
-- Sole vicinissimo e fessure fra i tronchi: lì qualche punto è sbagliato di molto (errore massimo fino a 4 volte la luce tipica). A occhio non si nota.
+- Sole vicinissimo e fessure fra i tronchi: lì qualche punto è sbagliato di molto (fino a 7 volte la luce tipica). I raggi sottili escono un po' sfocati a 640×360.
+- Bordi appena entrati nell'inquadratura: grana per 2-3 fotogrammi.
+- La luce della nebbia usa un solo grigio per l'aria che ha davanti, non tre colori: rosso -1,6%, blu +1%.
 - Gli sbuffi hanno una sola tinta "polvere" mescolata al bianco: il fumo grigio viene circa il 15% più chiaro del vero.
 - La nebbia lontana, vista di striscio in qualità leggera, ha bordi un po' squadrati a guardarla ingrandita.
 - `vapore/local_air.gd` cerca i suoi file in `res://vapore/`: dentro il gioco va reso relativo come qui.
-- **Bersagli di resa** (`metro/resa.py`) non tutti centrati. Differenza fra aria al sole e in ombra, voluta 18-28: bosco 11, valle 10, creste 6, muro bocciato;
-  raggio contro aria accanto, voluto 3-6: bosco 1,9, muro 1,4. In muro e creste i riquadri cadono sul banco di nebbia (creste: "nero vicino" +24 per questo),
-  ma i raggi sono davvero più tenui del bersaglio. Si tara con `sun_gain`, `lit_ambient`, `shade_ambient`.
+- **Resa**: valle e muro restano sotto i bersagli del sole contro ombra (tabella sopra).
+- `controlli/matematica/frazione.gd` si ferma a metà: provava la cura sostituendo una riga di `air_math.glslinc` che ora non c'è più. Gli stessi casi sono in `aria/prova.gd`.
 
 ## File
 
-`living_air_effect.gd` l'effetto · `living_air_settings.gd` i numeri · `cloud_map.gd` nuvole · `gpu_kit.gd` attrezzi · `pass_*.glslinc` i passaggi (`pass_truth` è il giudice) ·
-`air_*.glslinc` formule e luce · `heavy_bind.glslinc`, `puffs_*.glslinc` agganci a `flusso/` e `vapore/`. Dagli altri, senza copiarli: `frazione/air_math.glslinc`,
+`living_air_effect.gd` l'effetto · `living_air_settings.gd` i numeri · `cloud_map.gd` nuvole · `gpu_kit.gd` attrezzi · `pass_*.glslinc` i passaggi (`pass_truth` è il giudice) · `misure.gd` letture e tempi ·
+`air_*.glslinc` formule e luce (`air_slices` le fette) · `heavy_bind.glslinc`, `puffs_*.glslinc` agganci a `flusso/` e `vapore/`. Dagli altri, senza copiarli: `frazione/air_math.glslinc`,
 `frazione/shadow_atlas.gd`, `frazione/blue_noise.png`, `flusso/aria_pesante.glslinc`, `nubi/nubi.glslinc`, `vapore/vapore.glslinc`.

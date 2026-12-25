@@ -7,7 +7,7 @@ game="${GAME:-/home/user/banco}"
 size=960x540
 for one in "$@"; do [[ "$one" == misura=* ]] && size="${one#misura=}"; done
 godot="${GODOT:-/home/user/godot/Godot_v4.7.2-stable_linux.x86_64}"
-run=("$godot" --rendering-method forward_plus --audio-driver Dummy --resolution "$size"
+run=("$godot" --rendering-method forward_plus --audio-driver Dummy --fixed-fps 30 --resolution "$size"
 	--path "$game" -s "$here/scatti.gd" -- "$@")
 if [[ -n "$DISPLAY$WAYLAND_DISPLAY" && -z "$SOFTWARE" ]]; then
 	exec "${run[@]}"

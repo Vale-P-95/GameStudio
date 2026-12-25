@@ -2,37 +2,73 @@
 // Closed form of an exponential layer that grows in with distance: density along the ray
 //   sigma * exp(-rate * (y - base)) * clamp((t - from) / (to - from), 0, 1)
 // The near ground keeps its blacks and nothing starts with a step. Needs air_math.glslinc.
+// Every depth is written from the denser end of its stretch: exact from any height, up or down.
 
-// (1 - (1 + x) exp(-x)) / x^2, by series where the subtraction would lose the digits.
-float air_ramp_over(float x) {
-	return abs(x) < 0.2 ? 0.5 - x * (1.0 / 3.0 - x * (0.125 - x * (1.0 / 30.0 - x / 144.0)))
+// Integral of s * exp(-x (1 - s)) and of s * exp(-x s) over s in 0..1, x >= 0; by series where the
+// subtraction would lose the digits. The first is for a layer that thickens along the ray.
+float air_ramp_thicker(float x) {
+	return x < 0.2 ? 0.5 - x * (1.0 / 6.0 - x * (1.0 / 24.0 - x / 120.0)) : (exp(-x) - 1.0 + x) / (x * x);
+}
+
+float air_ramp_thinner(float x) {
+	return x < 0.2 ? 0.5 - x * (1.0 / 3.0 - x * (0.125 - x * (1.0 / 30.0 - x / 144.0)))
 			: (1.0 - (1.0 + x) * exp(-x)) / (x * x);
 }
 
 struct AirLayer {
-	float at_from;  // density at the start of the ramp, were it full
-	float at_to;  // density at its end
-	float rate;  // 1/m along the ray
+	float sigma;  // density at the height of the eye, as a power of e
+	float rate;  // 1/m along the ray, negative when it thickens
 	float from;
 	float to;
+	float at_to;  // depth at the end of the ramp
+	float dense_to;  // density there
 };
+
+// Density of the full layer at distance t.
+float air_layer_sigma(AirLayer l, float t) {
+	return exp(min(l.sigma - l.rate * t, 12.0));
+}
+
+float air_layer_ramp(AirLayer l, float t) {
+	float along = max(t - l.from, 0.0);
+	float x = l.rate * along;
+	float shape = x < 0.0 ? air_ramp_thicker(-x) : air_ramp_thinner(x);
+	return air_layer_sigma(l, x < 0.0 ? t : l.from) * along * along / (l.to - l.from) * shape;
+}
 
 // `layer` = (sigma, 1 / scale height, ramp from, ramp to); eye_h = height of the eye over the base.
 AirLayer air_layer(vec4 layer, float eye_h, float dy) {
 	AirLayer l;
+	l.sigma = log(max(layer.x, 1e-12)) - layer.y * eye_h;
 	l.rate = layer.y * dy;
 	l.from = layer.z;
 	l.to = max(layer.w, layer.z + 0.01);
-	l.at_from = layer.x * exp(clamp(-layer.y * (eye_h + dy * l.from), -80.0, 12.0));
-	l.at_to = layer.x * exp(clamp(-layer.y * (eye_h + dy * l.to), -80.0, 12.0));
+	l.at_to = air_layer_ramp(l, l.to);
+	l.dense_to = air_layer_sigma(l, l.to);
 	return l;
 }
 
 // Optical depth of the layer from the eye to distance t.
 float air_layer_tau(AirLayer l, float t) {
-	float wide = l.to - l.from;
-	float along = clamp(t - l.from, 0.0, wide);
-	float tau = l.at_from * along * along / wide * air_ramp_over(max(l.rate * along, -30.0));
-	float past = max(t - l.to, 0.0);
-	return min(tau + l.at_to * past * air_expm1_over(max(l.rate * past, -30.0)), 60.0);
+	if (t < l.to) {
+		return min(air_layer_ramp(l, t), 60.0);
+	}
+	float past = t - l.to;
+	float dense = l.rate < 0.0 ? air_layer_sigma(l, t) : l.dense_to;
+	return min(l.at_to + dense * past * air_expm1_over(abs(l.rate) * past), 60.0);
+}
+
+// Distance at which one layer alone, `whole` deep up to `end`, reaches the share `part` of itself: the
+// exponential turned round in closed form, a square root inside the ramp. It only says where to look:
+// every depth is then taken from air_layer_tau.
+float air_layer_find(AirLayer l, float part, float whole, float end) {
+	float knee = min(l.to, end);
+	float at_knee = end < l.to ? whole : l.at_to;
+	float goal = part * whole;
+	if (goal <= at_knee) {
+		return l.from + max(knee - l.from, 0.0) * sqrt(goal / max(at_knee, 1e-30));
+	}
+	float need = (goal - at_knee) / max(l.dense_to, 1e-30);
+	float x = l.rate * need;
+	return min(l.to + (abs(x) < 1e-3 ? need : -log(max(1.0 - x, 1e-20)) / l.rate), end);
 }

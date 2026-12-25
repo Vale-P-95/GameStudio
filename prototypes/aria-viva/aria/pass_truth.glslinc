@@ -14,7 +14,8 @@ void main() {
 		return;
 	}
 	vec3 v = view_ray((vec2(pixel) + 0.5) / u.sizes.xy, u.lens.xy);
-	float end = ray_distance(texelFetch(depth_map, pixel, 0).r, length(v));
+	float depth = texelFetch(depth_map, pixel, 0).r;
+	float end = ray_distance(depth, length(v));
 	vec3 dir = normalize(mat3(u.cam) * v);
 	vec3 eye = u.cam[3].xyz;
 	float mu = dot(dir, u.sunward.xyz);
@@ -52,6 +53,12 @@ void main() {
 	}
 	vec3 through = exp(-tau);
 	vec4 old = imageLoad(color, pixel);
+	if (depth > 0.0 && u.dust.w > 0.0 && u.cloud.y > 0.0) {
+		// As pass_compose does: clouds on the ground are not air, but the two pictures must match.
+		vec3 p = eye + dir * end;
+		float shaded = 1.0 - cloud_through(p, 0.0);
+		old.rgb *= 1.0 - u.dust.w * shaded * scene_lit(p + u.sunward.xyz * (0.05 + 0.002 * end));
+	}
 	imageStore(capture, pixel, vec4(light, (through.r + through.g + through.b) / 3.0));
 	imageStore(color, pixel, vec4(old.rgb * through + light, old.a));
 }

@@ -12,7 +12,8 @@
 class_name LocalAir
 extends RefCounted
 
-const HERE := "res://vapore/"
+## Also tells the folder of this script, wherever it is (inside a project or beside it).
+const KINDS := preload("tipi.json")
 ## Puffs on the graphics card, bytes of each, cells of the grid.
 const LIMIT := 64
 const PUFF_BYTES := 64
@@ -119,7 +120,7 @@ class Source:
 
 func _init(random_seed := 1) -> void:
 	_rng.seed = random_seed
-	load_types(HERE + "tipi.json")
+	load_types(_folder().path_join("tipi.json"))
 	_pack([], Vector3.UP)
 
 
@@ -247,9 +248,13 @@ func snapshot() -> Array[Dictionary]:
 	return out
 
 
+static func _folder() -> String:
+	return KINDS.resource_path.get_base_dir()
+
+
 ## GLSL to paste in the pass that reads the air.
 static func code() -> String:
-	return FileAccess.get_file_as_string(HERE + "vapore.glslinc")
+	return FileAccess.get_file_as_string(_folder().path_join("vapore.glslinc"))
 
 
 ## Drawing thread: sends the puffs and fills the grid.
@@ -414,7 +419,7 @@ func _create(rd: RenderingDevice) -> void:
 	source.source_compute = (
 		"#version 450\n#define LOCAL_SET 0\n#define LOCAL_WRITES_GRID\n"
 		+ code()
-		+ FileAccess.get_file_as_string(HERE + "griglia.glslinc")
+		+ FileAccess.get_file_as_string(_folder().path_join("griglia.glslinc"))
 	)
 	var spirv := rd.shader_compile_spirv_from_source(source)
 	if spirv.compile_error_compute != "":

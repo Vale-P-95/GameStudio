@@ -25,37 +25,43 @@ void main() {
 	vec3 dir = normalize(mat3(u.cam) * v);
 	vec3 eye = u.cam[3].xyz;
 
-	ivec2 size = textureSize(small_a, 0);
-	vec2 at = (vec2(pixel) + 0.5) / float(SCALE) - 0.5;
+	// Four depths in one read. Where they agree the card mixes the four neighbours by itself; across
+	// an edge only those on the same side count.
+	vec2 size = vec2(textureSize(small_a, 0));
+	vec2 at = (vec2(pixel) + 0.5) / float(HISTORY) - 0.5;
 	ivec2 base = ivec2(floor(at));
-	vec2 f = at - vec2(base);
-	vec2 a = vec2(0.0);
-	vec4 b = vec4(0.0);
-	float total = 0.0;
-	ivec2 closest = base;
-	float gap = 1e20;
-	for (int i = 0; i < 4; i++) {
-		ivec2 q = clamp(base + ivec2(i & 1, i >> 1), ivec2(0), size - 1);
-		vec4 s = texelFetch(small_a, q, 0);
-		float off = abs(s.z - end) / (end + 0.5);
-		float w = ((i & 1) == 1 ? f.x : 1.0 - f.x) * ((i >> 1) == 1 ? f.y : 1.0 - f.y);
+	vec4 far = textureGather(small_a, (vec2(base) + 1.0) / size, 2);
+	vec4 off = abs(far - end) / (end + 0.5);
+	vec2 a;
+	vec4 b;
+	if (max(max(off.x, off.y), max(off.z, off.w)) < 0.05) {
+		vec2 uv = (at + 0.5) / size;
+		a = textureLod(small_a, uv, 0.0).xy;
+		b = textureLod(small_b, uv, 0.0);
+	} else {
+		vec2 f = at - vec2(base);
+		vec4 w = vec4((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y));
 		w = (w + 0.001) * exp(-off * off * 900.0);
-		if (off < gap) {
-			gap = off;
-			closest = q;
+		float total = w.x + w.y + w.z + w.w;
+		if (total < 1e-5) {
+			// Nobody is on this side: the closest one.
+			float least = min(min(off.x, off.y), min(off.z, off.w));
+			w = vec4(equal(off, vec4(least)));
+			total = w.x + w.y + w.z + w.w;
 		}
-		if (w > 1e-6) {
-			a += w * s.xy;
-			b += w * texelFetch(small_b, q, 0);
-			total += w;
+		a = vec2(0.0);
+		b = vec4(0.0);
+		const ivec2 PLACE[4] = ivec2[4](ivec2(0, 1), ivec2(1, 1), ivec2(1, 0), ivec2(0, 0));
+		for (int i = 0; i < 4; i++) {
+			if (w[i] > 0.01 * total) {
+				ivec2 q = clamp(base + PLACE[i], ivec2(0), ivec2(size) - 1);
+				a += w[i] * texelFetch(small_a, q, 0).xy;
+				b += w[i] * texelFetch(small_b, q, 0);
+			}
 		}
-	}
-	if (total > 1e-5) {
+		total = dot(w, vec4(greaterThan(w, vec4(0.01 * total))));
 		a /= total;
 		b /= total;
-	} else {
-		a = texelFetch(small_a, closest, 0).xy;
-		b = texelFetch(small_b, closest, 0);
 	}
 
 	AirLayer low = air_layer(u.low, eye.y - u.low_ext.w, dir.y);
@@ -67,7 +73,8 @@ void main() {
 	vec3 through = exp(-tau);
 	float mu = dot(dir, u.sunward.xyz);
 	vec3 air = mix(u.shade.rgb, air_lit(mu), a.x) * albedo * (1.0 - through) * a.y;
-	air += (fog_lit(mu) * b.y + u.fog_sky.rgb * b.z) * mix(vec3(1.0), u.dust.rgb, b.w);
+	air += (fog_lit(mu) * b.y + u.fog_sky.rgb * b.z) * mix(vec3(1.0), u.dust.rgb, b.w)
+			* air_expm1_over(max(b.x, 0.0));
 	through *= exp(-b.x);
 	vec4 old = imageLoad(color, pixel);
 	if (depth > 0.0 && u.dust.w > 0.0 && u.cloud.y > 0.0) {

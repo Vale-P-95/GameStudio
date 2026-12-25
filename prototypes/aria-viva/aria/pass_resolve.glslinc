@@ -1,6 +1,7 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Pass 2, small resolution: depth-aware means of the raw values (25 points for what is new on the
-// screen, 9 once there is history), then our own history, held inside what the neighbours say.
+// Pass 2, at the size of the history (a texel = HISTORY x HISTORY pixels), finer than the rays. Every
+// frame the rays pass elsewhere: a texel takes much from those that pass close to it, little from the
+// others, and keeps the rest from its own past. In a few frames the picture is as fine as the history.
 layout(set = 0, binding = 1) uniform sampler2D raw_a;
 layout(set = 0, binding = 2) uniform sampler2D raw_b;
 layout(set = 0, binding = 3) uniform sampler2D past_a;
@@ -9,8 +10,60 @@ layout(rgba16f, set = 0, binding = 5) uniform restrict writeonly image2D now_a;
 layout(rgba16f, set = 0, binding = 6) uniform restrict writeonly image2D now_b;
 layout(set = 0, binding = 7) uniform sampler2D depth_map;
 
-const ivec2 RING[9] = ivec2[9](ivec2(0), ivec2(1, 0), ivec2(0, 1), ivec2(-1, 0), ivec2(0, -1),
-		ivec2(2, 1), ivec2(-1, 2), ivec2(-2, -1), ivec2(1, -2));
+// The four rays around a texel, then a ring for what has little or no past.
+const int CLOSEST = 4;
+const int ALL = 12;
+const ivec2 AROUND[ALL] = ivec2[ALL](ivec2(0), ivec2(1, 0), ivec2(0, 1), ivec2(1, 1),
+		ivec2(-1, 0), ivec2(-1, 1), ivec2(2, 0), ivec2(2, 1), ivec2(0, -1), ivec2(1, -1),
+		ivec2(0, 2), ivec2(1, 2));
+// Reach (pixels) of a ray that lands close, and of the mean of the surroundings.
+const float CLOSE = 0.4 * float(SCALE);
+const float WIDE = 1.1 * float(SCALE);
+
+vec2 mean_a = vec2(0.0);
+vec4 mean_b = vec4(0.0);
+vec2 square_a = vec2(0.0);
+vec4 square_b = vec4(0.0);
+vec2 near_a = vec2(0.0);
+vec4 near_b = vec4(0.0);
+float near_total = 0.0;
+float total = 0.0;
+float light_at = 0.0;
+float gap = 1e20;
+ivec2 lone;
+
+// Adds the rays `from`..`to` of AROUND to the means of a texel whose surface is at `here`.
+void add_rays(int from, int to, ivec2 home, vec2 turned, vec2 middle, float here) {
+	ivec2 most = textureSize(raw_a, 0) - 1;
+	for (int i = from; i < to; i++) {
+		ivec2 q = clamp(home + AROUND[i], ivec2(0), most);
+		vec4 a = texelFetch(raw_a, q, 0);
+		float off = abs(a.z - here);
+		if (off < gap) {
+			gap = off;
+			lone = q;
+		}
+		// Farther apart than this is another thing.
+		float alike = max(1.0 - off / (0.12 * here + 0.2), 0.0);
+		if (alike <= 0.0) {
+			continue;
+		}
+		vec4 b = texelFetch(raw_b, q, 0);
+		vec2 way = vec2(q * SCALE) + turned - middle;
+		float far = dot(way, way);
+		float w = alike * exp(-far / (2.0 * WIDE * WIDE));
+		mean_a += w * a.xy;
+		square_a += w * a.xy * a.xy;
+		mean_b += w * b;
+		square_b += w * b * b;
+		light_at += w * a.w;
+		total += w;
+		float k = alike * exp(-far / (2.0 * CLOSE * CLOSE));
+		near_a += k * a.xy;
+		near_b += k * b;
+		near_total += k;
+	}
+}
 
 void main() {
 	ivec2 texel = ivec2(gl_GlobalInvocationID.xy);
@@ -18,90 +71,106 @@ void main() {
 	if (any(greaterThanEqual(texel, size))) {
 		return;
 	}
-	vec4 here = texelFetch(raw_a, texel, 0);
+	// The texel stands for the nearest or the farthest thing in its block, in a checkerboard: when
+	// enlarging, both sides of an edge find a neighbour of their own.
+	ivec2 near_at;
+	ivec2 far_at;
+	vec2 depths = block_depths(depth_map, texel * HISTORY, HISTORY, near_at, far_at);
+	bool nearest = ((texel.x + texel.y) & 1) == 0;
+	vec2 middle = (vec2(texel) + 0.5) * float(HISTORY);
+	vec3 v = view_ray(middle / u.sizes.xy, u.lens.xy);
+	float here = ray_distance(nearest ? depths.x : depths.y, length(v));
+
+	// The rays of this frame that pass around it.
+	vec2 turned = vec2(turn_place(SCALE)) + 0.5;
+	ivec2 home = ivec2(floor((middle - turned) / float(SCALE)));
+	add_rays(0, CLOSEST, home, turned, middle, here);
+	light_at = total > 1e-4 ? light_at / total : here;
+
 	// What was here a frame ago.
 	vec2 old_a = vec2(0.0);
 	vec4 old_b = vec4(0.0);
 	float old_count = 0.0;
 	float good = 0.0;
+	float moved = 0.0;
 	if (u.past.w > 0.5) {
-		ivec2 pixel = chosen_pixel(depth_map, texel, SCALE);
-		vec3 v = view_ray((vec2(pixel) + 0.5) / u.sizes.xy, u.lens.xy);
 		vec3 dir = normalize(mat3(u.cam) * v);
 		// Where the light of this ray was on screen, and how far the surface was.
-		vec3 air = (u.prev_view * vec4(u.cam[3].xyz + dir * here.w, 1.0)).xyz;
-		vec3 wall = (u.prev_view * vec4(u.cam[3].xyz + dir * here.z, 1.0)).xyz;
-		float expected = here.z >= u.high_ext.w * 0.999 ? u.high_ext.w : length(wall);
+		vec3 air = (u.prev_view * vec4(u.cam[3].xyz + dir * light_at, 1.0)).xyz;
+		vec3 wall = (u.prev_view * vec4(u.cam[3].xyz + dir * here, 1.0)).xyz;
+		float expected = here >= u.high_ext.w * 0.999 ? u.high_ext.w : length(wall);
 		if (air.z < -0.05) {
 			vec2 ndc = air.xy / (-air.z * u.past.xy);
-			vec2 at = (vec2(ndc.x, -ndc.y) * 0.5 + 0.5) * u.sizes.xy / float(SCALE) - 0.5;
-			// The pixel looked at is not the middle of the texel: without this a still picture creeps.
-			at += vec2(texel) - ((vec2(pixel) + 0.5) / float(SCALE) - 0.5);
+			vec2 at = (vec2(ndc.x, -ndc.y) * 0.5 + 0.5) * u.sizes.xy / float(HISTORY) - 0.5;
+			moved = distance(at, vec2(texel));
 			ivec2 base = ivec2(floor(at));
 			vec2 f = at - vec2(base);
-			for (int i = 0; i < 4; i++) {
-				ivec2 q = base + ivec2(i & 1, i >> 1);
-				if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, size))) {
-					continue;
+			vec4 w = vec4((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y));
+			vec4 was = textureGather(past_a, (vec2(base) + 1.0) / vec2(size), 2);
+			// Something else was there: drop it, no trails.
+			bvec4 fits = lessThan(abs(was - expected), vec4(0.12 * expected + 0.2));
+			bool inside = all(greaterThanEqual(base, ivec2(0))) && all(lessThan(base, size - 1));
+			if (inside && all(fits)) {
+				vec2 uv = (at + 0.5) / vec2(size);
+				vec4 s = textureLod(past_a, uv, 0.0);
+				old_a = s.xy;
+				old_count = s.w;
+				old_b = textureLod(past_b, uv, 0.0);
+				good = 1.0;
+			} else {
+				const ivec2 PLACE[4] = ivec2[4](ivec2(0, 1), ivec2(1, 1), ivec2(1, 0), ivec2(0, 0));
+				for (int i = 0; i < 4; i++) {
+					ivec2 q = base + PLACE[i];
+					if (!fits[i] || w[i] < 0.01 || any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, size))) {
+						continue;
+					}
+					vec4 s = texelFetch(past_a, q, 0);
+					old_a += w[i] * s.xy;
+					old_count += w[i] * s.w;
+					old_b += w[i] * texelFetch(past_b, q, 0);
+					good += w[i];
 				}
-				vec4 s = texelFetch(past_a, q, 0);
-				if (abs(s.z - expected) > 0.12 * expected + 0.2) {
-					continue;  // something else was there: drop it, no trails
-				}
-				float w = ((i & 1) == 1 ? f.x : 1.0 - f.x) * ((i >> 1) == 1 ? f.y : 1.0 - f.y);
-				old_a += w * s.xy;
-				old_count += w * s.w;
-				old_b += w * texelFetch(past_b, q, 0);
-				good += w;
 			}
 		}
 	}
-	bool known = good > 0.05;
-	int taps = known ? 9 : 25;
-	vec2 mean_a = vec2(0.0);
-	vec4 mean_b = vec4(0.0);
-	vec2 square_a = vec2(0.0);
-	vec4 square_b = vec4(0.0);
-	vec2 near_a = vec2(0.0);
-	vec4 near_b = vec4(0.0);
-	float near_total = 0.0;
-	float total = 0.0;
-	for (int i = 0; i < taps; i++) {
-		ivec2 by = known ? RING[i] : ivec2(i % 5, i / 5) - 2;
-		ivec2 q = clamp(texel + by, ivec2(0), size - 1);
-		vec4 a = texelFetch(raw_a, q, 0);
-		vec4 b = texelFetch(raw_b, q, 0);
-		float w = exp(-float(by.x * by.x + by.y * by.y) / 4.0)
-				* max(1.0 - abs(a.z - here.z) / (0.12 * here.z + 0.2), 0.0);
-		mean_a += w * a.xy;
-		square_a += w * a.xy * a.xy;
-		mean_b += w * b;
-		square_b += w * b * b;
-		total += w;
-		if (i < 5) {
-			float k = w * w * w;
-			near_a += k * a.xy;
-			near_b += k * b;
-			near_total += k;
-		}
+	if (good <= 0.05 || old_count < 3.0 * good) {
+		add_rays(CLOSEST, ALL, home, turned, middle, here);
 	}
-	mean_a /= total;  // never zero: the centre weighs
+	if (total <= 1e-4) {
+		// No ray fell on this thing: the one that came closest.
+		mean_a = texelFetch(raw_a, lone, 0).xy;
+		mean_b = texelFetch(raw_b, lone, 0);
+		square_a = mean_a * mean_a;
+		square_b = mean_b * mean_b;
+		total = 1.0;
+	}
+	mean_a /= total;
 	mean_b /= total;
 	vec2 value_a = mean_a;
 	vec4 value_b = mean_b;
-	float count = 1.0;
-	if (known) {
-		vec2 room_a = 1.5 * sqrt(max(square_a / total - mean_a * mean_a, 0.0)) + 0.02;
-		vec4 room_b = 1.5 * sqrt(max(square_b / total - mean_b * mean_b, 0.0)) + 0.01;
+	float count = 0.5;
+	if (good > 0.05) {
+		// The past is held inside what the rays around say. Loosely when the picture stands still: four
+		// rays often miss a thin shaft that the past has seen.
+		float moving = clamp(moved * 2.0, 0.0, 1.0);
+		float loose = mix(4.0, 2.5, moving);
+		float least = mix(0.2, 0.08, moving);
+		vec2 room_a = loose * sqrt(max(square_a / total - mean_a * mean_a, 0.0)) + least;
+		vec4 room_b = loose * sqrt(max(square_b / total - mean_b * mean_b, 0.0)) + 0.6 * least;
 		vec2 kept_a = clamp(old_a / good, mean_a - room_a, mean_a + room_a);
 		vec4 kept_b = clamp(old_b / good, mean_b - room_b, mean_b + room_b);
-		count = min(old_count / good + 1.0, 32.0);
-		// The narrow mean feeds a long history: thin shafts survive.
-		float narrow = clamp((count - 1.0) / 6.0, 0.0, 1.0);
-		float weight = max(1.0 / count, u.lobes.w);
-		value_a = mix(kept_a, mix(mean_a, near_a / near_total, narrow), weight);
-		value_b = mix(kept_b, mix(mean_b, near_b / near_total, narrow), weight);
+		// How much these rays know of this very texel, against all it has seen before.
+		float known = min(mix(near_total, 0.5 * total, moving), 1.0);
+		count = min(old_count / good + known, (2.0 - moving) / u.lobes.w);
+		float weight = u.lobes.w >= 1.0 ? 1.0 : known / max(count, 1e-3);
+		vec2 fresh_a = near_total > 1e-4 ? near_a / near_total : mean_a;
+		vec4 fresh_b = near_total > 1e-4 ? near_b / near_total : mean_b;
+		// A short history leans on the wide mean, and so does a moving one: there grains would be seen
+		// and the finest detail would not.
+		float narrow = clamp((count - 3.0) / 3.0, 0.0, 1.0) * (1.0 - moving);
+		value_a = mix(kept_a, mix(mean_a, fresh_a, narrow), weight);
+		value_b = mix(kept_b, mix(mean_b, fresh_b, narrow), weight);
 	}
-	imageStore(now_a, texel, vec4(value_a, here.z, count));
+	imageStore(now_a, texel, vec4(value_a, here, count));
 	imageStore(now_b, texel, value_b);
 }

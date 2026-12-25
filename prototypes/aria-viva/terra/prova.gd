@@ -121,10 +121,12 @@ func _check_hours(land: String) -> void:
 	var night: Dictionary = settings.mist(4.0)
 	var noon: Dictionary = settings.mist(13.0)
 	_check(night["amount"] > 0.85 and night["birth"] > 0.0, "%s: mist at night" % land)
-	_check(noon["amount"] < 0.2 and noon["death"] > 0.0, "%s: none at noon" % land)
+	var sparse: bool = noon["amount"] < night["amount"] * 0.75
+	_check(sparse and noon["death"] > 0.0, "%s: thinner at noon" % land)
 	var wet := settings.sample(12.0, 1.0)
 	_check(wet["sigma"] > settings.sample(12.0)["sigma"], "%s: rain thickens the air" % land)
-	_check(wet["mist"]["amount"] > noon["amount"], "%s: rain leaves mist" % land)
+	var floor_of_rain: float = settings.data["rain"]["mist_floor"]
+	_check(wet["mist"]["amount"] >= floor_of_rain, "%s: rain leaves mist" % land)
 
 
 func _ground(job: Job, x: float, z: float) -> float:

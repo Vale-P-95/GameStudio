@@ -13,7 +13,8 @@
 class_name LivingAirEffect
 extends CompositorEffect
 
-## Small resolution and steps: 1/2 with 10+10, 1/3 with 8+8, 1/4 with 8+6.
+## FULL: a ray for 3x3 pixels, history at 1/2. MEDIUM: the same rays, history at 1/3.
+## LIGHT: a ray for 4x4 pixels, fewer steps.
 enum Quality { FULL, MEDIUM, LIGHT }
 
 const Atlas := preload("../frazione/shadow_atlas.gd")
@@ -25,8 +26,9 @@ const FRACTION := "../frazione/"
 const FLOATS := 16 * 6 + 4 * 28
 const HALVES := RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT
 const BYTE := RenderingDevice.DATA_FORMAT_R8_UNORM
-## [screen / small resolution, steps in the base air, most steps in the fog, shortest one (m)]
-const LEVELS: Array[Array] = [[2, 10, 10, 1.5], [3, 8, 8, 2.0], [4, 8, 6, 3.0]]
+## [pixels for a ray (side), pixels for a texel of the history (side), steps in the base air, most
+## steps in the fog, shortest one (m)]
+const LEVELS: Array[Array] = [[3, 2, 8, 8, 1.5], [3, 3, 8, 8, 2.0], [4, 4, 6, 6, 3.0]]
 ## Between two frames, more than this is a cut: the history is dropped.
 const JUMP_M := 6.0
 const JUMP_COS := 0.8
@@ -57,7 +59,7 @@ var _pipes: Dictionary[String, RID] = {}
 var _buffer: RID
 var _sharp: RID
 var _wrap: RID
-var _smooth: RID
+var _soft: RID
 var _noise: RID
 var _blue: RID
 var _blocks: RID
@@ -72,7 +74,8 @@ var _prev := Transform3D()
 var _prev_tan := Vector2.ONE
 var _usable := false
 var _tries := 0
-var _scale := 2
+var _scale := 3
+var _history := 2
 var _broken := false
 
 
@@ -86,6 +89,7 @@ func _init() -> void:
 func attach(compositor: Compositor, sun: DirectionalLight3D) -> void:
 	_sun = sun
 	_scale = LEVELS[quality][0]
+	_history = LEVELS[quality][1]
 	_head = Head.new()
 	(_head as Head).body = weakref(self)
 	compositor.compositor_effects = compositor.compositor_effects + [_head, self]
@@ -114,8 +118,10 @@ func cut() -> void:
 
 ## Bytes on the card for a screen, without HeavyAir.
 func bytes_for(screen: Vector2i) -> int:
-	var small := _small(screen, LEVELS[quality][0])
-	return small.x * small.y * 8 * 6 + Clouds.bytes() + 32 ** 3 + 64 ** 2 + 40 * 64 * 4 + FLOATS * 4
+	var rays := _small(screen, LEVELS[quality][0])
+	var past := _small(screen, LEVELS[quality][1])
+	var targets := (rays.x * rays.y * 2 + past.x * past.y * 4) * 8
+	return targets + Clouds.bytes() + 32 ** 3 + 64 ** 2 + 40 * 64 * 4 + FLOATS * 4
 
 
 ## Light of the air (rgb) and mean transmittance of the last frame, 4 floats a point from the top.
@@ -189,6 +195,8 @@ func _render_callback(_type: int, data: RenderData) -> void:
 
 
 func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
+	if Kit.mark_time:
+		_kit.rd.capture_timestamp("aria begins")
 	var given := Kit.single(RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER, 0, _buffer)
 	var shadows := _atlas.atlas if _has_atlas() else _empty
 	var fog := _fog_maps()
@@ -200,7 +208,7 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 		Kit.sampled(2, _sharp, shadows),
 		Kit.sampled(3, _wrap, _noise),
 		Kit.sampled(4, _sharp, _blue),
-		Kit.sampled(7, _smooth, _clouds.map),
+		Kit.sampled(7, _soft, _clouds.map),
 		Kit.sampled(14, _sharp, _blocks),
 	]
 	for i in fog.size():
@@ -218,26 +226,26 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 	var before := 2 - now
 	air.append(Kit.image(5, _raw[0]))
 	air.append(Kit.image(6, _raw[1]))
-	_run("march", air, small, puffs)
+	_run("march" if _fog_is_on() else "march_clear", air, small, puffs)
 	var resolve: Array[RDUniform] = [
 		given,
 		Kit.sampled(1, _sharp, _raw[0]),
 		Kit.sampled(2, _sharp, _raw[1]),
-		Kit.sampled(3, _sharp, _past[before]),
-		Kit.sampled(4, _sharp, _past[before + 1]),
+		Kit.sampled(3, _soft, _past[before]),
+		Kit.sampled(4, _soft, _past[before + 1]),
 		Kit.image(5, _past[now]),
 		Kit.image(6, _past[now + 1]),
 		Kit.sampled(7, _sharp, depth),
 	]
-	_run("resolve", resolve, small)
+	_run("resolve", resolve, _small(screen, _history))
 	var compose: Array[RDUniform] = [
 		given,
 		Kit.sampled(1, _sharp, depth),
 		Kit.sampled(2, _sharp, shadows),
-		Kit.sampled(3, _sharp, _past[now]),
-		Kit.sampled(4, _sharp, _past[now + 1]),
+		Kit.sampled(3, _soft, _past[now]),
+		Kit.sampled(4, _soft, _past[now + 1]),
 		Kit.image(5, color),
-		Kit.sampled(7, _smooth, _clouds.map),
+		Kit.sampled(7, _soft, _clouds.map),
 	]
 	if capture:
 		compose.append(Kit.image(6, _captured))
@@ -257,6 +265,8 @@ func _run(
 	name: String, uniforms: Array[RDUniform], size: Vector2i, second: Array[RDUniform] = []
 ) -> void:
 	_kit.run(_shaders[name], _pipes[name], uniforms, size, PackedByteArray(), second)
+	if Kit.mark_time:
+		_kit.rd.capture_timestamp("aria " + name)
 
 
 ## near, far, near ground, far ground, wake, noise of HeavyAir, or empty ones.
@@ -310,13 +320,18 @@ func _setup() -> void:
 		+ puffs
 		+ _kit.text("air_medium.glslinc")
 	)
-	var scale_text := "#define SCALE %d\n" % _scale
+	var scale_text := "#define SCALE %d\n#define HISTORY %d\n"
+	scale_text = scale_text % [_scale, _history]
+	if local != null:
+		scale_text += "#define PUFFS\n"
 	if truth_steps > 0:
 		_add_pass(
 			"truth", medium + _kit.text("pass_truth.glslinc"), "#define STEPS %d\n" % truth_steps
 		)
 	else:
-		_add_pass("march", medium + _kit.text("pass_march.glslinc"), scale_text)
+		var march := medium + _kit.text("air_slices.glslinc") + _kit.text("pass_march.glslinc")
+		_add_pass("march", march, scale_text)
+		_add_pass("march_clear", march, scale_text + "#define NO_FOG\n")
 		_add_pass("resolve", data + _kit.text("pass_resolve.glslinc"), scale_text)
 		var compose := _kit.text("pass_compose.glslinc")
 		# The bindings come first: `cloud_through` and `scene_lit` read them.
@@ -330,7 +345,7 @@ func _setup() -> void:
 	_buffer = _kit.keep(_kit.rd.storage_buffer_create(FLOATS * 4, zero))
 	_sharp = _kit.sampler(false, false)
 	_wrap = _kit.sampler(true, true)
-	_smooth = _kit.sampler(true, false)
+	_soft = _kit.sampler(true, false)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
 	var cells := PackedByteArray()
@@ -367,8 +382,8 @@ func _make_targets(screen: Vector2i) -> void:
 	_size = screen
 	_usable = false
 	if truth_steps == 0:
-		var small := _small(screen, _scale)
 		for i in 6:
+			var small := _small(screen, _scale if i < 2 else _history)
 			var made := _kit.texture(HALVES, Vector3i(small.x, small.y, 1))
 			(_raw if i < 2 else _past).append(made)
 	if capture or truth_steps > 0:
@@ -415,9 +430,9 @@ func _write_data(eye: Transform3D, tan_half: Vector2, planes: Vector2, screen: V
 		_row(s.low_albedo, s.noise_strength),
 		_row(s.high_albedo, s.noise_period),
 		Vector4(blown.x, 0.0, blown.y, s.sun_fade),
-		_row(shone, level[1]),
-		_row(s.lit_ambient, level[2]),
-		_row(s.shade_ambient, level[3]),
+		_row(shone, level[2]),
+		_row(s.lit_ambient, level[3]),
+		_row(s.shade_ambient, level[4]),
 		_row(s.lobes, new_weight),
 		_row(shone * s.fog_sun_gain, s.fog_reach),
 		_row(s.fog_sky, s.fog_sky_floor),

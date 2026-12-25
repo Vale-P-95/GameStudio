@@ -11,22 +11,28 @@ float air_expm1_over(float x) {
 
 // Density of each layer at height h above y_ref. The clamp only stops overflow far below ground.
 vec2 air_layers(vec4 layers, float h) {
-	return layers.xz * exp(clamp(-layers.yw * h, -80.0, 12.0));
+	return layers.xz * exp(min(-layers.yw * h, 12.0));
 }
 
-// Optical depth from the origin over t metres.
+// Optical depth from the origin over t metres. Written from the denser end of the ray: there the
+// exponent never grows, so nothing overflows and nothing is lost from however high one looks down.
 float air_tau(vec4 layers, float oh, float dy, float t) {
-	vec2 a = air_layers(layers, oh);
-	vec2 k = layers.yw * dy;
-	return a.x * t * air_expm1_over(max(k.x * t, -60.0))
-			+ a.y * t * air_expm1_over(max(k.y * t, -60.0));
+	vec2 dense = air_layers(layers, min(oh, oh + dy * t));
+	vec2 x = layers.yw * abs(dy * t);
+	return t * (dense.x * air_expm1_over(x.x) + dense.y * air_expm1_over(x.y));
 }
 
 // Distance at which the optical depth reaches `goal` (0 <= goal <= air_tau(..., t_max)).
-// Newton: tau is concave going up (start at 0) and convex going down (start at t_max),
-// so both walks approach from one side and never leave [0, t_max].
+// Newton: tau is concave going up (start at 0) and convex going down. There each layer alone,
+// inverted in closed form, is already past the goal: the nearer of the two is where to start.
+// Both walks approach from one side and never leave [0, t_max].
 float air_distance(vec4 layers, float oh, float dy, float goal, float t_max) {
-	float t = dy >= 0.0 ? 0.0 : t_max;
+	float t = 0.0;
+	if (dy < 0.0) {
+		vec2 k = max(-layers.yw * dy, 1e-9);
+		vec2 alone = log(1.0 + goal * k / max(air_layers(layers, oh), 1e-30)) / k;
+		t = min(t_max, min(alone.x, alone.y));
+	}
 	for (int i = 0; i < 7; i++) {
 		vec2 here = air_layers(layers, oh + dy * t);
 		float slope = max(here.x + here.y, 1e-7);

@@ -9,16 +9,21 @@ float air_noise(vec3 p) {
 
 // What the base air above height y leaves of the sun.
 float sun_left(float y) {
+	if (u.drift.w <= 0.0) {
+		return 1.0;
+	}
 	vec4 layers = vec4(u.low.xy, u.high.xy);
 	return mix(1.0, air_sun_left(layers, y - u.low_ext.w, u.sunward.w), u.drift.w);
 }
 
 // Fog at p: x = extinction, y = share of the sun that crosses the fog above, z = share of the sky.
 // Fog hands light on: a part comes through much deeper than one straight ray would.
-vec3 fog_at(vec3 p) {
-	vec2 fog = heavy_sigma_depth(heavy_column(p.xz), p) * u.fog_shape.x;
+vec3 fog_in(HeavyColumn c, vec3 p) {
+	vec2 fog = heavy_sigma_depth(c, p) * u.fog_shape.x;
 	float shade = fog.y / max(u.sunward.w, 0.08);
 	float sunny = exp(-shade) + u.fog_shape.y * exp(-u.fog_shape.z * shade);
 	float sky = mix(u.fog_sky.w, 1.0, exp(-u.fog_shape.w * fog.y));
 	return vec3(fog.x, sunny, sky);
 }
+
+vec3 fog_at(vec3 p) { return fog_in(heavy_column(p.xz), p); }

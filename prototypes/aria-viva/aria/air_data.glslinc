@@ -47,24 +47,41 @@ float ray_distance(float depth, float stretch) {
 	return min(u.lens.z / (depth + u.lens.w) * stretch, u.high_ext.w);
 }
 
-// The full pixel a small one stands for. Where the depth is even it moves with the frames, so the
-// mean falls in the middle; across an edge it is the nearest or the farthest, in a checkerboard:
-// both sides find a neighbour of their own depth when enlarging.
-ivec2 chosen_pixel(sampler2D depth, ivec2 texel, int scale) {
-	ivec2 size = textureSize(depth, 0);
-	bool nearest = ((texel.x + texel.y) & 1) == 0;
-	int turn = int(u.past.z);
-	ivec2 best = min(texel * scale + ivec2(turn, turn / scale) % scale, size - 1);
-	float best_depth = texelFetch(depth, best, 0).r;
-	for (int y = 0; y < scale; y++) {
-		for (int x = 0; x < scale; x++) {
-			ivec2 at = min(texel * scale + ivec2(x, y), size - 1);
-			float d = texelFetch(depth, at, 0).r;
-			if (nearest ? d > best_depth * 1.02 : d * 1.02 < best_depth) {
-				best = at;
-				best_depth = d;
+// Depths of a block of `scale` x `scale` pixels, four at a time: nearest and farthest of them (reversed
+// Z: x = nearest) and the pixels where they are.
+vec2 block_depths(sampler2D depth, ivec2 corner, int scale, out ivec2 near_at, out ivec2 far_at) {
+	const ivec2 PLACE[4] = ivec2[4](ivec2(0, 1), ivec2(1, 1), ivec2(1, 0), ivec2(0, 0));
+	vec2 size = vec2(textureSize(depth, 0));
+	vec2 found = vec2(-1.0, 1e9);
+	near_at = corner;
+	far_at = corner;
+	for (int y = 0; y < scale; y += 2) {
+		for (int x = 0; x < scale; x += 2) {
+			ivec2 at = corner + min(ivec2(x, y), scale - 2);
+			vec4 four = textureGather(depth, (vec2(at) + 1.0) / size, 0);
+			for (int i = 0; i < 4; i++) {
+				if (four[i] > found.x) {
+					found.x = four[i];
+					near_at = at + PLACE[i];
+				}
+				if (four[i] < found.y) {
+					found.y = four[i];
+					far_at = at + PLACE[i];
+				}
 			}
 		}
 	}
-	return best;
+	return found;
+}
+
+// Where in its block the ray of this frame goes: every pixel in turn, neighbours in time far apart.
+ivec2 turn_place(int scale) {
+	int many = scale * scale;
+	int k = (int(u.past.z) % many) * (2 * scale - 1) % many;
+	return ivec2(k % scale, k / scale);
+}
+
+// An edge crosses the block when its depths differ by more than this.
+bool depths_differ(vec2 found) {
+	return found.x > found.y * 1.02;
 }

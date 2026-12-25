@@ -3,10 +3,11 @@
 ## `LivingAir.apply(world)` hangs it on a running land, `LivingAir.remove(world)` takes it off and
 ## leaves everything as it was. Off by default: nothing in the game calls it. While on, it turns
 ## off what would show the same thing twice: shafts of light, cards of mist, the plain fog of the
-## engine and its `--god-rays`. Rooms have an environment of their own: there the air steps aside.
+## engine, its `--god-rays` and, if `cloud_on_ground` is not zero, the painted shadows of the
+## clouds. Rooms have an environment of their own: there the air steps aside.
 ##
-## The volume (`../volume/`) and the flowing fog (`../flusso/`) are loaded at run time. Without the
-## volume `apply` changes nothing and returns null; without the flow the mist lies still.
+## The effect (`../aria/`) and the flowing fog (`../flusso/`) are loaded at run time. Without the
+## effect `apply` changes nothing and returns null; without the flow there is no low fog.
 class_name LivingAir
 extends Node
 
@@ -17,36 +18,25 @@ const NAME := "LivingAir"
 const Ground := preload("ground_top.gd")
 const Settings := preload("air_settings.gd")
 const Flow := preload("land_flow.gd")
-const Fill := preload("land_fill.gd")
-const VOLUME := "volume/air_volume.gd"
-const INPUTS := "volume/air_inputs.gd"
+const EFFECT := "aria/living_air_effect.gd"
 const FLOW := "flusso/heavy_air.gd"
+const CLOUDS := ^"CloudShadows"
+const SESSION := ^"/root/GameSession"
 ## Seconds between two readings of the clock of the game, as often as the clock itself moves.
 const EVERY := 0.2
 const SHADOW_SETTING := "rendering/lights_and_shadows/directional_shadow/size"
-const FOG_SETTINGS := "rendering/environment/volumetric_fog/"
-## What we or the volume may write on the environment of the land.
-const KEPT: Array[StringName] = [
-	&"fog_enabled",
-	&"volumetric_fog_enabled",
-	&"volumetric_fog_density",
-	&"volumetric_fog_albedo",
-	&"volumetric_fog_emission",
-	&"volumetric_fog_emission_energy",
-	&"volumetric_fog_anisotropy",
-	&"volumetric_fog_length",
-	&"volumetric_fog_detail_spread",
-	&"volumetric_fog_gi_inject",
-	&"volumetric_fog_ambient_inject",
-	&"volumetric_fog_sky_affect",
-	&"volumetric_fog_temporal_reprojection_enabled",
-	&"volumetric_fog_temporal_reprojection_amount",
-]
+## What we write on the environment of the land.
+const KEPT: Array[StringName] = [&"fog_enabled", &"volumetric_fog_enabled"]
+## Darkening of CloudShadows under a high sun (its MAX_STRENGTH): tells how high the sun is.
+const CLOUDS_FULL := 0.6
+
+## A script to use in place of the effect: only for the tools (`scatti.gd`).
+static var effect_instead: GDScript
 
 var ground: Ground
 var settings: Settings
-## The AirVolume in use, and HeavyAir on this land (null while off, or if the piece is missing).
-var volume: CompositorEffect
+## The LivingAirEffect in use, and HeavyAir on this land (null while off, or if it is missing).
+var effect: CompositorEffect
 var flow: Flow
 ## The last reading of the game, see `AirSettings.read`.
 var air: Dictionary = {}
@@ -54,17 +44,19 @@ var air: Dictionary = {}
 var _world: Node3D
 var _holder: WorldEnvironment
 var _environment: Environment
-var _fill: Fill
 var _saved: Dictionary = {}
 var _had_compositor := false
 var _shadow_size: Variant
+var _outdoors := true
 var _wait := 0.0
+var _floor := NAN
+var _floor_at := Vector3.INF
 
 
 # In these two the class cannot name itself: loaded by its full path, from out of the project, the
 # name is not known.
 ## Hangs the air on a running land and returns it, or null if this land cannot have it: no air
-## file, no terrain, no volume, another renderer. Asking twice gives the same one.
+## file, no terrain, no effect, another renderer. Asking twice gives the same one.
 static func apply(world: Node3D) -> Node:
 	var there := world.get_node_or_null(NAME)
 	if there != null:
@@ -88,9 +80,26 @@ static func remove(world: Node3D) -> void:
 	there.queue_free()
 
 
-## True once the ground is known and the volume draws.
+## True once the ground is known and the air draws.
 func is_on() -> bool:
-	return volume != null
+	return effect != null
+
+
+## Lays the fog anew around the camera, as this hour should have it, and lets it run downhill for
+## a few frames. For a journey to a far place, a jump of the clock, a new number.
+func settle() -> void:
+	if effect == null:
+		return
+	_floor = NAN
+	_read()
+	effect.call("cut")
+	if flow != null:
+		flow.settle(air)
+
+
+## True when the fog has finished running to its place after `settle` or after the start.
+func is_settled() -> bool:
+	return flow == null or flow.is_settled()
 
 
 func _init() -> void:
@@ -109,16 +118,21 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if volume == null:
+	if effect == null:
 		if ground.is_built() and _clock_is_ready():
 			_start()
 		return
+	_match_shadow_size()
 	var outdoors := _holder.environment == _environment
-	volume.enabled = outdoors
-	(volume.get("_tail") as CompositorEffect).enabled = outdoors
+	if outdoors != _outdoors:
+		# In a room the air of the land is off: its layers and its fog know nothing of walls.
+		_outdoors = outdoors
+		effect.call("show", outdoors)
 	if not outdoors:
 		return
 	_silence_fog()
+	var numbers: Object = effect.get("settings")
+	numbers.set("time", float(numbers.get("time")) + delta)
 	if flow != null:
 		flow.drive(_world, delta, air)
 	_wait -= delta
@@ -139,8 +153,8 @@ func _can_start(world: Node3D) -> bool:
 	if settings == null:
 		push_warning("LivingAir: no air file for this land")
 		return false
-	if _piece(VOLUME) == null or _piece(INPUTS) == null:
-		push_warning("LivingAir: the volume is missing, nothing changes")
+	if _piece(EFFECT) == null:
+		push_warning("LivingAir: the effect is missing, nothing changes")
 		return false
 	_world = world
 	_environment = world.get("environment")
@@ -170,33 +184,29 @@ func _clock_is_ready() -> bool:
 
 func _start() -> void:
 	_save()
-	var off: Dictionary = settings.data["off"]
-	for path: String in off["nodes"]:
+	for path: String in settings.data["off"]["nodes"]:
 		var node := _world.get_node_or_null(NodePath(path)) as Node3D
 		if node != null:
 			node.hide()
-	if off["god_rays"]:
-		_environment.volumetric_fog_enabled = false
 	_silence_fog()
-	var sun: DirectionalLight3D = _world.get("sun")
-	# The volume works out the light by itself: the engine must not add its own.
-	sun.light_volumetric_fog_energy = 0.0
-	air = settings.read(_world)
+	_match_shadow_size()
+	_read_air()
 	_start_flow()
-	_fill = Fill.new(ground)
-	_fill.flow = flow
-	var inputs: RefCounted = _piece(INPUTS).new()
-	_fill.fill(inputs)
-	volume = _piece(VOLUME).new()
-	volume.set("sun", sun)
-	volume.set("inputs", inputs)
-	volume.set("length_m", float(settings.data["air"]["volume_length_m"]))
+	var made: CompositorEffect = (
+		(effect_instead if effect_instead != null else _piece(EFFECT)).new()
+	)
+	made.set("quality", int(settings.data["quality"]))
+	if flow != null:
+		made.set("heavy", flow.air)
+	effect = made
 	_read()
-	volume.call("attach", _holder)
+	if _holder.compositor == null:
+		_holder.compositor = Compositor.new()
+	made.call("attach", _holder.compositor, _world.get("sun"))
 	started.emit()
 
 
-## The flowing fog: without its folder, or if it does not start, the mist lies still.
+## The flowing fog: without its folder, or if it does not start, there is none.
 func _start_flow() -> void:
 	var script := _piece(FLOW)
 	if script == null:
@@ -205,25 +215,73 @@ func _start_flow() -> void:
 	if made.setup(script, ground, settings.data["flow"], air):
 		flow = made
 	else:
-		push_warning("LivingAir: HeavyAir does not start, the mist lies still")
+		push_warning("LivingAir: HeavyAir does not start, no low fog")
 		made.release()
 
 
-func _read() -> void:
+## The land climbs and falls by a hundred metres and more: the height from which the low air is
+## measured goes with the bottom of the valley around the camera, slowly enough not to be seen.
+func _read_air() -> void:
 	air = settings.read(_world)
-	_fill.take(air)
-	var sky: Color = air["sky_light"]
-	volume.set("sky_radiance", Vector3(sky.r, sky.g, sky.b))
-	volume.set("sun_gain", air["sun_gain"])
-	volume.set("lobes", Vector3(air["forward_g"], air["back_g"], air["back_share"]))
-	if &"sun_tint" in volume:
-		volume.set("sun_tint", air["sun_tint"])
+	var spec: Dictionary = settings.data["air"]
+	var eye: Vector3 = ground.eye()
+	var reach := float(spec["floor_reach_m"])
+	var now := ground.floor_around(eye, reach, float(spec["floor_share"]))
+	var slow := 1.0 - exp(-EVERY / float(spec["floor_follow_s"]))
+	# A jump of the eye (a journey, a cut) takes the new valley at once, or it would start in fog.
+	var jumped := not is_nan(_floor) and eye.distance_to(_floor_at) > reach * 0.5
+	_floor = now if jumped or is_nan(_floor) else lerpf(_floor, now, slow)
+	_floor_at = eye
+	air["floor_y"] = _floor
+	if jumped and flow != null:
+		flow.settle(air)
+
+
+## Hour, sun, wind and rain of the game, then what the file of the land says of the effect.
+func _read() -> void:
+	_read_air()
+	var numbers: Object = effect.get("settings")
+	numbers.call("take_land", air)
+	var own: Dictionary = settings.effect_numbers(air)
+	var sky := _environment.sky.sky_material as ShaderMaterial if _environment.sky else null
+	if sky != null:
+		for name: StringName in [&"cloud_coverage", &"cloud_place"]:
+			if own.has(name):
+				continue
+			var value: Variant = sky.get_shader_parameter(name)
+			if value != null:
+				own[name] = value
+	var clouds := _cloud_shadows()
+	if clouds != null:
+		# As much as the game would have darkened the ground at this hour.
+		var shown: Variant = (clouds.material_override as ShaderMaterial).get_shader_parameter(
+			"strength"
+		)
+		var share := clampf(float(shown) / CLOUDS_FULL, 0.0, 1.0) if shown != null else 1.0
+		own[&"cloud_on_ground"] = float(own.get(&"cloud_on_ground", 0.0)) * share
+		_hide_clouds(clouds)
+	numbers.call("take", own)
+
+
+func _cloud_shadows() -> GeometryInstance3D:
+	return _world.get_node_or_null(CLOUDS) as GeometryInstance3D
+
+
+## The clock shows and hides this node by itself at every tick: its layers are ours to empty.
+func _hide_clouds(clouds: GeometryInstance3D) -> void:
+	if float(settings.data["effect"].get("cloud_on_ground", 0.0)) <= 0.0:
+		return
+	if not _saved["layers"].has(clouds):
+		_saved["layers"][clouds] = clouds.layers
+	clouds.layers = 0
 
 
 ## Presets turn the fog back on whenever they are applied. A scene of the story may close the view
 ## with a fog of its own (the ring of the leshy): that one is part of the game and stays.
 func _silence_fog() -> void:
 	var off: Dictionary = settings.data["off"]
+	if off["god_rays"] and _environment.volumetric_fog_enabled:
+		_environment.volumetric_fog_enabled = false
 	if not off["engine_fog"]:
 		return
 	var story := (
@@ -235,58 +293,55 @@ func _silence_fog() -> void:
 
 
 func _save() -> void:
-	_saved = {"environment": {}, "shown": {}}
+	_saved = {"environment": {}, "shown": {}, "layers": {}}
 	for key in KEPT:
 		_saved["environment"][key] = _environment.get(key)
 	for path: String in settings.data["off"]["nodes"]:
 		var node := _world.get_node_or_null(NodePath(path)) as Node3D
 		if node != null:
 			_saved["shown"][node] = node.visible
-	_saved["sun_fog"] = (_world.get("sun") as DirectionalLight3D).light_volumetric_fog_energy
 	_had_compositor = _holder.compositor != null
-	# The volume looks for the shadow map by the size written in the project, but each land sets its
-	# own: for as long as the air is on the project says the size of this land. Never saved to disk.
 	_shadow_size = ProjectSettings.get_setting(SHADOW_SETTING)
-	ProjectSettings.set_setting(SHADOW_SETTING, _land_shadow_size())
+
+
+## The effect looks for the shadow map by the size written in the project, but each land and each
+## quality sets its own: for as long as the air is on the project says the true one. Never saved
+## to disk. A wrong size here would change the shadows of the game.
+func _match_shadow_size() -> void:
+	var size := _land_shadow_size()
+	if int(ProjectSettings.get_setting(SHADOW_SETTING)) != size:
+		ProjectSettings.set_setting(SHADOW_SETTING, size)
 
 
 func _land_shadow_size() -> int:
+	# 2048 is the size of every land under the high quality.
+	if _world.get("high_quality") == false:
+		return 2048
+	var session := get_node_or_null(SESSION)
+	var graphics: Variant = session.get("graphics") if session != null else null
+	if graphics is Object and (graphics as Object).has_method("shadow_map_size"):
+		return int((graphics as Object).call("shadow_map_size", _world))
 	var own: Variant = _world.get("shadow_map_size")
-	var high: Variant = _world.get("high_quality")
-	# 2048 is the size `apply_quality(false)` gives in every land.
-	return int(own) if own != null and high != false else 2048
+	return int(own) if own != null else 4096
 
 
 func _stop() -> void:
-	if volume == null:
+	if effect == null:
 		return
-	var ours: Array = [volume, volume.get("_tail")]
-	var rest := _holder.compositor.compositor_effects.filter(
-		func(one: CompositorEffect) -> bool: return not one in ours
-	)
-	_holder.compositor.compositor_effects = rest
-	if not _had_compositor and rest.is_empty():
+	effect.call("detach", _holder.compositor)
+	if not _had_compositor and _holder.compositor.compositor_effects.is_empty():
 		_holder.compositor = null
 	for key: StringName in _saved["environment"]:
 		_environment.set(key, _saved["environment"][key])
 	for node: Node3D in _saved["shown"]:
 		if is_instance_valid(node):
 			node.visible = _saved["shown"][node]
-	var sun: DirectionalLight3D = _world.get("sun")
-	if is_instance_valid(sun):
-		sun.light_volumetric_fog_energy = _saved["sun_fog"]
-	# These two have no reader: the project settings are what the engine started from.
-	RenderingServer.environment_set_volumetric_fog_filter_active(
-		int(ProjectSettings.get_setting(FOG_SETTINGS + "use_filter")) > 0
-	)
-	RenderingServer.environment_set_volumetric_fog_volume_size(
-		int(ProjectSettings.get_setting(FOG_SETTINGS + "volume_size")),
-		int(ProjectSettings.get_setting(FOG_SETTINGS + "volume_depth"))
-	)
+	for node: VisualInstance3D in _saved["layers"]:
+		if is_instance_valid(node):
+			node.layers = _saved["layers"][node]
 	ProjectSettings.set_setting(SHADOW_SETTING, _shadow_size)
 	# In this order: who reads goes before what it reads.
-	volume = null
-	_fill = null
+	effect = null
 	if flow != null:
 		flow.release()
 		flow = null

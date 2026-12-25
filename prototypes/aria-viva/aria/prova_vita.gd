@@ -26,6 +26,17 @@ func _initialize() -> void:
 	var quiet := root.get_texture().get_image()
 	_check("si vede: differenza media dalla foto senz'aria", 0.02 / _apart(bare, quiet), 1.0)
 
+	# The history must neither creep nor fade while the camera stands still.
+	await _wait(30)
+	var settled := root.get_texture().get_image()
+	await _wait(120)
+	var later := root.get_texture().get_image()
+	await _wait(7)
+	# What is left of the grain between two near frames is not a drift.
+	var grain := _apart(later, root.get_texture().get_image())
+	print("  grana fra due fotogrammi vicini: %.5f" % grain)
+	_check("camera ferma, 120 fotogrammi dopo: distanza", _apart(settled, later) - grain, 0.001)
+
 	_scene.look("valle")
 	_scene.air.cut()
 	await _wait(2)

@@ -7,18 +7,18 @@ extends Resource
 @export_group("Base air")
 ## Low mist: extinction at `base_y` (1/m), metres to thin to a third, and the stretch from the eye
 ## (m) along which it grows in: before it the near blacks are untouched.
-@export var low_sigma := 0.02
+@export var low_sigma := 0.024
 @export var low_height := 8.0
 @export var low_ramp := Vector2(8.0, 45.0)
 ## Haze of the distance, thin and high.
-@export var high_sigma := 0.0024
+@export var high_sigma := 0.002
 @export var high_height := 220.0
 @export var high_ramp := Vector2(40.0, 420.0)
 ## Height (m of the world) where the two densities are given.
 @export var base_y := -4.0
 ## Share of the extinction for red, green, blue; and of that, the share sent on.
 @export var low_extinction := Vector3(0.95, 1.0, 1.08)
-@export var high_extinction := Vector3(0.74, 1.0, 1.5)
+@export var high_extinction := Vector3(0.66, 1.0, 1.65)
 @export var low_albedo := Vector3(0.97, 0.98, 1.0)
 @export var high_albedo := Vector3(0.88, 0.94, 1.0)
 ## Length of the rays that end in the sky (m).
@@ -29,21 +29,24 @@ extends Resource
 
 @export_group("Light")
 ## Multiplies the sun of the scene; with `sun_irradiance` not zero that colour is used instead.
-@export var sun_gain := 1.25
+## 1 = light scattered once, as physics has it. The rest stands for the light that the mist hands
+## on inside itself and for the eye, which opens up in the shade: it is a choice of the look.
+@export var sun_gain := 2.1
 @export var sun_irradiance := Vector3.ZERO
-## How much the air above dims the sun (0 in a closed room: the layers know nothing of roofs).
-@export var sun_fade := 0.4
+## How much the air above dims the sun. 0: the colour of the sun is what arrives at the ground,
+## the same that lights the things (as in volume/, nubi/, riferimento/). Above 0 it is dimmed twice.
+@export var sun_fade := 0.0
 ## Light of the surroundings on air in the sun and on air in shadow.
-@export var lit_ambient := Vector3(0.18, 0.155, 0.13)
-@export var shade_ambient := Vector3(0.05, 0.1, 0.215)
+@export var lit_ambient := Vector3(0.12, 0.1, 0.08)
+@export var shade_ambient := Vector3(0.026, 0.058, 0.14)
 ## Phase: forward lobe, backward lobe, share of the second.
-@export var lobes := Vector3(0.68, -0.2, 0.35)
+@export var lobes := Vector3(0.72, -0.2, 0.2)
 
 @export_group("Flowing fog")
 @export var fog_on := true
 ## Multiplies the density of HeavyAir.
 @export var fog_gain := 1.7
-@export var fog_sun_gain := 1.8
+@export var fog_sun_gain := 0.9
 @export var fog_lobes := Vector3(0.7, -0.15, 0.55)
 ## Light handed on inside the fog: share, and depth it reaches compared with a straight ray.
 @export var fog_deep_share := 0.35

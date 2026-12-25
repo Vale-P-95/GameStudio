@@ -2,18 +2,13 @@
 // What stands between a point and the sun: clouds and things. Needs air_data and the samplers
 // `cloud_map` and `shadow_atlas`.
 
-float cloud_mean = -1.0;
-
-// The same as `sun_through` of nubi.glslinc in one read: the mean is read once a point and the
-// width of the penumbra picks the mip. `extra` widens it by the stretch of ray it stands for.
+// The same as `sun_through` of nubi.glslinc in one read: the width of the penumbra
+// picks the mip; the mean of all is wanted only near the rim of the map. `extra` widens it by the stretch of ray it stands for.
 float cloud_through(vec3 p, float extra) {
 	float climb = u.cloud.x - p.y;
 	float up = smoothstep(0.02, 0.1, u.sunward.y) * u.cloud.y;
 	if (climb <= 0.0 || up <= 0.0) {
 		return 1.0;
-	}
-	if (cloud_mean < 0.0) {
-		cloud_mean = textureLod(cloud_map, vec2(0.5), 16.0).r;
 	}
 	float slope = max(u.sunward.y, 0.1);
 	float away = climb / slope;
@@ -24,7 +19,10 @@ float cloud_through(vec3 p, float extra) {
 	// One read is a little sharper than their four: a wider mip makes up for it.
 	float lod = log2(max(1.35 * radius / u.cloud.w, 1.0));
 	float open = textureLod(cloud_map, uv, lod).r;
-	open = mix(cloud_mean, open, smoothstep(0.0, 0.06, min(inside.x, inside.y)));
+	float rim = min(inside.x, inside.y);
+	if (rim < 0.06) {
+		open = mix(textureLod(cloud_map, vec2(0.5), 16.0).r, open, smoothstep(0.0, 0.06, rim));
+	}
 	return mix(1.0, open, up);
 }
 

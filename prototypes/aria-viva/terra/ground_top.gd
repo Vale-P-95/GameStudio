@@ -85,6 +85,20 @@ func heights_at(x: float, z: float) -> Vector2:
 	return Vector2(pair.r, pair.g)
 
 
+## Height of the bottom of the valley around a place: the ground under which only `share` of the
+## land lies within `reach` metres. The low air is measured from here, on a ridge and in a gorge.
+func floor_around(at: Vector3, reach: float, share: float) -> float:
+	var found := PackedFloat32Array()
+	var step := reach / 8.0
+	for j in range(-8, 9):
+		for i in range(-8, 9):
+			var by := Vector2(i, j) * step
+			if by.length() <= reach:
+				found.append(heights_at(at.x + by.x, at.z + by.y).x)
+	found.sort()
+	return found[int(share * (found.size() - 1))]
+
+
 ## Where the camera is, in the world.
 func eye() -> Vector3:
 	var lens := camera if is_instance_valid(camera) else get_viewport().get_camera_3d()

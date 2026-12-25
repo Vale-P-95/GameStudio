@@ -8,9 +8,6 @@ const CREATURES := &"creature_spawn"
 
 ## The HeavyAir: whoever draws reads its maps and `windows()`.
 var air: RefCounted
-## Linear and repeating, as its maps want to be read.
-var sampler: RID
-
 var _ground: Ground
 var _spec: Dictionary = {}
 var _rd: RenderingDevice
@@ -23,25 +20,39 @@ func setup(script: GDScript, ground: Ground, spec: Dictionary, state: Dictionary
 	_ground = ground
 	_spec = spec
 	air = script.new()
-	var numbers: Resource = air.get("settings")
-	for key: String in spec["numbers"]:
-		numbers.set(key, spec["numbers"][key])
+	_take_numbers()
 	_rd = RenderingServer.get_rendering_device()
 	if not air.call("setup", _rd):
 		return false
-	var linear := RDSamplerState.new()
-	linear.mag_filter = RenderingDevice.SAMPLER_FILTER_LINEAR
-	linear.min_filter = RenderingDevice.SAMPLER_FILTER_LINEAR
-	linear.repeat_u = RenderingDevice.SAMPLER_REPEAT_MODE_REPEAT
-	linear.repeat_v = RenderingDevice.SAMPLER_REPEAT_MODE_REPEAT
-	linear.repeat_w = RenderingDevice.SAMPLER_REPEAT_MODE_REPEAT
-	sampler = _rd.sampler_create(linear)
 	_ground.moved.connect(_on_moved)
-	_send_ground()
-	air.call("follow", ground.eye())
-	_lay_fog(float(state["mist"]["amount"]))
-	_warm = int(spec["warm_frames"])
+	settle(state)
 	return true
+
+
+## New numbers while it runs (block "flow" of the file of the land); then call `settle`.
+func renumber(spec: Dictionary) -> void:
+	_spec = spec
+	_take_numbers()
+	air.call("refresh_settings")
+
+
+func _take_numbers() -> void:
+	var numbers: Resource = air.get("settings")
+	for key: String in _spec["numbers"]:
+		numbers.set(key, _spec["numbers"][key])
+
+
+## Even fog as this hour should have it, then a run downhill during the next frames.
+func settle(state: Dictionary) -> void:
+	_send_ground()
+	air.call("follow", _ground.eye())
+	_lay_fog(float(state["mist"]["amount"]))
+	_warm = int(_spec["warm_frames"])
+
+
+## True when the run of the start is over.
+func is_settled() -> bool:
+	return _warm <= 0
 
 
 ## One frame of the game. `state` is the last reading of `AirSettings.read`.
@@ -49,13 +60,16 @@ func drive(world: Node, delta: float, state: Dictionary) -> void:
 	if _moved:
 		_send_ground()
 	var wind: Vector2 = state["wind"] * float(state["wind_in_forest"])
-	var night := float(state["mist"]["night"])
+	# Under tall trees and between walls the ground stays cool even at noon.
+	var night := maxf(float(state["mist"]["night"]), float(_spec["cool_at_noon"]))
+	air.set("sun", state["to_sun"])
 	if _warm > 0:
 		# The even fog of the start runs down to the hollows, a few steps in each frame.
 		_warm -= 1
 		air.call("conditions", wind, night)
-		for level in 2:
-			air.call("advance", level, int(_spec["warm_steps"]))
+		# A step of the far level is four times as long as one of the near.
+		air.call("advance", 1, maxi(int(_spec["warm_steps"]) / 4, 1))
+		air.call("advance", 0, int(_spec["warm_steps"]))
 	air.call("drive", _ground.eye(), delta, wind, night, _bodies(world))
 
 
@@ -63,9 +77,6 @@ func drive(world: Node, delta: float, state: Dictionary) -> void:
 func release() -> void:
 	if air != null:
 		air.call("release")
-	if sampler.is_valid():
-		_rd.free_rid(sampler)
-		sampler = RID()
 
 
 func _on_moved(_far: bool, _cells: Vector2i) -> void:

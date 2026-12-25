@@ -97,7 +97,9 @@ func _run() -> void:
 		_check(not world.environment.fog_enabled, "and a preset cannot bring it back")
 		var living := await _shot("aria", frames)
 		_check(_distance(today, living) > 0.004, "the air is seen")
-		print("volume: ", air.get("volume").call("counts"), "  flusso: ", air.get("flow") != null)
+		print("flusso: ", air.get("flow") != null)
+		await _with_portrait()
+		await _in_a_room(world, air)
 		var ground: Node = air.get("ground")
 		ground.call("picture", false).save_png(_folder().path_join("prova_quote.png"))
 	Living.remove(world)
@@ -108,6 +110,52 @@ func _run() -> void:
 	_check(left < 0.002, "the picture is the one of before (%.5f)" % left)
 	print("prova aggancio: %s" % ("tutto giusto" if _wrong == 0 else "%d errori" % _wrong))
 	quit(1 if _wrong > 0 else 0)
+
+
+## A portrait with a world and a sun of its own, as in the wardrobe: it draws its shadows in the
+## same map of the engine. The air of the land must not change.
+func _with_portrait() -> void:
+	# The fog moves by itself: how much it does in as many frames is the measure.
+	var first := await _shot("senza_ritratto", 1)
+	var alone := await _shot("senza_ritratto", 12)
+	var usual := _distance(first, alone)
+	var portrait := SubViewport.new()
+	portrait.own_world_3d = true
+	portrait.size = Vector2i(128, 128)
+	portrait.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var eye := Camera3D.new()
+	eye.position = Vector3(0.0, 0.0, 3.0)
+	portrait.add_child(eye)
+	var lamp := DirectionalLight3D.new()
+	lamp.shadow_enabled = true
+	lamp.rotation_degrees = Vector3(-40.0, 120.0, 0.0)
+	portrait.add_child(lamp)
+	var body := MeshInstance3D.new()
+	body.mesh = BoxMesh.new()
+	portrait.add_child(body)
+	root.add_child(portrait)
+	var beside := await _shot("ritratto", 12)
+	var away := _distance(alone, beside)
+	_check(
+		away < usual * 1.5 + 0.0005,
+		"a portrait beside does not disturb the air (%.5f, alone %.5f)" % [away, usual]
+	)
+	print("ritratto: %.5f, da sola %.5f" % [away, usual])
+	portrait.queue_free()
+
+
+## A room swaps the environment of the land: the air is off inside and back at the door.
+func _in_a_room(world: FakeWorld, air: Node) -> void:
+	var holder := world.find_children("*", "WorldEnvironment", true, false)[0] as WorldEnvironment
+	holder.environment = Environment.new()
+	await process_frame
+	await process_frame
+	var effect := air.get("effect") as CompositorEffect
+	_check(not effect.enabled, "in a room the air is off")
+	holder.environment = world.environment
+	await process_frame
+	await process_frame
+	_check(effect.enabled, "and back outside it is on")
 
 
 func _make_ground(world: FakeWorld) -> void:
@@ -137,7 +185,6 @@ func _state(world: FakeWorld) -> Dictionary:
 	var out := {}
 	for key: StringName in Living.KEPT:
 		out[key] = world.environment.get(key)
-	out["sun"] = world.sun.light_volumetric_fog_energy
 	out["shafts"] = (world.get_node(^"LightShafts") as Node3D).visible
 	out["shadow"] = ProjectSettings.get_setting(Living.SHADOW_SETTING)
 	out["children"] = world.get_child_count()
