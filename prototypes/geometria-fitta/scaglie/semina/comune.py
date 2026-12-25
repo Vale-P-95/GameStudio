@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Pieces shared by the two sowers: reading a GLB, looking up its surface, writing a .celle file.
 
 A cell is one painted element (scale, shingle). Its outline is 16 radii, one for each of 16 points around the
@@ -16,6 +17,7 @@ MOST_RADIUS = 2.0  # radii are stored in 0..2 half sizes
 MOST_HEIGHT = 1.0  # heights of the rim in -1..1 sizes
 MOST_LIFT = 8.0
 CONTROLS = 16
+AT_ONCE = 400_000  # points looked up together: keeps the memory low
 
 
 def control_directions():
@@ -84,6 +86,10 @@ class Surface:
 
     def near(self, points, facing=None, tries=12):
         """Triangle, weights and distance of the surface nearest to each point, on the side of `facing`."""
+        if len(points) > AT_ONCE:
+            cuts = range(0, len(points), AT_ONCE)
+            parts = [self.near(points[i : i + AT_ONCE], None if facing is None else facing[i : i + AT_ONCE], tries) for i in cuts]
+            return tuple(np.concatenate(k) for k in zip(*parts))
         d, i = self.tree.query(points, tries, workers=-1)
         if facing is not None:
             wrong = np.einsum("ijk,ik->ij", self.n[self.t[self.tri[i], 0]], facing) < 0.2
@@ -138,7 +144,8 @@ def u16(x):
 
 def write_cells(path, mesh, cells, notes):
     """`mesh`: places, normals, uvs, bones, weights, tris. `cells`: tri, inside, along_edges, size (length,
-    width), lift, uv, uv_across, uv_along, raised, radii, heights, seam (2 = its own picture, else the grey tint of the vertices)."""
+    width), lift, uv, uv_across, uv_along, raised, radii, heights, seam (2 = its own picture, else the grey tint of the vertices),
+    bend (optional: the skin as a xx + b xz + c zz + d x + e z, in sizes)."""
     used, tris = np.unique(mesh["tris"][cells["tri"]], return_inverse=True)
     tris = tris.reshape(-1, 3)
     record = np.zeros(len(used), [("p", "<f4", 3), ("n", "<u2", 2), ("uv", "<u2", 2), ("b", "u1", 4), ("w", "<u2", 4)])
@@ -153,7 +160,10 @@ def write_cells(path, mesh, cells, notes):
     lift = np.clip(np.round(cells["lift"] / MOST_LIFT * 255), 1, 255).astype(np.uint32)
     anchor["t"] = np.arange(n, dtype=np.uint32) | (lift << 24)
     anchor["w"], anchor["e"], anchor["s"] = u16(cells["inside"][:, 1:]), cells["along_edges"], cells["size"]
-    still = np.concatenate([cells["uv"], cells["uv_across"], cells["uv_along"], cells["raised"][:, None], cells["seam"][:, None]], 1)
+    bend = np.zeros((n, 8))
+    if "bend" in cells:
+        bend[:, :5] = cells["bend"]
+    still = np.concatenate([cells["uv"], cells["uv_across"], cells["uv_along"], cells["raised"][:, None], cells["seam"][:, None], bend], 1)
     outline = np.concatenate([cells["radii"] / MOST_RADIUS, cells["heights"] / MOST_HEIGHT * 0.5 + 0.5], 1)
     outline = np.clip(np.round(outline * 255), 0, 255).astype("u1")
     blobs = [record.tobytes(), tris.astype("<u4").tobytes(), anchor.tobytes(), still.astype("<f4").tobytes(), outline.tobytes()]

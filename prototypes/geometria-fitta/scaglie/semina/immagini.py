@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Pulls the pictures out of a .glb. immagini.py model.glb folder"""
 import sys,json,struct
 f,o=sys.argv[1:3]; b=open(f,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); c=20+n+8

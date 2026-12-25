@@ -7,18 +7,20 @@ render_mode cull_disabled, diffuse_lambert;
 #include "suolo_sotto.gdshaderinc"
 #include "res://assets/art/shaders/storybook_ramp.gdshaderinc"
 
-uniform int family = 1; // 1 leaves, 2 twigs, 3 straw
+uniform int family = 1; // 1 leaves, 2 twigs, 3 straw, 4 dead stalks that stand
 // The colours of the litter the land already has (hollow_plains_dressing.json).
 uniform vec3 wood_color : source_color = vec3(0.478, 0.361, 0.282);
 uniform vec3 straw_color : source_color = vec3(0.878, 0.737, 0.471);
 uniform vec3 leaf_color : source_color = vec3(0.722, 0.471, 0.251);
 
 varying flat vec3 v_under;
+varying float v_far; // 0 near, 1 where thin things melt together
 
 void vertex() {
 	v_who = vec3(INSTANCE_CUSTOM.xzw) + vec3(0.5, 0.0, 0.0);
 	v_spot = shape_vertex(VERTEX_ID, INSTANCE_CUSTOM, VERTEX, NORMAL);
 	v_under = ground_under(MODEL_MATRIX[3].xz, 2.0);
+	v_far = smoothstep(5.0, 16.0, distance(MODEL_MATRIX[3].xyz, CAMERA_POSITION_WORLD));
 }
 
 void fragment() {
@@ -37,7 +39,14 @@ void fragment() {
 		paint = wood_color * mix(0.62, 1.15, tone);
 		paint *= 0.76 + 0.44 * shape_noise(v_spot.xy * vec2(26.0, 6.0) + chance * 30.0);
 	} else {
-		paint = straw_color * mix(0.60, 1.05, tone) * mix(0.88, 1.06, shape_noise(vec2(v_spot.x * 5.0, chance * 60.0)));
+		paint = straw_color * mix(0.50, 0.92, tone) * mix(0.88, 1.06, shape_noise(vec2(v_spot.x * 5.0, chance * 60.0)));
+	}
+	if (family == 4) {
+		// Dead stalks: browner than the living straw, dark at the foot, warm at the head.
+		paint = mix(wood_color * 0.55, mix(wood_color * 1.15, straw_color * 0.72, tone), smoothstep(0.05, 0.75, v_spot.z));
+	}
+	if (family >= 3) {
+		paint = mix(paint, mix(vec3(dot(paint, vec3(0.30, 0.55, 0.15))), v_under, 0.6), 0.55 * v_far);
 	}
 	// Old things take the dust of the place.
 	ALBEDO = mix(paint, v_under, 0.12 + 0.25 * fract(chance * 29.0));

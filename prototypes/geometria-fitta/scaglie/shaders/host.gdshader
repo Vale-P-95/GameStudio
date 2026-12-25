@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 shader_type spatial;
 // The skin beneath: the same elements drawn flat in its map. Its tangents are the direction of the
 // elements (AnchorSeeder.host_mesh), so they bend with the bones.

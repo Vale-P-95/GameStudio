@@ -10,6 +10,11 @@ const TRIFOGLI := 10
 const PAGLIE := 10
 ## Stalks of a pinch of straw.
 const GAMBI := 4
+## Clumps of dry stalks: stalks, how many carry a seed head, dead blades at the foot.
+const CESPI := 8
+const CANNE := 7
+const SPIGHE := 5
+const LAME := 6
 ## Leaflets and stems of a tuft.
 const FOGLIOLINE := 15
 const STELI := 5
@@ -202,3 +207,48 @@ static func paglia(row: int, part: int, at: Vector2) -> Vector3:
 		wide = 0.0
 	var body := middle + face * along + side * past * bend + Vector3.UP * (past * up + 0.012 + 0.008 * part)
 	return body + side * cos(turn) * wide + Vector3.UP * sin(turn) * wide * 0.55
+
+
+## A clump of dead stalks, one metre high: they open from a common foot, bend at the top under
+## their seed heads, a few are snapped; dead blades arch at the foot.
+static func cespo(row: int, part: int, at: Vector2) -> Vector3:
+	var dice := RandomNumberGenerator.new()
+	if part >= CANNE + SPIGHE:
+		dice.seed = row * 151 + part * 37 + 5
+		var turn_of := dice.randf() * TAU
+		var face_of := Vector3(cos(turn_of), 0, sin(turn_of))
+		var long_of := dice.randf_range(0.35, 0.62)
+		var arch := dice.randf_range(0.9, 1.9)
+		var along := at.x * long_of
+		var high := along * (1.15 - arch * at.x * 0.75)
+		var body := face_of * (0.04 + along * (0.45 + 0.4 * at.x)) + Vector3.UP * (maxf(high, 0.0) - 0.02)
+		var width := 0.030 * (1.0 - 0.6 * at.x)
+		return body + face_of.cross(Vector3.UP) * width * (at.y - 0.5) * 2.0 + Vector3(0, 0.010 * absf(at.y - 0.5), 0)
+	var stalk := part % CANNE
+	var line := func(t: float) -> Vector3:
+		dice.seed = row * 197 + stalk * 43 + 7
+		var way := (stalk + dice.randf_range(-0.4, 0.4)) * TAU / CANNE
+		var lean := dice.randf_range(0.08, 0.42)
+		var tall := dice.randf_range(0.62, 0.98)
+		var bow := dice.randf_range(0.10, 0.45)
+		var broken := stalk == 6 and row % 2 == 0
+		if broken:
+			bow = 1.1
+			tall *= 0.75
+		var out := Vector3(cos(way), 0, sin(way))
+		return out * (0.03 + tall * (lean * t + bow * t * t * t * 0.6)) + Vector3.UP * (tall * (t - bow * 0.35 * t * t * t) - 0.03)
+	var turn := -at.y * TAU
+	var t := at.x
+	var thick := 0.011 * (1.0 - 0.35 * at.x)
+	if part >= CANNE:
+		# The head sits on the last sixth of its stalk and goes a little past it: drop-shaped, bearded.
+		t = 0.84 + 0.24 * at.x
+		thick = 0.030 * pow(1.0 - at.x, 0.6) * (0.8 + 0.5 * sin(PI * minf(at.x * 1.4 + 0.25, 1.0)))
+	if at.x >= 0.999:
+		thick = 0.0
+	var ahead: Vector3 = line.call(t + 0.02)
+	var behind: Vector3 = line.call(t - 0.02)
+	var run := (ahead - behind).normalized()
+	var side := run.cross(Vector3(0.3, 0.0, 1.0)).normalized()
+	var up := side.cross(run)
+	return (ahead + behind) * 0.5 + (side * cos(turn) + up * sin(turn)) * thick

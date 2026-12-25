@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## What grows on a surface: the shape of one element and how it lies on the others. All lengths
 ## are fractions of the length of the element, unless said otherwise. Every number to tune is here.
 class_name ElementSpec
@@ -34,6 +35,13 @@ enum Kind { SCALE, SHINGLE, FEATHER, CELL }
 @export_group("Cells")
 ## Height of the edge at the root and at the tip, bulge of the middle.
 @export var rise := Vector3(0.025, 0.10, 0.04)
+## Size of a grown element over its cell: root, tip, sides; share of the width lost at the tip. The tip
+## lies on the next row, as slates do.
+@export var cover := Vector4(1.0, 1.0, 1.0, 0.0)
+## Shade where the row above stands over the root, and in the gaps.
+@export_range(0.0, 1.0) var gap_shade := 0.25
+## Most difference of lightness between two elements.
+@export_range(0.0, 0.5) var tone := 0.0
 ## Share of the radius where the edge starts to fall, and the four rings of the mesh.
 @export var edge_from := 0.78
 ## Depth of the rim under the skin: more for boards that bridge steps.
@@ -148,6 +156,23 @@ static func painted_scale() -> ElementSpec:
 	one.overlap = 1.0
 	one.width_fill = 1.0
 	one.jitter = Vector3.ZERO
+	one.keel = 0.0
+	one.detail = 0.0
+	return one
+
+
+## Living hide: the scales overlap in rows, thin at the root and raised at the tip.
+static func hide() -> ElementSpec:
+	var one := ElementSpec.painted_scale()
+	one.rise = Vector3(0.03, 0.14, 0.02)
+	one.edge_from = 0.92
+	one.rings = Vector4(0.45, 0.8, 0.94, 1.0)
+	one.cover = Vector4(1.1, 1.38, 1.2, 0.15)
+	one.keel = 0.045
+	one.keel_width = 0.34
+	one.detail = 0.0012
+	one.gap_shade = 0.65
+	one.tone = 0.12
 	return one
 
 

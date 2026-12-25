@@ -23,19 +23,25 @@ layout(push_constant, std430) uniform Push {
 	float rate;
 	vec4 leaf; // weight of height, of the pile, of feet, unused
 	vec4 grit;
-	vec4 wind; // xz drift of leaves; zw unused
+	vec4 wind; // xy: drift of leaves; zw: world place of texel 0, in texels
 } push;
 
 ivec2 inside(ivec2 at) { return clamp(at, ivec2(0), ivec2(push.side - 1)); }
 float height(ivec2 at) { return texelFetch(height_map, inside(at), 0).r; }
 
+// Noise of the world, not of the window: whole numbers in, so it is the same wherever the window lies.
+float dice(ivec2 i) {
+	uvec3 v = uvec3(ivec3(i, 57)) * 1664525u + 1013904223u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	v ^= v >> 16u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	return float(v.z >> 8u) / 16777216.0;
+}
 float noise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = p - i;
+	ivec2 i = ivec2(floor(p));
+	vec2 f = p - vec2(i);
 	f = f * f * (3.0 - 2.0 * f);
-	vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1, 0), vec2(127.1, 311.7)),
-			dot(i + vec2(0, 1), vec2(127.1, 311.7)), dot(i + 1.0, vec2(127.1, 311.7)))) * 43758.5453);
-	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+	return mix(mix(dice(i), dice(i + ivec2(1, 0)), f.x), mix(dice(i + ivec2(0, 1)), dice(i + 1), f.x), f.y);
 }
 
 void main() {
@@ -56,7 +62,7 @@ void main() {
 			}
 		}
 		float free = step(0.02, mask.a);
-		vec2 place = vec2(at) * push.texel;
+		vec2 place = (vec2(at) + push.wind.zw) * push.texel;
 		float leaves = 0.10 + mask.b * 1.0 * (0.55 + 0.9 * noise(place * 0.9));
 		float grit = 0.16 + mask.r * 0.85 + (1.0 - mask.g) * 0.25 * noise(place * 0.7 + 40.0);
 		imageStore(after, at, vec4(leaves * free, grit * free, height(at) - sum / total, free));

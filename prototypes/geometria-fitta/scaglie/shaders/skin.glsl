@@ -1,5 +1,6 @@
 #[compute]
 #version 450
+// PROTOTYPE - NOT FOR PRODUCTION
 
 // Moves the vertices of a host with its bones, as the engine does for its own copy (the engine
 // gives no access to that one). Rigid hosts pass here once.

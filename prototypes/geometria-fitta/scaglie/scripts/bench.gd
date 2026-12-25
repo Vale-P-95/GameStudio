@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Test bench. Arguments after `--`:
 ##   task=look|dolly|motion|counts|verify|shadow|show   out=<folder>
 ##   host=tail|roof|feather|tarantasio|tetto   frames=<of the dolly>   data=<folder of the real hosts>
@@ -6,7 +7,7 @@
 ## 2 everything (reference), 3 plain switch, 4 only the relief map, 5 mesh levels in colour.
 extends Node3D
 
-const DEFAULT_OUT := "/home/user/tools/data/scaglie"
+const DEFAULT_OUT := "/home/user/tools/data/scaglie2"
 const LOOK_DISTANCES: Array[float] = [0.7, 2.2, 5.0]
 const JOINT_LOOK := Vector3(-0.05, 0.08, 0.22)
 const JOINT_EYE := Vector3(-0.15, 0.75, 0.95)
@@ -19,12 +20,12 @@ const DOLLY: Dictionary[String, Vector2] = {
 ## Name: eye, target. The snout of the Tarantasio looks at +Z.
 const VIEWS: Dictionary[String, Dictionary] = {
 	"tarantasio": {
-		"fianco": [Vector3(3.4, 2.6, 1.9), Vector3(0.9, 1.7, 0.6)],
-		"spalla": [Vector3(4.6, 2.9, 6.2), Vector3(1.0, 1.7, 2.6)],
-		"dorso": [Vector3(1.6, 3.6, -1.2), Vector3(0.0, 2.3, 1.4)],
-		"collo": [Vector3(3.2, 3.3, 5.6), Vector3(0.4, 2.7, 4.2)],
-		"coda": [Vector3(2.4, 1.9, -6.6), Vector3(0.1, 0.9, -4.6)],
-		"ventre": [Vector3(3.3, 0.5, 1.0), Vector3(0.6, 0.9, 0.2)],
+		"vicino": [Vector3(2.3, 2.0, 1.4), Vector3(0.9, 1.7, 0.6)],
+		"fianco": [Vector3(5.2, 1.7, 1.6), Vector3(0.9, 1.5, 0.6)],
+		"dorso": [Vector3(2.2, 4.0, -1.6), Vector3(0.0, 2.2, 1.0)],
+		"collo": [Vector3(4.4, 3.2, 6.4), Vector3(0.6, 2.4, 4.0)],
+		"radente": [Vector3(2.0, 2.1, 3.9), Vector3(1.0, 1.7, 0.4)],
+		"ombra": [Vector3(5.2, 1.7, 1.6), Vector3(0.9, 1.5, 0.6)],
 		"intero": [Vector3(11.5, 4.2, 8.0), Vector3(0.0, 1.2, 0.0)],
 	},
 	"tetto": {
@@ -42,9 +43,14 @@ const MOMENTS: Array[Array] = [
 	["t_tail_sweep", 0.45, "tail_01", Vector3(-2.4, 1.6, -1.2)],
 	["Roar", 0.5, "neck_01", Vector3(2.8, 1.2, 1.4)],
 ]
+const SUN := Vector3(-38, 52, 0)
+const SUN_BEHIND := Vector3(-14, 230, 0) # for the view "ombra": the flank is in its own shade
 const HERB_HOUSE := "game/assets/art/3d/environments/cedar_deep/forest_herb_house/forest_herb_house.glb"
+const WALK_SPEED := 1.4 # m/s
+const WALK_TICKS := 10 # few, so that the frames fall between the steps
+const SWEEP := 0.12 # m a frame: 7 m/s at 60 frames
 const REFERENCE_SCALE := 2.0
-const COUNT_DISTANCES: Array[float] = [1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 16.0, 24.0, 32.0]
+const COUNT_DISTANCES: Array[float] = [1.0, 2.0, 3.0, 4.0, 8.0, 16.0, 32.0]
 
 var _task := "show"
 var _host_name := "tail"
@@ -57,8 +63,9 @@ var _tail: MeshInstance3D
 var _clock := 0.0
 var _frames_of_dolly := 40
 var _data := DEFAULT_OUT
+var _only := PackedStringArray() # views to take, without the bare skin (all, with it)
 var _player: AnimationPlayer
-var _shadows := SurfaceGrowth.Shadows.APART
+var _shadows := SurfaceGrowth.Shadows.NONE
 
 
 func _ready() -> void:
@@ -69,6 +76,7 @@ func _ready() -> void:
 			"host": _host_name = pair[1]
 			"out": _out = pair[1]
 			"data": _data = pair[1]
+			"only": _only = pair[1].split(",")
 			"frames": _frames_of_dolly = int(pair[1])
 			"shadows": _shadows = int(pair[1]) as SurfaceGrowth.Shadows
 	DirAccess.make_dir_recursive_absolute(_out)
@@ -104,6 +112,11 @@ func _ready() -> void:
 		"counts": await _counts(growth)
 		"verify": await _verify(growth)
 		"shadow": await _shadow(growth)
+		"pack": _pack()
+		"walk": await _walk(growth)
+		"hidden": await _hidden(growth)
+		"steps": await _steps(growth)
+		"leave": await _leave(growth)
 	get_tree().quit()
 
 
@@ -131,16 +144,22 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _stage() -> void:
 	_environment = WorldEnvironment.new()
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.56, 0.66, 0.74)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.62, 0.72, 0.86)
-	env.ambient_light_energy = 0.55
+	# The light of the sky comes from above, as in the arenas of the game.
+	var air := ProceduralSkyMaterial.new()
+	air.sky_top_color = Color(0.5, 0.56, 0.6)
+	air.sky_horizon_color = Color(0.74, 0.74, 0.66)
+	air.ground_horizon_color = Color(0.45, 0.43, 0.36)
+	air.ground_bottom_color = Color(0.2, 0.18, 0.13)
+	env.background_mode = Environment.BG_SKY
+	env.sky = Sky.new()
+	env.sky.sky_material = air
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.8
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	_environment.environment = env
 	add_child(_environment)
 	_sun = DirectionalLight3D.new()
-	_sun.rotation_degrees = Vector3(-38, 52, 0)
+	_sun.rotation_degrees = SUN
 	_sun.light_color = Color(1.0, 0.93, 0.80)
 	_sun.light_energy = 2.4
 	_sun.shadow_enabled = true
@@ -171,7 +190,7 @@ func _grow_tail(what: ElementSpec, at: Vector3) -> void:
 	add_child(growth)
 	# The reference draws every element with the finest mesh.
 	if _task != "show":
-		growth.room.x = 12000
+		growth.room.x = 1000000
 	growth.shadows = _shadows
 	growth.setup(what, Hosts.tail_texture())
 	await growth.add_host(_tail, Hosts.tail_guide, Hosts.tail_sizes, true, true)
@@ -186,7 +205,7 @@ func _grow_roof(at: Vector3) -> void:
 	add_child(growth)
 	# The reference draws every element with the finest mesh.
 	if _task != "show":
-		growth.room.x = 12000
+		growth.room.x = 1000000
 	growth.shadows = _shadows
 	growth.setup(ElementSpec.shingle(), Hosts.roof_texture())
 	await growth.add_host(roof, Hosts.roof_guide, Hosts.roof_sizes)
@@ -198,7 +217,7 @@ func _grow_real() -> void:
 	var growth := SurfaceGrowth.new()
 	growth.shadows = _shadows
 	if _task != "show":
-		growth.room.x = 12000
+		growth.room.x = 1000000
 	add_child(growth)
 	var creature := _host_name == "tarantasio"
 	var scene := _load_glb(_data.path_join("game/tarantasio_rigged.glb" if creature else HERB_HOUSE))
@@ -219,14 +238,24 @@ func _grow_real() -> void:
 		_player.advance(0.4)
 		_player.pause()
 		for part: Array in [[&"patch_colour", "colore"], [&"patch_normal", "normali"]]:
-			var picture := Image.load_from_file(_data.path_join("tarantasio_toppe_%s.png" % part[1]))
-			picture.generate_mipmaps()
-			skin[part[0]] = ImageTexture.create_from_image(picture)
-	var spec := ElementSpec.painted_scale() if creature else ElementSpec.painted_shake()
+			skin[part[0]] = _picture(_data.path_join("tarantasio_toppe_%s" % part[1]))
+	var spec := ElementSpec.hide() if creature else ElementSpec.painted_shake()
+	if creature:
+		growth.grow_from = 4.0
+		growth.grown_at = 10.0
 	growth.setup(spec, material.albedo_texture, skin)
 	growth.add_painted_host(host, cells, creature)
 	_growths.append(growth)
 	_tail = host if creature else null
+
+
+## The compressed picture if there is one (task=pack makes it), else the loose one.
+func _picture(path: String) -> Texture2D:
+	if _task != "pack" and FileAccess.file_exists(path + ".res"):
+		return ResourceLoader.load(path + ".res")
+	var picture := Image.load_from_file(path + ".png")
+	picture.generate_mipmaps()
+	return ImageTexture.create_from_image(picture)
 
 
 func _load_glb(path: String) -> Node3D:
@@ -303,14 +332,18 @@ func _look(growth: SurfaceGrowth) -> void:
 
 func _look_real(growth: SurfaceGrowth) -> void:
 	for label: String in VIEWS[_host_name]:
+		if not _only.is_empty() and label not in _only:
+			continue
+		_sun.rotation_degrees = SUN_BEHIND if label == "ombra" else SUN
 		var view: Array = VIEWS[_host_name][label]
 		_camera.look_at_from_position(view[0], view[1])
 		await _frames(3)
 		await _save("con_" + label)
 		print(label, " ", growth.chosen())
-		growth.visible = false
-		await _save("senza_" + label)
-		growth.visible = true
+		if _only.is_empty():
+			growth.visible = false
+			await _save("senza_" + label)
+			growth.visible = true
 
 
 ## The same view with each way to cast shadows (`shadows=` 0, 1, 2) and with every element.
@@ -395,8 +428,7 @@ func _counts(growth: SurfaceGrowth) -> void:
 		await _frames(3)
 		var got := growth.chosen()
 		print(
-			"at %.1f m: %s triangles %d shadows %d"
-			% [distance, got.instances, got.triangles, got.shadow_triangles]
+			"at %.1f m: %s triangles %d" % [distance, got.instances, got.triangles]
 		)
 	print("everything: ", growth.hosts[0].seeds.count * growth.shape.triangles(0))
 
@@ -443,3 +475,137 @@ func _verify(growth: SurfaceGrowth) -> void:
 			p += place * (arrays[Mesh.ARRAY_VERTEX][i] as Vector3) * arrays[Mesh.ARRAY_WEIGHTS][i * 4 + k]
 		worst = maxf(worst, p.distance_to(got[v]))
 	print("worst distance between card and formula: %.6f m on %d vertices, %d not found" % [worst, got.size(), lost])
+
+
+## Packs the pictures of the scales in BC7. It needs the editor's own encoder: run it once, after sowing.
+func _pack() -> void:
+	for part: String in ["colore", "normali"]:
+		var path := _data.path_join("tarantasio_toppe_" + part)
+		var loose := Image.load_from_file(path + ".png")
+		loose.generate_mipmaps()
+		var tight := loose.duplicate() as Image
+		if tight.compress(Image.COMPRESS_BPTC, Image.COMPRESS_SOURCE_GENERIC) != OK:
+			push_error("No BC7 encoder in this build")
+			return
+		var back := tight.duplicate() as Image
+		back.decompress()
+		back.convert(Image.FORMAT_RGBA8)
+		print(
+			part, " bytes ", loose.get_data_size(), " -> ", tight.get_data_size(), " format ",
+			tight.get_format(), " error ", loose.compute_image_metrics(back, false)
+		)
+		ResourceSaver.save(ImageTexture.create_from_image(tight), path + ".res", ResourceSaver.FLAG_COMPRESS)
+
+
+## The host walks at WALK_SPEED, moved by the physics and drawn between its steps: do the scales stand
+## where the skin is drawn? Each frame is compared with the same place held still.
+func _walk(growth: SurfaceGrowth) -> void:
+	var body := (_player.get_parent() as Node3D)
+	var start := body.position
+	var view: Array = VIEWS[_host_name]["fianco"]
+	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	Engine.physics_ticks_per_second = WALK_TICKS
+	get_tree().physics_interpolation = true
+	body.reset_physics_interpolation()
+	var step := func() -> void: body.position.x += WALK_SPEED / WALK_TICKS
+	get_tree().physics_frame.connect(step)
+	var host := growth.hosts[0]
+	var worst_now := 0.0
+	var worst_before := 0.0
+	var shots: Array[Image] = []
+	var places: Array[Transform3D] = []
+	for i in 12:
+		_camera.look_at_from_position(view[0] + body.position - start, view[1] + body.position - start)
+		await _frames(1)
+		var drawn := host.node.get_global_transform_interpolated()
+		worst_now = maxf(worst_now, host.place.origin.distance_to(drawn.origin))
+		worst_before = maxf(worst_before, host.node.global_position.distance_to(drawn.origin))
+		if i > 8:
+			shots.append(get_viewport().get_texture().get_image())
+			places.append(_camera.global_transform)
+			places.append(drawn)
+	get_tree().physics_frame.disconnect(step)
+	get_tree().physics_interpolation = false
+	print("scales off the skin: %.2f cm now, %.2f cm with global_transform" % [worst_now * 100.0, worst_before * 100.0])
+	var home := host.node.global_transform.affine_inverse() * body.global_transform
+	for i in shots.size():
+		_camera.global_transform = places[i * 2]
+		body.global_transform = places[i * 2 + 1] * home
+		await _frames(3)
+		var still := get_viewport().get_texture().get_image()
+		print("walking against still: ", shots[i].compute_image_metrics(still, false))
+		shots[i].save_png("%s/passo_%d.png" % [_out, i])
+
+
+## Hides, shows, frees hosts and stops growths while they work; one depth map for two growths.
+func _leave(growth: SurfaceGrowth) -> void:
+	_camera.look_at_from_position(Vector3(5.2, 1.7, 1.6), Vector3(0.9, 1.5, 0.6))
+	var maps := func() -> int:
+		return _environment.compositor.compositor_effects.filter(
+			func(e: CompositorEffect) -> bool: return e is FarDepth
+		).size()
+	var memory := func() -> int: return RenderingServer.get_rendering_device().get_memory_usage(RenderingDevice.MEMORY_BUFFERS)
+	await _frames(4)
+	print("shown ", growth.chosen().instances, " lists ", growth.bytes().lists, " maps ", maps.call())
+	_grow_tail(ElementSpec.scale(), Vector3(3, 0.9, 2))
+	await _frames(6)
+	var second := _growths[1]
+	second.start(_environment)
+	await _frames(4)
+	print("second growth ", second.chosen().instances, " maps ", maps.call())
+	var host := growth.hosts[0]
+	host.node.hide()
+	await _frames(3)
+	print("hidden ", growth.chosen().instances)
+	host.node.show()
+	await _frames(3)
+	print("shown again ", growth.chosen().instances)
+	var before: int = memory.call()
+	_tail.get_parent().queue_free()
+	await _frames(4)
+	print("second host freed: hosts ", second.hosts.size(), " ", second.chosen().instances, " buffers ", (memory.call() - before) / 1024, " KB")
+	second.queue_free()
+	await _frames(3)
+	print("second growth gone: maps ", maps.call())
+	before = memory.call()
+	growth.remove_host(host)
+	await _frames(3)
+	print("removed: hosts ", growth.hosts.size(), " ", growth.chosen().instances, " buffers ", (memory.call() - before) / 1024, " KB")
+	growth.add_painted_host(host.node, host.seeds as CellSeeds, true)
+	await _frames(3)
+	print("added again ", growth.chosen().instances)
+	growth.queue_free()
+	await _frames(3)
+	print("all gone: maps ", maps.call())
+
+
+## Six moments of the walk, the front leg from near.
+func _steps(growth: SurfaceGrowth) -> void:
+	for i in 6:
+		_player.play("Walk")
+		_player.seek(_player.get_animation("Walk").length * i / 6.0, true)
+		_player.pause()
+		_camera.look_at_from_position(Vector3(4.6, 1.9, 5.0), Vector3(1.2, 1.2, 3.2))
+		await _frames(3)
+		await _save("passo_%d" % i)
+	print("steps ", growth.chosen())
+
+
+## The eye runs around the body, SWEEP metres a frame, with and without the test of what is hidden:
+## a pixel that differs is a scale left out by mistake.
+func _hidden(growth: SurfaceGrowth) -> void:
+	var map := growth._depth
+	for i in 16:
+		var turn := 0.4 + i * SWEEP / 4.5
+		_camera.look_at_from_position(Vector3(sin(turn) * 4.5, 2.2, 1.0 + cos(turn) * 4.5), Vector3(0, 1.6, 1.0))
+		await _frames(1)
+		var with := get_viewport().get_texture().get_image()
+		var few := growth.chosen()
+		growth._depth = null
+		await _frames(1)
+		var without := get_viewport().get_texture().get_image()
+		var many := growth.chosen()
+		growth._depth = map
+		if i > 0:
+			var off := with.compute_image_metrics(without, false)
+			print("frame %d: triangles %d of %d, difference mean %.4f max %d" % [i, few.triangles, many.triangles, off.mean, off.max])

@@ -11,12 +11,13 @@ Immagini in `confronto.jpg` (il manichino è un segnaposto; tronchi, muro e luce
 Aprire la cartella con Godot e avviare. Tasti: M accende e spegne, V tutto a taglia piena, C ombra di contatto, 1-3 viste, frecce cammino.
 Prove: `godot --path . --import`, poi `godot --path . --resolution 2560x1440 -- prove=<nome> cartella=<dir>`, con nome fra
 `foto`, `conti spazio=8`, `cammino spazio=4`, `nati`, `mossa`, `scambi`, `stesso`, `mappe`, `catalogo`. Dopo aver toccato un `.glsl` rifare `--import`:
-altrimenti gira quello vecchio, senza avvisi. `spazio` moltiplica i posti nelle liste.
+altrimenti gira quello vecchio, senza avvisi. **Se cambia solo un `.glslinc`, `--import` non basta**: cancellare prima
+`.godot/imported/*.glsl-*` (per il gioco lo fa `porta.sh`). Altre prove: `palo`, `ricariche`, `finestra`. `spazio` moltiplica i posti nelle liste.
 
 ## Come funziona
 1. **Deposito** (`deposito.glsl`, una volta per finestra di terreno): foglie e ghiaia scorrono fra texel vicini, massa conservata,
    e si fermano in conche, solchi, bordi e piedi dei muri.
-2. **Riquadri** (`riquadri.glsl`): per ognuno dei 10 generi, i quadrati di 8x8 celle in vista (inquadratura e profondità del fotogramma prima).
+2. **Riquadri** (`riquadri.glsl`): per ogni genere (10 qui, 13 nel gioco), i quadrati di 8x8 celle in vista (inquadratura e profondità del fotogramma prima).
 3. **Semina** (`semina.glsl`): cella + genere danno un numero casuale fisso, da cui posto, taglia (legge di potenza), forma, giacitura.
    La ghiaia si raccoglie in lingue nei solchi e ai bordi; un sasso grande, mezzo interrato, spinge fuori ciò che ha sotto e lo
    addensa attorno a sé; corteccia e rami vicino ai tronchi; trifoglio e fili corti insieme.
@@ -34,12 +35,13 @@ numeri delle texture per sentiero ed erba; alberi e ostacoli come dischi). Il ma
 `litter_map` (deposito) e la globale `contact_window`: vedi `scena/terreno.gdshader`. Va dichiarata in `project.godot`.
 Una lista per camera: con due viewport vince l'ultimo.
 
-## Numeri (2560x1440, fov 65)
+## Numeri della scena di prova (2560x1440, fov 65)
+Prima tabella rifatta con i file attuali; anelli, cammino, memoria e scambi sono della versione precedente (conteggi entro il 2 %).
 | Vista | Istanze | Triangoli | Ombra, per cascata | Senza profondità | Senza profondità né inquadratura | Tutto a taglia piena |
 |---|---|---|---|---|---|---|
-| terza persona | 75.885 | 546 mila | 134 mila | 651 mila | 2,30 M | 1,34 M |
-| altezza occhi | 75.279 | 548 mila | 148 mila | 689 mila | 2,44 M | 1,35 M |
-| a 50 cm | 41.100 | 457 mila | 185 mila | 825 mila | 2,74 M | 1,49 M |
+| terza persona | 76.420 | 550 mila | 134 mila | 653 mila | 2,29 M | 1,34 M |
+| altezza occhi | 75.763 | 552 mila | 147 mila | 692 mila | 2,48 M | 1,35 M |
+| a 50 cm | 42.057 | 466 mila | 184 mila | 828 mila | 2,81 M | 1,49 M |
 
 | Istanze / triangoli per anello | 0-3 m | 3-6 m | 6-12 m | 12-20 m | oltre 20 m |
 |---|---|---|---|---|---|
@@ -68,38 +70,57 @@ getta ombra dentro resta. Proiettano solo le cose larghe almeno 13 px (piene a 2
 ## Limiti
 - Nessun millisecondo misurato, nessuna prova con TAA o FSR, né con lampade e SDFGI. Senza antialiasing temporale i fili lontani sfarfallano.
 - `TerrenoMinuteria.cuoci` (ostacoli come dischi) è provato solo con un sostituto di Terrain3D: sul gioco vero è superato da `gioco/terreno_vero.gd`.
-- `aggiorna` con la finestra spostata è provata una volta sola, sulla strada (sotto).
 - Le cose non si piegano al passaggio e non hanno collisioni.
 - All'uscita il motore segnala 2 texture non liberate; causa non trovata.
 
+## Correzioni provate
+| Difetto | Prima | Ora |
+|---|---|---|
+| Paletto a 1,2 m, occhio di lato 10 cm a fotogramma: pixel sbagliati in 8 passi (720p) | 2.636 | **0** (anche a 1440p), e in moto si scartano ancora 5-10 mila cose |
+| Finestra spostata di 2 m: cose entro 12 m mosse o sparite | 617 su 37.759 | **0** su 37.697 |
+| 4 cicli carica e libera: effetti rimasti sul compositor | 5 | **1**, zero fuori dall'albero |
+| Nodo tolto e rimesso | immagine diversa ed errori | identica (differenza 0) |
+
+- **Profondità** (`vicino.glsl`, `hidden`): il margine cresce con lo spostamento dell'occhio e con 1/d dell'oggetto coprente più vicino, letto in riquadri 32x32.
+- **Sfera**: limiti esatti in schermo anche fuori asse (tangenti, non raggio/distanza). Provati solo tramite il paletto.
+- **Rumore del deposito** in coordinate mondo; texture RGBA8 con formati condivisibili; aloni a metà raggio e forza, spostati via dal sole.
+- **Paglia e steli** oltre 5 m: meno, più grandi, meno saturi.
+
 ## Sul gioco vero: `gioco/` (Hollow Plains)
-Coppie a pari camera in `gioco/prima-dopo.jpg`. Provare: `gioco/porta.sh <copia del gioco>`, `godot --path <copia> --import`, poi
+Coppie a pari camera e ritagli 1:1 in `gioco/prima-dopo.jpg`. Provare: `gioco/porta.sh <copia del gioco>`, `godot --path <copia> --import`, poi
 `hook=res://minuteria/gioco/minuteria_piane.gd` nel fotografo di viste, oppure `MinuteriaPiane.stendi(world, posizione)` e `accendi(world, false)`.
-- **Dove si può posare** (`terreno_vero.gd`, `mappe.glsl`): tre viste ortografiche dall'alto su 64 m. Una prende il colore non illuminato del terreno.
-  Una disegna gli oggetti e somma +1 per ogni faccia davanti e -1 per ogni faccia dietro sopra il suolo: se la somma non è zero quel punto è **dentro** un
-  solido (muri, scale, sassi), senza collisori; pavimenti e lastre bassi (3-55 cm) e acqua sono esclusi a parte. La terza trova le chiome. Poi una distanza esatta.
-- **Colori.** Ogni sasso prende la tinta dipinta entro 30 cm da lui (roccia, crosta chiara, ferro) o il grigio dei sassi del gioco, con lavature, vene e
-  strati come i loro. Nessun contorno seppia: i sassi piccoli del gioco non ce l'hanno.
-- **Dove** (`regole_piane.glslinc`): ghiaia in lingue, sul bordo della strada e attorno agli oggetti; scaglie d'argilla; paglia al bordo dell'erba;
-  foglie, cortecce e rametti sotto le chiome; nei lastricati solo granelli e paglia nei giunti e ai piedi delle cose.
-- **Profondità.** Usa `FarDepth` del gioco, quello già sul compositor o uno nuovo. Due righe aggiunte allo shader del terreno per l'ombra di contatto.
+- **Letti e cumuli** (`letti_piane.glsl`): distanza con segno dal bordo strada, mezza larghezza (striscia centrale), spazio libero e rumore di mondo danno
+  un'altezza di cumulo fino a 22 cm. La crosta è una maglia sollevata su quella quota; sopra, sassi da 3 a 25 cm accavallati e mezzi interrati.
+  Le piste battute restano pulite. Stessa idea per le foglie contro radici e muri. `HEAP` è scritto in **due** file (`regole_piane.glslinc`, `sassi_piane.gdshader`): uguali.
+- **Ombra del sole dei sassi**: la mappa d'ombra del motore (texel di 2 cm, sfocata) la perde. Si calcola l'ellisse esatta a terra di ogni sasso
+  e la si scrive nella mappa di contatto (1280², 1,5 cm); i sassi ricevono quella dei vicini, mai la propria.
+- **Steli secchi e spighe** al bordo dell'erba; ghiaia, foglie, paglia e rametti come prima.
+- **Dove si può posare** (`terreno_vero.gd`, `mappe.glsl`): viste ortografiche dall'alto su 80 m; facce davanti meno facce dietro dicono se un punto è dentro un solido.
+- **Finestra** ogni 3 m, tutta su scheda grafica, senza riletture. Due finestre: una si vede, l'altra si riempie a pezzi, poi scambio.
 
-| Vista (1920x1080) | Istanze | Triangoli | Triangoli d'ombra, per cascata |
-|---|---|---|---|
-| strada (fine cammino) | 15.300 | 70 mila | 4 mila |
-| suolo | 24.032 | 119 mila | 7 mila |
-| cerchio | 8.616 | 40 mila | 3 mila |
-| tronco | 8.297 | 70 mila | 33 mila |
-| boschetto | 19.439 | 109 mila | 23 mila |
-| piazza | 2.113 | 11 mila | 1 mila |
+| Vista | Istanze 1080p | Triangoli 1080p | Istanze 1440p | Triangoli 1440p | Ombra per cascata 1440p |
+|---|---|---|---|---|---|
+| strada | 20.074 | 146 mila | 22.123 | 200 mila | 21 mila |
+| suolo | 26.656 | 223 mila | 29.402 | 307 mila | 26 mila |
+| cerchio | 17.840 | 155 mila | 19.290 | 211 mila | 34 mila |
+| tronco | 8.505 | 112 mila | 8.585 | 144 mila | 7 mila |
+| piazza | 3.309 | 17 mila | 3.679 | 23 mila | 2 mila |
 
-- **Memoria:** 48 MB (liste 16,5, colore del terreno 22,4, contatto 5,2, mappe 3,1, forme e riquadri 1,2), più `FarDepth` se nessuno l'ha già acceso.
-- **Cammino** (20 passi da 10 cm sulla strada, 1080p, contro tutto a taglia piena): ciò che ancora manca sono macchie di 1,2 px in media, la più grande
-  28 px in tutto il percorso. La lista del ghiaino a taglia piena era satura (70.000), quindi il confronto non copre tutti i granelli più fini.
-- **Finestra ricotta** 1,9 m più avanti: sulla strada cambiano 4 pixel su 456 mila.
+- **Memoria:** 98 MB: due finestre da 30,5, contatto 19,7, liste 16,1, forme e riquadri 1,6; più le texture provvisorie durante la cottura.
+- **Cottura:** 91 fotogrammi. Il più caro: 1,7 ms di CPU qui (accensione delle viste dall'alto); per la scheda grafica 12 giri di deposito su 640²,
+  oppure una fascia di distanza (circa 28 milioni di letture), oppure una vista del terreno 1024².
+- **Cammino con scambio** (20 passi da 10 cm, 1080p, scambio al passo 13): 337-396 nati a passo, il più largo 1,6 px; allo scambio 389 e 1,53 px, come gli altri.
+  Stessa camera, finestra vecchia contro nuova: 265 pixel su 2 milioni cambiano più di 8 su 255, nessuno più di 22.
 
-**Che cosa resta debole.** Guadagno chiaro sotto gli alberi e sulla strada da vicino; a 5-10 m (cerchio) la ghiaia è solo una grana fine; nell'erba alta
-(boschetto) e in piazza si nota appena, per scelta rada. 
-**Non provato.** Millisecondi; `GroundRelief` acceso (la quota di `DrawnGround` è letta, ma mai eseguita: il gioco non lo accende e i suoi strati
-vanno cotti); lo scatto della cottura, che si ripete ogni 3 m e rilegge le immagini in CPU: da spezzare o cuocere prima; TAA; acqua e ponti; altre terre.
+**Prova sul PC.** `godot --path <copia> --resolution 2560x1440 res://minuteria/gioco/prova_pc.tscn -- C:/percorso/prova.json`: tre volte spento e acceso su strada,
+tronco e suolo, poi 20 m di corsa con Wren. Scrive ms della scheda (mediana, p99, peggiore), picchi dei fotogrammi, scambi, memoria video.
+Provata qui con `fretta` (pochi fotogrammi): gira fino al JSON, disegna a 2560x1440, 190 MB di memoria video in più. I tempi di qui non valgono nulla, e in `fretta`
+la corsa si ferma a 10 m senza scambio: lo scambio è provato nel cammino sopra.
+
+**Che cosa resta debole.**
+- I cumuli non hanno collisione: chi ci cammina affonda fino allo stinco (si vede in `cerchio`). Va sommata la quota del cumulo a quella dei piedi, o tenuti bassi dove si passa.
+- La piazza cambia appena, per scelta. I cumuli piccoli al centro strada restano un po' uguali fra loro.
+- L'erba del gioco attraversa i cumuli.
+
+**Non provato.** Millisecondi; `GroundRelief` acceso; TAA; acqua e ponti; altre terre; corsa a cavallo o veloce (una finestra vuole 91 fotogrammi).
 Il suolo sotto tetti e tende segue la regola del solido chiuso: tende o maglie aperte tengono libero il suolo sotto di loro anche quando non serve.

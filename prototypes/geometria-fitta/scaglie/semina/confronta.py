@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Numbers of the dolly. confronta.py folder host [chart.png]
 
 For every frame: mean difference from the reference (every element, whole, finest mesh, drawn at twice the size), 0..255.

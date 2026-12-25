@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Builds what the card needs of one element: three meshes that turn into each other and one small
 ## map with the relief and the cavity shading, shared by the three, so that the light on an element
 ## does not change with its mesh.

@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Normal in the frame of the surface (across, out, along) from the shape map, for an element as
 // wide as `aspect` lengths, raised `lift` times and leaning by `tilt`. In w, how much the normals
 // under the pixel disagree (0 = one normal): roughness makes up for it.

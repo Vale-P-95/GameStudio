@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Cells of a surface covered with a repeating painted texture (a roof of cedar shakes): found in the picture.
 
 tetto.py model.glb material albedo.jpg normal.jpg out.celle

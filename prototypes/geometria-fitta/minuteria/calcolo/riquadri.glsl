@@ -20,8 +20,8 @@ layout(push_constant, std430) uniform Push {
 	int pad1;
 } push;
 
-// Room above the ground for the tallest thing and its shadow (m).
-const float TALL = 0.35;
+// Room above the ground for heaps and shadows, over the size of the thing itself (m).
+const float ROOM = 0.18;
 
 void main() {
 	ivec2 id = ivec2(gl_GlobalInvocationID.xy);
@@ -30,6 +30,7 @@ void main() {
 	}
 	Kind kind = frame.kinds[push.kind];
 	ivec2 square = push.first + id;
+	float TALL = kind.grid.z * (kind.look.x >= 3.0 ? 1.0 : 0.5) + ROOM;
 	float wide = kind.grid.x * 8.0;
 	vec2 low = vec2(square) * wide;
 	vec2 mid = low + wide * 0.5;

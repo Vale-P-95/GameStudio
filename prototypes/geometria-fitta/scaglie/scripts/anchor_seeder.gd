@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Sows the roots of the elements on a mesh, in rows, once (at load or offline).
 ##
 ## 1. A scalar field `phase` is fitted on the mesh so that its slope follows the wanted direction

@@ -1,5 +1,5 @@
 # PROTOTYPE - NOT FOR PRODUCTION
-## Makes the evidence: `-- prove=foto|catalogo|conti|cammino|nati|mossa|scambi|stesso|mappe cartella=<dir>`. Tools only.
+## Makes the evidence: `-- prove=foto|catalogo|conti|cammino|nati|mossa|scambi|stesso|mappe|palo|ricariche|finestra cartella=<dir>`. Tools only.
 extends Node
 
 const VISTE: PackedStringArray = ["occhi", "basso", "terza"]
@@ -139,7 +139,7 @@ func _things() -> Array[Dictionary]:
 	var counts := small.conta()
 	var eye: Vector3 = main.camera.global_position
 	var out: Array[Dictionary] = []
-	for family in 4:
+	for family in counts.size():
 		for level in 4:
 			var data := small.leggi(family, level, counts[family][level])
 			for i in range(0, data.size(), 16):
@@ -169,7 +169,7 @@ func cammino() -> void:
 		var truth := await _shoot("verita_%02d" % i if i % 13 == 0 else "")
 		var full := false
 		var counts := small.conta()
-		for family in 4:
+		for family in counts.size():
 			for level in 4:
 				full = full or counts[family][level] >= small._rooms[family * 5 + level] and counts[family][level] > 0
 		var error := _blocks(game, truth)
@@ -411,3 +411,124 @@ func mappe() -> void:
 	var side := LuogoProva.SIDE
 	Image.create_from_data(side, side, false, Image.FORMAT_RGBA8, data[0]).save_png(folder.path_join("deposito.png"))
 	main.luogo.mask.save_png(folder.path_join("maschera.png"))
+
+
+## A post 1.2 m from the eye, that steps 10 cm sideways a frame: the first frame after each step
+## hides with the depth of the frame before. Wrong pixels against the same place with nothing hidden.
+func palo() -> void:
+	var small: Minuteria = main.minuteria
+	var post := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.16, 1.9, 0.16)
+	post.mesh = box
+	main.vista("occhi")
+	var camera: Camera3D = main.camera
+	var start := camera.position
+	var ahead := -camera.basis.z
+	post.position = start + Vector3(ahead.x, 0, ahead.z).normalized() * 1.2 - Vector3(0, 0.7, 0)
+	post.rotation.y = camera.rotation.y
+	main.add_child(post)
+	var side := camera.basis.x
+	var wrong_all := 0
+	var worst := 0
+	var saved := PackedInt32Array()
+	for step in 8:
+		small.usa_profondita = true
+		camera.position = start + side * (0.1 * step - 0.4)
+		await _wait(5)
+		camera.position += side * 0.1
+		await _wait(1)
+		var with_depth := get_viewport().get_texture().get_image()
+		var counted: int = _totals().istanze
+		small.usa_profondita = false
+		await _wait(3)
+		var truth := get_viewport().get_texture().get_image()
+		saved.append(_totals().istanze - counted)
+		var wrong := 0
+		for y in truth.get_height():
+			for x in truth.get_width():
+				var a := with_depth.get_pixel(x, y)
+				var b := truth.get_pixel(x, y)
+				if maxf(absf(a.r - b.r), maxf(absf(a.g - b.g), absf(a.b - b.b))) > 0.03:
+					wrong += 1
+		wrong_all += wrong
+		worst = maxi(worst, wrong)
+	small.usa_profondita = true
+	prints("palo: pixel sbagliati, somma di 8 passi", wrong_all, "passo peggiore", worst, "istanze tolte", saved)
+
+
+## Loads and frees it four times, then takes the node out of the tree and puts it back.
+func ricariche() -> void:
+	var air: WorldEnvironment = main.ambiente
+	main.vista("occhi")
+	var before := await _shoot("")
+	for turn in 4:
+		main.minuteria.free()
+		var small := Minuteria.new()
+		small.altezza = ImageTexture.create_from_image(main.luogo.height)
+		small.maschera = ImageTexture.create_from_image(main.luogo.mask)
+		small.angolo = LuogoProva.CORNER
+		small.passo = LuogoProva.TEXEL
+		small.ambiente = air
+		small.sole = main.sole
+		main.minuteria = small
+		main.add_child(small)
+		main.luogo.ground.set_shader_parameter(&"open_sky", small.cielo_aperto)
+		main.luogo.ground.set_shader_parameter(&"litter_map", small.deposito)
+		await _wait(4)
+		prints("giro", turn, "effetti sul compositor", air.compositor.compositor_effects.size())
+	var after := await _shoot("")
+	prints("dopo 4 giri, differenza massima", _worst(before, after))
+	main.remove_child(main.minuteria)
+	await _wait(3)
+	var gone := await _shoot("")
+	prints("fuori dall'albero: effetti", air.compositor.compositor_effects.size(), "differenza", _worst(before, gone))
+	main.add_child(main.minuteria)
+	var back := await _shoot("")
+	prints("rimesso: effetti", air.compositor.compositor_effects.size(), "differenza massima", _worst(before, back))
+
+
+func _worst(a: Image, b: Image) -> int:
+	var x := a.get_data()
+	var y := b.get_data()
+	var most := 0
+	for i in x.size():
+		most = maxi(most, absi(x[i] - y[i]))
+	return most
+
+
+## Moves the window by two metres over the same land: what lay within twelve metres must stay.
+func finestra() -> void:
+	var small: Minuteria = main.minuteria
+	small.usa_profondita = false
+	main.vista("occhi")
+	await _wait(3)
+	var before := _near_places(small)
+	var by := 16
+	var side: int = main.luogo.height.get_width()
+	var maps: Array[Image] = []
+	for from: Image in [main.luogo.height, main.luogo.mask]:
+		var to: Image = from.duplicate()
+		to.blit_rect(from, Rect2i(by, by, side - by, side - by), Vector2i.ZERO)
+		maps.append(to)
+	small.aggiorna(maps[0], maps[1], LuogoProva.CORNER + Vector2.ONE * by * LuogoProva.TEXEL)
+	await _wait(3)
+	var after := _near_places(small)
+	var lost := 0
+	for key: String in before:
+		lost += 0 if after.has(key) else 1
+	prints("finestra spostata: cose entro 12 m", before.size(), "sparite o mosse", lost)
+
+
+func _near_places(small: Minuteria) -> Dictionary:
+	var places := {}
+	var eye: Vector3 = main.camera.position
+	var counts := small.conta()
+	for family in counts.size():
+		for level in 4:
+			var rows := small.leggi(family, level, counts[family][level])
+			for i in range(0, rows.size(), 16):
+				var at := Vector2(rows[i + 3], rows[i + 11])
+				if at.distance_to(Vector2(eye.x, eye.z)) < 12.0:
+					places["%d %.3f %.3f" % [family, at.x, at.y]] = true
+	return places

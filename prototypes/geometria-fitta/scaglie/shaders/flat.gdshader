@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 shader_type canvas_item;
 render_mode blend_disabled, unshaded;
 // Draws the elements at rest in the uv of the host: normal in the frame of the surface and sky.

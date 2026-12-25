@@ -8,6 +8,7 @@ layout(local_size_x = 8, local_size_y = 8) in;
 layout(set = 1, binding = 0, std430) restrict readonly buffer Squares { ivec2 v[]; } squares;
 layout(set = 1, binding = 1, std430) restrict buffer Counts { uint v[]; } counts;
 layout(r32ui, set = 1, binding = 2) uniform restrict uimage2D shade;
+layout(r32ui, set = 1, binding = 3) uniform restrict uimage2D suns;
 layout(set = 2, binding = 0, std430) restrict writeonly buffer Out0 { vec4 v[]; } out0;
 layout(set = 2, binding = 1, std430) restrict writeonly buffer Out1 { vec4 v[]; } out1;
 layout(set = 2, binding = 2, std430) restrict writeonly buffer Out2 { vec4 v[]; } out2;
@@ -39,11 +40,25 @@ const int LEAF_TOP = 8;
 #define TUFT 9
 #endif
 const int CLOVER = TUFT;
+// Kinds only some lands have: stones on a heap, the body of the heap, dry stalks that stand.
+#ifndef PILE
+#define PILE -2
+#define MOUND -2
+#define STALK -2
+#endif
+bool stony(int kind) { return kind <= CLOD || kind == PILE || kind == MOUND; }
+bool stands(int kind) { return kind == CLOVER || kind == STALK; }
 // A big stone gathers small things up to this far from its side (m).
-const float SKIRT = 0.24;
+#ifndef SKIRT
+#define SKIRT 0.24
+#endif
 const float FREE_METRES = 2.0;
 const float SHADE_UNIT = 1024.0;
 const int SHADE_REACH = 9;
+const int SUN_REACH = 22;
+const float SUN_FAR = 0.7; // metres between a thing and the end of its shadow, at most
+// Thin upright things farther than this are fewer, thicker and paler (m).
+const float THIN_FROM = 5.0;
 
 uvec4 pcg(uvec4 v) {
 	v = v * 1664525u + 1013904223u;
@@ -69,6 +84,11 @@ float broken(float u, vec4 grid) {
 
 float rock_density(vec2 p, vec4 mask);
 float density(int kind, vec2 p, vec4 mask, vec4 litter, vec3 lean, float near, float limit);
+// Height of what things rest on (ground, plus heaps where a land has them), extra height of one
+// thing over it, and how large it is there for its own size.
+float floor_at(vec2 p);
+float perch(int kind, vec2 p, float luck);
+float sized(int kind, vec2 p);
 
 // x, z, radius on the ground (0 = none) of the big stone of a cell.
 vec3 rock_in(ivec2 cell) {
@@ -113,6 +133,9 @@ vec3 step_aside(inout vec2 p, float half_size, out float near) {
 	return lean;
 }
 
+// The way shadows fall on the ground.
+vec2 shadow_way() { return -normalize(frame.sun.xz + vec2(1e-5, 0.0)); }
+
 uint claim(uint list, uint room) {
 	uint place = atomicAdd(counts.v[list], 1u);
 	return place < room ? place : 0xffffffffu;
@@ -132,8 +155,9 @@ void put(int list, uint at, mat4 rows) {
 // The sky that a ball of this radius, resting on the ground, takes from the points around it.
 // Darkenings multiply: their logarithms are added, so the order of the writes does not matter.
 void darken(vec2 p, float ground_radius, float height, float amount) {
-	vec2 at = p / frame.ao.z - frame.ao.xy;
-	float reach = ground_radius + max(height * 1.6, 0.006);
+	// Tight at the foot, and mostly on the side the sun does not reach.
+	vec2 at = (p + shadow_way() * ground_radius * 0.30) / frame.ao.z - frame.ao.xy;
+	float reach = ground_radius + max(height * 0.8, 0.004);
 	int texels = clamp(int(ceil(reach / frame.ao.z)), 1, SHADE_REACH);
 	ivec2 mid = ivec2(floor(at));
 	int side = int(frame.ao.w);
@@ -145,12 +169,46 @@ void darken(vec2 p, float ground_radius, float height, float amount) {
 			ivec2 texel = mid + ivec2(x, y);
 			float far = length((vec2(texel) + 0.5 - at) * frame.ao.z);
 			// Cosine-weighted share of the sky behind a ball: (R/D)^2 * (height of centre / D).
-			float gap = max(far - ground_radius * 0.75, 0.0);
+			float gap = max(far - ground_radius * 0.75, 0.0) * 2.0;
 			float up = height * 0.6;
-			float covered = 0.62 * up * up * up / pow(up * up + gap * gap, 1.5);
+			float covered = 0.31 * up * up * up / pow(up * up + gap * gap, 1.5);
 			covered *= amount * (1.0 - smoothstep(reach * 0.7, reach, far));
 			if (covered > 0.004) {
 				imageAtomicAdd(shade, texel, uint(-log(1.0 - covered) * SHADE_UNIT));
+			}
+		}
+	}
+}
+
+// The shadow of the sun on the ground, exact for an ellipsoid of radius r and height h whose middle
+// lies on it: another ellipse, r across and sqrt(r^2 + (h / tan(sun))^2) along the light. The map of
+// the engine has texels of 2 cm and a blur of several: anything under a hand's width is lost there.
+// Each texel also keeps who made its darkest shadow and from how far along the light, so that a
+// stone can tell the shadow of its neighbour from its own (sassi_piane.gdshader).
+void cast_sun(vec2 p, float r, float h, float amount, float who) {
+	vec2 way = shadow_way();
+	float fall = min(length(frame.sun.xz) / max(frame.sun.y, 0.05), 3.0);
+	float along = sqrt(r * r + h * h * fall * fall);
+	vec2 at = p / frame.ao.z - frame.ao.xy;
+	vec2 mid = at + way * along * 0.5 / frame.ao.z;
+	int texels = min(int(ceil((along * 0.5 + r) / frame.ao.z)) + 1, SUN_REACH);
+	int side = int(frame.ao.w);
+	ivec2 centre = ivec2(floor(mid));
+	if (any(lessThan(centre, ivec2(texels))) || any(greaterThanEqual(centre, ivec2(side - texels)))) {
+		return;
+	}
+	float edge = 1.2 * frame.ao.z / r;
+	for (int y = -texels; y <= texels; y++) {
+		for (int x = -texels; x <= texels; x++) {
+			ivec2 texel = centre + ivec2(x, y);
+			vec2 q = (vec2(texel) + 0.5 - at) * frame.ao.z;
+			float u = dot(q, way);
+			float v = dot(q, vec2(-way.y, way.x));
+			float far = length(vec2(u / (u > 0.0 ? along : r), v / r));
+			float dark = amount * (1.0 - smoothstep(1.0 - edge, 1.0 + edge, far));
+			if (dark > 0.02) {
+				uint back = uint(clamp(u / SUN_FAR, 0.0, 1.0) * 255.0);
+				imageAtomicMax(suns, texel, uint(dark * 255.0) << 16 | back << 8 | uint(who * 255.0));
 			}
 		}
 	}
@@ -165,12 +223,18 @@ void main() {
 	if (a.z >= kind.rest.w) {
 		return;
 	}
-	float size = push.kind >= TWIG ? mix(kind.grid.y, kind.grid.z, b.x) : broken(b.x, kind.grid);
+	float size = !stony(push.kind) && push.kind >= TWIG ? mix(kind.grid.y, kind.grid.z, b.x) : broken(b.x, kind.grid);
 
 	// When it is born. Small things as soon as they are `birth.y` pixels wide; large ones not all
 	// together: each has its own limit, so the ground fills up little by little.
 	float k = frame.eye.w;
-	float order = push.kind == ROCK ? 0.6 + 0.4 * b.y : mix(frame.birth.w, 1.0, b.y);
+	float order = push.kind == ROCK || push.kind == MOUND ? 0.6 + 0.4 * b.y : mix(frame.birth.w, 1.0, b.y);
+#ifdef STRAW
+	if (push.kind == STRAW || push.kind == STALK) {
+		// Two out of three are gone before their width falls under a pixel.
+		order = push.kind == STALK ? mix(0.5, 1.0, b.y) : mix(0.28, 1.0, b.y * b.y);
+	}
+#endif
 	float born = min(k * size / frame.birth.y, kind.look.w * order);
 	vec2 p = (vec2(cell) + 0.5 + (a.xy - 0.5) * (push.kind == ROCK ? 0.74 : 0.96)) * kind.grid.x;
 	if (!truth && length(p - frame.eye.xz) > born + 0.4) {
@@ -178,7 +242,7 @@ void main() {
 	}
 	vec3 lean = vec3(0.0);
 	float near = 0.0;
-	if (push.kind != ROCK) {
+	if (push.kind != ROCK && push.kind != MOUND) {
 		lean = step_aside(p, size * 0.5, near);
 	}
 	vec2 spot = on_map(p);
@@ -187,26 +251,29 @@ void main() {
 	}
 	vec4 mask = textureLod(mask_map, spot, 0.0);
 	vec4 litter = textureLod(litter_map, spot, 0.0);
-	if (mask.a * FREE_METRES < size * 0.55 || a.z >= density(push.kind, p, mask, litter, lean, near, kind.rest.w)) {
+	if (push.kind != MOUND && mask.a * FREE_METRES < size * (stands(push.kind) ? 0.25 : 0.55) || a.z >= density(push.kind, p, mask, litter, lean, near, kind.rest.w)) {
 		return;
 	}
+
+	size *= sized(push.kind, p);
 
 	// How it rests: a plane through the ground under its own width.
 	float arm = max(size * 0.5, 0.012);
 	float yaw = 6.2831853 * a.w;
 	vec2 along = vec2(cos(yaw), sin(yaw));
 	vec2 aside = vec2(-along.y, along.x);
-	float mid = ground(p);
-	float e = ground(p + along * arm);
-	float w = ground(p - along * arm);
-	float n = ground(p + aside * arm);
-	float s = ground(p - aside * arm);
+	float mid = floor_at(p);
+	float e = floor_at(p + along * arm);
+	float w = floor_at(p - along * arm);
+	float n = floor_at(p + aside * arm);
+	float s = floor_at(p - aside * arm);
 	float slope_a = (e - w) / (2.0 * arm);
 	float slope_b = (n - s) / (2.0 * arm);
 	// Stones follow the lowest side; what lies on top bridges the hollows.
-	float lie = push.kind <= CLOD ? min(mid, min((e + w) * 0.5, (n + s) * 0.5)) : max(mid, max((e + w) * 0.5, (n + s) * 0.5));
+	float lie = stony(push.kind) ? min(mid, min((e + w) * 0.5, (n + s) * 0.5)) : max(mid, max((e + w) * 0.5, (n + s) * 0.5));
+	lie += perch(push.kind, p, chance(cell, push.kind, 3).x);
 	vec2 tilt = (b.zw - 0.5) * 2.0 * kind.rest.y;
-	if (push.kind >= BARK && push.kind != CLOVER && push.kind != TWIG && lean.z > 0.0) {
+	if (!stony(push.kind) && !stands(push.kind) && push.kind != TWIG && lean.z > 0.0) {
 		// Leaning on the stone: the side towards it is raised.
 		vec2 up_way = -lean.xy * lean.z * 0.75;
 		tilt += vec2(dot(up_way, along), dot(up_way, aside));
@@ -216,12 +283,17 @@ void main() {
 	vec3 z_axis = vec3(aside.x, slope_b + tilt.y, aside.y);
 	vec3 y_axis = normalize(cross(z_axis, x_axis));
 	z_axis = cross(x_axis, y_axis);
-	if (push.kind == CLOVER) {
+	if (stands(push.kind)) {
 		y_axis = normalize(mix(y_axis, vec3(0.0, 1.0, 0.0), 0.6));
+	} else if (push.kind == MOUND) {
+		// Its vertices find the heap by themselves.
+		x_axis = vec3(1.0, 0.0, 0.0);
+		y_axis = vec3(0.0, 1.0, 0.0);
+		z_axis = vec3(0.0, 0.0, 1.0);
 	}
 	vec4 c = chance(cell, push.kind, 2);
 	float tall = mix(kind.rest.z, 1.0, c.x);
-	float narrow = push.kind >= TWIG ? 1.0 : mix(0.72, 1.0, c.y);
+	float narrow = push.kind == MOUND || !stony(push.kind) && push.kind >= TWIG ? 1.0 : mix(0.72, 1.0, c.y);
 
 	vec3 foot = vec3(p.x, lie, p.y);
 	float away = max(distance(foot, frame.eye.xyz), 0.05);
@@ -238,14 +310,20 @@ void main() {
 	float now = size * grown;
 	float pixels = k * now / away;
 	float radius = now * 0.62;
-	float high = now * tall * (push.kind <= CLOD ? 0.42 : push.kind == CLOVER ? 0.8 : 0.22);
+	float high = now * tall * (stony(push.kind) ? 0.42 : stands(push.kind) ? 0.9 : 0.22);
+	float stout = 1.0;
+#ifdef STRAW
+	if (push.kind == STRAW || push.kind == STALK) {
+		stout = 1.0 + 1.1 * smoothstep(THIN_FROM, THIN_FROM * 3.0, away);
+	}
+#endif
 	// Sunk after growing: a thing is buried in proportion to what is there of it.
-	foot.y = lie - kind.rest.x * mix(0.35, 1.0, c.z) * now * (push.kind <= CLOD ? tall : 1.0);
+	foot.y = lie - kind.rest.x * mix(0.35, 1.0, c.z) * now * (stony(push.kind) ? tall : 1.0);
 	if (push.kind == BARK || push.kind == TWIG) {
 		// On top of the leaves, not under them.
 		foot.y += grown * 0.014 * min(litter.r * 2.0, 1.0);
 	}
-	if (push.kind >= LEAF && push.kind != CLOVER) {
+	if (push.kind == LEAF || push.kind == LEAF_TOP) {
 		// Leaves on leaves: each on its own height, no two surfaces coincide.
 		foot.y += grown * (0.0015 + 0.010 * c.w * min(litter.r * 2.0, 1.0) + (push.kind == LEAF_TOP ? 0.007 : 0.0));
 	}
@@ -262,16 +340,16 @@ void main() {
 		}
 	}
 	mat4 rows = mat4(
-			vec4(x_axis.x * now, y_axis.x * now * tall, z_axis.x * now * narrow, foot.x),
-			vec4(x_axis.y * now, y_axis.y * now * tall, z_axis.y * now * narrow, foot.y),
-			vec4(x_axis.z * now, y_axis.z * now * tall, z_axis.z * now * narrow, foot.z),
+			vec4(x_axis.x * now, y_axis.x * now * tall, z_axis.x * now * narrow * stout, foot.x),
+			vec4(x_axis.y * now, y_axis.y * now * tall, z_axis.y * now * narrow * stout, foot.y),
+			vec4(x_axis.z * now, y_axis.z * now * tall, z_axis.z * now * narrow * stout, foot.z),
 			vec4(float(shape), 0.0, b.z, float(push.kind) + 0.99 * mask.r));
 
 	vec3 middle = foot + vec3(0.0, high * 0.5, 0.0);
 	// The shadow of something out of the frame may still fall in it: the ball is stretched
 	// along the light down to the ground, and judged for the shadow list on its own.
 	float casts = smoothstep(frame.state.w, frame.state.w * 2.0, pixels);
-	if (casts > 0.0 && push.kind != GRIT && push.kind != FINE) {
+	if (casts > 0.0 && now >= frame.more.y && push.kind != GRIT && push.kind != FINE && push.kind != MOUND) {
 		vec2 fall = -frame.sun.xz / max(frame.sun.y, 0.15) * high;
 		if (!outside(middle + vec3(fall.x, 0.0, fall.y) * 0.5, radius + length(fall) * 0.5)) {
 			uint at = claim(uint(family * 5 + 4), push.shadow_room);
@@ -294,6 +372,9 @@ void main() {
 	// Which mesh, and how far it has already bent into the next coarser one.
 	vec4 limits = frame.steps[family] / frame.sun.w;
 	int level = 0;
+	if (push.kind == MOUND) {
+		pixels *= 0.4; // a smooth back: few triangles are enough
+	}
 	while (level < 3 && pixels < limits[level]) {
 		level++;
 	}
@@ -305,10 +386,19 @@ void main() {
 		return;
 	}
 	put(level, at, rows);
-	if (frame.state.z > 0.0) {
+	if (frame.state.z > 0.0 && push.kind != MOUND) {
 		float seen = smoothstep(3.0, 9.0, pixels);
 		if (seen > 0.0) {
-			darken(p, now * (push.kind == TWIG || push.kind > LEAF_TOP && push.kind != CLOVER ? 0.10 : 0.48), max(high, 0.004), seen * (push.kind == CLOVER ? 0.35 : push.kind >= LEAF ? 0.55 : smoothstep(0.006, 0.045, now)));
+			bool thin = push.kind == TWIG || stands(push.kind) || push.kind > LEAF_TOP && !stony(push.kind);
+			darken(p, now * (thin ? 0.10 : 0.48), max(high, 0.004), seen * (stands(push.kind) ? 0.35 : !stony(push.kind) && push.kind >= LEAF ? 0.55 : smoothstep(0.006, 0.045, now)));
+			if (stony(push.kind) || push.kind == LEAF || push.kind == LEAF_TOP) {
+				float big = smoothstep(0.018, 0.035, now);
+				if (big > 0.0) {
+					// What stands over the ground: the height less the part that is buried.
+					float over = max(foot.y + now * tall * (stony(push.kind) ? 0.36 : 0.10) - lie, 0.0);
+					cast_sun(p, now * 0.42, over, seen * big, b.z);
+				}
+			}
 		}
 	}
 }

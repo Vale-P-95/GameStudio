@@ -2,6 +2,10 @@
 // Where things lie in the test scene: how full a cell of each kind is at a place.
 // Another land has its own file (gioco/regole_piane.glslinc).
 
+float floor_at(vec2 p) { return ground(p); }
+float perch(int kind, vec2 p, float luck) { return 0.0; }
+float sized(int kind, vec2 p) { return 1.0; }
+
 float rock_density(vec2 p, vec4 mask) {
 	float group = smoothstep(0.42, 0.8, wash(p * 0.45, 3));
 	// On a path only a few are left, too deep to be dug out; more along its border.

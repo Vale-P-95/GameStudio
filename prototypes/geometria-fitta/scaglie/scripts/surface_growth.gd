@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Grows real elements (scales, shingles, feathers) out of the surface of meshes near the camera,
 ## skinned ones too. One node for each kind of element and host texture; any number of hosts.
 ##
@@ -10,7 +11,8 @@
 ## [/codeblock]
 ##
 ## Every frame, on the card: the vertices of the hosts follow their bones, each root is judged, and
-## the elements to draw go in three indirect MultiMeshes. Main thread only; needs Forward+.
+## the elements to draw go in three indirect MultiMeshes. A host that is hidden draws none, one that is
+## freed is forgotten; hosts may come and go after `start`. Main thread only; needs Forward+.
 class_name SurfaceGrowth
 extends Node3D
 
@@ -31,7 +33,7 @@ const BARE := preload("res://shaders/bare.gdshader")
 const WORKERS := 64
 const COMMAND := 5
 const INSTANCE_BYTES := 80
-const VIEW_BYTES := 272
+const VIEW_BYTES := 288
 const MAP_FORMAT := Image.FORMAT_RGBA8
 
 ## Pixels covered by the length of an element where it starts to grow and where it is whole.
@@ -44,8 +46,9 @@ const MAP_FORMAT := Image.FORMAT_RGBA8
 @export var morph_width := 1.5
 ## Size felt by an element seen face on, over one on the outline (there relief shows most).
 @export_range(0.1, 1.0) var inner_share := 0.65
-## Instances that fit in the lists, finest first. What does not fit falls to the next list.
-@export var room := Vector3i(6000, 24000, 60000)
+## Most instances in the lists, finest first; a list never has more room than the hosts have elements.
+## What does not fit falls to the next list.
+@export var room := Vector3i(6000, 24000, 120000)
 ## Side of the map drawn for the host.
 @export var map_side := Vector2i(1024, 2048)
 ## NONE by default: on bodies and roofs the shadow of the host already hides that of its elements.
@@ -65,6 +68,7 @@ var _skin: Dictionary[StringName, Variant] = {}
 var _environment: WorldEnvironment
 var _depth: FarDepth
 var _nodes: Array[MultiMeshInstance3D] = []
+var _rooms := PackedInt32Array() # instances each list can hold
 var _rd: RenderingDevice
 var _skin_shader: RID
 var _skin_pipeline: RID
@@ -75,6 +79,8 @@ var _view: RID
 var _commands: Array[RID] = []
 var _command_start: Array[PackedByteArray] = []
 var _ready_on_card := false
+var _started := false
+var _stale := false # hosts came or went: the lists are to be made again
 
 
 ## A mesh that grows elements, and its data on the card.
@@ -85,6 +91,7 @@ class Host:
 	var relief: ImageTexture
 	var plain_mesh: Mesh
 	var plain_material: Material
+	var place := Transform3D() # where it was drawn last
 	var bones := 0
 	## A closed body hides its own far side; a lone sheet (a roof seen from under the eaves) does not.
 	var closed := false
@@ -104,17 +111,10 @@ func setup(
 	_colour = colour
 	_skin = skin
 	shape = ElementShape.of(what)
-	var bounds := AABB(Vector3.ONE * -1e4, Vector3.ONE * 2e4)
 	for list in _lists():
-		var many := MultiMesh.new()
-		RenderingServer.multimesh_allocate_data(
-			many.get_rid(), _room_of(list), RenderingServer.MULTIMESH_TRANSFORM_3D, true, true, true
-		)
-		many.mesh = shape.meshes[list if list < ElementShape.LEVELS else shadow_level]
 		var node := MultiMeshInstance3D.new()
-		node.multimesh = many
 		node.material_override = _element_paint()
-		node.custom_aabb = bounds
+		node.custom_aabb = AABB(Vector3.ONE * -1e4, Vector3.ONE * 2e4)
 		if list == ElementShape.LEVELS:
 			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		elif shadows == Shadows.SEEN:
@@ -127,15 +127,31 @@ func setup(
 		_nodes.append(node)
 
 
+## New lists, as long as the elements of the hosts ask.
+func _make_lists() -> void:
+	_rooms.clear()
+	for list in _lists():
+		_rooms.append(_room_of(list))
+		var many := MultiMesh.new()
+		RenderingServer.multimesh_allocate_data(
+			many.get_rid(), _rooms[list], RenderingServer.MULTIMESH_TRANSFORM_3D, true, true, true
+		)
+		many.mesh = shape.meshes[list if list < ElementShape.LEVELS else shadow_level]
+		_nodes[list].multimesh = many
+
+
 ## The three meshes, then the shadows.
 func _lists() -> int:
 	return ElementShape.LEVELS + 1
 
 
 func _room_of(list: int) -> int:
-	if list < ElementShape.LEVELS:
-		return room[list]
-	return shadow_room if shadows == Shadows.APART else 1
+	var most := 0
+	for host in hosts:
+		most += host.seeds.count
+	if list == ElementShape.LEVELS:
+		return clampi(shadow_room, 1, maxi(most, 1)) if shadows == Shadows.APART else 1
+	return clampi(room[list], 1, maxi(most, 1))
 
 
 func _element_paint() -> ShaderMaterial:
@@ -149,6 +165,11 @@ func _element_paint() -> ShaderMaterial:
 		skin.set_shader_parameter(&"rings", spec.rings)
 		skin.set_shader_parameter(&"sink", spec.sink)
 		skin.set_shader_parameter(&"flex", spec.flex)
+		skin.set_shader_parameter(&"cover", spec.cover)
+		skin.set_shader_parameter(&"keel", Vector2(spec.keel, spec.keel_width))
+		skin.set_shader_parameter(&"grain", spec.detail)
+		skin.set_shader_parameter(&"gap_shade", spec.gap_shade)
+		skin.set_shader_parameter(&"tone", spec.tone)
 		for key in _skin:
 			skin.set_shader_parameter(key, _skin[key])
 		return skin
@@ -168,7 +189,9 @@ func add_painted_host(node: MeshInstance3D, cells: CellSeeds, closed := false, l
 	host.plain_mesh = node.mesh
 	host.closed = closed
 	host.seeds = cells if like == null else like.seeds
+	host.bones = node.skin.get_bind_count() if node.skin != null else 0
 	hosts.append(host)
+	_stale = _started
 	for one in _nodes:
 		var paint := one.material_override as ShaderMaterial
 		paint.set_shader_parameter(&"still", cells.still)
@@ -177,7 +200,7 @@ func add_painted_host(node: MeshInstance3D, cells: CellSeeds, closed := false, l
 
 
 ## Sows a host, or shares the seeds of `like` when it has the same mesh. The mesh and the material
-## of the node are replaced by ones with the relief of the elements. Before `start`. `wraps`: the
+## of the node are replaced by ones with the relief of the elements. `wraps`: the
 ## uv closes on itself across (a limb, a neck). `closed`: a body with no open edge in view, whose
 ## elements on the far side can be left out.
 func add_host(
@@ -187,6 +210,7 @@ func add_host(
 	var host := Host.new()
 	host.node = node
 	host.plain_mesh = node.mesh
+	host.plain_material = node.material_override
 	host.closed = closed
 	if like != null:
 		host.seeds = like.seeds
@@ -200,8 +224,24 @@ func add_host(
 		var paint := _paint(HOST)
 		paint.set_shader_parameter(&"relief", host.relief)
 		node.material_override = paint
+	host.bones = node.skin.get_bind_count() if node.skin != null else 0
 	hosts.append(host)
+	_stale = _started
 	return host
+
+
+## Takes the elements off a host, gives its mesh and material back and frees its data on the card.
+## A host whose node is freed leaves by itself.
+func remove_host(host: Host) -> void:
+	if host not in hosts:
+		return
+	hosts.erase(host)
+	_stale = _started
+	if is_instance_valid(host.node) and host.relief != null:
+		host.node.mesh = host.plain_mesh
+		host.node.material_override = host.plain_material
+	RenderingServer.call_on_render_thread(_release.bind(_rd, host.stores.duplicate()))
+	host.stores.clear()
 
 
 ## Builds everything on the card and starts working. `environment` keeps the depth of the frame
@@ -209,10 +249,9 @@ func add_host(
 func start(environment: WorldEnvironment = null) -> void:
 	if environment != null:
 		_environment = environment
-		if environment.compositor == null:
-			environment.compositor = Compositor.new()
-		_depth = FarDepth.new()
-		environment.compositor.compositor_effects += [_depth]
+		_depth = FarDepth.share(environment)
+	_started = true
+	_make_lists()
 	RenderingServer.call_on_render_thread(_build)
 	RenderingServer.frame_pre_draw.connect(_before_frame)
 
@@ -273,10 +312,8 @@ func show_levels(on: bool) -> void:
 func _exit_tree() -> void:
 	if RenderingServer.frame_pre_draw.is_connected(_before_frame):
 		RenderingServer.frame_pre_draw.disconnect(_before_frame)
-	if _environment != null and _environment.compositor != null:
-		var others := _environment.compositor.compositor_effects.duplicate()
-		others.erase(_depth)
-		_environment.compositor.compositor_effects = others
+	if _depth != null and is_instance_valid(_environment):
+		_depth.leave(_environment)
 	var rids: Array[RID] = []
 	for host in hosts:
 		# The sets leave with the buffers they hold.
@@ -374,29 +411,24 @@ func _build() -> void:
 	_select_pipeline = _rd.compute_pipeline_create(_select_shader)
 	_nearest = _rd.sampler_create(RDSamplerState.new())
 	_view = _rd.uniform_buffer_create(VIEW_BYTES)
+	_link()
+
+
+## The lists of now, the data of the hosts that are new, and what ties them together.
+func _link() -> void:
+	# The engine does not free the command buffer of a MultiMesh (4.7.2). With it go the old sets.
+	_release(_rd, _commands)
+	_commands.clear()
+	_command_start.clear()
 	var lists: Array[RID] = []
 	for node in _nodes:
-		lists.append(RenderingServer.multimesh_get_buffer_rd_rid(node.multimesh.get_rid()))
-		_commands.append(
-			RenderingServer.multimesh_get_command_buffer_rd_rid(node.multimesh.get_rid())
-		)
+		var many := node.multimesh.get_rid()
+		lists.append(RenderingServer.multimesh_get_buffer_rd_rid(many))
+		_commands.append(RenderingServer.multimesh_get_command_buffer_rd_rid(many))
 		_command_start.append(_rd.buffer_get_data(_commands[-1]))
 	for host in hosts:
-		var seeds := host.seeds
-		if host.node.skin != null:
-			host.bones = host.node.skin.get_bind_count()
-		var frame_bytes := (3 + host.bones * 3) * 16
-		host.stores = [
-			_rd.storage_buffer_create(seeds.vertices.size(), seeds.vertices),
-			_rd.storage_buffer_create(seeds.vertex_count * 32),
-			_rd.storage_buffer_create(seeds.indices.size(), seeds.indices),
-			_rd.storage_buffer_create(seeds.anchors.size(), seeds.anchors),
-			_rd.storage_buffer_create(frame_bytes),
-		]
-		host.skin_set = _rd.uniform_set_create(
-			[_buffer(0, host.stores[0]), _buffer(1, host.stores[1]), _buffer(2, host.stores[4])],
-			_skin_shader, 0
-		)
+		if host.stores.is_empty():
+			_store(host)
 		var all: Array[RDUniform] = []
 		for i in 5:
 			all.append(_buffer(i, host.stores[i]))
@@ -409,6 +441,21 @@ func _build() -> void:
 	_ready_on_card = true
 
 
+func _store(host: Host) -> void:
+	var seeds := host.seeds
+	host.stores = [
+		_rd.storage_buffer_create(seeds.vertices.size(), seeds.vertices),
+		_rd.storage_buffer_create(seeds.vertex_count * 32),
+		_rd.storage_buffer_create(seeds.indices.size(), seeds.indices),
+		_rd.storage_buffer_create(seeds.anchors.size(), seeds.anchors),
+		_rd.storage_buffer_create((3 + host.bones * 3) * 16),
+	]
+	host.skin_set = _rd.uniform_set_create(
+		[_buffer(0, host.stores[0]), _buffer(1, host.stores[1]), _buffer(2, host.stores[4])],
+		_skin_shader, 0
+	)
+
+
 func _buffer(binding: int, store: RID) -> RDUniform:
 	var uniform := RDUniform.new()
 	uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
@@ -418,6 +465,13 @@ func _buffer(binding: int, store: RID) -> RDUniform:
 
 
 func _before_frame() -> void:
+	for i in range(hosts.size() - 1, -1, -1):
+		if not is_instance_valid(hosts[i].node):
+			remove_host(hosts[i])
+	if _stale:
+		_stale = false
+		_make_lists()
+		RenderingServer.call_on_render_thread(_link)
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
@@ -427,11 +481,17 @@ func _before_frame() -> void:
 	var reach := (
 		size.y * get_viewport().scaling_3d_scale * absf(camera.get_camera_projection().y.y) * 0.5
 	)
+	var seen: Array[Host] = []
 	var frames: Array[PackedFloat32Array] = []
 	var drifts := PackedFloat32Array()
 	for host in hosts:
+		if not host.node.is_visible_in_tree():
+			host.last_bones.clear() # when it comes back nothing is known of the frame before
+			continue
 		var frame := PackedFloat32Array()
-		_append_rows(frame, host.node.global_transform)
+		# Where the engine draws it: between two steps of the physics, if it is interpolated.
+		host.place = host.node.get_global_transform_interpolated()
+		_append_rows(frame, host.place)
 		if host.bones > 0:
 			# The very matrices the engine will draw the host with.
 			var bones := host.node.get_skin_reference().get_skeleton()
@@ -440,13 +500,10 @@ func _before_frame() -> void:
 		drifts.append(_drift(host, frame))
 		host.last_bones = frame
 		frames.append(frame)
+		seen.append(host)
 	RenderingServer.call_on_render_thread(
 		_choose.bind(
-			camera.get_frustum(),
-			camera.get_global_transform_interpolated().origin,
-			reach,
-			frames,
-			drifts,
+			seen, camera.get_frustum(), camera.get_camera_transform().origin, reach, frames, drifts,
 			int(mode)
 		)
 	)
@@ -458,22 +515,29 @@ func _drift(host: Host, now: PackedFloat32Array) -> float:
 		return 1e3
 	if host.last_bones == now:
 		return 0.0
+	# The way of the bones, plus that of the whole host.
+	var most := 0.0
+	for b in range(12, now.size(), 12):
+		most = maxf(most, _way(host, now, b))
+	return most * host.place.basis.get_scale().x + _way(host, now, 0)
+
+
+## The longest way made by a corner of the box of the host with the matrix that starts at `b`.
+static func _way(host: Host, now: PackedFloat32Array, b: int) -> float:
 	var box := host.plain_mesh.get_aabb()
 	var most := 0.0
-	var start := 12 if host.bones > 0 else 0
-	for b in range(start, now.size(), 12):
-		for c in 8:
-			var p := box.get_endpoint(c)
-			var off := Vector3.ZERO
-			for r in 3:
-				var k := b + r * 4
-				off[r] = (
-					(now[k] - host.last_bones[k]) * p.x
-					+ (now[k + 1] - host.last_bones[k + 1]) * p.y
-					+ (now[k + 2] - host.last_bones[k + 2]) * p.z
-					+ now[k + 3] - host.last_bones[k + 3]
-				)
-			most = maxf(most, off.length())
+	for c in 8:
+		var p := box.get_endpoint(c)
+		var off := Vector3.ZERO
+		for r in 3:
+			var k := b + r * 4
+			off[r] = (
+				(now[k] - host.last_bones[k]) * p.x
+				+ (now[k + 1] - host.last_bones[k + 1]) * p.y
+				+ (now[k + 2] - host.last_bones[k + 2]) * p.z
+				+ now[k + 3] - host.last_bones[k + 3]
+			)
+		most = maxf(most, off.length())
 	return most
 
 
@@ -484,7 +548,7 @@ static func _append_rows(to: PackedFloat32Array, place: Transform3D) -> void:
 
 
 func _choose(
-	planes: Array[Plane], eye: Vector3, reach: float, frames: Array[PackedFloat32Array],
+	seen: Array[Host], planes: Array[Plane], eye: Vector3, reach: float, frames: Array[PackedFloat32Array],
 	drifts: PackedFloat32Array, how: int
 ) -> void:
 	if not _ready_on_card:
@@ -493,12 +557,14 @@ func _choose(
 	_rd.buffer_update(_view, 0, VIEW_BYTES, _view_bytes(planes, eye, reach, how, hides))
 	for level in _commands.size():
 		_rd.buffer_update(_commands[level], 0, _command_start[level].size(), _command_start[level])
-	for i in hosts.size():
+	for i in seen.size():
 		var data := frames[i].to_byte_array()
-		_rd.buffer_update(hosts[i].stores[4], 0, data.size(), data)
+		_rd.buffer_update(seen[i].stores[4], 0, data.size(), data)
+	if seen.is_empty():
+		return
 	var list := _rd.compute_list_begin()
 	_rd.compute_list_bind_compute_pipeline(list, _skin_pipeline)
-	for host in hosts:
+	for host in seen:
 		if host.bones == 0 and host.skinned_once:
 			continue
 		host.skinned_once = true
@@ -513,18 +579,18 @@ func _choose(
 	list = _rd.compute_list_begin()
 	_rd.compute_list_bind_compute_pipeline(list, _select_pipeline)
 	_rd.compute_list_bind_uniform_set(list, looks, 1)
-	for i in hosts.size():
-		var seeds := hosts[i].seeds
-		_rd.compute_list_bind_uniform_set(list, hosts[i].select_set, 0)
-		_push(list, hosts[i], 0, drifts[i])
+	for i in seen.size():
+		var seeds := seen[i].seeds
+		_rd.compute_list_bind_uniform_set(list, seen[i].select_set, 0)
+		_push(list, seen[i], 0, drifts[i])
 		_rd.compute_list_dispatch(list, ceili(float(seeds.count) / WORKERS), 1, 1)
 	_rd.compute_list_end()
 	# On its own: it reads the counts the others wrote.
 	list = _rd.compute_list_begin()
 	_rd.compute_list_bind_compute_pipeline(list, _select_pipeline)
 	_rd.compute_list_bind_uniform_set(list, looks, 1)
-	_rd.compute_list_bind_uniform_set(list, hosts[0].select_set, 0)
-	_push(list, hosts[0], 1, 0.0)
+	_rd.compute_list_bind_uniform_set(list, seen[0].select_set, 0)
+	_push(list, seen[0], 1, 0.0)
 	_rd.compute_list_dispatch(list, 1, 1, 1)
 	_rd.compute_list_end()
 
@@ -537,7 +603,8 @@ func _push(list: int, host: Host, close: int, drift: float) -> void:
 			[
 				seeds.uv_low.x, seeds.uv_low.y, seeds.uv_size.x, seeds.uv_size.y, drift,
 				1.0 if host.closed else 0.0,
-				0.0 if seeds is CellSeeds else -1.0, 1.0 if shadows == Shadows.APART else 0.0, 0.0, 0.0
+				0.0 if seeds is CellSeeds else -1.0, 1.0 if shadows == Shadows.APART else 0.0,
+				(seeds as CellSeeds).reach if seeds is CellSeeds else 0.0, 0.0
 			]
 		).to_byte_array()
 	)
@@ -548,9 +615,9 @@ func _view_bytes(
 	planes: Array[Plane], eye: Vector3, reach: float, how: int, hides: bool
 ) -> PackedByteArray:
 	var numbers := PackedFloat32Array()
-	for column in 4:
-		for row in 4:
-			numbers.append(_depth.view[column][row] if hides else 0.0)
+	_append_rows(numbers, _depth.view if hides else Transform3D())
+	var lens := _depth.lens if hides else Vector4.ZERO
+	numbers.append_array([lens.x, lens.y, lens.z, lens.w])
 	for plane in planes:
 		numbers.append_array([plane.normal.x, plane.normal.y, plane.normal.z, plane.d])
 	numbers.append_array([eye.x, eye.y, eye.z, reach])
@@ -562,11 +629,15 @@ func _view_bytes(
 	numbers.append_array([eye.distance_to(_depth.eye) if hides else 0.0, inner_share, 0.0, how])
 	var highest := spec.crown + spec.keel + spec.clearance + spec.rest_tilt()
 	if spec.kind == ElementSpec.Kind.CELL:
-		highest = maxf(spec.rise.x, spec.rise.y) + spec.rise.z
+		highest = maxf(spec.rise.x, spec.rise.y) + spec.rise.z + spec.keel
 	numbers.append_array([spec.clearance, spec.overlap, spec.flex, highest])
 	numbers.append_array([spec.stretch_limits.x, spec.stretch_limits.y, morph_width, spec.jitter.x])
+	numbers.append_array([_depth.turn.x if hides else 0.0, _depth.turn.y if hides else 1.0, 0.0, 0.0])
 	var data := numbers.to_byte_array()
-	data.append_array(PackedInt32Array([room.x, room.y, room.z, shadow_room]).to_byte_array())
+	var rooms := PackedInt32Array()
+	for list in _lists():
+		rooms.append(_rooms[list])
+	data.append_array(rooms.to_byte_array())
 	return data
 
 

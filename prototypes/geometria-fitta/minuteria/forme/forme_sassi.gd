@@ -4,8 +4,10 @@
 class_name FormeSassi
 extends RefCounted
 
-## Rows: 0-9 broken stones, 10-13 pebbles, 14-17 clods, 18-21 bark, 22-25 flakes of dry clay.
-const RIGHE := 26
+## Rows: 0-9 broken stones, 10-13 pebbles, 14-17 clods, 18-21 bark, 22-25 flakes of dry clay, 26 a flat
+## disc that the shader lays on a heap.
+const RIGHE := 27
+const DISCO := 26
 const PRIMO_CIOTTOLO := 10
 const PRIMA_ZOLLA := 14
 const PRIMA_CORTECCIA := 18
@@ -25,6 +27,8 @@ static func punto(row: int, _part: int, at: Vector2) -> Vector3:
 	if out > 1e-6:
 		var quarter := absf(at.y) / out * PI * 0.5
 		turn = atan2(sin(quarter) * signf(at.y), cos(quarter) * signf(at.x))
+	if row == DISCO:
+		return Vector3(cos(turn), 0.0, sin(turn)) * out * 0.5
 	if row >= PRIMA_SCAGLIA:
 		return _flake(row, out, turn)
 	if row >= PRIMA_CORTECCIA:

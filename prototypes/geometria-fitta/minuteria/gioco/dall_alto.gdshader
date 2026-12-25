@@ -9,6 +9,7 @@ render_mode unshaded, cull_disabled, blend_add, depth_draw_never, depth_test_dis
 uniform sampler2D ground_points : filter_nearest, repeat_disable; // r: height, one texel a vertex
 uniform vec3 points_window; // corner x, z, metres of a texel
 uniform float near = 0.55;
+uniform float counts = 1.0; // 0: this surface is not asked for
 uniform float leaves = 0.0; // 1: count everything that hangs higher than a metre, in red
 
 varying vec3 v_world;
@@ -29,6 +30,9 @@ float ground(vec2 p) {
 
 void vertex() {
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (counts < 0.5) {
+		VERTEX = vec3(0.0); // all in one point: nothing is drawn
+	}
 }
 
 void fragment() {

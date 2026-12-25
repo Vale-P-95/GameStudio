@@ -1,7 +1,8 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Shared by the passes of the small things: the frame, the kinds, the ground and what hides.
 
-const int KINDS = 10;
+const int KINDS = 13;
+const int FAMILIES = 5;
 struct Kind {
 	vec4 grid; // side of a cell (m), smallest and largest size (m), exponent of the sizes
 	vec4 look; // family of meshes, first shape, shapes, distance limit (m)
@@ -20,13 +21,16 @@ layout(set = 0, binding = 0, std140) uniform Frame {
 	vec4 land; // x and z of texel 0, metres of a texel, texels of a side
 	vec4 birth; // x: pixels at birth, y: pixels at which a lone small thing may start,
 			// z: part of the way it grows over, w: distance share where thinning starts
-	vec4 steps[4]; // for each family, pixels under which each coarser mesh is used
+	vec4 last_eye; // eye of the depth map; w: b of  depth = b / w - a
+	vec4 more; // x: a of the same, y: smallest thing with a true sun shadow (m)
+	vec4 steps[FAMILIES]; // for each family, pixels under which each coarser mesh is used
 	Kind kinds[KINDS];
 } frame;
 layout(set = 0, binding = 1) uniform sampler2D height_map;
 layout(set = 0, binding = 2) uniform sampler2D mask_map; // path, grass, canopy, free distance / 2 m
 layout(set = 0, binding = 3) uniform sampler2D litter_map; // leaves, grit, hollow, damp
 layout(set = 0, binding = 4) uniform sampler2D far_depth;
+layout(set = 0, binding = 7) uniform sampler2D near_tiles; // nearest depth of 32x32 pixels
 
 // Height of the drawn ground: the two triangles of each cell, not a bilinear patch.
 float ground(vec2 p) {
@@ -54,33 +58,68 @@ bool outside(vec3 middle, float radius) {
 	return false;
 }
 
-// True when the ball was wholly behind what the last frame drew.
-bool hidden(vec3 middle, float radius) {
+const float TILE = 32.0;
+// A step sideways moves the edge of the image more than its middle: 1 / cos of the widest angle.
+const float CORNER = 1.7;
+
+// Where a ball begins and ends along one axis of the screen, exactly: the two planes through the
+// eye that touch it. A point x of the axis is the plane (row_x - x row_w) p = 0; its distance from
+// the centre equals the radius for the two roots of a square equation.
+vec2 touches(vec3 row, float u, vec3 row_w, float w, float r) {
+	float a = w * w - r * r * dot(row_w, row_w);
+	float b = u * w - r * r * dot(row, row_w);
+	float c = u * u - r * r * dot(row, row);
+	float root = sqrt(max(b * b - a * c, 0.0));
+	return vec2(b - root, b + root) / a;
+}
+
+// True when the ball is wholly behind what the last frame drew, seen from where the eye is now.
+bool hidden(vec3 middle, float r) {
 	if (frame.depth_size.w == 0.0) {
 		return false;
 	}
-	vec4 clip = frame.last_view * vec4(middle, 1.0);
-	float reach = radius + frame.state.x;
-	if (clip.w < reach * 2.0 + 0.1) {
+	mat4 m = transpose(frame.last_view);
+	vec4 at = vec4(middle, 1.0);
+	float w = dot(m[3], at);
+	if (w - r < 0.1 + frame.state.x) {
 		return false;
 	}
-	// Nearest point of the ball: same formula, moved towards the eye.
-	vec3 front = middle + normalize(frame.eye.xyz - middle) * reach;
-	vec4 near_clip = frame.last_view * vec4(front, 1.0);
-	float nearest = near_clip.z / near_clip.w;
+	vec2 x = touches(m[0].xyz, dot(m[0], at), m[3].xyz, w, r);
+	vec2 y = touches(m[1].xyz, dot(m[1], at), m[3].xyz, w, r);
 	vec2 size = frame.depth_size.xy;
-	vec2 at = clip.xy / clip.w;
-	float wide = reach * frame.eye.w / (clip.w - reach) + 1.0;
-	vec2 low = (at * 0.5 + 0.5) * size - wide;
-	vec2 high = low + 2.0 * wide;
+	vec2 low = (vec2(x.x, y.x) * 0.5 + 0.5) * size - 1.0;
+	vec2 high = (vec2(x.y, y.y) * 0.5 + 0.5) * size + 1.0;
+	if (frame.state.x > 0.0) {
+		// The line from the new eye to the ball, seen by the old one, wanders from it by
+		// moved * (1 / s - 1 / w) at the depth s: the margin comes from the nearest thing it can meet. Wider than a tile: nobody knows, so it is drawn.
+		ivec2 a = ivec2(max((low - TILE) / TILE, vec2(0.0)));
+		ivec2 b = min(ivec2((high + TILE) / TILE), textureSize(near_tiles, 0) - 1);
+		if (any(greaterThan(b - a, ivec2(8)))) {
+			return false;
+		}
+		float nearest = 0.0;
+		for (int j = a.y; j <= b.y; j++) {
+			for (int i = a.x; i <= b.x; i++) {
+				nearest = max(nearest, texelFetch(near_tiles, ivec2(i, j), 0).r);
+			}
+		}
+		float margin = CORNER * frame.eye.w * frame.state.x
+				* max((nearest + frame.more.x) / frame.last_eye.w - 1.0 / (w + r), 0.0);
+		if (margin > TILE) {
+			return false;
+		}
+		low -= margin;
+		high += margin;
+	}
 	if (any(lessThan(low, vec2(0.0))) || any(greaterThan(high, size))) {
 		return false;
 	}
-	int level = clamp(int(ceil(log2(2.0 * wide))), 0, int(frame.depth_size.z) - 1);
+	vec2 wide = high - low;
+	int level = clamp(int(ceil(log2(max(wide.x, wide.y)))), 0, int(frame.depth_size.z) - 1);
 	ivec2 edge = (ivec2(size) + (1 << level) - 1) / (1 << level) - 1;
 	ivec2 a = min(ivec2(low) >> level, edge);
 	ivec2 b = min(ivec2(high) >> level, edge);
 	float farthest = min(min(texelFetch(far_depth, a, level).r, texelFetch(far_depth, b, level).r),
 			min(texelFetch(far_depth, ivec2(a.x, b.y), level).r, texelFetch(far_depth, ivec2(b.x, a.y), level).r));
-	return nearest < farthest;
+	return frame.last_eye.w / (w - r) - frame.more.x < farthest;
 }

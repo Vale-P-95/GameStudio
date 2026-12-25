@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 shader_type spatial;
 render_mode cull_disabled;
 // One element: bent on the skin beneath, leaning on the next row, rising out of the surface.

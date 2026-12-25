@@ -1,17 +1,20 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## Seeds read from a .celle file (see semina/): each element has the outline of a cell painted in the
 ## texture of the host, and the height of the skin under its rim. Same fields as AnchorSeeder.
 class_name CellSeeds
 extends AnchorSeeder
 
 const COLUMNS := 256
-const STILL_TEXELS := 2
+const STILL_TEXELS := 4
 const OUTLINE_TEXELS := 8
 
 ## Per element: uv of the middle, uv across and along (half sizes), height of the middle, 2 = its uv
-## is on the sheet of patches (else the grey tint of the host there). Two RGBAF texels.
+## is on the sheet of patches (else the grey tint of the host there); then the quadric of the skin under it. Four RGBAF texels.
 var still: ImageTexture
 ## 16 radii (0..2 half sizes) and 16 heights of the skin under them (-1..1 sizes). Eight RGBA8 texels.
 var outline: ImageTexture
+## Farthest point of an outline from its middle, over the length of the element.
+var reach := 1.4
 ## Bytes of the two textures.
 var texture_bytes := 0
 
@@ -31,6 +34,7 @@ static func read(path: String) -> CellSeeds:
 	one.vertex_count = int(head.vertices)
 	one.triangle_count = one.count
 	one.longest = head.longest
+	one.reach = head.get("reach", one.reach)
 	one.vertices = file.get_buffer(int(head.blobs[0]))
 	one.indices = file.get_buffer(int(head.blobs[1]))
 	one.anchors = file.get_buffer(int(head.blobs[2]))

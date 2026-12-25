@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // The light on an element is the same whether it stands as geometry or lies in the map of the host.
 
 uniform sampler2D host_colour : source_color, filter_linear_mipmap_anisotropic, repeat_enable;

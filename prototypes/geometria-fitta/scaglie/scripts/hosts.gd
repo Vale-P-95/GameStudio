@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 ## The two test hosts, made of formulas: a creature's tail with bones and a sagging roof slope.
 class_name Hosts
 extends RefCounted
