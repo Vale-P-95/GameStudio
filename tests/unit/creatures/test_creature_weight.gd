@@ -74,3 +74,23 @@ func _weight(on_four: bool) -> CreatureWeight:
 func _go(weight: CreatureWeight, yaw: float, pace: float) -> void:
 	var front := Vector3(sin(yaw), 0, cos(yaw))
 	weight.feel(front, front * pace, 1.0, DELTA)
+
+
+func test_a_long_back_pitches_less() -> void:
+	var most: Array[float] = []
+	for back: float in [0.5, 4.0]:
+		var skeleton := auto_free(Skeleton3D.new()) as Skeleton3D
+		var places := {
+			"hind_upper.L": Vector3(0, 1, 0),
+			"hind_lower.L": Vector3(0, 0.5, 0),
+			"hind_foot.L": Vector3.ZERO,
+			"front_upper.L": Vector3(0, 1, back),
+		}
+		for bone_name: String in places:
+			var bone := skeleton.add_bone(bone_name)
+			skeleton.set_bone_rest(bone, Transform3D(Basis.IDENTITY, places[bone_name]))
+		var weight := CreatureWeight.new()
+		weight.configure(skeleton, true)
+		most.append(weight._pitch_most)
+	assert_float(most[0]).is_equal_approx(0.2, 0.001)
+	assert_float(most[1]).is_equal_approx(0.025, 0.001)

@@ -8,7 +8,8 @@ extends Resource
 const PATH := "res://src/gameplay/creatures/creature_soles.tres"
 
 ## File name of the model -> name of the bone -> [points in the space of the bone, the same in the
-## space of the bone before it, how much each follows that one].
+## space of the bone before it, how much each follows that one, the same in the space of the toes,
+## how much each follows them].
 @export var models: Dictionary[String, Dictionary] = {}
 
 

@@ -7,9 +7,10 @@ extends SceneTree
 
 const MODELS := "res://assets/art/creatures/"
 const FEET: Array[String] = ["hind_foot", "hind_toe", "front_foot", "front_toe", "foot", "toe"]
+const SHINS: Array[String] = ["hind_lower", "front_lower", "shin"]
 ## Skin that follows other bones by more than the rest of this is no sole: an armpit, a belly.
-const WHOLE := 0.8
-## Nor is skin that follows the shin by more than this.
+const WHOLE := 0.9
+## Nor is skin that follows the shin by more than this, or more than any bone of the foot.
 const SHIN := 0.5
 ## Nor is skin farther from the ankle or the toes than this many heights of the ankle.
 const NEAR := 1.8
@@ -55,10 +56,16 @@ func _bake(model: Node) -> Dictionary:
 			_read(mesh, skeleton, ways, farthest)
 	var out := {}
 	for bone: String in farthest:
-		var sole := [PackedVector3Array(), PackedVector3Array(), PackedFloat32Array()]
+		var sole := [
+			PackedVector3Array(),
+			PackedVector3Array(),
+			PackedFloat32Array(),
+			PackedVector3Array(),
+			PackedFloat32Array(),
+		]
 		for best: Array in farthest[bone].values():
 			if best[1] not in sole[0]:
-				for i in 3:
+				for i in 5:
 					sole[i].append(best[i + 1])
 		out[bone] = sole
 	return out
@@ -99,17 +106,26 @@ func _read(
 			var before := skeleton.get_bone_name(skeleton.get_bone_parent(skeleton.find_bone(bone)))
 			var share := 1.0 - most if before in names else 1.0 - feet
 			if (
-				share > SHIN
+				share > minf(SHIN, most)
 				or _known(owners, weights, v * each, each, bone, before, labels) < WHOLE
 			):
 				continue
 			if not _is_near(skeleton, bone, places[v]):
 				continue
+			var after := bone.replace("foot", "toe")
+			var ahead := feet - most if after != bone and after in names else 0.0
 			var best: Dictionary = farthest.get_or_add(bone, {})
 			for w in ways.size():
 				var far := ways[w].dot(places[v])
 				if not best.has(w) or far > best[w][0]:
-					best[w] = [far, binds[bone] * places[v], binds[before] * places[v], share]
+					best[w] = [
+						far,
+						binds[bone] * places[v],
+						binds[before] * places[v],
+						share,
+						binds.get(after, binds[bone]) * places[v],
+						ahead,
+					]
 
 
 ## How much of a vertex follows `bone`, the one before it or a part of the same foot.
@@ -125,7 +141,7 @@ static func _known(
 	var sum := 0.0
 	for k in range(from, from + count):
 		var label := labels[owners[k]]
-		if label in [bone, before] or label.get_basename() in FEET:
+		if label in [bone, before] or label.get_basename() in FEET + SHINS:
 			sum += weights[k]
 	return sum
 

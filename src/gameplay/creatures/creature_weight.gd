@@ -22,6 +22,9 @@ const LEAN_MOST := 0.15
 const PITCH_ON_TWO := 0.3
 const PITCH_ON_FOUR := 0.13
 const PITCH_MOST := 0.2
+## On four legs the shoulders rise with the length of the back: by no more than this, in legs, or
+## the front feet would leave the ground.
+const SHOULDERS_RISE := 0.1
 ## The neck takes back this much of the trunk's lean: the eyes stay level.
 const EYES_LEVEL := 0.5
 ## Swings per second, for legs a metre long, and damping of each part. The head is the quickest
@@ -50,6 +53,8 @@ var _spine: Array[int] = []
 var _neck: Array[int] = []
 var _on_four := false
 var _size := 1.0
+## Farthest the trunk pitches: less on a long back.
+var _pitch_most := PITCH_MOST
 var _shown := 1.0
 var _yaw := INF
 var _speed := 0.0
@@ -65,6 +70,21 @@ func configure(skeleton: Skeleton3D, on_four: bool) -> void:
 			var bone := skeleton.find_bone(bone_name)
 			if bone >= 0:
 				part[1].append(bone)
+	_pitch_most = PITCH_MOST
+	if on_four:
+		_pitch_most = minf(PITCH_MOST, SHOULDERS_RISE / _length_of_back(skeleton))
+
+
+## From the hind legs to the front ones, in legs.
+static func _length_of_back(skeleton: Skeleton3D) -> float:
+	var places: Array[Vector3] = []
+	for bone_name: String in ["hind_upper.L", "hind_lower.L", "hind_foot.L", "front_upper.L"]:
+		var bone := skeleton.find_bone(bone_name)
+		if bone < 0:
+			return 1.0
+		places.append(skeleton.get_bone_global_rest(bone).origin)
+	var leg := places[0].distance_to(places[1]) + places[1].distance_to(places[2])
+	return maxf(places[0].distance_to(places[3]) / maxf(leg, 0.01), 0.1)
 
 
 ## Forgets the motion: after a jump of the body, or when nobody looked.
@@ -98,7 +118,7 @@ func feel(front: Vector3, velocity: Vector3, leg: float, delta: float) -> void:
 	bend = _follow(1, bend, bounded(turn * SPINE_AHEAD, SPINE_MOST) * wide * _shown, delta)
 	var curve := atan(speed * turn / GRAVITY) * LEAN
 	lean = _follow(2, lean, bounded(curve, LEAN_MOST) * _shown, delta)
-	pitch = _follow(3, pitch, bounded(atan(_gain / GRAVITY) * hold, PITCH_MOST), delta)
+	pitch = _follow(3, pitch, bounded(atan(_gain / GRAVITY) * hold, _pitch_most), delta)
 
 
 ## Bends the body along the curve. Before the feet are looked at: those in the air go with it.

@@ -34,6 +34,9 @@ const STEP_TIME_IN_GAIT := 0.15
 const STEP_LIFT := 0.14
 ## Legs per second at which a low foot is meant to slide: spins and skids are left alone.
 const SKID := 4.5
+## Legs per second at which a body goes too fast for a foot to stand: in one frame it would be
+## behind, and the knee would whip.
+const TOO_FAST := 11.0
 ## How fast a lifted foot forgets where it stood: a spring without overshoot, so that it
 ## leaves at the speed it had.
 const FORGET := 20.0
@@ -61,7 +64,11 @@ const RELIEF_KEPT := 0.2
 ## A leg resists from the first share of its length and never gets past the second: a straight
 ## knee snaps.
 const KNEE_RESISTS := 0.945
+## The same for a foot in the air, which owes nothing to the ground.
+const KNEE_RESISTS_FREE := 0.89
 const KNEE_STRAIGHT := 0.985
+## Past this the foot steps even if another one is in the air: it would hang over the ground.
+const KNEE_TORN := 1.08
 ## Hips over a standing leg: how far they let it reach, how much they sink at most (legs), how
 ## fast.
 const STANDS_AT := 0.965
@@ -284,7 +291,11 @@ func _sunk(skeleton: Skeleton3D, leg: Leg, frame: Transform3D, at: Vector3, grou
 		for i in sole[0].size():
 			var own: Vector3 = bones[part + 1] * (sole[0][i] as Vector3)
 			var before: Vector3 = bones[part] * (sole[1][i] as Vector3)
-			deep = maxf(deep, -land.distance_to(own.lerp(before, sole[2][i])))
+			var place := own.lerp(before, sole[2][i])
+			if sole[4][i] > 0.0:
+				# Skin between foot and toes rises with the toes that bend.
+				place += (bones[2] * (sole[3][i] as Vector3) - own) * float(sole[4][i])
+			deep = maxf(deep, -land.distance_to(place))
 	return deep if deep > -INF else 0.0
 
 
@@ -419,9 +430,14 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 	var leaving := _gait_time > GAIT_CATCHES_UP and _leaves(leg, sole, delta)
 	leg.last_sole = sole
 	var skids := not in_gait and pace > SKID
+	if weight != null and _velocity.length() > TOO_FAST * leg.length:
+		skids = true
 	var before := leg.offset
 	match leg.mode:
 		Mode.FREE:
+			if weight != null and leg.strain > KNEE_STRAIGHT:
+				# The leg cannot follow: the speed it left with would only hold the knee straight.
+				leg.drift = Vector3.ZERO
 			# Exact step of a critically damped spring.
 			var pull := leg.drift + leg.offset * FORGET
 			var fade := exp(-FORGET * delta)
@@ -444,11 +460,11 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 			elif in_gait:
 				if leaving and far > LEAVING_FAR:
 					leg.mode = Mode.FREE
-				elif far > HOLD_IN_GAIT * 1.5:
+				elif far > HOLD_IN_GAIT * 1.5 or _is_dragged(leg, far, KNEE_TORN):
 					_step(leg)
 				elif (far > HOLD_IN_GAIT or _is_dragged(leg, far)) and _may_step(leg):
 					_step(leg)
-			elif far > HOLD * 1.7:
+			elif far > HOLD * 1.7 or _is_dragged(leg, far, KNEE_TORN):
 				_step(leg)
 			elif (far > HOLD or _is_dragged(leg, far)) and _may_step(leg):
 				_step(leg)
@@ -470,8 +486,8 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 
 
 ## True for a standing foot that the leg no longer reaches: a step looks better than a slide.
-func _is_dragged(leg: Leg, far: float) -> bool:
-	return weight != null and leg.strain > KNEE_STRAIGHT and far > LEAVING_FAR
+func _is_dragged(leg: Leg, far: float, most := KNEE_STRAIGHT) -> bool:
+	return weight != null and leg.strain > most and far > LEAVING_FAR
 
 
 ## How high a stepping foot is, in legs, at each share of the step.
@@ -602,7 +618,8 @@ func _reach(skeleton: Skeleton3D, leg: Leg, goal: Vector3) -> void:
 	var c := skeleton.get_bone_global_pose(leg.foot)
 	if weight != null:
 		var length := a.origin.distance_to(b.origin) + b.origin.distance_to(c.origin)
-		goal = soften(a.origin, goal, length * KNEE_RESISTS, length * KNEE_STRAIGHT)
+		var from := lerpf(KNEE_RESISTS_FREE, KNEE_RESISTS, leg.press)
+		goal = soften(a.origin, goal, length * from, length * KNEE_STRAIGHT)
 	if goal.distance_squared_to(c.origin) < 1e-8:
 		return
 	var knee := bend(a.origin, b.origin, c.origin, goal)

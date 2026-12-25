@@ -142,3 +142,16 @@ func test_a_foot_the_leg_no_longer_reaches_steps_instead_of_sliding() -> void:
 	assert_bool(footing._is_dragged(leg, 0.01)).is_false()
 	leg.strain = 0.9
 	assert_bool(footing._is_dragged(leg, 0.1)).is_false()
+
+
+func test_a_foot_does_not_stand_when_the_body_goes_too_fast_for_its_leg() -> void:
+	var footing := auto_free(CreatureFooting.new()) as CreatureFooting
+	footing.weight = CreatureWeight.new()
+	footing.in_gait = true
+	var leg := CreatureFooting.Leg.new()
+	footing._velocity = Vector3(0, 0, CreatureFooting.TOO_FAST * leg.length * 1.1)
+	footing._walk(leg, Vector3.ZERO, 0.0, Transform3D.IDENTITY, DELTA)
+	assert_int(leg.mode).is_equal(CreatureFooting.Mode.FREE)
+	footing._velocity *= 0.5
+	footing._walk(leg, Vector3.ZERO, 0.0, Transform3D.IDENTITY, DELTA)
+	assert_int(leg.mode).is_equal(CreatureFooting.Mode.PLANTED)
