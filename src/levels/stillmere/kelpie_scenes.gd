@@ -89,10 +89,12 @@ static func footprints() -> Array:
 
 
 ## Brings the encounter into the land: the mud of the tongue and of the track that comes out of
-## the pool, both kept free of plants. Before the paint is finished and before the dressing.
+## the pool, both kept free of plants. It is the last to paint the ground, so it finishes the
+## paint. Before the dressing.
 static func settle(world: StillmereWorld, layer: int) -> void:
 	world.ground.paint_line(TONGUE, 1.4, 1.6, layer)
 	world.ground.paint_line(PRINTS, 0.8, 1.0, layer)
+	world.ground.finish_paint()
 	world.layout.data["trodden"] = world.layout.data.get("trodden", []) + footprints()
 	world.add_child(KelpieScenes.new())
 

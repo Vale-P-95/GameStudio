@@ -252,7 +252,6 @@ func _build_level_content() -> void:
 		+ WildManScenes.footprints()
 	)
 	KelpieScenes.settle(self, LAYER_BANK)
-	ground.finish_paint()
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
