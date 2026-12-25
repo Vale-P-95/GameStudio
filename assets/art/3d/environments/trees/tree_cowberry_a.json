@@ -1,0 +1,25 @@
+{
+ "name": "tree_cowberry_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2392,
+   "bytes": 125852
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 784,
+   "bytes": 42592
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 248,
+   "bytes": 15536
+  }
+ ],
+ "size_m": [
+  1.72,
+  1.28,
+  0.83
+ ]
+}

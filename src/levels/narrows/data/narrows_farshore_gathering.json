@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "points": [
+    {"id": "rush_pans_south", "item": "rush", "count": 2, "x": -57.4, "z": -3.6},
+    {"id": "rush_pans_north", "item": "rush", "count": 2, "x": -62.0, "z": -29.5},
+    {"id": "reed_stilts", "item": "reed", "count": 2, "x": -50.8, "z": -30.0},
+    {"id": "hemp_nets", "item": "hemp", "count": 2, "x": -61.0, "z": 3.0}
+  ]
+}

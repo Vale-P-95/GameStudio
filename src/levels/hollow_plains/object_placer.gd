@@ -18,12 +18,18 @@ const SHADOW_LEVEL := 2
 ## From MERGE_FROM metres on, kinds with their own small `cell` are drawn by cells this wide (m).
 const MERGE_FROM := 60.0
 const MERGE_CELL := 40.0
+## The sepia line of the kit has no width beyond this distance (land_line.gdshader, fade_out), so
+## a level that only shows further off need not be drawn a second time for it.
+const INK_GONE := 30.0
 
 var _kinds: Dictionary = {}
 var _meshes: Dictionary[String, Mesh] = {}
 var _shapes: Dictionary[String, Shape3D] = {}
 var _placed: Dictionary[String, int] = {}
 var _far: Dictionary[String, Dictionary] = {}
+var _shadow_meshes: Dictionary[String, Mesh] = {}
+var _bare_meshes: Dictionary[Mesh, Mesh] = {}
+var _bare_materials: Dictionary[Material, Material] = {}
 
 
 ## Reads the catalogue file; an empty dictionary when it is missing or not valid JSON.
@@ -139,6 +145,7 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 	multi.instance_count = items.size()
 	var instance := MultiMeshInstance3D.new()
 	instance.name = key
+	instance.set_meta("rule_id", kind)
 	instance.position = origin
 	instance.multimesh = multi
 	_set_visibility(instance, info)
@@ -160,6 +167,10 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 		if body != null:
 			_add_collider(body, kind, at)
 	if info.has("kit"):
+		# A layout object can end its group's shadow sooner (the small dressing of a far ledge).
+		if items[0].has("shadow_to"):
+			info = info.duplicate()
+			info["shadow_to"] = items[0]["shadow_to"]
 		_add_kit_levels(instance, spots, info)
 	_placed[kind] = placed(kind) + items.size()
 
@@ -176,6 +187,8 @@ func _add_kit_levels(
 	for level: int in [1, 2]:
 		var far := _kit_group(near, spots, info, level)
 		far.visibility_range_begin = float(steps[level - 1])
+		if info.get("lean", false):
+			_drop_hidden_ink(far, spots)
 		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
 		if level == 2 and _is_merged(info):
 			far.visibility_range_end = MERGE_FROM + MERGE_CELL
@@ -212,13 +225,79 @@ func _add_kit_shadow(
 ) -> void:
 	var shade := _kit_group(near, spots, info, SHADOW_LEVEL)
 	shade.name = "%s_shadow" % near.name
+	if info.get("lean", false):
+		shade.multimesh.mesh = _one_surface(String(info["kit"]), shade.multimesh.mesh)
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	shade.visibility_range_end = (
 		float(info["visible_to"]) if info.get("far_shadow", true) else near_end
 	)
 	if _is_merged(info):
 		shade.visibility_range_end = minf(shade.visibility_range_end, MERGE_FROM + MERGE_CELL)
+	shade.visibility_range_end = minf(shade.visibility_range_end, float(info.get("shadow_to", INF)))
 	add_child(shade)
+
+
+## Takes the ink off a far level when every piece of it is out of the reach of the line.
+func _drop_hidden_ink(far: MultiMeshInstance3D, spots: Array[Transform3D]) -> void:
+	var mesh := far.multimesh.mesh
+	if mesh == null:
+		return
+	var box := mesh.get_aabb()
+	var reach := maxf(box.position.length(), box.end.length())
+	var spread := 0.0
+	for at in spots:
+		spread = maxf(spread, at.origin.length() + reach * at.basis.get_scale().x)
+	if far.visibility_range_begin - spread >= INK_GONE:
+		far.multimesh.mesh = _bare(mesh)
+
+
+## A copy of `mesh` whose materials draw no sepia line.
+func _bare(mesh: Mesh) -> Mesh:
+	if _bare_meshes.has(mesh):
+		return _bare_meshes[mesh]
+	var bare := mesh.duplicate() as Mesh
+	var changed := false
+	for surface in bare.get_surface_count():
+		var material := bare.surface_get_material(surface)
+		if material == null or not material.next_pass is ShaderMaterial:
+			continue
+		var line := material.next_pass as ShaderMaterial
+		if line.shader == null or line.shader.resource_path != LandDressing.OUTLINE_SHADER:
+			continue
+		if not _bare_materials.has(material):
+			var copy := material.duplicate() as Material
+			copy.next_pass = null
+			_bare_materials[material] = copy
+		bare.surface_set_material(surface, _bare_materials[material])
+		changed = true
+	_bare_meshes[mesh] = bare if changed else mesh
+	return _bare_meshes[mesh]
+
+
+## The same triangles as `mesh` in a single surface, for a mesh that only casts shadows: a
+## piece with several materials is otherwise drawn once per material in every cascade of the sun.
+## A mesh with see-through or two-sided surfaces is left as it is.
+func _one_surface(kit: String, mesh: Mesh) -> Mesh:
+	if _shadow_meshes.has(kit):
+		return _shadow_meshes[kit]
+	_shadow_meshes[kit] = mesh
+	if mesh == null or mesh.get_surface_count() < 2:
+		return mesh
+	var tool := SurfaceTool.new()
+	for surface in mesh.get_surface_count():
+		var plain := mesh.surface_get_material(surface) as BaseMaterial3D
+		if plain != null and not _is_solid(plain):
+			return mesh
+		tool.append_from(mesh, surface, Transform3D.IDENTITY)
+	_shadow_meshes[kit] = tool.commit()
+	return _shadow_meshes[kit]
+
+
+func _is_solid(material: BaseMaterial3D) -> bool:
+	return (
+		material.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED
+		and material.cull_mode == BaseMaterial3D.CULL_BACK
+	)
 
 
 ## True for a kind that wide cells draw from far away.

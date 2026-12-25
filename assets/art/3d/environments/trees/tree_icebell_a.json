@@ -1,0 +1,25 @@
+{
+ "name": "tree_icebell_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2272,
+   "bytes": 83284
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 660,
+   "bytes": 29764
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 166,
+   "bytes": 8956
+  }
+ ],
+ "size_m": [
+  0.81,
+  0.65,
+  0.87
+ ]
+}

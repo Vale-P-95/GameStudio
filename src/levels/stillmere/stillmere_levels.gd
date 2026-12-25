@@ -6,6 +6,15 @@ extends RefCounted
 ## Village goods: the ground around them is trodden bare, so the tall grass does not hide them.
 ## The value is the length of the bare strip, along the width of the piece.
 const YARDS: Dictionary[String, float] = {
+	"marsh_wattle": 4.0,
+	"marsh_stone_cairn": 1.8,
+	"marsh_tether_stump": 1.8,
+	"marsh_marker_stakes": 2.2,
+	"marsh_post_notched": 1.4,
+	"marsh_old_posts": 2.6,
+	"marsh_peat_hut": 6.5,
+	"marsh_round_hut": 4.5,
+	"marsh_peat_stack": 2.0,
 	"marsh_eel_rack": 1.6,
 	"marsh_fish_stall": 1.8,
 	"marsh_cook_pot": 0.8,
@@ -22,6 +31,11 @@ const YARDS: Dictionary[String, float] = {
 	"marsh_cloak_stand": 0.4,
 	"marsh_drying_line": 2.6,
 	"marsh_rugs": 1.6,
+	"marsh_shop_fish": 5.0,
+	"marsh_shop_weaver": 5.0,
+	"marsh_shop_boatyard": 5.5,
+	"marsh_shop_candles": 5.0,
+	"marsh_corner_reedshelter": 4.5,
 }
 const DIR := "res://assets/art/3d/environments/stillmere/"
 ## The alders of the kit give way to those of the marsh (TreeLibrary).
@@ -32,6 +46,24 @@ const ALDER := {
 	"lod_ends": [32.0, 90.0],
 	"visible_to": 560.0,
 }
+## Goods whose kit has no collision mesh: a box as large as the model stops Wren.
+const BOXED: Array[String] = ["marsh_backpack", "marsh_pantry"]
+## Flat or leafy pieces Wren walks over, whatever the data ask.
+const WALKED_OVER: Array[String] = [
+	"marsh_loosestrife",
+	"marsh_rugs",
+	"marsh_moss_mound",
+	"marsh_kit_mudshoes",
+	"marsh_fever_reeds_a",
+	"marsh_fever_reeds_b",
+	"marsh_tuft_cattail",
+	"marsh_tuft_cottongrass",
+	"marsh_tuft_iris",
+	"marsh_tuft_marigold",
+]
+## Solid stem of those alders at scale 1, in metres.
+const ALDER_TRUNK_RADIUS := 0.4
+const ALDER_TRUNK_HEIGHT := 4.0
 ## Distance in metres at which each level of detail takes over.
 const LOD_RANGES: Array[float] = [0.0, 45.0, 120.0]
 ## Metres around a module, and around a house or a tower, where no plant grows.
@@ -39,6 +71,10 @@ const CLEAR_MODULE := 3.0
 const CLEAR_HOUSE := 6.0
 ## The low walls of the shrine are mossy: rocks and ferns grow right against them (concept 03).
 const CLEAR_WALL: Dictionary[String, float] = {
+	"marsh_peat_hut": 7.0,
+	"marsh_round_hut": 5.0,
+	"marsh_peat_stack": 2.6,
+	"marsh_bell_tower": 5.0,
 	"marsh_eel_rack": 3.0,
 	"marsh_fish_stall": 4.0,
 	"marsh_cook_pot": 3.4,
@@ -88,9 +124,32 @@ const CLEAR_WALL: Dictionary[String, float] = {
 	"marsh_reed_mat": 2.2,
 	"marsh_wattle": 1.6,
 	"marsh_path_litter": 2.0,
+	"marsh_shop_fish": 6.0,
+	"marsh_shop_weaver": 6.0,
+	"marsh_shop_boatyard": 6.5,
+	"marsh_shop_candles": 6.0,
+	"marsh_corner_understilt": 8.0,
+	"marsh_corner_shrine": 6.0,
+	"marsh_corner_reedshelter": 6.0,
+	"marsh_kit_spears": 2.0,
+	"marsh_kit_peat": 2.0,
+	"marsh_kit_reedcut": 1.6,
+	"marsh_kit_netmend": 1.6,
+	"marsh_kit_lantern": 1.2,
+	"marsh_kit_mooring": 1.2,
+	"marsh_kit_mudshoes": 1.2,
+	"marsh_mod_peatwall": 1.6,
+	"marsh_mod_wovenfence": 1.6,
+	"marsh_mod_reedfence": 1.6,
+	"marsh_mod_wattlewall": 1.8,
+	"marsh_mod_stonebase": 2.0,
 }
 ## Distance where the small scenery pieces stop being drawn; the ones left out read from afar.
 const SEEN_UNTIL: Dictionary[String, float] = {
+	"marsh_peat_hut": 320,
+	"marsh_round_hut": 300,
+	"marsh_peat_stack": 160,
+	"marsh_bell_tower": 700,
 	"marsh_eel_rack": 140,
 	"marsh_fish_stall": 200,
 	"marsh_cook_pot": 130,
@@ -131,6 +190,36 @@ const SEEN_UNTIL: Dictionary[String, float] = {
 	"marsh_old_posts": 190,
 	"marsh_hull_ribs": 220,
 	"marsh_sluice": 220,
+	"marsh_shop_fish": 300,
+	"marsh_shop_weaver": 300,
+	"marsh_shop_boatyard": 300,
+	"marsh_shop_candles": 300,
+	"marsh_corner_understilt": 300,
+	"marsh_corner_shrine": 280,
+	"marsh_corner_reedshelter": 220,
+	"marsh_kit_spears": 110,
+	"marsh_kit_peat": 110,
+	"marsh_kit_reedcut": 80,
+	"marsh_kit_netmend": 80,
+	"marsh_kit_lantern": 90,
+	"marsh_kit_mooring": 70,
+	"marsh_kit_mudshoes": 55,
+	"marsh_tuft_cattail": 110,
+	"marsh_tuft_iris": 90,
+	"marsh_tuft_marigold": 70,
+	"marsh_tuft_cottongrass": 90,
+	"marsh_moss_mound": 80,
+	"marsh_fungus_stump": 100,
+	"marsh_dead_snag2": 220,
+	"marsh_fallen_log2": 120,
+	"marsh_mod_frame": 160,
+	"marsh_mod_plankwall": 140,
+	"marsh_mod_wattlewall": 140,
+	"marsh_mod_reedfence": 140,
+	"marsh_mod_wovenfence": 120,
+	"marsh_mod_peatwall": 120,
+	"marsh_mod_stonebase": 120,
+	"marsh_mod_ropedeck": 140,
 }
 ## Length in metres of the modules people walk on, laid along their local Z.
 const DECKS: Dictionary[String, float] = {
@@ -324,7 +413,11 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			leaf.rotation_degrees.y = float(door["yaw"])
 			leaf.scale = scale
 			body.add_child(leaf)
-	var solid := _instance(piece, "_collision") if bool(entry["solid"]) else null
+	var stops: bool = bool(entry["solid"]) and not WALKED_OVER.has(piece)
+	if stops and BOXED.has(piece):
+		_add_box(body)
+		stops = false
+	var solid := _instance(piece, "_collision") if stops else null
 	if solid != null:
 		# The "-colonly" suffix makes the importer turn the mesh into a ready collision shape.
 		for node in solid.find_children("*", "CollisionShape3D", true, false):
@@ -346,6 +439,23 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 	return body
 
 
+## One box around the meshes already under `body`.
+static func _add_box(body: StaticBody3D) -> void:
+	var around := AABB()
+	for node in body.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		var part := _local_to(mesh, body) * mesh.mesh.get_aabb()
+		around = part if around.size == Vector3.ZERO else around.merge(part)
+	if around.size == Vector3.ZERO:
+		return
+	var box := BoxShape3D.new()
+	box.size = around.size
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	shape.position = around.get_center()
+	body.add_child(shape)
+
+
 ## An alder of the marsh in place of the round crown of the kit, picked by where it stands.
 static func _build_alder(entry: Dictionary) -> Node3D:
 	var foot := Vector3(float(entry["x"]), float(entry["y"]), float(entry["z"]))
@@ -356,7 +466,24 @@ static func _build_alder(entry: Dictionary) -> Node3D:
 	spec["scale"] = grow
 	var tree := TreeLibrary.build(spec, Transform3D(turn, foot), variant)
 	tree.name = ALDER_PIECE
+	if bool(entry.get("solid", false)):
+		tree.add_child(_alder_trunk())
 	return tree
+
+
+## Solid stem of a hand-placed alder, in the tree's own frame: the tree carries the scale.
+static func _alder_trunk() -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = "Trunk"
+	body.collision_layer = StillmereWorld.LAYER_WORLD
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = ALDER_TRUNK_RADIUS
+	cylinder.height = ALDER_TRUNK_HEIGHT
+	var shape := CollisionShape3D.new()
+	shape.shape = cylinder
+	shape.position = Vector3.UP * ALDER_TRUNK_HEIGHT * 0.5
+	body.add_child(shape)
+	return body
 
 
 static func _instance(piece: String, suffix: String) -> Node3D:

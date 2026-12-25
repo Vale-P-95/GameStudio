@@ -21,7 +21,7 @@ const ROCK_UV_SCALE := 0.022
 const GROUND_NORMAL_DEPTH := 0.8
 const TINTS: Dictionary[int, Color] = {
 	0: Color(0.80, 0.90, 1.10),
-	LAYER_ROCK: Color(0.98, 0.95, 0.98),
+	LAYER_ROCK: Color(0.55, 0.68, 1.0),
 	LAYER_TROD: Color(0.86, 0.94, 1.14),
 	LAYER_ICE: Color(0.72, 0.88, 1.12)
 }
@@ -29,11 +29,12 @@ const TINTS: Dictionary[int, Color] = {
 const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
 const SNOW_ALBEDO := "res://assets/art/environments/terrain/terrain_snow_albedo.png"
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.20, 1.42, 0.98),
+	"rock_tint": Vector3(0.40, 0.52, 0.95),
+	"rock_metres": 6.0,
 	"shadow_tint": Color(0.46, 0.52, 0.72),
 	"mid_tint": Color(0.94, 0.93, 0.92),
 	"light_tint": Vector3(1.24, 1.18, 1.08),
-	"moss_gain": 0.10,
+	"moss_gain": 0.0,
 	"moss_metres": 5.0,
 	"moss_light": Color("#DCEBF3"),
 	"moss_deep": Color("#9DBFD8"),
@@ -70,7 +71,11 @@ const SHORE_SOUND_REACH := 42.0
 ## Water deeper than this is too cold to swim in: after a moment she is back on the ice (m, s).
 const COLD_DEPTH := 0.9
 const COLD_SECONDS := 1.4
+## The loose plates of ice are no place to give her back to: there may be no way off them. Their
+## colliders carry this in the name.
+const LOOSE_ICE := "floe_ice_plate"
 
+var ground_memory: GroundMemory
 var objects: ObjectPlacer
 var _last_dry := Vector3.INF
 var _cold_time := 0.0
@@ -187,6 +192,8 @@ func _build_level_content() -> void:
 	add_child(walls)
 	var look := ROCK_LOOK.duplicate()
 	look["moss_albedo"] = load(SNOW_ALBEDO)
+	look["rock_albedo"] = load(KitLibrary.FLOE_ROCK % "albedo")
+	look["rock_normal"] = load(KitLibrary.FLOE_ROCK % "normal")
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), look)
 	_build_decks()
 	var tracks := SnowTracks.new()
@@ -197,6 +204,14 @@ func _build_level_content() -> void:
 	aurora.name = "Aurora"
 	add_child(aurora)
 	_add_sounds()
+	_add_camps()
+
+
+func _add_camps() -> void:
+	var camps := FloeCamps.new()
+	camps.name = "Camps"
+	camps.setup(height_at)
+	add_child(camps)
 
 
 func _furnished_houses() -> Array[Node3D]:
@@ -243,15 +258,39 @@ func _add_sounds() -> void:
 		add_child(spot)
 
 
+## At high quality the ground is painted once around the camera and read back (GroundMemory):
+## the same picture for less work at every pixel, which the camp seen from the bluff needs.
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	# The first call comes before the terrain is built: wait for the end of _ready.
+	_remember_ground.call_deferred(high)
+
+
+func _remember_ground(high: bool) -> void:
+	if not high:
+		if ground_memory != null:
+			ground_memory.forget()
+		return
+	if ground_memory == null:
+		ground_memory = GroundMemory.new()
+		ground_memory.name = "GroundMemory"
+		# After a jump of the camera the whole memory is painted again: a few tiles a frame
+		# take longer but keep every frame in time, and meanwhile the ground draws itself.
+		ground_memory.tiles_per_frame = 4
+		add_child(ground_memory)
+	ground_memory.keep(terrain)
+
+
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if player == null or terrain == null:
 		return
 	var at := player.global_position
-	if at.y > layout.water_level() - COLD_DEPTH:
+	if is_indoors() or at.y > layout.water_level() - COLD_DEPTH:
 		_cold_time = 0.0
-		if at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
-			_last_dry = at
+		if not is_indoors() and at.y > layout.water_level() + 0.3 and player.call("is_on_floor"):
+			if not _on_loose_ice(at):
+				_last_dry = at
 		return
 	# The edge of the ice is too high to climb from the water, and the sea is deadly cold.
 	_cold_time += delta
@@ -259,3 +298,12 @@ func _physics_process(delta: float) -> void:
 		_cold_time = 0.0
 		player.global_position = _last_dry
 		player.set("velocity", Vector3.ZERO)
+
+
+## True if the ground under `at` is one of the loose plates.
+func _on_loose_ice(at: Vector3) -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(
+		at + Vector3.UP * 0.5, at + Vector3.DOWN * 0.5, LAYER_WORLD
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return not hit.is_empty() and String((hit["collider"] as Node).name).begins_with(LOOSE_ICE)

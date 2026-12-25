@@ -16,7 +16,7 @@ dest_files=["res://.godot/imported/srf_fibre_normal.webp-0be313ba84f8320eb4555e8
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

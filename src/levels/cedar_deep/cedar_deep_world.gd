@@ -208,6 +208,7 @@ func _build_level_content() -> void:
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	VillageLights.build(objects, layout.data, height_at)
+	_build_machines()
 	_build_river()
 	_build_springs()
 	var walls := GorgeWalls.new()
@@ -228,6 +229,15 @@ func _build_level_content() -> void:
 	var camp := layout.poi_position("C06a") + Vector3.UP * 3.0
 	_add_spot(self, "CuttersVillage", load(AUDIO_DIR + CUTTERS_BED), camp, 55.0)
 	_build_squonk_glen()
+
+
+## The great machines of the forest, where the layout places them.
+func _build_machines() -> void:
+	for spot: Dictionary in layout.data.get("machines", []):
+		var machine := Machine.create(spot["kind"], spot["key"])
+		machine.position = Vector3(spot["x"], spot["y"], spot["z"])
+		machine.rotation.y = deg_to_rad(spot["yaw"])
+		add_child(machine)
 
 
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden

@@ -11,6 +11,7 @@ const VIEWS := {
 	"erbolaria": [Vector3(-186, 7.5, 490), Vector3(-193, 0.5, 467), 62.0, "cedar_morning"],
 	"erbolaria_terra": [Vector3(-183, 4.0, 483), Vector3(-193, 1.0, 466), 60.0, "cedar_morning"],
 	"sorgente": [Vector3(-182, 2.6, 472), Vector3(-191, 0.4, 464), 65.0, "cedar_noon"],
+	"piattaforma": [Vector3(-190, 4.0, 436), Vector3(-196, 3.8, 420), 62.0, "cedar_morning"],
 	"nuclei_alto": [Vector3(-168, 48, 494), Vector3(-204, 0, 446), 58.0, "11.0"],
 }
 
@@ -54,6 +55,11 @@ func _ready() -> void:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		var image := get_viewport().get_texture().get_image()
+		var counts := [
+			RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME,
+			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
+		].map(func(info: int) -> int: return RenderingServer.get_rendering_info(info))
+		print("cost ", view_name, " draws ", counts[0], " primitives ", counts[1])
 		image.save_jpg(out_dir.path_join(view_name + ".jpg"), 0.9)
 		print("shot ", view_name)
 	# The teardown of the level takes minutes on a software renderer: leave at once.

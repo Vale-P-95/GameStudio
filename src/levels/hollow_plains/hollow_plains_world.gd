@@ -149,6 +149,9 @@ func _build_level_content() -> void:
 		objects.add_child(brook)
 		_add_brook_sound(course["pts"])
 	RottenBoard.build(objects, layout.data.get("rotten_boards", []), LAYER_PLAYER_BODY)
+	_build_machines()
+	for pool: Dictionary in layout.data.get("pools", []):
+		_add_pool(pool)
 	_add_land_bed()
 	VillageLights.build(objects, layout.data, height_at)
 	VillageLife.build(objects, PEOPLE_PATH, height_at)
@@ -157,10 +160,44 @@ func _build_level_content() -> void:
 		_build_creature_boxes()
 
 
+## Still water in a stone basin: a flat rectangle at its own height, in its own colours.
+func _add_pool(pool: Dictionary) -> void:
+	var from := Vector2(float(pool["x0"]), float(pool["z0"]))
+	var to := Vector2(float(pool["x1"]), float(pool["z1"]))
+	var plane := PlaneMesh.new()
+	plane.size = to - from
+	var material := StorybookAtmosphere.make_water_material("lake")
+	material.set_shader_parameter("deep_color", Color(String(pool["deep"])))
+	material.set_shader_parameter("shallow_color", Color(String(pool["shallow"])))
+	var water := MeshInstance3D.new()
+	water.name = "Pool"
+	water.mesh = plane
+	water.material_override = material
+	var middle := (from + to) * 0.5
+	water.position = Vector3(middle.x, float(pool["y"]), middle.y)
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	objects.add_child(water)
+
+
 ## The domovoj waits by the loom of the empty house (S-PP2).
 func _add_house_spirit() -> void:
 	var at := Vector3(DOMOVOJ_SPOT.x, height_at(DOMOVOJ_SPOT.x, DOMOVOJ_SPOT.y), DOMOVOJ_SPOT.y)
 	add_child(LittleDweller.create("domovoj", at, -45.0))
+
+
+## The great machines of the plains (the sail wagon), where the zone files place them. "to" is
+## where a wagon rolls to, as an [x, z] offset on the ground.
+func _build_machines() -> void:
+	for spot: Dictionary in layout.data.get("machines", []):
+		var machine := Machine.create(spot["kind"], spot["key"])
+		var x := float(spot["x"])
+		var z := float(spot["z"])
+		var to: Array = spot.get("to", [0.0, 0.0])
+		var rise := height_at(x + float(to[0]), z + float(to[1])) - height_at(x, z)
+		machine.position = Vector3(x, height_at(x, z), z)
+		machine.rotation.y = deg_to_rad(float(spot["yaw"]))
+		machine.destination = Vector3(float(to[0]), rise, float(to[1]))
+		add_child(machine)
 
 
 ## The wind over the dry grass, with crows far away: the plains have no theme yet.
@@ -178,6 +215,27 @@ func _add_land_bed() -> void:
 		spot.max_distance = float(village["r"]) * 1.5
 		spot.position = Vector3(centre[0], height_at.call(centre[0], centre[1]) + 2.0, centre[1])
 		add_child(spot)
+	_add_orchard_sound(layout.data["objects"])
+
+
+## The abandoned orchard: heard from the middle of its fruit trees.
+func _add_orchard_sound(pieces: Array) -> void:
+	var sum := Vector2.ZERO
+	var trees := 0
+	for piece: Dictionary in pieces:
+		if piece["k"] == "orchard_tree":
+			sum += Vector2(float(piece["x"]), float(piece["z"]))
+			trees += 1
+	if trees == 0:
+		return
+	var at := sum / trees
+	var spot := LandSpot.new()
+	spot.name = "Orchard"
+	spot.stream = load("res://audio/ambience/amb_orchard_village_01.ogg")
+	spot.unit_size = 7.0
+	spot.max_distance = 40.0
+	spot.position = Vector3(at.x, height_at(at.x, at.y) + 2.0, at.y)
+	add_child(spot)
 
 
 ## The hill brook trickles at three points along its course.

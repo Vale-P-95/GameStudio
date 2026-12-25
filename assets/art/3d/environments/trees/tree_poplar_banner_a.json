@@ -1,0 +1,25 @@
+{
+ "name": "tree_poplar_banner_a",
+ "lods": [
+  {
+   "bark_tris": 3364,
+   "leaf_tris": 7150,
+   "bytes": 546116
+  },
+  {
+   "bark_tris": 752,
+   "leaf_tris": 3540,
+   "bytes": 263852
+  },
+  {
+   "bark_tris": 214,
+   "leaf_tris": 562,
+   "bytes": 59136
+  }
+ ],
+ "size_m": [
+  11.0,
+  3.22,
+  10.39
+ ]
+}

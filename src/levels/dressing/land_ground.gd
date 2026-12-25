@@ -233,8 +233,13 @@ func paint_area(points: Array, layer: int) -> void:
 		box = box.expand(point)
 	for x in range(ceili(box.position.x), floori(box.end.x) + 1):
 		for z in range(ceili(box.position.y), floori(box.end.y) + 1):
-			if Geometry2D.is_point_in_polygon(Vector2(x, z), shape):
-				_terrain.data.set_control_blend(Vector3(x, 0.0, z), 0.0)
+			var spot := Vector3(x, 0.0, z)
+			# An area may run off the edge of the land, as a road may.
+			if (
+				_terrain.data.has_regionp(spot)
+				and Geometry2D.is_point_in_polygon(Vector2(x, z), shape)
+			):
+				_terrain.data.set_control_blend(spot, 0.0)
 				paint_point(Vector2(x, z), layer, 1.0)
 
 

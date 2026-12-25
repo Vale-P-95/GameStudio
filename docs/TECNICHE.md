@@ -47,11 +47,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
+| Memoria della posa | carne con inerzia e muscoli | in prova |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
+| Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
+| Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
+| Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -120,6 +124,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
 
+### Kit dei contenitori
+- **Stato:** in uso come strumento; i modelli non sono ancora posati nelle terre.
+- **Problema:** 56 contenitori con apertura propria, senza crediti e senza texture nuove.
+- **Come funziona:** script Blender sopra i kit di armi e oggetti; parti con perno e passi di un'unica animazione `open` (o una forma che si trasforma), superfici 4K condivise. Ai materiali morbidi (intrecci, corde, stoffe) si abbassa la maschera degli spigoli, altrimenti lo shader li consuma e li sbiadisce.
+- **Come si usa:** `tools/blender/containers/build.py`, poi `link_weapon_materials.py`; in gioco `ContainerModel.create(...)`.
+- **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
+- **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
+- **Dove sta:** `assets/art/3d/props/containers/`.
+
 ## Tecniche pronte ma spente
 
 ### Grafica automatica
@@ -186,12 +199,12 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Dove sta:** `src/rendering/footprint_field.gd`, `.glsl`, `footprint_ground.gdshaderinc`; prova `tools/godot/footprint_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §B.
 
 ### Luce del cielo che sa che cosa la copre
-- **Stato:** spenta, in attesa che Valerio veda il confronto e della misura sul PC.
+- **Stato:** spenta. Resa approvata da Valerio il 24/12/2026; si accende se la misura sul PC rientra nei limiti (1080p sotto 16,7 ms; in QHD al massimo +0,8 ms, oppure comunque sotto 16,7 ms).
 - **Problema:** la luce d'ambiente è un colore caldo uguale ovunque: sotto gronde, chiome e muri non c'è buio, e l'ombra ha la tinta del sole.
 - **Come funziona:** dalla profondità dell'immagine si calcola, a metà risoluzione, quanto cielo è coperto attorno a ogni punto e quanta luce rimbalza dalle cose vicine. Il risultato va al motore al posto della sua occlusione, che resta spenta: vale per tutti i materiali senza toccarne gli shader. La luce d'ambiente vira al viola-blu ma tiene la forza decisa dall'ora e dal tempo.
 - **Come si usa:** `SkyShade.apply(world_environment, SkyShade.new())`; con `null` si toglie. Manopole: `radius`, `power`, `sky_hue`, `sky_share`, `sky_fill`, `on_lights`, `bounce`.
-- **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4%. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha la riga "con luce del cielo coperta".
-- **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata negli interni, di notte e con il disegno su filo separato.
+- **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4% (rosso da 165 a 156 su 255 dopo la regolazione, prima 149). Di notte le ombre si approfondiscono senza perdere le finestre. Versione leggera, `SkyShade.new(1)`: a occhio uguale. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha le righe "con luce del cielo coperta, giri 2" (piena) e "giri 1" (leggera).
+- **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
 - **Dove sta:** `src/rendering/sky_shade.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §9.
 
 ## Tecniche in prova
@@ -217,6 +230,24 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** nelle prove 2D e 3D differiscono sugli arti di 8-26 gradi (mediana): la profondità da una sola camera è debole.
 - **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
 - **Licenze e tecniche complete:** `docs/tech/studio-animazione-licenze.md` (PR 687). Le clip vanno dichiarate nel modulo IA di Steam.
+
+### Acqua viva
+- **Stato:** in prova (solo scena separata).
+- **Problema:** l'acqua del gioco ha tre onde da formula e cerchi disegnati: non reagisce davvero.
+- **Come funziona:** la scheda grafica simula le onde in una finestra che segue il giocatore; rive e rocce le fanno rimbalzare, i corpi fanno scie, la schiuma nasce e viene trasportata.
+- **Come si usa:** nodo `LivingWater`; vedi il README.
+- **Misurato:** cloud: 5 controlli numerici superati. Millisecondi sul PC **non misurati** (stima 0,3-0,6 ms).
+- **Limiti:** un solo livello d'acqua, niente cascate o fiumi in pendenza.
+- **Dove sta:** `prototypes/atmosfera-viva/acqua/`.
+
+### Meteo vivo
+- **Stato:** in prova (solo scena separata).
+- **Problema:** nuvole, ombre e pioggia sono indipendenti: piove ovunque con qualunque cielo.
+- **Come funziona:** una mappa del tempo di 4 km simulata sulla scheda grafica dice dove sono le nubi; cielo, ombre, cortine di pioggia, suolo bagnato, pozzanghere e arcobaleno leggono quella.
+- **Come si usa:** nodo `WeatherField`, con comandi per le scene di storia; vedi il README.
+- **Misurato:** cloud: 7 controlli superati; nella scena di prova pesa quasi quanto il resto. Millisecondi sul PC **non misurati**, probabilmente oltre 0,8 ms.
+- **Limiti:** la mappa si ripete ogni 4 km; pioggia anche sotto i tetti; bordi delle nubi da rifinire.
+- **Dove sta:** `prototypes/atmosfera-viva/meteo/`, ricerche in `docs/ricerche/acqua-cielo-meteo/`.
 
 ## Strumenti per misurare e controllare
 
@@ -279,3 +310,13 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 ## Idee non ancora provate
 
 Classifica con stime e fonti in [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md): impronte su neve e fango, fumo illuminato da sei lati, particelle che rimbalzano, ombre di contatto. Ricerche: [tech/ricerca-tecniche-godot-2026-12.md](tech/ricerca-tecniche-godot-2026-12.md), [tech/salto-grafico-godot-4.7.md](tech/salto-grafico-godot-4.7.md). Strumenti esterni provati e messi da parte: fine di [ERRORI.md](ERRORI.md).
+
+### Memoria della posa (animazione viva)
+- **Stato:** in prova, in un progetto a sé (`prototypes/anim_viva/`). Il gioco non è cambiato.
+- **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
+- **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello.
+- **Come si usa:** `LivingBody.attach(modello)`.
+- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa). Costo sulla scheda video non misurato.
+- **Limiti:** va incluso negli shader delle creature del gioco; vettori di movimento (TAA, FSR2) non aggiornati, da provare; la mappa va preparata all'importazione.
+- **Scartata:** la pennellata d'inchiostro sui colpi (Valerio, 25/12/2026): si leggeva come una macchia nera sul corpo. Vedi I-163.
+- **Dove sta:** `prototypes/anim_viva/README.md`.

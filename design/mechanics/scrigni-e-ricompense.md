@@ -1,6 +1,6 @@
 # Scrigni e nascondigli: cosa si trova e dove
 
-> **Stato: tavole approvate da Valerio (24/12/2026).** Niente è ancora nel gioco: i modelli partono dopo il controllo generale, dai sei contenitori e dalla nassa di Stillmere. Le quantità per terra restano da provare.
+> **Stato: tavole approvate da Valerio (24/12/2026), modelli fatti (`assets/art/3d/props/containers/`).** Niente è ancora posato nelle terre. Le quantità per terra restano da provare.
 > Tavole in `assets/art/concept/containers/`, prompt in `assets/ai-generated/prompts/scrigni-ricompense-2026-12-24.md`.
 > Non aggiunge trama, missioni, valute o materiali nuovi.
 
@@ -52,4 +52,4 @@ Uno per terra, il premio di una Mappe del tesoro (un pezzo d'arma unico). Ognuno
 - Il pezzo unico nella cassa di ghiaccio: oggi il piccone del relitto sta nella cassa lunga della grotta (§15); va spostato lì o scelto un altro pezzo.
 - Bassa marea, lampada che scioglie, argano e righelli sono meccaniche da costruire. Stillmere e Hollow Plains sono le più economiche.
 - La cera dei sigilli deve restare ambra: in alcune tavole esce rossa, che è il colore dei segni della Cancelleria.
-- Modelli 3D: si fanno in Blender, senza crediti, dopo l'approvazione.
+- Modelli 3D: fatti in Blender, senza crediti; restano da posare nelle terre e da collegare alle ricompense.

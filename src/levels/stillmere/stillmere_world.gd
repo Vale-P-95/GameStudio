@@ -11,6 +11,7 @@ signal scene_triggered(scene_id: String)
 ## The player rested at a rest point and the light moved on to `preset_name`.
 signal rested(poi_id: String, preset_name: String)
 
+const GroundHeight := preload("res://src/levels/ground_height.gd")
 const PLAYER_SCENE_PATH := "res://src/gameplay/player/player.tscn"
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
@@ -171,6 +172,8 @@ func _ready() -> void:
 	_build_environment()
 	apply_quality(high_quality)
 	_build_terrain()
+	# On the layer of the water, which only Wren adds to her mask.
+	add_child(EdgeWalls.new(layout.terrain_size(), LAYER_SWIM))
 	if layout.has_water():
 		_build_water()
 	_build_paths()
@@ -233,6 +236,7 @@ func _build_level_content() -> void:
 	_build_village()
 	LandingSet.build(self, landing_path)
 	StillmereLevels.build(self, levels_path)
+	LandSpot.add_marsh(self, height_at, layout.water_level())
 	# The pier too stands on bare mud, or tall grass comes up between its planks.
 	for line: Array in (
 		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
@@ -305,10 +309,16 @@ func _physics_process(_delta: float) -> void:
 		return
 	# Measured from Wren's feet: on a pier over the lake she is dry.
 	var at := player.global_position
-	var depth := layout.water_level() - maxf(at.y, height_at(at.x, at.z))
+	# Rooms sit far under the land (InteriorVisits): no water there, whatever lies above.
+	var depth := -1.0 if is_indoors() else layout.water_level() - maxf(at.y, height_at(at.x, at.z))
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 	player.set("water_surface_y", layout.water_level() if depth > 0.0 else NAN)
+
+
+## True while Wren is in one of the rooms behind a door.
+func is_indoors() -> bool:
+	return visits != null and visits.current_room != InteriorRoom.OUTSIDE
 
 
 ## Height of the lake over a world position, NAN where the ground is dry.
@@ -329,7 +339,7 @@ func _shape_terrain(_heights: Image) -> void:
 
 ## Terrain height at a world position, from Terrain3D.
 func height_at(x: float, z: float) -> float:
-	return terrain.data.get_height(Vector3(x, 0.0, z))
+	return GroundHeight.at(terrain, x, z)
 
 
 func _build_environment() -> void:
@@ -395,6 +405,7 @@ func _build_terrain() -> void:
 	)
 	var rules := LandDressing.load_rules(dressing_path)
 	MarshPools.carve(image, layout, rules.get("pools", {}))
+	MarshPools.round_off(image, layout)
 	_shape_terrain(image)
 	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME

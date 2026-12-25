@@ -16,15 +16,18 @@
   }
  },
  "day_cycle": {
+  "cloud_place": [0.73, 0.21],
+  "cumulus": 0.55,
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
   "noon_elevation": 40,
+  "moon": {"azimuth": 12, "elevation": 15, "size": 1.6, "glint": 0.9},
   "exposure": [1.2, 0.9, 1.1],
   "keys": [
    {
     "hour": 0,
     "preset": "narrows_night",
-    "sky_top": "#101A38",
-    "sky_horizon": "#2E4470",
+    "sky_top": "#13224A",
+    "sky_horizon": "#3A6690",
     "cloud_coverage": 0.25
    },
    {
@@ -108,8 +111,8 @@
    {
     "hour": 21.5,
     "preset": "narrows_night",
-    "sky_top": "#141E40",
-    "sky_horizon": "#34487A",
+    "sky_top": "#172A55",
+    "sky_horizon": "#3F6C98",
     "cloud_coverage": 0.25
    }
   ],
@@ -169,13 +172,13 @@
   },
   "narrows_night": {
    "moment": 5,
-   "light_color": "#8FA4DC",
-   "energy": 0.34,
+   "light_color": "#A4C4EE",
+   "energy": 0.85,
    "rot_x": -35,
    "rot_y": 200,
-   "ambient_color": "#33436E",
-   "ambient_energy": 0.6,
-   "fog_color": "#2C3A5C",
+   "ambient_color": "#44689C",
+   "ambient_energy": 0.82,
+   "fog_color": "#3A5C86",
    "fog_density": 0.0008
   }
  },

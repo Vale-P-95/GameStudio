@@ -1,0 +1,25 @@
+{
+ "name": "tree_birch_catkin_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 2478,
+   "bytes": 111972
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 854,
+   "bytes": 41980
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 184,
+   "bytes": 10352
+  }
+ ],
+ "size_m": [
+  2.79,
+  1.23,
+  3.45
+ ]
+}

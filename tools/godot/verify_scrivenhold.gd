@@ -1,6 +1,7 @@
 ## Checks Scrivenhold: the heights of the POIs match the terrain, the rest point advances the
 ## light, the player stands on the terrain and a capsule of its size walks every path both ways
-## (flights of the avenue, bridges, passages, outer stairs of the market). Exits with code 1 on
+## (flights of the avenue, bridges, passages, outer stairs of the market); Wren gets out of every
+## stretch of the canal on both sides. Exits with code 1 on
 ## any problem.
 ##
 ## Usage: godot --headless --fixed-fps 60 --path . res://tools/godot/verify_scrivenhold.tscn \
@@ -12,6 +13,9 @@ const LevelWalker := preload("res://tools/godot/level_walker.gd")
 
 const POI_HEIGHT_TOLERANCE := 0.6
 const REST_POINTS := 1
+## How far from the middle of the canal Wren counts as back on the quay (m), and the time given.
+const OUT_OF_CANAL := 2.2
+const CANAL_FRAMES := 600
 
 
 func _ready() -> void:
@@ -39,6 +43,7 @@ func _ready() -> void:
 	if drift > 0.3:
 		problems.append("player does not stand on the terrain (%.2f m off)" % drift)
 	_check_colliders(world, problems)
+	await _check_canal(world, problems)
 	# The ground follows the walker from here on: the hero waits.
 	world.player.process_mode = Node.PROCESS_MODE_DISABLED
 	var walker: LevelWalker = LevelWalker.new(world)
@@ -56,6 +61,41 @@ func _ready() -> void:
 		printerr("PROBLEM: ", problem)
 	print("verify_scrivenhold: ", "OK" if problems.is_empty() else "%d problems" % problems.size())
 	get_tree().quit(0 if problems.is_empty() else 1)
+
+
+## Wren, dropped in the middle of each stretch of the canal, jumps and grabs her way out.
+func _check_canal(world: ScrivenholdWorld, problems: PackedStringArray) -> void:
+	var player := world.player
+	var rig: PlayerCamera = player.camera_rig
+	player.read_device_input = false
+	player.camera_rig = null
+	player.camera_yaw = 0.0
+	for reach: Dictionary in world.layout.data["canal"]:
+		var middle := float(reach["x"])
+		var z := (float(reach["south"]) + float(reach["north"])) * 0.5
+		for side: float in [-1.0, 1.0]:
+			player.velocity = Vector3.ZERO
+			player.global_position = Vector3(middle, float(reach["y"]), z)
+			var out := false
+			for i in CANAL_FRAMES:
+				var at := player.global_position
+				out = absf(at.x - middle) > OUT_OF_CANAL and at.y > float(reach["y"])
+				out = out and player.is_on_floor()
+				if out:
+					break
+				player.input.move = Vector2(side, 0.0)
+				player.input.jump_pressed = i % 45 == 20
+				await get_tree().physics_frame
+			if not out:
+				problems.append(
+					(
+						"canal at z %.1f, side %d: no way out, Wren at %s"
+						% [z, side, player.global_position]
+					)
+				)
+	player.input.move = Vector2.ZERO
+	player.input.jump_pressed = false
+	player.camera_rig = rig
 
 
 ## One collider without a finite place breaks the search of the physics engine for everybody.

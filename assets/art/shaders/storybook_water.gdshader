@@ -183,6 +183,17 @@ float star_field(vec2 at, float away) {
 	return star * twinkle * step(0.45, fract(luck * 13.3));
 }
 
+// Smooth value noise, for the broken road of the moon.
+float moon_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec4 h = fract(sin(vec4(
+			dot(i, vec2(127.1, 311.7)), dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7)),
+			dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7)), dot(i + vec2(1.0), vec2(127.1, 311.7)))) * 43758.5453);
+	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+}
+
 void fragment() {
 	// Water depth along the view ray: scene depth behind the surface minus the surface depth.
 	float raw = texture(depth_texture, SCREEN_UV).r;
@@ -300,8 +311,19 @@ void fragment() {
 		float toward = dot(normalize(-to_eye.xz), normalize(sun_glint.xz + vec2(1e-4)));
 		// A broad path under the sun and a few strays everywhere else.
 		float path = 0.12 + pow(max(toward, 0.0), 6.0);
-		EMISSION += glitter_color * glitter * sun_glint.w * path * 4.0
+		// Over 1 the light is a land's own moon: it also lays a broken silver road on the sea.
+		float moon = step(1.0, sun_glint.w);
+		float shine = sun_glint.w - moon;
+		EMISSION += glitter_color * glitter * shine * path * 4.0
 				* star_field(world_xz + wind_field.xy * TIME * 0.1, length(to_eye));
+		if (moon > 0.0) {
+			// Short strokes of light across the road, irregular like brush marks.
+			vec2 at = vec2(world_xz.x * 0.45, world_xz.y * 1.5 + sin(world_xz.x * 0.23) * 2.0);
+			float strokes = moon_noise(at + vec2(TIME * 0.35, TIME * 0.6))
+					* moon_noise(at * 0.47 - vec2(TIME * 0.2, TIME * 0.31) + 17.0);
+			float road = pow(max(toward, 0.0), 120.0) * smoothstep(12.0, 45.0, length(to_eye));
+			EMISSION += vec3(0.5, 0.64, 0.86) * shine * road * smoothstep(0.22, 0.52, strokes) * 0.9;
+		}
 	}
 	float body = mix(alpha_shallow, alpha_deep, deep);
 	body *= mix(edge_alpha, 1.0, smoothstep(0.0, shore_fade, foam_depth));

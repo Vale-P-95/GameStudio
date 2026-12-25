@@ -1,0 +1,25 @@
+{
+ "name": "tree_arrowhead_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 620,
+   "bytes": 31212
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 302,
+   "bytes": 19380
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 180,
+   "bytes": 12568
+  }
+ ],
+ "size_m": [
+  0.64,
+  0.86,
+  1.11
+ ]
+}

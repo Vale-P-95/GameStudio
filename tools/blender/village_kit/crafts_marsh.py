@@ -321,3 +321,9 @@ def marsh_rugs(R):
 CRAFTS_MARSH = {f.__name__: f for f in (marsh_eel_rack, marsh_fish_stall, marsh_cook_pot, marsh_pantry, marsh_tool_rack, marsh_work_bench,
                                         marsh_barrel_table, marsh_herb_stand, marsh_cradle, marsh_chest, marsh_basket_stack, marsh_backpack,
                                         marsh_net_frame, marsh_cloak_stand, marsh_drying_line, marsh_rugs)}
+
+
+# I luoghi delle tavole 96-99 entrano da qui: build.py lo toccano tutti, e ogni riga in piu' li' e' un conflitto.
+exec(compile(open(f"{HERE}/places.py").read(), "places.py", "exec"), globals()); CRAFTS_MARSH.update(PLACES)
+for _det in ("negozi", "strumenti", "angoli", "flora", "muri"):   # tavole di dettaglio di Stillmere
+    exec(compile(open(f"{HERE}/det_{_det}.py").read(), f"det_{_det}.py", "exec"), globals()); CRAFTS_MARSH.update(globals()[f"DET_{_det.upper()}"])

@@ -1,0 +1,25 @@
+{
+ "name": "tree_willow_pollard_a",
+ "lods": [
+  {
+   "bark_tris": 816,
+   "leaf_tris": 2668,
+   "bytes": 132640
+  },
+  {
+   "bark_tris": 276,
+   "leaf_tris": 660,
+   "bytes": 42776
+  },
+  {
+   "bark_tris": 164,
+   "leaf_tris": 320,
+   "bytes": 25260
+  }
+ ],
+ "size_m": [
+  2.09,
+  2.28,
+  4.0
+ ]
+}

@@ -6,10 +6,15 @@ extends StillmereWorld
 
 ## In the hull of the rowboat north of the Lee Harbour (S-PP3).
 const CAULKER_SPOT := Vector3(24.8, 10.5, 3.0)
+## The moon mirror stands on top of the Pine Spur, looking over the whole strait.
+const MIRROR_SPOT := Vector2(42.4, -61.0)
 const TIDE_FLATS := preload("res://src/levels/narrows/tide_flats.gd")
+const TERRACE_LIFT := preload("res://src/levels/narrows/terrace_lift.gd")
 const DATA_DIR := "res://src/levels/narrows/data/"
 const OBJECTS_PATH := DATA_DIR + "narrows_objects.json"
 const ROOMS_PATH := DATA_DIR + "narrows_rooms.json"
+## The pieces of the far shore: stilt houses and salt pans (gen_farshore.py).
+const FARSHORE_PATH := DATA_DIR + "narrows_farshore.json"
 const ROCK_DIR := "res://assets/art/3d/environments/narrows/narrows_rock_walls/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_ROCK := 1
@@ -32,7 +37,7 @@ const TINTS: Dictionary[int, Color] = {
 const SAND_UNDER_SEA := 26.0
 const SAND_UNDER_CLIFF := 1.0
 ## Pieces of sculpted rock by place (gen_rock.py).
-const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7}
+const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7, "terraces": 4}
 const ROCK_LOOK := {
 	"rock_tint": Vector3(1.92, 1.68, 1.16),
 	"moss_gain": 0.22,
@@ -75,6 +80,7 @@ func _init() -> void:
 	lighting_path = DATA_DIR + "narrows_light_presets.json"
 	dressing_path = DATA_DIR + "narrows_dressing.json"
 	landing_path = ""
+	gathering_path = DATA_DIR + "narrows_farshore_gathering.json"
 	spawn_poi = "N01"
 	start_preset = "narrows_noon"
 	kit_atlas = "narrows"
@@ -134,7 +140,9 @@ func _build_tide_flats() -> void:
 	var flats: Node3D = TIDE_FLATS.new()
 	flats.name = "TideFlats"
 	add_child(flats)
-	flats.build(FLATS_AREA, height_at, layout.water_level(), layout.data["paved"])
+	flats.build(
+		FLATS_AREA, height_at, layout.water_level(), layout.data["paved"] + layout.data["dry"]
+	)
 
 
 ## The sea runs to the horizon, clear over the sand and deep blue in the strait.
@@ -159,10 +167,17 @@ func _build_level_content() -> void:
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(CedarDeepWorld.OBJECTS_PATH), true)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	kinds.merge(ObjectPlacer.load_kinds(FARSHORE_PATH), true)
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
+	_build_limbs(kinds)
+	var mirror := Machine.create("coast_moon_mirror", "narrows_mirror")
+	mirror.position = Vector3(
+		MIRROR_SPOT.x, height_at.call(MIRROR_SPOT.x, MIRROR_SPOT.y), MIRROR_SPOT.y
+	)
+	add_child(mirror)
 	VillageLights.build(objects, layout.data, height_at)
 	var caulker := LittleDweller.create("klabautermann", CAULKER_SPOT, -54.0)
 	caulker.night_only = true
@@ -182,8 +197,50 @@ func _build_level_content() -> void:
 	add_child(cave)
 	cave.build((walls.get_child(0) as MeshInstance3D).material_override)
 	LevelDecks.build(self, layout.data["decks"])
+	_build_lift()
 	_build_whirlpool()
 	_add_sounds()
+
+
+## Solid limbs for the kinds that bend out of their collision box (the twisted pines): a capsule
+## for every stretch of the `limbs` points of the kind, in metres of the unscaled piece.
+func _build_limbs(kinds: Dictionary) -> void:
+	var body := StaticBody3D.new()
+	body.name = "Limbs"
+	body.collision_layer = ObjectPlacer.LAYER_WORLD
+	add_child(body)
+	for item: Dictionary in layout.data["objects"]:
+		var info: Dictionary = kinds.get(item["k"], {})
+		if not info.has("limbs"):
+			continue
+		var x := float(item["x"])
+		var z := float(item["z"])
+		var ground := float(item["y"]) if item.has("y") else height_at(x, z)
+		var turn := Basis(Vector3.UP, deg_to_rad(float(item["yaw"])))
+		var scale_by := float(item.get("s", 1.0))
+		var points: Array[Vector3] = []
+		for point: Array in info["limbs"]:
+			var local := Vector3(point[0], point[1], point[2])
+			points.append(Vector3(x, ground, z) + turn * local * scale_by)
+		var radius := float(info["limb_radius"]) * scale_by
+		for i in range(1, points.size()):
+			var way := points[i] - points[i - 1]
+			var capsule := CapsuleShape3D.new()
+			capsule.radius = radius
+			capsule.height = way.length() + radius * 2.0
+			var part := CollisionShape3D.new()
+			part.shape = capsule
+			part.position = (points[i - 1] + points[i]) * 0.5
+			part.quaternion = Quaternion(Vector3.UP, way.normalized())
+			body.add_child(part)
+
+
+## The hoist between the top step of the harbour and the sail terrace.
+func _build_lift() -> void:
+	var lift: Node3D = TERRACE_LIFT.new()
+	lift.name = "TerraceLift"
+	add_child(lift)
+	lift.build(layout.data["lift"])
 
 
 ## The houses of the harbour with a furnished inside, each with its doors in meta "doors".

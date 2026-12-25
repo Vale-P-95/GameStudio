@@ -1,0 +1,25 @@
+{
+ "name": "tree_snapdragon_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1146,
+   "bytes": 88216
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 316,
+   "bytes": 27148
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 46,
+   "bytes": 5356
+  }
+ ],
+ "size_m": [
+  0.8,
+  0.77,
+  0.91
+ ]
+}

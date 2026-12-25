@@ -15,10 +15,26 @@ exec(compile(_src[:_src.index("\n# nome: (funzione")], "hollow_plains_entry.py",
 STONES_SPEC = {"menhir_a": (6.2, 2.5, 1.45, .03, .2), "menhir_b": (5.2, 2.7, 1.35, -.05, -.22), "menhir_c": (4.4, 2.2, 1.55, .08, .12)}
 
 
+def whole(mb, face0, region):
+    """La texture della pietra stesa una volta sola su ogni lato: ripetuta a specchio, sui massi grandi faceva
+    una macchia simmetrica."""
+    used = {i for f in mb.f[face0:] for i in f}
+    lo = [min(mb.v[i][k] for i in used) for k in range(3)]
+    size = [max(mb.v[i][k] for i in used) - lo[k] for k in range(3)]
+    for fi in range(face0, len(mb.f)):
+        pts = [mb.v[i] for i in mb.f[fi]]
+        normal = (pts[2] - pts[0]).cross(pts[3] - pts[1])
+        axis = max(range(3), key=lambda k: abs(normal[k]))
+        a, b = [k for k in range(3) if k != axis]
+        mb.uv[fi] = [uv(region, (p[a] - lo[a]) / size[a], (p[b] - lo[b]) / size[b]) for p in pts]
+
+
 def menhir(mb, R, high, wide, thick, tilt, hook):
     first = len(mb.v)
+    face0, region = len(mb.f), STONES[0]
     rock(mb, random.Random(R.random()), (0, 0, high / 2 - .25), (wide, thick, high + .5), R.choice((CHALK, WARM, WHITE)),
-         sq=5.0, chips=11, rough=.10, ground=0.0, n=(22, 9, 4), period=1.6)
+         sq=5.0, chips=11, rough=.10, ground=0.0, n=(22, 9, 4), period=1.6, region=region)
+    whole(mb, face0, region)
     for i in range(first, len(mb.v)):                        # rastremato in alto, con la punta che pende e la schiena storta
         v = mb.v[i]
         t = max(0.0, min(1.0, v.z / high))

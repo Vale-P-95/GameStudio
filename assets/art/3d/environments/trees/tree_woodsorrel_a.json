@@ -1,0 +1,25 @@
+{
+ "name": "tree_woodsorrel_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1612,
+   "bytes": 71888
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 520,
+   "bytes": 26852
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 72,
+   "bytes": 7596
+  }
+ ],
+ "size_m": [
+  1.18,
+  1.14,
+  0.54
+ ]
+}

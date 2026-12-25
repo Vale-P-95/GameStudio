@@ -13,6 +13,8 @@ const PLAYER := preload("res://src/gameplay/player/player.tscn")
 ## The Tarantasio that only watches in the Throat: its painted model and idle clip, no brain.
 const WATCHER := preload("res://assets/art/creatures/tarantasio/tarantasio_rigged.glb")
 const WALL := 0.6
+## Height of the unseen solid over each ceiling (m), more than Wren's ledge grab reaches.
+const CEILING_DEPTH := 4.0
 const WORLD_LAYER := 1
 const SWIM_LAYER := 64
 const USE_RANGE := 2.2
@@ -282,6 +284,11 @@ func _build_space(entry: Dictionary) -> void:
 		_slab(piece, low - WALL, low, "floor_wet" if low < WET_BELOW else "floor")
 	if with_ceilings:
 		_slab(rect, high, high + WALL, "ceiling", false)
+	# Solid even when not drawn, or Wren climbs over the walls; deep, so that she finds no
+	# ledge on top of a low passage from the taller room beside it.
+	var lid := Vector3(rect.size.x, CEILING_DEPTH, rect.size.y)
+	var middle := rect.get_center()
+	_block(lid, Vector3(middle.x, high + CEILING_DEPTH * 0.5, middle.y))
 	for side in SentinaLayout.SIDES:
 		_build_wall(entry, side, "wall_wet" if low < WET_BELOW else "wall")
 

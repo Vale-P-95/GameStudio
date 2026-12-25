@@ -12,6 +12,7 @@ from scipy import ndimage as nd
 from skimage.measure import marching_cubes
 
 import gen_strait as g
+import gen_terraces as terraces
 from gen_harbour import HOMES, dense
 from gen_strait import H_MAX, H_MIN, HALF, N, SEED
 from gen_layout import HERE, PATHS, at
@@ -30,7 +31,7 @@ CAVE_STEP = 0.2
 def places():
     """Luoghi da scolpire e che cosa lasciare libero in ognuno."""
     lines = lambda *names: [PATHS[k]["pts"] for k in names]
-    stairs = [*g.STAIRS]
+    stairs = [*g.STAIRS, *terraces.STAIRS]
     return dict(
         harbour=dict(box=(28.0, 88.0, -102.0, 70.0), out=(0.5, 2.0), ramps=[*stairs, g.BRIDGE], paths=lines("harbour_stairs", "headland", "north_beach", "north_walk", "quay_north")),
         lee=dict(box=(12.0, 66.0, -250.0, -98.0), out=(0.6, 2.8), ramps=[], paths=lines("north_walk"),
@@ -38,6 +39,7 @@ def places():
         south=dict(box=(38.0, 128.0, 66.0, 250.0), out=(0.5, 2.4), ramps=[], paths=lines("south_road")),
         windward=dict(box=(-104.0, -30.0, -96.0, 116.0), out=(0.5, 2.2), ramps=stairs, paths=lines("windward")),
         west=dict(box=(-66.0, -14.0, -250.0, -92.0), out=(0.6, 2.8), ramps=[], paths=lines("windward")),
+        terraces=dict(box=(88.0, 156.0, -50.0, 34.0), out=(0.5, 1.8), ramps=stairs, paths=lines(*terraces.PATHS)),
     )
 
 
