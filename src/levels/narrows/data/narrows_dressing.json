@@ -193,7 +193,7 @@
      "tree_cedar_a",
      "tree_cedar_b"
     ],
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      55,
@@ -232,7 +232,7 @@
      "tree_cedar_wide_a",
      "tree_cedar_wide_b"
     ],
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      55,
@@ -271,7 +271,7 @@
      "tree_cedar_a",
      "tree_cedar_b"
     ],
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      55,
@@ -310,7 +310,7 @@
      "tree_cedar_wide_a",
      "tree_cedar_wide_b"
     ],
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      55,
@@ -346,7 +346,7 @@
    "clear": 0,
    "bush": {
     "model": "tree_cedar_young_a",
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      75,
@@ -382,7 +382,7 @@
    "clear": 0,
    "bush": {
     "model": "tree_cedar_young_a",
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      75,
@@ -855,7 +855,7 @@
    "min_h": 14.5,
    "bush": {
     "model": "tree_cedar_young_a",
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      75,
@@ -1034,7 +1034,7 @@
    "min_h": 14.5,
    "bush": {
     "model": "tree_cedar_young_a",
-    "atlas": "cedar",
+    "atlas": "cedar@narrows",
     "lod_ends": [
      20,
      75,

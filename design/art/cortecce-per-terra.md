@@ -33,7 +33,7 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 |---|---|---|---|---|---|---|
 | `oak_plains` | quercia, adulta | piede, poco | bassa | spacchi profondi | `bush_a`, `bush_b`, `oak_a`, `oak_b`, `oak_small_a`, `oak_tall_a` | nel gioco |
 | `oak_dry` | quercia monumentale | quasi niente | secca | sbiancata dal sole | `oak_great_a`, `oak_tall_b` | nel gioco |
-| `poplar_banner` | pioppo, giovane | niente | bassa | rombi scuri | `poplar_banner_a` | nel gioco |
+| `poplar_banner` | pioppo, giovane | niente | bassa | lenticelle rialzate, base scura e fessurata | `poplar_banner_a` | nel gioco |
 | `thorn_plains` | biancospino, vecchio | niente | secca | ritorta dal vento | `dry_a`, `oak_bent_a`, `wisteria_a` | nel gioco |
 
 ## Eight Vales: contrasti forti, rossi e viola
@@ -44,6 +44,7 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 | `maple_vales` | acero, adulto | niente | media | si sfoglia, arancio sotto | `maple_shadow_a` | nel gioco |
 | `ginkgo_vales` | ginkgo, vecchio | poco | media | creste lunghe | `fana` | nel gioco |
 | `cherry_vales` | ciliegio e mandorlo | poco | media | anelli orizzontali | `almond_blossom_a` | nel gioco |
+| `cedar_vales`, `cedar_vales_young` | cedro delle valli | a chiazze | media | nessuno | `cedar_a/b`, `cedar_wide_a/b`, `cedar_young_a` in questa terra | nel gioco |
 
 ## Narrows: sale, vento e sole
 
@@ -52,13 +53,14 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 | `pine_coast` | pino di costa, adulto | niente | secca | sbiancata dal sale | pini di costa | ricetta |
 | `juniper_cliff` | ginepro, vecchio | niente | secca | nastri a spirale | `juniper_cliff_a` | nel gioco |
 | `fig_wall` | fico, adulto | niente | bassa | nodi e pieghe | fico dei muri, `fantree_a` | ricetta |
+| `cedar_salt`, `cedar_salt_young` | cedro di costa | niente | secca | consumata da vento e sale, grigio argento | `cedar_a/b`, `cedar_wide_a/b`, `cedar_young_a` in questa terra | nel gioco |
 
 ## Floe: gelo, chiari freddi e legno morto
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
 | `birch_ice` | betulla dei ghiacci | niente | gelata | fogli arricciati | betulle del Floe | ricetta |
-| `pine_frost` | pino, adulto | niente | gelata | brina sulle placche | `pine_frost_a` | nel gioco |
+| `pine_frost` | pino, adulto | niente | gelata | brina sulle placche e sul lato del vento | `pine_frost_a` | nel gioco |
 | `driftwood` | legno portato dal mare | niente | secca | senza corteccia, spaccato | legni di riva | ricetta |
 
 ## Scrivenhold: alberi di città, grigio viola
