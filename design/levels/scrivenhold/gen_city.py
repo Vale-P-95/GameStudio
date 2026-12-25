@@ -12,6 +12,12 @@ XC = -9.5                               # asse del canale (luce 3,6 m)
 BACK = 18.2                             # retro della fila est del viale
 #           quota, sud, nord
 TERRACES = [(0.0, 88, 56), (1.6, 56, 40), (4.8, 40, 24), (8.0, 24, 8), (12.8, 8, -62)]
+# Distretto degli archivi, dietro le file ovest: ogni edificio sta per intero su una terrazza, percio' i salti non cadono dove cadono sul viale.
+WEST_TERRACES = [(0.0, 90, 65), (1.6, 65, 48), (4.8, 48, 24), (8.0, 24, 8), (12.8, 8, -62)]
+WEST_X = (-51.0, -28.0)                 # dal filo interno delle mura alla schiena dei palazzi
+WEST_GATE = 28.0                        # asse dell'ingresso dal viale: due androni in fila e l'arco del distretto
+POSTERN = 72                            # modulo delle mura con la postierla, di fronte alla stazione di posta
+HOIST = (-33.0, 10.5)                   # montacarichi dei libri: il ballatoio finisce a filo della terrazza alta
 SQUARE = (-21.5, 24.5, -28.5)           # piazza della Cancelleria: facciate ovest, est, nord
 WALLS = (-52.0, 88.0, -62.0, 93.5)      # mura: ovest, est, nord, sud
 COURT, GARDEN = 2.4, 6.0                # corte alta del mercato, giardino dell'orologio
@@ -33,6 +39,8 @@ def level(x, z):
     """Quota della citta' in un punto dentro le mura (senza il canale)."""
     if z > 90:
         return 0.0
+    if WEST_X[0] <= x <= WEST_X[1]:
+        return next((y for y, _, north in WEST_TERRACES if z >= north), WEST_TERRACES[-1][0])
     if x < BACK or z < 2.8:
         return terrace(z)
     if z >= 47.2 and x >= 25.6:
@@ -72,10 +80,11 @@ def avenue(p):
     a, b, c = PALAZZI
     west = [84, 76, 68, 60, 52, 44, 36, 28, 20, 12, 4]
     for z, kind in zip(west, (b, TALL, a, BAY, c, b, TALL, BAY, a, c, b)):   # facciate mai uguali accanto, gronde a quote diverse
-        p.put(kind, XW - 2.6, z, 90, terrace(z))
+        p.put("hold_palazzo_800_arch" if z == WEST_GATE else kind, XW - 2.6, z, 90, terrace(z))
     for z, kind in zip(west, (BAY, None, TALL, c, BAY, a, TALL, None, BAY, b, TALL)):
         p.put(kind or "hold_palazzo_800_arch", XE + 2.6, z, -90, terrace(z))
-    p.row((c, a, b), XW - 9.4, west, -90)                                    # schiena contro schiena: tetti e vicolo a ovest
+    for i, z in enumerate(west):                                             # schiena contro schiena: la fronte guarda il distretto degli archivi e sta alla sua quota
+        p.put("hold_palazzo_800_arch" if z == WEST_GATE else (c, a, b)[i % 3], XW - 9.4, z, -90, level(WEST_X[1], z))
     for z in (22.5, 19.5, 16.5, 13.5, 10.5, 7.5, 4.6):                       # sotto il retro delle case alte: muro verso il vicolo
         p.put("hold_rampart_300", BACK + 0.2, z, 90, 4.8)
     for z in (76, 52, 28):
@@ -185,12 +194,12 @@ def archive_yard(p):
     west, east, north = SQUARE
     wx, ex, nz = west + 0.12, east - 0.12, north - 0.45                      # fili delle facciate
     y = TERRACES[-1][0]
-    for k, z in (("hold_scaffold_a", -8.5), ("hold_archive_ladder", -14.2), ("hold_scaffold_b", -19.0), ("hold_bales_a", -24.6), ("hold_bales_c", -0.6), ("hold_archive_ladder", 3.4)):
+    for k, z in (("hold_scaffold_a", -8.5), ("hold_archive_ladder", -14.2), ("hold_scaffold_b", -19.0), ("hold_bales_a", -22.4), ("hold_bales_c", -0.6), ("hold_archive_ladder", 3.4)):
         p.put(k, wx, z, 90, y)
     for k, z in (("hold_bales_b", 2.6), ("hold_scaffold_b", -3.6), ("hold_archive_ladder", -10.4), ("hold_scaffold_a", -15.6), ("hold_bales_c", -21.0)):
         p.put(k, ex, z, -90, y)
     p.put("hold_timber_frame", -12.4, nz, 0, y)
-    p.put("hold_bales_b", -18.6, nz, 0, y)
+    p.put("hold_bales_b", -16.4, nz, 0, y)
     p.put("hold_archive_crane", 18.6, nz, 0, y, s=1.3)
     p.put("hold_bales_c", 22.6, nz, 0, y)
     for x, z in ((-16.4, -7.5), (-16.4, -16.5), (19.4, -7.5), (19.4, -16.5)):
@@ -200,7 +209,7 @@ def archive_yard(p):
     for x, yaw in ((wx, 90), (ex, -90)):
         for z in (-2.4, -13.0, -23.0):
             p.put("hold_wall_lantern", x, z, yaw, y + 3.3, s=1.5)
-        for z in (-25.8, 1.4):
+        for z in (-25.8, 1.4) if yaw < 0 else (1.4,):
             p.put("hold_archive_banner", x + (0.2 if yaw > 0 else -0.2), z, yaw, y + 9.2)
     p.put("hold_square_inlay", XS, -10.0, 0, y + 0.034)
     return [(wx + 1.9, -8.5), (ex - 1.9, -15.6), (18.4, -25.2), (-12.4, -25.6), (XS - 3.6, -27.6), (XS + 3.6, -27.6)]
@@ -213,7 +222,7 @@ def square(p):
     for x, k in ((XS - 14.2, fb), (XS + 14.2, fb), (XS - 22.2, fa), (XS + 22.2, fc)):
         p.put(k, x, -31.6, 0)
     for i, z in enumerate((-4, -12, -20, -28)):
-        p.put((fc, fa, fb, fa)[i], west - 2.6, z, 90)
+        p.put((fc, fa, fb, "hold_arch_gate")[i], west - 2.6, z, 90)            # a z -28 si passa al mercato dei libri
         p.put((fb, fc, fa, fc)[i], east + 2.6, z, -90)
     for x in (-32, -24, 26, 34):                                             # tetti dietro la Cancelleria
         p.put(p.rng.choice(PALAZZI), x, -44, 0)
@@ -373,7 +382,7 @@ def outer(p):
     for x in range(16, 88, 8):
         p.put("hold_city_wall_800", x, south, 0, 0.0)
     for z in range(88, -62, -8):
-        p.put("hold_mill_postern" if z == 40 else "hold_city_wall_800", west, z, -90, terrace(z))
+        p.put("hold_mill_postern" if z == POSTERN else "hold_city_wall_800", west, z, -90, terrace(z))
         p.put("hold_city_wall_800", east, z, 90, terrace(z))
     for x in range(-48, 88, 8):
         p.put("hold_city_wall_800", x, north, 180, 12.8)
@@ -412,7 +421,7 @@ def quarters(p):
     for i, x in enumerate(range(-40, 88, 8)):
         p.put("hold_muri_" + fit[i % 12], x, north, 180, 12.8)
     for i, z in enumerate(range(80, -62, -8)):
-        p.put("hold_muri_" + fit[(i + 4) % 12], west, z, -90, terrace(z))
+        p.put("hold_muri_" + fit[(i + 4) % 12], west, 67.0 if z == POSTERN else z, -90, terrace(z))   # la postierla resta libera
         p.put("hold_muri_" + fit[(i + 8) % 12], east, z, 90, terrace(z))
     for i, x in enumerate((-40, -32, -24, 24, 32, 40, 48)):
         p.put("hold_muri_" + fit[(i * 5) % 12], x, south, 0, 0.0)
@@ -429,30 +438,43 @@ def west_district(p, ground):
     """Tavola 6: a ovest del viale il distretto degli archivi (al posto della fila di palazzi uguali), fuori le mura il borgo della cartiera."""
     def arch(k, x, z, yaw=90, dy=0.0):
         p.put("hold_arch_" + k, x, z, yaw, level(x, z) + dy)
-    for k, z in (("scholar_c", 84), ("scholar_a", 76), ("scholar_b", 68), ("copy_hall", 55.6), ("index_tower", 40), ("gate", 27)):
-        arch(k, -39.0 if k != "gate" else -31.0, z)
-    for z in (6.0, 10.0, 14.0):                                             # chiostro aperto verso il viale
-        arch("cloister_bay_b" if z == 10.0 else "cloister_bay_a", -46.5, z)
-    for x in (-43.0, -39.0, -35.0):
-        arch("cloister_bay_a", x, 2.5, 0)
-    arch("cloister_corner", -46.5, 2.5, 0)
-    arch("cloister_well", -40.0, 10.0, 0)
-    for k, x, z, yaw in (("garden_bench_a", -40, 17, 180), ("garden_bench_b", -34.5, 10, -90), ("garden_lectern", -36, 14, -90), ("garden_bed_a", -41, 20, 0), ("garden_bed_b", -35, 19, 0),
-                         ("garden_hedge", -45, 20, 0), ("garden_hedge", -31, 3, 90), ("garden_pergola", -33, 15, 90), ("garden_tree", -43.5, 13, 0), ("garden_tree", -36.5, 6, 0)):
-        arch(k, x, z, yaw)
-    for x in (-45.0, -43.0, -41.0, -37.0, -35.0, -33.0):                   # bordi di siepe, con il varco al centro
-        arch("garden_hedge", x, 23.0, 0); arch("garden_hedge", x, 16.0, 0) if x in (-45.0, -33.0) else None
-    for z in (7.0, 9.0, 11.0, 17.0, 19.0, 21.0):
-        arch("garden_hedge", -30.0, z, 90)
-    for k, x, z in (("bed_a", -41, 6.5), ("bed_a", -35.5, 6.5), ("bed_b", -44.5, 17.5), ("bed_b", -32.5, 21), ("tree", -43.5, 21), ("tree", -32.5, 7), ("tree", -37.5, 21.5), ("bench_b", -38.5, 14.5), ("bench_a", -41.5, 14)):
-        arch("garden_" + k, x, z, 0)
-    arch("bookhoist", -42.0, -8.0)
-    for k, x, z, yaw in (("stall_a", -44, -16, 90), ("stall_b", -44, -22, 90), ("stall_c", -36, -19, 0), ("stall_d", -44, -28, 90), ("bookbarrow", -35, -26, 40)):
+    for k, x, z in (("scholar_c", -39.0, 85.3), ("scholar_a", -39.0, 77.3), ("scholar_b", -39.0, 69.3), ("copy_hall", -39.0, 56.2), ("index_tower", -39.0, 40.0), ("gate", -31.0, WEST_GATE)):
+        arch(k, x, z)
+    # muri e gradinate tra le terrazze: [z del salto, passo del muro, x della gradinata]
+    for z, tag, foot in ((65, "160", -31.4), (48, "300", -31.4), (24, "300", -39.0)):
+        rise = 1.6 if tag == "160" else 3.2
+        low = level(-40, z + 0.5)
+        p.put("hold_arch_steps_" + ("160" if tag == "160" else "320"), foot, z + rise * 2.25, 0, low)
+        west_x, east_x = foot - 2.5, foot + 2.5
+        for i in range(math.ceil((west_x - WEST_X[0]) / 3.0)):
+            p.put("hold_rampart_" + tag, west_x - 1.5 - 3.0 * i, z, 0, low)
+        for i in range(math.ceil((WEST_X[1] - 0.3 - east_x) / 3.0)):
+            p.put("hold_rampart_" + tag, east_x + 1.5 + 3.0 * i, z, 0, low)
+    hx, hz = HOIST                                                          # dal chiostro al mercato dei libri si sale col montacarichi
+    p.put("hold_arch_sill_480", hx, 8, 0, 8.0)
+    for i in range(6):
+        p.put("hold_rampart_480" + ("_b" if i in (1, 4) else ""), hx - 3.25 - 3.0 * i, 8, 0, 8.0)
+    p.put("hold_rampart_480", hx + 3.25, 8, 0, 8.0)
+    # chiostro sotto il muro della terrazza alta, col giardino di lettura a est del pozzo
+    arch("cloister_corner", -46.5, 10.2, 0)
+    for z in (13.7, 17.7, 21.7):
+        arch("cloister_bay_b" if z == 17.7 else "cloister_bay_a", -46.5, z)
+    for x in (-43.0, -39.0):
+        arch("cloister_bay_a", x, 10.2, 0)
+    arch("cloister_well", -39.0, 17.0, 0)
+    for k, x, z, yaw in (("bed_a", -42.3, 14.0, 0), ("bed_b", -35.7, 14.2, 0), ("bed_b", -42.4, 20.0, 0), ("bed_a", -35.4, 20.4, 0), ("tree", -43.6, 21.8, 0), ("tree", -34.0, 21.9, 0),
+                         ("bench_a", -43.6, 17.0, 90), ("bench_b", -39.0, 13.2, 0), ("pergola", -31.0, 19.0, 90), ("lectern", -31.0, 16.0, -90), ("bench_b", -29.4, 19.0, -90), ("tree", -29.6, 14.6, 0),
+                         ("hedge", -30.0, 22.8, 0), ("hedge", -32.0, 22.8, 0)):
+        arch("garden_" + k, x, z, yaw)
+    for k, x, z, yaw in (("stall_a", -44, -4, 90), ("stall_b", -44, -11, 90), ("stall_d", -44, -18, 90), ("stall_c", -36, -15, 0), ("bookbarrow", -31.5, -19, 40)):
         arch(k, x, z, yaw)
     arch("foundry", -42.0, -38.0)
-    for k, x, z, yaw in (("wax_cauldron_a", -34, -35, 0), ("wax_cauldron_b", -34, -41, 90), ("wax_rack", -45, -45, 90), ("wax_bench", -36, -46, 0), ("wax_press", -31, -38, 90), ("wax_channel", -30, -44, 90)):
+    for k, x, z, yaw in (("wax_cauldron_a", -34, -33.5, 0), ("wax_cauldron_b", -34, -38.4, 0), ("wax_rack", -47, -45, 90), ("wax_bench", -37.8, -45.5, 0), ("wax_press", -30.4, -37.6, 90), ("wax_channel", -42, -45.2, 0)):
         arch(k, x, z, yaw)
     arch("scholar_b", -39.0, -52.0)
+    lights = [(-30.0, 92.2), (-29.6, 75.0), (-29.0, 60.6), (-42.2, 32.2), (-33.0, 45.6), (-41.6, 23.0), (-36.2, 12.6), (-36.4, 5.6), (-30.0, -9.0), (-38.6, -24.0), (-29.6, -31.4)]
+    for x, z in lights:
+        p.put("hold_street_lamp", x, z, 0)
 
     def mill(k, x, z, yaw=90, dy=0.0):                                      # fuori le mura: il terreno decide la quota
         p.put("hold_mill_" + k, x, z, yaw, ground(x, z) + dy, zone="outside")
@@ -467,6 +489,7 @@ def west_district(p, ground):
         mill("fence", -79.0, 14.0 + 3.0 * i)
     for i, (x, z, k) in enumerate(((-60, 14, "vat_stone"), (-60, 33, "vat_wood"), (-59, 58, "rack"), (-59, 62, "rack"), (-69, 30, "table"), (-68, 49, "reams"), (-61, 45, "rag_basket"))):
         p.put("hold_cartai_" + k, x, z, 90 + 7 * i, ground(x, z), zone="outside")
+    return lights
 
 
 def camp(p, ground):
@@ -485,7 +508,7 @@ def objects(ground, free):
     outer(p)
     quarters(p)
     camp(p, ground)
-    west_district(p, ground)
+    lamps += west_district(p, ground)
     trees, tries = [], 0
     while len(trees) < 90 and tries < 9000:
         tries += 1
@@ -576,6 +599,9 @@ def decks():
     for (_, _, z), (high, _, _) in zip(TERRACES, TERRACES[1:]):
         for x, width in ((-13.4, 3.4), (3.0, 20.2)):
             out.append([width, [x, high, z - 0.2], [x, high, z - 2.6]])
+    middle, width = (WEST_X[0] + WEST_X[1]) / 2, WEST_X[1] - WEST_X[0]
+    for (_, _, z), (high, _, _) in zip(WEST_TERRACES, WEST_TERRACES[1:]):
+        out.append([width, [middle, high, z - 0.2], [middle, high, z - 2.6]])
     for y, south, north in TERRACES[:-1]:
         out.append([1.3, [XC + 2.45, y, south - 0.2], [XC + 2.45, y, north + 0.2]])
         out.append([1.3, [XC - 2.45, y, south - 0.2], [XC - 2.45, y, north + 0.2]])

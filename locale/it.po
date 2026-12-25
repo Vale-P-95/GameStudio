@@ -2831,6 +2831,102 @@ msgstr "Archi"
 msgid "UI.ARMS.KIND_CROSSBOW"
 msgstr "Balestre"
 
+msgid "UI.MACHINE.HOIST"
+msgstr "Aziona il montacarichi [{key}]"
+
+msgid "UI.MACHINE.HOIST_CALL"
+msgstr "Chiama il montacarichi [{key}]"
+
+msgid "UI.SERVICE.BOOKS"
+msgstr "Guarda carte e inchiostri [{key}]"
+
+msgid "UI.SERVICE.BOOKS_TITLE"
+msgstr "Il mercato dei libri"
+
+msgid "UI.SERVICE.SELL"
+msgstr "Mostra cosa hai da vendere [{key}]"
+
+msgid "UI.SERVICE.SELL_TITLE"
+msgstr "Il banco di chi compra"
+
+msgid "UI.SERVICE.FOUNDRY"
+msgstr "Usa il banco delle colate [{key}]"
+
+msgid "UI.SERVICE.FOUNDRY_TITLE"
+msgstr "La fonderia di cere e sigilli"
+
+msgid "UI.SERVICE.POT"
+msgstr "La pentola sul fuoco [{key}]"
+
+msgid "UI.SERVICE.POT_TITLE"
+msgstr "Prendi una tazza, lascia le monete nella ciotola"
+
+msgid "UI.SERVICE.LINE_BUY"
+msgstr "{name}  ·  {price} monete  (ne hai {owned})"
+
+msgid "UI.SERVICE.LINE_SELL"
+msgstr "{count} × {name}  ·  +{coins} monete  (ne hai {owned})"
+
+msgid "UI.SERVICE.LINE_MAKE"
+msgstr "{name} × {count}  ·  {cost}  (ne hai {owned})"
+
+msgid "UI.SERVICE.NOTHING"
+msgstr "Niente nella borsa che qui qualcuno comprerebbe."
+
+msgid "UI.SERVICE.TOWER_SEEN"
+msgstr "Dal ballatoio si vede tutta la città: l'ho disegnata sulla mappa."
+
+msgid "UI.SERVICE.LINE_UP"
+msgstr "Tira su la lenza [{key}]"
+
+msgid "UI.SERVICE.LINE_FISH"
+msgstr "Un salmerino all'amo, aperto e salato: +{count} pesce secco."
+
+msgid "UI.SERVICE.LINE_EMPTY"
+msgstr "Niente all'amo. I pesci torneranno dopo una sosta."
+
+msgid "UI.MAP.HOLD.TOWER"
+msgstr "La Torre degli Indici"
+
+msgid "UI.MAP.HOLD.CLOISTER"
+msgstr "Il chiostro dei copisti"
+
+msgid "UI.MAP.HOLD.BOOKS"
+msgstr "Il mercato dei libri"
+
+msgid "UI.MAP.HOLD.FOUNDRY"
+msgstr "La fonderia di cere e sigilli"
+
+msgid "UI.MAP.HOLD.MARKET"
+msgstr "Il mercato su due piani"
+
+msgid "UI.MAP.HOLD.GARDEN"
+msgstr "Il giardino dell'orologio"
+
+msgid "UI.MAP.HOLD.PAPER"
+msgstr "Il cortile dei cartai"
+
+msgid "UI.MAP.HOLD.SQUARE"
+msgstr "La piazza della Cancelleria"
+
+msgid "UI.MAP.HOLD.MILL"
+msgstr "Il borgo della cartiera"
+
+msgid "UI.MAP.HOLD.CAMP"
+msgstr "Il campo fuori le mura"
+
+msgid "UI.TRAVEL.REFUGE.K06"
+msgstr "Il mercato su due piani"
+
+msgid "UI.TRAVEL.REFUGE.K11"
+msgstr "Il chiostro dei copisti"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_SPRING"
+msgstr "Il fuoco della sorgente calda"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_BEACON"
+msgstr "Il riparo del faro"
+
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Aziona la leva del ponte [{key}]"
 

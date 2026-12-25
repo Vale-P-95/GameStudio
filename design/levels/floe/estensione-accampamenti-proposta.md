@@ -1,6 +1,6 @@
 # Proposta: quattro accampamenti lontani in Floe
 
-> **Stato (24/12/2026): proposta, nulla è costruito.** Le tavole sono un riferimento: posizioni, misure e quote si fissano sulla pianta vera.
+> **Stato (25/12/2026): costruiti; sosta, pesca, brodo e mappa sono in gioco (`design/mechanics/luoghi-con-funzione.md`).** Le tavole sono un riferimento: posizioni, misure e quote si fissano sulla pianta vera.
 
 Tavole: `assets/art/concept/environments/floe-estensione-*.jpg` (mappa, veduta, sorgente, cacciatori, moduli).
 

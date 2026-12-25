@@ -1,0 +1,57 @@
+{
+ "source": "design/levels/floe/estensione-accampamenti-proposta.md, Funzioni in gioco",
+ "rests": [
+  {
+   "id": "FLOE_SPRING",
+   "x": 18.0,
+   "z": -88.0,
+   "radius": 2.6
+  },
+  {
+   "id": "FLOE_BEACON",
+   "x": 146.3,
+   "z": 115.9,
+   "y": 23.9,
+   "radius": 2.2
+  }
+ ],
+ "counters": [
+  {
+   "id": "spring_pot",
+   "x": 14.2,
+   "z": -91.8,
+   "radius": 1.6,
+   "prompt": "UI.SERVICE.POT",
+   "title": "UI.SERVICE.POT_TITLE",
+   "buy": [
+    "warming_broth"
+   ]
+  }
+ ],
+ "fishing": [
+  {
+   "id": "floe_hole_south",
+   "x": -55.0,
+   "z": -68.0,
+   "y": 10.35,
+   "item": "dried_food",
+   "count": 1
+  },
+  {
+   "id": "floe_hole_east",
+   "x": -50.6,
+   "z": -66.4,
+   "y": 10.35,
+   "item": "dried_food",
+   "count": 1
+  },
+  {
+   "id": "floe_hole_north",
+   "x": -61.5,
+   "z": -53.8,
+   "y": 10.35,
+   "item": "dried_food",
+   "count": 1
+  }
+ ]
+}

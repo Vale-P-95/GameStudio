@@ -1,0 +1,23 @@
+{
+ "source": "design/mechanics/data/armi-oggetti.json, economy: the same numbers, checked by tests/unit/levels/test_land_services.gd",
+ "sell_pieces": 4,
+ "prices": {
+  "iron": 6,
+  "leather": 4,
+  "waxed_thread": 3,
+  "hide_glue": 3,
+  "rope": 2,
+  "lead": 5,
+  "linen": 2,
+  "common_ink": 4,
+  "paper": 2,
+  "ox_bone": 4,
+  "ox_horn": 8,
+  "hemp": 4,
+  "copper": 8,
+  "tar": 5,
+  "sinew": 6,
+  "steel": 15,
+  "warming_broth": 6
+ }
+}

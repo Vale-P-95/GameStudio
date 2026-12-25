@@ -11,6 +11,7 @@ const KINDS: Array[String] = [
 	"floe_sledge_house",
 	"hold_correcting_engine",
 	"hold_archive_carousel",
+	"hold_arch_bookhoist",
 ]
 
 
