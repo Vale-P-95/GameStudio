@@ -328,7 +328,8 @@ def tube(mesh, branch, sides, skip, height, crown, metres=0.8, times=1, shaped=F
             out = a * math.cos(ang) + b * math.sin(ang)
             verts.append(p + out * r)
             norms.append(unit(out + (d * -0.0)))
-            uvs.append((s / sides * tiles, v_at / tall))
+            # `twist`: widths of the bark the grain turns per metre, for wood that grew in a spiral.
+            uvs.append((s / sides * tiles + branch.get("twist", 0.0) * v_at, v_at / tall))
             sway = min(1.0, max(0.0, p[2] / height)) ** 1.6 * (0.25 if is_trunk else 0.6)
             sway = 0.0 if branch.get("stilt") else sway
             open_ = 1.0 if is_trunk else 0.85 if branch.get("stilt") else 0.55

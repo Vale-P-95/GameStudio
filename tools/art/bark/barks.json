@@ -344,9 +344,9 @@
     "much": 0.06,
     "tone": 0.08
    },
-   "tones": ["#7A3C2A", "#7E5A50", "#8C7672", "#AC9A92"],
+   "tones": ["#5E3A2C", "#75574A", "#8A7064", "#A28C7C"],
    "second": ["#6E6A80", 0.4],
-   "floor": "#6E2E1E",
+   "floor": "#4E2A1C",
    "tight": 1.4,
    "scales": [[0.07, 0.1, 0.42], [0.035, 0.05, 0.22]]
   },
@@ -423,9 +423,9 @@
    "like": "pine_vales",
    "seed": 20,
    "plate": [0.11, 0.36],
-   "tones": ["#6A4A38", "#86705E", "#A6927C", "#C8B69C"],
+   "tones": ["#573F31", "#705A49", "#8A755F", "#A38E75"],
    "second": ["#8A9088", 0.4],
-   "floor": "#54362A",
+   "floor": "#472C20",
    "lichen": ["#B6C2A4", 0.25, 0.035]
   },
   "juniper_cliff": {
@@ -514,6 +514,7 @@
   },
   "driftwood": {
    "land": "floe",
+   "floor": "#51473F",
    "kind": "stringy",
    "tile": 1.0,
    "relief": 0.012,
@@ -531,7 +532,7 @@
     "much": 0.08,
     "tone": 0.06
    },
-   "tones": ["#837A70", "#ACA396", "#CBC3B4", "#E4DECF"],
+   "tones": ["#6A635B", "#8A8277", "#A39B8E", "#B9B1A2"],
    "second": ["#A6B0BC", 0.3]
   },
   "linden_city": {
@@ -607,6 +608,20 @@
    "shade": 1.0,
    "ink": 0.25,
    "wash": 0.2
+  },
+  "maple_gorge": {
+   "land": "eight_vales",
+   "like": "oak_plains",
+   "tones": ["#54443E", "#756259", "#957F73", "#B5A192"],
+   "second": ["#6C607A", 0.4],
+   "floor": "#3C2219"
+  },
+  "maple_bent": {
+   "land": "eight_vales",
+   "like": "thorn_plains",
+   "tones": ["#5A4038", "#7C5F54", "#9C7F70", "#BBA08E"],
+   "second": ["#6C607A", 0.35],
+   "floor": "#42241A"
   },
   "cedar_vales": {
    "land": "eight_vales",
