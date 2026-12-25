@@ -169,7 +169,7 @@ def brazier():
     for k in range(9):
         at = (m.random.uniform(-0.16, 0.16), 0.0, m.random.uniform(-0.16, 0.16))
         high = m.random.uniform(0.14, 0.34)
-        m.cylinder(0.07, high, (at[0], 1.18 + high / 2, at[2]), "glow", "y", 6, 0.05)
+        m.cylinder(0.07, 0.04 + high * 0.1, (at[0], 1.2, at[2]), "glow", "y", 6, 0.7)  # le braci: la fiamma è HearthFire
     return m
 
 

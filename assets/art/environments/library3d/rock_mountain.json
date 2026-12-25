@@ -1,0 +1,15 @@
+{
+ "family": "rock",
+ "tile_m": 3.0,
+ "depth_m": 0.2,
+ "lands": [
+  "stillmere",
+  "eight_vales",
+  "narrows",
+  "scrivenhold"
+ ],
+ "note": "Roccia grigia di montagna fratturata a spigoli, con licheni",
+ "px": 2048,
+ "normal_match": 0.79,
+ "normal_steepness": 1.22
+}

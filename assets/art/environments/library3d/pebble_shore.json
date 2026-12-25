@@ -1,0 +1,13 @@
+{
+ "family": "ground",
+ "tile_m": 3.0,
+ "depth_m": 0.12,
+ "lands": [
+  "narrows",
+  "stillmere"
+ ],
+ "note": "Riva di ciottoli bagnati con conchiglie e alghe: costa e moli",
+ "px": 2048,
+ "normal_match": 0.86,
+ "normal_steepness": 1.36
+}

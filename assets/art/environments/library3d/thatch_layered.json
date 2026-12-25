@@ -1,0 +1,13 @@
+{
+ "family": "roof",
+ "tile_m": 2.0,
+ "depth_m": 0.16,
+ "lands": [
+  "stillmere",
+  "hollow_plains"
+ ],
+ "note": "Paglia spessa a strati, per tetti di capanne e fienili",
+ "px": 1024,
+ "normal_match": 0.76,
+ "normal_steepness": 0.74
+}
