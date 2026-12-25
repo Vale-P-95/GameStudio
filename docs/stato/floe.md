@@ -4,6 +4,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - Riva dei cacciatori (16 pezzi), memoria del suolo all'accampamento, luoghi con una funzione (PR 762).
+- Interni di avamposto e ghiacciaia arredati e visitabili (PR 756).
 
 ## Decisioni e perché
 
@@ -12,7 +13,6 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 753, 762.
 
 ## Problemi aperti
-- Mancano gli interni di avamposto e ghiacciaia.
 - Costo sulla GTX 1660 non misurato (rimessa 74.733 triangoli da vicino).
 
 ## Prossimo passo
