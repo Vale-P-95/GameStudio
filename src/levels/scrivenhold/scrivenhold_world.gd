@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/scrivenhold/data/"
 const OBJECTS_PATH := DATA_DIR + "scrivenhold_objects.json"
+const PEOPLE_PATH := DATA_DIR + "scrivenhold_people.json"
 const ASSET_DIR := "res://assets/art/3d/environments/scrivenhold/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_GRAVEL := 2
@@ -153,6 +154,7 @@ func _build_level_content() -> void:
 	_dress_the_stone()
 	_build_occluders()
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	WetStreet.build(self, layout.data)
 	LevelDecks.build(self, layout.data["decks"])
 	_build_canal()
