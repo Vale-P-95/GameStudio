@@ -1,6 +1,6 @@
 # ---- Polla tra le radici (tavola concept 103) con lo specchio d'acqua. Ridefinisce forest_root_pool di cedar_flora.py senza toccarlo:
 # stessa geometria e stesso seme, piu' fondo scuro, pelo dell'acqua a z = 0,30 e scolo sulla soglia. Le facce d'acqua sono
-# "M_cedar_water" (cas_slot/cas_water di cedar_cascade.py): nel gioco prendono l'acqua dei fiumi (kit_library.gd).
+# "M_cedar_water" (cas_slot di cedar_cascade.py): nel gioco prendono l'acqua dei fiumi (kit_library.gd).
 # Va caricato dopo cedar_flora_west.py (che porta cedar_cascade.py).
 POOL_Z = .30
 POOL_SEED = 7300 + 15 * 23                                                    # il seme che il pezzo ha in FLORA
@@ -77,7 +77,13 @@ def forest_root_pool_wet(R):
         c = pool_pt(r, 308, z)
         left.append(c - side * w)
         right.append(c + side * w)
-    cas_water(mb, left, right)
+    n_ = len(left)
+    vs = [v for pair in zip(left, right) for v in pair]
+    fs = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n_ - 1)]
+    old = getattr(mb, 't', None)
+    mb.t = None
+    mb.add(vs, fs, [uv(PLASTER, .5 + v.x / 6, .5 + v.y / 6) for v in vs], [(1., 1., 1.)] * len(vs), mat=cas_slot(), smooth=False)
+    mb.t = old
     return mb, B
 
 

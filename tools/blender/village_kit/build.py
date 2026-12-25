@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(f"{HERE}/../hollow_plains_house_kit.py").read()
 exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), globals())
 exec(compile(_src[_src.index("import struct\ndef patch"):_src.index("from PIL import Image as PI")], "patch", "exec"), globals())
-for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "hold.py", "avenue.py", "gorge.py", "floe.py", "bamboo.py", "shrine.py", "farm.py", "sink.py", "hand.py", "floe_coast.py", "city.py", "linen.py", "tales.py", "cedar_rites.py", "cedar_homes.py", "sawmill.py", "boats.py", "scenery.py", "chancery.py", "archive.py", "canal204.py", "aqueduct207.py", "gardens206.py", "eight_signs.py", "eight_goods.py", "signs.py", "street201.py", "crafts_marsh.py", "cedar_flora.py", "eight_land.py", "eight_green.py", "eight_edge.py", "cedar_marks.py", "cedar_camp.py", "cedar_stones.py", "little_folk.py", "base.py", "little_folk.py", "cedar_hives.py", "cedar_hunt.py", "cedar_ropes.py", "cedar_loft.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "hold.py", "avenue.py", "gorge.py", "floe.py", "bamboo.py", "shrine.py", "farm.py", "sink.py", "hand.py", "floe_coast.py", "city.py", "linen.py", "tales.py", "cedar_rites.py", "cedar_homes.py", "sawmill.py", "boats.py", "scenery.py", "chancery.py", "archive.py", "canal204.py", "aqueduct207.py", "gardens206.py", "eight_signs.py", "eight_goods.py", "signs.py", "street201.py", "crafts_marsh.py", "cedar_flora.py", "eight_land.py", "eight_green.py", "eight_edge.py", "cedar_marks.py", "cedar_camp.py", "cedar_stones.py", "cedar_rooted.py", "little_folk.py", "base.py", "little_folk.py", "cedar_hives.py", "cedar_hunt.py", "cedar_ropes.py", "cedar_loft.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 ONLY = [a for a in sys.argv[3:] if not a.startswith("--")]
 os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); sc = bpy.context.scene
 MATS.append(MATS[1].copy()); MATS[2].name = "M_HP_HouseLeaf"                                       # terza superficie: foglie a doppia faccia coi colori dei vertici, senza contorno
@@ -75,7 +75,7 @@ for _f in sorted(__import__("glob").glob(f"{HERE}/detail_*.py")):
     try: exec(compile(open(_f).read(), os.path.basename(_f), "exec"), globals())
     except Exception as e: print("DETAIL", _f, "non caricato:", repr(e))
 ALL.update(DETAIL)
-for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "cedar_shop_resin.py", "cedar_shop_whet.py", "cedar_corner_colliers.py", "cedar_corner_spring.py", "cedar_flora_west.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "cedar_shop_resin.py", "cedar_shop_whet.py", "cedar_corner_colliers.py", "cedar_corner_spring.py", "cedar_flora_west.py", "cedar_water_steps.py", "cedar_water_weir.py", "cedar_fall.py", "cedar_pool.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 CEDAR_WEST = {**CHARCOAL, **HERBALIST, **SHOP_HERB, **SHOP_RESIN, **SHOP_WHET, **CORNER_COLLIERS, **CORNER_SPRING, **FLORA_WEST}   # nuclei di Cedar Deep
 ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumerate(CEDAR_WEST)})
 ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
@@ -83,6 +83,7 @@ exec(compile(open(f"{HERE}/eight_zones.py").read(), "eight_zones.py", "exec"), g
 exec(compile(open(f"{HERE}/coast_terraces.py").read(), "coast_terraces.py", "exec"), globals()); ALL.update(TERRACES)   # terrazze sopra il porto dei Narrows, in coda
 exec(compile(open(f"{HERE}/scrivenhold_city.py").read(), "scrivenhold_city.py", "exec"), globals())   # Scrivenhold dalle tavole: parti e registrazione in quel file
 exec(compile(open(f"{HERE}/coast_farshore.py").read(), "coast_farshore.py", "exec"), globals()); ALL.update(FARSHORE)   # palafitte e saline dei Narrows, sempre in coda
+exec(compile(open(f"{HERE}/cedar_leat.py").read(), "cedar_leat.py", "exec"), globals()); ALL.update(LEAT)   # canale di legno della segheria di Cedar Deep, in coda: i semi degli altri non si muovono
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue

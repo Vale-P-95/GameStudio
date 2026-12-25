@@ -66,6 +66,15 @@ const RIVER_LOOK := {
 	"threads": 1.0,
 	"flow": "cedar_run",
 }
+## The spills that join the river: the same water, shallow and without its baked current.
+const RILL_LOOK := {
+	"water_color": Color("#17303A"),
+	"light_color": Color("#33596A"),
+	"foam_color": Color("#C9D6D2"),
+	"mirror": 0.25,
+	"clearness": 0.6,
+	"threads": 1.0,
+}
 const SPRING_DEEP := Color("#1E5A66")
 const SPRING_SHALLOW := Color("#4FA3A0")
 const SPRING_VISIBLE_TO := 160.0
@@ -297,6 +306,12 @@ func _build_river() -> void:
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+	# The spill of the pool among the roots, down to the river.
+	for spill: Dictionary in layout.data.get("rills", []):
+		var rill := Brook.new()
+		rill.name = "Rill_%s" % spill["piece"]
+		rill.setup(spill["pts"], float(spill["width_m"]), height_at, RILL_LOOK)
+		add_child(rill)
 
 
 ## The still water of the springs of the outposts, a disc inside each stone rim.

@@ -89,7 +89,7 @@ PATHS = {
     "dark_approach": dict(kind="trail", pts=[(30, -205), (10, -235), (-5, -265), (-20, -300)]),
     "pact_return": dict(kind="return", pts=[(-20, -300), (-45, -200), (-60, -80), *gorge.RETURN_PATH, (38, 97), (48, 135), (45, 170), (35, 183), (34.5, 190), (30, 200), (40, 290), (6, 336), (-8, 341), (-20, 352), (-33, 358), village.ROAD[7], village.ROAD[6], village.ROAD[5], village.ROAD[village.HUB]]),
     "log_slide": dict(kind="slide", pts=[(-60, 120), (-55, 200), (-50, 290), (-47, 358)]),
-    "basajaun_trail": dict(kind="tracking", pts=[(30, 200), (34.5, 190), (36, 176), (62, 175), (130, 190), (230, 160), (330, 100)]),
+    "basajaun_trail": dict(kind="tracking", pts=[(30, 200), (34.5, 190), (36, 176), (56.5, 177), (60, 185.5), (63.8, 188), (68.8, 186.8), (76, 186), (130, 190), (230, 160), (330, 100)]),
     "curupira_trail": dict(kind="tracking", pts=[(-290, 210), (-340, 130), (-345, 40)]),
     "fox_trail": dict(kind="tracking", pts=[(-60, -80), (-170, -110), (-300, -125), (-385, -125)]),
     "mapinguari_trail": dict(kind="tracking", pts=[(120, 380), (210, 340), (290, 300)]),
@@ -329,6 +329,7 @@ def build_height():
     h = village.shape(X, Z, h, gorge_info["yard_y"])
     h = forest_floor(X, Z, h)
     h = sawmill.shape(X, Z, h)
+    h = gen_water.shape(X, Z, h, RIVER)
     # sorgenti: una piccola conca
     for p in POIS:
         if p["kind"] == "inkwell":
@@ -618,8 +619,8 @@ def main():
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
         gorge=gorge_info, objects=built + water + prop_objects, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps() + prop_lamps, yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
-                sawmill_water=sawmill.water(h), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
-        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 4.0] for o in water] + floor.walked(),
+                sawmill_water=sawmill.water(h), rills=gen_water.rills(h, RIVER), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
+        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 4.0] for o in water] + gen_water.wet(h, RIVER) + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,
         arenas=dict(leshy=LESHY_ARENA, sasabonsam=WATCH_RIDGE, humbaba=GREAT_CEDAR_ARENA),

@@ -63,7 +63,7 @@ def fl_mossball(mb, R, p, r, h, fuzz=1.):
     for _ in range(int(L3(95, 14, 0)*r*r*fuzz*1.6)):
         a, t = R.uniform(0, 6.28), math.sqrt(R.random())*.95; q = at(a, t); nn = Vector((q.x-p.x, q.y-p.y, h*.8*(1-t*t)+.15)).normalized()
         st_clump(mb, R, q-nn*.01, nn, R.uniform(.035, .075)*min(1.3, .6+r), R.choice(ST_MOSS[1:]+ST_MOSS[1:2]), h=.55)
-def fl_tuft(mb, R, pts, s=1.): st_grass(mb, R, pts, s)
+def fl_cedar_tuft(mb, R, pts, s=1.): st_grass(mb, R, pts, s)
 def fl_wood(mb, R, a, b, r, r1=None, col=FL_WOOD, ends=(1, 1), wob=.1, seg=None):
     with tint(mb, col): log(mb, st_sub(R), a, b, r, r1 or r*.92, wob=wob, ends=ends, seg=seg)
 def fl_post(mb, R, x, y, z0, z1, r=.1, rope=True):
@@ -185,7 +185,7 @@ def forest_hollow_cedar(R):
     for sg in (-1, 1):
         for x, y, s in ((2.9, 3.3, .9), (4.2, 1.9, .65), (2.4, 4.4, .5)): fl_rock(mb, R, (sg*x, sg*y if y > 4 else -y, -.1), (s*1.2, s, s*.8), rz=rg.uniform(0, 90))
     st_ferns(mb, R, [(-2.7, -3.9, 0, .8), (2.6, -3.8, 0, .9), (-4.4, -1.2, 0, .7), (4.3, .8, 0, .8), (-2.6, 3.9, 0, .7), (2.9, 3.7, 0, .7), (-1.9, -3.1, 2.3, .5), (2.3, -2.7, 1.6, .55)])
-    fl_tuft(mb, R, [(x, y) for x, y in ((-2.2, -4.2), (2.0, -4.3), (-4.0, -2.2), (4.1, -2.1), (-4.5, .6), (4.4, -.6), (-2.0, 4.3), (2.1, 4.2))], 1.4)
+    fl_cedar_tuft(mb, R, [(x, y) for x, y in ((-2.2, -4.2), (2.0, -4.3), (-4.0, -2.2), (4.1, -2.1), (-4.5, .6), (4.4, -.6), (-2.0, 4.3), (2.1, 4.2))], 1.4)
     B = [low_side(sg, rad, W) for sg in (-1, 1)]
     return mb, B
 def low_side(sg, rad, W):
@@ -246,7 +246,7 @@ def forest_split_cedar(R):
         for j, s in enumerate((-.7, .6, 0)): fl_pad(mb, rg, q.lerp(Vector(p), .35*(2-j)/2), a+s, l*(.7+.12*j), .4)
     for x, y, s in ((-1.6, -1.3, .8), (.3, -1.9, .65), (1.7, -.9, .9), (-.6, -2.2, .5)): fl_rock(mb, R, (x, y, -.15), (s*1.2, s, s*.8), rz=rg.uniform(0, 90))
     st_ferns(mb, R, [(-2.4, -1.5, 0, .7), (2.5, -1.4, 0, .75), (1.0, -2.3, 0, .5), (-2.2, 1.6, 0, .6)])
-    fl_tuft(mb, R, [(-2.8, -.4), (2.9, -.2), (-1.2, -2.6), (1.4, -2.4), (.0, 2.4), (-2.0, 1.0)], 1.2)
+    fl_cedar_tuft(mb, R, [(-2.8, -.4), (2.9, -.2), (-1.2, -2.6), (1.4, -2.4), (.0, 2.4), (-2.0, 1.0)], 1.2)
     return mb, [((-1.45, -1.3, -.3), (1.45, 1.3, 3.0)), ((-1.9, -.4, 3.0), (1.5, .9, 7.0))]
 def forest_sawn_stump(R):
     """Grande ceppo segato con gli anelli in vista, radici larghe e ributti: piano a 1,7 m, diametro del taglio 2,7."""
@@ -264,7 +264,7 @@ def forest_sawn_stump(R):
         a = -1.57+(k-2)*.75; p = Vector((math.cos(a)*1.45, math.sin(a)*1.45, H-.12)); fl_ivy(mb, R, [p, p+Vector((math.cos(a)*.14, math.sin(a)*.14, -.3)), p+Vector((math.cos(a)*.22, math.sin(a)*.22, -.75))], 22, .07)
     fl_rock(mb, R, (1.5, -2.5, -.12), (.6, .45, .34), rz=20, moss=1.)
     st_ferns(mb, R, [(-2.2, -1.4, 0, .65), (2.3, -1.1, 0, .7), (-1.0, -2.0, 0, .45), (1.0, 2.2, 0, .6), (-2.3, .9, 0, .5)])
-    fl_tuft(mb, R, [(-1.7, -2.1), (.3, -2.4), (2.6, -.1), (-2.7, -.2), (1.9, 1.6), (-1.5, 2.0)], 1.1)
+    fl_cedar_tuft(mb, R, [(-1.7, -2.1), (.3, -2.4), (2.6, -.1), (-2.7, -.2), (1.9, 1.6), (-1.5, 2.0)], 1.1)
     st_leaves(mb, R, -2.6, 2.6, -2.7, -1.9, 24)
     a = [(math.cos(6.283*i/12), math.sin(6.283*i/12)) for i in range(12)]
     V = [(x*r, y*r, z) for r, z in ((2.1, -.2), (1.45, .6), (1.36, H)) for x, y in a]
@@ -311,7 +311,7 @@ def forest_log_stair(R):
         p = A.lerp(Bp, (x-A.x)/(Bp.x-A.x))
         great_root(mb, [(x, sg*.3, p.z-r*.55), (x+.25, sg*.85, p.z*.45), (x+.5, sg*1.25, .12), (x+1.1, sg*1.6, -.12)], lambda t: .2*(1-.8*t), L3(9, 7, 5), L3(11, 6, 4), x*3+9)
     st_ferns(mb, R, [(-5.4, -.9, 0, .6), (-2.2, -.9, 0, .7), (1.5, -1.0, 0, .55), (4.1, -1.3, 0, .6), (-3.0, .9, 0, .6)])
-    fl_tuft(mb, R, [(-5.6, -.4), (-3.9, -.95), (-1.4, -.85), (.6, -.9), (5.4, -.9), (2.2, -1.0), (0, 1.0), (-4.6, .9)], 1.2)
+    fl_cedar_tuft(mb, R, [(-5.6, -.4), (-3.9, -.95), (-1.4, -.85), (.6, -.9), (5.4, -.9), (2.2, -1.0), (0, 1.0), (-4.6, .9)], 1.2)
     st_leaves(mb, R, -5.6, 5.4, -1.8, -.9, 30)
     return mb, [((-2.9, -.55, ramp(-2.9)-.6), (2.3, .55, 0), ramp(-2.9), ramp(2.3), 'x'), ((-5.2, -.7, -.1), (-2.9, .7, 0), ramp(-5.2)-.1, ramp(-2.9), 'x'), ((2.3, -.8, -.1), (5.0, .9, ramp(2.3)))]
 def forest_nurse_log(R):
@@ -330,7 +330,7 @@ def forest_nurse_log(R):
         x = rg.uniform(-1.9, 1.6); fl_bark_strip(mb, rg, (x, -r*rg.uniform(.75, .98), rg.uniform(.3, .8)), rg.uniform(.5, 1.0))
     for x, y, s in ((-2.3, -.45, .42), (-.2, -.78, .34), (1.9, -.6, .38), (2.5, .2, .3), (.9, .7, .4)): fl_cob(mb, R, (x, y, s*.2), (s*1.3, s, s*.6), moss=.5)
     st_ferns(mb, R, [(-2.0, -.8, 0, .4), (1.4, -.85, 0, .45), (2.6, -.3, 0, .35)])
-    fl_tuft(mb, R, [(-2.4, -.1), (-1.0, -.8), (.6, -.82), (2.3, -.55), (-1.5, .8), (1.7, .75), (2.7, .3, .0)], 1.0)
+    fl_cedar_tuft(mb, R, [(-2.4, -.1), (-1.0, -.8), (.6, -.82), (2.3, -.55), (-1.5, .8), (1.7, .75), (2.7, .3, .0)], 1.0)
     return mb, [low_mesh(G, L3(4, 3, 2), 8)]
 def fl_bark_strip(mb, R, p, L):
     """Lembo di corteccia rossa staccato, chiaro di sotto."""
@@ -360,7 +360,7 @@ def forest_glow_caps(R):
         fl_cap(mb, R, (x, y, .02), r, h, ring=r > .15, lean=.14)
     for x, y, s in ((-.45, .2, .5), (.35, .28, .45), (.6, -.05, .32)): fl_cob(mb, R, (x, y, .02), (s, s*.8, .16), moss=.8)
     for x, y, r in ((0, 0, .34), (-.4, -.08, .2), (.45, -.18, .22)): fl_mossball(mb, R, (x, y, -.02), r, .09, 1.2)
-    fl_tuft(mb, R, [(-.55, -.2), (-.1, .35), (.75, -.25), (.2, -.33)], .6)
+    fl_cedar_tuft(mb, R, [(-.55, -.2), (-.1, .35), (.75, -.25), (.2, -.33)], .6)
     return mb, []
 def fl_bracket(mb, R, p, az, r, col=None):
     """Fungo a mensola a fasce chiare e brune, orlo crema ondulato, sotto chiaro."""
@@ -382,7 +382,7 @@ def forest_bracket_chunk(R):
     for x, s in ((-.3, .3), (.12, .36), (.45, .22)): fl_mossball(mb, R, (x, .15, .60+.25*x), s, .12)
     for x, y, s in ((-.6, -.15, .4), (.5, -.1, .5), (.1, .5, .4)): fl_cob(mb, R, (x, y, .04), (s, s*.8, .18), moss=.7)
     for k, (x, y, r) in enumerate(((.75, -.38, .15), (.93, -.3, .11))): fl_bracket(mb, R, (x, y, .08), -1.57, r)
-    fl_tuft(mb, R, [(-.8, -.2), (-.1, -.45), (.7, .0), (-.4, .5)], .7)
+    fl_cedar_tuft(mb, R, [(-.8, -.2), (-.1, -.45), (.7, .0), (-.4, .5)], .7)
     return mb, [((-.75, -.25, -.1), (.7, .5, .8))]
 def forest_berry_bush(R):
     """Arbusto di bacche rosse a grappoli pendenti: largo 1,7 m, alto 1,6."""
@@ -404,7 +404,7 @@ def forest_berry_bush(R):
     st_ferns(mb, R, [(-.55, -.3, 0, .35), (.6, -.1, 0, .3)])
     for i in range(L3(40, 14, 0)):
         a = rg.uniform(0, 6.28); d = rg.uniform(.2, .75); fl_leaf(mb, rg, (math.cos(a)*d, math.sin(a)*d, .05), (math.cos(a), math.sin(a), .5), rg.uniform(.08, .14), FL_LEAF[1])
-    fl_tuft(mb, R, [(-.3, -.35), (.35, -.3), (-.5, .3), (.45, .35)], .7)
+    fl_cedar_tuft(mb, R, [(-.3, -.35), (.35, -.3), (-.5, .3), (.45, .35)], .7)
     return mb, []
 def fl_frond(mb, R, base, az, L, lean, col, w=.16, curl=0.):
     """Fronda di felce: costa ad arco e pinne appuntite ai due lati; curl arrotola la punta a pastorale."""
@@ -427,7 +427,7 @@ def forest_sword_fern_giant(R):
     for i in range(17):
         a = 2.39996*i; inner = i < 6
         fl_frond(mb, rg, (math.cos(a)*.14, math.sin(a)*.14, 0), a, rg.uniform(1.7, 2.15) if inner else rg.uniform(1.1, 1.65), rg.uniform(8, 28) if inner else rg.uniform(42, 72), rg.choice(('#2E501E', '#3C6224', '#4E7428')), rg.uniform(.11, .14))
-    fl_mossball(mb, R, (0, 0, -.04), .34, .16); fl_tuft(mb, R, [(-.35, -.2), (.3, -.25), (.1, .35)], .8)
+    fl_mossball(mb, R, (0, 0, -.04), .34, .16); fl_cedar_tuft(mb, R, [(-.35, -.2), (.3, -.25), (.1, .35)], .8)
     return mb, []
 def forest_fiddlehead_clump(R):
     """Felci a pastorale: fronde giovani con la punta arrotolata, alte 1,3 m."""
@@ -438,7 +438,7 @@ def forest_fiddlehead_clump(R):
     fl_mossball(mb, R, (0, 0, -.03), .24, .14)
     for i in range(L3(16, 6, 0)):
         a = rg.uniform(0, 6.28); fl_leaf(mb, rg, (math.cos(a)*.15, math.sin(a)*.15, .05), (math.cos(a), math.sin(a), .5), rg.uniform(.12, .22), '#5A4A1E', .2)
-    fl_tuft(mb, R, [(-.25, -.2), (.25, -.15), (0, .28)], .6)
+    fl_cedar_tuft(mb, R, [(-.25, -.2), (.25, -.15), (0, .28)], .6)
     return mb, []
 def fl_strands(mb, R, a, b, drop, k):
     """Barbe di muschio appese fra a e b: filamenti a nastro stretto con ciuffetti."""
@@ -463,7 +463,7 @@ def forest_beard_moss(R):
         fl_strands(mb, rg, (x0, 0, H+.02), (x1, 0, H+.02), drop, k)
     for x in (-1.2, -.3, .6, 1.2): fl_mossball(mb, R, (x, 0, H+.08), .17, .1, .6)
     for x in (-.95, .9): st_rope(mb, [(x, -.11, H+.02), (x, 0, H+.17), (x, .11, H+.02), (x, 0, H-.07), (x, -.11, H+.02)], .022)
-    fl_tuft(mb, R, [(-.2, .0), (.3, .05)], .25)
+    fl_cedar_tuft(mb, R, [(-.2, .0), (.3, .05)], .25)
     return mb, []
 def forest_moss_mound(R):
     """Cuscini gonfi di muschio su lastre di scisto scuro, 2,4 m."""
@@ -473,7 +473,7 @@ def forest_moss_mound(R):
     B.append(fl_rock(mb, R, (0, 0, -.1), (1.7, 1.1, .45), rz=4, moss=0, cuts=4))
     for x, y, z, r, h in ((-.45, .05, .22, .62, .50), (.3, .12, .22, .66, .62), (.72, -.1, .14, .45, .32), (-.05, -.28, .2, .48, .36), (-.95, -.08, .08, .36, .24)):
         fl_mossball(mb, R, (x, y, z), r, h, .85)
-    fl_tuft(mb, R, [(-1.3, .1), (1.3, -.2), (0, -.8), (.6, .75)], .6)
+    fl_cedar_tuft(mb, R, [(-1.3, .1), (1.3, -.2), (0, -.8), (.6, .75)], .6)
     return mb, B
 def fl_flower(mb, R, p, h):
     """Fiorellino bianco a cinque petali sul suo gambo, con due foglie."""
@@ -510,7 +510,7 @@ def forest_flora_outcrop(R):
     fl_wood(mb, R, (-.55, .85, 3.0), (.95, .35, 3.05), .11, .05, ends=(0, 0), seg=3)
     for x, y, s in ((.3, .2, 1), (.9, -.1, -1)): fl_pad(mb, rg, (x+.1, .55-x*.2, 3.08), -.6*s, .85, .35)
     fl_strands(mb, rg, (-.05, .7, 3.0), (.95, .36, 3.0), 1.45, 12)
-    st_leaves(mb, R, -1.8, 1.8, -1.5, -.9, 20); fl_tuft(mb, R, [(-1.0, -.9), (.8, -1.15), (1.9, .2), (-2.0, .2), (0, 1.2)], 1.0)
+    st_leaves(mb, R, -1.8, 1.8, -1.5, -.9, 20); fl_cedar_tuft(mb, R, [(-1.0, -.9), (.8, -1.15), (1.9, .2), (-2.0, .2), (0, 1.2)], 1.0)
     return mb, B[:4]
 # ====================== tavola 103: acqua, rive, guadi (senza acqua)
 def fl_wall(mb, R, x0, x1, y0, y1, z, moss=.7, row=.42, wd=.75):
@@ -565,7 +565,7 @@ def forest_stream_steps(R):
         fl_wood(mb, R, (x, y, z_), (x+1.6, y+.62, z_+.04), .16, .14)
     st_lash(mb, -2.35, -3.9, .2, .34, 3)
     st_ferns(mb, R, [(x, y, .4*int((y+4.8)/2.4)+.4, s) for x, y, s in ((-2.3, -3.6, .7), (2.35, -.8, .65), (-2.3, 1.2, .7), (2.3, 3.2, .7), (2.4, -4.3, .6))])
-    fl_tuft(mb, R, [(sg*2.0, -4.6+1.3*i, .4*int(1.3*i/2.4+.08)+.42) for i in range(7) for sg in (-1, 1)], .9)
+    fl_cedar_tuft(mb, R, [(sg*2.0, -4.6+1.3*i, .4*int(1.3*i/2.4+.08)+.42) for i in range(7) for sg in (-1, 1)], .9)
     fl_pebbles(mb, R, -1.5, 1.5, -5.6, -4.8, -.03, 12, (.15, .4))
     st_leaves(mb, R, -2.0, 2.0, -5.5, -4.9, 16)
     return mb, B
@@ -595,7 +595,7 @@ def forest_fall_cleft(R):
     fl_pebbles(mb, R, -1.4, 1.4, -1.0, .7, -.02, 26)
     with tint(mb, FL_WOOD): log(mb, st_sub(R), (-2.5, -1.35, .2), (-.5, -1.85, .14), .17, .15)
     st_ferns(mb, R, [(x, y, z, s) for x, y, z, s in ((-2.9, -.9, 0, .8), (2.8, -1.0, 0, .75), (-1.3, -.15, 1.95, .5), (1.35, -.1, 1.95, .55), (-2.5, -.25, 1.2, .6), (2.6, -.2, 1.2, .5))])
-    fl_tuft(mb, R, [(-2.2, -1.3), (-1.1, -1.75), (1.2, -1.7), (2.3, -1.2), (-3.2, -.2), (3.2, -.2)], 1.1)
+    fl_cedar_tuft(mb, R, [(-2.2, -1.3), (-1.1, -1.75), (1.2, -1.7), (2.3, -1.2), (-3.2, -.2), (3.2, -.2)], 1.1)
     return mb, [((-3.3, .1, -.2), (-.6, 1.9, 3.8)), ((.6, .1, -.2), (3.3, 1.9, 3.8)), ((-.6, 1.1, -.2), (.6, 2.0, 4.9))]
 def forest_root_pool(R):
     """Polla cinta da grandi radici: diametro interno 4 m, scarico a destra davanti. Pelo dell'acqua a z = 0,30; fondo di ciottoli a z = 0."""
@@ -625,7 +625,7 @@ def forest_root_pool(R):
         a = 2.39996*i; z_ = 2.9+i*.27; fl_pad(mb, rg, (math.cos(a)*.3, 3.18+math.sin(a)*.3, z_), a, 2.2*(1-i/21)*rg.uniform(.9, 1.15), .4)
     for i in range(3): fl_pad(mb, rg, (0, 3.25, 7.05), i*2.1, .65, .3)
     st_ferns(mb, R, [(*P(3.0, a, 0)[:2], 0, s) for a, s in ((150, .65), (215, .55), (10, .6), (335, .5), (80, .6), (265, .4))])
-    fl_tuft(mb, R, [P(3.0, a, 0) for a in (130, 190, 240, 275, 350, 30, 60)], 1.1)
+    fl_cedar_tuft(mb, R, [P(3.0, a, 0) for a in (130, 190, 240, 275, 350, 30, 60)], 1.1)
     st_leaves(mb, R, -2.6, 2.0, -3.0, -2.4, 18)
     return mb, B+[((-1.0, 2.0, -.2), (1.0, 3.9, 2.0))]
 def forest_arch_footbridge(R):
@@ -653,7 +653,7 @@ def forest_arch_footbridge(R):
         with tint(mb, '#8A5030'): plank(mb, st_sub(R), (sg*3.1, 0, .06), (.5, 1.9, .16), long=1, bev=.03)
     fl_pebbles(mb, R, -1.5, 1.5, -1.2, 1.2, -.04, 10, (.2, .45))
     st_ferns(mb, R, [(-3.4, -1.1, 0, .55), (3.4, 1.0, 0, .55), (2.9, -1.3, 0, .45)])
-    fl_tuft(mb, R, [(x, y) for x in (-3.4, 3.4) for y in (-1.0, .4, 1.3)], .9)
+    fl_cedar_tuft(mb, R, [(x, y) for x in (-3.4, 3.4) for y in (-1.0, .4, 1.3)], .9)
     q = 10; V = [(x, y, zz) for x in (lerp(-3.35, 3.35, i/q) for i in range(q+1)) for y, zz in ((-.82, z(x)), (.82, z(x)), (-.82, z(x)-.25), (.82, z(x)-.25))]
     F = [f for i in range(q) for k in (i*4,) for f in ((k, k+1, k+5, k+4), (k+2, k+6, k+7, k+3), (k, k+4, k+6, k+2), (k+1, k+3, k+7, k+5))]
     B = [('mesh', V, F)]+[((-2.75, sg*.88-.06, .2), (2.75, sg*.88+.06, 0), 1.5, 1.5, 'x') for sg in (-1, 1) if False]
@@ -682,7 +682,7 @@ def forest_log_weir(R):
     fl_pebbles(mb, R, -2.0, 2.0, -1.4, -.6, -.03, 16)
     for x in (-2.45, -1.4, 1.4, 2.45): fl_mossball(mb, R, (x, .02, r*5.45), .24, .08, .8)
     st_ferns(mb, R, [(-3.2, -1.1, 0, .55), (3.1, -1.0, 0, .5), (-3.9, .9, 0, .6), (3.85, 1.6, 0, .55)])
-    fl_tuft(mb, R, [(-3.9, -.6), (-2.6, -1.15), (2.7, -1.2), (3.9, -.3), (3.75, .9), (-3.7, 1.9)], 1.0)
+    fl_cedar_tuft(mb, R, [(-3.9, -.6), (-2.6, -1.15), (2.7, -1.2), (3.9, -.3), (3.75, .9), (-3.7, 1.9)], 1.0)
     return mb, [((-2.7, -.4, -.3), (-.68, .45, 1.1)), ((.68, -.4, -.3), (2.7, .45, 1.1)), ((-.68, -.3, -.3), (.68, .35, .68)), ((-3.7, -.75, -.3), (-2.7, .65, 1.1)), ((2.7, -.75, -.3), (3.7, .65, 1.1)),
                 ((-3.6, .65, -.3), (-2.75, 2.45, .95)), ((2.75, .65, -.3), (3.6, 2.45, .95))]
 def forest_ford_stones(R):
@@ -697,7 +697,7 @@ def forest_ford_stones(R):
         for i in range(5):
             s = rg.uniform(.3, .7); fl_rock(mb, R, (sg*rg.uniform(.95, 1.7), -2.8+i*1.4+rg.uniform(-.3, .3), -.12), (s*1.2, s, s*.6), rz=rg.uniform(0, 180), moss=.35, cuts=4)
     fl_pebbles(mb, R, -1.5, 1.5, -3.6, 3.6, -.03, 70, (.1, .26))
-    for y in (-3.55, 3.55): fl_tuft(mb, R, [(-1.0, y), (.9, y), (-1.6, y*.8), (1.6, y*.85)], 1.0)
+    for y in (-3.55, 3.55): fl_cedar_tuft(mb, R, [(-1.0, y), (.9, y), (-1.6, y*.8), (1.6, y*.85)], 1.0)
     st_leaves(mb, R, -1.2, 1.2, -3.6, -3.0, 10)
     return mb, B
 def forest_bank_edge(R):
@@ -714,7 +714,7 @@ def forest_bank_edge(R):
     great_root(mb, [(.55, .45, .55), (-.2, .05, .52), (-.9, -.2, .4), (-1.4, -.5, -.12)], lambda t: .12*(1-.7*t), L3(8, 6, 5), L3(11, 6, 4), 8.)
     fl_pebbles(mb, R, -2.0, 2.0, -1.15, -.65, -.03, 30)
     st_ferns(mb, R, [(-1.35, .35, .55, .6), (1.6, .3, .55, .5)])
-    fl_tuft(mb, R, [(-1.9, .4, .55), (-.6, .45, .6), (.0, .3, .62), (.9, .5, .55), (1.85, .35, .5), (-1.1, -.75), (.5, -.8)], 1.0)
+    fl_cedar_tuft(mb, R, [(-1.9, .4, .55), (-.6, .45, .6), (.0, .3, .62), (.9, .5, .55), (1.85, .35, .5), (-1.1, -.75), (.5, -.8)], 1.0)
     st_leaves(mb, R, -1.8, 1.8, -.2, .5, 14, z=.66)
     return mb, [((-2.0, -.25, -.2), (2.0, .7, .55))]
 def fl_piece(fn, seed):
