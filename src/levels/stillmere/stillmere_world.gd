@@ -251,7 +251,6 @@ func _build_level_content() -> void:
 		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
 	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
-	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
 	layout.data["trodden"] = (
 		StillmereLevels.footprints(levels_path)
@@ -261,6 +260,7 @@ func _build_level_content() -> void:
 		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 	)
+	KelpieScenes.settle(self, LAYER_BANK)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()

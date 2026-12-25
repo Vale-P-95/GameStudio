@@ -36,6 +36,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
 | Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
 | Erba che sente chi passa | adattata | spenta | manca la prova in uno scontro vero | [scheda](#terreno-che-sente-chi-passa) |
+| Acqua sotto un villaggio | adattata | in uso | palafitte con i piedi nell'acqua | [scheda](#acqua-sotto-un-villaggio) |
 
 ### Fluidità e memoria
 
@@ -74,8 +75,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Dal concept al modello di una creatura | adattata | in uso | quattro viste evitano fianchi inventati | [scheda](#dal-concept-al-modello-di-una-creatura) |
 | Isole UV grandi con xatlas | trovata | in uso | niente migliaia di schegge | [scheda](#isole-uv-grandi-con-xatlas) |
 | Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
+| Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
+| Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
 
 ### Strumenti di misura e controllo
 
@@ -96,6 +99,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Pennellate ancorate in lontananza | inventata | scartata | Valerio: non basta pennellare, serve tridimensionalità | [scheda](#pennellate-ancorate-in-lontananza) |
 | Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
 | Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
+| Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
 | HairMesh | trovata | scartata per ora | capelli peggiori di quelli di oggi | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
@@ -239,6 +243,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
 - **Dove sta:** `assets/art/3d/props/containers/`.
 
+### Luoghi con una funzione, letti da un elenco
+- **Stato:** in uso a Scrivenhold e a Floe.
+- **Problema:** i luoghi nuovi erano solo scenografia, e ogni terra avrebbe chiesto codice proprio.
+- **Come funziona:** `LandServices` (`src/levels/services/`) legge `<terra>_services.json` e costruisce segni sulla mappa, vedette, macchine, banchi, soste, lenze e cera calda; l'altezza viene dal terreno. I prezzi sono quelli del documento di design e una prova li confronta.
+- **Misurato:** cloud: Wren, mossa come da un giocatore, sale la torre, usa il montacarichi nei due sensi e raggiunge ogni banco (`tools/godot/verify_scrivenhold_services.tscn`). Millisecondi e memoria sul PC **non misurati**.
+- **Regole:** [luoghi-con-funzione.md](../design/mechanics/luoghi-con-funzione.md).
+
 ### Memoria della posa (animazione viva)
 - **Stato:** nel gioco su hodag, humbaba, kappa, mapinguari, sasabonsam, tarantasio, leshy, uomo selvatico e squonk. Manca il kelpie (non ancora nel gioco). Il prototipo resta in `prototypes/anim_viva/`.
 - **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
@@ -281,6 +292,24 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud, 143 minuti di gioco in 7 terre, stanze e Sentina, stesso giro prima e dopo: scatti gravi da 3518 a 265, critici da 1793 a 15, secondi dentro il corpo di Wren da 291 a 12, sott'acqua da 41 a 14. Costo 0,09-0,18 ms per fotogramma sul processore del cloud; PC non misurato. Tabella ed elenco dei difetti in `production/qa/telecamera-2026-12-25.md`.
 - **Limiti:** sotto un metro di spazio (stanze minuscole, sottoscala) resta addosso a Wren. Non rende trasparenti gli oggetti: chiome grandi e mobili alti possono coprirla. Un giro della vista partito di scatto accanto allo stipite di una porta accorcia ancora la distanza in fretta.
 - **Dove sta:** `src/gameplay/player/camera_arm.gd`, `player_camera.gd`, `interior_room.gd` (`_add_camera_walls`); prove in `tests/unit/player/test_camera_arm.gd` e `tests/integration/player/test_camera_course.gd`.
+
+### Facce che nessuno vede
+- **Stato:** in uso per i pezzi `late_*` del kit dei villaggi.
+- **Problema:** teste di trave dentro il muro, retro delle pietre, tavole sepolte: triangoli pagati e mai visti.
+- **Come funziona:** da ogni triangolo partono raggi sui due lati, e altri 500 mila arrivano da fuori. Se nessuno passa, la faccia si toglie.
+- **Come si usa:** automatico in `tools/blender/village_kit/build.py`, livelli di dettaglio 0 e 1.
+- **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
+- **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
+- **Dove sta:** `tools/blender/village_kit/lean.py`.
+
+### Acqua sotto un villaggio
+- **Stato:** in uso a Stillmere.
+- **Problema:** le palafitte stavano su un prato asciutto.
+- **Come funziona:** `MarshPools` scava pozze basse nell'area del villaggio e lascia asciutti i punti elencati in `dry` (oggetti, reperti, strade, passi dei paesani). Il file dell'altezza non cambia.
+- **Come si usa:** `python3 design/levels/stillmere/village_fen.py` dopo ogni spostamento nel borgo.
+- **Misurato:** nessuna texture in più. Millisecondi non misurati.
+- **Limiti:** l'acqua resta sotto 0,4 m: si guada, non si nuota.
+- **Dove sta:** `src/levels/stillmere/marsh_pools.gd`, chiave `pools.fens`.
 
 ## Tecniche pronte ma spente
 
@@ -612,6 +641,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funzionava:** immagini tonde del sole disegnate a terra e sull'erba dove la chioma ha un varco.
 - **Perché no:** cloud, 25/12/2026: sull'erba fitta diventano puntini, e la vista peggiora rispetto a oggi.
 - **Dove sta:** codice non unito; lo studio è in [ricerche/ombre](ricerche/ombre/README.md).
+
+### Acqua a strati dipinti
+- **Perché era stata proposta:** un video mostra l'acqua di Wind Waker, dipinta con pochi strati di schiuma, leggera per la scheda.
+- **Perché no:** Valerio (25/12/2026): non gli piace, vuole acqua «verosimile e realistica, proseguendo ciò che stavamo già facendo». Mai provata nel gioco.
+- **Che cosa si fa invece:** si prosegue con l'acqua di oggi (`storybook_water.gdshader`, `storybook_brook.gdshader`) e con [Acqua viva](#acqua-viva). Decisione D-068.
+- **Dove sta:** [ricerche/video-youtube](ricerche/video-youtube/README.md), secondo giro.
 
 ### Precisione di calcolo adattiva (VRS)
 - **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.

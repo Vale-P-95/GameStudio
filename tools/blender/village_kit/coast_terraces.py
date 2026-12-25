@@ -148,7 +148,7 @@ def terrace_sail_loft(R):
         with put(mb, x, .12, .9):
             with tint(mb, T_DARK): lathe(mb, [(.1, 0, 1), (.1, .02, 1), (.035, .03, .7), (.035, .15, .7), (.1, .16, 1), (.1, .18, 1), (0, .18, .9)], WOODS[1], n=L3(12, 8, 6))
             t_ring(mb, (0, 0, .09), .06, .03, (ROPE, '#E6D6B0', CORAL)[i], 12)
-    basket(mb, R, 1.55, .55, 0, .34, .3); [log(mb, R, (1.45+.1*i, .55, .2), (1.5+.14*i, .62, .95+.1*i), .045, wob=.05, seg=2) for i in range(3)]
+    coast_basket(mb, R, 1.55, .55, 0, .34, .3); [log(mb, R, (1.45+.1*i, .55, .2), (1.5+.14*i, .62, .95+.1*i), .045, wob=.05, seg=2) for i in range(3)]
     for x, y in ((2.25, 1.25), (-2.3, 1.2), (-2.35, .55)): goods(mb, R, .06, (('barrel', x, y),))
     goods(mb, R, .06, (('rope', 2.15, .2), ('crate', 1.45, 1.35), ('rope', -1.4, 1.35)))
     for x, y in ((.35, -1.05), (-1.5, .75)):                                                      # sgabelli
@@ -218,7 +218,7 @@ def terrace_smokehouse(R):
         for i in range(5-r_):
             y = .35+i*.2+r_*.1
             log(mb, R, (X+.12, y, .1+r_*.18), (X+.95, y, .1+r_*.18), .095, wob=.14, seg=1)
-    basket(mb, R, X+.7, -1.35, 0, .3, .28, 'fish'); basket(mb, R, x0-.35, -Y+.1, 0, .28, .3, 'salt'); goods(mb, R, 0, (('barrel', X+.35, -1.55), ('barrel', x0+.2, Y-.1), ('crate', x0-.4, .4)))
+    coast_basket(mb, R, X+.7, -1.35, 0, .3, .28, 'fish'); coast_basket(mb, R, x0-.35, -Y+.1, 0, .28, .3, 'salt'); goods(mb, R, 0, (('barrel', X+.35, -1.55), ('barrel', x0+.2, Y-.1), ('crate', x0-.4, .4)))
     lantern(mb, R, .95, -Y-.28, 1.95)
     tufts_at(mb, R, -X, X, Y+.1, Y+.5, 0, L3(12, 6, 3))
     boxes = [((-X-.08, -Y-.08, -.5), (X+.08, Y+.08, H+.3)), ((-X, -.8, H+.3), (X, .8, H+1.2)), ((X+.45, -1.1, 0), (X+1.05, -.02, .9)), ((X, .25, 0), (X+1.0, 1.25, .62)),

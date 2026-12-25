@@ -832,49 +832,136 @@ def carrot(plant, _):
 
 # --- plains sunflower ----------------------------------------------------------------------
 
-def sunflower(plant, _):
-    rng = np.random.default_rng(42)
-    level = plant.level
-    centre = np.array([0.03, -0.07, 1.22])
-    axis = unit(np.array([0.05, -1.0, 0.42]))
+def seed_head(plant, centre, axis, head, tone, wilt=0.0):
+    """The heart of a sunflower: a cushion with a dark ring of seeds and a paler rim of florets.
+    Two bands of the painted disc are laid on it, the seeds twice as large as painted."""
     a, b = side_axes(axis)
-    neck = centre - axis * 0.075
-    path = [np.array([0.05, 0.0, -0.03]), np.array([0.0, 0.01, 0.35]), np.array([-0.015, 0.02, 0.75]),
-            np.array([0.01, 0.055, 1.08]), neck]
-    stalk(plant, "stem_green", path if level < 2 else [path[0], path[2], path[4]], 0.022, 0.017, (7, 4, 3)[level], 0.4)
-    head = 0.125
-    profiles = (
-        [(head * 1.0, 0.0), (head * 0.93, 0.026), (head * 0.72, 0.046), (head * 0.45, 0.036), (head * 0.22, 0.024),
-         (0.002, 0.030)],
-        [(head, 0.0), (head * 0.72, 0.045), (head * 0.3, 0.028), (0.002, 0.03)],
-        [(head, 0.0), (head * 0.65, 0.042), (0.002, 0.032)],
-    )
-    revolve(plant, "sun_disc", centre, axis, profiles[level], (22, 12, 6)[level], 0.5, planar=True)
-    revolve(plant, "bud_scale", centre, axis, [(0.020, -0.07), (head * 0.6, -0.045), (head * 1.0, 0.0)], (14, 8, 5)[level], 0.4)
-    layers = [(22, "sun_ray", 0.215, 0.062, 0.008, 0.0), (20, "sun_ray_b", 0.195, 0.060, -0.008, 0.5)]
-    if level == 2:
-        layers = [(10, "sun_ray", 0.23, 0.105, 0.004, 0.0)]
-    elif level == 1:
-        layers = [(14, "sun_ray", 0.215, 0.085, 0.008, 0.0), (10, "sun_ray_b", 0.19, 0.085, -0.01, 0.5)]
-    for n, piece, length, width, lift, phase in layers:
+    sectors = (16, 10, 6)[plant.level]
+    high = head * (0.42 - 0.16 * wilt)
+    seeds = [(0.002, 0.62, 0.0), (0.34, 0.82, 0.16), (0.62, 0.98, 0.28), (0.78, 0.90, 0.37)]
+    rim = [(0.78, 0.90, 0.46), (0.93, 0.58, 0.66), (1.0, 0.0, 0.77)]
+    if plant.level == 1:
+        seeds, rim = [seeds[0], seeds[2], seeds[3]], [rim[0], rim[2]]
+    if plant.level == 2:
+        seeds, rim = [(0.002, 0.92, 0.0), (0.76, 0.86, 0.37)], [(0.76, 0.86, 0.46), rim[2]]
+    for band in (seeds, rim):
+        points, normals, uvs = [], [], []
+        for r, h, paint_r in band:
+            ring = [-math.tau * j / sectors for j in range(sectors + 1)]
+            flat = [a * math.cos(t) + b * math.sin(t) for t in ring]
+            points.append([centre + f * head * r + axis * high * h for f in flat])
+            normals.append([unit(axis + f * (1.5 * r ** 4 - 0.25 * (r < 0.3))) for f in flat])
+            uvs.append([(0.5 + 0.49 * paint_r * math.cos(t), 0.5 + 0.49 * paint_r * math.sin(t)) for t in ring])
+        plant.grid("sun_disc", points, normals, uvs, tone, 0.5, openness=0.30 if band is seeds else 0.98)
+    revolve(plant, "bud_scale", centre, axis, [(0.018, -head * 0.62), (head * 0.62, -head * 0.40), (head * 1.02, 0.0)],
+            (12, 8, 5)[plant.level], 0.4)
+
+
+def sun_petals(plant, rng, centre, axis, head, rows, wilt=0.0):
+    """Rows of (count, piece, length, width, rise, curl, phase). Near petals are folded along the
+    middle; the tips bend back, and curl over the face when they wilt."""
+    a, b = side_axes(axis)
+    for n, piece, length, width, rise, curl, phase in rows:
         for i in range(n):
-            ang = math.tau * (i + phase) / n + rng.uniform(-0.06, 0.06)
+            ang = math.tau * (i + phase) / n + rng.uniform(-0.07, 0.07)
             out = a * math.cos(ang) + b * math.sin(ang)
-            plant.petal(piece, centre + out * head * 0.82 + axis * lift, out, axis, length * rng.uniform(0.86, 1.1),
-                        width, rng.uniform(0.05, 0.25), -rng.uniform(0.1, 0.4), rng.random(), segments=(4, 2, 1)[level])
-    for i in range((16, 8, 0)[level]):
-        ang = math.tau * (i + 0.25) / (16, 8, 1)[level]
-        out = a * math.cos(ang) + b * math.sin(ang)
-        plant.petal("sun_leaf", centre + out * head * 0.6 - axis * 0.03, out, axis, 0.13, 0.042, -0.15, -0.25, 0.4,
-                    segments=2)
-    leaves = [(0.34, math.pi + 0.15, 0.34), (0.62, -0.1, 0.32), (0.80, math.pi - 0.35, 0.27), (0.22, 0.9, 0.24)]
-    for k, (z, ang, length) in enumerate(leaves):
-        way = around(ang)
-        root = np.array([0.0, 0.015, z])
-        tip = root + way * 0.11 + UP * 0.06
-        stalk(plant, "stem_green", [root, root + way * 0.05 + UP * 0.05, tip], 0.009, 0.006, (4, 3, 3)[level], 0.5)
-        leaf(plant, "sun_leaf", tip - way * 0.01, way, length, length * 0.62, 0.45, 0.75, (6, 3, 2)[level], rng.random(),
-             fold=0.022 if level == 0 else 0.0, share=0.6, twist=-0.45)
+            reach = head * length * rng.uniform(0.84, 1.12)
+            lift, turn = rise * rng.uniform(0.6, 1.4), curl * rng.uniform(0.6, 1.4)
+            steps = (3, 2, 1)[plant.level]
+            root = centre + out * head * 0.90 + axis * head * (0.05 if phase == 0 else -0.05)
+            path = [root + out * reach * t + axis * reach * (lift * t - turn * t * t) + rng.normal(0, 0.05 * wilt, 3) * head * t
+                    for t in np.linspace(0, 1, steps + 1)]
+            side = unit(np.cross(out, axis) + axis * rng.uniform(-0.3, 0.3))
+            plant.strip(piece, path, [head * width] * (steps + 1), side, rng.random(), share=0.6,
+                        fold=(-head * 0.14, 0.0, 0.0)[plant.level], normal=unit(axis + out * 0.35), openness=0.92)
+
+
+def heart_leaf(plant, root, way, length, rise, droop, tone, twist=0.0):
+    """A heart shaped leaf on its stalk, folded into a V, its lobes wider than its point."""
+    level = plant.level
+    tip = root + way * length * 0.36 + UP * length * 0.30
+    if level < 2:
+        stalk(plant, "stem_green", [root, root + way * length * 0.15 + UP * length * 0.20, tip][::(1, 2)[level]], 0.010, 0.007, 3, 0.5)
+    steps = (4, 3, 2)[level]
+    t = np.linspace(0, 1, steps + 1)
+    path = [tip - way * length * 0.10 + way * length * k + UP * length * (rise * k - droop * k * k) for k in t]
+    widths = [length * (1.02 - 0.42 * k) for k in t]
+    side = np.cross(UP, way) + UP * twist
+    plant.strip("sun_leaf", path, widths, side, tone, 0.6, fold=(-length * 0.20, -length * 0.16, 0.0)[level], normal=unit(UP + way * 0.2))
+
+
+def thick_stem(plant, path, r0, r1):
+    stalk(plant, "stem_green", path if plant.level < 2 else [path[0], path[len(path) // 2], path[-1]], r0, r1, (6, 4, 3)[plant.level], 0.4)
+
+
+def sun_leaves(plant, rng, spine, leaves, rise, droop):
+    for i, (t, ang, length) in enumerate(leaves):
+        if plant.level == 2 and i > 2:
+            break
+        k = t * (len(spine) - 1)
+        low = min(int(k), len(spine) - 2)
+        root = spine[low] + (spine[low + 1] - spine[low]) * (k - low)
+        heart_leaf(plant, root, around(ang), length, rise * rng.uniform(0.8, 1.2), droop, rng.random(), rng.uniform(-0.25, 0.25))
+
+
+SUN_ROWS = (
+    [(12, "sun_ray", 1.62, 0.62, 0.30, 0.42, 0.0), (12, "sun_ray_b", 1.50, 0.62, 0.02, 0.30, 0.5)],
+    [(11, "sun_ray", 1.62, 0.70, 0.30, 0.42, 0.0), (11, "sun_ray_b", 1.50, 0.70, 0.02, 0.30, 0.5)],
+    [(11, "sun_ray", 1.60, 0.98, 0.10, 0.20, 0.0)],
+)
+
+
+def sunflower(plant, _):
+    """In full bloom: one great head that faces the sun (-Y), a little nodding under its weight."""
+    rng = np.random.default_rng(42)
+    centre = np.array([0.03, -0.12, 1.30])
+    axis = unit(np.array([0.06, -1.0, 0.36]))
+    spine = [np.array(p) for p in ((0.05, 0.0, -0.05), (0.0, 0.02, 0.34), (-0.03, 0.04, 0.74), (0.0, 0.065, 1.10), (0.02, 0.035, 1.265))]
+    spine.append(centre - axis * 0.075)
+    thick_stem(plant, spine, 0.027, 0.019)
+    seed_head(plant, centre, axis, 0.135, 0.5)
+    sun_petals(plant, rng, centre, axis, 0.135, SUN_ROWS[plant.level])
+    if plant.level == 0:
+        sun_petals(plant, rng, centre - axis * 0.03, axis, 0.125, [(10, "sun_leaf", 0.62, 0.36, 0.0, 0.5, 0.25)])
+    sun_leaves(plant, rng, spine, [(0.20, math.pi + 0.2, 0.34), (0.34, -0.3, 0.33), (0.47, math.pi - 0.5, 0.29),
+                                   (0.13, 1.1, 0.27), (0.56, 0.6, 0.21)], 0.30, 0.75)
+
+
+def sunflower_twin(plant, _):
+    """Shorter, with a second head on a side branch, still half closed."""
+    rng = np.random.default_rng(77)
+    level = plant.level
+    centre, axis = np.array([-0.07, -0.13, 1.06]), unit(np.array([-0.22, -1.0, 0.16]))
+    spine = [np.array(p) for p in ((0.0, 0.0, -0.05), (0.03, 0.01, 0.30), (0.02, 0.03, 0.66), (-0.04, 0.05, 0.92), (-0.055, 0.0, 1.05))]
+    spine.append(centre - axis * 0.07)
+    thick_stem(plant, spine, 0.024, 0.017)
+    seed_head(plant, centre, axis, 0.122, 0.3)
+    rows = [(row[0] - (1 if level < 2 else 1), *row[1:]) for row in SUN_ROWS[level]]
+    sun_petals(plant, rng, centre, axis, 0.122, rows)
+    bud, look = np.array([0.24, -0.05, 0.86]), unit(np.array([0.5, -0.75, 0.62]))
+    branch = [spine[2] - UP * 0.10, np.array([0.13, 0.02, 0.66]), bud - look * 0.045]
+    stalk(plant, "stem_green", branch if level == 0 else branch[::2], 0.013, 0.011, (4, 3, 3)[level], 0.5)
+    revolve(plant, "bud_scale", bud, look, [(0.014, -0.05), (0.062, -0.02), (0.060, 0.03), (0.030, 0.045)][::(1, 1, 2)[level]],
+            (8, 6, 4)[level], 0.4)
+    sun_petals(plant, rng, bud + look * 0.02, look, 0.055, [((9, 7, 4)[level], "sun_ray", 1.75, 0.95, 1.05, 0.25, 0.0)])
+    sun_leaves(plant, rng, spine, [(0.17, 0.2, 0.32), (0.30, math.pi + 0.3, 0.32), (0.42, 2.0, 0.25), (0.50, -0.7, 0.23)], 0.34, 0.80)
+
+
+def sunflower_spent(plant, _):
+    """Past its season: the neck gives way, the heavy head looks at the ground, the petals that are
+    left hang and curl, the leaves droop along the stem. Its rule tints it brown."""
+    rng = np.random.default_rng(91)
+    level = plant.level
+    centre, axis = np.array([0.04, -0.27, 1.07]), unit(np.array([0.12, -0.72, -0.70]))
+    spine = [np.array(p) for p in ((0.0, 0.03, -0.05), (-0.03, 0.03, 0.38), (0.0, 0.05, 0.80), (0.02, 0.02, 1.10), (0.03, -0.09, 1.235), (0.035, -0.19, 1.21))]
+    spine.append(centre - axis * 0.075)
+    thick_stem(plant, spine, 0.023, 0.016)
+    seed_head(plant, centre, axis, 0.132, 0.2, wilt=1.0)
+    rows = ([(10, "sun_ray_b", 1.15, 0.46, 0.55, 0.05, 0.0), (9, "sun_ray_b", 1.35, 0.50, -0.05, -0.55, 0.5)],
+            [(9, "sun_ray_b", 1.15, 0.55, 0.55, 0.05, 0.0), (8, "sun_ray_b", 1.35, 0.55, -0.05, -0.55, 0.5)],
+            [(10, "sun_ray_b", 1.25, 0.80, 0.30, -0.20, 0.0)])[level]
+    sun_petals(plant, rng, centre, axis, 0.132, rows, wilt=1.0)
+    sun_leaves(plant, rng, spine, [(0.16, 0.4, 0.27), (0.27, math.pi + 0.1, 0.29), (0.38, -0.8, 0.25), (0.47, 2.4, 0.21)], -0.25, 1.05)
 
 
 # --- cornflower ----------------------------------------------------------------------------
@@ -1195,6 +1282,8 @@ PLANTS = {
     "mullein_a": (mullein, 1.55),
     "carrot_umbel_a": (carrot, 1.2),
     "sunflower_plains_a": (sunflower, 1.45),
+    "sunflower_plains_b": (sunflower_twin, 1.25),
+    "sunflower_plains_c": (sunflower_spent, 1.3),
     "cornflower_a": (cornflower, 0.8),
     "thistle_globe_a": (thistle, 1.2),
     "wheat_cracked_a": (wheat, 1.25),

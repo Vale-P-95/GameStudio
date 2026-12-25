@@ -401,6 +401,18 @@ msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "The page for this one does not mention a dragon."
 
+msgid "UI.KELPIE.MOUNT"
+msgstr "[{key}] Climb on its back"
+
+msgid "UI.KELPIE.BRIDLE"
+msgstr "[{key}] Take the bridle"
+
+msgid "UI.KELPIE.PAGE"
+msgstr "[{key}] Write the kelpie in the Bestiary"
+
+msgid "UI.KELPIE.STRUGGLE"
+msgstr "Its skin holds you! Strike again and again!"
+
 msgid "UI.LESHY.STUMP"
 msgstr "[{key}] Stop at the stump"
 

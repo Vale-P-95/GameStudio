@@ -264,7 +264,10 @@ def water_mill(R):
         with put(mb, 1.15, -a-1.25, 0): [stone_field(mb, R, -.45, .45, -.8, 1.15, .14, row=(.28, .36), wd=(.4, .6))]; [([None for _ in ()])]
         for rz in (90, 180, 270):
             with put(mb, 1.15, -a-.95, 0, rz): stone_field(mb, R, -.45 if rz == 180 else -.30, .45 if rz == 180 else .30, -.8, 1.15, .14, y=.0 if rz != 180 else .30 and -.0, row=(.28, .36), wd=(.3, .6)) if False else None
-        with put(mb, 1.15, -a-1.35, 0): boulder(mb, R, (0, 0, -.6), (1.0, .7, 1.95), .06)
+        with put(mb, 1.15, -a-1.42, 0): boulder(mb, R, (0, 0, -.55), (1.15, .5, .75), .10)
+    with tint(mb, '#8A6A4C'):                                                                     # cavalletto che regge l'asse della ruota
+        for sg in (-1, 1): log(mb, R, (1.15+sg*.62, -a-1.42, -.3), (1.15+sg*.07, -a-1.42, 1.36), .09, wob=.08)
+        log(mb, R, (.75, -a-1.42, .45), (1.55, -a-1.42, .45), .06, wob=.05)
     with put(mb, -a+.02, 0, .05, -90): door(mb, R, .95, 1.95, col='#8E5E3C')
     b, z, h = 2.05, H+.12, 2.2
     for y in (-1.5, 0, 1.5): log(mb, R, (-b-.55, y, H), (b+.9, y, H), .13, wob=.1)
@@ -294,7 +297,7 @@ def water_mill(R):
     with put(mb, -b-.1, -b-.45, z+.05): barrel(mb, R, .26, .6)
     for i in range(12): t = R.uniform(0, 6.28); d = R.uniform(2.3, 2.9); boulder(mb, R, (math.cos(t)*d, abs(math.sin(t))*d*.9+(-.2 if i % 2 else 0), -.35), (R.uniform(.6, 1.3), R.uniform(.5, 1.0), R.uniform(.6, 1.1)), .16)
     cushions_(mb, R, [(R.choice((-1, 1))*R.uniform(1.7, 1.95), R.uniform(-1.6, 1.8), R.uniform(-.2, H-.3), R.uniform(.16, .30)) for _ in range(9)]+[(R.uniform(-1.6, 0), -a-.12, R.uniform(.2, H-.4), R.uniform(.16, .28)) for _ in range(5)]); red_lantern(mb, R, -b-.35, -b-.35, zE-.5)
-    return mb, [((-a-.1, -a-.1, -.8), (a+.1, a+.1, H)), ((-b-.5, -b-.75, H), (b+.85, b+.1, H+.16)), ((-b, -b, H), (b, b, zE+.9)), ((.65, -a-1.7, -.8), (1.65, -a-1.0, 1.35))]
+    return mb, [((-a-.1, -a-.1, -.8), (a+.1, a+.1, H)), ((-b-.5, -b-.75, H), (b+.85, b+.1, H+.16)), ((-b, -b, H), (b, b, zE+.9)), ((.55, -a-1.65, -.8), (1.75, -a-1.2, 1.2))]
 def water_wheel(R):
     """Ruota ad acqua: piano XZ, asse lungo Y, origine al mozzo."""
     mb = MB(); r, w = 1.55, .62; n = L3(20, 14, 10)
