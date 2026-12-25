@@ -2,6 +2,7 @@
 ## Saved by GameSession under "machines".
 class_name MachineState
 extends RefCounted
+const SaveRead := preload("res://src/core/save/save_read.gd")
 
 ## Machine key -> state index (bridge lowered, wall erased, mirror lit, wagon at the far end).
 var positions: Dictionary[String, int] = {}
@@ -25,11 +26,11 @@ func load_state(state: Dictionary) -> void:
 	positions.clear()
 	steps.clear()
 	spent.clear()
-	var saved: Dictionary = state.get("positions", {})
-	for key: String in saved:
-		positions[key] = int(saved[key])
-	var worked: Dictionary = state.get("steps", {})
-	for key: String in worked:
-		steps[key] = int(worked[key])
-	for key: String in state.get("spent", []):
+	var saved := SaveRead.as_dict(state.get("positions"))
+	for key: Variant in saved:
+		positions[str(key)] = SaveRead.as_int(saved[key])
+	var worked := SaveRead.as_dict(state.get("steps"))
+	for key: Variant in worked:
+		steps[str(key)] = SaveRead.as_int(worked[key])
+	for key in SaveRead.as_texts(state.get("spent")):
 		spent[key] = true

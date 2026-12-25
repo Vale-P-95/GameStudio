@@ -56,11 +56,16 @@ func show_land(land: String) -> void:
 	if land == _land:
 		return
 	_land = land
+	var focused := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
+	var had_focus := focused != null and is_ancestor_of(focused)
 	_entries.clear()
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
 	_ready()
+	if had_focus:
+		# The land buttons are the first row, in `Collection.LANDS` order.
+		(get_child(0).get_child(Collection.LANDS.keys().find(land)) as Button).grab_focus()
 
 
 func entry_of(id: StringName) -> Button:
