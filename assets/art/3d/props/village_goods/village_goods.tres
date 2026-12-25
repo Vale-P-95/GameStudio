@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/3d/props/village_goods/village_goods_color.png" id="1_color"]
+[ext_resource type="Texture2D" path="res://assets/art/3d/props/village_goods/village_goods_normal.png" id="2_normal"]
+[ext_resource type="Shader" path="res://assets/art/shaders/ink_outline.gdshader" id="3_ink"]
+
+[sub_resource type="ShaderMaterial" id="ink"]
+shader = ExtResource("3_ink")
+shader_parameter/ink = Color(0.29, 0.188, 0.129, 1)
+shader_parameter/width = 0.0012
+shader_parameter/distance_gain = 0.0005
+shader_parameter/max_width = 0.006
+shader_parameter/line_variation = 0.35
+
+[resource]
+resource_name = "village_goods"
+next_pass = SubResource("ink")
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_color")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_normal")

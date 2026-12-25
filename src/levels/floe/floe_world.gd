@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/floe/data/"
 const OBJECTS_PATH := DATA_DIR + "floe_objects.json"
+const PEOPLE_PATH := DATA_DIR + "floe_people.json"
 const ASSET_DIR := "res://assets/art/3d/environments/floe/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_ROCK := 1
@@ -186,6 +187,7 @@ func _build_level_content() -> void:
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	VillageLights.build(objects, layout.data, height_at)
+	VillageLife.build(objects, PEOPLE_PATH, height_at)
 	var walls := GorgeWalls.new()
 	walls.name = "RockWalls"
 	walls.use(ASSET_DIR + "floe_rock_walls/", ROCK_TILES, DATA_DIR + "floe_boulders.json")
@@ -297,6 +299,7 @@ func _physics_process(delta: float) -> void:
 	if _cold_time > COLD_SECONDS and _last_dry.is_finite():
 		_cold_time = 0.0
 		player.global_position = _last_dry
+		player.reset_physics_interpolation()
 		player.set("velocity", Vector3.ZERO)
 
 

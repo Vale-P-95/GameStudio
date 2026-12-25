@@ -1308,6 +1308,39 @@ msgstr "{name} di Stillmere: raccolta completa."
 msgid "UI.HUD.OPEN_CHEST"
 msgstr "{key}  Apri la cassa"
 
+msgid "UI.HUD.UNTIE_BUNDLE"
+msgstr "{key}  Sciogli il fagotto"
+
+msgid "UI.HUD.OPEN_BASKET"
+msgstr "{key}  Apri la cesta"
+
+msgid "UI.HUD.PULL_ROPE"
+msgstr "{key}  Tira la corda"
+
+msgid "UI.HUD.OPEN_CASKET"
+msgstr "{key}  Apri il cofanetto"
+
+msgid "UI.HUD.BREAK_SEAL"
+msgstr "{key}  Rompi il sigillo"
+
+msgid "UI.HUD.MELT_RESIN"
+msgstr "{key}  Sciogli la resina"
+
+msgid "UI.HUD.LEVER_SLAB"
+msgstr "{key}  Fai leva sulla lastra"
+
+msgid "UI.HUD.LOWER_CHEST"
+msgstr "{key}  Cala il forziere"
+
+msgid "UI.HUD.TURN_WHEEL"
+msgstr "{key}  Gira la ruota"
+
+msgid "UI.HUD.MELT_ICE"
+msgstr "{key}  Sciogli il ghiaccio"
+
+msgid "UI.HUD.ALIGN_RULERS"
+msgstr "{key}  Allinea i righelli"
+
 msgid "UI.HUD.OPEN_STALL"
 msgstr "{key}  Guarda le armi in vendita"
 
@@ -3037,3 +3070,1378 @@ msgstr "Caratteri"
 
 msgid "UI.KEY.ENTER"
 msgstr "Invio"
+
+# cedar_deep: what the people of the village say in passing.
+msgid "The saw does the work. I just keep it company."
+msgstr "Il lavoro lo fa la sega. Io le tengo compagnia."
+
+msgid "Short logs. The stove has a small mouth."
+msgstr "Tronchetti corti. La stufa ha la bocca piccola."
+
+msgid "Knots. Always where my elbow is tired."
+msgstr "Nodi. Sempre dove il gomito è già stanco."
+
+msgid "Offcuts. The cook wants every last one."
+msgstr "Ritagli. La cuoca li vuole tutti, dal primo all’ultimo."
+
+msgid "Sawdust. Even the water tastes of it."
+msgstr "Segatura. Ne sa perfino l’acqua."
+
+msgid "Whatever it is, pass it before it goes cold."
+msgstr "Qualunque cosa sia, passala prima che si freddi."
+
+msgid "Whose turn is it to sweep? Not mine."
+msgstr "A chi tocca spazzare? A me no."
+
+msgid "One more for the night. Then one more."
+msgstr "Uno ancora per la notte. Poi un altro."
+
+msgid "Sharp tonight, or sorry tomorrow."
+msgstr "O l’affilo stasera, o me ne pento domani."
+
+msgid "They said start small. This is the small one."
+msgstr "Mi han detto di cominciare dal piccolo. È questo."
+
+msgid "Blisters on my blisters. That makes me a cutter."
+msgstr "Ho le vesciche sulle vesciche. Ora sono del mestiere."
+
+msgid "I counted the rings. Then I lost count."
+msgstr "Ho contato gli anelli. Poi ho perso il conto."
+
+msgid "This branch is older than my grandmother."
+msgstr "Questo ramo ha più anni di mia nonna."
+
+msgid "Straight, he says. It was straight yesterday."
+msgstr "Dritta, dice lui. Ieri era dritta."
+
+msgid "Your water. Most of it, anyway."
+msgstr "L’acqua. Quasi tutta, almeno."
+
+msgid "Is that crust for anybody?"
+msgstr "Quella crosta è di qualcuno?"
+
+msgid "You snore like the big saw. Ask anyone."
+msgstr "Russi come la sega grande. Chiedi a chi vuoi."
+
+msgid "I rake, they drop more. It’s a fair trade."
+msgstr "Io rastrello, loro ne buttano. Uno scambio equo."
+
+msgid "Count your fingers at night. I started late."
+msgstr "Conta le dita ogni sera. Io ho cominciato tardi."
+
+msgid "Ash for handles. Cedar just smells important."
+msgstr "Frassino per i manici. Il cedro si dà solo delle arie."
+
+msgid "They borrow it sharp and bring it back round."
+msgstr "Lo prendono affilato e lo riportano tondo."
+
+msgid "Listen. When it sings, it cuts."
+msgstr "Senti. Quando canta, taglia."
+
+msgid "Six axes out, five back. As usual."
+msgstr "Fuori sei asce, dentro cinque. Come sempre."
+
+msgid "With the grain, lad. With it."
+msgstr "Nel verso della vena, ragazzo. Nel verso."
+
+msgid "Soft bread. She remembers my teeth."
+msgstr "Pane morbido. Lei se li ricorda, i miei denti."
+
+msgid "One more spoon. Then nobody loses theirs."
+msgstr "Un altro cucchiaio. Così nessuno perde il suo."
+
+msgid "Hot food at noon. Not before. Don’t ask."
+msgstr "A mezzogiorno si mangia caldo. Prima no."
+
+msgid "If it floats, it’s soup. If it sinks, supper."
+msgstr "Se galleggia è zuppa. Se affonda è cena."
+
+msgid "Big men, small appetites? Never met one."
+msgstr "Omoni di poco appetito? Mai visti."
+
+msgid "Turnips again. They never tell on me."
+msgstr "Ancora rape. Loro non fanno mai la spia."
+
+msgid "Bread! Before the birds have it!"
+msgstr "Il pane! Prima che lo mangino gli uccelli!"
+
+msgid "Wipe those hands. It’s bread, not bark."
+msgstr "Pulitevi le mani. È pane, mica corteccia."
+
+msgid "Scrape the bowl. It saves me washing it."
+msgstr "Raschiate la ciotola. Così non la lavo."
+
+msgid "Tomorrow’s bread. It sleeps better than I do."
+msgstr "Il pane di domani. Dorme meglio di me."
+
+msgid "Everything here is heavy. Even the hats."
+msgstr "Qui pesa tutto. Anche i cappelli."
+
+msgid "Lift with the legs. Complain with the rest."
+msgstr "Si alza con le gambe. Ci si lagna col resto."
+
+msgid "Down is easy. It’s up that wants paying."
+msgstr "In giù è facile. È in su che si paga."
+
+msgid "Shout when it lands. Shout before, if you can."
+msgstr "Grida quando tocca terra. Meglio prima, se puoi."
+
+msgid "Lower. Lower. That was my foot."
+msgstr "Più giù. Più giù. Quello era il mio piede."
+
+msgid "These sacks get heavier when nobody looks."
+msgstr "Questi sacchi ingrassano quando nessuno li guarda."
+
+msgid "In goes the wedge. Out come the planks."
+msgstr "Dentro il cuneo. Fuori le assi."
+
+msgid "I carried it. I get to taste it."
+msgstr "L’ho portato io. Tocca a me assaggiare."
+
+msgid "This wheel squeaks to be noticed."
+msgstr "Questa ruota cigola per farsi notare."
+
+msgid "My back has gone home without me."
+msgstr "La mia schiena è già andata a casa."
+
+msgid "Blue ones for supper. Red ones for nobody."
+msgstr "Quelli azzurri per cena. Quelli rossi per nessuno."
+
+msgid "Mushrooms like shade and no conversation."
+msgstr "Ai funghi piace l’ombra e poca conversazione."
+
+msgid "You’re standing on my dinner."
+msgstr "Stai calpestando la mia cena."
+
+msgid "Nettles. They only bite the impatient."
+msgstr "Ortiche. Pungono solo chi ha fretta."
+
+msgid "Wash them twice. The snails were here first."
+msgstr "Lavali due volte. Le lumache c’erano prima."
+
+msgid "This one is for you. Don’t eat it."
+msgstr "Questo è per te. Non mangiarlo."
+
+msgid "Good soup. I know what is in it."
+msgstr "Buona zuppa. So cosa c’è dentro."
+
+msgid "A basket forgives. Not twice."
+msgstr "Un cesto perdona. Due volte no."
+
+msgid "Rosemary for the stew. Pine for the feet."
+msgstr "Rosmarino per lo stufato. Pino per i piedi."
+
+msgid "The river pushes. I only tell it where."
+msgstr "Il fiume spinge. Io gli dico solo dove."
+
+msgid "Mind the teeth. The saw’s, not mine."
+msgstr "Attento ai denti. Quelli della sega, non i miei."
+
+msgid "I dream in planks. All of them crooked."
+msgstr "Sogno assi. Tutte storte."
+
+msgid "Hold still, you. Not you. The log."
+msgstr "Sta’ fermo. Non tu. Il tronco."
+
+msgid "Sweep it now or swim in it by supper."
+msgstr "O lo spazzi ora o a cena ci nuoti."
+
+msgid "Cheese and sawdust. Mostly cheese today."
+msgstr "Formaggio e segatura. Oggi più formaggio."
+
+msgid "Speak up. The wheel never takes a break."
+msgstr "Parla più forte. La ruota non fa mai pausa."
+
+msgid "Every tooth. Then the other side."
+msgstr "Dente per dente. Poi l’altro lato."
+
+msgid "Dry planks ride well. Wet ones complain."
+msgstr "Le assi asciutte viaggiano bene. Le bagnate si lagnano."
+
+msgid "My cart has opinions about that hill."
+msgstr "Il mio carro ha le sue idee su quella salita."
+
+msgid "Two at a time. My shoulder knows arithmetic."
+msgstr "Due alla volta. La mia spalla sa far di conto."
+
+msgid "Forty. Forty-one. No, that’s my thumb."
+msgstr "Quaranta. Quarantuno. No, quello è il pollice."
+
+msgid "Oil first, rust never."
+msgstr "Prima l’olio, e la ruggine mai."
+
+msgid "You eat the rind? Give it here."
+msgstr "La crosta la mangi? Dammela."
+
+msgid "Same number as this morning. Nobody stole any."
+msgstr "Tante quante stamattina. Nessuno ne ha rubate."
+
+msgid "That hill again tomorrow. Tell my cart gently."
+msgstr "Domani di nuovo la salita. Dillo piano al mio carro."
+
+
+# eight_vales: what the people of the village say in passing.
+msgid "The oven woke up before I did."
+msgstr "Il forno si è svegliato prima di me."
+
+msgid "Buy two. The second one is for the road."
+msgstr "Prendine due. Il secondo è per la strada."
+
+msgid "If it’s flat, blame the damp. I do."
+msgstr "Se è basso, è colpa dell’umido. Dico sempre così."
+
+msgid "Tell me the truth, then tell me they’re good."
+msgstr "Dimmi la verità, e poi dimmi che sono buoni."
+
+msgid "Two minutes. The dough can’t tell the time."
+msgstr "Due minuti. L’impasto non sa leggere l’ora."
+
+msgid "Tomorrow’s fire goes in tonight."
+msgstr "Il fuoco di domani si prepara stasera."
+
+msgid "I sit here so the bench won’t be lonely."
+msgstr "Sto qui per fare compagnia alla panca."
+
+msgid "My knees say rain. My knees say that daily."
+msgstr "Le ginocchia dicono pioggia. Lo dicono ogni giorno."
+
+msgid "Mind the third step. It minds you."
+msgstr "Occhio al terzo gradino. Lui ti tiene d’occhio."
+
+msgid "One bruised, one bruised, one for me."
+msgstr "Una ammaccata, una ammaccata, una per me."
+
+msgid "One long peel, never broken. Well, once."
+msgstr "Una buccia sola, mai spezzata. Beh, una volta."
+
+msgid "Good crust. Don’t tell her, she’ll charge more."
+msgstr "Bella crosta. Non dirglielo, o alza il prezzo."
+
+msgid "Heaviest loaf to the back. It’s mine."
+msgstr "La pagnotta più pesante va dietro. È la mia."
+
+msgid "Any bread that needs a home tonight?"
+msgstr "C’è del pane che cerca casa, stasera?"
+
+msgid "Give it a month. Give it two. Go away."
+msgstr "Dagli un mese. Dagliene due. E adesso sparisci."
+
+msgid "It hums when it’s happy. Listen."
+msgstr "Quando è contento, borbotta. Senti."
+
+msgid "The baker gets the dregs. She calls it a gift."
+msgstr "Alla fornaia do i fondi. Lei lo chiama regalo."
+
+msgid "A little mint. She’ll never guess."
+msgstr "Un filo di menta. Non lo indovinerà mai."
+
+msgid "One jar down. The stairs took their share."
+msgstr "Un orcio è arrivato. Le scale hanno avuto la loro parte."
+
+msgid "For quality. Only for quality."
+msgstr "È per la qualità. Solo per la qualità."
+
+msgid "Up here the wind does half the sweeping."
+msgstr "Quassù mezza scopata la dà il vento."
+
+msgid "Slow is a speed too."
+msgstr "Anche piano è un’andatura."
+
+msgid "Edda grows it. I carry it. That’s marriage."
+msgstr "Edda lo coltiva, io lo porto. È il matrimonio."
+
+msgid "Same leaf as yesterday. I know its face."
+msgstr "La foglia di ieri. Ormai la riconosco."
+
+msgid "If it shines, it sounds. So my father said."
+msgstr "Se luccica, suona. Lo diceva mio padre."
+
+msgid "Squash again. I say it with love."
+msgstr "Ancora zucca. Lo dico con affetto."
+
+msgid "The wind unties them. I tie them. We’re even."
+msgstr "Il vento le slega, io le rilego. Siamo pari."
+
+msgid "This coat is more patch than coat now."
+msgstr "Ormai è più toppa che cappotto."
+
+msgid "The squash has opinions. All of them wide."
+msgstr "La zucca ha le sue idee. Tutte in larghezza."
+
+msgid "Eat something. You look like string."
+msgstr "Mangia qualcosa. Sembri uno spago."
+
+msgid "Chillies on the line, that’s my calendar."
+msgstr "I peperoncini appesi: ecco il mio calendario."
+
+msgid "Come out, weed. We both know you’re there."
+msgstr "Vieni fuori, erbaccia. Lo so che sei lì."
+
+msgid "Chew, Tam. It isn’t soup."
+msgstr "Mastica, Tam. Non è minestra."
+
+msgid "In before the dew. Dew ruins everything."
+msgstr "Dentro prima della rugiada, che rovina tutto."
+
+msgid "You missed a spot, Tam. Any spot."
+msgstr "Ti è sfuggito un punto, Tam. Scegli tu quale."
+
+msgid "Wet feet, dry humour."
+msgstr "Piedi a mollo, battute asciutte."
+
+msgid "Rice grows if you look away. So, look away."
+msgstr "Il riso cresce se non lo guardi. Quindi girati."
+
+msgid "My back has bent more than the bamboo."
+msgstr "La mia schiena si è piegata più del bambù."
+
+msgid "Rice, rice, weed. Rice, rice, frog."
+msgstr "Riso, riso, erbaccia. Riso, riso, rana."
+
+msgid "Whose egg is this? Mine now."
+msgstr "Di chi è quest’uovo? Adesso è mio."
+
+msgid "Peel thin. Peel is supper too."
+msgstr "Sbuccia sottile. Anche la buccia è cena."
+
+msgid "Straight rows. More or less straight."
+msgstr "File dritte. Più o meno dritte."
+
+msgid "The upper field gets the sun. I get the hat."
+msgstr "Al campo alto tocca il sole. A me il cappello."
+
+msgid "She hoes, I plant, the frogs supervise."
+msgstr "Lei zappa, io pianto, le rane dirigono."
+
+msgid "In you go. No complaints."
+msgstr "Dentro, su. Niente storie."
+
+msgid "Dry on one side. That’s most of it."
+msgstr "Asciutto da una parte. È già il più."
+
+msgid "I counted nine frogs. One was twice."
+msgstr "Ho contato nove rane. Una due volte."
+
+msgid "I’m not small. The field is big."
+msgstr "Non sono piccola io. È grande il campo."
+
+msgid "I carried it all the way. Only spilled some."
+msgstr "L’ho portato fin qui. Ne ho perso solo un po’."
+
+msgid "Eggs! They were hot when I left."
+msgstr "Uova! Quando sono partita erano calde."
+
+msgid "This one’s a herb. Or it’s grass."
+msgstr "Questa è un’erba buona. O è erba e basta."
+
+msgid "Can I have the big egg?"
+msgstr "Posso avere l’uovo grande?"
+
+msgid "Fold, fold, sit on it. Flat."
+msgstr "Piega, piega, siediti sopra. Ecco, è liscio."
+
+msgid "Only the straight straws are mine."
+msgstr "Le paglie dritte sono mie, le altre no."
+
+msgid "The goats are uphill. They like the view."
+msgstr "Le capre sono in cresta. Gli piace il panorama."
+
+msgid "Cheese needs three things. Cold, dark, patience."
+msgstr "Al formaggio servono freddo, buio e pazienza."
+
+msgid "Best cellar in the valley. No door, mind."
+msgstr "La miglior cantina della valle. Senza porta, eh."
+
+msgid "Rub the rind or the rind rubs you."
+msgstr "O strofini la crosta, o la crosta strofina te."
+
+msgid "A spoon. Or a very small goat."
+msgstr "Un cucchiaio. O una capra molto piccola."
+
+msgid "Cheese for an egg. That’s trade."
+msgstr "Formaggio per un uovo. Questo è commercio."
+
+msgid "Wool for the weaver. Then bed."
+msgstr "Lana per la tessitrice. Poi a letto."
+
+msgid "One apple. Fine, two apples."
+msgstr "Una mela. E va bene, due."
+
+msgid "Everything up there came past my shoulder."
+msgstr "Tutto quello che c’è lassù è passato di qui, sulla spalla."
+
+msgid "The road’s fine. It’s the edges that go."
+msgstr "La strada tiene. Sono i bordi che se ne vanno."
+
+msgid "Heavy? It’s only heavy uphill."
+msgstr "Pesante? Solo in salita."
+
+msgid "The hill comes down. I send it back up."
+msgstr "La collina scende. Io la rimando su."
+
+msgid "Mud on planks is just a longer fall."
+msgstr "Fango sulle assi: si cade solo più lontano."
+
+msgid "Lunch weighs nothing. That’s its trouble."
+msgstr "Il pranzo non pesa niente. È il suo difetto."
+
+msgid "Stay on the stones after dark."
+msgstr "Col buio resta sulle pietre."
+
+msgid "One strap holds the whole valley up."
+msgstr "Una cinghia sola tiene su tutta la valle."
+
+
+# floe: what the people of the village say in passing.
+msgid "The fish are colder than I am. Barely."
+msgstr "I pesci hanno più freddo di me. Ma di poco."
+
+msgid "One bite all morning. It was my hat."
+msgstr "Una sola toccata in tutta la mattina. Era il mio cappello."
+
+msgid "Fishing is mostly standing. I stand very well."
+msgstr "Pescare è stare fermi. Io sto fermo benissimo."
+
+msgid "Mind the edge. It moves when it sulks."
+msgstr "Occhio al bordo. Quando è di malumore si sposta."
+
+msgid "Quiet. They can hear boots."
+msgstr "Piano. Gli stivali li sentono."
+
+msgid "Five minutes. Then my fingers and I go back."
+msgstr "Cinque minuti. Poi io e le mie dita torniamo là."
+
+msgid "It was this long. Ask anyone but her."
+msgstr "Era lungo così. Chiedi a tutti, tranne che a lei."
+
+msgid "More knots than net, this one."
+msgstr "Ormai ha più nodi che rete."
+
+msgid "He catches one, I clean one. Easy job."
+msgstr "Lui ne prende uno, io ne pulisco uno. Lavoro leggero."
+
+msgid "Smells better frozen. Most things do."
+msgstr "Gelato puzza meno. Come quasi tutto."
+
+msgid "Hang them high. The wind does the rest."
+msgstr "Appendili in alto. Al resto pensa il vento."
+
+msgid "I can tell a cod by its sulk."
+msgstr "Un merluzzo lo riconosco dal broncio."
+
+msgid "This long? Show me with one hand."
+msgstr "Lungo così? Fammelo vedere con una mano sola."
+
+msgid "Somebody had a snack. It was me, but still."
+msgstr "Qualcuno ha fatto uno spuntino. Io, ma insomma."
+
+msgid "The snow and I have an agreement. It forgets."
+msgstr "Io e la neve abbiamo un patto. Lei se lo scorda."
+
+msgid "Every flake in the sky knows my doorstep."
+msgstr "Ogni fiocco in cielo sa dov’è la mia porta."
+
+msgid "Nobody says thanks to a shovel."
+msgstr "Nessuno dice mai grazie a una pala."
+
+msgid "The pile gets smaller. I blame the cook."
+msgstr "La catasta cala. Io do la colpa alla cuoca."
+
+msgid "Just checking the fire. Thoroughly."
+msgstr "Controllo il fuoco. Con molta attenzione."
+
+msgid "One more cup. The shovel insists."
+msgstr "Un’altra tazza. È la pala che insiste."
+
+msgid "Lit. Now nobody can blame the dark on me."
+msgstr "Acceso. Così del buio non ho colpa io."
+
+msgid "Soup is just ice with ambitions."
+msgstr "La zuppa è ghiaccio con delle ambizioni."
+
+msgid "If it’s hot, it’s good. That’s my whole recipe."
+msgstr "Se è calda, è buona. La ricetta è tutta qui."
+
+msgid "Stir it or wear it. That’s the rule."
+msgstr "O la mescoli o te la ritrovi addosso. È la regola."
+
+msgid "Boots off my wood pile."
+msgstr "Giù gli stivali dalla mia legna."
+
+msgid "Three turnips. The fourth was a stone."
+msgstr "Tre rape. La quarta era un sasso."
+
+msgid "Berries keep all year in there. So would I."
+msgstr "Lì le bacche durano un anno. Anch’io, mi sa."
+
+msgid "Eat. It only gets colder and so do you."
+msgstr "Mangia. Si raffredda lei e ti raffreddi tu."
+
+msgid "Cut square, carry once."
+msgstr "Taglia dritto e porti una volta sola."
+
+msgid "The jetty creaks. I creak back."
+msgstr "Il pontile scricchiola. Io gli rispondo."
+
+msgid "Heavy water, this."
+msgstr "Pesa, quest’acqua."
+
+msgid "My beard cracks when I laugh. So I don’t."
+msgstr "Se rido mi si crepa la barba. Quindi non rido."
+
+msgid "It grows back by morning. Rude, really."
+msgstr "Entro domattina ricresce. Che maleducazione."
+
+msgid "Don’t tell the ice I was here."
+msgstr "Non dire al ghiaccio che ero qui."
+
+msgid "I’ve stopped shivering. Don’t get up yet."
+msgstr "Non tremo più. Restiamo seduti ancora un po’."
+
+msgid "Scrape with the grain, or do it twice."
+msgstr "Raschia nel verso del pelo, o lo rifai da capo."
+
+msgid "It smells now. Once it’s a coat, nobody minds."
+msgstr "Adesso puzza. Quando è un cappotto, piace a tutti."
+
+msgid "My husband sews. I do the hard part."
+msgstr "Mio marito cuce. Il difficile lo faccio io."
+
+msgid "A good hide outlives a bad winter."
+msgstr "Una buona pelle sopravvive a un brutto inverno."
+
+msgid "Tight as a drum. Don’t drum on it."
+msgstr "Tesa come un tamburo. Però non suonarla."
+
+msgid "That seam is crooked. I said nothing."
+msgstr "Quella cucitura è storta. Io non ho detto niente."
+
+msgid "Mine’s saltier than the sea. Yours?"
+msgstr "Il mio è più salato del mare. E il tuo?"
+
+msgid "Eleven patches. The twelfth is mostly me."
+msgstr "Undici toppe. La dodicesima sono quasi tutto io."
+
+msgid "She floats. I wouldn’t swear to more."
+msgstr "Galleggia. Di più non giurerei."
+
+msgid "Fat on the seams, never on the paddle."
+msgstr "Il grasso sulle cuciture, mai sulla pagaia."
+
+msgid "She says it’s crooked. The sea never noticed."
+msgstr "Lei dice che è storta. Il mare non se n’è accorto."
+
+msgid "Two strands argue. Three get along."
+msgstr "Due capi litigano. Tre vanno d’accordo."
+
+msgid "I said nothing about the salt either."
+msgstr "Neanch’io ho detto niente, del sale."
+
+
+# hollow_plains: what the people of the village say in passing.
+msgid "Bring me the hinge, not just the door."
+msgstr "Portami il cardine, non solo la porta."
+
+msgid "Hot side is the other side."
+msgstr "La parte che scotta è l’altra."
+
+msgid "Cold iron never listens."
+msgstr "Il ferro freddo non sente ragioni."
+
+msgid "Eat up. We have hinges to do."
+msgstr "Mangia, su. Ci aspettano i cardini."
+
+msgid "Every scythe comes in blunt, every year."
+msgstr "Tutti gli anni, mai una falce che arrivi affilata."
+
+msgid "Hear that hiss? That’s a good hinge."
+msgstr "Senti come frigge? Questo è un buon cardine."
+
+msgid "Cheese again. I’m not complaining."
+msgstr "Ancora formaggio. Non mi lamento, eh."
+
+msgid "Your wheel squeaks from here."
+msgstr "La tua ruota cigola fin qui."
+
+msgid "Heap it now, or it’s damp by morning."
+msgstr "Ammucchialo adesso, o domattina è umido."
+
+msgid "A drop of oil and she sleeps dry."
+msgstr "Un goccio d’olio e dorme all’asciutto."
+
+msgid "Best hour of the day, this one."
+msgstr "L’ora più bella della giornata, questa."
+
+msgid "Measure it again. I always do."
+msgstr "Rimisuralo. Io lo faccio sempre."
+
+msgid "It’s not crooked, it’s settling."
+msgstr "Non è storto, si sta assestando."
+
+msgid "A spoke is only a patient stick."
+msgstr "Un raggio è solo un bastone paziente."
+
+msgid "Twelve spokes. Eleven, if I sneeze."
+msgstr "Dodici raggi. Undici, se starnutisco."
+
+msgid "Smooth enough to sit on. Almost."
+msgstr "Liscia da sedercisi sopra. Quasi."
+
+msgid "Who loaded this, an ox?"
+msgstr "Chi l’ha caricato, un bue?"
+
+msgid "Half my bread is sawdust by noon."
+msgstr "A mezzogiorno il mio pane è mezzo segatura."
+
+msgid "It squeaks so you hear me coming."
+msgstr "Cigola così mi senti arrivare."
+
+msgid "Shavings breed at night, I swear."
+msgstr "I trucioli di notte figliano, giuro."
+
+msgid "Mind, that’s good ash wood."
+msgstr "Occhio, che è buon frassino."
+
+msgid "Don’t lean there. It’s still blue."
+msgstr "Non appoggiarti lì. È ancora blu."
+
+msgid "My hands? They were pink once."
+msgstr "Le mie mani? Una volta erano rosa."
+
+msgid "Green is two days’ work."
+msgstr "Il verde vuole due giorni di lavoro."
+
+msgid "Red next to red, or they quarrel."
+msgstr "Il rosso col rosso, sennò litigano."
+
+msgid "Fold it on the seam, never the colour."
+msgstr "Si piega sulla cucitura, mai sul colore."
+
+msgid "Slowly, or it comes out streaky."
+msgstr "Piano, o viene a strisce."
+
+msgid "It stinks because it works."
+msgstr "Puzza perché funziona."
+
+msgid "Blue to the elbows again."
+msgstr "Di nuovo blu fino ai gomiti."
+
+msgid "Cover the red. It fades if you stare."
+msgstr "Copri il rosso. A fissarlo sbiadisce."
+
+msgid "Two for you, one for the pot."
+msgstr "Due a te, una alla pentola."
+
+msgid "That’s not a bruise, that’s sweetness."
+msgstr "Non è un’ammaccatura, è dolcezza."
+
+msgid "Pinch the bread, not my turnips."
+msgstr "Tasta il pane, non le mie rape."
+
+msgid "Dug before the dew was off."
+msgstr "Cavate con la rugiada ancora addosso."
+
+msgid "Little ones in front. They try harder."
+msgstr "Le piccole davanti. Si impegnano di più."
+
+msgid "The scale is honest. I’m just close."
+msgstr "La bilancia è onesta. Io quasi."
+
+msgid "The ugly ones make the best soup."
+msgstr "Con le brutte viene la zuppa migliore."
+
+msgid "Eat, eat. You’re all elbows."
+msgstr "Mangia, mangia. Sei tutto gomiti."
+
+msgid "Carrots! Turnips! Mostly turnips!"
+msgstr "Carote! Rape! Soprattutto rape!"
+
+msgid "Soft ones to the pot, hard ones to bed."
+msgstr "Le molli in pentola, le sode a nanna."
+
+msgid "There. Now even my turnips look rich."
+msgstr "Ecco. Ora anche le mie rape fanno figura."
+
+msgid "One sock a week, is it?"
+msgstr "Un calzino a settimana, vero?"
+
+msgid "Sixty sacks. Fifty-nine if you blink."
+msgstr "Sessanta sacchi. Cinquantanove, se ti distrai."
+
+msgid "Wipe your feet, it’s market day."
+msgstr "Pulisciti i piedi, è giorno di mercato."
+
+msgid "Somebody has moved my chair."
+msgstr "Qualcuno mi ha spostato la sedia."
+
+msgid "Barley, barley, oats. Who writes so small?"
+msgstr "Orzo, orzo, avena. Ma chi scrive così piccolo?"
+
+msgid "My sevens look like geese."
+msgstr "I miei sette sembrano oche."
+
+msgid "This one leaks. No, that’s my sleeve."
+msgstr "Questo perde. No, è la mia manica."
+
+msgid "One each. I can count, you know."
+msgstr "Uno a testa. So contare, sapete."
+
+msgid "The crust is for those with teeth."
+msgstr "La crosta è per chi ha i denti."
+
+msgid "Straw by day, straw by night."
+msgstr "Paglia di giorno, paglia di notte."
+
+msgid "Last line, then supper."
+msgstr "Ultima riga, poi a cena."
+
+msgid "Half the village wears my evenings."
+msgstr "Mezzo paese porta addosso le mie serate."
+
+msgid "Don’t step on the thread."
+msgstr "Non calpestare il filo."
+
+msgid "This sack still smells of sheep."
+msgstr "Questo sacco sa ancora di pecora."
+
+msgid "Round and round, and it’s a sleeve."
+msgstr "Gira e rigira, ed ecco una manica."
+
+msgid "If it snaps, it was like that."
+msgstr "Se si spezza, era già così."
+
+msgid "For the blue pot, not the red!"
+msgstr "Per il tino blu, non per il rosso!"
+
+msgid "Pass the bread before he counts it."
+msgstr "Passa il pane, prima che lo conti."
+
+msgid "This sock has met every stone in the road."
+msgstr "Questa calza conosce ogni sasso della strada."
+
+msgid "The hens hide them on purpose."
+msgstr "Le galline le nascondono apposta."
+
+msgid "I found seven. I dropped none. Two."
+msgstr "Ne ho trovate sette. Cadute nessuna. Due."
+
+msgid "Straw goes everywhere. Everywhere."
+msgstr "La paglia si infila dappertutto. Dappertutto."
+
+msgid "In the straw! Every time!"
+msgstr "Nella paglia! Ogni volta!"
+
+msgid "Warm. She only just left it."
+msgstr "È caldo. L’ha appena fatto."
+
+msgid "Slowly. Slowly. Eggs."
+msgstr "Piano. Piano. Uova."
+
+msgid "He got the bigger piece."
+msgstr "A lui è toccato il pezzo più grande."
+
+msgid "I saved the crust for last."
+msgstr "La crosta l’ho tenuta per ultima."
+
+msgid "White ones are worth two."
+msgstr "I bianchi valgono doppio."
+
+msgid "Watch! No, watch properly!"
+msgstr "Guarda! No, guarda bene!"
+
+msgid "That’s my pebble. It has a stripe."
+msgstr "Quel sassolino è mio. Ha la riga."
+
+msgid "It was full when I left the well."
+msgstr "Al pozzo era piena."
+
+msgid "I only fell in once."
+msgstr "Ci sono cascato dentro solo una volta."
+
+msgid "Race you to the oak."
+msgstr "Chi arriva prima alla quercia?"
+
+msgid "Come up, bucket. Come up."
+msgstr "Vieni su, secchio. Vieni su."
+
+msgid "Half full is still full."
+msgstr "Mezza piena è sempre piena."
+
+msgid "Can I dip a finger? Just one?"
+msgstr "Posso intingere un dito? Uno solo?"
+
+msgid "Is there more? There’s always more."
+msgstr "Ce n’è ancora? Ce n’è sempre ancora."
+
+msgid "Five in a row. Nobody saw it."
+msgstr "Cinque di fila. E nessuno ha visto."
+
+msgid "One more and I can go in."
+msgstr "Ancora uno e posso rientrare."
+
+msgid "I’m not dancing. My foot itches."
+msgstr "Non sto ballando. Mi prude un piede."
+
+
+# narrows: what the people of the village say in passing.
+msgid "Two crates. The third one swam off."
+msgstr "Due cassette. La terza se n’è andata a nuoto."
+
+msgid "Mind the boards, they’re all fish."
+msgstr "Occhio alle assi, sono tutte pesce."
+
+msgid "She’s tied. The tide can argue with the rope."
+msgstr "È legata. La marea se la veda con la cima."
+
+msgid "Eleven pounds. Twelve with my thumb."
+msgstr "Undici libbre. Dodici col mio pollice."
+
+msgid "Read it out loud, I trust my ears."
+msgstr "Leggilo forte, mi fido delle mie orecchie."
+
+msgid "That cloud has plans for my afternoon."
+msgstr "Quella nuvola ha dei progetti per il mio pomeriggio."
+
+msgid "Fish again. I should fish for cheese."
+msgstr "Ancora pesce. Dovrei andare a pesca di formaggio."
+
+msgid "Warm hands, cold boat. Every day."
+msgstr "Mani calde, barca fredda. Tutti i giorni."
+
+msgid "One more turn, for the wind."
+msgstr "Ancora un giro, per il vento."
+
+msgid "Wet nets sleep indoors. So do I."
+msgstr "Le reti bagnate dormono al coperto. E anch’io."
+
+msgid "Fresh this morning. Smell it. Not me, the fish."
+msgstr "Fresco di stamattina. Annusa. Non me, il pesce."
+
+msgid "The big ones look at you. Pay them no mind."
+msgstr "Quelli grossi ti fissano. Tu non dargli retta."
+
+msgid "Eyes to the front, my beauties."
+msgstr "Occhi in avanti, bellezze mie."
+
+msgid "Heavier than it looks. So am I, dear."
+msgstr "Pesa più di quel che sembra. Come me, tesoro."
+
+msgid "Scales on the boards, scales in my shoes."
+msgstr "Squame sul banco, squame nelle scarpe."
+
+msgid "Nine baskets. I count them twice, for joy."
+msgstr "Nove ceste. Le conto due volte, per la gioia."
+
+msgid "Who took the crusty end? Own up."
+msgstr "Chi si è preso il cantuccio? Fuori il nome."
+
+msgid "Sit, sit. The fish aren’t going anywhere."
+msgstr "Siediti, su. Il pesce non scappa mica."
+
+msgid "Closed. Unless you’re very hungry."
+msgstr "Chiuso. A meno che tu non abbia molta fame."
+
+msgid "Seven sold, two for soup."
+msgstr "Sette vendute, due per la zuppa."
+
+msgid "Head, tail, next. That’s the whole trade."
+msgstr "Testa, coda, avanti un altro. Il mestiere è tutto qui."
+
+msgid "I haven’t smelled a flower since spring."
+msgstr "Non sento il profumo di un fiore da primavera."
+
+msgid "Good morning, cod. Bad morning for you."
+msgstr "Buongiorno, merluzzo. Be’, buono per me."
+
+msgid "Sharp knife, short talk."
+msgstr "Coltello affilato, poche chiacchiere."
+
+msgid "This one swallowed a button. Mine now."
+msgstr "Questo ha ingoiato un bottone. Ora è mio."
+
+msgid "Three days of wind and you’ll keep all winter."
+msgstr "Tre giorni di vento e duri tutto l’inverno."
+
+msgid "Coming through, and dripping."
+msgstr "Permesso, che gocciolo."
+
+msgid "I sit downwind. It’s only polite."
+msgstr "Io mi siedo sottovento. È questione di educazione."
+
+msgid "Look at that rack. Straight as a mast."
+msgstr "Guarda che rastrelliera. Dritta come un albero maestro."
+
+msgid "Every scale comes home with somebody."
+msgstr "Ogni squama torna a casa con qualcuno."
+
+msgid "Goodnight, fish."
+msgstr "Buonanotte, pesci."
+
+msgid "Crabs pull, I mend. Neither of us learns."
+msgstr "I granchi tirano, io riparo. Non impara nessuno."
+
+msgid "A trap with a hole is only a basket."
+msgstr "Una nassa col buco è solo un cesto."
+
+msgid "Pink ones left, chipped ones for the path."
+msgstr "Le rosa a sinistra, quelle rotte per il vialetto."
+
+msgid "Over, under. The crabs do the rest."
+msgstr "Sopra, sotto. Al resto pensano i granchi."
+
+msgid "Whoever tied this was in love, or drunk."
+msgstr "Chi ha fatto questo nodo era innamorato, o ubriaco."
+
+msgid "One trap, good as new. Better, in fact."
+msgstr "Una nassa come nuova. Anzi, meglio."
+
+msgid "I’ve eaten fish for seventy years. It’s winning."
+msgstr "Mangio pesce da settant’anni. Sta vincendo lui."
+
+msgid "This fire knows all my aches by name."
+msgstr "Questo fuoco conosce i miei acciacchi per nome."
+
+msgid "Last row. My fingers can finish without me."
+msgstr "Ultimo giro. Le dita sanno finire da sole."
+
+msgid "I found a pink one! And a leg!"
+msgstr "Ne ho trovata una rosa! E una zampa!"
+
+msgid "Gran pays me in stories. Long ones."
+msgstr "La nonna mi paga in storie. Di quelle lunghe."
+
+msgid "Big, small, big, small. It’s a necklace."
+msgstr "Grande, piccola, grande, piccola. È una collana."
+
+msgid "Not a shell. Not a shell. A shell!"
+msgstr "Non è una conchiglia. Neanche questa. Questa sì!"
+
+msgid "The crab had it first. I asked nicely."
+msgstr "Ce l’aveva prima il granchio. L’ho chiesta per favore."
+
+msgid "I only eat the middle."
+msgstr "Io mangio solo la mollica."
+
+msgid "Do boats get tired?"
+msgstr "Ma le barche si stancano?"
+
+msgid "Gran drops them. I find them. We’re a team."
+msgstr "La nonna le perde, io le trovo. Siamo una squadra."
+
+msgid "This one’s for the boat. Boats like presents."
+msgstr "Questa è per la barca. Alle barche piacciono i regali."
+
+msgid "Evening! Mind the wet step!"
+msgstr "Buonasera! Attenti al gradino bagnato!"
+
+msgid "Salt in the fish, salt in the soup, salt in my whiskers."
+msgstr "Sale nel pesce, sale nella zuppa, sale nei baffi."
+
+msgid "If it rains on this heap, I shall weep on it."
+msgstr "Se piove su questo mucchio, ci piango sopra anch’io."
+
+msgid "A layer of salt, a layer of fish. Like bricks."
+msgstr "Uno strato di sale, uno di pesce. Come i mattoni."
+
+msgid "Head down, all of you. No arguing."
+msgstr "Tutti a testa in giù. E senza discutere."
+
+msgid "White gold. Heavier than the yellow sort."
+msgstr "Oro bianco. Pesa più di quello giallo."
+
+msgid "Needs salt. No, I’m joking. It never does."
+msgstr "Manca il sale. No, scherzo. Non manca mai."
+
+msgid "Your boat’s leaning. Or I am."
+msgstr "La tua barca pende. O pendo io."
+
+msgid "Heap it high, and the damp stays below."
+msgstr "Mucchio alto, e l’umido resta sotto."
+
+msgid "Stiff as a board. That’s how we like them."
+msgstr "Duri come assi. Ci piacciono così."
+
+msgid "A net is mostly holes. I look after the rest."
+msgstr "Una rete è quasi tutta buchi. Io bado al resto."
+
+msgid "She leaks a little. So would you, at her age."
+msgstr "Fa un po’ d’acqua. Alla sua età la faresti anche tu."
+
+msgid "A crab with scissors did this. Look."
+msgstr "Qui è passato un granchio con le forbici. Guarda."
+
+msgid "Knot, pull, knot. My thumbs know the tune."
+msgstr "Nodo, tira, nodo. I pollici sanno il ritornello."
+
+msgid "There you go, old girl. Your good dress."
+msgstr "Ecco qua, vecchia mia. Il vestito buono."
+
+msgid "Hold still. This won’t hurt."
+msgstr "Sta’ ferma. Non fa male."
+
+msgid "Tar outside, dry feet inside."
+msgstr "Catrame fuori, piedi asciutti dentro."
+
+msgid "Save me a small one. I’ll fix your apron."
+msgstr "Tienimene uno piccolo. Ti sistemo il grembiule."
+
+msgid "I eat with tar on my hands. Adds flavour."
+msgstr "Mangio con le mani sporche di catrame. Dà sapore."
+
+msgid "Just the one knot, then I’ll rest."
+msgstr "Un nodo solo, e poi mi riposo."
+
+msgid "Snug for the night. No wandering."
+msgstr "Al sicuro per la notte. Niente passeggiate."
+
+msgid "Good light for one more hole."
+msgstr "C’è luce per un altro buco."
+
+
+# scrivenhold: what the people of the village say in passing.
+msgid "The oven’s been up since three. So have I."
+msgstr "Il forno è sveglio dalle tre. E io con lui."
+
+msgid "Crust first. Opinions after."
+msgstr "Prima la crosta. Poi i commenti."
+
+msgid "This dough’s lazier than my husband."
+msgstr "Questo impasto è più pigro di mio marito."
+
+msgid "Damp air. It’ll rise when it feels like it."
+msgstr "Con quest’umido lievita quando pare a lui."
+
+msgid "Yesterday’s are half price. Bring a hammer."
+msgstr "Quello di ieri a metà prezzo. Portati un martello."
+
+msgid "Bread! Hot! Hot-ish! Bread!"
+msgstr "Pane! Caldo! Quasi caldo! Pane!"
+
+msgid "Turnip again? You do own a stall, dear."
+msgstr "Ancora rape? Eppure il banco è tuo, cara."
+
+msgid "Eat with me. I’ve only talked to dough today."
+msgstr "Mangia con me. Oggi ho parlato solo all’impasto."
+
+msgid "Flour goes everywhere but the bowl."
+msgstr "La farina va dappertutto, tranne nella ciotola."
+
+msgid "Fresh! Well. Fresher than next door’s."
+msgstr "Fresca! Be’, più fresca di quella accanto."
+
+msgid "Mind the turnips, they roll."
+msgstr "Occhio alle rape, rotolano."
+
+msgid "Big ones at the front. Trade secret."
+msgstr "Le grosse davanti. Segreto del mestiere."
+
+msgid "Carrots with legs. Children love them."
+msgstr "Carote con le gambe. I bambini le adorano."
+
+msgid "Somebody left half the field on these."
+msgstr "Qui c’è ancora attaccato mezzo campo."
+
+msgid "A little over. Call it friendship."
+msgstr "Un po’ di più. Facciamo che è per amicizia."
+
+msgid "He asked for a blue turnip. A blue one!"
+msgstr "Mi ha chiesto una rapa blu. Blu, capisci?"
+
+msgid "Heel of the loaf’s mine. We agreed."
+msgstr "Il cantuccio è mio. Eravamo d’accordo."
+
+msgid "Six leeks. I had seven leeks."
+msgstr "Sei porri. Ne avevo sette."
+
+msgid "Duck under, not through. They’re clean."
+msgstr "Passaci sotto, non in mezzo. Sono puliti."
+
+msgid "Half the city’s shirts, and not one button."
+msgstr "Mezza città in camicie, e nemmeno un bottone."
+
+msgid "Gravy. It’s always gravy."
+msgstr "Sugo. È sempre sugo."
+
+msgid "Cold water, warm language."
+msgstr "Con l’acqua gelida si impreca meglio."
+
+msgid "Two pegs. Three if the wind’s in a mood."
+msgstr "Due mollette. Tre, se il vento è di malumore."
+
+msgid "A stitch now, or a new shirt by spring."
+msgstr "Un punto adesso, o una camicia nuova a primavera."
+
+msgid "Dry at last. Bless that wall, it holds the heat."
+msgstr "Asciutti, finalmente. Quel muro tiene il caldo."
+
+msgid "I only broke one. One and a half."
+msgstr "Ne ho rotto solo uno. Uno e mezzo."
+
+msgid "I’m not running. I’m walking fast."
+msgstr "Non corro. Cammino forte."
+
+msgid "Can I have the burnt one?"
+msgstr "Posso avere quello bruciato?"
+
+msgid "Dropped peas are nobody’s peas."
+msgstr "I piselli caduti sono di chi li trova."
+
+msgid "Found a raisin. Probably a raisin."
+msgstr "Un’uvetta! Credo che sia un’uvetta."
+
+msgid "Crust’s the best part. Don’t tell anyone."
+msgstr "La crosta è la parte migliore. Non dirlo in giro."
+
+msgid "Teach me the knot again. Slower."
+msgstr "Rifammi vedere il nodo. Più piano."
+
+msgid "A whole crust! Under the stall! Whole!"
+msgstr "Una crosta intera! Sotto il banco! Intera!"
+
+msgid "That was a twirl. I can do two. Nearly two."
+msgstr "Era una giravolta. Ne so fare due. Quasi due."
+
+msgid "Soup’s thin, stools are strong. Sit."
+msgstr "Zuppa leggera, sgabelli robusti. Siediti."
+
+msgid "Eat here. The stairs are worse on empty."
+msgstr "Mangia qui. A stomaco vuoto le scale sono peggio."
+
+msgid "Who carves a boat into a table?"
+msgstr "Ma chi intaglia una barca su un tavolo?"
+
+msgid "One potato, one pot, forty customers."
+msgstr "Una patata, una pentola, quaranta clienti."
+
+msgid "This one looked at me funny."
+msgstr "Questo qui mi ha guardato storto."
+
+msgid "Canal fish. Fry it twice, ask nothing."
+msgstr "Pesce di canale. Friggi due volte e non chiedere."
+
+msgid "Elbows in. There’s three of us."
+msgstr "Stringete i gomiti. Siamo in tre."
+
+msgid "More salt? I’ll pretend I didn’t hear."
+msgstr "Altro sale? Faccio finta di non aver sentito."
+
+msgid "Last bowl. Lick the ladle if you must."
+msgstr "Ultima scodella. Poi resta solo il mestolo."
+
+msgid "Everything on this canal is uphill. Even the water."
+msgstr "Su questo canale è tutto in salita. Anche l’acqua."
+
+msgid "Ten trips a day. The boat does one."
+msgstr "Dieci viaggi al giorno. La barca ne fa uno."
+
+msgid "Come here, you floating shed."
+msgstr "Vieni qui, baracca galleggiante."
+
+msgid "Caught this morning. Which morning, he won’t say."
+msgstr "Pescato di mattina. Di quale, non lo dice."
+
+msgid "Is this the fish I carried? Small world."
+msgstr "È il pesce che ho portato io? Com’è piccolo il mondo."
+
+msgid "My back’s fine. It’s my front that’s hungry."
+msgstr "La schiena regge. È la pancia che si lamenta."
+
+msgid "Enough, boat. We’ve both had a long day."
+msgstr "Basta così, barca. È stata lunga per tutti e due."
+
+msgid "All here. Plus one I don’t remember."
+msgstr "C’è tutto. Più uno che non ricordo."
+
+msgid "Sixty lamps, one pair of knees."
+msgstr "Sessanta lampioni, un solo paio di ginocchia."
+
+msgid "Soot in the beard means honest work."
+msgstr "Fuliggine nella barba, lavoro onesto."
+
+msgid "That linden sheds like an old dog."
+msgstr "Quel tiglio perde il pelo come un vecchio cane."
+
+msgid "There. Now the moths can see themselves."
+msgstr "Ecco. Ora le falene ci si possono specchiare."
+
+msgid "Soup in the beard again. Saves it for later."
+msgstr "Zuppa nella barba. Così ne resta per dopo."
+
+msgid "I like noon. Nothing to light."
+msgstr "Mi piace mezzogiorno. Niente da accendere."
+
+msgid "This chain sticks. Every night, this chain."
+msgstr "Questa catena s’incanta. Ogni sera, sempre lei."
+
+msgid "Up you get, sunshine."
+msgstr "Su, bella, è ora di alzarsi."
+
+msgid "Mind the stairs. They’re older than me."
+msgstr "Occhio alle scale. Sono più vecchie di me."
+
+
+# stillmere: what the people of the village say in passing.
+msgid "The eels were laughing at me. I heard them."
+msgstr "Le anguille ridevano di me. Le ho sentite."
+
+msgid "That boat leaks where I can see it. That’s the good leak."
+msgstr "Quella barca perde dove la vedo. È la perdita buona."
+
+msgid "Mind the wet planks. They remember my father."
+msgstr "Occhio alle assi bagnate. Si ricordano di mio padre."
+
+msgid "Heavy line. It’s either supper or a boot."
+msgstr "La lenza pesa. O è la cena o è uno stivale."
+
+msgid "Fresh ones. Count them before you call me lazy."
+msgstr "Freschi. Contali, prima di darmi del pigro."
+
+msgid "Empty already? You frighten me, woman."
+msgstr "Già vuota? Mi fai paura, donna."
+
+msgid "Don’t tell me what’s in it. I caught it."
+msgstr "Non dirmi cosa c’è dentro. L’ho pescato io."
+
+msgid "One more cast. I said that at noon."
+msgstr "Un ultimo lancio. L’ho detto anche a mezzogiorno."
+
+msgid "Tie it twice. The lake unties once."
+msgstr "Due nodi. A scioglierne uno ci pensa il lago."
+
+msgid "Stand upwind, love. You’ll thank me."
+msgstr "Mettiti sopravvento, caro. Mi ringrazierai."
+
+msgid "He calls that a big one. I call it bait."
+msgstr "Lui lo chiama pesce grosso. Io lo chiamo esca."
+
+msgid "My hands smell of Tuesday."
+msgstr "Le mie mani sanno ancora di martedì."
+
+msgid "Tails up, all facing the wind. Like us."
+msgstr "Coda in su e muso al vento. Come noi."
+
+msgid "Smoke’s low today. Good. Slow is better."
+msgstr "Oggi il fumo sta basso. Bene. Piano viene meglio."
+
+msgid "My feet have worked since dawn. Let them sit."
+msgstr "I miei piedi lavorano dall’alba. Falli sedere."
+
+msgid "Clean block, clean conscience."
+msgstr "Ceppo pulito, coscienza pulita."
+
+msgid "These planks have had more fish than I have."
+msgstr "Queste assi hanno visto più pesce di me."
+
+msgid "He tears them, I mend them. We call it a trade."
+msgstr "Lui le strappa, io le rammendo. Lo chiamiamo mestiere."
+
+msgid "Small knots, long marriage. So they say."
+msgstr "Nodi piccoli, matrimonio lungo. Così dicono."
+
+msgid "Who catches a stump? Twice?"
+msgstr "Ma chi è che pesca un ceppo? Due volte?"
+
+msgid "This patch has a patch. It has cousins."
+msgstr "Questa toppa ha una toppa. E pure dei cugini."
+
+msgid "Your net. Try fish this time."
+msgstr "La tua rete. Stavolta prova coi pesci."
+
+msgid "Is there pepper? There was pepper in spring."
+msgstr "C’è del pepe? In primavera ce n’era."
+
+msgid "Last light, last knot."
+msgstr "Ultima luce, ultimo nodo."
+
+msgid "Sixty years of traps, and eels are still fools."
+msgstr "Sessant’anni di nasse, e le anguille ci cascano ancora."
+
+msgid "The young ones hurry. The mud catches them."
+msgstr "I giovani corrono. Poi li ferma il fango."
+
+msgid "Too loose for eels, too tight for gossip."
+msgstr "Larga per le anguille, stretta per le chiacchiere."
+
+msgid "Bitter bark. If it tastes nice, start again."
+msgstr "Corteccia amara. Se è buona, ricomincia da capo."
+
+msgid "Mud goes out. Mud comes back. It lives here."
+msgstr "Il fango esce, il fango rientra. Abita qui."
+
+msgid "I had teeth for this soup once."
+msgstr "Una volta li avevo, i denti per questa zuppa."
+
+msgid "This one’s nearly a trap."
+msgstr "Questa è quasi una nassa."
+
+msgid "Best seat in the village, and it’s free."
+msgstr "Il posto migliore del villaggio, e non costa niente."
+
+msgid "Green ones only. Gran checks."
+msgstr "Solo quelle verdi. La nonna controlla."
+
+msgid "I had dry boots once. A good week, that."
+msgstr "Una volta ho avuto gli stivali asciutti. Bella settimana."
+
+msgid "Reeds never answer back. I like that."
+msgstr "Le canne non rispondono mai. Mi piace."
+
+msgid "Still floats. I’ve stopped asking how."
+msgstr "Galleggia ancora. Ho smesso di chiedermi come."
+
+msgid "Lake’s firewood. Free, and wet, like me."
+msgstr "Legna del lago. Gratis e fradicia, come me."
+
+msgid "Strip, turn, strip. I dream about it."
+msgstr "Pela, gira, pela. Me lo sogno la notte."
+
+msgid "Who put onions in it? Good. Do it again."
+msgstr "Chi ci ha messo le cipolle? Brava. Rifallo."
+
+msgid "Sleep dry. One of us should."
+msgstr "Dormi all’asciutto. Almeno tu."
+
+msgid "Eel stew. Yesterday it was stew of eel."
+msgstr "Anguilla in umido. Ieri era umido d’anguilla."
+
+msgid "Hungry? Good. Then it’s delicious."
+msgstr "Hai fame? Bene. Allora è squisita."
+
+msgid "Fingers out of the pot. Yes, yours too."
+msgstr "Giù le dita dalla pentola. Sì, anche le tue."
+
+msgid "You, you, and not you. You’re for Sunday."
+msgstr "Tu, tu, e tu no. Tu sei per domenica."
+
+msgid "One ladle each. Two, if you fix my roof."
+msgstr "Un mestolo a testa. Due, se mi ripari il tetto."
+
+msgid "Tomorrow’s stew starts with today’s board."
+msgstr "La zuppa di domani comincia dal tagliere di oggi."
+
+msgid "What’s left is breakfast. Don’t ask."
+msgstr "Quel che resta è colazione. Non fare domande."
+
+msgid "Ducks can’t count. That’s lucky for me."
+msgstr "Le anatre non sanno contare. Meglio per me."
+
+msgid "I only run when I’m carrying eggs. It’s exciting."
+msgstr "Corro solo quando porto le uova. È più bello."
+
+msgid "Gran says the pot can hear me. Can it?"
+msgstr "La nonna dice che la pentola mi sente. È vero?"
+
+msgid "Got one! It’s warm. Sorry, duck."
+msgstr "Trovato! È caldo. Scusa, anatra."
+
+msgid "Eggs! Mostly not cracked."
+msgstr "Le uova! Quasi tutte intere."
+
+msgid "This one looks like my uncle."
+msgstr "Questa somiglia a mio zio."
+
+msgid "Too hot. Too hot. Good. Too hot."
+msgstr "Scotta. Scotta. Buona. Scotta."
+
+msgid "Night, ducks. I know where you sleep."
+msgstr "Notte, anatre. So dove dormite."

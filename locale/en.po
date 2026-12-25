@@ -1238,6 +1238,39 @@ msgstr "All the {name} of Stillmere are in the notebook."
 msgid "UI.HUD.OPEN_CHEST"
 msgstr "{key}  Open the chest"
 
+msgid "UI.HUD.UNTIE_BUNDLE"
+msgstr "{key}  Untie the bundle"
+
+msgid "UI.HUD.OPEN_BASKET"
+msgstr "{key}  Open the basket"
+
+msgid "UI.HUD.PULL_ROPE"
+msgstr "{key}  Pull the rope"
+
+msgid "UI.HUD.OPEN_CASKET"
+msgstr "{key}  Open the casket"
+
+msgid "UI.HUD.BREAK_SEAL"
+msgstr "{key}  Break the seal"
+
+msgid "UI.HUD.MELT_RESIN"
+msgstr "{key}  Melt the resin"
+
+msgid "UI.HUD.LEVER_SLAB"
+msgstr "{key}  Lever up the slab"
+
+msgid "UI.HUD.LOWER_CHEST"
+msgstr "{key}  Lower the chest"
+
+msgid "UI.HUD.TURN_WHEEL"
+msgstr "{key}  Turn the wheel"
+
+msgid "UI.HUD.MELT_ICE"
+msgstr "{key}  Melt the ice"
+
+msgid "UI.HUD.ALIGN_RULERS"
+msgstr "{key}  Line up the rulers"
+
 msgid "UI.HUD.OPEN_STALL"
 msgstr "{key}  Look at the weapons for sale"
 
