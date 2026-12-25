@@ -1116,7 +1116,7 @@
 						{
 							"clip": "Sweep",
 							"at": [-200.53, 59.4, 2.15],
-							"touch": [-201.21, 0.05, 59.66],
+							"touch": [-201.2, 0.05, 59.2],
 							"seconds": [16, 22],
 							"lines": ["Mud goes out. Mud comes back. It lives here."],
 							"by": "w31"
