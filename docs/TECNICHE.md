@@ -256,6 +256,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** `sky_light` (0-1), `ground_drop` e `ground` per ora, nei preset di luce.
 - **Limiti:** non sa se qualcosa copre il cielo: per quello c'è la PR 720, che si può sommare.
 - **Attenzione ai colori opposti:** un orizzonte arancio sotto un cielo blu dà malva anche in alto, e la neve lo prende. Al Floe l'orizzonte è grigio caldo e l'oro sta solo nell'alone del sole.
+- **Foschia blu su tronchi rossi:** dà viola e rosa. A Cedar Deep la foschia è grigio-azzurra (#4A707A di giorno) e si chiude già a 100 m: il colore dei cedri lontani scende da 0,10 a 0,03 di croma OKLab (tavola 0,02). Una foschia più verde toglie ancora viola ma porta tutto al turchese. Accorciando la distanza va abbassata la densità di notte, o il buio si schiarisce.
 - **Prima il verso del sole, poi i colori:** a Cedar Deep la tavola è in controluce. Girare il percorso del sole dietro il villaggio (`sun_turn` 115, `noon_elevation` 40) ha avvicinato luce e contrasto più di ogni tinta.
 - **Dove sta:** `src/levels/atmosphere/`, `assets/art/shaders/storybook_sky.gdshader`.
 
