@@ -16,6 +16,9 @@ uniform float clearness : hint_range(0.0, 1.0) = 0.6;
 // 0 = solid rims of foam, 1 = thin threads that break up: a dark stream in a gorge.
 uniform float threads : hint_range(0.0, 1.0) = 0.0;
 
+// How much the two edges wander in and out: 0 keeps the ribbon straight.
+uniform float ragged : hint_range(0.0, 1.0) = 0.0;
+
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5);
 }
@@ -39,6 +42,12 @@ void fragment() {
 	float far = clamp(fwidth(UV.y) * 1.6 - 0.15, 0.0, 1.0);
 	streak = mix(streak, 0.5, far);
 	float bank = abs(UV.x - 0.5) * 2.0;
+	if (ragged > 0.0) {
+		// Each side has its own bays and tongues, still where they are while the water runs.
+		float side = step(0.5, UV.x) * 17.0;
+		float bay = noise(vec2(side, UV.y * 2.3)) * 0.65 + noise(vec2(side + 5.0, UV.y * 6.1)) * 0.35;
+		bank /= 1.0 - ragged * bay * 0.75;
+	}
 	// Broken rims of foam on the banks and behind the stones, whole sheets on the falls.
 	float lace = noise(vec2(UV.x * 9.0, down * 2.6)) * 0.6 + noise(vec2(UV.x * 21.0, down * 6.0)) * 0.4;
 	lace = mix(lace, 0.45, far);

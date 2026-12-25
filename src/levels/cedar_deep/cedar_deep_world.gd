@@ -57,12 +57,17 @@ const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
+## The stones of the stream fill half the picture from the bank: no texture read that cannot show.
+const ROCK_LOOK := {"skip_unseen": true}
 ## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
 const FALL_LOOK := {
 	"mid_color": Color("#8FCFC6"),
 	"deep_color": Color("#2F8583"),
 	"strands": 2.6,
 	"clear": 0.09,
+	"soft_foot": 0.35,
+	"mist": 0.15,
+	"mist_depth": 1.4,
 }
 ## The water fills the groove that the terrain has for it.
 const SAWMILL_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_sawmill_boulders.json"
@@ -93,7 +98,8 @@ const RILL_LOOK := {
 	"foam_color": Color("#E4EEE6"),
 	"mirror": 0.25,
 	"clearness": 0.6,
-	"threads": 1.0,
+	"threads": 0.35,
+	"ragged": 0.7,
 }
 const SPRING_DEEP := Color("#1E5A66")
 const SPRING_SHALLOW := Color("#4FA3A0")
@@ -247,7 +253,7 @@ func _build_level_content() -> void:
 	var walls := GorgeWalls.new()
 	walls.name = "GorgeWalls"
 	add_child(walls)
-	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
+	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), ROCK_LOOK)
 	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
 	_sound_stump_clearing()
@@ -400,7 +406,7 @@ func _build_sawmill(patches: Dictionary) -> void:
 		stones.name = "SawmillBoulders" if rows == SAWMILL_BOULDERS else "StreamBoulders"
 		stones.use(GorgeWalls.DIR, {}, rows)
 		add_child(stones)
-		stones.build(patches)
+		stones.build(patches, ROCK_LOOK)
 
 
 ## The wheel under the mouth of the flume and the step of the stream below it.

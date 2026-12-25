@@ -280,14 +280,17 @@ void fragment() {
 	NORMAL = normalize(NORMAL + ring_tilt);
 
 	vec2 uv = world_xz * wave_scale;
-	vec3 na = texture(normal_a, uv + wind_field.xy * length(wave_dir_a) * TIME).rgb;
-	vec3 nb = texture(normal_b, uv * 1.7 + vec2(-wind_field.y, wind_field.x) * length(wave_dir_b) * TIME).rgb;
+	vec3 na;
+	vec3 nb;
 	if (river) {
 		na = carried(normal_a, along, velocity, vec2(0.3, 0.14)).rgb;
 		nb = carried(normal_b, along, velocity, vec2(0.7, 0.4)).rgb;
 		// Where the two patterns cross the light gathers: thin bright threads, only in the sun.
 		float net = 1.0 - clamp(abs(na.x + nb.y - 1.0) * 13.0, 0.0, 1.0);
 		col += caustic_color * net * net * caustics * (1.0 - foam) * (1.0 - distant) * (1.0 - 0.6 * deep);
+	} else {
+		na = texture(normal_a, uv + wind_field.xy * length(wave_dir_a) * TIME).rgb;
+		nb = texture(normal_b, uv * 1.7 + vec2(-wind_field.y, wind_field.x) * length(wave_dir_b) * TIME).rgb;
 	}
 	NORMAL_MAP = normalize(mix(na, nb, 0.5));
 	NORMAL_MAP_DEPTH = wave_strength * clamp(wind_field.z, 0.5, 1.8);

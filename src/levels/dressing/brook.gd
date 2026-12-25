@@ -8,6 +8,8 @@ const WATER := preload("res://assets/art/shaders/storybook_brook.gdshader")
 const FLOW_MAP := "res://assets/art/textures/water/flow_%s.png"
 ## Distance between two cross sections (m).
 const STEP := 0.4
+## The same for a course narrower than NARROW, whose bends would show corners.
+const STEP_NARROW := 0.12
 ## The water over the bottom of the groove (m).
 const DEPTH := 0.22
 ## Slope (metres down per metre) that is a full waterfall.
@@ -78,16 +80,17 @@ func _spot(pair: Array) -> Vector2:
 func _build(curve: Curve2D, width: float, height_at: Callable) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var rows := int(curve.get_baked_length() / STEP)
+	var step := STEP_NARROW if width < NARROW else STEP
+	var rows := int(curve.get_baked_length() / step)
 	var level := INF
 	for i in rows + 1:
-		var along := i * STEP
+		var along := i * step
 		var at := curve.sample_baked(along)
 		var ahead := curve.sample_baked(along + 0.1) - curve.sample_baked(along - 0.1)
 		var bed: float = height_at.call(at.x, at.y)
 		var before := level
 		level = minf(level, bed + DEPTH)  # water never climbs
-		var fall := clampf((before - level) / STEP / FALL_SLOPE, 0.0, 1.0) if i > 0 else 0.0
+		var fall := clampf((before - level) / step / FALL_SLOPE, 0.0, 1.0) if i > 0 else 0.0
 		var wide := width * (1.0 + SWELL * sin(along * 1.3) * cos(along * 0.47))
 		if width < NARROW:
 			# A hill brook pools where it rests and pinches where it drops, or it is a pipe.
