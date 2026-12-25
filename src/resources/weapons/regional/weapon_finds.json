@@ -32,16 +32,15 @@
 				{"id": "find_stillmere_hunting_crossbow", "weapon": "stillmere_hunting_crossbow", "x": -307.5, "z": 205, "yaw": 0, "set": "pack"},
 				{"id": "find_stillmere_threshing_bar", "weapon": "stillmere_threshing_bar", "x": -407.5, "z": 310, "yaw": 0, "set": "bag"},
 				{"id": "find_stillmere_binders_mallet", "weapon": "stillmere_binders_mallet", "x": -533, "z": 385, "yaw": 0, "set": "camp"},
-				{"id": "find_stillmere_reel_grapnel", "weapon": "stillmere_reel_grapnel", "x": 152.5, "z": 450, "yaw": 0, "set": "bag"},
 				{"id": "find_stillmere_awl", "weapon": "stillmere_awl", "x": 112.5, "z": 207, "yaw": 0, "set": "log"},
 				{"id": "find_stillmere_light_crossbow", "weapon": "stillmere_light_crossbow", "x": -342.5, "z": 150, "yaw": 0, "set": "pack"},
 				{"id": "find_stillmere_spiked_ball", "weapon": "stillmere_spiked_ball", "x": 80.5, "z": 392, "yaw": 0, "set": "bag"}
 			],
 			"chests": [
-				{"id": "chest_fair_wagon", "weapon": "stillmere_capped_spear", "coins": 20, "x": -319.5, "z": -55.5, "yaw": 0, "also": "stillmere_binding_knife"},
-				{"id": "chest_hill_crest", "weapon": "stillmere_horn_bow", "coins": 20, "x": -451, "z": 391, "yaw": 0, "also": "stillmere_chain_hook"},
-				{"id": "chest_shrine_mooring", "weapon": "stillmere_staff_sling", "coins": 0, "x": 138, "z": 141.6, "yaw": 0, "also": "stillmere_netted_stone"},
-				{"id": "chest_hodag_lair", "weapon": "stillmere_warden_spear", "coins": 0, "x": -455, "z": -216.5, "yaw": 0, "also": "stillmere_linden_crossbow"}
+				{"id": "chest_fair_wagon", "container": "stillmere_long_case", "tier": "iron", "weapon": "stillmere_capped_spear", "coins": 0, "x": -319.5, "z": -55.5, "yaw": 0, "also": "stillmere_binding_knife", "with": [["tied_planks", -1.2, -0.3, 75, 1.5], ["cord_hank", 1.05, 0.25, 30, 1.3]]},
+				{"id": "chest_hill_crest", "container": "stillmere_long_case", "tier": "iron", "weapon": "stillmere_horn_bow", "coins": 0, "x": -451, "z": 391, "yaw": 0, "also": "stillmere_chain_hook"},
+				{"id": "chest_shrine_mooring", "container": "stillmere_long_case", "tier": "iron", "weapon": "stillmere_staff_sling", "coins": 0, "x": 138, "z": 141.6, "yaw": 0, "also": "stillmere_netted_stone"},
+				{"id": "chest_hodag_lair", "container": "stillmere_long_case", "tier": "copper", "weapon": "stillmere_warden_spear", "coins": 0, "x": -455, "z": -216.5, "yaw": 0, "also": "stillmere_linden_crossbow"}
 			],
 			"shop": {
 				"id": "shop_stillmere",
@@ -101,13 +100,12 @@
 				{"id": "find_vales_root_club", "weapon": "vales_root_club", "x": -26.5, "z": 201.9, "yaw": 0, "set": "camp"},
 				{"id": "find_vales_bone_hook", "weapon": "vales_bone_hook", "x": 24.9, "z": -12.5, "yaw": 0, "set": "bag"},
 				{"id": "find_vales_needle", "weapon": "vales_needle", "x": -39.8, "z": -18, "yaw": 0, "set": "log"},
-				{"id": "find_vales_crank_crossbow", "weapon": "vales_crank_crossbow", "x": 4.3, "z": -73, "yaw": 0, "set": "pack"},
-				{"id": "find_vales_bell_flail", "weapon": "vales_bell_flail", "x": -6.7, "z": -101.2, "yaw": 0, "set": "bag"}
+				{"id": "find_vales_crank_crossbow", "weapon": "vales_crank_crossbow", "x": 4.3, "z": -73, "yaw": 0, "set": "pack"}
 			],
 			"chests": [
-				{"id": "chest_red_bridge", "weapon": "vales_longbow", "coins": 20, "x": -15.2, "z": 100.5, "yaw": 90, "also": "vales_cutter"},
-				{"id": "chest_vale_road", "weapon": "vales_strap_sling", "coins": 20, "x": -44.3, "z": 245, "yaw": 0, "also": "vales_anchor"},
-				{"id": "chest_poisoned_pass", "weapon": "vales_cleaver", "coins": 0, "x": -34, "z": -114, "yaw": 0, "also": "vales_triple_sticks"}
+				{"id": "chest_red_bridge", "container": "eight_vales_long_case", "tier": "iron", "weapon": "vales_longbow", "coins": 0, "x": -15.2, "z": 100.5, "yaw": 90, "also": "vales_cutter"},
+				{"id": "chest_vale_road", "container": "eight_vales_long_case", "tier": "iron", "with": [["bedroll", -1.15, 0.1, 75, 1.3], ["cord_hank", 1.0, 0.25, 20, 1.3]], "weapon": "vales_strap_sling", "coins": 0, "x": -44.3, "z": 245, "yaw": 45, "also": "vales_anchor"},
+				{"id": "chest_poisoned_pass", "container": "eight_vales_long_case", "tier": "copper", "weapon": "vales_cleaver", "coins": 0, "x": -35.45, "z": -112.12, "yaw": 74, "also": "vales_triple_sticks"}
 			],
 			"shop": {
 				"id": "shop_vales",
@@ -172,10 +170,10 @@
 				{"id": "find_floe_threshing_bar", "weapon": "floe_threshing_bar", "x": -64.5, "z": -212.1, "yaw": 0, "set": "bag"}
 			],
 			"chests": [
-				{"id": "chest_snowbank", "weapon": "floe_longbow", "coins": 20, "x": 56, "z": -114, "yaw": 0, "also": "floe_pruning_hook"},
-				{"id": "chest_scrivenhold_road", "weapon": "floe_staff_sling", "coins": 20, "x": -89, "z": -229, "yaw": 0, "also": "floe_reel_grapnel"},
-				{"id": "chest_wolfs_door", "weapon": "floe_reed_knife", "coins": 0, "x": -40, "z": -162, "yaw": 0, "also": "floe_spiked_ball"},
-				{"id": "chest_ice_cave", "weapon": "floe_wrecker_pick", "coins": 0, "x": 27, "z": -6, "yaw": 0, "also": "floe_hunting_crossbow"}
+				{"id": "chest_snowbank", "container": "floe_long_case", "tier": "iron", "weapon": "floe_longbow", "coins": 0, "x": 56, "z": -114, "yaw": 0, "also": "floe_pruning_hook"},
+				{"id": "chest_scrivenhold_road", "container": "floe_long_case", "tier": "iron", "with": [["bedroll", -1.15, 0.1, 80, 1.3], ["tied_planks", 1.2, -0.25, 65, 1.5]], "weapon": "floe_staff_sling", "coins": 0, "x": -89, "z": -229, "yaw": 0, "also": "floe_reel_grapnel"},
+				{"id": "chest_wolfs_door", "container": "floe_long_case", "tier": "iron", "with": [["cord_hank", 1.05, 0.2, 20, 1.3], ["hide_brown", -1.1, -0.1, 60, 1.2]], "weapon": "floe_reed_knife", "coins": 0, "x": -40, "z": -162, "yaw": 60, "also": "floe_spiked_ball"},
+				{"id": "chest_ice_cave", "container": "floe_long_case", "tier": "iron", "weapon": "floe_hunting_crossbow", "coins": 0, "x": 27, "z": -6, "yaw": 0}
 			],
 			"shop": {
 				"id": "shop_floe",
