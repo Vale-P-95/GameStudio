@@ -9,10 +9,12 @@ import random
 YARD = 9.2
 # Impianto del mastio (vedi keep in sentina_exterior): centro e rotazione in radianti.
 KEEP, LEAN = (2.0, -5.0), -0.5
-GATE = (13.0, 20.6)
+# Altezza dello sperone e del fusto del mastio (come in sentina_exterior).
+KEEP_UP, KEEP_HIGH = 4.8, 16.8
+GATE = (13.4, 24.2)
 GATE_TURN = 12.0
 # Zone d'acqua che restano sgombre da canne, ninfee e alberi: x0, x1, z0, z1.
-CLEAR = ((-24.0, 24.0, -18.0, 20.0), (-3.6, 3.6, 15.0, 60.0), (8.0, 29.0, 18.0, 36.0), (-30.0, -20.0, -4.0, 8.0))
+CLEAR = ((-24.0, 24.0, -18.0, 20.0), (-3.6, 3.6, 15.0, 60.0), (4.0, 29.0, 18.0, 46.0), (-30.0, -20.0, -4.0, 8.0))
 
 
 def free(x, z, pad=0.0):
@@ -71,71 +73,39 @@ def layout():
     put("out_banner_post", -4.6, 0.4, 36.0, 8, 1.25)
     put("out_banner_post", 5.4, 0.3, 50.5, -20, 0.75)
     # La porta d'acqua, il molo e le barche.
-    put("out_landing_gate", GATE[0], 0, GATE[1], GATE_TURN)
-    put("out_dock", GATE[0], 0, GATE[1], GATE_TURN)
-    put("out_barge", 24.3, 0.18, 27.5, -14)
-    put("out_rowboat", 15.5, 0.12, 29.5, 72)
-    put("out_rowboat", 25.5, 0.1, 17.0, 5, 0.85)
-    for local, piece, up, yaw, size in (
-            ((-2.7, 1.3), "barrel", 0.6, 10, 1.0), ((-2.0, 0.9), "crate", 0.6, 30, 1.0),
-            ((-2.5, 2.2), "bucket", 0.6, 0, 1.0), ((2.6, 3.6), "rope_coil", 0.6, 80, 1.0),
-            ((6.3, 8.6), "crate", 0.6, -15, 0.9), ((6.2, 9.6), "barrel", 0.6, 0, 0.85),
-            ((4.3, 9.5), "rope_coil", 0.6, 200, 0.8), ((3.5, 10.45), "wall_lantern", 1.3, 0, 1.0),
-            ((-3.4, 4.45), "wall_lantern", 1.45, 0, 1.0)):
-        x, z = turned(GATE, GATE_TURN, *local)
-        put(piece, x, up, z, yaw + GATE_TURN, size)
-    for local in ((-2.45, 1.2), (2.45, 1.2)):
-        x, z = turned(GATE, GATE_TURN, *local)
-        lamps.append([x, 2.6, z, 1.6, 7.0])
-    x, z = turned(GATE, GATE_TURN, -3.4, 5.0)
-    lamps.append([x, 1.6, z, 0.8, 5.0])
-    for local, size in (((0.1, 2.4), (7.0, 4.0)), ((5.3, 5.85), (3.4, 9.3))):
-        x, z = turned(GATE, GATE_TURN, *local)
-        solid(x, 0.45, z, size[0], 0.3, size[1], GATE_TURN)
-    x, z = turned(GATE, GATE_TURN, 4.95, -1.8)
-    solid(x, 3.25, z, 1.7, 0.3, 8.75, GATE_TURN + 10.8, 39.6)
-    x, z = turned(GATE, GATE_TURN, 0.0, -0.5)
-    solid(x, 3.0, z, 7.0, 6.0, 1.2, GATE_TURN)
+    # La porta d'acqua, le banchine e il cortile ovest stanno in data/exterior/{porto,cortile}.json
+    # (sentina_ext_landmarks.py).
+    put("out_rowboat", 27.5, 0.1, 19.0, 5, 0.85)
     # Gli scarichi: due bocche di pietra davanti, due dietro, due canali di legno a est.
     falls = data["falls"] = []
-    for x, y, z, yaw, size, water in ((6.2, 3.3, 18.6, 0, 1.0, True), (-6.6, 2.6, 18.2, -8, 0.8, True),
+    for x, y, z, yaw, size, water in ((6.3, 3.3, 18.9, 0, 1.25, True), (-6.6, 2.6, 18.2, -8, 1.0, True),
                                       (-6.0, 6.2, -17.4, 180, 1.1, True), (6.0, 6.2, -17.4, 180, 1.1, True)):
         put("out_stone_spout", x, y, z, yaw, size)
         if water:
             fx, fz = turned((x, z), yaw, 0.0, 0.45 * size)
-            falls.append([fx, round(y + 0.05, 2), fz, yaw, round(1.15 * size, 2), round(y, 2)])
+            falls.append([fx, round(y + 0.05, 2), fz, yaw, round(0.95 * size, 2), round(y, 2)])
     for z, water in ((-5.5, True), (-9.0, False)):
         put("out_spout", 20.9, 8.0 if water else 9.4, z, 90)
         if water:
-            falls.append([21.15, 8.12, z, 90, 1.3, 8.1])
+            falls.append([21.15, 8.12, z, 90, 1.05, 8.1])
     put("out_wheel_arch", -23.6, 0, 2.0, -90)
     lamps.append([-24.6, 1.6, 6.9, 1.2, 6.0])
     for x, y, z, yaw in ((-14.4, 3.9, 18.3, -4), (-12.2, 3.0, 18.35, 6), (20.9, 3.2, -10.5, 90),
                          (-21.6, 3.3, -6.0, -90)):
         put("out_mooring_ring", x, y, z, yaw)
-    # Il cortile (tavola 323, vista dall'alto): pozzo, tettoie, legna, botti, panni.
-    put("out_well", -5.5, YARD, 5.0, 20)
-    solid(-5.5, YARD + 0.5, 5.0, 2.4, 1.2, 2.4)
-    for x, z, yaw in ((-14.6, -5.5, 90), (-14.6, 4.5, 90), (14.4, -4.5, -90), (14.4, 5.5, -90)):
+    # Il lato est del cortile: tettoie, braciere, attrezzi.
+    for x, z, yaw in ((14.4, -4.5, -90), (14.4, 5.5, -90)):
         put("out_stall", x, YARD, z, yaw)
         solid(x, YARD + 0.6, z, 2.4, 1.2, 4.2)
-    for cx, cz, n in ((-15.0, -0.5, 6), (-12.0, -10.5, 8), (15.0, 0.8, 6), (11.5, 10.6, 5), (-9.0, 11.0, 5),
-                      (-4.8, -9.8, 4), (10.0, -10.5, 6)):
-        for _ in range(n):
-            piece = r.choice(("barrel", "barrel", "crate", "crate", "bucket", "rope_coil"))
-            put(piece, cx + r.uniform(-1.3, 1.3), YARD, cz + r.uniform(-1.0, 1.0), r.uniform(0, 360),
-                r.uniform(0.85, 1.1))
-    for piece, x, z, yaw, size in (("marsh_basket_stack", 9.5, 3.0, 20, 1.0), ("marsh_drying_line", -8.5, -7.0, 70, 1.1),
-                                   ("marsh_cook_pot", 5.5, 5.5, 0, 1.0), ("marsh_fire_bowl", -2.5, 9.0, 0, 0.9),
-                                   ("marsh_tool_rack", 9.0, -11.6, 0, 1.0), ("marsh_barrel_table", -9.5, 1.5, 40, 1.0),
-                                   ("marsh_fish_rack", 8.0, 11.3, 180, 0.8), ("marsh_herb_stand", -15.5, 10.2, 90, 1.1)):
+    for piece, x, z, yaw, size in (("marsh_fire_bowl", 9.4, 7.0, 0, 0.9), ("marsh_tool_rack", 9.0, -11.6, 0, 1.0),
+                                   ("marsh_barrel_table", 11.6, 4.0, 40, 1.0)):
         bog(piece, x, YARD, z, yaw, size)
-    for x, z in ((-2.5, 9.0), (-14.0, 4.5), (14.0, -4.5)):
+    for x, z in ((9.4, 7.0), (14.0, 5.5), (14.0, -4.5)):
         lamps.append([x, YARD + 1.6, z, 1.1, 7.0])
     for x in (-3.65, 3.65):
         lamps.append([x * 0.68, 12.3, 18.6, 1.5, 7.0])
     data["smoke"] = []
-    base = YARD - 0.2 + 14.4
+    base = YARD - 0.2 + KEEP_UP + KEEP_HIGH + 0.2
     for x, z, up in ((-3.4, -2.2, base + 4.6 + 5.6), (3.6, 2.2, base + 4.0 + 4.4)):
         a = LEAN
         data["smoke"].append([round(KEEP[0] + math.cos(a) * x + math.sin(a) * z, 2), round(up, 2),
@@ -146,8 +116,10 @@ def layout():
     length = math.hypot(z1 - z0, y0 - y1)
     mid_y, mid_z = (y0 + y1) / 2 - 0.3, (z0 + z1) / 2
     solid(0, mid_y, mid_z, 5.0, 0.6, length, 0, pitch)
-    for side in (-1, 1):
-        solid(side * 2.65, mid_y + 1.0, mid_z, 0.3, 1.4, length, 0, pitch)
+    for side, za, zb in ((-1, z0, z1), (1, z0, 35.1), (1, 37.0, z1)):
+        # A destra il parapetto si apre dove la scala scende alla banchina.
+        t = ((za + zb) / 2 - z0) / (z1 - z0)
+        solid(side * 2.65, y0 + (y1 - y0) * t + 0.7, (za + zb) / 2, 0.3, 1.4, length * (zb - za) / (z1 - z0), 0, pitch)
     solid(0, y1 - 0.3, 54.0, 10.0, 0.6, 8.4)
     solid(0, y0 - 0.3, 15.0, 5.0, 0.6, 5.4)
     solid(0, 11.4, 17.0, 5.0, 4.8, 0.5)
@@ -161,15 +133,15 @@ def layout():
         bog(piece, x, 0.85, z, yaw, 0.8)
     # Alberi vicini: i salici e i tronchi contorti che incorniciano la rocca.
     for name, x, z, yaw, size in (
-            ("out_dead_a", -27.0, 17.0, 30, 1.25), ("out_willow_a", -38.0, 30.0, 100, 1.1),
-            ("out_willow_b", -30.0, -12.0, 210, 1.15), ("out_willow_a", -46.0, 4.0, 20, 1.3),
-            ("out_willow_a", 36.0, -24.0, 280, 1.2), ("out_dead_b", 29.0, -8.0, 160, 1.35),
-            ("out_willow_b", 39.0, 31.0, 40, 1.1), ("out_dead_b", 46.0, 48.0, 300, 0.9),
-            ("out_willow_b", -20.0, 42.0, 70, 0.95), ("out_willow_a", -24.0, -30.0, 340, 1.15),
-            ("out_willow_b", 22.0, -33.0, 190, 1.3), ("out_dead_a", -34.0, -46.0, 80, 1.1),
-            ("out_willow_b", 46.0, -18.0, 120, 1.25), ("out_dead_b", -13.0, 33.0, 250, 0.6),
-            ("out_willow_a", 14.0, 62.0, 10, 1.0), ("out_willow_b", -15.0, 64.0, 230, 1.1),
-            ("out_dead_a", 38.0, 55.0, 50, 0.8), ("out_willow_a", -52.0, 46.0, 300, 1.2)):
+            ("out_dead_a", -27.0, 17.0, 30, 1.25), ("out_marsh_willow_a", -38.0, 30.0, 100, 1.1),
+            ("out_marsh_willow_b", -30.0, -12.0, 210, 1.15), ("out_marsh_willow_a", -46.0, 4.0, 20, 1.3),
+            ("out_marsh_willow_a", 36.0, -24.0, 280, 1.2), ("out_dead_b", 29.0, -8.0, 160, 1.35),
+            ("out_marsh_willow_b", 39.0, 31.0, 40, 1.1), ("out_dead_b", 46.0, 48.0, 300, 0.9),
+            ("out_marsh_willow_b", -20.0, 42.0, 70, 0.95), ("out_marsh_willow_a", -24.0, -30.0, 340, 1.15),
+            ("out_marsh_willow_b", 22.0, -33.0, 190, 1.3), ("out_dead_a", -34.0, -46.0, 80, 1.1),
+            ("out_marsh_willow_b", 46.0, -18.0, 120, 1.25), ("out_dead_b", -13.0, 33.0, 250, 0.6),
+            ("out_marsh_willow_a", 14.0, 62.0, 10, 1.0), ("out_marsh_willow_b", -15.0, 64.0, 230, 1.1),
+            ("out_dead_a", 38.0, 55.0, 50, 0.8), ("out_marsh_willow_a", -52.0, 46.0, 300, 1.2)):
         put(name, x, 0.0, z, yaw, size)
     # Isolotti e anello di salici lontani.
     for i in range(13):
@@ -180,7 +152,7 @@ def layout():
             continue
         bog("marsh_islet_%s" % "ab"[i % 2], x, -0.9, z, r.uniform(0, 360), r.uniform(0.8, 1.15))
         for _ in range(3):
-            put(r.choice(("out_willow_far", "out_willow_far", "out_willow_b", "out_dead_b")),
+            put(r.choice(("out_marsh_willow_far", "out_marsh_willow_far", "out_marsh_willow_b", "out_dead_b")),
                 x + r.uniform(-8, 8), 0.3, z + r.uniform(-8, 8), r.uniform(0, 360), r.uniform(0.9, 1.45))
     for i in range(34):
         a = r.uniform(0, math.tau)
@@ -188,7 +160,7 @@ def layout():
         x, z = math.sin(a) * rad, math.cos(a) * rad
         if (abs(x) < 16 and z > 30) or (x > 18 and 25 < z < 75 and x < 45):
             continue
-        put(r.choice(("out_willow_far", "out_willow_far", "out_dead_b")), x, -0.2, z, r.uniform(0, 360),
+        put(r.choice(("out_marsh_willow_far", "out_marsh_willow_far", "out_dead_b")), x, -0.2, z, r.uniform(0, 360),
             r.uniform(0.8, 1.6))
     # La palude lontana: ontani a cerchi, sempre più alti e velati.
     data["trees"] = []
@@ -207,7 +179,7 @@ def layout():
         for _ in range(n):
             px, pz = x + r.gauss(0, spread), z + r.gauss(0, spread)
             if not (-25 < px < 25 and -19 < pz < 17.5) and not (abs(px) < 3.4 and 14 < pz < 58) \
-                    and not (9 < px < 28 and 19 < pz < 34):
+                    and not (3 < px < 27 and 17 < pz < 44):
                 reeds.append([round(px, 2), y, round(pz, 2), round(r.uniform(0, 360)),
                               round(size * r.uniform(0.7, 1.25), 2)])
 
@@ -231,7 +203,7 @@ def layout():
             pads += 1
     for piece, x, z, yaw, size in (
             ("marsh_old_posts", -9.0, 34.0, 20, 1.0), ("marsh_old_posts", 30.0, 22.0, 100, 1.1),
-            ("marsh_mooring_post", 27.5, 33.0, 0, 1.0), ("marsh_mooring_post", 20.0, 33.5, 90, 0.9),
+            ("marsh_mooring_post", 29.5, 38.0, 0, 1.0), ("marsh_mooring_post", 27.0, 44.0, 90, 0.9),
             ("marsh_mooring_post", 29.5, 25.0, 200, 1.1), ("marsh_marker_stakes", 9.0, 50.0, 10, 1.0),
             ("marsh_marker_stakes", -10.0, 47.0, 70, 1.0), ("marsh_snag", -18.0, 24.0, 0, 1.1),
             ("marsh_snag", 33.0, 50.0, 130, 1.2), ("marsh_snag", -33.0, -22.0, 60, 1.5),
@@ -253,7 +225,6 @@ def layout():
         "retro": [[-8, 11, -68], [0, 14, 0], 50],
         "cortile": [[14, 50, 44], [0, 8, -1], 48],
         "porta": [[4.5, 11.0, 31], [0, 13.2, 16], 55],
-        "molo": [[29, 5.5, 41], [13, 3.0, 21], 50],
         "ruota": [[-37, 4.0, 13], [-22, 2.5, 1], 55],
         "salita": [[1.0, 4.2, 58], [-0.5, 10, 20], 62],
         "scoglio": [[-20, 4.0, 31], [-10, 5.5, 14], 55],

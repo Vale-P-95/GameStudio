@@ -167,3 +167,24 @@ Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno so
 - La Gola ha la grande chiusa e il Tarantasio che guarda dall'acqua: modello e clip `Idle` esistenti, senza cervello e senza danni.
 - Differenze dalla scheda di sezione 7, da rifinire: niente nebbia dalla grata, la fase 1 non si accorcia con le tacche, mancano suoni e animazioni della rottura. La scelta di sezione 8 resta da approvare.
 - Prove: `test_sentina_boss.gd` (7 casi) e il percorso completo. Evidenza: `production/qa/evidence/levels/sentina-boss-gola.jpg`.
+
+### Porto e cortile (25/12/2026, tavole 329 e 330)
+
+Sponda e cortile ovest sono rifatti sulle tavole approvate da Valerio il 25/12, con la sua condizione: ogni elemento deve funzionare davvero. Prima di modellare, per ogni pezzo:
+
+| Elemento | A cosa serve, chi lo usa | Come ci si arriva | Cosa lo regge | Dove va l'acqua o il peso |
+|---|---|---|---|---|
+| Darsena e arco d'acqua | La barca entra a remi dal lago fino alla cala coperta | Dal lago; marciapiede e porticina nella cala | Muri di sponda di pietra | È aperta sul lago |
+| Gru a bandiera | Solleva gli scafi per ripararli e i carichi pesanti | Casa della gru, dal pianerottolo dietro | Ritto girevole fra una ralla puntellata al muro e un collare fra le travi | La fune va dal tamburo alla puleggia sull'asse del ritto (girando non si accorcia), alla punta, al gancio |
+| Due ruote | Chi manovra cammina dentro e avvolge la fune | Dal fianco aperto, con un gradino, da corsie di 1,2 m | Asse di ferro su quattro ritti | Alla struttura della casa, poi alle mensole |
+| Scalo in secca | Il calafato ripara gli scafi; ha fasciame, pece, cavalletti | Banchina sinistra | Tre selle col feltro, sullo stesso raggio della gru (75 gradi a sinistra) | L'acqua dello scafo torna in darsena con una canaletta |
+| Ingresso a piedi | Guardie e servitù, mai sotto il carico | Scala di pietra a destra, pianerottolo, ponte coperto, postierla | Rampe piene, saettoni alle due spalle | |
+| Scala dal ponte | Collega la strada del castello alla banchina | Varco nel parapetto del ponte | Muratura piena | |
+| Fanale | Segna l'imbocco di notte; il guardiano accende il lume | Pioli sul lato di terra | Torretta ottagona | |
+| Rampa A | Abitanti: ballatoio delle torri d'angolo, poi porta del mastio | Base a est | Otto pilastri fuori, otto colonnine attorno al vuoto | |
+| Rampa B | Guardie: cammino di ronda, poi vedetta sotto la lanterna | Base a ovest | Come sopra | |
+| Ballatoi | Uniscono le due torri d'angolo, a due piani | Ponticelli dalla torre | Pilastrini di pietra, travi nel muro | |
+| Aironi, fontana, orto | Acqua per l'orto e per il cortile | | Staffe sulla grondaia | Falda e cisterna, grondaia, aironi, canaletta, fontana, troppopieno, grata nel muro, scarico nel lago |
+
+Misure su Wren (1,70 m): rampe larghe 1,9 m con 2,4 m di altezza libera e pendenza di 23 gradi a metà passo; ponticelli 1,75 m; scale del porto 1,8 m; luce delle ruote 1,9 m. I percorsi sono stati provati con una capsula di 0,35 m di raggio che cammina sulle collisioni.
+Modelli in `tools/blender/sentina_ext_landmarks.py`; pose, luci e collisioni in `src/levels/sentina/data/exterior/porto.json` e `cortile.json`. Usciti di scena: vecchio molo, pozzo, carri, panni stesi, forgia, botti e casse sparse.

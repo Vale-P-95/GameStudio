@@ -1,17 +1,13 @@
 {
  "solids": {"east_pier": [0, 1.3, 0.4, 1.15, 2.6, 0.85], "east_reed_brazier": [0, 0.6, 0, 0.8, 1.2, 0.8], "barrel": [0, 0.55, 0, 0.85, 1.1, 0.85], "east_old_barrel": [0, 0.35, 0, 1.1, 0.7, 0.85]},
- "lamps": {"east_pier": [0, 2.0, 1.6, 1.1, 6.0], "east_skylight": [0, -1.3, 0, 2.6, 13.0], "east_reed_brazier": [0, 1.8, 0, 2.0, 9.0]},
+ "lamps": {"east_pier": [0, 2.0, 1.6, 1.1, 6.0], "east_skylight": [0, -1.3, 0, 2.6, 13.0], "east_reed_brazier": [0, 1.8, 0, 2.0, 9.0], "volte_recess": [2.2, 1.9, 0.9, 0.9, 5.0]},
  "dressing": [
-  ["east_round_arch", 14.9, -2.4, 34, 90],
   ["east_pier", 14.9, -2.4, 37.69, 180],
   ["east_pier", 14.9, -2.4, 30.31, 0],
-  ["east_round_arch", 22.8, -2.4, 34, 90],
   ["east_pier", 22.8, -2.4, 37.69, 180],
   ["east_pier", 22.8, -2.4, 30.31, 0],
-  ["east_round_arch", 31.4, -2.4, 34, 90],
   ["east_pier", 31.4, -2.4, 37.69, 180],
   ["east_pier", 31.4, -2.4, 30.31, 0],
-  ["east_round_arch", 39.2, -2.4, 34, 90],
   ["east_pier", 39.2, -2.4, 37.69, 180],
   ["east_walkway", 16, -2.4, 33, 0],
   ["east_walkway", 20, -2.4, 33, 0],
@@ -48,9 +44,20 @@
   ["east_reeds", 35.4, -2.4, 30.9, 30],
   ["east_reeds", 15.0, -2.4, 30.9, 160],
   ["east_reeds", 32.6, -2.4, 36.9, 45],
-  ["wall_lantern", 24.5, -0.2, 30.31, 0],
-  ["wall_lantern", 34.5, -0.2, 30.31, 0],
-  ["wall_lantern", 19.5, -0.2, 37.69, 180],
-  ["wall_lantern", 27, -0.2, 37.69, 180]
+  ["volte_arch", 14.9, -2.4, 34, 90],
+  ["volte_arch", 22.8, -2.4, 34, 90],
+  ["volte_arch", 31.4, -2.4, 34, 90],
+  ["volte_arch", 39.2, -2.4, 34, 90],
+  ["volte_vault_a", 18.85, -2.4, 34, 0],
+  ["volte_vault_b", 27.1, -2.4, 34, 0],
+  ["volte_vault_c", 35.3, -2.4, 34, 0],
+  ["volte_vault_end", 14.6, -2.4, 34, 0],
+  ["volte_vault_end", 39.5, -2.4, 34, 0],
+  ["volte_recess", 27.1, -2.4, 30.31, 0],
+  ["volte_recess", 35.3, -2.4, 30.31, 0],
+  ["volte_recess", 18.85, -2.4, 37.69, 180],
+  ["volte_recess", 27.1, -2.4, 37.69, 180],
+  ["volte_recess", 35.3, -2.4, 37.69, 180],
+  ["volte_light", 27, 1.55, 34.4, 0]
  ]
 }

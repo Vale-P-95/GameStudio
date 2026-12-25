@@ -12,9 +12,10 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sentina_castle
 import sentina_model
 from sentina_model import Model, Matrix, Vector
-from sentina_castle import arch, serpent, steps, stone, turn, wall
+from sentina_castle import arch, serpent, steps, turn, wall
 
 import bmesh
 from mathutils import noise
@@ -24,11 +25,14 @@ TEXTURES = os.path.join(ROOT, "assets/art/3d/environments/sentina/textures")
 LAYOUT = os.path.join(ROOT, "src/levels/sentina/data/sentina_exterior.json")
 UP = Vector((0, 1, 0))
 TOP = 9.0
+# Il mastio: pianta, rotazione, quota dello sperone sopra il cortile, mezzi lati e altezza del fusto.
+KEEP, LEAN, KEEP_UP = (2.0, -5.0), -0.5, 4.8
+HALF_W, HALF_D, KEEP_HIGH = 4.1, 3.7, 16.8
 # Nomi usati dai pezzi di sentina_castle -> tinte più fredde e spente delle tavole.
 REMAP = {"ashlar": "ashlar_cool", "thatch": "thatch_old", "plaster": "plaster_2s"}
 sentina_model.TILE.update({"moss": 3.0, "banner_sage": 2.0, "ivy": 1.0, "willow": 1.0, "cattail": 1.0,
                            "crag": 6.0, "crag_deep": 6.0, "crag_grey": 6.0, "cream": 1.0, "lake_dark": 1.0, "ashlar_cool": 4.0,
-                           "thatch_old": 3.0, "bark_dead": 4.0, "straw_dark": 3.0})
+                           "thatch_old": 3.0, "bark_dead": 4.0, "straw_dark": 3.0, "cream": 1.0, "plaster_2s": 3.0})
 
 
 class Piece(Model):
@@ -72,6 +76,62 @@ class Piece(Model):
 
 
 # --------------------------------------------------------------------------- pezzi comuni
+# Conci leggeri: faccia smussata e fianchi; il retro c'è solo se il muro si vede da dentro.
+BACKS = {"on": True}
+# Dove il ponte coperto del porto entra nel cortile (x del varco nella cinta).
+POSTERN = 10.8
+
+
+def stone(m, size, at, basis=None, mossy=False, rnd=None, back=None):
+    """Un concio smussato: 18 triangoli (28 col retro) invece dei 44 del cubo smussato."""
+    r = m.random
+    w, h, d = (v * (1.0 + r.uniform(-0.02, 0.02)) for v in size)
+    bevel = min(0.05, w * 0.3, h * 0.3, d * 0.3)
+    basis = basis or Matrix.Identity(3)
+    surface = "ashlar_moss" if mossy else "ashlar"
+    index, tile = m.slot(surface), sentina_model.TILE[surface]
+    shift = Vector((r.random(), r.random()))
+    at = Vector(at)
+
+    def rect(z, inset):
+        x, y = w / 2 - inset, h / 2 - inset
+        local = [Vector((-x, -y, z)), Vector((x, -y, z)), Vector((x, y, z)), Vector((-x, y, z))]
+        return [(m.mesh.verts.new(at + basis @ p), p) for p in local]
+
+    def face(corners):
+        new = m.mesh.faces.new([v for v, _ in corners])
+        new.material_index = index
+        new.smooth = True
+        p = [c for _, c in corners]
+        n = (p[1] - p[0]).cross(p[2] - p[0])
+        drop = max(range(3), key=lambda i: abs(n[i]))
+        axes = [i for i in range(3) if i != drop]
+        for loop, co in zip(new.loops, p):
+            loop[m.uv].uv = (co[axes[0]] / tile + shift.x, co[axes[1]] / tile + shift.y)
+
+    front, side, rear = rect(d / 2, bevel), rect(d / 2 - bevel, 0.0), rect(-d / 2 + bevel, 0.0)
+    face(front)
+    for i in range(4):
+        k = (i + 1) % 4
+        face((side[i], side[k], front[k], front[i]))
+        face((rear[i], rear[k], side[k], side[i]))
+    if BACKS["on"] if back is None else back:
+        cap = rect(-d / 2, bevel)
+        face(cap[::-1])
+        for i in range(4):
+            k = (i + 1) % 4
+            face((cap[i], cap[k], rear[k], rear[i]))
+
+
+sentina_castle.stone = stone  # anche i muri e gli archi di sentina_castle usano i conci leggeri
+
+
+def slab(m, wide, deep, at, surface_mossy, pitch=None, high=0.3):
+    """Una lastra di selciato: si vede solo da sopra."""
+    lay = Matrix.Rotation(-math.pi / 2, 3, "X")
+    stone(m, (wide, deep, high), at, lay if pitch is None else pitch @ lay, surface_mossy, back=False)
+
+
 def limb(m, points, radius, tip, surface="bark_dead", sides=8):
     """Tronco o ramo: anelli lungo una spezzata, dal raggio `radius` al raggio `tip`."""
     rings = []
@@ -155,59 +215,121 @@ def moss_clump(m, at, size):
     m.add(piece, Vector(at), Matrix.Rotation(r.uniform(0, 6.3), 3, "Y"), "moss", 0, 0.0)
 
 
-def column(m, centre, rx, rz, low, high, lean=(0, 0), sides=9, surface="crag", cap="moss", seed=0.0):
-    """Una colonna di roccia a spigoli verticali, rastremata, con le cenge e il muschio in testa."""
+def shard(m, at, direction, length, radius, surface="crag"):
+    """Una punta di roccia a tre spigoli."""
+    at, d = Vector(at), Vector(direction).normalized()
+    side = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized()
+    other = d.cross(side)
+    spin = m.random.uniform(0, 6.3)
+
+    def ring(along, k):
+        return [at + d * along + (side * math.cos(spin - math.tau * i / 3) + other * math.sin(spin - math.tau * i / 3)) * k
+                for i in range(3)]
+
+    m.poly([ring(0.0, radius), ring(length * 0.55, radius * 0.6), ring(length, 0.02)], surface, faceted=True)
+
+
+def tangle(m, start, out, length, radius):
+    """Un groviglio di radici: un ceppo che si divide e serpeggia giù per la roccia."""
+    r = m.random
+    out = Vector(out).normalized()
+    side = out.cross(UP).normalized()
+    for k in range(r.randint(3, 4)):
+        d = out * 0.35 - UP + side * r.uniform(-0.8, 0.8)
+        points = crooked(m, start, d, length * r.uniform(0.5, 1.0), 6, 0.5, 0.3)
+        limb(m, points, radius * r.uniform(0.6, 1.0), 0.025, "bark_dead", 5)
+        if k < 2:
+            fork = crooked(m, points[2], side * r.choice((-1, 1)) + out * 0.2 - UP * 0.6, length * 0.3, 4, 0.5, 0.25)
+            limb(m, fork, radius * 0.4, 0.015, "bark_dead", 4)
+
+
+def column(m, centre, rx, rz, low, high, lean=(0, 0), sides=9, surface="crag", cap="moss", seed=0.0, spike=None):
+    """Una lama di roccia: spigoli verticali vivi, cenge a gradino col muschio, cima scheggiata."""
     r = m.random
     if surface == "crag" and r.random() < 0.4:
         surface = "crag_grey"
-    angles = [math.tau * (i + r.uniform(-0.28, 0.28)) / sides for i in range(sides)]
-    sides = len(angles)
-    bulge = [r.uniform(1.0, 1.25) if i % 2 else r.uniform(0.68, 0.92) for i in range(sides)]
-    levels = max(int((high - low) / 1.6), 3)
-    slant = [r.uniform(-0.9, 0.9) for _ in range(sides)]
-    rings = []
+    x, z = centre
+    if low < 0 and z > 11.5 and 8.0 < x < 15.5:  # il ponte coperto e la rampa del porto passano qui
+        high, spike = min(high, TOP - 1.6 if z < 16.0 else 2.0), False
+    angles = [math.tau * (i + r.uniform(-0.3, 0.3)) / sides for i in range(sides)]
+    bulge = [r.uniform(1.08, 1.45) if i % 2 else r.uniform(0.55, 0.82) for i in range(sides)]
+    levels = max(int((high - low) / 1.25), 3)
+    slant = [r.uniform(-1.1, 1.1) for _ in range(sides)]
+    big = high > 2.5
+    rings, ledges = [], []
     step = 1.0
-    for j in range(levels + 1):
-        t = j / levels
-        if j and r.random() < 0.3:
-            step *= r.uniform(0.82, 0.95)  # una cengia
-        y = low + (high - low) * t
+
+    def ring_at(t, shrink, y):
         ring = []
         for i, a in enumerate(angles):
-            shrink = step * (1.0 - 0.28 * t ** 1.6)
-            wob = 1.0 + noise.noise(Vector((i * 2.3 + seed, y * 0.45, centre[0] * 0.3))) * 0.22
-            lift = slant[i] * min(t * 3, 1.0) * (0.3 if j < levels else 1.0)
+            wob = 1.0 + noise.noise(Vector((i * 2.3 + seed, y * 0.7, centre[0] * 0.3))) * 0.42
+            lift = slant[i] * min(t * 3, 1.0) * (0.35 if t < 1.0 else 1.0)
             ring.append(Vector((centre[0] + lean[0] * t + math.sin(a) * rx * bulge[i] * shrink * wob, y + lift,
                                 centre[1] + lean[1] * t + math.cos(a) * rz * bulge[i] * shrink * wob)))
-        rings.append(ring)
+        return ring
+
+    for j in range(levels + 1):
+        t = j / levels
+        y = low + (high - low) * t
+        shrink = 1.0 - 0.3 * t ** 1.6
+        rings.append(ring_at(t, step * shrink, y))
+        if big and 0 < j < levels and r.random() < 0.38:
+            step *= r.uniform(0.74, 0.9)
+            ledges.append(len(rings) - 1)
+            rings.append(ring_at(t, step * shrink, y + 0.07))  # la cengia piatta
+    if spike is None:
+        spike = high > 0.8 and r.random() < 0.3
+    if spike:
+        crown = ring_at(1.0, step * 0.52, high + min(rx, rz) * r.uniform(0.25, 0.7))
+        for i, p in enumerate(crown):
+            p.y += r.uniform(-0.5, 0.8) if i % 2 else r.uniform(-0.7, 0.3)
+        rings.append(crown)
     m.poly(rings, surface, cap, faceted=True)
-    top = rings[-1]
-    if cap == "moss" and high > 2.0:
-        for _ in range(int(high / 2.2)):
-            ring = rings[r.randint(1, levels - 1)]
+    mid = lambda ring: sum(ring, Vector()) / len(ring)
+    if cap != "moss":
+        return
+    for k in ledges:
+        middle = mid(rings[k])
+        for i in range(sides):
+            if r.random() < 0.42 and rings[k][i].y > 0.4:
+                p = rings[k][i].lerp(rings[k + 1][i], 0.5)
+                moss_clump(m, p - UP * 0.05, r.uniform(0.25, 0.55))
+                out = Vector((p.x - middle.x, 0, p.z - middle.z))
+                if out.length > 0.2 and r.random() < 0.45:
+                    leaf_card(m, rings[k][i] - UP * 0.35, out, r.uniform(0.6, 1.4))
+    # Schegge inclinate che escono dalla parete: gli strati spezzati.
+    if big:
+        for _ in range(int(high / 2.6)):
+            ring = rings[r.randint(1, len(rings) - 2)]
             p = ring[r.randrange(sides)]
-            if p.y > 0.3:
-                out = Vector((p.x - centre[0] - lean[0] * 0.5, 0.15, p.z - centre[1] - lean[1] * 0.5))
-                leaf_card(m, p, out, r.uniform(0.6, 1.5))
-    if cap == "moss" and high > 0.5:
-        middle = sum(top, Vector()) / len(top)
+            middle = mid(ring)
+            out = Vector((p.x - middle.x, 0, p.z - middle.z))
+            if p.y < 0.4 or out.length < 0.3:
+                continue
+            out.normalize()
+            shard(m, p - out * 0.45, out * r.uniform(0.15, 0.45) + UP, r.uniform(1.2, 2.8), r.uniform(0.25, 0.55),
+                  surface)
+    if high > 0.5:
+        top = rings[-2] if spike else rings[-1]
+        middle = mid(top)
         for i in range(0, sides, 2):
-            p = middle.lerp(top[i], 0.9)
-            moss_clump(m, p, r.uniform(0.2, 0.5))
+            p = middle.lerp(top[i], 0.92)
+            moss_clump(m, p - UP * 0.08, r.uniform(0.25, 0.5))
             out = Vector((top[i].x - middle.x, 0, top[i].z - middle.z))
-            if out.length > 0.2 and r.random() < 0.55:
-                ivy_fall(m, top[i] + out.normalized() * 0.05, out, min(r.uniform(0.8, 3.0), high), 0.8)
+            if out.length > 0.2 and r.random() < 0.6:
+                ivy_fall(m, top[i] + out.normalized() * 0.05, out, min(r.uniform(0.8, 3.4), high), 0.85)
 
 
 def thatch(m, centre, width, depth, eave, ridge, angle=0.0, over=1.0, sag=0.25, gables=True):
-    """Tetto di paglia: corsi sovrapposti dal bordo sfrangiato, colmo legato, travi incrociate."""
+    """Tetto di paglia: strati spessi dal bordo a ciuffi, frange lunghe, colmo legato, travi incrociate."""
     basis = turn(angle)
     c = Vector(centre)
     r = m.random
     half, long = width / 2 + over, depth / 2 + over * 0.8
     rise = ridge - eave
-    rows = max(int(math.hypot(half, rise) / 0.85), 4)
-    cols = max(int(long * 2 / 0.22), 8)
+    slope = math.hypot(half, rise)
+    rows = max(int(slope / 1.25), 3)
+    cols = max(int(long * 2 / 0.2), 8)
 
     def at(side, t, z, lift):
         # La falda si insella appena e la gronda si apre verso fuori.
@@ -216,62 +338,83 @@ def thatch(m, centre, width, depth, eave, ridge, angle=0.0, over=1.0, sag=0.25, 
         y -= sag * 0.6 * math.sin(math.pi * (z + long) / (2 * long)) * t
         return c + basis @ Vector((x, y, z))
 
+    def card(side, quad, surface, uvs):
+        if side < 0:
+            quad, uvs = quad[::-1], uvs[::-1]
+        m.card(quad, surface, uvs)
+
     for side in (-1.0, 1.0):
         for row in range(rows):
-            low, high = row / rows, min((row + 1.7) / rows, 1.0)
-            edge = [(-long + i * 2 * long / cols,
-                     low - (r.uniform(0.0, 0.75) if i % 2 else r.uniform(-0.1, 0.25)) / rows,
-                     r.uniform(-0.03, 0.07)) for i in range(cols + 1)]
+            low, high = row / rows, min((row + 1.35) / rows, 1.0)
+            lift = 0.52 if row else 0.6
+            edge = [(-long + i * 2 * long / cols + (r.uniform(-0.05, 0.05) if 0 < i < cols else 0.0),
+                     low - (r.uniform(0.1, 0.5) if i % 2 else r.uniform(-0.12, 0.1)) / rows,
+                     r.uniform(-0.09, 0.12)) for i in range(cols + 1)]
             for i in range(cols):
                 (za, ta, ja), (zb, tb, jb) = edge[i], edge[i + 1]
-                quad = [at(side, ta, za, 0.36 + ja), at(side, tb, zb, 0.36 + jb),
-                        at(side, high, zb, 0.04), at(side, high, za, 0.04)]
-                if side < 0:
-                    quad.reverse()
-                shade, run = r.random(), math.hypot(half, rise) / 1.6
-                m.card(quad, "thatch", ((za / 1.6 + shade, ta * run), (zb / 1.6 + shade, tb * run),
-                                        (zb / 1.6 + shade, high * run), (za / 1.6 + shade, high * run)))
+                quad = [at(side, ta, za, lift + ja), at(side, tb, zb, lift + jb),
+                        at(side, high, zb, 0.06), at(side, high, za, 0.06)]
+                shade, run = r.random(), slope / 1.6
+                card(side, quad, "thatch", [(za / 1.6 + shade, ta * run), (zb / 1.6 + shade, tb * run),
+                                            (zb / 1.6 + shade, high * run), (za / 1.6 + shade, high * run)])
+                # Il taglio in ombra dello strato: dà spessore al bordo.
+                under = [at(side, ta + 0.12 / rows, za, 0.04), at(side, tb + 0.12 / rows, zb, 0.04),
+                         at(side, tb, zb, lift + jb), at(side, ta, za, lift + ja)]
+                card(side, under, "straw_dark", [(za, 0.0), (zb, 0.0), (zb, 0.3), (za, 0.3)])
+            # Ciocche che sporgono dal bordo di ogni strato.
+            for k in range(int(long * 2 / 0.17)):
+                z = -long + k * 0.17 + r.uniform(-0.06, 0.06)
+                t = low + r.uniform(0.0, 0.22) / rows
+                hang = r.uniform(0.3, 0.85) * (1.5 if not row else 1.0)
+                foot = at(side, t - hang / slope, z + 0.07 + r.uniform(-0.12, 0.12),
+                          lift + r.uniform(-0.25, 0.18))
+                quad = [at(side, t + 0.3 / rows, z - 0.02, lift - 0.02), foot,
+                        at(side, t + 0.3 / rows, z + 0.17, lift - 0.02)]
+                card(side, quad, "thatch" if k % 4 else "straw_dark", [(z, 0.9), (z + 0.08, 0.0), (z + 0.17, 0.9)])
         # Fili e ciuffi sciolti che rompono la falda.
-        for i in range(int(long * 2 * math.hypot(half, rise) * 2.2)):
-            z, t, wide = r.uniform(-long, long - 0.1), r.uniform(0.05, 0.93), r.uniform(0.05, 0.11)
-            low = max(t - r.uniform(0.6, 1.3) / math.hypot(half, rise), -0.03)
-            corners = [at(side, t, z, 0.3), at(side, low, z + r.uniform(-0.1, 0.1), 0.52), at(side, t, z + wide, 0.3)]
-            m.card(corners[::int(-side)], "straw_dark" if i % 3 else "thatch",
-                   ((z, t), (z + 0.05, low), (z + wide, t)))
-        # La frangia di paglia che pende dalla gronda, ciuffo per ciuffo.
-        for i in range(int(long * 2 / 0.16)):
-            z = -long + i * 0.16
-            foot = at(side, -r.uniform(0.3, 1.0) / rows, z + 0.08 + r.uniform(-0.1, 0.1), 0.2)
-            corners = [at(side, 0.6 / rows, z, 0.3), foot, at(side, 0.6 / rows, z + 0.2, 0.3)]
-            m.card(corners[::int(-side)], "thatch", ((z, 0.7), (z + 0.1, 0), (z + 0.2, 0.7)))
+        for i in range(int(long * 2 * slope * 1.1)):
+            z, t, wide = r.uniform(-long, long - 0.1), r.uniform(0.05, 0.93), r.uniform(0.06, 0.14)
+            low = max(t - r.uniform(0.5, 1.2) / slope, -0.03)
+            quad = [at(side, t, z, 0.3), at(side, low, z + r.uniform(-0.15, 0.15), 0.72), at(side, t, z + wide, 0.3)]
+            card(side, quad, "straw_dark" if i % 3 else "thatch", [(z, t), (z + 0.05, low), (z + wide, t)])
         # Lo spessore della gronda e dei fianchi.
-        m.box((0.5, 0.3, long * 2), at(side, 0.06, 0, -0.04), "thatch",
-              basis @ Matrix.Rotation(-side * math.atan2(rise, half), 3, "Z"), bevel=0.12)
+        m.box((0.55, 0.42, long * 2), at(side, 0.05, 0, 0.04), "thatch",
+              basis @ Matrix.Rotation(-side * math.atan2(rise, half), 3, "Z"), bevel=0.16)
         for end in (-1.0, 1.0):
             for k in range(6):
-                m.beam(at(side, k / 6, end * long, 0.0), at(side, (k + 1) / 6, end * long, 0.0),
-                       0.3, 0.3, "thatch", bevel=0.1)
-    pieces = max(int(long * 2 / 0.7), 3)
+                m.beam(at(side, k / 6, end * long, 0.12), at(side, (k + 1) / 6, end * long, 0.12),
+                       0.36, 0.45, "thatch", bevel=0.13)
+            # La barba di paglia lungo il fianco del timpano.
+            for k in range(int(slope / 0.2)):
+                t = k * 0.2 / slope
+                z = end * (long + 0.12)
+                drop = r.uniform(0.3, 0.75)
+                m.card((at(side, t, z, 0.3), at(side, t + 0.3 / slope, z, 0.3),
+                        at(side, t, z + end * r.uniform(0.0, 0.2), -drop)), "thatch",
+                       ((t, 1.0), (t + 0.2, 1.0), (t + 0.1, 0.2)))
+    pieces = max(int(long * 2 / 0.6), 3)
     for i in range(pieces + 1):
         z = -long + i * 2 * long / pieces
-        m.box((0.75, 0.42, 0.62), at(1, 1.0, z, 0.2), "thatch", basis, bevel=0.17, jitter=0.12)
+        m.box((0.85, 0.52, 0.56), at(1, 1.0, z, 0.3), "thatch", basis, bevel=0.2, jitter=0.18)
         if i % 2 == 0:
-            m.box((0.85, 0.07, 0.09), at(1, 1.0, z, 0.43), "wood_salt_scuro", basis, bevel=0.0)
+            m.box((1.0, 0.07, 0.09), at(1, 1.0, z, 0.58), "wood_salt_scuro", basis, bevel=0.0)
+            for side in (-1.0, 1.0):
+                m.beam(at(1, 1.0, z, 0.45), at(1, 1.0, z, 0.95) + basis @ Vector((side * 0.3, 0, 0)),
+                       0.07, 0.07, "wood_salt_scuro", 0.0)
     for end in (-1.0, 1.0):
-        z = end * (long + 0.06)
+        z = end * (long + 0.2)
         for side in (-1.0, 1.0):
-            foot = at(side, 0.0, z, -0.05)
-            top = at(1, 1.0, z, 0.05)
-            m.beam(foot, top + (top - foot).normalized() * 0.9, 0.2, 0.26, "wood_salt_scuro")
+            foot = at(side, 0.0, z, 0.05)
+            top = at(1, 1.0, z, 0.3)
+            m.beam(foot, top + (top - foot).normalized() * 1.1, 0.22, 0.28, "wood_salt_scuro")
         if not gables:
             continue
         face = end * (depth / 2 - 0.1)
-        m.card([c + basis @ Vector((-width / 2 - 0.3, eave, face)), c + basis @ Vector((width / 2 + 0.3, eave, face)),
-                c + basis @ Vector((0, ridge - 0.25, face))][::int(end)], "plaster",
-               ((0, 0), (width / 3, 0), (width / 6, rise / 3)))
+        infill(m, [c + basis @ Vector((-width / 2 - 0.3, eave, face)), c + basis @ Vector((width / 2 + 0.3, eave, face)),
+                   c + basis @ Vector((0, ridge - 0.25, face))][::int(end)])
         out = face + end * 0.08
         for x, y in ((-width / 2, eave), (0.0, eave), (width / 2, eave)):
-            top = Vector((0, ridge - 0.2, out)) if x else Vector((0, ridge - 0.2, out))
+            top = Vector((0, ridge - 0.2, out))
             m.beam(c + basis @ Vector((x, y, out)), c + basis @ top, 0.2, 0.18, "wood_salt_scuro")
         for h in (0.02, 0.4, 0.7):
             span = (width / 2 + 0.3) * (1 - h)
@@ -280,6 +423,11 @@ def thatch(m, centre, width, depth, eave, ridge, angle=0.0, over=1.0, sag=0.25, 
         for x in (-width * 0.22, width * 0.22):
             m.beam(c + basis @ Vector((x, eave, out)), c + basis @ Vector((x * 0.35, eave + rise * 0.4, out)),
                    0.14, 0.16, "wood_salt_scuro")
+
+
+def infill(m, corners):
+    """Il tamponamento grigio-bruno dei timpani (l'intonaco comune viene arancio)."""
+    m.card(corners, "ashlar_cool", tuple((i % 2 * 0.5 + i // 2 * 0.25, i // 2 * 0.5) for i in range(len(corners))))
 
 
 def window(m, at, angle=0.0, lit=True, w=0.7, h=1.1, arched=True):
@@ -379,7 +527,8 @@ def turret(m, centre, base, height, radius, roof=False):
         for i in range(n):
             a = math.tau * (i + offset) / n
             at = Vector((cx + math.sin(a) * (rad - deep / 2), y, cz + math.cos(a) * (rad - deep / 2)))
-            stone(m, (math.tau * rad / n * wide, high, deep), at, turn(a), r.random() < mossy)
+            stone(m, (math.tau * rad / n * wide, high, deep), at, turn(a), r.random() < mossy,
+                  back=0.6 < high < 0.75)
 
     for row in range(rows):
         flare = 1.0 + max(0.0, 1.0 - row / 5.0) * 0.16
@@ -413,6 +562,10 @@ def turret(m, centre, base, height, radius, roof=False):
                 j = (i + 1) % teeth
                 m.card((low[i], low[j], high[j], high[i]), "thatch",
                        ((i * 0.12, 0), (i * 0.12 + 0.12, 0), (i * 0.12 + 0.12, 0.5), (i * 0.12, 0.5)))
+                if i % 2:
+                    hang = low[i] - UP * r.uniform(0.25, 0.65)
+                    m.card((low[i - 1], hang, low[j]), "straw_dark" if i % 4 == 1 else "thatch",
+                           ((0, 0.6), (0.1, 0), (0.2, 0.6)))
         tip = eave + cone_high
         m.cylinder(0.3, 0.45, (cx, tip, cz), "thatch", "y", 10, 0.4, 0.1)
         m.cylinder(0.06, 1.1, (cx, tip + 0.7, cz), "iron_worn_nero", "y", 6)
@@ -488,6 +641,82 @@ def chimney(m, at, high):
 
 
 # --------------------------------------------------------------------------- roccia
+def foam_heap(m, at, size):
+    """Un grumo di schiuma che ribolle: mezza sfera schiacciata e irregolare."""
+    piece = bmesh.new()
+    bmesh.ops.create_icosphere(piece, subdivisions=1, radius=1.0)
+    r = m.random
+    for v in piece.verts:
+        v.co *= r.uniform(0.6, 1.4)
+    bmesh.ops.scale(piece, vec=(size * 1.3, size * 0.5, size), verts=piece.verts)
+    m.add(piece, Vector(at), Matrix.Rotation(r.uniform(0, 6.3), 3, "Y"), "cream", 0, 0.0)
+
+
+def falls_dress(m):
+    """Acqua limacciosa (tavola 322): nastri bruni davanti alle cascate del gioco e schiuma al piede."""
+    import sentina_exterior_layout
+
+    r = m.random
+    for x, y, z, yaw, width, drop in sentina_exterior_layout.layout()["falls"]:
+        basis = turn(math.radians(yaw))
+        lip = Vector((x, y, z))
+
+        def p(across, s, front):
+            f = s ** 1.5
+            out = -1.0 + min(s * 8, 1.0) + 1.1 * s ** 0.75
+            bulge = math.cos(max(min(across, 0.5), -0.5) * math.pi) * 0.45 * f ** 0.5
+            return lip + basis @ Vector((across * width * (1 + 0.16 * f), 0.07 - f * (drop + 0.2), out + bulge + front))
+
+        for k in range(13):
+            streak = k % 4 == 3  # qualche filo di schiuma tra i nastri di fango
+            across = -0.45 + k * 0.075 + r.uniform(-0.03, 0.03)
+            half = r.uniform(0.008, 0.016) if streak else r.uniform(0.018, 0.055)
+            front = r.uniform(0.18, 0.32)
+            phase = r.uniform(0, 6)
+            start = r.uniform(0.15, 0.45) if streak else (0.0 if k % 3 else 0.06)
+            end = 1.0 if k % 2 else r.uniform(0.7, 0.96)
+            previous = None
+            for j in range(9):
+                t = start + (end - start) * j / 8
+                sway = math.sin(phase + t * 9) * 0.03
+                taper = 0.2 if j in (0, 8) and start > 0.1 else (0.25 if j == 8 else 0.75 + 0.5 * r.random())
+                pair = (p(across + sway - half * taper, t, front), p(across + sway + half * taper, t, front))
+                if previous:
+                    m.card((previous[0], previous[1], pair[1], pair[0]), "cream" if streak else "plaster_2s",
+                           ((across, t * drop / 3), (across + half, t * drop / 3),
+                            (across + half, (t + 0.1) * drop / 3), (across, (t + 0.1) * drop / 3)))
+                previous = pair
+        foot = lip + basis @ Vector((0, 0, 1.25))
+        foot.y = 0.0
+        # La schiuma: fiocchi fitti al piede, radi e piccoli più in là, e spruzzi che saltano.
+        def patch(at, rx, rz, h, sides):
+            """Una chiazza di schiuma dal bordo frastagliato."""
+            ring = []
+            for j in range(sides):
+                a = -math.tau * j / sides
+                k = r.uniform(0.55, 1.35) if j % 2 else r.uniform(0.4, 0.85)
+                ring.append(at + basis @ Vector((math.cos(a) * rx * k, h, -math.sin(a) * rz * k)))
+            middle = at + Vector((0, h + 0.03, 0))
+            for j in range(sides):
+                m.card((middle, ring[j], ring[(j + 1) % sides]), "cream", ((0.5, 0.5), (0, 0), (1, 0)))
+
+        patch(foot + basis @ Vector((0, 0, 0.1)), width * 1.05, width * 0.75, 0.04, 22)
+        for i in range(70):
+            a, far = r.uniform(0, math.tau), width * 0.7 + abs(r.gauss(0, width * 0.7))
+            at = foot + basis @ Vector((math.cos(a) * far * 1.2, 0, math.sin(a) * far * 0.75 + 0.2))
+            size = r.uniform(0.08, 0.3) * max(1.0 - far / (width * 3.2), 0.25)
+            patch(at, size * 1.7, size, 0.035 + r.uniform(0, 0.015), 7)
+        for i in range(16):
+            heap = foot + basis @ Vector((r.uniform(-0.65, 0.65) * width, 0.06, r.uniform(-0.25, 0.45) * width))
+            foam_heap(m, heap, r.uniform(0.14, 0.34))
+        for i in range(70):
+            at = foot + Vector((r.gauss(0, width * 0.4), 0, r.gauss(0, width * 0.3)))
+            h = r.uniform(0.15, 0.85) * math.exp(-(at - foot).length / width)
+            s_ = r.uniform(0.03, 0.08)
+            m.card((at + Vector((-s_, h, 0)), at + Vector((s_, h + s_ * 0.5, 0)), at + Vector((0, h + s_ * 2.5, 0))),
+                   "cream" if i % 3 else "plaster_2s", ((0, 0), (1, 0), (0, 1)))
+
+
 def crag():
     """Lo sperone (tavole 322/323): colonne verticali di roccia viola, cenge muschiose, radici."""
     m = Piece(11)
@@ -543,14 +772,6 @@ def crag():
         column(m, (x, z), 1.7, 1.3, -3.0, high, (0, 0), 7, "crag", "moss", x)
     for x in (-14.6, -13.2, -11.8):
         column(m, (x, 17.0), 1.3, 1.45, -3.0, 6.4 + (x + 13.2) * 0.8, (0, -1.6), 6, "crag", "moss", x)
-    # Lo zoccolo del mastio.
-    for i in range(16):
-        a = math.tau * i / 16
-        x, z = 2.0 + math.sin(a) * 7.2, -5.0 + math.cos(a) * 6.2
-        if z > -6.0:
-            continue
-        column(m, (x, z), 1.7, 1.7, TOP - 0.5, TOP + r.uniform(1.4, 3.6) * (0.45 if z > 0 else 1.0),
-               (-(x - 2) * 0.12, -(z + 5) * 0.12), 6, "crag", "moss", i + 200)
     # Scogli affioranti attorno.
     for i in range(70):
         a = r.uniform(0, math.tau)
@@ -574,15 +795,62 @@ def crag():
             continue
         out = Vector((x / 20.4 ** 2, 0, z / 15.2 ** 2)).normalized()
         ivy_fall(m, (x, TOP - r.uniform(0.0, 2.0), z), out, r.uniform(1.5, 5.0), r.uniform(0.8, 1.5))
-    for i in range(34):
-        a = r.uniform(0, math.tau)
-        x, z = rim(a, 20.3, 15.1)
+    for i in range(56):
+        a = math.tau * (i + r.uniform(-0.4, 0.4)) / 56
+        x, z = rim(a, 20.6, 15.5)
         if not clear(x, z):
             continue
-        out = Vector((x / 20.3 ** 2, 0, z / 15.1 ** 2)).normalized()
-        start = Vector((x, TOP - 0.6, z)) - out * 0.5
-        points = crooked(m, start, out * 0.5 - UP, r.uniform(5.0, 11.0), 7, 0.45, 0.35)
-        limb(m, points, r.uniform(0.14, 0.3), 0.03, "bark_dead", 6)
+        out = Vector((x / 20.6 ** 2, 0, z / 15.5 ** 2)).normalized()
+        start = Vector((x, TOP - r.uniform(0.3, 3.5), z)) - out * 0.4
+        tangle(m, start, out * 1.3, r.uniform(3.5, 8.5), r.uniform(0.24, 0.46))
+    # Spalle alte davanti alle mura di destra e di sinistra: la rocca nasce dentro lo scoglio.
+    for x, z, high, rad in ((9.8, 14.0, 13.6, 1.7), (12.2, 13.6, 12.4, 1.6), (15.6, 13.8, 13.2, 1.9),
+                            (19.6, 11.0, 14.6, 1.7), (-7.2, 14.0, 13.2, 1.5), (-12.6, 14.1, 11.6, 1.7),
+                            (-19.4, 11.6, 13.4, 1.6), (20.6, -2.0, 11.8, 1.8), (-20.4, -2.0, 10.8, 1.8)):
+        column(m, (x, z), rad, rad * 0.75, -3.0, high, (-x * 0.03, -0.7), 7, "crag", "moss", x + z, True)
+    # La roccia sotto il corpo di guardia: niente vuoto ai lati del ponte.
+    for x, z, rad in ((-4.3, 15.4, 1.5), (4.3, 15.4, 1.5), (-2.6, 13.4, 1.6), (2.6, 13.4, 1.6), (0.0, 12.8, 1.8),
+                      (-6.0, 14.2, 1.4), (6.0, 14.2, 1.4)):
+        column(m, (x, z), rad, rad * 0.85, -3.0, TOP - 0.45, (0, 0), 7, "crag_deep", "moss", x + 3, False)
+    # Lo sperone che porta il mastio sopra il cortile.
+    basis = turn(LEAN)
+    base = Vector((KEEP[0], TOP - 0.3, KEEP[1]))
+
+    def foot(y, k):
+        out = []
+        for i in range(16):
+            a = -math.tau * i / 16
+            sx, sz = math.cos(a), math.sin(a)
+            n = (abs(sx) ** 5 + abs(sz) ** 5) ** -0.2
+            out.append(base + basis @ Vector((sx * n * (HALF_W + 0.55) * k, y, sz * n * (HALF_D + 0.55) * k)))
+        return out
+
+    m.poly([foot(0.0, 1.16), foot(KEEP_UP * 0.5, 1.06), foot(KEEP_UP + 0.25, 1.0)], "crag_deep", "moss", True)
+    for i in range(22):
+        a = math.tau * (i + r.uniform(-0.25, 0.25)) / 22
+        sx, sz = math.sin(a), math.cos(a)
+        n = (abs(sx) ** 5 + abs(sz) ** 5) ** -0.2
+        p = base + basis @ Vector((sx * n * (HALF_W + 0.9), 0, sz * n * (HALF_D + 0.9)))
+        front = sz > 0.6
+        column(m, (p.x, p.z), r.uniform(0.8, 1.3), r.uniform(0.8, 1.3), TOP - 0.3,
+               TOP + KEEP_UP * (r.uniform(0.35, 0.95) if front else r.uniform(0.75, 1.3)),
+               (-(p.x - KEEP[0]) * 0.1, -(p.z - KEEP[1]) * 0.1), 6, "crag", "moss", i + 300)
+    # La cresta che si arrampica sul fianco del mastio, visibile sopra le mura (tavola 322).
+    for x, z, high, rad in ((6.4, 0.2, 9.6, 1.7), (8.2, -2.2, 8.4, 1.9), (9.0, -5.8, 6.8, 1.8), (4.0, 1.6, 6.6, 1.3),
+                            (9.6, 1.4, 6.0, 1.5), (-3.4, 0.4, 3.4, 1.2)):
+        column(m, (x, z), rad, rad * 0.8, TOP - 0.3, TOP + high, (-(x - 2) * 0.16, -(z + 5) * 0.14), 7, "crag",
+               "moss", x * 3, False)
+        for k in range(3):
+            leaf_card(m, (x + rad * 0.9, TOP + high * r.uniform(0.3, 0.9), z + r.uniform(-0.4, 0.9)), (1, 0, 0.6),
+                      r.uniform(1.0, 1.9))
+    for i in range(14):
+        a = math.tau * i / 14
+        out = basis @ Vector((math.sin(a), 0, math.cos(a)))
+        start = base + basis @ Vector((math.sin(a) * (HALF_W + 1.2), KEEP_UP - 0.2, math.cos(a) * (HALF_D + 1.2)))
+        ivy_fall(m, start + out * 0.4, out, r.uniform(1.5, 4.0), 1.1)
+        if i % 2:
+            tangle(m, start, out, r.uniform(2.5, 4.5), 0.18)
+    falls_dress(m)
     return m
 
 
@@ -595,14 +863,22 @@ def castle():
     sides = (((x0, z1), (-5.0, z1), 5.6), ((5.0, z1), (x1, z1), 5.6), ((x1, z1), (x1, z0), 5.4),
              ((x1, z0), (x0, z0), 6.0), ((x0, z0), (x0, z1), 5.4))
     for a, b, high in sides:
-        wall(m, a, b, TOP, high, 1.4, 0.56, 1.15)
+        # Nel tratto a destra della porta si apre la postierla del ponte coperto (tavola 330).
+        wall(m, a, b, TOP, high, 1.4, 0.56, 1.15, True, (POSTERN - 5.85, POSTERN - 4.15, 2.75) if a == (5.0, z1) else None)
+        # L'anima del muro: chiude le fughe fra i conci, che lasciavano passare la luce.
+        va, vb = Vector((a[0], TOP + high / 2 - 0.1, a[1])), Vector((b[0], TOP + high / 2 - 0.1, b[1]))
+        cuts = ((5.0, POSTERN - 0.9), (POSTERN + 0.9, x1)) if a == (5.0, z1) else None
+        for p, q in [(Vector((u, va.y, z1)), Vector((v, va.y, z1))) for u, v in cuts] if cuts else [(va, vb)]:
+            m.beam(p, q, 0.5 if p.x != q.x else high - 0.3, high - 0.3 if p.x != q.x else 0.5, "ashlar", 0.0)
         dress_wall(m, a, b, TOP + high, 7, 3.6)
         dress_wall(m, a, b, TOP + 0.5, 6, 2.2)
-    turret(m, (x0, z1), TOP - 1.5, 9.4, 2.4)
-    turret(m, (x1, z1), TOP - 1.5, 10.8, 2.3)
-    turret(m, (x0, z0), TOP - 1.5, 9.0, 2.3)
-    turret(m, (x1, z0), TOP - 1.5, 9.6, 2.7, True)
-    turret(m, (x1 + 1.6, 2.0), TOP - 2.0, 7.6, 1.6)
+    turret(m, (x0, z1), TOP - 1.5, 10.6, 1.9)
+    turret(m, (x1, z1), TOP - 1.5, 12.6, 1.8)
+    turret(m, (x0, z0), TOP - 1.5, 9.8, 1.9)
+    turret(m, (x1, z0), TOP - 1.5, 10.4, 2.2, True)
+    turret(m, (x1 + 1.6, 2.0), TOP - 2.0, 9.2, 1.25)
+    gallows(m, (x1 + 2.6, TOP + 3.4, 3.4))
+    arch(m, (POSTERN, TOP + 0.1, z1 + 0.05), 1.6, 1.75, 1.5, 0.0, 0.32)
     # Selciato del cortile, lastra per lastra.
     z = z0 + 0.8
     while z < z1 - 0.8:
@@ -610,16 +886,16 @@ def castle():
         x = x0 + 0.7
         while x < x1 - 0.7:
             wide = min(r.uniform(0.8, 1.9), x1 - 0.7 - x)
-            m.box((wide - 0.05, 0.3, deep - 0.05), (x + wide / 2, TOP + 0.03 + r.uniform(0, 0.035), z + deep / 2),
-                  "ashlar_moss" if r.random() < 0.3 else "ashlar", bevel=0.05, jitter=0.02)
+            slab(m, wide - 0.05, deep - 0.05, (x + wide / 2, TOP + 0.03 + r.uniform(0, 0.035), z + deep / 2),
+                 r.random() < 0.3)
             if r.random() < 0.06:
                 moss_clump(m, (x, TOP + 0.18, z), r.uniform(0.2, 0.55))
             x += wide
         z += deep
     # Feritoie, finestre e stendardi.
-    for x, lit in ((-13.5, False), (-9.5, True), (9.0, True), (13.5, False)):
+    for x, lit in ((-13.5, False), (-9.5, True), (8.0, True), (14.4, False)):
         window(m, (x, TOP + 3.0, z1 + 0.74), 0.0, lit, 0.45, 0.9)
-    for x in (-12.6, 10.6, 14.8):
+    for x in (-12.6, 14.8):
         banner(m, (x, TOP + 4.9, z1 + 0.72), 0.0, 1.2, 3.6)
     for x in (-10.0, 10.0):
         banner(m, (x, TOP + 4.6, z0 - 0.75), math.pi, 1.3, 3.8)
@@ -628,8 +904,7 @@ def castle():
     banner(m, (x1 + 0.75, TOP + 4.6, -5.0), math.pi / 2, 1.2, 3.2)
     banner(m, (x1 + 0.75, TOP + 0.6, 7.5), math.pi / 2, 1.1, 3.0)
     # Verso il cortile.
-    for x in (-9.0, 11.0):
-        banner(m, (x, TOP + 4.6, z0 + 0.75), 0.0, 1.0, 2.6)
+    banner(m, (11.0, TOP + 4.6, z0 + 0.75), 0.0, 1.0, 2.6)
     # Ballatoi e scale sulle mura (tavola 323, fianco).
     balcony(m, (x1 + 0.72, TOP + 1.2, -1.8), math.pi / 2, 3.4, False)
     balcony(m, (x0 - 0.72, TOP + 0.8, -2.0), -math.pi / 2, 3.0, True)
@@ -641,17 +916,75 @@ def castle():
         m.box((0.82, 1.0, 0.06), c + basis @ Vector((0, 0, 0.1)), "banner_sage", basis, bevel=0.2)
         serpent(m, [c + basis @ Vector((math.sin(k / 12 * math.tau) * 0.22, 0.38 - k * 0.065, 0.16))
                     for k in range(13)], 0.1)
+    yard(m)
+    BACKS["on"] = False
     keep(m)
+    BACKS["on"] = True
     return m
+
+
+def gallows(m, at):
+    """Il braccio di legno sul fianco di destra (tavola 322): montante, braccio, saettoni, carrucola."""
+    at = Vector(at)
+
+    def p(x, y, z=0.0):
+        return at + Vector((x, y, z))
+
+    wood = "wood_salt_scuro"
+    for y in (-0.1, 2.6):
+        m.beam(p(-2.4, y), p(0.1, y), 0.3, 0.3, wood)
+    m.beam(p(0, -3.0), p(0, 4.4), 0.4, 0.4, wood, 0.05)
+    m.beam(p(-0.3, 3.5), p(5.0, 3.5), 0.32, 0.36, wood, 0.05)
+    m.beam(p(0.1, 1.2), p(2.8, 3.4), 0.24, 0.26, wood)
+    m.beam(p(0.0, 4.4), p(3.9, 3.6), 0.09, 0.09, "rope", 0.0)
+    for x in (0.0, 2.8, 4.9):
+        m.box((0.16, 0.46, 0.46), p(x, 3.5), "iron_worn_nero", bevel=0.02)
+    m.ring(0.26, 0.07, p(4.6, 3.05), "iron_worn_ruggine", "z", 12, 5)
+    m.beam(p(4.85, 3.05), p(4.85, -1.4), 0.07, 0.07, "rope", 0.0)
+    m.beam(p(4.35, 3.05), p(1.0, 0.4), 0.07, 0.07, "rope", 0.0)
+    m.ring(0.2, 0.05, p(4.85, -1.65), "iron_worn_nero", "z", 10, 5)
+    m.box((0.9, 0.75, 0.8), p(4.85, -2.3), "wood_salt", turn(0.4), bevel=0.05)
+    for dy in (-0.24, 0.24):
+        m.box((0.95, 0.08, 0.85), p(4.85, -2.3 + dy), wood, turn(0.4), bevel=0.01)
+    for x, z in ((-0.3, -0.3), (0.3, 0.3)):
+        m.beam(p(4.85, -1.65), p(4.85 + x, -1.93, z), 0.04, 0.04, "rope", 0.0)
+    for k in range(5):
+        moss_clump(m, p(m.random.uniform(0.2, 4.6), 3.72), 0.2)
+    ivy_fall(m, p(1.6, 3.4, 0.2), (0, 0, 1), 1.8, 0.7)
+
+
+def woodpile(m, at, angle=0.0, long=3.2, rows=4):
+    basis = turn(angle)
+    at = Vector(at)
+    r = m.random
+    per = int(long / 0.34)
+    for row in range(rows):
+        for i in range(per - row % 2):
+            x = -long / 2 + 0.17 + i * 0.34 + 0.17 * (row % 2)
+            c = at + basis @ Vector((x, 0.17 + row * 0.29, r.uniform(-0.07, 0.07)))
+            d = basis @ Vector((0, 0, 0.5))
+            m.beam(c - d, c + d, 0.3, 0.3, "bark_dead", 0.09)
+            for end in (-1, 1):
+                m.box((0.2, 0.2, 0.03), c + d * end * 1.02, "wood_salt", basis, bevel=0.06)
+    for x in (-long / 2 - 0.1, long / 2 + 0.1):
+        m.beam(at + basis @ Vector((x, 0, 0)), at + basis @ Vector((x, rows * 0.3 + 0.35, 0)), 0.14, 0.14,
+               "wood_salt_scuro")
+
+
+def yard(m):
+    """Il lato est del cortile: la legna accatastata al riparo del muro. Il resto è in sentina_ext_landmarks."""
+    y = TOP + 0.2
+    woodpile(m, (16.4, y, 9.4), math.pi / 2, 3.2, 4)
+    woodpile(m, (13.0, y, -11.6), 0.0, 2.6, 3)
 
 
 def keep(m):
     """Il mastio: canna di pietra a scarpa, sporto a graticcio e gran tetto di paglia."""
     r = m.random
-    lean = -0.5  # girato verso il ponte, come nella tavola 322
+    lean = LEAN  # girato verso il ponte, come nella tavola 322
     basis = turn(lean)
-    c = Vector((2.0, TOP, -5.0))
-    half_w, half_d, high = 4.8, 4.2, 14.2
+    c = Vector((KEEP[0], TOP + KEEP_UP, KEEP[1]))
+    half_w, half_d, high = HALF_W, HALF_D, KEEP_HIGH
 
     def p(x, y, z):
         return c + basis @ Vector((x, y, z))
@@ -661,7 +994,7 @@ def keep(m):
         corners = [p(-w, 0, d), p(w, 0, d), p(w, 0, -d), p(-w, 0, -d)]
         for i in range(4):
             a, b = corners[i], corners[(i + 1) % 4]
-            wall(m, (a.x, a.z), (b.x, b.z), TOP + y0, y1 - y0, 0.9, 0.56, 1.05, False)
+            wall(m, (a.x, a.z), (b.x, b.z), c.y + y0, y1 - y0, 0.9, 0.56, 1.05, False)
     # Cantonali sporgenti.
     for sx in (-1, 1):
         for sz in (-1, 1):
@@ -671,11 +1004,11 @@ def keep(m):
                       basis, r.random() < 0.15)
                 if k * 0.56 > high - 4.2:
                     break
-    for y, wide in ((3.4, 0.6), (9.4, 0.25), (high, 0.55)):
+    for y, wide in ((3.4, 0.6), (10.6, 0.25), (high, 0.55)):
         m.box((half_w * 2 + wide * 2, 0.3, half_d * 2 + wide * 2), p(0, y, 0), "ashlar_moss", basis, bevel=0.08)
     # Lo sporto a graticcio.
     sw, sd, base = half_w + 0.75, half_d + 0.75, high + 0.2
-    m.box((sw * 2 - 0.2, 3.0, sd * 2 - 0.2), p(0, base + 1.5, 0), "plaster", basis, bevel=0.02)
+    m.box((sw * 2 - 0.2, 3.0, sd * 2 - 0.2), p(0, base + 1.5, 0), "ashlar_cool", basis, bevel=0.02)
     for face, length, spin, off in ((0.0, sw, 0.0, sd), (math.pi, sw, math.pi, sd),
                                     (math.pi / 2, sd, math.pi / 2, sw), (-math.pi / 2, sd, -math.pi / 2, sw)):
         side = basis @ turn(face)
@@ -699,7 +1032,7 @@ def keep(m):
     thatch(m, p(0, 0, 0), sw * 2, sd * 2, base + 3.0, base + 9.6, lean, 1.35, 0.45)
     for side in (-1.0, 1.0):
         dormer = p(side * (sw - 0.4), 0, side * 0.6)
-        m.box((2.4, 1.9, 2.4), dormer + UP * (base + 4.0), "plaster", basis @ turn(math.pi / 2), bevel=0.02)
+        m.box((2.4, 1.9, 2.4), dormer + UP * (base + 4.0), "ashlar_cool", basis @ turn(math.pi / 2), bevel=0.02)
         face = dormer + basis @ Vector((side * 1.25, base + 4.0, 0))
         window(m, face, lean + side * math.pi / 2, True, 0.75, 0.9, False)
         for dz in (-1.15, 1.15):
@@ -708,7 +1041,7 @@ def keep(m):
         thatch(m, dormer, 2.4, 2.4, base + 4.9, base + 6.5, lean + math.pi / 2, 0.45, 0.08)
     # Oriel sul fronte e ballatoi.
     oriel = p(-1.9, 0, half_d + 0.9)
-    m.box((3.0, 2.5, 1.8), oriel + UP * (base - 2.3), "plaster", basis, bevel=0.02)
+    m.box((3.0, 2.5, 1.8), oriel + UP * (base - 2.3), "ashlar_cool", basis, bevel=0.02)
     for x in (-1.5, -0.5, 0.5, 1.5):
         m.beam(oriel + basis @ Vector((x, base - 3.55, 0.92)), oriel + basis @ Vector((x, base - 1.05, 0.92)),
                0.17, 0.14, "wood_salt_scuro")
@@ -720,12 +1053,12 @@ def keep(m):
     for x in (-1.0, 0.0, 1.0):
         window(m, oriel + basis @ Vector((x, base - 2.0, 0.94)), lean, True, 0.5, 0.85, False)
     thatch(m, oriel, 3.0, 1.8, base - 1.0, base + 0.4, lean, 0.4, 0.05)
-    balcony(m, p(half_w + 0.3, 9.2, 0.8), lean + math.pi / 2, 4.2, True)
-    balcony(m, p(half_w + 0.6, 3.6, -1.0), lean + math.pi / 2, 3.2, False)
+    balcony(m, p(half_w + 0.3, 10.8, 0.6), lean + math.pi / 2, 3.8, True)
+    balcony(m, p(half_w + 0.6, 3.6, -0.8), lean + math.pi / 2, 3.2, False)
     balcony(m, p(-half_w - 0.3, 8.0, -0.5), lean - math.pi / 2, 2.6, True)
-    for x, y, lit in ((0.0, 7.4, True), (-2.6, 5.2, False), (2.6, 5.6, False), (2.4, 11.6, True)):
+    for x, y, lit in ((0.0, 8.0, True), (-2.2, 5.6, False), (2.2, 6.0, False), (2.0, 13.4, True)):
         window(m, p(x, y, half_d + 0.47), lean, lit, 0.55, 1.0)
-    for x, y in ((-2.0, 6.0), (2.0, 10.5)):
+    for x, y in ((-2.0, 6.0), (2.0, 12.0)):
         window(m, p(x, y, -half_d - 0.47), lean + math.pi, False, 0.55, 1.0)
     # Comignoli, pinnacolo ed edera.
     chimney(m, p(-3.4, base + 4.6, -2.2), 4.6)
@@ -747,6 +1080,7 @@ def keep(m):
 def gatehouse():
     """Il corpo di guardia: arco a saracinesca, chiave con la biscia, fregio, timpano e paglia."""
     m = Piece(322)
+    BACKS["on"] = False
     r = m.random
     front, back, half = 17.2, 12.6, 5.0
     wall(m, (-half, front), (-2.35, front), TOP, 6.5, 1.1, 0.54, 1.0, False)
@@ -803,7 +1137,7 @@ def gatehouse():
     eave, ridge = TOP + 6.75, TOP + 11.3
     thatch(m, (0, 0, (front + back) / 2 + 0.2), half * 2, front - back + 0.3, eave, ridge, 0.0, 1.25, 0.2, False)
     face = front + 0.3
-    m.card(((-5.4, eave, face), (5.4, eave, face), (0, ridge - 0.1, face)), "plaster", ((0, 0), (3, 0), (1.5, 1.4)))
+    infill(m, ((-5.4, eave, face), (5.4, eave, face), (0, ridge - 0.1, face)))
     for y, span in ((0.05, 5.7), (1.55, 3.55), (3.0, 1.75)):
         m.beam((-span, eave + y, face + 0.1), (span, eave + y, face + 0.1), 0.3, 0.26, "wood_salt_scuro")
     for x in (-3.3, -2.2, -0.0, 2.2, 3.3):
@@ -827,11 +1161,12 @@ def gatehouse():
     for i in range(70):
         moss_clump(m, (r.uniform(-5.2, 5.2), TOP + r.choice((6.55, 6.6, 0.1)), front + r.uniform(0.4, 0.8)),
                    r.uniform(0.15, 0.4))
+    BACKS["on"] = True
     return m
 
 
 # --------------------------------------------------------------------------- ponte
-Z_GATE, Z_END = 17.6, 50.0
+Z_GATE, Z_END, LINK_Z = 17.6, 50.0, 36.05
 Y_GATE, Y_END = TOP + 0.05, 0.85
 
 
@@ -850,11 +1185,13 @@ def causeway():
         x = -2.2
         while x < 2.2:
             wide = min(r.uniform(0.6, 1.5), 2.2 - x)
-            m.box((wide - 0.05, 0.3, deep - 0.05), (x + wide / 2, road_y(z + deep / 2) - 0.14 + r.uniform(0, 0.03),
-                                                    z + deep / 2),
-                  "ashlar_moss" if r.random() < 0.28 else "ashlar", basis, bevel=0.06, jitter=0.02)
+            slab(m, wide - 0.05, deep - 0.05,
+                 (x + wide / 2, road_y(z + deep / 2) - 0.14 + r.uniform(0, 0.03), z + deep / 2), r.random() < 0.28,
+                 basis)
             x += wide
         for side in (-1, 1):
+            if side > 0 and abs(z + deep / 2 - LINK_Z) < 1.1:
+                continue  # qui la scala scende alla banchina
             stone(m, (0.62, 0.55, deep - 0.04), (side * 2.5, road_y(z + deep / 2) - 0.05, z + deep / 2), basis,
                   r.random() < 0.5)
             if r.random() < 0.55:
@@ -876,8 +1213,8 @@ def causeway():
                 inside = abs(mid - arch_z) < arch_r + 0.2 and (
                     y < spring or math.hypot(mid - arch_z, y - spring) < arch_r + 0.45)
                 if y + course / 2 < road_y(mid) - 0.3 and not inside:
-                    stone(m, (0.9, course - 0.03, wide - 0.03), (side * 2.2, y, mid), None,
-                          y < 1.5 or r.random() < 0.14)
+                    stone(m, (wide - 0.03, course - 0.03, 0.9), (side * 2.2, y, mid), turn(side * math.pi / 2),
+                          y < 1.5 or r.random() < 0.14, back=False)
                 z += wide
             y += course
             row += 1
@@ -902,8 +1239,8 @@ def causeway():
         x = -5.0
         while x < 5.0:
             wide = min(r.uniform(0.8, 1.7), 5.0 - x)
-            m.box((wide - 0.05, 0.4, deep - 0.05), (x + wide / 2, Y_END - 0.2 + r.uniform(0, 0.03), z + deep / 2),
-                  "ashlar_moss" if r.random() < 0.35 else "ashlar", bevel=0.07, jitter=0.02)
+            slab(m, wide - 0.05, deep - 0.05, (x + wide / 2, Y_END - 0.2 + r.uniform(0, 0.03), z + deep / 2),
+                 r.random() < 0.35, None, 0.4)
             x += wide
         z += deep
     for i in range(46):
@@ -917,6 +1254,9 @@ def causeway():
     for side in (-1, 1):
         heads = []
         for z in posts:
+            if side > 0 and abs(z - LINK_Z) < 1.0:
+                heads.append(None)
+                continue
             base = road_y(z) - 0.1
             tall = r.uniform(1.15, 1.35)
             m.cylinder(0.2, tall, (side * 2.52, base + tall / 2, z), "wood_salt_scuro", "y", 9, 0.85)
@@ -925,6 +1265,8 @@ def causeway():
                 m.ring(0.2, 0.035, (side * 2.52, base + tall - 0.28 - k * 0.07, z), "rope", "y", 10, 5)
             heads.append(Vector((side * 2.52, base + tall - 0.3, z)))
         for a, b in zip(heads, heads[1:]):
+            if a is None or b is None:
+                continue
             points = [a.lerp(b, t / 8) - UP * math.sin(math.pi * t / 8) * 0.42 for t in range(9)]
             for p, q in zip(points, points[1:]):
                 m.beam(p, q, 0.07, 0.07, "rope", 0.0)
@@ -946,41 +1288,6 @@ def banner_post():
 
 
 # --------------------------------------------------------------------------- acqua: porta, moli, barche
-def landing_gate():
-    """La porta d'acqua sul lago (tavole 305 e 322): corpo di pietra, arco, saracinesca, lanterne."""
-    m = Piece(305)
-    r = m.random
-    wall(m, (-3.2, 0.0), (-1.75, 0.0), -1.0, 6.4, 1.0, 0.54, 0.8, False)
-    wall(m, (1.75, 0.0), (3.2, 0.0), -1.0, 6.4, 1.0, 0.54, 0.8, False)
-    wall(m, (-1.75, 0.0), (1.75, 0.0), 4.45, 0.95, 1.0, 0.46, 0.8, False)
-    for a, b in (((3.2, -0.3), (3.2, -5.0)), ((-3.2, -5.0), (-3.2, -0.3))):
-        wall(m, a, b, -1.0, 6.4, 0.9, 0.54, 1.1, False)
-    m.box((3.6, 5.2, 0.3), (0, 2.2, -1.6), "dark", bevel=0.0)
-    arch(m, (0, 0.6, 0.45), 3.0, 2.2, 1.1, 0.0, 0.58, "grille")
-    arch(m, (0, 0.6, 0.75), 3.5, 2.1, 0.45, 0.0, 0.3)
-    for i in range(11):
-        x = -1.4 + i * 0.28
-        high = 2.2 + math.sqrt(max(1.5 ** 2 - x * x, 0.0))
-        m.box((0.265, high, 0.12), (x, 0.6 + high / 2, -0.35), "wood_salt_scuro", bevel=0.02)
-    # L'architrave di travi e il cappello muschioso.
-    m.box((7.3, 0.42, 1.5), (0, 5.55, 0.1), "wood_salt_scuro", bevel=0.07)
-    for x in (-3.3, -1.7, 1.7, 3.3):
-        m.box((0.36, 0.95, 1.6), (x, 5.75, 0.12), "wood_salt_muschio", bevel=0.06)
-    for i in range(36):
-        x = -3.5 + i * 0.2
-        moss_clump(m, (x, 5.85 + r.uniform(-0.05, 0.1), r.uniform(-0.5, 0.7)), r.uniform(0.2, 0.55))
-        if i % 3 == 0:
-            ivy_fall(m, (x, 5.6, 0.88), (0, 0, 1), r.uniform(0.3, 1.1), 0.7)
-    for i in range(9):
-        column(m, (r.uniform(-3.4, 3.4), r.uniform(-4.6, -1.6)), r.uniform(1.0, 1.9), r.uniform(1.0, 1.6), 4.4,
-               r.uniform(6.6, 9.2), (0, -0.7), 6, "crag", "moss", i)
-    for side in (-1, 1):
-        lantern(m, (side * 2.45, 2.9, 0.62))
-        for k in range(10):
-            ivy_fall(m, (side * r.uniform(2.6, 3.5), r.uniform(1.5, 5.2), 0.55), (0, 0, 1), r.uniform(0.6, 2.0), 0.7)
-    return m
-
-
 def planks(m, x0, x1, z0, z1, y, along_x=False):
     """Impalcato di assi un po' sconnesse, con le travi sotto."""
     r = m.random
@@ -1005,36 +1312,6 @@ def pile(m, x, z, top, rope=True):
     if rope:
         for k in range(4):
             m.ring(0.2, 0.04, (x, top - 0.3 - k * 0.075, z), "rope", "y", 10, 5)
-
-
-def dock():
-    """Il molo della porta d'acqua: impalcato, pali legati, scala alla spianata (tavole 322 e 323)."""
-    m = Piece(41)
-    planks(m, -3.4, 3.6, 0.4, 4.4, 0.6)
-    planks(m, 3.6, 7.0, 1.2, 10.5, 0.6, True)
-    for x, z, t in ((-3.4, 0.9, 1.3), (-3.4, 4.3, 1.45), (0.0, 4.5, 1.2), (3.6, 4.3, 1.5), (3.6, 10.4, 1.35),
-                    (7.0, 1.2, 1.4), (7.0, 5.5, 1.2), (7.0, 10.4, 1.55), (9.2, 3.0, 1.7), (9.6, 7.5, 1.1)):
-        pile(m, x, z, t)
-    # La scala di legno che sale lungo la parete, col parapetto.
-    start, end, count = Vector((5.6, 0.6, 1.6)), Vector((4.3, 6.2, -5.2)), 22
-    run = end - start
-    flat = Vector((run.x, 0, run.z)).normalized()
-    side = flat.cross(UP)
-    basis = Matrix((side, UP, -flat)).transposed()
-    for i in range(count):
-        p = start + run * ((i + 0.5) / count)
-        m.box((1.7, 0.1, run.length / count * 0.95), p, "wood_salt", basis, bevel=0.015)
-    for s in (-0.85, 0.85):
-        a, b = start + side * s, end + side * s
-        m.beam(a - UP * 0.2, b - UP * 0.2, 0.14, 0.28, "wood_salt_scuro")
-        m.beam(a + UP * 1.0, b + UP * 1.0, 0.1, 0.12, "wood_salt")
-        for i in range(8):
-            p = a.lerp(b, i / 7)
-            m.beam(p - UP * 0.2, p + UP * 1.05, 0.11, 0.11, "wood_salt_scuro")
-            if i % 2 == 0:
-                m.beam(p - UP * 0.2, Vector((p.x, -1.5, p.z)), 0.16, 0.16, "wood_salt_scuro")
-    planks(m, 2.8, 5.2, -7.0, -5.0, 6.25)
-    return m
 
 
 def hull(m, length, beam, depth):
@@ -1217,27 +1494,6 @@ def mooring_ring():
 
 
 # --------------------------------------------------------------------------- cortile
-def well():
-    """Il pozzo col tettuccio (tavola 323, vista dall'alto)."""
-    m = Piece(15)
-    r = m.random
-    for row in range(3):
-        for i in range(13):
-            a = math.tau * (i + 0.5 * (row % 2)) / 13
-            stone(m, (0.55, 0.32, 0.36), (math.sin(a) * 1.05, 0.17 + row * 0.33, math.cos(a) * 1.05), turn(a),
-                  r.random() < 0.3)
-    m.cylinder(0.92, 0.1, (0, 0.55, 0), "dark", "y", 16)
-    for x in (-1.15, 1.15):
-        m.beam((x, 0.1, 0), (x, 2.6, 0), 0.18, 0.18, "wood_salt_scuro")
-        m.beam((x, 2.0, 0), (x * 0.6, 2.5, 0), 0.1, 0.1, "wood_salt_scuro")
-    m.cylinder(0.13, 2.1, (0, 1.95, 0), "wood_salt", "x", 10)
-    m.beam((1.2, 1.95, 0), (1.45, 1.75, 0), 0.06, 0.06, "iron_worn_nero")
-    m.beam((0.15, 1.9, 0.13), (0.15, 1.05, 0.13), 0.04, 0.04, "rope", 0.0)
-    m.cylinder(0.2, 0.34, (0.15, 0.9, 0.13), "wood_salt_scuro", "y", 10, 1.2)
-    thatch(m, (0, 0, 0), 2.2, 1.3, 2.55, 3.55, math.pi / 2, 0.4, 0.06, False)
-    return m
-
-
 def stall():
     """Tettoia di tela col banco da lavoro e le ceste (tavola 323)."""
     m = Piece(16)
@@ -1276,45 +1532,6 @@ def stall():
 
 
 # --------------------------------------------------------------------------- alberi e canne
-def willow(seed, tall, strands):
-    """Salice piangente: tronco contorto, radici, branche ad arco e ciocche dipinte fino all'acqua."""
-    m = Piece(seed)
-    r = m.random
-    lean = Vector((r.uniform(-0.3, 0.3), 1.0, r.uniform(-0.3, 0.3)))
-    trunk = crooked(m, (0, -0.8, 0), lean, tall * 0.62, 6, 0.22)
-    limb(m, trunk, tall * 0.075, tall * 0.03, "bark_dead", 10)
-    for i in range(6):
-        a = math.tau * i / 6 + r.uniform(-0.3, 0.3)
-        limb(m, [trunk[1], trunk[0] + Vector((math.cos(a), 0.3, math.sin(a))) * tall * 0.11,
-                 trunk[0] + Vector((math.cos(a) * 2.0, -0.5, math.sin(a) * 2.0)) * tall * 0.11],
-             tall * 0.035, 0.03, "bark_dead", 6)
-    tips = []
-    for i in range(7):
-        a = math.tau * i / 7 + r.uniform(-0.4, 0.4)
-        start = trunk[r.randint(3, 6)]
-        points = crooked(m, start, (math.cos(a), r.uniform(0.6, 1.4), math.sin(a)), tall * r.uniform(0.38, 0.52), 6,
-                         0.18, 0.22)
-        limb(m, points, tall * 0.028, 0.03, "bark_dead", 6)
-        tips += points[2:]
-        for k in (2, 4):
-            b = a + r.uniform(-1.4, 1.4)
-            twig = crooked(m, points[k], (math.cos(b), 0.35, math.sin(b)), tall * 0.2, 4, 0.2, 0.25)
-            limb(m, twig, tall * 0.011, 0.015, "bark_dead", 4)
-            tips += twig[1:]
-    for i in range(strands):
-        tip = tips[r.randrange(len(tips))]
-        at = tip + Vector((r.uniform(-0.7, 0.7), r.uniform(-0.15, 0.45), r.uniform(-0.7, 0.7)))
-        length = min(r.uniform(tall * 0.16, tall * 0.52), at.y - 0.4)
-        if length > 0.6:
-            hanging(m, at, length, r.uniform(0.55, 1.0), sway=0.18)
-    for i in range(14):
-        p = trunk[r.randint(0, 3)]
-        a = r.uniform(0, math.tau)
-        out = Vector((math.cos(a), 0, math.sin(a)))
-        leaf_card(m, p + out * tall * 0.065 + UP * r.uniform(0, 1.0), out, r.uniform(0.6, 1.2))
-    return m
-
-
 def dead_tree(seed, tall):
     """Il tronco morto e contorto delle tavole, coi moncherini e le barbe di muschio."""
     m = Piece(seed)
@@ -1353,11 +1570,10 @@ def cattails():
 
 MODELS = {
     "out_crag": crag, "out_castle": castle, "out_gatehouse": gatehouse, "out_causeway": causeway,
-    "out_banner_post": banner_post, "out_landing_gate": landing_gate, "out_dock": dock, "out_barge": barge,
+    "out_banner_post": banner_post, "out_barge": barge,
     "out_rowboat": rowboat, "out_spout": spout, "out_stone_spout": stone_spout, "out_wheel_arch": wheel_arch,
-    "out_mooring_ring": mooring_ring, "out_well": well, "out_stall": stall,
-    "out_willow_a": lambda: willow(31, 13.0, 330), "out_willow_b": lambda: willow(47, 10.5, 240),
-    "out_willow_far": lambda: willow(53, 11.0, 90), "out_dead_a": lambda: dead_tree(61, 12.0),
+    "out_mooring_ring": mooring_ring, "out_stall": stall,
+    "out_dead_a": lambda: dead_tree(61, 12.0),
     "out_dead_b": lambda: dead_tree(67, 8.5), "out_cattails": cattails,
 }
 

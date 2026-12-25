@@ -26,7 +26,11 @@ const LOOKS := {
 	"pool": ["", "", 0.1, 0.2, Color(0.1, 0.2, 0.2)],
 	"leaf": ["", "", 1.0, 0.0, Color(0.27, 0.36, 0.13)],
 	"dark": ["", "", 1.0, 0.0, Color(0.05, 0.04, 0.05)],
-	"glow": ["", "", 1.0, 0.0, Color(1.0, 0.68, 0.3)],
+	"glow": ["", "", 1.0, 0.0, Color(1.0, 0.56, 0.2)],
+	# Leaded windows, grates and skylights of plates 319 and 324, and the dark rock of the crag.
+	"glass_violet": ["", "", 0.25, 0.0, Color(0.55, 0.43, 0.9)],
+	"daylight": ["", "", 0.9, 0.0, Color(0.85, 0.91, 0.98)],
+	"rock_grey": ["rock", "rock_normal", 0.92, 0.0, Color(0.46, 0.56, 0.5)],
 	"water": ["", "", 0.2, 0.0, Color(0.66, 0.78, 0.74, 0.75)],
 	# The exterior (tools/blender/sentina_exterior.py), after the cool light of plate 322.
 	"ashlar_cool": ["ashlar", "ashlar_normal", 0.95, 0.0, Color(0.72, 0.79, 0.84)],
@@ -40,6 +44,12 @@ const LOOKS := {
 	"moss": ["turf", "thatch_normal", 1.0, 0.0, Color(0.55, 0.68, 0.48)],
 	"banner_sage": ["", "", 0.95, 0.0, Color(0.42, 0.52, 0.3)],
 	"cream": ["", "", 0.95, 0.0, Color(0.8, 0.77, 0.58)],
+	# The harbour gate and the stair tower (plates 329 and 330).
+	"brick": ["brick", "brick_normal", 0.95, 0.0, Color(0.74, 0.5, 0.48)],
+	"slate": ["slate", "slate_normal", 0.8, 0.0, Color(0.86, 0.92, 1.0)],
+	"copper": ["iron_black", "iron_normal", 0.7, 0.3, Color(0.75, 1.5, 1.25)],
+	"stone_warm": ["ashlar", "ashlar_normal", 0.92, 0.0, Color(1.12, 1.04, 0.9)],
+	"oak_silver": ["wood", "wood_normal", 0.95, 0.0, Color(0.62, 0.76, 0.84)],
 	"ivy": ["ivy", "", 1.0, 0.0, Color(0.95, 1.0, 0.9)],
 	"willow": ["willow", "", 1.0, 0.0, Color(0.92, 0.98, 0.95)],
 	"cattail": ["cattail", "", 1.0, 0.0, Color(0.85, 0.9, 0.85)],
@@ -50,7 +60,7 @@ const CARDS: Array[String] = ["ivy", "willow", "cattail"]
 const TWO_SIDED: Array[String] = ["thatch_old", "straw_dark", "plaster_2s", "banner_sage", "cream"]
 ## Rock painted in world space, stretched upright so that the crag shows vertical strata (metres
 ## covered by one tile).
-const STRATA: Array[String] = ["crag", "crag_deep", "crag_grey"]
+const STRATA: Array[String] = ["crag", "crag_deep", "crag_grey", "rock_grey"]
 const STRATA_TILE := Vector3(4.0, 13.0, 4.0)
 ## Looks without the ink line: flat colours and thin sheets.
 const NO_INK: Array[String] = [
@@ -58,6 +68,8 @@ const NO_INK: Array[String] = [
 	"pool",
 	"water",
 	"glow",
+	"glass_violet",
+	"daylight",
 	"ivy",
 	"willow",
 	"cattail",
@@ -67,7 +79,27 @@ const NO_INK: Array[String] = [
 	"straw_dark"
 ]
 
-static var _materials: Dictionary[String, StandardMaterial3D] = {}
+## Looks that shine by themselves, and how strongly.
+const EMISSIVE: Dictionary[String, float] = {"glow": 1.4, "glass_violet": 0.9, "daylight": 1.2}
+## A beam of light: added on what is behind it, soft towards its silhouette, never inked.
+const SHAFT_CODE := """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+
+uniform vec3 tint : source_color = vec3(0.75, 0.82, 0.9);
+uniform float strength = 0.11;
+// Thins the beam towards the floor, for the sides of a CylinderMesh (UV.y from 0 to 0.5).
+uniform float fade = 0.0;
+
+void fragment() {
+	float edge = pow(abs(dot(NORMAL, VIEW)), 2.5);
+	float near = clamp(-VERTEX.z / 3.0, 0.0, 1.0);
+	ALBEDO = tint;
+	ALPHA = strength * edge * near * (1.0 - fade * clamp(UV.y * 2.0, 0.0, 1.0));
+}
+"""
+
+static var _materials: Dictionary[String, Material] = {}
 
 
 ## A new instance of the model `piece`, painted and with the thin sepia outline.
@@ -77,13 +109,25 @@ static func create(piece: String) -> Node3D:
 	for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 		for i in part.mesh.get_surface_count():
 			var named := part.mesh.surface_get_material(i)
-			if named != null and LOOKS.has(named.resource_name):
+			if named == null:
+				continue
+			if named.resource_name == "shaft":
+				part.set_surface_override_material(i, material("shaft"))
+				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			elif LOOKS.has(named.resource_name):
 				part.set_surface_override_material(i, material(named.resource_name))
 	return model
 
 
 ## The shared material behind one material name of the models.
-static func material(look: String) -> StandardMaterial3D:
+static func material(look: String) -> Material:
+	if look == "shaft" and not _materials.has(look):
+		var shader := Shader.new()
+		shader.code = SHAFT_CODE
+		var beam := ShaderMaterial.new()
+		beam.resource_name = look
+		beam.shader = shader
+		_materials[look] = beam
 	if not _materials.has(look):
 		var entry: Array = LOOKS[look]
 		var paint := StandardMaterial3D.new()
@@ -111,10 +155,10 @@ static func material(look: String) -> StandardMaterial3D:
 			paint.uv1_world_triplanar = true
 			paint.uv1_scale = Vector3.ONE / STRATA_TILE
 		# Flat colours: the lit windows shine, the falling water lets light through; no ink on them.
-		if look == "glow":
+		if EMISSIVE.has(look):
 			paint.emission_enabled = true
 			paint.emission = entry[4]
-			paint.emission_energy_multiplier = 1.6
+			paint.emission_energy_multiplier = EMISSIVE[look]
 		elif look == "water":
 			paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		if not look in NO_INK:

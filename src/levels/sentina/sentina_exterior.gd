@@ -20,11 +20,11 @@ const WATER_FOAM := Color("#D5DEDF")
 ## Trees of the far marsh wear a bluish leaf.
 const FAR_LEAF := "#AFC0BC"
 ## Models seen only from far away: they cast no shadow.
-const NO_SHADOW: Array[String] = ["out_willow_far"]
+const NO_SHADOW: Array[String] = ["out_marsh_willow_far"]
 const RAIN_DROPS := 2600
 ## Big or far models drawn without the ink line: its second pass would double their triangles.
 const NO_INK: Array[String] = [
-	"out_castle", "out_crag", "out_causeway", "out_wheel_arch", "out_willow_far"
+	"out_castle", "out_crag", "out_causeway", "out_wheel_arch", "out_marsh_willow_far"
 ]
 
 @export var with_player := true
@@ -179,6 +179,8 @@ func _merge_extras() -> void:
 		for key: String in zone:
 			if data.has(key) and data[key] is Array:
 				(data[key] as Array).append_array(zone[key])
+			elif data.has(key) and data[key] is Dictionary:
+				(data[key] as Dictionary).merge(zone[key], true)
 
 
 func _build_models() -> void:

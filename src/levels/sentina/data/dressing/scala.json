@@ -2,8 +2,8 @@
  "solids": {},
  "lamps": {},
  "dressing": [
-  ["west_tally_north", -32, 0, 9.8, 0],
-  ["west_tally_south", -32, 0, 13.2, 180],
+  ["scala_wall_north", -32, 0, 9.8, 0],
+  ["scala_wall_south", -32, 0, 13.2, 180],
   ["west_rail_scala", -32, 0, 11.5, 0],
   ["west_timber_frame", -35.0, 4.6, 11.5, 90],
   ["west_timber_frame", -28.6, 4.6, 11.5, 90],
@@ -18,8 +18,8 @@
   ["wall_lantern", -36.8, 7.8, 13.19, 180],
   ["banner", -26.31, 9.4, 11.5, -90],
   ["west_chain", -27.4, 9.6, 13.19, 180],
-  ["west_tide_north", -4, 0, 9.8, 0],
-  ["west_tide_south", -4, 0, 13.2, 180],
+  ["scala_rampa_north", -4, 0, 9.8, 0],
+  ["scala_rampa_south", -4, 0, 13.2, 180],
   ["west_rail_rampa", -4, 0, 11.5, 0],
   ["west_timber_frame", -5.6, 0, 11.5, 90],
   ["west_timber_frame", -1.8, 0, 11.5, 90],
@@ -28,6 +28,8 @@
   ["west_chain", -3.6, 5.9, 13.19, 180],
   ["wall_lantern", -4.0, 3.9, 13.19, 180],
   ["wall_lantern", -3.6, 3.9, 9.81, 0],
-  ["west_ivy", -2.4, 6.3, 13.18, 180]
+  ["west_ivy", -2.4, 6.3, 13.18, 180],
+  ["scala_end_east", -26.3, 0, 11.5, -90],
+  ["scala_high", -32, 0, 11.5, 0]
  ]
 }
