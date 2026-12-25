@@ -2,6 +2,9 @@
 @tool
 extends BTAction
 
+## Metres its way bends for a body right against it.
+const ASIDE := 9.0
+
 @export var target_var: StringName = &"target"
 @export var attack_var: StringName = &"attack"
 ## Gives up after this many seconds so the attack choice is refreshed.
@@ -22,5 +25,7 @@ func _tick(delta: float) -> Status:
 	if creature.distance_to(foe) <= attack.reach * 0.9:
 		creature.stop()
 		return SUCCESS
-	creature.move_toward_point(foe.global_position, creature.data.run_speed, delta)
+	# Round the others on its way in, not through them.
+	var aside := ElbowRoom.push(creature) * ASIDE
+	creature.move_toward_point(foe.global_position + aside, creature.data.run_speed, delta)
 	return RUNNING

@@ -29,7 +29,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Chiome come volumi | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#chiome-come-volumi) |
 | Ombre di contatto | adattata | spenta | da vicino i fili d'erba sfarfallano | [scheda](#ombre-di-contatto) |
 | Micro-ombre a terra e prato più fermo | adattata | in prova | prato migliorato; micro-ombre mai avviate | [scheda](#prato-più-fermo-e-micro-ombre-a-terra) |
-| Geometria fitta da vicino | adattata | in prova | sassi e foglie veri danno il guadagno più forte | [scheda](#geometria-che-si-infittisce-da-vicino) |
+| Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
@@ -65,6 +65,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Turni d'attacco e caratteri di gruppo | adattata | in uso | scontri con più creature leggibili, senza file d'attesa | [scheda](#turni-dattacco-e-caratteri-di-gruppo) |
 | Appoggio e peso delle creature | adattata | in uso | piedi a terra e corpo che anticipa le curve | [scheda](#appoggio-e-peso-delle-creature) |
 | Memoria della posa | inventata | in uso | carne e muscoli vivi su nove creature | [scheda](#memoria-della-posa-animazione-viva) |
 | Transizioni a inerzia e piedi a terra di Wren | adattata | in uso | il piede d'appoggio non scivola | [scheda](#transizioni-a-inerzia-e-piedi-a-terra-di-wren) |
@@ -80,6 +81,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Dal concept al modello di una creatura | adattata | in uso | quattro viste evitano fianchi inventati | [scheda](#dal-concept-al-modello-di-una-creatura) |
 | Isole UV grandi con xatlas | trovata | in uso | niente migliaia di schegge | [scheda](#isole-uv-grandi-con-xatlas) |
 | Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
+| Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
@@ -95,6 +97,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Camminata anti pop-in | inventata | in uso | ha trovato uno scatto ogni 0,4 s | [scheda](#camminata-anti-pop-in-popin_walk) |
 | Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
+| Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 ### Scartate: non rifarle senza un motivo nuovo
@@ -110,6 +113,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
 | HairMesh | trovata | scartata per ora | capelli peggiori di quelli di oggi | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
+| Marionette (Animatica) | trovata | scartata per ora | Valerio, 25/12: non lo usiamo; serve se si anima a mano | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Sculta | trovata | scartata per ora | niente texture né scheletri | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Coni, tessellazione e ritaglio dei bordi | adattata | scartata | più letture, sassi arrotondati, contorno scoperto | [scheda](#rilievo-vero-delle-superfici) |
 | Volume alle articolazioni (dual quaternion) | adattata | messa da parte | la differenza si nota poco | [scheda](#memoria-della-posa-animazione-viva) |
@@ -271,6 +275,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
 
+### Turni d'attacco e caratteri di gruppo
+- **Stato:** in uso (PR 765). Oggi si vede solo se due creature combattono insieme: le nidiate non ci sono ancora.
+- **Problema:** ogni creatura attaccava per conto suo; con tre insieme i colpi si sovrapponevano e i corpi si attraversavano.
+- **Come funziona:** chi vuole attaccare chiede il turno con un punteggio (inquadrata, vicina, appena colpita, attesa, fortuna). Le altre girano, vanno alle spalle, entrano e scappano, minacciano od osservano, secondo il carattere scritto nella loro scheda.
+- **Come si usa:** `group_temper` nella scheda della creatura, numeri comuni in `src/resources/creatures/group_rules.tres`.
+- **Misurato:** cloud, hodag, kappa e mapinguari per 40 s con `tools/godot/group_fight.tscn`: due o più attacchi insieme dal 17% del tempo a mai; attacchi da 30 a 14; chi non attacca si muove il 63% del tempo invece del 45%.
+- **Limiti:** le creature non trovano la strada attorno a muri e burroni: se si bloccano, tornano indietro.
+- **Dove sta:** `src/gameplay/creatures/group/`, [scontri-di-gruppo.md](../design/mechanics/scontri-di-gruppo.md).
+
 ### Kit dei contenitori
 - **Stato:** in uso; i contenitori sono posati nelle sette terre.
 - **Problema:** 56 contenitori con apertura propria, senza crediti e senza texture nuove.
@@ -280,8 +293,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
 - **Dove sta:** `assets/art/3d/props/containers/`.
 
+### Luoghi con una funzione, letti da un elenco
+- **Stato:** in uso a Scrivenhold e a Floe.
+- **Problema:** i luoghi nuovi erano solo scenografia, e ogni terra avrebbe chiesto codice proprio.
+- **Come funziona:** `LandServices` (`src/levels/services/`) legge `<terra>_services.json` e costruisce segni sulla mappa, vedette, macchine, banchi, soste, lenze e cera calda; l'altezza viene dal terreno. I prezzi sono quelli del documento di design e una prova li confronta.
+- **Misurato:** cloud: Wren, mossa come da un giocatore, sale la torre, usa il montacarichi nei due sensi e raggiunge ogni banco (`tools/godot/verify_scrivenhold_services.tscn`). Millisecondi e memoria sul PC **non misurati**.
+- **Regole:** [luoghi-con-funzione.md](../design/mechanics/luoghi-con-funzione.md).
+
 ### Appoggio e peso delle creature
-- **Stato:** in uso su tutte le creature con `CreatureFooting`. Il kelpie (PR 532) lo riceverà quando entra; le sue piante sono già lette.
+- **Stato:** in uso su tutte le creature con `CreatureFooting`. Anche il kelpie (25/12/2026): il suo nodo resta in piano, la pendenza la dà l'appoggio.
 - **Origine:** adattata (due video di YouTube, `docs/ricerche/video-youtube/README.md`).
 - **Problema:** il gioco conosceva solo le ossa, non la pelle: tallone, dita e artigli finivano sotto terra (Humbaba fino a 28,7 cm quando parte), oppure il piede restava sospeso. Gambe tese al 100% con il ginocchio che scattava, corpo rigido nelle curve.
 - **Come funziona:** di ogni piede si conoscono i punti della pianta (`creature_soles.tres`). Se entrano nel terreno si piegano le dita, poi si alza il piede; un piede d'appoggio scende finché tocca. La gamba resiste dal 94,5% e non supera il 98,5% della lunghezza (in aria resiste già dall'89%); il bacino si abbassa se serve; se la gamba non arriva più, la creatura fa un passo invece di trascinare il piede. `CreatureWeight` aggiunge testa e schiena che anticipano la curva e il tronco che si inclina in curva, in accelerazione e in frenata; durante un colpo si spegne da solo, e su una schiena lunga il busto si alza meno, perché le zampe davanti non si stacchino. Un corpo che corre a più di 11 gambe al secondo (il kappa) non pianta i piedi: resterebbero indietro in un fotogramma e il ginocchio frusterebbe.
@@ -292,7 +312,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `src/gameplay/creatures/creature_footing.gd`, `creature_weight.gd`, `creature_soles.gd`; immagini in `production/qa/evidence/appoggio-creature/`.
 
 ### Memoria della posa (animazione viva)
-- **Stato:** nel gioco su hodag, humbaba, kappa, mapinguari, sasabonsam, tarantasio, leshy, uomo selvatico e squonk. Manca il kelpie (non ancora nel gioco). Il prototipo resta in `prototypes/anim_viva/`.
+- **Stato:** nel gioco su hodag, humbaba, kappa, mapinguari, sasabonsam, tarantasio, leshy, uomo selvatico e squonk. Manca il kelpie, che ora è nel gioco: va messa dopo il suo nodo "Footing". Il prototipo resta in `prototypes/anim_viva/`.
 - **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
 - **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello, quando Godot lo importa. Code, criniere e barbe sono catene: ogni osso ruota soltanto, appeso a quello prima, così tengono lunghezza e spessore, e si appoggiano a terra invece di affondare.
 - **Come si accende su una creatura:** `living_flesh = true` nel suo `.tres`, e `import_script/path="res://src/gameplay/creatures/living/living_import.gd"` nel `.glb.import` del modello con le ossa. Senza la seconda riga funziona lo stesso, ma il calcolo si fa al caricamento (circa mezzo secondo).
@@ -496,16 +516,19 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ## Tecniche in prova
 
 ### Geometria che si infittisce da vicino
-- **Stato:** in prova, sul ramo [`claude/project-thread-fjqqet`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-fjqqet/prototypes/geometria-fitta). Cinque prototipi, nessuno nel gioco.
-- **Problema:** da vicino il suolo è vuoto e i bordi dei modelli mostrano gli spigoli.
+- **Origine:** adattata
+- **Stato:** in prova, cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.
+- **Problema:** da vicino il suolo è vuoto, la pelle delle creature è dipinta e i bordi dei modelli mostrano gli spigoli.
 - **Come funziona ed esito nel cloud:**
-  - **Minuteria:** ciottoli, foglie, rametti ed erbette veri attorno alla camera, scelti a ogni fotogramma dalla scheda. È il guadagno visivo più forte: 546 mila triangoli in terza persona, 34 MB.
-  - **Scaglie:** scaglie e scandole che si alzano dalla superficie già dipinta, con la stessa vernice. Effetto netto sul Tarantasio, moderato sui tetti.
-  - **Suddivisione:** arrotonda oggetti tondi con pochi triangoli. Non serve a case e assi, da evitare sui personaggi.
-  - **Grappoli:** il dettaglio si sceglie pezzo per pezzo su modelli da 2 milioni di triangoli. Conviene solo entro circa 3 m: da 6 m in su i livelli di dettaglio di Godot costano la metà, contando i vertici.
-  - **Vertici che scivolano:** cambio di dettaglio senza salti (al massimo 1 su 255). Risparmia triangoli solo da vicino.
+  - **Minuteria:** cumuli di sassi, ghiaia, foglie, paglia e rametti veri, posati e scelti a ogni fotogramma dalla scheda grafica, senza comparse visibili. Provata nelle Pianure vere: si vede a colpo d'occhio su strada, cerchio di pietre e alberi, quasi niente in piazza ([prima e dopo](../prototypes/geometria-fitta/minuteria/gioco/prima-dopo.jpg)). In QHD fino a 307 mila triangoli, 98 MB.
+  - **Scaglie:** scaglie sovrapposte che crescono dalla pelle e seguono lo scheletro. Sul Tarantasio, in scena di prova, netto fino a 4 m ([confronto](../prototypes/geometria-fitta/scaglie/confronto.jpg)): 231 mila triangoli a 3 m, circa 60 MB. Scartata per i tetti.
+  - **Suddivisione:** arrotonda oggetti tondi con pochi triangoli (secchio, giara). Non serve a case e assi, da evitare sui personaggi. Ha difetti aperti con oggetti in movimento.
+  - **Grappoli** (ferma): il dettaglio si sceglie pezzo per pezzo su modelli da 2 milioni di triangoli. Nessun guadagno visibile sui livelli di Godot; contando i vertici conviene solo entro circa 3 m.
+  - **Vertici che scivolano** (ferma): cambio di dettaglio senza salti (al massimo 1 su 255), ma senza guadagno visibile.
+- **Come si usa:** README di ogni cartella. Sul PC: `minuteria/gioco/prova_pc.tscn` dopo `porta.sh`.
 - **Misurato:** solo cloud. Millisecondi **non misurati**.
-- **Prossimo passo:** minuteria sulle Pianure vere, poi misura sul PC.
+- **Limiti:** Wren affonda fino allo stinco nei cumuli (manca la collisione) e l'erba li attraversa; fra 12 e 30 m sul Tarantasio ricompaiono le vecchie celle dipinte; non provati TAA, corsa a cavallo e suolo in rilievo acceso.
+- **Dove sta:** `prototypes/geometria-fitta/` ([stato e difetti aperti](../prototypes/geometria-fitta/STATO.md)), [ricerche](ricerche/geometria-fitta/README.md), [limiti del motore](tech/geometria-gpu-godot-4.7.md).
 
 ### Texture caricate solo quando servono
 - **Stato:** in prova, sul ramo [`claude/project-thread-supmeb`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-supmeb/prototypes/flusso-texture). Non provato in una terra vera.
@@ -688,6 +711,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** fluidità e lampi richiedono il PC; non guarda creature, dialoghi e interni; non giudica la bellezza. Sul PC gira da solo solo per una notte di prova, approvata una volta.
 - **Dove sta:** `tools/godot/playtester/`.
 
+### Import riusato e test in parallelo nella CI
+- **Stato:** in uso (25/12/2026).
+- **Problema:** il giro completo su `main` era arrivato a 70 minuti su un limite di 75: 26 di test, 24 di import, 9 per salvare una cache mai ripresa.
+- **Come funziona:** `import_sidecars.sh` conserva nella cache anche i `.import` scritti da Godot; senza, il motore reimporta ogni modello che non li ha in git (circa 7000). Se un `.import` cambia in git, vince git. `run_tests.sh` divide i file di test in tre processi di durata simile, ognuno con la sua cartella `user://`, e fallisce se un file non è stato eseguito.
+- **Come si usa:** gira da solo. In locale, con Godot 4.7.2 nel percorso: `tools/ci/run_tests.sh 3`. I tempi in `tools/ci/test_seconds.txt` servono solo a bilanciare i gruppi.
+- **Misurato:** su un progetto di prova, da 5 modelli reimportati su 6 a nessuno; un modello cambiato viene reimportato. I tempi veri sono nella PR.
+- **Limiti:** dopo modifiche a molti modelli l'import torna lungo. I file LFS si riscaricano a ogni giro (11 GB, sopra il limite delle cache di GitHub).
+- **Dove sta:** `tools/ci/`, `.github/workflows/godot-ci.yml`.
+
 ## Scartate
 
 ### Pennellate ancorate in lontananza
@@ -727,14 +759,21 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 - **HairMesh:** le ciocche generate da codice erano peggiori dei capelli attuali di Wren. Può servire a chi modella a mano.
 - **Ucupaint:** da codice il risultato è piatto e non segue le pietre. Va bene solo per ritocchi a mano.
 - **Sculta:** case più piatte che in Blender, niente texture né scheletri. Dettagli in fondo a [ERRORI.md](ERRORI.md).
+- **Marionette** (Animatica, 59 $ una volta, Blender 5.0+, solo schede lette): si trascina mano, piede o bacino e il corpo segue. Scartato il 25/12 (Valerio): è pensato per il mouse e noi animiamo da script, è fatto per corpi umani e non risultano i quadrupedi. Da riprendere solo se Valerio vorrà animare Wren a mano (prima verificare lo scheletro). Fonti: [sito](https://animatica.ai/marionette), [Digital Production](https://digitalproduction.com/2026/10/21/animatica-marionette-blender-motion-editing/), [80.lv](https://80.lv/articles/new-blender-add-on-makes-character-posing-much-easier/).
 - **Solo valutati, non provati:** Auto UV (abbiamo xatlas), Easy HDRI, Realtime Materials (i materiali si perdono nel GLB), Alt Tab Ocean, Buildify, UniRig (vuole 8 GB di memoria video), UVgami, pesi aperti di Hunyuan3D (la licenza esclude l'Europa), Tweenery, Surface Weight Paint, BVH-Motion-Retargeter, Kimodo.
 - **Dove sta:** [addon provati](../tools/blender-addons/README.md), [otto addon valutati](ricerche/addon-blender/README.md), [altri addon e skill](ricerche/skill-video-e-addon/README.md).
 
 ## Trovate, non ancora provate
 
+- **Erba che reagisce a Wren, galleggiamento con `buoyancy.gd` (scritta, non usata), corde a punti di Jakobsen:** [fisica](ricerche/fisica/README.md).
+- **Skill nostra per i prompt Higgsfield** e **script per alleggerire le basi generate** (UV nuove, cottura, confronto a schermate): [skill per Blender e Higgsfield](ricerche/skill-blender-higgsfield/README.md).
+- **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).
+- **Debanding di Godot** (`use_debanding`): toglie le bande del cielo, costo dato per molto basso. Vedi [difetti grafici](ricerche/difetti-grafici/README.md).
+- **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
+- **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
-- **Dai video di YouTube** ([quattro giri](ricerche/video-youtube/README.md)): testa che guida la svolta e corpo che si inclina nei quadrupedi; limite di allungamento delle zampe; vento con due rumori; fili d'erba allargati quando sono di taglio; nemici che si danno il turno per attaccare; capelli di Wren con ossa a molla; luce ambiente morbida cotta nella texture di un paesano; Godot MCP Runtime su una copia del progetto; ombre illuminate dal cielo con rimbalzo caldo, invece del colore piatto; controllo dei valori in bianco e nero contro la tavola; composizione dei borghi con punti di riferimento e sagome che guidano; schiuma d'acqua che resta e svanisce; detriti e strati sulle pareti di roccia; vento a tre scale sugli alberi.
+- **Dai video di YouTube** ([cinque giri](ricerche/video-youtube/README.md)): testa che guida la svolta e corpo che si inclina nei quadrupedi; limite di allungamento delle zampe; vento con due rumori; fili d'erba allargati quando sono di taglio; nemici che si danno il turno per attaccare; capelli di Wren con ossa a molla; luce ambiente morbida cotta nella texture di un paesano; Godot MCP Runtime su una copia del progetto; ombre illuminate dal cielo con rimbalzo caldo, invece del colore piatto; controllo dei valori in bianco e nero contro la tavola; composizione dei borghi con punti di riferimento e sagome che guidano; schiuma d'acqua che resta e svanisce; detriti e strati sulle pareti di roccia; vento a tre scale sugli alberi; cortecce a placche da una sola altezza per specie, con radici e rilievo nella mesh; margine di griglia nei kit modulari.
 - **Poly Haven** ([addon valutati](ricerche/addon-blender/README.md)): altezza, normali e rugosità libere (CC0) come base, con il colore ridipinto da noi. L'addon non serve.
 - **Particelle che rimbalzano ed erba scelta dalla scheda grafica**: [classifica con stime](tech/tecniche-nuove-rendering-2026-12.md).
 - **Altre ricerche:** [tecniche Godot](tech/ricerca-tecniche-godot-2026-12.md), [salto grafico](tech/salto-grafico-godot-4.7.md), [acqua, cielo e meteo](ricerche/acqua-cielo-meteo/README.md), [castelli](ricerche/castelli-ambienti/README.md), [licenze dei modelli 3D](ricerche/licenze-modelli-3d/README.md).

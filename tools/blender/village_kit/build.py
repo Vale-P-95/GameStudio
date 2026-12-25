@@ -83,7 +83,8 @@ exec(compile(open(f"{HERE}/eight_zones.py").read(), "eight_zones.py", "exec"), g
 exec(compile(open(f"{HERE}/coast_terraces.py").read(), "coast_terraces.py", "exec"), globals()); ALL.update(TERRACES)   # terrazze sopra il porto dei Narrows, in coda
 exec(compile(open(f"{HERE}/scrivenhold_city.py").read(), "scrivenhold_city.py", "exec"), globals())   # Scrivenhold dalle tavole: parti e registrazione in quel file
 exec(compile(open(f"{HERE}/coast_farshore.py").read(), "coast_farshore.py", "exec"), globals()); ALL.update(FARSHORE)   # palafitte e saline dei Narrows, sempre in coda
-exec(compile(open(f"{HERE}/cedar_leat.py").read(), "cedar_leat.py", "exec"), globals()); ALL.update(LEAT)   # canale di legno della segheria di Cedar Deep, in coda: i semi degli altri non si muovono
+exec(compile(open(f"{HERE}/west_terraces.py").read(), "west_terraces.py", "exec"), globals()); ALL.update({k: scrivenhold_tuft(f) for k, f in WEST_TERRACES.items()}); BARE.update(WEST_TERRACES)   # gradinate del distretto ovest di Scrivenhold, in coda
+exec(compile(open(f"{HERE}/cedar_leat.py").read(), "cedar_leat.py", "exec"), globals()); SEED_AT.update({v: len(ALL) - len(WEST_TERRACES) + i for i, v in enumerate(LEAT)}); ALL.update(LEAT)   # canale di legno della segheria di Cedar Deep: tiene i semi di prima delle gradinate
 exec(compile(open(f"{HERE}/lean.py").read(), "lean.py", "exec"), globals())
 LATE = {}   # aggiunte per tema: un file late_<tema>.py che riempie LATE; il seme viene dal nome, quindi l'ordine non conta
 for _f in sorted(__import__("glob").glob(f"{HERE}/late_*.py")):
