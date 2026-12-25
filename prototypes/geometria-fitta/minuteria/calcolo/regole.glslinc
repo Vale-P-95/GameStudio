@@ -1,0 +1,55 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Where things lie in the test scene: how full a cell of each kind is at a place.
+// Another land has its own file (gioco/regole_piane.glslinc).
+
+float floor_at(vec2 p) { return ground(p); }
+float perch(int kind, vec2 p, float luck) { return 0.0; }
+float sized(int kind, vec2 p) { return 1.0; }
+
+float rock_density(vec2 p, vec4 mask) {
+	float group = smoothstep(0.42, 0.8, wash(p * 0.45, 3));
+	// On a path only a few are left, too deep to be dug out; more along its border.
+	float border = 4.0 * mask.r * (1.0 - mask.r);
+	return (0.09 + 0.45 * group) * (1.0 - 0.45 * mask.r) * (1.0 - 0.35 * mask.g) + 0.10 * border + 0.17 * mask.r;
+}
+
+float density(int kind, vec2 p, vec4 mask, vec4 litter, vec3 lean, float near, float limit) {
+	float bare = (1.0 - mask.g) * (1.0 - mask.r);
+	float leaves = litter.r * 2.0;
+	float grit = litter.g * 2.0;
+	// Beds of gravel: water and feet gather it in the ruts and along the border of a path, in
+	// tongues of uneven length, never as an even sprinkle.
+	float border = smoothstep(0.02, 0.35, mask.r) * (1.0 - smoothstep(0.45, 0.95, mask.r));
+	float tongue = wash(p * vec2(1.5, 1.5), 5) * 0.55 + wash(p * 3.7, 11) * 0.30 + wash(p * 9.0, 12) * 0.15;
+	float rut = smoothstep(0.44, 0.60, litter.b) * smoothstep(0.1, 0.6, mask.r);
+	float bed = clamp((tongue - 0.575 + 0.38 * max(rut, border * 0.9)) * 4.5, 0.0, 1.0) * min(1.0, mask.r * 4.0);
+	float d = 0.0;
+	if (kind == ROCK) {
+		d = rock_density(p, mask);
+	} else if (kind == STONE) {
+		d = (0.05 + 0.30 * smoothstep(0.4, 0.85, wash(p * 0.6, 3))) * (1.0 - mask.r) * (0.4 + 0.8 * litter.b)
+				+ 0.50 * bed * bed + 0.40 * near;
+	} else if (kind == GRIT) {
+		d = 0.90 * bed + (0.05 + grit * 0.45) * bare * wash(p * 1.7, 5) + 0.60 * near;
+	} else if (kind == FINE) {
+		// The finest fills the same beds, a little wider, and is all that lies on the trodden part.
+		d = 1.05 * sqrt(bed) + 0.16 * mask.r + (0.12 + grit * 0.6) * bare * wash(p * 1.7, 5) + 0.75 * near;
+	} else if (kind == CLOD) {
+		d = (bare * 0.55 + mask.r * 0.03) * smoothstep(0.35, 0.8, wash(p * 0.8, 6));
+	} else if (kind == BARK) {
+		// Falls from the trunks: thickest at their foot.
+		d = mask.b * (0.16 + 1.6 * exp(-mask.a * FREE_METRES * 1.5));
+	} else if (kind == TWIG) {
+		d = (0.02 + mask.b * (0.22 + 0.75 * exp(-mask.a * FREE_METRES * 0.9)) * (0.35 + 1.1 * smoothstep(0.35, 0.7, wash(p * 0.9, 10))))
+				* (1.0 - 0.8 * mask.r);
+	} else if (kind == LEAF) {
+		d = (leaves + 0.15 * (1.0 - mask.r) + 0.55 * mask.b) * (0.55 + 0.9 * wash(p * 2.3, 7)) + 0.35 * lean.z * min(leaves * 3.0, 1.0);
+	} else if (kind == LEAF_TOP) {
+		d = (leaves - 0.30) * (0.55 + 0.9 * wash(p * 2.3, 7));
+	} else {
+		float patch_of = smoothstep(0.42, 0.7, wash(p * 0.55, 8) * 0.65 + wash(p * 1.9, 9) * 0.35);
+		d = (mask.g * (0.72 + 0.23 * patch_of) + litter.a * litter.b * bare * 0.4) * (1.0 - mask.r)
+				* clamp(1.2 - leaves * 1.1, 0.0, 1.0);
+	}
+	return min(d, limit);
+}
