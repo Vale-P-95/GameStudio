@@ -3,7 +3,8 @@
 ## twice, with `memoria=si` and `memoria=no`, and put the frames side by side. Used to tune a body.
 ## godot --path . --fixed-fps 60 --resolution 960x1080 res://tools/film/memoria_posa.tscn --
 ##   creatura=hodag memoria=si cartella=/tmp/si [secondi=15] [distanza=6.5] [giro=0.6] [altezza=0.8]
-## Those that do not fight (leshy, wild_man, squonk) go through the clips of `clip=Walk,Laugh`.
+## Those that do not fight (leshy, wild_man, squonk, kelpie) go through the clips of
+## `clip=Walk,Laugh`; the kelpie's are in a library: `clip=gesti/Run,gesti/Shake`.
 extends Node
 
 const RANGE := "res://src/levels/test_range/test_range.tscn"
@@ -54,6 +55,8 @@ func _ready() -> void:
 	var id: String = _set["creatura"]
 	if id == "squonk":
 		_foe = SquonkBody.new()
+	elif id == "kelpie":
+		_foe = Kelpie.new()
 	else:
 		_foe = (load(SCENE % [id, id]) as PackedScene).instantiate()
 	_foe.position = Vector3(0.0, 0.1, 8.0)
