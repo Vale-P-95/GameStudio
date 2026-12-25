@@ -2,7 +2,7 @@
 ## clip with pose memory. Creatures are read from the game's assets at run time.
 ## Arguments after "--": --creature=kelpie --shots=DIR (renders a scripted run to
 ## numbered JPEGs and quits, to be run with --fixed-fps 60)
-## --mode=all|flesh|smear|muscle|map
+## --mode=all|flesh|muscle|map|off
 extends Node3D
 
 const FPS := 60.0
@@ -19,7 +19,6 @@ var _size := 2.0
 var _shots := ""
 var _frame := 0
 var _mode := "all"
-var _blows: Array[String] = []
 var _creature := "kelpie"
 
 
@@ -47,27 +46,33 @@ func _ready() -> void:
 		var skeleton: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
 		skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_IDLE
 		_actors.append([pivot, player])
-		if i == 1:
-			_living = LivingBody.attach(model)
+		# Both get the same materials and ink outline; on the left nothing moves.
+		var body := LivingBody.attach(model)
+		if i == 0:
+			body.set_parameter(&"living_on", false)
+		else:
+			_living = body
 		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 			_size = maxf(_size, mesh.get_aabb().size.length() * 0.6)
-	if _mode not in ["all", "map"]:
-		_living.set_parameter(&"flesh_amount", 1.0 if _mode == "flesh" else 0.0)
-		_living.set_parameter(&"muscle_amount", 0.22 if _mode == "muscle" else 0.0)
+	# "off" is the reference for checking frames: same view, nothing deformed.
+	if _mode == "off":
+		_living.set_parameter(&"living_on", false)
+	if _mode in ["flesh", "muscle"]:
+		_living.set_parameter(&"flesh_amount", 1.2 if _mode == "flesh" else 0.0)
+		_living.set_parameter(&"muscle_amount", 0.18 if _mode == "muscle" else 0.0)
 	if _mode == "map":
 		_living.set_parameter(&"show_map", true)
 	_build_stage()
 	var attack := "Attack"
 	var second := "Hit"
 	var player: AnimationPlayer = _actors[0][1]
-	# A tail sweep, if the creature has one, shows the stroke best.
+	# A tail sweep, if the creature has one, shows the swing best.
 	for name_ in player.get_animation_list():
 		if name_.ends_with("sweep"):
 			attack = name_
 		if name_.ends_with("gore"):
 			second = name_
 	_script = [[0.0, "Idle"], [1.0, "Run"], [3.2, "Idle"], [4.2, attack], [6.0, second], [7.8, "Idle"]]
-	_blows = [attack, second]
 	if not player.has_animation("Run"):
 		_script = [[0.0, "Idle"], [1.0, "Walk"], [3.2, "Idle"], [4.2, "Laugh"], [7.8, "Idle"]]
 	if not _shots.is_empty():
@@ -103,7 +108,7 @@ func _build_stage() -> void:
 	add_child(layer)
 	for i in 2:
 		var label := Label.new()
-		label.text = ["Godot oggi", "Con memoria della posa"][i]
+		label.text = ["Senza la tecnica", "Con memoria della posa"][i]
 		label.add_theme_font_size_override("font_size", 28)
 		label.position = Vector2(200 if i == 0 else 780, 660)
 		layer.add_child(label)
@@ -132,7 +137,7 @@ func _process(delta: float) -> void:
 		var pivot: Node3D = _actors[i][0]
 		var player: AnimationPlayer = _actors[i][1]
 		# Across the camera's view, so both stand at the same distance from it.
-		var side := Vector3(CAMERA_FROM.z, 0, -CAMERA_FROM.x).normalized() * (i * 2 - 1) * _size * 0.78
+		var side := Vector3(CAMERA_FROM.z, 0, -CAMERA_FROM.x).normalized() * (i * 2 - 1) * _size * 0.72
 		pivot.position = path + side
 		if heading.length() > 0.002:
 			pivot.rotation.y = lerp_angle(pivot.rotation.y, atan2(heading.x, heading.z), 1.0 - exp(-12.0 * delta))
@@ -141,10 +146,8 @@ func _process(delta: float) -> void:
 			player.play(wanted, 0.12)
 		player.advance(delta)
 	_clip = wanted
-	# Strokes only on the blows, as the game would do in its striking windows.
-	_living.smear(1.5 if wanted in _blows and _mode in ["all", "smear"] else 0.0)
 	var focus := path + Vector3(0, _size * 0.3, 0)
-	_camera.position = focus + CAMERA_FROM * _size * 1.65
+	_camera.position = focus + CAMERA_FROM * _size * 1.45
 	_camera.look_at(focus)
 	if not _shots.is_empty():
 		_capture()
@@ -154,20 +157,18 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 
 
-## Twice a second: how far the flesh and the past pose are from the bones.
+## Twice a second: how far the flesh is from the bones.
 func _report() -> void:
 	if _frame % 12 != 0:
 		return
 	var skeleton := _living.skeleton
 	var lag := 0.0
-	var travel := 0.0
 	var bend := 0.0
 	for i in skeleton.get_bone_count():
 		var at := skeleton.global_transform * skeleton.get_bone_global_pose(i).origin
 		lag = maxf(lag, at.distance_to(_living.memory.lagged[i].origin))
-		travel = maxf(travel, at.distance_to(_living.memory.past[i].origin))
 		bend = maxf(bend, _living.memory.flex[i])
-	print("t=%.1f %s lag=%.3f travel=%.3f bend=%.2f" % [_time, _clip, lag, travel, bend])
+	print("t=%.1f %s lag=%.3f bend=%.2f" % [_time, _clip, lag, bend])
 
 
 func _path(t: float) -> Vector3:

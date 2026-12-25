@@ -5,8 +5,7 @@ extends Node
 
 const SKIN := preload("living_skin.gdshader")
 const INK := preload("living_ink.gdshader")
-const STROKE := preload("living_stroke.gdshader")
-const ROWS := 7
+const ROWS := 6
 
 var memory: PoseMemory
 var skeleton: Skeleton3D
@@ -15,8 +14,6 @@ var _parts: Array = []  # [binds, Image, ImageTexture, PackedFloat32Array, mesh 
 ## Vertex maps already worked out, shared by every copy of the same mesh.
 static var _maps := {}
 var _materials: Array[ShaderMaterial] = []
-var _strokes: Array = []  # [ink pass, stroke pass]
-var _smearing := 0.0
 
 
 static func attach(model: Node) -> LivingBody:
@@ -35,17 +32,6 @@ func set_parameter(parameter: StringName, value: Variant) -> void:
 		material.set_shader_parameter(parameter, value)
 
 
-## Ink strokes for as long as [param amount] is above 0: the game turns them on in
-## the striking window of an attack. Off, the extra pass is not even drawn.
-func smear(amount: float) -> void:
-	if is_equal_approx(amount, _smearing):
-		return
-	_smearing = amount
-	set_parameter(&"smear_amount", amount)
-	for pair: Array in _strokes:
-		(pair[0] as ShaderMaterial).next_pass = pair[1] if amount > 0.0 else null
-
-
 func _setup(target: Skeleton3D, meshes: Array) -> void:
 	skeleton = target
 	memory = PoseMemory.new()
@@ -56,7 +42,10 @@ func _setup(target: Skeleton3D, meshes: Array) -> void:
 		var shape := (node as MeshInstance3D).mesh
 		if shape != null:
 			size = maxf(size, shape.get_aabb().size.length() * 0.6)
-	memory.max_offset = 0.05 * size
+	memory.max_offset = 0.07 * size
+	# One measure of the body for all its meshes: a tail tip modelled apart must
+	# swing exactly like the tail it sits on.
+	var radii := VertexMap.radii(meshes, skeleton)
 	for node in meshes:
 		var mesh := node as MeshInstance3D
 		if mesh.mesh == null or mesh.skin == null:
@@ -76,23 +65,18 @@ func _setup(target: Skeleton3D, meshes: Array) -> void:
 			var source := found as BaseMaterial3D
 			var key := [mesh.mesh, surface, mesh.name]
 			if not _maps.has(key):
-				_maps[key] = VertexMap.build(mesh, surface, skeleton, within)
+				_maps[key] = VertexMap.build(mesh, surface, skeleton, radii, within)
 			var map: Dictionary = _maps[key]
 			var material := ShaderMaterial.new()
 			material.shader = SKIN
 			var ink := ShaderMaterial.new()
 			ink.shader = INK
 			material.next_pass = ink
-			var stroke := ShaderMaterial.new()
-			stroke.shader = STROKE
-			_strokes.append([ink, stroke])
-			for m: ShaderMaterial in [material, ink, stroke]:
+			for m: ShaderMaterial in [material, ink]:
 				m.set_shader_parameter(&"bone_data", texture)
 				m.set_shader_parameter(&"vertex_map", map.texture)
 				_materials.append(m)
 			if source != null:
-				stroke.set_shader_parameter(&"albedo_map", source.albedo_texture)
-				stroke.set_shader_parameter(&"albedo_tint", source.albedo_color)
 				material.set_shader_parameter(&"albedo_map", source.albedo_texture)
 				material.set_shader_parameter(&"albedo_tint", source.albedo_color)
 				material.set_shader_parameter(&"orm_map", source.roughness_texture)
@@ -102,9 +86,6 @@ func _setup(target: Skeleton3D, meshes: Array) -> void:
 			mesh.set_surface_override_material(surface, material)
 		# The deformation can leave the box the mesh was culled by.
 		mesh.extra_cull_margin = size * 0.5
-	set_parameter(&"smear_amount", 0.0)
-	set_parameter(&"smear_threshold", 0.028 * size)
-	set_parameter(&"streak_density", 70.0 / size)
 
 
 func _within(mesh: MeshInstance3D) -> Transform3D:
@@ -125,8 +106,11 @@ func _upload() -> void:
 			var bone := binds[i]
 			var back := skeleton.get_bone_global_pose(bone).affine_inverse()
 			_write(floats, width, i, 0, without * to_local * memory.lagged[bone] * back * within)
-			_write(floats, width, i, 3, without * to_local * memory.past[bone] * back * within)
-			floats[(6 * width + i) * 4] = memory.flex[bone]
+			floats[(3 * width + i) * 4] = memory.flex[bone]
+			# The bone that ends on this joint, for the muscle that wraps it.
+			var parent := maxi(skeleton.get_bone_parent(bone), 0)
+			_point(floats, width, i, 4, without * skeleton.get_bone_global_pose(parent).origin)
+			_point(floats, width, i, 5, without * skeleton.get_bone_global_pose(bone).origin)
 		var image: Image = part[1]
 		image.set_data(width, ROWS, false, Image.FORMAT_RGBAF, floats.to_byte_array())
 		(part[2] as ImageTexture).update(image)
@@ -139,3 +123,10 @@ static func _write(floats: PackedFloat32Array, width: int, column: int, row: int
 		floats[at + 1] = t.basis.y[r]
 		floats[at + 2] = t.basis.z[r]
 		floats[at + 3] = t.origin[r]
+
+
+static func _point(floats: PackedFloat32Array, width: int, column: int, row: int, point: Vector3) -> void:
+	var at := (row * width + column) * 4
+	floats[at] = point.x
+	floats[at + 1] = point.y
+	floats[at + 2] = point.z

@@ -3,7 +3,7 @@
 ## it sits on the belly of a muscle that should swell when the next joint bends.
 ## One RGBA float texture per surface, addressed by VERTEX_ID:
 ##   r softness 0..1, g muscle weight 0..1,
-##   b bind index of the driving joint + half of the ink smear weight (fraction),
+##   b bind index of the driving joint,
 ##   a distance from the bone axis (metres).
 class_name VertexMap
 extends RefCounted
@@ -63,7 +63,7 @@ static func chain_depth(skeleton: Skeleton3D, bone: int) -> int:
 
 ## Returns { "texture": ImageTexture, "soft": PackedFloat32Array, "muscle": PackedFloat32Array }.
 static func build(mesh: MeshInstance3D, surface: int, skeleton: Skeleton3D,
-		within := Transform3D.IDENTITY) -> Dictionary:
+		reach: PackedFloat32Array, within := Transform3D.IDENTITY) -> Dictionary:
 	var arrays := mesh.mesh.surface_get_arrays(surface)
 	var vertices: PackedVector3Array = within * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array)
 	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
@@ -74,29 +74,20 @@ static func build(mesh: MeshInstance3D, surface: int, skeleton: Skeleton3D,
 	var bind_of := {}
 	for i in binds.size():
 		bind_of[binds[i]] = i
-	var from: Array[Vector3] = []
-	var to: Array[Vector3] = []
+	var segments := _segments(skeleton)
+	var from: Array[Vector3] = segments[0]
+	var to: Array[Vector3] = segments[1]
 	var child_of := PackedInt32Array()
 	var depth := PackedInt32Array()
 	var names: Array[String] = []
 	for b in skeleton.get_bone_count():
-		var origin := skeleton.get_bone_global_rest(b).origin
 		var kids := skeleton.get_bone_children(b)
-		var end := origin
-		if not kids.is_empty():
-			end = skeleton.get_bone_global_rest(kids[0]).origin
-		elif skeleton.get_bone_parent(b) >= 0:
-			end = origin + (origin - skeleton.get_bone_global_rest(skeleton.get_bone_parent(b)).origin) * 0.6
-		from.append(origin)
-		to.append(end)
 		child_of.append(kids[0] if not kids.is_empty() else -1)
 		depth.append(chain_depth(skeleton, b))
 		names.append(skeleton.get_bone_name(b))
 	var rigid := false
 	for word in RIGID_MESHES:
 		rigid = rigid or String(mesh.name).to_lower().contains(word)
-
-	var reach := _radii(vertices, bones, weights, per, binds, from, to)
 
 	var data := PackedFloat32Array()
 	var height_rows := ceili(count / float(WIDTH))
@@ -147,33 +138,58 @@ static func build(mesh: MeshInstance3D, surface: int, skeleton: Skeleton3D,
 		muscle[v] = swell
 		data[v * 4] = s
 		data[v * 4 + 1] = swell
-		var smears := 0.0 if rigid else 1.0
-		if top >= 0 and (names[top].to_lower().contains("head") or names[top].to_lower().contains("eye")):
-			smears = 1.0 - smoothstep(0.2, 0.6, top_weight)
-		data[v * 4 + 2] = joint + 0.5 * smears
+		data[v * 4 + 2] = joint
 		data[v * 4 + 3] = radius
 	var image := Image.create_from_data(WIDTH, height_rows, false, Image.FORMAT_RGBAF, data.to_byte_array())
 	return {"texture": ImageTexture.create_from_image(image), "soft": soft, "muscle": muscle}
 
 
 ## Radius of the flesh around every bone: the distance that 9 vertices in 10 of
-## its own stay within.
-static func _radii(vertices: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array,
-		per: int, binds: PackedInt32Array, from: Array[Vector3], to: Array[Vector3]) -> PackedFloat32Array:
+## its own, over all the meshes, stay within.
+static func radii(meshes: Array, skeleton: Skeleton3D) -> PackedFloat32Array:
+	var segments := _segments(skeleton)
 	var found: Array = []
-	for b in from.size():
+	for b in skeleton.get_bone_count():
 		found.append(PackedFloat32Array())
-	for v in vertices.size():
-		var best := 0
-		for k in range(1, per):
-			if weights[v * per + k] > weights[v * per + best]:
-				best = k
-		var b := binds[bones[v * per + best]]
-		var near := Geometry3D.get_closest_point_to_segment(vertices[v], from[b], to[b])
-		found[b].append(vertices[v].distance_to(near))
+	for node in meshes:
+		var mesh := node as MeshInstance3D
+		if mesh.mesh == null or mesh.skin == null:
+			continue
+		var binds := bind_bones(mesh, skeleton)
+		for surface in mesh.mesh.get_surface_count():
+			var arrays := mesh.mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			var per := bones.size() / vertices.size()
+			for v in vertices.size():
+				var best := 0
+				for k in range(1, per):
+					if weights[v * per + k] > weights[v * per + best]:
+						best = k
+				var b := binds[bones[v * per + best]]
+				var near := Geometry3D.get_closest_point_to_segment(vertices[v], segments[0][b], segments[1][b])
+				found[b].append(vertices[v].distance_to(near))
 	var out := PackedFloat32Array()
-	for b in from.size():
+	for b in found.size():
 		var list: PackedFloat32Array = found[b]
 		list.sort()
 		out.append(maxf(list[int(list.size() * 0.9)], 0.01) if not list.is_empty() else 0.1)
 	return out
+
+
+## Rest segment of every bone, as [starts, ends].
+static func _segments(skeleton: Skeleton3D) -> Array:
+	var from: Array[Vector3] = []
+	var to: Array[Vector3] = []
+	for b in skeleton.get_bone_count():
+		var origin := skeleton.get_bone_global_rest(b).origin
+		var kids := skeleton.get_bone_children(b)
+		var end := origin
+		if not kids.is_empty():
+			end = skeleton.get_bone_global_rest(kids[0]).origin
+		elif skeleton.get_bone_parent(b) >= 0:
+			end = origin + (origin - skeleton.get_bone_global_rest(skeleton.get_bone_parent(b)).origin) * 0.6
+		from.append(origin)
+		to.append(end)
+	return [from, to]

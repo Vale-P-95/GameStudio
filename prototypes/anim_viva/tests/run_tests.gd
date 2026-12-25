@@ -1,7 +1,7 @@
 ## Headless checks: godot --headless --path prototypes/anim_viva -s tests/run_tests.gd
 extends SceneTree
 
-const CHECKS := 14
+const CHECKS := 13
 
 var _failed := 0
 var _done := 0
@@ -82,8 +82,6 @@ func _memory() -> void:
 	_check(absf(memory.lagged[3].origin.x - skeleton.position.x) < 0.005, "constant speed: no drag")
 	run.call(0.0, 6)
 	_check(memory.lagged[3].origin.x > skeleton.position.x + 0.02, "stop: the flesh goes on")
-	run.call(5.0, 30)
-	_check(memory.past[3].origin.distance_to(skeleton.transform * skeleton.get_bone_global_pose(3).origin) < 0.001, "running without moving a limb: nothing to smear")
 	skeleton.position.x += 500.0
 	memory.advance(1.0 / 60.0)
 	_check(absf(memory.lagged[3].origin.x - skeleton.position.x) < 0.001, "teleport: nothing swings")
