@@ -57,7 +57,7 @@
   "hold_lamp_bench": {"kit": "hold_lamp_bench", "shape": "", "size": [2.6, 2.4, 1.3], "collide": "kit", "visible_to": 110, "shadow": false, "steps": [16, 42], "far_shadow": false},
   "hold_lamp_ladder": {"kit": "hold_lamp_ladder", "shape": "", "size": [2.4, 3.7, 1.0], "collide": "kit", "visible_to": 110, "shadow": true, "steps": [16, 42], "far_shadow": false},
   "hold_lamp_casks": {"kit": "hold_lamp_casks", "shape": "", "size": [3.1, 1.5, 1.2], "collide": "kit", "visible_to": 110, "shadow": true, "steps": [16, 42], "far_shadow": false},
-  "hold_paper_bindery": {"kit": "hold_paper_bindery", "shape": "", "size": [9.5, 13.2, 13.6], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64]},
+  "hold_paper_bindery": {"kit": "hold_paper_bindery", "shape": "", "size": [9.5, 13.2, 13.6], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64], "ways": [{"room": "paper_shop", "at": [-2.9, 0.0, 6.0], "yaw": 0.0, "width": 2.0}]},
   "hold_paper_house_a": {"kit": "hold_paper_house_a", "shape": "", "size": [8.4, 12.5, 7.8], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64]},
   "hold_paper_house_b": {"kit": "hold_paper_house_b", "shape": "", "size": [8.6, 14.3, 7.8], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64]},
   "hold_paper_house_c": {"kit": "hold_paper_house_c", "shape": "", "size": [8.8, 10.3, 7.5], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64]},
