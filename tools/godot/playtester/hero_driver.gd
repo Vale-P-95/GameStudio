@@ -64,6 +64,9 @@ const FREE := 3.0
 
 var walked := 0.0
 var ticks := 0
+## Where the player looks while she walks: takes the yaw of the way, gives {yaw, pitch}. Without it
+## the view turns toward the way, as one does who only wants to get there.
+var gaze := Callable()
 ## Where she is going, for the report of an error met on the way.
 var label := ""
 
@@ -541,7 +544,12 @@ func _steer(goal: Vector2) -> void:
 	var forward := Vector3(way.x, 0.0, way.y)
 	var yaw := _hero.camera_yaw
 	if _hero.camera_rig != null:
-		yaw = lerp_angle(_hero.camera_rig.yaw, MovementMath.yaw_of(forward), 0.04)
+		if gaze.is_valid():
+			var look: Dictionary = gaze.call(MovementMath.yaw_of(forward))
+			yaw = look["yaw"]
+			_hero.camera_rig.pitch = look["pitch"]
+		else:
+			yaw = lerp_angle(_hero.camera_rig.yaw, MovementMath.yaw_of(forward), 0.04)
 		_hero.camera_rig.yaw = yaw
 	var stick := forward.rotated(Vector3.UP, -yaw)
 	_hero.input.move = Vector2(stick.x, stick.z)
