@@ -24,6 +24,7 @@ def main() -> int:
     ).stdout.split()
     bad = []
     lost = []
+    flat = []
     for name in listed:
         if not Path(name).is_file() or name in DATA:
             continue
@@ -37,13 +38,18 @@ def main() -> int:
         # asking for the old one ("invalid UID" at every start).
         if name.startswith("assets/art/3d/") and '\nuid="uid://' not in text:
             lost.append(name)
+        if name.startswith("assets/art/3d/") and "\nmipmaps/generate=false" in text:
+            flat.append(name)
+    for name in flat:
+        print(f"::error file={name}::Texture 3D senza mipmap: imposta mipmaps/generate=true.")
     for name in lost:
         print(f"::error file={name}::Manca la riga uid: salva il .import scritto da Godot.")
     for name in bad:
         print(f"::error file={name}::Texture 3D non compressa: imposta compress/mode=2 "
               "e compress/high_quality=true (docs/tech/memoria-texture.md).")
-    print(f"check_texture_memory: {len(bad)} texture non compresse, {len(lost)} senza uid")
-    return 1 if bad or lost else 0
+    print(f"check_texture_memory: {len(bad)} texture non compresse, {len(lost)} senza uid, "
+          f"{len(flat)} senza mipmap")
+    return 1 if bad or lost or flat else 0
 
 
 if __name__ == "__main__":
