@@ -33,6 +33,7 @@ layout(push_constant, std430) uniform Params {
 	float lens_pixels;  // half pixels that a metre covers one metre away
 	float strength;
 	float power;
+	vec2 spare;  // the block must be as long as SkyShade.PUSH_BYTES or nothing is drawn
 }
 p;
 

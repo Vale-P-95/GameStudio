@@ -27,7 +27,7 @@ const PASSES: Array[StringName] = [
 @export_range(10.0, 300.0, 1.0) var distance_end := 120.0
 @export_range(0.0, 1.0, 0.05) var strength := 1.0
 ## Above 1 deepens the creases and leaves the open places alone.
-@export_range(0.5, 4.0, 0.1) var power := 1.8
+@export_range(0.5, 4.0, 0.1) var power := 1.4
 ## Share of the darkness that falls on the sun and the lamps too, as a painter would. The
 ## storybook light fills its shadows by itself, so without it the shadows would stay flat.
 @export_range(0.0, 1.0, 0.05) var on_lights := 0.1
@@ -37,7 +37,7 @@ const PASSES: Array[StringName] = [
 ## How much of the plain ambient light of the land gives way to that hue.
 @export_range(0.0, 1.0, 0.05) var sky_share := 0.7
 ## Strength of that light against the plain one: below 1 the shade is deeper than today.
-@export_range(0.2, 1.5, 0.05) var sky_fill := 0.5
+@export_range(0.2, 1.5, 0.05) var sky_fill := 0.8
 
 var _slices := 1
 var _node: WorldEnvironment

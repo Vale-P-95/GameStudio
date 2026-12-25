@@ -39,6 +39,19 @@ func test_the_constants_turn_depth_into_metres() -> void:
 		assert_float(metres).is_equal_approx(far, far * 0.01)
 
 
+## The engine drops the whole pass, saying so only in the log, when the lengths differ.
+func test_the_block_of_the_shader_is_as_long_as_what_it_gets() -> void:
+	var code := FileAccess.get_file_as_string("res://src/rendering/sky_shade.glsl")
+	var block := code.get_slice("uniform Params {", 1).get_slice("}", 0)
+	var sizes := {"float": 4, "vec2": 8, "ivec2": 8, "vec4": 16}
+	var bytes := 0
+	for line in block.split("\n", false):
+		var kind := line.strip_edges().get_slice(" ", 0)
+		if kind != "":
+			bytes += int(sizes[kind])
+	assert_int(bytes).is_equal(SkyShade.PUSH_BYTES)
+
+
 func test_the_other_effects_stay_when_it_comes_and_goes() -> void:
 	var node: WorldEnvironment = auto_free(WorldEnvironment.new())
 	node.environment = Environment.new()
