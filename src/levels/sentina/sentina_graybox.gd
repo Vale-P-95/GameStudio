@@ -27,10 +27,11 @@ const BOAT_FREEBOARD := 0.35
 ## Painted surfaces of the plan: texture, metres covered by one tile, tint. Triplanar, so a box of
 ## any size keeps the stones at their real size.
 const SURFACES := {
-	"floor": ["ashlar", 6.0, Color(0.52, 0.5, 0.56)],
-	"wall": ["ashlar", 4.0, Color(0.7, 0.68, 0.72)],
-	"wall_wet": ["ashlar_moss", 6.0, Color(0.66, 0.7, 0.68)],
-	"ceiling": ["wood_dark", 4.0, Color(0.55, 0.52, 0.52)],
+	"floor": ["ashlar", 6.0, Color(0.52, 0.5, 0.58)],
+	"floor_wet": ["ashlar", 6.0, Color(0.42, 0.42, 0.52)],
+	"wall": ["ashlar", 4.0, Color(0.66, 0.64, 0.76)],
+	"wall_wet": ["ashlar_moss", 6.0, Color(0.62, 0.67, 0.7)],
+	"ceiling": ["wood_dark", 4.0, Color(0.5, 0.48, 0.56)],
 	"wood": ["wood", 4.0, Color(0.74, 0.6, 0.47)],
 	"gate": ["wood_dark", 2.0, Color(1.0, 0.75, 0.62)],
 }
@@ -40,12 +41,29 @@ const WET_BELOW := 0.5
 const TREAD := 0.5
 ## Frame height and width of the doorway model (m).
 const DOOR := Vector2(4.0, 3.4)
+## Where the furnishings of each zone are listed.
+const DRESSING := "res://src/levels/sentina/data/dressing/"
 ## Furnishings that give light: position in the model, energy and reach.
 const LAMPS := {
 	"wall_lantern": [Vector3(0.0, -0.2, 0.6), 1.5, 7.5],
 	"brazier": [Vector3(0.0, 1.7, 0.0), 2.2, 10.0],
 	"stove": [Vector3(0.0, 0.7, 0.9), 1.0, 5.0],
 }
+## Flames against the violet shadows of the plates: their colour, and how much they are raised.
+const LAMP_WARM := Color(1.0, 0.64, 0.32)
+const LAMP_BOOST := 1.25
+## Furnishings lit by the sky or through coloured glass, not by a flame.
+const LAMP_TINTS: Dictionary[String, Color] = {
+	"east_skylight": Color(0.76, 0.85, 1.0),
+	"east_window": Color(0.68, 0.58, 1.0),
+	"west_window": Color(0.68, 0.58, 1.0),
+}
+## Beams under the skylight grates of the wheel hall and of the kappa well: top, radius at the
+## top, radius at the floor and height (m).
+const SHAFTS: Array = [
+	[Vector3(12.0, 17.6, 12.0), 1.4, 4.2, 17.6],
+	[Vector3(51.0, 8.6, 12.0), 1.4, 3.0, 8.6],
+]
 const COLORS := {
 	"point": Color(0.9, 0.7, 0.2),
 	"kappa": Color(0.35, 0.5, 0.3),
@@ -88,7 +106,7 @@ func _ready() -> void:
 		_build_space(entry)
 	for pit: Dictionary in layout.data["pits"]:
 		var rect := SentinaLayout.rect_of(pit)
-		_slab(rect, float(pit["floor"]) - WALL, float(pit["floor"]), "floor")
+		_slab(rect, float(pit["floor"]) - WALL, float(pit["floor"]), "floor_wet")
 		_pit_walls(rect, float(pit["floor"]), float(layout.space(pit["space"])["floor"]) - WALL)
 	for link: Dictionary in layout.data["links"]:
 		_build_doorway(link)
@@ -106,13 +124,13 @@ func _ready() -> void:
 		_build_prop(prop["kind"], _vec(prop["at"]))
 	for placed: Dictionary in layout.data["models"]:
 		_build_model(placed)
-	for item: Array in layout.data["dressing"]:
-		_build_dressing(item)
+	_build_dressings()
 	_build_boat()
 	_build_wheel()
 	_build_floats()
 	_build_watcher()
 	_build_water()
+	_build_shafts()
 	boss = SentinaBoss.new()
 	boss.name = "Boss"
 	add_child(boss)
@@ -263,7 +281,7 @@ func _build_space(entry: Dictionary) -> void:
 	var low: float = entry["floor"]
 	var high: float = entry["ceiling"]
 	for piece in layout.floor_rects(entry):
-		_slab(piece, low - WALL, low, "floor")
+		_slab(piece, low - WALL, low, "floor_wet" if low < WET_BELOW else "floor")
 	if with_ceilings:
 		_slab(rect, high, high + WALL, "ceiling", false)
 	# Solid even when not drawn, or Wren climbs over the walls; deep, so that she finds no
@@ -273,9 +291,6 @@ func _build_space(entry: Dictionary) -> void:
 	_block(lid, Vector3(middle.x, high + CEILING_DEPTH * 0.5, middle.y))
 	for side in SentinaLayout.SIDES:
 		_build_wall(entry, side, "wall_wet" if low < WET_BELOW else "wall")
-	if entry["name"] != "":
-		var at := rect.get_center()
-		_label(entry["name"], Vector3(at.x, low + 3.0, at.y))
 
 
 ## One wall of a space, just outside its footprint, with its doorways left open.
@@ -381,21 +396,36 @@ func _build_doorway(link: Dictionary) -> void:
 	add_child(frame)
 
 
+## The furnishings of each zone: every file of DRESSING holds "dressing" as [model, x, y, z, turn],
+## "solids" as the box to bump into by model, and "lamps" as [x, y, z, energy, reach] by model.
+func _build_dressings() -> void:
+	for file in DirAccess.get_files_at(DRESSING):
+		if not file.ends_with(".json"):
+			continue
+		var zone: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DRESSING + file))
+		var lamps := LAMPS.duplicate()
+		for piece: String in zone["lamps"]:
+			var lamp: Array = zone["lamps"][piece]
+			lamps[piece] = [_vec(lamp.slice(0, 3)), lamp[3], lamp[4]]
+		for item: Array in zone["dressing"]:
+			_build_dressing(item, zone["solids"], lamps)
+
+
 ## One furnishing: [model, x, y, z, turn], with the box to bump into and the light of its kind.
-func _build_dressing(item: Array) -> void:
+func _build_dressing(item: Array, boxes: Dictionary, lamps: Dictionary) -> void:
 	var piece: String = item[0]
 	var solids: Array = []
-	if layout.data["dressing_solids"].has(piece):
-		solids.append(layout.data["dressing_solids"][piece])
+	if boxes.has(piece):
+		solids.append(boxes[piece])
 	_build_model({"model": piece, "at": item.slice(1, 4), "turn": item[4], "solids": solids})
-	if not LAMPS.has(piece):
+	if not lamps.has(piece):
 		return
 	var lamp := OmniLight3D.new()
-	lamp.light_color = Color(1.0, 0.72, 0.42)
-	lamp.light_energy = LAMPS[piece][1]
-	lamp.omni_range = LAMPS[piece][2]
+	lamp.light_color = LAMP_TINTS.get(piece, LAMP_WARM)
+	lamp.light_energy = lamps[piece][1] * (1.0 if LAMP_TINTS.has(piece) else LAMP_BOOST)
+	lamp.omni_range = lamps[piece][2]
 	var turned := Basis(Vector3.UP, deg_to_rad(item[4]))
-	lamp.position = _vec(item.slice(1, 4)) + turned * (LAMPS[piece][0] as Vector3)
+	lamp.position = _vec(item.slice(1, 4)) + turned * (lamps[piece][0] as Vector3)
 	add_child(lamp)
 
 
@@ -441,10 +471,47 @@ func _material(look: String) -> StandardMaterial3D:
 			material.uv1_world_triplanar = true
 			material.uv1_scale = Vector3.ONE / float(entry[1])
 			material.albedo_color = entry[2]
-		# The wet stones of the dungeon catch the lamps.
+		# The stones of the dungeon catch the lamps; in the damp rooms puddles mirror them.
 		material.roughness = 0.55 if look == "floor" else 0.9
+		if look == "floor_wet":
+			_wet(material)
 		_materials[look] = material
 	return _materials[look]
+
+
+## Patches of standing water on the stones: a world-space noise drives the roughness.
+func _wet(material: StandardMaterial3D) -> void:
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.012
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.4, 0.62])
+	ramp.colors = PackedColorArray([Color(0.1, 0.1, 0.1), Color(0.75, 0.75, 0.75)])
+	var puddles := NoiseTexture2D.new()
+	puddles.seamless = true
+	puddles.noise = noise
+	puddles.color_ramp = ramp
+	material.roughness = 1.0
+	material.roughness_texture = puddles
+	material.metallic_specular = 0.7
+
+
+## Soft beams falling from the skylight grates: two unshaded cones, no extra lights.
+func _build_shafts() -> void:
+	var beam := SentinaProps.material("shaft").duplicate() as ShaderMaterial
+	beam.set_shader_parameter(&"fade", 0.7)
+	for shaft: Array in SHAFTS:
+		var cone := CylinderMesh.new()
+		cone.top_radius = shaft[1]
+		cone.bottom_radius = shaft[2]
+		cone.height = shaft[3]
+		cone.cap_top = false
+		cone.cap_bottom = false
+		cone.material = beam
+		var view := MeshInstance3D.new()
+		view.mesh = cone
+		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		view.position = (shaft[0] as Vector3) - Vector3.UP * (cone.height * 0.5)
+		add_child(view)
 
 
 func _label(text: String, at: Vector3) -> void:
@@ -609,20 +676,24 @@ func _build_water() -> void:
 	_place_water()
 
 
+## Violet shadows and a violet haze, as on plates 319 and 324; the warmth comes from the lamps.
 func _build_light() -> void:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color(0.07, 0.07, 0.11)
+	environment.background_color = Color(0.06, 0.05, 0.12)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	# The concepts light the vaults violet in the shadows and warm around the lamps.
-	environment.ambient_light_color = Color(0.66, 0.63, 0.86)
-	environment.ambient_light_energy = 0.6
+	environment.ambient_light_color = Color(0.55, 0.48, 0.92)
+	environment.ambient_light_energy = 0.65
+	environment.fog_enabled = true
+	environment.fog_light_color = Color(0.17, 0.13, 0.33)
+	environment.fog_density = 0.008
 	var sky := WorldEnvironment.new()
 	sky.environment = environment
 	add_child(sky)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, -30, 0)
-	sun.light_energy = 0.5
+	sun.light_color = Color(0.72, 0.7, 1.0)
+	sun.light_energy = 0.38
 	add_child(sun)
 
 

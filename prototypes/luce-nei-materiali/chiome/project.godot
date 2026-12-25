@@ -1,0 +1,46 @@
+; PROTOTYPE - NOT FOR PRODUCTION. Light through a crown of leaves.
+config_version=5
+
+[application]
+
+config/name="Prototype: light in the crowns"
+run/main_scene="res://demo.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+
+[shader_globals]
+
+sun_glint={
+"type": "vec4",
+"value": Vector4(0.4, 0.7, 0.5, 1)
+}
+wind_field={
+"type": "vec4",
+"value": Vector4(0.94, 0.33, 0, 0)
+}
+sky_zenith={
+"type": "vec3",
+"value": Vector3(0.3, 0.3, 0.3)
+}
+sky_sunward={
+"type": "vec3",
+"value": Vector3(0.3, 0.3, 0.3)
+}
+sky_farside={
+"type": "vec3",
+"value": Vector3(0.3, 0.3, 0.3)
+}
+sky_ground={
+"type": "vec3",
+"value": Vector3(0.3, 0.3, 0.3)
+}

@@ -1,0 +1,12 @@
+{
+ "family": "narrows",
+ "tile_m": 2.4,
+ "depth_m": 0.13,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Battigia: sabbia ocra con ciottoli blu e verde mare, conchiglie e stelle marine",
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 1.38
+}

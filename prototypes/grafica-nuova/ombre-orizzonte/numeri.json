@@ -1,0 +1,145 @@
+{
+  "aggiornamenti_in_40_fotogrammi": 3,
+  "alba_corta": {
+    "ombra_draw": 38,
+    "ombra_oggetti": 38,
+    "ombra_prim": 132752,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "alba_corta_mappa": {
+    "ombra_draw": 38,
+    "ombra_oggetti": 38,
+    "ombra_prim": 132752,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "alba_gioco190": {
+    "ombra_draw": 132,
+    "ombra_oggetti": 156,
+    "ombra_prim": 379974,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "alba_lunga": {
+    "ombra_draw": 326,
+    "ombra_oggetti": 399,
+    "ombra_prim": 914992,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "alba_riferimento": {
+    "ombra_draw": 330,
+    "ombra_oggetti": 397,
+    "ombra_prim": 936672,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "alba_terra_corta": {
+    "ombra_draw": 50,
+    "ombra_oggetti": 52,
+    "ombra_prim": 148942,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "alba_terra_corta_mappa": {
+    "ombra_draw": 50,
+    "ombra_oggetti": 52,
+    "ombra_prim": 148942,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "alba_terra_gioco190": {
+    "ombra_draw": 142,
+    "ombra_oggetti": 181,
+    "ombra_prim": 376378,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "alba_terra_lunga": {
+    "ombra_draw": 314,
+    "ombra_oggetti": 377,
+    "ombra_prim": 870856,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "alba_terra_riferimento": {
+    "ombra_draw": 314,
+    "ombra_oggetti": 379,
+    "ombra_prim": 868694,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "alberi": 3896,
+  "case": 70,
+  "tramonto_corta": {
+    "ombra_draw": 21,
+    "ombra_oggetti": 21,
+    "ombra_prim": 68420,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "tramonto_corta_mappa": {
+    "ombra_draw": 21,
+    "ombra_oggetti": 21,
+    "ombra_prim": 68420,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "tramonto_gioco190": {
+    "ombra_draw": 91,
+    "ombra_oggetti": 106,
+    "ombra_prim": 257388,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "tramonto_lunga": {
+    "ombra_draw": 304,
+    "ombra_oggetti": 380,
+    "ombra_prim": 860268,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "tramonto_riferimento": {
+    "ombra_draw": 303,
+    "ombra_oggetti": 380,
+    "ombra_prim": 848260,
+    "visibile_draw": 177,
+    "visibile_prim": 496808
+  },
+  "tramonto_terra_corta": {
+    "ombra_draw": 30,
+    "ombra_oggetti": 30,
+    "ombra_prim": 94896,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "tramonto_terra_corta_mappa": {
+    "ombra_draw": 30,
+    "ombra_oggetti": 30,
+    "ombra_prim": 94896,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "tramonto_terra_gioco190": {
+    "ombra_draw": 111,
+    "ombra_oggetti": 138,
+    "ombra_prim": 293408,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "tramonto_terra_lunga": {
+    "ombra_draw": 294,
+    "ombra_oggetti": 360,
+    "ombra_prim": 820960,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  },
+  "tramonto_terra_riferimento": {
+    "ombra_draw": 296,
+    "ombra_oggetti": 360,
+    "ombra_prim": 839434,
+    "visibile_draw": 161,
+    "visibile_prim": 457860
+  }
+}

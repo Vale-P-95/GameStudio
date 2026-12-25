@@ -48,6 +48,9 @@ jobs:
           # 2: serve il genitore del commit di merge per l'elenco dei file della PR.
           fetch-depth: 2
 
+      - name: Texture 3D compresse in memoria video
+        run: python3 tools/ci/check_texture_memory.py
+
       - name: Verifica file
         id: check
         shell: bash

@@ -12,6 +12,10 @@ signal hour_changed(hour: int)
 ## Hours when the sun crosses the horizon: late, so the sunset keys still have raking light.
 const SUNRISE := 6.0
 const SUNSET := 19.0
+## Colour of the ground for the light it sends up into the crowns, linear (`ground_light` of the
+## land's `day_cycle` changes it), and share of the four pieces of sky in the ambient.
+const GROUND_LIGHT := Vector3(0.45, 0.42, 0.27)
+const SKY_SHARE := Vector4(0.30, 0.20, 0.20, 0.30)
 
 ## Real minutes of a full game day. 0 stops the clock.
 @export var day_minutes := 24.0
@@ -109,6 +113,7 @@ func jump_to(preset_name: String) -> void:
 		apply()
 	else:
 		holding = true
+		_share_sky()
 
 
 ## Writes sun, environment, sky and effects for the current time.
@@ -156,6 +161,7 @@ func apply() -> void:
 	if _sun_scatter >= 0.0:
 		env.fog_sun_scatter = _sun_scatter
 	_apply_sky(env, values, night)
+	_share_sky()
 	_apply_effects(values)
 	_light_rooms(sun)
 	_apply_shower(wet)
@@ -327,6 +333,64 @@ static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
 	sky.set_shader_parameter("cloud_place", Vector2(place[0], place[1]))
 	sky.set_shader_parameter("cumulus", float(cycle.get("cumulus", 0.8)))
 	sky.set_shader_parameter("great_cloud", Vector4(great[0], great[1], great[2], great[3]))
+
+
+## The ambient of the moment shared out among four pieces of sky (zenith, side of the sun, side
+## away from it, ground), all linear. They keep the hues of the painted sky, and their mean stays
+## the ambient: a shader that sees all of them gets the light it always had.
+static func sky_pieces(
+	ambient: Vector3, top: Vector3, low: Vector3, sun: Vector3, height: float, ground: Vector3
+) -> Array[Vector3]:
+	var zenith := top.lerp(low, 0.35)
+	# Away from the sun the horizon is pale and cold: the shadow of the earth climbs the sky.
+	var pieces: Array[Vector3] = [
+		zenith,
+		low + sun * 0.5,
+		(top + low) * 0.5,
+		ground * (zenith * 0.6 + sun * maxf(height, 0.0)),
+	]
+	var mean := Vector3.ZERO
+	for i in pieces.size():
+		mean += pieces[i] * SKY_SHARE[i]
+	var scale := ambient / mean.max(Vector3.ONE * 1e-4)
+	for i in pieces.size():
+		pieces[i] *= scale
+	return pieces
+
+
+## The four pieces of sky for the crowns: only while something reads them (LightInMatter).
+func _share_sky() -> void:
+	var sun: DirectionalLight3D = _world.get("sun")
+	var env: Environment = _world.get("environment")
+	if not LightInMatter.is_on() or sun == null or env == null:
+		return
+	var ambient := _linear(env.ambient_light_color) * env.ambient_light_energy
+	var top := Vector3.ONE
+	var low := Vector3.ONE
+	if env.sky != null and env.sky.sky_material is ShaderMaterial:
+		var paint := env.sky.sky_material as ShaderMaterial
+		var painted: Variant = paint.get_shader_parameter("sky_top_color")
+		top = _linear(painted) if painted is Color else top
+		painted = paint.get_shader_parameter("sky_horizon_color")
+		low = _linear(painted) if painted is Color else low
+	var ground: Array = _cycle.get("ground_light", [GROUND_LIGHT.x, GROUND_LIGHT.y, GROUND_LIGHT.z])
+	var pieces := sky_pieces(
+		ambient,
+		top,
+		low,
+		_linear(sun.light_color) * sun.light_energy / PI,
+		sun.global_basis.z.y,
+		Vector3(ground[0], ground[1], ground[2])
+	)
+	RenderingServer.global_shader_parameter_set(&"sky_zenith", pieces[0])
+	RenderingServer.global_shader_parameter_set(&"sky_sunward", pieces[1])
+	RenderingServer.global_shader_parameter_set(&"sky_farside", pieces[2])
+	RenderingServer.global_shader_parameter_set(&"sky_ground", pieces[3])
+
+
+static func _linear(colour: Color) -> Vector3:
+	var light := colour.srgb_to_linear()
+	return Vector3(light.r, light.g, light.b)
 
 
 ## The sky's part of the values of an hour, as a light preset (colours as hex strings).
