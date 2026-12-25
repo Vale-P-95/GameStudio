@@ -17,5 +17,6 @@ Serve a ripartire in un thread nuovo senza rileggere conversazioni lunghe: **leg
 | [grafica-prestazioni.md](grafica-prestazioni.md) | Tecniche, millisecondi, memoria video, bug |
 | [interfaccia-audio-gioco.md](interfaccia-audio-gioco.md) | Menu, audio, inventario, viaggi, interni |
 | [narrativa-concept.md](narrativa-concept.md) | Trama, tavole, Higgsfield |
+| [spazio-github.md](spazio-github.md) | Spazio e costi di GitHub, pulizia rimandata, copie di sicurezza |
 
-File grandi che esistono **solo** nella cartella condivisa del progetto (resta anche se un thread si chiude): `materiali-sorgenti/` (2,8 GB, sorgenti dei materiali), `sorgenti-creature/` (0,9 GB), `lfs-cache/`, `notes/`, `ambienti/`, `lavoro/`, `ambienti/scrigni-modelli/strumenti/`. Non cancellarli.
+File grandi che esistono **solo** nella cartella condivisa del progetto (resta anche se un thread si chiude): `sorgenti-creature/` (0,9 GB), `lfs-cache/`, `notes/`, `ambienti/`, `lavoro/`, `ambienti/scrigni-modelli/strumenti/`. Non cancellarli. I sorgenti dei materiali (`materiali-sorgenti/`) hanno anche una copia su OneDrive: vedi [spazio-github.md](spazio-github.md).
