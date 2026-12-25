@@ -349,23 +349,24 @@ def long_case():
             body.put("marshiron", stud((x, y, d / 2 + 0.026), (0, 0, 1), 0.0065))
     straw(body, rng, 420, w / 2 - 0.028, d / 2 - 0.022, 0.125, 0.180, 0.17, 0.0034)
     # Reed knife: broad blade, cord-bound grip, butt cap.
+    goods = c.part("Goods")  # taken away once found
     knife = T(0.02, 0.205, 0.045) @ R(-104) @ R(90, "X") @ Matrix.Scale(1.14, 4)
-    body.put("marshsteel", wk.blade([(-0.040, 0), (-0.046, 0.26), (-0.044, 0.47), (0.004, 0.600)], [(0.040, 0), (0.052, 0.24), (0.050, 0.42), (0.004, 0.600)], 0.012, 0.3, None, 40, False, 0.45, 3, 4), knife)
-    body.put("marshiron", wk.box((0, -0.006, 0), (0.096, 0.030, 0.034), 0.006), knife)
-    body.put("oak", wk.lathe([(0, -0.270), (0.022, -0.270), (0.020, -0.15), (0.024, -0.02), (0, -0.02)], 18, 0.002), knife)
-    body.put("ochrecord", wk.whipping(-0.245, -0.035, 0.0215, 0.0060), knife)
-    body.put("marshiron", wk.lathe([(0, -0.300), (0.022, -0.298), (0.028, -0.280), (0.022, -0.262), (0, -0.262)], 18, 0.002), knife)
+    goods.put("marshsteel", wk.blade([(-0.040, 0), (-0.046, 0.26), (-0.044, 0.47), (0.004, 0.600)], [(0.040, 0), (0.052, 0.24), (0.050, 0.42), (0.004, 0.600)], 0.012, 0.3, None, 40, False, 0.45, 3, 4), knife)
+    goods.put("marshiron", wk.box((0, -0.006, 0), (0.096, 0.030, 0.034), 0.006), knife)
+    goods.put("oak", wk.lathe([(0, -0.270), (0.022, -0.270), (0.020, -0.15), (0.024, -0.02), (0, -0.02)], 18, 0.002), knife)
+    goods.put("ochrecord", wk.whipping(-0.245, -0.035, 0.0215, 0.0060), knife)
+    goods.put("marshiron", wk.lathe([(0, -0.300), (0.022, -0.298), (0.028, -0.280), (0.022, -0.262), (0, -0.262)], 18, 0.002), knife)
     # Gaff: wooden haft and a forged hook.
     foot, neck = Vector((0.090, 0.200, 0.150)), Vector((0.420, 0.222, -0.040))
     along = (neck - foot).normalized()
     haft = wk.aim(along, foot)
     reach = (neck - foot).length
-    body.put("oak", wk.lathe([(0, 0), (0.021, 0.004), (0.017, reach * 0.5), (0.019, reach), (0, reach)], 16, 0.002), haft)
+    goods.put("oak", wk.lathe([(0, 0), (0.021, 0.004), (0.017, reach * 0.5), (0.019, reach), (0, reach)], 16, 0.002), haft)
     for a, b in ((0.02, 0.12), (reach - 0.13, reach - 0.01)):
-        body.put("ochrecord", wk.whipping(a, b, 0.0180, 0.0055), haft)
+        goods.put("ochrecord", wk.whipping(a, b, 0.0180, 0.0055), haft)
     hook = [neck, neck + along * 0.07, (0.540, 0.222, -0.135), (0.600, 0.222, -0.110), (0.600, 0.222, -0.050), (0.548, 0.222, -0.022), (0.512, 0.222, -0.048)]
-    body.put("marshiron", wk.sweep(wk.spline([tuple(p) for p in hook], 40), lambda f: 0.0135 * (1 - f ** 4) + 0.0008, 8))
-    body.put("marshiron", wk.ring_band(reach - 0.005, 0.016, 0.019, 0.004, 16), haft)
+    goods.put("marshiron", wk.sweep(wk.spline([tuple(p) for p in hook], 40), lambda f: 0.0135 * (1 - f ** 4) + 0.0008, 8))
+    goods.put("marshiron", wk.ring_band(reach - 0.005, 0.016, 0.019, 0.004, 16), haft)
     # Lid: a shallow plank tray that stands open behind the box.
     hinge = (0, h, -d / 2 - 0.016)
     lid = c.part("Lid", hinge)

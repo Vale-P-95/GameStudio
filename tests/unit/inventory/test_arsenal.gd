@@ -32,7 +32,10 @@ func test_finds_every_land_weapon_has_one_source() -> void:
 		var sources := WeaponFindsData.sources(land)
 		var rows := 0
 		var entry := WeaponFindsData.land(land)
-		for list: Array in [entry["finds"], entry["chests"], entry["shop"]["goods"]]:
+		var caches := WeaponFindsData.containers(land).filter(
+			func(row: Dictionary) -> bool: return row.has("weapon")
+		)
+		for list: Array in [entry["finds"], entry["chests"], entry["shop"]["goods"], caches]:
 			rows += list.size()
 			rows += list.filter(func(row: Dictionary) -> bool: return row.has("also")).size()
 		# No id twice, and three major pieces to choose from.

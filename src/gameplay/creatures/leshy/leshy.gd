@@ -21,6 +21,9 @@ const LOOPS: Array[StringName] = [&"Idle", &"Watch", &"Walk"]
 const WALK_SPEED := 1.02
 const TURN_SPEED := 1.7
 const BLEND := 0.35
+## Pose memory of his dry old body: how much it gives, how much the muscles swell, how
+## quickly it comes back (see CreatureData). Beard, mane, ferns and skirt hang by themselves.
+const FLESH := Vector3(0.6, 0.12, 1.8)
 ## Seconds to get up to walking speed.
 const START_TIME := 0.5
 ## Seconds in which the pace dies when something cuts the walk short.
@@ -65,6 +68,9 @@ var here := false
 ## True while there is a trunk in his place.
 var is_tree := false
 
+## The pose memory on his body; null when it is off.
+var living: LivingBody
+
 var _way: Array[Vector2] = []
 var _pace := 0.0
 var _wanted: Array[StringName] = []
@@ -93,6 +99,9 @@ func _ready() -> void:
 	_skeleton.add_child(_gaze)
 	CreatureInk.apply(_model)
 	CreaturePaint.apply(_model)
+	living = LivingBody.attach(_model, self)
+	if living != null:
+		living.tune(FLESH.x, FLESH.y, FLESH.z)
 	# "He casts no shadow": it is the one thing that gives him away.
 	for node in _model.find_children("*", "GeometryInstance3D", true, false):
 		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

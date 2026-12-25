@@ -154,6 +154,8 @@ func _physics_process(delta: float) -> void:
 	if _was_dead and not dead:
 		player.global_position = restart_at
 		player.reset_physics_interpolation()
+		if player.camera_rig != null:
+			player.camera_rig.snap()
 	_was_dead = dead
 	var depth := water_level - player.global_position.y
 	player.environment_speed_scale = StillmereWater.speed_scale(depth)
@@ -198,6 +200,8 @@ func use(id: String) -> bool:
 			player.global_position = _vec(point["to"])
 			player.velocity = Vector3.ZERO
 			player.reset_physics_interpolation()
+			if player.camera_rig != null:
+				player.camera_rig.snap()
 		return true
 	return false
 
@@ -708,6 +712,7 @@ func _build_player() -> void:
 	player.reset_physics_interpolation()
 	if player.camera_rig != null:
 		player.camera_rig.yaw = deg_to_rad(layout.data["spawn_yaw_deg"])
+		player.camera_rig.water = func(_at: Vector3) -> float: return water_level
 
 
 func _vec(value: Array) -> Vector3:
