@@ -54,6 +54,9 @@ const LOOKS := {
 	"ashlar_lichen": ["ashlar", "ashlar_moss_normal", 0.95, 0.0, Color(0.88, 0.93, 0.74)],
 	"plaster_day": ["plaster", "plaster_normal", 0.95, 0.0, Color(0.7, 0.61, 0.48)],
 	"oak_dark": ["wood_dark", "wood_normal", 0.9, 0.0, Color(0.72, 0.66, 0.62)],
+	# Blossoms of the arcade in the yard (plate 329).
+	"petal_white": ["", "", 0.9, 0.0, Color(0.93, 0.91, 0.84)],
+	"petal_blue": ["", "", 0.9, 0.0, Color(0.36, 0.45, 0.82)],
 	# The painted shields of plate 310.
 	"sotto_scudo_1": ["scudo_1", "", 0.8, 0.0, Color.WHITE],
 	"sotto_scudo_2": ["scudo_2", "", 0.8, 0.0, Color.WHITE],
@@ -75,6 +78,8 @@ const STRATA_TILE := Vector3(4.0, 13.0, 4.0)
 ## Looks without the ink line: flat colours and thin sheets.
 const NO_INK: Array[String] = [
 	"leaf",
+	"petal_white",
+	"petal_blue",
 	"pool",
 	"water",
 	"glow",

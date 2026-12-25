@@ -6,7 +6,7 @@ Ricerca del 25/12/2026, chiesta da Valerio. Sono riferimenti e idee: **niente è
 
 - **Fonti:** video di YouTube (conferenze GDC e tutorial di singoli sviluppatori), letti con il browser dell'app Claude sul PC.
 - **Visto davvero:** titolo, descrizione (dove riportata) e la trascrizione automatica, intera o a brani scelti per parole chiave.
-  **Non** ho guardato i fotogrammi né i commenti. Le trascrizioni automatiche sbagliano qualche parola.
+  Nel primo giro **non** ho guardato fotogrammi né commenti (per il secondo vedi sotto). Le trascrizioni automatiche sbagliano qualche parola.
 - **Dedotto:** la colonna "dove nel gioco" e tutte le proposte sono mie, dal confronto con il codice e con `docs/TECNICHE.md`.
 - I video non si copiano nel repo: si tiene il link e il minuto (approssimato).
 - Le licenze del codice mostrato nei video non sono state controllate: si riprende l'idea e si scrive codice nostro.
@@ -43,7 +43,43 @@ Ognuna va vista con un filmato prima e dopo, e misurata sul PC se aggiunge lavor
   [Where Every Millisecond Counts](https://www.youtube.com/watch?v=d8HF2WPcHqU) parla soprattutto di visori VR;
   di utile per noi c'è solo la prova del rendering su un filo separato (dal minuto 19), ancora sperimentale.
 
-## Ricerche usate
+## Secondo giro (25/12/2026)
+
+In più del primo giro: per due video ho guardato anche un fotogramma (indicati con *). Trascrizioni lette a brani.
+
+| Video | Che cosa insegna | Minuto | Dove nel gioco |
+|---|---|---|---|
+| [Procedural Grass in Ghost of Tsushima](https://www.youtube.com/watch?v=Ibe1JBF5i5Y)* (GDC) | Contro lo sfarfallio lontano: allineare le normali dei fili a quella del ciuffo e togliere lucentezza. Contro i fili troppo sottili: allargarli un poco quando si vedono di taglio. Ciuffi (celle di Voronoi) per variare altezza, direzione e colore. Lontanissimo: una texture dipinta sul terreno | allargamento e sfarfallio 14, ciuffi 6, lontano 19 | `storybook_grass.gdshader`: la lucentezza è già a zero, l'allargamento di taglio non c'è |
+| [Genshin Impact: Crafting an Anime-Style Open World](https://www.youtube.com/watch?v=-JFyAdI_rO8) (GDC) | Ombra del viso da una maschera dipinta che segue il sole; erba che prende il colore del terreno; rocce con texture diverse per vicino, medio e lontano; chiome con normali sferiche | viso 13, erba 20, rocce 21, alberi 23 | Volto di Wren e dei paesani, rocce e mesa |
+| [How Wind Waker Builds Its Water Materials](https://www.youtube.com/watch?v=8NL9Cc05CYk)* | Acqua dipinta con pochi strati: schiuma a due scale unite tenendo il punto più chiaro, una texture che ne sposta un'altra, schiuma che sparisce in lontananza grazie alle mipmap scurite | tutto, 10 minuti circa | Acqua di Stillmere, rive e cascate: stile leggero, senza simulazioni |
+| [A Guide to Good Combat Feel](https://www.youtube.com/watch?v=FpGgpUWEb_k) | Scaletta di un colpo: carica, reazione del nemico in circa 0,1 s, fermo di uno o pochi fotogrammi, scossa disattivabile, suono curato, recupero lungo | circa 1-5 | Controllo dei colpi: fermo e scosse li abbiamo già |
+| [Taking an Axe to God of War](https://www.youtube.com/watch?v=kX8Jn3XPoWQ) (GDC) | Il peso viene anche dalle reazioni diverse del nemico (spostamento e durata) e dall'arma che resta infissa prima di essere strappata | ascia 9, reazioni 25 | Reazioni ai colpi delle creature |
+| [Evolving Combat in God of War](https://www.youtube.com/watch?v=hE5tWF-Ou2k) (GDC) | Con la telecamera vicina: solo pochi nemici attaccano insieme (gettoni di aggressività, con precedenza a chi è inquadrato) e si dispongono per non coprirsi | circa 7-12 | Scontri con più nemici. L'indicatore fuori campo l'abbiamo già |
+| [Bone Cloth Tutorial](https://www.youtube.com/watch?v=B8XE65gJaQk) | Addon MIT per capelli, gonne e maniche con capsule di collisione e catene collegate; richiede Godot 4.7 | tutto, 13 minuti | Capelli di Wren, che non hanno ossa a molla. [Scheda dell'addon](https://store.godotengine.org/asset/pulppixel/bone-cloth/) |
+| [Godot 4.8: Texture Streaming](https://www.youtube.com/watch?v=wClWgdIr6Vo) | La 4.8 carica solo il livello di dettaglio di texture che serve, con un tetto di memoria; le texture vanno importate come "streamed" | 1-4 | Scheda da 6 GB. [Uscita l'11/12/2026](https://linuxiac.com/godot-4-8-game-engine-released-with-texture-streaming-native-3d-trails/), noi siamo alla 4.7.2 |
+
+### Cosa proverei dal secondo giro, in ordine
+
+1. **Texture streaming di Godot 4.8**, in un ramo di prova: è il rimedio più diretto alla memoria video. Da verificare prima
+   se vale con i nostri shader e con Terrain3D (non l'ho potuto leggere nella documentazione) e se gli addon reggono la 4.8.
+2. **Erba: fili allargati di taglio e normali unite in lontananza.** Poche righe di shader, filmato prima e dopo.
+3. **Acqua a strati dipinti** su una riva, da confrontare con quella di oggi.
+4. **Gettoni di aggressività** negli scontri di gruppo (nel codice non ne ho trovati).
+5. **Capelli di Wren** con ossa a molla: prima il `SpringBoneSimulator3D` di Godot, che usiamo già per la fionda; l'addon solo se non basta.
+
+### Dove la ricerca non porta altro
+
+Ho smesso quando le ricerche nuove ridavano gli stessi video o solo dimostrazioni di pochi secondi. Senza un buon risultato:
+luce e ombre **dipinte** in Godot 4, arrampicata e scavalcamenti, nebbia stilizzata (oltre al video del primo giro; per la
+volumetria c'è un intervento su Enshrouded, [non letto](https://www.youtube.com/watch?v=OR8HbFnQdlk)), ambienti in Blender
+(il solo utile è un racconto sui [trim sheet](https://www.youtube.com/watch?v=5CLE3yvyzgg): tante superfici su una sola texture,
+con spazio libero per dopo).
+
+Ricerche del secondo giro: erba di Ghost of Tsushima e antialiasing, rendering di Genshin e Guilty Gear, ombre dipinte, acqua
+stilizzata e Wind Waker, hit stop e combattimento di God of War, telecamera, mantelli e capelli, Blender e trim sheet, VRAM e
+scatti in Godot 4, movimento in terza persona, scavalcamenti, nebbia, arte di Breath of the Wild.
+
+## Ricerche usate nel primo giro
 
 Nella ricerca di YouTube, in inglese: "godot 4.6 IK foot placement", "foot sliding fix stride warping foot locking",
 "GDC procedural quadruped animation", "godot 4 painterly stylized lighting shader", "godot 4 stylized grass shimmering",
