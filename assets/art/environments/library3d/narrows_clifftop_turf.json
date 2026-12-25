@@ -1,0 +1,12 @@
+{
+ "family": "narrows",
+ "tile_m": 3.6,
+ "depth_m": 0.16,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Prato di scogliera pettinato dal vento, con lastre viola e piante a foglia larga",
+ "px": 2048,
+ "normal_match": 0.83,
+ "normal_steepness": 1.29
+}
