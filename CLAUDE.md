@@ -84,6 +84,7 @@ elsewhere in the repo, so they are restated here rather than lost:
 ## Note per questo repository (GameStudio)
 
 - Comunica con l'utente in italiano.
+- Per sapere a che punto è una terra o un argomento leggi solo la sua pagina in `docs/stato/` (indice: `docs/stato/README.md`), e aggiornala quando finisci.
 - Il framework Claude Code Game Studios (CCGS, v1.3.0, licenza MIT: `docs/ccgs/LICENSE-claude-code-game-studios`)
   convive con le altre skill in `.claude/skills/` (mappa per disciplina: `docs/SKILLS.md`).
 - Il repository ha già cartelle proprie: `assets/`, `audio/`, `design/`, `docs/`, `marketing/`, `steam/`, `tools/`, `builds/`, `src/`.
