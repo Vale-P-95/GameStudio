@@ -83,14 +83,19 @@ func _build(curve: Curve2D, width: float, height_at: Callable) -> ArrayMesh:
 	var step := STEP_NARROW if width < NARROW else STEP
 	var rows := int(curve.get_baked_length() / step)
 	var level := INF
+	# A fall is read over STEP metres however fine the rows are, or every dip would turn white.
+	var behind := roundi(STEP / step)
+	var levels := PackedFloat32Array()
 	for i in rows + 1:
 		var along := i * step
 		var at := curve.sample_baked(along)
 		var ahead := curve.sample_baked(along + 0.1) - curve.sample_baked(along - 0.1)
 		var bed: float = height_at.call(at.x, at.y)
-		var before := level
 		level = minf(level, bed + DEPTH)  # water never climbs
-		var fall := clampf((before - level) / step / FALL_SLOPE, 0.0, 1.0) if i > 0 else 0.0
+		levels.append(level)
+		var back_row := maxi(i - behind, 0)
+		var run := maxi(i - back_row, 1) * step
+		var fall := clampf((levels[back_row] - level) / run / FALL_SLOPE, 0.0, 1.0)
 		var wide := width * (1.0 + SWELL * sin(along * 1.3) * cos(along * 0.47))
 		if width < NARROW:
 			# A hill brook pools where it rests and pinches where it drops, or it is a pipe.
