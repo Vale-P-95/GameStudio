@@ -70,6 +70,13 @@ func apply(terrain: Terrain3D, sun: DirectionalLight3D, layers: GroundReliefLaye
 	if code.is_empty() or open_code(painted.code).is_empty():
 		push_warning("GroundRelief: the terrain shader changed, no relief")
 		return false
+	# Without a screen (servers, tests) the renderer gives no values back, and draws nothing.
+	var scales: Variant = RenderingServer.material_get_param(
+		terrain.material.get_material_rid(), "_texture_uv_scale_array"
+	)
+	if not scales is PackedFloat32Array:
+		push_warning("GroundRelief: no values from the renderer, no relief")
+		return false
 	_terrain = terrain
 	_sun = sun
 	_layers = layers

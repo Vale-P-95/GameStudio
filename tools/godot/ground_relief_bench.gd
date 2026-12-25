@@ -207,6 +207,7 @@ func _run() -> Dictionary:
 		_chase()
 		await get_tree().process_frame
 	var times: Array[float] = []
+	var farthest := 0.0
 	for leg in RUNS:
 		_player.camera_rig.yaw = -PI * 0.5 if leg % 2 == 0 else PI * 0.5
 		var start := Time.get_ticks_usec()
@@ -219,11 +220,12 @@ func _run() -> Dictionary:
 			var now := Time.get_ticks_usec()
 			times.append((now - last) / 1000.0)
 			last = now
+			var at := Vector2(_player.global_position.x, _player.global_position.z)
+			farthest = maxf(farthest, at.distance_to(RUN_FROM))
 	_player.input.move = Vector2.ZERO
 	var result := _summary(times)
-	result["run_m"] = snappedf(
-		Vector2(_player.global_position.x, _player.global_position.z).distance_to(RUN_FROM), 0.1
-	)
+	# The farthest point: near zero means that Wren did not run.
+	result["run_m"] = snappedf(farthest, 0.1)
 	return result
 
 
