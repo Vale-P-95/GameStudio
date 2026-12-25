@@ -259,7 +259,8 @@ func _build_water_and_smoke() -> void:
 		fall.position = _vec(item)
 		fall.rotation_degrees.y = item[3]
 		add_child(fall, true)
-		fall.setup(item[4], item[5], 0.0, true)
+		# Thin jets (the heron spouts) raise no cloud of spray.
+		fall.setup(item[4], item[5], 0.0, item[4] > 0.5)
 	for at: Array in data["smoke"]:
 		var smoke := ChimneySmoke.new()
 		smoke.position = _vec(at)

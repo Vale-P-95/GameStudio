@@ -532,7 +532,7 @@ def layout():
 
     # I salici nodosi e i tronchi morti: quinte vicine alla rocca e lungo l'arrivo.
     for name, x, z, size in (
-            ("willow_a", -31.0, 10.0, 1.0), ("snag_a", -26.5, -6.0, 1.05), ("willow_b", -35.0, 47.0, 1.05),
+            ("willow_a", -35.0, 24.0, 1.0), ("snag_a", -26.5, -6.0, 1.05), ("willow_b", -35.0, 47.0, 1.05),
             ("willow_a", -18.0, 66.0, 0.85), ("snag_b", -10.0, 63.0, 0.8), ("willow_b", 13.0, 76.0, 1.0),
             ("snag_a", 23.0, 66.0, 0.85), ("willow_a", 41.0, 19.0, 1.05), ("snag_a", 31.0, 6.0, 1.1),
             ("willow_b", 30.0, -19.0, 1.1), ("willow_a", -38.0, -36.0, 1.1), ("snag_b", -16.0, -33.0, 1.3),

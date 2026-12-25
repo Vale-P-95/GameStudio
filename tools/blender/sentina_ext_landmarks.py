@@ -33,9 +33,9 @@ DARK, OAK = "wood_salt_scuro", "wood_salt"
 QUAY = 0.9
 FLOOR = 9.2  # piano della casa della gru e del cortile
 # Porto.
-DRUM_X, DRUM_R = 5.3, 2.3
+DRUM_X, DRUM_R = 6.1, 2.3
 BASIN = (-2.0, 3.4, 13.0)  # x0, x1, bocca
-LEFT, RIGHT = -8.6, 9.6
+LEFT, RIGHT = -9.2, 10.6
 POST = Vector((0.0, 0.0, 4.0))
 REACH, TIP_Y, POST_TOP = 5.0, 12.7, 13.6
 SWING = math.radians(15)  # la bandiera ora sta sulla darsena; lo scalo è a -75 gradi
@@ -247,7 +247,7 @@ def crane_gate():
         tube(m, c, [(11.45, DRUM_R - 0.1), (11.46, DRUM_R + 0.36), (11.7, DRUM_R + 0.4), (11.71, DRUM_R + 0.1)],
              "ashlar_moss", 32)
         tube(m, c, [(11.7, DRUM_R + 0.12), (13.0, DRUM_R + 0.12)], "brick", 32)
-        tube(m, c, [(12.98, DRUM_R - 0.1), (12.75, DRUM_R + 0.75), (12.85, DRUM_R + 0.78), (14.4, 1.75),
+        tube(m, c, [(12.98, DRUM_R - 0.1), (12.75, DRUM_R + 0.58), (12.85, DRUM_R + 0.61), (14.4, 1.75),
                     (17.6, 0.55), (18.9, 0.06)], "slate", 24)
         m.cylinder(0.12, 0.5, (c[0], 18.9, 0), "copper", "y", 8, 0.5)
         m.cylinder(0.04, 1.2, (c[0], 19.6, 0), "iron_worn_nero", "y", 6)
@@ -264,7 +264,7 @@ def crane_gate():
             ivy_fall(m, Vector((c[0], r.uniform(3.5, 9.0), 0)) + out * (DRUM_R + 0.06), out, r.uniform(0.9, 3.0), 0.8)
     # La fronte fra le torri: arco d'acqua a luce piena, saracinesca alzata.
     front = 1.2
-    for x0, x1 in ((-3.3, -1.75), (1.75, 3.3)):
+    for x0, x1 in ((-4.1, -1.75), (1.75, 4.1)):
         course_stones(m, (x0, front), (x1, front), -1.0, 8.6, 0.15, 0.9)
     course_stones(m, (-1.75, front), (1.75, front), 4.6, 8.6, 0.1, 0.9)
     arch(m, (0, -0.6, front - 0.25), 3.5, 2.9, 1.0, 0.0, 0.5)
@@ -325,7 +325,7 @@ def crane_house(m):
             m.beam((x, y, z0), (x, y, z1), 0.22, 0.22, DARK)
         for a, b in ((z0, -2.0), (-2.0, 0.3)):
             m.box((0.1, 1.0, b - a), (x, FLOOR + 0.6, (a + b) / 2), DARK, bevel=0.0)
-            m.box((0.1, 3.2, b - a), (x, FLOOR + 2.8, (a + b) / 2), "wood_salt", bevel=0.0)
+            m.box((0.1, 3.2, b - a), (x, FLOOR + 2.8, (a + b) / 2), "oak_silver", bevel=0.0)
             m.beam((x + math.copysign(0.09, x), FLOOR + 1.2, a), (x + math.copysign(0.09, x), top - 0.2, b), 0.16, 0.1, DARK)
         ext.window(m, (x + math.copysign(0.08, x), FLOOR + 2.6, -3.15), math.copysign(math.pi / 2, x), True, 0.6, 0.9, False)
     for y in (FLOOR + 0.05, top - 0.1):
@@ -336,8 +336,8 @@ def crane_house(m):
         m.beam((side * w, top - 1.3, z1), (side * (w - 1.2), top - 0.15, z1), 0.18, 0.2, DARK)
         # Il dietro, con la porta sul pianerottolo.
         m.box((w - 0.95 + (0.8 if side > 0 else -0.8) * 0.5, 4.4, 0.12),
-              (side * (w + 0.95) / 2 + 0.2, FLOOR + 2.2, z0), "wood_salt", bevel=0.0)
-    m.box((2.2, 2.0, 0.12), (-0.4, FLOOR + 3.4, z0), "wood_salt", bevel=0.0)
+              (side * (w + 0.95) / 2 + 0.2, FLOOR + 2.2, z0), "oak_silver", bevel=0.0)
+    m.box((2.2, 2.0, 0.12), (-0.4, FLOOR + 3.4, z0), "oak_silver", bevel=0.0)
     for x in (-1.2, 0.4):
         m.beam((x, FLOOR, z0 - 0.02), (x, FLOOR + 2.45, z0 - 0.02), 0.2, 0.26, DARK)
     m.beam((-1.35, FLOOR + 2.5, z0 - 0.02), (0.55, FLOOR + 2.5, z0 - 0.02), 0.22, 0.28, DARK)
@@ -345,8 +345,8 @@ def crane_house(m):
     ridge = top + 3.3
     for z, out in ((z0, -1), (z1, 1)):
         quad = [Vector((-w, top, z)), Vector((w, top, z)), Vector((0, ridge - 0.1, z))]
-        m.card((quad[0], quad[1], quad[2], quad[2].lerp(quad[0], 0.02)), "wood_salt", ((0, 0), (1.5, 0), (0.75, 0.8), (0.74, 0.79)))
-        m.card((quad[1], quad[0], quad[2], quad[2].lerp(quad[1], 0.02)), "wood_salt", ((0, 0), (1.5, 0), (0.75, 0.8), (0.74, 0.79)))
+        m.card((quad[0], quad[1], quad[2], quad[2].lerp(quad[0], 0.02)), "oak_silver", ((0, 0), (1.5, 0), (0.75, 0.8), (0.74, 0.79)))
+        m.card((quad[1], quad[0], quad[2], quad[2].lerp(quad[1], 0.02)), "oak_silver", ((0, 0), (1.5, 0), (0.75, 0.8), (0.74, 0.79)))
         for x in (-1.5, 0.0, 1.5):
             m.beam((x, top, z + out * 0.08), (x, top + 3.2 * (1 - abs(x) / w), z + out * 0.08), 0.18, 0.14, DARK)
     slate_roof(m, -w, w, z0, z1, top, ridge, 0.6)
@@ -443,8 +443,8 @@ def boat_pose():
     return Vector((tip.x + math.sin(SWING) * 0.32, 2.6, tip.z + math.cos(SWING) * 0.32))
 
 
-STAIR_1 = (Vector((8.55, QUAY, 3.2)), Vector((8.55, 4.96, -3.2)))
-STAIR_2 = (Vector((7.4, 4.96, -5.4)), Vector((1.0, FLOOR, -5.4)))
+STAIR_1 = (Vector((9.55, QUAY, 3.2)), Vector((9.55, 4.96, -3.2)))
+STAIR_2 = (Vector((8.4, 4.96, -5.4)), Vector((1.0, FLOOR, -5.4)))
 BRIDGE_END = -10.7
 
 
@@ -477,17 +477,17 @@ def rear_bridge(m):
     flight(m, *STAIR_2, 1.8, 2.0)
     r = m.random
     # Pianerottolo d'angolo.
-    course_stones(m, (7.65, -3.2), (9.45, -3.2), -1.0, 4.7)
-    course_stones(m, (9.45, -3.2), (9.45, -6.3), -1.0, 4.7)
-    course_stones(m, (9.45, -6.3), (7.4, -6.3), -1.0, 4.7)
-    course_stones(m, (7.4, -4.5), (7.65, -3.2), -1.0, 4.7)
-    paving(m, 7.4, 9.45, -6.3, -3.2, 4.96)
+    course_stones(m, (8.65, -3.2), (10.45, -3.2), -1.0, 4.7)
+    course_stones(m, (10.45, -3.2), (10.45, -6.3), -1.0, 4.7)
+    course_stones(m, (10.45, -6.3), (8.4, -6.3), -1.0, 4.7)
+    course_stones(m, (8.4, -4.5), (8.65, -3.2), -1.0, 4.7)
+    paving(m, 8.4, 10.45, -6.3, -3.2, 4.96)
     # Pianerottolo alto dietro la casa.
     course_stones(m, (1.0, -6.3), (-1.7, -6.3), 1.0, FLOOR - 0.3)
     course_stones(m, (-1.7, -6.3), (-1.7, -4.3), 1.0, FLOOR - 0.3)
     paving(m, -1.7, 1.0, -6.3, -4.35, FLOOR)
-    for points in (((9.35, QUAY, 3.2), (9.35, 4.96, -3.2), (9.35, 4.96, -6.2), (7.4, 4.96, -6.2), (1.0, FLOOR, -6.2)),
-                   ((7.75, QUAY, 3.2), (7.75, 4.96, -3.2)), ((7.4, 4.96, -4.6), (3.3, 7.68, -4.6)),
+    for points in (((10.35, QUAY, 3.2), (10.35, 4.96, -3.2), (10.35, 4.96, -6.2), (8.4, 4.96, -6.2), (1.0, FLOOR, -6.2)),
+                   ((8.75, QUAY, 3.2), (8.75, 4.96, -3.2)), ((8.4, 4.96, -4.6), (3.3, 7.88, -4.6)),
                    ((-1.6, FLOOR, -6.2), (-1.6, FLOOR, -4.5))):
         rail(m, points, surface=DARK)
     # Il ponte coperto: tre travi, tavolato, ritti, tetto d'ardesia; saettoni dalle due spalle.
@@ -537,7 +537,7 @@ def harbour():
             stone(m, (w - 0.02, 0.42, 0.75), (x + w / 2, y - 0.21, z + 0.2), None, k > 2 or r.random() < 0.3)
             x += w
     # Bitte e anelli.
-    for x, z in ((bx0 - 0.45, 11.8), (bx1 + 0.45, 10.4), (bx1 + 0.45, 6.6), (6.0, mouth - 1.4), (8.9, mouth - 1.4)):
+    for x, z in ((bx0 - 0.45, 11.8), (bx1 + 0.45, 10.4), (bx1 + 0.45, 6.6), (6.0, mouth - 1.4), (RIGHT - 0.45, 6.2)):
         m.cylinder(0.19, 0.6, (x, QUAY + 0.3, z), "iron_worn_nero", "y", 12, 0.82)
         m.cylinder(0.27, 0.13, (x, QUAY + 0.62, z), "iron_worn_nero", "y", 12)
         for k in range(3):
@@ -581,7 +581,7 @@ def harbour():
             m.beam((-4.9 + s * 0.35, QUAY, z), (-4.9, QUAY + 0.8, z), 0.09, 0.1, OAK)
         m.beam((-5.35, QUAY + 0.82, z), (-4.45, QUAY + 0.82, z), 0.12, 0.12, OAK)
     m.box((0.26, 0.06, 2.7), (-4.9, QUAY + 0.91, 9.4), "oak_silver", turn(0.05), bevel=0.012)
-    beacon(m, (8.1, 10.0))
+    beacon(m, (9.1, 10.0))
     # La scala che porta alla banchina dal ponte del castello.
     return m
 
@@ -610,7 +610,7 @@ def beacon(m, c):
                0.05, OAK, 0.0)
 
 
-LINK = (Vector((2.6, 4.38, 36.05)), Vector((7.25, QUAY, 36.05)))
+LINK = (Vector((2.6, 4.38, 36.05)), Vector((7.1, QUAY, 36.05)))
 
 
 def causeway_stair():
@@ -998,7 +998,7 @@ def harbour_zone():
     zone.put("out_harbour")
     boat = boat_pose()
     zone.put("out_rowboat", boat.x, boat.y, boat.z)
-    zone.put("out_barge", 6.4, 0.18, BASIN[2] + 0.6, 90)
+    zone.put("out_barge", RIGHT + 1.7, 0.18, 6.8)
     bx0, bx1, mouth = BASIN
     zone.box(LEFT, bx0, -1.5, QUAY, 0.0, mouth)
     zone.box(bx1, RIGHT, -1.5, QUAY, 0.0, mouth - 1.0)
@@ -1006,8 +1006,8 @@ def harbour_zone():
     for side in (-1, 1):
         for yaw in (0.0, 45.0):
             zone.box(side * DRUM_X - 1.75, side * DRUM_X + 1.75, -1.0, 13.0, -1.75, 1.75, yaw)
-    zone.box(-3.2, -1.75, -1.0, 8.8, 0.3, 1.2)
-    zone.box(1.75, 3.2, -1.0, 8.8, 0.3, 1.2)
+    zone.box(-4.1, -1.75, -1.0, 8.8, 0.3, 1.2)
+    zone.box(1.75, 4.1, -1.0, 8.8, 0.3, 1.2)
     zone.box(-1.75, 1.75, 4.0, 8.8, 0.3, 1.2)
     zone.box(-3.2, 3.2, -1.0, 8.8, -4.6, -4.2)
     zone.box(-3.0, 3.0, FLOOR - 0.3, FLOOR, -4.5, 2.9)
@@ -1022,29 +1022,29 @@ def harbour_zone():
     zone.box(-0.55, 0.55, FLOOR, FLOOR + 2.6, AXLE.z - 0.4, AXLE.z + 0.4)
     # Rampe, pianerottoli, ponte coperto.
     zone.ramp(STAIR_1[0] + Vector((0, 0, 0.2)), STAIR_1[1], 1.8)
-    zone.box(7.4, 9.45, 2.0, 4.96, -6.3, -3.2)
+    zone.box(8.4, 10.45, 2.0, 4.96, -6.3, -3.2)
     zone.ramp(STAIR_2[0] + Vector((0.2, 0, 0)), STAIR_2[1], 1.8)
     zone.box(-1.5, 0.7, FLOOR - 0.3, FLOOR, BRIDGE_END - 1.2, -6.2)
-    for a, b in (((9.4, QUAY, 3.2), (9.4, 4.96, -3.2)), ((9.4, 4.96, -3.2), (9.4, 4.96, -6.3)),
-                 ((9.4, 4.96, -6.25), (7.4, 4.96, -6.25)), ((7.4, 4.96, -6.25), (1.0, FLOOR, -6.25)),
-                 ((7.7, QUAY, 3.2), (7.7, 4.96, -3.2)), ((7.4, 4.96, -4.55), (3.2, 7.74, -4.55)),
+    for a, b in (((10.4, QUAY, 3.2), (10.4, 4.96, -3.2)), ((10.4, 4.96, -3.2), (10.4, 4.96, -6.3)),
+                 ((10.4, 4.96, -6.25), (8.4, 4.96, -6.25)), ((8.4, 4.96, -6.25), (1.0, FLOOR, -6.25)),
+                 ((8.7, QUAY, 3.2), (8.7, 4.96, -3.2)), ((8.4, 4.96, -4.55), (3.2, 7.9, -4.55)),
                  ((-1.65, FLOOR, -6.3), (-1.65, FLOOR, -4.4)), ((1.0, FLOOR, -6.25), (0.65, FLOOR, -6.25)),
                  ((-1.4, FLOOR, -6.3), (-1.4, FLOOR, BRIDGE_END)), ((0.6, FLOOR, -6.3), (0.6, FLOOR, BRIDGE_END))):
         zone.fence(a, b)
-    zone.box(8.1 - 1.1, 8.1 + 1.1, QUAY, 6.5, 8.9, 11.1)
+    zone.box(9.1 - 1.1, 9.1 + 1.1, QUAY, 6.5, 8.9, 11.1)
     cx, cz = CRADLE
     zone.box(cx - 1.1, cx + 1.1, QUAY, QUAY + 1.1, cz - 1.7, cz + 1.7)
     zone.box(-8.4, -6.8, QUAY, QUAY + 1.5, 3.2, 6.2)
     zone.box(-5.3, -4.5, QUAY, QUAY + 0.9, 8.1, 10.7)
     zone.box(-8.0, -7.0, QUAY, QUAY + 1.0, 7.1, 8.1)
-    for x, y, z, energy, reach in ((-2.0, 2.6, -2.2, 1.6, 7.0), (0.0, FLOOR + 2.6, -1.4, 1.7, 8.0), (8.1, 7.5, 10.0, 1.8, 11.0),
+    for x, y, z, energy, reach in ((-2.0, 2.6, -2.2, 1.6, 7.0), (0.0, FLOOR + 2.6, -2.4, 0.9, 7.0), (9.1, 7.5, 10.0, 1.8, 11.0),
                                    (-1.0, FLOOR + 1.9, -8.4, 1.0, 5.0), (-7.5, QUAY + 0.5, 7.6, 1.0, 4.0)):
         zone.lamp(x, y, z, energy, reach)
     zone.data["views"].update({
-        "tavola_330": [[29.0, 6.0, 49.0], [14.2, 7.8, 25.5], 52],
+        "tavola_330": [[18.5, 5.0, 53.0], [14.6, 8.4, 25.5], 56],
         "scalo": [[9.0, 2.7, 39.5], [13.0, 3.0, 28.0], 60],
         "casa_gru": [[15.2, 10.9, 20.6], [13.6, 10.9, 25.0], 75],
-        "scala_porto": [[25.5, 4.0, 31.0], [18.0, 6.0, 19.0], 60],
+        "scala_porto": [[28.5, 5.0, 33.0], [20.0, 6.0, 19.0], 60],
     })
     # La scala dal ponte sta già in coordinate del mondo.
     zone.data["models"].append(["out_causeway_stair", 0, 0, 0, 0, 1])

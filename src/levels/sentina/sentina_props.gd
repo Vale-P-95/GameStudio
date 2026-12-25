@@ -37,7 +37,7 @@ const LOOKS := {
 	"thatch_old": ["thatch", "thatch_normal", 1.0, 0.0, Color(0.7, 0.86, 0.68)],
 	"straw_dark": ["thatch", "thatch_normal", 1.0, 0.0, Color(0.44, 0.52, 0.45)],
 	"bark_dead": ["wood_dark", "wood_normal", 0.95, 0.0, Color(0.6, 0.7, 0.78)],
-	"plaster_2s": ["plaster", "plaster_normal", 0.95, 0.0, Color(0.6, 0.54, 0.47)],
+	"plaster_2s": ["plaster", "plaster_normal", 0.95, 0.0, Color(0.54, 0.46, 0.37)],
 	"crag": ["rock", "rock_normal", 0.9, 0.0, Color(0.7, 0.66, 0.88)],
 	"crag_deep": ["rock", "rock_normal", 0.85, 0.0, Color(0.5, 0.42, 0.82)],
 	"crag_grey": ["rock", "rock_normal", 0.9, 0.0, Color(0.66, 0.68, 0.74)],
