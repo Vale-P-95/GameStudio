@@ -33,6 +33,7 @@ void main() {
 		float fade = clamp(u.high_albedo.w / (after - before), 0.0, 1.0);
 		here.x *= 1.0 + u.low_albedo.w * fade * air_noise(p);
 		vec3 fog = u.fog_lobes.w > 0.5 && t < u.fog_sun.w ? fog_at(p) : vec3(0.0);
+		fog.x *= fog_grown(t);
 		vec3 left;
 		vec4 own = puff_air(p, left);
 		vec3 sigma_low = here.x * u.low_ext.rgb;

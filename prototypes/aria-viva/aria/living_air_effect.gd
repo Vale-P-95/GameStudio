@@ -418,6 +418,7 @@ func _write_data(eye: Transform3D, tan_half: Vector2, planes: Vector2, screen: V
 	var history := 1.0 if _usable and new_weight < 1.0 else 0.0
 	var clouded := 1.0 if s.clouds_on else 0.0
 	var blown := s.wind * s.time
+	var fog_grow := s.fog_near.y - s.fog_near.x
 	var rows: Array[Vector4] = [
 		shadow.splits if _has_atlas() else Vector4.ZERO,
 		Vector4(tan_half.x, tan_half.y, planes.x, planes.y),
@@ -441,7 +442,7 @@ func _write_data(eye: Transform3D, tan_half: Vector2, planes: Vector2, screen: V
 		_row(s.dust_tint, s.cloud_on_ground),
 		Vector4(s.cloud_height, clouded, s.cloud_penumbra, s.cloud_window / Clouds.SIZE),
 		_clouds.window,
-		Vector4(_clouds.shift.x, _clouds.shift.y, 0.0, 0.0),
+		Vector4(_clouds.shift.x, _clouds.shift.y, s.fog_near.x, 1.0 / maxf(fog_grow, 0.01)),
 		windows.get("near", Vector4(0, 0, 1, 0)),
 		windows.get("far", Vector4(0, 0, 1, 0)),
 		windows.get("wake", Vector4(0, 0, 1, 0)),

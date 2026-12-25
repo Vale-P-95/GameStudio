@@ -11,10 +11,10 @@
  "keys": [
   {"hour": 0, "sigma": 0.0140, "height": 12.0, "far_sigma": 0.0014, "sun_tint": "#8FA0C8", "shade_tint": "#3E4C66", "sun_gain": 1.20, "shade_gain": 0.60, "flow_gain": 0.80},
   {"hour": 5, "sigma": 0.0180, "height": 12.0, "far_sigma": 0.0014, "sun_tint": "#C8AEA0", "shade_tint": "#4C6494", "sun_gain": 2.00, "shade_gain": 0.50, "flow_gain": 0.60},
-  {"hour": 7, "sigma": 0.0150, "height": 13.0, "far_sigma": 0.0006, "sun_tint": "#E0A860", "shade_tint": "#5975AE", "sun_gain": 4.40, "shade_gain": 0.30, "flow_gain": 0.35},
-  {"hour": 9, "sigma": 0.0160, "height": 13.0, "far_sigma": 0.0006, "sun_tint": "#DCAA58", "shade_tint": "#5975AE", "sun_gain": 4.60, "shade_gain": 0.30, "flow_gain": 0.12},
-  {"hour": 11, "sigma": 0.0340, "height": 10.0, "far_sigma": 0.0024, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 3.20, "shade_gain": 0.60, "flow_gain": 1.60},
-  {"hour": 12.5, "sigma": 0.0230, "height": 10.0, "far_sigma": 0.0024, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 3.20, "shade_gain": 0.60, "flow_gain": 0.45},
+  {"hour": 7, "sigma": 0.0150, "height": 13.0, "far_sigma": 0.0006, "sun_tint": "#E0A860", "shade_tint": "#5975AE", "sun_gain": 3.9, "shade_gain": 0.30, "flow_gain": 0.35},
+  {"hour": 9, "sigma": 0.0160, "height": 13.0, "far_sigma": 0.0006, "sun_tint": "#DCAA58", "shade_tint": "#5975AE", "sun_gain": 4.0, "shade_gain": 0.30, "flow_gain": 0.12},
+  {"hour": 11, "sigma": 0.0340, "height": 10.0, "far_sigma": 0.0024, "sun_tint": "#D3AB61", "shade_tint": "#4C74C4", "sun_gain": 2.2, "shade_gain": 1.4, "flow_gain": 1.60},
+  {"hour": 12.5, "sigma": 0.0230, "height": 10.0, "far_sigma": 0.0024, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 4.4, "shade_gain": 0.48, "flow_gain": 0.45},
   {"hour": 15, "sigma": 0.0250, "height": 11.0, "far_sigma": 0.0020, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 3.20, "shade_gain": 0.60, "flow_gain": 0.70},
   {"hour": 18, "sigma": 0.0220, "height": 12.0, "far_sigma": 0.0016, "sun_tint": "#E09650", "shade_tint": "#5C66A4", "sun_gain": 3.40, "shade_gain": 0.50, "flow_gain": 0.80},
   {"hour": 20.5, "sigma": 0.0160, "height": 12.0, "far_sigma": 0.0014, "sun_tint": "#A89AB0", "shade_tint": "#4A5272", "sun_gain": 1.50, "shade_gain": 0.50, "flow_gain": 0.80}
@@ -25,7 +25,7 @@
   "birth_per_hour": 0.5, "death_per_hour": 0.8, "over_water": 2.5
  },
  "quality": 1,
- "effect": {"cloud_on_ground": 0.6, "low_ramp": [2, 20], "high_ramp": [40, 300], "high_height": 50.0, "noise_strength": 0.3, "sun_gain": 1.0, "sun_fade": 0.0, "fog_gain": 1.0, "cloud_depth": 0.5, "fog_sun_gain": 1.8},
+ "effect": {"cloud_on_ground": 0.6, "low_ramp": [8, 45], "fog_near": [2, 18], "high_ramp": [40, 300], "high_height": 50.0, "noise_strength": 0.3, "sun_gain": 1.0, "sun_fade": 0.0, "fog_gain": 1.0, "cloud_depth": 0.5, "fog_sun_gain": 1.8},
  "flow": {"numbers": {"cool_depth": 1.4, "loss_night": 0.004, "loss_day": 0.004, "evaporate": 0.003}, "cool_at_noon": 0.7, "warm_frames": 40, "warm_steps": 40, "body": [0.5, 1.8], "body_reach_m": 40.0},
  "rain": {"sigma_gain": 1.8, "height_gain": 1.4, "sun_gain": 0.25, "grey": 0.6, "mist_floor": 0.35, "washes_mist": 0.5}
 }

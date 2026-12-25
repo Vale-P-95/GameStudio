@@ -26,7 +26,8 @@ layout(set = 0, binding = 0, std430) restrict readonly buffer Data {
 	vec4 dust;  // rgb tint of the dust, w = part of a surface's light that is direct sun
 	vec4 cloud;  // height (m), 1 = on, penumbra, metres of a texel
 	vec4 cloud_window;  // origin x, z on the layer, side (m), texels
-	vec4 cloud_shift;  // metres moved since the bake
+	vec4 cloud_shift;  // xy metres moved since the bake, z = where the fog begins (m from the eye), w = 1 / how
+			// many metres it takes to be whole
 	vec4 near_window;
 	vec4 far_window;
 	vec4 wake_window;

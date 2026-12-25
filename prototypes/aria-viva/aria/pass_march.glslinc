@@ -228,6 +228,7 @@ void main() {
 				column_at = p.xz;
 			}
 			vec3 here = fog_in(column, p);
+			here.x *= fog_grown(t);
 			if (here.x > 1e-5) {
 				float x = here.x * (after - before);
 #ifdef PUFFS

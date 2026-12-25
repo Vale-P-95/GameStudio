@@ -55,6 +55,9 @@ extends Resource
 @export var fog_sky := Vector3(0.24, 0.345, 0.58)
 @export var fog_sky_floor := 0.14
 @export var fog_sky_dims := 0.9
+## Metres from the eye along which the fog grows in: around who looks it would only wash out the
+## near blacks. Equal numbers: whole from the eye on.
+@export var fog_near := Vector2.ZERO
 ## Farthest fog (m).
 @export var fog_reach := 450.0
 

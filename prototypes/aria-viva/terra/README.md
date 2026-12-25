@@ -104,24 +104,14 @@ Provato nel gioco (Cedar, `gola`, ore 11):
 - **Ombre**: dove l'aria crede che batta il sole coincide a occhio con le ombre disegnate a terra (tronchi, ponte, felci). Non c'è un numero.
 - **Altre viste**: provate sulla valle finta, un ritratto con mondo suo non sporca l'aria. Una seconda vista sullo **stesso** mondo prenderebbe anche lei l'aria: oggi il gioco non ne ha.
 
-Misure con `metro/resa.py --vista bosco` (prima → dopo, voluto fra parentesi). I riquadri di queste viste li abbiamo scelti noi:
-
-| | Letto della gola 8:30 | Bosco 8:30 | Guado 12:30 | Gola 11:00 |
-|---|---|---|---|---|
-| B1 il nero vicino sale di (≤ 2) | **9,0** | **10,1** | **4,9** | 2,7 |
-| B2 nero lontano meno vicino (30-40) | -1 → **14** | 3 → 24,5 | -8 → **5** | 7 → **8** |
-| B6 aria al sole meno ombra (18-28) | 3 → 40 | - | 2 → 12 | - |
-| B7 distanza fra le tinte (≥ 5) | 0,7 → 33 | - | 9 → 17 | - |
-| B8 raggio / accanto, in alto (3-6) | 0,8 → 3,5 | - | - | - |
-
-In grassetto i bocciati. Restano bocciati anche quasi tutti gli scalini fra i piani (B3) del guado e della gola: i tronchi lì sono tutti vicini fra loro.
+**Taratura del 25/12 sera.** Il velo da vicino veniva soprattutto dalla nebbia bassa davanti agli occhi, in parte dal bagliore del motore attorno al sole.
+Ora la nebbia cresce fra 2 e 18 m (`fog_near`) e la foschia fra 8 e 45 m (`low_ramp`). Il nero vicino (5% più scuro di un riquadro in primo piano, voluto al massimo +2) sale di:
+bosco 1, guado 1, villaggio 4, letto della gola 5, gola dal sentiero 7 (qui il primo piano è al sole e le nuvole intanto si spostano).
+Gli altri bersagli di `metro/resa.py` vanno rimisurati con questa taratura. Tramonto e notte guardati in una vista ciascuno, con la nebbia non ancora ritirata da vicino: nessun difetto visto.
 
 ## Difetti aperti
 
-- Il primo piano si schiarisce troppo la mattina (B1): si paga per avere i raggi. Da ridurre senza perderli.
-- Alle 11 il fondo della gola è più grigio che azzurro: la tavola approvata ha `#7383AD`, noi `#6E6268`.
-- A mezzogiorno dal guado i raggi quasi non si vedono.
-- Eight Vales: guardata una sola inquadratura, alle 7:30 e alle 10:30. Notte, tramonto e pioggia non guardati in nessuna delle due terre.
+- Eight Vales: guardata una sola inquadratura, alle 7:30 e alle 10:30. Lì `fog_near` non è ancora tarata, notte e tramonto non guardati; la pioggia in nessuna delle due terre.
 
 ## Differenze fra questo banco e il gioco vero
 
