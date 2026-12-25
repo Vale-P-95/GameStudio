@@ -1,0 +1,8 @@
+{
+  "straw": {"from": "hollow_gold_grass", "tile_m": 4.0, "tint": [0.96, 0.82, 0.84]},
+  "dirt": {"box": [1436, 1168, 1932, 1456], "patch": 140, "relief": 0.7, "rough": 0.95, "seed": 7, "sharpen": 0.3, "tile_m": 5.0, "tint": [0.98, 0.885, 0.94]},
+  "gravel": {"from": "hollow_stone_chips", "tile_m": 2.4, "tint": [0.94, 0.86, 0.98]},
+  "furrows": {"from": "furrows", "tile_m": 7.14},
+  "hp_paving": {"from": "hp_paving", "tile_m": 1.82},
+  "clay": {"from": "hollow_red_earth", "tile_m": 2.6, "tint": [0.94, 0.80, 0.80]}
+}
