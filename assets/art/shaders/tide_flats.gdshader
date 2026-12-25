@@ -5,9 +5,14 @@ render_mode blend_mix, depth_draw_never, cull_back, specular_disabled, diffuse_l
 
 // four unrelated noises, one per channel: one fetch serves several uses
 uniform sampler2D noise : filter_linear_mipmap, repeat_enable;
+// bedrock bared by the waves: painted ground, height of the paint in the alpha
+uniform sampler2D shelf : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D shelf_bump : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float shelf_metres = 5.0;
+uniform vec3 salt_color : source_color = vec3(0.93, 0.90, 0.84);
 uniform float sea = 10.0;
-uniform vec3 wet_color : source_color = vec3(0.37, 0.29, 0.23);
-uniform vec3 damp_color : source_color = vec3(0.68, 0.52, 0.39);
+uniform vec3 wet_color : source_color = vec3(0.40, 0.31, 0.27);
+uniform vec3 damp_color : source_color = vec3(0.66, 0.53, 0.44);
 uniform vec3 pool_shallow : source_color = vec3(0.38, 0.77, 0.75);
 uniform vec3 pool_deep : source_color = vec3(0.07, 0.41, 0.54);
 // still water gives back the sky when seen low
@@ -18,11 +23,11 @@ uniform float fade_from = 95.0;
 uniform float fade_to = 135.0;
 
 varying vec3 world;
-varying float slope;
+varying float tilt;
 
 void vertex() {
+	tilt = length(NORMAL.xz);
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	slope = length(NORMAL.xz) / max(NORMAL.y, 0.05);
 }
 
 void fragment() {
@@ -47,7 +52,10 @@ void fragment() {
 	// many small round pools between the large ones
 	float dots = texture(noise, bent * 0.085).g + low * 0.06 - 0.74;
 	field = max(field, dots * 0.8);
-	float soft = fwidth(field) + 0.004;
+	// no water rests on a bank that falls away: the pools draw back from it in curves
+	field -= smoothstep(0.08, 0.42, tilt) * 0.34;
+	// not from the derivatives, which draw a hatching on the steps of the noise texture
+	float soft = 0.012 + length(VERTEX) * 0.0005;
 	float holds = smoothstep(0.02, 0.10, up) * low;
 
 	// rivulets: thin winding lines where a stretched noise crosses its middle value
@@ -57,29 +65,33 @@ void fragment() {
 	float open_water = smoothstep(0.05, 0.3, holds);
 	float pool = max(smoothstep(-soft, soft, field) * open_water, stream * 0.8);
 	float ring = smoothstep(-0.075, -0.004, field) * (1.0 - pool) * open_water;
-	vec2 froth = texture(noise, at * 0.11 + vec2(TIME * 0.006, 0.0)).rb;
+	float froth = texture(noise, at * 0.11 + vec2(TIME * 0.006, 0.0)).r;
 	float foam = (1.0 - smoothstep(0.001, 0.008, abs(field))) * smoothstep(0.1, 0.5, holds)
-			* smoothstep(0.50, 0.70, froth.x);
-	// the last wash of the sea on the edge of the shore
-	float edge = up - 0.05 - (small - 0.5) * 0.16;
-	float wash = (1.0 - smoothstep(0.006, 0.028, abs(edge))) * smoothstep(0.40, 0.66, froth.y);
-	// lace of foam along the waterline: its width follows the noise and not the height, so a steep
-	// bank gets it too and the straight edges of the 1 m terrain grid do not show
-	float reach = up / max(slope, 0.03);
-	float lap = 0.15 + small * 1.5;
-	float lace = (1.0 - smoothstep(0.02, 0.26, abs(reach - lap))) * smoothstep(0.34, 0.58, froth.y);
-	float spume = (1.0 - smoothstep(lap * 0.5, lap, reach)) * smoothstep(0.42, 0.62, froth.x) * 0.7;
-	wash = max(wash, max(lace, spume) * step(0.0, up));
-
+			* smoothstep(0.50, 0.70, froth);
 	float wet = max(ring, 1.0 - smoothstep(0.08, 0.42, up + (broad - 0.5) * 0.5));
 	float damp = smoothstep(0.44, 0.66, near.b) * (1.0 - wet);
 	// ripple marks the water combed into the sand
 	float comb = smoothstep(0.55, 1.0, sin(bent.x * 5.2 + warp.y * 26.0)) * smoothstep(0.45, 0.65, small) * (1.0 - pool);
 
-	float cover = max(max(wet * 0.68, damp * 0.42), comb * 0.20);
+	// shelves of bedrock where the swell carries the sand away, none over the line of high water
+	float scour = texture(noise, bent * 0.0065 + 0.37).g + (small - 0.5) * 0.16;
+	scour -= smoothstep(0.22, 0.62, up) * 0.35;
+	vec4 stone = vec4(0.0);
+	float bare = 0.0;
+	if (scour > 0.50) {
+		stone = texture(shelf, at / shelf_metres);
+		// the tops of the rock come out of the sand first
+		bare = smoothstep(0.0, 0.05, scour - 0.60 + (stone.a - 0.5) * 0.12) * (1.0 - pool);
+	}
+	// sea water that dried on the rim of the highest pools
+	float salt = ring * smoothstep(0.42, 0.65, up) * smoothstep(0.35, 0.60, grain + small * 0.4);
+	salt *= 1.0 - smoothstep(0.50, 0.58, scour);  // none on the bedrock, which stays wet
+
+	float cover = max(max(wet * 0.32, damp * 0.18), comb * 0.20);
 	float depth = smoothstep(0.0, 0.11, field);
 	// clear at the rim, where the sand shows through, fuller in the middle
-	float alpha = max(max(cover, pool * (0.74 + depth * 0.22)), max(foam * 0.55, wash * 0.65)) * fade;
+	float alpha = max(max(cover, pool * (0.74 + depth * 0.22)), foam * 0.55);
+	alpha = max(max(alpha, salt * 0.75), bare * 0.97) * fade;
 	if (alpha < 0.02) {
 		discard;
 	}
@@ -93,15 +105,20 @@ void fragment() {
 		vec4 a = texture(noise, at * 0.19 + TIME * vec2(0.011, 0.004));
 		vec4 b = texture(noise, at * 0.83 - TIME * vec2(0.014, 0.021));
 		// cloud light lying on still water, and the sand seen through it
-		water = mix(water, foam_color, smoothstep(0.60, 0.80, a.g) * 0.28);
+		water = mix(water, foam_color, smoothstep(0.60, 0.80, a.g) * 0.16);
 		water = mix(water, sand, (1.0 - depth) * smoothstep(0.45, 0.75, a.a) * 0.3);
 		up_normal = normalize(vec3((a.r - 0.5) * 0.22, 1.0, (a.b - 0.5) * 0.22));
 		// glitter on the pools, the same sparkle the sea throws
 		glint = smoothstep(0.58, 0.66, b.r * a.r * 1.0 + (b.g - 0.5) * 0.3) * pool;
 	}
 
-	vec3 color = mix(sand, water, pool);
-	color = mix(color, foam_color, max(foam * 0.6, wash * 0.7));
+	vec3 color = mix(mix(sand, salt_color, salt), water, pool);
+	if (bare > 0.0) {
+		color = mix(color, stone.rgb, bare);
+		vec3 bump = texture(shelf_bump, at / shelf_metres).xyz * 2.0 - 1.0;
+		up_normal = normalize(mix(up_normal, vec3(bump.x, bump.z, -bump.y), bare));
+	}
+	color = mix(color, foam_color, foam * 0.6);
 
 	// water, not paint: the sky lies on it at a low angle and the bank darkens its rim
 	float mirror = pow(1.0 - clamp(dot(normalize((VIEW_MATRIX * vec4(up_normal, 0.0)).xyz), VIEW), 0.0, 1.0), 4.0);
@@ -112,7 +129,7 @@ void fragment() {
 
 	ALBEDO = color;
 	ALPHA = alpha;
-	ROUGHNESS = mix(mix(0.85, 0.35, wet), 0.22, pool);
+	ROUGHNESS = mix(mix(0.85, 0.35, max(wet, bare)), 0.22, pool);
 	NORMAL = normalize((VIEW_MATRIX * vec4(up_normal, 0.0)).xyz);
 	EMISSION = foam_color * glint * fade * 0.8;
 }

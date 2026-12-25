@@ -152,6 +152,17 @@ def picture(h, objects, path):
     im.save(path)
 
 
+def settle(data):
+    """Le correzioni fatte sul terreno a lastre e cumuli (floe_settle.json): un pezzo tolto o spostato da un tema resta com'e'."""
+    rules = json.loads((HERE / "floe_settle.json").read_text(encoding="utf-8"))
+    spots = {(o["k"], o["x"], o["z"]): o for o in data["objects"]}
+    for kind, x, z, fields in rules["changes"]:
+        if (kind, x, z) in spots:
+            spots[kind, x, z].update(fields)
+    data["objects"] += rules["add"]
+    data["fields"] = rules["fields"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--install", action="store_true", help="copia JSON e R16 in src/levels/floe/data")
@@ -177,6 +188,7 @@ def main():
         pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS], inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )
     extras.apply(HERE, data, ground)
+    settle(data)
     (HERE / "floe_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "floe_height.r16")
     picture(h, objects, HERE / "floe_map.png")
