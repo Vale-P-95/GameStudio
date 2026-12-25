@@ -187,6 +187,20 @@ const FLORA_VIEWS := {
 	["rule:fantree_shrine", 0, Vector3(-5, 9.0, 12), Vector3(0, 2.5, 0), 68.0, "vale_morning"],
 	"narrows_flora":
 	["rule:road_sailleaves", 0, Vector3(6, 2.2, 9), Vector3(0, 2.2, 0), 68.0, "narrows_morning"],
+	"vales_acero":
+	["mountain_maple_a", 56, Vector3(3.2, 1.8, 4.2), Vector3(0, 2.0, 0), 62.0, "vale_morning"],
+	"vales_acero_basso":
+	["mountain_maple_b", 16, Vector3(-2.6, 1.7, 3.2), Vector3(0, 1.3, 0), 62.0, "vale_morning"],
+	"vales_pino_rupe":
+	["mountain_cliff_pine", 6, Vector3(-3.0, 2.0, 4.4), Vector3(0.6, 1.5, 0), 62.0, "vale_morning"],
+	"narrows_pino_ciglio":
+	["coast_brim_pine", 0, Vector3(4.0, 2.2, 5.5), Vector3(0, 2.4, 0), 62.0, "narrows_morning"],
+	"narrows_pino_ciglio_mare":
+	["coast_brim_pine", 2, Vector3(-4.5, 2.2, 5.0), Vector3(0, 2.4, 0), 62.0, "narrows_morning"],
+	"floe_albero_morto":
+	["floe_dead_tree", 0, Vector3(3.0, 2.0, 4.5), Vector3(0, 1.9, 0), 62.0, "floe_day"],
+	"floe_albero_morto_retro":
+	["floe_dead_tree", 2, Vector3(-3.0, 2.0, 4.5), Vector3(0, 1.9, 0), 62.0, "floe_day"],
 	"floe_flora": ["rule:pine_1", 0, Vector3(6, 2.2, 9), Vector3(0, 2.2, 0), 68.0, "floe_day"],
 	"scrivenhold_flora":
 	["rule:linden_gate_w", 0, Vector3(7, 2.5, 13), Vector3(0, 3.0, 0), 68.0, "hold_morning"],

@@ -259,10 +259,14 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 ## Name of the bark a model wears ("oak_plains"), "" when it still wears the one of its atlas.
 ## A land can give its own bark to a model that grows in more than one ("lands" in BARKS_FILE).
 static func bark_of(model: String, land: String = "") -> String:
+	var own: Dictionary = (_bark_facts()["lands"] as Dictionary).get(land, {})
+	return String(own.get(model, (_bark_facts()["models"] as Dictionary).get(model, "")))
+
+
+static func _bark_facts() -> Dictionary:
 	if _barks.is_empty():
 		_barks = JSON.parse_string(FileAccess.get_file_as_string(BARKS_FILE))
-	var own: Dictionary = (_barks["lands"] as Dictionary).get(land, {})
-	return String(own.get(model, (_barks["models"] as Dictionary).get(model, "")))
+	return _barks
 
 
 ## Shared material of a bark of BARKS_FILE. Moss, lichen and light come from its "look".
@@ -276,12 +280,12 @@ static func bark_material(bark: String) -> ShaderMaterial:
 	paint.set_shader_parameter("bark_tex", load(base + "_albedo.webp"))
 	paint.set_shader_parameter("bark_normal", load(base + "_normal.webp"))
 	paint.set_shader_parameter("moss_tex", load(DIR + "textures/bark/bark_moss.webp"))
-	var foot := String((_barks["feet"] as Dictionary).get(bark, ""))
+	var foot := String((_bark_facts()["feet"] as Dictionary).get(bark, ""))
 	if not foot.is_empty():
 		var old := "%stextures/bark/tree_bark_%s" % [DIR, foot]
 		paint.set_shader_parameter("foot_tex", load(old + "_albedo.webp"))
 		paint.set_shader_parameter("foot_normal", load(old + "_normal.webp"))
-	var look: Dictionary = (_barks["looks"] as Dictionary).get(bark, {})
+	var look: Dictionary = (_bark_facts()["looks"] as Dictionary).get(bark, {})
 	for value: String in look:
 		var given: Variant = look[value]
 		if given is String:

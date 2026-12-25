@@ -166,11 +166,13 @@ void fragment() {
 		paint = mix(paint, rime_color * (0.78 + 0.28 * coat.a), rime);
 	}
 	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
-	float rim = clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
+	// Where a root melts into the trunk the smooth normal can turn well away from the eye on a face
+	// still in sight: that is the hollow of the joint, not an edge, and the line must not fill it.
+	float rim = min(abs(dot(normalize(NORMAL), VIEW)), 1.0);
 	// The line keeps about the same width on screen near and far.
 	float line_width = ink_width + clamp(fwidth(rim) * 1.2, 0.0, 0.35);
 	if (ink_pixels > 0.0) {
-		line_width = min(line_width, fwidth(rim) * ink_pixels);
+		line_width = max(min(line_width, fwidth(rim) * ink_pixels), 0.0001);
 	}
 	paint = mix(ink_color, paint, smoothstep(line_width * 0.55, line_width, rim));
 	ALBEDO = clamp(paint, 0.0, 1.0);
