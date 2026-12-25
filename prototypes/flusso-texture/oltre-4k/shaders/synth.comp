@@ -1,0 +1,473 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+#version 450
+// Page synthesis. One pipeline, the pass is chosen by push constant.
+layout(local_size_x = 8, local_size_y = 8) in;
+
+layout(set = 0, binding = 0) uniform sampler2D base_albedo;   // sRGB view, fetches are linear
+layout(set = 0, binding = 1) uniform sampler2D base_normal;
+layout(set = 0, binding = 2) uniform sampler2D base_surface;  // r roughness, g material mask
+layout(set = 0, binding = 3, std430) buffer Exemplar { vec4 ex[]; };      // 2 classes of 256x256
+layout(set = 0, binding = 4, std430) buffer Lut { vec4 lut[]; };          // 2 x 256 inverse CDF
+layout(set = 0, binding = 5, std430) buffer Orient { vec4 orient[]; };
+layout(set = 0, binding = 6, std430) buffer Fine { vec4 fine[]; };        // 2 vec4 per texel
+layout(set = 0, binding = 7, std430) buffer Residual { vec4 res[]; };     // 2 vec4 per base texel
+layout(set = 0, binding = 8, std430) buffer CorrA { vec4 ca[]; };
+layout(set = 0, binding = 9, std430) buffer CorrB { vec4 cb[]; };
+layout(set = 0, binding = 13, std430) buffer Gauss { vec2 gs[]; };       // blended field, SUPER grid
+layout(set = 0, binding = 14, std430) buffer Relief { vec2 rl[]; };      // height mm, tone, SUPER grid
+layout(set = 0, binding = 10, rgba8) uniform restrict writeonly image2D out_albedo;
+layout(set = 0, binding = 11, rgba8) uniform restrict writeonly image2D out_normal;
+layout(set = 0, binding = 12, rgba8) uniform restrict writeonly image2D out_surface;
+
+layout(push_constant) uniform Push {
+	ivec2 origin;      // base texel of region (0,0)
+	ivec2 out_origin;  // fine texel (of this level) of output (0,0)
+	int pass_id;
+	int s;             // fine texels per base texel: 2, 4, 8
+	int region;        // region side in base texels
+	int payload;       // output side in fine texels
+	int material;      // 0 wood/bark, 1 stone, 2 cloth
+	int flip;          // Jacobi ping-pong
+	float base_mm;     // millimetres per base texel
+	float amount;      // detail strength (0 = plain upsample)
+	int lock_relief;   // 1 = block mean slope equals the base too (drops relief above ~2 base texels)
+	int pad;           // base texels around the region in the SUPER grid
+} pc;
+
+const int SUPER = 8;        // detail is always evaluated at 8x, then box averaged: levels agree
+const int ORIENT_PAD = 32;
+const int EX = 256;
+const float OPEN_MEAN = 0.8;  // openness is stored around this value: 0.8 means "as the base"
+const float PI = 3.14159265;
+
+uint hash_u(uvec3 v) {
+	v = v * 1664525u + 1013904223u;
+	v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+	v ^= v >> 16u;
+	v.x += v.y * v.z;
+	return v.x;
+}
+float hash(ivec2 p, int k) { return float(hash_u(uvec3(uvec2(p), uint(k))) >> 8u) / 16777216.0; }
+
+ivec2 base_clamp(ivec2 p) { return clamp(p, ivec2(0), textureSize(base_albedo, 0) - 1); }
+float luma(vec3 c) { return sqrt(max(dot(c, vec3(0.299, 0.587, 0.114)), 0.0)); }  // perceptual-ish
+
+vec4 catmull_w(float t) {
+	float t2 = t * t, t3 = t2 * t;
+	return 0.5 * vec4(-t3 + 2.0 * t2 - t, 3.0 * t3 - 5.0 * t2 + 2.0,
+			-3.0 * t3 + 4.0 * t2 + t, t3 - t2);
+}
+
+// ---- base signals: (linear albedo, roughness) and (slope x, slope y) ----
+void base_texel(ivec2 p, out vec4 a, out vec2 sl) {
+	p = base_clamp(p);
+	a = vec4(texelFetch(base_albedo, p, 0).rgb, texelFetch(base_surface, p, 0).r);
+	vec3 n = texelFetch(base_normal, p, 0).xyz * 2.0 - 1.0;
+	sl = n.xy / max(n.z, 0.3);
+}
+
+// Catmull-Rom upsample of the base at x (base texel units, centres at i + 0.5).
+void base_sample(vec2 x, out vec4 a, out vec2 sl) {
+	vec2 q = x - 0.5;
+	ivec2 i = ivec2(floor(q));
+	vec4 wx = catmull_w(fract(q.x)), wy = catmull_w(fract(q.y));
+	a = vec4(0.0); sl = vec2(0.0);
+	for (int j = 0; j < 4; j++) for (int k = 0; k < 4; k++) {
+		vec4 ta; vec2 ts;
+		base_texel(i + ivec2(k - 1, j - 1), ta, ts);
+		float w = wx[k] * wy[j];
+		a += w * ta; sl += w * ts;
+	}
+}
+
+// Value noise used to make painted contours irregular below one base texel.
+float vnoise(vec2 p, int k) {
+	ivec2 i = ivec2(floor(p));
+	vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i, k), hash(i + ivec2(1, 0), k), f.x),
+			mix(hash(i + ivec2(0, 1), k), hash(i + ivec2(1, 1), k), f.x), f.y) * 2.0 - 1.0;
+}
+
+// Upsample with contour reconstruction: between the darkest and lightest neighbour the transition
+// is steepened, so joints and furrows stay edges instead of ramps.
+vec4 base_sharp(vec2 x, out vec2 sl) {
+	x += pc.amount * 0.35 * vec2(vnoise(x * 1.7, 11) + 0.5 * vnoise(x * 3.9, 12),
+			vnoise(x * 1.7, 13) + 0.5 * vnoise(x * 3.9, 14));
+	vec4 a; base_sample(x, a, sl);
+	ivec2 i = ivec2(floor(x - 0.5));
+	vec4 lo = vec4(0.0), hi = vec4(0.0);
+	float l0 = 1e9, l1 = -1e9;
+	for (int j = 0; j < 2; j++) for (int k = 0; k < 2; k++) {
+		vec4 ta; vec2 ts;
+		base_texel(i + ivec2(k, j), ta, ts);
+		float l = luma(ta.rgb);
+		if (l < l0) { l0 = l; lo = ta; }
+		if (l > l1) { l1 = l; hi = ta; }
+	}
+	float t = clamp((luma(a.rgb) - l0) / max(l1 - l0, 1e-4), 0.0, 1.0);
+	float w = 0.8 * pc.amount * smoothstep(0.03, 0.12, l1 - l0);
+	a.rgb = mix(a.rgb, mix(lo.rgb, hi.rgb, smoothstep(0.3, 0.7, t)), w);
+	return a;
+}
+
+// ---- structure tensor -> fibre direction as a double angle vector ----
+vec3 structure_dir(ivec2 p) {
+	float jxx = 0.0, jyy = 0.0, jxy = 0.0;
+	for (int j = -4; j <= 4; j++) for (int i = -4; i <= 4; i++) {
+		ivec2 q = p + ivec2(i, j);
+		float gx = luma(texelFetch(base_albedo, base_clamp(q + ivec2(1, 0)), 0).rgb)
+				- luma(texelFetch(base_albedo, base_clamp(q - ivec2(1, 0)), 0).rgb);
+		float gy = luma(texelFetch(base_albedo, base_clamp(q + ivec2(0, 1)), 0).rgb)
+				- luma(texelFetch(base_albedo, base_clamp(q - ivec2(0, 1)), 0).rgb);
+		float w = exp(-float(i * i + j * j) / 18.0);
+		jxx += w * gx * gx; jyy += w * gy * gy; jxy += w * gx * gy;
+	}
+	float tr = jxx + jyy;
+	// fibre is perpendicular to the dominant gradient: negate the double angle
+	vec2 d = -vec2(jxx - jyy, 2.0 * jxy) / (tr + 1e-6);
+	float coherence = length(d);
+	vec2 prior = vec2(-1.0, 0.0);  // vertical
+	return vec3(mix(prior, d / max(coherence, 1e-4), smoothstep(0.15, 0.5, coherence)), sqrt(tr / 56.0));
+}
+
+// ---- histogram preserving hex blending (Heitz-Neyret 2018) of an oriented exemplar ----
+vec2 ex_fetch(int cls, vec2 uv) {
+	vec2 q = uv - 0.5;
+	ivec2 i = ivec2(floor(q));
+	vec2 f = q - vec2(i);
+	int o = cls * EX * EX;
+	ivec2 a = i & (EX - 1), b = (i + 1) & (EX - 1);
+	return mix(mix(ex[o + a.y * EX + a.x].xy, ex[o + a.y * EX + b.x].xy, f.x),
+			mix(ex[o + b.y * EX + a.x].xy, ex[o + b.y * EX + b.x].xy, f.x), f.y);
+}
+
+float phi(float g) { return 1.0 / (1.0 + exp(-1.702 * g)); }  // logistic fit of the normal CDF
+
+vec4 orient_at(vec2 x) {  // bilinear, x in base texels
+	vec2 q = x - vec2(pc.origin - ORIENT_PAD) - 0.5;
+	int side = pc.region + 2 * ORIENT_PAD;
+	q = clamp(q, vec2(0.0), vec2(side) - 1.001);
+	ivec2 i = ivec2(q);
+	vec2 f = q - vec2(i);
+	int o = i.y * side + i.x;
+	return mix(mix(orient[o], orient[o + 1], f.x), mix(orient[o + side], orient[o + side + 1], f.x), f.y);
+}
+
+// Gaussian (height, tone) at x (base texels): three randomly shifted patches, variance kept at 1.
+vec2 blend_gauss(int cls, vec2 x) {
+	float HEX = cls == 0 ? 20.0 : 14.0;  // patch size in base texels
+	vec2 sk = mat2(1.0, 0.0, -0.57735027, 1.15470054) * (x / HEX);
+	ivec2 id = ivec2(floor(sk));
+	vec3 b = vec3(fract(sk), 0.0); b.z = 1.0 - b.x - b.y;
+	ivec2 v[3]; vec3 w;
+	if (b.z > 0.0) { w = vec3(b.z, b.y, b.x); v[0] = id; v[1] = id + ivec2(0, 1); v[2] = id + ivec2(1, 0); }
+	else { w = vec3(-b.z, 1.0 - b.y, 1.0 - b.x); v[0] = id + 1; v[1] = id + ivec2(1, 0); v[2] = id + ivec2(0, 1); }
+	w = pow(w, vec3(3.0)); w /= w.x + w.y + w.z;
+	vec2 g = vec2(0.0);
+	for (int k = 0; k < 3; k++) {
+		vec2 c = HEX * (mat2(1.0, 0.0, 0.5, 0.8660254) * vec2(v[k]));  // patch centre, base texels
+		vec2 d = orient_at(c).xy;
+		float ang = cls == 0 ? 0.5 * atan(d.y, d.x) : 2.0 * PI * hash(v[k], 3);
+		mat2 inv = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));  // rotate by -ang
+		vec2 off = vec2(hash(v[k], 1), hash(v[k], 2)) * float(EX);
+		g += w[k] * ex_fetch(cls, inv * ((x - c) * float(SUPER)) + off);
+	}
+	return g / length(w);
+}
+
+float ungauss(int cls, float g, int ch) {  // Gaussian -> the exemplar's own histogram
+	float u = phi(g) * 255.0;
+	int i = min(int(u), 254);
+	return mix(lut[cls * 256 + i][ch], lut[cls * 256 + i + 1][ch], u - float(i));
+}
+
+int gside() { return (pc.region + 2 * pc.pad) * SUPER; }
+
+vec2 gs_at(vec2 x) {  // bilinear read of the SUPER grid, x in base texels
+	int side = gside();
+	vec2 q = clamp((x - vec2(pc.origin - pc.pad)) * float(SUPER) - 0.5, vec2(0.0), vec2(side) - 1.001);
+	ivec2 i = ivec2(q);
+	vec2 f = q - vec2(i);
+	int o = i.y * side + i.x;
+	return mix(mix(gs[o], gs[o + 1], f.x), mix(gs[o + side], gs[o + side + 1], f.x), f.y);
+}
+
+// ---- bark: a few open fissures, each one its own, and plates of cork between them ----
+// One population of fissures: at most one per cell of a loose grid, so they keep apart. Lengths in base
+// texels, depth in mm. Returns the depth below the plate.
+float fissures(vec2 x, float cell, int seed, float share, vec2 half_length, vec2 half_width, vec2 depth) {
+	float deepest = 0.0;
+	ivec2 id = ivec2(floor(x / cell));
+	vec2 here = orient_at(x).xy;
+	for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+		ivec2 v = id + ivec2(i, j);
+		if (hash(v, seed) > share) continue;
+		vec2 c = cell * (vec2(v) + 0.1 + 0.8 * vec2(hash(v, seed + 1), hash(v, seed + 2)));
+		vec2 d = x - c;
+		float reach = min(mix(half_length.x, half_length.y, pow(hash(v, seed + 3), 1.7)), 2.0 * cell);
+		if (dot(d, d) > reach * reach) continue;
+		// Direction halfway between here and the middle of the fissure: it bends with the grain.
+		vec2 o0 = orient_at(c).xy, o1 = o0 + here;
+		float a0 = 0.5 * atan(o0.y, o0.x), a1 = 0.5 * atan(o1.y, o1.x);
+		vec2 t = vec2(cos(a1), sin(a1));
+		if (dot(t, vec2(cos(a0), sin(a0))) < 0.0) t = -t;
+		float u = dot(d, t), q = u / reach;
+		if (abs(q) >= 1.0) continue;
+		float key = hash(v, seed + 4) * 97.0;
+		float side = dot(d, vec2(-t.y, t.x)) + 1.2 * vnoise(vec2(u * 0.13, key), seed + 5)
+				+ 0.22 * vnoise(vec2(u * 0.6, key), seed + 6) + 0.30 * vnoise(x * 1.5, seed + 12) + 0.12 * vnoise(x * 4.1, seed + 13);
+		float ends = pow(1.0 - q * q, 0.7);
+		float size = pow(hash(v, seed + 7), 0.7);
+		float w = mix(half_width.x, half_width.y, size * size) * ends * (1.0 + 0.55 * vnoise(vec2(u * 0.3, key), seed + 8));
+		w *= side > 0.0 ? 1.0 + 0.5 * vnoise(vec2(u * 0.45, key), seed + 9) : 1.0;  // the walls differ
+		// The plate bends down gently and gets steep only at the bottom: a gradient of light, not a line.
+		float across = min(sqrt(side * side + 0.006) / max(w, 0.02), 1.0);
+		float wall = (1.0 - across) * (1.0 - across);
+		// Wide ones are deep, narrow ones shallow; bridges of cork close them here and there.
+		float deep = mix(depth.x, depth.y, size * size) * mix(0.7, 1.3, hash(v, seed + 10)) * ends
+				* smoothstep(-0.85, -0.1, vnoise(vec2(u * 0.28, key), seed + 11));
+		deepest = max(deepest, deep * wall);
+	}
+	return deepest;
+}
+
+// Cork comes off in scales: loose cells longer along the grain, each with its own height and tilt, the
+// edge of the higher one lying over the lower one.
+float scales(vec2 x, float cell, int seed) {
+	x += 0.45 * vec2(vnoise(x * 0.7, seed + 5), vnoise(x * 0.7, seed + 6)) + 0.14 * vec2(vnoise(x * 2.3, seed + 7), vnoise(x * 2.3, seed + 8));
+	ivec2 id = ivec2(floor(x / cell));
+	float near = 1e9, second = 1e9, top = 0.0, under = 0.0;
+	for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) {
+		ivec2 v = id + ivec2(i, j);
+		vec2 c = cell * (vec2(v) + vec2(hash(v, seed), hash(v, seed + 1)));
+		vec2 d = x - c;
+		vec2 o = orient_at(c).xy;
+		float a = 0.5 * atan(o.y, o.x);
+		vec2 t = vec2(cos(a), sin(a));
+		vec2 l = vec2(dot(d, t), dot(d, vec2(-t.y, t.x))) / cell;
+		float r = length(l * vec2(0.62, 1.25));
+		float h = hash(v, seed + 2) + dot(d / cell, vec2(hash(v, seed + 3), hash(v, seed + 4)) - 0.5) * 0.9;
+		if (r < near) { second = near; under = top; near = r; top = h; }
+		else if (r < second) { second = r; under = h; }
+	}
+	return mix(0.5 * (top + under), top, smoothstep(0.0, 0.16, second - near));
+}
+
+vec2 bark(vec2 x, vec2 grain) {
+	float open = fissures(x, 11.0, 41, 0.8, vec2(7.0, 22.0), vec2(0.9, 2.6), vec2(0.35, 1.35));
+	float thin = fissures(x, 8.0, 61, 0.5, vec2(2.0, 6.0), vec2(0.5, 1.0), vec2(0.10, 0.28));
+	float worn = smoothstep(-0.5, 0.6, vnoise(x * 0.09, 85));  // some plates are smoother
+	float h = -max(open, thin) + 0.52 * mix(0.35, 1.0, worn) * scales(x, 4.4, 90)
+			+ 0.10 * scales(x, 1.5, 100)
+			+ 0.6 * mix(0.5, 1.0, worn) * ungauss(1, grain.x, 0) + 0.035 * grain.y;
+	return vec2(h, 0.8 * ungauss(1, grain.y, 1));
+}
+
+// ---- woven cloth: plain weave with per-thread variation, analytic and aperiodic ----
+float weave(vec2 mm, out float tone) {
+	const float PITCH = 1.8;  // mm, homespun wool
+	vec2 q = mm / PITCH;
+	q += 0.45 * vec2(vnoise(q * 0.11, 21), vnoise(q * 0.11, 22)) + 0.14 * vec2(vnoise(q * 0.5, 27), vnoise(q * 0.5, 28));  // threads wander
+	ivec2 c = ivec2(floor(q));
+	vec2 f = fract(q) - 0.5;
+	float rx = hash(ivec2(c.x, 0), 23), ry = hash(ivec2(0, c.y), 24);  // one value per thread
+	float wx = 0.46 + 0.16 * rx + 0.11 * vnoise(vec2(q.y * 0.35, float(c.x)), 25);
+	float wy = 0.46 + 0.16 * ry + 0.11 * vnoise(vec2(q.x * 0.35, float(c.y)), 26);
+	float px = sqrt(max(1.0 - (f.x * f.x) / (wx * wx * 0.82), 0.0));  // round cross section
+	float py = sqrt(max(1.0 - (f.y * f.y) / (wy * wy * 0.82), 0.0));
+	float over = ((c.x + c.y) & 1) == 0 ? 1.0 : -1.0;  // warp over weft or under
+	float warp = px * (0.62 + 0.38 * over * cos(PI * f.y));
+	float weft = py * (0.62 - 0.38 * over * cos(PI * f.x));
+	float top = max(warp, weft);
+	float twist = warp > weft ? sin(2.0 * PI * (f.y * 2.2 + f.x * 1.3)) : sin(2.0 * PI * (f.x * 2.2 - f.y * 1.3));
+	float thread_tone = warp > weft ? rx - 0.5 : ry - 0.5;
+	tone = 0.75 * thread_tone + 0.45 * (top - 0.6) + 0.07 * twist;
+	return 0.75 * ((0.50 + 0.14 * (warp > weft ? rx : ry)) * top + 0.035 * twist * top);
+}
+
+// Height at a SUPER grid texel, mm.
+float height_at(ivec2 p) {
+	int side = gside();
+	p = clamp(p, ivec2(0), ivec2(side - 1));
+	return rl[p.y * side + p.x].x;
+}
+
+// Detail at a SUPER texel (absolute): normal slope, tone, openness (1 = flat, 0 = bottom of a hole).
+void detail(ivec2 p, out vec2 slope, out float tone, out float cav) {
+	p -= (pc.origin - pc.pad) * SUPER;
+	float mm = pc.base_mm / float(SUPER);
+	float h = height_at(p);
+	vec2 grad = vec2(height_at(p + ivec2(1, 0)) - height_at(p - ivec2(1, 0)),
+			height_at(p + ivec2(0, 1)) - height_at(p - ivec2(0, 1))) / (2.0 * mm);
+	slope = vec2(-grad.x, grad.y);  // image v points down, normal map green points up
+	const ivec2 DIR[8] = ivec2[](ivec2(1, 0), ivec2(1, 1), ivec2(0, 1), ivec2(-1, 1),
+			ivec2(-1, 0), ivec2(-1, -1), ivec2(0, -1), ivec2(1, -1));
+	const int STEP[4] = int[](1, 3, 6, 11);
+	float closed = 0.0;
+	for (int k = 0; k < 8; k++) {  // horizon occlusion from the height itself
+		float rise = 0.0;
+		float unit = mm * ((k & 1) == 1 ? 1.41421 : 1.0);
+		for (int m = 0; m < 4; m++)
+			rise = max(rise, (height_at(p + DIR[k] * STEP[m]) - h) / (unit * float(STEP[m])));
+		closed += rise / sqrt(1.0 + rise * rise);
+	}
+	cav = 1.0 - closed / 8.0;
+	tone = rl[p.y * gside() + p.x].y;
+}
+
+void main() {
+	ivec2 g = ivec2(gl_GlobalInvocationID.xy);
+	int side = pc.region * pc.s;
+
+	if (pc.pass_id == 0) {  // orientation field
+		int oside = pc.region + 2 * ORIENT_PAD;
+		if (any(greaterThanEqual(g, ivec2(oside)))) return;
+		orient[g.y * oside + g.x] = vec4(structure_dir(pc.origin + g - ORIENT_PAD), 0.0);
+
+	} else if (pc.pass_id == 7) {  // material field on the SUPER grid
+		if (any(greaterThanEqual(g, ivec2(gside())))) return;
+		vec2 x = vec2(pc.origin - pc.pad) + (vec2(g) + 0.5) / float(SUPER);
+		vec2 v = blend_gauss(1, pc.material == 0 ? x + 71.3 : x);
+		if (pc.material == 2) {
+			vec2 q = x - 0.5;
+			ivec2 i = ivec2(floor(q));
+			vec2 f = q - vec2(i);
+			float cloth = mix(mix(texelFetch(base_surface, base_clamp(i), 0).g, texelFetch(base_surface, base_clamp(i + ivec2(1, 0)), 0).g, f.x),
+					mix(texelFetch(base_surface, base_clamp(i + ivec2(0, 1)), 0).g, texelFetch(base_surface, base_clamp(i + 1), 0).g, f.x), f.y);
+			float t;
+			float h = weave(x * pc.base_mm, t);
+			v = vec2(h * cloth + ungauss(1, v.x, 0) * mix(0.35, 0.10, cloth), t * cloth + v.y * 0.03);
+		}
+		gs[g.y * gside() + g.x] = v;
+
+	} else if (pc.pass_id == 8) {  // height in mm and tone
+		if (any(greaterThanEqual(g, ivec2(gside())))) return;
+		int o = g.y * gside() + g.x;
+		vec2 x = vec2(pc.origin - pc.pad) + (vec2(g) + 0.5) / float(SUPER);
+		float busy = smoothstep(0.0, pc.material == 0 ? 0.05 : 0.03, orient_at(x).z);  // calm paint, calm relief
+		if (pc.material == 2) rl[o] = gs[o];
+		else if (pc.material == 1) {  // the same example at two sizes, worn unevenly, so pores and chips vary
+			vec2 big = blend_gauss(1, x * 0.41 + 137.7);
+			float worn = smoothstep(-0.5, 0.7, vnoise(x * 0.07, 31) + 0.6 * vnoise(x * 0.19, 32));
+			rl[o] = (vec2(ungauss(1, gs[o].x, 0), ungauss(1, gs[o].y, 1)) * mix(0.45, 1.1, worn)
+					+ vec2(0.035 * gs[o].y, 0.0)  // grit: the finest paint grain read as height
+					+ vec2(1.7 * ungauss(1, big.x, 0), 0.8 * ungauss(1, big.y, 1))) * mix(0.6, 1.1, busy);
+		}
+		else {
+			rl[o] = bark(x, gs[o]) * mix(0.8, 1.05, busy);
+		}
+
+	} else if (pc.pass_id == 1) {  // synthesis at SUPER, box averaged to this level
+		if (any(greaterThanEqual(g, ivec2(side)))) return;
+		int n = SUPER / pc.s;
+		vec4 a = vec4(0.0), b = vec4(0.0);
+		for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+			vec2 x = vec2(pc.origin) + (vec2(g) + (vec2(i, j) + 0.5) / float(n)) / float(pc.s);
+			vec2 sl; vec4 u = base_sharp(x, sl);
+			float cav = 1.0;
+			if (pc.amount > 0.0) {
+				float tone; vec2 ds;
+				detail((pc.origin * pc.s + g) * n + ivec2(i, j), ds, tone, cav);
+				// Bark keeps its paint in the fissures: their depth must come from the light, not from ink.
+				u.rgb *= exp(pc.amount * (tone + (pc.material == 0 ? 0.2 : 0.9) * (cav - 0.85)));
+				u.a += pc.amount * 0.35 * (0.85 - cav);
+				sl += pc.amount * ds;
+			}
+			a += u; b += vec4(sl, cav, dot(sl, sl));
+		}
+		int o = (g.y * side + g.x) * 2;
+		fine[o] = a / float(n * n);
+		b /= float(n * n);
+		fine[o + 1] = vec4(b.xyz, max(b.w - dot(b.xy, b.xy), 0.0));  // w = slope variance inside the texel
+
+	} else if (pc.pass_id == 2) {  // residual = base - block mean
+		if (any(greaterThanEqual(g, ivec2(pc.region)))) return;
+		vec4 a = vec4(0.0), b = vec4(0.0);
+		for (int j = 0; j < pc.s; j++) for (int i = 0; i < pc.s; i++) {
+			int o = ((g.y * pc.s + j) * side + g.x * pc.s + i) * 2;
+			a += fine[o]; b += fine[o + 1];
+		}
+		float inv = 1.0 / float(pc.s * pc.s);
+		vec4 ta; vec2 ts;
+		base_texel(pc.origin + g, ta, ts);
+		int o = (g.y * pc.region + g.x) * 2;
+		res[o] = ta - a * inv;
+		res[o + 1] = vec4(float(pc.lock_relief) * (ts - b.xy * inv), 0.0, 0.0);
+		ca[o] = res[o]; ca[o + 1] = res[o + 1];
+
+	} else if (pc.pass_id == 3) {  // Jacobi: c += r - K c, K = block mean of the Catmull-Rom spline
+		if (any(greaterThanEqual(g, ivec2(pc.region)))) return;
+		float k1[5] = float[](0.0, 0.0, 0.0, 0.0, 0.0);
+		for (int m = 0; m < SUPER; m++) {
+			float t = (float(m) + 0.5) / float(SUPER) - 0.5;
+			vec4 w = catmull_w(fract(t));
+			int first = int(floor(t)) - 1;
+			for (int k = 0; k < 4; k++) k1[first + k + 2] += w[k] / float(SUPER);
+		}
+		vec4 a = vec4(0.0), b = vec4(0.0);
+		for (int j = 0; j < 5; j++) for (int i = 0; i < 5; i++) {
+			ivec2 q = clamp(g + ivec2(i - 2, j - 2), ivec2(0), ivec2(pc.region - 1));
+			int o = (q.y * pc.region + q.x) * 2;
+			float w = k1[i] * k1[j];
+			a += w * (pc.flip == 0 ? ca[o] : cb[o]);
+			b += w * (pc.flip == 0 ? ca[o + 1] : cb[o + 1]);
+		}
+		int o = (g.y * pc.region + g.x) * 2;
+		if (pc.flip == 0) { cb[o] = ca[o] + res[o] - a; cb[o + 1] = ca[o + 1] + res[o + 1] - b; }
+		else { ca[o] = cb[o] + res[o] - a; ca[o + 1] = cb[o + 1] + res[o + 1] - b; }
+
+	} else if (pc.pass_id == 4) {  // add the smooth correction (averaged over the supersamples)
+		if (any(greaterThanEqual(g, ivec2(side)))) return;
+		int n = SUPER / pc.s;
+		vec4 a = vec4(0.0), b = vec4(0.0);
+		for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+			vec2 q = (vec2(g) + (vec2(i, j) + 0.5) / float(n)) / float(pc.s) - 0.5;
+			ivec2 c = ivec2(floor(q));
+			vec4 wx = catmull_w(fract(q.x)), wy = catmull_w(fract(q.y));
+			for (int m = 0; m < 4; m++) for (int k = 0; k < 4; k++) {
+				ivec2 p = clamp(c + ivec2(k - 1, m - 1), ivec2(0), ivec2(pc.region - 1));
+				int o = (p.y * pc.region + p.x) * 2;
+				float w = wx[k] * wy[m];
+				a += w * ca[o]; b += w * ca[o + 1];  // even number of iterations: result in ca
+			}
+		}
+		int o = (g.y * side + g.x) * 2;
+		fine[o] = clamp(fine[o] + a / float(n * n), 0.0, 1.0);
+		fine[o + 1] += vec4(b.xy / float(n * n), 0.0, 0.0);
+
+	} else if (pc.pass_id == 5) {  // exact block mean, spreading the rest where there is headroom
+		if (any(greaterThanEqual(g, ivec2(pc.region)))) return;
+		ivec2 first = g * pc.s;
+		float inv = 1.0 / float(pc.s * pc.s);
+		vec4 ta; vec2 ts;
+		base_texel(pc.origin + g, ta, ts);
+		vec4 a = vec4(0.0), b = vec4(0.0);
+		for (int j = 0; j < pc.s; j++) for (int i = 0; i < pc.s; i++) {
+			int o = ((first.y + j) * side + first.x + i) * 2;
+			a += fine[o] * inv; b += fine[o + 1] * inv;
+		}
+		vec4 need = ta - a;
+		vec4 room = mix(a, 1.0 - a, step(0.0, need));  // mean headroom toward the needed bound
+		vec4 k = clamp(need / max(room, vec4(1e-5)), -1.0, 1.0);
+		for (int j = 0; j < pc.s; j++) for (int i = 0; i < pc.s; i++) {
+			int o = ((first.y + j) * side + first.x + i) * 2;
+			vec4 v = fine[o];
+			fine[o] = v + k * mix(v, 1.0 - v, step(0.0, need));
+			fine[o + 1].xy += float(pc.lock_relief) * (ts - b.xy);
+			fine[o + 1].z = min(fine[o + 1].z * OPEN_MEAN / max(b.z, 0.05), 1.0);
+		}
+
+	} else {  // write the page
+		if (any(greaterThanEqual(g, ivec2(pc.payload)))) return;
+		ivec2 f = clamp(pc.out_origin + g - pc.origin * pc.s, ivec2(0), ivec2(side - 1));
+		vec4 a = fine[(f.y * side + f.x) * 2];
+		vec4 b = fine[(f.y * side + f.x) * 2 + 1];
+		vec3 srgb = mix(a.rgb * 12.92, 1.055 * pow(a.rgb, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, a.rgb));
+		vec3 n = normalize(vec3(b.xy, 1.0));
+		imageStore(out_albedo, g, vec4(srgb, 1.0));
+		imageStore(out_normal, g, vec4(n.xy * 0.5 + 0.5, 0.0, 1.0));
+		// The slopes this level cannot show become roughness (LEAN): alpha^2 + var x + var y, alpha = r^2.
+		float rough = pow(min(pow(a.a, 4.0) + b.w, 1.0), 0.25);
+		imageStore(out_surface, g, vec4(rough, b.z, 0.0, 1.0));
+	}
+}

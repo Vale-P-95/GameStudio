@@ -1,0 +1,252 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Test source: a stone wall computed one tile at a time, its smaller levels, and a small BC7/BC5 encoder.
+// Compiled at run time with MODE = 0 (stone), 1 (half size), 2 (encode).
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+// Per texel: rg = half2x16(linear red, green), then (blue, roughness), then (normal x, y).
+layout(set = 0, binding = 0, std430) restrict buffer Source { uint texels[]; } source;
+layout(set = 0, binding = 1, std430) restrict buffer Target { uint words[]; } target;
+
+layout(push_constant, std430) uniform Params {
+	ivec2 origin; // Texel of the first corner in the level.
+	int size; // Side of the whole texture.
+	int side; // Side of the tile in work.
+	ivec2 quadrant; // MODE 1: where the half-size tile goes.
+	int target_side;
+	int seed;
+} params;
+
+#if MODE == 0
+uint hash(uvec2 v, uint seed) {
+	v = v * 1664525u + 1013904223u + seed;
+	v.x += v.y * 1664525u;
+	v.y += v.x * 1664525u;
+	v ^= v >> 16u;
+	v.x += v.y * 1664525u;
+	return v.x ^ (v.x >> 16u);
+}
+
+float random(ivec2 cell, int period, uint seed) {
+	return float(hash(uvec2((cell % period + period) % period), seed) & 0xFFFFFFu) / 16777215.0;
+}
+
+float noise(vec2 p, int period, uint seed) {
+	ivec2 cell = ivec2(floor(p));
+	vec2 f = p - vec2(cell);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(
+		mix(random(cell, period, seed), random(cell + ivec2(1, 0), period, seed), f.x),
+		mix(random(cell + ivec2(0, 1), period, seed), random(cell + ivec2(1, 1), period, seed), f.x), f.y);
+}
+
+float fbm(vec2 uv, int period, int octaves, uint seed) {
+	float sum = 0.0;
+	float weight = 0.5;
+	for (int i = 0; i < octaves; i++) {
+		sum += weight * noise(uv * float(period), period, seed + uint(i));
+		period *= 2;
+		weight *= 0.55;
+	}
+	return sum;
+}
+
+// Returns height in x, joint (0) to stone (1) in y, stone number in z.
+vec3 stone(ivec2 texel) {
+	vec2 uv = (vec2(texel) + 0.5) / float(params.size);
+	uint seed = uint(params.seed) * 977u;
+	int rows = 32;
+	int top = findMSB(params.size);
+	vec2 bend = vec2(noise(uv * 64.0, 64, seed + 50u), noise(uv * 64.0, 64, seed + 51u)) - 0.5;
+	vec2 p = uv * vec2(16.0, 32.0) + bend * vec2(0.09, 0.14);
+	int row = int(floor(p.y));
+	p.x += 0.5 * float(row & 1) + 0.3 * random(ivec2(7, row), rows, seed);
+	ivec2 cell = ivec2(int(floor(p.x)) & 15, row & 31);
+	vec2 inside = fract(p);
+	vec2 edge = min(inside, 1.0 - inside) * vec2(2.0, 1.0);
+	float body = smoothstep(0.02, 0.12, min(edge.x, edge.y));
+	float relief = fbm(uv, 64, top - 7, seed + 9u);
+	float crack = abs(fbm(uv, 32, 6, seed + 31u) - 0.5);
+	crack = smoothstep(0.0, 0.012, crack);
+	float grain = random(texel, params.size, seed + 77u);
+	float height = body * (0.5 + 0.9 * relief) * mix(0.75, 1.0, crack) + 0.012 * grain;
+	return vec3(height, body * mix(0.55, 1.0, crack), random(cell, 64, seed + 3u));
+}
+
+void main() {
+	ivec2 texel = params.origin + ivec2(gl_GlobalInvocationID.xy);
+	vec3 here = stone(texel);
+	float right = stone(texel + ivec2(1, 0)).x;
+	float below = stone(texel + ivec2(0, 1)).x;
+	float steep = float(params.size) / 420.0;
+	vec3 normal = normalize(vec3((here.x - right) * steep, (below - here.x) * steep, 1.0));
+	vec3 rock = mix(vec3(0.20, 0.17, 0.14), vec3(0.42, 0.37, 0.30), here.z);
+	rock = mix(rock, vec3(0.30, 0.33, 0.36), 0.5 * fract(here.z * 7.0));
+	vec3 color = mix(vec3(0.09, 0.075, 0.06), rock, here.y) * (0.35 + 1.1 * here.x);
+	uint at = (gl_GlobalInvocationID.y * uint(params.side) + gl_GlobalInvocationID.x) * 3u;
+	target.words[at] = packHalf2x16(color.rg);
+	target.words[at + 1u] = packHalf2x16(vec2(color.b, clamp(0.95 - 0.35 * here.x, 0.0, 1.0)));
+	target.words[at + 2u] = packHalf2x16(normal.xy);
+}
+#endif
+
+#if MODE == 1
+void main() {
+	ivec2 to = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(to, ivec2(params.side / 2)))) {
+		return;
+	}
+	vec2 sum[3] = vec2[3](vec2(0.0), vec2(0.0), vec2(0.0));
+	for (int corner = 0; corner < 4; corner++) {
+		ivec2 from = to * 2 + ivec2(corner & 1, corner >> 1);
+		for (int word = 0; word < 3; word++) {
+			sum[word] += unpackHalf2x16(source.texels[(from.y * params.side + from.x) * 3 + word]) * 0.25;
+		}
+	}
+	ivec2 place = params.quadrant * (params.side / 2) + to;
+	for (int word = 0; word < 3; word++) {
+		target.words[(place.y * params.target_side + place.x) * 3 + word] = packHalf2x16(sum[word]);
+	}
+}
+#endif
+
+#if MODE == 2
+uvec4 block;
+int cursor;
+
+void put(uint value, int bits) {
+	int word = cursor >> 5;
+	int shift = cursor & 31;
+	block[word] |= value << shift;
+	if (shift + bits > 32) {
+		block[word + 1] |= value >> (32 - shift);
+	}
+	cursor += bits;
+}
+
+vec3 to_srgb(vec3 c) {
+	return mix(c * 12.92, 1.055 * pow(max(c, vec3(1e-6)), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+
+// 7 bits per channel plus one shared low bit.
+uvec4 quantize(vec4 end, out uint low) {
+	float best = 1e9;
+	uvec4 result;
+	for (uint bit = 0u; bit < 2u; bit++) {
+		uvec4 q = uvec4(clamp(round((end - float(bit)) * 0.5), 0.0, 127.0));
+		vec4 error = vec4(q * 2u + bit) - end;
+		if (dot(error, error) < best) {
+			best = dot(error, error);
+			result = q;
+			low = bit;
+		}
+	}
+	return result;
+}
+
+// BC7 mode 6: one pair of RGBA ends, 16 steps.
+uvec4 encode_color(vec4 c[16]) {
+	vec4 mean = vec4(0.0);
+	for (int i = 0; i < 16; i++) {
+		mean += c[i] / 16.0;
+	}
+	mat4 spread = mat4(0.0);
+	for (int i = 0; i < 16; i++) {
+		spread += outerProduct(c[i] - mean, c[i] - mean);
+	}
+	vec4 axis = vec4(0.5, 0.6, 0.5, -0.2);
+	for (int i = 0; i < 6; i++) {
+		vec4 next = spread * axis;
+		axis = next / max(length(next), 1e-5);
+	}
+	float low = 1e9;
+	float high = -1e9;
+	for (int i = 0; i < 16; i++) {
+		float t = dot(c[i] - mean, axis);
+		low = min(low, t);
+		high = max(high, t);
+	}
+	uint bit_a;
+	uint bit_b;
+	uvec4 a = quantize(clamp(mean + axis * low, 0.0, 255.0), bit_a);
+	uvec4 b = quantize(clamp(mean + axis * high, 0.0, 255.0), bit_b);
+	vec4 from = vec4(a * 2u + bit_a);
+	vec4 line = vec4(b * 2u + bit_b) - from;
+	uint steps[16];
+	for (int i = 0; i < 16; i++) {
+		steps[i] = uint(clamp(round(dot(c[i] - from, line) / max(dot(line, line), 1e-5) * 15.0), 0.0, 15.0));
+	}
+	if (steps[0] > 7u) {
+		uvec4 swap = a;
+		a = b;
+		b = swap;
+		uint swap_bit = bit_a;
+		bit_a = bit_b;
+		bit_b = swap_bit;
+		for (int i = 0; i < 16; i++) {
+			steps[i] = 15u - steps[i];
+		}
+	}
+	block = uvec4(0u);
+	cursor = 0;
+	put(64u, 7);
+	for (int channel = 0; channel < 4; channel++) {
+		put(a[channel], 7);
+		put(b[channel], 7);
+	}
+	put(bit_a, 1);
+	put(bit_b, 1);
+	for (int i = 0; i < 16; i++) {
+		put(steps[i], i == 0 ? 3 : 4);
+	}
+	return block;
+}
+
+void encode_channel(float v[16]) {
+	float low = 255.0;
+	float high = 0.0;
+	for (int i = 0; i < 16; i++) {
+		low = min(low, v[i]);
+		high = max(high, v[i]);
+	}
+	uint a = uint(round(high));
+	uint b = uint(round(low));
+	put(a, 8);
+	put(b, 8);
+	for (int i = 0; i < 16; i++) {
+		uint k = a == b ? 0u : uint(clamp(round((float(a) - v[i]) / float(a - b) * 7.0), 0.0, 7.0));
+		put(k == 0u ? 0u : (k == 7u ? 1u : k + 1u), 3);
+	}
+}
+
+void main() {
+	ivec2 cell = ivec2(gl_GlobalInvocationID.xy);
+	int blocks = params.side / 4;
+	if (any(greaterThanEqual(cell, ivec2(blocks)))) {
+		return;
+	}
+	vec4 color[16];
+	float x[16];
+	float y[16];
+	for (int i = 0; i < 16; i++) {
+		ivec2 texel = cell * 4 + ivec2(i & 3, i >> 2);
+		int at = (texel.y * params.side + texel.x) * 3;
+		vec2 rg = unpackHalf2x16(source.texels[at]);
+		vec2 ba = unpackHalf2x16(source.texels[at + 1]);
+		vec2 normal = unpackHalf2x16(source.texels[at + 2]) * 0.5 + 0.5;
+		color[i] = vec4(to_srgb(clamp(vec3(rg, ba.x), 0.0, 1.0)), ba.y) * 255.0;
+		x[i] = normal.x * 255.0;
+		y[i] = normal.y * 255.0;
+	}
+	uvec4 first = encode_color(color);
+	block = uvec4(0u);
+	cursor = 0;
+	encode_channel(x);
+	encode_channel(y);
+	int at = (cell.y * blocks + cell.x) * 4;
+	int half_way = blocks * blocks * 4;
+	for (int i = 0; i < 4; i++) {
+		target.words[at + i] = first[i];
+		target.words[half_way + at + i] = block[i];
+	}
+}
+#endif

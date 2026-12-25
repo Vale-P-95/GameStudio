@@ -1,0 +1,9 @@
+; PROTOTYPE - NOT FOR PRODUCTION
+config_version=5
+
+[application]
+config/name="oltre-4k"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[rendering]
+renderer/rendering_method="forward_plus"

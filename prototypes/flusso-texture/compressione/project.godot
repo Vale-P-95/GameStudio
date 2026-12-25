@@ -1,0 +1,17 @@
+; PROTOTYPE - NOT FOR PRODUCTION
+config_version=5
+
+[application]
+
+config/name="flusso-texture-compressione"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[audio]
+
+driver/driver="Dummy"
+
+[rendering]
+
+textures/vram_compression/import_s3tc_bptc=true
+textures/vram_compression/compress_with_gpu=true
+textures/vram_compression/cache_gpu_compressor=true

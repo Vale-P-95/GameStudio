@@ -1,0 +1,238 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+#version 450
+// BC7 (modes 6 and 1) and BC5 encoder. One invocation = one 4x4 block -> one rgba32ui texel.
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(set = 0, binding = 0, rgba8) uniform restrict readonly image2D src;
+layout(set = 0, binding = 1, rgba32ui) uniform restrict writeonly uimage2D dst;
+layout(push_constant) uniform Push { int format; int use_mode1; int pad0; int pad1; } pc;  // 0 BC7, 1 BC5
+
+const int W4[16] = int[](0, 4, 9, 13, 17, 21, 26, 30, 34, 38, 43, 47, 51, 55, 60, 64);
+const int W3[8] = int[](0, 9, 18, 27, 37, 46, 55, 64);
+const uint PART[64] = uint[](
+	0xccccu, 0x8888u, 0xeeeeu, 0xecc8u, 0xc880u, 0xfeecu, 0xfec8u, 0xec80u, 0xc800u, 0xffecu, 0xfe80u, 0xe800u, 0xffe8u, 0xff00u, 0xfff0u, 0xf000u,
+	0xf710u, 0x008eu, 0x7100u, 0x08ceu, 0x008cu, 0x7310u, 0x3100u, 0x8cceu, 0x088cu, 0x3110u, 0x6666u, 0x366cu, 0x17e8u, 0x0ff0u, 0x718eu, 0x399cu,
+	0xaaaau, 0xf0f0u, 0x5a5au, 0x33ccu, 0x3c3cu, 0x55aau, 0x9696u, 0xa55au, 0x73ceu, 0x13c8u, 0x324cu, 0x3bdcu, 0x6996u, 0xc33cu, 0x9966u, 0x0660u,
+	0x0272u, 0x04e4u, 0x4e40u, 0x2720u, 0xc936u, 0x936cu, 0x39c6u, 0x639cu, 0x9336u, 0x9cc6u, 0x817eu, 0xe718u, 0xccf0u, 0x0fccu, 0x7744u, 0xee22u);
+const int ANCHOR[64] = int[](
+	15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+	15, 2, 8, 2, 2, 8, 8, 15, 2, 8, 2, 2, 8, 8, 2, 2,
+	15, 15, 6, 8, 2, 8, 15, 15, 2, 8, 2, 2, 2, 15, 15, 6,
+	6, 2, 6, 8, 15, 15, 2, 2, 15, 15, 15, 15, 15, 2, 2, 15);
+
+vec4 px[16];  // 0..255
+uvec4 bits; int pos;
+void put(uint v, int n) {
+	int w = pos >> 5, o = pos & 31;
+	bits[w] |= v << o;
+	if (o + n > 32) bits[w + 1] |= v >> (32 - o);
+	pos += n;
+}
+
+// Principal axis of the texels in mask (power iteration). Returns residual variance off the line.
+float axis_of(uint mask, out vec4 mean, out vec4 axis) {
+	mean = vec4(0.0);
+	float n = 0.0;
+	for (int i = 0; i < 16; i++) if ((mask >> i & 1u) != 0u) { mean += px[i]; n += 1.0; }
+	mean /= n;
+	mat4 c = mat4(0.0);
+	vec4 lo = vec4(255.0), hi = vec4(0.0);
+	for (int i = 0; i < 16; i++) if ((mask >> i & 1u) != 0u) {
+		vec4 d = px[i] - mean;
+		c += outerProduct(d, d);
+		lo = min(lo, px[i]); hi = max(hi, px[i]);
+	}
+	axis = hi - lo + 1e-3;
+	for (int k = 0; k < 6; k++) { axis = c * axis; axis /= length(axis) + 1e-9; }
+	float tr = c[0][0] + c[1][1] + c[2][2] + c[3][3];
+	return tr - dot(axis, c * axis);
+}
+
+void line_ends(uint mask, vec4 mean, vec4 axis, out vec4 e0, out vec4 e1) {
+	float lo = 1e9, hi = -1e9;
+	for (int i = 0; i < 16; i++) if ((mask >> i & 1u) != 0u) {
+		float t = dot(px[i] - mean, axis);
+		lo = min(lo, t); hi = max(hi, t);
+	}
+	e0 = clamp(mean + axis * lo, 0.0, 255.0);
+	e1 = clamp(mean + axis * hi, 0.0, 255.0);
+}
+
+// Least squares endpoints for fixed indices.
+void refit(uint mask, int idx[16], bool three, inout vec4 e0, inout vec4 e1) {
+	float aa = 0.0, ab = 0.0, bb = 0.0;
+	vec4 ax = vec4(0.0), bx = vec4(0.0);
+	for (int i = 0; i < 16; i++) if ((mask >> i & 1u) != 0u) {
+		float b = float(three ? W3[idx[i]] : W4[idx[i]]) / 64.0, a = 1.0 - b;
+		aa += a * a; ab += a * b; bb += b * b;
+		ax += a * px[i]; bx += b * px[i];
+	}
+	float det = aa * bb - ab * ab;
+	if (abs(det) < 1e-5) return;
+	e0 = clamp((ax * bb - bx * ab) / det, 0.0, 255.0);
+	e1 = clamp((bx * aa - ax * ab) / det, 0.0, 255.0);
+}
+
+float indices(uint mask, vec4 a, vec4 b, bool three, inout int idx[16]) {
+	float total = 0.0;
+	int n = three ? 8 : 16;
+	vec4 pal[16];
+	for (int k = 0; k < n; k++) {
+		int w = three ? W3[k] : W4[k];
+		pal[k] = floor((a * float(64 - w) + b * float(w) + 32.0) / 64.0);
+	}
+	for (int i = 0; i < 16; i++) if ((mask >> i & 1u) != 0u) {
+		float best = 1e12;
+		for (int k = 0; k < n; k++) {
+			vec4 d = pal[k] - px[i];
+			float e = dot(d, d);
+			if (e < best) { best = e; idx[i] = k; }
+		}
+		total += best;
+	}
+	return total;
+}
+
+float mode6(out uvec4 block) {
+	vec4 mean, axis, e0, e1;
+	axis_of(0xffffu, mean, axis);
+	line_ends(0xffffu, mean, axis, e0, e1);
+	int idx[16], best_idx[16];
+	ivec4 q0 = ivec4(0), q1 = ivec4(0); ivec2 p = ivec2(0);
+	float best = 1e12;
+	for (int it = 0; it < 3; it++) {
+		for (int pb = 0; pb < 4; pb++) {
+			ivec2 pp = ivec2(pb & 1, pb >> 1);
+			ivec4 a = clamp(ivec4(round((e0 - float(pp.x)) / 2.0)), 0, 127);
+			ivec4 b = clamp(ivec4(round((e1 - float(pp.y)) / 2.0)), 0, 127);
+			float err = indices(0xffffu, vec4(a * 2 + pp.x), vec4(b * 2 + pp.y), false, idx);
+			if (err < best) { best = err; q0 = a; q1 = b; p = pp; best_idx = idx; }
+		}
+		refit(0xffffu, best_idx, false, e0, e1);
+	}
+	if (best_idx[0] >= 8) {
+		ivec4 t = q0; q0 = q1; q1 = t; p = p.yx;
+		for (int i = 0; i < 16; i++) best_idx[i] = 15 - best_idx[i];
+	}
+	bits = uvec4(0u); pos = 0;
+	put(64u, 7);
+	for (int c = 0; c < 4; c++) { put(uint(q0[c]), 7); put(uint(q1[c]), 7); }
+	put(uint(p.x), 1); put(uint(p.y), 1);
+	for (int i = 0; i < 16; i++) put(uint(best_idx[i]), i == 0 ? 3 : 4);
+	block = bits;
+	return best;
+}
+
+// Mode 1: two subsets, RGB 6 bits + one shared p bit per subset, 3 bit indices.
+float mode1(float to_beat, inout uvec4 block) {
+	int cand[3] = int[](0, 0, 0);
+	float score[3] = float[](1e30, 1e30, 1e30);
+	for (int k = 0; k < 64; k++) {
+		vec4 m, a;
+		float s = axis_of(PART[k], m, a) + axis_of(~PART[k] & 0xffffu, m, a);
+		for (int j = 0; j < 3; j++) if (s < score[j]) {
+			for (int l = 2; l > j; l--) { score[l] = score[l - 1]; cand[l] = cand[l - 1]; }
+			score[j] = s; cand[j] = k;
+			break;
+		}
+	}
+	float best = to_beat;
+	for (int j = 0; j < 3; j++) {
+		int part = cand[j];
+		ivec4 q[4]; int pbit[2]; int idx[16];
+		float total = 0.0;
+		for (int sub = 0; sub < 2; sub++) {
+			uint mask = sub == 0 ? (~PART[part] & 0xffffu) : PART[part];
+			vec4 mean, axis, e0, e1;
+			axis_of(mask, mean, axis);
+			line_ends(mask, mean, axis, e0, e1);
+			float sub_best = 1e12;
+			int tmp[16], keep[16];
+			for (int it = 0; it < 3; it++) {
+				for (int p = 0; p < 2; p++) {
+					ivec4 a = clamp(ivec4(round((e0 / 255.0 * 127.0 - float(p)) / 2.0)), 0, 63);
+					ivec4 b = clamp(ivec4(round((e1 / 255.0 * 127.0 - float(p)) / 2.0)), 0, 63);
+					ivec4 a7 = a * 2 + p, b7 = b * 2 + p;
+					vec4 a8 = vec4((a7 << 1) | (a7 >> 6)), b8 = vec4((b7 << 1) | (b7 >> 6));
+					a8.a = 255.0; b8.a = 255.0;
+					float err = indices(mask, a8, b8, true, tmp);
+					if (err < sub_best) { sub_best = err; q[sub * 2] = a; q[sub * 2 + 1] = b; pbit[sub] = p; keep = tmp; }
+				}
+				refit(mask, keep, true, e0, e1);
+			}
+			for (int i = 0; i < 16; i++) if ((mask >> i & 1u) != 0u) idx[i] = keep[i];
+			total += sub_best;
+		}
+		if (total >= best) continue;
+		best = total;
+		for (int sub = 0; sub < 2; sub++) {
+			int anchor = sub == 0 ? 0 : ANCHOR[part];
+			if (idx[anchor] < 4) continue;
+			ivec4 t = q[sub * 2]; q[sub * 2] = q[sub * 2 + 1]; q[sub * 2 + 1] = t;
+			uint mask = sub == 0 ? (~PART[part] & 0xffffu) : PART[part];
+			for (int i = 0; i < 16; i++) if ((mask >> i & 1u) != 0u) idx[i] = 7 - idx[i];
+		}
+		bits = uvec4(0u); pos = 0;
+		put(2u, 2); put(uint(part), 6);
+		for (int c = 0; c < 3; c++) for (int e = 0; e < 4; e++) put(uint(q[e][c]), 6);
+		put(uint(pbit[0]), 1); put(uint(pbit[1]), 1);
+		for (int i = 0; i < 16; i++) put(uint(idx[i]), (i == 0 || i == ANCHOR[part]) ? 2 : 3);
+		block = bits;
+	}
+	return best;
+}
+
+// One BC4 half (8 bytes) of channel c, 8 value mode.
+uvec2 bc4(int c) {
+	float lo = 255.0, hi = 0.0;
+	for (int i = 0; i < 16; i++) { lo = min(lo, px[i][c]); hi = max(hi, px[i][c]); }
+	float e0 = hi, e1 = lo, best = 1e12;
+	int b0 = int(hi), b1 = int(lo);
+	int bidx[16], idx[16];
+	for (int it = 0; it < 4; it++) {
+		int a = int(clamp(round(e0), 0.0, 255.0)), b = int(clamp(round(e1), 0.0, 255.0));
+		if (a == b) { if (a < 255) a++; else b--; }
+		if (a < b) { int t = a; a = b; b = t; }
+		float err = 0.0, aa = 0.0, ab = 0.0, bb = 0.0, ax = 0.0, bx = 0.0;
+		for (int i = 0; i < 16; i++) {
+			float d = 1e12; int pick = 0;
+			for (int k = 0; k < 8; k++) {
+				float w = k == 0 ? 0.0 : k == 1 ? 1.0 : float(k - 1) / 7.0;
+				float v = mix(float(a), float(b), w) - px[i][c];
+				if (v * v < d) { d = v * v; pick = k; }
+			}
+			idx[i] = pick; err += d;
+			float w = pick == 0 ? 0.0 : pick == 1 ? 1.0 : float(pick - 1) / 7.0;
+			aa += (1.0 - w) * (1.0 - w); ab += w * (1.0 - w); bb += w * w;
+			ax += (1.0 - w) * px[i][c]; bx += w * px[i][c];
+		}
+		if (err < best) { best = err; b0 = a; b1 = b; bidx = idx; }
+		float det = aa * bb - ab * ab;
+		if (abs(det) < 1e-5) break;
+		e0 = (ax * bb - bx * ab) / det;
+		e1 = (bx * aa - ax * ab) / det;
+	}
+	bits = uvec4(0u); pos = 0;
+	put(uint(b0), 8); put(uint(b1), 8);
+	for (int i = 0; i < 16; i++) put(uint(bidx[i]), 3);
+	return bits.xy;
+}
+
+void main() {
+	ivec2 g = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(g, imageSize(dst)))) return;
+	ivec2 size = imageSize(src);
+	for (int i = 0; i < 16; i++)
+		px[i] = round(imageLoad(src, min(g * 4 + ivec2(i & 3, i >> 2), size - 1)) * 255.0);
+	uvec4 block;
+	if (pc.format == 1) {
+		uvec2 r = bc4(0);
+		uvec2 gg = bc4(1);
+		block = uvec4(r, gg);
+	} else {
+		float err = mode6(block);
+		bool opaque = true;
+		for (int i = 0; i < 16; i++) opaque = opaque && px[i].a == 255.0;
+		if (pc.use_mode1 != 0 && opaque && err > 16.0) mode1(err, block);
+	}
+	imageStore(dst, g, block);
+}
