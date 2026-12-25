@@ -56,12 +56,14 @@ Tutti GPL o MIT: si possono usare per un gioco venduto. **Nessuno è stato prova
 
 | Addon | A cosa ci servirebbe | Parere |
 |---|---|---|
-| Flow (extensions.blender.org, gratis) | ondeggiamento di code, mantelli, stendardi, rampicanti, cotto in fotogrammi chiave | Da provare |
-| [Ucupaint](https://github.com/ucupumar/ucupaint) (GPL) | livelli di pittura per ritoccare le texture dipinte | Da provare, lavoro in parte a mano |
-| [HairMesh](https://github.com/riel-gab/hairmesh) (GPL, Blender 5.1+) | capelli stilizzati per Wren e i paesani | Da provare su un solo personaggio |
+| [Flow](https://github.com/festivities/Flow) (GPL, gratis) | ondeggiamento di code, mantelli, stendardi, rampicanti, cotto in fotogrammi chiave | Provato il 25/12: tenere |
+| [Ucupaint](https://github.com/ucupumar/ucupaint) (GPL) | livelli di pittura per ritoccare le texture dipinte | Provato il 25/12: solo per ritocchi a mano |
+| [HairMesh](https://github.com/riel-gab/hairmesh) (GPL, Blender 5.1+) | capelli stilizzati per Wren e i paesani | Provato il 25/12: non adottare ora |
 | [Tweenery](https://github.com/veymasriahrad1987/tweenery-anim), [Surface Weight Paint](https://github.com/yukinashiGG/blender-surface-weight-paint) | ritocco a mano di animazioni e pesi | No: lavoriamo da script |
 | [BVH-Motion-Retargeter](https://github.com/BacteriaJun/BVH-Motion-Retargeter) (MIT) | retargeting di mocap | No: abbiamo già i nostri script |
 | Kimodo Blender Bridge | animazioni da testo | No: chiede 8 GB di memoria video |
+
+Versioni, licenze, prove con prima e dopo e parere: [tools/blender-addons/README.md](../../../tools/blender-addons/README.md).
 
 ## Fonti
 
