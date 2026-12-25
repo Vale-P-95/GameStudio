@@ -302,7 +302,7 @@ def ng1_seals(R):
     ng1_jar(mb, -1.30, -.55, z, KGOLD, 1.1)
     ng1_box(mb, NG1_DARK, .14, .42, -.89, -.79, .05, .24); ng1_box(mb, KGOLD, .14, .42, -.895, -.89, .16, .185); ng1_box(mb, KGOLD, .26, .30, -.90, -.89, .11, .17)   # forziere
     for x, y in ((-1.18, -.84), (-.88, -.86)):
-        basket(mb, R, x, y, .04, .13, .20)
+        coast_basket(mb, R, x, y, .04, .13, .20)
         for i in range(L3(8, 4, 2)): ivy_leaf(mb, R, (x+.06*math.cos(i*2.4), y+.04*math.sin(i*2.4), .24), (math.cos(i*2.4), math.sin(i*2.4), 1), .09, IVY[i % 4])
     ng1_awning(mb, R, -1.27, .33, NG1_BLUE, 2.34, y1=-.86, drop=.28)
     ng1_slates(mb, R, -1.75, 1.75, lambda u: 2.50+.34*math.exp(-((u-.37)/.22)**2), rise=.40)

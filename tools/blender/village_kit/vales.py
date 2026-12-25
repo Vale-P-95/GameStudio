@@ -387,12 +387,20 @@ def mountain_irises(R):
             with tint(mb, '#8C6CC4' if up_ else '#6A48A8'): mb.add([p, p+u_*L_*.55+w_*.05+Vector((0, 0, dz*.5+.03)), p+u_*L_*(.6 if up_ else 1.15)+Vector((0, 0, dz)), p+u_*L_*.55-w_*.05+Vector((0, 0, dz*.5+.03)), p+u_*L_*.45+Vector((0, 0, dz*.4-.04))], [(0, 1, 2, 3), (1, 0, 4), (2, 1, 4), (3, 2, 4), (0, 3, 4)], [uv(PLASTER, .5, .5)]*5, [.75, 1.05, 1.2, 1.05, .8], mat=2, smooth=False)
         with tint(mb, '#E8C04A'): boulder(mb, R, (p.x, p.y, p.z+.01), (.03, .03, .03), .02) if C.lod == 0 else None
     return mb, []
+def green_leaves(mb, k=(.42, .64, .42)):
+    """Edera, zolle e ciuffi dei muraglioni: nel kit sono color paglia, nelle tavole 04 e 06 verde muschio."""
+    u0, v0, u1, v1 = PLASTER[0], PLASTER[1], PLASTER[0]+PLASTER[2], PLASTER[1]+PLASTER[3]; seen = set()
+    for f, us in zip(mb.f, mb.uv):
+        if not all(u0 <= u[0] <= u1 and v0 <= u[1] <= v1 for u in us): continue
+        for i in f:
+            c = mb.c[i]
+            if i not in seen and c[1] > c[0]*.80 and c[1] > c[2]*1.45: seen.add(i); mb.c[i] = (c[0]*k[0], c[1]*k[1], c[2]*k[2])
 def in_stone(fn, a=('#D6CCB6', '#C2BAA6', '#E2D9C2')):
     """Stesso modulo di muro o scala, con la pietra grigio chiara delle valli."""
     def go(R):
         global GOLD_, GOLD2, GOLD3, GOLDW, STEP_
         old = GOLD_, GOLD2, GOLD3, GOLDW, STEP_; GOLD_, GOLD2, GOLD3 = a; GOLDW = '#CEC4AE'; STEP_ = ('#D8CEB8', '#CBC2AE', '#E0D7C2', '#C4BCA8')
-        try: return fn(R)
+        try: out = fn(R); green_leaves(out[0]); return out
         finally: GOLD_, GOLD2, GOLD3, GOLDW, STEP_ = old
     return go
 VALES = {"mountain_house_green": mountain_house_green, "mountain_house_red": mountain_house_red, "mountain_bakery": mountain_bakery, "mountain_corner_shop": mountain_corner_shop, "mountain_teahouse": mountain_teahouse, "mountain_pavilion": mountain_pavilion, "mountain_gatehouse": mountain_gatehouse, "mountain_house_balcony": mountain_house_balcony, "mountain_covered_bridge": mountain_covered_bridge, "mountain_bridge_pillar": mountain_pillar, "mountain_bridge_arc": mountain_bridge_arc, "mountain_banners": mountain_banners, "mountain_paving_a": paving(3), "mountain_paving_b": paving(8), "mountain_irises": mountain_irises,

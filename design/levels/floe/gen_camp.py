@@ -44,6 +44,7 @@ CRYSTALS = [("floe_ice_crystals_b", (-11.0, 72.0), 30, 1.25), ("floe_ice_crystal
             ("floe_ice_crystals_a", (37.6, 3.2), 30, 2.25), ("floe_ice_crystals_a", (34.6, 8.6), 110, 1.5), ("floe_ice_crystals_b", (33.0, 4.6), 10, 1.5), ("floe_ice_crystals_b", (14.4, 0.6), 200, 1.5),
             ("floe_ice_crystals_a", (11.6, -3.0), 160, 1.75), ("floe_ice_crystals_b", (17.4, 4.6), 80, 1.0), ("floe_ice_crystals_a", (30.8, 12.0), 60, 0.75), ("floe_ice_crystals_a", (19.4, -13.4), 20, 0.75), ("floe_ice_crystals_a", (29.0, -12.6), 190, 0.75)]
 TRACKS = [(16, 84), (9, 72), (2, 63), (-5, 57), (-11.6, 55.4)]            # zampe di lupo, dal pendio al bordo del ghiaccio
+SEA_TAKEN = []                                      # iceberg posati da objects(): (x, z, raggio), li legge extra_ice.py
 TALL = ("floe_serac_a", "floe_rock_tor")          # pezzi larghi: su un pendio il lato a valle resterebbe sospeso
 BARE_ICE = [[24, 2, 9.0, 5.0], [24, -11, 7.5, 3.0], [-30, 4, 3.0, 6.0], [-14, 62, 2.0, 5.0], [18, 132, 5, 6], [26, 112, 4, 6], [16, 200, 6, 9], [-34, -120, 5, 7], [-44, -172, 9, 9], [36, 86, 3, 5], [-26, -84, 4, 6], [-4, 72, 3, 6], [10, 66, 2, 5], [20, 78, 3, 6], [-18, 48, 2, 6]]   # x, z, raggio, sfumatura
 TRODDEN = [[*FIRE, 6.5], *[[*p, 5.0] for _, p, _ in HOMES], [4, -3, 3.0], [-23.5, -42.5, 6.0], [*coast.LOOKOUT, 4.0], [*coast.OUTPOST, 7.0]]
@@ -282,6 +283,10 @@ def objects(ground, shore, bluff, paths):
         away = 780 + 120 * (i % 3)
         put("floe_mountain_" + "ab"[i % 2], (away * math.sin(turn), away * math.cos(turn)), rng.uniform(0, 360), float(rng.choice([1.75, 2.25, 2.75])), SEA - 2, zone="far")
     seat(out, ground, walks)
+    # Le lastre in mare le semina extra_ice.py (mosaico vicino a riva, rade al largo): qui restano solo quelle a terra.
+    # Si tolgono in fondo perche' il caso di sopra non cambi e il resto della costa resti dov'e'.
+    out[:] = [o for o in out if o["zone"] != "drift"]
+    SEA_TAKEN[:] = [(o["x"], o["z"], (8.5 if o["k"].endswith("_a") else 6.5) * o.get("s", 1.0)) for o in out if o["zone"] == "berg"]
     return out
 
 
