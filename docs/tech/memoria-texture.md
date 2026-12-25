@@ -39,7 +39,7 @@ Chiede BC7 solo per le immagini estratte dai modelli. Non tocca le immagini né 
 ## Il limite e i controlli (25/12/2026, E-134)
 
 - Picco per terra, con Wren e le armi, a 1080p: 4500 MB su una scheda da 6 GB.
-- In un solo comando, dalla radice del progetto, dopo ogni aggiornamento: `tools/godot/memory_lens/import_compresso.bat` (Windows) o `.sh`. La prima volta dura più di un'ora sul PC: il comando lo avvisa e mostra i passi.
+- In un solo comando, dalla radice del progetto, dopo ogni aggiornamento: `tools/godot/memory_lens/import_compresso.bat` (Windows) o `.sh`. La prima volta dura circa 2 ore e mezza sul PC (1423 immagini, 24/12/2026): si lancia di notte, mai a sorpresa prima di giocare. Wren e le armi vanno per prime.
 - Sulla scheda video: `godot --path . --resolution 1920x1080 res://tools/godot/verify_vram.tscn -- <terra>` esce con errore sopra il limite o se restano immagini dei modelli non compresse. Con `--headless` conta solo le immagini.
 - In CI: `tools/ci/check_texture_memory.py` blocca le texture 3D versionate non compresse. Le immagini estratte non sono in git e la CI non ha una scheda video: per quelle e per il picco vale `verify_vram` sul PC, a ogni giro di controllo notturno.
 - Le texture versionate nuove si salvano con `compress/mode=2`, `compress/high_quality=true`; le piccole mappe lette come dati stanno nell'elenco `DATA` del controllo.

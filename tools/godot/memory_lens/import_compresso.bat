@@ -6,19 +6,20 @@ setlocal
 if "%GODOT%"=="" set "GODOT=godot"
 echo.
 echo  Preparo le immagini del gioco per la scheda video.
-echo  La prima volta puo' durare piu' di un'ora: non chiudere questa finestra.
-echo  Le volte dopo si lavorano solo le immagini nuove.
+echo  La prima volta dura circa 2 ore e mezza: meglio di notte. Se la interrompi, al giro dopo riprende.
+echo  Wren e le armi vengono per prime, le volte dopo si lavorano solo le immagini nuove.
 echo.
-echo [1/3] Lettura dei file nuovi...
+echo [1/3] Lettura dei file nuovi... %TIME:~0,5%
 "%GODOT%" --headless --path . --import || goto :failed
-echo [2/3] Scelta delle immagini da comprimere...
+echo [2/3] Wren e le armi, circa un'ora... %TIME:~0,5%
+"%GODOT%" --headless --path . -s res://tools/godot/memory_lens/pack_textures.gd -- --write characters/wren weapons/hero || goto :failed
+"%GODOT%" --headless --path . --import || goto :failed
+echo [3/3] Tutto il resto... %TIME:~0,5%
 "%GODOT%" --headless --path . -s res://tools/godot/memory_lens/pack_textures.gd -- --write || goto :failed
-echo [3/3] Compressione, il passo lungo... iniziata alle %TIME:~0,5%
 "%GODOT%" --headless --path . --import || goto :failed
 echo Finito alle %TIME:~0,5%.
 exit /b 0
 
-rem The caller decides what to do: the game still starts, with more video memory in use.
 :failed
-echo Preparazione non riuscita.
+echo Preparazione non riuscita: si puo' rilanciare, riprende da dove era.
 exit /b 1
