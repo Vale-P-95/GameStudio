@@ -15,7 +15,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Ingombri in Blender (x0, x1, y0, y1), m.
 BOXES = {
-    "stream_steps": (-4.0, 4.0, -5.8, 4.8),
     "log_weir": (-4.4, 4.4, -1.4, 2.7),
     "ford_stones": (-2.0, 2.0, -3.8, 3.8),
     "arch_footbridge": (-4.0, 4.0, -1.7, 1.6),
@@ -25,7 +24,7 @@ BOXES = {
 }
 # in alveo: (pezzo, z, giro in piu' rispetto alla corrente)
 CHANNEL = [
-    ("stream_steps", -105.0, 0.0),      # il letto scende di circa 1,4 m in 9 m, sotto il ritorno del patto
+    # i gradoni (stream_steps) restano fuori: gen_stream.py fa salti di pietra veri, e i cedri sul torrente restano in piedi
     ("ford_stones", -56.0, 90.0),       # asse Y di traverso alla corrente
     ("arch_footbridge", 392.0, 0.0),    # asse X di traverso: porta all'inizio della pista del mapinguari
 ]
@@ -54,7 +53,9 @@ FLUME_BED = 32.30
 LEAT_LENGTH = 7.75                      # cedar_leat.py
 LEAT_COUNT = 5
 # scoli dei pezzi in riva fino al torrente: (pezzo, bocca nel piano del pezzo, larghezza, fondo sotto la base del pezzo)
-RILLS = (("root_pool", (2.0, -2.5), 0.8, 0.18),)
+RILLS = (("root_pool", (1.85, -2.1), 0.6, 0.3),)
+# da dove parte l'acqua dentro il pezzo: (punto, quota del pelo sulla base, tratto piano, fine del salto)
+HEADS = {"root_pool": ((1.4, -1.54), 0.30, 0.62, 1.2)}
 FULL = ((-28.0, 390.0, 70.0), (44.0, 215.0, 55.0))  # cantiere e segheria, come gen_props
 
 
@@ -170,7 +171,7 @@ def rills(h, stream):
     course = _curve(_points(stream))
     out = []
     for kind, spot, width, _ in RILLS:
-        x, z, _, yaw = _shore(h, course)[kind]
+        x, z, base, yaw = _shore(h, course)[kind]
         a = _world(x, z, yaw, *spot)
         i = min(range(len(course)), key=lambda j: math.dist(course[j], a))
         (bx, bz), (dx, dz) = _station(course, course[i][1] + 1.5)      # entra un poco a valle, come ogni affluente
@@ -180,7 +181,11 @@ def rills(h, stream):
         bend = min(long * 0.09, 1.1)
         pts = [[a[0] + (ex - a[0]) * t + nx * bend * s, a[1] + (ez - a[1]) * t + nz * bend * s]
                for t, s in ((0, 0), (0.3, 1), (0.65, -0.7), (1, 0))]
-        out.append(dict(piece="forest_" + kind, pts=[[round(q, 2) for q in p] for p in pts], width_m=width))
+        out_x, out_z = _world(x, z, yaw, *(q * 1.75 for q in spot))    # esce diritto dalla soglia, poi piega
+        pts.insert(1, [out_x, out_z])
+        inside, over, flat, drop = HEADS[kind]
+        head = dict(at=[round(q, 2) for q in _world(x, z, yaw, *inside)], y=round((_BASES.get(kind) or (0, 0, base))[2] + over, 2), flat=flat, drop=drop)
+        out.append(dict(piece="forest_" + kind, pts=[[round(q, 2) for q in p] for p in pts], width_m=width, head=head, basin=[round(x, 2), round(z, 2), 3.2]))
     return out
 
 
@@ -271,14 +276,6 @@ def place(h, stream):
         (x, z), (dx, dz) = _station(course, station)
         yaw = math.degrees(math.atan2(dx, dz)) + turn
         y = _height(h, x, z)
-        if kind == "stream_steps":      # i quattro piani d'acqua (0,1 0,5 0,9 1,3) seguono il pelo del torrente
-            gaps = []
-            for i in range(24):
-                by = -4.6 + 9.2 * i / 23
-                level = _height(h, *_world(x, z, yaw, 0.0, by)) + BROOK_DEPTH
-                gaps.append(level - (0.1 + 0.4 * min(3, int((by + 4.8) / 2.4))))
-            gaps.sort()
-            y = (gaps[11] + gaps[12]) / 2
         if kind == "arch_footbridge":
             y += BRIDGE_LIFT
         put(kind, x, z, y, yaw)

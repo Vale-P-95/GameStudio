@@ -58,6 +58,7 @@ const VIEWS := {
 	"acqua_canale": [Vector3(61.0, 2.2, 190.0), Vector3(69.0, 2.6, 185.5), 80.0, "cedar_noon"],
 	"acqua_ponte": [Vector3(133, 3.5, 385), Vector3(122, 1.5, 392), 72.0, "cedar_noon"],
 	"acqua_polla": [Vector3(97.0, 3.0, 333.5), Vector3(91.0, 0.8, 339.0), 72.0, "cedar_noon"],
+	"polla_vicino": [Vector3(94.8, 2.0, 336.0), Vector3(91.5, 0.4, 338.6), 72.0, "cedar_noon"],
 	"torrente_cascata": [Vector3(37.6, 3.2, 115.5), Vector3(34.6, 2.0, 105.0), 70.0, "cedar_noon"],
 	"torrente_salti": [Vector3(43.6, 3.0, 135.5), Vector3(40.5, 0.6, 123.0), 72.0, "cedar_noon"],
 	"torrente_pozza": [Vector3(82.0, 2.6, 268.0), Vector3(88.0, 0.2, 277.0), 72.0, "cedar_noon"],

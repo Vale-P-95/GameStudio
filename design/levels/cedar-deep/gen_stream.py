@@ -4,7 +4,7 @@ Fra un salto e l'altro l'acqua riposa in una pozza quasi piana; ogni salto ha un
 spumeggiare. All'uscita della gola, dove il letto scende di 5 m in 15, il salto e' una cascata vera con la sua
 pozza. Le sponde hanno pietre e massi. Si scava soltanto: nessuna quota del letto sale sopra quella naturale.
 
-Restano com'erano i tratti gia' costruiti: gradoni, guado, gola, chiusa, segheria, passerella e i guadi dei sentieri.
+Restano com'erano i tratti gia' costruiti: guado, gola, chiusa, segheria, passerella e i guadi dei sentieri.
 """
 import math
 import random
@@ -16,7 +16,7 @@ import gen_water
 SEED = 103
 START, END = -172.0, 440.0
 # tratti che hanno gia' il loro letto (z a monte, z a valle)
-BUILT = [(-117.0, -95.0), (-64.0, -48.0), (-34.0, 95.0), (150.0, 173.0), (189.0, 226.0), (383.0, 401.0)]
+BUILT = [(-64.0, -48.0), (-34.0, 95.0), (150.0, 173.0), (189.0, 226.0), (383.0, 401.0)]
 PATH_KEEP = 1.9             # il piano di un sentiero di fianco non si scava
 PATH_CLEAR = 3.4            # un sentiero che guada il torrente trova il letto naturale
 BED_HALF = 2.7              # mezza larghezza del letto piano

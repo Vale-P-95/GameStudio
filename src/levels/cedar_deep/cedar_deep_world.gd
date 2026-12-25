@@ -88,9 +88,9 @@ const RIVER_LOOK := {
 }
 ## The spills that join the river: the same water, shallow and without its baked current.
 const RILL_LOOK := {
-	"water_color": Color("#17303A"),
-	"light_color": Color("#33596A"),
-	"foam_color": Color("#C9D6D2"),
+	"water_color": Color("#0F4A52"),
+	"light_color": Color("#2F9A96"),
+	"foam_color": Color("#E4EEE6"),
 	"mirror": 0.25,
 	"clearness": 0.6,
 	"threads": 1.0,
@@ -342,8 +342,23 @@ func _build_river() -> void:
 	for spill: Dictionary in layout.data.get("rills", []):
 		var rill := Brook.new()
 		rill.name = "Rill_%s" % spill["piece"]
-		rill.setup(spill["pts"], float(spill["width_m"]), height_at, RILL_LOOK)
+		var head: Dictionary = spill["head"]
+		# No grass grows in the pool, nor in the bed of the rill.
+		var basin: Array = spill["basin"]
+		ground.bare_spots.append(Vector3(basin[0], basin[1], basin[2]))
+		for at: Array in spill["pts"]:
+			ground.bare_spots.append(Vector3(at[0], at[1], 1.4))
+		var course: Array = [head["at"]] + spill["pts"]
+		rill.setup(course, float(spill["width_m"]), _spill_height.bind(head), RILL_LOOK)
 		add_child(rill)
+
+
+## The bed of a rill: level with its pool up to the sill, then down to the ground in a short drop.
+func _spill_height(x: float, z: float, head: Dictionary) -> float:
+	var ground := height_at(x, z)
+	var away := Vector2(x, z).distance_to(Vector2(head["at"][0], head["at"][1]))
+	var drop := smoothstep(float(head["flat"]), float(head["drop"]), away)
+	return maxf(ground, lerpf(float(head["y"]) + 0.01 - Brook.DEPTH, ground, drop))
 
 
 ## The still water of the springs of the outposts, a disc inside each stone rim.
