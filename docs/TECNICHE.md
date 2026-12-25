@@ -53,7 +53,9 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
-| Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | in prova |
+| Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | spenta |
+| Ciuffi e conche nel prato | prato con forme, luce e ombra | spenta |
+| Chiome come volumi | alberi con un lato in luce e uno in ombra | spenta |
 | Regista del fotogramma | niente scatti da lavori pesanti | in prova |
 | Lontananza in cartolina | fluidità nelle vedute | in prova |
 | Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
@@ -213,6 +215,33 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
 - **Dove sta:** `src/rendering/sky_shade.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §9.
 
+### Ombre d'orizzonte
+- **Stato:** spenta, solo Hollow Plains. Si accende se la misura sul PC la conferma.
+- **Problema:** oltre l'ombra di Godot gli oggetti sembrano appoggiati sul nulla, e disegnare ombre lontane costa caro.
+- **Come funziona:** la terra vista dall'alto diventa una mappa di altezze (suolo, case, chiome con la loro base). Un calcolo sulla scheda segue da ogni punto due raggi, al bordo alto e al bordo basso del sole: fra i due c'è la penombra. Entro 40-51 m resta l'ombra di Godot, oltre subentra la mappa. Si rifà solo quando il sole si sposta, a strisce, e sfuma dalla vecchia alla nuova. Gli shader si modificano in memoria, senza toccare i file.
+- **Come si usa:** `-- --horizon-shadows` all'avvio, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)` durante il gioco.
+- **Misurato:** cloud, prima versione: chiamate di disegno delle ombre all'arrivo da 1887 a 399, dall'alto da 789 a 21. Millisecondi sul PC **non misurati**.
+- **Limiti:** celle da 1,5 m, quindi vicino alle case le ombre di alberi affiancati possono fondersi; i materiali standard di Godot e le mesa non la ricevono; ombre brune come quelle di oggi, non viola.
+- **Dove sta:** `src/rendering/horizon_*`; misura `tools/godot/shade_compare.tscn`; [confronti](../production/qa/evidence/ombre-e-volume/README.md); [ricerche](ricerche/ombre/README.md).
+
+### Ciuffi e conche nel prato
+- **Stato:** spenta, solo Hollow Plains. **Alternativa** alla parte prato di "Luce che attraversa i materiali": se quella è accesa, questa non parte.
+- **Problema:** l'erba è un tappeto alto uguale, con la stessa luce alla radice e in punta.
+- **Come funziona:** un solo campo di altezze attorno a chi guarda decide quanto cresce ogni ciuffo e ferma il sole lungo il suo raggio. La luce non viene tolta ma spostata: misurata contro la media di pochi metri attorno, va sulle cime e lascia viola le conche. Vicino a strade e case l'erba tiene l'altezza di oggi.
+- **Come si usa:** `-- --meadow-shade`, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)`. Manopole: `shape`, `turn`, `splay`, `violet`, `ground_shade`.
+- **Misurato:** @@WALK@@ Millisecondi sul PC **non misurati**.
+- **Limiti:** a mezzogiorno si vede poco; in campo aperto l'erba più alta può coprire oggetti piccoli e creature.
+- **Dove sta:** `src/rendering/meadow_shade*`; prova in movimento `tools/godot/meadow_walk_check.tscn`; [confronti](../production/qa/evidence/ombre-e-volume/README.md).
+
+### Chiome come volumi
+- **Stato:** spenta, solo Hollow Plains. **Alternativa** alla parte chiome di "Luce che attraversa i materiali": se quella è accesa, questa non trova foglie da vestire.
+- **Problema:** le chiome sono un blocco di un solo verde.
+- **Come funziona:** per ogni foglia si calcola una volta quante foglie ha attorno in sei direzioni, e il numero sta in otto byte del vertice. Il sole si spegne attraversandole: lato chiaro, lato freddo, solchi scuri. Vale per tutti i livelli di dettaglio e non legge texture in più. Il calcolo si fa all'accensione, quindi un albero nuovo non va preparato.
+- **Come si usa:** `-- --canopy-volume`, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)`. Manopola: `density`.
+- **Misurato:** cloud: accensione 0,67 s, circa 0,4 MB più la copia delle mesh. Millisecondi sul PC **non misurati**.
+- **Limiti:** veste solo gli alberi presenti all'accensione; al tramonto il lato in ombra è quasi una tinta sola.
+- **Dove sta:** `src/rendering/canopy_*`; [confronti](../production/qa/evidence/ombre-e-volume/README.md).
+
 ## Tecniche in prova
 
 ### Scelta pianta per pianta sulla scheda grafica ("setaccio")
@@ -236,15 +265,6 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** nelle prove 2D e 3D differiscono sugli arti di 8-26 gradi (mediana): la profondità da una sola camera è debole.
 - **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
 - **Licenze e tecniche complete:** `docs/tech/studio-animazione-licenze.md` (PR 687). Le clip vanno dichiarate nel modulo IA di Steam.
-
-### Ombre d'orizzonte
-- **Stato:** in prova (prototipo separato, non agganciato al gioco).
-- **Problema:** lontano le ombre mancano, o costano care.
-- **Come funziona:** un calcolo sulla scheda scrive dall'alto dove arriva l'ombra di colline, case e chiome.
-- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
-- **Misurato:** cloud: draw d'ombra 21-50 contro 91-142. Millisecondi sul PC non misurati.
-- **Limiti:** serve uno shader per ogni materiale; Terrain3D non provato.
-- **Dove sta:** [prototypes/grafica-nuova/ombre-orizzonte](../prototypes/grafica-nuova/ombre-orizzonte/README.md).
 
 ### Regista del fotogramma
 - **Stato:** in prova (prototipo separato, non agganciato al gioco).
@@ -357,6 +377,12 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Come funzionava:** un passaggio del Compositor aggiungeva a schermo masse di ciuffi ancorate alle superfici.
 - **Perché no:** Valerio (25/12/2026): non basta «pennellare qui e là», servono tecniche che aggiungano dettaglio e tridimensionalità. Niente filtri o decorazioni sopra l'immagine.
 - **Dove sta:** codice tolto; si ritrova nella storia della PR 723.
+
+### Macchie di sole sotto le chiome
+- **Perché si era provata:** l'ombra degli alberi è una macchia piena, senza la luce che filtra.
+- **Come funzionava:** immagini tonde del sole disegnate a terra e sull'erba dove la chioma ha un varco.
+- **Perché no:** cloud, 25/12/2026: sull'erba fitta diventano puntini, e la vista peggiora rispetto a oggi.
+- **Dove sta:** codice non unito; lo studio è in [ricerche/ombre](ricerche/ombre/README.md).
 
 ### Precisione di calcolo adattiva (VRS)
 - **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.
