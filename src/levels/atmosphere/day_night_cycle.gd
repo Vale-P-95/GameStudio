@@ -44,6 +44,8 @@ var time_of_day := 8.0
 var holding := false
 ## Game days gone by: each one has its own weather.
 var day := 0
+## Share of its energy that a lamp of the land keeps under a high sun (`lamp_day`).
+var lamp_day := VillageLights.DAY_SHARE
 var _keys: Array = []
 var _hours: Dictionary = {}
 var _world: Node
@@ -73,6 +75,11 @@ var _fog_aerial := -1.0
 ## Distance fog: {"begin", "end" (m), "strength"}. Empty keeps the exponential fog.
 var _depth_fog: Dictionary = {}
 var _mist: ShaderMaterial
+## Share of the ambient that comes from the painted sky, by direction: what looks up takes the blue
+## of the zenith, what looks down the `ground` colour of the hour. 0 is one flat colour everywhere.
+var _sky_light := 0.0
+## The colour grade of the land (`grade` of the day cycle); null leaves the picture as it is.
+var _grade: LandGrade
 
 
 func _ready() -> void:
@@ -147,7 +154,10 @@ func apply() -> void:
 	)
 	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_source = (
+		Environment.AMBIENT_SOURCE_SKY if _sky_light > 0.0 else Environment.AMBIENT_SOURCE_COLOR
+	)
+	env.ambient_light_sky_contribution = _sky_light
 	env.ambient_light_color = values["ambient_color"]
 	env.ambient_light_energy = (
 		float(values["ambient_energy"]) * lerpf(low_sun_fill, 1.0, shaft_strength(time_of_day))
@@ -162,6 +172,8 @@ func apply() -> void:
 		env.fog_sun_scatter = _sun_scatter
 	_apply_sky(env, values, night)
 	_share_sky()
+	if _grade != null:
+		_grade.apply(env, 1.0 - night)
 	_apply_effects(values)
 	_light_rooms(sun)
 	_apply_shower(wet)
@@ -269,6 +281,25 @@ func _load() -> bool:
 	if not parsed is Dictionary or not parsed.has("day_cycle"):
 		set_process(false)
 		return false
+	read_cycle(parsed)
+	_clouds = CloudShadows.new()
+	_world.add_child.call_deferred(_clouds)
+	_rain = RainWeather.new()
+	_world.add_child.call_deferred(_rain)
+	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
+		_god_rays(_world.get("environment"), _world.get("sun"))
+	_shadows(_world.get("sun"))
+	var env: Environment = _world.get("environment")
+	env.tonemap_white = tonemap_white
+	_probes = _world.find_children("*", "ReflectionProbe", true, false)
+	_shafts = _material_under("LightShafts")
+	_mist = _material_under("Mist")
+	_seen_preset = ""
+	return true
+
+
+## Takes the values of the day from a preset file: also a second time, on a land that is running.
+func read_cycle(parsed: Dictionary) -> void:
 	var cycle: Dictionary = parsed["day_cycle"]
 	_keys = build_keys(parsed["presets"], cycle)
 	_hours = cycle.get("preset_hours", {})
@@ -282,26 +313,17 @@ func _load() -> bool:
 	exposure_low_sun = float(exposure[0])
 	exposure_high_sun = float(exposure[1])
 	exposure_night = float(exposure[2]) if exposure.size() > 2 else exposure_low_sun
-	_clouds = CloudShadows.new()
-	_world.add_child.call_deferred(_clouds)
-	_rain = RainWeather.new()
-	_world.add_child.call_deferred(_rain)
 	_rain_presets = cycle.get("rain", {})
 	_showers = cycle.get("showers", {})
 	_fog_aerial = float(cycle.get("fog_aerial", -1.0))
 	_sun_scatter = float(cycle.get("fog_sun_scatter", -1.0))
 	_moon = cycle.get("moon", {})
 	_depth_fog = cycle.get("depth_fog", {})
-	if god_rays or "--god-rays" in OS.get_cmdline_user_args():
-		_god_rays(_world.get("environment"), _world.get("sun"))
-	_shadows(_world.get("sun"))
-	var env: Environment = _world.get("environment")
-	env.tonemap_white = tonemap_white
-	_probes = _world.find_children("*", "ReflectionProbe", true, false)
-	_shafts = _material_under("LightShafts")
-	_mist = _material_under("Mist")
-	_seen_preset = ""
-	return true
+	lamp_day = float(cycle.get("lamp_day", VillageLights.DAY_SHARE))
+	_sky_light = float(cycle.get("sky_light", 0.0))
+	_grade = null
+	if cycle.has("grade") and not "--no-land-grade" in OS.get_cmdline_user_args():
+		_grade = LandGrade.new(cycle["grade"])
 
 
 ## Four cascades with blended seams: sharp near Wren, long across the valley.
@@ -326,13 +348,15 @@ func _material_under(node_name: String) -> ShaderMaterial:
 
 ## The clouds of a land, whatever the hour, from its `day_cycle`: `cloud_place` [x, y] picks
 ## them, `cumulus` how high the heaps climb (0.8 if absent) and `great_cloud` [bearing x,
-## bearing z, height, half width] adds one towering cloud.
+## bearing z, height, half width] adds one towering cloud. `ground_drop` is how far under the
+## horizon the ground begins (0.08 if absent).
 static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
 	var place: Array = cycle.get("cloud_place", [0.0, 0.0])
 	var great: Array = cycle.get("great_cloud", [0.0, 0.0, 0.0, 0.0])
 	sky.set_shader_parameter("cloud_place", Vector2(place[0], place[1]))
 	sky.set_shader_parameter("cumulus", float(cycle.get("cumulus", 0.8)))
 	sky.set_shader_parameter("great_cloud", Vector4(great[0], great[1], great[2], great[3]))
+	sky.set_shader_parameter("ground_drop", float(cycle.get("ground_drop", 0.08)))
 
 
 ## The ambient of the moment shared out among four pieces of sky (zenith, side of the sun, side
@@ -402,7 +426,7 @@ static func sky_preset(values: Dictionary) -> Dictionary:
 		"cloud_coverage": values.get("cloud_coverage", 0.5),
 		"horizon_curve": values.get("horizon_curve", 0.7),
 	}
-	for key: String in ["sky_top", "sky_horizon", "cloud_light", "cloud_shade"]:
+	for key: String in ["sky_top", "sky_horizon", "cloud_light", "cloud_shade", "ground"]:
 		if values.has(key):
 			preset[key] = (values[key] as Color).to_html(false)
 	return preset
