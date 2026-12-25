@@ -21,6 +21,8 @@ const TONGUE: Array[Vector2] = [
 	Vector2(247, -241),
 ]
 ## It comes at nightfall and is gone by dawn (hours).
+## Where its hoofprints run by day: from the edge of the pool to the grazing lawn.
+const PRINTS: Array[Vector2] = [Vector2(240.7, -233.3), HOME]
 const NIGHTFALL := 19.5
 const DAWN := 5.5
 ## It never follows farther than this from home (m).
@@ -34,6 +36,11 @@ const CHARGE_SPEED := 9.0
 const CHARGE_DAMAGE := 22.0
 const CHARGE_KNOCK := 11.0
 const DRAG_SPEED := 3.2
+## Wren swings up in this time, to this height over the straight way (s, m); it bolts later (s).
+const SWING_TIME := 0.7
+const SWING_HEIGHT := 0.35
+const MOUNT_TIME := 0.95
+const THROW_TIME := 0.6
 const DROWN_DAMAGE := 45.0
 ## The water closes over whoever is on its back at this depth (m).
 const DROWN_DEPTH := 1.9
@@ -58,6 +65,8 @@ var _rider: RidePose
 var _prints: Node3D
 var _struggle_label: Label
 var _veil := InkVeil.new()
+var _ridden := 0.0
+var _mounted_from := Vector3.ZERO
 var _watched := 0.0
 var _charge_to := Vector2.ZERO
 var _charge_hit := false
@@ -73,7 +82,19 @@ static func footprints() -> Array:
 		for step in 4:
 			var at := TONGUE[i].lerp(TONGUE[i + 1], step / 4.0)
 			out.append([at.x, at.y, 1.6])
+	for i in PRINTS.size() * 3:
+		var mark := PRINTS[0].lerp(PRINTS[1], i / 5.0)
+		out.append([mark.x, mark.y, 1.1])
 	return out
+
+
+## Brings the encounter into the land: the mud of the tongue and of the track that comes out of
+## the pool, both kept free of plants. Before the paint is finished and before the dressing.
+static func settle(world: StillmereWorld, layer: int) -> void:
+	world.ground.paint_line(TONGUE, 1.4, 1.6, layer)
+	world.ground.paint_line(PRINTS, 0.8, 1.0, layer)
+	world.layout.data["trodden"] = world.layout.data.get("trodden", []) + footprints()
+	world.add_child(KelpieScenes.new())
 
 
 static func is_night(hour: float) -> bool:
@@ -344,24 +365,29 @@ func _go_under() -> void:
 
 func _take() -> void:
 	_blows = 0
+	_ridden = 0.0
+	_mounted_from = _player.global_position
 	_player.set_physics_process(false)
 	_player.velocity = Vector3.ZERO
 	var skeletons := _player.find_children("*", "Skeleton3D", true, false)
 	if not skeletons.is_empty():
 		_rider = RidePose.new()
+		_rider.influence = 0.0
 		skeletons[0].add_child(_rider)
-	kelpie.sound(&"neigh", 1.1)
-	kelpie.walk_to(DEEP, DRAG_SPEED, &"Run")
-	# A heavy lurching canter, not yet the full gallop.
-	kelpie.play(&"Run", 0.5, 0.8)
-	_struggle_label.text = tr("UI.KELPIE.STRUGGLE")
-	_struggle_label.visible = true
+	# It gets up under Wren as they settle, and only then it bolts.
+	kelpie.play(&"Rise", 0.15)
 
 
 func _drag(delta: float) -> void:
 	var blows := _blows
 	_blows = 0
+	var still := _ridden < MOUNT_TIME
+	_ridden += delta
 	_carry()
+	if still:
+		if _ridden >= MOUNT_TIME:
+			_bolt()
+		return
 	if kelpie.depth() > 0.1 and Engine.get_physics_frames() % 18 == 0:
 		kelpie.splash()
 	var drowned := kelpie.depth() > DROWN_DEPTH
@@ -375,13 +401,31 @@ func _drag(delta: float) -> void:
 			_veil.sweep(_wake_on_the_mud)
 
 
-## Holds Wren on its back.
+func _bolt() -> void:
+	kelpie.sound(&"neigh", 1.1)
+	kelpie.walk_to(DEEP, DRAG_SPEED, &"Run")
+	# A heavy lurching canter, not yet the full gallop.
+	kelpie.play(&"Run", 0.35, 0.8)
+	_struggle_label.text = tr("UI.KELPIE.STRUGGLE")
+	_struggle_label.visible = true
+
+
+## Holds Wren on its back; at first they swing themselves up from where they stood.
 func _carry() -> void:
 	# Their feet hang below the back: the node of Wren is at their feet.
-	_player.global_position = kelpie.back_point() + Vector3.DOWN * 0.85
+	var seat := kelpie.back_point() + Vector3.DOWN * 0.85
+	var up := smoothstep(0.0, SWING_TIME, _ridden)
+	_player.global_position = (
+		_mounted_from.lerp(seat, up) + Vector3.UP * sin(up * PI) * SWING_HEIGHT
+	)
+	if _rider != null:
+		_rider.influence = smoothstep(0.15 * SWING_TIME, SWING_TIME, _ridden)
 	var visual := _player.get_node_or_null("Visual") as Node3D
 	if visual != null:
-		visual.global_rotation.y = kelpie.global_rotation.y + PI
+		var along := kelpie.global_rotation.y + PI
+		visual.global_rotation.y = lerp_angle(
+			visual.global_rotation.y, along, clampf(up * up + 0.1, 0.0, 1.0)
+		)
 
 
 func _let_go(thrown: bool) -> void:
@@ -391,15 +435,31 @@ func _let_go(thrown: bool) -> void:
 		_rider = null
 	if _player == null:
 		return
+	_player.velocity = Vector3.ZERO
 	if thrown and kelpie != null:
-		# Thrown off towards the shore.
-		var here := _flat(kelpie.global_position)
-		var land := here + (HOME - here).limit_length(3.0)
-		_player.global_position = Vector3(land.x, _world.height_at(land.x, land.y) + 0.4, land.y)
 		kelpie.halt()
 		kelpie.splash()
-	_player.velocity = Vector3.ZERO
-	_player.set_physics_process(true)
+		_throw()
+	else:
+		_player.set_physics_process(true)
+
+
+## Thrown off towards the shore, in an arc.
+func _throw() -> void:
+	var from := _player.global_position
+	var here := _flat(kelpie.global_position)
+	var land := here + (HOME - here).limit_length(3.0)
+	var to := Vector3(land.x, _world.height_at(land.x, land.y) + 0.2, land.y)
+	var flight := create_tween()
+	flight.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	flight.tween_method(
+		func(t: float) -> void:
+			_player.global_position = from.lerp(to, t) + Vector3.UP * 4.0 * t * (1.0 - t) * 0.9,
+		0.0,
+		1.0,
+		THROW_TIME
+	)
+	flight.tween_callback(_player.set_physics_process.bind(true))
 
 
 func _wake_on_the_mud() -> void:
@@ -455,6 +515,7 @@ func _make_label() -> Label:
 	label.offset_bottom = -130.0
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override(&"font_size", 30)
+	label.add_theme_color_override(&"font_color", UiPalette.PAPER)
 	label.add_theme_color_override(&"font_outline_color", Color("#2b1c12"))
 	label.add_theme_constant_override(&"outline_size", 8)
 	label.visible = false
@@ -466,31 +527,21 @@ func _make_label() -> Label:
 func _hoofprints() -> Node3D:
 	var root := Node3D.new()
 	root.name = "Hoofprints"
-	var water := StandardMaterial3D.new()
-	water.albedo_color = Color(0.08, 0.11, 0.1, 0.82)
-	water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	water.roughness = 0.04
-	water.metallic = 0.3
-	var shoe := _horseshoe()
-	shoe.surface_set_material(0, water)
-	var from := HOME.lerp(DEEP, 0.38)
+	var from := PRINTS[0]
 	var way := (HOME - from).normalized()
 	var steps := int(from.distance_to(HOME) / 0.55)
 	for i in steps:
 		var side := way.orthogonal() * (0.2 if i % 2 == 0 else -0.2)
 		var at := from + way * i * 0.55 + side
-		var mark := MeshInstance3D.new()
-		mark.mesh = shoe
+		var mark := HoofPrint.new()
 		var normal := _world.terrain.data.get_normal(Vector3(at.x, 0.0, at.y))
 		if not normal.is_finite():
 			normal = Vector3.UP
 		var ahead := Vector3(way.x, 0.0, way.y).slide(normal).normalized()
 		mark.transform = Transform3D(
 			Basis(normal.cross(ahead), normal, ahead),
-			Vector3(at.x, _world.height_at(at.x, at.y) + 0.025, at.y)
+			Vector3(at.x, _world.height_at(at.x, at.y), at.y)
 		)
-		mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mark.visibility_range_end = 50.0
 		root.add_child(mark)
 	var clue := Area3D.new()
 	clue.collision_layer = 0
@@ -509,20 +560,3 @@ func _hoofprints() -> Node3D:
 	)
 	root.add_child(clue)
 	return root
-
-
-## A hoof-shaped ring open at the heel, 18 cm across, its toe towards +Z.
-static func _horseshoe() -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	tool.set_normal(Vector3.UP)
-	var steps := 16
-	for i in steps:
-		var a := lerpf(-2.5, 2.5, float(i) / steps)
-		var b := lerpf(-2.5, 2.5, float(i + 1) / steps)
-		var rim := func(angle: float, radius: float) -> Vector3:
-			return Vector3(sin(angle) * radius, 0.0, cos(angle) * radius * 1.1)
-		var quad := [rim.call(a, 0.1), rim.call(b, 0.1), rim.call(b, 0.045), rim.call(a, 0.045)]
-		for corner: int in [0, 1, 2, 0, 2, 3]:
-			tool.add_vertex(quad[corner])
-	return tool.commit()

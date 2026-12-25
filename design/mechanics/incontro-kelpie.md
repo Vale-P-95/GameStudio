@@ -49,9 +49,14 @@ Suoni: `sfx_kelpie_breath_01` e `_neigh_01`; per zoccoli e tuffo per ora `sfx_ka
 - **Le vie "ascoltare"** (madri, barcaioli, storia dei bambini) non hanno ancora chi le racconta.
 - **Suoni** di zoccoli, acqua e pelle che trattiene: da generare quando ci sarà il credito.
 
-## Stato al 23/12 (in pausa)
+## Visto nel livello (25/12/2026)
 
-- Fatto: incontro, test, materiale comune `CreaturePaint`, PR 532 aperta. Mai visto a schermo nel livello vero.
-- Prossimo passo: rendering software nel cloud (lavapipe, `xvfb-run`) con `tools/godot/kelpie_shots.tscn` e le impostazioni grafiche del gioco; correggere, video breve; poi unire la PR.
-- Copia di prova: i file di `main` che servono e non erano in cache sono in `/mnt/project-files/lfs-cache/lfs-24.tar` e `lfs-25.tar`. In una copia a parte del progetto si escludono documenti, concept e le altre creature; l'import dura circa 25 minuti su 4 core.
-- Sul PC restano solo le misure di tempo per fotogramma.
+Foto e filmato fatti nel cloud, in Forward+ con la grafica alta del gioco:
+
+- `tools/godot/kelpie_shots.tscn -- <cartella> size=960x540 stills`: un'immagine per ogni momento;
+- `tools/film/incontro_kelpie.tscn` con `--write-movie`: l'incontro intero, inquadratura per inquadratura.
+
+Corretto dopo averlo guardato: le impronte di giorno erano coperte dall'erba e quasi invisibili (ora sono
+decalcomanie di fango bagnato, `hoof_print.gd`, su una pista senza piante); la scritta mentre trascina Wren era
+seppia sul buio (ora color carta); Wren compariva di colpo in groppa e, liberandosi, a riva (ora sale mentre il
+kelpie si rialza, e ricade con un arco).
