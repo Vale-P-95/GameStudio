@@ -1373,14 +1373,6 @@
    "s": 0.7
   },
   {
-   "k": "floe_serac_a",
-   "x": 37.4,
-   "z": 60.6,
-   "yaw": 20.0,
-   "zone": "floe",
-   "s": 0.6
-  },
-  {
    "k": "floe_serac_b",
    "x": -22.0,
    "z": 82.4,
@@ -7725,15 +7717,6 @@
    "y": 19.27
   },
   {
-   "k": "floe_ice_crystals_a",
-   "x": 74.03,
-   "z": 255.04,
-   "yaw": 182.6,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 15.38
-  },
-  {
    "k": "floe_ice_plate_a",
    "x": 67.43,
    "z": 245.95,
@@ -7741,43 +7724,6 @@
    "zone": "ridge",
    "y": 15.2,
    "pitch": 10.1
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": 73.33,
-   "z": 251.77,
-   "yaw": 73.6,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 17.47
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": 73.22,
-   "z": 252.16,
-   "yaw": 283.2,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 17.45
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 74.34,
-   "z": 249.25,
-   "yaw": 257.5,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 16.22,
-   "pitch": 21.8
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 73.64,
-   "z": 253.72,
-   "yaw": 188.5,
-   "zone": "ridge",
-   "y": 15.94,
-   "pitch": 28.7
   },
   {
    "k": "floe_ice_plate_a",
@@ -7789,100 +7735,6 @@
    "pitch": 18.8
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": 73.8,
-   "z": 249.51,
-   "yaw": 156.6,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 16.22,
-   "pitch": 25.2
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 77.46,
-   "z": 251.54,
-   "yaw": 140.8,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 16.76
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": 75.28,
-   "z": 253.63,
-   "yaw": 195.7,
-   "zone": "ridge",
-   "y": 16.33
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 79.76,
-   "z": 250.04,
-   "yaw": 290.7,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 15.89,
-   "pitch": 15.6
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 78.46,
-   "z": 253.23,
-   "yaw": 29.6,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 16.47,
-   "pitch": 10.1
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 80.55,
-   "z": 254.08,
-   "yaw": 212.8,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 16.48
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": 80.19,
-   "z": 251.15,
-   "yaw": 72.0,
-   "zone": "ridge",
-   "y": 16.28
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 82.34,
-   "z": 253.85,
-   "yaw": 49.7,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 15.67,
-   "pitch": 0.5
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 79.58,
-   "z": 255.08,
-   "yaw": 14.0,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 16.09,
-   "pitch": 16.9
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 79.93,
-   "z": 252.06,
-   "yaw": 350.8,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 16.36,
-   "pitch": 19.5
-  },
-  {
    "k": "floe_ice_plate_b",
    "x": 82.6,
    "z": 251.13,
@@ -7891,16 +7743,6 @@
    "s": 1.25,
    "y": 16.03,
    "pitch": 1.1
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 81.34,
-   "z": 248.79,
-   "yaw": 38.9,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 15.69,
-   "pitch": 20.0
   },
   {
    "k": "floe_ice_crystals_b",
@@ -7920,16 +7762,6 @@
    "s": 0.75,
    "y": 15.3,
    "pitch": 31.4
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 81.83,
-   "z": 250.84,
-   "yaw": 302.7,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 15.99,
-   "pitch": 6.5
   },
   {
    "k": "floe_ice_crystals_b",
@@ -8922,26 +8754,6 @@
    "pitch": 18.0
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": 49.31,
-   "z": 174.88,
-   "yaw": 172.9,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 16.05,
-   "pitch": 14.8
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 48.57,
-   "z": 175.53,
-   "yaw": 46.5,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 15.34,
-   "pitch": 14.9
-  },
-  {
    "k": "floe_ice_plate_b",
    "x": 47.27,
    "z": 170.5,
@@ -8950,61 +8762,6 @@
    "s": 1.25,
    "y": 14.83,
    "pitch": -3.8
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 50.75,
-   "z": 169.13,
-   "yaw": 66.0,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 16.07
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 50.6,
-   "z": 174.19,
-   "yaw": 145.5,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 15.9,
-   "pitch": 30.7
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": 50.8,
-   "z": 170.98,
-   "yaw": 227.8,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 17.02
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 50.91,
-   "z": 170.43,
-   "yaw": 77.9,
-   "zone": "ridge",
-   "y": 16.67,
-   "pitch": -14.3
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 55.21,
-   "z": 172.57,
-   "yaw": 145.0,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 15.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 51.74,
-   "z": 173.01,
-   "yaw": 8.2,
-   "zone": "ridge",
-   "y": 16.82,
-   "pitch": 28.6
   },
   {
    "k": "floe_ice_plate_b",
@@ -9713,25 +9470,6 @@
    "pitch": 30.3
   },
   {
-   "k": "floe_ice_crystals_a",
-   "x": 46.11,
-   "z": 118.15,
-   "yaw": 137.0,
-   "zone": "ridge",
-   "s": 1.5,
-   "y": 11.47
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 46.23,
-   "z": 120.73,
-   "yaw": 96.6,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 11.09,
-   "pitch": 6.7
-  },
-  {
    "k": "floe_ice_plate_b",
    "x": 42.83,
    "z": 122.22,
@@ -9740,36 +9478,6 @@
    "s": 1.5,
    "y": 11.46,
    "pitch": 5.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 46.05,
-   "z": 120.99,
-   "yaw": 268.7,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 11.14,
-   "pitch": 21.8
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 47.84,
-   "z": 120.91,
-   "yaw": 236.5,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 11.04,
-   "pitch": 31.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 46.95,
-   "z": 121.23,
-   "yaw": 249.6,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 11.03,
-   "pitch": 13.3
   },
   {
    "k": "floe_ice_crystals_b",
@@ -9787,35 +9495,6 @@
    "zone": "ridge",
    "s": 0.75,
    "y": 12.09
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 52.86,
-   "z": 125.83,
-   "yaw": 291.9,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 11.56,
-   "pitch": 25.6
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": 52.17,
-   "z": 125.0,
-   "yaw": 232.5,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 12.14,
-   "pitch": -4.3
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 50.86,
-   "z": 125.22,
-   "yaw": 78.1,
-   "zone": "ridge",
-   "y": 11.86,
-   "pitch": 30.1
   },
   {
    "k": "floe_ice_plate_a",
@@ -10681,34 +10360,6 @@
   },
   {
    "k": "floe_ice_plate_a",
-   "x": 40.46,
-   "z": 90.62,
-   "yaw": 141.4,
-   "zone": "ridge",
-   "y": 12.69,
-   "pitch": 21.5
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": 40.93,
-   "z": 91.38,
-   "yaw": 262.8,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 12.82
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 41.1,
-   "z": 90.28,
-   "yaw": 170.7,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 12.46,
-   "pitch": 25.3
-  },
-  {
-   "k": "floe_ice_plate_a",
    "x": 37.36,
    "z": 91.0,
    "yaw": 303.2,
@@ -10716,43 +10367,6 @@
    "s": 1.25,
    "y": 12.75,
    "pitch": 24.0
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": 40.57,
-   "z": 91.47,
-   "yaw": 154.4,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 12.87
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 40.5,
-   "z": 89.4,
-   "yaw": 265.9,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 12.8
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": 41.89,
-   "z": 92.81,
-   "yaw": 105.3,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 12.5
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 42.41,
-   "z": 89.85,
-   "yaw": 181.6,
-   "zone": "ridge",
-   "s": 1.25,
-   "y": 12.32,
-   "pitch": 28.7
   },
   {
    "k": "floe_ice_plate_a",
@@ -10772,15 +10386,6 @@
    "zone": "ridge",
    "s": 1.25,
    "y": 13.3
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": 43.02,
-   "z": 90.85,
-   "yaw": 24.1,
-   "zone": "ridge",
-   "y": 12.85,
-   "pitch": 16.3
   },
   {
    "k": "floe_ice_crystals_a",
@@ -11330,13 +10935,6 @@
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 40.28,
-   "z": 69.85,
-   "yaw": 177.0,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
    "x": 63.32,
    "z": 157.96,
    "yaw": 249.0,
@@ -11375,14 +10973,6 @@
   },
   {
    "k": "floe_snow_rock_b",
-   "x": 46.64,
-   "z": 120.15,
-   "yaw": 203.6,
-   "zone": "floe",
-   "s": 1.75
-  },
-  {
-   "k": "floe_snow_rock_b",
    "x": 74.32,
    "z": 216.65,
    "yaw": 216.6,
@@ -11397,13 +10987,6 @@
    "yaw": 356.5,
    "zone": "floe",
    "s": 1.75
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 41.0,
-   "z": 80.95,
-   "yaw": 163.6,
-   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_a",
@@ -11429,30 +11012,12 @@
   },
   {
    "k": "floe_snow_rock_a",
-   "x": 59.51,
-   "z": 162.67,
-   "yaw": 251.9,
-   "zone": "floe",
-   "s": 1.25,
-   "pitch": 16.9,
-   "y": 11.84
-  },
-  {
-   "k": "floe_snow_rock_a",
    "x": 64.18,
    "z": 201.45,
    "yaw": 219.0,
    "zone": "floe",
    "pitch": 28.0,
    "y": 12.74
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 38.33,
-   "z": 72.57,
-   "yaw": 198.5,
-   "zone": "floe",
-   "s": 0.75
   },
   {
    "k": "floe_snow_rock_b",
@@ -11475,14 +11040,6 @@
    "x": -7.44,
    "z": -56.76,
    "yaw": 84.1,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 54.44,
-   "z": 183.62,
-   "yaw": 343.7,
    "zone": "floe",
    "s": 0.75
   },
@@ -11541,15 +11098,6 @@
    "s": 0.75
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 56.65,
-   "z": 193.91,
-   "yaw": 247.8,
-   "zone": "floe",
-   "pitch": 15.7,
-   "y": 14.1
-  },
-  {
    "k": "floe_snow_rock_b",
    "x": -50.02,
    "z": -209.52,
@@ -11571,24 +11119,6 @@
    "z": 181.76,
    "yaw": 318.2,
    "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 43.94,
-   "z": 87.31,
-   "yaw": 313.6,
-   "zone": "floe",
-   "s": 1.75,
-   "pitch": 18.2,
-   "y": 11.96
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 38.02,
-   "z": 55.11,
-   "yaw": 117.7,
-   "zone": "floe",
-   "s": 0.75
   },
   {
    "k": "floe_snow_rock_a",
@@ -12106,15 +11636,6 @@
    "y": 11.1
   },
   {
-   "k": "floe_serac_b",
-   "x": 36.38,
-   "z": 77.67,
-   "yaw": 223.2,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 11.15
-  },
-  {
    "k": "floe_serac_a",
    "x": -52.33,
    "z": -185.43,
@@ -12272,15 +11793,6 @@
    "zone": "floe",
    "s": 0.8,
    "y": 13.08
-  },
-  {
-   "k": "floe_serac_a",
-   "x": 57.05,
-   "z": 199.97,
-   "yaw": 183.9,
-   "zone": "floe",
-   "s": 0.8,
-   "y": 13.96
   },
   {
    "k": "floe_serac_a",
@@ -12861,14 +12373,6 @@
    "s": 0.5
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": 41.95,
-   "z": 72.7,
-   "yaw": 309.8,
-   "zone": "floe",
-   "s": 0.35
-  },
-  {
    "k": "floe_ice_plate_a",
    "x": 29.51,
    "z": 62.81,
@@ -12925,14 +12429,6 @@
    "s": 0.35
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": 34.26,
-   "z": 59.27,
-   "yaw": 147.0,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
    "k": "floe_ice_crystals_b",
    "x": 34.85,
    "z": 72.78,
@@ -12947,14 +12443,6 @@
    "yaw": 55.6,
    "zone": "floe",
    "s": 0.35
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": 33.9,
-   "z": 61.06,
-   "yaw": 227.6,
-   "zone": "floe",
-   "s": 0.5
   },
   {
    "k": "floe_snow_rock_b",
@@ -13045,14 +12533,6 @@
    "s": 0.35
   },
   {
-   "k": "floe_ice_crystals_b",
-   "x": 39.7,
-   "z": 60.19,
-   "yaw": 172.7,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
    "k": "floe_snow_rock_a",
    "x": 20.87,
    "z": 76.71,
@@ -13067,15 +12547,6 @@
    "yaw": 52.9,
    "zone": "floe",
    "s": 0.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 73.23,
-   "z": 234.66,
-   "yaw": 268.7,
-   "zone": "floe",
-   "s": 0.75,
-   "pitch": 14.7
   },
   {
    "k": "floe_snow_drift",
@@ -13634,14 +13105,6 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 41.2,
-   "z": 94.68,
-   "yaw": 102.7,
-   "zone": "floe",
-   "pitch": 17.9
-  },
-  {
-   "k": "floe_snow_drift",
    "x": -51.51,
    "z": -142.66,
    "yaw": 159.3,
@@ -13679,14 +13142,6 @@
    "yaw": 158.2,
    "zone": "floe",
    "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 73.38,
-   "z": 246.95,
-   "yaw": 219.5,
-   "zone": "floe",
-   "pitch": 24.8
   },
   {
    "k": "floe_snow_drift",
@@ -13817,14 +13272,6 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 49.98,
-   "z": 172.71,
-   "yaw": 60.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
    "x": -30.44,
    "z": -105.55,
    "yaw": 268.7,
@@ -13911,14 +13358,6 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 67.85,
-   "z": 227.81,
-   "yaw": 316.0,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
    "x": -6.96,
    "z": 227.95,
    "yaw": 192.0,
@@ -13957,14 +13396,6 @@
    "x": -8.19,
    "z": 122.42,
    "yaw": 310.7,
-   "zone": "floe",
-   "s": 1.25
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 66.56,
-   "z": 215.86,
-   "yaw": 311.7,
    "zone": "floe",
    "s": 1.25
   },
@@ -14025,14 +13456,6 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 70.56,
-   "z": 223.43,
-   "yaw": 254.0,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
    "x": -8.12,
    "z": 182.6,
    "yaw": 315.4,
@@ -14045,15 +13468,6 @@
    "z": -191.86,
    "yaw": 206.7,
    "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": 76.42,
-   "z": 229.02,
-   "yaw": 200.8,
-   "zone": "floe",
-   "pitch": 8.4,
-   "y": 13.66
   },
   {
    "k": "floe_snow_drift",
@@ -28637,16 +28051,6 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 48.32,
-   "z": 173.28,
-   "yaw": 145.5,
-   "zone": "ridge",
-   "s": 0.75,
-   "y": 16.07,
-   "pitch": 11.2
-  },
-  {
-   "k": "floe_snow_drift",
    "x": 1.21,
    "z": 137.97,
    "yaw": 24.6,
@@ -28694,6 +28098,688 @@
    "s": 1.0,
    "y": 12.99,
    "pitch": -18.9
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 39.82,
+   "z": 61.32,
+   "yaw": 169.4,
+   "zone": "crevasse",
+   "y": 11.25,
+   "s": 1.0,
+   "pitch": 18.9
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 39.73,
+   "z": 61.34,
+   "yaw": 289.9,
+   "zone": "crevasse",
+   "y": 11.25,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 40.89,
+   "z": 64.13,
+   "yaw": 241.6,
+   "zone": "crevasse",
+   "y": 11.39,
+   "s": 0.75,
+   "pitch": 13.5
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 40.86,
+   "z": 64.14,
+   "yaw": 99.7,
+   "zone": "crevasse",
+   "y": 11.35,
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 42.15,
+   "z": 67.43,
+   "yaw": 146.9,
+   "zone": "crevasse",
+   "y": 11.24,
+   "s": 0.75,
+   "pitch": 18.4
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 41.78,
+   "z": 67.51,
+   "yaw": 207.6,
+   "zone": "crevasse",
+   "y": 11.2,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 42.53,
+   "z": 71.35,
+   "yaw": 264.3,
+   "zone": "crevasse",
+   "y": 11.38,
+   "s": 1.0,
+   "pitch": 14.8
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 42.11,
+   "z": 71.34,
+   "yaw": 255.3,
+   "zone": "crevasse",
+   "y": 11.38,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 42.22,
+   "z": 75.04,
+   "yaw": 34.0,
+   "zone": "crevasse",
+   "y": 11.55,
+   "s": 1.0,
+   "pitch": 31.4
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 40.66,
+   "z": 80.3,
+   "yaw": 35.9,
+   "zone": "crevasse",
+   "y": 11.2,
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 43.58,
+   "z": 89.37,
+   "yaw": 312.7,
+   "zone": "crevasse",
+   "y": 13.29,
+   "s": 1.0,
+   "pitch": 21.2
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 34.04,
+   "z": 55.56,
+   "yaw": 20.5,
+   "zone": "crevasse",
+   "y": 11.35,
+   "s": 0.5,
+   "pitch": 23.4
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 34.43,
+   "z": 55.59,
+   "yaw": 45.9,
+   "zone": "crevasse",
+   "y": 11.28,
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 33.86,
+   "z": 62.81,
+   "yaw": 315.6,
+   "zone": "crevasse",
+   "y": 11.33,
+   "s": 0.5,
+   "pitch": 27.5
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 35.33,
+   "z": 65.91,
+   "yaw": 157.5,
+   "zone": "crevasse",
+   "y": 11.22,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 35.25,
+   "z": 68.93,
+   "yaw": 4.0,
+   "zone": "crevasse",
+   "y": 11.45,
+   "s": 0.5,
+   "pitch": 33.6
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 35.96,
+   "z": 71.14,
+   "yaw": 227.0,
+   "zone": "crevasse",
+   "y": 11.37,
+   "s": 1.0,
+   "pitch": 27.4
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 36.09,
+   "z": 71.15,
+   "yaw": 13.9,
+   "zone": "crevasse",
+   "y": 11.37,
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 34.44,
+   "z": 77.09,
+   "yaw": 9.8,
+   "zone": "crevasse",
+   "y": 11.3,
+   "s": 0.5,
+   "pitch": 32.9
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 35.94,
+   "z": 84.67,
+   "yaw": 337.4,
+   "zone": "crevasse",
+   "y": 10.99,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 36.91,
+   "z": 87.61,
+   "yaw": 225.1,
+   "zone": "crevasse",
+   "y": 11.93,
+   "s": 1.0,
+   "pitch": 16.5
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 37.66,
+   "z": 87.38,
+   "yaw": 26.1,
+   "zone": "crevasse",
+   "y": 11.93,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 51.45,
+   "z": 122.09,
+   "yaw": 190.3,
+   "zone": "crevasse",
+   "y": 12.35,
+   "s": 0.5,
+   "pitch": 30.8
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 52.65,
+   "z": 125.39,
+   "yaw": 275.7,
+   "zone": "crevasse",
+   "y": 12.4,
+   "s": 1.0,
+   "pitch": 30.0
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 51.95,
+   "z": 132.0,
+   "yaw": 249.7,
+   "zone": "crevasse",
+   "y": 11.12,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 46.54,
+   "z": 123.08,
+   "yaw": 339.1,
+   "zone": "crevasse",
+   "y": 11.08,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 60.92,
+   "z": 157.38,
+   "yaw": 149.9,
+   "zone": "crevasse",
+   "y": 11.02,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 59.98,
+   "z": 165.43,
+   "yaw": 225.5,
+   "zone": "crevasse",
+   "y": 11.94,
+   "s": 0.5,
+   "pitch": 21.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 58.24,
+   "z": 168.14,
+   "yaw": 165.8,
+   "zone": "crevasse",
+   "y": 12.03,
+   "s": 0.5,
+   "pitch": 27.4
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 56.42,
+   "z": 170.8,
+   "yaw": 35.8,
+   "zone": "crevasse",
+   "y": 13.35,
+   "s": 0.75,
+   "pitch": 17.4
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 55.85,
+   "z": 173.57,
+   "yaw": 290.9,
+   "zone": "crevasse",
+   "y": 14.09,
+   "s": 0.75,
+   "pitch": 33.4
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 54.39,
+   "z": 182.04,
+   "yaw": 44.1,
+   "zone": "crevasse",
+   "y": 12.82,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 54.13,
+   "z": 184.92,
+   "yaw": 41.9,
+   "zone": "crevasse",
+   "y": 12.66,
+   "s": 0.75,
+   "pitch": 14.5
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 54.19,
+   "z": 186.66,
+   "yaw": 342.0,
+   "zone": "crevasse",
+   "y": 12.76,
+   "s": 0.5,
+   "pitch": 12.6
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 56.34,
+   "z": 191.63,
+   "yaw": 125.0,
+   "zone": "crevasse",
+   "y": 12.84,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 58.65,
+   "z": 197.57,
+   "yaw": 299.5,
+   "zone": "crevasse",
+   "y": 14.65,
+   "s": 0.75,
+   "pitch": 19.7
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 58.26,
+   "z": 197.77,
+   "yaw": 307.2,
+   "zone": "crevasse",
+   "y": 14.61,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 63.82,
+   "z": 205.62,
+   "yaw": 229.7,
+   "zone": "crevasse",
+   "y": 13.98,
+   "s": 1.0,
+   "pitch": 22.3
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 66.74,
+   "z": 211.06,
+   "yaw": 264.3,
+   "zone": "crevasse",
+   "y": 13.58,
+   "s": 0.5,
+   "pitch": 12.1
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 68.91,
+   "z": 213.44,
+   "yaw": 47.6,
+   "zone": "crevasse",
+   "y": 13.67,
+   "s": 1.0,
+   "pitch": 32.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 70.17,
+   "z": 216.44,
+   "yaw": 162.3,
+   "zone": "crevasse",
+   "y": 13.14,
+   "s": 0.75,
+   "pitch": 16.7
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 71.86,
+   "z": 219.4,
+   "yaw": 278.1,
+   "zone": "crevasse",
+   "y": 14.44,
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 77.1,
+   "z": 235.37,
+   "yaw": 187.0,
+   "zone": "crevasse",
+   "y": 15.12,
+   "s": 0.75,
+   "pitch": 25.2
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 79.0,
+   "z": 241.43,
+   "yaw": 7.0,
+   "zone": "crevasse",
+   "y": 14.19,
+   "s": 0.5,
+   "pitch": 26.9
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 79.56,
+   "z": 244.6,
+   "yaw": 126.1,
+   "zone": "crevasse",
+   "y": 14.69,
+   "s": 0.5,
+   "pitch": 18.4
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 80.51,
+   "z": 247.66,
+   "yaw": 288.3,
+   "zone": "crevasse",
+   "y": 15.66,
+   "s": 0.5,
+   "pitch": 18.2
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 81.42,
+   "z": 250.73,
+   "yaw": 325.4,
+   "zone": "crevasse",
+   "y": 16.13,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 82.85,
+   "z": 253.64,
+   "yaw": 204.3,
+   "zone": "crevasse",
+   "y": 15.93,
+   "s": 0.5,
+   "pitch": 13.1
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 54.69,
+   "z": 158.07,
+   "yaw": 250.6,
+   "zone": "crevasse",
+   "y": 11.72,
+   "s": 1.0,
+   "pitch": 14.0
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 54.62,
+   "z": 159.93,
+   "yaw": 79.1,
+   "zone": "crevasse",
+   "y": 11.74,
+   "s": 0.5,
+   "pitch": 29.8
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 52.91,
+   "z": 161.68,
+   "yaw": 242.7,
+   "zone": "crevasse",
+   "y": 12.25,
+   "s": 0.75,
+   "pitch": 16.5
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 53.7,
+   "z": 162.1,
+   "yaw": 201.9,
+   "zone": "crevasse",
+   "y": 12.22,
+   "s": 0.75
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 51.7,
+   "z": 164.66,
+   "yaw": 21.7,
+   "zone": "crevasse",
+   "y": 12.95,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 48.48,
+   "z": 170.7,
+   "yaw": 172.1,
+   "zone": "crevasse",
+   "y": 14.61,
+   "s": 0.75,
+   "pitch": 27.3
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 47.04,
+   "z": 177.76,
+   "yaw": 38.2,
+   "zone": "crevasse",
+   "y": 15.85,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 46.32,
+   "z": 188.58,
+   "yaw": 145.5,
+   "zone": "crevasse",
+   "y": 15.26,
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 51.04,
+   "z": 197.86,
+   "yaw": 199.4,
+   "zone": "crevasse",
+   "y": 14.5,
+   "s": 1.0,
+   "pitch": 22.7
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 54.14,
+   "z": 203.59,
+   "yaw": 338.6,
+   "zone": "crevasse",
+   "y": 15.36,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 54.77,
+   "z": 206.89,
+   "yaw": 226.8,
+   "zone": "crevasse",
+   "y": 14.25,
+   "s": 1.0,
+   "pitch": 27.8
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 57.76,
+   "z": 212.67,
+   "yaw": 53.6,
+   "zone": "crevasse",
+   "y": 13.9,
+   "s": 0.5
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 61.2,
+   "z": 218.26,
+   "yaw": 168.4,
+   "zone": "crevasse",
+   "y": 14.46,
+   "s": 0.75,
+   "pitch": 22.6
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 65.68,
+   "z": 225.68,
+   "yaw": 198.9,
+   "zone": "crevasse",
+   "y": 14.83,
+   "s": 0.5,
+   "pitch": 17.0
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 66.59,
+   "z": 225.34,
+   "yaw": 269.3,
+   "zone": "crevasse",
+   "y": 14.75,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 67.42,
+   "z": 231.42,
+   "yaw": 125.2,
+   "zone": "crevasse",
+   "y": 14.53,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 68.12,
+   "z": 234.55,
+   "yaw": 52.7,
+   "zone": "crevasse",
+   "y": 13.99,
+   "s": 0.5,
+   "pitch": 31.5
+  },
+  {
+   "k": "floe_ice_crystals_b",
+   "x": 69.26,
+   "z": 237.62,
+   "yaw": 340.6,
+   "zone": "crevasse",
+   "y": 14.49,
+   "s": 0.35
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 70.25,
+   "z": 240.71,
+   "yaw": 355.8,
+   "zone": "crevasse",
+   "y": 15.15,
+   "s": 1.0,
+   "pitch": 21.3
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": 71.01,
+   "z": 243.82,
+   "yaw": 211.2,
+   "zone": "crevasse",
+   "y": 15.51,
+   "s": 1.0,
+   "pitch": 23.4
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 73.17,
+   "z": 249.86,
+   "yaw": 85.7,
+   "zone": "crevasse",
+   "y": 17.62,
+   "s": 1.0,
+   "pitch": 19.2
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": 73.55,
+   "z": 253.09,
+   "yaw": 287.7,
+   "zone": "crevasse",
+   "y": 16.97,
+   "s": 0.5,
+   "pitch": 18.4
+  },
+  {
+   "k": "floe_ice_crystals_a",
+   "x": 73.67,
+   "z": 253.05,
+   "yaw": 171.0,
+   "zone": "crevasse",
+   "y": 16.89,
+   "s": 0.75
   }
  ],
  "decks": [
@@ -31119,6 +31205,90 @@
     [
      -61.14,
      255.24
+    ]
+   ]
+  ],
+  "crevasse": [
+   [
+    [
+     37,
+     51
+    ],
+    [
+     36.2,
+     60
+    ],
+    [
+     39.4,
+     70
+    ],
+    [
+     37.6,
+     80
+    ],
+    [
+     40.6,
+     89
+    ],
+    [
+     41,
+     97
+    ]
+   ],
+   [
+    [
+     47.5,
+     118
+    ],
+    [
+     49,
+     124
+    ],
+    [
+     49.5,
+     130
+    ],
+    [
+     50,
+     136
+    ]
+   ],
+   [
+    [
+     57,
+     153
+    ],
+    [
+     58.4,
+     160
+    ],
+    [
+     51.5,
+     173
+    ],
+    [
+     49.5,
+     187
+    ],
+    [
+     55.5,
+     199
+    ],
+    [
+     62,
+     211
+    ],
+    [
+     69.5,
+     223
+    ],
+    [
+     73,
+     236
+    ],
+    [
+     79,
+     256
     ]
    ]
   ]

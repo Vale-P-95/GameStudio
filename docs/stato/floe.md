@@ -4,6 +4,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - Riva dei cacciatori (16 pezzi), memoria del suolo all'accampamento, luoghi con una funzione (PR 762).
+- Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili.
 
 ## Decisioni e perché
 
