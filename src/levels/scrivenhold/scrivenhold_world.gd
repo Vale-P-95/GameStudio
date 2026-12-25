@@ -218,6 +218,16 @@ func _build_level_content() -> void:
 	add_child(voices)
 
 
+## The paper makers of the canal court: the only house of the city with a furnished inside so far.
+func _furnished_houses() -> Array[Node3D]:
+	var houses: Array[Node3D] = []
+	for house in objects.buildings():
+		for door: Dictionary in house.get_meta(&"doors"):
+			if door.has("room") and not house in houses:
+				houses.append(house)
+	return houses
+
+
 ## The materials of the city: wet stone on the avenue, since it has just rained, and brighter
 ## glass in the street lamps.
 func _dress_the_stone() -> void:
