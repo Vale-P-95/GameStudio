@@ -36,6 +36,7 @@ const RIDGE_CEDAR := {
 	"atlas": "cedar",
 	"lod_ends": [60.0, 170.0],
 	"visible_to": 1100.0,
+	"foot": [4.8, 3.5],
 }
 const GREAT_CEDAR := {
 	"model": "tree_cedar_great", "atlas": "cedar", "lod_ends": [140.0, 320.0], "visible_to": 1400.0
@@ -447,6 +448,10 @@ func _build_watch_ridge() -> void:
 			BARK
 		)
 		_dress_cedar(root, "Cedar_%s" % cedar["id"], ground_at, RIDGE_CEDAR)
+		var trunk := root.get_node("Cedar_%s" % cedar["id"]) as Node3D
+		var middle := Vector3.DOWN * CEDAR_HEIGHT * 0.5
+		var foot := TrunkBodies.new().foot(Transform3D(Basis(), middle), RIDGE_CEDAR["foot"])
+		trunk.find_children("*", "CollisionShape3D", true, false)[0].add_sibling(foot)
 		var top := ground_at + Vector3(0.0, float(cedar["platform_y"]), 0.0)
 		platform_tops[cedar["id"]] = top
 		_add_solid_cylinder(

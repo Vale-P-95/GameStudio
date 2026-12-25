@@ -2,7 +2,9 @@
 ## player needs, and their day goes round without jumps.
 extends GdUnitTestSuite
 
-const LANDS: Array[String] = ["hollow_plains", "cedar_deep", "eight_vales"]
+const LANDS: Array[String] = [
+	"stillmere", "cedar_deep", "hollow_plains", "eight_vales", "narrows", "floe", "scrivenhold"
+]
 const PEOPLE := "res://src/levels/%s/data/%s_people.json"
 const LAYOUT := "res://src/levels/%s/data/%s_layout.json"
 ## Nobody stops closer than this to the middle of a path (m).
@@ -40,7 +42,7 @@ func test_files_name_figures_and_clips_that_exist() -> void:
 			assert_bool(ids.has(person["id"])).is_false()
 			ids[person["id"]] = true
 			assert_array(Array(Villager.figures())).contains([person["figure"]])
-			for step: Dictionary in person["steps"]:
+			for step: Dictionary in VillagerRoutine.all_steps(person):
 				var clip: String = step.get("clip", "")
 				var known := clip == "" or library.animator.has_animation(clip)
 				assert_bool(known).override_failure_message(clip).is_true()
@@ -58,7 +60,7 @@ func test_nobody_stops_on_a_path_or_where_one_rests() -> void:
 	for land in LANDS:
 		var layout := VillageLife.read(LAYOUT % [land, land])
 		for person: Dictionary in VillageLife.read(PEOPLE % [land, land])["people"]:
-			for step: Dictionary in person["steps"]:
+			for step: Dictionary in VillagerRoutine.all_steps(person):
 				if not step.has("at"):
 					continue
 				var at := Vector2(step["at"][0], step["at"][1])

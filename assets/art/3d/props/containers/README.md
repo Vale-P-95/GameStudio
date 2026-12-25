@@ -2,14 +2,14 @@
 
 56 modelli costruiti in Blender via script, senza crediti, dalle 15 tavole approvate (`assets/art/concept/containers/`):
 per ognuna delle sette terre i sei contenitori, il nascondiglio e il segno che lo tradisce da lontano.
-Superfici 4K condivise con le armi, importate compresse (BC7, le normali RGTC) con mipmap; nessuna texture propria. Progetto: `design/mechanics/scrigni-e-ricompense.md`.
+Superfici 4K condivise con le armi, importate compresse (BC7) con mipmap; nessuna texture propria. Progetto: `design/mechanics/scrigni-e-ricompense.md`.
 
 - **Rifarli:** `python build.py <cartella> [nomi]` in `tools/blender/containers/` (serve `bpy` 5.3), poi
   `link_weapon_materials.py`. Anteprima senza Godot: `preview.py`. Nel motore: `tools/godot/container_shots.gd`.
 - **Nomi:** `prop_<terra>_<bundle|basket|long_case|trunk|casket|page_case|cache|cache_sign>.glb`.
 - **Misure:** in metri, origine a terra al centro, fronte verso +Z.
 - **Nel gioco:** `ContainerModel.create("stillmere_trunk", &"iron")`, poi `open()` (o `open(true)` se già aperto nel salvataggio).
-  Le parti `Tier_iron` e `Tier_copper` sono il segno di valore. **Niente è ancora posato nelle terre** e nessuna regola di ricompensa è collegata.
+  Le parti `Tier_iron` e `Tier_copper` sono il segno di valore. Le parti `Coins`, `Goods` e `Pages` sono il contenuto: spariscono quando Wren le prende. I punti stanno in `src/levels/<terra>/data/<terra>_containers.json`.
 - **Controllo:** `production/qa/evidence/contenitori/`.
 
 ## Per chi li posa
