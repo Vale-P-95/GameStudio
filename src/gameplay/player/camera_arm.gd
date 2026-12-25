@@ -163,7 +163,7 @@ func _slip_in(
 	space: PhysicsDirectSpaceState3D, hold: Vector3, way: Vector3, solid: float, most: float
 ) -> void:
 	if most > solid:
-		_sweep.collision_mask = _now_mask
+		_sweep.collision_mask = mask & ~DRAWN_LAYER
 		_sweep.exclude = exclude
 		_sweep.transform.origin = hold + way * most
 		_sweep.motion = Vector3.ZERO

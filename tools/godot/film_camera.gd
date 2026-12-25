@@ -97,9 +97,19 @@ func _fight() -> void:
 	foe.reset_physics_interpolation()
 	_wren.lock_on.set_target(foe)
 	for i in int(_seconds * 60.0):
-		foe.global_position = CameraFoe.spot_at(_spot, i / 60.0)
+		foe.global_position = _before_walls(CameraFoe.spot_at(_spot, i / 60.0))
 		_wren.input.move = Vector2(0.8 if i % 120 < 60 else -0.8, 0.0)
 		await get_tree().physics_frame
+
+
+func _before_walls(to: Vector3) -> Vector3:
+	var chest := Vector3.UP * 0.9
+	var ray := PhysicsRayQueryParameters3D.create(_spot + chest, to + chest, 1)
+	var hit := _wren.get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty():
+		return to
+	var room: float = _spot.distance_to(hit["position"] - chest) - 0.6
+	return _spot + (to - _spot).limit_length(maxf(room, 1.2))
 
 
 func _walk() -> void:
