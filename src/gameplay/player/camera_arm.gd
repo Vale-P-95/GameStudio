@@ -8,6 +8,11 @@
 class_name CameraArm
 extends RefCounted
 
+## Walls as they are drawn, with every beam and stone: only the way back to the lens asks them. The
+## point it hangs from, near her body, would tremble along them.
+const DRAWN_LAYER := 128
+## They count from this far from the hold (m).
+const DRAWN_FROM := 0.35
 ## Room kept around the lens (m).
 const RADIUS := 0.2
 ## The point the camera hangs from keeps this much more: a ball that starts against a wall is
@@ -35,6 +40,8 @@ const THIN_SPEED := 14.0
 const SLIP_SPEED := 18.0
 ## How quickly the speed of the way in follows what is needed (s).
 const IN_SMOOTH := 0.045
+## Seconds with nothing pushing it in before it goes out again.
+const OUT_WAIT := 0.12
 ## Smoothing of the way out (s) and its highest speed (m/s).
 const OUT_SMOOTH := 0.3
 const OUT_SPEED := 7.0
@@ -44,12 +51,16 @@ const WIDEN_SPEED := 40.0
 const RATE_SMOOTH := 0.05
 
 ## Layers that stop the camera.
-var mask := 1
+var mask := 1:
+	set(value):
+		mask = value
+		_now_mask = value
 var exclude: Array[RID] = []
 ## Length now (m) and its speed (m/s, negative on the way in).
 var length := 0.0
 var speed := 0.0
 
+var _now_mask := 1
 var _ball := SphereShape3D.new()
 var _sweep := PhysicsShapeQueryParameters3D.new()
 var _ray := PhysicsRayQueryParameters3D.new()
@@ -58,6 +69,9 @@ var _last_look := Vector2.ZERO
 var _drift := Vector3.ZERO
 var _turning := Vector2.ZERO
 var _covered := 0.0
+## Seconds since something last pushed it in, and how far.
+var _calm := 1.0
+var _in_goal := 0.0
 var _last_wanted := 0.0
 ## The lens is on its way in from behind something thin.
 var _is_crossing := false
@@ -82,6 +96,7 @@ func reset(space: PhysicsDirectSpaceState3D, hold: Vector3, look: Vector2, wante
 	_last_look = look
 	_covered = 0.0
 	_is_crossing = false
+	_calm = 1.0
 	speed = 0.0
 	_last_wanted = wanted
 	length = free_length(space, hold, look, wanted, false)
@@ -113,7 +128,10 @@ func step(
 			var free := free_length_after(time, space, hold, look, wanted)
 			goal = minf(goal, free)
 			hurry = maxf(hurry, (length - free) / time)
+	_calm += delta
 	if goal < length:
+		_calm = 0.0
+		_in_goal = goal
 		speed = lerpf(speed, -hurry, 1.0 - exp(-delta / IN_SMOOTH))
 		length = maxf(length + speed * delta, goal)
 	elif (
@@ -124,6 +142,10 @@ func step(
 		# Nothing holds it: a wider view asked by the game comes at the pace of the game.
 		length = wanted
 		speed = 0.0
+	elif _calm < OUT_WAIT:
+		# Between a leaf and the next it would go in and out by a hand: it slows down and waits.
+		speed = lerpf(speed, 0.0, 1.0 - exp(-delta / IN_SMOOTH))
+		length = minf(length, maxf(length + speed * delta, _in_goal))
 	else:
 		_go_out(goal, delta)
 	_last_wanted = wanted
@@ -141,7 +163,7 @@ func _slip_in(
 	space: PhysicsDirectSpaceState3D, hold: Vector3, way: Vector3, solid: float, most: float
 ) -> void:
 	if most > solid:
-		_sweep.collision_mask = mask
+		_sweep.collision_mask = _now_mask
 		_sweep.exclude = exclude
 		_sweep.transform.origin = hold + way * most
 		_sweep.motion = Vector3.ZERO
@@ -197,7 +219,9 @@ func slide(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3) -> Vect
 		return to
 	var way := (to - from) / far
 	_ball.radius = RADIUS + SKIN
+	_now_mask = mask & ~DRAWN_LAYER
 	var free := _sweep_free(space, from, way, far)
+	_now_mask = mask
 	_ball.radius = RADIUS
 	return from + way * free
 
@@ -253,7 +277,9 @@ func _sweep_free(
 ) -> float:
 	if far <= 0.0:
 		return 0.0
-	_sweep.collision_mask = mask
+	if _now_mask & DRAWN_LAYER:
+		return _sweep_drawn(space, from, way, far)
+	_sweep.collision_mask = _now_mask
 	_sweep.exclude = exclude
 	_sweep.transform.origin = from
 	_sweep.motion = way * far
@@ -265,8 +291,32 @@ func _sweep_free(
 	return _ray_free(space, from, way, far)
 
 
+## With the walls as they are drawn: a stone or a beam right beside her does not count, or the
+## view would jump into her at each of them.
+func _sweep_drawn(
+	space: PhysicsDirectSpaceState3D, from: Vector3, way: Vector3, far: float
+) -> float:
+	var full := _now_mask
+	_now_mask = full & ~DRAWN_LAYER
+	var free := _sweep_free(space, from, way, far)
+	_now_mask = full
+	if free <= DRAWN_FROM:
+		return free
+	_sweep.collision_mask = DRAWN_LAYER
+	_sweep.transform.origin = from + way * DRAWN_FROM
+	_sweep.motion = way * (free - DRAWN_FROM)
+	var share := space.cast_motion(_sweep)[0]
+	if share > 0.0:
+		return DRAWN_FROM + share * (free - DRAWN_FROM)
+	# The lens would start against it: what counts is whether it covers her.
+	_now_mask = DRAWN_LAYER
+	var seen := _ray_free(space, from, way, free)
+	_now_mask = full
+	return seen if seen > DRAWN_FROM else free
+
+
 func _ray_free(space: PhysicsDirectSpaceState3D, from: Vector3, way: Vector3, far: float) -> float:
-	_ray.collision_mask = mask
+	_ray.collision_mask = _now_mask
 	_ray.exclude = exclude
 	_ray.hit_back_faces = false
 	_ray.hit_from_inside = false
@@ -284,7 +334,7 @@ func _is_thin_at(
 	var side := back.cross(Vector3.UP).normalized()
 	if side == Vector3.ZERO:
 		return false
-	_ray.collision_mask = mask
+	_ray.collision_mask = _now_mask
 	_ray.exclude = exclude
 	_ray.hit_back_faces = true
 	_ray.hit_from_inside = true

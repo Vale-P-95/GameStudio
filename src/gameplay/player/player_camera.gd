@@ -6,6 +6,9 @@
 class_name PlayerCamera
 extends Node
 
+## How fast a wall takes the room over her shoulder, and gives it back (m/s).
+const ROOM_TAKEN := 6.0
+const ROOM_GIVEN := 1.2
 ## Physics ticks in which the view follows Wren exactly after a snap: her interpolated place is
 ## still the old one in the first of them.
 const SNAP_TICKS := 3
@@ -74,7 +77,7 @@ const MIN_PIVOT := 0.7
 @export var follow_time := 0.1
 @export var follow_time_up := 0.16
 ## World layers that stop the camera.
-@export_flags_3d_physics var wall_mask := 1
+@export_flags_3d_physics var wall_mask := 129
 ## Height kept over the water while she looks up from it (m).
 @export var water_gap := 0.2
 @export_group("Close to a wall")
@@ -142,6 +145,8 @@ var _shelter_ceiling := INF
 var _giant: CreatureData
 var _base_fov := 75.0
 var _focus_left := 0.0
+## Room over her shoulder that the walls take away (m).
+var _no_room := 0.0
 ## The view goes to its place at once in the next frame, and until this physics tick.
 var _is_cut := false
 var _cut_until := 0
@@ -328,9 +333,11 @@ func _update_close_view(space: PhysicsDirectSpaceState3D, middle: Vector3, delta
 	room = minf(room, _arm.free_length_after(CLOSE_AHEAD, space, middle, look, from))
 	var near := 1.0 - smoothstep(minf(close_to, from * 0.5), from, room)
 	near *= 1.0 - ease(aim_blend, -2.0)
-	var moved := MovementMath.smooth_damp(
-		_close_blend, near, _close_speed.x, close_time * 0.5, delta
-	)
+	var moved := Vector2(near, 0.0)
+	if delta > 0.0:
+		moved = MovementMath.smooth_damp(
+			_close_blend, near, _close_speed.x, close_time * 0.5, delta
+		)
 	_close_blend = moved.x
 	_close_speed.x = moved.y
 	if _close_blend < 0.01 and near == 0.0:
@@ -341,8 +348,10 @@ func _update_close_view(space: PhysicsDirectSpaceState3D, middle: Vector3, delta
 	var gain: float = beside.call(-_close_to_side) - beside.call(_close_to_side)
 	if gain > (0.05 if _close_blend < 0.05 and not _locked() else SIDE_GAIN):
 		_close_to_side = -_close_to_side
-	if _close_blend < 0.05:
+	if _close_blend < 0.05 or delta <= 0.0:
 		_close_side = _close_to_side
+		_close_speed.y = 0.0
+		return
 	moved = MovementMath.smooth_damp(
 		_close_side, _close_to_side, _close_speed.y, close_time * 0.5, delta
 	)
@@ -379,24 +388,23 @@ func _place(delta: float) -> void:
 	_is_cut = false
 	if not _last_feet.is_finite() or feet.distance_to(_last_feet) > MOVED:
 		cut = true
-		_close_blend = 0.0
-		_close_speed = Vector2.ZERO
 	_last_feet = feet
 	# The nearer the camera, the less it may lag: a step would carry her out of the view.
 	var near := clampf(_arm.length / LOOSE_FROM, 0.15, 1.0)
 	_follow(feet + _offset, 0.0 if cut else delta, near)
-	_arm.mask = wall_mask
+	# The drawn walls are only in the rooms: out in the open nobody pays for asking them.
+	_arm.mask = wall_mask if is_finite(ceiling) else wall_mask & ~CameraArm.DRAWN_LAYER
 	var body := pcam.follow_target as CollisionObject3D
 	if body != null:
 		_arm.exclude = [body.get_rid()]
 	var over := feet + Vector3.UP * CHEST
 	var middle := _arm.slide(space, _arm.rise(space, over, feet + _offset), _hold)
-	_update_close_view(space, middle, delta)
+	_update_close_view(space, middle, 0.0 if cut else delta)
 	var beside := shoulder_offset(aim_shoulder * ease(aim_blend, -2.0), _view_yaw())
 	beside += _shoulder(_close_side) * _close_blend
 	var up := _arm.slide(space, middle, middle + Vector3.UP * beside.y)
 	_watch_water(0.0 if cut else delta)
-	var hold := _arm.slide(space, up, up + beside * Vector3(1.0, 0.0, 1.0))
+	var hold := _step_aside(space, up, beside * Vector3(1.0, 0.0, 1.0), 0.0 if cut else delta)
 	var look := _look()
 	var wanted := _wanted * _water_view.y
 	if cut:
@@ -406,6 +414,23 @@ func _place(delta: float) -> void:
 	pcam.set_third_person_rotation(Vector3(look.x, look.y, 0.0))
 	pcam.follow_offset = hold - feet
 	pcam.spring_length = _arm.length
+
+
+## Over her shoulder, as far as there is room. The room is taken away fast and given back slowly:
+## in a corner it comes and goes from one frame to the next.
+func _step_aside(
+	space: PhysicsDirectSpaceState3D, from: Vector3, by: Vector3, delta: float
+) -> Vector3:
+	var far := by.length()
+	if far < 0.001:
+		_no_room = 0.0
+		return from
+	var less := far - from.distance_to(_arm.slide(space, from, from + by))
+	if delta > 0.0:
+		var pace := ROOM_TAKEN if less > _no_room else ROOM_GIVEN
+		less = move_toward(_no_room, less, pace * delta)
+	_no_room = less
+	return from + by * clampf(1.0 - less / far, 0.0, 1.0)
 
 
 ## Eases the point the camera hangs from toward `goal`; at once with no `delta`.

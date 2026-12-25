@@ -73,6 +73,7 @@ func _measure(room: StringName, _from: StringName) -> void:
 func _look_around(flood: FloorFlood, _from: int, corner: int) -> void:
 	# The floor knows only the ways from the start: she begins each of them there.
 	await _stand(flood.spots[0])
+	_meter.skip()
 	_gaze.restart()
 	var line := flood.way_to(corner)
 	var next := 0
