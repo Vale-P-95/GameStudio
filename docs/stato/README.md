@@ -1,0 +1,21 @@
+# Stato del progetto in pagine brevi
+
+Serve a ripartire in un thread nuovo senza rileggere conversazioni lunghe: **leggi solo la pagina che ti serve**. Non sostituisce i documenti di `design/` e `docs/`, che vincono in caso di differenze. Chi finisce un lavoro aggiorna la sua pagina nella stessa PR.
+
+| Pagina | Cosa contiene |
+| --- | --- |
+| [priorita-valerio.md](priorita-valerio.md) | Lista di Valerio del 24/12, cose rimandate |
+| [stillmere.md](stillmere.md) | Stillmere, kelpie, Sentina |
+| [cedar-deep.md](cedar-deep.md) | Cedar Deep |
+| [hollow-plains.md](hollow-plains.md) | Hollow Plains |
+| [eight-vales.md](eight-vales.md) | Eight Vales |
+| [narrows.md](narrows.md) | Narrows |
+| [floe.md](floe.md) | Floe |
+| [scrivenhold.md](scrivenhold.md) | Scrivenhold, castello |
+| [wren.md](wren.md) | Modello, animazioni, armi |
+| [creature.md](creature.md) | Creature, bestiario, combattimento, licenze 3D |
+| [grafica-prestazioni.md](grafica-prestazioni.md) | Tecniche, millisecondi, memoria video, bug |
+| [interfaccia-audio-gioco.md](interfaccia-audio-gioco.md) | Menu, audio, inventario, viaggi, interni |
+| [narrativa-concept.md](narrativa-concept.md) | Trama, tavole, Higgsfield |
+
+File grandi che esistono **solo** nella cartella condivisa del progetto (resta anche se un thread si chiude): `materiali-sorgenti/` (2,8 GB, sorgenti dei materiali), `sorgenti-creature/` (0,9 GB), `lfs-cache/`, `notes/`, `ambienti/`, `lavoro/`, `ambienti/scrigni-modelli/strumenti/`. Non cancellarli.

@@ -1,0 +1,28 @@
+# Hollow Plains
+
+Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+
+## Stato
+- Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
+- Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
+
+## Decisioni e perché
+- I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737).
+- Ogni zona del borgo ha il suo file in data/zones, per lavorare in parallelo.
+
+## PR
+- Unite: 521, 692, 697, 711, 736, 737.
+- Aperta: 720.
+
+## Problemi aperti
+- Ombra che manca con antialiasing 2x: la PR 720 dice di non unire prima di averla corretta.
+- Restano rari fotogrammi oltre 33 ms; lampi di luce segnalati e mai riprodotti.
+- Il tunnel non porta ancora alla piazza; colori e luce più piatti della tavola.
+- Millisecondi di mura e fontana non misurati sulla 1660 Super.
+
+## Prossimo passo
+Sbloccare la PR 720, poi misura in QHD.
+
+## Dove leggere
+- [livelli](../../design/levels/hollow-plains/)
+- [misure](../tech/misure-prestazioni.md)
