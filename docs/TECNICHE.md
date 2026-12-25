@@ -21,6 +21,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Rilievo vero: pietre ritagliate | adattata | in uso | muri e fontana delle Pianure senza cuscini gonfi | [scheda](#pietre-ritagliate-una-per-una) |
 | Rilievo vero: suolo | adattata | spenta | cambia a colpo d'occhio; manca la misura sul PC | [scheda](#rilievo-vero-delle-superfici) |
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
+| Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
+| Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
+| Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
 | Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 28 ricette, 20 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
@@ -91,6 +94,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 |---|---|---|---|---|
 | Sonda del borgo | inventata | in uso | dice quale parte pesa | [scheda](#sonda-del-borgo) |
 | Mappa dei costi | inventata | in uso | stessa misura per ogni terra | [scheda](#mappa-dei-costi) |
+| Laboratorio della luce | inventata | in uso | prova luce e colori di una terra senza ricaricarla | [scheda](#laboratorio-della-luce) |
 | Lente dei costi | inventata | in uso | trova gli oggetti sprecati | [scheda](#lente-dei-costi) |
 | Camminata anti pop-in | inventata | in uso | ha trovato uno scatto ogni 0,4 s | [scheda](#camminata-anti-pop-in-popin_walk) |
 | Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
@@ -106,6 +110,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
 | Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
 | Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
+| Luce morbida cotta nei modelli | trovata | scartata | su paesano e casa la differenza quasi non si vede | [scheda](#luce-morbida-cotta-nei-modelli) |
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
 | HairMesh | trovata | scartata per ora | capelli peggiori di quelli di oggi | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
@@ -232,6 +237,31 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** 11,3 MB di memoria video per materiale a 2048, 3,3 MB a 1024 (calcolati). Millisecondi **non misurati**.
 - **Limiti:** 68 materiali controllati solo su tavole piatte. Un materiale nuovo sostituisce il vecchio, non si aggiunge.
 - **Dove sta:** [README della libreria](../assets/art/environments/library3d/README.md), PR 733.
+
+### Tavolozza della terra
+- **Stato:** in uso; valori propri di ogni terra. Costo sul PC da misurare.
+- **Problema:** nelle tavole le ombre sono brune o blu profonde e i toni medi scuri; nel gioco erano viola e slavate.
+- **Come funziona:** una tabella 3D di colori (33 per lato) che il passaggio finale di Godot legge una volta per punto. Si calcola in OKLab, dove cambiare la luminosità non cambia la tinta: contrasto sopra e sotto un perno, viola delle ombre verso il bruno, azzurri più pieni. Di notte svanisce in 9 gradini.
+- **Come si usa:** blocco `grade` in `day_cycle` nel file dei preset di luce della terra; `--no-land-grade` la spegne per confrontare. I valori si provano con il [laboratorio della luce](#laboratorio-della-luce).
+- **Misurato:** cloud: circa 1 MB di memoria video a terra. Test in `tests/unit/rendering/test_land_grade.gd`.
+- **Limiti:** cambia tutta l'immagine, quindi corregge la tinta ma non può inventare una luce che manca. Non è il filtro abbandonato con D-050: niente grana, carta o vignetta. Fiori e stoffe viola restano viola.
+- **Dove sta:** `src/rendering/land_grade.gd`, `src/levels/atmosphere/day_night_cycle.gd`.
+
+### Luce d'ombra dal cielo dipinto
+- **Stato:** in uso nelle terre che la chiedono. Costo sul PC da misurare.
+- **Problema:** l'ombra aveva un colore solo, viola, uguale da ogni lato.
+- **Come funziona:** la luce ambiente viene in parte dal cielo già dipinto: chi guarda in su prende l'azzurro, chi guarda in giù il colore del suolo (`ground`), come un rimbalzo caldo.
+- **Come si usa:** `sky_light` (0-1), `ground_drop` e `ground` per ora, nei preset di luce.
+- **Limiti:** non sa se qualcosa copre il cielo: per quello c'è la PR 720, che si può sommare.
+- **Attenzione ai colori opposti:** un orizzonte arancio sotto un cielo blu dà malva anche in alto, e la neve lo prende. Al Floe l'orizzonte è grigio caldo e l'oro sta solo nell'alone del sole.
+- **Dove sta:** `src/levels/atmosphere/`, `assets/art/shaders/storybook_sky.gdshader`.
+
+### Sfumature senza bande
+- **Stato:** in uso. Costo sul PC da misurare (la guida di Godot lo dà per molto piccolo).
+- **Problema:** su foschia, neve e acqua le sfumature lente possono mostrare gradini di colore.
+- **Come funziona:** `rendering/anti_aliasing/quality/use_debanding`: un rumore sotto la soglia visibile, aggiunto dopo la tavolozza della terra, nello stesso passaggio.
+- **Misurato:** cloud: il cielo ingrandito non mostrava bande nemmeno prima, perché il suo shader ha già la correzione propria.
+- **Dove sta:** `project.godot`.
 
 ### Superfici proprie di Stillmere
 - **Stato:** in uso (PR 654).
@@ -698,7 +728,22 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** dopo modifiche a molti modelli l'import torna lungo. I file LFS si riscaricano a ogni giro (11 GB, sopra il limite delle cache di GitHub).
 - **Dove sta:** `tools/ci/`, `.github/workflows/godot-ci.yml`.
 
+### Laboratorio della luce
+- **Stato:** in uso.
+- **Problema:** ogni prova di luce ricostruiva la terra, un minuto e mezzo ogni volta.
+- **Come funziona:** costruisce la terra una volta e resta in attesa; ogni file `.job` nella cartella rifà le stesse viste con altri preset, altri valori dell'acqua o dei materiali.
+- **Come si usa:** `tools/godot/light_lab.tscn -- <terra> <cartella>`; il formato è in testa allo script. Funziona anche nel cloud.
+- **Misurato:** cloud: circa 30 secondi per vista a 960x540.
+- **Limiti:** dopo un cambio di ora aspetta che il cielo si ridipinga: senza, la notte usciva rosa. Non misura i tempi.
+- **Dove sta:** `tools/godot/light_lab.gd`.
+
 ## Scartate
+
+### Luce morbida cotta nei modelli
+- **Perché si era provata:** consigliata dalla ricerca sui video (terzo giro): un'ombra ambiente dolce già nel modello.
+- **Come funzionava:** luce del cielo e incavi calcolati in Blender; nella texture per un paesano (`net_mender`), nei colori dei vertici per una casa (`coast_house_pink`), perché le case condividono le texture. Nessuna memoria in più.
+- **Perché no:** sul paesano il cambiamento quasi non si vede, e i pezzi sovrapposti (scialle, occhi) uscivano neri e sono rimasti fuori. Sulla casa le pareti sotto il tetto sono un po' più profonde, ma ogni edificio e ogni suo livello di dettaglio andrebbe ricotto, e la PR 720 fa lo stesso lavoro mentre si gioca. Da riprendere solo se la 720 costa troppo.
+- **Dove sta:** non unita; confronto in `production/qa/evidence/environments/luce-morbida-2026-12-25.jpg`.
 
 ### Pennellate ancorate in lontananza
 - **Perché si era provata:** erba, chiome e suolo lontani sono masse uniformi.

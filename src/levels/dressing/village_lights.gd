@@ -58,9 +58,9 @@ static func build(host: Node3D, data: Dictionary, height_at: Callable) -> Villag
 	return lights
 
 
-## Share of its full energy that a lamp gives at an hour of the day.
-static func lamp_share(hour: float) -> float:
-	return lerpf(1.0, DAY_SHARE, DayNightCycle.shaft_strength(hour))
+## Share of its full energy that a lamp gives at an hour of the day; `day` is what it keeps at noon.
+static func lamp_share(hour: float, day := DAY_SHARE) -> float:
+	return lerpf(1.0, day, DayNightCycle.shaft_strength(hour))
 
 
 func _process(delta: float) -> void:
@@ -81,7 +81,7 @@ func _follow_clock() -> void:
 		_clock = _find_clock()
 		if _clock == null:
 			return
-	_share = lamp_share(_clock.time_of_day)
+	_share = lamp_share(_clock.time_of_day, _clock.lamp_day)
 	_night = DayNightCycle.night_amount(_clock.time_of_day)
 
 
