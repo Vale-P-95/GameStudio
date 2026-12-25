@@ -38,6 +38,9 @@ const LEAF_MATERIAL := "M_HP_HouseLeaf"
 ## Shared 4K surfaces (materials/surfaces/README.md) worn by the rock and the ice of the Floe.
 const FLOE_ROCK := "res://assets/art/environments/materials/floe/floe_rock_%s.webp"
 const FLOE_ICE := "res://assets/art/environments/materials/floe/floe_ice_%s.webp"
+## Pieces whose loose surface is snow: they wear the one of the ground.
+const FLOE_SNOWY: Array[String] = ["floe_ice_plate", "floe_sea_ice", "floe_snow_"]
+const FLOE_SNOW_TINT := Color(0.84, 0.90, 0.98)
 const FLOE_BONE := "res://assets/art/environments/materials/floe/floe_bone_%s.webp"
 const FLOE_WOOD := "res://assets/art/environments/materials/floe/floe_wood_%s.webp"
 ## Surface of the GLB -> shader.
@@ -55,12 +58,37 @@ const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 const LEAF_LAND := "mountain"
 const LEAF_LOOKS := {
 	"": {"tall": 1.6, "sway_amplitude": 0.05},
-	"bamboo": {"tall": 9.0, "sway_amplitude": 0.10, "tint": Vector3(0.62, 0.80, 0.62)},
+	# Board 04: deep green with blue shade in the heart of the clump, gold only at the tips.
+	"bamboo":
+	{
+		"tall": 9.0,
+		"sway_amplitude": 0.10,
+		"tint": Vector3(0.24, 0.47, 0.32),
+		"deep_tint": Vector3(0.26, 0.46, 0.50),
+		"sunny_tint": Vector3(1.30, 1.16, 0.78),
+		"through_color": Color(0.42, 0.66, 0.20),
+		"through_strength": 0.30,
+	},
 }
+const GRASS_MATERIAL := "M_HP_HouseGrass"
+## The creepers, ferns and tufts on the stone and the banks of this land are green as moss (boards
+## 04 and 06): the shared leaf atlas is pale. By the word after the land; straw stays straw.
+const GREEN_PIECES: Array[String] = [
+	"retain", "undergrowth", "wild", "bamboo", "pool", "path", "gorge", "ford", "stairs", "fern"
+]
+const GREEN_TINT := Color(0.60, 0.74, 0.60)
+## The ivy on the great walls of the village covers the whole hill: darker, so the stone reads.
+const WALL_GREEN_TINT := Color(0.38, 0.54, 0.36)
+## Ink of the pieces of a land, by the first word of their name; the others keep the common
+## sepia. The stones and the plots of the vale are open at the back: where a gap shows the
+## inside, the ink fills it, and the common one read as patches of orange clay.
+const LAND_INKS := {"mountain": Color("#2C2A2C")}
 const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
+static var _inks: Dictionary[String, ShaderMaterial] = {}
+static var _floe_snow: StandardMaterial3D
 static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
 
 
@@ -79,13 +107,17 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	if found != null and SOAKED.has(piece):
 		_soak(found, SOAKED[piece])
 	if found != null and level == 0:
-		_add_outline(found)
+		_add_outline(found, _ink_of(piece.get_slice("_", 0)))
 	_add_floe_surfaces(found)
+	if FLOE_SNOWY.any(piece.begins_with):
+		_lay_floe_snow(found)
 	if found != null:
 		_face_with_limestone(found, level == 0)
 		_run_water(found)
 	if found != null and piece.begins_with(LEAF_LAND):
 		_enliven_leaves(found, piece.get_slice("_", 1))
+		if piece.get_slice("_", 1) in GREEN_PIECES:
+			_green_grass(found, piece.get_slice("_", 1) == "retain")
 	_meshes[key] = found
 	return found
 
@@ -198,6 +230,24 @@ static func _add_floe_surfaces(target: Mesh) -> void:
 			target.surface_set_material(i, _floe_material(plain.resource_name))
 
 
+## The crust on the ice plates: the snow of the ground, laid from above, over the shades painted
+## on the mesh. The cream plaster of the atlas made them look like torn paper.
+static func _lay_floe_snow(target: Mesh) -> void:
+	if _floe_snow == null:
+		_floe_snow = StandardMaterial3D.new()
+		_floe_snow.resource_name = LEAF_MATERIAL
+		_floe_snow.albedo_texture = load(FloeWorld.SNOW_ALBEDO)
+		_floe_snow.albedo_color = FLOE_SNOW_TINT
+		_floe_snow.vertex_color_use_as_albedo = true
+		_floe_snow.uv1_triplanar = true
+		_floe_snow.uv1_world_triplanar = true
+		_floe_snow.uv1_scale = Vector3.ONE * 0.25
+		_floe_snow.roughness = 0.85
+	for i in target.get_surface_count() if target != null else 0:
+		if target.surface_get_material(i).resource_name == LEAF_MATERIAL:
+			target.surface_set_material(i, _floe_snow)
+
+
 ## Bone and wood keep the thin sepia ink of the kit. No ink hull on slate and ice: on hard
 ## faceted blocks it opens at every edge and shows as broken strokes.
 static func _floe_material(label: String) -> ShaderMaterial:
@@ -238,14 +288,33 @@ static func _is_solid(name: String) -> bool:
 	)
 
 
-static func _add_outline(target: Mesh) -> void:
+static func _ink_of(land: String) -> ShaderMaterial:
+	if not LAND_INKS.has(land):
+		return LandDressing.ink_material()
+	if not _inks.has(land):
+		var ink := LandDressing.ink_material().duplicate() as ShaderMaterial
+		ink.set_shader_parameter("ink", LAND_INKS[land])
+		_inks[land] = ink
+	return _inks[land]
+
+
+static func _add_outline(target: Mesh, ink: ShaderMaterial) -> void:
 	for i in target.get_surface_count():
 		var material := target.surface_get_material(i)
 		if (
 			material != null
 			and (material.resource_name == ROCK_MATERIAL or _is_solid(material.resource_name))
 		):
-			target.surface_set_material(i, KitSurface.inked(material, LandDressing.ink_material()))
+			target.surface_set_material(i, KitSurface.inked(material, ink))
+
+
+static func _green_grass(target: Mesh, on_wall := false) -> void:
+	for i in target.get_surface_count():
+		var pale := target.surface_get_material(i) as BaseMaterial3D
+		if pale != null and pale.resource_name == GRASS_MATERIAL:
+			var green := pale.duplicate() as BaseMaterial3D
+			green.albedo_color *= WALL_GREEN_TINT if on_wall else GREEN_TINT
+			target.surface_set_material(i, green)
 
 
 static func _enliven_leaves(target: Mesh, plant: String) -> void:

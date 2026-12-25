@@ -21,6 +21,10 @@ const SPRAY_SHADE := Color("#C4DCEA")
 ## Hours between which the sun can draw the arc.
 const BOW_HOURS := Vector2(8.0, 16.5)
 
+## A jet out of a spout has a shorter lip and throws the water less: set them before `setup`.
+var lip := LIP
+var throw := THROW
+
 var _bow: MeshInstance3D
 var _clock: DayNightCycle
 
@@ -43,7 +47,7 @@ func setup(width: float, drop: float, bow := 0.0, with_spray := true, look := {}
 			water.set_shader_parameter(key, look[key])
 		part.material_override = water
 		_place(part, VISIBLE_TO)
-	var foot := Vector3(0.0, 0.05 - drop, THROW + LIP * 0.6)
+	var foot := Vector3(0.0, 0.05 - drop, throw + lip * 0.6)
 	_add_boil(foot, width, float(look.get("soft_foot", 0.0)))
 	if with_spray:
 		_add_spray(foot, width, drop, look)
@@ -76,19 +80,20 @@ func _sheet(width: float, drop: float, front: float) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var along := 0.0
-	var last := Vector2(-LIP, 0.0)
+	var last := Vector2(-lip, 0.0)
+	var bulk := minf(throw / THROW, 1.0)
 	for row in ROWS + 1:
 		var share := float(row) / ROWS
 		var fall := pow(share, 1.5)
-		var out := lerpf(-LIP, 0.0, minf(share * 8.0, 1.0)) + THROW * sqrt(fall)
-		var spot := Vector2(out + front * 0.22, 0.06 - fall * (drop + 0.25))
+		var out := lerpf(-lip, 0.0, minf(share * 8.0, 1.0)) + throw * sqrt(fall)
+		var spot := Vector2(out + front * 0.22 * bulk, 0.06 - fall * (drop + 0.25))
 		along += spot.distance_to(last)
 		last = spot
 		var flare := 1.0 + 0.16 * fall
 		for column in COLUMNS + 1:
 			var across := float(column) / COLUMNS
-			var bulge := cos((across - 0.5) * PI) * 0.45 * sqrt(fall)
-			var fold := sin(across * 17.0 + front * 2.0) * 0.12 * sqrt(fall)
+			var bulge := cos((across - 0.5) * PI) * 0.45 * bulk * sqrt(fall)
+			var fold := sin(across * 17.0 + front * 2.0) * 0.12 * bulk * sqrt(fall)
 			tool.set_color(Color(fall, front, 0.0))
 			tool.set_uv(Vector2(across, along))
 			tool.add_vertex(Vector3((across - 0.5) * width * flare, spot.y, spot.x + bulge + fold))

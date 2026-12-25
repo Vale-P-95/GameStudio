@@ -15,6 +15,8 @@ uniform float moss_metres = 1.5;
 uniform vec3 rock_tint = vec3(1.0);
 uniform vec3 moss_light : source_color = vec3(0.50, 0.55, 0.22);
 uniform vec3 moss_deep : source_color = vec3(0.16, 0.24, 0.14);
+// Cools the colour of the moss texture where it is snow.
+uniform vec3 cushion_tint = vec3(1.0);
 uniform vec3 ink_color : source_color = vec3(0.20, 0.14, 0.14);
 uniform float relief = 1.0;
 // More or less moss than the sculpted mesh asks for.
@@ -105,7 +107,7 @@ void fragment() {
 	grown += (cushion.a - 0.5) * 0.45;
 	float moss = smoothstep(0.42, 0.56, grown);
 	vec3 green = mix(moss_deep, moss_light, clamp(tuft * 1.3 + (wash - 0.5) * 0.5 + (normal.y - 0.4) * 0.35, 0.0, 1.0));
-	green = mix(green, cushion.rgb, 0.6);
+	green = mix(green, cushion.rgb * cushion_tint, 0.6);
 	paint = mix(paint, green, moss);
 	paint *= 1.0 - 0.45 * smoothstep(0.30, 0.42, grown) * (1.0 - moss);
 	ALBEDO = ground_pigment(paint) * mix(1.0, COLOR.a, depth_fade);

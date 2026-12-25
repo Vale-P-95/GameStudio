@@ -86,7 +86,7 @@ PATHS = {
     "camp_to_watch": dict(kind="trail", pts=[(-60, 120), *gorge.RIM_PATH, gorge.LOG_BRIDGE["b"], (28, 22), (60, -35), (85, -95)]),
     "log_bridge": dict(kind="rope", pts=[gorge.LOG_BRIDGE["a"], gorge.LOG_BRIDGE["b"]]),
     "rope_bridge_2": dict(kind="rope", pts=[(72, -58), (86, -80)]),
-    "watch_to_hollow": dict(kind="trail", pts=[(85, -95), (85.5, -120), (75, -150), (50, -190), (30, -205)]),
+    "watch_to_hollow": dict(kind="trail", pts=[(85, -95), (90.5, -110), (90.5, -124), (84.5, -138), (75, -150), (50, -190), (30, -205)]),
     "dark_approach": dict(kind="trail", pts=[(30, -205), (10, -235), (-5, -265), (-20, -300)]),
     "pact_return": dict(kind="return", pts=[(-20, -300), (-45, -200), (-60, -80), *gorge.RETURN_PATH, (38, 97), (48, 135), (45, 170), (35, 183), (34.5, 190), (30, 200), (40, 290), (6, 336), (-8, 341), (-20, 352), (-33, 358), village.ROAD[7], village.ROAD[6], village.ROAD[5], village.ROAD[village.HUB]]),
     "log_slide": dict(kind="slide", pts=[(-60, 120), (-55, 200), (-50, 290), (-47, 358)]),

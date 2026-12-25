@@ -1,0 +1,23 @@
+# Scrivenhold e castello di Wyrmcrest
+
+Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+
+## Stato
+- Cartai, scalinata dei lampionai, archivi a ovest, borgo; chiostro, montacarichi e torre con una funzione (PR 762).
+
+## Decisioni e perché
+- Il montacarichi aspetta Wren se è sotto e si chiama dai due capi.
+
+## PR
+- Unite: 702, 752.
+- Aperta: 762.
+
+## Problemi aperti
+- Monete illeggibili in weapon_shop_panel.gd.
+- Fluidità in QHD del castello mai misurata (1,6-3,3 milioni di triangoli nelle viste esterne).
+
+## Prossimo passo
+Misura in QHD del castello quando il PC è libero.
+
+## Dove leggere
+- [livelli](../../design/levels/scrivenhold/)

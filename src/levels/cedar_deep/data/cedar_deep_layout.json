@@ -7448,15 +7448,23 @@
   },
   "watch_to_hollow": {
    "kind": "trail",
-   "length_m": 129,
+   "length_m": 133,
    "pts": [
     [
      85,
      -95
     ],
     [
-     85.5,
-     -120
+     90.5,
+     -110
+    ],
+    [
+     90.5,
+     -124
+    ],
+    [
+     84.5,
+     -138
     ],
     [
      75,
@@ -9329,7 +9337,7 @@
   {
    "leg": "6",
    "name": "Dalla cresta al Hunter's Hollow e ai Great Cedars (5.6)",
-   "length_m": 237,
+   "length_m": 240,
    "climb_m": 5,
    "pts": [
     [
@@ -9337,8 +9345,16 @@
      -95
     ],
     [
-     85.5,
-     -120
+     90.5,
+     -110
+    ],
+    [
+     90.5,
+     -124
+    ],
+    [
+     84.5,
+     -138
     ],
     [
      75,
@@ -9483,7 +9499,7 @@
    ]
   }
  ],
- "critical_path_total_m": 2208,
+ "critical_path_total_m": 2211,
  "max_distance_to_poi_m": 102,
  "walk_speed_mps": 4.5,
  "machines": [
