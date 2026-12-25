@@ -1,4 +1,4 @@
-# Stato al 25/12/2026, 05:15 (pausa per i consumi)
+# Stato al 25/12/2026, 11:25 (pausa per i consumi)
 
 **Fatto.** Cinque prototipi con README e tavola, studio delle fonti, studio del codice di Godot, due controlli indipendenti con difetti corretti, confronto con Godot 4.8. Tutto nel cloud: nessun millisecondo è misurato sulla GTX 1660 Super.
 
@@ -10,9 +10,12 @@
 | `oltre-4k/` | Tessuto e muratura migliorano molto; la corteccia va giudicata da Valerio (sembra sughero più che cedro). |
 | `godot-48/` | Restare alla 4.7.2: lo streaming della 4.8 non anticipa e lascia più fotogrammi morbidi. |
 
-**Prossimo passo: Cedar Deep vera, con Wren e le armi.**
-1. Nel contenitore l'importazione del progetto è finita (`.godot`, 6,5 GB). Ci sono `.gdignore` temporanei (esclusi da git) in alcune terre e i `.import` modificati: non vanno in git (`git checkout -- assets` alla fine).
-2. Segnare BC7 le texture usate da Cedar Deep, Wren e armi con `tools/godot/memory_lens/pack_textures.gd -- --write <percorso>` e reimportare.
-3. Scrivere `terra-vera/`: carica Cedar Deep con il giocatore in tre modi (com'è oggi, BC7, flusso dei livelli), stesse viste, foto e memoria texture. Uso di `TextureStreamer` + `SceneNeed`: nei README dei due pezzi; `always_full` per `assets/art/environments/terrain/*`.
-4. Controllo indipendente della resa, scheda in `docs/TECNICHE.md`, PR, risultato a Valerio con una sola tavola.
-5. Solo per la versione finale: misura in QHD chiesta alla sessione "Eliminare scatti, pop-in e lampi".
+**Prossimo passo: Cedar Deep vera, con Wren e le armi.** Il ramo contiene il main del 25/12 mattina (PR 726 e 735 comprese).
+1. `terra-vera/` è scritta ma **mai eseguita**: `run.sh list|shots|walk cedar_deep <cartella> [viste] [MB]`. `shots` fotografa lo stesso fotogramma fermo con il flusso e a piena risoluzione, con la memoria di entrambi; `walk` cammina a 5 m/s con disco simulato a 500 MB/s.
+2. Nel contenitore (se esiste ancora) c'è un'importazione vecchia in `.godot`, da aggiornare con `--import`. Prima: `python3 tools/pipelines/lfs_cache.py prendi 'assets/art/3d/**' 'assets/art/environments/**' 'assets/art/creatures/leshy/**' 'assets/art/textures/**' 'assets/ui/**'` e `git lfs checkout 'assets/**'`. Ci sono `.gdignore` temporanei nelle altre terre, esclusi da git.
+3. Comprimere tutto richiede ore: usare `run.sh list` per sapere quali texture usa Cedar Deep con Wren, e segnare BC7 solo quelle con `pack_textures.gd -- --write <percorsi>`.
+4. Per un primo piano con più dettaglio: una texture 8K fatta con `oltre-4k/` e tenuta dal flusso dei livelli, senza cambiare shader.
+5. Controllo indipendente della resa, scheda in `docs/TECNICHE.md`, PR, risultato a Valerio con una sola tavola.
+6. Solo per la versione finale: misura in QHD chiesta alla sessione "Eliminare scatti, pop-in e lampi".
+
+Le modifiche ai file `.import` fatte dall'importazione non vanno in git.
