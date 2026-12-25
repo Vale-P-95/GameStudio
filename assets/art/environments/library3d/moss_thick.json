@@ -1,0 +1,13 @@
+{
+ "family": "rock",
+ "tile_m": 1.0,
+ "depth_m": 0.05,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "eight_vales",
+  "scrivenhold"
+ ],
+ "note": "Muschio folto a cuscini, usabile come copertura",
+ "px": 1024
+}

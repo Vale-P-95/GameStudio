@@ -1,0 +1,13 @@
+{
+ "family": "wood",
+ "tile_m": 2.0,
+ "depth_m": 0.045,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "hollow_plains",
+  "narrows"
+ ],
+ "note": "Assi larghe e stagionate con fessure, nodi e teste di chiodo, per pareti, porte e staccionate",
+ "px": 1024
+}

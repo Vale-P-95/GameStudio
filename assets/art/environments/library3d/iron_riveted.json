@@ -1,0 +1,16 @@
+{
+ "family": "roof",
+ "tile_m": 1.6,
+ "depth_m": 0.05,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "hollow_plains",
+  "eight_vales",
+  "narrows",
+  "floe",
+  "scrivenhold"
+ ],
+ "note": "Lamiere di ferro martellate e rivettate con ruggine",
+ "px": 1024
+}

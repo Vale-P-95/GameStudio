@@ -1,0 +1,11 @@
+{
+ "family": "rock",
+ "tile_m": 2.4,
+ "depth_m": 0.14,
+ "lands": [
+  "narrows",
+  "floe"
+ ],
+ "note": "Scoglio scuro e bagnato con colonie di balani e alghe",
+ "px": 2048
+}

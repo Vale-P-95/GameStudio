@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 3.2,
+ "depth_m": 0.1,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "narrows"
+ ],
+ "note": "Sentiero di terra battuta con pietre affondate e due solchi lungo l'asse V",
+ "px": 2048
+}

@@ -1,0 +1,13 @@
+{
+ "family": "wood",
+ "tile_m": 1.8,
+ "depth_m": 0.07,
+ "lands": [
+  "stillmere",
+  "hollow_plains",
+  "cedar_deep",
+  "scrivenhold"
+ ],
+ "note": "Travi squadrate a colpi d'ascia, con crepe, nodi e pioli, chiuse da argilla",
+ "px": 1024
+}

@@ -1,0 +1,12 @@
+{
+ "family": "masonry",
+ "tile_m": 2.4,
+ "depth_m": 0.05,
+ "lands": [
+  "scrivenhold",
+  "narrows",
+  "eight_vales"
+ ],
+ "note": "Conci squadrati di pietra chiara con giunti sottili e spigoli scheggiati: mura, torri e palazzi di città.",
+ "px": 2048
+}

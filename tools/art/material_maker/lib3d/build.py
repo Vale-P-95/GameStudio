@@ -3,7 +3,7 @@
 
     python tools/art/material_maker/lib3d/build.py <work_dir> [names or family ...]
         [--godot <godot binary>] [--mm <material-maker project>] [--size 2048]
-        [--master <dir>] [--sheet <preview.jpg>]
+        [--master <dir>] [--sheet <preview.jpg>] [--repack]
 
 For each material: <name>_albedo_height.webp (colour with the crevices painted in, height in
 alpha) and <name>_normal_rough.webp (+Y normal, roughness in alpha), plus <name>.json.
@@ -103,11 +103,32 @@ def finish(name, mat, work):
     return Image.fromarray(ah, "RGBA"), Image.fromarray(nr, "RGBA")
 
 
+def resize(img, px, how=Image.LANCZOS):
+    """Resizes the alpha apart: it holds height or roughness, and PIL would weigh the colour by it."""
+    if img.width == px:
+        return img
+    if img.mode != "RGBA":
+        return img.resize((px, px), how)
+    r, g, b, a = (band.resize((px, px), how) for band in img.split())
+    return Image.merge("RGBA", (r, g, b, a))
+
+
+def game_px(mat):
+    """Side of the game texture: 1024 px already give 512 px/m or more on tiles up to 2 m."""
+    return min(mat.runtime, 1024 if mat.tile_m <= 2.0 else 2048)
+
+
+def repack(name, mat, master, out):
+    """Writes the game textures again from the full size copy, without running Material Maker."""
+    ah, nr = (Image.open(os.path.join(master, "%s_%s.webp" % (name, s))).convert("RGBA")
+              for s in ("albedo_height", "normal_rough"))
+    pack(name, mat, ah, nr, out, game_px(mat), 86)
+
+
 def pack(name, mat, ah, nr, folder, px, quality):
     os.makedirs(folder, exist_ok=True)
     for img, suffix, q in ((ah, "albedo_height", quality), (nr, "normal_rough", quality + 2)):
-        if img.width != px:
-            img = img.resize((px, px), Image.LANCZOS)
+        img = resize(img, px)
         img.save(os.path.join(folder, "%s_%s.webp" % (name, suffix)), quality=q,
                  alpha_quality=95, method=4, exact=True)
     with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as f:
@@ -125,8 +146,8 @@ def pack(name, mat, ah, nr, folder, px, quality):
 
 def lit(ah, nr, px):
     """Flat relight from the upper left, only to judge the sheet."""
-    a = np.asarray(ah.resize((px, px), Image.BOX), np.float32) / 255
-    n = np.asarray(nr.resize((px, px), Image.BOX), np.float32)[..., :3] / 127.5 - 1
+    a = np.asarray(resize(ah, px, Image.BOX), np.float32) / 255
+    n = np.asarray(resize(nr, px, Image.BOX), np.float32)[..., :3] / 127.5 - 1
     light = np.array([-0.55, 0.6, 0.58], np.float32)
     d = np.clip((n * light).sum(-1), 0, 1)[..., None]
     out = a[..., :3] * (np.array([0.42, 0.40, 0.55]) + d * np.array([1.05, 0.98, 0.82]))
@@ -160,12 +181,17 @@ def main():
     ap.add_argument("--master", help="folder for the full size copy")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--sheet")
+    ap.add_argument("--repack", action="store_true", help="only rewrite the game textures from --master")
     args = ap.parse_args()
     mats = registry()
     wanted = [n for n, m in mats.items() if not args.names or n in args.names or m.family in args.names]
     unknown = set(args.names) - set(mats) - {m.family for m in mats.values()}
     if unknown or not wanted:
         raise SystemExit("unknown: %s; known: %s" % (sorted(unknown), sorted(mats)))
+    if args.repack:
+        for name in wanted:
+            repack(name, mats[name], args.master, args.out)
+        return
     os.makedirs(args.work, exist_ok=True)
     rows = []
     for name in wanted:
@@ -173,7 +199,7 @@ def main():
         size = args.size or mat.runtime
         export(name, mat, os.path.abspath(args.work), size, args.godot, os.path.abspath(args.mm))
         ah, nr = finish(name, mat, args.work)
-        pack(name, mat, ah, nr, args.out, min(size, mat.runtime), 90)
+        pack(name, mat, ah, nr, args.out, min(size, game_px(mat)), 86)
         if args.master:
             pack(name, mat, ah, nr, args.master, size, 95)
         if args.sheet:

@@ -1,0 +1,10 @@
+{
+ "family": "ground",
+ "tile_m": 3.0,
+ "depth_m": 0.09,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Lettiera di aghi color ruggine con rametti, pigne e muschio: sotto i cedri",
+ "px": 2048
+}

@@ -1,0 +1,10 @@
+{
+ "family": "ground",
+ "tile_m": 3.0,
+ "depth_m": 0.06,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Sabbia umida increspata dalla marea, con ghiaino e conchiglie",
+ "px": 2048
+}

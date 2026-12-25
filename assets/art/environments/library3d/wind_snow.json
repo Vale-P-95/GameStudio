@@ -1,0 +1,10 @@
+{
+ "family": "ground_dry",
+ "tile_m": 4.0,
+ "depth_m": 0.16,
+ "lands": [
+  "floe"
+ ],
+ "note": "Neve compatta dal vento, con dune, creste e ghiaccio vivo",
+ "px": 2048
+}

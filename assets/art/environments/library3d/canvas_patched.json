@@ -1,0 +1,16 @@
+{
+ "family": "roof",
+ "tile_m": 2.4,
+ "depth_m": 0.05,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "hollow_plains",
+  "eight_vales",
+  "narrows",
+  "floe",
+  "scrivenhold"
+ ],
+ "note": "Tela grezza con cuciture e toppe, per tende, vele e teloni",
+ "px": 2048
+}

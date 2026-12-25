@@ -1,0 +1,11 @@
+{
+ "family": "ground_dry",
+ "tile_m": 3.2,
+ "depth_m": 0.18,
+ "lands": [
+  "hollow_plains",
+  "eight_vales"
+ ],
+ "note": "Solchi arati con zolle e stoppie, per i campi",
+ "px": 2048
+}

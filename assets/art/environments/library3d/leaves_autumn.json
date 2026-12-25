@@ -1,0 +1,12 @@
+{
+ "family": "rock",
+ "tile_m": 1.2,
+ "depth_m": 0.05,
+ "lands": [
+  "cedar_deep",
+  "eight_vales",
+  "scrivenhold"
+ ],
+ "note": "Tappeto di foglie cadute d'autunno, usabile come copertura",
+ "px": 1024
+}

@@ -1,0 +1,10 @@
+{
+ "family": "ground_dry",
+ "tile_m": 3.0,
+ "depth_m": 0.07,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Terra arsa e crepata a placche, con sassolini",
+ "px": 2048
+}

@@ -1,0 +1,10 @@
+{
+ "family": "ground_dry",
+ "tile_m": 3.0,
+ "depth_m": 0.12,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Erba secca color paglia a ciuffi, con chiazze di terra nuda",
+ "px": 2048
+}

@@ -1,0 +1,12 @@
+{
+ "family": "ground_dry",
+ "tile_m": 3.2,
+ "depth_m": 0.16,
+ "lands": [
+  "eight_vales",
+  "floe",
+  "hollow_plains"
+ ],
+ "note": "Ghiaione di pietre spigolose con licheni, per pendii e frane",
+ "px": 2048
+}

@@ -1,0 +1,13 @@
+{
+ "family": "masonry",
+ "tile_m": 2.4,
+ "depth_m": 0.11,
+ "lands": [
+  "stillmere",
+  "hollow_plains",
+  "narrows",
+  "floe"
+ ],
+ "note": "Muro a secco di pietre piatte e irregolari, con licheni e muschio nelle fessure: confini, terrazze, basamenti.",
+ "px": 2048
+}

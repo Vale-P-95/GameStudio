@@ -1,0 +1,12 @@
+{
+ "family": "wood",
+ "tile_m": 1.6,
+ "depth_m": 0.045,
+ "lands": [
+  "eight_vales",
+  "scrivenhold",
+  "stillmere"
+ ],
+ "note": "Pannelli di legno intagliati e dipinti, con la vernice consumata sui rilievi",
+ "px": 1024
+}

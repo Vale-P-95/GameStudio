@@ -1,0 +1,13 @@
+{
+ "family": "masonry",
+ "tile_m": 2.0,
+ "depth_m": 0.08,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "eight_vales",
+  "scrivenhold"
+ ],
+ "note": "Pietre di campo tondeggianti annegate in malta sabbiosa: case rustiche, camini, muretti.",
+ "px": 1024
+}

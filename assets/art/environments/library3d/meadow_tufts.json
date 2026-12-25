@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 3.2,
+ "depth_m": 0.12,
+ "lands": [
+  "stillmere",
+  "narrows",
+  "eight_vales"
+ ],
+ "note": "Prato a ciuffi d'erba con chiazze di trifoglio e fiorellini",
+ "px": 2048
+}

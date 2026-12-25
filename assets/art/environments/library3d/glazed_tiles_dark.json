@@ -1,0 +1,10 @@
+{
+ "family": "roof",
+ "tile_m": 1.6,
+ "depth_m": 0.11,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Tegole curve invetriate blu ardesia, per padiglioni e portali",
+ "px": 1024
+}

@@ -1,0 +1,12 @@
+{
+ "family": "roof",
+ "tile_m": 1.6,
+ "depth_m": 0.05,
+ "lands": [
+  "scrivenhold",
+  "eight_vales",
+  "narrows"
+ ],
+ "note": "Lastre di bronzo martellato e rivettato con verderame",
+ "px": 1024
+}

@@ -1,0 +1,12 @@
+{
+ "family": "roof",
+ "tile_m": 1.6,
+ "depth_m": 0.07,
+ "lands": [
+  "scrivenhold",
+  "narrows",
+  "eight_vales"
+ ],
+ "note": "Ardesia a squame blu-grigie con licheni, per tetti di città",
+ "px": 1024
+}

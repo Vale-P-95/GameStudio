@@ -1,0 +1,12 @@
+{
+ "family": "rock",
+ "tile_m": 4.0,
+ "depth_m": 0.22,
+ "lands": [
+  "hollow_plains",
+  "eight_vales",
+  "narrows"
+ ],
+ "note": "Parete di arenaria a strati orizzontali, con cenge e giunti verticali",
+ "px": 2048
+}
