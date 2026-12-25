@@ -3,8 +3,8 @@
 ## The engine swaps one model for the next in a single frame. Here, for a moment, both are drawn
 ## and each pixel of the screen passes from the old one to the new one at its own time. The
 ## change takes the same time whether one walks or runs, and longer for what is large. One who
-## stands on the border never sees it go back and forth: coming back, the finer model returns a
-## little closer than where it left.
+## stands on the border never sees it go back and forth: the finer model leaves a little farther
+## than where it comes.
 ##
 ## It costs nothing while nothing changes: the paints that leave out pixels (twins of the real
 ## ones) are worn only for the moment of the change, because a paint with `discard` is slower
@@ -22,8 +22,10 @@ extends Node
 ## on the screen passes so slowly that the eye does not catch it.
 const SECONDS := 0.45
 const LARGE_SECONDS := 1.2
-## The finer level comes back at this share of the distance where it left.
-const COMES_BACK := 0.95
+## The finer level comes at its distance, and leaves this much farther: a share of it, up to so
+## many metres.
+const STAYS := 0.05
+const STAYS_AT_MOST := 3.0
 ## How far past its border a level still waits for its change (m): the engine never swaps first.
 const SLACK := 4.0
 ## A step of the camera longer than this is a cut (m): nobody saw the picture before.
@@ -318,6 +320,11 @@ static func _mesh_of(node: GeometryInstance3D) -> Mesh:
 	return null
 
 
+## Where the finer level leaves (m).
+static func _leaves_at(switch: Switch) -> float:
+	return switch.distance + minf(switch.distance * STAYS, STAYS_AT_MOST)
+
+
 func _taken(metre: int) -> Array:
 	var switches: Array = _due.get(metre, [])
 	_due.erase(metre)
@@ -329,9 +336,7 @@ func _put_off(switch: Switch) -> void:
 	if not _is_alive(switch):
 		return
 	var gap := switch.at.distance_to(_eye)
-	var left := switch.distance - gap
-	if switch.is_far:
-		left = gap - switch.distance * COMES_BACK
+	var left := gap - switch.distance if switch.is_far else _leaves_at(switch) - gap
 	var metre := int(_walked + maxf(left, 0.0))
 	if not _due.has(metre):
 		_due[metre] = []
@@ -366,7 +371,7 @@ func _look(switch: Switch, view: Array[Plane]) -> void:
 	if switch.done >= 0.0 or not _is_alive(switch):
 		return
 	var gap := switch.at.distance_to(_eye)
-	var beyond := gap >= switch.distance * (COMES_BACK if switch.is_far else 1.0)
+	var beyond := gap >= (switch.distance if switch.is_far else _leaves_at(switch))
 	if beyond == switch.is_far:
 		return
 	switch.is_far = beyond
@@ -420,9 +425,9 @@ func _settle_all() -> void:
 func _settle(switch: Switch) -> void:
 	var border := switch.distance
 	if enabled:
-		border += SLACK
+		border = _leaves_at(switch) + SLACK
 		if switch.is_far:
-			border = maxf(switch.distance * COMES_BACK - SLACK, 0.05)
+			border = maxf(switch.distance - SLACK, 0.05)
 	_part(switch, border, border)
 
 

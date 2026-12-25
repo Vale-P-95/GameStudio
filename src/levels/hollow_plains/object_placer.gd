@@ -8,6 +8,15 @@ extends Node3D
 const LAYER_WORLD := 1
 ## Zones wider than this are split in cells of this side, for distance culling (m).
 const CELL := 200.0
+## A kind seen only from near goes in cells no wider than this share of its distance: measured
+## from the middle of a wide cell, a chair showed up when Wren was already beside it.
+const CELL_SHARE := 0.4
+const SMALLEST_CELL := 20.0
+## No piece of a group changes level nearer than this many times its radius, or than the distance
+## of its catalogue entry when that is shorter.
+const NEAREST_CHANGE := 6.0
+## Shortest stretch given to the middle level (m).
+const SHORTEST_LEVEL := 8.0
 ## Small pieces of the building kit (walls, fences) are grouped in cells of this side (m), so
 ## each cell can pass to the next level of detail on its own, at these distances. A kind that is
 ## heavy or stands in thick groups (bamboo, maples) has its own `cell` and `lod` in the catalogue.
@@ -67,7 +76,7 @@ func build(objects: Array, kinds: Dictionary, height_at: Callable) -> void:
 		if info.get("building", false):
 			_add_building(item, height_at)
 			continue
-		var side := float(info.get("cell", KIT_CELL if info.has("kit") else CELL))
+		var side := _cell_of(info)
 		var cell := Vector2i(floori(float(item["x"]) / side), floori(float(item["z"]) / side))
 		var key := "%s_%d_%d" % [item["k"], cell.x, cell.y]
 		if not groups.has(key):
@@ -76,6 +85,13 @@ func build(objects: Array, kinds: Dictionary, height_at: Callable) -> void:
 	for key: String in groups:
 		_add_group(key, groups[key], height_at)
 	_add_far_cells()
+
+
+## Side of the cells that group the objects of a kind (m).
+static func _cell_of(info: Dictionary) -> float:
+	if info.has("cell") or info.has("kit"):
+		return float(info.get("cell", KIT_CELL))
+	return clampf(float(info["visible_to"]) * CELL_SHARE, SMALLEST_CELL, CELL)
 
 
 ## How many objects of a kind were placed.
@@ -184,9 +200,9 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 func _add_kit_levels(
 	near: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary
 ) -> void:
-	var steps := _steps_of(info)
-	var parts: Array = [near]
 	var gradual := is_gradual(info)
+	var steps := _steps_of(info) if gradual else steps_for(info, spots, near.multimesh.mesh)
+	var parts: Array = [near]
 	near.visibility_range_end = float(steps[0])
 	for level: int in [1, 2]:
 		var far := _kit_group(near, spots, info, level)
@@ -205,6 +221,19 @@ func _add_kit_levels(
 	near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if info["shadow"]:
 		_add_kit_shadow(near, spots, info, float(steps[0]))
+
+
+## The distances where a group changes level, from its middle: far enough that no piece changes
+## under the eyes of Wren. The nearest one of a wide group used to change a few steps away.
+static func steps_for(info: Dictionary, spots: Array[Transform3D], mesh: Mesh) -> Array:
+	var steps := _steps_of(info)
+	var piece := 0.0
+	for spot in spots:
+		piece = maxf(piece, spot.basis.get_scale().x)
+	piece *= mesh.get_aabb().size.length() * 0.5 if mesh != null else 0.0
+	var first := float(steps[0])
+	first = maxf(first, minf(first, piece * NEAREST_CHANGE) + LodBounds.spread(spots))
+	return [first, maxf(float(steps[1]), first + SHORTEST_LEVEL)]
 
 
 static func _steps_of(info: Dictionary) -> Array:
@@ -288,7 +317,9 @@ static func shadow_end(info: Dictionary, spots: Array[Transform3D], near_end: fl
 	for spot in spots:
 		largest = maxf(largest, spot.basis.get_scale().x)
 	return clampf(
-		side * largest * SHADOW_SIZES, near_end, maxf(float(info["visible_to"]), near_end)
+		side * largest * SHADOW_SIZES + LodBounds.spread(spots),
+		near_end,
+		maxf(float(info["visible_to"]), near_end)
 	)
 
 

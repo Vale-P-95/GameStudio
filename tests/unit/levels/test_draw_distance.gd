@@ -84,6 +84,19 @@ func test_level_switches_keep_their_distance() -> void:
 	assert_float(far.visibility_range_end).is_greater(900.0)
 
 
+## A chair of the Plains ended where a wall of the same container changed level: it was taken for
+## a switch, never softened, and jumped into view a few steps from Wren.
+func test_a_thing_elsewhere_that_starts_there_is_not_the_next_level() -> void:
+	var chair := _box(70.0)
+	var wall := _box(900.0)
+	wall.visibility_range_begin = 70.0
+	wall.position.x = 12.0
+	_land.add_child(chair)
+	_land.add_child(wall)
+	_softener.soften(chair)
+	assert_float(chair.visibility_range_end).is_greater(70.0)
+
+
 func test_level_in_a_scene_of_its_own_keeps_its_distance() -> void:
 	var piece := Node3D.new()
 	var near_scene := Node3D.new()

@@ -49,7 +49,7 @@ func test_crossing_a_border_starts_one_change_and_ends_it() -> void:
 	_pair()
 	await _walk_to(BORDER - 1.0)
 	assert_int(_blend.changes).is_equal(0)
-	await _walk_to(BORDER + 0.5)
+	await _walk_to(BORDER + 1.5)
 	assert_int(_blend.changes).is_equal(1)
 	assert_int(_blend._changing.size()).is_equal(1)
 	_blend._go_on(LevelBlend.LARGE_SECONDS)
@@ -60,10 +60,10 @@ func test_standing_on_the_border_does_not_go_back_and_forth() -> void:
 	_pair()
 	await _walk_to(BORDER - 0.5)
 	for i in 6:
-		await _walk_to(BORDER + (0.3 if i % 2 == 0 else -0.3))
+		await _walk_to(BORDER + (1.3 if i % 2 == 0 else 0.3))
 	assert_int(_blend.changes).is_equal(1)
 	_blend._go_on(LevelBlend.LARGE_SECONDS)
-	await _walk_to(BORDER * LevelBlend.COMES_BACK - 0.5)
+	await _walk_to(BORDER - 0.5)
 	assert_int(_blend.changes).is_equal(2)
 
 
@@ -80,21 +80,21 @@ func test_a_thing_behind_the_camera_changes_at_once() -> void:
 	_pair()
 	await _walk_to(BORDER - 1.0)
 	_camera.rotation.y = PI
-	await _walk_to(BORDER + 1.0)
+	await _walk_to(BORDER + 2.0)
 	assert_int(_blend.changes).is_equal(0)
 
 
 func test_a_level_freed_during_its_change_is_forgotten() -> void:
 	var levels := _pair()
-	await _walk_to(BORDER + 0.5)
+	await _walk_to(BORDER + 1.5)
 	levels[1].free()
-	await _walk_to(BORDER + 1.0)
+	await _walk_to(BORDER + 2.0)
 	assert_array(_blend._changing).is_empty()
 
 
 func test_the_nodes_keep_the_numbers_of_their_data() -> void:
 	var levels := _pair()
-	await _walk_to(BORDER + 0.5)
+	await _walk_to(BORDER + 1.5)
 	assert_float(levels[0].visibility_range_end).is_equal(BORDER)
 	assert_float(levels[1].visibility_range_begin).is_equal(BORDER)
 
