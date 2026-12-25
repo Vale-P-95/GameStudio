@@ -105,3 +105,31 @@ func test_the_height_is_smooth_and_goes_round_the_tile() -> void:
 
 func test_without_probes_the_height_is_the_one_at_rest() -> void:
 	assert_float(_layers().height(1, Vector2.ZERO)).is_equal(0.25)
+
+
+func test_each_place_of_the_hole_leaves_out_the_cells_of_the_finer_grid() -> void:
+	var half := GroundRelief.HALF
+	for place: Vector2i in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.ONE]:
+		var cells := 0
+		var hole := Rect2(place - Vector2i.ONE * half / 2, Vector2i.ONE * half)
+		for quarter in 4:
+			var from := Vector2i(-half * (quarter & 1), -half * (quarter >> 1))
+			var arrays := GroundRelief._piece_mesh(1, from, place).surface_get_arrays(0)
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			cells += arrays[Mesh.ARRAY_INDEX].size() / 6
+			for point in points:
+				assert_bool(hole.grow(-0.5).has_point(Vector2(point.x, point.z))).is_false()
+		assert_int(cells).is_equal(4 * half * half - half * half)
+
+
+func test_a_terrain_that_cannot_open_gives_no_relief() -> void:
+	assert_str(GroundRelief.open_code("void vertex() {}")).is_empty()
+
+
+func test_the_mipmap_bias_follows_the_viewport_that_draws() -> void:
+	var small: SubViewport = auto_free(SubViewport.new())
+	assert_float(GroundRelief.mip_bias(small)).is_equal(0.0)
+	small.texture_mipmap_bias = -1.0
+	small.scaling_3d_scale = 0.5
+	small.use_taa = true
+	assert_float(GroundRelief.mip_bias(small)).is_equal_approx(-2.5, 1e-5)
