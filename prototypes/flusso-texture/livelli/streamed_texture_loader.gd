@@ -187,5 +187,18 @@ func _write_tail(bytes: PackedByteArray, file_path: String) -> bool:
 
 ## True when a shader depends on the real size of a texture or on absolute level numbers.
 static func shader_needs_full_size(code: String) -> bool:
-	var pattern := RegEx.create_from_string("\\b(textureSize|texelFetch|texelFetchOffset|textureLod|textureProjLod|textureQueryLod|textureQueryLevels|textureGather)\\s*\\(")
-	return pattern.search(code) != null
+	return not size_dependent_names(code).is_empty()
+
+
+## The names given as first argument to the calls that read real sizes or absolute levels (`textureSize`,
+## `texelFetch`, `textureLod`...). An argument that is not a plain name comes back as "*": it may be any.
+static func size_dependent_names(code: String) -> PackedStringArray:
+	var calls := RegEx.create_from_string("\\b(?:textureSize|texelFetch|texelFetchOffset|textureLod|textureProjLod|textureQueryLod|textureQueryLevels|textureGather)\\s*\\(\\s*(?:([A-Za-z_]\\w*)\\s*(?=[,)]))?")
+	var names := PackedStringArray()
+	for call: RegExMatch in calls.search_all(code):
+		var called := call.get_string(1)
+		if called.is_empty():
+			called = "*"
+		if not names.has(called):
+			names.append(called)
+	return names

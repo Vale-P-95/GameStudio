@@ -90,6 +90,8 @@ func measure(
 ) -> bool:
 	plain = INF
 	sharp = INF
+	if not place.is_finite():
+		return false  # broken transform: the engine cannot draw it either
 	var shape := place.basis
 	var stretch := NeededLevel.largest_scale(shape)
 	if stretch < NeededLevel.TINY:

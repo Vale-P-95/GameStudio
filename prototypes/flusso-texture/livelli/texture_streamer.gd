@@ -246,28 +246,48 @@ func link(paths: PackedStringArray) -> void:
 			policy.set_group(id, group)
 
 
-## Links the textures of a material. If its shader reads texture sizes or absolute levels (textureSize,
-## texelFetch, textureLod...) they are excluded instead. Returns the paths found.
+## Links the textures of a material. Those whose size or absolute levels the shader reads (textureSize,
+## texelFetch, textureLod...) are excluded instead: only them, or all if it cannot be told which.
+## Returns the paths found.
 func link_material(material: Material) -> PackedStringArray:
 	var paths := PackedStringArray()
-	var needs_full := false
+	var fixed := PackedStringArray()
 	if material is BaseMaterial3D:
 		var plain: BaseMaterial3D = material
 		for slot: int in BaseMaterial3D.TEXTURE_MAX:
 			_add_path(plain.get_texture(slot), paths)
 	elif material is ShaderMaterial and (material as ShaderMaterial).shader != null:
 		var custom: ShaderMaterial = material
-		needs_full = Loader.shader_needs_full_size(_whole_code(custom.shader.code, custom.shader.resource_path, 8))
-		for uniform: Dictionary in custom.shader.get_shader_uniform_list():
-			_add_path(custom.get_shader_parameter(uniform.name) as Texture2D, paths)
-	if needs_full:
-		for path: String in paths:
-			exclude(path)
-	elif not paths.is_empty():
+		var read_by_size := Loader.size_dependent_names(
+			_whole_code(custom.shader.code, custom.shader.resource_path, 8)
+		)
+		var uniforms := custom.shader.get_shader_uniform_list()
+		var known := {}
+		for uniform: Dictionary in uniforms:
+			known[String(uniform.name)] = true
+		# A name that is not a uniform may be the parameter of a function: it can stand for any texture.
+		var any := false
+		for called: String in read_by_size:
+			any = any or not (known.has(called) or _declared_sampler(custom.shader, called))
+		for uniform: Dictionary in uniforms:
+			var value: Variant = custom.get_shader_parameter(uniform.name)  # may be a number or an array
+			if value is Texture2D:
+				_add_path(value, fixed if any or read_by_size.has(String(uniform.name)) else paths)
+	for path: String in fixed:
+		exclude(path)
+	if not paths.is_empty():
 		link(paths)
+	paths.append_array(fixed)
 	if material != null and material.next_pass != null:
 		paths.append_array(link_material(material.next_pass))
 	return paths
+
+
+## True for a sampler that the shader declares but does not list among the material's own parameters
+## (global and built-in textures such as the screen or the depth).
+func _declared_sampler(shader: Shader, called: String) -> bool:
+	var pattern := RegEx.create_from_string("\\buniform\\s+(?:\\w+\\s+)*sampler\\w+\\s+%s\\b" % called)
+	return pattern.search(_whole_code(shader.code, shader.resource_path, 8)) != null
 
 
 ## Needs of this frame: path (source or `.ctex`) -> level, 0 = full size, or -> Vector2(level, covered

@@ -869,9 +869,9 @@ func _parse(code: String, text: String, follow: bool) -> Dictionary:
 		elif _is_uniform(code, word):
 			use.factors.append(word)
 		else:
-			var made := RegEx.create_from_string("\\bvec2\\s+%s\\s*=\\s*([^;]+);" % word)
 			if not follow or not word.is_valid_identifier():
 				return {}
+			var made := RegEx.create_from_string("\\bvec2\\s+%s\\s*=\\s*([^;]+);" % word)
 			var first := made.search_all(code)
 			var writes := RegEx.create_from_string("\\b%s(\\.\\w+)?\\s*[-+*/]?=[^=]" % word)
 			if first.size() != 1 or writes.search_all(code).size() != 1:

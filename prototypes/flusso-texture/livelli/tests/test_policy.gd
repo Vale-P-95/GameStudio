@@ -251,6 +251,8 @@ func _shader_scan() -> void:
 	_check(Loader.shader_needs_full_size("textureLod (map, UV, 2.0)"), "textureLod found")
 	_check(Loader.shader_needs_full_size("textureGather(map, UV)"), "textureGather found")
 	_check(not Loader.shader_needs_full_size("ALBEDO = texture(map, UV).rgb; // my_textureSize"), "plain texture is fine")
+	var names := Loader.size_dependent_names("texelFetch(bone_data, at, 0); texture(cloth, UV); textureSize( bone_data , 0); textureLod(maps[2], UV, 0.0);")
+	_check(names == PackedStringArray(["bone_data", "*"]), "only the texture read by size: %s" % names)
 
 
 func _uncovered_goes_full() -> void:
