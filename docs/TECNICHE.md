@@ -62,6 +62,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Turni d'attacco e caratteri di gruppo | adattata | in uso | scontri con più creature leggibili, senza file d'attesa | [scheda](#turni-dattacco-e-caratteri-di-gruppo) |
 | Appoggio e peso delle creature | adattata | in uso | piedi a terra e corpo che anticipa le curve | [scheda](#appoggio-e-peso-delle-creature) |
 | Memoria della posa | inventata | in uso | carne e muscoli vivi su nove creature | [scheda](#memoria-della-posa-animazione-viva) |
 | Transizioni a inerzia e piedi a terra di Wren | adattata | in uso | il piede d'appoggio non scivola | [scheda](#transizioni-a-inerzia-e-piedi-a-terra-di-wren) |
@@ -237,6 +238,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** memoria video in più circa 45 MB.
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
+
+### Turni d'attacco e caratteri di gruppo
+- **Stato:** in uso (PR 765). Oggi si vede solo se due creature combattono insieme: le nidiate non ci sono ancora.
+- **Problema:** ogni creatura attaccava per conto suo; con tre insieme i colpi si sovrapponevano e i corpi si attraversavano.
+- **Come funziona:** chi vuole attaccare chiede il turno con un punteggio (inquadrata, vicina, appena colpita, attesa, fortuna). Le altre girano, vanno alle spalle, entrano e scappano, minacciano od osservano, secondo il carattere scritto nella loro scheda.
+- **Come si usa:** `group_temper` nella scheda della creatura, numeri comuni in `src/resources/creatures/group_rules.tres`.
+- **Misurato:** cloud, hodag, kappa e mapinguari per 40 s con `tools/godot/group_fight.tscn`: due o più attacchi insieme dal 17% del tempo a mai; attacchi da 30 a 14; chi non attacca si muove il 63% del tempo invece del 45%.
+- **Limiti:** le creature non trovano la strada attorno a muri e burroni: se si bloccano, tornano indietro.
+- **Dove sta:** `src/gameplay/creatures/group/`, [scontri-di-gruppo.md](../design/mechanics/scontri-di-gruppo.md).
 
 ### Kit dei contenitori
 - **Stato:** in uso; i contenitori sono posati nelle sette terre.
