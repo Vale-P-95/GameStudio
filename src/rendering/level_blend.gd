@@ -271,9 +271,7 @@ func _warm_up(switches: Array[Switch]) -> void:
 
 func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> void:
 	var mesh := _mesh_of(node)
-	var key := "%d %s" % [twin.shader.get_instance_id(), node.get_class()]
-	for i in mesh.get_surface_count():
-		key += " %d" % mesh.surface_get_format(i)
+	var key := "%d %s %s" % [twin.shader.get_instance_id(), node.get_class(), vertex_kind(mesh)]
 	if _warmed.has(key):
 		return
 	_warmed[key] = true
@@ -295,6 +293,17 @@ func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> vo
 	sample.material_override = twin
 	holder.add_child(sample)
 	sample.transform = Transform3D(Basis().scaled(Vector3.ONE * WARM_SIZE), Vector3.ZERO)
+
+
+## The kinds of vertices of a mesh: each needs its own pipeline. Shapes made by the engine, such as
+## a QuadMesh, do not tell theirs and go by their class.
+static func vertex_kind(mesh: Mesh) -> String:
+	if not mesh is ArrayMesh:
+		return mesh.get_class()
+	var kind := ""
+	for i in mesh.get_surface_count():
+		kind += " %d" % (mesh as ArrayMesh).surface_get_format(i)
+	return kind
 
 
 ## The different paints a node shows.

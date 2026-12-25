@@ -171,3 +171,10 @@ func test_a_thing_that_cannot_draw_back_goes_in_a_change() -> void:
 	var found := LevelBlend.switches_of([far] as Array[Node])
 	assert_int(found.size()).is_equal(1)
 	assert_float(found[0].distance).is_equal(100.0)
+
+
+func test_shapes_made_by_the_engine_have_a_kind_of_vertices_too() -> void:
+	assert_str(LevelBlend.vertex_kind(QuadMesh.new())).is_equal("QuadMesh")
+	var built := ArrayMesh.new()
+	built.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, QuadMesh.new().get_mesh_arrays())
+	assert_str(LevelBlend.vertex_kind(built)).is_not_empty()
