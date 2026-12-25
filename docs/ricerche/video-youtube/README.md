@@ -114,3 +114,34 @@ Trascrizioni lette a brani; un fotogramma guardato (confronto di topologie, indi
 
 Ricerche: Claude con Blender e MCP, Claude Code e Godot, pulizia e retopologia di modelli generati, auto-rigging, texture
 dipinte a mano, creature stilizzate, edifici con geometry nodes, capelli in Blender.
+
+## Quarto giro (25/12/2026): luce, acqua, villaggi, natura, Claude con Blender e Godot
+
+Trascrizioni lette a brani con il browser del PC; due fotogrammi guardati (indicati con *). Niente installato o provato.
+
+| Video | Che cosa insegna | Minuto | Dove nel gioco |
+|---|---|---|---|
+| [Claude + Blender + Godot: paese completo](https://www.youtube.com/watch?v=VSldJBKMITI)* (Ted Makes, 30 min) | Prima una pagina di regole di stile e una tavolozza, poi una **scena di prova** con un pezzo di tutto, controllata a ogni ora del giorno. Ombre illuminate dal cielo (azzurre, mai grigie) e rimbalzo caldo dal terreno. Il disegno deve leggersi in bianco e nero. Confronto numerico di scuri, medi e chiari con il riferimento. Glow con soglia sopra il muro più chiaro. Una "ricetta" di casa con taglia, piani, tetto e seme; la casa intera si piega un poco. Oggetti a gruppetti che raccontano un'azione, fuori dai percorsi | regole 0-6, errori 8-9, casa 16-18, luce 23-25, impostazioni 26 | Tutte le terre. Nel nostro `day_night_cycle.gd:150` la luce d'ombra è un colore piatto |
+| [Guida di Godot 4.6 alla luce](https://www.youtube.com/watch?v=X112OrjzWKQ) (SeasonalAsh, 19 min) | Sfumare le fasce delle ombre del sole; SSIL basso; lightmap cotte: nella sua prova rendono meglio e costano meno di SDFGI; sonde di riflesso utili con le lightmap, dannose con la GI in tempo reale | ombre 3-5, GI 9-13 | Interni e scorci fissi. Le lightmap non seguono il giorno e la notte: da pesare |
+| [Geografo e mondi di gioco](https://www.youtube.com/watch?v=EVGonAUUQ8c) (GDC, Kate Edwards) | Un mondo convince per **coerenza delle regole**, non per realismo: un appiglio familiare, l'indizio di sistemi più grandi, poche tracce di cultura ma ciascuna con un perché; montagne, clima e acqua che si spiegano a vicenda | ricetta 8-10, coerenza 15, geografia 42 | Controllo delle mappe delle terre, con la "Regola spirito critico" |
+| [Blockmesh e luce](https://www.youtube.com/watch?v=09r1B9cVEQY)* (GDC, level design) | Sagome a punta scoraggiano, forme stabili e tonde invitano e fanno da argine; sassi come briciole; punti di riferimento grandi, con sagome diverse e non sovrapposti; aperture calde in muri freddi | 8-14 | Composizione di borghi e sentieri |
+| [Vegetazione di Horizon Zero Dawn](https://www.youtube.com/watch?v=wavnKZNSYqU) (GDC) | Vento a tre scale (tronco, rami, foglie) con i pesi nei colori dei vertici e l'occlusione nel canale alfa; lontano si spegne l'animazione | 11-17 | Alberi e cespugli di Cedar Deep |
+| [Acqua: dalla pozza al mare in Godot](https://www.youtube.com/watch?v=aEq1zQuqZmw) (Emil J, 5 min) | Onde calcolate in coordinate del mondo; **schiuma che resta e svanisce**, calcolata solo vicino alla camera, con una seconda area più grande e grossolana; il dettaglio della schiuma si aggiunge nello shader dell'acqua | tutto | Rive e scie di Stillmere e Narrows, da confrontare con l'acqua viva in prova |
+| [Scogliere che sembrano roccia](https://www.youtube.com/watch?v=E2CBQ3nKmKo) (Kalysteon, 22 min) | In un programma di terreni (non Blender): forma base, erosione, **detriti al piede e nei canali**, colore che segue lo scorrimento | 5-12 | Pareti di Narrows ed Eight Vales: rifare l'idea con i nostri script |
+
+Guardati e non ripresi: [acqua per principianti](https://www.youtube.com/watch?v=Oj_tVt4PSxA) (profondità e schiuma di riva, che abbiamo già) e
+[Environment Design as Visual Storytelling](https://www.youtube.com/watch?v=t7VkrExQwSo) (letti solo pochi brani: strati di storia e tracce di chi ci vive; da rivedere intero).
+
+### Skill cercate su GitHub
+
+Niente da aggiungere. Le raccolte più seguite per Godot e Blender risultano in gran parte già nel progetto.
+`SaifMHAlrefay/environments-worldbuilding` (MIT, 0 stelle: terreni, spargimento, kit modulari) dalla descrizione tocca il nostro tema, ma non è stata letta.
+`godot-extended-libraries/godot-realistic-water` (1000 stelle, licenza non riconosciuta da GitHub) non va usata prima di aver letto la licenza.
+
+### Cosa proverei dal quarto giro, in ordine
+
+1. **Luce d'ombra dal cielo e rimbalzo caldo** invece del colore piatto, a Stillmere all'alba e a mezzogiorno, con controllo in bianco e nero accanto alla tavola.
+2. **Composizione di un borgo** (Cedar Deep): un punto dove cade l'occhio, un riferimento visibile da lontano, sagome che guidano, oggetti a gruppetti.
+3. **Schiuma che resta e svanisce** su una riva di Narrows.
+4. **Detriti al piede e colore a strati** su una parete di roccia di Eight Vales.
+5. **Vento a tre scale con occlusione nei vertici** su un solo tipo di albero di Cedar Deep.
