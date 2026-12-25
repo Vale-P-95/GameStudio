@@ -56,6 +56,7 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
 | Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
 | Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
+| Rilievo vero delle superfici | pietre, terra, tetti e tronchi con spessore, contorno e ombre propri | in prova |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -248,6 +249,16 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** cloud: 7 controlli superati; nella scena di prova pesa quasi quanto il resto. Millisecondi sul PC **non misurati**, probabilmente oltre 0,8 ms.
 - **Limiti:** la mappa si ripete ogni 4 km; pioggia anche sotto i tetti; bordi delle nubi da rifinire.
 - **Dove sta:** `prototypes/atmosfera-viva/meteo/`, ricerche in `docs/ricerche/acqua-cielo-meteo/`.
+
+### Rilievo vero delle superfici
+- **Stato:** in prova (solo prototipi, il gioco non cambia).
+- **Problema:** terra, selciati, tetti e tronchi sono piatti con una normal map: niente spessore, niente contorno.
+- **Come funziona:** suolo: un anello di triangoli fitti segue Wren e si sposta con l'altezza delle superfici; il dettaglio più fine lo trova una ricerca corta nel pixel; orizzonti precalcolati dicono dove il rilievo si fa ombra da solo. Pezzi nuovi: mesh scolpite dalla mappa di altezza, con triangoli solo dove servono.
+- **Come si usa:** `prototypes/rilievo-vero/README.md`. Vuole altezze vere (1 = sporgente): la luminanza del dipinto non basta.
+- **Misurato:** cloud: nelle Pianure vere selciato e strada cambiano a colpo d'occhio, 156 mila triangoli, nessun buco in 4 viste. Millisecondi sul PC **non misurati**; stima 3-5 ms in QHD, da ridurre.
+- **Limiti:** nullo sui pendii; i piedi e gli oggetti stanno ancora sul suolo liscio (fino a 12 cm nei solchi). Sui muri di pietra esistenti non rende: le pietre sono già pezzi piani.
+- **Scartati per strada:** mappe di coni (12-16% di letture in più), tessellazione di Terrain3D (arrotonda i sassi, più triangoli), ritaglio del contorno sui tronchi del gioco (scopre il guscio dell'inchiostro).
+- **Dove sta:** `prototypes/rilievo-vero/`; [ricerche](ricerche/rilievo-superfici/README.md).
 
 ## Strumenti per misurare e controllare
 
