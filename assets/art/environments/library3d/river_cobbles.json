@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 2.0,
+ "depth_m": 0.06,
+ "lands": [
+  "stillmere"
+ ],
+ "note": "Ciottoli di fiume nella terra",
+ "px": 2048,
+ "normal_match": 1.0,
+ "normal_steepness": 1.89
+}

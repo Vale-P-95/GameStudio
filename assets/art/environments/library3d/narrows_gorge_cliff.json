@@ -1,0 +1,12 @@
+{
+ "family": "narrows",
+ "tile_m": 4.0,
+ "depth_m": 0.28,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Parete della gola: pilastri bruni a blocchi scheggiati, indaco nelle fenditure",
+ "px": 2048,
+ "normal_match": 0.91,
+ "normal_steepness": 1.33
+}

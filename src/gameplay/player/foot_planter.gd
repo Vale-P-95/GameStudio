@@ -8,6 +8,9 @@
 ## knee direction, and tilts the ankles to the ground. While a foot is in
 ## stance its world position is held, and released smoothly.
 ## The skeleton's origin is taken as the floor the clips were made on.
+##
+## Where the land is drawn with relief (DrawnGround), heel and ball of the foot
+## rest on the drawn stones and in the drawn ruts, over the smooth physics.
 class_name FootPlanter
 extends SkeletonModifier3D
 
@@ -41,6 +44,17 @@ class Leg:
 	var height: float = 0.0
 	var normal: Vector3 = Vector3.UP
 	var last_world: Vector3 = Vector3.ZERO
+	## Height of the ankle in the clip over its rest (m).
+	var lift: float = 0.0
+	## Drawn relief under the foot: metres at the ankle, slope along the sole.
+	var relief: float = 0.0
+	var slope: Vector2 = Vector2.ZERO
+	## Where the relief was read last, the way of the toes, what heel and ball found.
+	var read_at: Vector2 = Vector2.INF
+	var read_way: Vector2 = Vector2.ZERO
+	var pads: Vector2 = Vector2.ZERO
+	var read_ago: float = 0.0
+	var last_shown: Vector2 = Vector2.ZERO
 
 
 const SIDES: Array[String] = ["L", "R"]
@@ -53,6 +67,10 @@ const MIN_BEND := 0.025
 ## is let go.
 const PLANT_LIFT := 0.07
 const RELEASE_LIFT := 0.1
+## The sole follows the ground fully up to the first ankle lift (m), and not at
+## all from the second.
+const FLAT_LIFT := 0.03
+const HIGH_LIFT := 0.18
 ## A planted foot moves in the world slower than this (m/s), or than this share
 ## of the body's speed when that is more.
 const PLANT_SPEED := 0.5
@@ -62,6 +80,26 @@ const PLANT_SPEED_SHARE := 0.6
 const DIP_RATE := 13.0
 const DIP_GAIN := 0.75
 const DIP_MAX := 0.2
+## The two ends of Wren's sole on the drawn relief: how far behind the ankle the
+## heel rests, how far before the toe joint the ball does, and their radius (m).
+const HEEL_BACK := 0.03
+const BALL_AHEAD := 0.01
+const PAD := 0.04
+## The most that stones tip the sole along its length (rise over run).
+const STONE_SLOPE := 0.2
+## How fast (1/s) the foot follows the relief, and how far ahead (s, m) of a
+## moving foot it is read, so that the foot is not late when it lands.
+const RELIEF_RATE := 24.0
+## Seconds to stand fully on the relief after a landing: a foot that comes down
+## fast would sink in a stone if it waited for `blend_time`.
+const RELIEF_BLEND := 0.06
+const RELIEF_AHEAD := 0.035
+const RELIEF_FARTHEST := 0.15
+## A foot that moved or turned less than this (m, cosine) keeps what it read for
+## so many seconds: the relief may have been turned on under a standing Wren.
+const RELIEF_SAME := 0.005
+const RELIEF_SAME_WAY := 0.998
+const RELIEF_KEPT := 0.25
 ## A body that moves further than this in one frame has been teleported (m).
 const TELEPORT := 1.0
 
@@ -96,6 +134,7 @@ var ground_query: Callable
 var _legs: Array[Leg] = []
 var _hips: int = -1
 var _weight: float = 0.0
+var _relief_weight: float = 0.0
 var _pelvis: float = 0.0
 var _last_origin: Vector3 = Vector3.ZERO
 var _fresh: bool = true
@@ -115,9 +154,13 @@ func drop() -> void:
 func reset() -> void:
 	_fresh = true
 	_pelvis = 0.0
+	_relief_weight = 0.0
 	for leg in _legs:
 		leg.lock.clear()
 		leg.contact = false
+		leg.relief = 0.0
+		leg.slope = Vector2.ZERO
+		leg.read_at = Vector2.INF
 
 
 ## Touchdown at `fall_speed` m/s: the knees take it and spring back, deeper the
@@ -230,9 +273,20 @@ static func tilt_to(normal: Vector3, limit: float) -> Quaternion:
 
 
 ## How far the pelvis goes down (negative, m) for feet that must move by
-## `left` and `right` metres.
-static func pelvis_offset(left: float, right: float, deepest: float) -> float:
-	return clampf(minf(left, right), -deepest, 0.0)
+## `left` and `right` metres. It rises only by `highest`: the drawn stones that
+## both feet stand on, which the body itself knows nothing of.
+static func pelvis_offset(left: float, right: float, deepest: float, highest: float = 0.0) -> float:
+	return clampf(minf(left, right), -deepest, maxf(highest, 0.0))
+
+
+## A stiff sole on what its two ends found: `heel` and `ball` metres up, `back`
+## and `ahead` metres from the ankle. `flat` goes from 1 (foot level) to 0 (heel
+## high: only the ball counts). Returns the metres at the ankle and the slope.
+static func lay_sole(heel: float, ball: float, back: float, ahead: float, flat: float) -> Vector2:
+	var slope := clampf((ball - heel) / (back + ahead), -STONE_SLOPE, STONE_SLOPE)
+	# Past the limit the higher end is the one that touches.
+	var ankle := ball - slope * ahead if ball > heel else heel + slope * back
+	return Vector2(lerpf(ball, ankle, flat), slope)
 
 
 func _process_modification_with_delta(delta: float) -> void:
@@ -240,6 +294,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	if skeleton == null or delta <= 0.0 or not _find_bones(skeleton):
 		return
 	_weight = move_toward(_weight, clampf(active_weight, 0.0, 1.0), delta / blend_time)
+	_relief_weight = move_toward(_relief_weight, active_weight, delta / RELIEF_BLEND)
 	if _weight <= 0.0:
 		reset()
 		return
@@ -260,7 +315,12 @@ func _process_modification_with_delta(delta: float) -> void:
 	_fresh = false
 
 	var weight := current_weight()
-	var lowest := pelvis_offset(_legs[0].height, _legs[1].height, max_drop)
+	var lowest := pelvis_offset(
+		_legs[0].height + _legs[0].relief,
+		_legs[1].height + _legs[1].relief,
+		max_drop,
+		minf(_legs[0].relief, _legs[1].relief)
+	)
 	_pelvis = lerpf(_pelvis, lowest, 1.0 - exp(-pelvis_rate * delta))
 	var hips := skeleton.get_bone_global_pose(_hips)
 	var dip := dip_step(_dip, _dip_speed, delta)
@@ -279,10 +339,8 @@ func _track(
 ) -> void:
 	var foot := skeleton.get_bone_global_pose(leg.foot)
 	var toe := skeleton.get_bone_global_pose(leg.toe)
-	var lift := minf(
-		foot.origin.y - skeleton.get_bone_global_rest(leg.foot).origin.y,
-		toe.origin.y - skeleton.get_bone_global_rest(leg.toe).origin.y
-	)
+	leg.lift = foot.origin.y - skeleton.get_bone_global_rest(leg.foot).origin.y
+	var lift := minf(leg.lift, toe.origin.y - skeleton.get_bone_global_rest(leg.toe).origin.y)
 	var speed := 0.0
 	if not _fresh:
 		speed = Vector2(world.x - leg.last_world.x, world.z - leg.last_world.z).length() / delta
@@ -304,11 +362,13 @@ func _track(
 	var toe_at := skeleton.global_transform * toe.origin + leg.lock.correction
 	var height := 0.0
 	var normal := Vector3.UP
+	var drawn := false
 	var under := _ground(at, floor_y)
 	var ahead := _ground(toe_at, floor_y)
 	if not under.is_empty():
 		height = (under["position"] as Vector3).y - floor_y
 		normal = under["normal"]
+		drawn = DrawnGround.holds(under.get("collider"))
 	if not ahead.is_empty():
 		# A step edge under the toes: stand on it, do not sink them into it.
 		var point: Vector3 = ahead["position"]
@@ -317,11 +377,54 @@ func _track(
 		if point.y - expected > 0.05 and point.y - floor_y > height:
 			height = point.y - floor_y
 			normal = ahead["normal"]
+			drawn = false
 	height = clampf(height, -max_drop, max_raise)
 	var blend := 1.0 if _fresh else 1.0 - exp(-ground_rate * delta)
 	leg.height = lerpf(leg.height, height, blend)
 	# Not slerp: between almost equal normals its axis is not always a unit vector for the engine.
 	leg.normal = leg.normal.lerp(normal.normalized(), blend).normalized()
+	_track_relief(leg, at, toe_at, drawn, delta)
+
+
+## Follows the drawn relief under the sole; `at` and `toe_at` are where ankle and
+## toe joint are shown over the ground, `drawn` whether there is any relief.
+func _track_relief(leg: Leg, at: Vector3, toe_at: Vector3, drawn: bool, delta: float) -> void:
+	var spot := Vector2(at.x, at.z)
+	var moved := Vector2.ZERO if _fresh else (spot - leg.last_shown) / delta
+	leg.last_shown = spot
+	var wanted := Vector3.ZERO
+	# A held foot does not turn with the body.
+	var way := Vector2(toe_at.x - at.x, toe_at.z - at.z).rotated(-leg.lock.twist)
+	var ahead := way.length() + BALL_AHEAD
+	if drawn and ahead > BALL_AHEAD * 2.0:
+		way = way.normalized()
+		spot += (moved * RELIEF_AHEAD).limit_length(RELIEF_FARTHEST)
+		leg.read_ago += delta
+		var same := spot.distance_to(leg.read_at) < RELIEF_SAME and leg.read_ago < RELIEF_KEPT
+		same = same and way.dot(leg.read_way) > RELIEF_SAME_WAY
+		# High in the swing the ground does not matter: it is read again on the way down.
+		var high := leg.lift > HIGH_LIFT and leg.read_at.is_finite()
+		if not same and not high:
+			leg.read_at = spot
+			leg.read_ago = 0.0
+			leg.read_way = way
+			leg.pads = Vector2(
+				DrawnGround.rest(spot - way * HEEL_BACK, way, PAD),
+				DrawnGround.rest(spot + way * ahead, way, PAD)
+			)
+		var flat := 1.0 - smoothstep(FLAT_LIFT, HIGH_LIFT, leg.lift)
+		var sole := lay_sole(leg.pads.x, leg.pads.y, HEEL_BACK, ahead, flat)
+		wanted = Vector3(sole.x, way.x * sole.y, way.y * sole.y)
+	elif leg.relief == 0.0 and leg.slope == Vector2.ZERO:
+		return
+	else:
+		leg.read_at = Vector2.INF
+	var blend := 1.0 if _fresh else 1.0 - exp(-RELIEF_RATE * delta)
+	leg.relief = lerpf(leg.relief, wanted.x, blend)
+	leg.slope = leg.slope.lerp(Vector2(wanted.y, wanted.z), blend)
+	if not drawn and absf(leg.relief) < 0.0005:
+		leg.relief = 0.0
+		leg.slope = Vector2.ZERO
 
 
 ## The walkable ground under the foot at `at`, or an empty Dictionary.
@@ -347,6 +450,7 @@ func _ground(at: Vector3, floor_y: float) -> Dictionary:
 func _pose_leg(skeleton: Skeleton3D, leg: Leg, animated: Transform3D, weight: float) -> void:
 	var to_local := skeleton.global_transform.basis.inverse()
 	var offset := (leg.lock.correction + Vector3(0.0, leg.height, 0.0)) * weight
+	offset.y += leg.relief * _relief_weight
 	var target := animated.origin + to_local * offset
 	var hip := skeleton.get_bone_global_pose(leg.thigh)
 	var knee := skeleton.get_bone_global_pose(leg.shin)
@@ -365,9 +469,11 @@ func _pose_leg(skeleton: Skeleton3D, leg: Leg, animated: Transform3D, weight: fl
 	skeleton.set_bone_global_pose(leg.shin, Transform3D(Basis(turn) * knee.basis, knee.origin))
 
 	# The sole follows the ground fully near the floor, not high in the swing.
-	var lift := animated.origin.y - skeleton.get_bone_global_rest(leg.foot).origin.y
-	var near := 1.0 - smoothstep(0.03, 0.18, lift)
-	var normal := (to_local * leg.normal).normalized()
+	var near := 1.0 - smoothstep(FLAT_LIFT, HIGH_LIFT, leg.lift)
+	var normal := leg.normal
+	if leg.slope != Vector2.ZERO:
+		normal = normal / normal.y - Vector3(leg.slope.x, 0.0, leg.slope.y)
+	normal = (to_local * normal).normalized()
 	var tilt := Quaternion.IDENTITY.slerp(tilt_to(normal, deg_to_rad(max_tilt)), near * weight)
 	var twist := Quaternion(Vector3.UP, leg.lock.twist * weight)
 	var foot := skeleton.get_bone_global_pose(leg.foot)

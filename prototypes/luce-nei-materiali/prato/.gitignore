@@ -1,0 +1,6 @@
+.godot/
+tmp_assets/
+*.uid
+shots/raw/
+*.bin
+misure/tracer
