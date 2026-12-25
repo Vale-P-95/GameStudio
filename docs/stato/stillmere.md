@@ -15,13 +15,13 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Unite: 477, 532, 558, 734, 752, 753, 771.
 
 ## Problemi aperti
-- Kelpie: in 1080p il limite di 16,7 ms è rispettato in media e al 95%, non al 99%; in QHD no.
+- Kelpie: in 1080p il limite di 16,7 ms è rispettato in media (16,1) e al 95% (16,7), non al 99% (26,1: picchi isolati, causa non cercata); in QHD no (23,4 di media, 29,7 al 99%). Picco di memoria video 4864 MB in 1080p e 5412 in QHD su 6144. Manca il confronto in QHD con la stessa scena senza kelpie: `tools/godot/kelpie_shots.tscn` misura solo la scena con lui.
 - Sentina non misurata in QHD (PC).
 - Video della partenza mai mandato a Valerio.
 - Lavatoio, reti e nasse accanto al molo sopra l'acqua (controllo di posizionamento, PR 696).
 
 ## Prossimo passo
-Misurare in QHD; zoccoli del kelpie sul terreno (thread ancora al lavoro). Dopo le meccaniche: collegamento Sentina-Stillmere, suoni, rifiniture del boss.
+Misurare in QHD la zona del kelpie con e senza di lui, poi cercare i picchi; memoria della posa sul kelpie (thread delle tecniche di animazione). Dopo le meccaniche: collegamento Sentina-Stillmere, suoni, rifiniture del boss.
 
 ## Dove leggere
 - [level design](../../design/levels/stillmere-level-design.md)

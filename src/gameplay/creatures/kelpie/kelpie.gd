@@ -9,12 +9,12 @@ const GESTURES := "res://assets/art/creatures/kelpie/kelpie_gesti.glb"
 const DIR := "res://audio/sfx/"
 ## design/art/proporzioni.md: 1.6 m at the withers.
 const SCALE := 1.2
-## Its weight presses the hooves this deep in the mud (m).
-const SINK := 0.03
 const LIBRARY := &"gesti"
 const LOOPS: Array[StringName] = [&"Graze", &"Idle", &"Walk", &"Run", &"InviteHold", &"Bowed"]
 ## Ground speed (m/s) at which the hooves of a gait stay put, at SCALE (clip_kelpie.py).
 const GAIT_SPEED := {&"Walk": 0.75, &"Run": 6.7}
+## Water that hides its legs (m): under it the hooves are left alone.
+const LEGS_HIDDEN := 1.7
 const BLEND := 0.3
 const TURN := 3.2
 ## Where things are on it, from the ground under its belly (m).
@@ -40,16 +40,22 @@ var _model: Node3D
 var _clips: AnimationPlayer
 var _skeleton: Skeleton3D
 var _breath_wait := 3.0
+## Keeps the hooves on the land and tilts the trunk with it.
+var _footing := CreatureFooting.new()
+## How steep the land is from fore to hind hooves: what sits on its back goes with it.
+var _lean := 0.0
 
 
 func _ready() -> void:
 	_model = (load(MODEL) as PackedScene).instantiate() as Node3D
 	_model.scale = Vector3.ONE * SCALE
-	_model.position.y = -SINK
 	add_child(_model)
 	_clips = _model.find_children("*", "AnimationPlayer", true, false)[0]
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0]
 	_add_gestures()
+	_footing.name = "Footing"
+	_footing.configure(self, _skeleton)
+	_skeleton.add_child(_footing)
 	CreatureInk.apply(_model)
 	CreaturePaint.apply(_model)
 	for drip in DRIPS:
@@ -82,6 +88,9 @@ func _physics_process(delta: float) -> void:
 	elif _face != Vector2.INF:
 		_turn_towards(_face - Vector2(position.x, position.z), delta)
 	_settle(delta)
+	_footing.grounded = depth() < LEGS_HIDDEN
+	_footing.in_gait = is_moving() and clip in GAIT_SPEED
+	_footing.weight.share = float(clip in LOOPS)
 	_step_sounds(moved)
 	_breath_wait -= delta
 	if _breath_wait <= 0.0 and clip in [&"Graze", &"Idle", &"InviteHold", &"Bowed"]:
@@ -136,11 +145,11 @@ func depth() -> float:
 
 
 func back_point() -> Vector3:
-	return global_transform * BACK
+	return global_transform * (Basis(Vector3.RIGHT, _lean) * BACK)
 
 
 func head_point() -> Vector3:
-	return global_transform * Vector3(0.0, 0.0, HEAD_REACH)
+	return global_transform * (Basis(Vector3.RIGHT, _lean) * Vector3(0.0, 0.0, HEAD_REACH))
 
 
 ## Flat distance from its middle line, from breast to croup (m).
@@ -179,7 +188,7 @@ func _turn_towards(way: Vector2, delta: float) -> void:
 	rotation.y = rotate_toward(rotation.y, atan2(way.x, way.y), TURN * delta)
 
 
-## Stands on the ground, leaning with the slope between fore and hind hooves.
+## Stands on the ground, between fore and hind hooves. The trunk is leant by the footing.
 func _settle(delta: float) -> void:
 	var ahead := forward()
 	var fore := _ground(position.x + ahead.x * 0.4, position.z + ahead.y * 0.4)
@@ -187,7 +196,7 @@ func _settle(delta: float) -> void:
 	var mid := lerpf(hind, fore, 0.75)
 	var weight := 1.0 - exp(-10.0 * delta)
 	position.y = lerpf(position.y, mid, weight)
-	rotation.x = lerp_angle(rotation.x, clampf(atan2(hind - fore, 1.6), -0.3, 0.3), weight)
+	_lean = lerpf(_lean, clampf(atan2(hind - fore, 1.6), -0.3, 0.3), weight)
 
 
 func _step_sounds(moved: float) -> void:
