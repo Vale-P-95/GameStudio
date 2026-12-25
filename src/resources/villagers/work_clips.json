@@ -1,0 +1,342 @@
+{
+	"grip": {
+		"up": [
+			-0.14736,
+			0.1843,
+			0.97176
+		],
+		"front": [
+			-0.48187,
+			0.84463,
+			-0.23325
+		]
+	},
+	"clips": {
+		"Adze_Beam": {
+			"at": 0.18888888888888888,
+			"hand": "both",
+			"tool": "adze",
+			"tip": 0.42
+		},
+		"Bucket_Idle": {
+			"at": 0.5,
+			"hand": "R"
+		},
+		"Bucket_Lift": {
+			"at": 0.46,
+			"hand": "R"
+		},
+		"Bucket_Set": {
+			"at": 0.54,
+			"hand": "R"
+		},
+		"Bucket_Walk": {
+			"at": 0.5,
+			"hand": "R"
+		},
+		"Carry_Idle": {
+			"at": 0.5,
+			"hand": "both"
+		},
+		"Carry_Walk": {
+			"at": 0.5,
+			"hand": "both"
+		},
+		"Chat_Point": {
+			"at": 0.47,
+			"hand": "R"
+		},
+		"Chisel_Stone": {
+			"at": 0.16842105263157897,
+			"hand": "R",
+			"tool": "mallet",
+			"tip": 0.22
+		},
+		"Chop_Board": {
+			"at": 0.09,
+			"hand": "R",
+			"tool": "cleaver",
+			"tip": 0.16
+		},
+		"Count_Goods": {
+			"at": 0.35,
+			"hand": "R"
+		},
+		"Drink": {
+			"at": 0.42,
+			"hand": "R",
+			"tool": "mug",
+			"tip": 0.0
+		},
+		"Fold_Cloth": {
+			"at": 0.09,
+			"hand": "both"
+		},
+		"Greet": {
+			"at": 0.45,
+			"hand": "R"
+		},
+		"Grind_Mortar": {
+			"at": 0.18,
+			"hand": "R",
+			"tool": "pestle",
+			"tip": -0.17
+		},
+		"Gut_Fish": {
+			"at": 0.11,
+			"hand": "R",
+			"tool": "knife",
+			"tip": 0.17
+		},
+		"Hammer_Wall": {
+			"at": 0.42,
+			"hand": "R",
+			"tool": "nail_hammer",
+			"tip": 0.24
+		},
+		"Hang_Cloth": {
+			"at": 0.235,
+			"hand": "both"
+		},
+		"Hang_Fish": {
+			"at": 0.36,
+			"hand": "R"
+		},
+		"Haul_Down": {
+			"at": 0.01,
+			"hand": "both"
+		},
+		"Haul_Rope": {
+			"at": 0.01,
+			"hand": "both"
+		},
+		"Hoe_Row": {
+			"at": 0.16,
+			"hand": "both",
+			"tool": "hoe",
+			"tip": -1.1
+		},
+		"Knead": {
+			"at": 0.08,
+			"hand": "both"
+		},
+		"Lift_Low": {
+			"at": 0.46,
+			"hand": "both"
+		},
+		"Lift_Table": {
+			"at": 0.46,
+			"hand": "both"
+		},
+		"Look_Around": {
+			"at": 0.7,
+			"hand": "L"
+		},
+		"Loom_Beat": {
+			"at": 0.125,
+			"hand": "both"
+		},
+		"Mend_Net_Standing": {
+			"at": 0.11,
+			"hand": "R",
+			"tool": "needle",
+			"tip": -0.05
+		},
+		"Paint_Wall": {
+			"at": 0.285,
+			"hand": "R",
+			"tool": "brush",
+			"tip": 0.24
+		},
+		"Pick_Ground": {
+			"at": 0.165,
+			"hand": "R"
+		},
+		"Plane_Wood": {
+			"at": 0.16,
+			"hand": "R",
+			"tool": "hand_plane",
+			"tip": -0.045
+		},
+		"Punt_Check": {
+			"at": 0.28125,
+			"hand": "both"
+		},
+		"Rake_Yard": {
+			"at": 0.17,
+			"hand": "both",
+			"tool": "rake",
+			"tip": -1.15
+		},
+		"Reach_Shelf": {
+			"at": 0.24,
+			"hand": "R"
+		},
+		"Rod_Fishing": {
+			"at": 0.1,
+			"hand": "R",
+			"tool": "rod",
+			"tip": 2.2
+		},
+		"Rub_Hands": {
+			"at": 0.45,
+			"hand": "both"
+		},
+		"Rub_Polish": {
+			"at": 0.18,
+			"hand": "R",
+			"tool": "rolling_cloth",
+			"tip": 0.0
+		},
+		"Scatter_Feed": {
+			"at": 0.1,
+			"hand": "R"
+		},
+		"Scrape_Hide": {
+			"at": 0.10810810810810811,
+			"hand": "both",
+			"tool": "scraper",
+			"tip": 0.0
+		},
+		"Scrub_Knee": {
+			"at": 0.1,
+			"hand": "R",
+			"tool": "rolling_cloth",
+			"tip": 0.0
+		},
+		"Set_Low": {
+			"at": 0.55,
+			"hand": "both"
+		},
+		"Set_Table": {
+			"at": 0.54,
+			"hand": "both"
+		},
+		"Shift_Weight": {
+			"at": 0.45,
+			"hand": "R"
+		},
+		"Shoulder_Idle": {
+			"at": 0.5,
+			"hand": "R"
+		},
+		"Shoulder_Lift": {
+			"at": 0.36,
+			"hand": "both"
+		},
+		"Shoulder_Set": {
+			"at": 0.65,
+			"hand": "both"
+		},
+		"Shoulder_Walk": {
+			"at": 0.5,
+			"hand": "R"
+		},
+		"Shovel_Heap": {
+			"at": 0.165,
+			"hand": "both",
+			"tool": "shovel",
+			"tip": -0.95
+		},
+		"Sitting_Eat": {
+			"at": 0.05813953488372093,
+			"hand": "both"
+		},
+		"Sitting_Mend": {
+			"at": 0.04487179487179487,
+			"hand": "R",
+			"tool": "needle",
+			"tip": -0.05
+		},
+		"Sitting_Peel": {
+			"at": 0.08571428571428572,
+			"hand": "R",
+			"tool": "knife",
+			"tip": 0.17
+		},
+		"Sitting_Read": {
+			"at": 0.2127659574468085,
+			"hand": "both"
+		},
+		"Sitting_Sharpen": {
+			"at": 0.07692307692307693,
+			"hand": "R",
+			"tool": "knife",
+			"tip": 0.17
+		},
+		"Sitting_Weave": {
+			"at": 0.05487804878048781,
+			"hand": "both"
+		},
+		"Sitting_Write": {
+			"at": 0.11363636363636363,
+			"hand": "R",
+			"tool": "quill",
+			"tip": -0.1
+		},
+		"Sort_Goods": {
+			"at": 0.22,
+			"hand": "R"
+		},
+		"Spin_Thread": {
+			"at": 0.075,
+			"hand": "R",
+			"tool": "spindle",
+			"tip": -0.22
+		},
+		"Staff_Look": {
+			"at": 0.5,
+			"hand": "R"
+		},
+		"Staff_Shift": {
+			"at": 0.7,
+			"hand": "R"
+		},
+		"Stamp_Ledger": {
+			"at": 0.35,
+			"hand": "R",
+			"tool": "ledger_stamp",
+			"tip": -0.06
+		},
+		"Stretch_Back": {
+			"at": 0.55,
+			"hand": "both"
+		},
+		"Sweep": {
+			"at": 0.075,
+			"hand": "both",
+			"tool": "broom",
+			"tip": -1.05
+		},
+		"Turn_Crank": {
+			"at": 0.25,
+			"hand": "both"
+		},
+		"Twist_Rope": {
+			"at": 0.057692307692307696,
+			"hand": "both"
+		},
+		"Warm_Hands": {
+			"at": 0.16,
+			"hand": "both"
+		},
+		"Wash_Cloth": {
+			"at": 0.055,
+			"hand": "both"
+		},
+		"Weigh_Goods": {
+			"at": 0.22,
+			"hand": "R"
+		},
+		"Wipe_Brow": {
+			"at": 0.42,
+			"hand": "R"
+		},
+		"Write_Standing": {
+			"at": 0.26,
+			"hand": "R",
+			"tool": "quill",
+			"tip": -0.1
+		}
+	}
+}

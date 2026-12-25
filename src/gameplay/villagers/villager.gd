@@ -12,6 +12,11 @@ class_name Villager
 extends Node3D
 
 const DATA_PATH := "res://src/resources/villagers/villagers.json"
+## The gestures of work: where the hands touch and which tool they hold, written with the clips
+## by assets/art/3d/characters/villagers/scripts/work/export.py.
+const WORK_PATH := "res://src/resources/villagers/work_clips.json"
+const TOOLS := "res://assets/art/3d/props/village_tools/%s/%s.glb"
+const TOOLS_PAINT := "res://assets/art/3d/props/village_tools/village_tools.tres"
 const MODELS := "res://assets/art/3d/characters/villagers/"
 const OUTLINE_SHADER := preload("res://assets/art/shaders/ink_outline.gdshader")
 ## Order of the surfaces' materials in the models.
@@ -25,6 +30,7 @@ const GLANCE_UP := 25.0
 const GLANCE_TIME := 0.45
 
 static var _file: Dictionary = {}
+static var _work: Dictionary = {}
 static var _clips: AnimationLibrary
 static var _materials: Dictionary[String, ShaderMaterial] = {}
 
@@ -32,17 +38,24 @@ static var _materials: Dictionary[String, ShaderMaterial] = {}
 @export var figure: StringName = &"pim"
 ## Clip played when the villager enters the scene; empty for the figure's own.
 @export var start_clip: StringName = &""
+## Colour laid over the clothes, so that the same figure can live in two lands with no more
+## textures; white leaves them as they are.
+@export var tint := Color.WHITE
 
 ## The model, its skeleton and its player; ready after `_ready`.
 var model: Node3D
 var skeleton: Skeleton3D
 var animator: AnimationPlayer
+var feet: VillagerFooting
+var hands: VillagerHands
 
 var _data: Dictionary = {}
 var _settings: Dictionary = {}
 var _glance: LookAtModifier3D
 var _legs: SeatedLegs
 var _glance_fade: Tween
+var _tool: Node3D
+var _tool_name := ""
 
 
 ## A villager by name, to add to a level from code.
@@ -72,6 +85,14 @@ func _ready() -> void:
 	skeleton.motion_scale = _data["motion_scale"]
 	_dress()
 	_proportion()
+	feet = VillagerFooting.new()
+	feet.name = "Feet"
+	skeleton.add_child(feet)
+	feet.configure(self, skeleton)
+	hands = VillagerHands.new()
+	hands.name = "Hands"
+	skeleton.add_child(hands)
+	hands.configure(skeleton, _data["height"])
 	animator = AnimationPlayer.new()
 	animator.name = "AnimationPlayer"
 	model.add_child(animator)
@@ -87,13 +108,101 @@ func play(clip: StringName, speed: float = 1.0) -> bool:
 	if not animator.has_animation(clip):
 		return false
 	animator.play(clip, -1.0, speed)
+	var held := hands.item.tool_name() if hands.item != null else ""
+	var wanted: String = work_of(clip).get("tool", "")
+	_take_tool(wanted if wanted != held else "")
 	var tool := model.find_child("Tool", true, false) as Node3D
 	if tool != null:
 		# A hammer or a ladle stays in hand between one job and the next.
 		tool.visible = (
-			String(clip) in _data["tool_clips"] or String(clip) in _data.get("carry_clips", [])
+			held == ""
+			and (
+				String(clip) in _data["tool_clips"] or String(clip) in _data.get("carry_clips", [])
+			)
 		)
 	return true
+
+
+## What work_clips.json says of a gesture; empty for the clips of the common library.
+static func work_of(clip: StringName) -> Dictionary:
+	if _work.is_empty():
+		_work = JSON.parse_string(FileAccess.get_file_as_string(WORK_PATH))
+	return _work["clips"].get(String(clip), {})
+
+
+## Where the hands of this figure touch the work in `clip`, from their feet (m).
+func work_spot(clip: StringName) -> Vector3:
+	var animation := animator.get_animation(clip)
+	var work := work_of(clip)
+	var time := float(work.get("at", 0.5)) * animation.length
+	var spot := Vector3.ZERO
+	var sides := work_sides(clip)
+	for side in sides:
+		var hand := StrikeTiming.pose_at(animation, skeleton, "DEF-hand." + side, time)
+		var tip := grip_basis() * Vector3.UP * float(work.get("tip", 0.0))
+		spot += hand.orthonormalized() * (Vector3(0.0, VillagerHands.FIST, 0.0) + tip)
+	return spot / sides.length()
+
+
+## "L", "R" or "LR": the hands that a gesture brings to the work.
+static func work_sides(clip: StringName) -> String:
+	var hand := String(work_of(clip).get("hand", "R"))
+	return "LR" if hand == "both" else hand
+
+
+## The top of the head, in the world.
+func head_top() -> Vector3:
+	var head := skeleton.find_bone(HEAD_BONE)
+	return skeleton.global_transform * skeleton.get_bone_global_pose(head).origin + Vector3.UP * 0.2
+
+
+## Shows in the right hand the tool of a gesture, or nothing.
+func _take_tool(tool_name: String) -> void:
+	if tool_name == _tool_name:
+		return
+	_tool_name = tool_name
+	if _tool != null:
+		_tool.queue_free()
+		_tool = null
+	if tool_name == "":
+		return
+	var holder := BoneAttachment3D.new()
+	holder.name = "WorkTool"
+	skeleton.add_child(holder)
+	holder.bone_name = HAND_BONES[1]
+	var held := tool_model(tool_name, _settings["lod_distances"][2])
+	var own_size := 1.0 / float(_data.get("hand_scale", 1.0))
+	held.transform = grip_place()
+	held.scale = Vector3.ONE * own_size
+	holder.add_child(held)
+	_tool = holder
+
+
+## A tool of village_tools, painted.
+static func tool_model(tool_name: String, visible_to: float) -> Node3D:
+	var made := (load(TOOLS % [tool_name, tool_name]) as PackedScene).instantiate() as Node3D
+	for mesh: MeshInstance3D in made.find_children("*", "MeshInstance3D", true, false):
+		mesh.visibility_range_end = visible_to
+		mesh.material_override = load(TOOLS_PAINT)
+	return made
+
+
+## Where a held tool is, in the space of the right hand.
+static func grip_place() -> Transform3D:
+	return Transform3D(grip_basis(), Vector3(0.0, VillagerHands.FIST, 0.0))
+
+
+## How a handle lies in the right hand: +Y along it, +Z its front.
+static func grip_basis() -> Basis:
+	if _work.is_empty():
+		work_of(&"")
+	var up := _vector(_work["grip"]["up"])
+	var front := _vector(_work["grip"]["front"])
+	return Basis(up.cross(front), up, front)
+
+
+static func _vector(value: Array) -> Vector3:
+	return Vector3(value[0], value[1], value[2])
 
 
 ## The clip to walk with: whoever holds a staff or a basket keeps it in hand.
@@ -102,6 +211,12 @@ func walk_clip() -> StringName:
 		if clip.begins_with("Walk"):
 			return StringName(clip)
 	return &"Walk"
+
+
+## Lets go of the paints of the figures no longer in the game: each keeps 32 MB of textures on the
+## video card, and the lands have different people.
+static func forget() -> void:
+	_materials.clear()
 
 
 ## The clip of the figure at rest.
@@ -257,14 +372,17 @@ func _shadow(levels: Array, end: float) -> MeshInstance3D:
 
 ## The figure's own colours over the relief shared by the figures of its base.
 func _material(part: StringName, outlined := true) -> ShaderMaterial:
-	var key := "%s_%s" % [figure, part]
+	var own := "%s_%s" % [figure, part]
+	var key := own if part == &"head" or tint == Color.WHITE else own + tint.to_html(false)
 	if not outlined:
 		return _without_line(key, part)
 	if _materials.has(key):
 		return _materials[key]
 	var plain := StandardMaterial3D.new()
 	plain.resource_name = key
-	plain.albedo_texture = load("%s%s/%s.jpg" % [MODELS, figure, key])
+	plain.albedo_texture = load("%s%s/%s.jpg" % [MODELS, figure, own])
+	if key != own:
+		plain.albedo_color = tint
 	plain.roughness = _settings["roughness"]
 	if part != &"extra":
 		plain.normal_enabled = true
@@ -297,10 +415,15 @@ func _without_line(key: String, part: StringName) -> ShaderMaterial:
 
 static func _library() -> AnimationLibrary:
 	if _clips == null:
-		var scene := (load(MODELS + "villager_anims.glb") as PackedScene).instantiate()
-		var player := scene.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
-		_clips = player.get_animation_library(&"")
-		scene.free()
+		_clips = AnimationLibrary.new()
+		for file: String in ["villager_anims.glb", "villager_work_anims.glb"]:
+			var scene := (load(MODELS + file) as PackedScene).instantiate()
+			var player := (
+				scene.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+			)
+			for clip in player.get_animation_list():
+				_clips.add_animation(clip, player.get_animation(clip))
+			scene.free()
 	return _clips
 
 

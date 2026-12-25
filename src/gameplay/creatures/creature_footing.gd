@@ -76,6 +76,8 @@ class Leg:
 
 ## Set by the animator: the clip on is a walk or a run at the body's pace.
 var in_gait := false
+## Seconds of a step under the body when it does not walk.
+var step_time := STEP_TIME
 ## Off while the creature is not on the ground (on a bough, in a leap).
 var grounded := true
 
@@ -231,11 +233,11 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 			elif far > SETTLE and _still > SETTLE_AFTER and _may_step(leg):
 				_step(leg)
 		Mode.STEPPING:
-			var time := STEP_TIME_IN_GAIT if in_gait else STEP_TIME
+			var time := STEP_TIME_IN_GAIT if in_gait else step_time
 			leg.progress = minf(leg.progress + delta / time, 1.0)
 			leg.offset = leg.from * (1.0 - smoothstep(0.0, 1.0, leg.progress))
 			var high := clampf(leg.from.length() / (leg.length * HOLD), 0.45, 1.0)
-			var rise := sin(leg.progress * PI) * STEP_LIFT * leg.length * high
+			var rise := _rise(leg.progress) * leg.length * high
 			leg.lift = maxf(leg.lift * exp(-CLEARANCE_EASE * delta), rise)
 			if leg.progress >= 1.0:
 				if height < LAND * leg.length and not leaving:
@@ -243,6 +245,11 @@ func _walk(leg: Leg, sole: Vector3, ground: float, frame: Transform3D, delta: fl
 				else:
 					leg.mode = Mode.FREE
 	leg.drift = (leg.offset - before) / delta
+
+
+## How high a stepping foot is, in legs, at each share of the step.
+func _rise(progress: float) -> float:
+	return sin(progress * PI) * STEP_LIFT
 
 
 ## True when the clip carries a low foot along with the body instead of letting it stand.
