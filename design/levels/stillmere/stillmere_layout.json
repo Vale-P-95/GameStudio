@@ -394,15 +394,15 @@
   "punt_lane": {
    "kind": "punt",
    "slice": true,
-   "length_m": 314,
+   "length_m": 317,
    "pts": [
     [
      -180,
      76
     ],
     [
-     -160,
-     90
+     -167,
+     92
     ],
     [
      -110,

@@ -1,0 +1,148 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bppxbusc8pro1"
+path="res://.godot/imported/prop_cedar_deep_cache.glb-f018773e09bae0a8e5ccebea6ac1ac17.scn"
+
+[deps]
+
+source_file="res://assets/art/3d/props/containers/prop_cedar_deep_cache.glb"
+dest_files=["res://.godot/imported/prop_cedar_deep_cache.glb-f018773e09bae0a8e5ccebea6ac1ac17.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"M_ash": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+},
+"M_bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
+},
+"M_canvas": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/canvas.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/canvas.tres"
+},
+"M_celadon": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/celadon.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/celadon.tres"
+},
+"M_clay": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/clay.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/clay.tres"
+},
+"M_glue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/glue.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/glue.tres"
+},
+"M_greenwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/greenwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/greenwood.tres"
+},
+"M_hemp": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
+},
+"M_hide": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/hide.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/hide.tres"
+},
+"M_leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+},
+"M_linden": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/linden.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/linden.tres"
+},
+"M_linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/linen.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/linen.tres"
+},
+"M_marshiron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/marshiron.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/marshiron.tres"
+},
+"M_marshsteel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/marshsteel.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/marshsteel.tres"
+},
+"M_oak": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
+},
+"M_pitch": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/pitch.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/pitch.tres"
+},
+"M_redwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redwood.tres"
+},
+"M_resin": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/resin.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/resin.tres"
+},
+"M_saddle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/saddle.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/saddle.tres"
+},
+"M_valewood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/valewood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/valewood.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

@@ -172,6 +172,7 @@ func _build_level_content() -> void:
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
+	_build_limbs(kinds)
 	var mirror := Machine.create("coast_moon_mirror", "narrows_mirror")
 	mirror.position = Vector3(
 		MIRROR_SPOT.x, height_at.call(MIRROR_SPOT.x, MIRROR_SPOT.y), MIRROR_SPOT.y
@@ -199,6 +200,39 @@ func _build_level_content() -> void:
 	_build_lift()
 	_build_whirlpool()
 	_add_sounds()
+
+
+## Solid limbs for the kinds that bend out of their collision box (the twisted pines): a capsule
+## for every stretch of the `limbs` points of the kind, in metres of the unscaled piece.
+func _build_limbs(kinds: Dictionary) -> void:
+	var body := StaticBody3D.new()
+	body.name = "Limbs"
+	body.collision_layer = ObjectPlacer.LAYER_WORLD
+	add_child(body)
+	for item: Dictionary in layout.data["objects"]:
+		var info: Dictionary = kinds.get(item["k"], {})
+		if not info.has("limbs"):
+			continue
+		var x := float(item["x"])
+		var z := float(item["z"])
+		var ground := float(item["y"]) if item.has("y") else height_at(x, z)
+		var turn := Basis(Vector3.UP, deg_to_rad(float(item["yaw"])))
+		var scale_by := float(item.get("s", 1.0))
+		var points: Array[Vector3] = []
+		for point: Array in info["limbs"]:
+			var local := Vector3(point[0], point[1], point[2])
+			points.append(Vector3(x, ground, z) + turn * local * scale_by)
+		var radius := float(info["limb_radius"]) * scale_by
+		for i in range(1, points.size()):
+			var way := points[i] - points[i - 1]
+			var capsule := CapsuleShape3D.new()
+			capsule.radius = radius
+			capsule.height = way.length() + radius * 2.0
+			var part := CollisionShape3D.new()
+			part.shape = capsule
+			part.position = (points[i - 1] + points[i]) * 0.5
+			part.quaternion = Quaternion(Vector3.UP, way.normalized())
+			body.add_child(part)
 
 
 ## The hoist between the top step of the harbour and the sail terrace.
