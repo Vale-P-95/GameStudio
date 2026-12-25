@@ -44,6 +44,8 @@ Chiede BC7 per le immagini dei modelli: quelle estratte dai `.glb`, anche senza 
 - In CI: `tools/ci/check_texture_memory.py` blocca le texture 3D versionate non compresse. Le immagini estratte non sono in git e la CI non ha una scheda video: per quelle e per il picco vale `verify_vram` sul PC, a ogni giro di controllo notturno.
 - Le texture versionate nuove si salvano con `compress/mode=2`, `compress/high_quality=true`; le piccole mappe lette come dati stanno in `tools/ci/texture_data_maps.txt`.
 
+- Lo stesso strumento accende i mipmap dove mancano (maschere comprese: senza, sfarfallano da lontano) e, sulle copie nuove, fa reimportare i modelli che Godot ha importato prima delle loro immagini: quelle restano chiuse nella scena, non compresse (cinque armi, da 98 a 2,6 MB su disco con texture ridotte).
+
 ## Limiti e punti aperti
 
 - Un gioco esportato dopo un'importazione senza editor porta le texture non compresse: il passo va messo anche prima dell'export.

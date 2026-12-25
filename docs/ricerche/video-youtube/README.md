@@ -31,6 +31,8 @@ Ricerca del 25/12/2026, chiesta da Valerio. Sono riferimenti e idee: **niente è
    terreno anche quando è la clip a scendere sotto (kelpie, bonnacon, Humbaba: 5-7 cm).
 3. **Vento a due rumori** sull'erba, da confrontare con quello che abbiamo.
 
+**Stato (25/12/2026):** i punti 1 e 2 sono nel gioco per le creature, vedi "Appoggio e peso delle creature" in `docs/TECNICHE.md`.
+
 Ognuna va vista con un filmato prima e dopo, e misurata sul PC se aggiunge lavoro per fotogramma.
 
 ## Cercato senza un buon risultato
@@ -145,3 +147,37 @@ Niente da aggiungere. Le raccolte più seguite per Godot e Blender risultano in 
 3. **Schiuma che resta e svanisce** su una riva di Narrows.
 4. **Detriti al piede e colore a strati** su una parete di roccia di Eight Vales.
 5. **Vento a tre scale con occlusione nei vertici** su un solo tipo di albero di Cedar Deep.
+
+## Quinto giro (25/12/2026): cortecce, tetti, muri, pietre modulari e rocce
+
+Chiesto da Valerio per le cortecce (superfici più tridimensionali, pulite e verosimili). Trascrizioni lette a brani, nessun fotogramma. Niente installato o provato.
+
+### Come sono fatte oggi le cortecce (letto nel codice)
+
+`tools/blender/trees/tree_textures.py`, funzione `bark`: righe ondulate calcolate con numpy, 1024×2048, normale ricavata dalla stessa altezza.
+Ontano e quercia si leggono come strisce; la texture del cedro ha già placche. Il tronco è un tubo liscio con la base allargata a cinque lobi (`make_tree.py`, `tube`).
+
+### Metodo consigliato
+
+1. Una **sola altezza per specie** (Voronoi di tipo Chebyshev allungato in verticale e distorto per le placche, rumore fine per le fibre), da cui cuocere normale, occlusione, cavità e colore. Non ricavare l'altezza dalla luminosità di un'immagine.
+2. **Rilievo nella mesh** sul piede del tronco (vedi [rilievo](../rilievo-superfici/2-geometria-spostata.md)) e radici vere che entrano nel terreno, con terra e muschio che salgono come già fa lo shader.
+3. Per le conifere provare prima `assets/art/environments/library3d/conifer_bark` (ha già l'altezza).
+4. Poly Haven (CC0) elenca 24 cortecce, fra cui `bark_brown_01`, `bark_willow`, `pine_bark`, `jolcham_oak_bark_01`: base da ridipingere. Non scaricate.
+5. Higgsfield (Muse) al massimo come tavola del colore per specie, non per normali o altezza.
+
+| Video | Che cosa insegna | Minuto |
+|---|---|---|
+| [Corteccia procedurale in Blender](https://www.youtube.com/watch?v=6ECeHoATa74) (Ryan King Art) | Voronoi Chebyshev allungato e spostamento vero in Cycles: per noi serve a cuocere le mappe | 1-8 |
+| [Kit modulari di Fallout 4](https://www.youtube.com/watch?v=QBAM27YbKZg) (GDC) | L'ingombro della griglia è il **massimo** del pezzo, non il punto di partenza: serve margine per non avere muri sovrapposti che sfarfallano; punti di origine decisi subito; kit a senso unico solo sapendo cosa si perde | 4-7 |
+| [Risorse modulari, artisti di Santa Monica e Naughty Dog](https://www.youtube.com/watch?v=gaUcEoh_-AQ) | Bordi agganciati al vertice, stessa densità di texture su tutti i pezzi così le trame continuano, angoli dedicati, fasce (trim) e decalcomanie per spezzare la ripetizione | 1-6 |
+
+Tetti, muri e pietre restano sulle tecniche già annotate: file di tegole vere allineate a quelle dipinte e una "ricetta" di casa (quarto giro), trim sheet (secondo giro), pietre ritagliate una per una ([TECNICHE.md](../../TECNICHE.md)).
+**Rocce scolpite:** non ho trovato un video nuovo solido (quasi solo clip di un minuto). Resta la prova di strati e detriti del quarto giro.
+
+### Cosa proverei dal quinto giro, in ordine
+
+1. **Corteccia con placche vere per la quercia di Stillmere**, da una sola altezza, confronto prima e dopo da vicino e a 10 m.
+2. **Radici e rilievo al piede** su un solo cedro gigante di Cedar Deep, misurando i triangoli.
+3. **`conifer_bark` della libreria** su un tronco di Cedar Deep.
+4. **Controllo del kit** su muri e tetti di Scrivenhold: margine nella griglia, densità di texture uguale, angoli dedicati.
+5. **Strati e detriti** sulle rocce di Eight Vales (già proposto).

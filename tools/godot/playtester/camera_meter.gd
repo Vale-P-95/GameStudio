@@ -676,7 +676,7 @@ func _gather(feet: Vector3) -> void:
 			for thing: VisualIndex.Thing in _index._cells.get(
 				_index._cell(feet.x + x, feet.z + z), []
 			):
-				if seen.has(thing) or not thing.box.intersects(area):
+				if seen.has(thing) or not thing.is_here() or not thing.box.intersects(area):
 					continue
 				seen[thing] = true
 				if not VisualIndex.is_soft(thing):
@@ -691,7 +691,8 @@ func _pick(feet: Vector3, eye: Vector3) -> void:
 	if foe.is_finite():
 		where = where.expand(foe)
 	where = where.grow(1.0)
-	var inside := func(thing: VisualIndex.Thing) -> bool: return thing.box.intersects(where)
+	var inside := func(thing: VisualIndex.Thing) -> bool:
+		return thing.is_here() and thing.box.intersects(where)
 	_solids_now = _solids.filter(inside)
 	_leafy_now = _leafy.filter(inside)
 
