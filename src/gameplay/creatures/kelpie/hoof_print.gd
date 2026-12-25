@@ -7,9 +7,11 @@ extends Decal
 const SIDE := 0.44
 const PIXELS := 128
 ## Colours of the mud: at the foot of the walls, under the water, and pushed up on the lip.
-const WALL := Color(0.17, 0.095, 0.06)
-const BOTTOM := Color(0.31, 0.19, 0.12)
-const LIP := Color(0.6, 0.36, 0.2)
+## The terrain hardly shines: the sky in the water is painted, from the deep side to the bright one.
+const WALL := Color(0.24, 0.15, 0.1)
+const DEEP_WATER := Color(0.17, 0.14, 0.13)
+const BRIGHT_WATER := Color(0.36, 0.4, 0.47)
+const LIP := Color(0.52, 0.35, 0.22)
 const WATER_ROUGHNESS := 0.1
 const LIP_ROUGHNESS := 0.6
 ## How steep walls and lip look in the light.
@@ -38,13 +40,15 @@ static func pressed(at: Vector2) -> float:
 	var angle := at.angle()
 	var waver := 0.03 * sin(angle * 3.0 + 0.7) + 0.022 * sin(angle * 7.0 + 2.1)
 	waver += 0.012 * sin(angle * 13.0)
-	# A round toe and straighter quarters.
-	var outline := Vector2(at.x / 0.42, (at.y - 0.02) / 0.48).length() + waver
+	# A round toe, straight quarters and blunt heels.
+	var bend := 2.0 if at.y > 0.0 else 3.6
+	var across := pow(absf(at.x) / 0.42, bend)
+	var outline := pow(across + pow(absf(at.y) / 0.46, bend), 1.0 / bend) + waver
 	var hollow := 1.0 - smoothstep(0.62, 1.06, outline)
 	# The frog, a low wedge from the heel: it presses less than the wall of the hoof.
-	var width := 0.17 * smoothstep(0.1, -0.5, at.y)
+	var width := 0.12 * smoothstep(0.1, -0.5, at.y)
 	var frog := 1.0 - smoothstep(width * 0.4, width + 0.07, absf(at.x))
-	hollow *= 1.0 - 0.5 * frog * smoothstep(0.12, -0.12, at.y)
+	hollow *= 1.0 - 0.72 * frog * smoothstep(0.12, -0.12, at.y)
 	var toe := lerpf(0.55, 1.0, smoothstep(-0.5, 0.5, at.y))
 	return hollow - 0.32 * toe * exp(-pow((outline - 1.2) / 0.13, 2.0))
 
@@ -59,7 +63,9 @@ static func _draw_maps() -> Array[ImageTexture]:
 			var at := Vector2(x + 0.5, y + 0.5) * step - Vector2.ONE
 			var depth := pressed(at)
 			var wet := smoothstep(0.35, 0.75, depth)
-			var paint := LIP.lerp(WALL, smoothstep(-0.12, 0.35, depth)).lerp(BOTTOM, wet)
+			var sky := 0.75 * smoothstep(-0.28, 0.36, at.y + 0.3 * at.x)
+			var water := DEEP_WATER.lerp(BRIGHT_WATER, sky)
+			var paint := LIP.lerp(WALL, smoothstep(-0.12, 0.35, depth)).lerp(water, wet)
 			var seen := 1.0 - smoothstep(0.6, 0.95, at.length())
 			var cover := maxf(smoothstep(0.02, 0.4, depth) * 0.92, clampf(-depth * 1.6, 0.0, 0.5))
 			colour.set_pixel(x, y, Color(paint, seen * maxf(cover, 0.16)))

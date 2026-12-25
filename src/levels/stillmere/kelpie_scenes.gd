@@ -533,6 +533,8 @@ func _hoofprints() -> Node3D:
 	for i in steps:
 		var side := way.orthogonal() * (0.2 if i % 2 == 0 else -0.2)
 		var at := from + way * i * 0.55 + side
+		if _world.height_at(at.x, at.y) < _world.layout.water_level() + 0.04:
+			continue
 		var mark := HoofPrint.new()
 		var normal := _world.terrain.data.get_normal(Vector3(at.x, 0.0, at.y))
 		if not normal.is_finite():

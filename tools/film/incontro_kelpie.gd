@@ -194,7 +194,7 @@ func _shot_pool() -> void:
 
 func _shot_rearing() -> void:
 	if _scenes.kelpie == null:
-		await _night(Vector2(254.0, -248.0))
+		await _night(Vector2(266.0, -258.0))
 	await _until(KelpieMind.State.GRAZING, 12.0)
 	_wren.health.heal(200.0)
 	_place(Vector2(252.6, -246.0), KelpieScenes.HOME)
