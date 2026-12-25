@@ -33,6 +33,7 @@ layout(set = 0, binding = 0, std430) restrict readonly buffer Data {
 	vec4 wake_window;
 	vec4 wind;  // x, z (m/s), z = time (s)
 	vec4 sizes;  // full w, h, small w, h
+	vec4 canopy;  // top of the crowns (m, world; far below = none), 1 / their depth, part open, 1 / gap (m)
 } u;
 
 // View-space ray of a point of the screen, z = -1.

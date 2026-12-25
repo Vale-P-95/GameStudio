@@ -74,6 +74,7 @@ In `data/<terra>.json`:
 | Blocco | Che cosa regola |
 |---|---|
 | `keys` | per ora del giorno: `sigma` e `height` (foschia bassa), `far_sigma` (aria lontana), tinte, `sun_gain` e `shade_gain` (luce nell'aria al sole e in ombra), `flow_gain` (quanta nebbia che scorre). **Ogni riga deve avere tutte le voci** |
+| `air` | come cade la luce (`forward_g`, `back_share`), fondo della valle, e `land_colours`: se è vero le tinte `sun_tint` e `shade_tint` non contano, il sole nell'aria ha il colore del sole della terra e l'ombra quello della nebbia del motore. Così chi cura luce e colori resta l'unico a scegliere le tinte |
 | `effect` | i numeri di `aria/living_air_settings.gd`, passati così come sono |
 | `flow` | i numeri di `flusso/`: freddo, perdite, giri di partenza |
 | `quality` | 1 = media di `aria/`; 0 = piena |
@@ -132,7 +133,9 @@ Ora la nebbia cresce fra 2 e 18 m (`fog_near`) e la foschia fra 8 e 45 m (`low_r
 bosco 1, guado 1, villaggio 4, letto della gola 5, gola dal sentiero 7 (qui il primo piano è al sole e le nuvole intanto si spostano).
 Gli altri bersagli di `metro/resa.py` vanno rimisurati con questa taratura. Tramonto e notte guardati in una vista ciascuno, con la nebbia non ancora ritirata da vicino: nessun difetto visto.
 
-**Stillmere e Narrows, 25/12 sera.** Foto in `out/` (`stillmere_*`, `narrows_*`): mattina, ora della tavola, tramonto e notte, non ogni vista a ogni ora.
+**Dopo la luce nuova (PR 792 e 796), Cedar 25/12 notte.** I numeri qui sopra valgono per la taratura di prima. Cedar ora usa `land_colours` e le chiome (`canopy_*`); vista `villaggio_tavola` per il confronto con la tavola 02.
+
+**Stillmere e Narrows, 25/12 sera** (fatte prima della luce nuova, da rifare)**.** Foto in `out/` (`stillmere_*`, `narrows_*`): mattina, ora della tavola, tramonto e notte, non ogni vista a ogni ora.
 Il nero vicino (5% più scuro del quinto basso dell'immagine, misura diversa da quella di Cedar) cambia al massimo di 1,4 in su e 2,2 in giù.
 
 ## Difetti aperti

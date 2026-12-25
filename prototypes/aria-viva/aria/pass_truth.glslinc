@@ -40,7 +40,7 @@ void main() {
 		vec3 sigma_high = here.y * u.high_ext.rgb;
 		vec3 x = (sigma_low + sigma_high + fog.x + own.a) * (after - before);
 		if (x.r + x.g + x.b > 1e-7) {
-			float open = scene_lit(p) * cloud_through(p, 0.0) * sun_left(p.y);
+			float open = scene_lit(p) * cloud_through(p, 0.0) * sun_left(p.y) * canopy_through(p);
 			vec3 send = (sigma_low * u.low_albedo.rgb + sigma_high * u.high_albedo.rgb)
 					* mix(u.shade.rgb, lit, open);
 			send += fog.x * (fog_sunny * fog.y * open + u.fog_sky.rgb * fog.z);

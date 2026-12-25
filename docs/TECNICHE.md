@@ -571,11 +571,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Origine:** adattata; il modo di mettere i campioni e di unire nebbia, raggi e nuvole è nostro. Studi e fonti in `docs/ricerche/aria-volume/`.
 - **Stato:** in prova, PR 732 aperta; spenta nel gioco.
 - **Problema:** l'aria non ha corpo: niente raggi, nebbia che scorre o foschia che si illumina.
-- **Come funziona:** un effetto solo segue lo sguardo di un punto ogni nove e chiede alle ombre del sole dove l'aria è illuminata. I tratti si mettono con una formula chiusa e si pesano con lo spessore esatto dell'aria, senza tentativi ripetuti; i fotogrammi vicini ricompongono l'immagine piena. La nebbia fredda è una piccola simulazione che scende nelle conche e gira attorno a rocce e case. Le nuvole fanno ombra insieme a terra e aria.
+- **Come funziona:** un effetto solo segue lo sguardo di un punto ogni nove e chiede alle ombre del sole dove l'aria è illuminata. I tratti si mettono con una formula chiusa e si pesano con lo spessore esatto dell'aria, senza tentativi ripetuti; i fotogrammi vicini ricompongono l'immagine piena. La nebbia fredda è una piccola simulazione che scende nelle conche e gira attorno a rocce e case. Le nuvole fanno ombra insieme a terra e aria. Nei boschi fitti i vuoti fra le chiome sono un disegno fermo nel mondo portato giù lungo il sole: raggi e aria in ombra anche dove le ombre del motore finiscono. Le tinte vengono dal sole e dalla nebbia della terra, così l'aria non cambia i colori scelti da chi cura la luce.
 - **Come si usa:** `LivingAir.apply(terra)` accende e `LivingAir.remove(terra)` spegne; i numeri di ogni terra stanno in `prototypes/aria-viva/terra/data/`. Per confrontare: `terra/scatta.sh`.
-- **Misurato:** letture in QHD da 135 a 56 milioni per fotogramma; errore medio della luce 0,8-2% contro il calcolo a 512 passi. Il tempo sulla scheda video (1-1,5 ms) è **stimato**, non misurato.
-- **Provato su:** Cedar Deep in cinque viste ed Eight Vales in una, in disegno software.
-- **Limiti:** scia e grana in movimento sopra il nostro limite; raggi deboli a mezzogiorno. D-026 e D-053 escludono la nebbia volumetrica: per accenderla nel gioco serve la decisione di Valerio.
+- **Misurato:** letture in QHD da 135 a circa 60 milioni per fotogramma; errore medio della luce 0,8-2% contro il calcolo a 512 passi. Il tempo sulla scheda video (1-1,5 ms) è **stimato**, non misurato, e va alzato: i conti sono cresciuti per togliere la grana.
+- **Provato su:** Cedar Deep in cinque viste, anche insieme a villaggio, luce e cortecce nuovi (confronto con la tavola 02) ed Eight Vales in una, in disegno software.
+- **Limiti:** in movimento resta un po' di grana (circa due volte meno di prima) e i raggi sottili si ammorbidiscono; le chiome sono una media del bosco, non seguono ogni albero. D-026 e D-053 escludono la nebbia volumetrica: per accenderla nel gioco serve la decisione di Valerio.
 - **Dove sta:** `prototypes/aria-viva/` (stato in `STATO.md`), PR 732.
 
 ### Luce nelle stoffe

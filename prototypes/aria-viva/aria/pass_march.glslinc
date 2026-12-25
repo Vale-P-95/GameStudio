@@ -214,7 +214,7 @@ void main() {
 			vec3 p = eye + dir * t;
 			vec3 left;
 			vec4 puff = puff_air(p, left);
-			float open = puff.a > 1e-5 ? scene_soft(p) * cloud_near(p, t, 0.0) * sun_left(p.y) : 0.0;
+			float open = puff.a > 1e-5 ? scene_soft(p) * cloud_near(p, t, 0.0) * sun_left(p.y) * canopy_through(p) : 0.0;
 			float warm = clamp((1.0 - puff.b) / max(1.0 - u.dust.b, 1e-3), 0.0, 1.0);
 			puff_light[i] = vec4(puff.a * wide, (left.x + left.y * bounced) * open, left.z, warm);
 			puff_t[i + 1] = own.x + float(i + 1) * wide;
@@ -271,7 +271,7 @@ void main() {
 				// Shadows change faster than the fog: two looks at them in each step.
 				float other = span_distance(spans, count, mix(before, after, fract(jitter_fog + 0.5)));
 				float open = 0.5 * (scene_soft(p) + scene_soft(eye + dir * other));
-				open *= cloud_near(p, t, 0.08 * (after - before)) * sun_left(p.y);
+				open *= cloud_near(p, t, 0.08 * (after - before)) * sun_left(p.y) * canopy_through(p);
 				sunny += w * here.y * open;
 				skyward += w * here.z;
 				seen_from += w * t;
@@ -349,7 +349,7 @@ void main() {
 #endif
 			float w = exp(-real - FOG_BEFORE(t, j) - PUFFS_BEFORE(t, q)) * thick * air_expm1_over(thick);
 			if (w > 0.02 * slice_share / float(n)) {
-				sum_v += w * scene_soft(p) * cloud_near(p, t, 0.08 * s.metres) * sun_left(p.y);
+				sum_v += w * scene_soft(p) * cloud_near(p, t, 0.08 * s.metres) * sun_left(p.y) * canopy_through(p);
 				sum_seen += w;
 			}
 			sum_w += w;

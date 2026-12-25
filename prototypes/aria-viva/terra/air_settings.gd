@@ -109,6 +109,12 @@ func read(world: Node) -> Dictionary:
 	out["sun_light"] = _lit(sun.light_color, out["sun_tint"], strength)
 	var sky := env.ambient_light_energy * float(out["shade_gain"])
 	out["sky_light"] = _lit(env.ambient_light_color, out["shade_tint"], sky)
+	if data["air"].get("land_colours", false):
+		# Who lights the land chose the colour of its distances: the fog of the engine. Air in shade
+		# ends on that very colour, air in the sun has the colour of the sun; ours is only how much.
+		out["sun_light"] = sun.light_color.srgb_to_linear() * strength
+		var haze := env.fog_light_color.srgb_to_linear() * env.fog_light_energy
+		out["sky_light"] = haze * float(out["shade_gain"])
 	out["wind"] = _wind(world.get_node_or_null(NodePath(String(nodes["wind"]))))
 	out["wind_in_forest"] = float(data["wind"]["in_forest"])
 	return out

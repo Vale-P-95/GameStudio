@@ -61,6 +61,15 @@ extends Resource
 ## Farthest fog (m).
 @export var fog_reach := 450.0
 
+@export_group("Canopy")
+## Crowns of a tall wood over the air, up to this height (m) above `base_y`; 0 = open sky. Drawn
+## trees have few big leaves and, past the shadow map, none at all: this gives back the many small
+## gaps, so the sun comes down in shafts and the air between and far under the wood stays in shade.
+@export var canopy_height := 0.0
+## Part of the sun that finds a gap, and how wide the gaps are (m).
+@export var canopy_open := 0.4
+@export var canopy_gap := 6.0
+
 @export_group("Clouds")
 @export var clouds_on := true
 @export var cloud_height := 300.0

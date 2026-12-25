@@ -26,6 +26,33 @@ float cloud_through(vec3 p, float extra) {
 	return mix(1.0, open, up);
 }
 
+// The gaps of a wood, carried down along the sun: fixed to the world, so shafts stand still while one
+// walks. Two sizes of smooth noise cut at the height that leaves the wanted part open.
+float gap_hash(vec2 at) {
+	vec3 q = fract(vec3(at.xyx) * 0.1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+float gap_noise(vec2 at) {
+	vec2 cell = floor(at);
+	vec2 f = at - cell;
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(gap_hash(cell), gap_hash(cell + vec2(1.0, 0.0)), f.x),
+			mix(gap_hash(cell + vec2(0.0, 1.0)), gap_hash(cell + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+float canopy_through(vec3 p) {
+	float under = clamp((u.canopy.x - p.y) * u.canopy.y, 0.0, 1.0);
+	if (under <= 0.0) {
+		return 1.0;
+	}
+	vec2 at = (p.xz - u.sunward.xz * p.y / max(u.sunward.y, 0.15)) * u.canopy.w;
+	float leaves = 0.65 * gap_noise(at) + 0.35 * gap_noise(at * 2.3 + 17.0);
+	float cut = 0.5 + 0.62 * (0.5 - u.canopy.z);
+	return mix(1.0, smoothstep(cut - 0.09, cut + 0.09, leaves), under);
+}
+
 // Shadow of the scene from the engine's own atlas: 0 in shadow, 1 lit.
 float scene_lit(vec3 p) {
 	float z = dot(p - u.cam[3].xyz, -u.cam[2].xyz);

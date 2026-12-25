@@ -149,6 +149,10 @@ alzata, di quanto lo dice solo la scheda.
 `sun_fade` ora è 0: il colore del sole è già quello che arriva a terra, come negli altri pezzi del prototipo; attenuarlo di nuovo lo contava due volte (errore 6).
 `take_land` non è cambiato: `terra/` tiene i propri numeri.
 
+**Chiome** (`canopy_height`, `canopy_open`, `canopy_gap`; altezza 0 = spente). Gli alberi disegnati hanno poche foglie grandi, e oltre 160 m non fanno ombra nell'aria.
+Un disegno di vuoti, fermo nel mondo e portato giù lungo il sole, lascia passare solo una parte della luce sotto l'altezza data: raggi fra i tronchi e aria in ombra nel fondo.
+Non segue i singoli alberi: è una media del bosco, da usare solo dove il bosco è fitto.
+
 ## Limiti
 
 - **Muri sottili**: le celle della nebbia sono di 2 m, quindi in una stanza la nebbia entrerebbe attraverso i muri. Nelle stanze `fog_on` va spento.

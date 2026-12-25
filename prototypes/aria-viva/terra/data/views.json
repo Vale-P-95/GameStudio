@@ -11,6 +11,7 @@
   "gola_guado": {"land": "cedar_deep", "shot": "gola_guado", "hour": 12.5},
   "gola_sole": {"land": "cedar_deep", "eye": [-6.0, 1.7, 14.0], "target": [12.0, 8.0, 44.0], "fov": 72.0, "hour": 8.5},
   "bosco_sole": {"land": "cedar_deep", "eye": [-58.0, 1.7, 103.0], "target": [-28.0, 7.0, 128.0], "fov": 72.0, "hour": 8.5},
+  "villaggio_tavola": {"land": "cedar_deep", "shot": "villaggio_tavola", "hour": 9.5},
   "villaggio": {"land": "cedar_deep", "shot": "villaggio_strada", "hour": 8.0},
   "gola_ponte": {"land": "eight_vales", "shot": "gola_ponte", "hour": 10.5},
   "riva": {"land": "stillmere", "eye": [-215.0, 1.8, 35.0], "target": [-150.0, 1.0, 90.0], "fov": 70.0, "hour": 7.0},

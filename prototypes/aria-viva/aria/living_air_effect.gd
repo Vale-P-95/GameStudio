@@ -23,7 +23,7 @@ const Clouds := preload("cloud_map.gd")
 const Settings := preload("living_air_settings.gd")
 const FRACTION := "../frazione/"
 ## Size of the data block of air_data.glslinc, in floats.
-const FLOATS := 16 * 6 + 4 * 28
+const FLOATS := 16 * 6 + 4 * 29
 const HALVES := RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT
 const BYTE := RenderingDevice.DATA_FORMAT_R8_UNORM
 ## [pixels for a ray (side), pixels for a texel of the history (side), steps in the base air, most
@@ -448,6 +448,12 @@ func _write_data(eye: Transform3D, tan_half: Vector2, planes: Vector2, screen: V
 		windows.get("wake", Vector4(0, 0, 1, 0)),
 		Vector4(s.wind.x, s.wind.y, s.time, 0.0),
 		Vector4(screen.x, screen.y, small.x, small.y),
+		Vector4(
+			s.base_y + s.canopy_height if s.canopy_height > 0.0 else -1e6,
+			2.5 / maxf(s.canopy_height, 1.0),
+			s.canopy_open,
+			1.0 / maxf(s.canopy_gap, 0.5)
+		),
 	]
 	for row in rows:
 		f.append_array([row.x, row.y, row.z, row.w])

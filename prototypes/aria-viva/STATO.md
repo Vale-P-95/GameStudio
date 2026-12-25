@@ -1,4 +1,4 @@
-# Aria viva: stato al 25/12/2026, 18:10 (ora italiana)
+# Aria viva: stato al 25/12/2026, 23:55 (ora italiana)
 
 Prototipo, spento: nessun file del gioco è toccato. Provato solo con disegno software nel cloud, sulla valle di prova, a Cedar Deep e alle Eight Vales. **Nessun millisecondo misurato.**
 
@@ -11,14 +11,22 @@ Prototipo, spento: nessun file del gioco è toccato. Provato solo con disegno so
 ## Metodo scelto
 
 La formula di `aria/` senza Newton: un raggio ogni 3x3 punti, storia ogni 2x2, tratti messi con una formula chiusa e pesati con lo spessore esatto.
-Letture in QHD da 135 a 56 milioni; stima 1-1,5 ms sulla 1660 Super, **non misurata**. Le celle di `volume/` restano solo come confronto.
+Letture in QHD da 135 a circa 60 milioni; stima 1-1,5 ms sulla 1660 Super, **non misurata** e da alzare: dopo la cura della grana i conti sono cresciuti. Le celle di `volume/` restano solo come confronto.
 Corretti gli errori 1, 3, 4, 6 e 7 di `controlli/matematica.md`. Restano solo nelle cartelle di confronto: la storia che scivola (`frazione/`) e il salto a 160 m (`volume/`).
 `controlli/matematica/frazione.gd` non gira più: cercava una riga tolta; gli stessi casi stanno in `aria/prova.gd`.
+
+## Prova d'insieme su Cedar Deep (25/12 sera)
+
+Villaggio ricomposto (PR 786), luce e colori (792, con le tinte della 796), cortecce (782) e aria accesa, nell'inquadratura della tavola 02.
+- La taratura di prima, con la luce nuova, sbiadiva il villaggio. Ora le tinte dell'aria vengono dalla terra (`land_colours`): chi cura la luce decide i colori, l'aria solo quanto.
+- Raggi fra le chiome anche oltre la mappa delle ombre: i vuoti del bosco si proiettano lungo il sole (`canopy_*`), fermi nel mondo.
+- Niente doppi: nebbia del motore, raggi dipinti, fogli di nebbia e ombre dipinte delle nuvole si spengono con l'aria.
+- La tavola resta il riferimento. Differenza che l'aria non copre: nella tavola le chiome chiudono il cielo, nel gioco il cielo dietro è aperto e chiaro.
 
 ## Prossimi passi, in ordine
 
 1. Misura in QHD con Wren sul PC (thread "Eliminare scatti, pop-in e lampi"): millisecondi, memoria, MSAA 2x.
-2. Scia e grana in movimento, ancora sopra il limite di `metro/moto.py`.
+2. Stillmere e Narrows: passare a `land_colours`, rifare le foto con la luce nuova e l'`aria/` di oggi. Stillmere sul PC è già al limite (4443 MB, 16,95 ms): misurare memoria e millisecondi prima di unire.
 3. `LocalAir.advance` fuori da GDScript (circa 1,1 ms di processore).
 4. Le altre terre: una scheda in `terra/data/` per ognuna; pioggia mai guardata.
 5. Prima di accenderla nel gioco: D-026 e D-053 escludono la volumetrica, serve la decisione di Valerio.
