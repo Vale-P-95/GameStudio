@@ -31,7 +31,18 @@ Il limite è circa 1 ms. Ipotesi da provare: celle entro 160 m, formula chiusa o
 6. Controllo indipendente di codice e resa, scheda in `docs/TECNICHE.md`, poi misura in QHD con Wren (thread "Eliminare scatti, pop-in e lampi").
    Prima di accenderla nel gioco: D-026 e D-053 escludono la volumetrica, serve la decisione di Valerio.
 
+## Piano per il costo (deciso il 25/12 mattina, non iniziato)
+
+- Togliere Newton: i punti di lettura si mettono con l'inversa chiusa di un solo strato e si pesano con la profondità ottica esatta fra i bordi. Non serve che i tratti siano uguali.
+- Un terzo di risoluzione, con il punto scelto che cambia a ogni fotogramma e la storia che ricompone; meno passi (8) nell'aria di base.
+- In gara con questa: celle entro 160 m più formula chiusa oltre (`ibrido/`).
+- Compiti separati, uno per agente: `aria/` + `frazione/air_math`; `flusso/`; `vapore/` su scheda grafica; `terra/` con foto vere; `ibrido/`; poi due controllori.
+
 ## Il gioco importato nel cloud
+
+**Da sistemare prima della prima foto:** in `banco` mancavano i file LFS di `assets/ui`, `audio` e due mappe di `src/levels/hollow_plains` (recupero avviato con `lfs_cache.py prendi`,
+da ricontrollare, poi `--import`). `terra/scatti.gd:55` chiama `set_exit_code()`, che in Godot non esiste: lo script non parte.
+
 
 `/home/user/banco`: copia con modelli e texture a 1024, importata (Cedar Deep, Eight Vales e Pianure; escluse con `.gdignore` Narrows, Floe, Scrivenhold,
 Sentina, Stillmere e paesani). Se manca si rifà con i passi "Riduci le texture" e "Import del progetto" di `.github/workflows/godot-ci.yml`: oltre un'ora.
