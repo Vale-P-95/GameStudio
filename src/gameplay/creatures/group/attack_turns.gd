@@ -84,6 +84,12 @@ func give_back(creature: Creature) -> void:
 		_breathe()
 
 
+## True from the first sign of an attack to the last moment it can hurt. While the body
+## recovers, the next one may already come in: the pressure stays on, the blows do not pile up.
+static func threatens(creature: Creature) -> bool:
+	return creature.is_attacking() and (creature.strike_in >= 0.0 or creature.hitbox.is_active())
+
+
 func has_turn(creature: Creature) -> bool:
 	return _turns.has(creature.get_instance_id())
 
@@ -107,7 +113,7 @@ func _look_at_the_turns() -> void:
 		if creature == null or not _still_in(creature):
 			_turns.erase(id)
 			_breathe()
-		elif creature.is_attacking():
+		elif threatens(creature):
 			turn["struck"] = true
 		elif turn["struck"] or now - float(turn["at"]) > rules.patience:
 			_turns.erase(id)
@@ -131,7 +137,7 @@ func _attacking_unasked(asker: Creature) -> int:
 		var other := node as Creature
 		if other == null or other == asker or _turns.has(other.get_instance_id()):
 			continue
-		if other.is_attacking() and other.target() == _target:
+		if threatens(other) and other.target() == _target:
 			count += 1
 	return count
 

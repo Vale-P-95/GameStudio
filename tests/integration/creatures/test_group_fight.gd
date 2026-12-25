@@ -35,7 +35,7 @@ func _add_hodags(count: int) -> void:
 
 
 func _attacking() -> int:
-	return _pack.filter(func(c: Creature) -> bool: return c.is_attacking()).size()
+	return _pack.filter(func(c: Creature) -> bool: return AttackTurns.threatens(c)).size()
 
 
 func test_three_hodags_attack_one_at_a_time_and_all_get_a_turn() -> void:

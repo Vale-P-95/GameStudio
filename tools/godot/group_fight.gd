@@ -190,7 +190,7 @@ func _stick(way: Vector3) -> Vector2:
 func _measure(delta: float) -> void:
 	var busy := 0
 	for creature in _creatures:
-		busy += int(creature.is_attacking())
+		busy += int(AttackTurns.threatens(creature))
 	_busy_ticks[busy] = _busy_ticks.get(busy, 0) + 1
 	for i in _creatures.size():
 		var creature := _creatures[i]
@@ -219,6 +219,10 @@ func _report() -> void:
 	var share := {}
 	for taker in _takers:
 		share[taker] = share.get(taker, 0) + 1
+	var order := ""
+	for taker in _takers:
+		order += str(share.keys().find(taker) + 1)
+	print("GROUP order ", order)
 	print("GROUP attacks %d in %.0f s, by %s" % [_starts.size(), _time, share])
 	print("GROUP ticks with N attacking together: ", _busy_ticks)
 	print("GROUP gap between attacks %.2f s, spread %.2f" % [mean, spread])

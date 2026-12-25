@@ -35,6 +35,7 @@ var _left := 0.0
 var _side := 1.0
 var _called := false
 var _waited := 0.0
+var _luck := 0.0
 var _resolve_before := 0.0
 var _struck_left := 0.0
 var _stuck_clock := 0.0
@@ -52,6 +53,7 @@ func _enter() -> void:
 		# Still holding a turn here means the last one led nowhere.
 		(foe.get_meta(AttackTurns.META) as AttackTurns).give_back(creature)
 	_waited = 0.0
+	_luck = creature.rng.randf()
 	_left = 0.0
 	_struck_left = 0.0
 	_resolve_before = creature.resolve.resolve
@@ -76,11 +78,12 @@ func _tick(delta: float) -> Status:
 		_waited,
 		turns.had_last_turn(creature)
 	)
-	if turns.ask(creature, claim + temper.boldness):
+	if turns.ask(creature, claim + temper.boldness + _luck * turns.rules.luck_points):
 		return SUCCESS
 	_waited += delta
 	_left -= delta
-	if _left <= 0.0 or (_standing() and _crowded(creature, foe, temper)):
+	var pressed := _crowded(creature, foe, temper) or ElbowRoom.push(creature) != Vector3.ZERO
+	if _left <= 0.0 or (_standing() and pressed):
 		_choose(creature, foe, temper, turns)
 	_do(creature, foe, temper, delta)
 	return RUNNING
@@ -109,7 +112,7 @@ func _choose(creature: Creature, foe: Node3D, temper: GroupTemper, turns: Attack
 	_stuck_clock = 0.0
 	_stuck_from = creature.global_position
 	_called = false
-	if _crowded(creature, foe, temper):
+	if _crowded(creature, foe, temper) or ElbowRoom.push(creature) != Vector3.ZERO:
 		_begin(Act.CIRCLE, rng.randf_range(1.2, 2.0))
 		return
 	if creature.distance_to(foe) > temper.ring + HURRY:
@@ -206,6 +209,12 @@ func _go_round(creature: Creature, foe: Node3D, radius: float, speed: float, del
 	if goal.distance_to(creature.home) > creature.data.leash_range * LEASH_SHARE:
 		_side = -_side
 		goal = ring_point(foe.global_position, creature.global_position, radius, _side)
+	var apart := ElbowRoom.push(creature)
+	if apart != Vector3.ZERO:
+		# Another body in the way: off to its free side, still round Wren.
+		var way := (goal - creature.global_position).normalized() * 0.5 + apart
+		goal = creature.global_position + way.normalized() * LEAD * radius
+		speed = creature.data.run_speed
 	creature.move_toward_point(goal, speed, delta)
 
 

@@ -17,9 +17,9 @@ Fonte: [Evolving Combat in God of War](https://www.youtube.com/watch?v=hE5tWF-Ou
 | Tra due versi di minaccia | almeno 3 s: mai in coro |
 | Creatura da sola | attacca subito, come prima |
 
-Il turno torna libero da solo: fine dell'attacco, barcollo, resa, bersaglio perso, creatura scomparsa. Contano anche gli attacchi che un boss fa di testa sua.
+Il turno copre il preavviso e il colpo. Mentre chi ha attaccato recupera, la prossima può già avvicinarsi: la pressione resta, i colpi non si sommano. Torna libero da solo: colpo finito, barcollo, resa, bersaglio perso, creatura scomparsa. Contano anche gli attacchi che un boss fa di testa sua.
 
-**Chi va dopo.** Vince chi ha più punti: è inquadrato (1,2), è vicino (fino a 0,8), è stato appena colpito mentre aspettava (1,5), aspetta da tempo (0,25 al secondo). Chi ha avuto l'ultimo turno perde 1 punto. I coraggiosi partono in vantaggio.
+**Chi va dopo.** Vince chi ha più punti: è inquadrato (1,2), è vicino (fino a 0,8), è stato appena colpito mentre aspettava (1,5), aspetta da tempo (0,25 al secondo). Chi ha avuto l'ultimo turno perde 0,6 punti, e la fortuna ne dà fino a 1,6: così l'ordine non è mai fisso. I coraggiosi partono in vantaggio.
 
 Colpire una creatura che aspetta ha quindi una conseguenza: di solito è lei la prossima.
 

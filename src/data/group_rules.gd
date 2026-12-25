@@ -26,7 +26,10 @@ const PATH := "res://src/resources/creatures/group_rules.tres"
 @export var near_points: float = 0.8
 @export var struck_points: float = 1.5
 @export var wait_points: float = 0.25
-@export var last_turn_points: float = 1.0
+@export var last_turn_points: float = 0.6
+## Up to this many points by luck, drawn anew for every wait: without them equal creatures
+## would strike in a fixed order.
+@export var luck_points: float = 1.6
 
 
 func limit_for(land: String) -> int:
