@@ -59,15 +59,15 @@ def _cg_belt(mb, c, r, a0, a1, z, k):
     cord(mb, [Vector((c[0], c[1], 0))+polar(r-(.55 if i in (0, k) else 0), lerp(a0, a1, i/k), z+.05*math.sin(i*1.2)) for i in range(k+1)], .045)
 
 
-def _cg_ring(house):
+def _cg_ring(house=None):
     def go(R):
-        """Passerella ad anello con botola fra -52 e -4 gradi: piano da 4,75 a 6,65 m, varchi di 2 m a +X e -X. house = parapetto aperto a -X per la balconata della casa tonda."""
-        mb = MB(); up = Vector((0, 0, 1)); near = lambda a, c, h: abs((a-c+180) % 360-180) < h; h0, h1 = CG_H0, CG_H1
-        [_cg_deck(mb, _cg_sub(R), CG_IN, CG_R1, a, b, 0, .385) for a, b in (((h1, 146), (214, h0+360)) if house else ((h1, h0+360),))]; _cg_deck(mb, _cg_sub(R), CG_WELL, CG_R1, h0, h1)
+        """Passerella ad anello con botola fra -52 e -4 gradi: piano da 4,75 a 6,65 m, varchi di 2 m a +X e -X. house = angolo a cui sta la casa tonda: li' il parapetto si apre sulla balconata."""
+        mb = MB(); up = Vector((0, 0, 1)); near = lambda a, c, h: abs((a-c+180) % 360-180) < h; h0, h1, hc = CG_H0, CG_H1, house or 180
+        [_cg_deck(mb, _cg_sub(R), CG_IN, CG_R1, a, b, 0, .385) for a, b in (((h1, hc-34), (hc+34, h0+360)) if house else ((h1, h0+360),))]; _cg_deck(mb, _cg_sub(R), CG_WELL, CG_R1, h0, h1)
         g = 9.; m = 8; side = lambda s: [s+g+(180-2*g)*i/m for i in range(m+1)]                       # pali: 9 per lato, il varco e' largo 2 m
-        if house: up_, dn = [a for a in side(0) if a < 180-CG_OPEN-7]+[180-CG_OPEN], [180+CG_OPEN]+[a for a in side(180) if a > 180+CG_OPEN+7]
+        if house: up_, dn = [a for a in side(0) if a < hc-CG_OPEN-7]+[hc-CG_OPEN], [hc+CG_OPEN]+[a for a in side(180) if a > hc+CG_OPEN+7]
         else: up_, dn = side(0), side(180)
-        J = [a for a in (side(0)+side(180) if house else up_+dn) if not (h0-3 < (a+180) % 360-180 < h1+2) and not (house and near(a, 180, 33))]
+        J = [a for a in (side(0)+side(180) if house else up_+dn) if not (h0-3 < (a+180) % 360-180 < h1+2) and not (house and near(a, hc, 33))]
         with tint(mb, CG_BEAM):
             Q = _cg_sub(R)
             for i, a in enumerate(J):                                                                # mensole infisse nel tronco, una sotto ogni palo; il puntone scarica sul tronco
@@ -81,7 +81,7 @@ def _cg_ring(house):
             for r, rr in ((4.95, .06), (6.38, .075)):
                 for i in range(n):
                     a, b = 360*i/n, 360*(i+1)/n
-                    if (r < 5 and (C.lod == 2 or b > 360+h0-2)) or (house and near((a+b)/2, 180, 30)): continue
+                    if (r < 5 and (C.lod == 2 or b > 360+h0-2)) or (house and near((a+b)/2, hc, 30)): continue
                     log(mb, Q, polar(r, a, -.135), polar(r, b, -.135), rr, wob=.12, seg=1, ends=(0, 0))
             for i in range(4): log(mb, Q, polar(CG_WELL+.05, h0+12*i, -.13), polar(CG_WELL+.05, h0+12*(i+1), -.13), .075, wob=.12, seg=1, ends=(0, 0))      # bordo del pozzo
         Q = _cg_sub(R); _cg_rail(mb, Q, CG_RAIL, [*up_, None, *dn])
@@ -92,14 +92,14 @@ def _cg_ring(house):
         for K in (P_, G_+[polar(CG_RAIL, -g)]):
             with tint(mb, CG_POLE): [log(mb, Q, p+up*h, q+up*h, rr, wob=.14, seg=1, ends=(0, 0)) for p, q in zip(K, K[1:]) for h, rr in ((1., .052), (.5, .040))]
         if C.lod < 2:                                                                                 # corda che stringe i piedi dei puntoni al tronco, cose posate sul piano
-            [_cg_belt(mb, (0, 0), 4.74, b, c, z, L3(k*2//3, k//3, 0)) for b, c, k in (((8, 146, 30), (214, 262, 12)) if house else ((8, 262, 56),)) for z in ((-2.12, -2.01) if C.lod == 0 else (-2.06,))]
-            Q = _cg_sub(R); p = polar(6.1, 56); merge(mb, basket(Q, .26, .24), p.x, p.y, 0); p = polar(5.12, 112)
+            [_cg_belt(mb, (0, 0), 4.74, b, c, z, L3(k*2//3, k//3, 0)) for b, c, k in (((8, hc-34, 30), (hc+34, 262, 12)) if house else ((8, 262, 56),)) for z in ((-2.12, -2.01) if C.lod == 0 else (-2.06,)) if c-b > 20]
+            Q = _cg_sub(R); p = polar(6.1, 56); merge(mb, basket(Q, .26, .24), p.x, p.y, 0); c = min(112, hc-50); p = polar(5.12, c)
             with put(mb, p.x, p.y, 0): barrel(mb, Q, .28, .68)
-            p = polar(5.15, 120); rope_coil(mb, Q, p.x, p.y, .03, .24, 4) if C.lod == 0 else None
+            p = polar(5.15, c+8); rope_coil(mb, Q, p.x, p.y, .03, .24, 4) if C.lod == 0 else None
         a = [q for q in dn if q > 235][0]; p = polar(CG_RAIL, a); _cg_post(mb, R, p, 2.3, .095, .35); q = polar(CG_RAIL-.55, a)      # lampione: palo alto del parapetto col braccio verso il piano
         with tint(mb, CG_BEAM): log(mb, R, p+up*2.16, q+up*2.22, .050, wob=.1, seg=1); log(mb, R, p+up*1.76, p.lerp(q, .6)+up*2.17, .036, wob=.1, seg=1)
         q = polar(CG_RAIL-.45, a); lantern(mb, R, q.x, q.y, 1.98)
-        moss_run(mb, _cg_sub(R), lambda t: polar(6.60, lerp(12, 168 if not house else 134, t), .01), 7, (.07, .17)); moss_run(mb, _cg_sub(R), lambda t: polar(4.80, lerp(h1+8, 142 if house else h0+352, t), .01), 8, (.08, .20))
+        moss_run(mb, _cg_sub(R), lambda t: polar(6.60, lerp(12, hc-46 if house else 168, t), .01), 7, (.07, .17)); moss_run(mb, _cg_sub(R), lambda t: polar(4.80, lerp(h1+8, hc-38 if house else h0+352, t), .01), 8, (.08, .20))
         A = [h0, -40, -28, -16, h1, -.5]+[360*i/40 for i in range(1, 34)]+[360+h0]
         free = lambda a, r: not (h0 < (a+180) % 360-180 < -.5 and r < CG_WELL)
         return mb, [_cg_grid_col(A, (4.4, CG_WELL-.02, 6.67), free, -.35, 0)]+_cg_rail_col(CG_RAIL, [*up_, None, *dn])+[((4.5, -.07, 0), (6.5, .07, 1.), 'rot', h0-1.2), ((5.96, -.27, 0), (6.10, .27, 1.), 'rot', (h1-g)/2), ((6.0, -.07, 0), (6.5, .07, 1.), 'rot', -g)]
@@ -218,7 +218,7 @@ def forest_great_ring_house(R):
             _cg_strut(mb, Q, foot(sg*2.35, -3.7), Vector((sg*3.95, .82, -.50)), .175, .145, T)
             if C.lod < 2: _cg_strut(mb, Q, foot(sg*.62, -2.55), Vector((sg*.95, .86, -.50)), .135, .115, T)
         S_ = [foot(-1.55, -5.).lerp(Vector((2.75, -2.05, -.5)), .30), foot(1.55, -4.55).lerp(Vector((-2.75, -2.05, -.5)), .30)]; log(mb, Q, S_[0]+(S_[0]-S_[1])*.10+up*.17, S_[1]+(S_[1]-S_[0])*.10+up*.17, .10, wob=.12)      # traversa che lega la coppia incrociata
-    if C.lod < 2: [_cg_belt(mb, (0, T), 4.74, 212, 328, z, L3(24, 12, 0)) for z in (-4.32, -4.20)]
+    if C.lod < 2: [_cg_belt(mb, (0, T), 4.74, 232, 308, z, L3(16, 8, 0)) for z in (-4.32, -4.20)]
     # ---- muro: assi verticali scolorite, montanti rossi, quattro finestre grandi accese, porta turchese
     da, dw, W_ = 270, 21, [(24, 12.5), (336, 12.5), (156, 12.5), (204, 12.5)]; ZT = 2.86; n = L3(60, 40, 20); hit = lambda a, c, h: abs((a-c+180) % 360-180) < h; Q = _cg_sub(R)
     for i in range(n):
@@ -275,5 +275,5 @@ def forest_great_ring_house(R):
     c = 18; return mb, [('mesh', V_, F_)]+[((r-.18, -.56, 0), (r+.12, .56, H+.3), 'rot', 360*i/c) for i in range(c)]+_cg_rail_col(rd-.10, A)
 
 
-CG_NEW = {"forest_great_ring_hatch": _cg_ring(False), "forest_great_ring_hatch_house": _cg_ring(True), "forest_great_spiral_6": _cg_spiral(6., 120.), "forest_great_spiral_9": _cg_spiral(9., 165.), "forest_great_ring_house": forest_great_ring_house}
+CG_NEW = {"forest_great_ring_hatch": _cg_ring(), "forest_great_ring_west": _cg_ring(234), "forest_great_ring_east": _cg_ring(148), "forest_great_spiral_6": _cg_spiral(6., 120.), "forest_great_spiral_11": _cg_spiral(11.5, 170.), "forest_great_ring_house": forest_great_ring_house}
 LATE.update(CG_NEW); BARE.update(CG_NEW)                                                            # stanno in aria attorno al tronco: niente erba ai piedi
