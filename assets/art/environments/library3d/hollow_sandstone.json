@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_rock",
+ "tile_m": 4.0,
+ "depth_m": 0.3,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Arenaria color miele a cenge ondulate, con strati sottili e sottosquadri ruggine: rupi, archi e massi.",
+ "px": 2048,
+ "normal_match": 0.78,
+ "normal_steepness": 0.86
+}

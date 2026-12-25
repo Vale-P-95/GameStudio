@@ -1,0 +1,14 @@
+{
+ "family": "rock",
+ "tile_m": 2.4,
+ "depth_m": 0.22,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "eight_vales"
+ ],
+ "note": "Massi tondeggianti con muschio nelle fughe",
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 1.23
+}

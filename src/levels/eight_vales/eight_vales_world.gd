@@ -11,6 +11,8 @@ const OBJECTS_PATH := DATA_DIR + "eight_vales_objects.json"
 const FAR_PATH := DATA_DIR + "eight_vales_far.json"
 const ROOMS_PATH := DATA_DIR + "eight_vales_rooms.json"
 const LEDGES_PATH := DATA_DIR + "eight_vales_ledges.json"
+const WedgeRescue := preload("res://src/levels/eight_vales/wedge_rescue.gd")
+const RESCUE_PATH := DATA_DIR + "eight_vales_rescue.json"
 const ASSET_DIR := "res://assets/art/3d/environments/eight_vales/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_SLATE := 1
@@ -81,6 +83,9 @@ const RAINBOWS: Array[float] = [6.5, 8.0]
 const CLOUD_LEVEL := 24.0
 
 var objects: ObjectPlacer
+
+var _rescue_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RESCUE_PATH))
+var _rescue := WedgeRescue.new(_rescue_data)
 
 
 func _init() -> void:
@@ -172,6 +177,7 @@ func _build_level_content() -> void:
 	add_child(horizon)
 	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL)
 	_build_decks()
+	_build_plugs()
 	_build_streams()
 	_build_pool()
 	var banks := RiceBanks.new()
@@ -211,6 +217,21 @@ func _build_decks() -> void:
 			var middle := (from + to) * 0.5 - turn.y * DECK_THICKNESS * 0.5
 			part.transform = Transform3D(turn, middle)
 			body.add_child(part)
+
+
+## Unseen blocks in the pits of the rock walls where a floor holds the hero but no jump leaves.
+func _build_plugs() -> void:
+	var body := StaticBody3D.new()
+	body.name = "Plugs"
+	body.collision_layer = ObjectPlacer.LAYER_WORLD
+	add_child(body)
+	for plug: Dictionary in _rescue_data["plugs"]:
+		var box := BoxShape3D.new()
+		box.size = Vector3(plug["size"][0], plug["size"][1], plug["size"][2])
+		var part := CollisionShape3D.new()
+		part.shape = box
+		part.position = Vector3(plug["top"][0], plug["top"][1] - box.size.y * 0.5, plug["top"][2])
+		body.add_child(part)
 
 
 func _build_streams() -> void:
@@ -291,15 +312,55 @@ func water_surface_at(x: float, z: float) -> float:
 	return level if away.length() < 1.15 and height_at(x, z) < level else NAN
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if player == null or terrain == null:
 		return
+	_free_wedged(delta)
 	var at := player.global_position
 	var level := NAN if is_indoors() else water_surface_at(at.x, at.z)
 	var depth := level - height_at(at.x, at.z) if is_finite(level) else 0.0
 	player.set("environment_speed_scale", StillmereWater.speed_scale(depth))
 	player.set("sprint_allowed", not StillmereWater.blocks_sprint(depth))
 	player.set("water_surface_y", level)
+
+
+## Puts Wren back on her feet when she hangs wedged behind a rock wall.
+func _free_wedged(delta: float) -> void:
+	if not player.can_process() or is_indoors():
+		return
+	var held := [Player.State.CLIMB, Player.State.LEDGE, Player.State.VAULT]
+	var at := player.global_position
+	if not _rescue.is_wedged(delta, at, player.is_on_floor(), not player.state in held):
+		return
+	player.global_position = _rescue.refuge(at, _nearest_path_spot(at))
+	player.velocity = Vector3.ZERO
+	# No landing of a long fall for the step back onto the ground.
+	player.set(&"_was_on_floor", true)
+
+
+## The point of the paths nearest to `from`, standing on what is there (ground, deck, stairs).
+func _nearest_path_spot(from: Vector3) -> Vector3:
+	var flat := Vector2(from.x, from.z)
+	var best := Vector2.INF
+	for path: Dictionary in layout.paths().values():
+		var points: Array = path["pts"]
+		for i in points.size() - 1:
+			var spot := Geometry2D.get_closest_point_to_segment(
+				flat,
+				Vector2(points[i][0], points[i][1]),
+				Vector2(points[i + 1][0], points[i + 1][1])
+			)
+			if spot.distance_squared_to(flat) < best.distance_squared_to(flat):
+				best = spot
+	var ground := height_at(best.x, best.y)
+	var ray := PhysicsRayQueryParameters3D.create(
+		Vector3(best.x, ground + 4.0, best.y),
+		Vector3(best.x, ground - 1.0, best.y),
+		ObjectPlacer.LAYER_WORLD
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	var top: float = (hit["position"] as Vector3).y if not hit.is_empty() else ground
+	return Vector3(best.x, top + 0.1, best.y)
 
 
 ## Thin mist where the falls land and along the edge over the clouds.

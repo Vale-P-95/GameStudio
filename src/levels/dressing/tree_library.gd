@@ -136,10 +136,12 @@ static func level_count() -> int:
 
 ## Mesh of a model ("tree_oak_a") wearing the paint of `atlas` ("oak"). The levels of detail
 ## live inside it, so one node or one MultiMesh is enough. Null when a file is missing.
+## While LightInMatter is on, the leaves of a model with a baked CrownField wear crown_leaves.
 ## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
 ## One more distance in `ends` than the models need adds a last level, made by ThinMesh.
 static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
-	var key := "%s|%s|%s|%d" % [model, atlas, ends, finest]
+	var lit := LightInMatter.is_on()
+	var key := "%s|%s|%s|%d%s" % [model, atlas, ends, finest, "|lit" if lit else ""]
 	if _meshes.has(key):
 		return _meshes[key]
 	var levels: Array[Mesh] = []
@@ -156,7 +158,10 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
 			if joined.surface_get_material(last) == null:
-				joined.surface_set_material(last, material(part, atlas))
+				var paint: ShaderMaterial = null
+				if lit and part == "leaves":
+					paint = _crown_material(model, atlas)
+				joined.surface_set_material(last, paint if paint != null else material(part, atlas))
 	_meshes[key] = joined
 	return joined
 
@@ -194,6 +199,20 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 		_set_look(paint, BARK_LOOK.get(wearer, {}) if wearer != atlas else {})
 	_materials[key] = paint
 	return paint
+
+
+## The leaves of one model under the light that travels inside its crown; null without a field.
+## A material per model costs no draw call: two models never share one.
+static func _crown_material(model: String, atlas: String) -> ShaderMaterial:
+	var key := "crown|%s|%s" % [model, atlas]
+	if not _materials.has(key):
+		var field := CrownField.of(model)
+		var paint: ShaderMaterial = null
+		if field != null and field.paints.has(atlas):
+			paint = material("leaves", atlas).duplicate() as ShaderMaterial
+			field.dress(paint, atlas)
+		_materials[key] = paint
+	return _materials[key]
 
 
 static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
