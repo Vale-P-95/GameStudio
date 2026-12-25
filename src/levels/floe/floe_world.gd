@@ -70,8 +70,9 @@ const ROCK_LOOK := {
 	"light_tint": Vector3(1.24, 1.18, 1.08),
 	"moss_gain": 0.0,
 	"moss_metres": 5.0,
-	"moss_light": Color("#DCEBF3"),
-	"moss_deep": Color("#9DBFD8"),
+	"moss_light": Color("#C6D8EC"),
+	"moss_deep": Color("#8FB0D4"),
+	"cushion_tint": Vector3(0.66, 0.76, 0.94),
 	"ink_color": Color("#2A2624"),
 }
 const SEA_LOOK := {

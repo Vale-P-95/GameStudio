@@ -1,0 +1,50 @@
+# Spazio GitHub e copie di sicurezza
+
+Stato al 25/12/2026, ore 16 (Italia). Regole di caricamento: `docs/REGOLE.md`, regola 11.
+
+## Decisioni di Valerio
+
+- **25/12:** il progetto resta **pubblico**.
+- **25/12:** la pulizia prevista per il 29/12 (ripartire da un progetto GitHub nuovo con la sola versione attuale) è **rimandata**, senza data. I lavori non si fermano e resta tutta la storia.
+- **24/12:** budget Git LFS di 5 $ al mese, da usare il meno possibile.
+- **24/12:** sì a togliere da GitHub i sorgenti dei materiali. Si farà insieme alla pulizia: da solo non libera spazio. Fino ad allora restano anche su `main`.
+- **25/12:** lo spazio non deve limitare qualità del gioco e resa grafica; se serve Valerio alza il budget.
+
+**Soglia di avviso:** 1 GiB al giorno per tutte le sessioni insieme. Non è un blocco: un lavoro finito si carica subito a piena qualità.
+
+## Numeri
+
+GitHub conta tutte le versioni mai caricate e ne fa la media sul mese: 10 GiB gratuiti, poi circa 0,07 $ per GiB al mese (cifra da due fonti terze, non dalla pagina di GitHub).
+
+| Voce | Valore |
+| --- | --- |
+| Archiviati in tutto | 30,7 GiB |
+| Di cui file attuali di `main` | 16,4 GiB |
+| Media di dicembre finora | 2,8 GiB su 10 |
+
+Stime, senza pulizia:
+
+| Nuovi caricamenti | Fine dicembre | Costo di gennaio |
+| --- | --- | --- |
+| Nessuno | 9,1 GiB su 10 | 1,45 $ |
+| **1 GiB al giorno (soglia di avviso)** | 9,7 GiB su 10 | circa 3 $ |
+| 2 GiB al giorno | 10,4 GiB (pochi centesimi) | circa 4,50 $ |
+
+Il costo sale ogni mese, perché lo spazio occupato non scende mai. Arrivati al budget di 5 $ GitHub blocca i file pesanti fino al mese dopo: con 1 GiB al giorno può succedere già a febbraio, quindi entro fine gennaio va decisa la pulizia o un budget più alto.
+
+Prossimo controllo: 15/01/2027. Il coordinatore va avvisato se la stima di fine mese si avvicina a 5 $.
+
+## Quando si farà la pulizia
+
+1. Sessioni ferme, PR unite o chiuse.
+2. Copia delle novità su OneDrive, controllata file per file (quella attuale è del 22/12).
+3. Modelli compressi con `tools/pipelines/glb_webp.py` e prova del gioco.
+4. Sorgenti dei materiali fuori da GitHub.
+5. Progetto nuovo pubblico: lo crea Valerio.
+6. Cancellazione del vecchio: **non si annulla**, serve un sì scritto di Valerio dopo i controlli.
+
+## Copie esistenti
+
+- **OneDrive**, `Desktop\progetto\GameStudio-backup`: progetto con tutta la storia fino al 22/12 (ripristino completo provato il 23/12), testi di PR e issue, sorgenti delle creature, sorgenti dei materiali. Istruzioni in `LEGGIMI.txt`.
+- **Cartella del progetto**, `materiali-sorgenti/`: seconda copia dei sorgenti dei materiali, 283 file controllati, al commit `43e14dca`.
+- **Cartella del progetto**, `lfs-cache/`: file pesanti già scaricati, da usare al posto di GitHub.

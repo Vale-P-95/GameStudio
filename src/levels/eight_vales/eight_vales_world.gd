@@ -78,20 +78,20 @@ const KIT_ROCKS: Array[String] = [
 const KIT_ROCK_TINT := Color(0.95, 1.05, 1.24)
 ## Water of the vale: jade in the pool, clear and quick in the stream.
 const POOL_LOOK := {
-	"deep_color": Color("#035068"),
-	"shallow_color": Color("#10A6AC"),
+	"deep_color": Color("#04697E"),
+	"shallow_color": Color("#1FBCA6"),
 	"foam_color": Color("#F2FBF6"),
-	"depth_fade": 3.0,
-	"alpha_shallow": 0.45,
-	"alpha_deep": 0.90,
-	"sky_shine": 0.12,
+	"depth_fade": 2.8,
+	"alpha_shallow": 0.30,
+	"alpha_deep": 0.82,
+	"sky_shine": 0.18,
 	"foam_distance": 0.24,
 	"foam_bands": 3.0,
 	"wave_scale": 0.16,
-	"wave_strength": 0.34,
-	"fresnel_strength": 0.0,
+	"wave_strength": 0.42,
+	"fresnel_strength": 0.10,
 	"fresnel_color": Color("#BFE6E4"),
-	"reflection_strength": 0.22,
+	"reflection_strength": 0.55,
 }
 const STREAM_LOOK := {
 	"water_color": Color("#1C7F86"),
@@ -424,8 +424,18 @@ func _build_streams() -> void:
 		var fall := Waterfall.new()
 		fall.name = "Waterfall%d" % i
 		fall.position = Vector3(float(spec["x"]), top, float(spec["z"]))
+		fall.throw = float(spec.get("throw", Waterfall.THROW))
 		fall.setup(float(spec["width"]), top - float(spec["foot"]), RAINBOWS[i])
 		add_child(fall)
+	for spec: Dictionary in data.get("spouts", []):
+		var jet := Waterfall.new()
+		jet.name = "Spout"
+		jet.lip = 0.12
+		jet.throw = float(spec["throw"])
+		jet.position = Vector3(float(spec["x"]), float(spec["y"]), float(spec["z"]))
+		jet.rotation_degrees.y = float(spec["yaw"])
+		jet.setup(float(spec["width"]), float(spec["drop"]), 0.0, false)
+		add_child(jet)
 
 
 ## The pool is a sheet of its own, at its own level: squares wherever the ground is under water.
