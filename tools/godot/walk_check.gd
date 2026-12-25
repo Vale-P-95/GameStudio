@@ -52,8 +52,11 @@ func _ready() -> void:
 	# The game smooths the edges twice; Vulkan in software only knows none or four times, and
 	# without it every thin stem looks like a row of dots.
 	get_viewport().msaa_3d = Viewport.MSAA_4X
+	get_viewport().scaling_3d_scale = 0.25
 	for i in SETTLE:
 		await get_tree().process_frame
+	get_viewport().scaling_3d_scale = 1.0
+	await get_tree().process_frame
 	var frames := args[5].to_int() if args.size() > 5 else 90
 	var aim := camera.global_basis
 	var at := from
