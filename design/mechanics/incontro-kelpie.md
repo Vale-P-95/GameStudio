@@ -61,6 +61,14 @@ decalcomanie di fango bagnato, `hoof_print.gd`, su una pista senza piante); la s
 seppia sul buio (ora color carta); Wren compariva di colpo in groppa e, liberandosi, a riva (ora sale mentre il
 kelpie si rialza, e ricade con un arco).
 
+## Zoccoli sul terreno (25/12/2026)
+
+Il kelpie usa `CreatureFooting`: lo zoccolo appoggiato resta fermo dove è caduto, trova l'altezza del terreno e il tronco
+segue la pendenza (il nodo resta in piano; chi gli sta in groppa segue `_lean`). Quando si inginocchia le zampe davanti non
+affondano più. Provato su un pendio al 16% con passo, inchino, impennata e galoppo: lo zoccolo appoggiato
+scivola in media meno di 2 mm a fotogramma al passo e resta fermo nell'inchino; al galoppo può affondare fino a 6 cm per
+un istante. Immagine: `production/qa/evidence/appoggio-creature/kelpie_pendio.jpg`. Con l'acqua sopra le zampe (`LEGS_HIDDEN`) l'appoggio si spegne.
+
 **Prossimo passo (25/12, in pausa):** guardare il filmato in 1080p (`tools/film/incontro_kelpie.tscn`, tenere solo i
 fotogrammi "FILM KEEP"), misurare i tempi sul PC con `kelpie_shots.tscn`, unire la PR 532 e avvisare la sessione
 "Inventare tecniche di animazione per Godot", che aggiunge la memoria della posa.

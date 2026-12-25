@@ -61,6 +61,7 @@ Tutti GPL o MIT: si possono usare per un gioco venduto. **Nessuno è stato prova
 | [HairMesh](https://github.com/riel-gab/hairmesh) (GPL, Blender 5.1+) | capelli stilizzati per Wren e i paesani | Provato il 25/12: non adottare ora |
 | [Tweenery](https://github.com/veymasriahrad1987/tweenery-anim), [Surface Weight Paint](https://github.com/yukinashiGG/blender-surface-weight-paint) | ritocco a mano di animazioni e pesi | No: lavoriamo da script |
 | [BVH-Motion-Retargeter](https://github.com/BacteriaJun/BVH-Motion-Retargeter) (MIT) | retargeting di mocap | No: abbiamo già i nostri script |
+| [Marionette](https://animatica.ai/marionette) (Animatica, 59 $, licenza per fatturato sotto 100.000 $ l'anno, rimborso 30 giorni) | posare e correggere animazioni trascinando mani, piedi e bacino; lavora in locale senza scheda video | No per ora (Valerio, 25/12): si usa a mano, è per corpi umani; solo schede lette. Fonti anche [Digital Production](https://digitalproduction.com/2026/10/21/animatica-marionette-blender-motion-editing/) e [80.lv](https://80.lv/articles/new-blender-add-on-makes-character-posing-much-easier/) |
 | Kimodo Blender Bridge | animazioni da testo | No: chiede 8 GB di memoria video |
 
 Versioni, licenze, prove con prima e dopo e parere: [tools/blender-addons/README.md](../../../tools/blender-addons/README.md).

@@ -8,10 +8,11 @@ import sys
 
 import numpy as np
 
+import crevasse
 import gen_coast as coast
 from gen_camp import dense
 from gen_coast import H_MAX, H_MIN, HALF, N, SEED
-from gen_layout import HERE, PATHS, at
+from gen_layout import HERE, PATHS, at, build
 
 sys.path.append(str(HERE.parent))
 import rock_sculpt as rock  # noqa: E402
@@ -56,11 +57,11 @@ def boulders(land):
             taken.append((*spot, size))
             out.append([int(rng.integers(ROCKS)), round(float(spot[0]), 2), round(at(land, *spot) + size * 0.16, 2), round(float(spot[1]), 2), round(rng.uniform(0, 360), 1), round(size, 2)])
             done += 1
-    return out
+    return [m for m in out if crevasse.width(m[1], m[3]) > m[5] * 0.8]      # nessuno in bilico sul crepaccio
 
 
 def main():
-    raw = np.fromfile(HERE / "floe_height.r16", "<u2").reshape(N, N)
+    raw = np.round((build()[0] - H_MIN) / (H_MAX - H_MIN) * 65535)              # il terreno senza il crepaccio: la rupe non cambia
     land = (H_MIN + raw / 65535.0 * (H_MAX - H_MIN)).astype(np.float32)
     OUT.mkdir(parents=True, exist_ok=True)
     wanted = sys.argv[1:] or [*places(), "boulders"]

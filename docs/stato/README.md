@@ -13,7 +13,8 @@ Serve a ripartire in un thread nuovo senza rileggere conversazioni lunghe: **leg
 | [floe.md](floe.md) | Floe |
 | [scrivenhold.md](scrivenhold.md) | Scrivenhold, castello |
 | [wren.md](wren.md) | Modello, animazioni, armi |
-| [creature.md](creature.md) | Creature, bestiario, combattimento, licenze 3D |
+| [creature.md](creature.md) | Creature, bestiario, licenze 3D |
+| [combattimento.md](combattimento.md) | Combattimento: fatto, punti aperti, in pausa |
 | [grafica-prestazioni.md](grafica-prestazioni.md) | Tecniche, millisecondi, memoria video, bug |
 | [interfaccia-audio-gioco.md](interfaccia-audio-gioco.md) | Menu, audio, inventario, viaggi, interni |
 | [narrativa-concept.md](narrativa-concept.md) | Trama, tavole, Higgsfield |

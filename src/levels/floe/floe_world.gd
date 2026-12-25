@@ -187,6 +187,9 @@ func _paint_ground() -> void:
 		)
 	# The swell breaks the edge of the shelf in floes, all the way down to the water.
 	ground.paint_line(layout.data["lines"]["coast"][0], 1.8, 2.4, LAYER_ICE)
+	# The tide crack between the floating ice and the land: bare blue ice on the walls and the lips.
+	for crack: Array in layout.data["lines"].get("crevasse", []):
+		ground.paint_line(crack, 3.6, 1.6, LAYER_ICE)
 	ground.paint_paths()
 	for spot: Array in layout.data["trodden"]:
 		var at := [spot[0], spot[1]]

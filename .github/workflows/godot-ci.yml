@@ -101,16 +101,15 @@ jobs:
     needs: check
     if: needs.check.outputs.has_tests == 'true'
     runs-on: ubuntu-24.04
-    # 75: senza cache dell'import, import fino a 45 minuti più 11 di test e il salvataggio delle cache.
-    timeout-minutes: 75
+    # Con la cache basta mezz'ora. 110 copre un import da zero (fino a 60 minuti) più i test.
+    timeout-minutes: 110
     container:
       image: barichello/godot-ci:4.7.2
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # LFS scaricato a parte, con cache: lfs: true riscaricava ~5,5 GB a ogni giro
-          # e consumava la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
+          # LFS scaricato a parte, senza le cartelle che Godot non importa.
           lfs: false
 
       - name: Elenco dei file LFS che servono
@@ -123,31 +122,14 @@ jobs:
           git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
           echo "File LFS da scaricare: $(wc -l < .lfs-oids.txt)"
 
-      # Solo ripristino: la cache LFS (circa 5 GB) si salva solo su main (passo in fondo),
-      # altrimenti ogni PR con asset nuovi aggiunge 5 GB e GitHub, oltre i 10 GB per repository,
-      # toglie la cache dell'import (import da zero di oltre 20 minuti).
-      - name: Cache degli oggetti LFS
-        id: lfs-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: .git/lfs
-          key: lfs-v1-${{ hashFiles('.lfs-oids.txt') }}
-          restore-keys: |
-            lfs-v1-
-
-      - name: Scarica i file LFS mancanti
+      # Niente cache per LFS: i file che servono pesano 11 GB e il limite di GitHub è 10 GB per
+      # repository. Salvarla costava 9 minuti a giro, non veniva mai ripresa e toglieva spazio
+      # alla cache dell'import. Vedi docs/ERRORI.md, E-147.
+      - name: Scarica i file LFS
         shell: bash
         run: |
           set -euo pipefail
-          # Con la cache ripristinata scarica solo gli oggetti nuovi o cambiati.
           git lfs pull -X "$LFS_EXCLUDE"
-
-      - name: Salva la cache LFS (solo main)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .git/lfs
-          key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
 
       # Cache dell'import: si salva solo su main (passo dopo l'import), le PR la leggono soltanto,
       # così non riempiono il limite di 10 GB. Godot estrae le texture dei .glb accanto al
@@ -163,9 +145,16 @@ jobs:
             assets/**/*_T_*.png.import
             assets/**/*_T_*.webp
             assets/**/*_T_*.webp.import
-          key: godot-import-v3-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot') }}
+          # .lfs-oids.txt: la cache si rinnova anche quando cambia un modello senza .import in git.
+          key: godot-import-v3-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot', '.lfs-oids.txt') }}
           restore-keys: |
             godot-import-v3-${{ runner.os }}-
+
+      # I .import che Godot scrive accanto agli asset stanno dentro .godot: senza, ogni giro
+      # reimportava circa 8000 modelli non cambiati (oltre 20 minuti).
+      - name: Riprendi i file .import dalla cache
+        shell: bash
+        run: tools/ci/import_sidecars.sh restore
 
       # La cache non contiene tutte le texture estratte (nomi ed estensioni variano): un .glb
       # non cambiato non verrebbe reimportato e la scena in cache le cercherebbe invano. Si
@@ -202,8 +191,8 @@ jobs:
           # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
           # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
           find . -name '*.blend' -not -path './.godot/*' -print -delete
-          # 2700 s: con creature, outfit e oggetti a 4K l'import da zero (senza cache) supera ormai i 25 minuti.
-          timeout 2700 godot --headless --path . --import 2>&1 | tee import.log
+          # 3600 s: serve solo all'import da zero, senza cache, che supera i 25 minuti.
+          timeout 3600 godot --headless --path . --import 2>&1 | tee import.log
           if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
             echo "::error::Errori durante l'import del progetto."
             exit 1
@@ -213,6 +202,8 @@ jobs:
           timeout 900 godot --headless --path . --import
           du -sh .godot
           timeout 600 godot --headless --path . -s tools/ci/check_extracted.gd
+          echo "File reimportati: $(grep -c 'reimport | ' import.log || true)"
+          tools/ci/import_sidecars.sh save
 
       - name: Salva la cache dell'import (solo main)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.import-cache.outputs.cache-hit != 'true'
@@ -226,19 +217,11 @@ jobs:
             assets/**/*_T_*.webp.import
           key: ${{ steps.import-cache.outputs.cache-primary-key }}
 
+      # Tre processi insieme sui 4 processori della macchina: 25 minuti di test ne durano una decina.
+      # Lo script controlla che ogni file di test sia stato eseguito.
       - name: Esegui GdUnit4
         shell: bash
-        run: |
-          set -uo pipefail
-          timeout 1800 godot --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
-            res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode \
-            2>&1 | tee test.log
-          code=${PIPESTATUS[0]}
-          # GdUnit4: 0 = ok, 100 = test falliti, 101 = ok con warning (es. orfani).
-          case "$code" in
-            0|101) echo "GdUnit4 terminato con codice $code" ;;
-            *) echo "::error::GdUnit4 terminato con codice $code"; exit "$code" ;;
-          esac
+        run: tools/ci/run_tests.sh 3 2400
 
       # Il percorso della telecamera si misura per intero solo a passo fisso: i fotogrammi di una
       # macchina carica sono lunghi e diseguali, e lo stesso movimento fa passi più grandi.
@@ -278,7 +261,7 @@ jobs:
           path: |
             reports/
             import.log
-            test.log
+            test-*.log
             camera.log
           if-no-files-found: ignore
           retention-days: 14
@@ -311,8 +294,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # LFS scaricato a parte, con cache: lfs: true riscaricava ~5,5 GB a ogni giro
-          # e consumava la banda LFS gratuita (10 GiB al mese). Vedi docs/ERRORI.md.
+          # LFS scaricato a parte, senza le cartelle che Godot non importa.
           lfs: false
 
       - name: Elenco dei file LFS che servono
@@ -325,31 +307,14 @@ jobs:
           git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
           echo "File LFS da scaricare: $(wc -l < .lfs-oids.txt)"
 
-      # Solo ripristino: la cache LFS (circa 5 GB) si salva solo su main (passo in fondo),
-      # altrimenti ogni PR con asset nuovi aggiunge 5 GB e GitHub, oltre i 10 GB per repository,
-      # toglie la cache dell'import (import da zero di oltre 20 minuti).
-      - name: Cache degli oggetti LFS
-        id: lfs-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: .git/lfs
-          key: lfs-v1-${{ hashFiles('.lfs-oids.txt') }}
-          restore-keys: |
-            lfs-v1-
-
-      - name: Scarica i file LFS mancanti
+      # Niente cache per LFS: i file che servono pesano 11 GB e il limite di GitHub è 10 GB per
+      # repository. Salvarla costava 9 minuti a giro, non veniva mai ripresa e toglieva spazio
+      # alla cache dell'import. Vedi docs/ERRORI.md, E-147.
+      - name: Scarica i file LFS
         shell: bash
         run: |
           set -euo pipefail
-          # Con la cache ripristinata scarica solo gli oggetti nuovi o cambiati.
           git lfs pull -X "$LFS_EXCLUDE"
-
-      - name: Salva la cache LFS (solo main)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lfs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .git/lfs
-          key: ${{ steps.lfs-cache.outputs.cache-primary-key }}
 
       - name: Verifica preset
         id: preset
