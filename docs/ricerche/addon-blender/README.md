@@ -36,8 +36,8 @@ Codeofart; esiste anche Alt Tab Easy HDRI, a pagamento.
 
 ## Attenzioni
 
-- **Hunyuan3D.** L'esclusione europea riguarda i pesi aperti fatti girare in proprio. Le condizioni del servizio Hunyuan dentro
-  Higgsfield, che usiamo per le creature, **non sono state verificate** nemmeno qui: vanno lette prima della vendita.
+- **Hunyuan3D.** L'esclusione europea riguarda i pesi aperti fatti girare in proprio. Per il servizio dentro Higgsfield vedi
+  [licenze-modelli-3d](../licenze-modelli-3d/README.md).
 - **UVgami**, alternativa ad Auto UV trovata durante la ricerca: l'addon è GPL, ma la licenza dei suoi motori vieta l'uso
   commerciale automatizzato (script, server, pipeline). Non va messo nella nostra pipeline.
 - **Poly Haven.** Le superfici sono scansioni realistiche: si usano altezza, normale e rugosità come base, il colore va ridipinto
