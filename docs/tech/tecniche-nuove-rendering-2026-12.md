@@ -56,7 +56,7 @@ GTX 1660 Super, QHD, PR 638 (0d6976f1), millisecondi medi della scheda su tre gi
 - **Precisione adattiva**: sul PC la mappa resta tutta a piena precisione. Nel disegno software la stessa mappa risparmiava l'11–27%, quindi c'è un
   difetto non cercato: anche corretta, agirebbe quasi solo sul cielo.
 - **Conclusione**: la memoria del suolo aiuta solo dall'alto, e in gioco si sta quasi sempre a piedi. Resta spenta finché non serve per una vista
-  precisa. L'ombra del sole vale in tutte le viste: è la voce 1.
+  precisa. Accesa solo in Floe, ad alta qualità, per il campo visto dal ciglio (16,06 → 17,31 ms sul main; misura con la memoria nella PR). L'ombra del sole vale in tutte le viste: è la voce 1.
 
 ## 1. Ombra del sole
 
