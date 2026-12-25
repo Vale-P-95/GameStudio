@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cortecce nuove con rilievo vero sui primi due alberi (ontano alto e salice); gli altri alberi della terra sono da rifare: [elenco](../../design/art/cortecce-per-terra.md).
 - Terra giocabile con menu di partenza, prime scene, suolo mosso, sentieri vestiti, incontro con il kelpie alle Whisper Reeds, scrigni posati.
 - La Sentina (dungeon di Wyrmcrest) ha ambienti interni ed esterni, archi fioriti e intagli (PR 734 e 752).
 

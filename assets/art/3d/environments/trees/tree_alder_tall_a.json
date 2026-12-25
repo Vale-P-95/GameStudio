@@ -4,9 +4,9 @@
  "seed": 2,
  "lods": [
   {
-   "bark_tris": 6112,
+   "bark_tris": 15900,
    "leaf_tris": 3960,
-   "bytes": 409896
+   "bytes": 675704
   },
   {
    "bark_tris": 1122,
@@ -24,5 +24,6 @@
   5.57,
   11.72
  ],
- "trunk_radius_m": 0.25
+ "trunk_radius_m": 0.25,
+ "bark": "willow_marsh"
 }

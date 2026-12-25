@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cortecce nuove con rilievo vero sui primi due alberi (quercia e quercia monumentale); gli altri alberi della terra sono da rifare: [elenco](../../design/art/cortecce-per-terra.md).
 - Mulino di pietra e primo granaio tondo visitabili (PR 756).
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).

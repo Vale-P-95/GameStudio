@@ -4,9 +4,9 @@
  "seed": 3,
  "lods": [
   {
-   "bark_tris": 14880,
+   "bark_tris": 23752,
    "leaf_tris": 13824,
-   "bytes": 1105660
+   "bytes": 1373100
   },
   {
    "bark_tris": 4200,
@@ -24,5 +24,6 @@
   11.88,
   34.0
  ],
- "trunk_radius_m": 0.95
+ "trunk_radius_m": 0.95,
+ "bark": "cedar_column"
 }

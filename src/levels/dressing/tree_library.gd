@@ -7,6 +7,8 @@ extends RefCounted
 const DIR := "res://assets/art/3d/environments/trees/"
 const LEAVES_SHADER := preload("res://assets/art/shaders/storybook_leaves.gdshader")
 const BARK_SHADER := preload("res://assets/art/shaders/storybook_bark.gdshader")
+## Barks made by tools/art/bark: which model wears which, and the look of each (barks.json).
+const BARKS_FILE := DIR + "textures/bark/barks.json"
 const LEVELS := 3
 ## Distance (m) at which each level gives way to the next, for a tree at scale 1 seen by a
 ## 65 degree camera on a 1080 line screen. The engine scales it for other screens and sizes.
@@ -129,6 +131,7 @@ const FLORA_ATLASES: Array[String] = [
 
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
+static var _barks: Dictionary = {}
 
 
 ## Number of levels of detail of a model: LOD_ENDS plus the far one.
@@ -163,6 +166,8 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 				var paint: ShaderMaterial = null
 				if lit and part == "leaves":
 					paint = _crown_material(model, atlas)
+				if part == "bark" and not bark_of(model).is_empty():
+					paint = bark_material(bark_of(model))
 				joined.surface_set_material(last, paint if paint != null else material(part, atlas))
 	_meshes[key] = joined
 	return joined
@@ -199,6 +204,36 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 		paint.set_shader_parameter("bark_normal", load(normal))
 		_set_look(paint, BARK_LOOK.get(atlas, {}))
 		_set_look(paint, BARK_LOOK.get(wearer, {}) if wearer != atlas else {})
+	_materials[key] = paint
+	return paint
+
+
+## Name of the bark a model wears ("oak_plains"), "" when it still wears the one of its atlas.
+static func bark_of(model: String) -> String:
+	if _barks.is_empty():
+		_barks = JSON.parse_string(FileAccess.get_file_as_string(BARKS_FILE))
+	return String((_barks["models"] as Dictionary).get(model, ""))
+
+
+## Shared material of a bark of BARKS_FILE. Moss, lichen and light come from its "look".
+static func bark_material(bark: String) -> ShaderMaterial:
+	var key := "coat|%s" % bark
+	if _materials.has(key):
+		return _materials[key]
+	var paint := ShaderMaterial.new()
+	paint.shader = BARK_SHADER
+	var base := "%stextures/bark/tree_bark_%s" % [DIR, bark]
+	paint.set_shader_parameter("bark_tex", load(base + "_albedo.webp"))
+	paint.set_shader_parameter("bark_normal", load(base + "_normal.webp"))
+	paint.set_shader_parameter("moss_tex", load(DIR + "textures/bark/bark_moss.webp"))
+	var look: Dictionary = (_barks["looks"] as Dictionary).get(bark, {})
+	for value: String in look:
+		var given: Variant = look[value]
+		if given is String:
+			given = Color(String(given))
+		elif given is Array:
+			given = Vector3(given[0], given[1], given[2])
+		paint.set_shader_parameter(value, given)
 	_materials[key] = paint
 	return paint
 
