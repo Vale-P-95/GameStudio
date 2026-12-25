@@ -3,6 +3,8 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Luce portata verso le tavole: notte blu profondo con ambra, mercato caldo con ombre viola, tramonto blu viola senza rosa (`scrivenhold_light_presets.json`). Costo in QHD da misurare.
+- Cortecce nuove con rilievo vero su il tiglio con le lanterne; gli alberi unici del kit sono da fare: [elenco](../../design/art/cortecce-per-terra.md).
 - Bottega dei cartai visitabile, con stenditoio al piano di sopra (PR 756).
 - Cartai, scalinata dei lampionai, archivi a ovest, borgo; chiostro, montacarichi e torre con una funzione (PR 762).
 

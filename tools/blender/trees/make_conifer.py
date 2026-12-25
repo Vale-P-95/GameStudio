@@ -1,6 +1,6 @@
 """Builds the conifers of Cedar Deep (young, narrow, wide, giant with buttress roots) with LODs.
 
-Usage: python make_conifer.py <recipe> <out_dir> [--seed N] [--name NAME]
+Usage: python make_conifer.py <recipe> <out_dir> [--seed N] [--name NAME] [--bark NAME]
 Same conventions, vertex colours and outputs as make_tree.py: one GLB per LOD, a "bark" and a
 "leaves" surface, painted by storybook_bark.gdshader and storybook_leaves.gdshader.
 
@@ -19,30 +19,31 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_tree import UP, Mesh, to_object, tube, unit  # noqa: E402
+import bark_relief  # noqa: E402
+from make_tree import BARKS, UP, Mesh, to_object, tube, unit  # noqa: E402
 
 # height and bole: top of the tree and first boughs (m); reach: longest bough (m); tiers and
 # boughs per tier; droop: how far a bough falls, as a share of its length; roots: lobes of the
 # buttress, their reach and height against the radius of the trunk.
 RECIPES = {
-    "young": {"height": 6.2, "bole": 1.0, "radius": 0.11, "reach": 1.75, "tiers": 15, "boughs": 7,
+    "young": {"relief_tris": 2500, "height": 6.2, "bole": 1.0, "radius": 0.11, "reach": 1.75, "tiers": 15, "boughs": 7,
               "droop": 0.10, "lift": 0.42, "roots": (4, 0.7, 1.2), "shape": 0.85, "wide": 0.74},
-    "narrow": {"height": 17.0, "bole": 3.2, "radius": 0.36, "reach": 2.9, "tiers": 27, "boughs": 8,
+    "narrow": {"relief_tris": 5000, "height": 17.0, "bole": 3.2, "radius": 0.36, "reach": 2.9, "tiers": 27, "boughs": 8,
                "droop": 0.42, "lift": 0.18, "roots": (5, 0.9, 1.4), "shape": 0.72, "wide": 0.78},
-    "wide": {"height": 15.0, "bole": 1.5, "radius": 0.42, "reach": 4.7, "tiers": 23, "boughs": 9,
+    "wide": {"relief_tris": 5000, "height": 15.0, "bole": 1.5, "radius": 0.42, "reach": 4.7, "tiers": 23, "boughs": 9,
              "droop": 0.36, "lift": 0.24, "roots": (5, 1.0, 1.4), "shape": 0.80, "wide": 0.66},
     # Trunk of 3.5 m of radius at 12 m from the ground: the platforms of the Watch Ridge fit it.
     "giant": {"height": 54.0, "bole": 25.0, "radius": 3.4, "reach": 11.0, "tiers": 24, "boughs": 7,
               "droop": 0.40, "lift": 0.16, "roots": (8, 1.9, 1.5), "shape": 0.55, "wide": 0.52,
-              "bark_metres": 2.6, "low": 4, "furrows": (19, 0.055)},
+              "bark_metres": 2.6, "low": 4, "furrows": (19, 0.055), "relief_tris": 26000},
     # The pillars of the wood: a bare red trunk and a crown that starts half way up.
     "column": {"height": 34.0, "bole": 15.5, "radius": 0.95, "reach": 5.4, "tiers": 21, "boughs": 6,
                "droop": 0.42, "lift": 0.16, "roots": (6, 1.7, 1.5), "shape": 0.6, "wide": 0.60,
-               "bark_metres": 1.7, "low": 4, "furrows": (11, 0.075)},
+               "bark_metres": 1.7, "low": 4, "furrows": (11, 0.075), "relief_tris": 16000},
     # The great cedar of the Seven Fires.
     "great": {"height": 78.0, "bole": 27.0, "radius": 6.6, "reach": 17.0, "tiers": 24, "boughs": 8,
               "droop": 0.38, "lift": 0.16, "roots": (10, 2.1, 1.35), "shape": 0.5, "wide": 0.50,
-              "bark_metres": 3.4, "low": 7, "furrows": (25, 0.050)},
+              "bark_metres": 3.4, "low": 7, "furrows": (25, 0.050), "relief_tris": 34000},
 }
 # Sides and rings of the trunk, share of the boughs kept and their growth, fronds per bough.
 LODS = [
@@ -52,7 +53,7 @@ LODS = [
 ]
 
 
-def trunk(mesh, spec, rng, lod, bend):
+def trunk(mesh, spec, rng, lod, bend, coat=None):
     """The bole: flutes, a buttress whose lobes run out into roots, a thin top."""
     count, spread, rise = spec["roots"]
     radius, height = spec["radius"], spec["height"]
@@ -72,7 +73,10 @@ def trunk(mesh, spec, rng, lod, bend):
     turns = np.array([math.tau * (i + rng.uniform(-0.26, 0.26)) / count for i in range(count)])
     longs = rng.uniform(0.62, 1.15, count)
     thins = rng.uniform(0.17, 0.25, count) * 8 / count
-    tiles = max(1, round(math.tau * radius / spec.get("bark_metres", 0.8)))
+    metres = coat.wide if coat else spec.get("bark_metres", 0.8)
+    tiles = max(1, round(math.tau * radius / metres))
+    if coat:
+        metres = max(math.tau * radius / tiles, 0.3 * metres)
     phase = rng.uniform(0, 6.28, 4)
     verts, norms, uvs, cols, faces = [], [], [], [], []
     angles = np.linspace(0, math.tau, sides + 1)
@@ -114,17 +118,24 @@ def trunk(mesh, spec, rng, lod, bend):
     normal /= np.linalg.norm(normal, axis=2, keepdims=True) + 1e-9
     # How much wider than its share of the picture the bark is, 1 to 4: the shader repeats the
     # plates there, on the flare and on the backs of the roots.
-    width = np.linalg.norm(ds, axis=2) * sides / (tiles * spec.get("bark_metres", 0.8))
+    width = np.linalg.norm(ds, axis=2) * sides / (tiles * metres)
     width = (np.roll(width[:, :-1], 1, 1) + width[:, :-1] * 2 + np.roll(width[:, :-1], -1, 1)) / 4
     width = np.concatenate([width, width[:, :1]], 1) if giant else np.ones((len(rings), sides + 1))
     moss = spec.get("moss", radius * rise * 1.6 if giant else 1.2)
+    # On the roots the bark follows the path of its own column, or it would be pulled long there.
+    steps = np.linalg.norm(np.diff(grid, axis=0), axis=2)
+    climb = np.vstack([np.zeros(sides + 1), np.cumsum(steps, 0)])
+    level = int(np.searchsorted(rings, radius * rise * 1.6)) if coat else 0
+    level = min(level, len(rings) - 1)
+    middle_climb = climb.mean(1)
     for k, z in enumerate(rings):
         if k:
             along += float(np.linalg.norm(grid[k] - grid[k - 1], axis=1).mean())
         for s in range(sides + 1):
             verts.append(grid[k, s])
             norms.append(normal[k, s])
-            uvs.append((s / sides * tiles, along / (2 * spec.get("bark_metres", 0.8))))
+            high = along if k >= level else middle_climb[level] - (climb[level, s] - climb[k, s])
+            uvs.append((s / sides * tiles, high / (2 * metres)))
             hollow = np.linalg.norm(grid[k, s, :2]) / (np.linalg.norm(grid[k, :, :2], axis=1).max() + 1e-9)
             open_ = 1.0 - 0.5 * (1 - hollow) * math.exp(-max(z, 0) / (radius * rise))
             sway = (max(z, 0) / height) ** 2 * (0.10 if giant else 0.3)
@@ -135,7 +146,13 @@ def trunk(mesh, spec, rng, lod, bend):
         for s in range(sides):
             q = k * w + s
             faces.append((q, q + 1, q + w + 1, q + w))
+    start = len(mesh.v)
     mesh.add(verts, norms, uvs, cols, faces)
+    if coat and lod.get("wood", lod["rings"] == 1.0):
+        # The relief is full where Wren walks and climbs; higher up the normal map is enough.
+        reach = height if cut else min(spec["bole"] * 1.1, 3.0 + radius * 2.2)
+        bark_relief.roughen(mesh, start, len(rings), sides, coat, spec.get("relief_tris", 9000),
+                            reach, max(0.012, radius * (0.014 if giant else 0.04)))
     return grid[-1]
 
 
@@ -254,6 +271,7 @@ def main():
     parser.add_argument("out")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--name", default="")
+    parser.add_argument("--bark", default="")
     args = parser.parse_args(argv)
     spec = RECIPES[args.recipe]
     name = args.name or f"tree_{args.recipe}"
@@ -270,18 +288,19 @@ def main():
     crown = boughs(spec, rng, bend)
     seed = int(rng.integers(1 << 30))
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    coat = bark_relief.Bark(BARKS, args.bark) if args.bark else None
     materials = [bpy.data.materials.new("bark"), bpy.data.materials.new("leaves")]
     report = {"name": name, "recipe": args.recipe, "seed": args.seed, "lods": []}
     for level, lod in enumerate(LODS):
         bark, leaves = Mesh(), Mesh()
-        trunk(bark, spec, np.random.default_rng(seed), lod, bend)
+        trunk(bark, spec, np.random.default_rng(seed), lod, bend, coat)
         for bough in crown:
             if bough["rank"] > lod["keep"]:
                 continue
             if lod["wood"] or ("low" in spec and level == 1):
                 thick = min(bough["girth"] * 0.55, bough["length"] * 0.028)
                 tube(bark, {"p": bough["p"], "r": np.linspace(thick, thick * 0.12, len(bough["p"]))},
-                     5 if "low" in spec else 3, 2, spec["height"], None)
+                     5 if "low" in spec else 3, 2, spec["height"], None, coat.wide if coat else 0.8)
             dress(leaves, spec, bough, lod)
         obj = to_object(f"{name}_LOD{level}", [bark, leaves], materials)
         bpy.ops.object.select_all(action="DESELECT")
@@ -295,6 +314,8 @@ def main():
                                "leaf_tris": sum(len(f) - 2 for f in leaves.f), "bytes": path.stat().st_size})
     report["size_m"] = [round(spec["reach"] * 2.2, 2), round(spec["reach"] * 2.2, 2), spec["height"]]
     report["trunk_radius_m"] = spec["radius"]
+    if coat:
+        report["bark"] = coat.name
     (out / f"{name}.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report))
 

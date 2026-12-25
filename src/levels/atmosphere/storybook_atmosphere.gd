@@ -23,7 +23,7 @@ const WATER_KINDS := {
 }
 
 
-## Sky values for a light preset. A preset may set `sky_top`, `sky_horizon`,
+## Sky values for a light preset. A preset may set `sky_top`, `sky_horizon`, `ground`,
 ## `cloud_coverage` and `cloud_light`; what it leaves out is derived from its fog and
 ## ambient colours, so every preset of every land gets a sky that matches its light.
 static func sky_values(preset: Dictionary) -> Dictionary:
@@ -44,7 +44,8 @@ static func sky_values(preset: Dictionary) -> Dictionary:
 	return {
 		"sky_top_color": top,
 		"sky_horizon_color": horizon,
-		"ground_color": fog.darkened(0.25),
+		# Also the light that the ground throws back up, in a land that asks for `sky_light`.
+		"ground_color": Color(preset["ground"]) if preset.has("ground") else fog.darkened(0.25),
 		"sun_glow_color": light,
 		"cloud_light_color": cloud_light.lightened(0.06),
 		"cloud_shade_color":

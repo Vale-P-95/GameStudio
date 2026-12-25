@@ -36,10 +36,14 @@ RETURN_PATH = [*alongside([(2, -4.2), (3, -3.4), (4, -4.2)]), (-9, 12), (-1, 18)
 # Ponte di tronco (C07a): luce di 18 m da sponda a sponda, sul percorso critico.
 LOG_BRIDGE = dict(a=(1.6, 52.4), b=(14.4, 39.6))
 PAD = 2.6                   # raggio delle teste di sponda che reggono il ponte
-# Ponte di corda: 18 m fra le passerelle ad anello di due cedri. Salite a chiocciola da 6 m: due a ovest, una a est.
-ROPE_CEDARS = [(-16.4, 24.2), (6.4, 5.8)]
+# Ponte di corda: 20 m fra le passerelle ad anello di due cedri. Salite a chiocciola da 6 m: due a ovest, una a est.
+ROPE_CEDARS = [(-16.4, 24.2), (8.4, 4.8)]
 # Cedri che incorniciano la gola come nella tavola: accanto alla cengia, sopra la scala, sul fondo.
-CEDARS = [(-4.8, 66.5), (31.5, 35.5), (37.0, 60.0), (20.0, 8.0), (-30.0, 40.0), (-16.0, 84.0), (1.0, 104.0)]
+CEDARS = [(-4.3, 66.0), (31.5, 35.5), (37.0, 60.0), (27.0, -1.0), (-28.5, 40.0), (-16.0, 84.0), (1.0, 104.0)]
+# Giro di ogni cedro: le radici del modello arrivano a 8,8 m e il taglio alla loro base (2,2 m sotto il piede) deve restare nel terreno.
+CEDAR_TURN = {(-16.4, 24.2): 300, (8.4, 4.8): 30, (-4.3, 66.0): 40, (31.5, 35.5): 175, (37.0, 60.0): 115, (27.0, -1.0): 5, (-28.5, 40.0): 300, (-16.0, 84.0): 30,
+              (1.0, 104.0): 65}
+ROOT_SLOPE, ROOT_FILL = 0.28, 2.6      # pendenza del dosso sotto le radici, spessore massimo di terra riportata
 RING_RISE = [12.0, 6.0]
 # Sentiero sul ciglio ovest, dal campo dei boscaioli alla testa del ponte: la gola si apre subito a destra.
 RIM_PATH = [(-24.0, 101.0), (3.0, 91.0), (11.6, 84.0), (11.0, 77.0), (7.0, 71.0), (2.6, 65.5), (0.8, 59.0), LOG_BRIDGE["a"]]
@@ -164,6 +168,16 @@ def carve(X, Z, h, river, half):
         reach = SHELF + 6.0 + 8.0 * (1 - void)
         h = np.where(away < reach, np.clip(h, level - (0.35 + 8.65 * void) * out, level + 0.7 * out), h)
 
+    # dosso di terra che le radici dei cedri trattengono: copre le loro punte; dove comincia la parete non arriva
+    free = np.ones(X.shape, dtype=bool)
+    for line in (RIM_PATH, EAST_PATH, RETURN_PATH):
+        for a, b in zip(line, line[1:]):
+            free &= _segment(X, Z, a, b)[0] > SHELF + 0.8
+    for point in ROPE_CEDARS + CEDARS:
+        away = np.hypot(X - point[0], Z - point[1])
+        mound = height_near(point) - ROOT_SLOPE * np.maximum(away - 5.0, 0.0)
+        h = np.where(free & (away < 13.0) & (mound - h < ROOT_FILL), np.maximum(h, mound), h)
+
     # scala: una rampa per tratto, a gradini nei modelli e liscia nel terreno
     levels = [round(foot + STAIR_RISE * share, 2) for _, _, share in STAIR]
     for i in range(len(STAIR) - 1):
@@ -278,7 +292,7 @@ def objects(info, h, half):
     a, b = LOG_BRIDGE["a"], LOG_BRIDGE["b"]
     put("forest_log_bridge", (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, info["rim_y"] + OVER_GROUND, yaw_along(a, b))
     for x, z in ROPE_CEDARS + CEDARS:
-        out.append(dict(k="giant_cedar", x=x, z=z, yaw=0, zone="gorge"))
+        out.append(dict(k="giant_cedar", x=x, z=z, yaw=CEDAR_TURN.get((x, z), 0), zone="gorge"))
     out += cedar_roots(h, half)
     out += edge_dressing(rim_points(h, half, RIM_PATH[2:], 1), "gorge")
     out += edge_dressing(rim_points(h, half, EAST_RIM, 1), "gorge", rails=False, roots_every=4)
@@ -286,7 +300,7 @@ def objects(info, h, half):
         out.append(dict(k="forest_lantern_post", x=x, z=z, yaw=20, zone="gorge"))
     west, east = ROPE_CEDARS
     along = yaw_along(west, east)
-    put("forest_rope_bridge_18", (west[0] + east[0]) / 2, (west[1] + east[1]) / 2, info["ring_y"], along)
+    put("forest_rope_bridge_20", (west[0] + east[0]) / 2, (west[1] + east[1]) / 2, info["ring_y"], along)
     for (x, z), rise in zip(ROPE_CEDARS, RING_RISE):
         put("forest_trunk_ring_hatch", x, z, info["ring_y"], along)
         for turn in range(int(rise / 6.0)):
