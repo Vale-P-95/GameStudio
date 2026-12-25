@@ -161,13 +161,13 @@ const STILLMERE_VIEWS := {
 	"vales_corteccia":
 	["rule:fantree_shrine", 0, Vector3(-3.5, 2.4, 6.0), Vector3(0, 2.6, 0), 62.0, "vale_morning"],
 	"vales_corteccia_cedro":
-	["rule:west_wide_pines", 3, Vector3(3, 1.8, 3.5), Vector3(0, 1.8, 0), 62.0, "vale_morning"],
+	["rule:west_pines", 5, Vector3(3, 1.8, 3.5), Vector3(0, 1.8, 0), 62.0, "vale_morning"],
 	"narrows_corteccia":
 	["rule:lee_pines", 3, Vector3(3, 1.8, 3.5), Vector3(0, 1.8, 0), 62.0, "narrows_morning"],
 	"narrows_corteccia_vento":
 	["rule:windward_pines", 9, Vector3(-3, 1.8, 3.5), Vector3(0, 1.8, 0), 62.0, "narrows_morning"],
 	"floe_corteccia":
-	["rule:pine_1", 0, Vector3(3.6, 1.9, 4.6), Vector3(0, 2.0, 0), 62.0, "floe_day"],
+	["rule:pine_1", 0, Vector3(-3.6, 2.2, -4.6), Vector3(0, 2.0, 0), 62.0, "floe_day"],
 	"scrivenhold_corteccia":
 	["rule:linden_gate_w_4", 0, Vector3(2.6, 1.9, 4.2), Vector3(0, 1.9, 0), 62.0, "hold_morning"],
 	"stillmere_ceppo":
