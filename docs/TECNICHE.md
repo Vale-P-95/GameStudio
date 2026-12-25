@@ -57,6 +57,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
+| Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; PC da misurare | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
 | Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
 | Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
 | Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; costo non misurato | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
@@ -238,6 +239,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: immagine uguale (differenza massima 1 su 255), il 63-76% del suolo prende la via breve. PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
 - **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
 - **Dove sta:** `src/levels/terrain_quality.gd`, PR 619.
+
+### Terreno: solo gli strati che si vedono
+- **Stato:** in uso in tutte le terre (PR 727).
+- **Problema:** a Cedar Deep quasi tutto il suolo mescola muschio e terra rossa secondo la pendenza, quindi "un passaggio dove è uniforme" non scatta mai: 7 strati su 8 letti per punto, due texture ciascuno.
+- **Come funziona:** il plugin pesa ogni strato con una potenza molto ripida (40) di quota più altezza. Uno strato, o un angolo, con una quota più bassa di 0,7 rispetto al più forte non può vincere: non si legge.
+- **Come si usa:** automatico, `LAYER_REACH` in `TerrainQuality`.
+- **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC: da misurare.
+- **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
+- **Dove sta:** `src/levels/terrain_quality.gd` (`only_seen_layers`), prova `tests/unit/levels/test_terrain_quality.gd`.
 
 ### Memoria del suolo
 - **Stato:** in uso a Floe con qualità alta (PR 718). Spenta nelle altre terre; nelle Pianure è pronta insieme alla luce del cielo (PR 720 aperta, da misurare).
