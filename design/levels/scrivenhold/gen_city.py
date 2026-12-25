@@ -520,7 +520,8 @@ def objects(ground, free):
     for o in p.items:                                                        # i sassi sporgono 8 cm: affondati, il piede non entra nella pietra
         if o["k"].startswith(("hold_paving", "hold_cobbles", "hold_kerb")):
             o["y"] = round(o["y"] - 0.015, 3)
-    return p.items, lamps
+    # Le lastre chiare sono tolte dal gioco (terreni nuovi): il selciato e' quello del terreno. Restano nel giro dei dadi, cosi' il resto non cambia.
+    return [o for o in p.items if o["k"] not in ("hold_paving_a", "hold_paving_b")], lamps
 
 
 def ends(p):
