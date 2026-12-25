@@ -1,0 +1,177 @@
+{
+ "source": "design/levels/scrivenhold/scrivenhold-level-design.md, Funzioni del distretto ovest",
+ "marks": [
+  {
+   "id": "hold_index_tower",
+   "kind": "STONE",
+   "x": -32.4,
+   "z": 37.0,
+   "notice": 7,
+   "label": "UI.MAP.HOLD.TOWER"
+  },
+  {
+   "id": "hold_cloister",
+   "kind": "SHELTER",
+   "x": -40.0,
+   "z": 17.0,
+   "notice": 7,
+   "label": "UI.MAP.HOLD.CLOISTER"
+  },
+  {
+   "id": "hold_book_market",
+   "kind": "STONE",
+   "x": -40.0,
+   "z": -13.0,
+   "notice": 9,
+   "label": "UI.MAP.HOLD.BOOKS"
+  },
+  {
+   "id": "hold_foundry",
+   "kind": "STONE",
+   "x": -36.0,
+   "z": -38.0,
+   "notice": 7,
+   "label": "UI.MAP.HOLD.FOUNDRY"
+  },
+  {
+   "id": "hold_market",
+   "kind": "SHELTER",
+   "x": 41.4,
+   "z": 73.6,
+   "notice": 9,
+   "label": "UI.MAP.HOLD.MARKET"
+  },
+  {
+   "id": "hold_clock_garden",
+   "kind": "GROVE",
+   "x": 45.4,
+   "z": 27.4,
+   "notice": 9,
+   "label": "UI.MAP.HOLD.GARDEN"
+  },
+  {
+   "id": "hold_paper_court",
+   "kind": "WATER",
+   "x": 50.0,
+   "z": -18.0,
+   "notice": 10,
+   "label": "UI.MAP.HOLD.PAPER"
+  },
+  {
+   "id": "hold_square",
+   "kind": "STONE",
+   "x": 1.5,
+   "z": -10.0,
+   "notice": 10,
+   "label": "UI.MAP.HOLD.SQUARE"
+  },
+  {
+   "id": "hold_mill_village",
+   "kind": "SHELTER",
+   "x": -64.0,
+   "z": 44.0,
+   "notice": 14,
+   "label": "UI.MAP.HOLD.MILL"
+  },
+  {
+   "id": "hold_camp",
+   "kind": "SHELTER",
+   "x": 34.0,
+   "z": 196.0,
+   "notice": 10,
+   "label": "UI.MAP.HOLD.CAMP"
+  }
+ ],
+ "lookouts": [
+  {
+   "id": "hold_index_tower_top",
+   "x": -39.0,
+   "z": 40.0,
+   "reach": 6.0,
+   "above": 14.0,
+   "note": "UI.SERVICE.TOWER_SEEN",
+   "shows": [
+    "hold_index_tower",
+    "hold_cloister",
+    "hold_book_market",
+    "hold_foundry",
+    "hold_market",
+    "hold_clock_garden",
+    "hold_paper_court",
+    "hold_square",
+    "hold_mill_village",
+    "hold_camp"
+   ]
+  }
+ ],
+ "machines": [
+  {
+   "kind": "hold_arch_bookhoist",
+   "key": "scrivenhold_bookhoist",
+   "x": -33.0,
+   "z": 10.5,
+   "yaw": 0
+  }
+ ],
+ "counters": [
+  {
+   "id": "book_stall",
+   "x": -41.6,
+   "z": -11.0,
+   "radius": 1.7,
+   "prompt": "UI.SERVICE.BOOKS",
+   "title": "UI.SERVICE.BOOKS_TITLE",
+   "buy": [
+    "paper",
+    "common_ink",
+    "waxed_thread",
+    "hide_glue",
+    "linen"
+   ]
+  },
+  {
+   "id": "book_buyer",
+   "x": -41.4,
+   "z": -18.0,
+   "radius": 1.7,
+   "prompt": "UI.SERVICE.SELL",
+   "title": "UI.SERVICE.SELL_TITLE",
+   "sell": true
+  },
+  {
+   "id": "seal_foundry",
+   "x": -37.4,
+   "z": -42.9,
+   "radius": 1.6,
+   "prompt": "UI.SERVICE.FOUNDRY",
+   "title": "UI.SERVICE.FOUNDRY_TITLE",
+   "make": [
+    {
+     "item": "colour_ball",
+     "count": 4,
+     "cost": {
+      "beeswax": 1,
+      "common_ink": 2
+     }
+    },
+    {
+     "item": "barbed_bolt",
+     "count": 4,
+     "cost": {
+      "ash_wood": 3,
+      "iron": 6
+     }
+    }
+   ]
+  }
+ ],
+ "hot_wax": [
+  {
+   "id": "foundry_spill",
+   "x": -39.7,
+   "z": -43.7,
+   "size": 0.75,
+   "damage": 6
+  }
+ ]
+}

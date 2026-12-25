@@ -62,8 +62,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Turni d'attacco e caratteri di gruppo | adattata | in uso | scontri con più creature leggibili, senza file d'attesa | [scheda](#turni-dattacco-e-caratteri-di-gruppo) |
 | Appoggio e peso delle creature | adattata | in uso | piedi a terra e corpo che anticipa le curve | [scheda](#appoggio-e-peso-delle-creature) |
-| Memoria della posa | inventata | in uso | carne e muscoli vivi su nove creature | [scheda](#memoria-della-posa-animazione-viva) |
+| Memoria della posa | inventata | in uso | carne e muscoli vivi su dieci creature | [scheda](#memoria-della-posa-animazione-viva) |
 | Transizioni a inerzia e piedi a terra di Wren | adattata | in uso | il piede d'appoggio non scivola | [scheda](#transizioni-a-inerzia-e-piedi-a-terra-di-wren) |
 | Passaggi per inerzia dei paesani | adattata | in uso | movimenti bruschi da 51 a 11 | [scheda](#passaggi-per-inerzia-dei-paesani) |
 | Telecamera che prevede gli ostacoli | adattata | in uso | scatti gravi da 3518 a 265 | [scheda](#telecamera-che-prevede-gli-ostacoli) |
@@ -77,6 +78,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Dal concept al modello di una creatura | adattata | in uso | quattro viste evitano fianchi inventati | [scheda](#dal-concept-al-modello-di-una-creatura) |
 | Isole UV grandi con xatlas | trovata | in uso | niente migliaia di schegge | [scheda](#isole-uv-grandi-con-xatlas) |
 | Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
+| Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
@@ -238,6 +240,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
 
+### Turni d'attacco e caratteri di gruppo
+- **Stato:** in uso (PR 765). Oggi si vede solo se due creature combattono insieme: le nidiate non ci sono ancora.
+- **Problema:** ogni creatura attaccava per conto suo; con tre insieme i colpi si sovrapponevano e i corpi si attraversavano.
+- **Come funziona:** chi vuole attaccare chiede il turno con un punteggio (inquadrata, vicina, appena colpita, attesa, fortuna). Le altre girano, vanno alle spalle, entrano e scappano, minacciano od osservano, secondo il carattere scritto nella loro scheda.
+- **Come si usa:** `group_temper` nella scheda della creatura, numeri comuni in `src/resources/creatures/group_rules.tres`.
+- **Misurato:** cloud, hodag, kappa e mapinguari per 40 s con `tools/godot/group_fight.tscn`: due o più attacchi insieme dal 17% del tempo a mai; attacchi da 30 a 14; chi non attacca si muove il 63% del tempo invece del 45%.
+- **Limiti:** le creature non trovano la strada attorno a muri e burroni: se si bloccano, tornano indietro.
+- **Dove sta:** `src/gameplay/creatures/group/`, [scontri-di-gruppo.md](../design/mechanics/scontri-di-gruppo.md).
+
 ### Kit dei contenitori
 - **Stato:** in uso; i contenitori sono posati nelle sette terre.
 - **Problema:** 56 contenitori con apertura propria, senza crediti e senza texture nuove.
@@ -246,6 +257,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
 - **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
 - **Dove sta:** `assets/art/3d/props/containers/`.
+
+### Luoghi con una funzione, letti da un elenco
+- **Stato:** in uso a Scrivenhold e a Floe.
+- **Problema:** i luoghi nuovi erano solo scenografia, e ogni terra avrebbe chiesto codice proprio.
+- **Come funziona:** `LandServices` (`src/levels/services/`) legge `<terra>_services.json` e costruisce segni sulla mappa, vedette, macchine, banchi, soste, lenze e cera calda; l'altezza viene dal terreno. I prezzi sono quelli del documento di design e una prova li confronta.
+- **Misurato:** cloud: Wren, mossa come da un giocatore, sale la torre, usa il montacarichi nei due sensi e raggiunge ogni banco (`tools/godot/verify_scrivenhold_services.tscn`). Millisecondi e memoria sul PC **non misurati**.
+- **Regole:** [luoghi-con-funzione.md](../design/mechanics/luoghi-con-funzione.md).
 
 ### Appoggio e peso delle creature
 - **Stato:** in uso su tutte le creature con `CreatureFooting`. Anche il kelpie (25/12/2026): il suo nodo resta in piano, la pendenza la dà l'appoggio.
@@ -259,16 +277,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `src/gameplay/creatures/creature_footing.gd`, `creature_weight.gd`, `creature_soles.gd`; immagini in `production/qa/evidence/appoggio-creature/`.
 
 ### Memoria della posa (animazione viva)
-- **Stato:** nel gioco su hodag, humbaba, kappa, mapinguari, sasabonsam, tarantasio, leshy, uomo selvatico e squonk. Manca il kelpie, che ora è nel gioco: va messa dopo il suo nodo "Footing". Il prototipo resta in `prototypes/anim_viva/`.
+- **Stato:** nel gioco su hodag, humbaba, kappa, mapinguari, sasabonsam, tarantasio, leshy, uomo selvatico, squonk e kelpie (dove arriva dopo il nodo "Footing"). Il prototipo resta in `prototypes/anim_viva/`.
 - **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
 - **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello, quando Godot lo importa. Code, criniere e barbe sono catene: ogni osso ruota soltanto, appeso a quello prima, così tengono lunghezza e spessore, e si appoggiano a terra invece di affondare.
 - **Come si accende su una creatura:** `living_flesh = true` nel suo `.tres`, e `import_script/path="res://src/gameplay/creatures/living/living_import.gd"` nel `.glb.import` del modello con le ossa. Senza la seconda riga funziona lo stesso, ma il calcolo si fa al caricamento (circa mezzo secondo).
-- **Come si tara un corpo:** tre valori nel `.tres` (leshy, uomo selvatico e squonk, che non hanno un `CreatureData`, li tengono nella costante `FLESH` del loro script). `living_give` è quanto cede la carne (1,2 il normale, meno per corpi asciutti o corazzati), `living_muscle` quanto si gonfia un muscolo quando il giunto si piega (0,18), `living_frequency` quanto è svelta a tornare (1,9; un colosso sta fra 1 e 1,5).
+- **Come si tara un corpo:** tre valori nel `.tres` (leshy, uomo selvatico, squonk e kelpie, che non hanno un `CreatureData`, li tengono nella costante `FLESH` del loro script). `living_give` è quanto cede la carne (1,2 il normale, meno per corpi asciutti o corazzati), `living_muscle` quanto si gonfia un muscolo quando il giunto si piega (0,18), `living_frequency` quanto è svelta a tornare (1,9; un colosso sta fra 1 e 1,5).
 - **Come si evitano gli strappi:** il passaggio fra rigido e molle è graduale, con una pendenza massima calcolata all'importazione, così un guscio non si stacca dalla pelle. Il muscolo spinge in fuori dall'asse dell'osso e non lungo la normale, altrimenti i ciuffi di pelo si gonfiano. Le ossa si riconoscono per parole intere del nome (`forearm` non è un `ear`).
 - **Come si controlla:** `tools/film/memoria_posa.tscn` filma la creatura contro Wren con e senza (`memoria=si|no`); `prova=si` le fa eseguire i suoi attacchi in fila.
 - **Attenzione:** uno strato steso sulla pelle (preavviso, macchia) va vestito con `creature.living.dress(materiale, variante)`, altrimenti resta fermo mentre la carne si muove.
-- **Immagini:** `production/qa/evidence/memoria-posa-cinque-creature.jpg` e `memoria-posa-leshy-uomo-selvatico-squonk.jpg`.
-- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa); oltre 60 m dalla camera si spegne. Memoria video in più per specie (la mappa): leshy 0,81 MB, hodag 0,65, uomo selvatico 0,60, squonk 0,48, sasabonsam 0,58, tarantasio 0,56, humbaba 0,54, kappa 0,51, mapinguari 0,50; più pochi KB per ogni creatura. Costo sulla scheda video non ancora misurato.
+- **Immagini:** `production/qa/evidence/memoria-posa-cinque-creature.jpg` e `memoria-posa-leshy-uomo-selvatico-squonk.jpg`, `memoria-posa-kelpie.jpg`.
+- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa); oltre 60 m dalla camera si spegne. Memoria video in più per specie (la mappa): leshy 0,81 MB, hodag 0,65, kelpie 0,61, uomo selvatico 0,60, squonk 0,48, sasabonsam 0,58, tarantasio 0,56, humbaba 0,54, kappa 0,51, mapinguari 0,50; più pochi KB per ogni creatura. Costo sulla scheda video non ancora misurato.
 - **Limiti:** vettori di movimento (TAA, FSR2) non aggiornati, da provare sul PC.
 - **Messi da parte (25/12/2026):** volume alle articolazioni (dual quaternion) e carne che si schiaccia a terra. Dimezzano il volume perso ai giunti (hodag dal 5,2% al 2,6%), ma dalla stessa inquadratura si nota poco. Da riprendere quando una creatura si sdraia o cade di peso: filmato e codice in `animazioni/memoria-posa/` tra i file del progetto.
 - **Scartata:** la pennellata d'inchiostro sui colpi (Valerio, 25/12/2026): si leggeva come una macchia nera sul corpo. Vedi I-163.
@@ -373,7 +391,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** prima dei colori un calcolo parte da ogni punto dello schermo e cerca verso il sole se qualcosa lo copre. Il risultato toglie solo la luce del sole: lampade, cielo e ciò che è già in ombra non cambiano.
 - **Come si usa:** `effect.sun = sole; ContactShadows.apply(world_environment, effect)`, e gli shader devono includere `contact_shade.gdshaderinc`.
 - **Misurato:** cloud: differenza 0 su muro in ombra, lampada e cielo; il prato si scurisce da 128 a 120 su 255. Millisecondi **non misurati**, stima 0,7-1,3 ms in QHD.
-- **Limiti:** le ombre dei fili sottili sono tratteggiate e da vicino sfarfallano di più (da 2,8 a 7,4 nella prova a 720p, ombre in movimento comprese). Per stivali e sassi vicini il guadagno è minimo. Agisce solo su ciò che è a schermo.
+- **Limiti:** le ombre dei fili sottili sono tratteggiate e da vicino sfarfallano di più (da 2,8 a 7,4 nella prova a 720p, ombre in movimento comprese). Per stivali e sassi vicini il guadagno è minimo. Il 25/12 provate nel borgo sui soli oggetti e sul suolo (`MicroShadows`, tolta): alla fontana cambia lo 0,1% dei punti, alla macina il 3,9%, e a occhio non si vede. **Scartate** per gli oggetti: quel compito resta a `SkyShade`. Nel cloud la profondità con bordi lisci 2x si legge vuota: provare con 4x o senza. Agisce solo su ciò che è a schermo.
 - **Dove sta:** `src/rendering/contact_shadows.gd` e `.glsl`; prova `tools/godot/contact_shadows_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §6.
 
 ### Orme disegnate lungo i giri dei paesani
@@ -417,7 +435,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** l'erba è un tappeto alto uguale, con la stessa luce alla radice e in punta.
 - **Come funziona:** un solo campo di altezze attorno a chi guarda decide quanto cresce ogni ciuffo e ferma il sole lungo il suo raggio. La luce non viene tolta ma spostata: misurata contro la media di pochi metri attorno, va sulle cime e lascia viola le conche. Vicino a strade e case l'erba tiene l'altezza di oggi.
 - **Come si usa:** `-- --meadow-shade`, `true` nella riga di `hollow_plains_world.gd`, oppure `set_enabled(true)`. Manopole: `shape`, `turn`, `splay`, `violet`, `ground_shade`.
-- **Misurato:** cloud, camminando a passi di 6 cm senza anti-sfarfallio nel tempo: differenza fra un fotogramma e l'altro 25,1 su 255 contro 22,4 di oggi (+12%). Quando la mappa si sposta con chi cammina, entro 25 m la luce non cambia affatto e la sua media al massimo dello 0,3%: nessun salto. Millisecondi sul PC **non misurati**.
+- **Contro lo sfarfallio (dal metodo di [Ghost of Tsushima](https://www.youtube.com/watch?v=Ibe1JBF5i5Y), minuto 14):** ogni filo porta scritta la propria larghezza e si allarga quando è di taglio o più sottile di 1,5 punti dello schermo (`ms_pixel`, `ms_side`); i fili di un ciuffo prendono una luce sola; spighe e fili lontani vanno verso il colore del ciuffo (`ms_ears`, `ms_far`).
+- **Misurato:** cloud, camminando a passi di 6 cm: differenza fra un fotogramma e l'altro 14,2 su 255 contro 15,6 di oggi (-9%; in lontananza -12%) con i bordi lisci 4x, 20,8 contro 22,3 (-7%) senza bordi lisci e con il vento. La prima versione era sopra oggi del 12%. Prato più chiaro del 3-4% a 720p. Quando la mappa si sposta con chi cammina, entro 25 m la luce non cambia affatto e la sua media al massimo dello 0,3%: nessun salto. Millisecondi sul PC **non misurati**: i fili più larghi coprono più punti, quindi la misura va rifatta con questa versione.
 - **Limiti:** a mezzogiorno si vede poco; in campo aperto l'erba più alta può coprire oggetti piccoli e creature.
 - **Dove sta:** `src/rendering/meadow_shade*`; prova in movimento `tools/godot/meadow_walk_check.tscn`; [confronti](../production/qa/evidence/ombre-e-volume/README.md).
 

@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import gen_camp as camp
+import crevasse
 import gen_coast as coast
 from gen_coast import H_MAX, H_MIN, HALF, N, SEA, SEED
 
@@ -189,13 +190,16 @@ def main():
     )
     extras.apply(HERE, data, ground)
     settle(data)
+    axis = np.arange(N) - HALF
+    h = crevasse.carve(*np.meshgrid(axis, axis), h)
+    crevasse.dress(data, h)
     (HERE / "floe_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "floe_height.r16")
-    picture(h, objects, HERE / "floe_map.png")
+    picture(h, data["objects"], HERE / "floe_map.png")
     if a.install:
         for name in ("floe_layout.json", "floe_height.r16"):
             shutil.copy(HERE / name, DATA)
-    print("ok:", len(objects), "oggetti, quote", round(float(h.min()), 1), round(float(h.max()), 1))
+    print("ok:", len(data["objects"]), "oggetti, quote", round(float(h.min()), 1), round(float(h.max()), 1))
 
 
 if __name__ == "__main__":

@@ -2690,6 +2690,102 @@ msgstr "Bows"
 msgid "UI.ARMS.KIND_CROSSBOW"
 msgstr "Crossbows"
 
+msgid "UI.MACHINE.HOIST"
+msgstr "Work the hoist [{key}]"
+
+msgid "UI.MACHINE.HOIST_CALL"
+msgstr "Send for the hoist [{key}]"
+
+msgid "UI.SERVICE.BOOKS"
+msgstr "Look over the paper and inks [{key}]"
+
+msgid "UI.SERVICE.BOOKS_TITLE"
+msgstr "The book market"
+
+msgid "UI.SERVICE.SELL"
+msgstr "Show what you have to sell [{key}]"
+
+msgid "UI.SERVICE.SELL_TITLE"
+msgstr "The buyer's table"
+
+msgid "UI.SERVICE.FOUNDRY"
+msgstr "Use the casting bench [{key}]"
+
+msgid "UI.SERVICE.FOUNDRY_TITLE"
+msgstr "The wax and seal foundry"
+
+msgid "UI.SERVICE.POT"
+msgstr "The pot by the fire [{key}]"
+
+msgid "UI.SERVICE.POT_TITLE"
+msgstr "Take a cup, leave the coins in the bowl"
+
+msgid "UI.SERVICE.LINE_BUY"
+msgstr "{name}  ·  {price} coins  (you have {owned})"
+
+msgid "UI.SERVICE.LINE_SELL"
+msgstr "{count} × {name}  ·  +{coins} coins  (you have {owned})"
+
+msgid "UI.SERVICE.LINE_MAKE"
+msgstr "{name} × {count}  ·  {cost}  (you have {owned})"
+
+msgid "UI.SERVICE.NOTHING"
+msgstr "Nothing in the bag that anyone here would buy."
+
+msgid "UI.SERVICE.TOWER_SEEN"
+msgstr "From the balcony the whole city lies open: I have drawn it on the map."
+
+msgid "UI.SERVICE.LINE_UP"
+msgstr "Pull up the line [{key}]"
+
+msgid "UI.SERVICE.LINE_FISH"
+msgstr "A char on the hook, split and salted: +{count} dried fish."
+
+msgid "UI.SERVICE.LINE_EMPTY"
+msgstr "Nothing on the hook. The fish will be back after a rest."
+
+msgid "UI.MAP.HOLD.TOWER"
+msgstr "The Index Tower"
+
+msgid "UI.MAP.HOLD.CLOISTER"
+msgstr "The copyists' cloister"
+
+msgid "UI.MAP.HOLD.BOOKS"
+msgstr "The book market"
+
+msgid "UI.MAP.HOLD.FOUNDRY"
+msgstr "The wax and seal foundry"
+
+msgid "UI.MAP.HOLD.MARKET"
+msgstr "The two-level market"
+
+msgid "UI.MAP.HOLD.GARDEN"
+msgstr "The clock garden"
+
+msgid "UI.MAP.HOLD.PAPER"
+msgstr "The paper makers' court"
+
+msgid "UI.MAP.HOLD.SQUARE"
+msgstr "Chancellery Square"
+
+msgid "UI.MAP.HOLD.MILL"
+msgstr "The paper-mill village"
+
+msgid "UI.MAP.HOLD.CAMP"
+msgstr "The camp outside the walls"
+
+msgid "UI.TRAVEL.REFUGE.K06"
+msgstr "The two-level market"
+
+msgid "UI.TRAVEL.REFUGE.K11"
+msgstr "The copyists' cloister"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_SPRING"
+msgstr "The fire by the warm spring"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_BEACON"
+msgstr "The beacon shelter"
+
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Pull the bridge lever [{key}]"
 

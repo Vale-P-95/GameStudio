@@ -113,5 +113,6 @@ Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto
 
 - **Ovest del viale:** al posto della fila di palazzi uguali, dall'alto in basso case degli studiosi, sala di copia, Torre degli Indici, arco del distretto, chiostro con giardino di lettura, montacarichi dei libri, mercato dei libri, fonderia di cere e sigilli.
 - **Fuori le mura, a ovest:** borgo della cartiera (mulino con ruota, capannone, due case, torre dei piccioni, stazione di posta, staccionata, vasche) con la postierla nelle mura.
-- Solo scenografia: rivelare la mappa, riposo, scambi, creazione, pericolo del fuoco, montacarichi e porta della postierla non hanno ancora logica di gioco; i tetti degli studiosi non sono collegati a un percorso verificato.
+- Terrazze (25/12/2026): quote 0, 1,6, 4,8, 8,0 e 12,8 m da sud a nord. Ogni edificio sta su una sola terrazza; si sale con tre gradinate e con il montacarichi. Ingressi: arco sul viale (z 28), arco sulla piazza (z -28), estremo sud, postierla di fronte alla posta (z 72).
+- Funzioni: mappa dalla torre, sosta nel chiostro, scambi, fonderia, montacarichi. Regole in `design/mechanics/luoghi-con-funzione.md`. I tetti degli studiosi restano scenografia.
 - Costruzione: `west_district()` in `gen_city.py`; moduli `west_*.py` nel kit. Catture in `production/qa/evidence/scrivenhold_ovest/`.
