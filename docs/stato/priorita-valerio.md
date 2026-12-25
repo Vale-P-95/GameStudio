@@ -2,6 +2,9 @@
 
 Copiate il 25/12/2026 dalla cartella condivisa (coordinamento/priorita-prossimo-giro.md e appunti dei thread). Fonte: messaggio di Valerio del 24/12, ore 23:08 e seguenti.
 
+## Decisione del 25/12 (prevale sulla lista sotto)
+Valerio: ora si costruiscono il world building e gli scenari e si studiano le tecniche di resa grafica. Combattimento e trama sono rimandati: si porta a termine il lavoro sugli scontri di gruppo (PR 765) e poi non si apre altro su questi temi.
+
 ## Lista del 24/12, nel suo ordine
 1. Tecniche per grafica, fluidità e ottimizzazione, a parità di resa.
 2. Ricerca di bug in gioco.
