@@ -2,9 +2,9 @@
  "name": "tree_fantree_a",
  "lods": [
   {
-   "bark_tris": 3856,
+   "bark_tris": 12248,
    "leaf_tris": 9396,
-   "bytes": 753216
+   "bytes": 982488
   },
   {
    "bark_tris": 1242,
@@ -21,5 +21,6 @@
   11.19,
   10.19,
   13.21
- ]
+ ],
+ "bark": "ginkgo_vales"
 }

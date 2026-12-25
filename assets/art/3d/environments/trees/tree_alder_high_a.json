@@ -4,14 +4,14 @@
  "seed": 3,
  "lods": [
   {
-   "bark_tris": 10396,
+   "bark_tris": 25708,
    "leaf_tris": 1632,
-   "bytes": 432584
+   "bytes": 855664
   },
   {
    "bark_tris": 2526,
    "leaf_tris": 182,
-   "bytes": 119096
+   "bytes": 119092
   },
   {
    "bark_tris": 908,
@@ -24,5 +24,6 @@
   6.97,
   13.26
  ],
- "trunk_radius_m": 0.29
+ "trunk_radius_m": 0.29,
+ "bark": "alder_marsh"
 }

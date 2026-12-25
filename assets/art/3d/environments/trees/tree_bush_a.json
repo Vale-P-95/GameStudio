@@ -24,5 +24,6 @@
   1.83,
   1.39
  ],
- "trunk_radius_m": 0.035
+ "trunk_radius_m": 0.035,
+ "bark": "oak_plains"
 }

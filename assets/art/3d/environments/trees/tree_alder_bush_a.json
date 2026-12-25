@@ -24,5 +24,6 @@
   2.18,
   2.67
  ],
- "trunk_radius_m": 0.05
+ "trunk_radius_m": 0.05,
+ "bark": "alder_marsh"
 }
