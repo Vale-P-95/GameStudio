@@ -22619,7 +22619,7 @@
   },
   "evening_return": {
    "kind": "return",
-   "length_m": 799,
+   "length_m": 801,
    "pts": [
     [
      520,
@@ -22658,8 +22658,16 @@
      -238.1
     ],
     [
-     423.1,
-     -224.2
+     429.0,
+     -234.0
+    ],
+    [
+     419.5,
+     -230.0
+    ],
+    [
+     412.0,
+     -220.0
     ],
     [
      404.4,
@@ -28797,13 +28805,13 @@
   {"k": "layered_pillar", "x": 118.5, "z": 107.4, "yaw": 25, "zone": "open_plain"},
   {"k": "layered_pillar", "x": 360.0, "z": -150.0, "yaw": 160, "zone": "open_plain"},
   {"k": "layered_pillar", "x": -150.0, "z": -120.0, "yaw": 250, "zone": "open_plain"},
-  {"k": "millstone_remains", "x": -118.8, "z": 120.0, "yaw": 100, "zone": "open_plain"},
+  {"k": "millstone_remains", "x": -118.8, "z": 123.2, "yaw": 100, "zone": "open_plain"},
   {"k": "dead_tree", "x": 255.0, "z": 232.4, "yaw": 58, "zone": "open_plain", "s": 0.93},
   {"k": "dead_tree", "x": 222.4, "z": 6.5, "yaw": 73, "zone": "open_plain", "s": 1.05},
   {"k": "dead_tree", "x": -321.3, "z": -288.2, "yaw": 109, "zone": "open_plain", "s": 1.04},
   {"k": "dead_tree", "x": 381.9, "z": -132.6, "yaw": 293, "zone": "open_plain", "s": 0.96},
   {"k": "dead_tree", "x": 53.3, "z": 3.7, "yaw": 162, "zone": "open_plain", "s": 1.18},
-  {"k": "dead_tree", "x": 135.8, "z": -319.9, "yaw": 343, "zone": "open_plain", "s": 0.92},
+  {"k": "dead_tree", "x": 137.8, "z": -319.9, "yaw": 343, "zone": "open_plain", "s": 0.92},
   {"k": "dead_tree", "x": 150.4, "z": -224.2, "yaw": 282, "zone": "open_plain", "s": 1.08},
   {"k": "dead_tree", "x": -318.3, "z": -252.4, "yaw": 16, "zone": "open_plain", "s": 1.16},
   {"k": "dead_tree", "x": 442.6, "z": -154.3, "yaw": 331, "zone": "open_plain", "s": 1.19},
@@ -29265,7 +29273,7 @@
   {"k": "strata_wall", "x": -28.2, "z": 387.3, "yaw": 233, "zone": "entry_road"},
   {"k": "strata_wall", "x": -33.5, "z": 399.4, "yaw": 66, "zone": "entry_road"},
   {"k": "strata_wall", "x": -203.3, "z": 156.2, "yaw": 90, "zone": "open_plain"},
-  {"k": "strata_wall", "x": 126.6, "z": -229.1, "yaw": 183, "zone": "open_plain"},
+  {"k": "strata_wall", "x": 128.2, "z": -229.1, "yaw": 183, "zone": "open_plain"},
   {"k": "cracked_earth", "x": -92.7, "z": 305.9, "yaw": 224, "zone": "empty_village"},
   {"k": "cracked_earth", "x": -69.0, "z": 269.3, "yaw": 16, "zone": "empty_village"},
   {"k": "cracked_earth", "x": -64.6, "z": 269.1, "yaw": 245, "zone": "empty_village"},
@@ -29511,12 +29519,12 @@
   {"k": "fence_broken", "x": 430, "z": -214, "yaw": 35, "zone": "sky_edge"},
   {"k": "fence_a", "x": 426, "z": -210, "yaw": 35, "zone": "sky_edge"},
   {"k": "haystack", "x": 416, "z": -222, "yaw": 0, "zone": "sky_edge"},
-  {"k": "menhir_a", "x": 478.99, "z": -237.04, "yaw": 166.5, "zone": "sky_edge", "s": 1.4},
+  {"k": "menhir_a", "x": 480.6, "z": -237.04, "yaw": 166.5, "zone": "sky_edge", "s": 1.4},
   {"k": "menhir_c", "x": 486.14, "z": -238.55, "yaw": -151.8, "zone": "sky_edge", "s": 1.61},
   {"k": "menhir_b", "x": 491.12, "z": -243.26, "yaw": -112.2, "zone": "sky_edge", "s": 1.29},
   {"k": "menhir_a", "x": 493.0, "z": -250.22, "yaw": -98.1, "zone": "sky_edge", "s": 1.51},
   {"k": "menhir_c", "x": 490.68, "z": -257.41, "yaw": -55.2, "zone": "sky_edge", "s": 1.4},
-  {"k": "menhir_b", "x": 486.87, "z": -261.03, "yaw": -22.9, "zone": "sky_edge", "s": 1.61},
+  {"k": "menhir_b", "x": 485.7, "z": -261.95, "yaw": -22.9, "zone": "sky_edge", "s": 1.61},
   {"k": "menhir_a", "x": 480.43, "z": -263.0, "yaw": -10.9, "zone": "sky_edge", "s": 1.29},
   {"k": "menhir_c", "x": 473.39, "z": -261.2, "yaw": 30.5, "zone": "sky_edge", "s": 1.51},
   {"k": "menhir_b", "x": 468.73, "z": -256.49, "yaw": 69.1, "zone": "sky_edge", "s": 1.4},

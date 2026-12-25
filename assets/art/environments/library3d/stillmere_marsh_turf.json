@@ -1,0 +1,12 @@
+{
+ "family": "land_stillmere",
+ "tile_m": 3.2,
+ "depth_m": 0.14,
+ "lands": [
+  "stillmere"
+ ],
+ "note": "Erba di palude piegata a ciuffi, trifoglio e chiazze di torba nuda",
+ "px": 2048,
+ "normal_match": 0.81,
+ "normal_steepness": 0.58
+}

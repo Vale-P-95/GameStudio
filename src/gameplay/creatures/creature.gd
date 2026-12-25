@@ -17,6 +17,7 @@ signal roared
 signal catalogued
 
 const TELL_SHADER := preload("res://src/vfx/creature_tell.gdshader")
+const TELL_LIVING_SHADER := preload("res://src/vfx/creature_tell_living.gdshader")
 const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 ## Opacity of the tell glow laid over a 3D model.
@@ -103,6 +104,8 @@ var has_tired_clips := false
 ## no attack.
 var strike_in := -1.0
 
+## The body's pose memory, or null: overlays laid on the skin must be dressed with it.
+var living: LivingBody
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 ## Ground velocity the brain asks for; the body gets there at its own rate.
 var _drive := Vector3.ZERO
@@ -143,6 +146,10 @@ func _ready() -> void:
 	if model != null:
 		CreatureInk.apply(model)
 		CreaturePaint.apply(model)
+		if data.living_flesh:
+			living = LivingBody.attach(model, self)
+			if living != null and _tell_material is ShaderMaterial:
+				living.dress(_tell_material, TELL_LIVING_SHADER)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)

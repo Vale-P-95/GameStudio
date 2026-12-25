@@ -47,14 +47,21 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 | Scelta pianta per pianta sulla scheda grafica ("setaccio") | fluidità | spenta |
 | Superfici proprie di Stillmere | resa degli edifici | in uso |
 | Studio di animazione da video | movimenti di Wren presi da un video | in prova |
+| Memoria della posa | carne con inerzia e muscoli | nel gioco, sull'hodag |
 | Sonda del borgo | dove vanno i millisecondi | in uso |
 | Mappa dei costi | dove vanno i millisecondi, parte per parte | in uso, non ancora misurata sul PC |
 | Lente dei costi | oggetti più costosi e lavoro sprecato | in uso |
 | Camminata anti pop-in (`popin_walk`) | scatti, lampi, comparse | in uso |
 | Collaudatore automatico | difetti di una terra, senza giocarla | in prova |
+| Ombre d'orizzonte | ombre lunghe nelle vedute, meno ombre da disegnare | in prova |
+| Regista del fotogramma | niente scatti da lavori pesanti | in prova |
+| Lontananza in cartolina | fluidità nelle vedute | in prova |
+| Kit dei contenitori (scrigni e nascondigli) | modelli animati dalle tavole, senza crediti | in uso (non ancora posati) |
 | Acqua viva (onde simulate sulla scheda) | scie, pioggia, rimbalzi, schiuma che resta | in prova |
 | Meteo vivo (una sola mappa del tempo) | nuvole, ombre, pioggia, pozzanghere e arcobaleno coerenti | in prova |
 | Luce che attraversa i materiali | volume di chiome, prato, ghiaccio, stoffe e pelo | in prova |
+| Rilievo vero delle superfici | pietre, terra, tetti e tronchi con spessore, contorno e ombre propri | in prova |
+| Pennellate ancorate in lontananza | ciuffi in luce e in ombra lontano | scartata |
 | Precisione di calcolo adattiva | fluidità | scartata |
 | Altre prove di alleggerimento | fluidità | scartate |
 
@@ -122,6 +129,15 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** memoria video in più circa 45 MB.
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
+
+### Kit dei contenitori
+- **Stato:** in uso come strumento; i modelli non sono ancora posati nelle terre.
+- **Problema:** 56 contenitori con apertura propria, senza crediti e senza texture nuove.
+- **Come funziona:** script Blender sopra i kit di armi e oggetti; parti con perno e passi di un'unica animazione `open` (o una forma che si trasforma), superfici 4K condivise. Ai materiali morbidi (intrecci, corde, stoffe) si abbassa la maschera degli spigoli, altrimenti lo shader li consuma e li sbiadisce.
+- **Come si usa:** `tools/blender/containers/build.py`, poi `link_weapon_materials.py`; in gioco `ContainerModel.create(...)`.
+- **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
+- **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
+- **Dove sta:** `assets/art/3d/props/containers/`.
 
 ## Tecniche pronte ma spente
 
@@ -221,6 +237,34 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
 - **Licenze e tecniche complete:** `docs/tech/studio-animazione-licenze.md` (PR 687). Le clip vanno dichiarate nel modulo IA di Steam.
 
+### Ombre d'orizzonte
+- **Stato:** in prova (prototipo separato, non agganciato al gioco).
+- **Problema:** lontano le ombre mancano, o costano care.
+- **Come funziona:** un calcolo sulla scheda scrive dall'alto dove arriva l'ombra di colline, case e chiome.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud: draw d'ombra 21-50 contro 91-142. Millisecondi sul PC non misurati.
+- **Limiti:** serve uno shader per ogni materiale; Terrain3D non provato.
+- **Dove sta:** [prototypes/grafica-nuova/ombre-orizzonte](../prototypes/grafica-nuova/ombre-orizzonte/README.md).
+
+### Regista del fotogramma
+- **Stato:** in prova (prototipo separato, non agganciato al gioco).
+- **Problema:** istanziare e costruire tutto insieme dà scatti.
+- **Come funziona:** i lavori diventano passi piccoli, eseguiti entro il tempo che resta.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud, resto del gioco simulato: fotogrammi oltre 16,7 ms da 229 a 2. Millisecondi sul PC non misurati.
+- **Limiti:** non accorcia un passo grosso; l'anticipo sul movimento non ha dato vantaggi.
+- **Verdetto per ora (25/12/2026):** non si aggancia. Nelle misure esistenti nessuno scatto del gioco viene dal creare oggetti mentre si gioca; l'erba ha già il suo limite di 3 ms. Da riaprire se `popin_walk bench` sul PC mostra picchi con `process_ms` alto e nodi nuovi.
+- **Dove sta:** [prototypes/grafica-nuova/regista-fotogramma](../prototypes/grafica-nuova/regista-fotogramma/README.md).
+
+### Lontananza in cartolina
+- **Stato:** in prova (prototipo separato, non agganciato al gioco).
+- **Problema:** nelle vedute molto lavoro sta lontano e cambia poco.
+- **Come funziona:** il lontano si disegna di rado in una cache e si ricompone con la parallasse.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud: draw da circa 500 a 100 da fermi. Millisecondi sul PC non misurati.
+- **Limiti:** si rompe dall'alto; guadagno gonfiato dalla scena di prova.
+- **Dove sta:** [prototypes/grafica-nuova/lontananza-in-cartolina](../prototypes/grafica-nuova/lontananza-in-cartolina/README.md).
+
 ### Acqua viva
 - **Stato:** in prova (solo scena separata).
 - **Problema:** l'acqua del gioco ha tre onde da formula e cerchi disegnati: non reagisce davvero.
@@ -247,6 +291,16 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 - **Misurato:** cloud: le formule sono state confrontate con una simulazione esatta della luce (errore tipico 0,005-0,04 su 1). Istruzioni in più per punto, contate dal compilatore: ghiaccio 682, pelo 359, neve 245, rimbalzo sul suolo 172, stoffe quasi zero. Memoria: 4 byte per vertice, circa 2 MB per gli alberi. Millisecondi sul PC **non misurati**.
 - **Limiti:** chiome e prato più scuri di oggi in ombra piena; i raggi fra i ciuffi sono statistici; ogni modello va precalcolato. Sul viso e sui capelli di Wren non migliora: lì non si usa.
 - **Dove sta:** `prototypes/luce-nei-materiali/`, ricerche in `docs/ricerche/luce-nei-materiali/`.
+
+### Rilievo vero delle superfici
+- **Stato:** in prova. Suolo pronto in `src/`, ma nessuna terra lo accende; edifici e tronchi solo prototipi.
+- **Problema:** terra, selciati, tetti e tronchi sono piatti con una normal map: niente spessore, niente contorno.
+- **Come funziona:** un anello di triangoli fitti (1,6 cm ai piedi) segue Wren e si sposta con l'altezza delle texture del suolo; il dettaglio più fine lo trova una ricerca corta nel pixel; orizzonti precalcolati dicono dove il rilievo si fa ombra da solo. Pezzi nuovi: mesh scolpite dalla mappa di altezza.
+- **Come si usa:** `tools/relief/bake_ground_relief.py` cuoce orizzonti e altezze di una terra; poi `GroundRelief.apply(terreno, sole, strati)` dopo `paint_storybook`, `follow(posizione)` a ogni fotogramma, `lift_at(punto)` per piedi e oggetti. Vuole altezze vere nell'alfa del colore (1 = sporgente): la luminanza del dipinto non basta. Lastre e selciati senza rotazione anti-ripetizione, altrimenti le pietre si tagliano.
+- **Misurato:** cloud: selciato, strada e greto delle Pianure cambiano a colpo d'occhio ([prima e dopo](../production/qa/evidence/rilievo-suolo/prima-e-dopo.jpg)); 88 mila triangoli; 3,3 MB di memoria video per cinque strati; `lift_at` 0,06 ms e combacia con la forma disegnata. Millisecondi sul PC **non misurati**. La prima versione era stimata 3-5 ms in QHD; questa sceglie le texture prima di leggerle e non rifà i conti del terreno.
+- **Limiti:** nullo sui pendii; piedi, erba e fisica di Wren stanno ancora sul suolo liscio (fino a 10 cm nei solchi). Sui muri di pietra esistenti non rende: le pietre sono già pezzi piani.
+- **Scartati per strada:** mappe di coni (12-16% di letture in più), tessellazione di Terrain3D (arrotonda i sassi, più triangoli), ritaglio del contorno sui tronchi del gioco (scopre il guscio dell'inchiostro).
+- **Dove sta:** `src/rendering/ground_relief*`, `tools/relief/`, `prototypes/rilievo-vero/`; [ricerche](ricerche/rilievo-superfici/README.md).
 
 ## Strumenti per misurare e controllare
 
@@ -297,6 +351,12 @@ Richiesto da Valerio il 24/12/2026. Qui si registra **come funziona** ogni tecni
 
 ## Scartate
 
+### Pennellate ancorate in lontananza
+- **Perché si era provata:** erba, chiome e suolo lontani sono masse uniformi.
+- **Come funzionava:** un passaggio del Compositor aggiungeva a schermo masse di ciuffi ancorate alle superfici.
+- **Perché no:** Valerio (25/12/2026): non basta «pennellare qui e là», servono tecniche che aggiungano dettaglio e tridimensionalità. Niente filtri o decorazioni sopra l'immagine.
+- **Dove sta:** codice tolto; si ritrova nella storia della PR 723.
+
 ### Precisione di calcolo adattiva (VRS)
 - **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.
 - **Misurato:** PC: 0 ms. Cloud: salta solo l'11% dei colori, quasi tutti nel cielo e nel prato lontano (E-102).
@@ -309,3 +369,15 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 ## Idee non ancora provate
 
 Classifica con stime e fonti in [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md): impronte su neve e fango, fumo illuminato da sei lati, particelle che rimbalzano, ombre di contatto. Ricerche: [tech/ricerca-tecniche-godot-2026-12.md](tech/ricerca-tecniche-godot-2026-12.md), [tech/salto-grafico-godot-4.7.md](tech/salto-grafico-godot-4.7.md). Strumenti esterni provati e messi da parte: fine di [ERRORI.md](ERRORI.md).
+
+### Memoria della posa (animazione viva)
+- **Stato:** nel gioco, sull'hodag; le altre creature si tarano una alla volta. Il prototipo resta in `prototypes/anim_viva/`.
+- **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
+- **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello, quando Godot lo importa. Code, criniere e barbe sono catene: ogni osso ruota soltanto, appeso a quello prima, così tengono lunghezza e spessore, e si appoggiano a terra invece di affondare.
+- **Come si accende su una creatura:** `living_flesh = true` nel suo `.tres`, e `import_script/path="res://src/gameplay/creatures/living/living_import.gd"` nel `.glb.import` del modello con le ossa. Senza la seconda riga funziona lo stesso, ma il calcolo si fa al caricamento (circa mezzo secondo).
+- **Come si controlla:** `tools/film/memoria_posa.tscn` filma la creatura contro Wren con e senza (`memoria=si|no`).
+- **Attenzione:** uno strato steso sulla pelle (preavviso, macchia) va vestito con `creature.living.dress(materiale, variante)`, altrimenti resta fermo mentre la carne si muove.
+- **Misurato:** nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa); oltre 60 m dalla camera si spegne. Memoria video dell'hodag: +0,65 MB per specie (la mappa) e pochi KB per ogni creatura. Costo sulla scheda video non ancora misurato.
+- **Limiti:** vettori di movimento (TAA, FSR2) non aggiornati, da provare sul PC.
+- **Scartata:** la pennellata d'inchiostro sui colpi (Valerio, 25/12/2026): si leggeva come una macchia nera sul corpo. Vedi I-163.
+- **Dove sta:** `prototypes/anim_viva/README.md`.

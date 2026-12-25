@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_rock",
+ "tile_m": 4.0,
+ "depth_m": 0.16,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Scarpata tagliata a bande crema e ruggine, con ciottoli: argini, pareti dei pozzi naturali, trincee.",
+ "px": 2048,
+ "normal_match": 0.93,
+ "normal_steepness": 1.65
+}
