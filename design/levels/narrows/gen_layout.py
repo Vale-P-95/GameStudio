@@ -118,6 +118,7 @@ def decks(h):
         spot = lambda at_, y: [round(x0 + dx * at_, 2), round(y, 3), round(z0 + dz * at_, 2)]
         out.append([2.0, spot(-1.6, at(h, x0 - dx * 1.6, z0 - dz * 1.6)), spot(-0.1, y0 + 0.02)])
         out.append([2.0, spot(n - 0.9, y1 - 0.9 * (y1 - y0) / n + 0.02), spot(n, y1 + 0.02), spot(n + 0.5, y1 + 0.02), spot(n + 1.9, at(h, x1 + dx * 1.9, z1 + dz * 1.9))])
+    out.append([2.2, [104.9, 38.62, 11.6], [106.6, round(at(h, 106.6, 9.6), 3), 9.6]])  # dalla scala all'affumicatoio il sentiero gira: rampa anche di lato
     (x0, bz, by), (x1, _, _) = g.BRIDGE                                     # i due capi del ponte di corda
     for x, way in ((x0, 1), (x1, -1)):
         out.append([1.4, [x - 0.5 * way, by - 0.04, bz], [x + 0.2 * way, by + 0.02, bz], [x + 1.8 * way, round(at(h, x + 1.8 * way, bz), 2), bz]])
