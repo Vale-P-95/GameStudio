@@ -275,6 +275,8 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	# Off the sandbar the strait is ten metres deep: she swims it, she does not walk on its bed.
+	_build_swim_depth()
 
 
 func _build_level_content() -> void:
