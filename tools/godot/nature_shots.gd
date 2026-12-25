@@ -199,12 +199,17 @@ const FLORA_VIEWS := {
 	["coast_brim_pine", 2, Vector3(-4.5, 2.2, 5.0), Vector3(0, 2.4, 0), 62.0, "narrows_morning"],
 	"vales_fiorito":
 	["mountain_blossom_tree", 0, Vector3(1.5, 1.8, 5.0), Vector3(0, 1.9, 0), 62.0, "vale_morning"],
-	"vales_ciliegio":
-	["mountain_cherry_a", 0, Vector3(3.0, 1.7, 4.4), Vector3(0, 1.8, 0), 62.0, "vale_morning"],
 	"vales_gelso":
 	["mountain_mulberry", 1, Vector3(2.4, 1.7, 4.2), Vector3(0, 1.9, 0), 62.0, "vale_morning"],
 	"vales_frutteto":
-	["mountain_orchard_tree", 0, Vector3(2.0, 1.6, 3.6), Vector3(0, 1.3, 0), 62.0, "vale_morning"],
+	[
+		"mountain_orchard_tree",
+		0,
+		Vector3(-1.3, 1.6, -2.3),
+		Vector3(0, 1.3, 0),
+		62.0,
+		"vale_morning"
+	],
 	"vales_muro_albero":
 	[
 		"mountain_ruin_wall_tree",

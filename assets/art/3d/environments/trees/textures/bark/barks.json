@@ -183,13 +183,13 @@
    "ink_pixels": 3.0
   },
   "cherry_vales": {
-   "moss_amount": 0.12,
+   "weathering": [0.6, 0.95, 1.1], "moss_amount": 0.12,
    "moss_patches": 0.8,
    "moss_repeat": 2,
    "ink_pixels": 3.0
   },
   "ginkgo_vales": {
-   "moss_amount": 0.18,
+   "weathering": [0.85, 0.88, 0.95], "moss_amount": 0.18,
    "moss_patches": 0.8,
    "moss_repeat": 2,
    "ink_pixels": 3.0
