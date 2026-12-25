@@ -50,6 +50,74 @@
   "solid": false,
   "triangles": 184
  },
+ "ball_d42_palla": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.075,
+   -0.0
+  ],
+  "kind": "ball",
+  "shape": "cylinder",
+  "size": [
+   0.149,
+   0.154,
+   0.156
+  ],
+  "solid": false,
+  "triangles": 1048
+ },
+ "ball_g45_0": {
+  "action": "move",
+  "center": [
+   0.072,
+   0.062,
+   -0.0
+  ],
+  "kind": "ball",
+  "shape": "cylinder",
+  "size": [
+   0.279,
+   0.133,
+   0.135
+  ],
+  "solid": false,
+  "triangles": 900
+ },
+ "ball_g45_1": {
+  "action": "move",
+  "center": [
+   0.072,
+   0.062,
+   -0.0
+  ],
+  "kind": "ball",
+  "shape": "cylinder",
+  "size": [
+   0.279,
+   0.133,
+   0.135
+  ],
+  "solid": false,
+  "triangles": 900
+ },
+ "ball_g45_2": {
+  "action": "move",
+  "center": [
+   0.072,
+   0.062,
+   -0.0
+  ],
+  "kind": "ball",
+  "shape": "cylinder",
+  "size": [
+   0.279,
+   0.133,
+   0.135
+  ],
+  "solid": false,
+  "triangles": 900
+ },
  "basket_040": {
   "action": "move",
   "center": [
@@ -84,40 +152,6 @@
   "solid": true,
   "triangles": 3648
  },
- "basket_0e2": {
-  "action": "move",
-  "center": [
-   -0.0,
-   0.154,
-   0.002
-  ],
-  "kind": "basket",
-  "shape": "cylinder",
-  "size": [
-   0.425,
-   0.314,
-   0.433
-  ],
-  "solid": true,
-  "triangles": 2148
- },
- "basket_11a": {
-  "action": "move",
-  "center": [
-   -0.057,
-   0.561,
-   0.001
-  ],
-  "kind": "basket",
-  "shape": "cylinder",
-  "size": [
-   0.87,
-   1.129,
-   1.012
-  ],
-  "solid": true,
-  "triangles": 1048
- },
  "basket_1b6": {
   "action": "move",
   "center": [
@@ -135,23 +169,6 @@
   "solid": true,
   "triangles": 1728
  },
- "basket_1ca": {
-  "action": "move",
-  "center": [
-   0.004,
-   0.263,
-   0.002
-  ],
-  "kind": "basket",
-  "shape": "cylinder",
-  "size": [
-   0.693,
-   0.532,
-   0.698
-  ],
-  "solid": true,
-  "triangles": 3648
- },
  "basket_20a": {
   "action": "move",
   "center": [
@@ -165,6 +182,23 @@
    0.426,
    0.366,
    0.43
+  ],
+  "solid": true,
+  "triangles": 3648
+ },
+ "basket_218": {
+  "action": "move",
+  "center": [
+   0.002,
+   0.18,
+   0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.456,
+   0.367,
+   0.46
   ],
   "solid": true,
   "triangles": 3648
@@ -236,23 +270,6 @@
   ],
   "solid": true,
   "triangles": 924
- },
- "basket_52a": {
-  "action": "move",
-  "center": [
-   -0.002,
-   0.169,
-   -0.003
-  ],
-  "kind": "basket",
-  "shape": "cylinder",
-  "size": [
-   0.511,
-   0.345,
-   0.517
-  ],
-  "solid": true,
-  "triangles": 2148
  },
  "basket_5d1": {
   "action": "move",
@@ -339,19 +356,36 @@
   "solid": true,
   "triangles": 768
  },
- "basket_862": {
+ "basket_77b": {
   "action": "move",
   "center": [
-   -0.004,
-   0.177,
-   -0.0
+   -0.002,
+   0.216,
+   -0.002
   ],
   "kind": "basket",
   "shape": "cylinder",
   "size": [
-   0.469,
-   0.36,
-   0.474
+   0.489,
+   0.438,
+   0.49
+  ],
+  "solid": true,
+  "triangles": 768
+ },
+ "basket_7e4": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.193,
+   -0.008
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.426,
+   0.393,
+   0.441
   ],
   "solid": true,
   "triangles": 768
@@ -526,6 +560,40 @@
   "solid": true,
   "triangles": 1728
  },
+ "basket_b41_ears": {
+  "action": "move",
+  "center": [
+   0.005,
+   0.191,
+   0.003
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.442,
+   0.389,
+   0.441
+  ],
+  "solid": true,
+  "triangles": 3648
+ },
+ "basket_d42_gerla": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.331,
+   -0.027
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.44,
+   0.662,
+   0.49
+  ],
+  "solid": true,
+  "triangles": 3894
+ },
  "basket_db3": {
   "action": "move",
   "center": [
@@ -628,6 +696,40 @@
   "solid": true,
   "triangles": 3648
  },
+ "basket_g45_picker": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.198,
+   -0.0
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.434,
+   0.387,
+   0.441
+  ],
+  "solid": true,
+  "triangles": 1740
+ },
+ "basket_h46_tide": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.081,
+   -0.001
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.53,
+   0.161,
+   0.531
+  ],
+  "solid": true,
+  "triangles": 3054
+ },
  "basket_small": {
   "action": "move",
   "center": [
@@ -644,6 +746,91 @@
   ],
   "solid": true,
   "triangles": 384
+ },
+ "bell_b41": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.105,
+   -0.0
+  ],
+  "kind": "bell",
+  "shape": "cylinder",
+  "size": [
+   0.1,
+   0.234,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 656
+ },
+ "bell_e43_parola": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.091,
+   -0.0
+  ],
+  "kind": "bell",
+  "shape": "cylinder",
+  "size": [
+   0.112,
+   0.183,
+   0.111
+  ],
+  "solid": false,
+  "triangles": 484
+ },
+ "bell_e43_viandante": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.117,
+   -0.0
+  ],
+  "kind": "bell",
+  "shape": "cylinder",
+  "size": [
+   0.148,
+   0.238,
+   0.148
+  ],
+  "solid": false,
+  "triangles": 810
+ },
+ "bell_f44_tramoggia": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.078,
+   -0.0
+  ],
+  "kind": "bell",
+  "shape": "cylinder",
+  "size": [
+   0.112,
+   0.191,
+   0.111
+  ],
+  "solid": false,
+  "triangles": 1846
+ },
+ "bell_k48_avviso": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.097,
+   -0.0
+  ],
+  "kind": "bell",
+  "shape": "cylinder",
+  "size": [
+   0.142,
+   0.199,
+   0.14
+  ],
+  "solid": false,
+  "triangles": 1074
  },
  "book_0": {
   "action": "examine",
@@ -713,6 +900,108 @@
   "solid": false,
   "triangles": 176
  },
+ "book_c37_samples": {
+  "action": "examine",
+  "center": [
+   -0.031,
+   0.017,
+   -0.014
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.317,
+   0.038,
+   0.31
+  ],
+  "solid": false,
+  "triangles": 450
+ },
+ "book_e43_0": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.026,
+   0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.254,
+   0.054,
+   0.195
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "book_e43_1": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.02,
+   -0.001
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.227,
+   0.044,
+   0.164
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "book_e43_registro": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.02,
+   0.021
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.372,
+   0.041,
+   0.292
+  ],
+  "solid": false,
+  "triangles": 348
+ },
+ "book_j47_attesa": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.021,
+   0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.404,
+   0.047,
+   0.275
+  ],
+  "solid": false,
+  "triangles": 288
+ },
+ "book_j47_erbario": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.024,
+   0.019
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.403,
+   0.053,
+   0.315
+  ],
+  "solid": false,
+  "triangles": 490
+ },
  "boots_0": {
   "action": "move",
   "center": [
@@ -743,6 +1032,210 @@
    0.45,
    0.301,
    0.24
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_a40_zoccoli0": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.057,
+   0.008
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.217,
+   0.114,
+   0.292
+  ],
+  "solid": false,
+  "triangles": 1544
+ },
+ "boots_a40_zoccoli1": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.052,
+   0.007
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.2,
+   0.105,
+   0.268
+  ],
+  "solid": false,
+  "triangles": 1544
+ },
+ "boots_a40_zoccoli2": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.035,
+   0.005
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.135,
+   0.071,
+   0.181
+  ],
+  "solid": false,
+  "triangles": 1544
+ },
+ "boots_b41": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.15,
+   0.044
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.301,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_d42_0": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.306,
+   0.302,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_d42_1": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.302,
+   0.305
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_d42_2": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.149,
+   0.044
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.303,
+   0.302,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_g45_guest": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.304,
+   0.301,
+   0.305
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_h46_fur": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.307,
+   0.302,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_j47_campi": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.302,
+   0.305
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_j47_lucidare": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.302,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_k48_scarponi": {
+  "action": "move",
+  "center": [
+   0.002,
+   0.15,
+   0.044
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.303,
+   0.3,
+   0.303
   ],
   "solid": false,
   "triangles": 688
@@ -849,6 +1342,112 @@
   "solid": false,
   "triangles": 1408
  },
+ "bowl_a40_sale": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.028,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.17,
+   0.057,
+   0.17
+  ],
+  "solid": false,
+  "triangles": 1408
+ },
+ "bowl_f44_te0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.035,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.111,
+   0.07,
+   0.11
+  ],
+  "solid": false,
+  "triangles": 802
+ },
+ "bowl_f44_te1": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.035,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.111,
+   0.07,
+   0.11
+  ],
+  "solid": false,
+  "triangles": 802
+ },
+ "bowl_g45_water": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.032,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.19,
+   0.064,
+   0.19
+  ],
+  "solid": false,
+  "triangles": 1408
+ },
+ "broth_d42_zuppa": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.032,
+   -0.0
+  ],
+  "item_id": "warming_broth",
+  "kind": "broth",
+  "shape": "cylinder",
+  "size": [
+   0.19,
+   0.064,
+   0.19
+  ],
+  "solid": false,
+  "triangles": 1552
+ },
+ "broth_h46_flask": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.01,
+   0.111,
+   -0.0
+  ],
+  "item_id": "warming_broth",
+  "kind": "broth",
+  "shape": "cylinder",
+  "size": [
+   0.176,
+   0.224,
+   0.155
+  ],
+  "solid": false,
+  "triangles": 2436
+ },
  "bucket_0fb": {
   "action": "move",
   "center": [
@@ -866,19 +1465,19 @@
   "solid": true,
   "triangles": 278
  },
- "bucket_117": {
+ "bucket_126": {
   "action": "move",
   "center": [
    0.0,
-   0.248,
+   0.217,
    -0.0
   ],
   "kind": "bucket",
   "shape": "cylinder",
   "size": [
-   0.413,
-   0.497,
-   0.394
+   0.353,
+   0.434,
+   0.338
   ],
   "solid": true,
   "triangles": 278
@@ -951,23 +1550,6 @@
   "solid": true,
   "triangles": 2344
  },
- "bucket_36f": {
-  "action": "move",
-  "center": [
-   0.0,
-   0.258,
-   -0.0
-  ],
-  "kind": "bucket",
-  "shape": "cylinder",
-  "size": [
-   0.413,
-   0.517,
-   0.394
-  ],
-  "solid": true,
-  "triangles": 278
- },
  "bucket_3ec": {
   "action": "move",
   "center": [
@@ -1015,6 +1597,40 @@
    0.333,
    0.387,
    0.319
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_6c0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.207,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.353,
+   0.414,
+   0.338
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_6cf": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.195,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.313,
+   0.389,
+   0.3
   ],
   "solid": true,
   "triangles": 278
@@ -1138,6 +1754,40 @@
   "solid": true,
   "triangles": 278
  },
+ "bucket_b41": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.185,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.313,
+   0.369,
+   0.3
+  ],
+  "solid": true,
+  "triangles": 264
+ },
+ "bucket_d16": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.195,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.313,
+   0.389,
+   0.3
+  ],
+  "solid": true,
+  "triangles": 278
+ },
  "bucket_d3e": {
   "action": "move",
   "center": [
@@ -1185,6 +1835,23 @@
    0.333,
    0.407,
    0.319
+  ],
+  "solid": true,
+  "triangles": 278
+ },
+ "bucket_h46_melt": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.181,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.293,
+   0.362,
+   0.282
   ],
   "solid": true,
   "triangles": 278
@@ -1261,6 +1928,314 @@
   "solid": false,
   "triangles": 996
  },
+ "candle_e43_scorta": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.014,
+   0.1,
+   -0.0
+  ],
+  "item_id": "beeswax",
+  "kind": "candle",
+  "shape": "cylinder",
+  "size": [
+   0.159,
+   0.207,
+   0.13
+  ],
+  "solid": false,
+  "triangles": 996
+ },
+ "chart_a40_taglia": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.008,
+   -0.001
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.294,
+   0.021,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 368
+ },
+ "chart_b41_tally": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.2,
+   0.015
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.484,
+   0.405,
+   0.066
+  ],
+  "solid": false,
+  "triangles": 4288
+ },
+ "chart_d42_betulla": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.021,
+   -0.0
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.342,
+   0.034,
+   0.24
+  ],
+  "solid": false,
+  "triangles": 1024
+ },
+ "chart_d42_tondo": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.015,
+   -0.022
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.284,
+   0.029,
+   0.328
+  ],
+  "solid": false,
+  "triangles": 2642
+ },
+ "chart_e43_acqua": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.018,
+   -0.0
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.344,
+   0.036,
+   0.344
+  ],
+  "solid": false,
+  "triangles": 1376
+ },
+ "chart_e43_cielo": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.014,
+   -0.0
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.56,
+   0.025,
+   0.4
+  ],
+  "solid": false,
+  "triangles": 1241
+ },
+ "chart_e43_passaggi": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.3,
+   0.016
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.834,
+   0.625,
+   0.061
+  ],
+  "solid": false,
+  "triangles": 4700
+ },
+ "chart_f44_strade": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.27,
+   0.002
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.68,
+   0.565,
+   0.042
+  ],
+  "solid": false,
+  "triangles": 3022
+ },
+ "chart_g45_draft": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.205,
+   0.006
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.453,
+   0.465,
+   0.026
+  ],
+  "solid": false,
+  "triangles": 556
+ },
+ "chart_g45_liquors": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.029,
+   0.002
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.605,
+   0.062,
+   0.116
+  ],
+  "solid": false,
+  "triangles": 1040
+ },
+ "chart_h46_coves": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.013,
+   -0.001
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.493,
+   0.031,
+   0.356
+  ],
+  "solid": false,
+  "triangles": 6028
+ },
+ "chart_h46_tide": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.028,
+   -0.0
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.401,
+   0.052,
+   0.15
+  ],
+  "solid": false,
+  "triangles": 1510
+ },
+ "chart_j47_prova": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.091,
+   -0.01
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.13,
+   0.179,
+   0.041
+  ],
+  "solid": false,
+  "triangles": 120
+ },
+ "chart_k48_disegno": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.018,
+   -0.0
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.36,
+   0.03,
+   0.28
+  ],
+  "solid": false,
+  "triangles": 496
+ },
+ "chart_k48_innesti": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.038,
+   0.01
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.304,
+   0.463,
+   0.042
+  ],
+  "solid": false,
+  "triangles": 1230
+ },
+ "chart_k48_nuvole": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.31,
+   0.027
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.865,
+   0.62,
+   0.056
+  ],
+  "solid": false,
+  "triangles": 403
+ },
+ "chart_k48_turni": {
+  "action": "examine",
+  "center": [
+   0.02,
+   0.012,
+   0.001
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.444,
+   0.027,
+   0.174
+  ],
+  "solid": false,
+  "triangles": 2132
+ },
  "chisel_0": {
   "action": "move",
   "center": [
@@ -1277,6 +2252,25 @@
   ],
   "solid": false,
   "triangles": 116
+ },
+ "claylump_j47_pane": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.002,
+   0.054,
+   0.0
+  ],
+  "item_id": "clay",
+  "kind": "claylump",
+  "shape": "cylinder",
+  "size": [
+   0.171,
+   0.113,
+   0.151
+  ],
+  "solid": false,
+  "triangles": 402
  },
  "coil_0": {
   "action": "move",
@@ -1308,6 +2302,74 @@
    0.345,
    0.062,
    0.372
+  ],
+  "solid": false,
+  "triangles": 772
+ },
+ "coil_b41": {
+  "action": "move",
+  "center": [
+   0.044,
+   0.031,
+   -0.056
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.421,
+   0.061,
+   0.446
+  ],
+  "solid": false,
+  "triangles": 772
+ },
+ "coil_c37_hoist": {
+  "action": "move",
+  "center": [
+   0.046,
+   0.031,
+   -0.059
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.345,
+   0.062,
+   0.372
+  ],
+  "solid": false,
+  "triangles": 772
+ },
+ "coil_h46_sled": {
+  "action": "move",
+  "center": [
+   0.045,
+   0.031,
+   -0.058
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.364,
+   0.062,
+   0.39
+  ],
+  "solid": false,
+  "triangles": 772
+ },
+ "coil_k48_corda": {
+  "action": "move",
+  "center": [
+   0.044,
+   0.031,
+   -0.057
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.402,
+   0.062,
+   0.428
   ],
   "solid": false,
   "triangles": 772
@@ -1349,6 +2411,213 @@
   ],
   "solid": false,
   "triangles": 240
+ },
+ "coins_g45_bowl": {
+  "action": "take",
+  "amount": 5,
+  "center": [
+   0.0,
+   0.027,
+   -0.0
+  ],
+  "item_id": "coin",
+  "kind": "coins",
+  "shape": "cylinder",
+  "size": [
+   0.14,
+   0.054,
+   0.14
+  ],
+  "solid": false,
+  "triangles": 1648
+ },
+ "coins_j47_vasi": {
+  "action": "take",
+  "amount": 5,
+  "center": [
+   0.026,
+   0.007,
+   -0.017
+  ],
+  "item_id": "coin",
+  "kind": "coins",
+  "shape": "cylinder",
+  "size": [
+   0.085,
+   0.013,
+   0.086
+  ],
+  "solid": false,
+  "triangles": 240
+ },
+ "cushion_e43_archivio": {
+  "action": "move",
+  "center": [
+   -0.006,
+   0.054,
+   -0.003
+  ],
+  "kind": "cushion",
+  "shape": "box",
+  "size": [
+   0.361,
+   0.114,
+   0.354
+  ],
+  "solid": false,
+  "triangles": 320
+ },
+ "dried_d42_merenda": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.007,
+   0.063,
+   -0.004
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.17,
+   0.137,
+   0.175
+  ],
+  "solid": false,
+  "triangles": 602
+ },
+ "dried_e43_mele": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.003,
+   0.02,
+   0.002
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.19,
+   0.049,
+   0.184
+  ],
+  "solid": false,
+  "triangles": 1320
+ },
+ "dried_g45_kaki_plate": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.025,
+   -0.0
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.21,
+   0.05,
+   0.21
+  ],
+  "solid": false,
+  "triangles": 588
+ },
+ "dried_g45_kaki_string": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.015,
+   0.023,
+   -0.002
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.354,
+   0.048,
+   0.083
+  ],
+  "solid": false,
+  "triangles": 626
+ },
+ "dried_h46_cod": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.001,
+   0.031,
+   0.011
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.222,
+   0.082,
+   0.368
+  ],
+  "solid": false,
+  "triangles": 1620
+ },
+ "dried_k48_mele": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.08,
+   -0.0
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.161,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 2188
+ },
+ "dried_k48_scorze": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.034,
+   -0.0
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.19,
+   0.068,
+   0.19
+  ],
+  "solid": false,
+  "triangles": 1882
+ },
+ "feather_k48_airone": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.007,
+   0.01,
+   -0.006
+  ],
+  "item_id": "heron_feather",
+  "kind": "feather",
+  "shape": "cylinder",
+  "size": [
+   0.335,
+   0.015,
+   0.052
+  ],
+  "solid": false,
+  "triangles": 130
  },
  "folded_0": {
   "action": "move",
@@ -1401,6 +2670,91 @@
   "solid": false,
   "triangles": 1440
  },
+ "folded_c37_felts": {
+  "action": "move",
+  "center": [
+   0.002,
+   0.049,
+   -0.0
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.355,
+   0.091,
+   0.264
+  ],
+  "solid": false,
+  "triangles": 220
+ },
+ "folded_d42_coperta": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.042,
+   0.001
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.302,
+   0.084,
+   0.239
+  ],
+  "solid": false,
+  "triangles": 1440
+ },
+ "folded_g45_cloth": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.027,
+   -0.002
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.231,
+   0.053,
+   0.184
+  ],
+  "solid": false,
+  "triangles": 960
+ },
+ "folded_h46_wool": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.047,
+   0.004
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.35,
+   0.094,
+   0.282
+  ],
+  "solid": false,
+  "triangles": 1440
+ },
+ "folded_j47_vestaglia": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.027,
+   0.001
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.312,
+   0.054,
+   0.258
+  ],
+  "solid": false,
+  "triangles": 960
+ },
  "grapes_2": {
   "action": "move",
   "center": [
@@ -1417,6 +2771,74 @@
   ],
   "solid": false,
   "triangles": 1456
+ },
+ "hat_b41": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.06,
+   0.001
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.426,
+   0.111,
+   0.423
+  ],
+  "solid": false,
+  "triangles": 972
+ },
+ "hat_d42_berretto": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.096,
+   0.001
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.23,
+   0.197,
+   0.229
+  ],
+  "solid": false,
+  "triangles": 784
+ },
+ "hat_j47_paglia": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.06,
+   0.001
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.382,
+   0.099,
+   0.379
+  ],
+  "solid": false,
+  "triangles": 380
+ },
+ "hat_k48_paglia": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.067,
+   -0.0
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.41,
+   0.126,
+   0.406
+  ],
+  "solid": false,
+  "triangles": 330
  },
  "herbs_0": {
   "action": "take",
@@ -1474,6 +2896,214 @@
   ],
   "solid": false,
   "triangles": 490
+ },
+ "herbs_f44_te": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.039,
+   0.028,
+   0.0
+  ],
+  "item_id": "herbs",
+  "kind": "herbs",
+  "shape": "box",
+  "size": [
+   0.234,
+   0.072,
+   0.123
+  ],
+  "solid": false,
+  "triangles": 1176
+ },
+ "honeypot_e43_sala": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.073,
+   0.0
+  ],
+  "item_id": "honey",
+  "kind": "honeypot",
+  "shape": "cylinder",
+  "size": [
+   0.11,
+   0.149,
+   0.109
+  ],
+  "solid": false,
+  "triangles": 1336
+ },
+ "instrument_b41_vane": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.121,
+   -0.01
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.189,
+   0.249,
+   0.19
+  ],
+  "solid": false,
+  "triangles": 1274
+ },
+ "instrument_c37_mould": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.016,
+   0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.404,
+   0.037,
+   0.29
+  ],
+  "solid": false,
+  "triangles": 1088
+ },
+ "instrument_d42_flauto": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.02,
+   -0.002
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.345,
+   0.051,
+   0.057
+  ],
+  "solid": false,
+  "triangles": 1700
+ },
+ "instrument_e43_quadrante": {
+  "action": "examine",
+  "center": [
+   0.099,
+   0.017,
+   -0.101
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.201,
+   0.034,
+   0.204
+  ],
+  "solid": false,
+  "triangles": 652
+ },
+ "instrument_f44_flauto": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.014,
+   -0.05
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.44,
+   0.03,
+   0.13
+  ],
+  "solid": false,
+  "triangles": 1058
+ },
+ "instrument_g45_flute": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.014,
+   0.053
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.602,
+   0.034,
+   0.14
+  ],
+  "solid": false,
+  "triangles": 1412
+ },
+ "instrument_g45_moon_lute": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.456,
+   -0.025
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.41,
+   0.928,
+   0.21
+  ],
+  "solid": false,
+  "triangles": 5004
+ },
+ "instrument_h46_cups": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.114,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.258,
+   0.228,
+   0.258
+  ],
+  "solid": false,
+  "triangles": 1060
+ },
+ "instrument_j47_ocarina": {
+  "action": "examine",
+  "center": [
+   0.012,
+   0.035,
+   -0.037
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.176,
+   0.07,
+   0.151
+  ],
+  "solid": false,
+  "triangles": 796
+ },
+ "instrument_k48_zucca": {
+  "action": "examine",
+  "center": [
+   0.036,
+   0.055,
+   -0.001
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.51,
+   0.113,
+   0.184
+  ],
+  "solid": false,
+  "triangles": 476
  },
  "jar_0": {
   "action": "move",
@@ -1542,6 +3172,40 @@
   ],
   "solid": false,
   "triangles": 2448
+ },
+ "jar_h46_pot0": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.067,
+   -0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.11,
+   0.135,
+   0.11
+  ],
+  "solid": false,
+  "triangles": 240
+ },
+ "jar_h46_pot1": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.056,
+   -0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.092,
+   0.113,
+   0.092
+  ],
+  "solid": false,
+  "triangles": 240
  },
  "jug_194": {
   "action": "move",
@@ -1628,6 +3292,23 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_4e3": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.126,
+   -0.001
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.244,
+   0.255,
+   0.173
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
  "jug_53f": {
   "action": "move",
   "center": [
@@ -1675,6 +3356,23 @@
    0.205,
    0.214,
    0.144
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
+ "jug_718": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.126,
+   -0.001
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.244,
+   0.255,
+   0.173
   ],
   "solid": false,
   "triangles": 3380
@@ -1747,19 +3445,19 @@
   "solid": false,
   "triangles": 3380
  },
- "jug_ae5": {
+ "jug_a40_acqua": {
   "action": "move",
   "center": [
-   0.016,
-   0.106,
-   -0.0
+   0.019,
+   0.126,
+   -0.001
   ],
   "kind": "jug",
   "shape": "cylinder",
   "size": [
-   0.205,
-   0.214,
-   0.144
+   0.244,
+   0.255,
+   0.173
   ],
   "solid": false,
   "triangles": 3380
@@ -1883,6 +3581,40 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_f44_teiera": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.102,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.218,
+   0.208,
+   0.171
+  ],
+  "solid": false,
+  "triangles": 1960
+ },
+ "jug_f90": {
+  "action": "move",
+  "center": [
+   0.016,
+   0.106,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.205,
+   0.214,
+   0.144
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
  "jug_fdf": {
   "action": "move",
   "center": [
@@ -1917,6 +3649,516 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_j47_ocra": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.126,
+   -0.001
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.244,
+   0.255,
+   0.173
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
+ "keepsake_a40_madre": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.14,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.371,
+   0.283,
+   0.366
+  ],
+  "solid": false,
+  "triangles": 3560
+ },
+ "keepsake_a40_nozze": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.186,
+   0.045
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.34,
+   0.376,
+   0.081
+  ],
+  "solid": false,
+  "triangles": 5238
+ },
+ "keepsake_a40_sveglia": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.08,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.201,
+   0.161,
+   0.2
+  ],
+  "solid": false,
+  "triangles": 1468
+ },
+ "keepsake_a40_timbro": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.064,
+   0.053
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.095,
+   0.125,
+   0.14
+  ],
+  "solid": false,
+  "triangles": 1772
+ },
+ "keepsake_b41_chest": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.11,
+   0.005
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.372,
+   0.231,
+   0.254
+  ],
+  "solid": false,
+  "triangles": 1432
+ },
+ "keepsake_b41_cogs": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.082,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.465,
+   0.168,
+   0.09
+  ],
+  "solid": false,
+  "triangles": 164
+ },
+ "keepsake_c37_agate": {
+  "action": "examine",
+  "center": [
+   0.008,
+   0.02,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.197,
+   0.042,
+   0.042
+  ],
+  "solid": false,
+  "triangles": 400
+ },
+ "keepsake_d42_cucchiaio": {
+  "action": "examine",
+  "center": [
+   0.018,
+   0.051,
+   -0.063
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.298,
+   0.096,
+   0.179
+  ],
+  "solid": false,
+  "triangles": 708
+ },
+ "keepsake_d42_felce": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.127,
+   0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.148,
+   0.259,
+   0.135
+  ],
+  "solid": false,
+  "triangles": 1888
+ },
+ "keepsake_d42_ferro": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.035,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.075,
+   0.192
+  ],
+  "solid": false,
+  "triangles": 828
+ },
+ "keepsake_e43_annata": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.143,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.053,
+   0.274,
+   0.053
+  ],
+  "solid": false,
+  "triangles": 228
+ },
+ "keepsake_e43_peso": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.041,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.058,
+   0.081,
+   0.058
+  ],
+  "solid": false,
+  "triangles": 448
+ },
+ "keepsake_f44_sandali": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.116,
+   0.011
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.141,
+   0.225,
+   0.092
+  ],
+  "solid": false,
+  "triangles": 3408
+ },
+ "keepsake_f44_sassi": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.025,
+   0.001
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.308,
+   0.054,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 2840
+ },
+ "keepsake_f44_taglia": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.188,
+   -0.001
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.051,
+   0.375,
+   0.037
+  ],
+  "solid": false,
+  "triangles": 626
+ },
+ "keepsake_g45_mould": {
+  "action": "examine",
+  "center": [
+   -0.068,
+   0.029,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.346,
+   0.058,
+   0.209
+  ],
+  "solid": false,
+  "triangles": 1120
+ },
+ "keepsake_g45_ribbon": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.26,
+   0.014
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.245,
+   0.553,
+   0.037
+  ],
+  "solid": false,
+  "triangles": 416
+ },
+ "keepsake_g45_years": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.307,
+   0.034
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.364,
+   0.64,
+   0.073
+  ],
+  "solid": false,
+  "triangles": 4698
+ },
+ "keepsake_h46_box": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.055,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.207,
+   0.116,
+   0.144
+  ],
+  "solid": false,
+  "triangles": 1230
+ },
+ "keepsake_h46_draughts": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.019,
+   0.026
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.352,
+   0.04,
+   0.4
+  ],
+  "solid": false,
+  "triangles": 2876
+ },
+ "keepsake_h46_poppy": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.06,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.201,
+   0.122,
+   0.147
+  ],
+  "solid": false,
+  "triangles": 1376
+ },
+ "keepsake_h46_tags": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.018,
+   0.038
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.338,
+   0.029,
+   0.215
+  ],
+  "solid": false,
+  "triangles": 2080
+ },
+ "keepsake_j47_mani": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.147,
+   -0.024
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.405,
+   0.301,
+   0.076
+  ],
+  "solid": false,
+  "triangles": 164
+ },
+ "keepsake_j47_semi": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.028,
+   0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.316,
+   0.062,
+   0.237
+  ],
+  "solid": false,
+  "triangles": 2134
+ },
+ "keepsake_j47_turni": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.169,
+   0.06
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.15,
+   0.341,
+   0.125
+  ],
+  "solid": false,
+  "triangles": 2012
+ },
+ "keepsake_k48_boccia": {
+  "action": "examine",
+  "center": [
+   0.019,
+   0.101,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.174,
+   0.208,
+   0.12
+  ],
+  "solid": false,
+  "triangles": 928
+ },
+ "keepsake_k48_chiave": {
+  "action": "examine",
+  "center": [
+   -0.003,
+   0.021,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.19,
+   0.043,
+   0.135
+  ],
+  "solid": false,
+  "triangles": 388
+ },
+ "keepsake_k48_seme": {
+  "action": "examine",
+  "center": [
+   0.025,
+   0.13,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.163,
+   0.26,
+   0.114
+  ],
+  "solid": false,
+  "triangles": 2170
+ },
+ "keepsake_k48_treccia": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.219,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.232,
+   0.433,
+   0.052
+  ],
+  "solid": false,
+  "triangles": 1568
+ },
  "key_0": {
   "action": "examine",
   "center": [
@@ -1934,6 +4176,23 @@
   "solid": false,
   "triangles": 400
  },
+ "key_e43_grata": {
+  "action": "examine",
+  "center": [
+   -0.048,
+   0.01,
+   -0.005
+  ],
+  "kind": "key",
+  "shape": "box",
+  "size": [
+   0.314,
+   0.04,
+   0.094
+  ],
+  "solid": false,
+  "triangles": 1220
+ },
  "knife_table": {
   "action": "move",
   "center": [
@@ -1950,6 +4209,110 @@
   ],
   "solid": false,
   "triangles": 100
+ },
+ "lantern_h46_store": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.2,
+   -0.0
+  ],
+  "kind": "lantern",
+  "shape": "cylinder",
+  "size": [
+   0.17,
+   0.4,
+   0.166
+  ],
+  "solid": false,
+  "triangles": 2916
+ },
+ "lantern_k48_guardia": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.2,
+   -0.0
+  ],
+  "kind": "lantern",
+  "shape": "cylinder",
+  "size": [
+   0.2,
+   0.4,
+   0.173
+  ],
+  "solid": false,
+  "triangles": 354
+ },
+ "linen_a40_tela": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.04,
+   -0.0
+  ],
+  "item_id": "linen",
+  "kind": "linen",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.085,
+   0.085
+  ],
+  "solid": false,
+  "triangles": 320
+ },
+ "loaf_a40_filone": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.051,
+   -0.0
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.377,
+   0.102,
+   0.137
+  ],
+  "solid": false,
+  "triangles": 356
+ },
+ "loaf_a40_sfornato": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.065,
+   -0.003
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.267,
+   0.131,
+   0.274
+  ],
+  "solid": false,
+  "triangles": 448
+ },
+ "loaf_b41": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.06,
+   -0.001
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.259,
+   0.12,
+   0.145
+  ],
+  "solid": false,
+  "triangles": 1200
  },
  "loaf_board0": {
   "action": "move",
@@ -2002,6 +4365,74 @@
   "solid": false,
   "triangles": 76
  },
+ "mallet_c37_beech": {
+  "action": "move",
+  "center": [
+   0.005,
+   0.035,
+   0.0
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.311,
+   0.075,
+   0.135
+  ],
+  "solid": false,
+  "triangles": 76
+ },
+ "mallet_f44_gong": {
+  "action": "move",
+  "center": [
+   0.088,
+   0.02,
+   -0.0
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.654,
+   0.192,
+   0.189
+  ],
+  "solid": false,
+  "triangles": 2550
+ },
+ "mallet_f44_picca": {
+  "action": "move",
+  "center": [
+   -0.007,
+   0.035,
+   -0.001
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.327,
+   0.07,
+   0.263
+  ],
+  "solid": false,
+  "triangles": 468
+ },
+ "mallet_k48_banco": {
+  "action": "move",
+  "center": [
+   0.004,
+   0.038,
+   0.0
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.309,
+   0.074,
+   0.135
+  ],
+  "solid": false,
+  "triangles": 76
+ },
  "mortar_0": {
   "action": "move",
   "center": [
@@ -2018,6 +4449,182 @@
   ],
   "solid": false,
   "triangles": 716
+ },
+ "papers_c37_ream": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.0,
+   0.028,
+   0.001
+  ],
+  "item_id": "paper",
+  "kind": "papers",
+  "shape": "cylinder",
+  "size": [
+   0.278,
+   0.07,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "papers_c37_smooth": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.0,
+   0.027,
+   0.0
+  ],
+  "item_id": "paper",
+  "kind": "papers",
+  "shape": "cylinder",
+  "size": [
+   0.277,
+   0.069,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "papers_g45_mulberry": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.017,
+   0.126,
+   -0.012
+  ],
+  "item_id": "paper",
+  "kind": "papers",
+  "shape": "cylinder",
+  "size": [
+   0.088,
+   0.252,
+   0.086
+  ],
+  "solid": false,
+  "triangles": 696
+ },
+ "picture_a40_spighe": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.24,
+   0.027
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.916,
+   0.485,
+   0.057
+  ],
+  "solid": false,
+  "triangles": 9688
+ },
+ "picture_c37_pressed": {
+  "action": "examine",
+  "center": [
+   0.003,
+   0.016,
+   -0.001
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.251,
+   0.033,
+   0.188
+  ],
+  "solid": false,
+  "triangles": 518
+ },
+ "picture_g45_first_leaf": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.254,
+   0.014
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.396,
+   0.548,
+   0.036
+  ],
+  "solid": false,
+  "triangles": 958
+ },
+ "picture_g45_seeds": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.271,
+   0.017
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.714,
+   0.584,
+   0.048
+  ],
+  "solid": false,
+  "triangles": 8471
+ },
+ "picture_g45_valley": {
+  "action": "examine",
+  "center": [
+   0.033,
+   0.009,
+   -0.0
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.522,
+   0.027,
+   0.335
+  ],
+  "solid": false,
+  "triangles": 863
+ },
+ "picture_h46_flakes": {
+  "action": "examine",
+  "center": [
+   0.023,
+   0.017,
+   0.01
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.306,
+   0.03,
+   0.223
+  ],
+  "solid": false,
+  "triangles": 1856
+ },
+ "picture_j47_quadrifoglio": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.128,
+   0.013
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.22,
+   0.26,
+   0.074
+  ],
+  "solid": false,
+  "triangles": 252
  },
  "plate_bones_208": {
   "action": "move",
@@ -2171,23 +4778,6 @@
   ],
   "solid": false,
   "triangles": 1263
- },
- "plate_empty_0bb": {
-  "action": "move",
-  "center": [
-   0.0,
-   0.013,
-   -0.0
-  ],
-  "kind": "plate",
-  "shape": "cylinder",
-  "size": [
-   0.22,
-   0.025,
-   0.22
-  ],
-  "solid": false,
-  "triangles": 864
  },
  "plate_empty_1f5": {
   "action": "move",
@@ -2363,6 +4953,25 @@
   "solid": false,
   "triangles": 264
  },
+ "quill_e43_penna": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.003,
+   0.11,
+   0.003
+  ],
+  "item_id": "common_ink",
+  "kind": "quill",
+  "shape": "cylinder",
+  "size": [
+   0.074,
+   0.22,
+   0.073
+  ],
+  "solid": false,
+  "triangles": 264
+ },
  "rag_0": {
   "action": "move",
   "center": [
@@ -2396,6 +5005,301 @@
   ],
   "solid": false,
   "triangles": 480
+ },
+ "rag_a40_telo": {
+  "action": "move",
+  "center": [
+   0.004,
+   0.033,
+   0.002
+  ],
+  "kind": "rag",
+  "shape": "box",
+  "size": [
+   0.173,
+   0.066,
+   0.258
+  ],
+  "solid": false,
+  "triangles": 960
+ },
+ "remedy_j47_unguento": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.001,
+   0.037,
+   0.001
+  ],
+  "item_id": "herbal_remedy",
+  "kind": "remedy",
+  "shape": "cylinder",
+  "size": [
+   0.1,
+   0.075,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 724
+ },
+ "resin_d42_grani": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.047,
+   -0.0
+  ],
+  "item_id": "cedar_resin",
+  "kind": "resin",
+  "shape": "cylinder",
+  "size": [
+   0.126,
+   0.095,
+   0.123
+  ],
+  "solid": false,
+  "triangles": 570
+ },
+ "resin_k48_pece": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.001,
+   0.017,
+   -0.001
+  ],
+  "item_id": "cedar_resin",
+  "kind": "resin",
+  "shape": "cylinder",
+  "size": [
+   0.103,
+   0.037,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 188
+ },
+ "sack_b41": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.242,
+   -0.002
+  ],
+  "kind": "sack",
+  "shape": "cylinder",
+  "size": [
+   0.414,
+   0.501,
+   0.414
+  ],
+  "solid": true,
+  "triangles": 1076
+ },
+ "sack_k48_vuoti": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.072,
+   -0.003
+  ],
+  "kind": "sack",
+  "shape": "cylinder",
+  "size": [
+   0.477,
+   0.148,
+   0.382
+  ],
+  "solid": true,
+  "triangles": 480
+ },
+ "scoop_a40_grano": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.074,
+   -0.096
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.18,
+   0.128,
+   0.533
+  ],
+  "solid": false,
+  "triangles": 632
+ },
+ "scoop_a40_mola": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.074,
+   -0.096
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.18,
+   0.128,
+   0.533
+  ],
+  "solid": false,
+  "triangles": 464
+ },
+ "scoop_b41_flour": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.054,
+   -0.037
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.172,
+   0.11,
+   0.466
+  ],
+  "solid": false,
+  "triangles": 904
+ },
+ "scoop_b41_grain": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.054,
+   -0.037
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.172,
+   0.11,
+   0.466
+  ],
+  "solid": false,
+  "triangles": 904
+ },
+ "scoop_d42_mestolo": {
+  "action": "move",
+  "center": [
+   -0.036,
+   0.029,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.371,
+   0.058,
+   0.088
+  ],
+  "solid": false,
+  "triangles": 318
+ },
+ "scoop_d42_pala": {
+  "action": "move",
+  "center": [
+   -0.234,
+   0.04,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   1.033,
+   0.053,
+   0.238
+  ],
+  "solid": false,
+  "triangles": 284
+ },
+ "scoop_e43_misurino": {
+  "action": "move",
+  "center": [
+   0.046,
+   0.041,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.209,
+   0.082,
+   0.115
+  ],
+  "solid": false,
+  "triangles": 392
+ },
+ "scoop_f44_mestolo": {
+  "action": "move",
+  "center": [
+   0.13,
+   0.028,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.34,
+   0.056,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "scoop_g45_cane": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.02,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.26,
+   0.035,
+   0.072
+  ],
+  "solid": false,
+  "triangles": 128
+ },
+ "scoop_h46_ladle": {
+  "action": "move",
+  "center": [
+   0.134,
+   0.035,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.377,
+   0.071,
+   0.106
+  ],
+  "solid": false,
+  "triangles": 680
+ },
+ "scoop_k48_paletta": {
+  "action": "move",
+  "center": [
+   -0.085,
+   0.042,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.431,
+   0.06,
+   0.16
+  ],
+  "solid": false,
+  "triangles": 290
  },
  "sheets_0": {
   "action": "examine",
@@ -2447,6 +5351,135 @@
   ],
   "solid": false,
   "triangles": 524
+ },
+ "shell_a40_ammonite": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.024,
+   0.002
+  ],
+  "kind": "shell",
+  "shape": "box",
+  "size": [
+   0.154,
+   0.061,
+   0.129
+  ],
+  "solid": false,
+  "triangles": 1440
+ },
+ "shell_h46_ear": {
+  "action": "examine",
+  "center": [
+   0.012,
+   0.021,
+   -0.0
+  ],
+  "kind": "shell",
+  "shape": "box",
+  "size": [
+   0.196,
+   0.041,
+   0.14
+  ],
+  "solid": false,
+  "triangles": 2268
+ },
+ "spool_a40_filo": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.009,
+   0.038,
+   0.016
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.091,
+   0.077,
+   0.104
+  ],
+  "solid": false,
+  "triangles": 548
+ },
+ "spool_c37_thread": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.038,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.06,
+   0.076,
+   0.059
+  ],
+  "solid": false,
+  "triangles": 360
+ },
+ "spool_f44_spago": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.132,
+   0.206,
+   0.132
+  ],
+  "solid": false,
+  "triangles": 740
+ },
+ "spool_g45_gold": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.045,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.06,
+   0.09,
+   0.06
+  ],
+  "solid": false,
+  "triangles": 320
+ },
+ "spool_h46_thread": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.132,
+   0.206,
+   0.132
+  ],
+  "solid": false,
+  "triangles": 740
  },
  "spoon_wood": {
   "action": "move",
@@ -2516,23 +5549,6 @@
   "solid": true,
   "triangles": 532
  },
- "stool_0c6": {
-  "action": "move",
-  "center": [
-   -0.002,
-   0.266,
-   0.001
-  ],
-  "kind": "stool",
-  "shape": "cylinder",
-  "size": [
-   0.413,
-   0.54,
-   0.404
-  ],
-  "solid": true,
-  "triangles": 532
- },
  "stool_112": {
   "action": "move",
   "center": [
@@ -2562,6 +5578,23 @@
   "size": [
    0.38,
    0.429,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_138": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.225,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.458,
    0.38
   ],
   "solid": true,
@@ -2618,6 +5651,23 @@
   "solid": true,
   "triangles": 532
  },
+ "stool_329": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.306,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.382,
+   0.619,
+   0.384
+  ],
+  "solid": true,
+  "triangles": 532
+ },
  "stool_33b": {
   "action": "move",
   "center": [
@@ -2648,6 +5698,23 @@
    0.34,
    0.428,
    0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_4f2": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.235,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.478,
+   0.38
   ],
   "solid": true,
   "triangles": 336
@@ -2716,23 +5783,6 @@
    0.393,
    0.559,
    0.38
-  ],
-  "solid": true,
-  "triangles": 532
- },
- "stool_633": {
-  "action": "move",
-  "center": [
-   -0.002,
-   0.225,
-   -0.0
-  ],
-  "kind": "stool",
-  "shape": "cylinder",
-  "size": [
-   0.424,
-   0.462,
-   0.424
   ],
   "solid": true,
   "triangles": 532
@@ -3009,6 +6059,23 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_ad9": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.235,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.478,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_b4d": {
   "action": "move",
   "center": [
@@ -3060,23 +6127,6 @@
   "solid": true,
   "triangles": 336
  },
- "stool_c29": {
-  "action": "move",
-  "center": [
-   0.0,
-   0.213,
-   -0.0
-  ],
-  "kind": "stool",
-  "shape": "cylinder",
-  "size": [
-   0.34,
-   0.435,
-   0.34
-  ],
-  "solid": true,
-  "triangles": 1332
- },
  "stool_c4b": {
   "action": "move",
   "center": [
@@ -3093,6 +6143,23 @@
   ],
   "solid": true,
   "triangles": 532
+ },
+ "stool_d0d": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.2,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.408,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
  },
  "stool_d19": {
   "action": "move",
@@ -3128,19 +6195,36 @@
   "solid": true,
   "triangles": 532
  },
- "stool_de5": {
+ "stool_d77": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.266,
+   0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.413,
+   0.54,
+   0.404
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_da2": {
   "action": "move",
   "center": [
    0.0,
-   0.139,
+   0.21,
    -0.0
   ],
   "kind": "stool",
   "shape": "cylinder",
   "size": [
-   0.3,
-   0.29,
-   0.3
+   0.34,
+   0.428,
+   0.34
   ],
   "solid": true,
   "triangles": 336
@@ -3162,23 +6246,6 @@
   "solid": true,
   "triangles": 336
  },
- "stool_e8c": {
-  "action": "move",
-  "center": [
-   0.0,
-   0.22,
-   -0.0
-  ],
-  "kind": "stool",
-  "shape": "cylinder",
-  "size": [
-   0.38,
-   0.448,
-   0.38
-  ],
-  "solid": true,
-  "triangles": 336
- },
  "stool_e9d": {
   "action": "move",
   "center": [
@@ -3195,23 +6262,6 @@
   ],
   "solid": true,
   "triangles": 336
- },
- "stool_eae": {
-  "action": "move",
-  "center": [
-   -0.003,
-   0.255,
-   0.001
-  ],
-  "kind": "stool",
-  "shape": "cylinder",
-  "size": [
-   0.474,
-   0.521,
-   0.47
-  ],
-  "solid": true,
-  "triangles": 532
  },
  "stool_f06": {
   "action": "move",
@@ -3247,22 +6297,56 @@
   "solid": true,
   "triangles": 532
  },
- "stool_ffb": {
+ "stool_h46_low": {
   "action": "move",
   "center": [
    0.0,
-   0.257,
+   0.18,
    -0.0
   ],
   "kind": "stool",
   "shape": "cylinder",
   "size": [
-   0.4,
-   0.522,
-   0.4
+   0.34,
+   0.369,
+   0.34
   ],
   "solid": true,
-  "triangles": 512
+  "triangles": 336
+ },
+ "stool_k48_gradino": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.169,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.36,
+   0.35,
+   0.36
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_k48_sgabello": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.2,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.408,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
  },
  "stub_10": {
   "action": "take",
@@ -3321,6 +6405,295 @@
   "solid": false,
   "triangles": 540
  },
+ "tankard_a40_tazza0": {
+  "action": "move",
+  "center": [
+   0.018,
+   0.044,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.129,
+   0.087,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 750
+ },
+ "tankard_a40_tazza1": {
+  "action": "move",
+  "center": [
+   0.018,
+   0.044,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.129,
+   0.087,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 750
+ },
+ "tankard_c37_mug_blue": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_c37_mug_green": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_c37_mug_red": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_d42_0": {
+  "action": "move",
+  "center": [
+   0.02,
+   0.052,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.131,
+   0.103,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_d42_1": {
+  "action": "move",
+  "center": [
+   0.02,
+   0.052,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.131,
+   0.103,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_d42_h0": {
+  "action": "move",
+  "center": [
+   0.02,
+   0.052,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.131,
+   0.103,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_d42_h1": {
+  "action": "move",
+  "center": [
+   0.02,
+   0.052,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.131,
+   0.103,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_e43_a": {
+  "action": "move",
+  "center": [
+   0.022,
+   0.057,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.144,
+   0.113,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_e43_b": {
+  "action": "move",
+  "center": [
+   0.022,
+   0.057,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.144,
+   0.113,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_e43_t0": {
+  "action": "move",
+  "center": [
+   0.022,
+   0.057,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.144,
+   0.113,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_e43_t1": {
+  "action": "move",
+  "center": [
+   0.022,
+   0.057,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.144,
+   0.113,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_e43_t2": {
+  "action": "move",
+  "center": [
+   0.022,
+   0.057,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.144,
+   0.113,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_e43_t3": {
+  "action": "move",
+  "center": [
+   0.022,
+   0.057,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.144,
+   0.113,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_f44_te0": {
+  "action": "move",
+  "center": [
+   0.017,
+   0.044,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.111,
+   0.088,
+   0.077
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_f44_te1": {
+  "action": "move",
+  "center": [
+   0.017,
+   0.044,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.111,
+   0.088,
+   0.077
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
  "tankard_mug_087": {
   "action": "move",
   "center": [
@@ -3356,23 +6729,6 @@
   "triangles": 2008
  },
  "tankard_mug_313": {
-  "action": "move",
-  "center": [
-   0.023,
-   0.059,
-   -0.0
-  ],
-  "kind": "tankard",
-  "shape": "cylinder",
-  "size": [
-   0.15,
-   0.118,
-   0.105
-  ],
-  "solid": false,
-  "triangles": 2008
- },
- "tankard_mug_324": {
   "action": "move",
   "center": [
    0.023,
@@ -3474,7 +6830,7 @@
   "solid": false,
   "triangles": 2008
  },
- "tankard_mug_760": {
+ "tankard_mug_6d2": {
   "action": "move",
   "center": [
    0.023,
@@ -3627,7 +6983,7 @@
   "solid": false,
   "triangles": 2008
  },
- "tankard_mug_d2b": {
+ "tankard_mug_e00": {
   "action": "move",
   "center": [
    0.023,
@@ -3728,6 +7084,550 @@
   ],
   "solid": false,
   "triangles": 812
+ },
+ "tool_a40_attrezzini": {
+  "action": "move",
+  "center": [
+   -0.006,
+   0.287,
+   0.032
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.198,
+   0.634,
+   0.06
+  ],
+  "solid": false,
+  "triangles": 606
+ },
+ "tool_a40_martellina": {
+  "action": "move",
+  "center": [
+   -0.023,
+   0.027,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.274,
+   0.037,
+   0.176
+  ],
+  "solid": false,
+  "triangles": 104
+ },
+ "tool_d42_lima": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.014,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.303,
+   0.029,
+   0.03
+  ],
+  "solid": false,
+  "triangles": 84
+ },
+ "tool_e43_regolo": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.017,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.54,
+   0.049,
+   0.049
+  ],
+  "solid": false,
+  "triangles": 336
+ },
+ "tool_g45_ladle": {
+  "action": "move",
+  "center": [
+   -0.07,
+   0.03,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.302,
+   0.06,
+   0.072
+  ],
+  "solid": false,
+  "triangles": 156
+ },
+ "tool_g45_shuttle": {
+  "action": "move",
+  "center": [
+   0.027,
+   0.021,
+   -0.012
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.347,
+   0.042,
+   0.078
+  ],
+  "solid": false,
+  "triangles": 432
+ },
+ "tool_g45_whisk": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.022,
+   0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.341,
+   0.043,
+   0.142
+  ],
+  "solid": false,
+  "triangles": 452
+ },
+ "tool_h46_pick": {
+  "action": "move",
+  "center": [
+   0.01,
+   0.019,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.36,
+   0.044,
+   0.044
+  ],
+  "solid": false,
+  "triangles": 678
+ },
+ "tool_j47_paletta": {
+  "action": "move",
+  "center": [
+   -0.009,
+   0.018,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.322,
+   0.027,
+   0.074
+  ],
+  "solid": false,
+  "triangles": 272
+ },
+ "tool_j47_stecche": {
+  "action": "move",
+  "center": [
+   -0.007,
+   0.006,
+   -0.013
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.195,
+   0.009,
+   0.137
+  ],
+  "solid": false,
+  "triangles": 96
+ },
+ "toy_a40_carretto": {
+  "action": "examine",
+  "center": [
+   0.054,
+   0.05,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.28,
+   0.099,
+   0.136
+  ],
+  "solid": false,
+  "triangles": 2016
+ },
+ "toy_a40_mulinello": {
+  "action": "examine",
+  "center": [
+   0.006,
+   0.106,
+   0.01
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.192,
+   0.217,
+   0.129
+  ],
+  "solid": false,
+  "triangles": 616
+ },
+ "toy_b41_mill": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.126,
+   0.007
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.226,
+   0.251,
+   0.119
+  ],
+  "solid": false,
+  "triangles": 500
+ },
+ "toy_c37_paper_bird": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.047,
+   -0.005
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.24,
+   0.095,
+   0.21
+  ],
+  "solid": false,
+  "triangles": 96
+ },
+ "toy_c37_paper_boat": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.065,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.26,
+   0.121,
+   0.12
+  ],
+  "solid": false,
+  "triangles": 22
+ },
+ "toy_d42_birillo": {
+  "action": "examine",
+  "center": [
+   0.003,
+   0.04,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.266,
+   0.078,
+   0.08
+  ],
+  "solid": false,
+  "triangles": 224
+ },
+ "toy_d42_mulino": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.02,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.274,
+   0.044,
+   0.275
+  ],
+  "solid": false,
+  "triangles": 1396
+ },
+ "toy_d42_ruotina": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.112,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.164,
+   0.229,
+   0.212
+  ],
+  "solid": false,
+  "triangles": 1008
+ },
+ "toy_e43_carretto": {
+  "action": "examine",
+  "center": [
+   0.043,
+   0.049,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.261,
+   0.099,
+   0.134
+  ],
+  "solid": false,
+  "triangles": 1816
+ },
+ "toy_e43_casetta": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.065,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.133,
+   0.135,
+   0.107
+  ],
+  "solid": false,
+  "triangles": 310
+ },
+ "toy_f44_barchetta": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.113,
+   0.093,
+   0.052
+  ],
+  "solid": false,
+  "triangles": 588
+ },
+ "toy_f44_girandola": {
+  "action": "examine",
+  "center": [
+   0.012,
+   0.201,
+   0.004
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.216,
+   0.405,
+   0.102
+  ],
+  "solid": false,
+  "triangles": 1284
+ },
+ "toy_f44_ruotina": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.083,
+   0.001
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.122,
+   0.17,
+   0.146
+  ],
+  "solid": false,
+  "triangles": 660
+ },
+ "toy_g45_terraces": {
+  "action": "examine",
+  "center": [
+   0.003,
+   0.041,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.531,
+   0.082,
+   0.4
+  ],
+  "solid": false,
+  "triangles": 2772
+ },
+ "toy_g45_top": {
+  "action": "examine",
+  "center": [
+   -0.015,
+   0.044,
+   -0.031
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.236,
+   0.093,
+   0.164
+  ],
+  "solid": false,
+  "triangles": 686
+ },
+ "toy_h46_boat": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.084,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.149,
+   0.162,
+   0.08
+  ],
+  "solid": false,
+  "triangles": 1564
+ },
+ "toy_h46_orca": {
+  "action": "examine",
+  "center": [
+   0.025,
+   0.101,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.39,
+   0.197,
+   0.243
+  ],
+  "solid": false,
+  "triangles": 2456
+ },
+ "toy_j47_barchetta": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.097,
+   -0.001
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.284,
+   0.216,
+   0.088
+  ],
+  "solid": false,
+  "triangles": 2594
+ },
+ "toy_j47_trottola": {
+  "action": "examine",
+  "center": [
+   0.059,
+   0.08,
+   0.017
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.285,
+   0.158,
+   0.2
+  ],
+  "solid": false,
+  "triangles": 822
+ },
+ "toy_k48_barca": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.075,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.104,
+   0.15,
+   0.104
+  ],
+  "solid": false,
+  "triangles": 324
+ },
+ "toy_k48_girandola": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.155,
+   0.001
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.151,
+   0.31,
+   0.066
+  ],
+  "solid": false,
+  "triangles": 228
+ },
+ "toy_k48_granaio": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.133,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.236,
+   0.266,
+   0.236
+  ],
+  "solid": false,
+  "triangles": 616
  },
  "veg_0": {
   "action": "move",
