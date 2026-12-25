@@ -32,7 +32,7 @@ def _stilt_house(R, X, x1, big):
     log(mb, R, (.55, front-.42, F+2.0), (x1-.6, front-.42, F+2.0), .028, wob=.1); fishes(mb, R, (.7, front-.42, F+1.95), (x1-.75, front-.42, F+1.95), 5 if big else 4, .34)
     draped(mb, R, x1-.95, y0+.1, F+.97, .62, .58, CORAL_SHUT, '#E6D6B0')
     goods(mb, R, F+.01, (('barrel', x0+.45, y0+.55), ('pot', x1-.45, front-.35), ('crate', x1-.55, y0+.55)))
-    basket(mb, R, x0+1.05, y0+.45, F, .24, .22, 'weed')
+    coast_basket(mb, R, x0+1.05, y0+.45, F, .24, .22, 'weed')
     for x, y, t in ((x0+.9, -1.5, 'trap'), (x0+1.5, -1.2, 'trap'), (x1-.9, .9, 'barrel'), (x1-1.5, 1.3, 'crate'), (.3, 1.4, 'rope')):
         with put(mb, 0, 0, .12): goods(mb, R, 0, ((t, x, y),))
     web(mb, R, lambda u, v: Vector((x1-.34, lerp(y0+.4, y1-.5, u), F-.30-v*(1.5+.25*math.sin(u*7)))), 16, 12)
@@ -105,7 +105,7 @@ def salt_pans_a(R):
     x, y = -W/2-.72, -D/2+.35
     with put(mb, x, y, 0, 8): crate(mb, R, .62, .46)
     _salt_mound(mb, R, x, y, .40, .28, .22)
-    basket(mb, R, -W/2-.62, D/2-.3, 0, .26, .22, 'salt')
+    coast_basket(mb, R, -W/2-.62, D/2-.3, 0, .26, .22, 'salt')
     _salt_crust(mb, R, x-.6, x+.6, y-.5, y+.5, .01, 20)
     return mb, [((x-.34, y-.34, 0), (x+.34, y+.34, .46))]
 
@@ -118,7 +118,7 @@ def salt_pans_b(R):
     with tint(mb, SEA_WOOD): log(mb, R, (gx, 0, .5), (gx, 0, 1.12), .025, wob=.05, seg=1)
     x, y = -W/2-.95, .25
     _salt_mound(mb, R, x, y, 0, .62, .50)
-    basket(mb, R, x+.15, y-.95, 0, .24, .20, 'salt'); basket(mb, R, x-.35, y+.92, 0, .28, .24, 'salt')
+    coast_basket(mb, R, x+.15, y-.95, 0, .24, .20, 'salt'); coast_basket(mb, R, x-.35, y+.92, 0, .28, .24, 'salt')
     with put(mb, x+.2, y+.85, 0): jar(mb, R, 0, 0, 0, .14, AQUA, CREAM, False)
     _rake(mb, R, -W/2+.7, -.3, 34)
     return mb, [((x-.45, y-.45, 0), (x+.45, y+.45, .42)), ((gx-.1, -.55, 0), (gx+.1, .55, .9))]

@@ -48,20 +48,20 @@ const ROCK_LOOK := {
 }
 ## Water of the vale: jade in the pool, clear and quick in the stream.
 const POOL_LOOK := {
-	"deep_color": Color("#035068"),
-	"shallow_color": Color("#10A6AC"),
+	"deep_color": Color("#04697E"),
+	"shallow_color": Color("#1FBCA6"),
 	"foam_color": Color("#F2FBF6"),
-	"depth_fade": 3.0,
-	"alpha_shallow": 0.45,
-	"alpha_deep": 0.90,
-	"sky_shine": 0.12,
+	"depth_fade": 2.8,
+	"alpha_shallow": 0.30,
+	"alpha_deep": 0.82,
+	"sky_shine": 0.18,
 	"foam_distance": 0.24,
 	"foam_bands": 3.0,
 	"wave_scale": 0.16,
-	"wave_strength": 0.34,
-	"fresnel_strength": 0.0,
+	"wave_strength": 0.42,
+	"fresnel_strength": 0.10,
 	"fresnel_color": Color("#BFE6E4"),
-	"reflection_strength": 0.22,
+	"reflection_strength": 0.55,
 }
 const STREAM_LOOK := {
 	"water_color": Color("#1C7F86"),

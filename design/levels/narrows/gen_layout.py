@@ -9,6 +9,7 @@ import json
 import math
 import pathlib
 import shutil
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -20,6 +21,9 @@ import gen_terraces as terraces
 from gen_strait import H_MAX, H_MIN, HALF, N, SEA, SEED
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import extras  # noqa: E402  (aggiunte tematiche: extra_*.py)
+
 DATA = HERE.parents[2] / "src/levels/narrows/data"
 flat = lambda line: [tuple(p[:2]) for p in line]
 PATHS = {
@@ -180,6 +184,7 @@ def main():
         paths={k: dict(kind=v["kind"], length_m=walk(h, v["pts"])[0], pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS] + far_pois, inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )
+    extras.apply(HERE, data, ground)
     (HERE / "narrows_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "narrows_height.r16")
     picture(h, objects, HERE / "narrows_map.png")

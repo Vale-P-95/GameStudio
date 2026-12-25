@@ -84,16 +84,18 @@ const LEAF_LOOK := {
 	},
 	"maple":
 	{
-		"deep_tint": Color(0.34, 0.24, 0.36),
-		"sunny_tint": Color(1.0, 0.95, 0.80),
-		"tone_variation": 0.5,
-		"shadow_tint": Color(0.26, 0.20, 0.40),
-		"mid_tint": Color(0.62, 0.54, 0.56),
-		"light_tint": Vector3(1.30, 1.30, 1.10),
-		"band_low": 0.30,
-		"band_high": 0.70,
-		"through_color": Color(0.80, 0.34, 0.14),
-		"through_strength": 0.24,
+		# Boards 04 and 06: coral, orange and vermilion crowns, bright, with sky between the layers.
+		"deep_tint": Color(0.66, 0.48, 0.58),
+		"sunny_tint": Color(1.0, 0.98, 0.84),
+		"tone_variation": 0.42,
+		"cloud_gaps": 0.75,
+		"shadow_tint": Color(0.50, 0.40, 0.56),
+		"mid_tint": Color(0.86, 0.84, 0.80),
+		"light_tint": Vector3(1.30, 2.30, 3.00),
+		"band_low": 0.26,
+		"band_high": 0.66,
+		"through_color": Color(0.94, 0.50, 0.22),
+		"through_strength": 0.42,
 	},
 	"alder":
 	{

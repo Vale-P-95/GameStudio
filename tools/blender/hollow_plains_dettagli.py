@@ -12,7 +12,7 @@ exec(compile(_src[:_src.index("\n# nome: (funzione")], "hollow_plains_entry.py",
 
 D_STEM, D_LEAF, D_DRY = (.55, .50, .22), (.52, .58, .24), (.62, .40, .16)
 D_PAD, D_PAD_DARK = (.42, .56, .28), (.33, .45, .22)
-D_STRAW = (1.0, .84, .42)
+D_STRAW = (1.0, .76, .32)
 D_ROPE = (.86, .68, .40)
 D_HIDE = (.66, .28, .14)
 
@@ -62,29 +62,78 @@ def stem(mb, R, pts, r, tint=D_STEM):
     tube(mb, pts, r, tint)
 
 
+def bent_petal(mb, a, m, b, width, tint, face):
+    """Petalo o foglia secca piegata in mezzo (carena) e lungo il dorso: quattro facce, visibile dai due lati."""
+    a, m, b = Vector(a), Vector(m), Vector(b)
+    side = (b - a).cross(face)
+    side = side.normalized() * width / 2 if side.length > 1e-5 else Vector((width / 2, 0, 0))
+    lift = Vector(face).normalized() * width * .22
+    pts = [a, m - side + lift, m - lift, m + side + lift, b]
+    fs = [(0, 2, 1), (1, 2, 4), (0, 3, 2), (2, 3, 4)]
+    if LOD:
+        pts, fs = [a, m - side, b, m + side], [(0, 3, 1), (1, 3, 2)]
+    tints = [tuple(q * k for q in tint) for k in ((.62, 1.05, .80, 1.05, 1.15) if not LOD else (.7, 1., 1.1, 1.))]
+    us = [uv(PLASTER, .2 + .07 * i, .3) for i in range(len(pts))]
+    mb.add(pts, fs + [f[::-1] for f in fs], us, tints, smooth=False)
+
+
+def flower_head(mb, R, head, face, r):
+    """Capolino secco: cuscino bombato con l'anello di semi scuro e l'orlo piu' chiaro, calice dietro, due file di petali arricciati."""
+    u = face.cross(Vector((0, 0, 1))).normalized()
+    w = face.cross(u)
+    n = (12, 8, 6)[LOD]
+    rows = [(.02, .30, (.16, .08, .03)), (.45, .40, (.07, .032, .014)), (.78, .32, (.10, .045, .02)), (.80, .33, (.62, .30, .06)),
+            (1.0, 0, (.42, .19, .04)), (.55, -.42, (.24, .20, .06)), (.10, -.62, (.22, .18, .05))]
+    if LOD:
+        rows = [rows[1], rows[2], rows[4], rows[6]]
+    vs, us, cs = [], [], []
+    for k, h, tint in rows:
+        for i in range(n):
+            t = 2 * math.pi * i / n
+            vs.append(head + (u * math.cos(t) + w * math.sin(t)) * r * k + face * r * h)
+            us.append(uv(PLASTER, tri_wave(i * .31 + k), tri_wave(k * 1.7)))
+            cs.append(tuple(q * (1 if i % 2 else .86) for q in tint))
+    fs = [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for j in range(len(rows) - 1) for i in range(n)]
+    fs.append(tuple(range(n)))
+    a, b, c = (vs[i] for i in fs[-1][:3])
+    if (b - a).cross(c - b).dot(face) < 0:
+        fs = [f[::-1] for f in fs]
+    mb.add(vs, fs, us, cs)
+    count = (18, 11, 7)[LOD]
+    for k in range(count):
+        t = 2 * math.pi * k / count + R.uniform(-.08, .08)
+        if k % 6 == 5 and LOD == 0:
+            continue                                                                # qualche petalo e' caduto
+        out = u * math.cos(t) + w * math.sin(t)
+        long, curl = r * R.uniform(.85, 1.35), R.uniform(-.35, .75)
+        base = head + out * r * .88
+        mid = base + out * long * .55 + face * long * (.22 + .1 * (k % 2))
+        tip = base + out * long * (1.0 - abs(curl) * .25) + face * long * curl - Vector((0, 0, long * .18))
+        bent_petal(mb, base, mid, tip, r * (.58, .78, 1.05)[LOD],
+                   R.choice(((.95, .46, .06), (.76, .32, .04), (.55, .20, .03))), face)
+
+
 def dried_sunflowers(mb, R):
-    for i in range(7):
-        a, d = i * 2.4, .06 + .07 * (i % 4)
-        root = Vector((d * math.cos(a), d * math.sin(a), 0))
-        high = R.uniform(.95, 1.55)
-        neck = root + Vector((.22 * math.cos(a), .22 * math.sin(a), high))
-        head = neck + Vector((.12 * math.cos(a), -.12, -.10))
-        stem(mb, R, [root, root.lerp(neck, .55) + Vector((0, 0, .05)), neck, head], .020, D_DRY)
-        face = Vector((math.cos(a) * .5, -.75, -.45)).normalized()
-        u = face.cross(Vector((0, 0, 1))).normalized()
-        w = face.cross(u)
-        for k in range(16 if LOD == 0 else 8):
-            t = 2 * math.pi * k / (16 if LOD == 0 else 8)
-            out = u * math.cos(t) + w * math.sin(t)
-            petal(mb, head + out * .09, head + out * R.uniform(.17, .23) - face * .04, .07,
-                  R.choice(((.92, .60, .12), (.78, .46, .10), (.62, .36, .10))), face)
-        lathe(mb, (head.x, head.y, head.z - .035), [(.04, 0), (.11, .02), (.10, .05), (.03, .07)], PLASTER,
-              (.30, .17, .07), seg=(14, 9, 6))
-        for k in range(3):
-            p = root.lerp(neck, .25 + .2 * k)
+    """Cinque girasoli a fine stagione: capolini pesanti che guardano in basso, foglie appese."""
+    for i in range(5):
+        a, d = i * 2.4, .08 + .06 * (i % 3)
+        root = Vector((d * math.cos(a), d * math.sin(a), -.03))
+        high = (1.42, 1.08, 1.26, .92, 1.16)[i] * R.uniform(.95, 1.06)
+        lean = Vector((math.cos(a), math.sin(a), 0))
+        neck = root + lean * .27 + Vector((0, 0, high))
+        face = (lean * .42 + Vector((0, -.80, R.uniform(-.62, -.15)))).normalized()
+        head = neck + face * .13 - Vector((0, 0, .06))
+        back = head - face * .075
+        stem(mb, R, [root, root.lerp(neck, .5) + lean * .05, neck, neck.lerp(back, .55) + Vector((0, 0, .035)), back],
+             [.024, .021, .018, .016, .017], (.38, .27, .09))
+        flower_head(mb, R, head, face, R.uniform(.125, .155))
+        for k in range((3, 3, 2)[LOD]):
+            p = root.lerp(neck, .26 + .2 * k)
             t = a + k * 2.2
-            petal(mb, p, p + Vector((.24 * math.cos(t), .24 * math.sin(t), -.10)), .14, (.60, .46, .16))
-    base_grass(mb, R, .50, .50, 12)
+            out, size = Vector((math.cos(t), math.sin(t), 0)), R.uniform(.20, .28)
+            bent_petal(mb, p, p + out * size * .55 + Vector((0, 0, -.02)), p + out * size * .82 - Vector((0, 0, size * .85)),
+                       size * .72, R.choice(((.40, .30, .08), (.30, .29, .09), (.36, .20, .05))), out + Vector((0, 0, .8)))
+    base_grass(mb, R, .50, .50, 9)
 
 
 def yarrow(mb, R):
@@ -177,14 +226,21 @@ def ivy_post(mb, R):
 def straw_pile(mb, R):
     """Paglia sparsa: cupola bassa di fili incrociati, ci si cammina sopra."""
     base_grass(mb, R, 1.0, .95, 12, (.10, .24))
-    lathe(mb, (0, 0, -.04), [(.34, 0), (.24, .06), (.12, .10), (.02, .12)], PLASTER, (.72, .52, .22), seg=(16, 10, 8))
-    for _ in range((1100, 360, 100)[LOD]):
-        a, d = R.uniform(0, 6.28), 1.08 * math.sqrt(R.random())
-        h = max(.012, .18 * (1 - (d / 1.0) ** 2))
-        p = Vector((d * math.cos(a), d * math.sin(a), h + R.uniform(-.01, .03)))
+    lathe(mb, (0, 0, -.04), [(.80, 0), (.52, .10), (.24, .17), (.02, .20)], PLASTER, (.30, .17, .06), seg=(16, 10, 8))
+    count = (600, 230, 90)[LOD]
+    for i in range(count):
+        a, loose = R.uniform(0, 6.28), i % 6 == 0
+        d = R.uniform(.85, 1.25) if loose else .95 * math.sqrt(R.random())
+        low = i < count * .4                                                         # i fili di sotto restano in ombra
+        h = max(.014, .20 * (1 - (d / .95) ** 2))
+        p = Vector((d * math.cos(a), d * math.sin(a), h + (R.uniform(-.01, .01) if low else R.uniform(.01, .045))))
         t = R.uniform(0, 6.28)
-        v = Vector((math.cos(t), math.sin(t), R.uniform(-.12, .16))) * R.uniform(.10, .26)
-        petal(mb, p - v / 2, p + v / 2, R.uniform(.012, .024), tuple(min(1, c * R.uniform(.8, 1.12)) for c in D_STRAW))
+        v = Vector((math.cos(t), math.sin(t), R.uniform(-.08, .12))) * R.uniform(.20, .46)
+        side = Vector((-math.sin(t), math.cos(t), 0)) * R.uniform(.004, .007) * (1, 1.8, 3)[LOD]
+        shade = R.uniform(.42, .62) if low else R.uniform(.78, 1.12)
+        tint = tuple(min(1, c * shade) for c in D_STRAW)
+        mb.add([p - v / 2 - side, p - v / 2 + side, p + v / 2 + side, p + v / 2 - side], [(0, 1, 2, 3), (3, 2, 1, 0)],
+               [uv(PLASTER, .3, .3)] * 4, [tint] * 4, smooth=False)
 
 
 def pear_fruit(mb, R):

@@ -10,6 +10,7 @@ import json
 import math
 import pathlib
 import shutil
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -20,6 +21,9 @@ from gen_vale import H_MAX, H_MIN, HALF, N, SEED, g
 from gen_village import w
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import extras  # noqa: E402  (aggiunte tematiche: extra_*.py)
+
 DATA = HERE.parents[2] / "src/levels/eight_vales/data"
 
 STEPS_XZ = [g(p[:2]) for p in vale.STEPS]
@@ -243,6 +247,7 @@ def main():
         paths={k: dict(kind=v["kind"], length_m=walk(h, v["pts"])[0], pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )
+    extras.apply(HERE, data, lambda x, z: at(h, x, z))
     (HERE / "eight_vales_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "eight_vales_height.r16")
     picture(h, objects, HERE / "eight_vales_map.png")

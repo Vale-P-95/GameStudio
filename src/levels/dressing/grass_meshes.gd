@@ -88,6 +88,15 @@ const MOSS := {
 const SAME_LAY := {"far_moss": "mid_moss"}
 ## Distance (m) where a patch of the rings gives way to its simpler version.
 const SIMPLER := {"mid_moss": ["far_moss", 26.0]}
+## Mown straw by kind: [rows, clumps in a row, stems in a clump, height (m), lying stalks, grains,
+## stalks combed in one small heap]. A patch is STUBBLE_SIDE wide: laid on a grid of that step
+## (`rows` of ScatterSource) its rows run on from one patch to the next.
+const STRAW := {
+	"stubble": [3, 9, 4, 0.17, 12, 0, 0],
+	"loose_straw": [0, 0, 0, 0.0, 46, 16, 0],
+	"straw_heap": [0, 0, 0, 0.0, 14, 6, 96],
+}
+const STUBBLE_SIDE := 1.2
 ## Levels of a scattered patch: [from (m), one blade kept in, growth of its width].
 const THINNER := [[18.0, 2, 1.4], [42.0, 5, 2.1]]
 ## Triangles under which a patch is left whole.
@@ -149,8 +158,11 @@ static func patch(kind: String) -> ArrayMesh:
 	if MOSS.has(kind):
 		_add_moss(surface, rng, MOSS[kind])
 		return surface.commit()
-	if MUSHROOMS.has(kind):
-		_add_mushrooms(surface, rng, MUSHROOMS[kind])
+	if MUSHROOMS.has(kind) or STRAW.has(kind):
+		if STRAW.has(kind):
+			_add_straw(surface, rng, STRAW[kind])
+		else:
+			_add_mushrooms(surface, rng, MUSHROOMS[kind])
 		return surface.commit()
 	if LILIES.has(kind):
 		_add_lilies(surface, rng, LILIES[kind])
@@ -174,6 +186,77 @@ static func patch(kind: String) -> ArrayMesh:
 			_add_ear(surface, rng, spot, EARS[kind])
 	surface.index()
 	return surface.commit()
+
+
+## What the sickle leaves: stiff stems cut at one height, in straight rows along X, and stalks
+## that lie as they were combed. The cut end takes the ear colour, so wind and tips leave it be.
+static func _add_straw(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
+	for row in int(spec[0]):
+		for clump in int(spec[1]):
+			var x := ((clump + 0.5) / float(spec[1]) - 0.5) * STUBBLE_SIDE + rng.randfn(0.0, 0.012)
+			var z := ((row + 0.5) / float(spec[0]) - 0.5) * STUBBLE_SIDE + rng.randfn(0.0, 0.014)
+			for i in int(spec[2]):
+				var out := Vector3(rng.randfn(0.0, 0.022), 0.0, rng.randfn(0.0, 0.016))
+				var foot := Vector3(x, -0.03, z) + out
+				var top := (
+					foot + out * 0.7 + Vector3.UP * (float(spec[3]) * rng.randf_range(0.93, 1.05))
+				)
+				var side := Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * PI) * 0.0055
+				_add_stalk(
+					surface, foot, top, side, Vector3.UP * 1.4 + out * 12.0, rng.randf(), 0.05
+				)
+	for i in int(spec[4]):
+		var at := _around_the_patch(rng)
+		var angle := rng.randfn(0.35, 0.32) if int(spec[0]) > 0 else rng.randf() * TAU
+		var way := Vector3(cos(angle), rng.randf_range(-0.05, 0.10), sin(angle))
+		way *= rng.randf_range(0.07, 0.17)
+		var side := Vector3(-way.z, 0.0, way.x).normalized() * 0.0052
+		at.y = rng.randf_range(0.015, 0.045)
+		_add_stalk(surface, at - way, at + way, side, Vector3.UP, rng.randf(), 0.42)
+	for i in int(spec[6]):
+		# From the dark bottom of the heap to its lit back, all raked the same way.
+		var share := (i + 0.5) / float(spec[6])
+		var across := rng.randf_range(-1.0, 1.0)
+		var back := 0.20 * share * (1.0 - across * across)
+		var at := Vector3(rng.randfn(0.0, 0.10), 0.02 + back, across * 0.24)
+		var angle := rng.randfn(0.0, 0.16)
+		var way := Vector3(cos(angle), rng.randf_range(-0.10, 0.04), sin(angle))
+		way *= rng.randf_range(0.20, 0.36)
+		var side := Vector3(-way.z, 0.0, way.x).normalized() * 0.007
+		var lit := Vector3(0.0, 1.0, across * 0.8)
+		_add_stalk(surface, at - way, at + way, side, lit, rng.randf(), 0.08 + 0.34 * share)
+	for i in int(spec[5]):
+		var at := _around_the_patch(rng) * 0.7 + Vector3.UP * 0.014
+		var way := Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU) * 0.016
+		_add_stalk(surface, at - way, at + way, way.cross(Vector3.UP) * 0.5, Vector3.UP, 0.02, 0.30)
+
+
+static func _around_the_patch(rng: RandomNumberGenerator) -> Vector3:
+	var spot := Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * STUBBLE_SIDE * 0.55
+	return Vector3(spot.x, 0.0, spot.y)
+
+
+## A stiff stalk, as wide at the cut end as at the foot; `low`: height share of its foot.
+static func _add_stalk(
+	surface: SurfaceTool,
+	from: Vector3,
+	to: Vector3,
+	side: Vector3,
+	way: Vector3,
+	tone: float,
+	low: float
+) -> void:
+	surface.set_uv(Vector2((from.x + to.x) * 0.5, (from.z + to.z) * 0.5))
+	var normal := way.normalized()
+	for corner: Array in [
+		[from - side, low, 0.0],
+		[from + side, low, 0.0],
+		[to + side, 0.42, 1.0],
+		[from - side, low, 0.0],
+		[to + side, 0.42, 1.0],
+		[to - side, 0.42, 1.0],
+	]:
+		_vertex(surface, corner[0], normal, corner[1], tone, corner[2])
 
 
 static func _add_tuft(

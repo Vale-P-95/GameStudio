@@ -83,6 +83,11 @@ exec(compile(open(f"{HERE}/eight_zones.py").read(), "eight_zones.py", "exec"), g
 exec(compile(open(f"{HERE}/coast_terraces.py").read(), "coast_terraces.py", "exec"), globals()); ALL.update(TERRACES)   # terrazze sopra il porto dei Narrows, in coda
 exec(compile(open(f"{HERE}/scrivenhold_city.py").read(), "scrivenhold_city.py", "exec"), globals())   # Scrivenhold dalle tavole: parti e registrazione in quel file
 exec(compile(open(f"{HERE}/coast_farshore.py").read(), "coast_farshore.py", "exec"), globals()); ALL.update(FARSHORE)   # palafitte e saline dei Narrows, sempre in coda
+LATE = {}   # aggiunte per tema: un file late_<tema>.py che riempie LATE; il seme viene dal nome, quindi l'ordine non conta
+for _f in sorted(__import__("glob").glob(f"{HERE}/late_*.py")):
+    try: exec(compile(open(_f).read(), os.path.basename(_f), "exec"), globals())
+    except Exception as e: print("LATE", _f, "non caricato:", repr(e))
+ALL.update(LATE); SEED_AT.update({v: __import__("zlib").crc32(v.encode()) % 9973 for v in LATE})
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
