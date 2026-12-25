@@ -96,8 +96,8 @@ const SEA_LOOK := {
 const SEA_SIZE := 6000.0
 ## The sun itself is small and far (one minus the cosine of its radius).
 const SUN_DISC := 0.0011
-## Width (0-1) and strength of the glow around the sun.
-const SUN_GLOW := Vector2(0.60, 0.80)
+## Width (0-1) and strength of the glow around the sun: wider, its gold turned the blue dusk mauve.
+const SUN_GLOW := Vector2(0.34, 0.60)
 const DECK_THICKNESS := 0.16
 const WIND_BED := "res://audio/ambience/amb_floe_01.ogg"
 const SHORE_BED := "res://audio/ambience/amb_lake_shore_02.ogg"
