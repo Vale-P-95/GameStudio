@@ -17,7 +17,7 @@ func test_every_door_with_a_room_leads_to_one_that_opens_outside() -> void:
 			var ways: Array = rooms[door["room"]]["exits"].map(
 				func(exit: Dictionary) -> String: return exit["to"]
 			)
-			assert_array(ways).contains([String(InteriorRoom.OUTSIDE)])
+			assert_array(ways).contains([String(door.get("way", InteriorRoom.OUTSIDE))])
 	assert_int(found).is_greater_equal(16)
 
 
