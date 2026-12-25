@@ -27,6 +27,7 @@ from PIL import Image
 
 import gen_floor as floor
 import gen_props as props
+import gen_stream
 import gen_water
 import gen_sawmill as sawmill
 import gen_gorge as gorge
@@ -339,6 +340,10 @@ def build_height():
     pool = next(p for p in POIS if p["id"] == "C10c")
     w = smoothstep(20.0, 6.5, np.hypot(X - pool["x"], Z - pool["z"]))
     h = h * (1 - w) + 34.18 * w
+    # per ultimo il letto a pozze e salti: legge il terreno finito
+    before = h
+    h, _ = gen_stream.shape(X, Z, h, RIVER)
+    gorge_info["stream"] = gen_stream.dress(before, h, RIVER)
     return X, Z, gorge_info, np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
 
 
@@ -606,6 +611,7 @@ def main():
         inkwells.append(dict(id=ink["id"], scale=ink["scale"], note=ink["note"], x=p["x"], y=p["y"], z=p["z"], r=p["r"],
                              states=dict(alive="inchiostro che si muove piano (D-042)", quiet="fermo: nessuna creatura legata")))
     built = gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS + moss_clearing()
+    stream_boulders, stream_falls = gorge_info.pop("stream")
     water = gen_water.place(h, RIVER)
     prop_objects, prop_rooms, prop_lamps, machines = props.place(h, built + water, PATHS, RIVER, props.people())
     data = dict(
@@ -619,7 +625,7 @@ def main():
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
         gorge=gorge_info, objects=built + water + prop_objects, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps() + prop_lamps, yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
-                sawmill_water=sawmill.water(h), rills=gen_water.rills(h, RIVER), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
+                sawmill_water=sawmill.water(h), rills=gen_water.rills(h, RIVER), falls=stream_falls, puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF), banks=gen_stream.banks(RIVER)),
         trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 4.0] for o in water] + gen_water.wet(h, RIVER) + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,
@@ -643,6 +649,8 @@ def main():
             shutil.copy(os.path.join(a.out, name), data_dir)
         with open(os.path.join(data_dir, "cedar_deep_sawmill_boulders.json"), "w", encoding="utf-8") as f:
             json.dump(dict(source="gen_sawmill.py: [modello, x, y, z, giro in gradi, misura]", boulders=sawmill.boulders(h)), f)
+        with open(os.path.join(data_dir, "cedar_deep_stream_boulders.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(source="gen_stream.py: [modello, x, y, z, giro in gradi, misura]", boulders=stream_boulders), f)
     print("ok: %d POI, percorso critico %d m, salita %d m, h min %.1f max %.1f, distanza max da un POI %d m (%s)" % (
         len(pois), data["critical_path_total_m"], sum(c["climb_m"] for c in crit), h.min(), h.max(), worst, where))
 

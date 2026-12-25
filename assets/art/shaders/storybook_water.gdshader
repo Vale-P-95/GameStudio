@@ -66,6 +66,9 @@ uniform float flow_length = 0.0;
 uniform float flow_width = 4.0;
 // Metres per second of the current where the map says 1.
 uniform float flow_speed = 0.9;
+// The net of light that the ripples throw on a shallow bed: 0 off.
+uniform float caustics : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 caustic_color : source_color = vec3(1.0, 0.93, 0.66);
 
 varying vec2 world_xz;
 
@@ -282,6 +285,9 @@ void fragment() {
 	if (river) {
 		na = carried(normal_a, along, velocity, vec2(0.3, 0.14)).rgb;
 		nb = carried(normal_b, along, velocity, vec2(0.7, 0.4)).rgb;
+		// Where the two patterns cross the light gathers: thin bright threads, only in the sun.
+		float net = 1.0 - clamp(abs(na.x + nb.y - 1.0) * 13.0, 0.0, 1.0);
+		col += caustic_color * net * net * caustics * (1.0 - foam) * (1.0 - distant) * (1.0 - 0.6 * deep);
 	}
 	NORMAL_MAP = normalize(mix(na, nb, 0.5));
 	NORMAL_MAP_DEPTH = wave_strength * clamp(wind_field.z, 0.5, 1.8);

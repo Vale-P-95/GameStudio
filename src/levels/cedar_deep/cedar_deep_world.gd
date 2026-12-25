@@ -25,11 +25,14 @@ const LAYER_EARTH := 2
 ## Sawdust and chips where the loggers cut, wet mud in the cart ruts.
 const LAYER_SAWDUST := 3
 const LAYER_MUD := 4
+const LAYER_GRAVEL := 5
 const RUT_WIDTH := 0.22
 const GROUND_UV_SCALE := 0.14
 const GROUND_NORMAL_DEPTH := 0.8
 ## The trodden earth of the concept is a brown under fallen needles, not a red.
 const EARTH_TINT := Color(0.56, 0.70, 0.82)
+## The pebbles of the bed are wet slate, not the pale gravel of a road.
+const GRAVEL_TINT := Color(0.40, 0.47, 0.52)
 ## The modelled cedars of the two arenas. They keep the cylinder of the blockout as collider.
 const RIDGE_CEDAR := {
 	"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"],
@@ -54,17 +57,34 @@ const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
+## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
+const FALL_LOOK := {
+	"mid_color": Color("#8FCFC6"),
+	"deep_color": Color("#2F8583"),
+	"strands": 2.6,
+	"clear": 0.09,
+}
 ## The water fills the groove that the terrain has for it.
 const SAWMILL_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_sawmill_boulders.json"
+const STREAM_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_stream_boulders.json"
 const RIVER_WIDTH := 4.6
 const RIVER_LOOK := {
-	"water_color": Color("#17303A"),
-	"light_color": Color("#33596A"),
-	"foam_color": Color("#C9D6D2"),
-	"mirror": 0.25,
-	"clearness": 0.45,
-	"threads": 1.0,
+	"water_color": Color("#0F4A52"),
+	"light_color": Color("#2F9A96"),
+	"foam_color": Color("#E4EEE6"),
+	"mirror": 0.3,
 	"flow": "cedar_run",
+	# Clear water over pebbles (plate 103): the bed shows, foam rings the stones, the sun glints.
+	"uniforms":
+	{
+		"alpha_shallow": 0.42,
+		"alpha_deep": 0.78,
+		"depth_fade": 1.1,
+		"foam_strength": 0.7,
+		"foam_distance": 0.17,
+		"glitter": 0.5,
+		"caustics": 0.26,
+	},
 }
 ## The spills that join the river: the same water, shallow and without its baked current.
 const RILL_LOOK := {
@@ -168,7 +188,8 @@ func _terrain_layers() -> Array:
 		["needles", Color("#2F4A3A")],
 		["cedar", Color("#7A5A46")],
 		["straw", Color("#C08A4E")],
-		["mud", Color("#3E2E26")]
+		["mud", Color("#3E2E26")],
+		["gravel", Color("#5C6660")]
 	]
 
 
@@ -179,6 +200,7 @@ func _make_terrain_assets() -> Terrain3DAssets:
 		asset.uv_scale = GROUND_UV_SCALE
 		asset.normal_depth = GROUND_NORMAL_DEPTH
 	assets.get_texture_asset(LAYER_EARTH).albedo_color = EARTH_TINT
+	assets.get_texture_asset(LAYER_GRAVEL).albedo_color = GRAVEL_TINT
 	return assets
 
 
@@ -186,6 +208,8 @@ func _make_terrain_assets() -> Terrain3DAssets:
 func _paint_ground() -> void:
 	var river: Dictionary = layout.data["river"]
 	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 2.5, LAYER_EARTH)
+	# The pebbles of the bed, that the water lets through.
+	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 1.0, LAYER_GRAVEL, 1.0, 0.4)
 	var yard: Dictionary = layout.data["yard_paint"]
 	_paint_spots(yard["earth"], LAYER_EARTH)
 	for poi: Dictionary in layout.pois():
@@ -306,6 +330,14 @@ func _build_river() -> void:
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+	for spot: Array in layout.data.get("falls", []):
+		var fall := Waterfall.new()
+		fall.name = "StreamFall"
+		fall.position = Vector3(float(spot[0]), float(spot[1]), float(spot[2]))
+		fall.rotation_degrees.y = float(spot[3])
+		fall.setup(float(spot[4]), float(spot[5]), 0.0, true, FALL_LOOK)
+		river.add_child(fall)
+		fall.global_position = fall.position
 	# The spill of the pool among the roots, down to the river.
 	for spill: Dictionary in layout.data.get("rills", []):
 		var rill := Brook.new()
@@ -341,18 +373,19 @@ func _build_springs() -> void:
 		add_child(water)
 
 
-## The moving water of the sawmill and the mossy boulders around its step in the stream.
+## The moving water of the sawmill, the boulders around its step and those of the whole stream.
 func _build_sawmill(patches: Dictionary) -> void:
 	var water := SawmillWater.new()
 	water.name = "SawmillWater"
 	water.setup(layout.data["sawmill_water"])
 	add_child(water)
 	_sound_sawmill(water, layout.data["sawmill_water"])
-	var stones := GorgeWalls.new()
-	stones.name = "SawmillBoulders"
-	stones.use(GorgeWalls.DIR, {}, SAWMILL_BOULDERS)
-	add_child(stones)
-	stones.build(patches)
+	for rows: String in [SAWMILL_BOULDERS, STREAM_BOULDERS]:
+		var stones := GorgeWalls.new()
+		stones.name = "SawmillBoulders" if rows == SAWMILL_BOULDERS else "StreamBoulders"
+		stones.use(GorgeWalls.DIR, {}, rows)
+		add_child(stones)
+		stones.build(patches)
 
 
 ## The wheel under the mouth of the flume and the step of the stream below it.

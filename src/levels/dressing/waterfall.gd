@@ -26,8 +26,8 @@ var _clock: DayNightCycle
 
 
 ## `width` and `drop` of the fall in metres; `bow` is the radius of the arc of colours (0: none).
-## A small fall, such as the water over a lock, raises no spray.
-func setup(width: float, drop: float, bow := 0.0, with_spray := true) -> void:
+## A small fall, such as the water over a lock, raises no spray. `look` sets uniforms of the sheets.
+func setup(width: float, drop: float, bow := 0.0, with_spray := true, look := {}) -> void:
 	for sheet in 2:
 		var part := MeshInstance3D.new()
 		part.name = "Sheet%d" % sheet
@@ -37,6 +37,8 @@ func setup(width: float, drop: float, bow := 0.0, with_spray := true) -> void:
 		water.render_priority = sheet
 		water.set_shader_parameter("flow_noise", NOISE)
 		water.set_shader_parameter("width", width)
+		for key: String in look:
+			water.set_shader_parameter(key, look[key])
 		part.material_override = water
 		_place(part, VISIBLE_TO)
 	var foot := Vector3(0.0, 0.05 - drop, THROW + LIP * 0.6)

@@ -152,6 +152,18 @@ def place(h, taken_objects, paths, river, people):
             else:
                 print("senza posto:", kind, (cx, cz))
 
+    for rock in [o for o in out if o["k"] == _name("rock_rooted_boulder")]:  # le radici sul masso sono di un cedro tagliato
+        back = math.radians(rock["yaw"])
+        for step in range(40):                                              # dietro il masso, dove il terreno e' libero
+            side = (step + 1) // 2 * (0.06 if step % 2 else -0.06)
+            x, z = rock["x"] - 4.5 * math.sin(back + side), rock["z"] - 4.5 * math.cos(back + side)
+            clear = all(math.hypot(x - ox, z - oz) > 3.0 + orad for ox, oz, orad in taken if (ox, oz) != (rock["x"], rock["z"]) and math.hypot(ox - rock["x"], oz - rock["z"]) > 0.1)
+            if clear and not any(_segment((x, z), a, b) < 3.3 + half for pts, half in lines for a, b in zip(pts, pts[1:])):
+                put("sawn_stump", x, z, rock["yaw"] + 40.0)
+                break
+        else:
+            print("ceppo del masso senza posto:", rock["x"], rock["z"])
+
     machines = []
     for key, kind, (cx, cz), r in MACHINES:
         for step in range(900):

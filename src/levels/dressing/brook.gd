@@ -24,7 +24,7 @@ const POOL := 1.3
 ## `points` are x, z pairs from the spring down; `height_at` gives the ground at x, z. `look`
 ## replaces uniforms of the water shader (water_color, light_color, foam_color, mirror, clearness).
 ## With `look.flow`, the name of a baked flow map, the river runs on the lake shader instead: its
-## current, its foam and a real mirror.
+## current, its foam and a real mirror; `look.uniforms` then sets any other value of that shader.
 func setup(points: Array, width: float, height_at: Callable, look := {}) -> void:
 	var curve := Curve2D.new()
 	for i in points.size():
@@ -65,6 +65,9 @@ func _flowing(look: Dictionary, width: float, length: float) -> ShaderMaterial:
 	material.set_shader_parameter("flow_map", load(FLOW_MAP % look["flow"]))
 	material.set_shader_parameter("flow_length", length)
 	material.set_shader_parameter("flow_width", width)
+	var extra: Dictionary = look.get("uniforms", {})
+	for key: String in extra:
+		material.set_shader_parameter(key, extra[key])
 	return material
 
 

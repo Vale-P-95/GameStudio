@@ -85,7 +85,7 @@
   "forest_ribboned_stump": {"kit": "forest_ribboned_stump", "steps": [25, 70], "shape": "", "size": [3.4, 3.1, 3.5], "collide": "kit", "visible_to": 220, "shadow": true},
   "forest_rock_flat_slab": {"kit": "forest_rock_flat_slab", "steps": [25, 70], "shape": "", "size": [4.2, 1.0, 3.0], "collide": "kit", "visible_to": 220, "shadow": true},
   "forest_rock_root_cliff": {"kit": "forest_rock_root_cliff", "steps": [35, 90], "shape": "", "size": [12.3, 11.0, 7.3], "collide": "kit", "visible_to": 420, "shadow": true},
-  "forest_rock_rooted_boulder": {"kit": "forest_rock_rooted_boulder", "steps": [25, 70], "shape": "", "size": [4.7, 3.8, 3.5], "collide": "kit", "visible_to": 220, "shadow": true},
+  "forest_rock_rooted_boulder": {"kit": "forest_rock_rooted_boulder", "steps": [25, 70], "shape": "", "size": [4.9, 3.3, 4.7], "collide": "kit", "visible_to": 220, "shadow": true},
   "forest_rock_shards": {"kit": "forest_rock_shards", "steps": [25, 70], "shape": "", "size": [3.7, 1.8, 2.5], "collide": "kit", "visible_to": 220, "shadow": true},
   "forest_rock_stairs": {"kit": "forest_rock_stairs", "steps": [25, 70], "shape": "", "size": [4.4, 2.3, 4.0], "collide": "kit", "visible_to": 220, "shadow": true},
   "forest_rocking_chair": {"kit": "forest_rocking_chair", "steps": [18, 45], "shape": "", "size": [0.8, 1.3, 1.3], "collide": "kit", "visible_to": 80, "shadow": false},
