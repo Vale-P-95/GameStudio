@@ -90,6 +90,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Camminata anti pop-in | inventata | in uso | ha trovato uno scatto ogni 0,4 s | [scheda](#camminata-anti-pop-in-popin_walk) |
 | Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
+| Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 ### Scartate: non rifarle senza un motivo nuovo
@@ -630,6 +631,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud, primo giro su Stillmere: 30 km, 52.891 oggetti controllati, 64 difetti.
 - **Limiti:** fluidità e lampi richiedono il PC; non guarda creature, dialoghi e interni; non giudica la bellezza. Sul PC gira da solo solo per una notte di prova, approvata una volta.
 - **Dove sta:** `tools/godot/playtester/`.
+
+### Import riusato e test in parallelo nella CI
+- **Stato:** in uso (25/12/2026).
+- **Problema:** il giro completo su `main` era arrivato a 70 minuti su un limite di 75: 26 di test, 24 di import, 9 per salvare una cache mai ripresa.
+- **Come funziona:** `import_sidecars.sh` conserva nella cache anche i `.import` scritti da Godot; senza, il motore reimporta ogni modello che non li ha in git (circa 7000). Se un `.import` cambia in git, vince git. `run_tests.sh` divide i file di test in tre processi di durata simile, ognuno con la sua cartella `user://`, e fallisce se un file non è stato eseguito.
+- **Come si usa:** gira da solo. In locale, con Godot 4.7.2 nel percorso: `tools/ci/run_tests.sh 3`. I tempi in `tools/ci/test_seconds.txt` servono solo a bilanciare i gruppi.
+- **Misurato:** su un progetto di prova, da 5 modelli reimportati su 6 a nessuno; un modello cambiato viene reimportato. I tempi veri sono nella PR.
+- **Limiti:** dopo modifiche a molti modelli l'import torna lungo. I file LFS si riscaricano a ogni giro (11 GB, sopra il limite delle cache di GitHub).
+- **Dove sta:** `tools/ci/`, `.github/workflows/godot-ci.yml`.
 
 ## Scartate
 
