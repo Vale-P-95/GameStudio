@@ -105,3 +105,10 @@ Immagine: `production/qa/evidence/environments/floe-tavola-2026-12-26.jpg`. Tele
 | Casa di zolle (`floe_sod_house`) | `floe_sled_shop` | Slitta sui cavalletti, arpioni alla parete, botola sull'acqua per la pesca |
 
 Tavola approvata: `floe-interni-1-casa-lunga-e-officina.jpg`. Immagini: `production/qa/evidence/environments/floe-interni-2026-12-26.jpg`.
+
+### Quarto giro: il campo raccolto (26/12/2026)
+
+- `tavola.py`: gira per ultimo, dopo `campo.py`. Quattro tende grandi ad arco, casa lunga di tre quarti (scala 1,2, giro 32°), casa di zolle accanto al fuoco (9,4; 27,8), un solo falò basso in (-1,5; 33,8) e due stenditoi. Neve pulita fra campo, riva e rupe.
+- Un posto per ogni lavoro: pelli davanti alla casa di zolle; calderone, stufa e tavolo dietro di lei; legna e dispensa verso la ghiacciaia; kayak al riparo della seconda tenda; reti ai piedi del pontile.
+- Il vecchio campo a nord sulla banchisa sta ora sul ripiano dell'orlo, (17; -42), dietro lo sperone.
+- `rupe.py`: via il dente di roccia dietro la scala, spalla più bassa davanti: la scala si legge contro il cielo. Grotta più larga che alta. `camp_walk` passa fra la casa lunga e la casa di zolle.
