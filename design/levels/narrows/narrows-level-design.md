@@ -63,7 +63,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 - **Luce.** Giorno e notte (D-056), preset alba, mattino, mezzogiorno, tramonto e notte; il riposo li scorre in ordine.
 - **Suono.** Il villaggio dei barcaioli su tutta la terra e la risacca lungo le due rive.
 
-- **Interni.** Nove stanze sulla tavola approvata `narrows-interni-concept.jpg`. Le porte stanno in `narrows_rooms.json`; le case non elencate restano chiuse.
+- **Interni.** Sedici stanze: nove sulla tavola approvata `narrows-interni-concept.jpg`, sette del 26/12/2026 (osservatorio e veleria sulle loro tavole approvate, le altre dalle case già in gioco). Le porte stanno in `narrows_rooms.json`; le case non elencate restano chiuse. La stessa stanza può stare dietro più porte, mai in due case vicine (`places`).
 
 | Casa | Stanze | Cosa racconta |
 | --- | --- | --- |
@@ -72,10 +72,16 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 | Casa del sale (`coast_gallery_houses`) | `nr_salt_house`, `nr_salt_up` | Pesce ad asciugare, ghiaccio e sale; sopra, il letto fatto con una barca |
 | Bottega delle conchiglie (`coast_shell_house`) | `nr_shell_shop`, `nr_shell_up` | Banco di conchiglie e coralli; sopra, la camera di chi ci lavora |
 | Case nello scafo (`coast_boat_cabin_*`) | `nr_hull_cabin` | Una barca rovesciata: costole di legno, oblò, canne e reti |
+| Osservatorio (`coast_terrace_observatory`) | `nr_observatory`, `nr_observer_home` | Il telescopio punta alla fessura della cupola; il ballatoio si percorre; dalla botola si scende nella casa del guardiano |
+| Bottega della terrazza delle vele (`coast_row_workshop`) | `nr_sail_loft` | Una vela a metà cucitura scende dal soppalco sul tavolo lungo |
+| Torre delle maree (`coast_tide_tower`) | `nr_tide_tower` | Il pozzo in contatto col mare muove la ruota di rame: si legge quanto è alta la marea |
+| Casa della banchina (`coast_quay_house`) | `nr_quay_house` | Cucina di pescatori: il pescato sul tavolo, il camino, i letti a castello |
+| Case alte del quartiere rosa (`coast_lee_tall`) | `nr_lee_house` | Chi costruisce aquiloni e segnavento prova il vento con un mantice |
+| Casa rosa (`coast_house_pink`) | `nr_pink_house` | Due anziani, agrumi nel bow-window, marmellate per il porto |
 
 ## 5. Verifiche
 
-- Interni: `production/qa/evidence/environments/narrows-interni-2026-12-23.jpg`, tavola approvata sopra e stanze nel gioco sotto.
+- Interni: `production/qa/evidence/environments/narrows-interni-2026-12-23.jpg`, tavola approvata sopra e stanze nel gioco sotto; seconda serie `narrows-interni-nuovi-2026-12-26.jpg`.
 - `tools/godot/verify_narrows.tscn`: una capsula percorre gli undici sentieri nei due sensi. All'ultima prova: 1 intoppo su 11 percorsi (una barca a remi sul sentiero della banchina). La barca è stata spostata nei dati, ma la prova non è stata ripetuta.
 - `tests/unit/levels/test_narrows_layout.gd`: catalogo, pezzi e pareti presenti, ciclo delle luci, quote del porto e del banco, colori delle rive.
 - `tools/godot/narrows_shots.tscn`: undici inquadrature per il confronto con il concept. Con il renderer software e qualità bassa: 850-1.410 chiamate di disegno, 1,6-2,4 milioni di primitive.

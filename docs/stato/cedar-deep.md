@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): le pareti della valle coperte di cedri giganti, fila su fila nella foschia. Si regola in `tools/art/sky/ranges/cedar_deep.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Luce portata verso la tavola dei boscaioli: sole basso dietro il villaggio, raggi d'oro, lanterne accese anche di giorno, fondo grigio-azzurro che vela i cedri lontani senza farli viola (`cedar_deep_light_presets.json`). Costo in QHD da misurare.
 - Cortecce nuove con rilievo vero su tutti i cedri, i ceppi, i tronchi caduti, le radici, l'acero e la felce arborea: otto cortecce diverse: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Suolo del bosco con dossi e sentieri, carbonai, resina, erbolaria, villaggio sulle funi, collezionabili (23 pezzi).
@@ -24,7 +25,6 @@ Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima d
 - In QHD le viste sul torrente stanno a 18,5-19,6 ms, sopra i 16,7. Main era più svelto fino a `ef28447f` (pozza 16,87): il rincaro è in verifica nel lavoro sulle prestazioni.
 - Tavole non ancora in gioco: 115 (bacino con grotta di radici), 116 (torre a pagoda), 117 (portineria e stendardi sul ponte di cedro caduto), 105 (passerelle), 113 (tenda e ringhiera del piazzale), 110 (torcia, braciere, lampade a fungo), 102 (muschio a barba, fiori bianchi), 101 (cedro con contrafforte di assi).
 - Villaggio ricomposto: misura sul PC da fare (nel cloud, progetto ridotto: primo giro 1877 → 1886 MB; secondo giro 1998 → 2004 MB, chiamate di disegno 3259 → 3206 e triangoli 2,89 → 3,66 milioni nella vista della tavola).
-- Altre case del villaggio con porta ma senza interno: `forest_loggers_house`, `forest_cliff_house`, `forest_gallery_house`.
 - Colori del villaggio: i cedri lontani escono viola per la foschia blu-viola, i tronchi vicini troppo arancio per luce e tinte. Segnalato a chi cura luce e cortecce, con le prove.
 - Misure sul PC non complete (erbolaria fino a 34k triangoli, cascata 31k).
 - Manca la clip per la strada conosciuta a 9 m/s (vedi wren.md).

@@ -6,8 +6,9 @@ extends Node3D
 const FLAME := Vector3(0.0, 2.12, 0.55)
 const COLOUR := Color(1.0, 0.68, 0.36)
 const ENERGY := 2.4
-## Beyond this the flame and its halo are not drawn (m); the glass of the model is enough.
-const GLOW_SEEN := 80.0
+## Beyond this the flame and its halo are not drawn (m); the glass of the model is enough. With
+## what DrawDistance adds it is past the end of the halo's own fade (lamp_glow.gdshader).
+const GLOW_SEEN := 90.0
 ## Seconds between two looks for the clock while none is found.
 const SEEK_EVERY := 2.0
 

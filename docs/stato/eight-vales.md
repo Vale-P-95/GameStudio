@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): catene innevate cotte nel cielo al posto delle montagne modellate (69 MB di memoria video in meno); cumuli. Si regola in `tools/art/sky/ranges/eight_vales.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero su ginkgo, glicine, ginepro, cedri (variante propria), pini di rupe aceri (due varianti proprie), ciliegi, gelsi, frutteto e albero dei desideri: [elenco](../../design/art/cortecce-per-terra.md).
 - Erba alleggerita, risaie, pinnacoli, poderi e mercato, scrigni.
 - Roccia scavata dietro le cascate, valle coltivata, eremo del campanaro, acqua al mulino (PR 753).

@@ -84,6 +84,19 @@ func test_level_switches_keep_their_distance() -> void:
 	assert_float(far.visibility_range_end).is_greater(900.0)
 
 
+## A chair of the Plains ended where a wall of the same container changed level: it was taken for
+## a switch, never softened, and jumped into view a few steps from Wren.
+func test_a_thing_elsewhere_that_starts_there_is_not_the_next_level() -> void:
+	var chair := _box(70.0)
+	var wall := _box(900.0)
+	wall.visibility_range_begin = 70.0
+	wall.position.x = 12.0
+	_land.add_child(chair)
+	_land.add_child(wall)
+	_softener.soften(chair)
+	assert_float(chair.visibility_range_end).is_greater(70.0)
+
+
 func test_level_in_a_scene_of_its_own_keeps_its_distance() -> void:
 	var piece := Node3D.new()
 	var near_scene := Node3D.new()
@@ -155,7 +168,6 @@ func test_a_large_piece_lives_until_its_edge_is_far() -> void:
 
 func test_every_scatter_shader_dissolves_far_away() -> void:
 	for shader in [
-		"interior_kit",
 		"kit_leaves",
 		"kit_surface",
 		"land_line",
@@ -166,3 +178,12 @@ func test_every_scatter_shader_dissolves_far_away() -> void:
 	]:
 		var path := "res://assets/art/shaders/%s.gdshader" % shader
 		assert_str((load(path) as Shader).code).contains("far_shown(")
+	var rooms := load("res://assets/art/shaders/interior_kit_body.gdshaderinc") as ShaderInclude
+	assert_str(rooms.code).contains("far_shown(")
+
+
+## A line that skips the shadows stays in full sun inside a vault: orange wedges and specks.
+func test_the_line_of_the_stones_takes_the_shadows() -> void:
+	var line := load(LandDressing.OUTLINE_SHADER) as Shader
+	assert_str(line.code).not_contains("shadows_disabled;")
+	assert_str(line.code).contains("LIGHT_VERTEX")

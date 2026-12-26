@@ -3,9 +3,11 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): montagne nere e innevate a est, costa bianca e bassa oltre il mare, strisce di nubi basse. Si regola in `tools/art/sky/ranges/floe.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero sul pino gelato e su alberi morti, albero delle campane, betulla e salice nano: [elenco](../../design/art/cortecce-per-terra.md).
 - Riva dei cacciatori (16 pezzi), memoria del suolo all'accampamento, luoghi con una funzione (PR 762).
 - Interni di avamposto e ghiacciaia arredati e visitabili (PR 756).
+- Interni (26/12): casa lunga di ossa e officina delle slitte, dalla tavola approvata. L'officina sta dietro la porta delle due case di zolle: la rimessa `floe_sled_shop` è aperta e non ha porta. I sacchi davanti alla ghiacciaia a est sono spostati di 1,3 m: coprivano la soglia.
 - Banchisa a mosaico, segnale di fuoco, campo ricomposto per funzioni; primo piano riempito per gruppi e orme lungo i giri dei paesani (`extra_vita.py`, `tracks()` in `gen_camp.py`).
 - Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili (PR 774).
 - Luce portata verso le tavole: crepuscolo più scuro, neve e cielo senza più lilla, oro solo vicino al sole.

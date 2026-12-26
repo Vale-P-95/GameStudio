@@ -146,8 +146,9 @@ def door(mb, R, w=1.1, h=2.1, arch=True, col=None, stones=True, step=True, open_
             else: leaf()
             with put(mb, r*.58, -.12, h*.46, 0, 90): lathe(mb, [(.045, 0, .8), (.062, .012, 1.2), (.045, .024, .8)], IRON, n=8)
         blade(mb, R, (r, .03, .4), .05, .01, .1, 0, 0); mb = body; q = mb.M @ Vector((-r, -.045, 0)); X_ = mb.M.to_3x3() @ Vector((1, 0, 0)); DOORS.append((lf, tuple(round(k, 3) for k in q), round(math.degrees(math.atan2(X_.y, X_.x)), 1), round(w, 2), round(h, 2)))
-    n = 6; pts = [(-r, -.010, 0), (r, -.010, 0)]+([(r*math.cos(math.pi*i/n), -.010, h-r+r*math.sin(math.pi*i/n)) for i in range(n+1)] if arch else [(r, -.010, h), (-r, -.010, h)])
-    with tint(mb, '#3A2C24'): mb.add(pts, [tuple(range(len(pts)))], [uv(PLASTER, .5, .5)]*len(pts), [.5]*len(pts), smooth=False)
+    n = 6; yb = -.050 if C.lod else -.010                                                           # da lontano non c'e' il vano: il fondo scuro sta davanti ad assi e muro (dentro lo spessore dell'anta), o la porta aperta si chiude da sola
+    pts = [(-r, yb, 0), (r, yb, 0)]+([(r*math.cos(math.pi*i/n), yb, h-r+r*math.sin(math.pi*i/n)) for i in range(n+1)] if arch else [(r, yb, h), (-r, yb, h)])
+    with tint(mb, '#403A3A' if C.lod else '#3A2C24'): mb.add(pts, [tuple(range(len(pts)))], [uv(PLASTER, .5, .5)]*len(pts), [.5]*len(pts), smooth=False)
     if stones and arch:
         n = L3(9, 7, 5); quad(mb, [(-r-.16, -.006, 0), (r+.16, -.006, 0), (r+.16, -.006, h+.04), (-r-.16, -.006, h+.04)], DARK, 1.)
         for i in range(n):

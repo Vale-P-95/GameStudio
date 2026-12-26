@@ -17,9 +17,15 @@ const COOL := Color("#9FA9B8")
 const DENSITY := 0.66
 ## The puffs are born this far down the flue (m): they are already thick when they come out.
 const FLUE := 1.2
+## Seconds between two looks at the distance: it thins out before it is no longer drawn.
+const LOOK_EVERY := 0.1
 
 ## Width of a puff at the mouth of the chimney (m).
 @export var size := 0.55
+
+var _look: ShaderMaterial
+var _wait := 0.0
+var _shown := 1.0
 
 
 func _ready() -> void:
@@ -35,15 +41,32 @@ func _ready() -> void:
 	process_material = _motion()
 	var card := QuadMesh.new()
 	card.size = Vector2.ONE * size
-	var look := ShaderMaterial.new()
-	look.shader = SMOKE_SHADER
-	look.set_shader_parameter("flow_noise", FLOW_NOISE)
-	look.set_shader_parameter("lit_color", LIT)
-	look.set_shader_parameter("cool_color", COOL)
-	look.set_shader_parameter("density", DENSITY)
-	look.set_shader_parameter("life_time", LIFE)
-	card.material = look
+	_look = ShaderMaterial.new()
+	_look.shader = SMOKE_SHADER
+	_look.set_shader_parameter("flow_noise", FLOW_NOISE)
+	_look.set_shader_parameter("lit_color", LIT)
+	_look.set_shader_parameter("cool_color", COOL)
+	_look.set_shader_parameter("density", DENSITY)
+	_look.set_shader_parameter("life_time", LIFE)
+	card.material = _look
 	draw_pass_1 = card
+	# Neighbouring chimneys look in different frames.
+	_wait = LOOK_EVERY * fposmod(global_position.x * 0.37 + global_position.z * 0.61, 1.0)
+
+
+func _process(delta: float) -> void:
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = LOOK_EVERY
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or visibility_range_end <= 0.0:
+		return
+	var far := camera.global_position.distance_to(global_position)
+	var shown := HearthFire.shown_from(far, visibility_range_end)
+	if shown != _shown:
+		_shown = shown
+		_look.set_shader_parameter("density", DENSITY * shown)
 
 
 func _motion() -> ParticleProcessMaterial:

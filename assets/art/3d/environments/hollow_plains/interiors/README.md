@@ -67,6 +67,8 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `marsh_wash_home` | Casa sopra la lavanderia | 8,15 x 6,29 x 5,15 | 295.961 | 36 | fuori |
 | `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,28 x 5,98 x 3,48 | 279.511 | 14 | fuori |
 | `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,67 x 7,67 x 4,38 | 247.087 | 12 | fuori |
+| `floe_bone_hall` | Costa di Floe, casa lunga fra le costole di balena | 7,24 x 10,5 x 4,02 | 338.920 | 12 | fuori |
+| `floe_sled_shop` | Costa di Floe, officina delle slitte e degli arpioni | 8,4 x 6,8 x 4,2 | 338.030 | 12 | fuori |
 | `ev_teahouse` | Eight Vales, casa del tè, sala | 8,9 x 6,8 x 2,92 | 273.048 | 20 | fuori, `ev_teahouse_up` |
 | `ev_teahouse_up` | Eight Vales, casa del tè, camere | 7,2 x 5,5 x 4,0 | 228.604 | 20 | `ev_teahouse` |
 | `ev_corner_shop` | Eight Vales, bottega d'angolo | 7,3 x 6,0 x 2,85 | 346.943 | 36 | fuori (due porte) |
@@ -90,6 +92,13 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `nr_shell_shop` | Narrows, bottega delle conchiglie | 6,4 x 5,8 x 2,8 | 361.785 | 44 | fuori, `nr_shell_up` |
 | `nr_shell_up` | Narrows, bottega delle conchiglie, piano di sopra | 6,6 x 5,8 x 4,45 | 326.339 | 10 | `nr_shell_shop` |
 | `nr_hull_cabin` | Narrows, cabina nello scafo | 7,84 x 5,71 x 3,54 | 200.021 | 32 | fuori |
+| `nr_observatory` | Narrows, osservatorio, sala del telescopio | 8,6 x 8,6 x 6,9 | 320.527 | 10 | fuori, `nr_observer_home` |
+| `nr_observer_home` | Narrows, osservatorio, casa del guardiano | 8,2 x 6,6 x 3,6 | 342.100 | 17 | `nr_observatory` |
+| `nr_sail_loft` | Narrows, veleria nella bottega della terrazza | 7,2 x 10 x 5,4 | 378.279 | 20 | fuori |
+| `nr_tide_tower` | Narrows, torre delle maree | 7,7 x 7,7 x 4,4 | 247.457 | 14 | fuori |
+| `nr_quay_house` | Narrows, casa della banchina | 8,6 x 6,4 x 2,5 | 374.355 | 23 | fuori |
+| `nr_lee_house` | Narrows, casa di chi fa aquiloni | 7,6 x 6,2 x 4,9 | 313.137 | 18 | fuori |
+| `nr_pink_house` | Narrows, casa rosa dei due anziani | 8,4 x 6,6 x 3,12 | 344.995 | 13 | fuori |
 | `cd_long_house` | Cedar Deep, casa lunga dei taglialegna | 7,8 x 6,2 x 4,35 | 261.716 | 16 | fuori |
 | `cd_root_hut` | Cedar Deep, capanna fra le radici | 6,7 x 6,1 x 2,7 | 220.997 | 12 | fuori |
 | `cd_a_frame` | Cedar Deep, capanna a spioventi | 6,0 x 6,2 x 5,6 | 261.787 | 27 | fuori |
@@ -99,11 +108,20 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `cd_great_loft` | Cedar Deep, casa alta, stanza del registro | 8,6 x 6,9 x 4,7 | 362.576 | 10 | fuori (ballatoio), `cd_great_hall` |
 | `cd_ring_west` | Cedar Deep, casa tonda a ovest, dormitorio | 7,5 x 7,5 x 4,9 | 304.165 | 11 | fuori |
 | `cd_ring_east` | Cedar Deep, casa tonda a est, corderia | 7,5 x 7,5 x 4,9 | 301.411 | 9 | fuori |
+| `cd_infirmary` | Cedar Deep, casa dei boscaioli, infermeria | 8,6 x 6 x 4,2 | 333.101 | 13 | fuori |
+| `cd_cold_larder` | Cedar Deep, casa contro la roccia, dispensa fredda | 6,8 x 5,6 x 3,95 | 275.197 | 14 | fuori |
+| `cd_carvers` | Cedar Deep, casa della loggia, bottega degli intagliatori | 9 x 6,2 x 4,25 | 340.250 | 14 | fuori |
+| `cd_hearth_school` | Cedar Deep, seconda casa dei boscaioli, casa dei bambini | 8,2 x 6,2 x 2,77 | 311.753 | 11 | fuori |
 | `granary_room` | Granaio tondo | 7,24 x 7,24 x 4,9 | 103.822 | 11 | fuori |
 | `paper_loft` | Scrivenhold, stenditoio dei cartai | 8,4 x 8,5 x 5,4 | 229.156 | 8 | `paper_shop` |
+| `sh_lock_keeper` | Scrivenhold, casa della chiusa | 8 x 6,4 x 4,9 | 307.485 | 11 | fuori |
+| `sh_wing_study` | Scrivenhold, alloggio dei copisti nelle ali lunghe | 9 x 7 x 3,42 | 253.653 | 16 | fuori |
 | `paper_shop` | Scrivenhold, bottega dei cartai | 8,4 x 11,0 x 4,1 | 343.778 | 12 | fuori, `paper_loft` |
 | `windmill_base` | Mulino di pietra, macine e letto del mugnaio | 7,8 x 7,8 x 4,6 | 203.127 | 17 | fuori, `windmill_top` |
 | `windmill_top` | Mulino di pietra, soffitta degli ingranaggi | 7,8 x 7,8 x 5,0 | 134.803 | 16 | `windmill_base`, fuori |
+| `hp_row_parlour` | Case a schiera del borgo, cucina di una famiglia di sette | 7,2 x 6,4 x 2,7 | 241.646 | 31 | fuori |
+| `hp_row_workroom` | Case a schiera del borgo, bottega della cappellaia | 7,2 x 6,4 x 2,7 | 283.204 | 12 | fuori |
+| `hp_post_mill` | Mulino di legno su palo | 7,4 x 6,6 x 4,6 | 260.557 | 12 | fuori |
 
 ## Misure: tutto sta su Wren
 
@@ -116,8 +134,13 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 
 - **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
+- **Narrows, seconda serie** (`_70.py` ... `_77.py`, senza la 75), a misura: osservatorio 32,7 m²; casa del guardiano 24,3; veleria 26,1; torre delle maree 22; casa della banchina 24,6; casa degli aquiloni 19,1; casa rosa 25,6 m² percorribili.
+- **Floe, seconda serie** (`_78.py`, `_79.py`), a misura: casa lunga di ossa 29,2 m²; officina delle slitte 19,5 m² percorribili.
+- **Hollow Plains, case a schiera e mulini di legno** (`_80.py`, `_82.py`), a misura: casa di famiglia 15,2 m²; casa della cappellaia 17; mulino su palo 19,7 m² percorribili.
+- **Scrivenhold, seconda serie** (`_83.py`, `_84.py`), a misura: guardiano della chiusa 24,2 m²; alloggio dei copisti 27,6 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
+- **Altre case dei boscaioli di Cedar Deep** (`_58.py` ... `_61.py`), a misura: infermeria 20,7 m²; dispensa fredda 14,3 m²; intagliatori 22,9 m²; casa dei bambini 23 m² percorribili.
 - **Revisione del 23/12/2026** (`_19.py`): dodici stanze che erano vuote, buie o di un colore solo hanno arredi, tappeti, lanterne e luce nuovi.
 - **Revisione del 24/12/2026** (`_20.py` … `_29.py`): altre 51 stanze di tutte le terre, ognuna con pezzi propri e una piccola storia leggibile (la vigilia della regata, il cero dell'anno, i musici della locanda, la ruota del timone). Luce ricalcolata, pavimento percorribile mai sotto 11 m². Tavola prima e dopo: `production/qa/evidence/environments/interni-revisione-2026-12-24.jpg`. Restano da rivedere le stanze che non compaiono in nessun `enrich('…')` dei file `_19` … `_29`.
 - **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
@@ -182,14 +205,16 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 `InteriorVisits` (`src/levels/interiors/interior_visits.gd`) porta Wren dentro e fuori: la stanza si costruisce quando si entra e si libera quando si esce, quindi all'aperto non pesa.
 
 - **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
+  Le case a schiera alternano `hp_row_parlour` e `hp_row_workroom` per tipo di casa; nel mulino di legno si entra dalla porta dietro, in cima alla scala.
   Il mulino di pietra ha due ante: quella a terra dà su `windmill_base`, quella sul ballatoio su `windmill_top`. Dei due granai tondi
   (`data/zones/granai.json`) si entra nel primo, `granary_round_a`, salendo la scala a pioli; l'altro ha l'anta chiusa.
 - **Scrivenhold**: `ways` di `hold_paper_bindery` in `scrivenhold_objects.json`, sulla bottega dei cartai (`paper_shop`, con la soffitta `paper_loft`).
+  `ways` di `hold_mill_house` sulla casa della chiusa (`sh_lock_keeper`). Le ali lunghe con l'alloggio dei copisti (`sh_wing_study`) sono in `scrivenhold_rooms.json`, una per posto.
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
-- **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
+- **Floe**: `doors` e `ways` di `floe_outpost`, `floe_ice_house`, `floe_bone_hall` e `floe_sod_house` in `floe_objects.json`.
 - **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda).
 - **Narrows**: `src/levels/narrows/data/narrows_rooms.json`, stesso formato. Tamburi e sale comunicano al piano di sopra attraverso la galleria coperta, che dalla strada non si raggiunge.
-- **Cedar Deep**: `src/levels/cedar_deep/data/cedar_deep_rooms.json`, stesso formato. La casa lunga ha un vano con due battenti che danno sulla stessa stanza. Le due case tonde sono lo stesso modello: la corderia si riconosce dal punto (`places`), l'altra è il dormitorio. Nella casa alta la scala interna unisce sala e stanza del registro, e il ballatoio dà sul piano di sopra. La porta della segheria sta sulla parete di fondo del capannone (`MILL_DOOR` in `village_kit/sawmill.py`).
+- **Cedar Deep**: `src/levels/cedar_deep/data/cedar_deep_rooms.json`, stesso formato. La casa lunga ha un vano con due battenti che danno sulla stessa stanza. Le due case tonde sono lo stesso modello: la corderia si riconosce dal punto (`places`), l'altra è il dormitorio. Lo stesso vale per le due case dei boscaioli: infermeria nel punto indicato, casa dei bambini nell'altra. Nella casa alta la scala interna unisce sala e stanza del registro, e il ballatoio dà sul piano di sopra. La porta della segheria sta sulla parete di fondo del capannone (`MILL_DOOR` in `village_kit/sawmill.py`).
 
 Eight Vales, Narrows e Cedar Deep leggono la loro tabella con `HouseRooms` (`src/levels/interiors/house_rooms.gd`).
 

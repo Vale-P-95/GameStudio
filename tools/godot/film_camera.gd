@@ -4,12 +4,14 @@
 ##   godot --path . --write-movie out/film.avi --fixed-fps 60 --resolution 960x540 \
 ##     res://tools/godot/film_camera.tscn -- <scene> <turn|fight|walk> <x,y,z> <degrees> <seconds> \
 ##     [x,z x,z ...]
+## room:<name> instead of the scene films a furnished room: <x,y,z> then starts from its middle.
 ## <degrees> where she looks at the start; the points after are the way of the walk. The film has a
 ## head to cut off: "film from <frame>" is printed when it begins.
 extends Node
 
 const CameraFoe := preload("res://tools/godot/playtester/camera_foe.gd")
 const CameraGaze := preload("res://tools/godot/playtester/camera_gaze.gd")
+const PLAYER := "res://src/gameplay/player/player.tscn"
 ## Frames the place has to settle.
 const HEAD := 40
 ## Seconds of a whole turn on the spot.
@@ -32,7 +34,8 @@ func _ready() -> void:
 		var flat := point.split_floats(",")
 		_way.append(Vector2(flat[0], flat[1]))
 	RenderingServer.render_loop_enabled = false
-	var place: Node = (load(words[0]) as PackedScene).instantiate()
+	var room := StringName(words[0].trim_prefix("room:") if words[0].begins_with("room:") else "")
+	var place: Node = (load(PLAYER if room else words[0]) as PackedScene).instantiate()
 	add_child(place)
 	await _ticks(8)
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
@@ -43,12 +46,14 @@ func _ready() -> void:
 	for group: String in ["creature_placeholder", "creature_spawn", "scene_trigger"]:
 		for node in get_tree().get_nodes_in_group(group):
 			node.queue_free()
-	_wren = place.find_children("*", "Player", true, false)[0]
+	_wren = place if room else place.find_children("*", "Player", true, false)[0]
 	_wren.read_device_input = false
 	if place is SentinaGraybox:
 		(place as SentinaGraybox).set_water("low")
 		while (place as SentinaGraybox).is_water_moving():
 			await get_tree().physics_frame
+	if room:
+		_go_in(room)
 	_wren.global_position = _spot + Vector3.UP * 0.1
 	_wren.velocity = Vector3.ZERO
 	_wren.reset_physics_interpolation()
@@ -70,6 +75,20 @@ func _ready() -> void:
 		"walk":
 			await _walk()
 	get_tree().quit()
+
+
+## Into a room with no land around it.
+func _go_in(id: StringName) -> void:
+	var data := InteriorRoom.load_data()
+	var room := InteriorRoom.new()
+	add_child(room)
+	room.build(id, data)
+	var visits := InteriorVisits.new()
+	visits.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(visits)
+	visits.call("_close_perimeter", room, data["rooms"][String(id)])
+	_wren.camera_rig.spring_limit = visits.indoor_spring
+	_wren.camera_rig.ceiling = float(data["rooms"][String(id)]["size"][2]) - 0.3
 
 
 func _turn() -> void:
