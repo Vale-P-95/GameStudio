@@ -104,6 +104,10 @@ static func _add_ambient(holder: Node3D) -> void:
 	dust.name = "SkidDust"
 	dust.one_shot = false
 	holder.add_child(dust)
+	var splash := WaterSplash.burst(Vector3.FORWARD, 0.0)
+	splash.name = "WaterSplash"
+	splash.one_shot = false
+	holder.add_child(splash)
 	var lamps: Array[Dictionary] = [
 		LampGlow.lamp(Vector3.ZERO, Color.WHITE, Vector2.ONE * 0.1, 1, true, true)
 	]
