@@ -1,6 +1,8 @@
 extends GdUnitTestSuite
 ## Cloths, signs and hives of the lands: the places are found and the loops go to the nearest.
 
+const STILLMERE_PIECES := "res://src/levels/stillmere/data/stillmere_levels.json"
+const STILLMERE_LIFE := "res://src/levels/life/data/stillmere_life.json"
 const LAYOUT := "res://src/levels/%s/data/%s_layout.json"
 
 
@@ -110,3 +112,68 @@ func test_birds_that_have_left_do_not_call() -> void:
 	kite.wait = 0.0
 	sounds._process(0.1)
 	assert_bool(kite.player.playing).is_true()
+
+
+func _nature_of(land: String) -> AirSounds:
+	var sounds: AirSounds = auto_free(AirSounds.new())
+	var layout := StillmereLayout.load_file(LAYOUT % [land, land])
+	var path := "res://src/levels/life/data/%s_life.json" % land
+	var life: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	sounds.add_nature(life["sounds"], layout.data["objects"], layout.data.get("lines", {}), _flat)
+	return sounds
+
+
+func test_every_sound_of_nature_has_its_file_and_its_places() -> void:
+	var heard: Array[StringName] = []
+	for land: String in [
+		"cedar_deep", "hollow_plains", "eight_vales", "floe", "narrows", "scrivenhold"
+	]:
+		var sounds := _nature_of(land)
+		for sound in sounds.nature:
+			assert_int(sounds.nature[sound].places.size()).is_greater(3)
+			heard.append(sound)
+		for kind in sounds.tellers:
+			assert_int(sounds.tellers[kind].places.size()).is_greater(1)
+			heard.append(kind)
+	# Stillmere keeps its pieces in a file of their own.
+	var marsh: AirSounds = auto_free(AirSounds.new())
+	var levels: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(STILLMERE_PIECES))
+	var marsh_life: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(STILLMERE_LIFE))
+	marsh.add_nature(marsh_life["sounds"], levels["pieces"], {}, _flat)
+	assert_int(marsh.nature[&"stillmere_reeds"].places.size()).is_greater(3)
+	assert_int(marsh.tellers[&"stillmere_heron"].places.size()).is_greater(1)
+	heard.append_array([&"stillmere_reeds", &"stillmere_heron"])
+	for sound in AirSounds.NATURE_LOOPS:
+		assert_bool(heard.has(sound)).is_true()
+		for take in int(AirSounds.NATURE_LOOPS[sound]["takes"]):
+			var path := AirSounds.NATURE_BED % [sound, take + 1]
+			assert_bool(ResourceLoader.exists(path)).is_true()
+	for kind in AirSounds.NATURE_NOW_AND_THEN:
+		assert_bool(heard.has(kind)).is_true()
+		assert_object(Sfx.takes(AirSounds.TAKES % kind)).is_not_null()
+
+
+func test_a_loop_of_nature_keeps_its_take_at_each_place() -> void:
+	var camera: Camera3D = auto_free(Camera3D.new())
+	add_child(camera)
+	camera.make_current()
+	var sounds: AirSounds = auto_free(AirSounds.new())
+	var pieces := [{"k": "sage_bush", "x": 0.0, "z": 0.0}, {"k": "sage_bush", "x": 100.0, "z": 0.0}]
+	sounds.add_nature([{"sound": "plains_grass", "pieces": ["sage_bush"]}], pieces, {}, _flat)
+	add_child(sounds)
+	var grass := sounds.nature[&"plains_grass"]
+	for i in 30:
+		sounds._process(0.1)
+	var first := grass.player.stream
+	assert_bool(grass.player.playing).is_true()
+	camera.global_position = Vector3(100, 0, 0)
+	for i in 60:
+		sounds._process(0.1)
+	assert_bool(grass.player.playing).is_true()
+	assert_object(grass.player.stream).is_not_same(first)
+
+
+func test_birds_of_the_day_sleep_at_night() -> void:
+	assert_bool(AirSounds.is_day(12.0)).is_true()
+	assert_bool(AirSounds.is_day(23.0)).is_false()
+	assert_bool(AirSounds.is_day(3.0)).is_false()

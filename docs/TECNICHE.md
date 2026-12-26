@@ -524,7 +524,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex, pillow; Blender non serve). `build.py` lo lancia da solo su ogni pezzo che costruisce. Per le piante: `python tools/blender/flora/relevel.py tree_<nome>`.
 - **Risultati:** @@
 - **Limiti:** ciuffi d'erba, grano e cespugli ripetuti a centinaia (Pianure, oltre 35-60 m) hanno troppo pochi triangoli per restare uguali. Gli alberi grandi hanno ancora la chioma costruita a parte.
-- **Provato e scartato:** `Decimate` di Blender (mescola il nero delle fughe con le pietre: muro scuro); rimettere il verde del modello ricco sulle pietre di quello vecchio (le pietre cambiano lo stesso); togliere fili d'erba a caso invece che i meno visibili (peggio nelle prove sul grano); contare la superficie persa senza quella spazzata dai bordi (un pezzo di muro scivolava sulla porta, i tetti si aprivano: E-195).
+- **Provato e scartato:** `Decimate` di Blender (mescola il nero delle fughe con le pietre: muro scuro); rimettere il verde del modello ricco sulle pietre di quello vecchio (le pietre cambiano lo stesso); togliere fili d'erba a caso invece che i meno visibili (peggio nelle prove sul grano); contare la superficie persa senza quella spazzata dai bordi (un pezzo di muro scivolava sulla porta, i tetti si aprivano: E-201).
 - **Dove sta:** `tools/blender/village_kit/relod.py`, `tools/blender/flora/relevel.py`; test `tests/unit/levels/test_same_shape_levels.gd`.
 
 ### Controllo delle comparse tra i livelli di dettaglio

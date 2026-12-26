@@ -175,5 +175,9 @@
    "hours": [8, 19],
    "in_rain": false
   }
- ]
+ ],
+  "sounds": [
+    {"sound": "hold_swifts", "pieces": ["hold_timber_house", "hold_paper_house", "hold_corner_house", "hold_roof_chimney"], "height": 14},
+    {"sound": "hold_beam", "pieces": ["hold_timber_house", "hold_paper_house", "hold_corner_house", "hold_mill_house"], "height": 3}
+  ]
 }

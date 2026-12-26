@@ -114,21 +114,24 @@ func _build(data: Dictionary) -> void:
 	_add_sounds(data)
 
 
-## Cloths, signs, chimes, hives, birds and the crack of the ice are heard too.
+## Cloths, signs, chimes, hives, birds, the crack of the ice and the sounds of nature too.
 func _add_sounds(data: Dictionary) -> void:
 	var sounds := AirSounds.new()
 	var layout := _world.get("layout") as StillmereLayout
+	var specs: Array = data.get("sounds", [])
 	if layout != null:
 		var height_at := Callable(_world, "height_at")
 		sounds.add_pieces(layout.data.get("objects", []), height_at)
 		var lines: Dictionary = layout.data.get("lines", {})
 		for crack: Array in lines.get("crevasse", []):
 			sounds.add_crack(crack, height_at)
+		sounds.add_nature(specs, layout.data.get("objects", []), lines, height_at)
 	# Stillmere keeps its pieces in a file of their own.
 	var levels: Variant = _world.get("levels_path")
 	if levels is String and FileAccess.file_exists(levels):
 		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(levels))
 		sounds.add_pieces(pieces.get("pieces", []), Callable(_world, "height_at"))
+		sounds.add_nature(specs, pieces.get("pieces", []), {}, Callable(_world, "height_at"))
 	var flocks: Array = data.get("flocks", [])
 	for i in flocks.size():
 		var flock := items[i]
