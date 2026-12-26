@@ -38,6 +38,15 @@ var _music_player := AudioStreamPlayer.new()
 var _ambience_player := AudioStreamPlayer.new()
 
 
+## The player of a land built from code: its theme over its ambience, by path.
+static func create(theme: String, bed: String) -> LandAudio:
+	var land := LandAudio.new()
+	land.name = "LandAudio"
+	land.music = load(theme)
+	land.ambience = load(bed)
+	return land
+
+
 func _ready() -> void:
 	# The land keeps sounding while the book is open.
 	process_mode = Node.PROCESS_MODE_ALWAYS
