@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Cedar Deep has its own ambience bed; the theme of the land does not exist yet.
+## Cedar Deep has its own ambience bed and its own theme.
 
 const SCENE := "res://src/levels/audio/cedar_deep_audio.tscn"
 
@@ -10,6 +10,17 @@ func test_the_bed_plays_and_loops_on_the_ambience_bus() -> void:
 	assert_bool(land.is_ambience_playing()).is_true()
 	assert_bool((land.ambience as AudioStreamOggVorbis).loop).is_true()
 	assert_str(String(land.get_node("Ambience").bus)).is_equal("Ambience")
+
+
+func test_the_theme_starts_after_the_first_wait() -> void:
+	var land: LandAudio = auto_free((load(SCENE) as PackedScene).instantiate())
+	land.first_wait = 0.0
+	add_child(land)
+	assert_str(land.music.resource_path).is_equal("res://audio/music/mus_cedar_deep_theme_01.ogg")
+	assert_bool((land.music as AudioStreamOggVorbis).loop).is_false()
+	land._process(0.1)
+	assert_bool(land.is_music_playing()).is_true()
+	assert_str(String(land.get_node("Music").bus)).is_equal("MusicDuck")
 
 
 func test_a_fire_loops_and_a_detail_waits() -> void:

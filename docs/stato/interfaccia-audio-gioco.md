@@ -11,6 +11,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Suoni, lotto 5 del 26/12: il passo sulla sabbia passa da 2 a 6 varianti, tutte vicine a quelle di prima; hanno un suono anche corda ritorta, mangime, lenza, impasto, intaglio e fuso; più varianti per telaio e incudine, la scopa suona un colpo per volta.
 - Suoni, lotto 6 del 26/12: più varianti per la lama su pelle (5), corteccia (5) e guscio (4), maglio e correggiato a segno e nell'aria, schivata perfetta (4), passi di kappa e Humbaba (5); chi pulisce il pesce ha il suo suono. Restano 2 varianti per la lama su squame: le tre prove non piacevano.
 - Interni: 115 stanze visitabili. Con la PR 756, 30 arredate da capo (5 nuove: mulino di pietra, granaio tondo, cartai) e 14 allargate.
+- Musica: temi di Stillmere, Cedar Deep, Eight Vales, Hollow Plains, Narrows (35 s) e Floe nel gioco. Floe è provvisorio: troppo simile a Cedar Deep, si rifà. Mancano Scrivenhold (da rifare, ripetitiva) e Stillmere B per confronto: prompt e filmati pronti, si generano dal 22 gennaio 2027 (scelta di Valerio) ([identità](../../design/audio/identita-musicale.md)).
 
 ## Decisioni e perché
 - Inventario senza peso, abilità senza livelli (D-057).
@@ -28,6 +29,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Raccolte: mancano Eight Vales, Hollow Plains, Scrivenhold e i pezzi nelle case di Stillmere.
 - Suoni nuovi non ancora ascoltati nel gioco.
 - Idee approvate in pausa: I-139, 140, 141, 144, 146, 149, 151, poi I-60 e I-73.
+- Non esiste ancora un sistema per la musica di combattimento: il brano c'è, manca chi lo fa partire.
 
 ## Prossimo passo
 Verificare la PR 544 a schermo.

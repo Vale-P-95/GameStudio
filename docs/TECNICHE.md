@@ -101,7 +101,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
 | Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
-| Musica dal filmato delle tavole | trovata | in prova | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
+| Musica dal filmato delle tavole | trovata | in uso | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
 | Modello leggero ricavato da quello ricco | inventata | in uso | pietre e tegole restano al loro posto quando un edificio cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
@@ -1047,13 +1047,13 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 
 ### Musica dal filmato delle tavole
 - **Origine:** trovata
-- **Stato:** in prova, aspetta l'ascolto di Valerio
+- **Stato:** in uso, metodo approvato da Valerio il 26/12
 - **Problema:** i modelli di musica non accettano immagini, quindi il luogo si poteva solo descrivere.
-- **Come funziona:** sei tavole diventano un filmato di 2 minuti; ElevenLabs (`eleven_video_to_music_v1`) lo riceve insieme al prompt.
-- **Come si usa:** connettore ElevenLabs completo; il filmato va dato con un indirizzo https (`creative_attach_reference_file`). Il brano dura quanto il filmato.
-- **Misurato:** cloud, 26/12, una prova per versione a pari prompt: con il filmato melodia e tre parti; con il solo testo due note ferme per 2 minuti. 900 crediti a brano (preventivo 1.500).
-- **Limiti:** una sola prova non fa una regola. Il motivo e la tonalità scritti non sono stati seguiti, e il suono finisce 7 s prima.
-- **Dove sta:** [prompt e misure](../assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md).
+- **Come funziona:** sei tavole diventano un filmato; ElevenLabs (`eleven_video_to_music_v1`) lo riceve insieme al prompt. Il brano dura quanto il filmato.
+- **Come si usa:** `tools/audio/music_film.py <brano> 60 <uscita.mp4>`, filmato dato con un indirizzo https (`creative_attach_reference_file`), poi `tools/audio/music_measure.py`. Sempre `generations_count: 1`: senza, ne parte e se ne paga quattro. Nel prompt: tonalità, battiti, misura, strumenti, note della firma, e un gruppo che suona «from the first second to the last». Evitare «alone», «pauses», «silence».
+- **Misurato:** cloud, 26/12, 11 generazioni. Con 60 s nessun buco muto in 3 su 4 (Narrows ha 18 s di fruscio e due buchi, E-191); con 75 s uno su 4; con 100 e 120 s due su 3. Con le note e la tonalità scritte così, 9 brani su 10 stanno nella tonalità chiesta. 7,5 crediti al secondo.
+- **Limiti:** non segue sempre gli strumenti (bassi mancanti a Floe e Scrivenhold). Le misure non sostituiscono l'ascolto. Il piano Starter ha 17 minuti di musica al mese ([condizioni](https://elevenlabs.io/music-terms), 9/10/2026). Lo stesso metodo c'è su Higgsfield (`elevenlabs_video_to_music`, modello `music_v2_5`), circa 9 crediti al minuto da preventivo, non ancora provato.
+- **Dove sta:** [identità dei brani](../design/audio/identita-musicale.md), [Cedar Deep](../assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md), [altre terre](../assets/ai-generated/prompts/musica-terre-2026-12-26.md).
 
 ## Trovate, non ancora provate
 
