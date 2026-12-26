@@ -20,7 +20,7 @@ Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima d
 - Dopo ogni modifica al layout si lancia `scatter_note.py`, così il bosco già seminato non si rimescola.
 
 ## PR
-- Unite: 528, 540, 694, 707, 714, 727, 786, 793, 795, 799.
+- Unite: 528, 540, 694, 707, 714, 727, 786, 793, 795, 799, 802, 828.
 
 ## Problemi aperti
 - Piattaforme del Watch Ridge T1-T5 invisibili, inghiottite dal tronco.
