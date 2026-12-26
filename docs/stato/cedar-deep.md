@@ -23,7 +23,6 @@ Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima d
 - Piattaforme del Watch Ridge T1-T5 invisibili, inghiottite dal tronco.
 - Cascata e polla della tavola 103 senza piano d'acqua: non fatte.
 - Villaggio ricomposto: misura sul PC da fare (nel cloud, progetto ridotto: primo giro 1877 → 1886 MB; secondo giro 1998 → 2004 MB, chiamate di disegno 3259 → 3206 e triangoli 2,89 → 3,66 milioni nella vista della tavola).
-- Altre case del villaggio con porta ma senza interno: `forest_loggers_house`, `forest_cliff_house`, `forest_gallery_house`.
 - Colori del villaggio: i cedri lontani escono viola per la foschia blu-viola, i tronchi vicini troppo arancio per luce e tinte. Segnalato a chi cura luce e cortecce, con le prove.
 - Misure sul PC non complete (erbolaria fino a 34k triangoli, cascata 31k).
 - Manca la clip per la strada conosciuta a 9 m/s (vedi wren.md).

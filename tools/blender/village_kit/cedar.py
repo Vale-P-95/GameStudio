@@ -595,9 +595,12 @@ def teal_leaf(mb, R, x0, w, h, hinge=-1, brace=True, col=TEAL_CD, y=0.):
         if brace and C.lod == 0: a, b = Vector((x0+(.10 if hinge < 0 else .90)*w, y-.036, h*.21)), Vector((x0+(.90 if hinge < 0 else .10)*w, y-.036, h*.76)); lay(mb, R, a, b, max(.06, w*.11), .030, Vector((1, 0, 0)), .005)
     if C.lod == 0:
         o, mb.t = getattr(mb, 't', None), None; e = x0+.01 if hinge < 0 else x0+w-.01; [iron_strap(mb, e, e-hinge*w*.74, z, y-.058, max(.035, min(.07, h*.034)), 3) for z in (h*.17, h*.80)]; mb.t = o
-def teal_door(mb, R, w=.96, h=1.98, peep=True):
-    """Porta chiusa a filo muro, fatta tutta di geometria del corpo: anta verde acqua con bandelle, anello, spioncino acceso e soglia. Centrata in x = 0, piano y = 0."""
+def teal_door(mb, R, w=.96, h=1.98, peep=True, opens=True):
+    """Porta a filo muro: anta verde acqua con bandelle, anello, spioncino acceso e soglia. Centrata in x = 0, piano y = 0.
+    Con opens l'anta e' un file a parte col perno a sinistra (DOORS), da vicino si apre; nei livelli lontani resta nel corpo."""
     opening(mb, w+.5, h+.35); quad(mb, [(-w/2-.12, .06, -.02), (w/2+.12, .06, -.02), (w/2+.12, .06, h+.12), (-w/2-.12, .06, h+.12)], PLASTER, (.10, .07, .05))
+    body = mb
+    if opens and C.lod == 0: mb = MB(); mb.t = getattr(body, 't', None); mb.M = Matrix.Translation((w/2, .045, 0))
     teal_leaf(mb, R, -w/2, w, h, -1, y=-.03)
     if peep:                                                                                       # finestrella accesa con la croce di ferro
         z = h*.56; s_ = .12
@@ -607,7 +610,10 @@ def teal_door(mb, R, w=.96, h=1.98, peep=True):
             with tint(mb, '#3A3430'): plank(mb, R, (0, -.108, z+s_), (.022, .014, 2*s_), long=2, bev=.002); plank(mb, R, (0, -.109, z+s_), (2*s_, .014, .022), bev=.002)
     if C.lod < 2:
         with put(mb, w*.36, -.075, h*.44, 0, 90): lathe(mb, [(.05, 0, .8), (.065, .012, 1.2), (.03, .026, .9), (0, .03, .9)], IRON, n=8)
-        with put(mb, 0, -.30, 0, 0, -90): stone(mb, R, -w*.60, -.30, w*1.2, .58, .10)
+        with put(body, 0, -.30, 0, 0, -90): stone(body, R, -w*.60, -.30, w*1.2, .58, .10)
+    if mb is not body:
+        blade(mb, R, (w/2, .03, .4), .05, .01, .1, 0, 0); q = body.M @ Vector((-w/2, -.045, 0)); X_ = body.M.to_3x3() @ Vector((1, 0, 0))
+        DOORS.append((mb, tuple(round(k, 3) for k in q), round(math.degrees(math.atan2(X_.y, X_.x)), 1), round(w, 2), round(h, 2)))
 def teal_window(mb, R, x, y, z, w, h, sw=.40, open_=16, frame='#9A5A3A'):
     """Finestra accesa con davanzale e due imposte verde acqua spalancate contro il muro, ognuna sui suoi cardini."""
     with put(mb, x, y, z):
@@ -659,7 +665,7 @@ def forest_gallery_house(R):
     with tint(mb, '#A87850'):                                                                     # banchina di legno fra il basamento e i tronchi
         plank(mb, R, (0, Y+.10, F-.01), (2*X+.62, .42, .10)); [plank(mb, R, (sg*(X+.10), 0, F-.01), (.42, 2*Y-.1, .10), long=1) for sg in (-1, 1)]
     for d in (d0, d1):
-        with put(mb, d, -Y-.12, F+.02): teal_door(mb, R, .96, 1.98, d == d1)
+        with put(mb, d, -Y-.12, F+.02): teal_door(mb, R, .96, 1.98, d == d1, d == d1)   # quella di sinistra e' sbarrata da dentro
         with tint(mb, BEAM_CD): [log(mb, R, (d+sg*.60, -Y-.14, F), (d+sg*.60, -Y-.14, F+2.1), .10, wob=.14) for sg in (-1, 1)]; log(mb, R, (d-.78, -Y-.16, F+2.14), (d+.78, -Y-.16, F+2.14), .12, wob=.14)
     for (a, b, c, e), sw in zip(W_, (.40, .40, .25)): teal_window(mb, R, (a+b)/2, -Y-.12, c+.05, b-a-.12, e-c-.12, sw)
     px = (-X-.05, -1.75, 0.55, 2.15, X+.05)

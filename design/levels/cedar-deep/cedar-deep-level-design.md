@@ -206,7 +206,7 @@ P0: cedro gigante (tronco cilindrico 3,5 e 7 m di raggio), tronco caduto, ceppo,
 
 ---
 
-**Interni.** Nove stanze sulla tavola approvata `cedar-deep-interni-concept.jpg`; le quattro della casa alta e delle case tonde sono del 25/12/2026. Le porte stanno in `cedar_deep_rooms.json`. Confronto con la tavola: `production/qa/evidence/environments/cedar-deep-interni-2026-12-23.jpg`.
+**Interni.** Tredici stanze sulla tavola approvata `cedar-deep-interni-concept.jpg`; quelle del villaggio dei boscaioli sono del 25 e 26/12/2026. Le porte stanno in `cedar_deep_rooms.json`. Confronto con la tavola: `production/qa/evidence/environments/cedar-deep-interni-2026-12-23.jpg`.
 
 | Casa | Stanza | Cosa racconta |
 | --- | --- | --- |
@@ -219,6 +219,10 @@ P0: cedro gigante (tronco cilindrico 3,5 e 7 m di raggio), tronco caduto, ceppo,
 | Casa alta, piano di sopra | `cd_great_loft` | La stanza del registro: il plastico della gola con undici spilli ai cedri giganti, le undici paghe mai ritirate sullo scrittoio, le tacche dei turni, il letto nell'arco. Porta sul ballatoio. |
 | Casa tonda a ovest | `cd_ring_west` | Il dormitorio di una squadra: letti curvi lungo il muro, bauletti con il segno di ciascuno, stufa con i panni ad asciugare, partita a carte lasciata a metà. |
 | Casa tonda a est | `cd_ring_east` | La corderia: qui si fanno le funi dei ponti e delle carrucole del Watch Ridge. Fuso, rocchetti, matasse, un pezzo di ponte sul cavalletto e undici piantine di cedro sul davanzale. |
+| Casa dei boscaioli (accanto al cedro di sinistra) | `cd_infirmary` | L'infermeria: brandina con la gamba in trazione, balsami di resina, stampelle su misura, la pertica dei primi passi. Sul davanzale un animale intagliato per ogni guarito; sulla brandina vuota l'ultimo è rimasto a metà. |
+| Casa contro la roccia | `cd_cold_larder` | La dispensa fredda: la vena d'acqua riempie la vasca di latte, burro e trote ed esce dal canaletto sotto la grata. Formaggi, funghi sui tronchi, miele. La fila alta delle porzioni non l'ha ritirata nessuno. |
+| Casa della loggia | `cd_carvers` | La bottega degli intagliatori: il corno di un colmo a metà lavoro, il tornio a pertica, le figure da portare in offerta al bosco. L'orso storto dell'apprendista sta accanto a quello del maestro. Porta di destra; quella di sinistra è sbarrata da dentro. |
+| Seconda casa dei boscaioli, ai margini | `cd_hearth_school` | La casa dei bambini, che ci stanno e imparano mentre gli altri sono al taglio: teatrino d'ombre, orme in argilla da riconoscere, villaggio in miniatura, tana nel tronco cavo. Un posto da adulto è apparecchiato per chi deve tornare. |
 
 ## 6. Piano di blockout (sessione prototipo)
 Stessa pipeline di Stillmere (`src/levels/stillmere/`: `StillmereLayout`, `StillmereWorld`, `StillmereArenaState`). Passi proposti:
