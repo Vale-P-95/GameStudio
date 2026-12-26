@@ -317,7 +317,7 @@ def ml_cottage_b(R):
         lcourse(mb, -X, -1.42, B_-.08, ((.14, .08),)); lcourse(mb, .04, X, B_-.08, ((.14, .08),))
         ml_field(mb, R, .1, X-.2, .4, .95, 6); ml_field(mb, R, -X+.2, -1.4, .4, .95, 4)
         for x in (-2.35, -2.05, -1.75):                                                            # mazzi d'erbe appesi
-            cord(mb, [Vector((x, -.14, 2.6)), Vector((x, -.14, 2.4))], .009, ROPE)
+            cord(mb, [Vector((x, -.14, 2.84)), Vector((x, -.14, 2.32))], .009, ROPE)
             leaves(mb, R, Vector((x, -.16, 2.22)), Vector((.11, .09, .2)), L3(20, 9, 3), ('#8C8A4A', '#A89A52', '#6E7040'), L3(.08, .12, .2))
     with put(mb, cx, Y, 0, 180):
         lwall(mb, -X, X, -.3, B_, (), .9)
@@ -455,7 +455,7 @@ def ml_post(R):
             plank(mb, R, (.75, -.12, 1.02), (1.72, .46, .08))
             for s in (-1, 1): log(mb, R, (.75+s*.7, -.02, .55), (.75+s*.7, -.3, .98), .04)
         for i, (dx, c) in enumerate(((-.45, C3B_PAPER), (-.1, '#D6C9A6'), (.4, C3B_PAPER))):
-            with tint(mb, c): plank(mb, R, (.75+dx, -.14, 1.10+.008*i), (.28, .2, .05), Matrix.Rotation(R.uniform(-.3, .3), 4, 'Z'))
+            with tint(mb, c): plank(mb, R, (.75+dx, -.14, 1.083), (.28, .2, .05), Matrix.Rotation(R.uniform(-.3, .3), 4, 'Z'))
         with put(mb, .75, 0, 2.72): awning(mb, R, 1.95, .75, .34, '#A3322C', '#8C2A26', 8)
         ml_field(mb, R, -X+.3, X-.3, .4, 2.4, 10, ((-1.8, -.3, -1, 2.5), (-.2, 1.7, .5, 2.6)))
         with put(mb, -.22, 0, 1.95): lst_wall_lantern(mb, R)

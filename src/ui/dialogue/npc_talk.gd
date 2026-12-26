@@ -43,7 +43,7 @@ func _ready() -> void:
 		await world.ready
 	if world.layout == null:
 		return
-	station = Station.create(tr("UI.NPC.TALK"), radius)
+	station = Station.create("UI.NPC.TALK", radius)
 	station.position = world.layout.poi_position(poi)
 	station.used.connect(func(_player: Node3D) -> void: talk())
 	add_child(station)

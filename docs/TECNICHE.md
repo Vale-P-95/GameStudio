@@ -142,12 +142,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `docs/ricerche/video-youtube/prove/`.
 
 ### Controllo dei pezzi sospesi
-- **Stato:** in prova.
+- **Stato:** in uso.
 - **Problema:** nei modelli montati da script un pezzo può restare a mezz'aria e nessuno lo nota.
 - **Come funziona:** divide il modello in pezzi collegati e segnala quelli sopra il terreno che non stanno entro 3 cm da un altro e non lo attraversano.
 - **Come si usa:** `python3 docs/ricerche/video-youtube/prove/pezzi_sospesi.py modello.glb` (serve `bpy`).
 - **Misurato:** 12 case in 22 secondi; confermato a occhio il difetto dei camini di Narrows.
 - **Limiti:** non distingue i pezzi sospesi di proposito; presume il terreno a quota 0.
+- **Correggere senza riesportare:** quando il difetto è lo stesso in molti modelli si spostano solo i vertici dentro il `.glb` (numpy), LOD compresi, e si corregge anche il generatore: triangoli, UV e materiali restano identici. Per i camini: `python3 tools/pipelines/chimney_collar_fix.py --check <cartella>` elenca i difetti, senza `--check` li corregge; rifarlo è innocuo.
 - **Dove sta:** `docs/ricerche/video-youtube/prove/pezzi_sospesi.py`.
 
 ## Scartate: non rifarle senza un motivo nuovo
@@ -167,7 +168,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Marionette (Animatica) | trovata | scartata per ora | Valerio, 25/12: non lo usiamo; serve se si anima a mano | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Sculta | trovata | scartata per ora | niente texture né scheletri | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Giudice alla cieca contro il concept | adattata | in prova | trova differenze non annotate; una prova sola | [scheda](#giudice-alla-cieca-contro-il-concept) |
-| Controllo dei pezzi sospesi nei modelli | inventata | in prova | ha trovato le pietre staccate in cima ai camini di Narrows | [scheda](#controllo-dei-pezzi-sospesi) |
+| Controllo dei pezzi sospesi nei modelli | inventata | in uso | ha trovato le pietre staccate in cima ai camini di Narrows e pezzi staccati in 107 edifici controllati | [scheda](#controllo-dei-pezzi-sospesi) |
 | Contatto col suolo per le rocce | adattata | in prova | la base passa nel terreno, senza memoria; visto su un masso di prova | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
 | Sfaccettature nella normale (pennellate) | adattata | scartata | sembra una mimetica | [prova](ricerche/video-youtube/README.md#prove) |
 | Filtro Kuwahara sulle texture | trovata | scartata | quasi invisibile sui materiali della libreria | [prova](ricerche/video-youtube/README.md#prove) |

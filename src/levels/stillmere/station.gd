@@ -12,11 +12,13 @@ const HEIGHT := 2.6
 
 var _slip := PromptSlip.new()
 var _prompt := ""
+var _tail := ""
 var _inside := false
 
 
-## `prompt` may hold `{key}`, filled with the interact key or button.
-static func create(prompt: String, radius: float) -> Station:
+## `prompt` is the text to translate, not the translation: the slip follows a change of language.
+## `prompt` and `tail` (added as it is) may hold `{key}`, filled with the interact key or button.
+static func create(prompt: String, radius: float, tail := "") -> Station:
 	var station := Station.new()
 	station.collision_layer = 0
 	station.collision_mask = LAYER_PLAYER_BODY
@@ -31,6 +33,7 @@ static func create(prompt: String, radius: float) -> Station:
 	layer.layer = 5
 	station.add_child(layer)
 	station._prompt = prompt
+	station._tail = tail
 	station._write()
 	station._slip.visible = false
 	layer.add_child(station._slip)
@@ -66,7 +69,7 @@ func prompt_shown() -> bool:
 
 
 func _write() -> void:
-	var line := _prompt.format({"key": HintData.key_label(&"interact")})
+	var line := (tr(_prompt) + _tail).format({"key": HintData.key_label(&"interact")})
 	if _slip.label.text != line:
 		_slip.write(line)
 

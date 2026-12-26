@@ -243,8 +243,7 @@ func _sleep() -> void:
 
 
 func _add_station(text: String, reach: float, action: Callable) -> Station:
-	var key := HintData.key_label(&"interact")
-	var made := Station.create(tr(text).format({"key": key}), reach)
+	var made := Station.create(text, reach)
 	made.used.connect(func(_who: Node3D) -> void: action.call())
 	add_child(made)
 	_open(made, false)

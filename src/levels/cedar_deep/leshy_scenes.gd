@@ -308,7 +308,7 @@ func _build(arena: Dictionary) -> void:
 
 
 func _add_station(text: String, reach: float, at: Vector3, action: Callable) -> Station:
-	var made := Station.create(tr(text), reach)
+	var made := Station.create(text, reach)
 	made.position = at
 	made.used.connect(func(_player: Node3D) -> void: action.call())
 	add_child(made)

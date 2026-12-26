@@ -77,7 +77,7 @@ static func create(ground: Callable) -> MarshLights:
 	marsh._add_way()
 	marsh._add_sounds()
 	marsh._add_lanterns()
-	marsh._station = Station.create(marsh.tr("Turn the cloak") + "  [{key}]", CAUGHT_WITHIN)
+	marsh._station = Station.create("Turn the cloak", CAUGHT_WITHIN, "  [{key}]")
 	marsh._station.name = "Station"
 	marsh._station.used.connect(marsh.turn)
 	marsh.add_child(marsh._station)
