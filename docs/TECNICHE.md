@@ -26,6 +26,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Roccia della libreria sotto la tinta di un masso | inventata | in uso | rupi, massi e sassi prendono grana e fratture vere e tengono i colori della terra | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
 | Base del masso che prende la terra | trovata | in uso | bordo irregolare di polvere e ombra di contatto, nessuna memoria | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
 | Suoni misurati nel gioco vero, senza schermo | provata | in uso | un registratore per bus, Wren messo accanto a chi lavora, volume del gesto contro l'ambiente; si lancia come scena, perché con `-s` i caricamenti automatici mancano e Wren non si compila | `/mnt/project-files/audio/prova-gioco/` |
+| Suono d'ambiente su un bus di prova, registrato insieme all'ambiente e alla musica | provata | in uso | dice di quanti dB un suono della scena sta sopra o sotto il sottofondo a 9 m da Wren, per tutte le terre in pochi minuti | `/mnt/project-files/audio/prova-ambienti/` |
 | Rilievo vero: pietre ritagliate | adattata | in uso | muri e fontana delle Pianure senza cuscini gonfi | [scheda](#pietre-ritagliate-una-per-una) |
 | Rilievo vero: suolo | adattata | spenta | cambia a colpo d'occhio; manca la misura sul PC | [scheda](#rilievo-vero-delle-superfici) |
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |

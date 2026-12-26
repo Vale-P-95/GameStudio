@@ -105,3 +105,5 @@ Immagini: `production/qa/evidence/environments/eight-vales-tavola-2026-12-26.jpg
 - **Una sola salita:** scala larga in diagonale dal lastricato alla casa da tè, con parapetti di pietra. Le case si affacciano sulla scala, di tre quarti.
 - **Gerarchia:** la casa da tè (scala 1,42) è la sagoma più alta; padiglione e ponte coperto la seguono, le botteghe stanno sotto.
 - **Porte:** ponte coperto, casa da tè, forno e casa col balcone sono stati liberati da parapetti, panche e vuoti sulla soglia. Dopo ogni spostamento si lancia `doors_check.gd -- eight_vales`.
+- **Muri:** nessun tratto dritto lungo. Il ciglio cambia quota, gli spigoli hanno un torrione tondo, dove il muro è alto la fila bassa sporge a gradino, e la roccia viva interrompe la muratura. Lungo le scale il parapetto sale con i gradini.
+- **Muschio:** cuscini con pietra nuda in mezzo, mai un cordone continuo sul ciglio.
