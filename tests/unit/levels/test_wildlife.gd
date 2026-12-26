@@ -1,7 +1,9 @@
 ## The small animals: their data is complete and they keep to their hours.
 extends GdUnitTestSuite
 
-const LANDS := ["stillmere", "cedar_deep"]
+const LANDS := [
+	"hollow_plains", "stillmere", "cedar_deep", "eight_vales", "narrows", "floe", "scrivenhold"
+]
 
 
 func _kinds() -> Dictionary:

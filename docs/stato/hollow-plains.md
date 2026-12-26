@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Vita negli ambienti (26/12):** stendardi e insegne che seguono la raffica, piccioni attorno alla piccionaia, corvi sul villaggio vuoto, nibbi, pula e semi di cardo nell'aria, api alle arnie. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Ricomposta sulla tavola (26/12):** borgo sotto la rovina inquadrato come la sua tavola (`recompose_borgo.py`, che riscrive solo il colle): torre a destra sopra tutto, grande arco, mura che scendono, orto delle arnie a mezza costa, sorgente e ruscello, scala larga. Da fare: piazza (bisogna arretrare la fila sud di circa 8 m) e cortile dei mestieri (spostare il carradore). Prima e dopo: `production/qa/evidence/environments/hollow-plains-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): nuvole stirate dal vento a fondo piatto e una seconda linea di tavolati nella polvere, oltre quelli modellati. Si regola in `tools/art/sky/ranges/hollow_plains.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero su tutte le querce, il pioppo, il mandorlo gli alberi secchi, il tronco caduto, il ceppo e le radici: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
