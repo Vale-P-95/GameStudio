@@ -77,3 +77,11 @@ func test_small_pieces_keep_every_level_at_the_same_spots() -> void:
 func test_a_retaining_wall_keeps_its_own_height() -> void:
 	var item := {"k": "wall_low_end", "x": 1, "z": 1, "yaw": 0, "zone": "t", "y": 7.5, "up": 0.5}
 	assert_float((_placer([item]).get_child(0) as Node3D).position.y).is_equal(8.0)
+
+
+## At 22 m the lighter model made boards and beams melt before the eye.
+func test_a_house_changes_model_farther_than_asked_and_in_order() -> void:
+	var ends := KitBuilding.changes([26.0, 40.0])
+	assert_float(ends[0]).is_equal_approx(26.0 * KitBuilding.LATER, 0.001)
+	assert_float(ends[1]).is_greater(ends[0] * 1.3)
+	assert_float(KitBuilding.changes([22.0, 90.0])[1]).is_equal(90.0)

@@ -2,9 +2,9 @@
  "source": "Rooms behind the doors of the harbour, one entry per leaf in the order of `doors` in narrows_objects.json; read by HouseRooms. An empty entry is a leaf that stays shut: the covered gallery of coast_gallery_houses is crossed from the inside, between nr_drum_up and nr_salt_up.",
  "kinds": {
   "coast_loft_house": [{"room": "nr_net_store"}, {"room": "nr_loft_room", "step": 0.5}],
-  "coast_gallery_houses": [{"room": "nr_drum_house", "drop": 0.5, "step": 0.5}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.5}, {}],
+  "coast_gallery_houses": [{"room": "nr_drum_house", "width": 1.8, "drop": 0.25, "step": 0.5}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.5}, {}],
   "coast_shell_house": [{"room": "nr_shell_shop", "drop": 0.45}],
-  "coast_boat_cabin_a": [{"room": "nr_hull_cabin", "drop": 0.3}],
+  "coast_boat_cabin_a": [{"room": "nr_hull_cabin", "drop": 0.3, "step": 0.75}],
   "coast_boat_cabin_b": [{"room": "nr_hull_cabin", "drop": 0.3}],
   "coast_boat_cabin_teal": [{"room": "nr_hull_cabin", "drop": 0.3}],
   "coast_terrace_observatory": [{"room": "nr_observatory", "drop": 0.34}],
@@ -21,7 +21,7 @@
  },
  "places": [
     {"k": "coast_boat_cabin_teal", "x": -66.6, "z": 11.4, "ways": [{"room": "nr_hull_cabin", "drop": 0.3, "step": 0.4}]},
-    {"k": "coast_shell_house", "x": 70.3, "z": -6.4, "ways": [{"room": "nr_shell_shop", "drop": 0.45, "step": 0.75}]},
+    {"k": "coast_gallery_houses", "x": 70.9, "z": 13.4, "ways": [{"room": "nr_drum_house", "drop": 0.5, "step": 0.8}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.8}, {}]},
     {"k": "coast_row_workshop", "x": 117.6, "z": -9.3, "ways": [{"room": "nr_net_store"}]},
     {"k": "coast_house_pink", "x": 70.8, "z": 3.6, "ways": [{"room": "nr_lee_house"}]},
     {"k": "coast_house_pink", "x": 93.8, "z": -4.6, "ways": [{"room": "nr_quay_house"}]},

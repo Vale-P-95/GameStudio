@@ -254,7 +254,8 @@ def marsh_watchtower(R, LEAN=.15):
     lean = lambda z: LEAN*max(0, z-F)+.0016*max(0, z-F)**2
     for v in mb.v: v.x += lean(v.z)
     DOORS[:] = [(d[0], (round(d[1][0]+lean(d[1][2]), 3), *d[1][1:]), *d[2:]) for d in DOORS]
-    return mb, [((p[0]+lean(q[2]), p[1], p[2]), (q[0]+lean(q[2]), q[1], q[2]), *h) for p, q, *h in boxes]
+    # le rampe lungo X seguono la torre storta ai due capi: se no in cima resta uno scalino e in fondo un vuoto
+    return mb, [((p[0]+lean(h[0] if h[2:] else q[2]), p[1], p[2]), (q[0]+lean(h[1] if h[2:] else q[2]), q[1], q[2]), *h) for p, q, *h in boxes]
 def pier(kind):
     def go(R):
         """Pontile largo 2,6 m, piano a 0,6 m, modulo da 4 m lungo Y; 'end' chiude con lanterna, scaletta e nasse."""
