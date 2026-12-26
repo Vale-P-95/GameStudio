@@ -66,14 +66,16 @@ vec3 gradual(vec3 vertex, vec4 inward, vec2 span, mat4 model, vec3 eye, float le
 	if (lines > 0.0) {
 		vec3 way = mat3(model) * inward.xyz;
 		vec3 sight = (model * vec4(vertex, 1.0)).xyz - eye;
-		float away = length(sight);
-		float across = 2.0 * length(way);
-		if (across > 1e-5 && away > 1e-3) {
-			// What the eye sees of the width: a blade turned to its side shows less of it.
-			float seen = 2.0 * length(way - sight * (dot(way, sight) / (away * away)));
-			float widest = mix(GRADUAL_WIDEST_ASIDE, GRADUAL_WIDEST, seen / across);
-			float pixel = 2.0 * away / (abs(lens) * lines);
-			wide = clamp(GRADUAL_PIXELS * pixel / max(seen, 1e-5), 1.0, widest);
+		float away2 = dot(sight, sight);
+		float half2 = dot(way, way);
+		// What the eye sees of the width: a blade turned to its side shows less of it.
+		float along = dot(way, sight);
+		float seen2 = max(half2 - along * along / max(away2, 1e-6), 1e-10);
+		float least = GRADUAL_PIXELS / (abs(lens) * lines);
+		// Wide enough: no roots to take, and it is so for nearly all of them.
+		if (least * least * away2 > seen2 && half2 > 2.5e-11) {
+			float widest = mix(GRADUAL_WIDEST_ASIDE, GRADUAL_WIDEST, sqrt(seen2 / half2));
+			wide = min(least * sqrt(away2 / seen2), widest);
 		}
 	}
 	return vertex + inward.xyz * (1.0 - share * wide);
