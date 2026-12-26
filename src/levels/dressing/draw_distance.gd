@@ -57,7 +57,7 @@ func _process(_delta: float) -> void:
 		return
 	var reach := reach_of(
 		camera.get_camera_projection().x.x,
-		get_viewport().get_texture().get_width(),
+		width_of(get_viewport()),
 		get_viewport().mesh_lod_threshold
 	)
 	if not is_equal_approx(reach, _reach):
@@ -72,6 +72,12 @@ func _process(_delta: float) -> void:
 static func begin_of(block: GeometryInstance3D) -> float:
 	var changed: Vector2 = block.get_meta(CHANGED)
 	return changed.x * maxf(_reach, 1.0) + changed.y
+
+
+## Width (pixels) of the picture a viewport draws, the one the engine picks the levels with. Its
+## texture answers with the stretch of the window counted twice: 5688 on a 2560 wide screen.
+static func width_of(viewport: Viewport) -> float:
+	return viewport.get_visible_rect().size.x * viewport.get_stretch_transform().get_scale().x
 
 
 ## How much farther than on the reference screen the engine swaps the levels of a mesh, for a

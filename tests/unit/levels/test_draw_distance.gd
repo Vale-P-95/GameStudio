@@ -148,6 +148,18 @@ func _box(end: float) -> MeshInstance3D:
 	return node
 
 
+func test_the_width_of_the_picture_is_not_stretched_twice() -> void:
+	# The game window: a base of 1152 x 648 stretched to the screen.
+	var screen: SubViewport = auto_free(SubViewport.new())
+	screen.size = Vector2i(2560, 1440)
+	screen.size_2d_override = Vector2i(1152, 648)
+	screen.size_2d_override_stretch = true
+	add_child(screen)
+	assert_float(DrawDistance.width_of(screen)).is_equal_approx(2560.0, 1.0)
+	screen.size_2d_override = Vector2i.ZERO
+	assert_float(DrawDistance.width_of(screen)).is_equal_approx(2560.0, 1.0)
+
+
 func test_a_large_piece_lives_until_its_edge_is_far() -> void:
 	var land: Node3D = auto_free(Node3D.new())
 	var river := MeshInstance3D.new()

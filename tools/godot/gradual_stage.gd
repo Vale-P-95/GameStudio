@@ -31,7 +31,7 @@ func _ready() -> void:
 	)
 	# The levels of a mesh follow the size of the pixels: farther than in metres with this lens.
 	var lens := camera.get_camera_projection().x.x
-	var reach := DrawDistance.reach_of(lens, get_viewport().get_texture().get_width(), 1.0)
+	var reach := DrawDistance.reach_of(lens, DrawDistance.width_of(get_viewport()), 1.0)
 	for i in stands.size():
 		if stands[i][5]:
 			stands[i][3] = float(stands[i][3]) * reach
