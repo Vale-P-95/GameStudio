@@ -34,6 +34,15 @@ const WATER_LOOK := {
 }
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
+## Pieces kept clear of frost by a fire or by the hands that use them, with how much of it is gone:
+## the snow on them is the one modelled on the piece.
+const SWEPT: Dictionary[String, float] = {
+	"floe_fire_ring": 1.0,
+	"floe_fire_seats_a": 0.85,
+	"floe_fire_seats_b": 0.85,
+	"floe_log_bundle": 0.75,
+	"floe_travel_sled": 0.75,
+}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
 ## Surfaces worn by the rock (see LibraryRock) and the ice of the Floe.
 const FLOE_ROCK := {"library": "floe_lichen_rock", "library_metres": 3.0, "library_depth": 0.20}
@@ -60,10 +69,10 @@ const SANDSTONE := {
 	"library_depth": 0.2,
 	"library_grow": 0.0
 }
-## The spur of the ice cave is brown rock, but its model asks for the bone: only its grain was
-## there. On the board it is a grey brown: nearly all the red painted on the model goes.
-const FLOE_SPUR := "floe_rupe_spur"
-const FLOE_SPUR_ROCK := {
+## The brown bluff of the Floe: the spur of the ice cave and the outcrops by the road. On the
+## board it is a grey brown: nearly all the red painted on the model goes.
+const BLUFF_MATERIAL := "M_HP_FloeBluff"
+const FLOE_BLUFF_ROCK := {
 	"stone": "#D6D2D2",
 	"deep": "#A8A6B8",
 	"dust": "#DCDEE8",
@@ -133,12 +142,13 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	_add_grain(found, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
 	if found != null and SOAKED.has(piece):
 		_soak(found, SOAKED[piece])
+	if found != null and SWEPT.has(piece):
+		_sweep(found, SWEPT[piece])
 	if found != null and level == 0:
 		_add_outline(found, _ink_of(piece.get_slice("_", 0)))
 	_add_floe_surfaces(found)
 	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
-	if piece == FLOE_SPUR:
-		_carve(found, "M_HP_FloeBone", FLOE_SPUR_ROCK, 0.12)
+	_carve(found, BLUFF_MATERIAL, FLOE_BLUFF_ROCK, 0.12)
 	if FLOE_SNOWY.any(piece.begins_with):
 		_lay_floe_snow(found)
 	if found != null:
@@ -259,6 +269,14 @@ static func _soak(target: Mesh, amount: float) -> void:
 		var plain := target.surface_get_material(i) as ShaderMaterial
 		if plain != null and plain.resource_name == SOLID_MATERIAL:
 			target.surface_set_material(i, KitSurface.soaked(plain, amount))
+
+
+## Takes the frost of the place off the solid faces of a piece.
+static func _sweep(target: Mesh, amount: float) -> void:
+	for i in target.get_surface_count():
+		var plain := target.surface_get_material(i) as ShaderMaterial
+		if plain != null and plain.resource_name == SOLID_MATERIAL:
+			target.surface_set_material(i, KitSurface.swept(plain, amount))
 
 
 ## The slate and the ice of the Floe: surfaces of their own with the shared textures.
