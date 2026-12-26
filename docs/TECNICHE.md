@@ -98,6 +98,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
 | Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
+| Musica dal filmato delle tavole | trovata | in prova | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
 | Modello leggero ricavato da quello ricco | inventata | in uso | pietre e tegole restano al loro posto quando un edificio cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
@@ -1026,6 +1027,16 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 - **MotionBricks** (NVIDIA, [progetto](https://github.com/NVlabs/motionbricks), solo letto): genera fuori dal gioco un movimento umano tra pose date, da 0,6 a 1,9 s a 30 Hz, su scheletro SOMA o robot G1. Annotato e non provato per scelta di Valerio (25/12). Vuole una scheda NVIDIA con TensorRT (gli autori usano una RTX 4090), nessuna integrazione con Godot trovata, solo corpi umani. Codice Apache 2.0, pesi NVIDIA Open Model Agreement con uso commerciale; i movimenti di esempio sono solo per prove.
 - **Solo valutati, non provati:** Auto UV (abbiamo xatlas), Easy HDRI, Realtime Materials (i materiali si perdono nel GLB), Alt Tab Ocean, Buildify, UniRig (vuole 8 GB di memoria video), UVgami, pesi aperti di Hunyuan3D (la licenza esclude l'Europa), Tweenery, Surface Weight Paint, BVH-Motion-Retargeter, Kimodo.
 - **Dove sta:** [addon provati](../tools/blender-addons/README.md), [otto addon valutati](ricerche/addon-blender/README.md), [altri addon e skill](ricerche/skill-video-e-addon/README.md).
+
+### Musica dal filmato delle tavole
+- **Origine:** trovata
+- **Stato:** in prova, aspetta l'ascolto di Valerio
+- **Problema:** i modelli di musica non accettano immagini, quindi il luogo si poteva solo descrivere.
+- **Come funziona:** sei tavole diventano un filmato di 2 minuti; ElevenLabs (`eleven_video_to_music_v1`) lo riceve insieme al prompt.
+- **Come si usa:** connettore ElevenLabs completo; il filmato va dato con un indirizzo https (`creative_attach_reference_file`). Il brano dura quanto il filmato.
+- **Misurato:** cloud, 26/12, una prova per versione a pari prompt: con il filmato melodia e tre parti; con il solo testo due note ferme per 2 minuti. 900 crediti a brano (preventivo 1.500).
+- **Limiti:** una sola prova non fa una regola. Il motivo e la tonalità scritti non sono stati seguiti, e il suono finisce 7 s prima.
+- **Dove sta:** [prompt e misure](../assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md).
 
 ## Trovate, non ancora provate
 
