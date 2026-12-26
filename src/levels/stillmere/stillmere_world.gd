@@ -804,8 +804,8 @@ func _build_placeholders() -> void:
 		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
 		var floor_y := maxf(height_at(pos.x, pos.z), layout.water_level())
 		var scene_path: String = CREATURE_SCENES.get(spec[0], "")
-		if scene_path != "" and ResourceLoader.exists(scene_path):
-			var creature: Node3D = (load(scene_path) as PackedScene).instantiate()
+		var creature: Node3D = CreatureModel.instance(scene_path) if scene_path != "" else null
+		if creature != null:
 			creature.name = String(spec[0]).capitalize()
 			creature.position = Vector3(pos.x, floor_y, pos.z)
 			creature.add_to_group("creature_spawn")

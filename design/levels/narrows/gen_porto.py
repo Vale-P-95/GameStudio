@@ -193,8 +193,9 @@ def apply(objects, before, ground):
 
     for kind, x, z, yaw in quay():
         put(kind, x, z, yaw, Q - 2.0, "quay")
-    for foot, head in CLIMBS:
-        put("coast_lee_climb", foot[0], foot[1], round(math.degrees(math.atan2(foot[0] - head[0], foot[1] - head[1]))), foot[2], "stairs", (head[2] - foot[2]) / 8.6)
+    for foot, head in CLIMBS:                                           # le due del porto salgono 6,5 m, quella del ponte 8,6
+        kind, rise = ("coast_harbour_climb", RISE_1) if head[2] - foot[2] < 7 else ("coast_lee_climb", 8.6)
+        put(kind, foot[0], foot[1], round(math.degrees(math.atan2(foot[0] - head[0], foot[1] - head[1]))), foot[2], "stairs", (head[2] - foot[2]) / rise)
     for foot, head in STEPS:
         put("coast_stairs", foot[0], (foot[1] + head[1]) / 2, 0 if head[1] < foot[1] else 180, foot[2], "stairs")
     (x0, z, y), (x1, _, _) = BRIDGES[1]
@@ -214,9 +215,10 @@ def homes(old):
     return out
 
 
-#        comignoli: x, z di prima, casa di prima; quota del fumo sopra il pavimento della casa
-CHIMNEYS = [((42.8, 10.6), ("coast_quay_house", 42.0, 13.6), 5.2), 
-            ((50.6, -13.8), ("coast_boat_cabin_a", 49.0, -14.6), 6.0), ((63.8, -9.4), ("coast_house_pink", 64.2, -8.6), 6.6), ((63.0, -22.2), ("coast_house_pink_long", 64.6, -20.6), 5.8)]
+#        comignoli: x, z di prima, casa di prima; bocca del camino nel modello (x, z, quota)
+CHIMNEYS = [((42.8, 10.6), ("coast_quay_house", 42.0, 13.6), (-2.05, 0.55, 5.0)),
+            ((50.6, -13.8), ("coast_boat_cabin_a", 49.0, -14.6), (0.75, -0.52, 5.15)), ((63.8, -9.4), ("coast_house_pink", 64.2, -8.6), (0.95, -0.75, 5.85)),
+            ((63.0, -22.2), ("coast_house_pink_long", 64.6, -20.6), (-1.7, -0.45, 5.15))]
 
 
 def lights(rows, objects, ground):
@@ -228,12 +230,12 @@ def lights(rows, objects, ground):
                     lamp[:2] = [x, z]
     moved = {key: new for key, new in MOVED}
     rows["smokes"][:] = [s for s in rows["smokes"] if min(math.hypot(s[0] - 70.9, s[1] + 5.4), math.hypot(s[0] - 50.0, s[1] - 10.2)) > 0.1]      # i comignoli delle case tolte
-    for (x, z), home, up in CHIMNEYS:
+    for (x, z), home, (mx, mz, up) in CHIMNEYS:
         new = moved[home]
-        nx, nz = _local((home[1], home[2], -90, 1.2), (new[0], new[1], new[2], new[4]), x, z)
+        nx, nz = _local((0, 0, 0, 1), (new[0], new[1], new[2], new[4]), mx, mz)
         for smoke in rows["smokes"]:
             if abs(smoke[0] - x) < 0.05 and abs(smoke[1] - z) < 0.05:
-                smoke[:3] = [round(nx, 2), round(nz, 2), round(new[3] + up * new[4] / 1.2 - ground(nx, nz), 2)]
+                smoke[:3] = [round(nx, 2), round(nz, 2), round(new[3] + up * new[4] - ground(nx, nz), 2)]
 
 
 # niente pini ne' cespugli alti sulla collina e sul ciglio che la chiude: nella tavola sopra le case c'e' il cielo

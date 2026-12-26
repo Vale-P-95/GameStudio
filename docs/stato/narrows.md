@@ -4,6 +4,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - **Vita negli ambienti (26/12):** gabbiani che risalgono la rupe e stanno sui pali, granchi sulla riva, sale e schiuma nel vento, reti, insegne e lanterne che dondolano. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
+- **Forme della tavola (26/12, sera):** otto costruzioni del porto rimodellate (pescheria, due case-barca, affumicatoio, due case rosa, casa delle reti, faro) nei file `late_narrows_*.py` del kit, con porte, piante e collisioni di prima. Scale di pietra incassate fra massi e zolle al posto dei nastri grigi (`coast_stairs`, nuova `coast_harbour_climb`). Rupe del porto a lastroni larghi rotti da cenge d'erba (`BROAD` in `gen_rock.py`). [Prima e dopo](../../production/qa/evidence/environments/narrows-alla-tavola-3-2026-12-26.jpg). **Restano lontani dalla tavola:** il promontorio dritto dietro la pescheria (nella tavola c'è mare aperto con un borgo lontano), le case più piccole nell'inquadratura, il colore viola della roccia, la striscia di terreno nudo fra pontile e scala.
 - **Ricomposta sulla tavola (26/12):** porto inquadrato come la tavola 09 (`gen_porto.py`): case su quattro ripiani contro la rupe, sperone col pino e ponte di corda percorribile, casa rosa sui pali, barca in secca. Tolte quattro case nascoste; la casa a ballatoio che porta alle stanze del tamburo e del sale è nel vicolo dietro (70,9; 13,4). Restano diversi il promontorio lungo dietro il borgo e il colore della roccia. Prima e dopo: `production/qa/evidence/environments/narrows-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): cumuli bianchi come nella tavola; oltre le due rive proseguono rupi rosse con abeti, capo dopo capo, e lo stretto resta aperto a nord. Si regola in `tools/art/sky/ranges/narrows.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce: i cedri hanno una variante propria, grigio argento e consumata dal sale; i pini del ciglio hanno placche sbiancate; tronchi, ceppo e radici portate dal mare rifatti: [elenco](../../design/art/cortecce-per-terra.md).
@@ -21,6 +22,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Problemi aperti
 - Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, bordo netto dell'acqua, ciuffi neri alla base del palo.
+- La porta della casa-barca sopra la scala grande (42,0; 2,4) risulta non raggiungibile a piedi da 6 m in `doors_check.gd`: era così anche prima delle forme nuove, va guardata nel gioco.
 - Vista terrazze in QHD 17,88 ms, sopra il limite.
 - Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
 - Dalla tavola mancano la fila di case contro la rupe, i pini contorti e l'osservatorio a padiglione.

@@ -28,6 +28,7 @@ ROCKS = 6
 # la grotta di Scilla: bocca nella rupe est sopra g.CAVE (asse z), soglia, mezza larghezza, imposta e freccia dell'arco (m)
 MOUTH = dict(z=g.CAVE[1], floor=22.0, wide=5.6, spring=26.6, rise=6.8)
 CAVE_STEP = 0.2
+BROAD = dict(cell=3.7, chips=1.5, step=(1.9, 4.2), lip=0.95, shelf=0.75)      # lastroni e cenge d'erba della tavola 09
 LIGHTER = dict(harbour=0.42)                    # parte dei triangoli che resta: il porto nuovo ha piu' pareti di quello di prima
 
 
@@ -36,7 +37,7 @@ def places():
     lines = lambda *names: [PATHS[k]["pts"] for k in names]
     stairs = [*porto.STAIRS, *terraces.STAIRS]
     return dict(
-        harbour=dict(box=(28.0, 88.0, -102.0, 70.0), out=(0.5, 2.0), falls=[(33.2, 1.2, 1.6, 2.6, 8.0, 14.0)], ramps=[*stairs, *porto.BRIDGES], paths=lines("harbour_stairs", "headland", "north_beach", "north_walk", "quay_north", "pink_house", "hut_lane", "spur_bridge", "sail_terrace")),
+        harbour=dict(box=(28.0, 88.0, -102.0, 70.0), out=(0.5, 2.0), broad=BROAD, falls=[(33.2, 1.2, 1.6, 2.6, 8.0, 14.0)], ramps=[*stairs, *porto.BRIDGES], paths=lines("harbour_stairs", "headland", "north_beach", "north_walk", "quay_north", "pink_house", "hut_lane", "spur_bridge", "sail_terrace")),
         lee=dict(box=(12.0, 66.0, -250.0, -98.0), out=(0.6, 2.8), ramps=[], paths=lines("north_walk"),
                  falls=[(29.0, MOUTH["z"], 6.5, 6.6, 21.0, 33.5)]),      # dentro la grotta la parete resta a filo
         south=dict(box=(38.0, 128.0, 66.0, 250.0), out=(0.5, 2.4), ramps=[], paths=lines("south_road")),

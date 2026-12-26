@@ -19,6 +19,25 @@ func test_each_of_the_small_folk_has_a_body_and_its_clips() -> void:
 			assert_bool(clips.has_animation(clip)).is_true()
 
 
+func test_a_missing_model_leaves_the_spot_empty_and_the_land_goes_on() -> void:
+	var nobody: Array[LittleDweller] = []
+	await (
+		assert_error(
+			func() -> void: nobody.append(LittleDweller.create("nobody", Vector3.ZERO, 0.0))
+		)
+		. is_push_error(
+			(
+				"Creature missing, the land goes on without it: %s"
+				% (LittleDweller.MODEL % ["nobody", "nobody"])
+			)
+		)
+	)
+	assert_int(nobody.size()).is_equal(1)
+	add_child(auto_free(nobody[0]) as LittleDweller)
+	nobody[0].advance(0.1, null, 12.0)
+	assert_bool(nobody[0].shows()).is_false()
+
+
 func test_the_caulker_spirit_is_out_at_night_and_gone_when_looked_at_closely() -> void:
 	var spirit := (
 		auto_free(LittleDweller.create("klabautermann", Vector3.ZERO, 0.0)) as LittleDweller

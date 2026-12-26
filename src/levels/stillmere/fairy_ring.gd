@@ -112,10 +112,13 @@ static func create(ground: Callable) -> FairyRing:
 	ring.add_child(_plant("Cattails", GrassMeshes.patch("cattail"), paint, clumps))
 	ring._add_glow(level)
 	for i in MODELS.size():
+		var model := CreatureModel.instance(MODELS[i])
+		if model == null:
+			continue
 		var fairy := Fairy.new()
 		fairy.name = "Fairy%d" % (i + 1)
 		ring.add_child(fairy)
-		fairy.setup((load(MODELS[i]) as PackedScene).instantiate() as Node3D, i / 3.0)
+		fairy.setup(model, i / 3.0)
 		fairy.position = ring._hideout(i)
 		fairy.goal = fairy.position
 		ring.fairies.append(fairy)
