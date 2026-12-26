@@ -202,7 +202,7 @@ vec4 far_range(vec3 dir, vec3 sun_dir, float closed) {
 	colour = mix(colour, mix(air, haze_color, own), thick);
 	colour = mix(colour, mix(sky_horizon_color, haze_color, own), foot);
 	// Under the horizon it sinks in the haze of the ground.
-	float cover = seen.a * smoothstep(RANGE_LOW, -0.3, climb);
+	float cover = seen.a * smoothstep(RANGE_LOW, RANGE_LOW + 0.4, climb);
 	return vec4(colour * cover, cover);
 }
 
