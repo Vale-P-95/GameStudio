@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Acqua (26/12, PR 840):** riflessi più netti di barca e ghiaccio, luccichio del sole sulle onde al posto delle stelline.
 - **Superfici con volume (26/12):** pelli cucite, legno scrostato e pietra di campo; rupi e massi con licheni e fratture, neve battuta con impronte. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** gabbiani sulla baia e sul faro, corvi al campo, zigoli e lepri bianche, brina che luccica, neve fine, pelli e bandiere mosse dal vento. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Secondo passaggio sulla tavola (26/12):** campo raccolto attorno a un solo falò basso (`tavola.py`): quattro tende più grandi ad arco, casa lunga a (-2,2; 16,4) girata di 32° e a scala 1,2, casa di zolle a (9,4; 27,8), due stenditoi, una slitta, 82 pezzi sparsi in meno; la scala dello sperone si legge contro il cielo e la riva scende in diagonale. Restano lontani dalla tavola: colori più caldi e chiari (luce), striscia di ghiaccio blu della vernice comune, neve sul tetto di zolle.
@@ -17,6 +16,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Banchisa a mosaico, segnale di fuoco, campo ricomposto per funzioni; primo piano riempito per gruppi e orme lungo i giri dei paesani (`extra_vita.py`, `tracks()` in `gen_camp.py`).
 - Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili (PR 774).
 - Luce portata verso le tavole, rivista due volte il 26/12 sul campo ricomposto: sole basso d'inverno (`noon_elevation` 30), cielo del tramonto azzurro con nuvole dorate, case e roccia non più blu scure; neve color pesca dove batte il sole basso, blu nell'ombra, nuvole calde al tramonto, mattina senza malva.
+- **Acqua (26/12, PR 840):** riflessi più netti di barca e ghiaccio, luccichio del sole sulle onde al posto delle stelline.
 
 ## Decisioni e perché
 

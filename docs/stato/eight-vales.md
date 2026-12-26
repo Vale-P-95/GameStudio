@@ -3,7 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Acqua (26/12, PR 840):** risaie con acqua ferma sopra il fango (`WATER_LOOK` in `rice_banks.gd`), fiume e polle più limpidi; cascate invariate.
+- **Collaudo a piedi (26/12):** le aiuole del tè ora fermano Wren, l'arco fasciato sta sul piano fra le due scarpate invece che sul bordo, la cassa del ponte rosso non sfiora più il sentiero.
 - **Superfici con volume (26/12):** intonaco avorio e pietra di campo; pareti di ardesia, muretti e sassi con strati veri, fango delle risaie. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Montagne (26/12):** due cime alte 31 gradi riempivano il cielo a destra del borgo come un muro grigio. Ora fra 17 e 28 gradi di bussola la catena si abbassa e le cime stanno staccate, con cielo e cumuli attorno; oltre i 32 gradi risale, con una vetta innevata sopra le risaie. Prima e dopo: `production/qa/evidence/environments/eight-vales-montagne-2026-12-26.jpg`.
 - **Vita negli ambienti (26/12):** gru e rondoni sopra le terrazze, nibbi, carpe e rane dove c'è acqua, polline dei pini, api al glicine, lanterne, parasoli e nastri mossi dal vento. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
@@ -15,6 +15,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Erba alleggerita, risaie, pinnacoli, poderi e mercato, scrigni.
 - Roccia scavata dietro le cascate, valle coltivata, eremo del campanaro, acqua al mulino (PR 753).
 - Luce portata verso le tavole, rivista il 26/12 sulla scena ricomposta: prati e muschi verde oliva invece che acidi (`leaf` nel blocco `grade`), pietra più calda, cielo più chiaro.
+- **Acqua (26/12, PR 840):** risaie con acqua ferma sopra il fango (`WATER_LOOK` in `rice_banks.gd`), fiume e polle più limpidi; cascate invariate.
 
 ## Decisioni e perché
 - L'erba fuori dalle distanze di dissolvenza non viene calcolata: stessa immagine (0,05% di pixel diversi), meno lavoro.
