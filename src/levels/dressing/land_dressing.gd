@@ -760,7 +760,8 @@ func _add_roots(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dict
 			at.origin -= at.basis.x * half / grow + part.position
 			var pick := rng.randi() % models.size()
 			if not laid.has(pick):
-				laid[pick] = []
+				var none: Array[Transform3D] = []
+				laid[pick] = none
 			laid[pick].append(at)
 	for pick: int in laid:
 		var many := MultiMesh.new()
@@ -776,6 +777,11 @@ func _add_roots(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dict
 		roots.multimesh = many
 		roots.visibility_range_end = float(spec["visible_to"])
 		add_child(roots)
+		# The grain of the bark does not show in a shadow: it starts from the second level.
+		var ends: Array = spec["lod_ends"]
+		_add_shadow(
+			roots, TreeLibrary.mesh(String(models[pick]), String(spec["atlas"]), ends.slice(1), 1)
+		)
 
 
 ## The thin line of stones, walls and houses: a warm sepia that stays brown in full sun and

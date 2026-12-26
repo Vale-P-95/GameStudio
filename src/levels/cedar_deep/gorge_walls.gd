@@ -101,10 +101,12 @@ func _add_boulders(rock: ShaderMaterial) -> void:
 		var at := Vector3(spot[1], spot[2], spot[3])
 		groups[key].append(Transform3D(turn.scaled(Vector3.ONE * float(spot[5])), at))
 	var meshes: Dictionary[int, Mesh] = {}
+	var lights: Dictionary[int, Mesh] = {}
 	var hulls: Dictionary[int, PackedVector3Array] = {}
 	for key in groups:
 		if not meshes.has(key.y):
 			meshes[key.y] = _mesh_in(_dir + "boulder_%d.glb" % key.y)
+			lights[key.y] = light_stone(meshes[key.y])
 			hulls[key.y] = meshes[key.y].create_convex_shape().points
 		var many := MultiMesh.new()
 		many.transform_format = MultiMesh.TRANSFORM_3D
@@ -121,6 +123,34 @@ func _add_boulders(rock: ShaderMaterial) -> void:
 		part.material_override = rock
 		part.visibility_range_end = BOULDER_VISIBLE_TO
 		add_child(part)
+		_add_boulder_shadow(part, lights[key.y])
+
+
+## The same for a group of boulders. The group is as wide as its cell, so near the player the engine
+## would always take the finest level: the caster has a mesh that starts lighter.
+func _add_boulder_shadow(part: MultiMeshInstance3D, light: Mesh) -> void:
+	var many := part.multimesh.duplicate() as MultiMesh
+	many.mesh = light
+	var caster := MultiMeshInstance3D.new()
+	caster.name = "Shadow"
+	caster.multimesh = many
+	caster.material_override = part.material_override
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.visibility_range_end = part.visibility_range_end
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	part.add_child(caster)
+
+
+## A copy of a stone with a few hundred triangles, and its own lighter levels for the distance.
+static func light_stone(mesh: Mesh) -> Mesh:
+	var levels := LevelMeshes.of(mesh)
+	if levels == null or levels.meshes.is_empty():
+		return mesh
+	var tool := ImporterMesh.new()
+	var arrays := levels.meshes[-1].surface_get_arrays(0)
+	tool.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	tool.generate_lods(60.0, 25.0, [])
+	return tool.get_mesh()
 
 
 ## A physics shape takes no scale: the points of the hull are scaled instead.
