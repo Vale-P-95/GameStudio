@@ -876,6 +876,8 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 
 25 suoni scelti da Valerio su 36 prove, `eleven_text_to_sound_v3`, circa 51 crediti: lama su pelle, corteccia e guscio, maglio e correggiato, schivata perfetta, passi di kappa e Humbaba, coltello che squama il pesce. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-6.md](prompts/audio-lotto-2026-12-26-6.md).
 
+27 suoni scelti da Valerio su 37 prove, `eleven_text_to_sound_v3`, circa 61 crediti: lama su squame, scopa, coltello da pesce, raccolta di erbe e canne, porta, balestra, rampino, frecce, clava dell'uomo selvatico, artiglio del sasabonsam. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-7.md](prompts/audio-lotto-2026-12-26-7.md).
+
 ### Tema di Cedar Deep, prova del 26/12 (ElevenLabs), non ancora scelto
 
 Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. **Poi scelto da Valerio** quello con il filmato, che è nel gioco (`audio/music/mus_cedar_deep_theme_01.ogg`). Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Va dichiarato come AI su Steam.
