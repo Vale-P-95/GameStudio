@@ -45,6 +45,8 @@ ONE_WAY, THIN, LIVELY = 0.7, 0.012, 0.45  # quanto guarda da una parte sola; vol
 AROUND, STANDS_OUT = 1.5, 8.0  # m; peso del contrasto con cio' che sta intorno
 CLUMP = 0.5  # m: le foglie sparite le coprono quelle dello stesso ciuffo
 GROW = 2.0  # e non crescono oltre
+ODD = 0.05  # m: tra le foglie di un mucchietto ne resta una di misura normale, anche se sta un poco fuori dal mezzo
+GATHER = 3  # di quanti tagli, tra i migliori, si prova anche a rifare le foglie a mucchietti
 SPIKE = 8  # triangoli: fin qui un'isola puo' essere un filo o una foglia, da ridurre a uno solo
 TUFTY = 0.8  # se cosi' i triangoli scendono sotto questa parte il pezzo e' fatto di fili, e si prova anche questa strada
 GROW_FAR = 4.0  # nei pezzi quasi tutti di foglie, da lontano, si prova anche con foglie piu' grandi: la chioma resta piena
@@ -57,7 +59,7 @@ BETTER = 0.85  # il file si riscrive solo se il cambio si nota almeno questo tan
 ROOMS = (1.0, 1.0, 1.25, 1.6, 2.0, 2.3, 3.0, 4.0)  # triangoli rispetto al modello di prima: se il cambio si nota ancora se ne concedono di piu'
 EXTRA, SMALL = 8000, 1000  # non oltre tanti triangoli in piu'; e piu' del doppio solo a chi ne aveva meno di `SMALL`
 CRUMBS = 2  # quante volte piu' isole fa il colore: da qui in su una roccia e' dipinta faccia per faccia
-TINY = (150, 300, 600, 1200, 2400, 4800)  # chi aveva pochissimi triangoli prova anche con tanti cosi'
+TINY = (150, 300, 600, 1200, 2400, 3400, 4800)  # chi aveva pochissimi triangoli prova anche con tanti cosi'
 FEW, EXTRA_FEW = 3, 10000  # i pezzi in poche copie possono averne di piu'
 LANDMARKS = {"castle_keep": 26000, "forest_log_giant": 6000, "mountain_bamboo_a": 2200, "mountain_bamboo_b": 2200, "mountain_bamboo_c": 3500, "cave_cliff": 26000, "marsh_bell_tower": 16000}  # si vedono da tutta la terra e ci si cammina intorno
 # Ciuffi e cespugli a centinaia: quanti triangoli in piu' servono perche' da lontano non cambino, oltre il tetto delle copie.
@@ -522,6 +524,52 @@ def spikes(info, parts, rooted):
 
 
 
+def _alone(place, t):
+    """Quali triangoli non ne toccano altri: i fili e le foglie gia' ridotti a uno solo."""
+    _, same = np.unique(np.round(place, 4), axis=0, return_inverse=True)
+    label = islands(same.ravel()[t], same.max() + 1)
+    return np.bincount(label)[label] == 1
+
+
+def gather(info, fine, made):
+    """Le parti di `made` con le foglie rifatte: quelle di `fine` (una per triangolo) si dividono in tanti mucchietti vicini
+    quante sono le foglie di `made`, e di ogni mucchietto resta quella in mezzo, con la superficie e il colore di tutte.
+    Togliere le foglie che si vedono meno, invece, sfoltisce la chioma a zone. None se il pezzo non ha foglie cosi'."""
+    source, out, any_ = {m: (t, a) for m, t, a in fine}, [], False
+    for material, t, a in made:
+        few = _alone(a["POSITION"], t)
+        full, b = source[material]
+        full = full[_alone(b["POSITION"], full)]
+        # Con una faccia sola il dritto e il rovescio sono foglie diverse, e un mucchietto le mescolerebbe.
+        if not info["materials"][material].get("doubleSided", False) or not 1 < few.sum() < len(full):
+            out.append((material, t, a))
+            continue
+        any_ = True
+        spots, paint = b["POSITION"][full].astype(float), b["COLOR_0"][full].astype(float)
+        middle, area = spots.mean(1), np.linalg.norm(cross(spots), axis=1) / 2
+        heaps = [(-len(full), 0, np.arange(len(full)))]
+        while len(heaps) < few.sum():  # si divide a meta' il mucchio piu' numeroso, lungo il suo lato piu' lungo
+            _, _, heap = heapq.heappop(heaps)
+            heap = heap[np.argsort(middle[heap][:, np.argmax(np.ptp(middle[heap], axis=0))], kind="stable")]
+            for half in (heap[: len(heap) // 2], heap[len(heap) // 2 :]):
+                heapq.heappush(heaps, (-len(half), int(half[0]), half))
+        picked = []
+        for _, _, heap in heaps:
+            share = area[heap] / max(area[heap].sum(), 1e-12)
+            usual = max(np.median(area[heap]), 1e-12)
+            one = heap[np.argmin(np.linalg.norm(middle[heap] - share @ middle[heap], axis=1) + abs(area[heap] / usual - 1) * ODD)]
+            spots[one] = middle[one] + (spots[one] - middle[one]) * math.sqrt(area[heap].sum() / max(area[one], 1e-12))
+            paint[one, :, :3] *= (share @ paint[heap].mean(1))[:3] / np.maximum(paint[one].mean(0)[:3], 1e-6)
+            picked.append(one)
+        used, back = np.unique(t[~few], return_inverse=True)
+        leaf = {k: b[k][full[picked]].reshape(-1, b[k].shape[-1]) for k in SHAPES}
+        leaf["POSITION"] = spots[picked].reshape(-1, 3)
+        leaf["COLOR_0"] = np.clip(paint[picked].reshape(-1, 4), 0, 65535)
+        faces = np.concatenate([back.reshape(-1, 3), len(used) + np.arange(len(picked) * 3).reshape(-1, 3)]).astype(np.int64)
+        out.append((material, faces, {k: np.concatenate([a[k][used], leaf[k]]) for k in SHAPES}))
+    return out if any_ else None
+
+
 def _spike(place, a, t, flat, rooted):
     size = np.linalg.norm(flat, axis=1) / 2
     if size.sum() < 1e-10:
@@ -537,7 +585,9 @@ def _spike(place, a, t, flat, rooted):
     if along.max() < -along.min():  # la punta e' dalla parte piu' lontana dal centro della superficie
         long, along = -long, -along
     length = along.max() - along.min()
-    wide = np.cross(way, long) * size.sum() / length
+    # Due sfoglie incrociate (una spiga) da ogni lato si coprono in parte: un triangolo con la superficie di tutte e due sembra piu' grosso.
+    folded = max(np.linalg.norm(flat.sum(0)) / 2 / size.sum(), 0.5)
+    wide = np.cross(way, long) * size.sum() * folded / length
     down, up = (along.min(), along.max()) if rooted else (-length / 3, length * 2 / 3)
     spots = np.stack([middle + long * down - wide, middle + long * down + wide, middle + long * up])
     if np.cross(spots[1] - spots[0], spots[2] - spots[0]) @ way < 0:
@@ -605,9 +655,14 @@ def lighten(source, target, away, copies, pool, slim, grown=1.0, calm=CALM):
             tries += [thin[i].cut(int(goal * more), g, whole) for g in greens for whole in (True, False)]
             if away >= FAR:
                 tries.append(thin[i].cut(int(goal * more), GREENEST, True, GROW_FAR))
-        for made in tries:
+        rows, cuts = [], len(tries)
+        for made in tries:  # l'elenco si allunga mentre lo si scorre
             write(trial, info, made, {MARK: goal})
             row = pop_check.compare(near, pop_check.model(trial), away)
+            rows.append(pop_check.weight(row))
+            if len(rows) == len(tries) == cuts and away >= FAR:
+                finest = [tries[i] for i in np.argsort(rows)[:GATHER]]
+                tries += [g for g in (gather(info, fine, cut) for fine in spiked or [parts] for cut in finest) if g]
             if pop_check.weight(row) < pop_check.weight(best) * (BETTER if made is tries[0] else 1):
                 best, kept = row, made
         # Il modello di prima, se si nota e nessun taglio lo batte, non basta che stia sotto le soglie: si prova con altri triangoli.
