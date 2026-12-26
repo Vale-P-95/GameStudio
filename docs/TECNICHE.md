@@ -73,6 +73,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
 | Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; costo non misurato | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
 | Scelta pianta per pianta ("setaccio") | adattata | spenta | 21-58% di triangoli in meno; millisecondi non misurati | [scheda](#scelta-pianta-per-pianta-sulla-scheda-grafica-setaccio) |
+| Texture 4K solo da vicino | adattata | in uso a Stillmere | circa 500 MB in meno, stessa immagine punto per punto; millisecondi non misurati | [scheda](#texture-4k-solo-da-vicino) |
+| Riflessi dell'acqua senza matrici nel ciclo | inventata | in uso | stessi riflessi con meno conti; millisecondi non misurati | [scheda](#riflessi-dellacqua-senza-matrici-nel-ciclo) |
 | Texture caricate solo quando servono | adattata | in prova | da 672 a 251 MB nel corridoio di prova | [scheda](#texture-caricate-solo-quando-servono) |
 | Regista del fotogramma | adattata | in prova | nessuno scatto attuale nasce da lì | [scheda](#regista-del-fotogramma) |
 | Lontananza in cartolina | adattata | in prova | si rompe guardando dall'alto | [scheda](#lontananza-in-cartolina) |
@@ -344,6 +346,23 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud, Cedar Deep: da 2754 a 1227 MB di texture; differenza media nei primi piani 0,8-1,2 su 255.
 - **Limiti:** la prima volta dura ore. Va fatta anche prima di esportare il gioco. Il limite è 4,5 GB di picco per terra (REGOLE §3.12).
 - **Dove sta:** [tech/memoria-texture.md](tech/memoria-texture.md), PR 726 e 735.
+
+### Texture 4K solo da vicino
+- **Stato:** in uso a Stillmere (`far_textures_small`). Nelle altre terre è spenta finché non è misurata sul PC.
+- **Problema:** a Stillmere, con Wren e le armi, le texture dei modelli pesano circa 2,8 GB. Quasi tutte sono 4K di oggetti lontani, che la scheda legge da copie più piccole: il resto occupa memoria e non viene mai letto.
+- **Come funziona:** versione ridotta del prototipo "Texture caricate solo quando servono". Quando la terra è pronta, `TextureReach` misura quanto è fitta ogni texture sul suo modello. Se da quella distanza la scheda non può leggere i livelli grandi, li toglie; li rimette 5 m prima che servano, angoli dello schermo compresi. Nessuna scende sotto 1024. Shader e materiali non cambiano.
+- **Che cosa resta sempre intero:** Wren e ciò che porta, piante e pezzi ripetuti, shader non elencati in `READS`, creature che arrivano durante il gioco.
+- **Come si usa:** `TextureReach.watch(terra, player)` alla fine del caricamento. Controllo: `tools/godot/verify_texture_reach.tscn`; sul PC `verify_vram.tscn` stampa il picco e la memoria a riposo.
+- **Misurato:** cloud, Stillmere con Wren e le armi, livelli come in QHD: da 563 a 639 MB in meno in dieci viste (con S3TC; in BC7, come sul PC, le immagini a colori pesano il doppio e il risparmio è maggiore). Kelpie e approdo a 960x540: immagini identiche punto per punto; identici anche sei modelli disegnati da soli alla distanza minima a cui la texture è ridotta. Corsa a 9 m/s dal villaggio all'approdo: una texture attesa in 11 fotogrammi su 295, cioè al massimo 1,7 m consumati dei 5 di anticipo. Lettura iniziale dei modelli 0,3-0,5 s. Sul PC **non misurato**.
+- **Limiti:** il picco durante il caricamento non cambia, perché le texture nascono intere. Uno spostamento istantaneo lontano lascia sfocato un modello per il tempo della lettura. Chi aggiunge a uno shader elencato in `READS` un modo nuovo di leggere le texture aggiorna l'elenco (lo controlla un test).
+- **Dove sta:** `src/rendering/texture_reach.gd`, `src/rendering/texture_levels.gd`.
+
+### Riflessi dell'acqua senza matrici nel ciclo
+- **Stato:** in uso, in tutte le acque che fanno da specchio.
+- **Problema:** dove l'acqua riempie metà schermo, come dal kelpie, il raggio del riflesso fa fino a 26 passi per punto, e ogni passo moltiplicava due matrici intere.
+- **Come funziona:** il raggio è una retta, e resta una retta anche proiettata sullo schermo. Si proiettano una volta sola l'inizio e la direzione; ogni passo è una somma. Anche la profondità usa solo i quattro numeri della matrice che contano.
+- **Misurato:** cloud, banco 960x540: differenza massima 1 su 255. Millisecondi **non misurati** sul PC; che il costo della zona del kelpie sia lì è una deduzione (la vista ha pochi triangoli).
+- **Dove sta:** `assets/art/shaders/storybook_water.gdshaderinc`.
 
 ### Suoli cuciti dalle tavole approvate
 - **Stato:** in uso nelle sette terre.
@@ -800,6 +819,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `prototypes/geometria-fitta/` ([stato e difetti aperti](../prototypes/geometria-fitta/STATO.md)), [ricerche](ricerche/geometria-fitta/README.md), [limiti del motore](tech/geometria-gpu-godot-4.7.md).
 
 ### Texture caricate solo quando servono
+- **Nel gioco:** la parte più semplice è in uso a Stillmere: [Texture 4K solo da vicino](#texture-4k-solo-da-vicino). Qui resta il prototipo completo.
 - **Stato:** in prova, sul ramo [`claude/project-thread-supmeb`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-supmeb/prototypes/flusso-texture). Non provato in una terra vera.
 - **Problema:** la scheda ha 6 GB e tiene in memoria texture intere anche per oggetti lontani.
 - **Come funziona ed esito nel cloud:**

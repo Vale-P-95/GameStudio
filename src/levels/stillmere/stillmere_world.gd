@@ -113,6 +113,8 @@ const BOARDWALK_LIFT := 0.35
 ## The grass parts where Wren and the creatures walk and rises again (MeadowSteps). Off until it
 ## is measured on the reference PC.
 @export var grass_feels_steps := false
+## The 4K textures of far models leave the video memory until the camera is near (TextureReach).
+@export var far_textures_small := true
 ## How far the sun casts shadows (m). A shorter reach makes the near ones finer and lighter.
 @export var shadow_distance: float = 190.0
 ## Light preset file of this land.
@@ -206,6 +208,9 @@ func _ready() -> void:
 		steps.name = "MeadowSteps"
 		add_child(steps)
 		steps.setup(ground.grass, player)
+	# Only here: the lands built on this one still have to be measured on the reference PC.
+	if far_textures_small and get_script() == StillmereWorld:
+		TextureReach.watch(self, player)
 
 
 func _exit_tree() -> void:
