@@ -69,6 +69,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
 | Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; circa 1,2 ms in meno alle Pianure | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
+| Massi e radici con ombra leggera | adattata | in prova | triangoli delle ombre quasi dimezzati sul torrente di Cedar Deep, stessa immagine; ms da misurare | [scheda](#massi-e-radici-con-ombra-leggera) |
 | Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
 | Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
 | Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; costo non misurato | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
@@ -326,6 +327,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC (QHD, Wren e armi, tutta la PR 727): pozza 19,76 → 18,74 ms, polla 19,67 → 18,53, cascata 21,57 → 19,62, arrivo delle Pianure 18,21 → 16,96, Stillmere 19,52 → 19,63 (rumore).
 - **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
 - **Dove sta:** `src/levels/terrain_quality.gd` (`only_seen_layers`), prova `tests/unit/levels/test_terrain_quality.gd`.
+
+### Massi e radici con ombra leggera
+- **Stato:** in prova: manca la misura sul PC.
+- **Problema:** nelle viste sul torrente di Cedar Deep i massi della gola e le radici lunghe dei cedri davano al sole la maglia intera, in ogni fascia: fino a due terzi dei triangoli delle ombre. Un gruppo largo 32 m contiene quasi sempre la camera, quindi il motore non passa mai al livello leggero, e abbassare `lod_bias` da vicino non serve (provato: i massi restavano interi).
+- **Come funziona:** l'ombra la getta una copia con una maglia che parte già leggera: 450-570 triangoli per un masso (da 3.100-4.500), il secondo livello per le radici (360 da 8.800).
+- **Come si usa:** automatico in `GorgeWalls` e `LandDressing._add_roots`.
+- **Misurato:** lente dei costi nel cloud, a 2560: triangoli delle ombre 2,75 → 1,49 milioni alla pozza, 2,80 → 1,21 alla polla, 3,38 → 1,83 alla cascata. Primi piani con sole basso senza differenze visibili. PC: da misurare.
+- **Limiti:** conta i triangoli, non i millisecondi.
+- **Dove sta:** `src/levels/cedar_deep/gorge_walls.gd`, `src/levels/dressing/land_dressing.gd`, prova `tests/unit/levels/test_light_shadows.gd`.
 
 ### Memoria del suolo
 - **Stato:** in uso a Floe con qualità alta (PR 718). Spenta nelle altre terre; nelle Pianure è pronta insieme alla luce del cielo (PR 720 aperta, da misurare).
