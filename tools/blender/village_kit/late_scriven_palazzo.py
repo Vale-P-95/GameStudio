@@ -148,7 +148,9 @@ def _pz_roof(mb, R, x, y, a, b, h, inset, top, ends=True):
         swept_hip(mb, R, a, b, .55, z, h, ta, b-inset, AROOF, .10 if ends else 0, su=.72, sv=.58, **s_)
         with tint(mb, '#7C8794'):
             for x0, x1, y0, y1 in ((-ta-.05, ta+.05, -b+inset-.12, -b+inset+.12), (-ta-.05, ta+.05, b-inset-.12, b-inset+.12))+(((-ta-.12, -ta+.12, -b+inset, b-inset), (ta-.12, ta+.12, -b+inset, b-inset)) if ends else ()): cut_box(mb, x0, x1, y0, y1, z+h+.32, .24, 1., .03)
-        swept_hip(mb, R, ta, b-inset, .06, z+h+.02, top, ta-(b-inset)*.8 if ends else ta, .06, AROOF, 0, su=.80, sv=.70, **s_)
+        tb = b-inset; along = not ends or ta > tb; L = (ta-tb*.8 if ends else ta) if along else tb-ta*.8                                # il colmo corre lungo il lato maggiore: mezza lunghezza L
+        swept_hip(mb, R, ta, tb, .06, z+h+.02, top, L if along else .06, .06 if along else L, AROOF, 0, su=.80, sv=.70, **s_)
+        with tint(mb, '#7C8794'): e = L+(.12 if ends else 0); cut_box(mb, *((-e, e, -.15, .15) if along else (-.15, .15, -e, e)), z+h+top+.32, .22, 1., .03)   # colmo di piombo: chiude la fessura fra le due falde e regge pinnacoli e aste
 
 
 def _pz_dormer(mb, R, x, y, lit):
