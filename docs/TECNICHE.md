@@ -96,6 +96,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Modello leggero ricavato da quello ricco | inventata | in uso | pietre e tegole restano al loro posto quando un edificio cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 | Controllo delle soglie senza aprire la terra | inventata | in uso | Dice in meno di un minuto se davanti a ogni porta visitabile c'è pavimento e posto per Wren | [scheda](#controllo-delle-soglie-senza-aprire-la-terra) |
@@ -472,6 +473,18 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** solo a vista, sullo stesso giro prima e dopo (`production/qa/evidence/telecamera/casa-tonda-cedar-deep.jpg`). Il costo sulla scheda video del PC non è misurato: per questo la dissolvenza non è negli shader usati all'aperto.
 - **Limiti:** un `discard` fa eseguire la superficie anche nel passaggio di profondità. Gli oggetti della Sentina non l'hanno ancora.
 - **Dove sta:** `assets/art/shaders/lens_fade.gdshaderinc`, `interior_kit_near.gdshader`, `interior_ink_near.gdshader`.
+
+### Modello leggero ricavato da quello ricco
+- **Origine:** inventata.
+- **Stato:** in uso per il castello delle Pianure, 17 pezzi di Narrows e 3 di Scrivenhold.
+- **Problema:** `build.py` costruisce ogni livello da capo, con meno pietre e meno tavole. Nel modello leggero stanno quindi in altri punti: al cambio il muro si ridisegna, anche in dissolvenza. Gli edifici più pesanti cambiano a 16-19 m, e allontanare il cambio costa troppi triangoli.
+- **Come funziona:** si parte dal modello ricco e si porta un vertice alla volta su un suo vicino, sempre dove l'immagine cambia meno, finché restano i triangoli del vecchio modello leggero meno il 3%. Il costo di una mossa somma luce, colore e superficie perduta, pesati con quanto la faccia è visibile: lo dicono 48 raggi. I fianchi in fondo alle fughe si semplificano per primi, le facce frontali per ultime. I vertici rimasti tengono posto, colore e texture.
+- **In più:** dal modello ricco spariscono le facce da cui nessun raggio esce per almeno 1 m, se sono almeno il 5%: castello da 306 a 249 mila triangoli, ponte di Scrivenhold da 20 a 13 mila. Nelle viste di prova cambiano al massimo lo 0,4% dei punti, tutti sui bordi sottili.
+- **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex; Blender non serve). Chi rifà un pezzo dell'elenco `RELOD` in `build.py` lo ottiene da solo.
+- **Misurato:** ([castello camminando, prima e dopo](../production/qa/evidence/luce-e-dettagli/castello-prima-dopo.jpg)) cloud, stessa vista a 16 m (castello 26 m), differenza fra i due modelli prima e dopo: castello da 62 a 41 mila e da 89 a 49 mila, case di Narrows di solito da 2 a 4 volte meno. Millisecondi sul PC non misurati; i triangoli in vista calano.
+- **Limiti:** non per foglie e fronde, che sono fatte di pezzi troppo piccoli da accorciare. Il terzo livello resta quello di prima.
+- **Provato e scartato:** `Decimate` di Blender: mescola il nero delle fughe con il colore delle pietre e il muro diventa scuro.
+- **Dove sta:** `tools/blender/village_kit/relod.py`; test `tests/unit/levels/test_same_shape_levels.gd`.
 
 ### Facce che nessuno vede
 - **Stato:** in uso per i pezzi `late_*` del kit dei villaggi.
