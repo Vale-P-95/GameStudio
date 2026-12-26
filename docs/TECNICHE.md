@@ -58,6 +58,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Stesso punto di misura per i dettagli | inventata | in uso | le case non spariscono correndo | [scheda](#stesso-punto-di-misura-per-i-livelli-di-dettaglio) |
 | Passaggio graduale tra i modelli delle piante | inventata | in uso | i cespugli non cambiano più forma di colpo | [scheda](#passaggio-graduale-tra-i-modelli-delle-piante) |
 | Cambio in dissolvenza fra modello vicino e lontano | inventata | in uso | case, rocce, oggetti e persone non cambiano più modello in un fotogramma | [scheda](#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) |
+| Vernici di una terra preparate in caricamento | adattata | in uso | nessun fermo la prima volta che si incontra una vernice | [scheda](#vernici-di-una-terra-preparate-in-caricamento) |
+| Luce che scivola nei momenti della trama | inventata | in uso | sole, cielo e pioggia non cambiano più in un fotogramma | [scheda](#luce-che-scivola-nei-momenti-della-trama) |
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
@@ -193,14 +195,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ### Passaggio graduale tra i modelli delle piante
 - **Origine:** inventata.
 - **Stato:** in uso in tutte le terre.
-- **Problema:** ogni pianta ha tre modelli, da quello pieno a quello leggero, e il cambio avveniva in un solo fotogramma. Il modello lontano copriva dal 20 al 70% in meno, quindi il cespuglio cambiava forma e densità (E-175).
+- **Problema:** ogni pianta ha tre modelli, da quello pieno a quello leggero, e il cambio avveniva in un solo fotogramma. Il modello lontano copriva dal 20 al 70% in meno, quindi il cespuglio cambiava forma e densità (E-180).
 - **Come funziona:** ogni vertice porta scritto dove sta il centro del suo stelo e a quale distanza lo stelo nasce e muore. Tra 0,84 e 1,09 volte la distanza del cambio, gli steli del modello pieno si assottigliano fino a zero mentre crescono quelli del modello leggero, uno alla volta. Il motore cambia modello solo alla fine, quando ciò che toglie è già invisibile. I modelli lontani hanno foglie e steli più larghi, per coprire quanto quello pieno, e nessuno stelo scende sotto un punto dello schermo.
 - **Come si usa:** agisce da sola su cespugli, alberi ed erba sparsa. Un pezzo del kit è trattato da pianta se una parola del suo nome sta in `GradualLevels.PLANTS`. Uno shader nuovo per piante deve chiamare `gradual(...)` all'inizio di `vertex()`, altrimenti il pezzo torna al cambio di colpo. Se il modello lontano è troppo diverso, `"rebuild": [1, 2]` nel catalogo lo rifà diradando quello precedente.
 - **Controlli:** `tools/godot/walk_check.tscn` cammina, corre e gira la telecamera in una terra e salva i fotogrammi; `python3 tools/godot/walk_jumps.py` cerca ogni zona dell'immagine dove si è spostata nel fotogramma prima e dopo, e segnala solo ciò che cambia davvero di colpo (senza inseguire le zone, in corsa segnalava ogni oggetto vicino); `tools/godot/gradual_stage.tscn` misura copertura e tono di ogni pianta mentre la telecamera si avvicina.
 - **Misurato:** cloud, camminata nelle Pianure di 90 fotogrammi: al fotogramma del salto segnalato le zone cambiate di colpo passano da 8 a 0; quelle che restano nella camminata sono pali in primo piano e muri a secco. Banco, copertura che cambia fra un passo e il successivo: alberello potato di Scrivenhold da 43 a 6%, salice del Floe da 34 a 16%, fiori di brina da 55 a 19%, lavanda di Narrows da 43 a 13%, felce gigante da 19 a 8%, salicornia da 17 a 10%. Erba piumata a da 24,7 a 7,4%, papaveri a 10,8%. PC, 1660 Super in QHD, scheda grafica, sul commit 621c7430: arrivo nelle Pianure da 15,98 a 16,39 ms, Stillmere (5 viste ad altezza di Wren) da 15,36 a 16,11; con il punto (6) la misura è da rifare.
 - **Per non pagarlo in fluidità** (Pianure, vista di arrivo in QHD, conteggi nel cloud): contando tutte le copie delle piante si disegnano 5,26 milioni di triangoli contro i 5,30 di prima, le ombre 8 mila in meno, 41 disegni in più su 2.827. (1) Dai 60 m le piante sono disegnate da una cella larga, che ora nasconde le piccole nello stesso fotogramma (`visibility_parent`): prima fra 60 e 100 m erano disegnate due volte. (2) Celle da 8 m invece di 16 per le erbe: meno piante restano con due livelli accesi. (3) Un albero isolato porta il livello successivo solo poco prima di cambiare (`TreeLibrary.Use.ALONE`); le ombre di alberi e cespugli ne hanno sempre uno solo (`Use.SHADOW`). (4) I frutti lontani hanno otto facce invece di 64, ma restano tutti e a misura vera: tenerne uno su tre, largo il doppio e a piramide, in QHD si vedeva come una manciata di triangoli chiari. (5) Le foglie già nascoste non ricevono più vento né luce: prima il vento le riapriva in schegge di pochi centimetri al piede della pianta. (6) Ogni vertice porta 12 byte in più per il passaggio: le coordinate ora stanno in 16 bit (`LodMesh.PACKED`, un decimo di millimetro su un cespuglio), come nei modelli importati, e un vertice pesa 32 byte come prima; quelli delle ombre e del prato scendono da 32 a 20.
 - **Alberi isolati e spinosi:** un albero isolato ha ora anche il livello rado dei boschi lontani, da circa 190 m in su (di più se è grande o lo schermo è largo); un modello con un file leggero mai usato lo prende con `far_model` e `far_from` nel catalogo (`LodMesh.with_far`). Insieme tolgono circa 200 mila triangoli all'arrivo nelle Pianure.
-- **La distanza del motore:** lo shader deve cambiare i livelli alla stessa distanza del motore, che dipende dai pixel dello schermo. `get_viewport().get_texture().get_width()` conta due volte lo stiramento della finestra (5688 su uno schermo da 2560): si usa `DrawDistance.width_of`. Con il valore sbagliato una quercia in QHD mancava fra 70 e 130 metri circa (E-177).
+- **La distanza del motore:** lo shader deve cambiare i livelli alla stessa distanza del motore, che dipende dai pixel dello schermo. `get_viewport().get_texture().get_width()` conta due volte lo stiramento della finestra (5688 su uno schermo da 2560): si usa `DrawDistance.width_of`. Con il valore sbagliato una quercia in QHD mancava fra 70 e 130 metri circa (E-182).
 - **Linea seppia:** un livello rifatto prende i materiali del livello che sostituisce. Con quelli del modello vicino era disegnato due volte, per una linea che da lontano non si vede.
 - **Contare i triangoli:** il contatore di Godot (`RENDER_INFO_PRIMITIVES`) moltiplica per il numero di copie solo i MultiMesh senza livelli interni. Per confrontare due versioni si sommano a mano indici del livello scelto, copie e passate.
 - **Provato e scartato come causa del costo:** togliere dal prato e dalle piante il codice nuovo degli shader non cambia i tempi; il prato nascosto, sul PC, lascia la stessa differenza.
@@ -216,9 +218,30 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** un nodo `LevelBlend` nella terra; trova da solo le coppie. Una cosa che non può ritirarsi in altro modo ci entra con `LevelBlend.end_at(nodo, distanza)`. Regole per i gruppi in [tech/pop-in.md](tech/pop-in.md).
 - **Controlli:** `python3 tools/godot/walks.py <cartella> [terra]` cammina, corre e gira in ogni terra e segnala i fotogrammi in cui una zona cambia di colpo, con triangoli, oggetti disegnati e memoria video; `--compare prima dopo` mette a fianco due versioni. `tools/godot/level_check.tscn -- <terra> <cartella>` fotografa ogni coppia di modelli alla distanza del cambio e ogni vernice a metà cambio.
 - **Misurato:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; 164 cambi in 15 secondi senza fermi legati ai cambi. Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
-- **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo.
+- **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo. Per questo gli edifici cambiano un terzo più lontano di quanto chiede il catalogo (`KitBuilding.LATER` 1,3): 29-34 m. Costo a Narrows, il borgo più fitto: 7-14% di triangoli in più (con 1,5 erano 13-19%); i millisecondi vanno misurati sul PC, e se pesano si riporta a 1. Quelli più pesanti restano a 12-20 m.
 - **Attenzioni:** i punti si scartano alla fine dello shader, altrimenti quelli accanto leggono le immagini alla grandezza sbagliata; un'immagine passata allo shader con il solo numero (`RID`) la conosce soltanto il renderer, e va chiesta a lui.
 - **Dove sta:** `src/rendering/level_blend.gd`, `src/rendering/twin_code.gd`; test `tests/unit/rendering/test_level_blend.gd`.
+
+### Vernici di una terra preparate in caricamento
+- **Origine:** adattata (è la pratica consigliata da Godot, "pipeline compilations"; qui la lista si trova da sola).
+- **Stato:** in uso in tutte le terre.
+- **Problema:** la scheda video prepara un piccolo programma per ogni tipo di vernice la prima volta che la disegna. Incontrato camminando, ognuno è un fermo (sul PC uno era di 153 ms).
+- **Come funziona:** `PaintWarmup` guarda tutto ciò che c'è nella terra e riconosce i tipi diversi: vernice, ombra, tipo di modello, scheletro. Di ogni tipo disegna davanti alla telecamera un granello di 0,2 mm, molto più piccolo di un pixel, per i primi 30 fotogrammi. Poi i granelli spariscono e non resta alcun costo.
+- **Come si usa:** automatico. Colori, numeri e immagini diversi non contano: due vernici con lo stesso programma usano un solo granello.
+- **Controlli:** `land_walks` stampa le vernici preparate mentre si cammina: deve restare vuoto.
+- **Misurato:** le vernici di una terra si preparano tutte al caricamento (91 tipi a Narrows, 112 nelle Pianure, 115 a Stillmere). Vernici preparate correndo verso il borgo di Narrows: da 6 a 0; nelle altre camminate delle sette terre restano 0
+- **Limiti:** ciò che nasce a gioco avviato con una vernice mai vista prepara la sua in quel momento.
+- **Dove sta:** `src/rendering/paint_warmup.gd`; test `tests/unit/rendering/test_paint_warmup.gd`.
+
+### Luce che scivola nei momenti della trama
+- **Origine:** inventata.
+- **Stato:** in uso in tutte le terre con momenti di trama, e al riposo.
+- **Problema:** quando la trama chiedeva un'altra ora o un altro tempo, sole, cielo, foschia e pioggia cambiavano in un solo fotogramma.
+- **Come funziona:** `LightFade` ricorda la luce di prima e in 5 secondi la porta a quella nuova. Se il sole deve saltare in un altro punto del cielo passa una nuvola: la sua luce e le ombre si spengono dove erano e tornano dal lato nuovo, così nessuna ombra corre sul terreno.
+- **Come si usa:** `DayNightCycle.slide_to(terra, luce)`. `apply_preset` resta immediato, per caricamenti e strumenti.
+- **Misurato:** Pianure, da mezzogiorno a sera a 12 fotogrammi al secondo: il passo più grande fra due immagini è 4 su 255, contro 39 quando cambiava tutto insieme. Il lavoro in più dura solo i 5 secondi.
+- **Limiti:** l'orologio salta subito: solo ciò che si vede scivola. I lampioni si accendono in 5 secondi.
+- **Dove sta:** `src/levels/atmosphere/light_fade.gd`, `day_night_cycle.gd`; test `tests/unit/levels/test_light_fade.gd`.
 
 ### Effetti preparati in caricamento
 - **Stato:** in uso.
@@ -487,6 +510,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Secondo giro, prima le masse:** spostare i pezzi non basta se le proporzioni non sono quelle della tavola. Si misura quanto occupa ogni massa nella tavola (altezza della casa, larghezza dei tronchi, cielo libero) e si cambiano solo quelle: una casa più alta, i due alberi scalati, pochi alberi lontani ripetuti per chiudere il cielo. I piccoli oggetti del primo piano si tolgono, non si aggiungono. Il confronto si fotografa nel formato della tavola, non in 16:9, altrimenti ai lati entra vuoto che la tavola non ha.
 - **Terzo giro, i conti prima delle foto:** posizione e quota di un pezzo si ricavano dalla tavola con la proiezione della telecamera (spostamento sullo schermo = distanza laterale x focale / profondità), poi si scatta una foto sola di conferma. Le distanze fra i pezzi si misurano sui vertici dei `.glb` messi al loro posto, prima di importare.
 - **Colore, trovare la causa:** stessa vista a bassa risoluzione, cambiando una cosa sola per volta (tinte della corteccia, poi foschia), e media dei colori negli stessi riquadri della tavola.
+- **Telecamera ricavata, non cercata a occhio:** dalla riga dell'orizzonte, dal campo visivo e da una cosa di misura nota (una porta, una casa del kit) si calcolano altezza, distanza e lato dell'occhio. A Floe la prima telecamera a occhio era troppo lontana e faceva sembrare sbagliate cose già giuste.
+- **Senza spostare il caso:** se la terra è seminata con numeri casuali, si scava e si sposta per ultimo, a pezzi già posati (`baia.py`, `rupe.py`, `campo.py` a Floe, `gen_porto.py` a Narrows): il resto della terra non cambia.
+- **Che cosa segue una casa spostata:** luci, fumi, cumuli di neve, posti dei paesani, orme, casse e soprattutto le stanze di `*_rooms.json`, che riconoscono la casa dal punto in cui sta. Alla fine si passa `doors_check.gd` su tutta la terra.
 - **Attenzioni alla scala:** un albero ingrandito ha radici, lanterne, anelli e corpo solido da ricalcolare; `object_placer.gd` ora scala anche il raggio solido del tronco.
 - **Dove:** `design/levels/cedar-deep/gen_village.py`, `gen_gorge_rock.py`, `tools/blender/village_kit/late_cedar*.py`.
 
@@ -516,8 +542,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** il giro delle porte del collaudatore chiede la terra intera, con texture e personaggi: nel cloud sono centinaia di MB da scaricare.
 - **Come funziona:** costruisce solo gli oggetti entro 14 m dagli edifici, senza immagini. Davanti a ogni porta cerca il pavimento con un raggio e prova se una capsula grande come Wren ci sta.
 - **Come si usa:** `godot --headless --path . -s res://tools/godot/doors_check.gd -- narrows`. Bastano i `.glb` e i `_collision.glb`.
+- **La strada fino alla porta (26/12/2026):** scrive `alone` accanto a una porta a cui non si arriva a piedi da 6 m, con lo stesso riempimento del pavimento del collaudatore. È giusto per una porta su un ballatoio che si apre da dentro, sbagliato per una porta di strada.
+- **Il giro completo con Wren:** `playtester.tscn -- <terra> <cartella> check=rooms` funziona anche in un lavoro di GitHub, che ha già la cache degli asset: quattro terre insieme in circa 20 minuti, senza scaricare nulla nel cloud. Il lavoro si aggiunge al ramo e si toglie prima dell'unione.
 - **Misurato:** da 6 a 47 porte in meno di un minuto. Alle Strette ha trovato soglie sospese fino a 70 cm e tre porte chiuse da reti ad asciugare.
-- **Limiti:** non prova la strada per arrivare alla porta né l'interno della stanza; i corpi più grossi della forma vera danno falsi allarmi.
+- **Limiti:** non prova l'interno della stanza; i corpi più grossi della forma vera danno falsi allarmi.
 - **Dove sta:** `tools/godot/doors_check.gd`.
 
 ### Acqua sotto un villaggio

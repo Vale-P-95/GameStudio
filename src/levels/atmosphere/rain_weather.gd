@@ -37,6 +37,13 @@ const THUNDER_PAUSE := Vector2(14.0, 40.0)
 const BOLT_DELAY := Vector2(0.6, 2.5)
 const BOLT_ENERGY := 2.2
 
+## 0 is dry, 1 is a storm (`set_amount`).
+var amount: float:
+	get:
+		return _amount
+	set(value):
+		if value != _amount:
+			set_amount(value)
 var _drops: GPUParticles3D
 var _wet: MeshInstance3D
 var _bed := AudioStreamPlayer.new()
@@ -73,16 +80,16 @@ func _process(delta: float) -> void:
 
 
 ## 0 is dry, 1 is a storm.
-func set_amount(amount: float) -> void:
-	var raining := amount > 0.01
+func set_amount(value: float) -> void:
+	var raining := value > 0.01
 	visible = raining
 	set_process(raining)
 	_drops.emitting = raining
-	_drops.amount_ratio = clampf(amount, 0.0, 1.0)
-	(_wet.material_override as ShaderMaterial).set_shader_parameter("wetness", amount)
-	_amount = amount
+	_drops.amount_ratio = clampf(value, 0.0, 1.0)
+	(_wet.material_override as ShaderMaterial).set_shader_parameter("wetness", value)
+	_amount = value
 	_pick_bed()
-	_bed.volume_db = BED_DB + linear_to_db(clampf(amount, 0.01, 1.0))
+	_bed.volume_db = BED_DB + linear_to_db(clampf(value, 0.01, 1.0))
 	if not is_inside_tree():
 		return
 	if not raining:

@@ -218,6 +218,7 @@
   "floe_faro_crag": {"kit": "floe_faro_crag", "shape": "", "size": [26.8, 12.6, 25.9], "collide": "kit", "visible_to": 900, "shadow": true, "steps": [55, 150]},
   "floe_faro_tower": {"kit": "floe_faro_tower", "shape": "", "size": [10.7, 11.4, 5.6], "collide": "kit", "visible_to": 900, "shadow": true, "steps": [55, 150]},
   "floe_faro_waymark": {"kit": "floe_faro_waymark", "shape": "", "size": [3.5, 3.9, 2.8], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [16, 45]},
-  "floe_faro_sled_den": {"kit": "floe_faro_sled_den", "shape": "", "size": [9.9, 2.2, 7.0], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [16, 45]}
+  "floe_faro_sled_den": {"kit": "floe_faro_sled_den", "shape": "", "size": [9.9, 2.2, 7.0], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [16, 45]},
+  "floe_rupe_spur": {"kit": "floe_rupe_spur", "shape": "", "size": [45.2, 19.8, 33.3], "collide": "kit", "visible_to": 900, "shadow": true, "steps": [62, 170], "lean": true}
  }
 }

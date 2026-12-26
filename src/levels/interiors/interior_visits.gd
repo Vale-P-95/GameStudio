@@ -511,12 +511,19 @@ func _door_of(room: StringName, way: StringName) -> Area3D:
 	return null
 
 
+## The way in Wren stands at; the nearest one where the houses of a corner have two side by side.
 func _way_in() -> Area3D:
+	var best: Area3D = null
+	var nearest := INF
 	for node in get_tree().get_nodes_in_group(&"way_in"):
 		var area := node as Area3D
-		if area != null and area.overlaps_body(player):
-			return area
-	return null
+		if area == null or not area.overlaps_body(player):
+			continue
+		var far := area.global_position.distance_squared_to(player.global_position)
+		if far < nearest:
+			nearest = far
+			best = area
+	return best
 
 
 func _on_exit(target: StringName, body: Node3D, inside: bool) -> void:

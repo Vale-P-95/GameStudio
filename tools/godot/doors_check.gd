@@ -1,9 +1,13 @@
 ## Checks the doorsteps of the furnished houses of a land without opening the land: in front of
 ## every way in there must be a floor at the right height and room for Wren. It builds only the
-## objects around the houses, so it takes less than a minute and needs no textures.
+## objects around the houses, so it takes less than a minute and needs no textures. A door it
+## calls "alone" cannot be reached on foot from 6 m away: right for a balcony, wrong for a street
+## door.
 ##
 ##   godot --headless --path . -s res://tools/godot/doors_check.gd -- narrows
 extends SceneTree
+
+const FloorFlood := preload("res://tools/godot/playtester/floor_flood.gd")
 
 ## Lands whose objects are placed by ObjectPlacer -> the catalogues they read, in order.
 const LANDS := {
@@ -11,12 +15,21 @@ const LANDS := {
 	"floe": ["cedar_deep", "floe"],
 	"hollow_plains": ["hollow_plains"],
 	"scrivenhold": ["hollow_plains", "cedar_deep", "scrivenhold"],
+	"eight_vales": ["hollow_plains", "eight_vales"],
 }
 ## Objects farther than this from every building are left out (m).
 const NEAR := 14.0
 ## A step up or down that Wren takes without falling (m).
 const STEP := 0.35
 const BODY_RADIUS := 0.35
+const BODY_HEIGHT := 1.8
+## How the walk to a door is measured, as in the playtester: grid, step up, step down, distance (m).
+const WALK_CELL := 0.2
+const WALK_STEP := 0.35
+const WALK_DROP := 0.5
+const WALK := 6.0
+## The ground has a layer of its own: the test of the doorstep looks at the objects only.
+const GROUND_LAYER := 1 << 30
 
 var _heights: Image
 
@@ -79,11 +92,15 @@ func _check() -> void:
 	var table := dir + "_rooms.json"
 	if FileAccess.file_exists(table):
 		HouseRooms.furnish(objects, table)
+	if layout.data.has("decks"):
+		LevelDecks.build(objects, layout.data["decks"])
+	_lay_ground()
 	await physics_frame
 	await physics_frame
 	var space := objects.get_world_3d().direct_space_state
 	var bad := 0
 	var seen := 0
+	var alone := 0
 	for house: Node3D in houses:
 		for door: Dictionary in house.get_meta(&"doors"):
 			if not door.has("room"):
@@ -91,7 +108,7 @@ func _check() -> void:
 			seen += 1
 			var spot := house.global_transform * InteriorVisits.doorstep(door).origin
 			var ray := PhysicsRayQueryParameters3D.create(
-				spot + Vector3.UP * 0.9, spot + Vector3.DOWN * 6
+				spot + Vector3.UP * 0.9, spot + Vector3.DOWN * 6, ~GROUND_LAYER
 			)
 			var hit := space.intersect_ray(ray)
 			var ground := _height_at(spot.x, spot.z)
@@ -102,6 +119,7 @@ func _check() -> void:
 			body.height = 1.5
 			var query := PhysicsShapeQueryParameters3D.new()
 			query.shape = body
+			query.collision_mask = ~GROUND_LAYER
 			query.transform.origin = Vector3(spot.x, floor_y + 1.0, spot.z)
 			var touch := space.intersect_shape(query, 4)
 			var names := touch.map(
@@ -110,8 +128,37 @@ func _check() -> void:
 			)
 			var ok := absf(gap) < STEP and touch.is_empty()
 			bad += 0 if ok else 1
-			var line := "%s %s -> %s: step %.2f, floor %.2f, gap %.2f %s"
+			var line := "%s %s -> %s: step %.2f, floor %.2f, gap %.2f %s%s"
 			var mark := "ok" if ok else "NO"
-			print(line % [mark, house.name, door["room"], spot.y, floor_y, gap, names])
-	print("DOORS ", seen, " faults ", bad)
+			var joined := _joined(space, Vector3(spot.x, floor_y, spot.z))
+			alone += 0 if joined else 1
+			var note := "" if joined else " alone"
+			print(line % [mark, house.name, door["room"], spot.y, floor_y, gap, names, note])
+	print("DOORS ", seen, " faults ", bad, " alone ", alone)
 	quit()
+
+
+## Gives the ground a body, so that the walk to a door can cross it.
+func _lay_ground() -> void:
+	var n := _heights.get_width()
+	var shape := HeightMapShape3D.new()
+	shape.map_width = n
+	shape.map_depth = n
+	shape.map_data = _heights.get_data().to_float32_array()
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	var ground := StaticBody3D.new()
+	ground.position = Vector3(-0.5, 0.0, -0.5)
+	ground.collision_layer = GROUND_LAYER
+	ground.add_child(collider)
+	root.add_child(ground)
+
+
+## True when Wren can walk away from `from`, or from a place next to it.
+func _joined(space: PhysicsDirectSpaceState3D, from: Vector3) -> bool:
+	var area := Rect2(Vector2(from.x, from.z) - Vector2.ONE * WALK * 1.5, Vector2.ONE * WALK * 3.0)
+	for near: Vector3 in [Vector3.ZERO, Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
+		var flood := FloorFlood.new(space, 0xFFFFFFFF, [], BODY_RADIUS, BODY_HEIGHT)
+		if flood.fill(from + near * 0.5, area, WALK_CELL, WALK_STEP, WALK_DROP, WALK):
+			return true
+	return false
