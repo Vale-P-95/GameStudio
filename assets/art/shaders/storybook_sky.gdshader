@@ -197,8 +197,10 @@ vec4 far_range(vec3 dir, vec3 sun_dir, float closed) {
 	float glow = max(dot(dir, sun_dir), 0.0);
 	// Far things take the colour of the sky they stand against, a little paler.
 	vec3 air = mix(sky_horizon_color, sky_top_color, 0.88 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
-	colour = mix(colour, mix(air, haze_color, range_haze), thick);
-	colour = mix(colour, mix(sky_horizon_color, haze_color, range_haze), foot);
+	// The mist is the land's own: rank after rank it gives way to the sky, and by night it thins.
+	float own = range_haze * (1.0 - 0.7 * paint.a) * (1.0 - night_amount);
+	colour = mix(colour, mix(air, haze_color, own), thick);
+	colour = mix(colour, mix(sky_horizon_color, haze_color, own), foot);
 	// Under the horizon it sinks in the haze of the ground.
 	float cover = seen.a * smoothstep(RANGE_LOW, -0.3, climb);
 	return vec4(colour * cover, cover);

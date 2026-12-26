@@ -24,7 +24,7 @@ RANGE = {
             "height": [[0, 4600], [60, 3900], [130, 4800], [200, 3800], [280, 4900]],
             "snow": 700, "snow_slope": 0.55, "strata": 0.012, "green": 0.0,
             "peaks": [{"at": 4, "far": 9500, "height": 6000, "radius": 3600, "sharp": 1.25},
-                      {"at": 21, "far": 11500, "height": 5600, "radius": 3400, "sharp": 1.4},
+                      {"at": 13, "far": 8200, "height": 5350, "radius": 2500, "sharp": 1.35},
                       {"at": 228, "far": 10500, "height": 6200, "radius": 3700, "sharp": 1.3}],
             "paint": FARTHER,
         },
