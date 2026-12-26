@@ -1,8 +1,9 @@
 # Cedar Deep
 
-Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Villaggio dei boscaioli, quarto giro (26/12):** 17 pezzi rifatti sulla tavola 02: tetti ad assi larghe con cuscini di muschio, case tonde dorate su mensole curve, casa alta con balconi, tronchi con gli anelli, scivolo, gru e cavalletto. Strada di fango con solchi e pozze, rupe grigia a blocchi, 11 tronchi e il sottobosco che chiudono il fondo. Ogni dettaglio c'è a tutte le distanze: in 13 pezzi il modello leggero nasce da quello ricco (`RELOD` in `build.py`). Vista della tavola nel cloud: primitive da 4,78 a 4,27 milioni, memoria da 1.996 a 1.985 MB. Prima e dopo: `production/qa/evidence/environments/cedar-deep-villaggio-quarto-giro-2026-12-26.jpg`. Misura sul PC da fare.
 - **Vita negli ambienti (26/12):** sei corvi, polline nei raggi, api alle arnie, amuleti e lanterne che dondolano; animali ridotti da 147 a 59 e al massimo 14 svegli insieme (erano 31). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - Cielo e sfondo lontano (26/12): le pareti della valle coperte di cedri giganti, fila su fila nella foschia. Si regola in `tools/art/sky/ranges/cedar_deep.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Luce portata verso la tavola dei boscaioli: sole basso dietro il villaggio, raggi d'oro, lanterne accese anche di giorno, fondo grigio-azzurro che vela i cedri lontani senza farli viola (`cedar_deep_light_presets.json`). Costo in QHD da misurare.
@@ -19,7 +20,7 @@ Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima d
 - Dopo ogni modifica al layout si lancia `scatter_note.py`, così il bosco già seminato non si rimescola.
 
 ## PR
-- Unite: 528, 540, 694, 707, 714, 727, 786, 793, 795, 799.
+- Unite: 528, 540, 694, 707, 714, 727, 786, 793, 795, 799, 802, 828.
 
 ## Problemi aperti
 - Piattaforme del Watch Ridge T1-T5 invisibili, inghiottite dal tronco.
