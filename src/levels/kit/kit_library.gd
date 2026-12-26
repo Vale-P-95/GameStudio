@@ -49,6 +49,10 @@ const FLOE_ROCK := {"library": "floe_lichen_rock", "library_metres": 3.0, "libra
 const FLOE_ICE := "res://assets/art/environments/materials/floe/floe_ice_%s.webp"
 ## Pieces whose loose surface is snow: they wear the one of the ground.
 const FLOE_SNOWY: Array[String] = ["floe_ice_plate", "floe_sea_ice", "floe_snow_"]
+## Snow lying on a piece of the Floe: in the atlas its place is taken by sewn hide.
+const SNOW_MATERIAL := "M_HP_FloeSnow"
+## On the ground it lies against the terrain, whose light tint is warm: this one meets it.
+const FLOE_DRIFT_TINT := Color(1.07, 1.03, 0.99)
 const FLOE_SNOW_TINT := Color(0.84, 0.90, 0.98)
 const FLOE_BONE := "res://assets/art/environments/materials/floe/floe_bone_%s.webp"
 const FLOE_WOOD := "res://assets/art/environments/materials/floe/floe_wood_%s.webp"
@@ -123,7 +127,7 @@ static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
 static var _inks: Dictionary[String, ShaderMaterial] = {}
 static var _carved: Dictionary[Dictionary, ShaderMaterial] = {}
-static var _floe_snow: StandardMaterial3D
+static var _floe_snow := {}
 static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
 
 
@@ -149,8 +153,9 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	_add_floe_surfaces(found)
 	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
 	_carve(found, BLUFF_MATERIAL, FLOE_BLUFF_ROCK, 0.12)
+	_lay_floe_snow(found, SNOW_MATERIAL)
 	if FLOE_SNOWY.any(piece.begins_with):
-		_lay_floe_snow(found)
+		_lay_floe_snow(found, LEAF_MATERIAL)
 	if found != null:
 		_face_with_limestone(found, level == 0)
 		_run_water(found)
@@ -305,20 +310,27 @@ static func _carve(target: Mesh, label: String, look: Dictionary, hue := 1.0) ->
 
 ## The crust on the ice plates: the snow of the ground, laid from above, over the shades painted
 ## on the mesh. The cream plaster of the atlas made them look like torn paper.
-static func _lay_floe_snow(target: Mesh) -> void:
-	if _floe_snow == null:
-		_floe_snow = StandardMaterial3D.new()
-		_floe_snow.resource_name = LEAF_MATERIAL
-		_floe_snow.albedo_texture = load(FloeWorld.SNOW_ALBEDO)
-		_floe_snow.albedo_color = FLOE_SNOW_TINT
-		_floe_snow.vertex_color_use_as_albedo = true
-		_floe_snow.uv1_triplanar = true
-		_floe_snow.uv1_world_triplanar = true
-		_floe_snow.uv1_scale = Vector3.ONE * 0.25
-		_floe_snow.roughness = 0.85
+static func _lay_floe_snow(target: Mesh, label: String) -> void:
 	for i in target.get_surface_count() if target != null else 0:
-		if target.surface_get_material(i).resource_name == LEAF_MATERIAL:
-			target.surface_set_material(i, _floe_snow)
+		var plain := target.surface_get_material(i)
+		if plain != null and plain.resource_name == label:
+			target.surface_set_material(i, _snow_of_the_floe(label))
+
+
+## Made at its first use, so the other lands never load the snow.
+static func _snow_of_the_floe(label: String) -> StandardMaterial3D:
+	if not _floe_snow.has(label):
+		var snow := StandardMaterial3D.new()
+		snow.resource_name = LEAF_MATERIAL
+		snow.albedo_texture = load(FloeWorld.SNOW_ALBEDO)
+		snow.albedo_color = FLOE_DRIFT_TINT if label == SNOW_MATERIAL else FLOE_SNOW_TINT
+		snow.vertex_color_use_as_albedo = true
+		snow.uv1_triplanar = true
+		snow.uv1_world_triplanar = true
+		snow.uv1_scale = Vector3.ONE * 0.25
+		snow.roughness = 0.85
+		_floe_snow[label] = snow
+	return _floe_snow[label]
 
 
 ## Bone and wood keep the thin sepia ink of the kit. No ink hull on slate and ice: on hard

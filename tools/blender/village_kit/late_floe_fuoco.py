@@ -14,7 +14,7 @@ def _ff_dome(mb, k, x, y, rx, ry, h, rz=0, z=0., sink=0.):
         t = j/m
         for i in range(n):
             a = 6.2832*i/n; c, s_ = math.cos(a), math.sin(a); q = t*(1+.30*n3((c*1.1, s_*1.1, sd), 1.)+.07*n3((c*3, s_*3, sd), 1.)); g = (.5+.5*math.cos(math.pi*t))*.72+.28*(1-t*t); vs.append(top*(1-t)+Vector((c*rx*q, s_*ry*q, h*g*(1+.22*n3((c*t*1.6, s_*t*1.6, sd+5), 1.))-sink*t**2.2))); w = _ff_ss(.0, .5, g); cs.append(tuple(lerp(p, q_, w)*(1+.10*n3((c*t*2.5, s_*t*2.5, sd), 1.)) for p, q_ in zip(sh, lit)))
-    with put(mb, x, y, z, rz): mb.add(vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+(j-1)*n+i, 1+j*n+i, 1+j*n+(i+1) % n, 1+(j-1)*n+(i+1) % n) for j in range(1, m) for i in range(n)], [uv(PLASTER, .5+.05*v.x/rx, .5+.05*v.y/ry) for v in vs], cs, smooth=True)
+    with put(mb, x, y, z, rz): mb.add(vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+(j-1)*n+i, 1+j*n+i, 1+j*n+(i+1) % n, 1+(j-1)*n+(i+1) % n) for j in range(1, m) for i in range(n)], [uv(PLASTER, .5+.05*v.x/rx, .5+.05*v.y/ry) for v in vs], cs, M_SNOW, smooth=True)
     mb.t = o
 
 
@@ -35,7 +35,7 @@ def _ff_cap(mb, k, P_, r, full=.8, w=.62):
             for i in range(m+1):
                 v = i/m; f = math.sqrt(max(.02, 1-abs(2*v-1)**(3 if C.lod < 2 else 9))); q = at(lerp(t0, t1, v)); wd = min(1., w*1.25*f*g*(1+.35*n3((v*L*3, sd, 1), 1.)))
                 for c in K: a = c*wd+off; h = r*(1.+.42*f*(1-c*c)*(1+.4*n3((v*L*4, sd, 7), 1.))-.10*abs(c)); vs.append(q+e*math.sin(a)*h+Vector((0, 0, math.cos(a)*h))); cs.append(tuple(lerp(x, y, 1-abs(c)**1.5*.8) for x, y in zip(sh, lit)))
-            z = len(K); F = [(i*z+j, i*z+j+1, (i+1)*z+j+1, (i+1)*z+j) for i in range(m) for j in range(z-1)]; up = (vs[F[0][1]]-vs[F[0][0]]).cross(vs[F[0][3]]-vs[F[0][0]]).z > 0; mb.add(vs, F if up else [q[::-1] for q in F], [uv(PLASTER, .5, .5)]*len(vs), cs, smooth=True)
+            z = len(K); F = [(i*z+j, i*z+j+1, (i+1)*z+j+1, (i+1)*z+j) for i in range(m) for j in range(z-1)]; up = (vs[F[0][1]]-vs[F[0][0]]).cross(vs[F[0][3]]-vs[F[0][0]]).z > 0; mb.add(vs, F if up else [q[::-1] for q in F], [uv(PLASTER, .5, .5)]*len(vs), cs, M_SNOW, smooth=True)
         t0 = t1+(S.uniform(.05, .16)/L if go else 0)
     mb.t = o
 
@@ -87,14 +87,14 @@ def _ff_thaw(mb, r0, r1, col0, colm, col1):
     for j in range(1, m+1):
         for a in A:
             t = j/m; r = r0*W(a)*t*1.06; p = Vector((math.cos(a)*r, math.sin(a)*r, .06-.025*t+.012*n3((math.cos(a)*r*5, math.sin(a)*r*5, 2), 1.))); q = t+.30*n3((p.x*3, p.y*3, 7), 1.); c = _ff_mix(c0, cm, _ff_ss(.35, .62, q)); c = _ff_mix(c, c1, _ff_ss(.66, .98, q)); g = (1+.45*n3((p.x*7, p.y*7, 1), 1.))*(1+.45*n3((p.x*2.3, p.y*2.3, 5), 1.))
-            vs.append(p); cs.append(tuple(z*g for z in c)); us.append(uv(PLASTER, tri_wave(p.x*.6), tri_wave(p.y*.6)))
+            vs.append(p); cs.append(tuple(z*g for z in c)); us.append(uv(PLASTER, .5+.02*p.x, .5+.02*p.y))
     mb.add(vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+(j-1)*n+i, 1+j*n+i, 1+j*n+(i+1) % n, 1+(j-1)*n+(i+1) % n) for j in range(1, m) for i in range(n)], us, cs, smooth=True)
     K = L3(((0, -.01), (.06, .05), (.18, .095), (.36, .11), (.60, .065), (.82, .0), (1, -.12)), ((0, -.01), (.10, .07), (.34, .11), (.68, .04), (1, -.12)), ((0, -.01), (.28, .11), (1, -.12))); vs, cs, us = [], [], []; lit, sh = hx('#EDF3FA'), hx('#A9C2E4')
     for t, z in K:
         for a in A:
             h = .35+1.9*abs(n3((math.cos(a)*2.3, math.sin(a)*2.3, 13.), 1.))+.70*max(0, math.sin(a-.6)); w = W(a)*r0; e = r1*(1+.16*n3((math.cos(a)*1.3, math.sin(a)*1.3, 21.), 1.)); r = lerp(w*(1+.03*n3((math.cos(a)*4, math.sin(a)*4, 3), 1.)), e, t); zz = z*h if z > 0 else z
             vs.append(Vector((math.cos(a)*r, math.sin(a)*r, zz))); c = _ff_mix(sh, lit, _ff_ss(0, .22, t)); cs.append(tuple(q*(1+.08*n3((r*3, a*3, 5), 1.)) for q in c)); us.append(uv(PLASTER, tri_wave(math.cos(a)*r*.3), tri_wave(math.sin(a)*r*.3)))
-    mb.add(vs, [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(len(K)-1) for i in range(n)], us, cs, smooth=True); mb.t = o
+    mb.add(vs, [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(len(K)-1) for i in range(n)], us, cs, M_SNOW, smooth=True); mb.t = o
 
 
 def late_floe_fire_ring(R):

@@ -86,7 +86,7 @@ def _rupe_rock(mb, step, want):
     lit = snow[F].mean(1) > .5; q = P[F]; fn = _rnp.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0]); fn /= _rnp.maximum(1e-9, _rnp.linalg.norm(fn, axis=1, keepdims=True)); lit = (lit | (fn[:, 1] > .80)) & (fn[:, 1] > .36)
     V = [_rupe_p(p[0], p[2], p[1]) for p in P]; o = getattr(mb, 't', None); mb.t = None; tw = lambda v: uv(PLASTER, tri_wave(v.x*.31), tri_wave(v.y*.31)); W = F[lit]; used, inv = _rnp.unique(W, return_inverse=True)
     sn = H(_rupe_SNOW)*(.86+.16*_rnp.clip(up, 0, 1)+.07*_rupe_noise(P, 1.1, 3))[:, None]*_rupe_mix(_rnp.array([.80, .90, 1.04]), _rnp.ones(3), RUPE.ss(.45, .95, up)[:, None])                      # neve: azzurrina dove la falda gira all'ombra
-    mb.add([V[i] for i in used], [tuple(int(q) for q in f) for f in inv.reshape(-1, 3)], [tw(V[i]) for i in used], [tuple(float(q) for q in sn[i]) for i in used], 0, smooth=True)
+    mb.add([V[i] for i in used], [tuple(int(q) for q in f) for f in inv.reshape(-1, 3)], [tw(V[i]) for i in used], [tuple(float(q) for q in sn[i]) for i in used], M_SNOW, smooth=True)
     T_, K_ = [], []                                                                                # roccia: ogni faccia e' un piano spaccato col suo tono, spigoli netti
     for f, m in zip(F[~lit], fn[~lit]):
         g = .74+.30*m[1]+.17*m[0]+.24*((int(f[0])*37+int(f[2])*11) % 17)/16; mean = c[f].mean(0)
@@ -131,7 +131,7 @@ def _rupe_banks(mb, R):
                 s_ = lerp(a, b, i/n); h = .10+.26*max(0, .5+n3((s_*.55, sd, 1), 1.))+.10*n3((s_*1.7, sd, 4), 1.); w = RUPE.WIDE-.26-.34*max(0, n3((s_*.8, sd, 9), 1.)+.35)
                 for off, z, c_ in ((w, -.06, .90), (lerp(w, RUPE.WIDE+.14, .55), .06+h*.75, 1.), (RUPE.WIDE+.16, .08+h, 1.04), (RUPE.WIDE+.55, h*.35-.05, .92), (RUPE.WIDE+.85, -.55, .80)): V.append(_rupe_lane(s_, sg*off)[0]+Vector((0, 0, lerp(-.40, z, min(1, (s_-a)/.7+.0, (b-s_)/.7))))); K.append((c_*.97, c_*1.0, c_*1.05))
             F = [(i*5+j, i*5+j+1, i*5+j+6, i*5+j+5) for i in range(n) for j in range(4)]
-            with tint(mb, FSNOW): mb.add(V, F if sg > 0 else [f[::-1] for f in F], [uv(PLASTER, tri_wave(v.x*.31), tri_wave(v.y*.31)) for v in V], K, 0, smooth=True)
+            with tint(mb, FSNOW): mb.add(V, F if sg > 0 else [f[::-1] for f in F], [uv(PLASTER, tri_wave(v.x*.31), tri_wave(v.y*.31)) for v in V], K, M_SNOW, smooth=True)
 
 
 def _rupe_block(mb, R, p, r, h, rz=0, snow=True, tilt=.12):
@@ -143,7 +143,7 @@ def _rupe_block(mb, R, p, r, h, rz=0, snow=True, tilt=.12):
     out = bmesh.ops.convex_hull(bm, input=bm.verts); bmesh.ops.delete(bm, geom=[g for g in out['geom_interior'] if isinstance(g, bmesh.types.BMVert)], context='VERTS'); bm.normal_update(); o = getattr(mb, 't', None); mb.t = None; k_ = R.uniform(.62, .92)
     for f in bm.faces:
         P_ = [v.co.copy() for v in f.verts]; white = snow and f.normal.z > .62; g = k_*(.74+.30*f.normal.z+.18*f.normal.x+R.uniform(-.08, .12)); c_ = hx(FSNOW) if white else [q*g for q in hx(_rupe_BROWN)]
-        mb.add(P_, [tuple(range(len(P_)))], [uv(PLASTER, tri_wave(v.x*.31+v.z*.2), tri_wave(v.y*.31+v.z*.3)) for v in P_], [tuple(min(1.2, q*(1. if white else .72+.28*min(1, max(0, v.z/h)))) for q in c_) for v in P_], 0 if white else M_BLUFF, smooth=False)
+        mb.add(P_, [tuple(range(len(P_)))], [uv(PLASTER, tri_wave(v.x*.31+v.z*.2), tri_wave(v.y*.31+v.z*.3)) for v in P_], [tuple(min(1.2, q*(1. if white else .72+.28*min(1, max(0, v.z/h)))) for q in c_) for v in P_], M_SNOW if white else M_BLUFF, smooth=False)
     bm.free(); mb.t = o
 
 

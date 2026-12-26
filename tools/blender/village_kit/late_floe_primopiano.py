@@ -87,7 +87,7 @@ def _pp_fewer(r, key, want, crumbs=.05):
 def _pp_white(mb, r, want):
     """Neve: liscia, chiara in alto, azzurra nelle conche e al piede."""
     V_, F, N_ = _pp_fewer(r, 'Vs', want, r['crumbs']); occ = r['at'](r['occ'], V_); k = (.80+.13*N_[:, 2]+.05*_pp_noise(V_, 2.3, 3))*(1-.55*_pp_ss(.50, .86, occ)); H = _pnp.array(hx(FSNOW)); c = H*k[:, None]*_pnp.stack([1-.30*(1-k), 1-.10*(1-k), 1+.25*(1-k)], 1); o = getattr(mb, 't', None); mb.t = None
-    mb.add([Vector(v) for v in V_], [tuple(int(q) for q in f) for f in F], [uv(PLASTER, .5+.04*math.sin(v[0]*2), .5+.04*math.sin(v[1]*2)) for v in V_], [tuple(float(min(1.15, q)) for q in e) for e in c], 0, smooth=True); mb.t = o
+    mb.add([Vector(v) for v in V_], [tuple(int(q) for q in f) for f in F], [uv(PLASTER, .5+.04*math.sin(v[0]*2), .5+.04*math.sin(v[1]*2)) for v in V_], [tuple(float(min(1.15, q)) for q in e) for e in c], M_SNOW, smooth=True); mb.t = o
 
 
 def _pp_faces(mb, V_, F, colour, mat):
