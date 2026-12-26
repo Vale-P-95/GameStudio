@@ -101,5 +101,8 @@
    "why": "Neve fine che il vento polare stacca dalle dune e porta bassa sul ghiaccio"
   }
  ],
- "swarms": []
+ "swarms": [],
+  "sounds": [
+    {"sound": "floe_icegroan", "pieces": ["floe_ice_plate_big", "floe_ice_plate_cracked"], "height": 0.5}
+  ]
 }

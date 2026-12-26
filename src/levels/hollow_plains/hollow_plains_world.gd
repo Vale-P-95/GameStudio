@@ -6,6 +6,8 @@ class_name HollowPlainsWorld
 extends StillmereWorld
 
 ## Where the domovoj waits [x, z], by the loom.
+const THEME := "res://audio/music/mus_hollow_plains_theme_01.ogg"
+const DAY_BED := "res://audio/ambience/amb_plains_day_01.ogg"
 const DOMOVOJ_SPOT := Vector2(-90.4, 321.4)
 ## Warm cream of the walls and of the ruined keep, the lightest note of the village (concept
 ## hollow-plains-insieme-borgo-sotto-rovina.jpg).
@@ -218,12 +220,14 @@ func _build_machines() -> void:
 		add_child(machine)
 
 
-## The wind over the dry grass, with crows far away: the plains have no theme yet.
+## The land's own theme over its ambience (design/audio/identita-musicale.md).
+static func land_audio() -> LandAudio:
+	return LandAudio.create(THEME, DAY_BED)
+
+
+## The theme over the wind in the dry grass, with crows far away.
 func _add_land_bed() -> void:
-	var bed := LandAudio.new()
-	bed.name = "LandAudio"
-	bed.ambience = load("res://audio/ambience/amb_plains_day_01.ogg")
-	add_child(bed)
+	add_child(land_audio())
 	for village: Dictionary in layout.data["villages"]:
 		var centre: Array = village["c"]
 		var spot := LandSpot.new()
