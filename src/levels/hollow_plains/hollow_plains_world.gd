@@ -274,9 +274,9 @@ func _add_brook_sound(points: Array) -> void:
 func _paint_ground() -> void:
 	# No grass grows through the water of a basin.
 	for pool: Dictionary in layout.data.get("pools", []):
-		for x in range(int(pool["x0"]) + 1, int(pool["x1"]) + 2, 3):
-			for z in range(int(pool["z0"]) + 1, int(pool["z1"]) + 2, 3):
-				ground.bare_spots.append(Vector3(x, z, 3.2))
+		var corner := Vector2(float(pool["x0"]), float(pool["z0"]))
+		var far := Vector2(float(pool["x1"]), float(pool["z1"]))
+		ground.fill_basin(Rect2(corner, far - corner))
 	var stream: Dictionary = layout.data["stream"]
 	# The stream shrank as it dried: cracked mud where the water used to reach, stones in its bed.
 	var bed := float(stream["width_m"])

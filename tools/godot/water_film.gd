@@ -44,6 +44,9 @@ func _ready() -> void:
 	for group: String in ["creature_placeholder", "creature_spawn", "scene_trigger"]:
 		for node in get_tree().get_nodes_in_group(group):
 			node.queue_free()
+	# The software renderer of the cloud has no 2x: it hands the water an empty depth, and shores,
+	# beds and mirrors vanish from the film. 4x is there, and looks the same or better.
+	get_viewport().msaa_3d = Viewport.MSAA_4X
 	_wren = _world.player
 	_wren.read_device_input = false
 	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
@@ -84,13 +87,15 @@ func _film(shot: Dictionary, out: String) -> int:
 		ring.finish()
 	var count := int(float(shot.get("seconds", 5.0)) * FPS)
 	var next := 1
-	for frame in count:
+	# "cut" stops early on the same path, for a shorter film with the same framing.
+	var last := mini(count, int(float(shot["cut"]) * FPS)) if shot.has("cut") else count
+	for frame in last:
 		next = _steer(way, next, shot)
 		_aim(shot, frame / maxf(count - 1.0, 1.0))
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s/%04d.jpg" % [out, frame], 0.92)
 	_wren.input.move = Vector2.ZERO
-	return count
+	return last
 
 
 func _stand(way: Array, shot: Dictionary) -> void:

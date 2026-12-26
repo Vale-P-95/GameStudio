@@ -53,3 +53,11 @@ func test_nothing_grows_or_lies_in_the_bed_of_a_brook() -> void:
 	assert_float(ground.bareness(10.0, 1.2)).is_equal(1.0)
 	assert_bool(ground.is_under_water(10.0, 3.0)).is_false()
 	assert_float(ground.bareness(10.0, 3.0)).is_equal(0.0)
+
+
+func test_nothing_grows_in_a_basin_but_grass_reaches_its_rim() -> void:
+	var ground := LandGround.new()
+	ground.fill_basin(Rect2(-20.0, 5.0, 10.0, 8.0))
+	assert_float(ground.bareness(-15.0, 9.0)).is_equal(1.0)
+	assert_float(ground.bareness(-9.0, 9.0)).is_equal(0.0)
+	assert_bool(ground.is_under_water(-15.0, 14.0)).is_false()

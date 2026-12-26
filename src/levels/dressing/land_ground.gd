@@ -159,6 +159,15 @@ func run_water(brook: Brook) -> void:
 					_wet[middle + Vector2i(i, j)] = true
 
 
+## The same for the still water of a basin.
+func fill_basin(basin: Rect2) -> void:
+	var from := Vector2i((basin.position / WET_CELL).floor())
+	var to := Vector2i((basin.end / WET_CELL).floor())
+	for j in range(from.y, to.y + 1):
+		for i in range(from.x, to.x + 1):
+			_wet[Vector2i(i, j)] = true
+
+
 func is_under_water(x: float, z: float) -> bool:
 	return _wet.has(Vector2i(floori(x / WET_CELL), floori(z / WET_CELL)))
 

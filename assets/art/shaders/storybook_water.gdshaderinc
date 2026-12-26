@@ -51,6 +51,8 @@ uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 #endif
 // How much of the banks, houses and trees shows in the water (screen space, 0 turns it off).
 uniform float reflection_strength : hint_range(0.0, 1.0) = 1.0;
+// How much the visible sides of the waves lean towards the eye on open water seen at a low angle.
+uniform float swell_lean : hint_range(0.0, 0.5) = 0.0;
 // How far the wind ripples bend the mirror: low keeps shapes readable.
 uniform float reflection_ripple = 0.035;
 #ifdef WATER_MIRROR
@@ -78,6 +80,9 @@ uniform vec3 caustic_color : source_color = vec3(1.0, 0.93, 0.66);
 // the shallows, or it would flood and dry whole metres of flat shore. bed_size 0 means no map.
 uniform sampler2D bed_map : filter_linear, repeat_disable, hint_default_white;
 uniform float bed_size = 0.0;
+
+// Worked mud that nearly comes up between the rows of a flooded field: 0 is an even bed.
+uniform float silt : hint_range(0.0, 1.0) = 0.0;
 
 // Sand and stones soaked with water give back this much of their dry colour.
 const float SOAKED = 0.7;
@@ -247,6 +252,10 @@ void fragment() {
 	float far_column = max(rest_y - (INV_VIEW_MATRIX * vec4(far_view.xyz, 1.0)).y, 0.0);
 	float foam_depth = min(max(VERTEX.z - far_view.z, 0.0), far_column * 2.2);
 
+	if (silt > 0.0) {
+		float mud = moon_noise(world_xz * 0.55) * 0.7 + moon_noise(world_xz * 1.7 + 9.0) * 0.3;
+		depth *= mix(1.0, smoothstep(0.34, 0.62, mud), silt);
+	}
 	float deep = clamp(depth / depth_fade, 0.0, 1.0);
 	vec3 col = mix(shallow_color, deep_color, deep);
 
@@ -326,6 +335,13 @@ void fragment() {
 	vec3 up = normalize(NORMAL + TANGENT * ripple.x + BINORMAL * ripple.y);
 	vec3 ray = reflect(-VIEW, up);
 #endif
+	if (swell_lean > 0.0) {
+		// At a low angle the backs of the waves are hidden and the eye meets only the sides that
+		// lean towards it: they give back the sky higher up, not the pale haze of the horizon.
+		vec3 sky_up = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+		float high = clamp(dot(VIEW, sky_up), 0.0, 1.0);
+		NORMAL = normalize(NORMAL + (VIEW - sky_up * high) * swell_lean * (1.0 - high));
+	}
 	float mirror = 0.0;
 	// Where a bank or a house stands in the mirror there is no sky to give back.
 	float banks = 0.0;
@@ -339,6 +355,9 @@ void fragment() {
 		mirror = hit.a * reflection_strength * mix(0.16, 1.0, grazing) * (1.0 - foam);
 		banks = hit.a * reflection_strength;
 		seen = hit.rgb;
+		// Crowns that fade are drawn after the copy of the screen was taken: it is black where they
+		// stand. There the water keeps its own dark colour, which is what shows under a tree.
+		mirror *= smoothstep(0.0, 0.012, max(seen.r, max(seen.g, seen.b)));
 	}
 #endif
 
@@ -347,8 +366,9 @@ void fragment() {
 	// lines. The water line wanders over the first centimetres and leaves wet ground behind it.
 	float line = 1.0;
 	if (!river) {
-		float wander = 0.09 * smoothstep(0.4, 0.6, tear);
-		line = smoothstep(0.0, 0.05, column - wander);
+		// Long slow bays: the fine tear of the foam would leave spots on flat mud.
+		float bay = moon_noise(world_xz * 1.3) * 0.7 + moon_noise(world_xz * 3.7 + 5.0) * 0.3;
+		line = smoothstep(0.0, 0.09, column - 0.07 * smoothstep(0.25, 0.75, bay));
 	}
 	mirror *= (1.0 - distant) * mix(0.35, 1.0, line);
 	ALBEDO = col * (1.0 - mirror);

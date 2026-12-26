@@ -43,6 +43,8 @@ func _ready() -> void:
 	plane.subdivide_width = 120
 	water.mesh = plane
 	add_child(water)
+	# As the lands draw it, but for their 2x: the software renderer of the cloud has only 4x.
+	get_viewport().msaa_3d = Viewport.MSAA_4X
 	var eye := Camera3D.new()
 	eye.fov = 60.0
 	add_child(eye)
@@ -60,10 +62,8 @@ func _ready() -> void:
 			values = load(LOOKS[look][1]).get_script_constant_map()[LOOKS[look][2]]
 		var paint := StorybookAtmosphere.make_water_material(kind)
 		if look == "stillmere":
-			paint.set_shader_parameter("deep_color", StillmereWorld.LAKE_DEEP)
-			paint.set_shader_parameter("shallow_color", StillmereWorld.LAKE_SHALLOW)
-			paint.set_shader_parameter("alpha_shallow", StillmereWorld.LAKE_ALPHA_SHALLOW)
-			paint.set_shader_parameter("shore_fade", StillmereWorld.LAKE_SHORE_FADE)
+			for key: String in StillmereWorld.LAKE_LOOK:
+				paint.set_shader_parameter(key, StillmereWorld.LAKE_LOOK[key])
 		for key: String in values:
 			paint.set_shader_parameter(key, values[key])
 		water.material_override = paint
@@ -80,6 +80,13 @@ func _ready() -> void:
 			"%s/%s_sun.jpg" % [args[0], look],
 			Vector3(3.0, 1.9, -6.0),
 			Vector3(6.2, 0.3, -15.0)
+		)
+		# From the height of a quay, down on a wall and a hull close by.
+		await _shot(
+			eye,
+			"%s/%s_quay.jpg" % [args[0], look],
+			Vector3(1.0, 3.3, -5.0),
+			Vector3(-3.0, 0.2, -11.5)
 		)
 	if wanted.is_empty() or "brooks" in wanted:
 		await _brooks(eye, args[0])
