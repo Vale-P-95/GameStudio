@@ -125,6 +125,19 @@ def ev_soil(mb, R, rx, ry, col='#8A6440'):
     es_add(mb, vs, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+i, 1+n+i, 1+n+(i+1) % n, 1+(i+1) % n) for i in range(n)], col, ks=[1.05]+[1.0]*n+[.8]*n)
 
 
+if "spray_crown" not in globals(): exec(compile(open(f"{HERE}/spray_crown.py").read(), "spray_crown.py", "exec"), globals())   # chiome di rametti dipinti
+
+
+def ev_clusters(K, pads, n, bunches, out=.86, low=-.30, apart=.045, clear=0.):
+    """n punti a grappoli sotto l'orlo delle nuvole, piu' fitti verso il fronte: i primi sono gli stessi a ogni livello."""
+    P_ = []; i = 0
+    while i < bunches:
+        p, a, b, c = pads[i % len(pads)]; t = -1.57+K.uniform(-1.9, 1.9) if i % 4 else K.uniform(0, 6.28); q = Vector(p)+Vector((math.cos(t)*a*out, math.sin(t)*b*out, low*c))
+        if clear and any(Vector(((q.x-o[0])/e, (q.y-o[1])/f, (q.z-o[2])/g)).length < clear for o, e, f, g in pads if o is not p): pads = pads[1:]+pads[:1]; continue   # dentro un'altra nuvola non si vede: si prova la prossima
+        P_.append(q); i += 1
+    return [P_[i % bunches]+Vector((K.gauss(0, 1), K.gauss(0, 1), K.uniform(-1.6, .4)))*apart*(1. if i >= bunches else .3) for i in range(n)]
+
+
 def mountain_mulberry_tree(_):
     """Gelso capitozzato dei bachi: tronco basso e nodoso, polloni dritti, chioma tonda di foglie larghe, more e cesto di foglie colte."""
     mb = MB(); S, R = el_rng('mountain_mulberry_tree')
@@ -141,14 +154,17 @@ def mountain_mulberry_tree(_):
         es_dome(mb, b, .10, '#9A7856', d, L3(7, 5, 4), .8)
         tips.append(e)
     pads = [(e+Vector((0, 0, .06)), .48, .46, .34) for e in tips[:6]]+[(tips[6]+Vector((0, 0, .02)), .56, .54, .40), (Vector((.05, -.30, 1.55)), .42, .36, .28)]
-    for p, a, b, c in pads: en_pad(mb, R, p, a, b, c, 190)
+    old = MB()                                                                                    # consuma i sorteggi della chioma di prima: cesto ed erba restano dov'erano
+    for p, a, b, c in pads: en_pad(old, R, p, a, b, c, 190)
+    spray_crown('mountain_mulberry_tree', 'vale_garden', FULL_VALE['orchard'], [(p, (a*1.17, b*1.17, c*1.18)) for p, a, b, c in pads], .40, 8.4, fit=.95)
     for i in range(en_k(170, 45, .5, .24)):                                                       # foglie a cuore che sporgono dalla chioma
         p, a, b, c = pads[i % len(pads)]; d = en_dir(R, -.25, .9)
-        en_leaf(mb, p+Vector((d.x*a*1.08, d.y*b*1.08, max(-.2, d.z)*c*1.08)), d+Vector((0, 0, .6)), R.uniform(.085, .12)*L3(1, 1.25, 1.6), R.choice(('#78C038', '#96D44A', '#5CA832')), R.uniform(.95, 1.2), R.uniform(0, 6.28), .82)
-    for i in range(L3(34, 14, 0)):                                                                 # more, soprattutto verso il fronte
+        en_leaf(old, p+Vector((d.x*a*1.08, d.y*b*1.08, max(-.2, d.z)*c*1.08)), d+Vector((0, 0, .6)), R.uniform(.085, .12)*L3(1, 1.25, 1.6), R.choice(('#78C038', '#96D44A', '#5CA832')), R.uniform(.95, 1.2), R.uniform(0, 6.28), .82)
+    K = random.Random(3107); at_ = ev_clusters(K, pads, 34, 14, 1.15, -.22, clear=1.12)
+    for i in range(L3(34, 14, 0)):                                                                 # more a grappoli sotto l'orlo, soprattutto verso il fronte
         p, a, b, c = pads[i % len(pads)]; d = en_dir(R, -.45, .2)
         if d.y > .3: d.y = -d.y
-        q = p+Vector((d.x*a*1.1, d.y*b*1.1, d.z*c))
+        q = at_[i]
         col = R.choice(('#4A1650', '#5E1C58', '#96202E'))
         es_dome(mb, q, .030, col, (0, 0, -1), 5, 1.7); es_dome(mb, q, .030, col, (0, 0, 1), 5, .7)
     eg_wicker(mb, (.66, -.52, 0), ((0, 0), (.21, .005), (.27, .18), (.29, .30)), n=L3(18, 12, 7), rims=((.29, .30, .022),))
@@ -176,11 +192,14 @@ def mountain_orchard_tree(_):
     for i, (m, e) in enumerate((((-.45, -.05, 1.45), (-.95, -.12, 2.02)), ((.42, -.1, 1.52), (.92, -.2, 2.10)), ((.05, .42, 1.55), (.1, .82, 2.14)), ((-.03, -.02, 1.6), (.05, -.05, 2.45)))):
         es_tube(mb, [(0, 0, .98), m, e], [.11, .07, .03], '#765640', L3(7, 5, 4), jit=.18, seed=i)
     pads = (((-.86, -.10, 2.10), .66, .60, .46), ((.86, -.18, 2.16), .68, .62, .48), ((.06, .66, 2.20), .70, .62, .50), ((.0, -.06, 2.60), .80, .74, .56), ((-.10, -.52, 2.08), .56, .46, .40))
-    for p, a, b, c in pads: en_pad(mb, R, p, a, b, c, round(540*a*b))
+    old = MB()                                                                                    # come nel gelso
+    for p, a, b, c in pads: en_pad(old, R, p, a, b, c, round(540*a*b))
+    spray_crown('mountain_orchard_tree', 'vale_garden', FULL_VALE['orchard'], [(p, (a*1.13, b*1.13, c*1.15)) for p, a, b, c in pads], .46, 6.3, fit=.96)
+    K = random.Random(3109); at_ = ev_clusters(K, pads, 38, 12, .84, -.38, .070)
     for i in range(L3(38, 24, 12)):
         p, a, b, c = pads[i % 5]; d = en_dir(R, -.5, .55)
         if d.y > .2 and i % 3: d.y = -d.y
-        ev_fruit(mb, R, (p[0]+d.x*a*1.08, p[1]+d.y*b*1.08, p[2]+max(-.3, d.z)*c*1.02), R.uniform(.062, .08)*L3(1, 1.1, 1.3), R.choice(('#F08018', '#F49A20', '#E86410', '#F4B030')))
+        ev_fruit(mb, R, at_[i], R.uniform(.062, .08)*L3(1, 1.1, 1.3), R.choice(('#F08018', '#F49A20', '#E86410', '#F4B030')))
     # puntello a forcella sotto la branca destra
     es_tube(mb, [(1.18, -.36, -.05), (.80, -.20, 1.66)], [.05, .042], '#A88458', L3(7, 5, 4))
     for q in (-1, 1): es_tube(mb, [(.80, -.20, 1.66), (.80+q*.13, -.20, 1.86)], [.038, .022], '#A88458', L3(6, 4, 3))

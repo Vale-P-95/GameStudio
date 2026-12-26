@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Chiome e foglie più piene e dettagliate da vicino: edera, gelsomino, cipresso e pino della costa ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - **Superfici con volume (26/12):** intonaco salato, pietra di banchina e legno scrostato con spessore; rupe, massi, scogli e pendii con strati e fratture, sabbia di marea nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** gabbiani che risalgono la rupe e stanno sui pali, granchi sulla riva, sale e schiuma nel vento, reti, insegne e lanterne che dondolano. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Ricomposta sulla tavola (26/12):** porto inquadrato come la tavola 09 (`gen_porto.py`): case su quattro ripiani contro la rupe, sperone col pino e ponte di corda percorribile, casa rosa sui pali, barca in secca. Tolte quattro case nascoste; la casa a ballatoio che porta alle stanze del tamburo e del sale è nel vicolo dietro (70,9; 13,4). Restano diversi il promontorio lungo dietro il borgo e il colore della roccia. Prima e dopo: `production/qa/evidence/environments/narrows-tavola-2026-12-26.jpg`.

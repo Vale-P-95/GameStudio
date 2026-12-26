@@ -230,6 +230,7 @@ def coast_stump(R):
         a = R.uniform(0, 6.28); blade(mb, R, (math.cos(a)*.5, math.sin(a)*.5, .02), R.uniform(.08, .2), L3(.035, .05, .09), .6, R.uniform(0, 6.28), 0, .8)
     return mb, [((-.42, -.42, 0), (.42, .42, .9))]
 
+if "spray_crown" not in globals(): exec(compile(open(f"{HERE}/spray_crown.py").read(), "spray_crown.py", "exec"), globals())   # chiome di rametti dipinti
 def leaf_pad(mb, R, c, r, h, col, k):
     """Cuscino di chioma: tante foglioline su una cupola schiacciata."""
     c = Vector(c)
@@ -241,16 +242,18 @@ def leaf_pad(mb, R, c, r, h, col, k):
 
 def coast_windpine(R):
     """Pino del vento contorto sugli scogli, chioma verde acqua a palchi. 4,5 m."""
-    mb = MB()
+    R.seed(900+515*31)                                                                              # il seme con cui il pezzo sta nel gioco: la sua riga in ALL si e' spostata
+    mb = MB(); old = MB(); pads = []                                                               # `old` consuma i sorteggi della chioma di prima e tiene fermo il legno
     trunk = [(0, 0, .1), (-.35, .05, .9), (.3, -.05, 1.6), (.55, .05, 2.4), (-.05, 0, 3.05), (-.3, -.05, 3.7)]
     silver_log(mb, R, trunk, .30, .09, '#9A7A58')
     for a, pts, pr in ((2, [(1.2, -.1, 1.95), (1.75, -.15, 2.05)], .95), (3, [(1.2, .25, 3.0), (1.5, .3, 3.2)], .8), (4, [(-.9, -.15, 3.3), (-1.55, -.2, 3.35)], .9), (1, [(-1.0, .3, 1.55), (-1.35, .4, 1.62)], .62)):
         silver_log(mb, R, [trunk[a]]+pts, .11, .04, '#9A7A58')
         end = Vector(pts[-1])
         for dx, dy, s in ((0, 0, 1.), (-pr*.55, .2, .66), (pr*.45, -.25, .6)):
-            leaf_pad(mb, R, (end.x+dx, end.y+dy, end.z+.04), pr*s*.82, .42*s+.1, R.choice(('#1F6E70', '#27807C', '#1C5C66')), int(150*s))
+            leaf_pad(old, R, (end.x+dx, end.y+dy, end.z+.04), pr*s*.82, .42*s+.1, R.choice(('#1F6E70', '#27807C', '#1C5C66')), int(150*s)); pads.append(((end.x+dx, end.y+dy, end.z+.10), (pr*s*.95, pr*s*.95, .32*s+.08)))
     for dx, dz, pr in ((0, 0, .95), (.55, -.2, .6), (-.55, -.15, .55)):
-        leaf_pad(mb, R, (-.3+dx, -.05, 3.78+dz), pr, .5, R.choice(('#27807C', '#2F8A80')), int(170*pr))
+        leaf_pad(old, R, (-.3+dx, -.05, 3.78+dz), pr, .5, R.choice(('#27807C', '#2F8A80')), int(170*pr)); pads.append(((-.3+dx, -.05, 3.86+dz), (pr*1.08, pr*1.08, .42)))
+    spray_crown('coast_windpine', 'floe_flora', FULL_FLOE, pads, .42, 6.0, low=-.6, fit=.94, hang=.05, tufts=.8, side=.25, room=(0., .035, 0.))
     for i in range(6):
         a = i*1.05+.3; silver_log(mb, R, [(0, 0, .45), (math.cos(a)*.55, math.sin(a)*.55, .2), (math.cos(a)*1.0, math.sin(a)*1.0, .02)], .14, .03, '#9A7A58')
     rocks(mb, R, .1, 0, .9, 8)

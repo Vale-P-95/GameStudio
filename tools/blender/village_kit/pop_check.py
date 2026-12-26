@@ -51,6 +51,7 @@ NOT_WORSE = 1.1  # quanto puo' pesare di piu' un pezzo gia' pesante prima di dir
 SKY = np.array([150.0, 180.0, 215.0])
 SUN = np.array([0.45, 0.75, 0.48]) / np.linalg.norm([0.45, 0.75, 0.48])
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+SPRAYS, FINER = "M_HP_Leaves_", 8  # le chiome a rametti: l'atlante lo mette il gioco (kit_library.gd), qui si legge a pezzetti
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
 
@@ -64,6 +65,26 @@ def _picture(path):
     im = im.resize((max(1, min(256, im.width)), max(1, min(256, im.height))), Image.BOX)
     a = np.asarray(im).astype(np.float32) / 255
     return np.concatenate([a[..., :3] ** 2.2, a[..., 3:]], 2)
+
+
+def sprays(name):
+    """L'atlante di un materiale a rametti, o None se il materiale e' un altro."""
+    return f"{ROOT}/trees/textures/tree_{name.removeprefix(SPRAYS)}_leaves.png" if name.startswith(SPRAYS) else None
+
+
+def _painted(corners, normals, uv, light, path):
+    """Le carte di una chioma, divise in triangoli tanto piccoli che il colore e i vuoti dell'atlante stiano nei vertici."""
+    pic = _picture(path)
+    if pic is None:
+        raise ValueError(f"manca {path}")
+    steps = [(i, j) for i in range(FINER) for j in range(FINER - i)]
+    small = [((i, j), (i + 1, j), (i, j + 1)) for i, j in steps] + [((i + 1, j), (i + 1, j + 1), (i, j + 1)) for i, j in steps if i + j < FINER - 1]
+    at = np.array(small) / FINER
+    w = np.concatenate([1 - at.sum(-1, keepdims=True), at], -1)  # (pezzetti, 3 vertici, 3 pesi)
+    place, normal, spot, open_air = [np.einsum("svk,tkc->tsvc", w, x).reshape(-1, 3, x.shape[-1]) for x in (corners, normals, uv, light)]
+    px = pic[(np.clip(spot[..., 1], 0, 0.9999) * pic.shape[0]).astype(int), (np.clip(spot[..., 0], 0, 0.9999) * pic.shape[1]).astype(int)].copy()
+    px[..., :3] *= 0.6 + 0.4 * np.clip((open_air - 0.15) / 0.7, 0, 1)  # come in storybook_leaves.gdshader
+    return place, normal, px, np.ones(len(place), bool)
 
 
 def load(path, beside=None):
@@ -91,6 +112,10 @@ def load(path, beside=None):
             a = p["attributes"]
             t = values(p["indices"]).reshape(-1, 3).astype(np.int64)
             m = info["materials"][p["material"]] if "material" in p else {}
+            if sprays(m.get("name", "")):
+                corners = values(a["POSITION"])[t] * grow + move
+                out.append(_painted(corners, values(a["NORMAL"])[t], values(a["TEXCOORD_0"])[t], values(a["COLOR_0"])[t][..., 1:2], sprays(m["name"])))
+                continue
             surface = m.get("pbrMetallicRoughness", {})
             tint = np.ones((len(t), 3, 4)) * np.array(surface.get("baseColorFactor", [1, 1, 1, 1]))
             if "COLOR_0" in a and "Bark" not in m.get("name", ""):  # sulle cortecce i colori dicono quanto le muove il vento
@@ -253,6 +278,8 @@ def textures(folder):
         for m in info.get("materials", []):
             base = m.get("pbrMetallicRoughness", {}).get("baseColorTexture")
             image = info["images"][info["textures"][base["index"]]["source"]] if base else {}
+            if sprays(m.get("name", "")):
+                found.add(os.path.relpath(sprays(m["name"]), f"{HERE}/../../.."))
             if "uri" in image:
                 found.add(os.path.relpath(os.path.join(folder, image["uri"]), f"{HERE}/../../.."))
     return found

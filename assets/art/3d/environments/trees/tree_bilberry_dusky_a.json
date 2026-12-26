@@ -3,23 +3,23 @@
  "lods": [
   {
    "bark_tris": 306,
-   "leaf_tris": 2072,
-   "bytes": 113244
+   "leaf_tris": 2486,
+   "bytes": 129492
   },
   {
    "bark_tris": 204,
-   "leaf_tris": 512,
-   "bytes": 46320
+   "leaf_tris": 604,
+   "bytes": 54036
   },
   {
    "bark_tris": 30,
-   "leaf_tris": 226,
-   "bytes": 18788
+   "leaf_tris": 224,
+   "bytes": 23256
   }
  ],
  "size_m": [
-  2.08,
-  2.24,
+  1.52,
+  1.61,
   1.58
  ],
  "bark": "cedar_young"

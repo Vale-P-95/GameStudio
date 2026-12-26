@@ -19,6 +19,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
+import lush_northcoast as lush  # noqa: E402
 from atlas import rgb  # noqa: E402
 from make_tree import UP, reach_for, side_axes, tube, unit  # noqa: E402
 from parts import export  # noqa: E402
@@ -284,24 +285,140 @@ def lily_pad(piece, rng):
     piece.line([(0.5 + (x - 0.5) * 0.92, 0.5 + (y - 0.5) * 0.92) for x, y in pts[1:]], rgb("#7C9A48"), 3.0)
 
 
+# --- finer paint for the same regions --------------------------------------------------------
+
+def fine_linden_spray(piece, rng, silver=0.08):
+    """Hanging heart leaves in three depths: cool and dark behind, lit in front, a ragged rim."""
+    places = list(lush.spots(38, 0.37))
+    for k, (x, y, a, r) in enumerate(sorted(places, key=lambda q: -q[1] + rng.uniform(-0.12, 0.12))):
+        front = k / len(places)
+        colour = SILVER if rng.random() < silver else [NAVY, TEAL, BLUE, TEAL][rng.integers(0, 4)]
+        colour = lerp(lerp(colour, DARK, 0.30 * (1 - front)), (104, 156, 150), 0.22 * front * rng.random())
+        size = rng.uniform(0.21, 0.30)
+        angle = -math.pi / 2 + (x - 0.5) * 1.7 + rng.uniform(-0.5, 0.5)
+        root = (x - math.cos(angle) * size * 0.45, y - math.sin(angle) * size * 0.45)
+        lush.leaf(piece, lush.HEART, root, angle, size, colour, curl=rng.uniform(-0.12, 0.12), width=1.5, steps=12,
+                  veins=4, lit=-1 if rng.random() < 0.7 else 1)
+
+
+def fine_heart(piece, rng, colour):
+    piece.line([(0.5, 0.0), (0.51, 0.06), (0.5, 0.14)], lerp(colour, (150, 130, 110), 0.5), 5.0)
+    lush.leaf(piece, lush.HEART, (0.5, 0.03), math.pi / 2, 0.955, colour, curl=0.05, width=2.4, steps=22, veins=6)
+
+
+def fine_mat(piece, rng, base, leaves, half, count, size):
+    """The inside of a crown: leaves in the dark, a few catch the light."""
+    piece.shape([(0, 0), (1, 0), (1, 1), (0, 1)], base)
+    for k in range(count):
+        front = k / count
+        colour = lerp(leaves[rng.integers(0, len(leaves))], DARK, 0.42 * (1 - front) + rng.uniform(0, 0.10))
+        angle = (-math.pi / 2 if half is lush.HEART else math.pi / 2) + rng.uniform(-0.6, 0.6)
+        lush.leaf(piece, half, (rng.uniform(-0.05, 1.05), rng.uniform(-0.05, 1.05)), angle, size * rng.uniform(0.8, 1.25),
+                  colour, width=1.2, steps=8, veins=3 if half is lush.HEART else 0)
+
+
+def fine_ivy_leaf(piece, rng, colour):
+    piece.line([(0.5, 0.0), (0.49, 0.08), (0.5, 0.18)], lerp(colour, (150, 110, 90), 0.5), 5.0)
+    lush.leaf(piece, lush.IVY, (0.5, 0.02), math.pi / 2, 0.965, colour, width=2.2, steps=26, veins=0)
+    pale = lerp(colour, (206, 226, 200), 0.50)
+    for end in [(0.93, 0.50), (0.07, 0.50), (0.76, 0.13), (0.24, 0.13)]:
+        bow = (0.5 + (end[0] - 0.5) * 0.5, 0.22 + (end[1] - 0.22) * 0.42)
+        piece.line([(0.5, 0.20), bow, (0.5 + (end[0] - 0.5) * 0.88, 0.22 + (end[1] - 0.22) * 0.88)], pale, 2.2)
+    for y in (0.40, 0.55, 0.68):
+        for side in (-1, 1):
+            piece.line([(0.5, y), (0.5 + side * 0.10, y + 0.09)], lerp(pale, colour, 0.35), 1.3)
+
+
+def fine_ivy_spray(piece, rng):
+    """Ivy leaves that hang like shingles, big in front and small and dark behind."""
+    tones = [TEAL, BLUE, rgb("#2A6068"), rgb("#356A70"), NAVY]
+    places = list(lush.spots(40, 0.40))
+    for k, (x, y, a, r) in enumerate(sorted(places, key=lambda q: -q[1] + rng.uniform(-0.15, 0.15))):
+        front = k / len(places)
+        colour = lerp(tones[rng.integers(0, 5)], DARK, 0.34 * (1 - front))
+        size = rng.uniform(0.17, 0.25) * (1.0 - 0.25 * r / 0.4)
+        angle = -math.pi / 2 + (x - 0.5) * 1.6 + rng.uniform(-0.6, 0.6)
+        root = (x - math.cos(angle) * size * 0.45, y - math.sin(angle) * size * 0.45)
+        lush.leaf(piece, lush.IVY, root, angle, size, colour, width=1.4, steps=16, veins=2, lit=-1)
+
+
+def fine_cypress(piece, rng):
+    """A flame of scaly twigs: every twig a row of small overlapping scales, light at its tip."""
+    green = [rgb("#1F5258"), rgb("#2B6664"), rgb("#1A4450"), rgb("#3A766A")]
+    aspect = piece.w / piece.h
+    piece.line([(0.5, 0.0), (0.5, 0.5)], rgb("#3A3428"), 4.0)
+    twigs = [(0.02 + 0.66 * k / 24, 1 if k % 2 else -1, 0.70 * (1 - 0.40 * k / 24)) for k in range(24)]
+    twigs.append((0.60, 0, 0.72))
+    for y, side, length in twigs:
+        angle = math.pi / 2 - side * rng.uniform(0.34, 0.86)
+        bend = side * 0.55
+        colour = green[rng.integers(0, 4)]
+        x0, y0 = 0.5, y
+        many = 12
+        for j in range(many):
+            s = j / many
+            way = angle + bend * s
+            x1, y1 = x0 + math.cos(way) * length / many, y0 + math.sin(way) * length / many * aspect
+            tone = lerp(lerp(colour, DARK, 0.30 * (1 - s)), (130, 190, 150), 0.42 * s * s)
+            for off in (0.55, -0.55, 0.0):
+                lush.leaf(piece, lush.lance(0.46, 0.5), (x0, y0), way + off, 0.145 * (1.15 - 0.55 * s), tone,
+                          width=0.9, steps=5, veins=0, rib=0.1)
+            x0, y0 = x1, y1
+
+
+def fine_jasmine_spray(piece, rng):
+    greens = [rgb("#3E6A38"), rgb("#4E7E3C"), rgb("#2F5636"), rgb("#628E42")]
+    for k, (x, y, a, r) in enumerate(reversed(list(lush.spots(36, 0.30)))):
+        colour = lerp(greens[rng.integers(0, 4)], (24, 44, 40), 0.30 * (1 - k / 30))
+        lush.leaf(piece, lush.lance(0.46, 0.42), (0.5 + (x - 0.5) * 0.75 - math.cos(a) * 0.05, 0.5 + (y - 0.5) * 0.75 - math.sin(a) * 0.05), a + rng.uniform(-0.5, 0.5),
+                  rng.uniform(0.20, 0.29), colour, curl=rng.uniform(-0.25, 0.25), width=1.4, steps=10, veins=3, gloss=0.22)
+    for x, y, a, r in lush.spots(9, 0.31):
+        # A rosy bud beside each star.
+        lush.leaf(piece, lush.lance(0.28, 0.7), (x, y), a + 1.1, 0.12, rgb("#E9C9C0"), width=1.2, steps=6, veins=0)
+        fine_star(piece, (x, y), rng.uniform(0.095, 0.125), rng.uniform(0, 6), 1.3)
+
+
+def fine_star(piece, centre, radius, turn, width):
+    """Star jasmine: five narrow petals turned like the arms of a mill, cool at the heart."""
+    for k in range(5):
+        lush.leaf(piece, [(0.03, 0.0), (0.05, 0.25), (0.13, 0.55), (0.17, 0.75), (0.11, 0.92), (0.0, 1.0)], centre,
+                  turn + math.tau * k / 5, radius, rgb("#F6F1DE"), curl=0.22, width=width, steps=10, veins=0, depth=0.55,
+                  rib=0.0)
+    piece.disc(centre[0], centre[1], radius * 0.17, rgb("#E2C24A"), rgb("#7A6A2A"))
+
+
 LAYOUT = {
-    "lin_a": ((0, 0, 512, 512), lambda p, r: linden_spray(p, r, 0.05)),
-    "lin_b": ((512, 0, 512, 512), lambda p, r: linden_spray(p, r, 0.22)),
-    "lin_core": ((1024, 0, 512, 512), lambda p, r: mat(p, r, rgb("#152A3A"), [NAVY, TEAL, BLUE], "heart", 260, 0.13)),
-    "heart": ((1536, 0, 256, 256), lambda p, r: heart(p, TEAL)),
-    "heart_silver": ((1792, 0, 256, 256), lambda p, r: heart(p, SILVER)),
+    "lin_a": ((0, 0, 512, 512), lush.same_mean(
+        lambda p, r: fine_linden_spray(p, r, 0.05), lambda p, r: linden_spray(p, r, 0.05))),
+    "lin_b": ((512, 0, 512, 512), lush.same_mean(
+        lambda p, r: fine_linden_spray(p, r, 0.22), lambda p, r: linden_spray(p, r, 0.22))),
+    "lin_core": ((1024, 0, 512, 512), lush.same_mean(
+        lambda p, r: fine_mat(p, r, rgb("#152A3A"), [NAVY, TEAL, BLUE], lush.HEART, 330, 0.13),
+        lambda p, r: mat(p, r, rgb("#152A3A"), [NAVY, TEAL, BLUE], "heart", 260, 0.13))),
+    "heart": ((1536, 0, 256, 256), lush.same_mean(
+        lambda p, r: fine_heart(p, r, TEAL), lambda p, r: heart(p, TEAL))),
+    "heart_silver": ((1792, 0, 256, 256), lush.same_mean(
+        lambda p, r: fine_heart(p, r, SILVER), lambda p, r: heart(p, SILVER))),
     "bell": ((1536, 256, 256, 256), lambda p, r: bell(p)),
-    "heart_blue": ((1792, 256, 256, 256), lambda p, r: heart(p, BLUE)),
-    "ivy_spray": ((0, 512, 512, 512), ivy_spray),
-    "ivy_leaf": ((512, 512, 256, 256), lambda p, r: ivy_leaf(p, TEAL)),
-    "ivy_leaf_b": ((768, 512, 256, 256), lambda p, r: ivy_leaf(p, rgb("#2A5474"))),
-    "jas_leaf": ((512, 768, 256, 256), lambda p, r: paint.blade(
-        p, (0.5, 0.0), math.pi / 2, 0.98, 0.6, rgb("#47763A"), width=2.4)),
-    "jas_star": ((768, 768, 256, 256), lambda p, r: star(p, (0.5, 0.5), 0.49, 0.3, 2.4)),
-    "cyp": ((1024, 512, 256, 512), cypress_spray),
-    "cyp_core": ((1280, 512, 256, 512), lambda p, r: mat(
-        p, r, rgb("#143A42"), [rgb("#1F5258"), rgb("#2B6664"), rgb("#3A766A")], "blade", 420, 0.2)),
-    "jas_spray": ((1536, 512, 512, 512), jasmine_spray),
+    "heart_blue": ((1792, 256, 256, 256), lush.same_mean(
+        lambda p, r: fine_heart(p, r, BLUE), lambda p, r: heart(p, BLUE))),
+    "ivy_spray": ((0, 512, 512, 512), lush.same_mean(fine_ivy_spray, ivy_spray)),
+    "ivy_leaf": ((512, 512, 256, 256), lush.same_mean(
+        lambda p, r: fine_ivy_leaf(p, r, TEAL), lambda p, r: ivy_leaf(p, TEAL))),
+    "ivy_leaf_b": ((768, 512, 256, 256), lush.same_mean(
+        lambda p, r: fine_ivy_leaf(p, r, rgb("#2A5474")), lambda p, r: ivy_leaf(p, rgb("#2A5474")))),
+    "jas_leaf": ((512, 768, 256, 256), lush.same_mean(
+        lambda p, r: lush.leaf(p, lush.lance(0.52, 0.42), (0.5, 0.01), math.pi / 2, 0.97, rgb("#47763A"), curl=0.08,
+                               width=2.2, steps=22, veins=6, gloss=0.25),
+        lambda p, r: paint.blade(p, (0.5, 0.0), math.pi / 2, 0.98, 0.6, rgb("#47763A"), width=2.4))),
+    "jas_star": ((768, 768, 256, 256), lush.same_mean(
+        lambda p, r: fine_star(p, (0.5, 0.5), 0.49, 0.3, 2.2), lambda p, r: star(p, (0.5, 0.5), 0.49, 0.3, 2.4))),
+    "cyp": ((1024, 512, 256, 512), lush.same_mean(fine_cypress, cypress_spray)),
+    "cyp_core": ((1280, 512, 256, 512), lush.same_mean(
+        lambda p, r: fine_mat(p, r, rgb("#143A42"), [rgb("#1F5258"), rgb("#2B6664"), rgb("#3A766A")],
+                              lush.lance(0.32, 0.5), 700, 0.2),
+        lambda p, r: mat(p, r, rgb("#143A42"), [rgb("#1F5258"), rgb("#2B6664"), rgb("#3A766A")], "blade", 420, 0.2))),
+    "jas_spray": ((1536, 512, 512, 512), lush.same_mean(fine_jasmine_spray, jasmine_spray)),
     "ger_leaf": ((0, 1024, 384, 384), geranium_leaf),
     "ger_head": ((384, 1024, 384, 384), geranium_head),
     "ger_petal": ((768, 1024, 128, 128), lambda p, r: paint.petal(p, rgb("#D0181C"), rgb("#7E0A14"), veins=3)),
@@ -327,6 +444,13 @@ LAYOUT = {
 
 
 # --- geometry ------------------------------------------------------------------------------
+
+# Outlines the rebuilt plants must keep (Blender axes, metres): low and high corner.
+IVY_BOX = ((-1.706, -0.265, -0.05), (1.634, 0.076, 3.037))
+JAS_BOX = ((-0.748, -0.379, -0.911), (0.763, 0.295, 0.482))
+CYP_BOX = ((-0.402, -0.421, 0.443), (0.416, 0.403, 3.409))
+IVY_FAR = 0.565
+
 
 def around(angle):
     return np.array([math.cos(angle), math.sin(angle), 0.0])
@@ -437,14 +561,17 @@ def linden(plant, _):
             lat = -math.pi / 2 + math.pi * k / rows
             tall = high if lat >= 0 else low
             profile.append((math.sin(lat) * tall * shrink, max(0.01, math.cos(lat) ** 0.7 * wide * shrink)))
-        lathe(plant, "lin_core", UP * z, UP, profile, sectors, 0.35, 0.3, 0.3)
+        lathe(plant, "lin_core", UP * z, UP, profile, sectors, 0.55, 0.52, 0.3)
         # Sprays over the dome.
         count, size = ((150, 0.60), (120, 0.70), (42, 0.98))[level]
         for d in sphere_dirs(count, index * 1.7):
             p, n = on_tier(tier, d, rng.uniform(0.80, 0.94))
-            normal = unit(n + rng.normal(0, 0.30, 3))
-            openness = 0.45 + 0.42 * max(0.0, d[2]) + (0.08 if d[2] > -0.3 else -0.12)
-            facing(plant, "lin_b" if d[2] < -0.2 and rng.random() < 0.6 else "lin_a", p, normal,
+            # The shoulder leans to the sky by steps: a belt of middle tones between the lit top and
+            # the dark flank.
+            normal = unit(n + rng.normal(0, 0.30, 3) + UP * 0.55 * math.exp(-(((d[2] - 0.05) / 0.38) ** 2)))
+            openness = 0.56 + 0.34 * max(0.0, d[2]) + (0.08 if d[2] > -0.3 else -0.08)
+            pale = d[2] < -0.2 and rng.random() < 0.6 or -0.2 <= d[2] < 0.25 and math.sin(d[0] * 91.0) > 0
+            facing(plant, "lin_b" if pale else "lin_a", p, normal,
                    rng.uniform(0, math.tau), size * rng.uniform(0.85, 1.15), rng.random(), 0.45,
                    min(1.0, openness), bend=0.07 if level == 0 else 0.0, rows=2 if level == 0 else 1)
         # Single heart leaves that break the silhouette, tips hanging down and out.
@@ -458,8 +585,23 @@ def linden(plant, _):
             kind = ["heart", "heart", "heart_blue", "heart"][rng.integers(0, 4)]
             if rng.random() < (0.22 if d[2] < -0.1 else 0.03):
                 kind = "heart_silver"
-            card(plant, kind, p - along * size * 0.4, along, np.cross(normal, along), size, size, normal,
-                 rng.random(), 0.6, 0.72 + 0.28 * max(0.0, d[2]))
+            lush.blade3d(plant, kind, p - along * size * 0.4, along, normal, size, size, rng.random(), 0.6,
+                         0.72 + 0.28 * max(0.0, d[2]), steps=2 if level == 0 else 1, sag=0.16 if level == 0 else 0.0)
+        # Leaves of the skirt: they hang over the rim and the belly, where the walker looks up. They
+        # draw from their own generator, so the wood of the next tier stays where it was.
+        hang = np.random.default_rng(1220 + index)
+        for i in range((250, 100, 0)[level]):
+            a = i * 2.39996 + index
+            low_ = hang.uniform(-0.75, 0.42)
+            ring = math.sqrt(1 - low_ * low_)
+            p, n = on_tier(tier, np.array([math.cos(a) * ring, math.sin(a) * ring, low_]), hang.uniform(0.90, 1.0))
+            normal = unit(around(a) + UP * hang.uniform(0.15, 1.15) + hang.normal(0, 0.18, 3))
+            along = unit(-UP + around(a) * hang.uniform(0.2, 0.9))
+            size = hang.uniform(0.16, 0.23) * (1.0, 1.45)[min(level, 1)]
+            kind = "heart_silver" if i % 4 == 1 and -0.45 < low_ < 0.30 else "heart_blue" if i % 3 == 0 else "heart"
+            lush.blade3d(plant, kind, p - along * size * 0.3, along, normal, size, size,
+                         hang.random(), 0.6, hang.uniform(0.74, 0.98), steps=2 if level == 0 else 1,
+                         sag=0.16 if level == 0 else 0.0)
         # Lantern bells on threads under the rim and the belly.
         count = (38, 24, 13)[level]
         brng = np.random.default_rng(900 + index)
@@ -489,6 +631,11 @@ def linden(plant, _):
                                                              (tall, r * 0.15)], 5, tone, 1.0, 0.55)
                 else:
                     lathe(plant, "bell", top - UP * tall, UP, [(0.0, r * 1.1), (tall, r * 0.2)], 4, tone, 1.0, 0.55)
+    # The new leaves stay inside the old outline.
+    lush.clamp(plant.leaves, *LINDEN_BOX)
+
+
+LINDEN_BOX = ((-1.94, -1.94, 1.0), (1.88, 1.87, 7.50))
 
 
 # --- night iris ----------------------------------------------------------------------------
@@ -538,63 +685,134 @@ def iris(plant, _):
 
 # --- wall ivy ------------------------------------------------------------------------------
 
-def ivy_places(rng, count):
-    """(x, z) on a 3.2 x 3.3 m wall: five runners along the courses, two stems up the ends."""
-    out = []
-    for i in range(count):
-        pick = rng.random()
-        x = rng.uniform(-1.55, 1.55)
-        if pick < 0.66:
-            band = int(rng.integers(0, 5))
-            z = (0.20, 0.92, 1.60, 2.28, 3.02)[band] + rng.normal(0, 0.085) + 0.05 * math.sin(x * 3 + band)
-            if band == 0:
-                z = abs(z - 0.02)
-        elif pick < 0.92:
-            x = -1.47 + rng.normal(0, 0.12)
-            z = rng.uniform(0.0, 3.3)
-        else:
-            x = 1.45 + rng.normal(0, 0.09)
-            z = rng.uniform(0.0, 3.25)
-        out.append((x * 0.88, max(0.03, z * 0.86)))
-    return out
+IVY_COURSES = (0.22, 0.84, 1.44, 2.04, 2.66)
+# Shoots that trail from a course: x, course, length, half width, drift. The longest touch the
+# course below, most end over bare stone.
+IVY_TRAILS = [(-1.02, 4, 0.34, 0.055, 0.05), (-0.63, 4, 0.60, 0.060, -0.09), (-0.05, 4, 0.24, 0.070, 0.04),
+              (0.41, 4, 0.44, 0.050, 0.10), (0.88, 4, 0.26, 0.065, -0.05), (-0.82, 3, 0.24, 0.070, 0.06),
+              (-0.28, 3, 0.46, 0.055, 0.10), (0.17, 3, 0.62, 0.060, -0.07), (0.72, 3, 0.30, 0.060, 0.07),
+              (1.02, 3, 0.52, 0.050, -0.06), (-1.00, 2, 0.58, 0.060, 0.08), (-0.44, 2, 0.28, 0.065, -0.05),
+              (0.36, 2, 0.38, 0.055, 0.08), (0.80, 2, 0.22, 0.070, 0.04), (-0.70, 1, 0.30, 0.065, 0.05),
+              (-0.08, 1, 0.50, 0.055, -0.08), (0.55, 1, 0.34, 0.060, 0.07), (0.98, 1, 0.46, 0.050, -0.05)]
+
+
+def ivy_course(k, x):
+    """Height of a trained course: it sags and climbs between its ties, each in its own way."""
+    return IVY_COURSES[k] + 0.060 * math.sin(x * 2.1 + k * 2.3) + 0.032 * math.sin(x * 5.7 + k * 1.3)
+
+
+def ivy_cover(p):
+    """How thick the ivy stands at (x, z) on the 2.9 x 2.9 m wall, as on the plate: five courses,
+    round, swelling and thinning, ragged below; the two old stems at the ends; the trails."""
+    x, z = p
+    thick = 0.0
+    for k in range(5):
+        away = z - ivy_course(k, x)
+        swell = 1 + 0.32 * math.sin(x * 3.7 + k * 1.9) + 0.16 * math.sin(x * 9.1 + k * 4.0)
+        ragged = 1 + 0.55 * math.sin(x * 12.7 + k * 2.7) * math.sin(x * 4.9 + k)
+        wide = 0.088 * swell if away > 0 else 0.108 * swell * ragged
+        thick = max(thick, math.exp(-((away / wide) ** 2)))
+    for x0, wide, wave in ((-1.33, 0.13, 0.0), (1.33, 0.10, 1.7)):
+        across = x - x0 - 0.05 * math.sin(z * 2.7 + wave)
+        thick = max(thick, math.exp(-((across / (wide * (1 + 0.35 * math.sin(z * 6.3 + wave)))) ** 2)))
+    for x0, k, long, wide, drift in IVY_TRAILS:
+        down = (ivy_course(k, x0) - z) / long
+        if 0 < down < 1.0:
+            across = x - x0 - drift * math.sin(down * 2.6)
+            thick = max(thick, 0.95 * math.exp(-((across / (wide * (1.2 - 0.65 * down))) ** 2)))
+    return thick
 
 
 def ivy(plant, _):
-    rng = np.random.default_rng(222)
+    rng = np.random.default_rng(2220)
     level = plant.level
     front = np.array([0.0, -1.0, 0.0])
     if level < 2:
-        for k, z in enumerate((0.20, 0.92, 1.60, 2.28, 3.02)):
-            path = [np.array([x * 0.88, -0.02, (z + 0.05 * math.sin(x * 3 + k)) * 0.86]) for x in np.linspace(-1.5, 1.45, (9, 4)[level])]
-            plant.stalk("stem_brown", path, [0.016] * len(path), 3, 0.5, share=0.05)
-        for x in (-1.47, 1.45):
-            path = [np.array([(x + 0.06 * math.sin(z * 4)) * 0.88, -0.025, z * 0.86]) for z in np.linspace(0, 3.2, (8, 4)[level])]
+        many = (12, 5)[level]
+        for k in range(5):
+            path = [np.array([x, -0.02, ivy_course(k, x) - 0.02]) for x in np.linspace(-1.34, 1.32, many)]
+            plant.stalk("stem_brown", path, [0.013] * many, 3, 0.5, share=0.05)
+        for x0, wave in ((-1.33, 0.0), (1.33, 1.7)):
+            path = [np.array([x0 + 0.05 * math.sin(z * 2.7 + wave), -0.025, z]) for z in np.linspace(0, 2.75, (9, 4)[level])]
             plant.stalk("stem_brown", path, np.linspace(0.035, 0.012, len(path)), 3, 0.5, share=0.05)
-    count, size = ((420, 0.29), (260, 0.34), (80, 0.56))[level]
-    places = ivy_places(rng, count)
-    if level == 2:
-        # So few cards must be laid evenly, or the courses break up.
-        places = [(-1.3 + 2.6 * i / 7, z * 0.86) for z in (0.24, 0.92, 1.60, 2.28, 3.02) for i in range(8)]
-        places += [(x, 0.25 + 2.6 * i / 7) for x in (-1.29, 1.28) for i in range(8)]
-    for x, z in places:
-        p = np.array([x, -rng.uniform(0.04, 0.12), max(size * 0.3, z)])
-        normal = unit(front + UP * rng.uniform(0.0, 0.5) + np.array([rng.normal(0, 0.25), 0, 0]))
-        facing(plant, "ivy_spray", p, normal, rng.uniform(0, math.tau), size * rng.uniform(0.8, 1.2), rng.random(),
-               0.18, rng.uniform(0.6, 0.95))
-    count = (660, 110, 0)[level]
-    for x, z in ivy_places(rng, count):
-        size = rng.uniform(0.11, 0.165) * (1.0, 1.4)[min(level, 1)]
-        p = np.array([x + rng.normal(0, 0.06), -rng.uniform(0.09, 0.19), max(size, z + rng.normal(0, 0.06))])
-        normal = unit(front + UP * rng.uniform(0.1, 0.8) + np.array([rng.normal(0, 0.4), 0, 0]))
-        along = unit(-UP + np.array([rng.normal(0, 0.6), 0, 0]))
+        # Thin bare stems that wander over the stone from one course to the next.
+        for i, (x0, k, lean) in enumerate([(-0.92, 0, 0.26), (-0.18, 0, -0.20), (0.74, 0, 0.18), (-0.56, 1, 0.30),
+                                           (0.30, 1, -0.24), (1.04, 1, -0.16), (-0.98, 2, 0.22), (0.02, 2, 0.28),
+                                           (0.92, 2, -0.30), (-0.30, 3, -0.26), (0.58, 3, 0.24)]):
+            low, high = ivy_course(k, x0), ivy_course(k + 1, x0 + lean)
+            path = [np.array([x0 + lean * t + 0.05 * math.sin(t * 7 + i), -0.014, low + (high - low) * t])
+                    for t in np.linspace(0, 1, (6, 3)[level])]
+            plant.stalk("stem_brown", path, np.linspace(0.009, 0.005, len(path)), 3, 0.7, share=0.05)
+
+    def anywhere(r):
+        return r.uniform(-1.52, 1.52), r.uniform(0.03, 2.98)
+
+    def relief(p):
+        """Thickness and the way the mass faces: lit above, cool under its belly."""
+        e, here = 0.05, ivy_cover(p)
+        slope = np.array([ivy_cover((p[0] + e, p[1])) - ivy_cover((p[0] - e, p[1])),
+                          ivy_cover((p[0], p[1] + e)) - ivy_cover((p[0], p[1] - e))]) / (2 * e)
+        return here, unit(front - np.array([slope[0], 0, slope[1]]) * 0.055 + UP * 0.12)
+
+    def lay(piece, p, normal, spin, size, tone, openness, steps=1):
+        """A card hung from its top edge, tips down like the tiles of a roof."""
+        along = unit(-UP + np.array([math.sin(spin), 0, 0]))
         along = unit(along - normal * np.dot(along, normal))
-        card(plant, "ivy_leaf" if rng.random() < 0.65 else "ivy_leaf_b", p - along * size * 0.5, along,
-             np.cross(normal, along), size, size, normal, rng.random(), 0.3, rng.uniform(0.8, 1.0))
+        if piece == "ivy_spray":
+            card(plant, piece, p + along * size * 0.5, -along, np.cross(normal, -along), size, size, normal, tone, 0.18,
+                 openness)
+        else:
+            lush.blade3d(plant, piece, p - along * size * 0.45, along, normal, size, size, tone, 0.3, openness, steps,
+                         0.16 if steps == 2 else 0.0)
+
+    # The body: painted sprays, hung evenly.
+    count, size = ((330, 0.25), (250, 0.29), (0, 0.0))[level]
+    places = [(x, z, size) for x, z in lush.scatter(rng, count, anywhere, lambda p: max(0.0, ivy_cover(p) - 0.20) ** 0.6,
+                                                    (9, 30, 60)[level])]
+    if level == 2:
+        # So few cards are laid along the courses, or the courses break up.
+        for k in range(5):
+            for i in range(10):
+                x = -1.24 + 2.48 * i / 9 + 0.06 * math.sin(i * 5.1 + k)
+                places.append((x, ivy_course(k, x) - 0.045 - 0.025 * math.sin(i * 2.7 + k * 1.9), IVY_FAR))
+        places += [(x0, 0.30 + 0.60 * i, IVY_FAR * 0.95) for x0 in (-1.33, 1.33) for i in range(5)]
+        places += [(x0 + drift * 0.6, ivy_course(k, x0) - long * 0.62, IVY_FAR * 0.75)
+                   for x0, k, long, _, drift in IVY_TRAILS if long > 0.43]
+    for x, z, size in places:
+        here, normal = relief((x, z))
+        if level == 2:
+            # One card spans the whole roundness of a course: it faces as the course does on average.
+            here, normal = max(here, 0.85), unit(front + UP * 0.30)
+        p = np.array([x, -0.03 - 0.10 * here - rng.uniform(0, 0.03), z])
+        lay("ivy_spray", p, unit(normal + np.array([rng.normal(0, 0.18), 0, rng.normal(0, 0.12)])), rng.uniform(-0.6, 0.6),
+            size * (rng.uniform(0.8, 1.15) if level < 2 else rng.uniform(0.92, 1.06)) * (0.75 + 0.25 * here), rng.random(),
+            0.40 + 0.42 * here)
+    # Leaves one by one over it; those of the edges stand on the bare stone.
+    count = (850, 190, 0)[level]
+    for i, (x, z) in enumerate(lush.scatter(rng, count, anywhere, lambda p: max(0.0, ivy_cover(p) - 0.12) ** 0.7)):
+        here, normal = relief((x, z))
+        size = rng.uniform(0.095, 0.160) * (1.0, 1.45)[min(level, 1)] * (0.62 + 0.38 * here)
+        p = np.array([x, -0.045 - 0.155 * here - rng.uniform(0, 0.03), z])
+        lay("ivy_leaf" if rng.random() < 0.65 else "ivy_leaf_b", p,
+            unit(normal + UP * rng.uniform(0, 0.45) + np.array([rng.normal(0, 0.32), 0, 0])), rng.uniform(-0.75, 0.75), size,
+            rng.random(), 0.62 + 0.38 * here, steps=2 if level == 0 and i % 3 == 0 else 1)
+    # Young tips that feel their way over the stone, leaves smaller and smaller.
+    for i in range(9 if level == 0 else 0):
+        at = np.array([-1.05 + 0.27 * i, -0.022, ivy_course(i % 5, -1.05 + 0.27 * i)])
+        way = (1 if i % 2 else -1) * rng.uniform(0.10, 0.24)
+        path = [at + np.array([way * t + 0.03 * math.sin(t * 9), 0, 0.36 * t]) for t in np.linspace(0, 1, 4)]
+        plant.stalk("stem_brown", path, np.linspace(0.007, 0.003, 4), 3, 0.5, share=0.1)
+        for j in range(5):
+            t = 0.35 + 0.65 * j / 4
+            p = at + np.array([way * t + (0.03 if j % 2 else -0.03), -0.015, 0.36 * t])
+            lay("ivy_leaf", p, unit(front + UP * 0.3), rng.uniform(-1.2, 1.2), 0.095 * (1.25 - 0.6 * t), rng.random(), 0.95)
+    lush.clamp(plant.leaves, IVY_BOX[0], IVY_BOX[1])
 
 
 # --- star jasmine --------------------------------------------------------------------------
 
 JAS_DROP = 0.95
+JAS_LEAVES = (13, 8, 3)
 
 
 def jasmine(plant, _):
@@ -603,7 +821,7 @@ def jasmine(plant, _):
     level = plant.level
     base = UP * JAS_DROP
     front = np.array([0.0, -1.0, 0.0])
-    count, size = ((95, 0.30), (48, 0.38), (16, 0.55))[level]
+    count, size = ((95, 0.29), (48, 0.375), (16, 0.68))[level]
     for i in range(count):
         x = -0.56 + 1.12 * ((i * 0.618034) % 1.0)
         y = rng.uniform(-0.20, 0.12)
@@ -626,22 +844,36 @@ def jasmine(plant, _):
             # One leafy ribbon joins the far clumps of a trail.
             plant.strip("jas_leaf", path, [0.11, 0.10, 0.08, 0.03], np.array([1.0, 0, 0]), 0.4, share=0.8,
                         normal=front)
-        for j in range((12, 5, 3)[level]):
-            t = (j + rng.uniform(0.1, 0.8)) / (12, 5, 3)[level]
+        for j in range(JAS_LEAVES[level]):
+            t = (j + rng.uniform(0.1, 0.8)) / JAS_LEAVES[level]
             seg = min(steps - 1, int(t * steps))
             at = path[seg] + (path[seg + 1] - path[seg]) * (t * steps - seg)
             normal = unit(front + UP * 0.5 + around(rng.uniform(0, 6.3)) * 0.5)
             if level == 2:
                 facing(plant, "jas_spray", at, normal, rng.uniform(0, 6.3), 0.2, rng.random(), 0.8, 0.9)
                 continue
+            taper = 1.15 - 0.55 * t
             for side in (-1, 1) if level == 0 else (1 if j % 2 else -1,):
-                along = unit(np.array([side * 1.0, rng.uniform(-0.4, 0.2), rng.uniform(-0.8, 0.2)]))
-                length = rng.uniform(0.065, 0.10) * (1.0, 1.6)[level]
-                card(plant, "jas_leaf", at, along, np.cross(normal, along), length, length * 0.8, normal,
-                     rng.random(), 0.8, 0.95)
-            if j % 3 == 1:
-                facing(plant, "jas_star", at - front * -0.03, front + UP * 0.3, rng.uniform(0, 6.3),
-                       0.07 * (1.0, 1.4)[level], 0.5, 0.8, 1.0)
+                along = unit(np.array([side * 1.0, rng.uniform(-0.6, 0.1), rng.uniform(-1.0, 0.1)]))
+                length = rng.uniform(0.088, 0.125) * (1.0, 1.7)[level] * taper
+                lush.blade3d(plant, "jas_leaf", at, along, unit(normal + UP * 0.3), length, length * 0.95, rng.random(), 0.8,
+                             rng.uniform(0.75, 1.0), steps=2 if level == 0 else 1, sag=0.2 if level == 0 else 0.0)
+            if j % 2 == 1:
+                # Stars in twos and threes, off the stem and at their own heights.
+                for q in range(1 + (j // 2) % 2 if level == 0 else 1):
+                    off = np.array([rng.uniform(-0.05, 0.05), -rng.uniform(0.025, 0.06), rng.uniform(-0.03, 0.03)])
+                    facing(plant, "jas_star", at + off, front + UP * rng.uniform(0.0, 0.7) + around(rng.uniform(0, 6.3)) * 0.4,
+                           rng.uniform(0, 6.3), rng.uniform(0.065, 0.085) * (1.0, 1.5)[level], rng.random(), 0.8, 1.0)
+    # Glossy leaves that break the outline of the mound and close its foot over the sill.
+    for i in range((78, 34, 0)[level]):
+        x = -0.62 + 1.24 * ((i * 0.618034 + 0.3) % 1.0)
+        low = i % 3 == 0
+        p = base + np.array([x, rng.uniform(-0.26, -0.10) if low else rng.uniform(-0.22, 0.12),
+                             rng.uniform(-0.04, 0.08) if low else rng.uniform(0.14, 0.30) * (1 - 0.3 * abs(x))])
+        along = unit(np.array([x * 1.2 + rng.normal(0, 0.5), rng.uniform(-1.0, 0.1), -0.5 if low else rng.uniform(0.1, 1.0)]))
+        length = rng.uniform(0.10, 0.145) * (1.0, 1.25)[level]
+        lush.blade3d(plant, "jas_leaf", p, along, front * 0.7 + UP + along * 0.1, length, length * 0.9, rng.random(), 0.45,
+                     rng.uniform(0.6, 0.95), steps=2 if level == 0 else 1, sag=0.2 if level == 0 else 0.0)
     # Stars that stand out of the mound, as single blooms.
     for i in range((110, 34, 0)[level]):
         x = -0.6 + 1.2 * ((i * 0.381966 + 0.1) % 1.0)
@@ -650,6 +882,7 @@ def jasmine(plant, _):
         facing(plant, "jas_star", p, normal, rng.uniform(0, math.tau), rng.uniform(0.055, 0.08) * (1.0, 1.4)[min(level, 1)],
                0.5, 0.5, 1.0)
     plant.leaves.v = [v - base for v in plant.leaves.v]
+    lush.clamp(plant.leaves, JAS_BOX[0], JAS_BOX[1])
 
 
 # --- red geranium --------------------------------------------------------------------------
@@ -714,24 +947,37 @@ def cypress(plant, _):
     shrink = (0.74, 0.78, 0.82)[level]
     lathe(plant, "cyp_core", np.zeros(3), UP, [(float(z), max(0.01, cyp_radius(z) * shrink)) for z in zs], sectors,
           0.4, 0.45, 0.25)
-    count, length = ((530, 0.40), (370, 0.48), (95, 0.82))[level]
-    for i in range(count):
-        t = (i + 0.5) / count
-        z = 0.56 + 3.3 * t ** 0.95
-        a = i * 2.39996
-        r = cyp_radius(z + length * 0.3)
-        out = around(a + rng.uniform(-0.2, 0.2))
-        root = out * cyp_radius(z) * rng.uniform(0.68, 0.86) + UP * z
-        tip = out * r * rng.uniform(0.95, 1.12) + UP * (z + length * rng.uniform(0.75, 1.1))
-        along = unit(tip - root)
-        side = unit(np.cross(UP, out) + out * rng.uniform(-0.5, 0.5))
-        card(plant, "cyp", root, along, side, float(np.linalg.norm(tip - root)), length * 0.55, unit(out + UP * 0.45),
-             rng.random(), 0.4, rng.uniform(0.6, 1.0), bend=0.03 if level == 0 else 0.0, rows=2 if level == 0 else 1)
+    # Flames: tufts that climb the cone, each with its own lit crest and dark flanks.
+    flames, sprays, length = ((58, 12, 0.42), (40, 11, 0.50), (26, 4, 0.86))[level]
+    for i in range(flames):
+        t = (i + 0.5) / flames
+        z0 = 0.50 + 3.15 * t ** 0.92
+        a0 = i * 2.39996
+        tall = rng.uniform(0.62, 0.90) * (1.0 - 0.35 * t)
+        tint, lean = rng.random(), rng.uniform(-0.12, 0.12)
+        half = 2.15 / math.sqrt(flames) * (1.25, 1.2, 1.3)[level]
+        for j in range(sprays):
+            s = (j + 0.5) / sprays
+            across = (j * 0.618034 + 0.31 * i) % 1.0 * 2 - 1
+            width = half * (1 - 0.72 * s)
+            z = z0 + tall * s * 0.62
+            a = a0 + across * width * min(1.6, 0.36 / max(0.12, cyp_radius(z))) + lean * s
+            crest = (1 - across * across) * (0.35 + 0.65 * s)
+            out = around(a)
+            size = length * rng.uniform(0.85, 1.15) * (1.0 - 0.25 * t)
+            root = out * cyp_radius(z) * (0.70 + 0.16 * crest) + UP * z
+            tip = around(a - across * 0.10) * cyp_radius(z + size * 0.6) * (0.97 + 0.20 * crest) + UP * (z + size)
+            along = unit(tip - root)
+            side = unit(np.cross(UP, out) + out * across * 0.55)
+            normal = unit(around(a + across * 0.5) + UP * (0.15 + 0.55 * s))
+            card(plant, "cyp", root, along, side, size, size * 0.52, normal, 0.7 * tint + 0.3 * rng.random(), 0.4,
+                 0.36 + 0.64 * crest, bend=0.03 if level == 0 else 0.0, rows=2 if level == 0 else 1)
     for k in range((5, 3, 2)[level]):
         a = k * math.pi / (5, 3, 2)[level]
-        card(plant, "cyp", UP * 3.55, UP, around(a), 0.62, 0.26, around(a + 1.57), 0.6, 0.6, 1.0)
+        card(plant, "cyp", UP * 3.64, UP, around(a), 0.64, 0.26, around(a + 1.57), 0.6, 0.6, 1.0)
     for mesh in (plant.bark, plant.leaves):
         mesh.v = [v * np.array([0.85, 0.85, 0.8]) for v in mesh.v]
+    lush.clamp(plant.leaves, CYP_BOX[0], CYP_BOX[1])
 
 
 # --- snapdragons of the cracks -------------------------------------------------------------

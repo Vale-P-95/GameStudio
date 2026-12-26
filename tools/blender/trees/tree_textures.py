@@ -2,8 +2,13 @@
 
 Usage: python tree_textures.py <species> <out_dir>
 The look follows the Hollow Plains concepts (assets/art/concept/environments/): each leaf has a
-light side, a shaded side, a midrib and a thin sepia edge, so the ink line of the art direction
-is drawn on the leaf instead of around a solid crown. Everything is seeded.
+light half, a cool shaded half, a pale midrib with side veins, a lit rim and a thin sepia edge, so
+the ink line of the art direction is drawn on the leaf instead of around a solid crown. A leaf
+casts a soft shade on those behind it. Everything is seeded.
+
+A spray is one twig with side shoots, not a fan: its foot is dressed too, so cards that start from
+one place draw no star. The paint stays inside FRAME: make_tree.py cuts the empty corners off the
+cards. The mean colour of each atlas is fixed (`mean`): the tints of the lands rely on it.
 """
 
 import math
@@ -17,21 +22,29 @@ INK = (74, 48, 33)
 ATLAS = 2048
 CELL = ATLAS // 2
 SUPER = 2
+# Half width of the painted part of a cell at its foot, at half height and at its top (shares of
+# the cell). The cards of make_tree.py have this outline.
+FRAME = (0.36, 0.49, 0.40)
+# Where the light of the picture comes from (x to the right, y down).
+LIGHT = np.array([-0.45, -0.89])
 
 SPECIES = {
     "oak": {
-        "leaf": "lobed", "leaf_len": 0.128, "leaf_wide": 0.6, "twigs": 8, "per_twig": 16,
+        "leaf": "lobed", "leaf_len": 0.142, "leaf_wide": 0.62, "shoots": 14, "gap": 0.036,
+        "mean": (102.1, 98.3, 61.8),
         "shade": (74, 78, 58), "mid": (122, 122, 70), "light": (176, 160, 88), "glow": (214, 190, 116),
         "bark": [(70, 52, 48), (112, 84, 66), (150, 116, 86), (188, 152, 112)], "bark_ridges": 9,
     },
     # Bushes: many small leaves, pale enough to be tinted green, gold or heather by the level.
     "shrub": {
-        "leaf": "round", "leaf_len": 0.074, "leaf_wide": 0.46, "twigs": 9, "per_twig": 30,
+        "leaf": "lance", "leaf_len": 0.100, "leaf_wide": 0.52, "shoots": 17, "gap": 0.0205,
+        "mean": (98.9, 101.8, 69.0),
         "shade": (70, 78, 62), "mid": (116, 124, 78), "light": (172, 168, 100), "glow": (212, 200, 134),
         "bark": [(70, 52, 48), (112, 84, 66), (150, 116, 86), (188, 152, 112)], "bark_ridges": 9,
     },
     "alder": {
-        "leaf": "round", "leaf_len": 0.115, "leaf_wide": 0.8, "twigs": 8, "per_twig": 15,
+        "leaf": "round", "leaf_len": 0.122, "leaf_wide": 0.80, "shoots": 12, "gap": 0.044,
+        "mean": (77.3, 100.3, 65.1),
         "shade": (48, 74, 56), "mid": (88, 118, 72), "light": (142, 160, 92), "glow": (186, 194, 118),
         "bark": [(58, 54, 52), (92, 84, 74), (128, 116, 98), (164, 150, 126)], "bark_ridges": 7,
         "wood": [(202, 168, 120), (128, 88, 60), (186, 128, 84)],
@@ -49,25 +62,10 @@ def lerp(a, b, t):
     return tuple(int(x + (y - x) * t) for x, y in zip(a, b))
 
 
-def leaf_outline(kind, length, wide, steps=22):
-    """Half widths along a leaf that lies on +x from 0 to `length`."""
-    half = []
-    for i in range(steps + 1):
-        t = i / steps
-        if kind == "lobed":
-            body = math.sin(math.pi * min(1.0, t * 0.94 + 0.05)) ** 0.8 * (0.62 + 0.5 * t)
-            width = body * (0.80 + 0.26 * math.cos(t * math.tau * 3.4 + 2.6))
-        elif kind == "round":
-            width = math.sin(math.pi * t ** 0.85) ** 0.62
-        else:
-            width = math.sin(math.pi * min(1.0, t + 0.08)) ** 0.5
-        half.append((t * length, max(0.0, width) * length * wide * 0.5))
-    return half
-
-
-def draw_leaf(draw, spec, at, angle, length, tone, rng):
-    kind = spec["leaf"]
-    outline = leaf_outline(kind, length, spec["leaf_wide"])
+def draw_needle(draw, spec, at, angle, length, tone, rng):
+    """One flat needle: a light half and a dark one."""
+    half = [(i / 22 * length, math.sin(math.pi * min(1.0, i / 22 + 0.08)) ** 0.5 * length * spec["leaf_wide"] * 0.5)
+            for i in range(23)]
     cos, sin = math.cos(angle), math.sin(angle)
     curl = rng.uniform(-0.25, 0.25) / max(length, 1)
 
@@ -75,66 +73,252 @@ def draw_leaf(draw, spec, at, angle, length, tone, rng):
         y += curl * x * x
         return (at[0] + x * cos - y * sin, at[1] + x * sin + y * cos)
 
-    upper = [place(x, w) for x, w in outline]
-    lower = [place(x, -w) for x, w in outline]
+    upper = [place(x, w) for x, w in half]
+    lower = [place(x, -w) for x, w in half]
     ramp = [spec["shade"], spec["mid"], spec["light"], spec["glow"]]
     pos = min(max(tone, 0.0), 0.999) * 3
     base = lerp(ramp[int(pos)], ramp[int(pos) + 1], pos % 1)
-    dark = lerp(base, spec["shade"], 0.38)
     # The half that looks at the sky (smaller y in the picture) is the light one.
     sunny, shady = (lower, upper) if cos >= 0 else (upper, lower)
-    rib = [place(x, 0) for x, _ in outline]
+    rib = [place(x, 0) for x, _ in half]
     draw.polygon(sunny + rib[::-1], fill=base + (255,))
-    draw.polygon(shady + rib[::-1], fill=dark + (255,))
-    edge = lerp(INK, spec["shade"], 0.35) + (255,)
-    if kind == "needle":
+    draw.polygon(shady + rib[::-1], fill=lerp(base, spec["shade"], 0.38) + (255,))
+
+
+def smooth(low, high, x):
+    t = np.clip((x - low) / (high - low), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def leaf_body(kind, x, y, turn):
+    """A leaf 1 long on +x. Returns the distance to its edge (negative outside), 0 on the ribs and
+    1 between them, and the distance to the nearest main rib. `turn` tells its two edges apart."""
+    if kind == "palm":
+        # Seven points around the end of the stalk, at 0.3 of the length.
+        px, far = x - 0.30, np.hypot(x - 0.30, y)
+        angle = np.abs(np.arctan2(y, px))
+        ways, reach = np.radians([0, 40, 80, 124]), np.array([0.70, 0.62, 0.47, 0.27])
+        edge = np.full(x.shape, -1.0)
+        rib = np.full(x.shape, 9.0)
+        for way, long in zip(ways, reach):
+            along, off = far * np.cos(angle - way), np.abs(far * np.sin(angle - way))
+            t = np.clip(along / long, 0, 1.2)
+            wide = long * 0.212 * np.clip(1.12 - t, 0, 1) ** 0.72 * (0.62 + 1.05 * np.minimum(t, 0.42) / 0.42 * 0.5)
+            wide = wide + 0.006 * np.cos(t * 34) * (t > 0.3) * (t < 0.95)
+            edge = np.maximum(edge, np.where(along > -0.02, np.minimum(wide - off, long - along), -1.0))
+            rib = np.minimum(rib, np.where((along > 0) & (along < long * 0.92), off, 9.0))
+        stalk = np.where((x > 0) & (x < 0.32), 0.009 - np.abs(y), -1.0)
+        return np.maximum(edge, stalk), np.clip(rib / 0.05, 0, 1), rib
+    t = np.clip(x, 0, 1)
+    if kind == "lobed":
+        body = np.sin(math.pi * np.clip(t * 0.95 + 0.04, 0, 1)) ** 0.75 * (0.58 + 0.56 * t)
+        wave = np.abs(np.sin(math.pi * (3.6 * t ** 0.92 + 0.12 + turn * np.where(y > 0, 0.16, 0.0)))) ** 0.75
+        wide = body * (0.66 + 0.40 * wave)
+    elif kind == "lance":
+        wide = np.sin(math.pi * t ** 0.80) ** 0.85 * (1 - 0.18 * t)
+    else:
+        wide = np.sin(math.pi * np.clip(t, 0, 1) ** 0.86) ** 0.60 + 0.018 * np.sin(t * 74 + turn * 3)
+    stalk = 0.016 / 0.40
+    wide = np.where(t < 0.10, np.maximum(wide * smooth(0.05, 0.10, t), stalk), wide)
+    return wide, None, np.abs(y)
+
+
+def paint_leaf(canvas, spec, at, angle, length, tone, rng, young=0.0):
+    """Paints one leaf over the canvas (premultiplied RGBA, 0..1) with its shade on those below.
+    The leaf bends along its rib and is turned a little: one half shows less than the other."""
+    size = canvas.shape[0]
+    kind = spec["leaf"]
+    cos, sin = math.cos(angle), math.sin(angle)
+    curl, turn, aside = rng.normal(0, 0.20), rng.uniform(-1, 1), rng.uniform(-1, 1)
+    curl = float(np.clip(curl, -0.42, 0.42))
+    half = spec["leaf_wide"] * 0.5 * rng.uniform(0.86, 1.10)
+    # The box of the leaf and of its shade.
+    broad = 0.70 if kind == "palm" else half * 1.12
+    corners = np.array([(x * cos - y * sin, x * sin + y * cos) for x in (-0.06, 0.45, 1.06)
+                        for y in (-broad - max(0, -curl) * (x > 0.5) * 1.3, broad + max(0, curl) * (x > 0.5) * 1.3)])
+    low, high = at + (corners.min(0) - 0.05) * length - 3, at + (corners.max(0) + 0.11) * length + 3
+    (x0, y0), (x1, y1) = np.maximum(low, 0).astype(int), np.minimum(high, size).astype(int)
+    if x1 - x0 < 3 or y1 - y0 < 3:
         return
-    draw.line(upper + lower[::-1] + upper[:1], fill=edge, width=max(2, int(length * 0.022)))
-    draw.line(rib[: int(len(rib) * 0.86)], fill=lerp(dark, INK, 0.3) + (255,), width=max(1, int(length * 0.016)))
+    ys, xs = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    # Width of the two halves of a leaf that is not seen from straight above.
+    halves = (1 - 0.42 * max(0.0, aside), 1 + 0.42 * min(0.0, aside))
+
+    def local(dx, dy):
+        px, py = (xs - at[0] - dx) / length, (ys - at[1] - dy) / length
+        x, y = px * cos + py * sin, -px * sin + py * cos
+        y = y - curl * x * (x - 0.15) * 1.4
+        return x, y / np.where(y > 0, halves[0], halves[1])
+
+    def shape(x, y):
+        if kind == "palm":
+            edge, quilt, rib = leaf_body(kind, x, y, turn)
+            return edge * length, quilt, rib
+        wide, quilt, rib = leaf_body(kind, x, y, turn)
+        wide = wide * half
+        slope = np.abs(np.gradient(wide, axis=1)) + np.abs(np.gradient(wide, axis=0))
+        edge = (wide - np.abs(y)) / np.sqrt(1 + np.minimum(slope * length, 3.0) ** 2)
+        edge = np.minimum(edge, np.minimum(x + 0.004, 1.0 - x))
+        return edge * length, quilt, rib
+
+    part = canvas[y0:y1, x0:x1]
+    # The shade falls away from the light, softer than the leaf.
+    drop = -LIGHT * length * 0.075
+    shade = smooth(-0.055 * length, 0.05 * length, shape(*local(*drop))[0])[..., None] * 0.40
+    part[..., :3] *= 1 - shade * np.array([0.92, 0.94, 0.80], np.float32)
+
+    x, y = local(0, 0)
+    edge, quilt, rib = shape(x, y)
+    alpha = np.clip(edge + 0.5, 0, 1)
+    if quilt is None:
+        # Side ribs leave the middle one and lean to the tip.
+        spacing = {"lobed": 0.150, "lance": 0.165}.get(kind, 0.125)
+        run = (x - np.abs(y) * (0.75 if kind != "lobed" else 0.55) - 0.10 + 0.04 * turn * np.sign(y)) / spacing
+        near = np.abs(run - np.round(run)) * spacing
+        inside = (x > 0.12) & (x < 0.95) & (np.abs(y) > 0.012)
+        side_rib = np.where(inside, 1 - smooth(0.004, 0.013, near), 0.0)
+        quilt = np.where(inside, smooth(0.0, 0.5, np.abs(run - np.round(run)) * 1.0), 0.3)
+    else:
+        side_rib = np.zeros(x.shape, np.float32)
+    ramp = np.array([spec["shade"], spec["mid"], spec["light"], spec["glow"]], np.float32) / 255
+    # From the foot of the leaf to its tip, and up on the part between the ribs.
+    pos = tone + 0.16 * (np.clip(x, 0, 1) - 0.45) + 0.07 * (quilt - 0.5) + 0.20 * young
+    normal_side = np.array([-sin, cos]) @ LIGHT
+    lit = 0.5 + 0.5 * np.tanh(y * 60 * np.sign(normal_side)) * min(1.0, 0.35 + abs(normal_side))
+    pos = pos + 0.10 * (lit - 0.5)
+    pos = np.clip(pos, 0, 0.999) * 3
+    low = pos.astype(int)
+    colour = ramp[low] + (ramp[low + 1] - ramp[low]) * (pos - low)[..., None]
+    # The half turned away from the light is cooler, not only darker.
+    cool = np.array([0.70, 0.79, 0.86], np.float32)
+    colour = colour * (cool + (1 - cool) * lit[..., None])
+    if young:
+        colour = colour * (1 - 0.35 * young) + ramp[3] * np.array([0.98, 1.06, 0.86], np.float32) * 0.35 * young
+    pale = np.clip(ramp[2] * 0.45 + colour * 0.75, 0, 1)
+    ink = np.array(lerp(INK, spec["shade"], 0.35), np.float32) / 255
+    main_rib = (1 - smooth(0.006, 0.017, rib)) * (x < 0.93) * (x > 0.02)
+    colour += (colour * 0.72 - colour) * side_rib[..., None] * 0.75
+    colour += (pale - colour) * main_rib[..., None] * 0.80
+    # Light caught by the rim on the side of the light, then the thin sepia edge.
+    fine = max(2.0, length * 0.020)
+    rim = smooth(fine * 0.9, fine * 1.5, edge) * (1 - smooth(fine * 2.0, fine * 3.6, edge)) * lit
+    colour += (np.minimum(colour * 1.26 + 0.03, 1) - colour) * rim[..., None] * 0.80
+    line = 1 - smooth(fine * 0.55, fine * 1.15, edge)
+    colour += (ink - colour) * line[..., None] * 0.90
+    part[:] = part * (1 - alpha[..., None]) + np.dstack([np.clip(colour, 0, 1), np.ones(x.shape, np.float32)]) * alpha[..., None]
 
 
-def draw_spray(spec, rng, size):
-    """One spray: twigs leave the bottom centre and carry leaves, back ones first and darker."""
-    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    root = (size * 0.5, size * 0.97)
-    leaves = []
-    twigs = spec["twigs"]
-    for i in range(twigs):
-        side = (i + 0.5) / twigs * 2 - 1
-        angle = -math.pi / 2 + side * 0.98 + rng.normal(0, 0.06)
-        reach = size * (0.82 - 0.36 * abs(side) ** 1.5) * rng.uniform(0.86, 1.0)
-        bend = side * 0.3 + rng.normal(0, 0.14)
-        points = []
-        x, y = root
-        steps = 18
-        for s in range(steps + 1):
-            points.append((x, y))
-            a = angle + bend * (s / steps) ** 1.5
-            x += math.cos(a) * reach / steps
-            y += math.sin(a) * reach / steps
-        for a, b, s in zip(points, points[1:], range(steps)):
-            draw.line([a, b], fill=lerp(INK, spec["bark"][1], 0.45) + (255,),
-                      width=max(2, int(size * 0.011 * (1 - s / steps * 0.75))))
-        count = spec["per_twig"]
-        for k in range(count):
-            t = 0.22 + 0.78 * (k + rng.uniform(0, 0.6)) / count
-            idx = min(steps - 1, int(t * steps))
-            p, q = points[idx], points[idx + 1]
-            along = math.atan2(q[1] - p[1], q[0] - p[0])
-            flip = 1 if k % 2 else -1
-            spread = rng.uniform(0.45, 1.1) if spec["leaf"] != "needle" else rng.uniform(0.35, 0.75)
-            tip = k >= count - 1
-            leaf_angle = along + (0 if tip else flip * spread)
-            length = size * spec["leaf_len"] * rng.uniform(0.72, 1.15)
-            height = 1 - p[1] / size
-            tone = 0.12 + 0.72 * height + rng.normal(0, 0.13) - 0.12 * abs(side)
-            depth = rng.random() + 0.5 * height
-            leaves.append((depth, p, leaf_angle, length, tone * (0.55 + 0.45 * min(1, depth))))
-    leaves.sort(key=lambda item: item[0])
-    for _, p, angle, length, tone in leaves:
-        draw_leaf(draw, spec, p, angle, length, tone, rng)
-    return image
+def curve(start, angle, bend, length, steps=16):
+    """Points of a shoot that turns by `bend` on its way."""
+    points = [np.array(start, float)]
+    for k in range(steps):
+        turn = angle + bend * ((k + 0.5) / steps) ** 1.2
+        points.append(points[-1] + np.array([math.cos(turn), math.sin(turn)]) * length / steps)
+    return np.array(points)
+
+
+def room(at, size, frame=FRAME):
+    """How far inside the painted frame a point of the cell lies (pixels)."""
+    t = 1 - at[1] / size
+    half = np.interp(t, [0, 0.5, 1], frame) * size
+    return min(half - abs(at[0] - size * 0.5), at[1] - size * 0.012, size * 0.988 - at[1])
+
+
+# The four sprays of an atlas: height, width, lean of the axis, how much the shoots hang.
+SHAPES = [(0.95, 1.00, 0.05, 0.16), (0.96, 0.84, -0.12, 0.05), (0.90, 1.02, 0.20, 0.46), (0.88, 1.04, -0.20, 0.30)]
+
+
+def draw_spray(spec, rng, size, shape):
+    """One spray: a twig that leaves the bottom centre, side shoots that get shorter to the tip,
+    leaves of mixed size on all of them. Dark leaves lie behind, pale young ones at the ends."""
+    tall, wide, lean, hang = shape
+    foot = np.array([size * 0.5, size * 0.975])
+    axis = curve(foot, -math.pi / 2 - lean * 0.5, lean * 1.5, size * (tall - 0.115), 24)
+    shoots = [(axis, 1.0, 0)]
+    count = spec["shoots"]
+    for i in range(count):
+        t = 0.03 + 0.86 * (i + rng.uniform(-0.25, 0.25)) / count
+        t = min(max(t, 0.02), 0.95)
+        side = 1 if i % 2 else -1
+        spot = axis[int(t * 24)]
+        reach = size * wide * (0.46 * (1 - t) ** 0.60 * min(1.0, 0.70 + 1.3 * t) + 0.05)
+        # Long and short shoots: the outline breaks into single leaves.
+        reach *= rng.uniform(0.60, 0.86) if i % 3 == 1 else rng.uniform(0.98, 1.20)
+        out = -math.pi / 2 + side * (rng.uniform(0.92, 1.18) - 0.35 * t)
+        shoots.append((curve(spot, out, side * (hang + rng.uniform(-0.35, 0.10)), reach), 0.55, side))
+    leaves, gap = [], spec["gap"] * size
+    for points, weight, side in shoots:
+        long = np.linalg.norm(np.diff(points, axis=0), axis=1).sum()
+        many = max(3, int(long / gap))
+        for k in range(many + 1):
+            t = (k + rng.uniform(-0.3, 0.3)) / many
+            t = max(t, 0) ** 0.88
+            t = 1.0 if k == many else min(max(t, 0.03), 0.97)
+            at = np.array([np.interp(t, np.linspace(0, 1, len(points)), points[:, c]) for c in (0, 1)])
+            ahead = points[min(len(points) - 1, int(t * (len(points) - 1)) + 1)] - points[int(min(t, 0.99) * (len(points) - 1))]
+            along = math.atan2(ahead[1], ahead[0])
+            flip = 1 if (k % 2) else -1
+            angle = along + (rng.normal(0, 0.15) if k == many else flip * rng.uniform(0.45, 1.20))
+            length = size * spec["leaf_len"] * rng.uniform(0.70, 1.12) * (1 - 0.22 * t ** 3)
+            depth = rng.random()
+            leaves.append((depth, at, angle, length, t if side else 0.4 + 0.6 * t))
+    # A back layer of leaves in the shade, seen in the gaps.
+    for _ in range(int(len(leaves) * 0.34)):
+        points = shoots[int(rng.integers(0, len(shoots)))][0]
+        at = points[int(rng.integers(1, max(2, int(len(points) * 0.62))))] + rng.normal(0, 0.030 * size, 2)
+        leaves.append((rng.random() * 0.30 - 0.32, at, rng.uniform(-math.pi, math.pi) * 0.55 - math.pi / 2,
+                       size * spec["leaf_len"] * rng.uniform(0.75, 1.0), 0.0))
+    leaves.sort(key=lambda leaf: leaf[0])
+    canvas = np.zeros((size, size, 4), np.float32)
+    behind = sum(1 for leaf in leaves if leaf[0] < 0.12)
+    for order, (depth, at, angle, length, end) in enumerate(leaves):
+        if order == behind:
+            draw_wood(canvas, spec, shoots, size)
+        for _ in range(3):
+            tip = at + np.array([math.cos(angle), math.sin(angle)]) * length
+            if min(room(tip, size), room((at + tip) / 2, size) - length * 0.25) > 0:
+                break
+            length *= 0.80
+        else:
+            continue
+        high = 1 - at[1] / size
+        tone = 0.02 + 0.42 * min(max(depth, 0), 1) + 0.24 * high + 0.18 * end + rng.normal(0, 0.075)
+        young = float(end > 0.86 and rng.random() < 0.55) * rng.uniform(0.4, 1.0)
+        paint_leaf(canvas, spec, at, angle, length * (1 - 0.22 * young), max(tone, 0.0), rng, young)
+    alpha = canvas[..., 3:]
+    return np.dstack([canvas[..., :3] / np.maximum(alpha, 1e-3), alpha])
+
+
+def draw_wood(canvas, spec, shoots, size):
+    """The twigs, thin and darker than the leaves, with their light side."""
+    layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    for points, weight, _ in shoots:
+        for k, (a, b) in enumerate(zip(points, points[1:])):
+            width = max(2, int(size * 0.0085 * weight * (1 - 0.7 * k / len(points))))
+            draw.line([tuple(a), tuple(b)], fill=lerp(INK, spec["shade"], 0.35) + (255,), width=width + 3)
+            draw.line([tuple(a), tuple(b)], fill=lerp(spec["bark"][1], spec["mid"], 0.45) + (255,), width=width)
+    paint = np.asarray(layer, np.float32) / 255
+    canvas[:] = canvas * (1 - paint[..., 3:]) + np.dstack([paint[..., :3] * paint[..., 3:], paint[..., 3:]])
+
+
+def spray_atlas(spec, seed=100):
+    """The four sprays, with the mean colour the tints of the lands expect."""
+    atlas = np.zeros((ATLAS, ATLAS, 4), np.float32)
+    for i, shape in enumerate(SHAPES):
+        spray = draw_spray(spec, np.random.default_rng(seed + i), CELL * SUPER, shape)
+        # Averaged with their cover, so the edge of a leaf does not take the colour of the void.
+        cover = spray[..., 3:]
+        both = np.dstack([spray[..., :3] * cover, cover])
+        both = both.reshape(CELL, SUPER, CELL, SUPER, 4).mean((1, 3))
+        both[..., :3] /= np.maximum(both[..., 3:], 1e-3)
+        y, x = i // 2 * CELL, i % 2 * CELL
+        atlas[y:y + CELL, x:x + CELL] = both
+    seen = atlas[..., 3] > 0.5
+    goal = np.array(spec["mean"], np.float32) / 255
+    for _ in range(4):
+        atlas[..., :3] = np.clip(atlas[..., :3] * goal / atlas[seen][:, :3].mean(0), 0, 1)
+    return Image.fromarray(dilate((np.clip(atlas, 0, 1) * 255 + 0.5).astype(np.uint8)))
 
 
 def draw_bough(spec, rng, size):
@@ -192,7 +376,7 @@ def draw_bough(spec, rng, size):
             a, b, width, _ = rest
             draw.line([a, b], fill=lerp(INK, spec["bark"][1], 0.4) + (255,), width=max(2, int(size * width)))
         else:
-            draw_leaf(draw, spec, rest[0], rest[1], rest[2], rest[3], rng)
+            draw_needle(draw, spec, rest[0], rest[1], rest[2], rest[3], rng)
     return image
 
 
@@ -216,11 +400,12 @@ def dilate(rgba, passes=24):
 
 
 def leaf_atlas(name, spec):
+    if spec["leaf"] != "needle":
+        return spray_atlas(spec)
     atlas = Image.new("RGBA", (ATLAS, ATLAS), (0, 0, 0, 0))
     for i in range(4):
         rng = np.random.default_rng(100 + i)
-        draw_cell = draw_bough if spec["leaf"] == "needle" else draw_spray
-        spray = draw_cell(spec, rng, CELL * SUPER).resize((CELL, CELL), Image.LANCZOS)
+        spray = draw_bough(spec, rng, CELL * SUPER).resize((CELL, CELL), Image.LANCZOS)
         atlas.paste(spray, ((i % 2) * CELL, (i // 2) * CELL))
     return Image.fromarray(dilate(np.asarray(atlas)))
 

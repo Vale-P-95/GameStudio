@@ -3,24 +3,24 @@
  "lods": [
   {
    "bark_tris": 844,
-   "leaf_tris": 1366,
-   "bytes": 147512
+   "leaf_tris": 1784,
+   "bytes": 183460
   },
   {
    "bark_tris": 356,
-   "leaf_tris": 458,
-   "bytes": 55044
+   "leaf_tris": 602,
+   "bytes": 67432
   },
   {
    "bark_tris": 74,
-   "leaf_tris": 138,
-   "bytes": 17016
+   "leaf_tris": 160,
+   "bytes": 18904
   }
  ],
  "size_m": [
-  5.07,
-  4.16,
-  7.4
+  4.44,
+  3.13,
+  7.34
  ],
  "bark": "juniper_cliff"
 }

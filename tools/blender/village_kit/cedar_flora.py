@@ -421,12 +421,30 @@ def fl_frond(mb, R, base, az, L, lean, col, w=.16, curl=0.):
             pts = [a-base_w*.3, a+side*s*q*.45+fw*q*.05+base_w*.5+nn*q*.05, tip, a+side*s*q*.45+fw*q*.35-base_w*.45+nn*q*.05] if C.lod == 0 else [a-base_w, tip, a+base_w]
             fl_tri(mb, pts, col, shades=(.7, 1.05, 1.35, .9)[:len(pts)])
     fl_tri(mb, [P_[-2]+side*.02*L, P_[-1]+(P_[-1]-P_[-2])*1.2, P_[-2]-side*.02*L], col, shades=(.9, 1.3, .9))
+def fl_sword(mb, K, base, az, L, lean, col, w=.16, stem=True):
+    """Fronda di felce a spada: la costa e' quella di fl_frond, le pinne sono lame larghe quanto il loro passo, con la nervatura (due toni),
+    piu' lunghe a un terzo e corte in punta, che ricadono. Da lontano le stesse pinne a gruppi, un triangolo l'una."""
+    d = Vector((math.cos(az), math.sin(az), 0)); side = Vector((-d.y, d.x, 0)); n = 22; P_ = [Vector(base)]; el = math.radians(90-lean*.35); ds = L/n
+    for i in range(1, n+1): el2 = el-lean*math.pi/180*1.25*(i/n)**2; P_.append(P_[-1]+(d*math.cos(el2)+Vector((0, 0, math.sin(el2))))*ds)
+    if stem:
+        S_ = P_[::L3(1, 2, 5)]; S_ = S_ if S_[-1] == P_[-1] else S_+[P_[-1]]; m_ = len(S_)-1
+        with tint(mb, '#3A4A1E'): [st_rope_wood(mb, a, b, .020*L*.6*(1-.8*i/m_)+.003) for i, (a, b) in enumerate(zip(S_, S_[1:]))]
+    m = 32; at = lambda t: P_[min(n-1, int(t*n))].lerp(P_[min(n-1, int(t*n))+1], t*n-min(n-1, int(t*n))); step = L3(1, 3, 8)
+    for i in range(m):
+        t = .10+.88*(i+.5)/m; g = [K.uniform(-1, 1) for _ in range(4)]
+        if i % step != step//2: continue
+        p = at(t); fw = (at(min(1, t+.02))-at(t-.02)).normalized(); nn = side.cross(fw).normalized(); nn = nn if nn.z > 0 or nn.dot(d) < 0 else -nn; q = L*w*1.12*max(.10, math.sin(math.pi*min(1., t*.78+.24)))**.9; hw = L*.88/m*L3(.66, 1.80, 5.3)
+        for s in (-1, 1):
+            z = g[(s+1)//2]; tip = p+side*s*q+fw*q*(.34+.12*z)-Vector((0, 0, q*(.30+.12*g[2]))); mid = p+side*s*q*.45+fw*q*.14+nn*q*.07; k = 1+.10*z
+            if C.lod: fl_tri(mb, [p-fw*hw, tip, p+fw*hw], col, shades=[.97*k*x for x in (.72, 1.42, .72)]); continue
+            for e, y in ((1, 1.12), (-1, .82)): fl_tri(mb, [p, mid+fw*e*hw, tip], col, shades=[y*k*x for x in (.62, 1.05, 1.42)])
+    if C.lod < 2: fl_tri(mb, [P_[-2]+side*.02*L, P_[-1]+(P_[-1]-P_[-2])*1.2, P_[-2]-side*.02*L], col, shades=(.9, 1.3, .9))
 def forest_sword_fern_giant(R):
     """Felce a spada gigante, da posare a mano: fronde alte 1,9 m."""
-    mb = MB(); rg = st_sub(R)
+    mb = MB(); rg = st_sub(R); K = random.Random(7484)
     for i in range(17):
         a = 2.39996*i; inner = i < 6
-        fl_frond(mb, rg, (math.cos(a)*.14, math.sin(a)*.14, 0), a, rg.uniform(1.7, 2.15) if inner else rg.uniform(1.1, 1.65), rg.uniform(8, 28) if inner else rg.uniform(42, 72), rg.choice(('#2E501E', '#3C6224', '#4E7428')), rg.uniform(.11, .14))
+        fl_sword(mb, K, (math.cos(a)*.14, math.sin(a)*.14, 0), a, rg.uniform(1.7, 2.15) if inner else rg.uniform(1.1, 1.65), rg.uniform(8, 28) if inner else rg.uniform(42, 72), rg.choice(('#2E501E', '#3C6224', '#4E7428')), rg.uniform(.11, .14))
     fl_mossball(mb, R, (0, 0, -.04), .34, .16); fl_cedar_tuft(mb, R, [(-.35, -.2), (.3, -.25), (.1, .35)], .8)
     return mb, []
 def forest_fiddlehead_clump(R):
