@@ -34,9 +34,10 @@ const MOVER_WAIT := 0.1
 ## Two levels whose centres are this close belong to the same thing (m).
 const SAME_PLACE := 0.05
 
-## Frames in which every new twin is drawn once, too small to be seen: its pipeline is ready
-## before the first change needs it.
-const WARM_FRAMES := 3
+## Frames in which every new twin is drawn with none of its pixels left: its pipeline is ready
+## before the first change needs it. A land takes some of them to put on its light and its effects,
+## and each of those asks for other pipelines.
+const WARM_FRAMES := 30
 const WARM_AHEAD := 2.0
 const WARM_SIZE := 0.02
 
@@ -301,8 +302,11 @@ func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> vo
 	sample.set_meta(DrawDistance.DONE, true)
 	sample.material_override = twin
 	sample.cast_shadow = node.cast_shadow
+	# The ground or a wall before the camera must not keep it out of the picture.
+	sample.ignore_occlusion_culling = true
 	holder.add_child(sample)
 	sample.transform = _before_the_eye(mesh.get_aabb())
+	_set_phase(sample, -1.0)
 
 
 ## Brings a box, wherever it is and however large, to a speck around the origin. A cliff modelled
