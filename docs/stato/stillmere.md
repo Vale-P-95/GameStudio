@@ -20,7 +20,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Unite: 477, 532, 558, 734, 752, 753, 771.
 
 ## Problemi aperti
-- Villaggio dall'alto (vista `village`, luce `dawn_fog`): 23,3 ms di scheda in QHD la notte del 26/12 sul PC, 25,1 al 95%; hodag 19,8. Il tetto è 16,7.
+- Villaggio dall'alto (vista `village`, luce `dawn_fog`): 23,3 ms di scheda in QHD la notte del 26/12 sul PC, 25,1 al 95%; hodag 19,8. Il tetto è 16,7. È un'inquadratura diversa dalle cinque ad altezza di strada misurate a 16,4-16,95 ms, quindi non è un peggioramento. Conta nel cloud: 2,6 milioni di triangoli a schermo, 3,2 milioni e 3903 disegni nelle ombre, come all'approdo.
 - Approdo: l'ombra del sole fa 3773 disegni e 3,49 milioni di triangoli, contro 1102 e 2,80 milioni della vista (conteggio nel cloud). Segnalato al lavoro sulle ombre.
 - Kelpie: in 1080p il limite di 16,7 ms è rispettato in media (16,1) e al 95% (16,7), non al 99% (26,1: picchi isolati, causa non cercata); in QHD no (23,4 di media, 29,7 al 99%). Picco di memoria video 4864 MB in 1080p e 5412 in QHD su 6144. Manca il confronto in QHD con la stessa scena senza kelpie: `tools/godot/kelpie_shots.tscn` misura solo la scena con lui.
 - Sentina non misurata in QHD (PC).

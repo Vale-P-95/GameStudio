@@ -49,11 +49,10 @@ static func open(file_path: String) -> TextureLevels:
 	if file.get_32() != DATA_FORMAT_IMAGE:
 		return null
 	# A size limit in the import settings stores a picture smaller than the declared one.
-	if file.get_16() != levels.width or file.get_16() != levels.height:
-		return null
+	var whole := file.get_16() == levels.width and file.get_16() == levels.height
 	levels.count = file.get_32() + 1
 	levels.format = file.get_32() as Image.Format
-	if levels.count < 2 or not BLOCK_BYTES.has(levels.format):
+	if not whole or levels.count < 2 or not BLOCK_BYTES.has(levels.format):
 		return null
 	levels.offsets = offsets_of(
 		levels.width, levels.height, BLOCK_BYTES[levels.format], levels.count
