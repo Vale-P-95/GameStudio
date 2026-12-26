@@ -338,7 +338,9 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
 	var model := String(models[variant % models.size()])
 	var ends: Array = spec.get("lod_ends", LOD_ENDS)
-	tree.mesh = mesh(model, String(spec["atlas"]), ends, 0, Use.ALONE)
+	# From afar the leaves thin out as in the far blocks of LandDressing.
+	var far := [float(ends[-1]) * LandDressing.THIN_FROM] if ends.size() == LEVELS - 1 else []
+	tree.mesh = mesh(model, String(spec["atlas"]), Array(ends) + far, 0, Use.ALONE)
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))

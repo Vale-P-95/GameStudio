@@ -103,6 +103,38 @@ static func join(
 	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, format)
 
 
+## `near` with the simpler model `far` inside, in the paint of `near`: the engine draws it from
+## `from` metres on. For a model of one surface, exported once per level.
+static func with_far(near: Mesh, far: Mesh, from: float) -> Mesh:
+	if near == null or far == null or near.get_surface_count() * far.get_surface_count() != 1:
+		return near
+	var arrays := near.surface_get_arrays(0)
+	var farther := far.surface_get_arrays(0)
+	var count: int = arrays[Mesh.ARRAY_VERTEX].size()
+	for kind in [
+		Mesh.ARRAY_VERTEX,
+		Mesh.ARRAY_NORMAL,
+		Mesh.ARRAY_TANGENT,
+		Mesh.ARRAY_COLOR,
+		Mesh.ARRAY_TEX_UV
+	]:
+		if (arrays[kind] == null) != (farther[kind] == null):
+			return near
+		if arrays[kind] != null:
+			arrays[kind].append_array(farther[kind])
+	var list := PackedInt32Array()
+	for index: int in farther[Mesh.ARRAY_INDEX]:
+		list.append(index + count)
+	if list.size() >= arrays[Mesh.ARRAY_INDEX].size():
+		return near
+	var both := ArrayMesh.new()
+	both.add_surface_from_arrays(
+		Mesh.PRIMITIVE_TRIANGLES, arrays, [], {from * PIXEL_AT_ONE_METRE: list}
+	)
+	both.surface_set_material(0, near.surface_get_material(0))
+	return both
+
+
 ## The lists of a plant that stands alone: a level, then that level and the next while the one
 ## turns into the other, then the next. The engine measures from the box of the plant and the
 ## shader from its foot, up to `reach` farther away.

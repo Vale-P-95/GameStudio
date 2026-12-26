@@ -466,6 +466,9 @@ func _mesh_of(kind: String) -> Mesh:
 		_meshes[kind] = _kit_mesh(info, 0)
 		return _meshes[kind]
 	var mesh := LandDressing.mesh_from_scene(String(info.get("model", "")))
+	if info.has("far_model"):
+		var far := LandDressing.mesh_from_scene(String(info["far_model"]))
+		mesh = LodMesh.with_far(mesh, far, float(info["far_from"]))
 	if mesh != null and info.get("dressed", false):
 		mesh = KitLibrary.dressed(mesh)
 	if mesh == null and String(info["shape"]) != "":
