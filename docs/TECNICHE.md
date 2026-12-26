@@ -36,6 +36,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
+| Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
+| Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
+| Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
 | Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
@@ -55,6 +58,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
+| Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; PC da misurare | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
 | Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
 | Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
 | Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; costo non misurato | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
@@ -114,6 +118,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
 | Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
 | Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
+| Gradoni e sponde prefabbricati nel torrente | inventata | scartata | sembravano oggetti posati e costavano un cedro gigante | [scheda](#torrente-a-pozze-e-salti) |
+| Settimo strato di ghiaia nel terreno | adattata | scartata | il terreno accetta al massimo sei strati da 2048: usciva a scacchi | [scheda](#torrente-a-pozze-e-salti) |
 | Luce morbida cotta nei modelli | trovata | scartata | su paesano e casa la differenza quasi non si vede | [scheda](#luce-morbida-cotta-nei-modelli) |
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
@@ -201,6 +207,36 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** copre solo gli effetti dell'elenco.
 - **Dove sta:** `src/vfx/pipeline_warmup.gd`; test `tests/unit/vfx/test_pipeline_warmup.gd`.
 
+### Acqua senza copia dello schermo
+- **Origine:** adattata
+- **Stato:** in uso (PR 727).
+- **Problema:** basta che lo shader dell'acqua dichiari la lettura dello schermo perché il motore copi l'intero fotogramma prima di disegnare ciò che è trasparente, anche con lo specchio a zero.
+- **Come funziona:** il corpo dello shader sta in un file comune; la versione senza specchio non dichiara la lettura dello schermo.
+- **Come si usa:** `StorybookAtmosphere.drop_mirror(materiale)`. `Brook` lo fa da solo quando `mirror` è 0,3 o meno.
+- **Misurato:** cloud: stesso aspetto. PC: non ancora misurato da solo.
+- **Limiti:** se nella vista c'è un'altra acqua con lo specchio, la copia si fa lo stesso. La lettura della profondità resta.
+- **Dove sta:** `storybook_water.gdshaderinc`, `storybook_water_plain.gdshader`; E-160.
+
+### Torrente a pozze e salti
+- **Origine:** adattata
+- **Stato:** in uso a Cedar Deep (PR 727).
+- **Problema:** il Cedar Run era un nastro piatto; le tavole 100 e 103 mostrano pozze, soglie di pietra e salti.
+- **Come funziona:** uno script scava il letto a gradini, posa massi e soglie dalla stessa lista che disegna la corrente, e mette una cascata vera dove il terreno scende. La schiuma sfuma dove tocca acqua e roccia (`soft_foot`); i massi non leggono le texture che non si vedono (`skip_unseen`).
+- **Come si usa:** `design/levels/cedar-deep/gen_stream.py` e `gen_water.py`, poi `tools/blender/bake_flow_map.py cedar_run`.
+- **Misurato:** PC, QHD, 25/12: cascata da 20,3 a 19,7 ms rispetto a prima.
+- **Limiti:** gradoni e sponde prefabbricati sono stati provati e tolti; anche un settimo strato di ghiaia nel terreno, perché il limite è sei strati da 2048.
+- **Dove sta:** `design/levels/cedar-deep/`, `src/levels/dressing/brook.gd` e `waterfall.gd`.
+
+### Radure morbide nella semina
+- **Origine:** inventata
+- **Stato:** in uso a Cedar Deep (PR 727).
+- **Problema:** una radura toglieva ogni cedro gigante entro 10 metri, perché di solito protegge i sentieri dalle radici.
+- **Come funziona:** una riga di `trodden` con un quarto valore toglie erba, felci e tronchi caduti che la toccano, ma lascia in piedi gli alberi al bordo.
+- **Come si usa:** `[x, z, raggio, 1]` nel layout; vale per le terre con `scatter_base`.
+- **Misurato:** nessun costo in gioco, si decide in caricamento.
+- **Limiti:** sui sentieri non si usa: lì le radici darebbero fastidio.
+- **Dove sta:** `src/levels/dressing/scatter_history.gd`; E-161.
+
 ### Erba: meno lavoro per ciò che non si vede
 - **Stato:** in uso.
 - **Problema:** l'erba pesa molto, anche per i ciuffi fuori dalla dissolvenza e per i fili lontani più sottili di un punto dello schermo.
@@ -218,6 +254,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: immagine uguale (differenza massima 1 su 255), il 63-76% del suolo prende la via breve. PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
 - **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
 - **Dove sta:** `src/levels/terrain_quality.gd`, PR 619.
+
+### Terreno: solo gli strati che si vedono
+- **Stato:** in uso in tutte le terre (PR 727).
+- **Problema:** a Cedar Deep quasi tutto il suolo mescola muschio e terra rossa secondo la pendenza, quindi "un passaggio dove è uniforme" non scatta mai: 7 strati su 8 letti per punto, due texture ciascuno.
+- **Come funziona:** il plugin pesa ogni strato con una potenza molto ripida (40) di quota più altezza. Uno strato, o un angolo, con una quota più bassa di 0,7 rispetto al più forte non può vincere: non si legge.
+- **Come si usa:** automatico, `LAYER_REACH` in `TerrainQuality`.
+- **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC: da misurare.
+- **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
+- **Dove sta:** `src/levels/terrain_quality.gd` (`only_seen_layers`), prova `tests/unit/levels/test_terrain_quality.gd`.
 
 ### Memoria del suolo
 - **Stato:** in uso a Floe con qualità alta (PR 718). Spenta nelle altre terre; nelle Pianure è pronta insieme alla luce del cielo (PR 720 aperta, da misurare).

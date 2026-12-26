@@ -8,12 +8,14 @@ The map lies along the ribbon of src/levels/dressing/brook.gd: x across the rive
 Red and green are the velocity across and downstream (0.5 = still, 0 and 1 = -2 and +2 times
 the current), blue is how much foam rides there. The current is fast in the middle, slow at
 the banks, pushed to the outside of the bends and parted by submerged boulders, which leave
-foam on their upstream face and in their wake.
+foam on their upstream face and in their wake. A river with stones of its own lists them in a
+file: the foam rides where the player sees a stone.
 """
 
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 import bpy
@@ -26,9 +28,48 @@ PIXELS_PER_METRE = 4.0
 MAX_ROWS = 4096
 # name: (layout file, key path to the points, width in metres, boulders per 100 m)
 RIVERS = {
-    "cedar_run": ("cedar_deep/data/cedar_deep_layout.json", ["river"], 4.6, 9.0),
+    "cedar_run": ("cedar_deep/data/cedar_deep_layout.json", ["river"], 4.6, 0.0),
     "hill_brook": ("hollow_plains/data/hollow_plains_layout.json", ["brooks", 0], 0.95, 14.0),
 }
+
+# Stones laid in a river: [model, x, y, z, yaw, size] rows, half a metre or so of radius at 1.
+STONES = {
+    "cedar_run": [
+        "cedar_deep/data/cedar_deep_%sboulders.json" % part for part in ("", "sawmill_", "stream_")
+    ]
+}
+STONE_RADIUS = 0.75
+STONE_TALL = 0.7  # Half height of those boulders at size 1.
+BROOK_DEPTH = 0.22  # Brook.DEPTH: how far the water stands over the bed.
+HEIGHTS = {"cedar_run": "cedar_deep/data/cedar_deep_height.r16"}
+HEIGHT_LOW, HEIGHT_TOP = -4.0, 180.0
+
+
+def laid_stones(name, line, width):
+    """Across, downstream (m) and radius of the stones that break the surface of the water."""
+    if name not in STONES:
+        return []
+    ground = np.fromfile(ROOT / "src" / "levels" / HEIGHTS[name], dtype="<u2")
+    side = int(round(len(ground) ** 0.5))
+    ground = ground.reshape(side, side) / 65535.0 * (HEIGHT_TOP - HEIGHT_LOW) + HEIGHT_LOW
+    rows = []
+    for part in STONES[name]:
+        rows += json.loads((ROOT / "src" / "levels" / part).read_text(encoding="utf-8"))["boulders"]
+    steps = np.diff(line, axis=0)
+    reach = np.concatenate([[0.0], np.cumsum(np.linalg.norm(steps, axis=1))])
+    found = []
+    for _, x, y, z, _, size in rows:
+        away = np.array([x, z]) - line
+        i = min(int(np.argmin((away**2).sum(axis=1))), len(steps) - 1)
+        bed = ground[int(round(line[i][1])) + side // 2, int(round(line[i][0])) + side // 2]
+        if y + STONE_TALL * size < bed + BROOK_DEPTH + 0.04:
+            continue  # Under the surface: foam around nothing would make no sense.
+        way = steps[i] / max(np.linalg.norm(steps[i]), 1e-6)
+        # Brook's `across` is the course turned by Godot's Vector2.orthogonal: (y, -x).
+        cu = float(away[i][0] * way[1] - away[i][1] * way[0])
+        if abs(cu) < width * 0.47:
+            found.append((cu, float(reach[i]), size * STONE_RADIUS))
+    return found
 
 
 def course(points):
@@ -78,10 +119,12 @@ def bake(name, points, width, boulder_rate):
     foam = np.clip((bank - 0.72) / 0.28, 0.0, 1.0) * 0.65 + np.clip(-bend * uu / width, 0.0, 0.4)
 
     dice = random.Random(name)
+    stones = laid_stones(name, line, width)
     for _ in range(int(length * boulder_rate / 100.0)):
         cu = dice.uniform(-0.38, 0.38) * width
         cv = dice.uniform(0.0, length)
-        r = dice.uniform(0.07, 0.15) * width
+        stones.append((cu, cv, dice.uniform(0.07, 0.15) * width))
+    for cu, cv, r in stones:
         near = slice(*np.searchsorted(v, [cv - r * 8.0, cv + r * 22.0]))
         du = uu[near] - cu
         dv = vv[near] - cv
@@ -113,7 +156,9 @@ def bake(name, points, width, boulder_rate):
 
 
 def main():
-    for name, (layout, keys, width, rate) in RIVERS.items():
+    wanted = [a for a in sys.argv[1:] if a in RIVERS] or list(RIVERS)
+    for name in wanted:
+        layout, keys, width, rate = RIVERS[name]
         data = json.loads((ROOT / "src" / "levels" / layout).read_text(encoding="utf-8"))
         for key in keys:
             data = data[key]

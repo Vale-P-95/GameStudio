@@ -98,9 +98,13 @@ func test_he_walks_at_the_pace_of_his_feet() -> void:
 	_man.walk([Vector2(2.0, 2.0)] as Array[Vector2])
 	var last := _man.position
 	var from := Engine.get_process_frames()
+	var before := get_process_delta_time()
 	while _man.is_walking() and Engine.get_process_frames() - from < 900:
 		await get_tree().process_frame
-		var step := Leshy.WALK_SPEED * get_process_delta_time()
+		# The signal comes before the frame moves him: his last step took the time of the one before.
+		var now := get_process_delta_time()
+		var step := Leshy.WALK_SPEED * maxf(before, now)
+		before = now
 		assert_float(_man.position.distance_to(last)).is_less_equal(step * 1.5 + 0.002)
 		last = _man.position
 	assert_vector(_man.position).is_equal_approx(Vector3(2.0, 0.0, 2.0), Vector3.ONE * 0.4)

@@ -14,6 +14,8 @@ const HALF_HEIGHT := 0.19
 const OVER_WATER := 0.10
 ## An object nearer than this (m) means that a bridge or a ford is there already.
 const BUILT := 9.0
+## Pieces that pass over the trail and help nobody across.
+const NO_CROSSING: Array[String] = ["forest_mill_leat", "forest_leat_box"]
 const VISIBLE_TO := 110.0
 const LOOK := {"stone": "#6E6C80", "deep": "#33324A", "lichen": "#6F8240", "dust": "#3A3848"}
 
@@ -89,6 +91,8 @@ static func _is_free(layout: StillmereLayout, found: Array, at: Vector2) -> bool
 		if at.distance_to(ford[0]) < BUILT:
 			return false
 	for item: Dictionary in layout.data.get("objects", []):
+		if item["k"] in NO_CROSSING:
+			continue
 		if at.distance_to(Vector2(float(item["x"]), float(item["z"]))) < BUILT:
 			return false
 	return true
