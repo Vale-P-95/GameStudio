@@ -69,6 +69,15 @@ BOSCO_TRONCHI = [("cedar_back_giant", (0.8, 69.5), 0.95, 80), ("cedar_back_giant
                  ("cedar_back_column", (-12.6, 59.8), 1.35, 20), ("cedar_back_column", (-12.7, 80.1), 1.5, 200), ("cedar_back_column", (4.6, 54.8), 1.3, 140),
                  ("cedar_back_column", (30.6, 47.5), 1.4, 60), ("cedar_back_column", (33.5, 40.0), 1.3, 300), ("cedar_back_column", (40.6, 47.0), 1.5, 10),
                  ("cedar_back_column", (-27.6, 47.5), 1.35, 70), ("cedar_back_column", (-35.0, 53.3), 1.5, 190)]
+# Il resto del giro, da est a ovest passando per sud: senza questi cedri chi si volta nel cortile vede cielo aperto invece del bosco.
+BOSCO_GIRO = [("cedar_back_giant", (68.2, 53.2), 1.4, 0), ("cedar_back_giant", (66.8, 30.6), 1.5, 77), ("cedar_back_giant", (61.7, 11.7), 1.35, 154),
+              ("cedar_back_giant", (65.5, -9.0), 1.45, 231), ("cedar_back_giant", (50.5, -22.5), 1.3, 308), ("cedar_back_giant", (37.9, -37.4), 1.5, 25),
+              ("cedar_back_giant", (20.2, -45.4), 1.35, 102), ("cedar_back_giant", (0.7, -57.0), 1.5, 179), ("cedar_back_giant", (-36.5, -36.5), 1.3, 256),
+              ("cedar_back_giant", (-61.8, -31.9), 1.5, 333), ("cedar_back_giant", (-56.8, -4.6), 1.35, 50), ("cedar_back_giant", (-54.9, 14.0), 1.45, 127),
+              ("cedar_back_giant", (-62.3, 32.8), 1.4, 204),
+              ("cedar_back_column", (59.7, 24.1), 1.5, 358), ("cedar_back_column", (50.2, -1.5), 1.3, 152), ("cedar_back_column", (37.4, -24.1), 1.45, 306),
+              ("cedar_back_column", (12.8, -32.9), 1.5, 100), ("cedar_back_column", (-11.5, -29.1), 1.3, 254), ("cedar_back_column", (-42.1, -9.6), 1.45, 48),
+              ("cedar_back_column", (-43.9, 14.8), 1.5, 202), ("cedar_back_column", (-49.2, 27.0), 1.35, 279)]
 BOSCO_MACCHIE = [("maple_back", (-10.8, 57.5), 0.62, 0), ("maple_back", (-3.4, 64.0), 0.72, 70), ("maple_back", (2.7, 56.9), 0.62, 140),
                  ("maple_back", (26.8, 46.5), 0.95, 30), ("maple_back", (30.0, 36.5), 0.85, 100), ("maple_back", (35.5, 44.0), 1.1, 170),
                  ("maple_back", (-23.4, 45.0), 0.75, 50), ("maple_back", (-32.5, 50.5), 0.8, 190),
@@ -198,7 +207,7 @@ def shape(X, Z, h, yard):
     h = np.where((d < 1.5) & (t > 0.75), np.maximum(h, yard - 0.3), h)
     away = np.hypot(X - world(HUMP)[0], Z - world(HUMP)[1]) / HUMP_REACH
     h = h + HUMP_RISE * np.exp(-away ** 2 * 1.4)
-    for p, size, _ in BACK_CEDARS + [t[1:] for t in BOSCO_TRONCHI if t[0] == "cedar_back_giant"]:  # un po' di terra sotto le radici dei giganti, mai fino alle strade
+    for p, size, _ in BACK_CEDARS + [t[1:] for t in BOSCO_TRONCHI + BOSCO_GIRO if t[0] == "cedar_back_giant"]:  # un po' di terra sotto le radici dei giganti, mai fino alle strade
         away = np.hypot(X - world(p)[0], Z - world(p)[1])
         mound = h.flat[np.argmin(away)] - ROOT_SLOPE * np.maximum(away - 5.0 * size, 0.0)
         h = np.where((away < 8.5 * size) & (mound - h < ROOT_FILL), np.maximum(h, mound), h)
@@ -254,7 +263,7 @@ def objects(yard):
     put("forest_log_slide", SLIDE[1], TERRACE_RISE + 1.0 - 6.0, yaw_climb(foot, top))
     for i in range(2):
         put("forest_root_stairs", (STAIR[0][0] + 4.0 * i, STAIR[0][1]), 2.5 * i, yaw_climb(world(STAIR[0]), world(STAIR[1])))
-    for kind, p, size, turn in BOSCO_TRONCHI + BOSCO_MACCHIE:
+    for kind, p, size, turn in BOSCO_TRONCHI + BOSCO_GIRO + BOSCO_MACCHIE:
         out.append(dict(k=kind, x=world(p)[0], z=world(p)[1], yaw=turn, zone="yard", s=size))
     return out
 
@@ -281,5 +290,5 @@ def rooms():
     out = [(*world(p), 6 if "house" in kind or "shed" in kind else 3) for kind, p, _, _ in THINGS if kind.startswith("forest_")]
     out += [(x, z, 7) for x, z in (*CEDARS, world(FAR_CEDAR), *[world(p) for p, _, _ in BACK_CEDARS])] + [(*world(p), 4) for p in (*STAIR, *SLIDE)]
     # quarto valore: il bosco seminato si scosta dai fusti nuovi, gli alberi al bordo restano
-    out += [(*world(p), round(BOSCO_PIEDE[kind] * size, 1), 1) for kind, p, size, _ in BOSCO_TRONCHI + BOSCO_MACCHIE]
+    out += [(*world(p), round(BOSCO_PIEDE[kind] * size, 1), 1) for kind, p, size, _ in BOSCO_TRONCHI + BOSCO_GIRO + BOSCO_MACCHIE]
     return out + [(*world(p), 7) for p in [(0, 4), (0, 12), (-2, 20), (7, 9), (9, 3), (8, 28), (18, 18), (20, 44), (-3, -5), (-10, 3), (0, 46), (-1, 34)]]
