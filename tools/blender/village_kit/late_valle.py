@@ -91,7 +91,8 @@ def mountain_lane_teahouse(_):
     _va_brackets(mb, R, xs, ys, top-.12)
     for i in range(L3(11, 7, 0)):                                                                     # testate delle travicelle sotto la gronda
         x = lerp(-X-.45, X+.45, i/L3(10, 6, 1))
-        for sg in (-1, 1): es_bar(mb, (x, sg*(Y-.1), top+.10), (x, sg*(Y+.72), top+.06), .08, .08, '#A8361F')
+        if abs(x) > X+.4: x -= math.copysign(.22, x)                                                  # le ultime rientrano: poggiano sulla trave, che finisce li'
+        for sg in (-1, 1): es_bar(mb, (x, sg*(Y-.1), top+.0975), (x, sg*(Y+.72), top+.0575), .185, .08, '#A8361F')   # alte quanto lo spazio fra trave e falda
     _va_pagoda(mb, R, X+1.05, Y+1.05, top+.12, .92, 1.55, .85, 13, 5)
     zt = top+.98                                                                                      # lanterna fra i due tetti, con la carta accesa
     es_block(mb, R, (0, 0, zt+.18), (2.7, 1.3, .5), '#3E3230', jit=0, bev=0)
@@ -317,7 +318,7 @@ def mountain_pond_pavilion(_):
         a = 6.2832*i/n; x, y = pt(a, 1.035); w = 6.2832*3.5/n; g = S.uniform(.9, 1.15)
         el_block(mb, S, (x, y, W-.28), (w*g*1.12, S.uniform(.42, .62), S.uniform(.66, .80)), math.degrees(math.atan2(math.cos(a)*3., -math.sin(a)*4.05)), None, .20)
         x2, y2 = pt(a+.08, 1.09); el_block(mb, S, (x2, y2, -.52), (w*1.35, .60, .80), math.degrees(a)+90, None, .16, cheap=True)
-        if i % 3 == 0: el_moss(mb, R, [(x, y, W+.09)]*1, (.14, .26))
+        if i % 3 == 0: el_moss(mb, R, [(x, y, W+(.02 if i == 36 else .09))]*1, (.14, .26))        # il masso 36 e' piu' basso
     # padiglione su pali
     px, py, s_, Z = 1.75, .55, 1.25, .62; top = Z+2.2
     with put(mb, px, py, 0):
