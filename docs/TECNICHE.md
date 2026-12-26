@@ -57,6 +57,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
 | Stesso punto di misura per i dettagli | inventata | in uso | le case non spariscono correndo | [scheda](#stesso-punto-di-misura-per-i-livelli-di-dettaglio) |
 | Cambio in dissolvenza fra modello vicino e lontano | inventata | in uso | case, rocce, oggetti e persone non cambiano più modello in un fotogramma | [scheda](#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) |
+| Vernici di una terra preparate in caricamento | adattata | in uso | nessun fermo la prima volta che si incontra una vernice | [scheda](#vernici-di-una-terra-preparate-in-caricamento) |
+| Luce che scivola nei momenti della trama | inventata | in uso | sole, cielo e pioggia non cambiano più in un fotogramma | [scheda](#luce-che-scivola-nei-momenti-della-trama) |
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
@@ -196,9 +198,30 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** un nodo `LevelBlend` nella terra; trova da solo le coppie. Una cosa che non può ritirarsi in altro modo ci entra con `LevelBlend.end_at(nodo, distanza)`. Regole per i gruppi in [tech/pop-in.md](tech/pop-in.md).
 - **Controlli:** `python3 tools/godot/walks.py <cartella> [terra]` cammina, corre e gira in ogni terra e segnala i fotogrammi in cui una zona cambia di colpo, con triangoli, oggetti disegnati e memoria video; `--compare prima dopo` mette a fianco due versioni. `tools/godot/level_check.tscn -- <terra> <cartella>` fotografa ogni coppia di modelli alla distanza del cambio e ogni vernice a metà cambio.
 - **Misurato:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; 164 cambi in 15 secondi senza fermi legati ai cambi. Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
-- **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo.
+- **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo. Per questo gli edifici cambiano una volta e mezza più lontano di quanto chiede il catalogo (`KitBuilding.LATER`): 33-39 m, fino al 12% di triangoli in più in mezzo a un borgo. Quelli più pesanti restano a 12-20 m.
 - **Attenzioni:** i punti si scartano alla fine dello shader, altrimenti quelli accanto leggono le immagini alla grandezza sbagliata; un'immagine passata allo shader con il solo numero (`RID`) la conosce soltanto il renderer, e va chiesta a lui.
 - **Dove sta:** `src/rendering/level_blend.gd`, `src/rendering/twin_code.gd`; test `tests/unit/rendering/test_level_blend.gd`.
+
+### Vernici di una terra preparate in caricamento
+- **Origine:** adattata (è la pratica consigliata da Godot, "pipeline compilations"; qui la lista si trova da sola).
+- **Stato:** in uso in tutte le terre.
+- **Problema:** la scheda video prepara un piccolo programma per ogni tipo di vernice la prima volta che la disegna. Incontrato camminando, ognuno è un fermo (sul PC uno era di 153 ms).
+- **Come funziona:** `PaintWarmup` guarda tutto ciò che c'è nella terra e riconosce i tipi diversi: vernice, ombra, tipo di modello, scheletro. Di ogni tipo disegna davanti alla telecamera un granello di 0,2 mm, molto più piccolo di un pixel, per i primi 30 fotogrammi. Poi i granelli spariscono e non resta alcun costo.
+- **Come si usa:** automatico. Colori, numeri e immagini diversi non contano: due vernici con lo stesso programma usano un solo granello.
+- **Controlli:** `land_walks` stampa le vernici preparate mentre si cammina: deve restare vuoto.
+- **Misurato:** le vernici di una terra si preparano tutte al caricamento (91 tipi a Narrows, 112 nelle Pianure, 115 a Stillmere). Vernici preparate correndo verso il borgo di Narrows: da 6 a 0
+- **Limiti:** ciò che nasce a gioco avviato con una vernice mai vista prepara la sua in quel momento.
+- **Dove sta:** `src/rendering/paint_warmup.gd`; test `tests/unit/rendering/test_paint_warmup.gd`.
+
+### Luce che scivola nei momenti della trama
+- **Origine:** inventata.
+- **Stato:** in uso in tutte le terre con momenti di trama, e al riposo.
+- **Problema:** quando la trama chiedeva un'altra ora o un altro tempo, sole, cielo, foschia e pioggia cambiavano in un solo fotogramma.
+- **Come funziona:** `LightFade` ricorda la luce di prima e in 5 secondi la porta a quella nuova. Se il sole deve saltare in un altro punto del cielo passa una nuvola: la sua luce e le ombre si spengono dove erano e tornano dal lato nuovo, così nessuna ombra corre sul terreno.
+- **Come si usa:** `DayNightCycle.slide_to(terra, luce)`. `apply_preset` resta immediato, per caricamenti e strumenti.
+- **Misurato:** Pianure, da mezzogiorno a sera a 12 fotogrammi al secondo: il passo più grande fra due immagini è 4 su 255, contro 39 quando cambiava tutto insieme. Il lavoro in più dura solo i 5 secondi.
+- **Limiti:** l'orologio salta subito: solo ciò che si vede scivola. I lampioni si accendono in 5 secondi.
+- **Dove sta:** `src/levels/atmosphere/light_fade.gd`, `day_night_cycle.gd`; test `tests/unit/levels/test_light_fade.gd`.
 
 ### Effetti preparati in caricamento
 - **Stato:** in uso.

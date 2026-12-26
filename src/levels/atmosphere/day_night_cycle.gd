@@ -87,6 +87,10 @@ var _mist: ShaderMaterial
 var _sky_light := 0.0
 ## The colour grade of the land (`grade` of the day cycle); null leaves the picture as it is.
 var _grade: LandGrade
+## The change of light that is going on, if the story asked for one.
+var _fade: LightFade
+## What the water knows of the sun: direction and strength.
+var _glint := Vector4.ZERO
 
 
 func _ready() -> void:
@@ -99,23 +103,87 @@ func _process(delta: float) -> void:
 	var preset: String = _world.get("current_preset")
 	if preset != _seen_preset:
 		_seen_preset = preset
+		if _fade != null:
+			_fade.restore()
 		_rain.set_amount(float(_rain_presets.get(preset, 0.0)))
 		jump_to(preset)
 		# No sunbeams through a storm (weather presets hold the clock: apply() does not run).
 		if _shafts != null and _rain_presets.has(preset):
 			_shafts.set_shader_parameter("intensity", 0.0)
 		_wait = 0.0
-	elif not holding and day_minutes > 0.0:
+		if _fade != null:
+			_fade.aim()
+	elif not holding and day_minutes > 0.0 and not get_tree().paused:
 		var next := time_of_day + delta * 24.0 / (day_minutes * 60.0)
 		if next >= 24.0:
 			day += 1
 		time_of_day = fposmod(next, 24.0)
-	if holding:
-		return
 	_wait -= delta
-	if _wait <= 0.0:
+	if _wait <= 0.0 and not holding:
 		_wait = update_interval
+		if _fade != null:
+			_fade.restore()
 		apply()
+		if _fade != null:
+			_fade.aim()
+	if _fade != null:
+		_go_on_fading(delta)
+
+
+## The light that is on now slides into the one that `change` sets, instead of giving way to it at
+## once (LightFade).
+func slide(change: Callable) -> void:
+	_remember_light()
+	change.call()
+	if _fade != null:
+		_fade.aim()
+		_fade.show(0.0)
+
+
+## Applies a preset to a land, sliding to it if the land has a clock. False for an unknown name.
+static func slide_to(land: Node, preset: String) -> bool:
+	var day := land.get_node_or_null(^"DayNightCycle") as DayNightCycle
+	var lighting: StillmereLighting = land.get("lighting")
+	if day == null or lighting == null or not lighting.presets.has(preset):
+		return land.call("apply_preset", preset)
+	day.slide(Callable(land, "apply_preset").bind(preset))
+	return true
+
+
+func _remember_light() -> void:
+	var sun: DirectionalLight3D = _world.get("sun")
+	var env: Environment = _world.get("environment")
+	if _keys.is_empty() or sun == null or env == null:
+		return
+	var paints := {}
+	if _shafts != null:
+		paints[_shafts] = ["intensity"]
+	if _mist != null:
+		paints[_mist] = ["mist_color"]
+	if _clouds != null:
+		paints[_clouds.material_override] = ["strength", "cloud_coverage"]
+	var others := {_rain: ["amount"]}
+	var wind := _world.get_node_or_null("WindField") as WindField
+	if wind != null:
+		others[wind] = ["storm"]
+	_fade = LightFade.new(sun, env, paints, others)
+	# The scene often opens a talk, which stops the game: the light must arrive all the same.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _go_on_fading(delta: float) -> void:
+	var goes_on := _fade.show(delta)
+	var glint := _glint
+	if goes_on and _fade.has_cloud():
+		# The moon of its own is told by a whole 1 (see apply).
+		var shown := fmod(glint.w, 1.0) * LightFade.cloud(smoothstep(0.0, 1.0, _fade.share))
+		glint.w = floorf(glint.w) + shown if shown > 0.0 else 0.0
+	RenderingServer.global_shader_parameter_set(&"sun_glint", glint)
+	_share_sky()
+	if not goes_on:
+		_fade = null
+		process_mode = Node.PROCESS_MODE_INHERIT
+		_refresh_probes()
 
 
 ## Moves the clock to the hour of a preset. A preset without an hour is weather: the clock
@@ -156,9 +224,8 @@ func apply() -> void:
 	glint = minf(glint, 0.99) * (1.0 - wet)
 	if moon_size > 1.0 and glint > 0.0:
 		glint += 1.0  # tells the water that this is a moon of its own
-	RenderingServer.global_shader_parameter_set(
-		&"sun_glint", Vector4(to_light.x, to_light.y, to_light.z, glint)
-	)
+	_glint = Vector4(to_light.x, to_light.y, to_light.z, glint)
+	RenderingServer.global_shader_parameter_set(&"sun_glint", _glint)
 	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
 	env.ambient_light_source = (
