@@ -22,23 +22,29 @@ func test_the_texel_of_the_last_cascade_is_a_multiple_of_the_others() -> void:
 		assert_float(radii[i] / radii[3]).is_equal_approx(SteadySun.REACH[i], 0.0001)
 
 
-func test_the_grid_moves_by_whole_texels_over_the_player() -> void:
+func test_the_near_grid_moves_by_whole_texels_over_the_player() -> void:
 	var texel := SteadySun.texel_width(NEAR, REACH, SPREAD, 4096)
-	var spot := Vector3(-300.0, 10.0, 250.0)
-	var sun := Basis.looking_at(-_toward(0), Vector3.UP)
-	var worst_slip := 0.0
-	var worst_aim := 0.0
-	for frame in range(1, 600):
-		var next := SteadySun.turned(sun, _toward(frame), spot, texel)
-		for axis in 2:
-			var moved := (next[axis].dot(spot) - sun[axis].dot(spot)) / texel
-			worst_slip = maxf(worst_slip, absf(moved - roundf(moved)))
-		worst_aim = maxf(worst_aim, next.z.angle_to(_toward(frame)))
-		sun = next
+	for spot: Vector3 in [Vector3(-300.0, 10.0, 250.0), Vector3(-12.0, 8.0, 47.0)]:
+		var sun := Basis.looking_at(-_toward(0), Vector3.UP)
+		var worst_slip := 0.0
+		var worst_turn := 0.0
+		var worst_aim := 0.0
+		for frame in range(1, 600):
+			var next := SteadySun.turned(sun, _toward(frame), spot, texel)
+			for axis in 2:
+				var moved := (
+					(next[axis].dot(spot) - sun[axis].dot(spot)) / (texel * SteadySun.REACH[0])
+				)
+				worst_slip = maxf(worst_slip, absf(moved - roundf(moved)))
+			worst_turn = maxf(worst_turn, next.z.angle_to(sun.z))
+			worst_aim = maxf(worst_aim, next.z.angle_to(_toward(frame)))
+			sun = next
 
-	assert_float(worst_slip).is_less(0.01)
-	assert_float(worst_aim).is_less(0.003)
-	assert_float(sun.determinant()).is_equal_approx(1.0, 0.0001)
+		assert_float(worst_slip).is_less(0.1)
+		# A roof ten metres up moves its shadow by less than a centimetre and a half.
+		assert_float(worst_turn).is_less(0.0015)
+		assert_float(worst_aim).is_less(0.0015)
+		assert_float(sun.determinant()).is_equal_approx(1.0, 0.0001)
 
 
 func test_near_the_origin_the_sun_points_exactly_where_it_is_asked() -> void:

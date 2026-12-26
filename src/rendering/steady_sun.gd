@@ -14,15 +14,21 @@ extends RefCounted
 ## whole multiple of all the others: one step moves the four grids by whole texels.
 const REACH: Array[float] = [0.1, 0.2, 0.5, 1.0]
 ## How far the light may point from the direction asked for before the grid steps (radians).
-const SLACK := 0.0004
-## Farthest texel, in either axis, that a step looks at.
+const SLACK := 0.0002
+## Farthest place, in steps along either axis, that is looked at.
 const WINDOW := 6
 ## Turns wider than this are a jump of the clock (rest, story scene): the grid starts afresh.
 const JUMP := 0.02
-## One texel of the grid must turn the light by less than this (radians) for the steps to be too
-## fine to see. Near the origin it does not, and there a sun that turns freely slides the grid
-## little by itself.
-const FINE := 0.004
+## A step should turn the light by less than this (radians), or the long shadow of something tall is
+## seen to hop.
+const FINE := 0.0004
+## Lengths of a step, in texels of the last cascade. The nearer the origin, the more a whole texel
+## turns the light: there a step is a part of one. The grids of the near cascades still move by
+## whole texels, and those far away by too little to see under their blur.
+const STEPS: Array[float] = [1.0, 0.2, 0.1]
+## Beside the origin even the shortest step turns the light by more than this (radians): there the
+## sun turns freely, because it slides the grid little by itself.
+const COARSE := 0.002
 ## A roll slides the grid away from the player: how much it weighs against a wrong direction.
 const ROLL_WEIGHT := 0.5
 
@@ -39,7 +45,8 @@ static func turned(before: Basis, to_light: Vector3, spot: Vector3, texel: float
 		return Basis.looking_at(-aim, Vector3.UP)
 	var far := spot.length()
 	var here := Vector2(before.x.dot(spot), before.y.dot(spot))
-	if minf(here.length(), absf(before.z.dot(spot))) < texel / FINE:
+	var step := _step(texel, minf(here.length(), absf(before.z.dot(spot))))
+	if step <= 0.0:
 		return _rolled_least(before, aim)
 	var axis := spot / far
 	var wanted := axis.angle_to(aim)
@@ -48,7 +55,7 @@ static func turned(before: Basis, to_light: Vector3, spot: Vector3, texel: float
 	var best_cost := INF
 	for i in range(-WINDOW, WINDOW + 1):
 		for j in range(-WINDOW, WINDOW + 1):
-			var place := here + Vector2(i, j) * texel
+			var place := here + Vector2(i, j) * step
 			var flat := place.length()
 			if flat >= far:
 				continue
@@ -61,6 +68,16 @@ static func turned(before: Basis, to_light: Vector3, spot: Vector3, texel: float
 				best_cost = cost
 				best = place
 	return _placed(best, axis, far, aim, depth_sign)
+
+
+## Length of a step (m) for a player whose lever on the light is `lever` metres: the longest that is
+## too fine to see, else the shortest; 0 when even that is too coarse.
+static func _step(texel: float, lever: float) -> float:
+	for share in STEPS:
+		if texel * share <= lever * FINE:
+			return texel * share
+	var shortest: float = texel * STEPS[-1]
+	return shortest if shortest <= lever * COARSE else 0.0
 
 
 ## The light turned about the line to the player until it is nearest to `aim`, with the player
