@@ -241,3 +241,15 @@ func test_the_two_round_houses_open_on_two_different_rooms() -> void:
 	)
 	assert_str(east[0]["room"]).is_equal("cd_ring_east")
 	assert_str(west[0]["room"]).is_equal("cd_ring_west")
+
+
+func test_the_two_loggers_houses_open_on_two_different_rooms() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(CedarDeepWorld.ROOMS_PATH)
+	)
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	var kind := "forest_loggers_house"
+	var by_cedar := HouseRooms.ways_of(table, kind + "_0", Vector2(-40.0, 395.5), door)
+	var on_edge := HouseRooms.ways_of(table, kind + "_1", Vector2(-26.6, 365.4), door)
+	assert_str(by_cedar[0]["room"]).is_equal("cd_infirmary")
+	assert_str(on_edge[0]["room"]).is_equal("cd_hearth_school")
