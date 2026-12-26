@@ -19,6 +19,8 @@ uniform float strength : hint_range(0.0, 1.0) = 0.7;
 uniform float shown : hint_range(0.0, 1.0) = 1.0;
 // How strongly a light behind them shines through.
 uniform float through = 1.5;
+// Light it keeps in the shade, where only a glint of the sky reaches it.
+uniform float shine : hint_range(0.0, 1.0) = 0.0;
 // Metres each one wanders around its line.
 uniform float wander = 0.25;
 // Radius and height of a swarm (m); zero makes free motes.
@@ -104,7 +106,7 @@ void fragment() {
 	}
 	ALBEDO = tint;
 	ALPHA = clamp(body * strength * solid * min(glint, 1.0), 0.0, 1.0);
-	EMISSION = tint * max(glint - 1.0, 0.0) * 0.35;
+	EMISSION = tint * (max(glint - 1.0, 0.0) * 0.35 + shine);
 	ROUGHNESS = 1.0;
 }
 
