@@ -96,3 +96,12 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-eight-vales-202
 - `extra_valle.py`: sei luoghi di lavoro lungo la strada e il rio (casa da tè, giardino della luna, tintoria e altri).
 - `extra_erem.py`: l'eremo del campanaro sul ciglio, dove prima c'era solo il pendio; si raggiunge dal sentiero della cresta.
 - Il mulino del borgo riceve l'acqua da un canale e la restituisce al rio.
+
+## 7. Il borgo aperto sul vuoto (26/12/2026)
+
+Immagini: `production/qa/evidence/environments/eight-vales-tavola-2026-12-26.jpg` (stessa inquadratura della tavola 06).
+
+- **Vuoto a destra:** il ciglio a nord-est è abbassato e senza abeti. È la direzione in cui lo sguardo esce dal borgo.
+- **Una sola salita:** scala larga in diagonale dal lastricato alla casa da tè, con parapetti di pietra. Le case si affacciano sulla scala, di tre quarti.
+- **Gerarchia:** la casa da tè (scala 1,42) è la sagoma più alta; padiglione e ponte coperto la seguono, le botteghe stanno sotto.
+- **Porte:** ponte coperto, casa da tè, forno e casa col balcone sono stati liberati da parapetti, panche e vuoti sulla soglia. Dopo ogni spostamento si lancia `doors_check.gd -- eight_vales`.
