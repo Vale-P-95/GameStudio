@@ -61,8 +61,12 @@ const BROOK_SOUND_STEP := 3
 const ROCK_TILES := {"gorge": 4, "edge": 6, "crag": 5}
 ## The walls wear the slate of the plate, the same that shows on the steep ground around them.
 const ROCK_LOOK := {
-	"rock_metres": 3.6,
-	"rock_tint": Vector3(0.62, 0.64, 0.72),
+	"rock": "vales_cliff",
+	"rock_metres": 7.0,
+	"rock_depth": 0.32,
+	"rock_hue": 0.4,
+	"crease_light": 0.74,
+	"rock_tint": Vector3(1.00, 1.05, 1.36),
 	"moss_gain": 0.06,
 	"moss_metres": 5.0,
 	"moss_light": Color("#84B162"),
@@ -312,10 +316,8 @@ func _build_level_content() -> void:
 	walls.use(ASSET_DIR + "vale_rock_walls/", ROCK_TILES, DATA_DIR + "eight_vales_boulders.json")
 	add_child(walls)
 	var look := ROCK_LOOK.duplicate()
-	look["rock_albedo"] = load(GroundPlates.path(ground_plate, "slate", "albedo"))
 	# The moss is the turf itself, so that no seam shows where rock and ground meet.
 	look["moss_albedo"] = load(GroundPlates.path(ground_plate, "terrace", "albedo"))
-	look["rock_normal"] = load(GroundPlates.path(ground_plate, "slate", "normal"))
 	walls.build(ground.patches(), look)
 	# Steep ground hides behind the sculpted walls, which cast its shadow already.
 	terrain.cast_shadows = RenderingServer.SHADOW_CASTING_SETTING_OFF

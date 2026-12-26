@@ -7,6 +7,10 @@ extends Node3D
 const DIR := "res://assets/art/3d/environments/cedar_deep/cedar_rock_walls/"
 const SHADER := preload("res://assets/art/shaders/gorge_rock.gdshader")
 const MATERIALS := "res://assets/art/environments/materials/gorge/"
+## Rocks of the 3D library (assets/art/environments/library3d/): height and depth of their own.
+const LIBRARY := "res://assets/art/environments/library3d/%s"
+## A boulder is smaller than one drawing of the wall: it wears a finer and shallower one.
+const BOULDER_LOOK := {"rock_metres": 3.0, "rock_depth": 0.14}
 const BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_boulders.json"
 ## A stone smaller than this does not stop the player (radius, m).
 const STEP_OVER := 0.5
@@ -20,11 +24,16 @@ const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2}
 const SHADOW_DETAIL := 0.12
 const VISIBLE_TO := 420.0
 ## The crag of the village (plate 02): warm grey blocks, cracked across too, under golden moss.
-## The same shader and textures as the gorge, with the drawing squashed out of its upright slabs.
+## The same shader as the gorge, with a rock of its own that breaks in squat ledges.
 const YARD := "yard"
 const YARD_LOOK := {
-	"rock_shape": Vector3(0.42, 1.05, 0.42),
-	"rock_tint": Vector3(1.30, 1.58, 1.50),
+	"rock": "shore_cliff",
+	"rock_metres": 3.5,
+	"rock_depth": 0.24,
+	"rock_hue": 0.35,
+	"crease_light": 0.50,
+	"relief": 1.7,
+	"rock_tint": Vector3(0.70, 0.69, 0.72),
 	"shadow_tint": Color(0.66, 0.62, 0.62),
 	"fold_shape": Vector2(0.45, 5.0),
 	"ink_color": Color(0.17, 0.13, 0.11),
@@ -47,27 +56,43 @@ func use(dir: String, tiles: Dictionary, boulders: String) -> void:
 
 
 ## Adds the walls. `patches` are the colours of the land (see GroundPatches), `look` replaces
-## uniforms of the rock shader.
+## uniforms of the rock shader; its "rock" names the rock of the library that the land wears.
 func build(patches: Dictionary, look := {}) -> void:
 	var rock := ShaderMaterial.new()
 	rock.shader = SHADER
-	rock.set_shader_parameter("rock_albedo", load(MATERIALS + "gorge_rock_albedo_height.webp"))
-	rock.set_shader_parameter("rock_normal", load(MATERIALS + "gorge_rock_normal_rough.webp"))
+	if not look.has("rock"):
+		_paint(rock, MATERIALS + "gorge_rock")
 	rock.set_shader_parameter("moss_albedo", load(MATERIALS + "cedar_moss_albedo_height.webp"))
-	for key: String in look:
-		rock.set_shader_parameter(key, look[key])
+	_dress(rock, look)
 	GroundPatches.apply(rock, patches)
 	var crag := rock
 	if YARD in _tiles:
 		crag = rock.duplicate() as ShaderMaterial
-		for key: String in YARD_LOOK:
-			crag.set_shader_parameter(key, YARD_LOOK[key])
+		_dress(crag, YARD_LOOK)
 	for place: String in _tiles:
 		for tile in int(_tiles[place]):
 			var path := _dir + "walls_%s_%d.glb" % [place, tile]
 			if ResourceLoader.exists(path):
 				_add_tile(path, crag if place == YARD else rock)
+	if look.has("rock"):
+		rock = rock.duplicate() as ShaderMaterial
+		_dress(rock, BOULDER_LOOK)
 	_add_boulders(rock)
+
+
+## Colour with height and normal with roughness of a rock, from the start of their file names.
+func _paint(rock: ShaderMaterial, drawing: String) -> void:
+	rock.set_shader_parameter("rock_albedo", load(drawing + "_albedo_height.webp"))
+	rock.set_shader_parameter("rock_normal", load(drawing + "_normal_rough.webp"))
+
+
+## Lays the uniforms of a look on the rock; "rock" is a rock of the library.
+func _dress(rock: ShaderMaterial, look: Dictionary) -> void:
+	for key: String in look:
+		if key == "rock":
+			_paint(rock, LIBRARY % look[key])
+		else:
+			rock.set_shader_parameter(key, look[key])
 
 
 func _add_tile(path: String, rock: ShaderMaterial) -> void:

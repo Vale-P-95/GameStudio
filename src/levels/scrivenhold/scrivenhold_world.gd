@@ -68,7 +68,7 @@ const WETNESS := 0.85
 const SETTS := "hold_cobbles_400"
 const SETTS_SHADER := preload("res://assets/art/shaders/library3d.gdshader")
 const SETTS_TOP := 0.06
-const SETTS_DEPTH := 0.03
+const SETTS_DEPTH := 0.06
 const SETTS_TINT := Color(0.90, 0.92, 0.84)
 ## Setts of the avenue after the rain, by night; the sun dries them.
 const SETTS_WET := 0.6

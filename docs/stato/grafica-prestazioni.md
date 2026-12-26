@@ -3,8 +3,9 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
-- Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 89 materiali.
+- Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 99 materiali.
 - Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
 - In corso: aria con volume (732), rilievo vero, texture caricate quando servono.
 - Case, rocce, oggetti e persone cambiano modello in dissolvenza, e nessun gruppo cambia più a pochi passi da Wren ([scheda](../TECNICHE.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano), PR 794). Misurato sul PC: nessun costo apprezzabile.
@@ -22,7 +23,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 251, 523, 732, 759.
 
 ## Problemi aperti
-- Il castello delle Pianure e le case più pesanti di Narrows cambiano ancora modello fra 16 e 19 m, ma ora con le stesse pietre al loro posto ([scheda](../TECNICHE.md#modello-leggero-ricavato-da-quello-ricco)). Le altre case del kit hanno ancora il modello leggero costruito a parte: si possono rifare con lo stesso strumento.
+- Edera, muschio ed erbe che comparivano avvicinandosi a muri e case (E-200): i modelli lontani di tutti i pezzi delle sette terre si ricavano ora da quello vicino ([scheda](../TECNICHE.md#modello-leggero-ricavato-da-quello-ricco)) e un controllo li confronta su ogni PR. Restano da rifare le chiome degli alberi grandi e i ciuffi d'erba, grano e cespugli dei campi, che si notano ancora un poco.
 - Molte tecniche non sono mai state misurate in millisecondi sul PC.
 - PR 523 (mipmap) e 251 (skill) aperte da giorni.
 - Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
