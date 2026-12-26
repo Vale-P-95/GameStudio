@@ -298,6 +298,7 @@
   ],
   "coast_signal_post": [
    {
+    "cloth": true,
     "way": "swing",
     "low": [-0.87, 2.48, -0.2],
     "high": [-0.46, 3.38, 0.23],
@@ -424,6 +425,7 @@
   ],
   "coast_alley_laundry": [
    {
+    "cloth": true,
     "way": "hang",
     "low": [-1.86, 2.0, -0.22],
     "high": [-0.87, 3.2, 0.24],
