@@ -143,7 +143,29 @@ Sound: intimate close recording in a warm wooden hall, short natural reverb, aud
 
 ## Secondo giro, pronto e non ancora generato
 
-Stillmere versione B e Scrivenhold; Narrows più lunga solo se richiesta. Il mese ElevenLabs è quasi finito (16:40 minuti su 17). Preventivo Higgsfield: `elevenlabs_video_to_music`, `music_v2_5`, 9 + 9,15 + 9,15 crediti, stessi filmati da 60 s. **Valerio ha scelto di aspettare il 22 gennaio 2027**, quando riparte il mese ElevenLabs: si generano allora con `eleven_video_to_music_v1`, una volta sola ciascuno. Filmati in `/mnt/project-files/audio/colonne-sonore/filmati/`.
+Floe, Stillmere versione B e Scrivenhold; Narrows più lunga solo se richiesta. Il mese ElevenLabs è quasi finito (16:40 minuti su 17). Preventivo Higgsfield: `elevenlabs_video_to_music`, `music_v2_5`, 9 + 9,15 + 9,15 crediti, stessi filmati da 60 s. **Valerio ha scelto di aspettare il 22 gennaio 2027**, quando riparte il mese ElevenLabs: si generano allora con `eleven_video_to_music_v1`, una volta sola ciascuno. Filmati in `/mnt/project-files/audio/colonne-sonore/filmati/`.
+
+### Floe, nuova
+
+Valerio, 26/12: «i temi musicali di Cedar Deep e The Floe sono quasi identici». I due avevano la stessa firma di cinque note, un arco grave come solista e un passo quasi uguale (60 e 50). Qui cambiano solista, registro, misura, melodia e colore; Cedar Deep resta com'è.
+
+```text
+Instrumental chamber-folk theme for an exploration video game, one continuous piece played by a small acoustic ensemble from the first second to the last.
+
+Key and pulse: E Dorian with a bright raised C sharp, slow swaying 5/4, 56 BPM, like floating ice that lifts and settles.
+
+Ensemble: glass harmonica as the lead, pure, high and luminous, like light through ice; solo bass clarinet as the second lead, very low, round and breathy; bowed vibraphone bars glinting around the glass; cello playing only high whistling natural harmonics and double bass playing soft single plucked notes. The two leads carry every melody, and the strings stay in the background.
+
+Identity of the piece: two voices of one being, one very high and one very low, with a wide open space between them. The glass speaks above, the bass clarinet answers far below, and they never meet until the end.
+
+Melody: wide and airy, made of large leaps. The glass harmonica leaps from E up to B and on to the high F sharp, hangs there, then drifts down slowly through C sharp to G. The bass clarinet answers with its own different melody, a long line sinking from B through G and D to its lowest E. Each return of the melodies goes to a new height and a new chord.
+
+Development: glass, bowed vibraphone and plucked bass begin together at once, bright and weightless. The bass clarinet enters and the harmony moves to A major, luminous and strange. In the middle the colour turns to C major and G major, the glass lines overlap like echoes across the ice while the bass clarinet sings its longest and most human phrase. In the last third the low voice climbs and the high voice descends until they meet for the first time on the same note in the middle register, held together warmly, then part again and settle on a bare open E and B at the end of the film.
+
+Mood: vast pale ice, cold morning light, great loneliness with a living heart inside it. Wonder and longing, transparent and weightless.
+
+Sound: close recording in a warm wooden hall, longer natural reverb than usual, crystalline highs, clean quiet background, soft dynamics, clear space in the middle range for footsteps and voices. Purely acoustic and instrumental, hand-played, old European folk colour.
+```
 
 ### Stillmere, versione B
 
@@ -154,9 +176,9 @@ Key and pulse: D minor with a Dorian colour, slow 3/4, 66 BPM, floating and unhu
 
 Ensemble: plucked medieval harp with warm gut strings as the lead; low breathy reed flute as the second voice; solo cello and double bass as the warm foundation, always sounding softly underneath on long bowed notes.
 
-Signature melody: five notes rising two steps and returning, D - E - F - E - D. The harp plays it with each note left ringing over the next, then lets a few high notes fall one by one behind it, like drops from an oar. These falling notes are the identity of the piece and return after every phrase.
+Signature melody: five notes rising two steps and returning, D - E - F - E - D. The harp plays it once at the opening and once at the very end, each note left ringing over the next. Between them the harp unrolls a wider melody of its own, and high notes fall one by one behind it, like drops from an oar. These falling notes are the identity of the piece.
 
-Development, in four clearly different scenes that flow into one another: first, harp and low double bass together, close and intimate. Second, the reed flute takes the melody and carries it lower and darker while the cello moves in slow steps, G minor and B flat major. Third, the warmest passage, turning to F major: the cello sings the whole melody in its rich middle register, the harp ripples in flowing broken chords and the flute answers above, like lit windows seen across the water. Fourth, back to D minor, harp and flute sharing the melody over the bass, settling on the same low D harp note that opened the piece, exactly at the end of the film.
+Development, in four clearly different scenes that flow into one another: first, harp and low double bass together, close and intimate. Second, the reed flute plays a new melody of long sighing descents, lower and darker while the cello moves in slow steps, G minor and B flat major. Third, the warmest passage, turning to F major: the cello sings a new broad melody in its rich middle register, the harp ripples in flowing broken chords and the flute answers above, like lit windows seen across the water. Fourth, back to D minor, harp and flute weaving their two melodies together over the bass, settling on the same low D harp note that opened the piece, exactly at the end of the film.
 
 Mood: a shallow misty lake, reeds, stilt houses of ferrymen, one warm lantern in a pale landscape. Calm, curious, slightly melancholic, tender, never sad for its own sake.
 

@@ -10,7 +10,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Suoni, lotto 4 del 26/12: 14 gesti di lavoro degli abitanti hanno il loro suono (martello, sega, pialla, pala, cote, tagliere, mestolo, panno, corda, manovella, bucato, rastrello). Ogni colpo del gesto suona al suo momento (`WorkSounds.STROKES`), non più uno solo per giro: vale anche per zappa e scopa. Se cambia un'animazione di lavoro, vanno aggiornate le sue fasi.
 - Suoni, lotto 5 del 26/12: il passo sulla sabbia passa da 2 a 6 varianti, tutte vicine a quelle di prima; hanno un suono anche corda ritorta, mangime, lenza, impasto, intaglio e fuso; più varianti per telaio e incudine, la scopa suona un colpo per volta. Manca `Gut_Fish` (pulire il pesce): le tre prove non piacevano.
 - Interni: 115 stanze visitabili. Con la PR 756, 30 arredate da capo (5 nuove: mulino di pietra, granaio tondo, cartai) e 14 allargate.
-- Musica: temi di Stillmere, Cedar Deep, Eight Vales, Hollow Plains, Narrows (35 s) e Floe nel gioco. Mancano Scrivenhold (da rifare, ripetitiva) e Stillmere B per confronto: prompt e filmati pronti, si generano dal 22 gennaio 2027 (scelta di Valerio) ([identità](../../design/audio/identita-musicale.md)).
+- Musica: temi di Stillmere, Cedar Deep, Eight Vales, Hollow Plains, Narrows (35 s) e Floe nel gioco. Floe è provvisorio: troppo simile a Cedar Deep, si rifà. Mancano Scrivenhold (da rifare, ripetitiva) e Stillmere B per confronto: prompt e filmati pronti, si generano dal 22 gennaio 2027 (scelta di Valerio) ([identità](../../design/audio/identita-musicale.md)).
 
 ## Decisioni e perché
 - Inventario senza peso, abilità senza livelli (D-057).
