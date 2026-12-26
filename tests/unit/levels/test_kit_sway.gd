@@ -53,3 +53,17 @@ func test_the_box_of_a_piece_grows_by_the_travel_of_its_parts() -> void:
 		"way": "hang", "low": [0, 0, 0], "high": [1, 2, 0.1], "hinge": [0.5, 2, 0], "much": 0.2
 	}
 	assert_float(KitSway.reach_of([part])).is_equal_approx(0.4, 0.001)
+
+
+## Washing moves by its UV. A piece that only has a charm in its boxes must leave it alone, or the
+## cloth outside the boxes stands still (E-184).
+func test_washing_keeps_its_own_motion_unless_a_part_is_cloth() -> void:
+	for piece: String in ["mountain_flag_pole", "coast_alley_laundry"]:
+		var linen := ShaderMaterial.new()
+		linen.shader = load(KitSway.LINEN)
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, QuadMesh.new().get_mesh_arrays())
+		mesh.surface_set_material(0, linen)
+		KitSway.dress(mesh, piece)
+		var worn := mesh.surface_get_material(0) as ShaderMaterial
+		assert_bool(worn.shader == linen.shader).is_equal(piece == "mountain_flag_pole")

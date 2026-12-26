@@ -23,11 +23,12 @@ Ogni voce ha un campo `why`: il motivo per cui quella cosa sta in quel posto. Se
 
 ## Pezzi che ondeggiano: `sway/<terra>.json`
 
-`{"pieces": {"<pezzo>": [{"way", "low", "high", "hinge", "much", "heading"?}]}}`, al massimo 10 parti per pezzo.
+`{"pieces": {"<pezzo>": [{"way", "low", "high", "hinge", "much", "heading"?, "cloth"?}]}}`, al massimo 10 parti per pezzo.
 
 - `low`, `high`: scatola nei metri del pezzo che contiene **solo** la parte mobile (`python tools/pipelines/kit_parts.py <pezzo>` elenca le parti staccate del modello; allargare di 1-2 cm).
 - `hinge`: il punto o il bordo che resta fermo.
 - `heading`: direzione in gradi attorno all'asse Y (0 = +X, 90 = −Z). Senza, la parte segue il vento.
+- `cloth`: `true` su una parte quando la superficie dei panni (`M_HP_HouseCloth`) del pezzo va mossa con queste scatole. Senza, i panni tengono il loro movimento e le scatole muovono solo il resto. Le scatole devono allora coprire tutta la stoffa.
 
 | `way` | Per | `much` |
 |---|---|---|
