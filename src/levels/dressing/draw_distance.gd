@@ -20,14 +20,16 @@ const DONE := &"draw_distance_done"
 const LARGE := 12.0
 ## A mesh modelled further than this from its origin would slide away if it shrank into it (m).
 const OFF_FOOT := 2.0
+## Two levels of one thing in a container measure from the same point, within this (m).
+const SAME_PLACE := 0.25
 ## A node with more children than this is a container of the land, not one modelled piece.
 const PIECE_PARTS := 16
 
 ## Dithered copies of the plain materials, by material and distance.
 var _faded: Dictionary[String, BaseMaterial3D] = {}
-## Where the nodes of a container start to show, while the whole land is softened. A land holds
-## thousands of siblings: comparing each with all the others took minutes.
-var _starts: Dictionary[Node, PackedFloat32Array] = {}
+## Where the nodes of a container start to show, by place and distance, while the whole land is
+## softened. A land holds thousands of siblings: comparing each with all the others took minutes.
+var _starts: Dictionary[Node, Dictionary] = {}
 var _whole_land := false
 
 
@@ -90,7 +92,7 @@ func _radius(box: AABB) -> float:
 ## disappearance. The next level may be a sibling, or sit in a sibling scene of the same piece.
 func _is_level_switch(node: GeometryInstance3D, end: float) -> bool:
 	var holder := node.get_parent()
-	if _takes_over(_starts_of(holder), end):
+	if _takes_over(_starts_of(holder), node, end):
 		return true
 	var land := get_parent()
 	# A piece taken out of the land before its turn has no land to climb to.
@@ -102,27 +104,42 @@ func _is_level_switch(node: GeometryInstance3D, end: float) -> bool:
 	return false
 
 
-func _takes_over(starts: PackedFloat32Array, end: float) -> bool:
-	for start in starts:
-		if is_equal_approx(start, end):
+## A container holds many things: only what stands in the same place is the next level of this one.
+## By the distance alone, chairs and sacks that ended where some wall changed level were never
+## softened, and a whole cell of them jumped into view.
+func _takes_over(starts: Dictionary, node: GeometryInstance3D, end: float) -> bool:
+	var at := _centre(node) / SAME_PLACE
+	for corner in 8:
+		var aside := Vector3(corner & 1, corner >> 1 & 1, corner >> 2 & 1) - Vector3.ONE * 0.5
+		if starts.has(_start_key(at + aside, end)):
 			return true
 	return false
+
+
+static func _start_key(cell: Vector3, distance: float) -> Vector4i:
+	var whole := Vector3i(cell.floor())
+	return Vector4i(whole.x, whole.y, whole.z, roundi(distance * 10.0))
+
+
+static func _centre(node: GeometryInstance3D) -> Vector3:
+	var box := node.custom_aabb if node.custom_aabb.has_volume() else node.get_aabb()
+	return node.transform * box.get_center()
 
 
 func _starts_at(node: Node, end: float) -> bool:
 	return is_equal_approx((node as GeometryInstance3D).visibility_range_begin, end)
 
 
-## The different starting distances among the children of a container. A node cannot take over
+## Where and from what distance the children of a container start to show. A node cannot take over
 ## from itself: it would have to start where it ends.
-func _starts_of(holder: Node) -> PackedFloat32Array:
+func _starts_of(holder: Node) -> Dictionary:
 	if _whole_land and _starts.has(holder):
 		return _starts[holder]
-	var starts := PackedFloat32Array()
+	var starts := {}
 	for child in holder.get_children():
 		var other := child as GeometryInstance3D
-		if other != null and not starts.has(other.visibility_range_begin):
-			starts.append(other.visibility_range_begin)
+		if other != null and other.visibility_range_begin > 0.0:
+			starts[_start_key(_centre(other) / SAME_PLACE, other.visibility_range_begin)] = true
 	if _whole_land:
 		_starts[holder] = starts
 	return starts

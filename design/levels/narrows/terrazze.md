@@ -18,10 +18,10 @@
 
 | Luogo | Posizione (x, z) | Funzione |
 | --- | --- | --- |
-| Veleria | 91,6, -25 | Tettoia col banco del velaio: qui si cuciono e si riparano le vele |
+| Veleria | 91,6, -25 | Tettoia col banco del velaio: qui si cuciono e si riparano le vele. La stanza da visitare è nella bottega accanto (94,8, 4,6) |
 | Montacarichi | 75,4, -25,5 | Tira su i carichi ed è la scorciatoia per Wren |
 | Affumicatoio | 115, -18 | Si affuma il pesce: stanza di pietra, portico, rastrelliere e stuoie del sale |
-| Osservatorio delle maree | 145, -11 | Torre con cupola e cannocchiale sullo stretto |
+| Osservatorio delle maree | 145, -11 | Torre con cupola e cannocchiale sullo stretto; si visita, con ballatoio e casa del guardiano |
 | Planetario delle maree | 139,6, 1,8 | Anelli di ottone davanti all'osservatorio |
 | Orti di erbe | 138..148, -18,6 | Aiuole dell'osservatorio |
 

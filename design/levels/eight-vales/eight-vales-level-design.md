@@ -50,7 +50,7 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 
 - **Rocce.** Pareti, ciglio e rupe sono scolpiti in coordinate di livello (`rock_sculpt.py`, lo stesso di Cedar Deep) e lasciano liberi sentieri, scale e cascate.
 - **Acqua.** La pozza è un foglio a sé a quota 40: si nuota solo lì. Il torrente e il ruscello seguono il terreno; le due cascate (`Waterfall`) hanno schiuma, spruzzi e l'arcobaleno che si vede solo con il sole alto.
-- **Lontano.** `HighHorizon`: montagne dipinte dall'alto e mare di nuvole a quota 24, che seguono la luce dell'ora.
+- **Lontano.** Catene innevate cotte nel cielo (`tools/art/sky/ranges/eight_vales.py`, luce del sole del momento); `HighHorizon`: mare di nuvole a quota 24 e pinnacoli, che seguono la luce dell'ora.
 - **Distanze di dettaglio.** Bambù, aceri e pini cambiano modello a 16 e 46 m, il sottobosco a 12 e 30 m (`lod` e `cell` in `eight_vales_objects.json`).
 - **Suoni.** Vento di montagna ovunque, lo scroscio ai piedi delle due cascate, il ruscello lungo il borgo. Sono i suoni già presenti di Pianure e Cedar Deep: la valle non ha ancora un tema suo.
 

@@ -135,6 +135,40 @@
   "solid": false,
   "triangles": 900
  },
+ "ball_o74_galleggiante": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.065,
+   -0.0
+  ],
+  "kind": "ball",
+  "shape": "cylinder",
+  "size": [
+   0.141,
+   0.13,
+   0.141
+  ],
+  "solid": false,
+  "triangles": 1392
+ },
+ "ball_o80_palla": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.065,
+   -0.0
+  ],
+  "kind": "ball",
+  "shape": "cylinder",
+  "size": [
+   0.147,
+   0.145,
+   0.147
+  ],
+  "solid": false,
+  "triangles": 1548
+ },
  "basket_040": {
   "action": "move",
   "center": [
@@ -168,6 +202,23 @@
   ],
   "solid": true,
   "triangles": 3648
+ },
+ "basket_113": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.14,
+   -0.0
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.469,
+   0.286,
+   0.474
+  ],
+  "solid": true,
+  "triangles": 384
  },
  "basket_1b6": {
   "action": "move",
@@ -747,6 +798,40 @@
   "solid": true,
   "triangles": 3054
  },
+ "basket_o78_bacche": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.086,
+   -0.002
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.314,
+   0.178,
+   0.325
+  ],
+  "solid": true,
+  "triangles": 3744
+ },
+ "basket_o79_cesto": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.151,
+   -0.0
+  ],
+  "kind": "basket",
+  "shape": "cylinder",
+  "size": [
+   0.426,
+   0.309,
+   0.434
+  ],
+  "solid": true,
+  "triangles": 960
+ },
  "basket_small": {
   "action": "move",
   "center": [
@@ -1069,6 +1154,91 @@
   ],
   "solid": false,
   "triangles": 490
+ },
+ "book_o71_libro_maree": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.017,
+   0.001
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.197,
+   0.04,
+   0.144
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "book_o73_registro": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.016,
+   0.019
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.317,
+   0.037,
+   0.267
+  ],
+  "solid": false,
+  "triangles": 1636
+ },
+ "book_o77_ricettario": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.015,
+   0.001
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.302,
+   0.033,
+   0.203
+  ],
+  "solid": false,
+  "triangles": 154
+ },
+ "book_o80_modelli": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.015,
+   0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.177,
+   0.034,
+   0.125
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "book_o83_registro": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.058,
+   0.019
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.387,
+   0.122,
+   0.312
+  ],
+  "solid": false,
+  "triangles": 1752
  },
  "boots_0": {
   "action": "move",
@@ -1410,6 +1580,159 @@
   "solid": false,
   "triangles": 688
  },
+ "boots_o71_stivaletti": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.099,
+   0.029
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.201,
+   0.199,
+   0.2
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_o71_stivali": {
+  "action": "move",
+  "center": [
+   0.002,
+   0.149,
+   0.044
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.303,
+   0.302,
+   0.303
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_o73_stivali": {
+  "action": "move",
+  "center": [
+   0.003,
+   0.174,
+   0.043
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.274,
+   0.376,
+   0.244
+  ],
+  "solid": false,
+  "triangles": 4672
+ },
+ "boots_o74_stivaletti": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.119,
+   0.029
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.204,
+   0.254,
+   0.198
+  ],
+  "solid": false,
+  "triangles": 4672
+ },
+ "boots_o78_stivali": {
+  "action": "move",
+  "center": [
+   0.051,
+   0.15,
+   0.036
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.628,
+   0.301,
+   0.327
+  ],
+  "solid": false,
+  "triangles": 1376
+ },
+ "boots_o79_stivali": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.307,
+   0.301,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_o80_scalino": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.03,
+   -0.01
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.17,
+   0.061,
+   0.209
+  ],
+  "solid": false,
+  "triangles": 288
+ },
+ "boots_o82_stivali": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.15,
+   0.044
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.3,
+   0.303
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_o83_guardiano": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.302,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
  "bottle_0": {
   "action": "move",
   "center": [
@@ -1597,6 +1920,142 @@
   "solid": false,
   "triangles": 1408
  },
+ "bowl_o73_scodella": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.034,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.164,
+   0.06,
+   0.163
+  ],
+  "solid": false,
+  "triangles": 312
+ },
+ "bowl_o74_casseruola": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.05,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.306,
+   0.1,
+   0.208
+  ],
+  "solid": false,
+  "triangles": 772
+ },
+ "bowl_o77_agrumi": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.099,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.33,
+   0.199,
+   0.33
+  ],
+  "solid": false,
+  "triangles": 2466
+ },
+ "bowl_o78_ciotola_a": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.023,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.14,
+   0.047,
+   0.14
+  ],
+  "solid": false,
+  "triangles": 1408
+ },
+ "bowl_o78_ciotola_b": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.021,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.124,
+   0.042,
+   0.124
+  ],
+  "solid": false,
+  "triangles": 1408
+ },
+ "bowl_o78_scodella_fuoco": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.027,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.16,
+   0.054,
+   0.16
+  ],
+  "solid": false,
+  "triangles": 1408
+ },
+ "bowl_o84_blu": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.015,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.092,
+   0.03,
+   0.092
+  ],
+  "solid": false,
+  "triangles": 148
+ },
+ "bowl_o84_rosso": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.015,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.092,
+   0.03,
+   0.092
+  ],
+  "solid": false,
+  "triangles": 148
+ },
  "box_c59_forma": {
   "action": "move",
   "center": [
@@ -1613,6 +2072,74 @@
   ],
   "solid": true,
   "triangles": 435
+ },
+ "box_o72_occhielli": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.041,
+   -0.001
+  ],
+  "kind": "box",
+  "shape": "box",
+  "size": [
+   0.307,
+   0.085,
+   0.209
+  ],
+  "solid": true,
+  "triangles": 6824
+ },
+ "box_o76_scatola": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.084,
+   0.0
+  ],
+  "kind": "box",
+  "shape": "box",
+  "size": [
+   0.279,
+   0.168,
+   0.21
+  ],
+  "solid": true,
+  "triangles": 160
+ },
+ "box_o77_saponi_legati": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.062,
+   -0.0
+  ],
+  "kind": "box",
+  "shape": "box",
+  "size": [
+   0.115,
+   0.125,
+   0.077
+  ],
+  "solid": true,
+  "triangles": 716
+ },
+ "box_o80_formaggio": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.03,
+   -0.0
+  ],
+  "kind": "box",
+  "shape": "box",
+  "size": [
+   0.177,
+   0.061,
+   0.177
+  ],
+  "solid": true,
+  "triangles": 280
  },
  "broth_d42_zuppa": {
   "action": "take",
@@ -2060,6 +2587,40 @@
   "solid": true,
   "triangles": 278
  },
+ "bucket_o74_secchio": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.168,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.277,
+   0.337,
+   0.273
+  ],
+  "solid": true,
+  "triangles": 982
+ },
+ "bucket_o79_mastello": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.221,
+   -0.0
+  ],
+  "kind": "bucket",
+  "shape": "cylinder",
+  "size": [
+   0.337,
+   0.442,
+   0.333
+  ],
+  "solid": true,
+  "triangles": 2614
+ },
  "bucket_small0": {
   "action": "move",
   "center": [
@@ -2491,6 +3052,23 @@
   "solid": false,
   "triangles": 2132
  },
+ "chart_o80_lavagna": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.01,
+   -0.0
+  ],
+  "kind": "chart",
+  "shape": "box",
+  "size": [
+   0.367,
+   0.023,
+   0.285
+  ],
+  "solid": false,
+  "triangles": 584
+ },
  "chisel_0": {
   "action": "move",
   "center": [
@@ -2714,6 +3292,91 @@
   "solid": false,
   "triangles": 772
  },
+ "coil_o72_sagola": {
+  "action": "move",
+  "center": [
+   0.057,
+   0.033,
+   -0.0
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.301,
+   0.066,
+   0.185
+  ],
+  "solid": false,
+  "triangles": 1688
+ },
+ "coil_o79_rotolo": {
+  "action": "move",
+  "center": [
+   0.051,
+   0.028,
+   0.01
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.422,
+   0.052,
+   0.321
+  ],
+  "solid": false,
+  "triangles": 912
+ },
+ "coil_o80_treccia": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.044,
+   -0.0
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.232,
+   0.084,
+   0.232
+  ],
+  "solid": false,
+  "triangles": 1728
+ },
+ "coil_o82_fune": {
+  "action": "move",
+  "center": [
+   0.168,
+   0.062,
+   0.003
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.708,
+   0.123,
+   0.384
+  ],
+  "solid": false,
+  "triangles": 6732
+ },
+ "coil_o83_cima": {
+  "action": "move",
+  "center": [
+   -0.02,
+   0.056,
+   0.0
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.315,
+   0.114,
+   0.276
+  ],
+  "solid": false,
+  "triangles": 1796
+ },
  "coins_0": {
   "action": "take",
   "amount": 5,
@@ -2806,6 +3469,57 @@
   ],
   "solid": false,
   "triangles": 320
+ },
+ "cushion_o71_cuscinetto": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.055,
+   -0.0
+  ],
+  "kind": "cushion",
+  "shape": "box",
+  "size": [
+   0.3,
+   0.11,
+   0.3
+  ],
+  "solid": false,
+  "triangles": 832
+ },
+ "cushion_o76_cuscino": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.05,
+   -0.002
+  ],
+  "kind": "cushion",
+  "shape": "box",
+  "size": [
+   0.32,
+   0.103,
+   0.329
+  ],
+  "solid": false,
+  "triangles": 352
+ },
+ "cushion_o82_cuscino": {
+  "action": "move",
+  "center": [
+   -0.006,
+   0.042,
+   -0.001
+  ],
+  "kind": "cushion",
+  "shape": "box",
+  "size": [
+   0.358,
+   0.088,
+   0.311
+  ],
+  "solid": false,
+  "triangles": 360
  },
  "dried_c59_burro": {
   "action": "take",
@@ -3150,6 +3864,74 @@
   "solid": false,
   "triangles": 960
  },
+ "folded_o77_maglia": {
+  "action": "move",
+  "center": [
+   0.04,
+   0.045,
+   -0.001
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.362,
+   0.101,
+   0.198
+  ],
+  "solid": false,
+  "triangles": 2908
+ },
+ "folded_o78_pelle_piegata": {
+  "action": "move",
+  "center": [
+   -0.006,
+   0.057,
+   -0.001
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.366,
+   0.118,
+   0.292
+  ],
+  "solid": false,
+  "triangles": 756
+ },
+ "folded_o80_grembiule": {
+  "action": "move",
+  "center": [
+   -0.005,
+   0.029,
+   0.003
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.289,
+   0.057,
+   0.248
+  ],
+  "solid": false,
+  "triangles": 960
+ },
+ "folded_o84_coperta": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.058,
+   -0.001
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.357,
+   0.117,
+   0.265
+  ],
+  "solid": false,
+  "triangles": 720
+ },
  "grapes_2": {
   "action": "move",
   "center": [
@@ -3235,6 +4017,57 @@
   "solid": false,
   "triangles": 330
  },
+ "hat_o73_cerata": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.061,
+   -0.036
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.373,
+   0.161,
+   0.438
+  ],
+  "solid": false,
+  "triangles": 2140
+ },
+ "hat_o82_berretto": {
+  "action": "move",
+  "center": [
+   0.015,
+   0.067,
+   -0.0
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.279,
+   0.135,
+   0.256
+  ],
+  "solid": false,
+  "triangles": 584
+ },
+ "hat_o83_berretto": {
+  "action": "move",
+  "center": [
+   0.085,
+   0.079,
+   -0.0
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.394,
+   0.158,
+   0.222
+  ],
+  "solid": false,
+  "triangles": 836
+ },
  "herbs_0": {
   "action": "take",
   "amount": 1,
@@ -3310,6 +4143,25 @@
   ],
   "solid": false,
   "triangles": 1176
+ },
+ "herbs_o71_salvia": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.002,
+   0.012,
+   -0.007
+  ],
+  "item_id": "herbs",
+  "kind": "herbs",
+  "shape": "box",
+  "size": [
+   0.196,
+   0.033,
+   0.152
+  ],
+  "solid": false,
+  "triangles": 568
  },
  "honeypot_c59_miele": {
   "action": "take",
@@ -3587,6 +4439,176 @@
   "solid": false,
   "triangles": 476
  },
+ "instrument_o70_armilla": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.163,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.234,
+   0.327,
+   0.199
+  ],
+  "solid": false,
+  "triangles": 4076
+ },
+ "instrument_o70_compasso": {
+  "action": "examine",
+  "center": [
+   0.076,
+   0.011,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.188,
+   0.022,
+   0.076
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "instrument_o71_cannocchiale_dono": {
+  "action": "examine",
+  "center": [
+   0.008,
+   0.045,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.355,
+   0.083,
+   0.164
+  ],
+  "solid": false,
+  "triangles": 1256
+ },
+ "instrument_o71_compasso": {
+  "action": "examine",
+  "center": [
+   0.076,
+   0.011,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.188,
+   0.022,
+   0.076
+  ],
+  "solid": false,
+  "triangles": 176
+ },
+ "instrument_o71_vetro": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.012,
+   0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.166,
+   0.024,
+   0.165
+  ],
+  "solid": false,
+  "triangles": 1020
+ },
+ "instrument_o73_clessidra": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.095,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.11,
+   0.19,
+   0.11
+  ],
+  "solid": false,
+  "triangles": 1088
+ },
+ "instrument_o76_girandola": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.147,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.15,
+   0.295,
+   0.09
+  ],
+  "solid": false,
+  "triangles": 228
+ },
+ "instrument_o78_battente": {
+  "action": "examine",
+  "center": [
+   0.009,
+   0.032,
+   0.002
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.338,
+   0.067,
+   0.069
+  ],
+  "solid": false,
+  "triangles": 564
+ },
+ "instrument_o83_cannocchiale": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.03,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.3,
+   0.06,
+   0.06
+  ],
+  "solid": false,
+  "triangles": 600
+ },
+ "instrument_o84_flauto": {
+  "action": "examine",
+  "center": [
+   -0.015,
+   0.014,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.37,
+   0.03,
+   0.03
+  ],
+  "solid": false,
+  "triangles": 408
+ },
  "jar_0": {
   "action": "move",
   "center": [
@@ -3688,6 +4710,91 @@
   ],
   "solid": false,
   "triangles": 240
+ },
+ "jar_o76_colla": {
+  "action": "move",
+  "center": [
+   0.03,
+   0.121,
+   -0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.208,
+   0.242,
+   0.146
+  ],
+  "solid": false,
+  "triangles": 490
+ },
+ "jar_o76_pennelli": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.141,
+   0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.147,
+   0.287,
+   0.126
+  ],
+  "solid": false,
+  "triangles": 752
+ },
+ "jar_o77_marmellata": {
+  "action": "move",
+  "center": [
+   0.002,
+   0.108,
+   -0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.105,
+   0.217,
+   0.1
+  ],
+  "solid": false,
+  "triangles": 360
+ },
+ "jar_o80_conserva": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.096,
+   -0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.132,
+   0.192,
+   0.132
+  ],
+  "solid": false,
+  "triangles": 280
+ },
+ "jar_o84_pennelli": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.137,
+   0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.118,
+   0.274,
+   0.104
+  ],
+  "solid": false,
+  "triangles": 740
  },
  "jug_194": {
   "action": "move",
@@ -3877,6 +4984,23 @@
   "triangles": 3380
  },
  "jug_7cf": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.126,
+   -0.001
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.244,
+   0.255,
+   0.173
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
+ "jug_872": {
   "action": "move",
   "center": [
    0.019,
@@ -4097,6 +5221,23 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_e6e": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.126,
+   -0.001
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.244,
+   0.255,
+   0.173
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
  "jug_ed6": {
   "action": "move",
   "center": [
@@ -4198,6 +5339,40 @@
   ],
   "solid": false,
   "triangles": 3380
+ },
+ "jug_o73_oliatore": {
+  "action": "move",
+  "center": [
+   0.029,
+   0.08,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.243,
+   0.162,
+   0.113
+  ],
+  "solid": false,
+  "triangles": 956
+ },
+ "jug_o74_brocca": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.118,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.224,
+   0.241,
+   0.184
+  ],
+  "solid": false,
+  "triangles": 1392
  },
  "keepsake_a40_madre": {
   "action": "examine",
@@ -4930,6 +6105,40 @@
   "solid": false,
   "triangles": 1568
  },
+ "keepsake_o77_occhiali": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.024,
+   -0.048
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.107,
+   0.046,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 1004
+ },
+ "keepsake_o83_anatra": {
+  "action": "examine",
+  "center": [
+   0.012,
+   0.075,
+   0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.294,
+   0.15,
+   0.114
+  ],
+  "solid": false,
+  "triangles": 1448
+ },
  "key_0": {
   "action": "examine",
   "center": [
@@ -4964,6 +6173,23 @@
   "solid": false,
   "triangles": 1220
  },
+ "key_o83_chiave_chiusa": {
+  "action": "examine",
+  "center": [
+   0.107,
+   0.013,
+   0.0
+  ],
+  "kind": "key",
+  "shape": "box",
+  "size": [
+   0.24,
+   0.031,
+   0.15
+  ],
+  "solid": false,
+  "triangles": 124
+ },
  "knife_c50_pane": {
   "action": "move",
   "center": [
@@ -4982,6 +6208,142 @@
   "triangles": 100
  },
  "knife_c59_coltello": {
+  "action": "move",
+  "center": [
+   0.026,
+   0.008,
+   0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.192,
+   0.019,
+   0.024
+  ],
+  "solid": false,
+  "triangles": 100
+ },
+ "knife_o71_roncolino": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.012,
+   0.02
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.198,
+   0.022,
+   0.065
+  ],
+  "solid": false,
+  "triangles": 256
+ },
+ "knife_o72_forbici": {
+  "action": "move",
+  "center": [
+   0.01,
+   0.01,
+   0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.327,
+   0.023,
+   0.113
+  ],
+  "solid": false,
+  "triangles": 758
+ },
+ "knife_o74_coltello": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.01,
+   -0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.306,
+   0.022,
+   0.031
+  ],
+  "solid": false,
+  "triangles": 56
+ },
+ "knife_o77_coltello": {
+  "action": "move",
+  "center": [
+   0.026,
+   0.008,
+   0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.193,
+   0.019,
+   0.024
+  ],
+  "solid": false,
+  "triangles": 100
+ },
+ "knife_o78_ulu": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.016,
+   0.032
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.17,
+   0.031,
+   0.126
+  ],
+  "solid": false,
+  "triangles": 383
+ },
+ "knife_o79_coltello": {
+  "action": "move",
+  "center": [
+   0.01,
+   0.012,
+   -0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.22,
+   0.033,
+   0.033
+  ],
+  "solid": false,
+  "triangles": 168
+ },
+ "knife_o80_pane": {
+  "action": "move",
+  "center": [
+   0.026,
+   0.008,
+   0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.192,
+   0.019,
+   0.024
+  ],
+  "solid": false,
+  "triangles": 100
+ },
+ "knife_o82_coltello": {
   "action": "move",
   "center": [
    0.026,
@@ -5048,6 +6410,40 @@
   ],
   "solid": false,
   "triangles": 354
+ },
+ "lantern_o73_lanterna_mano": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.211,
+   -0.0
+  ],
+  "kind": "lantern",
+  "shape": "cylinder",
+  "size": [
+   0.179,
+   0.422,
+   0.176
+  ],
+  "solid": false,
+  "triangles": 2916
+ },
+ "lantern_o79_lume": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.187,
+   -0.0
+  ],
+  "kind": "lantern",
+  "shape": "cylinder",
+  "size": [
+   0.195,
+   0.373,
+   0.182
+  ],
+  "solid": false,
+  "triangles": 2782
  },
  "linen_a40_tela": {
   "action": "take",
@@ -5191,6 +6587,57 @@
   "solid": false,
   "triangles": 1200
  },
+ "loaf_o71_pane": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.048,
+   -0.001
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.209,
+   0.097,
+   0.117
+  ],
+  "solid": false,
+  "triangles": 1200
+ },
+ "loaf_o74_pane": {
+  "action": "move",
+  "center": [
+   -0.005,
+   0.062,
+   -0.002
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.268,
+   0.126,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 1008
+ },
+ "loaf_o82_pane": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.061,
+   -0.003
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.228,
+   0.125,
+   0.226
+  ],
+  "solid": false,
+  "triangles": 932
+ },
  "logs_0": {
   "action": "move",
   "center": [
@@ -5327,6 +6774,40 @@
   "solid": false,
   "triangles": 76
  },
+ "mallet_o72_mazzuolo": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.045,
+   0.111
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.11,
+   0.099,
+   0.321
+  ],
+  "solid": false,
+  "triangles": 1072
+ },
+ "mallet_o79_mazzuolo": {
+  "action": "move",
+  "center": [
+   -0.018,
+   0.04,
+   0.0
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.304,
+   0.085,
+   0.161
+  ],
+  "solid": false,
+  "triangles": 496
+ },
  "mortar_0": {
   "action": "move",
   "center": [
@@ -5343,6 +6824,40 @@
   ],
   "solid": false,
   "triangles": 716
+ },
+ "mortar_o71_mortaio": {
+  "action": "move",
+  "center": [
+   0.01,
+   0.115,
+   -0.0
+  ],
+  "kind": "mortar",
+  "shape": "cylinder",
+  "size": [
+   0.224,
+   0.231,
+   0.204
+  ],
+  "solid": false,
+  "triangles": 716
+ },
+ "mortar_o74_sapone": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.023,
+   -0.0
+  ],
+  "kind": "mortar",
+  "shape": "cylinder",
+  "size": [
+   0.122,
+   0.038,
+   0.124
+  ],
+  "solid": false,
+  "triangles": 944
  },
  "papers_c37_ream": {
   "action": "take",
@@ -5400,6 +6915,25 @@
   ],
   "solid": false,
   "triangles": 696
+ },
+ "papers_o76_carte": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.0,
+   0.045,
+   -0.0
+  ],
+  "item_id": "paper",
+  "kind": "papers",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.09,
+   0.098
+  ],
+  "solid": false,
+  "triangles": 144
  },
  "picture_a40_spighe": {
   "action": "examine",
@@ -5758,6 +7292,74 @@
   "solid": false,
   "triangles": 864
  },
+ "plate_o74_piatto_onda": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.014,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.236,
+   0.028,
+   0.235
+  ],
+  "solid": false,
+  "triangles": 1640
+ },
+ "plate_o74_piatto_pesce": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.014,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.236,
+   0.028,
+   0.235
+  ],
+  "solid": false,
+  "triangles": 1640
+ },
+ "plate_o76_piatto": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.027,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.055,
+   0.22
+  ],
+  "solid": false,
+  "triangles": 528
+ },
+ "plate_o80_in_caldo": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.05,
+   -0.0
+  ],
+  "kind": "plate",
+  "shape": "cylinder",
+  "size": [
+   0.224,
+   0.101,
+   0.222
+  ],
+  "solid": false,
+  "triangles": 1278
+ },
  "plate_stew_0bb": {
   "action": "move",
   "center": [
@@ -6095,6 +7697,23 @@
   "solid": true,
   "triangles": 480
  },
+ "sack_o72_saccovela": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.355,
+   -0.0
+  ],
+  "kind": "sack",
+  "shape": "cylinder",
+  "size": [
+   0.459,
+   0.752,
+   0.45
+  ],
+  "solid": true,
+  "triangles": 2148
+ },
  "scoop_a40_grano": {
   "action": "move",
   "center": [
@@ -6298,6 +7917,108 @@
   ],
   "solid": false,
   "triangles": 290
+ },
+ "scoop_o72_mestolo": {
+  "action": "move",
+  "center": [
+   0.204,
+   0.031,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.508,
+   0.062,
+   0.098
+  ],
+  "solid": false,
+  "triangles": 464
+ },
+ "scoop_o74_spazzola": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.024,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.17,
+   0.049,
+   0.056
+  ],
+  "solid": false,
+  "triangles": 732
+ },
+ "scoop_o78_mestolo": {
+  "action": "move",
+  "center": [
+   0.118,
+   0.042,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.346,
+   0.083,
+   0.11
+  ],
+  "solid": false,
+  "triangles": 380
+ },
+ "scoop_o82_sessola": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.054,
+   -0.037
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.172,
+   0.11,
+   0.466
+  ],
+  "solid": false,
+  "triangles": 904
+ },
+ "scoop_o82_sessola_giu": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.051,
+   -0.037
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.172,
+   0.105,
+   0.466
+  ],
+  "solid": false,
+  "triangles": 708
+ },
+ "scoop_o82_sessola_su": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.054,
+   -0.037
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.172,
+   0.11,
+   0.466
+  ],
+  "solid": false,
+  "triangles": 904
  },
  "sheets_0": {
   "action": "examine",
@@ -6517,6 +8238,158 @@
   "solid": false,
   "triangles": 740
  },
+ "spool_o72_filo0": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.132,
+   0.206,
+   0.132
+  ],
+  "solid": false,
+  "triangles": 740
+ },
+ "spool_o72_filo1": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.132,
+   0.206,
+   0.132
+  ],
+  "solid": false,
+  "triangles": 740
+ },
+ "spool_o72_filo2": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.132,
+   0.206,
+   0.132
+  ],
+  "solid": false,
+  "triangles": 740
+ },
+ "spool_o76_filo_corallo": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.082,
+   0.206,
+   0.082
+  ],
+  "solid": false,
+  "triangles": 740
+ },
+ "spool_o76_filo_turchese": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.082,
+   0.206,
+   0.082
+  ],
+  "solid": false,
+  "triangles": 740
+ },
+ "spool_o78_tendine": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.036,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.06,
+   0.072,
+   0.06
+  ],
+  "solid": false,
+  "triangles": 288
+ },
+ "spool_o80_filo_crema": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.082,
+   0.206,
+   0.082
+  ],
+  "solid": false,
+  "triangles": 740
+ },
+ "spool_o80_filo_rosso": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.103,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.082,
+   0.206,
+   0.082
+  ],
+  "solid": false,
+  "triangles": 740
+ },
  "spoon_c60_pennello": {
   "action": "move",
   "center": [
@@ -6533,6 +8406,23 @@
   ],
   "solid": false,
   "triangles": 244
+ },
+ "spoon_o74_mestolo": {
+  "action": "move",
+  "center": [
+   0.015,
+   0.014,
+   -0.0
+  ],
+  "kind": "spoon",
+  "shape": "box",
+  "size": [
+   0.31,
+   0.028,
+   0.08
+  ],
+  "solid": false,
+  "triangles": 136
  },
  "spoon_wood": {
   "action": "move",
@@ -6653,6 +8543,23 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_141": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.29,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.4,
+   0.587,
+   0.4
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_174": {
   "action": "move",
   "center": [
@@ -6704,6 +8611,40 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_274": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.286,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.391,
+   0.579,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_2d3": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.23,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.4,
+   0.468,
+   0.4
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_30a": {
   "action": "move",
   "center": [
@@ -6738,6 +8679,23 @@
   "solid": true,
   "triangles": 532
  },
+ "stool_32d": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.235,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.478,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_33b": {
   "action": "move",
   "center": [
@@ -6771,6 +8729,108 @@
   ],
   "solid": true,
   "triangles": 336
+ },
+ "stool_3ac": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.414,
+   0.55,
+   0.403
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_440": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_448": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_451": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.266,
+   0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.391,
+   0.54,
+   0.383
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_469": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.235,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.4,
+   0.478,
+   0.4
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_47e": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
  },
  "stool_4f2": {
   "action": "move",
@@ -6857,6 +8917,40 @@
   "solid": true,
   "triangles": 532
  },
+ "stool_63d": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.266,
+   0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.391,
+   0.54,
+   0.383
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_64c": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.414,
+   0.55,
+   0.403
+  ],
+  "solid": true,
+  "triangles": 532
+ },
  "stool_675": {
   "action": "move",
   "center": [
@@ -6873,6 +8967,23 @@
   ],
   "solid": true,
   "triangles": 336
+ },
+ "stool_6ad": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.414,
+   0.55,
+   0.403
+  ],
+  "solid": true,
+  "triangles": 532
  },
  "stool_6d3": {
   "action": "move",
@@ -6972,6 +9083,23 @@
    0.393,
    0.559,
    0.38
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_7ca": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.414,
+   0.55,
+   0.403
   ],
   "solid": true,
   "triangles": 532
@@ -7095,6 +9223,23 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_966": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.144,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.3,
+   0.3,
+   0.3
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_9cf": {
   "action": "move",
   "center": [
@@ -7162,6 +9307,23 @@
   ],
   "solid": true,
   "triangles": 336
+ },
+ "stool_b6d": {
+  "action": "move",
+  "center": [
+   -0.004,
+   0.295,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.43,
+   0.599,
+   0.424
+  ],
+  "solid": true,
+  "triangles": 532
  },
  "stool_bfb": {
   "action": "move",
@@ -7282,6 +9444,23 @@
   "solid": true,
   "triangles": 532
  },
+ "stool_d5f": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.22,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.36,
+   0.448,
+   0.36
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_d77": {
   "action": "move",
   "center": [
@@ -7299,6 +9478,40 @@
   "solid": true,
   "triangles": 532
  },
+ "stool_d82": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_d8a": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
  "stool_da2": {
   "action": "move",
   "center": [
@@ -7312,6 +9525,57 @@
    0.34,
    0.428,
    0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_db4": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_dc3": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.159,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.34,
+   0.33,
+   0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_dca": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.144,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.3,
+   0.3,
+   0.3
   ],
   "solid": true,
   "triangles": 336
@@ -7452,6 +9716,74 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_o71_sgabello_alto": {
+  "action": "move",
+  "center": [
+   -0.003,
+   0.285,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.413,
+   0.579,
+   0.402
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_o71_sgabello_erbe": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.22,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.36,
+   0.448,
+   0.36
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_o71_sgabello_grande": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.225,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.458,
+   0.38
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_o71_sgabello_piccolo": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.206,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.332,
+   0.422,
+   0.328
+  ],
+  "solid": true,
+  "triangles": 532
+ },
  "stub_10": {
   "action": "take",
   "amount": 1,
@@ -7508,6 +9840,25 @@
   ],
   "solid": false,
   "triangles": 540
+ },
+ "stub_o72_cera": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.0,
+   0.022,
+   0.0
+  ],
+  "item_id": "beeswax",
+  "kind": "stub",
+  "shape": "cylinder",
+  "size": [
+   0.109,
+   0.046,
+   0.108
+  ],
+  "solid": false,
+  "triangles": 372
  },
  "tankard_a40_tazza0": {
   "action": "move",
@@ -8121,6 +10472,329 @@
   "solid": false,
   "triangles": 2008
  },
+ "tankard_o70_tazza_grande": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o70_tazza_piccola": {
+  "action": "move",
+  "center": [
+   0.017,
+   0.044,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.111,
+   0.088,
+   0.077
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o71_tazza_notte": {
+  "action": "move",
+  "center": [
+   0.021,
+   0.054,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.137,
+   0.108,
+   0.096
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o72_tazza": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o73_tazza_attesa": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o73_tazza_guardia": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o74_tazza_blu": {
+  "action": "move",
+  "center": [
+   0.017,
+   0.044,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.119,
+   0.088,
+   0.086
+  ],
+  "solid": false,
+  "triangles": 652
+ },
+ "tankard_o74_tazza_crema": {
+  "action": "move",
+  "center": [
+   0.017,
+   0.044,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.119,
+   0.088,
+   0.086
+  ],
+  "solid": false,
+  "triangles": 652
+ },
+ "tankard_o74_tazzina": {
+  "action": "move",
+  "center": [
+   0.012,
+   0.032,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.086,
+   0.063,
+   0.062
+  ],
+  "solid": false,
+  "triangles": 652
+ },
+ "tankard_o76_tazza_corallo": {
+  "action": "move",
+  "center": [
+   0.018,
+   0.046,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.118,
+   0.093,
+   0.082
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o76_tazza_davanzale": {
+  "action": "move",
+  "center": [
+   0.02,
+   0.052,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.131,
+   0.103,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o77_tazza_blu": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.033,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.14,
+   0.066,
+   0.139
+  ],
+  "solid": false,
+  "triangles": 580
+ },
+ "tankard_o77_tazza_rosa": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.033,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.14,
+   0.066,
+   0.139
+  ],
+  "solid": false,
+  "triangles": 580
+ },
+ "tankard_o79_tazza": {
+  "action": "move",
+  "center": [
+   0.021,
+   0.054,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.137,
+   0.108,
+   0.096
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o82_tazza": {
+  "action": "move",
+  "center": [
+   0.02,
+   0.052,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.131,
+   0.103,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o83_tazza_blu": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o84_tazza_blu": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o84_tazza_ocra": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o84_tazza_rossa": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
  "tankard_pewter": {
   "action": "move",
   "center": [
@@ -8477,6 +11151,227 @@
   ],
   "solid": false,
   "triangles": 96
+ },
+ "tool_o72_caviglia": {
+  "action": "move",
+  "center": [
+   -0.011,
+   0.02,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.283,
+   0.041,
+   0.038
+  ],
+  "solid": false,
+  "triangles": 168
+ },
+ "tool_o72_guardamano": {
+  "action": "move",
+  "center": [
+   0.006,
+   0.022,
+   0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.124,
+   0.044,
+   0.087
+  ],
+  "solid": false,
+  "triangles": 960
+ },
+ "tool_o72_punteruolo": {
+  "action": "move",
+  "center": [
+   -0.007,
+   0.018,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.215,
+   0.036,
+   0.035
+  ],
+  "solid": false,
+  "triangles": 256
+ },
+ "tool_o73_cacciavite": {
+  "action": "move",
+  "center": [
+   0.001,
+   -0.0,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.202,
+   0.028,
+   0.028
+  ],
+  "solid": false,
+  "triangles": 168
+ },
+ "tool_o73_pinze": {
+  "action": "move",
+  "center": [
+   -0.025,
+   0.009,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.162,
+   0.021,
+   0.089
+  ],
+  "solid": false,
+  "triangles": 664
+ },
+ "tool_o76_forbici": {
+  "action": "move",
+  "center": [
+   0.024,
+   0.008,
+   0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.249,
+   0.016,
+   0.113
+  ],
+  "solid": false,
+  "triangles": 840
+ },
+ "tool_o77_annaffiatoio": {
+  "action": "move",
+  "center": [
+   0.057,
+   0.143,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.462,
+   0.286,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 962
+ },
+ "tool_o79_ascia": {
+  "action": "move",
+  "center": [
+   0.03,
+   0.038,
+   0.004
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.465,
+   0.097,
+   0.081
+  ],
+  "solid": false,
+  "triangles": 556
+ },
+ "tool_o79_raschietto": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.004,
+   0.05
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.17,
+   0.028,
+   0.11
+  ],
+  "solid": false,
+  "triangles": 80
+ },
+ "tool_o80_ferro": {
+  "action": "move",
+  "center": [
+   0.01,
+   0.056,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.17,
+   0.111,
+   0.09
+  ],
+  "solid": false,
+  "triangles": 416
+ },
+ "tool_o80_forbici": {
+  "action": "move",
+  "center": [
+   0.026,
+   0.007,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.209,
+   0.014,
+   0.109
+  ],
+  "solid": false,
+  "triangles": 1020
+ },
+ "tool_o82_martellina": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.022,
+   -0.11
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.23,
+   0.034,
+   0.32
+  ],
+  "solid": false,
+  "triangles": 56
+ },
+ "tool_o83_oliatore": {
+  "action": "move",
+  "center": [
+   0.012,
+   0.083,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.21,
+   0.168,
+   0.111
+  ],
+  "solid": false,
+  "triangles": 838
  },
  "toy_a40_carretto": {
   "action": "examine",
@@ -8988,6 +11883,244 @@
   "solid": false,
   "triangles": 616
  },
+ "toy_o70_barchetta": {
+  "action": "examine",
+  "center": [
+   0.005,
+   0.105,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.21,
+   0.21,
+   0.07
+  ],
+  "solid": false,
+  "triangles": 60
+ },
+ "toy_o72_barchetta": {
+  "action": "examine",
+  "center": [
+   0.01,
+   0.18,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.32,
+   0.36,
+   0.11
+  ],
+  "solid": false,
+  "triangles": 416
+ },
+ "toy_o73_barca_gialla": {
+  "action": "examine",
+  "center": [
+   0.005,
+   0.082,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.184,
+   0.165,
+   0.073
+  ],
+  "solid": false,
+  "triangles": 736
+ },
+ "toy_o74_barchetta": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.04,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.263,
+   0.069,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2314
+ },
+ "toy_o76_pesciolino": {
+  "action": "examine",
+  "center": [
+   -0.089,
+   0.008,
+   0.008
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.541,
+   0.027,
+   0.207
+  ],
+  "solid": false,
+  "triangles": 1548
+ },
+ "toy_o78_balenottera": {
+  "action": "examine",
+  "center": [
+   0.038,
+   0.048,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.337,
+   0.086,
+   0.174
+  ],
+  "solid": false,
+  "triangles": 1160
+ },
+ "toy_o78_ossicini": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.015,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.517,
+   0.036,
+   0.507
+  ],
+  "solid": false,
+  "triangles": 2308
+ },
+ "toy_o79_foca": {
+  "action": "examine",
+  "center": [
+   -0.008,
+   0.033,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.199,
+   0.063,
+   0.09
+  ],
+  "solid": false,
+  "triangles": 1040
+ },
+ "toy_o80_bambola": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.099,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.164,
+   0.213,
+   0.163
+  ],
+  "solid": false,
+  "triangles": 1120
+ },
+ "toy_o80_cavallino": {
+  "action": "examine",
+  "center": [
+   0.093,
+   0.115,
+   -0.006
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.418,
+   0.229,
+   0.102
+  ],
+  "solid": false,
+  "triangles": 1734
+ },
+ "toy_o80_cubi": {
+  "action": "examine",
+  "center": [
+   0.001,
+   0.107,
+   -0.037
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.171,
+   0.216,
+   0.17
+  ],
+  "solid": false,
+  "triangles": 188
+ },
+ "toy_o82_girandola": {
+  "action": "examine",
+  "center": [
+   0.105,
+   0.03,
+   0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.389,
+   0.047,
+   0.17
+  ],
+  "solid": false,
+  "triangles": 420
+ },
+ "toy_o83_contrassegno": {
+  "action": "examine",
+  "center": [
+   0.003,
+   0.036,
+   0.017
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.177,
+   0.02,
+   0.122
+  ],
+  "solid": false,
+  "triangles": 138
+ },
+ "toy_o84_uccello": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.05,
+   -0.002
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.22,
+   0.087,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 30
+ },
  "veg_0": {
   "action": "move",
   "center": [
@@ -9038,5 +12171,22 @@
   ],
   "solid": false,
   "triangles": 768
+ },
+ "veg_o74_limone": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.029,
+   -0.001
+  ],
+  "kind": "veg",
+  "shape": "box",
+  "size": [
+   0.102,
+   0.058,
+   0.061
+  ],
+  "solid": false,
+  "triangles": 480
  }
 }

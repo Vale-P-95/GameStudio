@@ -32,6 +32,15 @@ var goal := Vector3.ZERO
 var watched := Vector3.FORWARD
 var dancing := false
 var velocity := Vector3.ZERO
+## Share of its size it shows, 0..1: it comes and goes by growing and shrinking, never at once.
+var shown := 1.0:
+	set(value):
+		if shown == value:
+			return
+		shown = value
+		visible = shown > 0.0
+		if visible:
+			basis = basis.orthonormalized().scaled(Vector3.ONE * shown)
 
 var _clips: AnimationPlayer
 var _bowing := false
@@ -73,7 +82,8 @@ func fly(delta: float) -> void:
 	var own := level.rotated(_yaw)
 	var lean := (Vector2(-own.x, own.y) * LEAN).limit_length(LEAN_MAX)
 	_lean = _lean.lerp(lean, 1.0 - exp(-TURN_RATE * delta))
-	basis = Basis(Vector3.UP, _yaw) * Basis.from_euler(Vector3(_lean.y, 0.0, _lean.x))
+	var leaning := Basis.from_euler(Vector3(_lean.y, 0.0, _lean.x))
+	basis = (Basis(Vector3.UP, _yaw) * leaning).scaled(Vector3.ONE * maxf(shown, 0.001))
 	if not _bowing:
 		_show(clip_for(velocity.length(), _clips.current_animation, dancing))
 

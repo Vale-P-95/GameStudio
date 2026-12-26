@@ -37,11 +37,17 @@ const LAMP_COLOUR := Color(1.0, 0.72, 0.38)
 const SOUND := "res://audio/ambience/amb_little_market_%02d.ogg"
 const AWAKE_WITHIN := 40.0
 const SHOWN_WITHIN := 70.0
+const LAMP_ENERGY := 0.9
+## Seconds the lamps take to light or go out, and the fairies to come or leave.
+const LIGHTING := 1.5
 
 var fairies: Array[Fairy] = []
 
 var _lamps: Array[OmniLight3D] = []
 var _clock: DayNightCycle
+## 1 while the market is open, 0 by day, in between while it opens or closes; below 0 before the
+## first look at the clock.
+var _lit := -1.0
 
 
 ## Discs [x, z, radius] that the dressing keeps free, so the stalls are seen.
@@ -64,7 +70,7 @@ static func create(ground: Callable) -> LittleFolkMarket:
 	for at in LAMPS:
 		var lamp := OmniLight3D.new()
 		lamp.light_color = LAMP_COLOUR
-		lamp.light_energy = 0.9
+		lamp.light_energy = 0.0
 		lamp.omni_range = 3.5
 		lamp.position = here.call(at.x, at.y) + Vector3.UP * 0.9
 		lamp.distance_fade_enabled = true
@@ -112,7 +118,7 @@ func _add_keeper(i: int, here: Callable) -> void:
 	fairy.position = here.call(stall[1], stall[2]) - ahead * 0.22 + Vector3.UP * KEEPER_HEIGHT
 	fairy.goal = fairy.position
 	fairy.watched = fairy.position + ahead
-	fairy.visible = false
+	fairy.shown = 0.0
 	fairies.append(fairy)
 
 
@@ -125,11 +131,15 @@ func _process(delta: float) -> void:
 ## One step of the market, seen from `far` metres at `hour` on the clock.
 func advance(delta: float, far: float, hour: float) -> void:
 	var open := FairyRing.is_dance_hour(hour)
+	var wanted := 1.0 if open else 0.0
+	_lit = move_toward(_lit, wanted, delta / LIGHTING) if _lit >= 0.0 else wanted
 	for lamp in _lamps:
-		lamp.visible = open
+		lamp.visible = _lit > 0.0
+		lamp.light_energy = LAMP_ENERGY * _lit
+	var shown := smoothstep(0.0, 1.0, _lit) * FairyRing.shown_from(far, AWAKE_WITHIN, SHOWN_WITHIN)
 	for fairy in fairies:
-		fairy.visible = open and far < SHOWN_WITHIN
-		var asleep := not open or far > AWAKE_WITHIN
+		fairy.shown = shown
+		var asleep := _lit <= 0.0 or far > AWAKE_WITHIN
 		fairy.rest(asleep)
 		if not asleep:
 			fairy.fly(delta)
