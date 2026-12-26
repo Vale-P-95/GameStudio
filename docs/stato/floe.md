@@ -19,6 +19,7 @@ Stato al 26/12/2026, sera (Italia). Le PR in corso cambiano in fretta: prima di 
 - Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili (PR 774).
 - Luce portata verso le tavole, rivista due volte il 26/12 sul campo ricomposto: sole basso d'inverno (`noon_elevation` 30), cielo del tramonto azzurro con nuvole dorate, case e roccia non più blu scure; neve color pesca dove batte il sole basso, blu nell'ombra, nuvole calde al tramonto, mattina senza malva.
 - Chiome e foglie più piene e dettagliate da vicino: pino gelato e mirtillo rosso ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
+- Luce, ombra e nervature nelle chiome (pino gelato, betulla): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 
 ## Decisioni e perché
 
