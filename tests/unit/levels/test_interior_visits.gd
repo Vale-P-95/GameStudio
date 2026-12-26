@@ -29,6 +29,9 @@ func test_the_mill_the_granaries_and_the_bindery_open_on_their_rooms(
 	_test_parameters := [
 		[OBJECTS, "windmill_stone", "windmill_base"],
 		[OBJECTS, "windmill_stone", "windmill_top"],
+		[OBJECTS, "windmill_wood", "hp_post_mill"],
+		[OBJECTS, "row_house_4x1_a", "hp_row_parlour"],
+		[OBJECTS, "row_house_4x1_b", "hp_row_workroom"],
 		[
 			"res://src/levels/hollow_plains/data/zones/granai.json",
 			"granary_round_a",

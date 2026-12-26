@@ -185,6 +185,9 @@ Attorno alle botole resta libero almeno 1,8 m. Prove: 41 porte su 41 raggiunte a
 (base e cella del campanaro), stanza sopra il portale, sotterraneo e archivio del mastio, cantina del granaio, e gli ingressi dalle botole di locanda e vasaio.
 Portoni e botole a due ante hanno l'ingresso nel campo `ways` del catalogo, perché nessuna delle due ante sta al centro.
 Mancano granaio, fucina e carradore (le stanze hanno un lato aperto o un arrivo stretto: le corregge chi cura gli interni), sala degli anziani, casa-torre e case 9-16.
+Dal 26/12/2026 si aprono anche le case a schiera (`row_house_*`: `hp_row_parlour`, cucina di una famiglia di sette, e `hp_row_workroom`, bottega della cappellaia, alternate fra vicini)
+e i mulini di legno (`windmill_wood`: `hp_post_mill`, dalla scala dietro; la porta davanti dà nel vuoto e resta chiusa).
+Immagini: `production/qa/evidence/environments/hollow-plains-interni-2026-12-26.jpg`.
 Davanti alla porta compare il tasto per entrare; si torna fuori davanti alla stessa porta. Una stanza alla volta è in memoria, 400 m sotto il terreno.
 In una stanza la telecamera si avvicina (2,4 m) e resta sotto il soffitto; chi arriva da una scala compare ai suoi piedi, girato verso il lato con più spazio per la telecamera.
 Immagini: `production/qa/evidence/environments/hollow-plains-porte-interni-2026-12-22.jpg`, `hollow-plains-porte-interni-2-2026-12-22.jpg` e `hollow-plains-piazza-stretta-2026-12-22.jpg` (confronto con i concept).

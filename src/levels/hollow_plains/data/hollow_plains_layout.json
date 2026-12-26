@@ -27351,7 +27351,7 @@
   {"k": "pot", "x": -305.8, "z": 82.0, "yaw": 0, "zone": "lived_village"},
   {"k": "spinning_wheel", "x": -314.4, "z": 77.0, "yaw": 80, "zone": "lived_village"},
   {"k": "skein_rack", "x": -313.4, "z": 70.4, "yaw": 60, "zone": "lived_village"},
-  {"k": "dye_tub_indigo", "x": -315.4, "z": 67.4, "yaw": 0, "zone": "lived_village"},
+  {"k": "dye_tub_indigo", "x": -315.9, "z": 67.4, "yaw": 0, "zone": "lived_village"},
   {"k": "dye_tub_madder", "x": -315.2, "z": 65.8, "yaw": 40, "zone": "lived_village"},
   {"k": "stool", "x": -311.6, "z": 72.2, "yaw": 0, "zone": "lived_village"},
   {"k": "stool", "x": -308.4, "z": 71.8, "yaw": 0, "zone": "lived_village"},
