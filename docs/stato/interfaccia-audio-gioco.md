@@ -6,7 +6,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Menu e sottomenu con gamepad (D-067), suoni in sincrono, luoghi e armi che suonano (PR 712), raccolte, scrigni.
 - Suoni, lotto 1 del 26/12: più varianti per passi su erba e ghiaccio, schivata e fendente; zoccoli e tuffo propri del kelpie; gabbiani, corvi e piccioni con voce quando scappano; tende, insegne e api si sentono dove si muovono (`src/levels/audio/air_sounds.gd`).
 - Suoni, lotto 2 del 26/12: più varianti per freccia, fionda (prima era muta, E-188), lama a segno, passi di hodag e leshy; sonagli e campanelle si sentono dove sono appesi, gru e nibbi chiamano dagli stormi, i granchi corrono, le due caldaie della ceralacca bollono, la pesca nel ghiaccio ha il suo suono e la marea si sente lungo il crepaccio del Floe.
-- Suoni, lotto 3 del 26/12: 4 o 5 varianti per i passi su legno, pietra, fango, acqua, ghiaia, foglie e neve, per fendente e colpo pesante, atterraggio, hodag e Tarantasio colpiti. Tutte le varianti nuove dei tre lotti hanno lo stesso volume percepito di quelle vecchie (E-189). La sabbia è da rifare (lotto 4).
+- Suoni, lotto 3 del 26/12: 4 o 5 varianti per i passi su legno, pietra, fango, acqua, ghiaia, foglie e neve, per fendente e colpo pesante, atterraggio, hodag e Tarantasio colpiti. Tutte le varianti nuove dei tre lotti hanno lo stesso volume percepito di quelle vecchie (E-189). La sabbia è da rifare (lotto 4). Scopa, zappa e telaio degli abitanti, già registrati, ora si sentono (`work_sounds.gd`).
 - Interni: 115 stanze visitabili. Con la PR 756, 30 arredate da capo (5 nuove: mulino di pietra, granaio tondo, cartai) e 14 allargate.
 
 ## Decisioni e perché

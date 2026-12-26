@@ -29,6 +29,11 @@ func test_a_work_blow_is_heard_once_a_loop() -> void:
 	assert_bool(WorkSounds.crossed(0.9, 0.45, 0.4)).is_true()
 
 
+func test_every_work_has_its_sound() -> void:
+	for clip in WorkSounds.WORK:
+		assert_object(Sfx.takes(WorkSounds.WORK[clip])).is_not_null()
+
+
 func test_every_surface_has_an_impact() -> void:
 	for surface: int in CreatureData.Surface.values():
 		var format := CreatureFoley.IMPACT_DIR % CreatureFoley.IMPACTS[surface]

@@ -6,6 +6,9 @@ extends AudioStreamPlayer3D
 const WORK: Dictionary[StringName, String] = {
 	&"Hammer": "res://audio/sfx/sfx_work_anvil_%02d.wav",
 	&"TreeChopping": "res://audio/sfx/sfx_work_chop_%02d.wav",
+	&"Hoe_Row": "res://audio/sfx/sfx_work_hoe_%02d.wav",
+	&"Sweep": "res://audio/sfx/sfx_work_broom_%02d.wav",
+	&"Sitting_Weave": "res://audio/sfx/sfx_work_loom_%02d.wav",
 }
 
 var _villager: Villager
@@ -20,6 +23,8 @@ func _init(villager: Villager) -> void:
 	bus = &"SFX"
 	unit_size = 4.0
 	max_distance = 40.0
+	# A long stroke ends on its own while the next one begins.
+	max_polyphony = 2
 	position = Vector3.UP
 
 
