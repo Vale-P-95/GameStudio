@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 5.0,
+ "depth_m": 0.12,
+ "lands": [
+  "stillmere"
+ ],
+ "note": "Fango bruno di palude: gobbe morbide di torba, canne spezzate, conche bagnate, piccole orme",
+ "px": 2048,
+ "normal_match": 0.83,
+ "normal_steepness": 2.13
+}

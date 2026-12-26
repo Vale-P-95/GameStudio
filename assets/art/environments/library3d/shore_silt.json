@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 5.0,
+ "depth_m": 0.06,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Sabbia umida di marea: increspature, cumuletti di arenicola, conchiglie rotte, solchi e veli d'acqua",
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 2.39
+}
