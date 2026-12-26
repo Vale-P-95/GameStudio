@@ -72,6 +72,9 @@ func _build_land(land: String) -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
+	# The specks of PaintWarmup count as draw calls and some of them show in the picture.
+	while not get_tree().root.find_children("*", "PaintWarmup", true, false).is_empty():
+		await get_tree().process_frame
 
 
 func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:
