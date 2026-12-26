@@ -106,7 +106,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Musica dal filmato delle tavole | trovata | in uso | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
-| Modello leggero ricavato da quello ricco | inventata | in uso | pietre e tegole restano al loro posto quando un edificio cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
+| Modello leggero ricavato da quello ricco | inventata | in uso | pietre, tegole, edera ed erbe restano uguali quando un pezzo cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
+| Controllo delle comparse tra i livelli di dettaglio | inventata | in uso | trova edera, erbe e pietre che cambiano avvicinandosi, e ferma le PR che le peggiorano | [scheda](#controllo-delle-comparse-tra-i-livelli-di-dettaglio) |
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 | Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
@@ -534,15 +535,27 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Modello leggero ricavato da quello ricco
 - **Origine:** inventata.
-- **Stato:** in uso per il castello delle Pianure, 17 pezzi di Narrows, 3 di Scrivenhold e 13 di Cedar Deep.
-- **Problema:** `build.py` costruisce ogni livello da capo, con meno pietre e meno tavole. Nel modello leggero stanno quindi in altri punti: al cambio il muro si ridisegna, anche in dissolvenza. Gli edifici più pesanti cambiano a 16-19 m, e allontanare il cambio costa troppi triangoli.
-- **Come funziona:** si parte dal modello ricco e si porta un vertice alla volta su un suo vicino, sempre dove l'immagine cambia meno, finché restano i triangoli del vecchio modello leggero meno il 3%. Il costo di una mossa somma luce, colore e superficie perduta, pesati con quanto la faccia è visibile: lo dicono 48 raggi. I fianchi in fondo alle fughe si semplificano per primi, le facce frontali per ultime. I vertici rimasti tengono posto, colore e texture.
-- **In più:** dal modello ricco spariscono le facce da cui nessun raggio esce per almeno 1 m, se sono almeno il 5%: castello da 306 a 249 mila triangoli, ponte di Scrivenhold da 20 a 13 mila. Nelle viste di prova cambiano al massimo lo 0,4% dei punti, tutti sui bordi sottili.
-- **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex; Blender non serve). Chi rifà un pezzo dell'elenco `RELOD` in `build.py` lo ottiene da solo.
-- **Misurato:** ([castello camminando, prima e dopo](../production/qa/evidence/luce-e-dettagli/castello-prima-dopo.jpg)) cloud, stessa vista a 16 m (castello 26 m), differenza fra i due modelli prima e dopo: castello da 62 a 41 mila e da 89 a 49 mila, case di Narrows di solito da 2 a 4 volte meno. Millisecondi sul PC non misurati; i triangoli in vista calano.
-- **Limiti:** non per foglie e fronde, che sono fatte di pezzi troppo piccoli da accorciare. Il terzo livello resta quello di prima.
-- **Provato e scartato:** `Decimate` di Blender: mescola il nero delle fughe con il colore delle pietre e il muro diventa scuro.
-- **Dove sta:** `tools/blender/village_kit/relod.py`; test `tests/unit/levels/test_same_shape_levels.gd`.
+- **Stato:** in uso per tutti i pezzi del kit, nelle sette terre (`relod.py`), e per le piante basse e l'edera (`relevel.py`).
+- **Problema:** `build.py` costruiva ogni livello da capo, con meno pietre e circa metà delle foglie. Avvicinandosi il muro si ridisegnava e l'edera compariva, anche in dissolvenza: la dissolvenza addolcisce il cambio, non lo nasconde.
+- **Come funziona:** si parte dal modello ricco e si porta un vertice alla volta su un suo vicino, sempre dove l'immagine cambia meno, finché restano i triangoli del vecchio modello leggero. Il costo di una mossa somma luce, colore, superficie perduta e superficie spazzata dai bordi, pesati con quanto la faccia è visibile (48 raggi) e con quanto spicca su ciò che ha intorno: finestre, frutti e insegne si tolgono per ultimi. Il terzo livello si ricava dal secondo nello stesso modo.
+- **Foglie:** le isole piccole e sottili (foglie, fili, muschio, petali, frutti) si allargano quanto basta per coprire la stessa superficie di prima, con lo stesso colore medio. Quelle sparite le coprono le vicine entro mezzo metro. Nei pezzi quasi tutti di foglie (bambù), da oltre 30 m, possono crescere fino a quattro volte. È l'idea di Cook e altri, [Stochastic Simplification of Aggregate Detail](https://graphics.pixar.com/library/StochasticSimplification/) (2007).
+- **Scelta:** ogni pezzo prova più tagli; `pop_check` li confronta con il modello ricco alla distanza vera del cambio e tiene il migliore. Se il cambio si nota ancora concede altri triangoli, con un tetto che dipende da quante copie ci sono nella terra. Se niente migliora, il file resta com'è.
+- **In più:** con `--slim` spariscono dal modello ricco le facce da cui nessun raggio esce per almeno 1 m (castello da 306 a 249 mila triangoli).
+- **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex, pillow; Blender non serve). `build.py` lo lancia da solo su ogni pezzo che costruisce. Per le piante: `python tools/blender/flora/relevel.py tree_<nome>`.
+- **Risultati:** ([castello di corsa, prima e dopo](../production/qa/evidence/luce-e-dettagli/castello-edera-prima-dopo.jpg)) su 1.542 pezzi il verde cambiava a vista in 484 al primo cambio e in 459 al secondo; ora i cambi da rifare sono 176 su 3.084, quasi tutti ciuffi, cespugli e alberi. Costo misurato nel cloud, sulla stessa camminata: castello da 1,34 a 1,50 milioni di triangoli e di corsa da 1,75 a 2,06; Eight Vales da 2,2-2,6 a 2,7-3,1. Memoria video da 1.240 a 1.316 MB nelle Pianure e da 632 a 669 in Eight Vales, senza Wren. Millisecondi sul PC da misurare.
+- **Limiti:** ciuffi d'erba, grano e cespugli ripetuti a centinaia (Pianure, oltre 35-60 m) hanno troppo pochi triangoli per restare uguali. Gli alberi grandi hanno ancora la chioma costruita a parte.
+- **Provato e scartato:** `Decimate` di Blender (mescola il nero delle fughe con le pietre: muro scuro); rimettere il verde del modello ricco sulle pietre di quello vecchio (le pietre cambiano lo stesso); togliere fili d'erba a caso invece che i meno visibili (peggio nelle prove sul grano); contare la superficie persa senza quella spazzata dai bordi (un pezzo di muro scivolava sulla porta, i tetti si aprivano: E-201).
+- **Dove sta:** `tools/blender/village_kit/relod.py`, `tools/blender/flora/relevel.py`; test `tests/unit/levels/test_same_shape_levels.gd`.
+
+### Controllo delle comparse tra i livelli di dettaglio
+- **Origine:** inventata.
+- **Stato:** in uso; parte da solo su ogni PR che tocca un pezzo (lavoro «Comparse tra i livelli di dettaglio»).
+- **Problema:** il controllo delle camminate cerca salti fra un fotogramma e l'altro. Una dissolvenza di 1,2 s non salta mai, quindi l'edera che compare passava.
+- **Come funziona:** disegna con i raggi i due modelli alla distanza del cambio, da otto lati, e confronta quadratini di mezzo grado. Misura quanta sagoma cambia, quanto verde (o fiori) compare, se cambia una zona grande come una finestra, se si vede il cielo attraverso un muro.
+- **Come si usa:** `python tools/blender/village_kit/pop_check.py --png <cartella> <terra o pezzo>`: circa un minuto per una terra intera.
+- **In CI:** la PR si ferma se un pezzo toccato pesa più di 4 (1 = si nota appena) e più di quanto pesava prima (`--limit 4 --before <commit>`): si può migliorare un pezzo difficile, non peggiorarlo.
+- **Limiti:** niente ombre, contorni, vento né shader delle terre; le texture dentro i .glb non le legge. I pezzi grandi si guardano anche a occhio: le medie nascondono i danni piccoli.
+- **Dove sta:** `tools/blender/village_kit/pop_check.py`.
 
 ### Facce che nessuno vede
 - **Stato:** in uso per i pezzi `late_*` del kit dei villaggi.
