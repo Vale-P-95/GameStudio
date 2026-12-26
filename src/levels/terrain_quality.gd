@@ -68,6 +68,9 @@ bool one_ground_here(uint control, ivec3 index[4]) {
 }
 
 """
+## The ground weighs every layer with a power of its share plus its height (40 at our sharpness):
+## one whose share is this far behind cannot show, whatever its height, and is not read.
+const LAYER_REACH := 0.7
 const STORYBOOK_HEAD := """#include "res://assets/art/shaders/ground_patches.gdshaderinc"
 uniform vec3 meadow_color : source_color = vec3(0.8, 0.65, 0.35);
 uniform vec2 meadow_band = vec2(40.0, 110.0);
@@ -284,7 +287,8 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 		)
 	)
 	var patched := Shader.new()
-	patched.code = one_ground(_inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW)))
+	code = one_ground(_inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW)))
+	patched.code = only_seen_layers(code)
 	mat.shader_override = patched
 	for p in params:
 		mat.set_shader_param(p, params[p])
@@ -324,6 +328,41 @@ static func one_ground(code: String) -> String:
 		first_pass, "one_ground ? 1.0 : weights[3], index[3], control[3], t_weights[3]"
 	)
 	return code.replace(other_passes, "if (bilerp && !one_ground) {\n		accumulate_material(")
+
+
+## Leaves out the corners and the layers of a pixel that LAYER_REACH says cannot show: up to eight
+## layers, two textures each, become five. Runs after one_ground(). Returns the code
+## untouched if the plugin's shader has changed.
+static func only_seen_layers(code: String) -> String:
+	var struct_line := "	// Struct to accumulate all texture data."
+	var first_line := "	vec3 i_vertex = v_vertex;\n\n	// Control map scale"
+	var base_layer := "	if (blend < 1.0 \n"
+	var over_layer := "	if (blend > 0.0 && texture_id[1] != texture_id[0]\n"
+	for needed: String in [struct_line, first_line, base_layer, over_layer, "vec4 weights = vec4("]:
+		if code.count(needed) != 1:
+			push_warning("TerrainQuality: the terrain shader changed, it reads every layer")
+			return code
+	var reach := "%.2f" % LAYER_REACH
+	var corners := """	if (bilerp) {
+		float most = max(max(weights[0], weights[1]), max(weights[2], weights[3]));
+		weights *= step(vec4(most - %s), weights);
+	}
+
+"""
+	code = code.replace(struct_line, corners % reach + struct_line)
+	code = code.replace(
+		first_line, "	if (weight <= 0.0) {\n		return;\n	}\n" + first_line
+	)
+	code = code.replace(
+		base_layer, "	if (blend < 1.0 && texture_weight[0] > texture_weight[1] - %s\n" % reach
+	)
+	return code.replace(
+		over_layer,
+		(
+			"	if (blend > 0.0 && texture_id[1] != texture_id[0]"
+			+ " && texture_weight[1] > texture_weight[0] - %s\n" % reach
+		)
+	)
 
 
 ## The plugin reads its region tables with index -1 past the border of the land: most drivers

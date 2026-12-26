@@ -89,6 +89,8 @@ def fall_cleft(R):
     B.append(fl_rock(mb, R, (0, 1.05, 4.4), (1.1, .9, .55), moss=.1, cuts=2, col='#3E465C'))  # labbro
     for i in range(13):                                                                    # orlo della polla
         a = math.pi * (1.04 + .92 * i / 12)
+        if i == 6:                                                                         # varco dello scolo verso il torrente
+            continue
         fl_rock(mb, R, (math.cos(a) * 2.35, .25 + math.sin(a) * 2.0, -.14), (rg.uniform(.55, .8), rg.uniform(.38, .5), rg.uniform(.28, .42)),
                 rz=math.degrees(a) + 90, moss=.35, cuts=3)
     fl_pebbles(mb, R, -1.4, 1.4, -1.0, .7, -.02, 14)

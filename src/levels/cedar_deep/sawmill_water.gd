@@ -42,7 +42,7 @@ func setup(data: Dictionary) -> void:
 	fall.position = Vector3(cascade[0], cascade[1], cascade[2])
 	fall.rotation_degrees.y = float(cascade[3])
 	# No spray: on a step this low it hides the stones in a fog.
-	fall.setup(float(cascade[4]), float(cascade[5]), 0.0, false)
+	fall.setup(float(cascade[4]), float(cascade[5]), 0.0, false, CedarDeepWorld.FALL_LOOK)
 	add_child(fall)
 
 

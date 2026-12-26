@@ -11,11 +11,16 @@ uniform vec3 mid_color : source_color = vec3(0.76, 0.89, 0.95);
 uniform vec3 deep_color : source_color = vec3(0.40, 0.64, 0.76);
 uniform float width = 5.0;
 uniform float speed = 3.2;
+// Thinner strands for a fall of a forest stream, and how much of it stays clear water (0: all foam).
+uniform float strands = 1.0;
+uniform float clear : hint_range(0.0, 0.3) = 0.0;
+// Above 0 the back sheet dissolves into the foam at the foot instead of ending on a line.
+uniform float soft_foot = 0.0;
 
 void fragment() {
 	float down = COLOR.r;
 	float sheet = COLOR.g;
-	float across = UV.x * width;
+	float across = UV.x * width * strands;
 	float run = UV.y - TIME * speed * (1.0 + 0.25 * sheet);
 	// Three sizes of strands, each stretched along the fall.
 	float wide = texture(flow_noise, vec2(across * 0.075 + sheet * 0.37, run * 0.012)).r;
@@ -23,10 +28,10 @@ void fragment() {
 	float fine = texture(flow_noise, vec2(across * 0.80 + 0.3, run * 0.085)).r;
 	float strand = wide * 0.45 + thin * 0.38 + fine * 0.17;
 	float drops = texture(flow_noise, vec2(across * 0.5, run * 0.34)).r;
-	float foam = smoothstep(0.36, 0.56, strand + (down - 0.5) * 0.12);
+	float foam = smoothstep(0.36 + clear, 0.56 + clear, strand + (down - 0.5) * 0.12);
 	foam = max(foam, smoothstep(0.80, 1.0, down + (drops - 0.5) * 0.35));
 	foam = max(foam, smoothstep(0.05, 0.0, down) * 0.55);
-	vec3 col = mix(deep_color, mid_color, smoothstep(0.30, 0.50, strand));
+	vec3 col = mix(deep_color, mid_color, smoothstep(0.30 + clear, 0.50 + clear, strand));
 	col = mix(col, white_color, foam);
 	// The sides break into threads; the front sheet is only strands.
 	float side = abs(UV.x - 0.5) * 2.0;
@@ -36,4 +41,7 @@ void fragment() {
 	EMISSION = col * foam * 0.10;
 	ROUGHNESS = 1.0;
 	ALPHA = clamp(torn * body, 0.0, 1.0) * mix(1.0, smoothstep(1.02, 0.86, down + (drops - 0.5) * 0.3), sheet);
+	if (soft_foot > 0.0) {
+		ALPHA *= smoothstep(1.0, 0.8, down + (drops - 0.5) * 0.35);
+	}
 }
