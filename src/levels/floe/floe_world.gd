@@ -64,10 +64,11 @@ const RIMS: Dictionary[String, Array] = {
 const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
 const SNOW_ALBEDO := "res://assets/art/environments/terrain/terrain_snow_albedo.png"
 const ROCK_LOOK := {
-	"rock": "floe_lichen_rock",
-	"rock_tint": Vector3(0.80, 0.78, 0.84),
-	"rock_hue": 0.4,
-	"rock_metres": 4.0,
+	"rock": "narrows_gorge_cliff",
+	"rock_tint": Vector3(0.80, 0.79, 0.84),
+	"rock_hue": 0.3,
+	"rock_metres": 5.0,
+	"crease_light": 0.62,
 	"rock_depth": 0.28,
 	"shadow_tint": Color(0.46, 0.52, 0.72),
 	"mid_tint": Color(0.94, 0.93, 0.92),

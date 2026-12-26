@@ -61,14 +61,14 @@ const SANDSTONE := {
 	"library_grow": 0.0
 }
 ## The spur of the ice cave is brown rock, but its model asks for the bone: only its grain was
-## there. On the board it is a grey brown: half of the red painted on the model goes.
+## there. On the board it is a grey brown: nearly all the red painted on the model goes.
 const FLOE_SPUR := "floe_rupe_spur"
 const FLOE_SPUR_ROCK := {
-	"stone": "#FFFFFF",
-	"deep": "#C8C4D0",
-	"dust": "#E6E6EC",
-	"library": "floe_lichen_rock",
-	"library_metres": 4.0,
+	"stone": "#D6D2D2",
+	"deep": "#A8A6B8",
+	"dust": "#DCDEE8",
+	"library": "narrows_gorge_cliff",
+	"library_metres": 5.0,
 	"library_depth": 0.22,
 	"library_grow": 0.0,
 	"library_hue": 0.15
@@ -138,7 +138,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	_add_floe_surfaces(found)
 	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
 	if piece == FLOE_SPUR:
-		_carve(found, "M_HP_FloeBone", FLOE_SPUR_ROCK, 0.45)
+		_carve(found, "M_HP_FloeBone", FLOE_SPUR_ROCK, 0.12)
 	if FLOE_SNOWY.any(piece.begins_with):
 		_lay_floe_snow(found)
 	if found != null:

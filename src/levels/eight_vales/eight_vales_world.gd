@@ -66,7 +66,7 @@ const ROCK_LOOK := {
 	"rock_depth": 0.32,
 	"rock_hue": 0.4,
 	"crease_light": 0.74,
-	"rock_tint": Vector3(1.06, 1.08, 1.34),
+	"rock_tint": Vector3(1.00, 1.05, 1.36),
 	"moss_gain": 0.06,
 	"moss_metres": 5.0,
 	"moss_light": Color("#84B162"),
