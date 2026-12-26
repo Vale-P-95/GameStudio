@@ -236,12 +236,18 @@ func _enter(id: StringName, from: StringName) -> void:
 	_show_outdoors(false)
 	_sound_room(id)
 	var arrival := next.global_transform * next.arrival(from)
-	var height := float(_rooms["rooms"][String(id)]["size"][2])
+	var height := camera_top_of(_rooms["rooms"][String(id)])
 	await get_tree().physics_frame
 	if next.arrival(from).origin.y > ON_STAIRS:
 		arrival.origin = _foot_of_stairs(arrival.origin)
 	arrival.basis = _clear_view(arrival)
-	_place_player(arrival, indoor_spring, ROOM_DEPTH + height - 0.3)
+	_place_player(arrival, indoor_spring, ROOM_DEPTH + height)
+
+
+## Highest the camera pivot goes over the floor of the room (m): a little under the ceiling, or
+## as far as the open stairwell above it lets it follow the player up the last steps.
+static func camera_top_of(data: Dictionary) -> float:
+	return float(data.get("cam_top", float(data["size"][2]) - 0.3))
 
 
 ## Unseen walls around the room: the doorways are open, and the camera would back out of them.
@@ -250,7 +256,7 @@ func _close_perimeter(room: InteriorRoom, data: Dictionary) -> void:
 	var body := StaticBody3D.new()
 	body.name = "Perimeter"
 	var half := Vector2(float(size[0]), float(size[1])) * 0.5
-	var tall := float(size[2]) + 1.0
+	var tall := maxf(float(size[2]) + 1.0, camera_top_of(data))
 	for side: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 		var box := BoxShape3D.new()
 		box.size = Vector3(

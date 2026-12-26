@@ -11,13 +11,13 @@
     {"id": "clay_stream", "item": "clay", "count": 2, "x": 209, "z": -135},
     {"id": "clay_shallows", "item": "clay", "count": 1, "x": 225, "z": 202},
     {"id": "stone_stream", "item": "river_stone", "count": 3, "x": 209, "z": -250},
-    {"id": "stone_brook", "item": "river_stone", "count": 2, "x": -404, "z": -354},
-    {"id": "rush_brook", "item": "rush", "count": 2, "x": -404, "z": -374},
-    {"id": "rush_brook_low", "item": "rush", "count": 1, "x": -403, "z": -337},
+    {"id": "stone_brook", "item": "river_stone", "count": 2, "x": -411.88, "z": -340.22},
+    {"id": "rush_brook", "item": "rush", "count": 2, "x": -416.53, "z": -361.87},
+    {"id": "rush_brook_low", "item": "rush", "count": 1, "x": -411.15, "z": -333.42},
     {"id": "ash_cart", "item": "ash_wood", "count": 2, "x": -49, "z": 46},
     {"id": "oak_thorn", "item": "oak_wood", "count": 1, "x": 76, "z": 202},
     {"id": "ash_shelter", "item": "ash_wood", "count": 1, "x": -114, "z": 103},
-    {"id": "beeswax_tower", "item": "beeswax", "count": 1, "x": -453, "z": -385},
+    {"id": "beeswax_tower", "item": "beeswax", "count": 1, "x": -437.04, "z": -422.41},
     {"id": "cucumber_village", "item": "offering", "count": 1, "x": -293, "z": 54}
   ]
 }
