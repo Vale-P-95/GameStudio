@@ -4,6 +4,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
+- Acqua di tutte le terre rifatta nell'aspetto (26/12): rive ferme e bagnate, fondali visibili, riflessi veri ([scheda](../TECNICHE.md#riva-ferma-e-acqua-limpida)). Costo in QHD da misurare. Dopo viene il movimento: onde nelle altre terre, scie, spruzzi, nuoto di Wren.
 - Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 89 materiali.
 - Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
 - In corso: aria con volume (732), rilievo vero, texture caricate quando servono.

@@ -1,5 +1,5 @@
-// A narrow running brook (src/levels/dressing/brook.gd): painted streaks that slide downstream,
-// pale foam on the banks and on the small falls. UV.x runs across, UV.y downstream in metres;
+// A narrow running brook (src/levels/dressing/brook.gd): clear water over a wet bed, streaks that
+// slide downstream, pale foam round the stones and on the small falls. UV.x runs across, UV.y downstream in metres;
 // COLOR.r is how steep the water falls (0 flat, 1 waterfall).
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
@@ -21,6 +21,19 @@ uniform float ragged : hint_range(0.0, 1.0) = 0.0;
 // How many strokes fit across, against a brook two metres wide: a rill a span wide wants few, or
 // its paint is squeezed into tiny tiles.
 uniform float strokes : hint_range(0.1, 1.0) = 1.0;
+
+// The net of light that the ripples throw on the bed where the sun gets in.
+uniform float caustics : hint_range(0.0, 1.0) = 0.25;
+uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
+
+// Sand and stones soaked with water give back this much of their dry colour.
+const float SOAKED = 0.62;
+
+varying float rest_y;
+
+void vertex() {
+	rest_y = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+}
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5);
@@ -60,13 +73,31 @@ void fragment() {
 	float thread = 1.0 - smoothstep(0.02, 0.11, abs(net - 0.5));
 	foam *= mix(1.0, thread * (1.0 - far) + 0.12, threads);
 	foam = max(foam, smoothstep(0.70, 0.80, lace) * 0.35);
-	foam = max(foam, smoothstep(0.3, 0.9, fall) * smoothstep(0.30, 0.62, streak * 0.6 + lace * 0.5));
-	vec3 col = mix(water_color, light_color, smoothstep(0.55, 0.78, streak) * 0.45);
-	ALBEDO = mix(col, foam_color, foam);
-	ROUGHNESS = mix(mix(0.6, 0.18, mirror), 0.8, foam);
+	foam = max(foam, smoothstep(0.2, 0.8, fall) * smoothstep(0.34, 0.66, streak * 0.6 + lace * 0.5) * 0.85);
+	// Metres of water over what lies under this point: stones and banks come up through it.
+	float raw = textureLod(depth_texture, SCREEN_UV, 0.0).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	raw = raw * 2.0 - 1.0;
+#endif
+	vec4 bed = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, raw, 1.0);
+	float column = max(rest_y - (INV_VIEW_MATRIX * vec4(bed.xyz / bed.w, 1.0)).y, 0.0);
+	// The current breaks white where a stone or the bank stands just under it, on the flat only.
+	float stone = (1.0 - smoothstep(0.005, 0.05, column)) * (1.0 - fall);
+	foam = max(foam * mix(0.45, 1.0, fall), stone * smoothstep(0.46, 0.68, lace) * 0.6);
+	// Colour of the water itself: it only tells where there is enough of it.
+	vec3 col = mix(water_color, light_color, smoothstep(0.55, 0.78, streak) * 0.35);
+	float murk = 1.0 - exp(-column * mix(14.0, 1.6, clamp(clearness, 0.0, 1.0)));
+	// A spill is a thin clear sheet with white threads in it, never a slab of colour.
+	murk = mix(murk, 0.22 + 0.3 * streak, fall);
+	col = mix(col, light_color, 0.6 * fall);
+	float soaked = mix(SOAKED, 0.88, fall);
+	float cover = max(murk, foam);
+	float light_net = 1.0 - smoothstep(0.0, 0.09, abs(net - 0.5));
+	float veil = 1.0 - (1.0 - cover) * soaked;
+	ALBEDO = mix(col, foam_color, foam / max(cover, 0.001)) * (cover / veil)
+			+ light_color * light_net * caustics * (1.0 - cover) * (1.0 - far) * smoothstep(0.02, 0.12, column);
+	ROUGHNESS = mix(mix(0.4, 0.08, mirror), 0.8, foam);
 	SPECULAR = 0.5 * mirror;
-	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4((lace - 0.5) * 0.5, 0.0, (streak - 0.5) * 0.4, 0.0)).xyz);
-	// Thin at the banks, where the pebbles show, and fuller in the middle.
-	float body = mix(0.9, 0.9 - 0.5 * clearness * (0.4 + 0.6 * bank), 1.0 - fall);
-	ALPHA = mix(body, 0.96, foam) * smoothstep(1.0, 0.86, bank);
+	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4((lace - 0.5) * 0.35, 0.0, (streak - 0.5) * 0.3, 0.0)).xyz);
+	ALPHA = veil * smoothstep(1.0, 0.86, bank) * max(smoothstep(0.0, 0.025, column), fall);
 }

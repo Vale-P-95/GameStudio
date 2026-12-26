@@ -24,6 +24,17 @@ const GROUND_NORMAL_DEPTH := 1.0
 ## The grain of the hills close to the camera, kept faint: on cut stone it reads as orange peel.
 const GRAIN_STRENGTH := 0.15
 ## Ink-blue water between stone banks, still enough to mirror the lamps.
+## The water that spills over the locks: clear and blue as the canal, white only in its threads. In
+## the full sun of the square the snowy white of the great falls burnt out.
+const LOCK_LOOK := {
+	"white_color": Color("#A9B6C4"),
+	"boil_color": Color("#A2B0C0"),
+	"mid_color": Color("#6E86A6"),
+	"deep_color": Color("#2B3F6E"),
+	"clear": 0.12,
+	"strands": 2.2,
+	"soft_foot": 1.0,
+}
 const CANAL_LOOK := {
 	"deep_color": Color("#101A48"),
 	"shallow_color": Color("#27407C"),
@@ -36,7 +47,7 @@ const CANAL_LOOK := {
 	"foam_strength": 0.2,
 	"wave_scale": 0.22,
 	"wave_strength": 0.22,
-	"reflection_strength": 0.45,
+	"reflection_strength": 0.9,
 }
 const CITY_BED := "res://audio/ambience/amb_scrivenhold_01.ogg"
 const CANAL_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
@@ -367,7 +378,9 @@ func _build_locks() -> void:
 		var fall := Waterfall.new()
 		fall.name = "LockFall%d" % i
 		fall.position = Vector3(float(spec["x"]), float(spec["top"]), float(spec["z"]))
-		fall.setup(float(spec["width"]), float(spec["top"]) - float(spec["foot"]), 0.0, false)
+		fall.setup(
+			float(spec["width"]), float(spec["top"]) - float(spec["foot"]), 0.0, false, LOCK_LOOK
+		)
 		add_child(fall)
 		var spot := LandSpot.new()
 		spot.stream = load(CANAL_BED)

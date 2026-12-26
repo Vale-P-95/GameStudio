@@ -72,7 +72,7 @@ const SEA_LOOK := {
 	"wave_strength": 0.85,
 	"fresnel_strength": 0.3,
 	"fresnel_color": Color("#3A86BE"),
-	"reflection_strength": 0.35,
+	"reflection_strength": 0.85,
 }
 ## Ground the tide flats are searched over (x, z, width, depth in metres).
 const FLATS_AREA := Rect2i(-96, -192, 192, 384)

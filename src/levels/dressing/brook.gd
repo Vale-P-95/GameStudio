@@ -21,6 +21,11 @@ const SWELL := 0.22
 ## Below this width (m) a course also opens into pools, this much wider.
 const NARROW := 1.5
 const POOL := 1.3
+const COURSE_STEP := 0.4
+
+## Middle of the water every COURSE_STEP metres, in x and z, and its width (m) there.
+var course := PackedVector2Array()
+var course_width := 0.0
 
 
 ## `points` are x, z pairs from the spring down; `height_at` gives the ground at x, z. `look`
@@ -37,6 +42,9 @@ func setup(points: Array, width: float, height_at: Callable, look := {}) -> void
 	var start := curve.sample_baked(0.0)
 	position = Vector3(start.x, height_at.call(start.x, start.y), start.y)
 	mesh = _build(curve, width, height_at)
+	course_width = width
+	for i in int(curve.get_baked_length() / COURSE_STEP) + 1:
+		course.append(curve.sample_baked(i * COURSE_STEP))
 	if look.has("flow"):
 		material_override = _flowing(look, width, curve.get_baked_length())
 	else:
@@ -63,7 +71,11 @@ func _flowing(look: Dictionary, width: float, length: float) -> ShaderMaterial:
 	else:
 		StorybookAtmosphere.drop_mirror(material)
 	material.set_shader_parameter("sky_shine", 0.5 * mirror)
-	material.set_shader_parameter("alpha_shallow", 1.0 - 0.45 * float(look.get("clearness", 0.6)))
+	# A hand of water hides little: the wet stones of the bed are most of what one sees.
+	var clearness := clampf(float(look.get("clearness", 0.6)), 0.0, 1.0)
+	material.set_shader_parameter("alpha_shallow", lerpf(0.5, 0.05, clearness))
+	material.set_shader_parameter("alpha_deep", lerpf(0.9, 0.55, clearness))
+	material.set_shader_parameter("depth_fade", 0.9)
 	# A narrow bed: the shore bands and the soft edge of a lake would cover it all.
 	material.set_shader_parameter("foam_strength", 0.0)
 	material.set_shader_parameter("shore_fade", 0.25)

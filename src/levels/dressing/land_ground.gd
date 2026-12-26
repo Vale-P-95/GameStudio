@@ -11,6 +11,8 @@ const GRASS_PAINT_LIMIT := 0.6
 const LITTER := 0.35
 ## Grass keeps this far above the water (m).
 const SHORE := 0.12
+## Side (m) of the cells that know where a brook runs.
+const WET_CELL := 0.5
 
 ## Reeds stand between these heights over the water (m), densest between the inner two.
 const REED_BAND: Array[float] = [-0.75, -0.35, 0.18, 0.42]
@@ -43,7 +45,8 @@ var cart_roads: Array = []
 var swept: Array = []
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
-
+## Cells of WET_CELL metres under running water: no grass and no fallen needles stand up there.
+var _wet := {}
 var _reed_beds := FastNoiseLite.new()
 var _dressing: LandDressing
 var _terrain: Terrain3D
@@ -144,8 +147,26 @@ func grows_grass(x: float, z: float) -> float:
 	return flat * room * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
 
 
+## Keeps grass and litter out of the bed of a brook: on a hand of water they stood over the surface
+## and hid it. To be called before `build`.
+func run_water(brook: Brook) -> void:
+	var reach := ceili(brook.course_width * 0.5 / WET_CELL)
+	for at in brook.course:
+		var middle := Vector2i((at / WET_CELL).floor())
+		for j in range(-reach, reach + 1):
+			for i in range(-reach, reach + 1):
+				if Vector2(i, j).length() * WET_CELL <= brook.course_width * 0.5:
+					_wet[middle + Vector2i(i, j)] = true
+
+
+func is_under_water(x: float, z: float) -> bool:
+	return _wet.has(Vector2i(floori(x / WET_CELL), floori(z / WET_CELL)))
+
+
 ## 1 in the middle of a bare spot, 0 out of all of them.
 func bareness(x: float, z: float) -> float:
+	if is_under_water(x, z):
+		return 1.0
 	var bare := 0.0
 	for spot in bare_spots:
 		var away := Vector2(x - spot.x, z - spot.y).length()
@@ -172,7 +193,7 @@ func grows_reeds(x: float, z: float) -> float:
 ## Pebbles, twigs and straw (0-1) lie everywhere but on the bare layers; the middle of a path
 ## holds fewer of them than its edges.
 func holds_litter(x: float, z: float) -> float:
-	if _is_off_land(x, z) or _is_swept(x, z):
+	if _is_off_land(x, z) or is_under_water(x, z) or _is_swept(x, z):
 		return 0.0
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data

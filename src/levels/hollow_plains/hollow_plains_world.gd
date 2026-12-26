@@ -11,6 +11,13 @@ const DOMOVOJ_SPOT := Vector2(-90.4, 321.4)
 ## hollow-plains-insieme-borgo-sotto-rovina.jpg).
 const STONE_TINT := Vector3(1.58, 1.38, 1.16)
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
+## The hill brook: clear water over earth and stones, a little green, the sky only at a low angle.
+const BROOK_LOOK := {
+	"water_color": Color("#3A5A50"),
+	"light_color": Color("#86A596"),
+	"mirror": 0.8,
+	"clearness": 0.8,
+}
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
 const PEOPLE_PATH := DATA_DIR + "hollow_plains_people.json"
 const TINT_PATH := DATA_DIR + "hollow_plains_tint.png"
@@ -147,9 +154,10 @@ func _build_level_content() -> void:
 	for course: Dictionary in layout.data.get("brooks", []):
 		var brook := Brook.new()
 		brook.name = String(course["id"]).to_pascal_case()
-		var look := {"flow": String(course["id"])}
+		var look := BROOK_LOOK.merged({"flow": String(course["id"])})
 		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
+		ground.run_water(brook)
 		_add_brook_sound(course["pts"])
 	RottenBoard.build(objects, layout.data.get("rotten_boards", []), LAYER_PLAYER_BODY)
 	_build_machines()
@@ -175,6 +183,10 @@ func _add_pool(pool: Dictionary) -> void:
 	var material := StorybookAtmosphere.make_water_material("lake")
 	material.set_shader_parameter("deep_color", Color(String(pool["deep"])))
 	material.set_shader_parameter("shallow_color", Color(String(pool["shallow"])))
+	# Clear at the steps, dark in the middle: the stones of the basin go down out of sight.
+	material.set_shader_parameter("depth_fade", 2.6)
+	material.set_shader_parameter("alpha_shallow", 0.3)
+	material.set_shader_parameter("foam_strength", 0.0)
 	var water := MeshInstance3D.new()
 	water.name = "Pool"
 	water.mesh = plane
@@ -260,6 +272,11 @@ func _add_brook_sound(points: Array) -> void:
 ## Paints the control map of the terrain: stream first, then village squares and fields, and
 ## the roads on top.
 func _paint_ground() -> void:
+	# No grass grows through the water of a basin.
+	for pool: Dictionary in layout.data.get("pools", []):
+		for x in range(int(pool["x0"]) + 1, int(pool["x1"]) + 2, 3):
+			for z in range(int(pool["z0"]) + 1, int(pool["z1"]) + 2, 3):
+				ground.bare_spots.append(Vector3(x, z, 3.2))
 	var stream: Dictionary = layout.data["stream"]
 	# The stream shrank as it dried: cracked mud where the water used to reach, stones in its bed.
 	var bed := float(stream["width_m"])

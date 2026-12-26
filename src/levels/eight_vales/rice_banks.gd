@@ -30,12 +30,21 @@ const PUSH_STEP := 0.1
 const STONE := {
 	"stone": "#6A82AE", "deep": "#37446E", "lichen": "#86A048", "dust": "#5E6060", "moss": "#5C8A28"
 }
-## Jade over the mud, and thin where the mud comes up to the surface between the rows.
-const WATER := Color(0.25, 0.56, 0.60, 0.93)
-const WATER_THIN := Color(0.44, 0.50, 0.38, 0.30)
-## Side of the images of the water (pixels) and how often they repeat per metre.
-const WATER_PIXELS := 256
-const WATER_SCALE := 0.13
+## A hand of still water: the worked mud shows through, jade where it is deeper, and at a low angle
+## it gives back the sky.
+const WATER_LOOK := {
+	"deep_color": Color("#2F7A80"),
+	"shallow_color": Color("#5D8F82"),
+	"depth_fade": 0.55,
+	"alpha_shallow": 0.3,
+	"alpha_deep": 0.8,
+	"sky_shine": 0.75,
+	"foam_strength": 0.0,
+	"shore_fade": 0.1,
+	"wave_scale": 0.5,
+	"wave_strength": 0.12,
+	"fresnel_strength": 0.0,
+}
 const VISIBLE_TO := 260.0
 ## Distance between two cross sections (m).
 const STEP := 0.4
@@ -214,29 +223,17 @@ func _add_water(lips: Array, height_at: Callable) -> void:
 			for spot: Vector2 in [near[i], far[i]]:
 				tool.set_normal(Vector3.UP)
 				tool.set_tangent(Plane(1.0, 0.0, 0.0, 1.0))
-				tool.set_uv(spot * WATER_SCALE)
+				tool.set_uv(spot)
 				tool.add_vertex(Vector3(spot.x, level, spot.y))
 		for i in near.size() - 1:
 			var here := base + i * 2
 			for corner: int in [here, here + 1, here + 2, here + 1, here + 3, here + 2]:
 				tool.add_index(corner)
 		base += near.size() * 2
-	var ripples := NoiseTexture2D.new()
-	ripples.width = WATER_PIXELS
-	ripples.height = WATER_PIXELS
-	ripples.seamless = true
-	ripples.as_normal_map = true
-	ripples.bump_strength = 2.0
-	ripples.noise = FastNoiseLite.new()
-	(ripples.noise as FastNoiseLite).frequency = 0.03
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = _shallows()
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.roughness = 0.08
-	material.metallic_specular = 0.45
-	material.normal_enabled = true
-	material.normal_scale = 0.25
-	material.normal_texture = ripples
+	var material := StorybookAtmosphere.make_water_material("ford")
+	StorybookAtmosphere.drop_mirror(material)
+	for key: String in WATER_LOOK:
+		material.set_shader_parameter(key, WATER_LOOK[key])
 	tool.set_material(material)
 	var water := MeshInstance3D.new()
 	water.name = "Water"
@@ -244,23 +241,6 @@ func _add_water(lips: Array, height_at: Callable) -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	water.visibility_range_end = VISIBLE_TO
 	add_child(water)
-
-
-## Where the water of a field is deep and where the worked mud nearly comes out of it.
-func _shallows() -> NoiseTexture2D:
-	var noise := FastNoiseLite.new()
-	noise.seed = 8
-	noise.frequency = 0.014
-	var ramp := Gradient.new()
-	ramp.offsets = PackedFloat32Array([0.30, 0.48])
-	ramp.colors = PackedColorArray([WATER_THIN, WATER])
-	var image := NoiseTexture2D.new()
-	image.width = WATER_PIXELS
-	image.height = WATER_PIXELS
-	image.seamless = true
-	image.noise = noise
-	image.color_ramp = ramp
-	return image
 
 
 ## The flat field above a lip: its height (`level`), and its two edges, along the kerb (`near`)
