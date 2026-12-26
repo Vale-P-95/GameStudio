@@ -13,6 +13,7 @@ Misure, per ogni cambio (0>1 e 1>2), da otto lati ad altezza d'occhio:
   verde   quanto verde (o fiori, o frutta) compare o sparisce, in parte della sua superficie nei due modelli (0 = uguale)
   macchia parte della sagoma dove cambia una zona intera, grande come una finestra o una porta
   buchi   parte della sagoma del modello vicino dove attraverso quello lontano si vede il cielo
+Di `macchia` e `buchi` conta il lato peggiore: una finestra sparita su otto lati si perde nella media.
 Un cambio e' DA RIFARE se supera MOVED, PATCH o HOLES, oppure GREEN quando il verde copre almeno GREEN_LEAST della sagoma.
 """
 
@@ -43,7 +44,7 @@ BLOCK = 8  # pixel: mezzo grado, la macchia piu' piccola che si nota mentre si c
 TUFT = 3  # quadratini: il verde si confronta a ciuffi, una foglia spostata di un palmo non e' una comparsa
 MOST = 420  # pixel per lato: oltre si guarda piu' largo, con gli stessi quadratini
 STEP = 14.0
-MOVED, GREEN, GREEN_LEAST, PATCH, HOLES = 0.10, 0.20, 0.02, 0.015, 0.004
+MOVED, GREEN, GREEN_LEAST, PATCH, HOLES = 0.10, 0.20, 0.02, 0.03, 0.004
 SKY = np.array([150.0, 180.0, 215.0])
 SUN = np.array([0.45, 0.75, 0.48]) / np.linalg.norm([0.45, 0.75, 0.48])
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
@@ -209,8 +210,8 @@ def compare(near, far, away, png=None):
     return {
         "mosso": round(float(total[1] / total[0]), 3),
         "verde": round(float(total[2] / (both / 2)), 3) if both > 1e-5 else 0.0,
-        "macchia": round(float(total[5] / total[0]), 3),
-        "buchi": round(float(total[6] / total[0]), 4),
+        "macchia": round(float((rows[:, 5] / np.maximum(rows[:, 0], 1)).max()), 3),
+        "buchi": round(float((rows[:, 6] / np.maximum(rows[:, 0], 1)).max()), 4),
         "verde_vicino": round(float(total[3] / total[0]), 3),
         "verde_lontano": round(float(total[4] / total[0]), 3),
     }

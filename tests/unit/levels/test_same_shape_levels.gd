@@ -9,19 +9,21 @@ const PIECES: Array[String] = [
 const STEP := Vector3.ONE * 0.0001
 
 
-func test_the_lighter_model_only_has_points_of_the_rich_one() -> void:
+func test_the_lighter_model_is_made_of_points_of_the_rich_one() -> void:
 	for piece in PIECES:
 		var rich := _points(piece, 0)
+		var light := _points(piece, 1)
 		var strangers := 0
-		for point: Vector3 in _points(piece, 1):
+		for point: Vector3 in light:
 			strangers += int(not rich.has(point))
-		# Godot packs the places of each model in its own box: a few move by a hair.
+		# The leaves left grow a little to cover for those that are gone, so their points do move.
+		# A model built on its own shares next to nothing with the rich one.
 		(
 			assert_int(strangers)
 			. override_failure_message(
 				"%s: %d points of LOD1 are not in LOD0: run relod.py on it" % [piece, strangers]
 			)
-			. is_less(rich.size() / 50)
+			. is_less(light.size() / 2)
 		)
 
 

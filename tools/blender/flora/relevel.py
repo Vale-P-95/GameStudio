@@ -262,7 +262,7 @@ class Cards:
 
     def story(self, i):
         if i not in self.stories:
-            self.stories[i] = relod.shorten((*self.jobs[i][1], None))[0]
+            self.stories[i] = relod.shorten((*self.jobs[i][1], False))
         return self.stories[i]
 
     def spread(self, even):
@@ -283,7 +283,7 @@ class Cards:
         moves = []
         for i in kept:
             left = self.count[i]
-            for step, (cost, gone) in enumerate(self.story(i)):
+            for step, (cost, gone, *_) in enumerate(self.story(i)):
                 left -= gone
                 if left < least:
                     break
@@ -297,7 +297,8 @@ class Cards:
         cut = []
         for i, step in steps.items():
             if (i, step) not in self.cuts:
-                _, f, u, _ = relod.shorten((*self.jobs[i][1], step))
+                _, _, faces, corners, _ = self.jobs[i][1]
+                f, u, _ = relod.replay(faces, corners, self.story(i)[:step])
                 self.cuts[i, step] = self.jobs[i][0][np.array(f)], np.array(u)
             cut.append((i, *self.cuts[i, step]))
         return cut, spare <= 0
