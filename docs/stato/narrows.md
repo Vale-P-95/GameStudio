@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Acqua (26/12, PR 840):** rupe, palafitte e barche si specchiano, via le stelline, riva bagnata. Da rifare: le pozze azzurre dipinte sulla spiaggia.
 - **Superfici con volume (26/12):** intonaco salato, pietra di banchina e legno scrostato con spessore; rupe, massi, scogli e pendii con strati e fratture, sabbia di marea nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** gabbiani che risalgono la rupe e stanno sui pali, granchi sulla riva, sale e schiuma nel vento, reti, insegne e lanterne che dondolano. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Ricomposta sulla tavola (26/12):** porto inquadrato come la tavola 09 (`gen_porto.py`): case su quattro ripiani contro la rupe, sperone col pino e ponte di corda percorribile, casa rosa sui pali, barca in secca. Tolte quattro case nascoste; la casa a ballatoio che porta alle stanze del tamburo e del sale è nel vicolo dietro (70,9; 13,4). Restano diversi il promontorio lungo dietro il borgo e il colore della roccia. Prima e dopo: `production/qa/evidence/environments/narrows-tavola-2026-12-26.jpg`.
@@ -21,7 +22,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 716 (sentieri delle terrazze).
 
 ## Problemi aperti
-- Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, bordo netto dell'acqua, ciuffi neri alla base del palo.
+- Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, ciuffi neri alla base del palo.
 - Vista terrazze in QHD 17,88 ms, sopra il limite.
 - Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
 - Dalla tavola mancano la fila di case contro la rupe, i pini contorti e l'osservatorio a padiglione.

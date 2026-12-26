@@ -51,8 +51,15 @@ uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 #endif
 // How much of the banks, houses and trees shows in the water (screen space, 0 turns it off).
 uniform float reflection_strength : hint_range(0.0, 1.0) = 1.0;
+// How much the visible sides of the waves lean towards the eye on open water seen at a low angle.
+uniform float swell_lean : hint_range(0.0, 0.5) = 0.0;
 // How far the wind ripples bend the mirror: low keeps shapes readable.
 uniform float reflection_ripple = 0.035;
+#ifdef WATER_MIRROR
+// How far the ripples bend what lies under the water. The copy of the screen is already there for
+// the mirror, so the bed costs one more look at it.
+uniform float refraction = 0.05;
+#endif
 // Rings from the steps of Wren and the creatures (WaterRippleField): x, z, age (s), strength.
 uniform vec4 ripples[12];
 uniform int ripple_count = 0;
@@ -69,7 +76,24 @@ uniform float flow_speed = 0.9;
 uniform float caustics : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 caustic_color : source_color = vec3(1.0, 0.93, 0.66);
 
+// Depth of the lake under every point (WaterMotion), as a share of BED_DEEP: the swell dies out over
+// the shallows, or it would flood and dry whole metres of flat shore. bed_size 0 means no map.
+uniform sampler2D bed_map : filter_linear, repeat_disable, hint_default_white;
+uniform float bed_size = 0.0;
+
+// Worked mud that nearly comes up between the rows of a flooded field: 0 is an even bed.
+uniform float silt : hint_range(0.0, 1.0) = 0.0;
+
+// Depth of water (m) over which the edge thins out to wet ground. A flooded field is a hand deep
+// all over and wants much less, or it would be all edge.
+uniform float wet_rim = 0.09;
+
+// Sand and stones soaked with water give back this much of their dry colour.
+const float SOAKED = 0.7;
+
 varying vec2 world_xz;
+// Height of the water at rest: the shore stays where the still water meets the land.
+varying float rest_y;
 
 // Two copies of the pattern carried half a cycle apart, each faded out before it stretches.
 vec4 carried(sampler2D tex, vec2 at, vec2 velocity, vec2 tiling) {
@@ -104,11 +128,19 @@ float scene_z(vec2 uv, mat4 inv_projection) {
 }
 
 #ifdef WATER_MIRROR
+// What the screen shows there, fading out towards its borders.
+vec4 mirrored(vec2 uv) {
+	vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
+	return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+}
+
 // March the mirrored view ray over the screen. rgb = what it hits, a = how sure we are.
 // Long strides to find the bank, then the last one is halved until the outline is sharp.
 vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 	vec3 p = origin;
 	float stride = 0.5;
+	// Where the ray went out of sight behind something, until it comes out again.
+	vec2 hidden = vec2(-1.0);
 	for (int i = 0; i < 22; i++) {
 		p += ray * stride;
 		vec4 clip = projection * vec4(p, 1.0);
@@ -132,13 +164,19 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 			// Behind a thin post or blade the search ends in the sky past it: a white bar on the
 			// water. Only a point that really lies on what is drawn there is mirrored.
 			if (abs(scene_z(uv, inv_projection) - q.z) < 0.2 + stride * 0.15) {
-				vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
-				return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+				return mirrored(uv);
 			}
+		}
+		if (behind <= 0.0) {
+			hidden = vec2(-1.0);
+		} else if (hidden.x < 0.0) {
+			hidden = uv;
 		}
 		stride *= 1.23;
 	}
-	return vec4(0.0);
+	// It ended behind a house or a cliff: that is what the water shows, not the sky. Without this
+	// the water between the posts of a pier was sprinkled with white dots.
+	return hidden.x < 0.0 ? vec4(0.0) : mirrored(hidden);
 }
 #endif
 
@@ -170,21 +208,24 @@ void vertex() {
 	add_wave(world.xz, 0.0, 22.0, 0.05, h, grad);
 	add_wave(world.xz, 0.9, 14.0, 0.035, h, grad);
 	add_wave(world.xz, -1.2, 8.0, 0.015, h, grad);
-	VERTEX.y += h * wave_height;
-	NORMAL = normalize(vec3(-grad.x * wave_height, 1.0, -grad.y * wave_height));
+	float swell = wave_height;
+	if (bed_size > 0.0) {
+		swell *= smoothstep(0.04, 0.6, textureLod(bed_map, world.xz / bed_size + 0.5, 0.0).r);
+	}
+	rest_y = world.y;
+	VERTEX.y += h * swell;
+	NORMAL = normalize(vec3(-grad.x * swell, 1.0, -grad.y * swell));
 }
 
-// One four-pointed star per cell of the sea, each twinkling in its own time. The cells double
-// with the distance, so the stars stay a few pixels wide instead of turning into noise.
-float star_field(vec2 at, float away) {
-	float size = 0.3 * pow(2.0, floor(log2(max(away / 14.0, 1.0))));
-	vec2 id = floor(at / size);
-	float luck = fract(sin(dot(id, vec2(127.1, 311.7))) * 43758.5453);
-	float other = fract(luck * 71.7);
-	vec2 p = fract(at / size) - 0.5 - (vec2(luck, other) - 0.5) * 0.5;
-	float star = smoothstep(0.012, 0.0, abs(p.x * p.y)) * smoothstep(0.26, 0.02, length(p));
-	float twinkle = pow(max(sin(TIME * (1.6 + other * 2.4) + luck * 6.2831853), 0.0), 8.0);
-	return star * twinkle * step(0.45, fract(luck * 13.3));
+// Sun on the small facets of the waves: a facet shines when it lies halfway between the eye and
+// the sun, so the light gathers into a broken path by itself. Far off, where the facets are
+// smaller than a pixel, the bound widens and dims instead of flickering.
+float sun_facets(vec2 tilt, vec3 to_eye, float away) {
+	vec3 facet = normalize(vec3(tilt.x, 1.0, tilt.y));
+	float close = dot(facet, normalize(normalize(to_eye) + sun_glint.xyz));
+	float wide = mix(0.0003, 0.003, clamp(away / 90.0, 0.0, 1.0));
+	return smoothstep(1.0 - wide * 2.5, 1.0 - wide * 0.4, close)
+			* mix(1.0, 0.3, clamp(away / 90.0, 0.0, 1.0));
 }
 
 // Smooth value noise, for the broken road of the moon.
@@ -214,15 +255,25 @@ void fragment() {
 #endif
 	vec4 view = INV_PROJECTION_MATRIX * ndc;
 	view.xyz /= view.w;
-	float depth = max(VERTEX.z - view.z, 0.0);
+	float along_ray = max(VERTEX.z - view.z, 0.0);
+	// Metres of water standing over the bed. The view ray alone made a hand of water look bottomless
+	// from afar, with a hard edge; light bends down as it enters, so its path never gets much
+	// longer than this.
+	float column = rest_y - (INV_VIEW_MATRIX * vec4(view.xyz, 1.0)).y;
+	float depth = min(along_ray, max(column, 0.0) * 2.2);
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 	vec4 far_view = view;
 #else
 	vec4 far_view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, past, 1.0);
 	far_view.xyz /= far_view.w;
 #endif
-	float foam_depth = max(VERTEX.z - far_view.z, 0.0);
+	float far_column = max(rest_y - (INV_VIEW_MATRIX * vec4(far_view.xyz, 1.0)).y, 0.0);
+	float foam_depth = min(max(VERTEX.z - far_view.z, 0.0), far_column * 2.2);
 
+	if (silt > 0.0) {
+		float mud = moon_noise(world_xz * 0.55) * 0.7 + moon_noise(world_xz * 1.7 + 9.0) * 0.3;
+		depth *= mix(1.0, smoothstep(0.34, 0.62, mud), silt);
+	}
 	float deep = clamp(depth / depth_fade, 0.0, 1.0);
 	vec3 col = mix(shallow_color, deep_color, deep);
 
@@ -302,34 +353,57 @@ void fragment() {
 	vec3 up = normalize(NORMAL + TANGENT * ripple.x + BINORMAL * ripple.y);
 	vec3 ray = reflect(-VIEW, up);
 #endif
+	if (swell_lean > 0.0) {
+		// At a low angle the backs of the waves are hidden and the eye meets only the sides that
+		// lean towards it: they give back the sky higher up, not the pale haze of the horizon.
+		vec3 sky_up = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+		float high = clamp(dot(VIEW, sky_up), 0.0, 1.0);
+		NORMAL = normalize(NORMAL + (VIEW - sky_up * high) * swell_lean * (1.0 - high));
+	}
 	float mirror = 0.0;
+	// Where a bank or a house stands in the mirror there is no sky to give back.
+	float banks = 0.0;
 	vec3 seen = vec3(0.0);
 #ifdef WATER_MIRROR
 	// Foam hides the mirror: do not pay for the march under it.
 	if (reflection_strength > 0.0 && FRONT_FACING && foam < 0.95) {
 		vec4 hit = reflection(VERTEX, ray, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
-		float facing = clamp(dot(up, VIEW), 0.0, 1.0);
-		mirror = hit.a * reflection_strength * mix(1.0, 0.7, facing) * (1.0 - foam);
+		// Water gives back little when one looks down into it and nearly all of it at a low angle.
+		float grazing = pow(1.0 - clamp(dot(up, VIEW), 0.0, 1.0), 1.6);
+		mirror = hit.a * reflection_strength * mix(0.16, 1.0, grazing) * (1.0 - foam);
+		banks = hit.a * reflection_strength;
 		seen = hit.rgb;
+		// Crowns that fade are drawn after the copy of the screen was taken: it is black where they
+		// stand. There the water keeps its own dark colour, which is what shows under a tree.
+		mirror *= smoothstep(0.0, 0.012, max(seen.r, max(seen.g, seen.b)));
 	}
 #endif
 
 	// From far off the sky and the sun on the thin course drew it as one white scratch.
-	mirror *= 1.0 - distant;
+	// The ground is a grid of one metre: on a steep bank its triangles cut the water in straight
+	// lines. The water line wanders over the first centimetres and leaves wet ground behind it.
+	float line = 1.0;
+	if (!river) {
+		// Long slow bays: the fine tear of the foam would leave spots on flat mud.
+		float bay = moon_noise(world_xz * 1.3) * 0.7 + moon_noise(world_xz * 3.7 + 5.0) * 0.3;
+		line = smoothstep(0.0, wet_rim, column - wet_rim * 0.78 * smoothstep(0.25, 0.75, bay));
+	}
+	mirror *= (1.0 - distant) * mix(0.35, 1.0, line);
 	ALBEDO = col * (1.0 - mirror);
 	EMISSION = seen * mirror;
 	ROUGHNESS = mix(roughness, 1.0, max(foam, distant));
-	SPECULAR = sky_shine * (1.0 - distant);
+	SPECULAR = sky_shine * (1.0 - distant) * (1.0 - banks) * mix(0.35, 1.0, line);
 	if (glitter > 0.0 && sun_glint.w > 0.0) {
 		vec3 to_eye = CAMERA_POSITION_WORLD - (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		float toward = dot(normalize(-to_eye.xz), normalize(sun_glint.xz + vec2(1e-4)));
-		// A broad path under the sun and a few strays everywhere else.
-		float path = 0.12 + pow(max(toward, 0.0), 6.0);
 		// Over 1 the light is a land's own moon: it also lays a broken silver road on the sea.
 		float moon = step(1.0, sun_glint.w);
 		float shine = sun_glint.w - moon;
-		EMISSION += glitter_color * glitter * shine * path * 4.0
-				* star_field(world_xz + wind_field.xy * TIME * 0.1, length(to_eye));
+		// The swell of the two maps and one finer ripple, enough to break the path into sparks.
+		vec2 fine = texture(normal_b, uv * 17.0 - wind_field.xy * TIME * 0.05).xy - 0.5;
+		vec2 tilt = ((na.xy + nb.xy - 1.0) * 0.4 + fine * 0.6) * clamp(wind_field.z, 0.5, 1.8);
+		EMISSION += glitter_color * glitter * shine * 5.0 * (1.0 - foam) * (1.0 - banks)
+				* sun_facets(tilt, to_eye, length(to_eye));
 		if (moon > 0.0) {
 			// Short strokes of light across the road, irregular like brush marks.
 			vec2 at = vec2(world_xz.x * 0.45, world_xz.y * 1.5 + sin(world_xz.x * 0.23) * 2.0);
@@ -349,5 +423,28 @@ void fragment() {
 				+ 0.08 * sin(UV.y * 4.3 + UV.x * 2.0);
 		rim_fade = smoothstep(bank, bank - 0.2, abs(UV.x - 0.5) * 2.0);
 	}
-	ALPHA = clamp(body + foam, 0.0, 1.0) * rim_fade;
+	float cover = clamp(body + foam, 0.0, 1.0) * line;
+	// The last centimetres are a film that wets the bed and thins out to nothing; it breathes by a
+	// few millimetres, so the edge creeps on flat mud instead of jumping.
+	float creep = 0.006 * sin(TIME * 0.7 + tear * 7.0);
+	float film = 1.0;
+	if (!river) {
+		film = max(smoothstep(0.0, 0.03, column + creep), foam * smoothstep(0.0, 0.01, column + creep));
+	}
+#ifdef WATER_MIRROR
+	// The bed itself, bent by the ripples: never something that stands in front of the water.
+	vec2 bend = (na.xy + nb.xy - 1.0) * refraction * clamp(depth, 0.0, 1.0) / max(-VERTEX.z * 0.35, 1.0);
+	vec2 under = SCREEN_UV + bend;
+	if (scene_z(under, INV_PROJECTION_MATRIX) > VERTEX.z) {
+		under = SCREEN_UV;
+	}
+	float seen_through = (1.0 - cover) * (1.0 - mirror);
+	EMISSION += textureLod(screen_texture, under, 0.0).rgb * SOAKED * seen_through;
+	ALBEDO *= cover;
+	ALPHA = film * rim_fade;
+#else
+	float veil = 1.0 - (1.0 - cover) * SOAKED;
+	ALBEDO *= cover / veil;
+	ALPHA = veil * film * rim_fade;
+#endif
 }

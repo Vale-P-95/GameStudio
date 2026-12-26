@@ -86,9 +86,9 @@ const POOL_LOOK := {
 	"deep_color": Color("#04697E"),
 	"shallow_color": Color("#1FBCA6"),
 	"foam_color": Color("#F2FBF6"),
-	"depth_fade": 2.8,
-	"alpha_shallow": 0.30,
-	"alpha_deep": 0.82,
+	"depth_fade": 3.4,
+	"alpha_shallow": 0.18,
+	"alpha_deep": 0.76,
 	"sky_shine": 0.18,
 	"foam_distance": 0.24,
 	"foam_bands": 3.0,
@@ -96,7 +96,7 @@ const POOL_LOOK := {
 	"wave_strength": 0.42,
 	"fresnel_strength": 0.10,
 	"fresnel_color": Color("#BFE6E4"),
-	"reflection_strength": 0.55,
+	"reflection_strength": 0.8,
 }
 const STREAM_LOOK := {
 	"water_color": Color("#1C7F86"),
@@ -104,7 +104,7 @@ const STREAM_LOOK := {
 	"foam_color": Color("#F4FBF8"),
 	"flow_speed": 0.9,
 	"mirror": 0.5,
-	"clearness": 0.7,
+	"clearness": 0.8,
 	"threads": 0.45,
 }
 const DECK_THICKNESS := 0.16
@@ -420,6 +420,7 @@ func _build_streams() -> void:
 		stream.name = course
 		stream.setup(courses[course][0], float(courses[course][1]), height_at, STREAM_LOOK)
 		add_child(stream)
+		ground.run_water(stream)
 	var falls: Array = data["falls"]
 	for i in falls.size():
 		var spec: Dictionary = falls[i]

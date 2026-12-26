@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Acqua (26/12, PR 840):** riflessi più netti di barca e ghiaccio, luccichio del sole sulle onde al posto delle stelline.
 - **Superfici con volume (26/12):** pelli cucite, legno scrostato e pietra di campo; rupi e massi con licheni e fratture, neve battuta con impronte. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** gabbiani sulla baia e sul faro, corvi al campo, zigoli e lepri bianche, brina che luccica, neve fine, pelli e bandiere mosse dal vento. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Secondo passaggio sulla tavola (26/12):** campo raccolto attorno a un solo falò basso (`tavola.py`): quattro tende più grandi ad arco, casa lunga a (-2,2; 16,4) girata di 32° e a scala 1,2, casa di zolle a (9,4; 27,8), due stenditoi, una slitta, 82 pezzi sparsi in meno; la scala dello sperone si legge contro il cielo e la riva scende in diagonale. Restano lontani dalla tavola: colori più caldi e chiari (luce), striscia di ghiaccio blu della vernice comune, neve sul tetto di zolle.

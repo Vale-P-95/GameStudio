@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Acqua (26/12, PR 840):** la cisterna mostra il fondo di terra e non ha più erba dentro, ruscelli limpidi.
 - **Superfici con volume (26/12):** intonaco ocra, argilla e pietra di campo sulle case; massi, lastre e rupi di arenaria con grana e strati. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** stendardi e insegne che seguono la raffica, piccioni attorno alla piccionaia, corvi sul villaggio vuoto, nibbi, pula e semi di cardo nell'aria, api alle arnie. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Ricomposta sulla tavola (26/12):** borgo sotto la rovina inquadrato come la sua tavola (`recompose_borgo.py`, che riscrive solo il colle): torre a destra sopra tutto, grande arco, mura che scendono, orto delle arnie a mezza costa, sorgente e ruscello, scala larga. Da fare: piazza (bisogna arretrare la fila sud di circa 8 m) e cortile dei mestieri (spostare il carradore). Prima e dopo: `production/qa/evidence/environments/hollow-plains-tavola-2026-12-26.jpg`.
