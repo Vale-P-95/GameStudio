@@ -84,3 +84,14 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-2-floe-2026-12-
 
 - `extra_vita.py`: gruppi con una funzione, vicino a chi li usa. Stenditoi fra il banco del pesce e la cucina; sosta delle slitte dove la strada entra nel campo, con finimenti e casse scaricate; umiak rovesciato a riparare sulla riva; legna e racchette davanti alle tende.
 - `gen_camp.py`, `tracks()`: le piste battute e le orme seguono i giri veri dei paesani. Se un giro cambia, si rilancia `gen_layout.py --install`.
+
+## Interni
+
+| Edificio | Stanza | Cosa la rende riconoscibile |
+|---|---|---|
+| Avamposto (`floe_outpost`) | `floe_outpost_room` | Posto di guardia della Cancelleria (PR 756) |
+| Ghiacciaia (`floe_ice_house`) | `floe_ice_cellar` | Pesce e carne sotto ghiaccio (PR 756) |
+| Casa lunga di ossa (`floe_bone_hall`) | `floe_bone_hall` | Volta di costole di balena; il fumo esce dal colmo aperto sull'aurora |
+| Casa di zolle (`floe_sod_house`) | `floe_sled_shop` | Slitta sui cavalletti, arpioni alla parete, botola sull'acqua per la pesca |
+
+Tavola approvata: `floe-interni-1-casa-lunga-e-officina.jpg`. Immagini: `production/qa/evidence/environments/floe-interni-2026-12-26.jpg`.

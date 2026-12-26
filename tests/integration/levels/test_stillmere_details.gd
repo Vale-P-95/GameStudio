@@ -207,6 +207,13 @@ func test_the_turned_cloak_breaks_the_false_lights() -> void:
 		marsh.advance(0.1, null, 19.0)
 	assert_int(marsh.state).is_equal(MarshLights.State.REVEALED)
 	assert_bool(marsh.way.visible).is_true()
+	# The gleams go out softly: smaller at every step, and gone when the fade is over.
+	var fading := marsh.lights[0].scale.x
+	marsh.advance(0.1, null, 19.0)
+	assert_float(marsh.lights[0].scale.x).is_less(fading)
+	for i in ceili(MarshLights.LIGHTING * 10.0):
+		marsh.advance(0.1, null, 19.0)
+	assert_int(marsh.state).is_equal(MarshLights.State.REVEALED)
 	for light in marsh.lights:
 		assert_bool(light.visible).is_false()
 	marsh.advance(0.1, null, 9.0)

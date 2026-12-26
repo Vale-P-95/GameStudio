@@ -7,6 +7,7 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/scrivenhold/data/"
 const OBJECTS_PATH := DATA_DIR + "scrivenhold_objects.json"
+const ROOMS_PATH := DATA_DIR + "scrivenhold_rooms.json"
 const PEOPLE_PATH := DATA_DIR + "scrivenhold_people.json"
 const SERVICES_PATH := DATA_DIR + "scrivenhold_services.json"
 const ASSET_DIR := "res://assets/art/3d/environments/scrivenhold/"
@@ -219,9 +220,9 @@ func _build_level_content() -> void:
 	add_child(LandServices.create(SERVICES_PATH, height_at))
 
 
-## The paper makers of the canal court: the only house of the city with a furnished inside so far.
+## The houses of the city with a furnished inside: the bindery, the lock house and four wings.
 func _furnished_houses() -> Array[Node3D]:
-	var houses: Array[Node3D] = []
+	var houses := HouseRooms.furnish(objects, ROOMS_PATH)
 	for house in objects.buildings():
 		for door: Dictionary in house.get_meta(&"doors"):
 			if door.has("room") and not house in houses:

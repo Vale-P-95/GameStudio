@@ -57,9 +57,10 @@ const COLOURS := {
 }
 const NO_TINT := Color(1.0, 1.0, 1.0)
 const GLOW := Color(0.86, 0.95, 0.62)
-## Sparks of the dance, and how far they are drawn (m).
+## Sparks of the dance, how far they are drawn and where they start to fade (m).
 const SPARKS := 34
 const SPARKS_SEEN := 40.0
+const SPARKS_WHOLE := 28.0
 const PASS := "res://audio/sfx/sfx_fairy_pass_%02d.wav"
 ## Seconds between two passes that are heard while they dance.
 const PASS_EVERY := Vector2(4.5, 9.0)
@@ -77,6 +78,8 @@ var _clock: DayNightCycle
 var _light: OmniLight3D
 var _sparks: InkSparks
 var _glint := 0.0
+## Share of the sparks that the distance leaves.
+var _sparks_near := 1.0
 ## A rustle of wings on each fairy, and whether it has set off since the mood changed.
 var _wings: Array[AudioStreamPlayer3D] = []
 var _off: Array[bool] = []
@@ -150,6 +153,12 @@ static func is_dance_hour(hour: float) -> bool:
 	return hour >= DUSK or hour < DAWN
 
 
+## Share of its size a fairy shows from `far` metres: it shrinks away past the distance where
+## it falls asleep.
+static func shown_from(far: float, whole: float, gone: float) -> float:
+	return 1.0 - smoothstep(whole, gone, far)
+
+
 ## True when Wren at `gap` metres and `speed` m/s, or with her weapon at work, scares them.
 static func scares(gap: float, speed: float, fighting: bool) -> bool:
 	if gap < TOO_CLOSE:
@@ -160,8 +169,9 @@ static func scares(gap: float, speed: float, fighting: bool) -> bool:
 func _process(delta: float) -> void:
 	var eye := get_viewport().get_camera_3d()
 	var far := eye.global_position.distance_to(global_position) if eye != null else 0.0
+	_sparks_near = shown_from(far, SPARKS_WHOLE, SPARKS_SEEN)
 	for fairy in fairies:
-		fairy.visible = far < SHOWN_WITHIN
+		fairy.shown = shown_from(far, AWAKE_WITHIN, SHOWN_WITHIN)
 		fairy.rest(far > AWAKE_WITHIN)
 	if far > AWAKE_WITHIN:
 		return
@@ -275,7 +285,7 @@ func _shine(delta: float) -> void:
 	_light.light_energy = move_toward(_light.light_energy, 0.55 if lit else 0.0, delta * 0.25)
 	_light.visible = _light.light_energy > 0.0
 	_glint = move_toward(_glint, 1.0 if lit else 0.0, delta * 0.45)
-	_sparks.set_strength(_glint)
+	_sparks.set_strength(_glint * _sparks_near)
 
 
 ## The light of the dance: a faint lamp, sparks of gold ink that spiral up and a ring of light

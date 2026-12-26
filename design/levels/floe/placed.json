@@ -896,7 +896,7 @@
 {"k": "floe_backpack", "x": 19.02, "z": 23.53, "yaw": 342.4, "zone": "cargo"},
 {"k": "floe_pack_sled", "x": 114.57, "z": 50.15, "yaw": 217.4, "zone": "cargo"},
 {"k": "floe_chests", "x": 112.34, "z": 44.98, "yaw": 265.3, "zone": "cargo"},
-{"k": "floe_sacks", "x": 113.17, "z": 47.41, "yaw": 249.8, "zone": "cargo"},
+{"k": "floe_sacks", "x": 113.57, "z": 48.65, "yaw": 249.8, "zone": "cargo"},
 {"k": "floe_buckets", "x": 111.54, "z": 50.08, "yaw": 204.5, "zone": "cargo"},
 {"k": "floe_sled_chest", "x": -8.38, "z": -35.58, "yaw": 229.4, "zone": "cargo"},
 {"k": "floe_sacks", "x": -14.92, "z": -29.42, "yaw": 190.7, "zone": "cargo"},

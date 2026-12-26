@@ -207,7 +207,7 @@ func _flee(from: Vector3) -> void:
 func _go_away() -> void:
 	state = State.AWAY
 	_spent = true
-	body.visible = false
+	body.fade_away(GATHER_TIME)
 	body.voice.sob.stop()
 	ray.leave()
 

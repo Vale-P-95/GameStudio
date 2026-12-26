@@ -127,7 +127,7 @@
   "hold_arch_wax_bench": {"kit": "hold_arch_wax_bench", "shape": "", "size": [2.3, 2.1, 1.5], "collide": "kit", "visible_to": 90, "shadow": false, "steps": [16, 42], "far_shadow": false},
   "hold_arch_wax_press": {"kit": "hold_arch_wax_press", "shape": "", "size": [2.3, 2.4, 1.1], "collide": "kit", "visible_to": 90, "shadow": false, "steps": [16, 42], "far_shadow": false},
   "hold_arch_wax_channel": {"kit": "hold_arch_wax_channel", "shape": "", "size": [4.4, 1.7, 1.2], "collide": "kit", "visible_to": 90, "shadow": false, "steps": [16, 42], "far_shadow": false},
-  "hold_mill_house": {"kit": "hold_mill_house", "shape": "", "size": [11.4, 9.2, 7.4], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64]},
+  "hold_mill_house": {"kit": "hold_mill_house", "shape": "", "size": [11.4, 9.2, 7.4], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64], "ways": [{"room": "sh_lock_keeper", "at": [-2.03, 0.0, 2.6], "yaw": 0.0, "width": 1.36}]},
   "hold_mill_wheel": {"kit": "hold_mill_wheel", "shape": "", "size": [2.0, 1.8, 3.6], "collide": "kit", "visible_to": 90, "shadow": false, "steps": [16, 42], "far_shadow": false},
   "hold_mill_dryshed": {"kit": "hold_mill_dryshed", "shape": "", "size": [9.8, 4.8, 5.9], "collide": "kit", "visible_to": 700, "shadow": true, "building": true, "lod": [26, 64]},
   "hold_mill_cottage_a": {"kit": "hold_mill_cottage_a", "shape": "", "size": [5.9, 5.7, 5.7], "collide": "kit", "visible_to": 90, "shadow": true, "steps": [16, 42], "far_shadow": false},

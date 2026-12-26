@@ -7,6 +7,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Luce portata verso le tavole: notte blu profondo con ambra, mercato caldo con ombre viola, tramonto blu viola senza rosa (`scrivenhold_light_presets.json`). Costo in QHD da misurare.
 - Cortecce nuove con rilievo vero su il tiglio con le lanterne e sugli alberelli in vaso, sulle viti e sulle edere: [elenco](../../design/art/cortecce-per-terra.md).
 - Bottega dei cartai visitabile, con stenditoio al piano di sopra (PR 756).
+- Interni (26/12): stanza del guardiano della chiusa (`hold_mill_house`) e alloggio dei copisti dietro quattro porte delle ali lunghe (`scrivenhold_rooms.json`). Le altre case restano chiuse.
 - Cartai, scalinata dei lampionai, archivi a ovest, borgo; chiostro, montacarichi e torre con una funzione (PR 762).
 
 ## Decisioni e perché

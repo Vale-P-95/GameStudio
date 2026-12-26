@@ -32,12 +32,14 @@
 class_name VillagerRoutine
 extends Node3D
 
-enum Phase { WALK, TURN, SIT_DOWN, STAY, STAND_UP }
+enum Phase { WALK, TURN, SIT_DOWN, STAY, STAND_UP, GO_IN }
 
 ## Radius and height of the body that Wren bumps into (m).
 const BODY := Vector2(0.28, 1.4)
 ## Closer than this to a point of the walk, the next one is taken (m).
 const REACHED := 0.12
+## Seconds to fade away at the door of the house, and to come back in the morning.
+const DOOR_TIME := 0.7
 ## A villager walking stops when Wren stands this close in front (m).
 const POLITE := 1.0
 ## How they gain and lose speed, in walking speeds per second.
@@ -121,6 +123,8 @@ var _restless := 6.0
 var _handled := false
 var _floor := NAN
 var _firm := Vector2.INF
+## How much of them shows: less than 1 only at the door.
+var _shown := 1.0
 
 
 ## `data` is one entry of "people"; the villager starts at the first step, or at "start".
@@ -190,6 +194,13 @@ func follow_hour(hour: float, at_once := false) -> void:
 func advance(delta: float, wren: Node3D) -> void:
 	if at_home:
 		return
+	if phase == Phase.GO_IN:
+		_show_share(_shown - delta / DOOR_TIME)
+		if _shown <= 0.0:
+			_enter()
+		return
+	if _shown < 1.0:
+		_show_share(_shown + delta / DOOR_TIME)
 	_look(wren)
 	# Whoever has something in hand puts it down first.
 	var setting := phase == Phase.STAY and current().has("leave") and _left > 0.0
@@ -237,6 +248,8 @@ func come_out(seen := true) -> void:
 	_called = false
 	if not at_home and not _going_home:
 		return
+	if at_home and seen:
+		_show_share(0.0)
 	at_home = false
 	_going_home = false
 	show()
@@ -253,6 +266,24 @@ func come_out(seen := true) -> void:
 	var way := _way_home(0).duplicate()
 	way.reverse()
 	_go_to_step(way)
+
+
+## Where the first step of the part of the day that is about to begin is done.
+func first_place() -> Vector3:
+	var start: Dictionary = (person["day"][_next_part]["steps"] if person.has("day") else steps())[0]
+	if not start.has("at"):
+		return villager.position
+	return Vector3(float(start["at"][0]), villager.position.y, float(start["at"][1]))
+
+
+func _show_share(share: float) -> void:
+	share = clampf(share, 0.0, 1.0)
+	if share == _shown:
+		return
+	_shown = share
+	var gone := 1.0 - smoothstep(0.0, 1.0, _shown)
+	for part: GeometryInstance3D in villager.find_children("*", "GeometryInstance3D", true, false):
+		part.transparency = gone
 
 
 func _way_home(from: int) -> Array:
@@ -538,11 +569,8 @@ func _give_way() -> float:
 func _arrive() -> void:
 	villager.animator.speed_scale = 1.0
 	villager.feet.in_gait = false
-	if _going_home:
-		_enter()
-		return
 	villager.play(_idle())
-	phase = Phase.TURN
+	phase = Phase.GO_IN if _going_home else Phase.TURN
 
 
 func _in_the_way(wren: Node3D) -> bool:
@@ -680,6 +708,7 @@ func _seat_spot(data: Dictionary) -> Vector3:
 ## Straight to the current step, with no walk: at the start and out of sight.
 func _place() -> void:
 	_at_ease()
+	_show_share(1.0)
 	if current().has("at"):
 		_floor = _height_of(current()["at"], current().get("by", ""))
 		villager.position = _on_ground(_point(current()["at"]))
