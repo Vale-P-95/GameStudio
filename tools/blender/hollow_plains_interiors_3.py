@@ -130,7 +130,7 @@ def tithe_barn(R):
     [box(m, R, (lerp(-X, lx, (i+.5)/11), 0, lz-.03), ((lx+X)/11-.006, 2*Y-.1, .06), R.choice(('#A87A4A', '#B58654', '#9C7044')), 1, bev=.008) for i in range(11)]; [box(m, R, ((lx-X)/2, y, lz-.16), (lx+X, .16, .20), w, bev=.025) for y in (-2.72, -1.4, 0, 1.4, 2.72)]; box(m, R, (lx, 0, lz-.16), (.22, 2*Y, .26), w, 1, bev=.035); rm.box((-X, -Y, lz-.28), (lx, Y, lz))
     for y in (-2.35, .55):
         box(m, R, (lx, y, lz/2-.1), (.22, .22, lz-.2), w, 2, bev=.03); rm.box((lx-.11, y-.11, 0), (lx+.11, y+.11, lz)); [seg(m, R, (lx, y+s_*.08, lz-.95), (lx, y+s_*.58, lz-.24), (.12, .13), w) for s_ in (-1, 1)]
-    sy = 1.32; p0, p1 = Vector((-.92, sy, 0)), Vector((lx+.02, sy, lz)); rm.info['ramp'] = [tuple(p0), tuple(p1), .86]
+    sy = 1.32; p0, p1 = Vector((-.50, sy, 0)), Vector((lx+.02, sy, lz)); rm.info['ramp'] = [tuple(p0), tuple(p1+(p1-p0)*.025), .86]
     for s_ in (-1, 1): seg(m, R, p0+Vector((0, s_*.42, -.02)), p1+Vector((0, s_*.42, .10)), (.08, .20), '#7A5236', .02)
     for i in range(1, 11): q = i/11; box(m, R, tuple(lerp(p0[k], p1[k], q) for k in range(3)), (.24, .80, .05), '#A67648', 1, bev=.012)
     for y0_, y1_ in ((-Y+.05, sy-.5), (sy+.5, Y-.05)):                                                  # parapetto del fienile
@@ -141,7 +141,7 @@ def tithe_barn(R):
     g = b; box(g, R, (-4.1, -.2, 5.42), (.13, 3.7, .15), w, 1); turn_x(g, (-4.1, -1.5, 5.12), .13, .06, '#8E6440'); rope(g, (-4.1, -1.63, 5.12), (-4.1, -1.66, 3.75), '#C9A468', .016); rope(g, (-4.1, -1.37, 5.12), (-4.1, -1.34, 3.35), '#C9A468', .016); ring_rod(g, (-4.1, -1.34, 3.27), .075, .016, IRONC, 10, 'y')
     # arredi
     red = '#B0463A'; on_wall(rm, F, 'WallLeft', p_sack_pile(R, (4, 3, 2), '#CDB083', red), 1.55, out=.62); on_wall(rm, F, 'WallBack', p_sack_pile(R, (3, 2, 1), '#C6A878', red), 1.55, out=.55); on_wall(rm, F, 'WallBack', p_sack_pile(R, (3, 2), '#D3BC8E', red), 3.35, out=.60); on_wall(rm, F, 'WallLeft', p_barn_tools(R, 2.1), 4.15, .05, out=.05, solid=False)
-    on_wall(rm, F, 'WallLeft', p_trunk(R, .9, .55, .62, '#8A5A38', IRONC), 3.45, out=.50); on_wall(rm, F, 'WallBack', p_winnower(R), 6.35, out=.95); on_wall(rm, F, 'WallBack', p_grain_bay(R, 1.78, .95), 8.68, out=.30); rm.put(p_harvest_wagon(R), 4.75, 1.72, 180)
+    on_wall(rm, F, 'WallLeft', p_trunk(R, .9, .55, .62, '#8A5A38', IRONC), 3.45, out=.50); on_wall(rm, F, 'WallBack', p_winnower(R), 6.20, out=.52); on_wall(rm, F, 'WallBack', p_grain_bay(R, 1.78, .95), 8.68, out=.30); rm.put(p_harvest_wagon(R), 4.75, 1.72, 180)
     rm.put(p_big_scale(R), 5.15, -1.55, 90); rm.put(p_crate(R, .55, .34, STRAWC), 1.95, -1.95, 14); rm.put(p_crate(R, .48, .30, None), 2.75, -1.55, -20); rm.put(p_crate(R, .48, .30, '#D6762C'), 2.55, -2.4, 40)
     m = MB(); [sheaf(m, R, x, y, 0, s_, q, q2) for x, y, s_, q, q2 in ((0, 0, 1.05, 4, 0), (.34, .05, .95, 0, 6), (.15, -.28, 1.0, -5, 3))]; rm.put(m, -1.95, -2.35); rm.put(p_straw(R, 'broom'), lx+.20, -.05+.6, 90, 1.15, 'Base', False, 1.5)
     rm.put(p_bucket(R, .18, .32), -2.7, -2.4); on_wall(rm, F, 'WallRight', p_straw(R, 'ring'), 1.3, 1.75, solid=False, out=.05)

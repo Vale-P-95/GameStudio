@@ -212,13 +212,13 @@ def herbalist_cellar(R):
         with tint(g, '#5E5A44'): sheet(g, f, 8, 8, PLASTER, lambda u, v: .8+.35*n3((u*3+a0, v*4, 5), 2.), lambda u, v: (tri_wave(u*1.2), v), flip=True)
     at(p_still(R), 146, .70, rz=4); at(p_spring(R), 101, .02); at(p_mushroom_logs(R), 48, .10); at(p_seed_shelf(R), 3, .05); rm.put(p_stone_table(R), .75, -.85, 15)
     # scala di legno sul lato sinistro, sale verso la botola
-    p0, p1 = Vector((-2.35, -1.55, 0)), Vector((-2.42, .55, 2.42)); v = p1-p0; n = 10; pitch = math.atan2(v.z, v.y); wl = rm.g['WallFront']
-    for sx in (-1, 1): root(b, R, [tuple(p0+Vector((sx*.36, 0, 0))), tuple((p0+p1)/2+Vector((sx*.36, 0, -.06))), tuple(p1+Vector((sx*.36, 0, 0)))], .075, .06, '#6E5238', 0)
-    for i in range(n): box(b, R, tuple(p0+v*(i+.7)/n), (.84, .25, .055), R.choice(('#94704A', '#86623E')))
-    root(b, R, [tuple(p0+Vector((.40, .1, .95))), tuple(p0+v*.5+Vector((.44, 0, .92))), tuple(p1+Vector((.40, -.1, .80)))], .035, .028, '#8A6A48', 0); [root(b, R, [tuple(p0+v*t+Vector((.40, 0, 0))), tuple(p0+v*t+Vector((.45, .03, .5))), tuple(p0+v*t+Vector((.42, 0, .93)))], .03, .024, '#8A6A48', 0) for t in (.08, .5, .92)]
+    p0, p1 = Vector((-1.66, -1.52, 0)), Vector((-2.42, .55, 2.42)); v = p1-p0; hd = math.atan2(v.y, v.x)-math.pi/2; Q = lambda x, y, z: Matrix.Rotation(hd, 3, 'Z') @ Vector((x, y, z)); n = 10; pitch = math.atan2(v.z, v.y); wl = rm.g['WallFront']
+    for sx in (-1, 1): root(b, R, [tuple(p0+Q(sx*.36, 0, 0)), tuple((p0+p1)/2+Q(sx*.36, 0, -.06)), tuple(p1+Q(sx*.36, 0, 0))], .075, .06, '#6E5238', 0)
+    for i in range(n): box(b, R, tuple(p0+v*(i+.7)/n), (.84, .25, .055), R.choice(('#94704A', '#86623E')), 0, Matrix.Rotation(hd, 4, 'Z'))
+    root(b, R, [tuple(p0+Q(.40, .1, .95)), tuple(p0+v*.5+Q(.44, 0, .92)), tuple(p1+Q(.40, -.1, .80))], .035, .028, '#8A6A48', 0); [root(b, R, [tuple(p0+v*t+Q(.40, 0, 0)), tuple(p0+v*t+Q(.45, .03, .5)), tuple(p0+v*t+Q(.42, 0, .93))], .03, .024, '#8A6A48', 0) for t in (.08, .5, .92)]
     rm.info['ramp'] = [list(p0), list(p1), .9]
     with on_in(wb, ap-.13, 157.5, 1.92): grate_window(wb, R, .6, .30)
-    for d, s_, f_, q in ((228, 1.4, None, .45), (242, 1.1, '#F0EAD8', .42), (315, 1.4, None, .5), (330, 1.2, None, .42), (76, 1.2, None, .30), (124, 1.0, '#F0EAD8', .35), (27, 1.0, None, .35)): m = MB(); plant(m, R, 0, 0, 0, s_, f_, 1.4); at(m, d, q, solid=False)
+    for d, s_, f_, q in ((270, 1.4, None, .45), (256, 1.1, '#F0EAD8', .42), (315, 1.4, None, .5), (330, 1.2, None, .42), (76, 1.2, None, .30), (124, 1.0, '#F0EAD8', .35), (27, 1.0, None, .35)): m = MB(); plant(m, R, 0, 0, 0, s_, f_, 1.4); at(m, d, q, solid=False)
     rm.put(p_basket(R, .27, .24, 'straw'), -.15, -1.45); m = MB(); lantern_on(m, R, 0, 0, 0, 1.25); rm.put(m, .55, -2.25, solid=False)
     with put(b, -.75, -2.0, .035, -14): [box(b, R, (-.40+.036*i, 0, .008), (.032, .55, .014), R.choice((STRAWC, '#B99A50')), 1, bev=.004) for i in range(23)]
     for d, q, z, c, L in ((132, .75, 2.25, '#A8865A', .55), (118, .9, 2.30, '#A07E50', .5), (74, .9, 2.45, '#C9A058', .45), (28, .7, 2.2, '#C9B08A', .5)): m = MB(); bunch(m, R, 0, 0, 0, c, L, .15); at(m, d, q, z, 'WallBack', False)
