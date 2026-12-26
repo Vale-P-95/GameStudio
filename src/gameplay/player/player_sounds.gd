@@ -39,7 +39,7 @@ const TAKES := {
 	&"wren_step_leaves": 5,
 	&"wren_step_snow": 5,
 	&"wren_step_ice": 5,
-	&"wren_step_sand": 2,
+	&"wren_step_sand": 6,
 	&"wren_bow_draw": 2,
 	&"wren_bow_release": 5,
 	&"wren_blade_hit": 6,

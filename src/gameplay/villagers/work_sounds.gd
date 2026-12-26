@@ -23,6 +23,12 @@ const WORK: Dictionary[StringName, String] = {
 	&"Turn_Crank": "res://audio/sfx/sfx_work_crank_%02d.wav",
 	&"Wash_Cloth": "res://audio/sfx/sfx_work_wash_%02d.wav",
 	&"Rake_Yard": "res://audio/sfx/sfx_work_rake_%02d.wav",
+	&"Scatter_Feed": "res://audio/sfx/sfx_work_feed_%02d.wav",
+	&"Rod_Fishing": "res://audio/sfx/sfx_work_rod_%02d.wav",
+	&"Twist_Rope": "res://audio/sfx/sfx_work_twist_%02d.wav",
+	&"Knead": "res://audio/sfx/sfx_work_knead_%02d.wav",
+	&"Sitting_Whittle": "res://audio/sfx/sfx_work_whittle_%02d.wav",
+	&"Spin_Thread": "res://audio/sfx/sfx_work_spindle_%02d.wav",
 }
 
 ## The six pulls of the two hands on a rope.
@@ -34,7 +40,7 @@ const HAUL: Array[float] = [0.003, 0.169, 0.351, 0.532, 0.696, 0.849]
 ## found by StrikeTiming.
 const STROKES: Dictionary[StringName, Array] = {
 	&"Hoe_Row": [0.155, 0.425, 0.685],
-	&"Sweep": [0.137, 0.457, 0.932],
+	&"Sweep": [0.01, 0.214, 0.535],
 	&"Hammer_Wall": [0.12, 0.19, 0.265, 0.42, 0.515, 0.62],
 	&"Saw": [0.12],
 	&"Plane_Wood": [0.085, 0.52],
@@ -49,6 +55,13 @@ const STROKES: Dictionary[StringName, Array] = {
 	&"Turn_Crank": [0.01, 0.239, 0.492, 0.785],
 	&"Wash_Cloth": [0.01, 0.12, 0.29, 0.42],
 	&"Rake_Yard": [0.09, 0.385, 0.665],
+	&"Sitting_Weave": [0.674],
+	&"Scatter_Feed": [0.19, 0.59],
+	&"Rod_Fishing": [0.545],
+	&"Twist_Rope": [0.005, 0.18, 0.365, 0.54],
+	&"Knead": [0.05, 0.376, 0.69],
+	&"Sitting_Whittle": [0.071, 0.393, 0.738],
+	&"Spin_Thread": [0.056, 0.185, 0.3225],
 }
 
 var _villager: Villager
