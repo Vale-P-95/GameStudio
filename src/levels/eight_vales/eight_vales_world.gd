@@ -575,11 +575,7 @@ func _build_atmosphere() -> void:
 
 ## The land's own theme and mountain wind (design/audio/identita-musicale.md).
 static func land_audio() -> LandAudio:
-	var bed := LandAudio.new()
-	bed.name = "LandAudio"
-	bed.music = load(THEME)
-	bed.ambience = load(WIND_BED)
-	return bed
+	return LandAudio.create(THEME, WIND_BED)
 
 
 ## The theme and mountain wind over the whole land, the roar at the foot of each fall and the

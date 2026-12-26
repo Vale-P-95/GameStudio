@@ -40,11 +40,11 @@ Il combattimento vale per tutte le terre, quindi usa solo gli strumenti del grup
 | --- | --- | --- |
 | Stillmere | Re minore | nel gioco; versione B chiesta da Valerio per confronto |
 | Cedar Deep | La minore | scelto, nel gioco |
-| Hollow Plains | Mi minore | da ascoltare |
+| Hollow Plains | Mi minore | scelto, nel gioco |
 | Eight Vales | Si minore | versione A scelta da Valerio, nel gioco |
-| Narrows | Re minore | da rifare: fruscio da 27 a 45 s |
-| Floe | Mi minore | da ascoltare; mancano i bassi profondi chiesti |
-| Scrivenhold | Si minore | da rifare: monotona. Nuovo prompt in quattro scene, con un violoncello che prende il posto del clavicembalo |
+| Narrows | Re minore | scelta la versione ripulita di 35 s, nel gioco |
+| Floe | Mi minore | scelto, nel gioco; mancano i bassi profondi chiesti |
+| Scrivenhold | Si minore | da rifare: ripete sempre le stesse note. Nuovo prompt con una melodia diversa per ogni scena |
 | Combattimento | La minore | va bene per ora, Valerio lo riprende più avanti; serve anche un sistema che lo faccia partire |
 
 ## Metodo
@@ -53,5 +53,5 @@ Il combattimento vale per tutte le terre, quindi usa solo gli strumenti del grup
 2. Prompt compatto: tonalità, passo, strumenti, firma melodica con le note, gesto riconoscibile, sviluppo, umore, sala. Il gruppo suona dal primo all'ultimo secondo.
 3. Una sola generazione (`generations_count: 1`), poi misure con `tools/audio/music_measure.py`. Lo strumento segnala fruscio e buchi muti secondo per secondo. Le misure non sostituiscono l'ascolto di Valerio.
 4. Per il gioco: coda muta tagliata, volume a -20 LUFS come il tema di Stillmere, Ogg Vorbis.
-5. Un brano per terra deve cambiare: scene diverse per strumento, registro e forza. Un passo fisso senza contrasti risulta monotono (Scrivenhold, primo giro).
+5. Un brano per terra deve cambiare: scene diverse per strumento, registro e forza. Anche la melodia cambia: la firma di cinque note si sente all'inizio e alla fine, non in ogni frase (Scrivenhold, primo giro: «sempre le stesse note»).
 6. La pagina d'ascolto ha sempre la casella Tieni, le note per brano e il pulsante per copiare le scelte (richiesta di Valerio, 26/12).

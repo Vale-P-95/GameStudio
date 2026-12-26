@@ -868,4 +868,4 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 
 ### Temi delle altre terre e combattimento, 26/12 (ElevenLabs)
 
-`eleven_video_to_music_v1`, prompt più filmato delle tavole: Hollow Plains (due giri), Eight Vales (quattro versioni), Narrows, Floe, Scrivenhold, combattimento. Circa 5.700 crediti ElevenLabs, zero Higgsfield. Nel gioco solo Eight Vales, versione A (`audio/music/mus_eight_vales_theme_01.ogg`), da dichiarare come AI su Steam. Prompt completi, generazioni e misure in `assets/ai-generated/prompts/musica-terre-2026-12-26.md`; file in `/mnt/project-files/audio/colonne-sonore/`.
+`eleven_video_to_music_v1`, prompt più filmato delle tavole: Hollow Plains (due giri), Eight Vales (quattro versioni), Narrows, Floe, Scrivenhold, combattimento. Circa 5.700 crediti ElevenLabs, zero Higgsfield. Nel gioco Eight Vales versione A, Hollow Plains, Floe e Narrows ripulita (`audio/music/mus_<terra>_theme_01.ogg`), da dichiarare come AI su Steam. Prompt completi, generazioni e misure in `assets/ai-generated/prompts/musica-terre-2026-12-26.md`; file in `/mnt/project-files/audio/colonne-sonore/`.

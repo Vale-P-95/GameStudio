@@ -1,6 +1,6 @@
 # Colonne sonore delle terre e del combattimento (26/12/2026)
 
-Metodo approvato da Valerio il 26/12/2026: prompt più filmato delle tavole. ElevenLabs, `eleven_video_to_music_v1`, piano Starter. Visione comune: [`design/audio/identita-musicale.md`](../../../design/audio/identita-musicale.md). **Ascolto di Valerio, 26/12:** Eight Vales versione A scelta (nel gioco); Scrivenhold monotona, da rifare; Narrows ha un rumore di fondo, da rifare; combattimento va bene per ora, si riprende più avanti; Hollow Plains e Floe ancora senza giudizio. I brani nel gioco vanno dichiarati come AI su Steam.
+Metodo approvato da Valerio il 26/12/2026: prompt più filmato delle tavole. ElevenLabs, `eleven_video_to_music_v1`, piano Starter. Visione comune: [`design/audio/identita-musicale.md`](../../../design/audio/identita-musicale.md). **Ascolto di Valerio, 26/12:** Eight Vales versione A scelta (nel gioco); Scrivenhold monotona, da rifare; Narrows ha un rumore di fondo, da rifare; combattimento va bene per ora, si riprende più avanti; Hollow Plains e Floe ancora senza giudizio. **Scelte finali, stesso giorno:** Hollow Plains, Floe e Narrows ripulita (35 s) tenute e messe nel gioco. I brani nel gioco vanno dichiarati come AI su Steam.
 
 File tagliati e a -20 LUFS, originali e pagina di ascolto: `/mnt/project-files/audio/colonne-sonore/`. Filmati: `tools/audio/music_film.py`.
 
@@ -143,7 +143,7 @@ Sound: intimate close recording in a warm wooden hall, short natural reverb, aud
 
 ## Secondo giro, pronto e non ancora generato
 
-Stillmere versione B, Narrows e Scrivenhold. Il mese ElevenLabs è quasi finito (16:40 minuti su 17). Preventivo Higgsfield: `elevenlabs_video_to_music`, `music_v2_5`, 9 + 9,15 + 9,15 crediti, stessi filmati da 60 s. **Valerio ha scelto di aspettare il 22 gennaio 2027**, quando riparte il mese ElevenLabs: si generano allora con `eleven_video_to_music_v1`, una volta sola ciascuno. Filmati in `/mnt/project-files/audio/colonne-sonore/filmati/`.
+Stillmere versione B e Scrivenhold; Narrows più lunga solo se richiesta. Il mese ElevenLabs è quasi finito (16:40 minuti su 17). Preventivo Higgsfield: `elevenlabs_video_to_music`, `music_v2_5`, 9 + 9,15 + 9,15 crediti, stessi filmati da 60 s. **Valerio ha scelto di aspettare il 22 gennaio 2027**, quando riparte il mese ElevenLabs: si generano allora con `eleven_video_to_music_v1`, una volta sola ciascuno. Filmati in `/mnt/project-files/audio/colonne-sonore/filmati/`.
 
 ### Stillmere, versione B
 
@@ -163,7 +163,28 @@ Mood: a shallow misty lake, reeds, stilt houses of ferrymen, one warm lantern in
 Sound: intimate close recording in a warm wooden hall, soft natural reverb, clean quiet background, audible plucks, breath and bow, gentle dynamics that rise into the third scene and fall again, clear space in the middle range for footsteps and voices. Purely acoustic and instrumental, hand-played, old European folk colour.
 ```
 
-### Narrows, nuova
+### Scrivenhold, nuova
+
+Valerio, 26/12: «è monotona nel senso ripetitiva, sono sempre le stesse note per tutta la canzone». Il prompt di prima chiedeva la firma in ogni scena: ora la firma si sente solo all'inizio e alla fine, e ogni scena ha una melodia sua.
+
+```text
+Instrumental chamber-folk theme for an exploration video game, one continuous through-composed piece played by a small acoustic ensemble from the first second to the last. The melody keeps travelling to new places: four scenes, four different melodies, each with its own notes, contour, rhythm, harmony and leading instrument.
+
+Key and pulse: starts in B minor, 4/4, 76 BPM.
+
+Ensemble: harpsichord, dry and elegant; solo cello, warm and human; pizzicato violins and viola; double bass with deep, round, clearly audible low notes from the first bar.
+
+Scene one, the clock, B minor: the harpsichord states a short signature of five notes, B - C sharp - D - C sharp - B, once, then leaves it behind and unrolls a long winding line that climbs over an octave, over deep plucked double bass and a soft wooden tick. Quiet, precise, curious.
+Scene two, the city, D major moving to G major and A major: a new dancing melody for the pizzicato violins, built on wide upward leaps and quick syncopated answers, passed from violins to viola to harpsichord. Bright, elegant, busy, louder, chords changing every bar.
+Scene three, the person inside, E minor moving to C major and F sharp major: harpsichord and pizzicato give way to a new, slow, lyrical melody for the solo cello, long held notes that fall from its high register to its lowest string, free and aching, over swelling bowed double bass and rich changing harmony. The emotional heart of the piece and the greatest change of colour.
+Scene four, both together: the cello song and the dancing string melody are woven in counterpoint with running harpsichord passages, the harmony rises step by step to the fullest and most intense moment, then closes suddenly soft in B minor. The five-note signature returns once, on the harpsichord, and a low B from the double bass ends the piece with the film.
+
+Mood: a splendid city of archives where order has become an illness, courteous and cold on the surface, with one warm voice that keeps trying to be heard.
+
+Sound: intimate close recording in a warm wooden hall, short natural reverb, clean quiet background, wide dynamics from very soft to full, rich low end, varied phrase lengths, constantly developing melody and harmony, clear space in the middle range for footsteps and voices. Purely acoustic and instrumental, hand-played, old European folk and early-music colour.
+```
+
+### Narrows, più lunga (di riserva, da generare solo se Valerio la chiede)
 
 ```text
 Instrumental chamber-folk theme for an exploration video game, one continuous melodic piece played by a small acoustic ensemble from the first second to the last, with clear pitched notes and harmony in every bar.
@@ -179,25 +200,4 @@ Development: the concertina and pizzicato bass begin together at once. The hurdy
 Mood: two riverbanks with an old quarrel, stubborn and wry at first, then tender. A working harbour of wooden boats, warm and dignified, never comic, never a drinking dance.
 
 Sound: clean, clear studio-quality recording in a warm wooden hall, quiet background, short natural reverb, wide left and right placement of the two leads, balanced gentle bass, soft dynamics, clear space in the middle range for footsteps and voices. Purely musical, acoustic and instrumental, hand-played, old European folk colour.
-```
-
-### Scrivenhold, nuova
-
-```text
-Instrumental chamber-folk theme for an exploration video game, one continuous piece played by a small acoustic ensemble from the first second to the last, telling a story in four strongly contrasting scenes.
-
-Key and pulse: B minor, 4/4, 76 BPM, steady like a tower clock.
-
-Ensemble: harpsichord, dry and elegant; solo cello, warm and human; pizzicato violins and viola; double bass with deep, round, clearly audible low notes from the first bar.
-
-Signature melody: five notes rising two steps and returning, B - C sharp - D - C sharp - B. It is heard in every scene, each time in a new instrument, register and character.
-
-Scene one, the clock: harpsichord writes the melody in neat, light figures like a quill on paper, over deep plucked double bass and a soft wooden tick. Quiet, precise, curious.
-Scene two, the city: the harmony lifts to D major and G major, the pizzicato strings join in playful interlocking replies, the harpsichord climbs to its bright upper register. Elegant, busy, louder.
-Scene three, the person inside: the clockwork thins to a few plucked notes and the solo cello takes over completely, singing the melody long, free and aching in E minor and F sharp major, with wide expressive leaps and swelling bowed double bass beneath. This is the emotional heart of the piece and the greatest change of colour.
-Scene four, both together: harpsichord figures and bowed cello melody join over the full strings, rising to the fullest and most intense moment, then closing suddenly soft, one last harpsichord phrase and a low B from the double bass at the end of the film.
-
-Mood: a splendid city of archives where order has become an illness, courteous and cold on the surface, with one warm voice that keeps trying to be heard.
-
-Sound: intimate close recording in a warm wooden hall, short natural reverb, clean quiet background, wide dynamics from very soft to full, rich low end, new melodic ideas and ornament in every phrase, clear space in the middle range for footsteps and voices. Purely acoustic and instrumental, hand-played, old European folk and early-music colour.
 ```
