@@ -96,6 +96,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Modello leggero ricavato da quello ricco | inventata | in uso | pietre e tegole restano al loro posto quando un edificio cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 | Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
@@ -213,6 +214,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Controlli:** `land_walks` stampa le vernici preparate mentre si cammina: deve restare vuoto.
 - **Misurato:** le vernici di una terra si preparano tutte al caricamento (91 tipi a Narrows, 112 nelle Pianure, 115 a Stillmere). Vernici preparate correndo verso il borgo di Narrows: da 6 a 0; nelle altre camminate delle sette terre restano 0
 - **Limiti:** ciò che nasce a gioco avviato con una vernice mai vista prepara la sua in quel momento.
+- **Attenzioni:** i campioni delle foglie si vedono, perché il vento le sposta in metri veri, e tutti contano fra i disegni: chi apre una terra copre lo schermo con `ScreenFade.lift_over`, chi misura o fotografa aspetta `PaintWarmup.over` (E-179).
 - **Dove sta:** `src/rendering/paint_warmup.gd`; test `tests/unit/rendering/test_paint_warmup.gd`.
 
 ### Luce che scivola nei momenti della trama
@@ -475,6 +477,18 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** un `discard` fa eseguire la superficie anche nel passaggio di profondità. Gli oggetti della Sentina non l'hanno ancora.
 - **Dove sta:** `assets/art/shaders/lens_fade.gdshaderinc`, `interior_kit_near.gdshader`, `interior_ink_near.gdshader`.
 
+### Modello leggero ricavato da quello ricco
+- **Origine:** inventata.
+- **Stato:** in uso per il castello delle Pianure, 17 pezzi di Narrows e 3 di Scrivenhold.
+- **Problema:** `build.py` costruisce ogni livello da capo, con meno pietre e meno tavole. Nel modello leggero stanno quindi in altri punti: al cambio il muro si ridisegna, anche in dissolvenza. Gli edifici più pesanti cambiano a 16-19 m, e allontanare il cambio costa troppi triangoli.
+- **Come funziona:** si parte dal modello ricco e si porta un vertice alla volta su un suo vicino, sempre dove l'immagine cambia meno, finché restano i triangoli del vecchio modello leggero meno il 3%. Il costo di una mossa somma luce, colore e superficie perduta, pesati con quanto la faccia è visibile: lo dicono 48 raggi. I fianchi in fondo alle fughe si semplificano per primi, le facce frontali per ultime. I vertici rimasti tengono posto, colore e texture.
+- **In più:** dal modello ricco spariscono le facce da cui nessun raggio esce per almeno 1 m, se sono almeno il 5%: castello da 306 a 249 mila triangoli, ponte di Scrivenhold da 20 a 13 mila. Nelle viste di prova cambiano al massimo lo 0,4% dei punti, tutti sui bordi sottili.
+- **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex; Blender non serve). Chi rifà un pezzo dell'elenco `RELOD` in `build.py` lo ottiene da solo.
+- **Misurato:** ([castello camminando, prima e dopo](../production/qa/evidence/luce-e-dettagli/castello-prima-dopo.jpg)) cloud, stessa vista a 16 m (castello 26 m), differenza fra i due modelli prima e dopo: castello da 62 a 41 mila e da 89 a 49 mila, case di Narrows di solito da 2 a 4 volte meno. Millisecondi sul PC non misurati; i triangoli in vista calano.
+- **Limiti:** non per foglie e fronde, che sono fatte di pezzi troppo piccoli da accorciare. Il terzo livello resta quello di prima.
+- **Provato e scartato:** `Decimate` di Blender: mescola il nero delle fughe con il colore delle pietre e il muro diventa scuro.
+- **Dove sta:** `tools/blender/village_kit/relod.py`; test `tests/unit/levels/test_same_shape_levels.gd`.
+
 ### Facce che nessuno vede
 - **Stato:** in uso per i pezzi `late_*` del kit dei villaggi.
 - **Problema:** teste di trave dentro il muro, retro delle pietre, tavole sepolte: triangoli pagati e mai visti.
@@ -495,6 +509,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Telecamera ricavata, non cercata a occhio:** dalla riga dell'orizzonte, dal campo visivo e da una cosa di misura nota (una porta, una casa del kit) si calcolano altezza, distanza e lato dell'occhio. A Floe la prima telecamera a occhio era troppo lontana e faceva sembrare sbagliate cose già giuste.
 - **Senza spostare il caso:** se la terra è seminata con numeri casuali, si scava e si sposta per ultimo, a pezzi già posati (`baia.py`, `rupe.py`, `campo.py` a Floe, `gen_porto.py` a Narrows): il resto della terra non cambia.
 - **Che cosa segue una casa spostata:** luci, fumi, cumuli di neve, posti dei paesani, orme, casse e soprattutto le stanze di `*_rooms.json`, che riconoscono la casa dal punto in cui sta. Alla fine si passa `doors_check.gd` su tutta la terra.
+- **Secondo passaggio:** quando i pezzi sono al posto giusto ma la scena non somiglia ancora, di solito si toglie: sagome grandi in un arco solo, un punto luce, oggetti sparsi via (Floe, 82 pezzi in meno), case di tre quarti invece che di fronte, un lato aperto sul vuoto (Eight Vales).
+- **Misure:** `land_views` aspetta la fine di `PaintWarmup` prima di fotografare. Nei primi 30 fotogrammi i campioni di vernice contavano come disegni (4.503 invece di 1.039 nella stessa vista) e alcuni si vedevano nella foto.
 - **Senza aggiungere peso:** a Stillmere, al limite della memoria video, si è ricomposto il villaggio spostando, girando e scalando solo pezzi già posati (`tavola_villaggio.py`): 9-12% di triangoli in meno. Un edificio con scale, dopo averlo scalato, si risale con la capsula di Wren.
 - **Applicata il 26/12 a:** Floe, Narrows, Scrivenhold (due tavole), Eight Vales, Pianure, Stillmere.
 - **Attenzioni alla scala:** un albero ingrandito ha radici, lanterne, anelli e corpo solido da ricalcolare; `object_placer.gd` ora scala anche il raggio solido del tronco.
@@ -551,7 +567,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** `godot --headless --path . -s res://tools/godot/stairs_check.gd -- stanza1 stanza2`; senza nomi le prova tutte.
 - **Misurato:** 29 rampe in 24 stanze in meno di un minuto; 12 fuori misura, ora nessuna su 31.
 - **Limiti:** non cammina: se una rampa ripida prosegue sul piano di sopra serve anche il giro `check=rooms` (nella tintoria ha trovato una caduta di lato e uno stop contro il bordo del solaio che le misure non vedevano).
-- **Dove sta:** `tools/godot/stairs_check.gd`, E-178.
+- **Dove sta:** `tools/godot/stairs_check.gd`, E-180.
 
 ### Acqua sotto un villaggio
 - **Stato:** in uso a Stillmere.
@@ -962,6 +978,7 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 
 ## Trovate, non ancora provate
 
+- **Tre addon di Blender per le animazioni** (Bone Animation Copy Tool, Trajectory Anim, In-Place Animation Tool), rimandati da Valerio a quando riprendono le animazioni: [schede e ordine di prova](ricerche/skill-video-e-addon/README.md#da-provare-quando-riprendono-le-animazioni).
 - **Erba che reagisce a Wren, galleggiamento con `buoyancy.gd` (scritta, non usata), corde a punti di Jakobsen:** [fisica](ricerche/fisica/README.md).
 - **Skill nostra per i prompt Higgsfield** e **script per alleggerire le basi generate** (UV nuove, cottura, confronto a schermate): [skill per Blender e Higgsfield](ricerche/skill-blender-higgsfield/README.md).
 - **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).

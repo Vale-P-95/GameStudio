@@ -179,7 +179,7 @@ def _rupe_ice(mb, R):
 
 def floe_rupe_spur(R):
     """Lo sperone della grotta: 44 x 26 m, alto 19. Origine alla bocca della grotta, a terra."""
-    mb = MB(); T_ = lambda k: print('ROCCIA', C.lod, k, sum(len(f)-2 for f in mb.f)); P, N_, grass = _rupe_rock(mb, L3(.34, .42, .8), L3(21000, 8200, 2300)); T_('roccia'); _rupe_steps(mb, R); T_('gradini'); _rupe_rails(mb, R); T_('parapetto'); _rupe_ice(mb, R); T_('ghiaccio')
+    mb = MB(); T_ = lambda k: print('ROCCIA', C.lod, k, sum(len(f)-2 for f in mb.f)); P, N_, grass = _rupe_rock(mb, L3(.34, .42, .8), L3(20600, 7700, 2290)); T_('roccia'); _rupe_steps(mb, R); T_('gradini'); _rupe_rails(mb, R); T_('parapetto'); _rupe_ice(mb, R); T_('ghiaccio')
     rim = [i for i in range(len(P)) if grass[i] > .45]
     for _ in range(L3(130, 110, 0)):                                                                   # erba secca lungo i cigli
         i = R.choice(rim); q = _rupe_p(P[i][0], P[i][2], P[i][1]); s_ = R.uniform(.5, 1.15)

@@ -17,7 +17,7 @@ from gen_coast import HALF, SEA, SHELF
 ENDS = ((-35.1, -9.8), (-17.2, 54.8))
 SHIFT = (8.2, -10.4)                                                      # il pontile e chi ci lavora si spostano insieme
 BAY = [(-31.4, -8.0), (-28.4, -5.3), (-27.3, -1.4), (-25.2, 2.0), (-26.0, 6.4), (-28.9, 10.3), (-28.69, 14.77), (-26.86, 18.4), (-25.75, 22.18), (-24.6, 26.2),
-       (-21.6, 29.0), (-18.0, 31.2), (-16.3, 35.2), (-12.7, 37.6), (-10.6, 41.3), (-11.2, 45.4), (-9.8, 49.2), (-12.9, 52.2)]
+       (-21.6, 29.0), (-18.0, 31.2), (-15.6, 34.8), (-11.9, 36.8), (-9.0, 39.8), (-9.5, 44.0), (-12.3, 47.0), (-13.4, 51.0)]
 BOX = (-40.0, -14.0, -6.0, 60.0)                                          # x0, z0, x1, z1: fuori di qui non cambia niente
 DROP = [("floe_log_bundle", -14.9, 42.9)]                                 # la catasta della riva: di legna ce n'e' gia' accanto alle tende
 SCATTERED = ("floe", "broken", "ridge", "flora", "wood", "ruins")         # pezzi sparsi: sull'acqua si tolgono. Gli altri si spostano

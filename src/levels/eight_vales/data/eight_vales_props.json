@@ -1,122 +1,23 @@
 {
-  "source": "Concept 35 and 37. Each item is [x, z, yaw_degrees, type]; yaw 0 faces +Z. Types: rack, basket, sheaf, wood, lantern, flowers, cloth, tray. The seed changes every piece, not its place.",
-  "seed": 3537,
-  "visible_to": 120,
-  "clusters": [
-    {"id": "bakery", "zone": "village", "items": [
-      [6.35, -5.13, 285, "rack"],
-      [0.5, -4.25, 270, "wood"],
-      [5.05, -3.79, 210, "basket"],
-      [4.59, -4.89, 0, "flowers"]
-    ]},
-    {"id": "corner_shop", "zone": "village", "items": [
-      [20.13, 0.08, 135, "cloth"],
-      [15.11, -1.65, 240, "basket"],
-      [19.01, 2.08, 330, "flowers"],
-      [16.41, -4.74, 210, "wood"],
-      [22.4, 2.67, 15, "lantern"]
-    ]},
-    {"id": "house_green", "zone": "village", "items": [
-      [7.24, -11.44, 195, "flowers"],
-      [5.04, -12.58, 285, "wood"],
-      [12.05, -13.46, 105, "tray"],
-      [11.41, -15.34, 90, "sheaf"]
-    ]},
-    {"id": "house_red_a", "zone": "village", "items": [
-      [25.59, -12.14, 270, "rack"],
-      [25.65, -14.28, 345, "wood"],
-      [26.77, -9.83, 300, "basket"],
-      [20.74, -12.11, 255, "flowers"]
-    ]},
-    {"id": "water_mill", "zone": "village", "items": [
-      [-1.16, -14.47, 45, "sheaf"],
-      [-1.36, -13.13, 75, "lantern"]
-    ]},
-    {"id": "teahouse", "zone": "village", "items": [
-      [3.64, -22.41, 180, "flowers"],
-      [11.61, -23.48, 180, "cloth"],
-      [11.93, -22.18, 90, "flowers"],
-      [3.14, -24.19, 90, "tray"],
-      [9.67, -20.19, 90, "lantern"]
-    ]},
-    {"id": "gatehouse", "zone": "village", "items": [
-      [20.01, -22.96, 270, "wood"],
-      [25.44, -20.37, 105, "basket"],
-      [23.38, -22.51, 165, "rack"],
-      [20.01, -20.51, 0, "lantern"]
-    ]},
-    {"id": "house_balcony", "zone": "village", "items": [
-      [2.76, -37.48, 330, "rack"],
-      [8.9, -36.23, 30, "flowers"],
-      [3.26, -40.25, 90, "wood"],
-      [11.35, -36.87, 75, "tray"],
-      [5.58, -39.23, 195, "basket"]
-    ]},
-    {"id": "pavilion", "zone": "village", "items": [
-      [25.2, -38.17, 15, "cloth"],
-      [18.27, -39.22, 225, "flowers"],
-      [26.49, -40.33, 75, "basket"],
-      [17.04, -39.15, 0, "lantern"],
-      [26.49, -42.47, 90, "sheaf"]
-    ]},
-    {"id": "tea_shop", "zone": "village", "items": [
-      [-5.88, -49.71, 255, "tray"],
-      [6.41, -53.88, 120, "rack"],
-      [-7.07, -50.02, 0, "tray"],
-      [3.21, -50.93, 15, "flowers"],
-      [-2.37, -53.68, 195, "cloth"]
-    ]},
-    {"id": "house_red_b", "zone": "village", "items": [
-      [19.78, -54.12, 270, "wood"],
-      [14.57, -51.03, 0, "rack"],
-      [20.73, -51.11, 45, "sheaf"],
-      [18.24, -50.36, 330, "basket"],
-      [16.75, -53.84, 180, "flowers"],
-      [21.68, -50.62, 0, "lantern"]
-    ]},
-    {"id": "vale_upper", "zone": "terraces", "items": [
-      [10.8, 12.0, -80, "lantern"],
-      [12.5, 17.0, 150, "sheaf"],
-      [12.0, 19.5, -85, "basket"],
-      [13.0, 27.0, 105, "rack"],
-      [8.25, 29.5, 60, "lantern"]
-    ]},
-    {"id": "vale_bend", "zone": "terraces", "items": [
-      [7.25, 39.0, 270, "sheaf"],
-      [5.75, 41.5, 75, "basket"],
-      [-5.75, 42.25, 135, "wood"],
-      [-6.0, 43.55, -135, "lantern"],
-      [-8.0, 37.0, 0, "tray"]
-    ]},
-    {"id": "vale_fields", "zone": "terraces", "items": [
-      [-8.75, 46.25, 90, "sheaf"],
-      [-9.5, 49.0, -100, "basket"],
-      [-9.0, 53.0, -100, "rack"],
-      [-10.25, 58.0, 300, "sheaf"],
-      [-9.25, 45.0, 0, "lantern"],
-      [-9.5, 51.0, -100, "cloth"]
-    ]},
-    {"id": "field_head", "zone": "terraces", "items": [
-      [-22.0, 64.0, 100, "sheaf"],
-      [-24.0, 63.5, 100, "basket"],
-      [-27.0, 64.0, 100, "sheaf"],
-      [-20.0, 65.5, 100, "tray"],
-      [-31.0, 64.0, 100, "rack"]
-    ]},
-    {"id": "trail_lanterns", "zone": "trails", "items": [
-      [-12.44, 56.91, -78, "lantern"],
-      [-11.91, 43.91, 47, "lantern"],
-      [-0.01, 39.27, -164, "lantern"],
-      [7.89, 29.95, 61, "lantern"],
-      [11.33, 17.75, -79, "lantern"],
-      [-15.88, -59.97, 158, "lantern"],
-      [-28.17, -63.54, 5, "lantern"],
-      [-35.81, -53.71, -97, "lantern"],
-      [-38.36, -40.69, 116, "lantern"],
-      [-31.63, -29.03, -121, "lantern"],
-      [-40.74, -19.37, 58, "lantern"],
-      [-30.01, -10.83, -41, "lantern"],
-      [-18.88, -3.75, -174, "lantern"]
-    ]}
-  ]
+ "source": "Concept 35 and 37. Each item is [x, z, yaw_degrees, type]; yaw 0 faces +Z. Types: rack, basket, sheaf, wood, lantern, flowers, cloth, tray. The seed changes every piece, not its place.",
+ "seed": 3537,
+ "visible_to": 120,
+ "clusters": [
+  {"id": "bakery", "zone": "village", "items": [[6.98, -6.58, 131.3, "rack"], [1.26, -3.0, 290.9, "wood"], [6.1, -3.02, 41.3, "basket"], [6.07, -3.0, 41.3, "flowers"]]},
+  {"id": "corner_shop", "zone": "village", "items": [[18.55, 2.42, 302.7, "cloth"], [17.01, -1.61, 207.7, "basket"], [18.05, 2.58, 297.7, "flowers"], [19.21, -3.14, 177.7, "wood"], [20.09, 4.43, 342.7, "lantern"]]},
+  {"id": "house_green", "zone": "village", "items": [[9.04, -9.68, 39.7, "flowers"], [5.04, -11.98, 285, "wood"], [11.3, -13.98, 130.2, "tray"], [10.1, -15.22, 115.2, "sheaf"]]},
+  {"id": "house_red_a", "zone": "village", "items": [[26.31, -11.53, 17.5, "rack"], [26.99, -15.44, 107.5, "wood"], [27.69, -11.97, 17.5, "basket"], [22.21, -10.97, 287.5, "flowers"]]},
+  {"id": "water_mill", "zone": "village", "items": [[-1.8, -15.84, 69.0, "sheaf"], [-1.32, -14.88, 128.5, "lantern"]]},
+  {"id": "teahouse", "zone": "village", "items": [[6.4, -18.86, 43.0, "flowers"], [10.96, -26.37, 214.4, "cloth"], [12.01, -25.43, 124.4, "flowers"], [1.33, -20.22, 313.0, "tray"], [11.23, -22.36, 124.4, "lantern"]]},
+  {"id": "gatehouse", "zone": "village", "items": [[20.2, -24.6, 270, "wood"], [26.06, -21.78, 136.9, "basket"], [25.3, -23.25, 110.4, "rack"], [21.47, -19.09, 290.4, "lantern"]]},
+  {"id": "house_balcony", "zone": "village", "items": [[2.49, -40.42, 294.3, "rack"], [6.26, -36.35, 354.3, "flowers"], [4.28, -42.15, 54.3, "wood"], [8.35, -35.55, 39.3, "tray"], [4.78, -39.11, 330.1, "basket"]]},
+  {"id": "pavilion", "zone": "village", "items": [[24.74, -36.78, 345.5, "cloth"], [19.13, -38.69, 255.5, "flowers"], [26.9, -39.4, 75, "basket"], [17.82, -38.62, 0.0, "lantern"], [27.0, -43.8, 90, "sheaf"]]},
+  {"id": "tea_shop", "zone": "village", "items": [[-5.94, -51.29, 255.0, "tray"], [4.48, -54.82, 120.0, "rack"], [-7.07, -50.02, 0.0, "tray"], [1.77, -52.32, 15.0, "flowers"], [-1.95, -52.32, 23.5, "cloth"]]},
+  {"id": "house_red_b", "zone": "village", "items": [[12.23, -56.36, 107.5, "wood"], [7.72, -51.74, 23.2, "rack"], [12.56, -53.63, 17.5, "sheaf"], [10.8, -52.44, 353.2, "basket"], [6.75, -54.12, 287.5, "flowers"], [13.39, -53.8, 23.2, "lantern"]]},
+  {"id": "vale_upper", "zone": "terraces", "items": [[10.8, 12.0, -80, "lantern"], [12.5, 17.0, 150, "sheaf"], [12.0, 19.5, -85, "basket"], [13.0, 27.0, 105, "rack"], [8.25, 29.5, 60, "lantern"]]},
+  {"id": "vale_bend", "zone": "terraces", "items": [[7.25, 39.0, 270, "sheaf"], [5.75, 41.5, 75, "basket"], [-5.75, 42.25, 135, "wood"], [-6.0, 43.55, -135, "lantern"], [-8.0, 37.0, 0, "tray"]]},
+  {"id": "vale_fields", "zone": "terraces", "items": [[-8.75, 46.25, 90, "sheaf"], [-9.5, 49.0, -100, "basket"], [-9.0, 53.0, -100, "rack"], [-10.25, 58.0, 300, "sheaf"], [-9.25, 45.0, 0, "lantern"], [-9.5, 51.0, -100, "cloth"]]},
+  {"id": "field_head", "zone": "terraces", "items": [[-22.0, 64.0, 100, "sheaf"], [-24.0, 63.5, 100, "basket"], [-27.0, 64.0, 100, "sheaf"], [-20.0, 65.5, 100, "tray"], [-31.0, 64.0, 100, "rack"]]},
+  {"id": "trail_lanterns", "zone": "trails", "items": [[-12.44, 56.91, -78, "lantern"], [-11.91, 43.91, 47, "lantern"], [-0.01, 39.27, -164, "lantern"], [7.89, 29.95, 61, "lantern"], [11.33, 17.75, -79, "lantern"], [-15.88, -59.97, 158, "lantern"], [-28.17, -63.54, 5, "lantern"], [-35.81, -53.71, -97, "lantern"], [-38.36, -40.69, 116, "lantern"], [-31.63, -29.03, -121, "lantern"], [-40.74, -19.37, 58, "lantern"], [-30.01, -10.83, -41, "lantern"], [-18.88, -3.75, -174, "lantern"]]}
+ ]
 }

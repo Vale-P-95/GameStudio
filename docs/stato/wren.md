@@ -21,6 +21,8 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Prossimo passo
 Decidere se le PR 563 e 580 vanno unite o chiuse.
 
+Quando riprendono le animazioni: provare Bone Animation Copy Tool su una clip, a confronto con il nostro script ([tre addon annotati](../ricerche/skill-video-e-addon/README.md#da-provare-quando-riprendono-le-animazioni)).
+
 ## Dove leggere
 - [animazioni](../../design/art/wren-animazioni.md)
 - [proporzioni](../../design/art/wren-proporzioni-nuovo-3d.md)

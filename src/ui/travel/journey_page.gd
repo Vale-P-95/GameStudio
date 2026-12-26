@@ -44,6 +44,7 @@ func _run() -> void:
 	tree.paused = false
 	for i in SETTLE_FRAMES:
 		await tree.process_frame
+	await PaintWarmup.over(tree.current_scene)
 	var fade := create_tween()
 	fade.tween_property(_sheet, "modulate:a", 0.0, FADE_TIME)
 	await fade.finished

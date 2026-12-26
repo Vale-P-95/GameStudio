@@ -20,6 +20,7 @@ import gen_camp as camp
 import crevasse
 import gen_coast as coast
 import rupe
+import tavola
 from gen_coast import H_MAX, H_MIN, HALF, N, SEA, SEED
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -200,7 +201,9 @@ def main():
     crevasse.dress(data, h)
     h = rupe.carve(*np.meshgrid(axis, axis), h)                           # lo sperone della grotta con la scala e la vedetta
     rupe.dress(data, h)
+    h = tavola.carve(*np.meshgrid(axis, axis), h)
     campo.dress(data, h)                                                  # il campo come lo inquadra la tavola
+    tavola.dress(data, h)                                                 # secondo giro: case raccolte attorno al fuoco, neve pulita
     (HERE / "floe_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     np.round((h - H_MIN) / (H_MAX - H_MIN) * 65535).astype("<u2").tofile(HERE / "floe_height.r16")
     picture(h, data["objects"], HERE / "floe_map.png")
