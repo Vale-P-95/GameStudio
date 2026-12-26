@@ -28,11 +28,12 @@ const VISIBLE_TO := 420.0
 const YARD := "yard"
 const YARD_LOOK := {
 	"rock": "shore_cliff",
-	"rock_metres": 5.0,
+	"rock_metres": 3.5,
 	"rock_depth": 0.24,
-	"rock_hue": 0.45,
-	"crease_light": 0.70,
-	"rock_tint": Vector3(0.98, 0.93, 0.88),
+	"rock_hue": 0.35,
+	"crease_light": 0.50,
+	"relief": 1.7,
+	"rock_tint": Vector3(0.70, 0.69, 0.72),
 	"shadow_tint": Color(0.66, 0.62, 0.62),
 	"fold_shape": Vector2(0.45, 5.0),
 	"ink_color": Color(0.17, 0.13, 0.11),

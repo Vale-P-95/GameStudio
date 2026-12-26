@@ -49,7 +49,7 @@ const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 
 ## The rock of the plate narrows-1: big grey-buff slabs, violet-blue in the shade.
 const ROCK_LOOK := {
 	"rock": "narrows_gorge_cliff",
-	"rock_tint": Vector3(1.32, 1.20, 1.00),
+	"rock_tint": Vector3(1.29, 1.21, 0.98),
 	"rock_hue": 0.55,
 	"rock_metres": 6.5,
 	"rock_depth": 0.3,
