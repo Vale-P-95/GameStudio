@@ -18,67 +18,51 @@
  "objects": [
   {
    "k": "floe_bone_hall",
-   "x": -0.87,
-   "z": 21.0,
-   "yaw": 13.2,
+   "x": -2.2,
+   "z": 16.4,
+   "yaw": 32.0,
    "zone": "home",
-   "y": 11.29,
-   "s": 1.3
+   "y": 11.28,
+   "s": 1.2
   },
   {
    "k": "floe_snow_drift",
-   "x": 5.46,
-   "z": 22.74,
+   "x": 3.85,
+   "z": 16.04,
    "yaw": 77.7,
    "zone": "home",
    "s": 0.75,
-   "y": 11.25
+   "y": 11.29
   },
   {
    "k": "floe_snow_drift",
-   "x": 1.91,
-   "z": 14.07,
-   "yaw": 163.1,
-   "zone": "home",
-   "y": 11.27
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -3.11,
-   "z": 13.8,
-   "yaw": 197.9,
-   "zone": "home",
-   "s": 0.75,
-   "y": 11.27
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -6.1,
-   "z": 16.44,
+   "x": -8.13,
+   "z": 13.97,
    "yaw": 237.1,
    "zone": "home",
-   "y": 11.26
+   "y": 11.29
   },
   {
    "k": "floe_snow_drift",
-   "x": -6.92,
-   "z": 23.81,
+   "x": -6.65,
+   "z": 20.66,
    "yaw": 300.5,
    "zone": "home",
-   "y": 11.28
+   "y": 11.31
   },
   {
    "k": "floe_sod_house",
-   "x": 13.6,
-   "z": 27.0,
-   "yaw": -40.9,
+   "x": 9.4,
+   "z": 27.8,
+   "yaw": -38.0,
    "zone": "home",
-   "y": 11.3
+   "y": 11.28,
+   "s": 1.2
   },
   {
    "k": "floe_snow_drift",
-   "x": 16.71,
-   "z": 29.82,
+   "x": 13.3,
+   "z": 30.99,
    "yaw": 52.5,
    "zone": "home",
    "s": 0.75,
@@ -86,25 +70,25 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 17.77,
-   "z": 26.5,
+   "x": 14.37,
+   "z": 26.95,
    "yaw": 101.9,
    "zone": "home",
-   "y": 11.27
+   "y": 11.29
   },
   {
    "k": "floe_snow_drift",
-   "x": 16.9,
-   "z": 24.4,
+   "x": 13.2,
+   "z": 24.48,
    "yaw": 120.4,
    "zone": "home",
    "s": 0.75,
-   "y": 11.28
+   "y": 11.3
   },
   {
    "k": "floe_snow_drift",
-   "x": 11.87,
-   "z": 23.17,
+   "x": 7.09,
+   "z": 23.31,
    "yaw": 213.7,
    "zone": "home",
    "s": 0.75,
@@ -112,374 +96,382 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 10.35,
-   "z": 24.35,
+   "x": 5.34,
+   "z": 24.82,
    "yaw": 226.6,
    "zone": "home",
    "s": 0.75,
-   "y": 11.27
+   "y": 11.28
   },
   {
    "k": "floe_tent_a",
-   "x": -13.0,
-   "z": 31.0,
-   "yaw": 96.0,
+   "x": -12.0,
+   "z": 28.0,
+   "yaw": 58.0,
    "zone": "home",
-   "y": 11.31
+   "y": 11.3,
+   "s": 1.18
   },
   {
    "k": "floe_snow_drift",
-   "x": -12.34,
-   "z": 27.77,
+   "x": -9.04,
+   "z": 25.48,
    "yaw": 162.7,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -14.77,
-   "z": 28.22,
+   "x": -11.63,
+   "z": 24.13,
    "yaw": 210.6,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -16.2,
-   "z": 31.79,
+   "x": -15.55,
+   "z": 26.41,
    "yaw": 289.1,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -14.84,
-   "z": 33.74,
+   "x": -15.7,
+   "z": 29.21,
    "yaw": 331.3,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -12.43,
-   "z": 34.25,
+   "x": -13.83,
+   "z": 31.44,
    "yaw": 363.4,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_tent_b",
-   "x": -16.44,
-   "z": 18.68,
-   "yaw": 45.2,
+   "x": -18.4,
+   "z": 17.0,
+   "yaw": 50.0,
    "zone": "home",
-   "y": 11.35
+   "y": 11.33,
+   "s": 1.18
   },
   {
    "k": "floe_snow_drift",
-   "x": -13.41,
-   "z": 17.38,
+   "x": -14.97,
+   "z": 15.17,
    "yaw": 115.1,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -15.69,
-   "z": 15.47,
+   "x": -17.84,
+   "z": 13.15,
    "yaw": 178.2,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -19.2,
-   "z": 16.88,
+   "x": -21.82,
+   "z": 15.16,
    "yaw": 244.1,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -19.65,
-   "z": 19.43,
+   "x": -22.1,
+   "z": 18.2,
    "yaw": 290.4,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -18.27,
-   "z": 21.42,
+   "x": -20.28,
+   "z": 20.4,
    "yaw": 324.9,
    "zone": "home"
   },
   {
    "k": "floe_tent_a",
-   "x": -14.2,
-   "z": 11.0,
-   "yaw": 40.2,
+   "x": -14.0,
+   "z": 6.0,
+   "yaw": 36.0,
    "zone": "home",
-   "y": 11.32
+   "y": 11.27,
+   "s": 1.2
   },
   {
    "k": "floe_snow_drift",
-   "x": -11.44,
-   "z": 9.19,
+   "x": -10.54,
+   "z": 4.08,
    "yaw": 112.4,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -14.13,
-   "z": 7.7,
+   "x": -13.63,
+   "z": 2.06,
    "yaw": 189.5,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -16.76,
-   "z": 8.91,
+   "x": -16.88,
+   "z": 3.27,
    "yaw": 227.0,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -17.38,
-   "z": 11.87,
+   "x": -17.88,
+   "z": 6.76,
    "yaw": 292.4,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -15.85,
-   "z": 13.86,
+   "x": -16.23,
+   "z": 9.28,
    "yaw": 333.6,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_tent_b",
-   "x": -8.61,
-   "z": 4.6,
-   "yaw": 43.2,
+   "x": -9.4,
+   "z": -2.5,
+   "yaw": 34.0,
    "zone": "home",
-   "y": 11.27
+   "y": 11.23,
+   "s": 1.2
   },
   {
    "k": "floe_snow_drift",
-   "x": -5.7,
-   "z": 3.04,
+   "x": -5.65,
+   "z": -3.79,
    "yaw": 125.1,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -8.85,
-   "z": 1.31,
+   "x": -9.05,
+   "z": -6.44,
    "yaw": 175.6,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -10.5,
-   "z": 1.9,
+   "x": -11.12,
+   "z": -6.06,
    "yaw": 222.0,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -11.91,
-   "z": 4.56,
+   "x": -13.3,
+   "z": -3.18,
    "yaw": 259.6,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -10.27,
-   "z": 7.45,
+   "x": -11.91,
+   "z": 0.56,
    "yaw": 338.2,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_tent_b",
-   "x": -25.0,
-   "z": -33.0,
-   "yaw": 147.5,
+   "x": 12.0,
+   "z": -34.6,
+   "yaw": 143.0,
    "zone": "home",
-   "y": 11.65
+   "y": 20.04,
+   "s": 1.0
   },
   {
    "k": "floe_snow_drift",
-   "x": -27.34,
-   "z": -35.33,
+   "x": 9.85,
+   "z": -37.11,
    "yaw": 233.4,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -28.12,
-   "z": -31.93,
+   "x": 8.81,
+   "z": -33.78,
    "yaw": 287.3,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -26.63,
-   "z": -30.13,
+   "x": 10.15,
+   "z": -31.87,
    "yaw": 322.1,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -24.41,
-   "z": -29.75,
+   "x": 12.33,
+   "z": -31.31,
    "yaw": 368.8,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -21.94,
-   "z": -31.77,
+   "x": 14.95,
+   "z": -33.13,
    "yaw": 436.3,
    "zone": "home"
   },
   {
    "k": "floe_tent_a",
-   "x": -16.0,
-   "z": -40.5,
-   "yaw": -118.8,
+   "x": 18.8,
+   "z": -36.2,
+   "yaw": 196.0,
    "zone": "home",
-   "y": 12.26
+   "y": 20.52,
+   "s": 1.0
   },
   {
    "k": "floe_snow_drift",
-   "x": -17.86,
-   "z": -37.77,
+   "x": 15.55,
+   "z": -35.6,
    "yaw": -42.1,
    "zone": "home",
    "pitch": -9.0,
-   "y": 12.0
+   "y": 20.3
   },
   {
    "k": "floe_snow_drift",
-   "x": -16.22,
-   "z": -37.21,
+   "x": 16.31,
+   "z": -34.04,
    "yaw": 6.8,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -12.86,
-   "z": -39.49,
+   "x": 20.3,
+   "z": -33.26,
    "yaw": 60.4,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -13.28,
-   "z": -42.36,
+   "x": 22.04,
+   "z": -35.58,
    "yaw": 132.2,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -15.72,
-   "z": -43.79,
+   "x": 21.33,
+   "z": -38.32,
    "yaw": 168.1,
    "zone": "home",
    "pitch": 12.8,
-   "y": 12.45
+   "y": 20.07
   },
   {
    "k": "floe_tent_a",
-   "x": -30.5,
-   "z": -46.0,
-   "yaw": 69.1,
+   "x": 24.6,
+   "z": -41.0,
+   "yaw": 265.0,
    "zone": "home",
-   "y": 11.17
+   "y": 19.63,
+   "s": 1.0
   },
   {
    "k": "floe_snow_drift",
-   "x": -28.01,
-   "z": -48.16,
+   "x": 22.8,
+   "z": -38.24,
    "yaw": 134.9,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -31.33,
-   "z": -49.19,
+   "x": 26.27,
+   "z": -38.16,
    "yaw": 187.4,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -33.77,
-   "z": -46.41,
+   "x": 27.86,
+   "z": -41.5,
    "yaw": 260.8,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -33.33,
-   "z": -44.3,
+   "x": 26.86,
+   "z": -43.41,
    "yaw": 297.5,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -30.7,
-   "z": -42.71,
+   "x": 23.89,
+   "z": -44.22,
    "yaw": 366.4,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_tent_b",
-   "x": -19.5,
-   "z": -52.5,
-   "yaw": -23.2,
+   "x": 22.6,
+   "z": -47.4,
+   "yaw": 317.0,
    "zone": "home",
-   "y": 12.4
+   "y": 20.72,
+   "s": 1.0
   },
   {
    "k": "floe_snow_drift",
-   "x": -16.91,
-   "z": -50.46,
+   "x": 24.35,
+   "z": -44.6,
    "yaw": 51.8,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": -16.25,
-   "z": -53.07,
+   "x": 25.85,
+   "z": -46.84,
    "yaw": 102.1,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": -17.5,
-   "z": -55.64,
+   "x": 25.55,
+   "z": -49.68,
    "yaw": 165.4,
    "zone": "home",
    "pitch": 22.7,
-   "y": 12.13
+   "y": 20.68
   },
   {
    "k": "floe_snow_drift",
-   "x": -20.39,
-   "z": -55.68,
+   "x": 22.84,
+   "z": -50.69,
    "yaw": 185.7,
    "zone": "home",
    "s": 0.75,
@@ -487,8 +479,8 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -22.76,
-   "z": -53.03,
+   "x": 19.71,
+   "z": -49.0,
    "yaw": 250.3,
    "zone": "home",
    "s": 0.75
@@ -592,46 +584,47 @@
   },
   {
    "k": "floe_hull_shed",
-   "x": 21.58,
-   "z": 16.28,
+   "x": 24.9,
+   "z": 15.9,
    "yaw": -67.8,
    "zone": "home",
-   "y": 11.3
+   "y": 11.28,
+   "s": 1.0
   },
   {
    "k": "floe_snow_drift",
-   "x": 21.98,
-   "z": 20.66,
+   "x": 25.3,
+   "z": 20.28,
    "yaw": 12.4,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 25.62,
-   "z": 18.01,
+   "x": 28.94,
+   "z": 17.63,
    "yaw": 70.8,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 25.7,
-   "z": 14.75,
+   "x": 29.02,
+   "z": 14.37,
    "yaw": 119.1,
    "zone": "home"
   },
   {
    "k": "floe_snow_drift",
-   "x": 21.72,
-   "z": 11.88,
+   "x": 25.04,
+   "z": 11.5,
    "yaw": 173.9,
    "zone": "home",
    "s": 0.75
   },
   {
    "k": "floe_snow_drift",
-   "x": 19.79,
-   "z": 12.26,
+   "x": 23.11,
+   "z": 11.88,
    "yaw": 202.0,
    "zone": "home"
   },
@@ -873,124 +866,29 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": 25.78,
-   "z": 20.83,
+   "x": 29.1,
+   "z": 20.45,
    "yaw": 227.1,
    "zone": "home"
   },
   {
-   "k": "floe_tent_b",
-   "x": -2.85,
-   "z": 9.24,
-   "yaw": 76.9,
-   "zone": "home",
-   "y": 11.3
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -1.29,
-   "z": 6.33,
-   "yaw": 146.0,
-   "zone": "home"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -4.92,
-   "z": 6.67,
-   "yaw": 211.2,
-   "zone": "home"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -6.11,
-   "z": 8.7,
-   "yaw": 250.5,
-   "zone": "home"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -5.01,
-   "z": 11.74,
-   "yaw": 328.2,
-   "zone": "home",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -3.52,
-   "z": 12.47,
-   "yaw": 338.5,
-   "zone": "home",
-   "s": 0.75
-  },
-  {
-   "k": "floe_tent_a",
-   "x": -10.8,
-   "z": -31.0,
-   "yaw": -118.5,
-   "zone": "home",
-   "y": 15.77
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -13.52,
-   "z": -29.13,
-   "yaw": -54.7,
-   "zone": "home",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -11.11,
-   "z": -26.25,
-   "yaw": 5.0,
-   "zone": "home",
-   "pitch": 28.0,
-   "y": 12.18
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -8.21,
-   "z": -28.96,
-   "yaw": 52.7,
-   "zone": "home",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -7.94,
-   "z": -32.65,
-   "yaw": 125.2,
-   "zone": "home",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -11.45,
-   "z": -34.59,
-   "yaw": 166.6,
-   "zone": "home",
-   "s": 0.75,
-   "pitch": -28.0
-  },
-  {
    "k": "floe_fish_rack",
-   "x": -6.12,
-   "z": 36.28,
-   "yaw": 78.0,
+   "x": -6.3,
+   "z": 34.8,
+   "yaw": 52.0,
    "zone": "camp"
   },
   {
    "k": "floe_fish_rack",
-   "x": 5.0,
-   "z": 28.9,
-   "yaw": -20.0,
+   "x": 1.6,
+   "z": 30.6,
+   "yaw": -67.0,
    "zone": "camp"
   },
   {
    "k": "floe_fish_rack",
-   "x": -27.5,
-   "z": -39.0,
+   "x": 14.2,
+   "z": -38.2,
    "yaw": 60.0,
    "zone": "camp"
   },
@@ -1010,16 +908,16 @@
   },
   {
    "k": "floe_sled",
-   "x": -11.28,
-   "z": 36.9,
-   "yaw": -24,
+   "x": -9.4,
+   "z": 18.2,
+   "yaw": -46.0,
    "zone": "camp"
   },
   {
    "k": "floe_sled",
-   "x": -13.4,
-   "z": -47.4,
-   "yaw": 80.0,
+   "x": 18.4,
+   "z": -46.6,
+   "yaw": 40.0,
    "zone": "camp"
   },
   {
@@ -1052,30 +950,16 @@
   },
   {
    "k": "floe_windbreak_300",
-   "x": -20.74,
+   "x": -21.7,
    "z": 13.08,
    "yaw": 96.0,
    "zone": "camp"
   },
   {
    "k": "floe_windbreak_300",
-   "x": -20.99,
+   "x": -21.95,
    "z": 10.68,
    "yaw": 96.0,
-   "zone": "camp"
-  },
-  {
-   "k": "floe_supplies",
-   "x": 13.0,
-   "z": 1.6,
-   "yaw": 200.0,
-   "zone": "camp"
-  },
-  {
-   "k": "floe_supplies",
-   "x": -13.5,
-   "z": -36.0,
-   "yaw": 10.0,
    "zone": "camp"
   },
   {
@@ -1087,37 +971,23 @@
   },
   {
    "k": "floe_supplies",
-   "x": -12.82,
-   "z": 21.72,
+   "x": -15.4,
+   "z": 23.8,
    "yaw": 200.0,
    "zone": "camp"
   },
   {
    "k": "floe_supplies",
-   "x": -10.24,
-   "z": 8.92,
+   "x": -19.9,
+   "z": 20.4,
    "yaw": 320.0,
    "zone": "camp"
   },
   {
    "k": "floe_supplies",
-   "x": -29.6,
-   "z": -40.8,
+   "x": 26.0,
+   "z": -44.4,
    "yaw": 220.0,
-   "zone": "camp"
-  },
-  {
-   "k": "floe_sled",
-   "x": 12.63,
-   "z": 14.68,
-   "yaw": 60.0,
-   "zone": "camp"
-  },
-  {
-   "k": "floe_brazier",
-   "x": -2.68,
-   "z": 31.8,
-   "yaw": 0.0,
    "zone": "camp"
   },
   {
@@ -1171,8 +1041,8 @@
   },
   {
    "k": "floe_brazier",
-   "x": 7.82,
-   "z": 24.2,
+   "x": 17.2,
+   "z": 22.6,
    "yaw": 0.0,
    "zone": "camp"
   },
@@ -1185,79 +1055,72 @@
   },
   {
    "k": "floe_drum",
-   "x": 6.6,
-   "z": 23.5,
+   "x": -5.0,
+   "z": 25.0,
    "yaw": 20.0,
    "zone": "camp"
   },
   {
    "k": "floe_harpoon_stand",
-   "x": 6.85,
-   "z": 20.05,
-   "yaw": 103,
+   "x": 8.8,
+   "z": 16.9,
+   "yaw": 103.0,
    "zone": "camp"
   },
   {
    "k": "floe_log_pile",
-   "x": 6.3,
-   "z": 14.2,
-   "yaw": 100,
+   "x": 12.2,
+   "z": 12.6,
+   "yaw": 110.0,
    "zone": "camp"
   },
   {
    "k": "floe_log_pile",
-   "x": 19.3,
-   "z": 28.0,
+   "x": 15.4,
+   "z": 28.6,
    "yaw": 95.0,
    "zone": "camp"
   },
   {
    "k": "floe_hide_rack",
-   "x": -10.42,
-   "z": 24.28,
-   "yaw": 60.0,
+   "x": 9.1,
+   "z": 37.2,
+   "yaw": 20.0,
    "zone": "camp"
   },
   {
    "k": "floe_harpoon_stand",
-   "x": 15.56,
-   "z": 13.24,
+   "x": 19.4,
+   "z": 20.9,
    "yaw": -60.0,
    "zone": "camp"
   },
   {
    "k": "floe_harpoon_stand",
-   "x": -16.6,
-   "z": -36.4,
+   "x": 15.7,
+   "z": -35.6,
    "yaw": 200.0,
    "zone": "camp"
   },
   {
    "k": "floe_hide_rack",
-   "x": -30.6,
-   "z": -39.4,
-   "yaw": 70.0,
+   "x": 22.1,
+   "z": -37.4,
+   "yaw": 20.0,
    "zone": "camp"
   },
   {
    "k": "floe_log_pile",
-   "x": -28.4,
-   "z": -50.6,
+   "x": 21.4,
+   "z": -43.6,
    "yaw": 30.0,
    "zone": "camp"
   },
   {
    "k": "floe_kayak",
-   "x": 14.7,
-   "z": 10.04,
-   "yaw": 24.0,
-   "zone": "camp"
-  },
-  {
-   "k": "floe_kayak",
-   "x": -20.48,
-   "z": 25.52,
-   "yaw": 60,
+   "x": -18.3,
+   "z": 12.4,
+   "yaw": 150.0,
    "zone": "camp"
   },
   {
@@ -1297,15 +1160,15 @@
   },
   {
    "k": "floe_fire_ring",
-   "x": 2.14,
-   "z": 35.0,
+   "x": -1.5,
+   "z": 33.8,
    "yaw": 0.0,
    "zone": "camp"
   },
   {
    "k": "floe_fire_ring",
-   "x": -23.5,
-   "z": -42.5,
+   "x": 17.2,
+   "z": -41.6,
    "yaw": 40.0,
    "zone": "camp"
   },
@@ -10293,13 +10156,6 @@
   },
   {
    "k": "floe_snow_rock_a",
-   "x": -11.15,
-   "z": -51.24,
-   "yaw": 306.4,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
    "x": -74.59,
    "z": -236.86,
    "yaw": 154.1,
@@ -10328,13 +10184,6 @@
    "yaw": 290.6,
    "zone": "floe",
    "s": 1.25
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": -8.74,
-   "z": -60.93,
-   "yaw": 112.3,
-   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_a",
@@ -10400,13 +10249,6 @@
   },
   {
    "k": "floe_snow_rock_b",
-   "x": -14.0,
-   "z": -22.41,
-   "yaw": 230.9,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_b",
    "x": 74.32,
    "z": 216.65,
    "yaw": 216.6,
@@ -10427,13 +10269,6 @@
    "x": -67.84,
    "z": -226.48,
    "yaw": 185.3,
-   "zone": "floe"
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": -7.31,
-   "z": -15.05,
-   "yaw": 255.1,
    "zone": "floe"
   },
   {
@@ -10470,27 +10305,12 @@
    "s": 1.75
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": -7.44,
-   "z": -56.76,
-   "yaw": 84.1,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
    "k": "floe_snow_rock_b",
    "x": -3.95,
    "z": -98.37,
    "yaw": 71.1,
    "zone": "floe",
    "s": 0.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": -10.19,
-   "z": -18.06,
-   "yaw": 154.5,
-   "zone": "floe"
   },
   {
    "k": "floe_snow_rock_b",
@@ -10538,14 +10358,6 @@
    "yaw": 293.1,
    "zone": "floe",
    "s": 1.75
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": -10.68,
-   "z": -56.77,
-   "yaw": 288.9,
-   "zone": "floe",
-   "s": 0.75
   },
   {
    "k": "floe_snow_rock_a",
@@ -10831,14 +10643,6 @@
   },
   {
    "k": "floe_ice_crystals_a",
-   "x": -29.31,
-   "z": -28.05,
-   "yaw": 309.9,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_ice_crystals_a",
    "x": -25.42,
    "z": 132.01,
    "yaw": 279.3,
@@ -10873,13 +10677,6 @@
    "yaw": 142.7,
    "zone": "floe",
    "s": 0.75
-  },
-  {
-   "k": "floe_ice_crystals_a",
-   "x": -32.57,
-   "z": -29.74,
-   "yaw": 293.5,
-   "zone": "floe"
   },
   {
    "k": "floe_ice_crystals_b",
@@ -10958,14 +10755,6 @@
    "yaw": 293.3,
    "zone": "floe",
    "s": 0.5
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": -35.55,
-   "z": -49.75,
-   "yaw": 332.3,
-   "zone": "floe",
-   "s": 0.75
   },
   {
    "k": "floe_ice_crystals_b",
@@ -11142,15 +10931,6 @@
    "zone": "floe",
    "s": 1.25,
    "y": 10.87
-  },
-  {
-   "k": "floe_serac_a",
-   "x": -33.73,
-   "z": -56.66,
-   "yaw": 137.7,
-   "zone": "floe",
-   "s": 0.6,
-   "y": 10.89
   },
   {
    "k": "floe_serac_b",
@@ -11528,14 +11308,6 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -10.45,
-   "z": -1.42,
-   "yaw": 263.3,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_snow_drift",
    "x": -19.88,
    "z": 87.78,
    "yaw": 135.3,
@@ -11576,25 +11348,9 @@
   },
   {
    "k": "floe_snow_drift",
-   "x": -24.71,
-   "z": -8.75,
-   "yaw": 320.8,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_snow_drift",
    "x": -14.01,
    "z": 79.52,
    "yaw": 24.9,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -10.06,
-   "z": -6.12,
-   "yaw": 296.0,
    "zone": "floe",
    "s": 0.75
   },
@@ -11672,36 +11428,12 @@
    "s": 0.5
   },
   {
-   "k": "floe_ice_plate_b",
-   "x": -10.85,
-   "z": -3.61,
-   "yaw": 319.5,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
    "k": "floe_snow_rock_b",
    "x": -3.18,
    "z": 72.62,
    "yaw": 242.5,
    "zone": "floe",
    "s": 0.35
-  },
-  {
-   "k": "floe_ice_crystals_b",
-   "x": -14.59,
-   "z": -9.9,
-   "yaw": 149.7,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 29.47,
-   "z": 10.03,
-   "yaw": 27.4,
-   "zone": "floe",
-   "s": 0.5
   },
   {
    "k": "floe_ice_crystals_b",
@@ -11729,27 +11461,11 @@
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -6.07,
-   "z": -5.67,
-   "yaw": 293.5,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
-   "k": "floe_ice_plate_b",
    "x": 19.94,
    "z": 86.05,
    "yaw": 284.0,
    "zone": "floe",
    "s": 0.75
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -6.6,
-   "z": -3.9,
-   "yaw": 86.6,
-   "zone": "floe",
-   "s": 0.35
   },
   {
    "k": "floe_ice_crystals_b",
@@ -11824,14 +11540,6 @@
    "s": 0.35
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": -5.27,
-   "z": -11.7,
-   "yaw": 174.3,
-   "zone": "floe",
-   "s": 0.75
-  },
-  {
    "k": "floe_ice_plate_a",
    "x": 5.29,
    "z": 74.21,
@@ -11870,22 +11578,6 @@
    "yaw": 357.4,
    "zone": "floe",
    "s": 0.5
-  },
-  {
-   "k": "floe_snow_rock_a",
-   "x": -14.97,
-   "z": -12.13,
-   "yaw": 187.7,
-   "zone": "floe",
-   "s": 0.5
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -11.73,
-   "z": -11.58,
-   "yaw": 251.1,
-   "zone": "floe",
-   "s": 0.75
   },
   {
    "k": "floe_snow_rock_b",
@@ -11959,14 +11651,6 @@
    "z": -240.45,
    "yaw": 16.2,
    "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -27.52,
-   "z": -15.72,
-   "yaw": 246.8,
-   "zone": "floe",
-   "s": 0.75
   },
   {
    "k": "floe_snow_drift",
@@ -12057,15 +11741,6 @@
    "yaw": 121.7,
    "zone": "floe",
    "s": 0.75
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -29.37,
-   "z": -55.67,
-   "yaw": 317.3,
-   "zone": "floe",
-   "pitch": 8.8,
-   "y": 11.47
   },
   {
    "k": "floe_snow_drift",
@@ -12270,14 +11945,6 @@
    "x": -1.94,
    "z": 96.25,
    "yaw": 149.1,
-   "zone": "floe",
-   "s": 1.5
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -28.73,
-   "z": -23.23,
-   "yaw": 355.2,
    "zone": "floe",
    "s": 1.5
   },
@@ -13254,16 +12921,6 @@
    "s": 0.75
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 23.04,
-   "z": -46.24,
-   "yaw": 141.0,
-   "zone": "floe",
-   "s": 1.5,
-   "pitch": 20.7,
-   "y": 19.96
-  },
-  {
    "k": "floe_snow_rock_b",
    "x": 58.19,
    "z": 35.93,
@@ -13935,15 +13592,6 @@
    "z": 198.35,
    "yaw": 57.6,
    "zone": "floe"
-  },
-  {
-   "k": "floe_snow_drift",
-   "x": -1.93,
-   "z": -39.1,
-   "yaw": 304.1,
-   "zone": "floe",
-   "s": 1.25,
-   "pitch": 17.3
   },
   {
    "k": "floe_snow_drift",
@@ -15041,13 +14689,6 @@
   },
   {
    "k": "floe_rune_posts",
-   "x": -1.36,
-   "z": -33.32,
-   "yaw": 167.1,
-   "zone": "wood"
-  },
-  {
-   "k": "floe_rune_posts",
    "x": 73.82,
    "z": -54.09,
    "yaw": 77.4,
@@ -15438,22 +15079,6 @@
   },
   {
    "k": "floe_krummholz_a",
-   "x": -5.34,
-   "z": -43.9,
-   "yaw": 185.5,
-   "zone": "wood",
-   "s": 0.8
-  },
-  {
-   "k": "floe_krummholz_a",
-   "x": -24.4,
-   "z": -15.89,
-   "yaw": 41.4,
-   "zone": "wood",
-   "s": 0.77
-  },
-  {
-   "k": "floe_krummholz_a",
    "x": 114.84,
    "z": -24.58,
    "yaw": 161.1,
@@ -15579,30 +15204,6 @@
    "yaw": 83.8,
    "zone": "wood",
    "s": 1.0
-  },
-  {
-   "k": "floe_krummholz_a",
-   "x": -21.67,
-   "z": -8.44,
-   "yaw": 82.7,
-   "zone": "wood",
-   "s": 0.93
-  },
-  {
-   "k": "floe_krummholz_a",
-   "x": -12.68,
-   "z": -7.51,
-   "yaw": 355.8,
-   "zone": "wood",
-   "s": 0.61
-  },
-  {
-   "k": "floe_krummholz_b",
-   "x": -18.14,
-   "z": -21.7,
-   "yaw": 292.7,
-   "zone": "wood",
-   "s": 0.87
   },
   {
    "k": "floe_krummholz_a",
@@ -16125,38 +15726,6 @@
    "s": 0.83
   },
   {
-   "k": "floe_cotton_grass",
-   "x": 0.13,
-   "z": -31.07,
-   "yaw": 18.9,
-   "zone": "flora",
-   "s": 1.11
-  },
-  {
-   "k": "floe_berry_bush",
-   "x": -2.66,
-   "z": -29.47,
-   "yaw": 199.6,
-   "zone": "flora",
-   "s": 1.06
-  },
-  {
-   "k": "floe_lichen_gold",
-   "x": -1.16,
-   "z": -30.98,
-   "yaw": 207.2,
-   "zone": "flora",
-   "s": 1.17
-  },
-  {
-   "k": "floe_berry_bush",
-   "x": -2.05,
-   "z": -30.87,
-   "yaw": 348.5,
-   "zone": "flora",
-   "s": 1.18
-  },
-  {
    "k": "floe_tuft_gold",
    "x": 6.97,
    "z": -26.99,
@@ -16221,36 +15790,12 @@
    "s": 0.99
   },
   {
-   "k": "floe_frost_flowers",
-   "x": 20.87,
-   "z": -49.5,
-   "yaw": 151.8,
-   "zone": "flora",
-   "s": 0.91
-  },
-  {
-   "k": "floe_cotton_grass",
-   "x": 23.15,
-   "z": -51.37,
-   "yaw": 125.0,
-   "zone": "flora",
-   "s": 1.15
-  },
-  {
    "k": "floe_blossom_cushion",
    "x": 24.43,
    "z": -52.36,
    "yaw": 27.0,
    "zone": "flora",
    "s": 1.07
-  },
-  {
-   "k": "floe_lichen_gold",
-   "x": 22.27,
-   "z": -51.9,
-   "yaw": 214.7,
-   "zone": "flora",
-   "s": 0.81
   },
   {
    "k": "floe_cotton_grass",
@@ -16971,182 +16516,6 @@
    "yaw": 58.3,
    "zone": "flora",
    "s": 1.2
-  },
-  {
-   "k": "floe_blossom_cushion",
-   "x": -23.73,
-   "z": -9.84,
-   "yaw": 214.4,
-   "zone": "flora",
-   "s": 0.94
-  },
-  {
-   "k": "floe_cotton_grass",
-   "x": -20.6,
-   "z": -11.21,
-   "yaw": 180.9,
-   "zone": "flora",
-   "s": 0.96
-  },
-  {
-   "k": "floe_tuft_sage",
-   "x": -26.01,
-   "z": -9.91,
-   "yaw": 110.0,
-   "zone": "flora",
-   "s": 0.92
-  },
-  {
-   "k": "floe_frost_flowers",
-   "x": -23.77,
-   "z": -8.35,
-   "yaw": 271.7,
-   "zone": "flora",
-   "s": 0.91
-  },
-  {
-   "k": "floe_tuft_sage",
-   "x": -28.14,
-   "z": -11.51,
-   "yaw": 19.2,
-   "zone": "flora",
-   "s": 0.93
-  },
-  {
-   "k": "floe_tuft_sage",
-   "x": -28.67,
-   "z": -12.83,
-   "yaw": 258.8,
-   "zone": "flora",
-   "s": 1.01
-  },
-  {
-   "k": "floe_blossom_cushion",
-   "x": -27.51,
-   "z": -12.08,
-   "yaw": 119.0,
-   "zone": "flora",
-   "s": 0.82
-  },
-  {
-   "k": "floe_shrub_blue",
-   "x": -27.19,
-   "z": -13.52,
-   "yaw": 3.0,
-   "zone": "flora",
-   "s": 0.75
-  },
-  {
-   "k": "floe_cotton_grass",
-   "x": -17.03,
-   "z": -24.18,
-   "yaw": 321.4,
-   "zone": "flora",
-   "s": 0.99
-  },
-  {
-   "k": "floe_cotton_grass",
-   "x": -19.49,
-   "z": -24.65,
-   "yaw": 25.9,
-   "zone": "flora",
-   "s": 0.81
-  },
-  {
-   "k": "floe_tuft_gold",
-   "x": -19.98,
-   "z": -23.47,
-   "yaw": 162.0,
-   "zone": "flora",
-   "s": 0.77
-  },
-  {
-   "k": "floe_lichen_gold",
-   "x": -25.59,
-   "z": -22.87,
-   "yaw": 323.8,
-   "zone": "flora",
-   "s": 1.06
-  },
-  {
-   "k": "floe_lichen_gold",
-   "x": -24.95,
-   "z": -23.87,
-   "yaw": 225.9,
-   "zone": "flora",
-   "s": 0.8
-  },
-  {
-   "k": "floe_cotton_grass",
-   "x": -24.43,
-   "z": -21.08,
-   "yaw": 335.0,
-   "zone": "flora",
-   "s": 1.07
-  },
-  {
-   "k": "floe_tuft_sage",
-   "x": -28.18,
-   "z": -41.96,
-   "yaw": 292.0,
-   "zone": "flora",
-   "s": 0.89
-  },
-  {
-   "k": "floe_cotton_grass",
-   "x": -28.9,
-   "z": -42.54,
-   "yaw": 18.4,
-   "zone": "flora",
-   "s": 1.02
-  },
-  {
-   "k": "floe_tuft_gold",
-   "x": -21.22,
-   "z": -49.97,
-   "yaw": 122.8,
-   "zone": "flora",
-   "s": 0.83
-  },
-  {
-   "k": "floe_tuft_gold",
-   "x": -20.44,
-   "z": -47.69,
-   "yaw": 187.5,
-   "zone": "flora",
-   "s": 0.86
-  },
-  {
-   "k": "floe_shrub_blue",
-   "x": -20.06,
-   "z": -48.84,
-   "yaw": 316.4,
-   "zone": "flora",
-   "s": 0.98
-  },
-  {
-   "k": "floe_berry_bush",
-   "x": -25.46,
-   "z": -60.5,
-   "yaw": 34.1,
-   "zone": "flora",
-   "s": 1.03
-  },
-  {
-   "k": "floe_frost_flowers",
-   "x": -26.08,
-   "z": -59.47,
-   "yaw": 98.2,
-   "zone": "flora",
-   "s": 0.86
-  },
-  {
-   "k": "floe_shrub_sage",
-   "x": -27.36,
-   "z": -61.47,
-   "yaw": 79.0,
-   "zone": "flora",
-   "s": 1.02
   },
   {
    "k": "floe_lichen_gold",
@@ -18501,30 +17870,6 @@
    "s": 0.9
   },
   {
-   "k": "floe_tuft_sage",
-   "x": -6.53,
-   "z": -29.19,
-   "yaw": 294.7,
-   "zone": "flora",
-   "s": 1.19
-  },
-  {
-   "k": "floe_tuft_sage",
-   "x": -4.49,
-   "z": -31.54,
-   "yaw": 187.5,
-   "zone": "flora",
-   "s": 1.12
-  },
-  {
-   "k": "floe_frost_flowers",
-   "x": -3.44,
-   "z": -34.1,
-   "yaw": 263.7,
-   "zone": "flora",
-   "s": 1.13
-  },
-  {
    "k": "floe_tuft_gold",
    "x": 70.91,
    "z": -55.48,
@@ -19656,30 +19001,9 @@
   },
   {
    "k": "floe_white_grass",
-   "x": -0.61,
-   "z": -23.88,
-   "yaw": 75.3,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": -7.54,
-   "z": -26.91,
-   "yaw": 303.0,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
    "x": 9.22,
    "z": -28.68,
    "yaw": 48.2,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_bone_bundle",
-   "x": 16.89,
-   "z": -42.58,
-   "yaw": 329.3,
    "zone": "ruins"
   },
   {
@@ -19687,13 +19011,6 @@
    "x": 23.02,
    "z": -52.51,
    "yaw": 292.1,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": 24.89,
-   "z": -41.92,
-   "yaw": 209.8,
    "zone": "ruins"
   },
   {
@@ -19823,87 +19140,10 @@
    "zone": "ruins"
   },
   {
-   "k": "floe_white_grass",
-   "x": -13.55,
-   "z": -5.2,
-   "yaw": 22.3,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_bone_bundle",
-   "x": -25.65,
-   "z": -23.26,
-   "yaw": 112.1,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_ice_chunks",
-   "x": -13.87,
-   "z": -18.1,
-   "yaw": 28.3,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": -31.36,
-   "z": -25.75,
-   "yaw": 323.8,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_ice_chunks",
-   "x": -17.57,
-   "z": -29.83,
-   "yaw": 190.9,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": -30.3,
-   "z": -33.18,
-   "yaw": 253.0,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": -11.72,
-   "z": -56.55,
-   "yaw": 70.2,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_ice_chunks",
-   "x": -14.99,
-   "z": -55.25,
-   "yaw": 237.8,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": -13.47,
-   "z": -51.29,
-   "yaw": 129.1,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": -17.74,
-   "z": -57.68,
-   "yaw": 197.6,
-   "zone": "ruins"
-  },
-  {
    "k": "floe_pebbles",
    "x": -32.97,
    "z": -63.13,
    "yaw": 68.5,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_log_bundle",
-   "x": -28.73,
-   "z": -55.21,
-   "yaw": 1.0,
    "zone": "ruins"
   },
   {
@@ -19918,13 +19158,6 @@
    "x": -22.45,
    "z": -69.51,
    "yaw": 115.3,
-   "zone": "ruins"
-  },
-  {
-   "k": "floe_white_grass",
-   "x": -29.18,
-   "z": -59.18,
-   "yaw": 303.2,
    "zone": "ruins"
   },
   {
@@ -20194,13 +19427,6 @@
    "zone": "ruins"
   },
   {
-   "k": "floe_pelt_rail",
-   "x": 1.52,
-   "z": 2.89,
-   "yaw": 264.0,
-   "zone": "ruins"
-  },
-  {
    "k": "floe_white_grass",
    "x": 49.94,
    "z": -112.2,
@@ -20292,13 +19518,6 @@
    "zone": "ruins"
   },
   {
-   "k": "floe_log_bundle",
-   "x": -24.35,
-   "z": 15.32,
-   "yaw": 284.7,
-   "zone": "ruins"
-  },
-  {
    "k": "floe_white_grass",
    "x": 24.37,
    "z": 82.42,
@@ -20321,22 +19540,22 @@
   },
   {
    "k": "floe_cook_tripod",
-   "x": -2.56,
-   "z": 38.0,
+   "x": 12.3,
+   "z": 36.6,
    "yaw": 90.0,
    "zone": "camp_life"
   },
   {
    "k": "floe_larder",
-   "x": -6.41,
-   "z": 31.92,
-   "yaw": 51.9,
+   "x": 20.4,
+   "z": 27.6,
+   "yaw": -8.0,
    "zone": "camp_life"
   },
   {
    "k": "floe_spear_rack",
-   "x": 6.3,
-   "z": 17.7,
+   "x": 11.6,
+   "z": 16.0,
    "yaw": 103.0,
    "zone": "camp_life"
   },
@@ -20391,37 +19610,23 @@
   },
   {
    "k": "floe_stove",
-   "x": 4.81,
-   "z": 32.73,
-   "yaw": 330.6,
+   "x": 12.9,
+   "z": 32.6,
+   "yaw": 250.0,
    "zone": "furniture"
   },
   {
    "k": "floe_low_table",
-   "x": 8.6,
-   "z": 39.9,
-   "yaw": 250,
+   "x": 9.9,
+   "z": 41.6,
+   "yaw": 270.0,
    "zone": "furniture"
   },
   {
    "k": "floe_stool",
-   "x": 7.6,
-   "z": 38.6,
-   "yaw": 200,
-   "zone": "furniture"
-  },
-  {
-   "k": "floe_stool",
-   "x": 8.6,
-   "z": 41.9,
-   "yaw": 20,
-   "zone": "furniture"
-  },
-  {
-   "k": "floe_drying_stand",
-   "x": -10.75,
-   "z": 18.8,
-   "yaw": 62,
+   "x": 10.1,
+   "z": 43.2,
+   "yaw": 20.0,
    "zone": "furniture"
   },
   {
@@ -20468,37 +19673,30 @@
   },
   {
    "k": "floe_low_table",
-   "x": -16.51,
-   "z": -34.34,
-   "yaw": 166.8,
+   "x": 14.0,
+   "z": -42.0,
+   "yaw": 60.0,
    "zone": "furniture"
   },
   {
    "k": "floe_stool",
-   "x": -17.54,
-   "z": -35.09,
-   "yaw": 72.5,
+   "x": 13.2,
+   "z": -41.2,
+   "yaw": 0.0,
    "zone": "furniture"
   },
   {
    "k": "floe_stool",
-   "x": -17.45,
-   "z": -33.45,
-   "yaw": 117.0,
-   "zone": "furniture"
-  },
-  {
-   "k": "floe_drying_stand",
-   "x": -14.18,
-   "z": -51.03,
-   "yaw": 1.1,
+   "x": 14.8,
+   "z": -43.0,
+   "yaw": 0.0,
    "zone": "furniture"
   },
   {
    "k": "floe_buckets",
-   "x": -3.9,
-   "z": 40.6,
-   "yaw": 60,
+   "x": 11.0,
+   "z": 39.2,
+   "yaw": 60.0,
    "zone": "cargo"
   },
   {
@@ -20517,8 +19715,8 @@
   },
   {
    "k": "floe_sacks",
-   "x": 17.6,
-   "z": 24.6,
+   "x": 17.4,
+   "z": 30.6,
    "yaw": 75.2,
    "zone": "cargo"
   },
@@ -20552,23 +19750,9 @@
   },
   {
    "k": "floe_sled_chest",
-   "x": -8.38,
-   "z": -35.58,
-   "yaw": 229.4,
-   "zone": "cargo"
-  },
-  {
-   "k": "floe_sacks",
-   "x": -14.92,
-   "z": -29.42,
-   "yaw": 190.7,
-   "zone": "cargo"
-  },
-  {
-   "k": "floe_buckets",
-   "x": -12.11,
-   "z": -41.71,
-   "yaw": 282.0,
+   "x": 15.6,
+   "z": -33.4,
+   "yaw": 10.0,
    "zone": "cargo"
   },
   {
@@ -20586,20 +19770,6 @@
    "zone": "cargo"
   },
   {
-   "k": "floe_pack_sled",
-   "x": -28.6,
-   "z": -35.92,
-   "yaw": 184.7,
-   "zone": "cargo"
-  },
-  {
-   "k": "floe_backpack",
-   "x": -34.18,
-   "z": -51.68,
-   "yaw": 41.1,
-   "zone": "cargo"
-  },
-  {
    "k": "floe_buckets",
    "x": 13.32,
    "z": 68.06,
@@ -20608,22 +19778,22 @@
   },
   {
    "k": "floe_great_brazier",
-   "x": 2.81,
-   "z": 31.81,
+   "x": 13.6,
+   "z": 54.4,
    "yaw": 349.9,
    "zone": "lights"
   },
   {
    "k": "floe_ice_lantern",
-   "x": 2.85,
-   "z": 39.56,
+   "x": 6.1,
+   "z": 33.0,
    "yaw": 208.6,
    "zone": "lights"
   },
   {
    "k": "floe_hide_lantern",
-   "x": 1.9,
-   "z": 28.2,
+   "x": 2.7,
+   "z": 22.8,
    "yaw": 13.0,
    "zone": "lights"
   },
@@ -20663,24 +19833,10 @@
    "zone": "lights"
   },
   {
-   "k": "floe_ice_niche",
-   "x": -23.77,
-   "z": -36.8,
-   "yaw": 174.6,
-   "zone": "lights"
-  },
-  {
    "k": "floe_ice_lantern",
-   "x": -14.67,
-   "z": -45.63,
-   "yaw": 278.5,
-   "zone": "lights"
-  },
-  {
-   "k": "floe_oil_lamp",
-   "x": -26.87,
-   "z": -43.62,
-   "yaw": 86.0,
+   "x": 20.6,
+   "z": -39.6,
+   "yaw": 0.0,
    "zone": "lights"
   },
   {
@@ -20709,13 +19865,6 @@
    "x": -11.59,
    "z": -20.33,
    "yaw": 329.8,
-   "zone": "signs"
-  },
-  {
-   "k": "floe_flag_marker",
-   "x": -16.97,
-   "z": -17.66,
-   "yaw": 109.3,
    "zone": "signs"
   },
   {
@@ -21051,20 +20200,6 @@
    "y": 9.7
   },
   {
-   "k": "floe_small_tent",
-   "x": -13.55,
-   "z": -24.05,
-   "yaw": 36.0,
-   "zone": "views"
-  },
-  {
-   "k": "floe_cape_rack",
-   "x": -15.16,
-   "z": -16.08,
-   "yaw": 152.0,
-   "zone": "views"
-  },
-  {
    "k": "floe_leanto",
    "x": 115.92,
    "z": 39.21,
@@ -21086,24 +20221,10 @@
    "zone": "views"
   },
   {
-   "k": "floe_patch_screen",
-   "x": -18.39,
-   "z": -28.4,
-   "yaw": 184.6,
-   "zone": "views"
-  },
-  {
-   "k": "floe_leanto",
-   "x": -10.09,
-   "z": -58.33,
-   "yaw": 314.3,
-   "zone": "views"
-  },
-  {
    "k": "floe_net_rail",
-   "x": 9.82,
-   "z": 62.41,
-   "yaw": 14.4,
+   "x": -22.5,
+   "z": 25.4,
+   "yaw": 75.0,
    "zone": "views"
   },
   {
@@ -26697,30 +25818,23 @@
   },
   {
    "k": "floe_log_seat",
-   "x": 10.0,
-   "z": 41.9,
-   "yaw": 50,
-   "zone": "vita"
-  },
-  {
-   "k": "floe_fish_rack",
-   "x": -8.4,
-   "z": 39.5,
-   "yaw": 0.0,
+   "x": 8.7,
+   "z": 41.8,
+   "yaw": 85.0,
    "zone": "vita"
   },
   {
    "k": "floe_bone_bundle",
-   "x": -6.6,
-   "z": 34.2,
+   "x": 18.4,
+   "z": 26.0,
    "yaw": -30.0,
    "zone": "vita"
   },
   {
    "k": "floe_travel_sled",
-   "x": 0.2,
-   "z": 43.4,
-   "yaw": 104.0,
+   "x": 0.9,
+   "z": 41.4,
+   "yaw": 186.0,
    "zone": "vita"
   },
   {
@@ -26774,9 +25888,9 @@
   },
   {
    "k": "floe_gear_rack",
-   "x": -22.1,
-   "z": 11.9,
-   "yaw": 95,
+   "x": 28.8,
+   "z": 11.2,
+   "yaw": 10.0,
    "zone": "vita"
   },
   {
@@ -26816,23 +25930,23 @@
   },
   {
    "k": "floe_log_bundle",
-   "x": -9.5,
-   "z": 35.8,
-   "yaw": 80,
+   "x": 0.4,
+   "z": 36.9,
+   "yaw": 20.0,
    "zone": "vita"
   },
   {
    "k": "floe_log_bundle",
-   "x": -19.3,
-   "z": 14.9,
-   "yaw": 60,
+   "x": -21.2,
+   "z": 16.0,
+   "yaw": 60.0,
    "zone": "vita"
   },
   {
    "k": "floe_snowshoes",
-   "x": -6.6,
-   "z": 13.6,
-   "yaw": 10,
+   "x": -11.6,
+   "z": 9.7,
+   "yaw": 10.0,
    "zone": "vita"
   },
   {
@@ -27157,64 +26271,63 @@
   },
   {
    "k": "floe_shelf_edge_400_a",
-   "x": -17.15,
-   "z": 33.2,
-   "yaw": 113.0,
+   "x": -16.8,
+   "z": 33.0,
+   "yaw": 123.7,
    "zone": "edge",
    "y": 11.239999999999998,
    "s": 1.11
   },
   {
    "k": "floe_shelf_edge_400_b",
-   "x": -14.5,
-   "z": 36.4,
-   "yaw": 146.3,
+   "x": -13.75,
+   "z": 35.8,
+   "yaw": 151.6,
    "zone": "edge",
    "y": 11.239999999999998,
-   "s": 1.11
+   "s": 1.08
   },
   {
    "k": "floe_shelf_edge_400_a",
-   "x": -11.65,
-   "z": 39.45,
-   "yaw": 119.6,
+   "x": -10.45,
+   "z": 38.3,
+   "yaw": 134.0,
    "zone": "edge",
-   "y": 11.239999999999998,
-   "s": 1.09
+   "y": 11.239999999999998
   },
   {
    "k": "floe_shelf_edge_400_b",
+   "x": -9.25,
+   "z": 41.9,
+   "yaw": 83.2,
+   "zone": "edge",
+   "y": 11.239999999999998,
+   "s": 1.08
+  },
+  {
+   "k": "floe_shelf_edge_400_a",
    "x": -10.9,
-   "z": 43.35,
-   "yaw": 81.7,
-   "zone": "edge",
-   "y": 11.239999999999998
-  },
-  {
-   "k": "floe_shelf_edge_400_a",
-   "x": -10.5,
-   "z": 47.3,
-   "yaw": 110.2,
+   "z": 45.5,
+   "yaw": 47.0,
    "zone": "edge",
    "y": 11.239999999999998
   },
   {
    "k": "floe_shelf_edge_400_b",
-   "x": -11.35,
-   "z": 50.7,
-   "yaw": 44.1,
+   "x": -12.85,
+   "z": 49.0,
+   "yaw": 74.6,
    "zone": "edge",
-   "y": 11.239999999999998,
-   "s": 1.1
+   "y": 11.239999999999998
   },
   {
    "k": "floe_shelf_edge_400_a",
-   "x": -15.04,
-   "z": 53.52,
-   "yaw": 31.7,
+   "x": -15.29,
+   "z": 52.92,
+   "yaw": 45.5,
    "zone": "edge",
    "y": 11.239999999999998,
-   "s": 1.28
+   "s": 1.37
   },
   {
    "k": "floe_ice_plate_a",
@@ -27227,174 +26340,174 @@
    "pitch": 7.2
   },
   {
-   "k": "floe_ice_plate_a",
-   "x": -12.99,
-   "z": 45.58,
-   "yaw": 120.0,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 5.6
-  },
-  {
    "k": "floe_ice_plate_b",
-   "x": -13.73,
-   "z": 38.36,
-   "yaw": 244.2,
-   "zone": "broken",
-   "s": 0.75,
-   "y": 10.1,
-   "pitch": 9.6
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -19.01,
-   "z": 28.76,
-   "yaw": 206.5,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 11.19,
-   "pitch": 3.6
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -30.31,
-   "z": -6.54,
-   "yaw": 71.0,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 13.8
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -29.09,
-   "z": -1.87,
-   "yaw": 212.6,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 9.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -35.51,
-   "z": -9.14,
-   "yaw": 136.2,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 10.5
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -26.54,
-   "z": -2.37,
-   "yaw": 97.2,
-   "zone": "broken",
-   "s": 0.75,
-   "y": 11.16,
-   "pitch": 4.1
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -27.94,
-   "z": 22.21,
-   "yaw": 33.2,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 9.8
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -26.39,
-   "z": 0.27,
-   "yaw": 265.9,
+   "x": -31.32,
+   "z": -7.26,
+   "yaw": 79.9,
    "zone": "broken",
    "s": 1.0,
    "y": 10.1,
-   "pitch": 10.9
+   "pitch": 7.8
   },
   {
    "k": "floe_ice_plate_b",
-   "x": -33.06,
-   "z": -8.88,
-   "yaw": 51.3,
+   "x": -26.28,
+   "z": 6.77,
+   "yaw": 356.6,
    "zone": "broken",
-   "s": 0.75,
-   "y": 10.1,
-   "pitch": 11.0
+   "s": 0.5,
+   "y": 11.19,
+   "pitch": 7.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -28.37,
+   "z": -5.99,
+   "yaw": 137.6,
+   "zone": "broken",
+   "s": 1.0,
+   "y": 11.13,
+   "pitch": 3.0
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -27.71,
-   "z": 9.84,
-   "yaw": 214.1,
+   "x": -11.4,
+   "z": 46.57,
+   "yaw": 352.0,
+   "zone": "broken",
+   "s": 0.5,
+   "y": 11.19,
+   "pitch": 8.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -25.56,
+   "z": 0.69,
+   "yaw": 156.9,
+   "zone": "broken",
+   "s": 0.5,
+   "y": 11.19,
+   "pitch": 6.7
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -27.91,
+   "z": -1.4,
+   "yaw": 250.0,
    "zone": "broken",
    "s": 0.75,
-   "y": 11.16,
-   "pitch": 4.4
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -34.32,
-   "z": -9.75,
-   "yaw": 27.8,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 13.8
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -13.74,
-   "z": 51.2,
-   "yaw": 264.2,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 12.9
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -22.33,
-   "z": 30.08,
-   "yaw": 258.9,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 14.0
-  },
-  {
-   "k": "floe_ice_plate_a",
-   "x": -11.51,
-   "z": 48.11,
-   "yaw": 339.1,
-   "zone": "broken",
-   "s": 0.5,
-   "y": 10.1,
-   "pitch": 4.7
-  },
-  {
-   "k": "floe_ice_plate_b",
-   "x": -14.62,
-   "z": 36.1,
-   "yaw": 221.1,
-   "zone": "broken",
-   "s": 0.5,
    "y": 10.1,
    "pitch": 12.7
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -16.8,
-   "z": 53.92,
-   "yaw": 131.0,
+   "x": -19.42,
+   "z": 30.94,
+   "yaw": 300.7,
+   "zone": "broken",
+   "s": 0.75,
+   "y": 10.1,
+   "pitch": 13.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -22.64,
+   "z": 26.78,
+   "yaw": 137.8,
+   "zone": "broken",
+   "s": 0.5,
+   "y": 11.19,
+   "pitch": 3.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -25.01,
+   "z": 23.98,
+   "yaw": 153.9,
+   "zone": "broken",
+   "s": 0.5,
+   "y": 11.19,
+   "pitch": 6.9
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -26.65,
+   "z": 22.62,
+   "yaw": 59.3,
    "zone": "broken",
    "s": 0.5,
    "y": 10.1,
-   "pitch": 5.0
+   "pitch": 10.4
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -33.45,
+   "z": -8.0,
+   "yaw": 213.3,
+   "zone": "broken",
+   "s": 0.75,
+   "y": 10.1,
+   "pitch": 3.1
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -26.44,
+   "z": -4.41,
+   "yaw": 203.2,
+   "zone": "broken",
+   "s": 0.75,
+   "y": 11.16,
+   "pitch": 4.7
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -11.15,
+   "z": 39.0,
+   "yaw": 260.7,
+   "zone": "broken",
+   "s": 1.0,
+   "y": 10.1,
+   "pitch": 4.5
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -21.95,
+   "z": 29.11,
+   "yaw": 50.4,
+   "zone": "broken",
+   "s": 0.5,
+   "y": 10.1,
+   "pitch": 13.9
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -33.14,
+   "z": -9.96,
+   "yaw": 121.6,
+   "zone": "broken",
+   "s": 0.5,
+   "y": 11.19,
+   "pitch": 6.0
+  },
+  {
+   "k": "floe_ice_plate_b",
+   "x": -34.42,
+   "z": -9.48,
+   "yaw": 254.3,
+   "zone": "broken",
+   "s": 0.5,
+   "y": 10.1,
+   "pitch": 6.3
+  },
+  {
+   "k": "floe_ice_plate_a",
+   "x": -28.34,
+   "z": 10.26,
+   "yaw": 351.8,
+   "zone": "broken",
+   "s": 0.75,
+   "y": 11.16,
+   "pitch": 4.5
   },
   {
    "k": "floe_ice_plate_a",
@@ -28415,30 +27528,48 @@
    "s": 1.9
   },
   {
-   "k": "floe_snow_rock_a",
-   "x": 1.7,
-   "z": 50.8,
-   "yaw": 200.0,
+   "k": "floe_snow_rock_b",
+   "x": 2.0,
+   "z": 50.2,
+   "yaw": 70.0,
    "zone": "camp",
-   "y": 11.18,
-   "s": 1.0
+   "y": 11.19,
+   "s": 0.75
   },
   {
    "k": "floe_snow_rock_b",
-   "x": 0.1,
-   "z": 51.6,
+   "x": 0.4,
+   "z": 46.6,
+   "yaw": 200.0,
+   "zone": "camp",
+   "y": 11.22,
+   "s": 0.45
+  },
+  {
+   "k": "floe_snow_rock_b",
+   "x": 2.4,
+   "z": 47.6,
    "yaw": 40.0,
    "zone": "camp",
-   "y": 11.18,
-   "s": 1.0
+   "y": 11.22,
+   "s": 0.35
   },
   {
    "k": "floe_ice_plate_a",
-   "x": -1.6,
-   "z": 52.6,
+   "x": 1.9,
+   "z": 45.0,
    "yaw": 20.0,
    "zone": "camp",
-   "y": 11.21,
+   "y": 11.23,
+   "s": 0.45
+  },
+  {
+   "k": "floe_snow_drift",
+   "x": 9.0,
+   "z": 33.0,
+   "yaw": 0.0,
+   "zone": "camp",
+   "y": 11.19,
    "s": 0.5
   }
  ],
@@ -28469,16 +27600,16 @@
  ],
  "lamps": [
   [
-   2.14,
-   35.0,
+   -1.5,
+   33.8,
    1.3,
    "#FF9A48",
    3.4,
    15.0
   ],
   [
-   -23.5,
-   -42.5,
+   17.2,
+   -41.6,
    1.2,
    "#FF9A48",
    2.4,
@@ -28501,96 +27632,88 @@
    22.0
   ],
   [
-   7.82,
-   24.2,
+   17.2,
+   22.6,
    2.0,
    "#FF9A48",
    1.6,
    8.0
   ],
   [
-   -2.68,
-   31.8,
-   2.0,
-   "#FF9A48",
-   1.6,
-   8.0
-  ],
-  [
-   0.79,
-   28.09,
+   1.3,
+   22.0,
    2.0,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   11.24,
-   29.72,
+   7.26,
+   30.54,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -9.92,
-   30.68,
+   -9.3,
+   29.69,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -14.24,
-   20.87,
+   -15.96,
+   19.05,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -12.2,
-   13.37,
+   -12.1,
+   8.62,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -6.49,
-   6.86,
+   -7.59,
+   0.19,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -23.34,
-   -35.62,
+   13.62,
+   -36.76,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -18.72,
-   -41.99,
+   18.06,
+   -38.8,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -27.6,
-   -44.9,
+   21.91,
+   -41.24,
    1.5,
    "#FFB060",
    1.2,
    6.0
   ],
   [
-   -20.72,
-   -49.65,
+   20.76,
+   -45.43,
    1.5,
    "#FFB060",
    1.2,
@@ -28613,8 +27736,8 @@
    6.0
   ],
   [
-   20.65,
-   16.66,
+   23.97,
+   16.28,
    1.5,
    "#FFB060",
    1.2,
@@ -28677,22 +27800,6 @@
    6.0
   ],
   [
-   0.17,
-   9.94,
-   1.5,
-   "#FFB060",
-   1.2,
-   6.0
-  ],
-  [
-   -13.52,
-   -32.48,
-   1.5,
-   "#FFB060",
-   1.2,
-   6.0
-  ],
-  [
    24.0,
    -13.0,
    1.6,
@@ -28709,16 +27816,16 @@
    12.0
   ],
   [
-   2.85,
-   39.56,
+   6.1,
+   33.0,
    0.6,
    "#FFB45C",
    1.0,
    6.0
   ],
   [
-   1.9,
-   28.2,
+   2.7,
+   22.8,
    0.5,
    "#FFB45C",
    1.1,
@@ -28777,14 +27884,14 @@
  ],
  "fires": [
   [
-   2.14,
-   35.0,
+   -1.5,
+   33.8,
    0.35,
-   1.0
+   1.5
   ],
   [
-   -23.5,
-   -42.5,
+   17.2,
+   -41.6,
    0.35,
    0.8
   ],
@@ -28801,20 +27908,14 @@
    1.1
   ],
   [
-   7.82,
-   24.2,
+   17.2,
+   22.6,
    1.35,
    0.45
   ],
   [
-   -2.68,
-   31.8,
-   1.35,
-   0.45
-  ],
-  [
-   4.74,
-   32.85,
+   12.8,
+   32.6,
    0.48,
    0.45
   ],
@@ -28825,8 +27926,8 @@
    0.45
   ],
   [
-   2.81,
-   31.81,
+   13.6,
+   54.4,
    1.55,
    1.0
   ],
@@ -28857,27 +27958,27 @@
  ],
  "smokes": [
   [
-   2.14,
-   35.0,
+   -1.5,
+   33.8,
    1.6,
    0.55
   ],
   [
-   -0.87,
-   22.04,
-   5.0,
+   -1.7,
+   17.2,
+   4.7,
    0.6
   ],
   [
-   13.6,
-   26.6,
-   2.5,
+   9.4,
+   27.4,
+   3.0,
    0.5
   ],
   [
-   -13.0,
-   31.0,
-   3.3,
+   -12.0,
+   28.0,
+   4.1,
    0.34
   ],
   [
@@ -28887,8 +27988,8 @@
    0.2
   ],
   [
-   -16.0,
-   -40.5,
+   18.8,
+   -36.2,
    3.3,
    0.34
   ],
@@ -28963,8 +28064,8 @@
      43.56
     ],
     [
-     3.2,
-     39.64
+     2.6,
+     37.4
     ]
    ]
   },
@@ -28988,8 +28089,8 @@
      43.5
     ],
     [
-     4.0,
-     39.6
+     3.4,
+     37.4
     ]
    ]
   },
@@ -29013,110 +28114,8 @@
      43.44
     ],
     [
-     4.8,
-     39.56
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -1.4,
-     34.75
-    ],
-    [
-     -6.24,
-     34.75
-    ],
-    [
-     -9.99,
-     34.14
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -1.4,
-     33.65
-    ],
-    [
-     -6.16,
-     33.65
-    ],
-    [
-     -9.81,
-     33.06
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -0.4,
-     32.34
-    ],
-    [
-     0.0,
-     29.55
-    ],
-    [
-     0.2,
-     27.56
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     0.4,
-     32.46
-    ],
-    [
-     0.8,
-     29.65
-    ],
-    [
-     1.0,
-     27.64
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     4.82,
-     35.88
-    ],
-    [
-     9.01,
-     34.38
-    ],
-    [
-     10.61,
-     30.21
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     5.18,
-     36.92
-    ],
-    [
-     9.39,
-     35.42
-    ],
-    [
-     11.39,
-     30.99
+     4.2,
+     37.4
     ]
    ]
   },
@@ -29193,173 +28192,6 @@
    ]
   },
   {
-   "kind": "boots",
-   "pts": [
-    [
-     7.15,
-     35.01
-    ],
-    [
-     7.07,
-     31.48
-    ],
-    [
-     9.36,
-     26.91
-    ],
-    [
-     9.55,
-     19.02
-    ],
-    [
-     8.57,
-     12.12
-    ],
-    [
-     3.57,
-     -2.86
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     8.05,
-     34.99
-    ],
-    [
-     7.93,
-     31.72
-    ],
-    [
-     10.24,
-     27.09
-    ],
-    [
-     10.45,
-     18.98
-    ],
-    [
-     9.43,
-     11.88
-    ],
-    [
-     4.43,
-     -3.14
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     9.4,
-     13.0
-    ],
-    [
-     12.0,
-     7.8
-    ],
-    [
-     18.0,
-     4.0
-    ],
-    [
-     24.0,
-     -2.0
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -12.11,
-     13.13
-    ],
-    [
-     -9.44,
-     16.02
-    ],
-    [
-     -7.62,
-     21.87
-    ],
-    [
-     -5.24,
-     27.82
-    ],
-    [
-     -3.27,
-     30.57
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -12.69,
-     13.67
-    ],
-    [
-     -10.16,
-     16.38
-    ],
-    [
-     -8.38,
-     22.13
-    ],
-    [
-     -5.96,
-     28.18
-    ],
-    [
-     -3.93,
-     31.03
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     10.2,
-     24.0
-    ],
-    [
-     14.9,
-     21.2
-    ],
-    [
-     18.4,
-     18.9
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -12.2,
-     14.0
-    ],
-    [
-     -17.0,
-     -4.0
-    ],
-    [
-     -22.0,
-     -22.0
-    ],
-    [
-     -23.0,
-     -36.0
-    ]
-   ]
-  },
-  {
    "kind": "sled",
    "pts": [
     [
@@ -29383,12 +28215,12 @@
      57
     ],
     [
-     4.0,
-     50.0
+     4.4,
+     49.0
     ],
     [
-     1.9,
-     44.6
+     3.9,
+     43.2
     ]
    ]
   },
@@ -29476,64 +28308,6 @@
    "kind": "boots",
    "pts": [
     [
-     -25.2,
-     18.6
-    ],
-    [
-     -21.0,
-     21.0
-    ],
-    [
-     -16.6,
-     23.1
-    ],
-    [
-     -10.4,
-     27.1
-    ],
-    [
-     -3.6,
-     30.2
-    ],
-    [
-     -0.5,
-     32.4
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -24.8,
-     19.6
-    ],
-    [
-     -20.4,
-     22.0
-    ],
-    [
-     -16.2,
-     24.2
-    ],
-    [
-     -10.0,
-     28.3
-    ],
-    [
-     -4.0,
-     31.2
-    ],
-    [
-     -1.0,
-     33.2
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
      -24.6,
      17.4
     ],
@@ -29551,41 +28325,20 @@
    "kind": "boots",
    "pts": [
     [
-     -24.2,
+     -24.6,
      16.6
     ],
     [
-     -23.4,
+     -24.5,
      13.8
     ],
     [
-     -23.2,
+     -24.4,
      6.4
     ],
     [
-     -22.8,
-     4.6
-    ]
-   ]
-  },
-  {
-   "kind": "boots",
-   "pts": [
-    [
-     -22.6,
-     3.6
-    ],
-    [
-     -18.6,
-     3.2
-    ],
-    [
-     -15.4,
+     -23.4,
      4.8
-    ],
-    [
-     -11.8,
-     7.6
     ]
    ]
   },
@@ -29603,6 +28356,408 @@
     [
      10.6,
      58.8
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     3.3,
+     37.4
+    ],
+    [
+     3.9,
+     32.6
+    ],
+    [
+     3.5,
+     28.0
+    ],
+    [
+     4.5,
+     22.8
+    ],
+    [
+     6.6,
+     15.0
+    ],
+    [
+     6.9,
+     7.8
+    ],
+    [
+     5.0,
+     0.4
+    ],
+    [
+     0.0,
+     -0.4
+    ],
+    [
+     -3.4,
+     -1.6
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     4.05,
+     37.4
+    ],
+    [
+     4.65,
+     32.6
+    ],
+    [
+     4.25,
+     28.0
+    ],
+    [
+     5.25,
+     22.8
+    ],
+    [
+     7.35,
+     15.0
+    ],
+    [
+     7.65,
+     7.8
+    ],
+    [
+     5.75,
+     0.4
+    ],
+    [
+     0.75,
+     -0.4
+    ],
+    [
+     -2.65,
+     -1.6
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     0.2,
+     31.6
+    ],
+    [
+     0.6,
+     26.4
+    ],
+    [
+     1.3,
+     22.0
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     0.8,
+     31.8
+    ],
+    [
+     1.3,
+     26.6
+    ],
+    [
+     2.0,
+     22.2
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     7.26,
+     30.54
+    ],
+    [
+     4.6,
+     32.4
+    ],
+    [
+     1.2,
+     34.0
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -3.8,
+     32.4
+    ],
+    [
+     -6.6,
+     30.6
+    ],
+    [
+     -9.3,
+     29.69
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -3.9,
+     31.2
+    ],
+    [
+     -9.0,
+     24.2
+    ],
+    [
+     -12.6,
+     20.2
+    ],
+    [
+     -15.96,
+     19.05
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -3.6,
+     30.4
+    ],
+    [
+     -8.4,
+     22.6
+    ],
+    [
+     -12.4,
+     16.6
+    ],
+    [
+     -12.1,
+     8.62
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -11.0,
+     10.4
+    ],
+    [
+     -10.0,
+     5.0
+    ],
+    [
+     -7.59,
+     0.19
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     7.6,
+     11.8
+    ],
+    [
+     18.0,
+     5.6
+    ],
+    [
+     24.0,
+     -2.0
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     6.0,
+     20.4
+    ],
+    [
+     14.0,
+     18.2
+    ],
+    [
+     22.4,
+     16.6
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -24.6,
+     18.9
+    ],
+    [
+     -21.0,
+     22.8
+    ],
+    [
+     -17.0,
+     28.8
+    ],
+    [
+     -12.4,
+     32.9
+    ],
+    [
+     -7.4,
+     32.8
+    ],
+    [
+     -3.9,
+     33.0
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -24.8,
+     19.5
+    ],
+    [
+     -21.6,
+     22.8
+    ],
+    [
+     -17.6,
+     29.0
+    ],
+    [
+     -12.8,
+     33.5
+    ],
+    [
+     -7.4,
+     33.4
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -22.6,
+     3.6
+    ],
+    [
+     -18.6,
+     2.6
+    ],
+    [
+     -15.0,
+     1.2
+    ],
+    [
+     -12.0,
+     3.0
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     4.6,
+     41.4
+    ],
+    [
+     8.0,
+     38.9
+    ],
+    [
+     11.2,
+     37.6
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     11.8,
+     34.4
+    ],
+    [
+     13.8,
+     31.8
+    ],
+    [
+     18.6,
+     31.4
+    ]
+   ]
+  },
+  {
+   "kind": "boots",
+   "pts": [
+    [
+     -15.5,
+     -5.0
+    ],
+    [
+     -19.0,
+     -14.0
+    ],
+    [
+     -22.0,
+     -22.0
+    ],
+    [
+     -20.6,
+     -36.0
+    ]
+   ]
+  },
+  {
+   "kind": "wolf",
+   "pts": [
+    [
+     -0.6,
+     56.0
+    ],
+    [
+     -2.3,
+     50.2
+    ],
+    [
+     -3.8,
+     46.1
+    ],
+    [
+     -5.8,
+     42.1
+    ],
+    [
+     -7.9,
+     38.4
+    ],
+    [
+     -9.2,
+     33.6
     ]
    ]
   }
@@ -29683,56 +28838,6 @@
  ],
  "trodden": [
   [
-   2.14,
-   35.0,
-   6.5
-  ],
-  [
-   -0.87,
-   21.0,
-   5.0
-  ],
-  [
-   13.6,
-   27.0,
-   5.0
-  ],
-  [
-   -13.0,
-   31.0,
-   5.0
-  ],
-  [
-   -16.44,
-   18.68,
-   5.0
-  ],
-  [
-   -14.2,
-   11.0,
-   5.0
-  ],
-  [
-   -8.61,
-   4.6,
-   5.0
-  ],
-  [
-   -25.0,
-   -33.0,
-   5.0
-  ],
-  [
-   -16.0,
-   -40.5,
-   5.0
-  ],
-  [
-   -30.5,
-   -46.0,
-   5.0
-  ],
-  [
    -19.5,
    -52.5,
    5.0
@@ -29745,11 +28850,6 @@
   [
    118,
    56,
-   5.0
-  ],
-  [
-   21.58,
-   16.28,
    5.0
   ],
   [
@@ -29788,21 +28888,6 @@
    5.0
   ],
   [
-   -2.85,
-   9.24,
-   5.0
-  ],
-  [
-   -10.8,
-   -31.0,
-   5.0
-  ],
-  [
-   -23.5,
-   -42.5,
-   6.0
-  ],
-  [
    84,
    -56,
    7.0
@@ -29815,11 +28900,6 @@
   [
    18.0,
    -84.0,
-   7.0
-  ],
-  [
-   13.9,
-   37.0,
    7.0
   ],
   [
@@ -30128,21 +29208,6 @@
    2.3
   ],
   [
-   2.0,
-   38.9,
-   2.0
-  ],
-  [
-   1.9,
-   40.6,
-   2.0
-  ],
-  [
-   4.0,
-   40.0,
-   2.6
-  ],
-  [
    4.1,
    41.75,
    2.6
@@ -30211,81 +29276,6 @@
    8,
    64,
    2.6
-  ],
-  [
-   -10,
-   28.9,
-   1.8
-  ],
-  [
-   -0.6,
-   34.6,
-   2.0
-  ],
-  [
-   -2.1,
-   33.97,
-   2.0
-  ],
-  [
-   -3.6,
-   33.33,
-   2.0
-  ],
-  [
-   -5.1,
-   32.7,
-   2.0
-  ],
-  [
-   -6.6,
-   32.07,
-   2.0
-  ],
-  [
-   -8.1,
-   31.43,
-   2.0
-  ],
-  [
-   -9.6,
-   30.8,
-   2.0
-  ],
-  [
-   4.6,
-   34.6,
-   2.0
-  ],
-  [
-   6.1,
-   34.2,
-   2.0
-  ],
-  [
-   7.6,
-   33.8,
-   2.0
-  ],
-  [
-   9.1,
-   33.4,
-   2.0
-  ],
-  [
-   10.6,
-   33.0,
-   2.0
-  ],
-  [
-   12.2,
-   32.13,
-   2.0
-  ],
-  [
-   13.8,
-   31.27,
-   2.0
   ],
   [
    15.4,
@@ -30408,41 +29398,6 @@
    1.8
   ],
   [
-   -20.6,
-   21.6,
-   1.8
-  ],
-  [
-   -19.13,
-   22.3,
-   1.8
-  ],
-  [
-   -17.67,
-   23.0,
-   1.8
-  ],
-  [
-   -16.2,
-   23.7,
-   1.8
-  ],
-  [
-   -14.65,
-   24.77,
-   1.8
-  ],
-  [
-   -13.1,
-   25.85,
-   1.8
-  ],
-  [
-   -11.55,
-   26.93,
-   1.8
-  ],
-  [
    -23.4,
    17.0,
    1.3
@@ -30496,6 +29451,616 @@
    10.4,
    58.8,
    2.2
+  ],
+  [
+   -1.5,
+   33.8,
+   5.0
+  ],
+  [
+   12.4,
+   37.4,
+   5.0
+  ],
+  [
+   8.4,
+   37.4,
+   3.0
+  ],
+  [
+   17.2,
+   -41.6,
+   6.0
+  ],
+  [
+   -18.6,
+   11.6,
+   3.0
+  ],
+  [
+   -9.3,
+   29.69,
+   2.2
+  ],
+  [
+   -15.96,
+   19.05,
+   2.2
+  ],
+  [
+   -12.1,
+   8.62,
+   2.2
+  ],
+  [
+   -7.59,
+   0.19,
+   2.2
+  ],
+  [
+   1.3,
+   22.0,
+   2.2
+  ],
+  [
+   7.26,
+   30.54,
+   2.2
+  ],
+  [
+   23.97,
+   16.28,
+   2.2
+  ],
+  [
+   13.62,
+   -36.76,
+   2.2
+  ],
+  [
+   18.06,
+   -38.8,
+   2.2
+  ],
+  [
+   21.91,
+   -41.24,
+   2.2
+  ],
+  [
+   20.76,
+   -45.43,
+   2.2
+  ],
+  [
+   3.3,
+   37.4,
+   1.5
+  ],
+  [
+   3.5,
+   35.8,
+   1.5
+  ],
+  [
+   3.7,
+   34.2,
+   1.5
+  ],
+  [
+   3.9,
+   32.6,
+   1.5
+  ],
+  [
+   3.9,
+   32.6,
+   1.5
+  ],
+  [
+   3.77,
+   31.07,
+   1.5
+  ],
+  [
+   3.63,
+   29.53,
+   1.5
+  ],
+  [
+   3.5,
+   28.0,
+   1.5
+  ],
+  [
+   3.5,
+   28.0,
+   1.5
+  ],
+  [
+   3.83,
+   26.27,
+   1.5
+  ],
+  [
+   4.17,
+   24.53,
+   1.5
+  ],
+  [
+   4.5,
+   22.8,
+   1.5
+  ],
+  [
+   4.5,
+   22.8,
+   1.5
+  ],
+  [
+   4.92,
+   21.24,
+   1.5
+  ],
+  [
+   5.34,
+   19.68,
+   1.5
+  ],
+  [
+   5.76,
+   18.12,
+   1.5
+  ],
+  [
+   6.18,
+   16.56,
+   1.5
+  ],
+  [
+   6.6,
+   15.0,
+   1.5
+  ],
+  [
+   6.6,
+   15.0,
+   1.5
+  ],
+  [
+   6.66,
+   13.56,
+   1.5
+  ],
+  [
+   6.72,
+   12.12,
+   1.5
+  ],
+  [
+   6.78,
+   10.68,
+   1.5
+  ],
+  [
+   6.84,
+   9.24,
+   1.5
+  ],
+  [
+   6.9,
+   7.8,
+   1.5
+  ],
+  [
+   6.9,
+   7.8,
+   1.5
+  ],
+  [
+   6.52,
+   6.32,
+   1.5
+  ],
+  [
+   6.14,
+   4.84,
+   1.5
+  ],
+  [
+   5.76,
+   3.36,
+   1.5
+  ],
+  [
+   5.38,
+   1.88,
+   1.5
+  ],
+  [
+   5.0,
+   0.4,
+   1.5
+  ],
+  [
+   5.0,
+   0.4,
+   1.5
+  ],
+  [
+   3.33,
+   0.13,
+   1.5
+  ],
+  [
+   1.67,
+   -0.13,
+   1.5
+  ],
+  [
+   0.0,
+   -0.4,
+   1.5
+  ],
+  [
+   0.0,
+   -0.4,
+   1.5
+  ],
+  [
+   -1.7,
+   -1.0,
+   1.5
+  ],
+  [
+   -3.4,
+   -1.6,
+   1.5
+  ],
+  [
+   0.2,
+   31.6,
+   1.2
+  ],
+  [
+   0.33,
+   29.87,
+   1.2
+  ],
+  [
+   0.47,
+   28.13,
+   1.2
+  ],
+  [
+   0.6,
+   26.4,
+   1.2
+  ],
+  [
+   0.6,
+   26.4,
+   1.2
+  ],
+  [
+   0.83,
+   24.93,
+   1.2
+  ],
+  [
+   1.07,
+   23.47,
+   1.2
+  ],
+  [
+   1.3,
+   22.0,
+   1.2
+  ],
+  [
+   7.26,
+   30.54,
+   1.2
+  ],
+  [
+   5.93,
+   31.47,
+   1.2
+  ],
+  [
+   4.6,
+   32.4,
+   1.2
+  ],
+  [
+   4.6,
+   32.4,
+   1.2
+  ],
+  [
+   2.9,
+   33.2,
+   1.2
+  ],
+  [
+   1.2,
+   34.0,
+   1.2
+  ],
+  [
+   -24.6,
+   18.9,
+   1.2
+  ],
+  [
+   -23.4,
+   20.2,
+   1.2
+  ],
+  [
+   -22.2,
+   21.5,
+   1.2
+  ],
+  [
+   -21.0,
+   22.8,
+   1.2
+  ],
+  [
+   -21.0,
+   22.8,
+   1.2
+  ],
+  [
+   -20.2,
+   24.0,
+   1.2
+  ],
+  [
+   -19.4,
+   25.2,
+   1.2
+  ],
+  [
+   -18.6,
+   26.4,
+   1.2
+  ],
+  [
+   -17.8,
+   27.6,
+   1.2
+  ],
+  [
+   -17.0,
+   28.8,
+   1.2
+  ],
+  [
+   -17.0,
+   28.8,
+   1.2
+  ],
+  [
+   -15.85,
+   29.82,
+   1.2
+  ],
+  [
+   -14.7,
+   30.85,
+   1.2
+  ],
+  [
+   -13.55,
+   31.88,
+   1.2
+  ],
+  [
+   -12.4,
+   32.9,
+   1.2
+  ],
+  [
+   -12.4,
+   32.9,
+   1.2
+  ],
+  [
+   -10.73,
+   32.87,
+   1.2
+  ],
+  [
+   -9.07,
+   32.83,
+   1.2
+  ],
+  [
+   -7.4,
+   32.8,
+   1.2
+  ],
+  [
+   -7.4,
+   32.8,
+   1.2
+  ],
+  [
+   -5.65,
+   32.9,
+   1.2
+  ],
+  [
+   -3.9,
+   33.0,
+   1.2
+  ],
+  [
+   4.6,
+   41.4,
+   1.5
+  ],
+  [
+   5.73,
+   40.57,
+   1.5
+  ],
+  [
+   6.87,
+   39.73,
+   1.5
+  ],
+  [
+   8.0,
+   38.9,
+   1.5
+  ],
+  [
+   8.0,
+   38.9,
+   1.5
+  ],
+  [
+   9.6,
+   38.25,
+   1.5
+  ],
+  [
+   11.2,
+   37.6,
+   1.5
+  ],
+  [
+   -3.6,
+   30.4,
+   1.1
+  ],
+  [
+   -4.4,
+   29.1,
+   1.1
+  ],
+  [
+   -5.2,
+   27.8,
+   1.1
+  ],
+  [
+   -6.0,
+   26.5,
+   1.1
+  ],
+  [
+   -6.8,
+   25.2,
+   1.1
+  ],
+  [
+   -7.6,
+   23.9,
+   1.1
+  ],
+  [
+   -8.4,
+   22.6,
+   1.1
+  ],
+  [
+   -8.4,
+   22.6,
+   1.1
+  ],
+  [
+   -9.2,
+   21.4,
+   1.1
+  ],
+  [
+   -10.0,
+   20.2,
+   1.1
+  ],
+  [
+   -10.8,
+   19.0,
+   1.1
+  ],
+  [
+   -11.6,
+   17.8,
+   1.1
+  ],
+  [
+   -12.4,
+   16.6,
+   1.1
+  ],
+  [
+   -12.4,
+   16.6,
+   1.1
+  ],
+  [
+   -12.34,
+   15.0,
+   1.1
+  ],
+  [
+   -12.28,
+   13.41,
+   1.1
+  ],
+  [
+   -12.22,
+   11.81,
+   1.1
+  ],
+  [
+   -12.16,
+   10.22,
+   1.1
+  ],
+  [
+   -12.1,
+   8.62,
+   1.1
+  ],
+  [
+   11.8,
+   34.4,
+   1.4
+  ],
+  [
+   12.8,
+   33.1,
+   1.4
+  ],
+  [
+   13.8,
+   31.8,
+   1.4
+  ],
+  [
+   13.8,
+   31.8,
+   1.4
+  ],
+  [
+   15.4,
+   31.67,
+   1.4
+  ],
+  [
+   17.0,
+   31.53,
+   1.4
+  ],
+  [
+   18.6,
+   31.4,
+   1.4
   ]
  ],
  "lines": {
@@ -30990,28 +30555,28 @@
      31.2
     ],
     [
-     -16.3,
-     35.2
+     -15.6,
+     34.8
     ],
     [
-     -12.7,
-     37.6
+     -11.9,
+     36.8
     ],
     [
-     -10.6,
-     41.3
+     -9.0,
+     39.8
     ],
     [
-     -11.2,
-     45.4
+     -9.5,
+     44.0
     ],
     [
-     -9.8,
-     49.2
+     -12.3,
+     47.0
     ],
     [
-     -12.9,
-     52.2
+     -13.4,
+     51.0
     ],
     [
      -17.18,
@@ -31381,19 +30946,31 @@
   },
   "camp_walk": {
    "kind": "trail",
-   "length_m": 57,
+   "length_m": 56,
    "pts": [
     [
      3.86,
      43.0
     ],
     [
-     6.96,
-     33.4
+     3.7,
+     37.0
     ],
     [
-     9.45,
-     20.6
+     4.3,
+     32.6
+    ],
+    [
+     3.9,
+     28.0
+    ],
+    [
+     4.9,
+     22.8
+    ],
+    [
+     7.0,
+     15.0
     ],
     [
      7.3,
@@ -31529,15 +31106,31 @@
   },
   "north_shelf": {
    "kind": "trail",
-   "length_m": 214,
+   "length_m": 217,
    "pts": [
     [
-     -5.6,
-     28.6
+     -5.2,
+     30.0
     ],
     [
-     -9.9,
-     11.0
+     -9.0,
+     22.8
+    ],
+    [
+     -12.5,
+     17.0
+    ],
+    [
+     -11.0,
+     10.0
+    ],
+    [
+     -11.1,
+     3.2
+    ],
+    [
+     -14.5,
+     0.0
     ],
     [
      -17,
@@ -31663,11 +31256,11 @@
   },
   "cave_walk": {
    "kind": "trail",
-   "length_m": 29,
+   "length_m": 30,
    "pts": [
     [
-     8.16,
-     12.6
+     7.15,
+     12.0
     ],
     [
      18,
@@ -31743,23 +31336,27 @@
   },
   "jetty_walk": {
    "kind": "trail",
-   "length_m": 44,
+   "length_m": 49,
    "pts": [
     [
-     -7.32,
-     27.8
+     -5.2,
+     30.6
     ],
     [
-     -12.4,
-     26.4
+     -8.2,
+     32.6
     ],
     [
-     -14.5,
-     24.3
+     -12.5,
+     32.4
     ],
     [
-     -17.9,
-     19.6
+     -17.0,
+     28.4
+    ],
+    [
+     -21.0,
+     22.4
     ],
     [
      -23.6,
@@ -31789,19 +31386,19 @@
   },
   "hull_walk": {
    "kind": "trail",
-   "length_m": 11,
+   "length_m": 18,
    "pts": [
     [
-     9.45,
+     5.5,
      20.6
     ],
     [
-     15.56,
-     18.68
+     14.0,
+     18.6
     ],
     [
-     19.6,
-     17.08
+     22.8,
+     16.9
     ]
    ]
   },
@@ -31910,14 +31507,14 @@
    "zone": "Camp",
    "phase": "L",
    "kind": "rest",
-   "x": 5.58,
-   "z": 31.0,
+   "x": 3.3,
+   "z": 24.2,
    "r": 4,
    "quests": [],
    "dialogue": [],
    "lore": [],
    "note": "Riposo R1 davanti alla sala di costole",
-   "y": 11.24
+   "y": 11.26
   },
   {
    "id": "I05",
@@ -32162,7 +31759,7 @@
   {
    "leg": "3",
    "name": "Campo, scala sulla rupe, riparo nella neve",
-   "length_m": 229,
+   "length_m": 228,
    "climb_m": 15,
    "steepest_deg": 35,
    "pts": [
@@ -32171,12 +31768,24 @@
      43.0
     ],
     [
-     6.96,
-     33.4
+     3.7,
+     37.0
     ],
     [
-     9.45,
-     20.6
+     4.3,
+     32.6
+    ],
+    [
+     3.9,
+     28.0
+    ],
+    [
+     4.9,
+     22.8
+    ],
+    [
+     7.0,
+     15.0
     ],
     [
      7.3,
@@ -32302,7 +31911,7 @@
    ]
   }
  ],
- "critical_path_total_m": 630,
+ "critical_path_total_m": 629,
  "fields": [
   {
    "c": [

@@ -13,12 +13,11 @@ GROUND, LANDING, CREST = 11.2, 18.5, 29.9
 WIDE = 1.35                                              # mezza larghezza utile della scala
 # asse della scala: piede, pianerottolo sul sentiero dell'orlo, cima (35 gradi)
 STAIRS = [(-4.0, -3.5, 11.25), (4.24, -9.76, LANDING), (6.15, -11.21, LANDING), (19.1, -21.06, CREST)]
-CAVE, CAVE_WIDE, CAVE_HIGH, CAVE_DEEP = (24.0, -4.0), 8.3, 12.2, 13.5
+CAVE, CAVE_WIDE, CAVE_HIGH, CAVE_DEEP = (24.0, -4.0), 8.5, 10.6, 13.5
 # impronta: piede della roccia in senso orario dal piede della scala
 FOOT = [(-5.2, -4.6), (-3.2, -2.2), (3.0, -3.6), (9.0, -3.2), (13.6, -1.6), (18, -2.6), (30, -2.6), (34.2, -1.8), (37.5, -5.5), (37.0, -23), (30, -27), (18, -28), (9.4, -26),
         (4.0, -23), (-3.2, -22), (-3.2, -17.4), (-1.6, -13.4)]
 RIM = [(-2.2, -23), (-2.0, -16.8), (0.8, -13.0), (4.0, -10.6), (7.0, -12.9), (9.4, -15.6), (9.0, -23)]     # il ripiano su cui passa il sentiero dell'orlo
-PEAK = [(9.6, -15.6), (12.0, -15.0), (20, -21), (20, -29), (10.6, -27), (8.6, -21)]                          # il dente di roccia dietro la scala
 LOOKOUT = (24.6, -23.4)
 TOP_WALK = [(19.1, -21.06), (21.4, -22.4), LOOKOUT]
 RIM_JOIN = [(4.7, -13.6), (4.0, -20.8)]
@@ -71,11 +70,10 @@ def top(X, Z):
     foot = outside(X, Z, FOOT)
     # il dosso sopra la grotta: ciglio alto davanti, sale piano verso la vedetta
     dome = 26.2 + (CREST - 26.2) * ss(-4, -19, Z) - 0.85 * np.maximum(0, X - 32.5) - 0.10 * np.maximum(0, X - 27) + (0.55 * np.sin(X * 0.62 + 0.6) + 0.35 * np.sin(X * 1.37 + 2) - 0.7 * ss(22, 14, X)) * ss(-19, -9, Z)
-    right = np.minimum(dome, high + 0.9 + 0.62 * np.maximum(0, off - 1.9))
+    # la spalla davanti alla scala resta sotto i gradini, poi sale al dosso: dal campo la scala si legge tutta, contro il cielo
+    right = np.minimum(dome, high - 0.25 + 0.72 * np.maximum(0, off - 3.0))
     rock = np.where(side > 0, right, high - 0.35 - 1.05 * np.maximum(0, off - 1.9))
     rock = np.maximum(rock, np.where(outside(X, Z, RIM) < 6, LANDING - 0.02 - 3.4 * np.maximum(0, outside(X, Z, RIM)), -9))
-    peak = np.minimum(29.3 - 0.8 * ss(14, 8, X), high + 0.8 + 1.9 * np.maximum(0, off - 1.8))
-    rock = np.where(side < 0, np.maximum(rock, peak - 5.0 * np.maximum(0, outside(X, Z, PEAK))), rock)
     rock = np.where(np.hypot((X - 24.4) / 8.2, (Z + 24.4) / 4.6) < 1, np.maximum(rock, CREST - 0.1), rock)
     # la fronte: a picco, con lo zoccolo che si allarga
     rock = np.minimum(rock, GROUND - 0.4 + 6.5 * np.maximum(0, -foot - 0.25) + 1.1 * np.minimum(np.maximum(0, -foot), 1.2))

@@ -12,13 +12,25 @@ Voce 6 di `design/art/revisione-grafica-2026-12-22.md`. Concept:
 - `crag_keeps()`: `no_cliffs` copre solo il borgo costruito (prima un cerchio di 46 m).
 - Case del borgo più ampie (`s=1.3` e `1.4` in `gen_borgo.py`), con `house_hill` 2 m più a ovest.
 
-`borgo-colle-profilo.png` è il primo schizzo; le quote dei ripiani non sono cambiate.
+`borgo-colle-profilo.png` è il primo schizzo, superato dalla pianta del 26/12/2026 (sotto).
 
-## Rigenerare il layout
+## La pianta presa dalla tavola (26/12/2026)
 
-Il layout in `src/levels/hollow_plains/data/` ha varianti di oggetti messe a mano (PR 435) che il generatore non
-conosce. `gen_layout.py --install` le perde: confrontare l'uscita con quella del generatore precedente e portare solo
-la differenza.
+La telecamera della tavola è stata ricavata coi conti: coordinate locali (u -11,8; v 62), occhio a quota 43,5 m, sguardo dritto
+verso monte, 2,8° in giù, campo 52°. Da lì ogni massa ha avuto il suo posto:
+
+- Mastio (scala 1,12) in fondo a destra, su un masso che sale di 7,5 m sopra la corte: `KEEP`, fianco di circa 35°.
+- Dal grande arco una seconda scala e una rampa portano al mastio; attorno alla torre si gira a piedi.
+- Mura di cresta spostate verso il centro: il colle è più stretto e a sinistra si vede la pianura.
+- Orto delle arnie più basso (2,1 m) e a mezza costa: dall'alto della via si vede dentro.
+- Casa a onda accanto alla casa nella collina, ponticello fra il sentiero e il loro cortile, sorgente con vasca nel cortile di sopra.
+
+## Rigenerare il borgo
+
+`hollow_plains_layout.json` ha correzioni fatte a mano: `gen_layout.py --install` le perde, quindi non si usa. Dopo una modifica a
+`gen_borgo.py` si lancia `python3 design/levels/hollow-plains/recompose_borgo.py`: riscrive solo gli oggetti del borgo, le voci che ne
+dipendono e la finestra del colle in terreno e tinta. Se cambia il ruscello, controllare anche i punti di raccolta
+(`hollow_plains_gathering.json`: `stone_brook`, `rush_brook`, `rush_brook_low`, `beeswax_tower`) e il cesto `basket_tower_bees`.
 
 ## Da fare
 

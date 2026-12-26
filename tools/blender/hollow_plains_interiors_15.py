@@ -9,7 +9,7 @@ def vale_room(rm, R, X, Y, h, doors, wins=(), wood='#7A5030', cols=None, foot='#
         if floor == 'slab': fl_slabs(b, R, f, .50, fcol or ('#A39C96', '#928C94', '#B2A89C', '#8A8690', '#A69A90'), .45, .016)
         else: fl_planks(b, R, f, .21, fcol or ('#A06C40', '#B07A4A', '#94623A', '#A87448', '#8A5A36'), floor)
         under(b, f, '#4E4640', -.04)
-    rim(rm, R, B, None, ext)
+    rim(rm, R, B, None, ext, hole=hole)
     for g, (x, y, rz, W) in F.items():
         m = rm.g[g]
         with put(m, x, y, 0, rz):
