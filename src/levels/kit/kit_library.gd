@@ -52,9 +52,9 @@ const FLOE_SURFACES: Dictionary[String, String] = {
 }
 const SANDSTONE_MATERIAL := "M_HP_GorgeRock"
 const SANDSTONE := {
-	"stone": "#FFFFFF",
-	"deep": "#E4D6D2",
-	"dust": "#F2DDB4",
+	"stone": "#CDC1B4",
+	"deep": "#B9ABA8",
+	"dust": "#CDB993",
 	"library": "hollow_sandstone",
 	"library_metres": 4.0,
 	"library_depth": 0.2,
