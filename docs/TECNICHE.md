@@ -695,11 +695,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `src/rendering/footprint_field.gd`, `.glsl`, `footprint_ground.gdshaderinc`; prova `tools/godot/footprint_shots.tscn`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §B.
 
 ### Luce del cielo che sa che cosa la copre
-- **Stato:** spenta. Resa approvata da Valerio il 24/12/2026; si accende se la misura sul PC rientra nei limiti (1080p sotto 16,7 ms; in QHD al massimo +0,8 ms, oppure comunque sotto 16,7 ms).
+- **Stato:** spenta. Resa approvata da Valerio il 24/12/2026. PR 720 ferma: sul PC, con l'antialiasing 2x del gioco, l'ombra negli incavi non si vede (causa da trovare con `sky_diagnosis`).
 - **Problema:** la luce d'ambiente è un colore caldo uguale ovunque: sotto gronde, chiome e muri non c'è buio, e l'ombra ha la tinta del sole.
-- **Come funziona:** dalla profondità dell'immagine si calcola, a metà risoluzione, quanto cielo è coperto attorno a ogni punto e quanta luce rimbalza dalle cose vicine. Il risultato va al motore al posto della sua occlusione, che resta spenta: vale per tutti i materiali senza toccarne gli shader. La luce d'ambiente vira al viola-blu ma tiene la forza decisa dall'ora e dal tempo.
-- **Come si usa:** `SkyShade.apply(world_environment, SkyShade.new())`; con `null` si toglie. Manopole: `radius`, `power`, `sky_hue`, `sky_share`, `sky_fill`, `on_lights`, `bounce`.
-- **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4% (rosso da 165 a 156 su 255 dopo la regolazione, prima 149). Di notte le ombre si approfondiscono senza perdere le finestre. Versione leggera, `SkyShade.new(1)`: a occhio uguale. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha le righe "con luce del cielo coperta, giri 2" (piena) e "giri 1" (leggera).
+- **Come funziona:** dalla profondità dell'immagine si calcola, a metà risoluzione, quanto cielo è coperto attorno a ogni punto. Il risultato va al motore al posto della sua occlusione, che resta spenta: vale per tutti i materiali senza toccarne gli shader. Mentre si disegna, la luce d'ambiente vira al viola-blu, forte quanto decidono l'ora e il tempo.
+- **Come si usa:** `SkyShade.apply(world_environment, SkyShade.new())`; con `null` si toglie. Manopole: `radius`, `power`, `sky_hue`, `sky_share`, `sky_fill`, `on_lights`.
+- **Misurato:** PC, prima versione (commit 346a5647), arrivo / borgo_alto / piazza_alto. QHD: leggera +1,07 / +1,82 / +1,90 ms, piena +1,72 / +2,04 / +2,25. 1080p: leggera +0,74 / +0,94 / +0,84. Fuori dai limiti, quindi **riscritta più leggera**: via la luce rimbalzata e la seconda immagine a piena grandezza, la tinta passa dalla luce d'ambiente, un quarto delle letture nelle passate finali. Nuovo costo **da misurare**: righe "con luce del cielo coperta", "con memoria del suolo" e "con memoria del suolo e luce del cielo". La misura del commit bef97ee6 **non vale**: il calcolo dell'ombra non partiva (E-147). PC, commit c23ab25e, arrivo / borgo_alto / piazza_alto, scarto 0,6-1,2 ms: luce sola +0,67 / +1,97 / +1,92 in QHD e +0,58 / +1,71 / +2,31 in 1080p; con la memoria del suolo +0,33 / +0,38 / -0,53 in QHD e +0,35 / +1,14 / +1,18 in 1080p. Cloud, versione corretta: colori medi entro 2,5 su 255 dalla resa approvata, oro del prato compreso (rosso 154 contro 157, oggi 165). Sfarfallio nel prato misurato sulla prima versione: 6,8 su 255 con e senza.
 - **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
 - **Dove sta:** `src/rendering/sky_shade.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §9.
 
@@ -919,7 +919,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** serve la stessa misura per ogni terra e per ogni passata del motore.
 - **Come funziona:** disegna ogni vista intera e senza una parte alla volta, e legge il profilo del motore.
 - **Come si usa:** `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land <terra> --views <viste> --out <cartella>`.
-- **Misurato:** la prima corsa sul PC sulla luce del cielo non vale, per un errore nella tecnica misurata (E-132); va rifatta (PR 720).
+- **Misurato:** la prima corsa sul PC sulla luce del cielo non vale, per un errore nella tecnica misurata (E-147); va rifatta (PR 720).
 - **Limiti:** serve Python; le parti si coprono, quindi la somma non fa il totale. Nel conteggio dei triangoli il motore sbaglia per le piante con livelli di dettaglio (i millisecondi sono giusti).
 - **Dove sta:** `tools/audit/gpu_cost_map.py`, `tools/godot/gpu_cost_map.gd` (PR 647).
 
