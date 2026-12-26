@@ -84,6 +84,10 @@ uniform float bed_size = 0.0;
 // Worked mud that nearly comes up between the rows of a flooded field: 0 is an even bed.
 uniform float silt : hint_range(0.0, 1.0) = 0.0;
 
+// Depth of water (m) over which the edge thins out to wet ground. A flooded field is a hand deep
+// all over and wants much less, or it would be all edge.
+uniform float wet_rim = 0.09;
+
 // Sand and stones soaked with water give back this much of their dry colour.
 const float SOAKED = 0.7;
 
@@ -382,7 +386,7 @@ void fragment() {
 	if (!river) {
 		// Long slow bays: the fine tear of the foam would leave spots on flat mud.
 		float bay = moon_noise(world_xz * 1.3) * 0.7 + moon_noise(world_xz * 3.7 + 5.0) * 0.3;
-		line = smoothstep(0.0, 0.09, column - 0.07 * smoothstep(0.25, 0.75, bay));
+		line = smoothstep(0.0, wet_rim, column - wet_rim * 0.78 * smoothstep(0.25, 0.75, bay));
 	}
 	mirror *= (1.0 - distant) * mix(0.35, 1.0, line);
 	ALBEDO = col * (1.0 - mirror);
