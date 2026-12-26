@@ -131,6 +131,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** riconosce sempre il concept; risente di camera diversa e ritagli piccoli.
 - **Dove sta:** `docs/ricerche/video-youtube/prove/`.
 
+### Controllo dei pezzi sospesi
+- **Stato:** in prova.
+- **Problema:** nei modelli montati da script un pezzo può restare a mezz'aria e nessuno lo nota.
+- **Come funziona:** divide il modello in pezzi collegati e segnala quelli sopra il terreno che non stanno entro 3 cm da un altro e non lo attraversano.
+- **Come si usa:** `python3 docs/ricerche/video-youtube/prove/pezzi_sospesi.py modello.glb` (serve `bpy`).
+- **Misurato:** 12 case in 22 secondi; confermato a occhio il difetto dei camini di Narrows.
+- **Limiti:** non distingue i pezzi sospesi di proposito; presume il terreno a quota 0.
+- **Dove sta:** `docs/ricerche/video-youtube/prove/pezzi_sospesi.py`.
+
 ## Scartate: non rifarle senza un motivo nuovo
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
@@ -148,6 +157,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Marionette (Animatica) | trovata | scartata per ora | Valerio, 25/12: non lo usiamo; serve se si anima a mano | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Sculta | trovata | scartata per ora | niente texture né scheletri | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Giudice alla cieca contro il concept | adattata | in prova | trova differenze non annotate; una prova sola | [scheda](#giudice-alla-cieca-contro-il-concept) |
+| Controllo dei pezzi sospesi nei modelli | inventata | in prova | ha trovato le pietre staccate in cima ai camini di Narrows | [scheda](#controllo-dei-pezzi-sospesi) |
+| Contatto col suolo per le rocce | adattata | in prova | la base passa nel terreno, senza memoria; visto su un masso di prova | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
+| Sfaccettature nella normale (pennellate) | adattata | scartata | sembra una mimetica | [prova](ricerche/video-youtube/README.md#prove) |
+| Filtro Kuwahara sulle texture | trovata | scartata | quasi invisibile sui materiali della libreria | [prova](ricerche/video-youtube/README.md#prove) |
 | Coni, tessellazione e ritaglio dei bordi | adattata | scartata | più letture, sassi arrotondati, contorno scoperto | [scheda](#rilievo-vero-delle-superfici) |
 | Volume alle articolazioni (dual quaternion) | adattata | messa da parte | la differenza si nota poco | [scheda](#memoria-della-posa-animazione-viva) |
 | Luce in pelle e capelli di Wren, piume e ali | adattata | scartata | nessun guadagno visibile | [scheda](#luce-che-attraversa-i-materiali) |
