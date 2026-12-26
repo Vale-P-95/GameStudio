@@ -206,28 +206,14 @@ func test_two_levels_of_a_kit_plant_stay_on_together_while_any_plant_changes() -
 	assert_float(middle.visibility_range_begin).is_less(steps[0] * GradualLevels.FROM - 3.0)
 
 
-func test_the_fruits_have_four_faces_in_the_last_level_and_look_outwards() -> void:
+func test_every_fruit_stays_in_the_last_level_as_large_as_it_is() -> void:
 	var steps := [16.0, 45.0]
-	var far := GradualLevels.kit_mesh("orchard_fruit", 2, steps, Color.WHITE, [1, 2])
-	var fruits := 0
-	for i in far.get_surface_count():
-		var arrays := far.surface_get_arrays(i)
-		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		for part in ThinMesh.blades(arrays):
-			var middle := Vector3.ZERO
-			var corners := {}
-			for v in part:
-				corners[v] = true
-				middle += points[v] / part.size()
-			if corners.size() != 4 or part.size() != 12:
-				continue
-			fruits += 1
-			for t in range(0, part.size(), 3):
-				var a := points[part[t]] - middle
-				var b := points[part[t + 1]] - middle
-				var c := points[part[t + 2]] - middle
-				assert_float((b - a).cross(c - a).dot(a + b + c)).is_less(0.0)
-	assert_int(fruits).is_greater(20)
+	var near := _fruits(GradualLevels.kit_mesh("orchard_fruit", 1, steps, Color.WHITE, [1, 2]))
+	var far := _fruits(GradualLevels.kit_mesh("orchard_fruit", 2, steps, Color.WHITE, [1, 2]))
+	assert_int(near.size()).is_greater(100)
+	assert_int(far.size()).is_equal(near.size())
+	for i in far.size():
+		assert_float(far[i]).is_equal_approx(near[i], near[i] * 0.12)
 
 
 func test_the_wide_cell_hides_the_small_ones_it_takes_over_from() -> void:
@@ -251,3 +237,28 @@ func test_the_reach_follows_the_size_of_a_pixel() -> void:
 	var lens := 1.0 / (tan(deg_to_rad(32.5)) * 16.0 / 9.0)
 	assert_float(DrawDistance.reach_of(lens, 1920.0, 1.0)).is_equal_approx(1.0, 0.01)
 	assert_float(DrawDistance.reach_of(lens, 2560.0, 1.0)).is_equal_approx(1.333, 0.01)
+
+
+## Diagonal (m) of every fruit of a level: eight faces that share six corners, turned outwards.
+func _fruits(level: Mesh) -> PackedFloat32Array:
+	var sizes := PackedFloat32Array()
+	for i in level.get_surface_count():
+		var arrays := level.surface_get_arrays(i)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for part in ThinMesh.blades(arrays):
+			var box := AABB(points[part[0]], Vector3.ZERO)
+			var corners := {}
+			for v in part:
+				corners[v] = true
+				box = box.expand(points[v])
+			if corners.size() != 6 or part.size() != 24:
+				continue
+			sizes.append(box.size.length())
+			var middle := box.get_center()
+			for t in range(0, part.size(), 3):
+				var a := points[part[t]] - middle
+				var b := points[part[t + 1]] - middle
+				var c := points[part[t + 2]] - middle
+				assert_float((b - a).cross(c - a).dot(a + b + c)).is_less(0.0)
+	sizes.sort()
+	return sizes

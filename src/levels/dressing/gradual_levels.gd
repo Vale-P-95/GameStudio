@@ -71,13 +71,11 @@ const COLOURS := 16.0
 ## A small body of at least this many triangles (a fruit, a bud) becomes one with eight faces when
 ## it is as round as a ball: its box at most BALL_LONG times longer than wide, and its surface
 ## over BALL_FULL of the square of the diagonal of that box (a ball has 1.05, a leaf under 0.5).
-## In the last level, seen from tens of metres, even those eight become four (_four_faces).
+## None of them is left out of a far level: fewer and wider fruits show, on a large screen.
 const BALL := 16
 const PLAIN_BALL := 8
 const BALL_LONG := 2.0
 const BALL_FULL := 0.6
-## Half of the box of the pyramid of _four_faces, over that of its ball.
-const PYRAMID := 0.75
 const GOLDEN := 0.618034
 const FORMAT := (
 	(Mesh.ARRAY_CUSTOM_RGBA_HALF << Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT)
@@ -537,7 +535,7 @@ static func _kit_source(piece: String, level: int, rebuild: Array) -> Mesh:
 	# JSON gives the numbers as floats.
 	var spoiled := rebuild.any(func(which: float) -> bool: return int(which) == level)
 	if spoiled or level == 2 and _sum(_areas(source)) < BARE * _sum(_areas(closer)):
-		source = _fewer_parts(closer, level == 2)
+		source = _fewer_parts(closer)
 	_sources[key] = source
 	return source
 
@@ -545,15 +543,13 @@ static func _kit_source(piece: String, level: int, rebuild: Array) -> Mesh:
 ## A lighter copy of `source`: some parts of each colour of the atlas stay, the largest among
 ## their neighbours, so the flowers stay and nothing grows out of the plant. What the others
 ## covered comes back with the widths (_matching_widths). Stones and pots stay whole.
-static func _fewer_parts(source: Mesh, last := false) -> ArrayMesh:
+static func _fewer_parts(source: Mesh) -> ArrayMesh:
 	var thin := ArrayMesh.new()
 	var wide := source.get_aabb().size.length() * ThinMesh.WIDE
 	var triangles := _triangles(source)
 	var share := KEPT_OF_LIGHT if triangles < LIGHT else KEPT
 	for i in source.get_surface_count():
 		var arrays := source.surface_get_arrays(i)
-		if last:
-			_four_faces(arrays)
 		var budget: float = share * arrays[Mesh.ARRAY_INDEX].size()
 		_plain_balls(arrays)
 		var kept := PackedInt32Array()
@@ -561,7 +557,8 @@ static func _fewer_parts(source: Mesh, last := false) -> ArrayMesh:
 		var loose := 0
 		for part in ThinMesh.blades(arrays):
 			var look := _look_of(arrays, part)
-			if look[1] > wide and look[0] > ThinMesh.SOLID * look[1] * look[1]:
+			var solid: bool = look[1] > wide and look[0] > ThinMesh.SOLID * look[1] * look[1]
+			if solid or _is_plain_ball(part):
 				kept.append_array(part)
 				continue
 			if not colours.has(look[2]):
@@ -625,6 +622,14 @@ static func _bodies(arrays: Array) -> PackedFloat32Array:
 	return bodies
 
 
+## True for a part made by _plain_balls: eight faces that share six corners.
+static func _is_plain_ball(part: PackedInt32Array) -> bool:
+	var corners: Dictionary[int, bool] = {}
+	for v in part:
+		corners[v] = true
+	return part.size() == PLAIN_BALL * 3 and corners.size() == 6
+
+
 ## Gives the balls of a surface eight faces, between the six corners farthest out.
 static func _plain_balls(arrays: Array) -> void:
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
@@ -666,45 +671,6 @@ static func _plain_balls(arrays: Array) -> void:
 		if not taken.has(joined[t]):
 			simple.append_array(index.slice(t, t + 3))
 	arrays[Mesh.ARRAY_INDEX] = simple
-
-
-## Makes a pyramid of three sides out of every ball of eight faces (_plain_balls), as wide.
-static func _four_faces(arrays: Array) -> void:
-	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-	var plain := PackedInt32Array()
-	for part in ThinMesh.blades(arrays):
-		var corners := PackedInt32Array()
-		for v in part:
-			if not corners.has(v):
-				corners.append(v)
-		if part.size() != PLAIN_BALL * 3 or corners.size() != 6:
-			plain.append_array(part)
-			continue
-		var middle := Vector3.ZERO
-		for v in corners:
-			middle += points[v] / 6.0
-		var half := Vector3.ZERO
-		for v in corners:
-			half = half.max((points[v] - middle).abs())
-		# Four of the eight corners of a box as wide as the ball, none next to another.
-		for i in 4:
-			var side := Vector3(1 - 2 * (i & 1), 1 - 2 * (i >> 1), 1 - 2 * ((i & 1) ^ (i >> 1)))
-			points[corners[i]] = middle + half * side * PYRAMID
-			# A ball narrows towards its dark underside and the pyramid does not: it is lit from
-			# higher, not to look darker.
-			normals[corners[i]] = (side * Vector3(1.0, 0.4, 1.0) + Vector3.UP * 0.35).normalized()
-		for face: Array in [[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]]:
-			var a := points[corners[face[0]]] - middle
-			var b := points[corners[face[1]]] - middle
-			var c := points[corners[face[2]]] - middle
-			# Engine faces turn clockwise.
-			var out := (b - a).cross(c - a).dot(a + b + c) < 0.0
-			for i: int in [0, 1, 2] if out else [0, 2, 1]:
-				plain.append(corners[face[i]])
-	arrays[Mesh.ARRAY_VERTEX] = points
-	arrays[Mesh.ARRAY_NORMAL] = normals
-	arrays[Mesh.ARRAY_INDEX] = plain
 
 
 ## Of a part of a surface: its square metres, the diagonal of its box and its cell of the atlas.

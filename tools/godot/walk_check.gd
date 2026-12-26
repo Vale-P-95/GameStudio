@@ -15,6 +15,8 @@ const GAITS := {"walk": [0.06, 0.0], "run": [0.2, 0.0], "turn": [0.2, 1.5]}
 const SWING := 40.0
 ## Pictures drawn before the first one, for the sky to be painted again at its hour.
 const SETTLE := 24
+## Width of the screen the game is judged on.
+const QHD := 2560.0
 
 
 func _ready() -> void:
@@ -52,6 +54,8 @@ func _ready() -> void:
 	# The game smooths the edges twice; Vulkan in software only knows none or four times, and
 	# without it every thin stem looks like a row of dots.
 	get_viewport().msaa_3d = Viewport.MSAA_4X
+	# The levels of the plants change where they do on a QHD screen, however small the picture is.
+	get_viewport().mesh_lod_threshold = DrawDistance.width_of(get_viewport()) / QHD
 	get_viewport().scaling_3d_scale = 0.25
 	for i in SETTLE:
 		await get_tree().process_frame
