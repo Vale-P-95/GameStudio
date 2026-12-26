@@ -82,11 +82,17 @@ void fragment() {
 }
 
 void light() {
-	float lit = clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION;
+	// The shadow of the sun fades between two finished tones: through the bands its soft edge would
+	// come out as two hard steps, with the grain of the shadow map on them.
+	float seen = LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION;
+	float lit = clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * seen;
 	float t1 = smoothstep(band_low - band_softness, band_low + band_softness, lit);
 	float t2 = smoothstep(band_high - band_softness, band_high + band_softness, lit);
 	vec3 tone = mix(shadow_tint, mid_tint, t1);
 	tone = mix(tone, light_tint, t2);
+	if (LIGHT_IS_DIRECTIONAL) {
+		tone = mix(shadow_tint, tone, ATTENUATION);
+	}
 	DIFFUSE_LIGHT += LIGHT_COLOR * tone * (1.0 / PI);
 	// Riflesso a macchia: soglia netta ma con bordo morbido, solo dove la luce arriva
 	float nh = clamp(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0, 1.0);

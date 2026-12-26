@@ -34,6 +34,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
+| Ombre morbide che non tremano | inventata | in uso | bordi sfumati a ogni distanza e sole che gira a ogni fotogramma, senza letture in più | [scheda](#ombre-morbide-che-non-tremano) |
 | Ombre d'orizzonte | adattata | spenta | ombre lontane con meno disegni; costo non misurato | [scheda](#ombre-dorizzonte) |
 | Ciuffi e conche nel prato | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#ciuffi-e-conche-nel-prato) |
 | Chiome come volumi | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#chiome-come-volumi) |
@@ -201,11 +202,25 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ### Ombra del sole con metà letture
 - **Stato:** in uso in Pianure, Stillmere, Narrows e Floe. Le altre terre leggevano già 8 punti.
 - **Problema:** il bordo morbido dell'ombra costa caro, perché ogni punto dello schermo legge la mappa delle ombre 16 volte.
-- **Come funziona:** si legge 8 volte e si allarga la sfumatura (`sun_shadow_blur` da 1,6 a 2,4). Il bordo resta uguale.
+- **Come funziona:** si legge 8 volte e si allarga la sfumatura (`sun_shadow_blur` da 1,6 a 2,4, poi 2,2 con le [ombre morbide](#ombre-morbide-che-non-tremano)). Il bordo resta uguale.
 - **Come si usa:** è già attiva. Si torna indietro rimettendo i due valori.
 - **Misurato:** PC, QHD: da 0,6 a 1,4 ms in meno (PR 638 e 642). Cloud, 1080p: differenza media dell'immagine 0,14 su 255.
 - **Limiti:** con 4 letture da vicino si vede la grana. In movimento lo sfarfallio è stato controllato solo nel cloud.
 - **Dove sta:** PR 642; [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md) §1.
+
+### Ombre morbide che non tremano
+- **Stato:** in uso in tutte le terre con il ciclo del giorno.
+- **Problema:** i bordi delle ombre erano a gradini e punteggiati, e tutte le ombre scattavano cinque volte al secondo (segnalato da Valerio il 26/12/2026).
+- **Come funziona:** tre cause, tre rimedi.
+  1. *Il sole girava a scatti.* Il ciclo lo spostava ogni 0,2 s: ora a ogni fotogramma. Da solo non basta: Godot aggancia i punti della mappa delle ombre a una griglia che passa per l'origine del mondo, e a 600 m dall'origine un centesimo di grado la fa scorrere di 10 cm: ogni bordo si ritaglia altrove. `SteadySun` fa girare la luce attorno a chi guarda: sopra di lui la griglia si sposta solo di passi fissi, interi per la fascia vicina. Per riuscirci usa il rollio della luce, che non si vede, e uno scarto di direzione sotto 0,01 gradi circa. Il passo è un punto dell'ultima fascia, un quinto o un decimo: più si è vicini all'origine, più un passo gira la luce, e l'ombra lunga di una cosa alta si vedeva saltare. I raggi delle quattro fasce stanno in proporzione 1:2:5:10, così un passo intero vale un numero intero di punti in tutte.
+  2. *I tre toni tagliavano il bordo.* La sfumatura passava dentro le soglie della luce a tre toni e ne usciva come due gradini con la grana sopra. Ora il tono in luce si calcola a parte e l'ombra sfuma fra i due toni finiti (`storybook_ramp.gdshaderinc`, suolo, cortecce, pietre, erba, scogliere).
+  3. *La sfumatura spariva lontano.* Godot tiene uguale in metri la larghezza del bordo: nella terza e quarta fascia restava meno di un punto della mappa. I nuovi confini delle fasce la tengono più larga.
+- **Come si usa:** agisce da sola. Chi scrive uno shader con i toni non moltiplica `ATTENUATION` dentro le soglie: sfuma fra i due toni finiti. Chi cambia la grandezza della mappa delle ombre scrive anche `SteadySun.map_side`. Prova: `tools/godot/shadow_film.tscn`.
+- **Misurato:** scena di prova su lavapipe, 1280×720, terra a circa 390 m dall'origine, pixel che cambiano di colpo tra un fotogramma e l'altro: prima fino a 3373 a ogni scatto del sole (5 volte al secondo); con la sola sfumatura nuova 735; con il sole mosso a ogni fotogramma ma griglia libera circa 590 sempre; con `SteadySun` circa 0, massimo 2. Vicino all'origine 9-24. Stillmere vera (cloud, 1280×720, vento fermo, 4 secondi, 300 m dall'origine): alla riva i salti passano da circa 1300 pixel ogni 0,2 s a circa 120 per fotogramma, senza picchi; alla casa da circa 2450 a circa 800 ogni 0,2 s, tutti sulle ombre sottili delle case lontane. Le altre sei terre (cloud, 1280×720, fermi per un secondo; punti dello schermo che cambiano a uno scatto, su immagine un poco sfocata come la vede l'occhio, prima e dopo): in primo piano Cedar Deep 415 → 55, Pianure 871 → 363, Eight Vales 9099 → 5543, Narrows 1404 → 1174, Scrivenhold 3179 → 461, Floe 10022 → 8150 benché lì le ombre siano ora molto più scure; in lontananza Cedar Deep 5531 → 2079, Eight Vales 1982 → 869, Scrivenhold 8242 → 1288, Pianure e Narrows uguali, Floe 171 → 266. CPU circa 0,04 ms a fotogramma, nessuna lettura in più della mappa, circa 5% di triangoli d'ombra in più (cinque viste di Stillmere). Millisecondi GPU in QHD sulla GTX 1660 Super: da misurare.
+- **Limiti:** quando il campo visivo cambia (mira, corsa) la griglia si ricalcola. Al confine tra due fasce il bordo si sposta ancora di 2-3 cm, ma la sfumatura (larga uguale prima e dopo, 18 cm) lo copre: prima era un gradino netto. La griglia sta ferma attorno a chi guarda: oltre i 100 m circa, a ogni suo passo le ombre più sottili (gronde di paglia) si ritagliano ancora un poco. Chiome ed erba mosse dal vento cambiano comunque ombra. Le foglie tengono le loro soglie.
+- **Toni:** il tono d'ombra del suolo (`ground.tones` nel file di allestimento) va scelto guardando un'ombra portata, non solo il lato in ombra: a Floe era così chiaro che sulla neve né Wren né le tende facevano ombra.
+- **Scartate:** griglia libera vicino all'origine e passi interi ovunque (primo valore scelto): contando solo i punti che cambiano molto sembravano meglio, ma con la penombra larga tante piccole variazioni si vedono come un tremito (Narrows 1870 punti a fotogramma contro 184); `directional_shadow_blend_splits` (bordi ancora più regolari da lontano, ma raddoppia le letture: circa 1 ms); 4 letture con fasce sfumate (stesso costo di oggi, ma grana visibile).
+- **Dove sta:** `src/rendering/steady_sun.gd`, `src/levels/atmosphere/day_night_cycle.gd`; prova `tests/unit/rendering/test_steady_sun.gd`; immagini `production/qa/evidence/rendering/ombre-morbide-prima-dopo.jpg` e `ombre-sei-terre-prima-dopo.jpg`.
 
 ### Dissolvenza in lontananza
 - **Stato:** in uso.

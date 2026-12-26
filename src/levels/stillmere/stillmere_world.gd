@@ -107,9 +107,10 @@ const BOARDWALK_LIFT := 0.35
 @export var shadow_map_size: int = 4096
 ## Softness of the shadow edges: a finer one costs more where shadows fill the view.
 @export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-## Softness of the edge of the sun's shadow. MEDIUM reads 8 points in a circle 2 wide, HIGH reads
-## 16 in one 3 wide: 2.4 here gives the edge that HIGH had with 1.6, for half the readings.
-@export var sun_shadow_blur := 2.4
+## Softness of the edge of the sun's shadow, in texels of the first cascade (MEDIUM reads 8 points
+## in a circle twice as wide). The engine keeps that width in metres in the other three: under 2
+## the far shadows come out in steps.
+@export var sun_shadow_blur := 2.2
 ## The grass parts where Wren and the creatures walk and rises again (MeadowSteps). Off until it
 ## is measured on the reference PC.
 @export var grass_feels_steps := false
@@ -278,7 +279,8 @@ func _build_level_content() -> void:
 ## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
 ## restores the starting values.
 func apply_quality(high: bool) -> void:
-	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size if high else 2048, true)
+	SteadySun.map_side = shadow_map_size if high else 2048
+	RenderingServer.directional_shadow_atlas_set_size(SteadySun.map_side, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		shadow_filter if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	)

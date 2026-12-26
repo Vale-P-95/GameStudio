@@ -160,3 +160,14 @@ func _step(a: Array[float], b: Array[float]) -> float:
 	for i in a.size():
 		most = maxf(most, absf(a[i] - b[i]))
 	return most
+
+
+func test_a_light_that_only_rolled_calls_no_cloud() -> void:
+	var sun := _sun(1.0, 60.0)
+	var way := sun.basis.z
+	sun.rotate_object_local(Vector3.BACK, 0.5)
+	var fade := _fade_between(sun, Environment.new(), 1.0, 60.0)
+	assert_bool(fade.has_cloud()).is_false()
+	fade.show(LightFade.SECONDS * 0.5)
+	assert_float(sun.light_energy).is_equal_approx(1.0, 0.001)
+	assert_float(sun.basis.z.angle_to(way)).is_less(0.001)
