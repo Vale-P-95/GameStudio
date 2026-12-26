@@ -42,6 +42,11 @@ func test_the_mill_the_granaries_and_the_bindery_open_on_their_rooms(
 			"hold_paper_bindery",
 			"paper_shop"
 		],
+		[
+			"res://src/levels/scrivenhold/data/scrivenhold_objects.json",
+			"hold_mill_house",
+			"sh_lock_keeper"
+		],
 	]
 ) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -268,3 +273,23 @@ func test_two_pink_houses_side_by_side_open_on_two_different_rooms() -> void:
 	var next_to_it := HouseRooms.ways_of(table, kind + "_1", Vector2(70.8, 3.6), door)
 	assert_str(lower[0]["room"]).is_equal("nr_pink_house")
 	assert_str(next_to_it[0]["room"]).is_equal("nr_lee_house")
+
+
+func test_the_wings_of_scrivenhold_with_a_room_stand_in_the_city() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(ScrivenholdWorld.ROOMS_PATH)
+	)
+	var layout: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string("res://src/levels/scrivenhold/data/scrivenhold_layout.json")
+	)
+	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	for place: Dictionary in table["places"]:
+		var spot := Vector2(place["x"], place["z"])
+		var found: Array = layout["objects"].filter(
+			func(o: Dictionary) -> bool:
+				return o["k"] == place["k"] and spot.distance_to(Vector2(o["x"], o["z"])) < 0.5
+		)
+		assert_int(found.size()).override_failure_message(str(place)).is_equal(1)
+		var ways := HouseRooms.ways_of(table, place["k"] + "_0", spot, door)
+		assert_bool(rooms.has(ways[0]["room"])).is_true()
