@@ -18,8 +18,6 @@ const OUTSIDE := &"outside"
 ## Physics layers "world" and "interactable" (project settings).
 const WORLD_LAYER := 1
 const PROP_LAYER := 32
-## Stops only the camera, never a body.
-const CAMERA_LAYER := 128
 ## Hanging lamps draw on this layer: the light born at their flames skips them, so it neither burns
 ## a white spot under the wheel nor throws its shadow all over the room.
 const LAMP_RENDER_LAYER := 1 << 9
@@ -148,14 +146,18 @@ static func validate(data: Dictionary) -> Array[String]:
 ## single pieces of interiors/furniture.
 static func dress(node: Node) -> void:
 	var kit := load(ASSET_DIR + "/interior_kit.tres") as Material
+	# The camera is kept out of walls and ceilings; what it may pass through dissolves before it.
+	var near := load(ASSET_DIR + "/interior_kit_near.tres") as Material
 	var foliage := load(ASSET_DIR + "/interior_foliage.tres") as Material
 	var glow := load(ASSET_DIR + "/interior_glow.tres") as Material
 	var window := load(ASSET_DIR + "/interior_window.tres") as Material
 	for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		var part := String(mesh.name)
+		var solid := part.begins_with("Wall") or part.begins_with("Ceiling")
 		for i in mesh.mesh.get_surface_count():
 			var source := mesh.mesh.surface_get_material(i)
 			var label := source.resource_name if source != null else ""
-			var picked := kit
+			var picked := kit if solid else near
 			if label.contains("Window"):
 				picked = window
 			elif label.contains("Glow"):
@@ -206,25 +208,14 @@ func build(id: StringName, data: Dictionary) -> bool:
 	return true
 
 
-## The walls and the ceiling as they are drawn, for the camera alone. The bodies meet simple boxes,
-## so that nothing catches Wren: the beams and the stones that stick out of them hid her.
+## The walls and the ceiling as they are drawn, for the camera alone (see CameraWalls).
 func _add_camera_walls() -> void:
-	var body := StaticBody3D.new()
-	body.name = "CameraWalls"
-	body.collision_layer = CAMERA_LAYER
-	body.collision_mask = 0
-	add_child(body)
-	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
-		if not (mesh.name.begins_with("Wall") or mesh.name.begins_with("Ceiling")):
-			continue
-		var shape := CollisionShape3D.new()
-		shape.shape = mesh.mesh.create_trimesh_shape()
-		body.add_child(shape)
-		shape.transform = mesh.transform
-		var above := mesh.get_parent() as Node3D
-		while above != self:
-			shape.transform = above.transform * shape.transform
-			above = above.get_parent() as Node3D
+	var walls := CameraWalls.new().body_of(
+		_model,
+		func(part: String) -> bool: return part.begins_with("Wall") or part.begins_with("Ceiling")
+	)
+	walls.transform = _model.transform
+	add_child(walls)
 
 
 ## True for the exits to the street: &"outside", or &"outside_<name>" for a second street door.
