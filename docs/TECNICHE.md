@@ -16,6 +16,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Collaudatore nel cloud con OpenGL invece della scheda simulata | provata | in uso | con lavapipe il controllo degli oggetti supera i 16 GB in Cedar Deep e Hollow Plains; con OpenGL passa | [README del collaudatore](../tools/godot/playtester/README.md) |
+| Oggetti sospesi cercati nella scena (scatole che non arrivano a terra né a un appoggio) | inventata | scartata | quasi tutti falsi allarmi: sfondi, ghiaccio sull'acqua, cose appese a muri più grandi di 25 m | — |
 | Suoli cuciti dalle tavole | adattata | in uso | terreni vicini alle tavole e più leggeri | [scheda](#suoli-cuciti-dalle-tavole-approvate) |
 | Libreria di 89 materiali 3D | adattata | in uso in parte | fa da suolo in alcune terre; rilievo e pezzi non ancora montati | [scheda](#libreria-di-materiali-3d) |
 | Un solo lettore audio per tutte le tende (e uno per le api) | inventata | in uso | il suono va al pezzo mosso più vicino e sfuma prima di spostarsi: una terra intera costa tre lettori | `src/levels/audio/air_sounds.gd` |

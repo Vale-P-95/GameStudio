@@ -69,6 +69,8 @@ func _build() -> void:
 	keeper = Villager.create(StringName(entry["keeper"]))
 	keeper.position = KEEPER
 	add_child(keeper)
+	# Nobody walks through the seller.
+	keeper.add_child(WeaponSpot.solid(Vector3(0.6, 1.8, 0.5)))
 
 
 ## Stands every piece on its own ground, for a village is never flat.
