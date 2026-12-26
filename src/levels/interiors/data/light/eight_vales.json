@@ -1,0 +1,19 @@
+{
+"land": {"fire": 0.8, "lamp_day": 0.32, "day": 4.4, "beam": 5.0, "beam_color": "#FFEFD6", "shade": "#717CB0", "shade_level": 0.5, "grade": {"contrast": 0.15, "depth": 0.1, "pivot": 0.6, "shadow": [0.006, -0.032], "light": [0.002, -0.004], "saturation": 1.05}, "slope": 0.6, "exposure": 1.05},
+"rooms": {
+  "ev_bakery": {"day": 4.8, "beam": 3.5},
+  "ev_balcony_house": {"day": 5.2, "lights": {"0": {"energy": 0.85, "color": "#FFAA64"}}},
+  "ev_balcony_up": {"day": 5.0, "beam": 4.0},
+  "ev_corner_shop": {"day": 5.6},
+  "ev_elders_house": {"beam": 4.0, "lights": {"0": {"energy": 0.5}}},
+  "ev_gate_room": {"beam": 4.0, "lights": {"0": {"energy": 0.7}, "2": {"energy": 0.6}}},
+  "ev_mill_loft": {"day": 5.6, "lamp_day": 0.5, "beam": 6.5, "lights": {"2": {"energy": 0.45}}},
+  "ev_pavilion_room": {"day": 2.4, "beam": 1.6, "exposure": 1.0},
+  "ev_slope_house": {"beam": 4.0},
+  "ev_tea_shop": {"day": 4.8, "beam": 3.5},
+  "ev_teahouse": {"fire": 0.7, "beam": 3, "day": 4.0, "lights": {"0": {"energy": 0.65, "color": "#FFAA64"}}},
+  "ev_teahouse_up": {"beam": 6.5, "day": 4.0},
+  "ev_water_mill": {"beam": 6},
+  "ev_weaver_house": {"day": 5.6, "beam": 4.0, "lights": {"1": {"energy": 0.5}, "2": {"energy": 0.8}}}
+}
+}
