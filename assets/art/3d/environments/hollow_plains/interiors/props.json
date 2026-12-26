@@ -50,6 +50,23 @@
   "solid": false,
   "triangles": 184
  },
+ "ball_c61_palla": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.075,
+   0.0
+  ],
+  "kind": "ball",
+  "shape": "cylinder",
+  "size": [
+   0.147,
+   0.149,
+   0.15
+  ],
+  "solid": false,
+  "triangles": 864
+ },
  "ball_d42_palla": {
   "action": "move",
   "center": [
@@ -764,6 +781,40 @@
   "solid": false,
   "triangles": 656
  },
+ "bell_c58_campanello": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.055,
+   -0.0
+  ],
+  "kind": "bell",
+  "shape": "cylinder",
+  "size": [
+   0.076,
+   0.11,
+   0.076
+  ],
+  "solid": false,
+  "triangles": 560
+ },
+ "bell_c61_campanella": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.057,
+   -0.0
+  ],
+  "kind": "bell",
+  "shape": "cylinder",
+  "size": [
+   0.08,
+   0.114,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 598
+ },
  "bell_e43_parola": {
   "action": "examine",
   "center": [
@@ -916,6 +967,23 @@
   ],
   "solid": false,
   "triangles": 450
+ },
+ "book_c61_libro_foglie": {
+  "action": "examine",
+  "center": [
+   -0.001,
+   0.017,
+   0.0
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.301,
+   0.036,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 326
  },
  "book_e43_0": {
   "action": "examine",
@@ -1172,6 +1240,40 @@
   "solid": false,
   "triangles": 688
  },
+ "boots_c58_scarponi": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.301,
+   0.302,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
+ "boots_c61_pantofole": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.044,
+   0.027
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.202,
+   0.087,
+   0.183
+  ],
+  "solid": false,
+  "triangles": 1044
+ },
  "boots_d42_0": {
   "action": "move",
   "center": [
@@ -1427,6 +1529,23 @@
   "solid": false,
   "triangles": 1408
  },
+ "bowl_c59_ciotolina": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.018,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.144,
+   0.036,
+   0.143
+  ],
+  "solid": false,
+  "triangles": 426
+ },
  "bowl_f44_te0": {
   "action": "move",
   "center": [
@@ -1477,6 +1596,23 @@
   ],
   "solid": false,
   "triangles": 1408
+ },
+ "box_c59_forma": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.056,
+   -0.0
+  ],
+  "kind": "box",
+  "shape": "box",
+  "size": [
+   0.284,
+   0.113,
+   0.284
+  ],
+  "solid": true,
+  "triangles": 435
  },
  "broth_d42_zuppa": {
   "action": "take",
@@ -2372,6 +2508,74 @@
   "solid": false,
   "triangles": 116
  },
+ "chisel_c58_coltello": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.016,
+   -0.06
+  ],
+  "kind": "chisel",
+  "shape": "box",
+  "size": [
+   0.268,
+   0.027,
+   0.172
+  ],
+  "solid": false,
+  "triangles": 424
+ },
+ "chisel_c60_larga": {
+  "action": "move",
+  "center": [
+   -0.027,
+   -0.0,
+   -0.0
+  ],
+  "kind": "chisel",
+  "shape": "box",
+  "size": [
+   0.348,
+   0.046,
+   0.04
+  ],
+  "solid": false,
+  "triangles": 546
+ },
+ "chisel_c60_sgorbia": {
+  "action": "move",
+  "center": [
+   -0.032,
+   0.0,
+   -0.0
+  ],
+  "kind": "chisel",
+  "shape": "box",
+  "size": [
+   0.409,
+   0.05,
+   0.048
+  ],
+  "solid": false,
+  "triangles": 546
+ },
+ "chisel_c60_tornitore": {
+  "action": "move",
+  "center": [
+   -0.04,
+   0.0,
+   -0.0
+  ],
+  "kind": "chisel",
+  "shape": "box",
+  "size": [
+   0.515,
+   0.063,
+   0.06
+  ],
+  "solid": false,
+  "triangles": 546
+ },
  "claylump_j47_pane": {
   "action": "take",
   "amount": 1,
@@ -2602,6 +2806,44 @@
   ],
   "solid": false,
   "triangles": 320
+ },
+ "dried_c59_burro": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.006,
+   0.028,
+   -0.008
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.218,
+   0.055,
+   0.145
+  ],
+  "solid": false,
+  "triangles": 515
+ },
+ "dried_c59_funghi": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   -0.0,
+   0.067,
+   -0.001
+  ],
+  "item_id": "dried_food",
+  "kind": "dried",
+  "shape": "cylinder",
+  "size": [
+   0.265,
+   0.14,
+   0.268
+  ],
+  "solid": false,
+  "triangles": 1385
  },
  "dried_d42_merenda": {
   "action": "take",
@@ -3068,6 +3310,25 @@
   ],
   "solid": false,
   "triangles": 1176
+ },
+ "honeypot_c59_miele": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.072,
+   -0.002
+  ],
+  "item_id": "honey",
+  "kind": "honeypot",
+  "shape": "cylinder",
+  "size": [
+   0.119,
+   0.144,
+   0.116
+  ],
+  "solid": false,
+  "triangles": 264
  },
  "honeypot_e43_sala": {
   "action": "take",
@@ -3666,6 +3927,23 @@
   "solid": false,
   "triangles": 3380
  },
+ "jug_952": {
+  "action": "move",
+  "center": [
+   0.019,
+   0.126,
+   -0.001
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.244,
+   0.255,
+   0.173
+  ],
+  "solid": false,
+  "triangles": 3380
+ },
  "jug_a40_acqua": {
   "action": "move",
   "center": [
@@ -3682,6 +3960,40 @@
   ],
   "solid": false,
   "triangles": 3380
+ },
+ "jug_c59_latte": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.175,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.174,
+   0.35,
+   0.15
+  ],
+  "solid": false,
+  "triangles": 774
+ },
+ "jug_c61_annaffiatoio": {
+  "action": "move",
+  "center": [
+   0.017,
+   0.064,
+   -0.0
+  ],
+  "kind": "jug",
+  "shape": "cylinder",
+  "size": [
+   0.257,
+   0.131,
+   0.133
+  ],
+  "solid": false,
+  "triangles": 1196
  },
  "jug_c66": {
   "action": "move",
@@ -4193,6 +4505,57 @@
   "solid": false,
   "triangles": 796
  },
+ "keepsake_c60_gufo": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.144,
+   -0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.178,
+   0.288,
+   0.177
+  ],
+  "solid": false,
+  "triangles": 3894
+ },
+ "keepsake_c60_lepre": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.16,
+   -0.002
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.158,
+   0.321,
+   0.172
+  ],
+  "solid": false,
+  "triangles": 3786
+ },
+ "keepsake_c60_sale": {
+  "action": "examine",
+  "center": [
+   -0.003,
+   0.069,
+   0.003
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.114,
+   0.145,
+   0.112
+  ],
+  "solid": false,
+  "triangles": 966
+ },
  "keepsake_d42_cucchiaio": {
   "action": "examine",
   "center": [
@@ -4618,6 +4981,23 @@
   "solid": false,
   "triangles": 100
  },
+ "knife_c59_coltello": {
+  "action": "move",
+  "center": [
+   0.026,
+   0.008,
+   0.0
+  ],
+  "kind": "knife",
+  "shape": "box",
+  "size": [
+   0.192,
+   0.019,
+   0.024
+  ],
+  "solid": false,
+  "triangles": 100
+ },
  "knife_table": {
   "action": "move",
   "center": [
@@ -4688,6 +5068,44 @@
   "solid": false,
   "triangles": 320
  },
+ "linen_c58_0": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.003,
+   0.045,
+   -0.0
+  ],
+  "item_id": "linen",
+  "kind": "linen",
+  "shape": "cylinder",
+  "size": [
+   0.084,
+   0.09,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 364
+ },
+ "linen_c58_1": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.003,
+   0.045,
+   -0.0
+  ],
+  "item_id": "linen",
+  "kind": "linen",
+  "shape": "cylinder",
+  "size": [
+   0.084,
+   0.09,
+   0.079
+  ],
+  "solid": false,
+  "triangles": 364
+ },
  "loaf_a40_filone": {
   "action": "move",
   "center": [
@@ -4756,6 +5174,23 @@
   "solid": false,
   "triangles": 1984
  },
+ "loaf_c60_pane": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.051,
+   -0.001
+  ],
+  "kind": "loaf",
+  "shape": "box",
+  "size": [
+   0.219,
+   0.102,
+   0.212
+  ],
+  "solid": false,
+  "triangles": 1200
+ },
  "logs_0": {
   "action": "move",
   "center": [
@@ -4806,6 +5241,40 @@
   ],
   "solid": false,
   "triangles": 76
+ },
+ "mallet_c58_mazzuolo": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.045,
+   0.092
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.08,
+   0.09,
+   0.263
+  ],
+  "solid": false,
+  "triangles": 266
+ },
+ "mallet_c60_mazzuolo": {
+  "action": "move",
+  "center": [
+   -0.122,
+   -0.001,
+   -0.0
+  ],
+  "kind": "mallet",
+  "shape": "box",
+  "size": [
+   0.307,
+   0.099,
+   0.099
+  ],
+  "solid": false,
+  "triangles": 494
  },
  "mallet_f44_gong": {
   "action": "move",
@@ -4982,6 +5451,23 @@
   ],
   "solid": false,
   "triangles": 517
+ },
+ "picture_c61_disegno": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.0,
+   0.011
+  ],
+  "kind": "picture",
+  "shape": "box",
+  "size": [
+   0.4,
+   0.5,
+   0.016
+  ],
+  "solid": false,
+  "triangles": 607
  },
  "picture_g45_first_leaf": {
   "action": "examine",
@@ -5465,6 +5951,23 @@
   "solid": false,
   "triangles": 960
  },
+ "rag_c60_straccio": {
+  "action": "move",
+  "center": [
+   0.011,
+   0.021,
+   0.001
+  ],
+  "kind": "rag",
+  "shape": "box",
+  "size": [
+   0.181,
+   0.05,
+   0.154
+  ],
+  "solid": false,
+  "triangles": 588
+ },
  "remedy_j47_unguento": {
   "action": "take",
   "amount": 1,
@@ -5558,6 +6061,23 @@
   "solid": true,
   "triangles": 1076
  },
+ "sack_c59_fagotto": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.112,
+   -0.0
+  ],
+  "kind": "sack",
+  "shape": "cylinder",
+  "size": [
+   0.271,
+   0.223,
+   0.253
+  ],
+  "solid": true,
+  "triangles": 968
+ },
  "sack_k48_vuoti": {
   "action": "move",
   "center": [
@@ -5642,6 +6162,23 @@
   ],
   "solid": false,
   "triangles": 904
+ },
+ "scoop_c59_mestolo": {
+  "action": "move",
+  "center": [
+   0.115,
+   0.033,
+   -0.0
+  ],
+  "kind": "scoop",
+  "shape": "box",
+  "size": [
+   0.327,
+   0.066,
+   0.096
+  ],
+  "solid": false,
+  "triangles": 264
  },
  "scoop_d42_mestolo": {
   "action": "move",
@@ -5904,6 +6441,25 @@
   "solid": false,
   "triangles": 1434
  },
+ "spool_c61_spola": {
+  "action": "take",
+  "amount": 1,
+  "center": [
+   0.0,
+   0.017,
+   -0.0
+  ],
+  "item_id": "waxed_thread",
+  "kind": "spool",
+  "shape": "cylinder",
+  "size": [
+   0.22,
+   0.033,
+   0.038
+  ],
+  "solid": false,
+  "triangles": 864
+ },
  "spool_f44_spago": {
   "action": "take",
   "amount": 1,
@@ -5960,6 +6516,23 @@
   ],
   "solid": false,
   "triangles": 740
+ },
+ "spoon_c60_pennello": {
+  "action": "move",
+  "center": [
+   0.017,
+   0.012,
+   -0.0
+  ],
+  "kind": "spoon",
+  "shape": "box",
+  "size": [
+   0.214,
+   0.025,
+   0.029
+  ],
+  "solid": false,
+  "triangles": 244
  },
  "spoon_wood": {
   "action": "move",
@@ -6110,6 +6683,23 @@
    0.32,
    0.448,
    0.32
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_219": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.215,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.38,
+   0.438,
+   0.38
   ],
   "solid": true,
   "triangles": 336
@@ -6590,6 +7180,23 @@
   "solid": true,
   "triangles": 336
  },
+ "stool_c0d": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.26,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.36,
+   0.527,
+   0.36
+  ],
+  "solid": true,
+  "triangles": 336
+ },
  "stool_c18": {
   "action": "move",
   "center": [
@@ -6705,6 +7312,23 @@
    0.34,
    0.428,
    0.34
+  ],
+  "solid": true,
+  "triangles": 336
+ },
+ "stool_dd5": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.25,
+   -0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.44,
+   0.508,
+   0.44
   ],
   "solid": true,
   "triangles": 336
@@ -7650,6 +8274,74 @@
   "solid": false,
   "triangles": 1758
  },
+ "tool_c58_forbici": {
+  "action": "move",
+  "center": [
+   -0.064,
+   0.008,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.226,
+   0.012,
+   0.07
+  ],
+  "solid": false,
+  "triangles": 322
+ },
+ "tool_c59_peso": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.047,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.093,
+   0.095,
+   0.091
+  ],
+  "solid": false,
+  "triangles": 540
+ },
+ "tool_c59_spazzola": {
+  "action": "move",
+  "center": [
+   -0.0,
+   0.03,
+   0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.172,
+   0.058,
+   0.06
+  ],
+  "solid": false,
+  "triangles": 572
+ },
+ "tool_c61_timbro": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.038,
+   0.025
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.072,
+   0.07,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 420
+ },
  "tool_d42_lima": {
   "action": "move",
   "center": [
@@ -7887,6 +8579,125 @@
   ],
   "solid": false,
   "triangles": 3164
+ },
+ "toy_c58_cervo": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.075,
+   0.01
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.067,
+   0.15,
+   0.113
+  ],
+  "solid": false,
+  "triangles": 786
+ },
+ "toy_c58_gufo": {
+  "action": "examine",
+  "center": [
+   -0.0,
+   0.059,
+   0.005
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.068,
+   0.118,
+   0.061
+  ],
+  "solid": false,
+  "triangles": 1042
+ },
+ "toy_c58_mezzo": {
+  "action": "examine",
+  "center": [
+   -0.013,
+   0.035,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.148,
+   0.076,
+   0.061
+  ],
+  "solid": false,
+  "triangles": 894
+ },
+ "toy_c58_orso": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.045,
+   0.01
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.066,
+   0.09,
+   0.134
+  ],
+  "solid": false,
+  "triangles": 1062
+ },
+ "toy_c61_ombra_volpe": {
+  "action": "examine",
+  "center": [
+   -0.012,
+   -0.0,
+   0.043
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.229,
+   0.012,
+   0.374
+  ],
+  "solid": false,
+  "triangles": 540
+ },
+ "toy_c61_omini": {
+  "action": "examine",
+  "center": [
+   -0.003,
+   0.075,
+   -0.0
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.12,
+   0.149,
+   0.066
+  ],
+  "solid": false,
+  "triangles": 834
+ },
+ "toy_c61_trottola": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.031,
+   -0.007
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.08,
+   0.069,
+   0.082
+  ],
+  "solid": false,
+  "triangles": 258
  },
  "toy_d42_birillo": {
   "action": "examine",
