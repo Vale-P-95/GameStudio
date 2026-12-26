@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Ricomposta sulla tavola (26/12):** viale (tavola 07) e mercato (tavola 08). L'acquedotto non copre più la Cancelleria, che ha l'orologio ed è più grande; due gallerie coperte lunghe; palazzi con un piano in più; fontana fra i banchi con due scale. Restano diversi il palazzo di fondo, che nella tavola è lungo e a mansarda, e la torre del mercato, più tozza. Prima e dopo: `production/qa/evidence/environments/scrivenhold-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): masse di nubi cariche, colline boscose e catena viola strappata. Si regola in `tools/art/sky/ranges/scrivenhold.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Luce portata verso le tavole: notte blu profondo con ambra, mercato caldo con ombre viola, tramonto blu viola senza rosa (`scrivenhold_light_presets.json`). Costo in QHD da misurare.
 - Cortecce nuove con rilievo vero su il tiglio con le lanterne e sugli alberelli in vaso, sulle viti e sulle edere: [elenco](../../design/art/cortecce-per-terra.md).
