@@ -68,6 +68,23 @@ func test_nothing_moves_when_the_engine_swaps_the_levels_of_any_bush_or_tree() -
 	assert_int(seen.size()).is_greater(40)
 
 
+func test_a_plant_that_changes_little_by_little_is_no_heavier_to_read() -> void:
+	# Bytes of a vertex before the change: place, normal and tangent, colour, place in the picture.
+	var before := 12.0 + 8.0 + 4.0 + 8.0
+	var meshes := {
+		"alder": TreeLibrary.mesh("tree_alder_a", "alder", [30.0, 85.0]),
+		"thistle": GrassMeshes.patch_for_scatter("thistle"),
+		"meadow": GrassMeshes.patch_with_levels("meadow"),
+	}
+	for kind: String in meshes:
+		var mesh: Mesh = meshes[kind]
+		for i in mesh.get_surface_count():
+			var data := RenderingServer.mesh_get_surface(mesh.get_rid(), i)
+			var bytes: int = data["vertex_data"].size() + data["attribute_data"].size()
+			var each := bytes / float(data["vertex_count"])
+			assert_float(each).override_failure_message(kind).is_less_equal(before)
+
+
 func test_a_lone_tree_carries_two_levels_only_while_it_changes() -> void:
 	var ends := [60.0, 140.0]
 	var cell := TreeLibrary.mesh("tree_alder_a", "alder", ends)

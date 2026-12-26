@@ -41,6 +41,8 @@ var level := 1.0
 
 var _time := 0.0
 var _cards: Array[MeshInstance3D] = []
+## Share of their size the flames show, by the distance of the camera.
+var _shown := 1.0
 var _light: OmniLight3D
 
 
@@ -71,11 +73,35 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	level = level_at(_time, noise_seed)
-	for card in _cards:
-		card.set_instance_shader_parameter(&"level", level)
+	_fade_far()
+	if _shown > 0.0:
+		for card in _cards:
+			card.set_instance_shader_parameter(&"level", level)
 	if _light != null:
 		_light.light_energy = light_energy * level
 		_light.position = Vector3(0.0, size.y * 0.7, 0.0) + sway_at(_time, noise_seed)
+
+
+## The flames sink into the logs before the distance where they are no longer drawn.
+func _fade_far() -> void:
+	if seen_from <= 0.0 or _cards.is_empty():
+		return
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	# DrawDistance may have moved it farther.
+	var gone := _cards[0].visibility_range_end
+	var shown := shown_from(camera.global_position.distance_to(global_position), gone)
+	if shown == _shown:
+		return
+	_shown = shown
+	for card in _cards:
+		card.scale = Vector3.ONE * maxf(shown, 0.001)
+
+
+## Share of its size a flame shows `far` metres away, when at `gone` metres nothing is drawn.
+static func shown_from(far: float, gone: float) -> float:
+	return 1.0 - smoothstep(gone * DrawDistance.FADE_FROM, gone * 0.98, far)
 
 
 ## Strength of the fire at `time` seconds: a slow breath, tongues that rise and fall and the

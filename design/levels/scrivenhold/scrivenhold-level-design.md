@@ -72,7 +72,7 @@ Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto
 ## 6. Da fare
 
 - Misura sul PC di Valerio contro i 16,7 ms.
-- Lamassu, nue e arena; interni delle case; abitanti.
+- Lamassu, nue e arena; interni delle altre case; abitanti.
 
 ## La strada sotto l'acquedotto (tavola 207)
 
@@ -116,3 +116,12 @@ Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto
 - Terrazze (25/12/2026): quote 0, 1,6, 4,8, 8,0 e 12,8 m da sud a nord. Ogni edificio sta su una sola terrazza; si sale con tre gradinate e con il montacarichi. Ingressi: arco sul viale (z 28), arco sulla piazza (z -28), estremo sud, postierla di fronte alla posta (z 72).
 - Funzioni: mappa dalla torre, sosta nel chiostro, scambi, fonderia, montacarichi. Regole in `design/mechanics/luoghi-con-funzione.md`. I tetti degli studiosi restano scenografia.
 - Costruzione: `west_district()` in `gen_city.py`; moduli `west_*.py` nel kit. Catture in `production/qa/evidence/scrivenhold_ovest/`.
+
+## Interni
+
+| Edificio | Stanza | Cosa la rende riconoscibile |
+|---|---|---|
+| Casa della chiusa (`hold_mill_house`) | `sh_lock_keeper` | Metà casa e metà officina: l'argano alza la paratoia e la porta in fondo dà sul canale |
+| Ali lunghe del palazzo (`hold_wing_400_dormer`, quattro porte) | `sh_wing_study` | Tre copisti, tre letti con scrittoio, un grande uccello di carta fatto insieme |
+
+Le porte delle ali stanno in `scrivenhold_rooms.json`, una per posto. Immagini: `production/qa/evidence/environments/scrivenhold-interni-2026-12-26.jpg`.

@@ -510,7 +510,11 @@ func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh, reach: float) -> v
 	caster.multimesh = light
 	caster.material_override = part.material_override
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	caster.visibility_range_end = minf(part.visibility_range_end, reach)
+	# The reach is for one stone: the group is measured from its middle.
+	var spots: Array[Transform3D] = []
+	for i in light.instance_count:
+		spots.append(light.get_instance_transform(i))
+	caster.visibility_range_end = minf(part.visibility_range_end, reach + LodBounds.spread(spots))
 	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	part.add_child(caster)
 

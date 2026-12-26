@@ -152,7 +152,7 @@ static func stand(kind: String) -> Vector2:
 ## Mesh of a kind with its simpler version inside, when there is one (see SIMPLER).
 static func patch_with_levels(kind: String) -> ArrayMesh:
 	if not SIMPLER.has(kind):
-		return patch(kind)
+		return LodMesh.packed(patch(kind))
 	return joined([patch(kind), patch(SIMPLER[kind][0])], [SIMPLER[kind][1]])
 
 
@@ -164,7 +164,7 @@ static func patch_for_scatter(kind: String, finest: int = 0) -> ArrayMesh:
 	tool.index()
 	var whole := tool.commit()
 	if whole.surface_get_array_index_len(0) / 3 < SMALL_PATCH:
-		return whole
+		return LodMesh.packed(whole)
 	return LodMesh.thin_out(whole, THINNER, finest)
 
 

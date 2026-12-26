@@ -8,6 +8,10 @@ const PIXEL_AT_ONE_METRE := 0.00118
 ## Distance (m) from which a plant that stands alone uses a list of its own (_one_by_one).
 const FIRST := 0.01
 const SPARE := 1.2
+## The vertices take 16 bits a coordinate (a tenth of a millimetre on a bush), as those of the
+## imported models do: the card reads millions of them a frame, in every pass, and the data of the
+## gradual change must not make each one heavier than before.
+const PACKED := Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES
 
 
 ## Adds to `joined` the surfaces of `levels` (finest first): the vertices of every level in one
@@ -91,7 +95,7 @@ static func join(
 		arrays[Mesh.ARRAY_INDEX] = lists[0] + PackedInt32Array([0, 0, 0])
 		lods = _one_by_one(singles, ends, _reach_of(verts))
 		joined.add_surface_from_arrays(
-			Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, GradualLevels.FORMAT
+			Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, GradualLevels.FORMAT | PACKED
 		)
 		return
 	for i in ends.size():
@@ -100,7 +104,16 @@ static func join(
 			var end := float(ends[i]) * (GradualLevels.LATER if gradual else 1.0)
 			lods[end * PIXEL_AT_ONE_METRE] = lists[i + 1]
 	var format := GradualLevels.FORMAT if gradual else 0
-	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, format)
+	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, format | PACKED)
+
+
+## The same mesh with its vertices packed (PACKED), and each of them once: a corner that several
+## triangles share is worked out once. For meshes of one surface made in code.
+static func packed(mesh: ArrayMesh) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.create_from(mesh, 0)
+	tool.index()
+	return tool.commit(null, PACKED)
 
 
 ## `near` with the simpler model `far` inside, in the paint of `near`: the engine draws it from
@@ -129,7 +142,7 @@ static func with_far(near: Mesh, far: Mesh, from: float) -> Mesh:
 		return near
 	var both := ArrayMesh.new()
 	both.add_surface_from_arrays(
-		Mesh.PRIMITIVE_TRIANGLES, arrays, [], {from * PIXEL_AT_ONE_METRE: list}
+		Mesh.PRIMITIVE_TRIANGLES, arrays, [], {from * PIXEL_AT_ONE_METRE: list}, PACKED
 	)
 	both.surface_set_material(0, near.surface_get_material(0))
 	return both
@@ -220,5 +233,7 @@ static func thin_out(whole: ArrayMesh, steps: Array, finest: int) -> ArrayMesh:
 	for i in range(finest, steps.size()):
 		lods[float(steps[i][0]) * GradualLevels.LATER * PIXEL_AT_ONE_METRE] = lists[i + 1]
 	var thin := ArrayMesh.new()
-	thin.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, GradualLevels.FORMAT)
+	thin.add_surface_from_arrays(
+		Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, GradualLevels.FORMAT | PACKED
+	)
 	return thin

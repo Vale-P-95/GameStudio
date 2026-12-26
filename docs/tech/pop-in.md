@@ -22,8 +22,22 @@ Valgono per le terre esistenti e per quelle nuove. Il lavoro lo fa da solo `Draw
 3. **Pezzi unici**: origine al piede, al centro della pianta.
 4. **Livelli di dettaglio**: `visibility_range_begin` del successivo uguale all'`end` del precedente,
    con la stessa origine; usare `LodBounds.share` perché misurino dallo stesso punto.
+   Il cambio in dissolvenza lo dà `LevelBlend`.
    Le piante fanno eccezione: i due livelli restano accesi insieme e passano stelo per stelo
    (`GradualLevels`). Uno shader di piante chiama `gradual(...)` all'inizio di `vertex()`.
 5. **Celle di vegetazione**: non più larghe di 64 m.
-6. **Controllo**: `tools/godot/popin_walk.tscn` lungo un percorso della terra, filmato a 1080p
+6. **Gruppi di oggetti (`MultiMesh`)**: il motore misura la distanza dal centro del gruppo, quindi un
+   gruppo largo fa cambiare o sparire un pezzo che si ha davanti. `ObjectPlacer` tiene i gruppi entro
+   0,4 volte la distanza del primo cambio; chi crea gruppi per conto proprio aggiunge
+   `LodBounds.spread(posti)` a ogni distanza.
+7. **Primo cambio**: mai più vicino di 6 volte la grandezza del pezzo. Una casa che cambia a 10 m
+   riempie lo schermo.
+8. **Ante, tende e pezzi mobili**: non vanno nei modelli lontani, altrimenti una porta aperta si vede
+   chiusa da lontano. Si guarda con `level_check`.
+9. **Cose che nascono e muoiono** (animali, persone, effetti): mai `visible` acceso o spento mentre si
+   vedono; crescono, rimpiccioliscono o entrano in dissolvenza (`LevelBlend.end_at`).
+10. **Camminate**: `python3 tools/godot/walks.py <cartella> <terra>` prima e dopo la modifica, poi
+   `--compare`. Il numero di salti forti non deve salire.
+   Nel resoconto, `pipelines` deve essere vuoto: ogni vernice preparata mentre si cammina è un fermo.
+11. **Controllo filmato**: `tools/godot/popin_walk.tscn` lungo un percorso della terra, filmato a 1080p
    (vedi `misure-prestazioni.md`), prima di unire.
