@@ -74,7 +74,7 @@
    "shape": "grain",
    "count": 90,
    "box": [18, 7, 18],
-   "size": [0.01, 0.019],
+   "size": [0.015, 0.028],
    "colors": ["#EFE4CC", "#D9D3CC"],
    "strength": 0.63,
    "carry": 0.5,

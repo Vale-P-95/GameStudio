@@ -64,9 +64,9 @@ void vertex() {
 	// Under a pixel it would flicker: it keeps its width and pays with its strength.
 	float far = distance(at, eye);
 	float pixel = far * 2.0 / (PROJECTION_MATRIX[1][1] * -VIEWPORT_SIZE.y);
-	pixel = abs(pixel) * 1.3;
+	pixel = abs(pixel) * 2.2;
 	float drawn = max(wide, pixel);
-	solid *= clamp(wide / drawn * 1.4, 0.0, 1.0);
+	solid *= sqrt(clamp(wide / drawn, 0.0, 1.0));
 	turn_of = TIME * (own.y - 0.5) * 1.6 + phase;
 	vec2 card = VERTEX.xy * drawn * step(0.001, solid);
 	float c = cos(turn_of);
@@ -100,7 +100,7 @@ void fragment() {
 		float wings = smoothstep(1.0, 0.3, length((p - vec2(0.0, 0.0)) * vec2(2.2, 1.1))) * 0.3;
 		body = max(trunk, wings);
 	} else {
-		body = smoothstep(1.0, 0.25, d);
+		body = smoothstep(1.0, 0.45, d);
 	}
 	ALBEDO = tint;
 	ALPHA = clamp(body * strength * solid * min(glint, 1.0), 0.0, 1.0);

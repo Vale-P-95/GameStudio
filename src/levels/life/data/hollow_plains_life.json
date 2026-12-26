@@ -73,7 +73,7 @@
    "shape": "flake",
    "count": 130,
    "box": [18, 7, 18],
-   "size": [0.009, 0.024],
+   "size": [0.013, 0.036],
    "colors": ["#E7C98A", "#D8B35A"],
    "strength": 0.68,
    "carry": 1.5,
