@@ -28,7 +28,7 @@ static func create(
 
 func _ready() -> void:
 	add_to_group(Machine.GROUP)
-	var station := Station.create(tr("UI.SERVICE.LINE_UP"), 1.8)
+	var station := Station.create("UI.SERVICE.LINE_UP", 1.8)
 	station.position.y = 1.0
 	station.used.connect(func(_player: Node3D) -> void: pull())
 	add_child(station)

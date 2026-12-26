@@ -38,7 +38,7 @@ func _ready() -> void:
 	_seat_diners()
 	Events.creature_catalogued.connect(func(_id: StringName) -> void: _seat_diners())
 	Events.game_loaded.connect(func(_slot: int) -> void: _seat_diners())
-	var station := Station.create(tr("Sit at the table") + "  [{key}]", 2.6)
+	var station := Station.create("Sit at the table", 2.6, "  [{key}]")
 	station.name = "Station"
 	station.used.connect(func(_player: Node3D) -> void: sit())
 	add_child(station)

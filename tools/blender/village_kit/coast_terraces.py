@@ -65,7 +65,7 @@ def terrace_hoist(R):
             for z0, z1 in ((.3, 3.0), (3.2, 5.9)):
                 log(mb, R, (-P, sy*(P+.1), z0), (P, sy*(P+.1), z1), .055, wob=.08, seg=4); log(mb, R, (P, sy*(P+.06), z0), (-P, sy*(P+.06), z1), .055, wob=.08, seg=4)
         for sx in (-1, 1): log(mb, R, (sx*P, -P-.35, H-.02), (sx*P, P+.35, H-.02), .12, .11, wob=.08, seg=4)
-        log(mb, R, (0, -P-.5, H+.16), (0, P+.5, H+.16), .16, .15, wob=.07, seg=5)
+        log(mb, R, (0, -P-.5, H-.04), (0, P+.5, H-.04), .16, .15, wob=.07, seg=5)
     for sx in (-1, 1):
         for sy in (-1, 1): t_pulley(mb, R, sx*1.28, sy*1.28, H-.66, .24)
     t_winch(mb, R, -P-1.0, P-.3)
