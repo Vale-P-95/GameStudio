@@ -82,6 +82,8 @@ uniform vec3 wall_light : source_color = vec3(0.7, 0.5, 0.35);
 uniform vec3 wall_mid : source_color = vec3(0.55, 0.38, 0.28);
 uniform vec3 wall_dark : source_color = vec3(0.4, 0.28, 0.24);
 uniform float wall_strength = 0.0;
+// Hill whose steep sides are turf instead of layered rock: x, z and radius (m).
+uniform vec3 turf_hill = vec3(0.0);
 uniform vec3 shore_color : source_color = vec3(0.35, 0.28, 0.22);
 uniform float shore_reach = 0.0;
 uniform float shore_level = 0.0;
@@ -141,6 +143,10 @@ const STORYBOOK_PAINT := """
 	// Steep banks show layered rock: beds that wave a little. The modelled faces of
 	// CliffDressing stand in front of it.
 	float wall = (1.0 - smoothstep(0.66, 0.82, w_normal.y)) * wall_strength;
+	if (turf_hill.z > 0.0) {
+		float off_hill = smoothstep(0.8, 1.0, distance(v_vertex.xz, turf_hill.xy) / turf_hill.z);
+		wall *= mix(1.0 - smoothstep(0.50, 0.62, w_normal.y), 1.0, off_hill);
+	}
 	if (wall > 0.0) {
 		float sideways = abs(w_normal.x) > abs(w_normal.z) ? v_vertex.z : v_vertex.x;
 		float bed = v_vertex.y / 1.6 + patch_wash(v_vertex.xz * 0.05) * 1.6;
@@ -474,6 +480,9 @@ static func paint_storybook(
 		for i in 3:
 			mat.set_shader_param(["wall_light", "wall_mid", "wall_dark"][i], Color(wall[i]))
 		mat.set_shader_param("wall_strength", 1.0)
+	if spec.has("turf_hill"):
+		var hill: Array = spec["turf_hill"]
+		mat.set_shader_param("turf_hill", Vector3(float(hill[0]), float(hill[1]), float(hill[2])))
 	if spec.has("tones"):  # shadow, middle and light of the ground, when the land is not earth
 		var tones: Array = spec["tones"]
 		for i in 3:

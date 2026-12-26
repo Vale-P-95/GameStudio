@@ -11,6 +11,8 @@ const MOST_AREA := 2.5
 ## strength of the paint where it begins to thin out: those of LandGround.grows_grass.
 const FLAT := Vector2(0.80, 0.93)
 const PAINT_FROM := 0.05
+## The same slopes on the turf of a hill (`turf_hill`), that holds on steeper banks.
+const TURF_FLAT := Vector2(0.60, 0.78)
 ## Patches are fewer below this share of grass (GrassRing: a patch stands if its lot < 1.4 share).
 const CROWDED := 1.4
 ## Steps of the tables: height of the grass and blade area by clump.
@@ -26,6 +28,8 @@ var texture: ImageTexture
 ## becomes the picture of a meadow (its `meadow_color`): from the end of the finest ring to that of
 ## the next. It carries no shade of its own past there, or the grass would stand in a dark disc.
 var soil_seen := Vector2(13.0, 54.0)
+## Hill of thick turf: x, z and radius (m). To be set before `read_ground`.
+var turf_hill := Vector3.ZERO
 
 var _size := 1
 var _tops := PackedFloat32Array()
@@ -125,6 +129,13 @@ func _measure(spec: Dictionary) -> void:
 		_areas.append(wide * grown * grown * square * patches)
 
 
+## Slopes where grass begins and where it is full, at one spot of the land.
+static func flat_at(x: float, z: float, hill: Vector3) -> Vector2:
+	if hill.z <= 0.0 or Vector2(x - hill.x, z - hill.y).length() > hill.z:
+		return FLAT
+	return TURF_FLAT
+
+
 ## The grass of one region of the terrain, a pixel per metre. The same rules as
 ## LandGround.grows_grass, on whole maps: asking the terrain point by point takes half a minute.
 func _read_region(region: Terrain3DRegion, at: Vector2i, shore: float) -> Image:
@@ -164,9 +175,12 @@ func _read_region(region: Terrain3DRegion, at: Vector2i, shore: float) -> Image:
 			var rise_z := heights[i + below] - height
 			var slope := rise_x * rise_x + rise_z * rise_z
 			if slope > level:
-				if slope >= steep:
+				var flat := flat_at(at.x * side + x, at.y * side + y, turf_hill)
+				if slope >= steep and flat == FLAT:
 					continue
-				share *= smoothstep(FLAT.x, FLAT.y, 1.0 / sqrt(1.0 + slope))
+				share *= smoothstep(flat.x, flat.y, 1.0 / sqrt(1.0 + slope))
+				if share <= 0.0:
+					continue
 			var size := 0.45 + 0.55 * share
 			var value := full[clumps[i]] * size * size
 			if share * CROWDED < 1.0:

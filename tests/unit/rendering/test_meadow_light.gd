@@ -257,3 +257,11 @@ func _level(_x: float, _z: float) -> float:
 
 func _everywhere(_x: float, _z: float) -> float:
 	return 1.0
+
+
+func test_the_turf_of_a_hill_holds_on_steeper_banks_and_only_there() -> void:
+	var hill := Vector3(-400.0, -370.0, 80.0)
+	assert_vector(MeadowMap.flat_at(-400.0, -300.0, hill)).is_equal(MeadowMap.TURF_FLAT)
+	assert_vector(MeadowMap.flat_at(-400.0, -280.0, hill)).is_equal(MeadowMap.FLAT)
+	# A land without such a hill keeps the usual slopes, even at its centre.
+	assert_vector(MeadowMap.flat_at(0.0, 0.0, Vector3.ZERO)).is_equal(MeadowMap.FLAT)

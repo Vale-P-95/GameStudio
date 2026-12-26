@@ -9,6 +9,8 @@ extends RefCounted
 const GRASS_PAINT_LIMIT := 0.6
 ## Litter (0-1) on open ground, and what the middle of a path adds.
 const LITTER := 0.35
+## Stones that show in the turf of a hill: strongest paint of their layer.
+const TURF_STONES := 0.42
 ## Grass keeps this far above the water (m).
 const SHORE := 0.12
 
@@ -43,6 +45,8 @@ var cart_roads: Array = []
 var swept: Array = []
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
+## Hill whose steep sides are turf, not bare earth: x, z and radius (m). From `ground.turf_hill`.
+var turf_hill := Vector3.ZERO
 
 var _reed_beds := FastNoiseLite.new()
 var _dressing: LandDressing
@@ -70,6 +74,8 @@ func setup(
 	if layout.has_water():
 		water_level = layout.water_level()
 	if rules.has("ground"):
+		var hill: Array = rules["ground"].get("turf_hill", [0, 0, 0])
+		turf_hill = Vector3(float(hill[0]), float(hill[1]), float(hill[2]))
 		TerrainQuality.paint_storybook(terrain, rules["ground"], patches(), _road_map())
 
 
@@ -138,7 +144,8 @@ func grows_grass(x: float, z: float) -> float:
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data
 	# On a steep bank, painted or not, the bare earth shows.
-	var flat := smoothstep(0.80, 0.93, data.get_normal(spot).y) * (1.0 - bareness(x, z))
+	var slopes := MeadowMap.flat_at(x, z, turf_hill)
+	var flat := smoothstep(slopes.x, slopes.y, data.get_normal(spot).y) * (1.0 - bareness(x, z))
 	if data.get_control_auto(spot):
 		return flat * room
 	return flat * room * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
@@ -201,6 +208,23 @@ func _is_off_land(x: float, z: float) -> bool:
 	if absf(x) > half or absf(z) > half:
 		return true
 	return is_finite(water_level) and float(_height_at.call(x, z)) < water_level + SHORE
+
+
+## Turf on the hill of the land (`turf_hill`), where the slope alone would lay bare earth: the grass
+## layer everywhere, `stones` in small pockets. Call before the other paint.
+func paint_turf(stones: int) -> void:
+	var middle := Vector2(turf_hill.x, turf_hill.y)
+	var reach := ceili(turf_hill.z)
+	for x in range(int(middle.x) - reach, int(middle.x) + reach + 1):
+		for z in range(int(middle.y) - reach, int(middle.y) + reach + 1):
+			var away := middle.distance_to(Vector2(x, z)) / maxf(turf_hill.z, 1.0)
+			if away >= 1.0:
+				continue
+			# The border is ragged: turf gives way to earth in patches.
+			if away + wear.get_noise_2d(x * 0.5, z * 0.5) * 0.25 > 0.95:
+				continue
+			var pocket := smoothstep(0.12, 0.45, wear.get_noise_2d(x + 500.0, z))
+			paint_point(Vector2(x, z), stones, pocket * TURF_STONES)
 
 
 ## Paints every path whose kind is in `painted_paths`.
@@ -303,6 +327,7 @@ func _meadow_map() -> MeadowMap:
 	for spot in bare_spots:
 		discs.append([Vector2(spot.x, spot.y), spot.z, 0.7])
 	var map := MeadowMap.new(_rules["grass_rings"], _layout.terrain_size())
+	map.turf_hill = turf_hill
 	map.read_ground(_terrain.data, discs, water_level + SHORE)
 	return map
 
