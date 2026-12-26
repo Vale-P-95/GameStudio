@@ -228,3 +228,16 @@ func test_the_elders_house_is_found_by_where_it_stands() -> void:
 	assert_str(on_shelf[0]["room"]).is_equal("ev_elders_house")
 	assert_str(in_lane[0]["room"]).is_equal("ev_weaver_house")
 	assert_array(HouseRooms.ways_of(table, "mill_0", Vector2.ZERO, door)).is_empty()
+
+
+func test_the_two_round_houses_open_on_two_different_rooms() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(CedarDeepWorld.ROOMS_PATH)
+	)
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	var east := HouseRooms.ways_of(table, "forest_great_ring_house_0", Vector2(-3.46, 377.66), door)
+	var west := HouseRooms.ways_of(
+		table, "forest_great_ring_house_1", Vector2(-42.35, 389.55), door
+	)
+	assert_str(east[0]["room"]).is_equal("cd_ring_east")
+	assert_str(west[0]["room"]).is_equal("cd_ring_west")
