@@ -179,7 +179,6 @@ func test_a_large_piece_lives_until_its_edge_is_far() -> void:
 
 func test_every_scatter_shader_dissolves_far_away() -> void:
 	for shader in [
-		"interior_kit",
 		"kit_leaves",
 		"kit_surface",
 		"land_line",
@@ -190,6 +189,8 @@ func test_every_scatter_shader_dissolves_far_away() -> void:
 	]:
 		var path := "res://assets/art/shaders/%s.gdshader" % shader
 		assert_str((load(path) as Shader).code).contains("far_shown(")
+	var rooms := load("res://assets/art/shaders/interior_kit_body.gdshaderinc") as ShaderInclude
+	assert_str(rooms.code).contains("far_shown(")
 
 
 ## A line that skips the shadows stays in full sun inside a vault: orange wedges and specks.
