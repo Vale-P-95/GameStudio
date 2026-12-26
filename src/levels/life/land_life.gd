@@ -111,6 +111,40 @@ func _build(data: Dictionary) -> void:
 		item.carry = float(spec.get("carry", 0.5))
 		item.fall = float(spec.get("fall", 0.0))
 		item.box = _vector(spec["box"])
+	_add_sounds(data)
+
+
+## Cloths, signs, chimes, hives, birds, the crack of the ice and the sounds of nature too.
+func _add_sounds(data: Dictionary) -> void:
+	var sounds := AirSounds.new()
+	var layout := _world.get("layout") as StillmereLayout
+	var specs: Array = data.get("sounds", [])
+	if layout != null:
+		var height_at := Callable(_world, "height_at")
+		sounds.add_pieces(layout.data.get("objects", []), height_at)
+		var lines: Dictionary = layout.data.get("lines", {})
+		for crack: Array in lines.get("crevasse", []):
+			sounds.add_crack(crack, height_at)
+		sounds.add_nature(specs, layout.data.get("objects", []), lines, height_at)
+	# Stillmere keeps its pieces in a file of their own.
+	var levels: Variant = _world.get("levels_path")
+	if levels is String and FileAccess.file_exists(levels):
+		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(levels))
+		sounds.add_pieces(pieces.get("pieces", []), Callable(_world, "height_at"))
+		sounds.add_nature(specs, pieces.get("pieces", []), {}, Callable(_world, "height_at"))
+	var flocks: Array = data.get("flocks", [])
+	for i in flocks.size():
+		var flock := items[i]
+		sounds.add_flock(
+			flocks[i]["model"], flock.node.position, func() -> float: return flock.shown
+		)
+	var first := flocks.size()
+	var swarms: Array = data.get("swarms", [])
+	for i in swarms.size():
+		if AirSounds.HUMMING in String(swarms[i].get("name", "")):
+			var item := items[first + i]
+			sounds.add_hive(item.node.position, func() -> float: return item.shown)
+	add_child(sounds)
 
 
 func _add(node: MultiMeshInstance3D, spec: Dictionary, key: StringName, fade: float) -> Item:
@@ -194,7 +228,7 @@ static func make_motes(spec: Dictionary) -> MultiMeshInstance3D:
 	var sizes: Array = spec["size"]
 	paint.set_shader_parameter("size", Vector2(float(sizes[0]), float(sizes[1])))
 	paint.set_shader_parameter("shape", SHAPES.find(String(spec.get("shape", "grain"))))
-	for key: String in ["strength", "through", "wander"]:
+	for key: String in ["strength", "through", "wander", "shine"]:
 		if spec.has(key):
 			paint.set_shader_parameter(key, float(spec[key]))
 	var node := _node("Motes_%s" % spec.get("name", "air"), many, paint)

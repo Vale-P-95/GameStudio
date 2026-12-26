@@ -330,8 +330,10 @@ static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
 
 ## A tree ready to be added to the scene. `spec`: model (name, or a list of variants picked by
 ## `variant`), atlas, leaf_tint (colour, optional) or leaf_tints (a palette,
-## one colour per tree), scale (optional), visible_to (m), lod_ends
-## (optional, m: a giant keeps its finest level for longer).
+## one colour per tree), leaf_gain (optional, over 1 where a tint must add what a green leaf
+## does not have, as blue), scale (optional), visible_to (m), lod_ends
+## (optional, m: a giant keeps its finest level for longer), lod_bias (optional, under 1 for the
+## trees at the back of a wood: the same mesh, with no memory of its own, thins out sooner).
 static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
 	tree.transform = at.scaled_local(Vector3.ONE * float(spec.get("scale", 1.0)))
@@ -344,6 +346,7 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
+	tree.lod_bias = float(spec.get("lod_bias", 1.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
 	tree.set_instance_shader_parameter("plant_size", tree.scale.y)
 	# `shadow_level`: level of detail the shadow starts from; `shadow`: false for the trees at the
@@ -378,4 +381,5 @@ static func _tint_of(spec: Dictionary, variant: int) -> Color:
 	var tints: Array = spec.get("leaf_tints", [spec.get("leaf_tint", "#FFFFFF")])
 	var tint := Color(String(tints[hash(variant * 7 + 3) % tints.size()]))
 	var shift := float(hash(variant) % 100) / 100.0 - 0.5
-	return Color(tint.r * (1.0 + shift * 0.16), tint.g * (1.0 + shift * 0.05), tint.b)
+	var toned := Color(tint.r * (1.0 + shift * 0.16), tint.g * (1.0 + shift * 0.05), tint.b)
+	return toned * float(spec.get("leaf_gain", 1.0))

@@ -143,5 +143,9 @@
    "in_rain": false,
    "why": "Mosche attorno al pesce appena pescato in attesa dell'affumicatoio"
   }
- ]
+ ],
+  "sounds": [
+    {"sound": "narrows_pines", "pieces": ["mountain_cliff_pine", "coast_brim_pine"], "height": 5},
+    {"sound": "narrows_oyster", "lines": ["east", "west"], "step": 6, "height": 2}
+  ]
 }

@@ -18,7 +18,7 @@ Ogni voce ha un campo `why`: il motivo per cui quella cosa sta in quel posto. Se
 
 - `flocks`: uccelli che girano alti. `model` (gull_fly, crow_fly, pigeon_fly, kite_fly, crane_fly, songbird_fly), `at` [x, z], `above` (m sopra il terreno, sempre più alto di tetti e alberi), `ring` [semiassi in m], `heading` (gradi), `lap_seconds`, `count`, `stray` [largo, alto], `spread` (1 = tutto l'anello, 0,2 = in fila), `beating` (0,2 plana, 0,9 batte sempre), `scale`, `tints`, `hours`, `in_rain`, `shader` {flap_speed, flap_angle, wing_hinge}.
   Velocità sensata = giro dell'anello / lap_seconds: 6-12 m/s.
-- `motes`: ciò che il vento porta attorno alla camera. `shape` (grain, seed, flake), `count` (≤ 220 in tutto), `box` [m], `size` [m], `colors`, `strength`, `carry` (m/s con una brezza), `fall` (m/s), `through`, `wander`, `hours`, `in_rain`.
+- `motes`: ciò che il vento porta attorno alla camera. `shape` (grain, seed, flake), `count` (≤ 220 in tutto), `box` [m], `size` [m], `colors`, `strength`, `carry` (m/s con una brezza), `fall` (m/s), `through`, `shine` (quanta luce tiene in ombra, 0-1: serve nel sottobosco), `wander`, `hours`, `in_rain`.
 - `swarms`: nuvolette ferme in un posto (api sulle arnie, moscerini sull'acqua). `at`, `above`, `swarm` [raggio, altezza], `count` (≤ 30), `shape` insect o grain, `reach` (m), `size`, `colors`, `hours`.
 
 ## Pezzi che ondeggiano: `sway/<terra>.json`
@@ -40,3 +40,10 @@ Ogni voce ha un campo `why`: il motivo per cui quella cosa sta in quel posto. Se
 | `spin` | cerchio o girandola; `heading` = asse orizzontale, senza = verticale | radianti al secondo |
 
 Foto di controllo: `tools/godot/sway_shots.gd`. Solo i pezzi elencati usano la variante mossa degli shader: gli altri non costano nulla in più.
+
+## Suoni della natura (`sounds`)
+
+Vento nella vegetazione, animali lontani e legno vecchio, con il punto di provenienza. Ogni voce
+ha `sound` (uno di `AirSounds.NATURE_LOOPS` o `NATURE_NOW_AND_THEN`), `height` in metri sopra il
+suolo e i luoghi: `pieces` (inizio del nome dei pezzi) oppure `lines` del layout con `step`.
+Volumi, portata e pause sono in `src/levels/audio/air_sounds.gd`.

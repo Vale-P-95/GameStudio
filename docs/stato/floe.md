@@ -14,7 +14,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Interni (26/12): casa lunga di ossa e officina delle slitte, dalla tavola approvata. L'officina sta dietro la porta delle due case di zolle: la rimessa `floe_sled_shop` è aperta e non ha porta. I sacchi davanti alla ghiacciaia a est sono spostati di 1,3 m: coprivano la soglia.
 - Banchisa a mosaico, segnale di fuoco, campo ricomposto per funzioni; primo piano riempito per gruppi e orme lungo i giri dei paesani (`extra_vita.py`, `tracks()` in `gen_camp.py`).
 - Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili (PR 774).
-- Luce portata verso le tavole: crepuscolo più scuro, neve e cielo senza più lilla, oro solo vicino al sole.
+- Luce portata verso le tavole, rivista due volte il 26/12 sul campo ricomposto: sole basso d'inverno (`noon_elevation` 30), cielo del tramonto azzurro con nuvole dorate, case e roccia non più blu scure; neve color pesca dove batte il sole basso, blu nell'ombra, nuvole calde al tramonto, mattina senza malva.
 
 ## Decisioni e perché
 
