@@ -76,6 +76,7 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-floe-2026-12-25
 
 - `extra_ice.py`: le lastre della banchisa si incastrano come un mosaico rotto e diradano al largo; restano aperti il canale delle barche e l'acqua sotto l'umiak.
 - `extra_faro.py`: il segnale di fuoco sulla rupe, e il campo ricomposto per funzioni (focolare, armi, slitte, pelli). Gli oggetti lasciano libera la rete di passi dei paesani (`floe_people.json`, `ways` e `links`): chi li sposta la ricontrolla con `village_life_shots.tscn -- floe <cartella> check`.
+- `baia.py`: il mare davanti alle tende, come nella tavola. Taglia la banchisa fra (-35, -10) e (-17, 55) senza toccare `COAST`, rifà il bordo con gli stessi pezzi, porta alla riva nuova pontile, barche, attrezzi, orme e la buca delle foche, e mette nella baia le lastre alla deriva dello stesso tratto. Gira prima di `crevasse.py`; sposta verso terra (e lo scrive) ogni oggetto che resterebbe oltre l'orlo.
 - `crevasse.py`: il crepaccio di marea fra villaggio e piano alto (concept `floe-estensione-1-mappa.jpg`), in tre tratti ai piedi della rupe: z 51-97, 118-136 e 153-256. Si passa al campo del relitto e alla rampa sud. Le pareti scendono a picco nell'acqua gelata: chi cade torna sul ghiaccio, come dalla riva. `gen_layout.py` lo scava per ultimo e toglie i pezzi sparsi sul vuoto; `python3 crevasse.py` stampa i contorni per `bare` in `floe_dressing.json`, dove non cresce niente. Immagine: `production/qa/evidence/terreni/floe-crepaccio.jpg`.
 
 ### Secondo giro: il primo piano del campo
@@ -84,6 +85,15 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-2-floe-2026-12-
 
 - `extra_vita.py`: gruppi con una funzione, vicino a chi li usa. Stenditoi fra il banco del pesce e la cucina; sosta delle slitte dove la strada entra nel campo, con finimenti e casse scaricate; umiak rovesciato a riparare sulla riva; legna e racchette davanti alle tende.
 - `gen_camp.py`, `tracks()`: le piste battute e le orme seguono i giri veri dei paesani. Se un giro cambia, si rilancia `gen_layout.py --install`.
+
+### Terzo giro: la tavola ricomposta (26/12/2026)
+
+Immagine: `production/qa/evidence/environments/floe-tavola-2026-12-26.jpg`. Telecamera della tavola 10, ricavata dall'orizzonte: occhio (-4,4; 8,8; 65), mira (-4,4; 13,1; 5), campo 50°.
+
+- `baia.py`: la riva davanti alle tende segue 18 punti presi dalla tavola; `COAST` non cambia. Il pontile parte dalla riva nuova.
+- `rupe.py`: lo sperone (`floe_rupe_spur`) è un pezzo solo con grotta, scala di lato a 35°, pianerottolo a 18,5 m e vedetta a 29,9 m. I muri di roccia vecchi che restavano nascosti sono alleggeriti.
+- `campo.py`: gira per ultimo. Casa lunga a scala 1,3, casa di zolle a (13,6; 27,0), banco del pesce all'ingresso della strada, primo piano sgombro. Rimette calderone e stenditoio nel punto che cuoca e pescatore toccano davvero.
+- Chi sposta la casa di zolle sposta anche il suo posto in `floe_people.json` (casa e pala da neve) e rilancia `python3 tools/pipelines/village_roads.py`.
 
 ## Interni
 

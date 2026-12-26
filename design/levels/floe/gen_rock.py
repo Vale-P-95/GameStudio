@@ -9,6 +9,7 @@ import sys
 import numpy as np
 
 import crevasse
+import rupe
 import gen_coast as coast
 from gen_camp import dense
 from gen_coast import H_MAX, H_MIN, HALF, N, SEED
@@ -57,7 +58,7 @@ def boulders(land):
             taken.append((*spot, size))
             out.append([int(rng.integers(ROCKS)), round(float(spot[0]), 2), round(at(land, *spot) + size * 0.16, 2), round(float(spot[1]), 2), round(rng.uniform(0, 360), 1), round(size, 2)])
             done += 1
-    return [m for m in out if crevasse.width(m[1], m[3]) > m[5] * 0.8]      # nessuno in bilico sul crepaccio
+    return [m for m in out if crevasse.width(m[1], m[3]) > m[5] * 0.8 and not rupe.covered(m[1], m[3])]      # nessuno in bilico sul crepaccio
 
 
 def main():
@@ -70,6 +71,7 @@ def main():
             for old in OUT.glob(f"walls_{name}_*.glb"):
                 old.unlink()
             print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
+            print("  tolti sotto lo sperone:", sum(rupe.trim(tile) for tile in sorted(OUT.glob(f"walls_{name}_*.glb"))))
     if "boulders" in wanted:
         rng = np.random.default_rng(SEED)
         for n in range(ROCKS):
