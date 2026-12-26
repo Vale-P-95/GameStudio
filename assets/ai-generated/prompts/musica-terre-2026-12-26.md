@@ -12,12 +12,12 @@ File tagliati e a -20 LUFS, originali e pagina di ascolto: `/mnt/project-files/a
 | Eight Vales, versione B | dAxKY6h74ZPnJJOM0JX0 | 75 s | 563 | Si minore, la più netta; cresce piano, fino a 72 s |
 | Eight Vales, terza | F3xDLFbSOx3szJgBalMb | 75 s | 563 | Si minore; cambia tonalità a metà, più scura |
 | Eight Vales, quarta, scartata | 3dAe3bNHjcdFOaBQGytb | 75 s | 563 | muta dopo 45 s |
-| Narrows | miZaECHrij83j7ptcIBm | 60 s | 450 | Re minore, 92 battiti; bassi molto forti (oltre il 70% sotto i 150 Hz). **Da 27 a 45 s non è musica: è fruscio puro**, con due buchi muti (E-189). Versione provvisoria di 35 s con le due parti buone, unite sul battito |
+| Narrows | miZaECHrij83j7ptcIBm | 60 s | 450 | Re minore, 92 battiti; bassi molto forti (oltre il 70% sotto i 150 Hz). **Da 27 a 45 s non è musica: è fruscio puro**, con due buchi muti (E-191). Versione provvisoria di 35 s con le due parti buone, unite sul battito |
 | Floe | 05rSLqhG9IPEN7OLEZnx | 60 s | 450 | Mi minore; nessun battito netto; senza bassi profondi dopo 30 s |
 | Scrivenhold | 4SetUUk1pzJrLxHZvtFp | 60 s | 450 | Si minore, 76 battiti esatti; senza bassi profondi |
 | Combattimento | de2ZYM1Y3X49OSxyxssb | 60 s | 450 | La minore, circa 120 battiti, energia costante |
 
-Le quattro versioni di Eight Vales sono partite per errore: senza `generations_count: 1` il modello ne genera quattro (E-188). Le misure non dicono se il brano piace né se gli strumenti sembrano veri.
+Le quattro versioni di Eight Vales sono partite per errore: senza `generations_count: 1` il modello ne genera quattro (E-190). Le misure non dicono se il brano piace né se gli strumenti sembrano veri.
 
 ## Prompt
 
