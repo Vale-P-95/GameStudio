@@ -8,6 +8,10 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
 #include "res://assets/art/shaders/gradual.gdshaderinc"
+#ifdef KIT_SWAY
+#include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/kit_sway.gdshaderinc"
+#endif
 
 uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_atlas : hint_normal, filter_linear_mipmap_anisotropic;
@@ -67,6 +71,9 @@ void vertex() {
 			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 	local_at = VERTEX;
 	foot_y = MODEL_MATRIX[3].y;
+#ifdef KIT_SWAY
+	kit_sway(VERTEX, NORMAL, MODEL_MATRIX, TIME);
+#endif
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	stone_shift = floor(hash(floor(MODEL_MATRIX[3].xz * 0.37)) * 8.0) / 8.0;
 	ground_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;

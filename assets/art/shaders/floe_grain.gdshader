@@ -6,6 +6,10 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
 #include "res://assets/art/shaders/gradual.gdshaderinc"
 #include "res://assets/art/shaders/floe_triplanar.gdshaderinc"
+#ifdef KIT_SWAY
+#include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/kit_sway.gdshaderinc"
+#endif
 
 uniform sampler2D grain_albedo : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D grain_normal : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -26,6 +30,9 @@ varying vec3 facing;
 void vertex() {
 	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
 			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
+#ifdef KIT_SWAY
+	kit_sway(VERTEX, NORMAL, MODEL_MATRIX, TIME);
+#endif
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);

@@ -375,7 +375,8 @@ def patched_washing(mb, R):
         for u, v, s in ((.30, .44, .20), (.70, .76, .15)):
             u += .04 * math.sin(phase)
             for off in (-.012, .024):
-                sheet(mb, lambda a, b: P(u + (a - .5) * s * 1.3, v + (b - .5) * s, off), 2, 2,
+                side = -1 if off < 0 else 1                 # ogni toppa guarda in fuori, non la stoffa
+                sheet(mb, lambda a, b: P(u + side * (a - .5) * s * 1.3, v + (b - .5) * s, off), 2, 2,
                       lambda a, b: patch_tint)
             if LOD == 0:
                 for k in range(4):

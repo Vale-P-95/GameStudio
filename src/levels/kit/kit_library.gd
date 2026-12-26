@@ -121,6 +121,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 		_enliven_leaves(found, piece.get_slice("_", 1))
 		if piece.get_slice("_", 1) in GREEN_PIECES:
 			_green_grass(found, piece.get_slice("_", 1) == "retain")
+	KitSway.dress(found, piece)
 	_meshes[key] = found
 	return found
 
