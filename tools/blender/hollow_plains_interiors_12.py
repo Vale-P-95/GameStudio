@@ -425,6 +425,6 @@ def floe_ice_cellar(R):
     rm.cool = True; rm.within = r-.2; rm.light('omni', (0, 0, zc-.95), '#FFB45E', 1.7, 5.0, True); rm.light('omni', (.62, -1.55, .55), '#FFB45E', .9, 2.4, True); rm.light('omni', (-2.45, .1, 1.60), '#FFB45E', .8, 2.6, True)
     for a, z, e in ((30, 2.1, 1.5), (75, 2.5, 1.7), (118, 2.4, 1.7), (160, 2.1, 1.5), (240, 2.2, 1.2)): t = math.radians(a); rm.light('omni', (2.2*math.cos(t), 2.2*math.sin(t), z), '#58C4F4', e*2.2, 3.6)
     rm.open = [(Matrix.Translation((0, 1.1, zr-.25)) @ Matrix.Rotation(math.pi/2, 4, 'X'), 3.0, 1.8)]
-    d_ = Vector((p0.x-p1.x, p0.y-p1.y, 0)).normalized(); e = p1+d_*yd; sp = p1-d_*.12; rm.exits += [dict(to='outside', at=[round(e.x, 2), 1.2, round(-e.y, 2)], lontano=.5)]; rm.info = dict(size=[2*r, 2*r, zt], spawn=[round(sp.x, 2), 1.25, round(-sp.y, 2)], cam='front', sky=.5, ramp=[list(p0), list(p1), 2*hw]); return rm
+    d_ = Vector((p0.x-p1.x, p0.y-p1.y, 0)).normalized(); e = p1+d_*yd; sp = p1-d_*.12; u = e-d_*yd*.36; rm.exits += [dict(to='outside', at=[round(u.x, 2), 1.2, round(-u.y, 2)], lontano=.5)]; rm.info = dict(size=[2*r, 2*r, zt], spawn=[round(sp.x, 2), 1.25, round(-sp.y, 2)], cam='front', sky=.5, ramp=[list(p0), list(p1), 2*hw]); return rm
 ROOMS.update(floe_outpost_room=floe_outpost_room, floe_ice_cellar=floe_ice_cellar)
 THEME_OF.update(floe_outpost_room='scribe', floe_ice_cellar='store')

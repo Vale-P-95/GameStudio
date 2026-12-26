@@ -103,6 +103,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 | Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
+| Controllo delle scale interne | inventata | in uso | Pendenza, passaggio, altezza sopra la testa, imbocco e telecamera di ogni rampa in mezzo minuto | [scheda](#controllo-delle-scale-interne) |
 | Controllo delle soglie senza aprire la terra | inventata | in uso | Dice in meno di un minuto se davanti a ogni porta visitabile c'è pavimento e posto per Wren | [scheda](#controllo-delle-soglie-senza-aprire-la-terra) |
 
 ### Strumenti di misura e controllo
@@ -552,14 +553,24 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Scala ad angolo con il vano aperto
 - **Origine:** adattata
-- **Stato:** in uso in due case delle Strette (26/12/2026).
+- **Stato:** in uso in tre case delle Strette e una delle Valli (26/12/2026); il solo vano aperto, sopra la rampa dritta di prima, in casa da tè, mulino ad acqua, locanda e sala dei boscaioli.
 - **Problema:** in una stanza di 6 m una rampa dritta lascia poco posto davanti al primo gradino, e sotto un soffitto chiuso la telecamera finisce addosso a Wren.
 - **Come funziona:** tre gradini lungo un muro, pianerottolo nell'angolo, nove gradini lungo l'altro muro. Sopra la rampa il soffitto si apre sui muri del piano di sopra. `cam_top` alza il limite della telecamera e il solaio attorno al vano la ferma altrove.
-- **Come si usa:** `o85_turn_stair` in `tools/blender/hollow_plains_interiors_85.py`, con legno, tinte, parapetto e pomo di ogni casa.
+- **Come si usa:** `o85_turn_stair` in `tools/blender/hollow_plains_interiors_85.py`, con legno, tinte, parapetto e pomo di ogni casa. Dove manca l'angolo libero basta `o86_open_well` (`_86.py`): taglia il soffitto già fatto sopra la rampa esistente e chiude il vano con travi, muri e solaio per la telecamera.
 - **Prova in locale:** il giro `check=rooms` e `check=camera camera=rooms` gira nel cloud in circa 2 minuti su un progetto ridotto, con i soli `.glb` della terra.
 - **Misurato:** Wren nascosta 11 s su 392 di giro nelle case delle Strette, contro 14 su 405 della vecchia rampa, e mai sulla scala; circa 33.000-43.000 triangoli e 5 MB di memoria video in più per stanza (cloud, 26/12/2026). Sul PC non misurato.
 - **Limiti:** chiede un angolo libero di 3,3 x 1,9 m; il piano di sopra non si vede dal vano, è un cambio di stanza.
 - **Dove sta:** E-177, README degli interni.
+
+### Controllo delle scale interne
+- **Origine:** inventata
+- **Stato:** in uso (26/12/2026).
+- **Problema:** una scala può essere bella e raggiungibile e finire lo stesso con la testa nel soffitto; il giro automatico cammina, ma non misura.
+- **Come funziona:** il generatore scrive in `interiors.json` le rampe di ogni stanza (`stairs`). Il controllo monta la stanza arredata e, ogni pochi centimetri di salita, cerca con dei raggi la larghezza, l'altezza e il posto della telecamera nella direzione migliore; davanti al primo gradino fa avanzare il corpo di Wren.
+- **Come si usa:** `godot --headless --path . -s res://tools/godot/stairs_check.gd -- stanza1 stanza2`; senza nomi le prova tutte.
+- **Misurato:** 29 rampe in 24 stanze in meno di un minuto; 12 fuori misura, ora nessuna su 31.
+- **Limiti:** non cammina: se una rampa ripida prosegue sul piano di sopra serve anche il giro `check=rooms` (nella tintoria ha trovato una caduta di lato e uno stop contro il bordo del solaio che le misure non vedevano).
+- **Dove sta:** `tools/godot/stairs_check.gd`, E-180.
 
 ### Acqua sotto un villaggio
 - **Stato:** in uso a Stillmere.
@@ -573,7 +584,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ### Stoffa simulata una volta sola
 - **Origine:** inventata (la simulazione è quella di Blender).
 - **Stato:** in uso, scelta da Valerio il 26/12/2026 sul video a tre (gioco di prima, Flow, simulazione).
-- **Problema:** i panni si muovevano con due onde matematiche, tutti uguali, e per un errore di verso si spostavano alle mollette invece che all'orlo (E-180).
+- **Problema:** i panni si muovevano con due onde matematiche, tutti uguali, e per un errore di verso si spostavano alle mollette invece che all'orlo (E-182).
 - **Come funziona:** Blender simula un lenzuolo e un drappo con brezza e con vento forte; lo spostamento di ogni punto finisce in quattro texture 3D minuscole in ciclo di 8 secondi. Lo shader le legge, le mescola secondo la raffica del momento e gira le normali, così la luce scorre sulle pieghe. Ogni panno parte da un punto diverso del ciclo.
 - **Come si usa:** `KitCloth.wear_field(materiale, "sheet" | "banner")`; per rifare i campi `tools/blender/cloth/README.md`.
 - **Misurato:** 1,3 MB su disco, 1,4 MB di memoria video per tutto il gioco (calcolati dal formato). Millisecondi sul PC da misurare.

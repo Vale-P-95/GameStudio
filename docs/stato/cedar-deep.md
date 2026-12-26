@@ -9,6 +9,7 @@ Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima d
 - Cortecce nuove con rilievo vero su tutti i cedri, i ceppi, i tronchi caduti, le radici, l'acero e la felce arborea: otto cortecce diverse: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Suolo del bosco con dossi e sentieri, carbonai, resina, erbolaria, villaggio sulle funi, collezionabili (23 pezzi).
 - Villaggio dei boscaioli ricomposto sulla tavola 02: sperone con la casa della campana, strada, ponti, parapetto, vedetta e primo piano da lavoro. Cedri della gola senza più radici sospese. Secondo giro sulle masse: casa alta quasi 18 m sullo sperone, due cedri più grandi con case tonde e scale a chiocciola attorno al tronco, cielo chiuso da 11 cedri lontani, cavalletto grande con la sega. Terzo giro: case tonde a 16,5 m, più vicine e dentro l'inquadratura della tavola.
+- Scala della casa alta (26/12): sbuca in un vano aperto con la sega lunga a riposo, al posto del finto buco nero nel soffitto. Controllo: `tools/godot/stairs_check.gd`.
 - Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
 
 ## Decisioni e perché
