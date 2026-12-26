@@ -10,7 +10,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Cortecce nuove con rilievo vero su ginkgo, glicine, ginepro, cedri (variante propria), pini di rupe aceri (due varianti proprie), ciliegi, gelsi, frutteto e albero dei desideri: [elenco](../../design/art/cortecce-per-terra.md).
 - Erba alleggerita, risaie, pinnacoli, poderi e mercato, scrigni.
 - Roccia scavata dietro le cascate, valle coltivata, eremo del campanaro, acqua al mulino (PR 753).
-- Luce portata verso le tavole: più contrasto e verdi più profondi, cielo più azzurro.
+- Luce portata verso le tavole, rivista il 26/12 sulla scena ricomposta: prati e muschi verde oliva invece che acidi (`leaf` nel blocco `grade`), pietra più calda, cielo più chiaro.
 
 ## Decisioni e perché
 - L'erba fuori dalle distanze di dissolvenza non viene calcolata: stessa immagine (0,05% di pixel diversi), meno lavoro.

@@ -13,17 +13,17 @@
   "sky_light": 0.55,
   "ground_drop": 0.2,
   "lamp_day": 1.0,
-  "grade": {"contrast": 0.2, "depth": 0.12, "pivot": 0.7, "umber": 0, "shadow": [-0.016, -0.004], "light": [-0.014, -0.002], "saturation": 1.0, "sea_sky": 0.9},
+  "grade": {"contrast": 0.2, "depth": 0.14, "pivot": 0.7, "umber": 0, "shadow": [-0.012, -0.014], "light": [-0.007, 0.012], "saturation": 1.0, "sea_sky": 0.9},
   "keys": [
-   {"hour": 0, "preset": "floe_night", "sky_top": "#0C1834", "sky_horizon": "#24446C", "cloud_light": "#7C90B8", "cloud_coverage": 0.2, "horizon_curve": 0.5, "cloud_shade": "#16223F"},
-   {"hour": 5, "preset": "floe_night", "sky_top": "#14244A", "sky_horizon": "#4A5C90", "cloud_light": "#8C98BC", "cloud_coverage": 0.25, "horizon_curve": 0.5, "cloud_shade": "#26345C"},
-   {"hour": 7, "preset": "floe_dawn", "sky_top": "#3E5EA8", "sky_horizon": "#FFB494", "cloud_light": "#FFD0B8", "cloud_coverage": 0.35, "horizon_curve": 0.5, "cloud_shade": "#6474A4"},
-   {"hour": 9.5, "preset": "floe_day", "sky_top": "#1656B0", "sky_horizon": "#CFE0EE", "cloud_light": "#FFF6E8", "cloud_coverage": 0.35, "horizon_curve": 0.24, "cloud_shade": "#8CA4C8", "ground": "#8FA6CC"},
-   {"hour": 13, "preset": "floe_day", "sky_top": "#1656B0", "sky_horizon": "#B4D4EE", "cloud_light": "#FFFCF4", "cloud_coverage": 0.35, "horizon_curve": 0.24, "cloud_shade": "#90A8CC", "ground": "#8FA6CC"},
-   {"hour": 15.8, "preset": "floe_day", "sky_top": "#1656B0", "sky_horizon": "#E8C8A8", "cloud_light": "#FFE8C8", "cloud_coverage": 0.35, "horizon_curve": 0.24, "light_color": "#FFD09A", "cloud_shade": "#7C90BC", "ground": "#8FA6CC"},
-   {"hour": 17.6, "preset": "floe_dusk", "sky_top": "#084C86", "sky_horizon": "#A8927C", "cloud_light": "#FFB070", "cloud_coverage": 0.34, "horizon_curve": 0.14, "cloud_shade": "#4A5688", "ground": "#6A8CC8"},
-   {"hour": 19, "preset": "floe_dusk", "sky_top": "#0C2258", "sky_horizon": "#5E6A90", "cloud_light": "#B87C84", "cloud_coverage": 0.3, "horizon_curve": 0.3, "light_color": "#E48C74", "energy": 0.7, "cloud_shade": "#38487C"},
-   {"hour": 21, "preset": "floe_night", "sky_top": "#0E1C3C", "sky_horizon": "#2A4C78", "cloud_light": "#7C90B8", "cloud_coverage": 0.22, "horizon_curve": 0.5, "cloud_shade": "#1C2A4A"}
+   {"hour": 0, "preset": "floe_night", "sky_top": "#0C1834", "sky_horizon": "#24446C", "cloud_light": "#44587F", "cloud_coverage": 0.2, "horizon_curve": 0.5, "cloud_shade": "#16223F", "ground": "#16283E"},
+   {"hour": 5, "preset": "floe_night", "sky_top": "#14244A", "sky_horizon": "#4A5C90", "cloud_light": "#64789E", "cloud_coverage": 0.25, "horizon_curve": 0.5, "cloud_shade": "#26345C", "ground": "#16283E"},
+   {"hour": 7, "preset": "floe_dawn", "sky_top": "#1060A8", "sky_horizon": "#E4D4B0", "cloud_light": "#ECDCC8", "cloud_coverage": 0.35, "horizon_curve": 0.12, "cloud_shade": "#6C8CC0", "fog_color": "#B4CCE4", "ambient_color": "#5C94C8", "light_color": "#FFD8A4", "ground": "#8799AB"},
+   {"hour": 9.5, "preset": "floe_day", "sky_top": "#1656B0", "sky_horizon": "#CFE0EE", "cloud_light": "#F8F2E8", "cloud_coverage": 0.35, "horizon_curve": 0.15, "cloud_shade": "#8CA4C8", "ground": "#8FA6CC"},
+   {"hour": 13, "preset": "floe_day", "sky_top": "#0C54B8", "sky_horizon": "#A4CCF0", "cloud_light": "#F4F6F8", "cloud_coverage": 0.35, "horizon_curve": 0.15, "cloud_shade": "#90A8CC", "ground": "#8FA6CC"},
+   {"hour": 15.8, "preset": "floe_day", "sky_top": "#1058A8", "sky_horizon": "#D8D0B0", "cloud_light": "#F4DCBC", "cloud_coverage": 0.35, "horizon_curve": 0.11, "light_color": "#FFD09A", "cloud_shade": "#6C8CBC", "ground": "#8FA6CC"},
+   {"hour": 17.6, "preset": "floe_dusk", "sky_top": "#00508C", "sky_horizon": "#B8A070", "cloud_light": "#E0A878", "cloud_coverage": 0.34, "horizon_curve": 0.08, "cloud_shade": "#3C5C94", "ground": "#6A8CC8", "energy": 1.6, "light_color": "#FFB868"},
+   {"hour": 19, "preset": "floe_dusk", "sky_top": "#0C2258", "sky_horizon": "#5E6A90", "cloud_light": "#6C84A8", "cloud_coverage": 0.3, "horizon_curve": 0.3, "light_color": "#E48C74", "energy": 0.7, "cloud_shade": "#284C88", "ground": "#3B5484"},
+   {"hour": 21, "preset": "floe_night", "sky_top": "#0E1C3C", "sky_horizon": "#2A4C78", "cloud_light": "#44587F", "cloud_coverage": 0.22, "horizon_curve": 0.5, "cloud_shade": "#1C2A4A", "ground": "#16283E"}
   ]
  },
  "presets": {
