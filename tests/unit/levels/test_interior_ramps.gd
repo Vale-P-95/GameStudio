@@ -37,7 +37,8 @@ func test_turning_stairs_are_gentle_and_leave_the_camera_room_above() -> void:
 	for id: String in TURNING:
 		var room: Dictionary = rooms[id]
 		assert_bool(room.has("ramps")).override_failure_message(id).is_false()
-		var way: Dictionary = room["exits"].filter(func(exit: Dictionary) -> bool: return exit["to"] == TURNING[id])[0]
+		var leads_up := func(exit: Dictionary) -> bool: return exit["to"] == TURNING[id]
+		var way: Dictionary = room["exits"].filter(leads_up)[0]
 		# Whoever comes down is at the foot of the flight, on the floor.
 		assert_float(float(way["arrive"][1])).override_failure_message(id).is_equal(0.0)
 		var top := InteriorVisits.camera_top_of(room)
