@@ -131,6 +131,11 @@ jobs:
           set -euo pipefail
           git lfs pull -X "$LFS_EXCLUDE"
 
+      # Prima che le texture vengano ridotte per i test: dopo, le misure diverse non si vedono più.
+      - name: Strati di terreno della stessa misura
+        shell: bash
+        run: tools/ci/check_ground_sizes.py
+
       # Cache dell'import: si salva solo su main (passo dopo l'import), le PR la leggono soltanto,
       # così non riempiono il limite di 10 GB. Godot estrae le texture dei .glb accanto al
       # modello (*_T_*.png o .webp, non in git): vanno in cache con .godot, altrimenti un .glb non
