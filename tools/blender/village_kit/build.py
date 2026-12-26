@@ -91,13 +91,18 @@ for _f in sorted(__import__("glob").glob(f"{HERE}/late_*.py")):
     try: exec(compile(open(_f).read(), os.path.basename(_f), "exec"), globals())
     except Exception as e: print("LATE", _f, "non caricato:", repr(e))
 ALL.update(LATE); SEED_AT.update({v: __import__("zlib").crc32(v.encode()) % 9973 for v in LATE})
+FINE_KIT = {}   # oggetti di scena rifatti da vicino (props_fine/): stesso nome, posto e seme del pezzo che sostituiscono; la collisione resta quella di prima
+for _f in ["lib.py"]+sorted(os.path.basename(q) for q in __import__("glob").glob(f"{HERE}/../props_fine/kit_*.py")):
+    try: exec(compile(open(f"{HERE}/../props_fine/{_f}").read(), _f, "exec"), globals())
+    except Exception as e: print("FINE_KIT", _f, "non caricato:", repr(e))
+ALL.update(FINE_KIT)
 exec(compile(open(f"{HERE}/bark_limbs.py").read(), "bark_limbs.py", "exec"), globals())   # corteccia vera sugli alberi unici: dopo tutti i pezzi, prima di costruirli
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
     os.makedirs(f"{OUT}/{land(v)}/{v}", exist_ok=True)
     for lod in (0, 1, 2):
-        C = LodCfg(lod); DOORS.clear(); HANG.clear(); OPEN.clear(); SCARS.clear(); HOLES.clear(); COATS_.clear(); SKIP.clear(); MOVERS.clear(); SAME_TUFTS[0] = v.startswith('forest_'); LOG_END[0] = (1.22, 1.08, .92) if v.startswith('forest_') else None; bark_start(v); mb, boxes = fn(random.Random(900+i*31)); (TALES[v](mb, random.Random(61+i)) if v in TALES else None); hang_up(mb, random.Random(7+i)); finish(mb); nb = line_backs(mb, v); print("FODERA", v, lod, nb) if nb else None; boxes = boxes+(clutter(mb, v, i, boxes[0], sides=(0, 2) if v.startswith('row_') else {'stables': (2, 3), 'joinery': (2,)}.get(v, (0, 1, 2, 3))) if v in LIVED else []); (None if v in CHANCERY or v in ARCHIVE or v in CANAL204 or v in AQUEDUCT207 or v in GARDENS206 or v in STREET201 or v in BARE or v in BARE else skirt(mb, random.Random(77+i), [q[:2] for q in boxes if len(q) == 2])); tidy(mb); (print('LEAN', v, lod, lean(mb), 'facce mai visibili su', len(mb.f)) if v in LATE and lod < 2 else None); made_ = bark_add(mb, v, lod); o = mb.obj(v+("" if not lod else f"_LOD{lod}"), sc.collection); bark_normals(o, made_); bpy.context.view_layer.update(); assert 'cobbles' in v or any(p.material_index == 1 for p in o.data.polygons), v
+        C = LodCfg(lod); DOORS.clear(); HANG.clear(); OPEN.clear(); SCARS.clear(); HOLES.clear(); COATS_.clear(); SKIP.clear(); MOVERS.clear(); SAME_TUFTS[0] = v.startswith('forest_'); LOG_END[0] = (1.22, 1.08, .92) if v.startswith('forest_') else None; bark_start(v); mb, boxes = fn(random.Random(900+i*31)); (TALES[v](mb, random.Random(61+i)) if v in TALES else None); hang_up(mb, random.Random(7+i)); finish(mb); nb = line_backs(mb, v); print("FODERA", v, lod, nb) if nb else None; boxes = boxes+(clutter(mb, v, i, boxes[0], sides=(0, 2) if v.startswith('row_') else {'stables': (2, 3), 'joinery': (2,)}.get(v, (0, 1, 2, 3))) if v in LIVED else []); (None if v in FINE_KIT or v in CHANCERY or v in ARCHIVE or v in CANAL204 or v in AQUEDUCT207 or v in GARDENS206 or v in STREET201 or v in BARE or v in BARE else skirt(mb, random.Random(77+i), [q[:2] for q in boxes if len(q) == 2])); tidy(mb); (print('LEAN', v, lod, lean(mb), 'facce mai visibili su', len(mb.f)) if v in LATE and lod < 2 else None); made_ = bark_add(mb, v, lod); o = mb.obj(v+("" if not lod else f"_LOD{lod}"), sc.collection); bark_normals(o, made_); bpy.context.view_layer.update(); assert 'cobbles' in v or v in FINE_KIT or any(p.material_index == 1 for p in o.data.polygons), v
         export(o, f"{OUT}/{land(v)}/{v}/{v}{'' if not lod else f'_LOD{lod}'}.glb"); d = o.dimensions; e = stats.setdefault(v, {"tri": []}); e["tri"].append(tri(o.data)); e.setdefault("check", []).append(check(o.data))
         if lod == 0: e["misure"] = [round(d.x, 1), round(d.y, 1), round(max(c[2] for c in o.bound_box), 1)]
         o.hide_set(True)
