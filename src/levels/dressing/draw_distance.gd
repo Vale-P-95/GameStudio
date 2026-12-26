@@ -15,6 +15,9 @@ const FARTHER := 1.15
 ## A thing starts to dissolve at this share of its vanishing distance.
 const FADE_FROM := 0.82
 const DONE := &"draw_distance_done"
+## Mark of the wide cells that draw many plants from afar (ObjectPlacer): they take over only from
+## their own small cells. A plant that ends at the same distance disappears, and must do it softly.
+const WIDE_CELL := &"wide_cell"
 ## A mesh wider than this (radius, m) is a river, a cliff or a paved strip: it cannot shrink into
 ## its origin, and it must live until its nearest edge is as far as the data asks.
 const LARGE := 12.0
@@ -24,6 +27,13 @@ const OFF_FOOT := 2.0
 const SAME_PLACE := 0.25
 ## A node with more children than this is a container of the land, not one modelled piece.
 const PIECE_PARTS := 16
+
+## Group of the far blocks (LandDressing), and their mark: distance (m) where the trees they draw
+## have changed level, on the reference screen, and radius (m) of the block.
+const CHANGED := &"changed_far_block"
+
+## Last value of `plant_reach` (gradual.gdshaderinc).
+static var _reach := 0.0
 
 ## Dithered copies of the plain materials, by material and distance.
 var _faded: Dictionary[String, BaseMaterial3D] = {}
@@ -41,6 +51,42 @@ func _ready() -> void:
 	_whole_land = false
 	_starts.clear()
 	get_tree().node_added.connect(_on_node_added)
+
+
+func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or camera.projection != Camera3D.PROJECTION_PERSPECTIVE:
+		return
+	var reach := reach_of(
+		camera.get_camera_projection().x.x,
+		width_of(get_viewport()),
+		get_viewport().mesh_lod_threshold
+	)
+	if not is_equal_approx(reach, _reach):
+		_reach = reach
+		RenderingServer.global_shader_parameter_set(&"plant_reach", reach)
+		for block: GeometryInstance3D in get_tree().get_nodes_in_group(CHANGED):
+			block.visibility_range_begin = begin_of(block)
+
+
+## Where a far block takes over: its nearest tree must have ended its change, and that comes
+## farther on a larger screen.
+static func begin_of(block: GeometryInstance3D) -> float:
+	var changed: Vector2 = block.get_meta(CHANGED)
+	return changed.x * maxf(_reach, 1.0) + changed.y
+
+
+## Width (pixels) of the picture a viewport draws, the one the engine picks the levels with. Its
+## texture answers with the stretch of the window counted twice: 5688 on a 2560 wide screen.
+static func width_of(viewport: Viewport) -> float:
+	return viewport.get_visible_rect().size.x * viewport.get_stretch_transform().get_scale().x
+
+
+## How much farther than on the reference screen the engine swaps the levels of a mesh, for a
+## lens (first number of the projection) and a picture `width` pixels wide.
+static func reach_of(lens: float, width: float, threshold: float) -> float:
+	var pixel_at_one_metre := 2.0 / (lens * width)
+	return LodMesh.PIXEL_AT_ONE_METRE / (pixel_at_one_metre * maxf(threshold, 0.01))
 
 
 func _on_node_added(node: Node) -> void:
@@ -127,6 +173,8 @@ static func _centre(node: GeometryInstance3D) -> Vector3:
 
 
 func _starts_at(node: Node, end: float) -> bool:
+	if node.has_meta(WIDE_CELL):
+		return false
 	return is_equal_approx((node as GeometryInstance3D).visibility_range_begin, end)
 
 
@@ -138,7 +186,9 @@ func _starts_of(holder: Node) -> Dictionary:
 	var starts := {}
 	for child in holder.get_children():
 		var other := child as GeometryInstance3D
-		if other != null and other.visibility_range_begin > 0.0:
+		if other == null or other.has_meta(WIDE_CELL):
+			continue
+		if other.visibility_range_begin > 0.0:
 			starts[_start_key(_centre(other) / SAME_PLACE, other.visibility_range_begin)] = true
 	if _whole_land:
 		_starts[holder] = starts

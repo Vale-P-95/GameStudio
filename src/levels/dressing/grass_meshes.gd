@@ -99,8 +99,10 @@ const STRAW := {
 	"straw_heap": [0, 0, 0, 0.0, 14, 6, 96],
 }
 const STUBBLE_SIDE := 1.2
-## Levels of a scattered patch: [from (m), one blade kept in, growth of its width].
-const THINNER := [[18.0, 2, 1.4], [42.0, 5, 2.1]]
+## Levels of a scattered patch: [from (m), one blade kept in, growth of its width]. Each share is a
+## multiple of the one before, so the blades that stay are the same; gradual_width in
+## gradual.gdshaderinc draws the widths and must follow these numbers.
+const THINNER := [[18.0, 2, 1.4], [42.0, 6, 2.3]]
 ## Triangles under which a patch is left whole.
 const SMALL_PATCH := 90
 const GOLDEN := 2.39996
@@ -150,7 +152,7 @@ static func stand(kind: String) -> Vector2:
 ## Mesh of a kind with its simpler version inside, when there is one (see SIMPLER).
 static func patch_with_levels(kind: String) -> ArrayMesh:
 	if not SIMPLER.has(kind):
-		return patch(kind)
+		return LodMesh.packed(patch(kind))
 	return joined([patch(kind), patch(SIMPLER[kind][0])], [SIMPLER[kind][1]])
 
 
@@ -162,12 +164,8 @@ static func patch_for_scatter(kind: String, finest: int = 0) -> ArrayMesh:
 	tool.index()
 	var whole := tool.commit()
 	if whole.surface_get_array_index_len(0) / 3 < SMALL_PATCH:
-		return whole
-	var levels: Array[ArrayMesh] = [whole]
-	for step: Array in THINNER:
-		levels.append(ThinMesh.of_patch(whole, step[1], step[2]))
-	var ends := THINNER.map(func(step: Array) -> float: return step[0])
-	return joined(levels.slice(finest), ends.slice(finest))
+		return LodMesh.packed(whole)
+	return LodMesh.thin_out(whole, THINNER, finest)
 
 
 ## One mesh out of several patches, the finest first; `ends`: where each gives way (m).
@@ -179,7 +177,7 @@ static func joined(patches: Array[ArrayMesh], ends: Array) -> ArrayMesh:
 		tool.index()
 		levels.append(tool.commit())
 	var whole := ArrayMesh.new()
-	LodMesh.join(whole, levels, ends)
+	LodMesh.join(whole, levels, ends, "", true)
 	return whole
 
 

@@ -83,7 +83,8 @@ func test_a_tree_is_one_node_at_the_scale_of_its_kind() -> void:
 	var tree: MeshInstance3D = auto_free(TreeLibrary.build(spec, Transform3D.IDENTITY))
 	assert_float(tree.scale.x).is_equal_approx(2.0, 0.001)
 	assert_float(tree.visibility_range_end).is_equal(900.0)
-	assert_float(tree.mesh.get_aabb().size.y).is_between(6.0, 10.0)
+	# The few leaves left from afar are larger: they stick out by some centimetres.
+	assert_float(tree.mesh.get_aabb().size.y).is_between(6.0, 10.3)
 
 
 func test_the_road_map_measures_the_distance_from_the_road() -> void:

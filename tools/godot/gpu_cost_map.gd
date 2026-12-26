@@ -4,7 +4,9 @@
 ## scene, reads both and writes the table.
 ##
 ## Usage: godot --gpu-profile --path . --resolution 2560x1440 \
-##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds]
+##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds] [kinds]
+## With `kinds` the parts are that many kinds of thing, the heaviest in each view (feather_grass_a,
+## heath_shrubs...): to find which one costs more than in another version.
 ## The views are those of `tools/godot/<land>_shots.gd`.
 extends Node
 
@@ -12,6 +14,19 @@ const WARM_UP := 30
 const MEASURED := 60
 ## A part with fewer things to draw than this is not worth a line of its own.
 const FEWEST_DRAWN := 3
+## Pictures to wait after a shader has changed: until its own version is ready the engine draws
+## with a slower one.
+const COMPILED := 300
+const GRADUAL := "res://assets/art/shaders/gradual.gdshaderinc"
+## Work of gradual.gdshaderinc taken away one piece at a time: [name, words, words instead].
+const LIGHTER := [
+	["senza allargare gli steli", "if (lines > 0.0) {", "if (false) {"],
+	[
+		"senza passaggio graduale",
+		"if (inward == vec4(0.0) && span == vec2(0.0)) {",
+		"if (true) {",
+	],
+]
 
 var _world: Node3D
 var _parts: Dictionary[String, Array] = {}
@@ -41,9 +56,10 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
-	if RenderingServer.get_video_adapter_name().contains("llvmpipe"):
+	if _is_software():
 		var ground: Shader = _world.get("terrain").material.shader_override
 		ground.code = ground.code.replace("_mipmap_anisotropic", "_mipmap")
+	var kinds := int(args[3]) if args.size() > 3 else 0
 	_find_parts()
 	for view_name in views:
 		var view: Array = shots[view_name]
@@ -55,12 +71,17 @@ func _ready() -> void:
 			await get_tree().process_frame
 		for ring: GrassRing in _world.get("ground").grass:
 			ring.finish()
+		if kinds > 0:
+			_find_kinds(camera, kinds)
 		for round_index in rounds:
 			await _measure(view_name, "tutto")
 			for part in _parts:
 				await _without(view_name, part)
 			await _measure(view_name, "tutto")
 			await _settings(view_name)
+		if kinds > 0 and FileAccess.file_exists(GRADUAL):
+			for lighter: Array in LIGHTER:
+				await _lighten(view_name, lighter, rounds)
 	print("COSTMAP|END")
 	get_tree().quit()
 
@@ -85,6 +106,52 @@ func _find_parts() -> void:
 			# field_1, field_2... count as one part.
 			var part := "nodo %s" % String(child.name).rstrip("0123456789_@")
 			_parts.get_or_add(part, []).append(child)
+
+
+## The heaviest kinds of thing in sight of `eye`, by the name of their nodes without the number of
+## the cell and of the level.
+func _find_kinds(eye: Camera3D, most: int) -> void:
+	_parts.clear()
+	var number := RegEx.create_from_string("(_-?\\d+)*(_LOD\\d|_far)*(_-?\\d+)*$")
+	var found: Dictionary[String, Array] = {}
+	var weight: Dictionary[String, int] = {}
+	for node: GeometryInstance3D in _world.find_children("*", "GeometryInstance3D", true, false):
+		var named: Node = node
+		while String(named.name).contains("@") or named.name == &"Shadow":
+			named = named.get_parent()
+		var kind := number.sub(String(named.name), "")
+		found.get_or_add(kind, []).append(node)
+		if _in_sight(node, eye):
+			weight[kind] = weight.get(kind, 0) + _triangles(node)
+	var kinds := weight.keys()
+	kinds.sort_custom(func(a: String, b: String) -> bool: return weight[a] > weight[b])
+	for kind: String in kinds.slice(0, most):
+		_parts[kind] = found[kind]
+
+
+func _in_sight(node: GeometryInstance3D, eye: Camera3D) -> bool:
+	var box := node.global_transform * node.get_aabb()
+	var away := box.get_center().distance_to(eye.global_position)
+	var ends := node.visibility_range_end
+	if not node.is_visible_in_tree() or away < node.visibility_range_begin:
+		return false
+	if ends > 0.0 and away > ends:
+		return false
+	for plane in eye.get_frustum():
+		if range(8).all(func(i: int) -> bool: return plane.is_point_over(box.get_endpoint(i))):
+			return false
+	return true
+
+
+## Triangles of the finest level, times the copies.
+func _triangles(node: GeometryInstance3D) -> int:
+	var many := (node as MultiMeshInstance3D).multimesh if node is MultiMeshInstance3D else null
+	var mesh := many.mesh if many != null else node.get(&"mesh") as Mesh
+	var count := 0
+	if mesh is ArrayMesh:
+		for i in mesh.get_surface_count():
+			count += (mesh as ArrayMesh).surface_get_array_index_len(i) / 3
+	return count * (many.instance_count if many != null else 1)
 
 
 func _without(view_name: String, part: String) -> void:
@@ -135,6 +202,40 @@ func _settings(view_name: String) -> void:
 		SkyShade.apply(node, null)
 
 
+## The picture with less work in the change of levels of the plants.
+func _lighten(view_name: String, lighter: Array, rounds: int) -> void:
+	var shared := (load(GRADUAL) as ShaderInclude).code
+	var line := '#include "%s"' % GRADUAL
+	var before: Dictionary[Shader, String] = {}
+	for shader in _shaders_with(line):
+		before[shader] = shader.code
+	for shader in before:
+		var light := shared.replace(lighter[1], lighter[2])
+		shader.code = before[shader].replace(line, light)
+	for i in COMPILED if not _is_software() else 2:
+		await get_tree().process_frame
+	for i in rounds:
+		await _measure(view_name, lighter[0])
+	for shader in before:
+		shader.code = before[shader]
+	for i in COMPILED if not _is_software() else 2:
+		await get_tree().process_frame
+
+
+func _shaders_with(line: String) -> Array[Shader]:
+	var found: Array[Shader] = []
+	for file in DirAccess.get_files_at("res://assets/art/shaders"):
+		if file.ends_with(".gdshader"):
+			var shader := load("res://assets/art/shaders/" + file) as Shader
+			if shader != null and shader.code.contains(line):
+				found.append(shader)
+	return found
+
+
+func _is_software() -> bool:
+	return RenderingServer.get_video_adapter_name().contains("llvmpipe")
+
+
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:
 	var before: Variant = on.get(key)
 	if before == value:
@@ -145,7 +246,7 @@ func _switched(view_name: String, label: String, on: Object, key: String, value:
 
 
 func _measure(view_name: String, variant: String) -> void:
-	var software := RenderingServer.get_video_adapter_name().contains("llvmpipe")
+	var software := _is_software()
 	var warm := 2 if software else WARM_UP
 	var frames := 2 if software else MEASURED
 	for i in warm:

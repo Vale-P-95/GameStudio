@@ -63,6 +63,17 @@ func test_a_thing_taken_out_of_the_land_before_its_turn_is_still_softened() -> v
 	assert_float(lamp.visibility_range_end).is_greater(100.0)
 
 
+func test_a_plant_that_ends_where_a_wide_cell_starts_still_goes_softly() -> void:
+	var wide := _box(400.0)
+	wide.visibility_range_begin = 60.0
+	wide.set_meta(DrawDistance.WIDE_CELL, true)
+	_land.add_child(wide)
+	var fern := _box(60.0)
+	_land.add_child(fern)
+	_softener.soften(fern)
+	assert_float(fern.visibility_range_end).is_greater(60.0)
+
+
 func test_softening_twice_changes_nothing() -> void:
 	var rock := _box(100.0)
 	_land.add_child(rock)
@@ -171,6 +182,18 @@ func _box(end: float) -> MeshInstance3D:
 	node.mesh = BoxMesh.new()
 	node.visibility_range_end = end
 	return node
+
+
+func test_the_width_of_the_picture_is_not_stretched_twice() -> void:
+	# The game window: a base of 1152 x 648 stretched to the screen.
+	var screen: SubViewport = auto_free(SubViewport.new())
+	screen.size = Vector2i(2560, 1440)
+	screen.size_2d_override = Vector2i(1152, 648)
+	screen.size_2d_override_stretch = true
+	add_child(screen)
+	assert_float(DrawDistance.width_of(screen)).is_equal_approx(2560.0, 1.0)
+	screen.size_2d_override = Vector2i.ZERO
+	assert_float(DrawDistance.width_of(screen)).is_equal_approx(2560.0, 1.0)
 
 
 func test_a_large_piece_lives_until_its_edge_is_far() -> void:

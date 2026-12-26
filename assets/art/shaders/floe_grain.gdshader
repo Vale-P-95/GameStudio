@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/gradual.gdshaderinc"
 #include "res://assets/art/shaders/floe_triplanar.gdshaderinc"
 #ifdef KIT_SWAY
 #include "res://assets/art/shaders/wind.gdshaderinc"
@@ -27,6 +28,8 @@ varying vec3 at;
 varying vec3 facing;
 
 void vertex() {
+	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
+			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 #ifdef KIT_SWAY
 	kit_sway(VERTEX, NORMAL, MODEL_MATRIX, TIME);
 #endif

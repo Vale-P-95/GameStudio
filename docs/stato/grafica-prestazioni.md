@@ -8,6 +8,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 99 materiali.
 - Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
 - In corso: aria con volume (732), rilievo vero, texture caricate quando servono.
+- Cespugli, erba alta e alberi passano da un modello all'altro in modo graduale, in tutte le terre ([scheda](../TECNICHE.md#passaggio-graduale-tra-i-modelli-delle-piante), E-180, E-182). Costo in millisecondi sul PC da misurare.
 - Case, rocce, oggetti e persone cambiano modello in dissolvenza, e nessun gruppo cambia più a pochi passi da Wren ([scheda](../TECNICHE.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano), PR 794). Misurato sul PC: nessun costo apprezzabile.
 - Tutte le vernici di una terra si preparano durante il caricamento ([scheda](../TECNICHE.md#vernici-di-una-terra-preparate-in-caricamento)); nei momenti della trama la luce scivola in 5 secondi ([scheda](../TECNICHE.md#luce-che-scivola-nei-momenti-della-trama)); le case tengono il modello ricco fino a 29-34 m (7-14% di triangoli in più a Narrows); gli oggetti semplici fanno di nuovo ombra. Millisecondi da misurare sul PC.
 - Geometria da vicino: sassi e foglie veri nelle Pianure, scaglie del Tarantasio. Prototipi pronti, fermi in attesa della misura in QHD ([stato](../../prototypes/geometria-fitta/STATO.md)).
@@ -27,6 +28,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Molte tecniche non sono mai state misurate in millisecondi sul PC.
 - PR 523 (mipmap) e 251 (skill) aperte da giorni.
 - Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
+- I muri a secco cambiano ancora modello di colpo, in modo lieve; `forest_sword_fern_giant` ha un modello vicino da esportare di nuovo.
 - Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
 
 ## Prossimo passo

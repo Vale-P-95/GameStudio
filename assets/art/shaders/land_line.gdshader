@@ -7,6 +7,7 @@ shader_type spatial;
 render_mode cull_front;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/gradual.gdshaderinc"
 #ifdef KIT_SWAY
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/kit_sway.gdshaderinc"
@@ -25,6 +26,8 @@ uniform float setback = 0.015;
 uniform float shade_lift = 0.06;
 
 void vertex() {
+	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
+			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 #ifdef KIT_SWAY
 	kit_sway(VERTEX, NORMAL, MODEL_MATRIX, TIME);
 #endif
@@ -35,6 +38,10 @@ void vertex() {
 	w *= 1.0 - smoothstep(fade_out.x, fade_out.y, dist);
 	w *= 1.0 + 0.35 * sin(dot(VERTEX, vec3(7.1, 11.3, 5.7)));
 	w *= shown;
+	// The next level of a plant has no line: this one is gone before the leaves change over.
+	if (CUSTOM3.y > 0.0) {
+		w *= 1.0 - smoothstep(0.55, 0.95, dist / CUSTOM3.y);
+	}
 	// The width is in metres of the world: a piece placed at twice its size keeps the same line.
 	VERTEX += NORMAL * w / max(length(MODEL_MATRIX[1].xyz), 0.001);
 	vec3 view = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
