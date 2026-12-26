@@ -23,6 +23,15 @@ const ROCK_MATERIAL := "M_CD_Rock"
 const SURFACE_PREFIX := "M_surface_"
 ## Faces of running water in a piece (the cascade of the spring): the river water of the game.
 const WATER_MATERIAL := "M_cedar_water"
+## Dark green water that lets the pebbles show, as in the pool of plate 103.
+const WATER_LOOK := {
+	"deep_color": Color("#0F4A52"),
+	"shallow_color": Color("#2B7E7C"),
+	"sky_shine": 0.12,
+	"alpha_shallow": 0.4,
+	"alpha_deep": 0.75,
+	"depth_fade": 0.6,
+}
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
@@ -209,8 +218,10 @@ static func _run_water(target: Mesh) -> void:
 		var flat := target.surface_get_material(i)
 		if flat != null and flat.resource_name == WATER_MATERIAL:
 			var water := StorybookAtmosphere.make_water_material("river")
-			water.set_shader_parameter("reflection_strength", 0.0)
+			StorybookAtmosphere.drop_mirror(water)
 			water.set_shader_parameter("foam_strength", 0.0)
+			for key: String in WATER_LOOK:
+				water.set_shader_parameter(key, WATER_LOOK[key])
 			water.resource_name = WATER_MATERIAL
 			target.surface_set_material(i, water)
 

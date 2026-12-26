@@ -24,7 +24,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
-| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 29 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
+| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 30 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -36,6 +36,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
+| Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
+| Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
+| Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
 | Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
@@ -56,6 +59,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
+| Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; PC da misurare | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
 | Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
 | Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
 | Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; costo non misurato | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
@@ -89,7 +93,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
-| Stanze con luce nei vertici e tabelle | inventata | in uso | 93 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
+| Stanze con luce nei vertici e tabelle | inventata | in uso | 97 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 
 ### Strumenti di misura e controllo
 
@@ -115,6 +119,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
 | Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
 | Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
+| Gradoni e sponde prefabbricati nel torrente | inventata | scartata | sembravano oggetti posati e costavano un cedro gigante | [scheda](#torrente-a-pozze-e-salti) |
+| Settimo strato di ghiaia nel terreno | adattata | scartata | il terreno accetta al massimo sei strati da 2048: usciva a scacchi | [scheda](#torrente-a-pozze-e-salti) |
 | Luce morbida cotta nei modelli | trovata | scartata | su paesano e casa la differenza quasi non si vede | [scheda](#luce-morbida-cotta-nei-modelli) |
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
@@ -199,8 +205,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** ogni vertice porta scritto dove sta il centro del suo stelo e a quale distanza lo stelo nasce e muore. Tra 0,84 e 1,09 volte la distanza del cambio, gli steli del modello pieno si assottigliano fino a zero mentre crescono quelli del modello leggero, uno alla volta. Il motore cambia modello solo alla fine, quando ciò che toglie è già invisibile. I modelli lontani hanno foglie e steli più larghi, per coprire quanto quello pieno, e nessuno stelo scende sotto un punto dello schermo.
 - **Come si usa:** agisce da sola su cespugli, alberi ed erba sparsa. Un pezzo del kit è trattato da pianta se una parola del suo nome sta in `GradualLevels.PLANTS`. Uno shader nuovo per piante deve chiamare `gradual(...)` all'inizio di `vertex()`, altrimenti il pezzo torna al cambio di colpo. Se il modello lontano è troppo diverso, `"rebuild": [1, 2]` nel catalogo lo rifà diradando quello precedente.
 - **Controlli:** `tools/godot/walk_check.tscn` cammina, corre e gira la telecamera in una terra e salva i fotogrammi; `python3 tools/godot/walk_jumps.py` cerca ogni zona dell'immagine dove si è spostata nel fotogramma prima e dopo, e segnala solo ciò che cambia davvero di colpo (senza inseguire le zone, in corsa segnalava ogni oggetto vicino); `tools/godot/gradual_stage.tscn` misura copertura e tono di ogni pianta mentre la telecamera si avvicina.
-- **Misurato:** cloud, camminata nelle Pianure di 90 fotogrammi: al fotogramma del salto segnalato le zone cambiate di colpo passano da 8 a 0; quelle che restano nella camminata sono pali in primo piano e muri a secco. Banco, copertura che cambia fra un passo e il successivo: alberello potato di Scrivenhold da 43 a 6%, salice del Floe da 34 a 16%, fiori di brina da 55 a 19%, lavanda di Narrows da 43 a 13%, felce gigante da 19 a 8%, salicornia da 17 a 10%. Triangoli nella stessa vista: da 3,86 a 4,37 milioni (+13%), perché attorno al cambio si disegnano due modelli e sono spente le semplificazioni automatiche che toglievano foglie.
-- **Limiti:** durante il passaggio si disegnano due modelli insieme. Millisecondi sul PC non misurati. Il modello vicino di `forest_sword_fern_giant` ha pochissime foglie rispetto a quello medio e va esportato di nuovo. Restano sopra il 15% di cambio bambù b, iris del kit, `feather_grass_a`, ranuncolo d'acqua, ninfea e giglio crema. I modelli rifatti allungano di qualche secondo il caricamento: le larghezze si potrebbero salvare su file.
+- **Misurato:** cloud, camminata nelle Pianure di 90 fotogrammi: al fotogramma del salto segnalato le zone cambiate di colpo passano da 8 a 0; quelle che restano nella camminata sono pali in primo piano e muri a secco. Banco, copertura che cambia fra un passo e il successivo: alberello potato di Scrivenhold da 43 a 6%, salice del Floe da 34 a 16%, fiori di brina da 55 a 19%, lavanda di Narrows da 43 a 13%, felce gigante da 19 a 8%, salicornia da 17 a 10%. Erba piumata a da 24,7 a 7,4%, papaveri a 10,8%. PC, 1660 Super in QHD: Stillmere (media di 5 viste) da 16,39 a 16,62 ms e 6 MB in più; Pianure all'arrivo +0,9/+1,0 ms prima degli alleggerimenti qui sotto, nuova misura da fare.
+- **Per non pagarlo in fluidità** (Pianure, vista di arrivo in QHD, conteggi nel cloud): i triangoli in più scendono da 332 mila a 200 mila su 3,3 milioni, quelli delle ombre da 46 mila a 3 mila. (1) Dai 60 m le piante sono disegnate da una cella larga, che ora nasconde le piccole nello stesso fotogramma (`visibility_parent`): prima fra 60 e 100 m erano disegnate due volte. (2) Celle da 8 m invece di 16 per le erbe: meno piante restano con due livelli accesi. (3) Un albero isolato porta il livello successivo solo poco prima di cambiare (`TreeLibrary.Use.ALONE`); le ombre di alberi e cespugli ne hanno sempre uno solo (`Use.SHADOW`). (4) I frutti dell'ultimo livello sono piramidi di quattro facce, illuminate un po' dall'alto per non sembrare più scure. (5) Le foglie già nascoste non ricevono più vento né luce: prima il vento le riapriva in schegge di pochi centimetri al piede della pianta.
+- **Boschi lontani:** il blocco unico che da lontano sostituisce più celle usava foglie strette fino a 1,5 volte rispetto alle celle, e su uno schermo grande arrivava prima che gli alberi avessero finito di cambiare: tutto il gruppo si diradava in un fotogramma. Ora la larghezza si calcola sul modello più fine (`whole` in `LodMesh.join`) e la distanza segue lo schermo (`DrawDistance.begin_of`).
+- **Limiti:** durante il passaggio si disegnano due modelli insieme. Il modello vicino di `forest_sword_fern_giant` ha pochissime foglie rispetto a quello medio e va esportato di nuovo. Restano sopra il 15% di cambio, e per scendere vanno esportati di nuovo: erba rossa, giglio ragno, amenti di betulla, driade, gigli, felce arborea, bambù b, frutti del frutteto, ranuncolo d'acqua e ninfea. I modelli rifatti allungano di qualche secondo il caricamento: le larghezze si potrebbero salvare su file.
 - **Dove sta:** `src/levels/dressing/gradual_levels.gd`, `lod_mesh.gd`, `thin_mesh.gd`, `assets/art/shaders/gradual.gdshaderinc`; test `tests/unit/levels/test_gradual_levels.gd`.
 
 ### Effetti preparati in caricamento
@@ -211,6 +219,36 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** non ho trovato misure annotate.
 - **Limiti:** copre solo gli effetti dell'elenco.
 - **Dove sta:** `src/vfx/pipeline_warmup.gd`; test `tests/unit/vfx/test_pipeline_warmup.gd`.
+
+### Acqua senza copia dello schermo
+- **Origine:** adattata
+- **Stato:** in uso (PR 727).
+- **Problema:** basta che lo shader dell'acqua dichiari la lettura dello schermo perché il motore copi l'intero fotogramma prima di disegnare ciò che è trasparente, anche con lo specchio a zero.
+- **Come funziona:** il corpo dello shader sta in un file comune; la versione senza specchio non dichiara la lettura dello schermo.
+- **Come si usa:** `StorybookAtmosphere.drop_mirror(materiale)`. `Brook` lo fa da solo quando `mirror` è 0,3 o meno.
+- **Misurato:** cloud: stesso aspetto. PC: non ancora misurato da solo.
+- **Limiti:** se nella vista c'è un'altra acqua con lo specchio, la copia si fa lo stesso. La lettura della profondità resta.
+- **Dove sta:** `storybook_water.gdshaderinc`, `storybook_water_plain.gdshader`; E-160.
+
+### Torrente a pozze e salti
+- **Origine:** adattata
+- **Stato:** in uso a Cedar Deep (PR 727).
+- **Problema:** il Cedar Run era un nastro piatto; le tavole 100 e 103 mostrano pozze, soglie di pietra e salti.
+- **Come funziona:** uno script scava il letto a gradini, posa massi e soglie dalla stessa lista che disegna la corrente, e mette una cascata vera dove il terreno scende. La schiuma sfuma dove tocca acqua e roccia (`soft_foot`); i massi non leggono le texture che non si vedono (`skip_unseen`).
+- **Come si usa:** `design/levels/cedar-deep/gen_stream.py` e `gen_water.py`, poi `tools/blender/bake_flow_map.py cedar_run`.
+- **Misurato:** PC, QHD, 25/12: cascata da 20,3 a 19,7 ms rispetto a prima.
+- **Limiti:** gradoni e sponde prefabbricati sono stati provati e tolti; anche un settimo strato di ghiaia nel terreno, perché il limite è sei strati da 2048.
+- **Dove sta:** `design/levels/cedar-deep/`, `src/levels/dressing/brook.gd` e `waterfall.gd`.
+
+### Radure morbide nella semina
+- **Origine:** inventata
+- **Stato:** in uso a Cedar Deep (PR 727).
+- **Problema:** una radura toglieva ogni cedro gigante entro 10 metri, perché di solito protegge i sentieri dalle radici.
+- **Come funziona:** una riga di `trodden` con un quarto valore toglie erba, felci e tronchi caduti che la toccano, ma lascia in piedi gli alberi al bordo.
+- **Come si usa:** `[x, z, raggio, 1]` nel layout; vale per le terre con `scatter_base`.
+- **Misurato:** nessun costo in gioco, si decide in caricamento.
+- **Limiti:** sui sentieri non si usa: lì le radici darebbero fastidio.
+- **Dove sta:** `src/levels/dressing/scatter_history.gd`; E-161.
 
 ### Erba: meno lavoro per ciò che non si vede
 - **Stato:** in uso.
@@ -229,6 +267,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: immagine uguale (differenza massima 1 su 255), il 63-76% del suolo prende la via breve. PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
 - **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
 - **Dove sta:** `src/levels/terrain_quality.gd`, PR 619.
+
+### Terreno: solo gli strati che si vedono
+- **Stato:** in uso in tutte le terre (PR 727).
+- **Problema:** a Cedar Deep quasi tutto il suolo mescola muschio e terra rossa secondo la pendenza, quindi "un passaggio dove è uniforme" non scatta mai: 7 strati su 8 letti per punto, due texture ciascuno.
+- **Come funziona:** il plugin pesa ogni strato con una potenza molto ripida (40) di quota più altezza. Uno strato, o un angolo, con una quota più bassa di 0,7 rispetto al più forte non può vincere: non si legge.
+- **Come si usa:** automatico, `LAYER_REACH` in `TerrainQuality`.
+- **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC: da misurare.
+- **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
+- **Dove sta:** `src/levels/terrain_quality.gd` (`only_seen_layers`), prova `tests/unit/levels/test_terrain_quality.gd`.
 
 ### Memoria del suolo
 - **Stato:** in uso a Floe con qualità alta (PR 718). Spenta nelle altre terre; nelle Pianure è pronta insieme alla luce del cielo (PR 720 aperta, da misurare).
@@ -304,14 +351,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Cortecce con rilievo inciso nel tronco
 - **Origine:** adattata
-- **Stato:** in uso su tutti gli alberi di `trees/` e sui tre alberi del kit dei villaggi messi più spesso.
+- **Stato:** in uso su tutti gli alberi di `trees/` e su alberi, ceppi, tronchi caduti e rampicanti dei kit dei villaggi (circa 50 pezzi): `bark_limbs.py` raccoglie i tubi di legno dalle funzioni già scritte, scarta la loro superficie e li ricostruisce con corteccia e innesti, senza toccare chiome e collisioni.
 - **Problema:** cortecce piatte a linee ondulate, tronchi lisci come tubi, muschio a macchie verdi.
 - **Come funziona:** uno script costruisce in metri placche, strisce o pelli, e usa scansioni libere solo come grana. La stessa altezza sposta la superficie del tronco; Blender poi mette i triangoli dove ci sono gli spigoli. Il muschio è fatto di cuscini che partono dai solchi. Dove un ramo nasce dal tronco, le due superfici diventano una pelle sola (minimo morbido delle distanze), con la stessa luce: niente taglio netto. Brina e sale si posano sul lato del vento; la stessa forma cambia colore da una terra all'altra.
 - **Come si usa:** [tools/art/bark/README.md](../tools/art/bark/README.md); quale corteccia per quale terra in [design/art/cortecce-per-terra.md](../design/art/cortecce-per-terra.md).
 - **Misurato (cloud, 25/12/2026):** corteccia del primo livello dei tronchi da 5.000-17.200 a 9.700-44.900 triangoli; ceppi, tronchi caduti e radici da 400-1.900 a 6.600-10.100; gli altri livelli non crescono. Calcolati: 22 MB di memoria video per corteccia grande (2048×4096), 5,6 MB per quelle da 1024×2048, 1,4 MB per il muschio comune. Millisecondi sul PC non misurati.
 - **Limiti:** il rilievo vero c'è solo sul tronco e solo entro 28 metri; i rami hanno la sola texture. Gli export non portano tangenti: le calcola Godot all'importazione (`meshes/ensure_tangents`).
 - **Nel kit dei villaggi:** `tools/blender/village_kit/bark_limbs.py` raccoglie fusto, rami e radici mentre il pezzo si costruisce e li rifà con gli stessi tubi, senza toccare i sorteggi: chiome e collisioni restano uguali. `KitLibrary` riconosce la superficie `M_HP_Bark_<nome>`. `twist` fa girare la fibra del legno attorno al fusto. Il fusto scende 45 cm sotto terra, altrimenti su un pendio si vede il fondo aperto.
-- **Colore e luce:** una corteccia giusta da sola può diventare arancio sotto una luce calda. `weathering` nel suo `look` toglie rosso senza rifare la texture (cedri giganti di Cedar Deep).
+- **Colore e luce:** una corteccia giusta da sola può diventare arancio sotto una luce calda. `weathering` nel suo `look` toglie rosso senza rifare la texture (cedri giganti di Cedar Deep, ciliegi e gelsi di Eight Vales).
 - **Dove sta:** `tools/art/bark/`, `tools/blender/trees/bark_relief.py`, `storybook_bark.gdshader`, `docs/ricerche/cortecce/`.
 
 ### Turni d'attacco e caratteri di gruppo
@@ -422,11 +469,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Stanze con luce nei vertici e tabelle
 - **Origine:** inventata
-- **Stato:** in uso nei 93 interni.
+- **Stato:** in uso nei 97 interni.
 - **Problema:** stanze strette, troppi oggetti piccoli sui piani, muri troppo chiari o scuri.
 - **Come funziona:** la luce si calcola in Blender e si salva nei colori dei vertici. Quattro tabelle per stanza regolano ampiezza (`SPACE`, `WIDER`), numero di oggetti sciolti (`FEW`) e tinta di muri e soffitto (`TONE`), senza rifare gli arredi.
 - **Come si usa:** `tools/blender/hollow_plains_interiors.py`. Prima si prova con luce rapida, poi si fa quella finale (`CAMPIONI=96`).
 - **Misurato:** luce finale 3-12 minuti per stanza, cloud, 25/12/2026. Millisecondi e memoria video sul PC non misurati.
+- **Stanze tonde (25/12/2026):** il guscio curvo (tronchi, assi dipinte, tetto a cono di assi, pavimento a raggiera) sta in `_57.py`; gli arredi si posano per angolo e distanza dal muro, e quelli lunghi (letti, attaccapanni) sono curvi in origine.
+- **Lavoro in parallelo:** prima una stanza d'esempio che fissa tavolozza e tratto, poi una famiglia di oggetti per file (`_51.py` ... `_56.py`), ognuna provata da sola in una stanza vuota; il montaggio resta a una mano sola.
 - **Limiti:** ogni spostamento di un arredo fisso chiede di rifare la luce. L'interno allargato può superare il guscio esterno.
 - **Dove sta:** README degli interni, PR 756.
 

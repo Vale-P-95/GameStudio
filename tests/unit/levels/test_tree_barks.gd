@@ -50,11 +50,43 @@ func test_a_land_gives_its_own_bark_to_a_shared_tree() -> void:
 	assert_object(here.surface_get_material(1)).is_same(there.surface_get_material(1))
 
 
-func test_the_village_trees_wear_the_bark_of_their_land() -> void:
+func test_the_wood_of_the_kits_wears_the_bark_of_its_land() -> void:
 	var barks := {
 		"mountain_cliff_pine": "pine_vales",
 		"coast_brim_pine": "pine_coast",
 		"floe_dead_tree": "driftwood",
+		"floe_bell_tree": "driftwood",
+		"floe_birch_gold": "birch_ice",
+		"floe_willow_red": "driftwood",
+		"mountain_blossom_tree": "cherry_vales",
+		"mountain_cherry_a": "cherry_vales",
+		"mountain_cherry_b": "cherry_vales",
+		"mountain_mulberry": "ginkgo_vales",
+		"mountain_mulberry_tree": "ginkgo_vales",
+		"mountain_orchard_tree": "maple_gorge",
+		"mountain_ruin_wall_tree": "thorn_plains",
+		"mountain_wishing_tree": "maple_bent",
+		"hold_arch_garden_tree": "linden_city",
+		"marsh_wish_willow": "willow_marsh",
+		"dead_tree": "oak_dry",
+		"castle_keep": "thorn_plains",
+		"fallen_trunk": "oak_dry",
+		"old_stump": "oak_plains",
+		"root_tangle": "oak_dry",
+		"mountain_stump_sapling": "maple_gorge",
+		"mountain_stump_fern": "cedar_vales",
+		"mountain_log_roots": "pine_vales",
+		"coast_driftlog": "cedar_salt",
+		"coast_driftroot": "cedar_salt",
+		"coast_stump": "pine_coast",
+		"floe_driftwood": "driftwood",
+		"floe_stump_a": "pine_frost",
+		"floe_stump_b": "driftwood",
+		"floe_fungus_log": "pine_frost",
+		"floe_krummholz_a": "pine_frost",
+		"floe_krummholz_b": "pine_frost",
+		"hold_topiary_a": "linden_city",
+		"hold_topiary_b": "linden_city",
 	}
 	for piece: String in barks:
 		var worn := TreeLibrary.bark_material(barks[piece])

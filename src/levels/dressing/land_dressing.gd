@@ -113,7 +113,7 @@ func build(
 	_layout = ScatterHistory.before(layout, base)
 	_blocked = {}
 	_mark_blocked(_layout)
-	_history = ScatterHistory.new(cleared, _blocked, base.get("objects_later", []), CLEAR_CELL)
+	_history = ScatterHistory.new(cleared, _blocked, base, CLEAR_CELL)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
 	_layout = layout
@@ -153,13 +153,14 @@ func _mark_blocked(layout: StillmereLayout) -> void:
 			for s in steps + 1:
 				_block_disc(a.lerp(b, float(s) / steps), PATH_CLEARANCE)
 	for spot: Array in layout.data.get("trodden", []):
-		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]))
+		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]), spot.size() < 4)
 	for entry: Dictionary in layout.pois():
 		var reach := float(_clearings.get(entry["id"], float(entry["r"]) * 0.6))
 		_block_disc(Vector2(float(entry["x"]), float(entry["z"])), reach)
 
 
-func _block_disc(center: Vector2, radius: float) -> void:
+## `hard` = false keeps the plants out but lets a tree stand at the edge: see ScatterHistory.
+func _block_disc(center: Vector2, radius: float, hard := true) -> void:
 	var reach := int(ceil(radius / CLEAR_CELL))
 	var base := Vector2i(floori(center.x / CLEAR_CELL), floori(center.y / CLEAR_CELL))
 	for dx in range(-reach, reach + 1):
@@ -167,7 +168,7 @@ func _block_disc(center: Vector2, radius: float) -> void:
 			var cell := base + Vector2i(dx, dz)
 			var middle := (Vector2(cell) + Vector2(0.5, 0.5)) * CLEAR_CELL
 			if middle.distance_to(center) <= radius + CLEAR_CELL * 0.5:
-				_blocked[cell] = true
+				_blocked[cell] = hard or _blocked.get(cell, false)
 
 
 func _is_blocked(x: float, z: float) -> bool:
@@ -598,7 +599,10 @@ func _add_bushes(
 	shade.append(maxf(THIN_SHADOW, float(shade[-1]) * 1.5 if shade else 0.0))
 	# `shadow`: false for the small plants of a marsh, whose shade nobody misses.
 	if spec.get("shadow", true):
-		_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+		var light := TreeLibrary.mesh(
+			model, String(spec["atlas"]), shade, level, TreeLibrary.Use.SHADOW
+		)
+		_add_shadow(part, light)
 	else:
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if spec.has("trunk"):
@@ -664,7 +668,10 @@ func _join_far(rule: Dictionary, parts: Dictionary[Vector2i, MultiMeshInstance3D
 		far.set_meta("rule_id", String(rule["id"]))
 		far.position = middle
 		far.multimesh = multi
-		far.visibility_range_begin = begin
+		# Its trees have ended their change by then, on this screen (DrawDistance).
+		far.set_meta(DrawDistance.CHANGED, Vector2(float(ends[-2]) * GradualLevels.LATER, radius))
+		far.add_to_group(DrawDistance.CHANGED)
+		far.visibility_range_begin = DrawDistance.begin_of(far)
 		far.visibility_range_end = float(ends[-1])
 		far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(far)

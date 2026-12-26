@@ -212,7 +212,7 @@ func _add_kit_levels(
 		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
 		if level == 2 and _is_merged(info):
 			far.visibility_range_end = MERGE_FROM + MERGE_CELL
-			_keep_far(near.position, spots, info)
+			_keep_far(far, spots, info)
 		add_child(far)
 		parts.append(far)
 	LodBounds.share(self, parts)
@@ -388,22 +388,24 @@ func _is_solid(material: BaseMaterial3D) -> bool:
 
 ## True for a kind that wide cells draw from far away.
 func _is_merged(info: Dictionary) -> bool:
-	return info.has("cell") and float(info["visible_to"]) > MERGE_FROM + MERGE_CELL
+	return info.has("cell") and float(info["visible_to"]) > MERGE_FROM
 
 
 ## Puts the pieces of a small cell in the wide cell that draws them from far away.
-func _keep_far(origin: Vector3, spots: Array[Transform3D], info: Dictionary) -> void:
+func _keep_far(small: MultiMeshInstance3D, spots: Array[Transform3D], info: Dictionary) -> void:
+	var origin := small.position
 	var cell := Vector2i(floori(origin.x / MERGE_CELL), floori(origin.z / MERGE_CELL))
 	var key := "%s_far_%d_%d" % [info["kit"], cell.x, cell.y]
 	if not _far.has(key):
-		_far[key] = {"info": info, "spots": [] as Array[Transform3D]}
+		_far[key] = {"info": info, "spots": [] as Array[Transform3D], "small": []}
+	_far[key]["small"].append(small)
 	for at in spots:
 		_far[key]["spots"].append(Transform3D(at.basis, at.origin + origin))
 
 
 ## Kinds with small cells (bamboo, irises) would cost a draw call for every cell in sight: from
-## MERGE_FROM on, a wide cell draws them with the same mesh, so where the two overlap nothing
-## shows.
+## MERGE_FROM on, a wide cell draws them with the same mesh and hides them in the same frame
+## (visibility_parent), so nothing shows and no plant is drawn twice.
 func _add_far_cells() -> void:
 	for key: String in _far:
 		var info: Dictionary = _far[key]["info"]
@@ -425,6 +427,8 @@ func _add_far_cells() -> void:
 		if not info.get("far_shadow", true):
 			wide.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(wide)
+		for small: MultiMeshInstance3D in _far[key]["small"]:
+			small.visibility_parent = small.get_path_to(wide)
 	_far.clear()
 
 

@@ -8,6 +8,8 @@ extends RefCounted
 
 const SKY_SHADER := preload("res://assets/art/shaders/storybook_sky.gdshader")
 const WATER_SHADER := preload("res://assets/art/shaders/storybook_water.gdshader")
+## The same water without its mirror: with it in view the engine copies no screen.
+const WATER_PLAIN := preload("res://assets/art/shaders/storybook_water_plain.gdshader")
 const MIST_SHADER := preload("res://assets/art/shaders/storybook_mist.gdshader")
 const SHAFT_SHADER := preload("res://assets/art/shaders/storybook_light_shaft.gdshader")
 
@@ -98,6 +100,12 @@ static func make_water_material(kind: String = "lake") -> ShaderMaterial:
 		material.set_shader_parameter("foam_distance", 0.12)
 		material.set_shader_parameter("wave_dir_a", Vector2(0.05, 0.02))
 	return material
+
+
+## Takes the mirror off a water: one whose strength is 0 would still ask for a copy of the screen.
+static func drop_mirror(water: ShaderMaterial) -> void:
+	water.shader = WATER_PLAIN
+	water.set_shader_parameter("reflection_strength", 0.0)
 
 
 ## A ReflectionProbe rendered once at start: the water near it reflects houses and boats

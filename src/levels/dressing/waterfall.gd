@@ -30,8 +30,10 @@ var _clock: DayNightCycle
 
 
 ## `width` and `drop` of the fall in metres; `bow` is the radius of the arc of colours (0: none).
-## A small fall, such as the water over a lock, raises no spray.
-func setup(width: float, drop: float, bow := 0.0, with_spray := true) -> void:
+## A small fall, such as the water over a lock, raises no spray. `look` sets uniforms of the
+## sheets; "soft_foot" also thins the foam against the banks, "mist" and "mist_depth" are the
+## density of the spray and how softly it meets the stones (m).
+func setup(width: float, drop: float, bow := 0.0, with_spray := true, look := {}) -> void:
 	for sheet in 2:
 		var part := MeshInstance3D.new()
 		part.name = "Sheet%d" % sheet
@@ -41,12 +43,14 @@ func setup(width: float, drop: float, bow := 0.0, with_spray := true) -> void:
 		water.render_priority = sheet
 		water.set_shader_parameter("flow_noise", NOISE)
 		water.set_shader_parameter("width", width)
+		for key: String in look:
+			water.set_shader_parameter(key, look[key])
 		part.material_override = water
 		_place(part, VISIBLE_TO)
 	var foot := Vector3(0.0, 0.05 - drop, throw + lip * 0.6)
-	_add_boil(foot, width)
+	_add_boil(foot, width, float(look.get("soft_foot", 0.0)))
 	if with_spray:
-		_add_spray(foot, width, drop)
+		_add_spray(foot, width, drop, look)
 	if bow > 0.0:
 		_add_bow(foot, bow)
 
@@ -103,7 +107,7 @@ func _sheet(width: float, drop: float, front: float) -> ArrayMesh:
 	return tool.commit()
 
 
-func _add_boil(foot: Vector3, width: float) -> void:
+func _add_boil(foot: Vector3, width: float, soft_foot: float) -> void:
 	var disc := PlaneMesh.new()
 	disc.size = Vector2.ONE * width * 2.3
 	var foam := ShaderMaterial.new()
@@ -111,6 +115,7 @@ func _add_boil(foot: Vector3, width: float) -> void:
 	foam.render_priority = 2
 	foam.set_shader_parameter("flow_noise", NOISE)
 	foam.set_shader_parameter("metres", width * 2.3)
+	foam.set_shader_parameter("soft_foot", soft_foot)
 	disc.material = foam
 	var part := MeshInstance3D.new()
 	part.name = "Boil"
@@ -119,7 +124,7 @@ func _add_boil(foot: Vector3, width: float) -> void:
 	_place(part, VISIBLE_TO)
 
 
-func _add_spray(foot: Vector3, width: float, drop: float) -> void:
+func _add_spray(foot: Vector3, width: float, drop: float, sheets: Dictionary) -> void:
 	var spray := GPUParticles3D.new()
 	spray.name = "Spray"
 	spray.amount = 34
@@ -156,7 +161,8 @@ func _add_spray(foot: Vector3, width: float, drop: float) -> void:
 	look.set_shader_parameter("flow_noise", NOISE)
 	look.set_shader_parameter("lit_color", SPRAY_COLOR)
 	look.set_shader_parameter("cool_color", SPRAY_SHADE)
-	look.set_shader_parameter("density", 0.34)
+	look.set_shader_parameter("density", float(sheets.get("mist", 0.34)))
+	look.set_shader_parameter("soft_depth", float(sheets.get("mist_depth", 0.2)))
 	card.material = look
 	spray.draw_pass_1 = card
 	_place(spray, SPRAY_TO)
