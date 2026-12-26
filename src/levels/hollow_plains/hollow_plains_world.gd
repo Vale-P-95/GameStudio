@@ -272,11 +272,13 @@ func _add_brook_sound(points: Array) -> void:
 ## Paints the control map of the terrain: stream first, then village squares and fields, and
 ## the roads on top.
 func _paint_ground() -> void:
-	# No grass grows through the water of a basin.
+	# No grass grows through the water of a basin, and its bed is earth, not prairie.
 	for pool: Dictionary in layout.data.get("pools", []):
 		var corner := Vector2(float(pool["x0"]), float(pool["z0"]))
 		var far := Vector2(float(pool["x1"]), float(pool["z1"]))
 		ground.fill_basin(Rect2(corner, far - corner))
+		var bed_of := [[corner.x, corner.y], [far.x, corner.y], [far.x, far.y], [corner.x, far.y]]
+		ground.paint_area(bed_of, LAYER_DIRT)
 	var stream: Dictionary = layout.data["stream"]
 	# The stream shrank as it dried: cracked mud where the water used to reach, stones in its bed.
 	var bed := float(stream["width_m"])

@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Acqua (26/12, PR 840):** il getto della chiusa ha fili d'acqua invece di una macchia bianca, bordo del canale più morbido.
 - **Vita negli ambienti (26/12):** piccioni sulla torre dell'orologio e in piazza, corvi della Cancelleria, stendardi del castello e tende del mercato con stoffa simulata. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Ricomposta sulla tavola (26/12):** viale (tavola 07) e mercato (tavola 08). L'acquedotto non copre più la Cancelleria, che ha l'orologio ed è più grande; due gallerie coperte lunghe; palazzi con un piano in più; fontana fra i banchi con due scale. Restano diversi il palazzo di fondo, che nella tavola è lungo e a mansarda, e la torre del mercato, più tozza. Prima e dopo: `production/qa/evidence/environments/scrivenhold-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): masse di nubi cariche, colline boscose e catena viola strappata. Si regola in `tools/art/sky/ranges/scrivenhold.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
