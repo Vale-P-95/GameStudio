@@ -124,11 +124,19 @@ float scene_z(vec2 uv, mat4 inv_projection) {
 }
 
 #ifdef WATER_MIRROR
+// What the screen shows there, fading out towards its borders.
+vec4 mirrored(vec2 uv) {
+	vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
+	return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+}
+
 // March the mirrored view ray over the screen. rgb = what it hits, a = how sure we are.
 // Long strides to find the bank, then the last one is halved until the outline is sharp.
 vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 	vec3 p = origin;
 	float stride = 0.5;
+	// Where the ray went out of sight behind something, until it comes out again.
+	vec2 hidden = vec2(-1.0);
 	for (int i = 0; i < 22; i++) {
 		p += ray * stride;
 		vec4 clip = projection * vec4(p, 1.0);
@@ -152,13 +160,19 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 			// Behind a thin post or blade the search ends in the sky past it: a white bar on the
 			// water. Only a point that really lies on what is drawn there is mirrored.
 			if (abs(scene_z(uv, inv_projection) - q.z) < 0.2 + stride * 0.15) {
-				vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
-				return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
+				return mirrored(uv);
 			}
+		}
+		if (behind <= 0.0) {
+			hidden = vec2(-1.0);
+		} else if (hidden.x < 0.0) {
+			hidden = uv;
 		}
 		stride *= 1.23;
 	}
-	return vec4(0.0);
+	// It ended behind a house or a cliff: that is what the water shows, not the sky. Without this
+	// the water between the posts of a pier was sprinkled with white dots.
+	return hidden.x < 0.0 ? vec4(0.0) : mirrored(hidden);
 }
 #endif
 
