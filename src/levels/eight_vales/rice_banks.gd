@@ -28,7 +28,15 @@ const PUSH_FEEL := 1.0
 const PUSH_STEP := 0.1
 ## Slate of the vale, with moss in the joints and mud splashed on the foot.
 const STONE := {
-	"stone": "#6A82AE", "deep": "#37446E", "lichen": "#86A048", "dust": "#5E6060", "moss": "#5C8A28"
+	"stone": "#6A82AE",
+	"deep": "#37446E",
+	"lichen": "#86A048",
+	"dust": "#5E6060",
+	"moss": "#5C8A28",
+	"library": "vales_cliff",
+	"library_metres": 1.6,
+	"library_depth": 0.04,
+	"library_grow": 0.0
 }
 ## A hand of still water: the worked mud shows through, jade where it is deeper, and at a low angle
 ## it gives back the sky.
