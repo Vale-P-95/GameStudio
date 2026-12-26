@@ -8,7 +8,7 @@ Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima d
 - Cortecce nuove con rilievo vero su tutti i cedri, i ceppi, i tronchi caduti, le radici, l'acero e la felce arborea: otto cortecce diverse: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Suolo del bosco con dossi e sentieri, carbonai, resina, erbolaria, villaggio sulle funi, collezionabili (23 pezzi).
 - Villaggio dei boscaioli ricomposto sulla tavola 02: sperone con la casa della campana, strada, ponti, parapetto, vedetta e primo piano da lavoro. Cedri della gola senza più radici sospese. Secondo giro sulle masse: casa alta quasi 18 m sullo sperone, due cedri più grandi con case tonde e scale a chiocciola attorno al tronco, cielo chiuso da 11 cedri lontani, cavalletto grande con la sega. Terzo giro: case tonde a 16,5 m, più vicine e dentro l'inquadratura della tavola.
-- Segheria, chiusa, torrente a pozze e cascata in lavorazione (PR 727).
+- Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
 
 ## Decisioni e perché
 - Il bosco usa fino a 65.536 nodi con valori propri, perché oltre il vecchio limite tronchi e ceppi uscivano rossi (E-50).
@@ -17,12 +17,13 @@ Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima d
 - Dopo ogni modifica al layout si lancia `scatter_note.py`, così il bosco già seminato non si rimescola.
 
 ## PR
-- Unite: 528, 540, 694, 707, 714.
-- Aperta: 727.
+- Unite: 528, 540, 694, 707, 714, 727, 786, 793, 795, 799.
 
 ## Problemi aperti
 - Piattaforme del Watch Ridge T1-T5 invisibili, inghiottite dal tronco.
-- Cascata nella spaccatura della tavola 103: non fatta (la polla fra le radici è nella PR 727).
+- Cascata nella spaccatura della tavola 103: non fatta: davanti alla parete della gola sembrava un oggetto posato.
+- In QHD le viste sul torrente stanno a 18,5-19,6 ms, sopra i 16,7. Main era più svelto fino a `ef28447f` (pozza 16,87): il rincaro è in verifica nel lavoro sulle prestazioni.
+- Tavole non ancora in gioco: 115 (bacino con grotta di radici), 116 (torre a pagoda), 117 (portineria e stendardi sul ponte di cedro caduto), 105 (passerelle), 113 (tenda e ringhiera del piazzale), 110 (torcia, braciere, lampade a fungo), 102 (muschio a barba, fiori bianchi), 101 (cedro con contrafforte di assi).
 - Villaggio ricomposto: misura sul PC da fare (nel cloud, progetto ridotto: primo giro 1877 → 1886 MB; secondo giro 1998 → 2004 MB, chiamate di disegno 3259 → 3206 e triangoli 2,89 → 3,66 milioni nella vista della tavola).
 - Altre case del villaggio con porta ma senza interno: `forest_loggers_house`, `forest_cliff_house`, `forest_gallery_house`.
 - Colori del villaggio: i cedri lontani escono viola per la foschia blu-viola, i tronchi vicini troppo arancio per luce e tinte. Segnalato a chi cura luce e cortecce, con le prove.
@@ -30,7 +31,7 @@ Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima d
 - Manca la clip per la strada conosciuta a 9 m/s (vedi wren.md).
 
 ## Prossimo passo
-Chiudere la PR 727 dopo le misure di pozza e polla.
+Riportare le viste sul torrente sotto 16,7 ms in QHD, poi scegliere quali tavole mancanti costruire.
 
 ## Dove leggere
 - [livelli](../../design/levels/cedar-deep/)
