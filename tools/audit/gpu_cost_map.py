@@ -3,7 +3,7 @@
 
 Uso:
   python tools/audit/gpu_cost_map.py --godot <eseguibile> --land hollow_plains \
-      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2]
+      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2] [--kinds 24]
   python tools/audit/gpu_cost_map.py --log <registro già salvato> --out <cartella>
 
 Avvia tools/godot/gpu_cost_map.tscn con --gpu-profile, salva il registro in <cartella>/<terra>.log
@@ -93,6 +93,7 @@ def main():
     parser.add_argument("--views", default="borgo_alto,piazza_alto,arrivo")
     parser.add_argument("--size", default="2560x1440")
     parser.add_argument("--rounds", default="2")
+    parser.add_argument("--kinds", default="0", help="tipi di oggetto da togliere uno alla volta")
     parser.add_argument("--log")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
@@ -104,7 +105,7 @@ def main():
             parser.error("serve --godot oppure --log")
         command = [args.godot, "--gpu-profile", "--disable-vsync", "--path", str(Path(__file__).parents[2])]
         command += ["--resolution", args.size, "res://tools/godot/gpu_cost_map.tscn"]
-        command += ["--", args.land, args.views, args.rounds]
+        command += ["--", args.land, args.views, args.rounds, args.kinds]
         with log.open("w", encoding="utf-8") as sink:
             subprocess.run(command, stdout=sink, stderr=subprocess.STDOUT, check=False)
     lines = log.read_text(encoding="utf-8", errors="replace").splitlines()

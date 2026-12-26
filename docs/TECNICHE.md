@@ -805,7 +805,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Stato:** in uso.
 - **Problema:** serve la stessa misura per ogni terra e per ogni passata del motore.
 - **Come funziona:** disegna ogni vista intera e senza una parte alla volta, e legge il profilo del motore.
-- **Come si usa:** `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land <terra> --views <viste> --out <cartella>`.
+- **Come si usa:** `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land <terra> --views <viste> --out <cartella>`. Con `--kinds 24` toglie uno alla volta i 24 tipi di oggetto più pesanti della vista (utile per confrontare due versioni) e spegne pezzi del passaggio graduale delle piante.
 - **Misurato:** la prima corsa sul PC sulla luce del cielo non vale, per un errore nella tecnica misurata (E-132); va rifatta (PR 720).
 - **Limiti:** serve Python; le parti si coprono, quindi la somma non fa il totale. Nel conteggio dei triangoli il motore sbaglia per le piante con livelli di dettaglio (i millisecondi sono giusti).
 - **Dove sta:** `tools/audit/gpu_cost_map.py`, `tools/godot/gpu_cost_map.gd` (PR 647).
