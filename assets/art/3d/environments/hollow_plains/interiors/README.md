@@ -67,6 +67,8 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `marsh_wash_home` | Casa sopra la lavanderia | 8,15 x 6,29 x 5,15 | 295.961 | 36 | fuori |
 | `floe_outpost_room` | Costa di Floe, avamposto della Cancelleria | 7,28 x 5,98 x 3,48 | 279.511 | 14 | fuori |
 | `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,67 x 7,67 x 4,38 | 247.087 | 12 | fuori |
+| `floe_bone_hall` | Costa di Floe, casa lunga fra le costole di balena | 7,24 x 10,5 x 4,02 | 338.920 | 12 | fuori |
+| `floe_sled_shop` | Costa di Floe, officina delle slitte e degli arpioni | 8,4 x 6,8 x 4,2 | 338.030 | 12 | fuori |
 | `ev_teahouse` | Eight Vales, casa del tè, sala | 8,9 x 6,8 x 2,92 | 273.048 | 20 | fuori, `ev_teahouse_up` |
 | `ev_teahouse_up` | Eight Vales, casa del tè, camere | 7,2 x 5,5 x 4,0 | 228.604 | 20 | `ev_teahouse` |
 | `ev_corner_shop` | Eight Vales, bottega d'angolo | 7,3 x 6,0 x 2,85 | 346.943 | 36 | fuori (due porte) |
@@ -128,6 +130,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
 - **Narrows, seconda serie** (`_70.py` ... `_77.py`, senza la 75), a misura: osservatorio 32,7 m²; casa del guardiano 24,3; veleria 26,1; torre delle maree 22; casa della banchina 24,6; casa degli aquiloni 19,1; casa rosa 25,6 m² percorribili.
+- **Floe, seconda serie** (`_78.py`, `_79.py`), a misura: casa lunga di ossa 29,2 m²; officina delle slitte 19,5 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
 - **Altre case dei boscaioli di Cedar Deep** (`_58.py` ... `_61.py`), a misura: infermeria 20,7 m²; dispensa fredda 14,3 m²; intagliatori 22,9 m²; casa dei bambini 23 m² percorribili.
@@ -199,7 +202,7 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
   (`data/zones/granai.json`) si entra nel primo, `granary_round_a`, salendo la scala a pioli; l'altro ha l'anta chiusa.
 - **Scrivenhold**: `ways` di `hold_paper_bindery` in `scrivenhold_objects.json`, sulla bottega dei cartai (`paper_shop`, con la soffitta `paper_loft`).
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
-- **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
+- **Floe**: `doors` e `ways` di `floe_outpost`, `floe_ice_house`, `floe_bone_hall` e `floe_sod_house` in `floe_objects.json`.
 - **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda).
 - **Narrows**: `src/levels/narrows/data/narrows_rooms.json`, stesso formato. Tamburi e sale comunicano al piano di sopra attraverso la galleria coperta, che dalla strada non si raggiunge.
 - **Cedar Deep**: `src/levels/cedar_deep/data/cedar_deep_rooms.json`, stesso formato. La casa lunga ha un vano con due battenti che danno sulla stessa stanza. Le due case tonde sono lo stesso modello: la corderia si riconosce dal punto (`places`), l'altra è il dormitorio. Lo stesso vale per le due case dei boscaioli: infermeria nel punto indicato, casa dei bambini nell'altra. Nella casa alta la scala interna unisce sala e stanza del registro, e il ballatoio dà sul piano di sopra. La porta della segheria sta sulla parete di fondo del capannone (`MILL_DOOR` in `village_kit/sawmill.py`).
