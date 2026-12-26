@@ -78,15 +78,8 @@ func _build_land(land: String) -> void:
 
 
 func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:
-	var eye := Vector3(view["eye"][0], view["eye"][1], view["eye"][2])
-	var at := Vector3(view["at"][0], view["at"][1], view["at"][2])
-	if view.get("at_ground", false):
-		at.y += _world.height_at(at.x, at.z)
-	camera.fov = view.get("fov", 65.0)
 	await _set_light(view.get("light", "15.5"))
-	camera.global_position = Vector3(eye.x, _floor(eye.x, eye.z) + eye.y, eye.z)
-	camera.look_at(at)
-	camera.make_current()
+	_aim(camera, view)
 	for i in SETTLE_FRAMES:
 		await get_tree().process_frame
 	for ring in _world.ground.grass:
@@ -110,6 +103,17 @@ func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:
 			% [path, draws, triangles, textures / 1048576.0]
 		)
 	)
+
+
+func _aim(camera: Camera3D, view: Dictionary) -> void:
+	var eye := Vector3(view["eye"][0], view["eye"][1], view["eye"][2])
+	var at := Vector3(view["at"][0], view["at"][1], view["at"][2])
+	if view.get("at_ground", false):
+		at.y += _world.height_at(at.x, at.z)
+	camera.fov = view.get("fov", 65.0)
+	camera.global_position = Vector3(eye.x, _floor(eye.x, eye.z) + eye.y, eye.z)
+	camera.look_at(at)
+	camera.make_current()
 
 
 ## Prints the cost of the view that is on the screen.

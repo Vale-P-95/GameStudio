@@ -1,0 +1,108 @@
+{
+ "groups": [
+  {
+   "kind": "hare",
+   "x": -44,
+   "z": 240,
+   "r": 8,
+   "count": 2,
+   "why": "brucano l'erba tenera ai lati della strada d'ingresso, dove di mattina passa poca gente"
+  },
+  {
+   "kind": "songbird",
+   "x": 2,
+   "z": 236,
+   "r": 8,
+   "count": 7,
+   "why": "passeri del mercato: aspettano le briciole sui tetti delle botteghe e del banco di frutta"
+  },
+  {
+   "kind": "hen",
+   "x": 10,
+   "z": 235,
+   "r": 4,
+   "count": 4,
+   "why": "beccano riso e crusca caduti fra la bottega di stoffe e quella dei cesti"
+  },
+  {
+   "kind": "butterfly",
+   "x": 17,
+   "z": 182,
+   "r": 5,
+   "count": 6,
+   "why": "glicine in fiore, frutteto e crisantemi della casa da tè sulla strada"
+  },
+  {
+   "kind": "carp",
+   "x": -2,
+   "z": 137,
+   "r": 7,
+   "count": 6,
+   "why": "carpe della pozza sotto la cascata: acqua ferma e fonda, i viandanti gettano riso dal guado"
+  },
+  {
+   "kind": "dragonfly",
+   "x": -3,
+   "z": 141,
+   "r": 8,
+   "count": 4,
+   "why": "cacciano sul bordo calmo della pozza, fra gli iris, lontano dal getto"
+  },
+  {
+   "kind": "frog",
+   "x": -7,
+   "z": 146,
+   "r": 5,
+   "count": 3,
+   "why": "riva bassa di ciottoli e iris accanto al guado"
+  },
+  {
+   "kind": "crow",
+   "x": -30,
+   "z": 57,
+   "r": 6,
+   "count": 4,
+   "why": "rubano il riso maturo dai campi accanto al granaio tondo"
+  },
+  {
+   "kind": "butterfly",
+   "x": 18,
+   "z": 48,
+   "r": 8,
+   "count": 6,
+   "why": "boschetto di ciliegi della tintoria, coi panni colorati stesi ad asciugare"
+  },
+  {
+   "kind": "pigeon",
+   "x": 5,
+   "z": -4,
+   "r": 6,
+   "count": 8,
+   "why": "sul tetto del forno: tegole calde e briciole in piazza"
+  },
+  {
+   "kind": "hen",
+   "x": 1.5,
+   "z": -41,
+   "r": 3,
+   "count": 4,
+   "why": "cortile del pozzo e dell'orto di fagioli, dietro la casa col balcone"
+  },
+  {
+   "kind": "songbird",
+   "x": 10,
+   "z": -103,
+   "r": 7,
+   "count": 6,
+   "why": "sul tetto dell'eremo e del padiglione della campana, al riparo dal vento del crinale"
+  },
+  {
+   "kind": "squirrel",
+   "x": 26,
+   "z": -117,
+   "r": 8,
+   "count": 2,
+   "why": "pigne dei pini di rupe del crinale, accanto al belvedere"
+  }
+ ]
+}

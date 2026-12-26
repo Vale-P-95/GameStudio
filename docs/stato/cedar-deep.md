@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Vita negli ambienti (26/12):** sei corvi, polline nei raggi, api alle arnie, amuleti e lanterne che dondolano; animali ridotti da 147 a 59 e al massimo 14 svegli insieme (erano 31). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - Cielo e sfondo lontano (26/12): le pareti della valle coperte di cedri giganti, fila su fila nella foschia. Si regola in `tools/art/sky/ranges/cedar_deep.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Luce portata verso la tavola dei boscaioli: sole basso dietro il villaggio, raggi d'oro, lanterne accese anche di giorno, fondo grigio-azzurro che vela i cedri lontani senza farli viola (`cedar_deep_light_presets.json`). Costo in QHD da misurare.
 - Cortecce nuove con rilievo vero su tutti i cedri, i ceppi, i tronchi caduti, le radici, l'acero e la felce arborea: otto cortecce diverse: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.

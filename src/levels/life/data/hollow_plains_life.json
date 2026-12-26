@@ -1,0 +1,181 @@
+{
+ "flocks": [
+  {
+   "model": "pigeon_fly",
+   "at": [-415, -368],
+   "above": 22,
+   "ring": [19, 14],
+   "heading": 40,
+   "lap_seconds": 13,
+   "count": 11,
+   "stray": [4, 2.5],
+   "spread": 0.4,
+   "beating": 0.8,
+   "scale": [0.95, 1.1],
+   "tints": ["#ffffff", "#d9d4cf", "#b9a79a"],
+   "hours": [6.5, 19],
+   "in_rain": false,
+   "shader": {
+    "flap_speed": 24,
+    "flap_angle": 0.9,
+    "wing_hinge": 0.035
+   },
+   "why": "Lo stormo della colombaia: gira stretto sopra la sua torre e il pendio delle arnie, e resta di fianco al mastio in rovina"
+  },
+  {
+   "model": "crow_fly",
+   "at": [-55, 296],
+   "above": 30,
+   "ring": [34, 23],
+   "heading": 20,
+   "lap_seconds": 23,
+   "count": 8,
+   "stray": [8, 5],
+   "spread": 1,
+   "beating": 0.45,
+   "scale": [0.92, 1.1],
+   "tints": ["#ffffff"],
+   "hours": [5.5, 20.5],
+   "in_rain": true,
+   "shader": {
+    "flap_speed": 11,
+    "flap_angle": 0.7,
+    "wing_hinge": 0.045
+   },
+   "why": "Il grano è rimasto sull'aia e nessuno lo difende: i corvi girano sul villaggio vuoto, e si vedono già dalla strada d'ingresso"
+  },
+  {
+   "model": "kite_fly",
+   "at": [222, -88],
+   "above": 46,
+   "ring": [42, 30],
+   "heading": 70,
+   "lap_seconds": 32,
+   "count": 2,
+   "stray": [9, 6],
+   "spread": 1,
+   "beating": 0.15,
+   "scale": [1, 1.15],
+   "tints": ["#ffffff", "#e6d2b8"],
+   "hours": [8.5, 18.5],
+   "in_rain": false,
+   "shader": {
+    "flap_speed": 7,
+    "flap_angle": 0.5,
+    "wing_hinge": 0.05
+   },
+   "why": "Due nibbi sfruttano l'aria calda che sale dalle rupi e dai sassi del torrente secco"
+  }
+ ],
+ "motes": [
+  {
+   "name": "chaff",
+   "shape": "flake",
+   "count": 130,
+   "box": [18, 7, 18],
+   "size": [0.009, 0.024],
+   "colors": ["#E7C98A", "#D8B35A"],
+   "strength": 0.68,
+   "carry": 1.5,
+   "fall": 0.1,
+   "through": 1.6,
+   "wander": 0.2,
+   "hours": [5.5, 20.5],
+   "in_rain": false,
+   "why": "Paglia tritata e polvere dei campi secchi e delle aie: con questa siccità basta una brezza per alzarle"
+  },
+  {
+   "name": "thistle_down",
+   "shape": "seed",
+   "count": 36,
+   "box": [22, 9, 22],
+   "size": [0.035, 0.056],
+   "colors": ["#FBF3E0", "#EBDDBF"],
+   "strength": 0.78,
+   "carry": 0.9,
+   "fall": 0.04,
+   "through": 2.0,
+   "wander": 0.45,
+   "hours": [8.5, 19],
+   "in_rain": false,
+   "why": "I cardi crescono lungo tutte le strade e i muretti: il sole apre i fiori secchi e il vento ne porta i semi"
+  }
+ ],
+ "swarms": [
+  {
+   "name": "bees_apiary",
+   "at": [-410.05, -372.3],
+   "above": 1.3,
+   "swarm": [3.2, 1.0],
+   "count": 24,
+   "shape": "insect",
+   "size": [0.014, 0.021],
+   "colors": ["#4A3216", "#A8742A"],
+   "strength": 0.9,
+   "reach": 30,
+   "hours": [7.5, 18.5],
+   "in_rain": false,
+   "why": "Le api dell'apiario del borgo, attorno alla cupola di paglia"
+  },
+  {
+   "name": "bees_skeps",
+   "at": [-412.9, -366.1],
+   "above": 1.1,
+   "swarm": [2.3, 0.7],
+   "count": 16,
+   "shape": "insect",
+   "size": [0.014, 0.021],
+   "colors": ["#4A3216", "#A8742A"],
+   "strength": 0.9,
+   "reach": 26,
+   "hours": [7.5, 18.5],
+   "in_rain": false,
+   "why": "Le tre arnie di paglia sul bordo dell'orto, accanto alla scala"
+  },
+  {
+   "name": "bees_skeps_east",
+   "at": [-405.1, -373.0],
+   "above": 1.1,
+   "swarm": [1.6, 0.7],
+   "count": 12,
+   "shape": "insect",
+   "size": [0.014, 0.021],
+   "colors": ["#4A3216", "#A8742A"],
+   "strength": 0.9,
+   "reach": 24,
+   "hours": [7.5, 18.5],
+   "in_rain": false,
+   "why": "Le due arnie sul lato est dell'orto"
+  },
+  {
+   "name": "flies_fruit",
+   "at": [-66.35, 288.44],
+   "above": 1.0,
+   "swarm": [0.7, 0.4],
+   "count": 10,
+   "shape": "insect",
+   "size": [0.008, 0.012],
+   "colors": ["#241E1A", "#4A3F36"],
+   "strength": 0.9,
+   "reach": 16,
+   "hours": [7, 19.5],
+   "in_rain": false,
+   "why": "Una cassa di mele lasciata a marcire vicino all'aia del villaggio vuoto"
+  },
+  {
+   "name": "flies_stables",
+   "at": [-361.5, 84.5],
+   "above": 1.1,
+   "swarm": [1.1, 0.5],
+   "count": 12,
+   "shape": "insect",
+   "size": [0.008, 0.012],
+   "colors": ["#241E1A", "#4A3F36"],
+   "strength": 0.9,
+   "reach": 18,
+   "hours": [7, 19.5],
+   "in_rain": false,
+   "why": "L'abbeveratoio delle bestie: mosche sull'acqua sporca"
+  }
+ ]
+}
