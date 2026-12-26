@@ -95,6 +95,10 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `cd_a_frame` | Cedar Deep, capanna a spioventi | 6,0 x 6,2 x 5,6 | 261.787 | 27 | fuori |
 | `cd_stilt_hut` | Cedar Deep, capanna sui pali | 7,42 x 6,61 x 4,09 | 296.800 | 39 | fuori |
 | `cd_saw_hall` | Cedar Deep, sala delle ruote della segheria | 9,6 x 7,8 x 3,3 | 267.878 | 16 | fuori |
+| `cd_great_hall` | Cedar Deep, casa alta, sala dei boscaioli | 9,9 x 7,5 x 3,15 | 281.876 | 16 | fuori, `cd_great_loft` |
+| `cd_great_loft` | Cedar Deep, casa alta, stanza del registro | 8,6 x 6,9 x 4,7 | 362.576 | 10 | fuori (ballatoio), `cd_great_hall` |
+| `cd_ring_west` | Cedar Deep, casa tonda a ovest, dormitorio | 7,5 x 7,5 x 4,9 | 304.165 | 11 | fuori |
+| `cd_ring_east` | Cedar Deep, casa tonda a est, corderia | 7,5 x 7,5 x 4,9 | 301.411 | 9 | fuori |
 | `granary_room` | Granaio tondo | 7,24 x 7,24 x 4,9 | 103.822 | 11 | fuori |
 | `paper_loft` | Scrivenhold, stenditoio dei cartai | 8,4 x 8,5 x 5,4 | 229.156 | 8 | `paper_shop` |
 | `paper_shop` | Scrivenhold, bottega dei cartai | 8,4 x 11,0 x 4,1 | 343.778 | 12 | fuori, `paper_loft` |
@@ -113,6 +117,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
+- **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
 - **Revisione del 23/12/2026** (`_19.py`): dodici stanze che erano vuote, buie o di un colore solo hanno arredi, tappeti, lanterne e luce nuovi.
 - **Revisione del 24/12/2026** (`_20.py` … `_29.py`): altre 51 stanze di tutte le terre, ognuna con pezzi propri e una piccola storia leggibile (la vigilia della regata, il cero dell'anno, i musici della locanda, la ruota del timone). Luce ricalcolata, pavimento percorribile mai sotto 11 m². Tavola prima e dopo: `production/qa/evidence/environments/interni-revisione-2026-12-24.jpg`. Restano da rivedere le stanze che non compaiono in nessun `enrich('…')` dei file `_19` … `_29`.
 - **Veduta dipinta.** La grande apertura della casa del tè (`panorama()`) è fatta di piani distanti (cielo, nevi, cime, pini, terrazze, fiume), quindi scorre con chi cammina. Usa il materiale dei vetri e segue la luce dell'ora: dove `UV.x` è maggiore di 0 lo shader mostra il colore dipinto.
@@ -184,7 +189,7 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 - **Floe**: `doors` e `ways` di `floe_outpost` e `floe_ice_house` in `floe_objects.json`.
 - **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda).
 - **Narrows**: `src/levels/narrows/data/narrows_rooms.json`, stesso formato. Tamburi e sale comunicano al piano di sopra attraverso la galleria coperta, che dalla strada non si raggiunge.
-- **Cedar Deep**: `src/levels/cedar_deep/data/cedar_deep_rooms.json`, stesso formato. La casa lunga ha un vano con due battenti che danno sulla stessa stanza. La porta della segheria sta sulla parete di fondo del capannone (`MILL_DOOR` in `village_kit/sawmill.py`).
+- **Cedar Deep**: `src/levels/cedar_deep/data/cedar_deep_rooms.json`, stesso formato. La casa lunga ha un vano con due battenti che danno sulla stessa stanza. Le due case tonde sono lo stesso modello: la corderia si riconosce dal punto (`places`), l'altra è il dormitorio. Nella casa alta la scala interna unisce sala e stanza del registro, e il ballatoio dà sul piano di sopra. La porta della segheria sta sulla parete di fondo del capannone (`MILL_DOOR` in `village_kit/sawmill.py`).
 
 Eight Vales, Narrows e Cedar Deep leggono la loro tabella con `HouseRooms` (`src/levels/interiors/house_rooms.gd`).
 

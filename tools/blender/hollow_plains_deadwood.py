@@ -38,73 +38,6 @@ BLEACHED = (1.0, .98, .94)
 SAGE, RED, CAP, STEM = (.60, .72, .52), (.80, .30, .14), (.86, .46, .22), (1.0, .92, .76)
 
 
-def limb(mb, R, start, direction, length, radius, depth, spread=.7):
-    """Ramo storto che si biforca: tre segmenti, poi due o tre figli piu' sottili."""
-    p, d = Vector(start), Vector(direction).normalized()
-    r = radius
-    for k in range(3):
-        d = (d + Vector((R.uniform(-.35, .35), R.uniform(-.35, .35), R.uniform(-.12, .30)))).normalized()
-        q = p + d * length / 3
-        wood(mb, R, p, q, r, r * .84, wob=.16)
-        p, r = q, r * .84
-    if depth <= (1 if LOD == 2 else 0):
-        wood(mb, R, p, p + d * length * .35, r * .8, .006, wob=.1)
-        return
-    for _ in range(R.choice((2, 2, 3))):
-        side = Vector((R.uniform(-1, 1), R.uniform(-1, 1), R.uniform(-.1, .8))).normalized()
-        limb(mb, R, p, d * (1 - spread) + side * spread, length * R.uniform(.62, .8), r * .82, depth - 1, spread)
-
-
-def roots(mb, R, radius, reach, count):
-    for i in range(count):
-        a = 2 * math.pi * i / count + R.uniform(-.25, .25)
-        c, s = math.cos(a), math.sin(a)
-        mid = (c * reach * .55, s * reach * .55, R.uniform(.05, .20))
-        wood(mb, R, (c * radius * .5, s * radius * .5, radius * 1.3), mid, radius * .55, radius * .32, wob=.2)
-        wood(mb, R, mid, (c * reach + R.uniform(-.2, .2), s * reach + R.uniform(-.2, .2), -.08),
-             radius * .32, .015, wob=.2)
-
-
-def dead_tree(mb, R):
-    wood(mb, R, (0, 0, -.2), (.12, .05, 1.5), .46, .33, wob=.2)
-    wood(mb, R, (.12, .05, 1.45), (-.08, -.04, 2.6), .34, .24, wob=.2)
-    limb(mb, R, (-.08, -.04, 2.55), (-.7, 0, .8), 1.9, .22, 2)
-    limb(mb, R, (-.02, 0, 2.3), (.8, .2, .6), 1.8, .20, 2)
-    limb(mb, R, (.10, .04, 1.6), (.3, -.9, .5), 1.3, .14, 1)
-    roots(mb, R, .40, 1.5, 7)
-    rubble(mb, R, 6, (-.9, .9, -.9, .9), .12, .3)
-    base_grass(mb, R, .75, .75, 14, (.2, .5))
-
-
-def fallen_trunk(mb, R):
-    wood(mb, R, (-1.9, .05, .30), (-.2, -.05, .40), .34, .30, wob=.18)
-    wood(mb, R, (-.25, -.05, .40), (1.6, .10, .34), .30, .20, wob=.18)
-    for x, d in ((-.9, (.1, -.5, .9)), (.3, (.3, .6, .8)), (1.0, (.5, -.3, .8))):
-        limb(mb, R, (x, 0, .52), d, .75, .085, 1)
-    for i in range(7):                                        # zolla di radici scalzata
-        a = 2 * math.pi * i / 7
-        limb(mb, R, (-1.88, .05, .32), (-.6, math.cos(a), math.sin(a) + .25), .65, .10, 0)
-    base_grass(mb, R, 1.7, .55, 20, (.2, .5))
-
-
-def old_stump(mb, R):
-    wood(mb, R, (0, 0, -.15), (.02, 0, .62), .44, .36, wob=.14)
-    for i in range(7):
-        a = R.uniform(0, 6.28)
-        wood(mb, R, (.24 * math.cos(a), .24 * math.sin(a), .55), (.29 * math.cos(a), .29 * math.sin(a),
-             .62 + R.uniform(.05, .28)), .07, .008, wob=.1)
-    roots(mb, R, .34, 1.0, 8)
-    base_grass(mb, R, .75, .75, 14, (.18, .4))
-
-
-def root_tangle(mb, R):
-    for i in range(6):
-        a = 2 * math.pi * i / 6
-        limb(mb, R, (0, 0, .12), (math.cos(a), math.sin(a), R.uniform(.1, .7)), R.uniform(.7, 1.1), .11, 1, .55)
-    rock(mb, random.Random(R.random()), (0, 0, .12), (.75, .65, .40), WARM, sq=3.0, chips=8, ground=0.0, n=(9, 5, 3))
-    base_grass(mb, R, .8, .8, 12, (.18, .4))
-
-
 def twigs(mb, R, count, tint, height, spread, leaf=.05, leaves=26):
     """Cespuglio: rametti a raggiera con foglioline a lama."""
     old = K["BLADES"]
@@ -147,22 +80,10 @@ def mushroom_cluster(mb, R):
     base_grass(mb, R, .42, .42, 10, (.08, .2))
 
 
-def bleached(fn):
-    """Legno secco sbiancato dal sole: la corteccia prende la regione chiara dell'intonaco."""
-    def run(mb, R):
-        old = K["WOODS"]
-        K["WOODS"] = [PLASTER]
-        fn(mb, R)
-        K["WOODS"] = old
-    return run
-
-
 # nome: (funzione, scatole di collisione (min, max), seme)
 PIECES = {
-    "dead_tree": (bleached(dead_tree), box(.55, .55, 2.6), 277),
-    "fallen_trunk": (fallen_trunk, [((-2.0, -.33, 0), (1.6, .33, .66))], 281),
-    "old_stump": (old_stump, box(.8, .8, .65), 283),
-    "root_tangle": (root_tangle, box(.8, .7, .4), 293),
+    # dead_tree ha la corteccia vera e si costruisce con village_kit/build.py (bark_limbs.py)
+    # fallen_trunk, old_stump e root_tangle: anche loro, in village_kit/bark_of_plains.py
     "sage_bush": (sage_bush, box(.2, .2, .4), 307),
     "red_bush": (red_bush, box(.2, .2, .4), 311),
     "mushroom_cluster": (mushroom_cluster, box(.2, .2, .1), 313),
