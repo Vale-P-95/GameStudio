@@ -61,12 +61,12 @@ const SANDSTONE := {
 	"library_grow": 0.0
 }
 ## The spur of the ice cave is brown rock, but its model asks for the bone: only its grain was
-## there. The blue in these colours takes the red out of the paint of the model, as on the board.
+## there. On the board it is a grey brown: half of the red painted on the model goes.
 const FLOE_SPUR := "floe_rupe_spur"
 const FLOE_SPUR_ROCK := {
-	"stone": "#D2E6FF",
-	"deep": "#A2B2CC",
-	"dust": "#D2DCEE",
+	"stone": "#FFFFFF",
+	"deep": "#C8C4D0",
+	"dust": "#E6E6EC",
 	"library": "floe_lichen_rock",
 	"library_metres": 4.0,
 	"library_depth": 0.22,
@@ -138,7 +138,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	_add_floe_surfaces(found)
 	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
 	if piece == FLOE_SPUR:
-		_carve(found, "M_HP_FloeBone", FLOE_SPUR_ROCK)
+		_carve(found, "M_HP_FloeBone", FLOE_SPUR_ROCK, 0.45)
 	if FLOE_SNOWY.any(piece.begins_with):
 		_lay_floe_snow(found)
 	if found != null:
@@ -271,7 +271,7 @@ static func _add_floe_surfaces(target: Mesh) -> void:
 
 ## A rock modelled by itself keeps the colours painted on its vertices and takes grain, breaks and
 ## their shade from the library: the surface `label` wears `look` (see LandDressing.stone_material).
-static func _carve(target: Mesh, label: String, look: Dictionary) -> void:
+static func _carve(target: Mesh, label: String, look: Dictionary, hue := 1.0) -> void:
 	for i in target.get_surface_count() if target != null else 0:
 		var plain := target.surface_get_material(i)
 		if plain == null or plain.resource_name != label:
@@ -280,6 +280,7 @@ static func _carve(target: Mesh, label: String, look: Dictionary) -> void:
 			var rock := LandDressing.stone_material(look)
 			rock.resource_name = label
 			rock.set_shader_parameter("lichen", 0.0)
+			rock.set_shader_parameter("painted_hue", hue)
 			_carved[look] = rock
 		target.surface_set_material(i, _carved[look])
 

@@ -15,6 +15,8 @@ uniform vec3 moss_color : source_color = vec3(0.33, 0.40, 0.14);
 // 0 = bare stone, 1 = a full cushion on every face that looks up.
 uniform float moss : hint_range(0.0, 1.0) = 0.0;
 uniform float lichen : hint_range(0.0, 1.0) = 0.35;
+// How much of the hue painted on the vertices stays: 1 = all, 0 = its light and dark alone.
+uniform float painted_hue : hint_range(0.0, 1.0) = 1.0;
 // Height of the ground on the stone, in its own space: how deep the scatter sinks it.
 uniform float foot = 0.0;
 uniform float ink_strength : hint_range(0.0, 1.0) = 0.55;
@@ -102,7 +104,8 @@ void fragment() {
 	float line = smoothstep(0.74, 0.90, rim) * (1.0 - smoothstep(14.0, 40.0, length(VERTEX)));
 	// Little sky reaches the line where the stone touches the ground.
 	paint *= mix(1.0, 0.62, (1.0 - smoothstep(0.0, 0.13, over)) * library_share);
-	ALBEDO = mix(paint * COLOR.rgb, ink_color, line * ink_strength);
+	vec3 tint = mix(vec3(dot(COLOR.rgb, vec3(0.30, 0.55, 0.15))), COLOR.rgb, painted_hue);
+	ALBEDO = mix(paint * tint, ink_color, line * ink_strength);
 	if (library_share > 0.0) {
 		// Moss fills the breaks. After the rim: the ink follows the stone, not its grain.
 		NORMAL = rock_normal(NORMAL, v_rock_turn, VIEW_MATRIX, bump * (1.0 - soft * 0.7));
