@@ -143,7 +143,7 @@ Sound: intimate close recording in a warm wooden hall, short natural reverb, aud
 
 ## Secondo giro, pronto e non ancora generato
 
-Stillmere versione B, Narrows e Scrivenhold. Il mese ElevenLabs è quasi finito (16:40 minuti su 17). Preventivo Higgsfield: `elevenlabs_video_to_music`, `music_v2_5`, 9 + 9,15 + 9,15 crediti, stessi filmati da 60 s. Decide Valerio.
+Stillmere versione B, Narrows e Scrivenhold. Il mese ElevenLabs è quasi finito (16:40 minuti su 17). Preventivo Higgsfield: `elevenlabs_video_to_music`, `music_v2_5`, 9 + 9,15 + 9,15 crediti, stessi filmati da 60 s. **Valerio ha scelto di aspettare il 22 gennaio 2027**, quando riparte il mese ElevenLabs: si generano allora con `eleven_video_to_music_v1`, una volta sola ciascuno. Filmati in `/mnt/project-files/audio/colonne-sonore/filmati/`.
 
 ### Stillmere, versione B
 

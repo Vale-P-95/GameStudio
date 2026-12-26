@@ -5,7 +5,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Stato
 - Menu e sottomenu con gamepad (D-067), suoni in sincrono, luoghi e armi che suonano (PR 712), raccolte, scrigni.
 - Interni: 115 stanze visitabili. Con la PR 756, 30 arredate da capo (5 nuove: mulino di pietra, granaio tondo, cartai) e 14 allargate.
-- Musica: temi di Stillmere, Cedar Deep ed Eight Vales nel gioco. Da rifare Narrows (fruscio) e Scrivenhold (monotona), da fare Stillmere B: prompt e filmati pronti. Hollow Plains e Floe aspettano il giudizio di Valerio ([identità](../../design/audio/identita-musicale.md)).
+- Musica: temi di Stillmere, Cedar Deep ed Eight Vales nel gioco. Da rifare Narrows (fruscio) e Scrivenhold (monotona), da fare Stillmere B: prompt e filmati pronti, si generano dal 22 gennaio 2027 (scelta di Valerio). Hollow Plains e Floe aspettano il giudizio di Valerio ([identità](../../design/audio/identita-musicale.md)).
 
 ## Decisioni e perché
 - Inventario senza peso, abilità senza livelli (D-057).
