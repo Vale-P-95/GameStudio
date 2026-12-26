@@ -31,6 +31,7 @@
    "carry": 0.35,
    "fall": 0.02,
    "through": 2.4,
+   "shine": 0.35,
    "wander": 0.3,
    "hours": [7, 18.5],
    "in_rain": false

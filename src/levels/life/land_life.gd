@@ -194,7 +194,7 @@ static func make_motes(spec: Dictionary) -> MultiMeshInstance3D:
 	var sizes: Array = spec["size"]
 	paint.set_shader_parameter("size", Vector2(float(sizes[0]), float(sizes[1])))
 	paint.set_shader_parameter("shape", SHAPES.find(String(spec.get("shape", "grain"))))
-	for key: String in ["strength", "through", "wander"]:
+	for key: String in ["strength", "through", "wander", "shine"]:
 		if spec.has(key):
 			paint.set_shader_parameter(key, float(spec[key]))
 	var node := _node("Motes_%s" % spec.get("name", "air"), many, paint)
