@@ -144,8 +144,7 @@ const STORYBOOK_PAINT := """
 	// CliffDressing stand in front of it.
 	float wall = (1.0 - smoothstep(0.66, 0.82, w_normal.y)) * wall_strength;
 	if (turf_hill.z > 0.0) {
-		float off_hill = smoothstep(0.8, 1.0, distance(v_vertex.xz, turf_hill.xy) / turf_hill.z);
-		wall *= mix(1.0 - smoothstep(0.50, 0.62, w_normal.y), 1.0, off_hill);
+		wall *= smoothstep(0.8, 1.0, distance(v_vertex.xz, turf_hill.xy) / turf_hill.z);
 	}
 	if (wall > 0.0) {
 		float sideways = abs(w_normal.x) > abs(w_normal.z) ? v_vertex.z : v_vertex.x;

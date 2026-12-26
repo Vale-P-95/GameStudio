@@ -12,7 +12,7 @@ const MOST_AREA := 2.5
 const FLAT := Vector2(0.80, 0.93)
 const PAINT_FROM := 0.05
 ## The same slopes on the turf of a hill (`turf_hill`), that holds on steeper banks.
-const TURF_FLAT := Vector2(0.60, 0.78)
+const TURF_FLAT := Vector2(0.42, 0.66)
 ## Patches are fewer below this share of grass (GrassRing: a patch stands if its lot < 1.4 share).
 const CROWDED := 1.4
 ## Steps of the tables: height of the grass and blade area by clump.

@@ -24,6 +24,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Suono di una linea (crepaccio) che scorre sotto chi ascolta | inventata | in uso | un solo lettore sta nel punto della linea più vicino e lo segue: niente catena di lettori lungo 200 m | `src/levels/audio/air_sounds.gd` (`add_crack`) |
 | Fasi dei colpi di un gesto prese dallo script che lo anima | inventata | in uso | la mano più veloce dà un solo momento per giro; i gesti hanno da 2 a 7 colpi e le loro fasi sono già scritte nello script Blender | `src/gameplay/villagers/work_sounds.gd` (`STROKES`) |
 | Varianti di un suono che piace, ricavate dal suono stesso | provata | in uso | rigenerare con un prompt nuovo cambia carattere (due lotti scartati); altezza, durata e sovrapposizione dei file buoni, o lo stesso prompt con lo spettro portato su quello di partenza, restano vicini | `assets/ai-generated/prompts/audio-lotto-2026-12-26-5.md` |
+| Colle di zolla: erba sui pendii ripidi | inventata | in uso | un colle resta erboso anche a 60 gradi e la rupe esce solo dove è a picco, senza toccare altezze né modelli | [scheda](#colle-di-zolla) |
 | Atlante con volume per gli edifici | inventata | in uso | intonaci, pietre, tavole e tetti di tutte le case si scavano e si fanno ombra senza toccare un modello | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
 | Roccia della libreria sotto la tinta di un masso | inventata | in uso | rupi, massi e sassi prendono grana e fratture vere e tengono i colori della terra | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
 | Base del masso che prende la terra | trovata | in uso | bordo irregolare di polvere e ombra di contatto, nessuna memoria | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
@@ -459,6 +460,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** calcolato in BC7 con mipmap: atlante da 5,6 a 22,4 MB per terra, roccia di una terra da 2,8 a 11,2 MB, Floe 45 MB in meno (tolta una roccia da 4096), terreni invariati. Millisecondi sul PC da misurare. Prima e dopo in `production/qa/evidence/environments/superfici-volume-2026-12-26.jpg`.
 - **Limiti:** il contorno di un pezzo resta quello del modello. Dove l'UV è stirata più di 3-7 volte (alcune travi e bugne) o il pezzo è dipinto con pochi pixel (foglie, stoffe) la profondità si spegne, altrimenti compaiono puntini. Le parti prese da un tratto stirato dell'atlante restano striate: va rifatta l'UV del modello.
 - **Dove sta:** `assets/art/shaders/kit_relief.gdshaderinc`, `library_rock.gdshaderinc`, `gorge_rock.gdshader`, `src/levels/dressing/library_rock.gd`, foto con `tools/godot/surface_closeups.tscn`.
+
+### Colle di zolla
+- **Origine:** inventata.
+- **Stato:** in uso sul colle del castello di Hollow Plains.
+- **Problema:** oltre 35-50 gradi il terreno passava da solo ad argilla, lo shader ci dipingeva roccia a strati, l'erba si fermava e i moduli di rupe uscivano a riquadri isolati. La tavola mostra zolla secca con poche pietre.
+- **Come funziona:** un disco `ground.turf_hill` [x, z, raggio] nel file di arredo. Dentro, lo shader non dipinge la roccia, `LandGround.paint_turf` stende lo strato d'erba con chiazze di ghiaia e bordo irregolare, e `MeadowMap.flat_at` lascia crescere i ciuffi su pendii più ripidi (la stessa regola vale per i ciuffi e per la mappa della luce). In `cliffs.steeper` [x0, x1, z0, z1, pendenza] i moduli di rupe partono da una pendenza maggiore, così restano in gruppi continui.
+- **Come si usa:** si scrivono i due campi, più regole di pietre e cespugli con `area` e `min_slope`; in `_paint_ground` si chiama `ground.paint_turf(<strato di ghiaia>)` prima delle altre pitture.
+- **Limiti:** un solo colle per terra; i ciuffi restano verticali, quindi sulle pareti a picco serve la rupe.
+- **Dove sta:** `src/levels/dressing/land_ground.gd`, `meadow_map.gd`, `cliff_dressing.gd`, `src/levels/terrain_quality.gd`; prova `tests/unit/levels/test_hill_turf.gd`.
 
 ### Cortecce con rilievo inciso nel tronco
 - **Origine:** adattata
