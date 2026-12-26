@@ -111,6 +111,22 @@ func _build(data: Dictionary) -> void:
 		item.carry = float(spec.get("carry", 0.5))
 		item.fall = float(spec.get("fall", 0.0))
 		item.box = _vector(spec["box"])
+	_add_sounds(data)
+
+
+## Cloths, signs and hives of the land are heard too.
+func _add_sounds(data: Dictionary) -> void:
+	var sounds := AirSounds.new()
+	var layout := _world.get("layout") as StillmereLayout
+	if layout != null:
+		sounds.add_pieces(layout.data.get("objects", []), Callable(_world, "height_at"))
+	var first := (data.get("flocks", []) as Array).size()
+	var swarms: Array = data.get("swarms", [])
+	for i in swarms.size():
+		if AirSounds.HUMMING in String(swarms[i].get("name", "")):
+			var item := items[first + i]
+			sounds.add_hive(item.node.position, func() -> float: return item.shown)
+	add_child(sounds)
 
 
 func _add(node: MultiMeshInstance3D, spec: Dictionary, key: StringName, fade: float) -> Item:
