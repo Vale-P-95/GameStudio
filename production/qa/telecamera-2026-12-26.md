@@ -12,7 +12,7 @@ Le nove stanze di Cedar Deep, con la telecamera di prima: 82 scatti gravi e 2 cr
 ## Cause e correzioni
 
 - **Argano, ingranaggi, archi e volte della Sentina.** Sporgono 35-50 cm dai muri e non hanno un corpo solido: la telecamera ci entrava. Ora 38 pezzi hanno i muri come disegnati, solo per la telecamera (`CameraWalls`), e tre grate piene di buchi sono una scatola sola. Dare un corpo solido anche a Wren è stato provato e scartato: gli scatti salivano a 23.
-- **I 5 «tremolii» di Scrivenhold sul PC** erano sobbalzi laterali di 5-6 cm, visibili anche nel cloud. Quando un muro toglieva spazio sopra la spalla, la vista partiva di lato a velocità piena. Inoltre, quando la distanza si accorciava di colpo, il ritardo con cui la vista segue Wren si recuperava in un solo balzo. Ora tutti e due partono e si fermano dolcemente. I 3 rimasti sono i passi di Wren sul ponte del canale (-9, 3, 33).
+- **I 5 «tremolii» di Scrivenhold sul PC** erano sobbalzi laterali di 5-6 cm, visibili anche nel cloud. Quando un muro toglieva spazio sopra la spalla, la vista partiva di lato a velocità piena. Inoltre, quando la distanza si accorciava di colpo, il ritardo con cui la vista segue Wren si recuperava in un solo balzo. Ora tutti e due partono e si fermano dolcemente. Ne restano 3: due sul ponte del canale (-9, 3, 33), dove è Wren stessa a muoversi di scatto, e uno di 5 cm a (36, 2, 53).
 - **Casa tonda a ovest di Cedar Deep.** Lo stendino appeso attorno alla stufa finiva davanti all'obiettivo: copriva Wren e mostrava l'interno vuoto del legno. In tutte le stanze ciò che sta a meno di 60 cm dall'obiettivo ora si dissolve; muri, soffitti e pavimento no.
 
 ## Restano
