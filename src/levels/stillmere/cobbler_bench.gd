@@ -21,7 +21,7 @@ func _ready() -> void:
 	_speaker.max_distance = HEARD_WITHIN
 	_speaker.unit_size = 5.0
 	add_child(_speaker)
-	var station := Station.create(tr("The little hammer") + "  [{key}]", 2.4)
+	var station := Station.create("The little hammer", 2.4, "  [{key}]")
 	station.name = "Station"
 	station.used.connect(visit)
 	add_child(station)
