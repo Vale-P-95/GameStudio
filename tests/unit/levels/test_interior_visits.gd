@@ -252,8 +252,19 @@ func test_the_elders_house_is_found_by_where_it_stands() -> void:
 		FileAccess.get_file_as_string(EightValesWorld.ROOMS_PATH)
 	)
 	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
-	var on_shelf := HouseRooms.ways_of(table, "mountain_house_red_1", Vector2(18, -54), door)
-	var in_lane := HouseRooms.ways_of(table, "mountain_house_red_0", Vector2(28, -17), door)
+	# The elders live in the red house of the upper terrace, the weaver in the one of the lane below.
+	var layout: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(EightValesWorld.DATA_DIR + "eight_vales_layout.json")
+	)
+	var red := (layout["objects"] as Array).filter(
+		func(house: Dictionary) -> bool: return house["k"] == "mountain_house_red"
+	)
+	assert_array(red).has_size(2)
+	red.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["y"] < b["y"])
+	var lane := Vector2(red[0]["x"], red[0]["z"])
+	var shelf := Vector2(red[1]["x"], red[1]["z"])
+	var on_shelf := HouseRooms.ways_of(table, "mountain_house_red_1", shelf, door)
+	var in_lane := HouseRooms.ways_of(table, "mountain_house_red_0", lane, door)
 	assert_str(on_shelf[0]["room"]).is_equal("ev_elders_house")
 	assert_str(in_lane[0]["room"]).is_equal("ev_weaver_house")
 	assert_array(HouseRooms.ways_of(table, "mill_0", Vector2.ZERO, door)).is_empty()
