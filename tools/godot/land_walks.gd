@@ -31,7 +31,8 @@ const AHEAD := 9.0
 const SQUARES := 40
 const WALKS := "res://tools/godot/walks.json"
 ## Frames drawn before a walk begins: the first ones are still missing things.
-const SETTLING := 4
+## The light of the painted sky is worked out in ten of them, and then comes all at once.
+const SETTLING := 16
 ## Smallest step of a square that counts (0 to 255), and how many times its neighbours'.
 const FAINT := 2.5
 const TIMES := 3.0
