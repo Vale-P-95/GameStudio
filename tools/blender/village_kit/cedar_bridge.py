@@ -88,4 +88,5 @@ def br_span(R):
 
 
 BRIDGE['forest_rope_bridge'] = br_span
+BARE.add("forest_tool_shed")                       # pavimento di assi: i ciuffi lo bucherebbero, li mette la tettoia fuori dal bordo
 BARE.update(BRIDGE)                                # sta in aria: niente erba ai piedi
