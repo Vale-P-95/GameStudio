@@ -874,9 +874,11 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 
 23 suoni scelti da Valerio su 38 prove, `eleven_text_to_sound_v3`, circa 60 crediti: passo sulla sabbia (3 varianti su 4 ricavate dai file di oggi), scopa, corda ritorta, mangime, lenza, telaio, incudine, impasto, intaglio, fuso. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-5.md](prompts/audio-lotto-2026-12-26-5.md).
 
-### Tema di Cedar Deep, prova del 26/12 (ElevenLabs): scelto quello con il filmato
+25 suoni scelti da Valerio su 36 prove, `eleven_text_to_sound_v3`, circa 51 crediti: lama su pelle, corteccia e guscio, maglio e correggiato, schivata perfetta, passi di kappa e Humbaba, coltello che squama il pesce. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-6.md](prompts/audio-lotto-2026-12-26-6.md).
 
-Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. Quello con il filmato è nel gioco (`audio/music/mus_cedar_deep_theme_01.ogg`). Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Va dichiarato come AI su Steam.
+### Tema di Cedar Deep, prova del 26/12 (ElevenLabs), non ancora scelto
+
+Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. **Poi scelto da Valerio** quello con il filmato, che è nel gioco (`audio/music/mus_cedar_deep_theme_01.ogg`). Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Va dichiarato come AI su Steam.
 
 ### Temi delle altre terre e combattimento, 26/12 (ElevenLabs)
 

@@ -29,6 +29,7 @@ const WORK: Dictionary[StringName, String] = {
 	&"Knead": "res://audio/sfx/sfx_work_knead_%02d.wav",
 	&"Sitting_Whittle": "res://audio/sfx/sfx_work_whittle_%02d.wav",
 	&"Spin_Thread": "res://audio/sfx/sfx_work_spindle_%02d.wav",
+	&"Gut_Fish": "res://audio/sfx/sfx_work_fish_%02d.wav",
 }
 
 ## The six pulls of the two hands on a rope.
@@ -62,6 +63,7 @@ const STROKES: Dictionary[StringName, Array] = {
 	&"Knead": [0.05, 0.376, 0.69],
 	&"Sitting_Whittle": [0.071, 0.393, 0.738],
 	&"Spin_Thread": [0.056, 0.185, 0.3225],
+	&"Gut_Fish": [0.39, 0.48],
 }
 
 var _villager: Villager
