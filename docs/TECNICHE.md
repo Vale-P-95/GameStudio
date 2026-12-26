@@ -483,8 +483,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** il giro delle porte del collaudatore chiede la terra intera, con texture e personaggi: nel cloud sono centinaia di MB da scaricare.
 - **Come funziona:** costruisce solo gli oggetti entro 14 m dagli edifici, senza immagini. Davanti a ogni porta cerca il pavimento con un raggio e prova se una capsula grande come Wren ci sta.
 - **Come si usa:** `godot --headless --path . -s res://tools/godot/doors_check.gd -- narrows`. Bastano i `.glb` e i `_collision.glb`.
+- **La strada fino alla porta (26/12/2026):** scrive `alone` accanto a una porta a cui non si arriva a piedi da 6 m, con lo stesso riempimento del pavimento del collaudatore. È giusto per una porta su un ballatoio che si apre da dentro, sbagliato per una porta di strada.
+- **Il giro completo con Wren:** `playtester.tscn -- <terra> <cartella> check=rooms` funziona anche in un lavoro di GitHub, che ha già la cache degli asset: quattro terre insieme in circa 20 minuti, senza scaricare nulla nel cloud. Il lavoro si aggiunge al ramo e si toglie prima dell'unione.
 - **Misurato:** da 6 a 47 porte in meno di un minuto. Alle Strette ha trovato soglie sospese fino a 70 cm e tre porte chiuse da reti ad asciugare.
-- **Limiti:** non prova la strada per arrivare alla porta né l'interno della stanza; i corpi più grossi della forma vera danno falsi allarmi.
+- **Limiti:** non prova l'interno della stanza; i corpi più grossi della forma vera danno falsi allarmi.
 - **Dove sta:** `tools/godot/doors_check.gd`.
 
 ### Acqua sotto un villaggio

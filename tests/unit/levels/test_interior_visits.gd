@@ -166,6 +166,27 @@ func test_waking_up_at_the_spawn_point_leaves_the_room() -> void:
 	assert_bool(building.visible).is_true()
 
 
+func test_between_two_doors_of_a_corner_the_nearest_one_answers() -> void:
+	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
+	player.collision_layer = 2
+	var collider := CollisionShape3D.new()
+	collider.shape = SphereShape3D.new()
+	player.add_child(collider)
+	add_child(player)
+	var building: Node3D = auto_free(Node3D.new())
+	add_child(building)
+	var visits: InteriorVisits = auto_free(InteriorVisits.new())
+	visits.setup(player, null, [building])
+	add_child(visits)
+	var one := {"at": [0, 0, 0], "yaw": 0.0, "width": 1.0, "room": "bakery"}
+	var other := one.merged({"at": [0.9, 0, 0], "room": "herbalist"}, true)
+	visits.add_building(building, [one, other])
+	for door: Dictionary in [one, other]:
+		player.position = InteriorVisits.doorstep(door).origin
+		await _settle()
+		assert_str(String(visits.offered())).is_equal(door["room"])
+
+
 func _settle() -> void:
 	for i in 4:
 		await get_tree().physics_frame

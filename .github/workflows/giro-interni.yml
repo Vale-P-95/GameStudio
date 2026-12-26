@@ -140,7 +140,7 @@ jobs:
           for land in narrows floe hollow_plains scrivenhold; do
             echo "== $land"; tail -3 "giro-$land.log" | cut -c1-300
             timeout 600 godot --headless --path . -s res://tools/godot/doors_check.gd -- $land \
-              > "porte-$land.log" 2>&1; grep -a '^DOORS\|^FAULT' "porte-$land.log"
+              > "porte-$land.log" 2>&1; grep -a '^DOORS\|^NO \|alone' "porte-$land.log"
           done
           find giro -type f | head -50
           cat giro/*/resoconto.md || true

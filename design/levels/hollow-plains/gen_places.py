@@ -353,7 +353,7 @@ def lived_village(pl, near_road):
     s.house("shop_potter", -329.2, 59.2, s=1.3)
     s.house("house_tower", -338.2, 60.8, cellar=True, s=1.35)     # la torre dal tetto blu, sopra il muro del cortile
     s.house("joinery", -347.6, 59.6)
-    s.house("windmill_wood", -355.0, 77.0, look=(-320, 77), s=1.5)   # le pale spuntano sopra il carradore
+    s.house("windmill_wood", -353.2, 77.0, look=(-320, 77), s=1.5)   # le pale spuntano sopra il carradore
     # la strada dell'ovest: scuderia e bottaio fanno da ingresso al cortile
     s.house("stables", -360.5, 61.4)
     s.house("cooperage", -368.6, 79.0, yaw=180, s=1.3)
