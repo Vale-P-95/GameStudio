@@ -43,6 +43,53 @@ const TREAD := 0.5
 const DOOR := Vector2(4.0, 3.4)
 ## Where the furnishings of each zone are listed.
 const DRESSING := "res://src/levels/sentina/data/dressing/"
+## Pieces that hang on a wall or a vault and stick out of it: the camera meets them as drawn.
+const CAMERA_WALLS: Array[String] = [
+	"approdo_stair_arch",
+	"chiuse_gears",
+	"chiuse_lunette",
+	"chiuse_vault",
+	"chiuse_weights",
+	"chiuse_winch",
+	"east_hall_door",
+	"east_pit_arch",
+	"east_vault_rib",
+	"east_wheel_door",
+	"gola_wall_door",
+	"kappa_arch",
+	"kappa_grate_winch",
+	"kappa_niche",
+	"sala_gable_frame",
+	"sala_gallery",
+	"sala_hearth_dress",
+	"sala_window",
+	"sala_window_low",
+	"scala_rampa_north",
+	"scala_rampa_south",
+	"scala_salita_east",
+	"scala_salita_west",
+	"sotto_corridor_brace",
+	"sotto_door_head",
+	"sotto_rib",
+	"sotto_rib_door",
+	"sotto_shield_rail",
+	"sotto_vault_boards",
+	"volte_arch",
+	"volte_recess",
+	"volte_vault_a",
+	"volte_vault_b",
+	"volte_vault_c",
+	"volte_vault_end",
+	"west_gable_truss",
+	"west_vault",
+	"west_vault_end",
+]
+## Grates, full of gaps: for the camera each is one box.
+const CAMERA_BOXES: Array[String] = [
+	"approdo_gate",
+	"east_big_grate",
+	"gola_portcullis",
+]
 ## Furnishings that give light: position in the model, energy and reach.
 const LAMPS := {
 	"wall_lantern": [Vector3(0.0, -0.2, 0.6), 1.5, 7.5],
@@ -92,6 +139,7 @@ var _swim: AnimatableBody3D
 var _wheel: Node3D
 var _gates: Dictionary[StringName, Array] = {}
 var _materials: Dictionary[String, StandardMaterial3D] = {}
+var _camera_walls := CameraWalls.new()
 var _from := 0.0
 var _to := 0.0
 var _clock := -1.0
@@ -563,6 +611,11 @@ func _build_model(placed: Dictionary) -> void:
 	model.position = _vec(placed["at"])
 	model.rotation_degrees.y = placed["turn"]
 	add_child(model)
+	var boxed: bool = placed["model"] in CAMERA_BOXES
+	if boxed or placed["model"] in CAMERA_WALLS:
+		var drawn := _camera_walls.box_of(model) if boxed else _camera_walls.body_of(model)
+		drawn.transform = model.transform
+		add_child(drawn)
 	for box: Array in placed["solids"]:
 		var size := Vector3(box[3], box[3], box[3])
 		if box.size() > 4:
@@ -712,6 +765,7 @@ func _build_player() -> void:
 	player.reset_physics_interpolation()
 	if player.camera_rig != null:
 		player.camera_rig.yaw = deg_to_rad(layout.data["spawn_yaw_deg"])
+		player.camera_rig.drawn_walls = true
 		player.camera_rig.water = func(_at: Vector3) -> float: return water_level
 
 

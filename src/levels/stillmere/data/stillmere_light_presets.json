@@ -7,6 +7,11 @@
   "leaves": {"amount": 34, "colors": ["#A8A84A", "#C49A3C", "#7C8F45"]}
  },
  "day_cycle": {
+  "cloud_belt": "veils",
+  "belt_turn": 0,
+  "range": {"name": "stillmere", "air": 6.0, "mist": 0.85, "mist_top": 2.4, "haze": 0.85},
+  "belt_soft": 1.7, "belt_gain": 0.8, "ceiling_from": 0.0,
+  "belt_opacity": 0.8,
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte con alba e tramonto (D-056). Ore dei preset della bibbia visiva; il tempo atmosferico (overcast, tarantasio) ferma l'orologio",
   "showers": {"chance": 0.45, "hours": 2.5, "peak": 0.85},
   "fog_aerial": 0.45,

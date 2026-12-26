@@ -69,6 +69,7 @@ func test_the_wood_of_the_kits_wears_the_bark_of_its_land() -> void:
 		"hold_arch_garden_tree": "linden_city",
 		"marsh_wish_willow": "willow_marsh",
 		"dead_tree": "oak_dry",
+		"forest_root_pool": "cedar_giant",
 		"castle_keep": "thorn_plains",
 		"fallen_trunk": "oak_dry",
 		"old_stump": "oak_plains",

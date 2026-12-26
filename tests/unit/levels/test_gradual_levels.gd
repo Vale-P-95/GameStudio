@@ -85,6 +85,22 @@ func test_a_lone_tree_carries_two_levels_only_while_it_changes() -> void:
 		assert_float(data["lods"][0]["edge_length"]).is_less(0.001)
 
 
+func test_a_model_with_its_far_version_inside_draws_it_from_afar() -> void:
+	var near := SphereMesh.new()
+	var far := SphereMesh.new()
+	far.radial_segments = 8
+	far.rings = 4
+	var both := LodMesh.with_far(near, far, 90.0)
+	var lods: Array = RenderingServer.mesh_get_surface(both.get_rid(), 0)["lods"]
+	assert_int(lods.size()).is_equal(1)
+	assert_float(float(lods[0]["edge_length"])).is_equal_approx(
+		90.0 * LodMesh.PIXEL_AT_ONE_METRE, 0.0001
+	)
+	assert_int(both.surface_get_array_index_len(0)).is_equal(near.get_faces().size())
+	# The heavier one is never put inside the lighter one.
+	assert_object(LodMesh.with_far(far, near, 90.0)).is_same(far)
+
+
 func test_a_far_block_has_the_same_leaves_as_the_cells_it_replaces() -> void:
 	# The last level alone, and inside the mesh that has them all.
 	var block := TreeLibrary.mesh("tree_alder_a", "alder", [200.0], 2)
