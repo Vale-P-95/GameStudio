@@ -12,12 +12,12 @@
  "keys": [
   {"hour": 0, "sigma": 0.014, "height": 12, "far_sigma": 0.0008, "sun_tint": "#8FA0C8", "shade_tint": "#3E4C66", "sun_gain": 1.2, "shade_gain": 1.0, "flow_gain": 0.8},
   {"hour": 5, "sigma": 0.018, "height": 13, "far_sigma": 0.0008, "sun_tint": "#C8AEA0", "shade_tint": "#4C6494", "sun_gain": 2.0, "shade_gain": 1.2, "flow_gain": 0.6},
-  {"hour": 7, "sigma": 0.024, "height": 60.0, "far_sigma": 0.004, "sun_tint": "#E0A860", "shade_tint": "#5975AE", "sun_gain": 18.0, "shade_gain": 1.6, "flow_gain": 0.35},
-  {"hour": 9, "sigma": 0.024, "height": 60.0, "far_sigma": 0.004, "sun_tint": "#DCAA58", "shade_tint": "#5975AE", "sun_gain": 22.0, "shade_gain": 1.6, "flow_gain": 0.25},
-  {"hour": 11, "sigma": 0.024, "height": 60.0, "far_sigma": 0.004, "sun_tint": "#D3AB61", "shade_tint": "#4C74C4", "sun_gain": 13.0, "shade_gain": 1.6, "flow_gain": 0.8},
-  {"hour": 12.5, "sigma": 0.024, "height": 60.0, "far_sigma": 0.004, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 12.0, "shade_gain": 1.6, "flow_gain": 0.45},
-  {"hour": 15, "sigma": 0.024, "height": 60.0, "far_sigma": 0.004, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 13.0, "shade_gain": 1.6, "flow_gain": 0.5},
-  {"hour": 18, "sigma": 0.024, "height": 60.0, "far_sigma": 0.004, "sun_tint": "#E09650", "shade_tint": "#5C66A4", "sun_gain": 12.0, "shade_gain": 1.6, "flow_gain": 0.6},
+  {"hour": 7, "sigma": 0.024, "height": 18.0, "far_sigma": 0.004, "sun_tint": "#E0A860", "shade_tint": "#5975AE", "sun_gain": 18.0, "shade_gain": 1.6, "flow_gain": 0.35},
+  {"hour": 9, "sigma": 0.024, "height": 18.0, "far_sigma": 0.004, "sun_tint": "#DCAA58", "shade_tint": "#5975AE", "sun_gain": 22.0, "shade_gain": 1.6, "flow_gain": 0.25},
+  {"hour": 11, "sigma": 0.024, "height": 18.0, "far_sigma": 0.004, "sun_tint": "#D3AB61", "shade_tint": "#4C74C4", "sun_gain": 13.0, "shade_gain": 1.6, "flow_gain": 0.8},
+  {"hour": 12.5, "sigma": 0.024, "height": 18.0, "far_sigma": 0.004, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 12.0, "shade_gain": 1.6, "flow_gain": 0.45},
+  {"hour": 15, "sigma": 0.024, "height": 18.0, "far_sigma": 0.004, "sun_tint": "#D3AB61", "shade_tint": "#5377BC", "sun_gain": 13.0, "shade_gain": 1.6, "flow_gain": 0.5},
+  {"hour": 18, "sigma": 0.024, "height": 18.0, "far_sigma": 0.004, "sun_tint": "#E09650", "shade_tint": "#5C66A4", "sun_gain": 12.0, "shade_gain": 1.6, "flow_gain": 0.6},
   {"hour": 20.5, "sigma": 0.016, "height": 12, "far_sigma": 0.0008, "sun_tint": "#A89AB0", "shade_tint": "#4A5272", "sun_gain": 1.5, "shade_gain": 1.1, "flow_gain": 0.8}
  ],
  "mist": {

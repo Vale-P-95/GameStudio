@@ -135,7 +135,7 @@ Gli altri bersagli di `metro/resa.py` vanno rimisurati con questa taratura. Tram
 
 **Dopo la luce nuova (PR 792 e 796), Cedar 25/12 notte.** I numeri qui sopra valgono per la taratura di prima. Cedar ora usa `land_colours` e le chiome (`canopy_*`); vista `villaggio_tavola` per il confronto con la tavola 02.
 
-**Stillmere e Narrows, 25/12 sera** (fatte prima della luce nuova, da rifare)**.** Foto in `out/` (`stillmere_*`, `narrows_*`): mattina, ora della tavola, tramonto e notte, non ogni vista a ogni ora.
+**Stillmere e Narrows, 25/12 sera** (rifatte il 26/12 con la luce nuova; Stillmere usa `land_colours`, Narrows no, perché la nebbia della terra lì veniva grigia e la tavola vuole rupi lontane turchesi)**.** Foto in `out/` (`stillmere_*`, `narrows_*`): mattina, ora della tavola, tramonto e notte, non ogni vista a ogni ora.
 Il nero vicino (5% più scuro del quinto basso dell'immagine, misura diversa da quella di Cedar) cambia al massimo di 1,4 in su e 2,2 in giù.
 
 ## Difetti aperti

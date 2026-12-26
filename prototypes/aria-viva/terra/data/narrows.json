@@ -9,15 +9,15 @@
   "floor_on_water": true, "floor_reach_m": 60.0, "floor_share": 0.1, "floor_follow_s": 4.0
  },
  "keys": [
-  {"hour": 0.0, "sigma": 0.004752, "height": 12.0, "far_sigma": 0.00308, "sun_tint": "#A8C4EC", "shade_tint": "#4A74A8", "sun_gain": 0.3, "shade_gain": 0.8, "flow_gain": 0.5},
-  {"hour": 4.8, "sigma": 0.00594, "height": 12.0, "far_sigma": 0.003696, "sun_tint": "#D8C0C8", "shade_tint": "#7C94C4", "sun_gain": 1.0, "shade_gain": 0.9, "flow_gain": 0.6},
-  {"hour": 6.4, "sigma": 0.007722, "height": 12.0, "far_sigma": 0.004312, "sun_tint": "#FFD2AC", "shade_tint": "#86A8CC", "sun_gain": 0.7, "shade_gain": 1.1, "flow_gain": 0.7},
-  {"hour": 9.0, "sigma": 0.005346, "height": 13.0, "far_sigma": 0.004312, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 1.0, "shade_gain": 1.35, "flow_gain": 0.5},
-  {"hour": 13.0, "sigma": 0.004158, "height": 14.0, "far_sigma": 0.004004, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 0.8, "shade_gain": 1.35, "flow_gain": 0.3},
-  {"hour": 15.5, "sigma": 0.004455, "height": 14.0, "far_sigma": 0.004312, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 0.6, "shade_gain": 1.35, "flow_gain": 0.35},
-  {"hour": 17.8, "sigma": 0.00594, "height": 13.0, "far_sigma": 0.00462, "sun_tint": "#FFB47C", "shade_tint": "#8FA2D0", "sun_gain": 0.5, "shade_gain": 1.1, "flow_gain": 0.4},
-  {"hour": 19.2, "sigma": 0.00594, "height": 12.0, "far_sigma": 0.004312, "sun_tint": "#E8A494", "shade_tint": "#7C84B8", "sun_gain": 0.6, "shade_gain": 0.9, "flow_gain": 0.5},
-  {"hour": 21.5, "sigma": 0.004752, "height": 12.0, "far_sigma": 0.00308, "sun_tint": "#A8C4EC", "shade_tint": "#4A74A8", "sun_gain": 0.3, "shade_gain": 0.8, "flow_gain": 0.5}
+  {"hour": 0.0, "sigma": 0.005227, "height": 12.0, "far_sigma": 0.004004, "sun_tint": "#A8C4EC", "shade_tint": "#4A74A8", "sun_gain": 0.15, "shade_gain": 0.576, "flow_gain": 0.3},
+  {"hour": 4.8, "sigma": 0.006534, "height": 12.0, "far_sigma": 0.004805, "sun_tint": "#D8C0C8", "shade_tint": "#7C94C4", "sun_gain": 0.5, "shade_gain": 0.648, "flow_gain": 0.36},
+  {"hour": 6.4, "sigma": 0.008494, "height": 12.0, "far_sigma": 0.005606, "sun_tint": "#FFD2AC", "shade_tint": "#86A8CC", "sun_gain": 0.35, "shade_gain": 0.792, "flow_gain": 0.42},
+  {"hour": 9.0, "sigma": 0.005881, "height": 13.0, "far_sigma": 0.005606, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 0.5, "shade_gain": 0.972, "flow_gain": 0.3},
+  {"hour": 13.0, "sigma": 0.004574, "height": 14.0, "far_sigma": 0.005205, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 0.4, "shade_gain": 0.972, "flow_gain": 0.18},
+  {"hour": 15.5, "sigma": 0.004901, "height": 14.0, "far_sigma": 0.005606, "sun_tint": "#CBEADC", "shade_tint": "#5CBCC8", "sun_gain": 0.3, "shade_gain": 0.972, "flow_gain": 0.21},
+  {"hour": 17.8, "sigma": 0.006534, "height": 13.0, "far_sigma": 0.006006, "sun_tint": "#FFB47C", "shade_tint": "#8FA2D0", "sun_gain": 0.6, "shade_gain": 1.15, "flow_gain": 0.24},
+  {"hour": 19.2, "sigma": 0.006534, "height": 12.0, "far_sigma": 0.005606, "sun_tint": "#E8A494", "shade_tint": "#7C84B8", "sun_gain": 0.6, "shade_gain": 1.15, "flow_gain": 0.3},
+  {"hour": 21.5, "sigma": 0.005227, "height": 12.0, "far_sigma": 0.004004, "sun_tint": "#A8C4EC", "shade_tint": "#4A74A8", "sun_gain": 0.15, "shade_gain": 0.576, "flow_gain": 0.3}
  ],
  "mist": {
   "rises": [18.0, 23.0], "burns": [6.5, 10.0], "left_at_noon": 0.3,
@@ -25,7 +25,7 @@
   "birth_per_hour": 0.4, "death_per_hour": 1.0, "over_water": 6.0
  },
  "quality": 1,
- "effect": {"cloud_on_ground": 0.6, "low_ramp": [8, 45], "fog_near": [2, 18], "high_ramp": [50, 420], "high_height": 40.0, "noise_strength": 0.3, "sun_fade": 0.0, "fog_gain": 0.8, "cloud_depth": 0.4, "fog_sun_gain": 1.3},
+ "effect": {"cloud_on_ground": 0.6, "low_ramp": [8, 45], "fog_near": [2, 18], "high_ramp": [50, 420], "high_height": 40.0, "noise_strength": 0.3, "sun_fade": 0.0, "fog_gain": 0.8, "cloud_depth": 0.4, "fog_sun_gain": 0.5},
  "flow": {
   "numbers": {"cool_depth": 0.2, "loss_night": 0.003, "loss_day": 0.004, "evaporate": 0.004},
   "water": {"over_water_m": 1.8, "over_land_m": 0.0, "grams": 0.12, "patch_m": 70.0, "born_in_s": 60.0, "every_s": 1.0},

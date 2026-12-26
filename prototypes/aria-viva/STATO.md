@@ -23,13 +23,13 @@ Villaggio al secondo giro con case tonde e bosco fitto (PR 793, 795), luce e col
 - Niente doppi: nebbia del motore, raggi dipinti, fogli di nebbia e ombre dipinte delle nuvole si spengono con l'aria.
 - Con raggi forti i vuoti fra i tronchi diventavano giallo chiaro. Ora oltre una certa distanza il bosco si chiude (`canopy_closes`) e il fondo resta blu; i raggi stanno vicino.
 - `light_most` mette un tetto alla luce dell'aria: una radura al sole resta un velo e i raggi sottili restano forti. Giallo chiaro nella metà alta del villaggio: 0,03% dei punti (0,08% ad aria spenta).
-- **Difetto aperto:** al margine del bosco alle 8:30 il cielo aperto diventa color sabbia.
+- La foschia è alta 18 m: con 60 il cielo aperto al margine del bosco diventava color sabbia.
 - Ogni volta che il bosco cambia, i `canopy_*` vanno rivisti: gli alberi veri fanno già ombra, e due ombre insieme spengono i raggi.
 
 ## Prossimi passi, in ordine
 
 1. Misura in QHD con Wren sul PC (thread "Eliminare scatti, pop-in e lampi"): millisecondi, memoria, MSAA 2x.
-2. Stillmere e Narrows: passare a `land_colours`, rifare le foto con la luce nuova e l'`aria/` di oggi. Stillmere sul PC è già al limite (4443 MB, 16,95 ms): misurare memoria e millisecondi prima di unire.
+2. Stillmere e Narrows sono tarate sulla luce nuova (foto del 26/12). Stillmere sul PC è già al limite (4443 MB, 16,95 ms): misurare memoria e millisecondi prima di unire.
 3. `LocalAir.advance` fuori da GDScript (circa 1,1 ms di processore).
 4. Le altre terre: una scheda in `terra/data/` per ognuna; pioggia mai guardata.
 5. Prima di accenderla nel gioco: D-026 e D-053 escludono la volumetrica, serve la decisione di Valerio.
