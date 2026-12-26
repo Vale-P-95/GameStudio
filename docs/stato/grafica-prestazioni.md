@@ -3,8 +3,9 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
-- Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 89 materiali.
+- Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 99 materiali.
 - Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
 - In corso: aria con volume (732), rilievo vero, texture caricate quando servono.
 - Cespugli, erba alta e alberi passano da un modello all'altro in modo graduale, in tutte le terre ([scheda](../TECNICHE.md#passaggio-graduale-tra-i-modelli-delle-piante), E-180, E-182). Costo in millisecondi sul PC da misurare.

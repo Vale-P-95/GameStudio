@@ -377,7 +377,9 @@ func _material_for(rule: Dictionary) -> Material:
 		spec["fade_out"] = [reach * 0.72, reach * 0.95]
 		return GrassRing.plant_material(spec, _patches, String(rule["shape"]))
 	if rule.has("stone"):
-		return stone_material(rule["stone"])
+		var rock := stone_material(rule["stone"])
+		rock.set_shader_parameter("foot", float(rule.get("sink", 0.0)))
+		return rock
 	if rule.has("wind"):
 		return wind_material(rule["wind"])
 	if rule.get("textured", false):
@@ -388,12 +390,15 @@ func _material_for(rule: Dictionary) -> Material:
 	return paint
 
 
-## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional).
+## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional) and the
+## rock of the library it names (see LibraryRock).
 static func stone_material(stone: Dictionary) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.shader = STONE_SHADER
 	for key: String in stone:
-		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+		if not key.begins_with("library"):
+			paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+	LibraryRock.wear(paint, stone)
 	paint.set_shader_parameter("moss", 1.0 if stone.has("moss") else 0.0)
 	return paint
 

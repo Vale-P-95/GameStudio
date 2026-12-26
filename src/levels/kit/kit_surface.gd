@@ -9,12 +9,13 @@ const LIMESTONE := LIMESTONE_DIR + "scrivenhold_limestone_%s.webp"
 const LIMESTONE_TINT := Color(0.86, 0.86, 0.9)
 const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
-## Atlas of the buildings of one land, same layout as the village one (tools land_atlas.py).
-const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s.png"
+## Atlas of the buildings of one land, same layout as the village one (tools land_atlas.py):
+## `albedo`, and `volume` with slope, height and hollows (tools atlas_volume.py).
+const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s"
 ## Atlas of the house kit (fences, dry stone, hay) of Hollow Plains, same layout as hp_house_kit
 ## (tools atlas_house_kit.py).
 const PLAINS_HOUSE_DIR := "res://assets/art/3d/environments/hollow_plains/hollow_plains_house/"
-const PLAINS_HOUSE := PLAINS_HOUSE_DIR + "hollow_plains_house_%s.png"
+const PLAINS_HOUSE := PLAINS_HOUSE_DIR + "hollow_plains_house_%s"
 
 static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
@@ -58,14 +59,17 @@ static func _dress(made: ShaderMaterial) -> void:
 	# A land atlas would bleach it, so in any other land it keeps the textures of its model.
 	var house := albedo.resource_path.contains("hp_house_kit")
 	if house and land == "hollow_plains":
-		albedo = load(PLAINS_HOUSE % "albedo")
-		relief = load(PLAINS_HOUSE % "relief")
-		orm = load(PLAINS_HOUSE % "orm")
+		albedo = load(PLAINS_HOUSE % "albedo.png")
+		relief = load(PLAINS_HOUSE % "volume.webp")
+		orm = load(PLAINS_HOUSE % "orm.png")
 	elif not house and land != "":
-		albedo = load(LAND_ATLAS % [land, land, land, "albedo"])
-		relief = load(LAND_ATLAS % [land, land, land, "relief"])
+		albedo = load(LAND_ATLAS % [land, land, land, "albedo.png"])
+		relief = load(LAND_ATLAS % [land, land, land, "volume.webp"])
 	made.set_shader_parameter("albedo_atlas", albedo)
 	made.set_shader_parameter("normal_atlas", relief)
+	# The texture of a model is a plain slope map: it holds no height.
+	var deep := relief != null and relief.resource_path.ends_with("volume.webp")
+	made.set_shader_parameter("volume", 1.0 if deep else 0.0)
 	made.set_shader_parameter("orm_atlas", orm)
 
 

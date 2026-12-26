@@ -1,0 +1,17 @@
+{
+  "plaster": {
+    "face": "face_clay_plaster",
+    "scale": 1.0,
+    "start": [
+      0.1,
+      0.2
+    ],
+    "rgb": [
+      213,
+      194,
+      162
+    ],
+    "hue": 1.0,
+    "stain": 0.5
+  }
+}
