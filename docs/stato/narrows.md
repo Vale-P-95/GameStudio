@@ -24,7 +24,6 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Problemi aperti
 - Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, bordo netto dell'acqua, ciuffi neri alla base del palo.
-- La porta della casa-barca sopra la scala grande (42,0; 2,4) risulta non raggiungibile a piedi da 6 m in `doors_check.gd`: era così anche prima delle forme nuove, va guardata nel gioco.
 - Vista terrazze in QHD 17,88 ms, sopra il limite.
 - Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
 - Dalla tavola mancano la fila di case contro la rupe, i pini contorti e l'osservatorio a padiglione.
