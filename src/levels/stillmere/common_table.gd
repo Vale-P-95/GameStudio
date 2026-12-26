@@ -13,8 +13,8 @@ const CANDLE_ENERGY := 0.7
 ## The flame of the candle model: height over the table top and halo around it (m).
 const WICK := 0.16
 const CANDLE_HALO := 0.22
-## Beyond this the small halos of the candles are not drawn (m).
-const GLOW_SEEN := 30.0
+## Beyond this the small halos of the candles are not drawn (m): past their own fade.
+const GLOW_SEEN := LanternPost.GLOW_SEEN
 
 ## The diners' places on the benches of the long table.
 const SEATS: Array[Vector3] = [
