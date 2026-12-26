@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- Chiome e foglie più piene e dettagliate da vicino: 53 piante e 6 pezzi dei villaggi nelle sette terre; +5,6 MB di texture ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
 - Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 99 materiali.
@@ -13,6 +12,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Tutte le vernici di una terra si preparano durante il caricamento ([scheda](../TECNICHE.md#vernici-di-una-terra-preparate-in-caricamento)); nei momenti della trama la luce scivola in 5 secondi ([scheda](../TECNICHE.md#luce-che-scivola-nei-momenti-della-trama)); le case tengono il modello ricco fino a 29-34 m (7-14% di triangoli in più a Narrows); gli oggetti semplici fanno di nuovo ombra. Millisecondi da misurare sul PC.
 - Geometria da vicino: sassi e foglie veri nelle Pianure, scaglie del Tarantasio. Prototipi pronti, fermi in attesa della misura in QHD ([stato](../../prototypes/geometria-fitta/STATO.md)).
 - Tavolozza per terra, luce d'ombra dal cielo e sfumature senza bande: accese in cinque terre, costo in QHD da misurare (si confronta con `--no-land-grade`).
+- Chiome e foglie più piene e dettagliate da vicino: 53 piante e 6 pezzi dei villaggi nelle sette terre; +5,6 MB di texture ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 
 ## Decisioni e perché
 - Obiettivo 1080p sotto 16,7 ms sulla GTX 1660 Super, memoria video sotto il tetto con Wren e armi in scena.

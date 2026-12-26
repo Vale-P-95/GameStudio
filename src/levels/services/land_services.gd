@@ -76,7 +76,7 @@ func _rest(row: Dictionary) -> Area3D:
 
 
 func _counter(row: Dictionary) -> Station:
-	var station := Station.create(tr(row["prompt"]), float(row["radius"]))
+	var station := Station.create(row["prompt"], float(row["radius"]))
 	station.used.connect(func(_player: Node3D) -> void: open(row))
 	return station
 

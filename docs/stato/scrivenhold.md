@@ -3,7 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- Chiome e foglie più piene e dettagliate da vicino: tiglio con le lanterne, fiore d'argento e vite a trombe ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
+- **Pezzi sospesi (26/12):** controllati tutti gli edifici: riattaccati pinnacoli, colmi, maniglie, lanterne e travi di 28 modelli `hold_*`, stessi triangoli. Restano: la trave di `hold_mill_house` corretta solo nel `.glb` (rigenerandola torna una fessura di 5 cm), una maniglia di `hold_corner_house` nel LOD2, i vetri rovesciati negli archi di `hold_archive_front_*`.
 - **Superfici con volume (26/12):** calcare e ardesia scalpellati sui palazzi, cubetti del viale posati a mano, mosaico delle piazze e prato nuovi. Alcune bugne restano striate: la loro UV nel modello è stirata. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** piccioni sulla torre dell'orologio e in piazza, corvi della Cancelleria, stendardi del castello e tende del mercato con stoffa simulata. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Viale più vicino alla tavola 07 (26/12):** il palazzo di fondo (`hold_chancellery`) ha portico, timpano, ali con mansarda, padiglioni e torre a gradoni, fronte 46 m; le gallerie (`hold_sky_gallery_long`) poggiano su un arco sottile con mensole a gradoni; tolte le strisce color ceralacca dal selciato del viale. Restano diversi: ali più corte (la piazza è larga 46 m), loggia delle gallerie buia di notte (manca una luce in punta). Prima e dopo: `production/qa/evidence/environments/scrivenhold-viale-2026-12-26.jpg`.
@@ -14,6 +14,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Bottega dei cartai visitabile, con stenditoio al piano di sopra (PR 756).
 - Interni (26/12): stanza del guardiano della chiusa (`hold_mill_house`) e alloggio dei copisti dietro quattro porte delle ali lunghe (`scrivenhold_rooms.json`). Le altre case restano chiuse.
 - Cartai, scalinata dei lampionai, archivi a ovest, borgo; chiostro, montacarichi e torre con una funzione (PR 762).
+- Chiome e foglie più piene e dettagliate da vicino: tiglio con le lanterne, fiore d'argento e vite a trombe ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 
 ## Decisioni e perché
 - Il montacarichi aspetta Wren se è sotto e si chiama dai due capi.

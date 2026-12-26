@@ -3,7 +3,6 @@
 Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- Chiome e foglie più piene e dettagliate da vicino: dieci cedri, acero d'ombra, mirtillo, pigne e felce gigante ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - **Superfici con volume (26/12):** intonaco di argilla e pietra di campo; pareti e massi con fratture, terra rossa e fango nuovi. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Bosco attorno al villaggio (26/12):** 21 cedri di fondo da est a ovest passando per sud (`BOSCO_GIRO`): il cielo aperto tra i tronchi non si vede più dalla strada, dal cortile, dalla terrazza e sotto i cedri. Sottobosco lontano blu-viola invece che verde-azzurro. Memoria uguale. Prima e dopo: `production/qa/evidence/environments/cedar-deep-villaggio-bosco-intorno-2026-12-26.jpg`.
 - **Villaggio dei boscaioli, quarto giro (26/12):** 17 pezzi rifatti sulla tavola 02: tetti ad assi larghe con cuscini di muschio, case tonde dorate su mensole curve, casa alta con balconi, tronchi con gli anelli, scivolo, gru e cavalletto. Strada di fango con solchi e pozze, rupe grigia a blocchi, 11 tronchi e il sottobosco che chiudono il fondo. Ogni dettaglio c'è a tutte le distanze: in 13 pezzi il modello leggero nasce da quello ricco (`RELOD` in `build.py`). Vista della tavola nel cloud: primitive da 4,78 a 4,27 milioni, memoria da 1.996 a 1.985 MB. Prima e dopo: `production/qa/evidence/environments/cedar-deep-villaggio-quarto-giro-2026-12-26.jpg`. Misura sul PC da fare.
@@ -15,6 +14,7 @@ Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima d
 - Villaggio dei boscaioli ricomposto sulla tavola 02: sperone con la casa della campana, strada, ponti, parapetto, vedetta e primo piano da lavoro. Cedri della gola senza più radici sospese. Secondo giro sulle masse: casa alta quasi 18 m sullo sperone, due cedri più grandi con case tonde e scale a chiocciola attorno al tronco, cielo chiuso da 11 cedri lontani, cavalletto grande con la sega. Terzo giro: case tonde a 16,5 m, più vicine e dentro l'inquadratura della tavola.
 - Scala della casa alta (26/12): sbuca in un vano aperto con la sega lunga a riposo, al posto del finto buco nero nel soffitto. Controllo: `tools/godot/stairs_check.gd`.
 - Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
+- Chiome e foglie più piene e dettagliate da vicino: dieci cedri, acero d'ombra, mirtillo, pigne e felce gigante ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 
 ## Decisioni e perché
 - Il bosco usa fino a 65.536 nodi con valori propri, perché oltre il vecchio limite tronchi e ceppi uscivano rossi (E-50).

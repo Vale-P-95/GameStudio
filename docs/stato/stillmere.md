@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- Chiome e foglie più piene e dettagliate da vicino: salici, ontani, farfaraccio, mirto e ranuncoli ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** cinque gru, moscerini sull'acqua, reti e lanterne che dondolano; animali ridotti da 174 a 65 e al massimo 15 svegli insieme (erano 48). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Villaggio ricomposto sulla tavola 05 (26/12):** scafo nero al centro, due case alte dietro, affumicatoio a destra, torre storta in fondo, acqua con le barche fra le case. Solo pezzi spostati, girati, scalati o tolti (`tavola_villaggio.py`): nessun modello e nessuna texture in più, triangoli in calo fra il 9 e il 12%. La torre si sale fino in cima. Prima e dopo: `production/qa/evidence/environments/stillmere-tavola-2026-12-26.jpg`.
@@ -13,6 +12,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - La Sentina (dungeon di Wyrmcrest) ha ambienti interni ed esterni, archi fioriti e intagli (PR 734 e 752).
 - Acqua bassa sotto le palafitte (`village_fen.py`), due case a scafo su pali, torbiera con pontile e barca (`extra_still.py`).
 - Luce portata verso le tavole, rivista due volte il 26/12: di mattina presto il sole sorge accanto alla torre (`sun_turn` 28), il pontile è dorato e le ombre viola, non più brune; terreno più chiaro, sera senza rosa salmone, pontile leggibile di notte.
+- Chiome e foglie più piene e dettagliate da vicino: salici, ontani, farfaraccio, mirto e ranuncoli ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 
 ## Decisioni e perché
 - Meccaniche del dungeon rimandate, nessuna scelta della leva nella Gola, nessun legame con inchiostro o trama nelle tavole (Valerio; finora scritto solo negli appunti del thread).

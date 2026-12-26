@@ -151,9 +151,9 @@ def _lee_steps(mb, R, xa, xb, y0, y1, H, land, zb=-.5, rail_=True):
     return out
 
 
-def _lee_creeper(mb, R, x0, x1, z1, y=0., bloom='#C64F86', k=1.):
-    """Bouganvillea che sale dal vaso: tralci, foglie e brattee."""
-    with put(mb, 0, y, 0): vines(mb, R, [R.uniform(x0, x1) for _ in range(2)], z1, .16, .34, 1.8*k)
+def _lee_creeper(mb, R, x0, x1, z1, y=0., bloom='#C64F86', k=1., wall=None):
+    """Bouganvillea che sale dal vaso: tralci, foglie e brattee. wall = estremi della parete: oltre lo spigolo i tralci ripiegano, non crescono nel vuoto."""
+    with put(mb, 0, y, 0): vines(mb, R, [R.uniform(x0, x1) for _ in range(2)], z1, .16, .34, 1.8*k, fold=wall and (wall[0]+.05, wall[1]-.05))
     if bloom:
         for _ in range(L3(int(46*k), int(20*k), 6)):
             z = R.uniform(z1*.45, z1*1.02); p = Vector((lerp(x0-.3, x1+.3, R.random()), y-R.uniform(.12, .28), z)); ivy_leaf(mb, R, p, (R.gauss(0, .4), -1, .3), R.uniform(.09, .15), bloom, back=False)
@@ -182,7 +182,7 @@ def _lee_tall(cover, col, sg):
         bx = _lee_steps(mb, R, -sg*(X+.35), sg*.35, -Y-1.18, -Y-.10, P, X-.23)
         dc_pot(mb, R, sg*(X-.10), -Y-.45, P, .17, plant='#5C8A3A', bloom='#C64F86'); dc_pot(mb, R, -sg*1.5, -Y-.60, F2, .15, bloom='#E8D9E0')
         dc_pot(mb, R, sg*(X-.12), -Y-1.45, 0, .2, bloom='#D8603C'); lantern(mb, R, sg*.42, -Y-.30, P+1.95); lantern(mb, R, sg*2.05, -Y-.45, 1.75)
-        with put(mb, sg*X, 0, 0, 90*sg): _lee_creeper(mb, R, -1.6, -.7, 5.2, 0, '#C64F86' if sg > 0 else None)
+        with put(mb, sg*X, 0, 0, 90*sg): _lee_creeper(mb, R, -1.6, -.7, 5.2, 0, '#C64F86' if sg > 0 else None, wall=(-Y, Y))
         _lee_chimney(mb, R, -sg*1.1, .9, top+.35, top+rise+1.0); tufts_at(mb, R, -X, X, Y+.15, Y+.4, 0, L3(6, 3, 1))
         return mb, [((-X-.15, -Y-.12, -1.), (X+.15, Y+.15, top+1.0)), ((-1.95, -Y-.95, F2-.3), (1.95, -Y, F2+.9)), *bx]
     return go
@@ -213,7 +213,7 @@ def _lee_long(cover, col, sg):
         for i in range(3): dc_pot(mb, R, sg*(-.9+1.7*i), -Y-.32, P, .16, bloom=('#C64F86', '#E8D9E0', '#D8603C')[i])
         for s_ in (-1, 1): lantern(mb, R, s_*2.05, -Y-G+.10, top-.75)
         goods(mb, R, 0, (('barrel', sg*.15, -Y-.55), ('crate', -sg*.35, -Y-.60), ('trap', sg*3.7, -Y-.6))); lantern(mb, R, 0, -Y-.42, 1.55)
-        with put(mb, sg*X, 0, 0, 90*sg): _lee_creeper(mb, R, -.4, .5, 4.4, 0, '#C64F86')
+        with put(mb, sg*X, 0, 0, 90*sg): _lee_creeper(mb, R, -.4, .5, 4.4, 0, '#C64F86', wall=(-Y, Y))
         _lee_chimney(mb, R, -sg*1.9, .6, top+.7, top+rise+.95, .26); _lee_chimney(mb, R, sg*2.4, .5, top+.7, top+rise+.7, .2)
         return mb, [((-X-.15, -Y-.12, -1.), (X+.15, Y+.15, top+1.0)), ((-X, -Y-G, P-.28), (X, -Y, P)), ((ra, -Y-G+.02, P), (rb, -Y-G+.16, P+.95)), *bx]
     return go
@@ -237,7 +237,7 @@ def _lee_corner(R):
     bx = _lee_steps(mb, R, xb1+.1, xa1+1.25, ya0+.10, yb0-.10, P, 1.12)                             # pianerottolo nell'angolo, davanti alle due porte
     dc_pot(mb, R, xa1+.35, yb0-.30, P, .16, bloom='#E8D9E0'); dc_pot(mb, R, xa0+.15, ya0-.35, 0, .21, bloom='#C64F86'); dc_pot(mb, R, xa1-.10, ya0-.35, 0, .17, bloom='#D8603C')
     lantern(mb, R, xa1+.32, ya0+.95, P+2.0); lantern(mb, R, cx, ya0-.42, 2.05); lantern(mb, R, xb0+2.15, yb0-.35, P+1.95)
-    with put(mb, xb1, 0, 0, 90): _lee_creeper(mb, R, .9, 1.8, 4.5, 0, '#C64F86')
+    with put(mb, xb1, 0, 0, 90): _lee_creeper(mb, R, .9, 1.8, 4.5, 0, '#C64F86', wall=(yb0, yb1))
     cord(mb, sag(Vector((xa1+.05, ya0+.35, F2+.35)), Vector((xb1+.25, ya0+.45, tb+.05)), .16), .014)
     with tint(mb, _LEE_WOOD): log(mb, R, (xb1+.25, ya0+.45, -.4), (xb1+.27, ya0+.45, tb+.15), .07, wob=.1)
     for x, c, ww in ((.95, '#EADFC4', .62), (1.7, '#4E9C94', .5), (2.35, '#EADFC4', .55), (3.05, '#C8553E', .5)):
@@ -269,7 +269,7 @@ def _lee_shop(R):
     with put(mb, 4.35-X, 0, 0): steps_stone(mb, R, -Y-.12, 1.3, 1, .10, .34)
     dc_pot(mb, R, 1.0, -Y-.40, 0, .2, bloom='#C64F86'); dc_pot(mb, R, X-.05, -Y-.42, 0, .17, bloom='#E8D9E0'); goods(mb, R, 0, (('barrel', -X+.15, -Y-.50), ('crate', -X+.85, -Y-.52), ('basket', -X+1.6, -Y-.55)))
     lantern(mb, R, 2.4, -Y-.36, 2.15); lantern(mb, R, .85, -Y-.36, 2.15); _lee_chimney(mb, R, -1.5, .7, top+.9, top+rise+.85, .24)
-    with put(mb, X, 0, 0, 90): _lee_creeper(mb, R, .8, 1.6, 3.3, 0, None)
+    with put(mb, X, 0, 0, 90): _lee_creeper(mb, R, .8, 1.6, 3.3, 0, None, wall=(-Y, Y))
     return mb, [((-X-.15, -Y-.12, -1.), (X+.15, Y+.15, top+1.1)), ((-X+.62, -Y-.62, 0), (-X+2.88, -Y-.1, z+.86))]
 
 
@@ -302,7 +302,7 @@ def _lee_altana(R):
     for s_ in (-1, 1): dc_pot(mb, R, s_*(X-.35), -Y+.10, top+.88, .15, bloom='#C64F86')
     bx = _lee_steps(mb, R, X+.45, -.35, -Y-1.18, -Y-.10, P, 1.75)
     dc_pot(mb, R, -X+.75, -Y-.36, P, .16, bloom='#D8603C'); lantern(mb, R, -.45, -Y-.32, P+1.95); lantern(mb, R, -X+.25, -Y-.42, 1.75); dc_pot(mb, R, -X-.05, -Y-1.4, 0, .2, bloom='#E8D9E0')
-    with put(mb, -X, 0, 0, -90): _lee_creeper(mb, R, -.6, .3, 5.0, 0, '#C64F86')
+    with put(mb, -X, 0, 0, -90): _lee_creeper(mb, R, -.6, .3, 5.0, 0, '#C64F86', wall=(-Y, Y))
     _lee_chimney(mb, R, X-.55, 1.3, top+.5, zt+.65)
     return mb, [((-X-.15, -Y-.12, -1.), (X+.15, Y+.15, top+.9)), ((-X, -Y, zt), (X, Y, zt+.9)), *bx]
 
