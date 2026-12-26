@@ -18,14 +18,19 @@ func _sounds_of(land: String) -> AirSounds:
 func test_every_sound_of_the_air_has_its_file() -> void:
 	assert_bool(ResourceLoader.exists(AirSounds.CLOTH)).is_true()
 	assert_bool(ResourceLoader.exists(AirSounds.BEES)).is_true()
-	assert_object(Sfx.takes(AirSounds.CREAK)).is_not_null()
+	assert_bool(ResourceLoader.exists(AirSounds.CRACK)).is_true()
+	for kind in AirSounds.BOILS:
+		var boil := load(AirSounds.BOILS[kind]) as AudioStream
+		assert_float(boil.get_length()).is_greater(5.0)
+	for kind in AirSounds.NOW_AND_THEN:
+		assert_object(Sfx.takes(AirSounds.TAKES % kind)).is_not_null()
 
 
 func test_the_towns_have_cloths_and_signs() -> void:
 	for land: String in ["scrivenhold", "narrows"]:
 		var sounds := _sounds_of(land)
 		assert_int(sounds.cloth.places.size()).is_greater(10)
-		assert_int(sounds.signs.size()).is_greater(3)
+		assert_int(sounds.tellers[&"sign_creak"].places.size()).is_greater(3)
 	assert_int(_sounds_of("hollow_plains").cloth.places.size()).is_greater(10)
 
 
@@ -56,3 +61,52 @@ func test_a_loop_plays_near_its_place_and_stops_far_from_it() -> void:
 func test_startled_birds_have_a_voice() -> void:
 	for kind: String in ["gull", "crow", "pigeon"]:
 		assert_object(Sfx.takes(WildlifeVoices.SOUND % kind)).is_not_null()
+
+
+func test_chimes_cauldrons_and_pieces_of_stillmere_are_found() -> void:
+	var valley := _sounds_of("eight_vales")
+	assert_int(valley.tellers[&"chime_bronze"].places.size()).is_greater(2)
+	var floe := _sounds_of("floe")
+	assert_int(floe.tellers[&"chime_bronze"].places.size()).is_greater(2)
+	assert_int(floe.tellers[&"chime_shell"].places.size()).is_greater(1)
+	assert_int(_sounds_of("scrivenhold").boils.size()).is_equal(2)
+	var marsh: AirSounds = auto_free(AirSounds.new())
+	var levels := "res://src/levels/stillmere/data/stillmere_levels.json"
+	marsh.add_pieces(JSON.parse_string(FileAccess.get_file_as_string(levels))["pieces"], _flat)
+	assert_int(marsh.tellers[&"chime_shell"].places.size()).is_greater(5)
+
+
+func test_only_the_birds_that_call_are_noted() -> void:
+	var sounds: AirSounds = auto_free(AirSounds.new())
+	sounds.add_flock("gull_fly", Vector3.ZERO, Callable())
+	assert_bool(sounds.tellers.is_empty()).is_true()
+	sounds.add_flock("crane_fly", Vector3(0, 60, 0), Callable())
+	assert_int(sounds.tellers[&"crane_call"].places.size()).is_equal(1)
+
+
+func test_the_sea_in_the_crack_is_at_the_nearest_point() -> void:
+	var line := PackedVector3Array([Vector3.ZERO, Vector3(0, 0, 10), Vector3(10, 0, 10)])
+	assert_vector(AirSounds.nearest_on(line, Vector3(3, 0, 6))).is_equal_approx(
+		Vector3(0, 0, 6), Vector3.ONE * 0.01
+	)
+	var sounds: AirSounds = auto_free(AirSounds.new())
+	sounds.add_crack([[0, 0], [0, 10]], _flat)
+	assert_int(sounds.crack.places.size()).is_equal(1)
+
+
+func test_birds_that_have_left_do_not_call() -> void:
+	var camera: Camera3D = auto_free(Camera3D.new())
+	add_child(camera)
+	camera.make_current()
+	var sounds: AirSounds = auto_free(AirSounds.new())
+	var out := [0.0]
+	sounds.add_flock("kite_fly", Vector3(0, 40, 0), func() -> float: return out[0])
+	add_child(sounds)
+	var kite := sounds.tellers[&"kite_cry"]
+	kite.wait = 0.0
+	sounds._process(0.1)
+	assert_bool(kite.player.playing).is_false()
+	out[0] = 1.0
+	kite.wait = 0.0
+	sounds._process(0.1)
+	assert_bool(kite.player.playing).is_true()

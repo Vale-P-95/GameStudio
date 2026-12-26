@@ -557,6 +557,11 @@
   ],
   "in_rain": true,
   "ink": 0.002,
+  "voice": "crab",
+  "pause": [
+   12.0,
+   30.0
+  ],
   "reach": 30.0,
   "back_after": 20.0,
   "tints": [

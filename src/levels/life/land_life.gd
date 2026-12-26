@@ -114,13 +114,28 @@ func _build(data: Dictionary) -> void:
 	_add_sounds(data)
 
 
-## Cloths, signs and hives of the land are heard too.
+## Cloths, signs, chimes, hives, birds and the crack of the ice are heard too.
 func _add_sounds(data: Dictionary) -> void:
 	var sounds := AirSounds.new()
 	var layout := _world.get("layout") as StillmereLayout
 	if layout != null:
-		sounds.add_pieces(layout.data.get("objects", []), Callable(_world, "height_at"))
-	var first := (data.get("flocks", []) as Array).size()
+		var height_at := Callable(_world, "height_at")
+		sounds.add_pieces(layout.data.get("objects", []), height_at)
+		var lines: Dictionary = layout.data.get("lines", {})
+		for crack: Array in lines.get("crevasse", []):
+			sounds.add_crack(crack, height_at)
+	# Stillmere keeps its pieces in a file of their own.
+	var levels: Variant = _world.get("levels_path")
+	if levels is String and FileAccess.file_exists(levels):
+		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(levels))
+		sounds.add_pieces(pieces.get("pieces", []), Callable(_world, "height_at"))
+	var flocks: Array = data.get("flocks", [])
+	for i in flocks.size():
+		var flock := items[i]
+		sounds.add_flock(
+			flocks[i]["model"], flock.node.position, func() -> float: return flock.shown
+		)
+	var first := flocks.size()
 	var swarms: Array = data.get("swarms", [])
 	for i in swarms.size():
 		if AirSounds.HUMMING in String(swarms[i].get("name", "")):
