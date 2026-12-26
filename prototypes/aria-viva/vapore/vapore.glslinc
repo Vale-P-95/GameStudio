@@ -1,0 +1,311 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Local air: steam, low smoke, dust. At most 64 puffs, 64 bytes each. No textures.
+// Paste below #version. Before it, if needed, define:
+//   LOCAL_SET, LOCAL_BINDING   where the two buffers sit (default set 1, bindings 8 and 9)
+//   LOCAL_CELL                 size (m) of the cell being asked about: finer curls fade out (0)
+//   LOCAL_SUN_SEEN(p, t)       0..1, the engine shadow; turns local_march() on
+// Offers:
+//   vec4  local_air(vec3 p)             tint, extinction (1/m)
+//   vec3  local_sun(vec3 p)             what the puffs leave of the light at p:
+//             x = share of the direct sun, times irradiance and phase as usual
+//             y = light bounced many times inside dense puffs, times irradiance / 4 pi (add it)
+//             z = share of the light of the sky
+//   vec4  local_lit(vec3 p, out vec3)   both at once, cheaper
+//   uvec2 local_cone(...)               puffs met by a tile of the screen (once per workgroup)
+//   uvec2 local_span(...)               piece of the ray with puffs in it
+//   vec4  local_march(...)              light and transmittance of the puffs on one ray
+//
+// A puff is an ellipsoid with density peak * (1 - r^2)^2, r = 1 at the rim. Its integral over
+// space is peak * a*b*c * 32*pi/105, so a puff that grows with the same mass thins by itself.
+// Curls: the point is moved by shears in a row (x by a function of y and z, and so on). A shear
+// has determinant 1, so any number of them folds the puff into wisps without changing its mass.
+// The curls belong to the air, not to the puff: they are computed once per point, and puffs that
+// overlap fold together instead of blurring each other.
+#ifndef LOCAL_SET
+#define LOCAL_SET 1
+#endif
+#ifndef LOCAL_BINDING
+#define LOCAL_BINDING 8
+#endif
+#ifndef LOCAL_CELL
+#define LOCAL_CELL 0.0
+#endif
+const ivec3 LOCAL_GRID = ivec3(16, 8, 16);
+
+struct LocalPuff {
+	vec4 place;  // centre (m), density at the centre (1/m)
+	vec4 rx;  // world -> unit ball, first row; w = packed tint, top bit = room (a box)
+	vec4 ry;  // second row; w = room taken by the curls around the unit ball (0 for a room)
+	vec4 rz;  // third row; w = strength of the veils of a room
+};
+layout(set = LOCAL_SET, binding = LOCAL_BINDING, std430) restrict readonly buffer LocalPuffs {
+	vec4 grid_lo;  // corner of the grid (m), number of puffs
+	vec4 grid_rate;  // cells per metre
+	vec4 sunward;  // toward the sun
+	vec4 curl;  // how far the air has moved (m), time of the curls (rad)
+	LocalPuff puff[64];
+} local_data;
+layout(set = LOCAL_SET, binding = LOCAL_BINDING + 1, std430)
+#ifndef LOCAL_WRITES_GRID
+restrict readonly
+#endif
+buffer LocalCells {
+	uvec4 mask[2048];  // xy = puffs that touch the cell, zw = puffs that can shade it
+} local_cells;
+
+vec3 local_turn(LocalPuff o, vec3 v) {
+	return vec3(dot(o.rx.xyz, v), dot(o.ry.xyz, v), dot(o.rz.xyz, v));
+}
+
+bool local_is_room(LocalPuff o) {
+	return (floatBitsToUint(o.rx.w) >> 31) != 0u;
+}
+
+vec3 local_tint(LocalPuff o) {
+	return unpackUnorm4x8(floatBitsToUint(o.rx.w)).rgb;
+}
+
+// Three shears, wave number k, step a. Volume preserving whatever the numbers.
+vec3 local_shear(vec3 q, float k, float a, float f) {
+	q.x += a * sin(k * q.y + f + 1.3 * sin(0.7 * k * q.z - 0.6 * f));
+	q.y += a * sin(k * q.z + 1.7 * f + 1.3 * sin(0.7 * k * q.x + 0.4 * f));
+	q.z += a * sin(k * q.x - 1.3 * f + 1.3 * sin(0.7 * k * q.y + 0.8 * f));
+	return q;
+}
+
+// A plain rotation between one size of curl and the next: without it all the wisps would be combed
+// along the same axes, like strokes of a brush.
+const mat3 LOCAL_ROLL = mat3(0.679464072, -0.387737081, -0.622887254, 0.690892121, 0.623885648, 0.365287252, 0.246975005, -0.678547459, 0.691792377);
+
+// Where the air at p came from. Four sizes of curl, 3 m to 0.3 m; half as strong up and down.
+// The largest move is 1.1 m level, half of it up or down: SLACK in local_air.gd.
+vec3 local_curl(vec3 p) {
+	vec3 s = (p - local_data.curl.xyz) * vec3(1.0, 2.0, 1.0);
+	float f = local_data.curl.w;
+	// Curls smaller than about two cells would only flicker.
+	vec4 a = vec4(0.30, 0.18, 0.10, 0.055)
+			* clamp(2.0 - LOCAL_CELL * vec4(0.67, 1.46, 3.1, 6.4), vec4(0.0), vec4(1.0));
+	s = local_shear(s, 2.1, a.x, f);
+	s = local_shear(LOCAL_ROLL * s, 4.6, a.y, 2.3 * f + 1.0);
+	s = local_shear(LOCAL_ROLL * s, 9.7, a.z, 4.1 * f + 2.0);
+	s = local_shear(LOCAL_ROLL * s, 20.0, a.w, 7.0 * f + 3.0);
+	s = s * (LOCAL_ROLL * LOCAL_ROLL * LOCAL_ROLL);  // rolled back: v * M is transpose(M) * v
+	return s * vec3(1.0, 0.5, 1.0) + local_data.curl.xyz;
+}
+
+// Density at p; `from` = local_curl(p), `q` = the place inside the puff after the curls.
+float local_density(LocalPuff o, vec3 p, vec3 from, out vec3 q) {
+	if (local_is_room(o)) {
+		// A room is full from wall to wall: the curls stir slow veils inside it, mean 0.
+		q = local_turn(o, p - o.place.xyz);
+		vec3 m = from - o.place.xyz;
+		float veil = sin(3.7 * m.x) * sin(5.9 * m.y + 1.0) * sin(3.1 * m.z);
+		return all(lessThanEqual(abs(q), vec3(1.0))) ? o.place.w * (1.0 + o.rz.w * veil) : 0.0;
+	}
+	q = local_turn(o, from - o.place.xyz);
+	float u = max(1.0 - dot(q, q), 0.0);
+	return o.place.w * u * u;
+}
+
+// Part [t0, t1] of the ray q + d*t inside a ball of radius `far` (or the box). x > y: none.
+vec2 local_cut(bool room, vec3 q, vec3 d, float far, float t0, float t1) {
+	if (room) {
+		vec3 inv = 1.0 / mix(d, vec3(1e-9), lessThan(abs(d), vec3(1e-9)));
+		vec3 a = (-1.0 - q) * inv;
+		vec3 b = (1.0 - q) * inv;
+		vec3 lo = min(a, b);
+		vec3 hi = max(a, b);
+		return vec2(max(t0, max(lo.x, max(lo.y, lo.z))), min(t1, min(hi.x, min(hi.y, hi.z))));
+	}
+	float a = dot(d, d);
+	float mid = -dot(q, d) / a;
+	vec3 near = q + d * mid;  // nearest point: no loss of digits from far away
+	float h = far * far - dot(near, near);
+	if (h <= 0.0) {
+		return vec2(1.0, 0.0);
+	}
+	float half_way = sqrt(h / a);
+	return vec2(max(t0, mid - half_way), min(t1, mid + half_way));
+}
+
+// Optical depth of one puff without curls between t0 and t1, closed form (a fifth-degree
+// polynomial): (h - a*s^2)^2 with s measured from the nearest point.
+float local_depth(LocalPuff o, vec3 q, vec3 d, float t0, float t1) {
+	bool room = local_is_room(o);
+	vec2 cut = local_cut(room, q, d, 1.0, t0, t1);
+	if (cut.x >= cut.y) {
+		return 0.0;
+	}
+	if (room) {
+		return o.place.w * (cut.y - cut.x);
+	}
+	float a = dot(d, d);
+	float mid = -dot(q, d) / a;
+	vec3 near = q + d * mid;
+	float h = 1.0 - dot(near, near);
+	vec2 s = cut - mid;
+	vec2 s2 = s * s;
+	vec2 whole = s * (h * h - s2 * a * (2.0 / 3.0 * h - 0.2 * a * s2));
+	return o.place.w * max(whole.y - whole.x, 0.0);
+}
+
+uvec4 local_cell_mask(vec3 p) {
+	ivec3 c = ivec3(floor((p - local_data.grid_lo.xyz) * local_data.grid_rate.xyz));
+	if (local_data.grid_lo.w < 0.5 || any(lessThan(c, ivec3(0)))
+			|| any(greaterThanEqual(c, LOCAL_GRID))) {
+		return uvec4(0u);
+	}
+	return local_cells.mask[c.x + LOCAL_GRID.x * (c.y + LOCAL_GRID.y * c.z)];
+}
+
+int local_next(inout uvec2 mask) {
+	int i;
+	if (mask.x != 0u) {
+		i = findLSB(mask.x);
+		mask.x &= mask.x - 1u;
+	} else {
+		i = 32 + findLSB(mask.y);
+		mask.y &= mask.y - 1u;
+	}
+	return i;
+}
+
+vec4 local_air_of(vec3 p, uvec2 mask) {
+	vec3 tinted = vec3(0.0);
+	float sum = 0.0;
+	vec3 from = (mask.x | mask.y) != 0u ? local_curl(p) : p;
+	while ((mask.x | mask.y) != 0u) {
+		LocalPuff o = local_data.puff[local_next(mask)];
+		vec3 q;
+		float s = local_density(o, p, from, q);
+		tinted += s * local_tint(o);
+		sum += s;
+	}
+	return sum > 1e-7 ? vec4(tinted / sum, sum) : vec4(1.0, 1.0, 1.0, 0.0);
+}
+
+// Density and self shadow together. `mask`: puffs that can shade p (they include those around it).
+// tau is closed form. The way to the sun starts from the curled point, so every wisp has its own bright and dark side.
+vec4 local_lit_of(vec3 p, uvec2 mask, out vec3 left) {
+	vec3 tinted = vec3(0.0);
+	float sum = 0.0;
+	float tau = 0.0;
+	float above = 0.0;
+	vec3 from = (mask.x | mask.y) != 0u ? local_curl(p) : p;
+	while ((mask.x | mask.y) != 0u) {
+		LocalPuff o = local_data.puff[local_next(mask)];
+		vec3 q;
+		float s = local_density(o, p, from, q);
+		tinted += s * local_tint(o);
+		sum += s;
+		tau += local_depth(o, q, local_turn(o, local_data.sunward.xyz), 0.0, 1e4);
+		if (s > 0.0) {
+			above += local_depth(o, q, local_turn(o, vec3(0.0, 1.0, 0.0)), 0.0, 1e4);
+		}
+	}
+	// Light that has bounced goes on more easily (a quarter of tau) and comes from everywhere;
+	// thin air has none, a dense puff has as much as a white wall would give back.
+	left = vec3(0.8 * exp(-tau) + 0.2 * exp(-0.25 * tau),
+			1.6 * sum / (sum + 0.6) * exp(-0.25 * tau), 0.4 + 0.6 * exp(-above));
+	return sum > 1e-7 ? vec4(tinted / sum, sum) : vec4(1.0, 1.0, 1.0, 0.0);
+}
+
+vec4 local_air(vec3 p) {
+	return local_air_of(p, local_cell_mask(p).xy);
+}
+
+vec4 local_lit(vec3 p, out vec3 left) {
+	return local_lit_of(p, local_cell_mask(p).zw, left);
+}
+
+vec3 local_sun(vec3 p) {
+	vec3 left;
+	local_lit(p, left);
+	return left;
+}
+
+uvec2 local_all() {
+	uint n = uint(local_data.grid_lo.w);
+	return uvec2(n >= 32u ? ~0u : (1u << n) - 1u, n >= 64u ? ~0u : n > 32u ? (1u << (n - 32u)) - 1u : 0u);
+}
+
+float local_radius(LocalPuff o) {
+	// Largest half axis times the room taken by the curls (the rows are orthogonal).
+	float r = 1.0 / sqrt(min(dot(o.rx.xyz, o.rx.xyz), min(dot(o.ry.xyz, o.ry.xyz), dot(o.rz.xyz, o.rz.xyz))));
+	return r * (local_is_room(o) ? 1.7321 : 1.0 + o.ry.w);
+}
+
+// Puffs that a cone from the eye can meet. Call it once per 8x8 workgroup (that is the tile) and
+// share the answer: `cosine` is that of the angle between the axis and the farthest corner ray.
+uvec2 local_cone(vec3 eye, vec3 axis, float cosine) {
+	uvec2 left = local_all();
+	uvec2 found = uvec2(0u);
+	float sine = sqrt(max(1.0 - cosine * cosine, 0.0));
+	while ((left.x | left.y) != 0u) {
+		int i = local_next(left);
+		LocalPuff o = local_data.puff[i];
+		vec3 to = o.place.xyz - eye;
+		float along = dot(to, axis);
+		float across = sqrt(max(dot(to, to) - along * along, 0.0));
+		float r = local_radius(o) * 1.0001 + 1e-3;
+		if (across * cosine - along * sine <= r && along >= -r || dot(to, to) <= r * r) {
+			found[i >> 5] |= 1u << (i & 31);
+		}
+	}
+	return found;
+}
+
+// Puffs of `mask` met between 0 and `far`; `span` = first and last metre with something inside.
+uvec2 local_span(vec3 eye, vec3 dir, float far, uvec2 mask, out vec2 span) {
+	uvec2 found = uvec2(0u);
+	span = vec2(far, 0.0);
+	while ((mask.x | mask.y) != 0u) {
+		int i = local_next(mask);
+		LocalPuff o = local_data.puff[i];
+		vec2 cut = local_cut(local_is_room(o), local_turn(o, eye - o.place.xyz),
+				local_turn(o, dir), 1.0 + o.ry.w, 0.0, far);
+		if (cut.x < cut.y) {
+			span = vec2(min(span.x, cut.x), max(span.y, cut.y));
+			found[i >> 5] |= 1u << (i & 31);
+		}
+	}
+	return found;
+}
+
+#ifdef LOCAL_SUN_SEEN
+// Walks only the occupied piece of the ray. sun = irradiance, phase = that of the direct light
+// (1/sr), sky = radiance. Returns light toward the eye and transmittance; `middle` = mean distance of the light,
+// where the caller lays it into the rest of the air: air(0, middle) over this over the remainder.
+vec4 local_march(vec3 eye, vec3 dir, float far, uvec2 mask, int steps, float jitter,
+		vec3 sun, float phase, vec3 sky, out float middle) {
+	vec2 span;
+	uvec2 near = local_span(eye, dir, far, mask, span);
+	middle = far;
+	if ((near.x | near.y) == 0u) {
+		return vec4(0.0, 0.0, 0.0, 1.0);
+	}
+	float dt = (span.y - span.x) / float(steps);
+	vec3 light = vec3(0.0);
+	float through = 1.0;
+	float weight = 1e-9;
+	float where_sum = 0.0;
+	for (int i = 0; i < steps; i++) {
+		float t = span.x + (float(i) + jitter) * dt;
+		vec3 p = eye + dir * t;
+		vec3 left;
+		vec4 air = local_lit(p, left);
+		if (air.a <= 0.0) {
+			continue;
+		}
+		float kept = exp(-air.a * dt);
+		float sent = through * (1.0 - kept);
+		light += sent * air.rgb * (sky * left.z
+				+ sun * ((left.x * phase + left.y * 0.0795775) * LOCAL_SUN_SEEN(p, t)));
+		where_sum += sent * t;
+		weight += sent;
+		through *= kept;
+	}
+	middle = weight > 1e-8 ? where_sum / weight : 0.5 * (span.x + span.y);
+	return vec4(light, through);
+}
+#endif

@@ -1,0 +1,9 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Colour of the light the air and the fog send to the eye where the sun arrives.
+vec3 air_lit(float mu) {
+	return u.sun.rgb * air_phase(mu, u.lobes.x, u.lobes.y, u.lobes.z) + u.lit.rgb;
+}
+
+vec3 fog_lit(float mu) {
+	return u.fog_sun.rgb * air_phase(mu, u.fog_lobes.x, u.fog_lobes.y, u.fog_lobes.z);
+}

@@ -1,0 +1,54 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pass 3, full resolution: closed-form transmittance per pixel, lit fraction enlarged by depth.
+layout(set = 0, binding = 1) uniform sampler2D depth_map;
+layout(set = 0, binding = 2) uniform sampler2D small_map;
+layout(rgba16f, set = 0, binding = 3) uniform restrict image2D color;
+
+void main() {
+	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(pixel, imageSize(color)))) {
+		return;
+	}
+	vec3 v = view_ray((vec2(pixel) + 0.5) / u.sizes.xy, u.lens.xy);
+	float far_end = ray_distance(texelFetch(depth_map, pixel, 0).r, length(v));
+	vec3 dir = normalize(mat3(u.cam) * v);
+	float start = u.reach.y;
+	float oh = u.cam[3].y + dir.y * start - u.reach.x;
+	float tau = air_tau(u.layers, oh, dir.y, max(far_end - start, 0.0));
+
+	ivec2 size = textureSize(small_map, 0);
+	vec2 at = (vec2(pixel) + 0.5) / float(SCALE) - 0.5;
+	ivec2 base = ivec2(floor(at));
+	vec2 f = at - vec2(base);
+	vec3 sum = vec3(0.0);
+	float total = 0.0;
+	vec3 closest = vec3(1.0, 0.0, far_end);
+	float gap = 1e20;
+	for (int i = 0; i < 4; i++) {
+		ivec2 q = clamp(base + ivec2(i & 1, i >> 1), ivec2(0), size - 1);
+		vec3 s = texelFetch(small_map, q, 0).xyz;
+		float off = abs(s.z - far_end) / (far_end + 0.5);
+		float w = ((i & 1) == 1 ? f.x : 1.0 - f.x) * ((i >> 1) == 1 ? f.y : 1.0 - f.y);
+		w = (w + 0.001) * exp(-off * off * 900.0);
+		sum += w * s;
+		total += w;
+		if (off < gap) {
+			gap = off;
+			closest = s;
+		}
+	}
+	vec3 small = total > 1e-4 ? sum / total : closest;
+
+	// The extra depth was measured up to another surface: scale it to this one.
+	float other = air_tau(u.layers, oh, dir.y, max(small.z - start, 0.0));
+	float extra = small.y * min(tau / max(other, 1e-4), 1.0);
+	float thick = max(tau + extra, 0.0);
+	float through = exp(-thick);
+	float scattered = thick * air_expm1_over(thick);
+	float mu = dot(dir, u.sunward.xyz);
+	float phase = air_phase(mu, u.sun_light.w, u.lit_tint.w, u.tune.w);
+	vec3 lit = u.sun_light.rgb * phase + u.lit_tint.rgb;
+	vec3 light = mix(u.shade_tint.rgb, lit, clamp(small.x, 0.0, 1.0));
+	vec4 old = imageLoad(color, pixel);
+	imageStore(color, pixel, vec4(old.rgb * through + light * scattered, old.a));
+}

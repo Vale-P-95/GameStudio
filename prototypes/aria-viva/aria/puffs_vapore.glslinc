@@ -1,0 +1,20 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Hook to vapore/vapore.glslinc (LocalAir), pasted after it.
+const int PUFF_MOST = 8;
+shared uvec2 puff_tile;
+
+// Once for each 8x8 group, then a barrier: the puffs its cone can meet.
+void puff_group(vec3 eye, vec3 axis, float cosine) {
+	puff_tile = local_cone(eye, axis, cosine);
+}
+
+// Stretch of the ray that holds puffs, or false.
+bool puff_span(vec3 eye, vec3 dir, float end, out vec2 span) {
+	uvec2 near = local_span(eye, dir, end, puff_tile, span);
+	return (near.x | near.y) != 0u;
+}
+
+// (tint, extinction 1/m); `left` = shares of the sun, of the light bounced inside, of the sky.
+vec4 puff_air(vec3 p, out vec3 left) {
+	return local_lit(p, left);
+}

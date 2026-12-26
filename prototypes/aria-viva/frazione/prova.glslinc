@@ -1,0 +1,164 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Test harness of prova.gd: the real air_math + air_march on synthetic shadows.
+layout(local_size_x = 1) in;
+layout(set = 0, binding = 0, std430) restrict writeonly buffer Out {
+	float v[];
+} o;
+
+vec4 case_layers;
+float case_noise;
+float case_heavy;
+vec4 case_wave;  // xyz wave vector of the shadow stripes, w phase
+
+float air_sun_seen(vec3 p, float t) {
+	float a = sin(dot(p, case_wave.xyz) + case_wave.w);
+	float b = sin(dot(p, case_wave.zxy * 2.7) + 2.0 * case_wave.w);
+	return step(0.0, a + 0.6 * b);
+}
+
+float air_noise(vec3 p) {
+	return sin(p.x * 0.21 + 1.0) * sin(p.z * 0.17 + 2.0) * case_noise;
+}
+
+float heavy_sigma(vec3 p) {
+	return case_heavy * (1.0 - smoothstep(-2.0, 1.0, p.y));
+}
+
+#include_march
+
+float rnd(float n) {
+	return fract(sin(n * 91.3458) * 47453.5453);
+}
+
+// Ground truth by plain equal-distance steps, nothing shared with air_march but the densities.
+vec2 truth(AirRay r, int n) {
+	float ds = (r.end - r.start) / float(n);
+	float through = 1.0;
+	float scattered = 0.0;
+	for (int i = 0; i < n; i++) {
+		float t = r.start + (float(i) + 0.5) * ds;
+		vec3 p = r.eye + r.dir * t;
+		vec2 here = air_layers(r.layers, p.y - r.y_ref);
+		float sigma = here.x * (1.0 + r.noise_strength * air_noise(p)) + here.y + heavy_sigma(p);
+		float step_through = exp(-sigma * ds);
+		float v = air_sun_seen(p, t) * air_sun_left(r.layers, p.y - r.y_ref, r.sin_sun);
+		scattered += through * (1.0 - step_through) * v;
+		through *= step_through;
+	}
+	return vec2(scattered, through);
+}
+
+// The same lookups spread at equal distances, for comparison.
+float naive(AirRay r, int n, float jitter) {
+	float ds = (r.end - r.start) / float(n);
+	float sum_w = 0.0;
+	float sum_v = 0.0;
+	float through = 1.0;
+	float closed_total = air_tau(r.layers, r.eye.y - r.y_ref + r.dir.y * r.start, r.dir.y, r.end - r.start);
+	for (int i = 0; i < n; i++) {
+		float t = r.start + (float(i) + jitter) * ds;
+		vec3 p = r.eye + r.dir * t;
+		vec2 here = air_layers(r.layers, p.y - r.y_ref);
+		float sigma = here.x * (1.0 + r.noise_strength * air_noise(p)) + here.y + heavy_sigma(p);
+		float w = through * (1.0 - exp(-sigma * ds));
+		sum_w += w;
+		sum_v += w * air_sun_seen(p, t) * air_sun_left(r.layers, p.y - r.y_ref, r.sin_sun);
+		through *= exp(-sigma * ds);
+	}
+	return sum_v / max(sum_w, 1e-9);
+}
+
+void main() {
+	int id = int(gl_GlobalInvocationID.x);
+	int base = id * STRIDE;
+#if MODE == 0
+	// Closed form, its inverse, and a 4096-step sum.
+	float s = float(id) + 1.0;
+	vec4 layers = vec4(0.002 + 0.08 * rnd(s), 1.0 / (4.0 + 30.0 * rnd(s + 0.1)), 0.0002 + 0.003 * rnd(s + 0.2), 1.0 / 130.0);
+	float oh = -3.0 + 40.0 * rnd(s + 0.3);
+	float dy = id % 8 == 0 ? 0.0 : id % 8 == 1 ? 1e-6 : id % 8 == 2 ? -1e-6 : rnd(s + 0.4) * 2.0 - 1.0;
+	float t = 1.0 + 600.0 * rnd(s + 0.5) * rnd(s + 0.6);
+	if (dy < 0.0) {
+		t = min(t, (oh + 8.0) / -dy);
+	}
+	float sum = 0.0;
+	float ds = t / 4096.0;
+	float err = 0.0;  // Kahan, so that the reference is better than what it judges
+	for (int i = 0; i < 4096; i++) {
+		vec2 here = air_layers(layers, oh + dy * (float(i) + 0.5) * ds);
+		float add = (here.x + here.y) * ds - err;
+		float next = sum + add;
+		err = (next - sum) - add;
+		sum = next;
+	}
+	float closed = air_tau(layers, oh, dy, t);
+	float goal = closed * rnd(s + 0.7);
+	float found = air_distance(layers, oh, dy, goal, t);
+	o.v[base] = closed;
+	o.v[base + 1] = sum;
+	o.v[base + 2] = goal;
+	o.v[base + 3] = air_tau(layers, oh, dy, found);
+#elif MODE == 1
+	// x near zero.
+	float x = (id % 2 == 0 ? 1.0 : -1.0) * pow(10.0, -8.0 + float(id / 2) / 20.0);
+	o.v[base] = x;
+	o.v[base + 1] = air_expm1_over(x);
+#elif MODE == 2
+	// Phase: integral over the sphere in equal steps of mu.
+	float sum = 0.0;
+	for (int i = 0; i < 20000; i++) {
+		float mu = -1.0 + (float(i) + 0.5) / 10000.0;
+		sum += air_phase(mu, 0.68, -0.2, 0.35) * 6.283185307 / 10000.0;
+	}
+	o.v[base] = sum;
+	o.v[base + 1] = air_phase(1.0, 0.68, -0.2, 0.35);
+	o.v[base + 2] = air_phase(0.0, 0.68, -0.2, 0.35);
+	o.v[base + 3] = air_phase(-1.0, 0.68, -0.2, 0.35);
+#else
+	// Lit fraction against the truth on random rays through striped shadows.
+	float s = float(id) + 1.0;
+	AirRay r;
+	r.eye = vec3(0.0, 1.0 + 14.0 * rnd(s), 0.0);
+	float turn = 6.2831 * rnd(s + 0.1);
+	float dy = -0.05 + 0.25 * rnd(s + 0.2);
+	r.dir = normalize(vec3(cos(turn), dy, sin(turn)));
+	r.start = 0.0;
+	r.end = 20.0 + 200.0 * rnd(s + 0.3);
+	if (r.dir.y < 0.0) {
+		r.end = min(r.end, (r.eye.y + 3.0) / -r.dir.y);
+	}
+	r.layers = vec4(0.005 + 0.05 * rnd(s + 0.4), 1.0 / 14.0, 0.0012, 1.0 / 130.0);
+	r.y_ref = -4.0;
+	r.sin_sun = 0.5;
+	r.sun_fade = 1.0;
+	r.noise_strength = 0.85;
+	r.noise_period = 1e6;
+	case_noise = ROUGH;
+	case_heavy = ROUGH * 0.03;
+	vec3 k = normalize(vec3(rnd(s + 0.5) - 0.5, rnd(s + 0.6) - 0.5, rnd(s + 0.7) - 0.5));
+	case_wave = vec4(k * (0.1 + 0.3 * rnd(s + 0.8)), 6.28 * rnd(s + 0.9));
+	vec2 real = truth(r, 8192);
+	float one_minus = 1.0 - real.y;
+	o.v[base] = real.x;
+	o.v[base + 1] = one_minus;
+	vec3 fine = air_march(r, 512, 0.5);
+	float tau = air_tau(r.layers, r.eye.y - r.y_ref, r.dir.y, r.end);
+	o.v[base + 2] = (1.0 - exp(-(tau + fine.y))) * fine.x;
+	o.v[base + 3] = 1.0 - exp(-(tau + fine.y));
+	float mean = 0.0;
+	float square = 0.0;
+	float other = 0.0;
+	for (int i = 0; i < 64; i++) {
+		float jitter = fract(rnd(s) + 0.61803398875 * float(i));
+		vec3 m = air_march(r, 12, jitter);
+		float value = one_minus * m.x;
+		mean += value;
+		square += (value - real.x) * (value - real.x);
+		float n = one_minus * naive(r, 12, jitter);
+		other += (n - real.x) * (n - real.x);
+	}
+	o.v[base + 4] = mean / 64.0;
+	o.v[base + 5] = sqrt(square / 64.0);
+	o.v[base + 6] = sqrt(other / 64.0);
+#endif
+}

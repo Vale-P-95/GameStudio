@@ -1,0 +1,44 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Sun visibility from our copy of the shadow atlas (set 0, binding 1).
+layout(set = 0, binding = 1) uniform sampler2D shadow_copy;
+
+// Bilinear weighted comparison of the four texels around uv.
+float air_compare(vec2 uv, float receiver) {
+	vec2 size = vec2(textureSize(shadow_copy, 0));
+	vec2 frac = fract(uv * size - 0.5);
+	vec4 lit = step(textureGather(shadow_copy, uv), vec4(receiver));
+	return mix(mix(lit.w, lit.z, frac.x), mix(lit.x, lit.y, frac.x), frac.y);
+}
+
+// 1 = the sun reaches `world`. `depth` is the view depth in the camera of the cascades.
+// `dice` (0..1) dithers between cascades: over many samples it is a smooth cross fade.
+float air_sun_visibility(vec3 world, float depth, float dice) {
+	float reach = f.sun_rgb.w;
+	if (depth >= reach) return 1.0;
+	int i = depth < f.splits.x ? 0 : depth < f.splits.y ? 1 : depth < f.splits.z ? 2 : 3;
+	if (i < 3) {
+		float edge = f.splits[i];
+		if (depth > edge * 0.85 && dice < (depth - edge * 0.85) / (edge * 0.15)) i++;
+	}
+	for (; i < 4; i++) {
+		vec3 at = (f.shadow[i] * vec4(world, 1.0)).xyz;
+		vec2 local = at.xy * 2.0 - vec2(float(i & 1), float(i >> 1));
+		if (any(lessThan(local, vec2(0.002))) || any(greaterThan(local, vec2(0.998)))) continue;
+		float lit = air_compare(at.xy, at.z + f.sunward.w * (1.0 + float(i)) / f.ranges[i]);
+		return mix(lit, 1.0, smoothstep(reach * 0.8, reach, depth));
+	}
+	return 1.0;
+}
+
+// Mean visibility over the cell volume: `count` stratified points inside it.
+float air_cell_visibility(ivec3 cell, ivec3 size, int count) {
+	float sum = 0.0;
+	uint first = uint(f.grid.w) * uint(f.counts.x);
+	for (int k = 0; k < count; k++) {
+		uint n = first + uint(k);
+		vec3 v = air_cell_view((vec3(cell) + air_jitter(cell, n)) / vec3(size), size);
+		float dice = fract(air_ign(vec2(cell.xy) + 3.7 * float(cell.z)) + float(n & 1023u) * 0.7548776662);
+		sum += air_sun_visibility((f.cam * vec4(v, 1.0)).xyz, -v.z, dice);
+	}
+	return sum / float(count);
+}

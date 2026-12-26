@@ -1,0 +1,31 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// One air for the three: `layers` are the two exponentials AirFraction knows in closed form (same
+// numbers given to it by gara.gd), `extra` is what a formula cannot know. No tints, no roofs: one
+// of the two methods does not have them. FULL adds bank, puff, dust in the room and cloud shadow.
+float layers_sigma(vec3 p) {
+	float h = p.y + 4.0;
+	return 0.0080 * exp(-h / 22.0) + 0.0008 * exp(-h / 130.0);
+}
+
+float extra_sigma(vec3 p) {
+#ifdef FULL
+	float top = -1.0 + 1.3 * sin(p.x * 0.13 + 0.7) * sin(p.z * 0.11) + 0.5 * sin(p.x * 0.31 - p.z * 0.23);
+	float bank = 0.03 * (1.0 - smoothstep(-1.2, 1.8, p.y - top));
+	vec3 away = abs(p - vec3(0.0, 3.4, 0.0)) - vec3(4.3, 2.1, 3.8);
+	float dust = max(away.x, max(away.y, away.z)) < 0.0 ? 0.06 : 0.0;
+	vec3 r = (p - vec3(-22.0, 1.5, 0.0)) / vec3(5.0, 3.0, 5.0);
+	return bank + dust + 0.12 * exp(-2.0 * dot(r, r));
+#else
+	return 0.0;
+#endif
+}
+
+float sun_through(vec3 p) {
+#ifdef FULL
+	vec2 q = p.xz - SUNWARD.xz * (p.y / max(SUNWARD.y, 0.05));
+	float s = sin(q.x * 0.021 + 1.1) * sin(q.y * 0.017 + 0.9);
+	return mix(0.35, 1.0, smoothstep(-0.55, 0.05, s));
+#else
+	return 1.0;
+#endif
+}

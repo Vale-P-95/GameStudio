@@ -1,0 +1,17 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Copies the engine's sun shadow atlas into our own smaller one, one texel per block. Depths are
+// NOT averaged: a mean of leaf and hole is a surface that does not exist. Softening comes from
+// the filtered comparisons at many points of each cell.
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D atlas;
+layout(set = 0, binding = 1, COPY_FORMAT) uniform restrict writeonly image2D copy;
+
+void main() {
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = imageSize(copy);
+	if (any(greaterThanEqual(at, size))) return;
+	ivec2 from = textureSize(atlas, 0);
+	int k = from.x / size.x;
+	ivec2 pick = k > 1 ? ivec2((at.x + at.y) & 1) * (k / 2) : ivec2(0);
+	imageStore(copy, at, vec4(texelFetch(atlas, at * k + pick, 0).r));
+}

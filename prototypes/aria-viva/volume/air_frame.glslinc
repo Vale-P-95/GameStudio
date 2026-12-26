@@ -1,0 +1,38 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Data of one frame and the shape of the cell volume (the same pyramid as the engine's fog).
+layout(set = 0, binding = 0, std430) restrict readonly buffer Frame {
+	mat4 cam;       // view -> world of the camera whose cells are being written
+	mat4 to_hist;   // view of that camera -> view of the history camera
+	mat4 shadow[4]; // world -> (atlas u, atlas v, depth: 1 toward the sun)
+	vec4 splits;    // far depth of the four cascades (m)
+	vec4 ranges;    // depth range of the four cascades (m)
+	vec4 frustum;   // half size of the volume at depth 0 (xy) and at full length (zw)
+	vec4 hist_frustum;
+	vec4 sunward;   // xyz toward the sun, w = shadow bias (m)
+	vec4 sun_rgb;   // w = shadow range (m)
+	vec4 sky_rgb;
+	vec4 lobes;     // g forward, g back, share of the back lobe, octaves
+	vec4 octaves;   // a, b, c, steps of self shadow
+	vec4 grid;      // length (m), detail spread, temporal alpha, frame number
+	vec4 counts;    // samples, samples for new cells, history valid, self shadow reach (m)
+	vec4 box_lo[4]; // w = share of sky light left inside
+	vec4 box_hi[4]; // w = 1 if the box is used
+} f;
+
+vec3 air_cell_view(vec3 unit, ivec3 size) {
+	float z = pow(clamp(unit.z, 0.0, 1.0), f.grid.y) * f.grid.x;
+	vec2 half_size = mix(f.frustum.xy, f.frustum.zw, z / f.grid.x);
+	return vec3((unit.x * 2.0 - 1.0) * half_size.x, -(unit.y * 2.0 - 1.0) * half_size.y, -z);
+}
+
+// Where a point of the history camera's view falls in its volume; outside 0..1 = unknown.
+vec3 air_hist_unit(vec3 v) {
+	float z = -v.z / f.grid.x;
+	if (z <= 0.0) return vec3(-1.0);
+	vec2 half_size = mix(f.hist_frustum.xy, f.hist_frustum.zw, z);
+	return vec3(v.x / half_size.x * 0.5 + 0.5, -v.y / half_size.y * 0.5 + 0.5, pow(z, 1.0 / f.grid.y));
+}
+
+bool air_inside(vec3 u) {
+	return all(greaterThan(u, vec3(0.0))) && all(lessThan(u, vec3(1.0)));
+}

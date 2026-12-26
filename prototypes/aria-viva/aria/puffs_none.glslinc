@@ -1,0 +1,16 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Empty hook: no local puffs. puffs_vapore.glslinc has the same three functions.
+const int PUFF_MOST = 1;
+
+void puff_group(vec3 eye, vec3 axis, float cosine) {
+}
+
+bool puff_span(vec3 eye, vec3 dir, float end, out vec2 span) {
+	span = vec2(0.0);
+	return false;
+}
+
+vec4 puff_air(vec3 p, out vec3 left) {
+	left = vec3(1.0, 0.0, 1.0);
+	return vec4(1.0, 1.0, 1.0, 0.0);
+}

@@ -1,0 +1,70 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// The slow and exact walk. //LOBES and //AIR are replaced with fase.glslinc and with the air under test.
+#version 450
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D depth_map;
+layout(set = 0, binding = 1) uniform sampler2D atlas;
+layout(set = 0, binding = 2, rgba32f) uniform restrict writeonly image2D air_out;
+layout(set = 0, binding = 3, r32f) uniform restrict writeonly image2D way_out;
+layout(std430, set = 0, binding = 4) restrict readonly buffer Given {
+	mat4 cam;      // view to world
+	mat4 maps[4];  // world to (u, v, depth) of each cascade; depth 1 is the side of the sun
+	vec4 splits;   // where each cascade ends, along the axis of the camera (m)
+	vec4 ranges;   // depth of each cascade (m)
+	vec4 sunward;  // xyz towards the sun; w = 0 switches the shadows off
+	vec4 sun;      // rgb irradiance of the sun; w = shadow bias (m)
+	vec4 sky;      // rgb radiance that reaches the air from the whole sky; w = longest walk (m)
+	vec4 lobes;    // the phase; w = near plane
+	vec4 lens;     // tan(half fov) x and y, far plane, number of steps
+} g;
+layout(push_constant, std430) uniform Tile { ivec2 from; ivec2 to; } tile;
+#define SUNWARD (g.sunward.xyz)
+//LOBES
+//AIR
+#ifndef HAS_SKY_THROUGH
+float sky_through(vec3 p) { return 1.0; }
+#endif
+
+float seen(vec3 p, float z) {
+	if (g.sunward.w == 0.0 || z >= g.splits.w) return 1.0;
+	int i = z < g.splits.x ? 0 : z < g.splits.y ? 1 : z < g.splits.z ? 2 : 3;
+	vec3 at = (g.maps[i] * vec4(p, 1.0)).xyz;
+	return at.z + g.sun.w / g.ranges[i] >= texelFetch(atlas, ivec2(at.xy * vec2(textureSize(atlas, 0))), 0).r ? 1.0 : 0.0;
+}
+
+// (1 - exp(-x)) / x without the loss of digits near zero.
+float mean_through(float x) {
+	return x < 0.02 ? 1.0 - x * (0.5 - x * (1.0 / 6.0 - x / 24.0)) : (1.0 - exp(-x)) / x;
+}
+
+void main() {
+	ivec2 at = tile.from + ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(at, tile.to))) return;
+	vec2 screen = (vec2(at) + 0.5) / vec2(textureSize(depth_map, 0)) * 2.0 - 1.0;
+	vec3 view = vec3(screen.x * g.lens.x, -screen.y * g.lens.y, -1.0);
+	float per_z = length(view);  // metres of ray for one metre along the axis
+	float near = g.lobes.w;
+	float d = texelFetch(depth_map, at, 0).r;
+	float way = d > 0.0 ? near * g.lens.z / (d * (g.lens.z - near) + near) * per_z : 1e9;
+	imageStore(way_out, at, vec4(way));
+	vec3 eye = g.cam[3].xyz;
+	vec3 ray = normalize(mat3(g.cam) * view);
+	vec3 sun = g.sun.rgb * two_lobes(dot(ray, SUNWARD), g.lobes.xyz);
+	int steps = int(g.lens.w);
+	float dt = min(way, g.sky.w) / float(steps);
+	vec3 light = vec3(0.0);
+	float tau = 0.0;
+	for (int i = 0; i < steps; i++) {
+		float t = (float(i) + 0.5) * dt;
+		vec3 p = eye + ray * t;
+		float heavy = max(heavy_sigma(p), 0.0);
+		vec4 own = local_air(p);
+		own.a = max(own.a, 0.0);
+		float x = (heavy + own.a) * dt;
+		if (x <= 0.0) continue;
+		vec3 arriving = sun * (seen(p, t / per_z) * sun_through(p)) + g.sky.rgb * sky_through(p);
+		light += exp(-tau) * mean_through(x) * dt * (vec3(heavy) + own.rgb * own.a) * arriving;
+		tau += x;
+	}
+	imageStore(air_out, at, vec4(light, exp(-tau)));
+}

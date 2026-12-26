@@ -1,0 +1,51 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pass 1, small resolution: (lit fraction, extra optical depth, surface distance, mean distance).
+layout(set = 0, binding = 1) uniform sampler2D depth_map;
+layout(set = 0, binding = 2) uniform sampler2D shadow_atlas;
+layout(set = 0, binding = 3) uniform sampler3D noise_map;
+layout(set = 0, binding = 4) uniform sampler2D blue_map;
+layout(rgba16f, set = 0, binding = 5) uniform restrict writeonly image2D raw;
+
+float air_sun_seen(vec3 p, float t) {
+	float z = dot(p - u.cam[3].xyz, -u.cam[2].xyz);
+	float cloud = sun_through(p);
+	if (z >= u.splits.w) {
+		return cloud;
+	}
+	int i = z < u.splits.x ? 0 : z < u.splits.y ? 1 : z < u.splits.z ? 2 : 3;
+	vec3 at = (u.shadow[i] * vec4(p, 1.0)).xyz;
+	float lit = at.z + 0.0004 >= textureLod(shadow_atlas, at.xy, 0.0).r ? 1.0 : 0.0;
+	return cloud * mix(lit, 1.0, smoothstep(0.85, 1.0, z / u.splits.w));
+}
+
+float air_noise(vec3 p) {
+	vec3 q = (p - u.drift.xyz) / (u.tune.x * float(textureSize(noise_map, 0).x));
+	return textureLod(noise_map, q, 0.0).r * 2.0 - 1.0;
+}
+
+#include_march
+
+void main() {
+	ivec2 texel = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(texel, imageSize(raw)))) {
+		return;
+	}
+	ivec2 pixel = chosen_pixel(depth_map, texel, SCALE);
+	vec3 v = view_ray((vec2(pixel) + 0.5) / u.sizes.xy, u.lens.xy);
+	AirRay r;
+	r.eye = u.cam[3].xyz;
+	r.dir = normalize(mat3(u.cam) * v);
+	r.start = u.reach.y;
+	r.end = ray_distance(texelFetch(depth_map, pixel, 0).r, length(v));
+	r.layers = u.layers;
+	r.y_ref = u.reach.x;
+	r.sin_sun = u.sunward.w;
+	r.sun_fade = u.reach.w;
+	r.noise_strength = u.drift.w;
+	r.noise_period = u.tune.x;
+	// Blue noise in space, golden ratio in time.
+	float blue = texelFetch(blue_map, texel & 63, 0).r;
+	float jitter = fract(blue + 0.61803398875 * mod(u.past.z, 64.0) + 0.5 / 256.0);
+	vec3 found = air_march(r, int(u.tune.z), jitter);
+	imageStore(raw, texel, vec4(found.x, found.y, r.end, found.z));
+}

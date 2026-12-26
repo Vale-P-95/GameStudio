@@ -1,0 +1,54 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// The fine wake (0.5 m) that small bodies leave in the fog: a veil over the layer, not part of it.
+// r = fog taken away 0..1, g b = speed of the wake (m/s), a = height of who opened it (m).
+#define SIZE 128
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D before;
+layout(rgba16f, set = 0, binding = 1) uniform restrict writeonly image2D after;
+layout(set = 0, binding = 2) uniform sampler2D flow_map; // `result` of the near level
+
+struct Body {
+	vec4 place; // x, y, z, radius
+	vec4 motion; // vx, vz, height, -
+};
+layout(set = 0, binding = 3, std430) restrict readonly buffer Bodies { Body bodies[]; };
+layout(push_constant, std430) uniform Push {
+	ivec2 origin;
+	ivec2 origin_before;
+	float dt;
+	float dx;
+	float flow_side; // side of the near window (m)
+	float closing; // s, how long the opening lasts
+	int body_count;
+	int empty; // nothing to remember
+	int spare0;
+	int spare1;
+} push;
+
+void main() {
+	ivec2 cell = push.origin + ivec2(gl_GlobalInvocationID.xy);
+	vec2 at = (vec2(cell) + 0.5) * push.dx;
+	vec4 wake = vec4(0.0);
+	vec2 flow = textureLod(flow_map, at / push.flow_side, 0.0).zw;
+	if (push.empty == 0) {
+		vec2 low = (vec2(push.origin_before) + 0.5) * push.dx;
+		vec2 high = low + float(SIZE - 1) * push.dx;
+		if (all(greaterThanEqual(at, low)) && all(lessThanEqual(at, high))) {
+			float side = float(SIZE) * push.dx;
+			vec2 drift = flow + textureLod(before, at / side, 0.0).yz;
+			wake = textureLod(before, clamp(at - drift * push.dt, low, high) / side, 0.0);
+		}
+	}
+	wake.x *= exp(-push.dt / push.closing);
+	wake.yz *= exp(-push.dt / 0.8);
+	for (int i = 0; i < push.body_count; i++) {
+		Body body = bodies[i];
+		float away = distance(at, body.place.xz) / max(body.place.w, 0.01);
+		float on = 1.0 - smoothstep(0.7, 1.5, away);
+		wake.x = max(wake.x, on * 0.9);
+		wake.yz = mix(wake.yz, body.motion.xy * 0.6, on * (1.0 - exp(-10.0 * push.dt)));
+		wake.a = on > wake.x * 0.5 ? max(wake.a, body.motion.z) : wake.a;
+	}
+	wake.a = wake.x < 0.01 ? 0.0 : wake.a;
+	imageStore(after, ivec2(cell & (SIZE - 1)), wake);
+}
