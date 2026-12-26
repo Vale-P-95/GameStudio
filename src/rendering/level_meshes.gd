@@ -78,11 +78,6 @@ static func _index_at(mesh: Mesh, i: int, surface: Dictionary, edge: float) -> P
 			chosen = level["index_data"]
 	if chosen.is_empty():
 		return mesh.surface_get_arrays(i)[Mesh.ARRAY_INDEX]
-	return read_index(surface, chosen)
-
-
-## An index list as the renderer keeps it, `chosen`, for a surface as mesh_get_surface gives it.
-static func read_index(surface: Dictionary, chosen: PackedByteArray) -> PackedInt32Array:
 	if int(surface["vertex_count"]) > 65536:
 		return chosen.to_int32_array()
 	var index := PackedInt32Array()

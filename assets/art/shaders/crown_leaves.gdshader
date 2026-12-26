@@ -12,7 +12,6 @@ render_mode cull_disabled, alpha_to_coverage;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
-#include "res://assets/art/shaders/gradual.gdshaderinc"
 #include "res://assets/art/shaders/crown_light.gdshaderinc"
 
 // xyz = way to the sun or the moon, w = strength; over 1 a moon of its own (DayNightCycle).
@@ -93,68 +92,63 @@ varying flat vec2 v_day;
 varying flat vec3 v_eye;
 
 void vertex() {
-	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
-			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 	vec3 eye = MAIN_CAM_INV_VIEW_MATRIX[3].xyz;
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, eye);
-	// What another level draws is all in one point: no wind must open it, and no work is due.
-	if (VERTEX != vec3(0.0)) {
-		vec3 rest = VERTEX;
-		v_open = COLOR.g;
-		v_tone = COLOR.b;
-		// A far block joins trees of several tints: theirs travels with each instance.
-		v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
-		vec3 origin = MODEL_MATRIX[3].xyz;
-		vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-		vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
-		float shake = sin(TIME * 5.3 + COLOR.b * 40.0 + dot(world, vec3(1.7, 2.3, 1.1)));
-		offset += vec3(shake, shake * 0.6, -shake) * flutter * wind_field.z * COLOR.g;
-		mat3 to_mesh = inverse(mat3(MODEL_MATRIX));
-		VERTEX += to_mesh * offset;
+	vec3 rest = VERTEX;
+	v_open = COLOR.g;
+	v_tone = COLOR.b;
+	// A far block joins trees of several tints: theirs travels with each instance.
+	v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
+	vec3 origin = MODEL_MATRIX[3].xyz;
+	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
+	float shake = sin(TIME * 5.3 + COLOR.b * 40.0 + dot(world, vec3(1.7, 2.3, 1.1)));
+	offset += vec3(shake, shake * 0.6, -shake) * flutter * wind_field.z * COLOR.g;
+	mat3 to_mesh = inverse(mat3(MODEL_MATRIX));
+	VERTEX += to_mesh * offset;
 
-		if (!IN_SHADOW_PASS) {
-			vec3 sun = sun_glint.xyz;
-			float day = smoothstep(0.2, 0.45, sun_glint.w) * step(sun_glint.w, 1.0);
-			vec4 field = crown_unpack(textureLod(field_tex, (rest - field_low) / field_size, 0.0));
-			// Directions turned into the mesh, never stretched: a larger tree has the same leaves.
-			vec3 way = normalize(to_mesh * sun);
-			vec3 up = normalize(to_mesh * vec3(0.0, 1.0, 0.0));
-			vec3 low_sun = normalize(to_mesh * vec3(sun.x + 1e-4, 0.0, sun.z));
+	if (!IN_SHADOW_PASS) {
+		vec3 sun = sun_glint.xyz;
+		float day = smoothstep(0.2, 0.45, sun_glint.w) * step(sun_glint.w, 1.0);
+		vec4 field = crown_unpack(textureLod(field_tex, (rest - field_low) / field_size, 0.0));
+		// Directions turned into the mesh, never stretched: a larger tree has the same leaves.
+		vec3 way = normalize(to_mesh * sun);
+		vec3 up = normalize(to_mesh * vec3(0.0, 1.0, 0.0));
+		vec3 low_sun = normalize(to_mesh * vec3(sun.x + 1e-4, 0.0, sun.z));
 
-			// The leaf of this world gives back what its lit tone shows, paint times light_tint. One
-			// number holds reflectance plus transmittance under 1 and leaves the hue alone.
-			vec3 back = min(crown_paint * v_tint * light_tint, vec3(0.95));
-			vec3 across = back * passing;
-			vec3 room = (vec3(1.0) - back) / max(across, vec3(1e-4));
-			float held = passing * min(1.0, min(room.r, min(room.g, room.b)));
-			vec3 leaf = back * (1.0 + held);
+		// The leaf of this world gives back what its lit tone shows, paint times light_tint. One
+		// number holds reflectance plus transmittance under 1 and leaves the hue alone.
+		vec3 back = min(crown_paint * v_tint * light_tint, vec3(0.95));
+		vec3 across = back * passing;
+		vec3 room = (vec3(1.0) - back) / max(across, vec3(1e-4));
+		float held = passing * min(1.0, min(room.r, min(room.g, room.b)));
+		vec3 leaf = back * (1.0 + held);
 
-			vec4 part = crown_sky(field, NORMAL, up, low_sun, max(leaf.r, max(leaf.g, leaf.b)), held);
-			vec3 sky = part.x * sky_zenith + part.y * sky_sunward + part.z * sky_farside + part.w * sky_ground;
-			vec3 mean = CROWN_SKY_SHARE.x * sky_zenith + CROWN_SKY_SHARE.y * sky_sunward
-					+ CROWN_SKY_SHARE.z * sky_farside + CROWN_SKY_SHARE.w * sky_ground;
-			v_eye = LUMA * crown_paint * v_tint;
-			v_eye /= max(v_eye.r + v_eye.g + v_eye.b, 1e-4);
-			float mean_light = max(dot(mean, v_eye), 1e-4);
-			float under_skin = 1.0 / (1.0 + skin_sheen / max(dot(crown_paint * v_tint, LUMA), 0.02));
-			sky *= sky_gain;
-			float seen = dot(sky, v_eye) / mean_light;
-			v_sky = sky * (openness * under_skin);
+		vec4 part = crown_sky(field, NORMAL, up, low_sun, max(leaf.r, max(leaf.g, leaf.b)), held);
+		vec3 sky = part.x * sky_zenith + part.y * sky_sunward + part.z * sky_farside + part.w * sky_ground;
+		vec3 mean = CROWN_SKY_SHARE.x * sky_zenith + CROWN_SKY_SHARE.y * sky_sunward
+				+ CROWN_SKY_SHARE.z * sky_farside + CROWN_SKY_SHARE.w * sky_ground;
+		v_eye = LUMA * crown_paint * v_tint;
+		v_eye /= max(v_eye.r + v_eye.g + v_eye.b, 1e-4);
+		float mean_light = max(dot(mean, v_eye), 1e-4);
+		float under_skin = 1.0 / (1.0 + skin_sheen / max(dot(crown_paint * v_tint, LUMA), 0.02));
+		sky *= sky_gain;
+		float seen = dot(sky, v_eye) / mean_light;
+		v_sky = sky * (openness * under_skin);
 
-			vec2 chord = crown_chord(field, way);
-			float facing = dot(NORMAL, way);
-			v_sun.x = crown_beam(mix(1.0, exp(-chord.x), day), facing) + (COLOR.b - 0.5) * spray_break * day;
-			// Leaves turned any way: the mean of those lit from behind is ((1 + x) / 2)^1.65 (Ross).
-			v_sun.y = pow(0.5 - 0.5 * dot(normalize(eye - world), sun), 1.65);
-			v_sun.z = mix(1.0, (1.0 - fill_hue) * mix(1.0, seen, fill_share), day);
-			v_day = vec2(day, day * fill_hue / (mean_light * openness * under_skin));
-			v_glow = crown_glow(chord, leaf) * (1.0 + held) * light_tint * day;
-			// Under the moon the eye sees shapes and no colours: a green lamp in the night is wrong.
-			v_through = light_tint * held;
-			v_through = mix(vec3(dot(v_through, LUMA) * 0.4), v_through, day);
-			float metres = crown_way_out(rest, way, field_low, field_size) * length(mat3(MODEL_MATRIX) * way);
-			v_past = mat3(VIEW_MATRIX) * sun * (metres + past_margin) * day;
-		}
+		vec2 chord = crown_chord(field, way);
+		float facing = dot(NORMAL, way);
+		v_sun.x = crown_beam(mix(1.0, exp(-chord.x), day), facing) + (COLOR.b - 0.5) * spray_break * day;
+		// Leaves turned any way: the mean of those lit from behind is ((1 + x) / 2)^1.65 (Ross).
+		v_sun.y = pow(0.5 - 0.5 * dot(normalize(eye - world), sun), 1.65);
+		v_sun.z = mix(1.0, (1.0 - fill_hue) * mix(1.0, seen, fill_share), day);
+		v_day = vec2(day, day * fill_hue / (mean_light * openness * under_skin));
+		v_glow = crown_glow(chord, leaf) * (1.0 + held) * light_tint * day;
+		// Under the moon the eye sees shapes and no colours: a green lamp in the night is wrong.
+		v_through = light_tint * held;
+		v_through = mix(vec3(dot(v_through, LUMA) * 0.4), v_through, day);
+		float metres = crown_way_out(rest, way, field_low, field_size) * length(mat3(MODEL_MATRIX) * way);
+		v_past = mat3(VIEW_MATRIX) * sun * (metres + past_margin) * day;
 	}
 }
 

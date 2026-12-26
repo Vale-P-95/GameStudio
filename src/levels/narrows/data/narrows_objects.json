@@ -71,9 +71,9 @@
   "coast_driftlog": {"kit": "coast_driftlog", "shape": "", "size": [3.6, 1.1, 1.6], "collide": "kit", "visible_to": 120, "shadow": true, "steps": [14, 36]},
   "coast_driftroot": {"kit": "coast_driftroot", "shape": "", "size": [2.8, 1.5, 2], "collide": "kit", "visible_to": 120, "shadow": true, "steps": [14, 36]},
   "coast_stump": {"kit": "coast_stump", "shape": "", "size": [2.4, 1, 2.4], "collide": "kit", "visible_to": 100, "shadow": true, "steps": [12, 32]},
-  "coast_thrift": {"kit": "coast_thrift", "shape": "", "size": [1.0, 0.4, 0.8], "collide": "kit", "visible_to": 45, "shadow": false, "steps": [9, 20], "rebuild": [2]},
-  "coast_succulent": {"kit": "coast_succulent", "rebuild": [1], "shape": "", "size": [0.9, 0.4, 0.6], "collide": "kit", "visible_to": 45, "shadow": false, "steps": [9, 20]},
-  "coast_lavender": {"kit": "coast_lavender", "shape": "", "size": [0.9, 0.7, 0.7], "collide": "kit", "visible_to": 55, "shadow": false, "steps": [10, 24], "rebuild": [2]},
+  "coast_thrift": {"kit": "coast_thrift", "shape": "", "size": [1.0, 0.4, 0.8], "collide": "kit", "visible_to": 45, "shadow": false, "steps": [9, 20]},
+  "coast_succulent": {"kit": "coast_succulent", "shape": "", "size": [0.9, 0.4, 0.6], "collide": "kit", "visible_to": 45, "shadow": false, "steps": [9, 20]},
+  "coast_lavender": {"kit": "coast_lavender", "shape": "", "size": [0.9, 0.7, 0.7], "collide": "kit", "visible_to": 55, "shadow": false, "steps": [10, 24]},
   "coast_kelp": {"kit": "coast_kelp", "shape": "", "size": [1.8, 0.3, 1.6], "collide": "kit", "visible_to": 50, "shadow": false, "steps": [10, 24]},
   "coast_anemones": {"kit": "coast_anemones", "shape": "", "size": [1.5, 0.5, 1.2], "collide": "kit", "visible_to": 40, "shadow": false, "steps": [8, 18]},
   "coast_strata": {"kit": "coast_strata", "shape": "", "size": [5.5, 1.4, 3.7], "collide": "kit", "visible_to": 320, "shadow": true, "steps": [22, 60]},
@@ -90,8 +90,8 @@
   "coast_plant_bougainvillea": {"kit": "coast_plant_bougainvillea", "shape": "", "size": [3.0, 2.5, 1.5], "collide": "kit", "visible_to": 80, "shadow": true, "steps": [10, 26]},
   "coast_plant_ivybeam": {"kit": "coast_plant_ivybeam", "shape": "", "size": [2.0, 2.6, 1.3], "collide": "kit", "visible_to": 80, "shadow": true, "steps": [10, 26]},
   "coast_plant_lemon": {"kit": "coast_plant_lemon", "shape": "", "size": [1.4, 1.9, 1.1], "collide": "kit", "visible_to": 80, "shadow": true, "steps": [10, 26]},
-  "coast_plant_rosemary": {"kit": "coast_plant_rosemary", "shape": "", "size": [1.4, 1.2, 1.3], "collide": "none", "visible_to": 80, "shadow": true, "steps": [10, 32], "rebuild": [2]},
-  "coast_plant_thrift": {"kit": "coast_plant_thrift", "shape": "", "size": [1.3, 0.6, 1.1], "collide": "none", "visible_to": 80, "shadow": true, "steps": [10, 32], "rebuild": [2]},
+  "coast_plant_rosemary": {"kit": "coast_plant_rosemary", "shape": "", "size": [1.4, 1.2, 1.3], "collide": "none", "visible_to": 80, "shadow": true, "steps": [10, 26]},
+  "coast_plant_thrift": {"kit": "coast_plant_thrift", "shape": "", "size": [1.3, 0.6, 1.1], "collide": "none", "visible_to": 80, "shadow": true, "steps": [10, 26]},
   "coast_plant_vegbed": {"kit": "coast_plant_vegbed", "shape": "", "size": [2.7, 0.9, 2.1], "collide": "kit", "visible_to": 80, "shadow": true, "steps": [10, 26]},
   "coast_shop_charts": {"kit": "coast_shop_charts", "shape": "", "size": [6.1, 4.1, 5.0], "collide": "kit", "visible_to": 220, "shadow": true, "steps": [22, 55]},
   "coast_shop_fish": {"kit": "coast_shop_fish", "shape": "", "size": [6.6, 4.4, 5.6], "collide": "kit", "visible_to": 220, "shadow": true, "steps": [22, 55]},
@@ -157,7 +157,7 @@
   "coast_garden_beds": {"kit": "coast_garden_beds", "shape": "", "size": [2.8, 1.2, 3.2], "collide": "kit", "visible_to": 110, "shadow": true, "steps": [11, 28]},
   "coast_garden_pergola": {"kit": "coast_garden_pergola", "shape": "", "size": [3.9, 2.7, 3.0], "collide": "kit", "visible_to": 110, "shadow": true, "steps": [11, 28]},
   "coast_garden_greenhouse": {"kit": "coast_garden_greenhouse", "shape": "", "size": [3.1, 2.8, 3.8], "collide": "kit", "visible_to": 110, "shadow": true, "steps": [11, 28]},
-  "coast_brim_flowers": {"kit": "coast_brim_flowers", "shape": "", "size": [3.4, 1.0, 1.8], "collide": "none", "visible_to": 110, "shadow": true, "steps": [11, 35]},
+  "coast_brim_flowers": {"kit": "coast_brim_flowers", "shape": "", "size": [3.4, 1.0, 1.8], "collide": "none", "visible_to": 110, "shadow": true, "steps": [11, 28]},
   "coast_late_lamp_post": {"kit": "coast_late_lamp_post", "shape": "", "size": [0.5, 2.7, 0.9], "collide": "kit", "visible_to": 220, "shadow": true, "steps": [16, 45]}
  }
 }

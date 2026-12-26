@@ -349,7 +349,7 @@
     "atlas": "cedar@narrows",
     "lod_ends": [
      20,
-     75,
+     60,
      260
     ],
     "trunk": 0.4,
@@ -385,7 +385,7 @@
     "atlas": "cedar@narrows",
     "lod_ends": [
      20,
-     75,
+     60,
      260
     ],
     "trunk": 0.4,
@@ -858,7 +858,7 @@
     "atlas": "cedar@narrows",
     "lod_ends": [
      20,
-     75,
+     60,
      260
     ],
     "trunk": 0.4,
@@ -1037,7 +1037,7 @@
     "atlas": "cedar@narrows",
     "lod_ends": [
      20,
-     75,
+     60,
      260
     ],
     "trunk": 0.4,

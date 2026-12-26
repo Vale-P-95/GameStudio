@@ -8,7 +8,6 @@ render_mode cull_disabled, alpha_to_coverage;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
-#include "res://assets/art/shaders/gradual.gdshaderinc"
 
 group_uniforms surface;
 uniform sampler2D leaves_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -47,30 +46,25 @@ varying flat vec3 v_tint;
 varying float v_gap;
 
 void vertex() {
-	VERTEX = gradual(VERTEX, CUSTOM2, CUSTOM3.xy, MODEL_MATRIX, MAIN_CAM_INV_VIEW_MATRIX[3].xyz,
-			PROJECTION_MATRIX[1][1], IN_SHADOW_PASS ? 0.0 : VIEWPORT_SIZE.y);
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
-	// What another level draws is all in one point: no wind must open it, and no work is due.
-	if (VERTEX != vec3(0.0)) {
-		v_open = COLOR.g;
-		v_tone = COLOR.b;
-		// A far block joins trees of several tints: theirs travels with each instance.
-		v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
-		vec3 origin = MODEL_MATRIX[3].xyz;
-		v_gap = 0.0;
-		if (cloud_gaps > 0.0) {
-			// Flat layers: the waves are twice as short upwards as they are wide.
-			vec3 at = VERTEX * vec3(1.5, 3.1, 1.5) + origin.xzx * vec3(1.7, 2.3, 0.9);
-			float field = sin(at.x + 1.3 * sin(at.z * 0.7)) * sin(at.z + sin(at.y * 0.6))
-					+ sin(at.y + 1.2 * sin(at.x * 0.8 + at.z * 0.5));
-			v_gap = smoothstep(1.35 - cloud_gaps * 1.6, 1.75 - cloud_gaps * 1.2, field);
-		}
-		vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-		vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
-		float shake = sin(TIME * 5.3 + COLOR.b * 40.0 + dot(world, vec3(1.7, 2.3, 1.1)));
-		offset += vec3(shake, shake * 0.6, -shake) * flutter * wind_field.z * COLOR.g;
-		VERTEX += inverse(mat3(MODEL_MATRIX)) * offset;
+	v_open = COLOR.g;
+	v_tone = COLOR.b;
+	// A far block joins trees of several tints: theirs travels with each instance.
+	v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
+	vec3 origin = MODEL_MATRIX[3].xyz;
+	v_gap = 0.0;
+	if (cloud_gaps > 0.0) {
+		// Flat layers: the waves are twice as short upwards as they are wide.
+		vec3 at = VERTEX * vec3(1.5, 3.1, 1.5) + origin.xzx * vec3(1.7, 2.3, 0.9);
+		float field = sin(at.x + 1.3 * sin(at.z * 0.7)) * sin(at.z + sin(at.y * 0.6))
+				+ sin(at.y + 1.2 * sin(at.x * 0.8 + at.z * 0.5));
+		v_gap = smoothstep(1.35 - cloud_gaps * 1.6, 1.75 - cloud_gaps * 1.2, field);
 	}
+	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
+	float shake = sin(TIME * 5.3 + COLOR.b * 40.0 + dot(world, vec3(1.7, 2.3, 1.1)));
+	offset += vec3(shake, shake * 0.6, -shake) * flutter * wind_field.z * COLOR.g;
+	VERTEX += inverse(mat3(MODEL_MATRIX)) * offset;
 }
 
 void fragment() {

@@ -22,8 +22,7 @@ Valgono per le terre esistenti e per quelle nuove. Il lavoro lo fa da solo `Draw
 3. **Pezzi unici**: origine al piede, al centro della pianta.
 4. **Livelli di dettaglio**: `visibility_range_begin` del successivo uguale all'`end` del precedente,
    con la stessa origine; usare `LodBounds.share` perché misurino dallo stesso punto.
-   Le piante fanno eccezione: i due livelli restano accesi insieme e passano stelo per stelo
-   (`GradualLevels`). Per tutto il resto `LevelBlend` dà il cambio in dissolvenza. Uno shader di piante chiama `gradual(...)` all'inizio di `vertex()`.
+   Il cambio in dissolvenza lo dà `LevelBlend`.
 5. **Celle di vegetazione**: non più larghe di 64 m.
 6. **Gruppi di oggetti (`MultiMesh`)**: il motore misura la distanza dal centro del gruppo, quindi un
    gruppo largo fa cambiare o sparire un pezzo che si ha davanti. `ObjectPlacer` tiene i gruppi entro

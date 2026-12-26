@@ -165,13 +165,12 @@ func _with_depths(mesh: Mesh, numbers: Array[PackedByteArray]) -> ArrayMesh:
 	var made := ArrayMesh.new()
 	for i in mesh.get_surface_count():
 		var arrays := mesh.surface_get_arrays(i)
-		# What the change between levels reads (GradualLevels) stays with the crown.
-		var format: int = (mesh as ArrayMesh).surface_get_format(i) & LevelMeshes.KEPT_FORMAT
+		var format := 0
 		var paint := mesh.surface_get_material(i)
 		if i == crown:
 			arrays[Mesh.ARRAY_CUSTOM0] = numbers[0]
 			arrays[Mesh.ARRAY_CUSTOM1] = numbers[1]
-			format |= (
+			format = (
 				(Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 				| (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
 			)

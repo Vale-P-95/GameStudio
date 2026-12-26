@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): masse di nubi cariche, colline boscose e catena viola strappata. Si regola in `tools/art/sky/ranges/scrivenhold.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Luce portata verso le tavole: notte blu profondo con ambra, mercato caldo con ombre viola, tramonto blu viola senza rosa (`scrivenhold_light_presets.json`). Costo in QHD da misurare.
 - Cortecce nuove con rilievo vero su il tiglio con le lanterne e sugli alberelli in vaso, sulle viti e sulle edere: [elenco](../../design/art/cortecce-per-terra.md).
 - Bottega dei cartai visitabile, con stenditoio al piano di sopra (PR 756).

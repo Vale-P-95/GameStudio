@@ -13,8 +13,7 @@
 ##
 ## Works on whatever has `visibility_range_end` of a level equal to `visibility_range_begin` of
 ## the next, measured from the same point (LodBounds), and on whatever ends with no next level
-## and no fade of its own: small things and shadows. Plants change by themselves (GradualLevels),
-## and far things draw back with DrawDistance.
+## and no fade of its own: small things and shadows. Far things draw back with DrawDistance.
 class_name LevelBlend
 extends Node
 

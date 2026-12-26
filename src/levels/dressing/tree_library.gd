@@ -4,11 +4,6 @@
 class_name TreeLibrary
 extends RefCounted
 
-## What a mesh is for: many plants in a MultiMesh; a node with one plant (LodMesh.join, `alone`);
-## the shadow of that one, whose levels swap at once, far from the eye: a shadow with two levels
-## in it would cost more than the change is worth.
-enum Use { CELL, ALONE, SHADOW }
-
 const DIR := "res://assets/art/3d/environments/trees/"
 const LEAVES_SHADER := preload("res://assets/art/shaders/storybook_leaves.gdshader")
 const BARK_SHADER := preload("res://assets/art/shaders/storybook_bark.gdshader")
@@ -134,40 +129,7 @@ const FLORA_ATLASES: Array[String] = [
 	"scrivenhold_flora",
 ]
 
-## Levels (1, 2) not to take from the model, which has spoiled them (another colour, no flowers,
-## another outline), but to make out of the one before with as many triangles (ThinMesh.matched).
-const REBUILD: Dictionary[String, Array] = {
-	"tree_glasswort_a": [1, 2],
-	"tree_cedar_young_a": [1, 2],
-	"tree_treefern_a": [2],
-	"tree_lily_cream_a": [2],
-	"tree_foxglove_purple_a": [2],
-	"tree_thrift_a": [1, 2],
-	"tree_persimmon_a": [1, 2],
-	"tree_geranium_a": [1, 2],
-	"tree_marigold_a": [1, 2],
-	"tree_hydrangea_a": [1, 2],
-	"tree_starwort_a": [1, 2],
-	"tree_lotus_a": [1, 2],
-	"tree_lichen_coral_a": [1, 2],
-	"tree_iris_a": [1, 2],
-	"tree_wisteria_a": [1, 2],
-	"tree_spiderlily_a": [1, 2],
-	"tree_bellflower_a": [1, 2],
-	"tree_avens_a": [1, 2],
-	"tree_vine_heartleaf_a": [1, 2],
-	"tree_rotlog_coral_a": [1, 2],
-}
-## Pictures of the atlas that the spoiled level 2 of a model has well done: cells of
-## ThinMesh.PICTURES.
-const GOOD_PICTURES: Dictionary[String, Array] = {
-	"tree_thrift_a": [Vector2i(2, 7), Vector2i(3, 7)],  # The flowers.
-	"tree_spiderlily_a": [Vector2i(3, 7), Vector2i(8, 3)],  # Leaves and stems.
-	"tree_bellflower_a": [Vector2i(8, 3)],  # The stems.
-}
-
 static var _meshes: Dictionary[String, Mesh] = {}
-static var _rebuilt: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
 static var _barks: Dictionary = {}
 
@@ -183,20 +145,16 @@ static func level_count() -> int:
 ## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
 ## "cedar@narrows" is the atlas "cedar" with the bark that land gives to its trees.
 ## One more distance in `ends` than the models need adds a last level, made by ThinMesh.
-## `use`: what the mesh is for (Use).
-static func mesh(
-	model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0, use := Use.CELL
-) -> Mesh:
+static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
 	var lit := LightInMatter.is_on()
 	var land := atlas.get_slice("@", 1) if atlas.contains("@") else ""
 	var key := "%s|%s|%s|%d%s" % [model, atlas, ends, finest, "|lit" if lit else ""]
-	key += "|%d" % use
 	if _meshes.has(key):
 		return _meshes[key]
 	atlas = atlas.get_slice("@", 0)
 	var levels: Array[Mesh] = []
 	for level in range(finest, LEVELS):
-		var source := _level(model, level)
+		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
 		if source == null:
 			return null
 		levels.append(source)
@@ -204,10 +162,7 @@ static func mesh(
 		levels.append(ThinMesh.of(levels[-1]))
 	var joined := ArrayMesh.new()
 	for part: String in ["bark", "leaves", "cut"]:
-		var whole := 0.0
-		for level in finest:
-			whole = maxf(whole, LodMesh.area_of(_level(model, level), part))
-		LodMesh.join(joined, levels, ends, part, use != Use.SHADOW, use == Use.ALONE, whole)
+		LodMesh.join(joined, levels, ends, part)
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
 			if joined.surface_get_material(last) == null:
@@ -223,20 +178,8 @@ static func mesh(
 
 ## Triangles of one level of a mesh made by `mesh`; level 0 is the finest.
 static func triangles(model: String, level: int) -> int:
-	var source := _level(model, level)
+	var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
 	return source.get_faces().size() / 3 if source != null else 0
-
-
-## One level of a model, its own or the one that stands in for it (REBUILD).
-static func _level(model: String, level: int) -> Mesh:
-	var own := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
-	if own == null or level not in REBUILD.get(model, []):
-		return own
-	var key := "%s|%d" % [model, level]
-	if not _rebuilt.has(key):
-		var good: Array = GOOD_PICTURES.get(model, []) if level == 2 else []
-		_rebuilt[key] = ThinMesh.matched(_level(model, level - 1), own, level, good)
-	return _rebuilt[key]
 
 
 ## Shared material of a part of the trees that use `atlas`: "leaves", "bark", or "cut" (sawn faces
@@ -338,13 +281,12 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
 	var model := String(models[variant % models.size()])
 	var ends: Array = spec.get("lod_ends", LOD_ENDS)
-	tree.mesh = mesh(model, String(spec["atlas"]), ends, 0, Use.ALONE)
+	tree.mesh = mesh(model, String(spec["atlas"]), ends)
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
-	tree.set_instance_shader_parameter("plant_size", tree.scale.y)
-	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1, Use.SHADOW))
+	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1))
 	return tree
 
 
@@ -358,7 +300,6 @@ static func _add_shadow(tree: MeshInstance3D, light: Mesh) -> void:
 	caster.mesh = light
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	caster.visibility_range_end = tree.visibility_range_end
-	caster.set_instance_shader_parameter("plant_size", tree.scale.y)
 	tree.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	tree.add_child(caster)
 

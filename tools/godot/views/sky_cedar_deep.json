@@ -1,0 +1,5 @@
+{
+  "veduta": {"eye": [-34, 44, 436], "at": [-22, 46, 388], "fov": 60, "light": "9.5", "at_ground": true},
+  "sera": {"eye": [-27.0, 5.2, 421.0], "at": [-25.0, 4.4, 390.0], "fov": 62.0, "light": "18.0", "at_ground": true},
+  "orizzonte": {"eye": [0, 60, 0], "at": [0, 60.5, -20], "fov": 62, "light": "10", "at_ground": true}
+}

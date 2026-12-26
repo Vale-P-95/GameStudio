@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): banchi di nuvole lunghi e morbidi, boschi bassi in fasce sempre più chiare fino alle colline. Si regola in `tools/art/sky/ranges/stillmere.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero su tutti gli ontani, i salici (anche quello dei desideri) e il mirto: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Terra giocabile con menu di partenza, prime scene, suolo mosso, sentieri vestiti, incontro con il kelpie alle Whisper Reeds, scrigni posati.
 - La Sentina (dungeon di Wyrmcrest) ha ambienti interni ed esterni, archi fioriti e intagli (PR 734 e 752).
