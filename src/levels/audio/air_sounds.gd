@@ -4,6 +4,8 @@
 ## are those that move (`KitSway`), the hives and the birds are those of `LandLife`, so nothing
 ## sounds where nothing moves. One player per kind serves the whole land: a loop goes to the
 ## nearest place and fades out before it moves to another, the rest sounds now and then.
+## The wind in the plants, the far animals and the old wood of each land come from the places
+## named in the `sounds` of its life data (`add_nature`).
 ## Made by `LandLife` when it fills the air of its land.
 class_name AirSounds
 extends Node3D
@@ -42,6 +44,73 @@ const NOW_AND_THEN: Dictionary[StringName, Dictionary] = {
 		"storm": Vector2(30, 75)
 	},
 }
+## The same for the sounds of nature: they stay under the work of the people.
+const NATURE_NOW_AND_THEN: Dictionary[StringName, Dictionary] = {
+	&"cedar_raven":
+	{
+		"reach": 90.0,
+		"level": -9.0,
+		"unit": 16.0,
+		"calm": Vector2(20, 55),
+		"storm": Vector2(40, 90),
+		"day": true
+	},
+	&"vales_bamboo":
+	{"reach": 24.0, "level": -5.0, "unit": 4.0, "calm": Vector2(8, 22), "storm": Vector2(2.5, 6)},
+	&"vales_choughs":
+	{
+		"reach": 150.0,
+		"level": -10.0,
+		"unit": 30.0,
+		"calm": Vector2(25, 70),
+		"storm": Vector2(50, 100),
+		"day": true
+	},
+	&"floe_icegroan":
+	{"reach": 110.0, "level": -7.0, "unit": 24.0, "calm": Vector2(18, 45), "storm": Vector2(8, 20)},
+	&"narrows_oyster":
+	{
+		"reach": 70.0,
+		"level": -10.0,
+		"unit": 10.0,
+		"calm": Vector2(15, 40),
+		"storm": Vector2(30, 70),
+		"day": true
+	},
+	&"hold_swifts":
+	{
+		"reach": 70.0,
+		"level": -9.0,
+		"unit": 14.0,
+		"calm": Vector2(12, 35),
+		"storm": Vector2(45, 90),
+		"day": true
+	},
+	&"stillmere_heron":
+	{
+		"reach": 90.0,
+		"level": -9.0,
+		"unit": 16.0,
+		"calm": Vector2(30, 80),
+		"storm": Vector2(60, 120),
+		"day": true
+	},
+	&"plains_door":
+	{"reach": 40.0, "level": -8.0, "unit": 7.0, "calm": Vector2(12, 35), "storm": Vector2(3, 8)},
+	&"hold_beam":
+	{"reach": 16.0, "level": -8.0, "unit": 3.0, "calm": Vector2(14, 40), "storm": Vector2(5, 12)},
+}
+## Loops of nature: how far (m), volume (dB), size (m), takes (one per file) and whether the
+## wind of a storm raises them.
+const NATURE_LOOPS: Dictionary[StringName, Dictionary] = {
+	&"cedar_crowns": {"reach": 45.0, "level": -7.0, "unit": 10.0, "takes": 1},
+	&"plains_grass": {"reach": 18.0, "level": -6.0, "unit": 4.0, "takes": 2},
+	&"narrows_pines": {"reach": 28.0, "level": -8.0, "unit": 6.0, "takes": 2},
+	&"stillmere_reeds": {"reach": 16.0, "level": -8.0, "unit": 4.0, "takes": 1},
+}
+const NATURE_BED := "res://audio/ambience/amb_%s_%02d.ogg"
+## Hours of the birds that fly by day.
+const DAY := Vector2(6.0, 20.0)
 const TAKES := "res://audio/sfx/sfx_%s_%%02d.wav"
 ## Ways of moving (`KitSway.WAYS`) that belong to a stretched or hanging cloth.
 const CLOTH_WAYS: Array[String] = ["hang", "flag", "wall"]
@@ -88,6 +157,8 @@ class Roamer:
 	var share := 0.0
 	var at := -1
 	var wanted := -1
+	## When given, the takes: each place keeps one of them.
+	var streams: Array[AudioStream] = []
 	## When given, each place is the point of its line nearest to the listener.
 	var lines: Array[PackedVector3Array] = []
 
@@ -106,11 +177,13 @@ var bees := Roamer.new()
 var crack := Roamer.new()
 var boils: Dictionary[String, Roamer] = {}
 var tellers: Dictionary[StringName, Teller] = {}
+var nature: Dictionary[StringName, Roamer] = {}
 ## For each place of the bees, how much of its swarm is out (0-1); no entry means all of it.
 var swarm_out: Array[Callable] = []
 
 var _look := 0.0
 var _wind: WindField
+var _clock: DayNightCycle
 
 
 func _init() -> void:
@@ -142,6 +215,47 @@ func add_pieces(objects: Array, height_at: Callable) -> void:
 			if not boils.has(kind):
 				boils[kind] = Roamer.new()
 			boils[kind].places.append(at)
+
+
+## Notes the places of the sounds of nature of a land. Each entry of `specs` names a `sound`,
+## how high above the ground it is (`height`, m) and where it comes from: the pieces whose kind
+## begins with one of `pieces`, or one point out of `step` of the `lines` of the layout.
+func add_nature(specs: Array, objects: Array, lines: Dictionary, height_at: Callable) -> void:
+	for spec: Dictionary in specs:
+		var sound := StringName(spec["sound"])
+		var height := float(spec.get("height", HANGS))
+		var places: Array[Vector3] = []
+		var kinds: Array = spec.get("pieces", [])
+		for piece: Dictionary in objects:
+			var kind := String(piece.get("k", piece.get("piece", "")))
+			if not kinds.any(kind.begins_with):
+				continue
+			var x := float(piece["x"])
+			var z := float(piece["z"])
+			var ground: float = float(piece["y"]) if piece.has("y") else height_at.call(x, z)
+			if not is_nan(ground):
+				places.append(Vector3(x, ground + height, z))
+		for line: String in spec.get("lines", []):
+			for strip: Array in lines.get(line, []):
+				for i in range(0, strip.size(), int(spec.get("step", 1))):
+					var x := float(strip[i][0])
+					var z := float(strip[i][1])
+					var ground: float = height_at.call(x, z)
+					if not is_nan(ground):
+						places.append(Vector3(x, ground + height, z))
+		if places.is_empty():
+			continue
+		if NATURE_LOOPS.has(sound):
+			if not nature.has(sound):
+				nature[sound] = Roamer.new()
+			nature[sound].places.append_array(places)
+		else:
+			for at in places:
+				_add_teller(sound, at)
+
+
+static func is_day(hour: float) -> bool:
+	return hour >= DAY.x and hour < DAY.y
 
 
 ## What a piece sounds like now and then, empty when it is silent.
@@ -186,19 +300,27 @@ func add_hive(at: Vector3, out: Callable) -> void:
 
 func _ready() -> void:
 	_wind = get_node_or_null("../../WindField") as WindField
+	_clock = get_node_or_null("../../DayNightCycle") as DayNightCycle
 	_start(cloth, CLOTH, CLOTH_REACH, CLOTH_DB, 4.0)
 	_start(bees, BEES, BEES_REACH, BEES_DB, 2.5)
 	_start(crack, CRACK, CRACK_REACH, CRACK_DB, 5.0)
 	for kind in boils:
 		_start(boils[kind], BOILS[kind], BOIL_REACH, BOIL_DB, 2.5)
+	for sound in nature:
+		var how := NATURE_LOOPS[sound]
+		for take in int(how["takes"]):
+			var stream := load(NATURE_BED % [sound, take + 1]) as AudioStreamOggVorbis
+			stream.loop = true
+			nature[sound].streams.append(stream)
+		_start(nature[sound], NATURE_BED % [sound, 1], how["reach"], how["level"], how["unit"])
 	for kind in tellers:
 		_start_teller(kind)
 	var loops := [cloth, bees, crack].any(func(loop: Roamer) -> bool: return loop.player != null)
-	set_process(loops or not boils.is_empty() or not tellers.is_empty())
+	set_process(loops or not boils.is_empty() or not nature.is_empty() or not tellers.is_empty())
 
 
 func _start_teller(kind: StringName) -> void:
-	var how := NOW_AND_THEN[kind]
+	var how := _how(kind)
 	var player := AudioStreamPlayer3D.new()
 	player.name = String(kind).to_pascal_case()
 	player.stream = Sfx.takes(TAKES % kind, 1.08)
@@ -220,7 +342,7 @@ func _process(delta: float) -> void:
 	_look -= delta
 	if _look <= 0.0:
 		_look = LOOK
-		for loop: Roamer in [cloth, bees, crack] + boils.values():
+		for loop: Roamer in [cloth, bees, crack] + boils.values() + nature.values():
 			for i in loop.lines.size():
 				loop.places[i] = nearest_on(loop.lines[i], ear)
 			loop.wanted = nearest(loop.places, ear, loop.reach, loop.at)
@@ -229,6 +351,8 @@ func _process(delta: float) -> void:
 	_play(crack, delta, 0.0)
 	for kind in boils:
 		_play(boils[kind], delta, 0.0)
+	for sound in nature:
+		_play(nature[sound], delta, STORM_DB * storm)
 	for kind in tellers:
 		_tell(kind, delta, ear, storm)
 
@@ -283,6 +407,11 @@ func _play(loop: Roamer, delta: float, extra_db: float) -> void:
 			loop.player.stop()
 			return
 		loop.player.global_position = loop.places[loop.at]
+		if not loop.streams.is_empty():
+			var stream := loop.streams[loop.at % loop.streams.size()]
+			if loop.player.stream != stream:
+				loop.player.stop()
+				loop.player.stream = stream
 		if not loop.player.playing:
 			loop.player.play(randf() * loop.player.stream.get_length())
 	elif not loop.lines.is_empty():
@@ -304,9 +433,11 @@ func _tell(kind: StringName, delta: float, ear: Vector3, storm: float) -> void:
 	teller.wait -= delta
 	if teller.wait > 0.0 or teller.player.playing:
 		return
-	var how := NOW_AND_THEN[kind]
+	var how := _how(kind)
 	var pause: Vector2 = (how["calm"] as Vector2).lerp(how["storm"], clampf(storm, 0.0, 1.0))
 	teller.wait = randf_range(pause.x, pause.y)
+	if how.get("day", false) and _clock != null and not is_day(_clock.time_of_day):
+		return
 	var near: Array[Vector3] = []
 	for i in teller.places.size():
 		var is_out := not teller.out[i].is_valid() or float(teller.out[i].call()) > 0.5
@@ -316,3 +447,8 @@ func _tell(kind: StringName, delta: float, ear: Vector3, storm: float) -> void:
 		return
 	teller.player.global_position = near.pick_random()
 	teller.player.play()
+
+
+## How a sound heard now and then is heard, whichever table it is in.
+static func _how(kind: StringName) -> Dictionary:
+	return NOW_AND_THEN[kind] if NOW_AND_THEN.has(kind) else NATURE_NOW_AND_THEN[kind]
