@@ -26,6 +26,8 @@ VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a godot --fixed-fps 60 --p
 $P /tmp/giro/tutto merge=/tmp/giro/oggetti,/tmp/giro/sentieri,/tmp/giro/fuori-1,/tmp/giro/fuori-2
 ```
 
+In Cedar Deep e Hollow Plains la scheda simulata supera i 16 GB di memoria: lì il controllo degli oggetti si fa con OpenGL (`--rendering-method gl_compatibility --rendering-driver opengl3` al posto di `VK_ICD_FILENAMES=...`), che basta per sapere dove stanno le copie.
+
 Le foto dello stesso giro, con la scheda simulata dal processore:
 
 ```sh
