@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Superfici con volume (26/12):** calcare e ardesia scalpellati sui palazzi, cubetti del viale posati a mano, mosaico delle piazze e prato nuovi. Alcune bugne restano striate: la loro UV nel modello è stirata. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Oggetti da vicino (26/12):** rifatti paletti di ghisa, cippi col sigillo, forzieri, carte, cippi con catena, colonna con campana e bacile delle ceneri, stesso ingombro ([tecnica](../TECNICHE.md#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi)).
 - **Vita negli ambienti (26/12):** piccioni sulla torre dell'orologio e in piazza, corvi della Cancelleria, stendardi del castello e tende del mercato con stoffa simulata. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Viale più vicino alla tavola 07 (26/12):** il palazzo di fondo (`hold_chancellery`) ha portico, timpano, ali con mansarda, padiglioni e torre a gradoni, fronte 46 m; le gallerie (`hold_sky_gallery_long`) poggiano su un arco sottile con mensole a gradoni; tolte le strisce color ceralacca dal selciato del viale. Restano diversi: ali più corte (la piazza è larga 46 m), loggia delle gallerie buia di notte (manca una luce in punta). Prima e dopo: `production/qa/evidence/environments/scrivenhold-viale-2026-12-26.jpg`.

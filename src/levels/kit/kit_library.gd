@@ -35,8 +35,8 @@ const WATER_LOOK := {
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
-## Shared 4K surfaces (materials/surfaces/README.md) worn by the rock and the ice of the Floe.
-const FLOE_ROCK := "res://assets/art/environments/materials/floe/floe_rock_%s.webp"
+## Surfaces worn by the rock (see LibraryRock) and the ice of the Floe.
+const FLOE_ROCK := {"library": "floe_lichen_rock", "library_metres": 3.0, "library_depth": 0.20}
 const FLOE_ICE := "res://assets/art/environments/materials/floe/floe_ice_%s.webp"
 ## Pieces whose loose surface is snow: they wear the one of the ground.
 const FLOE_SNOWY: Array[String] = ["floe_ice_plate", "floe_sea_ice", "floe_snow_"]
@@ -49,6 +49,29 @@ const FLOE_SURFACES: Dictionary[String, String] = {
 	"M_HP_FloeIce": "floe_ice",
 	"M_HP_FloeBone": "floe_grain",
 	"M_HP_FloeWood": "floe_grain",
+}
+const SANDSTONE_MATERIAL := "M_HP_GorgeRock"
+const SANDSTONE := {
+	"stone": "#CDC1B4",
+	"deep": "#B9ABA8",
+	"dust": "#CDB993",
+	"library": "hollow_sandstone",
+	"library_metres": 4.0,
+	"library_depth": 0.2,
+	"library_grow": 0.0
+}
+## The spur of the ice cave is brown rock, but its model asks for the bone: only its grain was
+## there. On the board it is a grey brown: nearly all the red painted on the model goes.
+const FLOE_SPUR := "floe_rupe_spur"
+const FLOE_SPUR_ROCK := {
+	"stone": "#D6D2D2",
+	"deep": "#A8A6B8",
+	"dust": "#DCDEE8",
+	"library": "narrows_gorge_cliff",
+	"library_metres": 5.0,
+	"library_depth": 0.22,
+	"library_grow": 0.0,
+	"library_hue": 0.15
 }
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
@@ -90,6 +113,7 @@ const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
 static var _inks: Dictionary[String, ShaderMaterial] = {}
+static var _carved: Dictionary[Dictionary, ShaderMaterial] = {}
 static var _floe_snow: StandardMaterial3D
 static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
 
@@ -112,6 +136,9 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	if found != null and level == 0:
 		_add_outline(found, _ink_of(piece.get_slice("_", 0)))
 	_add_floe_surfaces(found)
+	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
+	if piece == FLOE_SPUR:
+		_carve(found, "M_HP_FloeBone", FLOE_SPUR_ROCK, 0.12)
 	if FLOE_SNOWY.any(piece.begins_with):
 		_lay_floe_snow(found)
 	if found != null:
@@ -242,6 +269,22 @@ static func _add_floe_surfaces(target: Mesh) -> void:
 			target.surface_set_material(i, _floe_material(plain.resource_name))
 
 
+## A rock modelled by itself keeps the colours painted on its vertices and takes grain, breaks and
+## their shade from the library: the surface `label` wears `look` (see LandDressing.stone_material).
+static func _carve(target: Mesh, label: String, look: Dictionary, hue := 1.0) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i)
+		if plain == null or plain.resource_name != label:
+			continue
+		if not _carved.has(look):
+			var rock := LandDressing.stone_material(look)
+			rock.resource_name = label
+			rock.set_shader_parameter("lichen", 0.0)
+			rock.set_shader_parameter("painted_hue", hue)
+			_carved[look] = rock
+		target.surface_set_material(i, _carved[look])
+
+
 ## The crust on the ice plates: the snow of the ground, laid from above, over the shades painted
 ## on the mesh. The cream plaster of the atlas made them look like torn paper.
 static func _lay_floe_snow(target: Mesh) -> void:
@@ -270,8 +313,7 @@ static func _floe_material(label: String) -> ShaderMaterial:
 	var file: String = FLOE_SURFACES[label]
 	made.shader = load("res://assets/art/shaders/%s.gdshader" % file)
 	if file == "floe_rock":
-		made.set_shader_parameter("rock_albedo", load(FLOE_ROCK % "albedo"))
-		made.set_shader_parameter("rock_normal", load(FLOE_ROCK % "normal"))
+		LibraryRock.wear(made, FLOE_ROCK)
 		made.set_shader_parameter("snow_albedo", load(FloeWorld.SNOW_ALBEDO))
 	elif file == "floe_ice":
 		made.set_shader_parameter("ice_albedo", load(FLOE_ICE % "albedo"))

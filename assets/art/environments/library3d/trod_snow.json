@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 6.0,
+ "depth_m": 0.13,
+ "lands": [
+  "floe"
+ ],
+ "note": "Neve battuta: impronte sovrapposte, solchi di slitta, grumi e conche azzurre",
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 1.76
+}

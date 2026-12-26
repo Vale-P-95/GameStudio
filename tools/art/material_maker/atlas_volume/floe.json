@@ -1,0 +1,55 @@
+{
+  "stone_warm": {
+    "face": "face_ice_rock",
+    "scale": 1.15,
+    "start": [
+      0.05,
+      0.05
+    ],
+    "stain": 0.95,
+    "hue": 0.6
+  },
+  "stone_cold": {
+    "face": "face_ice_rock",
+    "scale": 1.15,
+    "start": [
+      0.3,
+      0.55
+    ],
+    "stain": 0.95,
+    "hue": 0.5
+  },
+  "plaster": {
+    "face": "face_sewn_hide",
+    "scale": 1.0,
+    "start": [
+      0.0,
+      0.15
+    ],
+    "hue": 0.8,
+    "stain": 0.5,
+    "crease": 0.35,
+    "rgb": [
+      204,
+      204,
+      205
+    ]
+  },
+  "roof": {
+    "face": "face_sewn_hide",
+    "scale": 1.0,
+    "start": [
+      0.35,
+      0.62
+    ],
+    "hue": 0.8,
+    "stain": 0.5,
+    "crease": 0.15,
+    "rgb": [
+      204,
+      205,
+      207
+    ],
+    "reach": 0.6
+  }
+}
