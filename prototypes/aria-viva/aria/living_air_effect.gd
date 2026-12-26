@@ -419,6 +419,7 @@ func _write_data(eye: Transform3D, tan_half: Vector2, planes: Vector2, screen: V
 	var clouded := 1.0 if s.clouds_on else 0.0
 	var blown := s.wind * s.time
 	var fog_grow := s.fog_near.y - s.fog_near.x
+	var closes := s.canopy_closes.y > 0.0
 	var rows: Array[Vector4] = [
 		shadow.splits if _has_atlas() else Vector4.ZERO,
 		Vector4(tan_half.x, tan_half.y, planes.x, planes.y),
@@ -455,10 +456,10 @@ func _write_data(eye: Transform3D, tan_half: Vector2, planes: Vector2, screen: V
 			1.0 / maxf(s.canopy_gap, 0.5)
 		),
 		Vector4(
-			s.canopy_closes.x,
-			maxf(s.canopy_closes.y, s.canopy_closes.x + 1.0),
+			s.canopy_closes.x if closes else 1e6,
+			maxf(s.canopy_closes.y, s.canopy_closes.x + 1.0) if closes else 2e6,
 			1.0 / s.light_most if s.light_most > 0.0 else 0.0,
-			1.0 if s.canopy_closes.y > 0.0 else 0.0
+			s.canopy_above if s.canopy_height > 0.0 else 1.0
 		),
 	]
 	for row in rows:

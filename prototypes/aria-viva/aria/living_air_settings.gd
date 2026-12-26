@@ -71,6 +71,9 @@ extends Resource
 ## Part of the sun that finds a gap, and how wide the gaps are (m).
 @export var canopy_open := 0.4
 @export var canopy_gap := 6.0
+## Part of `sun_gain` that lights the air over the crowns: a gain chosen to make shafts in the wood
+## strong would paint the open sky with the colour of the sun.
+@export var canopy_above := 1.0
 ## From the first to the second distance from the eye (m) the wood closes: no more sun comes in, so
 ## the air far between the trunks keeps the colour of the shade. Zero = it never closes.
 @export var canopy_closes := Vector2.ZERO

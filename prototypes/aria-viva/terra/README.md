@@ -74,7 +74,7 @@ In `data/<terra>.json`:
 
 | Blocco | Che cosa regola |
 |---|---|
-| `keys` | per ora del giorno: `sigma` e `height` (foschia bassa), `far_sigma` (aria lontana), tinte, `sun_gain` e `shade_gain` (luce nell'aria al sole e in ombra), `flow_gain` (quanta nebbia che scorre). **Ogni riga deve avere tutte le voci** |
+| `keys` | per ora del giorno: `sigma` e `height` (foschia bassa), `far_sigma` (aria lontana), tinte, `sun_gain` e `shade_gain` (luce nell'aria al sole e in ombra), `flow_gain` (quanta nebbia che scorre), e solo dove serve `gaps` (`canopy_open` di quell'ora). **Ogni riga deve avere tutte le voci** |
 | `air` | come cade la luce (`forward_g`, `back_share`), fondo della valle, e `land_colours`: se è vero le tinte `sun_tint` e `shade_tint` non contano, il sole nell'aria ha il colore del sole della terra e l'ombra quello della nebbia del motore. Così chi cura luce e colori resta l'unico a scegliere le tinte |
 | `effect` | i numeri di `aria/living_air_settings.gd`, passati così come sono |
 | `flow` | i numeri di `flusso/`: freddo, perdite, giri di partenza |

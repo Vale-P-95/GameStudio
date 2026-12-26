@@ -122,7 +122,7 @@ func read(world: Node) -> Dictionary:
 
 ## Numbers of the effect itself (`aria/living_air_settings.gd`) chosen for this land: the block
 ## "effect" of its file, where lists of two and three numbers are vectors; "flow_gain" of the hour
-## thickens the flowing fog.
+## thickens the flowing fog and "gaps", if the land has it, is the "canopy_open" of the hour.
 func effect_numbers(state: Dictionary) -> Dictionary:
 	var out := {}
 	var spec: Dictionary = data["effect"]
@@ -134,6 +134,8 @@ func effect_numbers(state: Dictionary) -> Dictionary:
 			value = Vector3(value[0], value[1], value[2])
 		out[StringName(key)] = value
 	out[&"fog_gain"] = float(spec["fog_gain"]) * float(state.get("flow_gain", 1.0))
+	if state.has("gaps"):
+		out[&"canopy_open"] = float(state["gaps"])
 	return out
 
 

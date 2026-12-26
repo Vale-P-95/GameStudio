@@ -1,4 +1,4 @@
-# Aria viva: stato al 26/12/2026, 17:00 (ora italiana)
+# Aria viva: stato al 26/12/2026, 18:00 (ora italiana)
 
 Prototipo, spento: nessun file del gioco è toccato. Provato solo con disegno software nel cloud, sulla valle di prova, a Cedar Deep e alle Eight Vales. **Nessun millisecondo misurato.**
 
@@ -24,7 +24,9 @@ Villaggio al secondo giro con case tonde e bosco fitto (PR 793, 795), luce e col
 - Con raggi forti i vuoti fra i tronchi diventavano giallo chiaro. Ora oltre una certa distanza il bosco si chiude (`canopy_closes`) e il fondo resta blu; i raggi stanno vicino.
 - `light_most` mette un tetto alla luce dell'aria: una radura al sole resta un velo e i raggi sottili restano forti.
 - **26/12, villaggio del quarto giro, cedri di fondo e colori nuovi (PR 828, 830, 831):** il sole nuovo entra di più e i valori di prima riempivano il fondo di giallo invece di fare raggi. Vuoti fra le chiome piccoli e rari (`canopy_gap` 7 m, `canopy_open` 0) e sole nell'aria 2,2 volte più forte: fasci distinti da dietro la casa alta e il tronco, fondo ancora blu-viola. Visti anche gola, bosco e sera.
-- La sera i raggi quasi non si vedono. In campo aperto il cielo delle 8:30 resta più sabbia che ad aria spenta: da guardare.
+- **Cielo sabbia di mattina, corretto:** la forza data ai raggi illuminava anche l'aria sopra il bosco. Ora quella ha una quota sua (`canopy_above` 0,05) e il cielo resta quello del gioco.
+- **Raggi della sera, corretti:** sotto i 30 gradi di sole i vuoti si misurano di traverso alla luce, altrimenti si schiacciano in fili. Di sera sono un po' di più (`gaps` nella riga dell'ora). Righe nuove alle 18:42 e alle 19 perché la luna non erediti la forza del sole.
+- Attenzione: il sole a mezzogiorno di Cedar Deep è a 40 gradi, non ai 62 predefiniti.
 - La foschia è alta 18 m: con 60 il cielo aperto al margine del bosco diventava color sabbia.
 - Ogni volta che il bosco cambia, i `canopy_*` vanno rivisti: gli alberi veri fanno già ombra, e due ombre insieme spengono i raggi.
 

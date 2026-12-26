@@ -53,13 +53,18 @@ float gap_noise(vec2 at) {
 float canopy_through(vec3 p, float t) {
 	float under = clamp((u.canopy.x - p.y) * u.canopy.y, 0.0, 1.0);
 	if (under <= 0.0) {
-		return 1.0;
+		return u.canopy_far.w;
 	}
-	vec2 at = (p.xz - u.sunward.xz * p.y / max(u.sunward.y, 0.15)) * u.canopy.w;
+	float up = max(u.sunward.y, 0.15);
+	vec2 at = p.xz - u.sunward.xz * p.y / up;
+	// Under 30 degrees the gaps are measured across the light: a low sun would flatten every shaft to a
+	// thread.
+	vec2 way = u.sunward.xz / max(length(u.sunward.xz), 1e-4);
+	at = (at + way * dot(at, way) * (min(up * 2.0, 1.0) - 1.0)) * u.canopy.w;
 	float leaves = 0.65 * gap_noise(at) + 0.35 * gap_noise(at * 2.3 + 17.0);
 	float cut = 0.5 + 0.62 * (0.5 - u.canopy.z);
-	float deep = u.canopy_far.w * smoothstep(u.canopy_far.x, u.canopy_far.y, t);
-	return mix(1.0, smoothstep(cut - 0.09, cut + 0.09, leaves) * (1.0 - deep), under);
+	float deep = smoothstep(u.canopy_far.x, u.canopy_far.y, t);
+	return mix(u.canopy_far.w, smoothstep(cut - 0.09, cut + 0.09, leaves) * (1.0 - deep), under);
 }
 
 // Shadow of the scene from the engine's own atlas: 0 in shadow, 1 lit.
