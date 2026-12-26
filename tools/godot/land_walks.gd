@@ -66,6 +66,10 @@ func _ready() -> void:
 	get_tree().paused = false
 	var cycle := _world.get_node("DayNightCycle") as DayNightCycle
 	cycle.day_minutes = 0.0
+	# In its first frames the cycle reads its file and goes to the hour of the land: only after
+	# that does it keep the hour of the walk.
+	for i in 3:
+		await get_tree().process_frame
 	cycle.holding = true
 	if args[2] == "all":
 		var walks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(WALKS))[args[1]]
