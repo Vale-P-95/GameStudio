@@ -16,6 +16,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Collaudatore nel cloud con OpenGL invece della scheda simulata | provata | in uso | con lavapipe il controllo degli oggetti supera i 16 GB in Cedar Deep e Hollow Plains; con OpenGL passa | [README del collaudatore](../tools/godot/playtester/README.md) |
+| Oggetti sospesi cercati nella scena (scatole che non arrivano a terra né a un appoggio) | inventata | scartata | quasi tutti falsi allarmi: sfondi, ghiaccio sull'acqua, cose appese a muri più grandi di 25 m | — |
 | Suoli cuciti dalle tavole | adattata | in uso | terreni vicini alle tavole e più leggeri | [scheda](#suoli-cuciti-dalle-tavole-approvate) |
 | Libreria di 99 materiali 3D | adattata | in uso in parte | suolo di molte terre, rupi e massi; i pezzi modulari non sono ancora montati | [scheda](#libreria-di-materiali-3d) |
 | Un solo lettore audio per tutte le tende (e uno per le api) | inventata | in uso | il suono va al pezzo mosso più vicino e sfuma prima di spostarsi: una terra intera costa tre lettori | `src/levels/audio/air_sounds.gd` |
@@ -113,6 +115,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
 | Modello leggero ricavato da quello ricco | inventata | in uso | pietre, tegole, edera ed erbe restano uguali quando un pezzo cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
 | Controllo delle comparse tra i livelli di dettaglio | inventata | in uso | trova edera, erbe e pietre che cambiano avvicinandosi, e ferma le PR che le peggiorano | [scheda](#controllo-delle-comparse-tra-i-livelli-di-dettaglio) |
+| Oggetti di scena da vicino a doghe, vimini e funi | inventata | in uso | 55 oggetti con giunti veri, senza texture nuove né crediti | [scheda](#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi) |
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 | Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
@@ -576,11 +579,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** `build.py` costruiva ogni livello da capo, con meno pietre e circa metà delle foglie. Avvicinandosi il muro si ridisegnava e l'edera compariva, anche in dissolvenza: la dissolvenza addolcisce il cambio, non lo nasconde.
 - **Come funziona:** si parte dal modello ricco e si porta un vertice alla volta su un suo vicino, sempre dove l'immagine cambia meno, finché restano i triangoli del vecchio modello leggero. Il costo di una mossa somma luce, colore, superficie perduta e superficie spazzata dai bordi, pesati con quanto la faccia è visibile (48 raggi) e con quanto spicca su ciò che ha intorno: finestre, frutti e insegne si tolgono per ultimi. Il terzo livello si ricava dal secondo nello stesso modo.
 - **Foglie:** le isole piccole e sottili (foglie, fili, muschio, petali, frutti) si allargano quanto basta per coprire la stessa superficie di prima, con lo stesso colore medio. Quelle sparite le coprono le vicine entro mezzo metro. Nei pezzi quasi tutti di foglie (bambù), da oltre 30 m, possono crescere fino a quattro volte. È l'idea di Cook e altri, [Stochastic Simplification of Aggregate Detail](https://graphics.pixar.com/library/StochasticSimplification/) (2007).
+- **Ciuffi e cespugli:** se il pezzo è fatto quasi solo di fili e foglie si prova anche `spikes`: ogni filo diventa un triangolo solo, con stessa superficie, colore sfumato uguale e stesso piede e cima (erba) o stesso centro (foglie). Tutti i fili restano: prima ne spariva fino al 90%. Stipa da 45 m: 298 triangoli invece di 414, e la parte che cambia scende da 0,53 a 0,09. `TUFTS` dice quanti triangoli in più può avere ogni ciuffo.
 - **Scelta:** ogni pezzo prova più tagli; `pop_check` li confronta con il modello ricco alla distanza vera del cambio e tiene il migliore. Se il cambio si nota ancora concede altri triangoli, con un tetto che dipende da quante copie ci sono nella terra. Se niente migliora, il file resta com'è.
 - **In più:** con `--slim` spariscono dal modello ricco le facce da cui nessun raggio esce per almeno 1 m (castello da 306 a 249 mila triangoli).
 - **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex, pillow; Blender non serve). `build.py` lo lancia da solo su ogni pezzo che costruisce. Per le piante: `python tools/blender/flora/relevel.py tree_<nome>`.
 - **Risultati:** ([castello di corsa, prima e dopo](../production/qa/evidence/luce-e-dettagli/castello-edera-prima-dopo.jpg)) su 1.542 pezzi il verde cambiava a vista in 484 al primo cambio e in 459 al secondo; ora i cambi da rifare sono 176 su 3.084, quasi tutti ciuffi, cespugli e alberi. Costo misurato nel cloud, sulla stessa camminata: castello da 1,34 a 1,50 milioni di triangoli e di corsa da 1,75 a 2,06; Eight Vales da 2,2-2,6 a 2,7-3,1. Memoria video da 1.240 a 1.316 MB nelle Pianure e da 632 a 669 in Eight Vales, senza Wren. Millisecondi sul PC da misurare.
-- **Limiti:** ciuffi d'erba, grano e cespugli ripetuti a centinaia (Pianure, oltre 35-60 m) hanno troppo pochi triangoli per restare uguali. Gli alberi grandi hanno ancora la chioma costruita a parte.
+- **Limiti:** il bambù fitto e gli steli del grano, a centinaia, si notano ancora un poco. Gli alberi grandi hanno la chioma costruita a parte, da un altro generatore. I pezzi con un secondo colore per vertice (`COLOR_1`: cedri) si saltano.
 - **Provato e scartato:** `Decimate` di Blender (mescola il nero delle fughe con le pietre: muro scuro); rimettere il verde del modello ricco sulle pietre di quello vecchio (le pietre cambiano lo stesso); togliere fili d'erba a caso invece che i meno visibili (peggio nelle prove sul grano); contare la superficie persa senza quella spazzata dai bordi (un pezzo di muro scivolava sulla porta, i tetti si aprivano: E-201).
 - **Dove sta:** `tools/blender/village_kit/relod.py`, `tools/blender/flora/relevel.py`; test `tests/unit/levels/test_same_shape_levels.gd`.
 
@@ -602,6 +606,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
 - **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
 - **Dove sta:** `tools/blender/village_kit/lean.py`.
+
+### Oggetti di scena da vicino a doghe, vimini e funi
+- **Origine:** inventata.
+- **Stato:** in uso su 37 arredi sciolti (tutte le terre) e 18 pezzi del kit (Pianure, Stillmere, Narrows, Cedar Deep, Eight Vales, Scrivenhold).
+- **Problema:** secchi, botti, sgabelli e staccionate avevano da 130 a 900 triangoli: pareti lisce con la venatura stirata, cesti con un disegno sfocato al posto dell'intreccio, vanghe in piedi da sole.
+- **Come funziona:** una libreria di parti vere (doghe, cerchi ribattuti, assi con bordo consumato, pali torniti, funi ritorte, vimini, chiodi) prende colore dall'atlante comune. Ogni oggetto tiene nome, origine, ingombro e appoggio di quello che sostituisce, quindi le disposizioni delle terre non cambiano.
+- **Come si usa:** `tools/blender/props_fine/run.py <hp_house_kit> <interiors> [nomi]` per gli arredi; `tools/blender/village_kit/build.py` per i pezzi del kit (file `props_fine/kit_*.py`), poi `relod.py` sulle cartelle rifatte. Foto con la luce e i materiali del gioco: `tools/godot/props_stage.tscn`.
+- **Misurato:** cloud, 26/12. I modelli dei 55 oggetti, tutti insieme, passano da 7,0 a 20,2 MB di memoria video; nessuna texture nuova. Millisecondi sul PC non misurati ([arredi](../production/qa/evidence/oggetti-da-vicino/arredi-prima-dopo.jpg), [campi, lampioni e Scrivenhold](../production/qa/evidence/oggetti-da-vicino/campi-lampioni-scrivenhold-prima-dopo.jpg)).
+- **Nelle terre:** cloud, 26/12, stesse inquadrature prima e dopo, senza Wren e armi, texture importate a 1024 px. Memoria dei modelli dell'intera terra: Hollow Plains 813 → 825 MB, Scrivenhold 432 → 437, Cedar Deep 382 → 387, Eight Vales 362 → 365; texture uguali. Appoggio a terra e luce uguali a prima ([tavola](../production/qa/evidence/oggetti-da-vicino/nelle-terre-prima-dopo.jpg)). Stillmere, Narrows e Floe non fotografate. `pop_check.py`: 36 cambi di modello, 0 da rifare.
+- **Limiti:** le stanze già costruite tengono i vecchi arredi nel proprio GLB finché non si rifanno. `relod.py` prima della PR 846 toglieva la catena ai due lampioni e la lanterna restava sospesa; con la versione di ora no. I colori si giudicano nel gioco: in Blender il legno del kit sembra più caldo di quanto è (`f_warm` compensa).
+- **Dove sta:** `tools/blender/props_fine/`.
 
 ### Ricomporre un borgo sulla sua tavola
 
