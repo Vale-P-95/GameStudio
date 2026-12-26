@@ -3,8 +3,13 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- Cortecce nuove con rilievo vero su tutte le querce, il pioppo e il mandorlo: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
+- **Vita negli ambienti (26/12):** stendardi e insegne che seguono la raffica, piccioni attorno alla piccionaia, corvi sul villaggio vuoto, nibbi, pula e semi di cardo nell'aria, api alle arnie. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
+- **Ricomposta sulla tavola (26/12):** borgo sotto la rovina inquadrato come la sua tavola (`recompose_borgo.py`, che riscrive solo il colle): torre a destra sopra tutto, grande arco, mura che scendono, orto delle arnie a mezza costa, sorgente e ruscello, scala larga. Da fare: piazza (bisogna arretrare la fila sud di circa 8 m) e cortile dei mestieri (spostare il carradore). Prima e dopo: `production/qa/evidence/environments/hollow-plains-tavola-2026-12-26.jpg`.
+- Cielo e sfondo lontano (26/12): nuvole stirate dal vento a fondo piatto e una seconda linea di tavolati nella polvere, oltre quelli modellati. Si regola in `tools/art/sky/ranges/hollow_plains.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
+- Cortecce nuove con rilievo vero su tutte le querce, il pioppo, il mandorlo gli alberi secchi, il tronco caduto, il ceppo e le radici: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Mulino di pietra e primo granaio tondo visitabili (PR 756).
+- Interni (26/12): si aprono le case a schiera del borgo (due stanze alternate) e i tre mulini di legno, dalla scala dietro. La tinozza dell'indaco è spostata di mezzo metro: chiudeva una soglia. Tutte le 45 porte hanno la soglia a terra e libera: corretti casa a gradoni, sala degli anziani, erborista, casa sul ponte (carro spostato) e casa del portone. Alla casa col cortile si entra dal cancello; il mulino accanto al bottaio è 1,8 m più a est, perché la scala finiva contro il muro. Scala di `inn_cellar` rifatta in pietra con ringhiera di ferro: imbocco e pianerottolo sono sgombri.
+- Scale interne (26/12): tutte a misura di Wren. La locanda sbuca in un vano aperto nel soffitto; tintoria e granaio hanno rampe più dolci; nella grotta dell'erborista la scala è staccata dal muro. Controllo: `tools/godot/stairs_check.gd`.
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
 - Luce portata verso le tavole: meno giallo, più toni scuri, cielo più pieno.

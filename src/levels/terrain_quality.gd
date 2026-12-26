@@ -68,6 +68,9 @@ bool one_ground_here(uint control, ivec3 index[4]) {
 }
 
 """
+## The ground weighs every layer with a power of its share plus its height (40 at our sharpness):
+## one whose share is this far behind cannot show, whatever its height, and is not read.
+const LAYER_REACH := 0.7
 const STORYBOOK_HEAD := """#include "res://assets/art/shaders/ground_patches.gdshaderinc"
 uniform vec3 meadow_color : source_color = vec3(0.8, 0.65, 0.35);
 uniform vec2 meadow_band = vec2(40.0, 110.0);
@@ -170,6 +173,73 @@ void light() {
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
 	DIFFUSE_LIGHT += LIGHT_COLOR * tone * reach * (1.0 / PI);
 }
+"""
+
+## The yard of a village on the land of another colour: `yard` is x, z, full radius and end of the
+## border (m). Its trodden and cut earth (layers 2 and 5) and its sawdust (3) take a tint of their
+## own; the cart road of RoadMap turns into pale mud with ruts side by side and long pools of rain.
+const YARD_HEAD := """uniform vec4 yard = vec4(0.0, 0.0, 0.0, 1.0);
+uniform vec3 yard_earth = vec3(1.0);
+uniform vec3 yard_chips = vec3(1.0);
+uniform vec3 yard_turf = vec3(1.0);
+uniform vec3 yard_mud : source_color = vec3(0.48, 0.36, 0.28);
+uniform vec3 yard_sky : source_color = vec3(0.55, 0.68, 0.80);
+"""
+const YARD_AT := "	// The mud of the shore: a worn band over the water"
+const YARD_PAINT := """
+	float yard_here = 1.0 - smoothstep(yard.z, yard.w, length(v_vertex.xz - yard.xy));
+	if (yard_here > 0.0) {
+		vec4 over_0 = (vec4(equal(t_id[0], ivec4(2))) + vec4(equal(t_id[0], ivec4(5)))) * weights_id_0;
+		vec4 over_1 = (vec4(equal(t_id[1], ivec4(2))) + vec4(equal(t_id[1], ivec4(5)))) * weights_id_1;
+		float trodden = bilerp ? dot(over_0 + over_1, vec4(1.0)) : over_0[3] + over_1[3];
+		over_0 = vec4(equal(t_id[0], ivec4(3))) * weights_id_0;
+		over_1 = vec4(equal(t_id[1], ivec4(3))) * weights_id_1;
+		float chips = bilerp ? dot(over_0 + over_1, vec4(1.0)) : over_0[3] + over_1[3];
+		ALBEDO *= mix(vec3(1.0), yard_earth, trodden * yard_here);
+		ALBEDO *= mix(vec3(1.0), yard_chips, chips * yard_here);
+		ALBEDO *= mix(vec3(1.0), yard_turf, straw * yard_here);
+		vec2 track = texture(road_map, v_vertex.xz / land_size + 0.5).rg * 8.0;
+		float edge = track.x + (patch_noise(v_vertex.xz * 0.55) - 0.5) * 1.1;
+		edge += (patch_noise(v_vertex.xz * 2.3) - 0.5) * 0.45;
+		float lane = 1.0 - smoothstep(track.y - 0.35, track.y + 0.25, edge);
+		lane *= smoothstep(1.5, 2.0, track.y) * yard_here * (1.0 - chips * 0.8);
+		if (lane > 0.0) {
+			float clod = clamp(dot(mat.albedo_height.rgb, vec3(0.33)) / 0.075, 0.3, 1.8);
+			float wash = patch_noise(v_vertex.xz * 0.45 + 17.0);
+			vec3 mud = yard_mud * (0.55 + 0.35 * clod + 0.35 * wash);
+			// Wheels never follow quite the same line; between the ruts the mud is pushed up.
+			float across = track.x + (patch_noise(v_vertex.xz * 0.33 + 5.0) - 0.5) * 0.30;
+			float deep = 0.65 + 0.6 * patch_noise(v_vertex.xz * 0.4 + 9.0);
+			float wheel = exp(-pow((across - 0.76) / 0.13, 2.0));
+			wheel += 0.85 * exp(-pow((across - 1.13) / 0.08, 2.0))
+					* smoothstep(0.2, 0.6, patch_noise(v_vertex.xz * 0.23));
+			wheel += 0.80 * exp(-pow((across - 0.45) / 0.07, 2.0))
+					* smoothstep(0.3, 0.7, patch_noise(v_vertex.xz * 0.23 + 31.0));
+			wheel += 0.70 * exp(-pow((across - 1.48) / 0.09, 2.0))
+					* smoothstep(0.3, 0.7, patch_noise(v_vertex.xz * 0.23 + 57.0));
+			wheel = min(wheel * deep, 1.0);
+			// Thin strokes along the road: what every wheel leaves on the mud.
+			float stroke = patch_noise(vec2(across * 13.0, dot(v_vertex.xz, vec2(0.45, 0.8))));
+			float lip = exp(-pow((across - 0.95) / 0.06, 2.0)) + exp(-pow((across - 0.59) / 0.06, 2.0));
+			float seen = mix(0.5, 1.0, near);
+			mud *= 1.0 - 0.66 * wheel * seen;
+			mud *= 1.0 + (0.38 * lip * deep + 0.36 * (stroke - 0.5)) * seen;
+			// Long pools where a rut stays low, a wet rim and the sky laid on them in strokes.
+			float low = 0.55 * exp(-pow((across - 0.76) / 0.26, 2.0));
+			low += 0.62 * patch_noise(v_vertex.xz * 0.24 + 71.0);
+			low += (patch_noise(v_vertex.xz * 2.1 + 13.0) - 0.5) * 0.18;
+			low += (patch_noise(v_vertex.xz * 6.3) - 0.5) * 0.07;
+			float pool = smoothstep(0.90, 0.94, low);
+			mud *= 1.0 - 0.45 * smoothstep(0.76, 0.90, low);
+			float gleam = patch_noise(vec2(across * 7.0, dot(v_vertex.xz, vec2(0.7, 1.3))));
+			gleam = smoothstep(0.35, 0.70, gleam);
+			mud = mix(mud, yard_sky * (0.16 + 0.60 * gleam * gleam), pool);
+			ALBEDO = mix(ALBEDO, mud, lane * 0.94);
+			bump += (0.03 * lip * deep - 0.05 * wheel) * lane * near;
+			bump *= 1.0 - pool * lane;
+			roughness = mix(roughness, mix(0.5, 0.08, pool), max(wheel, pool) * lane);
+		}
+	}
 """
 
 ## The ground at the bottom of the grass (LightInMatter): the blades that stand between it and the
@@ -284,7 +354,8 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 		)
 	)
 	var patched := Shader.new()
-	patched.code = one_ground(_inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW)))
+	code = one_ground(_inside_the_maps(code.replace(PLUGIN_SIDE_VIEW, SIDE_VIEW)))
+	patched.code = only_seen_layers(code)
 	mat.shader_override = patched
 	for p in params:
 		mat.set_shader_param(p, params[p])
@@ -324,6 +395,41 @@ static func one_ground(code: String) -> String:
 		first_pass, "one_ground ? 1.0 : weights[3], index[3], control[3], t_weights[3]"
 	)
 	return code.replace(other_passes, "if (bilerp && !one_ground) {\n		accumulate_material(")
+
+
+## Leaves out the corners and the layers of a pixel that LAYER_REACH says cannot show: up to eight
+## layers, two textures each, become five. Runs after one_ground(). Returns the code
+## untouched if the plugin's shader has changed.
+static func only_seen_layers(code: String) -> String:
+	var struct_line := "	// Struct to accumulate all texture data."
+	var first_line := "	vec3 i_vertex = v_vertex;\n\n	// Control map scale"
+	var base_layer := "	if (blend < 1.0 \n"
+	var over_layer := "	if (blend > 0.0 && texture_id[1] != texture_id[0]\n"
+	for needed: String in [struct_line, first_line, base_layer, over_layer, "vec4 weights = vec4("]:
+		if code.count(needed) != 1:
+			push_warning("TerrainQuality: the terrain shader changed, it reads every layer")
+			return code
+	var reach := "%.2f" % LAYER_REACH
+	var corners := """	if (bilerp) {
+		float most = max(max(weights[0], weights[1]), max(weights[2], weights[3]));
+		weights *= step(vec4(most - %s), weights);
+	}
+
+"""
+	code = code.replace(struct_line, corners % reach + struct_line)
+	code = code.replace(
+		first_line, "	if (weight <= 0.0) {\n		return;\n	}\n" + first_line
+	)
+	code = code.replace(
+		base_layer, "	if (blend < 1.0 && texture_weight[0] > texture_weight[1] - %s\n" % reach
+	)
+	return code.replace(
+		over_layer,
+		(
+			"	if (blend > 0.0 && texture_id[1] != texture_id[0]"
+			+ " && texture_weight[1] > texture_weight[0] - %s\n" % reach
+		)
+	)
 
 
 ## The plugin reads its region tables with index -1 past the border of the land: most drivers
@@ -399,6 +505,28 @@ static func shade_under_grass(terrain: Terrain3D, meadow: MeadowMap) -> void:
 	mat.set_shader_param("meadow_map", meadow.texture)
 	mat.set_shader_param("meadow_size", float(meadow.texture.get_width()))
 	mat.set_shader_param("meadow_soil_seen", meadow.soil_seen)
+
+
+## Gives the yard of a village its own earth and its cart road (LandGround.cart_roads). `look`:
+## `at` [x, z, full radius, end of the border], then `earth`, `chips` and `turf` (multipliers) and
+## `mud` and `sky` (colours). Call last, after `shade_under_grass`: the other lands never get
+## these lines.
+static func dress_yard(terrain: Terrain3D, look: Dictionary) -> void:
+	var mat := terrain.material
+	if mat.shader_override == null:
+		return
+	var code: String = mat.shader_override.code
+	if code.count(YARD_AT) != 1 or code.count(STORYBOOK_HEAD) != 1:
+		push_warning("TerrainQuality: the ground shader changed, the yard keeps the common earth")
+		return
+	code = code.replace(STORYBOOK_HEAD, STORYBOOK_HEAD + YARD_HEAD)
+	mat.shader_override.code = code.replace(YARD_AT, YARD_PAINT + YARD_AT)
+	var at: Array = look["at"]
+	mat.set_shader_param("yard", Vector4(at[0], at[1], at[2], at[3]))
+	for key: String in ["earth", "chips", "turf"]:
+		mat.set_shader_param("yard_" + key, look[key])
+	mat.set_shader_param("yard_mud", look["mud"])
+	mat.set_shader_param("yard_sky", look["sky"])
 
 
 ## The storybook ground shader with the lines of the grass, or the same code if it has changed.

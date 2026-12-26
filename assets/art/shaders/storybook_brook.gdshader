@@ -16,6 +16,12 @@ uniform float clearness : hint_range(0.0, 1.0) = 0.6;
 // 0 = solid rims of foam, 1 = thin threads that break up: a dark stream in a gorge.
 uniform float threads : hint_range(0.0, 1.0) = 0.0;
 
+// How much the two edges wander in and out: 0 keeps the ribbon straight.
+uniform float ragged : hint_range(0.0, 1.0) = 0.0;
+// How many strokes fit across, against a brook two metres wide: a rill a span wide wants few, or
+// its paint is squeezed into tiny tiles.
+uniform float strokes : hint_range(0.1, 1.0) = 1.0;
+
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5);
 }
@@ -32,18 +38,25 @@ float noise(vec2 p) {
 
 void fragment() {
 	float fall = COLOR.r;
+	float wide = UV.x * strokes;
 	float down = UV.y - TIME * flow_speed;
-	float bend = noise(vec2(UV.x * 2.0, down * 0.8)) * 0.35;
-	float streak = noise(vec2((UV.x + bend) * 7.0, down * mix(1.3, 0.5, fall)));
+	float bend = noise(vec2(wide * 2.0, down * 0.8)) * 0.35;
+	float streak = noise(vec2((wide + bend) * 7.0, down * mix(1.3, 0.5, fall)));
 	// Far away the streaks are thinner than a pixel: their mean, or they shimmer.
 	float far = clamp(fwidth(UV.y) * 1.6 - 0.15, 0.0, 1.0);
 	streak = mix(streak, 0.5, far);
 	float bank = abs(UV.x - 0.5) * 2.0;
+	if (ragged > 0.0) {
+		// Each side has its own bays and tongues, still where they are while the water runs.
+		float side = step(0.5, UV.x) * 17.0;
+		float bay = noise(vec2(side, UV.y * 2.3)) * 0.65 + noise(vec2(side + 5.0, UV.y * 6.1)) * 0.35;
+		bank /= 1.0 - ragged * bay * 0.75;
+	}
 	// Broken rims of foam on the banks and behind the stones, whole sheets on the falls.
-	float lace = noise(vec2(UV.x * 9.0, down * 2.6)) * 0.6 + noise(vec2(UV.x * 21.0, down * 6.0)) * 0.4;
+	float lace = noise(vec2(wide * 9.0, down * 2.6)) * 0.6 + noise(vec2(wide * 21.0, down * 6.0)) * 0.4;
 	lace = mix(lace, 0.45, far);
 	float foam = smoothstep(0.62, 0.95, bank * 0.72 + lace * 0.5) * 0.75;
-	float net = noise(vec2(UV.x * 13.0 + bend * 6.0, down * 3.4)) * 0.65 + noise(vec2(UV.x * 31.0, down * 8.0)) * 0.35;
+	float net = noise(vec2(wide * 13.0 + bend * 6.0, down * 3.4)) * 0.65 + noise(vec2(wide * 31.0, down * 8.0)) * 0.35;
 	float thread = 1.0 - smoothstep(0.02, 0.11, abs(net - 0.5));
 	foam *= mix(1.0, thread * (1.0 - far) + 0.12, threads);
 	foam = max(foam, smoothstep(0.70, 0.80, lace) * 0.35);

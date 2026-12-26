@@ -108,6 +108,13 @@ static func _add_ambient(holder: Node3D) -> void:
 		LampGlow.lamp(Vector3.ZERO, Color.WHITE, Vector2.ONE * 0.1, 1, true, true)
 	]
 	holder.add_child(LampGlow.create(lamps))
+	holder.add_child(
+		LandLife.make_flock(
+			{"model": "songbird_fly", "count": 1, "ring": [1, 1], "lap_seconds": 60}
+		)
+	)
+	var grain := {"count": 2, "colors": ["#ffffff"], "size": [0.1, 0.1], "swarm": [0.5, 0.5]}
+	holder.add_child(LandLife.make_motes(grain))
 	holder.add_child(InkSparks.create(2, {}, func(_at: Vector3) -> float: return 0.0))
 
 

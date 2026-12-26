@@ -21,10 +21,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Rilievo vero: pietre ritagliate | adattata | in uso | muri e fontana delle Pianure senza cuscini gonfi | [scheda](#pietre-ritagliate-una-per-una) |
 | Rilievo vero: suolo | adattata | spenta | cambia a colpo d'occhio; manca la misura sul PC | [scheda](#rilievo-vero-delle-superfici) |
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
+| Nuvole cotte con volume vero | adattata | in uso | cumuli, veli e nubi cariche come nelle tavole, meno conti di prima | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
+| Sfondi lontani cotti con rilievo vero | adattata | in uso | catene, rupi e boschi fino a 24 km senza un triangolo | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
 | Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
-| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 28 ricette, 20 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
+| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 30 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -36,6 +38,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Aria con volume e nebbia | adattata | in prova | raggi e profondità netti a Cedar Deep; costo stimato 1-1,5 ms, non misurato | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
+| Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
+| Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
+| Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
 | Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
@@ -51,9 +56,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Ombra del sole con metà letture | adattata | in uso | 0,6-1,4 ms in meno sul PC | [scheda](#ombra-del-sole-con-metà-letture) |
 | Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
 | Stesso punto di misura per i dettagli | inventata | in uso | le case non spariscono correndo | [scheda](#stesso-punto-di-misura-per-i-livelli-di-dettaglio) |
+| Cambio in dissolvenza fra modello vicino e lontano | inventata | in uso | case, rocce, oggetti e persone non cambiano più modello in un fotogramma | [scheda](#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) |
+| Vernici di una terra preparate in caricamento | adattata | in uso | nessun fermo la prima volta che si incontra una vernice | [scheda](#vernici-di-una-terra-preparate-in-caricamento) |
+| Luce che scivola nei momenti della trama | inventata | in uso | sole, cielo e pioggia non cambiano più in un fotogramma | [scheda](#luce-che-scivola-nei-momenti-della-trama) |
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
+| Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; circa 1,2 ms in meno alle Pianure | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
 | Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
 | Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
 | Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; costo non misurato | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
@@ -72,8 +81,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Transizioni a inerzia e piedi a terra di Wren | adattata | in uso | il piede d'appoggio non scivola | [scheda](#transizioni-a-inerzia-e-piedi-a-terra-di-wren) |
 | Passaggi per inerzia dei paesani | adattata | in uso | movimenti bruschi da 51 a 11 | [scheda](#passaggi-per-inerzia-dei-paesani) |
 | Telecamera che prevede gli ostacoli | adattata | in uso | scatti gravi da 3518 a 265 | [scheda](#telecamera-che-prevede-gli-ostacoli) |
+| Dissolvenza davanti all'obiettivo | adattata | in uso | mobili e lampade spariscono prima di coprire Wren | [scheda](#dissolvenza-davanti-allobiettivo) |
 | Studio di animazione da video | adattata | in prova | la profondità da una sola camera è debole | [scheda](#studio-di-animazione-da-video) |
-| Flow (code, stendardi, mantelli) | trovata | in prova | da tenere; nessuna clip ancora nel gioco | [scheda](#flow-code-stendardi-e-mantelli-che-ondeggiano) |
+| Stoffa simulata una volta sola | inventata | in uso | panni e stendardi con pieghe vere, mai uguali fra loro | [scheda](#stoffa-simulata-una-volta-sola) |
+| Pezzi del kit che ondeggiano per scatole | inventata | in uso | insegne, lanterne, drappi e corde si muovono senza riesportare i modelli | [scheda](#pezzi-del-kit-che-ondeggiano-per-scatole) |
+| Vita dell'aria (stormi, pulviscolo, sciami) | inventata | in uso | le terre restano vive a Wren ferma, un disegno per gruppo | [scheda](#vita-dellaria-stormi-pulviscolo-sciami) |
+| Flow (code, stendardi, mantelli) | trovata | in prova | da tenere per le code; per i panni ha vinto la simulazione | [scheda](#flow-code-stendardi-e-mantelli-che-ondeggiano) |
 
 ### Blender, modelli e immagini
 
@@ -86,8 +99,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Modello leggero ricavato da quello ricco | inventata | in uso | pietre e tegole restano al loro posto quando un edificio cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
-| Stanze con luce nei vertici e tabelle | inventata | in uso | 93 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
+| Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
+| Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
+| Controllo delle scale interne | inventata | in uso | Pendenza, passaggio, altezza sopra la testa, imbocco e telecamera di ogni rampa in mezzo minuto | [scheda](#controllo-delle-scale-interne) |
+| Controllo delle soglie senza aprire la terra | inventata | in uso | Dice in meno di un minuto se davanti a ogni porta visitabile c'è pavimento e posto per Wren | [scheda](#controllo-delle-soglie-senza-aprire-la-terra) |
 
 ### Strumenti di misura e controllo
 
@@ -112,6 +129,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
 | Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
 | Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
+| Gradoni e sponde prefabbricati nel torrente | inventata | scartata | sembravano oggetti posati e costavano un cedro gigante | [scheda](#torrente-a-pozze-e-salti) |
+| Settimo strato di ghiaia nel terreno | adattata | scartata | il terreno accetta al massimo sei strati da 2048: usciva a scacchi | [scheda](#torrente-a-pozze-e-salti) |
 | Luce morbida cotta nei modelli | trovata | scartata | su paesano e casa la differenza quasi non si vede | [scheda](#luce-morbida-cotta-nei-modelli) |
 | Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
 | Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
@@ -177,6 +196,40 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** vale solo per chi lo chiama.
 - **Dove sta:** `src/levels/dressing/lod_bounds.gd`.
 
+### Cambio in dissolvenza fra modello vicino e lontano
+- **Origine:** inventata.
+- **Stato:** in uso in tutte le terre, per tutto ciò che non è pianta.
+- **Problema:** case, rocce, oggetti e persone passavano dal modello vicino a quello lontano in un solo fotogramma. La sfumatura di Godot dipende dalla distanza: chi si ferma sul confine la vede a metà, e tiene sempre accesi materiali più costosi.
+- **Come funziona:** `LevelBlend` segue la distanza di ogni coppia di modelli. Al confine li mostra insieme per 0,45-1,2 secondi, più a lungo quanto più la cosa è grande sullo schermo: i punti che uno lascia sono quelli che l'altro prende. Solo in quel momento i due modelli indossano una copia della loro vernice che sa sfumare; prima e dopo hanno quella normale, senza costo. Le copie si preparano durante il caricamento, per non fermare il gioco al primo cambio. Il modello vicino torna via un poco più lontano di dove è arrivato (fino al 5%), così chi cammina sul confine non lo fa cambiare avanti e indietro.
+- **Come si usa:** un nodo `LevelBlend` nella terra; trova da solo le coppie. Una cosa che non può ritirarsi in altro modo ci entra con `LevelBlend.end_at(nodo, distanza)`. Regole per i gruppi in [tech/pop-in.md](tech/pop-in.md).
+- **Controlli:** `python3 tools/godot/walks.py <cartella> [terra]` cammina, corre e gira in ogni terra e segnala i fotogrammi in cui una zona cambia di colpo, con triangoli, oggetti disegnati e memoria video; `--compare prima dopo` mette a fianco due versioni. `tools/godot/level_check.tscn -- <terra> <cartella>` fotografa ogni coppia di modelli alla distanza del cambio e ogni vernice a metà cambio.
+- **Misurato:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; 164 cambi in 15 secondi senza fermi legati ai cambi. Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
+- **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo. Per questo gli edifici cambiano un terzo più lontano di quanto chiede il catalogo (`KitBuilding.LATER` 1,3): 29-34 m. Costo a Narrows, il borgo più fitto: 7-14% di triangoli in più (con 1,5 erano 13-19%); i millisecondi vanno misurati sul PC, e se pesano si riporta a 1. Quelli più pesanti restano a 12-20 m.
+- **Attenzioni:** i punti si scartano alla fine dello shader, altrimenti quelli accanto leggono le immagini alla grandezza sbagliata; un'immagine passata allo shader con il solo numero (`RID`) la conosce soltanto il renderer, e va chiesta a lui.
+- **Dove sta:** `src/rendering/level_blend.gd`, `src/rendering/twin_code.gd`; test `tests/unit/rendering/test_level_blend.gd`.
+
+### Vernici di una terra preparate in caricamento
+- **Origine:** adattata (è la pratica consigliata da Godot, "pipeline compilations"; qui la lista si trova da sola).
+- **Stato:** in uso in tutte le terre.
+- **Problema:** la scheda video prepara un piccolo programma per ogni tipo di vernice la prima volta che la disegna. Incontrato camminando, ognuno è un fermo (sul PC uno era di 153 ms).
+- **Come funziona:** `PaintWarmup` guarda tutto ciò che c'è nella terra e riconosce i tipi diversi: vernice, ombra, tipo di modello, scheletro. Di ogni tipo disegna davanti alla telecamera un granello di 0,2 mm, molto più piccolo di un pixel, per i primi 30 fotogrammi. Poi i granelli spariscono e non resta alcun costo.
+- **Come si usa:** automatico. Colori, numeri e immagini diversi non contano: due vernici con lo stesso programma usano un solo granello.
+- **Controlli:** `land_walks` stampa le vernici preparate mentre si cammina: deve restare vuoto.
+- **Misurato:** le vernici di una terra si preparano tutte al caricamento (91 tipi a Narrows, 112 nelle Pianure, 115 a Stillmere). Vernici preparate correndo verso il borgo di Narrows: da 6 a 0; nelle altre camminate delle sette terre restano 0
+- **Limiti:** ciò che nasce a gioco avviato con una vernice mai vista prepara la sua in quel momento.
+- **Attenzioni:** i campioni delle foglie si vedono, perché il vento le sposta in metri veri, e tutti contano fra i disegni: chi apre una terra copre lo schermo con `ScreenFade.lift_over`, chi misura o fotografa aspetta `PaintWarmup.over` (E-179).
+- **Dove sta:** `src/rendering/paint_warmup.gd`; test `tests/unit/rendering/test_paint_warmup.gd`.
+
+### Luce che scivola nei momenti della trama
+- **Origine:** inventata.
+- **Stato:** in uso in tutte le terre con momenti di trama, e al riposo.
+- **Problema:** quando la trama chiedeva un'altra ora o un altro tempo, sole, cielo, foschia e pioggia cambiavano in un solo fotogramma.
+- **Come funziona:** `LightFade` ricorda la luce di prima e in 5 secondi la porta a quella nuova. Se il sole deve saltare in un altro punto del cielo passa una nuvola: la sua luce e le ombre si spengono dove erano e tornano dal lato nuovo, così nessuna ombra corre sul terreno.
+- **Come si usa:** `DayNightCycle.slide_to(terra, luce)`. `apply_preset` resta immediato, per caricamenti e strumenti.
+- **Misurato:** Pianure, da mezzogiorno a sera a 12 fotogrammi al secondo: il passo più grande fra due immagini è 4 su 255, contro 39 quando cambiava tutto insieme. Il lavoro in più dura solo i 5 secondi.
+- **Limiti:** l'orologio salta subito: solo ciò che si vede scivola. I lampioni si accendono in 5 secondi.
+- **Dove sta:** `src/levels/atmosphere/light_fade.gd`, `day_night_cycle.gd`; test `tests/unit/levels/test_light_fade.gd`.
+
 ### Effetti preparati in caricamento
 - **Stato:** in uso.
 - **Problema:** la prima volta che compare un effetto la scheda deve preparare il suo programma, e il gioco fa uno scatto.
@@ -185,6 +238,36 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** non ho trovato misure annotate.
 - **Limiti:** copre solo gli effetti dell'elenco.
 - **Dove sta:** `src/vfx/pipeline_warmup.gd`; test `tests/unit/vfx/test_pipeline_warmup.gd`.
+
+### Acqua senza copia dello schermo
+- **Origine:** adattata
+- **Stato:** in uso (PR 727).
+- **Problema:** basta che lo shader dell'acqua dichiari la lettura dello schermo perché il motore copi l'intero fotogramma prima di disegnare ciò che è trasparente, anche con lo specchio a zero.
+- **Come funziona:** il corpo dello shader sta in un file comune; la versione senza specchio non dichiara la lettura dello schermo.
+- **Come si usa:** `StorybookAtmosphere.drop_mirror(materiale)`. `Brook` lo fa da solo quando `mirror` è 0,3 o meno.
+- **Misurato:** cloud: stesso aspetto. PC: non ancora misurato da solo.
+- **Limiti:** se nella vista c'è un'altra acqua con lo specchio, la copia si fa lo stesso. La lettura della profondità resta.
+- **Dove sta:** `storybook_water.gdshaderinc`, `storybook_water_plain.gdshader`; E-160.
+
+### Torrente a pozze e salti
+- **Origine:** adattata
+- **Stato:** in uso a Cedar Deep (PR 727).
+- **Problema:** il Cedar Run era un nastro piatto; le tavole 100 e 103 mostrano pozze, soglie di pietra e salti.
+- **Come funziona:** uno script scava il letto a gradini, posa massi e soglie dalla stessa lista che disegna la corrente, e mette una cascata vera dove il terreno scende. La schiuma sfuma dove tocca acqua e roccia (`soft_foot`); i massi non leggono le texture che non si vedono (`skip_unseen`).
+- **Come si usa:** `design/levels/cedar-deep/gen_stream.py` e `gen_water.py`, poi `tools/blender/bake_flow_map.py cedar_run`.
+- **Misurato:** PC, QHD, 25/12: cascata da 20,3 a 19,7 ms rispetto a prima.
+- **Limiti:** gradoni e sponde prefabbricati sono stati provati e tolti; anche un settimo strato di ghiaia nel terreno, perché il limite è sei strati da 2048.
+- **Dove sta:** `design/levels/cedar-deep/`, `src/levels/dressing/brook.gd` e `waterfall.gd`.
+
+### Radure morbide nella semina
+- **Origine:** inventata
+- **Stato:** in uso a Cedar Deep (PR 727).
+- **Problema:** una radura toglieva ogni cedro gigante entro 10 metri, perché di solito protegge i sentieri dalle radici.
+- **Come funziona:** una riga di `trodden` con un quarto valore toglie erba, felci e tronchi caduti che la toccano, ma lascia in piedi gli alberi al bordo.
+- **Come si usa:** `[x, z, raggio, 1]` nel layout; vale per le terre con `scatter_base`.
+- **Misurato:** nessun costo in gioco, si decide in caricamento.
+- **Limiti:** sui sentieri non si usa: lì le radici darebbero fastidio.
+- **Dove sta:** `src/levels/dressing/scatter_history.gd`; E-161.
 
 ### Erba: meno lavoro per ciò che non si vede
 - **Stato:** in uso.
@@ -203,6 +286,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: immagine uguale (differenza massima 1 su 255), il 63-76% del suolo prende la via breve. PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
 - **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
 - **Dove sta:** `src/levels/terrain_quality.gd`, PR 619.
+
+### Terreno: solo gli strati che si vedono
+- **Stato:** in uso in tutte le terre (PR 727).
+- **Problema:** a Cedar Deep quasi tutto il suolo mescola muschio e terra rossa secondo la pendenza, quindi "un passaggio dove è uniforme" non scatta mai: 7 strati su 8 letti per punto, due texture ciascuno.
+- **Come funziona:** il plugin pesa ogni strato con una potenza molto ripida (40) di quota più altezza. Uno strato, o un angolo, con una quota più bassa di 0,7 rispetto al più forte non può vincere: non si legge.
+- **Come si usa:** automatico, `LAYER_REACH` in `TerrainQuality`.
+- **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC (QHD, Wren e armi, tutta la PR 727): pozza 19,76 → 18,74 ms, polla 19,67 → 18,53, cascata 21,57 → 19,62, arrivo delle Pianure 18,21 → 16,96, Stillmere 19,52 → 19,63 (rumore).
+- **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
+- **Dove sta:** `src/levels/terrain_quality.gd` (`only_seen_layers`), prova `tests/unit/levels/test_terrain_quality.gd`.
 
 ### Memoria del suolo
 - **Stato:** in uso a Floe con qualità alta (PR 718). Spenta nelle altre terre; nelle Pianure è pronta insieme alla luce del cielo (PR 720 aperta, da misurare).
@@ -249,6 +341,18 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** cambia tutta l'immagine, quindi corregge la tinta ma non può inventare una luce che manca. Non è il filtro abbandonato con D-050: niente grana, carta o vignetta. Fiori e stoffe viola restano viola.
 - **Dove sta:** `src/rendering/land_grade.gd`, `src/levels/atmosphere/day_night_cycle.gd`.
 
+### Nuvole e sfondi lontani cotti con la luce
+- **Stato:** in uso nelle sette terre dal 26/12/2026. Origine: le nuvole a "sei direzioni di luce" degli effetti di fumo e i paesaggi a colonne dei vecchi simulatori di volo, uniti e riscritti per il cielo dipinto (rispetta D-053: niente volumi calcolati nel gioco).
+- **Problema:** le nuvole erano cerchi sommati nello shader, piatte e uguali; dietro il terreno c'erano una linea vuota, sfere al posto dei boschi o sagome grigie. Nelle tavole il lontano è metà del quadro.
+- **Come funziona:** fuori dal gioco si costruisce il volume vero (nuvole) o il rilievo vero (catene, tavolati, conifere e chiome una per una) e si misura la luce che ogni punto prende **da destra, da sinistra e dal lato di chi guarda**. Le tre luci stanno nei tre colori di un'immagine, la copertura nel quarto. Il cielo mescola le tre luci secondo dove sta il sole in quel momento: alba, controluce, tramonto e luna vengono da soli, con i colori dell'ora.
+- **Nuvole:** striscia di mezzo giro (4096 x 1024) letta due volte, grande in alto e piccola all'orizzonte. Quattro strisce: `cumuli`, `swept`, `veils`, `storm`.
+- **Sfondi:** giro completo (8192 x 512 la luce, 4096 x 256 il colore e la distanza; Eight Vales 800 e 400 righe, perché le cime arrivano a 33 gradi). Ogni terra ha un file di poche righe con altezza della cresta per direzione, distanza, alberi, neve e colori.
+- **Come si usa:** `python3 tools/art/sky/bake_range.py ranges/narrows.py assets/art/sky` (circa un minuto; `--draft --preview prova.jpg` in 15 secondi), `python3 tools/art/sky/bake_clouds.py cumuli <file>`. Nei preset di luce, `day_cycle`: `cloud_belt`, `belt_turn`, `belt_soft`, `belt_opacity`, `range` (`name`, `air`, `mist`, `mist_top`, `gain`, `haze`: quanto il lontano sfuma nella nebbia della terra invece che nel cielo, 1 a Cedar Deep).
+- **Costo:** nessuna geometria e nessuna ombra; al massimo cinque letture di immagine per punto di cielo, solo dove il cielo si vede. Le righe vuote sopra la cima più alta si tagliano da sole (Stillmere 128 righe invece di 512) e dove `belt_soft` è alto basta una striscia a metà misura (`bake_clouds.py veils <file> --soft`). Tolti il calcolo dei mucchi e il passaggio a metà risoluzione. Memoria: 5,3 MB le nuvole e 6,7 MB lo sfondo per la terra caricata (misurati 11 MB in più a 960x540; in QHD meno, perché sparisce il passaggio a metà risoluzione: Stillmere 537 MB prima, 542 dopo, 533 con le immagini tagliate). A Eight Vales sostituisce le montagne modellate e le loro due immagini da 4096 e 2048: 214.000 triangoli e **69 MB in meno**.
+- **Limiti:** ciò che è nel cielo non si sposta quando si cammina, quindi vale da circa 700 m in poi: le cose più vicine restano modelli. Le nuvole girano in blocco, una volta all'ora.
+- **Trappole:** un pendio che toglie dettaglio in base al segno della cresta fa gradini a colonna (serve una soglia morbida); un tavolato va spezzato alla distanza, non abbassato, o sembra una collina; sotto l'orizzonte ogni colonna comincia a un'altezza diversa e si vede una riga a dentini (`settle` la spiana).
+- **Dove sta:** `tools/art/sky/`, `assets/art/sky/`, `assets/art/shaders/storybook_sky.gdshader`, `DayNightCycle.shape_sky`.
+
 ### Luce d'ombra dal cielo dipinto
 - **Stato:** in uso nelle terre che la chiedono. Costo sul PC da misurare.
 - **Problema:** l'ombra aveva un colore solo, viola, uguale da ogni lato.
@@ -256,6 +360,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** `sky_light` (0-1), `ground_drop` e `ground` per ora, nei preset di luce.
 - **Limiti:** non sa se qualcosa copre il cielo: per quello c'è la PR 720, che si può sommare.
 - **Attenzione ai colori opposti:** un orizzonte arancio sotto un cielo blu dà malva anche in alto, e la neve lo prende. Al Floe l'orizzonte è grigio caldo e l'oro sta solo nell'alone del sole.
+- **Foschia blu su tronchi rossi:** dà viola e rosa. A Cedar Deep la foschia è grigio-azzurra (#4A707A di giorno) e si chiude già a 100 m: il colore dei cedri lontani scende da 0,10 a 0,03 di croma OKLab (tavola 0,02). Una foschia più verde toglie ancora viola ma porta tutto al turchese. Accorciando la distanza va abbassata la densità di notte, o il buio si schiarisce.
 - **Prima il verso del sole, poi i colori:** a Cedar Deep la tavola è in controluce. Girare il percorso del sole dietro il villaggio (`sun_turn` 115, `noon_elevation` 40) ha avvicinato luce e contrasto più di ogni tinta.
 - **Dove sta:** `src/levels/atmosphere/`, `assets/art/shaders/storybook_sky.gdshader`.
 
@@ -277,12 +382,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Cortecce con rilievo inciso nel tronco
 - **Origine:** adattata
-- **Stato:** in uso su tutti gli alberi di `trees/`; restano gli alberi unici del kit dei villaggi.
+- **Stato:** in uso su tutti gli alberi di `trees/` e su alberi, ceppi, tronchi caduti e rampicanti dei kit dei villaggi (circa 50 pezzi): `bark_limbs.py` raccoglie i tubi di legno dalle funzioni già scritte, scarta la loro superficie e li ricostruisce con corteccia e innesti, senza toccare chiome e collisioni.
 - **Problema:** cortecce piatte a linee ondulate, tronchi lisci come tubi, muschio a macchie verdi.
-- **Come funziona:** uno script costruisce in metri placche, strisce o pelli, e usa scansioni libere solo come grana. La stessa altezza sposta la superficie del tronco; Blender poi mette i triangoli dove ci sono gli spigoli. Il muschio è fatto di cuscini che partono dai solchi. Dove un ramo nasce dal tronco, le due superfici diventano una pelle sola (minimo morbido delle distanze), con la stessa luce: niente taglio netto.
+- **Come funziona:** uno script costruisce in metri placche, strisce o pelli, e usa scansioni libere solo come grana. La stessa altezza sposta la superficie del tronco; Blender poi mette i triangoli dove ci sono gli spigoli. Il muschio è fatto di cuscini che partono dai solchi. Dove un ramo nasce dal tronco, le due superfici diventano una pelle sola (minimo morbido delle distanze), con la stessa luce: niente taglio netto. Brina e sale si posano sul lato del vento; la stessa forma cambia colore da una terra all'altra.
 - **Come si usa:** [tools/art/bark/README.md](../tools/art/bark/README.md); quale corteccia per quale terra in [design/art/cortecce-per-terra.md](../design/art/cortecce-per-terra.md).
 - **Misurato (cloud, 25/12/2026):** corteccia del primo livello dei tronchi da 5.000-17.200 a 9.700-44.900 triangoli; ceppi, tronchi caduti e radici da 400-1.900 a 6.600-10.100; gli altri livelli non crescono. Calcolati: 22 MB di memoria video per corteccia grande (2048×4096), 5,6 MB per quelle da 1024×2048, 1,4 MB per il muschio comune. Millisecondi sul PC non misurati.
 - **Limiti:** il rilievo vero c'è solo sul tronco e solo entro 28 metri; i rami hanno la sola texture. Gli export non portano tangenti: le calcola Godot all'importazione (`meshes/ensure_tangents`).
+- **Nel kit dei villaggi:** `tools/blender/village_kit/bark_limbs.py` raccoglie fusto, rami e radici mentre il pezzo si costruisce e li rifà con gli stessi tubi, senza toccare i sorteggi: chiome e collisioni restano uguali. `KitLibrary` riconosce la superficie `M_HP_Bark_<nome>`. `twist` fa girare la fibra del legno attorno al fusto. Il fusto scende 45 cm sotto terra, altrimenti su un pendio si vede il fondo aperto.
+- **Colore e luce:** una corteccia giusta da sola può diventare arancio sotto una luce calda. `weathering` nel suo `look` toglie rosso senza rifare la texture (cedri giganti di Cedar Deep, ciliegi e gelsi di Eight Vales).
 - **Dove sta:** `tools/art/bark/`, `tools/blender/trees/bark_relief.py`, `storybook_bark.gdshader`, `docs/ricerche/cortecce/`.
 
 ### Turni d'attacco e caratteri di gruppo
@@ -358,11 +465,32 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ### Telecamera che prevede gli ostacoli
 - **Stato:** in uso in tutte le terre, negli interni e nella Sentina.
 - **Problema:** la molla di Phantom Camera accorciava la distanza nel fotogramma in cui toccava un muro. La vista saltava a ogni angolo, palo e porta, entrava nel corpo di Wren con un muro alle spalle e finiva sott'acqua guardando in alto dalla riva.
-- **Come funziona:** `CameraArm` spinge una sfera da Wren verso la telecamera dove la vista è adesso e dove sarà tra 0,08 e 0,6 secondi, se lei e la vista continuano così: comincia ad avvicinarsi prima che il muro arrivi. Torna indietro piano, e solo se nulla sta per spingerla di nuovo. Ciò che è sottile (un palo, un tronco giovane) le passa davanti senza muoverla; se resta lì, dopo 0,35 s la telecamera lo supera. Ciò che nessuno può prevedere la fa entrare veloce (18 m/s), non di colpo. Con un muro alle spalle la vista va sopra la spalla che ha più spazio e guarda più in basso. Con un nemico agganciato si sposta di lato quanto basta perché Wren non lo copra. Vicino all'acqua limita lo sguardo in alto. Nelle stanze incontra i muri e i soffitti come sono disegnati (livello fisico 8, `camera_only`), mentre i corpi incontrano scatole semplici.
+- **Come funziona:** `CameraArm` spinge una sfera da Wren verso la telecamera dove la vista è adesso e dove sarà tra 0,08 e 0,6 secondi, se lei e la vista continuano così: comincia ad avvicinarsi prima che il muro arrivi. Torna indietro piano, e solo se nulla sta per spingerla di nuovo. Ciò che è sottile (un palo, un tronco giovane) le passa davanti senza muoverla; se resta lì, dopo 0,35 s la telecamera lo supera. Ciò che nessuno può prevedere la fa entrare veloce (18 m/s), non di colpo. Con un muro alle spalle la vista va sopra la spalla che ha più spazio e guarda più in basso. Con un nemico agganciato si sposta di lato quanto basta perché Wren non lo copra. Vicino all'acqua limita lo sguardo in alto. Nelle stanze incontra i muri e i soffitti come sono disegnati (livello fisico 8, `camera_only`), mentre i corpi incontrano scatole semplici. Lo stesso vale nella Sentina per i pezzi appesi a muri e volte (`CameraWalls`): una grata è una scatola sola, un argano è come è disegnato. Ciò che resta fra Wren e l'obiettivo a meno di 60 cm nelle stanze (stendini, lampade, montanti dei letti) si dissolve: vedi la scheda [Dissolvenza davanti all'obiettivo](#dissolvenza-davanti-allobiettivo).
 - **Come si usa:** da sola. Chi sposta Wren di colpo chiama `reset_physics_interpolation()` e `camera_rig.snap()`. Una terra con l'acqua assegna `camera_rig.water`. I valori da regolare sono negli export di `player_camera.gd` e nelle costanti di `camera_arm.gd`.
 - **Misurato:** cloud, 143 minuti di gioco in 7 terre, stanze e Sentina, stesso giro prima e dopo: scatti gravi da 3518 a 265, critici da 1793 a 15, secondi dentro il corpo di Wren da 291 a 12, sott'acqua da 41 a 14. Costo 0,09-0,18 ms per fotogramma sul processore del cloud; PC non misurato. Tabella ed elenco dei difetti in `production/qa/telecamera-2026-12-25.md`.
 - **Limiti:** sotto un metro di spazio (stanze minuscole, sottoscala) resta addosso a Wren. Non rende trasparenti gli oggetti: chiome grandi e mobili alti possono coprirla. Un giro della vista partito di scatto accanto allo stipite di una porta accorcia ancora la distanza in fretta.
 - **Dove sta:** `src/gameplay/player/camera_arm.gd`, `player_camera.gd`, `interior_room.gd` (`_add_camera_walls`); prove in `tests/unit/player/test_camera_arm.gd` e `tests/integration/player/test_camera_course.gd`.
+
+### Dissolvenza davanti all'obiettivo
+- **Stato:** in uso in tutte le stanze arredate.
+- **Problema:** mobili e oggetti appesi non fermano la telecamera, altrimenti la vista salterebbe a ogni oggetto. Quando l'obiettivo li attraversava coprivano Wren e mostravano l'interno vuoto del modello (stendino della casa tonda a ovest, Cedar Deep).
+- **Come funziona:** sotto i 60 cm dall'obiettivo i pixel spariscono con una grana fine, sotto i 22 cm non ne resta nessuno. Muri, soffitti e pavimento restano pieni, perché la telecamera ne sta già fuori. Le ombre non cambiano.
+- **Come si usa:** da sola: `InteriorRoom.dress` dà `interior_kit_near.tres` a tutto ciò che non si chiama `Wall*` o `Ceiling*`. Chi cambia un valore in `interior_kit.tres` lo cambia anche nell'altro (lo controlla `test_camera_walls.gd`).
+- **Misurato:** solo a vista, sullo stesso giro prima e dopo (`production/qa/evidence/telecamera/casa-tonda-cedar-deep.jpg`). Il costo sulla scheda video del PC non è misurato: per questo la dissolvenza non è negli shader usati all'aperto.
+- **Limiti:** un `discard` fa eseguire la superficie anche nel passaggio di profondità. Gli oggetti della Sentina non l'hanno ancora.
+- **Dove sta:** `assets/art/shaders/lens_fade.gdshaderinc`, `interior_kit_near.gdshader`, `interior_ink_near.gdshader`.
+
+### Modello leggero ricavato da quello ricco
+- **Origine:** inventata.
+- **Stato:** in uso per il castello delle Pianure, 17 pezzi di Narrows, 3 di Scrivenhold e 13 di Cedar Deep.
+- **Problema:** `build.py` costruisce ogni livello da capo, con meno pietre e meno tavole. Nel modello leggero stanno quindi in altri punti: al cambio il muro si ridisegna, anche in dissolvenza. Gli edifici più pesanti cambiano a 16-19 m, e allontanare il cambio costa troppi triangoli.
+- **Come funziona:** si parte dal modello ricco e si porta un vertice alla volta su un suo vicino, sempre dove l'immagine cambia meno, finché restano i triangoli del vecchio modello leggero meno il 3%. Il costo di una mossa somma luce, colore e superficie perduta, pesati con quanto la faccia è visibile: lo dicono 48 raggi. I fianchi in fondo alle fughe si semplificano per primi, le facce frontali per ultime. I vertici rimasti tengono posto, colore e texture.
+- **In più:** dal modello ricco spariscono le facce da cui nessun raggio esce per almeno 1 m, se sono almeno il 5%: castello da 306 a 249 mila triangoli, ponte di Scrivenhold da 20 a 13 mila. Nelle viste di prova cambiano al massimo lo 0,4% dei punti, tutti sui bordi sottili.
+- **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex; Blender non serve). Chi rifà un pezzo dell'elenco `RELOD` in `build.py` lo ottiene da solo.
+- **Misurato:** ([castello camminando, prima e dopo](../production/qa/evidence/luce-e-dettagli/castello-prima-dopo.jpg)) cloud, stessa vista a 16 m (castello 26 m), differenza fra i due modelli prima e dopo: castello da 62 a 41 mila e da 89 a 49 mila, case di Narrows di solito da 2 a 4 volte meno. Millisecondi sul PC non misurati; i triangoli in vista calano.
+- **Limiti:** non per foglie e fronde, che sono fatte di pezzi troppo piccoli da accorciare. Il terzo livello resta quello di prima.
+- **Provato e scartato:** `Decimate` di Blender: mescola il nero delle fughe con il colore delle pietre e il muro diventa scuro.
+- **Dove sta:** `tools/blender/village_kit/relod.py`; test `tests/unit/levels/test_same_shape_levels.gd`.
 
 ### Facce che nessuno vede
 - **Stato:** in uso per i pezzi `late_*` del kit dei villaggi.
@@ -378,7 +506,21 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Che cosa fa:** avvicina un villaggio già costruito alla sua tavola senza rifarne i modelli.
 - **Come:** si mette una telecamera fissa nel punto da cui è disegnata la tavola (`villaggio_tavola` in `cedar_deep_shots.gd`), si elencano le differenze di posizione, quota e primo piano, poi si cambiano solo i dati di `gen_village.py`. Terreno, roccia, strade e percorsi dei paesani si rigenerano.
 - **Attenzioni:** la strada va scavata prima di alzare la terrazza, altrimenti taglia lo sperone; la zona di roccia scolpita sfuma negli ultimi 6 m, quindi va tenuta più larga della parete; i posti dei paesani (anche i punti di uscita) seguono l'edificio a cui appartengono; dove il cortile è battuto si aggiunge un poligono `bare` alle regole del verde.
-- **Dove:** `design/levels/cedar-deep/gen_village.py`, `gen_gorge_rock.py`, `tools/blender/village_kit/late_cedar*.py`.
+- **Secondo giro, prima le masse:** spostare i pezzi non basta se le proporzioni non sono quelle della tavola. Si misura quanto occupa ogni massa nella tavola (altezza della casa, larghezza dei tronchi, cielo libero) e si cambiano solo quelle: una casa più alta, i due alberi scalati, pochi alberi lontani ripetuti per chiudere il cielo. I piccoli oggetti del primo piano si tolgono, non si aggiungono. Il confronto si fotografa nel formato della tavola, non in 16:9, altrimenti ai lati entra vuoto che la tavola non ha.
+- **Terzo giro, i conti prima delle foto:** posizione e quota di un pezzo si ricavano dalla tavola con la proiezione della telecamera (spostamento sullo schermo = distanza laterale x focale / profondità), poi si scatta una foto sola di conferma. Le distanze fra i pezzi si misurano sui vertici dei `.glb` messi al loro posto, prima di importare.
+- **Quarto giro, vicino e lontano insieme:** ogni cosa sparsa (cuscini di muschio, attrezzi, erbe, pietre) ha un sorteggio suo (`random.Random` con un seme preso dal nome o dalla forma), non quello comune: così i tre modelli mostrano gli stessi pezzi nello stesso posto. Poi il LOD1 si ricava dal ricco con `relod.py`: sulla casa dei boscaioli la parte che cambia aspetto a 28,6 m scende dal 27% al 5%. Per il LOD2 `relod.py` è stato provato e scartato: con così pochi triangoli le tinte delle assi si mescolano (da 13 a 18% sulla casa con la loggia), meglio il modello costruito apposta.
+- **Fili d'erba ai muri:** `SAME_TUFTS` in `hollow_plains_house_kit.py`: per i pezzi `forest_` cinque fili per ciuffo in tutti i modelli, invece di 16, 6 e 3.
+- **Vene del legno:** `log`, `plank` e `root` seguono la lunghezza vera del pezzo; oltre 2,2 m la vena si specchia invece di stirarsi. Le teste dei tronchi vogliono una tinta quasi bianca: l'atlante ha già gli anelli dorati e una tinta ocra li scurisce.
+- **Colore, trovare la causa:** stessa vista a bassa risoluzione, cambiando una cosa sola per volta (tinte della corteccia, poi foschia), e media dei colori negli stessi riquadri della tavola.
+- **Telecamera ricavata, non cercata a occhio:** dalla riga dell'orizzonte, dal campo visivo e da una cosa di misura nota (una porta, una casa del kit) si calcolano altezza, distanza e lato dell'occhio. A Floe la prima telecamera a occhio era troppo lontana e faceva sembrare sbagliate cose già giuste.
+- **Senza spostare il caso:** se la terra è seminata con numeri casuali, si scava e si sposta per ultimo, a pezzi già posati (`baia.py`, `rupe.py`, `campo.py` a Floe, `gen_porto.py` a Narrows): il resto della terra non cambia.
+- **Che cosa segue una casa spostata:** luci, fumi, cumuli di neve, posti dei paesani, orme, casse e soprattutto le stanze di `*_rooms.json`, che riconoscono la casa dal punto in cui sta. Alla fine si passa `doors_check.gd` su tutta la terra.
+- **Secondo passaggio:** quando i pezzi sono al posto giusto ma la scena non somiglia ancora, di solito si toglie: sagome grandi in un arco solo, un punto luce, oggetti sparsi via (Floe, 82 pezzi in meno), case di tre quarti invece che di fronte, un lato aperto sul vuoto (Eight Vales).
+- **Misure:** `land_views` aspetta la fine di `PaintWarmup` prima di fotografare. Nei primi 30 fotogrammi i campioni di vernice contavano come disegni (4.503 invece di 1.039 nella stessa vista) e alcuni si vedevano nella foto.
+- **Senza aggiungere peso:** a Stillmere, al limite della memoria video, si è ricomposto il villaggio spostando, girando e scalando solo pezzi già posati (`tavola_villaggio.py`): 9-12% di triangoli in meno. Un edificio con scale, dopo averlo scalato, si risale con la capsula di Wren.
+- **Applicata il 26/12 a:** Floe, Narrows, Scrivenhold (due tavole), Eight Vales, Pianure, Stillmere.
+- **Attenzioni alla scala:** un albero ingrandito ha radici, lanterne, anelli e corpo solido da ricalcolare; `object_placer.gd` ora scala anche il raggio solido del tronco.
+- **Dove:** `design/levels/cedar-deep/gen_village.py`, `gen_gorge_rock.py`, `tools/blender/village_kit/late_cedar*.py`; `design/levels/floe/campo.py`, `narrows/gen_porto.py`, `scrivenhold/gen_city.py`, `eight-vales/extra_borgo.py`, `hollow-plains/recompose_borgo.py`, `stillmere/tavola_villaggio.py`.
 
 ### Controllo delle radici sospese
 
@@ -389,13 +531,49 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Stanze con luce nei vertici e tabelle
 - **Origine:** inventata
-- **Stato:** in uso nei 93 interni.
+- **Stato:** in uso nei 115 interni.
 - **Problema:** stanze strette, troppi oggetti piccoli sui piani, muri troppo chiari o scuri.
 - **Come funziona:** la luce si calcola in Blender e si salva nei colori dei vertici. Quattro tabelle per stanza regolano ampiezza (`SPACE`, `WIDER`), numero di oggetti sciolti (`FEW`) e tinta di muri e soffitto (`TONE`), senza rifare gli arredi.
 - **Come si usa:** `tools/blender/hollow_plains_interiors.py`. Prima si prova con luce rapida, poi si fa quella finale (`CAMPIONI=96`).
 - **Misurato:** luce finale 3-12 minuti per stanza, cloud, 25/12/2026. Millisecondi e memoria video sul PC non misurati.
+- **Stanze tonde (25/12/2026):** il guscio curvo (tronchi, assi dipinte, tetto a cono di assi, pavimento a raggiera) sta in `_57.py`; gli arredi si posano per angolo e distanza dal muro, e quelli lunghi (letti, attaccapanni) sono curvi in origine.
+- **Lavoro in parallelo:** prima una stanza d'esempio che fissa tavolozza e tratto, poi una famiglia di oggetti per file (`_51.py` ... `_56.py`), ognuna provata da sola in una stanza vuota; il montaggio resta a una mano sola.
+- **Una stanza per aiutante (26/12/2026):** le stanze dalla `_70.py` in poi sono nate insieme, un file e un prefisso `oNN_` a testa, con la stessa scheda di regole e tre giri di foto. Chi monta controlla solo la tavola di sei viste, la pianta percorribile e il numero di triangoli. Le facce al rovescio (dischi e profili torniti) escono nere: si riconoscono già nella foto rapida (E-164).
 - **Limiti:** ogni spostamento di un arredo fisso chiede di rifare la luce. L'interno allargato può superare il guscio esterno.
 - **Dove sta:** README degli interni, PR 756.
+
+### Controllo delle soglie senza aprire la terra
+- **Origine:** inventata
+- **Stato:** in uso per Narrows, Floe, Hollow Plains e Scrivenhold (26/12/2026).
+- **Problema:** il giro delle porte del collaudatore chiede la terra intera, con texture e personaggi: nel cloud sono centinaia di MB da scaricare.
+- **Come funziona:** costruisce solo gli oggetti entro 14 m dagli edifici, senza immagini. Davanti a ogni porta cerca il pavimento con un raggio e prova se una capsula grande come Wren ci sta.
+- **Come si usa:** `godot --headless --path . -s res://tools/godot/doors_check.gd -- narrows`. Bastano i `.glb` e i `_collision.glb`.
+- **La strada fino alla porta (26/12/2026):** scrive `alone` accanto a una porta a cui non si arriva a piedi da 6 m, con lo stesso riempimento del pavimento del collaudatore. È giusto per una porta su un ballatoio che si apre da dentro, sbagliato per una porta di strada.
+- **Il giro completo con Wren:** `playtester.tscn -- <terra> <cartella> check=rooms` funziona anche in un lavoro di GitHub, che ha già la cache degli asset: quattro terre insieme in circa 20 minuti, senza scaricare nulla nel cloud. Il lavoro si aggiunge al ramo e si toglie prima dell'unione.
+- **Misurato:** da 6 a 47 porte in meno di un minuto. Alle Strette ha trovato soglie sospese fino a 70 cm e tre porte chiuse da reti ad asciugare.
+- **Limiti:** non prova l'interno della stanza; i corpi più grossi della forma vera danno falsi allarmi.
+- **Dove sta:** `tools/godot/doors_check.gd`.
+
+### Scala ad angolo con il vano aperto
+- **Origine:** adattata
+- **Stato:** in uso in tre case delle Strette e una delle Valli (26/12/2026); il solo vano aperto, sopra la rampa dritta di prima, in casa da tè, mulino ad acqua, locanda e sala dei boscaioli.
+- **Problema:** in una stanza di 6 m una rampa dritta lascia poco posto davanti al primo gradino, e sotto un soffitto chiuso la telecamera finisce addosso a Wren.
+- **Come funziona:** tre gradini lungo un muro, pianerottolo nell'angolo, nove gradini lungo l'altro muro. Sopra la rampa il soffitto si apre sui muri del piano di sopra. `cam_top` alza il limite della telecamera e il solaio attorno al vano la ferma altrove.
+- **Come si usa:** `o85_turn_stair` in `tools/blender/hollow_plains_interiors_85.py`, con legno, tinte, parapetto e pomo di ogni casa. Dove manca l'angolo libero basta `o86_open_well` (`_86.py`): taglia il soffitto già fatto sopra la rampa esistente e chiude il vano con travi, muri e solaio per la telecamera.
+- **Prova in locale:** il giro `check=rooms` e `check=camera camera=rooms` gira nel cloud in circa 2 minuti su un progetto ridotto, con i soli `.glb` della terra.
+- **Misurato:** Wren nascosta 11 s su 392 di giro nelle case delle Strette, contro 14 su 405 della vecchia rampa, e mai sulla scala; circa 33.000-43.000 triangoli e 5 MB di memoria video in più per stanza (cloud, 26/12/2026). Sul PC non misurato.
+- **Limiti:** chiede un angolo libero di 3,3 x 1,9 m; il piano di sopra non si vede dal vano, è un cambio di stanza.
+- **Dove sta:** E-177, README degli interni.
+
+### Controllo delle scale interne
+- **Origine:** inventata
+- **Stato:** in uso (26/12/2026).
+- **Problema:** una scala può essere bella e raggiungibile e finire lo stesso con la testa nel soffitto; il giro automatico cammina, ma non misura.
+- **Come funziona:** il generatore scrive in `interiors.json` le rampe di ogni stanza (`stairs`). Il controllo monta la stanza arredata e, ogni pochi centimetri di salita, cerca con dei raggi la larghezza, l'altezza e il posto della telecamera nella direzione migliore; davanti al primo gradino fa avanzare il corpo di Wren.
+- **Come si usa:** `godot --headless --path . -s res://tools/godot/stairs_check.gd -- stanza1 stanza2`; senza nomi le prova tutte.
+- **Misurato:** 29 rampe in 24 stanze in meno di un minuto; 12 fuori misura, ora nessuna su 31.
+- **Limiti:** non cammina: se una rampa ripida prosegue sul piano di sopra serve anche il giro `check=rooms` (nella tintoria ha trovato una caduta di lato e uno stop contro il bordo del solaio che le misure non vedevano).
+- **Dove sta:** `tools/godot/stairs_check.gd`, E-180.
 
 ### Acqua sotto un villaggio
 - **Stato:** in uso a Stillmere.
@@ -405,6 +583,36 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** nessuna texture in più. Millisecondi non misurati.
 - **Limiti:** l'acqua resta sotto 0,4 m: si guada, non si nuota.
 - **Dove sta:** `src/levels/stillmere/marsh_pools.gd`, chiave `pools.fens`.
+
+### Stoffa simulata una volta sola
+- **Origine:** inventata (la simulazione è quella di Blender).
+- **Stato:** in uso, scelta da Valerio il 26/12/2026 sul video a tre (gioco di prima, Flow, simulazione).
+- **Problema:** i panni si muovevano con due onde matematiche, tutti uguali, e per un errore di verso si spostavano alle mollette invece che all'orlo (E-182).
+- **Come funziona:** Blender simula un lenzuolo e un drappo con brezza e con vento forte; lo spostamento di ogni punto finisce in quattro texture 3D minuscole in ciclo di 8 secondi. Lo shader le legge, le mescola secondo la raffica del momento e gira le normali, così la luce scorre sulle pieghe. Ogni panno parte da un punto diverso del ciclo.
+- **Come si usa:** `KitCloth.wear_field(materiale, "sheet" | "banner")`; per rifare i campi `tools/blender/cloth/README.md`.
+- **Misurato:** 1,3 MB su disco, 1,4 MB di memoria video per tutto il gioco (calcolati dal formato). Millisecondi sul PC da misurare.
+- **Limiti:** il panno non sente Wren che lo tocca e non sbatte contro i muri; un drappo contro il muro usa `wall`, che lo stacca soltanto verso fuori.
+- **Dove sta:** `assets/art/shaders/storybook_linen.gdshader`, `assets/art/cloth/`, `tools/blender/cloth/`.
+
+### Pezzi del kit che ondeggiano per scatole
+- **Origine:** inventata.
+- **Stato:** in uso nelle sette terre, circa 85 pezzi.
+- **Problema:** stendardi, insegne, lanterne, nasse e corde sono fusi nei modelli delle case: erano di pietra, e riesportarli tutti costava memoria e rischio.
+- **Come funziona:** un file per terra dice quali scatole del pezzo si muovono, attorno a quale punto fermo e come (appeso, bandiera, dondolo, muro, corda, girandola). Solo quei pezzi usano una variante dello stesso shader. Il contorno segue lo stesso calcolo.
+- **Come si usa:** `src/levels/kit/data/sway/<terra>.json`; le parti staccate si trovano con `tools/pipelines/kit_parts.py`, il controllo a foto è `tools/godot/sway_shots.tscn`.
+- **Misurato:** cloud: 150 pezzi guardati fermi e in moto, nessuna parte staccata. Millisecondi sul PC da misurare.
+- **Limiti:** al massimo 10 scatole per pezzo; la scatola deve contenere solo la parte mobile. La collisione resta ferma.
+- **Dove sta:** `src/levels/kit/kit_sway.gd`, `assets/art/shaders/kit_sway.gdshaderinc`.
+
+### Vita dell'aria: stormi, pulviscolo, sciami
+- **Origine:** inventata.
+- **Stato:** in uso nelle sette terre.
+- **Problema:** a Wren ferma cielo e aria non avevano niente di vivo; il vecchio modo (particelle) nasce e muore in vista.
+- **Come funziona:** ogni stormo, polline o sciame è un solo gruppo disegnato una volta, mosso tutto nello shader. Il pulviscolo sta in una scatola che si riavvolge attorno alla camera e sfuma ai lati; gli uccelli se ne vanno salendo, uno dopo l'altro. La strada fatta dal vento si somma nel codice: moltiplicare l'orologio per una forza che cambia farebbe saltare tutto.
+- **Come si usa:** nodo `LandLife` nella terra, dati in `src/levels/life/data/<terra>_life.json`. Ogni voce ha il suo perché.
+- **Misurato:** da 3 a 8 disegni in più a terra. Millisecondi sul PC da misurare.
+- **Limiti:** gli stormi non evitano i monti: l'altezza si sceglie nei dati.
+- **Dove sta:** `src/levels/life/`.
 
 ## Tecniche pronte ma spente
 
@@ -810,6 +1018,7 @@ Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m
 
 ## Trovate, non ancora provate
 
+- **Tre addon di Blender per le animazioni** (Bone Animation Copy Tool, Trajectory Anim, In-Place Animation Tool), rimandati da Valerio a quando riprendono le animazioni: [schede e ordine di prova](ricerche/skill-video-e-addon/README.md#da-provare-quando-riprendono-le-animazioni).
 - **Erba che reagisce a Wren, galleggiamento con `buoyancy.gd` (scritta, non usata), corde a punti di Jakobsen:** [fisica](ricerche/fisica/README.md).
 - **Skill nostra per i prompt Higgsfield** e **script per alleggerire le basi generate** (UV nuove, cottura, confronto a schermate): [skill per Blender e Higgsfield](ricerche/skill-blender-higgsfield/README.md).
 - **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).

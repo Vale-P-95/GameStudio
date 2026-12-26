@@ -158,6 +158,18 @@ const STILLMERE_VIEWS := {
 	["rule:marsh_alders", 9, Vector3(7, 2.0, 9), Vector3(0, 3.6, 0), 66.0, "morning_woods"],
 	"stillmere_corteccia":
 	["rule:marsh_alders", 9, Vector3(3.5, 1.9, 4), Vector3(0, 2.6, 0), 66.0, "morning_woods"],
+	"vales_corteccia":
+	["rule:fantree_shrine", 0, Vector3(-3.5, 2.4, 6.0), Vector3(0, 2.6, 0), 62.0, "vale_morning"],
+	"vales_corteccia_cedro":
+	["rule:west_pines", 5, Vector3(3, 1.8, 3.5), Vector3(0, 1.8, 0), 62.0, "vale_morning"],
+	"narrows_corteccia":
+	["rule:lee_pines", 3, Vector3(3, 1.8, 3.5), Vector3(0, 1.8, 0), 62.0, "narrows_morning"],
+	"narrows_corteccia_vento":
+	["rule:windward_pines", 9, Vector3(-3, 1.8, 3.5), Vector3(0, 1.8, 0), 62.0, "narrows_morning"],
+	"floe_corteccia":
+	["rule:pine_1", 0, Vector3(-3.6, 2.2, -4.6), Vector3(0, 2.0, 0), 62.0, "floe_day"],
+	"scrivenhold_corteccia":
+	["rule:linden_gate_w_4", 0, Vector3(2.6, 1.9, 4.2), Vector3(0, 1.9, 0), 62.0, "hold_morning"],
 	"stillmere_ceppo":
 	["rule:marsh_stumps", 7, Vector3(3, 1.9, 4), Vector3(0, 0.6, 0), 60.0, "morning_hodag"],
 	"stillmere_alto":
@@ -175,6 +187,50 @@ const FLORA_VIEWS := {
 	["rule:fantree_shrine", 0, Vector3(-5, 9.0, 12), Vector3(0, 2.5, 0), 68.0, "vale_morning"],
 	"narrows_flora":
 	["rule:road_sailleaves", 0, Vector3(6, 2.2, 9), Vector3(0, 2.2, 0), 68.0, "narrows_morning"],
+	"vales_acero":
+	["mountain_maple_a", 56, Vector3(3.2, 1.8, 4.2), Vector3(0, 2.0, 0), 62.0, "vale_morning"],
+	"vales_acero_basso":
+	["mountain_maple_b", 16, Vector3(-2.6, 1.7, 3.2), Vector3(0, 1.3, 0), 62.0, "vale_morning"],
+	"vales_pino_rupe":
+	["mountain_cliff_pine", 6, Vector3(-3.0, 2.0, 4.4), Vector3(0.6, 1.5, 0), 62.0, "vale_morning"],
+	"narrows_pino_ciglio":
+	["coast_brim_pine", 0, Vector3(4.0, 2.2, 5.5), Vector3(0, 2.4, 0), 62.0, "narrows_morning"],
+	"narrows_pino_ciglio_mare":
+	["coast_brim_pine", 2, Vector3(-4.5, 2.2, 5.0), Vector3(0, 2.4, 0), 62.0, "narrows_morning"],
+	"vales_fiorito":
+	["mountain_blossom_tree", 0, Vector3(1.5, 1.8, 5.0), Vector3(0, 1.9, 0), 62.0, "vale_morning"],
+	"vales_gelso":
+	["mountain_mulberry", 1, Vector3(2.4, 1.7, 4.2), Vector3(0, 1.9, 0), 62.0, "vale_morning"],
+	"vales_frutteto":
+	[
+		"mountain_orchard_tree",
+		0,
+		Vector3(-1.3, 1.6, -2.3),
+		Vector3(0, 1.3, 0),
+		62.0,
+		"vale_morning"
+	],
+	"vales_muro_albero":
+	[
+		"mountain_ruin_wall_tree",
+		0,
+		Vector3(-1.5, 2.2, 5.5),
+		Vector3(0, 1.8, 0),
+		62.0,
+		"vale_morning"
+	],
+	"vales_desideri":
+	["mountain_wishing_tree", 0, Vector3(2.0, 2.0, 7.5), Vector3(0, 2.8, 0), 62.0, "vale_morning"],
+	"floe_campana":
+	["floe_bell_tree", 0, Vector3(1.8, 1.8, 4.2), Vector3(0, 1.8, 0), 62.0, "floe_day"],
+	"floe_betulla":
+	["floe_birch_gold", 0, Vector3(0.8, 1.2, 1.9), Vector3(0, 0.5, 0), 62.0, "floe_day"],
+	"pianure_albero_secco":
+	["dead_tree", 0, Vector3(3.0, 2.0, 7.0), Vector3(0, 2.8, 0), 62.0, "plains_noon"],
+	"floe_albero_morto":
+	["floe_dead_tree", 0, Vector3(3.0, 2.0, 4.5), Vector3(0, 1.9, 0), 62.0, "floe_day"],
+	"floe_albero_morto_retro":
+	["floe_dead_tree", 2, Vector3(-3.0, 2.0, 4.5), Vector3(0, 1.9, 0), 62.0, "floe_day"],
 	"floe_flora": ["rule:pine_1", 0, Vector3(6, 2.2, 9), Vector3(0, 2.2, 0), 68.0, "floe_day"],
 	"scrivenhold_flora":
 	["rule:linden_gate_w", 0, Vector3(7, 2.5, 13), Vector3(0, 3.0, 0), 68.0, "hold_morning"],

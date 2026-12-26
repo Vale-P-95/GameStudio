@@ -197,6 +197,8 @@ func _ready() -> void:
 		apply_preset(start_preset)
 	_build_atmosphere()
 	add_child(DrawDistance.new())
+	add_child(LevelBlend.new())
+	add_child(PaintWarmup.new())
 	if with_player:
 		_spawn_player()
 	if grass_feels_steps and not ground.grass.is_empty():
@@ -310,7 +312,7 @@ func rest(poi_id: String = "") -> String:
 	if lighting == null:
 		return ""
 	var next := lighting.next_preset(current_preset)
-	if next == "" or not apply_preset(next):
+	if next == "" or not DayNightCycle.slide_to(self, next):
 		return ""
 	rested.emit(poi_id, next)
 	return next
@@ -779,7 +781,7 @@ func _on_trigger_entered(body: Node3D, scene_id: String) -> void:
 	_fired_triggers[scene_id] = true
 	var preset := lighting.preset_for_scene(scene_id) if lighting != null else ""
 	if preset != "":
-		apply_preset(preset)
+		DayNightCycle.slide_to(self, preset)
 	scene_triggered.emit(scene_id)
 
 

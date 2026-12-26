@@ -19,6 +19,20 @@ const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2}
 ## Detail of the mesh that casts the shadow of a wall, against the one on screen.
 const SHADOW_DETAIL := 0.12
 const VISIBLE_TO := 420.0
+## The crag of the village (plate 02): warm grey blocks, cracked across too, under golden moss.
+## The same shader and textures as the gorge, with the drawing squashed out of its upright slabs.
+const YARD := "yard"
+const YARD_LOOK := {
+	"rock_shape": Vector3(0.42, 1.05, 0.42),
+	"rock_tint": Vector3(1.30, 1.58, 1.50),
+	"shadow_tint": Color(0.66, 0.62, 0.62),
+	"fold_shape": Vector2(0.45, 5.0),
+	"ink_color": Color(0.17, 0.13, 0.11),
+	"moss_light": Color(0.62, 0.60, 0.20),
+	"moss_deep": Color(0.24, 0.29, 0.10),
+	"cushion_tint": Vector3(1.45, 1.3, 0.8),
+	"moss_gain": 0.08,
+}
 
 var _dir := DIR
 var _boulders := BOULDERS
@@ -43,11 +57,16 @@ func build(patches: Dictionary, look := {}) -> void:
 	for key: String in look:
 		rock.set_shader_parameter(key, look[key])
 	GroundPatches.apply(rock, patches)
+	var crag := rock
+	if YARD in _tiles:
+		crag = rock.duplicate() as ShaderMaterial
+		for key: String in YARD_LOOK:
+			crag.set_shader_parameter(key, YARD_LOOK[key])
 	for place: String in _tiles:
 		for tile in int(_tiles[place]):
 			var path := _dir + "walls_%s_%d.glb" % [place, tile]
 			if ResourceLoader.exists(path):
-				_add_tile(path, rock)
+				_add_tile(path, crag if place == YARD else rock)
 	_add_boulders(rock)
 
 

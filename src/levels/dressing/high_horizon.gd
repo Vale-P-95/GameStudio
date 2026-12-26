@@ -1,15 +1,11 @@
-## What a high valley sees around itself: a ring of snowy mountains and, below, the sea of clouds
-## they rise from. The mountains are a mesh in level coordinates painted from above
-## (design/levels/eight-vales/gen_mountains.py); clouds and far air follow the light of the land.
+## What a high valley sees below itself: the sea of clouds, and the needles of rock that come out of
+## it. The snowy chains behind stand in the sky (`range` in the light presets, baked by
+## tools/art/sky/bake_range.py). Clouds and far air follow the light of the land.
 class_name HighHorizon
 extends Node3D
 
-const MOUNTAINS := preload("res://assets/art/shaders/vale_mountains.gdshader")
 const CLOUDS := preload("res://assets/art/shaders/cloud_sea.gdshader")
 const NOISE := ChimneySmoke.FLOW_NOISE
-const SECTORS := 8
-## The mountains are kilometres away: their relief is in the picture more than in the mesh.
-const MOUNTAIN_DETAIL := 0.4
 ## Rings and spokes of the cloud sheet, and where it ends (m).
 const CLOUD_RINGS := 90
 const CLOUD_SPOKES := 160
@@ -19,26 +15,13 @@ const UPDATE_EVERY := 0.2
 ## Share of the light that is left on clouds and far air in the middle of the night.
 const NIGHT_SHARE := 0.10
 
-var _stone := ShaderMaterial.new()
 var _clouds := ShaderMaterial.new()
 var _spires: FarSpires
 var _wait := 0.0
 
 
-## `folder` holds mountains_<n>.glb and their pictures; `cloud_level` is the height of the clouds.
-func setup(folder: String, cloud_level: float) -> void:
-	_stone.shader = MOUNTAINS
-	_stone.set_shader_parameter("paint", load(folder + "vale_mountains_albedo.webp"))
-	_stone.set_shader_parameter("bumps", load(folder + "vale_mountains_normal.webp"))
-	_stone.set_shader_parameter("grain", NOISE)
-	for sector in SECTORS:
-		var part := MeshInstance3D.new()
-		part.name = "Mountains%d" % sector
-		part.mesh = LandDressing.mesh_from_scene("%smountains_%d.glb" % [folder, sector])
-		part.material_override = _stone
-		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		part.lod_bias = MOUNTAIN_DETAIL
-		add_child(part)
+## `cloud_level` is the height of the clouds.
+func setup(cloud_level: float) -> void:
 	_clouds.shader = CLOUDS
 	_clouds.set_shader_parameter("flow_noise", NOISE)
 	_clouds.set_shader_parameter("reach", CLOUD_REACH)
@@ -60,7 +43,7 @@ func add_spires(rules: Dictionary, cloud_level: float) -> void:
 	add_child(_spires)
 
 
-## Takes sun, sky and hour from the land and hands them to clouds and mountains.
+## Takes sun, sky and hour from the land and hands them to clouds and spires.
 func follow(sun: DirectionalLight3D, environment: Environment, hour: float) -> void:
 	var day := lerpf(1.0, NIGHT_SHARE, DayNightCycle.night_amount(hour))
 	var sky := environment.sky.sky_material as ShaderMaterial
@@ -72,8 +55,6 @@ func follow(sun: DirectionalLight3D, environment: Environment, hour: float) -> v
 	_clouds.set_shader_parameter("shade_color", lit.lerp(top, 0.42) * lerpf(0.86, 1.0, 1.0 - day))
 	_clouds.set_shader_parameter("far_color", horizon.lerp(lit, 0.35))
 	_clouds.set_shader_parameter("sun_way", Vector2(to_sun.x, to_sun.z))
-	_stone.set_shader_parameter("air_color", top.lerp(horizon, 0.62))
-	_stone.set_shader_parameter("air_light", day)
 	if _spires != null:
 		_spires.material.set_shader_parameter("air_color", top.lerp(horizon, 0.62))
 		_spires.material.set_shader_parameter("air_light", day)

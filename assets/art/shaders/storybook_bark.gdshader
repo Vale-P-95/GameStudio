@@ -33,6 +33,17 @@ uniform float lichen_amount : hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D moss_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float moss_repeat = 0.0;
 
+// Frost or salt blown on the trunk from one side (world direction): it holds on the crests.
+uniform vec3 rime_color : source_color = vec3(0.88, 0.92, 0.95);
+uniform float rime_amount : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 rime_from = vec3(-0.75, 0.35, 0.55);
+// Old bark that splits at the foot of a trunk still smooth above; reach as a share of 1.2 m.
+uniform sampler2D foot_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D foot_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float foot_reach : hint_range(0.0, 1.5) = 0.0;
+uniform float foot_scale = 1.0;
+uniform vec3 foot_tint : source_color = vec3(1.0);
+
 group_uniforms ink;
 uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
 uniform float ink_width : hint_range(0.0, 0.6) = 0.2;
@@ -86,12 +97,24 @@ void fragment() {
 		bump = mix(bump, textureGrad(bark_normal, UV * high, near_x * high, near_y * high).rgb, more);
 	}
 	vec3 paint = coat.rgb * bark_tint * weathering;
+	vec2 skin = vec2(v_world.x + v_world.z * 0.7, v_world.y * 0.8 + v_world.z * 0.35) / moss_metres;
+	float tufts = tuft_noise(skin) * 0.6 + tuft_noise(skin * 2.9 + 7.0) * 0.4;
+	if (foot_reach > 0.0) {
+		vec2 step_low = low * foot_scale;
+		vec4 old = textureGrad(foot_tex, UV * step_low, near_x * step_low, near_y * step_low);
+		// Sepia at the bottom of the splits, never black on the pale skin.
+		old.rgb += (1.0 - old.a) * vec3(0.070, 0.040, 0.022);
+		float split = foot_reach * (0.4 + 1.2 * tufts) - COLOR.b + (0.5 - old.a) * 0.5;
+		split = smoothstep(-0.12, 0.12, split);
+		paint = mix(paint, old.rgb * foot_tint * bark_tint * weathering, split);
+		vec3 rough = textureGrad(foot_normal, UV * step_low, near_x * step_low, near_y * step_low).rgb;
+		bump = mix(bump, rough, split);
+		coat.a = mix(coat.a, old.a, split);
+	}
 	// Damp gathers in the furrows: moss starts there and leaves the crests bare.
 	float furrow = 1.0 - coat.a;
 	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
 	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
-	vec2 skin = vec2(v_world.x + v_world.z * 0.7, v_world.y * 0.8 + v_world.z * 0.35) / moss_metres;
-	float tufts = tuft_noise(skin) * 0.6 + tuft_noise(skin * 2.9 + 7.0) * 0.4;
 	// Near the eye the cushion is made of tips: a ragged edge, dark where it meets the bark.
 	float near = 1.0 - smoothstep(14.0, 30.0, length(VERTEX));
 	float nap = 0.5;
@@ -133,12 +156,20 @@ void fragment() {
 		vec2 tips = vec2(nap, tuft_noise(skin * 9.0 + 31.0)) - 0.5;
 		bump = mix(bump, vec3(0.5 + tips * 0.9, 1.0), cushion * near);
 	}
+	if (rime_amount > 0.0) {
+		float facing = dot(v_up, normalize(rime_from));
+		float held = facing * 0.75 + coat.a * 0.45 + (crust - 0.5) * 0.8 + (nap - 0.5) * 0.25;
+		float rime = smoothstep(0.56, 0.86, held) * rime_amount;
+		paint = mix(paint, rime_color * (0.78 + 0.28 * coat.a), rime);
+	}
 	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
-	float rim = clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
+	// Where a root melts into the trunk the smooth normal can turn well away from the eye on a face
+	// still in sight: that is the hollow of the joint, not an edge, and the line must not fill it.
+	float rim = min(abs(dot(normalize(NORMAL), VIEW)), 1.0);
 	// The line keeps about the same width on screen near and far.
 	float line_width = ink_width + clamp(fwidth(rim) * 1.2, 0.0, 0.35);
 	if (ink_pixels > 0.0) {
-		line_width = min(line_width, fwidth(rim) * ink_pixels);
+		line_width = max(min(line_width, fwidth(rim) * ink_pixels), 0.0001);
 	}
 	paint = mix(ink_color, paint, smoothstep(line_width * 0.55, line_width, rim));
 	ALBEDO = clamp(paint, 0.0, 1.0);

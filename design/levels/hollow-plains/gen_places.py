@@ -82,7 +82,7 @@ FLOOR_GAP = 36                                          # l'aia ha un cordolo co
 SUNKEN_LANE = [(-34, 385), (-44, 350), (-50, 328), (-54, 315), around(EMPTY, FLOOR_GAP, 11), around(EMPTY, FLOOR_GAP, 5), EMPTY]
 FARM_WEST = [EMPTY, around(EMPTY, FLOOR_GAP + 180, 5), around(EMPTY, FLOOR_GAP + 180, 10.6), (-73, 291.4), (-95, 281), (-118, 268)]
 KEEP = dict(borgo.KEEP, c=borgo.world(borgo.KEEP["at"]))     # il rialzo del mastio, dietro il cortile
-HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE]
+HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE[:borgo.LANE_TO_ARCH]]
 
 
 SUNKEN = dict(pts=SUNKEN_LANE[:3], drop=0.7, half=2.4, bank=2.6)
@@ -324,7 +324,7 @@ def lived_village(pl, near_road):
     for k, x, z, yaw in [("stall_vegetables", -296.4, 80.4, 215), ("stall_cloth", -289.4, 76.0, -90), ("stall_vegetables", -289.4, 71.6, -90), ("stall_pottery", -290.6, 68.9, -20),
                          ("stall_vegetables", -314.8, 73.4, 100), ("stall_cloth", -311.2, 81.9, 180)]:
         s.put(k, x, z, yaw, 1.4)
-    s.put("cart", -315, 82.4, 110, 1.6)
+    s.put("cart", -313.9, 81.5, 172, 1.6)
     # primo piano a destra del portico, attorno al pozzo e sotto la tettoia del mercato (concept)
     for k, x, z, yaw in [("handcart", -299.0, 80.4, 118), ("crate_apples", -299.9, 80.9, -14), ("basket_logs", -299.6, 82.4, 20), ("sack_pile", -294.7, 81.8, 20), ("barrel_water", -294.4, 80.8, 0),
                          ("basket_straw", -298.0, 82.9, 0), ("crate_apples", -297.2, 82.7, 24), ("big_jar", -302.6, 82.6, 0), ("pot", -303.2, 82.4, 0), ("pot", -302.2, 82.2, 0),
@@ -332,7 +332,7 @@ def lived_village(pl, near_road):
                          ("crate_apples", -300.0, 74.6, 80), ("crate_apples", -300.0, 73.4, 95), ("basket_wool", -300.0, 72.2, 0), ("sack_pile", -300.2, 70.6, 50), ("barrel_water", -300.1, 75.8, 0),
                          ("bench", -304.4, 76.6, 0), ("basket_straw", -302.6, 76.7, 0), ("crate_apples", -306.8, 76.4, 12), ("cask", -307.3, 75.4, 60), ("sack_pile", -307.2, 73.8, 90),
                          ("barrel_water", -309.9, 81.4, 0), ("crate_apples", -312.6, 81.2, 24), ("basket_wool", -309.6, 81.6, 0), ("big_jar", -306.6, 81.9, 0), ("pot", -305.8, 82.0, 0),
-                         ("spinning_wheel", -314.4, 77.0, 80), ("skein_rack", -313.4, 70.4, 60), ("dye_tub_indigo", -315.4, 67.4, 0), ("dye_tub_madder", -315.2, 65.8, 40), ("stool", -311.6, 72.2, 0), ("stool", -308.4, 71.8, 0), ("trestle", -312.6, 75.2, 15),
+                         ("spinning_wheel", -314.4, 77.0, 80), ("skein_rack", -313.4, 70.4, 60), ("dye_tub_indigo", -315.9, 67.4, 0), ("dye_tub_madder", -315.2, 65.8, 40), ("stool", -311.6, 72.2, 0), ("stool", -308.4, 71.8, 0), ("trestle", -312.6, 75.2, 15),
                          ("cask_table", -290.4, 74.0, 0), ("stool", -291.4, 73.8, 0), ("stool", -290.2, 74.8, 0), ("barrel_water", -290.8, 82.0, 0), ("cask", -289.4, 77.9, 60)]:
         s.put(k, x, z, yaw, 0.4)
     for x, z, yaw in [(-299.6, 67.0, 5), (-293.4, 67.7, 0)]:                       # vasi ai piedi della scalinata
@@ -353,7 +353,7 @@ def lived_village(pl, near_road):
     s.house("shop_potter", -329.2, 59.2, s=1.3)
     s.house("house_tower", -338.2, 60.8, cellar=True, s=1.35)     # la torre dal tetto blu, sopra il muro del cortile
     s.house("joinery", -347.6, 59.6)
-    s.house("windmill_wood", -355.0, 77.0, look=(-320, 77), s=1.5)   # le pale spuntano sopra il carradore
+    s.house("windmill_wood", -353.2, 77.0, look=(-320, 77), s=1.5)   # le pale spuntano sopra il carradore
     # la strada dell'ovest: scuderia e bottaio fanno da ingresso al cortile
     s.house("stables", -360.5, 61.4)
     s.house("cooperage", -368.6, 79.0, yaw=180, s=1.3)

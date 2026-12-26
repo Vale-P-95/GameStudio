@@ -1,44 +1,44 @@
 [
  {
   "k": "mountain_market_stall",
-  "x": 19.28,
-  "z": 6.14,
-  "yaw": -144.5,
+  "x": 24.6,
+  "z": -46.2,
+  "yaw": 190.0,
   "zone": "village"
  },
  {
   "k": "mountain_steamer_oven",
-  "x": 4.99,
-  "z": 4.13,
+  "x": 2.3,
+  "z": 0.1,
   "yaw": 90.0,
   "zone": "village"
  },
  {
   "k": "mountain_rice_sacks",
-  "x": 4.24,
-  "z": -12.56,
+  "x": 0.6,
+  "z": -7.4,
   "yaw": 51.6,
   "zone": "village"
  },
  {
   "k": "mountain_tea_tray",
-  "x": 9.0,
-  "z": -26.0,
-  "yaw": 180.0,
+  "x": 2.08,
+  "z": -16.62,
+  "yaw": 214.4,
   "zone": "village"
  },
  {
   "k": "mountain_parasol",
-  "x": 23.12,
-  "z": 5.79,
-  "yaw": -177.8,
+  "x": 23.48,
+  "z": 4.61,
+  "yaw": -210.1,
   "zone": "village"
  },
  {
   "k": "mountain_blue_awning",
-  "x": 26.27,
-  "z": 6.78,
-  "yaw": -142.0,
+  "x": 23.13,
+  "z": -26.41,
+  "yaw": -110.1,
   "zone": "village"
  },
  {
@@ -50,64 +50,64 @@
  },
  {
   "k": "mountain_noodle_rack",
-  "x": 15.61,
-  "z": -12.61,
+  "x": 21.0,
+  "z": -30.2,
   "yaw": 105.9,
   "zone": "village"
  },
  {
   "k": "mountain_glazed_jars",
-  "x": 15.12,
-  "z": -17.41,
+  "x": 23.6,
+  "z": -29.2,
   "yaw": 94.4,
   "zone": "village"
  },
  {
   "k": "mountain_water_yoke",
-  "x": 10.04,
-  "z": -12.79,
-  "yaw": 14.2,
+  "x": 11.27,
+  "z": -16.4,
+  "yaw": 39.4,
   "zone": "village"
  },
  {
   "k": "mountain_red_chest",
-  "x": 23.8,
-  "z": -37.4,
+  "x": 26.6,
+  "z": -46.2,
   "yaw": 84.0,
   "zone": "village"
  },
  {
   "k": "mountain_straw_cape",
-  "x": 12.92,
-  "z": -43.23,
+  "x": -2.4,
+  "z": -38.6,
   "yaw": 180.0,
   "zone": "village"
  },
  {
   "k": "mountain_coal_brazier",
-  "x": 15.62,
-  "z": -37.22,
+  "x": 26.2,
+  "z": -37.6,
   "yaw": 0.0,
   "zone": "village"
  },
  {
   "k": "mountain_incense_burner",
-  "x": 4.0,
-  "z": -50.0,
+  "x": 2.44,
+  "z": -51.53,
   "yaw": 90.0,
   "zone": "village"
  },
  {
   "k": "mountain_gong_stand",
-  "x": 14.0,
-  "z": -59.0,
+  "x": 12.3,
+  "z": -59.7,
   "yaw": -77.3,
   "zone": "village"
  },
  {
   "k": "mountain_tablet_rack",
-  "x": 6.2,
-  "z": -56.0,
+  "x": 4.3,
+  "z": -56.62,
   "yaw": 73.3,
   "zone": "village"
  },
@@ -225,30 +225,30 @@
  },
  {
   "k": "mountain_cloud_shrub",
-  "x": 3.37,
-  "z": -1.98,
+  "x": 28.2,
+  "z": -16.0,
   "yaw": 67.8,
   "zone": "village"
  },
  {
   "k": "mountain_cloud_shrub",
-  "x": 0.62,
-  "z": -44.93,
+  "x": -2.9,
+  "z": -43.4,
   "yaw": 100.7,
   "zone": "village"
  },
  {
   "k": "mountain_mound_shrub",
-  "x": -6.0,
-  "z": -1.0,
+  "x": -11.6,
+  "z": 0.4,
   "yaw": -149.0,
   "zone": "village"
  },
  {
   "k": "mountain_mound_shrub",
-  "x": 23.37,
-  "z": -15.98,
-  "yaw": -4.2,
+  "x": -1.48,
+  "z": -21.07,
+  "yaw": 30.2,
   "zone": "village"
  },
  {
@@ -267,15 +267,15 @@
  },
  {
   "k": "mountain_rock_blooms",
-  "x": 19.95,
-  "z": -5.22,
-  "yaw": 180.0,
+  "x": 26.44,
+  "z": -0.52,
+  "yaw": 147.7,
   "zone": "village"
  },
  {
   "k": "mountain_rock_blooms",
-  "x": 1.88,
-  "z": -32.12,
+  "x": 0.6,
+  "z": -32.6,
   "yaw": 80.5,
   "zone": "village"
  },
@@ -722,44 +722,16 @@
  },
  {
   "k": "mountain_red_rail",
-  "x": 11.59,
-  "z": -1.86,
-  "yaw": 67.8,
+  "x": 26.6,
+  "z": -36.8,
+  "yaw": 66.0,
   "zone": "village"
  },
  {
   "k": "mountain_red_rail",
-  "x": 29.59,
-  "z": -7.43,
-  "yaw": 20.6,
-  "zone": "village"
- },
- {
-  "k": "mountain_red_rail",
-  "x": 31.33,
-  "z": -12.25,
-  "yaw": 93.8,
-  "zone": "village"
- },
- {
-  "k": "mountain_red_rail",
-  "x": 29.57,
-  "z": -35.02,
-  "yaw": 86.2,
-  "zone": "village"
- },
- {
-  "k": "mountain_red_rail",
-  "x": 29.83,
-  "z": -38.01,
-  "yaw": 83.5,
-  "zone": "village"
- },
- {
-  "k": "mountain_red_rail",
-  "x": 30.18,
-  "z": -41.09,
-  "yaw": 83.5,
+  "x": 27.6,
+  "z": -41.0,
+  "yaw": 95.0,
   "zone": "village"
  },
  {

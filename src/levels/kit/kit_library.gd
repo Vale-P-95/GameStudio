@@ -23,6 +23,15 @@ const ROCK_MATERIAL := "M_CD_Rock"
 const SURFACE_PREFIX := "M_surface_"
 ## Faces of running water in a piece (the cascade of the spring): the river water of the game.
 const WATER_MATERIAL := "M_cedar_water"
+## Dark green water that lets the pebbles show, as in the pool of plate 103.
+const WATER_LOOK := {
+	"deep_color": Color("#0F4A52"),
+	"shallow_color": Color("#2B7E7C"),
+	"sky_shine": 0.12,
+	"alpha_shallow": 0.4,
+	"alpha_deep": 0.75,
+	"depth_fade": 0.6,
+}
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
@@ -43,6 +52,8 @@ const FLOE_SURFACES: Dictionary[String, String] = {
 }
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
+## Trunks and limbs of the village trees that wear a bark of tools/art/bark: the name follows.
+const BARK_PREFIX := "M_HP_Bark_"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 ## Pieces of this land have living leaves (wind, light through them), by the word after the
 ## land in their name; "" is the look of the others.
@@ -94,6 +105,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	if found == null and level > 0:
 		found = mesh(piece, level - 1, folder)
 	KitCloth.dress(found)
+	_wear_bark(found)
 	_add_grain(found, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
 	if found != null and SOAKED.has(piece):
 		_soak(found, SOAKED[piece])
@@ -109,6 +121,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 		_enliven_leaves(found, piece.get_slice("_", 1))
 		if piece.get_slice("_", 1) in GREEN_PIECES:
 			_green_grass(found, piece.get_slice("_", 1) == "retain")
+	KitSway.dress(found, piece)
 	_meshes[key] = found
 	return found
 
@@ -179,6 +192,14 @@ static func dressed(source: Mesh) -> Mesh:
 
 
 ## The solid surface gets the grain of its matter up close and the stone colour of the land.
+static func _wear_bark(target: Mesh) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i)
+		if plain != null and plain.resource_name.begins_with(BARK_PREFIX):
+			var bark := plain.resource_name.trim_prefix(BARK_PREFIX)
+			target.surface_set_material(i, TreeLibrary.bark_material(bark))
+
+
 static func _add_grain(target: Mesh, land: String) -> void:
 	for i in target.get_surface_count() if target != null else 0:
 		var plain := target.surface_get_material(i) as BaseMaterial3D
@@ -198,8 +219,10 @@ static func _run_water(target: Mesh) -> void:
 		var flat := target.surface_get_material(i)
 		if flat != null and flat.resource_name == WATER_MATERIAL:
 			var water := StorybookAtmosphere.make_water_material("river")
-			water.set_shader_parameter("reflection_strength", 0.0)
+			StorybookAtmosphere.drop_mirror(water)
 			water.set_shader_parameter("foam_strength", 0.0)
+			for key: String in WATER_LOOK:
+				water.set_shader_parameter(key, WATER_LOOK[key])
 			water.resource_name = WATER_MATERIAL
 			target.surface_set_material(i, water)
 

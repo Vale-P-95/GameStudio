@@ -149,7 +149,11 @@ func _physics_process(delta: float) -> void:
 		return
 	if (
 		mind.state == KelpieMind.State.GONE
-		or (away > SLEEP and mind.state != KelpieMind.State.DRAGGING)
+		or (
+			away > SLEEP
+			and mind.state != KelpieMind.State.DRAGGING
+			and not _on_screen(kelpie.global_position + Vector3.UP)
+		)
 	):
 		_sleep()
 		return
@@ -214,9 +218,14 @@ func _wake() -> void:
 	kelpie.ground = _world.height_at
 	kelpie.water_level = _world.layout.water_level()
 	add_child(kelpie)
-	kelpie.place(HOME, HOME_LOOKS)
 	mind = KelpieMind.new()
 	mind.state_changed.connect(_on_state)
+	if _on_screen(Vector3(HOME.x, _world.height_at(HOME.x, HOME.y) + 1.0, HOME.y)):
+		# Seen, it comes up out of the pool and walks to its grass.
+		kelpie.place(DEEP, HOME)
+		mind.go(KelpieMind.State.RETURNING)
+	else:
+		kelpie.place(HOME, HOME_LOOKS)
 	mount_station = _add_station("UI.KELPIE.MOUNT", MOUNT_REACH, climb_on)
 	bridle_station = _add_station("UI.KELPIE.BRIDLE", BRIDLE_REACH, func() -> void: take_bridle())
 	page_station = _add_station("UI.KELPIE.PAGE", BRIDLE_REACH, write_page)

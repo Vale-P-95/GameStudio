@@ -1,0 +1,105 @@
+{
+ "flocks": [
+  {
+   "model": "gull_fly",
+   "at": [-44, 34],
+   "above": 38,
+   "ring": [36, 20],
+   "heading": 75,
+   "lap_seconds": 22,
+   "count": 9,
+   "stray": [9, 5],
+   "spread": 1.0,
+   "beating": 0.3,
+   "scale": [0.95, 1.15],
+   "tints": ["#ffffff", "#e8ecf0"],
+   "hours": [6, 19],
+   "in_rain": true,
+   "shader": {
+    "flap_speed": 9.0,
+    "flap_angle": 0.55,
+    "wing_hinge": 0.05
+   },
+   "why": "Gabbiani in giro sulla baia davanti al campo: cercano l'acqua aperta fra le lastre e le barche dei cacciatori"
+  },
+  {
+   "model": "crow_fly",
+   "at": [26, -22],
+   "above": 26,
+   "ring": [28, 17],
+   "heading": 20,
+   "lap_seconds": 20,
+   "count": 5,
+   "stray": [8, 5],
+   "spread": 0.7,
+   "beating": 0.55,
+   "scale": [0.95, 1.1],
+   "tints": ["#ffffff"],
+   "hours": [7, 18],
+   "in_rain": false,
+   "shader": {
+    "flap_speed": 11.0,
+    "flap_angle": 0.7,
+    "wing_hinge": 0.045
+   },
+   "why": "Corvi sopra la rupe della vedetta: il vento di mare sale lungo la parete e li porta senza fatica, sotto hanno i due campi"
+  },
+  {
+   "model": "gull_fly",
+   "at": [146, 118],
+   "above": 40,
+   "ring": [30, 18],
+   "heading": 130,
+   "lap_seconds": 21,
+   "count": 5,
+   "stray": [7, 4],
+   "spread": 0.6,
+   "beating": 0.25,
+   "scale": [0.95, 1.15],
+   "tints": ["#ffffff", "#e8ecf0"],
+   "hours": [6, 19],
+   "in_rain": false,
+   "shader": {
+    "flap_speed": 9.0,
+    "flap_angle": 0.55,
+    "wing_hinge": 0.05
+   },
+   "why": "Gabbiani attorno al faro: è il punto più alto della costa e il vento contro lo sperone li regge"
+  }
+ ],
+ "motes": [
+  {
+   "name": "frost_glitter",
+   "shape": "grain",
+   "count": 130,
+   "box": [18, 7, 18],
+   "size": [0.021, 0.038],
+   "colors": ["#ffffff", "#bfe0ff"],
+   "strength": 0.73,
+   "carry": 0.45,
+   "fall": 0.1,
+   "through": 0.8,
+   "wander": 0.18,
+   "hours": [0, 24],
+   "in_rain": false,
+   "why": "Polvere di brina: l'aria è così fredda che l'umidità del mare gela sospesa e luccica contro la luce bassa"
+  },
+  {
+   "name": "blown_snow",
+   "shape": "flake",
+   "count": 80,
+   "box": [18, 5, 18],
+   "size": [0.026, 0.046],
+   "colors": ["#ffffff", "#dce8f5"],
+   "strength": 0.63,
+   "carry": 2.4,
+   "fall": 0.2,
+   "through": 0.3,
+   "wander": 0.12,
+   "hours": [0, 24],
+   "in_rain": true,
+   "why": "Neve fine che il vento polare stacca dalle dune e porta bassa sul ghiaccio"
+  }
+ ],
+ "swarms": []
+}

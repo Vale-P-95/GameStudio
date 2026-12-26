@@ -151,7 +151,7 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Cortile dei mestieri | (-338, 74), a ovest della piazza | Fucina, vasaio, falegname, carraio, tintoria, casa-torre, muro rialzato, arco d'ingresso; fuori dall'arco scuderia e bottaio | Bulgasari (patto), botteghe |
 | Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, granaio grande, pollaio, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
 | Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
-| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Collina di 26 m con otto quote irregolari tra 0 e -10,9 m, muri a secco con edera, scala consumata in due rampe da 3,25 m, ruscello a curve con felci e ciottoli, orto rotondo delle arnie, case nella collina, mura di cresta continue che scendono dal mastio, grande arco d'ingresso, mastio squarciato su un rialzo di 4,6 m | Luogo facoltativo, landmark visibile da lontano |
+| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Colle ripido con otto quote irregolari tra +9,2 m (mastio) e -11,9 m (prato della via), muri a secco con edera, scala consumata da 3,25 m più i gradini larghi al piede, sorgente con vasca, ruscello a curve con ponticello con felci e ciottoli, orto rotondo delle arnie, case nella collina, mura di cresta continue che scendono dal mastio, grande arco d'ingresso, mastio squarciato in fondo a destra, su un masso che domina le case di 10 m, raggiunto dall'arco con una seconda scala | Luogo facoltativo, landmark visibile da lontano |
 
 Dalla tavola concept 133 (approvata il 23/12): al centro dell'aia sta una fontana asciutta con bacili di rame ossidato, attorno gli alberi da frutto del villaggio con la frutta caduta, una pergola con i teli e le funi con i panni lungo la via.
 
@@ -185,6 +185,9 @@ Attorno alle botole resta libero almeno 1,8 m. Prove: 41 porte su 41 raggiunte a
 (base e cella del campanaro), stanza sopra il portale, sotterraneo e archivio del mastio, cantina del granaio, e gli ingressi dalle botole di locanda e vasaio.
 Portoni e botole a due ante hanno l'ingresso nel campo `ways` del catalogo, perché nessuna delle due ante sta al centro.
 Mancano granaio, fucina e carradore (le stanze hanno un lato aperto o un arrivo stretto: le corregge chi cura gli interni), sala degli anziani, casa-torre e case 9-16.
+Dal 26/12/2026 si aprono anche le case a schiera (`row_house_*`: `hp_row_parlour`, cucina di una famiglia di sette, e `hp_row_workroom`, bottega della cappellaia, alternate fra vicini)
+e i mulini di legno (`windmill_wood`: `hp_post_mill`, dalla scala dietro; la porta davanti dà nel vuoto e resta chiusa).
+Immagini: `production/qa/evidence/environments/hollow-plains-interni-2026-12-26.jpg`.
 Davanti alla porta compare il tasto per entrare; si torna fuori davanti alla stessa porta. Una stanza alla volta è in memoria, 400 m sotto il terreno.
 In una stanza la telecamera si avvicina (2,4 m) e resta sotto il soffitto; chi arriva da una scala compare ai suoi piedi, girato verso il lato con più spazio per la telecamera.
 Immagini: `production/qa/evidence/environments/hollow-plains-porte-interni-2026-12-22.jpg`, `hollow-plains-porte-interni-2-2026-12-22.jpg` e `hollow-plains-piazza-stretta-2026-12-22.jpg` (confronto con i concept).

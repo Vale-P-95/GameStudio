@@ -29,6 +29,9 @@ func test_the_mill_the_granaries_and_the_bindery_open_on_their_rooms(
 	_test_parameters := [
 		[OBJECTS, "windmill_stone", "windmill_base"],
 		[OBJECTS, "windmill_stone", "windmill_top"],
+		[OBJECTS, "windmill_wood", "hp_post_mill"],
+		[OBJECTS, "row_house_4x1_a", "hp_row_parlour"],
+		[OBJECTS, "row_house_4x1_b", "hp_row_workroom"],
 		[
 			"res://src/levels/hollow_plains/data/zones/granai.json",
 			"granary_round_a",
@@ -38,6 +41,11 @@ func test_the_mill_the_granaries_and_the_bindery_open_on_their_rooms(
 			"res://src/levels/scrivenhold/data/scrivenhold_objects.json",
 			"hold_paper_bindery",
 			"paper_shop"
+		],
+		[
+			"res://src/levels/scrivenhold/data/scrivenhold_objects.json",
+			"hold_mill_house",
+			"sh_lock_keeper"
 		],
 	]
 ) -> void:
@@ -158,6 +166,27 @@ func test_waking_up_at_the_spawn_point_leaves_the_room() -> void:
 	assert_bool(building.visible).is_true()
 
 
+func test_between_two_doors_of_a_corner_the_nearest_one_answers() -> void:
+	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
+	player.collision_layer = 2
+	var collider := CollisionShape3D.new()
+	collider.shape = SphereShape3D.new()
+	player.add_child(collider)
+	add_child(player)
+	var building: Node3D = auto_free(Node3D.new())
+	add_child(building)
+	var visits: InteriorVisits = auto_free(InteriorVisits.new())
+	visits.setup(player, null, [building])
+	add_child(visits)
+	var one := {"at": [0, 0, 0], "yaw": 0.0, "width": 1.0, "room": "bakery"}
+	var other := one.merged({"at": [0.9, 0, 0], "room": "herbalist"}, true)
+	visits.add_building(building, [one, other])
+	for door: Dictionary in [one, other]:
+		player.position = InteriorVisits.doorstep(door).origin
+		await _settle()
+		assert_str(String(visits.offered())).is_equal(door["room"])
+
+
 func _settle() -> void:
 	for i in 4:
 		await get_tree().physics_frame
@@ -223,8 +252,76 @@ func test_the_elders_house_is_found_by_where_it_stands() -> void:
 		FileAccess.get_file_as_string(EightValesWorld.ROOMS_PATH)
 	)
 	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
-	var on_shelf := HouseRooms.ways_of(table, "mountain_house_red_1", Vector2(18, -54), door)
-	var in_lane := HouseRooms.ways_of(table, "mountain_house_red_0", Vector2(28, -17), door)
+	# The elders live in the red house of the upper terrace, the weaver in the one of the lane below.
+	var layout: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(EightValesWorld.DATA_DIR + "eight_vales_layout.json")
+	)
+	var red := (layout["objects"] as Array).filter(
+		func(house: Dictionary) -> bool: return house["k"] == "mountain_house_red"
+	)
+	assert_array(red).has_size(2)
+	red.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["y"] < b["y"])
+	var lane := Vector2(red[0]["x"], red[0]["z"])
+	var shelf := Vector2(red[1]["x"], red[1]["z"])
+	var on_shelf := HouseRooms.ways_of(table, "mountain_house_red_1", shelf, door)
+	var in_lane := HouseRooms.ways_of(table, "mountain_house_red_0", lane, door)
 	assert_str(on_shelf[0]["room"]).is_equal("ev_elders_house")
 	assert_str(in_lane[0]["room"]).is_equal("ev_weaver_house")
 	assert_array(HouseRooms.ways_of(table, "mill_0", Vector2.ZERO, door)).is_empty()
+
+
+func test_the_two_round_houses_open_on_two_different_rooms() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(CedarDeepWorld.ROOMS_PATH)
+	)
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	var east := HouseRooms.ways_of(table, "forest_great_ring_house_0", Vector2(-3.46, 377.66), door)
+	var west := HouseRooms.ways_of(
+		table, "forest_great_ring_house_1", Vector2(-42.35, 389.55), door
+	)
+	assert_str(east[0]["room"]).is_equal("cd_ring_east")
+	assert_str(west[0]["room"]).is_equal("cd_ring_west")
+
+
+func test_the_two_loggers_houses_open_on_two_different_rooms() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(CedarDeepWorld.ROOMS_PATH)
+	)
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	var kind := "forest_loggers_house"
+	var by_cedar := HouseRooms.ways_of(table, kind + "_0", Vector2(-40.0, 395.5), door)
+	var on_edge := HouseRooms.ways_of(table, kind + "_1", Vector2(-26.6, 365.4), door)
+	assert_str(by_cedar[0]["room"]).is_equal("cd_infirmary")
+	assert_str(on_edge[0]["room"]).is_equal("cd_hearth_school")
+
+
+func test_two_pink_houses_side_by_side_open_on_two_different_rooms() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(NarrowsWorld.ROOMS_PATH)
+	)
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	var kind := "coast_house_pink"
+	var lower := HouseRooms.ways_of(table, kind + "_0", Vector2(64.2, -8.6), door)
+	var next_to_it := HouseRooms.ways_of(table, kind + "_1", Vector2(70.8, 3.6), door)
+	assert_str(lower[0]["room"]).is_equal("nr_pink_house")
+	assert_str(next_to_it[0]["room"]).is_equal("nr_lee_house")
+
+
+func test_the_wings_of_scrivenhold_with_a_room_stand_in_the_city() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(ScrivenholdWorld.ROOMS_PATH)
+	)
+	var layout: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string("res://src/levels/scrivenhold/data/scrivenhold_layout.json")
+	)
+	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	for place: Dictionary in table["places"]:
+		var spot := Vector2(place["x"], place["z"])
+		var found: Array = layout["objects"].filter(
+			func(o: Dictionary) -> bool:
+				return o["k"] == place["k"] and spot.distance_to(Vector2(o["x"], o["z"])) < 0.5
+		)
+		assert_int(found.size()).override_failure_message(str(place)).is_equal(1)
+		var ways := HouseRooms.ways_of(table, place["k"] + "_0", spot, door)
+		assert_bool(rooms.has(ways[0]["room"])).is_true()

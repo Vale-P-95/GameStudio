@@ -6,6 +6,12 @@ extends Node3D
 ## Distances at which a building passes to the next level of detail (m), unless its catalogue
 ## entry has its own pair in `lod`.
 const LOD_STEPS: Array[float] = [22.0, 45.0]
+## The first change happens this many times farther than asked. The lighter model has fewer boards
+## and beams: at 22 m one saw them melt away, a third farther they cover 40% fewer pixels. Half as
+## far again cost 13-19% more triangles in the villages of the Narrows, too many for what it gave.
+const LATER := 1.3
+## The second level lasts at least until this many times the first change.
+const SECOND_LASTS := 1.4
 const DOOR_VISIBLE_TO := 160.0
 const DOOR_GROUP := &"kit_door"
 const SAIL_SPEED := 14.0
@@ -51,6 +57,7 @@ func setup(info: Dictionary, item: Dictionary, layer: int) -> void:
 static func add_levels(
 	holder: Node3D, piece: String, folder: String, reach: float, steps: Array = LOD_STEPS
 ) -> void:
+	var ends := changes(steps)
 	var from := 0.0
 	var parts: Array = []
 	for level in KitLibrary.LOD_SUFFIXES.size():
@@ -59,7 +66,7 @@ static func add_levels(
 		part.mesh = KitLibrary.mesh(piece, level, folder)
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		part.visibility_range_begin = from
-		part.visibility_range_end = float(steps[level]) if level < steps.size() else reach
+		part.visibility_range_end = ends[level] if level < ends.size() else reach
 		from = part.visibility_range_end
 		holder.add_child(part)
 		parts.append(part)
@@ -70,6 +77,16 @@ static func add_levels(
 	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	shadow.visibility_range_end = reach
 	holder.add_child(shadow)
+
+
+## Where a building really changes model (m), from the distances its catalogue asks for. One that
+## asks to change nearer than the others is very heavy, and is left as it is.
+static func changes(steps: Array) -> Array[float]:
+	var first := float(steps[0])
+	if first < LOD_STEPS[0]:
+		return [first, float(steps[1])]
+	first *= LATER
+	return [first, maxf(float(steps[1]), first * SECOND_LASTS)]
 
 
 func _add_body(piece: String, layer: int) -> void:

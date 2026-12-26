@@ -78,6 +78,7 @@ def settle(rm, R, tops=26, floors=20):
         if key in rm.info: p0, p1, w = rm.info[key]; way.append((Vector(p0), Vector(p1), w/2+.12))
     gates = [Vector((e['at'][0], -e['at'][2])) for e in rm.exits]; gates.append(Vector((rm.info['spawn'][0], -rm.info['spawn'][2]))) if 'spawn' in rm.info else None
     def on_way(p):
+        if any(x0 < p.x < x1 and y0 < p.y < y1 for x0, x1, y0, y1 in getattr(rm, 'sgombro', ())): return True      # pianerottoli: niente oggetti fra i piedi
         for a, b, w in way:
             d = (b-a).to_2d(); t = max(-.1, min(1.1, (p.to_2d()-a.to_2d()).dot(d)/d.length_squared)); 
             if (a.to_2d()+d*t-p.to_2d()).length < w: return True

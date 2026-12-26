@@ -143,12 +143,15 @@ static func level_count() -> int:
 ## live inside it, so one node or one MultiMesh is enough. Null when a file is missing.
 ## While LightInMatter is on, the leaves of a model with a baked CrownField wear crown_leaves.
 ## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
+## "cedar@narrows" is the atlas "cedar" with the bark that land gives to its trees.
 ## One more distance in `ends` than the models need adds a last level, made by ThinMesh.
 static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
 	var lit := LightInMatter.is_on()
+	var land := atlas.get_slice("@", 1) if atlas.contains("@") else ""
 	var key := "%s|%s|%s|%d%s" % [model, atlas, ends, finest, "|lit" if lit else ""]
 	if _meshes.has(key):
 		return _meshes[key]
+	atlas = atlas.get_slice("@", 0)
 	var levels: Array[Mesh] = []
 	for level in range(finest, LEVELS):
 		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, level])
@@ -166,8 +169,8 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 				var paint: ShaderMaterial = null
 				if lit and part == "leaves":
 					paint = _crown_material(model, atlas)
-				if part == "bark" and not bark_of(model).is_empty():
-					paint = bark_material(bark_of(model))
+				if part == "bark" and not bark_of(model, land).is_empty():
+					paint = bark_material(bark_of(model, land))
 				joined.surface_set_material(last, paint if paint != null else material(part, atlas))
 	_meshes[key] = joined
 	return joined
@@ -209,10 +212,16 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 
 
 ## Name of the bark a model wears ("oak_plains"), "" when it still wears the one of its atlas.
-static func bark_of(model: String) -> String:
+## A land can give its own bark to a model that grows in more than one ("lands" in BARKS_FILE).
+static func bark_of(model: String, land: String = "") -> String:
+	var own: Dictionary = (_bark_facts()["lands"] as Dictionary).get(land, {})
+	return String(own.get(model, (_bark_facts()["models"] as Dictionary).get(model, "")))
+
+
+static func _bark_facts() -> Dictionary:
 	if _barks.is_empty():
 		_barks = JSON.parse_string(FileAccess.get_file_as_string(BARKS_FILE))
-	return String((_barks["models"] as Dictionary).get(model, ""))
+	return _barks
 
 
 ## Shared material of a bark of BARKS_FILE. Moss, lichen and light come from its "look".
@@ -226,7 +235,12 @@ static func bark_material(bark: String) -> ShaderMaterial:
 	paint.set_shader_parameter("bark_tex", load(base + "_albedo.webp"))
 	paint.set_shader_parameter("bark_normal", load(base + "_normal.webp"))
 	paint.set_shader_parameter("moss_tex", load(DIR + "textures/bark/bark_moss.webp"))
-	var look: Dictionary = (_barks["looks"] as Dictionary).get(bark, {})
+	var foot := String((_bark_facts()["feet"] as Dictionary).get(bark, ""))
+	if not foot.is_empty():
+		var old := "%stextures/bark/tree_bark_%s" % [DIR, foot]
+		paint.set_shader_parameter("foot_tex", load(old + "_albedo.webp"))
+		paint.set_shader_parameter("foot_normal", load(old + "_normal.webp"))
+	var look: Dictionary = (_bark_facts()["looks"] as Dictionary).get(bark, {})
 	for value: String in look:
 		var given: Variant = look[value]
 		if given is String:
@@ -272,7 +286,15 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
-	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1))
+	# `shadow_level`: level of detail the shadow starts from; `shadow`: false for the trees at the
+	# back of a wood, that stand in the shade of the others.
+	var level := int(spec.get("shadow_level", 1))
+	# From the last level on, the shadow shares the thin mesh of the dressing (LandDressing).
+	var shade := ends.slice(level) if level < LEVELS - 1 else [LandDressing.THIN_SHADOW]
+	if spec.get("shadow", true):
+		_add_shadow(tree, mesh(model, String(spec["atlas"]), shade, level))
+	else:
+		tree.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return tree
 
 

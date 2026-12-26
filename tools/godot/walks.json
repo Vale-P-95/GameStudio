@@ -1,0 +1,46 @@
+{
+	"stillmere": {
+		"village_run": ["path:shore_road", "0", "11", 75, "speed=6"],
+		"wood_walk": ["path:woods_path", "60", "15", 75, "speed=1.8"],
+		"marsh_run": ["path:cutwoods_boardwalk", "40", "9", 75, "speed=6"],
+		"turn": ["path:shore_road", "60", "16.5", 75, "speed=1.8", "turn=60"]
+	},
+	"cedar_deep": {
+		"village_run": ["path:road_refuge_yard", "70", "11", 75, "speed=6"],
+		"wood_walk": ["path:leshy_loop", "120", "14", 75, "speed=1.8"],
+		"wood_run": ["path:loop_to_glen", "40", "10", 75, "speed=6"],
+		"turn": ["path:road_refuge_yard", "110", "15", 75, "speed=1.8", "turn=60"]
+	},
+	"hollow_plains": {
+		"village_run": ["path:empty_to_lived", "250", "11", 75, "speed=6"],
+		"village_walk": ["path:lived_to_pasture", "20", "15", 75, "speed=1.8"],
+		"field_run": ["path:entry_road", "150", "9", 75, "speed=6"],
+		"turn": ["path:lived_to_pasture", "10", "16", 75, "speed=1.8", "turn=60"],
+		"castle_walk": ["-432.97,2.1,-373.71", "-437.57,7,-392.15", "11", 100, "speed=1.8"],
+		"castle_run": ["-431.28,2.1,-366.92", "-437.57,7,-392.15", "11", 100, "speed=6"]
+	},
+	"eight_vales": {
+		"village_run": ["path:village_street", "10", "12", 75, "speed=6"],
+		"village_walk": ["path:village_street", "60", "15", 75, "speed=1.8"],
+		"valley_run": ["path:road_in", "20", "9", 75, "speed=6"],
+		"turn": ["path:village_street", "80", "16", 75, "speed=1.8", "turn=60"]
+	},
+	"narrows": {
+		"village_run": ["path:sail_terrace", "5", "11", 75, "speed=6"],
+		"harbour_walk": ["path:harbour_stairs", "10", "15", 75, "speed=1.8"],
+		"coast_run": ["path:south_road", "120", "9", 75, "speed=6"],
+		"turn": ["path:quay_walk", "10", "16", 75, "speed=1.8", "turn=60"]
+	},
+	"floe": {
+		"camp_run": ["path:ice_road", "150", "11", 75, "speed=6"],
+		"camp_walk": ["path:camp_walk", "5", "14", 75, "speed=1.8"],
+		"shelf_run": ["path:north_shelf", "60", "10", 75, "speed=6"],
+		"turn": ["path:camp_walk", "20", "15", 75, "speed=1.8", "turn=60"]
+	},
+	"scrivenhold": {
+		"avenue_run": ["path:avenue", "10", "11", 75, "speed=6"],
+		"market_walk": ["path:book_market", "10", "15", 75, "speed=1.8"],
+		"canal_run": ["path:market_gate", "10", "9", 75, "speed=6"],
+		"turn": ["path:square_walk", "20", "16", 75, "speed=1.8", "turn=60"]
+	}
+}

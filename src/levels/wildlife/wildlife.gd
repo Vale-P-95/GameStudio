@@ -15,8 +15,11 @@ const KINDS_PATH := "res://src/levels/wildlife/data/wildlife_kinds.json"
 const MODEL_DIR := "res://assets/art/3d/wildlife/"
 const PAINT := preload("res://src/levels/wildlife/critter.gdshader")
 const INK := preload("res://src/levels/wildlife/critter_ink.gdshader")
-## A group wakes within its kind's reach plus its radius, and sleeps this much farther (m).
-const HYSTERESIS := 8.0
+## The animals of a group are whole within its kind's reach plus its radius. In the next metres
+## they shrink to nothing, and there the group sleeps: none is ever seen to appear or vanish.
+const FADING := 10.0
+## Seconds they take to come out or hide when the hour or the rain says so.
+const COMING_OUT := 1.5
 ## Groups farther than this (m) are moved every other frame.
 const FINE_RANGE := 24.0
 ## The transform of an animal that is not to be seen.
@@ -55,7 +58,14 @@ class Group:
 	var count: int
 	var seed_value: int
 	var built := false
+	## Places still to be looked for: one a frame, so that no group costs a visible hitch.
+	var to_place := -1
+	var rng: RandomNumberGenerator
 	var awake := false
+	## 1 when it is their hour and weather, 0 when it is not, in between while they come or go.
+	var out := -1.0
+	## Share of their size the animals show, by the distance and by `out`.
+	var shown := 0.0
 	var rest: MultiMeshInstance3D
 	var fly: MultiMeshInstance3D
 	var animals: Array[Animal] = []
@@ -123,20 +133,32 @@ func _process(delta: float) -> void:
 	for i in groups.size():
 		var group := groups[i]
 		var distance := at.distance_to(group.centre) - group.radius
-		var reach := float(group.spec["reach"]) + (HYSTERESIS if group.awake else 0.0)
-		var awake := distance < reach and is_out(group.spec, hour, wet)
+		var wanted := 1.0 if is_out(group.spec, hour, wet) else 0.0
+		group.out = (
+			move_toward(group.out, wanted, delta / COMING_OUT) if group.out >= 0.0 else wanted
+		)
+		group.shown = (
+			shown_at(distance - float(group.spec["reach"])) * smoothstep(0.0, 1.0, group.out)
+		)
+		var awake := group.shown > 0.0
 		if awake != group.awake:
 			group.awake = awake
-			if awake and not group.built:
-				_build(group)
 			_show(group, awake)
 		if not group.awake:
+			continue
+		if not group.built:
+			_build_step(group)
 			continue
 		if distance > FINE_RANGE:
 			if (_frame + i) % 2 == 0:
 				_move(group, delta * 2.0, wren)
 		else:
 			_move(group, delta, wren)
+
+
+## Share of its size an animal shows this far beyond the reach of its kind (m).
+static func shown_at(beyond: float) -> float:
+	return 1.0 - smoothstep(0.0, FADING, beyond)
 
 
 func _follow_pace(wren: Vector3, delta: float) -> void:
@@ -177,30 +199,43 @@ func _show(group: Group, shown: bool) -> void:
 			node.visible = shown
 
 
-func _build(group: Group) -> void:
+## Looks for the place of one animal, or makes the group's meshes once all have theirs. The
+## group is still at the far end of its reach, where the animals have no size yet.
+func _build_step(group: Group) -> void:
+	if group.to_place < 0:
+		group.to_place = group.count
+		group.rng = RandomNumberGenerator.new()
+		group.rng.seed = group.seed_value
+	if group.to_place > 0:
+		group.to_place -= 1
+		_place_one(group)
+		return
 	group.built = true
-	var rng := RandomNumberGenerator.new()
-	rng.seed = group.seed_value
-	var scales: Array = group.spec["scale"]
-	for i in group.count:
-		var spot: Variant = _find_spot(group, rng)
-		if spot == null:
-			continue
-		var animal := Animal.new()
-		animal.home = spot
-		animal.at = spot
-		animal.goal = spot
-		animal.yaw = rng.randf() * TAU
-		animal.face_to = animal.yaw
-		animal.size = rng.randf_range(float(scales[0]), float(scales[1]))
-		animal.phase = rng.randf() * TAU
-		animal.timer = rng.randf_range(0.2, 3.0)
-		group.animals.append(animal)
 	if group.animals.is_empty():
 		return
-	group.rest = _make_instances(group, String(group.spec["model"]), rng)
+	group.rest = _make_instances(group, String(group.spec["model"]), group.rng)
 	if group.spec.has("fly_model"):
-		group.fly = _make_instances(group, String(group.spec["fly_model"]), rng)
+		group.fly = _make_instances(group, String(group.spec["fly_model"]), group.rng)
+
+
+func _place_one(group: Group) -> void:
+	var spot: Variant = _find_spot(group, group.rng)
+	if spot == null:
+		return
+	var rng := group.rng
+	var scales: Array = group.spec["scale"]
+	var animal := Animal.new()
+	animal.home = spot
+	animal.at = spot
+	animal.goal = spot
+	animal.yaw = rng.randf() * TAU
+	animal.face_to = animal.yaw
+	animal.size = rng.randf_range(float(scales[0]), float(scales[1]))
+	animal.phase = rng.randf() * TAU
+	animal.timer = rng.randf_range(0.2, 3.0)
+	# In sight already (a door opened, a journey ended): they come out growing.
+	animal.grow = 0.0
+	group.animals.append(animal)
 
 
 func _make_instances(
@@ -263,6 +298,8 @@ func _material(spec: Dictionary) -> ShaderMaterial:
 ## Height of the water over a spot of the ground, NAN where it is dry: the lake of the land,
 ## or the shallow run of its river.
 func water_at(x: float, z: float) -> float:
+	if _world.has_method("water_surface_at"):
+		return _world.call("water_surface_at", x, z)
 	var layout: StillmereLayout = _world.get("layout")
 	var bed: float = _world.call("height_at", x, z)
 	if layout.has_water():
@@ -342,6 +379,8 @@ func _move(group: Group, delta: float, wren: Vector3) -> void:
 	for i in group.animals.size():
 		var animal := group.animals[i]
 		animal.timer -= delta
+		if animal.state == &"idle":
+			animal.grow = minf(1.0, animal.grow + delta * 1.5)
 		match behaviour:
 			"perch":
 				_perch(group, animal, i, delta, wren)
@@ -377,6 +416,7 @@ static func _face(animal: Animal, direction: Vector3, delta: float, rate := 9.0)
 
 
 static func _write(
+	group: Group,
 	node: MultiMeshInstance3D,
 	index: int,
 	animal: Animal,
@@ -386,7 +426,7 @@ static func _write(
 	roll := 0.0
 ) -> void:
 	var basis := Basis.from_euler(Vector3(pitch, animal.yaw, roll)).scaled(
-		Vector3.ONE * animal.size * smoothstep(0.0, 1.0, animal.grow)
+		Vector3.ONE * animal.size * group.shown * smoothstep(0.0, 1.0, animal.grow)
 	)
 	var at := animal.at + Vector3(0.0, lift, 0.0)
 	node.multimesh.set_instance_transform(index, Transform3D(basis, at))
@@ -432,7 +472,7 @@ func _perch(group: Group, animal: Animal, index: int, delta: float, wren: Vector
 			_sit(group, animal, index, delta, wren, reach)
 		&"rise":
 			if animal.timer > 0.0:
-				_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, animal.head))
+				_write(group, group.rest, index, animal, Color(0.0, animal.phase, 0.0, animal.head))
 			else:
 				_take_off(group, animal, index)
 		&"air":
@@ -478,7 +518,7 @@ func _sit(
 		hop = 0.0
 	animal.yaw = lerp_angle(animal.yaw, animal.face_to, minf(1.0, 14.0 * delta))
 	animal.head = move_toward(animal.head, head, delta * 9.0)
-	_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, animal.head), 0.0, hop)
+	_write(group, group.rest, index, animal, Color(0.0, animal.phase, 0.0, animal.head), 0.0, hop)
 
 
 func _flee_on_wing(group: Group, animal: Animal, index: int, delta: float) -> void:
@@ -493,7 +533,8 @@ func _flee_on_wing(group: Group, animal: Animal, index: int, delta: float) -> vo
 	var bob := sin(cycle * TAU / 1.6) * 0.08
 	var pitch := atan2(animal.velocity.y, Vector2(animal.velocity.x, animal.velocity.z).length())
 	animal.grow = clampf(animal.timer, 0.0, 1.0)
-	_write(group.fly, index, animal, Color(animal.flap, animal.phase, 0.0, 0.0), pitch * 0.6, bob)
+	var beat := Color(animal.flap, animal.phase, 0.0, 0.0)
+	_write(group, group.fly, index, animal, beat, pitch * 0.6, bob)
 	if animal.timer <= 0.0:
 		group.fly.multimesh.set_instance_transform(index, GONE)
 		animal.state = &"away"
@@ -524,7 +565,7 @@ func _land(group: Group, animal: Animal, index: int, delta: float) -> void:
 	var gliding := done > 0.35 and not braking
 	animal.flap = move_toward(animal.flap, 0.12 if gliding else 1.0, delta * 6.0)
 	var pitch := 0.55 * smoothstep(0.65, 0.9, done) * (1.0 - smoothstep(0.9, 1.0, done))
-	_write(group.fly, index, animal, Color(animal.flap, animal.phase, 0.0, 0.0), pitch)
+	_write(group, group.fly, index, animal, Color(animal.flap, animal.phase, 0.0, 0.0), pitch)
 	if animal.timer <= 0.0:
 		group.fly.multimesh.set_instance_transform(index, GONE)
 		animal.at = animal.home
@@ -532,7 +573,7 @@ func _land(group: Group, animal: Animal, index: int, delta: float) -> void:
 		animal.head = 0.0
 		animal.state = &"idle"
 		animal.timer = 1.0
-		_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, 0.0))
+		_write(group, group.rest, index, animal, Color(0.0, animal.phase, 0.0, 0.0))
 
 
 func _walk(
@@ -625,7 +666,8 @@ func _walk(
 		animal.grow = clampf(animal.timer / 0.35, 0.0, 1.0)
 	else:
 		animal.grow = minf(1.0, animal.grow + delta * 2.0)
-	_write(group.rest, index, animal, Color(0.0, animal.phase, moving, animal.head), pitch, lift)
+	var pose := Color(0.0, animal.phase, moving, animal.head)
+	_write(group, group.rest, index, animal, pose, pitch, lift)
 
 
 func _swim(group: Group, animal: Animal, index: int, delta: float, wren: Vector3) -> void:
@@ -660,7 +702,7 @@ func _swim(group: Group, animal: Animal, index: int, delta: float, wren: Vector3
 		_face(animal, heading, delta, 5.0)
 	# The tail works up and dies down, never from one frame to the next.
 	animal.flap = move_toward(animal.flap, urge, delta * 3.0)
-	_write(group.rest, index, animal, Color(0.0, animal.phase, animal.flap, 0.0))
+	_write(group, group.rest, index, animal, Color(0.0, animal.phase, animal.flap, 0.0))
 
 
 func _leap(group: Group, animal: Animal, index: int, delta: float, wren: Vector3) -> void:
@@ -673,7 +715,7 @@ func _leap(group: Group, animal: Animal, index: int, delta: float, wren: Vector3
 		# The throat beats while it sits.
 		animal.grow = minf(1.0, animal.grow + delta * 2.0)
 		var throat := maxf(0.0, sin(_time * 7.0 + animal.phase))
-		_write(group.rest, index, animal, Color(0.0, animal.phase, 0.0, -throat))
+		_write(group, group.rest, index, animal, Color(0.0, animal.phase, 0.0, -throat))
 	elif animal.state == &"leap":
 		var done := 1.0 - clampf(animal.timer / LEAP, 0.0, 1.0)
 		# It gathers itself and swings round before it springs.
@@ -682,7 +724,7 @@ func _leap(group: Group, animal: Animal, index: int, delta: float, wren: Vector3
 		animal.at = animal.home.lerp(animal.goal, done)
 		var pitch := lerpf(0.6, -0.7, done) * gather
 		var lift := sin(done * PI) * 0.45
-		_write(group.rest, index, animal, Color(0.0, animal.phase, gather, 0.0), pitch, lift)
+		_write(group, group.rest, index, animal, Color(0.0, animal.phase, gather, 0.0), pitch, lift)
 		if animal.timer <= 0.0:
 			animal.state = &"away"
 			animal.timer = float(group.spec["back_after"])
@@ -743,4 +785,4 @@ func _fly_about(
 	if not darting:
 		lift = sin(time * 9.0 + animal.phase) * 0.07
 		roll = sin(time * 4.3 + animal.phase) * 0.3
-	_write(group.rest, index, animal, Color(1.0, animal.phase, 0.0, 0.0), 0.0, lift, roll)
+	_write(group, group.rest, index, animal, Color(1.0, animal.phase, 0.0, 0.0), 0.0, lift, roll)

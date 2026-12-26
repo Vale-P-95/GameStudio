@@ -1,8 +1,8 @@
 {
  "source": "design/levels/floe/floe-level-design.md. Misure in metri; i moduli sono in assets/art/3d/environments/floe/. `steps`: distanze dei livelli di dettaglio",
  "kinds": {
-  "floe_bone_hall": {"kit": "floe_bone_hall", "lean": true, "shape": "", "size": [8.6, 3.9, 10.5], "collide": "kit", "visible_to": 420, "shadow": true, "steps": [26, 70]},
-  "floe_sod_house": {"kit": "floe_sod_house", "lean": true, "shape": "", "size": [8, 2.5, 6.2], "collide": "kit", "visible_to": 420, "shadow": true, "steps": [26, 70]},
+  "floe_bone_hall": {"kit": "floe_bone_hall", "lean": true, "shape": "", "size": [8.6, 3.9, 10.5], "collide": "kit", "visible_to": 420, "shadow": true, "building": true, "lod": [26, 70], "ways": [{"room": "floe_bone_hall", "at": [-0.525, 0.0, 4.6], "yaw": 0.0, "width": 1.05}]},
+  "floe_sod_house": {"kit": "floe_sod_house", "lean": true, "shape": "", "size": [8, 2.5, 6.2], "collide": "kit", "visible_to": 420, "shadow": true, "building": true, "lod": [26, 70], "ways": [{"room": "floe_sled_shop", "at": [-0.55, 0.0, 2.36], "yaw": 0.0, "width": 1.1, "step": 1.3}]},
   "floe_tent_a": {"kit": "floe_tent_a", "lean": true, "shape": "", "size": [6.1, 3.5, 5.7], "collide": "kit", "visible_to": 420, "shadow": true, "steps": [26, 70]},
   "floe_tent_b": {"kit": "floe_tent_b", "lean": true, "shape": "", "size": [6.1, 3.3, 5.6], "collide": "kit", "visible_to": 420, "shadow": true, "steps": [26, 70]},
   "floe_ice_cave": {"kit": "floe_ice_cave", "lean": true, "shape": "", "size": [15.4, 9.4, 14.6], "collide": "kit", "visible_to": 420, "shadow": true, "steps": [45, 120]},
@@ -218,6 +218,7 @@
   "floe_faro_crag": {"kit": "floe_faro_crag", "shape": "", "size": [26.8, 12.6, 25.9], "collide": "kit", "visible_to": 900, "shadow": true, "steps": [55, 150]},
   "floe_faro_tower": {"kit": "floe_faro_tower", "shape": "", "size": [10.7, 11.4, 5.6], "collide": "kit", "visible_to": 900, "shadow": true, "steps": [55, 150]},
   "floe_faro_waymark": {"kit": "floe_faro_waymark", "shape": "", "size": [3.5, 3.9, 2.8], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [16, 45]},
-  "floe_faro_sled_den": {"kit": "floe_faro_sled_den", "shape": "", "size": [9.9, 2.2, 7.0], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [16, 45]}
+  "floe_faro_sled_den": {"kit": "floe_faro_sled_den", "shape": "", "size": [9.9, 2.2, 7.0], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [16, 45]},
+  "floe_rupe_spur": {"kit": "floe_rupe_spur", "shape": "", "size": [45.2, 19.8, 33.3], "collide": "kit", "visible_to": 900, "shadow": true, "steps": [62, 170], "lean": true}
  }
 }

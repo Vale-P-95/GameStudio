@@ -19,6 +19,16 @@ static func share(root: Node3D, parts: Array, margin := 0.0) -> void:
 		part.custom_aabb = _to_root(root, part).affine_inverse() * all.grow(margin)
 
 
+## How far the pieces of a group stand from its middle, at most (m). The engine measures the group
+## as one thing from there: the nearest piece is this much closer than the distance says.
+static func spread(spots: Array[Transform3D]) -> float:
+	var box := AABB()
+	for i in spots.size():
+		var at := spots[i].origin
+		box = box.expand(at) if i > 0 else AABB(at, Vector3.ZERO)
+	return box.size.length() * 0.5
+
+
 static func _to_root(root: Node3D, part: Node3D) -> Transform3D:
 	var to_root := Transform3D.IDENTITY
 	var node: Node = part

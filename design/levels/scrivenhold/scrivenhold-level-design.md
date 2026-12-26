@@ -16,7 +16,7 @@ Una città costruita come una pagina: righe di finestre tutte uguali, simmetrie,
 
 - **Si sale sempre.** Cinque terrazze da 0 a 12,8 m. La torretta della Cancelleria si vede dalla strada fuori le mura e resta in cima a ogni rampa.
 - **La pietra riflette la luce.** È notte e pioviggina sotto un cielo coperto: cubetti, lastre e gradini del viale sono bagnati e ogni lampione ci lascia una lunga striscia calda, spezzata dalle file di cubetti.
-- **Il mercato è il rovescio del viale.** Caldo, storto, pieno di merce, su due piani a 2,4 m di dislivello; la piazza bassa è stretta (14,5 × 15,5 m) e i banchi stanno addosso alla fontana; il giardino dell'orologio lo ricongiunge al quartiere alto.
+- **Il mercato è il rovescio del viale.** Caldo, storto, pieno di merce, su due piani a 1,6 m di dislivello; la piazza bassa è stretta (14,5 × 15,5 m) e i banchi stanno addosso alla fontana; il giardino dell'orologio lo ricongiunge al quartiere alto.
 
 ## 2. Percorso
 
@@ -55,7 +55,7 @@ Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cort
 
 **Arena.** Il centro resta libero tra le due file di lampioni (circa 36 × 28 m; prima si contavano 46 × 28 m da muro a muro). La sessione dei combattimenti lo tenga presente.
 
-**Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,45). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
+**Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,7 e porta il quadrante `hold_chancellery_clock`). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
 
 ## Il canale (tavola 204)
 
@@ -72,11 +72,11 @@ Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto
 ## 6. Da fare
 
 - Misura sul PC di Valerio contro i 16,7 ms.
-- Lamassu, nue e arena; interni delle case; abitanti.
+- Lamassu, nue e arena; interni delle altre case; abitanti.
 
 ## La strada sotto l'acquedotto (tavola 207)
 
-- `hold_aqueduct`: 30 m in calcare a tre archi, cornice, parapetto di ferro, stendardi, lanterne e pinnacoli, sul viale a z 36,2. Modello in `tools/blender/village_kit/aqueduct207.py`.
+- `hold_aqueduct`: 30 m in calcare a tre archi, cornice, parapetto di ferro, stendardi, lanterne e pinnacoli. Dal 26/12/2026 sta a est del viale, sopra il vicolo delle botteghe (x 35,1, z 40): porta l'acqua dalle case del viale al giardino e al mercato. Sul viale stava in asse e copriva la Cancelleria. Modello in `tools/blender/village_kit/aqueduct207.py`.
 - `hold_tavern_a/b`: mescite con tenda rossa, tavolino, sgabelli, botti e lanterna, lungo il lato est a z 68, 60, 45, 37 e 13. Non vanno davanti agli androni (z 76 e 28), dove fermano le camminate.
 - Portale della torre dell'Archivio: androne profondo, due ante di quercia semiaperte e scaffali di faldoni in controluce.
 - Prova: `production/qa/evidence/scrivenhold_acquedotto/`. `verify_scrivenhold` passa.
@@ -116,3 +116,27 @@ Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto
 - Terrazze (25/12/2026): quote 0, 1,6, 4,8, 8,0 e 12,8 m da sud a nord. Ogni edificio sta su una sola terrazza; si sale con tre gradinate e con il montacarichi. Ingressi: arco sul viale (z 28), arco sulla piazza (z -28), estremo sud, postierla di fronte alla posta (z 72).
 - Funzioni: mappa dalla torre, sosta nel chiostro, scambi, fonderia, montacarichi. Regole in `design/mechanics/luoghi-con-funzione.md`. I tetti degli studiosi restano scenografia.
 - Costruzione: `west_district()` in `gen_city.py`; moduli `west_*.py` nel kit. Catture in `production/qa/evidence/scrivenhold_ovest/`.
+
+## Interni
+
+| Edificio | Stanza | Cosa la rende riconoscibile |
+|---|---|---|
+| Casa della chiusa (`hold_mill_house`) | `sh_lock_keeper` | Metà casa e metà officina: l'argano alza la paratoia e la porta in fondo dà sul canale |
+| Ali lunghe del palazzo (`hold_wing_400_dormer`, quattro porte) | `sh_wing_study` | Tre copisti, tre letti con scrittoio, un grande uccello di carta fatto insieme |
+
+Le porte delle ali stanno in `scrivenhold_rooms.json`, una per posto. Immagini: `production/qa/evidence/environments/scrivenhold-interni-2026-12-26.jpg`.
+
+## Composizione come le tavole 07 e 08 (26 dicembre 2026)
+
+La camera di ogni tavola è stata ricavata dai conti di prospettiva e non si cambia: serve a confrontare gioco e tavola.
+
+| Tavola | Occhio (x, altezza, z) | Guarda | Campo | Ora |
+| --- | --- | --- | --- | --- |
+| 07, viale | 1,5 · 3 · 81 | -4,9 · 11,5 · 41 | 58° | 22 |
+| 08, mercato | 37,2 · 5,3 · 85,2 | 65 · 3 · 56,4 | 50° | 9,5 |
+
+**Viale.** Il canale è accosto alla scalea (asse x -7,4) e nel primo tratto ha una ringhiera bassa di ferro (`hold_canal_400_rail`) e l'acqua a 75 cm dalla strada, così si vede. Due gallerie coperte lunghe (`hold_sky_gallery_long`, z 56 e 24) al posto di tre corte. Lungo il primo tratto i palazzi hanno un piano in più (`hold_palazzo_800_a5/c5/f5`). La riva ovest sale la prima terrazza con la sua gradinata.
+
+**Mercato.** Piazza bassa a 0 m, corte a 1,6 m, giardino a 5,2 m. Dalla corte si scende per due scale, a nord (x 47,2) e a est (z 76,4); la fontana sta in mezzo ai banchi. La torre dell'orologio è a levante del giardino (69,4 · 49). A sud-ovest il loggiato del riposo (x 33..43, z 89, alto 3,6 m, scala a x 33) è il punto da cui si guarda la tavola.
+
+Modelli nuovi in `tools/blender/village_kit/late_scriven.py`.

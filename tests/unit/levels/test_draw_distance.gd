@@ -17,18 +17,41 @@ func before_test() -> void:
 	_land.add_child(_softener)
 
 
-func test_single_thing_is_pushed_further_and_dithers() -> void:
+## E-170: a paint that dithers with distance casts no shadow. LevelBlend takes these things away.
+func test_single_thing_is_pushed_further_and_keeps_its_paint() -> void:
 	var rock := _box(100.0)
 	var paint := StandardMaterial3D.new()
 	rock.material_override = paint
 	_land.add_child(rock)
 	_softener.soften(rock)
-	var vanish := 100.0 * DrawDistance.FARTHER
-	assert_float(rock.visibility_range_end).is_equal_approx(vanish, 0.01)
-	var faded := rock.material_override as BaseMaterial3D
+	assert_float(rock.visibility_range_end).is_equal_approx(100.0 * DrawDistance.FARTHER, 0.01)
+	assert_object(rock.material_override).is_same(paint)
+	assert_bool(rock.has_meta(LevelBlend.ENDS_HERE)).is_true()
+
+
+func test_a_paint_without_a_twin_dithers() -> void:
+	var sign_board := _box(100.0)
+	var paint := StandardMaterial3D.new()
+	paint.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	sign_board.material_override = paint
+	_land.add_child(sign_board)
+	_softener.soften(sign_board)
+	var faded := sign_board.material_override as BaseMaterial3D
 	assert_int(faded.distance_fade_mode).is_equal(BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER)
 	assert_float(faded.distance_fade_min_distance).is_greater(faded.distance_fade_max_distance)
 	assert_int(paint.distance_fade_mode).is_equal(BaseMaterial3D.DISTANCE_FADE_DISABLED)
+	assert_bool(sign_board.has_meta(LevelBlend.ENDS_HERE)).is_false()
+
+
+## Plants and rocks draw back in their own shader: LevelBlend must not follow thousands of them.
+func test_a_paint_that_draws_back_by_itself_is_left_alone() -> void:
+	var fern := _box(100.0)
+	fern.material_override = ShaderMaterial.new()
+	(fern.material_override as ShaderMaterial).shader = Shader.new()
+	_land.add_child(fern)
+	_softener.soften(fern)
+	assert_float(fern.visibility_range_end).is_greater(100.0)
+	assert_bool(fern.has_meta(LevelBlend.ENDS_HERE)).is_false()
 
 
 func test_a_thing_taken_out_of_the_land_before_its_turn_is_still_softened() -> void:
@@ -82,6 +105,19 @@ func test_level_switches_keep_their_distance() -> void:
 	_softener.soften(far)
 	assert_float(near.visibility_range_end).is_equal(45.0)
 	assert_float(far.visibility_range_end).is_greater(900.0)
+
+
+## A chair of the Plains ended where a wall of the same container changed level: it was taken for
+## a switch, never softened, and jumped into view a few steps from Wren.
+func test_a_thing_elsewhere_that_starts_there_is_not_the_next_level() -> void:
+	var chair := _box(70.0)
+	var wall := _box(900.0)
+	wall.visibility_range_begin = 70.0
+	wall.position.x = 12.0
+	_land.add_child(chair)
+	_land.add_child(wall)
+	_softener.soften(chair)
+	assert_float(chair.visibility_range_end).is_greater(70.0)
 
 
 func test_level_in_a_scene_of_its_own_keeps_its_distance() -> void:
@@ -155,7 +191,6 @@ func test_a_large_piece_lives_until_its_edge_is_far() -> void:
 
 func test_every_scatter_shader_dissolves_far_away() -> void:
 	for shader in [
-		"interior_kit",
 		"kit_leaves",
 		"kit_surface",
 		"land_line",
@@ -166,3 +201,12 @@ func test_every_scatter_shader_dissolves_far_away() -> void:
 	]:
 		var path := "res://assets/art/shaders/%s.gdshader" % shader
 		assert_str((load(path) as Shader).code).contains("far_shown(")
+	var rooms := load("res://assets/art/shaders/interior_kit_body.gdshaderinc") as ShaderInclude
+	assert_str(rooms.code).contains("far_shown(")
+
+
+## A line that skips the shadows stays in full sun inside a vault: orange wedges and specks.
+func test_the_line_of_the_stones_takes_the_shadows() -> void:
+	var line := load(LandDressing.OUTLINE_SHADER) as Shader
+	assert_str(line.code).not_contains("shadows_disabled;")
+	assert_str(line.code).contains("LIGHT_VERTEX")

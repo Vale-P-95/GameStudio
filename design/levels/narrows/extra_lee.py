@@ -131,6 +131,7 @@ def objects(ground):
     put("coast_yard_crates", 46.6, 55.2, 60)                 # cio' che l'argano ha appena tirato su
     for kind, x, z in (("coast_terrace_lemon", 107.9, -11.0), ("coast_terrace_thrift", 104.9, -11.2)):  # vasi attorno alla panca della vedetta
         put(kind, x, z, -90, 38.6)
+    put("coast_fish_stall", 84.0, -25.0, 90, 32.1)           # in piazza: sui vicoli, larghi 3,3 m, chiudeva la scala di una casa
     for x in np.arange(33.6, 41.0, 2.9):                     # lastre dalla strada della costa al piede della scala grande
         put("coast_paving", float(x), CLIMB_Z + 0.3 * math.sin(x), 0.0, ground(float(x), CLIMB_Z))
     CLEAR.extend([(46.0, CLIMB_Z, 5.0), (56.0, 24.0, 4.0), (72.0, 72.0, 5.0)])
@@ -142,18 +143,18 @@ LIFE = [
     (0, 38.9, 0.30, "marsh_lamp_post", 0), (0, 56.2, 0.35, "marsh_lamp_post", 0), (0, 31.4, 2.7, "bench", 180), (0, 44.6, 0.55, "barrel", 0), (0, 47.7, 0.6, "coast_catch", 90),
     (0, 56.4, 2.6, "crate_empty", 20), (0, 38.9, 0.9, "coast_jar_cluster", 0), (0, 35.0, 0.45, "coast_plant_lemon", 0),
     # seconda strada
-    (1, 32.4, 0.35, "marsh_lamp_post", 0), (1, 56.9, 0.30, "marsh_lamp_post", 0), (1, 53.8, 0.35, "coast_plant_lemon", 0), (1, 47.5, 0.5, "sack_pile", 30), (2, 67.6, 1.7, "coast_alley_laundry", 90),
-    (1, 62.0, 0.5, "coast_jar_cluster", 0), (1, 28.0, 1.8, "coast_fish_stall", 60), (1, 40.6, 0.45, "basket", 0), (1, 57.0, 2.7, "bench", 180),
+    (1, 32.4, 0.35, "marsh_lamp_post", 0), (1, 56.9, 0.30, "marsh_lamp_post", 0), (1, 53.8, 0.35, "coast_plant_lemon", 0), (1, 47.5, 0.5, "sack_pile", 30), (2, 62.0, 1.7, "coast_alley_laundry", 90),
+    (1, 62.0, 0.5, "coast_jar_cluster", 0), (1, 40.6, 0.45, "basket", 0), (1, 57.0, 2.7, "bench", 180),
     # terza strada
     (2, 29.3, 0.35, "marsh_lamp_post", 0), (2, 58.9, 0.35, "marsh_lamp_post", 0), (2, 32.7, 0.45, "coast_plant_lemon", 0), (2, 25.4, 2.2, "marsh_net_rack", 90), (3, 57.2, 2.6, "basket", 0),
-    (2, 38.8, 0.6, "coast_catch", 90), (2, 44.9, 0.45, "bench", 0), (2, 65.4, 0.5, "barrel", 0), (2, 50.1, 0.4, "crate_empty", 15),
+    (2, 38.8, 0.6, "coast_catch", 90), (2, 44.9, 2.7, "bench", 180), (2, 60.9, 0.5, "barrel", 0), (2, 50.1, 0.4, "crate_empty", 15),
     # quarta strada, dalla terrazza delle vele
     (3, 22.6, 0.30, "marsh_lamp_post", 0), (3, 39.5, 0.35, "marsh_lamp_post", 0), (3, 53.8, 0.35, "marsh_lamp_post", 0), (3, 27.4, 0.6, "coast_sea_chest", 0), (3, 28.0, 0.5, "barrel", 0),
     # vicoli vissuti come nella tavola dettagli-3: reti e casse contro i muri, vasi alle porte, bucato teso dal muro al parapetto
-    (0, 50.4, 0.6, "coast_yard_nets", 0), (0, 42.4, 0.5, "coast_alley_laundry", 90), (0, 34.0, 0.45, "coast_plant_rosemary", 0), (0, 53.4, 0.45, "coast_jar_cluster", 40),
+    (0, 49.3, 0.6, "coast_yard_nets", 0), (0, 42.4, 0.5, "coast_alley_laundry", 90), (0, 34.0, 0.45, "coast_plant_rosemary", 0), (0, 53.4, 0.45, "coast_jar_cluster", 40),
     (1, 41.6, 0.6, "coast_yard_nets", 0), (1, 34.4, 0.65, "coast_yard_crates", 0), (1, 44.4, 0.5, "coast_alley_laundry", 90), (1, 38.4, 0.45, "coast_jar_cluster", 0), (1, 46.0, 0.45, "coast_plant_rosemary", 0),
     (1, 35.2, 3.05, "coast_plant_thrift", 0), (1, 43.0, 3.05, "coast_plant_thrift", 0), (1, 59.4, 0.6, "coast_yard_nets", 0), (1, 64.4, 0.5, "coast_alley_laundry", 90),
-    (2, 47.4, 0.6, "coast_yard_nets", 0), (2, 53.6, 0.65, "coast_yard_crates", 0), (2, 42.6, 0.5, "coast_alley_laundry", 90), (2, 36.4, 0.45, "coast_jar_cluster", 0), (2, 41.4, 0.45, "coast_plant_rosemary", 0),
+    (2, 67.4, 0.6, "coast_yard_nets", 0), (2, 53.6, 0.65, "coast_yard_crates", 0), (2, 42.6, 0.5, "coast_alley_laundry", 90), (2, 36.4, 0.45, "coast_jar_cluster", 0), (2, 41.4, 0.45, "coast_plant_rosemary", 0),
     (2, 56.4, 0.45, "coast_plant_lemon", 0), (2, 52.0, 3.05, "coast_plant_thrift", 0), (2, 40.0, 3.05, "coast_plant_thrift", 0),
     (3, 47.6, 0.6, "coast_yard_nets", 0), (3, 42.0, 0.5, "coast_alley_laundry", 90), (3, 35.6, 0.65, "coast_yard_crates", 0), (3, 51.2, 0.45, "coast_plant_rosemary", 0),
     (3, 60.0, 1.8, "coast_drying_rack", 0), (3, 45.0, 0.45, "coast_plant_lemon", 0), (3, 24.8, 2.75, "bench", 180),

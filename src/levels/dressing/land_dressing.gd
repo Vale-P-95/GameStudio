@@ -113,7 +113,7 @@ func build(
 	_layout = ScatterHistory.before(layout, base)
 	_blocked = {}
 	_mark_blocked(_layout)
-	_history = ScatterHistory.new(cleared, _blocked, base.get("objects_later", []), CLEAR_CELL)
+	_history = ScatterHistory.new(cleared, _blocked, base, CLEAR_CELL)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
 	_layout = layout
@@ -153,13 +153,14 @@ func _mark_blocked(layout: StillmereLayout) -> void:
 			for s in steps + 1:
 				_block_disc(a.lerp(b, float(s) / steps), PATH_CLEARANCE)
 	for spot: Array in layout.data.get("trodden", []):
-		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]))
+		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]), spot.size() < 4)
 	for entry: Dictionary in layout.pois():
 		var reach := float(_clearings.get(entry["id"], float(entry["r"]) * 0.6))
 		_block_disc(Vector2(float(entry["x"]), float(entry["z"])), reach)
 
 
-func _block_disc(center: Vector2, radius: float) -> void:
+## `hard` = false keeps the plants out but lets a tree stand at the edge: see ScatterHistory.
+func _block_disc(center: Vector2, radius: float, hard := true) -> void:
 	var reach := int(ceil(radius / CLEAR_CELL))
 	var base := Vector2i(floori(center.x / CLEAR_CELL), floori(center.y / CLEAR_CELL))
 	for dx in range(-reach, reach + 1):
@@ -167,7 +168,7 @@ func _block_disc(center: Vector2, radius: float) -> void:
 			var cell := base + Vector2i(dx, dz)
 			var middle := (Vector2(cell) + Vector2(0.5, 0.5)) * CLEAR_CELL
 			if middle.distance_to(center) <= radius + CLEAR_CELL * 0.5:
-				_blocked[cell] = true
+				_blocked[cell] = hard or _blocked.get(cell, false)
 
 
 func _is_blocked(x: float, z: float) -> bool:
@@ -509,7 +510,11 @@ func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh, reach: float) -> v
 	caster.multimesh = light
 	caster.material_override = part.material_override
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	caster.visibility_range_end = minf(part.visibility_range_end, reach)
+	# The reach is for one stone: the group is measured from its middle.
+	var spots: Array[Transform3D] = []
+	for i in light.instance_count:
+		spots.append(light.get_instance_transform(i))
+	caster.visibility_range_end = minf(part.visibility_range_end, reach + LodBounds.spread(spots))
 	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	part.add_child(caster)
 

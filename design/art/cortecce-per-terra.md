@@ -33,33 +33,36 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 |---|---|---|---|---|---|---|
 | `oak_plains` | quercia, adulta | piede, poco | bassa | spacchi profondi | `bush_a`, `bush_b`, `oak_a`, `oak_b`, `oak_small_a`, `oak_tall_a` | nel gioco |
 | `oak_dry` | quercia monumentale | quasi niente | secca | sbiancata dal sole | `oak_great_a`, `oak_tall_b` | nel gioco |
-| `poplar_banner` | pioppo, giovane | niente | bassa | rombi scuri | `poplar_banner_a` | nel gioco |
+| `poplar_banner` | pioppo, giovane | niente | bassa | lenticelle rialzate, base scura e fessurata | `poplar_banner_a` | nel gioco |
 | `thorn_plains` | biancospino, vecchio | niente | secca | ritorta dal vento | `dry_a`, `oak_bent_a`, `wisteria_a` | nel gioco |
 
 ## Eight Vales: contrasti forti, rossi e viola
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `pine_vales` | pino di rupe, vecchio | niente | media | placche a gradini | pini di rupe | ricetta |
+| `pine_vales` | pino di rupe, vecchio | a chiazze | media | placche a gradini | `mountain_cliff_pine` (villaggi e gole) | nel gioco |
 | `maple_vales` | acero, adulto | niente | media | si sfoglia, arancio sotto | `maple_shadow_a` | nel gioco |
+| `maple_gorge`, `maple_bent` | acero delle gole, dritto e ritorto | a chiazze | media | strisce grigio viola | gli aceri rossi (`oak_a`, `oak_b`, `oak_small_a`, `oak_bent_a` in questa terra) | nel gioco |
 | `ginkgo_vales` | ginkgo, vecchio | poco | media | creste lunghe | `fana` | nel gioco |
 | `cherry_vales` | ciliegio e mandorlo | poco | media | anelli orizzontali | `almond_blossom_a` | nel gioco |
+| `cedar_vales`, `cedar_vales_young` | cedro delle valli | a chiazze | media | nessuno | `cedar_a/b`, `cedar_wide_a/b`, `cedar_young_a` in questa terra | nel gioco |
 
 ## Narrows: sale, vento e sole
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `pine_coast` | pino di costa, adulto | niente | secca | sbiancata dal sale | pini di costa | ricetta |
+| `pine_coast` | pino di costa, adulto | niente | secca | sbiancata dal sale | `coast_brim_pine` | nel gioco |
 | `juniper_cliff` | ginepro, vecchio | niente | secca | nastri a spirale | `juniper_cliff_a` | nel gioco |
 | `fig_wall` | fico, adulto | niente | bassa | nodi e pieghe | fico dei muri, `fantree_a` | ricetta |
+| `cedar_salt`, `cedar_salt_young` | cedro di costa | niente | secca | consumata da vento e sale, grigio argento | `cedar_a/b`, `cedar_wide_a/b`, `cedar_young_a` in questa terra | nel gioco |
 
 ## Floe: gelo, chiari freddi e legno morto
 
 | Corteccia | Specie ed età | Muschio | Umidità | Danni | Alberi | Stato |
 |---|---|---|---|---|---|---|
-| `birch_ice` | betulla dei ghiacci | niente | gelata | fogli arricciati | betulle del Floe | ricetta |
-| `pine_frost` | pino, adulto | niente | gelata | brina sulle placche | `pine_frost_a` | nel gioco |
-| `driftwood` | legno portato dal mare | niente | secca | senza corteccia, spaccato | legni di riva | ricetta |
+| `birch_ice` | betulla dei ghiacci | niente | gelata | fogli arricciati | `floe_birch_gold` | nel gioco |
+| `pine_frost` | pino, adulto | niente | gelata | brina sulle placche e sul lato del vento | `pine_frost_a` | nel gioco |
+| `driftwood` | legno morto, senza corteccia | niente | secca | nudo, spaccato, fibra che gira con il fusto | `floe_dead_tree` | nel gioco |
 
 ## Scrivenhold: alberi di città, grigio viola
 
@@ -71,4 +74,31 @@ Come si fanno: [tools/art/bark/README.md](../../tools/art/bark/README.md). Vista
 
 Bambù e palme non hanno una corteccia di questo tipo: restano fuori da questa lista. Il glicine usa la corteccia ritorta `thorn_plains`.
 
-**Ancora da fare.** Gli alberi unici del kit dei villaggi (`mountain_cliff_pine`, `mountain_maple_*`, `coast_brim_pine`, `coast_windpine`, `floe_birch_gold`, `floe_dead_tree`, `floe_bell_tree`, `hold_arch_garden_tree`) dipingono il tronco con il materiale comune del kit: per loro sono pronte le ricette `pine_vales`, `pine_coast`, `birch_ice`, `driftwood`, `fig_wall`, `plane_city`, `knotted_city`.
+**Alberi unici dei villaggi.** Pino di rupe, pino del ciglio e albero morto della Floe sono costruiti dal kit (`tools/blender/village_kit/bark_limbs.py`): fusto, rami e radici prendono la corteccia della loro terra, chiome e collisioni restano quelle di prima. Allo stesso modo sono rifatti gli altri alberi, riusando cortecce già caricate nella loro terra:
+
+| Albero | Corteccia |
+|---|---|
+| `mountain_blossom_tree`, `mountain_cherry_a/b` | `cherry_vales` |
+| `mountain_mulberry`, `mountain_mulberry_tree` (gelsi) | `ginkgo_vales` |
+| `mountain_orchard_tree` | `maple_gorge` |
+| `mountain_ruin_wall_tree` | `thorn_plains` |
+| `mountain_wishing_tree` | `maple_bent` |
+| `floe_bell_tree`, `floe_willow_red` | `driftwood` |
+| `floe_birch_gold` | `birch_ice`, piccola (512×1024) |
+| `hold_arch_garden_tree` | `linden_city` |
+| `marsh_wish_willow` | `willow_marsh` |
+| `dead_tree` (Pianure) | `oak_dry` |
+
+**Ceppi, tronchi caduti, radici e rampicanti dei kit** (`tools/blender/village_kit/bark_of_<terra>.py`, un file per terra), sempre con cortecce già caricate:
+
+| Terra | Pezzi e corteccia |
+|---|---|
+| Pianure | `fallen_trunk`, `root_tangle`: `oak_dry`; `old_stump`: `oak_plains`; alberello ed edera di `castle_keep`: `thorn_plains` |
+| Eight Vales | `mountain_stump_sapling`: `maple_gorge`; `mountain_stump_fern`: `cedar_vales`; `mountain_log_roots`: `pine_vales`; `mountain_log_arch`: `ginkgo_vales` |
+| Narrows | `coast_driftlog`, `coast_driftroot`, legni di `coast_ruin_arch` e `coast_late_tideline`: `cedar_salt`; `coast_stump`: `pine_coast` |
+| Floe | `floe_driftwood`, `floe_stump_b`, `floe_log_seat`, legno di `floe_drift_cairn`: `driftwood`; `floe_stump_a`, `floe_fungus_log`, `floe_krummholz_a/b`: `pine_frost` |
+| Scrivenhold | alberelli in vaso `hold_topiary_a/b`, viti ed edere di pergole, chiostro, case degli studiosi e botteghe: `linden_city` |
+
+I semi con cui i pezzi stanno nel gioco sono fissati in `SEED_AT`: senza, una ricostruzione cambierebbe foglie e sassi.
+
+Restano fuori di proposito: `borgo_burnt_tree` (carbonizzato), legna tagliata e pali, arbusti dai rametti sottili e i salici esterni della Sentina, che usano un atlante proprio.

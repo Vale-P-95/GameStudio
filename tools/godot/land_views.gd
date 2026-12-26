@@ -1,11 +1,14 @@
 ## Takes the same views of any land, before and after a change (needs a display or xvfb).
 ##
 ## Usage: godot --path . --rendering-method forward_plus res://tools/godot/land_views.tscn -- \
-##   <land> <out_dir> <views.json> [view,view...]
+##   <land> <out_dir> <views.json> [view,view...|all] [bench]
 ## `land` is a key of LANDS. The views are {"name": {"eye": [x, height above ground, z],
 ## "at": [x, y, z], "fov": 65, "light": "15.5"}}; `at` is in level coordinates and `light` is an
 ## hour of the day cycle or the name of a preset.
 ## With "at_ground": true the height of `at` is above the ground too, as in the shots of each land.
+## `bench` keeps Wren in the scene and writes for each view the mean milliseconds of the GPU, the
+## 99th percentile of the frames and the video memory: only on a real card, never on software
+## rendering. `--resolution 2560x1440` for QHD.
 extends Node
 
 ## The scene of each land and the preset from which its day cycle starts.
@@ -19,9 +22,12 @@ const LANDS := {
 	"stillmere": ["res://src/levels/stillmere/stillmere_world.tscn", ""],
 }
 const SETTLE_FRAMES := 5
+const BENCH_WARMUP := 120
+const BENCH_FRAMES := 300
 
 var _world: StillmereWorld
 var _day_preset := ""
+var _bench := false
 
 
 func _ready() -> void:
@@ -31,7 +37,13 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	var views: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[2]))
-	var wanted := args[3].split(",") if args.size() > 3 else PackedStringArray(views.keys())
+	var chosen := args.size() > 3 and args[3] != "all"
+	var wanted := args[3].split(",") if chosen else PackedStringArray(views.keys())
+	_bench = args.has("bench")
+	if _bench:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = 0
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	DirAccess.make_dir_recursive_absolute(args[1])
 	var camera := Camera3D.new()
 	camera.far = 4000.0
@@ -44,33 +56,30 @@ func _ready() -> void:
 	OS.kill(OS.get_process_id())
 
 
-## Builds the land without Wren and leaves it ready for its pictures.
+## Builds the land, without Wren unless the times are measured, and leaves it ready.
 func _build_land(land: String) -> void:
 	_day_preset = LANDS[land][1]
 	_world = (load(LANDS[land][0]) as PackedScene).instantiate()
-	_world.with_player = false
+	_world.with_player = _bench
 	_world.show_poi_labels = false
 	add_child(_world)
 	# Software Vulkan (lavapipe) is unstable with anisotropy on the ground arrays.
 	var ground: Shader = _world.terrain.material.shader_override
-	if ground != null:
+	if ground != null and not _bench:
 		ground.code = ground.code.replace("_mipmap_anisotropic", "_mipmap")
 	await get_tree().process_frame
 	# The comfort preset screen opens on a first launch: it pauses the game and covers the view.
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
+	# The specks of PaintWarmup count as draw calls and some of them show in the picture.
+	while not get_tree().root.find_children("*", "PaintWarmup", true, false).is_empty():
+		await get_tree().process_frame
 
 
 func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:
-	var eye := Vector3(view["eye"][0], view["eye"][1], view["eye"][2])
-	var at := Vector3(view["at"][0], view["at"][1], view["at"][2])
-	if view.get("at_ground", false):
-		at.y += _world.height_at(at.x, at.z)
-	camera.fov = view.get("fov", 65.0)
 	await _set_light(view.get("light", "15.5"))
-	camera.global_position = Vector3(eye.x, _floor(eye.x, eye.z) + eye.y, eye.z)
-	camera.look_at(at)
+	_aim(camera, view)
 	for i in SETTLE_FRAMES:
 		await get_tree().process_frame
 	for ring in _world.ground.grass:
@@ -85,11 +94,54 @@ func _shoot(camera: Camera3D, view: Dictionary, path: String) -> void:
 	var textures := RenderingServer.get_rendering_info(
 		RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED
 	)
+	if _bench:
+		await _measure(path.get_file().get_basename())
 	get_viewport().get_texture().get_image().save_png(path)
 	print(
 		(
 			"saved %s: %d draw calls, %d triangles, %.0f MB of textures"
 			% [path, draws, triangles, textures / 1048576.0]
+		)
+	)
+
+
+func _aim(camera: Camera3D, view: Dictionary) -> void:
+	var eye := Vector3(view["eye"][0], view["eye"][1], view["eye"][2])
+	var at := Vector3(view["at"][0], view["at"][1], view["at"][2])
+	if view.get("at_ground", false):
+		at.y += _world.height_at(at.x, at.z)
+	camera.fov = view.get("fov", 65.0)
+	camera.global_position = Vector3(eye.x, _floor(eye.x, eye.z) + eye.y, eye.z)
+	camera.look_at(at)
+	camera.make_current()
+
+
+## Prints the cost of the view that is on the screen.
+func _measure(view_name: String) -> void:
+	for i in BENCH_WARMUP:
+		await get_tree().process_frame
+	var times := PackedFloat32Array()
+	var gpu := 0.0
+	for i in BENCH_FRAMES:
+		var from := Time.get_ticks_usec()
+		await get_tree().process_frame
+		times.append((Time.get_ticks_usec() - from) / 1000.0)
+		gpu += RenderingServer.viewport_get_measured_render_time_gpu(
+			get_viewport().get_viewport_rid()
+		)
+	times.sort()
+	var memory := Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0
+	print(
+		(
+			"BENCH %s: gpu %.2f ms, p99 %.2f ms, video %.0f MB, %s, %s"
+			% [
+				view_name,
+				gpu / BENCH_FRAMES,
+				times[int(BENCH_FRAMES * 0.99)],
+				memory,
+				get_viewport().get_texture().get_size(),
+				RenderingServer.get_video_adapter_name(),
+			]
 		)
 	)
 

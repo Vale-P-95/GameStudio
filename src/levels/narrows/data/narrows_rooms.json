@@ -2,13 +2,32 @@
  "source": "Rooms behind the doors of the harbour, one entry per leaf in the order of `doors` in narrows_objects.json; read by HouseRooms. An empty entry is a leaf that stays shut: the covered gallery of coast_gallery_houses is crossed from the inside, between nr_drum_up and nr_salt_up.",
  "kinds": {
   "coast_loft_house": [{"room": "nr_net_store"}, {"room": "nr_loft_room", "step": 0.5}],
-  "coast_gallery_houses": [{"room": "nr_drum_house", "drop": 0.5, "step": 0.5}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.5}, {}],
+  "coast_gallery_houses": [{"room": "nr_drum_house", "width": 1.8, "drop": 0.25, "step": 0.5}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.5}, {}],
   "coast_shell_house": [{"room": "nr_shell_shop", "drop": 0.45}],
-  "coast_boat_cabin_a": [{"room": "nr_hull_cabin", "drop": 0.3}],
+  "coast_boat_cabin_a": [{"room": "nr_hull_cabin", "drop": 0.3, "step": 0.75}],
   "coast_boat_cabin_b": [{"room": "nr_hull_cabin", "drop": 0.3}],
-  "coast_boat_cabin_teal": [{"room": "nr_hull_cabin", "drop": 0.3}]
+  "coast_boat_cabin_teal": [{"room": "nr_hull_cabin", "drop": 0.3}],
+  "coast_terrace_observatory": [{"room": "nr_observatory", "drop": 0.34}],
+  "coast_row_workshop": [{"room": "nr_sail_loft"}, {}, {}, {}],
+  "coast_tide_tower": [{"room": "nr_tide_tower", "drop": 0.63}],
+  "coast_quay_house": [{"room": "nr_quay_house"}],
+  "coast_quay_house_teal": [{"room": "nr_quay_house"}],
+  "coast_house_pink": [{"room": "nr_pink_house"}],
+  "coast_house_pink_long": [{"room": "nr_loft_room", "drop": 0.45}],
+  "coast_house_teal": [{"room": "nr_pink_house"}],
+  "coast_house_teal_long": [{"room": "nr_lee_house", "drop": 0.45}],
+  "coast_lee_tall": [{"room": "nr_lee_house"}, {}],
+  "coast_lee_tall_b": [{"room": "nr_lee_house"}, {}]
  },
  "places": [
-    {"k": "coast_boat_cabin_teal", "x": -66.6, "z": 11.4, "ways": [{"room": "nr_hull_cabin", "drop": 0.3, "step": 0.4}]}
+    {"k": "coast_boat_cabin_teal", "x": -66.6, "z": 11.4, "ways": [{"room": "nr_hull_cabin", "drop": 0.3, "step": 0.4}]},
+    {"k": "coast_gallery_houses", "x": 70.9, "z": 13.4, "ways": [{"room": "nr_drum_house", "drop": 0.5, "step": 0.8}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.8}, {}]},
+    {"k": "coast_row_workshop", "x": 117.6, "z": -9.3, "ways": [{"room": "nr_net_store"}]},
+    {"k": "coast_house_pink", "x": 70.8, "z": 3.6, "ways": [{"room": "nr_lee_house"}]},
+    {"k": "coast_house_pink", "x": 93.8, "z": -4.6, "ways": [{"room": "nr_quay_house"}]},
+    {"k": "coast_house_pink_long", "x": 117.0, "z": 10.5, "ways": [{"room": "nr_pink_house", "drop": 0.45}]},
+    {"k": "coast_lee_tall", "x": 81.24, "z": 47.56, "ways": [{"room": "nr_pink_house"}, {}]},
+    {"k": "coast_lee_tall_b", "x": 67.79, "z": 60.33, "ways": []},
+    {"k": "coast_lee_tall_b", "x": 76.78, "z": 25.84, "ways": [{"room": "nr_quay_house"}, {}]}
   ]
 }
