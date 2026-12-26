@@ -4,7 +4,7 @@
  "day_cycle": {
   "cloud_belt": "veils",
   "belt_turn": 110,
-  "range": {"name": "floe", "air": 1.4, "mist": 0.5, "mist_top": 1.2},
+  "range": {"name": "floe", "air": 0.9, "mist": 0.5, "mist_top": 1.2},
   "cloud_place": [0.16, 0.66],
   "source": "D-056",
   "sun_turn": -80,

@@ -65,6 +65,9 @@ uniform float range_air : hint_range(0.0, 20.0) = 2.6;
 uniform float range_mist : hint_range(0.0, 1.0) = 0.6;
 uniform float range_mist_top : hint_range(0.1, 20.0) = 2.5;
 uniform float range_gain : hint_range(0.0, 3.0) = 1.0;
+// In a land closed by thick mist the far things fade into that mist, not into the sky.
+uniform float range_haze : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 haze_color : source_color = vec3(0.4, 0.5, 0.55);
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
 // How much larger than the sun's disc the moon is drawn (1 = the same).
@@ -191,12 +194,11 @@ vec4 far_range(vec3 dir, vec3 sun_dir, float closed) {
 	vec3 colour = paint.rgb * mix(fill, cloud_light_color * 1.25, lit) * range_gain;
 	float thick = 1.0 - exp(-paint.a * paint.a * 3.0 * range_air * (1.0 + closed));
 	float foot = range_mist * (1.0 - smoothstep(0.0, range_mist_top, climb)) * smoothstep(0.05, 0.4, paint.a);
-	foot = max(foot, smoothstep(0.35, -0.15, climb));
 	float glow = max(dot(dir, sun_dir), 0.0);
 	// Far things take the colour of the sky they stand against, a little paler.
-	vec3 air = mix(sky_horizon_color, sky_top_color, 0.62 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
-	colour = mix(colour, air, thick);
-	colour = mix(colour, sky_horizon_color, foot);
+	vec3 air = mix(sky_horizon_color, sky_top_color, 0.88 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
+	colour = mix(colour, mix(air, haze_color, range_haze), thick);
+	colour = mix(colour, mix(sky_horizon_color, haze_color, range_haze), foot);
 	// Under the horizon it sinks in the haze of the ground.
 	float cover = seen.a * smoothstep(RANGE_LOW, -0.3, climb);
 	return vec4(colour * cover, cover);

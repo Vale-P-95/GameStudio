@@ -226,7 +226,6 @@ def _walk(wide, high, layers, crests, peaks, owner, paints, eye, near, far, out,
     pixel = 2 * math.pi / wide
     low = math.radians(LOW)
     alt = math.radians(30.0)
-    floor = int((math.radians(-0.45) - low) / pixel)
     for c in prange(wide):
         turn = 2 * math.pi * (c + 0.5) / wide
         wx, wz = math.sin(turn), -math.cos(turn)
@@ -240,8 +239,6 @@ def _walk(wide, high, layers, crests, peaks, owner, paints, eye, near, far, out,
             h, who, tree, tint = _height(x, z, layers, crests, peaks, owner, fine)
             rise = math.atan2(h - eye, r) if who >= 0 else -1.0
             row = int((rise - low) / pixel)
-            if who >= 0 and top == 0:
-                top = max(0, min(row, floor))  # under the horizon the first ground is not smeared
             if who >= 0 and row >= top:
                 y = h
                 e = max(1.2, fine * 0.9)
@@ -410,6 +407,21 @@ def spread(v, cover):
     return v
 
 
+def settle(v, low=-0.25, wide=48):
+    """Under the horizon the picture goes on as it is at `low` degrees, smoother and smoother: what
+    was seen there was only where each column happened to begin."""
+    h, w = v.shape[:2]
+    first = h - 1 - int((low - LOW) * w / 360.0)
+    line = v[first]
+    ring = np.concatenate([line[-wide:], line, line[:wide]])
+    total = np.cumsum(np.concatenate([ring[:1] * 0, ring]), 0)
+    mean = (total[2 * wide + 1:] - total[:-2 * wide - 1]) / (2 * wide + 1)
+    for row in range(first + 1, h):
+        k = min(1.0, (row - first) / 10.0)
+        v[row] = line * (1 - k) + mean * k
+    return v
+
+
 def main():
     ask = argparse.ArgumentParser()
     ask.add_argument("land")
@@ -430,6 +442,7 @@ def main():
     cover_s, cover_p = light_s[..., 3:].copy(), shrink(cover, by * 2)
     rgb = spread(light_s[..., :3], cover_s)
     own = spread(paint_s, cover_p)
+    rgb, own, cover_s = settle(rgb), settle(own), settle(cover_s)
     if say.preview:
         big = np.repeat(np.repeat(own, 2, 0), 2, 1)
         sun = rgb[..., :1] * 0.75 + rgb[..., 2:] * 0.35

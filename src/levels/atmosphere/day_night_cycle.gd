@@ -375,8 +375,8 @@ static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
 
 
 ## The far scenery behind every mesh. `range`: name of the pictures, `air` (haze every 10 km),
-## `mist` (at its foot, 0-1), `mist_top` (degrees) and `gain` (brightness). Without a name
-## there is none.
+## `mist` (at its foot, 0-1), `mist_top` (degrees), `gain` (brightness) and `haze` (0-1, how much
+## it fades into the fog of the land instead of the sky). Without a name there is none.
 static func _hang_range(sky: ShaderMaterial, spec: Dictionary) -> void:
 	sky.set_shader_parameter("range_on", spec.has("name"))
 	if not spec.has("name"):
@@ -393,6 +393,7 @@ static func _hang_range(sky: ShaderMaterial, spec: Dictionary) -> void:
 	sky.set_shader_parameter("range_mist", float(spec.get("mist", 0.6)))
 	sky.set_shader_parameter("range_mist_top", float(spec.get("mist_top", 2.5)))
 	sky.set_shader_parameter("range_gain", float(spec.get("gain", 1.0)))
+	sky.set_shader_parameter("range_haze", float(spec.get("haze", 0.0)))
 
 
 ## The ambient of the moment shared out among four pieces of sky (zenith, side of the sun, side
@@ -473,6 +474,7 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 		return
 	StorybookAtmosphere.apply_sky(env.sky, sky_preset(values))
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
+	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("haze_color", values["fog_color"])
 	shape_sky(env.sky.sky_material as ShaderMaterial, _cycle)
 
 
