@@ -132,6 +132,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** riconosce sempre il concept; risente di camera diversa e ritagli piccoli.
 - **Dove sta:** `docs/ricerche/video-youtube/prove/`.
 
+### Controllo dei pezzi sospesi
+- **Stato:** in prova.
+- **Problema:** nei modelli montati da script un pezzo può restare a mezz'aria e nessuno lo nota.
+- **Come funziona:** divide il modello in pezzi collegati e segnala quelli sopra il terreno che non stanno entro 3 cm da un altro e non lo attraversano.
+- **Come si usa:** `python3 docs/ricerche/video-youtube/prove/pezzi_sospesi.py modello.glb` (serve `bpy`).
+- **Misurato:** 12 case in 22 secondi; confermato a occhio il difetto dei camini di Narrows.
+- **Limiti:** non distingue i pezzi sospesi di proposito; presume il terreno a quota 0.
+- **Dove sta:** `docs/ricerche/video-youtube/prove/pezzi_sospesi.py`.
+
 ## Scartate: non rifarle senza un motivo nuovo
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
@@ -149,6 +158,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Marionette (Animatica) | trovata | scartata per ora | Valerio, 25/12: non lo usiamo; serve se si anima a mano | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Sculta | trovata | scartata per ora | niente texture né scheletri | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Giudice alla cieca contro il concept | adattata | in prova | trova differenze non annotate; una prova sola | [scheda](#giudice-alla-cieca-contro-il-concept) |
+| Controllo dei pezzi sospesi nei modelli | inventata | in prova | ha trovato le pietre staccate in cima ai camini di Narrows | [scheda](#controllo-dei-pezzi-sospesi) |
+| Contatto col suolo per le rocce | adattata | in prova | la base passa nel terreno, senza memoria; visto su un masso di prova | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
+| Sfaccettature nella normale (pennellate) | adattata | scartata | sembra una mimetica | [prova](ricerche/video-youtube/README.md#prove) |
+| Filtro Kuwahara sulle texture | trovata | scartata | quasi invisibile sui materiali della libreria | [prova](ricerche/video-youtube/README.md#prove) |
 | Coni, tessellazione e ritaglio dei bordi | adattata | scartata | più letture, sassi arrotondati, contorno scoperto | [scheda](#rilievo-vero-delle-superfici) |
 | Volume alle articolazioni (dual quaternion) | adattata | messa da parte | la differenza si nota poco | [scheda](#memoria-della-posa-animazione-viva) |
 | Luce in pelle e capelli di Wren, piume e ali | adattata | scartata | nessun guadagno visibile | [scheda](#luce-che-attraversa-i-materiali) |
@@ -361,6 +374,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** una tabella 3D di colori (33 per lato) che il passaggio finale di Godot legge una volta per punto. Si calcola in OKLab, dove cambiare la luminosità non cambia la tinta: contrasto sopra e sotto un perno, viola delle ombre verso il bruno, azzurri più pieni. Di notte svanisce in 9 gradini. `leaf` [saturazione, giro in radianti] tocca soltanto i verdi e li porta verso l'oliva, senza spegnere rossi, legno e cielo.
 - **Come si usa:** blocco `grade` in `day_cycle` nel file dei preset di luce della terra; `--no-land-grade` la spegne per confrontare. I valori si provano con il [laboratorio della luce](#laboratorio-della-luce).
 - **Misurato:** cloud: circa 1 MB di memoria video a terra. Test in `tests/unit/rendering/test_land_grade.gd`.
+- **Prima la direzione del sole:** se la tavola è in controluce, nessuna tinta la imita. Si gira `sun_turn` finché il sole sta dove lo mette la tavola, poi si toccano i colori: ambiente viola, `umber` più basso, `fog_sun_scatter` quasi a zero, perché un sole arancione su un cielo azzurro lo ingrigisce. Gratis, è solo un angolo (Narrows, 26/12).
 - **Limiti:** cambia tutta l'immagine, quindi corregge la tinta ma non può inventare una luce che manca. Non è il filtro abbandonato con D-050: niente grana, carta o vignetta. Fiori e stoffe viola restano viola.
 - **Dove sta:** `src/rendering/land_grade.gd`, `src/levels/atmosphere/day_night_cycle.gd`.
 

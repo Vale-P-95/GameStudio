@@ -214,3 +214,30 @@ python3 docs/ricerche/video-youtube/prove/spigoli_dipinti.py uscita.jpg hollow_f
 1. **Giudice alla cieca**: provato il 26/12 sulle sette terre, [funziona](prove/giudice_alla_cieca.md).
 2. **Sfumatura scura alla base** di muri e rocce, per appoggiarli al terreno.
 3. **Rocce a piani larghi** prima dei dettagli fini.
+
+## Settimo giro (26/12/2026): ricerca approfondita e prove
+
+Chiesto da Valerio perché il sesto era troppo breve. Quattro ricerche in parallelo, in più lingue.
+
+| Tema | Ricerche | Video aperti | Con fotogrammi | Note complete |
+|---|---|---|---|---|
+| Blender con Claude | 30 (28 su YouTube, 2 sul web) | 7 | 6 | [blender-claude.md](settimo-giro/blender-claude.md) |
+| Higgsfield | 18 (17 su YouTube, 1 sul web) | 8 | 5 | [higgsfield.md](settimo-giro/higgsfield.md) |
+| Material Maker e superfici | 32 | 6 | 6 | [material-maker.md](settimo-giro/material-maker.md) |
+| Ambienti dipinti a mano | 18 | 12 | 12 | [ambienti.md](settimo-giro/ambienti.md) |
+| **Totale** | **98** | **33** | **29** | |
+
+Su Higgsfield, prompt e tavole non ho trovato niente di nuovo rispetto a ciò che il progetto ha già. Per strade e ruscelli a nastro non ho trovato video utili.
+
+### Prove
+
+| Tecnica | Su che cosa | Esito |
+|---|---|---|
+| Controllo dei pezzi sospesi ([pezzi_sospesi.py](prove/pezzi_sospesi.py)) | 12 case di Narrows e Scrivenhold, 22 secondi | **Trova un difetto vero:** in cima ai camini di Narrows le pietre stanno staccate dalla canna ([immagine](prove/camino_narrows.jpg)). La stessa segnalazione compare in più case |
+| Contatto col suolo per le rocce ([prova](prove/roccia_al_suolo.md)) | un masso, Godot | **Si vede**, effetto moderato. Da provare in una terra |
+| Sfaccettature nella normale ([pennellate.py](prove/pennellate.py)) | masso muschioso, arenaria, assi | **Scartata:** sembra una mimetica, soprattutto sul legno ([confronto](prove/pennellate_confronto.jpg)) |
+| Filtro Kuwahara sul colore (stesso script) | gli stessi | **Scartata:** quasi invisibile, i materiali sono già a campiture |
+
+Già nel gioco, quindi non riprovate: sporco, colature e schizzi al piede dei muri (`kit_surface.gdshader`), strati e cenge delle rocce (`storybook_cliff.gdshader`). La luce morbida cotta del terzo giro era già stata provata e [scartata](../../TECNICHE.md#luce-morbida-cotta-nei-modelli).
+
+Il controllo dei pezzi segnala molte cose anche sul tetto e sulla pergola di `hold_arch_scholar_b` (51): non le ho controllate, possono essere volute.
