@@ -4,7 +4,6 @@
 # Va caricato dopo cedar_flora_west.py (che porta cedar_cascade.py).
 POOL_Z = .30
 POOL_STONE = ('#6E706C', '#62655F', '#7B7A72', '#696B6A', '#75736B')          # la pietra del torrente (gorge_rock), non un'ardesia blu
-POOL_RED = (1.22, .62, .36)                                                   # dal legno chiaro del kit alla corteccia dei cedri
 POOL_SEED = 7300 + 15 * 23                                                    # il seme che il pezzo ha in FLORA
 
 
@@ -20,22 +19,19 @@ def pool_as_lod(lod, f, mb, *a, **k):
 
 
 def pool_lighten(ns):
-    """LOD0 sotto i 12000 triangoli: ciottoli del fondo (sott'acqua) al dettaglio del LOD2, radici, felci e muschio piu' magri."""
-    cob, root, ball, ferns, rock = ns["fl_cob"], ns["great_root"], ns["fl_mossball"], ns["st_ferns"], ns["fl_rock"]
+    """LOD0 sotto i 12000 triangoli: ciottoli del fondo (sott'acqua) al dettaglio del LOD2, felci e muschio piu' magri."""
+    cob, ball, ferns, rock = ns["fl_cob"], ns["fl_mossball"], ns["st_ferns"], ns["fl_rock"]
     ns["fl_cob"] = lambda mb, R, p, s, *a, **k: pool_as_lod(2 if p[2] < 0 else 1, cob, mb, R, p, s, *a, **k)
-    ns["great_root"] = lambda mb, path, rad, n, m, *a, **k: root(mb, path, rad, 8, 16, *a, **k)
     ns["fl_mossball"] = lambda mb, R, p, r, h, fuzz=1.: ball(mb, R, p, r, h, fuzz * .55)
     ns["st_ferns"] = lambda mb, R, pts: pool_as_lod(1, ferns, mb, R, pts)
     ns["fl_rock"] = lambda mb, R, pos, size, *a, **k: pool_as_lod(1, rock, mb, R, pos, size, *a, **k) if size[2] < .4 else rock(mb, R, pos, size, *a, **k)
 
 
-def pool_red(root, mb, *a, **k):
-    """Radici del rosso caldo dei cedri giganti: e' da uno di loro che escono."""
-    first = len(mb.v)
-    out = root(mb, *a, **k)
-    for i in range(first, len(mb.v)):
-        mb.c[i] = tuple(q * w for q, w in zip(mb.c[i], POOL_RED))
-    return out
+def pool_root(mb, path, rad, *a, **k):
+    """Radice con la corteccia del cedro gigante da cui esce (bark_of_cedar.py): qui si raccoglie solo il tubo."""
+    cd_hook()
+    steps = (len(path) - 1) * 5
+    _limb_path(mb, spline(path, steps)[0], [rad(i / steps) for i in range(steps + 1)])
 
 
 def pool_dry(R):
@@ -45,8 +41,7 @@ def pool_dry(R):
     ns["FL_STONE"] = POOL_STONE
     if C.lod == 0:
         pool_lighten(ns)
-    root = ns["great_root"]
-    ns["great_root"] = lambda mb, *a, **k: pool_red(root, mb, *a, **k)
+    ns["great_root"] = pool_root
     rock = ns["fl_rock"]                                                      # corona di massi rotti e sghembi, non di scatole
     ns["fl_rock"] = lambda mb, R, pos, size, rz=0, moss=.8, cuts=5, **k: rock(mb, R, pos, size, rz=rz + R.uniform(-14, 14), moss=moss, cuts=cuts + L3(6, 4, 1), depth=(.06, .2), **k)
     ns["fl_bark"] = ns["fl_pad"] = lambda *a, **k: None                       # il fusto e' il cedro gigante del bosco: la polla gli sta fra le radici
