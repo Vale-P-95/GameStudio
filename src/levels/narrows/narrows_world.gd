@@ -82,9 +82,6 @@ const SEA_LOOK := {
 const FLATS_AREA := Rect2i(-96, -192, 192, 384)
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0
-## What rides the waves of the strait, by a piece of its name, and how high they run.
-const RIDING := ["rowboat"]
-const SWELL := 1.7
 const WHIRL_SHADER := preload("res://assets/art/shaders/whirlpool.gdshader")
 const WHIRL_RINGS := 40
 ## The stones of the reef and of the beach: small sea stacks with the mark of the tide on them, in
@@ -287,7 +284,6 @@ func _build_water() -> void:
 	add_child(water)
 	# Off the sandbar the strait is ten metres deep: she swims it, she does not walk on its bed.
 	_build_swim_depth()
-	WaterMotion.stir(self, RIDING, SWELL, SEA_SIZE * 0.5)
 
 
 func _build_level_content() -> void:

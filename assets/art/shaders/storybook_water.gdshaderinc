@@ -90,8 +90,6 @@ uniform float wet_rim = 0.09;
 
 // Sand and stones soaked with water give back this much of their dry colour.
 const float SOAKED = 0.7;
-// Metres of water where the bed map says 1: the same number as in WaterMotion.
-const float BED_DEEP = 1.5;
 
 varying vec2 world_xz;
 // Height of the water at rest: the shore stays where the still water meets the land.
@@ -143,8 +141,6 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 	float stride = 0.5;
 	// Where the ray went out of sight behind something, until it comes out again.
 	vec2 hidden = vec2(-1.0);
-	// It went through something thinner than its stride.
-	bool thin = false;
 	for (int i = 0; i < 22; i++) {
 		p += ray * stride;
 		vec4 clip = projection * vec4(p, 1.0);
@@ -170,7 +166,6 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 			if (abs(scene_z(uv, inv_projection) - q.z) < 0.2 + stride * 0.15) {
 				return mirrored(uv);
 			}
-			thin = true;
 		}
 		if (behind <= 0.0) {
 			hidden = vec2(-1.0);
@@ -181,13 +176,7 @@ vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
 	}
 	// It ended behind a house or a cliff: that is what the water shows, not the sky. Without this
 	// the water between the posts of a pier was sprinkled with white dots.
-	if (hidden.x >= 0.0) {
-		return mirrored(hidden);
-	}
-	// It slipped through a net or between reeds. The threads around it are in the mirror, so a clear
-	// gap one point wide is a white dot that flickers: half of the sky is taken off it. Black says
-	// that nothing is drawn there in its place: a borrowed colour outlined every edge of the ice.
-	return thin ? vec4(0.0, 0.0, 0.0, 0.6) : vec4(0.0);
+	return hidden.x < 0.0 ? vec4(0.0) : mirrored(hidden);
 }
 #endif
 
@@ -286,16 +275,7 @@ void fragment() {
 		depth *= mix(1.0, smoothstep(0.34, 0.62, mud), silt);
 	}
 	float deep = clamp(depth / depth_fade, 0.0, 1.0);
-	// The pale colour of the shallows comes from the bed. A swimmer or a hull far above the bed keeps
-	// the dark water of the place, or it glows like a cut-out.
-	float stands = 0.0;
-	if (bed_size > 0.0) {
-		float bed = textureLod(bed_map, world_xz / bed_size + 0.5, 0.0).r * BED_DEEP;
-		stands = smoothstep(0.25, 0.8, bed - max(column, 0.0));
-		// Where the map is full the bed lies deeper still: all that is above it stands in the water.
-		stands = max(stands, step(BED_DEEP * 0.996, bed) * smoothstep(BED_DEEP, BED_DEEP - 0.2, column));
-	}
-	vec3 col = mix(shallow_color, deep_color, max(deep, stands));
+	vec3 col = mix(shallow_color, deep_color, deep);
 
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), fresnel_power);
 	col = mix(col, fresnel_color, rim * fresnel_strength);
@@ -347,7 +327,7 @@ void fragment() {
 	col = mix(col, foam_color, foam);
 
 	vec3 rings = step_rings(world_xz);
-	col = mix(col, foam_color, clamp(rings.z * 0.16, 0.0, 0.26));
+	col = mix(col, foam_color, clamp(rings.z * 0.3, 0.0, 0.45));
 	vec3 ring_tilt = (VIEW_MATRIX * vec4(-rings.x * 0.12, 0.0, -rings.y * 0.12, 0.0)).xyz;
 	NORMAL = normalize(NORMAL + ring_tilt);
 

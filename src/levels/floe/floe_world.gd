@@ -80,9 +80,6 @@ const ROCK_LOOK := {
 	"cushion_tint": Vector3(0.66, 0.76, 0.94),
 	"ink_color": Color("#2A2624"),
 }
-## What rides the waves of the bay, by a piece of its name, and how high they run among the ice.
-const RIDING := ["kayak", "umiak"]
-const SWELL := 1.3
 const SEA_LOOK := {
 	"deep_color": Color("#0B2A52"),
 	"shallow_color": Color("#15506E"),
@@ -250,7 +247,6 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
-	WaterMotion.stir(self, RIDING, SWELL, SEA_SIZE * 0.5)
 
 
 func _build_level_content() -> void:
