@@ -65,3 +65,23 @@ func test_a_speck_stands_before_the_eye() -> void:
 func test_a_visit_to_a_house_does_not_count_it_among_the_things_of_the_land() -> void:
 	var warmup: Node = _warmup()
 	assert_bool(warmup is Node3D).is_false()
+
+
+## The screen that covers a new land lifts only when the specks are gone.
+func test_a_land_is_at_work_until_its_warmup_goes() -> void:
+	# Out of the tree: without a renderer the warmup leaves as soon as it is ready.
+	var land: Node = auto_free(Node.new())
+	assert_bool(PaintWarmup.is_at_work(land)).is_false()
+	var warmup := PaintWarmup.new()
+	land.add_child(warmup)
+	assert_bool(PaintWarmup.is_at_work(land)).is_true()
+	warmup.queue_free()
+	assert_bool(PaintWarmup.is_at_work(land)).is_false()
+
+
+func test_the_cover_lifts_over_a_land_with_nothing_to_prepare() -> void:
+	var land: Node = auto_free(Node.new())
+	add_child(land)
+	var fade: ScreenFade = auto_free(ScreenFade.cover(get_tree()))
+	await fade.lift_over(land)
+	assert_int(fade._shade.mouse_filter).is_equal(Control.MOUSE_FILTER_IGNORE)

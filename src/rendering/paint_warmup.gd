@@ -1,8 +1,9 @@
 ## Prepares every paint of a land while it loads. The graphics card makes a small program for each
 ## kind of paint the first time it is drawn: met on a walk, each one is a stop the player feels.
 ## A speck of every kind, far smaller than a pixel, is drawn before the camera for the first frames;
-## then the specks are gone and nothing is left to pay for. LevelBlend does the same for its own
-## paints.
+## then the specks are gone and nothing is left to pay for. Leaves and bark keep the reach of their
+## sway in the wind, and do show: who opens a land covers the screen until `over`. LevelBlend does
+## the same for its own paints.
 class_name PaintWarmup
 extends Node
 
@@ -15,6 +16,20 @@ const SIZE := 0.0002
 ## Under a plain node: a visit to a house hides what stands in the land, and these are gone by then.
 var _specks: Node3D
 var _signatures: Dictionary[Material, String] = {}
+
+
+## Waits until no speck is left in `land`: until then a screen must cover it.
+static func over(land: Node) -> void:
+	while is_instance_valid(land) and land.is_inside_tree() and is_at_work(land):
+		await land.get_tree().process_frame
+
+
+## Whether the specks of `land` are still before the camera.
+static func is_at_work(land: Node) -> bool:
+	return land.get_children().any(
+		func(child: Node) -> bool:
+			return child is PaintWarmup and not child.is_queued_for_deletion()
+	)
 
 
 func _ready() -> void:
@@ -34,6 +49,10 @@ func _ready() -> void:
 	for node: GeometryInstance3D in get_parent().find_children(
 		"*", "GeometryInstance3D", true, false
 	):
+		# What is drawn in a picture of its own is not of this one: the ground keeps there a sheet
+		# that covers it all in red and green.
+		if node.get_viewport() != get_viewport():
+			continue
 		var key := key_of(node)
 		if key == "" or seen.has(key):
 			continue
@@ -119,6 +138,7 @@ func _add_speck(node: GeometryInstance3D) -> void:
 	speck.material_override = node.material_override
 	speck.material_overlay = node.material_overlay
 	speck.cast_shadow = node.cast_shadow
+	speck.layers = node.layers
 	# The ground or a wall before the camera must not keep it out of the picture.
 	speck.ignore_occlusion_culling = true
 	_specks.add_child(speck)
