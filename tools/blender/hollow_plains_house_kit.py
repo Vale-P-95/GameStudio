@@ -95,13 +95,15 @@ def log(mb, R, p0, p1, r0, r1=None, wob=.10, seg=None, ends=(1, 1), flat=1.):
     up = Vector((0, 0, 1)) if abs(ax.z) < .9 else Vector((0, 1, 0)); sx = ax.cross(up).normalized(); sy = sx.cross(ax)
     n = C.log_n; seg = min(seg or max(2, int(L/.6)), C.seg*2 if C.lod else 99); sec = [R.uniform(1-wob, 1+wob*.6) for _ in range(max(9, n))]; sd = R.randint(0, 999)
     rw = R.choice(WOODS); u0 = R.uniform(0, max(0, 1-L/2.2)); tint = R.uniform(.82, 1.); vs, cs, us, fs = [], [], [], []
+    tiles = max(1, math.ceil(L/2.2)); tiles = min(tiles, seg); seg = math.ceil(seg/tiles)*tiles if C.lod == 0 else seg
+    grain = (lambda d: u0+d/2.2) if tiles == 1 else (lambda d: tri_wave(d/L*tiles))              # oltre i 2,2 m la vena si specchia, non si stira
     rings = [(0, .86)] + [(max(.03, min(L-.03, L*i/seg)), 1) for i in range(seg+1)] + [(L, .86)] if C.lod == 0 else [(L*i/seg, 1) for i in range(seg+1)]
     for (d, k) in rings:
         t = d/L; r = lerp(r0, r1, t)*k; off = (sx*n3((d, 0, 0), 1.1, sd)+sy*n3((d, 5, 0), 1.1, sd))*r*.45*(1 if 0 < t < 1 else .8)
         for i in range(n+1):
             a = 2*math.pi*i/n; q = r*sec[i % n]*(1+.10*n3((d*2, i % n, 0), 1.3, sd))
             vs.append(p0+ax*d+off+sx*math.cos(a)*q+sy*math.sin(a)*q*flat); v = i/n*2; v = v if v <= 1 else 2-v
-            us.append(uv(rw, u0+d/2.2, .06+.88*v)); cs.append(tint*(.62 if k < 1 else 1))
+            us.append(uv(rw, grain(d), .06+.88*v)); cs.append(tint*(.62 if k < 1 else 1))
     m = n+1; Q = len(rings)
     for q in range(Q-1):
         for i in range(n): fs.append((q*m+i, (q+1)*m+i, (q+1)*m+i+1, q*m+i+1))
@@ -111,7 +113,11 @@ def log(mb, R, p0, p1, r0, r1=None, wob=.10, seg=None, ends=(1, 1), flat=1.):
         ring = vs[(Q-1)*m*e:(Q-1)*m*e+n]; ctr = sum(ring, Vector())/n; er = R.choice(ENDS); bulge = ctr+ax*(r0*.10*(1 if e else -1))
         u = [uv(er, .5+.46*math.cos(2*math.pi*i/n), .5+.46*math.sin(2*math.pi*i/n)) for i in range(n)]+[uv(er, .5, .5)]
         F = [((i+1) % n, i, n) for i in range(n)]; F = F if e else [f[::-1] for f in F]
-        mb.add(ring+[bulge], F, u, [(.72, .66, .62)]*n+[1.])
+        mb.add(ring+[bulge], F, u, [(.72, .66, .62)]*n+[1.]) if not LOG_END[0] else cut_end(mb, ring+[bulge], F, u, n)
+LOG_END = [None]                                                                                 # tinta delle teste tagliate: None = quella del tronco
+def cut_end(mb, vs, F, u, n):
+    """Testa segata di fresco: anelli chiari, corteccia piu' scura sul bordo."""
+    o = getattr(mb, "t", None); mb.t = LOG_END[0]; mb.add(vs, F, u, [.92]*n+[1.55]); mb.t = o
 def plank(mb, R, c, size, rot=None, long=0, bev=.012):
     """Asse smussata: size=(x,y,z), long = asse della fibra."""
     hx = [s/2 for s in size]; bev = min(bev, min(hx)*.6); r = R.choice(WOODS); tint = R.uniform(.80, 1.); u0 = R.uniform(0, max(0, 1-size[long]/2.1))
@@ -124,7 +130,7 @@ def plank(mb, R, c, size, rot=None, long=0, bev=.012):
                 v = [0, 0, 0]; v[ax] = sg*hx[ax]; v[a] = p*(hx[a]-bev*nb); v[b] = q*(hx[b]-bev*nb); vs.append(M @ (Vector(v)+Vector([R.uniform(-.003, .003) for _ in range(3)])))
                 la, lb = (v[long], [v[k] for k in range(3) if k not in (ax, long)][0]) if ax != long else (0, 0)
                 if ax != long:
-                    o_ = [k for k in range(3) if k not in (ax, long)][0]; us.append(uv(r, u0+(la+hx[long])/2.1, .08+.84*(lb+hx[o_])/(2*hx[o_])))
+                    o_ = [k for k in range(3) if k not in (ax, long)][0]; us.append(uv(r, u0+(la+hx[long])/max(2.1, size[long]), .08+.84*(lb+hx[o_])/(2*hx[o_])))
                 else: us.append(uv(ENDS[0], .3+.2*(p+1), .3+.2*(q+1)))
                 cs.append(tint)
             f = (i0, i0+1, i0+2, i0+3); nrm = Vector((0, 0, 0)); nrm[ax] = sg; e = Vector((0, 0, 0)); e[a] = 1; g = Vector((0, 0, 0)); g[b] = 1
@@ -495,9 +501,10 @@ def boulder(mb, R, c, size, rough=.16, flat_base=True):
             th = 2*math.pi*(i % n)/n; d = Vector((math.sin(ph)*math.cos(th), math.sin(ph)*math.sin(th), math.cos(ph))); k = sum(abs(q)**sq for q in d)**(-1/sq); p = d*k*(1+rough*1.6*n3(d, 1.5, sd)+rough*.8*n3(d, 3.3, sd))
             z = c[2]+p.z*size[2]/2+size[2]/2*.86; vs.append((c[0]+p.x*size[0]/2, c[1]+p.y*size[1]/2, z)); us.append(uv(r, .5+.44*(p.x*.8+p.y*.6)/1.35, .5+.44*(p.z*.85+p.y*.25)/1.35)); q = t0*lerp(.55, 1, min(1, max(0, (z-c[2])/(size[2]*.35)))); cs.append((q, q*.985, q*.96))
     w = n+1; mb.add(vs, [(j*w+i, (j+1)*w+i, (j+1)*w+i+1, j*w+i+1) for j in range(m) for i in range(n)], us, cs)
+SAME_TUFTS = [False]                                                                             # vero = gli stessi fili nei tre modelli: avvicinandosi non spunta erba
 def tufts(mb, R, pts, s=1.):
     for x, y in pts:
-        for _ in range((16, 6, 3)[C.lod]): blade(mb, R, (x+R.gauss(0, .07), y+R.gauss(0, .06), -.03), R.uniform(.16, .42)*s, .03*(1, 1.8, 2.8)[C.lod], R.uniform(.2, .7), R.uniform(0, 6.28), R.choice((0, 1, 1, 3)), .55)
+        for _ in range(5 if SAME_TUFTS[0] else (16, 6, 3)[C.lod]): blade(mb, R, (x+R.gauss(0, .07), y+R.gauss(0, .06), -.03), R.uniform(.16, .42)*s, (.045*(1, 1.25, 1.5)[C.lod] if SAME_TUFTS[0] else .03*(1, 1.8, 2.8)[C.lod]), R.uniform(.2, .7), R.uniform(0, 6.28), R.choice((0, 1, 1, 3)), .55)
 def fence(R, kind='a'):
     """Staccionata di pali spaccati, modulo da 3 m. Il palo e' solo a sinistra: la fila si chiude con fence_post."""
     mb = MB(); L = 1.5; lean = {'a': .02, 'b': .07, 'broken': .20}[kind]
