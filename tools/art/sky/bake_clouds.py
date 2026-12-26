@@ -244,11 +244,19 @@ def belt(name, scale):
 GRIDS = _noise_grids()
 
 
+def halved(image):
+    """The picture as the card would make its first mipmap."""
+    v = np.asarray(image).astype(np.float32)
+    mean = (v[::2, ::2] + v[1::2, ::2] + v[::2, 1::2] + v[1::2, 1::2]) / 4
+    return Image.fromarray((mean + 0.5).astype(np.uint8), "RGBA")
+
+
 def main():
     ask = argparse.ArgumentParser(description=__doc__)
     ask.add_argument("belt")
     ask.add_argument("out")
     ask.add_argument("--draft", action="store_true")
+    ask.add_argument("--soft", action="store_true", help="half size, for a land with belt_soft over 1")
     args = ask.parse_args()
     share = 4 if args.draft else 1
     width, height = WIDTH // share, HEIGHT // share
@@ -267,7 +275,10 @@ def main():
         rows, cols = ndimage.distance_transform_edt(void, return_distances=False, return_indices=True)
         light = light[rows, cols]
     done = (np.clip(np.concatenate([light, cover], -1), 0, 1) * 255 + 0.5).astype(np.uint8)
-    Image.fromarray(done, "RGBA").save(args.out)
+    image = Image.fromarray(done, "RGBA")
+    if args.soft:
+        image = halved(image)
+    image.save(args.out)
 
 
 if __name__ == "__main__":

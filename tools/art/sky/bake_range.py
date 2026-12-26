@@ -11,6 +11,7 @@ measures the light it takes from its right, its left and the side of who looks.
 Two pictures per land:
   range_<land>_light.png  R, G, B light from right, left, viewer; A cover   (8192 x rows)
   range_<land>_paint.png  RGB own colour (sRGB); A how far it stands        (4096 x rows / 2)
+The empty rows over the highest peak are cut away.
 Both run from north clockwise and upwards from LOW degrees; `rows` (512 unless the land asks for more)
 says how high they reach, with as many pixels to a degree as around: 512 is 21 degrees.
 
@@ -422,6 +423,14 @@ def settle(v, low=-0.25, wide=48):
     return v
 
 
+def used_rows(cover, step=32, spare=8):
+    """Rows to keep, from the bottom: the empty sky over the highest peak would only fill the memory
+    of the card. The shader reads the height of the picture and finds its degrees by itself."""
+    filled = np.nonzero(np.asarray(cover).max(1) > 0)[0]
+    tall = cover.shape[0] - filled[0] + spare if len(filled) else step
+    return min(cover.shape[0], -(-tall // step) * step)
+
+
 def main():
     ask = argparse.ArgumentParser()
     ask.add_argument("land")
@@ -457,6 +466,8 @@ def main():
     os.makedirs(say.out, exist_ok=True)
     a = (np.clip(np.concatenate([rgb, cover_s], 2), 0, 1) * 255 + 0.5).astype(np.uint8)
     b = (np.clip(np.concatenate([encode(own[..., :3]), own[..., 3:]], 2), 0, 1) * 255 + 0.5)
+    keep = used_rows(a[..., 3])
+    a, b = a[-keep:], b[-keep // 2:]
     Image.fromarray(a).save(os.path.join(say.out, f"range_{land}_light.png"))
     Image.fromarray(b.astype(np.uint8)).save(os.path.join(say.out, f"range_{land}_paint.png"))
 
