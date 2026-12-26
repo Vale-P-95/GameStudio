@@ -66,7 +66,9 @@ func test_cutaway_hides_and_restores_the_ceiling() -> void:
 func test_daylight_follows_the_hour_and_keeps_the_fires() -> void:
 	var room: InteriorRoom = auto_free(InteriorRoom.new())
 	room.build(&"inn_common", InteriorRoom.load_data())
-	var fire := room.get_node("Light0") as OmniLight3D
+	var beam := float(InteriorRoom.mood_of(&"inn_common").get("beam", 1.0))
+	assert_dict(room._hearth_lights).is_not_empty()
+	var fire: OmniLight3D = room._hearth_lights.keys()[0]
 	var before := fire.light_energy
 	room.set_daylight(Color.WHITE, 0.0)
 	assert_bool((room.get_node("Daylight0") as SpotLight3D).visible).is_false()
@@ -74,8 +76,72 @@ func test_daylight_follows_the_hour_and_keeps_the_fires() -> void:
 	assert_float(fire.light_energy).is_equal(before)
 	room.set_daylight(Color.WHITE, 0.5)
 	assert_float((room.get_node("Daylight0") as SpotLight3D).light_energy).is_equal_approx(
-		2.5, 0.001
+		2.5 * beam, 0.001
 	)
+
+
+func test_lanterns_burn_lower_at_midday_than_at_night() -> void:
+	var room: InteriorRoom = auto_free(InteriorRoom.new())
+	room.build(&"inn_common", InteriorRoom.load_data())
+	assert_array(room._candles).is_not_empty()
+	room.set_daylight(Color.WHITE, 0.0)
+	var night := room._candles[0].light_energy
+	room.set_daylight(Color.WHITE, 1.0)
+	assert_float(room._candles[0].light_energy).is_less(night)
+
+
+func test_every_room_has_its_light_in_one_land() -> void:
+	var known := [
+		"fire",
+		"lamp_day",
+		"day",
+		"beam",
+		"beam_color",
+		"slope",
+		"shade",
+		"shade_level",
+		"exposure",
+		"lights"
+	]
+	var data := InteriorRoom.load_data()
+	var listed: Array[String] = []
+	for file in ResourceLoader.list_directory(InteriorRoom.MOOD_DIR):
+		if file.get_extension() != "json":
+			continue
+		var land := InteriorRoom.load_data(InteriorRoom.MOOD_DIR.path_join(file))
+		for key: String in land["land"]:
+			assert_array(known + ["grade"]).contains([key])
+		for id: String in land["rooms"]:
+			assert_array(listed).not_contains([id])
+			listed.append(id)
+			for key: String in land["rooms"][id]:
+				assert_array(known).contains([key])
+			for index: String in land["rooms"][id].get("lights", {}):
+				assert_int(int(index)).is_less((data["rooms"][id]["lights"] as Array).size())
+	var ids: Array[String] = []
+	ids.assign(InteriorRoom.room_ids(data).map(func(id: StringName) -> String: return String(id)))
+	assert_array(listed).contains_exactly_in_any_order(ids)
+
+
+func test_a_beam_from_a_hatch_has_width_and_a_lost_window_has_none() -> void:
+	var data := {
+		"rooms":
+		{
+			"bakery_loft":
+			{
+				"windows":
+				[
+					{"pos": [0.0, 3.0, 0.4], "dir": [0.0, -1.0, 0.0], "size": [1.0, 1.0]},
+					{"pos": [0.0, 0.75, 0.01], "dir": [0.0, 0.0, 1.0], "size": [1.1, 1.32]},
+				]
+			}
+		}
+	}
+	var room: InteriorRoom = auto_free(InteriorRoom.new())
+	room._add_daylight(data["rooms"]["bakery_loft"]["windows"])
+	assert_array(room._day_lights).has_size(1)
+	assert_float(room._shafts.mesh.get_aabb().size.x).is_greater(0.5)
+	assert_vector(-room._day_lights[0].basis.z).is_equal_approx(Vector3.DOWN, Vector3.ONE * 0.01)
 
 
 func test_loose_objects_can_be_reached_and_say_what_they_allow() -> void:
