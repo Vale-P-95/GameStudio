@@ -222,7 +222,7 @@ def sch_armillary(mb, R, x, y, z):
         lbox(mb, -.22, .22, -.22, .22, 0, .12, 1.0); lbox(mb, -.13, .13, -.13, .13, .12, .68, 1.06); lbox(mb, -.19, .19, -.19, .19, .68, .78, 1.15)
         with tint(mb, SCH_GOLD):
             lst_bar(mb, (0, 0, .78), (0, 0, .92), .03)
-            for rz, rx, r in ((0, 90, .36), (90, 90, .36), (0, 0, .36), (20, 55, .32), (110, 35, .26)):
+            for rz, rx, r in ((0, 90, .36), (90, 90, .36), (0, 0, .36), (20, 55, .32), (110, 35, .32)):
                 with put(mb, 0, 0, 1.28, rz, rx): sch_poly(mb, [Vector((r*math.cos(a), r*math.sin(a), 0)) for a in (6.2832*i/L3(18, 12, 8) for i in range(L3(18, 12, 8)+1))], .016, SCH_GOLD)
             lathe(mb, [(0, -.09, .8), (.09, 0, 1.2), (0, .09, 1.)], PLASTER, c=(0, 0, 1.28), n=L3(10, 8, 5))
             lst_bar(mb, (-.2, 0, .90), (.2, 0, 1.66), .012)
@@ -241,7 +241,7 @@ def sch_table(mb, R, x, y, z, w=1.1, d=.65):
         for i in range(3): plank(mb, R, (x, y-d/3+i*d/3, z+.78), (w, d/3-.01, .06))
         for sx in (-1, 1):
             for sy in (-1, 1): plank(mb, R, (x+sx*(w/2-.08), y+sy*(d/2-.08), z+.38), (.08, .08, .76), long=2)
-        plank(mb, R, (x, y, z+.24), (w-.16, .06, .06))
+        plank(mb, R, (x, y+d/2-.08, z+.24), (w-.16, .06, .06))   # traversa fra le due gambe dietro
     for i in range(3): sch_book(mb, R, x-w*.28+R.uniform(-.03, .03), y, z+.81+.062*i, R.uniform(-20, 20))
     for sg in (-1, 1):
         with put(mb, x+w*.18, y, z+.815, -6, 0, -sg*7), tint(mb, '#EBDFC0'): cut_box(mb, sg*.005-.0 if sg > 0 else -.20, .20 if sg > 0 else -.005, -.13, .13, .02, .015, 1., .002)
@@ -376,7 +376,7 @@ def arch_scholar_b(R):
                 sch_pane(mb, [(x, -.01, z) for x, z in out], c != 1.73)
                 with tint(mb, '#4A3528'):
                     sch_lattice(mb, c, hw-.02, 3.85, zs, -.04, .24); sch_poly(mb, [Vector((x, -.05, z)) for x, z in out+[out[0]]], .045, '#4A3528')
-                with tint(mb, SCH_GOLD): lathe(mb, [(0, -.06, .8), (.06, 0, 1.2), (0, .06, 1.)], PLASTER, c=(c, -.02, zs+hw+.17), n=8)
+                with tint(mb, SCH_GOLD): lathe(mb, [(0, -.06, .8), (.06, 0, 1.2), (0, .06, 1.)], PLASTER, c=(c, .05, zs+hw+.17), n=8)
             lbox(mb, c-.36, c+.36, -.26, .02, 3.70, 3.84, 1.14)
         lcourse(mb, -X, X, 3.05, ((.10, .08), (.11, .17))); lcourse(mb, -X, X, Z-.32, ((.14, .14), (.20, .30)))
         roof_face(mb, R, lambda u, v: Vector((lerp(-.85, 3.35, u), lerp(-.82, -.04, v), 2.90+.48*v-.05*math.sin(math.pi*v))), 'slate', AROOF, su=.32, sv=.26, T=.08, curved=1)
@@ -436,7 +436,7 @@ def arch_scholar_b(R):
             for y in (SCH_BY1+.25, Y-.38): plank(mb, R, (x, y, (Z+pz)/2), (.13, .13, pz-Z), long=2)
             plank(mb, R, (x, (SCH_BY1+Y)/2-.06, pz+.05), (.11, Y-SCH_BY1+.1, .13), long=1)
         for y in (SCH_BY1+.25, Y-.38): plank(mb, R, (0, y, pz-.09), (6.3, .10, .13))
-        for i in range(L3(14, 9, 4)): plank(mb, R, (lerp(-3.0, 3.05, i/(L3(14, 9, 4)-1)), (SCH_BY1+Y)/2-.06, pz+.15), (.07, Y-SCH_BY1+.25, .06), long=1)
+        for i in range(L3(14, 9, 4)): plank(mb, R, (lerp(-3.0, 3.05, i/(L3(14, 9, 4)-1)), (SCH_BY1+Y)/2-.06, pz), (.07, Y-SCH_BY1+.25, .06), long=1)
     for x, y, rx in ((-2.3, 2.3, .8), (-.6, 1.9, .65), (1.5, 2.35, .9), (2.7, 1.85, .55)):
         leaves(mb, R, Vector((x, y, pz+.22)), Vector((rx, .45, .16)), L3(60, 24, 8), s=L3(.12, .18, .32))
         if C.lod < 2:
