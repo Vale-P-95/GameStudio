@@ -22,18 +22,35 @@ from multiprocessing import Pool
 import numpy as np
 from embreex import rtcore_scene
 from embreex.mesh_construction import TriangleMesh
+import pop_check
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 ROOM = 1.0  # m liberi davanti a una faccia perche' qualcuno possa guardarla: vale anche per chi e' dentro l'edificio
 RAYS = 48
-RAYS_LAST = 200  # per le facce che sembrano nascoste: prima di toglierle si guarda meglio
+RAYS_LAST = 100  # per le facce che sembrano nascoste: prima di toglierle si guarda meglio
 BACKING = 0.04  # m2: le facce nascoste piu' grandi restano nel LOD1, chiudono le fughe quando i fianchi se ne vanno
 LEAST_SEEN = 0.06
 SHADE, COLOUR, LOST = 1.0, 1.2, 5.0  # peso della luce che cambia, del colore che cambia, della superficie che sparisce
 WORTH = 0.05  # il modello ricco si riscrive solo se ne sparisce almeno questa parte
 GRASS = 3.0  # l'erba e' fina e chiara contro il muro: si toglie piu' tardi
-KEEP = 0.97  # triangoli del LOD1 nuovo rispetto al vecchio
+GREENS = (2.0, 5.0)  # lo stesso per le foglie d'edera e il muschio: si provano tutti e due
+GREENEST = 15.0  # e poi questo, se resta solo il verde da sistemare
+LEAF, PALM, FRUIT = 0.9, 0.25, 0.4  # m: fin dove un'isola puo' essere una foglia, un filo, un ciuffo
+ONE_WAY, THIN, LIVELY = 0.7, 0.012, 0.45  # quanto guarda da una parte sola; volume diviso superficie^1,5; saturazione
+AROUND, STANDS_OUT = 1.5, 8.0  # m; peso del contrasto con cio' che sta intorno
+CLUMP = 0.5  # m: le foglie sparite le coprono quelle dello stesso ciuffo
+GROW = 2.0  # e non crescono oltre
+HEAVY = 6_000_000  # byte: da qui in su un pezzo usa tutti i processori
+FINE = 0.5  # sotto questo un cambio non si nota: il file non si tocca
+BETTER = 0.85  # il file si riscrive solo se il cambio si nota almeno questo tanto meno
+ROOMS = (1.0, 1.0, 1.25, 1.6, 2.0, 2.3, 3.0, 4.0)  # triangoli rispetto al modello di prima: se il cambio si nota ancora se ne concedono di piu'
+EXTRA, SMALL = 4000, 1000  # non oltre tanti triangoli in piu'; e piu' del doppio solo a chi ne aveva meno di `SMALL`
+TINY = (150, 300, 600, 1200)  # chi aveva pochissimi triangoli prova anche con tanti cosi'
+FEW, EXTRA_FEW = 3, 10000  # i pezzi in poche copie possono averne di piu'
+LANDMARKS = {"castle_keep": 26000, "cave_cliff": 26000, "marsh_bell_tower": 16000}  # si vedono da tutta la terra e ci si cammina intorno
+NEAR_ONES = 8  # delle copie della terra, una su tante sta abbastanza vicina da mostrare il primo modello leggero
+EXTRA_ALL = 60000  # e non oltre tanti contando tutte le copie della terra: di solito ne sta in vista un terzo
 MARK = "relod"  # nei dati del LOD1: triangoli chiesti la prima volta, cosi' rifarlo non lo assottiglia
 
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
@@ -59,8 +76,12 @@ def read(path):
     parts = []
     for mesh in info["meshes"]:
         for p in mesh["primitives"]:
-            assert set(p["attributes"]) == set(SHAPES), f"{path}: attributi {set(p['attributes'])}"
-            parts.append((p["material"], values(p["indices"]).reshape(-1, 3).astype(np.int64), {k: values(i) for k, i in p["attributes"].items()}))
+            assert set(SHAPES) - {"TEXCOORD_0"} <= set(p["attributes"]) <= set(SHAPES), f"attributi {set(p['attributes'])}"
+            a = {k: values(i) for k, i in p["attributes"].items()}
+            a.setdefault("TEXCOORD_0", np.zeros((len(a["POSITION"]), 2), np.float32))
+            if a["COLOR_0"].dtype == np.uint8:
+                a["COLOR_0"] = a["COLOR_0"].astype(np.uint16) * 257
+            parts.append((p["material"], values(p["indices"]).reshape(-1, 3).astype(np.int64), a))
     return info, parts
 
 
@@ -104,8 +125,8 @@ def cross(corners):
     return np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
 
 
-def how_seen(corners):
-    """Per ogni triangolo: se si vede da qualche parte, e quanto (0-1) dal lato piu' aperto."""
+def how_seen(corners, both):
+    """Per ogni triangolo: se si vede da qualche parte, e quanto (0-1). Dove `both` e' falso il rovescio non si disegna e non conta."""
     scene = rtcore_scene.EmbreeScene()
     TriangleMesh(scene, corners.astype(np.float32))
     n = cross(corners)
@@ -123,7 +144,8 @@ def how_seen(corners):
             for d in np.stack([ring * np.cos(2.39996 * i), ring * np.sin(2.39996 * i), z], 1):
                 k = np.flatnonzero(solid if count and p == 0 else solid & ~seen)
                 slope = n[k] @ d
-                k, slope = k[abs(slope) > 0.04], slope[abs(slope) > 0.04]
+                ok = (abs(slope) > 0.04) & ((slope > 0) | both[k])
+                k, slope = k[ok], slope[ok]
                 if not len(k):
                     continue
                 start = point[k] + n[k] * (0.0012 * np.sign(slope))[:, None]
@@ -225,66 +247,138 @@ def shorten(job):
     return story, [faces[i] for i in left], [uvs[i] for i in left], left
 
 
-def simplify(place, tint, faces, uvs, shown, late, goal, pool):
-    """Rende (facce, uv, faccia d'origine): circa `goal` triangoli, tolti dove si nota meno in tutto il pezzo."""
+def islands(faces, points):
+    """Il numero dell'isola (una pietra, una foglia) di ogni faccia, da zero senza buchi."""
     links = np.concatenate([faces[:, :2], faces[:, 1:]])
-    label = connected_components(coo_matrix((np.ones(len(links)), links.T), shape=(len(place),) * 2), directed=False)[1][faces[:, 0]]
-    order = np.argsort(label, kind="stable")
-    jobs, homes = [], []
-    for group in np.split(order, np.flatnonzero(np.diff(label[order])) + 1):
-        used, local = np.unique(faces[group], return_inverse=True)
-        corners = [[tuple(q) for q in f] for f in np.round(uvs[group], 5).tolist()]
-        jobs.append((place[used].tolist(), tint[used].tolist(), local.reshape(-1, 3).tolist(), corners, shown[group].tolist()))
-        homes.append((group, used))
-    stories = [[(c * late[g[0]], k) for c, k in s[0]] for s, (g, _) in zip(pool.map(shorten, [(*j, None) for j in jobs], chunksize=64), homes)]
-    moves = np.array(sorted(m for s in stories for m in s))
-    limit = moves[min(len(moves) - 1, np.searchsorted(np.cumsum(moves[:, 1]), max(0, len(faces) - goal))), 0]
-    done = pool.map(shorten, [(*j, sum(c < limit for c, _ in s)) for j, s in zip(jobs, stories)], chunksize=64)
-    kept = [(used[np.array(f)], np.array(u), group[np.array(l)]) for (_, f, u, l), (group, used) in zip(done, homes) if f]
-    return [np.concatenate(x) for x in zip(*kept)]
+    label = connected_components(coo_matrix((np.ones(len(links)), links.T), shape=(points,) * 2), directed=False)[1][faces[:, 0]]
+    return np.unique(label, return_inverse=True)[1].ravel()
 
 
-def lighter(info, parts, seen, shown, goal, pool):
-    """Le parti del LOD1."""
-    corners = np.concatenate([a["POSITION"][t] for _, t, a in parts]).astype(float)
-    wanted = seen | (np.linalg.norm(cross(corners), axis=1) / 2 > BACKING)
-    place, tint, faces, uvs, soft, kind, shows, late, start, base = [], [], [], [], [], [], [], [], 0, 0
-    for material, t, a in parts:
-        mine = slice(start, start + len(t))
-        start += len(t)
-        key = np.concatenate([np.round(a["POSITION"] * 2e4).astype(np.int64), a["COLOR_0"][:, :3].astype(np.int64) // 4], 1)
-        _, first, weld = np.unique(key, axis=0, return_index=True, return_inverse=True)
-        w = weld.ravel()[t]
-        ok = wanted[mine] & (w[:, 0] != w[:, 1]) & (w[:, 1] != w[:, 2]) & (w[:, 0] != w[:, 2])
-        flat = unit(cross(corners[mine][ok]))
-        place.append(a["POSITION"][first])
-        tint.append(a["COLOR_0"][first])
-        faces.append(w[ok] + base)
-        uvs.append(a["TEXCOORD_0"][t[ok]])
-        soft.append(np.einsum("fck,fk->fc", a["NORMAL"][t[ok]], flat).min(1) < 0.9995)
-        kind.append(np.full(ok.sum(), material))
-        shows.append(np.clip(shown[mine][ok], LEAST_SEEN, 1))
-        late.append(np.full(ok.sum(), GRASS if "Grass" in info["materials"][material]["name"] else 1.0))
-        base += len(first)
-    place, tint, faces, uvs, soft, kind, shows, late = map(np.concatenate, (place, tint, faces, uvs, soft, kind, shows, late))
-    place = place.astype(float)
-    f, u, origin = simplify(place, tint[:, :3] / 65535.0, faces, uvs, shows, late, goal, pool)
-    soft, kind = soft[origin], kind[origin]
-    weight = cross(place[f])
-    normal = np.repeat(unit(weight)[:, None], 3, 1)
-    mean = np.zeros_like(place)
+def leaves(place, tint, faces, label):
+    """Le isole piccole fatte di una sfoglia: foglie, fili d'erba, ciuffi di muschio, petali. Guardano da una parte sola, o hanno
+    dritto e rovescio senza niente in mezzo; quelle piu' grandi di un palmo devono anche avere un colore vivo (le scaglie di
+    pietra no). Anche i frutti e i fiori, piccoli e di colore vivo, contano come foglie."""
+    count = label.max() + 1
+    low, high = np.full((count, 3), np.inf), np.full((count, 3), -np.inf)
     for c in range(3):
-        np.add.at(mean, f[soft, c], weight[soft])
-    normal[soft] = unit(mean[f[soft]])
-    made = []
-    for material, _, _ in parts:
-        m = kind == material
-        rows = np.concatenate([place[f[m]].reshape(-1, 3), normal[m].reshape(-1, 3), u[m].reshape(-1, 2), tint[f[m]].reshape(-1, 4)], 1)
-        if len(rows):
-            _, first, back = np.unique(np.round(rows * ([1e4] * 3 + [1e3] * 3 + [1e5] * 2 + [1] * 4)).astype(np.int64), axis=0, return_index=True, return_inverse=True)
-            r = rows[first]
-            made.append((material, back.reshape(-1, 3), {"POSITION": r[:, :3], "NORMAL": r[:, 3:6], "TEXCOORD_0": r[:, 6:8], "COLOR_0": r[:, 8:]}))
-    return made
+        np.minimum.at(low, label, place[faces[:, c]])
+        np.maximum.at(high, label, place[faces[:, c]])
+    size = np.linalg.norm(high - low, axis=1)
+    corners = place[faces] - ((low + high) / 2)[label][:, None]
+    n = cross(corners) / 2
+    area = np.maximum(np.bincount(label, np.linalg.norm(n, axis=1), count), 1e-12)
+    facing = np.linalg.norm(np.stack([np.bincount(label, n[:, k], count) for k in range(3)], 1), axis=1) / area
+    volume = abs(np.bincount(label, np.einsum("ij,ij->i", corners[:, 0], n) / 3, count))
+    colour = np.stack([np.bincount(label, tint[faces].mean(1)[:, k], count) for k in range(3)], 1)
+    lively = 1 - colour.min(1) / np.maximum(colour.max(1), 1e-9) > LIVELY
+    sheet = (facing > ONE_WAY) | (volume < THIN * area**1.5)
+    return (size < LEAF) & sheet & (lively | (size < PALM)) | (size < FRUIT) & lively
+
+
+def keep_cover(place, tint, faces, shown, label, leaf, f, origin):
+    """Le foglie rimaste con pochi triangoli si allargano, e cambiano appena tinta, quanto basta perche' coprano la stessa
+    superficie con lo stesso colore: da lontano il cespuglio resta uguale. Quelle sparite le coprono le vicine dello stesso ciuffo."""
+    place, tint = place.copy(), tint.copy()
+    count = label.max() + 1
+    area = lambda t: np.linalg.norm(cross(place[t]), axis=1) / 2
+    was, now = area(faces) * shown, area(f) * shown[origin]
+    mine, left = label, label[origin]
+    middle = np.stack([np.bincount(mine, place[faces].mean(1)[:, k] * was, count) for k in range(3)], 1) / np.maximum(np.bincount(mine, was, count), 1e-12)[:, None]
+    cell = np.unique(np.floor(middle / CLUMP).astype(np.int64), axis=0, return_inverse=True)[1].ravel()
+    a, b = np.bincount(mine, was, count) * leaf, np.bincount(left, now, count) * leaf
+    alive = b > 0
+    lost = np.bincount(cell, a * ~alive)[cell] / np.maximum(np.bincount(cell, a * alive)[cell], 1e-12)
+    grow = np.where(alive, np.clip(np.sqrt(a * (1 + lost) / np.maximum(b, 1e-12)), 1.0, GROW), 1.0)
+    colour = lambda t, w, who: np.stack([np.bincount(who, tint[t].mean(1)[:, k] * w, count) for k in range(3)], 1) / np.maximum(np.bincount(who, w, count), 1e-12)[:, None]
+    shift = np.where((alive & leaf)[:, None], np.clip(colour(faces, was, mine) / np.maximum(colour(f, now, left), 1.0), 0.6, 1.6), 1.0)
+    owner = np.full(len(place), -1)
+    owner[f] = left[:, None]
+    v = np.flatnonzero(owner >= 0)
+    o = owner[v]
+    place[v] = middle[o] + (place[v] - middle[o]) * grow[o, None]
+    tint[v, :3] = np.clip(tint[v, :3] * shift[o], 0, 65535)
+    return place, tint
+
+
+def weld(a):
+    """I vertici con lo stesso posto e lo stesso colore contano per uno: (primo di ognuno, numero di ogni vertice)."""
+    key = np.concatenate([np.round(a["POSITION"] * 2e4).astype(np.int64), a["COLOR_0"][:, :3].astype(np.int64) // 4], 1)
+    _, first, back = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    return first, back.ravel()
+
+
+def stand_out(corners, colours, label):
+    """Quanto ogni isola spicca su cio' che ha intorno: una finestra nel muro, un frutto tra le foglie si tolgono per ultimi."""
+    count = label.max() + 1
+    area = np.linalg.norm(cross(corners), axis=1) + 1e-12
+    whole = np.bincount(label, area, count)
+    mean = lambda x, who, w, n: np.stack([np.bincount(who, x[:, k] * w, n) for k in range(3)], 1) / np.maximum(np.bincount(who, w, n), 1e-12)[:, None]
+    own, middle = mean(colours, label, area, count), mean(corners.mean(1), label, area, count)
+    cell = np.unique(np.floor(middle / AROUND).astype(np.int64), axis=0, return_inverse=True)[1].ravel()
+    near = mean(own, cell, whole, cell.max() + 1)[cell]
+    return (1 + STANDS_OUT * abs(own - near).max(1))[label]
+
+
+class Cutter:
+    """Un modello ricco pronto da alleggerire: l'ordine in cui togliere i lati si calcola una volta, poi si taglia dove si vuole."""
+
+    def __init__(self, info, parts, seen, shown, colours, pool):
+        self.pool = pool
+        self.materials = [m for m, _, _ in parts]
+        corners = np.concatenate([a["POSITION"][t] for _, t, a in parts]).astype(float)
+        wanted = seen | (np.linalg.norm(cross(corners), axis=1) / 2 > BACKING)
+        rows, start, base = [], 0, 0
+        for material, t, a in parts:
+            mine = slice(start, start + len(t))
+            start += len(t)
+            first, back = weld(a)
+            w = back[t]
+            ok = wanted[mine] & (w[:, 0] != w[:, 1]) & (w[:, 1] != w[:, 2]) & (w[:, 0] != w[:, 2])
+            flat = unit(cross(corners[mine][ok]))
+            soft = np.einsum("fck,fk->fc", a["NORMAL"][t[ok]], flat).min(1) < 0.9995
+            late = np.full(ok.sum(), GRASS if "Grass" in info["materials"][material]["name"] else 1.0)
+            rows.append((a["POSITION"][first].astype(float), a["COLOR_0"][first].astype(float), w[ok] + base, a["TEXCOORD_0"][t[ok]], soft, np.full(ok.sum(), material), np.clip(shown[mine][ok], LEAST_SEEN, 1), late, colours[mine][ok]))
+            base += len(first)
+        self.place, self.tint, self.faces, self.uvs, self.soft, self.kind, self.shown, self.late, colours = map(np.concatenate, zip(*rows))
+        self.label = islands(self.faces, len(self.place))
+        self.leaf = leaves(self.place, self.tint[:, :3], self.faces, self.label)
+        self.late = self.late * stand_out(self.place[self.faces], colours, self.label)
+        self.jobs, self.homes = [], []
+        order = np.argsort(self.label, kind="stable")
+        for group in np.split(order, np.flatnonzero(np.diff(self.label[order])) + 1):
+            used, local = np.unique(self.faces[group], return_inverse=True)
+            corners = [[tuple(q) for q in f] for f in np.round(self.uvs[group], 5).tolist()]
+            self.jobs.append((self.place[used].tolist(), (self.tint[used, :3] / 65535).tolist(), local.reshape(-1, 3).tolist(), corners, self.shown[group].tolist()))
+            self.homes.append((group, used))
+        self.stories = [story for story, *_ in pool.map(shorten, [(*j, None) for j in self.jobs], chunksize=64)]
+
+    def cut(self, goal, green):
+        """Le parti di un modello di circa `goal` triangoli, tolti dove si nota meno in tutto il pezzo. `green` = quanto piu'
+        tardi si tolgono le foglie rispetto alle pietre."""
+        late = np.where(self.leaf[self.label], np.maximum(self.late, green), self.late)
+        stories = [[(c * late[g[0]], k) for c, k in s] for s, (g, _) in zip(self.stories, self.homes)]
+        moves = np.array(sorted(m for s in stories for m in s) or [(0.0, 0)])
+        limit = moves[min(len(moves) - 1, np.searchsorted(np.cumsum(moves[:, 1]), max(0, len(self.faces) - goal))), 0]
+        done = self.pool.map(shorten, [(*j, sum(c < limit for c, _ in s)) for j, s in zip(self.jobs, stories)], chunksize=64)
+        kept = [(used[np.array(f)], np.array(u), group[np.array(l)]) for (_, f, u, l), (group, used) in zip(done, self.homes) if f]
+        f, u, origin = [np.concatenate(x) for x in zip(*kept)]
+        place, tint = keep_cover(self.place, self.tint, self.faces, self.shown, self.label, self.leaf, f, origin)
+        soft, kind = self.soft[origin], self.kind[origin]
+        weight = cross(place[f])
+        normal = np.repeat(unit(weight)[:, None], 3, 1)
+        mean = np.zeros_like(place)
+        for c in range(3):
+            np.add.at(mean, f[soft, c], weight[soft])
+        normal[soft] = unit(mean[f[soft]])
+        made = []
+        for material in self.materials:
+            m = kind == material
+            rows = np.concatenate([place[f[m]].reshape(-1, 3), normal[m].reshape(-1, 3), u[m].reshape(-1, 2), tint[f[m]].reshape(-1, 4)], 1)
+            if len(rows):
+                _, first, back = np.unique(np.round(rows * ([1e4] * 3 + [1e3] * 3 + [1e5] * 2 + [1] * 4)).astype(np.int64), axis=0, return_index=True, return_inverse=True)
+                r = rows[first]
+                made.append((material, back.reshape(-1, 3), {"POSITION": r[:, :3], "NORMAL": r[:, 3:6], "TEXCOORD_0": r[:, 6:8], "COLOR_0": r[:, 8:]}))
+        return made
 
 
 def lean(parts, seen):
@@ -297,24 +391,81 @@ def lean(parts, seen):
     return made
 
 
-def relod(folder, pool):
-    name = os.path.basename(os.path.normpath(folder))
-    rich, light = f"{folder}/{name}.glb", f"{folder}/{name}_LOD1.glb"
-    info, parts = read(rich)
-    before, old = read(light)
+def lighten(source, target, away, copies, pool, slim, grown=1.0):
+    """Riscrive `target` come versione leggera di `source`, con i triangoli che aveva. Prova piu' strade e tiene quella che da
+    `away` metri si nota meno; se nessuna migliora davvero il file resta com'e'. Rende quante volte e' cresciuto; `grown` =
+    quante volte e' cresciuto `source`: chi viene da un modello piu' ricco puo' crescere altrettanto di piu'."""
+    info, parts = read(source)
+    before, old = read(target)
     count = lambda parts: sum(len(t) for _, t, _ in parts)
-    goal = before["meshes"][0].get("extras", {}).get(MARK) or int(count(old) * KEEP)
-    seen, shown = how_seen(np.concatenate([a["POSITION"][t] for _, t, a in parts]).astype(float))
-    made, slim = lighter(info, parts, seen, shown, goal, pool), lean(parts, seen)
-    write(light, info, made, {MARK: goal})
-    if count(slim) < count(parts) * (1 - WORTH):
-        write(rich, info, slim)
-    else:
-        slim = parts
-    print(f"{name}: ricco {count(parts)} -> {count(slim)}, leggero {count(old)} -> {count(made)} triangoli", flush=True)
+    goal = before["meshes"][0].get("extras", {}).get(MARK) or count(old)
+    near, trial = pop_check.model(source), f"{target[:-4]}.prova.glb"
+    first = best = pop_check.compare(near, pop_check.model(target), away)
+    kept = cutter = None
+    if pop_check.weight(first) < FINE:
+        print(f"{os.path.basename(target)}: va gia' bene", flush=True)
+        return 1.0
+    both = np.concatenate([np.full(len(t), info["materials"][m].get("doubleSided", False)) for m, t, _ in parts])
+    seen, shown = how_seen(np.concatenate([a["POSITION"][t] for _, t, a in parts]).astype(float), both)
+    piece = os.path.basename(os.path.dirname(target))
+    extra = LANDMARKS.get(piece, EXTRA_FEW if copies <= FEW else min(EXTRA, EXTRA_ALL / copies))
+    rooms = {*(m * grown for m in ROOMS), *(n / goal for n in TINY)}
+    for step, more in enumerate((*ROOMS, *sorted(m for m in rooms if m > ROOMS[-1]))):
+        if (more - 1) * goal > extra or (more > 2.3 * grown and goal > SMALL and piece not in LANDMARKS):
+            break
+        greens = (GREENEST,) if step == 1 else (*GREENS, GREENEST) if step > 1 else GREENS
+        if step == 1 and best["mosso"] > pop_check.MOVED:
+            continue
+        if seen.sum() <= goal * more:
+            tries = [lean(parts, seen)]
+        else:
+            cutter = cutter or Cutter(info, parts, seen, shown, near[2].mean(1)[:, :3] ** (1 / 2.2), pool)
+            tries = [cutter.cut(int(goal * more), g) for g in greens]
+        for made in tries:
+            write(trial, info, made, {MARK: goal})
+            row = pop_check.compare(near, pop_check.model(trial), away)
+            if pop_check.weight(row) < pop_check.weight(best) * (BETTER if made is tries[0] else 1):
+                best, kept = row, made
+        if not pop_check.to_redo(best) or seen.sum() <= goal * more:
+            break
+    if kept is not None:
+        write(target, info, kept, {MARK: goal})
+    if os.path.exists(trial):
+        os.remove(trial)
+    if slim and count(lean(parts, seen)) < count(parts) * (1 - WORTH):
+        write(source, info, lean(parts, seen))
+    tell = pop_check.tell
+    print(f"{os.path.basename(target)}: {tell(first)} -> {tell(best)}{' DA RIFARE' if pop_check.to_redo(best) else ''}, triangoli {count(old)} -> {count(kept or old)}", flush=True)
+    return max(1.0, count(kept or old) / goal)
+
+
+class Alone:
+    """Un Pool di uno: per i pezzi piccoli conviene farne uno per processore."""
+
+    @staticmethod
+    def map(work, jobs, chunksize=1):
+        return [work(j) for j in jobs]
+
+
+def relod(job, pool=Alone):
+    folder, steps, copies, slim = job
+    path = f"{folder}/{os.path.basename(os.path.normpath(folder))}"
+    try:
+        grown = 1.0
+        for i, away in enumerate(steps):
+            grown = lighten(f"{path}{('', '_LOD1')[i]}.glb", f"{path}_LOD{i + 1}.glb", away, copies if i else copies / NEAR_ONES, pool, slim and i == 0, grown)
+    except (AssertionError, FileNotFoundError, IndexError, json.JSONDecodeError) as error:
+        print(f"{folder}: saltato ({error!r})", flush=True)
 
 
 if __name__ == "__main__":
+    asked, copies = pop_check.catalogue()
+    pieces = [p.rstrip("/") for p in sys.argv[1:] if p != "--slim"]
+    jobs = [(p, asked.get(os.path.basename(p), pop_check.usual(p)), copies.get(os.path.basename(p), 1), "--slim" in sys.argv) for p in pieces]
+    heavy = lambda job: os.path.getsize(f"{job[0]}/{os.path.basename(job[0])}.glb") > HEAVY
     with Pool() as workers:
-        for piece in sys.argv[1:]:
-            relod(piece, workers)
+        for _ in workers.imap_unordered(relod, [j for j in jobs if not heavy(j)]):
+            pass
+        for job in jobs:
+            if heavy(job):
+                relod(job, workers)
