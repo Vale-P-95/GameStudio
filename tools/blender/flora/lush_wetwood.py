@@ -10,7 +10,7 @@ card, and normals that belong to the mass and not to the card.
 import math
 
 import numpy as np
-from atlas import Piece, edge_of
+from atlas import Piece, edge_of, own_tone
 from make_tree import UP, unit
 from PIL import Image, ImageDraw, ImageFilter
 from tree_textures import lerp
@@ -119,7 +119,11 @@ def lobed_leaf(piece, heart, outline, ribs, colour, vein, width=2.0, bands=6, sh
     """A leaf whose veins spread from `heart` (maple, heart, kidney): every panel between two veins
     has a lit flank and a shaded one. `ribs` are the ends of the main veins."""
     if shadow:
+        # One leaf of a spray: its own green, and veins that stand out of it.
         shade_under(piece, outline, shadow, 0.016)
+        colour = own_tone(colour, heart)
+        vein = lerp(vein, colour, 0.15)
+        relief *= 1.35
     aspect = piece.w / piece.h
 
     def way(p):

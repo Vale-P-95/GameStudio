@@ -8,6 +8,7 @@ render_mode cull_disabled, alpha_to_coverage;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/leaf_tones.gdshaderinc"
 
 group_uniforms surface;
 uniform sampler2D leaves_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -44,6 +45,7 @@ varying float v_open;
 varying float v_tone;
 varying flat vec3 v_tint;
 varying float v_gap;
+varying float v_patch;
 
 void vertex() {
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
@@ -61,6 +63,7 @@ void vertex() {
 		v_gap = smoothstep(1.35 - cloud_gaps * 1.6, 1.75 - cloud_gaps * 1.2, field);
 	}
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_patch = leaf_patch(world);
 	vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
 	float shake = sin(TIME * 5.3 + COLOR.b * 40.0 + dot(world, vec3(1.7, 2.3, 1.1)));
 	offset += vec3(shake, shake * 0.6, -shake) * flutter * wind_field.z * COLOR.g;
@@ -83,15 +86,17 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = texel;
 
 	vec3 paint = tex.rgb * v_tint;
+	paint *= leaf_relief_tone(leaves_tex, tex.rgb, UV, mip) * patch_tone(clamp(v_patch * 0.75 + (v_tone - 0.5) * 0.9, -1.0, 1.0));
 	paint *= 1.0 + (v_tone - 0.5) * tone_variation;
 	// Some sprays lean to gold, some to green.
 	paint *= mix(vec3(1.06, 1.0, 0.86), vec3(0.94, 1.02, 1.04), fract(v_tone * 7.0));
 	float open_part = smoothstep(0.15, 0.85, v_open);
 	paint *= mix(deep_tint, vec3(1.0), open_part);
 	paint *= mix(vec3(1.0), sunny_tint * 1.12, smoothstep(0.75, 1.0, v_open));
-	ALBEDO = clamp(paint, 0.0, 1.0);
 	// Godot turns the normal of back faces: the clump normal is right on both sides.
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
+	paint *= mass_tone((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y, open_part);
+	ALBEDO = clamp(paint, 0.0, 1.0);
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 	AO = mix(0.70, 1.0, open_part);

@@ -83,6 +83,9 @@ const LEAF_LOOK := {
 		"light_tint": Vector3(0.98, 0.95, 0.82),
 		"through_strength": 0.22,
 		"edge_dissolve": 0.0,
+		# Petals and fruits share these sheets: they keep more of their own colour.
+		"patch_variation": 0.5,
+		"mass_depth": 0.6,
 	},
 	"maple":
 	{
@@ -116,6 +119,8 @@ const LEAF_LOOK := {
 		"mid_tint": Color(0.80, 0.86, 0.80),
 		"light_tint": Vector3(1.46, 1.36, 0.98),
 		"through_strength": 0.3,
+		# Needles are fine lines already: more relief would turn them into stripes.
+		"leaf_relief": 0.3,
 	},
 }
 
