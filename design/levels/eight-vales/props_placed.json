@@ -8,15 +8,15 @@
  },
  {
   "k": "mountain_steamer_oven",
-  "x": 2.3,
-  "z": 0.1,
+  "x": 2.24,
+  "z": 0.43,
   "yaw": 90.0,
   "zone": "village"
  },
  {
   "k": "mountain_rice_sacks",
-  "x": 0.6,
-  "z": -7.4,
+  "x": 0.41,
+  "z": -7.49,
   "yaw": 51.6,
   "zone": "village"
  },
@@ -29,8 +29,8 @@
  },
  {
   "k": "mountain_parasol",
-  "x": 23.48,
-  "z": 4.61,
+  "x": 23.73,
+  "z": 4.94,
   "yaw": -210.1,
   "zone": "village"
  },
@@ -64,8 +64,8 @@
  },
  {
   "k": "mountain_water_yoke",
-  "x": 11.27,
-  "z": -16.4,
+  "x": 11.42,
+  "z": -16.69,
   "yaw": 39.4,
   "zone": "village"
  },
@@ -92,8 +92,8 @@
  },
  {
   "k": "mountain_incense_burner",
-  "x": 2.44,
-  "z": -51.53,
+  "x": 2.9,
+  "z": -51.32,
   "yaw": 90.0,
   "zone": "village"
  },
@@ -106,8 +106,8 @@
  },
  {
   "k": "mountain_tablet_rack",
-  "x": 4.3,
-  "z": -56.62,
+  "x": 4.07,
+  "z": -56.71,
   "yaw": 73.3,
   "zone": "village"
  },
@@ -225,8 +225,8 @@
  },
  {
   "k": "mountain_cloud_shrub",
-  "x": 28.2,
-  "z": -16.0,
+  "x": 28.52,
+  "z": -16.29,
   "yaw": 67.8,
   "zone": "village"
  },
@@ -267,8 +267,8 @@
  },
  {
   "k": "mountain_rock_blooms",
-  "x": 26.44,
-  "z": -0.52,
+  "x": 26.95,
+  "z": -0.37,
   "yaw": 147.7,
   "zone": "village"
  },
