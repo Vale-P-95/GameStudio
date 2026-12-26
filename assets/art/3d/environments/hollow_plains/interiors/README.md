@@ -117,6 +117,9 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `paper_shop` | Scrivenhold, bottega dei cartai | 8,4 x 11,0 x 4,1 | 343.778 | 12 | fuori, `paper_loft` |
 | `windmill_base` | Mulino di pietra, macine e letto del mugnaio | 7,8 x 7,8 x 4,6 | 203.127 | 17 | fuori, `windmill_top` |
 | `windmill_top` | Mulino di pietra, soffitta degli ingranaggi | 7,8 x 7,8 x 5,0 | 134.803 | 16 | `windmill_base`, fuori |
+| `hp_row_parlour` | Case a schiera del borgo, cucina di una famiglia di sette | 7,2 x 6,4 x 2,7 | 241.646 | 31 | fuori |
+| `hp_row_workroom` | Case a schiera del borgo, bottega della cappellaia | 7,2 x 6,4 x 2,7 | 283.204 | 12 | fuori |
+| `hp_post_mill` | Mulino di legno su palo | 7,4 x 6,6 x 4,6 | 260.557 | 12 | fuori |
 
 ## Misure: tutto sta su Wren
 
@@ -131,6 +134,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
 - **Narrows, seconda serie** (`_70.py` ... `_77.py`, senza la 75), a misura: osservatorio 32,7 m²; casa del guardiano 24,3; veleria 26,1; torre delle maree 22; casa della banchina 24,6; casa degli aquiloni 19,1; casa rosa 25,6 m² percorribili.
 - **Floe, seconda serie** (`_78.py`, `_79.py`), a misura: casa lunga di ossa 29,2 m²; officina delle slitte 19,5 m² percorribili.
+- **Hollow Plains, case a schiera e mulini di legno** (`_80.py`, `_82.py`), a misura: casa di famiglia 15,2 m²; casa della cappellaia 17; mulino su palo 19,7 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
 - **Altre case dei boscaioli di Cedar Deep** (`_58.py` ... `_61.py`), a misura: infermeria 20,7 m²; dispensa fredda 14,3 m²; intagliatori 22,9 m²; casa dei bambini 23 m² percorribili.
@@ -198,6 +202,7 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
 `InteriorVisits` (`src/levels/interiors/interior_visits.gd`) porta Wren dentro e fuori: la stanza si costruisce quando si entra e si libera quando si esce, quindi all'aperto non pesa.
 
 - **Hollow Plains**: campo `room` nelle voci `doors` e `ways` di `hollow_plains_objects.json`.
+  Le case a schiera alternano `hp_row_parlour` e `hp_row_workroom` per tipo di casa; nel mulino di legno si entra dalla porta dietro, in cima alla scala.
   Il mulino di pietra ha due ante: quella a terra dà su `windmill_base`, quella sul ballatoio su `windmill_top`. Dei due granai tondi
   (`data/zones/granai.json`) si entra nel primo, `granary_round_a`, salendo la scala a pioli; l'altro ha l'anta chiusa.
 - **Scrivenhold**: `ways` di `hold_paper_bindery` in `scrivenhold_objects.json`, sulla bottega dei cartai (`paper_shop`, con la soffitta `paper_loft`).
