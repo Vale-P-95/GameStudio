@@ -65,7 +65,8 @@ const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
 const SNOW_ALBEDO := "res://assets/art/environments/terrain/terrain_snow_albedo.png"
 const ROCK_LOOK := {
 	"rock": "floe_lichen_rock",
-	"rock_tint": Vector3(0.62, 0.68, 0.82),
+	"rock_tint": Vector3(0.80, 0.78, 0.84),
+	"rock_hue": 0.4,
 	"rock_metres": 4.0,
 	"rock_depth": 0.28,
 	"shadow_tint": Color(0.46, 0.52, 0.72),

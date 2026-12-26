@@ -60,6 +60,19 @@ const SANDSTONE := {
 	"library_depth": 0.2,
 	"library_grow": 0.0
 }
+## The spur of the ice cave is brown rock, but its model asks for the bone: only its grain was
+## there. The blue in these colours takes the red out of the paint of the model, as on the board.
+const FLOE_SPUR := "floe_rupe_spur"
+const FLOE_SPUR_ROCK := {
+	"stone": "#D2E6FF",
+	"deep": "#A2B2CC",
+	"dust": "#D2DCEE",
+	"library": "floe_lichen_rock",
+	"library_metres": 4.0,
+	"library_depth": 0.22,
+	"library_grow": 0.0,
+	"library_hue": 0.15
+}
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
 ## Trunks and limbs of the village trees that wear a bark of tools/art/bark: the name follows.
@@ -100,7 +113,7 @@ const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
 static var _inks: Dictionary[String, ShaderMaterial] = {}
-static var _sandstone: ShaderMaterial
+static var _carved: Dictionary[Dictionary, ShaderMaterial] = {}
 static var _floe_snow: StandardMaterial3D
 static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
 
@@ -123,7 +136,9 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	if found != null and level == 0:
 		_add_outline(found, _ink_of(piece.get_slice("_", 0)))
 	_add_floe_surfaces(found)
-	_carve_sandstone(found)
+	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
+	if piece == FLOE_SPUR:
+		_carve(found, "M_HP_FloeBone", FLOE_SPUR_ROCK)
 	if FLOE_SNOWY.any(piece.begins_with):
 		_lay_floe_snow(found)
 	if found != null:
@@ -254,18 +269,19 @@ static func _add_floe_surfaces(target: Mesh) -> void:
 			target.surface_set_material(i, _floe_material(plain.resource_name))
 
 
-## The sandstone of the Plains keeps the beds painted on its vertices and takes grain, breaks and
-## their shade from the library.
-static func _carve_sandstone(target: Mesh) -> void:
+## A rock modelled by itself keeps the colours painted on its vertices and takes grain, breaks and
+## their shade from the library: the surface `label` wears `look` (see LandDressing.stone_material).
+static func _carve(target: Mesh, label: String, look: Dictionary) -> void:
 	for i in target.get_surface_count() if target != null else 0:
 		var plain := target.surface_get_material(i)
-		if plain == null or plain.resource_name != SANDSTONE_MATERIAL:
+		if plain == null or plain.resource_name != label:
 			continue
-		if _sandstone == null:
-			_sandstone = LandDressing.stone_material(SANDSTONE)
-			_sandstone.resource_name = SANDSTONE_MATERIAL
-			_sandstone.set_shader_parameter("lichen", 0.0)
-		target.surface_set_material(i, _sandstone)
+		if not _carved.has(look):
+			var rock := LandDressing.stone_material(look)
+			rock.resource_name = label
+			rock.set_shader_parameter("lichen", 0.0)
+			_carved[look] = rock
+		target.surface_set_material(i, _carved[look])
 
 
 ## The crust on the ice plates: the snow of the ground, laid from above, over the shades painted

@@ -20,6 +20,8 @@ uniform float moss_metres = 1.5;
 // Stretch of the drawing by axis: the upright slabs become squat blocks where y is above 1.
 uniform vec3 rock_shape = vec3(1.0);
 uniform vec3 rock_tint = vec3(1.0);
+// How much of the hue of the texture stays: 1 = all, 0 = its light and dark alone.
+uniform float rock_hue : hint_range(0.0, 1.0) = 1.0;
 // Breadth and breaks in height of the broad folds: 1 leaves them long and upright.
 uniform vec2 fold_shape = vec2(1.0);
 uniform vec3 moss_light : source_color = vec3(0.50, 0.55, 0.22);
@@ -154,7 +156,8 @@ void fragment() {
 	// Close by the drawing of the texture, from afar the one of the big folds.
 	// A rock with true depth keeps its own drawing at every distance.
 	float own = rock_depth > 0.0 ? 0.72 + 0.20 * near : 0.45 + 0.30 * near;
-	vec3 paint = mix(coarse.rgb, rock.rgb, own) * rock_tint;
+	vec3 paint = mix(coarse.rgb, rock.rgb, own);
+	paint = mix(vec3(dot(paint, vec3(0.30, 0.55, 0.15))), paint, rock_hue) * rock_tint;
 	if (rock_depth > 0.0) {
 		paint *= mix(0.55, 1.12, smoothstep(0.10, 0.62, rock.a));
 	}
