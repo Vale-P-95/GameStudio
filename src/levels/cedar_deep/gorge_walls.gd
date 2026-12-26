@@ -10,7 +10,7 @@ const MATERIALS := "res://assets/art/environments/materials/gorge/"
 ## Rocks of the 3D library (assets/art/environments/library3d/): height and depth of their own.
 const LIBRARY := "res://assets/art/environments/library3d/%s"
 ## A boulder is smaller than one drawing of the wall: it wears a finer and shallower one.
-const BOULDER_LOOK := {"rock_metres": 2.0, "rock_depth": 0.12}
+const BOULDER_LOOK := {"rock_metres": 3.0, "rock_depth": 0.14}
 const BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_boulders.json"
 ## A stone smaller than this does not stop the player (radius, m).
 const STEP_OVER := 0.5

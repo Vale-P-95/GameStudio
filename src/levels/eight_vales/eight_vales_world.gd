@@ -62,9 +62,11 @@ const ROCK_TILES := {"gorge": 4, "edge": 6, "crag": 5}
 ## The walls wear the slate of the plate, the same that shows on the steep ground around them.
 const ROCK_LOOK := {
 	"rock": "vales_cliff",
-	"rock_metres": 4.0,
-	"rock_depth": 0.28,
-	"rock_tint": Vector3(0.86, 0.88, 0.98),
+	"rock_metres": 7.0,
+	"rock_depth": 0.32,
+	"rock_hue": 0.4,
+	"crease_light": 0.74,
+	"rock_tint": Vector3(1.06, 1.08, 1.34),
 	"moss_gain": 0.06,
 	"moss_metres": 5.0,
 	"moss_light": Color("#84B162"),
