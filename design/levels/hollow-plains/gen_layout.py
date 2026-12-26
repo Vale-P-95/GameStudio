@@ -226,7 +226,7 @@ def flatten(h, X, Z, cx, cz, r, margin):
 def seat_walls(items, h):
     """Muri di contenimento e scale: la cima resta a filo del terreno che reggono, qualunque sia il piede.
     Le mura di cresta poggiano invece sul punto piu' basso della loro campata."""
-    spec = dict(wall_retain_250=(2.5, 1.2, 0.12), wall_retain_120=(1.2, 1.2, 0.12), stairs_ramp=(2.5, 4.4, 0.0), stairs_worn=(3.25, 4.4, -0.14), stairs_wide=(1.0, 2.2, 0.0))
+    spec = dict(wall_retain_250=(2.5, 1.2, 0.12), wall_retain_120=(1.2, 1.2, 0.12), stairs_ramp=(2.5, 4.4, 0.0), stairs_worn=(3.25, 4.4, -0.14), stairs_wide=(1.0, 2.2, 0.0), stairs_borgo=(0.0, 0.0, 0.0))
     court = hill_top()                                             # le quote del borgo si contano da qui
     for i in items:
         a = math.radians(i["yaw"])

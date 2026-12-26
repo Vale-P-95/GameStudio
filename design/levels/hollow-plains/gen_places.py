@@ -17,7 +17,7 @@ FOOT = dict(
     house_aframe=(-2.55, -2.7, 2.55, 3.0), house_b=(-3.55, -2.62, 3.55, 2.71), house_bridge=(-4.35, -1.6, 4.35, 1.6),
     house_courtyard=(-3.7, -3.6, 3.7, 3.5), house_hill=(-4.2, -2.4, 4.2, 1.85), house_long=(-4.55, -2.62, 4.71, 2.72),
     house_stepped=(-3.4, -3.2, 3.35, 2.6), house_thatch=(-3.55, -2.62, 3.71, 2.72), house_tower=(-2.1, -2.1, 3.0, 2.24),
-    house_twin=(-2.3, -2.3, 4.9, 2.3), house_wavy=(-4.3, -2.55, 4.3, 2.05), inn=(-3.6, -2.85, 4.82, 3.73),
+    house_twin=(-2.3, -2.3, 4.9, 2.3), house_wavy=(-4.3, -2.55, 4.3, 2.05), house_burrow=(-4.1, -2.0, 4.4, 2.1), inn=(-3.6, -2.85, 4.82, 3.73),
     market_hall=(-3.18, -3.18, 3.18, 3.18), castle_keep=(-7.4, -7.4, 8.4, 8.2), ruined_tower=(-2.45, -2.45, 2.45, 2.45), shop_bakery=(-2.6, -2.55, 3.75, 2.95),
     shop_cartwright=(-3.57, -2.27, 3.57, 2.27), shop_dyer=(-2.05, -2.05, 2.8, 3.2), shop_herbalist=(-2.2, -2.2, 3.4, 2.2),
     shop_potter=(-3.35, -1.95, 3.9, 3.3), shop_smithy=(-3.85, -2.15, 3.1, 2.15), washhouse=(-3.3, -2.2, 3.3, 2.2),
@@ -166,7 +166,7 @@ def corners(item):
 # comignoli accesi: bocca della canna nel modulo (x, alto, z), misurata sui modelli. Fumano solo i luoghi abitati:
 # nel Villaggio Vuoto i camini sono spenti
 CHIMNEYS = dict(
-    house_courtyard=(2.6, 5.0, -2.6), house_hill=(2.6, 4.45, -0.2), house_stepped=(-1.2, 7.5, -2.4), house_wavy=(3.0, 4.75, -1.0), inn=(-3.6, 9.8, -0.2),
+    house_courtyard=(2.6, 5.0, -2.6), house_hill=(2.6, 4.45, -0.2), house_stepped=(-1.2, 7.5, -2.4), house_wavy=(3.0, 4.75, -1.0), house_burrow=(-1.9, 4.5, -0.9), inn=(-3.6, 9.8, -0.2),
     row_house_4x1_a=(1.2, 6.0, -0.8), row_house_4x2_d=(-1.2, 8.3, -0.8), row_house_4x2_f=(-1.2, 8.3, -0.8), row_house_6x2_a=(2.4, 8.3, -0.8),
     row_house_6x2_c=(2.4, 8.3, -0.8), shop_bakery=(1.2, 6.1, -0.8), shop_herbalist=(-1.6, 6.0, -0.8), shop_smithy=(-3.0, 7.5, 0.2),
 )

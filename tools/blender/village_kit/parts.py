@@ -279,7 +279,7 @@ def ivy_leaf(mb, R, p, n, q, col, roll=None, back=True):
     U = lambda x, z: uv(PLASTER, .5+x*.05, .5+z*.05)
     with tint(mb, col):
         if C.lod:
-            q *= (1, 1.35, 2.2)[C.lod]; mb.add([P_(0, .1, 0), P_(-.52, -.35, .02), P_(0, -1, 0), P_(.52, -.35, .02)], [(3, 2, 1, 0)], [U(0, 0)]*4, [c(.7), c(.95), c(1.), c(.9)], smooth=False); return
+            q *= (1, 1.15, 1.5)[C.lod]; mb.add([P_(0, .1, 0), P_(-.52, -.35, .02), P_(0, -1, 0), P_(.52, -.35, .02)], [(3, 2, 1, 0)], [U(0, 0)]*4, [c(.7), c(.95), c(1.), c(.9)], smooth=False); return
         if (mb.M @ p).z > 4.2:                                                                     # in alto bastano tre lobi: sei triangoli
             vs = [P_(0, -.30, .10)]+[P_(x, z, -.2*abs(x)) for x, z in LEAF6]; mb.add(vs, [(0, 1+i, 1+(i+1) % 6) for i in range(6)]+rear(6), [U(0, 0)]*7, [c(1.1), c(.62), c(.9), c(.74), c(1.), c(.74), c(.9)], smooth=False); return
         ring = [P_(x, z, -.10*abs(x)*2) for x, z in LEAF]; k = len(ring)
@@ -302,7 +302,7 @@ def vines(mb, R, roots, zmax, d=.16, spread=.30, dens=2.4, cols=IVY, lim=None):
         while z < top:
             a = a*.86+R.gauss(0, spread*.55); st = .30 if z < 4.2 else .5; a = max(-1.0, min(1.0, a)); a = abs(a)*.6 if lim and x < lim[0]+.12 else -abs(a)*.6 if lim and x > lim[1]-.12 else a; x += math.sin(a)*st; z += math.cos(a)*st; q1 = Vector((x, -d*R.uniform(.6, .9), z)); fade = 1-(z/top)**3*.6
             if C.lod < 2 and g < 2: twig(mb, q0, q1, .026*fade+.007, .024*fade+.006)
-            q0 = q1; m = dens*fade*st/.30*(1.25 if z < zmax*.45 else .9)*L3(1, .55, .16)
+            q0 = q1; m = dens*fade*st/.30*(1.25 if z < zmax*.45 else .9)*L3(1, .8, .4)
             for _ in range(int(m)+(R.random() < m-int(m))): ivy_leaf(mb, R, (x+R.gauss(0, .15), -d*R.uniform(.85, 1.35), z+R.gauss(0, st*.43)), (R.gauss(0, .30), -1, R.gauss(.15, .22)), R.uniform(.13, .27), R.choice(cols), back=not lim or not lim[0]+.5 < x < lim[1]-.5)
             if g < 2 and R.random() < .13: todo.append((x, z, min(zmax, z+R.uniform(1.2, 3.8)), g+1))
 def flowers(mb, R, pts, col='#C9607A'):
