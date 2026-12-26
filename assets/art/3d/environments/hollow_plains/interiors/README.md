@@ -22,7 +22,7 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `inn_landing` | Locanda, pianerottolo | 10,08 x 4,2 x 2,97 | 136.972 | 12 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
 | `inn_guest` | Locanda, camera | 7,4 x 6,2 x 4,8 | 87.553 | 34 | `inn_landing` |
 | `inn_attic` | Locanda, camerata | 10,1 x 7,1 x 4,2 | 123.911 | 31 | `inn_landing` |
-| `inn_cellar` | Locanda, cantina | 10,1 x 7,2 x 3,9 | 148.154 | 42 | `inn_common`, fuori |
+| `inn_cellar` | Locanda, cantina | 10,1 x 7,2 x 3,9 | 199.969 | 42 | `inn_common`, fuori |
 | `tithe_barn` | Granaio delle decime | 12,0 x 6,0 x 7,0 | 232.012 | 21 | fuori |
 | `barn_cellar` | Granaio, cantina | 9,1 x 5,8 x 3,4 | 190.350 | 23 | fuori |
 | `cooperage` | Bottaio | 10,4 x 8,6 x 5,1 | 121.769 | 25 | fuori |
@@ -85,12 +85,12 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `ev_pavilion_room` | Eight Vales, padiglione ottagonale | 6,83 x 6,83 x 4,56 | 148.836 | 11 | fuori |
 | `nr_loft_room` | Narrows, casa alta, stanza sul mare | 6,8 x 5,9 x 4,05 | 331.891 | 31 | fuori |
 | `nr_net_store` | Narrows, casa alta, magazzino delle reti | 6,4 x 5,6 x 2,85 | 218.684 | 24 | fuori |
-| `nr_drum_house` | Narrows, casa dei tamburi | 6,2 x 5,6 x 2,8 | 162.633 | 31 | fuori, `nr_drum_up` |
-| `nr_drum_up` | Narrows, casa dei tamburi, piano di sopra | 6,2 x 5,6 x 3,95 | 244.327 | 16 | `nr_salt_up`, `nr_drum_house` |
+| `nr_drum_house` | Narrows, casa dei tamburi | 6,2 x 5,6 x 2,8 | 220.827 | 31 | fuori, `nr_drum_up` |
+| `nr_drum_up` | Narrows, casa dei tamburi, piano di sopra | 6,2 x 5,6 x 3,95 | 271.543 | 16 | `nr_salt_up`, `nr_drum_house` |
 | `nr_salt_house` | Narrows, casa del sale | 6,4 x 5,5 x 2,75 | 184.236 | 43 | fuori, `nr_salt_up` |
 | `nr_salt_up` | Narrows, casa del sale, piano di sopra | 6,4 x 5,5 x 3,95 | 211.328 | 16 | `nr_drum_up`, `nr_salt_house` |
-| `nr_shell_shop` | Narrows, bottega delle conchiglie | 6,4 x 5,8 x 2,8 | 361.785 | 44 | fuori, `nr_shell_up` |
-| `nr_shell_up` | Narrows, bottega delle conchiglie, piano di sopra | 6,6 x 5,8 x 4,45 | 326.339 | 10 | `nr_shell_shop` |
+| `nr_shell_shop` | Narrows, bottega delle conchiglie | 6,4 x 5,8 x 2,8 | 466.709 | 44 | fuori, `nr_shell_up` |
+| `nr_shell_up` | Narrows, bottega delle conchiglie, piano di sopra | 6,6 x 5,8 x 4,45 | 326.217 | 10 | `nr_shell_shop` |
 | `nr_hull_cabin` | Narrows, cabina nello scafo | 7,84 x 5,71 x 3,54 | 200.021 | 32 | fuori |
 | `nr_observatory` | Narrows, osservatorio, sala del telescopio | 8,6 x 8,6 x 6,9 | 320.527 | 10 | fuori, `nr_observer_home` |
 | `nr_observer_home` | Narrows, osservatorio, casa del guardiano | 8,2 x 6,6 x 3,6 | 342.100 | 17 | `nr_observatory` |
@@ -138,6 +138,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Floe, seconda serie** (`_78.py`, `_79.py`), a misura: casa lunga di ossa 29,2 m²; officina delle slitte 19,5 m² percorribili.
 - **Hollow Plains, case a schiera e mulini di legno** (`_80.py`, `_82.py`), a misura: casa di famiglia 15,2 m²; casa della cappellaia 17; mulino su palo 19,7 m² percorribili.
 - **Scrivenhold, seconda serie** (`_83.py`, `_84.py`), a misura: guardiano della chiusa 24,2 m²; alloggio dei copisti 27,6 m² percorribili.
+- **Scale interne** (`_85.py`): `nr_drum_house` e `nr_shell_shop` salgono ad angolo in un vano aperto nel soffitto, larghe 1,02 m; `inn_cellar` ha sei gradini di pietra. Nel generatore `rm.sgombro` elenca i rettangoli senza oggetti sciolti; nel JSON `cam_top` dice fin dove sale la telecamera in un vano aperto. Il solaio attorno al vano va messo anche nei volumi semplici (`rm.box`), o la telecamera ci passa attraverso.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
 - **Altre case dei boscaioli di Cedar Deep** (`_58.py` ... `_61.py`), a misura: infermeria 20,7 m²; dispensa fredda 14,3 m²; intagliatori 22,9 m²; casa dei bambini 23 m² percorribili.

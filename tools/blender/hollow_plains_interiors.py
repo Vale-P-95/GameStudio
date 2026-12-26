@@ -185,10 +185,13 @@ def gable_boards(mb, R, x, f, y0, y1, zf, col, z0=0., n=16, t=.05):
         P = P if f > 0 else P[::-1]; reg = R.choice(W_PAINT); q = R.uniform(.84, 1.); k = len(P); U = [uv(reg, .1+.4*(z-z0), .15+.7*(y-a)/(b-a)) for y, z in P]
         with tint(mb, c): mb.add([(x+f*t/2, y, z) for y, z in P]+[(x-f*t/2, y, z) for y, z in P], [tuple(range(k)), tuple(range(2*k-1, k-1, -1))]+[(k+j, k+(j+1) % k, (j+1) % k, j) for j in range(k)], U*2, [q]*k+[.6*q]*k, smooth=False)
 def on_in(mb, r, deg, z=0.): a = math.radians(deg); return put(mb, r*math.cos(a), r*math.sin(a), z, deg-90)
-def rim(rm, R, bound, col, stones=None, t=.22, skip_door=None):
+def rim(rm, R, bound, col, stones=None, t=.22, skip_door=None, hole=None):
     """Bordo basso della stanza: trave o corso di pietre, perche' il taglio a pareti nascoste resti finito."""
     mb = rm.g['Base']; kx, ky = (1+.18/max(abs(q[i]) for q in bound) for i in (0, 1))
-    if stones: under(mb, [(x*kx, y*ky) for x, y in bound], '#4A4038', -.045)
+    if stones and hole:                                                                             # il fondo lascia aperto il vano della scala, altrimenti copre i gradini
+        ex, ey = (max(abs(q[i]) for q in bound)*k for i, k in ((0, kx), (1, ky)))
+        for f in ((-ex, hole[0], -ey, ey), (hole[1], ex, -ey, ey), (hole[0], hole[1], -ey, hole[2]), (hole[0], hole[1], hole[3], ey)): under(mb, rect_poly(*f), '#4A4038', -.045)
+    elif stones: under(mb, [(x*kx, y*ky) for x, y in bound], '#4A4038', -.045)
     for a, b in zip(bound, bound[1:]+bound[:1]):
         L = math.dist(a, b); an = math.atan2(b[1]-a[1], b[0]-a[0]); nx, ny = math.sin(an), -math.cos(an)
         if stones:
