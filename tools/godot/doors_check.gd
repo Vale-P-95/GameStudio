@@ -11,6 +11,7 @@ const LANDS := {
 	"floe": ["cedar_deep", "floe"],
 	"hollow_plains": ["hollow_plains"],
 	"scrivenhold": ["hollow_plains", "cedar_deep", "scrivenhold"],
+	"eight_vales": ["hollow_plains", "eight_vales"],
 }
 ## Objects farther than this from every building are left out (m).
 const NEAR := 14.0
