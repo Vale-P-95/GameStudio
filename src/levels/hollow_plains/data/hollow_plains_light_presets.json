@@ -25,19 +25,19 @@
   "sky_light": 0.5,
   "ground_drop": 0.4,
   "lamp_day": 0.9,
-  "grade": {"contrast": 0.26, "depth": 0.26, "pivot": 0.66, "umber": 0.6, "shadow": [0.005, 0.006], "light": [-0.001, -0.003], "saturation": 0.8, "sea_sky": 1.7},
+  "grade": {"contrast": 0.26, "depth": 0.26, "pivot": 0.66, "umber": 0.42, "shadow": [0.004, 0.004], "light": [-0.001, 0.001], "saturation": 0.92, "sea_sky": 1.7, "leaf": [0.9, 0.15]},
   "keys": [
-   {"hour": 0.0, "preset": "plains_night", "horizon_curve": 0.7},
-   {"hour": 5.0, "preset": "plains_night", "horizon_curve": 0.7},
-   {"hour": 6.3, "preset": "plains_edge", "sky_top": "#5C6CA6", "sky_horizon": "#FFA25C", "cloud_light": "#FFE4BC", "light_color": "#FF9E52", "ambient_color": "#7670B4", "fog_color": "#EFC596", "fog_density": 0.001, "ambient_energy": 0.55, "energy": 1.25, "horizon_curve": 0.7},
-   {"hour": 7.8, "preset": "plains_morning", "sky_top": "#93B0C0", "sky_horizon": "#F8E2AE", "cloud_light": "#FFF3D6", "light_color": "#FFCB7D", "ambient_color": "#B9A993", "fog_color": "#F1D7A4", "fog_density": 0.0007, "horizon_curve": 0.7},
-   {"hour": 10.0, "preset": "plains_morning", "energy": 1.9, "cloud_coverage": 0.2, "sky_top": "#1C66BE", "ambient_color": "#A29EA8", "ambient_energy": 0.78, "horizon_curve": 0.3, "sky_horizon": "#BCD8EC", "light_color": "#FFC488", "ground": "#7E6648"},
-   {"hour": 12.5, "preset": "plains_noon", "energy": 2.2, "cloud_coverage": 0.2, "sky_top": "#1C66BE", "ambient_color": "#A29EA8", "ambient_energy": 0.78, "horizon_curve": 0.3, "sky_horizon": "#BCD8EC", "light_color": "#FFC488", "ground": "#7E6648"},
-   {"hour": 14.8, "preset": "plains_morning", "light_color": "#FFC488", "energy": 2.45, "sky_top": "#1C66BE", "ambient_color": "#A29EA8", "fog_density": 0.0004, "cloud_coverage": 0.2, "ambient_energy": 0.78, "horizon_curve": 0.3, "sky_horizon": "#BCD8EC", "ground": "#7E6648"},
-   {"hour": 15.5, "preset": "plains_dust", "horizon_curve": 0.7},
-   {"hour": 17.6, "preset": "plains_edge", "sky_top": "#56639E", "sky_horizon": "#FF9748", "cloud_light": "#FFDDAE", "light_color": "#FF9440", "ambient_color": "#B08C8A", "fog_color": "#E9B883", "fog_density": 0.0009, "ambient_energy": 0.72, "energy": 1.35, "horizon_curve": 0.7},
-   {"hour": 18.6, "preset": "plains_evening", "sky_top": "#47508A", "sky_horizon": "#FF8450", "cloud_light": "#F8C29A", "light_color": "#FF7E3A", "ambient_color": "#B08C8A", "fog_color": "#CF947E", "fog_density": 0.0009, "ambient_energy": 0.72, "energy": 1.1, "horizon_curve": 0.7},
-   {"hour": 22.0, "preset": "plains_night", "horizon_curve": 0.7}
+   {"hour": 0.0, "preset": "plains_night", "horizon_curve": 0.7, "ground": "#222A42"},
+   {"hour": 5.0, "preset": "plains_night", "horizon_curve": 0.7, "ground": "#222A42"},
+   {"hour": 6.3, "preset": "plains_edge", "sky_top": "#3E86B4", "sky_horizon": "#F6C47C", "cloud_light": "#FFE4BC", "light_color": "#FFA458", "ambient_color": "#7670B4", "fog_color": "#EFC596", "fog_density": 0.001, "ambient_energy": 0.55, "energy": 1.25, "horizon_curve": 0.6, "ground": "#B39470"},
+   {"hour": 7.8, "preset": "plains_morning", "sky_top": "#3080CC", "sky_horizon": "#DCE4DC", "cloud_light": "#FFF3D6", "light_color": "#FFCB7D", "ambient_color": "#B9A993", "fog_color": "#F1D7A4", "fog_density": 0.0007, "horizon_curve": 0.32, "ground": "#B5A17B"},
+   {"hour": 10.0, "preset": "plains_morning", "energy": 1.5, "cloud_coverage": 0.45, "sky_top": "#2A7CD6", "ambient_color": "#A49CB2", "ambient_energy": 0.74, "horizon_curve": 0.3, "sky_horizon": "#D4E6F0", "light_color": "#FFBC70", "ground": "#7E6648", "cloud_light": "#FFEFD4", "cloud_shade": "#A6A4CC"},
+   {"hour": 12.5, "preset": "plains_noon", "energy": 1.65, "cloud_coverage": 0.45, "sky_top": "#2A7CD6", "ambient_color": "#A49CB2", "ambient_energy": 0.74, "horizon_curve": 0.3, "sky_horizon": "#D4E6F0", "light_color": "#FFBC70", "ground": "#7E6648", "cloud_light": "#FFEFD4", "cloud_shade": "#A6A4CC"},
+   {"hour": 14.8, "preset": "plains_morning", "light_color": "#FFBC70", "energy": 1.7, "sky_top": "#2A7CD6", "ambient_color": "#A49CB2", "fog_density": 0.0004, "cloud_coverage": 0.45, "ambient_energy": 0.74, "horizon_curve": 0.3, "sky_horizon": "#D4E6F0", "ground": "#7E6648", "cloud_light": "#FFEFD4", "cloud_shade": "#A6A4CC"},
+   {"hour": 15.5, "preset": "plains_dust", "horizon_curve": 0.31, "sky_top": "#2A7CD2", "sky_horizon": "#D8E4E4", "energy": 1.55, "light_color": "#FFB468", "ambient_color": "#A89CA8", "ambient_energy": 0.78, "fog_color": "#DCC8A8", "fog_density": 0.0006, "cloud_light": "#FFE8C4", "cloud_coverage": 0.42, "ground": "#A5967E"},
+   {"hour": 17.6, "preset": "plains_edge", "sky_top": "#3484B0", "sky_horizon": "#F4CC84", "cloud_light": "#FFDDAE", "light_color": "#FFA65A", "ambient_color": "#B08C8A", "fog_color": "#E9B883", "fog_density": 0.0009, "ambient_energy": 0.72, "energy": 1.5, "horizon_curve": 0.58, "ground": "#AF8A62"},
+   {"hour": 18.6, "preset": "plains_evening", "sky_top": "#38789C", "sky_horizon": "#F4B468", "cloud_light": "#F8C29A", "light_color": "#FF9A58", "ambient_color": "#B08C8A", "fog_color": "#DCB080", "fog_density": 0.0009, "ambient_energy": 0.72, "energy": 1.25, "horizon_curve": 0.65, "cloud_shade": "#8E7C90", "ground": "#A58460"},
+   {"hour": 22.0, "preset": "plains_night", "horizon_curve": 0.7, "ground": "#222A42"}
   ]
  }
 }
