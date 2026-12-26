@@ -47,7 +47,7 @@
    "k": "coast_boat_cabin_a",
    "x": 42.0,
    "z": 2.4,
-   "yaw": -4.0,
+   "yaw": 176.0,
    "zone": "home",
    "y": 19.1,
    "s": 1.2
@@ -6392,22 +6392,20 @@
    "y": 10.6
   },
   {
-   "k": "coast_lee_climb",
+   "k": "coast_harbour_climb",
    "x": 38.0,
    "z": 8.6,
    "yaw": 0.0,
    "zone": "stairs",
-   "y": 12.6,
-   "s": 0.756
+   "y": 12.6
   },
   {
-   "k": "coast_lee_climb",
+   "k": "coast_harbour_climb",
    "x": 56.6,
    "z": 14.6,
    "yaw": 0.0,
    "zone": "stairs",
-   "y": 22.35,
-   "s": 0.756
+   "y": 22.35
   },
   {
    "k": "coast_lee_climb",
@@ -8299,7 +8297,7 @@
   },
   {
    "k": "coast_fish_stall",
-   "x": 84.0,
+   "x": 81.3,
    "z": -25.0,
    "yaw": 90,
    "zone": "lee",
@@ -10130,27 +10128,27 @@
  ],
  "smokes": [
   [
-   36.81,
-   13.02,
-   5.06,
+   37.14,
+   14.5,
+   5.84,
    0.5
   ],
   [
-   42.91,
-   0.86,
-   6.0,
+   41.06,
+   2.96,
+   6.18,
    0.4
   ],
   [
-   48.17,
-   -8.34,
-   6.6,
+   50.01,
+   -6.89,
+   7.02,
    0.5
   ],
   [
-   54.07,
-   -2.25,
-   6.03,
+   54.0,
+   -4.52,
+   6.43,
    0.45
   ],
   [
@@ -15173,7 +15171,7 @@
    ],
    "lore": [],
    "note": "Rifugio degli Unbound: Tessel e Corwen",
-   "y": 3.53
+   "y": 10.5
   },
   {
    "id": "N06",
@@ -15284,7 +15282,7 @@
    ],
    "lore": [],
    "note": "Specchio di mare del Bakunawa: riservato alla scena dell'eclissi",
-   "y": 0.07
+   "y": 10.5
   },
   {
    "id": "N12",

@@ -143,7 +143,14 @@ def sv_long_gallery(R):
         for sg in (-1, 1):
             for k in range(3): cut_box(mb, sg*(hw-.35)-.44+.03*k, sg*(hw-.35)+.44-.03*k, -(.92-.27*k), .02, z0-.24-.32*k, .32, .98-.05*k, .03)
     for x, y, z, k in ((-hw-.24, -L-.24, zf-.17, 2.2), (hw+.24, -L-.24, zf-.17, 2.2), (0, -Lc-.7, zp+.35, 1.6)):   # lanterne: due grandi agli angoli della gronda, una davanti alla porta
-        with put(mb, x, y, z, 0, 0, 0, k): lantern(mb, R, 0, 0, -.16)
+        with put(mb, x, y, z, 0, 0, 0, k):
+            lantern(mb, R, 0, 0, -.16)
+            for q in range(3):                                                                      # montanti di ferro: tengono insieme fondo, vetro e cappello
+                t = 2*math.pi*(q+.5)/3; log_iron(mb, R, (.078*math.cos(t), .078*math.sin(t), -.41), (.078*math.cos(t), .078*math.sin(t), -.212))
+        if x:                                                                                       # le due in punta pendono da un braccio di ferro infisso nella testa della trave, non da una corda
+            HANG.pop(); st = R.getstate()
+            with tint(mb, KIRON): rod(mb, R, (x, -L+.10, zp-.03), (x, y-.10, zp-.03), .03); rod(mb, R, (x, y-.09, zp-.05), (x, y-.09, zp+.06), .03)
+            R.setstate(st)
     with put(mb, 0, -3.55, 0):                                                                      # stendardo sul fianco sud, piatto verso chi sale il viale
         for q in (-.42, .42): rod(mb, R, (-hw, q, F+.36), (-hw-.46, q, F+.36), .022)
         wall_banner(mb, R, -hw-.40, F+.30, 3.3, 1.1, 0)

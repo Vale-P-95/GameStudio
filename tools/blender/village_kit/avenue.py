@@ -60,8 +60,8 @@ def iron_rail(mb, R, a, b, h=.95, step=.16, posts=False):
     a, b = Vector(a), Vector(b); L = (b-a).length; up = Vector((0, 0, h)); rod(mb, R, a+up, b+up, .026); rod(mb, R, a+Vector((0, 0, .10)), b+Vector((0, 0, .10)), .016); n = max(2, round(L/(step*L3(1, 1.7, 4))))
     for i in range(n+1): p = a.lerp(b, i/n); rod(mb, R, p+Vector((0, 0, .0 if i in (0, n) else .10)), p+up, .024 if i in (0, n) else .012)
     if C.lod == 0:
-        d = (b-a)/n
-        for i in range(0, n, 4): c = a+d*(i+.5)+Vector((0, 0, h*.72)); cord(mb, [c+d.normalized()*(.055*math.cos(t))+Vector((0, 0, .055*math.sin(t))) for t in (math.pi*q/4 for q in range(9))], .009, '#3A3A40')
+        d = (b-a)/n; q_ = d.length/2; r_ = .055 if q_ < .10 else q_-.014                         # dove le bacchette sono rade l'anello cresce fino a toccarle
+        for i in range(0, n, 4): c = a+d*(i+.5)+Vector((0, 0, h*.72)); cord(mb, [c+d.normalized()*(r_*math.cos(t))+Vector((0, 0, r_*math.sin(t))) for t in (math.pi*q/4 for q in range(9))], .009, '#3A3A40')
 def balcony(mb, R, x, z, w=1.7, d=.75):
     """Balconcino: mensole, lastra e ringhiera di ferro. Muro a y = 0."""
     with tint(mb, HS3):
@@ -70,11 +70,11 @@ def balcony(mb, R, x, z, w=1.7, d=.75):
     y = -d+.06; iron_rail(mb, R, (x-w/2+.05, y, z), (x+w/2-.05, y, z)); [iron_rail(mb, R, (x+sg*(w/2-.05), y, z), (x+sg*(w/2-.05), -.08, z)) for sg in (-1, 1)]
 def wall_banner(mb, R, x, z, h=2.6, w=.85, y=-.42):
     """Stendardo color ceralacca a coda, con un sigillo tondo in rilievo senza lettere, su un braccio di ferro."""
-    rod(mb, R, (x, -.05, z+.06), (x, y-w/2-.12, z+.06), .024); n, m = L3(12, 6, 3), L3(4, 2, 1); f = lambda u, v: Vector((x+.05*math.sin(v*5+x)*v, y-w/2+w*u, z-h*v-(.24*(1-abs(2*u-1)) if v > .999 else 0)))
+    rod(mb, R, (x, .02, z+.06), (x, y-w/2-.12, z+.06), .024); n, m = L3(12, 6, 3), L3(4, 2, 1); f = lambda u, v: Vector((x+.05*math.sin(v*5+x)*v, y-w/2+w*u, z-h*v-(.24*(1-abs(2*u-1)) if v > .999 else 0)))
     for s_ in (1, -1):
         with tint(mb, AWAX): sheet(mb, lambda u, v: f(u, v)+Vector((.008*s_, 0, 0)), m*2, n, PLASTER, lambda u, v: .78+.26*math.sin(u*9+v*4), flip=s_ > 0)
         if C.lod < 2:
-            with put(mb, x+.03*s_, y, z-h*.42, 90*s_, 90), tint(mb, '#B5483E'): lathe(mb, [(w*.27, 0, .7), (w*.27, .025, 1.1), (w*.20, .03, .8), (w*.17, .035, 1.1), (0, .035, 1)], PLASTER, n=L3(16, 10, 6))
+            with put(mb, x+.05*math.sin(.42*5+x)*.42+.010*s_, y, z-h*.42, 90*s_, 90), tint(mb, '#B5483E'): lathe(mb, [(w*.27, 0, .7), (w*.27, .025, 1.1), (w*.20, .03, .8), (w*.17, .035, 1.1), (0, .035, 1)], PLASTER, n=L3(16, 10, 6))
             with tint(mb, '#C9A050'): [plank(mb, R, (x+.012*s_, y+q*(w/2-.04), z-h*.5), (.012, .035, h*.96), long=2, bev=.002) for q in (-1, 1)]
 def wall_lamp(mb, R, x, z, y=0):
     rod(mb, R, (x, y-.05, z+.30), (x, y-.50, z+.34), .02); rod(mb, R, (x, y-.05, z), (x, y-.42, z+.32), .014); lantern(mb, R, x, y-.50, z+.28)

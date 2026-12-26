@@ -76,7 +76,7 @@
     "cloud_coverage": 0.38,
     "horizon_curve": 0.4,
     "cloud_shade": "#BCAEA8",
-    "ground": "#947A64", "ambient_color": "#7A80BC", "ambient_energy": 0.47, "energy": 1.75, "light_color": "#FFCA88"},
+    "ground": "#947A64", "ambient_color": "#9290A8", "ambient_energy": 0.58, "energy": 1.75, "light_color": "#FFCA88"},
    {
     "hour": 16,
     "preset": "narrows_noon",
@@ -87,7 +87,7 @@
     "cloud_coverage": 0.38,
     "horizon_curve": 0.4,
     "cloud_shade": "#BCAEA8",
-    "ground": "#947A64", "ambient_color": "#7A80BC", "ambient_energy": 0.47, "energy": 1.75},
+    "ground": "#947A64", "ambient_color": "#9290A8", "ambient_energy": 0.58, "energy": 1.75},
    {
     "hour": 17.8,
     "preset": "narrows_dusk",
@@ -132,7 +132,7 @@
    "sea_sky": 1.35,
    "depth": 0.3, "leaf": [0.8, 0.2]},
   "sky_light": 0.6,
-  "sun_turn": -135,
+  "sun_turn": -128,
   "lamp_day": 0.9,
   "ground_drop": 0.3
  },

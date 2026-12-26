@@ -28,7 +28,15 @@ const PUSH_FEEL := 1.0
 const PUSH_STEP := 0.1
 ## Slate of the vale, with moss in the joints and mud splashed on the foot.
 const STONE := {
-	"stone": "#6A82AE", "deep": "#37446E", "lichen": "#86A048", "dust": "#5E6060", "moss": "#5C8A28"
+	"stone": "#6A82AE",
+	"deep": "#37446E",
+	"lichen": "#86A048",
+	"dust": "#5E6060",
+	"moss": "#5C8A28",
+	"library": "vales_cliff",
+	"library_metres": 1.6,
+	"library_depth": 0.04,
+	"library_grow": 0.0
 }
 ## Jade over the mud, and thin where the mud comes up to the surface between the rows.
 const WATER := Color(0.25, 0.56, 0.60, 0.93)

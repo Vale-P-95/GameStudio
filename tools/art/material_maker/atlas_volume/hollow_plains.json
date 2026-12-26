@@ -1,0 +1,37 @@
+{
+ "stone_warm": {
+  "face": "face_field_stone",
+  "scale": 1.15,
+  "start": [
+   0.05,
+   0.02
+  ],
+  "stain": 0.95,
+  "hue": 0.7
+ },
+ "stone_cold": {
+  "face": "face_field_stone",
+  "scale": 1.15,
+  "start": [
+   0.18,
+   0.5
+  ],
+  "stain": 0.95,
+  "hue": 0.6
+ },
+ "plaster": {
+  "face": "face_clay_plaster",
+  "scale": 1.0,
+  "start": [
+   0.1,
+   0.2
+  ],
+  "rgb": [
+   213,
+   194,
+   162
+  ],
+  "hue": 1.0,
+  "stain": 0.5
+ }
+}

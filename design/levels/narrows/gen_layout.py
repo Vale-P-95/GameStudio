@@ -197,7 +197,7 @@ def main():
         objects=objects, decks=decks(h), **lights, lift=terraces.LIFT, lines=rows, dry=farshore.DRY, trodden=[[x, z, 6.0] for _, x, z, _, y in harbour.HOMES if y > 12.7] + terraces.trodden() + [list(c) for c in porto.CLEAR],
         paved=[[*r] for r, _ in [*[f[:2] for f in porto.FLOORS if f[2]], *g.FLOORS[4:5], *g.FLOORS[7:9], *g.WEST_FLOORS, *[f for f in terraces.FLOORS if f[1] < terraces.C]]], whirlpool=[*g.WHIRL, 9.0], cave=[*g.CAVE],
         paths={k: dict(kind=v["kind"], length_m=walk(h, v["pts"])[0], pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
-        pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS] + far_pois, inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
+        pois=[dict(p, y=round(max(ground(p["x"], p["z"]), SEA + 0.5), 2)) for p in POIS] + far_pois, inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )
     extras.apply(HERE, data, ground)
     (HERE / "narrows_layout.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))

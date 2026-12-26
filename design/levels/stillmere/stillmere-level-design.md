@@ -626,3 +626,10 @@ Immagine: `production/qa/evidence/environments/stillmere-tavola-2026-12-26.jpg`.
 - `tavola_villaggio.py` gira per ultimo e usa solo pezzi già posati. Le posizioni delle case stanno nella tabella `HOUSES`, moli e barche in `MOVE`.
 - Chi sposta una casa con stanze aggiorna il suo posto in `stillmere_rooms.json` (vale entro 1 m), i passi in `stillmere_people.json` e i punti asciutti con `village_fen.py`.
 - La torre (`marsh_watchtower`) è già storta nel modello: per farla pendere altrove si gira, non si inclina. Con un'inclinazione in più la terza rampa non si sale.
+
+**Forme rifatte (26/12/2026, secondo giro).** Prima e dopo: `production/qa/evidence/environments/stillmere-forme-2026-12-26.jpg`. Pezzi in `tools/blender/village_kit/late_still_*.py`.
+
+- **Torre**: traliccio rastremato che pende, tavolato scuro solo in alto, ballatoio su puntoni, gabbiotto a otto lati, cappello di canne alto. Scala 1,75 in (-113,2; 75): la salita resta quella di prima. La quota è -0,47 perché il primo ripiano deve stare a filo del pontile: a -0,05 c'era un gradino di 45 cm che Wren non saliva.
+- **Pontili**: pochi pali sottili sotto il filo delle assi, uno solo più alto per ormeggiare. Il pezzo in (-131,3; 75) è girato di 225° perché quel palo non stia nel passaggio verso la torre.
+- **Scafi neri**: fasciame, chiglia curva e apertura ad arco con dentro la casa. **Case**: canne con spiovente irregolare, intonaco chiaro, legni verde acqua. **Affumicatoio**: piano alto tondo tutto finestre, tetto di canne, camino a lanterna.
+- **Canne**: solo a ciuffi ai bordi; il centro dell'acqua resta libero per le barche e i riflessi, come nella tavola.
