@@ -9,6 +9,13 @@ extends Node
 
 signal hour_changed(hour: int)
 
+## The belts of clouds: a land names its own in the preset file.
+const CLOUD_BELT := "res://assets/art/sky/cloud_belt_%s.png"
+## The far scenery of a land (`tools/art/sky/bake_range.py`): its light, then its colours.
+const RANGE_LIGHT := "res://assets/art/sky/range_%s_light.png"
+const RANGE_PAINT := "res://assets/art/sky/range_%s_paint.png"
+## Degrees over the horizon where those pictures begin.
+const RANGE_LOW := -1.5
 ## Hours when the sun crosses the horizon: late, so the sunset keys still have raking light.
 const SUNRISE := 6.0
 const SUNSET := 19.0
@@ -346,17 +353,46 @@ func _material_under(node_name: String) -> ShaderMaterial:
 	return (root.get_child(0) as MeshInstance3D).material_override as ShaderMaterial
 
 
-## The clouds of a land, whatever the hour, from its `day_cycle`: `cloud_place` [x, y] picks
-## them, `cumulus` how high the heaps climb (0.8 if absent) and `great_cloud` [bearing x,
-## bearing z, height, half width] adds one towering cloud. `ground_drop` is how far under the
-## horizon the ground begins (0.08 if absent).
+## The clouds of a land, whatever the hour, from its `day_cycle`: `cloud_place` [x, y] picks the
+## thin ones overhead, `cloud_belt` names the belt that stands around the land ("cumuli" if absent,
+## see tools/art/sky/bake_clouds.py), `belt_turn` turns it (degrees), `belt_far` is the strength of
+## its small far row. `ground_drop` is how far under the horizon the ground begins (0.08 if absent).
 static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
 	var place: Array = cycle.get("cloud_place", [0.0, 0.0])
-	var great: Array = cycle.get("great_cloud", [0.0, 0.0, 0.0, 0.0])
 	sky.set_shader_parameter("cloud_place", Vector2(place[0], place[1]))
-	sky.set_shader_parameter("cumulus", float(cycle.get("cumulus", 0.8)))
-	sky.set_shader_parameter("great_cloud", Vector4(great[0], great[1], great[2], great[3]))
+	var path := CLOUD_BELT % cycle.get("cloud_belt", "cumuli")
+	var hung := sky.get_shader_parameter("cloud_belt") as Texture2D
+	if hung == null or hung.resource_path != path:
+		sky.set_shader_parameter("cloud_belt", load(path))
+	sky.set_shader_parameter("belt_turn", float(cycle.get("belt_turn", 0.0)))
+	sky.set_shader_parameter("belt_soft", float(cycle.get("belt_soft", 0.0)))
+	sky.set_shader_parameter("belt_gain", float(cycle.get("belt_gain", 1.2)))
+	sky.set_shader_parameter("belt_opacity", float(cycle.get("belt_opacity", 1.0)))
+	sky.set_shader_parameter("belt_far", float(cycle.get("belt_far", 0.8)))
+	_hang_range(sky, cycle.get("range", {}))
+	sky.set_shader_parameter("ceiling_from", float(cycle.get("ceiling_from", 0.3)))
 	sky.set_shader_parameter("ground_drop", float(cycle.get("ground_drop", 0.08)))
+
+
+## The far scenery behind every mesh. `range`: name of the pictures, `air` (haze every 10 km),
+## `mist` (at its foot, 0-1), `mist_top` (degrees) and `gain` (brightness). Without a name
+## there is none.
+static func _hang_range(sky: ShaderMaterial, spec: Dictionary) -> void:
+	sky.set_shader_parameter("range_on", spec.has("name"))
+	if not spec.has("name"):
+		sky.set_shader_parameter("range_light", null)
+		sky.set_shader_parameter("range_paint", null)
+		return
+	sky.set_shader_parameter("range_light", load(RANGE_LIGHT % spec["name"]))
+	sky.set_shader_parameter("range_paint", load(RANGE_PAINT % spec["name"]))
+	var light := sky.get_shader_parameter("range_light") as Texture2D
+	# As many pixels to a degree upwards as around.
+	var tall := 360.0 * light.get_height() / light.get_width()
+	sky.set_shader_parameter("range_high", RANGE_LOW + tall)
+	sky.set_shader_parameter("range_air", float(spec.get("air", 2.6)))
+	sky.set_shader_parameter("range_mist", float(spec.get("mist", 0.6)))
+	sky.set_shader_parameter("range_mist_top", float(spec.get("mist_top", 2.5)))
+	sky.set_shader_parameter("range_gain", float(spec.get("gain", 1.0)))
 
 
 ## The ambient of the moment shared out among four pieces of sky (zenith, side of the sun, side

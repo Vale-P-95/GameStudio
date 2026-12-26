@@ -2,8 +2,10 @@
  "source": "design/art/art-direction.md: ghiaccio #BFE1EE, blu notte #1D3552, aurora #6FE3B3; concept 10 (22/12/2026). Sole basso tutto il giorno; l'orologio e' quello di Stillmere (D-056)",
  "atmosphere": {},
  "day_cycle": {
+  "cloud_belt": "veils",
+  "belt_turn": 110,
+  "range": {"name": "floe", "air": 1.4, "mist": 0.5, "mist_top": 1.2},
   "cloud_place": [0.16, 0.66],
-  "cumulus": 0.45,
   "source": "D-056",
   "sun_turn": -80,
   "exposure": [0.62, 0.72, 1.1],

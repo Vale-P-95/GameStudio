@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): cumuli bianchi come nella tavola; oltre le due rive proseguono rupi rosse con abeti, capo dopo capo, e lo stretto resta aperto a nord. Si regola in `tools/art/sky/ranges/narrows.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce: i cedri hanno una variante propria, grigio argento e consumata dal sale; i pini del ciglio hanno placche sbiancate; tronchi, ceppo e radici portate dal mare rifatti: [elenco](../../design/art/cortecce-per-terra.md).
 - Porto, terrazze, palafitte e saline della riva ovest, superfici 4K.
 - Quartiere rosa su quattro strade con bucato, reti e casse (`extra_lee.py`), osservatorio, grotta-approdo, scogli (PR 753 e 771).
