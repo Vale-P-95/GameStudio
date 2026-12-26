@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): montagne nere e innevate a est, costa bianca e bassa oltre il mare, strisce di nubi basse. Si regola in `tools/art/sky/ranges/floe.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero sul pino gelato e su alberi morti, albero delle campane, betulla e salice nano: [elenco](../../design/art/cortecce-per-terra.md).
 - Riva dei cacciatori (16 pezzi), memoria del suolo all'accampamento, luoghi con una funzione (PR 762).
 - Interni di avamposto e ghiacciaia arredati e visitabili (PR 756).
