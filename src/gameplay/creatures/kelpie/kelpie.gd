@@ -288,6 +288,8 @@ static func _drops(
 	drops.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	drops.visibility_aabb = AABB(Vector3(-2, -3, -2), Vector3(4, 5, 4))
 	drops.visibility_range_end = 40.0
+	drops.visibility_range_end_margin = 6.0
+	drops.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	return drops
 
 
