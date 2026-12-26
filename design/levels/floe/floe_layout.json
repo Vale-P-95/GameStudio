@@ -25930,8 +25930,8 @@
   },
   {
    "k": "floe_log_bundle",
-   "x": 0.4,
-   "z": 36.9,
+   "x": 0.2,
+   "z": 38.2,
    "yaw": 20.0,
    "zone": "vita"
   },
@@ -25944,7 +25944,7 @@
   },
   {
    "k": "floe_snowshoes",
-   "x": -11.6,
+   "x": -12.8,
    "z": 9.7,
    "yaw": 10.0,
    "zone": "vita"
@@ -27528,40 +27528,67 @@
    "s": 1.9
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 2.0,
-   "z": 50.2,
-   "yaw": 70.0,
+   "k": "floe_outcrop_a",
+   "x": 1.7,
+   "z": 52.0,
+   "yaw": 78.0,
    "zone": "camp",
-   "y": 11.19,
-   "s": 0.75
+   "y": 11.18,
+   "s": 1.0
   },
   {
-   "k": "floe_snow_rock_b",
-   "x": 0.4,
-   "z": 46.6,
-   "yaw": 200.0,
-   "zone": "camp",
-   "y": 11.22,
-   "s": 0.45
-  },
-  {
-   "k": "floe_snow_rock_b",
-   "x": 2.4,
-   "z": 47.6,
-   "yaw": 40.0,
-   "zone": "camp",
-   "y": 11.22,
-   "s": 0.35
-  },
-  {
-   "k": "floe_ice_plate_a",
+   "k": "floe_outcrop_b",
    "x": 1.9,
-   "z": 45.0,
+   "z": 46.6,
+   "yaw": 250.0,
+   "zone": "camp",
+   "y": 11.2,
+   "s": 0.9
+  },
+  {
+   "k": "floe_boulders_grass",
+   "x": -0.9,
+   "z": 48.4,
    "yaw": 20.0,
    "zone": "camp",
+   "y": 11.21,
+   "s": 0.7
+  },
+  {
+   "k": "floe_ice_blocks",
+   "x": -1.4,
+   "z": 44.8,
+   "yaw": 25.0,
+   "zone": "camp",
    "y": 11.23,
-   "s": 0.45
+   "s": 0.8
+  },
+  {
+   "k": "floe_fire_seats_a",
+   "x": -4.0,
+   "z": 35.2,
+   "yaw": 119.0,
+   "zone": "camp",
+   "y": 11.27,
+   "s": 1.0
+  },
+  {
+   "k": "floe_fire_seats_b",
+   "x": 1.4,
+   "z": 35.7,
+   "yaw": 237.0,
+   "zone": "camp",
+   "y": 11.22,
+   "s": 1.0
+  },
+  {
+   "k": "floe_fire_seats_a",
+   "x": -1.9,
+   "z": 30.6,
+   "yaw": 7.0,
+   "zone": "camp",
+   "y": 11.24,
+   "s": 0.9
   },
   {
    "k": "floe_snow_drift",

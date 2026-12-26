@@ -268,7 +268,9 @@ func _make_instances(
 
 func _mesh(model: String) -> Mesh:
 	if not _meshes.has(model):
-		var scene := (load(MODEL_DIR + model + ".glb") as PackedScene).instantiate()
+		var scene := CreatureModel.instance(MODEL_DIR + model + ".glb")
+		if scene == null:
+			return null
 		var found := scene.find_children("*", "MeshInstance3D", true, false)
 		_meshes[model] = (found[0] as MeshInstance3D).mesh
 		scene.free()

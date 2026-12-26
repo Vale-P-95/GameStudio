@@ -202,6 +202,33 @@ def cord(m, x, radius, height, colour):
     m.tube(ring, [0.012] * 15, colour, 5)
 
 
+def hemp(m):
+    """Hemp left to dry by the nets: two tied sheaves of pale stalks lying crossed, a coil of combed fibre."""
+    for sheaf, (yaw, lift) in enumerate(((0.15, 0.09), (0.95, 0.24))):
+        along = Vector((math.cos(yaw), math.sin(yaw), 0.0))
+        across = Vector((-along.y, along.x, 0.0))
+        for i in range(34):
+            a, r = random.uniform(0, math.tau), 0.085 * math.sqrt(random.random())
+            y, z = math.cos(a) * r, math.sin(a) * r
+            points = []
+            for t in (-1.0, -0.32, 0.0, 0.34, 1.0):
+                spread = 0.72 + 0.75 * abs(t) ** 1.5 + random.uniform(-0.06, 0.06)
+                end = along * (t * random.uniform(0.46, 0.56)) + across * (y * spread)
+                points.append(end + Vector((0, 0, max(0.012, lift + z * spread - 0.03 * t * t))))
+            m.tube(points, [0.009, 0.010, 0.010, 0.009, 0.006], ("C9B27A", "B79C62", "D8C592", "9C8A50")[i % 4], 5, "E6D6A8")
+            if i % 3 == 0:
+                tip = points[-1]
+                m.leaf(tip, tip + along * random.uniform(0.08, 0.14) + across * random.uniform(-0.09, 0.09), 0.03, "8E9A55", 0.05, 3)
+        for t in (-0.17, 0.19):
+            ring = [along * (t + 0.01 * k) + across * (math.cos(b) * 0.088) + Vector((0, 0, lift + math.sin(b) * 0.088))
+                    for k in range(3) for b in [math.tau * j / 14 for j in range(14)]]
+            m.tube(ring, [0.009] * len(ring), "7A5A34", 5)
+    for turn in range(4):  # the combed fibre, coiled on the ground
+        ring = [(-0.30 + math.cos(b) * (0.13 - 0.016 * turn), -0.36 + math.sin(b) * (0.13 - 0.016 * turn),
+                 0.028 + 0.034 * turn + 0.004 * math.sin(b * 5 + turn)) for b in [math.tau * j / 22 for j in range(23)]]
+        m.tube(ring, [0.026] * 23, ("E2D3A6", "D3C08C")[turn % 2], 7)
+
+
 def ash_wood(m):
     """A tied bundle of straight pale ash poles."""
     spots = [(-0.1, 0.04), (0, 0.04), (0.1, 0.04), (-0.05, 0.12), (0.05, 0.12), (0, 0.2)]
@@ -330,7 +357,7 @@ def dried_food(m):
 def main():
     for index, build in enumerate(
         [herbs, rush, reed, clay, river_stone, ash_wood, oak_wood, beeswax, heron_feather, offering,
-         honey, dried_food]
+         honey, dried_food, hemp]
     ):
         random.seed(57 + index)
         model = Model()
