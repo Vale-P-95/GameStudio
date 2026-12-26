@@ -232,6 +232,24 @@
     "heading": 90
    }
   ],
+  "hold_stall_greens": [
+   {
+    "way": "hang",
+    "low": [-1.41, 1.85, 0.96],
+    "high": [1.41, 2.15, 1.0],
+    "hinge": [0.0, 2.14, 0.98],
+    "much": 0.06,
+    "heading": -90
+   },
+   {
+    "way": "hang",
+    "low": [-1.41, 2.29, -0.76],
+    "high": [1.41, 2.59, -0.725],
+    "hinge": [0.0, 2.58, -0.73],
+    "much": 0.05,
+    "heading": 90
+   }
+  ],
   "hold_wall_lantern": [
    {
     "way": "swing",

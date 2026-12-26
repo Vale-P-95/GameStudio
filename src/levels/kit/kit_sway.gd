@@ -19,6 +19,9 @@ const HOOKED: Array[String] = [
 	"res://assets/art/shaders/storybook_linen.gdshader",
 ]
 
+## Washing already moves by its UV: it wears the hook only where a part says `"cloth": true`.
+const LINEN := "res://assets/art/shaders/storybook_linen.gdshader"
+
 static var _parts: Dictionary = {}
 static var _loaded := false
 static var _shaders: Dictionary[String, Shader] = {}
@@ -41,9 +44,12 @@ static func dress(target: Mesh, piece: String) -> void:
 	var parts := parts_of(piece)
 	if target == null or parts.is_empty():
 		return
+	var by_box := parts.any(func(part: Dictionary) -> bool: return part.get("cloth", false))
 	for i in target.get_surface_count():
 		var still := target.surface_get_material(i) as ShaderMaterial
 		if still == null or not still.shader.resource_path in HOOKED:
+			continue
+		if still.shader.resource_path == LINEN and not by_box:
 			continue
 		var moving := KitSurface.copy_of(still)
 		_set_moving(moving, parts)
