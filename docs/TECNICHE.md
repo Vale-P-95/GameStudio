@@ -29,6 +29,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
 | Nuvole cotte con volume vero | adattata | in uso | cumuli, veli e nubi cariche come nelle tavole, meno conti di prima | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
 | Sfondi lontani cotti con rilievo vero | adattata | in uso | catene, rupi e boschi fino a 24 km senza un triangolo | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
+| Umore di luce delle stanze | inventata | in uso | giorno e notte diversi, sole dalle finestre e angoli freddi in 115 stanze senza una luce in più | [scheda](#umore-di-luce-delle-stanze) |
 | Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
@@ -362,6 +363,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** 11,3 MB di memoria video per materiale a 2048, 3,3 MB a 1024 (calcolati). Millisecondi **non misurati**.
 - **Limiti:** 68 materiali controllati solo su tavole piatte. Un materiale nuovo sostituisce il vecchio, non si aggiunge.
 - **Dove sta:** [README della libreria](../assets/art/environments/library3d/README.md), PR 733.
+
+### Umore di luce delle stanze
+- **Stato:** in uso in tutte le 115 stanze (26/12). Costo sul PC da misurare.
+- **Problema:** di giorno le finestre non illuminavano quasi nulla, giorno e notte si somigliavano e tutto era dello stesso ambra; nelle tavole ci sono pozze calde, sole sul pavimento e angoli viola.
+- **Come funziona:** la luce rimbalzata è già nei vertici (fuoco e giorno separati), quindi basta pesarla di nuovo: di giorno le lampade scendono e il giorno sale; il sole delle finestre è cinque volte più forte; un colore freddo riempie solo i punti che né fuoco né finestre raggiungono (tre righe nello shader, nessuna luce in più); una [tavolozza](#tavolozza-della-terra) per terra.
+- **Come si usa:** un file per terra in `src/levels/interiors/data/light/`, senza rifare i modelli.
+- **Che cosa abbiamo imparato:** il fascio nell'aria deve crescere meno della macchia a terra (`RIBBON_SHARE`), altrimenti il sole diventa foschia. Il colore degli angoli va tenuto poco saturo: un blu pieno trasforma mobili scuri e tende verdi in macchie blu.
+- **Limiti:** non cambia i materiali: legni e pietre troppo arancio restano tali. Le feritoie strette danno macchie piccole.
+- **Dove sta:** `src/levels/interiors/interior_room.gd`, `assets/art/shaders/interior_kit_body.gdshaderinc`.
 
 ### Tavolozza della terra
 - **Stato:** in uso; valori propri di ogni terra. Costo sul PC da misurare.

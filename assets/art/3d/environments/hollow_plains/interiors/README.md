@@ -163,6 +163,10 @@ room.exit_entered.connect(func(target, body): pass)  # il livello decide dissolv
 - `InteriorRoom.validate(dati)` controlla che ogni uscita abbia il ritorno e sia raggiungibile a piedi.
 - La luce rimbalzata di fuochi e giorno è calcolata in Blender e scritta nei vertici (`CUSTOM0` fuoco e bordi, `CUSTOM1` giorno); le luci in
   tempo reale aggiungono lume diretto, ombre e tremolio. `set_daylight(colore, energia)` accorda finestre e luce del giorno con l'ora del gioco.
+- **Luce della stanza per terra** (26/12/2026): `src/levels/interiors/data/light/<terra>.json`, valori della terra (`land`) e poi della
+  stanza (`rooms`). Si toccano senza rifare il modello: `fire`, `lamp_day`, `day`, `beam`, `beam_color`, `slope`, `shade`, `shade_level`,
+  `exposure`, `lights`, e `grade` solo per la terra. Il significato è in cima a `interior_room.gd`. Una stanza nuova va aggiunta al file
+  della sua terra, anche vuota (`{}`): lo controlla `test_every_room_has_its_light_in_one_land`.
 - Il fuoco è `HearthFire` (`src/vfx/hearth_fire.gd`), riutilizzabile fuori: fiamme animate, faville, fumo, braci che respirano e luce che trema.
 - Le luci stanno dove brucia la fiamma. I lampadari sono nel gruppo `Lamps`, su un livello di disegno proprio, così non fanno ombre giganti.
 - Il nodo `Props` contiene gli oggetti sciolti come `RigidBody3D` fermi sul livello 6 (valore 32), con i metadati `prop_kind`, `action`

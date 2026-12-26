@@ -1,0 +1,27 @@
+{
+"land": {"fire": 0.72, "lamp_day": 0.5, "day": 1.8, "beam": 4.2, "beam_color": "#FFD49A", "shade": "#5D5B9C", "shade_level": 0.45, "grade": {"contrast": 0.15, "depth": 0.1, "pivot": 0.6, "shadow": [0.008, -0.03], "light": [0.003, 0.008], "saturation": 1.08}, "exposure": 0.96},
+"rooms": {
+  "marsh_boat_house": {"fire": 0.75, "lamp_day": 0.75, "day": 1.0, "beam": 4, "shade_level": 0.42, "exposure": 0.95, "lights": {"0": {"energy": 1.4, "color": "#FF9A50"}, "1": {"range": 0.7}, "2": {"range": 0.7}, "3": {"range": 0.7}, "5": {"energy": 1.4}}},
+  "marsh_boat_yard": {"fire": 0.7, "lamp_day": 0.6, "day": 1.0, "beam": 3.5, "shade_level": 0.42, "exposure": 0.95, "lights": {"0": {"energy": 1.5, "color": "#FF8A45"}, "1": {"energy": 1.5, "color": "#FF7038"}, "2": {"range": 0.75}, "3": {"range": 0.75}}},
+  "marsh_boatmen_hall": {"day": 1.6, "lights": {"0": {"energy": 0.8, "color": "#FFA058", "range": 0.85}, "1": {"range": 0.75}, "2": {"range": 0.75}, "3": {"range": 0.85}, "4": {"range": 0.85}, "5": {"range": 0.85}, "6": {"range": 0.85}}},
+  "marsh_candle_cabin": {"day": 1.6, "lamp_day": 0.6, "lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"energy": 0.7}, "3": {"range": 0.85}, "4": {"range": 0.85}, "5": {"range": 0.85}}},
+  "marsh_cobbler_cabin": {"lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}}},
+  "marsh_duck_cabin": {"lights": {"0": {"energy": 0.65, "color": "#FF9A50", "range": 0.85}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}}},
+  "marsh_fisher_cabin": {"fire": 0.5, "lamp_day": 0.7, "day": 1.5, "beam": 3, "beam_color": "#FFEFDC", "shade": "#5274A0", "shade_level": 0.7, "lights": {"0": {"energy": 1.2, "color": "#FFA05A", "range": 0.75}, "1": {"energy": 1.2, "color": "#FFD9A0", "range": 0.7}, "2": {"range": 0.7}, "3": {"energy": 1.1, "range": 0.7}}},
+  "marsh_gran_house": {"lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}, "5": {"range": 0.85}, "6": {"range": 0.85}}, "day": 1.6, "shade_level": 0.52},
+  "marsh_herb_house": {"lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}, "5": {"range": 0.85}, "6": {"range": 0.85}}, "day": 1.5, "shade_level": 0.52},
+  "marsh_net_home": {"lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}, "5": {"range": 0.85}}},
+  "marsh_net_shop": {"day": 1.3, "lamp_day": 0.6, "lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}}, "shade_level": 0.52},
+  "marsh_oldest_house": {"fire": 0.38, "lamp_day": 0.7, "day": 1.1, "beam": 2.5, "shade": "#696083", "shade_level": 0.62, "exposure": 0.98, "lights": {"0": {"energy": 2.3, "color": "#FFA562", "range": 0.75}, "1": {"energy": 0.3}, "2": {"range": 0.7, "energy": 1.1}, "3": {"range": 0.75, "energy": 1.1}, "4": {"energy": 0.5}, "5": {"energy": 1.2, "range": 0.8}}},
+  "marsh_pickle_hall": {"lamp_day": 0.6, "lights": {"0": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}, "5": {"range": 0.85}}, "day": 1.5, "shade_level": 0.52},
+  "marsh_pickle_home": {"lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.75}, "3": {"range": 0.85}, "4": {"range": 0.85}}},
+  "marsh_reed_home": {"day": 1.6, "lights": {"0": {"energy": 0.7, "color": "#FF9A50", "range": 0.9}, "1": {"range": 0.75}, "2": {"range": 0.75}, "3": {"range": 0.85}, "4": {"range": 0.85}}},
+  "marsh_reed_shop": {"day": 1.3, "lamp_day": 0.8, "lights": {"0": {"energy": 1.1, "color": "#FFBA6C", "range": 0.7}, "1": {"energy": 1.1, "color": "#FFBA6C", "range": 0.7}, "2": {"energy": 1.1, "color": "#FFBA6C", "range": 0.7}}},
+  "marsh_smoke_hall": {"fire": 0.6, "lamp_day": 0.6, "day": 1.1, "beam": 3.5, "shade_level": 0.45, "exposure": 0.96, "lights": {"0": {"energy": 1.4, "color": "#FF8A40", "range": 0.85}, "1": {"range": 0.7}, "2": {"range": 0.7}}},
+  "marsh_smoke_home": {"lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}, "5": {"range": 0.85}}},
+  "marsh_wash_home": {"lights": {"0": {"energy": 0.6, "color": "#FF9A50", "range": 0.85}, "1": {"range": 0.75}, "2": {"range": 0.75}, "3": {"range": 0.85}, "4": {"range": 0.85}}},
+  "marsh_wash_shop": {"exposure": 0.93, "lights": {"0": {"energy": 0.45, "color": "#FF9A50", "range": 0.8}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}, "4": {"range": 0.85}}, "day": 1.5, "shade_level": 0.52},
+  "marsh_watch_room": {"fire": 0.65, "lamp_day": 0.8, "day": 0.9, "beam": 2.5, "shade_level": 0.55, "exposure": 0.92, "lights": {"1": {"energy": 0.48, "color": "#FFA040", "range": 0.6}, "2": {"energy": 0.9, "color": "#FFAC50", "range": 0.75}}},
+  "marsh_whistle_cabin": {"day": 1.35, "lights": {"0": {"energy": 0.85, "color": "#FFA25A", "range": 0.88}, "1": {"range": 0.75}, "2": {"range": 0.85}, "3": {"range": 0.85}}, "shade_level": 0.52}
+}
+}
