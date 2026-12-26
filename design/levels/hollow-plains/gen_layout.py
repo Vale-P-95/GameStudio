@@ -227,7 +227,7 @@ def seat_walls(items, h):
     """Muri di contenimento e scale: la cima resta a filo del terreno che reggono, qualunque sia il piede.
     Le mura di cresta poggiano invece sul punto piu' basso della loro campata."""
     spec = dict(wall_retain_250=(2.5, 1.2, 0.12), wall_retain_120=(1.2, 1.2, 0.12), stairs_ramp=(2.5, 4.4, 0.0), stairs_worn=(3.25, 4.4, -0.14), stairs_wide=(1.0, 2.2, 0.0))
-    court = sample_height(h, *borgo.world((0, 3)))
+    court = hill_top()                                             # le quote del borgo si contano da qui
     for i in items:
         a = math.radians(i["yaw"])
         if "span" in i:
@@ -256,10 +256,31 @@ def inside_polygon(X, Z, poly):
     return out
 
 
+def lay_ramp(h, X, Z, top, ramp):
+    """Un sentiero in pendenza (o il letto del ruscello) scavato fra i ripiani."""
+    gap, level = np.full_like(h, 1e9), np.zeros_like(h)
+    for (u0, v0, y0), (u1, v1, y1) in zip(ramp["pts"], ramp["pts"][1:]):
+        (x0, z0), (x1, z1) = borgo.world((u0, v0)), borgo.world((u1, v1))
+        t = np.clip(((X - x0) * (x1 - x0) + (Z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1)
+        d = np.hypot(X - x0 - t * (x1 - x0), Z - z0 - t * (z1 - z0))
+        level, gap = np.where(d < gap, top + y0 + (y1 - y0) * t, level), np.minimum(gap, d)
+    w = smoothstep(ramp["half"] + 1.4, ramp["half"], gap)
+    h[:] = h * (1 - w) + level * w
+
+
+HILL_TOP = []
+
+
+def hill_top():
+    """Quota zero del borgo (m): la media del colle prima dei ripiani."""
+    return HILL_TOP[0]
+
+
 def hill_shelves(h, X, Z):
     """Ripiani irregolari del borgo (gen_borgo.SHELVES): bordi netti dove c'e' un muro, scarpate erbose ai lati."""
     cx, cz = NW_HILL["c"]
     top = float(h[np.hypot(X - cx, Z - cz) < 18].mean())
+    HILL_TOP[:] = [top]
     masks, total, mixed, closest = [], np.zeros_like(h), np.zeros_like(h), np.full_like(h, 1e9)
     for shelf in borgo.SHELVES:
         poly = [borgo.world(p) for p in shelf["poly"]]
@@ -273,15 +294,12 @@ def hill_shelves(h, X, Z):
     h[:] = h * (1 - w) + mixed / total * w
     for mask, level in masks:
         h[mask] = level
+    # il masso del mastio: fianco dritto e ripido, solo gli orli smussati; sentieri e scale ci passano sopra
+    keep = places.KEEP
+    side = np.clip((keep["foot"] - np.hypot(X - keep["c"][0], Z - keep["c"][1])) / (keep["foot"] - keep["flat"]), 0, 1)
+    h += keep["rise"] * (0.75 * side + 0.25 * side * side * (3 - 2 * side))
     for ramp in borgo.RAMPS:                                       # sentieri e letto del ruscello in pendenza
-        gap, level = np.full_like(h, 1e9), np.zeros_like(h)
-        for (u0, v0, y0), (u1, v1, y1) in zip(ramp["pts"], ramp["pts"][1:]):
-            (x0, z0), (x1, z1) = borgo.world((u0, v0)), borgo.world((u1, v1))
-            t = np.clip(((X - x0) * (x1 - x0) + (Z - z0) * (z1 - z0)) / ((x1 - x0) ** 2 + (z1 - z0) ** 2), 0, 1)
-            d = np.hypot(X - x0 - t * (x1 - x0), Z - z0 - t * (z1 - z0))
-            level, gap = np.where(d < gap, top + y0 + (y1 - y0) * t, level), np.minimum(gap, d)
-        w = smoothstep(ramp["half"] + 1.4, ramp["half"], gap)
-        h[:] = h * (1 - w) + level * w
+        lay_ramp(h, X, Z, top, ramp)
     for edge, deg, level in borgo.STAIRS:                          # pianerottolo in cima, il terreno segue la rampa da sotto
         (x0, z0), a = borgo.world(edge), math.radians(borgo.turn(deg))
         down, side = (X - x0) * math.sin(a) + (Z - z0) * math.cos(a), (X - x0) * math.cos(a) - (Z - z0) * math.sin(a)
@@ -294,6 +312,8 @@ def hill_shelves(h, X, Z):
         bank = side * np.sign((borgo.world((edge[0] - 1, edge[1]))[0] - x0) * math.cos(a) - (borgo.world((edge[0] - 1, edge[1]))[1] - z0) * math.sin(a))
         w = np.where((bank > 2.8) & (down > -2.4) & (down < borgo.STAIR_RUN), smoothstep(6.6, 2.8, bank), 0.0)
         h[:] = h * (1 - w) + np.minimum(slope, top + level - 0.2) * w
+    for ramp in borgo.SHOULDERS:                                   # dopo le scale, che spianano la sponda
+        lay_ramp(h, X, Z, top, ramp)
     d = dist_to_polyline(X, Z, [borgo.world(p) for p in borgo.BROOK])
     h -= 0.45 * smoothstep(1.7, 0.5, d)
 
@@ -313,7 +333,7 @@ def crag_mask():
     for line, width in lines:
         d.line([px(borgo.world(p)) for p in line], fill=255, width=width, joint="curve")
     d.line([px(p) for p in places.HILL_LANE], fill=255, width=11, joint="curve")
-    (kx, kz), r = places.KEEP["c"], places.KEEP["foot"] - 4
+    (kx, kz), r = places.KEEP["c"], places.KEEP["spur"]
     d.ellipse([px((kx - r, kz - r)), px((kx + r, kz + r))], fill=255)
     return np.asarray(im) > 127
 
@@ -411,8 +431,6 @@ def build_height():
     for cx, cz, r in [(-180, -60, 18), (-100, 120, 14), (400, -104, 10), (125, 165, 40)]:
         h = flatten(h, X, Z, cx, cz, r, 14)
     hill_shelves(h, X, Z)
-    keep = places.KEEP
-    h += keep["rise"] * smoothstep(keep["foot"], keep["flat"], np.hypot(X - keep["c"][0], Z - keep["c"][1]))
     crag(h, X, Z)
     ds = dist_to_polyline(X, Z, STREAM)
     h -= 3.2 * smoothstep(11.0, 4.0, ds)

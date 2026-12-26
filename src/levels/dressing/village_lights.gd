@@ -31,6 +31,10 @@ var _glow: LampGlow
 var _time := 0.0
 var _share := 1.0
 var _night := 1.0
+## Where they are going: a story moment that moves the clock lights the lamps little by little.
+var _share_aim := 1.0
+var _night_aim := 1.0
+var _followed := false
 
 
 ## Adds everything the lists of `data` ask for to `host`. `height_at` is a
@@ -69,6 +73,8 @@ func _process(delta: float) -> void:
 	if _wait <= 0.0:
 		_wait = UPDATE_EVERY
 		_follow_clock()
+	_share = move_toward(_share, _share_aim, delta / LightFade.SECONDS)
+	_night = move_toward(_night, _night_aim, delta / LightFade.SECONDS)
 	for i in _lamps.size():
 		_lamps[i].light_energy = _energies[i] * _share * LampGlow.flicker(_time, i)
 	if _glow != null:
@@ -81,8 +87,12 @@ func _follow_clock() -> void:
 		_clock = _find_clock()
 		if _clock == null:
 			return
-	_share = lamp_share(_clock.time_of_day, _clock.lamp_day)
-	_night = DayNightCycle.night_amount(_clock.time_of_day)
+	_share_aim = lamp_share(_clock.time_of_day, _clock.lamp_day)
+	_night_aim = DayNightCycle.night_amount(_clock.time_of_day)
+	if not _followed:
+		_followed = true
+		_share = _share_aim
+		_night = _night_aim
 
 
 ## The clock is a child of the land that holds this node.
