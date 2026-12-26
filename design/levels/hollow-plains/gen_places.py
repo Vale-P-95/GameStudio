@@ -82,7 +82,7 @@ FLOOR_GAP = 36                                          # l'aia ha un cordolo co
 SUNKEN_LANE = [(-34, 385), (-44, 350), (-50, 328), (-54, 315), around(EMPTY, FLOOR_GAP, 11), around(EMPTY, FLOOR_GAP, 5), EMPTY]
 FARM_WEST = [EMPTY, around(EMPTY, FLOOR_GAP + 180, 5), around(EMPTY, FLOOR_GAP + 180, 10.6), (-73, 291.4), (-95, 281), (-118, 268)]
 KEEP = dict(borgo.KEEP, c=borgo.world(borgo.KEEP["at"]))     # il rialzo del mastio, dietro il cortile
-HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE]
+HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE[:borgo.LANE_TO_ARCH]]
 
 
 SUNKEN = dict(pts=SUNKEN_LANE[:3], drop=0.7, half=2.4, bank=2.6)
