@@ -167,9 +167,13 @@ const STORYBOOK_PAINT := """
 const STORYBOOK_LIGHT := """
 void light() {
 	float lit = clamp(dot(NORMAL, LIGHT) * 0.72 + 0.28, 0.0, 1.0) * ATTENUATION;
-	float t1 = smoothstep(0.08, 0.34, lit);
-	float t2 = smoothstep(0.46, 0.82, lit);
+	// The shadow of the sun fades between two finished tones (see storybook_ramp.gdshaderinc). It is
+	// read back from `lit`: ground_relief.gd and horizon_shadow_code.gd put theirs in the line above.
+	float side = LIGHT_IS_DIRECTIONAL ? clamp(dot(NORMAL, LIGHT) * 0.72 + 0.28, 0.0, 1.0) : lit;
+	float t1 = smoothstep(0.08, 0.34, side);
+	float t2 = smoothstep(0.46, 0.82, side);
 	vec3 tone = mix(mix(ground_shadow, ground_mid, t1), ground_light, t2);
+	tone = LIGHT_IS_DIRECTIONAL ? mix(ground_shadow, tone, lit / max(side, 0.001)) : tone;
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
 	DIFFUSE_LIGHT += LIGHT_COLOR * tone * reach * (1.0 / PI);
 }

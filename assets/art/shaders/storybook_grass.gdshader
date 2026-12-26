@@ -124,10 +124,16 @@ void fragment() {
 }
 
 void light() {
-	float lit = clamp(dot(NORMAL, LIGHT) * 0.6 + 0.4, 0.0, 1.0) * mix(0.0, 1.0, ATTENUATION);
+	// The shadow of the sun fades between two finished tones: through the bands its soft edge would
+	// come out as two hard steps, with the grain of the shadow map on them.
+	float seen = LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION;
+	float lit = clamp(dot(NORMAL, LIGHT) * 0.6 + 0.4, 0.0, 1.0) * seen;
 	float t1 = smoothstep(0.10, 0.34, lit);
 	float t2 = smoothstep(0.48, 0.80, lit);
 	vec3 tone = mix(mix(shadow_tint, mid_tint, t1), light_tint, t2);
+	if (LIGHT_IS_DIRECTIONAL) {
+		tone = mix(shadow_tint, tone, ATTENUATION);
+	}
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
 	// The lower the sun, the more of it passes through.
 	float sun_height = dot(LIGHT, normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));

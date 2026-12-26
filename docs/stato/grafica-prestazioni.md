@@ -8,6 +8,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - In corso: aria con volume (732), rilievo vero, texture caricate quando servono.
 - Geometria da vicino: sassi e foglie veri nelle Pianure, scaglie del Tarantasio. Prototipi pronti, fermi in attesa della misura in QHD ([stato](../../prototypes/geometria-fitta/STATO.md)).
 - Tavolozza per terra, luce d'ombra dal cielo e sfumature senza bande: accese in cinque terre, costo in QHD da misurare (si confronta con `--no-land-grade`).
+- Ombre del sole morbide e ferme: il sole gira a ogni fotogramma con la griglia delle ombre agganciata (`SteadySun`), la penombra sfuma tra i due toni finiti. Accese in tutte le terre, costo in QHD da misurare ([tecnica](../TECNICHE.md)).
 
 ## Decisioni e perché
 - Obiettivo 1080p sotto 16,7 ms sulla GTX 1660 Super, memoria video sotto il tetto con Wren e armi in scena.
