@@ -1,7 +1,7 @@
 {
-  "terrace": 5.0,
+  "terrace": 2.5,
   "slate": 6.25,
   "gravel": 4.0,
-  "cobble": 4.0,
-  "hp_paving": 5.0
+  "cobble": 2.0,
+  "hp_paving": 2.5
 }

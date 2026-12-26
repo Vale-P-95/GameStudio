@@ -1,7 +1,7 @@
 {
   "terrace": {"box": [946, 1312, 1304, 1482], "patch": 129, "relief": 1.0, "rough": 0.95, "seed": 5, "tint": [0.82, 0.98, 1.12], "tile_m": 6.0},
-  "slate": {"from": "shore_cliff", "tile_m": 9.0},
-  "silt": {"from": "shore_silt", "tile_m": 5.0},
+  "slate": {"from": "shore_cliff", "tile_m": 5.0},
+  "silt": {"from": "shore_silt", "tile_m": 2.5},
   "shingle": {"box": [124, 1312, 640, 1490], "patch": 150, "relief": 1.4, "rough": 0.8, "seed": 7, "tint": [0.94, 1.0, 1.24], "tile_m": 3.6},
   "hp_paving": {"from": "hp_paving", "tile_m": 2.38},
   "salt": {"from": "narrows_salt_crust", "tile_m": 3.6},

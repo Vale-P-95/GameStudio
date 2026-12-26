@@ -24,7 +24,7 @@ muovono o sono ruotati, `tint`, `wet`, `cover` (muschio, neve, foglie che si pos
 alto e nelle fessure). Lo shader proietta su tre assi (niente UV), scava il rilievo fino a 14-24 m, gli fa gettare
 l'ombra propria (`shade_strength`, 0 per spegnerla), moltiplica
 il colore dei vertici e da lontano rompe la ripetizione. Come strato di **Terrain3D** si usano gli stessi due
-file: tutti gli strati di una terra devono avere la stessa misura, quindi quelli da 2048.
+file: tutti gli strati di una terra devono avere la stessa misura, quindi quelli da 2048. In `ground.json` si scrive **metà** di `tile_m`: Terrain3D dimezza la scala.
 
 ## Memoria sulla scheda video
 
