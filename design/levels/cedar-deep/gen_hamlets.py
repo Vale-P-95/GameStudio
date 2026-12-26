@@ -38,7 +38,7 @@ def build(height):
     ground = lambda p: layout.sample_height(height, *p)
     out = dict(source="design/levels/cedar-deep/gen_hamlets.py", kinds={}, objects=[], paths={}, trodden=[], lamps=[], smokes=[], earth=[], sawdust=[])
 
-    def put(kind, p, yaw=0.0, y=None, s=1.0):
+    def put(kind, p, yaw=0.0, y=None, s=1.0, sy=None):
         item = dict(k=kind, x=round(p[0], 2), z=round(p[1], 2), yaw=yaw, zone="hamlets")
         if y is not None:
             item["y"] = round(y, 2)
@@ -103,7 +103,8 @@ def build(height):
     for cedar in (ROPE_B, ROPE_C):
         put("forest_trunk_ring", cedar, yaw_along(ROPE_A, ROPE_C), high, small)
         ladder = rim(cedar, 80.0, RING_REACH * small - 0.1)
-        put("forest_rope_ladder", ladder, facing(cedar, ladder), deck)
+        # la scala e' alta 12 m: schiacciata in altezza va dal tavolato all'anello di sopra
+        put("forest_rope_ladder", ladder, facing(cedar, ladder), deck, sy=round((high - deck) / 12.06, 3))
         p = rim(cedar, 55.0, RING_REACH * small)
         put("forest_loft_charms", p, 55.0, high - 0.1)
         lamp(p, high - ground(p) + 1.4, energy=1.6, reach=6.0)
@@ -158,7 +159,7 @@ def build(height):
     # --- sentierini stretti verso strade e sentieri che ci sono gia' (i collegamenti fra i nuclei sono del thread gemello)
     paths = dict(funi_path=[(34.0, 268.0), (28.0, 272.0), at(ROPE_A, 1.0, 8.0), at(ROPE_B, 6.0, 12.0)],
                  apiary_path=[(-120.0, 436.0), (-124.0, 420.0), (-112.0, 405.0), at(APIARY, 2.0, 5.0)],
-                 hunters_path=[(-14.0, 430.0), (6.0, 442.0), (28.0, 436.0), (46.0, 446.0), at(HUNTERS, -4.0, 2.0)])
+                 hunters_path=[(-14.0, 430.0), (6.0, 437.0), (23.5, 431.5), (34.0, 436.0), (46.0, 446.0), at(HUNTERS, -4.0, 2.0)])
     for name, pts in paths.items():
         wound = layout.winding(pts, len(name) * 7, 1.6, 6.0)
         out["paths"][name] = dict(kind="trail", length_m=int(round(layout.poly_len(wound))), pts=[list(p) for p in wound])
@@ -168,10 +169,11 @@ def build(height):
                  forest_hide_frame_b=[2.3, 1.5, 1.8], forest_hunter_lookout=[3.9, 7.8, 7.6], forest_game_table=[3.0, 1.9, 1.8],
                  forest_rope_bridge_broken=[6.0, 4.0, 2.2],
                  forest_rope_hoist=[1.0, 7.4, 2.0], forest_loft_stores=[1.4, 0.8, 0.8], forest_loft_washline=[2.6, 1.8, 0.6],
-                 forest_loft_charms=[0.5, 1.1, 0.5])
+                 forest_loft_charms=[0.5, 1.1, 0.5],
+                 forest_rope_ladder=[1.0, 12.1, 0.5])
     for kind, size in sizes.items():
         big = max(size) > 3.5
-        out["kinds"][kind] = dict(kit=kind, shape="", size=size, collide="none" if kind == "forest_loft_charms" else "kit", visible_to=450 if big else 200, shadow=True, far_shadow=big)
+        out["kinds"][kind] = dict(kit=kind, shape="", size=size, collide="none" if kind in ("forest_loft_charms", "forest_rope_ladder") else "kit", visible_to=450 if big else 200, shadow=True, far_shadow=big)
         if not big:
             out["kinds"][kind]["steps"] = [18, 45]
     return out
