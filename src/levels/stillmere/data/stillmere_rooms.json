@@ -16,7 +16,7 @@
   {"piece": "marsh_house_small", "x": -138.0, "z": 53.0, "rooms": ["marsh_fisher_cabin"]},
   {"piece": "marsh_smokehouse", "x": -148.0, "z": 82.0, "rooms": ["marsh_smoke_hall", "marsh_smoke_home"]},
   {"piece": "marsh_house_small", "x": -138.73, "z": 77.87, "rooms": ["marsh_cobbler_cabin"]},
-  {"piece": "marsh_watchtower", "x": -114.0, "z": 74.5, "rooms": ["marsh_watch_room"]},
+  {"piece": "marsh_watchtower", "x": -113.2, "z": 75.0, "rooms": ["marsh_watch_room"]},
   {"piece": "marsh_house_gable", "x": -270.99, "z": 87.0, "rooms": ["marsh_oldest_house"]},
   {"piece": "marsh_boat_shop", "x": -252.0, "z": 53.86, "rooms": ["marsh_boat_yard"]},
   {"piece": "marsh_house_gable", "x": -228.74, "z": 54.04, "rooms": ["marsh_boatmen_hall"]},
