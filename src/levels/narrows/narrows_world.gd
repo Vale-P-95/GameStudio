@@ -58,8 +58,8 @@ const ROCK_LOOK := {
 	"moss_gain": 0.20,
 	"moss_light": Color("#A4BC48"),
 	"moss_deep": Color("#4C6C38"),
-	"ink_color": Color("#4B4386"),
-	"shadow_tint": Color(0.42, 0.43, 0.88),
+	"ink_color": Color("#403B66"),
+	"shadow_tint": Color(0.50, 0.49, 0.72),
 }
 const SEA_LOOK := {
 	"deep_color": Color("#08506E"),
