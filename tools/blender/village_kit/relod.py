@@ -45,6 +45,8 @@ ONE_WAY, THIN, LIVELY = 0.7, 0.012, 0.45  # quanto guarda da una parte sola; vol
 AROUND, STANDS_OUT = 1.5, 8.0  # m; peso del contrasto con cio' che sta intorno
 CLUMP = 0.5  # m: le foglie sparite le coprono quelle dello stesso ciuffo
 GROW = 2.0  # e non crescono oltre
+SPIKE = 8  # triangoli: fin qui un'isola puo' essere un filo o una foglia, da ridurre a uno solo
+TUFTY = 0.8  # se cosi' i triangoli scendono sotto questa parte il pezzo e' fatto di fili, e si prova anche questa strada
 GROW_FAR = 4.0  # nei pezzi quasi tutti di foglie, da lontano, si prova anche con foglie piu' grandi: la chioma resta piena
 HEAVY = 6_000_000  # byte: da qui in su un pezzo usa tutti i processori
 FAR = 30.0  # m: oltre, i particolari fini si confondono
@@ -57,7 +59,10 @@ EXTRA, SMALL = 8000, 1000  # non oltre tanti triangoli in piu'; e piu' del doppi
 CRUMBS = 2  # quante volte piu' isole fa il colore: da qui in su una roccia e' dipinta faccia per faccia
 TINY = (150, 300, 600, 1200, 2400, 4800)  # chi aveva pochissimi triangoli prova anche con tanti cosi'
 FEW, EXTRA_FEW = 3, 10000  # i pezzi in poche copie possono averne di piu'
-LANDMARKS = {"castle_keep": 26000, "forest_log_giant": 6000, "mountain_bamboo_a": 2200, "mountain_bamboo_b": 2200, "mountain_bamboo_c": 2200, "cave_cliff": 26000, "marsh_bell_tower": 16000}  # si vedono da tutta la terra e ci si cammina intorno
+LANDMARKS = {"castle_keep": 26000, "forest_log_giant": 6000, "mountain_bamboo_a": 2200, "mountain_bamboo_b": 2200, "mountain_bamboo_c": 3500, "cave_cliff": 26000, "marsh_bell_tower": 16000}  # si vedono da tutta la terra e ci si cammina intorno
+# Ciuffi e cespugli a centinaia: quanti triangoli in piu' servono perche' da lontano non cambino, oltre il tetto delle copie.
+TUFTS = {"mountain_undergrowth_a": 1000, "mountain_undergrowth_b": 1300, "feather_grass_a": 800, "feather_grass_b": 400, "wheat_clump_a": 1800, "wheat_clump_b": 1800, "sage_bush": 1500, "red_bush": 900, "orchard_fruit": 4000}
+LANDMARKS |= TUFTS
 NEAR_ONES = 8  # delle copie della terra, una su tante sta abbastanza vicina da mostrare il primo modello leggero
 EXTRA_ALL = 160000  # e non oltre tanti contando tutte le copie della terra: di solito ne sta in vista un terzo
 MARK = "relod"  # nei dati del LOD1: triangoli chiesti la prima volta, cosi' rifarlo non lo assottiglia
@@ -480,6 +485,76 @@ def lean(parts, seen):
     return made
 
 
+def spikes(info, parts, rooted):
+    """Gli stessi pezzi, ma ogni filo d'erba e ogni foglia (isola piccola e piatta) diventa un triangolo solo: stesso posto,
+    stessa punta, stessa superficie, stesso colore medio. Cosi' un ciuffo si alleggerisce senza perdere fili. Con `rooted` tiene
+    il piede e la cima del filo (meglio per l'erba), senza tiene il centro della superficie (meglio per le foglie)."""
+    out = []
+    for material, t, a in parts:
+        place = a["POSITION"].astype(float)
+        _, same = np.unique(np.round(place, 4), axis=0, return_inverse=True)
+        same = same.ravel()
+        pairs = np.concatenate([same[t[:, [0, 1]]], same[t[:, [1, 2]]]])
+        label = connected_components(coo_matrix((np.ones(len(pairs)), pairs.T), (same.max() + 1,) * 2), directed=False)[1][same[t[:, 0]]]
+        order = np.argsort(label, kind="stable")
+        groups = np.split(order, np.flatnonzero(np.diff(label[order])) + 1)
+        both = info["materials"][material].get("doubleSided", False)
+        flat = cross(place[t])
+        kept, made = [], []
+        for faces in groups:
+            sides = [faces]
+            if not 1 < len(faces) <= SPIKE:
+                kept.append(faces)
+                continue
+            if not both:  # il rovescio e' fatto di altre facce: un triangolo per parte
+                front = flat[faces] @ flat[faces][np.argmax(np.linalg.norm(flat[faces], axis=1))] > 0
+                sides = [faces[front], faces[~front]]
+            for side in sides:
+                if len(side):
+                    made.append(_spike(place, a, t[side], flat[side], rooted))
+        made = [m for m in made if m is not None]
+        rest = t[np.concatenate(kept)] if kept else t[:0]
+        used, back = np.unique(rest, return_inverse=True)
+        more = {k: np.concatenate([a[k][used], *(m[k] for m in made)]).astype(a[k].dtype) for k in SHAPES}
+        new = len(used) + np.arange(len(made) * 3).reshape(-1, 3)
+        out.append((material, np.concatenate([back.reshape(-1, 3), new]).astype(np.int64), more))
+    return out
+
+
+
+def _spike(place, a, t, flat, rooted):
+    size = np.linalg.norm(flat, axis=1) / 2
+    if size.sum() < 1e-10:
+        return None
+    way = unit(flat.sum(0) if np.linalg.norm(flat.sum(0)) > 0.2 * size.sum() else flat[np.argmax(size)])
+    corners = np.unique(t)
+    middle = (place[t].mean(1) * size[:, None]).sum(0) / size.sum()
+    away = place[corners] - middle
+    away -= np.outer(away @ way, way)
+    long = np.linalg.svd(away, full_matrices=False)[2][0]
+    long = unit(long - way * (long @ way))
+    along = away @ long
+    if along.max() < -along.min():  # la punta e' dalla parte piu' lontana dal centro della superficie
+        long, along = -long, -along
+    length = along.max() - along.min()
+    wide = np.cross(way, long) * size.sum() / length
+    down, up = (along.min(), along.max()) if rooted else (-length / 3, length * 2 / 3)
+    spots = np.stack([middle + long * down - wide, middle + long * down + wide, middle + long * up])
+    if np.cross(spots[1] - spots[0], spots[2] - spots[0]) @ way < 0:
+        spots = spots[[1, 0, 2]]
+    # Colore, luce e punto della texture cambiano lungo il filo come prima: il piano che passa meglio per i valori di partenza.
+    ends = t.ravel()
+    weight = np.repeat(size, 3)[:, None] ** 0.5
+    flatten = lambda spots: np.concatenate([(spots - middle) @ np.stack([long, np.cross(way, long)], 1), np.ones((len(spots), 1))], 1)
+    solved = np.linalg.pinv(flatten(place[ends]) * weight, rcond=1e-4)
+
+    def spread(k):
+        was = a[k][ends].astype(float)
+        return np.clip(flatten(spots) @ (solved @ (was * weight)), was.min(0), was.max(0))
+
+    return {"POSITION": spots, **{k: spread(k) for k in SHAPES if k != "POSITION"}}
+
+
 def lighten(source, target, away, copies, pool, slim, grown=1.0, calm=CALM):
     """Riscrive `target` come versione leggera di `source`, con i triangoli che aveva. Prova piu' strade e tiene quella che da
     `away` metri si nota meno; se nessuna migliora davvero il file resta com'e'. Rende quante volte e' cresciuto; `grown` =
@@ -497,6 +572,10 @@ def lighten(source, target, away, copies, pool, slim, grown=1.0, calm=CALM):
     both = np.concatenate([np.full(len(t), info["materials"][m].get("doubleSided", False)) for m, t, _ in parts])
     seen, shown = how_seen(np.concatenate([a["POSITION"][t] for _, t, a in parts]).astype(float), both)
     piece = os.path.basename(os.path.dirname(target))
+    spiked = [spikes(info, parts, rooted) for rooted in (True, False)]
+    if count(spiked[0]) > count(parts) * TUFTY:
+        spiked = []
+    thin = [None] * len(spiked)
     extra = LANDMARKS.get(piece, EXTRA_FEW if copies <= FEW else min(EXTRA, EXTRA_ALL / copies))
     rooms = {*(m * grown for m in ROOMS), *(n / goal for n in TINY)}
     for step, more in enumerate((*ROOMS, *sorted(m for m in rooms if m > ROOMS[-1]))):
@@ -511,9 +590,21 @@ def lighten(source, target, away, copies, pool, slim, grown=1.0, calm=CALM):
             cutter = cutter or Cutter(info, parts, seen, shown, near[2].mean(1)[:, :3] ** (1 / 2.2), pool)
             greens = greens if cutter.leaf.any() else greens[:1]
             tries = [cutter.cut(int(goal * more), g) for g in greens]
-            tries += [cutter.cut(int(goal * more), g, False) for g in greens if away > FAR]
-            if away > FAR and cutter.leaf[cutter.label].mean() > 0.5:
+            tries += [cutter.cut(int(goal * more), g, False) for g in greens if away >= FAR]
+            if away >= FAR and cutter.leaf[cutter.label].mean() > 0.5:
                 tries += [cutter.cut(int(goal * more), GREENEST, True, GROW_FAR)]
+        for i, fine in enumerate(spiked):
+            if count(fine) <= goal * more:
+                tries.append(fine)
+                continue
+            if thin[i] is None:
+                write(trial, info, fine)
+                corners = np.concatenate([a["POSITION"][t] for _, t, a in fine]).astype(float)
+                faced = np.concatenate([np.full(len(t), info["materials"][m].get("doubleSided", False)) for m, t, _ in fine])
+                thin[i] = Cutter(info, fine, *how_seen(corners, faced), pop_check.model(trial)[2].mean(1)[:, :3] ** (1 / 2.2), pool)
+            tries += [thin[i].cut(int(goal * more), g, whole) for g in greens for whole in (True, False)]
+            if away >= FAR:
+                tries.append(thin[i].cut(int(goal * more), GREENEST, True, GROW_FAR))
         for made in tries:
             write(trial, info, made, {MARK: goal})
             row = pop_check.compare(near, pop_check.model(trial), away)
