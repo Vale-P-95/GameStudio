@@ -90,6 +90,13 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `nr_shell_shop` | Narrows, bottega delle conchiglie | 6,4 x 5,8 x 2,8 | 361.785 | 44 | fuori, `nr_shell_up` |
 | `nr_shell_up` | Narrows, bottega delle conchiglie, piano di sopra | 6,6 x 5,8 x 4,45 | 326.339 | 10 | `nr_shell_shop` |
 | `nr_hull_cabin` | Narrows, cabina nello scafo | 7,84 x 5,71 x 3,54 | 200.021 | 32 | fuori |
+| `nr_observatory` | Narrows, osservatorio, sala del telescopio | 8,6 x 8,6 x 6,9 | 320.527 | 10 | fuori, `nr_observer_home` |
+| `nr_observer_home` | Narrows, osservatorio, casa del guardiano | 8,2 x 6,6 x 3,6 | 342.100 | 17 | `nr_observatory` |
+| `nr_sail_loft` | Narrows, veleria nella bottega della terrazza | 7,2 x 10 x 5,4 | 378.279 | 20 | fuori |
+| `nr_tide_tower` | Narrows, torre delle maree | 7,7 x 7,7 x 4,4 | 247.457 | 14 | fuori |
+| `nr_quay_house` | Narrows, casa della banchina | 8,6 x 6,4 x 2,5 | 374.355 | 23 | fuori |
+| `nr_lee_house` | Narrows, casa di chi fa aquiloni | 7,6 x 6,2 x 4,9 | 313.137 | 18 | fuori |
+| `nr_pink_house` | Narrows, casa rosa dei due anziani | 8,4 x 6,6 x 3,12 | 344.995 | 13 | fuori |
 | `cd_long_house` | Cedar Deep, casa lunga dei taglialegna | 7,8 x 6,2 x 4,35 | 261.716 | 16 | fuori |
 | `cd_root_hut` | Cedar Deep, capanna fra le radici | 6,7 x 6,1 x 2,7 | 220.997 | 12 | fuori |
 | `cd_a_frame` | Cedar Deep, capanna a spioventi | 6,0 x 6,2 x 5,6 | 261.787 | 27 | fuori |
@@ -120,6 +127,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 
 - **Eight Vales** nasce già a misura (`hollow_plains_interiors_14.py` e `_15.py`, nessuna voce in `SPACE`). Le case da fuori vanno portate a 1,5 in pianta e 1,25 in altezza rispetto al modello.
 - **Narrows** nasce già a misura (`hollow_plains_interiors_16.py`): da 12 a 16,7 m² percorribili.
+- **Narrows, seconda serie** (`_70.py` ... `_77.py`, senza la 75), a misura: osservatorio 32,7 m²; casa del guardiano 24,3; veleria 26,1; torre delle maree 22; casa della banchina 24,6; casa degli aquiloni 19,1; casa rosa 25,6 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
 - **Altre case dei boscaioli di Cedar Deep** (`_58.py` ... `_61.py`), a misura: infermeria 20,7 m²; dispensa fredda 14,3 m²; intagliatori 22,9 m²; casa dei bambini 23 m² percorribili.
