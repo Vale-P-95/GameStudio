@@ -868,6 +868,8 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 
 37 suoni scelti da Valerio su 41 prove, `eleven_text_to_sound_v3`, circa 219 crediti: freccia, fionda, lama a segno, passi di hodag e leshy, sonagli, campanelle, gru, nibbio, granchio, caldaie della ceralacca, pesca nel ghiaccio, crepaccio di marea. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-2.md](prompts/audio-lotto-2026-12-26-2.md).
 
+32 suoni scelti da Valerio su 39 prove, `eleven_text_to_sound_v3`, circa 66 crediti: passi di Wren su legno, pietra, fango, acqua, ghiaia, foglie e neve, fendente e colpo pesante, atterraggio, hodag e Tarantasio colpiti. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-3.md](prompts/audio-lotto-2026-12-26-3.md).
+
 ### Tema di Cedar Deep, prova del 26/12 (ElevenLabs), non ancora scelto
 
 Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. Non sono nel gioco. Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Se uno viene scelto, va dichiarato come AI su Steam.
