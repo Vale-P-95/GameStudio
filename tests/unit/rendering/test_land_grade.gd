@@ -41,6 +41,19 @@ func test_violet_flower_keeps_its_violet() -> void:
 	assert_float(out.r).is_greater(out.g)
 
 
+func test_leaf_brings_grass_to_olive_and_leaves_the_rest() -> void:
+	var spec := {"leaf": [0.8, 0.2]}
+	var grass := LandGrade.to_oklab(Color("#7CB030"))
+	var out := LandGrade.to_oklab(LandGrade.graded(Color("#7CB030"), spec))
+	assert_float(out.y).is_greater(grass.y + 0.01)
+	assert_float(Vector2(out.y, out.z).length()).is_less(Vector2(grass.y, grass.z).length())
+	for colour: Color in [Color("#C8402C"), Color("#8A6A48"), Color("#4A90D8"), Color("#35A0A8")]:
+		var same := LandGrade.graded(colour, spec)
+		assert_float(same.r).is_equal_approx(colour.r, 0.02)
+		assert_float(same.g).is_equal_approx(colour.g, 0.02)
+		assert_float(same.b).is_equal_approx(colour.b, 0.02)
+
+
 func test_contrast_deepens_under_the_pivot_and_lifts_over_it() -> void:
 	assert_float(LandGrade.curve(0.3, 0.3, 0.3, 0.6)).is_less(0.3)
 	assert_float(LandGrade.curve(0.8, 0.3, 0.3, 0.6)).is_greater(0.8)

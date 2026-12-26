@@ -12,7 +12,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Scale interne (26/12): tutte a misura di Wren. La locanda sbuca in un vano aperto nel soffitto; tintoria e granaio hanno rampe più dolci; nella grotta dell'erborista la scala è staccata dal muro. Controllo: `tools/godot/stairs_check.gd`.
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
-- Luce portata verso le tavole: meno giallo, più toni scuri, cielo più pieno.
+- Luce portata verso le tavole, rivista il 26/12: terreno meno slavato, cielo più azzurro, luce delle 15.30 non più spenta, sera senza rosa.
 
 ## Decisioni e perché
 - I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737).
