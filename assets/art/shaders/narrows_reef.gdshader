@@ -5,6 +5,8 @@
 // Vertex colour tints the stone; alpha 0 marks a barnacle.
 shader_type spatial;
 
+#include "res://assets/art/shaders/library_rock.gdshaderinc"
+
 uniform vec3 stone_color : source_color = vec3(0.52, 0.56, 0.63);
 uniform vec3 deep_color : source_color = vec3(0.38, 0.42, 0.52);
 uniform vec3 wet_color : source_color = vec3(0.40, 0.44, 0.60);
@@ -25,6 +27,7 @@ uniform vec3 mid_tint : source_color = vec3(0.98, 0.95, 0.90);
 uniform vec3 light_tint = vec3(1.36, 1.27, 1.10);
 
 varying vec3 world;
+varying vec3 v_face;
 
 float hash3(vec3 p) {
 	p = fract(p * 0.1031);
@@ -92,6 +95,7 @@ vec4 broken(vec3 p, out float tone) {
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_face = rock_turn(MODEL_MATRIX) * rock_up(MODEL_MATRIX, NORMAL);
 }
 
 void fragment() {
@@ -103,10 +107,12 @@ void fragment() {
 	}
 	float wash = noise3(world * 2.1) * 0.6 + noise3(world * 6.3) * 0.4;
 	vec3 paint = mix(deep_color, stone_color, smoothstep(0.22, 0.62, wash));
+	// The strokes, the cracks and the planes give way to the breaks of a rock of the library.
+	float pen = 1.0 - library_share;
 	// Hatching strokes that follow the stone, as in a pen drawing.
 	float stroke = noise3(vec3((world.x + world.z) * 3.0, world.y * 22.0, world.z * 2.0));
-	paint *= 1.0 - 0.10 * smoothstep(0.62, 0.78, stroke);
-	paint *= 0.92 + 0.16 * noise3(world * 19.0);
+	paint *= 1.0 - 0.10 * smoothstep(0.62, 0.78, stroke) * pen;
+	paint *= mix(1.0, 0.92 + 0.16 * noise3(world * 19.0), pen);
 	// Cracks: thin wandering lines, mostly upright, with a worn pale lip beside them.
 	vec3 grid = vec3(world.x * 1.25, world.y * 0.62, world.z * 1.25);
 	float split = abs(noise3(grid + 3.0 + noise3(world * 3.4) * 0.35) - 0.5);
@@ -115,14 +121,24 @@ void fragment() {
 	// They open and close along their way: whole lines would look drawn with a marker.
 	split += 0.030 * smoothstep(0.42, 0.62, noise3(world * 2.3 + 50.0));
 	split += (noise3(world * 14.0) - 0.5) * 0.008;
-	float near = 1.0 - smoothstep(18.0, 45.0, length(VERTEX));
+	float near = (1.0 - smoothstep(18.0, 45.0, length(VERTEX))) * pen;
 	paint *= 1.0 + 0.16 * (smoothstep(0.010, 0.018, split) - smoothstep(0.03, 0.07, split)) * near;
 	paint = mix(paint, ink_color * 0.75, (1.0 - smoothstep(0.002, 0.010, split)) * 0.32 * near);
 	float tone;
 	vec4 plane = broken(world, tone);
-	paint *= 0.62 + 0.50 * tone;
+	paint *= 0.62 + 0.50 * mix(tone, 0.5, library_share * 0.7);
 	paint *= 1.0 + 0.10 * near * (smoothstep(0.03, 0.06, plane.w) - smoothstep(0.08, 0.15, plane.w));
 	paint = mix(paint, ink_color * 0.6, (1.0 - smoothstep(0.0, 0.025, plane.w)) * 0.45 * near * smoothstep(0.52, 0.64, noise3(world * 2.9 + 40.0)));
+	vec3 bump = vec3(0.0);
+	float sunlit = 1.0;
+	float height = 0.5;
+	if (library_share > 0.0) {
+		vec3 sight = -VIEW * mat3(VIEW_MATRIX);
+		vec4 rock = library_rock(world, v_face, sight, sun_glint.xyz, length(VERTEX), bump, sunlit);
+		// The barnacles modelled on the stone are painted over below.
+		paint = rock_paint(paint, rock);
+		height = mix(0.5, rock.a, library_share);
+	}
 	float wet = 1.0 - smoothstep(tide - 0.12, tide + 0.10, over);
 	float weed = (1.0 - smoothstep(0.12, 0.42, over)) * smoothstep(0.35, 0.55, noise3(world * 5.0));
 	float damp = 1.0 - smoothstep(tide, tide + spray, over + (wash - 0.5) * 0.8);
@@ -136,6 +152,8 @@ void fragment() {
 	float held = smoothstep(0.94 - crust, 1.08 - crust, patches);
 	held *= 1.0 - smoothstep(tide - 0.16, tide - 0.02, over + (noise3(world * 7.0) - 0.5) * 0.3);
 	held *= smoothstep(-0.35, -0.10, over);
+	// The crust holds on what stands out: the breaks stay bare.
+	held *= mix(1.0, smoothstep(0.15, 0.45, height), library_share);
 	vec3 lean = vec3(0.0);
 	vec2 big = barnacles(world, 0.115, held * 0.75, lean);
 	vec3 turned = vec3(0.0);
@@ -156,8 +174,11 @@ void fragment() {
 	ROUGHNESS = mix(mix(1.0, 0.75, damp), 0.38, wet * (1.0 - cover));
 	SPECULAR = 0.35 * max(wet, damp * 0.6);
 	lean *= shell ? 0.0 : 1.0 - smoothstep(10.0, 26.0, eye);
-	lean += plane.xyz * (shell ? 0.0 : 0.62 * (1.0 - 0.7 * held));
+	lean += plane.xyz * (shell ? 0.0 : 0.62 * (1.0 - 0.7 * held) * (1.0 - 0.8 * library_share));
+	lean += bump * (shell ? 0.0 : library_share * (1.0 - 0.6 * cover));
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(lean, 0.0)).xyz * 0.9);
+	AO = shell ? 1.0 : rock_shade(mix(sunlit, 1.0, cover * 0.6));
+	AO_LIGHT_AFFECT = 0.8 * library_share;
 }
 
 void light() {

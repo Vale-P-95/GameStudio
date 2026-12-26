@@ -89,7 +89,7 @@
 				{"id": "find_vales_sickle", "weapon": "vales_sickle", "x": -14, "z": 54, "yaw": 0, "set": "log"},
 				{"id": "find_vales_capped_spear", "weapon": "vales_capped_spear", "x": 18, "z": 14, "yaw": 0, "set": "camp"},
 				{"id": "find_vales_sack_sling", "weapon": "vales_sack_sling", "x": -29, "z": 252, "yaw": 0, "set": "bag"},
-				{"id": "find_vales_wrapped_bow", "weapon": "vales_wrapped_bow", "x": 23, "z": -122, "yaw": 0, "set": "pack"},
+				{"id": "find_vales_wrapped_bow", "weapon": "vales_wrapped_bow", "x": 22.2, "z": -123, "yaw": 0, "set": "pack"},
 				{"id": "find_vales_reed_knife", "weapon": "vales_reed_knife", "x": -10, "z": 4, "yaw": 0, "set": "log"},
 				{"id": "find_vales_shell_sling", "weapon": "vales_shell_sling", "x": 28, "z": 46, "yaw": 0, "set": "bag"},
 				{"id": "find_vales_pestle", "weapon": "vales_pestle", "x": -13.2, "z": 157.7, "yaw": 0, "set": "camp"},
@@ -103,7 +103,7 @@
 				{"id": "find_vales_crank_crossbow", "weapon": "vales_crank_crossbow", "x": 4.3, "z": -73, "yaw": 0, "set": "pack"}
 			],
 			"chests": [
-				{"id": "chest_red_bridge", "container": "eight_vales_long_case", "tier": "iron", "weapon": "vales_longbow", "coins": 0, "x": -15.2, "z": 100.5, "yaw": 90, "also": "vales_cutter"},
+				{"id": "chest_red_bridge", "container": "eight_vales_long_case", "tier": "iron", "weapon": "vales_longbow", "coins": 0, "x": -15.6, "z": 100.5, "yaw": 90, "also": "vales_cutter"},
 				{"id": "chest_vale_road", "container": "eight_vales_long_case", "tier": "iron", "with": [["bedroll", -1.15, 0.1, 75, 1.3], ["cord_hank", 1.0, 0.25, 20, 1.3]], "weapon": "vales_strap_sling", "coins": 0, "x": -44.3, "z": 245, "yaw": 45, "also": "vales_anchor"},
 				{"id": "chest_poisoned_pass", "container": "eight_vales_long_case", "tier": "copper", "weapon": "vales_cleaver", "coins": 0, "x": -35.45, "z": -112.12, "yaw": 74, "also": "vales_triple_sticks"}
 			],

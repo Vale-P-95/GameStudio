@@ -1,0 +1,17 @@
+{
+ "plaster": {
+  "face": "face_ochre_daub",
+  "scale": 1.0,
+  "start": [
+   0.1,
+   0.2
+  ],
+  "rgb": [
+   197,
+   164,
+   110
+  ],
+  "hue": 1.0,
+  "stain": 0.5
+ }
+}

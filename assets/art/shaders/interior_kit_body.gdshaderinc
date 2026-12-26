@@ -23,6 +23,8 @@ uniform sampler2D wear_noise : filter_linear_mipmap, repeat_enable;
 uniform float bounce_energy : hint_range(0.0, 4.0) = 1.55;
 instance uniform vec3 day_tint = vec3(0.80, 0.88, 1.0);
 instance uniform float fire_level = 1.0;
+// The cool air of the room: it fills what fire and windows leave dark, and nothing else.
+instance uniform vec3 shade = vec3(0.0);
 // Loose objects carry no baked light: the room gives them what arrives where they stand (w = 1).
 instance uniform vec4 local_fire = vec4(0.0);
 instance uniform vec4 local_day = vec4(0.0);
@@ -148,5 +150,6 @@ void fragment() {
 	float fuzz = cloth * pow(1.0 - facing, 3.0) * 0.55;
 	float gloss = (1.0 - rough) * mix(pow(1.0 - facing, 4.0) * 0.5, 0.85, metal);
 	vec3 light = (max(baked.rgb, vec3(0.0)) * fire_level + max(baked_day, vec3(0.0)) * day_tint) * bounce_energy;
+	light += shade * (1.0 - smoothstep(0.0, 0.30, dot(light, vec3(0.3, 0.6, 0.1)))) * (1.0 - hollow * 0.6);
 	EMISSION = light * (base * (1.0 - metal * 0.6) + fuzz * (base + 0.05) + gloss * mix(vec3(0.6), base * 1.6, metal));
 }

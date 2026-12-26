@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 5.0,
+ "depth_m": 0.055,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Mosaico a losanghe blu, ardesia e rosso spento: lastre smussate, crepate e assestate.",
+ "px": 2048,
+ "normal_match": 0.96,
+ "normal_steepness": 5.18
+}
