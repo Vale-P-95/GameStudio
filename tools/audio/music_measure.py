@@ -20,3 +20,9 @@ for i,(x,z) in enumerate(zip(p,v)):
     if O and O[-1][0]==n:O[-1][2]+=1
     else:O.append([n,i*1024/sr,1])
 print('note',' '.join(f'{n}@{t:.1f}' for n,t,c in O if c>=5 and n!='-'))
+w1=np.hanning(sr);hiss=[];mute=[]
+for t in range(int(d)):
+    x=y[t*sr:(t+1)*sr];v=20*np.log10(np.sqrt((x**2).mean())+1e-9);b=(np.abs(np.fft.rfft(x*w1))**2+1e-12)[1000:2500]
+    if v<-50:mute.append(t)
+    elif np.exp(np.log(b).mean())/b.mean()>.42:hiss.append(t)
+print('fruscio (piu secondi di fila = rumore, non musica)',hiss,'muto',mute)

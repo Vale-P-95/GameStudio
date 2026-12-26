@@ -51,6 +51,7 @@ const SIDE_WAY_BY_FACE := """round(normalize(
 				* 1.3065629648763765);"""
 const GRAIN := 0.1
 const GROUND_NORMAL_DEPTH := 0.9
+const THEME := "res://audio/music/mus_eight_vales_theme_01.ogg"
 const WIND_BED := "res://audio/ambience/amb_eight_vales_01.ogg"
 const FALL_BED := "res://audio/ambience/amb_cedar_gorge_01.ogg"
 const BROOK_BED := "res://audio/ambience/amb_brook_pools_%02d.ogg"
@@ -572,13 +573,19 @@ func _build_atmosphere() -> void:
 		StorybookAtmosphere.build_mist_spec(self, points, mist)
 
 
-## Mountain wind over the whole land, the roar at the foot of each fall and the water of the
-## brook along the village.
-func _add_sounds() -> void:
+## The land's own theme and mountain wind (design/audio/identita-musicale.md).
+static func land_audio() -> LandAudio:
 	var bed := LandAudio.new()
 	bed.name = "LandAudio"
+	bed.music = load(THEME)
 	bed.ambience = load(WIND_BED)
-	add_child(bed)
+	return bed
+
+
+## The theme and mountain wind over the whole land, the roar at the foot of each fall and the
+## water of the brook along the village.
+func _add_sounds() -> void:
+	add_child(land_audio())
 	for fall: Dictionary in layout.data["falls"]:
 		var foot := Vector3(float(fall["x"]), float(fall["foot"]) + 1.0, float(fall["z"]))
 		_add_water_sound(FALL_BED, foot, 55.0)

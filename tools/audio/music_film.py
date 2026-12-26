@@ -12,6 +12,7 @@ B={
 'narrows':(120,[('narrows-estensione-2-veduta',A),('09-narrows-porto',P),('narrows-estensione-3-terrazza',A),('narrows-estensione-4-osservatorio',A),('stretto-gorgo-concept',(.025,.05,.715,.95)),('narrows-banco-eclissi-concept',(.035,.06,.965,.72))]),
 'floe':(120,[('floe-estensione-2-veduta',A),('10-floe-costa',(.01,.02,.635,.98)),('floe-estensione-3-sorgente',A),('floe-estensione-4-cacciatori',A),('floe-arene-concept',(.515,.03,.985,.65)),('floe-estensione-2-veduta',A)]),
 'scrivenhold':(120,[('scrivenhold-mura-porta-concept',(.02,.04,.77,.70)),('07-scrivenhold-viale',P),('08-scrivenhold-mercato',(.015,.04,.625,.96)),('scrivenhold-sale-cancelleria-concept',P),('scrivenhold-estensione-2-veduta',A),('scrivenhold-tetti-concept',(.02,.05,.98,.77))]),
+'stillmere':(60,[('stillmere-estensione-2-veduta',A),('03-stillmere-ontani',(.0,.0,.635,.995)),('05-stillmere-palafitte',(.02,.05,.62,.95)),('stillmere-estensione-3-torbiera',A),(R+'key-plates/04-stillmere.jpg',A),('stillmere-the-landing-concept',A)]),
 'combattimento':(90,[(c(n),A) for n in('hodag','tarantasio','humbaba','khodumodumo','orochi','hodag')]),
 }
 L=B[sys.argv[1]][1];T=float(sys.argv[2]);X=1.2;D=(T+X*(len(L)-1))/len(L);inp=[];f=[]

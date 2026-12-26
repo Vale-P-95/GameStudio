@@ -38,18 +38,20 @@ Il combattimento vale per tutte le terre, quindi usa solo gli strumenti del grup
 
 | Brano | Tonalità | Stato |
 | --- | --- | --- |
-| Stillmere | Re minore | nel gioco |
+| Stillmere | Re minore | nel gioco; versione B chiesta da Valerio per confronto |
 | Cedar Deep | La minore | scelto, nel gioco |
 | Hollow Plains | Mi minore | da ascoltare |
-| Eight Vales | Si minore | da ascoltare, due versioni |
-| Narrows | Re minore | da ascoltare |
+| Eight Vales | Si minore | versione A scelta da Valerio, nel gioco |
+| Narrows | Re minore | da rifare: fruscio da 27 a 45 s |
 | Floe | Mi minore | da ascoltare; mancano i bassi profondi chiesti |
-| Scrivenhold | Si minore | da ascoltare; mancano i bassi profondi chiesti |
-| Combattimento | La minore | da ascoltare; serve anche un sistema che lo faccia partire |
+| Scrivenhold | Si minore | da rifare: monotona. Nuovo prompt in quattro scene, con un violoncello che prende il posto del clavicembalo |
+| Combattimento | La minore | va bene per ora, Valerio lo riprende più avanti; serve anche un sistema che lo faccia partire |
 
 ## Metodo
 
 1. Sei tavole approvate della terra diventano un filmato di **60 secondi**: `tools/audio/music_film.py`. Con filmati più lunghi il modello ha lasciato buchi muti.
 2. Prompt compatto: tonalità, passo, strumenti, firma melodica con le note, gesto riconoscibile, sviluppo, umore, sala. Il gruppo suona dal primo all'ultimo secondo.
-3. Una sola generazione (`generations_count: 1`), poi misure con `tools/audio/music_measure.py`. Le misure non sostituiscono l'ascolto di Valerio.
+3. Una sola generazione (`generations_count: 1`), poi misure con `tools/audio/music_measure.py`. Lo strumento segnala fruscio e buchi muti secondo per secondo. Le misure non sostituiscono l'ascolto di Valerio.
 4. Per il gioco: coda muta tagliata, volume a -20 LUFS come il tema di Stillmere, Ogg Vorbis.
+5. Un brano per terra deve cambiare: scene diverse per strumento, registro e forza. Un passo fisso senza contrasti risulta monotono (Scrivenhold, primo giro).
+6. La pagina d'ascolto ha sempre la casella Tieni, le note per brano e il pulsante per copiare le scelte (richiesta di Valerio, 26/12).

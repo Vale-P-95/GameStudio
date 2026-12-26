@@ -1,6 +1,6 @@
 # Colonne sonore delle terre e del combattimento (26/12/2026)
 
-Metodo approvato da Valerio il 26/12/2026: prompt più filmato delle tavole. ElevenLabs, `eleven_video_to_music_v1`, piano Starter. Visione comune: [`design/audio/identita-musicale.md`](../../../design/audio/identita-musicale.md). **In attesa dell'ascolto di Valerio: questi brani non sono nel gioco.** Se scelti, vanno dichiarati come AI su Steam.
+Metodo approvato da Valerio il 26/12/2026: prompt più filmato delle tavole. ElevenLabs, `eleven_video_to_music_v1`, piano Starter. Visione comune: [`design/audio/identita-musicale.md`](../../../design/audio/identita-musicale.md). **Ascolto di Valerio, 26/12:** Eight Vales versione A scelta (nel gioco); Scrivenhold monotona, da rifare; Narrows ha un rumore di fondo, da rifare; combattimento va bene per ora, si riprende più avanti; Hollow Plains e Floe ancora senza giudizio. I brani nel gioco vanno dichiarati come AI su Steam.
 
 File tagliati e a -20 LUFS, originali e pagina di ascolto: `/mnt/project-files/audio/colonne-sonore/`. Filmati: `tools/audio/music_film.py`.
 
@@ -12,7 +12,7 @@ File tagliati e a -20 LUFS, originali e pagina di ascolto: `/mnt/project-files/a
 | Eight Vales, versione B | dAxKY6h74ZPnJJOM0JX0 | 75 s | 563 | Si minore, la più netta; cresce piano, fino a 72 s |
 | Eight Vales, terza | F3xDLFbSOx3szJgBalMb | 75 s | 563 | Si minore; cambia tonalità a metà, più scura |
 | Eight Vales, quarta, scartata | 3dAe3bNHjcdFOaBQGytb | 75 s | 563 | muta dopo 45 s |
-| Narrows | miZaECHrij83j7ptcIBm | 60 s | 450 | Re minore, 92 battiti; bassi molto forti (oltre il 70% sotto i 150 Hz), più rada da 26 a 46 s |
+| Narrows | miZaECHrij83j7ptcIBm | 60 s | 450 | Re minore, 92 battiti; bassi molto forti (oltre il 70% sotto i 150 Hz). **Da 27 a 45 s non è musica: è fruscio puro**, con due buchi muti (E-189). Versione provvisoria di 35 s con le due parti buone, unite sul battito |
 | Floe | 05rSLqhG9IPEN7OLEZnx | 60 s | 450 | Mi minore; nessun battito netto; senza bassi profondi dopo 30 s |
 | Scrivenhold | 4SetUUk1pzJrLxHZvtFp | 60 s | 450 | Si minore, 76 battiti esatti; senza bassi profondi |
 | Combattimento | de2ZYM1Y3X49OSxyxssb | 60 s | 450 | La minore, circa 120 battiti, energia costante |
@@ -139,4 +139,65 @@ Development: cello ostinato, bass and skin drums strike together on the very fir
 Mood: danger, claws and breath, quick feet on earth and roots. Tense, physical, wary respect for a creature defending its place. Grim and alert, never triumphant, never heroic fanfare.
 
 Sound: intimate close recording in a warm wooden hall, short natural reverb, audible rosin, skin and wood, punchy but controlled low end, clear space in the upper middle range for weapon and creature sounds. Purely acoustic and instrumental, hand-played, old European folk colour, small group rather than orchestra.
+```
+
+## Secondo giro, pronto e non ancora generato
+
+Stillmere versione B, Narrows e Scrivenhold. Il mese ElevenLabs è quasi finito (16:40 minuti su 17). Preventivo Higgsfield: `elevenlabs_video_to_music`, `music_v2_5`, 9 + 9,15 + 9,15 crediti, stessi filmati da 60 s. Decide Valerio.
+
+### Stillmere, versione B
+
+```text
+Instrumental chamber-folk theme for an exploration video game, one continuous piece played by a small acoustic ensemble from the first second to the last.
+
+Key and pulse: D minor with a Dorian colour, slow 3/4, 66 BPM, floating and unhurried like a flat-bottomed boat drifting.
+
+Ensemble: plucked medieval harp with warm gut strings as the lead; low breathy reed flute as the second voice; solo cello and double bass as the warm foundation, always sounding softly underneath on long bowed notes.
+
+Signature melody: five notes rising two steps and returning, D - E - F - E - D. The harp plays it with each note left ringing over the next, then lets a few high notes fall one by one behind it, like drops from an oar. These falling notes are the identity of the piece and return after every phrase.
+
+Development, in four clearly different scenes that flow into one another: first, harp and low double bass together, close and intimate. Second, the reed flute takes the melody and carries it lower and darker while the cello moves in slow steps, G minor and B flat major. Third, the warmest passage, turning to F major: the cello sings the whole melody in its rich middle register, the harp ripples in flowing broken chords and the flute answers above, like lit windows seen across the water. Fourth, back to D minor, harp and flute sharing the melody over the bass, settling on the same low D harp note that opened the piece, exactly at the end of the film.
+
+Mood: a shallow misty lake, reeds, stilt houses of ferrymen, one warm lantern in a pale landscape. Calm, curious, slightly melancholic, tender, never sad for its own sake.
+
+Sound: intimate close recording in a warm wooden hall, soft natural reverb, clean quiet background, audible plucks, breath and bow, gentle dynamics that rise into the third scene and fall again, clear space in the middle range for footsteps and voices. Purely acoustic and instrumental, hand-played, old European folk colour.
+```
+
+### Narrows, nuova
+
+```text
+Instrumental chamber-folk theme for an exploration video game, one continuous melodic piece played by a small acoustic ensemble from the first second to the last, with clear pitched notes and harmony in every bar.
+
+Key and pulse: D minor with a Dorian colour, 6/8, 92 BPM, a rocking boat-like lilt, steady throughout.
+
+Ensemble: small button concertina (warm, reedy, singing) and hurdy-gurdy (sweet melody string, bowed-fiddle tone) as two equal leads; cello and double bass as the warm foundation, bowed long notes and soft pizzicato on the first beat of every bar.
+
+Signature melody: five notes rising two steps and returning, D - E - F - E - D. The concertina plays the phrase on the left side, the hurdy-gurdy answers it on the right side with a small variation. This question and answer between two opposite sides is the identity of the piece and is heard from the opening bar.
+
+Development: the concertina and pizzicato bass begin together at once. The hurdy-gurdy answers over the same rocking pulse. In the second quarter the harmony opens to F major and C major and both phrases climb higher. In the middle the cello takes the melody and sings it broad and warm while the two leads trade short playful replies above the walking pizzicato bass; the full ensemble keeps playing through this passage. In the last third the two leads finally play the whole melody together, in thirds, with the full ensemble underneath, the fullest moment of the piece. They land together on a final D minor chord at the end of the film.
+
+Mood: two riverbanks with an old quarrel, stubborn and wry at first, then tender. A working harbour of wooden boats, warm and dignified, never comic, never a drinking dance.
+
+Sound: clean, clear studio-quality recording in a warm wooden hall, quiet background, short natural reverb, wide left and right placement of the two leads, balanced gentle bass, soft dynamics, clear space in the middle range for footsteps and voices. Purely musical, acoustic and instrumental, hand-played, old European folk colour.
+```
+
+### Scrivenhold, nuova
+
+```text
+Instrumental chamber-folk theme for an exploration video game, one continuous piece played by a small acoustic ensemble from the first second to the last, telling a story in four strongly contrasting scenes.
+
+Key and pulse: B minor, 4/4, 76 BPM, steady like a tower clock.
+
+Ensemble: harpsichord, dry and elegant; solo cello, warm and human; pizzicato violins and viola; double bass with deep, round, clearly audible low notes from the first bar.
+
+Signature melody: five notes rising two steps and returning, B - C sharp - D - C sharp - B. It is heard in every scene, each time in a new instrument, register and character.
+
+Scene one, the clock: harpsichord writes the melody in neat, light figures like a quill on paper, over deep plucked double bass and a soft wooden tick. Quiet, precise, curious.
+Scene two, the city: the harmony lifts to D major and G major, the pizzicato strings join in playful interlocking replies, the harpsichord climbs to its bright upper register. Elegant, busy, louder.
+Scene three, the person inside: the clockwork thins to a few plucked notes and the solo cello takes over completely, singing the melody long, free and aching in E minor and F sharp major, with wide expressive leaps and swelling bowed double bass beneath. This is the emotional heart of the piece and the greatest change of colour.
+Scene four, both together: harpsichord figures and bowed cello melody join over the full strings, rising to the fullest and most intense moment, then closing suddenly soft, one last harpsichord phrase and a low B from the double bass at the end of the film.
+
+Mood: a splendid city of archives where order has become an illness, courteous and cold on the surface, with one warm voice that keeps trying to be heard.
+
+Sound: intimate close recording in a warm wooden hall, short natural reverb, clean quiet background, wide dynamics from very soft to full, rich low end, new melodic ideas and ornament in every phrase, clear space in the middle range for footsteps and voices. Purely acoustic and instrumental, hand-played, old European folk and early-music colour.
 ```

@@ -866,6 +866,6 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 
 Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. Quello con il filmato è nel gioco (`audio/music/mus_cedar_deep_theme_01.ogg`). Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Va dichiarato come AI su Steam.
 
-### Temi delle altre terre e combattimento, 26/12 (ElevenLabs), in attesa di ascolto
+### Temi delle altre terre e combattimento, 26/12 (ElevenLabs)
 
-`eleven_video_to_music_v1`, prompt più filmato delle tavole: Hollow Plains (due giri), Eight Vales (quattro versioni), Narrows, Floe, Scrivenhold, combattimento. Circa 5.700 crediti ElevenLabs, zero Higgsfield. Non sono nel gioco. Prompt completi, generazioni e misure in `assets/ai-generated/prompts/musica-terre-2026-12-26.md`; file in `/mnt/project-files/audio/colonne-sonore/`.
+`eleven_video_to_music_v1`, prompt più filmato delle tavole: Hollow Plains (due giri), Eight Vales (quattro versioni), Narrows, Floe, Scrivenhold, combattimento. Circa 5.700 crediti ElevenLabs, zero Higgsfield. Nel gioco solo Eight Vales, versione A (`audio/music/mus_eight_vales_theme_01.ogg`), da dichiarare come AI su Steam. Prompt completi, generazioni e misure in `assets/ai-generated/prompts/musica-terre-2026-12-26.md`; file in `/mnt/project-files/audio/colonne-sonore/`.
