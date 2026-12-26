@@ -121,4 +121,8 @@ for i, (v, fn) in enumerate(ALL.items()):
         vs += [(x*math.cos(rot)-y*math.sin(rot), x*math.sin(rot)+y*math.cos(rot), top(x, y) if up else a[2]) for x in (a[0], b[0]) for y in (a[1], b[1]) for up in (0, 1)]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
     me = bpy.data.meshes.new(v+"_col-colonly"); me.from_pydata(vs, [], fs); c = bpy.data.objects.new(v+"_col-colonly", me); sc.collection.objects.link(c); export(c, f"{OUT}/{land(v)}/{v}/{v}_collision.glb", False)
     print("EDIFICIO", v, stats[v])
+# Pezzi col modello leggero ricavato da quello ricco (relod.py): rifatti qui, altrimenti il LOD1 tornerebbe con le pietre in altri punti
+RELOD = ("castle_keep", "coast_late_lane_gable", "coast_late_lane_loft", "coast_late_lane_long", "coast_lee_altana", "coast_lee_climb", "coast_lee_corner", "coast_lee_long", "coast_lee_long_b", "coast_lee_shop", "coast_lee_steps", "coast_lee_street", "coast_lee_street_gate", "coast_lee_street_rope", "coast_lee_tall", "coast_lee_tall_b", "coast_row_gallery", "coast_row_workshop", "hold_barge", "hold_canal_400_bridge", "hold_canal_400_rail_bridge")
+again = [f"{OUT}/{land(v)}/{v}" for v in RELOD if v in stats]
+if again: __import__("subprocess").run([sys.executable, f"{HERE}/relod.py", *again], check=True)
 build_base(ONLY, stats); json.dump(stats, open(f"{OUT}/stats/{ONLY[0] if ONLY else 'tutti'}.json", "w"), indent=1); print("OK", round(time.time()-T0, 1))

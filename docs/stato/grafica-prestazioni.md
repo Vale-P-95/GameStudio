@@ -23,7 +23,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 251, 523, 732, 759.
 
 ## Problemi aperti
-- Le case più pesanti (castello delle Pianure, alcune file di Narrows e Scrivenhold) cambiano ancora modello fra 12 e 20 m: spostarle costa molti triangoli.
+- Il castello delle Pianure e le case più pesanti di Narrows cambiano ancora modello fra 16 e 19 m, ma ora con le stesse pietre al loro posto ([scheda](../TECNICHE.md#modello-leggero-ricavato-da-quello-ricco)). Le altre case del kit hanno ancora il modello leggero costruito a parte: si possono rifare con lo stesso strumento.
 - Molte tecniche non sono mai state misurate in millisecondi sul PC.
 - PR 523 (mipmap) e 251 (skill) aperte da giorni.
 - Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
