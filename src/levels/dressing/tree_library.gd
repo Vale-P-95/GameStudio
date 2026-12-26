@@ -286,7 +286,15 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
-	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1))
+	# `shadow_level`: level of detail the shadow starts from; `shadow`: false for the trees at the
+	# back of a wood, that stand in the shade of the others.
+	var level := int(spec.get("shadow_level", 1))
+	# From the last level on, the shadow shares the thin mesh of the dressing (LandDressing).
+	var shade := ends.slice(level) if level < LEVELS - 1 else [LandDressing.THIN_SHADOW]
+	if spec.get("shadow", true):
+		_add_shadow(tree, mesh(model, String(spec["atlas"]), shade, level))
+	else:
+		tree.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return tree
 
 

@@ -12,7 +12,11 @@ uniform sampler2D rock_normal : hint_normal, repeat_enable, filter_linear_mipmap
 uniform sampler2D moss_albedo : source_color, repeat_enable, filter_linear_mipmap;
 uniform float rock_metres = 3.0;
 uniform float moss_metres = 1.5;
+// Stretch of the drawing by axis: the upright slabs become squat blocks where y is above 1.
+uniform vec3 rock_shape = vec3(1.0);
 uniform vec3 rock_tint = vec3(1.0);
+// Breadth and breaks in height of the broad folds: 1 leaves them long and upright.
+uniform vec2 fold_shape = vec2(1.0);
 uniform vec3 moss_light : source_color = vec3(0.50, 0.55, 0.22);
 uniform vec3 moss_deep : source_color = vec3(0.16, 0.24, 0.14);
 // Cools the colour of the moss texture where it is snow.
@@ -68,14 +72,15 @@ void fragment() {
 	share /= share.x + share.y + share.z;
 	float eye = length(VERTEX);
 	float near = 1.0 - smoothstep(25.0, 70.0, eye);
-	vec3 at = -v_world / rock_metres;
+	vec3 drawn = rock_shape / rock_metres;
+	vec3 at = -v_world * drawn;
 	vec3 along_x = dFdx(v_world);
 	vec3 along_y = dFdy(v_world);
 	vec4 rock;
 	vec4 coarse;
 	if (skip_unseen) {
-		vec3 dx = -along_x / rock_metres;
-		vec3 dy = -along_y / rock_metres;
+		vec3 dx = -along_x * drawn;
+		vec3 dy = -along_y * drawn;
 		rock = three_seen(rock_albedo, at, dx, dy, share);
 		coarse = three_seen(rock_albedo, at * 0.23 + 0.31, dx * 0.23, dy * 0.23, share);
 	} else {
@@ -83,8 +88,8 @@ void fragment() {
 		coarse = three_ways(rock_albedo, at * 0.23 + 0.31, share);
 	}
 	float side = v_world.x * 0.8 + v_world.z * 0.6;
-	float fold = patch_wash(vec2(side * 1.7, v_world.y * 0.14)) * 0.6;
-	fold += patch_wash(vec2(side * 4.9, v_world.y * 0.33 + 4.0)) * 0.4;
+	float fold = patch_wash(vec2(side * 1.7, v_world.y * 0.14) * fold_shape) * 0.6;
+	fold += patch_wash(vec2(side * 4.9, v_world.y * 0.33) * fold_shape + vec2(0.0, 4.0)) * 0.4;
 	// Close by the drawing of the texture, from afar the one of the big folds.
 	vec3 paint = mix(coarse.rgb, rock.rgb, 0.45 + 0.30 * near) * rock_tint;
 	float value = COLOR.r * 0.5 + (0.5 - fold) * 0.9;
@@ -118,8 +123,8 @@ void fragment() {
 		vec2 bump_z = texture(rock_normal, at.xy).rg * 2.0 - 1.0;
 		bump = vec3(0.0, bump_x.y, bump_x.x) * share.x + vec3(bump_z.x, bump_z.y, 0.0) * share.z;
 	} else if (near > 0.0) {
-		vec3 dx = -along_x / rock_metres;
-		vec3 dy = -along_y / rock_metres;
+		vec3 dx = -along_x * drawn;
+		vec3 dy = -along_y * drawn;
 		if (share.x > UNSEEN) {
 			vec2 bump_x = textureGrad(rock_normal, at.zy, dx.zy, dy.zy).rg * 2.0 - 1.0;
 			bump += vec3(0.0, bump_x.y, bump_x.x) * share.x;

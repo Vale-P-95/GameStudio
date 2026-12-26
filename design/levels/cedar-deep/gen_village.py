@@ -63,6 +63,17 @@ CEDAR_YAW = (0, 320, 0)       # radici girate dove non restano sospese ne' chiud
 BACK_CEDARS = [((35.0, 60.0), 1.4, 210), ((47.0, 49.8), 1.25, 60), ((2.5, 84.0), 1.5, 65), ((18.0, 88.0), 1.45, 65),
                ((44.3, 72.0), 1.5, 90), ((-33.9, 79.4), 1.45, 110), ((-43.1, 88.9), 1.5, 205), ((-48.8, 57.9), 1.3, 120), ((-8.2, 103.4), 1.6, 220),
                ((54.0, 65.0), 1.45, 40), ((-60.0, 62.3), 1.4, 135)]
+# Profondita' del bosco dietro il villaggio: tronchi in fila nella foschia e masse azzurrine di sottobosco fra l'uno e l'altro, come
+# nella tavola. Stanno nei varchi che si vedono dalla strada d'ingresso, fuori da sentieri, ponti e case: modulo, (u, v), scala, giro.
+BOSCO_TRONCHI = [("cedar_back_giant", (0.8, 69.5), 0.95, 80), ("cedar_back_giant", (55.6, 79.3), 1.4, 10), ("cedar_back_giant", (-53.0, 95.0), 1.4, 190),
+                 ("cedar_back_column", (-12.6, 59.8), 1.35, 20), ("cedar_back_column", (-12.7, 80.1), 1.5, 200), ("cedar_back_column", (4.6, 54.8), 1.3, 140),
+                 ("cedar_back_column", (30.6, 47.5), 1.4, 60), ("cedar_back_column", (33.5, 40.0), 1.3, 300), ("cedar_back_column", (40.6, 47.0), 1.5, 10),
+                 ("cedar_back_column", (-27.6, 47.5), 1.35, 70), ("cedar_back_column", (-35.0, 53.3), 1.5, 190)]
+BOSCO_MACCHIE = [("maple_back", (-10.8, 57.5), 0.62, 0), ("maple_back", (-3.4, 64.0), 0.72, 70), ("maple_back", (2.7, 56.9), 0.62, 140),
+                 ("maple_back", (26.8, 46.5), 0.95, 30), ("maple_back", (30.0, 36.5), 0.85, 100), ("maple_back", (35.5, 44.0), 1.1, 170),
+                 ("maple_back", (-23.4, 45.0), 0.75, 50), ("maple_back", (-32.5, 50.5), 0.8, 190),
+                 ("treefern_back", (-2.8, 56.2), 1.35, 0), ("treefern_back", (-11.8, 53.5), 1.5, 60), ("treefern_back", (-0.6, 64.5), 1.6, 120)]
+BOSCO_PIEDE = dict(cedar_back_giant=5.0, cedar_back_column=1.8, maple_back=1.6, treefern_back=1.0)       # raggio sgombro attorno al fusto, a scala 1
 FAR_CEDAR, FAR_RISE = (-9.0, 70.0), 10.0        # la vedetta nella nebbia, nel varco tra il cedro e la casa alta
 RING_HOUSE_OUT = 7.6        # l'asse del tronco sta 7,6 m dietro la casa tonda
 SLIDE = ((14.0, 20.2), (6.2, 11.1))         # dalla terrazza al cortile
@@ -109,54 +120,34 @@ LAMPS = [((-11.4, 15.8), 2.3, "#FFB45A", 2.4, 8.0), ((2.8, 14.9), 2.4, "#FFA94E"
          ((18.2, 18.8), 2.4, "#FFB45A", 2.6, 9.0), ((-0.4, 46.0), 2.3, "#FFB45A", 2.2, 8.0), ((15.0, 6.9), 2.2, "#FFB45A", 1.8, 7.0)]
 LAMPS += [(beyond(cedar, way, bark + 0.8), up - 0.28 - (TERRACE_RISE if cedar is CEDAR_B else -1.0), "#FFB45A", 2.4, 8.5) for cedar, way, up, bark in TRUNK_LANTERNS]
 LAMPS += [((FAR_CEDAR[0] + 5.4, FAR_CEDAR[1] - 4.5), FAR_RISE + 2.4, "#FFA94E", 4.5, 14.0), ((FAR_CEDAR[0], FAR_CEDAR[1] - 7.0), FAR_RISE + 1.3, "#FFB45A", 2.0, 8.0)]
+# Le lanterne sotto la gronda delle due case tonde e sui balconi della casa alta: nella tavola le assi sono dorate anche in ombra.
+LAMPS += [((-11.1, 22.2), 17.6, "#FFB45A", 6.5, 12.0), ((20.4, 33.2), 12.6, "#FFB45A", 6.5, 12.0), ((7.1, 25.6), 8.2, "#FFB45A", 5.5, 11.0)]
 LAMPS += [(p, 1.9, "#FFB45A", 2.2, 7.5) for kind, p, _, _ in THINGS if kind == "forest_lantern_post"]
 # Mezze misure dei muri, per il verde ai loro piedi (il davanti resta libero).
 FOOT = dict(forest_loggers_house=(4.6, 3.9), forest_tool_shed=(3.8, 2.5), forest_great_house=(4.4, 4.0), forest_gallery_house=(5.6, 3.8))
 
 
 # Terra battuta e segatura attorno a chi lavora: (u, v), raggio pieno, sfumatura. Il resto del cortile e' muschio e aghi.
-EARTH = [((3.4, 4.8), 2.2, 2.2), ((-10.8, 17.2), 1.2, 2.0), ((3.0, 15.4), 1.8, 2.2), ((6.4, 10.0), 1.4, 2.4), ((11.4, 6.6), 1.0, 2.6), ((17.8, 18.4), 1.4, 2.0),
+EARTH = [((3.4, 4.8), 2.2, 2.2), ((-10.8, 17.2), 1.2, 2.0), ((3.0, 15.4), 1.8, 1.8), ((6.4, 10.0), 0.8, 1.8), ((11.4, 6.6), 0.8, 1.8), ((17.8, 18.4), 1.4, 2.0),
          ((10.4, 26.0), 1.0, 1.8), ((0.4, 24.4), 0.9, 1.6), ((7.0, 28.6), 1.0, 1.6), ((12.2, 19.0), 0.8, 1.6)]
-SAWDUST = [((-0.8, 11.2), 1.7, 2.0), ((-5.2, 4.8), 0.4, 1.6), ((-9.6, 14.1), 0.3, 1.4), ((-8.8, 6.8), 0.5, 1.8), ((6.2, 9.2), 0.3, 1.4), ((-11.4, 2.2), 0.4, 1.4)]
+SAWDUST = [((-0.3, 10.2), 2.1, 1.2), ((0.6, 7.8), 1.3, 1.2), ((2.6, 9.0), 1.0, 1.2), ((-1.6, 8.2), 0.8, 1.1), ((-5.4, 1.8), 0.5, 1.2), ((-9.6, 14.1), 0.4, 1.2), ((13.8, 1.8), 0.4, 1.2), ((3.7, 12.2), 0.5, 1.2)]
 # Fumo dei comignoli: casa, punto della canna nel modulo (x, alto, z), larghezza dello sbuffo.
 CHIMNEYS = dict(forest_loggers_house=(-2.08, 5.2, -0.55, 0.6))
-PUDDLES = 11                # pozze nei solchi, dal primo tratto di strada in poi
-RUT = 0.75                  # dal centro della strada a ognuno dei due solchi
 
 
 def paint():
-    """Macchie dipinte nel terreno [x, z, raggio, sfumatura] e i due solchi dei carri."""
-    def ruts(side):
-        pts = []
-        for (x0, z0), (x1, z1) in zip(ROAD[:-2], ROAD[1:-1]):
-            n = math.hypot(x1 - x0, z1 - z0)
-            for i in range(0, int(n), 2):
-                wander = 0.25 * math.sin((z0 + i) * 0.7) + RUT * side
-                pts.append([round(x0 + (x1 - x0) * i / n - (z1 - z0) / n * wander, 2), round(z0 + (z1 - z0) * i / n + (x1 - x0) / n * wander, 2)])
-        return pts
-    return dict(earth=[[*world(p), core, soft] for p, core, soft in EARTH], sawdust=[[*world(p), core, soft] for p, core, soft in SAWDUST],
-                ruts=[ruts(-1), ruts(1)])
+    """Macchie dipinte nel terreno [x, z, raggio, sfumatura]. Solchi e pozze della strada li disegna la vernice del terreno
+    lungo `lines()["yard_road"]` (TerrainQuality.YARD_PAINT)."""
+    return dict(earth=[[*world(p), core, soft] for p, core, soft in EARTH], sawdust=[[*world(p), core, soft] for p, core, soft in SAWDUST])
 
 
 def smokes():
-    """Comignoli accesi [x, z, altezza sul terreno, larghezza] e fumo del fuoco da campo."""
-    out = [[*world(FIRES[0][0]), 1.5, 0.24]]
+    """Comignoli accesi [x, z, altezza sul terreno, larghezza]: il fuoco da campo ha gia' il fumo suo."""
+    out = []
     for kind, p, yaw, _ in THINGS:
         if kind in CHIMNEYS:
             (lx, up, lz, size), a, (x, z) = CHIMNEYS[kind], math.radians(yaw), world(p)
             out.append([round(x + lx * math.cos(a) + lz * math.sin(a), 2), round(z - lx * math.sin(a) + lz * math.cos(a), 2), up, size])
-    return out
-
-
-def puddles():
-    """Pozze [x, z, lunghezza, larghezza, rotazione] nei due solchi, lunghe nel verso della strada."""
-    rng, out, ruts = np.random.default_rng(12), [], paint()["ruts"]
-    for i in range(PUDDLES):
-        rut = ruts[i % 2]
-        k = 1 + int(i * (len(rut) * 0.55) / PUDDLES)
-        (x0, z0), (x1, z1) = rut[k], rut[k + 1]
-        out.append([round((x0 + x1) / 2, 2), round((z0 + z1) / 2, 2), round(float(rng.uniform(1.5, 3.4)), 2), round(float(rng.uniform(0.7, 1.25)), 2),
-                    yaw_along((x0, z0), (x1, z1))])
     return out
 
 
@@ -207,7 +198,7 @@ def shape(X, Z, h, yard):
     h = np.where((d < 1.5) & (t > 0.75), np.maximum(h, yard - 0.3), h)
     away = np.hypot(X - world(HUMP)[0], Z - world(HUMP)[1]) / HUMP_REACH
     h = h + HUMP_RISE * np.exp(-away ** 2 * 1.4)
-    for p, size, _ in BACK_CEDARS:                                  # un po' di terra sotto le radici dei giganti, mai fino alle strade
+    for p, size, _ in BACK_CEDARS + [t[1:] for t in BOSCO_TRONCHI if t[0] == "cedar_back_giant"]:  # un po' di terra sotto le radici dei giganti, mai fino alle strade
         away = np.hypot(X - world(p)[0], Z - world(p)[1])
         mound = h.flat[np.argmin(away)] - ROOT_SLOPE * np.maximum(away - 5.0 * size, 0.0)
         h = np.where((away < 8.5 * size) & (mound - h < ROOT_FILL), np.maximum(h, mound), h)
@@ -233,7 +224,7 @@ def objects(yard):
     for (x, z), size, turn in zip(CEDARS, (GROWN, GROWN, 1.0), CEDAR_YAW):
         out.append(dict(k="giant_cedar", x=x, z=z, yaw=turn, zone="yard", s=size))
     for p, size, turn in BACK_CEDARS:
-        out.append(dict(k="giant_cedar", x=world(p)[0], z=world(p)[1], yaw=turn, zone="yard", s=size))
+        out.append(dict(k="cedar_back_giant", x=world(p)[0], z=world(p)[1], yaw=turn, zone="yard", s=size))
     put("forest_rope_bridge_10", beyond(CEDAR_A, LOW_WAY, RING_REACH + LOW_BRIDGE / 2), TERRACE_RISE, low)
     put("forest_rope_bridge_18", beyond(CEDAR_A, LOW_WAY, -RING_REACH - BRIDGE / 2), TERRACE_RISE, low)
     put("forest_rope_bridge_16", beyond(CEDAR_A, HIGH_WAY, RING_REACH + HIGH_BRIDGE / 2), TREE_RISE, high)
@@ -263,6 +254,8 @@ def objects(yard):
     put("forest_log_slide", SLIDE[1], TERRACE_RISE + 1.0 - 6.0, yaw_climb(foot, top))
     for i in range(2):
         put("forest_root_stairs", (STAIR[0][0] + 4.0 * i, STAIR[0][1]), 2.5 * i, yaw_climb(world(STAIR[0]), world(STAIR[1])))
+    for kind, p, size, turn in BOSCO_TRONCHI + BOSCO_MACCHIE:
+        out.append(dict(k=kind, x=world(p)[0], z=world(p)[1], yaw=turn, zone="yard", s=size))
     return out
 
 
@@ -287,4 +280,6 @@ def rooms():
     """Piazzole (x, z, raggio) senza alberi ne' cespugli."""
     out = [(*world(p), 6 if "house" in kind or "shed" in kind else 3) for kind, p, _, _ in THINGS if kind.startswith("forest_")]
     out += [(x, z, 7) for x, z in (*CEDARS, world(FAR_CEDAR), *[world(p) for p, _, _ in BACK_CEDARS])] + [(*world(p), 4) for p in (*STAIR, *SLIDE)]
+    # quarto valore: il bosco seminato si scosta dai fusti nuovi, gli alberi al bordo restano
+    out += [(*world(p), round(BOSCO_PIEDE[kind] * size, 1), 1) for kind, p, size, _ in BOSCO_TRONCHI + BOSCO_MACCHIE]
     return out + [(*world(p), 7) for p in [(0, 4), (0, 12), (-2, 20), (7, 9), (9, 3), (8, 28), (18, 18), (20, 44), (-3, -5), (-10, 3), (0, 46), (-1, 34)]]
