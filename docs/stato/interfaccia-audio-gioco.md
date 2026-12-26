@@ -4,7 +4,14 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - Menu e sottomenu con gamepad (D-067), suoni in sincrono, luoghi e armi che suonano (PR 712), raccolte, scrigni.
+- Suoni, lotto 1 del 26/12: più varianti per passi su erba e ghiaccio, schivata e fendente; zoccoli e tuffo propri del kelpie; gabbiani, corvi e piccioni con voce quando scappano; tende, insegne e api si sentono dove si muovono (`src/levels/audio/air_sounds.gd`).
+- Suoni, lotto 2 del 26/12: più varianti per freccia, fionda (prima era muta, E-188), lama a segno, passi di hodag e leshy; sonagli e campanelle si sentono dove sono appesi, gru e nibbi chiamano dagli stormi, i granchi corrono, le due caldaie della ceralacca bollono, la pesca nel ghiaccio ha il suo suono e la marea si sente lungo il crepaccio del Floe.
+- Suoni, lotto 3 del 26/12: 4 o 5 varianti per i passi su legno, pietra, fango, acqua, ghiaia, foglie e neve, per fendente e colpo pesante, atterraggio, hodag e Tarantasio colpiti. Tutte le varianti nuove dei tre lotti hanno lo stesso volume percepito di quelle vecchie (E-189). Scopa, zappa e telaio degli abitanti, già registrati, ora si sentono (`work_sounds.gd`).
+- Suoni, lotto 4 del 26/12: 14 gesti di lavoro degli abitanti hanno il loro suono (martello, sega, pialla, pala, cote, tagliere, mestolo, panno, corda, manovella, bucato, rastrello). Ogni colpo del gesto suona al suo momento (`WorkSounds.STROKES`), non più uno solo per giro: vale anche per zappa e scopa. Se cambia un'animazione di lavoro, vanno aggiornate le sue fasi.
+- Suoni, lotto 5 del 26/12: il passo sulla sabbia passa da 2 a 6 varianti, tutte vicine a quelle di prima; hanno un suono anche corda ritorta, mangime, lenza, impasto, intaglio e fuso; più varianti per telaio e incudine, la scopa suona un colpo per volta.
+- Suoni, lotto 6 del 26/12: più varianti per la lama su pelle (5), corteccia (5) e guscio (4), maglio e correggiato a segno e nell'aria, schivata perfetta (4), passi di kappa e Humbaba (5); chi pulisce il pesce ha il suo suono. Restano 2 varianti per la lama su squame: le tre prove non piacevano.
 - Interni: 115 stanze visitabili. Con la PR 756, 30 arredate da capo (5 nuove: mulino di pietra, granaio tondo, cartai) e 14 allargate.
+- Musica: temi di Stillmere, Cedar Deep, Eight Vales, Hollow Plains, Narrows (35 s) e Floe nel gioco. Floe è provvisorio: troppo simile a Cedar Deep, si rifà. Mancano Scrivenhold (da rifare, ripetitiva) e Stillmere B per confronto: prompt e filmati pronti, si generano dal 22 gennaio 2027 (scelta di Valerio) ([identità](../../design/audio/identita-musicale.md)).
 
 ## Decisioni e perché
 - Inventario senza peso, abilità senza livelli (D-057).
@@ -22,6 +29,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Raccolte: mancano Eight Vales, Hollow Plains, Scrivenhold e i pezzi nelle case di Stillmere.
 - Suoni nuovi non ancora ascoltati nel gioco.
 - Idee approvate in pausa: I-139, 140, 141, 144, 146, 149, 151, poi I-60 e I-73.
+- Non esiste ancora un sistema per la musica di combattimento: il brano c'è, manca chi lo fa partire.
 
 ## Prossimo passo
 Verificare la PR 544 a schermo.

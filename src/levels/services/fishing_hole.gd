@@ -2,7 +2,7 @@
 class_name FishingHole
 extends Node3D
 
-const SOUND := "res://audio/sfx/sfx_prop_rope_lift_02.wav"
+const SOUND := "res://audio/sfx/sfx_ice_fishing_%02d.wav"
 
 ## Unique in the land; the save remembers it among the machines.
 var key := ""
@@ -32,7 +32,7 @@ func _ready() -> void:
 	station.position.y = 1.0
 	station.used.connect(func(_player: Node3D) -> void: pull())
 	add_child(station)
-	_speaker.stream = load(SOUND)
+	_speaker.stream = Sfx.takes(SOUND)
 	_speaker.bus = &"SFX"
 	add_child(_speaker)
 

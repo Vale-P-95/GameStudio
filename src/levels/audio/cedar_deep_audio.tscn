@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" path="res://src/levels/audio/land_audio.gd" id="1_land"]
 [ext_resource type="AudioStream" path="res://audio/ambience/amb_cedar_floor_01.ogg" id="2_floor"]
+[ext_resource type="AudioStream" path="res://audio/music/mus_cedar_deep_theme_01.ogg" id="3_theme"]
 
 [node name="LandAudio" type="Node"]
 script = ExtResource("1_land")
+music = ExtResource("3_theme")
 ambience = ExtResource("2_floor")

@@ -73,10 +73,10 @@ func _ready() -> void:
 	_splash.explosiveness = 0.9
 	_splash.emitting = false
 	add_child(_splash)
-	_add_sound(&"breath", "sfx_kelpie_breath_01", -5.0)
-	_add_sound(&"neigh", "sfx_kelpie_neigh_01", 2.0)
-	_add_sound(&"hoof", "sfx_kappa_step_01", -3.0)
-	_add_sound(&"plunge", "sfx_tarantasio_emerge_01", -4.0)
+	_add_sound(&"breath", "sfx_kelpie_breath_%02d", -5.0)
+	_add_sound(&"neigh", "sfx_kelpie_neigh_%02d", 2.0)
+	_add_sound(&"hoof", "sfx_kelpie_hoof_%02d", -1.0)
+	_add_sound(&"plunge", "sfx_kelpie_plunge_%02d", -2.0)
 	play(&"Graze", 0.0)
 
 
@@ -294,11 +294,11 @@ static func _drops(
 
 
 func _add_sound(id: StringName, file: String, level: float) -> void:
-	var path := DIR + file + ".wav"
-	if not ResourceLoader.exists(path):
+	var takes := Sfx.takes(DIR + file + ".wav")
+	if takes == null:
 		return
 	var out := AudioStreamPlayer3D.new()
-	out.stream = load(path)
+	out.stream = takes
 	out.volume_db = level
 	out.max_distance = 60.0
 	out.unit_size = 7.0
