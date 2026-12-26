@@ -292,7 +292,7 @@
   "strap_baskets": {"kit": "strap_baskets", "steps": [22, 55], "shape": "", "size": [1.45, 0.46, 1.06], "collide": "kit", "visible_to": 160, "shadow": true},
   "backpack_roll": {"kit": "backpack_roll", "steps": [14, 35], "shape": "", "size": [0.87, 0.67, 0.69], "collide": "none", "visible_to": 90, "shadow": false},
   "tree_gold": {"shape": "", "size": [0.9, 4.0, 0.9], "collide": "box", "visible_to": 1100, "shadow": true, "tree": {"model": ["tree_oak_a", "tree_oak_great_a", "tree_oak_tall_a", "tree_oak_b", "tree_oak_bent_a", "tree_oak_tall_b", "tree_oak_a", "tree_oak_small_a"], "atlas": "oak", "scale": 1.4, "leaf_tint": "#FFCC70", "visible_to": 1100}},
-  "boulder": {"shape": "", "size": [1.4, 0.9, 1.4], "collide": "box", "visible_to": 400, "shadow": true, "model": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A89684", "deep": "#6E5C58", "lichen": "#BDAE72", "dust": "#A98460"}},
+  "boulder": {"shape": "", "size": [1.4, 0.9, 1.4], "collide": "box", "visible_to": 400, "shadow": true, "model": "res://assets/art/3d/environments/rocks/rock_field_a_LOD0.glb", "stone": {"stone": "#A89684", "deep": "#6E5C58", "lichen": "#BDAE72", "dust": "#A98460", "library": "hollow_sandstone", "library_metres": 2.0, "library_depth": 0.1}},
   "toll_gate": {"kit": "toll_gate", "steps": [45, 110], "shape": "", "size": [10.48, 4.47, 3.16], "collide": "kit", "visible_to": 600, "shadow": true},
   "ruin_wall_a": {"kit": "ruin_wall_a", "steps": [30, 70], "shape": "", "size": [3.51, 0.99, 1.82], "collide": "kit", "visible_to": 350, "shadow": true},
   "ruin_wall_b": {"kit": "ruin_wall_b", "steps": [30, 70], "shape": "", "size": [3.31, 1.2, 1.75], "collide": "kit", "visible_to": 350, "shadow": true},
