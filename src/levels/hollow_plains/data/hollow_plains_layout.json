@@ -27319,7 +27319,7 @@
   {"k": "stall_pottery", "x": -290.6, "z": 68.9, "yaw": 340, "zone": "lived_village"},
   {"k": "stall_vegetables", "x": -314.8, "z": 73.4, "yaw": 100, "zone": "lived_village"},
   {"k": "stall_cloth", "x": -311.2, "z": 81.9, "yaw": 180, "zone": "lived_village"},
-  {"k": "cart", "x": -315, "z": 82.4, "yaw": 110, "zone": "lived_village"},
+  {"k": "cart", "x": -313.9, "z": 81.5, "yaw": 172, "zone": "lived_village"},
   {"k": "handcart", "x": -299.0, "z": 80.4, "yaw": 118, "zone": "lived_village"},
   {"k": "crate_apples", "x": -299.9, "z": 80.9, "yaw": 346, "zone": "lived_village"},
   {"k": "basket_logs", "x": -299.6, "z": 82.4, "yaw": 20, "zone": "lived_village"},

@@ -324,7 +324,7 @@ def lived_village(pl, near_road):
     for k, x, z, yaw in [("stall_vegetables", -296.4, 80.4, 215), ("stall_cloth", -289.4, 76.0, -90), ("stall_vegetables", -289.4, 71.6, -90), ("stall_pottery", -290.6, 68.9, -20),
                          ("stall_vegetables", -314.8, 73.4, 100), ("stall_cloth", -311.2, 81.9, 180)]:
         s.put(k, x, z, yaw, 1.4)
-    s.put("cart", -315, 82.4, 110, 1.6)
+    s.put("cart", -313.9, 81.5, 172, 1.6)
     # primo piano a destra del portico, attorno al pozzo e sotto la tettoia del mercato (concept)
     for k, x, z, yaw in [("handcart", -299.0, 80.4, 118), ("crate_apples", -299.9, 80.9, -14), ("basket_logs", -299.6, 82.4, 20), ("sack_pile", -294.7, 81.8, 20), ("barrel_water", -294.4, 80.8, 0),
                          ("basket_straw", -298.0, 82.9, 0), ("crate_apples", -297.2, 82.7, 24), ("big_jar", -302.6, 82.6, 0), ("pot", -303.2, 82.4, 0), ("pot", -302.2, 82.2, 0),

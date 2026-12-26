@@ -1,0 +1,157 @@
+# TEMPORANEO: si toglie prima dell'unione. Giro di Wren in tutte le stanze di quattro terre.
+name: Giro degli interni
+on:
+  push:
+    branches: [claude/project-thread-xa5mfw]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: giro-interni
+  cancel-in-progress: true
+
+env:
+  # Deve coincidere con la versione dell'editor usata dal team e con il tag dell'immagine.
+  GODOT_VERSION: "4.7.2"
+  # Nei test le texture si importano ridotte: la cache dell'import a piena risoluzione pesava
+  # 8,9 GB e con i 5,6 GB di LFS superava il limite di 10 GB, così GitHub le cancellava a turno.
+  CI_TEXTURE_LIMIT: "512"
+  # Cartelle con .gdignore (Godot non le importa) e sorgenti .blend (tolti prima dell'import).
+  LFS_EXCLUDE: "production/**,design/**,docs/**,marketing/**,tools/**,steam/**,*.blend,assets/art/environments/materials/painted/**,assets/art/environments/materials/surfaces/**"
+
+jobs:
+  giro:
+    name: Giro degli interni
+    runs-on: ubuntu-24.04
+    # Con la cache basta mezz'ora. 110 copre un import da zero (fino a 60 minuti) più i test.
+    timeout-minutes: 150
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # LFS scaricato a parte, senza le cartelle che Godot non importa.
+          lfs: false
+
+      - name: Elenco dei file LFS che servono
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git lfs install --local
+          # Solo i file che Godot importa: le cartelle con .gdignore e i .blend restano puntatori.
+          git lfs ls-files -l -X "$LFS_EXCLUDE" | sort > .lfs-oids.txt
+          echo "File LFS da scaricare: $(wc -l < .lfs-oids.txt)"
+
+      # Niente cache per LFS: i file che servono pesano 11 GB e il limite di GitHub è 10 GB per
+      # repository. Salvarla costava 9 minuti a giro, non veniva mai ripresa e toglieva spazio
+      # alla cache dell'import. Vedi docs/ERRORI.md, E-147.
+      - name: Scarica i file LFS
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs pull -X "$LFS_EXCLUDE"
+
+      # Cache dell'import: si salva solo su main (passo dopo l'import), le PR la leggono soltanto,
+      # così non riempiono il limite di 10 GB. Godot estrae le texture dei .glb accanto al
+      # modello (*_T_*.png o .webp, non in git): vanno in cache con .godot, altrimenti un .glb non
+      # cambiato non viene reimportato e le sue texture mancano. v3: texture ridotte.
+      - name: Cache dell'import Godot
+        id: import-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .godot
+            assets/**/*_T_*.png
+            assets/**/*_T_*.png.import
+            assets/**/*_T_*.webp
+            assets/**/*_T_*.webp.import
+          # .lfs-oids.txt: la cache si rinnova anche quando cambia un modello senza .import in git.
+          key: godot-import-v3-${{ runner.os }}-${{ hashFiles('**/*.import', 'project.godot', '.lfs-oids.txt') }}
+          restore-keys: |
+            godot-import-v3-${{ runner.os }}-
+
+      # I .import che Godot scrive accanto agli asset stanno dentro .godot: senza, ogni giro
+      # reimportava circa 8000 modelli non cambiati (oltre 20 minuti).
+      - name: Riprendi i file .import dalla cache
+        shell: bash
+        run: tools/ci/import_sidecars.sh restore
+
+      # La cache non contiene tutte le texture estratte (nomi ed estensioni variano): un .glb
+      # non cambiato non verrebbe reimportato e la scena in cache le cercherebbe invano. Si
+      # toglie dalla cache l'import dei modelli incompleti, cosi' il passo dopo lo rifa'.
+      - name: Reimporta i modelli con texture mancanti
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d .godot/imported ]; then
+            timeout 600 godot --headless --path . -s tools/ci/check_extracted.gd -- --heal
+          fi
+
+      # Solo nella copia di lavoro della CI: limite di lato per le texture, sia nei .import
+      # versionati sia per i file nuovi (importer_defaults).
+      - name: Riduci le texture per i test
+        shell: bash
+        run: |
+          set -euo pipefail
+          { grep -rlZ --include='*.import' '^importer="texture"' assets addons || true; } \
+            | xargs -0 -r sed -i "s|^process/size_limit=.*|process/size_limit=${CI_TEXTURE_LIMIT}|"
+          if grep -q '^\[importer_defaults\]' project.godot; then
+            echo "::warning::project.godot ha già [importer_defaults]: i file nuovi restano interi."
+          else
+            printf '\n[importer_defaults]\n\ntexture={\n"process/size_limit": %s\n}\n' \
+              "$CI_TEXTURE_LIMIT" >> project.godot
+          fi
+
+      - name: Import del progetto
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Su un checkout pulito la cache .godot/ non esiste: senza import i class_name
+          # non sono registrati e i test falliscono con errori di parsing.
+          # Senza Blender (CI) Godot interrompe l'import di tutte le scene, .glb compresi,
+          # appena trova un .blend. I .blend sono sorgenti: in CI si tolgono prima.
+          find . -name '*.blend' -not -path './.godot/*' -print -delete
+          # 3600 s: serve solo all'import da zero, senza cache, che supera i 25 minuti.
+          timeout 3600 godot --headless --path . --import 2>&1 | tee import.log
+          if grep -E '^[[:space:]]*(SCRIPT ERROR:|Parse Error:)' import.log; then
+            echo "::error::Errori durante l'import del progetto."
+            exit 1
+          fi
+          # Le texture estratte dai .glb restano intere sul disco: si riducono e si reimportano.
+          godot --headless --path . -s tools/ci/shrink_textures.gd -- "$CI_TEXTURE_LIMIT"
+          timeout 900 godot --headless --path . --import
+          du -sh .godot
+          timeout 600 godot --headless --path . -s tools/ci/check_extracted.gd
+          echo "File reimportati: $(sed 's|\x1b\[[0-9;]*m||g' import.log | grep 'reimport | ' | grep -vc 'Started' || true)"
+          tools/ci/import_sidecars.sh save
+
+      - name: Wren entra, si muove ed esce
+        shell: bash
+        run: |
+          set -uo pipefail
+          for land in narrows floe hollow_plains scrivenhold; do
+            timeout 3000 godot --headless --fixed-fps 60 --path . \
+              res://tools/godot/playtester/playtester.tscn -- $land "$PWD/giro/$land" check=rooms \
+              > "giro-$land.log" 2>&1 &
+          done
+          wait
+          for land in narrows floe hollow_plains scrivenhold; do
+            echo "== $land"; tail -3 "giro-$land.log" | cut -c1-300
+            timeout 600 godot --headless --path . -s res://tools/godot/doors_check.gd -- $land \
+              > "porte-$land.log" 2>&1; grep -a '^DOORS\|^FAULT' "porte-$land.log"
+          done
+          find giro -type f | head -50
+          cat giro/*/resoconto.md || true
+
+      - name: Carica i resoconti
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: giro-interni
+          path: |
+            giro/
+            giro-*.log
+            porte-*.log
+          retention-days: 7
