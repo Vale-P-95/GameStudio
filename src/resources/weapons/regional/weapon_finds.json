@@ -152,7 +152,7 @@
 			},
 			"finds": [
 				{"id": "find_floe_bone_knife", "weapon": "floe_bone_knife", "x": -13.6, "z": 56.1, "yaw": 0, "set": "log"},
-				{"id": "find_floe_boathook", "weapon": "floe_boathook", "x": -29.2, "z": 11.8, "yaw": 0, "set": "camp"},
+				{"id": "find_floe_boathook", "weapon": "floe_boathook", "x": -18.0, "z": 0.8, "yaw": 0, "set": "camp"},
 				{"id": "find_floe_capped_spear", "weapon": "floe_capped_spear", "x": -5, "z": -28, "yaw": 0, "set": "camp"},
 				{"id": "find_floe_strap_sling", "weapon": "floe_strap_sling", "x": 5, "z": 146, "yaw": 0, "set": "bag"},
 				{"id": "find_floe_recurve_bow", "weapon": "floe_recurve_bow", "x": 86.6, "z": -58.6, "yaw": 0, "set": "pack"},
