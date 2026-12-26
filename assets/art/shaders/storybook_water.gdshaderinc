@@ -91,47 +91,56 @@ void add_wave(vec2 p, float angle, float length_m, float amp, inout float h, ino
 	grad += d * (a * k * cos(phase));
 }
 
-// View-space depth of what is drawn at a screen position.
-float scene_z(vec2 uv, mat4 inv_projection) {
-	float raw = textureLod(depth_texture, uv, 0.0).r;
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	vec4 ndc = vec4(vec3(uv, raw) * 2.0 - 1.0, 1.0);
-#else
-	vec4 ndc = vec4(uv * 2.0 - 1.0, raw, 1.0);
-#endif
-	vec4 view = inv_projection * ndc;
-	return view.z / view.w;
+#ifdef WATER_MIRROR
+// The numbers that turn a depth of the screen into metres along the view: the third and fourth
+// rows of the inverse projection, where a camera has nothing else.
+vec4 depth_to_z(mat4 inv_projection) {
+	return vec4(inv_projection[2].z, inv_projection[3].z, inv_projection[2].w, inv_projection[3].w);
 }
 
-#ifdef WATER_MIRROR
+// View-space depth of what is drawn at a screen position.
+float scene_z(vec2 uv, vec4 to_z) {
+	float raw = textureLod(depth_texture, uv, 0.0).r;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	raw = raw * 2.0 - 1.0;
+#endif
+	return (to_z.x * raw + to_z.y) / (to_z.z * raw + to_z.w);
+}
+
 // March the mirrored view ray over the screen. rgb = what it hits, a = how sure we are.
 // Long strides to find the bank, then the last one is halved until the outline is sharp.
+// This loop is most of the price of the water. The ray is straight, so its place on the screen is
+// worked out once and then only added to: no matrix is multiplied inside the loop.
 vec4 reflection(vec3 origin, vec3 ray, mat4 projection, mat4 inv_projection) {
-	vec3 p = origin;
+	vec4 to_z = depth_to_z(inv_projection);
+	// x, y and w of the clip position at the start, and what each metre of the ray adds.
+	vec3 from = (projection * vec4(origin, 1.0)).xyw;
+	vec3 along = (projection * vec4(ray, 0.0)).xyw;
+	float gone = 0.0;
 	float stride = 0.5;
 	for (int i = 0; i < 22; i++) {
-		p += ray * stride;
-		vec4 clip = projection * vec4(p, 1.0);
-		if (clip.w <= 0.0) {
+		gone += stride;
+		vec3 clip = from + along * gone;
+		if (clip.z <= 0.0) {
 			break;
 		}
-		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
+		vec2 uv = clip.xy * (0.5 / clip.z) + 0.5;
 		if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
 			break;
 		}
-		float behind = scene_z(uv, inv_projection) - p.z;
+		float behind = scene_z(uv, to_z) - (origin.z + ray.z * gone);
 		if (behind > 0.0 && behind < stride * 2.0 + 0.5) {
 			float half_step = stride * 0.5;
-			vec3 q = p - ray * half_step;
+			float at = gone - half_step;
 			for (int j = 0; j < 4; j++) {
-				vec4 c = projection * vec4(q, 1.0);
-				uv = c.xy / c.w * 0.5 + 0.5;
+				vec3 c = from + along * at;
+				uv = c.xy * (0.5 / c.z) + 0.5;
 				half_step *= 0.5;
-				q += ray * (scene_z(uv, inv_projection) > q.z ? -half_step : half_step);
+				at += scene_z(uv, to_z) > origin.z + ray.z * at ? -half_step : half_step;
 			}
 			// Behind a thin post or blade the search ends in the sky past it: a white bar on the
 			// water. Only a point that really lies on what is drawn there is mirrored.
-			if (abs(scene_z(uv, inv_projection) - q.z) < 0.2 + stride * 0.15) {
+			if (abs(scene_z(uv, to_z) - (origin.z + ray.z * at)) < 0.2 + stride * 0.15) {
 				vec2 edge = smoothstep(vec2(0.0), vec2(0.08), uv) * smoothstep(vec2(0.0), vec2(0.08), 1.0 - uv);
 				return vec4(textureLod(screen_texture, uv, 0.0).rgb, edge.x * edge.y);
 			}

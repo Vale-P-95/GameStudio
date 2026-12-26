@@ -11,6 +11,8 @@ const Pack := preload("res://tools/godot/memory_lens/pack_textures.gd")
 ## Peak of video memory, in MB, that leaves a margin on a 6 GB card.
 const LIMIT_MB := 4500.0
 const FRAMES := 240
+## Frames given to the far textures to become small.
+const REST_FRAMES := 1200
 const MB := 1048576.0
 
 
@@ -48,4 +50,21 @@ func _peak_of(land: String) -> float:
 			node.queue_free()
 		get_tree().paused = false
 		peak = maxf(peak, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / MB)
+	await _print_rest()
 	return peak
+
+
+## The peak is that of the loading. Where the far textures are made small (TextureReach) the land
+## then weighs less: this is what the game has while it is played.
+func _print_rest() -> void:
+	var reach := get_node_or_null("/root/TextureReach") as TextureReach
+	if reach == null:
+		return
+	for frame in REST_FRAMES:
+		if reach.state().z == 0:
+			break
+		await get_tree().process_frame
+	var rest := Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / MB
+	var weight := reach.weight()
+	print("verify_vram: at rest %.0f MB, models read in %d ms" % [rest, reach.read_msec])
+	print("verify_vram: far textures take %.0f of %.0f MB" % [weight.x, weight.y])
