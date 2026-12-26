@@ -264,6 +264,7 @@ func _add_brook_sound(points: Array) -> void:
 ## Paints the control map of the terrain: stream first, then village squares and fields, and
 ## the roads on top.
 func _paint_ground() -> void:
+	ground.paint_turf(LAYER_GRAVEL)
 	var stream: Dictionary = layout.data["stream"]
 	# The stream shrank as it dried: cracked mud where the water used to reach, stones in its bed.
 	var bed := float(stream["width_m"])
