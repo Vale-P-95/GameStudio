@@ -11,25 +11,25 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `bakery_loft` | Forno, camera sotto il tetto | 7,25 x 7,25 x 4,48 | 125.399 | 16 | `bakery` |
 | `bakery_cellar` | Forno, mulino e farina | 7,5 x 7,5 x 3,85 | 158.350 | 7 | `bakery` |
 | `smithy` | Fucina | 8,5 x 6,2 x 4,8 | 165.011 | 30 | fuori |
-| `dyer` | Tintoria, due livelli | 6,5 x 6,5 x 6,6 | 160.510 | 22 | fuori, `dyer_attic` |
+| `dyer` | Tintoria, due livelli | 6,5 x 6,5 x 6,6 | 202.103 | 30 | fuori, `dyer_attic` |
 | `dyer_attic` | Tintoria, soffitta dei teli | 7,0 x 7,0 x 4,6 | 125.056 | 23 | `dyer` |
 | `potter` | Vasaio | 8,58 x 6,24 x 3,1 | 234.239 | 9 | fuori, `potter_cellar` |
 | `potter_cellar` | Vasaio, cava d'argilla | 8,6 x 6,5 x 3,2 | 119.720 | 29 | `potter`, fuori |
 | `herbalist` | Erborista | 7,75 x 7,75 x 5,71 | 234.230 | 9 | fuori, `herbalist_cellar` |
-| `herbalist_cellar` | Erborista, grotta della sorgente | 7,9 x 7,9 x 3,7 | 167.200 | 14 | `herbalist` |
+| `herbalist_cellar` | Erborista, grotta della sorgente | 7,9 x 7,9 x 3,7 | 237.611 | 15 | `herbalist` |
 | `cartwright` | Carradore | 10,0 x 6,8 x 5,2 | 112.030 | 23 | fuori |
-| `inn_common` | Locanda, sala comune | 9,8 x 7,7 x 3,3 | 250.750 | 94 | fuori, `inn_cellar`, `inn_landing` |
+| `inn_common` | Locanda, sala comune | 9,8 x 7,7 x 3,3 | 320.813 | 101 | fuori, `inn_cellar`, `inn_landing` |
 | `inn_landing` | Locanda, pianerottolo | 10,08 x 4,2 x 2,97 | 136.972 | 12 | `inn_common`, `inn_guest`, `inn_attic`, fuori |
 | `inn_guest` | Locanda, camera | 7,4 x 6,2 x 4,8 | 87.553 | 34 | `inn_landing` |
 | `inn_attic` | Locanda, camerata | 10,1 x 7,1 x 4,2 | 123.911 | 31 | `inn_landing` |
 | `inn_cellar` | Locanda, cantina | 10,1 x 7,2 x 3,9 | 199.969 | 42 | `inn_common`, fuori |
-| `tithe_barn` | Granaio delle decime | 12,0 x 6,0 x 7,0 | 232.012 | 21 | fuori |
+| `tithe_barn` | Granaio delle decime | 12,0 x 6,0 x 7,0 | 266.593 | 26 | fuori |
 | `barn_cellar` | Granaio, cantina | 9,1 x 5,8 x 3,4 | 190.350 | 23 | fuori |
 | `cooperage` | Bottaio | 10,4 x 8,6 x 5,1 | 121.769 | 25 | fuori |
 | `gate_room` | Stanza sopra il portale | 8,45 x 5,33 x 4,13 | 181.959 | 16 | fuori |
 | `bell_base` | Campanile, base e corde | 6,1 x 6,1 x 4,3 | 67.831 | 13 | fuori |
 | `bell_ringer` | Campanile, stanza del campanaro | 6,3 x 6,3 x 3,15 | 139.411 | 30 | fuori |
-| `keep_undercroft` | Mastio, sotterraneo | 10,0 x 7,2 x 4,0 | 113.620 | 38 | fuori, `keep_archive` |
+| `keep_undercroft` | Mastio, sotterraneo | 10,0 x 7,2 x 4,0 | 194.498 | 37 | fuori, `keep_archive` |
 | `keep_archive` | Mastio, archivio nascosto | 7,5 x 7,5 x 4,62 | 191.203 | 16 | `keep_undercroft` |
 | `elders_hall` | Sala degli anziani | 11,5 x 8,51 x 7,07 | 402.785 | 26 | fuori |
 | `elders_cellar` | Sala degli anziani, cantina | 9,1 x 6,6 x 3,3 | 183.809 | 37 | fuori |
@@ -69,17 +69,17 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `floe_ice_cellar` | Costa di Floe, ghiacciaia dei cacciatori | 7,67 x 7,67 x 4,38 | 247.087 | 12 | fuori |
 | `floe_bone_hall` | Costa di Floe, casa lunga fra le costole di balena | 7,24 x 10,5 x 4,02 | 338.920 | 12 | fuori |
 | `floe_sled_shop` | Costa di Floe, officina delle slitte e degli arpioni | 8,4 x 6,8 x 4,2 | 338.030 | 12 | fuori |
-| `ev_teahouse` | Eight Vales, casa del tè, sala | 8,9 x 6,8 x 2,92 | 273.048 | 20 | fuori, `ev_teahouse_up` |
+| `ev_teahouse` | Eight Vales, casa del tè, sala | 8,9 x 6,8 x 2,92 | 283.420 | 20 | fuori, `ev_teahouse_up` |
 | `ev_teahouse_up` | Eight Vales, casa del tè, camere | 7,2 x 5,5 x 4,0 | 228.604 | 20 | `ev_teahouse` |
 | `ev_corner_shop` | Eight Vales, bottega d'angolo | 7,3 x 6,0 x 2,85 | 346.943 | 36 | fuori (due porte) |
 | `ev_tea_shop` | Eight Vales, bottega del tè | 8,0 x 6,2 x 2,95 | 239.009 | 11 | fuori (due porte) |
 | `ev_bakery` | Eight Vales, forno | 7,0 x 5,5 x 2,75 | 245.444 | 21 | fuori |
-| `ev_water_mill` | Eight Vales, mulino, macine | 6,49 x 7,32 x 3,29 | 176.630 | 12 | fuori, `ev_mill_loft` |
+| `ev_water_mill` | Eight Vales, mulino, macine | 6,49 x 7,32 x 3,29 | 190.118 | 12 | fuori, `ev_mill_loft` |
 | `ev_mill_loft` | Eight Vales, mulino, soffitta | 6,49 x 7,32 x 4,3 | 179.222 | 22 | fuori, `ev_water_mill` |
 | `ev_elders_house` | Eight Vales, casa degli anziani | 7,31 x 6,5 x 4,52 | 273.201 | 33 | fuori |
 | `ev_weaver_house` | Eight Vales, casa della tessitura | 7,24 x 6,32 x 4,51 | 233.757 | 7 | fuori |
 | `ev_slope_house` | Eight Vales, casa sul pendio | 7,13 x 6,67 x 4,78 | 366.990 | 16 | fuori |
-| `ev_balcony_house` | Eight Vales, casa col balcone | 6,0 x 5,5 x 2,8 | 175.670 | 29 | fuori, `ev_balcony_up` |
+| `ev_balcony_house` | Eight Vales, casa col balcone | 6,0 x 5,5 x 2,8 | 242.257 | 29 | fuori, `ev_balcony_up` |
 | `ev_balcony_up` | Eight Vales, casa col balcone, piano di sopra | 6,0 x 5,5 x 3,95 | 153.549 | 16 | fuori, `ev_balcony_house` |
 | `ev_gate_room` | Eight Vales, torretta della porta | 6,2 x 5,6 x 4,2 | 339.064 | 16 | fuori |
 | `ev_pavilion_room` | Eight Vales, padiglione ottagonale | 6,83 x 6,83 x 4,56 | 148.836 | 11 | fuori |
@@ -87,7 +87,7 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `nr_net_store` | Narrows, casa alta, magazzino delle reti | 6,4 x 5,6 x 2,85 | 218.684 | 24 | fuori |
 | `nr_drum_house` | Narrows, casa dei tamburi | 6,2 x 5,6 x 2,8 | 220.827 | 31 | fuori, `nr_drum_up` |
 | `nr_drum_up` | Narrows, casa dei tamburi, piano di sopra | 6,2 x 5,6 x 3,95 | 271.543 | 16 | `nr_salt_up`, `nr_drum_house` |
-| `nr_salt_house` | Narrows, casa del sale | 6,4 x 5,5 x 2,75 | 184.236 | 43 | fuori, `nr_salt_up` |
+| `nr_salt_house` | Narrows, casa del sale | 6,4 x 5,5 x 2,75 | 245.579 | 40 | fuori, `nr_salt_up` |
 | `nr_salt_up` | Narrows, casa del sale, piano di sopra | 6,4 x 5,5 x 3,95 | 211.328 | 16 | `nr_drum_up`, `nr_salt_house` |
 | `nr_shell_shop` | Narrows, bottega delle conchiglie | 6,4 x 5,8 x 2,8 | 466.709 | 44 | fuori, `nr_shell_up` |
 | `nr_shell_up` | Narrows, bottega delle conchiglie, piano di sopra | 6,6 x 5,8 x 4,45 | 326.217 | 10 | `nr_shell_shop` |
@@ -104,7 +104,7 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `cd_a_frame` | Cedar Deep, capanna a spioventi | 6,0 x 6,2 x 5,6 | 261.787 | 27 | fuori |
 | `cd_stilt_hut` | Cedar Deep, capanna sui pali | 7,42 x 6,61 x 4,09 | 296.800 | 39 | fuori |
 | `cd_saw_hall` | Cedar Deep, sala delle ruote della segheria | 9,6 x 7,8 x 3,3 | 267.878 | 16 | fuori |
-| `cd_great_hall` | Cedar Deep, casa alta, sala dei boscaioli | 9,9 x 7,5 x 3,15 | 281.876 | 16 | fuori, `cd_great_loft` |
+| `cd_great_hall` | Cedar Deep, casa alta, sala dei boscaioli | 9,9 x 7,5 x 3,15 | 294.926 | 16 | fuori, `cd_great_loft` |
 | `cd_great_loft` | Cedar Deep, casa alta, stanza del registro | 8,6 x 6,9 x 4,7 | 362.576 | 10 | fuori (ballatoio), `cd_great_hall` |
 | `cd_ring_west` | Cedar Deep, casa tonda a ovest, dormitorio | 7,5 x 7,5 x 4,9 | 304.165 | 11 | fuori |
 | `cd_ring_east` | Cedar Deep, casa tonda a est, corderia | 7,5 x 7,5 x 4,9 | 301.411 | 9 | fuori |
@@ -139,6 +139,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Hollow Plains, case a schiera e mulini di legno** (`_80.py`, `_82.py`), a misura: casa di famiglia 15,2 m²; casa della cappellaia 17; mulino su palo 19,7 m² percorribili.
 - **Scrivenhold, seconda serie** (`_83.py`, `_84.py`), a misura: guardiano della chiusa 24,2 m²; alloggio dei copisti 27,6 m² percorribili.
 - **Scale interne** (`_85.py`): `nr_drum_house` e `nr_shell_shop` salgono ad angolo in un vano aperto nel soffitto, larghe 1,02 m; `inn_cellar` ha sei gradini di pietra. Nel generatore `rm.sgombro` elenca i rettangoli senza oggetti sciolti; nel JSON `cam_top` dice fin dove sale la telecamera in un vano aperto. Il solaio attorno al vano va messo anche nei volumi semplici (`rm.box`), o la telecamera ci passa attraverso.
+- **Scale interne, il resto** (`_86.py`): `nr_salt_house` e `ev_balcony_house` salgono ad angolo; `ev_teahouse`, `ev_water_mill`, `inn_common` e `cd_great_hall` tengono la rampa dritta ma sbucano in un vano aperto (`o86_open_well`, eseguito da `@dopo` nelle misure finali); `dyer`, `tithe_barn`, `nr_sail_loft` hanno la rampa più dolce, `herbalist_cellar` l'ha staccata dal muro, `floe_ice_cellar` e `keep_undercroft` hanno l'uscita un passo prima della volta. Nel JSON `stairs` elenca le rampe di ogni stanza, `[piede, cima, larghezza]`: con `SOLO_SCALE=1` il generatore aggiorna solo quell'elenco. **Chi tocca una scala lancia** `godot --headless --path . -s res://tools/godot/stairs_check.gd -- stanza`: chiede pendenza fino a 45° (44° se in cima si prosegue a piedi), 84 cm di passaggio, 1,75 m sopra i piedi, 90 cm liberi davanti al primo gradino e la telecamera ad almeno 1 m.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
 - **Altre case dei boscaioli di Cedar Deep** (`_58.py` ... `_61.py`), a misura: infermeria 20,7 m²; dispensa fredda 14,3 m²; intagliatori 22,9 m²; casa dei bambini 23 m² percorribili.

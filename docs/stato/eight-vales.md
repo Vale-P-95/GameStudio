@@ -18,6 +18,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Problemi aperti
 - Collisioni di rastrelliere e legna; sentieri, lanterne sulle scale, prato mosso; ciglio dei muretti di risaia.
+- Scale interne (26/12): tutte a misura di Wren. La casa col balcone sale ad angolo, con le alzate tinte d'indaco sempre più scuro; casa da tè e mulino sbucano in un vano aperto nel soffitto. Controllo: `tools/godot/stairs_check.gd`.
 - Gola vicino al limite di 16,7 ms.
 
 ## Prossimo passo
