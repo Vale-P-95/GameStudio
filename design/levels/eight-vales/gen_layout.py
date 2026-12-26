@@ -58,10 +58,10 @@ POIS = [
     poi("V04", "Red Bridge", "quest", g((-2, 38)), 6, quests=["M-07"], note="EV-4: di notte Maren racconta qui il racconto vietato"),
     poi("V05", "Rice Terraces", "vista", (-30, 44), 6, zone="Vale", note="Risaie a ventaglio: dal ponticello si vede tutto il borgo"),
     poi("V06", "Cloud Edge", "vista", (31, 42), 6, zone="Vale", note="Ciglio sul mare di nuvole: si vedono le altre valli"),
-    poi("V07", "Oven Square", "quest", w((0.2, 4)), 6, quests=["M-07"], zone="Village", note="Piazza del forno: gli anziani delle valli si parlano solo qui"),
-    poi("V08", "Water Mill", "lore", w((-9.8, 13.6)), 4, zone="Village", note="Il mulino gira anche adesso che nessuno porta grano"),
-    poi("V09", "Teahouse", "quest", w((0.4, 23.6)), 4, quests=["M-07"], zone="Village", note="Casa da te' col ponte coperto: qui si convince la prima valle"),
-    poi("V10", "Village Rest", "rest", w((2.0, 38.4)), 4, zone="Village", note="Riposo R2 fra padiglione e casa col ballatoio"),
+    poi("V07", "Oven Square", "quest", w((0.2, 0.8)), 6, quests=["M-07"], zone="Village", note="Piazza del forno: gli anziani delle valli si parlano solo qui"),
+    poi("V08", "Water Mill", "lore", w((-9.6, 12.4)), 4, zone="Village", note="Il mulino gira anche adesso che nessuno porta grano"),
+    poi("V09", "Teahouse", "quest", w((1.2, 19.2)), 4, quests=["M-07"], zone="Village", note="Casa da te' col ponte coperto: qui si convince la prima valle"),
+    poi("V10", "Village Rest", "rest", w((7.6, 37.0)), 4, zone="Village", note="Riposo R2 fra padiglione e casa col ballatoio"),
     poi("V11", "House of Old Tam and Old Edda", "quest", w((-1.8, 52)), 6, quests=["M-07"], zone="Village", note="EV-1: sette letti rifatti. Maren e' la piu' calma della stanza"),
     poi("V12", "Pine Ridge Lookout", "vista", w((17, 126)), 7, zone="Ridge", note="EV-8: da qui, lontanissimo, il nido del Simurgh"),
     poi("V13", "Poisoned Pass", "reserved", w((-38, 118)), 14, "F", zone="Ridge", note="EV-2, il tatzelwurm: riservato"),
@@ -158,7 +158,7 @@ def decks(h):
                 line[k] = moved
         strip([(x, y, z) for x, z, y in line])
     alone = lambda p: all(math.hypot(p[0] - q[0], p[1] - q[1]) > 0.5 for q in joined)
-    for a, b in stairs + [vale.to_map(vale.STEPS)]:
+    for a, b in stairs + [vale.to_map(vale.STEPS), village.lift(village.SHOP_STEPS)]:
         size = math.hypot(b[0] - a[0], b[1] - a[1])
         dx, dz = (b[0] - a[0]) / size, (b[1] - a[1]) / size
         slope = (b[2] - a[2]) / size
