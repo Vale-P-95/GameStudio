@@ -1,4 +1,4 @@
-# Aria viva: stato al 25/12/2026, 23:55 (ora italiana)
+# Aria viva: stato al 26/12/2026, 17:00 (ora italiana)
 
 Prototipo, spento: nessun file del gioco è toccato. Provato solo con disegno software nel cloud, sulla valle di prova, a Cedar Deep e alle Eight Vales. **Nessun millisecondo misurato.**
 
@@ -22,13 +22,15 @@ Villaggio al secondo giro con case tonde e bosco fitto (PR 793, 795), luce e col
 - Raggi fra le chiome anche oltre la mappa delle ombre: i vuoti del bosco si proiettano lungo il sole (`canopy_*`), fermi nel mondo.
 - Niente doppi: nebbia del motore, raggi dipinti, fogli di nebbia e ombre dipinte delle nuvole si spengono con l'aria.
 - Con raggi forti i vuoti fra i tronchi diventavano giallo chiaro. Ora oltre una certa distanza il bosco si chiude (`canopy_closes`) e il fondo resta blu; i raggi stanno vicino.
-- `light_most` mette un tetto alla luce dell'aria: una radura al sole resta un velo e i raggi sottili restano forti. Giallo chiaro nella metà alta del villaggio: 0,03% dei punti (0,08% ad aria spenta).
+- `light_most` mette un tetto alla luce dell'aria: una radura al sole resta un velo e i raggi sottili restano forti.
+- **26/12, villaggio del quarto giro, cedri di fondo e colori nuovi (PR 828, 830, 831):** il sole nuovo entra di più e i valori di prima riempivano il fondo di giallo invece di fare raggi. Vuoti fra le chiome piccoli e rari (`canopy_gap` 7 m, `canopy_open` 0) e sole nell'aria 2,2 volte più forte: fasci distinti da dietro la casa alta e il tronco, fondo ancora blu-viola. Visti anche gola, bosco e sera.
+- La sera i raggi quasi non si vedono. In campo aperto il cielo delle 8:30 resta più sabbia che ad aria spenta: da guardare.
 - La foschia è alta 18 m: con 60 il cielo aperto al margine del bosco diventava color sabbia.
 - Ogni volta che il bosco cambia, i `canopy_*` vanno rivisti: gli alberi veri fanno già ombra, e due ombre insieme spengono i raggi.
 
 ## Prossimi passi, in ordine
 
-1. Misura in QHD con Wren sul PC (thread "Eliminare scatti, pop-in e lampi"): millisecondi, memoria, MSAA 2x.
+1. Misura in QHD con Wren sul PC (thread "Eliminare scatti, pop-in e lampi"): millisecondi, memoria, MSAA 2x. Comando pronto: `terra/misura.gd`.
 2. Stillmere e Narrows sono tarate sulla luce nuova (foto del 26/12). Stillmere sul PC è già al limite (4443 MB, 16,95 ms): misurare memoria e millisecondi prima di unire.
 3. `LocalAir.advance` fuori da GDScript (circa 1,1 ms di processore).
 4. Le altre terre: una scheda in `terra/data/` per ognuna; pioggia mai guardata.

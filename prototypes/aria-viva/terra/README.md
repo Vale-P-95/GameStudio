@@ -19,6 +19,7 @@ e nessun file del gioco è stato toccato. Si accende da fuori, si spegne, e tutt
 | `sea_spray.gd`, `data/spray.json` | gli spruzzi vicino agli scogli, al ritmo delle onde |
 | `frozen_air.gd` | solo per tarare: tiene ferma la scena e ridisegna la sola aria |
 | `scatti.gd`, `scatta.sh`, `data/views.json` | la stessa inquadratura prima e dopo |
+| `misura.gd` | sul PC: millisecondi e memoria video ad aria spenta e accesa, a turno, con Wren in scena |
 | `prova.gd` | prova di soli numeri |
 | `prova_aggancio.gd` | accende e spegne l'aria sulla valle di prova e controlla che torni tutto a posto |
 
