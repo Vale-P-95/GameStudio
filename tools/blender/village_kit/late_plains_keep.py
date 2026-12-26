@@ -331,11 +331,15 @@ def _tk_spiral(mb, R, W):
                 a1, a2 = math.radians(a0+da*i-2.5), math.radians(a0+da*(i+1)+2.5); zt = z0+rr*(i+1)+R.uniform(-.008, .008); ro = wr-.05+R.uniform(-.08, .05) if z0+rr*i < 14 else wr-R.uniform(.1, .7); e = R.uniform(.86, 1.05); th = .30
                 V_ = [Vector((math.cos(a)*r, math.sin(a)*r, z)) for z in (zt-th, zt) for a, r in ((a1, .28), (a1, ro), ((a1+a2)/2, ro*1.02), (a2, ro), (a2, .28))]; b = R.choice(STONES)
                 mb.add(V_, [(9, 8, 7, 6, 5)[::-1], (0, 1, 2, 3, 4)[::-1], (0, 1, 6, 5), (1, 2, 7, 6), (2, 3, 8, 7), (3, 4, 9, 8)], [uv(b, .5+v.x*.2, .5+v.y*.2+(v.z-zt)*.3) for v in V_], [e*.72]*5+[e]*5, smooth=False)
+    rings = (.3, .75, 1.2, 1.7, wr); m = 2*len(rings)                                              # ad anelli: con due soli bordi i triangoli verso il perno superavano i 50 gradi e Wren si fermava
     for a0, z0, n, da in _TK_FLIGHT:                                                               # rampa continua sotto i piedi
         vs, fs = [], []
-        for i in range(n+1): a = math.radians(a0+da*i); vs += [(wx+math.cos(a)*r, wy+math.sin(a)*r, z0+rr*i+dz) for r in (.3, wr) for dz in (-.25, .02)]
-        for i in range(n): k = 4*i; fs += [(k+1, k+3, k+7, k+5), (k, k+4, k+6, k+2), (k+2, k+6, k+7, k+3), (k, k+1, k+5, k+4)]
-        W.append(('mesh', vs, fs+[(0, 2, 3, 1), (4*n, 4*n+1, 4*n+3, 4*n+2)]))
+        for i in range(n+1): a = math.radians(a0+da*i); vs += [(wx+math.cos(a)*r, wy+math.sin(a)*r, z0+rr*i+dz) for r in rings for dz in (-.25, .02)]
+        for i in range(n):
+            k = m*i; e = k+m-2; fs += [(e, e+m, e+m+1, e+1), (k, k+1, k+m+1, k+m)]
+            for q in range(k, e, 2): fs += [(q+1, q+3, q+m+3, q+m+1), (q, q+m, q+m+2, q+2)]
+        lids = [f for k in range(0, m-2, 2) for f in ((k, k+2, k+3, k+1), (m*n+k, m*n+k+1, m*n+k+3, m*n+k+2))]
+        W.append(('mesh', vs, fs+lids))
     W.append(((wx-.3, wy-.3, -.2), (wx+.3, wy+.3, top)))
 
 
