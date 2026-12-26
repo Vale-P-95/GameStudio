@@ -22,7 +22,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 251, 523, 732, 759.
 
 ## Problemi aperti
-- Edera, muschio ed erbe che comparivano avvicinandosi a muri e case (E-200): i modelli lontani di tutti i pezzi delle sette terre si ricavano ora da quello vicino ([scheda](../TECNICHE.md#modello-leggero-ricavato-da-quello-ricco)) e un controllo li confronta su ogni PR. Restano da rifare le chiome degli alberi grandi e i ciuffi d'erba, grano e cespugli dei campi, che si notano ancora un poco.
+- Edera, muschio ed erbe che comparivano avvicinandosi a muri e case (E-200): i modelli lontani di tutti i pezzi delle sette terre si ricavano ora da quello vicino ([scheda](../TECNICHE.md#modello-leggero-ricavato-da-quello-ricco)) e un controllo li confronta su ogni PR. Sottobosco, salvia, stipa e grano ora tengono tutti i fili anche da lontano. Restano le chiome degli alberi grandi (lavoro sulle piante) e il bambù fitto, che si notano ancora un poco.
 - Molte tecniche non sono mai state misurate in millisecondi sul PC.
 - PR 523 (mipmap) e 251 (skill) aperte da giorni.
 - Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
