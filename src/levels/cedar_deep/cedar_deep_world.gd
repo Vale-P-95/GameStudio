@@ -58,17 +58,50 @@ const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
+## The stones of the stream fill half the picture from the bank: no texture read that cannot show.
+const ROCK_LOOK := {"skip_unseen": true}
+## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
+const FALL_LOOK := {
+	"mid_color": Color("#8FCFC6"),
+	"deep_color": Color("#2F8583"),
+	"strands": 2.6,
+	"clear": 0.09,
+	"soft_foot": 0.35,
+	"mist": 0.15,
+	"mist_depth": 1.4,
+}
 ## The water fills the groove that the terrain has for it.
 const SAWMILL_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_sawmill_boulders.json"
+const STREAM_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_stream_boulders.json"
 const RIVER_WIDTH := 4.6
 const RIVER_LOOK := {
-	"water_color": Color("#17303A"),
-	"light_color": Color("#33596A"),
-	"foam_color": Color("#C9D6D2"),
-	"mirror": 0.25,
-	"clearness": 0.45,
-	"threads": 1.0,
+	"water_color": Color("#0F4A52"),
+	"light_color": Color("#2F9A96"),
+	"foam_color": Color("#E4EEE6"),
+	"mirror": 0.3,
 	"flow": "cedar_run",
+	# Clear water (plate 103, D-068): the bed shows, foam rings the stones, the sun barely draws on it.
+	"uniforms":
+	{
+		"alpha_shallow": 0.42,
+		"alpha_deep": 0.78,
+		"depth_fade": 1.1,
+		"foam_strength": 0.7,
+		"foam_distance": 0.17,
+		"glitter": 0.3,
+		"caustics": 0.12,
+	},
+}
+## The spills that join the river: the same water, shallow and without its baked current.
+const RILL_LOOK := {
+	"water_color": Color("#2B4F48"),
+	"light_color": Color("#6E9C8E"),
+	"foam_color": Color("#E4EEE6"),
+	"mirror": 0.05,
+	"clearness": 1.6,
+	"threads": 0.9,
+	"ragged": 0.7,
+	"strokes": 0.35,
 }
 const SPRING_DEEP := Color("#1E5A66")
 const SPRING_SHALLOW := Color("#4FA3A0")
@@ -256,7 +289,7 @@ func _build_level_content() -> void:
 	var walls := GorgeWalls.new()
 	walls.name = "GorgeWalls"
 	add_child(walls)
-	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
+	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), ROCK_LOOK)
 	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
 	_sound_stump_clearing()
@@ -340,6 +373,35 @@ func _build_river() -> void:
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+	for spot: Array in layout.data.get("falls", []):
+		var fall := Waterfall.new()
+		fall.name = "StreamFall"
+		fall.position = Vector3(float(spot[0]), float(spot[1]), float(spot[2]))
+		fall.rotation_degrees.y = float(spot[3])
+		fall.setup(float(spot[4]), float(spot[5]), 0.0, true, FALL_LOOK)
+		river.add_child(fall)
+		fall.global_position = fall.position
+	# The spill of the pool among the roots, down to the river.
+	for spill: Dictionary in layout.data.get("rills", []):
+		var rill := Brook.new()
+		rill.name = "Rill_%s" % spill["piece"]
+		var head: Dictionary = spill["head"]
+		# No grass grows in the pool, nor in the bed of the rill.
+		var basin: Array = spill["basin"]
+		ground.bare_spots.append(Vector3(basin[0], basin[1], basin[2]))
+		for at: Array in spill["pts"]:
+			ground.bare_spots.append(Vector3(at[0], at[1], 1.4))
+		var course: Array = [head["at"]] + spill["pts"]
+		rill.setup(course, float(spill["width_m"]), _spill_height.bind(head), RILL_LOOK)
+		add_child(rill)
+
+
+## The bed of a rill: level with its pool up to the sill, then down to the ground in a short drop.
+func _spill_height(x: float, z: float, head: Dictionary) -> float:
+	var ground := height_at(x, z)
+	var away := Vector2(x, z).distance_to(Vector2(head["at"][0], head["at"][1]))
+	var drop := smoothstep(float(head["flat"]), float(head["drop"]), away)
+	return maxf(ground, lerpf(float(head["y"]) + 0.01 - Brook.DEPTH, ground, drop))
 
 
 ## The banks of red earth held by roots and the stones laid at the bare fords: nothing is solid.
@@ -367,7 +429,7 @@ func _build_springs() -> void:
 		# A clear pool under the crowns: no march over the screen, the stones show through.
 		material.set_shader_parameter("deep_color", SPRING_DEEP)
 		material.set_shader_parameter("shallow_color", SPRING_SHALLOW)
-		material.set_shader_parameter("reflection_strength", 0.0)
+		StorybookAtmosphere.drop_mirror(material)
 		material.set_shader_parameter("foam_strength", 0.0)
 		material.set_shader_parameter("shore_fade", 0.2)
 		material.set_shader_parameter("alpha_shallow", 0.6)
@@ -381,18 +443,19 @@ func _build_springs() -> void:
 		add_child(water)
 
 
-## The moving water of the sawmill and the mossy boulders around its step in the stream.
+## The moving water of the sawmill, the boulders around its step and those of the whole stream.
 func _build_sawmill(patches: Dictionary) -> void:
 	var water := SawmillWater.new()
 	water.name = "SawmillWater"
 	water.setup(layout.data["sawmill_water"])
 	add_child(water)
 	_sound_sawmill(water, layout.data["sawmill_water"])
-	var stones := GorgeWalls.new()
-	stones.name = "SawmillBoulders"
-	stones.use(GorgeWalls.DIR, {}, SAWMILL_BOULDERS)
-	add_child(stones)
-	stones.build(patches)
+	for rows: String in [SAWMILL_BOULDERS, STREAM_BOULDERS]:
+		var stones := GorgeWalls.new()
+		stones.name = "SawmillBoulders" if rows == SAWMILL_BOULDERS else "StreamBoulders"
+		stones.use(GorgeWalls.DIR, {}, rows)
+		add_child(stones)
+		stones.build(patches, ROCK_LOOK)
 
 
 ## The wheel under the mouth of the flume and the step of the stream below it.
