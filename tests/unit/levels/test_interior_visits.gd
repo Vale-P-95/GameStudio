@@ -253,3 +253,15 @@ func test_the_two_loggers_houses_open_on_two_different_rooms() -> void:
 	var on_edge := HouseRooms.ways_of(table, kind + "_1", Vector2(-26.6, 365.4), door)
 	assert_str(by_cedar[0]["room"]).is_equal("cd_infirmary")
 	assert_str(on_edge[0]["room"]).is_equal("cd_hearth_school")
+
+
+func test_two_pink_houses_side_by_side_open_on_two_different_rooms() -> void:
+	var table: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(NarrowsWorld.ROOMS_PATH)
+	)
+	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
+	var kind := "coast_house_pink"
+	var lower := HouseRooms.ways_of(table, kind + "_0", Vector2(64.2, -8.6), door)
+	var next_to_it := HouseRooms.ways_of(table, kind + "_1", Vector2(70.8, 3.6), door)
+	assert_str(lower[0]["room"]).is_equal("nr_pink_house")
+	assert_str(next_to_it[0]["room"]).is_equal("nr_lee_house")
