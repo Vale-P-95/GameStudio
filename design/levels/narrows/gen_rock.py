@@ -9,8 +9,10 @@ import sys
 
 import numpy as np
 from scipy import ndimage as nd
+from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 
+import gen_porto as porto
 import gen_strait as g
 import gen_terraces as terraces
 from gen_harbour import HOMES, dense
@@ -26,14 +28,15 @@ ROCKS = 6
 # la grotta di Scilla: bocca nella rupe est sopra g.CAVE (asse z), soglia, mezza larghezza, imposta e freccia dell'arco (m)
 MOUTH = dict(z=g.CAVE[1], floor=22.0, wide=5.6, spring=26.6, rise=6.8)
 CAVE_STEP = 0.2
+LIGHTER = dict(harbour=0.42)                    # parte dei triangoli che resta: il porto nuovo ha piu' pareti di quello di prima
 
 
 def places():
     """Luoghi da scolpire e che cosa lasciare libero in ognuno."""
     lines = lambda *names: [PATHS[k]["pts"] for k in names]
-    stairs = [*g.STAIRS, *terraces.STAIRS]
+    stairs = [*porto.STAIRS, *terraces.STAIRS]
     return dict(
-        harbour=dict(box=(28.0, 88.0, -102.0, 70.0), out=(0.5, 2.0), ramps=[*stairs, g.BRIDGE], paths=lines("harbour_stairs", "headland", "north_beach", "north_walk", "quay_north")),
+        harbour=dict(box=(28.0, 88.0, -102.0, 70.0), out=(0.5, 2.0), falls=[(33.2, 1.2, 1.6, 2.6, 8.0, 14.0)], ramps=[*stairs, *porto.BRIDGES], paths=lines("harbour_stairs", "headland", "north_beach", "north_walk", "quay_north", "pink_house", "hut_lane", "spur_bridge", "sail_terrace")),
         lee=dict(box=(12.0, 66.0, -250.0, -98.0), out=(0.6, 2.8), ramps=[], paths=lines("north_walk"),
                  falls=[(29.0, MOUTH["z"], 6.5, 6.6, 21.0, 33.5)]),      # dentro la grotta la parete resta a filo
         south=dict(box=(38.0, 128.0, 66.0, 250.0), out=(0.5, 2.4), ramps=[], paths=lines("south_road")),
@@ -41,6 +44,47 @@ def places():
         west=dict(box=(-66.0, -14.0, -250.0, -92.0), out=(0.6, 2.8), ramps=[], paths=lines("windward")),
         terraces=dict(box=(88.0, 156.0, -50.0, 34.0), out=(0.5, 1.8), ramps=stairs, paths=lines(*terraces.PATHS)),
     )
+
+
+def lighter(name, sculpt, keep):
+    """Scolpisce con `sculpt` e tiene la parte `keep` dei triangoli: le facce quasi piane si fondono, normali e colori restano
+    quelli del vertice piu' vicino. Si alleggerisce la parete intera, poi si taglia nei tratti: niente fessure fra l'uno e l'altro."""
+    import bpy
+
+    tiles, write = [], rock.write_glb
+    rock.write_glb = lambda path, *mesh: tiles.append((path, *mesh))
+    try:
+        sculpt()
+    finally:
+        rock.write_glb = write
+    starts = np.cumsum([0, *[len(t[1]) for t in tiles]])
+    pos, nrm, col = (np.concatenate([t[k] for t in tiles]) for k in (1, 2, 3))
+    faces = np.concatenate([np.asarray(t[4]).reshape(-1, 3) + a for t, a in zip(tiles, starts)])
+    _, first, same = np.unique(np.round(pos, 4), axis=0, return_index=True, return_inverse=True)
+    pos, nrm, col, faces = pos[first], nrm[first], col[first], same.reshape(-1)[faces]
+    # facce schiacciate o doppie mandano Decimate in un giro senza fine
+    faces = faces[(np.diff(np.sort(faces, 1), axis=1) > 0).all(1)]
+    area = np.linalg.norm(np.cross(pos[faces[:, 1]] - pos[faces[:, 0]], pos[faces[:, 2]] - pos[faces[:, 0]]), axis=1)
+    faces = faces[area > 1e-6]
+    faces = faces[np.sort(np.unique(np.sort(faces, 1), axis=0, return_index=True)[1])]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(pos.tolist(), [], faces.tolist())
+    mesh.validate()
+    thing = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(thing)
+    thing.modifiers.new("lighter", "DECIMATE").ratio = keep
+    out = thing.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    out.calc_loop_triangles()
+    spots, tris = np.empty(len(out.vertices) * 3, np.float32), np.empty(len(out.loop_triangles) * 3, np.int32)
+    out.vertices.foreach_get("co", spots)
+    out.loop_triangles.foreach_get("vertices", tris)
+    spots, tris = spots.reshape(-1, 3), tris.reshape(-1, 3)
+    near = cKDTree(pos).query(spots, workers=-1)[1]
+    row = np.floor((spots[tris].mean(1)[:, 2] - places()[name]["box"][2]) / rock.TILE).astype(int)
+    for n in np.unique(row):
+        ids, inverse = np.unique(tris[row == n], return_inverse=True)
+        write(OUT / f"walls_{name}_{n}.glb", spots[ids], nrm[near[ids]], col[near[ids]], inverse.reshape(-1))
+    return len(tris)
 
 
 def boulders(land):
@@ -184,14 +228,16 @@ def main():
         if name in wanted:
             for old in OUT.glob(f"walls_{name}_*.glb"):
                 old.unlink()
-            print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
+            sculpt = lambda: rock.sculpt(name, place, land, HALF, OUT, SEED)
+            print("ok:", name, lighter(name, sculpt, LIGHTER[name]) if name in LIGHTER else sculpt(), "triangoli")
     if "cave" in wanted:
         print("ok: grotta di Scilla", cave(land), "triangoli")
     if "boulders" in wanted:
         rng = np.random.default_rng(SEED)
         for n in range(ROCKS):
             rock.write_glb(OUT / f"boulder_{n}.glb", *rock.boulder(rng))
-        spots = boulders(land)
+        x0, z0, x1, z1 = porto.SANDY
+        spots = [b for b in boulders(land) if not (x0 < b[1] < x1 and z0 < b[3] < z1)]      # si tolgono dopo la semina, cosi' gli altri restano dove sono
         rock.write_boulders(DATA, "gen_rock.py", spots)
         print("ok:", len(spots), "massi")
 
