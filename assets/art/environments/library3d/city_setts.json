@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 4.0,
+ "depth_m": 0.06,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Selciato del viale: cubetti d'ardesia posati a mano in corsi ondulati, fughe profonde con ghiaino.",
+ "px": 2048,
+ "normal_match": 0.93,
+ "normal_steepness": 4.12
+}

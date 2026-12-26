@@ -1,0 +1,5 @@
+{
+  "cobble": {"from": "city_setts", "tile_m": 4.0},
+  "hp_paving": {"from": "city_flags", "tile_m": 5.0},
+  "terrace": {"from": "city_turf", "tile_m": 5.0}
+}

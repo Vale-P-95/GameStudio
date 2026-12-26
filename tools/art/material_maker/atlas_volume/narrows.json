@@ -1,0 +1,39 @@
+{
+  "paint": {
+    "face": "face_peeled_paint",
+    "scale": 1.0,
+    "start": [
+      0.0,
+      0.08203125
+    ],
+    "hue": 1.0
+  },
+  "plaster": {
+    "face": "face_salt_plaster",
+    "scale": 1.0,
+    "start": [
+      0.1,
+      0.02
+    ],
+    "hue": 0.85,
+    "stain": 0.6
+  },
+  "stone_warm": {
+    "face": "face_sea_stone",
+    "scale": 1.0,
+    "start": [
+      0.1,
+      0.3
+    ],
+    "crease": 0.15
+  },
+  "stone_cold": {
+    "face": "face_sea_slab",
+    "scale": 1.0,
+    "start": [
+      0.05,
+      0.55
+    ],
+    "crease": 0.15
+  }
+}

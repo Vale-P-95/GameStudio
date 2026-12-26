@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Superfici con volume (26/12):** intonaco avorio e pietra di campo; pareti di ardesia, muretti e sassi con strati veri, fango delle risaie. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** gru e rondoni sopra le terrazze, nibbi, carpe e rane dove c'è acqua, polline dei pini, api al glicine, lanterne, parasoli e nastri mossi dal vento. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Secondo passaggio sulla tavola (26/12):** a destra si apre il vuoto (terreno abbassato, abeti tolti), case di tre quarti su bastioni ad angolo, una sola scala larga in diagonale con parapetti di pietra, casa da tè a scala 1,42 con ponte coperto e padiglione più grande, più lastricato e meno verde. Restano lontani dalla tavola: montagne alte e innevate dietro, luce meno dorata, verde acceso sotto il mulino.
 - **Ricomposta sulla tavola (26/12):** borgo inquadrato come la tavola 06 (`gen_village.py`, `extra_borgo.py`): terrazze strette, scala in diagonale, forno accanto al ruscello, mulino a sinistra, casa da tè al centro. `place_props.py` non va rilanciato: `props_placed.json` è corretto a mano. Prima e dopo: `production/qa/evidence/environments/eight-vales-tavola-2026-12-26.jpg`.

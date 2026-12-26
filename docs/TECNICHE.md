@@ -17,11 +17,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
 | Suoli cuciti dalle tavole | adattata | in uso | terreni vicini alle tavole e più leggeri | [scheda](#suoli-cuciti-dalle-tavole-approvate) |
-| Libreria di 89 materiali 3D | adattata | in uso in parte | fa da suolo in alcune terre; rilievo e pezzi non ancora montati | [scheda](#libreria-di-materiali-3d) |
+| Libreria di 99 materiali 3D | adattata | in uso in parte | suolo di molte terre, rupi e massi; i pezzi modulari non sono ancora montati | [scheda](#libreria-di-materiali-3d) |
 | Un solo lettore audio per tutte le tende (e uno per le api) | inventata | in uso | il suono va al pezzo mosso più vicino e sfuma prima di spostarsi: una terra intera costa tre lettori | `src/levels/audio/air_sounds.gd` |
 | Suono di una linea (crepaccio) che scorre sotto chi ascolta | inventata | in uso | un solo lettore sta nel punto della linea più vicino e lo segue: niente catena di lettori lungo 200 m | `src/levels/audio/air_sounds.gd` (`add_crack`) |
 | Fasi dei colpi di un gesto prese dallo script che lo anima | inventata | in uso | la mano più veloce dà un solo momento per giro; i gesti hanno da 2 a 7 colpi e le loro fasi sono già scritte nello script Blender | `src/gameplay/villagers/work_sounds.gd` (`STROKES`) |
 | Varianti di un suono che piace, ricavate dal suono stesso | provata | in uso | rigenerare con un prompt nuovo cambia carattere (due lotti scartati); altezza, durata e sovrapposizione dei file buoni, o lo stesso prompt con lo spettro portato su quello di partenza, restano vicini | `assets/ai-generated/prompts/audio-lotto-2026-12-26-5.md` |
+| Atlante con volume per gli edifici | inventata | in uso | intonaci, pietre, tavole e tetti di tutte le case si scavano e si fanno ombra senza toccare un modello | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
+| Roccia della libreria sotto la tinta di un masso | inventata | in uso | rupi, massi e sassi prendono grana e fratture vere e tengono i colori della terra | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
+| Base del masso che prende la terra | trovata | in uso | bordo irregolare di polvere e ombra di contatto, nessuna memoria | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
 | Rilievo vero: pietre ritagliate | adattata | in uso | muri e fontana delle Pianure senza cuscini gonfi | [scheda](#pietre-ritagliate-una-per-una) |
 | Rilievo vero: suolo | adattata | spenta | cambia a colpo d'occhio; manca la misura sul PC | [scheda](#rilievo-vero-delle-superfici) |
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
@@ -409,6 +412,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** memoria video in più circa 45 MB.
 - **Limiti:** confrontato con un render di Blender, non nel gioco.
 - **Dove sta:** PR 654.
+
+### Atlante con volume e rocce della libreria
+- **Origine:** inventata (parallasse e ombra propria sono note; nuovo è metterle in un atlante condiviso senza tangenti né modelli rifatti).
+- **Stato:** in uso nelle sette terre.
+- **Problema:** quasi tutti gli edifici e gli oggetti di una terra vestono un solo atlante 4K, ma le sue normali erano a 2048 e l'intonaco (ovunque) e la pietra (Narrows, Scrivenhold) non avevano rilievo. Rupi e massi di quattro terre usavano una sola roccia da 1024; i sassi sparsi non avevano nessuna texture.
+- **Come funziona:** `atlas_volume.py` tiene la disposizione dell'atlante e il tono medio di ogni zona, ci stende facciate nuove fatte con Material Maker e scrive in una texture 4096 pendenza, altezza e quanto cielo vede ogni incavo (`<terra>_kit_volume.webp`). `kit_relief.gdshaderinc` ricava gli assi del disegno dalle derivate (i modelli non hanno tangenti), segue lo sguardo dentro il rilievo entro 12-20 m e rifà la strada verso il sole per l'ombra. La profondità è in pixel di atlante, quindi segue la misura del disegno sul pezzo. Per le rocce `library_rock.gdshaderinc` divide la texture per la sua media: la tinta scelta per la terra resta, entrano grana, fratture e ombre.
+- **Come si usa:** `python3 tools/art/material_maker/atlas_volume.py <terra> <cartella basi>`, con il piano in `tools/art/material_maker/atlas_volume/<terra>.json`. Per una roccia: `"library": "vales_cliff", "library_metres": 1.6, "library_depth": 0.05` nel blocco `stone` di una regola o in `cliffs`; per le pareti `"rock"` in `ROCK_LOOK`. Sotto i 45 cm la profondità va a 0.
+- **Misurato:** @@MISURE@@
+- **Limiti:** il contorno di un pezzo resta quello del modello. Dove l'UV è stirata più di 3-7 volte (alcune travi e bugne) o il pezzo è dipinto con pochi pixel (foglie, stoffe) la profondità si spegne, altrimenti compaiono puntini. Le parti prese da un tratto stirato dell'atlante restano striate: va rifatta l'UV del modello.
+- **Dove sta:** `assets/art/shaders/kit_relief.gdshaderinc`, `library_rock.gdshaderinc`, `gorge_rock.gdshader`, `src/levels/dressing/library_rock.gd`, foto con `tools/godot/surface_closeups.tscn`.
 
 ### Cortecce con rilievo inciso nel tronco
 - **Origine:** adattata

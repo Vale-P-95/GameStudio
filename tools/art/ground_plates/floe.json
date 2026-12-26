@@ -1,7 +1,7 @@
 {
   "snow": {"box": [104, 1240, 664, 1470], "patch": 170, "relief": 1.5, "rough": 0.92, "seed": 4, "tile_m": 9.0},
   "frostcliff": {"from": "frostcliff", "tile_m": 45.45},
-  "trodsnow": {"from": "trodsnow", "tile_m": 9.09},
+  "trodsnow": {"from": "trod_snow", "tile_m": 6.0},
   "seaice": {"box": [1424, 1238, 1986, 1476], "patch": 232, "relief": 1.6, "rough": 0.7, "seed": 3, "tile_m": 14.0},
   "blackice": {"from": "floe_black_ice", "tile_m": 4.0},
   "shingle": {"box": [2084, 1306, 2512, 1476], "patch": 112, "relief": 1.5, "rough": 0.9, "tint": [0.84, 0.87, 0.94], "seed": 2, "tile_m": 3.6}

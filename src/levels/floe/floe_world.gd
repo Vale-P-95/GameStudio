@@ -64,8 +64,10 @@ const RIMS: Dictionary[String, Array] = {
 const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
 const SNOW_ALBEDO := "res://assets/art/environments/terrain/terrain_snow_albedo.png"
 const ROCK_LOOK := {
-	"rock_tint": Vector3(0.56, 0.64, 0.86),
-	"rock_metres": 6.0,
+	"rock": "floe_lichen_rock",
+	"rock_tint": Vector3(0.62, 0.68, 0.82),
+	"rock_metres": 4.0,
+	"rock_depth": 0.28,
 	"shadow_tint": Color(0.46, 0.52, 0.72),
 	"mid_tint": Color(0.94, 0.93, 0.92),
 	"light_tint": Vector3(1.24, 1.18, 1.08),
@@ -259,8 +261,6 @@ func _build_level_content() -> void:
 	add_child(walls)
 	var look := ROCK_LOOK.duplicate()
 	look["moss_albedo"] = load(SNOW_ALBEDO)
-	look["rock_albedo"] = load(KitLibrary.FLOE_ROCK % "albedo")
-	look["rock_normal"] = load(KitLibrary.FLOE_ROCK % "normal")
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), look)
 	_build_decks()
 	var tracks := SnowTracks.new()

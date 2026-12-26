@@ -128,6 +128,16 @@ anche gli abbinamenti consigliati fra pezzi e materiali.
 | `narrows_salt_crust` | 3.6 m | 9 cm | 2048 | Crosta di sale a placche color crema che affonda nella salamoia verde acqua |
 | `narrows_slipway_slabs` | 3 m | 9 cm | 2048 | Lastre d'ardesia dello scalo, con sabbia ocra ed erba nelle fughe |
 | `narrows_tide_pebbles` | 2.4 m | 13 cm | 2048 | Battigia: sabbia ocra con ciottoli blu e verde mare, conchiglie e stelle marine |
+| `shore_silt` | 5 m | 6 cm | 2048 | Sabbia umida di marea: increspature, cumuletti di arenicola, conchiglie rotte, solchi e veli d'acqua |
+| `shore_cliff` | 9 m | 60 cm | 2048 | Falesia ocra bruna a blocchi alti spezzati e cenge, viola nelle fenditure, muschio su poche cenge |
+| `trod_snow` | 6 m | 13 cm | 2048 | Neve battuta: impronte sovrapposte, solchi di slitta, grumi e conche azzurre |
+| `earth_mud` | 5 m | 15 cm | 2048 | Fango scuro battuto dai carri: solchi, orme di zoccoli e stivali, fondi umidi, ciottoli e aghi |
+| `earth_red` | 4.5 m | 13 cm | 2048 | Terra rossa di bosco: zolle, radichette mezze fuori, sassi, squame di pigna |
+| `peat_mud` | 5 m | 12 cm | 2048 | Fango bruno di palude: gobbe morbide di torba, canne spezzate, conche bagnate, piccole orme |
+| `vale_mud` | 6 m | 14 cm | 2048 | Fango di risaia: ceppi di riso, tracce di solchi, acqua ferma nelle righe |
+| `city_setts` | 4 m | 6 cm | 2048 | Selciato del viale: cubetti d'ardesia posati a mano in corsi ondulati, fughe profonde con ghiaino |
+| `city_flags` | 5 m | 5.5 cm | 2048 | Mosaico a losanghe blu, ardesia e rosso spento: lastre smussate, crepate e assestate |
+| `city_turf` | 5 m | 7 cm | 2048 | Prato basso delle terrazze: ciuffi, trifoglio, tratti calpestati e qualche foglia caduta |
 
 ### Floe (6 materiali, 68 MB se caricati tutti)
 

@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 6.0,
+ "depth_m": 0.14,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Fango di risaia: ceppi di riso, tracce di solchi, acqua ferma nelle righe",
+ "px": 2048,
+ "normal_match": 0.89,
+ "normal_steepness": 2.19
+}

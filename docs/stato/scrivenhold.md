@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Superfici con volume (26/12):** calcare e ardesia scalpellati sui palazzi, cubetti del viale posati a mano, mosaico delle piazze e prato nuovi. Alcune bugne restano striate: la loro UV nel modello è stirata. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** piccioni sulla torre dell'orologio e in piazza, corvi della Cancelleria, stendardi del castello e tende del mercato con stoffa simulata. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Ricomposta sulla tavola (26/12):** viale (tavola 07) e mercato (tavola 08). L'acquedotto non copre più la Cancelleria, che ha l'orologio ed è più grande; due gallerie coperte lunghe; palazzi con un piano in più; fontana fra i banchi con due scale. Restano diversi il palazzo di fondo, che nella tavola è lungo e a mansarda, e la torre del mercato, più tozza. Prima e dopo: `production/qa/evidence/environments/scrivenhold-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): masse di nubi cariche, colline boscose e catena viola strappata. Si regola in `tools/art/sky/ranges/scrivenhold.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).

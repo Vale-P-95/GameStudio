@@ -3,6 +3,6 @@
   "needles": {"box": [352, 1258, 618, 1480], "patch": 120, "even": 70, "relief": 1.2, "rough": 0.95, "seed": 5, "tile_m": 4.4},
   "cedar": {"box": [1432, 1262, 1940, 1498], "patch": 170, "even": 55, "relief": 1.0, "rough": 0.95, "seed": 7, "tile_m": 4.6},
   "straw": {"box": [352, 1392, 532, 1500], "patch": 88, "even": 25, "relief": 0.7, "rough": 0.95, "tint": [1.25, 1.65, 1.9], "seed": 9, "tile_m": 2.8},
-  "mud": {"box": [1470, 1258, 1900, 1500], "patch": 170, "even": 30, "relief": 1.0, "rough": 0.55, "tint": [0.6, 0.58, 0.62], "seed": 11, "tile_m": 5.0},
-  "red_earth": {"box": [1432, 1262, 1940, 1498], "patch": 170, "even": 45, "relief": 1.5, "rough": 0.95, "tint": [0.80, 0.62, 0.50], "seed": 13, "tile_m": 3.6}
+  "mud": {"from": "earth_mud", "tile_m": 5.0},
+  "red_earth": {"from": "earth_red", "tile_m": 4.5}
 }

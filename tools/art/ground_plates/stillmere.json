@@ -1,7 +1,7 @@
 {
   "marsh": {"box": [134, 1160, 640, 1484], "patch": 200, "relief": 0.9, "rough": 0.95, "tint": [0.74, 0.82, 0.72], "seed": 4, "tile_m": 5.0},
   "bank": {"from": "bank", "like": [180, 330, 330, 400], "contrast": 0.9, "tile_m": 8.33},
-  "wetmud": {"from": "cedar_deep/cedar", "like": [1640, 740, 1800, 830], "contrast": 0.8, "tint": [0.74, 0.73, 0.82], "tile_m": 4.0},
+  "wetmud": {"from": "peat_mud", "tile_m": 5.0},
   "cracked": {"from": "hollow_red_earth", "like": [1090, 1170, 1300, 1290], "contrast": 1.1, "tile_m": 4.5},
   "pebbles": {"from": "stillmere_dark_pebbles", "like": [1450, 1165, 1940, 1480], "contrast": 0.9, "tint": [0.80, 0.84, 1.02], "rough": 0.85, "tile_m": 2.4}
 }

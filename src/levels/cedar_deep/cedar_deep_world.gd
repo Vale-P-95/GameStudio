@@ -72,7 +72,13 @@ const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
 ## The stones of the stream fill half the picture from the bank: no texture read that cannot show.
-const ROCK_LOOK := {"skip_unseen": true}
+const ROCK_LOOK := {
+	"skip_unseen": true,
+	"rock": "cedar_cleft_rock",
+	"rock_metres": 4.0,
+	"rock_depth": 0.28,
+	"rock_tint": Vector3(0.78, 0.76, 1.02),
+}
 ## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
 const FALL_LOOK := {
 	"mid_color": Color("#8FCFC6"),
