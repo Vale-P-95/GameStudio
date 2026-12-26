@@ -1,0 +1,55 @@
+# Identità musicale: un solo gioco, otto brani riconoscibili
+
+26 dicembre 2026. Nasce dalla richiesta di Valerio (26/12): visione d'insieme sui brani, perché non sembrino di giochi diversi, ma ognuno riconoscibile e ben caratterizzato. Metodo approvato da Valerio: prompt ottimizzato più il filmato delle tavole. Le scelte musicali di questa pagina sono di Claude e si correggono dopo l'ascolto.
+
+Completa [direzione-audio.md](direzione-audio.md). Prompt e misure: [`assets/ai-generated/prompts/`](../../assets/ai-generated/prompts/).
+
+## Che cosa resta uguale in tutti i brani
+
+Parte dai due brani scelti da Valerio: Stillmere (nel gioco) e Cedar Deep.
+
+| Costante | Regola | Perché |
+| --- | --- | --- |
+| **Firma melodica** | Cinque note che salgono di due gradi e tornano al punto di partenza | A Cedar Deep si misura così (La, Si, Do, Si, La); il tema di Stillmere è stato chiesto con cinque note che salgono e ricadono. Negli altri è scritta nel prompt; se si riconosce lo dice l'ascolto |
+| **Gruppo** | Pochi strumenti acustici, sempre con violoncello e contrabbasso | È la voce comune: cambia il solista, non il gruppo |
+| **Sala** | La stessa sala di legno, calda e vicina | Unisce timbri lontani tra loro |
+| **Tonalità** | Minori vicine: Re, La, Mi, Si | Si passa da una terra all'altra senza urti |
+| **Misura** | Musica rada, dinamica morbida, spazio per passi e voci | I-40 |
+| **Fuori** | Sintetizzatori, batteria moderna, orchestra epica, voci e cori | Il coro resta a Tarantasio |
+
+## Che cosa distingue ogni brano
+
+Ogni terra ha un solista, un passo e un gesto che nessun'altra usa come protagonista.
+
+| Brano | Solista | Passo | Gesto riconoscibile | Che cosa racconta |
+| --- | --- | --- | --- | --- |
+| **Stillmere** (nel gioco) | Arpa, risposta del flauto di canna | 3/4, 66 | Note che cadono come acqua | Nebbia e una lanterna |
+| **Cedar Deep** (scelto) | Violoncello grave | 4/4, 60 | Colpi di legno lontani | Un guardiano temuto che fa il suo dovere |
+| **Hollow Plains** | Violino popolare | 6/8 lento, 72 | Una melodia che ondeggia larga | La gentilezza di chi non c'è più |
+| **Eight Vales** | Salterio pizzicato, flauto di legno | 4/4, 88 | Giri di otto note | Bellezza che nasconde un patto crudele |
+| **The Narrows** | Organetto e ghironda che si rispondono | 6/8, 92 | Due voci ai due lati, poi insieme | Due rive che si ritrovano |
+| **The Floe** | Viola e archetto su metallo | Quasi fermo, 50 | Una voce altissima e una bassissima | Un essere che è due cose |
+| **Scrivenhold** | Clavicembalo e archi pizzicati | 4/4 esatto, 76 | Orologio e penne, senza respiro | L'ordine che ammala |
+| **Combattimento** | Violoncelli ostinati e ghironda | 4/4, 120 | Tamburi di legno e di pelle | Il doppio esatto di Cedar Deep: pericolo, mai trionfo |
+
+Il combattimento vale per tutte le terre, quindi usa solo gli strumenti del gruppo comune.
+
+## Stato al 26/12/2026
+
+| Brano | Tonalità | Stato |
+| --- | --- | --- |
+| Stillmere | Re minore | nel gioco |
+| Cedar Deep | La minore | scelto, nel gioco |
+| Hollow Plains | Mi minore | da ascoltare |
+| Eight Vales | Si minore | da ascoltare, due versioni |
+| Narrows | Re minore | da ascoltare |
+| Floe | Mi minore | da ascoltare; mancano i bassi profondi chiesti |
+| Scrivenhold | Si minore | da ascoltare; mancano i bassi profondi chiesti |
+| Combattimento | La minore | da ascoltare; serve anche un sistema che lo faccia partire |
+
+## Metodo
+
+1. Sei tavole approvate della terra diventano un filmato di **60 secondi**: `tools/audio/music_film.py`. Con filmati più lunghi il modello ha lasciato buchi muti.
+2. Prompt compatto: tonalità, passo, strumenti, firma melodica con le note, gesto riconoscibile, sviluppo, umore, sala. Il gruppo suona dal primo all'ultimo secondo.
+3. Una sola generazione (`generations_count: 1`), poi misure con `tools/audio/music_measure.py`. Le misure non sostituiscono l'ascolto di Valerio.
+4. Per il gioco: coda muta tagliata, volume a -20 LUFS come il tema di Stillmere, Ogg Vorbis.
