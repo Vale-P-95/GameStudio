@@ -44,8 +44,8 @@ def falls(mb, R, x, z, w, L, k=6, y=-.17, s=.15, seed=1, dens=1., cols=('#86AC50
         if C.lod == 0: [twig(mb, a, b, .010*kk+.004, .009*kk+.003) for a, b in zip(P_, P_[1:])]
         N = len(P_)-1
         for i, (a, b) in enumerate(zip(P_, P_[1:])):
-            t = i/max(1, N); m = dens*(3.4 if i < 2 else 2.3)*(1-.35*t)*L3(1, .55, .22)
-            for _ in range(int(m)+(R.random() < m-int(m))): c = a.lerp(b, R.random()); ivy_leaf(mb, R, (c.x+R.gauss(0, .055+.03*(i < 2)), c.y-R.uniform(.02, .10), c.z+R.gauss(0, .05)), (R.gauss(0, .35), -1, R.gauss(.25, .22)), s*R.uniform(.62, 1.18)*L3(1, 1.3, 2.1)*(1-.28*t), R.choice(cols))
+            t = i/max(1, N); m = dens*(3.4 if i < 2 else 2.3)*(1-.35*t)*L3(1, .85, .5)
+            for _ in range(int(m)+(R.random() < m-int(m))): c = a.lerp(b, R.random()); ivy_leaf(mb, R, (c.x+R.gauss(0, .055+.03*(i < 2)), c.y-R.uniform(.02, .10), c.z+R.gauss(0, .05)), (R.gauss(0, .35), -1, R.gauss(.25, .22)), s*R.uniform(.62, 1.18)*L3(1, 1.15, 1.45)*(1-.28*t), R.choice(cols))
 def crop_foot(mb, R, x0, x1, y, k=10, stones=True):
     """Piede del muro: sassi caduti, muschio e ciuffi d'erba dorata."""
     for _ in range(L3(k, k//2, k//4)):
