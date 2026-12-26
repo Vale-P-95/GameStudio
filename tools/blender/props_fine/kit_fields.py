@@ -400,8 +400,8 @@ def y_marsh_lamp_post(R):
     x, y, z0 = 0, -.55, H-.14-.44
     top, za = z0+.425, arm(-.55)
     if C.lod == 0:
-        f_tube(mb, [(.050, y, za-.052), (.050, y, za+.052), (-.050, y, za+.052), (-.050, y, za-.052), (.050, y, za-.052)], .0085, col=None, reg=IRON, n=4, k=1, caps=False, flat=1.8)
-        f_tube(mb, [(0, y, za-.050), (0, y, za-.070)], .009, col=None, reg=IRON, n=5, k=1, caps=False)
+        f_tube(mb, [(.041, y, za-.041), (.041, y, za+.041), (-.041, y, za+.041), (-.041, y, za-.041), (.041, y, za-.041)], .0085, col=None, reg=IRON, n=4, k=1, caps=False, flat=1.8)
+        f_tube(mb, [(0, y, za-.040), (0, y, za-.070)], .009, col=None, reg=IRON, n=5, k=1, caps=False)
         n, zt = 3, za-.066
         for i in range(n):
             kf_link(mb, (0, y, lerp(top+.030, zt-.012, i/(n-1))), (zt-top)/(n-1)*1.02+.012, .030, 90*((i+1) % 2))
