@@ -301,11 +301,8 @@ def inn_cellar(R):
             with put(rm.g[g], sx*(X-.10), y, 0, -90*sx), tint(rm.g[g], '#94A2C0'): [stone(rm.g[g], R, -.19, zs*k/5, .38, zs/5, .16) for k in range(5)]
     F = wall_frames(-X, X, -Y, Y); on_wall(rm, F, 'WallLeft', p_great_casks(R, 4, 1.16), 2.72, out=.10); rm.put(p_rug(R, 2.7, 1.0, ('#6E2434', '#C99A50', '#7E2F3E', '#A8763E', '#5E1E2E')), -1.65, -.75, 90, .01, solid=False)
     on_wall(rm, F, 'WallBack', p_bottle_lattice(R, 1.75, 1.95), 1.55, out=.08); on_wall(rm, F, 'WallLeft', p_crate(R, .46, .34), 5.55, out=.55); on_wall(rm, F, 'WallBack', p_walled_arch(R), 3.55, out=.05)
-    zt = .96; xs = 5.05-X; sst = ('#8A92A0', '#949CA8', '#7E8696')                                              # scala di pietra e porta verso la sala
-    for i in range(5): x = xs+.32*i; wedge(b, R, rect_poly(x, x+.33, Y-1.12, Y-.02), 0, zt*(i+1)/6, sst, course=.18); rm.box((x, Y-1.12, 0), (x+.33, Y, zt*(i+1)/6))
-    wedge(b, R, rect_poly(xs+1.6, xs+2.75, Y-1.12, Y-.02), 0, zt, sst, course=.18); rm.box((xs+1.6, Y-1.12, 0), (xs+2.75, Y, zt)); dx = xs+2.12
+    zt = .96; xs = 5.05-X; dx = xs+2.12; o85_cellar_stair(rm, X, Y, xs, zt)                                # scala di pietra e porta verso la sala
     with put(rm.g['WallBack'], 0, Y+.0, zt): door_in(rm.g['WallBack'], R, dx, .95, 1.80, '#7A5236', False, wood)
-    pr = [(xs+.05, 0.)]+[(xs+.32*i+.16, zt*(i+1)/6) for i in range(5)]+[(xs+1.7, zt), (xs+2.7, zt)]; [rod(b, (x, Y-1.06, z), (x, Y-1.06, z+.92), .016) for x, z in pr]; tube(b, [(pr[0][0]-.10, Y-1.06, .72), (pr[0][0], Y-1.06, .92)]+[(x, Y-1.06, z+.92) for x, z in pr[1:]], .026, col=IRONC, reg=PLASTER)
     on_wall(rm, F, 'WallRight', p_meat_rail(R), 3.35, 1.58, out=.06, solid=False); rm.put(p_butcher_table(R), 2.35, .35, 90); [on_wall(rm, F, 'WallRight', p_crate(R, .50, .32, c), 2.75+.75*i, out=.42) for i, c in enumerate(('#A8432F', '#D9CFC0'))]
     on_wall(rm, F, 'WallRight', p_basket(R, .24, .24, '#7E9A5A'), 4.55, out=.42); on_wall(rm, F, 'WallRight', p_barrel(R, .24, .58), 5.15, out=.40); m = MB(); sack(m, R, 0, 0, 1.0); rm.put(m, 1.55, .15)
     rm.put(p_ramp(R), 2.35, -1.75, 0)
@@ -314,7 +311,7 @@ def inn_cellar(R):
     L = math.dist(c0, c1); rt = Matrix.Rotation(-an, 4, 'Y')
     for y in (.70, 1.80): box(g, R, ((c0[0]+c1[0])/2-.03, y, (c0[1]+c1[1])/2-.03), (L+.25, .14, .16), wood, 0, rt, .025)
     for c in (c0, c1): box(g, R, (c[0]-.03, 1.25, c[1]-.03), (.15, 1.2, .16), wood, 1, bev=.025)
-    tube(g, [(c1[0]-.1, 1.8, c1[1]-.1), (c1[0]-.16, 1.86, 1.9), (c1[0]-.12, 1.86, 1.35)], .012, col='#C9A46A', reg=PLASTER, n=6)
+    tube(g, [(c1[0]-.1, 1.60, c1[1]-.1), (c1[0]-.16, 1.58, 1.9), (c1[0]-.12, 1.58, 1.35)], .012, col='#C9A46A', reg=PLASTER, n=6)
     on_wall(rm, F, 'WallLeft', p_wall_lantern(R), 5.25, 1.75, out=.04, solid=False); on_wall(rm, F, 'WallRight', p_wall_lantern(R), 2.05, 1.72, out=.04, solid=False); on_wall(rm, F, 'WallBack', p_wall_lantern(R), 4.55, 1.95, out=.04, solid=False); on_wall(rm, F, 'WallLeft', p_wall_lantern(R), .35, 1.75, out=.04, solid=False); on_wall(rm, F, 'WallBack', p_straw(R, 'ring'), 5.0, 2.55, out=.03, solid=False)
     rm.light('omni', (-3.7, 2.2, 1.65), '#FFB45E', 3.0, 4.6); rm.light('omni', (3.65, .95, 1.7), '#FFB45E', 2.6, 4.2); rm.light('omni', (-.7, 2.45, .65), '#7FC4E6', 1.8, 2.2); rm.light('omni', (3.0, 1.2, 2.5), '#D6E8F4', 3.0, 5.0); rm.light('omni', (.45, 2.6, 1.9), '#FFB45E', 2.0, 3.8); rm.light('omni', (-3.7, -2.5, 1.65), '#FFB45E', 2.2, 4.); rm.light('omni', (0, -1.2, 2.8), '#C2CDE6', 2.4, 7.)
     on_wall(rm, F, 'WallRight', p_ladder(R, 1.75, .50, .55), 1.75, out=.55)                                 # sotto la botola inclinata che si vede da fuori

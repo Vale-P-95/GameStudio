@@ -217,7 +217,9 @@ def port_room(rm, R, X, Y, h, doors, wins=(), walls=None, sea=None, wood=POSTG, 
     finally: G['vale_plaster'], G['view'], G['gable_x'] = old
 def port_stairs(rm, R, F, X, Y, h, t, to, col=POSTG, w=.92):
     on_wall(rm, F, 'WallBack', p_stairs(R, 2.6, h, w, col), t, out=.06); rm.col.pop(); rm.info['stair'] = [[-X+t+1.32, Y-.54, 0], [-X+t-1.28, Y-.54, h], .88]; rm.exits += [dict(to=to, at=[-X+t-1.28, h, -(Y-.54)])]
-def port_stair_head(rm, R, H, to, wood=POSTG): cx, cy = (H[0]+H[1])/2, (H[2]+H[3])/2; rm.put(p_stair_head(R, .95, 1.55, wood=wood), cx, cy, 0); rm.exits += [dict(to=to, at=[H[1]+.50, 0, -cy])]
+def port_stair_head(rm, R, H, to, wood=POSTG, rz=0):
+    """Sbocco della scala sul foro H: si scende dal lato +X, dal lato -X con rz = 180."""
+    cx, cy = (H[0]+H[1])/2, (H[2]+H[3])/2; rm.put(p_stair_head(R, .95, 1.55, wood=wood), cx, cy, rz); rm.exits += [dict(to=to, at=[H[0]-.50 if rz else H[1]+.50, 0, -cy])]
 # ---------- stanze
 def nr_loft_room(R):
     """Casa di pescatori sopra il loft (riquadro sinistro del concept): finestra sul mare, stufa rosa, amaca, tamburo con l'onda."""
@@ -351,9 +353,9 @@ def scallop_flat(mb, R, x, y, z, a, s=.11):
     with put(mb, x, y, z+.012, a, -76): scallop(mb, R, s, R.choice(('#E3B0A2', '#F0DCC8', '#D9968A')))
 def nr_shell_up(R):
     """Piano a sbalzo della casa delle conchiglie: camera di madreperla sotto il tetto ripido."""
-    rm = Room('nr_shell_up'); X, Y, h, zr = 3.3, 2.9, 2.20, 4.45; H = (-1.35, .20, 1.87, 2.82)
+    rm = Room('nr_shell_up'); X, Y, h, zr = 3.3, 2.9, 2.20, 4.45; H = (-.10, 1.45, 1.87, 2.82)
     F = port_room(rm, R, X, Y, h, [], [('WallFront', 1.65, .95, .80, .95, SEAG), ('WallFront', 4.95, .95, .80, .95, SEAG), ('WallLeft', 1.45, .95, .80, .95, SEAG), ('WallRight', 4.35, .95, .80, .95, SEAG)], {'*': ('intonaco', '#E9D3CC'), 'WallBack': ('intonaco', '#D9BCC0')}, wood='#86705A', n=4, dado=0, floor='y', fcol=('#BCA284', '#AA9072', '#C8AE90', '#9E8468'), top='y', zr=zr, planks=('#DDB4A8', '#CFA296', '#E6C2B2', '#C8968C'), hole=H, ext='#B8ACA2')
-    port_stair_head(rm, R, H, 'nr_shell_shop', '#86705A'); rm.info['spawn'] = [H[1]+.8, .05, -.9]
+    port_stair_head(rm, R, H, 'nr_shell_shop', '#86705A', 180); rm.info['spawn'] = [H[0]-.75, .05, -1.9]
     for g, gaps in (('WallBack', ()), ('WallRight', ()), ('WallLeft', ())):
         x, y, rz, W = F[g]
         with put(rm.g[g], x, y, 0, rz): shell_wall(rm.g[g], R, W, 1.92, ((.9, 2.0),) if g == 'WallLeft' else ((3.8, 4.9),) if g == 'WallRight' else gaps)
