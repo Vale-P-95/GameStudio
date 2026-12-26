@@ -4,6 +4,11 @@
 class_name TreeLibrary
 extends RefCounted
 
+## What a mesh is for: many plants in a MultiMesh; a node with one plant (LodMesh.join, `alone`);
+## the shadow of that one, whose levels swap at once, far from the eye: a shadow with two levels
+## in it would cost more than the change is worth.
+enum Use { CELL, ALONE, SHADOW }
+
 const DIR := "res://assets/art/3d/environments/trees/"
 const LEAVES_SHADER := preload("res://assets/art/shaders/storybook_leaves.gdshader")
 const BARK_SHADER := preload("res://assets/art/shaders/storybook_bark.gdshader")
@@ -178,10 +183,14 @@ static func level_count() -> int:
 ## `finest` skips the levels before it: the mesh that casts the shadow starts from the second.
 ## "cedar@narrows" is the atlas "cedar" with the bark that land gives to its trees.
 ## One more distance in `ends` than the models need adds a last level, made by ThinMesh.
-static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0) -> Mesh:
+## `use`: what the mesh is for (Use).
+static func mesh(
+	model: String, atlas: String, ends: Array = LOD_ENDS, finest: int = 0, use := Use.CELL
+) -> Mesh:
 	var lit := LightInMatter.is_on()
 	var land := atlas.get_slice("@", 1) if atlas.contains("@") else ""
 	var key := "%s|%s|%s|%d%s" % [model, atlas, ends, finest, "|lit" if lit else ""]
+	key += "|%d" % use
 	if _meshes.has(key):
 		return _meshes[key]
 	atlas = atlas.get_slice("@", 0)
@@ -195,7 +204,7 @@ static func mesh(model: String, atlas: String, ends: Array = LOD_ENDS, finest: i
 		levels.append(ThinMesh.of(levels[-1]))
 	var joined := ArrayMesh.new()
 	for part: String in ["bark", "leaves", "cut"]:
-		LodMesh.join(joined, levels, ends, part, true)
+		LodMesh.join(joined, levels, ends, part, use != Use.SHADOW, use == Use.ALONE)
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
 			if joined.surface_get_material(last) == null:
@@ -326,13 +335,13 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
 	var model := String(models[variant % models.size()])
 	var ends: Array = spec.get("lod_ends", LOD_ENDS)
-	tree.mesh = mesh(model, String(spec["atlas"]), ends)
+	tree.mesh = mesh(model, String(spec["atlas"]), ends, 0, Use.ALONE)
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
 	tree.set_instance_shader_parameter("plant_size", tree.scale.y)
-	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1))
+	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1, Use.SHADOW))
 	return tree
 
 

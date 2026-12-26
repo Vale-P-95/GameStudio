@@ -68,6 +68,23 @@ func test_nothing_moves_when_the_engine_swaps_the_levels_of_any_bush_or_tree() -
 	assert_int(seen.size()).is_greater(40)
 
 
+func test_a_lone_tree_carries_two_levels_only_while_it_changes() -> void:
+	var ends := [60.0, 140.0]
+	var cell := TreeLibrary.mesh("tree_alder_a", "alder", ends)
+	var tree := TreeLibrary.mesh("tree_alder_a", "alder", ends, 0, TreeLibrary.Use.ALONE)
+	assert_int(tree.get_surface_count()).is_equal(cell.get_surface_count())
+	for i in tree.get_surface_count():
+		var data := RenderingServer.mesh_get_surface(tree.get_rid(), i)
+		var sizes := []
+		for level: Dictionary in data["lods"]:
+			sizes.append(LevelMeshes.read_index(data, level["index_data"]).size())
+		# Level 0, 0 and 1, 1, 1 and 2, 2.
+		assert_int(sizes.size()).is_equal(5)
+		assert_int(sizes[1]).is_equal(sizes[0] + sizes[2])
+		assert_int(sizes[3]).is_equal(sizes[2] + sizes[4])
+		assert_float(data["lods"][0]["edge_length"]).is_less(0.001)
+
+
 func test_the_far_levels_of_a_plant_cover_what_the_first_one_does() -> void:
 	assert_float(GradualLevels.cover(10.0, 8.0)).is_equal_approx(1.25, 0.001)
 	assert_float(GradualLevels.cover(10.0, 1.0)).is_equal(GradualLevels.MOST_COVER)
@@ -137,14 +154,54 @@ func test_two_levels_of_a_kit_plant_stay_on_together_while_any_plant_changes() -
 	)
 	var placer: ObjectPlacer = auto_free(ObjectPlacer.new())
 	var items := []
-	for x: float in [1.0, 6.0, 14.0]:
+	for x: float in [0.5, 3.0, 7.5]:
 		items.append({"k": "feather_grass_a", "x": x, "z": 2.0, "yaw": 0.0})
 	placer.build(items, kinds, func(_x: float, _z: float) -> float: return 0.0)
 	var steps: Array = kinds["feather_grass_a"]["steps"]
 	var near := placer.get_node("feather_grass_a_0_0") as MultiMeshInstance3D
 	var middle := placer.get_node("feather_grass_a_0_0_LOD1") as MultiMeshInstance3D
-	assert_float(near.visibility_range_end).is_greater(steps[0] * GradualLevels.LATER + 6.0)
-	assert_float(middle.visibility_range_begin).is_less(steps[0] * GradualLevels.FROM - 6.0)
+	assert_float(near.visibility_range_end).is_greater(steps[0] * GradualLevels.LATER + 3.0)
+	assert_float(middle.visibility_range_begin).is_less(steps[0] * GradualLevels.FROM - 3.0)
+
+
+func test_the_fruits_have_four_faces_in_the_last_level_and_look_outwards() -> void:
+	var steps := [16.0, 45.0]
+	var far := GradualLevels.kit_mesh("orchard_fruit", 2, steps, Color.WHITE, [1, 2])
+	var fruits := 0
+	for i in far.get_surface_count():
+		var arrays := far.surface_get_arrays(i)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for part in ThinMesh.blades(arrays):
+			var middle := Vector3.ZERO
+			var corners := {}
+			for v in part:
+				corners[v] = true
+				middle += points[v] / part.size()
+			if corners.size() != 4 or part.size() != 12:
+				continue
+			fruits += 1
+			for t in range(0, part.size(), 3):
+				var a := points[part[t]] - middle
+				var b := points[part[t + 1]] - middle
+				var c := points[part[t + 2]] - middle
+				assert_float((b - a).cross(c - a).dot(a + b + c)).is_less(0.0)
+	assert_int(fruits).is_greater(20)
+
+
+func test_the_wide_cell_hides_the_small_ones_it_takes_over_from() -> void:
+	var kinds := ObjectPlacer.load_kinds(
+		"res://src/levels/hollow_plains/data/hollow_plains_objects.json"
+	)
+	var placer: ObjectPlacer = auto_free(ObjectPlacer.new())
+	var items := []
+	for x: float in [1.0, 12.0]:
+		items.append({"k": "feather_grass_a", "x": x, "z": 2.0, "yaw": 0.0})
+	placer.build(items, kinds, func(_x: float, _z: float) -> float: return 0.0)
+	var wide := placer.get_node("feather_grass_a_far_0_0") as MultiMeshInstance3D
+	assert_int(wide.multimesh.instance_count).is_equal(2)
+	for small: String in ["feather_grass_a_0_0_LOD2", "feather_grass_a_1_0_LOD2"]:
+		var node := placer.get_node(small) as MultiMeshInstance3D
+		assert_object(node.get_node(node.visibility_parent)).is_same(wide)
 
 
 func test_the_reach_follows_the_size_of_a_pixel() -> void:

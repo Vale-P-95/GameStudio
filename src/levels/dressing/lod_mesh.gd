@@ -5,6 +5,9 @@ extends RefCounted
 
 ## World size of a pixel one metre away, for a 65 degree camera on a 1080 line screen.
 const PIXEL_AT_ONE_METRE := 0.00118
+## Distance (m) from which a plant that stands alone uses a list of its own (_one_by_one).
+const FIRST := 0.01
+const SPARE := 1.2
 
 
 ## Adds to `joined` the surfaces of `levels` (finest first): the vertices of every level in one
@@ -13,8 +16,15 @@ const PIXEL_AT_ONE_METRE := 0.00118
 ## `gradual`: the levels change over stem by stem (GradualLevels). Each list then holds the
 ## farther levels too, because the far plants of a cell are already past the distance of the near
 ## ones; the material must read gradual.gdshaderinc.
+## `alone`: the mesh is for nodes with one plant each. The farther level then joins the list only
+## shortly before the plant starts to change, and until there costs nothing.
 static func join(
-	joined: ArrayMesh, levels: Array[Mesh], ends: Array, part: String = "", gradual := false
+	joined: ArrayMesh,
+	levels: Array[Mesh],
+	ends: Array,
+	part: String = "",
+	gradual := false,
+	alone := false
 ) -> void:
 	if gradual:
 		levels = levels.slice(0, ends.size() + 1)
@@ -72,10 +82,20 @@ static func join(
 	if gradual:
 		arrays[Mesh.ARRAY_CUSTOM2] = ways
 		arrays[Mesh.ARRAY_CUSTOM3] = spans
+	var singles := lists.duplicate()
+	if gradual:
 		for i in range(lists.size() - 2, -1, -1):
-			lists[i].append_array(lists[i + 1])
+			lists[i] = singles[i] + lists[i + 1]
 	arrays[Mesh.ARRAY_INDEX] = lists[0]
 	var lods := {}
+	if gradual and alone:
+		# The engine refuses a list that is not shorter than the first.
+		arrays[Mesh.ARRAY_INDEX] = lists[0] + PackedInt32Array([0, 0, 0])
+		lods = _one_by_one(singles, ends, _reach_of(verts))
+		joined.add_surface_from_arrays(
+			Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, GradualLevels.FORMAT
+		)
+		return
 	for i in ends.size():
 		# The engine refuses a level that is not lighter than the finest one.
 		if lists[i + 1].size() < lists[0].size():
@@ -83,6 +103,32 @@ static func join(
 			lods[end * PIXEL_AT_ONE_METRE] = lists[i + 1]
 	var format := GradualLevels.FORMAT if gradual else 0
 	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, format)
+
+
+## The lists of a plant that stands alone: a level, then that level and the next while the one
+## turns into the other, then the next. The engine measures from the box of the plant and the
+## shader from its foot, up to `reach` farther away.
+static func _one_by_one(singles: Array[PackedInt32Array], ends: Array, reach: float) -> Dictionary:
+	var lods := {}
+	var from := FIRST
+	for i in singles.size():
+		lods[from * PIXEL_AT_ONE_METRE] = singles[i]
+		if i < ends.size() and i + 1 < singles.size():
+			var end := float(ends[i])
+			lods[maxf(end * GradualLevels.FROM - reach, from) * PIXEL_AT_ONE_METRE] = (
+				singles[i] + singles[i + 1]
+			)
+			from = end * GradualLevels.LATER
+	return lods
+
+
+## How much farther from the eye the foot of a plant is than its box: half of its width, and a
+## little more for an eye on a hill.
+static func _reach_of(points: PackedVector3Array) -> float:
+	var widest := 0.0
+	for at in points:
+		widest = maxf(widest, Vector2(at.x, at.z).length_squared())
+	return SPARE * sqrt(widest) + SPARE
 
 
 static func _is_part(paint: Material, part: String) -> bool:
