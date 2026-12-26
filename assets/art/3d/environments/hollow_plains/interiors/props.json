@@ -1223,6 +1223,23 @@
   "solid": false,
   "triangles": 176
  },
+ "book_o83_registro": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.058,
+   0.019
+  ],
+  "kind": "book",
+  "shape": "box",
+  "size": [
+   0.387,
+   0.122,
+   0.312
+  ],
+  "solid": false,
+  "triangles": 1752
+ },
  "boots_0": {
   "action": "move",
   "center": [
@@ -1699,6 +1716,23 @@
   "solid": false,
   "triangles": 688
  },
+ "boots_o83_guardiano": {
+  "action": "move",
+  "center": [
+   -0.001,
+   0.149,
+   0.045
+  ],
+  "kind": "boots",
+  "shape": "box",
+  "size": [
+   0.305,
+   0.302,
+   0.304
+  ],
+  "solid": false,
+  "triangles": 688
+ },
  "bottle_0": {
   "action": "move",
   "center": [
@@ -1987,6 +2021,40 @@
   ],
   "solid": false,
   "triangles": 1408
+ },
+ "bowl_o84_blu": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.015,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.092,
+   0.03,
+   0.092
+  ],
+  "solid": false,
+  "triangles": 148
+ },
+ "bowl_o84_rosso": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.015,
+   -0.0
+  ],
+  "kind": "bowl",
+  "shape": "cylinder",
+  "size": [
+   0.092,
+   0.03,
+   0.092
+  ],
+  "solid": false,
+  "triangles": 148
  },
  "box_c59_forma": {
   "action": "move",
@@ -3292,6 +3360,23 @@
   "solid": false,
   "triangles": 6732
  },
+ "coil_o83_cima": {
+  "action": "move",
+  "center": [
+   -0.02,
+   0.056,
+   0.0
+  ],
+  "kind": "coil",
+  "shape": "cylinder",
+  "size": [
+   0.315,
+   0.114,
+   0.276
+  ],
+  "solid": false,
+  "triangles": 1796
+ },
  "coins_0": {
   "action": "take",
   "amount": 5,
@@ -3830,6 +3915,23 @@
   "solid": false,
   "triangles": 960
  },
+ "folded_o84_coperta": {
+  "action": "move",
+  "center": [
+   0.001,
+   0.058,
+   -0.001
+  ],
+  "kind": "folded",
+  "shape": "box",
+  "size": [
+   0.357,
+   0.117,
+   0.265
+  ],
+  "solid": false,
+  "triangles": 720
+ },
  "grapes_2": {
   "action": "move",
   "center": [
@@ -3948,6 +4050,23 @@
   ],
   "solid": false,
   "triangles": 584
+ },
+ "hat_o83_berretto": {
+  "action": "move",
+  "center": [
+   0.085,
+   0.079,
+   -0.0
+  ],
+  "kind": "hat",
+  "shape": "cylinder",
+  "size": [
+   0.394,
+   0.158,
+   0.222
+  ],
+  "solid": false,
+  "triangles": 836
  },
  "herbs_0": {
   "action": "take",
@@ -4456,6 +4575,40 @@
   "solid": false,
   "triangles": 564
  },
+ "instrument_o83_cannocchiale": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.03,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.3,
+   0.06,
+   0.06
+  ],
+  "solid": false,
+  "triangles": 600
+ },
+ "instrument_o84_flauto": {
+  "action": "examine",
+  "center": [
+   -0.015,
+   0.014,
+   -0.0
+  ],
+  "kind": "instrument",
+  "shape": "box",
+  "size": [
+   0.37,
+   0.03,
+   0.03
+  ],
+  "solid": false,
+  "triangles": 408
+ },
  "jar_0": {
   "action": "move",
   "center": [
@@ -4625,6 +4778,23 @@
   ],
   "solid": false,
   "triangles": 280
+ },
+ "jar_o84_pennelli": {
+  "action": "move",
+  "center": [
+   0.0,
+   0.137,
+   0.0
+  ],
+  "kind": "jar",
+  "shape": "cylinder",
+  "size": [
+   0.118,
+   0.274,
+   0.104
+  ],
+  "solid": false,
+  "triangles": 740
  },
  "jug_194": {
   "action": "move",
@@ -5952,6 +6122,23 @@
   "solid": false,
   "triangles": 1004
  },
+ "keepsake_o83_anatra": {
+  "action": "examine",
+  "center": [
+   0.012,
+   0.075,
+   0.0
+  ],
+  "kind": "keepsake",
+  "shape": "box",
+  "size": [
+   0.294,
+   0.15,
+   0.114
+  ],
+  "solid": false,
+  "triangles": 1448
+ },
  "key_0": {
   "action": "examine",
   "center": [
@@ -5985,6 +6172,23 @@
   ],
   "solid": false,
   "triangles": 1220
+ },
+ "key_o83_chiave_chiusa": {
+  "action": "examine",
+  "center": [
+   0.107,
+   0.013,
+   0.0
+  ],
+  "kind": "key",
+  "shape": "box",
+  "size": [
+   0.24,
+   0.031,
+   0.15
+  ],
+  "solid": false,
+  "triangles": 124
  },
  "knife_c50_pane": {
   "action": "move",
@@ -8543,6 +8747,57 @@
   "solid": true,
   "triangles": 532
  },
+ "stool_440": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_448": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_451": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.266,
+   0.001
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.391,
+   0.54,
+   0.383
+  ],
+  "solid": true,
+  "triangles": 532
+ },
  "stool_469": {
   "action": "move",
   "center": [
@@ -8559,6 +8814,23 @@
   ],
   "solid": true,
   "triangles": 336
+ },
+ "stool_47e": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
  },
  "stool_4f2": {
   "action": "move",
@@ -9206,6 +9478,40 @@
   "solid": true,
   "triangles": 532
  },
+ "stool_d82": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
+ "stool_d8a": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
+ },
  "stool_da2": {
   "action": "move",
   "center": [
@@ -9222,6 +9528,23 @@
   ],
   "solid": true,
   "triangles": 336
+ },
+ "stool_db4": {
+  "action": "move",
+  "center": [
+   -0.002,
+   0.271,
+   0.0
+  ],
+  "kind": "stool",
+  "shape": "cylinder",
+  "size": [
+   0.392,
+   0.55,
+   0.381
+  ],
+  "solid": true,
+  "triangles": 532
  },
  "stool_dc3": {
   "action": "move",
@@ -10404,6 +10727,74 @@
   "solid": false,
   "triangles": 2008
  },
+ "tankard_o83_tazza_blu": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o84_tazza_blu": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o84_tazza_ocra": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
+ "tankard_o84_tazza_rossa": {
+  "action": "move",
+  "center": [
+   0.023,
+   0.059,
+   -0.0
+  ],
+  "kind": "tankard",
+  "shape": "cylinder",
+  "size": [
+   0.15,
+   0.118,
+   0.105
+  ],
+  "solid": false,
+  "triangles": 2008
+ },
  "tankard_pewter": {
   "action": "move",
   "center": [
@@ -10964,6 +11355,23 @@
   ],
   "solid": false,
   "triangles": 56
+ },
+ "tool_o83_oliatore": {
+  "action": "move",
+  "center": [
+   0.012,
+   0.083,
+   -0.0
+  ],
+  "kind": "tool",
+  "shape": "box",
+  "size": [
+   0.21,
+   0.168,
+   0.111
+  ],
+  "solid": false,
+  "triangles": 838
  },
  "toy_a40_carretto": {
   "action": "examine",
@@ -11678,6 +12086,40 @@
   ],
   "solid": false,
   "triangles": 420
+ },
+ "toy_o83_contrassegno": {
+  "action": "examine",
+  "center": [
+   0.003,
+   0.036,
+   0.017
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.177,
+   0.02,
+   0.122
+  ],
+  "solid": false,
+  "triangles": 138
+ },
+ "toy_o84_uccello": {
+  "action": "examine",
+  "center": [
+   0.0,
+   0.05,
+   -0.002
+  ],
+  "kind": "toy",
+  "shape": "box",
+  "size": [
+   0.22,
+   0.087,
+   0.206
+  ],
+  "solid": false,
+  "triangles": 30
  },
  "veg_0": {
   "action": "move",

@@ -114,6 +114,8 @@ fuori sono botteghe aperte: dentro il lato aperto è chiuso da portoni con i vet
 | `cd_hearth_school` | Cedar Deep, seconda casa dei boscaioli, casa dei bambini | 8,2 x 6,2 x 2,77 | 311.753 | 11 | fuori |
 | `granary_room` | Granaio tondo | 7,24 x 7,24 x 4,9 | 103.822 | 11 | fuori |
 | `paper_loft` | Scrivenhold, stenditoio dei cartai | 8,4 x 8,5 x 5,4 | 229.156 | 8 | `paper_shop` |
+| `sh_lock_keeper` | Scrivenhold, casa della chiusa | 8 x 6,4 x 4,9 | 307.485 | 11 | fuori |
+| `sh_wing_study` | Scrivenhold, alloggio dei copisti nelle ali lunghe | 9 x 7 x 3,42 | 253.653 | 16 | fuori |
 | `paper_shop` | Scrivenhold, bottega dei cartai | 8,4 x 11,0 x 4,1 | 343.778 | 12 | fuori, `paper_loft` |
 | `windmill_base` | Mulino di pietra, macine e letto del mugnaio | 7,8 x 7,8 x 4,6 | 203.127 | 17 | fuori, `windmill_top` |
 | `windmill_top` | Mulino di pietra, soffitta degli ingranaggi | 7,8 x 7,8 x 5,0 | 134.803 | 16 | `windmill_base`, fuori |
@@ -135,6 +137,7 @@ Wren è alto 1,70 m e il suo corpo nel gioco è largo 0,70 m. Regola di Valerio 
 - **Narrows, seconda serie** (`_70.py` ... `_77.py`, senza la 75), a misura: osservatorio 32,7 m²; casa del guardiano 24,3; veleria 26,1; torre delle maree 22; casa della banchina 24,6; casa degli aquiloni 19,1; casa rosa 25,6 m² percorribili.
 - **Floe, seconda serie** (`_78.py`, `_79.py`), a misura: casa lunga di ossa 29,2 m²; officina delle slitte 19,5 m² percorribili.
 - **Hollow Plains, case a schiera e mulini di legno** (`_80.py`, `_82.py`), a misura: casa di famiglia 15,2 m²; casa della cappellaia 17; mulino su palo 19,7 m² percorribili.
+- **Scrivenhold, seconda serie** (`_83.py`, `_84.py`), a misura: guardiano della chiusa 24,2 m²; alloggio dei copisti 27,6 m² percorribili.
 - **Cedar Deep** (`_17.py`) nasce già a misura: da 12,6 a 15,9 m² percorribili nelle case, 29,5 nella sala delle ruote. Torretta e padiglione di Eight Vales (`_18.py`): 17,8 e 12,7 m².
 - **Casa alta e case tonde di Cedar Deep** (`_50.py` ... `_57.py`) nascono già a misura: sala 39,8 m²; stanza del registro 29,6 m²; dormitorio 20,4 m²; corderia 22,8 m² percorribili.
 - **Altre case dei boscaioli di Cedar Deep** (`_58.py` ... `_61.py`), a misura: infermeria 20,7 m²; dispensa fredda 14,3 m²; intagliatori 22,9 m²; casa dei bambini 23 m² percorribili.
@@ -206,6 +209,7 @@ Prove: `production/qa/evidence/environments/hollow-plains-interni-*-2026-12-22.j
   Il mulino di pietra ha due ante: quella a terra dà su `windmill_base`, quella sul ballatoio su `windmill_top`. Dei due granai tondi
   (`data/zones/granai.json`) si entra nel primo, `granary_round_a`, salendo la scala a pioli; l'altro ha l'anta chiusa.
 - **Scrivenhold**: `ways` di `hold_paper_bindery` in `scrivenhold_objects.json`, sulla bottega dei cartai (`paper_shop`, con la soffitta `paper_loft`).
+  `ways` di `hold_mill_house` sulla casa della chiusa (`sh_lock_keeper`). Le ali lunghe con l'alloggio dei copisti (`sh_wing_study`) sono in `scrivenhold_rooms.json`, una per posto.
 - **Stillmere**: `src/levels/stillmere/data/stillmere_rooms.json`, case riconosciute per modulo e posizione, una stanza per anta. Le case non elencate restano chiuse; la casa di Pim (S04e) lo è di proposito, perché Gran si sente e non si vede.
 - **Floe**: `doors` e `ways` di `floe_outpost`, `floe_ice_house`, `floe_bone_hall` e `floe_sod_house` in `floe_objects.json`.
 - **Eight Vales**: `src/levels/eight_vales/data/eight_vales_rooms.json`, una stanza per anta. `kinds` vale per ogni casa di quel tipo, `places` per quella che sta in un punto preciso (la casa rossa sul ripiano è di Old Tam e Old Edda).
