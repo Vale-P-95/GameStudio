@@ -618,3 +618,11 @@ Immagini: `production/qa/evidence/environments/terra-alla-tavola-stillmere-2026-
 - Riva più scura e meno erba dorata, come nella tavola.
 
 **Secondo giro.** Immagini: `terra-alla-tavola-2-stillmere-2026-12-25.jpg`. In `extra_still.py`: seconda casa a scafo su pali con le sue passerelle, bucato e nasse; alla torbiera pontile, barca ormeggiata e cataste di torba. Il file contiene ora anche dieci pezzi che stavano solo nei dati installati, così rilanciare il generatore non li perde.
+
+### Il villaggio ricomposto sulla tavola 05 (26/12/2026)
+
+Immagine: `production/qa/evidence/environments/stillmere-tavola-2026-12-26.jpg`. Telecamera della tavola: occhio (-181; 4,4; 76), mira (-152,3; 4,7; 67,2), campo 50°.
+
+- `tavola_villaggio.py` gira per ultimo e usa solo pezzi già posati. Le posizioni delle case stanno nella tabella `HOUSES`, moli e barche in `MOVE`.
+- Chi sposta una casa con stanze aggiorna il suo posto in `stillmere_rooms.json` (vale entro 1 m), i passi in `stillmere_people.json` e i punti asciutti con `village_fen.py`.
+- La torre (`marsh_watchtower`) è già storta nel modello: per farla pendere altrove si gira, non si inclina. Con un'inclinazione in più la terza rampa non si sale.
