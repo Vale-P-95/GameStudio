@@ -14,6 +14,8 @@ uniform float rock_metres = 3.0;
 // Depth of the breaks drawn in the rock (m): the eye looks into them and the sun leaves them in
 // the shade. 0 = the slopes alone.
 uniform float rock_depth : hint_range(0.0, 0.6) = 0.0;
+// Light left at the bottom of those breaks (1 = as the face).
+uniform float crease_light : hint_range(0.0, 1.0) = 0.55;
 uniform float depth_from = 16.0;
 uniform float depth_to = 34.0;
 uniform float moss_metres = 1.5;
@@ -159,7 +161,7 @@ void fragment() {
 	vec3 paint = mix(coarse.rgb, rock.rgb, own);
 	paint = mix(vec3(dot(paint, vec3(0.30, 0.55, 0.15))), paint, rock_hue) * rock_tint;
 	if (rock_depth > 0.0) {
-		paint *= mix(0.55, 1.12, smoothstep(0.10, 0.62, rock.a));
+		paint *= mix(crease_light, 1.12, smoothstep(0.10, 0.62, rock.a));
 	}
 	float value = COLOR.r * 0.5 + (0.5 - fold) * 0.9;
 	paint *= mix(0.62, 1.45, smoothstep(-0.05, 0.60, value));
