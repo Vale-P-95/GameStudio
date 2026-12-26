@@ -291,7 +291,7 @@ def mountain_erem_hall(R):
         es_wood(mb, R, (sg*X, -.30, top-.02), (.17, 2*Y+1.5, .18), ES_RED, 1)
         for x in (sg*X, sg*1.15): es_beam2(mb, R, (x, -Y-.68, top-.62), (x+(-sg if x == sg*X else sg)*.45, -Y-.72, top-.16), .10, .11, ES_RED)
     es_plate(mb, R, (0, -Y-.84, top-.10), (.62, .04, .30), ES_BRONZE, rivets=((-.25, -.03, 0), (.25, -.03, 0)))
-    for i in range(L3(11, 7, 0)): x = lerp(-X-.5, X+.5, i/L3(10, 6, 1)); es_bar(mb, (x, -Y-1.55, top-.12), (x, -Y+.1, top+.42), .07, .09, ER_WOOD)     # travicelli della gronda
+    for i in range(L3(11, 7, 0)): x = lerp(-X-.5, X+.5, i/L3(10, 6, 1)); es_bar(mb, (x, -Y-1.55, top-.12+(.14 if abs(x) > X+.4 else 0)), (x, -Y+.1, top+.42), .07, .09, ER_WOOD)     # travicelli della gronda: i due in testa seguono la falda che si alza
     # tetto: falda bassa sul portico, sopra il colmo a due falde
     def pent(u, v): e = 2*u-1; return Vector((e*(X+.95-.22*v), -Y-1.62+1.45*v, top-.10+.66*v**1.25+.30*abs(e)**3*(1-v)))
     er_tiles(mb, R, pent, 17, 4)
@@ -393,7 +393,7 @@ def mountain_erem_spur(_):
     es_slate(mb, R, (3.0, 2.3, 3.22), (1.5, .42, .13), 28); [es_slate(mb, R, (3.0+dx, 2.3+dx*.53, 3.07), (.24, .36, .24), 28) for dx in (-.45, .45)]
     z = 3.0
     for q in (.62, .5, .4, .28, .18): el_block(mb, S, (5.9, 2.0, z+q*.21), (q, q*.85, q*.42), S.uniform(0, 90), None, .16); z += q*.40
-    es_cloth(mb, R, [(5.9, 1.72, 3.75), (5.9, 1.58, 3.5), (5.92, 1.6, 3.2)], .13, '#B4371F', sway=.02)
+    es_cloth(mb, R, [(5.9, 1.86, 3.75), (5.9, 1.72, 3.5), (5.92, 1.74, 3.2)], .13, '#B4371F', sway=.02)
     spots = [(math.cos(a)*5.0*q+2.0, math.sin(a)*4.1*q, .0) for a, q in ((S.uniform(1.8, 4.5), S.uniform(.80, .98)) for _ in range(26))]+[(4.1+math.cos(a)*2.35, 1.15+math.sin(a)*2.25, 2.98) for a in (S.uniform(0, 6.28) for _ in range(20))]
     el_grass(mb, R, spots, 1.5); el_moss(mb, R, spots[::2], (.14, .32))
     for x, y, z, s in ((-1.6, 3.4, -.3, .9), (.4, -3.7, -.5, .9), (4.4, 3.8, 2.4, .9), (6.9, 1.9, 2.3, .8), (3.2, -4.4, -1.6, 1.0), (6.6, -3.6, 1.4, .8), (-3.2, .1, -2.4, .9), (-2.9, -2.2, -4.6, 1.1)): el_bush(mb, R, (x, y, z), s, 130)
