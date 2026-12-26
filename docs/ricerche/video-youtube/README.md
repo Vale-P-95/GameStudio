@@ -211,6 +211,6 @@ python3 docs/ricerche/video-youtube/prove/spigoli_dipinti.py uscita.jpg hollow_f
 
 ### Cosa proverei dal sesto giro, in ordine
 
-1. **Un giudice alla cieca** (un solo agente) che confronta schermata e concept e nomina le tre differenze più evidenti, alla prossima revisione di un luogo.
+1. **Giudice alla cieca**: provato il 26/12 sulle sette terre, [funziona](prove/giudice_alla_cieca.md).
 2. **Sfumatura scura alla base** di muri e rocce, per appoggiarli al terreno.
 3. **Rocce a piani larghi** prima dei dettagli fini.
