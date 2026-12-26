@@ -188,7 +188,7 @@ func _add_kit_levels(
 	for level: int in [1, 2]:
 		var far := _kit_group(near, spots, info, level)
 		far.visibility_range_begin = float(steps[level - 1])
-		if info.get("lean", false) and not gradual:
+		if info.get("lean", false):
 			_drop_hidden_ink(far, spots)
 		far.visibility_range_end = float(steps[1] if level == 1 else info["visible_to"])
 		if level == 2 and _is_merged(info):

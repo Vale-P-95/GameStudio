@@ -216,6 +216,14 @@ func test_every_fruit_stays_in_the_last_level_as_large_as_it_is() -> void:
 		assert_float(far[i]).is_equal_approx(near[i], near[i] * 0.12)
 
 
+func test_a_level_made_again_has_no_sepia_line_the_model_does_not_have() -> void:
+	for piece in ["orchard_fruit", "sage_bush", "mountain_irises"]:
+		for level in [1, 2]:
+			var made := GradualLevels.kit_mesh(piece, level, [16.0, 45.0], Color.WHITE, [1, 2])
+			for i in made.get_surface_count():
+				assert_object(made.surface_get_material(i).next_pass).is_null()
+
+
 func test_the_wide_cell_hides_the_small_ones_it_takes_over_from() -> void:
 	var kinds := ObjectPlacer.load_kinds(
 		"res://src/levels/hollow_plains/data/hollow_plains_objects.json"

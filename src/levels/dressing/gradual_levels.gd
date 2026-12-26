@@ -174,6 +174,7 @@ const BLADE_SHADER := "res://assets/art/shaders/kit_blades.gdshader"
 static var _kit: Dictionary[String, Mesh] = {}
 static var _sources: Dictionary[String, Mesh] = {}
 static var _widths: Dictionary[String, Dictionary] = {}
+static var _bare: Dictionary[Material, Material] = {}
 static var _blades: Dictionary[BaseMaterial3D, ShaderMaterial] = {}
 
 
@@ -535,9 +536,31 @@ static func _kit_source(piece: String, level: int, rebuild: Array) -> Mesh:
 	# JSON gives the numbers as floats.
 	var spoiled := rebuild.any(func(which: float) -> bool: return int(which) == level)
 	if spoiled or level == 2 and _sum(_areas(source)) < BARE * _sum(_areas(closer)):
-		source = _fewer_parts(closer)
+		var fewer := _fewer_parts(closer)
+		_wear_paints_of(fewer, source)
+		source = fewer
 	_sources[key] = source
 	return source
+
+
+## Gives a level made again the materials of the one it replaces. The ones it comes with are of the
+## nearest level and draw everything twice, for a sepia line that nobody sees from afar.
+static func _wear_paints_of(made: Mesh, own: Mesh) -> void:
+	var paints: Dictionary[String, Material] = {}
+	for i in own.get_surface_count():
+		var paint := own.surface_get_material(i)
+		if paint != null:
+			paints[paint.resource_name] = paint
+	for i in made.get_surface_count():
+		var paint := made.surface_get_material(i)
+		if paint == null:
+			continue
+		if paints.has(paint.resource_name):
+			made.surface_set_material(i, paints[paint.resource_name])
+		elif paint.next_pass != null:
+			if not _bare.has(paint):
+				_bare[paint] = KitSurface.inked(paint, null)
+			made.surface_set_material(i, _bare[paint])
 
 
 ## A lighter copy of `source`: some parts of each colour of the atlas stay, the largest among
