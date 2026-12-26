@@ -96,6 +96,43 @@ jobs:
           [ "$has_tests" = true ] || echo "::notice::Test GdUnit4 saltati (servono project.godot, addons/gdUnit4 e file .gd in tests/)."
           [ "$has_presets" = true ] || echo "::notice::export_presets.cfg non trovato: export saltato."
 
+  # Edera, erbe, pietre che compaiono avvicinandosi: confronta i livelli di dettaglio dei pezzi
+  # toccati dalla PR. Vedi tools/blender/village_kit/pop_check.py.
+  levels:
+    name: Comparse tra i livelli di dettaglio
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          lfs: false
+
+      - name: Pezzi toccati
+        id: pieces
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=assets/art/3d/environments
+          git -c core.quotePath=false diff --name-only --no-renames --diff-filter=d HEAD^1 HEAD -- "$root" \
+            | { grep -E '/([^/]+)/\1(_LOD[12])?\.glb$' || true; } | xargs -r -n1 dirname | sort -u > pieces.txt
+          echo "Pezzi toccati: $(wc -l < pieces.txt)"
+          echo "count=$(wc -l < pieces.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Confronta i livelli
+        if: steps.pieces.outputs.count != '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv" && . "$RUNNER_TEMP/venv/bin/activate"
+          pip install --quiet numpy==2.5.5 pillow==13.0.0 embreex==4.4.0.post1
+          git lfs install --local
+          sed 's|$|/*.glb|' pieces.txt | paste -sd, | xargs -I{} git lfs pull -I "{}"
+          xargs python3 tools/blender/village_kit/pop_check.py --textures < pieces.txt | paste -sd, | xargs -r -I{} git lfs pull -I "{}"
+          xargs python3 tools/blender/village_kit/pop_check.py --limit 4 --before HEAD^1 < pieces.txt
+
   tests:
     name: Test GdUnit4 (headless)
     needs: check
