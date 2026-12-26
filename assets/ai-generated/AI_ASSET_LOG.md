@@ -874,6 +874,12 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 
 23 suoni scelti da Valerio su 38 prove, `eleven_text_to_sound_v3`, circa 60 crediti: passo sulla sabbia (3 varianti su 4 ricavate dai file di oggi), scopa, corda ritorta, mangime, lenza, telaio, incudine, impasto, intaglio, fuso. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-5.md](prompts/audio-lotto-2026-12-26-5.md).
 
+25 suoni scelti da Valerio su 36 prove, `eleven_text_to_sound_v3`, circa 51 crediti: lama su pelle, corteccia e guscio, maglio e correggiato, schivata perfetta, passi di kappa e Humbaba, coltello che squama il pesce. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-6.md](prompts/audio-lotto-2026-12-26-6.md).
+
 ### Tema di Cedar Deep, prova del 26/12 (ElevenLabs), non ancora scelto
 
-Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. Non sono nel gioco. Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Se uno viene scelto, va dichiarato come AI su Steam.
+Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. **Poi scelto da Valerio** quello con il filmato, che è nel gioco (`audio/music/mus_cedar_deep_theme_01.ogg`). Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Va dichiarato come AI su Steam.
+
+### Temi delle altre terre e combattimento, 26/12 (ElevenLabs)
+
+`eleven_video_to_music_v1`, prompt più filmato delle tavole: Hollow Plains (due giri), Eight Vales (quattro versioni), Narrows, Floe, Scrivenhold, combattimento. Circa 5.700 crediti ElevenLabs, zero Higgsfield. Nel gioco Eight Vales versione A, Hollow Plains, Floe e Narrows ripulita (`audio/music/mus_<terra>_theme_01.ogg`), da dichiarare come AI su Steam. Prompt completi, generazioni e misure in `assets/ai-generated/prompts/musica-terre-2026-12-26.md`; file in `/mnt/project-files/audio/colonne-sonore/`.

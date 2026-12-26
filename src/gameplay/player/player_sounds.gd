@@ -52,7 +52,7 @@ const TAKES := {
 	&"wren_skill_sweep": 2,
 	&"wren_sling_whirl": 2,
 	&"wren_blade_heavy": 4,
-	&"wren_perfect_dodge": 1,
+	&"wren_perfect_dodge": 4,
 	&"wren_ladder": 1,
 }
 ## Recorded takes of the weapon families that have their own sound. A family

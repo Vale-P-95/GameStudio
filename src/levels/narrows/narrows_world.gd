@@ -94,6 +94,7 @@ const GROUND_DETAIL := 0.12
 const PAVING_TINT := Color(0.86, 0.82, 0.96)
 ## Salt is white under the warm light of the land.
 const SALT_TINT := Color(0.92, 0.97, 1.20)
+const THEME := "res://audio/music/mus_narrows_theme_01.ogg"
 const HARBOUR_BED := "res://audio/ambience/amb_narrows_harbour_01.ogg"
 
 var objects: ObjectPlacer
@@ -417,12 +418,14 @@ func _build_whirlpool() -> void:
 	add_child(whirl)
 
 
-## The harbour over the whole land, and each voice where its piece stands.
+## The land's own theme over its ambience (design/audio/identita-musicale.md).
+static func land_audio() -> LandAudio:
+	return LandAudio.create(THEME, HARBOUR_BED)
+
+
+## The theme and the harbour over the whole land, and each voice where its piece stands.
 func _add_sounds() -> void:
-	var bed := LandAudio.new()
-	bed.name = "LandAudio"
-	bed.ambience = load(HARBOUR_BED)
-	add_child(bed)
+	add_child(land_audio())
 	var voices := NarrowsAudio.new()
 	voices.name = "NarrowsVoices"
 	add_child(voices)
