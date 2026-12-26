@@ -319,7 +319,7 @@ func _build_level_content() -> void:
 	terrain.cast_shadows = RenderingServer.SHADOW_CASTING_SETTING_OFF
 	var horizon := HighHorizon.new()
 	horizon.name = "HighHorizon"
-	horizon.setup(ASSET_DIR + "vale_mountains/", CLOUD_LEVEL)
+	horizon.setup(CLOUD_LEVEL)
 	add_child(horizon)
 	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL)
 	_build_decks()

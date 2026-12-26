@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- Cielo e sfondo lontano (26/12): nuvole stirate dal vento a fondo piatto e una seconda linea di tavolati nella polvere, oltre quelli modellati. Si regola in `tools/art/sky/ranges/hollow_plains.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero su tutte le querce, il pioppo, il mandorlo gli alberi secchi, il tronco caduto, il ceppo e le radici: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Mulino di pietra e primo granaio tondo visitabili (PR 756).
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
