@@ -47,7 +47,7 @@
    "k": "coast_boat_cabin_a",
    "x": 42.0,
    "z": 2.4,
-   "yaw": -4.0,
+   "yaw": 176.0,
    "zone": "home",
    "y": 19.1,
    "s": 1.2
@@ -8297,7 +8297,7 @@
   },
   {
    "k": "coast_fish_stall",
-   "x": 84.0,
+   "x": 81.3,
    "z": -25.0,
    "yaw": 90,
    "zone": "lee",
@@ -10134,8 +10134,8 @@
    0.5
   ],
   [
-   42.94,
-   1.84,
+   41.06,
+   2.96,
    6.18,
    0.4
   ],
@@ -15171,7 +15171,7 @@
    ],
    "lore": [],
    "note": "Rifugio degli Unbound: Tessel e Corwen",
-   "y": 3.53
+   "y": 10.5
   },
   {
    "id": "N06",
@@ -15282,7 +15282,7 @@
    ],
    "lore": [],
    "note": "Specchio di mare del Bakunawa: riservato alla scena dell'eclissi",
-   "y": 0.07
+   "y": 10.5
   },
   {
    "id": "N12",

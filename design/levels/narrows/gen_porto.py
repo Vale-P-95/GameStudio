@@ -51,7 +51,7 @@ PATHS = {                                                               # sentie
 #        pezzo, x e z di prima -> x, z, yaw, quota, scala
 MOVED = [
     (("coast_fishmonger", 41.2, -20.4), (29.5, -5.4, 12, Q, 1.3)), (("coast_quay_house", 42.0, 13.6), (39.6, 14.2, -8, Q, 1.17)),
-    (("coast_boat_cabin_a", 49.0, -14.6), (42.0, 2.4, -4, P1, 1.2)), (("coast_boat_cabin_b", 48.8, -23.8), (40.6, -13.0, 6, P1, 1.25)),
+    (("coast_boat_cabin_a", 49.0, -14.6), (42.0, 2.4, 176, P1, 1.2)), (("coast_boat_cabin_b", 48.8, -23.8), (40.6, -13.0, 6, P1, 1.25)),
     (("coast_net_house", 56.6, 14.6), (49.0, 11.0, -16, P2, 1.2)), (("coast_house_pink", 64.2, -8.6), (48.8, -7.7, -72, P3, 1.2)),
     (("coast_house_pink_long", 64.6, -20.6), (56.0, -3.6, -10, P3, 1.25)),
     (("coast_loft_house", 63.0, 14.4), (62.2, 11.4, -90, P2, 1.2)),

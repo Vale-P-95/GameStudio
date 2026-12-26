@@ -208,6 +208,9 @@ def _csb_cabin(kind):
         with put(mb, xw, -Y-.03, z+.95): win(mb, Q('f1'), .62, .66, frame=TEAL, lit=True, shutters=TEAL if a_ else None)
         with put(mb, X+.02, 0, z+.95, 90): win(mb, Q('f2'), .62, .66, frame=TEAL, lit=True)
         with put(mb, -X-.02, 0, z+.95, -90): win(mb, Q('f3'), .62, .66, frame=TEAL, lit=True, shutters=TEAL)
+        if a_:                                                                                    # dal porto si vede il retro: la porta guarda il sentiero
+            for i, x in enumerate((.62, -1.06)):
+                with put(mb, x, Y+.03, z+.95, 180): win(mb, Q('r%d' % i), .62, .66, frame=TEAL, lit=True, shutters=TEAL if i == 0 else None)
         W = Q('pali')                                                                             # pali di mare curvi: la testa entra sotto la falchetta
         for sx in (-1, 1):
             tops = []
