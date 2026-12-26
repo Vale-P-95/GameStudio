@@ -41,14 +41,16 @@ var _knock_in := 2.0
 var _clock: DayNightCycle
 
 
-## Places `creature` at `at`, looking along `yaw_degrees`.
+## Places `creature` at `at`, looking along `yaw_degrees`. Without its model the spot stays empty.
 static func create(creature: String, at: Vector3, yaw_degrees: float) -> LittleDweller:
 	var dweller := LittleDweller.new()
 	dweller.name = creature.to_pascal_case()
 	dweller._creature = creature
 	dweller.position = at
 	dweller.rotation.y = deg_to_rad(yaw_degrees)
-	var model := (load(MODEL % [creature, creature]) as PackedScene).instantiate() as Node3D
+	var model := CreatureModel.instance(MODEL % [creature, creature])
+	if model == null:
+		return dweller
 	CreatureInk.apply(model)
 	CreaturePaint.apply(model)
 	for part: GeometryInstance3D in model.find_children("*", "GeometryInstance3D", true, false):
@@ -65,7 +67,7 @@ static func create(creature: String, at: Vector3, yaw_degrees: float) -> LittleD
 
 ## True while the creature itself can be seen; its things are always there.
 func shows() -> bool:
-	return _body.visible
+	return _body != null and _body.visible
 
 
 func _add_things(creature: String) -> void:
@@ -100,6 +102,8 @@ func _process(delta: float) -> void:
 
 ## One step, with Wren where she is (null if there is none) at `hour` on the clock.
 func advance(delta: float, wren: Node3D, hour: float) -> void:
+	if _body == null:
+		return
 	var gap := INF
 	if wren != null:
 		gap = wren.global_position.distance_to(global_position)

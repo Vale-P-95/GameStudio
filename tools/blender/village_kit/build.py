@@ -20,6 +20,7 @@ MATS.append(MATS[1].copy()); MATS[2].name = "M_HP_HouseLeaf"                    
 MATS.append(MATS[2].copy()); MATS[3].name = "M_HP_HouseCloth"                                      # quarta superficie: stoffa, nel gioco prende storybook_cloth.gdshader e si muove al vento
 MATS.append(MATS[2].copy()); MATS[4].name = "M_HP_Limestone"                                        # quinta superficie: calcare, nel gioco prende la superficie condivisa stone_city
 for n_ in ("M_HP_FloeRock", "M_HP_FloeIce", "M_HP_FloeBone", "M_HP_FloeWood"): MATS.append(MATS[2].copy()); MATS[-1].name = n_               # dalla sesta alla nona: ardesia, ghiaccio, osso e legno di Floe (triplanari nel gioco)
+MATS.append(MATS[2].copy()); MATS[-1].name = "M_HP_FloeBluff"; M_BLUFF = len(MATS)-1                    # decima: roccia bruna della rupe di Floe, la grana dell'ardesia sotto i colori dei vertici
 from PIL import Image as PI
 SMALL = tempfile.mkdtemp()
 for im in list(bpy.data.images):
