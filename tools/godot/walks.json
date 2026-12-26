@@ -16,8 +16,8 @@
 		"village_walk": ["path:lived_to_pasture", "20", "15", 75, "speed=1.8"],
 		"field_run": ["path:entry_road", "150", "9", 75, "speed=6"],
 		"turn": ["path:lived_to_pasture", "10", "16", 75, "speed=1.8", "turn=60"],
-		"castle_walk": ["-432.97,2.1,-373.71", "-437.57,7,-392.15", "11", 100, "speed=1.8"],
-		"castle_run": ["-431.28,2.1,-366.92", "-437.57,7,-392.15", "11", 100, "speed=6"]
+		"castle_walk": ["-426.98,2.1,-391.74", "-437.88,7,-410.6", "11", 100, "speed=1.8"],
+		"castle_run": ["-413.99,2.1,-361.89", "-420.5,6,-386.6", "11", 100, "speed=6"]
 	},
 	"eight_vales": {
 		"village_run": ["path:village_street", "10", "12", 75, "speed=6"],

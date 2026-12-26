@@ -1,0 +1,2 @@
+Fonte: ElevenLabs Sound Effects, modello eleven_text_to_sound_v2, generato il 26/12/2026 (id chQ93dZ9rW6BCcp0wWDu).
+Licenza: termini di ElevenLabs, piano Starter (uso commerciale). Prompt: assets/ai-generated/prompts/audio-ambienti-lotto-1-2026-12-26.md

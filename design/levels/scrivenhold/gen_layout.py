@@ -33,6 +33,7 @@ PATHS = {
     "south_road": dict(kind="road", pts=[(12, 252), (16, 228), (22, 208), (20, 186), (10, 160), (3, 134), (XS, 112), (XS, 88)]),
     "camp_walk": dict(kind="trail", pts=[(22, 200), (28, 199), (31, 198.4)]),
     "avenue": dict(kind="street", pts=[*AVENUE, (XS, -22.5)]),
+    "chancellery_door": dict(kind="street", pts=[(XS, -20.4), (XS, -23.0), (XS, -26.0), (XS, -28.6)]),   # gradini e portico fino alla soglia del palazzo
     "canal_walk": dict(kind="street", pts=[(XS, 66), (-2.4, 63.2), (-4.4, 62), (XC, 62), (-12.7, 62), (-12.7, 78), (-12.7, 62), (-12.3, 60.4), (-12.3, 53.6), (-12.3, 50)]),
     "canal_walk_2": dict(kind="street", pts=[(XS, 53.4), (-2.4, 51.2), (-4.4, 50), (XC, 50), (-12.3, 50), (-12.3, 54)]),
     "market_gate": dict(kind="street", pts=[(XS, 80), (11, 76), (22, 76), (31, 76), (38, 75.6), (43.0, 73.9), (44.6, 72.8), (47.2, 72.4), (47.2, 67.0), (46.2, 66.5), (44.0, 66.9), (40.2, 67.0), (38.4, 64.6), (36.3, 61.4), (36.3, 53.4), (36.3, 48.0), (36.3, 43.5), (33, 33), (31, 31)]),
@@ -152,7 +153,7 @@ def picture(h, objects, path):
     im = Image.fromarray(np.clip(np.array([150, 158, 120]) * light, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(im)
     m = lambda x, z: ((x + HALF) * k, (z + HALF) * k)
-    sizes = dict(palazzo=(4, 2.6), wing_400=(2, 2.4), terrace=(2, 2.4), chancellery=(7, 4), corner=(3.5, 3), timber=(2.7, 2.7), clock=(2, 2), canal_400=(2, 2), lock=(2.4, .5), stairs=(4.5, 2), rampart=(1.5, .3), plaza_wall=(1.5, .3), city_wall=(4, 1.3), wall_tower=(3, 3), city_gate=(10.4, 3), stair_block=(4.5, 1), sky_gallery=(1.9, 7))
+    sizes = dict(palazzo=(4, 2.6), wing_400=(2, 2.4), terrace=(2, 2.4), chancellery=(23, 5), corner=(3.5, 3), timber=(2.7, 2.7), clock=(2, 2), canal_400=(2, 2), lock=(2.4, .5), stairs=(4.5, 2), rampart=(1.5, .3), plaza_wall=(1.5, .3), city_wall=(4, 1.3), wall_tower=(3, 3), city_gate=(10.4, 3), stair_block=(4.5, 1), sky_gallery=(1.9, 7))
     tint = dict(palazzo=(70, 84, 130), chancellery=(40, 50, 100), canal_400=(50, 90, 160), lock=(110, 80, 50), stairs=(225, 220, 205), rampart=(60, 60, 66), plaza_wall=(120, 100, 70), city_wall=(80, 80, 88), stair_block=(200, 195, 180))
     for o in sorted(objects, key=lambda o: "paving" not in o["k"]):
         key = next((s for s in sizes if s in o["k"]), None)
@@ -187,7 +188,7 @@ def main():
         terrain=dict(size_m=N, region_size=256, regions="2 x 2", vertex_spacing=1.0, height_range=[H_MIN, H_MAX], r16_file="scrivenhold_height.r16",
                      r16_format="uint16 little-endian, righe da nord a sud, colonne da ovest a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)", water_level_y=None),
         objects=objects, occluders=city.occluders(objects), decks=city.decks(), falls=city.falls(), canal=city.water(), fires=[[CX, CZ, 0.1, 1.0]], lamps=lights, lamp_fade=130, puddles=city.puddles(), streaks=city.streaks([(q[0], q[1]) for q in lights]), drips=city.drips(objects),
-        smokes=[[30.4 + 2, 49, 11.0 - 3.6, 1.0], [59.6 + 2, 49, 11.0 - 3.6, 1.0], [-17.6, 44, 17.6, 1.2], [15.6, 28, 17.6, 1.2], [15.6, 68, 17.6, 1.2], [-17.6, 4, 17.6, 1.2]],
+        smokes=[[32.3, 48.25, 11.8, 0.7], [61.5, 48.25, 11.8, 0.7], [-18.1, 47.1, 20.95, 0.9], [16.1, 27.0, 17.85, 0.9], [16.1, 64.9, 19.75, 0.9], [-18.1, 2.5, 17.85, 0.9]],
         paved=PAVED, trodden=[[x, z, 12.0] for x in range(int(WEST), int(EAST) + 8, 12) for z in range(int(NORTH), int(SOUTH) + 8, 12)], lines={},
         paths={k: dict(kind=v["kind"], length_m=length(v["pts"]), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS], inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),

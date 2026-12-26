@@ -876,6 +876,8 @@ PHYSICS: real momentum and weight, correct joints, exactly two arms and two legs
 
 25 suoni scelti da Valerio su 36 prove, `eleven_text_to_sound_v3`, circa 51 crediti: lama su pelle, corteccia e guscio, maglio e correggiato, schivata perfetta, passi di kappa e Humbaba, coltello che squama il pesce. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-6.md](prompts/audio-lotto-2026-12-26-6.md).
 
+27 suoni scelti da Valerio su 37 prove, `eleven_text_to_sound_v3`, circa 61 crediti: lama su squame, scopa, coltello da pesce, raccolta di erbe e canne, porta, balestra, rampino, frecce, clava dell'uomo selvatico, artiglio del sasabonsam. Prompt completi, impostazioni e id: [prompts/audio-lotto-2026-12-26-7.md](prompts/audio-lotto-2026-12-26-7.md).
+
 ### Tema di Cedar Deep, prova del 26/12 (ElevenLabs), non ancora scelto
 
 Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleven_video_to_music_v1` (testo e filmato delle tavole), 900 crediti ElevenLabs l'uno. **Poi scelto da Valerio** quello con il filmato, che è nel gioco (`audio/music/mus_cedar_deep_theme_01.ogg`). Prompt completo, filmato e misure in `assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md`; file in `/mnt/project-files/audio/musica-cedar-deep-prova/`. Va dichiarato come AI su Steam.
@@ -883,3 +885,11 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ### Temi delle altre terre e combattimento, 26/12 (ElevenLabs)
 
 `eleven_video_to_music_v1`, prompt più filmato delle tavole: Hollow Plains (due giri), Eight Vales (quattro versioni), Narrows, Floe, Scrivenhold, combattimento. Circa 5.700 crediti ElevenLabs, zero Higgsfield. Nel gioco Eight Vales versione A, Hollow Plains, Floe e Narrows ripulita (`audio/music/mus_<terra>_theme_01.ogg`), da dichiarare come AI su Steam. Prompt completi, generazioni e misure in `assets/ai-generated/prompts/musica-terre-2026-12-26.md`; file in `/mnt/project-files/audio/colonne-sonore/`.
+
+### Suoni d'ambiente delle terre, lotto 1, 26/12 (ElevenLabs)
+
+`eleven_text_to_sound_v2` (cicli) e `v3` (colpi), 39 prove, 363 crediti ElevenLabs, zero Higgsfield. 22 file scelti da Valerio: cedri, erba secca, pini, corvo, bambù, gracchi, ghiaccio, beccacce di mare, rondoni, travi. Da dichiarare come AI su Steam. Prompt e id: [prompts/audio-ambienti-lotto-1-2026-12-26.md](prompts/audio-ambienti-lotto-1-2026-12-26.md).
+
+## 26/12/2026 · Suoni d'ambiente, lotto 2 (ElevenLabs)
+
+6 file (canneto di Stillmere, airone, porta delle Pianure, acqua sotto il ghiaccio del Floe), scelti da Valerio. Prompt completi, modello e id: [prompts/audio-ambienti-lotto-2-2026-12-26.md](prompts/audio-ambienti-lotto-2-2026-12-26.md). Circa 195 crediti.
