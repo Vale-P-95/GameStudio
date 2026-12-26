@@ -131,7 +131,7 @@ jobs:
           git lfs install --local
           sed 's|$|/*.glb|' pieces.txt | paste -sd, | xargs -I{} git lfs pull -I "{}"
           xargs python3 tools/blender/village_kit/pop_check.py --textures < pieces.txt | paste -sd, | xargs -r -I{} git lfs pull -I "{}"
-          xargs python3 tools/blender/village_kit/pop_check.py --limit 4 < pieces.txt
+          xargs python3 tools/blender/village_kit/pop_check.py --limit 4 --before HEAD^1 < pieces.txt
 
   tests:
     name: Test GdUnit4 (headless)

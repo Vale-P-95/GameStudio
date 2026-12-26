@@ -532,6 +532,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** il controllo delle camminate cerca salti fra un fotogramma e l'altro. Una dissolvenza di 1,2 s non salta mai, quindi l'edera che compare passava.
 - **Come funziona:** disegna con i raggi i due modelli alla distanza del cambio, da otto lati, e confronta quadratini di mezzo grado. Misura quanta sagoma cambia, quanto verde (o fiori) compare, se cambia una zona grande come una finestra, se si vede il cielo attraverso un muro.
 - **Come si usa:** `python tools/blender/village_kit/pop_check.py --png <cartella> <terra o pezzo>`: circa un minuto per una terra intera.
+- **In CI:** la PR si ferma se un pezzo toccato pesa più di 4 (1 = si nota appena) e più di quanto pesava prima (`--limit 4 --before <commit>`): si può migliorare un pezzo difficile, non peggiorarlo.
 - **Limiti:** niente ombre, contorni, vento né shader delle terre; le texture dentro i .glb non le legge. I pezzi grandi si guardano anche a occhio: le medie nascondono i danni piccoli.
 - **Dove sta:** `tools/blender/village_kit/pop_check.py`.
 

@@ -1,7 +1,7 @@
 """Confronta i livelli di dettaglio di ogni costruzione alla distanza in cui uno lascia il posto all'altro, e dice dove si
 vede comparire qualcosa: edera, muschio, erba, pietre.
 
-Uso:  python tools/blender/village_kit/pop_check.py [--png <cartella>] [--json <file>] [--root <cartella>] [--limit <peso>] <terra, pezzo o cartella> [...]
+Uso:  python tools/blender/village_kit/pop_check.py [--png <cartella>] [--json <file>] [--root <cartella>] [--limit <peso> [--before <commit>]] <terra, pezzo o cartella> [...]
       (servono numpy, embreex, pillow; non serve Blender ne' Godot)
 
 Perche' un controllo a parte: la dissolvenza tra due livelli dura piu' di un secondo, quindi nessun fotogramma salta e il
@@ -22,7 +22,9 @@ import glob
 import json
 import os
 import struct
+import subprocess
 import sys
+import tempfile
 from functools import lru_cache
 from multiprocessing import Pool
 
@@ -45,6 +47,7 @@ TUFT = 3  # quadratini: il verde si confronta a ciuffi, una foglia spostata di u
 MOST = 420  # pixel per lato: oltre si guarda piu' largo, con gli stessi quadratini
 STEP = 14.0
 MOVED, GREEN, GREEN_LEAST, PATCH, HOLES = 0.10, 0.20, 0.02, 0.03, 0.004
+NOT_WORSE = 1.1  # quanto puo' pesare di piu' un pezzo gia' pesante prima di dire che e' peggiorato
 SKY = np.array([150.0, 180.0, 215.0])
 SUN = np.array([0.45, 0.75, 0.48]) / np.linalg.norm([0.45, 0.75, 0.48])
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
@@ -63,8 +66,8 @@ def _picture(path):
     return np.concatenate([a[..., :3] ** 2.2, a[..., 3:]], 2)
 
 
-def load(path):
-    """Triangoli (n, 3, 3), normali, colori lineari per vertice, trasparenza per vertice, e se la faccia si vede da dietro."""
+def load(path, beside=None):
+    """Triangoli (n, 3, 3), normali, colori lineari per vertice, trasparenza per vertice, e se la faccia si vede da dietro. `beside`: dove cercare le texture, se il file e' una copia."""
     data = open(path, "rb").read()
     size = struct.unpack("<I", data[12:16])[0]
     info, body = json.loads(data[20 : 20 + size]), data[28 + size :]
@@ -95,7 +98,7 @@ def load(path):
                 tint[..., : c.shape[-1]] *= c
             if "baseColorTexture" in surface and "TEXCOORD_0" in a:
                 image = info["images"][info["textures"][surface["baseColorTexture"]["index"]]["source"]]
-                pic = _picture(os.path.normpath(os.path.join(os.path.dirname(path), image["uri"]))) if "uri" in image else None
+                pic = _picture(os.path.normpath(os.path.join(beside or os.path.dirname(path), image["uri"]))) if "uri" in image else None
                 if pic is not None:
                     uv = values(a["TEXCOORD_0"])[t]
                     out_uv = np.concatenate([uv, uv.mean(1, keepdims=True)], 1)
@@ -107,8 +110,8 @@ def load(path):
     return [np.concatenate(x) for x in zip(*out)]
 
 
-def model(path):
-    return load(path)
+def model(path, beside=None):
+    return load(path, beside)
 
 
 def view(model, eye, right, up, ahead, pitch, wide, tall):
@@ -323,6 +326,23 @@ def check(job):
     return rows
 
 
+def earlier(folder, steps, commit):
+    """Quanto pesavano insieme i cambi del pezzo in un commit di prima; 0 se il pezzo non c'era."""
+    name, home = os.path.basename(folder), os.path.normpath(f"{HERE}/../../..")
+    models = []
+    with tempfile.TemporaryDirectory() as place:
+        for end in ("", "_LOD1", "_LOD2"):
+            path = f"{place}/{name}{end}.glb"
+            source = os.path.relpath(os.path.abspath(f"{folder}/{name}{end}.glb"), home)
+            old = subprocess.run(["git", "show", f"{commit}:{source}"], cwd=home, capture_output=True, check=False)
+            if old.returncode:
+                break
+            with open(path, "wb") as out:
+                subprocess.run(["git", "lfs", "smudge"], cwd=home, input=old.stdout, stdout=out, check=True)
+            models.append(model(path, folder))
+    return sum(weight(compare(models[i], models[i + 1], away)) for i, away in list(enumerate(steps))[: len(models) - 1])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("what", nargs="+")
@@ -330,6 +350,7 @@ def main():
     parser.add_argument("--json")
     parser.add_argument("--root", default=ROOT)
     parser.add_argument("--limit", type=float, help="esce con errore solo se un cambio pesa piu' di cosi' (1 = al limite)")
+    parser.add_argument("--before", help="con --limit: un pezzo che in questo commit pesava gia' altrettanto non e' un errore")
     parser.add_argument("--textures", action="store_true", help="scrive le texture che servono, e basta")
     args = parser.parse_args()
     (asked, _), folders = catalogue(), []
@@ -352,6 +373,12 @@ def main():
         json.dump(rows, open(args.json, "w"), indent=1)
     if args.limit:
         heavy = [r for r in rows if weight(r) > args.limit]
+        whole = {}
+        for r in rows:  # un modello di mezzo migliore si allontana da quello povero: conta la somma dei due cambi
+            whole[r["pezzo"]] = whole.get(r["pezzo"], 0) + weight(r)
+        where = {os.path.basename(f): f for f in folders}
+        was = {n: earlier(where[n], asked.get(n, usual(where[n])), args.before) for n in {r["pezzo"] for r in heavy}} if args.before else {}
+        heavy = [r for r in heavy if whole[r["pezzo"]] > was.get(r["pezzo"], 0) * NOT_WORSE]
         for r in heavy:
             print(f"TROPPO: {r['pezzo']} {r['cambio']} pesa {weight(r):.1f}. Lancia relod.py sulla sua cartella e guarda con --png")
         sys.exit(len(heavy) > 0)
