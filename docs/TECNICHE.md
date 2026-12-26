@@ -36,6 +36,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
 | Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 30 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
+| Chiome a rametti dal bordo ritagliato | inventata | in uso | chiome piene senza buchi né legno nudo, rametti veri al posto delle cupole di carta; millisecondi non misurati sul PC | [scheda](#chiome-a-rametti-dal-bordo-ritagliato) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -527,6 +528,18 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** solo a vista, sullo stesso giro prima e dopo (`production/qa/evidence/telecamera/casa-tonda-cedar-deep.jpg`). Il costo sulla scheda video del PC non è misurato: per questo la dissolvenza non è negli shader usati all'aperto.
 - **Limiti:** un `discard` fa eseguire la superficie anche nel passaggio di profondità. Gli oggetti della Sentina non l'hanno ancora.
 - **Dove sta:** `assets/art/shaders/lens_fade.gdshaderinc`, `interior_kit_near.gdshader`, `interior_ink_near.gdshader`.
+
+### Chiome a rametti dal bordo ritagliato
+- **Origine:** inventata.
+- **Stato:** in uso in 53 piante di `environments/trees`, nell'albero spinoso delle Pianure e in 5 alberi dei villaggi (ciliegi, frutteto, gelso, pino della costa).
+- **Problema:** le chiome erano rade, con i rami nudi in vista, carte viste di taglio come righe e, nei villaggi, cupole lisce con foglietti quadrati.
+- **Come funziona:** ogni carta porta un rametto dipinto ed è tagliata sul contorno del disegno, quindi non si paga il vuoto trasparente. I rametti stanno sui fianchi dei rami, sotto il legno e attorno al fusto; carte scure al centro chiudono i buchi e fanno profondità. Le carte ruotano verso chi guarda da terra e sono arcuate: di taglio non diventano righe. Per posto e numero si sceglie ogni volta il rametto più lontano da quelli già messi. Nei cedri alti i rami si raccolgono a piani, con ombra alla base di ogni piano.
+- **Come si usa:** `make_tree.py`, `make_conifer.py` (con `conifer_sprays.py`), le terre in `tools/blender/flora/` (con `lush_wetwood.py`, `lush_openland.py`, `lush_northcoast.py`). Per un pezzo del kit: `spray_crown.py`, materiale `M_HP_Leaves_<atlante>`; `kit_library.gd` gli mette le foglie del gioco (vento, luce attraverso). Poi i modelli lontani: `relevel.py` per le piante basse, `respray.py` per gli alberi del kit.
+- **Controlli:** `tools/godot/foliage_stage.tscn` fotografa molte piante in un giro solo, con la luce della loro terra. `pop_check.py` legge ora l'atlante dei rametti.
+- **Misurato:** cloud, a parità di tronco. Triangoli di foglie del modello vicino da -10% a +60% secondo la pianta. Una texture in più (`tree_vale_garden_leaves.png`, 2048, BC7): circa 5,6 MB di memoria video, dove ci sono quegli alberi. Millisecondi sul PC non misurati.
+- **Scartate per strada:** rametti piatti stesi sopra il ramo (spariscono di taglio), ventagli di carte, carte tangenti alla cupola, foglie di geometria piegata (sembrano carta), aghi troppo fitti (si fondono in una foglia), code del glicine tutte larghe uguali, scelta a caso delle carte per i livelli lontani.
+- **Limiti:** nei due ciliegi le cime al sole tendono al pesca, colore dello shader delle foglie. Restano da rifare `mountain_mound_shrub`, `mountain_cloud_shrub`, `mountain_blossom_tree`, `hold_arch_garden_hedge`.
+- **Prove:** `production/qa/evidence/chiome-piene/`, prima a sinistra e dopo a destra.
 
 ### Modello leggero ricavato da quello ricco
 - **Origine:** inventata.

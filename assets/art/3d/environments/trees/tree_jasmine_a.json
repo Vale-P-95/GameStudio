@@ -3,23 +3,23 @@
  "lods": [
   {
    "bark_tris": 0,
-   "leaf_tris": 1536,
-   "bytes": 104308
+   "leaf_tris": 2442,
+   "bytes": 157268
   },
   {
    "bark_tris": 0,
-   "leaf_tris": 626,
-   "bytes": 55192
+   "leaf_tris": 804,
+   "bytes": 67220
   },
   {
    "bark_tris": 0,
    "leaf_tris": 308,
-   "bytes": 27832
+   "bytes": 27876
   }
  ],
  "size_m": [
-  1.76,
-  0.96,
-  1.47
+  1.51,
+  0.67,
+  1.38
  ]
 }

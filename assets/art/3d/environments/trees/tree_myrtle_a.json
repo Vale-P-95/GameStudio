@@ -3,24 +3,24 @@
  "lods": [
   {
    "bark_tris": 840,
-   "leaf_tris": 952,
-   "bytes": 80432
+   "leaf_tris": 1288,
+   "bytes": 97572
   },
   {
    "bark_tris": 252,
-   "leaf_tris": 252,
-   "bytes": 34636
+   "leaf_tris": 265,
+   "bytes": 35716
   },
   {
    "bark_tris": 83,
-   "leaf_tris": 112,
-   "bytes": 15692
+   "leaf_tris": 127,
+   "bytes": 16944
   }
  ],
  "size_m": [
-  1.38,
-  1.31,
-  1.12
+  1.45,
+  1.46,
+  1.26
  ],
  "bark": "swamp_cypress"
 }

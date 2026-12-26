@@ -3,23 +3,23 @@
  "lods": [
   {
    "bark_tris": 4846,
-   "leaf_tris": 12114,
-   "bytes": 758836
+   "leaf_tris": 16944,
+   "bytes": 1041020
   },
   {
    "bark_tris": 436,
-   "leaf_tris": 3864,
-   "bytes": 269016
+   "leaf_tris": 7403,
+   "bytes": 538684
   },
   {
    "bark_tris": 178,
-   "leaf_tris": 780,
-   "bytes": 56232
+   "leaf_tris": 3973,
+   "bytes": 247460
   }
  ],
  "size_m": [
-  3.88,
-  3.9,
+  3.82,
+  3.75,
   7.65
  ],
  "bark": "linden_city"

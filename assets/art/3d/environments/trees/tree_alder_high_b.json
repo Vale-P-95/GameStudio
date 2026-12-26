@@ -5,18 +5,18 @@
  "lods": [
   {
    "bark_tris": 26048,
-   "leaf_tris": 1632,
-   "bytes": 864948
+   "leaf_tris": 2416,
+   "bytes": 904936
   },
   {
    "bark_tris": 2542,
-   "leaf_tris": 182,
-   "bytes": 119712
+   "leaf_tris": 252,
+   "bytes": 125728
   },
   {
    "bark_tris": 968,
-   "leaf_tris": 64,
-   "bytes": 47384
+   "leaf_tris": 80,
+   "bytes": 48760
   }
  ],
  "size_m": [
@@ -25,5 +25,17 @@
   13.17
  ],
  "trunk_radius_m": 0.29,
+ "leaf_box_m": [
+  [
+   -2.87,
+   -4.658,
+   8.754
+  ],
+  [
+   4.399,
+   3.029,
+   13.393
+  ]
+ ],
  "bark": "swamp_cypress"
 }

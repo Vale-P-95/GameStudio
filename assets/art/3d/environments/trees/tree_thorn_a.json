@@ -1,0 +1,26 @@
+{
+ "name": "tree_thorn_a",
+ "lods": [
+  {
+   "bark_tris": 4340,
+   "leaf_tris": 3012,
+   "bytes": 391484
+  },
+  {
+   "bark_tris": 798,
+   "leaf_tris": 767,
+   "bytes": 92844
+  },
+  {
+   "bark_tris": 195,
+   "leaf_tris": 149,
+   "bytes": 22192
+  }
+ ],
+ "size_m": [
+  3.76,
+  2.42,
+  3.86
+ ],
+ "bark": "thorn_plains"
+}
