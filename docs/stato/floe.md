@@ -3,8 +3,10 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Vita negli ambienti (26/12):** gabbiani sulla baia e sul faro, corvi al campo, zigoli e lepri bianche, brina che luccica, neve fine, pelli e bandiere mosse dal vento. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Secondo passaggio sulla tavola (26/12):** campo raccolto attorno a un solo falò basso (`tavola.py`): quattro tende più grandi ad arco, casa lunga a (-2,2; 16,4) girata di 32° e a scala 1,2, casa di zolle a (9,4; 27,8), due stenditoi, una slitta, 82 pezzi sparsi in meno; la scala dello sperone si legge contro il cielo e la riva scende in diagonale. Restano lontani dalla tavola: colori più caldi e chiari (luce), striscia di ghiaccio blu della vernice comune, neve sul tetto di zolle.
 - **Ricomposta sulla tavola (26/12):** campo inquadrato come la tavola 10. Baia di mare accanto alle tende (`baia.py`), sperone con scala di lato, vedetta e grotta in un solo pezzo (`rupe.py`, `floe_rupe_spur`), casa lunga, casa di zolle vicina al fuoco, primo piano libero (`campo.py`). Il banco del pesce sta ora all'ingresso della strada del ghiaccio, il molo è 13 m più vicino alle tende. Resta diversa la roccia vicina allo sperone, ardesia invece che bruna (`floe_rock`). Prima e dopo: `production/qa/evidence/environments/floe-tavola-2026-12-26.jpg`.
+- Ghiacciaia (26/12): si esce un passo prima, dove la cupola lascia ancora posto alla testa.
 - Cielo e sfondo lontano (26/12): montagne nere e innevate a est, costa bianca e bassa oltre il mare, strisce di nubi basse. Si regola in `tools/art/sky/ranges/floe.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero sul pino gelato e su alberi morti, albero delle campane, betulla e salice nano: [elenco](../../design/art/cortecce-per-terra.md).
 - Riva dei cacciatori (16 pezzi), memoria del suolo all'accampamento, luoghi con una funzione (PR 762).
@@ -12,7 +14,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Interni (26/12): casa lunga di ossa e officina delle slitte, dalla tavola approvata. L'officina sta dietro la porta delle due case di zolle: la rimessa `floe_sled_shop` è aperta e non ha porta. I sacchi davanti alla ghiacciaia a est sono spostati di 1,3 m: coprivano la soglia.
 - Banchisa a mosaico, segnale di fuoco, campo ricomposto per funzioni; primo piano riempito per gruppi e orme lungo i giri dei paesani (`extra_vita.py`, `tracks()` in `gen_camp.py`).
 - Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili (PR 774).
-- Luce portata verso le tavole: crepuscolo più scuro, neve e cielo senza più lilla, oro solo vicino al sole.
+- Luce portata verso le tavole, rivista due volte il 26/12 sul campo ricomposto: sole basso d'inverno (`noon_elevation` 30), cielo del tramonto azzurro con nuvole dorate, case e roccia non più blu scure; neve color pesca dove batte il sole basso, blu nell'ombra, nuvole calde al tramonto, mattina senza malva.
 
 ## Decisioni e perché
 

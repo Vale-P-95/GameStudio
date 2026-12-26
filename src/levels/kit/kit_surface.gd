@@ -106,6 +106,15 @@ static func inked(material: Material, next: Material) -> Material:
 	return copy
 
 
+## A copy of a kit `material` for a piece that needs values of its own, outline included. It keeps
+## following the stone, the weather and the atlas of the land when it is one of the kit's.
+static func copy_of(material: ShaderMaterial) -> ShaderMaterial:
+	var copy := material.duplicate() as ShaderMaterial
+	if copy.has_meta("kit_key"):
+		_copies.append(copy)
+	return copy
+
+
 ## The grain shader with the textures of `source`; one shared material per source. `land` picks
 ## the atlas of that land ("" keeps the one of the model).
 static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:

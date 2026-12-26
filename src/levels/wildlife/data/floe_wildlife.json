@@ -1,0 +1,100 @@
+{
+ "groups": [
+  {
+   "kind": "bunting",
+   "x": 18,
+   "z": 204,
+   "r": 8,
+   "count": 6,
+   "why": "Zigoli sul cippo e sul tronco coi funghi all'inizio della strada del ghiaccio: beccano i semi che il vento ferma contro le pietre"
+  },
+  {
+   "kind": "snow_hare",
+   "x": 5,
+   "z": 122,
+   "r": 7,
+   "count": 2,
+   "why": "Lepri bianche fra muretto di zolle, muschio e sassifraga: è il pascolo più riparato lungo la strada del ghiaccio"
+  },
+  {
+   "kind": "gull",
+   "x": 34,
+   "z": 108,
+   "r": 7,
+   "count": 4,
+   "why": "Gabbiani sul relitto: è il legno più alto della riva e taglia il vento"
+  },
+  {
+   "kind": "crow",
+   "x": -2,
+   "z": 33,
+   "r": 7,
+   "count": 4,
+   "why": "Corvi attorno al falò e ai due stenditoi del pesce: aspettano gli avanzi"
+  },
+  {
+   "kind": "gull",
+   "x": -33,
+   "z": 20,
+   "r": 6,
+   "count": 5,
+   "why": "Gabbiani su molo, kayak e pali: seguono le barche che tornano con le reti"
+  },
+  {
+   "kind": "crow",
+   "x": 17,
+   "z": -38,
+   "r": 8,
+   "count": 3,
+   "why": "Corvi al campo sulla rupe, sullo stenditoio del pesce e sulle tende"
+  },
+  {
+   "kind": "bunting",
+   "x": 50,
+   "z": -110,
+   "r": 9,
+   "count": 5,
+   "why": "Zigoli al riparo del banco di neve, fra albero morto e fascio d'ossa, dove il vento non arriva"
+  },
+  {
+   "kind": "crow",
+   "x": 84,
+   "z": -56,
+   "r": 9,
+   "count": 2,
+   "why": "Due corvi sul tetto dell'avamposto vuoto: nessuno li scaccia più"
+  },
+  {
+   "kind": "bunting",
+   "x": 107,
+   "z": 41,
+   "r": 9,
+   "count": 5,
+   "why": "Zigoli sul tetto di zolle e sullo stenditoio della casa: la terra calda tiene libera l'erba secca"
+  },
+  {
+   "kind": "bunting",
+   "x": -27,
+   "z": -125,
+   "r": 8,
+   "count": 5,
+   "why": "Zigoli fra i tronchi portati dal mare: la corteccia tiene semi e insetti gelati"
+  },
+  {
+   "kind": "gull",
+   "x": -58,
+   "z": -64,
+   "r": 6,
+   "count": 4,
+   "why": "Gabbiani al campo sul mare gelato, attratti dai buchi da pesca aperti"
+  },
+  {
+   "kind": "snow_hare",
+   "x": -88,
+   "z": -216,
+   "r": 10,
+   "count": 2,
+   "why": "Lepri fra ceppi e cespugli prima della strada per Scrivenhold: pascolano dove la neve è sottile"
+  }
+ ]
+}

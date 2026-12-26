@@ -3,7 +3,11 @@ extends GdUnitTestSuite
 ## boards stay where they were, so the change of level does not redraw the wall.
 
 const PIECES: Array[String] = [
-	"coast_lee_shop", "coast_late_lane_gable", "hold_barge", "hold_canal_400_bridge"
+	"coast_lee_shop",
+	"coast_late_lane_gable",
+	"forest_loggers_house",
+	"hold_barge",
+	"hold_canal_400_bridge"
 ]
 ## A tenth of a millimetre.
 const STEP := Vector3.ONE * 0.0001

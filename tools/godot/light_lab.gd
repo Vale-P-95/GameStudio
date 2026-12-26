@@ -6,6 +6,9 @@
 ## A job is `<name>.job` holding {"out": folder, "views": views.json, "names": [view, ...],
 ## "lighting": light presets to use, "water": {parameter: value}, "look": {parameter: value} for
 ## every material that has it, "debanding": true or false}. Colours are "#rrggbb". When it is done
+## "film": {"frames": 48, "warm": 72, "step": 1} takes each view as a row of pictures
+## `<view>_000.jpg`, after `warm` undrawn frames in which animals and wind get going; start Godot
+## with `--fixed-fps 24`. When it is done
 ## the job becomes `<name>.done`. A file called `stop` ends the lab. `land` and the views are those
 ## of land_views.
 extends "res://tools/godot/land_views.gd"
@@ -66,8 +69,30 @@ func _run(path: String) -> void:
 	var views: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(job["views"]))
 	for view_name: String in job.get("names", views.keys()):
 		await _settle_sky(views[view_name])
-		await _shoot(_camera, views[view_name], "%s/%s.png" % [job["out"], view_name])
+		if job.has("film"):
+			await _film(views[view_name], "%s/%s" % [job["out"], view_name], job["film"])
+		else:
+			await _shoot(_camera, views[view_name], "%s/%s.png" % [job["out"], view_name])
 	DirAccess.rename_absolute(path, path.get_basename() + ".done")
+
+
+## A row of pictures of one view, a clock tick apart: what moves is judged on a film.
+func _film(view: Dictionary, path: String, film: Dictionary) -> void:
+	_aim(_camera, view)
+	# Needs --fixed-fps: undrawn frames are very short.
+	RenderingServer.render_loop_enabled = false
+	for i in int(film.get("warm", 72)):
+		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
+	for i in SETTLE_FRAMES:
+		await get_tree().process_frame
+	for ring in _world.ground.grass:
+		ring.finish()
+	for i in int(film["frames"]):
+		for k in int(film.get("step", 1)):
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_jpg("%s_%03d.jpg" % [path, i], 0.9)
+	print("filmed ", path)
 
 
 ## The sky lights the land through a small cube painted a face at a time: with the hour of the

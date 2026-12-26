@@ -3,7 +3,9 @@
 GH_X, GH_Y, GH_S = 3.3, 3.2, 3.2                                                                  # base di pietra: mezza larghezza, mezza profondita', altezza
 GH_X2, GH_Y2, GH_Z2 = 3.55, 3.40, 3.42; GH_ZT = GH_Z2+2.9                                         # primo piano: pareti, pavimento, soffitto
 GH_XE, GH_ZE, GH_ZR = 5.2, 5.72, 15.52; GH_YF, GH_YB, GH_RAKE = -GH_Y2-1.0, GH_Y2+.7, .55         # tetto: gronda, colmo, sporti; RAKE = quanto il colmo si protende oltre la gronda
-GH_BEAM, GH_DARK, GH_TRIM, GH_RAIL = '#B87650', '#97604A', '#B4704A', '#C98E5E'
+GH_BEAM, GH_DARK, GH_TRIM, GH_RAIL = '#B65C36', '#A04E30', '#AC4C28', '#C07440'                      # travi rosse della tavola
+GH_GOLD, GH_LAP = ('#D08C4C', '#C27C3E', '#DC9C5A', '#B87238', '#CC8646'), ('#A0603A', '#925430', '#AC6C40', '#8A5034')   # assi dorate; assi a scandola del timpano dietro
+GH_GREY = ('#A89A8C', '#8E857C', '#B4A592', '#7F7A78', '#9C8E80', '#867C74')                         # pietre tonde della base
 
 
 def _gh_sub(R): return random.Random(R.randrange(1 << 30))
@@ -69,195 +71,302 @@ def _gh_curve(K, n):
     return Q+[K[-1]]
 
 
-def _gh_boards(mb, R, a, b, zb, gaps=(), w=.34):
-    """Parete di assi verticali da a a b (piante) che sale fino al tetto, col taglio in testa che segue la falda. gaps = (s0, s1, z0, z1) lungo la parete."""
-    a, b = Vector((*a, 0)), Vector((*b, 0)); L = (b-a).length; n = round(L/L3(w, w*1.8, w*3.4)); rz = math.degrees(math.atan2(b.y-a.y, b.x-a.x)); W = L/n; G = sorted(gaps, key=lambda g: g[2])
+def _gh_strip(mb, r, s0, s1, z0, za, zb, y, col, off):
+    """Un'asse verticale vista da fuori: faccia piana e, da vicino, i due spigoli smussati che scendono nella fuga. La vena si specchia ogni 2,2 m, non si stira."""
+    e = min(.022, (s1-s0)*.2); X = [(s0, .05, .34), (s0+e, 0, 1.), (s1-e, 0, 1.04), (s1, .05, .34)] if C.lod == 0 else [(s0+.007, 0, .97), (s1-.007, 0, 1.)]
+    zt = min(za, zb); Z = [z0]+([z for z in (off+2.2*k for k in range(-2, 9)) if z0+.05 < z < zt-.05] if C.lod < 2 else [])+[None]; vs, us, cs = [], [], []; m = len(X)
+    for z in Z:
+        for x, d, c in X: q = lerp(za, zb, (x-s0)/(s1-s0)) if z is None else z; vs.append((x, y+d, q)); us.append(uv(r, tri_wave((q-off)/2.2) if C.lod < 2 else min(1, (q-z0)/2.6), .06+.88*(x-s0)/(s1-s0))); cs.append(c)
+    with tint(mb, col): mb.add(vs, [(j*m+i, j*m+i+1, (j+1)*m+i+1, (j+1)*m+i) for j in range(len(Z)-1) for i in range(m-1)], us, cs, smooth=False)
+
+
+def _gh_boards(mb, seed, a, b, zb, gaps=(), w=.40, top=None, cols=GH_GOLD):
+    """Parete di assi verticali da a a b (piante) che sale fino al tetto (o a top), col taglio in testa che segue la falda. gaps = (s0, s1, z0, z1) lungo la parete.
+    Il sorteggio dipende dal seme: i tre modelli hanno le stesse assi. Attorno ai vani le assi si tagliano a misura."""
+    R = random.Random(seed); a, b = Vector((*a, 0)), Vector((*b, 0)); L = (b-a).length; n = round(L/w); rz = math.degrees(math.atan2(b.y-a.y, b.x-a.x)); zt = lambda s: top or (lambda p: _gh_z(p.x, p.y)-.09)(a.lerp(b, s/L))
+    S_ = [0.]+[L*(i+R.uniform(-.17, .17))/n for i in range(1, n)]+[L]
     with put(mb, a.x, a.y, 0, rz):
-        for i in range(n):
-            s = (i+.5)*W; p = a.lerp(b, s/L); zt = _gh_z(p.x, p.y)-.09; Z = [zb]+[q for g in G if g[0]-W*.35 < s < g[1]+W*.35 for q in g[2:]]+[zt]
-            with tint(mb, R.choice(('#C08A58', '#AC7649', '#CC9862', '#B67E50'))):
+        for s0, s1 in zip(S_, S_[1:]):
+            col, y, off, r = R.choice(cols), -R.uniform(0, .022), R.uniform(0, 2.2), R.choice(W_PAINT); E = sorted({s0, s1, *[q for g in gaps for q in g[:2] if s0+.02 < q < s1-.02]})
+            for c0, c1 in zip(E, E[1:]):
+                Z = [zb]+[q for g in sorted(gaps, key=lambda g: g[2]) if g[0]-.02 < (c0+c1)/2 < g[1]+.02 for q in g[2:]]+[None]
                 for z0, z1 in zip(Z[::2], Z[1::2]):
-                    if z1-z0 < .06: continue
-                    k = len(mb.v); plank(mb, R, (s, -R.uniform(0, .02), (z0+z1)/2), (W*.955, .06, z1-z0), long=2, bev=.012)
-                    if z1 == zt:
-                        for v in mb.v[k:]:
-                            if v.z > z1-.03: v.z = _gh_z(v.x, v.y)-.09
-    c = mb.t if hasattr(mb, 't') else None; d = (b-a).normalized(); q = Vector((-d.y, d.x, 0))*.36; m = 14   # fondo scuro dietro le assi: chiude le fessure
+                    if (z1 or zt((c0+c1)/2))-z0 > .06: _gh_strip(mb, r, c0, c1, z0, z1 or zt(c0), z1 or zt(c1), y, col, off)
+    d = (b-a).normalized(); q = Vector((-d.y, d.x, 0))*.36; m = 14                                # fondo scuro dietro le assi: chiude le fessure
     lo, hi = [a.lerp(b, .004+.992*i/m)+q for i in range(m+1)], []
-    for p in lo: hi.append(Vector((p.x, p.y, _gh_z(p.x, p.y)-.13)))
+    for i, p in enumerate(lo): hi.append(Vector((p.x, p.y, top or _gh_z(p.x, p.y)-.13)))
     mb.add([p+Vector((0, 0, zb)) for p in lo]+hi, [(i, i+1, m+2+i, m+1+i) for i in range(m)], [uv(PLASTER, .3, .4)]*(2*m+2), [(.16, .10, .07)]*(2*m+2), smooth=False)
 
 
+def _gh_laps(mb, seed, y, z0, gap, cols=GH_LAP):
+    """Timpano dietro: assi orizzontali accavallate (ogni corso copre quello sotto), con i giunti sfalsati."""
+    R = random.Random(seed); g, za, zb = gap; Z = [lerp(z0, za, i/3) for i in range(3)]+[lerp(za, zb, i/3) for i in range(4)]
+    while Z[-1] < 14.6: Z.append(Z[-1]+R.uniform(.34, .42))
+    with put(mb, 0, y, 0, 180):
+        for k, (a, b) in enumerate(zip(Z, Z[1:])):
+            wa, wb = _gh_half(a+.09, y), _gh_half(b+.09, y); hole = za-.01 < (a+b)/2 < zb+.01; J = [c for c in ((-2.1, 0, 2.1) if k % 2 else (-3.0, -1.1, 1.1, 3.0)) if abs(c) < wb-.2 and not (hole and abs(c) < g+.2)]
+            E = [None]+sorted(J+([-g, g] if hole else []))+[1e9]
+            for c0, c1 in zip(E, E[1:]):
+                if hole and c0 == -g: continue
+                x0, t0 = (-wa, -wb) if c0 is None else (c0, c0); x1, t1 = (wa, wb) if c1 == 1e9 else (c1, c1); r = R.choice(W_PAINT); u = R.uniform(0, .5); d = R.uniform(.045, .065)
+                with tint(mb, R.choice(cols)): mb.add([(x0, 0, a-.02), (x1, 0, a-.02), (x1, -d, a-.02), (x0, -d, a-.02), (t1, -.006, b), (t0, -.006, b)], [(1, 0, 3, 2), (3, 2, 4, 5)], [uv(r, tri_wave(u+(x-x0)/2.2), v) for x, v in ((x0, .1), (x1, .1), (x1, .06), (x0, .06), (t1, .94), (t0, .94))], [.3, .3, 1., 1., .78, .78], smooth=False)
+    m = 14; q = [lerp(-1, 1, i/m)*(_gh_half(z0+.13, y)-.02) for i in range(m+1)]                     # fondo scuro
+    mb.add([(x, y-.36, z0) for x in q]+[(x, y-.36, max(z0+.01, _gh_z(x, y)-.13)) for x in q], [(i+1, i, m+1+i, m+2+i) for i in range(m)], [uv(PLASTER, .3, .4)]*(2*m+2), [(.16, .10, .07)]*(2*m+2), smooth=False)
+
+
+def _gh_log(mb, R, a, b, r0, r1=None, wob=.10, seg=None, ends=(1, 1)):
+    """Tronco del kit, piu' magro nei modelli lontani: meno tratti e teste di una faccia sola. Il sorteggio resta lo stesso."""
+    if C.lod == 2: r0 *= 1.22; r1 = r1 and r1*1.22                                              # sezione a tre lati: un poco piu' grossa, per lo stesso ingombro d'occhio
+    if C.lod: seg = 1 if C.lod == 2 or (Vector(b)-Vector(a)).length < 1.8 else min(seg or 9, 2)
+    k, k_ = len(mb.v), len(mb.f); log(mb, R, a, b, r0, r1, wob, seg, ends)
+    if C.lod < 2: return
+    a, b = Vector(a), Vector(b); d = (b-a).normalized(); c = (a+b)/2; o = max((Vector((math.copysign(1, c.x), 0, 0)), Vector((0, math.copysign(1, c.y), 0)), Vector((0, 0, -1))), key=lambda o: (abs(o.dot(d)) < .5)*(1+abs(c.x)/GH_X2 if o.x else 1+abs(c.y)/GH_Y2 if o.y else .5)); X = -(o-d*o.dot(d)).normalized(); Y = X.cross(d)
+    for q, (p, r_) in enumerate(((a, r0), (b, r1 or r0*.93))):                                     # la faccia piana guarda in fuori: la trave si vede larga quanto da vicino
+        for i in range(4): w = 2*math.pi*(i % 3)/3; mb.v[k+q*4+i] = mb.M @ (p+(X*math.cos(w)+Y*math.sin(w))*r_)
+    if any(o[j] and abs(abs(c[j])-w) < .13 and abs(a[j]-b[j]) < .1 for j, w in ((0, GH_X2), (1, GH_Y2))):   # trave dentro la parete: da lontano se ne vede solo la faccia in fuori
+        for L_ in (mb.f, mb.uv, mb.m, mb.sm): L_[k_:] = L_[k_+1:k_+2]
+        return
+    for q in range(ends[0]+ends[1]):
+        k = len(mb.f)-3*(ends[0]+ends[1])+q                                                       # tre spicchi -> un triangolo
+        f, g = mb.f[k], mb.f[k+1]; u, w = mb.uv[k], mb.uv[k+1]; x, y = [i for i in g if i not in f][0], None
+        mb.f[k] = [x if i == max(f) else i for i in f]; mb.uv[k] = [w[list(g).index(x)] if i == max(f) else z for i, z in zip(f, u)]
+        for L_ in (mb.f, mb.uv, mb.m, mb.sm): del L_[k+1:k+3]
+
+
+def _gh_bar(mb, R, c, size, long=0):
+    """Listello: smussato da vicino, scatola semplice da lontano."""
+    if C.lod == 0: plank(mb, R, c, size, long=long, bev=.014); return
+    k = 2-long; c = Vector(c); r = R.choice(W_PAINT); vs, us = [], []                             # davanti e i due fianchi lunghi: il resto non si vede
+    for e in (-1, 1):
+        for i, (o, y) in enumerate(((-1, 1), (-1, -1), (1, -1), (1, 1))): p = [0, y*size[1]/2, 0]; p[long] = e*size[long]/2; p[k] = o*size[k]/2; vs.append(c+Vector(p)); us.append(uv(r, .3*(e+1), .15+.2*i))
+    F = [(i, i+1, i+5, i+4) for i in range(3)]; mb.add(vs, F if long == 2 else [f[::-1] for f in F], us, [.9]*8, smooth=False)
+
+
+def _gh_win(mb, seed, w, h, nx, nz, door=False):
+    """Finestra accesa sul piano y = 0, davanzale a z = 0: vetri uno per uno, listelli, telaio grosso rosso, davanzale e architrave. Uguale nei tre modelli."""
+    R = random.Random(seed); o = getattr(mb, 't', None); mb.t = None; X, H = w/2, h
+    for i in range(nx):
+        for j in range(nz):
+            q = [(lerp(-X, X, (i+a)/nx), lerp(0, H, (j+b)/nz)) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]; e = R.uniform(.86, 1.10); cs, us = [], []
+            for x, z in q: g = math.exp(-((x/w)**2*2.6+(z/H-.42)**2*2.2)); cs.append(tuple(min(1.25, e*lerp(a, b, g)) for a, b in zip((.72, .27, .05), (1.18, .70, .22)))); us.append(uv(LITC, min(1, max(0, g*1.05+(e-.97)*1.2)), .5))
+            mb.add([(x, .05, z) for x, z in q], [(0, 1, 2, 3)], us, cs, smooth=False)
+    mb.t = o; r = W_PAINT[0]
+    with tint(mb, '#7A4630'):
+        for i in range(1, nx): t = .05 if (i*2 == nx and door) else .022; x = lerp(-X, X, i/nx); mb.add([(x-t, .05, 0), (x-t, .012, 0), (x+t, .012, 0), (x+t, .05, 0), (x-t, .05, H), (x-t, .012, H), (x+t, .012, H), (x+t, .05, H)], [(1, 2, 6, 5)]+([(0, 1, 5, 4), (2, 3, 7, 6)] if C.lod == 0 else []), [uv(r, q, v) for q in (0, .6) for v in (.1, .2, .3, .4)], [.6, 1, 1, .6]*2, smooth=False)
+        for j in range(1, nz): t = .020; z = lerp(0, H, j/nz); mb.add([(-X, .05, z-t), (X, .05, z-t), (X, .016, z-t), (-X, .016, z-t), (X, .016, z+t), (-X, .016, z+t), (X, .05, z+t), (-X, .05, z+t)], [(3, 2, 4, 5)]+([(0, 1, 2, 3)[::-1], (5, 4, 6, 7)] if C.lod == 0 else []), [uv(r, u, v) for u, v in ((0, .1), (.5, .1), (.5, .2), (0, .2), (.5, .3), (0, .3), (.5, .4), (0, .4))], [.6, .6, 1, 1, 1, 1, .8, .8], smooth=False)
+    with tint(mb, GH_DARK):
+        for sg in (-1, 1): _gh_bar(mb, R, (sg*(X+.045), -.035, H/2), (.13, .20, H+.02), 2)
+        _gh_bar(mb, R, (0, -.055, H+.065), (w+.40, .24, .15))
+        if not door: _gh_bar(mb, R, (0, -.085, -.055), (w+.36, .30, .11))
+
+
+def _gh_stones(mb, seed, w, z0, z1, d=.17, cols=GH_GREY):
+    """Muro di pietre grigie tonde da x = 0 a w (faccia verso -Y): stesse pietre nei tre modelli, a cuscino da vicino e piu' semplici da lontano."""
+    R = random.Random(seed); quad(mb, [(0, 0, z0), (w, 0, z0), (w, 0, z1), (0, 0, z1)], PLASTER, (.36, .29, .24)); z = z0
+    while z < z1-.05:
+        h = R.uniform(.42, .62); h = z1-z if z1-z-h < .24 else h; x = -.04
+        while x < w-.01:
+            q = R.uniform(.50, 1.12); q = w+.04-x if w+.04-x-q < .34 else q; a, b = q/2-.012, h/2-.012; c = min(a, b)*R.uniform(.26, .46); cx, cz = x+q/2, z+h/2+R.uniform(-.02, .02); r = R.choice([S_PAINT[k] for k in (0, 2, 3, 4, 6, 7)]); dd = d*R.uniform(.72, 1.0); e = R.uniform(.84, 1.); ju, jv = R.uniform(0, .3), R.uniform(0, .3)
+            P = [(a-c, -b), (a, -b+c), (a, b-c), (a-c, b), (-a+c, b), (-a, b-c), (-a, -b+c), (-a+c, -b)]; P = [(px*R.uniform(.93, 1.02), pz*R.uniform(.93, 1.02)) for px, pz in P]; lean_ = R.uniform(-.16, .16), R.uniform(-.12, .12); vs, us, cs = [], [], []
+            def ring(Q, k, y, g):                                                                 # anello del concio; la faccia pende un poco, mai due uguali
+                for px, pz in Q: vs.append((cx+px*k, -dd*y*(1+lean_[0]*px*k/a+lean_[1]*pz*k/b), cz+pz*k)); us.append(uv(r, ju+.35+.35*px*k/.5, jv+.35+.35*pz*k/.5)); cs.append(e*g*(1+.16*pz/b))
+            if C.lod == 0: P = [q for i in range(8) for q in ([P[i], tuple((P[i][j]+P[i+1][j])/2+math.copysign(c*.17, P[i][j]) for j in (0, 1))] if i % 2 == 0 else [P[i]])]   # da vicino gli angoli sono tondi
+            m = len(P)
+            if C.lod == 0: ring(P, 1., 0, .42); ring(P, .955, .66, .80); ring(P, .80, .97, 1.); vs.append((cx, -dd*1.04, cz)); us.append(uv(r, ju+.35, jv+.35)); cs.append(e*1.02); F = [(j*m+i, j*m+(i+1) % m, (j+1)*m+(i+1) % m, (j+1)*m+i) for j in range(2) for i in range(m)]+[(2*m+i, 2*m+(i+1) % m, 3*m) for i in range(m)]
+            elif C.lod == 1: ring(P, .985, .25, .60); ring([(px*.98, pz*.98) for px, pz in ((a, -b), (a, b), (-a, b), (-a, -b))], .78, .97, 1.); F = [(1, 2, 9, 8), (0, 1, 8), (3, 4, 10, 9), (2, 3, 9), (5, 6, 11, 10), (4, 5, 10), (7, 0, 8, 11), (6, 7, 11), (8, 9, 10, 11)]
+            else: ring([(a, -b), (a, b), (-a, b), (-a, -b)], .94, .8, .90); F = [(0, 1, 2, 3)]
+            with tint(mb, R.choice(cols)): mb.add(vs, F, us, cs)
+            x += q
+        z += h
+
+
 def _gh_moss(mb, R, f, L):
-    """Muschio a chiazze sulla falda: isole irregolari allungate lungo le assi, piu' fitte in gronda e al colmo; fra l'una e l'altra il legno resta nudo."""
-    q = L3(.22, .38, 1.0); nu, nv, nh = round(L/q), round(GH_LEN/q), L3(3, 1, 1); sd = R.uniform(0, 60); s01 = lambda x: (lambda t: t*t*(3-2*t))(min(1, max(0, x))); vs, cs, hs = [], [], []; up = L3(0, .02, .10)
-    dk, md, lt = hx('#36431E'), hx('#61752F'), hx('#A3AE4C')
-    for i in range(nu+1):
-        u = i/nu; x = u*L; drop = .34*max(.1, .5+.9*n3((x*1.9, sd, 0), 1.)+.3*n3((x*5.5, sd, 3), 1.))
-        for j in range(-nh, nv+1):
-            v = max(0, j/nv); y = v*GH_LEN; uu, vv = min(.99, max(.01, u)), min(.99, max(.01, v)); o = f(u, v); du, dv = f(uu+.01, vv)-f(uu-.01, vv), f(uu, vv+.01)-f(uu, vv-.01); nn = du.cross(dv).normalized(); nn = nn if nn.z > 0 else -nn
-            m = 1.05*n3((x/.85, y/2.3, sd), 1.)+.45*n3((x*1.9, y*.9, sd+9), 1.)+.55*s01((v-.93)/.07)+.62*s01((.13-v)/.13)-.06; h = s01(m/.24); g = .5+.5*n3((x*3.6, y*3.6, sd+2), 1.)
-            t = lerp(-.02, .10+up, h)+h*(.03+.06*g); p = o+nn*t
-            if j <= 0: e = -j/nh; out = -dv.normalized(); p = o+nn*t*(1-.4*e)+out*(.17+.04*e)+Vector((0, 0, -drop*e))
-            vs.append(p); hs.append(h); s_ = min(1, max(0, .22+.62*g*h+.28*n3((x, y, sd+6), 1.3)-(.25*e if j < 0 else 0))); c = [lerp(a, b, s_*2) for a, b in zip(dk, md)] if s_ < .5 else [lerp(a, b, s_*2-1) for a, b in zip(md, lt)]; cs.append(tuple(z*lerp(.62, 1, h) for z in c))
-    w = nv+nh+1; F = [(a, a+w, a+w+1, a+1) for i in range(nu) for j in range(w-1) for a in (i*w+j,) if hs[a]+hs[a+w]+hs[a+w+1]+hs[a+1] > .7]
-    if not F: return
-    a, b, c = (vs[k] for k in F[len(F)//2][:3]); F = [g[::-1] for g in F] if (b-a).cross(c-a).z < 0 else F; use = sorted({k for g in F for k in g}); ix = {k: i for i, k in enumerate(use)}; o_ = getattr(mb, 't', None); mb.t = None; rs = S_PAINT[R.choice((0, 3, 4))]
-    mb.add([vs[k] for k in use], [tuple(ix[k] for k in g) for g in F], [uv(rs, tri_wave(k//w/nu*L/.8), tri_wave(k % w/nv*GH_LEN/.8)) for k in use], [cs[k] for k in use]); mb.t = o_; top = [k for k in use if hs[k] > .85]
-    for _ in range(L3(200, 40, 0) if top else 0):                                                 # fili d'erba radi che rompono il bordo
-        p = vs[R.choice(top)]; blade(mb, R, (p.x+R.gauss(0, .06), p.y+R.gauss(0, .06), p.z-.02), R.uniform(.06, .17), L3(.022, .05, .09), R.uniform(.3, 1.3), R.uniform(0, 6.28), 2, R.uniform(.4, .75))
+    """Muschio a cuscini, con le tinte delle altre case: fitto in gronda (dove scende oltre il bordo) e lungo il colmo, rado sulla falda. Stessi cuscini nei tre modelli."""
+    def at(x, y):
+        u = min(.985, max(.015, x/L)); v = max(0, min(1, y/GH_LEN)); N = swoop_n(f, u, v)
+        if y >= 0: return f(u, v)+N*(.10 if y > .3 else .13), N
+        out = (f(u, 0)-f(u, .03)).normalized(); q = -y; return f(u, 0)+N*.13+out*min(q, .24)-Vector((0, 0, 1))*max(0, min(q, .52)-.24), N if q < .12 else (N+out*2).normalized()
+    x = R.uniform(.35, .6)
+    while x < L-.3: a = R.uniform(.34, .95); roof_moss(mb, R, at, x, R.uniform(-.02, .24), a, R.uniform(.26, .66), R.uniform(.055, .085)); x += a*R.uniform(1.0, 2.0)
+    x = R.uniform(.5, .8)
+    while x < L-.4: a = R.uniform(.32, .95); roof_moss(mb, R, at, x, GH_LEN-R.uniform(.25, .75), a, R.uniform(.24, .75), R.uniform(.05, .08)); x += a*R.uniform(1.0, 2.2)
+    for i in range(9): roof_moss(mb, R, at, L*(i+R.uniform(.2, .8))/9, GH_LEN*R.uniform(.14, .86), R.uniform(.16, .34), R.uniform(.35, .85), .07)
 
 
 def _gh_roof(mb, R, sg):
-    """Una falda: assi scure a corsi, tavolato sotto, arcarecci e puntoni a vista, tavola di bordo sagomata che finisce arricciata in gronda."""
-    f = _gh_falda(sg); L = GH_YB-GH_YF+.4; n, K = L3(18, 11, 5), L3(8, 8, 6); up = Vector((0, 0, 1)); m = L3(16, 8, 6)
+    """Una falda: assi larghe verde-brune a corsi accavallati (tinte ROOF_CD delle altre case), tavolato sotto, arcarecci e puntoni a vista, tavola di bordo rossa che finisce in un ricciolo."""
+    f = _gh_falda(sg); L = GH_YB-GH_YF+.4; n, K = 19, 6; up = Vector((0, 0, 1)); W_ = random.Random(77+sg)
     fl = (f(.6, .4)-f(.4, .4)).cross(f(.5, .5)-f(.5, .3)).z < 0
-    for g, o in ((fl, -.03), (not fl, -.11)): sheet(mb, lambda u, v, o=o: _gh_off(f, u, v, o), L3(8, 5, 4), m, W_NAT[1], .55, lambda u, v: (tri_wave(u*4), tri_wave(v*5)), flip=g)
+    for g, o in ((fl, -.05), (not fl, -.11))[C.lod == 2:]: sheet(mb, lambda u, v, o=o: _gh_off(f, u, v, o), 4, L3(12, 8, 6), W_NAT[1], .38 if o > -.1 else .62, lambda u, v: (tri_wave(v*5), .06+.88*tri_wave(u*4)), flip=g)
+    V = [0]+[(k+.72)/(K-.28) for k in range(K)]; S_ = L3((0, .45, .86, 1.), (0, .5, 1.), (0, 1.)); o_ = getattr(mb, 't', None)
     for k in range(K):
-        for i in range(n):
-            u = (i+.5)/n; v0 = max(0, (k-.16)/K+R.uniform(-.018, .018)) if k else 0; v1 = (k+1)/K; a, b = f(u, v0), f(u, v1); sd = f(u+.02, (v0+v1)/2)-f(u-.02, (v0+v1)/2); w = (f((i+1)/n, v0)-f(i/n, v0)).length; nn = sd.cross(b-a).normalized(); nn = nn if nn.z > 0 else -nn
-            if k == 0: a -= (b-a).normalized()*R.uniform(.03, .16)
-            a += nn*(.085+R.uniform(0, .035)); b += nn*.03
-            with tint(mb, R.choice(('#6E6A46', '#5C5F3E', '#7C724C', '#565A3C', '#86764E', '#646B48'))): lay(mb, R, a, b, w*R.uniform(.92, .985), .06, sd)
-    _gh_moss(mb, _gh_sub(R), f, L)
-    k = L3(20, 9, 0)                                                                              # assito trasversale sotto lo sporto davanti, come nella tavola
+        for i in range(n):                                                                        # un'asse: testa spessa in ombra, spigoli smussati, coda infilata sotto il corso di sopra
+            r = W_.choice(W_PAINT); mb.t = hx(W_.choice(ROOF_CD)); uc = (i+.5+W_.uniform(-.05, .05))/n; du = .5/n*W_.uniform(.90, .99)*L3(1, 1, 1.26); sl = W_.uniform(.04, .24) if k == 0 else W_.uniform(-.20, .26); h0 = (.12 if k else .08)+W_.uniform(0, .045); e = W_.uniform(.84, 1.08); u0, w0 = W_.uniform(0, .4), W_.uniform(0, .45); sk = [W_.uniform(-.02, .02) for _ in (0, 1)]; gr = W_.uniform(0, 1) < .3; t = .095
+            J = len(S_) if k < 3 or C.lod == 0 else 2; Lr = (V[k+1]-V[k])*GH_LEN; v0 = V[k]-(sl/GH_LEN if k else 0); v1 = min(1, V[k+1]+.03); vs, us, cs = [], [], []
+            for j, s_ in enumerate(S_ if J == len(S_) else (0, 1.)):
+                v = lerp(v0, v1, s_); a, b = f(max(0, uc-du), v), f(min(1, uc+du), v); N = swoop_n(f, uc, v); d = (f(uc, 0)-f(uc, .03)).normalized()*(sl if k == j == 0 else 0); h = lerp(h0, .022, s_); a, b = a+d+N*(h+sk[0]*(1-s_)), b+d+N*(h+sk[1]*(1-s_)); q = (b-a)*.10; c = {0: 1.10, .45: 1., .5: .98, .86: .88, 1.: .40}[s_] if J > 2 else (1.08, .74)[j]; g = (lerp(1, .86, s_), 1.04, lerp(1, .74, s_)) if gr else (1, 1, 1)
+                P_, D, T = ([a-N*t, a-N*.014, a+q, b-q, b-N*.014, b-N*t], (.34, .62, 1., 1., .62, .34), (0, .05, .1, .9, .95, 1)) if C.lod == 0 else ([a, b], (.95, 1.), (.05, .95))
+                vs += P_; cs += [tuple(e*c*x*z for z in g) for x in D]; us += [uv(r, u0+s_*Lr/2.4, w0+.5*x) for x in T]
+            m = len(vs)//J; F = [(j*m+x, j*m+x+1, (j+1)*m+x+1, (j+1)*m+x) for j in range(J-1) for x in range(m-1)]+([(m-1, 0, m, 2*m-1)] if k == 0 and C.lod == 0 else [])
+            p = F[(m-1)//2]; pos = (vs[p[1]]-vs[p[0]]).cross(vs[p[2]]-vs[p[0]]).dot(swoop_n(f, uc, max(.02, v0))) > 0; mb.add(vs, F if pos else [x[::-1] for x in F], us, cs, smooth=False)
+            N = swoop_n(f, uc, v0); B = vs[:m] if m > 2 else [vs[0]-N*t, vs[0], vs[1], vs[1]-N*t]; m = len(B); mb.add(B, [tuple(range(m))[::-1] if pos else tuple(range(m))], [uv(r, u0+.05*(x in (0, m-1)), w0+.5*x/(m-1)) for x in range(m)], [e*(.80 if 0 < x < m-1 else .46) for x in range(m)], smooth=False)
+    mb.t = o_; _gh_moss(mb, random.Random(140+sg), f, L)
+    k = 14                                                                                        # assito chiaro sotto lo sporto davanti: un listone per corso, visto solo da sotto
     for i in range(k):
-        v = .02+.95*(i+.5)/k; a = _gh_off(f, 0, v, -.125); p = f(0, v); b = a+Vector((0, -GH_Y2+.05-a.y, _gh_z(p.x, -GH_Y2)-p.z)); d = f(0, v+.02)-f(0, v-.02)
-        with tint(mb, R.choice(('#8A6A46', '#7A5C3E', '#96744C'))): lay(mb, R, a, b, .95*GH_LEN/k*.95, .035, d)
+        c = []
+        for v in (.015+.96*(i+.04)/k, .015+.96*(i+.96)/k): a = _gh_off(f, 0, v, -.125); p = f(0, v); c += [a, a+Vector((0, -GH_Y2+.05-a.y, _gh_z(p.x, -GH_Y2)-p.z))]
+        Q = [c[0], c[1], c[3], c[2]]; N = (Q[1]-Q[0]).cross(Q[2]-Q[0]); Q = Q if N.x*sg < 0 else Q[::-1]
+        with tint(mb, W_.choice(('#B48250', '#A47244', '#C08E5A'))): mb.add(Q, [(0, 1, 2, 3)], [uv(W_PAINT[i % len(W_PAINT)], x, y) for x, y in ((.1, .1), (.6, .1), (.6, .9), (.1, .9))], [W_.uniform(.8, 1.)]*4, smooth=False)
     with tint(mb, GH_BEAM):
-        for i in range(L3(10, 6, 0)): u = (i+.7)/(L3(10, 6, 0)+.4); log(mb, R, f(u, .015)-up*.20, f(u, .165)-up*.25, .065, wob=.12, seg=1)   # puntoni sotto la gronda
-        for v in L3((.07, .36, .62, .84), (.07, .36, .62, .84), (.36, .84)):                                                            # arcarecci: escono dal timpano e reggono le tavole di bordo
+        for i in range(8): u = (i+.7)/8.4; _gh_log(mb, R, f(u, .015)-up*.20, f(u, .165)-up*.25, .072, wob=.12, seg=1)                             # puntoni sotto la gronda
+        for v in (.07, .36, .62, .84):                                                            # arcarecci: escono dal timpano e reggono le tavole di bordo
             g, h = f(0, v), f(1, v); p, q = _gh_off(f, 0, v, -.21), _gh_off(f, 1, v, -.21); y = Vector((0, 1, 0)); w = .10 if v > .1 else .12
-            log(mb, R, p+y*.02, Vector((p.x, -GH_Y2+.2, p.z+_gh_z(g.x, -GH_Y2)-g.z)), w, w*.95, wob=.12, seg=2); log(mb, R, Vector((q.x, GH_Y2-.2, q.z+_gh_z(h.x, GH_Y2)-h.z)), q-y*.02, w, w*.95, wob=.12, seg=2)
-        log(mb, R, f(.01, 0)-up*.16, f(.5, 0)-up*.16, .10, wob=.10, ends=(0, 0)); log(mb, R, f(.5, 0)-up*.16, f(.99, 0)-up*.16, .10, wob=.10, ends=(0, 0))   # trave di gronda
-    for u, dy in ((0, -.08), (1, .08)):
-        J = L3(15, 9, 6); E = [f(u, .995*i/J)+Vector((0, dy, -.06)) for i in range(J+1)]; e = E[0]; h = [e+Vector((sg*a, 0, b)) for a, b in ((.72, .78), (.93, .46), (.80, .13), (.42, -.06))]; Q = _gh_curve(h+[e], L3(3, 2, 1))[:-1]; k = len(Q)
-        _gh_sweep(mb, R, Q+E, [lerp(.15, .25, min(1, 1.3*i/k))+.05*(i == 0) for i in range(k)]+[lerp(.25, .20, i/J) for i in range(J+1)], [.13]*(k+J+1), (0, 1, 0))
-        if C.lod < 2: Q2 = [p+Vector((0, math.copysign(.10, dy), 0)) for p in E]; _gh_sweep(mb, R, [p+(E[min(J, i+1)]-E[max(0, i-1)]).normalized().cross(Vector((0, sg, 0)))*-.13 for i, p in enumerate(Q2)], [.055]*(J+1), [.07]*(J+1), (0, 1, 0), GH_DARK)   # listello di rinforzo sul bordo alto
+            _gh_log(mb, R, p+y*.02, Vector((p.x, -GH_Y2+.2, p.z+_gh_z(g.x, -GH_Y2)-g.z)), w, w*.95, wob=.12, seg=2, ends=(0, 0)); _gh_log(mb, R, Vector((q.x, GH_Y2-.2, q.z+_gh_z(h.x, GH_Y2)-h.z)), q-y*.02, w, w*.95, wob=.12, seg=2, ends=(0, 0))
+        _gh_log(mb, R, f(.01, 0)-up*.16, f(.5, 0)-up*.16, .10, wob=.10, ends=(0, 0)); _gh_log(mb, R, f(.5, 0)-up*.16, f(.99, 0)-up*.16, .10, wob=.10, ends=(0, 0))   # trave di gronda
+    for u, dy in ((0, -.10), (1, .10)):                                                           # tavole di bordo grosse: scendono dal colmo e si avvolgono in un ricciolo scolpito
+        J = L3(15, 10, 6); E = [f(u, .995*(i/J)**1.15)+Vector((0, dy, -.05)) for i in range(J+1)]; e = E[0]; H = L3(13, 10, 7); Q = []
+        for i in range(H): q = i/H; w = math.radians(lerp(232, -84, q)); r_ = lerp(.17, .50, q**.8); Q.append(e+Vector((sg*(.40+r_*math.cos(w)), 0, .46+r_*math.sin(w))))
+        _gh_sweep(mb, R, Q+E, [lerp(.10, .29, (i/H)**.7) for i in range(H)]+[lerp(.30, .23, i/J) for i in range(J+1)], [lerp(.13, .16, i/H) for i in range(H)]+[.16]*(J+1), (0, 1, 0))
+        S = Vector((0, sg, 0)); Q2 = [p+Vector((0, math.copysign(.12, dy), 0)) for p in E]; _gh_sweep(mb, R, [p+(E[min(J, i+1)]-E[max(0, i-1)]).normalized().cross(S)*-.17 for i, p in enumerate(Q2)], [.065]*(J+1), [.09]*(J+1), (0, 1, 0), '#D07A48')   # listello chiaro sul bordo alto
 
 
 def _gh_ridge(mb, R):
-    """Trave di colmo insellata: davanti prosegue in un grande corno che si alza e si piega in avanti, dietro in uno piccolo."""
-    n = L3(12, 8, 6); y0, y1 = GH_YF-GH_RAKE, GH_YB+.15; A = [Vector((0, lerp(y0, y1, i/n), _gh_z(0, lerp(y0, y1, i/n))+.10)) for i in range(n+1)]; k = L3(4, 2, 2)
-    F = _gh_curve([A[0]+Vector((0, a, b)) for a, b in ((-1.42, 1.62), (-1.22, 1.16), (-.88, .70), (-.45, .28))]+[A[0]], k)[:-1]; B = _gh_curve([A[-1]]+[A[-1]+Vector((0, a, b)) for a, b in ((.36, .16), (.58, .50), (.50, .84))], k)[1:]
-    q, r = len(F), len(B); W = [lerp(.25, .37, i/q)+.06*(i == 0) for i in range(q)]+[.33-.10*min(1, i/3) for i in range(n+1)]+[lerp(.22, .13, (i+1)/r) for i in range(r)]
-    _gh_sweep(mb, R, F+A+B, W, [lerp(.22, .25, i/q) for i in range(q)]+[.23]+[.20]*n+[lerp(.18, .12, (i+1)/r) for i in range(r)], (1, 0, 0))
-    if C.lod < 2:                                                                                 # fasciature di corda dove il corno esce dal colmo, e cunei di legno che lo stringono
-        for t in (.02, .30): p = A[0].lerp(A[1], t); _gh_sweep(mb, R, [p+Vector((0, -.06, .01)), p+Vector((0, .06, -.01))], [.355]*2, [.265]*2, (1, 0, 0), '#6E4A34')
+    """Trave di colmo insellata: davanti prosegue in un grande corno che si alza e si arriccia in avanti, dietro in uno piu' piccolo; muschio a cavallo."""
+    n = L3(12, 8, 6); y0, y1 = GH_YF-GH_RAKE, GH_YB+.15; A = [Vector((0, lerp(y0, y1, i/n), _gh_z(0, lerp(y0, y1, i/n))+.10)) for i in range(n+1)]; k = L3(4, 3, 1)
+    F = _gh_curve([A[0]+Vector((0, a, b)) for a, b in ((-1.22, 1.30), (-1.42, 1.32), (-1.50, 1.52), (-1.32, 1.70), (-1.06, 1.52), (-.92, 1.10), (-.70, .66), (-.38, .27))]+[A[0]], k)[:-1]; B = _gh_curve([A[-1]]+[A[-1]+Vector((0, a, b)) for a, b in ((.34, .14), (.54, .44), (.52, .78), (.34, .84), (.28, .66))], k)[1:]
+    q, r = len(F), len(B); W = [lerp(.085, .37, (i/q)**.9) for i in range(q)]+[.36-.12*min(1, i/3) for i in range(n+1)]+[lerp(.22, .075, (i+1)/r) for i in range(r)]
+    _gh_sweep(mb, R, F+A+B, W, [lerp(.13, .26, (i/q)**.7) for i in range(q)]+[.25]+[.21]*n+[lerp(.19, .10, (i+1)/r) for i in range(r)], (1, 0, 0))
+    for t in (.02, .30): p = A[0].lerp(A[0]+(A[-1]-A[0])/12, t); _gh_sweep(mb, R, [p+Vector((0, -.06, .01)), p+Vector((0, .06, -.01))], [.355]*2, [.275]*2, (1, 0, 0), '#6E4A34')   # fasciature dove il corno esce dal colmo
+    W_ = random.Random(9)
+    for t in (.24, .41, .55, .74, .88): roof_moss(mb, W_, lambda x, y: (Vector((max(-.17, min(.17, y)), x, _gh_z(0, x)+.335-max(0, abs(y)-.16))), Vector((max(-.5, min(.5, y*2)), 0, 1)).normalized()), lerp(y0, y1, t)+W_.uniform(-.1, .1), 0, W_.uniform(.30, .60), .24, .08)
 
 
-def _gh_rail(mb, R, *a):
-    with tint(mb, GH_RAIL): rail(mb, R, *a)
+def _gh_rail(mb, R, a, b, h=.95, k=6, first=0):
+    """Parapetto robusto, leggibile da lontano: ritti grossi che passano il corrimano, corrente a meta' e uno basso. first = 1 se il primo ritto c'e' gia'."""
+    a, b = Vector(a), Vector(b); U = Vector((0, 0, h)); g = L3(1., 1.03, 1.)
+    with tint(mb, GH_RAIL): _gh_log(mb, R, a+U, b+U, .080*g, wob=.1, seg=max(2, k//2)); _gh_log(mb, R, a+U*.56, b+U*.56, .045*g, wob=.1, seg=2, ends=(0, 0)); _gh_log(mb, R, a+U*.18, b+U*.18, .045*g, wob=.1, seg=2, ends=(0, 0))
+    with tint(mb, GH_BEAM): [_gh_log(mb, R, p-Vector((0, 0, .05)), p+U*1.13, .078*g, wob=.1, seg=1) for i in range(first, k+1) for p in (a+(b-a)*i/k,)]
 
 
 def _gh_bracket(mb, R, a, b, r=.12):
     """Mensolone: saettone grosso con la testa a cuscino sotto la trave che regge."""
-    log(mb, R, a, b, r, r*.92, wob=.13, seg=2)
+    _gh_log(mb, R, a, b, r, r*.92, wob=.13, seg=2, ends=(C.lod < 2, C.lod < 2))
 
 
 def _gh_base(mb, R):
-    """Base di pietra a conci sbozzati, cantonali, porta turchese ad arco, finestrelle accese."""
+    """Base di pietre grigie tonde, cantonali, porta turchese ad arco, finestrelle accese."""
     X, Y, S = GH_X, GH_Y, GH_S+.12
-    with rough():
-        for i, (x, y, rz, w, z0) in enumerate(((-X, -Y, 0, 2*X, -.35), (X, -Y, 90, 2*Y, -.35), (X, Y, 180, 2*X, -.35), (-X, Y, -90, 2*Y, -1.45))):
-            r = _gh_sub(R)
-            with put(mb, x, y, 0, rz), tint(mb, ('#A9A6AE', '#A09EA8', '#A6A2A8', '#9C9AA6')[i]): 
-                k = dict(row=L3((.34, .52), (.42, .60), (.7, .9)), wd=L3((.50, 1.05), (.7, 1.2), (1.5, 2.1)), d=.15); g = .74
-                if i: stone_wall(mb, r, w, S, z0=z0, **k); continue
-                stone_wall(mb, r, w/2-g, S, z0=z0, **k)                                           # fronte: due spalle e la fascia sopra l'arco, cosi' i conci arrivano fino alla porta
-                with put(mb, w/2+g, 0, 0): stone_wall(mb, r, w/2-g, S, z0=z0, **k)
-                with put(mb, w/2-g, 0, 0): stone_wall(mb, r, 2*g, S, z0=2.34, **k); quad(mb, [(0, 0, 1.2), (2*g, 0, 1.2), (2*g, 0, 2.36), (0, 0, 2.36)], PLASTER, (.36, .29, .24)); [chunk(mb, r, (g+q*.63, -.03, 2.20), (.24, .20, .26), False, False) for q in (-1, 1)]
-        for sx in (-1, 1):                                                                        # cantonali alternati
-            for sy in (-1, 1):
-                n = L3(7, 7, 3)
-                for i in range(n):
-                    with tint(mb, R.choice(('#B4AFB2', '#A29FA8', '#ABA6A8'))): chunk(mb, R, (sx*(X-.04), sy*(Y-.04), (i+.45)*S/n), (.62 if i % 2 else .44, .44 if i % 2 else .62, S/n*.97), False, False)
+    for i, (x, y, rz, w, z0) in enumerate(((-X, -Y, 0, 2*X, -.35), (X, -Y, 90, 2*Y, -.35), (X, Y, 180, 2*X, -.35), (-X, Y, -90, 2*Y, -1.45))):
+        g = .74
+        with put(mb, x, y, 0, rz):
+            if i: _gh_stones(mb, 30+i, w, z0, S); continue
+            _gh_stones(mb, 30, w/2-g, z0, S)                                                      # fronte: due spalle e la fascia sopra l'arco, cosi' le pietre arrivano fino alla porta
+            with put(mb, w/2+g, 0, 0): _gh_stones(mb, 35, w/2-g, z0, S)
+            with put(mb, w/2-g, 0, 0): _gh_stones(mb, 36, 2*g, 2.34, S); quad(mb, [(0, 0, 1.2), (2*g, 0, 1.2), (2*g, 0, 2.36), (0, 0, 2.36)], PLASTER, (.36, .29, .24)); W_ = random.Random(4); [chunk(mb, W_, (g+q*.63, -.03, 2.20), (.24, .20, .26), False, False) for q in (-1, 1)]
+    for sx in (-1, 1):                                                                            # cantonali alternati
+        for sy in (-1, 1):
+            W_ = random.Random(50+sx+3*sy); n = 5; k = len(mb.f)
+            for i in range(n):
+                with tint(mb, W_.choice(('#B8AA98', '#A09488', '#AC9E8E'))): chunk(mb, W_, (sx*(X-.04), sy*(Y-.04), (i+.45)*S/n), (.66 if i % 2 else .46, .46 if i % 2 else .66, S/n*.98), False, C.lod == 0)
+            mb.sm[k:] = [True]*(len(mb.f)-k)                                                      # tondi come le altre pietre
     for sy in (-1, 1):                                                                            # testate del muro sotto il ballatoio, dove la roccia puo' mancare
         for i in range(3):
-            with tint(mb, R.choice(('#8E8A92', '#98949C'))): chunk(mb, R, (-X+.22, sy*(Y-.20), -.22-.44*i), (.72, .70, .46), False, False)
+            with tint(mb, ('#A9A198', '#B4ABA0', '#9C968F')[i]): chunk(mb, R, (-X+.22, sy*(Y-.20), -.22-.44*i), (.72, .70, .46), False, False)
     with put(mb, 0, -Y-.12, .02): door(mb, R, 1.05, 2.05, arch=True, col=TEAL)
     for sg in (-1, 1):
-        with put(mb, sg*(X+.12), -.55, 1.25, 90*sg): win(mb, R, .72, .86, frame='#8A5A3C', lit=True)
-        with put(mb, sg*(X+.12), -.55, 0, 90*sg), tint(mb, GH_DARK): plank(mb, R, (0, -.05, 2.20), (1.14, .20, .17)); plank(mb, R, (0, -.08, 1.19), (1.06, .24, .10))
+        with put(mb, sg*(X+.17), -.55, 1.25, 90*sg): _gh_win(mb, 60+sg, .72, .86, 2, 2)
 
 
 def _gh_first(mb, R):
     """Primo piano di assi sporgente sulla base, con travi a vista, finestre accese e il balcone grande."""
-    X, Y, S, X2, Y2, Z2, ZT = GH_X, GH_Y, GH_S, GH_X2, GH_Y2, GH_Z2, GH_ZT; yf, yb = -Y2, -Y2-1.3; q = _gh_sub(R)
+    X, Y, S, X2, Y2, Z2, ZT = GH_X, GH_Y, GH_S, GH_X2, GH_Y2, GH_Z2, GH_ZT; yf, yb = -Y2, -Y2-1.3; v0 = len(mb.v)
     with tint(mb, '#6E4A34'): plank(mb, R, (0, 0, S+.16), (2*X2+.04, 2*Y2+.04, .11))
     with tint(mb, GH_BEAM):
-        for i in range(L3(7, 7, 0)): y = lerp(-Y+.1, Y-.1, i/6); [log(mb, R, (sg*(X-.3), y, S+.01), (sg*(X2+.30), y, S+.01), .12, wob=.12, seg=1) for sg in (-1, 1)]   # teste delle travi del solaio
-        for sg in (-1, 1): log(mb, R, (sg*(X2+.03), -Y2-.22, S+.20), (sg*(X2+.03), Y2+.22, S+.20), .14, wob=.10); [_gh_bracket(mb, R, (sg*(X+.10), y, S-.85), (sg*(X2+.16), y, S-.06), .085) for y in (-Y+.45, 1.0, Y-.45) if C.lod < 2]
-        log(mb, R, (-X2-.2, Y2+.03, S+.20), (X2+.2, Y2+.03, S+.20), .14, wob=.10); log(mb, R, (-X2-.2, yf-.03, S+.18), (X2+.2, yf-.03, S+.18), .14, wob=.10)
-        for x in (-3.2, -1.25, 1.25, 3.2): log(mb, R, (x, -Y+.1, S+.05), (x, yb-.12, S+.05), .125, wob=.12, seg=2); _gh_bracket(mb, R, (x, -Y-.08, S-1.45), (x, yb+.32, S-.02), .125)   # travi e mensoloni del balcone
-        log(mb, R, (-X2-.15, yb+.10, S+.10), (X2+.15, yb+.10, S+.10), .11, wob=.10)
+        for i in range(7): y = lerp(-Y+.1, Y-.1, i/6); [_gh_log(mb, R, (sg*(X-.3), y, S+.01), (sg*(X2+.30), y, S+.01), .12, wob=.12, seg=1) for sg in (-1, 1)]   # teste delle travi del solaio
+        for sg in (-1, 1): _gh_log(mb, R, (sg*(X2+.03), -Y2-.22, S+.20), (sg*(X2+.03), Y2+.22, S+.20), .14, wob=.10); [_gh_bracket(mb, R, (sg*(X+.10), y, S-.85), (sg*(X2+.16), y, S-.06), .085) for y in (-Y+.45, 1.0, Y-.45)]
+        _gh_log(mb, R, (-X2-.2, Y2+.03, S+.20), (X2+.2, Y2+.03, S+.20), .14, wob=.10); _gh_log(mb, R, (-X2-.2, yf-.03, S+.18), (X2+.2, yf-.03, S+.18), .14, wob=.10)
+        for x in (-3.2, -1.25, 1.25, 3.2): _gh_log(mb, R, (x, -Y+.1, S+.05), (x, yb-.12, S+.05), .125, wob=.12, seg=2); _gh_bracket(mb, R, (x, -Y-.08, S-1.45), (x, yb+.32, S-.02), .125)   # travi e mensoloni del balcone
+        _gh_log(mb, R, (-X2-.15, yb+.10, S+.10), (X2+.15, yb+.10, S+.10), .11, wob=.10)
     deck(mb, R, -X2-.12, X2+.12, yb, yf-.02, Z2-.035, 'x')
     G = [(-.58, .58, Z2, Z2+2.12), (-2.66, -1.38, Z2+.62, Z2+2.02), (1.38, 2.66, Z2+.62, Z2+2.02), (-.62, .62, ZT+.22, ZT+2.28), (-.42, .42, 9.72, 10.72)]
-    _gh_boards(mb, q, (-X2, yf), (X2, yf), S+.12, [(a+X2, b+X2, c, d) for a, b, c, d in G]); _gh_boards(mb, q, (X2, Y2), (-X2, Y2), S+.12, [(X2-.6, X2+.6, Z2+.75, Z2+1.95), (X2-.42, X2+.42, ZT+1.0, ZT+2.0)])
-    for sg in (-1, 1): _gh_boards(mb, q, (sg*X2, -sg*Y2), (sg*X2, sg*Y2), S+.12, [(Y2+s-.62, Y2+s+.62, Z2+.75, Z2+1.95) for s in (-1.65, 1.65)])
+    _gh_boards(mb, 41, (-X2, yf), (X2, yf), S+.12, [(a+X2, b+X2, c, d) for a, b, c, d in G]); _gh_boards(mb, 42, (X2, Y2), (-X2, Y2), S+.12, [(X2-.6, X2+.6, Z2+.75, Z2+1.95)], top=ZT+.04); _gh_laps(mb, 45, Y2, ZT, (.42, ZT+1.0, ZT+2.0))
+    for sg in (-1, 1): _gh_boards(mb, 43+sg, (sg*X2, -sg*Y2), (sg*X2, sg*Y2), S+.12, [(Y2+s-.62, Y2+s+.62, Z2+.75, Z2+1.95) for s in (-1.65, 1.65)])
     with put(mb, 0, yf-.05, Z2): door(mb, R, 1.0, 2.0, arch=False, col='#A56A44', stones=False, step=False)
-    for x in (-2.02, 2.02): glow(mb, R, x, yf-.05, Z2+.70, 1.14, 1.22)
-    for sg in (-1, 1):
-        for s in (-1.65, 1.65):
-            with put(mb, sg*(X2+.05), 0, 0, 90*sg): glow(mb, R, s, 0, Z2+.82, 1.06, 1.04)
-    with put(mb, 0, Y2+.05, 0, 180): glow(mb, R, 0, 0, Z2+.82, 1.02, 1.04); glow(mb, R, 0, 0, ZT+1.06, .68, .82)
     with tint(mb, GH_DARK):                                                                       # ossatura a vista
         for sx in (-1, 1):
-            for sy in (-1, 1): log(mb, R, (sx*(X2+.02), sy*(Y2+.02), S+.1), (sx*(X2+.02), sy*(Y2+.02), _gh_z(X2, sy*Y2)-.10), .15, .14, wob=.12)
-            log(mb, R, (sx*(X2+.05), 0, Z2-.1), (sx*(X2+.05), 0, _gh_z(X2, 0)-.10), .10, wob=.12); log(mb, R, (sx*(X2+.05), -Y2, Z2+2.24), (sx*(X2+.05), Y2, Z2+2.24), .09, wob=.10)
-            log(mb, R, (sx*.78, yf-.05, Z2-.1), (sx*.78, yf-.05, ZT), .10, wob=.12); log(mb, R, (sx*3.35, yf-.05, Z2+.10), (sx*2.80, yf-.05, Z2+.62), .06, wob=.12, seg=1)
-        log(mb, R, (-X2+.1, yf-.05, Z2+2.26), (X2-.1, yf-.05, Z2+2.26), .085, wob=.10)
-        for s in (-1, 1): log(mb, R, (-X2-.35, s*(Y2+.05), ZT+.04), (X2+.35, s*(Y2+.05), ZT+.04), .15, wob=.10)   # catena del timpano: la testa esce ai lati
-    zr = Z2; _gh_rail(mb, R, (-X2+.02, yb+.10, zr), (X2-.02, yb+.10, zr), .95, 7); [_gh_rail(mb, R, (sg*(X2-.02), yb+.10, zr), (sg*(X2-.02), yf-.12, zr), .95, 1) for sg in (-1, 1)]
+            for sy in (-1, 1): _gh_log(mb, R, (sx*(X2+.02), sy*(Y2+.02), S+.1), (sx*(X2+.02), sy*(Y2+.02), _gh_z(X2, sy*Y2)-.10), .15, .14, wob=.12)
+            _gh_log(mb, R, (sx*(X2+.05), 0, Z2-.1), (sx*(X2+.05), 0, _gh_z(X2, 0)-.10), .10, wob=.12); _gh_log(mb, R, (sx*(X2+.05), -Y2, Z2+2.24), (sx*(X2+.05), Y2, Z2+2.24), .09, wob=.10)
+            _gh_log(mb, R, (sx*.78, yf-.05, Z2-.1), (sx*.78, yf-.05, ZT), .10, wob=.12); _gh_log(mb, R, (sx*3.35, yf-.05, Z2+.10), (sx*2.80, yf-.05, Z2+.62), .06, wob=.12, seg=1)
+            _gh_log(mb, R, (sx*(X2+.05), -Y2, Z2+.62), (sx*(X2+.05), Y2, Z2+.62), .08, wob=.10)          # corrente sotto i davanzali e saette d'angolo sui fianchi
+            for s in (-1, 1): _gh_log(mb, R, (sx*(X2+.06), s*(Y2-.95), S+.26), (sx*(X2+.06), s*(Y2-.10), Z2+.60), .065, wob=.12, seg=1)
+            _gh_log(mb, R, (sx*1.05, Y2+.05, S+.2), (sx*1.05, Y2+.05, ZT), .11, wob=.12); _gh_log(mb, R, (sx*2.25, Y2+.06, S+.3), (sx*(X2-.10), Y2+.06, Z2+1.55), .09, wob=.12, seg=2)   # retro: ritti ai lati della finestra e saette contro i ritti d'angolo
+            _gh_log(mb, R, (sx*1.10, Y2+.05, Z2+.62), (sx*2.66, Y2+.05, Z2+.62), .075, wob=.10, seg=1, ends=(0, 0)); _gh_log(mb, R, (sx*1.10, Y2+.05, Z2+2.12), (sx*(X2-.1), Y2+.05, Z2+2.12), .075, wob=.10, seg=1, ends=(0, 0))
+        _gh_log(mb, R, (-X2+.1, yf-.05, Z2+2.26), (X2-.1, yf-.05, Z2+2.26), .085, wob=.10)
+        for s in (-1, 1): _gh_log(mb, R, (-X2-.35, s*(Y2+.05), ZT+.04), (X2+.35, s*(Y2+.05), ZT+.04), .15, wob=.10)   # catena del timpano: la testa esce ai lati
+    zr = Z2; _gh_rail(mb, R, (-X2+.02, yb+.10, zr), (X2-.02, yb+.10, zr), .95, 7); [_gh_rail(mb, R, (sg*(X2-.02), yb+.10, zr), (sg*(X2-.02), yf-.12, zr), .95, 1, 1) for sg in (-1, 1)]
     with tint(mb, GH_BEAM):
         for sg in (-1, 1):                                                                        # saettoni che portano lo sporto di gronda
             for y in (-Y2-.02, -1.0*0, Y2+.02): x = 4.72; _gh_bracket(mb, R, (sg*(X2+.10), y, Z2+1.35), (sg*x, y, _gh_z(x, y)-.24), .11)
+        for x in (-2.7, -.9, .9, 2.7): _gh_log(mb, R, (x, Y-.2, S+.02), (x, Y2+.34, S+.02), .12, wob=.12, seg=1); _gh_bracket(mb, R, (x, Y+.08, S-.80), (x, Y2+.18, S-.08), .085)   # retro: teste del solaio e mensole, come davanti
+    lamplight(mb, v0, [(x, yf-.35, Z2+1.3) for x in (-2.02, 2.02)]+[(0, yf-.45, 6.0), (0, yf-.35, ZT+1.3), (0, yf-.3, 10.1)]+[(sg*(X2+.4), s, Z2+1.3) for sg in (-1, 1) for s in (-1.65, 1.65)]+[(0, Y2+.4, Z2+1.3), (0, Y2+.4, ZT+1.4)], 1.35, .36)
+    for x in (-2.02, 2.02):
+        with put(mb, x, yf-.03, Z2+.72): _gh_win(mb, 71, 1.14, 1.20, 4, 3)
+    for sg in (-1, 1):
+        for s in (-1.65, 1.65):
+            with put(mb, sg*(X2+.03), s, Z2+.84, 90*sg): _gh_win(mb, 73+sg, 1.06, 1.02, 4, 3)
+    with put(mb, 0, Y2+.03, 0, 180):
+        with put(mb, 0, 0, Z2+.84): _gh_win(mb, 76, 1.02, 1.02, 4, 3)
+        with put(mb, 0, -.03, ZT+1.08): _gh_win(mb, 77, .68, .80, 2, 2)
 
 
 def _gh_gable(mb, R):
     """Secondo piano dentro il timpano: porta-finestra accesa, balconcino, finestrella in alto, ossatura che segue la curva del tetto."""
     yf, ZT = -GH_Y2, GH_ZT; zb, yb = ZT+.20, yf-.98
-    glow(mb, R, 0, yf-.05, zb+.06, 1.10, 1.94, False); glow(mb, R, 0, yf-.05, 9.80, .68, .82)
+    with put(mb, 0, yf-.03, zb+.06): _gh_win(mb, 81, 1.10, 1.94, 4, 4, True)
+    with put(mb, 0, yf-.03, 9.80): _gh_win(mb, 82, .68, .82, 2, 2)
     with tint(mb, GH_DARK):
-        plank(mb, R, (0, yf-.13, zb+1.0), (.09, .09, 1.95), long=2)                               # battuta fra le due ante
-        for sx in (-1, 1): log(mb, R, (sx*.80, yf-.06, ZT), (sx*.80, yf-.06, 9.15), .095, wob=.12); log(mb, R, (sx*.62, yf-.06, 9.2), (sx*.56, yf-.06, 10.95), .075, wob=.12)
-        w = _gh_half(9.2, yf)-.12; log(mb, R, (-w, yf-.08, 9.2), (w, yf-.08, 9.2), .12, wob=.10); w = _gh_half(10.95, yf)-.12; log(mb, R, (-w, yf-.08, 10.95), (w, yf-.08, 10.95), .095, wob=.10); log(mb, R, (0, yf-.06, 10.9), (0, yf-.06, _gh_z(0, yf)-.2), .10, wob=.10)
+        for sx in (-1, 1): _gh_log(mb, R, (sx*.80, yf-.06, ZT), (sx*.80, yf-.06, 9.15), .095, wob=.12); _gh_log(mb, R, (sx*.62, yf-.06, 9.2), (sx*.56, yf-.06, 10.95), .075, wob=.12)
+        w = _gh_half(9.2, yf)-.12; _gh_log(mb, R, (-w, yf-.08, 9.2), (w, yf-.08, 9.2), .12, wob=.10); w = _gh_half(10.95, yf)-.12; _gh_log(mb, R, (-w, yf-.08, 10.95), (w, yf-.08, 10.95), .095, wob=.10); _gh_log(mb, R, (0, yf-.06, 10.9), (0, yf-.06, _gh_z(0, yf)-.2), .10, wob=.10)
+        y = GH_Y2+.07; w = _gh_half(9.2, y)-.12; _gh_log(mb, R, (-w, y, 9.2), (w, y, 9.2), .12, wob=.10); _gh_log(mb, R, (0, y, 9.2), (0, y, _gh_z(0, y)-.2), .11, wob=.10)   # ossatura del timpano dietro: catena alta, monaco, saette
+        for sx in (-1, 1): _gh_log(mb, R, (sx*.72, y, ZT), (sx*.72, y, 9.2), .10, wob=.12); _gh_log(mb, R, (sx*.08, y+.02, 9.35), (sx*1.02, y+.02, 10.25), .075, wob=.12, seg=1); _gh_log(mb, R, (sx*2.1, y, ZT+.1), (sx*.80, y, 7.9), .085, wob=.12, seg=2)
+    with tint(mb, GH_BEAM): _gh_log(mb, R, (0, GH_Y2-.2, 8.62), (0, GH_Y2+.92, 8.68), .11, wob=.10, seg=2); _gh_log(mb, R, (0, GH_Y2+.06, 9.12), (0, GH_Y2+.62, 8.72), .06, wob=.1, seg=1)   # trave del paranco sopra la finestra del solaio
+    with tint(mb, '#5A4636'): _gh_log(mb, R, (0, GH_Y2+.78, 8.62), (0, GH_Y2+.78, 7.62), .022, wob=.05, seg=1, ends=(0, 0)); _gh_bar(mb, R, (0, GH_Y2+.78, 7.56), (.10, .10, .20), 2)
     for s, y in ((-1, yf-.09), (1, GH_Y2+.09)):                                                   # costole curve sul timpano, sotto la falda
         for sg in (-1, 1):
-            n = L3(11, 7, 5); P = []
+            n = L3(11, 9, 6); P = []
             for i in range(n+1): v = lerp(.17, .965, i/n); w = _gh_w(v); x = GH_XE*(1-w); e = .01; sl = (_gh_z(x-e, y)-_gh_z(x+e, y))/(2*e); k = 1/math.hypot(1, sl); P.append((sg*(x-.42*sl*k), y, _gh_z(x, y)-.42*k)) if x-.42*sl*k > .06 and _gh_z(x, y)-.42*k > ZT+.05 else None
             _gh_sweep(mb, R, P, [.12]*len(P), [.075]*len(P), (0, 1, 0), GH_DARK)
-    deck(mb, R, -1.62, 1.62, yb, yf-.02, zb-.035, 'x'); _gh_rail(mb, R, (-1.54, yb+.07, zb), (1.54, yb+.07, zb), .92, 5); [_gh_rail(mb, R, (sg*1.54, yb+.07, zb), (sg*1.54, yf-.10, zb), .92, 1) for sg in (-1, 1)]
+    deck(mb, R, -1.62, 1.62, yb, yf-.02, zb-.035, 'x'); _gh_rail(mb, R, (-1.54, yb+.07, zb), (1.54, yb+.07, zb), .92, 4); [_gh_rail(mb, R, (sg*1.54, yb+.07, zb), (sg*1.54, yf-.10, zb), .92, 1, 1) for sg in (-1, 1)]
     with tint(mb, GH_BEAM):
-        for sg in (-1, 1): log(mb, R, (sg*1.25, yf+.1, zb-.17), (sg*1.25, yb-.06, zb-.17), .10, wob=.12, seg=1); _gh_bracket(mb, R, (sg*1.25, yf-.06, zb-1.0), (sg*1.25, yb+.22, zb-.20), .085)
-        log(mb, R, (-1.7, yb+.10, zb-.12), (1.7, yb+.10, zb-.12), .075, wob=.10)
+        for sg in (-1, 1): _gh_log(mb, R, (sg*1.25, yf+.1, zb-.17), (sg*1.25, yb-.06, zb-.17), .10, wob=.12, seg=1); _gh_bracket(mb, R, (sg*1.25, yf-.06, zb-1.0), (sg*1.25, yb+.22, zb-.20), .085)
+        _gh_log(mb, R, (-1.7, yb+.10, zb-.12), (1.7, yb+.10, zb-.12), .075, wob=.10)
 
 
 def _gh_walk(mb, R):
     """Ballatoio sul fianco sinistro alla quota del terreno: travi, saettoni contro la base, parapetto sul lato esterno; le due teste restano aperte."""
     x0, x1, y0, y1 = -GH_X-.14-1.2, -GH_X-.14, -GH_Y, GH_Y; deck(mb, R, x0, x1, y0, y1, -.005, 'y')
     with tint(mb, GH_BEAM):
-        for y in (y0+.18, -1.05, 1.05, y1-.18): log(mb, R, (x0-.10, y, -.15), (x1+.15, y, -.15), .105, wob=.12, seg=1); _gh_bracket(mb, R, (x1-.02, y, -1.30), (x0+.16, y, -.22), .10)
-        log(mb, R, (x0+.06, y0-.1, -.13), (x0+.06, y1+.1, -.13), .09, wob=.10)
+        for y in (y0+.18, -1.05, 1.05, y1-.18): _gh_log(mb, R, (x0-.10, y, -.15), (x1+.15, y, -.15), .105, wob=.12, seg=1); _gh_bracket(mb, R, (x1-.02, y, -1.30), (x0+.16, y, -.22), .10)
+        _gh_log(mb, R, (x0+.06, y0-.1, -.13), (x0+.06, y1+.1, -.13), .09, wob=.10)
     _gh_rail(mb, R, (x0+.07, y0+.03, .03), (x0+.07, y1-.03, .03), .95, 6)
 
 
 def _gh_life(mb, R):
     """Segni di chi ci abita: ogni cosa sta appoggiata o appesa a una trave."""
     yf, yb = -GH_Y2, -GH_Y2-1.3
-    for x in (-1.25, 1.25): lantern(mb, R, x, yb+.35, GH_S-.30)                                   # sotto le travi del balcone, ai lati della porta
-    for sg in (-1, 1): lantern(mb, R, sg*4.66, -GH_Y2-.02, _gh_z(4.66, -GH_Y2)-.75); lantern(mb, R, sg*4.1, 0, _gh_z(4.1, 0)-.98)
-    lantern(mb, R, 1.25, yb+.95, GH_ZT-.42); lantern(mb, R, -1.25, yb+.95, GH_ZT-.42)
-    if C.lod < 2: [herbs(mb, R, x, GH_Z2+2.16, y=yf-.17) for x in (-1.10, 1.10, 2.95, -2.95)]
-    with put(mb, 2.05, -GH_Y-.17, 0): merge(mb, woodpile(R, 1.5, 6), 0, 0, 0)
+    for x in (-1.25, 1.25): porch_lantern(mb, R, x, yb+.35, GH_S-.06, .16, 1.05); porch_lantern(mb, R, x, yb+.62, GH_ZT-.06, .12, 1.0)   # sotto le travi dei due balconi, ai lati delle porte
+    for sg in (-1, 1): porch_lantern(mb, R, sg*4.62, -GH_Y2-.02, _gh_z(4.62, -GH_Y2)-.36, .22, 1.1)
+    for x in (-1.10, 2.95): herbs(mb, random.Random(12), x, GH_Z2+2.16, y=yf-.17)
+    with put(mb, 2.05, -GH_Y-.17, 0): [_gh_log(mb, W_, ((i-(n-1)/2)*.225+W_.uniform(-.015, .015), -.62+W_.uniform(-.06, .06), .11+q*.19), ((i-(n-1)/2)*.225, -.06, .11+q*.19), .11*W_.uniform(.88, 1.05), wob=.2, seg=1, ends=(1, 0)) for W_ in (random.Random(3),) for q, n in enumerate((7, 6, 5, 4)) for i in range(n)]
     for x, r, h in ((-1.95, .33, .86), (-2.68, .28, .70)):
         with put(mb, x, -GH_Y-.55, 0): barrel(mb, R, r, h)
     with put(mb, -2.35, yf-.42, GH_Z2), tint(mb, '#A2673F'): plank(mb, R, (0, 0, .42), (1.3, .34, .07)); [plank(mb, R, (sg*.5, 0, .20), (.08, .30, .40), long=2) for sg in (-1, 1)]   # panca sul balcone
     with put(mb, 2.95, yf-.50, GH_Z2): barrel(mb, R, .25, .58)
-    X, Y = GH_X, GH_Y
-    moss_run(mb, R, lambda t: Vector((X+.17, lerp(-Y, Y, (t*7) % 1), .06)), 14, (.08, .18)); moss_run(mb, R, lambda t: Vector((lerp(-X, X, (t*5) % 1), Y+.17, .06)), 12, (.08, .18)); moss_run(mb, R, lambda t: Vector((math.copysign(lerp(.95, X, abs(2*t-1)), t-.5), -Y-.18, .05)), 10, (.07, .15))
-    for x, y in ((X+.45, -Y+.1), (X+.42, 1.7), (X+.35, Y+.3), (-1.4, Y+.45), (1.2, Y+.42), (-X+.1, -Y-.55)): fern(mb, R, x, y, 0, .6, 6)
-    P = [(X+R.uniform(.18, .5), lerp(-Y, Y, (i+.5)/9)) for i in range(9)]+[(lerp(-X, X, (i+.5)/9), Y+R.uniform(.18, .5)) for i in range(9)]+[(x, -Y-R.uniform(.2, .4)) for x in (-3.1, -1.3, -.95, 1.0, 3.15)]; tufts(mb, R, P)
+    X, Y = GH_X, GH_Y; W_ = random.Random(21)                                                     # muschio al piede: gli stessi cuscini nei tre modelli
+    for i in range(16):
+        t = (i+W_.uniform(.1, .9))/16*(4*Y+2*X-2.2); g = W_.choice(('#5F7A34', '#6E8A3C', '#4F6A2E', '#8A9A48')); s_ = W_.uniform(.12, .24)
+        p = (X+.20, -Y+t) if t < 2*Y else (X-(t-2*Y), Y+.20) if t < 2*Y+2*X else (lambda q: (math.copysign(1.0+abs(q), q), -Y-.20))(lerp(-2.2, 2.2, (t-2*Y-2*X)/(2*Y-2.2))); cushion(mb, W_, Vector((*p, .02)), s_, g)
+    for x, y in ((X+.42, 1.7), (X+.35, Y+.3), (-1.4, Y+.45), (-X+.1, -Y-.55)): fern(mb, random.Random(5), x, y, 0, .42, 5)
 
 
 def forest_great_house(R):

@@ -36,6 +36,11 @@ var path_ragged := 1.0
 var path_threadbare := 0.0
 ## Litter (0-1) that lies on a painted path besides the usual one.
 var path_litter := 0.0
+## Cart roads, as [points, half width (m)]: the ground shader draws their ruts (RoadMap). They
+## win over the painted path on the same line. To be filled before `setup`.
+var cart_roads: Array = []
+## Bands swept clean of litter by who walks and drives there, as [points, half width (m)].
+var swept: Array = []
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
 
@@ -167,7 +172,7 @@ func grows_reeds(x: float, z: float) -> float:
 ## Pebbles, twigs and straw (0-1) lie everywhere but on the bare layers; the middle of a path
 ## holds fewer of them than its edges.
 func holds_litter(x: float, z: float) -> float:
-	if _is_off_land(x, z):
+	if _is_off_land(x, z) or _is_swept(x, z):
 		return 0.0
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data
@@ -177,6 +182,18 @@ func holds_litter(x: float, z: float) -> float:
 		return 0.0
 	var paint := data.get_control_blend(spot)
 	return LITTER + 0.35 * sin(PI * paint) + path_litter * paint
+
+
+func _is_swept(x: float, z: float) -> bool:
+	var at := Vector2(x, z)
+	for band: Array in swept:
+		var points: Array = band[0]
+		for i in points.size() - 1:
+			var a := Vector2(float(points[i][0]), float(points[i][1]))
+			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			if at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b)) < float(band[1]):
+				return true
+	return false
 
 
 func _is_off_land(x: float, z: float) -> bool:
@@ -292,4 +309,4 @@ func _meadow_map() -> MeadowMap:
 
 func _road_map() -> Image:
 	var lines := _painted_lines().map(func(line: Array) -> Array: return [line[0], line[1][0]])
-	return RoadMap.build(lines, _layout.terrain_size())
+	return RoadMap.build(cart_roads + lines, _layout.terrain_size())

@@ -64,6 +64,20 @@ Tutti GPL o MIT: si possono usare per un gioco venduto. **Nessuno è stato prova
 | [Marionette](https://animatica.ai/marionette) (Animatica, 59 $, licenza per fatturato sotto 100.000 $ l'anno, rimborso 30 giorni) | posare e correggere animazioni trascinando mani, piedi e bacino; lavora in locale senza scheda video | No per ora (Valerio, 25/12): si usa a mano, è per corpi umani; solo schede lette. Fonti anche [Digital Production](https://digitalproduction.com/2026/10/21/animatica-marionette-blender-motion-editing/) e [80.lv](https://80.lv/articles/new-blender-add-on-makes-character-posing-much-easier/) |
 | Kimodo Blender Bridge | animazioni da testo | No: chiede 8 GB di memoria video |
 
+### Da provare quando riprendono le animazioni
+
+Segnalati da Valerio il 26/12/2026, rimandati da lui a quando riprenderanno le animazioni. **Solo schede lette, nessuno installato o provato.** Per tutti va controllato che funzionino con Blender 5.3.
+
+**Da dove partire:** Bone Animation Copy Tool, su una sola clip di Wren, a confronto con il nostro script di retargeting (`tools/mocap/studio/retarget/`). Si adotta solo se il risultato è migliore. Gli altri due per ora si lasciano.
+
+| Addon | A cosa serve | Limiti |
+|---|---|---|
+| 1. [Bone Animation Copy Tool](https://extensions.blender.org/add-ons/bone-animation-copy-tool/) (GPL, gratis) | copia un'animazione da uno scheletro a un altro, corregge le rotazioni e tiene mani e piedi a contatto: per portare su Wren e sui paesani movimenti di altre fonti | gli abbinamenti fra le ossa si fanno in gran parte a mano; un nostro script fa già questo lavoro; poche recensioni |
+| 2. [Trajectory Anim](https://extensions.blender.org/add-ons/trajectory-anim/) (GPL, gratis) | muove un oggetto o un osso lungo una linea disegnata, con una seconda linea per il ritmo: uccelli, pesci, barche | poco adatto a camminate e corpi; pensato per chi disegna a mano, per i percorsi semplici basta il codice; poche recensioni |
+| 3. [In-Place Animation Tool](https://github.com/tijeyoff/inplace-anim-tool) (GPL 3.0, versione 1.0.1 secondo la sua pagina) | toglie l'avanzamento da una camminata, che poi muove il gioco, e conserva l'altezza da terra: per clip scaricate o ricavate da video | il nostro script lo fa già con l'opzione `--in-place`; la pagina dichiara Blender da 3.0 a 4.5 e oltre, la 5.3 non è citata |
+
+La licenza GPL riguarda l'addon, non le animazioni che ci si fanno.
+
 Versioni, licenze, prove con prima e dopo e parere: [tools/blender-addons/README.md](../../../tools/blender-addons/README.md).
 
 ## Fonti

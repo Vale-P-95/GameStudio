@@ -54,6 +54,26 @@ func test_every_land_has_an_hour_for_each_day_preset() -> void:
 				)
 
 
+## A colour that only some hours have is dropped at the next hour without it: the sky jumps.
+func test_no_land_drops_a_colour_from_one_hour_to_the_next() -> void:
+	for land in DirAccess.get_directories_at("res://src/levels"):
+		var path := "res://src/levels/%s/data/%s_light_presets.json" % [land, land]
+		if not FileAccess.file_exists(path):
+			continue
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		var keys := DayNightCycle.build_keys(data["presets"], data["day_cycle"])
+		var named := {}
+		for key: Dictionary in keys:
+			named.merge(key)
+		for key: Dictionary in keys:
+			for field: String in named:
+				(
+					assert_bool(key.has(field))
+					. override_failure_message("%s, %s: %s" % [land, key["hour"], field])
+					. is_true()
+				)
+
+
 func test_wind_strength_breathes_around_the_mean() -> void:
 	var low := 10.0
 	var high := 0.0
