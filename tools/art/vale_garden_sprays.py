@@ -19,7 +19,9 @@ ROSE_EDGE = (150, 88, 92)
 GREENS = ((70, 104, 46), (82, 118, 50), (60, 94, 48), (96, 126, 54))
 # storybook_leaves.gdshader lights its leaves with a gold sun (light_tint 1.66, 1.52, 1.16): the sheet is
 # painted in the colours of the board, then cooled by this much, so that pink stays pink and green stays green.
-COOLED = {"cherry": (0.85, 0.77, 0.97), "orchard": (0.66, 0.92, 1.12)}
+COOLED = {"cherry": (0.86, 0.90, 1.08), "orchard": (0.78, 1.28, 1.27)}
+# Below 1 lifts the dark leaves more than the lit ones: seen in the land, the orchard crowns were nearly black.
+LIFT = {"cherry": 1.0, "orchard": 0.80}
 BRONZE = ((142, 88, 54), (126, 96, 52), (156, 104, 62))
 PETALS = ((236, 178, 188), (242, 192, 198), (230, 164, 178), (245, 204, 206))
 
@@ -254,7 +256,7 @@ def main():
         data = data.reshape(CELL, OVER, CELL, OVER, 4)
         cover = data[..., 3:].sum((1, 3))
         colour = (data[..., :3] * data[..., 3:]).sum((1, 3)) / np.maximum(cover, 1)
-        colour *= COOLED[kind]
+        colour = np.minimum(255 * (colour / 255) ** LIFT[kind] * COOLED[kind], 255)
         tile = np.concatenate([colour, cover / OVER**2], -1).round().astype(np.uint8)
         sheet.paste(Image.fromarray(tile, "RGBA"), (i % 2 * CELL, i // 2 * CELL))
         print("cell", i, "cover", round(float((tile[..., 3] > 115).mean()), 3), "mean", colour[cover[..., 0] > 0].mean(0).round())

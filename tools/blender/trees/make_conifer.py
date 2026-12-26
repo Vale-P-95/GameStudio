@@ -326,9 +326,11 @@ def sprays(spec, crown, rng, bend):
         # The bough ends in a spray, not in a bare point: its tip stays where the bough ends.
         put(max(0.0, (spec["storey"][2] if "storey" in spec else 1.03) - size * 0.80 / long), rng.uniform(-0.12, 0.12), -0.06, rng.uniform(-0.25, 0.25),
             size * 0.86, -0.01, "tip")
-        if long > 0.2 * reach:
-            # Its face to the outside, it climbs or falls along the trunk and hides it.
-            climb = 1 if len(out) % 2 and bough["t"] < 0.8 else -1
+        if long > 0.2 * reach and bough["z"] > spec["bole"]:
+            # Its face to the outside, it climbs or falls along the trunk and hides it. On the bare
+            # trunk of a giant it would read as a dark hole: there it never hangs.
+            low_down = "storey" in spec and bough["z"] - size < spec["bole"]
+            climb = 1 if low_down or (len(out) % 2 and bough["t"] < 0.8) else -1
             put(0.05, rng.uniform(-0.45, 0.45), climb * rng.uniform(1.0, 1.35), rng.uniform(-0.3, 0.3) + (math.pi if climb > 0 else 0.0),
                 min(size, long * 0.6), 0.0, "heart")
     if "storey" in spec:
@@ -342,7 +344,8 @@ def sprays(spec, crown, rng, bend):
     # Sprays that hang along the trunk from the first boughs up, evenly around it: between two
     # boughs the bare wood would show in the middle of the crown.
     bole, height = spec["bole"], spec["height"]
-    size, z, turn = leaf["size"], bole + 0.45 * leaf["size"], float(rng.uniform(0, math.tau))
+    size, turn = leaf["size"], float(rng.uniform(0, math.tau))
+    z = bole + (1.15 if "storey" in spec else 0.45) * size
     while z < bole + 0.72 * (height - bole):
         girth = spec["radius"] * (1 - z / height) ** 0.72 * 1.08
         way = np.array([math.cos(turn), math.sin(turn), 0.0])
@@ -391,11 +394,11 @@ def spray(mesh, spec, item, lod):
             rim = float(np.clip(np.linalg.norm(out) / (item["long"] + 1e-6), 0, 1)) ** 2 * (0.4 + 0.6 * v)
             low = np.clip(shade * 1.1 + (0.30 if item["kind"] in ("under", "heart") else 0.0) + 0.45 * (1 - rim)
                           + spec["storey"][1], 0, 1.6)
-            n = unit(unit(out) * 0.62 + UP * (0.85 - 0.95 * low) + side * x * 0.7 + way * 0.15)
+            n = unit(unit(out) * 0.62 + UP * (0.85 - 0.55 * low) + side * x * 0.7 + way * 0.15)
         tip = float(np.clip(np.linalg.norm(out) / (item["long"] + 1e-6), 0, 1))
         openness = np.clip(0.01 + 0.70 * tip ** 1.5 + 0.22 * v + 0.08 * abs(x) * 2 - dark + lod["open"], 0, 1)
         if "storey" in spec:
-            openness = float(np.clip(openness * (1.05 - 0.62 * min(low, 1.3)), 0, 1))
+            openness = float(np.clip(0.13 + openness * (1.02 - 0.42 * min(low, 1.3)), 0, 1))
         verts.append(p)
         norms.append(n)
         uvs.append((cx + (x + 0.5) * 0.5, 1 - (cy + 0.5) + v * 0.5))
