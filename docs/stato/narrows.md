@@ -8,6 +8,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Porto, terrazze, palafitte e saline della riva ovest, superfici 4K.
 - Quartiere rosa su quattro strade con bucato, reti e casse (`extra_lee.py`), osservatorio, grotta-approdo, scogli (PR 753 e 771).
 - Luce portata verso le tavole: ombre calde invece di viola, cielo e mare più pieni (`narrows_light_presets.json`, blocco `grade`).
+- Interni (26/12): sette stanze nuove (osservatorio con ballatoio, casa del guardiano, veleria, torre delle maree, casa della banchina, casa degli aquiloni, casa rosa) e 18 case che prima restavano chiuse ora si aprono. Restano chiuse: pescheria, casa delle reti, case basse e botteghe del quartiere rosa, palafitte, vicolo della riva ovest.
 
 ## Decisioni e perché
 
@@ -19,7 +20,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, bordo netto dell'acqua, ciuffi neri alla base del palo.
 - Vista terrazze in QHD 17,88 ms, sopra il limite.
 - Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
-- Dalla tavola mancano la fila di case contro la rupe, gli interni aperti, i pini contorti e l'osservatorio a padiglione.
+- Dalla tavola mancano la fila di case contro la rupe, i pini contorti e l'osservatorio a padiglione.
 - L'argano sta sulla spiaggia: nella tavola è su una terrazza di pietra accanto a una casa.
 
 ## Prossimo passo

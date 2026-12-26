@@ -38,7 +38,7 @@ func test_a_house_without_rooms_stays_shut() -> void:
 func test_the_doors_of_floe_lead_to_rooms() -> void:
 	var rooms: Dictionary = InteriorRoom.load_data()["rooms"]
 	var kinds: Dictionary = ObjectPlacer.load_kinds(FLOE)
-	for kind: String in ["floe_outpost", "floe_ice_house"]:
+	for kind: String in ["floe_outpost", "floe_ice_house", "floe_bone_hall", "floe_sod_house"]:
 		var doors: Array = kinds[kind].get("doors", []) + kinds[kind].get("ways", [])
 		assert_int(doors.size()).is_equal(1)
 		assert_bool(rooms.has(doors[0]["room"])).is_true()
