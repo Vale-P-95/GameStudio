@@ -4,8 +4,8 @@
 ## Usage (Forward+, in a window):
 ##   godot --path . --fixed-fps 30 --resolution 1280x720 res://tools/godot/shadow_film.tscn -- \
 ##     <land> <out> <hour> <frames> <x> <z> <look x> <look z> [walk=<m/s>] [eye=<m>] [calm]
-## `calm` stops the wind and the clouds: only the sun is left to move, and `changes.json` tells how
-## many pixels jump from one frame to the next.
+## `calm` stops the time of the game and turns the sun by hand: wind, water and clouds stand still,
+## and `changes.json` tells how many pixels jump from one frame to the next.
 extends Node
 
 const LANDS := "res://src/levels/%s/%s_world.tscn"
@@ -49,7 +49,7 @@ func _ready() -> void:
 		if i == 5:
 			clock.time_of_day = float(args[2])
 			if args.has("calm"):
-				_calm(world)
+				Engine.time_scale = 0.0
 		_stand(camera, world, from, goal, eye)
 		await get_tree().process_frame
 	var jumps: Array[int] = []
@@ -57,6 +57,8 @@ func _ready() -> void:
 	for frame in int(args[3]):
 		var way := (goal - from).normalized() * walk * frame / FRAME_RATE
 		_stand(camera, world, from + way, goal + way, eye)
+		if args.has("calm"):
+			clock.call("_process", 1.0 / FRAME_RATE)
 		await RenderingServer.frame_post_draw
 		var shot := get_viewport().get_texture().get_image()
 		shot.save_png("%s/%04d.png" % [out, frame])
@@ -76,14 +78,6 @@ func _stand(camera: Camera3D, world: Node, at: Vector2, goal: Vector2, eye: floa
 	var there: float = world.call("height_at", goal.x, goal.y)
 	camera.position = Vector3(at.x, ground + eye, at.y)
 	camera.look_at(Vector3(goal.x, there + 0.8, goal.y))
-
-
-func _calm(world: Node) -> void:
-	for kind: String in ["CloudShadows", "WindField", "RainWeather"]:
-		for node in world.find_children("*", kind, true, false):
-			node.process_mode = Node.PROCESS_MODE_DISABLED
-			if node is Node3D:
-				(node as Node3D).hide()
 
 
 static func _jumping(before: PackedByteArray, now: PackedByteArray) -> int:
