@@ -8,7 +8,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Porto, terrazze, palafitte e saline della riva ovest, superfici 4K.
 - Quartiere rosa su quattro strade con bucato, reti e casse (`extra_lee.py`), osservatorio, grotta-approdo, scogli (PR 753 e 771).
 - Luce portata verso le tavole: ombre calde invece di viola, cielo e mare più pieni (`narrows_light_presets.json`, blocco `grade`).
-- Interni (26/12): sette stanze nuove (osservatorio con ballatoio, casa del guardiano, veleria, torre delle maree, casa della banchina, casa degli aquiloni, casa rosa) e 18 case che prima restavano chiuse ora si aprono. Restano chiuse: pescheria, casa delle reti, case basse e botteghe del quartiere rosa, palafitte, vicolo della riva ovest.
+- Interni (26/12): sette stanze nuove (osservatorio con ballatoio, casa del guardiano, veleria, torre delle maree, casa della banchina, casa degli aquiloni, casa rosa) e 18 case che prima restavano chiuse ora si aprono. Restano chiuse: pescheria, casa delle reti, case basse e botteghe del quartiere rosa, palafitte, vicolo della riva ovest. Tutte le 36 porte hanno la soglia a terra e libera: la casa a ballatoio del porto è 0,9 m più indietro (i gradini finivano nel vuoto), banco del pesce, reti e panca non chiudono più due scalette del quartiere rosa. Da rifare in Blender: la scala di `nr_drum_house` è stretta, quella di `nr_shell_shop` si sale solo saltando e il piano di sopra (`nr_shell_up`) ha 5,2 m² comodi invece di 6.
 
 ## Decisioni e perché
 

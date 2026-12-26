@@ -2,9 +2,9 @@
  "source": "Rooms behind the doors of the harbour, one entry per leaf in the order of `doors` in narrows_objects.json; read by HouseRooms. An empty entry is a leaf that stays shut: the covered gallery of coast_gallery_houses is crossed from the inside, between nr_drum_up and nr_salt_up.",
  "kinds": {
   "coast_loft_house": [{"room": "nr_net_store"}, {"room": "nr_loft_room", "step": 0.5}],
-  "coast_gallery_houses": [{"room": "nr_drum_house", "drop": 0.5, "step": 0.5}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.5}, {}],
+  "coast_gallery_houses": [{"room": "nr_drum_house", "width": 1.8, "drop": 0.25, "step": 0.5}, {}, {"room": "nr_salt_house", "drop": 0.5, "step": 0.5}, {}],
   "coast_shell_house": [{"room": "nr_shell_shop", "drop": 0.45}],
-  "coast_boat_cabin_a": [{"room": "nr_hull_cabin", "drop": 0.3}],
+  "coast_boat_cabin_a": [{"room": "nr_hull_cabin", "drop": 0.3, "step": 0.75}],
   "coast_boat_cabin_b": [{"room": "nr_hull_cabin", "drop": 0.3}],
   "coast_boat_cabin_teal": [{"room": "nr_hull_cabin", "drop": 0.3}],
   "coast_terrace_observatory": [{"room": "nr_observatory", "drop": 0.34}],
