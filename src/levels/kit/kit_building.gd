@@ -7,9 +7,9 @@ extends Node3D
 ## entry has its own pair in `lod`.
 const LOD_STEPS: Array[float] = [22.0, 45.0]
 ## The first change happens this many times farther than asked. The lighter model has fewer boards
-## and beams: at 22 m one saw them melt away, half as far again they cover less than half the
-## pixels. It costs up to a tenth more triangles in the middle of a village.
-const LATER := 1.5
+## and beams: at 22 m one saw them melt away, a third farther they cover 40% fewer pixels. Half as
+## far again cost 13-19% more triangles in the villages of the Narrows, too many for what it gave.
+const LATER := 1.3
 ## The second level lasts at least until this many times the first change.
 const SECOND_LASTS := 1.4
 const DOOR_VISIBLE_TO := 160.0

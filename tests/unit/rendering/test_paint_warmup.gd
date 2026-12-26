@@ -58,3 +58,10 @@ func test_a_speck_stands_before_the_eye() -> void:
 	var speck := LevelBlend.before_the_eye(cliff, PaintWarmup.SIZE) * cliff
 	assert_float(speck.get_longest_axis_size()).is_less(PaintWarmup.SIZE * 1.01)
 	assert_float(speck.get_center().length()).is_less(PaintWarmup.SIZE)
+
+
+## Regression: a visit to a house hides and shows again what stands in the land. The specks are
+## gone by then, and the door of the house stopped on them.
+func test_a_visit_to_a_house_does_not_count_it_among_the_things_of_the_land() -> void:
+	var warmup: Node = _warmup()
+	assert_bool(warmup is Node3D).is_false()

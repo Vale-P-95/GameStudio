@@ -4,7 +4,7 @@
 ## then the specks are gone and nothing is left to pay for. LevelBlend does the same for its own
 ## paints.
 class_name PaintWarmup
-extends Node3D
+extends Node
 
 ## Long enough for lights, shadows and sky of the land to be on (LevelBlend.WARM_FRAMES).
 const FRAMES := 30
@@ -12,6 +12,8 @@ const FRAMES := 30
 const AHEAD := 2.0
 const SIZE := 0.0002
 
+## Under a plain node: a visit to a house hides what stands in the land, and these are gone by then.
+var _specks: Node3D
 var _signatures: Dictionary[Material, String] = {}
 
 
@@ -26,6 +28,8 @@ func _ready() -> void:
 	if camera == null:
 		queue_free()
 		return
+	_specks = Node3D.new()
+	add_child(_specks)
 	var seen: Dictionary[String, bool] = {}
 	for node: GeometryInstance3D in get_parent().find_children(
 		"*", "GeometryInstance3D", true, false
@@ -39,7 +43,7 @@ func _ready() -> void:
 		if not is_instance_valid(camera):
 			break
 		# After a cut the land may look through another camera.
-		global_transform = camera.global_transform.translated_local(Vector3.FORWARD * AHEAD)
+		_specks.global_transform = camera.global_transform.translated_local(Vector3.FORWARD * AHEAD)
 		await get_tree().process_frame
 	queue_free()
 
@@ -117,7 +121,7 @@ func _add_speck(node: GeometryInstance3D) -> void:
 	speck.cast_shadow = node.cast_shadow
 	# The ground or a wall before the camera must not keep it out of the picture.
 	speck.ignore_occlusion_culling = true
-	add_child(speck)
+	_specks.add_child(speck)
 	speck.transform = LevelBlend.before_the_eye(mesh.get_aabb(), SIZE)
 	if speck.has_meta(&"skeleton"):
 		var skeleton: Skeleton3D = speck.get_meta(&"skeleton")
