@@ -26,14 +26,19 @@ const OFF_FOOT := 2.0
 ## A node with more children than this is a container of the land, not one modelled piece.
 const PIECE_PARTS := 16
 
+## Group of the far blocks (LandDressing), and their mark: distance (m) where the trees they draw
+## have changed level, on the reference screen, and radius (m) of the block.
+const CHANGED := &"changed_far_block"
+
+## Last value of `plant_reach` (gradual.gdshaderinc).
+static var _reach := 0.0
+
 ## Dithered copies of the plain materials, by material and distance.
 var _faded: Dictionary[String, BaseMaterial3D] = {}
 ## Where the nodes of a container start to show, while the whole land is softened. A land holds
 ## thousands of siblings: comparing each with all the others took minutes.
 var _starts: Dictionary[Node, PackedFloat32Array] = {}
 var _whole_land := false
-## Last value of `plant_reach` (gradual.gdshaderinc).
-var _reach := 0.0
 
 
 func _ready() -> void:
@@ -58,6 +63,15 @@ func _process(_delta: float) -> void:
 	if not is_equal_approx(reach, _reach):
 		_reach = reach
 		RenderingServer.global_shader_parameter_set(&"plant_reach", reach)
+		for block: GeometryInstance3D in get_tree().get_nodes_in_group(CHANGED):
+			block.visibility_range_begin = begin_of(block)
+
+
+## Where a far block takes over: its nearest tree must have ended its change, and that comes
+## farther on a larger screen.
+static func begin_of(block: GeometryInstance3D) -> float:
+	var changed: Vector2 = block.get_meta(CHANGED)
+	return changed.x * maxf(_reach, 1.0) + changed.y
 
 
 ## How much farther than on the reference screen the engine swaps the levels of a mesh, for a

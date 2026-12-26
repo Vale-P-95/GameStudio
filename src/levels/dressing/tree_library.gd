@@ -204,7 +204,10 @@ static func mesh(
 		levels.append(ThinMesh.of(levels[-1]))
 	var joined := ArrayMesh.new()
 	for part: String in ["bark", "leaves", "cut"]:
-		LodMesh.join(joined, levels, ends, part, use != Use.SHADOW, use == Use.ALONE)
+		var whole := 0.0
+		for level in finest:
+			whole = maxf(whole, LodMesh.area_of(_level(model, level), part))
+		LodMesh.join(joined, levels, ends, part, use != Use.SHADOW, use == Use.ALONE, whole)
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
 			if joined.surface_get_material(last) == null:

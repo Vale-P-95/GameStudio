@@ -85,6 +85,32 @@ func test_a_lone_tree_carries_two_levels_only_while_it_changes() -> void:
 		assert_float(data["lods"][0]["edge_length"]).is_less(0.001)
 
 
+func test_a_far_block_has_the_same_leaves_as_the_cells_it_replaces() -> void:
+	# The last level alone, and inside the mesh that has them all.
+	var block := TreeLibrary.mesh("tree_alder_a", "alder", [200.0], 2)
+	var cell := TreeLibrary.mesh("tree_alder_a", "alder", [30.0, 85.0])
+	for i in block.get_surface_count():
+		var arrays := block.surface_get_arrays(i)
+		var data := RenderingServer.mesh_get_surface(cell.get_rid(), i)
+		var last: Dictionary = data["lods"][-1]
+		var far := cell.surface_get_arrays(i)
+		far[Mesh.ARRAY_INDEX] = LevelMeshes.read_index(data, last["index_data"])
+		var both := GradualLevels.area(arrays)
+		# The list of the block holds its thinner level too: only the first is of the model.
+		var own: Dictionary = RenderingServer.mesh_get_surface(block.get_rid(), i)["lods"][-1]
+		arrays[Mesh.ARRAY_INDEX] = LevelMeshes.read_index(
+			RenderingServer.mesh_get_surface(block.get_rid(), i), own["index_data"]
+		)
+		both -= GradualLevels.area(arrays)
+		assert_float(both).is_equal_approx(GradualLevels.area(far), both * 0.01)
+
+
+func test_a_far_block_waits_until_its_trees_have_changed() -> void:
+	var block: MultiMeshInstance3D = auto_free(MultiMeshInstance3D.new())
+	block.set_meta(DrawDistance.CHANGED, Vector2(100.0, 40.0))
+	assert_float(DrawDistance.begin_of(block)).is_greater_equal(140.0)
+
+
 func test_the_far_levels_of_a_plant_cover_what_the_first_one_does() -> void:
 	assert_float(GradualLevels.cover(10.0, 8.0)).is_equal_approx(1.25, 0.001)
 	assert_float(GradualLevels.cover(10.0, 1.0)).is_equal(GradualLevels.MOST_COVER)

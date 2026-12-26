@@ -16,6 +16,8 @@ const SPARE := 1.2
 ## `gradual`: the levels change over stem by stem (GradualLevels). Each list then holds the
 ## farther levels too, because the far plants of a cell are already past the distance of the near
 ## ones; the material must read gradual.gdshaderinc.
+## `whole`: square metres of the part in the finest level of the model, when `levels` starts from
+## a farther one: the parts must be as wide as in the mesh that has them all.
 ## `alone`: the mesh is for nodes with one plant each. The farther level then joins the list only
 ## shortly before the plant starts to change, and until there costs nothing.
 static func join(
@@ -24,7 +26,8 @@ static func join(
 	ends: Array,
 	part: String = "",
 	gradual := false,
-	alone := false
+	alone := false,
+	whole := 0.0
 ) -> void:
 	if gradual:
 		levels = levels.slice(0, ends.size() + 1)
@@ -35,14 +38,9 @@ static func join(
 	var lists: Array[PackedInt32Array] = []
 	var ways := PackedByteArray()
 	var spans := PackedByteArray()
-	var whole := 0.0
 	for level in levels.size():
 		var source := levels[level]
-		var own := 0.0
-		if gradual:
-			for i in source.get_surface_count():
-				if _is_part(source.surface_get_material(i), part):
-					own += GradualLevels.area(source.surface_get_arrays(i))
+		var own := area_of(source, part) if gradual else 0.0
 		whole = maxf(whole, own)
 		var list := PackedInt32Array()
 		for i in source.get_surface_count():
@@ -129,6 +127,15 @@ static func _reach_of(points: PackedVector3Array) -> float:
 	for at in points:
 		widest = maxf(widest, Vector2(at.x, at.z).length_squared())
 	return SPARE * sqrt(widest) + SPARE
+
+
+## Square metres of the surfaces of `source` that belong to `part`.
+static func area_of(source: Mesh, part: String) -> float:
+	var own := 0.0
+	for i in source.get_surface_count() if source != null else 0:
+		if _is_part(source.surface_get_material(i), part):
+			own += GradualLevels.area(source.surface_get_arrays(i))
+	return own
 
 
 static func _is_part(paint: Material, part: String) -> bool:
