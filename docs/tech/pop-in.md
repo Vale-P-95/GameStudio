@@ -32,8 +32,10 @@ Valgono per le terre esistenti e per quelle nuove. Il lavoro lo fa da solo `Draw
    0,4 volte la distanza del primo cambio; chi crea gruppi per conto proprio aggiunge
    `LodBounds.spread(posti)` a ogni distanza.
 7. **Primo cambio**: mai più vicino di 6 volte la grandezza del pezzo. Una casa che cambia a 10 m
-   riempie lo schermo. Un edificio troppo pesante per cambiare lontano prende il modello leggero da
-   `tools/blender/village_kit/relod.py`: le pietre restano dove sono e il cambio si nota poco.
+   riempie lo schermo.
+   I modelli lontani si ricavano da quello vicino (`tools/blender/village_kit/relod.py`, per le piante
+   `tools/blender/flora/relevel.py`), mai costruiti a parte: pietre, edera e finestre restano dove sono.
+   Dopo ogni modifica: `tools/blender/village_kit/pop_check.py <pezzo>`.
 8. **Ante, tende e pezzi mobili**: non vanno nei modelli lontani, altrimenti una porta aperta si vede
    chiusa da lontano. Si guarda con `level_check`.
 9. **Cose che nascono e muoiono** (animali, persone, effetti): mai `visible` acceso o spento mentre si

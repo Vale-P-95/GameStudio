@@ -11,12 +11,12 @@
   {
    "bark_tris": 124,
    "leaf_tris": 254,
-   "bytes": 28764
+   "bytes": 29308
   },
   {
-   "bark_tris": 0,
-   "leaf_tris": 90,
-   "bytes": 9132
+   "bark_tris": 14,
+   "leaf_tris": 86,
+   "bytes": 10584
   }
  ],
  "size_m": [
