@@ -177,5 +177,8 @@
    "in_rain": false,
    "why": "L'abbeveratoio delle bestie: mosche sull'acqua sporca"
   }
- ]
+ ],
+  "sounds": [
+    {"sound": "plains_grass", "pieces": ["reed_bank_dry", "sage_bush"], "height": 0.8}
+  ]
 }
