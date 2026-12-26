@@ -185,8 +185,9 @@ def round_win(mb, R, r=.36):
         with put(mb, 0, 0, 0, 0, 0, 90-360*(i+.5)/n), put(mb, 0, 0, r): stone(mb, R, -math.pi*(r+.08)/n, 0, 2*math.pi*(r+.08)/n, .16, .12)
     for a in (0, 90): 
         with put(mb, 0, -.05, 0, 0, 0, a): plank(mb, R, (0, 0, 0), (2*r, .04, .045), bev=.006)
+CHIMNEY_SEAT = ((.11, -.11), (.03, .15))   # base e collo del comignolo: quanto escono dal raggio alto della canna, quota. Stessi numeri in tools/pipelines/chimney_collar_fix.py
 def round_chimney(mb, R, r, h, r1=None, col=None):
-    """Camino tondo di pietra con collare e cappello."""
+    """Camino tondo di pietra con collare e cappello. La base del comignolo e' il cono che regge le pietre del collare: parte dalla testa della canna."""
     r1 = r1 or r*.72
     def go():
         drum_stones(mb, R, r, 0, h, .07, row=(.18, .28), wd=(.28, .45), r1=r1); drum_stones(mb, R, r1+.07, h, h+.18, .08, row=(.18, .18), wd=(.26, .34)); 
@@ -194,7 +195,7 @@ def round_chimney(mb, R, r, h, r1=None, col=None):
     if col:
         with tint(mb, col): go()
     else: go()
-    with put(mb, 0, 0, h+.10): lathe(mb, [(r1*.9, 0, .5), (r1*.9, .16, .6), (r1*1.35, .17, .8), (r1*1.25, .24, 1.), (.0, .42, 1.)], TERRA, n=L3(10, 7, 5))
+    with put(mb, 0, 0, h+.10): lathe(mb, [(r1+CHIMNEY_SEAT[0][0], CHIMNEY_SEAT[0][1], .5), (r1+CHIMNEY_SEAT[1][0], CHIMNEY_SEAT[1][1], .6), (r1*1.35, .17, .8), (r1*1.25, .24, 1.), (.0, .42, 1.)], TERRA, n=L3(10, 7, 5))
 def barrel(mb, R, r=.30, h=.75, liquid=None, col=None):
     k = L3(12, 8, 6)
     def go(): lathe(mb, [(r*.82, 0, .7), (r*1.02, h*.5, 1), (r*.86, h, 1), (r*.74, h, .8), (r*.72, h*.86, .4)], WOODS[1], n=k, rep=3)
@@ -294,16 +295,19 @@ def twig(mb, a, b, r0, r1):
     """Rametto sottile a quattro facce."""
     d = (b-a).normalized(); s_ = d.cross(Vector((0, 1, 0))).normalized(); t = s_.cross(d); rw = WOODS[0]
     mb.add([p+(s_*math.cos(k*math.pi/2)+t*math.sin(k*math.pi/2))*r for p, r in ((a-d*r0, r0), (b+d*r1, r1)) for k in range(4)], [(k, (k+1) % 4, 4+(k+1) % 4, 4+k) for k in range(4)], [uv(rw, .1+.6*(i//4), .2+.15*(i % 4)) for i in range(8)], [.62, .5, .8, .7]*2)
-def vines(mb, R, roots, zmax, d=.16, spread=.30, dens=2.4, cols=IVY, lim=None):
-    """Edera che sale sul piano y = 0 del riferimento corrente: tralci ramificati che partono da terra, foglie addensate lungo il tralcio."""
+def vines(mb, R, roots, zmax, d=.16, spread=.30, dens=2.4, cols=IVY, lim=None, fold=None):
+    """Edera che sale sul piano y = 0 del riferimento corrente: tralci ramificati che partono da terra, foglie addensate lungo il tralcio.
+    lim devia i tralci prima dei bordi; fold=(x0, x1) ripiega sul muro cio' che uscirebbe dallo spigolo, senza cambiare i sorteggi."""
+    def bent(x): return x if not fold else fold[1]-(x-fold[1])*.5 if x > fold[1] else fold[0]+(fold[0]-x)*.5 if x < fold[0] else x
+    def on_wall(p): return Vector((bent(p.x), p.y, p.z))
     todo = [(x, .0, R.uniform(.55, 1.)*zmax, 0) for x in roots]
     while todo:
         x, z, top, g = todo.pop(); a = R.gauss(0, spread); q0 = Vector((x, -d*.7, z)); 
         while z < top:
             a = a*.86+R.gauss(0, spread*.55); st = .30 if z < 4.2 else .5; a = max(-1.0, min(1.0, a)); a = abs(a)*.6 if lim and x < lim[0]+.12 else -abs(a)*.6 if lim and x > lim[1]-.12 else a; x += math.sin(a)*st; z += math.cos(a)*st; q1 = Vector((x, -d*R.uniform(.6, .9), z)); fade = 1-(z/top)**3*.6
-            if C.lod < 2 and g < 2: twig(mb, q0, q1, .026*fade+.007, .024*fade+.006)
+            if C.lod < 2 and g < 2: twig(mb, on_wall(q0), on_wall(q1), .026*fade+.007, .024*fade+.006)
             q0 = q1; m = dens*fade*st/.30*(1.25 if z < zmax*.45 else .9)*L3(1, .55, .16)
-            for _ in range(int(m)+(R.random() < m-int(m))): ivy_leaf(mb, R, (x+R.gauss(0, .15), -d*R.uniform(.85, 1.35), z+R.gauss(0, st*.43)), (R.gauss(0, .30), -1, R.gauss(.15, .22)), R.uniform(.13, .27), R.choice(cols), back=not lim or not lim[0]+.5 < x < lim[1]-.5)
+            for _ in range(int(m)+(R.random() < m-int(m))): ivy_leaf(mb, R, (bent(x+R.gauss(0, .15)), -d*R.uniform(.85, 1.35), z+R.gauss(0, st*.43)), (R.gauss(0, .30), -1, R.gauss(.15, .22)), R.uniform(.13, .27), R.choice(cols), back=not lim or not lim[0]+.5 < x < lim[1]-.5)
             if g < 2 and R.random() < .13: todo.append((x, z, min(zmax, z+R.uniform(1.2, 3.8)), g+1))
 def flowers(mb, R, pts, col='#C9607A'):
     tufts(mb, R, pts, .8)

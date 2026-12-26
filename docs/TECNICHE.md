@@ -32,6 +32,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
 | Nuvole cotte con volume vero | adattata | in uso | cumuli, veli e nubi cariche come nelle tavole, meno conti di prima | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
 | Sfondi lontani cotti con rilievo vero | adattata | in uso | catene, rupi e boschi fino a 24 km senza un triangolo | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
+| Umore di luce delle stanze | inventata | in uso | giorno e notte diversi, sole dalle finestre e angoli freddi in 115 stanze senza una luce in più | [scheda](#umore-di-luce-delle-stanze) |
 | Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
@@ -144,12 +145,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `docs/ricerche/video-youtube/prove/`.
 
 ### Controllo dei pezzi sospesi
-- **Stato:** in prova.
+- **Stato:** in uso.
 - **Problema:** nei modelli montati da script un pezzo può restare a mezz'aria e nessuno lo nota.
 - **Come funziona:** divide il modello in pezzi collegati e segnala quelli sopra il terreno che non stanno entro 3 cm da un altro e non lo attraversano.
 - **Come si usa:** `python3 docs/ricerche/video-youtube/prove/pezzi_sospesi.py modello.glb` (serve `bpy`).
 - **Misurato:** 12 case in 22 secondi; confermato a occhio il difetto dei camini di Narrows.
 - **Limiti:** non distingue i pezzi sospesi di proposito; presume il terreno a quota 0.
+- **Correggere senza riesportare:** quando il difetto è lo stesso in molti modelli si spostano solo i vertici dentro il `.glb` (numpy), LOD compresi, e si corregge anche il generatore: triangoli, UV e materiali restano identici. Per i camini: `python3 tools/pipelines/chimney_collar_fix.py --check <cartella>` elenca i difetti, senza `--check` li corregge; rifarlo è innocuo.
 - **Dove sta:** `docs/ricerche/video-youtube/prove/pezzi_sospesi.py`.
 
 ## Scartate: non rifarle senza un motivo nuovo
@@ -169,7 +171,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Marionette (Animatica) | trovata | scartata per ora | Valerio, 25/12: non lo usiamo; serve se si anima a mano | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Sculta | trovata | scartata per ora | niente texture né scheletri | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
 | Giudice alla cieca contro il concept | adattata | in prova | trova differenze non annotate; una prova sola | [scheda](#giudice-alla-cieca-contro-il-concept) |
-| Controllo dei pezzi sospesi nei modelli | inventata | in prova | ha trovato le pietre staccate in cima ai camini di Narrows | [scheda](#controllo-dei-pezzi-sospesi) |
+| Controllo dei pezzi sospesi nei modelli | inventata | in uso | ha trovato le pietre staccate in cima ai camini di Narrows e pezzi staccati in 107 edifici controllati | [scheda](#controllo-dei-pezzi-sospesi) |
 | Contatto col suolo per le rocce | adattata | in prova | la base passa nel terreno, senza memoria; visto su un masso di prova | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
 | Sfaccettature nella normale (pennellate) | adattata | scartata | sembra una mimetica | [prova](ricerche/video-youtube/README.md#prove) |
 | Filtro Kuwahara sulle texture | trovata | scartata | quasi invisibile sui materiali della libreria | [prova](ricerche/video-youtube/README.md#prove) |
@@ -387,6 +389,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** 68 materiali controllati solo su tavole piatte. Un materiale nuovo sostituisce il vecchio, non si aggiunge.
 - **Dove sta:** [README della libreria](../assets/art/environments/library3d/README.md), PR 733.
 
+### Umore di luce delle stanze
+- **Stato:** in uso in tutte le 115 stanze (26/12). Costo sul PC da misurare.
+- **Problema:** di giorno le finestre non illuminavano quasi nulla, giorno e notte si somigliavano e tutto era dello stesso ambra; nelle tavole ci sono pozze calde, sole sul pavimento e angoli viola.
+- **Come funziona:** la luce rimbalzata è già nei vertici (fuoco e giorno separati), quindi basta pesarla di nuovo: di giorno le lampade scendono e il giorno sale; il sole delle finestre è cinque volte più forte; un colore freddo riempie solo i punti che né fuoco né finestre raggiungono (tre righe nello shader, nessuna luce in più); una [tavolozza](#tavolozza-della-terra) per terra.
+- **Come si usa:** un file per terra in `src/levels/interiors/data/light/`, senza rifare i modelli.
+- **Che cosa abbiamo imparato:** il fascio nell'aria deve crescere meno della macchia a terra (`RIBBON_SHARE`), altrimenti il sole diventa foschia. Il colore degli angoli va tenuto poco saturo: un blu pieno trasforma mobili scuri e tende verdi in macchie blu.
+- **Limiti:** non cambia i materiali: legni e pietre troppo arancio restano tali. Le feritoie strette danno macchie piccole.
+- **Dove sta:** `src/levels/interiors/interior_room.gd`, `assets/art/shaders/interior_kit_body.gdshaderinc`.
+
 ### Tavolozza della terra
 - **Stato:** in uso; valori propri di ogni terra. Costo sul PC da misurare.
 - **Problema:** nelle tavole le ombre sono brune o blu profonde e i toni medi scuri; nel gioco erano viola e slavate.
@@ -589,11 +600,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Secondo giro, prima le masse:** spostare i pezzi non basta se le proporzioni non sono quelle della tavola. Si misura quanto occupa ogni massa nella tavola (altezza della casa, larghezza dei tronchi, cielo libero) e si cambiano solo quelle: una casa più alta, i due alberi scalati, pochi alberi lontani ripetuti per chiudere il cielo. I piccoli oggetti del primo piano si tolgono, non si aggiungono. Il confronto si fotografa nel formato della tavola, non in 16:9, altrimenti ai lati entra vuoto che la tavola non ha.
 - **Terzo giro, i conti prima delle foto:** posizione e quota di un pezzo si ricavano dalla tavola con la proiezione della telecamera (spostamento sullo schermo = distanza laterale x focale / profondità), poi si scatta una foto sola di conferma. Le distanze fra i pezzi si misurano sui vertici dei `.glb` messi al loro posto, prima di importare.
 - **Quarto giro, vicino e lontano insieme:** ogni cosa sparsa (cuscini di muschio, attrezzi, erbe, pietre) ha un sorteggio suo (`random.Random` con un seme preso dal nome o dalla forma), non quello comune: così i tre modelli mostrano gli stessi pezzi nello stesso posto. Poi il LOD1 si ricava dal ricco con `relod.py`: sulla casa dei boscaioli la parte che cambia aspetto a 28,6 m scende dal 27% al 5%. Per il LOD2 `relod.py` è stato provato e scartato: con così pochi triangoli le tinte delle assi si mescolano (da 13 a 18% sulla casa con la loggia), meglio il modello costruito apposta.
+- **Quinto giro, un aiutante per edificio (Narrows, 26/12):** quando la composizione è giusta ma le case restano generiche, ogni edificio si rifà da solo contro il proprio ritaglio della tavola, in un file `late_<terra>_<pezzo>.py` che sostituisce il vecchio per nome. Si dichiarano intoccabili porta, pianta dei muri e scatole di collisione: così interni, percorsi e abitanti non si muovono, e il layout cambia solo per i fumi. Quello che avvicina di più è il contorno: colmi insellati, punte rialzate, gronde spesse, tronchi curvi al posto di quelli dritti.
+- **Rupe a lastroni e cenge:** in `rock_sculpt.py` la voce facoltativa `broad` allarga le lastre (3,7 m invece di 1,9) e spinge fuori la roccia sotto ogni cengia: sopra resta un ripiano che prende l'erba da solo, perché il muschio segue la normale. Le terre che non la chiedono escono identiche.
 - **Fili d'erba ai muri:** `SAME_TUFTS` in `hollow_plains_house_kit.py`: per i pezzi `forest_` cinque fili per ciuffo in tutti i modelli, invece di 16, 6 e 3.
 - **Bosco che chiude il cielo in ogni direzione:** oltre alla vista della tavola si fotografano quattro lati da cinque punti dove il giocatore cammina, e i giganti si mettono dove manca il bosco (`BOSCO_GIRO`), scegliendo il punto con un conto: lontano da strade, acqua e oggetti, su terra piana. Per non pagare triangoli si usa `lod_bias` sull'albero (`TreeLibrary.build`): stesso modello già in memoria, che si alleggerisce prima. Cambiare invece `lod_ends` crea una seconda copia del modello (+6 MB).
 - **Fogliame viola da una foglia verde:** una tinta moltiplica, quindi non può aggiungere il blu che la foglia non ha: al sole usciva salmone. `leaf_gain` porta la tinta sopra 1. La foschia resta grigio-azzurra: se vira al viola tinge anche i tronchi vicini.
 - **Vene del legno:** `log`, `plank` e `root` seguono la lunghezza vera del pezzo; oltre 2,2 m la vena si specchia invece di stirarsi. Le teste dei tronchi vogliono una tinta quasi bianca: l'atlante ha già gli anelli dorati e una tinta ocra li scurisce.
 - **Colore, trovare la causa:** stessa vista a bassa risoluzione, cambiando una cosa sola per volta (tinte della corteccia, poi foschia), e media dei colori negli stessi riquadri della tavola.
+- **Neve modellata contro brina comune (Floe, 26/12):** la brina di `kit_surface.gdshader` imbianca tutto ciò che guarda in su, e un falò rifatto con cura tornava bianco come il resto. I pezzi vicini al fuoco o usati di continuo si elencano in `KitLibrary.SWEPT` con quanta brina togliere (0..1): resta solo la neve modellata.
+- **Neve posata sui pezzi (Floe, 26/12):** superficie `M_HP_FloeSnow` (`M_SNOW` nel kit): nel gioco prende la neve del terreno in proiezione dal mondo, con la tinta `FLOE_DRIFT_TINT` che la accorda al manto. Mai la zona intonaco dell'atlante, che su Floe è pelle cucita.
+- **Roccia bruna in primo piano (Floe, 26/12):** superficie `M_HP_FloeBluff` (`M_BLUFF` nel kit): colore dai vertici, grana e fratture con volume dalla [libreria](#atlante-con-volume-e-rocce-della-libreria) (`FLOE_BLUFF_ROCK`), nessuna texture nuova. La superficie dell'osso, usata prima, da vicino sembrava legno. Per un masso alto 2,6 m visto a due metri servono circa 11.000 triangoli: con 5.000 si vedevano le facce.
 - **Telecamera ricavata, non cercata a occhio:** dalla riga dell'orizzonte, dal campo visivo e da una cosa di misura nota (una porta, una casa del kit) si calcolano altezza, distanza e lato dell'occhio. A Floe la prima telecamera a occhio era troppo lontana e faceva sembrare sbagliate cose già giuste.
 - **Senza spostare il caso:** se la terra è seminata con numeri casuali, si scava e si sposta per ultimo, a pezzi già posati (`baia.py`, `rupe.py`, `campo.py` a Floe, `gen_porto.py` a Narrows): il resto della terra non cambia.
 - **Che cosa segue una casa spostata:** luci, fumi, cumuli di neve, posti dei paesani, orme, casse e soprattutto le stanze di `*_rooms.json`, che riconoscono la casa dal punto in cui sta. Alla fine si passa `doors_check.gd` su tutta la terra.

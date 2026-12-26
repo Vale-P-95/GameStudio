@@ -82,7 +82,7 @@ func _ready() -> void:
 	man.ground = _world.height_at
 	add_child(man)
 	man.wronged.connect(_on_wronged)
-	station = Station.create(tr("UI.NPC.TALK"), TALK_RADIUS)
+	station = Station.create("UI.NPC.TALK", TALK_RADIUS)
 	station.used.connect(func(_player: Node3D) -> void: talk(next_cue()))
 	man.add_child(station)
 	_world.scene_triggered.connect(_on_scene)

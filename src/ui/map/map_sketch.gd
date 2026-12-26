@@ -148,9 +148,13 @@ static func draw_nib(
 ## A known patch of land: wash, pencil hatching and the torn edge where the
 ## blank paper begins.
 static func draw_patch(ci: CanvasItem, outline: PackedVector2Array, spacing: float) -> void:
-	if outline.size() < 3:
+	# A patch cut by the rim of the disc can be a sliver with no area: there is nothing to paint.
+	var triangles := Geometry2D.triangulate_polygon(outline)
+	if triangles.is_empty():
 		return
-	ci.draw_colored_polygon(outline, WASH)
+	RenderingServer.canvas_item_add_triangle_array(
+		ci.get_canvas_item(), triangles, outline, PackedColorArray([WASH])
+	)
 	draw_hatching(ci, outline, spacing, Color(PENCIL, PENCIL.a * 0.45), 0.8)
 	draw_torn_edge(ci, outline)
 
