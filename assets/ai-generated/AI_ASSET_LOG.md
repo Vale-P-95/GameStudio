@@ -887,3 +887,7 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ### Suoni d'ambiente delle terre, lotto 1, 26/12 (ElevenLabs)
 
 `eleven_text_to_sound_v2` (cicli) e `v3` (colpi), 39 prove, 363 crediti ElevenLabs, zero Higgsfield. 22 file scelti da Valerio: cedri, erba secca, pini, corvo, bambù, gracchi, ghiaccio, beccacce di mare, rondoni, travi. Da dichiarare come AI su Steam. Prompt e id: [prompts/audio-ambienti-lotto-1-2026-12-26.md](prompts/audio-ambienti-lotto-1-2026-12-26.md).
+
+## 26/12/2026 · Suoni d'ambiente, lotto 2 (ElevenLabs)
+
+6 file (canneto di Stillmere, airone, porta delle Pianure, acqua sotto il ghiaccio del Floe), scelti da Valerio. Prompt completi, modello e id: [prompts/audio-ambienti-lotto-2-2026-12-26.md](prompts/audio-ambienti-lotto-2-2026-12-26.md). Circa 195 crediti.

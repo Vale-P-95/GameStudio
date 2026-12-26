@@ -1,6 +1,8 @@
 extends GdUnitTestSuite
 ## Cloths, signs and hives of the lands: the places are found and the loops go to the nearest.
 
+const STILLMERE_PIECES := "res://src/levels/stillmere/data/stillmere_levels.json"
+const STILLMERE_LIFE := "res://src/levels/life/data/stillmere_life.json"
 const LAYOUT := "res://src/levels/%s/data/%s_layout.json"
 
 
@@ -133,6 +135,14 @@ func test_every_sound_of_nature_has_its_file_and_its_places() -> void:
 		for kind in sounds.tellers:
 			assert_int(sounds.tellers[kind].places.size()).is_greater(1)
 			heard.append(kind)
+	# Stillmere keeps its pieces in a file of their own.
+	var marsh: AirSounds = auto_free(AirSounds.new())
+	var levels: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(STILLMERE_PIECES))
+	var marsh_life: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(STILLMERE_LIFE))
+	marsh.add_nature(marsh_life["sounds"], levels["pieces"], {}, _flat)
+	assert_int(marsh.nature[&"stillmere_reeds"].places.size()).is_greater(3)
+	assert_int(marsh.tellers[&"stillmere_heron"].places.size()).is_greater(1)
+	heard.append_array([&"stillmere_reeds", &"stillmere_heron"])
 	for sound in AirSounds.NATURE_LOOPS:
 		assert_bool(heard.has(sound)).is_true()
 		for take in int(AirSounds.NATURE_LOOPS[sound]["takes"]):

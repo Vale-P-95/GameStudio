@@ -86,6 +86,17 @@ const NATURE_NOW_AND_THEN: Dictionary[StringName, Dictionary] = {
 		"storm": Vector2(45, 90),
 		"day": true
 	},
+	&"stillmere_heron":
+	{
+		"reach": 90.0,
+		"level": -9.0,
+		"unit": 16.0,
+		"calm": Vector2(30, 80),
+		"storm": Vector2(60, 120),
+		"day": true
+	},
+	&"plains_door":
+	{"reach": 40.0, "level": -8.0, "unit": 7.0, "calm": Vector2(12, 35), "storm": Vector2(3, 8)},
 	&"hold_beam":
 	{"reach": 16.0, "level": -8.0, "unit": 3.0, "calm": Vector2(14, 40), "storm": Vector2(5, 12)},
 }
@@ -95,6 +106,7 @@ const NATURE_LOOPS: Dictionary[StringName, Dictionary] = {
 	&"cedar_crowns": {"reach": 45.0, "level": -7.0, "unit": 10.0, "takes": 1},
 	&"plains_grass": {"reach": 18.0, "level": -6.0, "unit": 4.0, "takes": 2},
 	&"narrows_pines": {"reach": 28.0, "level": -8.0, "unit": 6.0, "takes": 2},
+	&"stillmere_reeds": {"reach": 16.0, "level": -8.0, "unit": 4.0, "takes": 1},
 }
 const NATURE_BED := "res://audio/ambience/amb_%s_%02d.ogg"
 ## Hours of the birds that fly by day.

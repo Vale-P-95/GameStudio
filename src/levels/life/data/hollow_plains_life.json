@@ -179,6 +179,7 @@
   }
  ],
   "sounds": [
-    {"sound": "plains_grass", "pieces": ["reed_bank_dry", "sage_bush"], "height": 0.8}
+    {"sound": "plains_grass", "pieces": ["reed_bank_dry", "sage_bush"], "height": 0.8},
+    {"sound": "plains_door", "pieces": ["house_ruin", "ruin_house_corner"], "height": 2}
   ]
 }

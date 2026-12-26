@@ -102,7 +102,9 @@ const SUN_GLOW := Vector2(0.55, 0.75)
 const DECK_THICKNESS := 0.16
 const THEME := "res://audio/music/mus_floe_theme_01.ogg"
 const WIND_BED := "res://audio/ambience/amb_floe_01.ogg"
-const SHORE_BED := "res://audio/ambience/amb_lake_shore_02.ogg"
+## Water gurgling under the lip of the ice, two takes in turn along the shore.
+const SHORE_BED := "res://audio/ambience/amb_floe_water_%02d.ogg"
+const SHORE_SOUND_DB := -2.0
 ## One point of the shore out of this many has the sound of the water.
 const SHORE_SOUND_STEP := 3
 const SHORE_SOUND_REACH := 42.0
@@ -386,7 +388,8 @@ func _add_sounds() -> void:
 	var shore: Array = layout.data["lines"]["coast"][0]
 	for i in range(1, shore.size(), SHORE_SOUND_STEP):
 		var spot := LandSpot.new()
-		spot.stream = load(SHORE_BED)
+		spot.stream = load(SHORE_BED % [floori(float(i) / SHORE_SOUND_STEP) % 2 + 1])
+		spot.volume_db = SHORE_SOUND_DB
 		spot.position = Vector3(float(shore[i][0]), layout.water_level(), float(shore[i][1]))
 		spot.max_distance = SHORE_SOUND_REACH
 		spot.unit_size = SHORE_SOUND_REACH / 8.0

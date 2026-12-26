@@ -131,6 +131,7 @@ func _add_sounds(data: Dictionary) -> void:
 	if levels is String and FileAccess.file_exists(levels):
 		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(levels))
 		sounds.add_pieces(pieces.get("pieces", []), Callable(_world, "height_at"))
+		sounds.add_nature(specs, pieces.get("pieces", []), {}, Callable(_world, "height_at"))
 	var flocks: Array = data.get("flocks", [])
 	for i in flocks.size():
 		var flock := items[i]
