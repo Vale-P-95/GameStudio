@@ -107,6 +107,9 @@ func _walk(out: String, line: PackedStringArray) -> void:
 	await get_tree().process_frame
 	var squares: Array[PackedByteArray] = []
 	var eyes := PackedVector3Array()
+	# Pipelines made while drawing: each is a stop the first time one walks there.
+	var made: Dictionary[int, int] = {}
+	var known := _pipelines()
 	var costs := {"draws": 0.0, "triangles": 0.0, "objects": 0.0}
 	var across := get_viewport().get_visible_rect().size.x as int
 	_halvings = maxi(roundi(log(across / float(SQUARES)) / log(2.0)), 1)
@@ -123,9 +126,13 @@ func _walk(out: String, line: PackedStringArray) -> void:
 		squares.append(_squares(picture, _halvings))
 		eyes.append(_camera.global_position)
 		_add_costs(costs, count)
+		if _pipelines() > known:
+			made[i] = _pipelines() - known
+			known += made[i]
 	print("== %s" % out.get_file())
 	var report := _report(squares, across)
 	report["costs"] = costs
+	report["pipelines"] = made
 	report["video_mb"] = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0
 	report["blended"] = blend.changes if blend != null else 0
 	if words.has("who"):
@@ -134,6 +141,7 @@ func _walk(out: String, line: PackedStringArray) -> void:
 	file.store_string(JSON.stringify(report))
 	file.close()
 	print("mean of a frame: %s" % costs)
+	print("pipelines made while walking, by frame: %s" % made)
 
 
 static func _words(args: PackedStringArray) -> Dictionary[String, String]:
@@ -206,6 +214,17 @@ func _floor_at(at: Vector2) -> float:
 	)
 	var hit := _world.get_world_3d().direct_space_state.intersect_ray(ray)
 	return maxf(ground, hit["position"].y if hit.has("position") else ground)
+
+
+static func _pipelines() -> int:
+	var sum := 0
+	for monitor: int in [
+		Performance.PIPELINE_COMPILATIONS_MESH,
+		Performance.PIPELINE_COMPILATIONS_SURFACE,
+		Performance.PIPELINE_COMPILATIONS_DRAW,
+	]:
+		sum += int(Performance.get_monitor(monitor))
+	return sum
 
 
 static func _add_costs(costs: Dictionary, frames: int) -> void:

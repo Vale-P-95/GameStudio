@@ -36,5 +36,6 @@ Valgono per le terre esistenti e per quelle nuove. Il lavoro lo fa da solo `Draw
    vedono; crescono, rimpiccioliscono o entrano in dissolvenza (`LevelBlend.end_at`).
 10. **Camminate**: `python3 tools/godot/walks.py <cartella> <terra>` prima e dopo la modifica, poi
    `--compare`. Il numero di salti forti non deve salire.
+   Nel resoconto, `pipelines` deve essere vuoto: ogni vernice preparata mentre si cammina è un fermo.
 11. **Controllo filmato**: `tools/godot/popin_walk.tscn` lungo un percorso della terra, filmato a 1080p
    (vedi `misure-prestazioni.md`), prima di unire.

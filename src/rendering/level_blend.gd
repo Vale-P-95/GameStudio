@@ -38,7 +38,7 @@ const SAME_PLACE := 0.05
 ## before the first change needs it.
 const WARM_FRAMES := 3
 const WARM_AHEAD := 2.0
-const WARM_SIZE := 0.002
+const WARM_SIZE := 0.02
 
 ## On a thing that DrawDistance knows but whose paint cannot draw back by itself: it goes here.
 const ENDS_HERE := &"level_blend_end"
@@ -253,6 +253,9 @@ func _warm_up(switches: Array[Switch]) -> void:
 	var holder := Node3D.new()
 	for switch in switches:
 		for node in switch.near + switch.far:
+			if _is_bare_shadow(node):
+				_warm(holder, node, TwinCode.shade())
+				continue
 			for material in _paints_of(node):
 				var twin := twin_of(material)
 				if twin != material:
@@ -270,7 +273,12 @@ func _warm_up(switches: Array[Switch]) -> void:
 
 func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> void:
 	var mesh := _mesh_of(node)
-	var key := "%d %s %s" % [twin.shader.get_instance_id(), node.get_class(), vertex_kind(mesh)]
+	if mesh == null:
+		return
+	var key := (
+		"%d %s %d %s"
+		% [twin.shader.get_instance_id(), node.get_class(), node.cast_shadow, vertex_kind(mesh)]
+	)
 	if _warmed.has(key):
 		return
 	_warmed[key] = true
@@ -283,6 +291,8 @@ func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> vo
 		one.use_custom_data = many.use_custom_data
 		one.mesh = mesh
 		one.instance_count = 1
+		# A new one has no size at all, and would not be drawn.
+		one.set_instance_transform(0, Transform3D.IDENTITY)
 		sample = MultiMeshInstance3D.new()
 		(sample as MultiMeshInstance3D).multimesh = one
 	else:
@@ -290,8 +300,16 @@ func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> vo
 		(sample as MeshInstance3D).mesh = mesh
 	sample.set_meta(DrawDistance.DONE, true)
 	sample.material_override = twin
+	sample.cast_shadow = node.cast_shadow
 	holder.add_child(sample)
-	sample.transform = Transform3D(Basis().scaled(Vector3.ONE * WARM_SIZE), Vector3.ZERO)
+	sample.transform = _before_the_eye(mesh.get_aabb())
+
+
+## Brings a box, wherever it is and however large, to a speck around the origin. A cliff modelled
+## far from its own origin stayed out of the picture, and was not drawn.
+static func _before_the_eye(box: AABB) -> Transform3D:
+	var share := WARM_SIZE / maxf(box.get_longest_axis_size(), 0.001)
+	return Transform3D(Basis().scaled(Vector3.ONE * share), -box.get_center() * share)
 
 
 ## The kinds of vertices of a mesh: each needs its own pipeline. Shapes made by the engine, such as
@@ -517,7 +535,7 @@ func _end(switch: Switch) -> void:
 ## knows. The surfaces of a MultiMesh have no paint of their own: the shared mesh wears the
 ## twins, which look the same on the groups that are not changing.
 func _dress(node: GeometryInstance3D, on: bool) -> void:
-	if _is_shadow(node) and node.material_override == null and _is_solid(node):
+	if _is_bare_shadow(node):
 		var paint := TwinCode.shade().get_rid() if on else RID()
 		RenderingServer.instance_geometry_set_material_override(node.get_instance(), paint)
 		return
@@ -548,6 +566,11 @@ func _dress(node: GeometryInstance3D, on: bool) -> void:
 
 static func _is_shadow(node: GeometryInstance3D) -> bool:
 	return node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+
+
+## True for what only casts a shadow and has no paint that shapes it: it wears TwinCode.shade().
+static func _is_bare_shadow(node: GeometryInstance3D) -> bool:
+	return _is_shadow(node) and node.material_override == null and _is_solid(node)
 
 
 ## True for a mesh whose shadow does not depend on its paints.
