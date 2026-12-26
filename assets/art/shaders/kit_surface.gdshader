@@ -38,6 +38,8 @@ uniform float soaked : hint_range(0.0, 1.0) = 0.0;
 // Weather of a place, painted over the same atlas: rain-worn masonry (city) and rime (ice).
 uniform float grime : hint_range(0.0, 1.0) = 0.0;
 uniform float frost : hint_range(0.0, 1.0) = 0.0;
+// How much of that snow a fire or busy hands keep off this piece.
+uniform float swept : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 sky_in_water : source_color = vec3(0.30, 0.40, 0.72);
 uniform float grain_colour : hint_range(0.0, 2.0) = 1.0;
 uniform float wood_boost : hint_range(0.0, 2.0) = 1.4;
@@ -216,10 +218,10 @@ void fragment() {
 		float lie = smoothstep(0.66, 1.0, facing_up + (broad - 0.5) * 0.7 + (fine - 0.5) * 0.3);
 		float climb = 1.0 - smoothstep(0.0, 0.9, ground_at.y - foot_y + (broad - 0.5) * 0.9);
 		float rime = smoothstep(0.70, 0.95, fine * 0.55 + broad * 0.5);
-		float snow = clamp(max(lie, max(climb * 0.85, rime * 0.55)) * frost, 0.0, 1.0);
+		float snow = clamp(max(lie, max(climb * 0.85, rime * 0.55)) * frost * (1.0 - swept), 0.0, 1.0);
 		ALBEDO = mix(ALBEDO, vec3(0.64, 0.72, 0.84) * (0.9 + fine * 0.2), snow);
 		ROUGHNESS = mix(ROUGHNESS, 0.55, snow);
-		NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), lie * frost * 0.7);
+		NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), lie * frost * (1.0 - swept) * 0.7);
 		EMISSION += vec3(0.5, 0.6, 0.8) * step(0.93, noise(face * 60.0)) * snow * 0.25;
 	}
 }

@@ -108,13 +108,15 @@ func _stand(piece: String, at: Vector3, turn: float, size: float) -> void:
 
 ## A fairy behind her stall, facing whoever comes to the counter.
 func _add_keeper(i: int, here: Callable) -> void:
+	var model := CreatureModel.instance(FairyRing.MODELS[i % FairyRing.MODELS.size()])
+	if model == null:
+		return
 	var stall: Array = STALLS[KEPT[i]]
 	var ahead := Vector3.BACK.rotated(Vector3.UP, deg_to_rad(stall[3]))
 	var fairy := Fairy.new()
 	fairy.name = "Keeper%d" % (i + 1)
 	add_child(fairy)
-	var model := load(FairyRing.MODELS[i % FairyRing.MODELS.size()]) as PackedScene
-	fairy.setup(model.instantiate() as Node3D, i / float(KEPT.size()))
+	fairy.setup(model, i / float(KEPT.size()))
 	fairy.position = here.call(stall[1], stall[2]) - ahead * 0.22 + Vector3.UP * KEEPER_HEIGHT
 	fairy.goal = fairy.position
 	fairy.watched = fairy.position + ahead

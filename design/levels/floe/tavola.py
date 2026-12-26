@@ -34,7 +34,7 @@ MOVE = [  # pezzo, x e z di prima -> x, z, rotazione
     (("fire_ring", 2.14, 35.0), (*FIRE, 0)),
     # due stenditoi soli, uno per lato del fuoco
     (("fish_rack", -6.12, 36.28), (-6.3, 34.8, 52)), (("fish_rack", 5.0, 28.9), (1.6, 30.6, -67)),
-    (("travel_sled", 0.2, 43.4), (0.9, 41.4, 186)), (("log_bundle", -9.5, 35.8), (0.4, 36.9, 20)), (("bone_bundle", -6.6, 34.2), (18.4, 26.0, -30)),
+    (("travel_sled", 0.2, 43.4), (0.9, 41.4, 186)), (("log_bundle", -9.5, 35.8), (0.2, 38.2, 20)), (("bone_bundle", -6.6, 34.2), (18.4, 26.0, -30)),
     (("supplies", -12.82, 21.72), (-15.4, 23.8, 200)), (("supplies", -10.24, 8.92), (-19.9, 20.4, 320)), (("sled", -10.63, 35.79), (-9.4, 18.2, -46)),
     (("hide_lantern", 1.9, 28.2), (2.7, 22.8, 13)), (("drum", 6.6, 23.5), (-5.0, 25.0, 20)),
     # le pelli davanti alla casa di zolle: staccionata, telaio, cavalletto (floe_people.json)
@@ -51,7 +51,7 @@ MOVE = [  # pezzo, x e z di prima -> x, z, rotazione
     (("kayak", -20.48, 25.52), (-18.3, 12.4, 150)), (("windbreak_300", -20.74, 13.08), (-21.7, 13.08, 96)), (("windbreak_300", -20.99, 10.68), (-21.95, 10.68, 96)),
     (("gear_rack", -22.1, 11.9), (28.8, 11.2, 10)), (("log_bundle", -19.3, 14.9), (-21.2, 16.0, 60)),
     (("net_rail", 9.82, 62.41), (-22.5, 25.4, 75)),                       # le reti si rammendano ai piedi del pontile
-    (("snowshoes", -6.6, 13.6), (-11.6, 9.7, 10)),
+    (("snowshoes", -6.6, 13.6), (-12.8, 9.7, 10)),
     # l'ingresso: il braciere grande segna l'arrivo dalla strada del ghiaccio
     (("great_brazier", 2.81, 31.81), (13.6, 54.4, 349.9)),
     # campo a nord
@@ -64,8 +64,9 @@ REMOVE = [("brazier", -2.68, 31.8), ("fish_rack", -8.4, 39.5), ("kayak", 14.7, 1
           ("backpack", -34.18, -51.68), ("ice_niche", -23.77, -36.8), ("oil_lamp", -26.87, -43.62), ("drying_stand", -14.18, -51.03), ("drying_stand", -10.75, 18.8),
           ("small_tent", -13.55, -24.05), ("cape_rack", -15.16, -16.08), ("patch_screen", -18.39, -28.4), ("flag_marker", -16.97, -17.66), ("leanto", -10.09, -58.0),
           ("snow_rock_a", 1.7, 50.8), ("snow_rock_b", 0.1, 51.6), ("ice_plate_a", -1.6, 52.6)]
-# primo piano di destra: rocce basse e una lastra a sinistra della strada, come nella tavola
-ADD = [("snow_rock_b", 2.0, 50.2, 70, 0.75), ("snow_rock_b", 0.4, 46.6, 200, 0.45), ("snow_rock_b", 2.4, 47.6, 40, 0.35), ("ice_plate_a", 1.9, 45.0, 20, 0.45),
+# primo piano a ponente della strada, come nella tavola: due affioramenti bruni, massi con l'erba secca, blocchi di ghiaccio
+ADD = [("outcrop_a", 1.7, 52.0, 78, 1.0), ("outcrop_b", 1.9, 46.6, 250, 0.9), ("boulders_grass", -0.9, 48.4, 20, 0.7), ("ice_blocks", -1.4, 44.8, 25, 0.8),
+       ("fire_seats_a", -4.0, 35.2, 119, 1.0), ("fire_seats_b", 1.4, 35.7, 237, 1.0), ("fire_seats_a", -1.9, 30.6, 7, 0.9),     # attorno al fuoco: il lato basso guarda la brace
        ("snow_drift", 9.0, 33.0, 0, 0.5)]                                 # il cumulo che il legnaiolo spala davanti alla casa di zolle
 CLEAN = [(-36, -62, 2.5, 26)]                                            # x0, z0, x1, z1: neve pulita fra campo, riva e rupe
 LITTER = ("floe", "wood", "flora", "ruins")

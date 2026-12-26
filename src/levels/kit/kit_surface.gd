@@ -158,6 +158,14 @@ static func soaked(material: ShaderMaterial, amount: float) -> ShaderMaterial:
 	return copy
 
 
+## A copy of a kit `material` that keeps off `amount` (0..1) of the snow and rime of the place.
+static func swept(material: ShaderMaterial, amount: float) -> ShaderMaterial:
+	var copy := material.duplicate() as ShaderMaterial
+	copy.set_shader_parameter("swept", amount)
+	_copies.append(copy)
+	return copy
+
+
 ## A copy of a kit `material` with its albedo multiplied by `tint`, outline included.
 static func tinted(material: ShaderMaterial, tint: Color) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial

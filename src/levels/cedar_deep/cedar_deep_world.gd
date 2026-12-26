@@ -815,19 +815,30 @@ func _build_cedar_creatures() -> void:
 	var root := Node3D.new()
 	root.name = "Creatures"
 	add_child(root)
-	var hum := layout.arena("humbaba")
-	var keeper: Array = hum["keeper_spot"]
-	var humbaba := (load(HUMBABA_SCENE) as PackedScene).instantiate() as Node3D
+	_place_humbaba(root)
+	_place_sasabonsam(root)
+	_place_mapinguari(root)
+
+
+func _place_humbaba(root: Node3D) -> void:
+	var humbaba := CreatureModel.instance(HUMBABA_SCENE)
+	if humbaba == null:
+		return
+	var keeper: Array = layout.arena("humbaba")["keeper_spot"]
 	humbaba.name = "Humbaba"
 	humbaba.position = _ground(float(keeper[0]), float(keeper[1]))
 	_register_creature(root, humbaba, "humbaba")
 
+
+func _place_sasabonsam(root: Node3D) -> void:
+	var hunter := CreatureModel.instance(SASABONSAM_SCENE) as Sasabonsam
+	if hunter == null:
+		return
 	var arena := layout.arena("sasabonsam")
 	var cedar: Dictionary = arena["cedars"][2]
 	var trunk := _ground(float(cedar["x"]), float(cedar["z"]))
 	var center: Array = arena["center"]
 	var inward := Vector3(float(center[0]) - trunk.x, 0.0, float(center[1]) - trunk.z).normalized()
-	var hunter := (load(SASABONSAM_SCENE) as PackedScene).instantiate() as Sasabonsam
 	hunter.name = "Sasabonsam"
 	# The bough grows across his gaze, so his legs hang in front of it over the path.
 	var along := inward.cross(Vector3.UP)
@@ -839,11 +850,15 @@ func _build_cedar_creatures() -> void:
 	hunter.bough = _add_bough(root, seat - along * SASABONSAM_PERCH, along)
 	_register_creature(root, hunter, "sasabonsam")
 
-	# The mapinguari crouches in his marsh, off the main road, facing the trail that leads there.
+
+## The mapinguari crouches in his marsh, off the main road, facing the trail that leads there.
+func _place_mapinguari(root: Node3D) -> void:
+	var mapinguari := CreatureModel.instance(MAPINGUARI_SCENE) as Mapinguari
+	if mapinguari == null:
+		return
 	var marsh := layout.poi_position("F01")
 	var trail: Array = layout.data["paths"]["mapinguari_trail"]["pts"]
 	var back := Vector3(trail[-2][0] - marsh.x, 0.0, trail[-2][1] - marsh.z)
-	var mapinguari := (load(MAPINGUARI_SCENE) as PackedScene).instantiate() as Mapinguari
 	mapinguari.name = "Mapinguari"
 	mapinguari.position = _ground(marsh.x, marsh.z)
 	(mapinguari.get_node("Visual") as Node3D).rotation.y = MovementMath.yaw_of(back)

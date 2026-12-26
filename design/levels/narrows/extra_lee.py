@@ -131,7 +131,7 @@ def objects(ground):
     put("coast_yard_crates", 46.6, 55.2, 60)                 # cio' che l'argano ha appena tirato su
     for kind, x, z in (("coast_terrace_lemon", 107.9, -11.0), ("coast_terrace_thrift", 104.9, -11.2)):  # vasi attorno alla panca della vedetta
         put(kind, x, z, -90, 38.6)
-    put("coast_fish_stall", 84.0, -25.0, 90, 32.1)           # in piazza: sui vicoli, larghi 3,3 m, chiudeva la scala di una casa
+    put("coast_fish_stall", 81.3, -25.0, 90, 32.1)           # in piazza: sui vicoli, larghi 3,3 m, chiudeva la scala di una casa
     for x in np.arange(33.6, 41.0, 2.9):                     # lastre dalla strada della costa al piede della scala grande
         put("coast_paving", float(x), CLIMB_Z + 0.3 * math.sin(x), 0.0, ground(float(x), CLIMB_Z))
     CLEAR.extend([(46.0, CLIMB_Z, 5.0), (56.0, 24.0, 4.0), (72.0, 72.0, 5.0)])
