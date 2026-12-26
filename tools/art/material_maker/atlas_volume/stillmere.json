@@ -1,0 +1,41 @@
+{
+ "stone_warm": {
+  "face": "face_field_stone",
+  "scale": 1.15,
+  "start": [
+   0.4,
+   0.27
+  ],
+  "stain": 0.95,
+  "hue": 0.7
+ },
+ "stone_cold": {
+  "face": "face_field_stone",
+  "scale": 1.15,
+  "start": [
+   0.62,
+   0.74
+  ],
+  "stain": 0.95,
+  "hue": 0.5
+ },
+ "paint": {
+  "face": "face_peeled_paint",
+  "scale": 1.0,
+  "start": [
+   0.0,
+   0.083984375
+  ],
+  "hue": 0.35
+ },
+ "plaster": {
+  "face": "face_marsh_lime",
+  "scale": 1.0,
+  "start": [
+   0.1,
+   0.62
+  ],
+  "hue": 1.0,
+  "stain": 0.5
+ }
+}
