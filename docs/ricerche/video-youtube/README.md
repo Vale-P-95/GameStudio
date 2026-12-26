@@ -181,3 +181,36 @@ Tetti, muri e pietre restano sulle tecniche già annotate: file di tegole vere a
 3. **`conifer_bark` della libreria** su un tronco di Cedar Deep.
 4. **Controllo del kit** su muri e tetti di Scrivenhold: margine nella griglia, densità di texture uguale, angoli dedicati.
 5. **Strati e detriti** sulle rocce di Eight Vales (già proposto).
+
+## Sesto giro (26/12/2026): Blender con Claude, Higgsfield, Material Maker
+
+Chiesto da Valerio. Trascrizioni lette a brani, minuti approssimativi. Nessuna installazione.
+
+| Video o repository | Che cosa insegna | Utile per |
+|---|---|---|
+| [The Secret Workflow That Makes Claude a 3D Genius](https://www.youtube.com/watch?v=H5YzNSF2j0U) (Chase AI, 15 min) e [blender-to-web](https://github.com/cth9191/blender-to-web) (MIT) | Dal concept a una tavola delle parti e a un `parts.json` con misure, materiali e attacchi (min. 2-4); un agente controlla solo i conti; un agente per parte scrive il suo script (4-7); **giudici alla cieca** confrontano schermate e concept e dicono "quale è fatto da un professionista e quali tre cose lo tradiscono" (7-9) | Controllo di fedeltà di modelli e luoghi. Molti agenti, quindi molti token: per noi basta un solo giudice alla cieca |
+| [Rocce stilizzate, parte 1](https://www.youtube.com/watch?v=VDVMxQiryKg) (Stylized Schools) | Cubo suddiviso, spostamento Voronoi, pennello di raschiatura per piani larghi, pochi dettagli fini così la roccia si può ingrandire; muschio con maschere dall'alto nella parte 2 | Rocce di Eight Vales |
+| [Pietra dipinta in Substance Painter](https://www.youtube.com/watch?v=aYlAQYcp4s8) (Stylized Schools) | Variazione chiaro e scuro, **filo chiaro sugli spigoli** dalla curvatura (netto più sfumato), cavità scure, sfumatura scura alla base per appoggiare gli oggetti a terra | Materiali, pietre e prop |
+| [Tutorial ufficiale di Higgsfield](https://www.youtube.com/watch?v=9OCjtX42iVs) (30 min) | Ruoli dei modelli: Soul 2 per personaggi realistici, Seedream 5.5 per ritocchi e fusioni, GPT Image per le scritte | Niente di nuovo per noi |
+| [Piastrelle di pietra in Material Maker](https://www.youtube.com/watch?v=8GkZK29U-1A) (NoPoly) | Basi: forma, ripetizione, tiler avanzato | Niente di nuovo |
+
+[Rocce a strati in Material Maker](https://www.youtube.com/watch?v=TEeRHkSKnO0) ha solo musica: la trascrizione non dice nulla.
+Le ricerche su rive bagnate e raggi di luce hanno dato quasi solo brevi dimostrazioni in Unity e Unreal. Le causticità ci sono già in `storybook_water.gdshaderinc`.
+
+### La prova fatta: filo chiaro sugli spigoli
+
+[spigoli_dipinti.py](prove/spigoli_dipinti.py) legge la mappa delle normali di un materiale della libreria, trova gli spigoli sporgenti e li schiarisce (un filo netto più uno sfumato). Sola lettura sulla libreria.
+
+```
+python3 docs/ricerche/video-youtube/prove/spigoli_dipinti.py uscita.jpg hollow_fieldstone vales_terrace_wall
+```
+
+![Prima e dopo su quattro materiali](prove/spigoli_confronto.jpg)
+
+**Risultato:** si vede, ma poco. Sul selciato di Hollow Plains e sul muro di Eight Vales gli spigoli si accendono un po'; sulle rocce muschiose e viste da lontano quasi nulla. Il motivo è che `lib3d/build.py` dipinge già cavità e creste larghe: mancava solo il filo stretto. Non costa memoria. Visto con la luce di anteprima, non nel gioco. **Messa da parte**: utile al massimo come ritocco quando si rifà un materiale di pietra squadrata.
+
+### Cosa proverei dal sesto giro, in ordine
+
+1. **Un giudice alla cieca** (un solo agente) che confronta schermata e concept e nomina le tre differenze più evidenti, alla prossima revisione di un luogo.
+2. **Sfumatura scura alla base** di muri e rocce, per appoggiarli al terreno.
+3. **Rocce a piani larghi** prima dei dettagli fini.
