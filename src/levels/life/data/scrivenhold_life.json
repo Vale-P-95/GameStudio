@@ -1,0 +1,179 @@
+{
+ "flocks": [
+  {
+   "why": "Piccioni viaggiatori che si allenano in cerchio sopra la loro torre",
+   "model": "pigeon_fly",
+   "at": [-70, 10],
+   "above": 24,
+   "ring": [28, 20],
+   "heading": 20,
+   "lap_seconds": 17,
+   "count": 12,
+   "stray": [6, 3],
+   "spread": 0.35,
+   "beating": 0.75,
+   "scale": [0.95, 1.1],
+   "tints": ["#ffffff", "#d9d4cf", "#b9a79a"],
+   "hours": [6.5, 19.5],
+   "in_rain": false,
+   "shader": {
+    "flap_speed": 26.0,
+    "flap_angle": 0.95,
+    "wing_hinge": 0.035
+   }
+  },
+  {
+   "why": "Cornacchie che dormono fra le guglie della Cancelleria, la torre più alta della città",
+   "model": "crow_fly",
+   "at": [1.5, -35],
+   "above": 42,
+   "ring": [34, 24],
+   "heading": -10,
+   "lap_seconds": 21,
+   "count": 9,
+   "stray": [9, 4],
+   "spread": 1.0,
+   "beating": 0.45,
+   "scale": [0.95, 1.15],
+   "tints": ["#ffffff"],
+   "hours": [6, 20.5],
+   "in_rain": true,
+   "shader": {
+    "flap_speed": 12.0,
+    "flap_angle": 0.75,
+    "wing_hinge": 0.045
+   }
+  },
+  {
+   "why": "Piccioni di città che nidificano sui cornicioni della torre dell'orologio, sopra il mercato",
+   "model": "pigeon_fly",
+   "at": [69.4, 49],
+   "above": 28,
+   "ring": [20, 14],
+   "heading": 35,
+   "lap_seconds": 12,
+   "count": 7,
+   "stray": [5, 3],
+   "spread": 0.6,
+   "beating": 0.65,
+   "scale": [0.95, 1.1],
+   "tints": ["#ffffff", "#d9d4cf", "#b9a79a"],
+   "hours": [7, 19.5],
+   "in_rain": false,
+   "shader": {
+    "flap_speed": 26.0,
+    "flap_angle": 0.95,
+    "wing_hinge": 0.035
+   }
+  }
+ ],
+ "motes": [
+  {
+   "name": "dust",
+   "why": "Polvere chiara di pietra calcarea che il vento stacca da muri e selciato quando la pioggia si asciuga",
+   "shape": "grain",
+   "count": 90,
+   "box": [18, 7, 18],
+   "size": [0.015, 0.028],
+   "colors": ["#EFE4CC", "#D9D3CC"],
+   "strength": 0.63,
+   "carry": 0.5,
+   "fall": 0.03,
+   "wander": 0.25,
+   "hours": [7, 20],
+   "in_rain": false
+  },
+  {
+   "name": "thistledown",
+   "why": "Semi di cardo portati dai campi incolti fuori le mura: pochi, passano sopra i tetti",
+   "shape": "seed",
+   "count": 18,
+   "box": [22, 9, 22],
+   "size": [0.037, 0.056],
+   "colors": ["#F6F0E2", "#E6DDCB"],
+   "strength": 0.78,
+   "carry": 0.9,
+   "fall": 0.02,
+   "wander": 0.4,
+   "hours": [9, 18.5],
+   "in_rain": false
+  }
+ ],
+ "swarms": [
+  {
+   "name": "foundry_soot",
+   "why": "Fuliggine dei fuochi sotto le caldaie della ceralacca",
+   "at": [-34, -36],
+   "above": 2.6,
+   "swarm": [2.0, 1.2],
+   "count": 26,
+   "shape": "grain",
+   "size": [0.012, 0.024],
+   "colors": ["#2A262B", "#4A4245"],
+   "strength": 0.6,
+   "reach": 26,
+   "hours": [6, 20],
+   "in_rain": false
+  },
+  {
+   "name": "chimney_soot",
+   "why": "Fuliggine del camino della casa d'angolo, che si vede dalla scala fra mercato e giardino",
+   "at": [32.3, 48.2],
+   "above": 11.9,
+   "swarm": [1.3, 1.3],
+   "count": 20,
+   "shape": "grain",
+   "size": [0.014, 0.026],
+   "colors": ["#2A262B", "#4A4245"],
+   "strength": 0.55,
+   "reach": 28,
+   "hours": [0, 24],
+   "in_rain": false
+  },
+  {
+   "name": "rag_lint",
+   "why": "Fibre leggere che salgono dal mucchio di stracci da cui i cartai fanno la carta",
+   "at": [46, -12.8],
+   "above": 1.3,
+   "swarm": [1.4, 0.7],
+   "count": 24,
+   "shape": "grain",
+   "size": [0.008, 0.016],
+   "colors": ["#F4ECD6", "#E2D6BA"],
+   "strength": 0.6,
+   "reach": 22,
+   "hours": [6, 20],
+   "in_rain": false
+  },
+  {
+   "name": "mill_lint",
+   "why": "Fibre della cesta di stracci accanto al capannone dei fogli",
+   "at": [-61, 45],
+   "above": 1.2,
+   "swarm": [1.2, 0.6],
+   "count": 20,
+   "shape": "grain",
+   "size": [0.008, 0.016],
+   "colors": ["#F4ECD6", "#E2D6BA"],
+   "strength": 0.6,
+   "reach": 22,
+   "hours": [6, 20],
+   "in_rain": false
+  },
+  {
+   "name": "market_gnats",
+   "why": "Moscerini sulla verdura matura del banco dell'ortolana",
+   "at": [43.1, 69.6],
+   "above": 1.35,
+   "swarm": [0.8, 0.35],
+   "count": 16,
+   "shape": "insect",
+   "size": [0.006, 0.01],
+   "colors": ["#2B2620", "#4A4036"],
+   "strength": 0.75,
+   "reach": 14,
+   "hours": [8, 19],
+   "in_rain": false
+  }
+ ]
+}

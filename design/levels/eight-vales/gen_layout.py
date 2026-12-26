@@ -157,6 +157,12 @@ def decks(h):
                 strip([(end[0], end[2], end[1]), (end[0] + dx * 2.2, end[2], end[1] + dz * 2.2)])
                 line[k] = moved
         strip([(x, y, z) for x, z, y in line])
+    top = village.BASE + 3 * village.R                                      # testate del ponte coperto e passaggio dietro la casa da te', sul ciglio
+    for line, wide in ([(1.4, -0.01), (2.6, 0.0), (3.4, 0.02)], 2.4), ([(9.0, 0.02), (10.8, 0.0)], 2.4):
+        strip([(w((u, 21.2))[0], top + y, w((u, 21.2))[1]) for u, y in line], wide)
+    for line, y, wide in ([(-8.4, 11.4), (-5.4, 10.8), (-2.3, 8.4)], village.R, 1.6), ([(-5.0, 0.4), (-2.3, 1.9), (-0.7, 0.3)], 0.0, 1.4), ([(-1.3, -1.35), (0.1, 0.2)], 0.0, 2.6):   # dietro il muro il terreno scende prima del ciglio
+        strip([(w(p)[0], village.BASE + y + 0.01, w(p)[1]) for p in line], wide)
+    strip([(w((2.75, v))[0], top + 0.01, w((2.75, v))[1]) for v in (20.8, 28.4)], 1.5)
     alone = lambda p: all(math.hypot(p[0] - q[0], p[1] - q[1]) > 0.5 for q in joined)
     for a, b in stairs + [vale.to_map(vale.STEPS), village.lift(village.SHOP_STEPS)]:
         size = math.hypot(b[0] - a[0], b[1] - a[1])
@@ -261,7 +267,7 @@ def main():
         brook=[list(w(p[:2])) for p in village.BROOK],
         objects=objects, decks=decks(h), **village.lights(),
         trodden=[[*w(p), 5.5] for _, p, _, _ in village.HOUSES] + [[*w(p), 3.0] for _, p, _, _ in village.THINGS],
-        lines=lines(flat), paved=[[*w(p), 2.2, 1.0] for _, spots in village.PAVED for p in spots],
+        lines=lines(flat), paved=[[*w(p), 2.2, 1.0] for _, spots in village.PAVED for p in spots] + [[*w(p[:2]), p[2], 1.0] for p in village.FLOORS],
         paths={k: dict(kind=v["kind"], length_m=walk(h, v["pts"])[0], pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),
     )

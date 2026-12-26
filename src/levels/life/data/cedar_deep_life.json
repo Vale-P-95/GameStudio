@@ -1,0 +1,71 @@
+{
+ "flocks": [
+  {
+   "model": "crow_fly",
+   "why": "Corvi sopra il cantiere: la radura del taglio è il solo buco nel tetto della foresta, e ai fuochi dei boscaioli trovano sempre avanzi",
+   "at": [-18, 395],
+   "above": 74,
+   "ring": [36, 24],
+   "heading": 20,
+   "lap_seconds": 24,
+   "count": 6,
+   "stray": [7, 3],
+   "spread": 0.8,
+   "beating": 0.5,
+   "scale": [1.1, 1.4],
+   "tints": ["#FFFFFF", "#E6E8F0"],
+   "hours": [6.5, 19],
+   "in_rain": false
+  }
+ ],
+ "motes": [
+  {
+   "name": "pollen",
+   "why": "Polline dei cedri e segatura fine delle seghe: il vento li tiene sospesi e si vedono d'oro solo nei raggi fra i tronchi",
+   "shape": "grain",
+   "count": 110,
+   "box": [18, 7, 18],
+   "size": [0.015, 0.028],
+   "colors": ["#FFD98A", "#E8B45E"],
+   "strength": 0.78,
+   "carry": 0.35,
+   "fall": 0.02,
+   "through": 2.4,
+   "wander": 0.3,
+   "hours": [7, 18.5],
+   "in_rain": false
+  }
+ ],
+ "swarms": [
+  {
+   "name": "bees_west",
+   "why": "Api alle arnie di tronco del campo del miele: escono verso i fiori dell'erbolaria",
+   "at": [-120.2, 391.1],
+   "above": 1.2,
+   "swarm": [0.9, 0.6],
+   "count": 14,
+   "shape": "insect",
+   "reach": 20,
+   "size": [0.016, 0.024],
+   "colors": ["#5A3A14", "#8A5C1E"],
+   "strength": 0.9,
+   "hours": [8, 18.5],
+   "in_rain": false
+  },
+  {
+   "name": "bees_south",
+   "why": "Api alla seconda fila di arnie, girate verso il fuoco che le tiene calme col fumo",
+   "at": [-114.3, 394.3],
+   "above": 1.2,
+   "swarm": [0.9, 0.6],
+   "count": 14,
+   "shape": "insect",
+   "reach": 20,
+   "size": [0.016, 0.024],
+   "colors": ["#5A3A14", "#8A5C1E"],
+   "strength": 0.9,
+   "hours": [8, 18.5],
+   "in_rain": false
+  }
+ ]
+}

@@ -3,11 +3,13 @@
 Stato al 25/12/2026, ore 20 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Vita negli ambienti (26/12):** sei corvi, polline nei raggi, api alle arnie, amuleti e lanterne che dondolano; animali ridotti da 147 a 59 e al massimo 14 svegli insieme (erano 31). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - Cielo e sfondo lontano (26/12): le pareti della valle coperte di cedri giganti, fila su fila nella foschia. Si regola in `tools/art/sky/ranges/cedar_deep.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Luce portata verso la tavola dei boscaioli: sole basso dietro il villaggio, raggi d'oro, lanterne accese anche di giorno, fondo grigio-azzurro che vela i cedri lontani senza farli viola (`cedar_deep_light_presets.json`). Costo in QHD da misurare.
 - Cortecce nuove con rilievo vero su tutti i cedri, i ceppi, i tronchi caduti, le radici, l'acero e la felce arborea: otto cortecce diverse: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Suolo del bosco con dossi e sentieri, carbonai, resina, erbolaria, villaggio sulle funi, collezionabili (23 pezzi).
 - Villaggio dei boscaioli ricomposto sulla tavola 02: sperone con la casa della campana, strada, ponti, parapetto, vedetta e primo piano da lavoro. Cedri della gola senza più radici sospese. Secondo giro sulle masse: casa alta quasi 18 m sullo sperone, due cedri più grandi con case tonde e scale a chiocciola attorno al tronco, cielo chiuso da 11 cedri lontani, cavalletto grande con la sega. Terzo giro: case tonde a 16,5 m, più vicine e dentro l'inquadratura della tavola.
+- Scala della casa alta (26/12): sbuca in un vano aperto con la sega lunga a riposo, al posto del finto buco nero nel soffitto. Controllo: `tools/godot/stairs_check.gd`.
 - Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
 
 ## Decisioni e perché

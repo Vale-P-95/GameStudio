@@ -2,14 +2,12 @@
 // folds are in the mesh; here are the weave, the woven pattern, the sun through the cloth and
 // the wind. Both layers of a garment move together, along the local Z of the line.
 // UV.x = (pattern + metres across / 2.4 + 0.5) / 4, with pattern 0 plain, 1 stripes, 2 checks,
-// 3 bands. UV.y = metres below the line / 2, so the wind grows from the pegs down.
+// 3 bands. V holds the metres below the line / 2, stored upside down by the glTF exporter.
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 
-// Metres of swing one metre below the line at wind strength 1.
-uniform float amplitude : hint_range(0.0, 0.5) = 0.11;
 // How much lighter the threads of the pattern are than the cloth.
 uniform float pattern_strength : hint_range(0.0, 1.0) = 0.42;
 uniform float weave_depth : hint_range(0.0, 1.0) = 0.35;
@@ -18,31 +16,57 @@ uniform float light_through : hint_range(0.0, 1.0) = 0.55;
 varying vec2 cloth_at;
 varying flat float cloth_pattern;
 
-float swing(vec3 world, float below, float time) {
-	float drop = smoothstep(0.02, 1.0, below);
-	float gust = wind_field.w * (0.5 + 0.5 * sin(dot(world.xz, wind_field.xy) * 0.11 - time * 1.3));
-	float phase = dot(world.xz, vec2(1.3, 1.7)) + below * 2.6 - time * (2.1 + wind_field.w);
-	float wave = sin(phase) * 0.55 + sin(phase * 2.3 + 1.7) * 0.22 + sin(phase * 4.1) * 0.07 * drop;
-	return amplitude * wind_field.z * (0.35 + gust * 1.2 + wave * (0.7 + gust)) * drop;
+#ifdef KIT_SWAY
+// Pieces with embroidery or patches laid on the cloth move by position instead of by UV: the
+// threads on top have one UV for all their length and would sink into the cloth.
+#include "res://assets/art/shaders/kit_sway.gdshaderinc"
+#else
+// The motion of a real cloth, simulated once in Blender (tools/blender/cloth/): offset of
+// each point from the still cloth over across, below and time, in a light and in a strong wind.
+uniform sampler3D breeze_field : filter_linear, repeat_enable;
+uniform sampler3D gust_field : filter_linear, repeat_enable;
+uniform vec3 field_cells = vec3(24.0, 24.0, 96.0);
+uniform vec2 field_metres = vec2(1.2, 1.15);
+uniform float period = 8.0;
+
+vec3 pull(vec2 at, float turn, float force) {
+	vec2 cell = (clamp(vec2(at.x / field_metres.x + 0.5, at.y / field_metres.y), 0.0, 1.0) * (field_cells.xy - 1.0) + 0.5) / field_cells.xy;
+	vec3 soft = texture(breeze_field, vec3(cell, turn)).xyz;
+	vec3 hard = texture(gust_field, vec3(cell, turn)).xyz;
+	return force < 0.5 ? soft * force * 2.0 : mix(soft, hard, force * 2.0 - 1.0);
 }
+#endif
 
 void vertex() {
 	cloth_pattern = floor(UV.x * 4.0);
 	float across = (fract(UV.x * 4.0) - 0.5) * 2.4;
-	float below = UV.y * 2.0;
+	float below = (1.0 - UV.y) * 2.0;  // the exporter turns V upside down
 	cloth_at = vec2(across, below);
-	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	vec3 out_dir = normalize(MODEL_MATRIX[2].xyz);
-	float side = dot(out_dir.xz, wind_field.xy) < 0.0 ? -1.0 : 1.0;
-	float here = swing(world, below, TIME) * side;
-	// The slope of the wave turns the normal, so light runs over the moving cloth.
-	vec3 right = normalize(MODEL_MATRIX[0].xyz);
-	float slope_x = (swing(world + right * 0.05, below, TIME) * side - here) / 0.05;
-	float slope_y = (swing(world, below + 0.05, TIME) * side - here) / 0.05;
-	float facing = NORMAL.z < 0.0 ? -1.0 : 1.0;
-	NORMAL = normalize(NORMAL + vec3(-slope_x, slope_y, 0.0) * facing);
-	VERTEX.z += here;
-	VERTEX.y += here * here * 0.45;
+#ifdef KIT_SWAY
+	kit_sway(VERTEX, NORMAL, MODEL_MATRIX, TIME);
+#else
+	// Every garment of a line, and every line, is somewhere else in the same gust.
+	vec3 hung = (MODEL_MATRIX * vec4(VERTEX.x - across, 0.0, 0.0, 1.0)).xyz;
+	float own = dot(hung.xz, vec2(0.29, 0.23));
+	float turn = TIME / period + own;
+	vec2 out_dir = normalize(MODEL_MATRIX[2].xz);
+	float facing_wind = dot(out_dir, wind_field.xy);
+	float gust = wind_field.w * (0.5 + 0.5 * sin(dot(hung.xz, wind_field.xy) * 0.35 - TIME * 1.3 + own * 9.0));
+	float force = clamp((0.42 * wind_field.z + 0.9 * gust) * mix(0.5, 1.0, abs(facing_wind)), 0.0, 1.0);
+	vec3 side = vec3(1.0, 1.0, facing_wind < 0.0 ? 1.0 : -1.0);
+	vec3 here = pull(cloth_at, turn, force) * side;
+	if (!IN_SHADOW_PASS) {
+		// The slope of the moving cloth turns the normal, so light runs over it.
+		const float STEP = 0.05;
+		float slope_x = (pull(cloth_at + vec2(STEP, 0.0), turn, force).z * side.z - here.z) / STEP;
+		float slope_y = (pull(cloth_at + vec2(0.0, STEP), turn, force).z * side.z - here.z) / STEP;
+		float face = NORMAL.z < 0.0 ? -1.0 : 1.0;
+		NORMAL = normalize(NORMAL + vec3(-slope_x, slope_y, 0.0) * face);
+	}
+	// The hem on the line stays between its pegs.
+	float held = smoothstep(0.02, 0.25, below);
+	VERTEX += here * held;
+#endif
 }
 
 // 1 inside a thread band of width `band` repeated every `every` metres, softened by distance.

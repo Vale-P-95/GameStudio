@@ -5,273 +5,128 @@
    "x": -140,
    "z": 588,
    "r": 10,
-   "count": 6
-  },
-  {
-   "kind": "songbird",
-   "x": -145,
-   "z": 447,
-   "r": 9,
-   "count": 5
-  },
-  {
-   "kind": "trout",
-   "x": -138,
-   "z": 441,
-   "r": 16,
-   "count": 7
-  },
-  {
-   "kind": "frog",
-   "x": -140,
-   "z": 440,
-   "r": 16,
-   "count": 4
-  },
-  {
-   "kind": "dragonfly",
-   "x": -150,
-   "z": 442,
-   "r": 14,
-   "count": 3
+   "count": 5,
+   "why": "primo suono della partita: posati sul totem e sui pali del Road Gate, si alzano quando Wren parte"
   },
   {
    "kind": "butterfly",
    "x": -166,
    "z": 330,
    "r": 9,
-   "count": 6
-  },
-  {
-   "kind": "hare",
-   "x": -184,
-   "z": 281,
-   "r": 14,
-   "count": 2
-  },
-  {
-   "kind": "squirrel",
-   "x": -168,
-   "z": 322,
-   "r": 12,
-   "count": 2
-  },
-  {
-   "kind": "duck",
-   "x": -180,
-   "z": 62,
-   "r": 22,
-   "count": 5
+   "count": 4,
+   "why": "erba alta e asciutta sul ciglio della strada rialzata, dove Wren si ferma a leggere l'avviso"
   },
   {
    "kind": "trout",
-   "x": -182,
-   "z": 66,
-   "r": 20,
-   "count": 8
+   "x": -138,
+   "z": 441,
+   "r": 14,
+   "count": 5,
+   "why": "risalgono lo Slow nell'ombra dei piloni del Plank Bridge, si vedono dal ponte"
   },
   {
    "kind": "dragonfly",
-   "x": -180,
-   "z": 70,
-   "r": 18,
-   "count": 3
-  },
-  {
-   "kind": "frog",
-   "x": -176,
-   "z": 70,
-   "r": 22,
-   "count": 5
+   "x": -150,
+   "z": 440,
+   "r": 12,
+   "count": 3,
+   "why": "cacciano sul ristagno a valle del ponte, fra i banchi di canne del sentiero del cervo"
   },
   {
    "kind": "hen",
    "x": -215,
    "z": 88,
    "r": 4,
-   "count": 5
-  },
-  {
-   "kind": "hen",
-   "x": -222,
-   "z": 96,
-   "r": 5,
-   "count": 3
+   "count": 5,
+   "why": "le galline di casa: piazzola asciutta accanto al fuoco di lettura, dove cadono le briciole"
   },
   {
    "kind": "songbird",
-   "x": -250,
-   "z": 64,
+   "x": -214,
+   "z": 57,
+   "r": 15,
+   "count": 6,
+   "why": "sui tre tetti di canna vicini al banco del pesce: scendono a beccare scaglie e semi"
+  },
+  {
+   "kind": "duck",
+   "x": -172,
+   "z": 68,
    "r": 14,
-   "count": 7
-  },
-  {
-   "kind": "songbird",
-   "x": -222,
-   "z": 100,
-   "r": 14,
-   "count": 6
-  },
-  {
-   "kind": "butterfly",
-   "x": -212,
-   "z": 96,
-   "r": 12,
-   "count": 4
-  },
-  {
-   "kind": "squirrel",
-   "x": -266,
-   "z": 152,
-   "r": 12,
-   "count": 2
-  },
-  {
-   "kind": "hare",
-   "x": -308,
-   "z": 200,
-   "r": 16,
-   "count": 2
+   "count": 4,
+   "why": "sull'acqua ferma fra le barche ormeggiate, dove i pescatori buttano gli scarti"
   },
   {
    "kind": "squirrel",
    "x": -308,
-   "z": 208,
+   "z": 206,
    "r": 12,
-   "count": 3
+   "count": 2,
+   "why": "le ghiande della Boundary Oak, sul confine fra villaggio e bosco"
   },
   {
    "kind": "butterfly",
    "x": -408,
    "z": 308,
-   "r": 14,
-   "count": 8
-  },
-  {
-   "kind": "hare",
-   "x": -398,
-   "z": 318,
-   "r": 16,
-   "count": 2
-  },
-  {
-   "kind": "songbird",
-   "x": -412,
-   "z": 306,
-   "r": 14,
-   "count": 6
+   "r": 12,
+   "count": 5,
+   "why": "radura alta e fiorita dell'uomo selvatico, riparata dal vento del lago"
   },
   {
    "kind": "frog",
-   "x": -201,
-   "z": 440,
-   "r": 14,
-   "count": 4
-  },
-  {
-   "kind": "dragonfly",
-   "x": -192,
-   "z": 430,
-   "r": 14,
-   "count": 2
-  },
-  {
-   "kind": "butterfly",
-   "x": -452,
-   "z": 396,
-   "r": 16,
-   "count": 7
-  },
-  {
-   "kind": "hare",
-   "x": -532,
-   "z": 384,
-   "r": 18,
-   "count": 2
-  },
-  {
-   "kind": "frog",
-   "x": 20,
-   "z": 350,
-   "r": 18,
-   "count": 5
-  },
-  {
-   "kind": "trout",
-   "x": 22,
-   "z": 348,
-   "r": 18,
-   "count": 6
-  },
-  {
-   "kind": "dragonfly",
-   "x": 18,
-   "z": 352,
-   "r": 16,
-   "count": 3
+   "x": -290,
+   "z": 8,
+   "r": 12,
+   "count": 4,
+   "why": "pozze basse ai lati della passerella: l'ultima voce prima del silenzio dell'hodag"
   },
   {
    "kind": "songbird",
    "x": 45,
-   "z": 370,
-   "r": 14,
-   "count": 6
-  },
-  {
-   "kind": "butterfly",
-   "x": 150,
-   "z": 448,
-   "r": 18,
-   "count": 8
+   "z": 374,
+   "r": 9,
+   "count": 4,
+   "why": "attorno al fuoco del mandriano, per le briciole dei suoi pasti"
   },
   {
    "kind": "hare",
    "x": 140,
    "z": 440,
-   "r": 20,
-   "count": 2
+   "r": 16,
+   "count": 2,
+   "why": "erba tenuta corta dal bestiame: vedono lontano e pascolano ai bordi"
   },
   {
    "kind": "frog",
    "x": 112,
-   "z": 206,
-   "r": 12,
-   "count": 4
-  },
-  {
-   "kind": "trout",
-   "x": 108,
-   "z": 200,
-   "r": 14,
-   "count": 6
+   "z": 204,
+   "r": 10,
+   "count": 4,
+   "why": "riva fangosa dello Slow sotto la passerella, si tuffano quando Wren passa"
   },
   {
    "kind": "duck",
    "x": 119,
    "z": 177,
-   "r": 18,
-   "count": 4
+   "r": 15,
+   "count": 4,
+   "why": "acqua lenta alla foce dello Slow, al riparo dalle onde del lago aperto"
   },
   {
    "kind": "songbird",
-   "x": 150,
+   "x": 169,
    "z": 130,
-   "r": 12,
-   "count": 5
+   "r": 7,
+   "count": 4,
+   "why": "posati sull'edicola e sull'altare del santuario, per le offerte lasciate dai barcaioli"
   },
   {
-   "kind": "dragonfly",
-   "x": 128,
-   "z": 150,
-   "r": 14,
-   "count": 3
-  },
-  {
-   "kind": "frog",
-   "x": -150,
-   "z": 204,
-   "r": 18,
-   "count": 3
+   "kind": "hen",
+   "x": 268,
+   "z": 217,
+   "r": 4,
+   "count": 4,
+   "why": "fra le capanne tonde del campo sulla strada della riva, dove il terreno resta asciutto"
   }
  ]
 }

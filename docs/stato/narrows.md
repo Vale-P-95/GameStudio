@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Vita negli ambienti (26/12):** gabbiani che risalgono la rupe e stanno sui pali, granchi sulla riva, sale e schiuma nel vento, reti, insegne e lanterne che dondolano. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Ricomposta sulla tavola (26/12):** porto inquadrato come la tavola 09 (`gen_porto.py`): case su quattro ripiani contro la rupe, sperone col pino e ponte di corda percorribile, casa rosa sui pali, barca in secca. Tolte quattro case nascoste; la casa a ballatoio che porta alle stanze del tamburo e del sale è nel vicolo dietro (70,9; 13,4). Restano diversi il promontorio lungo dietro il borgo e il colore della roccia. Prima e dopo: `production/qa/evidence/environments/narrows-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): cumuli bianchi come nella tavola; oltre le due rive proseguono rupi rosse con abeti, capo dopo capo, e lo stretto resta aperto a nord. Si regola in `tools/art/sky/ranges/narrows.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce: i cedri hanno una variante propria, grigio argento e consumata dal sale; i pini del ciglio hanno placche sbiancate; tronchi, ceppo e radici portate dal mare rifatti: [elenco](../../design/art/cortecce-per-terra.md).
@@ -10,6 +11,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Quartiere rosa su quattro strade con bucato, reti e casse (`extra_lee.py`), osservatorio, grotta-approdo, scogli (PR 753 e 771).
 - Luce portata verso le tavole: ombre calde invece di viola, cielo e mare più pieni (`narrows_light_presets.json`, blocco `grade`).
 - Interni (26/12): sette stanze nuove (osservatorio con ballatoio, casa del guardiano, veleria, torre delle maree, casa della banchina, casa degli aquiloni, casa rosa) e 18 case che prima restavano chiuse ora si aprono. Restano chiuse: pescheria, casa delle reti, case basse e botteghe del quartiere rosa, palafitte, vicolo della riva ovest. Tutte le 36 porte hanno la soglia a terra e libera: la casa a ballatoio del porto è 0,9 m più indietro (i gradini finivano nel vuoto), banco del pesce, reti e panca non chiudono più due scalette del quartiere rosa. Scale di `nr_drum_house` e `nr_shell_shop` rifatte ad angolo, con pianerottolo e vano aperto nel soffitto; `nr_shell_up` ha 7,7 m² comodi (erano 5,2). `nr_salt_house` ha ancora la vecchia rampa dritta: si sale, ma è ripida.
+- Scale interne (26/12): tutte a misura di Wren. La casa del sale sale ad angolo, con parapetto di pesci segati nel legno e il cassone del sale nel sottoscala; nella veleria la rampa è più dolce e la panca non sta più davanti. Controllo: `tools/godot/stairs_check.gd`.
 
 ## Decisioni e perché
 
