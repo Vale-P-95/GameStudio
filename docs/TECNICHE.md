@@ -368,6 +368,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** blocco `grade` in `day_cycle` nel file dei preset di luce della terra; `--no-land-grade` la spegne per confrontare. I valori si provano con il [laboratorio della luce](#laboratorio-della-luce).
 - **Misurato:** cloud: circa 1 MB di memoria video a terra. Test in `tests/unit/rendering/test_land_grade.gd`.
 - **Prima la direzione del sole:** se la tavola è in controluce, nessuna tinta la imita. Si gira `sun_turn` finché il sole sta dove lo mette la tavola, poi si toccano i colori: ambiente viola, `umber` più basso, `fog_sun_scatter` quasi a zero, perché un sole arancione su un cielo azzurro lo ingrigisce. Gratis, è solo un angolo (Narrows, 26/12).
+- **Cielo azzurro con orizzonte dorato:** oro e blu si mescolano nel mezzo e danno malva. Si tiene `horizon_curve` molto basso (0,03 a Floe), così l'oro resta una striscia e il calore lo portano le nuvole (`cloud_light`) e l'alone del sole.
+- **Ombre che si vedono:** prima di scurirle si abbassa il sole (`noon_elevation` 32 nelle Hollow Plains, 30 a Floe): facciate, muri e carretti le gettano da soli. Poi si dà loro il colore della tavola con l'ambiente viola e `grade.shadow`.
 - **Limiti:** cambia tutta l'immagine, quindi corregge la tinta ma non può inventare una luce che manca. Non è il filtro abbandonato con D-050: niente grana, carta o vignetta. Fiori e stoffe viola restano viola.
 - **Dove sta:** `src/rendering/land_grade.gd`, `src/levels/atmosphere/day_night_cycle.gd`.
 
