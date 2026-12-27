@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b267xuuydv6rx"
-path.bptc="res://.godot/imported/woodcutter_extra.jpg-638ce9c6a5e3ad948d1e7327856d6023.bptc.ctex"
+path.s3tc="res://.godot/imported/woodcutter_extra.jpg-638ce9c6a5e3ad948d1e7327856d6023.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/3d/characters/villagers/woodcutter/woodcutter_extra.jpg"
-dest_files=["res://.godot/imported/woodcutter_extra.jpg-638ce9c6a5e3ad948d1e7327856d6023.bptc.ctex"]
+dest_files=["res://.godot/imported/woodcutter_extra.jpg-638ce9c6a5e3ad948d1e7327856d6023.s3tc.ctex"]
 
 [params]
 

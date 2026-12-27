@@ -24,3 +24,5 @@ hero_haft = ExtResource("4")
 hero_binding = ExtResource("5")
 stow_offset = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.02, 0.13)
 stow_holder_fit = Vector2(0.22, 1.25)
+hero_roll_degrees = 180.0
+stow_roll_degrees = 180.0

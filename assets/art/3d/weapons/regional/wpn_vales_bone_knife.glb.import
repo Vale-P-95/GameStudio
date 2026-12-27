@@ -46,30 +46,30 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/bone.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/bone.tres"
 },
-"M_navycloth": {
+"M_bronze": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
 },
 "M_cord": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
 },
-"M_bronze": {
+"M_jadesilk": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
+},
+"M_navycloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
 },
 "M_slatesteel": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/slatesteel.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/slatesteel.tres"
-},
-"M_jadesilk": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
 }
 }
 }

@@ -274,8 +274,8 @@ def _smk_house(R):
             with tint(mb, '#5E3E26'):
                 for sy in (-1, 1): plank(mb, R, (-1.18, sy*.05, 1.40), (.06, .014, .06)); plank(mb, R, (-1.04, sy*.05, 1.34), (.035, .014, .30), long=2)
     for x, y, z in ((-.05, -r-.40, F2+1.62), (cl-1.62, -2.1, F2+1.55), (.42, -2.36, F+2.12), (-3.55, -1.3, F+1.72)): lantern(mb, R, x, y, z)
-    ladder(mb, R, (3.9, -3.2, F), (3.9, -2.55, F2+.85), .55); ladder(mb, R, (2.9, y0-.42, -.9), (2.9, y0-.10, F+.35), .5)
-    goods(mb, R, F+.01, (('barrel', -4.1, -3.0), ('barrel', -3.5, -3.6), ('barrel', -4.2, -3.7), ('crate', 1.7, -2.6), ('barrel', 2.4, -2.5), ('trap', 3.2, -3.7), ('trap', 4.4, -3.8), ('basket', 1.1, -3.0), ('basket', -2.6, -3.6), ('rope', .2, -3.6), ('trap', 2.8, -1.2), ('crate', 3.6, .6), ('barrel', 2.8, 1.6), ('barrel', -3.0, -1.75), ('crate', -3.9, -1.9), ('basket', -2.35, -2.05)))
+    ladder(mb, R, (3.9, -3.2, F), (3.9, -2.55, F2+.85), .55); stair(mb, R, (1., y0-2.15, -.6), (1., y0+.05, F), 1.1, ())
+    goods(mb, R, F+.01, (('barrel', -4.1, -3.0), ('barrel', -3.5, -3.6), ('barrel', -4.2, -3.7), ('crate', 1.9, -2.45), ('barrel', 2.55, -2.4), ('trap', 4.55, -1.5), ('basket', -2.6, -3.6), ('trap', 2.8, -1.2), ('crate', 3.6, .6), ('barrel', 2.8, 1.6), ('barrel', -3.0, -1.75), ('crate', -3.9, -1.9), ('basket', -2.35, -2.05)))
     hang = ((195, .95, '#E2B04C'), (222, 1.0, '#D9728A'), (246, 1.05, None), (168, .95, '#E2B04C'), (140, .9, None))
     for a, w, bl in hang:
         p = cut(a, .90); t = math.radians(a)
@@ -285,13 +285,13 @@ def _smk_house(R):
     for x, y, h in ((-2.32, -2.42, .56), (-3.62, -.05, .60), (1.75, -2.68, .62), (3.2, -2.05, .5)):    # mezze botti col verde contro il muro
         with put(mb, x, y, F2): barrel(mb, R, .26, h, '#4A3626')
         _smk_leaves(mb, R, x, y, F2+h*.86, .17, .17, .62, 60)
-    draped(mb, R, 2.55, -rb*.905, F2+.98, .6, .6, '#5E9384', '#D9D0A8'); hung_net(mb, R, 1.2, 2.5, y0+.05, F-.05, 1.0, 1.)
+    draped(mb, R, 2.55, -rb*.905, F2+.98, .6, .6, '#5E9384', '#D9D0A8'); hung_net(mb, R, 2.0, 3.3, y0+.05, F-.05, 1.0, 1.)
     reeds(mb, R, [(R.choice((R.uniform(-5.2, -4.5), R.uniform(4.9, 5.6))), R.uniform(-4., 3.)) for _ in range(20)]+[(R.uniform(-4, 4.5), 3.2+R.uniform(0, .5)) for _ in range(10)], 1.5)
     # ---- collisioni: stessi solai e muri, con i capi curvi al posto degli spigoli. Il capo della scala resta com'era.
     half = lambda P, x: [p for p in P if p[0] <= x+1e-6]
     Bc = _smk_ring(cl, cr, ra, rb, rb, 8); L_ = [(cl, -rb), (cr, -rb), (cr, rb), (cl, rb)]+[(cl-math.sin(math.pi*i/8)*ra, math.cos(math.pi*i/8)*rb) for i in range(1, 8)]; Oc = [(cl, -r), (cr, -r), (cr, r), (cl, r)]+[(cl-math.sin(math.pi*i/5)*r, math.cos(math.pi*i/5)*r) for i in range(1, 5)]
     arc = L_[3:]+L_[:2]; rails = [_smk_prism([a, b, (b[0]*.965, b[1]*.965), (a[0]*.965, a[1]*.965)], F2, F2+1.) for a, b in zip(arc, arc[1:])]
-    return mb, [((x0, y0, F-.3), (x1, y1, F)), _smk_prism(G, F, F2-.02), _smk_prism(Oc, F2, top+.6), ((cr, -r*.82, F2), (cr+r*.75, r*.82, top+.4)), _smk_prism(L_, F2-.25, F2), ((cr, -rb*.86, F2-.25), (cr+rb*.6, rb*.86, F2)), ((cr+rb*.6, -rb*.62, F2-.25), (cr+rb*.92, rb*.62, F2))]+rails+leg_boxes(xs, ys, F)
+    return mb, [((x0, y0, F-.3), (x1, y1, F)), ((.45, y0-2.15, -2.), (1.55, y0, F), -.6, F), _smk_prism(G, F, F2-.02), _smk_prism(Oc, F2, top+.6), ((cr, -r*.82, F2), (cr+r*.75, r*.82, top+.4)), _smk_prism(L_, F2-.25, F2), ((cr, -rb*.86, F2-.25), (cr+rb*.6, rb*.86, F2)), ((cr+rb*.6, -rb*.62, F2-.25), (cr+rb*.92, rb*.62, F2))]+rails+leg_boxes(xs, ys, F)
 
 
 LATE["marsh_smokehouse"] = marsh_smokehouse

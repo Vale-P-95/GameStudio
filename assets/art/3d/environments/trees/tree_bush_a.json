@@ -5,18 +5,18 @@
  "lods": [
   {
    "bark_tris": 904,
-   "leaf_tris": 2272,
-   "bytes": 154576
+   "leaf_tris": 3408,
+   "bytes": 212516
   },
   {
-   "bark_tris": 124,
-   "leaf_tris": 254,
-   "bytes": 29308
+   "bark_tris": 123,
+   "leaf_tris": 477,
+   "bytes": 42044
   },
   {
-   "bark_tris": 14,
-   "leaf_tris": 86,
-   "bytes": 10584
+   "bark_tris": 19,
+   "leaf_tris": 121,
+   "bytes": 13832
   }
  ],
  "size_m": [
@@ -25,5 +25,17 @@
   1.39
  ],
  "trunk_radius_m": 0.035,
+ "leaf_box_m": [
+  [
+   -0.945,
+   -1.044,
+   -0.192
+  ],
+  [
+   0.92,
+   1.021,
+   1.247
+  ]
+ ],
  "bark": "oak_plains"
 }

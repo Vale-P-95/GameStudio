@@ -46,11 +46,6 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
 },
-"M_ochrecord": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
-},
 "M_marshiron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/marshiron.tres",
@@ -60,6 +55,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/mossrag.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/mossrag.tres"
+},
+"M_ochrecord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
 }
 }
 }

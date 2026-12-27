@@ -46,16 +46,6 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
 },
-"M_reedcloth": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/reedcloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/reedcloth.tres"
-},
-"M_ochrecord": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
-},
 "M_hemp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
@@ -65,6 +55,16 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/hide.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/hide.tres"
+},
+"M_ochrecord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
+},
+"M_reedcloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/reedcloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/reedcloth.tres"
 },
 "M_shell": {
 "use_external/enabled": true,

@@ -75,6 +75,7 @@ func _prepare_layout() -> void:
 
 func _shape_terrain(heights: Image) -> void:
 	HollowPlainsZones.carve(heights, layout.data.get("carve", []))
+	super._shape_terrain(heights)
 
 
 ## Dry grass on the flat, pale sand on slopes and roads, broken stone in the stream bed and
@@ -276,6 +277,7 @@ func _add_brook_sound(points: Array) -> void:
 ## Paints the control map of the terrain: stream first, then village squares and fields, and
 ## the roads on top.
 func _paint_ground() -> void:
+	ground.paint_turf(LAYER_GRAVEL)
 	# No grass grows through the water of a basin, and its bed is earth, not prairie.
 	for pool: Dictionary in layout.data.get("pools", []):
 		var corner := Vector2(float(pool["x0"]), float(pool["z0"]))

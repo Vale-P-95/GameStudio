@@ -77,9 +77,10 @@ const ROCK_LOOK := {
 	"rock": "narrows_gorge_cliff",
 	"rock_metres": 5.0,
 	"rock_depth": 0.28,
-	"rock_hue": 0.5,
-	"crease_light": 0.68,
-	"rock_tint": Vector3(0.80, 0.78, 0.94),
+	"rock_hue": 0.4,
+	"crease_light": 0.60,
+	"shade_break": 1.0,
+	"rock_tint": Vector3(0.44, 0.47, 0.70),
 }
 ## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
 const FALL_LOOK := {
@@ -207,6 +208,18 @@ func _init() -> void:
 	ground.path_ragged = 2.6
 	ground.path_threadbare = 0.45
 	ground.path_litter = 0.35
+
+
+## The air with volume needs the finished land. How to turn it off: living_air.gd.
+func _ready() -> void:
+	super._ready()
+	LivingAir.follow_quality(self, high_quality)
+
+
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	if is_node_ready():
+		LivingAir.follow_quality(self, high)
 
 
 ## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
@@ -358,19 +371,14 @@ func _build_atmosphere() -> void:
 		return
 	var shafts: Dictionary = lighting.atmosphere.get("light_shafts", {})
 	if not shafts.is_empty():
-		# The shafts fall at an angle of their own: a low sun would lay them along the ground.
-		var light_dir := -sun.global_transform.basis.z
-		var level := Vector3(light_dir.x, 0.0, light_dir.z).normalized()
-		light_dir = level.rotated(
-			level.cross(Vector3.UP).normalized(), -deg_to_rad(float(shafts.get("steep", 58.0)))
-		)
-		StorybookAtmosphere.build_light_shafts(
+		var beams := StorybookAtmosphere.build_light_shafts(
 			self,
 			_points_around_pois(shafts),
-			light_dir,
+			-sun.global_basis.z,
 			float(shafts.get("height", 38.0)),
 			Color(shafts.get("color", "#E8C468")) * float(shafts.get("strength", 1.0))
 		)
+		beams.sun = sun
 	var mist: Dictionary = lighting.atmosphere.get("ground_mist", {})
 	if not mist.is_empty():
 		StorybookAtmosphere.build_mist_spec(self, _points_around_pois(mist), mist)

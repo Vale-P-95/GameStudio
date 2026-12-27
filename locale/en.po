@@ -1949,6 +1949,18 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "The Floe"
 
+msgid "UI.TRAVEL.LAND.WYRMCREST"
+msgstr "Wyrmcrest Castle"
+
+msgid "UI.TRAVEL.LAND.WYRMCREST_DEEP"
+msgstr "Wyrmcrest Bilges"
+
+msgid "UI.TRAVEL.LAND.NARROWS"
+msgstr "The Narrows"
+
+msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
+msgstr "Scrivenhold"
+
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Reading Fire"
 
@@ -2302,6 +2314,18 @@ msgstr "Eight Vales beam mallet"
 
 msgid "Floe beam mallet"
 msgstr "Floe beam mallet"
+
+msgid "Cedar Deep marking maul"
+msgstr "Cedar Deep marking maul"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Hollow Plains coulter blade"
+
+msgid "Narrows line-caster"
+msgstr "Narrows line-caster"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Scrivenhold parted dividers"
 
 msgid "Stillmere binder's mallet"
 msgstr "Stillmere binder's mallet"
