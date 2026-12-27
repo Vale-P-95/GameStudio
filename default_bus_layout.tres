@@ -16,6 +16,10 @@ attack_us = 2000.0
 release_ms = 400.0
 sidechain = &"Voice"
 
+[sub_resource type="AudioEffectAmplify" id="Trim"]
+resource_name = "Trim"
+volume_db = -6.0
+
 [resource]
 bus/0/name = &"Master"
 bus/0/solo = false
@@ -59,6 +63,8 @@ bus/5/mute = false
 bus/5/bypass_fx = false
 bus/5/volume_db = 0.0
 bus/5/send = &"Master"
+bus/5/effect/0/effect = SubResource("Trim")
+bus/5/effect/0/enabled = true
 bus/6/name = &"Voice"
 bus/6/solo = false
 bus/6/mute = false

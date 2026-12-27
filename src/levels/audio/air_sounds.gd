@@ -330,7 +330,8 @@ func _start_teller(kind: StringName) -> void:
 	player.name = String(kind).to_pascal_case()
 	player.stream = Sfx.takes(TAKES % kind, 1.08)
 	player.bus = &"Ambience"
-	player.volume_db = how["level"]
+	player.volume_db = how["level"] + LandSpot.BEHIND_DB
+	player.max_db = LandSpot.CEILING_DB
 	player.unit_size = how["unit"]
 	player.max_distance = float(how["reach"]) * 1.5
 	if NATURE_NOW_AND_THEN.has(kind):
@@ -397,6 +398,7 @@ func _start(loop: Roamer, path: String, reach: float, level: float, unit: float)
 	stream.loop = true
 	loop.player.stream = stream
 	loop.player.bus = &"Ambience"
+	loop.player.max_db = LandSpot.CEILING_DB
 	loop.player.unit_size = unit
 	loop.player.max_distance = reach
 	add_child(loop.player)
@@ -442,7 +444,7 @@ func _tell(kind: StringName, delta: float, ear: Vector3, storm: float) -> void:
 		return
 	var how := _how(kind)
 	var pause: Vector2 = (how["calm"] as Vector2).lerp(how["storm"], clampf(storm, 0.0, 1.0))
-	teller.wait = randf_range(pause.x, pause.y)
+	teller.wait = randf_range(pause.x, pause.y) * LandSpot.REST
 	if how.get("day", false) and _clock != null and not is_day(_clock.time_of_day):
 		return
 	var near: Array[Vector3] = []
