@@ -5,14 +5,23 @@ extends RefCounted
 
 
 ## Builds the land at `path` as the current scene, ready to play. Wren starts at `spot` when
-## given, else where the land puts her.
-static func open_land(tree: SceneTree, path: String, spot: Variant = null) -> Node:
+## given (a Vector2 is a point x, z on the ground), else where the land puts her. With `view_degrees`, `spot` also becomes her restart
+## point and she looks that way (the menu's way into the middle of a village).
+static func open_land(
+	tree: SceneTree, path: String, spot: Variant = null, view_degrees := NAN
+) -> Node:
 	var level: Node = (load(path) as PackedScene).instantiate()
 	tree.root.add_child(level)
 	tree.current_scene = level
 	attach(level)
 	if spot != null and level.get("player") is Node3D:
-		(level.get("player") as Node3D).global_position = spot + Vector3.UP * 0.3
+		if spot is Vector2:
+			spot = Vector3(spot.x, level.call(&"height_at", spot.x, spot.y), spot.y)
+		var at: Vector3 = spot + Vector3.UP * 0.3
+		if is_nan(view_degrees):
+			(level.get("player") as Node3D).global_position = at
+		else:
+			(level.get("player") as Player).start_at(at, deg_to_rad(view_degrees))
 	return level
 
 

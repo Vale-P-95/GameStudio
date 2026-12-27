@@ -368,6 +368,23 @@ func formula_candidate() -> Node3D:
 	return best
 
 
+## Moves Wren to `spot`, which becomes her own restart point, looking towards
+## `view_yaw` (radians).
+func start_at(spot: Vector3, view_yaw: float) -> void:
+	global_position = spot
+	_spawn = global_transform
+	_air_peak_y = spot.y
+	if traversal != null:
+		traversal.forget_fall()
+	velocity = Vector3.ZERO
+	visual.rotation.y = view_yaw
+	_last_yaw = view_yaw
+	reset_physics_interpolation()
+	if camera_rig != null:
+		camera_rig.yaw = view_yaw
+		camera_rig.snap()
+
+
 ## Puts Wren back with full Ink and stamina: near the fight she lost (I-158),
 ## at the spawn point otherwise.
 func respawn() -> void:
