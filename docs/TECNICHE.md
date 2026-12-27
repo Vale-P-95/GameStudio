@@ -62,6 +62,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
 | Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
 | Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
+| Grotta nella roccia scolpita | inventata | in uso | una grotta con volta, dove si entra a piedi, dentro una terra all'aperto | [scheda](#grotta-nella-roccia-scolpita-dentro-una-terra-allaperto) |
+| Aggiungere un luogo senza spostare il bosco | inventata | in uso | un sentiero o un oggetto nuovo non rimescola gli alberi già approvati | [scheda](#aggiungere-un-luogo-senza-spostare-il-bosco) |
 | Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
@@ -371,6 +373,26 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** nessun costo in gioco, si decide in caricamento.
 - **Limiti:** sui sentieri non si usa: lì le radici darebbero fastidio.
 - **Dove sta:** `src/levels/dressing/scatter_history.gd`; E-161.
+
+### Grotta nella roccia scolpita, dentro una terra all'aperto
+- **Origine:** inventata
+- **Stato:** in uso a Cedar Deep (la conca della sorgente).
+- **Problema:** `rock_sculpt.py` faceva solo pareti: una grotta con volta, dove si entra a piedi, usciva aperta sul cielo.
+- **Come funziona:** un luogo può chiedere quattro cose in più. `skin` alza un dosso sopra il terreno, `solid` ci scava dentro la grotta e ne tiene la volta, `dressed` mette roccia anche dove il suolo è in piano, `shade` scurisce i vertici verso il fondo. Il terreno resta il pavimento, la bocca è un pezzo del kit con radici modellate.
+- **Come si usa:** `design/levels/cedar-deep/gen_hollow.py` è l'esempio; le terre che non chiedono queste voci escono identiche.
+- **Misurato:** 24.996 triangoli per tutta la conca, nessuna texture nuova.
+- **Limiti:** il buio del fondo è dipinto nei vertici, non segue la luce.
+- **Dove sta:** `design/levels/rock_sculpt.py`; E-242.
+
+### Aggiungere un luogo senza spostare il bosco
+- **Origine:** inventata
+- **Stato:** in uso a Cedar Deep (`luoghi.json`).
+- **Problema:** ogni sentiero o oggetto nuovo cambia il sorteggio, e tutto il bosco già approvato si rimescola.
+- **Come funziona:** il file del luogo porta con sé `scatter_base`: l'elenco di ciò che è arrivato dopo. La semina fa il sorteggio di sempre, poi toglie solo ciò che cade sui posti nuovi.
+- **Come si usa:** voci `trodden_later`, `objects_later`, `pois_later`, `paths_later`, `remade` in un file di `data/outposts/`; `CedarOutposts` le unisce a quelle della terra.
+- **Misurato:** nessun costo in gioco, si decide in caricamento.
+- **Limiti:** per ora solo Cedar Deep unisce gli avamposti così.
+- **Dove sta:** `src/levels/dressing/scatter_history.gd`, `src/levels/cedar_deep/cedar_outposts.gd`.
 
 ### Erba: meno lavoro per ciò che non si vede
 - **Stato:** in uso.
