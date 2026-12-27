@@ -584,6 +584,29 @@ voci:
     note: >-
       È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026.
 
+  - id: R-028
+    titolo: Accordo su tavole e spesa, test dei modelli di immagine
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      Aaltra cosa, prima di egenrare qualsiasi tavola bisogna mettersi d'accordo tra noi due su cosa realizzare, quanto spednere ecc. Bisognerebbe poi testare a parità di prompt, come si comportano modelli diversi di generazione di immagini, identifica tu i migliori candiati per lo scopo. Aggiorna piano e infografica dinamica.
+    in_gergo: Shot list, image model benchmark
+    fatto_quando:
+      - Valerio approva elenco, testi e spesa di ogni tappa prima che si generi
+      - Cinque modelli provati con gli stessi due testi, su Wren e sul porto
+      - Valerio vota senza sapere quale modello ha fatto cosa
+      - Il modello scelto e il costo reale sono scritti nella guida ai prompt
+    stato: chiesto
+    corsia: Direzione artistica
+    fasi:
+      - 0
+      - 1
+    pr: []
+    prove: []
+    note: >-
+      Candidati: Muse Image 2.0, Nano Banana 3, Seedream 5.5, GPT Image 2.6, Kling Image 4.0. Prima tappa 10 immagini, 13 crediti. FLUX 3.1 escluso: nel confronto del 24/12/2026 ha cambiato inquadratura e aggiunto case.
+
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
     origine: Claude

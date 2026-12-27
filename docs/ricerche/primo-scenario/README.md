@@ -86,3 +86,14 @@ Letti in riassunto automatico, niente scaricato o provato.
 | [Human Shaders](https://github.com/matmadness/HumanShaders) | Pelle, occhio e velo umido. MIT e CC BY 4.0, Godot 4.5 o successivi, non più mantenuto. Testa Digital Emily 2 con licenza poco chiara: non usarla nel gioco. Testa Infinite CC BY 3.0: va bene per il confronto |
 | [Dimostrazione su itch.io](https://matmadness.itch.io/godot-human-shaders) | Provata dall'autore su RTX 3060; segnalati problemi con schede AMD, risolti con driver o d3d12 |
 | [Digital Production](https://digitalproduction.com/2025/09/23/skin-deep-code-clean-free-human-shaders-for-godot-yes-godot-not-unreal/) | Avverte che la pelle realistica pesa e va regolata per ogni personaggio |
+
+## Modelli di immagine candidati (27/12/2026)
+
+Letti in riassunto automatico. I confronti sono scritti da chi vende l'accesso ai modelli, quindi valgono come indizio e non come verdetto: decide il nostro test.
+
+| Fonte | A cosa serve |
+|---|---|
+| [Classifica Artificial Analysis, copia del 24/12/2026](https://benchmarklist.com/arenas/artificial_analysis_text_to_image/) | GPT Image 2.6 primo; Nano Banana 3 quinto, Muse Image 2 ottavo, FLUX 3.1 nono e decimo, Kling Image 4.0 undicesimo, Seedream 5.5 diciottesimo. Sono preferenze generali, non su tavole di personaggi |
+| [Atlas Cloud, 17 prove a pari prompt](https://www.atlascloud.ai/blog/tips/nano-banana-3-vs-seedream-5-5-vs-gpt-image-2-6-review) | Seedream 5.5 tiene meglio il volto nei ritocchi lunghi; Nano Banana 3 e Seedream alla pari sulle viste del personaggio; GPT forte sull'atmosfera ma con errori |
+| [Vofy, coerenza del personaggio](https://www.vofy.art/blog/best-ai-image-model-character-consistency) | Versioni più vecchie e una sola prova per modello: utile solo come metodo |
+| [Nostro confronto del 24/12/2026](../../../assets/ai-generated/prompts/confronto-quattro-modelli-2026-12-24.md) | Quattro soggetti senza personaggi: per questo serve un test su Wren |
