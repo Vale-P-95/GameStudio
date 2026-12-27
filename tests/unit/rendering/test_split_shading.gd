@@ -8,6 +8,12 @@ func test_the_small_picture_has_an_edge_point_for_every_pixel() -> void:
 		assert_int(small.x * small.y * 4).is_greater_equal(screen.x * screen.y)
 
 
+func test_the_share_of_the_side_makes_the_small_picture_larger() -> void:
+	assert_vector(SplitShading.small_size(Vector2i(2560, 1440), 0.75)).is_equal(
+		Vector2i(1920, 1080)
+	)
+
+
 func test_a_round_of_looks_leans_to_no_side() -> void:
 	var sum := Vector2.ZERO
 	for look in SplitShading.LOOKS:
@@ -47,6 +53,8 @@ func test_the_constants_fill_what_the_shader_reads() -> void:
 	assert_int(bytes.decode_s32(76)).is_equal(720)
 	assert_float(bytes.decode_float(84)).is_equal_approx(-0.25, 0.0001)
 	assert_float(bytes.decode_float(88)).is_equal_approx(6.0, 0.0001)
+	assert_float(bytes.decode_float(100)).is_equal_approx(eye.centre, 0.0001)
+	assert_float(bytes.decode_float(108)).is_equal_approx(eye.doubt, 0.0001)
 
 
 func test_the_finish_of_the_land_passes_to_the_screen() -> void:

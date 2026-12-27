@@ -139,10 +139,10 @@ Ritagli del borgo in movimento: `production/qa/evidence/tecniche-rendering/bordi
 - **Limite**: l'immagine è più morbida. La differenza fra pixel vicini è il 70–77% del riferimento, contro il 108–113% del nativo, che però ne ha di troppa
   perché frigge. Non è quindi "identica": va giudicata da Valerio prima di entrare.
 - Il nativo del confronto ha i bordi 4x e non i 2x del gioco, perché la scheda software non sa fare i 2x: sul PC il distacco reale può essere minore.
-- **Non ancora provato**: Wren e creature in movimento (il calcolo segue la camera, non i corpi: dovrebbero ricadere sul solo fotogramma attuale),
-  sfocatura di campo, esposizione automatica, scatti di camera, altre terre. Otto fotogrammi per prova, non una corsa.
+- **Aggiornamento 27/12**: numeri imparati da un programma, quota di punti regolabile (`share`) e prova con Wren e creature in movimento: [altri-usi.md](../ricerche/velatura/altri-usi.md).
+- **Non ancora provato**: sfocatura di campo, esposizione automatica, scatti di camera, altre terre. Otto fotogrammi per prova, non una corsa.
 - **Da non sommare** all'FSR 2: fanno lo stesso mestiere. Se rende, è un'alternativa per il gradino medio della qualità automatica.
-- Regolazioni: `patience` (fotogrammi raccolti), `leeway` (quanto il passato può scostarsi), `reach` (portata di un punto: meno è più nitido e più mosso).
+- Regolazioni: `patience` (fotogrammi raccolti), `leeway` (quanto il passato può scostarsi), `reach` (portata di un punto: meno è più nitido e più mosso), `centre` (quanto vale un colore lontano da dove è stato calcolato), `crisp` (nitidezza con cui si rilegge il passato), `doubt` (sfiducia in un passato corretto).
 
 ## 9. Luce del cielo che sa che cosa la copre
 

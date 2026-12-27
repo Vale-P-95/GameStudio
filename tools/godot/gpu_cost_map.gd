@@ -4,7 +4,8 @@
 ## scene, reads both and writes the table.
 ##
 ## Usage: godot --gpu-profile --path . --resolution 2560x1440 \
-##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds]
+##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds] [only]
+## `only` is `rebuild`: just the ways to draw fewer points and put the picture together again.
 ## The views are those of `tools/godot/<land>_shots.gd`.
 extends Node
 
@@ -12,6 +13,9 @@ const WARM_UP := 30
 const MEASURED := 60
 ## A part with fewer things to draw than this is not worth a line of its own.
 const FEWEST_DRAWN := 3
+## Points a side drawn by the ways that rebuild the picture.
+const REBUILT_SHARES: Array[float] = [0.67, 0.5]
+const MEGABYTE := 1048576.0
 
 var _world: Node3D
 var _parts: Dictionary[String, Array] = {}
@@ -24,6 +28,7 @@ func _ready() -> void:
 	var land := args[0]
 	var views := args[1].split(",")
 	var rounds := int(args[2]) if args.size() > 2 else 2
+	var only := args[3] if args.size() > 3 else ""
 	var shots: Dictionary = load("res://tools/godot/%s_shots.gd" % land).get(&"VIEWS")
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
@@ -57,6 +62,10 @@ func _ready() -> void:
 			ring.finish()
 		for round_index in rounds:
 			await _measure(view_name, "tutto")
+			if only == "rebuild":
+				await _rebuilt(view_name)
+				await _measure(view_name, "tutto")
+				continue
 			for part in _parts:
 				await _without(view_name, part)
 			await _measure(view_name, "tutto")
@@ -117,16 +126,7 @@ func _settings(view_name: String) -> void:
 	viewport.msaa_3d = Viewport.MSAA_4X
 	await _switched(view_name, "meta pixel per lato, bordi 4x", viewport, "scaling_3d_scale", 0.5)
 	viewport.msaa_3d = edges
-	# The same, woven back into a full picture: what the player would really get and pay.
-	var split := SplitShading.new()
-	add_child(split)
-	var small := split.small.get_viewport_rid()
-	RenderingServer.viewport_set_measure_render_time(small, true)
-	_beside.append(small)
-	await _measure(view_name, "bordi e colori separati")
-	_beside.clear()
-	split.queue_free()
-	await get_tree().process_frame
+	await _rebuilt(view_name)
 	# What the light of the sky that knows what covers it would cost.
 	for node: WorldEnvironment in _world.find_children("*", "WorldEnvironment", true, false):
 		for slices: int in [2, 1]:
@@ -140,6 +140,34 @@ func _settings(view_name: String) -> void:
 		velatura.with_network = false
 		await _measure(view_name, "con Velatura (solo luce calcolata prima)")
 		Velatura.apply(node, null)
+
+
+## Fewer points drawn, and what puts the full picture together again: the whole price of each way.
+func _rebuilt(view_name: String) -> void:
+	var viewport := get_viewport()
+	var edges := viewport.msaa_3d
+	for share: float in REBUILT_SHARES:
+		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+		viewport.scaling_3d_scale = share
+		await _measure(view_name, "FSR 1 al %d%%" % roundi(share * 100.0))
+		# FSR 2 smooths the edges by itself: the ones of the graphics card would be paid twice.
+		viewport.msaa_3d = Viewport.MSAA_DISABLED
+		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+		await _measure(view_name, "FSR 2 al %d%%" % roundi(share * 100.0))
+		viewport.msaa_3d = edges
+	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	viewport.scaling_3d_scale = 1.0
+	for share: float in [0.5, 0.67]:
+		var split := SplitShading.new()
+		split.share = share
+		add_child(split)
+		var small := split.small.get_viewport_rid()
+		RenderingServer.viewport_set_measure_render_time(small, true)
+		_beside.append(small)
+		await _measure(view_name, "bordi e colori separati al %d%%" % roundi(share * 100.0))
+		_beside.clear()
+		split.queue_free()
+		await get_tree().process_frame
 
 
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:
@@ -171,7 +199,8 @@ func _measure(view_name: String, variant: String) -> void:
 	var triangles := RenderingServer.get_rendering_info(
 		RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
 	)
-	print("COSTMAP|DONE|%.3f|%d|%d" % [total / frames, draws, triangles])
+	var memory := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)
+	print("COSTMAP|DONE|%.3f|%d|%d|%d" % [total / frames, draws, triangles, memory / MEGABYTE])
 
 
 func _set_light(light: String) -> void:

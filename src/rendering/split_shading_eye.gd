@@ -10,11 +10,17 @@ const TURNS: Array[StringName] = [&"even", &"odd"]
 const PUSH_BYTES := 112
 
 ## Frames the colours are gathered over; 0 shows every frame as it is.
-var patience := 6.0
+var patience := 1.25
 ## How far the past may stray from what is around the pixel now, in standard deviations.
-var leeway := 0.8
+var leeway := 1.0
 ## Reach of an edge point, in pixels of the screen: less is sharper and noisier.
-var reach := 0.3
+var reach := 0.45
+## How far from the middle of its small pixel a colour counts, in pixels of the screen.
+var centre := 0.95
+## How sharply the frame before is read: 0.5 blurs a little at every frame, more makes up for it.
+var crisp := 0.83
+## How much less a past that had to be bent is believed.
+var doubt := 15.0
 ## The eye of the small picture, for the one on the screen; null for the small one itself.
 var small: SplitShadingEye
 
@@ -150,6 +156,9 @@ func push_constant(
 	bytes.encode_float(88, patience_now)
 	bytes.encode_float(92, leeway)
 	bytes.encode_float(96, reach)
+	bytes.encode_float(100, centre)
+	bytes.encode_float(104, crisp)
+	bytes.encode_float(108, doubt)
 	return bytes
 
 

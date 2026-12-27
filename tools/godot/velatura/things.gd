@@ -78,7 +78,7 @@ func _is_free(at: Vector3) -> bool:
 
 func _put(path: String, at: Vector3) -> void:
 	if not _models.has(path):
-		_models[path] = _read(path)
+		_models[path] = read(path)
 	var thing := _models[path].duplicate() as Node3D
 	add_child(thing)
 	thing.position = at
@@ -99,7 +99,7 @@ func _put(path: String, at: Vector3) -> void:
 	player.pause()
 
 
-func _read(path: String) -> Node:
+func read(path: String) -> Node:
 	if not path.begins_with("res://"):
 		var file := GLTFDocument.new()
 		var state := GLTFState.new()

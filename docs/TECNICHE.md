@@ -812,9 +812,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Stato:** spenta (in `main` dalla PR 661).
 - **Problema:** in QHD quasi tutto il tempo cresce con il numero di punti da colorare.
 - **Come funziona:** bordi e fili d'erba restano a piena risoluzione, i colori si calcolano su un quarto dei punti. L'immagine si ricompone usando anche i fotogrammi precedenti.
-- **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
-- **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. Millisecondi **non ancora misurati** sul PC.
-- **Limiti:** immagine più morbida; non provata con Wren e creature in movimento; non va sommata all'FSR 2.
+- **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra. `share` dice quanti punti per lato: 0,5 un quarto dei colori, 0,67 poco meno della metà.
+- **Numeri imparati (27/12):** le regolazioni non sono più scelte a mano. Le ha trovate un programma su 11 passeggiate con Wren e creature: costo zero, 8% di errore in meno ([come](ricerche/velatura/altri-usi.md)).
+- **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. Rifatto il 27/12 con Wren e una creatura in movimento, in tre luoghi: al 67% errore 5,5, 6,4 e 3,7 contro 6,6, 10,2 e 5,7 dell'FSR 2 al 67% e 4,2, 5,4 e 3,0 di oggi. Millisecondi **non ancora misurati** sul PC.
+- **Limiti:** immagine più morbida di FSR 2 su pietre e terra; tremolio nel tempo non misurato; non va sommata all'FSR 2.
 - **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl` (PR 661); [tech](tech/tecniche-nuove-rendering-2026-12.md) §8.
 
 ### Fumo illuminato da sei lati

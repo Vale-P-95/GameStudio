@@ -115,10 +115,10 @@ risparmiare 4,7 ms su 17,0 a 1080p, prima di pagare la ricostruzione.
 | Strada | Che cosa ne sappiamo |
 |---|---|
 | FSR 1 di Godot | Già nel menu. Costa poco, l'immagine perde nettezza. Mai confrontato sul PC |
-| FSR 2 di Godot | Costa 1,5-2,3 ms (stima) e vuole i movimenti di erba e foglie, che i nostri shader non danno: scie |
+| FSR 2 di Godot | Costa 1,5-2,3 ms (stima). Provato il 27/12 nel cloud al 67% dei punti per lato: case, terra ed erbe rade restano nitide; il prato fitto e il bordo di Wren che corre si sgranano. **Correzione:** avevamo scritto che i nostri shader non gli danno i movimenti di erba e foglie. È sbagliato: Godot li ricava rifacendo il calcolo con l'ora del fotogramma prima |
 | Rete nostra di ricostruzione | Possibile, con un tetto di 1,5 ms. Al 75% dei punti per lato il risparmio stimato è 2,5-3 ms: resterebbero 1-1,5 ms netti, 4-5 fps |
 
-La terza è un lavoro a parte. Prima si misura FSR 1: se basta quello, la rete non serve.
+La terza è un lavoro a parte: prove e classifica delle altre idee in [altri-usi.md](altri-usi.md).
 
 ## Limiti di oggi
 

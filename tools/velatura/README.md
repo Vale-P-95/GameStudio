@@ -13,3 +13,12 @@ Che cos'è e che cosa abbiamo misurato: [docs/ricerche/velatura](../../docs/rice
 
 `velatura.glsl.in` è lo shader da modificare: quello in `src/` è scritto dallo strumento.
 Se si cambia una formula in `master.py` o `baked.py`, va cambiata anche lì, e il passo 5 lo controlla.
+
+## Ricomporre l'immagine da meno punti
+
+1. **Passeggiate.** `godot --path . --rendering-method forward_plus --fixed-fps 60 --resolution 960x540 res://tools/godot/velatura/rebuild.tscn -- <terra> <cartella> <passeggiate.json> record`: per ogni fotogramma i punti da cui parte `SplitShading` e l'immagine piena.
+   I file `.raw` vanno ridotti in `.npz` con `python tools/velatura/shrink.py <cartella>`, anche mentre arrivano: pesano 18 MB l'uno.
+2. **Imparare.** `python tools/velatura/weave.py <cartella> numeri.pt --kind numbers`. I numeri imparati si copiano in `src/rendering/split_shading.gd`.
+3. **Confronto.** Lo stesso comando del passo 1 con `native,fsr2_67,split_50,split_67` al posto di `record`, poi `python tools/velatura/shrink.py <cartella> --judge`.
+
+Serve molta memoria: circa 20 GB fra memoria e disco di scambio per una terra intera nel cloud.

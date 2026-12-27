@@ -24,9 +24,9 @@ layout(push_constant, std430) uniform Params {
 	float patience;  // how many frames the colours are gathered over
 	float leeway;  // how far the past may stray from what this frame sees around the pixel
 	float reach;  // reach of an edge point, in pixels of the screen
-	float spare_0;
-	float spare_1;
-	float spare_2;
+	float centre;  // how far from the middle of its small pixel, where it was made, a colour counts
+	float crisp;  // how sharply the past is read: 0.5 is Catmull-Rom, more makes up for the blur
+	float doubt;  // how much less a past that had to be bent is believed
 }
 p;
 
@@ -45,16 +45,17 @@ vec3 unsqueeze(vec3 c) {
 	return c / max(1.0 - max(c.r, max(c.g, c.b)), 1.0 / 65.0);
 }
 
-// The past read between its pixels without blurring it (Catmull-Rom, five readings).
+// The past read between its pixels without blurring it (a cubic, five readings).
 vec4 past(vec2 uv) {
 	vec2 size = vec2(p.screen);
 	vec2 at = uv * size;
 	vec2 middle = floor(at - 0.5) + 0.5;
 	vec2 f = at - middle;
-	vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
-	vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
-	vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
-	vec2 w3 = f * f * (-0.5 + 0.5 * f);
+	float a = p.crisp;
+	vec2 w0 = a * f * (-1.0 + f * (2.0 - f));
+	vec2 w1 = 1.0 + f * f * (a - 3.0 + (2.0 - a) * f);
+	vec2 w2 = f * (a + f * (3.0 - 2.0 * a + (a - 2.0) * f));
+	vec2 w3 = a * f * f * (f - 1.0);
 	vec2 w12 = w1 + w2;
 	vec2 t0 = (middle - 1.0) / size;
 	vec2 t3 = (middle + 2.0) / size;
@@ -80,6 +81,7 @@ void main() {
 
 	vec3 sum = vec3(0.0);
 	float weight = 0.0;
+	float fresh = 0.001;
 	vec3 mean = vec3(0.0);
 	vec3 square = vec3(0.0);
 	float around = 0.0;
@@ -89,6 +91,8 @@ void main() {
 	for (int i = 0; i < 4; i++) {
 		ivec2 cell = corner + ivec2(i & 1, i >> 1);
 		ivec2 inside = clamp(cell, ivec2(0), p.small - 1);
+		vec2 off = (vec2(cell) + 0.5 - at) * ratio;
+		float made_here = exp(-dot(off, off) / (2.0 * p.centre * p.centre));
 		for (int s = 0; s < 4; s++) {
 			vec3 c = squeeze(texelFetch(small_color, inside, s).rgb);
 			vec2 apart = (vec2(cell) + POINTS[s] - at) * ratio;
@@ -96,6 +100,7 @@ void main() {
 			float w = exp(-d / (2.0 * p.reach * p.reach));
 			sum += c * w;
 			weight += w;
+			fresh += w * made_here;
 			float wide = exp(-d / 2.0);
 			mean += c * wide;
 			square += c * c * wide;
@@ -116,7 +121,7 @@ void main() {
 	vec2 last_uv = last.xy / last.w * 0.5 + 0.5;
 
 	vec3 color = now;
-	float trust = weight;
+	float trust = fresh;
 	if (p.patience > 0.0 && last.w > 0.0 && all(equal(last_uv, clamp(last_uv, 0.0, 1.0)))) {
 		vec4 old = past(last_uv);
 		vec3 low = mean - spread * p.leeway;
@@ -124,9 +129,9 @@ void main() {
 		vec3 kept = clamp(old.rgb, low, high);
 		// A past that had to be bent is a past of something else: believe it less.
 		float bent = dot(abs(kept - old.rgb), vec3(1.0));
-		float before_trust = min(old.a, p.patience) / (1.0 + 24.0 * bent);
-		trust = before_trust + weight;
-		color = mix(kept, now, weight / max(trust, 1e-6));
+		float before_trust = min(old.a, p.patience) / (1.0 + p.doubt * bent);
+		trust = before_trust + fresh;
+		color = mix(kept, now, fresh / trust);
 	}
 	imageStore(woven, pixel, vec4(color, min(trust, 60.0)));
 	imageStore(screen_out, pixel, vec4(unsqueeze(color), 1.0));

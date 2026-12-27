@@ -3,7 +3,7 @@
 
 Uso:
   python tools/audit/gpu_cost_map.py --godot <eseguibile> --land hollow_plains \
-      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2]
+      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2] [--only rebuild]
   python tools/audit/gpu_cost_map.py --log <registro già salvato> --out <cartella>
 
 Avvia tools/godot/gpu_cost_map.tscn con --gpu-profile, salva il registro in <cartella>/<terra>.log
@@ -35,10 +35,12 @@ def read(lines):
             passes = defaultdict(float)
             frames = 0
         elif line.startswith("COSTMAP|DONE|") and here is not None:
-            _, _, ms, draws, triangles = line.split("|")
+            ms, draws, triangles, *memory = line.split("|")[2:]
             here["ms"].append(float(ms))
             here["draws"].append(int(draws))
             here["triangles"].append(int(triangles))
+            if memory:
+                here["memory"].append(int(memory[0]))
             for name, total in passes.items():
                 here["pass " + name].append(total / max(frames, 1))
             here = None
@@ -61,7 +63,10 @@ def table(found):
         spread = max(whole["ms"]) - min(whole["ms"])
         out += [f"## {view}: {base:.2f} ms", ""]
         out += [f"Scarto fra le misure uguali: {spread:.2f} ms. Sotto questo valore è rumore.", ""]
-        out += ["| Variante | Risparmio (ms) | Chiamate in meno | Triangoli in meno |", "|---|---|---|---|"]
+        out += [
+            "| Variante | Risparmio (ms) | Chiamate in meno | Triangoli in meno | Memoria video in più (MB) |",
+            "|---|---|---|---|---|",
+        ]
         rows = []
         for name, data in variants.items():
             if name == WHOLE or not data["ms"]:
@@ -72,10 +77,11 @@ def table(found):
                     name,
                     statistics.mean(whole["draws"]) - statistics.mean(data["draws"]),
                     statistics.mean(whole["triangles"]) - statistics.mean(data["triangles"]),
+                    statistics.mean(data["memory"]) - statistics.mean(whole["memory"]) if data["memory"] else 0.0,
                 )
             )
-        for saved, name, draws, triangles in sorted(rows, reverse=True):
-            out.append(f"| {name} | {saved:.2f} | {draws:.0f} | {triangles / 1000:.0f}k |")
+        for saved, name, draws, triangles, memory in sorted(rows, reverse=True):
+            out.append(f"| {name} | {saved:.2f} | {draws:.0f} | {triangles / 1000:.0f}k | {memory:.0f} |")
         passes = {k[5:]: statistics.mean(v) for k, v in whole.items() if k.startswith("pass ")}
         if passes:
             out += ["", "| Passata | ms |", "|---|---|"]
@@ -93,6 +99,7 @@ def main():
     parser.add_argument("--views", default="borgo_alto,piazza_alto,arrivo")
     parser.add_argument("--size", default="2560x1440")
     parser.add_argument("--rounds", default="2")
+    parser.add_argument("--only", choices=["rebuild"], help="solo i modi di disegnare meno punti e ricostruire")
     parser.add_argument("--log")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
@@ -105,6 +112,7 @@ def main():
         command = [args.godot, "--gpu-profile", "--disable-vsync", "--path", str(Path(__file__).parents[2])]
         command += ["--resolution", args.size, "res://tools/godot/gpu_cost_map.tscn"]
         command += ["--", args.land, args.views, args.rounds]
+        command += [args.only] if args.only else []
         with log.open("w", encoding="utf-8") as sink:
             subprocess.run(command, stdout=sink, stderr=subprocess.STDOUT, check=False)
     lines = log.read_text(encoding="utf-8", errors="replace").splitlines()

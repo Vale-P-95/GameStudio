@@ -16,9 +16,16 @@ const LOOKS: Array[Vector2] = [
 ## What of the environment belongs to the finished picture and not to the land.
 const FINISH := ["tonemap_", "glow_", "adjustment_"]
 
-@export_range(0.0, 16.0, 0.5) var patience := 6.0
-@export_range(0.5, 3.0, 0.05) var leeway := 0.8
-@export_range(0.2, 0.6, 0.01) var reach := 0.3
+## Pixels a side of the small picture out of those of the screen: at a half a quarter of the colours
+## is computed, at 0.67 a little less than half.
+@export_range(0.5, 1.0, 0.01) var share := 0.5
+# The numbers below were learned by `tools/velatura/weave.py` from walks in the Hollow Plains.
+@export_range(0.0, 16.0, 0.05) var patience := 1.25
+@export_range(0.5, 3.0, 0.05) var leeway := 1.0
+@export_range(0.2, 0.6, 0.01) var reach := 0.45
+@export_range(0.3, 4.0, 0.05) var centre := 0.95
+@export_range(0.3, 1.5, 0.01) var crisp := 0.83
+@export_range(0.0, 60.0, 1.0) var doubt := 15.0
 
 ## Where the land is really drawn.
 var small: SubViewport
@@ -41,8 +48,6 @@ func _enter_tree() -> void:
 	small = SubViewport.new()
 	small.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	small.msaa_3d = Viewport.MSAA_4X
-	# Textures as sharp as on the full picture.
-	small.texture_mipmap_bias = -1.0
 	add_child(small)
 	_small_compositor.compositor_effects = [_small_eye]
 	_screen_compositor.compositor_effects = [_screen_eye]
@@ -78,9 +83,9 @@ func _exit_tree() -> void:
 		RenderingServer.free_rid(rid)
 
 
-## The picture half as wide and half as tall that has one edge point per pixel of the screen.
-static func small_size(screen: Vector2i) -> Vector2i:
-	return Vector2i(ceili(screen.x * 0.5), ceili(screen.y * 0.5)).max(Vector2i.ONE)
+## The small picture: half as wide and half as tall it has one edge point per pixel of the screen.
+static func small_size(screen: Vector2i, of_side: float = 0.5) -> Vector2i:
+	return Vector2i(ceili(screen.x * of_side), ceili(screen.y * of_side)).max(Vector2i.ONE)
 
 
 ## Height of the near plane of `camera` and its middle, whatever way its lens is described.
@@ -106,7 +111,7 @@ func _prepare() -> void:
 		full = (_screen as Window).size
 	elif _screen is SubViewport:
 		full = (_screen as SubViewport).size
-	var half := small_size(full)
+	var half := small_size(full, share)
 	if small.size != half:
 		small.size = half
 	_match_settings()
@@ -134,11 +139,15 @@ func _prepare() -> void:
 	_screen_eye.patience = patience
 	_screen_eye.leeway = leeway
 	_screen_eye.reach = reach
+	_screen_eye.centre = centre
+	_screen_eye.crisp = crisp
+	_screen_eye.doubt = doubt
 
 
 func _match_settings() -> void:
-	# Half the pixels: the same detail of the shapes needs half the threshold.
-	small.mesh_lod_threshold = _screen.mesh_lod_threshold * 0.5
+	# Fewer pixels: shapes and textures must stay as detailed as on the full picture.
+	small.mesh_lod_threshold = _screen.mesh_lod_threshold * share
+	small.texture_mipmap_bias = log(share) / log(2.0)
 	small.positional_shadow_atlas_size = _screen.positional_shadow_atlas_size
 	small.use_occlusion_culling = _screen.use_occlusion_culling
 	var world := _screen.find_world_3d()
