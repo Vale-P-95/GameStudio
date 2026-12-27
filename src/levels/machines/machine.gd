@@ -30,6 +30,7 @@ const LAYER_WORLD := 1
 static var _data: Dictionary = {}
 static var _matters: Dictionary[String, StandardMaterial3D] = {}
 static var _dressed: Dictionary[Mesh, Mesh] = {}
+
 var kind := ""
 var key := ""
 ## Where a wind wagon rolls to, from where it is placed (level space, m).

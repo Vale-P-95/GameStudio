@@ -10,6 +10,7 @@ tests/integration/levels/test_sentina_exterior.gd 64
 tests/integration/levels/test_wild_man_in_stillmere.gd 63
 tests/integration/creatures/test_tarantasio.gd 62
 tests/integration/levels/test_hollow_plains_granary_walk.gd 58
+tests/integration/levels/test_scrivenhold_east_walk.gd 35
 tests/integration/levels/test_sentina_boss.gd 53
 tests/integration/levels/test_castle_passages.gd 46
 tests/integration/player/test_camera_course.gd 48

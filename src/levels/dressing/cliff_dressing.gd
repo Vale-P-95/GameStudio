@@ -31,6 +31,7 @@ const SCREE_SEAT := 0.5
 const CELL := 64.0
 
 static var _meshes: Dictionary[String, Mesh] = {}
+
 var _spec: Dictionary = {}
 var _half := 0.0
 var _height_source: Callable
