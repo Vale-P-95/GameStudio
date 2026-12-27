@@ -56,6 +56,7 @@ class Look:
 	var texels := 0.0
 	## Texels that one UV unit is worth.
 	var texels_per_uv := 0.0
+	## Kept only until it is measured.
 	var mesh: Mesh
 	var surface := 0
 	var place := Transform3D()
@@ -142,6 +143,7 @@ func read(root: Node) -> void:
 		for look in entry.looks:
 			if look.texels < 0.0:
 				look.texels = _density(look) * look.texels_per_uv
+				look.mesh = null
 	_let_go_of_the_far()
 	read_msec += Time.get_ticks_msec() - started
 

@@ -135,7 +135,7 @@ func _ask_new_game() -> void:
 
 ## Loads the land at `path`, ready to play, in place of the menu. Wren starts at
 ## `spot` when given, else where the land puts her (see PlayKit.open_land).
-func enter(path: String, spot: Variant = null, view := 0.0) -> void:
+func enter(path: String, spot: Variant = null, view := NAN) -> void:
 	if _loading:
 		return
 	_loading = true
