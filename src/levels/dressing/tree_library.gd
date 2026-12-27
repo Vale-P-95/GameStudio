@@ -154,6 +154,7 @@ const LEAF_MID := {
 const FLORA_ATLASES: Array[String] = [
 	"cedar_deep_flora",
 	"hollow_plains_flora",
+	"hollow_plains_meadow",
 	"eight_vales_flora",
 	"narrows_flora",
 	"floe_flora",

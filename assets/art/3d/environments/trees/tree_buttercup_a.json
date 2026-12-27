@@ -1,0 +1,25 @@
+{
+ "name": "tree_buttercup_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1692,
+   "bytes": 71012
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 530,
+   "bytes": 27816
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 208,
+   "bytes": 13716
+  }
+ ],
+ "size_m": [
+  0.47,
+  0.56,
+  0.38
+ ]
+}

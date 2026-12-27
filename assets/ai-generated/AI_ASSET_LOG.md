@@ -893,3 +893,7 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ## 26/12/2026 · Suoni d'ambiente, lotto 2 (ElevenLabs)
 
 6 file (canneto di Stillmere, airone, porta delle Pianure, acqua sotto il ghiaccio del Floe), scelti da Valerio. Prompt completi, modello e id: [prompts/audio-ambienti-lotto-2-2026-12-26.md](prompts/audio-ambienti-lotto-2-2026-12-26.md). Circa 195 crediti.
+
+## 27/12/2026 · Dieci fiori nuovi delle Hollow Plains
+
+3 tavole (muse_image_2_0, 2k, 0,75 crediti) in `assets/art/concept/environments/hollow-plains-fiori-{1-tavola,2-parti,3-parti}.jpg`; da quelle delle parti viene l'atlante `assets/art/3d/environments/trees/textures/tree_hollow_plains_meadow_leaves.png`. Prompt completi e job: [prompts/fiori-pianure-2026-12-27.md](prompts/fiori-pianure-2026-12-27.md). Modelli fatti da `tools/blender/flora/hollow_plains_meadow.py`, senza crediti.

@@ -290,7 +290,8 @@ Fonti: `gen_layout.py` (alberi, massi, tavolati, zone di colore) e `data/hollow_
 | Elemento | Quantità | Stato |
 | --- | --- | --- |
 | Erba: secca, di prato, grano, pennacchi, canne del torrente | circa 100.000 ciuffi, più l'erba fitta attorno alla telecamera | ● |
-| Fiori a chiazze: cardi lungo le strade, papaveri nel grano, margherite e fiordalisi nei prati | circa 28.000 ciuffi | ● forma provvisoria |
+| Fiori a chiazze: cardi lungo le strade, papaveri nel grano, margherite e fiordalisi nei prati | circa 24.000 ciuffi | ● forma provvisoria |
+| Fiori modellati a macchie, dieci specie: ognuna dice al giocatore che terreno ha davanti (salcerella e ranuncolo: acqua; campanula: ombra; margherita ruggine: sassi; salvia: pendio; malvone: case; cicoria, timo e achillea: strada; papavero: grano) | circa 12.600 piante | ● |
 | Arbusti: brughiera, ginestre a gruppi, siepi di strada | circa 8.300 | ● forma provvisoria |
 | Alberi: 17 boschetti, 8 filari, sponde del torrente, attorno alle case | circa 330 (ontano in due tinte) | ◐ serve una specie propria |
 | Pietre piatte, ciottoli di strada, sassi di campo | circa 3.200 | ● |

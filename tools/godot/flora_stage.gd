@@ -44,6 +44,19 @@ const LANDS := {
 		"tumbleweed_a",
 		"lichen_stone_a"
 	],
+	"hollow_plains_meadow":
+	[
+		"hollyhock_a",
+		"poppy_field_a",
+		"yarrow_gold_a",
+		"sage_meadow_a",
+		"chicory_a",
+		"loosestrife_a",
+		"daisy_rust_a",
+		"buttercup_a",
+		"bellflower_shade_a",
+		"thyme_creeping_a"
+	],
 	"eight_vales_flora":
 	[
 		"fantree_a",

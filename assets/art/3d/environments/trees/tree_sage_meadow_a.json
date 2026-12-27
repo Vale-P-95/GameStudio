@@ -1,0 +1,25 @@
+{
+ "name": "tree_sage_meadow_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 966,
+   "bytes": 51616
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 262,
+   "bytes": 17928
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 94,
+   "bytes": 9512
+  }
+ ],
+ "size_m": [
+  0.48,
+  0.48,
+  0.73
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "tree_thyme_creeping_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1872,
+   "bytes": 80344
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1318,
+   "bytes": 52320
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 257,
+   "bytes": 16308
+  }
+ ],
+ "size_m": [
+  0.92,
+  0.88,
+  0.26
+ ]
+}

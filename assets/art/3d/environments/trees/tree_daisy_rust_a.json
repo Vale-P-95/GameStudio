@@ -1,0 +1,25 @@
+{
+ "name": "tree_daisy_rust_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 1662,
+   "bytes": 83396
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 637,
+   "bytes": 38704
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 196,
+   "bytes": 12768
+  }
+ ],
+ "size_m": [
+  0.52,
+  0.54,
+  0.45
+ ]
+}

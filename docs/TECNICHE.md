@@ -127,6 +127,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
 | Controllo delle scale interne | inventata | in uso | Pendenza, passaggio, altezza sopra la testa, imbocco e telecamera di ogni rampa in mezzo minuto | [scheda](#controllo-delle-scale-interne) |
 | Controllo delle soglie senza aprire la terra | inventata | in uso | Dice in meno di un minuto se davanti a ogni porta visitabile c'è pavimento e posto per Wren | [scheda](#controllo-delle-soglie-senza-aprire-la-terra) |
+| Fiori ritagliati da una tavola di parti | adattata | in uso | dieci specie con petali dipinti, una sola texture nuova e 0,75 crediti | [scheda](#fiori-ritagliati-da-una-tavola-di-parti) |
 
 ### Strumenti di misura e controllo
 
@@ -1031,6 +1032,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** [prototypes/grafica-nuova/lontananza-in-cartolina](../prototypes/grafica-nuova/lontananza-in-cartolina/README.md).
 
 ## Blender, modelli e immagini
+
+### Fiori ritagliati da una tavola di parti
+- **Origine:** adattata
+- **Stato:** in uso
+- **Problema:** nelle Pianure i fiori erano pochi tipi ripetuti, sparsi allo stesso modo ovunque.
+- **Come funziona:** una tavola mostra le piante intere, altre due le stesse piante smontate (corolla di fronte, petalo, foglia, bocciolo, spiga) su fondo bianco. Lo script ritaglia ogni parte, le impacca in una texture sola e le monta su steli modellati, con petali a coppa. `relevel.py` ricava i due modelli leggeri da quello ricco. Le regole di semina legano ogni specie a strada, torrente, pendio, massi, boschetti o case, sempre a macchie.
+- **Come si usa:** `python tools/blender/flora/hollow_plains_meadow.py [nome,nome]`, poi `python tools/blender/flora/relevel.py tree_<nome>`.
+- **Misurato:** cloud, 27/12/2026, otto inquadrature: da 4 a 48 chiamate di disegno in più (al massimo l'1,6%) e triangoli in più fra lo 0,05 e lo 0,3%. Memoria video calcolata, non misurata: circa 7 MB (texture 2048 in BC7 e modelli). PC non misurato.
+- **Limiti:** i fiori più bassi di 0,5 m spariscono nell'erba alta: vanno ingranditi o messi dove l'erba è rada. Una specie gialla o crema si confonde con l'erba dorata.
+- **Dove sta:** `tools/blender/flora/hollow_plains_meadow.py`, `src/levels/hollow_plains/data/hollow_plains_dressing.json`.
 
 ### Dal concept al modello di una creatura
 - **Stato:** in uso.
