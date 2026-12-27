@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CameraView" format=3]
+
+[ext_resource type="Script" path="res://src/data/camera_view.gd" id="1_view"]
+
+[resource]
+script = ExtResource("1_view")
+label = "Proposta"
+slow_distance = 3.2
+slow_place = 0.4
+slow_fov = 53.0
+fast_distance = 4.4
+fast_place = 0.43
+fast_fov = 58.0
+narrow_room = 3.4
+narrow_distance = 3.0

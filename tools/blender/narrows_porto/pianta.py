@@ -273,6 +273,18 @@ def costruisci(uscita, viste=True):
     scatola("muro scala ovest", 23.5, 24.0, 17.0, 23.04, SALE, TERRAZZA + 1.0, "muro")
     scatola("riempimento", 27.5, 30, 18.0, 23.04, -1.5, TERRAZZA, "roccia")
 
+    # fessure e vuoti accanto alle scale, trovati camminando in Godot
+    scatola("muro scala ovest", 23.5, 24.0, 10.8, 15.56, -1.4, SALE + 1.0, "muro")
+    scatola("soglia del sale", 23.5, 24.0, 15.56, 17.0, -1.4, SALE, "piano")
+    for y0, y1, cima in ((25.4, 30.16, 14.7), (30.16, 33.0, 18.0), (42.0, 46.48, 21.0), (46.48, 49.0, 24.0)):
+        scatola("muro scala a valle", 26.6, 27.0, y0, y1, TERRAZZA, cima, "muro")
+    for y0, y1, cima in ((25.4, 30.16, 14.7), (30.16, 36.7, 18.0), (42.0, 46.48, 21.0), (46.48, 52.46, 24.0)):
+        scatola("muro scala a monte", 29.5, 30.0, y0, y1, -1.5, cima, "muro")
+    scatola("rupe est alta", 27, 31, 56, 66, -1.5, 34, "roccia")
+    for x0, x1, cima in ((-0.1, 1.7, 5.6), (-1.6, -0.1, 6.6)):
+        for y0 in (3.0, 4.8):
+            scatola("muro scala della torre", x0, x1, y0, y0 + 0.2, BANCHINA, cima, "muro")
+
     # parapetti dove si cade
     for a in [(0, 9.5, 9.6, 10.0, BANCHINA), (5, 24, 17.6, 18.0, TERRAZZA), (5, 5.4, 18, 33, TERRAZZA), (27.0, 30, 22.6, 23.04, TERRAZZA),
               (29.5, 30, 23.04, 36.7, TERRAZZA), (5, 27, 33, 33.4, VELERIA), (30.6, 31, 36.7, 42, VELERIA),

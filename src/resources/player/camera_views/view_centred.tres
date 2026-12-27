@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CameraView" format=3]
+
+[ext_resource type="Script" path="res://src/data/camera_view.gd" id="1_view"]
+
+[resource]
+script = ExtResource("1_view")
+label = "Com'è oggi nel gioco"
+height = 1.5
+slow_distance = 5.0
+slow_place = 0.5
+slow_fov = 65.0
+fast_distance = 5.0
+fast_place = 0.5
+fast_fov = 65.0

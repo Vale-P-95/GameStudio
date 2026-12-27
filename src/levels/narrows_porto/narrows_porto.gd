@@ -1,0 +1,267 @@
+## The new harbour of The Narrows as a greybox to walk in: true sizes, collisions, no art. It is a
+## test place apart from the land in the game, which it does not touch. Everything comes from
+## data/porto_grigio.json, written by tools/blender/narrows_porto/esporta.py from the one plan.
+##
+## The camera is over Wren's shoulder and its distance is chosen while playing:
+## B the next view, mouse wheel nearer and farther, K and L Wren nearer to the middle and to the
+## left, N the next place. On the gamepad the view changes with Select.
+class_name NarrowsPorto
+extends Node3D
+
+const PLAYER := preload("res://src/gameplay/player/player.tscn")
+const LAYOUT := "res://src/levels/narrows_porto/data/porto_grigio.json"
+const SURFACE := preload("res://src/levels/narrows_porto/greybox.gdshader")
+const WORLD_LAYER := 1
+## Only her feet find the steps of the stairs: body and camera go on a smooth slope over their
+## edges, or each riser would stop her for a moment.
+const STEP_LAYER := 1 << 8
+## How far a turn of the wheel moves the camera (m), and between which distances.
+const DISTANCE_STEP := 0.15
+const DISTANCES := Vector2(1.5, 7.0)
+## How far a press moves Wren in the width of the picture, and between which places.
+const PLACE_STEP := 0.01
+const PLACES := Vector2(0.25, 0.5)
+## Wren falls into the sea when she is this far under its surface (m).
+const DROWNS := 1.2
+## A place is reached within this distance (m).
+const PLACE_NEAR := 5.0
+
+@export var with_player := true
+## The views to choose from, and the one of the start.
+@export var views: Array[CameraView] = []
+@export var first_view := 0
+## Place where Wren starts, a name of "luoghi" in the layout.
+@export var start_place := "Spiaggia"
+## Pitch of the camera when she is put somewhere (degrees).
+@export var start_pitch := -7.4
+## Colours of the greybox by material name.
+@export var tints: Dictionary[String, Color] = {}
+
+var data: Dictionary = {}
+var player: Player
+## The view in use: a copy, so that the wheel does not change the one it comes from.
+var view: CameraView
+
+var _view_index := 0
+var _place := ""
+## Last place where she stood firm, where she comes back after a fall into the sea.
+var _firm := Transform3D.IDENTITY
+
+@onready var _words: Label = %Words
+@onready var _place_words: Label = %PlaceWords
+
+
+func _ready() -> void:
+	data = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
+	_build()
+	if not with_player:
+		$Overlay.visible = false
+		return
+	player = PLAYER.instantiate()
+	add_child(player)
+	welcome(player)
+	choose_view(first_view, true)
+	go_to(start_place)
+	add_child(PauseMenu.new())
+	GameSession.graphics.apply_picture(get_viewport(), self)
+
+
+func _physics_process(_delta: float) -> void:
+	if player == null:
+		return
+	if player.global_position.y < float(data["mare"]) - DROWNS:
+		_put(_firm.origin, player.visual.rotation.y)
+	elif player.is_on_floor() and player.state == Player.State.MOVE and _is_firm():
+		_firm = player.global_transform
+	_note_place()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player == null:
+		return
+	var key := event as InputEventKey
+	var button := event as InputEventMouseButton
+	var pad := event as InputEventJoypadButton
+	if key != null and key.pressed:
+		match key.physical_keycode:
+			KEY_B when not key.echo:
+				choose_view(_view_index + 1)
+			KEY_N when not key.echo:
+				go_to(_next_place())
+			KEY_K:
+				nudge_view(0.0, PLACE_STEP)
+			KEY_L:
+				nudge_view(0.0, -PLACE_STEP)
+	elif button != null and button.pressed:
+		if button.button_index == MOUSE_BUTTON_WHEEL_UP:
+			nudge_view(-DISTANCE_STEP, 0.0)
+		elif button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			nudge_view(DISTANCE_STEP, 0.0)
+	elif pad != null and pad.pressed and pad.button_index == JOY_BUTTON_BACK:
+		choose_view(_view_index + 1)
+
+
+## Puts the camera in view `index` of `views`, counting around.
+func choose_view(index: int, at_once := false) -> void:
+	_view_index = wrapi(index, 0, views.size())
+	view = views[_view_index].duplicate()
+	player.camera_rig.use_view(view, at_once)
+	_say_view()
+
+
+## Moves the camera `farther` (m), and Wren by `aside` in the width of the picture.
+func nudge_view(farther: float, aside: float) -> void:
+	view.slow_distance = clampf(view.slow_distance + farther, DISTANCES.x, DISTANCES.y)
+	view.fast_distance = clampf(view.fast_distance + farther, DISTANCES.x, DISTANCES.y)
+	view.narrow_distance = clampf(view.narrow_distance + farther, DISTANCES.x, DISTANCES.y)
+	view.slow_place = clampf(view.slow_place + aside, PLACES.x, PLACES.y)
+	view.fast_place = clampf(view.fast_place + aside, PLACES.x, PLACES.y)
+	player.camera_rig.use_view(view)
+	_say_view()
+
+
+## Puts Wren in the place called `place`, looking at what it is there for.
+func go_to(place: String) -> void:
+	var spot: Dictionary = data["luoghi"][place]
+	_put(point_of(spot["punto"]), deg_to_rad(spot["gradi"]))
+	_place = place
+	_place_words.text = place
+
+
+## Lets the feet of `wren`, already in the tree, find the steps.
+static func welcome(wren: Player) -> void:
+	for planter: FootPlanter in wren.find_children("*", "FootPlanter", true, false):
+		planter.ground_mask |= STEP_LAYER
+
+
+## A position written in the layout.
+static func point_of(numbers: Array) -> Vector3:
+	return Vector3(numbers[0], numbers[1], numbers[2])
+
+
+func _put(at: Vector3, yaw: float) -> void:
+	player.global_position = at + Vector3.UP * 0.1
+	player.velocity = Vector3.ZERO
+	player.spawn_point = player.global_transform
+	_firm = player.global_transform
+	player.visual.rotation.y = yaw
+	player.reset_physics_interpolation()
+	player.traversal.forget_fall()
+	player.camera_rig.yaw = yaw
+	player.camera_rig.pitch = deg_to_rad(start_pitch)
+	player.camera_rig.snap()
+
+
+## True with ground all around her feet: not on the very edge she is about to fall from.
+func _is_firm() -> bool:
+	var space := get_world_3d().direct_space_state
+	for way: Vector3 in [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
+		var from := player.global_position + way * 0.6 + Vector3.UP * 0.5
+		var query := PhysicsRayQueryParameters3D.create(
+			from, from + Vector3.DOWN, player.collision_mask
+		)
+		if space.intersect_ray(query).is_empty():
+			return false
+	return true
+
+
+func _next_place() -> String:
+	var names: Array = data["luoghi"].keys()
+	return names[wrapi(names.find(_place) + 1, 0, names.size())]
+
+
+func _note_place() -> void:
+	var near := PLACE_NEAR
+	for place: String in data["luoghi"]:
+		var gap := point_of(data["luoghi"][place]["punto"]).distance_to(player.global_position)
+		if gap < near:
+			near = gap
+			_place = place
+			_place_words.text = place
+
+
+func _say_view() -> void:
+	var far := "%.2f m" % view.slow_distance
+	if view.fast_distance != view.slow_distance:
+		far = "%.2f m piano, %.2f m in corsa" % [view.slow_distance, view.fast_distance]
+	_words.text = (
+		"Telecamera %d di %d: %s, %s, Wren al %d%% della larghezza\n"
+		% [_view_index + 1, views.size(), view.label, far, roundi(view.slow_place * 100.0)]
+	)
+	_words.text += "B cambia vista   Rotella vicino e lontano   K / L Wren al centro o a sinistra"
+	_words.text += "   N luogo dopo"
+
+
+## Draws the pieces, one mesh for each material, and gives each its collision.
+func _build() -> void:
+	var tools: Dictionary[String, SurfaceTool] = {}
+	var world := _add_body("Collisions", WORLD_LAYER)
+	var steps := _add_body("Steps", STEP_LAYER)
+	for piece: Dictionary in data["pezzi"]:
+		var faces := _faces_of(piece)
+		var shape := CollisionShape3D.new()
+		shape.name = piece["nome"]
+		if piece.has("scatola"):
+			var box := BoxShape3D.new()
+			var bounds := _bounds_of(piece)
+			box.size = bounds.size
+			shape.shape = box
+			shape.position = bounds.get_center()
+		elif piece["concavo"]:
+			var hollow := ConcavePolygonShape3D.new()
+			hollow.set_faces(faces)
+			shape.shape = hollow
+		else:
+			var hull := ConvexPolygonShape3D.new()
+			hull.points = faces
+			shape.shape = hull
+		var body := steps if piece.has("gradino") else world
+		body.add_child(shape, true)
+		if not piece.has("materiale"):
+			continue
+		var material: String = piece["materiale"]
+		if not tools.has(material):
+			tools[material] = SurfaceTool.new()
+			tools[material].begin(Mesh.PRIMITIVE_TRIANGLES)
+			tools[material].set_smooth_group(-1)
+		for at in faces:
+			tools[material].add_vertex(at)
+	for material: String in tools:
+		tools[material].generate_normals()
+		var drawn := MeshInstance3D.new()
+		drawn.name = "Drawn_" + material
+		drawn.mesh = tools[material].commit()
+		var surface := ShaderMaterial.new()
+		surface.shader = SURFACE
+		surface.set_shader_parameter(&"tint", tints.get(material, Color.GRAY))
+		drawn.material_override = surface
+		add_child(drawn)
+
+
+func _add_body(title: String, layer: int) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.name = title
+	body.collision_layer = layer
+	body.collision_mask = 0
+	add_child(body)
+	return body
+
+
+static func _bounds_of(piece: Dictionary) -> AABB:
+	var n: Array = piece["scatola"]
+	var from := Vector3(n[0], n[1], n[2])
+	return AABB(from, Vector3(n[3], n[4], n[5]) - from)
+
+
+## The triangles of a piece, three corners each.
+static func _faces_of(piece: Dictionary) -> PackedVector3Array:
+	if piece.has("scatola"):
+		var bounds := _bounds_of(piece)
+		var box := BoxMesh.new()
+		box.size = bounds.size
+		return Transform3D(Basis.IDENTITY, bounds.get_center()) * box.get_faces()
+	var faces := PackedVector3Array()
+	var corners: Array = piece["vertici"]
+	for i: int in piece["facce"]:
+		faces.append(Vector3(corners[i * 3], corners[i * 3 + 1], corners[i * 3 + 2]))
+	return faces

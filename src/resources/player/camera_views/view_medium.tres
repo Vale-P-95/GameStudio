@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CameraView" format=3]
+
+[ext_resource type="Script" path="res://src/data/camera_view.gd" id="1_view"]
+
+[resource]
+script = ExtResource("1_view")
+label = "Media"
+slow_distance = 3.6
+slow_place = 0.4
+slow_fov = 53.0
+fast_distance = 3.6
+fast_place = 0.4
+fast_fov = 53.0

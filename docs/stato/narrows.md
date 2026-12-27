@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Porto nuovo, scena di prova (27/12):** `src/levels/narrows_porto/narrows_porto.tscn`, modello grigio percorribile, separato dalla terra attuale. Si apre con `godot --path . res://src/levels/narrows_porto/narrows_porto.tscn`. Tasti: B cambia telecamera (parte da "Proposta", scelta da Valerio), rotella distanza, K e L posizione di Wren, N luogo dopo. Le misure stanno solo in `tools/blender/narrows_porto/pianta.py`; dopo ogni modifica si lancia `esporta.py`. I 15 percorsi si ripetono nei test, avanti e indietro. Restano: qualche avvicinamento brusco della telecamera entrando nella locanda e sotto gli archi della loggia guardando di lato. Poi: luci di mezzogiorno e tramonto.
 - **Nascondiglio acceso (27/12):** la cassa nella fessura si apre e dà il lanciasagole, balestra fatta con due remi ([armi](../../design/mechanics/armi-oggetti-valuta.md#15-dove-si-trovano-le-armi-delle-terre)).
 - **Scale e ingressi (27/12):** via le reti davanti a due case del quartiere rosa e la scala di banchina davanti alla pescheria; liberata la porta della schiera con bottega; il ponte del relitto ora regge ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Oggetti da vicino (26/12):** botti, casse, cesti, panche, sacchi e i 23 lampioni a braccio sono quelli rifatti; controllati al loro posto, poggiano a terra. La fiammella dei lampioni ora sta nella lanterna, non sul palo.

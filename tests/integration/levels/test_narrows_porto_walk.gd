@@ -1,0 +1,131 @@
+extends GdUnitTestSuite
+## Wren walks every route of the new harbour of The Narrows (the greybox) with her real
+## controller, there and back: stairs, doors, narrow passages and the rope bridge must let her
+## through on foot, without a jump, a vault or a fall. One Wren per route, all at once.
+
+const LEVEL := preload("res://src/levels/narrows_porto/narrows_porto.tscn")
+const PLAYER := preload("res://src/gameplay/player/player.tscn")
+## A corner of a route is taken within this distance (m).
+const REACHED := 0.35
+## With no step forward for so many ticks she is stuck.
+const STUCK_TICKS := 90
+## Height she may be from where the route ends (m): one ends halfway up a stair, on the slope.
+const HEIGHT_SLACK := 0.4
+
+
+## A Wren on her route.
+class Walk:
+	extends RefCounted
+	var title := ""
+	var wren: Player
+	var corners: Array[Vector3] = []
+	var next := 1
+	var nearest := INF
+	var still := 0
+	var fault := ""
+
+	func is_over() -> bool:
+		return fault != "" or next >= corners.size()
+
+	func step() -> void:
+		var way := (corners[next] - wren.global_position) * Vector3(1.0, 0.0, 1.0)
+		if way.length() < REACHED:
+			next += 1
+			nearest = INF
+			wren.input.move = Vector2.ZERO
+			return
+		still = 0 if way.length() < nearest - 0.02 else still + 1
+		nearest = minf(nearest, way.length())
+		var at := "a (%.1f; %.1f; %.1f)" % [corners[next].x, corners[next].y, corners[next].z]
+		if still > STUCK_TICKS:
+			fault = "ferma in %s, andando %s" % [wren.global_position, at]
+		elif wren.state != Player.State.MOVE:
+			fault = "mossa %s in %s" % [Player.State.keys()[wren.state], wren.global_position]
+		if fault != "":
+			wren.input.move = Vector2.ZERO
+			return
+		wren.camera_rig.yaw = MovementMath.yaw_of(way)
+		wren.input.move = Vector2(0.0, -1.0)
+
+
+var _level: NarrowsPorto
+
+
+func before() -> void:
+	_level = LEVEL.instantiate()
+	_level.with_player = false
+	add_child(_level)
+
+
+func after() -> void:
+	_level.free()
+
+
+func _walk_all(back: bool) -> void:
+	var walks: Array[Walk] = []
+	for title: String in _level.data["percorsi"]:
+		var route: Dictionary = _level.data["percorsi"][title]
+		var walk := Walk.new()
+		walk.title = title
+		for corner: Array in route["punti"]:
+			walk.corners.append(NarrowsPorto.point_of(corner))
+		walk.corners[-1].y = route["arrivo"]
+		if back:
+			walk.corners.reverse()
+		walk.wren = PLAYER.instantiate()
+		walk.wren.read_device_input = false
+		walk.wren.position = walk.corners[0] + Vector3.UP * 0.1
+		_level.add_child(walk.wren)
+		NarrowsPorto.welcome(walk.wren)
+		for other in walks:
+			walk.wren.add_collision_exception_with(other.wren)
+			other.wren.add_collision_exception_with(walk.wren)
+		walks.append(walk)
+	await PhysicsTicks.run(self, 20)
+	while walks.any(func(walk: Walk) -> bool: return not walk.is_over()):
+		for walk in walks:
+			if not walk.is_over():
+				walk.step()
+		await get_tree().physics_frame
+	var faults: PackedStringArray = []
+	for walk in walks:
+		if (
+			walk.fault == ""
+			and absf(walk.wren.global_position.y - walk.corners[-1].y) > HEIGHT_SLACK
+		):
+			walk.fault = (
+				"arriva a quota %.2f invece di %.2f"
+				% [walk.wren.global_position.y, walk.corners[-1].y]
+			)
+		if walk.fault != "":
+			faults.append("%s: %s" % [walk.title, walk.fault])
+		walk.wren.free()
+	assert_int(walks.size()).is_greater(10)
+	assert_str("\n".join(faults)).is_empty()
+
+
+func test_every_route_there() -> void:
+	await _walk_all(false)
+
+
+func test_every_route_back() -> void:
+	await _walk_all(true)
+
+
+func test_every_place_has_ground_and_room() -> void:
+	var space := _level.get_world_3d().direct_space_state
+	for title: String in _level.data["luoghi"]:
+		var at := NarrowsPorto.point_of(_level.data["luoghi"][title]["punto"])
+		var under := PhysicsRayQueryParameters3D.create(at + Vector3.UP, at + Vector3.DOWN)
+		var hit := space.intersect_ray(under)
+		assert_bool(hit.is_empty()).override_failure_message(title + ": nel vuoto").is_false()
+		(
+			assert_float((hit["position"] as Vector3).y)
+			. override_failure_message(title)
+			. is_equal_approx(at.y, 0.05)
+		)
+		(
+			assert_bool(TraversalProbe.fits(space, at, 0.35, 1.8, 1))
+			. override_failure_message(title)
+			. is_true()
+		)

@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/narrows_porto.gd" id="1_level"]
+[ext_resource type="Script" path="res://src/data/camera_view.gd" id="2_view"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_near.tres" id="3_near"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_medium.tres" id="4_medium"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_far.tres" id="5_far"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_centred.tres" id="6_centred"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_live.tres" id="7_live"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_noon"]
+sky_top_color = Color(0.25, 0.47, 0.78, 1)
+sky_horizon_color = Color(0.72, 0.84, 0.93, 1)
+ground_bottom_color = Color(0.3, 0.42, 0.48, 1)
+ground_horizon_color = Color(0.68, 0.8, 0.88, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_noon")
+
+[sub_resource type="Environment" id="Env_noon"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.7
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 1.2
+fog_enabled = true
+fog_light_color = Color(0.72, 0.84, 0.93, 1)
+fog_density = 0.0015
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_sea"]
+transparency = 1
+albedo_color = Color(0.1, 0.36, 0.45, 0.86)
+roughness = 0.12
+
+[sub_resource type="PlaneMesh" id="Mesh_sea"]
+material = SubResource("Mat_sea")
+size = Vector2(900, 900)
+
+[sub_resource type="LabelSettings" id="Label_words"]
+font_size = 20
+outline_size = 6
+outline_color = Color(0.08, 0.1, 0.12, 0.8)
+
+[sub_resource type="LabelSettings" id="Label_place"]
+font_size = 30
+outline_size = 8
+outline_color = Color(0.08, 0.1, 0.12, 0.8)
+
+[node name="NarrowsPorto" type="Node3D"]
+script = ExtResource("1_level")
+views = Array[ExtResource("2_view")]([ExtResource("7_live"), ExtResource("3_near"), ExtResource("4_medium"), ExtResource("5_far"), ExtResource("6_centred")])
+tints = Dictionary[String, Color]({
+"legno": Color(0.42, 0.32, 0.22, 1),
+"muro": Color(0.6, 0.58, 0.54, 1),
+"piano": Color(0.46, 0.45, 0.43, 1),
+"roccia": Color(0.33, 0.33, 0.34, 1),
+"sabbia": Color(0.62, 0.54, 0.4, 1),
+"tetto": Color(0.24, 0.28, 0.34, 1),
+"wren": Color(0.7, 0.4, 0.12, 1)
+})
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_noon")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, 38, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.3
+light_angular_distance = 0.5
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_sea")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="PlaceWords" type="Label" parent="Overlay"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 700.0
+offset_bottom = 64.0
+label_settings = SubResource("Label_place")
+
+[node name="Words" type="Label" parent="Overlay"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 66.0
+offset_right = 1100.0
+offset_bottom = 120.0
+label_settings = SubResource("Label_words")
