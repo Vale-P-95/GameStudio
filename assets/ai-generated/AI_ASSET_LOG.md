@@ -897,3 +897,7 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ## 27/12/2026 · Dieci fiori nuovi delle Hollow Plains
 
 3 tavole (muse_image_2_0, 2k, 0,75 crediti) in `assets/art/concept/environments/hollow-plains-fiori-{1-tavola,2-parti,3-parti}.jpg`; da quelle delle parti viene l'atlante `assets/art/3d/environments/trees/textures/tree_hollow_plains_meadow_leaves.png`. Prompt completi e job: [prompts/fiori-pianure-2026-12-27.md](prompts/fiori-pianure-2026-12-27.md). Modelli fatti da `tools/blender/flora/hollow_plains_meadow.py`, senza crediti.
+
+## Armi uniche di quattro terre (27/12/2026)
+
+4 tavole concept approvate da Valerio con `muse_image_2_0` 2k (6 generate, 1,5 crediti), in `assets/art/concept/weapons/`. I modelli in gioco sono costruiti in Blender. Prompt completi e job: [prompts/armi-uniche-2026-12-27.md](prompts/armi-uniche-2026-12-27.md).

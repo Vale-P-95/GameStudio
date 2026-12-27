@@ -178,7 +178,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 		placeholder.visible = active != null and not has_model and not is_bow
 	var off_hand := slot(off_hand_bone)
 	if active != null and off_hand != null and (is_bow or is_two_handed(active)):
-		var copy := WeaponVisual.build(active)
+		var copy := WeaponVisual.build(active, false, true)
 		copy.transform = off_hand_offset
 		off_hand.add_child(copy)
 	var back := slot(back_bone)
@@ -206,7 +206,7 @@ func show_weapons(active: Weapon, stowed: Array[Weapon], ranged: Weapon) -> void
 ## Hangs `weapon` on the back, with its strap; two of them for twin tools.
 func _stow(back: Node3D, weapon: Weapon) -> void:
 	for copy in 2 if is_two_handed(weapon) and weapon.stow_holder != null else 1:
-		var model := WeaponVisual.build(weapon)
+		var model := WeaponVisual.build(weapon, false, copy > 0)
 		# The second tool of a pair is turned over: curved blades mirror each other.
 		_lay_flat(model, weapon, 180.0 * copy)
 		WeaponVisual.add_holder(model, weapon)

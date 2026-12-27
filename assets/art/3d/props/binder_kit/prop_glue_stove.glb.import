@@ -41,20 +41,30 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_oak": {
+"M_ash": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+},
+"M_bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
+},
+"M_bronze": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
 },
 "M_castiron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
 },
-"M_pitch": {
+"M_clay": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/pitch.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/pitch.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/clay.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/clay.tres"
 },
 "M_ember": {
 "use_external/enabled": true,
@@ -66,25 +76,15 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/glue.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/glue.tres"
 },
-"M_ash": {
+"M_oak": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
 },
-"M_clay": {
+"M_pitch": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/clay.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/clay.tres"
-},
-"M_bronze": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
-},
-"M_bark": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/pitch.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/pitch.tres"
 }
 }
 }

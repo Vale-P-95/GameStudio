@@ -1,0 +1,5 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Stand-in for nubi/nubi.glslinc: no clouds.
+float sun_through(vec3 p) {
+	return 1.0;
+}

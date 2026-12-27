@@ -72,6 +72,7 @@ from weapon_kit import (  # noqa: E402
     wrap,
 )
 
+import land_uniques  # noqa: E402
 import regional_arms  # noqa: E402,F401  (registers its weapons)
 import regional_export  # noqa: E402
 import regional_holder  # noqa: E402
@@ -423,6 +424,7 @@ RANGED = {
 }
 KINDS = {kind: family for kind, (family, _) in WEAPONS.items()}
 KINDS.update({kind: family for family, kinds in RANGED.items() for kind in kinds})
+KINDS["line_caster"] = "crossbow"
 
 
 def build(name, out):
@@ -441,7 +443,8 @@ def build(name, out):
         rest, full = ranged.bow(land, kind, limbs, 0.0), ranged.bow(land, kind, limbs, 1.0)
         tris = regional_export.write(path, [("Shortbow", rest)], {"Shortbow": full})
     elif family == "crossbow":
-        rest, full = (ranged.crossbow(land, kind, k).turned(STAND) for k in (0.0, 1.0))
+        draw = (lambda k: land_uniques.line_caster(land, k)) if kind == "line_caster" else (lambda k: ranged.crossbow(land, kind, k))
+        rest, full = (draw(k).turned(STAND) for k in (0.0, 1.0))
         tris = regional_export.write(path, [("Crossbow", rest)], {"Crossbow": full})
     elif family == "quiver":
         tris = regional_export.write(path, ranged.quiver(land, kind))
@@ -449,9 +452,12 @@ def build(name, out):
         tris = regional_export.write(path, [("Frog", regional_holder.frog(land).turned(STAND))])
     elif family == "arrow":
         piece = Piece(land, 97)
-        ranged.bolt(piece) if kind == "bolt" else ranged.arrow(piece, kind.split("_")[1])
+        (land_uniques.line_bolt if land == "narrows" else ranged.bolt)(piece) if kind == "bolt" else ranged.arrow(piece, kind.split("_")[1])
         tris = regional_export.write(path, [("Arrow", piece)])
     else:
+        if kind == "parted_dividers":
+            other = land_uniques.dividers(land, "screw").turned(STAND)
+            regional_export.write(path.replace(".glb", "_off.glb"), [("Weapon", other)])
         piece = WEAPONS[kind][1](land).turned(STAND)
         tris = regional_export.write(path, [("Weapon", piece)], None, FLAIL_JOINTS if family == "flail" else None)
     print("WEAPON", name, family, tris, "%.2f MB" % (os.path.getsize(path) / 1e6), flush=True)
@@ -460,9 +466,11 @@ def build(name, out):
 def names(words):
     """Every <land>_<weapon> that one of `words` picks; all of them without words."""
     out = []
-    for land in LANDS:
+    for land in LANDS + tuple(land_uniques.CARRIES):
         for kind, family in KINDS.items():
-            if uniques.ONLY.get(kind, land) != land:
+            if land in LANDS and {**uniques.ONLY, **land_uniques.ONLY}.get(kind, land) != land:
+                continue
+            if land not in LANDS and kind not in land_uniques.CARRIES[land]:
                 continue
             name = "%s_%s" % (land, kind)
             if not words or {name, land, kind, family} & set(words):

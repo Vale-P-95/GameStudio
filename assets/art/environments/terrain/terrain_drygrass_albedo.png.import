@@ -2,6 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dmjqy1kvxikki"
 path.s3tc="res://.godot/imported/terrain_drygrass_albedo.png-5c2b1329fc4477c2a490661641ec658c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
