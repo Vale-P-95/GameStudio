@@ -19,7 +19,7 @@ const BOULDER_VISIBLE_TO := 160.0
 const BOULDER_CELL := 32.0
 const LAYER_WORLD := 1
 ## Pieces of each place of Cedar Deep.
-const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2}
+const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2, "hollow": 2}
 ## Detail of the mesh that casts the shadow of a wall, against the one on screen.
 const SHADOW_DETAIL := 0.12
 const VISIBLE_TO := 420.0
