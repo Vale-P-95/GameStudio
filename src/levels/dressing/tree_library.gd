@@ -138,24 +138,19 @@ const FLORA_ATLASES: Array[String] = [
 ## another outline), but to make out of the one before with as many triangles (ThinMesh.matched).
 const REBUILD: Dictionary[String, Array] = {
 	"tree_glasswort_a": [1, 2],
-	"tree_cedar_young_a": [1, 2],
 	"tree_treefern_a": [2],
 	"tree_lily_cream_a": [2],
 	"tree_foxglove_purple_a": [2],
 	"tree_thrift_a": [1, 2],
-	"tree_persimmon_a": [1, 2],
 	"tree_geranium_a": [1, 2],
 	"tree_marigold_a": [1, 2],
-	"tree_hydrangea_a": [1, 2],
 	"tree_starwort_a": [1, 2],
 	"tree_lotus_a": [1, 2],
 	"tree_lichen_coral_a": [1, 2],
 	"tree_iris_a": [1, 2],
-	"tree_wisteria_a": [1, 2],
 	"tree_spiderlily_a": [1, 2],
 	"tree_bellflower_a": [1, 2],
 	"tree_avens_a": [1, 2],
-	"tree_vine_heartleaf_a": [1, 2],
 	"tree_rotlog_coral_a": [1, 2],
 }
 ## Pictures of the atlas that the spoiled level 2 of a model has well done: cells of
