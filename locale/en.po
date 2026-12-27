@@ -1949,6 +1949,12 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "The Floe"
 
+msgid "UI.TRAVEL.LAND.NARROWS"
+msgstr "The Narrows"
+
+msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
+msgstr "Scrivenhold"
+
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Reading Fire"
 

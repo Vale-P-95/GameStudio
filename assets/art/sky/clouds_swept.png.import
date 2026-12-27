@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chroa70sem7il"
-path.bptc="res://.godot/imported/cloud_belt_cumuli.png-f8e4adec0394cbab1cf1411fe52bb598.bptc.ctex"
+uid="uid://dm4gb85rjm27b"
+path.bptc="res://.godot/imported/clouds_swept.png-240130316e7d140b2b05d2ffa37c5669.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/art/sky/cloud_belt_cumuli.png"
-dest_files=["res://.godot/imported/cloud_belt_cumuli.png-f8e4adec0394cbab1cf1411fe52bb598.bptc.ctex"]
+source_file="res://assets/art/sky/clouds_swept.png"
+dest_files=["res://.godot/imported/clouds_swept.png-240130316e7d140b2b05d2ffa37c5669.bptc.ctex"]
 
 [params]
 

@@ -9,13 +9,13 @@ extends Node
 
 signal hour_changed(hour: int)
 
-## The belts of clouds: a land names its own in the preset file.
-const CLOUD_BELT := "res://assets/art/sky/cloud_belt_%s.png"
 ## The far scenery of a land (`tools/art/sky/bake_range.py`): its light, then its colours.
 const RANGE_LIGHT := "res://assets/art/sky/range_%s_light.png"
 const RANGE_PAINT := "res://assets/art/sky/range_%s_paint.png"
 ## Degrees over the horizon where those pictures begin.
 const RANGE_LOW := -1.5
+## Where the clouds go in a land without a WindField.
+const CALM_WIND := Vector2(0.95, 0.32)
 ## Hours when the sun crosses the horizon: late, so the sunset keys still have raking light.
 const SUNRISE := 6.0
 const SUNSET := 19.0
@@ -68,6 +68,9 @@ var _shadow_clouds := 0.0
 var _shadow_weight := 1.0
 ## The land's `day_cycle` block, for the parts of the sky that do not change with the hour.
 var _cycle: Dictionary = {}
+## The clouds that cross the sky of the land.
+var _drift: CloudDrift
+var _wind: WindField
 ## Glow of the fog toward the sun, when the day cycle asks for one.
 var _sun_scatter := -1.0
 ## Where a land hangs its moon ("moon": azimuth from north, elevation, size of the disc,
@@ -122,6 +125,7 @@ func _process(delta: float) -> void:
 		if next >= 24.0:
 			day += 1
 		time_of_day = fposmod(next, 24.0)
+	_move_clouds(delta)
 	_wait -= delta
 	if _wait <= 0.0 and not holding:
 		_wait = update_interval
@@ -420,6 +424,7 @@ func read_cycle(parsed: Dictionary) -> void:
 	_shadow_clouds = float(cycle.get("cloud_shadow_bias", 0.0))
 	_shadow_weight = float(cycle.get("cloud_shadow_weight", 1.0))
 	_cycle = cycle
+	_drift = make_drift(cycle, randi())
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
 	noon_elevation = float(cycle.get("noon_elevation", noon_elevation))
 	sun_turn = float(cycle.get("sun_turn", sun_turn))
@@ -461,24 +466,41 @@ func _material_under(node_name: String) -> ShaderMaterial:
 
 
 ## The clouds of a land, whatever the hour, from its `day_cycle`: `cloud_place` [x, y] picks the
-## thin ones overhead, `cloud_belt` names the belt that stands around the land ("cumuli" if absent,
-## see tools/art/sky/bake_clouds.py), `belt_turn` turns it (degrees), `belt_far` is the strength of
-## its small far row. `ground_drop` is how far under the horizon the ground begins (0.08 if absent).
+## thin ones overhead, `clouds` tells of those that cross the sky: `set` names their pictures
+## ("cumuli" if absent, see tools/art/sky/bake_clouds.py), `soft` blurs them, `gain` is their
+## brightness, `body` how much they cover, and CloudDrift reads the rest. `ground_drop` is how far
+## under the horizon the ground begins (0.08 if absent).
 static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
 	var place: Array = cycle.get("cloud_place", [0.0, 0.0])
 	sky.set_shader_parameter("cloud_place", Vector2(place[0], place[1]))
-	var path := CLOUD_BELT % cycle.get("cloud_belt", "cumuli")
-	var hung := sky.get_shader_parameter("cloud_belt") as Texture2D
+	var clouds: Dictionary = cycle.get("clouds", {})
+	var path := CloudDrift.SHEET % clouds.get("set", "cumuli")
+	var hung := sky.get_shader_parameter("cloud_sheet") as Texture2D
 	if hung == null or hung.resource_path != path:
-		sky.set_shader_parameter("cloud_belt", load(path))
-	sky.set_shader_parameter("belt_turn", float(cycle.get("belt_turn", 0.0)))
-	sky.set_shader_parameter("belt_soft", float(cycle.get("belt_soft", 0.0)))
-	sky.set_shader_parameter("belt_gain", float(cycle.get("belt_gain", 1.2)))
-	sky.set_shader_parameter("belt_opacity", float(cycle.get("belt_opacity", 1.0)))
-	sky.set_shader_parameter("belt_far", float(cycle.get("belt_far", 0.8)))
+		sky.set_shader_parameter("cloud_sheet", load(path))
+	sky.set_shader_parameter("cloud_soft", float(clouds.get("soft", 0.0)))
+	sky.set_shader_parameter("cloud_gain", float(clouds.get("gain", 1.0)))
+	sky.set_shader_parameter("cloud_body", float(clouds.get("body", 1.0)))
 	_hang_range(sky, cycle.get("range", {}))
 	sky.set_shader_parameter("ceiling_from", float(cycle.get("ceiling_from", 0.3)))
 	sky.set_shader_parameter("ground_drop", float(cycle.get("ground_drop", 0.08)))
+
+
+## The clouds of a land ready to move: another sky for every `seed_of`.
+static func make_drift(cycle: Dictionary, seed_of: int) -> CloudDrift:
+	var spec: Dictionary = cycle.get("clouds", {})
+	return CloudDrift.new(spec, CloudDrift.pictures_of(spec.get("set", "cumuli")), seed_of)
+
+
+## Carries the clouds on with the wind of the land.
+func _move_clouds(delta: float) -> void:
+	var env: Environment = _world.get("environment")
+	if _drift == null or env == null or env.sky == null:
+		return
+	if _wind == null:
+		_wind = _world.get_node_or_null("WindField") as WindField
+	_drift.advance(delta, _wind.direction() if _wind != null else CALM_WIND)
+	_drift.show_on(env.sky.sky_material as ShaderMaterial)
 
 
 ## The far scenery behind every mesh. `range`: name of the pictures, `air` (haze every 10 km),
