@@ -5,9 +5,12 @@
 _SWT_WOOD, _SWT_THIN, _SWT_BOARD = '#8C6B4E', '#94735A', ('#8F8880', '#827A74', '#9C9388', '#77706C')
 
 
-def _swt_lean(z, F=.9, k=.15):
-    """Quanto la torre si e' spostata verso +X alla quota z: la stessa curva della salita di marsh.py."""
-    return k*max(0, z-F)+.0016*max(0, z-F)**2
+def _swt_lean(z, F=.9, k=.15, top=9.3):
+    """Quanto la torre si e' spostata verso +X alla quota z: la stessa curva della salita di marsh.py.
+
+    Sopra il ballatoio non cresce piu': il gabbiotto sta a piombo, perche' l'anta della porta e' dritta e
+    in un muro storto finiva dietro al fondo scuro del vano (in gioco si vedeva un buco nero)."""
+    z = min(z, top); return k*max(0, z-F)+.0016*max(0, z-F)**2
 
 
 def _swt_leg(sx, sy, z, top=9.3):
