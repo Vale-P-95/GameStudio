@@ -14,7 +14,7 @@ finché non arrivano dalla GTX 1660 Super.
 | | Idea | Guadagno atteso | Costo | Prova più piccola |
 |---|---|---|---|---|
 | 1 | **Ricomporre l'immagine da un quarto dei colori.** I bordi restano interi, la rete decide zona per zona quanto fidarsi dei fotogrammi prima | Il più grande: in QHD circa l'80% del tempo cresce con i punti. Metà dei punti per lato ha tolto 4,7 ms su 17,0 nella gola di Eight Vales a 1080p | Stima 0,5-1 ms in QHD per la rete; zero per i soli numeri della formula | Passeggiate registrate nel cloud, confronto con l'immagine piena (fatta, sotto) |
-| 2 | **Materiali più economici trovati da un programma.** Per ogni shader pesante si cerca fuori dal gioco quale lettura di texture si può togliere da lontano senza che si veda | Medio, da misurare per materiale. In gioco costa zero | Alcune ore di processore a materiale | Terreno delle Pianure: togliere una lettura alla volta oltre 20 m e misurare quanto cambia l'immagine |
+| 2 | **Materiali più economici trovati da un programma.** Per ogni shader pesante si cerca fuori dal gioco quale lettura di texture si può togliere da lontano senza che si veda | Medio, da misurare per materiale. In gioco costa zero | Alcune ore di processore a materiale | Terreno delle Pianure: togliere una lettura alla volta da lontano e misurare quanto cambia l'immagine (fatta, sotto) |
 | 3 | **Luce calcolata prima compressa.** Serve solo se la luce calcolata prima piace e va portata alle altre terre: oggi pesa 3,2 MB per ettaro | Memoria: obiettivo sotto 1 MB per ettaro. Nessun fps | Quasi zero in gioco se si comprime a numeri corti; una rete da leggere punto per punto costerebbe di più | Le due zone già calcolate, a 8 bit e con meno strati |
 | 4 | **Velatura a fotogrammi alterni.** La rete lavora un fotogramma su due e l'altro riusa la risposta spostata | Dimezza il costo della sola rete | Un'immagine in più, meno di 1 MB | Solo se sul PC la rete supera 0,2 ms e l'effetto piace |
 | 5 | **Modelli lontani ricavati dall'aspetto.** Un programma aggiusta forma e texture del modello leggero finché da lontano sembra quello ricco | Pochi triangoli in meno, meno salti quando cambia modello. Oggi i modelli lontani si ricavano già da quello ricco | Calcolo fuori dal gioco, lento senza scheda grafica | Una chioma grande, che è il punto ancora aperto |
@@ -77,6 +77,46 @@ al 67% sono quelli imparati al 50%: impararli apposta può dare qualcosa in più
 **Misura sul PC**, in QHD, quando Valerio non gioca:
 `python tools/audit/gpu_cost_map.py --godot <godot> --land hollow_plains --views borgo_alto,arrivo,prato --size 2560x1440 --rounds 3 --only rebuild --out <cartella>`.
 Dà millisecondi e memoria video di FSR 1, FSR 2 e tecnica nostra al 67% e al 50%, contro il disegno di oggi.
+
+## Prova della seconda idea: togliere letture al terreno
+
+**Che cosa legge oggi.** Colorando ogni punto secondo le letture di texture, il terreno delle Pianure ne fa in media da 7 a 11, anche
+all'orizzonte: per ogni metro di suolo mescola i quattro angoli, due strati per angolo, due texture per strato.
+
+**Come si prova.** `simplify.tscn` tiene aperta una terra, scrive il codice dei suoi shader e per ogni variante rifà le stesse immagini a tempo
+fermo. Differenze su 255, a 960x540; le viste sono arrivo, borgo_alto, salita, strada.
+
+| Variante | Differenza media | Punti che cambiano di più di 8 | Esito |
+|---|---|---|---|
+| Un solo angolo oltre 20 m | 0,02-0,13 | 0-0,33% | buona |
+| Un solo angolo, da 10 a 30 m un po' alla volta | tabella sotto | tabella sotto | **scelta** |
+| Un solo angolo dappertutto | 0,07-2,56 | fino al 7,5% | si vede: scartata |
+| Un solo strato per angolo da 20 a 40 m | 0,02-2,55 | fino al 7,5% | cambia la tinta del borgo: scartata |
+| Margine fra i due strati dimezzato da 20 a 40 m | 0-0,16 | 0-0,03% | **scelta** |
+| Niente rilievo oltre 60 m | 0,02-0,57 | 0-0,01% | tinta un po' diversa dall'alto: tenuta da parte |
+| Niente rilievo oltre 25 m | 0,02-0,85 | 0-0,03% | come sopra |
+| Texture di dettaglio letta solo dove si vede, sotto 22 m | 0-0,04 | 0% | identica: **messa** |
+| Case e tronchi senza filtro anisotropo | 0-0,17 | 0% | **non giudicabile nel cloud**: il disegno software applica male quel filtro |
+
+**Nel gioco** (`TerrainQuality.only_seen_layers`): fino a 10 m il terreno è quello di prima; da 10 a 30 m il margine entro cui un angolo o uno
+strato si legge scende da 0,70 a 0,01 per gli angoli e a 0,35 per gli strati. La texture di dettaglio non si legge più dove è già svanita.
+
+**Controllo a QHD.** La finestra mostra il centro di un'immagine 2560x1440, con gli stessi punti.
+
+| Vista | Letture per punto, prima e dopo | Differenza media | Punti che cambiano di più di 8 |
+|---|---|---|---|
+| Cedar Deep, villaggio_strada | 6,0 e 5,3 | 0,33 | 0,02% |
+| Cedar Deep, villaggio_ritorno | 7,6 e 5,7 | 0,08 | 0,10% |
+| Cedar Deep, sentiero | 9,8 e 4,9 | 0,16 | 0,63% |
+| Cedar Deep, oggetti_santuario | 7,9 e 5,6 | 0,09 | 0,25% |
+| Pianure, borgo_alto | almeno 13,9 e 7,0 | 0,61 | 1,39%, in parte ombre che si stavano ancora muovendo |
+| Pianure, salita | 9,8 e 7,4 | 0,03 | 0,07% |
+| Pianure, strada | 5,4 e 4,9 | 0,01 | 0,01% |
+| Pianure, arrivo | 6,8 e 6,2 | 0,03 | 0% |
+
+A occhio, anche ingrandendo i riquadri peggiori, le due immagini sono uguali. Camminando non è stato misurato.
+**Che cosa aspettarsi:** a dicembre togliere un terzo delle letture ha dato circa 1,2 ms alle Pianure sul PC. Il guadagno di adesso va misurato:
+`python tools/audit/gpu_cost_map.py --godot <godot> --land hollow_plains --views borgo_alto,salita,arrivo --size 2560x1440 --rounds 3 --only ground --out <cartella>`.
 
 ## Prova della terza idea: luce calcolata prima a numeri corti
 
