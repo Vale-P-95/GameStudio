@@ -3,7 +3,8 @@
 ## A file may carry `kinds` (object catalogue), `objects`, `paths`, `trodden`, `lamps`,
 ## `smokes`, `puddles`, `pois` (the same shapes as in the layout), `springs` (still water as
 ## [x, y, z, radius]) and `earth`, `sawdust` (patches of
-## ground as [x, z, full radius, soft border]). Pure data, no nodes.
+## ground as [x, z, full radius, soft border]). `scatter_base` says what is new since the forest was
+## sown, so that the rest of it stays where it was (see ScatterHistory). Pure data, no nodes.
 class_name CedarOutposts
 extends RefCounted
 
@@ -48,3 +49,9 @@ static func merge(data: Dictionary, outpost: Dictionary) -> void:
 	var kinds: Dictionary = data.get(KINDS_KEY, {})
 	kinds.merge(outpost.get("kinds", {}), true)
 	data[KINDS_KEY] = kinds
+	var sown: Dictionary = data.get("scatter_base", {})
+	var later: Dictionary = outpost.get("scatter_base", {})
+	for key: String in later:
+		sown[key] = sown.get(key, []) + later[key]
+	if not sown.is_empty():
+		data["scatter_base"] = sown

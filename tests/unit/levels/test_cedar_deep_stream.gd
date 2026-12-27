@@ -30,16 +30,18 @@ func _height(x: float, z: float) -> float:
 	return LOW + _heights.decode_u16((row * SIDE + col) * 2) / 65535.0 * (HIGH - LOW)
 
 
-func test_the_fall_stands_on_a_real_drop() -> void:
+func test_every_fall_stands_on_a_real_drop() -> void:
 	var falls: Array = _layout["falls"]
-	assert_int(falls.size()).is_equal(1)
-	var fall: Array = falls[0]
-	var way := Vector2.from_angle(PI / 2.0 - deg_to_rad(float(fall[3])))
-	var at := Vector2(float(fall[0]), float(fall[2]))
-	var above := at - way * 2.0
-	var below := at + way * 4.0
-	var drop := _height(above.x, above.y) - _height(below.x, below.y)
-	assert_float(drop).is_greater(float(fall[5]) * 0.8)
+	# The stream has one, the spring of the hollow a fall and two trickles.
+	assert_int(falls.size()).is_equal(4)
+	for fall: Array in falls:
+		var way := Vector2.from_angle(PI / 2.0 - deg_to_rad(float(fall[3])))
+		var at := Vector2(float(fall[0]), float(fall[2]))
+		var above := at - way * 2.0
+		var below := at + way * 4.0
+		var drop := _height(above.x, above.y) - _height(below.x, below.y)
+		var spot := "fall at (%.1f, %.1f)" % [fall[0], fall[2]]
+		assert_float(drop).override_failure_message(spot).is_greater(float(fall[5]) * 0.8)
 
 
 func test_no_stone_of_the_stream_hangs_or_is_buried() -> void:

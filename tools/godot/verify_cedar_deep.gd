@@ -11,9 +11,27 @@ const SAMPLE_STEP := 2.0
 const MAX_SLOPE_DEGREES := 40.0
 const POI_HEIGHT_TOLERANCE := 0.6
 ## Paths walked for real.
-const PATHS := ["camp_to_watch", "log_bridge", "pact_return"]
-## Areas [x0, x1, z0, z1] where the paths above are walked: the gorge and the village.
-const AREAS := [[-50.0, 48.0, -36.0, 104.0], [-60.0, 25.0, 350.0, 440.0]]
+const PATHS := ["camp_to_watch", "log_bridge", "pact_return", "conca_path", "conca_grotta"]
+## Areas [x0, x1, z0, z1] where the paths above are walked: the gorge, the village, the hollow.
+const AREAS := [
+	[-50.0, 48.0, -36.0, 104.0], [-60.0, 25.0, 350.0, 440.0], [-56.0, 0.0, 145.0, 203.0]
+]
+## Ways into the places one can enter, from outside to the middle of the room: the height of the
+## floor to start from (0 = on the ground), then the points.
+const WAYS_IN := {
+	"bridge watch": [0.0, [19.5, 41.3], [22.0, 40.1], [24.9, 38.7], [26.9, 37.8]],
+	"house of the lantern":
+	[
+		25.77,
+		[24.0, 262.7],
+		[33.1, 266.0],
+		[42.4, 269.4],
+		[44.0, 270.0],
+		[46.0, 270.7],
+		[48.1, 274.0]
+	],
+	"root cave": [0.0, [-28.6, 161.4], [-28.4, 156.5], [-28.0, 153.2]],
+}
 const RUN := 5.0
 const RADIUS := 0.35
 const HEIGHT := 1.75
@@ -145,6 +163,8 @@ func _walk_paths(world: CedarDeepWorld, problems: PackedStringArray) -> void:
 		await _follow(world, path, points, problems)
 		points.reverse()
 		await _follow(world, path + " (back)", points, problems)
+	for way: String in WAYS_IN:
+		await _enter(world, way, WAYS_IN[way], problems)
 
 
 func _follow(
@@ -166,6 +186,23 @@ func _follow(
 				)
 			)
 			await _drop(world, points[i + 1])
+
+
+## Walks a way in and out again.
+func _enter(world: CedarDeepWorld, label: String, way: Array, problems: PackedStringArray) -> void:
+	var points: Array[Vector2] = []
+	for point: Array in way.slice(1):
+		points.append(Vector2(point[0], point[1]))
+	await _drop(world, points[0], way[0])
+	var back := points.duplicate()
+	back.reverse()
+	for goal: Vector2 in points + back:
+		if not await _go_to(goal):
+			problems.append(
+				"%s stops before %s, at %s: %s" % [label, goal, _walker.position, _touching()]
+			)
+			return
+	print("way in: %s" % label)
 
 
 ## Names of what the walker leans on.
@@ -196,8 +233,8 @@ func _go_to(goal: Vector2) -> bool:
 	return false
 
 
-func _drop(world: CedarDeepWorld, at: Vector2) -> void:
-	_walker.position = Vector3(at.x, world.height_at(at.x, at.y) + 0.6, at.y)
+func _drop(world: CedarDeepWorld, at: Vector2, deck := 0.0) -> void:
+	_walker.position = Vector3(at.x, maxf(world.height_at(at.x, at.y), deck) + 0.6, at.y)
 	_walker.velocity = Vector3.ZERO
 	# Terrain3D builds its collision around the walker a few frames later.
 	for i in 10:
