@@ -4,6 +4,7 @@
 <script type="module">
 // Disegna porto.json e camminata.json. disegna(i) rende un fotogramma, vista({...}) uno scatto libero.
 import * as T from 'three'
+import { figura } from './manichino.js'
 const q = new URLSearchParams(location.search), W = +(q.get('w') || 1280), H = +(q.get('h') || 720)
 const [porto, giro] = await Promise.all(['porto.json', 'camminata.json'].map(f => fetch(f).then(r => r.json())))
 const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
@@ -65,9 +66,12 @@ window.disegna = i => {
   cam.fov = 53; cam.updateProjectionMatrix(); cam.position.copy(su(f[4], f[5], f[6])); cam.lookAt(su(f[7], f[8], f[9]))
   luce(wren.position); r.render(s, cam)
 }
+let statua
 window.vista = o => {
+  if (statua) { s.remove(statua); statua = null }
+  if (o.posa) { statua = figura(o.posa); statua.position.copy(su(o.wren[0], o.wren[1], o.wren[2])); statua.rotation.y = o.wren[3]; s.add(statua) }
   if (o.wren) posa([...o.wren, 0], 0, 0)
-  wren.visible = !!o.wren && !window.senzaWren; cam.fov = o.fov || 53; cam.updateProjectionMatrix()
+  wren.visible = !!o.wren && !o.posa && !window.senzaWren; cam.fov = o.fov || 53; cam.updateProjectionMatrix()
   cam.position.copy(su(...o.da)); cam.lookAt(su(...o.verso))
   const k = o.largo || 32; Object.assign(sole.shadow.camera, { left: -k, right: k, top: k, bottom: -k }); sole.shadow.camera.updateProjectionMatrix()
   luce(su(...(o.centro || o.verso))); r.render(s, cam)

@@ -2,7 +2,7 @@
 
 Approvate da Valerio alle 19:39 UTC («Si procedi con la generazione»), dopo aver visto la [camminata nel modello grigio](https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q): 10,75 crediti. Il tramonto nell'arco si vede dalla terrazza delle reti, non dalla locanda. Nella stessa risposta approva la presa sulla spada di Wren rifatta, 0,25 crediti.
 
-Allegati: immagine 1, porto approvato (`cdd89b23-ec95-45a3-854d-5bd79704e507`); immagine 2, guida grigia della tavola, resa da `tools/blender/narrows_porto/camminata.py` senza il personaggio. Le viste 3 e 4 hanno anche la tavola delle tre case (`7355f605-db49-43aa-9951-7374ac959c36`).
+Allegati: immagine 1, porto approvato (`cdd89b23-ec95-45a3-854d-5bd79704e507`); immagine 2, guida grigia della tavola, resa da `tools/blender/narrows_porto/camminata.py` senza il personaggio. La tavola 3 ha anche quella delle tre case (`7355f605-db49-43aa-9951-7374ac959c36`).
 
 ## Base comune, in testa ai testi da 1 a 5
 

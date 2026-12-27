@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Pose guida</title>
+<style>body{margin:0;background:#ccc}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+// tavola(['passo1', ...], colonne, 'lato' | 'trequarti') disegna le pose in griglia su fondo grigio.
+import * as T from 'three'
+import { figura } from './manichino.js'
+const W = 1920, H = 1080, r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+r.setSize(W, H, false); document.body.append(r.domElement); r.shadowMap.enabled = true; r.setScissorTest(true)
+window.tavola = (nomi, colonne, vista, alto = 2.5) => {
+  const righe = Math.ceil(nomi.length / colonne), w = W / colonne, h = H / righe
+  nomi.forEach((n, i) => {
+    const s = new T.Scene(); s.background = new T.Color('#c9c9c9'); s.add(new T.HemisphereLight('#fff', '#999', 2.2))
+    const sole = new T.DirectionalLight('#fff', 2); sole.position.set(2, 6, 4); sole.castShadow = true; s.add(sole)
+    const terra = new T.Mesh(new T.PlaneGeometry(30, 30), new T.MeshLambertMaterial({ color: '#b4b4b4' })); terra.rotation.x = -Math.PI / 2; terra.receiveShadow = true; s.add(terra)
+    s.add(figura(n))
+    const k = alto / 2, c = new T.OrthographicCamera(-k * w / h, k * w / h, k, -k, 0.1, 40)
+    c.position.set(vista === 'lato' ? 0 : 6, vista === 'lato' ? 1.6 : 2.4, 9); c.lookAt(0.1, alto * 0.42, 0)
+    const x = (i % colonne) * w, y = H - (Math.floor(i / colonne) + 1) * h
+    r.setViewport(x, y, w, h); r.setScissor(x + 2, y + 2, w - 4, h - 4); r.render(s, c)
+  })
+  return r.domElement.toDataURL('image/jpeg', 0.92)
+}
+window.pronto = true
+</script>
