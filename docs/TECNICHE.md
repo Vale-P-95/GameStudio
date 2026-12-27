@@ -24,6 +24,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Suono di una linea (crepaccio) che scorre sotto chi ascolta | inventata | in uso | un solo lettore sta nel punto della linea più vicino e lo segue: niente catena di lettori lungo 200 m | `src/levels/audio/air_sounds.gd` (`add_crack`) |
 | Fasi dei colpi di un gesto prese dallo script che lo anima | inventata | in uso | la mano più veloce dà un solo momento per giro; i gesti hanno da 2 a 7 colpi e le loro fasi sono già scritte nello script Blender | `src/gameplay/villagers/work_sounds.gd` (`STROKES`) |
 | Varianti di un suono che piace, ricavate dal suono stesso | provata | in uso | rigenerare con un prompt nuovo cambia carattere (due lotti scartati); altezza, durata e sovrapposizione dei file buoni, o lo stesso prompt con lo spettro portato su quello di partenza, restano vicini | `assets/ai-generated/prompts/audio-lotto-2026-12-26-5.md` |
+| Colle di zolla: erba sui pendii ripidi | inventata | in uso | un colle resta erboso anche a 60 gradi e la rupe esce solo dove è a picco, senza toccare altezze né modelli | [scheda](#colle-di-zolla) |
 | Atlante con volume per gli edifici | inventata | in uso | intonaci, pietre, tavole e tetti di tutte le case si scavano e si fanno ombra senza toccare un modello | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
 | Roccia della libreria sotto la tinta di un masso | inventata | in uso | rupi, massi e sassi prendono grana e fratture vere e tengono i colori della terra | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
 | Base del masso che prende la terra | trovata | in uso | bordo irregolare di polvere e ombra di contatto, nessuna memoria | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
@@ -39,6 +40,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
 | Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 30 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
+| Chiome a rametti dal bordo ritagliato | inventata | in uso | chiome piene senza buchi né legno nudo, rametti veri al posto delle cupole di carta; millisecondi non misurati sul PC | [scheda](#chiome-a-rametti-dal-bordo-ritagliato) |
+| Toni di luce, ombra e singola foglia nelle chiome | inventata | in uso | chiome non più di un solo verde, coste e tessuto leggibili da vicino; millisecondi da misurare sul PC | [scheda](#toni-di-luce-ombra-e-singola-foglia-nelle-chiome) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -51,6 +54,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
+| Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
 | Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
 | Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
 | Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
@@ -312,6 +316,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** copre solo gli effetti dell'elenco.
 - **Dove sta:** `src/vfx/pipeline_warmup.gd`; test `tests/unit/vfx/test_pipeline_warmup.gd`.
 
+### Riva ferma e acqua limpida
+- **Origine:** inventata
+- **Stato:** in uso in tutte le terre (D-068).
+- **Problema:** le onde allagavano e asciugavano metri di riva piatta; il bordo era un taglio dritto lungo i triangoli del terreno; l'acqua era opaca già a una mano di profondità; il sole lasciava stelline.
+- **Come funziona:** una mappa della profondità, calcolata al caricamento, spegne l'onda dove l'acqua è bassa, e le barche la leggono allo stesso modo. Lo shader misura l'acqua in verticale e non lungo lo sguardo, scioglie gli ultimi centimetri in una pellicola irregolare che lascia il terreno bagnato, e piega il fondale con le increspature. Dove si specchia una casa non si somma più il cielo. Il sole brilla sulle faccette delle onde. Sull'acqua aperta vista di sbieco le onde si inclinano verso chi guarda (`swell_lean`): danno indietro il cielo alto e non la foschia dell'orizzonte, quindi il lago resta scuro e la scia del sole si allunga e si spezza.
+- **Come si usa:** `WaterMotion` fa tutto da solo; ogni terra regola `alpha_shallow`, `shore_fade` e `depth_fade` del suo materiale, i ruscelli `clearness`, il lago aperto `swell_lean` e `wave_strength`. Per vedere un cambio in pochi secondi: `tools/godot/water_bench.tscn -- <cartella> stillmere,narrows`; nella terra vera: `tools/godot/water_film.tscn`.
+- **Misurato:** cloud, stesse inquadrature prima e dopo. PC: millisecondi e memoria da misurare; la mappa pesa 64 KB.
+- **Limiti:** il fondale piegato c'è solo nell'acqua con lo specchio, che ha già la copia dello schermo. Solo Stillmere ha onde vere.
+- **Dove sta:** `storybook_water.gdshaderinc`, `storybook_brook.gdshader`, `water_motion.gd`; E-205, E-206, E-207.
+
 ### Acqua senza copia dello schermo
 - **Origine:** adattata
 - **Stato:** in uso (PR 727).
@@ -473,7 +487,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** `python3 tools/art/material_maker/atlas_volume.py <terra> <cartella basi>`, con il piano in `tools/art/material_maker/atlas_volume/<terra>.json`. Per una roccia: `"library": "vales_cliff", "library_metres": 1.6, "library_depth": 0.05` nel blocco `stone` di una regola o in `cliffs`; per le pareti `"rock"` in `ROCK_LOOK`. Sotto i 45 cm la profondità va a 0.
 - **Misurato:** calcolato in BC7 con mipmap: atlante da 5,6 a 22,4 MB per terra, roccia di una terra da 2,8 a 11,2 MB, Floe 45 MB in meno (tolta una roccia da 4096), terreni invariati. Millisecondi sul PC da misurare. Prima e dopo in `production/qa/evidence/environments/superfici-volume-2026-12-26.jpg`.
 - **Limiti:** il contorno di un pezzo resta quello del modello. Dove l'UV è stirata più di 3-7 volte (alcune travi e bugne) o il pezzo è dipinto con pochi pixel (foglie, stoffe) la profondità si spegne, altrimenti compaiono puntini. Le parti prese da un tratto stirato dell'atlante restano striate: va rifatta l'UV del modello.
+- **Ombre che seguono le crepe (27/12):** nelle pareti le ombre larghe dipinte nei vertici erano nuvole morbide e facevano sembrare sfocata una roccia nitida. `shade_break` (0-1, spento se non richiesto) le rompe con l'altezza della roccia: il buio va nelle crepe, la luce sugli spigoli. In uso a Cedar Deep; da provare a Narrows ed Eight Vales.
 - **Dove sta:** `assets/art/shaders/kit_relief.gdshaderinc`, `library_rock.gdshaderinc`, `gorge_rock.gdshader`, `src/levels/dressing/library_rock.gd`, foto con `tools/godot/surface_closeups.tscn`.
+
+### Colle di zolla
+- **Origine:** inventata.
+- **Stato:** in uso sul colle del castello di Hollow Plains.
+- **Problema:** oltre 35-50 gradi il terreno passava da solo ad argilla, lo shader ci dipingeva roccia a strati, l'erba si fermava e i moduli di rupe uscivano a riquadri isolati. La tavola mostra zolla secca con poche pietre.
+- **Come funziona:** un disco `ground.turf_hill` [x, z, raggio] nel file di arredo. Dentro, lo shader non dipinge la roccia, `LandGround.paint_turf` stende lo strato d'erba con chiazze di ghiaia e bordo irregolare, e `MeadowMap.flat_at` lascia crescere i ciuffi su pendii più ripidi (la stessa regola vale per i ciuffi e per la mappa della luce). In `cliffs.steeper` [x0, x1, z0, z1, pendenza] i moduli di rupe partono da una pendenza maggiore, così restano in gruppi continui.
+- **Come si usa:** si scrivono i due campi, più regole di pietre e cespugli con `area` e `min_slope`; in `_paint_ground` si chiama `ground.paint_turf(<strato di ghiaia>)` prima delle altre pitture.
+- **Limiti:** un solo colle per terra; i ciuffi restano verticali, quindi sulle pareti a picco serve la rupe.
+- **Dove sta:** `src/levels/dressing/land_ground.gd`, `meadow_map.gd`, `cliff_dressing.gd`, `src/levels/terrain_quality.gd`; prova `tests/unit/levels/test_hill_turf.gd`.
 
 ### Pietra propria per lastre e massi sciolti
 - **Origine:** adattata (stesso metodo di `M_HP_GorgeRock`).
@@ -583,6 +607,28 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** solo a vista, sullo stesso giro prima e dopo (`production/qa/evidence/telecamera/casa-tonda-cedar-deep.jpg`). Il costo sulla scheda video del PC non è misurato: per questo la dissolvenza non è negli shader usati all'aperto.
 - **Limiti:** un `discard` fa eseguire la superficie anche nel passaggio di profondità. Gli oggetti della Sentina non l'hanno ancora.
 - **Dove sta:** `assets/art/shaders/lens_fade.gdshaderinc`, `interior_kit_near.gdshader`, `interior_ink_near.gdshader`.
+
+### Chiome a rametti dal bordo ritagliato
+- **Origine:** inventata.
+- **Stato:** in uso in 53 piante di `environments/trees`, nell'albero spinoso delle Pianure e in 5 alberi dei villaggi (ciliegi, frutteto, gelso, pino della costa).
+- **Problema:** le chiome erano rade, con i rami nudi in vista, carte viste di taglio come righe e, nei villaggi, cupole lisce con foglietti quadrati.
+- **Come funziona:** ogni carta porta un rametto dipinto ed è tagliata sul contorno del disegno, quindi non si paga il vuoto trasparente. I rametti stanno sui fianchi dei rami, sotto il legno e attorno al fusto; carte scure al centro chiudono i buchi e fanno profondità. Le carte ruotano verso chi guarda da terra e sono arcuate: di taglio non diventano righe. Per posto e numero si sceglie ogni volta il rametto più lontano da quelli già messi. Nei cedri alti i rami si raccolgono a piani, con ombra alla base di ogni piano.
+- **Come si usa:** `make_tree.py`, `make_conifer.py` (con `conifer_sprays.py`), le terre in `tools/blender/flora/` (con `lush_wetwood.py`, `lush_openland.py`, `lush_northcoast.py`). Per un pezzo del kit: `spray_crown.py`, materiale `M_HP_Leaves_<atlante>`; `kit_library.gd` gli mette le foglie del gioco (vento, luce attraverso). Poi i modelli lontani: `relevel.py` per le piante basse, `respray.py` per gli alberi del kit.
+- **Controlli:** `tools/godot/foliage_stage.tscn` fotografa molte piante in un giro solo, con la luce della loro terra. `pop_check.py` legge ora l'atlante dei rametti.
+- **Misurato:** cloud, a parità di tronco. Triangoli di foglie del modello vicino da -10% a +60% secondo la pianta. Una texture in più (`tree_vale_garden_leaves.png`, 2048, BC7): circa 5,6 MB di memoria video, dove ci sono quegli alberi. Millisecondi sul PC non misurati.
+- **Scartate per strada:** rametti piatti stesi sopra il ramo (spariscono di taglio), ventagli di carte, carte tangenti alla cupola, foglie di geometria piegata (sembrano carta), aghi troppo fitti (si fondono in una foglia), code del glicine tutte larghe uguali, scelta a caso delle carte per i livelli lontani.
+- **Limiti:** nei due ciliegi le cime al sole tendono al pesca, colore dello shader delle foglie. Restano da rifare `mountain_mound_shrub`, `mountain_cloud_shrub`, `mountain_blossom_tree`, `hold_arch_garden_hedge`.
+- **Prove:** `production/qa/evidence/chiome-piene/`, prima a sinistra e dopo a destra.
+
+### Toni di luce, ombra e singola foglia nelle chiome
+- **Stato:** in uso (PR in attesa della misura sul PC).
+- **Problema:** le chiome si leggevano come un blocco di un solo verde e le foglie come sagome colorate (richiesta di Valerio, 26/12/2026).
+- **Come funziona:** tre passaggi nello shader delle foglie: macchie larghe calde e fredde calcolate dal punto del mondo, quindi uguali in tutti i livelli di dettaglio e nei blocchi lontani; parti rivolte in basso fredde e scure, cime calde e chiare, con le parti fredde che prendono anche un poco dell'azzurro dell'aria (una tinta da sola può soltanto scurire un verde puro); ogni foglia confrontata con la luminosità tipica del suo atlante (`LEAF_MID`), così coste e bordi risaltano da vicino e svaniscono da soli lontano. Negli atlanti ogni foglia ha un tono suo, tessuto, coste doppie (scura e chiara) e qualche bordo ingiallito.
+- **Come si usa:** da sola, su ogni albero di `TreeLibrary`. Regole in `LEAF_LOOK`: `patch_variation`, `patch_waves`, `mass_depth`, `air_amount`, `leaf_relief`. Atlanti: `tree_textures.py`, `conifer_sprays.py`, `own_tone` in `tools/blender/flora/atlas.py`.
+- **Costo:** solo calcoli, nessuna lettura di texture, triangolo o MB in più. La prima versione leggeva anche l'immagine sfocata: stesso aspetto, ma sul PC p99 da 19,6 a 26,0 e 21,9 ms nel villaggio di Cedar Deep (27/12), quindi scartata.
+- **Limiti:** gli aghi hanno rilievo basso (0,3) o diventano strisce; petali e frutti stanno negli stessi atlanti e tengono toni più tenui. Il tono di ogni foglia viene dal suo posto: sagome e modelli lontani restano identici.
+- **Dove sta:** `assets/art/shaders/leaf_tones.gdshaderinc`, letto da `storybook_leaves` e `crown_leaves`.
+- **Immagini:** `production/qa/evidence/foglie-luce-ombra/`.
 
 ### Modello leggero ricavato da quello ricco
 - **Origine:** inventata.

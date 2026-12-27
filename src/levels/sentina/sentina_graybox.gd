@@ -111,6 +111,23 @@ const SHAFTS: Array = [
 	[Vector3(12.0, 17.6, 12.0), 1.4, 4.2, 17.6],
 	[Vector3(51.0, 8.6, 12.0), 1.4, 3.0, 8.6],
 ]
+## The water of the sluices: dark green, clear over the first step, with the lamps broken on it.
+const WATER_LOOK := {
+	"deep_color": Color("#12302F"),
+	"shallow_color": Color("#2C5C55"),
+	"foam_color": Color("#B9CCC8"),
+	"depth_fade": 2.6,
+	"alpha_shallow": 0.25,
+	"alpha_deep": 0.9,
+	"sky_shine": 0.5,
+	"foam_distance": 0.07,
+	"foam_strength": 0.4,
+	"shore_fade": 0.3,
+	"wave_scale": 0.2,
+	"wave_strength": 0.35,
+	"fresnel_strength": 0.0,
+	"reflection_strength": 1.0,
+}
 const COLORS := {
 	"point": Color(0.9, 0.7, 0.2),
 	"kappa": Color(0.35, 0.5, 0.3),
@@ -713,11 +730,9 @@ func _build_water() -> void:
 		bounds = bounds.merge(SentinaLayout.rect_of(entry))
 	var mesh := PlaneMesh.new()
 	mesh.size = bounds.size
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.12, 0.28, 0.26, 0.72)
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.roughness = 0.15
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var material := StorybookAtmosphere.make_water_material("lake")
+	for key: String in WATER_LOOK:
+		material.set_shader_parameter(key, WATER_LOOK[key])
 	mesh.material = material
 	_water = MeshInstance3D.new()
 	_water.mesh = mesh

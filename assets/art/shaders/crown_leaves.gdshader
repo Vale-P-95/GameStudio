@@ -13,6 +13,7 @@ render_mode cull_disabled, alpha_to_coverage;
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
 #include "res://assets/art/shaders/crown_light.gdshaderinc"
+#include "res://assets/art/shaders/leaf_tones.gdshaderinc"
 
 // xyz = way to the sun or the moon, w = strength; over 1 a moon of its own (DayNightCycle).
 global uniform vec4 sun_glint;
@@ -73,6 +74,7 @@ uniform float past_margin = 0.6;
 
 varying float v_open;
 varying float v_tone;
+varying float v_patch;
 varying flat vec3 v_tint;
 // Light of the sky on the leaf, in the units of the ambient.
 varying vec3 v_sky;
@@ -101,6 +103,9 @@ void vertex() {
 	v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (!IN_SHADOW_PASS) {
+		v_patch = leaf_patch(world);
+	}
 	vec3 offset = wind_offset(origin, world, COLOR.r, sway_amplitude, TIME);
 	float shake = sin(TIME * 5.3 + COLOR.b * 40.0 + dot(world, vec3(1.7, 2.3, 1.1)));
 	offset += vec3(shake, shake * 0.6, -shake) * flutter * wind_field.z * COLOR.g;
@@ -171,15 +176,19 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = texel;
 
 	vec3 paint = tex.rgb * v_tint;
+	float patch_at = clamp(v_patch * 0.75 + (v_tone - 0.5) * 0.9, -1.0, 1.0);
+	paint *= leaf_relief_tone(tex.rgb) * patch_tone(patch_at);
 	paint *= 1.0 + (v_tone - 0.5) * tone_variation;
 	// Some sprays lean to gold, some to green.
 	paint *= mix(vec3(1.06, 1.0, 0.86), vec3(0.94, 1.02, 1.04), fract(v_tone * 7.0));
 	float open_part = smoothstep(0.15, 0.85, v_open);
 	paint *= mix(deep_tint, vec3(1.0), open_part);
 	paint *= mix(vec3(1.0), sunny_tint * 1.12, smoothstep(0.75, 1.0, v_open));
-	ALBEDO = clamp(paint, 0.0, 1.0);
 	// Godot turns the normal of back faces: the clump normal is right on both sides.
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
+	float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+	paint = cool_hue(paint * mass_tone(up, open_part), patch_at, up);
+	ALBEDO = clamp(paint, 0.0, 1.0);
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 	IRRADIANCE = vec4(v_sky, 1.0);

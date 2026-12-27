@@ -22,6 +22,9 @@ uniform float moss_metres = 1.5;
 // Stretch of the drawing by axis: the upright slabs become squat blocks where y is above 1.
 uniform vec3 rock_shape = vec3(1.0);
 uniform vec3 rock_tint = vec3(1.0);
+// How much the broad shades of the wall break along the drawing of the rock: at 0 they are soft
+// clouds, at 1 the dark gathers in the cracks and the light on the edges of the blocks.
+uniform float shade_break : hint_range(0.0, 1.0) = 0.0;
 // How much of the hue of the texture stays: 1 = all, 0 = its light and dark alone.
 uniform float rock_hue : hint_range(0.0, 1.0) = 1.0;
 // Breadth and breaks in height of the broad folds: 1 leaves them long and upright.
@@ -163,9 +166,10 @@ void fragment() {
 	if (rock_depth > 0.0) {
 		paint *= mix(crease_light, 1.12, smoothstep(0.10, 0.62, rock.a));
 	}
-	float value = COLOR.r * 0.5 + (0.5 - fold) * 0.9;
+	float broken = (rock.a - 0.45) * shade_break;
+	float value = COLOR.r * 0.5 + (0.5 - fold) * 0.9 + broken * 0.55;
 	paint *= mix(0.62, 1.45, smoothstep(-0.05, 0.60, value));
-	float cleft = smoothstep(0.15, 0.85, COLOR.g);
+	float cleft = smoothstep(0.15, 0.85, COLOR.g - broken * 0.9);
 	paint = mix(paint, ink_color * 0.8, cleft * 0.78);
 	// Moss: thick on what looks up, in tongues that hang down the wall.
 	float tongue = patch_wash(vec2(side * 2.3, v_world.y * 0.35 + 21.0));
