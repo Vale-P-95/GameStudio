@@ -1,11 +1,12 @@
-"""Spada a foglia di Wren e fodero, dalla tavola approvata 4-spada.png.
+"""Spada a foglia di Wren e fodero, dalla tavola approvata 4-spada.png: versione ad alto dettaglio.
 
-    python tools/blender/wren/spada.py CARTELLA_DI_USCITA [lato_px]
+    python tools/blender/wren/spada.py CARTELLA_DI_USCITA
 
-Assi: lama verso +z, filo lungo x, spessore lungo y. L'origine sta sotto la guardia, dove chiude la mano.
-I profili sono misurati sulla tavola (95 cm in tutto). Lo spessore no: quello disegnato darebbe una lama
-troppo pesante, quindi viene dal peso scelto nel piano, circa 1,2 kg.
-Scrive spada.blend e le viste, da mettere accanto alla tavola.
+Assi: lama verso +z, filo lungo x, spessore lungo y. L'origine sta sotto la guardia.
+I profili sono misurati sulla tavola (95 cm in tutto). Gli spessori vengono dal peso scelto, 1,2-1,4 kg:
+quelli disegnati nella vista di taglio (lama da 14 mm) peserebbero il doppio.
+Ogni pezzo nasce da una funzione con il parametro `fitto`: vero per la versione alta, falso per quella di
+gioco, cosi' le due sagome coincidono. La versione di gioco, le mappe e i GLB li fa spada_gioco.py.
 """
 import math
 import os
@@ -14,21 +15,29 @@ import sys
 import bpy  # va prima di bmesh e mathutils, quando bpy e' un modulo python
 import bmesh
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 K = .95 / 1091  # metri per pixel sulla tavola ridotta a 1900 px
 X0 = 690        # colonna dove finisce il manico
-# colonna, semilarghezza in pixel
-LAMA = [(735, 37.2), (777, 37.2), (787, 35.5), (800, 31.5), (814, 28.6), (833, 26.6), (855, 25.4), (890, 24.8), (940, 24.6), (985, 25.2), (1036, 27.6),
-        (1072, 31), (1109, 35), (1146, 38.4), (1183, 42), (1220, 44.7), (1257, 46.2), (1285, 46.2), (1312, 45.2), (1349, 41.7), (1386, 35.8),
-        (1423, 27.4), (1460, 16), (1480, 8.4), (1498, .4)]
-POMO = [(408, 8.5), (411, 10.5), (434, 30.5), (438, 31), (443, 28.5), (450, 22.5), (457, 18.6), (463, 17.4), (466, 17.4)]
-FILO = .0042          # larghezza della fascia affilata
-SPESSORE = [(0, .0032), (.09, .0031), (.22, .0025), (.40, .0027), (.70, .0035), (.90, .0026), (1, .0006)]  # mezza costola
+# colonna, semilarghezza in pixel: tallone piatto, spigolo a 779, vita, foglia, punta
+LAMA = [(708, 36), (740, 36.2), (778, 36.4), (780, 36), (793, 32.2), (809, 28.9), (825, 26.8), (841, 25.6), (860, 24.9), (890, 24.7), (940, 24.6), (985, 25.2),
+        (1036, 27.6), (1072, 31), (1109, 35), (1146, 38.4), (1183, 42), (1220, 44.7), (1257, 46.1), (1285, 46.2), (1312, 45.2), (1349, 41.7), (1386, 35.8),
+        (1423, 27.4), (1460, 16), (1480, 8.6), (1498, .5)]
+# colonna, larghezza dello smusso dal filo in pixel: parte dallo spigolo e raggiunge la costola a 860
+SMUSSO = [(708, .9), (778, .9), (782, 3.2), (788, 6.5), (795, 9.6), (809, 14.6), (825, 19), (841, 22.4), (860, 24.7), (880, 60), (1498, 60)]
+# colonna, mezza costola in metri
+COSTOLA = [(708, .0021), (860, .0023), (1000, .0024), (1200, .0024), (1330, .0023), (1420, .0019), (1480, .0011), (1498, .0003)]
+FILO = .0042    # larghezza della fascia affilata
+POMO = [(407, 7.4), (408, 8.8), (410.5, 9.6), (414, 11.6), (419, 16.3), (425, 23.4), (430, 29), (434, 31), (438, 29.4), (443, 25.2), (451, 20.9), (459, 18.9), (467, 17.9), (470, 17.5), (471, 16.6), (471.2, 14)]
+MANICO = [(465, 13.4), (471, 14.6), (474, 15.8), (480, 16.2), (560, 17.8), (632, 19.3), (672, 20.4), (690, 21.8), (705, 22)]
+PIATTO_MANICO = .74   # spessore / larghezza del manico: raggio medio 1,45 cm sotto la mano
+GIRI, CORDA = 10, .00155
 # fodero: quota 0-1, semilarghezza, semispessore
-FODERO = [(0, .0372, .0098), (.12, .0362, .0094), (.25, .0360, .0090), (.45, .0402, .0090), (.60, .0452, .0092), (.70, .0452, .0090),
-          (.80, .0395, .0082), (.90, .0262, .0070), (.955, .0165, .0062)]
-F0, FL = .046, .700   # inizio e lunghezza del fodero
+FODERO = [(0, .0396, .0086), (.12, .0383, .0084), (.27, .0379, .0083), (.42, .0415, .0085), (.55, .0463, .0086), (.62, .0467, .0085),
+          (.694, .0439, .0082), (.80, .0352, .0076), (.888, .0236, .0068), (.958, .0140, .0058), (1, .0116, .0054)]
+F0, FL = .0465, .700  # inizio e lunghezza del fodero
+BOCCA_X, BOCCA_Y = .0408, .0050  # luce della bocca: ci passa anche la foglia
+PASSANTI = (.105, .285)
 
 
 def z(px):
@@ -114,425 +123,615 @@ def materiale(nome, costruisci):
         l.new(v, x.inputs["Vector"])
         return x.outputs[0]
 
-    def spigolo():
-        g = n.new("ShaderNodeNewGeometry")
-        return g.outputs["Pointiness"]
+    def attributo(nome):
+        return nodo("ShaderNodeAttribute", attribute_name=nome).outputs["Fac"]
 
-    costruisci(dict(b=b, n=n, l=l, nodo=nodo, rampa=rampa, mischia=mischia, rilievo=rilievo, coord=coord, rumore=rumore, spigolo=spigolo))
+    def conto(op, a, c=0.0, d=0.0):
+        x = n.new("ShaderNodeMath")
+        x.operation = op
+        for s, v in zip(x.inputs, (a, c, d)):
+            if isinstance(v, (int, float)):
+                s.default_value = v
+            else:
+                l.new(v, s)
+        return x.outputs[0]
+
+    def linee(v, scala, sottile, dettaglio=4, distorsione=.6):
+        """Linee sottili: le curve di livello di un rumore. 1 sulla linea."""
+        r = rumore(v, scala, dettaglio, distorsione, .5)
+        return rampa(conto("ABSOLUTE", conto("SUBTRACT", r, .5)), (0, 1.0), (sottile, 0.0))
+
+    costruisci(dict(b=b, n=n, l=l, nodo=nodo, rampa=rampa, mischia=mischia, rilievo=rilievo, coord=coord, rumore=rumore, attributo=attributo, conto=conto, linee=linee))
     return m
 
 
 def acciaio(g):
-    """Ferro antico: venature lunghe che seguono la lama e si vedono con la luce di taglio, filo piu' chiaro."""
-    v = g["coord"]((1, 1, .16))
-    onde = g["rumore"](v, 34, 6, 1.6, .55)
-    linee = g["nodo"]("ShaderNodeTexWave", Scale=.9, Distortion=0)
-    c = g["n"].new("ShaderNodeCombineXYZ")
-    m = g["nodo"]("ShaderNodeMath", operation="MULTIPLY")
-    m.inputs[1].default_value = 9
-    g["l"].new(onde, m.inputs[0])
-    g["l"].new(m.outputs[0], c.inputs[0])
-    g["l"].new(c.outputs[0], linee.inputs["Vector"])
-    vene = linee.outputs[1]
-    macchie = g["rumore"](g["coord"]((1, 1, .5)), 18, 8, .4)
-    fine = g["rumore"](g["coord"]((1, 1, .05)), 420, 4)
-    base = g["mischia"](g["rampa"](vene, (0, .0), (1, 1.0)), (.050, .056, .064), (.150, .160, .172))
-    base = g["mischia"](g["rampa"](macchie, (.42, 0.0), (.72, .6)), base, (.205, .185, .160))
-    filo = g["nodo"]("ShaderNodeAttribute", attribute_name="filo").outputs["Fac"]
-    base = g["mischia"](filo, base, (.46, .46, .45))
-    g["l"].new(base, g["b"].inputs["Base Color"])
+    """Acciaio saldato a strati: fibre finissime che scorrono lungo la foglia e ondeggiano, contrasto basso.
+    Il tallone resta quasi liscio; il filo e' molato, chiaro e irregolare."""
+    c, n, l = g["conto"], g["n"], g["l"]
+    uv = n.new("ShaderNodeSeparateXYZ")
+    l.new(g["coord"]((1, 1, 1), "UV"), uv.inputs[0])
+    lungo = c("MINIMUM", c("MAXIMUM", c("DIVIDE", c("SUBTRACT", uv.outputs[1], .072), .06), 0.0), 1.0)
+    onda = c("SUBTRACT", g["rumore"](g["coord"]((26, 15, 1), "UV"), 1.0, 3, 0, .45), .5)
+    onda2 = c("SUBTRACT", g["rumore"](g["coord"]((85, 34, 1), "UV"), 1.0, 3, 0, .5), .5)
+    largo = c("ADD", uv.outputs[0], c("ADD", c("MULTIPLY", onda, .027), c("MULTIPLY", onda2, .0055)))
+
+    def fibre(fitte, corte, det=4):
+        v = n.new("ShaderNodeCombineXYZ")
+        l.new(c("MULTIPLY", largo, fitte), v.inputs[0])
+        l.new(c("MULTIPLY", uv.outputs[1], corte), v.inputs[1])
+        return g["rumore"](v.outputs[0], 1.0, det, 0, .55)
+    grosse, medie, fini = fibre(210, 8, 4), fibre(560, 15), fibre(1700, 36, 2)
+    creste = c("MULTIPLY", g["rampa"](grosse, (.555, 0.0), (.59, 1.0), (.64, .05)), g["rampa"](medie, (.40, .2), (.62, 1.0)))
+    creste = c("MULTIPLY", creste, lungo)
+    corpo = c("ADD", c("MULTIPLY", grosse, .55), c("ADD", c("MULTIPLY", medie, .30), c("MULTIPLY", fini, .15)))
+    macchie = g["rumore"](g["coord"]((1, 1, .6)), 40, 8, .5)
+    pelle = g["rumore"](g["coord"]((1, 1, 1)), 240, 7, .3)
+    trama = g["mischia"](g["rampa"](corpo, (.36, 0.0), (.64, 1.0)), (.076, .079, .084), (.156, .155, .155))
+    liscio_ = g["mischia"](g["rampa"](pelle, (.3, 0.0), (.7, 1.0)), (.076, .079, .084), (.116, .119, .123))
+    base = g["mischia"](c("ADD", .22, c("MULTIPLY", lungo, .78)), liscio_, trama)
+    base = g["mischia"](c("MULTIPLY", creste, .62), base, (.34, .315, .29))
+    base = g["mischia"](g["rampa"](macchie, (.58, 0.0), (.78, .40)), base, (.150, .105, .078))
+    dist = c("ADD", g["attributo"]("filo"), c("MULTIPLY", c("SUBTRACT", g["rumore"](g["coord"]((1, 1, .30)), 150, 7), .5), .42))
+    filo = g["rampa"](dist, (.33, 1.0), (.42, 0.0))
+    molato = g["mischia"](g["rampa"](pelle, (.35, 0.0), (.65, 1.0)), (.27, .262, .255), (.50, .485, .47))
+    base = g["mischia"](c("MULTIPLY", filo, .85), base, molato)
+    base = g["mischia"](c("MULTIPLY", g["attributo"]("bordo"), .45), base, (.42, .41, .40))
+    l.new(base, g["b"].inputs["Base Color"])
     g["b"].inputs["Metallic"].default_value = 1
-    g["l"].new(g["mischia"](filo, g["rampa"](macchie, (.3, .40), (.7, .58)), (.30, .30, .30)), g["b"].inputs["Roughness"])
-    g["rilievo"]((vene, .00028), (macchie, .0004), (fine, .00003))
+    l.new(g["mischia"](filo, g["rampa"](corpo, (.35, .50), (.65, .38)), (.33, .33, .33)), g["b"].inputs["Roughness"])
+    g["rilievo"]((c("MULTIPLY", grosse, lungo), .00050), (c("MULTIPLY", medie, lungo), .00020), (pelle, .00022), (c("MULTIPLY", fini, lungo), .00005))
 
 
 def bronzo(g):
-    """Bronzo consumato: chiaro dove si tocca, scuro negli incavi, piccoli fori di fusione."""
-    macchie = g["rumore"](g["coord"]((1, 1, 1)), 60, 9, .3)
-    fori = g["rumore"](g["coord"]((1, 1, 1)), 420, 3, 0, .5)
-    base = g["mischia"](g["rampa"](macchie, (.35, 0.0), (.68, 1.0)), (.185, .100, .046), (.420, .250, .115))
-    base = g["mischia"](g["rampa"](g["spigolo"](), (.50, 0.0), (.56, .75)), base, (.66, .44, .24))
-    base = g["mischia"](g["rampa"](g["spigolo"](), (.44, .8), (.495, 0.0)), base, (.060, .036, .020))
-    buchi = g["rampa"](fori, (.27, 0.0), (.33, 1.0))
-    base = g["mischia"](g["rampa"](fori, (.27, .8), (.33, 0.0)), base, (.045, .028, .016))
+    """Bronzo di fusione consumato: chiaro sugli spigoli toccati, bruno sulle facce, pochi fori piccoli."""
+    c = g["conto"]
+    macchie = g["rumore"](g["coord"]((1, 1, 1)), 48, 9, .3)
+    grana = g["rumore"](g["coord"]((1, 1, 1)), 520, 5, 0, .6)
+    fori = g["rumore"](g["coord"]((1, 1, 1)), 560, 3, 0, .5)
+    dove = g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 38, 3), (.42, 0.0), (.55, 1.0))
+    buchi = c("MULTIPLY", g["rampa"](fori, (.25, 1.0), (.31, 0.0)), dove)
+    base = g["mischia"](g["rampa"](macchie, (.35, 0.0), (.68, 1.0)), (.150, .088, .048), (.275, .174, .104))
+    base = g["mischia"](g["rampa"](grana, (.35, .25), (.6, 0.0)), base, (.12, .066, .034))
+    usura = c("MULTIPLY", g["attributo"]("bordo"), g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 90, 6), (.33, .35), (.60, 1.0)))
+    base = g["mischia"](c("MULTIPLY", usura, .85), base, (.64, .475, .335))
+    base = g["mischia"](c("MULTIPLY", buchi, .85), base, (.045, .028, .016))
     g["l"].new(base, g["b"].inputs["Base Color"])
     g["b"].inputs["Metallic"].default_value = 1
-    g["l"].new(g["rampa"](macchie, (.3, .48), (.7, .30)), g["b"].inputs["Roughness"])
-    g["rilievo"]((macchie, .0006), (buchi, .00025))
+    ruv = g["rampa"](macchie, (.3, .58), (.7, .46))
+    g["l"].new(g["mischia"](usura, ruv, (.40, .40, .40)), g["b"].inputs["Roughness"])
+    g["rilievo"]((macchie, .0005), (g["rampa"](fori, (.25, 0.0), (.31, 1.0)), .00012), (grana, .00010))
 
 
-def cuoio(scuro, chiaro, graffi):
+def cuoio(scuro, chiaro, graffi, quanti=1.0, verso=.40):
+    """verso: sotto 1 le screpolature corrono lungo il pezzo, sopra 1 di traverso."""
     def fai(g):
-        pieghe = g["rumore"](g["coord"]((1, 1, 1)), 70, 8, .8)
-        grana = g["nodo"]("ShaderNodeTexVoronoi", Scale=900.0)
+        c = g["conto"]
+        pieghe = g["rumore"](g["coord"]((1, 1, 1)), 48, 8, .8)
+        grana = g["nodo"]("ShaderNodeTexVoronoi", Scale=1100.0)
         g["l"].new(g["coord"]((1, 1, 1)), grana.inputs["Vector"])
-        lunghe = g["rumore"](g["coord"]((1, 1, .3)), 26, 9, 1.2, .7)
+        # screpolature: linee corte, soprattutto di traverso e solo in certe zone
+        crepe = g["linee"](g["coord"]((1, 1, verso)), 85, .017, 8, 1.6)
+        dove = g["rampa"](g["rumore"](g["coord"]((1, 1, verso)), 30, 7, 1.0, .65), (.44, 0.0), (.60, 1.0))
+        crepe = c("MULTIPLY", crepe, dove)
+        liso = g["rampa"](g["rumore"](g["coord"]((1, 1, verso)), 24, 10, 1.2, .74), (.52, 0.0), (.76, .55))
         base = g["mischia"](g["rampa"](pieghe, (.3, 0.0), (.75, 1.0)), scuro, chiaro)
-        base = g["mischia"](g["rampa"](lunghe, (.60, 0.0), (.74, .75)), base, graffi)
-        base = g["mischia"](g["rampa"](g["spigolo"](), (.505, 0.0), (.57, .6)), base, graffi)
+        base = g["mischia"](c("MULTIPLY", liso, quanti), base, tuple(x * .62 for x in graffi))
+        base = g["mischia"](c("MULTIPLY", crepe, .75 * quanti), base, graffi)
+        orlo = c("MULTIPLY", g["attributo"]("bordo"), g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 160, 6), (.42, 0.0), (.62, .9)))
+        base = g["mischia"](orlo, base, graffi)
         g["l"].new(base, g["b"].inputs["Base Color"])
-        g["l"].new(g["rampa"](pieghe, (.3, .50), (.7, .70)), g["b"].inputs["Roughness"])
-        g["b"].inputs["Specular IOR Level"].default_value = .4
-        g["rilievo"]((pieghe, .0008), (grana.outputs[0], .00010))
+        g["l"].new(g["rampa"](pieghe, (.3, .40), (.7, .56)), g["b"].inputs["Roughness"])
+        g["b"].inputs["Specular IOR Level"].default_value = .5
+        g["rilievo"]((pieghe, .0007), (crepe, .00015), (grana.outputs[0], .00008))
     return fai
 
 
 def corda(g):
-    """Cordino intrecciato: la trama segue la lunghezza del filo, nelle UV."""
-    v = g["coord"]((1, 1, 1), "UV")
-    t = g["nodo"]("ShaderNodeTexWave", Scale=1.0, bands_direction="DIAGONAL")
-    g["l"].new(v, t.inputs["Vector"])
-    base = g["mischia"](t.outputs[1], (.030, .012, .007), (.155, .066, .032))
+    """Cordino intrecciato a spina di pesce, nelle UV: u lungo il filo, v attorno."""
+    c, n = g["conto"], g["n"]
+    s = n.new("ShaderNodeSeparateXYZ")
+    g["l"].new(g["coord"]((1, 1, 1), "UV"), s.inputs[0])
+    lato = c("PINGPONG", c("MULTIPLY", s.outputs[1], 2.0), .5)
+    punto = c("ABSOLUTE", c("SINE", c("MULTIPLY", c("ADD", s.outputs[0], c("MULTIPLY", lato, 2.6)), math.pi)))
+    solco = c("MULTIPLY", g["rampa"](punto, (0, 0.0), (.55, 1.0)), g["rampa"](c("MINIMUM", lato, c("SUBTRACT", .5, lato)), (0, .35), (.10, 1.0)))
+    base = g["mischia"](solco, (.020, .008, .005), (.165, .072, .036))
+    base = g["mischia"](g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 150, 6), (.45, 0.0), (.7, .6)), base, (.080, .034, .019))
     g["l"].new(base, g["b"].inputs["Base Color"])
-    g["b"].inputs["Roughness"].default_value = .7
-    g["rilievo"]((t.outputs[1], .0006))
+    g["b"].inputs["Roughness"].default_value = .55
+    g["rilievo"]((solco, .0006))
+
+
+def tinta(colore, ruvido, metallo=0.0):
+    def fai(g):
+        r = g["rumore"](g["coord"]((1, 1, 1)), 300, 5)
+        g["l"].new(g["mischia"](g["rampa"](r, (.35, 0.0), (.65, 1.0)), tuple(x * .7 for x in colore), colore), g["b"].inputs["Base Color"])
+        g["b"].inputs["Metallic"].default_value = metallo
+        g["l"].new(g["rampa"](r, (.3, ruvido + .06), (.7, ruvido - .06)), g["b"].inputs["Roughness"])
+    return fai
 
 
 # ---------------------------------------------------------------- forme
-def oggetto(nome, vert, facce, mat, liscia=30):
+def oggetto(nome, vert, facce, mat, attributi=None, uv=None, vivi=()):
+    """Mesh liscia; `attributi` per vertice, `uv` per vertice, `vivi` coppie di vertici a spigolo vivo."""
     me = bpy.data.meshes.new(nome)
     me.from_pydata([tuple(v) for v in vert], [], facce)
-    bm = bmesh.new()
-    bm.from_mesh(me)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(me)
-    bm.free()
     me.materials.append(mat)
     o = bpy.data.objects.new(nome, me)
     bpy.context.scene.collection.objects.link(o)
     me.shade_smooth()
-    if liscia:
-        me.set_sharp_from_angle(angle=math.radians(liscia))
+    for a in ("filo", "bordo"):
+        at = me.attributes.new(a, "FLOAT", "POINT")
+        dati = (attributi or {}).get(a)
+        at.data.foreach_set("value", np.full(len(vert), 1.0 if a == "filo" else 0.0, "f") if dati is None else np.asarray(dati, "f"))
+    if uv is not None:
+        strato = me.uv_layers.new(name="UVMap")
+        idx = np.empty(len(me.loops), "i")
+        me.loops.foreach_get("vertex_index", idx)
+        strato.uv.foreach_set("vector", np.asarray(uv, "f")[idx].ravel())
+    if vivi:
+        coppie = {(min(a, b), max(a, b)) for a, b in vivi}
+        sh = me.attributes.new("sharp_edge", "BOOLEAN", "EDGE")
+        for e in me.edges:
+            if (min(e.vertices), max(e.vertices)) in coppie:
+                sh.data[e.index].value = True
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    if bm.calc_volume(signed=True) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
     return o
 
 
-def tubo(anelli, chiuso=True, tappi=True):
+def tubo(anelli, tappi=True):
     """Facce che uniscono anelli con lo stesso numero di punti."""
     n = len(anelli[0])
     vert = [p for a in anelli for p in a]
-    f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(anelli) - 1) for j in range(n if chiuso else n - 1)]
+    f = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(anelli) - 1) for j in range(n)]
     if tappi:
         f += [tuple(range(n))[::-1], tuple(range((len(anelli) - 1) * n, len(anelli) * n))]
     return vert, f
 
 
-def smusso(o, largo, segmenti=3, angolo=30):
-    b = o.modifiers.new("smusso", "BEVEL")
-    b.width, b.segments, b.limit_method, b.angle_limit = largo, segmenti, "ANGLE", math.radians(angolo)
-    b.harden_normals = True
-    o.modifiers.new("normali", "WEIGHTED_NORMAL").keep_sharp = True
-    return o
+def stondato(poli, r, k):
+    """Poligono con gli angoli stondati: k punti per angolo. Rende punti (a, b) e quanto ogni punto e' spigolo."""
+    punti, spigolo, n = [], [], len(poli)
+    for i in range(n):
+        p, a, b = (np.array(poli[q % n], float) for q in (i, i - 1, i + 1))
+        da, db = a - p, b - p
+        ra, rb = min(r, np.linalg.norm(da) * .45), min(r, np.linalg.norm(db) * .45)
+        p0, p1 = p + da / np.linalg.norm(da) * ra, p + db / np.linalg.norm(db) * rb
+        for t in np.linspace(0, 1, k):
+            punti.append((1 - t) ** 2 * p0 + 2 * t * (1 - t) * p + t * t * p1)
+            spigolo.append(math.sin(math.pi * t))
+    return punti, spigolo
 
 
-def lama(mat):
-    a, b = LAMA[0][0], LAMA[-1][0]
-    quote = np.linspace(a, b, 230)
-    passi = 16
-    anelli, filo = [], []
+def mosso(v, scala, quanto, seme=0.0):
+    """Irregolarita' di mano: sposta un punto con un rumore dolce."""
+    return Vector(v) + noise.noise_vector(Vector(v) * scala + Vector((seme, seme * 1.7, 3.1))) * quanto
+
+
+def quote_lama(fitto):
+    if fitto:
+        return np.r_[np.linspace(708, 778, 20), np.linspace(778.6, 870, 80), np.linspace(872, 1440, 260), np.linspace(1442, 1498, 60)]
+    return np.r_[708, 745, 778, 780, 783, 788, 795, 803, 812, 824, 838, 852, 866, np.linspace(890, 1420, 38), 1434, 1448, 1460, 1471, 1481, 1490, 1498]
+
+
+def sezione_lama(px, na, nb, nc):
+    """Mezza faccia, dalla costola al filo: (x, y, distanza dal filo). Zone: tallone o costola, smusso, filo."""
+    w = interp(px, LAMA) * K
+    d = min(interp(px, SMUSSO) * K, w - min(.00025, w * .1))
+    t = interp(px, COSTOLA)
+    f = min(FILO, d * .45)
+    e = .0017 + (.00015 - .0017) * liscio((px - 778) / 5)     # il tallone non e' affilato
+    e = min(e, t * .8)
+    y1 = max(e, min(.00062, t * .5) * liscio((px - 778) / 5) + e * (1 - liscio((px - 778) / 5)))
+    zona = [(x, t) for x in (np.linspace(0, w - d, na + 1) if na < 3 or w - d < .006 else np.r_[0, .0008, .0016, .0030, w - d - .001, w - d])]
+    for u in np.linspace(0, 1, nb + 1)[1:]:
+        x = w - d + u * (d - f)
+        zona.append((x, y1 + (t - y1) * (1 - u) ** 1.6))
+    for u in np.linspace(0, 1, nc + 1)[1:]:
+        zona.append((w - f + u * f, y1 + (e - y1) * u))
+    return [(x, y, w - x) for x, y in zona]
+
+
+def lama(mat, fitto=True):
+    quote = quote_lama(fitto)
+    na, nb, nc = (5, 14, 4) if fitto else (1, 2, 1)
+    m = na + nb + nc
+    anelli, filo, uv, bordo = [], [], [], []
     for px in quote:
-        w = max(interp(px, LAMA) * K, .0004)
-        t = interp((px - a) / (b - a), SPESSORE)
-        dentro = max(w - FILO, w * .45)
-        lati = np.r_[np.linspace(0, dentro, passi), np.linspace(dentro, w, 4)[1:]]
-        mezzo = []
-        for x in lati:
-            s = x / w
-            foglia = t * (.50 + .50 * max(1 - x / dentro, 0) ** 1.25) if x <= dentro else t * .50 * (w - x) / (w - dentro) + .00012
-            piatto = min(.0031, .0010 + (w - x) * 1.0)  # ricasso piano, bordo smussato e non affilato
-            q = liscio((px - 782 - (1 - s) * 34) / 14)
-            mezzo.append((x, foglia * q + piatto * (1 - q)))
-        giro = [(x, y) for x, y in mezzo] + [(-x, y) for x, y in mezzo[1:]][::-1]
-        su = sorted(giro)
-        anello = [Vector((x, y, z(px))) for x, y in su] + [Vector((x, -y, z(px))) for x, y in su[::-1]]
-        anelli.append(anello)
-        q = liscio((px - 790) / 20)
-        filo += [q * liscio((abs(p.x) - (w - FILO * 1.0)) / (FILO * .35)) for p in anello]
+        s = sezione_lama(px, na, nb, nc)
+        w = s[-1][0]
+        su = [(-x, y, q) for x, y, q in s[:0:-1]] + s
+        giro = [(x, y, q) for x, y, q in su] + [(x, -y, q) for x, y, q in su[::-1]]
+        anelli.append([Vector((x, y, z(px))) for x, y, _ in giro])
+        q = liscio((px - 779) / 8)
+        filo += [min(g / .01, 1) if q > .5 else 1 for _, _, g in giro]
+        uv += [((x / w * .034) + (.5 if y < 0 else 0), z(px)) for x, y, _ in giro]
+        bordo += [max((1 - q) * (abs(x) > w - .0005), q * .8 * math.exp(-(x / .0009) ** 2)) for x, _, _ in giro]
     v, f = tubo(anelli)
-    o = oggetto("lama", v, f, mat, 14)
-    at = o.data.attributes.new("filo", "FLOAT", "POINT")
-    at.data.foreach_set("value", [float(x) for x in filo])
-    return o
+    vivi = []
+    if fitto:   # costola, linea dello smusso, linea del filo
+        lungo, n = 4 * m + 2, len(quote)
+        col = [m - na, m + na, nc, 2 * m - nc]
+        col += [4 * m + 1 - c for c in col] + [0, 2 * m, 2 * m + 1, 4 * m + 1]
+        vivi = [(i * lungo + c, (i + 1) * lungo + c) for i in range(n - 1) for c in col]
+    return oggetto("lama", v, f, mat, {"filo": filo, "bordo": bordo}, uv, vivi)
 
 
-def guardia(mat):
-    """Due bracci con le punte rivolte alla lama e un rombo al centro, a spigoli."""
-    L = 98.5 * K
-    # quota 0-1 lungo il braccio: centro (z), semialtezza, semispessore, quota della costola
-    forma = [(0, .0215, .0225, .0150, .0165), (.12, .0215, .0180, .0135, .0145), (.30, .0220, .0130, .0112, .0118), (.52, .0232, .0112, .0098, .0100),
-             (.75, .0262, .0110, .0092, .0092), (.90, .0296, .0122, .0092, .0090), (.97, .0312, .0126, .0088, .0085), (1, .0318, .0112, .0072, .0068)]
-    anelli = []
-    for u in np.linspace(-1, 1, 81):
-        q = abs(u)
-        c, h, s = (interp(q, forma, i) for i in (1, 2, 3))
-        r = interp(q, forma, 4)
-        # la faccia dell'estremita' segue la curva del braccio
-        pend = math.copysign(math.atan2(interp(min(q + .02, 1), forma) - interp(max(q - .02, 0), forma), .04 * L), u) * (1 if q > .02 else 0)
-        sez = [(-h, s * .55), (-h * .62, s), (0, max(r, s * 1.02)), (h * .62, s), (h, s * .55), (h, -s * .55), (h * .62, -s), (0, -max(r, s * 1.02)), (-h * .62, -s), (-h, -s * .55)]
-        anelli.append([Vector((u * L - a * math.sin(pend), y, c + a * math.cos(pend))) for a, y in sez])
+# quota 0-1 lungo il braccio: centro (z), semialtezza, semispessore, quota della faccia piatta sull'altezza
+GUARDIA = [(0, .0215, .0232, .0178, .90), (.10, .0211, .0196, .0164, .82), (.22, .0207, .0150, .0148, .71), (.40, .0208, .0120, .0132, .64), (.60, .0220, .0112, .0123, .62),
+           (.80, .0248, .0114, .0121, .62), (.92, .0276, .0119, .0121, .62), (1, .0294, .0118, .0119, .60)]
+G_L = 98.5 * K
+
+
+def sezione_guardia(u, k):
+    q = max(math.sqrt(u * u + .012 ** 2) - .012, 0)
+    c, h, s, fp = (interp(q, GUARDIA, i) for i in (1, 2, 3, 4))
+    # la testa del braccio si chiude tonda
+    fine = max((q - .90) / .10, 0)
+    chiudi = math.sqrt(max(1 - fine ** 2.4 * .98, 0)) if fine else 1
+    h, s = h * (chiudi * .52 + .48), s * (chiudi * .52 + .48)
+    pend = math.copysign(math.atan2(interp(min(q + .02, 1), GUARDIA) - interp(max(q - .02, 0), GUARDIA), .04 * G_L), u) * liscio(q / .3)
+    poli = [(-h, s * .52), (-h * fp, s), (h * fp, s), (h, s * .52), (h, -s * .52), (h * fp, -s), (-h * fp, -s), (-h, -s * .52)]
+    p, sp = stondato(poli, .0030, k)
+    bordo = [max(a, math.exp(-(q / .012) ** 2) * (abs(y) > s * .8), min(fine * 1.2, 1) * .45) for a, (_, y) in zip(sp, p)]
+    return [Vector((u * G_L - a * math.sin(pend), y, c + a * math.cos(pend))) for a, y in p], bordo
+
+
+def guardia(mat, fitto=True):
+    lato = np.linspace(0, 1, 110) if fitto else np.array([0, .03, .10, .20, .32, .46, .60, .74, .84, .90, .94, .97, .988, 1])
+    us = np.r_[-lato[:0:-1], lato]
+    anelli, bordo = [], []
+    for u in us:
+        a, b = sezione_guardia(u, 7 if fitto else 2)
+        anelli.append([mosso(p, 70, .00035, 1) for p in a] if fitto else a)
+        bordo += b
     v, f = tubo(anelli)
-    o = oggetto("guardia", v, f, mat, 24)
-    return smusso(o, .0013, 3, 22)
+    return oggetto("guardia", v, f, mat, {"bordo": bordo})
 
 
-def pomo(mat):
-    anelli = []
-    for px, r in POMO:
-        anelli.append([Vector((math.cos(a) * r * K, math.sin(a) * r * K * .66, z(px))) for a in (2 * math.pi * (i + .5) / 8 for i in range(8))])
+def pomo(mat, fitto=True):
+    """Otto lati: dietro la cresta le facce si uniscono su uno spigolo centrale, davanti c'e' una faccia piana."""
+    if fitto:
+        quote = np.r_[np.linspace(407, 415, 24), np.linspace(415.4, 471.2, 130)]
+    else:
+        quote = np.array([407, 408, 410.5, 414, 422, 428, 431, 433, 435, 437, 440, 444, 448, 454, 461, 470, 471.2])
+    anelli, bordo = [], []
+    for px in quote:
+        r = interp(px, POMO) * K
+        a, b = r, r * (.58 + .21 * liscio((px - 443) / 24))
+        kx, ky = .62, .42 + .54 * liscio((px - 430) / 14)
+        poli = [(a, 0), (a * kx, b * ky), (0, b), (-a * kx, b * ky), (-a, 0), (-a * kx, -b * ky), (0, -b), (a * kx, -b * ky)]
+        p, sp = stondato(poli, .0030, 6 if fitto else 2)
+        mx, my = max(q[0] for q in p), max(q[1] for q in p)
+        p = [(x * a / mx, y * b / my) for x, y in p]   # lo stondo non mangia la sagoma
+        cresta = math.exp(-((px - 434) / 2.2) ** 2) * .9
+        anelli.append([mosso((x, y, z(px)), 70, .00035, 5) if fitto else Vector((x, y, z(px))) for x, y in p])
+        # lo spigolo centrale davanti svanisce dove la faccia e' piana
+        ora = liscio((px - 432) / 10)
+        svan = [1 - ora if i // (6 if fitto else 2) in (2, 6) else (ora if i // (6 if fitto else 2) % 2 else 1) for i in range(len(p))]
+        bordo += [max(s * q * .8, cresta, .8 * (px > 469), .6 * math.exp(-((px - 410) / 1.5) ** 2)) for s, q in zip(sp, svan)]
     v, f = tubo(anelli)
-    return smusso(oggetto("pomo", v, f, mat, 20), .0011, 3, 20)
+    return oggetto("pomo", v, f, mat, {"bordo": bordo})
 
 
 def raggio_manico(px, a):
-    w = np.interp(px, [463, 480, 690], [16.2, 16.6, 23.6]) * K
-    return Vector((math.cos(a) * w, math.sin(a) * w * .74, 0))
+    w = interp(px, MANICO) * K
+    return Vector((math.cos(a) * w, math.sin(a) * w * PIATTO_MANICO, 0))
 
 
-def manico(mat, mat_corda):
-    anelli = []
-    for px in np.linspace(462, 692, 420):
+def manico(mat, fitto=True):
+    """Striscia di cuoio avvolta: ogni giro sale su quello prima, con pieghe di traverso."""
+    quote, lati = (np.linspace(465, 705, 560), 96) if fitto else (np.linspace(465, 705, 25), 20)
+    anelli, bordo = [], []
+    passo = 218 * K / GIRI
+    for px in quote:
         giro = []
-        for i in range(72):
-            a = 2 * math.pi * i / 72
-            fase = (z(px) / .0125 + a / (2 * math.pi)) % 1  # striscia di cuoio avvolta: un bordo sale sull'altro
+        for i in range(lati):
+            a = 2 * math.pi * i / lati
             p = raggio_manico(px, a)
-            gonfio = 1 + .040 * (fase ** .5 if fase < .9 else (1 - fase) * 9.5)
-            giro.append(Vector((p.x * gonfio, p.y * gonfio, z(px))))
+            if fitto:
+                obl = z(px) / passo + a / (2 * math.pi) + .06 * noise.noise(Vector((math.cos(a), math.sin(a), z(px) * 40)))
+                fase = obl % 1
+                rialzo = .00075 * (fase ** .6 if fase < .93 else (1 - fase) / .07)
+                pieghe = noise.noise(Vector((math.cos(a) * .9, math.sin(a) * .9, obl * 7))) * .00045 + noise.noise(Vector((math.cos(a) * 2, math.sin(a) * 2, obl * 17))) * .00022
+                giro_z = ((px - 476) / 206) * GIRI
+                vicino = min(abs((giro_z - v * a / (2 * math.pi) + .5) % 1 - .5) for v in (1, -1)) * 206 * K / GIRI
+                gonfio = .00125 * (1 - math.exp(-(vicino / .0030) ** 2)) * liscio((px - 472) / 6) * liscio((688 - px) / 6)
+                alza = 1 + (rialzo * .7 + pieghe * 2.6 + gonfio) / p.length
+                bordo.append(math.exp(-((fase - .92) / .05) ** 2))
+            else:
+                alza = 1 + .00115 * liscio((px - 468) / 10) / p.length
+            giro.append(Vector((p.x * alza, p.y * alza, z(px))))
         anelli.append(giro)
     v, f = tubo(anelli)
-    pezzi = [oggetto("manico", v, f, mat, 0)]
-    # due cordini, uno per verso: davanti si incrociano a V
-    for k, verso in enumerate((1, -1)):
-        r, giri, n = .00125, 9, 900
-        punti = []
-        for i in range(n + 1):
-            t = i / n
-            px = 470 + t * 212
-            a = verso * 2 * math.pi * giri * t + math.pi / 2
-            p = raggio_manico(px, a)
-            alza = 1 + .035 + (r * (.55 + .5 * k)) / p.length
-            punti.append(Vector((p.x * alza, p.y * alza, z(px))))
-        anelli = []
-        for i, p in enumerate(punti):
-            t = (punti[min(i + 1, n)] - punti[max(i - 1, 0)]).normalized()
-            fuori = Vector((p.x, p.y, 0)).normalized()
-            fuori = (fuori - t * fuori.dot(t)).normalized()
-            lato = t.cross(fuori)
-            anelli.append([p + fuori * math.cos(b) * r * .85 + lato * math.sin(b) * r for b in (2 * math.pi * j / 10 for j in range(10))])
-        v, f = tubo(anelli)
-        o = oggetto(f"cordino_{k}", v, f, mat_corda, 0)
-        lung = sum((punti[i + 1] - punti[i]).length for i in range(n))
-        uv = o.data.uv_layers.new(name="UVMap")
-        for poli in o.data.polygons:
-            for li in poli.loop_indices:
-                vi = o.data.loops[li].vertex_index
-                i, j = divmod(vi, 10)
-                if j == 0 and any(o.data.loops[q].vertex_index % 10 == 9 for q in poli.loop_indices):
-                    j = 10
-                uv.data[li].uv = (i / n * lung / .0022, j / 10 * 2)
-        pezzi.append(o)
-    return pezzi
+    return oggetto("manico", v, f, mat, {"bordo": bordo or None})
 
 
-def fodero(cuoio_f, bronzo_m, filo_m, ferro_m):
-    def sezione(q, gonfio=0.0, n=64):
-        w, s = interp(q, FODERO, 1) + gonfio, interp(q, FODERO, 2) + gonfio
-        giro = []
-        for i in range(n):
-            a = 2 * math.pi * i / n
-            ca, sa = math.cos(a), math.sin(a)
-            giro.append(Vector((w * math.copysign(abs(ca) ** .86, ca), s * math.copysign(abs(sa) ** .80, sa), F0 + q * FL)))
-        return giro
-    pezzi = []
-    anelli = [sezione(q) for q in np.linspace(.004, .965, 200)]
-    # cucitura sul retro: due lembi che si toccano in un solco
-    for a in anelli:
-        for p in a:
-            if p.y < 0:
-                d = abs(p.x)
-                p.y -= .0011 * math.exp(-((d - .0035) / .0022) ** 2) - .0009 * math.exp(-(d / .0010) ** 2)
+def filo_avvolto(k, t, tipo):
+    """Centro e raggio di un cordino al parametro t (0-1). Tipo: croce (due versi) o fascia ai capi."""
+    if tipo == "croce":
+        px = 476 + t * 206
+        a = (1, -1)[k] * 2 * math.pi * GIRI * t       # gli incroci cadono sui fianchi: davanti si legge uno zig-zag
+        r, su = CORDA, .0008 * math.cos(a) ** 8 * (1 if k else -.35) - .0035 * (1 - liscio(min(t, 1 - t) / .010))
+    else:
+        px = (471.6, 680.5)[k] + t * (5.6, 9.5)[k]
+        a = 2 * math.pi * (2, 3)[k] * t + 1.0
+        r, su = .0014, -.0030 * (1 - liscio(min(t, 1 - t) / .06))   # i capi si infilano sotto il cuoio
+    p = raggio_manico(px, a)
+    alza = 1 + (.00055 + r * .08 + su) / p.length
+    return Vector((p.x * alza, p.y * alza, z(px))), r
+
+
+def cordino(nome, k, tipo, mat, fitto=True):
+    giri = GIRI if tipo == "croce" else (2, 3)[k]
+    n = giri * (120 if fitto else 30)
+    sez = 14 if fitto else 4
+    punti = [filo_avvolto(k, i / n, tipo) for i in range(n + 1)]
+    anelli, uv, lungo = [], [], 0
+    for i, (p, r) in enumerate(punti):
+        a, b = punti[max(i - 1, 0)][0], punti[min(i + 1, n)][0]
+        t = (b - a).normalized()
+        lungo += (p - punti[i - 1][0]).length if i else 0
+        fuori = Vector((p.x / PIATTO_MANICO ** 0, p.y / PIATTO_MANICO ** 2, 0)).normalized()
+        fuori = (fuori - t * fuori.dot(t)).normalized()
+        lato = t.cross(fuori)
+        # la versione di gioco e' un nastro aperto: il lato contro il cuoio non si vede
+        angoli = [2 * math.pi * j / sez for j in range(sez)] if fitto else [math.radians(g) for g in (-118, -42, 42, 118)]
+        anelli.append([p + fuori * math.cos(b) * r * .80 * (1 if fitto else 1.03) + lato * math.sin(b) * r * (1 if fitto else 1.03) for b in angoli])
+        uv += [(lungo / .0021, b / (2 * math.pi)) for b in angoli]
+    if not fitto:
+        return anelli
+    # un vertice in piu' per chiudere le UV attorno al filo
+    v = [p for a in anelli for p in a + [a[0]]]
+    uv = [q for i in range(n + 1) for q in uv[i * sez:(i + 1) * sez] + [(uv[i * sez][0], 1.0)]]
+    s = sez + 1
+    f = [(i * s + j, i * s + j + 1, (i + 1) * s + j + 1, (i + 1) * s + j) for i in range(n) for j in range(sez)]
+    return oggetto(nome, v, f, mat, None, uv)
+
+
+CORDE = (("cordino_0", 0, "croce"), ("cordino_1", 1, "croce"), ("fascia_pomo", 0, "fascia"), ("fascia_guardia", 1, "fascia"))
+
+
+# ---------------------------------------------------------------- fodero
+def ovale(w, s, n, ex=.86, ey=.80):
+    """Ovale appiattito; il primo punto sta sul bordo +x, quello a n/4 davanti (+y)."""
+    giro = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        ca, sa = math.cos(a), math.sin(a)
+        giro.append((w * math.copysign(abs(ca) ** ex, ca), s * math.copysign(abs(sa) ** ey, sa)))
+    return giro
+
+
+def sezione_fodero(q, n, gonfio=0.0):
+    return [Vector((x, y, F0 + q * FL)) for x, y in ovale(interp(q, FODERO, 1) + gonfio, interp(q, FODERO, 2) + gonfio, n)]
+
+
+def dietro(x, q):
+    """Quota y della faccia posteriore del fodero."""
+    c = min(abs(x) / interp(q, FODERO, 1), 1)
+    return -interp(q, FODERO, 2) * abs(math.sin(math.acos(c ** (1 / .86)))) ** .80
+
+
+def corpo_fodero(mat, fitto=True):
+    qs = np.linspace(.004, .966, 340) if fitto else np.linspace(.004, .966, 33)
+    n = 256 if fitto else 36
+    anelli, bordo = [], []
+    for q in qs:
+        a = sezione_fodero(q, n)
+        if fitto:
+            for i, p in enumerate(a):
+                pieghe = noise.noise(Vector((p.x * 26 + p.z * 30, p.y * 40, p.z * 34))) * .0009 + noise.noise(Vector((p.x * 90 + p.z * 60, p.y * 90, p.z * 95))) * .00022
+                pieghe *= .4 + 1.3 * math.exp(-((q - .10) / .12) ** 2)
+                p.y += .0009 * math.exp(-abs(p.x) / .010) * (p.y > 0)
+                verso = Vector((p.x * .05, p.y, 0)).normalized()
+                p += verso * pieghe
+                b = 0.0
+                if p.y < 0:   # cucitura sul retro: due lembi che si toccano in un solco
+                    d = abs(p.x + .0003 * noise.noise(Vector((0, 0, p.z * 160))))
+                    p.y -= .0010 * math.exp(-((d - .0036) / .0024) ** 2) - .0010 * math.exp(-(d / .0007) ** 2)
+                    b = math.exp(-((d - .0011) / .0007) ** 2) * .9
+                bordo.append(max(b, .55 * math.exp(-(p.x / .0040) ** 2) * (p.y > 0), .45 * (abs(p.x) / interp(q, FODERO, 1)) ** 14))
+        anelli.append(a)
     v, f = tubo(anelli)
-    pezzi.append(oggetto("fodero", v, f, cuoio_f, 0))
-    # bocca e puntale di bronzo
-    for nome, tratti in (("bocca", [(-.001, .0012), (-.001, .0030), (.0035, .0034), (.0135, .0032), (.0165, .0024), (.0165, .0006)]),):
-        v, f = tubo([sezione(max(q, 0) if q > 0 else 0, g) if q > 0 else [p + Vector((0, 0, -.0012)) for p in sezione(0, g)] for q, g in tratti])
-        pezzi.append(smusso(oggetto(nome, v, f, bronzo_m, 30), .0005, 2))
-    base = sezione(.955, .0012)
-    base = [Vector((p.x, p.y, 0)) for p in base]
-    prof = [(.945, 1.10), (.947, 1.16), (.955, 1.16), (.957, 1.06), (.985, .90), (.994, .82), (.999, .60), (1.0, .25)]
-    v, f = tubo([[Vector((p.x * s, p.y * s, F0 + q * FL)) for p in base] for q, s in prof])
-    pezzi.append(oggetto("puntale", v, f, bronzo_m, 40))
-    # punti della cucitura, a coppie ai lati del solco
+    return oggetto("fodero", v, f, mat, {"bordo": bordo or None})
+
+
+def gola(mat, fitto=True):
+    """Collo di cuoio che esce dalla bocca e arriva a filo della guardia, dritto: il suo centro entra nella guardia cava."""
+    n, anelli, bordo = 128 if fitto else 28, [], []
+    for t in ((0, .2, .4, .6, .8, .93, 1) if fitto else (0, 1)):
+        giro = []
+        for x, y in ovale(.0352, .0068, n, .9, .7):
+            alto = .0332   # il centro della guardia, cavo, la copre
+            giro.append(Vector((x, y, F0 + .004 + t * (alto - F0 - .004))))
+            bordo.append(float(t > .9) * .5)
+        anelli.append(giro)
+    for sx, giu in ((.955, 0), (.95, .02)):
+        anelli.append([Vector((p.x * sx, p.y * .74, p.z + giu)) for p in anelli[-1 if not giu else -1]])
+        bordo += [0.0] * n
+    v, f = tubo(anelli)
+    return oggetto("gola", v, f, mat, {"bordo": bordo})
+
+
+def bocca(mat, fitto=True):
+    """Collare di bronzo: fuori una fascia, dentro la luce da cui passa la foglia."""
+    n = 160 if fitto else 36
+    ex, ey, gx, gy = interp(0, FODERO, 1), interp(0, FODERO, 2), .0045, .0034
+    prof = [(.0168, -.2, 0), (.0165, .85, .6), (.0157, 1.0, 1), (.0145, 1.04, .5), (.0085, 1.04, 0), (.0020, 1.04, .5), (.0006, 1.0, 1), (0, .82, .6)]
+    if fitto:
+        fini = []
+        for a, b in zip(prof, prof[1:]):
+            fini += [tuple(np.array(a) + (np.array(b) - np.array(a)) * t) for t in np.linspace(0, 1, 5)[:-1]]
+        prof = fini + [prof[-1]]
+    anelli, bordo = [], []
+    for quota, g, b in prof:
+        a = [Vector((x, y, F0 + quota)) for x, y in ovale(ex + gx * g, ey + gy * g, n)]
+        anelli.append([mosso(p, 80, .0003, 9) for p in a] if fitto else a)
+        bordo += [b] * n
+    for quota, dx in ((.0006, 0), (.016, .0005)):
+        anelli.append([Vector((x, y, F0 + quota)) for x, y in ovale(BOCCA_X - dx, BOCCA_Y, n)])
+        bordo += [.6 if quota < .001 else 0.0] * n
+    v, f = tubo(anelli)
+    return oggetto("bocca", v, f, mat, {"bordo": bordo})
+
+
+def puntale(mat, fitto=True):
+    n = 128 if fitto else 28
+    prof = [(.952, .2, 0), (.952, 1.0, .8), (.9535, 1.35, 1), (.957, 1.35, .3), (.975, 1.15, 0), (.992, 1.0, .1), (.9965, .8, .8), (.9995, .1, .8), (1.0, -1.6, .2)]
+    if fitto:
+        fini = []
+        for a, b in zip(prof, prof[1:]):
+            fini += [tuple(np.array(a) + (np.array(b) - np.array(a)) * t) for t in np.linspace(0, 1, 7)[:-1]]
+        prof = fini + [prof[-1]]
+    anelli, bordo = [], []
+    for q, g, b in prof:
+        a = sezione_fodero(q, n, .0011 * g)
+        anelli.append([mosso(p, 90, .0003, 13) for p in a] if fitto else a)
+        bordo += [b] * n
+    v, f = tubo(anelli)
+    return oggetto("puntale", v, f, mat, {"bordo": bordo})
+
+
+def passante(k, mat, fitto=True):
+    """Fascia di cuoio cucita sul retro, che gira attorno all'anello."""
+    q = PASSANTI[k]
+    zc, w = F0 + q * FL, interp(q, FODERO, 1)
+    sp = .0011
+    giro = [Vector((x, dietro(x, q) - sp, zc)) for x in np.linspace(.0145, -w * .93, 34 if fitto else 7)]
+    y0 = giro[-1].y
+    giro += [Vector((-w - .0045, max(y0, -.0045), zc))]
+    giro += [Vector((-w - .0065 - .0040 * math.sin(a), -.0040 * math.cos(a), zc)) for a in np.linspace(.1, math.pi - .1, 14 if fitto else 4)]
+    giro += [Vector((-w + .0030, .0036, zc))]
+    L = .0135
+    sez = [(-L, 0), (-L, sp), (L, sp), (L, -sp), (-L, -sp)][1:]
+    anelli, bordo = [], []
+    for i, p in enumerate(giro):
+        t = (giro[min(i + 1, len(giro) - 1)] - giro[max(i - 1, 0)]).normalized()
+        nn = Vector((t.y, -t.x, 0)) if True else None
+        p2, sp2 = stondato(sez, .0008, 5 if fitto else 2) if fitto else ([np.array(s) for s in sez], [0] * 4)
+        anelli.append([p + Vector((0, 0, h)) + nn * e for h, e in p2])
+        bordo += [s * .9 if i else .9 for s in sp2]
+    v, f = tubo(anelli)
+    return oggetto(f"passante_{k}", v, f, mat, {"bordo": bordo})
+
+
+def anello(k, mat, fitto=True):
+    q = PASSANTI[k]
+    R, r = .0142, .0014
+    n, m = (72, 16) if fitto else (24, 6)
+    centro = Vector((-interp(q, FODERO, 1) - .0068, 0, F0 + q * FL))
+    anelli = [[centro + Vector((math.cos(a) * (R + r * math.cos(b)), r * math.sin(b), math.sin(a) * (R + r * math.cos(b)))) for b in (2 * math.pi * j / m for j in range(m))]
+              for a in (2 * math.pi * i / n for i in range(n + 1))]
+    v, f = tubo(anelli, False)
+    return oggetto(f"anello_{k}", v, f, mat)
+
+
+def cuciture(mat):
+    """Punti di filo: due file ai lati del solco e il riquadro a croce sui passanti. Solo nella versione alta."""
     vv, ff = [], []
 
-    def punto(p, dirz, lung, r=.00055):
+    def punto(p, dirz, lung, r=.00058):
         lato = dirz.cross(Vector((0, 1, 0))).normalized()
         ani = []
-        for t in np.linspace(-1, 1, 7):
-            alto = (1 - t * t) * .0006
-            c = p + dirz * t * lung / 2 + Vector((0, -alto, 0))
-            rr = r * (1 - .45 * t * t)
-            ani.append([c + lato * math.cos(b) * rr + Vector((0, math.sin(b) * rr, 0)) for b in (2 * math.pi * j / 6 for j in range(6))])
+        for t in np.linspace(-1, 1, 9):
+            c = p + dirz * t * lung / 2 + Vector((0, -(1 - t * t) * .0005, 0))
+            rr = r * (1 - .5 * t ** 4)
+            ani.append([c + lato * math.cos(b) * rr + Vector((0, math.sin(b) * rr, 0)) for b in (2 * math.pi * j / 8 for j in range(8))])
         a, b = tubo(ani)
         o = len(vv)
         vv.extend(a)
         ff.extend(tuple(i + o for i in x) for x in b)
-
-    def dietro(x, q):
-        w, s = interp(q, FODERO, 1), interp(q, FODERO, 2)
-        c = min(abs(x) / w, 1)
-        a = math.acos(c ** (1 / .86))
-        return -s * abs(math.sin(a)) ** .80
-    for i in range(150):
-        q = .022 + i * (.915 / 149)
+    n = 112
+    for i in range(n):
+        q = .030 + i * (.915 / n)
         for lato in (-1, 1):
-            punto(Vector((lato * .0040, dietro(.004, q) - .0010, F0 + q * FL)), Vector((0, 0, 1)), .0033)
-    # due passanti con anello, dal lato della cinghia
-    for q in (.095, .275):
+            storto = noise.noise(Vector((i * 7.3, lato * 3.1, .4)))
+            x = lato * .0042 + storto * .0003
+            punto(Vector((x, dietro(x, q) - .0009, F0 + q * FL + storto * .0004)), Vector((storto * .10, 0, 1)).normalized(), .0040)
+    for q in PASSANTI:
         zc = F0 + q * FL
-        w = interp(q, FODERO, 1)
-        giro = [Vector((x, dietro(x, q) - .0016, zc)) for x in np.linspace(.014, -w * .985, 26)]
-        giro += [Vector((-w - .0030, -.0030, zc)), Vector((-w - .0062, 0, zc)), Vector((-w - .0030, .0030, zc))]
-        ani = []
-        for i, p in enumerate(giro):
-            t = (giro[min(i + 1, len(giro) - 1)] - giro[max(i - 1, 0)]).normalized()
-            nn = Vector((-t.y, t.x, 0))
-            nn = nn if nn.y < 0 or p.x < -w else -nn
-            ani.append([p + Vector((0, 0, h)) + nn * e for h, e in ((-.0135, -.0010), (-.0135, .0008), (-.0125, .0012), (.0125, .0012), (.0135, .0008), (.0135, -.0010))])
-        v, f = tubo(ani)
-        pezzi.append(smusso(oggetto("passante", v, f, cuoio_f, 40), .0004, 2))
-        for a, b in (((.010, -.010), (-.010, .010)), ((.010, .010), (-.010, -.010)), ((.0105, -.0105), (.0105, .0105)), ((-.0105, -.0105), (-.0105, .0105)),
-                     ((.0105, .0105), (-.0105, .0105)), ((.0105, -.0105), (-.0105, -.0105))):
+        for a, b in (((.0110, -.0105), (-.0100, .0105)), ((.0110, .0105), (-.0100, -.0105)), ((.0110, -.0105), (.0110, .0105)), ((-.0100, -.0105), (-.0100, .0105)),
+                     ((.0110, .0105), (-.0100, .0105)), ((.0110, -.0105), (-.0100, -.0105))):
             pa, pb = Vector((a[0], 0, a[1])), Vector((b[0], 0, b[1]))
-            nn = max(int((pb - pa).length / .0034), 2)
+            nn = max(round((pb - pa).length / .0036), 2)
             for i in range(nn):
                 p = pa.lerp(pb, (i + .5) / nn)
-                punto(Vector((p.x, dietro(p.x, q) - .0030, zc + p.z)), (pb - pa).normalized(), .0024, .0004)
-        bpy.ops.mesh.primitive_torus_add(location=(-w - .0150, 0, zc), rotation=(math.pi / 2, 0, 0), major_radius=.0125, minor_radius=.0014, major_segments=48, minor_segments=12)
-        o = bpy.context.object
-        o.name = "anello"
-        o.data.materials.append(ferro_m)
-        o.data.shade_smooth()
-        pezzi.append(o)
-    pezzi.append(oggetto("cuciture", vv, ff, filo_m, 0))
-    return pezzi
+                punto(Vector((p.x, dietro(p.x, q) - .0022, zc + p.z)), (pb - pa).normalized(), .0026, .00052)
+    return oggetto("cuciture", vv, ff, mat)
 
 
-def volume(o):
-    dg = bpy.context.evaluated_depsgraph_get()
-    bm = bmesh.new()
-    bm.from_object(o, dg)
-    v = abs(bm.calc_volume())
-    t = sum(len(f.verts) - 2 for f in bm.faces)
-    bm.free()
-    return v, t
+# ---------------------------------------------------------------- insieme e misure
+def materiali():
+    return {
+        "acciaio": materiale("Spada_Acciaio", acciaio), "bronzo": materiale("Spada_Bronzo", bronzo),
+        "manico": materiale("Spada_Cuoio", cuoio((.021, .0115, .0070), (.056, .030, .0175), (.235, .108, .052), 1.0, 2.6)),
+        "fodero": materiale("Fodero_Cuoio", cuoio((.029, .0155, .0090), (.074, .040, .0230), (.255, .122, .058))),
+        "corda": materiale("Spada_Cordino", corda), "filo": materiale("Fodero_Filo", tinta((.34, .175, .090), .65)),
+        "ferro": materiale("Fodero_Ferro", tinta((.13, .13, .135), .40, 1.0)),
+    }
 
 
 def costruisci():
+    """Versione alta. Rende i pezzi della spada e del fodero, per nome."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    fe, br = materiale("Spada_Acciaio", acciaio), materiale("Spada_Bronzo", bronzo)
-    cm = materiale("Spada_Cuoio", cuoio((.022, .011, .008), (.060, .030, .019), (.105, .056, .034)))
-    cf = materiale("Fodero_Cuoio", cuoio((.030, .015, .010), (.072, .036, .022), (.150, .078, .045)))
-    co = materiale("Spada_Cordino", corda)
-    fl = materiale("Fodero_Filo", lambda g: (g["b"].inputs["Base Color"].__setattr__("default_value", (.17, .075, .035, 1)), g["b"].inputs["Roughness"].__setattr__("default_value", .7)))
-    an = materiale("Fodero_Ferro", lambda g: (g["b"].inputs["Base Color"].__setattr__("default_value", (.10, .10, .105, 1)), g["b"].inputs["Metallic"].__setattr__("default_value", 1), g["b"].inputs["Roughness"].__setattr__("default_value", .42)))
-    spada = [lama(fe), guardia(br), pomo(br), *manico(cm, co)]
-    fod = fodero(cf, br, fl, an)
-    for nome, pezzi in (("Spada", spada), ("Fodero", fod)):
-        e = bpy.data.objects.new(nome, None)
-        bpy.context.scene.collection.objects.link(e)
-        for o in pezzi:
-            o.parent = e
-    return spada, fod
+    m = materiali()
+    spada = [lama(m["acciaio"]), guardia(m["bronzo"]), pomo(m["bronzo"]), manico(m["manico"])]
+    spada += [cordino(nome, k, tipo, m["corda"]) for nome, k, tipo in CORDE]
+    fod = [corpo_fodero(m["fodero"]), gola(m["fodero"]), bocca(m["bronzo"]), puntale(m["bronzo"]), cuciture(m["filo"])]
+    for k in (0, 1):
+        fod += [passante(k, m["fodero"]), anello(k, m["ferro"])]
+    return {o.name: o for o in spada}, {o.name: o for o in fod}
 
 
-def controlla(spada, fod):
-    """Peso, triangoli e gioco fra lama e fodero."""
-    densita = {"lama": 7850, "guardia": 8700, "pomo": 8700, "manico": 1100, "cordino_0": 1000, "cordino_1": 1000}
-    peso, tri = {}, 0
-    for o in spada:
-        v, t = volume(o)
-        peso[o.name] = round(v * densita[o.name], 3)
-        tri += t
-    print("peso kg", round(sum(peso.values()), 2), peso, "triangoli spada", tri, "fodero", sum(volume(o)[1] for o in fod))
-    a, b = LAMA[0][0], LAMA[-1][0]
-    gioco = []
-    for px in np.linspace(a + 14, b, 200):
+def misura(o):
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    v, a = abs(bm.calc_volume()), sum(f.calc_area() for f in bm.faces)
+    bm.free()
+    return v, a
+
+
+PARETE = .0019   # guardia e pomo: getto cavo, parete di 1,9 mm
+
+
+def controlla(spada):
+    """Peso, gioco fra lama e fodero, presa. Rende un dizionario."""
+    peso = {"lama": misura(spada["lama"])[0] * 7850}
+    for n in ("guardia", "pomo"):
+        v, a = misura(spada[n])
+        peso[n] = min(a * PARETE, v) * 8700
+    codolo = .205 * .016 * .0045            # acciaio dentro il manico
+    peso["codolo"] = codolo * 7850
+    peso["manico"] = (misura(spada["manico"])[0] - codolo) * 650   # legno e cuoio
+    peso["cordini"] = .012
+    largo, spesso, foglia = [], [], []
+    for px in np.linspace(730, 1498, 300):
         q = (z(px) - F0) / FL
-        if q > 0:
-            gioco.append(interp(q, FODERO, 1) - interp(px, LAMA) * K)
-    print("gioco minimo lama-fodero mm", round(min(gioco) * 1000, 1), "punta della lama a", round((z(b) - F0) / FL, 3), "del fodero")
-    print("lunghezza cm", round((z(LAMA[-1][0]) - z(POMO[0][0])) * 100, 1))
-
-
-def scena(px):
-    sc = bpy.context.scene
-    sc.world = bpy.data.worlds.new("w")
-    sc.world.use_nodes = True
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (.60, .56, .54, 1)
-    sc.world.node_tree.nodes["Background"].inputs[1].default_value = .55
-    sc.render.engine = "CYCLES"
-    sc.cycles.samples, sc.cycles.use_denoising = 48, True
-    sc.view_settings.view_transform = "Standard"
-    sc.render.resolution_x = px
-    c = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
-    c.data.type = "ORTHO"
-    sc.collection.objects.link(c)
-    sc.camera = c
-    luci = []
-    for energia, largo in ((9, .5), (3, .9)):
-        s = bpy.data.objects.new("l", bpy.data.lights.new("l", "AREA"))
-        s.data.energy, s.data.size = energia, largo
-        sc.collection.objects.link(s)
-        luci.append(s)
-    return sc, c, luci
-
-
-def inquadra(sc, c, luci, mira, da, alto, largo, rapporto, file):
-    """Camera ortografica: da = direzione verso la camera, alto = su dell'immagine."""
-    d, su = Vector(da).normalized(), Vector(alto).normalized()
-    x = su.cross(d)
-    m = Matrix((x, su, d)).transposed().to_4x4()
-    m.translation = Vector(mira) + d * 1.5
-    c.matrix_world = m
-    c.data.ortho_scale = largo
-    sc.render.resolution_y = int(sc.render.resolution_x * rapporto)
-    for l, p in zip(luci, (x * -.35 + su * .75 + d * .55, x * .8 - su * .35 + d * .6)):
-        l.location = Vector(mira) + p
-        l.rotation_mode = "QUATERNION"
-        l.rotation_quaternion = p.to_track_quat("Z", "Y")
-    sc.render.filepath = file
-    bpy.ops.render.render(write_still=True)
-
-
-def rendi(uscita, px, spada, fod):
-    sc, c, luci = scena(px)
-
-    def mostra(s, f):
-        for o in spada:
-            o.hide_render = not s
-        for o in fod:
-            o.hide_render = not f
-    meta = (z(408) + z(1498)) / 2
-    # +z a destra: alto dell'immagine = +x guardando da +y, con x = su × d
-    mostra(True, False)
-    inquadra(sc, c, luci, (0, 0, meta), (0, 1, 0), (1, 0, 0), 1.0, .21, f"{uscita}/spada-fronte.png")
-    inquadra(sc, c, luci, (0, 0, meta), (-1, 0, 0), (0, 1, 0), 1.0, .08, f"{uscita}/spada-taglio.png")
-    inquadra(sc, c, luci, (0, 0, .012), (0, 1, 0), (0, 0, 1), .185, .78, f"{uscita}/dettaglio-guardia.png")
-    inquadra(sc, c, luci, (0, 0, z(1290)), (0, 1, 0), (0, 0, 1), .10, .8, f"{uscita}/dettaglio-lama.png")
-    inquadra(sc, c, luci, (0, 0, z(560)), (0, 1, 0), (1, 0, 0), .075, .8, f"{uscita}/dettaglio-manico.png")
-    inquadra(sc, c, luci, (0, 0, z(440)), (0, 1, 0), (1, 0, 0), .09, .8, f"{uscita}/dettaglio-pomo.png")
-    mostra(False, True)
-    inquadra(sc, c, luci, (0, 0, F0 + FL / 2), (0, -1, 0), (-1, 0, 0), .76, .21, f"{uscita}/fodero-retro.png")
-    mostra(True, True)
-    inquadra(sc, c, luci, (0, 0, (z(408) + F0 + FL) / 2), (0, 1, 0), (1, 0, 0), 1.03, .21, f"{uscita}/spada-nel-fodero.png")
-    mostra(True, False)
-    inquadra(sc, c, luci, (0, 0, meta), (-.35, .75, -.35), (1, .1, .15), 1.0, .5, f"{uscita}/spada-trequarti.png")
+        if q > .02:
+            w = interp(px, LAMA) * K
+            largo.append(interp(q, FODERO, 1) - .0022 - w)
+            spesso.append(interp(q, FODERO, 2) - .0022 - interp(px, COSTOLA))
+        foglia.append(interp(px, LAMA) * K)
+    w = interp(X0 - .05 / K, MANICO) * K
+    r = {"peso_kg": round(sum(peso.values()), 2), "pesi": {k: round(v, 3) for k, v in peso.items()},
+         "lunghezza_cm": round((z(LAMA[-1][0]) - z(POMO[0][0])) * 100, 1), "manico_cm": round((X0 - .001 / K - 471) * K * 100, 1),
+         "raggio_presa_cm": round(w * math.sqrt(PIATTO_MANICO) * 100, 2),
+         "gioco_largo_mm": round(min(largo) * 1000, 1), "gioco_spesso_mm": round(min(spesso) * 1000, 1),
+         "gioco_foglia_nella_bocca_mm": round((BOCCA_X - max(foglia)) * 1000, 1)}
+    print(r)
+    return r
 
 
 if __name__ == "__main__":
     uscita = os.path.abspath(sys.argv[1])
     os.makedirs(uscita, exist_ok=True)
     s, f = costruisci()
-    controlla(s, f)
+    controlla(s)
+    print({n: len(o.data.polygons) for n, o in {**s, **f}.items()})
     bpy.ops.wm.save_as_mainfile(filepath=f"{uscita}/spada.blend")
-    rendi(uscita, int(sys.argv[2]) if len(sys.argv) > 2 else 1400, s, f)
