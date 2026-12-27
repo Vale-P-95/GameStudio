@@ -1,0 +1,460 @@
+{
+ "bakery": {
+  "moss": true
+ },
+ "bakery_cellar": {
+  "moss": true
+ },
+ "bakery_loft": {
+  "moss": true
+ },
+ "barn_cellar": {},
+ "bell_base": {
+  "moss": true
+ },
+ "bell_ringer": {
+  "moss": true
+ },
+ "cartwright": {
+  "moss": true
+ },
+ "cd_a_frame": {
+  "moss": true
+ },
+ "cd_carvers": {
+  "moss": true
+ },
+ "cd_cold_larder": {},
+ "cd_great_hall": {
+  "moss": true
+ },
+ "cd_great_loft": {
+  "moss": true
+ },
+ "cd_hearth_school": {
+  "moss": true
+ },
+ "cd_infirmary": {
+  "moss": true
+ },
+ "cd_long_house": {
+  "moss": true
+ },
+ "cd_ring_east": {
+  "moss": true
+ },
+ "cd_ring_west": {
+  "moss": true
+ },
+ "cd_root_hut": {},
+ "cd_saw_hall": {
+  "moss": true
+ },
+ "cd_stilt_hut": {
+  "moss": true
+ },
+ "cooperage": {
+  "moss": true
+ },
+ "dyer": {
+  "moss": true
+ },
+ "dyer_attic": {
+  "moss": true
+ },
+ "elders_cellar": {},
+ "elders_hall": {
+  "moss": true
+ },
+ "ev_bakery": {
+  "moss": true
+ },
+ "ev_balcony_house": {
+  "moss": true
+ },
+ "ev_balcony_up": {
+  "moss": true
+ },
+ "ev_corner_shop": {
+  "moss": true
+ },
+ "ev_elders_house": {
+  "moss": true
+ },
+ "ev_gate_room": {
+  "moss": true,
+  "take": [
+   [
+    -4,
+    -0.001,
+    -4,
+    4,
+    0.024,
+    4
+   ]
+  ]
+ },
+ "ev_mill_loft": {
+  "moss": true
+ },
+ "ev_pavilion_room": {
+  "moss": true
+ },
+ "ev_slope_house": {
+  "moss": true
+ },
+ "ev_tea_shop": {
+  "moss": true
+ },
+ "ev_teahouse": {
+  "moss": true
+ },
+ "ev_teahouse_up": {
+  "moss": true
+ },
+ "ev_water_mill": {
+  "moss": true
+ },
+ "ev_weaver_house": {
+  "moss": true
+ },
+ "floe_bone_hall": {
+  "moss": true
+ },
+ "floe_ice_cellar": {},
+ "floe_outpost_room": {
+  "moss": true
+ },
+ "floe_sled_shop": {
+  "moss": true
+ },
+ "gate_room": {
+  "moss": true
+ },
+ "granary_room": {
+  "moss": true,
+  "flat": true
+ },
+ "herbalist": {
+  "moss": true
+ },
+ "herbalist_cellar": {},
+ "house_aframe": {
+  "moss": true,
+  "take": [
+   [
+    -0.62,
+    0,
+    3.5,
+    0.05,
+    0.8,
+    4.05
+   ]
+  ]
+ },
+ "house_bridge": {
+  "moss": true
+ },
+ "house_courtyard": {
+  "moss": true
+ },
+ "house_hill": {
+  "moss": true
+ },
+ "house_stepped": {
+  "moss": true,
+  "take": [
+   [
+    -3.35,
+    0,
+    2.6,
+    -2.8,
+    0.6,
+    3.6
+   ]
+  ]
+ },
+ "house_twin": {
+  "moss": true
+ },
+ "house_wavy": {
+  "moss": true
+ },
+ "hp_post_mill": {
+  "moss": true
+ },
+ "hp_row_parlour": {
+  "moss": true
+ },
+ "hp_row_workroom": {
+  "moss": true
+ },
+ "inn_attic": {
+  "moss": true
+ },
+ "inn_cellar": {
+  "take": [
+   [
+    2.05,
+    -0.045,
+    1.84,
+    3.76,
+    0.76,
+    2.6
+   ],
+   [
+    3.2,
+    1.05,
+    -2.75,
+    4.1,
+    1.35,
+    -2.3
+   ]
+  ]
+ },
+ "inn_common": {
+  "moss": true
+ },
+ "inn_guest": {
+  "moss": true
+ },
+ "inn_landing": {
+  "moss": true
+ },
+ "keep_archive": {
+  "take": [
+   [
+    -0.62,
+    -0.06,
+    3.15,
+    0,
+    0.2,
+    3.7
+   ]
+  ]
+ },
+ "keep_undercroft": {},
+ "marsh_boat_house": {
+  "moss": true
+ },
+ "marsh_boat_yard": {
+  "moss": true
+ },
+ "marsh_boatmen_hall": {
+  "moss": true
+ },
+ "marsh_candle_cabin": {
+  "moss": true
+ },
+ "marsh_cobbler_cabin": {
+  "moss": true
+ },
+ "marsh_duck_cabin": {
+  "moss": true
+ },
+ "marsh_fisher_cabin": {
+  "moss": true
+ },
+ "marsh_gran_house": {
+  "moss": true
+ },
+ "marsh_herb_house": {
+  "moss": true
+ },
+ "marsh_net_home": {
+  "moss": true
+ },
+ "marsh_net_shop": {
+  "moss": true
+ },
+ "marsh_oldest_house": {
+  "moss": true
+ },
+ "marsh_pickle_hall": {
+  "moss": true
+ },
+ "marsh_pickle_home": {
+  "moss": true
+ },
+ "marsh_reed_home": {
+  "moss": true,
+  "take": [
+   [
+    -0.5,
+    -0.02,
+    1.7,
+    0.55,
+    0.3,
+    2.62
+   ]
+  ]
+ },
+ "marsh_reed_shop": {
+  "moss": true,
+  "flat": true
+ },
+ "marsh_smoke_hall": {
+  "moss": true
+ },
+ "marsh_smoke_home": {
+  "moss": true
+ },
+ "marsh_wash_home": {
+  "moss": true
+ },
+ "marsh_wash_shop": {
+  "moss": true
+ },
+ "marsh_watch_room": {
+  "moss": true
+ },
+ "marsh_whistle_cabin": {
+  "moss": true
+ },
+ "nr_drum_house": {
+  "moss": true
+ },
+ "nr_drum_up": {
+  "moss": true
+ },
+ "nr_hull_cabin": {
+  "moss": true
+ },
+ "nr_lee_house": {
+  "moss": true
+ },
+ "nr_loft_room": {
+  "moss": true
+ },
+ "nr_net_store": {
+  "moss": true,
+  "take": [
+   [
+    1.1,
+    -0.01,
+    1.6,
+    1.8,
+    0.3,
+    2.3
+   ],
+   [
+    0.35,
+    -0.02,
+    0.05,
+    1.25,
+    0.3,
+    0.85
+   ]
+  ]
+ },
+ "nr_observatory": {
+  "moss": true
+ },
+ "nr_observer_home": {
+  "moss": true
+ },
+ "nr_pink_house": {
+  "moss": true
+ },
+ "nr_quay_house": {
+  "moss": true
+ },
+ "nr_sail_loft": {
+  "moss": true
+ },
+ "nr_salt_house": {
+  "moss": true
+ },
+ "nr_salt_up": {
+  "moss": true
+ },
+ "nr_shell_shop": {
+  "moss": true
+ },
+ "nr_shell_up": {
+  "moss": true
+ },
+ "nr_tide_tower": {
+  "moss": true
+ },
+ "paper_loft": {
+  "moss": true,
+  "take": [
+   [
+    -2.1,
+    -0.001,
+    -2.8,
+    -0.6,
+    0.06,
+    -1.7
+   ]
+  ]
+ },
+ "paper_shop": {
+  "moss": true,
+  "flat": true,
+  "take": [
+   [
+    -2.25,
+    0,
+    -3.0,
+    -1.5,
+    0.07,
+    -0.6
+   ],
+   [
+    -3.35,
+    0,
+    0.1,
+    -2.6,
+    0.05,
+    1.1
+   ]
+  ]
+ },
+ "potter": {
+  "moss": true
+ },
+ "potter_cellar": {},
+ "sh_lock_keeper": {
+  "moss": true
+ },
+ "sh_wing_study": {
+  "moss": true
+ },
+ "smithy": {
+  "moss": true
+ },
+ "tithe_barn": {
+  "keep": [
+   [
+    0,
+    0,
+    20
+   ]
+  ]
+ },
+ "tower_cellar": {},
+ "tower_house": {
+  "moss": true,
+  "take": [
+   [
+    -2.3,
+    0,
+    2.85,
+    -1.75,
+    0.6,
+    3.35
+   ]
+  ]
+ },
+ "tower_top": {
+  "moss": true
+ },
+ "windmill_base": {
+  "moss": true
+ },
+ "windmill_top": {
+  "moss": true
+ }
+}

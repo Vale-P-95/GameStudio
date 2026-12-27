@@ -1,0 +1,29 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://c4volint8rm2q"
+path.bptc="res://.godot/imported/interior_volume.png-a84641e8b7e43490e80b4156a00f14d7.bptc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/art/3d/environments/hollow_plains/interiors/interior_volume.png"
+dest_files=["res://.godot/imported/interior_volume.png-a84641e8b7e43490e80b4156a00f14d7.bptc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=true
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=4

@@ -571,7 +571,7 @@ FURNITURE = {
  'shelf_pots': lambda R: p_shelf(R, 1.75, 3, .34, .46, HONEY, fill_pots(('#B5653E', '#CDA27C', CREAM, TEAL))), 'shelf_bottles': lambda R: p_shelf(R, 1.4, 3, .24, .37, HONEY, fill_bottles), 'shelf_tavern': lambda R: p_shelf(R, 1.7, 2, .26, .42, HONEY, fill_tavern), 'shelf_linen': lambda R: p_shelf(R, 1.4, 1, .30, .4, HONEY, fill_linen),
  'tools_smith': lambda R: p_tool_rail(R, ('hammer', 'tongs', 'tongs', 'blade', 'hammer', 'mallet', 'tongs'), 1.8, .46), 'tools_joiner': lambda R: p_tool_rail(R, ('saw', 'saw', 'blade', 'hammer', 'mallet', 'saw'), 1.4, .46, True)}
 STEPS = sorted((f for f in os.listdir(HERE) if f.startswith("hollow_plains_interiors_") and f.endswith(".py")), key=lambda f: int(f[24:-3]))                      # stanze e revisioni, in ordine di numero
-for path in (*STEPS, "hollow_plains_interior_props.py", "hollow_plains_interior_space.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
+for path in (*STEPS, "hollow_plains_interior_props.py", "hollow_plains_interior_space.py", "hollow_plains_interior_order.py"): exec(compile(open(f"{HERE}/{path}").read(), path, "exec"), globals())
 LOOK = dict(background='#f3e6cf', ambient='#b79cae', ambient_energy=.34, light_gain=.95, range_gain=1.15, sun=dict(color='#ffe2c0', energy=.12, rotation=[-55, 40, 0]))
 GAIN = dict(inn_common=1., floe_outpost_room=1.25, floe_ice_cellar=1.1, gate_room=1.25, herbalist=1.4, potter=1.35, cd_root_hut=1.35)                                                                             # la sala della locanda ha gia' il suo lampadario
 def grade(rm):
@@ -648,6 +648,7 @@ def main():
     for name, fn in ROOMS.items():
         if ONLY and name not in ONLY: continue
         WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); grow(rm, *(q*w for q, w in zip(SPACE.get(name, (1, 1)), WIDER.get(name, (1, 1))))); [f(rm, random.Random(name+' dopo')) for f in DOPO.get(name, ())]; settle(rm, random.Random(name+"vita")); flights(rm)
+        if 'SOLO_OGGETTI' in os.environ: data['rooms'][name]['props'] = reorder(rm, data['rooms'][name]); data['rooms'][name]['small_props'] = rm.info['small_props']; continue
         if 'SOLO_SCALE' in os.environ: data['rooms'][name]['stairs'] = rm.info['stairs']; continue
         rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
         walk(rm, name); cb = MB(); vs, fs = [], []
@@ -663,5 +664,7 @@ def main():
     made = write_props(export); mine = {k: v for k, v in data['rooms'].items() if not ONLY or k in ONLY}
     with open(f"{tempfile.gettempdir()}/hp_interiors.lock", "w") as lock:                          # piu' stanze possono essere costruite insieme
         fcntl.flock(lock, fcntl.LOCK_EX); data = rd("interiors.json", dict(rooms={})); data['look'] = LOOK; data['rooms'].update(mine); lib = rd("props.json", {}); lib.update(made)
-        for f, d in (("interiors.json", data), ("furniture.json", furn), ("props.json", lib)): json.dump(d, open(f"{OUT}/{f}", "w"), indent=None if f == "interiors.json" else 1, sort_keys=True)
+        for f, d in (("interiors.json", data), ("furniture.json", furn), ("props.json", lib)): json.dump(d, open(f"{OUT}/{f}.{os.getpid()}", "w"), indent=None if f == "interiors.json" else 1, sort_keys=True); os.replace(f"{OUT}/{f}.{os.getpid()}", f"{OUT}/{f}")
+        swept = [n for n in ROOMS if (not ONLY or n in ONLY) and not {'SOLO_OGGETTI', 'SOLO_SCALE'} & set(os.environ)]
+        if swept: __import__('subprocess').run([sys.executable, os.path.join(os.path.dirname(HERE), 'art', 'interior_sweep.py'), OUT, OUT, *swept], check=True)      # pavimenti e porte liberi
 main()

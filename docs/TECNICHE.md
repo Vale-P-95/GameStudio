@@ -419,6 +419,40 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** 68 materiali controllati solo su tavole piatte. Un materiale nuovo sostituisce il vecchio, non si aggiunge.
 - **Dove sta:** [README della libreria](../assets/art/environments/library3d/README.md), PR 733.
 
+### Superfici con volume in metri veri per gli interni
+- **Origine:** inventata
+- **Stato:** in uso nelle 115 stanze (27/12). Costo sul PC da misurare.
+- **Problema:** l'atlante delle case (4K per tutto) su travi e muri vicini risultava sfocato o stirato: legno e intonaco sembravano carta stampata.
+- **Come funziona:** una texture a quattro strati con pendenza, altezza e tono. Il legno segue la direzione delle coordinate dell'atlante, ma la scala si misura sulla superficie, a passi di un'ottava, con le due misure mescolate vicino al limite. Pietra e intonaco usano il piano della parete. La luce cotta nei vertici non ha direzione: ogni mesh riceve dove stanno le due luci più forti e le finestre (`key_fire`, `key_lamp`, `key_day`) e il rilievo la prende di lato.
+- **Che cosa abbiamo imparato:** i lati dipinti con una sola riga dell'atlante non hanno una seconda direzione: va presa dallo spazio, o la trave si riempie di puntini. Le due direzioni cambiano passo ognuna per conto suo: vanno mescolate separate. Un parametro d'istanza nuovo va dichiarato per ultimo, o Godot lo confonde con quelli degli altri materiali.
+- **Memoria video:** 22,4 MB in BC7.
+- **Dove sta:** `tools/art/interior_volume.py`, `assets/art/shaders/interior_kit_body.gdshaderinc`, `_aim_bounce` in `interior_room.gd`.
+
+### Paesaggio dietro ai vetri
+- **Origine:** inventata
+- **Stato:** in uso in tutte le finestre degli interni (27/12).
+- **Problema:** le finestre mostravano un fondo giallo o bianco piatto.
+- **Come funziona:** la tavola approvata della terra copre circa 100 gradi; ogni punto del vetro la legge nella direzione dello sguardo, quindi il paesaggio scorre dietro al telaio quando si cammina. Un vetro ondulato e un'ombra al bordo la fondono con la stanza.
+- **Limiti:** è un quadro lontano: niente profondità tra alberi vicini e montagne, e l'ora del giorno cambia solo la luce.
+- **Memoria video:** 4,9 MB in BC7 per sette terre.
+- **Dove sta:** `tools/art/interior_views.py`, `assets/art/shaders/interior_window.gdshader`.
+
+### Raggio di luce con volume
+- **Origine:** inventata (sostituisce i tre nastri incrociati)
+- **Stato:** in uso negli interni (27/12). Costo sul PC da misurare.
+- **Problema:** i nastri si vedevano di taglio e finivano con un bordo netto accanto alla finestra (screenshot di Valerio).
+- **Come funziona:** una scatola obliqua per finestra; lo shader calcola quanta aria illuminata attraversa lo sguardo, otto campioni, fermandosi davanti ai mobili. Nasce piano dal vetro e si perde prima del pavimento.
+- **Dove sta:** `assets/art/shaders/interior_shaft.gdshader`, `_add_shaft` in `interior_room.gd`.
+
+### Spazzare un modello già illuminato
+- **Origine:** inventata
+- **Stato:** in uso (27/12)
+- **Problema:** migliaia di briciole, trucioli e ciuffi a terra erano dentro i modelli; rifare la luce di 115 stanze chiede giorni.
+- **Come funziona:** ogni pezzetto è una parte staccata della mesh. Lo script trova quelle piccole, a terra, lontane dai mobili, e toglie solo i loro triangoli: la luce nei vertici resta. Le frange dei tappeti (stoffa), le braci e la farina piatta restano.
+- **Che cosa abbiamo imparato:** riconoscere il muschio dal colore verde portava via cuscini, tappeti e mattonelle verdi. Il muschio si riconosce dal materiale; ciò che non ha spessore è dipinto sul pavimento e resta; ciò che parte più in alto di 4,5 cm è posato su qualcosa e resta. Dopo ogni passata si confrontano i pezzi tolti più lunghi di 19 cm con l'originale.
+- **Misurato:** 115 stanze in 40 secondi, cloud; circa 26.900 pezzetti tolti.
+- **Dove sta:** `tools/art/interior_sweep.py` e `.json`.
+
 ### Umore di luce delle stanze
 - **Stato:** in uso in tutte le 115 stanze (26/12). Costo sul PC da misurare.
 - **Problema:** di giorno le finestre non illuminavano quasi nulla, giorno e notte si somigliavano e tutto era dello stesso ambra; nelle tavole ci sono pozze calde, sole sul pavimento e angoli viola.

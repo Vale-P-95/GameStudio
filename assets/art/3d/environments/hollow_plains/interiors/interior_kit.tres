@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=12 format=3]
+[gd_resource type="ShaderMaterial" load_steps=13 format=3]
 
 [ext_resource type="Shader" path="res://assets/art/shaders/interior_kit.gdshader" id="1_kit"]
 [ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_village_kit/hp_village_kit_albedo.png" id="2_albedo"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_normal.png" id="8_gn"]
 [ext_resource type="Texture2DArray" path="res://assets/art/3d/environments/hollow_plains/interiors/interior_detail_albedo.png" id="9_da"]
 [ext_resource type="Texture2DArray" path="res://assets/art/3d/environments/hollow_plains/interiors/interior_detail_normal.png" id="10_dn"]
+[ext_resource type="Texture2DArray" path="res://assets/art/3d/environments/hollow_plains/interiors/interior_volume.png" id="11_vol"]
 
 [sub_resource type="ShaderMaterial" id="ink"]
 shader = ExtResource("5_ink")
@@ -28,3 +29,4 @@ shader_parameter/grain_albedo = ExtResource("7_ga")
 shader_parameter/grain_normal = ExtResource("8_gn")
 shader_parameter/detail_albedo = ExtResource("9_da")
 shader_parameter/detail_normal = ExtResource("10_dn")
+shader_parameter/volume = ExtResource("11_vol")

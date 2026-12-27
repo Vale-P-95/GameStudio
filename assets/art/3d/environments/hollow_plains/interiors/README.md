@@ -181,6 +181,11 @@ room.exit_entered.connect(func(target, body): pass)  # il livello decide dissolv
 - `interior_detail_albedo.png` e `interior_detail_normal.png`: cinque superfici ravvicinate (vimini, taglio del tronco, ferro battuto, lino, intonaco), una sotto l'altra,
   1024 px ciascuna. `interior_kit.gdshader` le posa in scala reale sopra le tinte delle stanze. Quattro vengono dal catalogo comune
   `assets/art/environments/materials/surfaces/`, il taglio del tronco è generato. Si rifanno con `tools/art/interior_detail.py`.
+- `interior_volume.png`: quattro superfici con volume (legno piallato, legno sbozzato, pietra lavorata, intonaco a frattazzo), 2 m per lato,
+  2048 px ciascuna: pendenza in rosso e verde, altezza in blu, tono in alfa. Lo shader le posa in metri veri: il legno segue la vena del pezzo,
+  pietra e intonaco il piano della parete. Si rifà con `tools/art/interior_volume.py`.
+- `interior_views.png`: il paesaggio di ogni terra dietro ai vetri, ritagliato dalle tavole approvate (`tools/art/interior_views.py`). Quale
+  terra e dove sta l'orizzonte: `VIEWS` in `interior_room.gd`.
 - `interior_kit.tres` (contorno seppia), `interior_foliage.tres` (foglie, due facce), `interior_glow.tres` (fiamme e vetri accesi).
 
 ## Rigenerare
@@ -191,6 +196,17 @@ con `bpy` 5.3. Usa `tools/blender/village_kit/`. Lo script controlla anche che o
 `tools/blender/hollow_plains_interior_masks.py` rifà le maschere di fuoco, macchie e rumore. `tools/godot/interior_bench.tscn` misura i tempi
 di quattro viste per stanza. Prima misura (GTX 1660 Super, 1920 x 1061): locanda 8,3-8,8 ms, carradore 3,8-5,0, forno 4,6-6,0, fucina 4,3-5,2,
 contro un limite di 16,7 ms.
+
+### Oggetti e pavimenti (regola di Valerio, 27/12/2026)
+
+Pavimento, porte e gradini liberi; un oggetto a terra solo se ha una funzione e sta fuori dal percorso.
+
+- `tools/blender/hollow_plains_interior_order.py` posa gli oggetti piccoli: al massimo una scena per piano (scrivere, mangiare, pestare le
+  erbe…), mai sui gradini, niente candele sui davanzali. A terra solo stivali vicino alla porta di casa e ceppi vicino al fuoco.
+- `SOLO_OGGETTI=1` davanti al comando qui sopra rifà soltanto gli oggetti sciolti di `interiors.json`, senza rifare i modelli né la luce.
+- `tools/art/interior_sweep.py` toglie dai modelli già illuminati briciole, trucioli, rametti e muschio a terra, e i pezzi che ingombrano
+  scritti in `tools/art/interior_sweep.json` (`take`: scatole in metri; `keep`: dove la polvere del mestiere resta; `moss`: via i ciuffi verdi; `flat`: via paglia e fogli calpestati).
+  Il generatore lo passa da solo alle stanze che ricostruisce.
 
 ### Tabelle che regolano le stanze
 

@@ -97,6 +97,10 @@ def lit(rm, G, Gp):
         g = np.minimum(G[a:b], 3).mean(0)*1.25; q = M.to_quaternion(); t = M.translation; out.append(dict(name=n, pos=[round(t.x, 3), round(t.z, 3), round(-t.y, 3)], quat=[round(q.x, 4), round(q.z, 4), round(-q.y, 4), round(q.w, 4)], fire=rd(g[:3]), day=rd(g[3:])))
     hole = getattr(rm, 'hole', None)                                                          # niente oggetti sciolti nel vano della scala
     if hole: out = [q for q in out if not (hole[0] < q['pos'][0] < hole[1] and hole[2] < -q['pos'][2] < hole[3])]
+    out = [q for q in out if q['pos'][1] < rm.info['size'][2]+.3]         # sopra il soffitto non arriva nessuno: erano i boccali di un piano tolto
+    try: plan = json.load(open(os.path.join(os.path.dirname(HERE), 'art', 'interior_sweep.json'))).get(rm.name, {})
+    except FileNotFoundError: plan = {}
+    out = [q for q in out if not any(all(b[i]-1e-3 <= q['pos'][i] <= b[i+3]+1e-3 for i in range(3)) for b in plan.get('take', []))]      # cio' che ingombra: interior_sweep.py toglie i pezzi fissi, qui gli oggetti
     rm.prop_data = out; rm.probe['data'] = [round(float(v), 3) for v in np.minimum(Gp.reshape(-1, 6, 6).mean(1), 3).ravel()]
 def write_props(export):
     """Esporta i modelli degli oggetti usati e aggiorna props.json."""

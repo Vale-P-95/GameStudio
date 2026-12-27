@@ -67,8 +67,64 @@ const RIBBON_SHARE := 0.6
 ## An opening on the floor (m) in the very middle of the room is a window whose place the data has
 ## lost (paper_loft, nr_tide_tower): it gets no beam.
 const LOWEST_SILL := 0.1
+## Longest beam in the air (m), how much wider than the pane its box is, and the twelve triangles of
+## the box: bits 1, 2 and 4 of a corner are its side across, over and along the beam.
+const SHAFT_LENGTH := 4.2
+const SHAFT_SPREAD := 1.3
+const SHAFT_BOX: Array[int] = [
+	0,
+	2,
+	1,
+	1,
+	2,
+	3,
+	4,
+	5,
+	6,
+	5,
+	7,
+	6,
+	0,
+	1,
+	4,
+	1,
+	5,
+	4,
+	2,
+	6,
+	3,
+	3,
+	6,
+	7,
+	0,
+	4,
+	2,
+	2,
+	4,
+	6,
+	1,
+	3,
+	5,
+	3,
+	7,
+	5
+]
+## What is seen from the windows: name of the light data of a land -> layer of interior_views.png
+## and height of the horizon in that painting, from the top. VIEW_LIGHT: how bright it is at midday.
+const VIEW_LIGHT := 1.2
+const VIEWS := {
+	"hollow_plains": [0, 0.42],
+	"stillmere": [1, 0.55],
+	"cedar_deep": [2, 0.72],
+	"eight_vales": [3, 0.45],
+	"narrows": [4, 0.40],
+	"floe": [5, 0.42],
+	"scrivenhold": [6, 0.40],
+}
 ## The colour tables of the lands visited so far: a table takes a tenth of a second.
 static var _grades: Dictionary[String, ImageTexture3D] = {}
+## The glass of the lands visited so far, each with its own landscape behind.
+static var _panes: Dictionary[String, ShaderMaterial] = {}
 
 ## Room built on _ready(). Leave empty to call build() by hand.
 @export var room_id: StringName
@@ -154,7 +210,9 @@ static func mood_of(id: StringName) -> Dictionary:
 		var land := load_data(MOOD_DIR.path_join(file))
 		var rooms: Dictionary = land.get("rooms", {})
 		if rooms.has(String(id)):
-			return (land.get("land", {}) as Dictionary).merged(rooms[String(id)], true)
+			var mood := (land.get("land", {}) as Dictionary).merged(rooms[String(id)], true)
+			mood["view"] = file.get_basename()
+			return mood
 	return {}
 
 
@@ -210,6 +268,24 @@ static func dress(node: Node) -> void:
 			mesh.set_surface_override_material(i, picked)
 
 
+## Puts the landscape of `land` (see VIEWS) behind the windows of `node`, already dressed. `day` is
+## how much the light data lifts the daylight on the walls: the land outside does not need it.
+static func _open_view(node: Node, land: String, day: float) -> void:
+	var glass := load(ASSET_DIR + "/interior_window.tres") as ShaderMaterial
+	var key := "%s %.2f" % [land, day]
+	if not _panes.has(key):
+		var view: Array = VIEWS.get(land, VIEWS["hollow_plains"])
+		var pane := glass.duplicate() as ShaderMaterial
+		pane.set_shader_parameter(&"land", view[0])
+		pane.set_shader_parameter(&"horizon", view[1])
+		pane.set_shader_parameter(&"energy", VIEW_LIGHT / maxf(day, 0.1))
+		_panes[key] = pane
+	for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		for i in mesh.mesh.get_surface_count():
+			if mesh.get_surface_override_material(i) == glass:
+				mesh.set_surface_override_material(i, _panes[key])
+
+
 ## Builds the room `id` from `data`. Returns false when the room or its model is missing.
 func build(id: StringName, data: Dictionary) -> bool:
 	var room: Dictionary = data.get("rooms", {}).get(String(id), {})
@@ -224,6 +300,7 @@ func build(id: StringName, data: Dictionary) -> bool:
 	_model.name = "Model"
 	add_child(_model)
 	dress(_model)
+	_open_view(_model, String(_mood.get("view", "hollow_plains")), float(_mood.get("day", 1.0)))
 	var lamps := _model.find_child("Lamps", true, false) as VisualInstance3D
 	if lamps != null:
 		lamps.layers = LAMP_RENDER_LAYER
@@ -252,8 +329,38 @@ func build(id: StringName, data: Dictionary) -> bool:
 	shade *= float(_mood.get("shade_level", 0.0))
 	for mesh in _glowing:
 		mesh.set_instance_shader_parameter(&"shade", shade)
+	_aim_bounce(room)
 	set_daylight(daylight_color, daylight)
 	return true
+
+
+## Tells the surfaces where the bounced light comes from (the two strongest lights and the middle
+## of the windows): baked light has no direction, and without one their relief would not show.
+func _aim_bounce(room: Dictionary) -> void:
+	var lamps: Array = room["lights"].duplicate()
+	lamps.sort_custom(
+		func(a: Dictionary, b: Dictionary) -> bool: return float(a["energy"]) > float(b["energy"])
+	)
+	var keys: Dictionary[StringName, Vector4] = {}
+	var names: Array[StringName] = [&"key_fire", &"key_lamp"]
+	for i in mini(lamps.size(), names.size()):
+		keys[names[i]] = _key(_vector(lamps[i]["pos"]))
+	var middle := Vector3.ZERO
+	var glass := 0.0
+	for window: Dictionary in room.get("windows", []):
+		var area := float(window["size"][0]) * float(window["size"][1])
+		middle += _vector(window["pos"]) * area
+		glass += area
+	if glass > 0.0:
+		keys[&"key_day"] = _key(middle / glass)
+	for mesh in _glowing:
+		for key: StringName in keys:
+			mesh.set_instance_shader_parameter(key, keys[key])
+
+
+func _key(spot: Vector3) -> Vector4:
+	var at := to_global(spot) if is_inside_tree() else transform * spot
+	return Vector4(at.x, at.y, at.z, 1.0)
 
 
 ## The walls and the ceiling as they are drawn, for the camera alone (see CameraWalls).
@@ -534,6 +641,8 @@ func _add_daylight(windows: Array) -> void:
 	var cookie := load(ASSET_DIR + "/interior_window_cookie.png") as Texture2D
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for channel in 4:
+		tool.set_custom_format(channel, SurfaceTool.CUSTOM_RGBA_FLOAT)
 	for i in windows.size():
 		var center := _vector(windows[i]["pos"])
 		var inward := _vector(windows[i]["dir"])
@@ -543,7 +652,7 @@ func _add_daylight(windows: Array) -> void:
 		# Hatches and skylights may be written with their outer side: light comes down all the same.
 		inward.y = -absf(inward.y) if absf(inward.y) > 0.3 else inward.y
 		var fall := (inward + Vector3.DOWN * slope).normalized()
-		_add_shaft(tool, center + inward * 0.10, fall, size, i)
+		_add_shaft(tool, center, inward.normalized(), fall, size, i)
 		var spot := SpotLight3D.new()
 		spot.name = "Daylight%d" % i
 		spot.light_projector = cookie
@@ -555,7 +664,6 @@ func _add_daylight(windows: Array) -> void:
 		_day_lights.append(spot)
 		var top := center + inward * 0.12
 		spot.look_at_from_position(top, top + fall, _sideways(fall).cross(fall))
-	tool.generate_normals()
 	var shafts := MeshInstance3D.new()
 	shafts.name = "Shafts"
 	shafts.mesh = tool.commit()
@@ -570,21 +678,34 @@ func _sideways(fall: Vector3) -> Vector3:
 	return Vector3.RIGHT if absf(fall.y) > 0.98 else fall.cross(Vector3.UP).normalized()
 
 
-## Three crossed ribbons that widen from the pane to the floor.
-func _add_shaft(tool: SurfaceTool, top: Vector3, fall: Vector3, size: Vector2, seed: int) -> void:
-	var length := minf((top.y + size.y * 0.3) / maxf(0.1, -fall.y), 4.2)
+## The box of air lit by one window, from the pane to the floor: interior_shaft.gdshader measures
+## how much of it the sight crosses. Every corner carries the axes of the beam and its size (m).
+func _add_shaft(
+	tool: SurfaceTool, top: Vector3, inward: Vector3, fall: Vector3, size: Vector2, seed: int
+) -> void:
+	var length := minf((top.y + size.y * 0.3) / maxf(0.1, -fall.y), SHAFT_LENGTH)
 	var side := _sideways(fall)
-	var up := side.cross(fall).normalized()
-	for k in 3:
-		var angle := PI * float(k) / 3.0 + 0.26
-		var across := (side * cos(angle) * size.x + up * sin(angle) * size.y) * 0.5
-		var foot := top + fall * length
-		var corners := [top - across, top + across, foot + across * 1.35, foot - across * 1.35]
-		var uvs := [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
-		for index: int in [0, 1, 2, 0, 2, 3]:
-			tool.set_color(Color(fmod(seed * 0.37 + k * 0.21, 1.0), 0.0, 0.0))
-			tool.set_uv(uvs[index])
-			tool.add_vertex(corners[index])
+	var over := side.cross(fall).normalized()
+	# A tall pane looks lower to the light that comes down through it.
+	var half := Vector2(size.x, size.y * maxf(0.35, Vector2(fall.x, fall.z).length())) * 0.5
+	var way_in := Vector2(over.dot(inward), fall.dot(inward))
+	var corners: Array[Vector3] = []
+	for corner in 8:
+		corners.append(
+			Vector3(
+				half.x * SHAFT_SPREAD * (1.0 if corner & 1 else -1.0),
+				half.y * SHAFT_SPREAD * (1.0 if corner & 2 else -1.0),
+				length if corner & 4 else 0.0
+			)
+		)
+	for index: int in SHAFT_BOX:
+		var at := corners[index]
+		tool.set_uv(way_in)
+		tool.set_custom(0, Color(at.x, at.y, at.z, fmod(seed * 0.37, 1.0)))
+		tool.set_custom(1, Color(side.x, side.y, side.z, half.x))
+		tool.set_custom(2, Color(over.x, over.y, over.z, half.y))
+		tool.set_custom(3, Color(fall.x, fall.y, fall.z, length))
+		tool.add_vertex(top + side * at.x + over * at.y + fall * at.z)
 
 
 func _add_dust(room: Dictionary) -> void:
