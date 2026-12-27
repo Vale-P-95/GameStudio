@@ -158,6 +158,13 @@ static func _add_ground_marks(holder: Node3D) -> void:
 	smear.shader = CreatureMark.SMEAR_SHADER
 	_add_mesh(holder, "Smear", PlaneMesh.new(), smear)
 
+	for kicked: Array in [["KickDust", EarthKick.make_dust()], ["Crumbs", EarthKick.make_crumbs()]]:
+		var burst: GPUParticles3D = kicked[1]
+		burst.name = kicked[0]
+		burst.one_shot = false
+		burst.emitting = true
+		holder.add_child(burst)
+
 
 static func _add_weather(holder: Node3D) -> void:
 	var drops := RainWeather._make_drops()

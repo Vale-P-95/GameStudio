@@ -26,6 +26,7 @@
 [ext_resource type="Script" path="res://src/gameplay/player/player_sounds.gd" id="22_sounds"]
 [ext_resource type="Script" path="res://src/gameplay/combat/combat_feedback.gd" id="24_feedback"]
 [ext_resource type="Script" path="res://src/gameplay/player/low_health_sounds.gd" id="23_low"]
+[ext_resource type="Script" path="res://src/gameplay/player/ground_traces.gd" id="31_traces"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_marker"]
 shading_mode = 0
@@ -214,6 +215,10 @@ player = NodePath("..")
 
 [node name="PlayerSounds" type="Node" parent="."]
 script = ExtResource("22_sounds")
+
+[node name="GroundTraces" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("31_traces")
+player = NodePath("..")
 
 [node name="LowHealthSounds" type="Node" parent="."]
 script = ExtResource("23_low")

@@ -61,6 +61,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
 | Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
+| Terriccio e polvere sotto i passi di corsa | inventata | in uso | ogni piede che tocca terra alza zolle e polvere del colore di quel suolo; niente su erba, pietra, neve e sotto la pioggia | [scheda](#terriccio-e-orme-bagnate) |
+| Orme bagnate all'uscita dall'acqua | inventata | in uso | 12 decalcomanie riusate a turno, che si asciugano in 22 s | [scheda](#terriccio-e-orme-bagnate) |
 | Orme disegnate lungo i giri dei paesani | inventata | in uso a Floe | le piste dicono dove si cammina, senza calcoli mentre si gioca | [scheda](#orme-disegnate-lungo-i-giri-dei-paesani) |
 | Erba che sente chi passa | adattata | spenta | manca la prova in uno scontro vero | [scheda](#terreno-che-sente-chi-passa) |
 | Acqua sotto un villaggio | adattata | in uso | palafitte con i piedi nell'acqua | [scheda](#acqua-sotto-un-villaggio) |
@@ -786,6 +788,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** da 3 a 8 disegni in più a terra. Millisecondi sul PC da misurare.
 - **Limiti:** gli stormi non evitano i monti: l'altezza si sceglie nei dati.
 - **Dove sta:** `src/levels/life/`.
+
+### Terriccio e orme bagnate
+- **Stato:** in uso in ogni terra che ha suoli di terra o sabbia (non a Floe, che ha solo neve, ghiaccio e pietra).
+- **Problema:** Wren correva sulla terra senza muoverla, e usciva dall'acqua con gli stivali asciutti (richiesta di Valerio, 27/12).
+- **Come funziona:** `FootContacts`, che già dà il suono dei passi, ora dice anche dove e quale piede: suono, polvere e orma partono insieme. `GroundUnderfoot` legge lo strato dipinto sotto il piede e ne dà polvere, zolle, orme e colore. Il terriccio sono tre emettitori doppi (zolle che ricadono, velo che resta) riusati a turno: un passo non crea nulla. Dopo l'acqua, da 6 a 12 passi lasciano un'orma secondo la profondità, sempre più chiara; finché le suole sono bagnate la polvere non si alza.
+- **Come si usa:** è nel giocatore (nodo `GroundTraces`, con le sue manopole). Un suolo nuovo si aggiunge a `GroundUnderfoot.SOILS` con il nome dello strato.
+- **Misurato:** cloud, solo aspetto e test. Per costruzione: al massimo 96 particelle e 12 decalcomanie, circa 0,3 MB di texture. Millisecondi **non misurati** sul PC.
+- **Scartato:** la polvere di `SkidDust` per i passi: con pochi sbuffi si vedono i cerchietti di cui è fatta. Lì restano 40 sbuffi e funziona. La mappa di `FootprintField` per le orme: il terreno non la legge ancora.
+- **Limiti:** le impronte sono dell'acqua, non solchi; sulla pietra non restano; nel cloud il suolo di Terrain3D fa cadere lavapipe, quindi le foto usano una maglia con la stessa forma e le stesse texture.
+- **Dove sta:** `src/gameplay/player/ground_traces.gd`, `src/levels/dressing/ground_underfoot.gd`, `src/vfx/earth_kick.gd`, `src/vfx/wet_print.gd`, `assets/art/shaders/earth_dust.gdshader`; prova `tools/godot/ground_traces_shots.tscn`; [tavola](../production/qa/evidence/player-feel/terriccio_orme_2026-12-27.jpg).
 
 ## Tecniche pronte ma spente
 

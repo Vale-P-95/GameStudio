@@ -6,6 +6,8 @@ extends Node
 
 ## A foot came down.
 signal planted
+## The same footfall, with the place of the toes in the world and whose foot it is.
+signal landed(at: Vector3, left: bool)
 
 ## Physics frames of history that give the low and high of each foot (1 s).
 const WINDOW := 60
@@ -24,6 +26,8 @@ var _feet := PackedInt32Array()
 var _history: Array[PackedFloat32Array] = []
 var _lifted: Array[bool] = []
 var _since := 1.0
+## The foot of the last footfall, an index in `_feet`.
+var _down := 0
 
 
 ## The bones that touch the ground: the toes, or the feet without toes.
@@ -75,6 +79,15 @@ func _physics_process(delta: float) -> void:
 		heights.append((to_body * _skeleton.get_bone_global_pose(bone).origin).y)
 	if feed(heights, delta):
 		planted.emit()
+		var bone := _feet[_down]
+		var at := _skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin
+		landed.emit(at, is_left(_skeleton.get_bone_name(bone)))
+
+
+## True for the bones of the left side: `toe.L`, `foot_l`, `LeftFoot`.
+static func is_left(bone: String) -> bool:
+	var said := bone.to_lower()
+	return said.contains("left") or said.ends_with(".l") or said.ends_with("_l")
 
 
 ## Takes the height of every foot this frame; true when one just came down.
@@ -100,6 +113,7 @@ func feed(heights: PackedFloat32Array, delta: float) -> bool:
 		elif _lifted[i] and heights[i] < low + span * PLANT:
 			_lifted[i] = false
 			down = true
+			_down = i
 	if down and _since >= min_gap:
 		_since = 0.0
 		return true

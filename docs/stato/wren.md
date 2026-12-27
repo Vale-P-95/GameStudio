@@ -4,6 +4,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - Wren nuovo in 3D (D-066), volto e capelli rifiniti, salto, capriola e frenata da movimento catturato, piedi a terra.
+- **Terriccio e orme bagnate (27/12):** correndo su terra o sabbia si alzano zolle e polvere; usciti dall'acqua restano orme bagnate per 6-12 passi ([scheda](../TECNICHE.md#terriccio-e-orme-bagnate)). Millisecondi da misurare sul PC.
 
 ## Decisioni e perché
 - Difetti rimandati da Valerio (24/12): balestra davanti al viso, asta che attraversa il corpo, scatto delle armi nuove, sei vestiti col corpo vecchio.

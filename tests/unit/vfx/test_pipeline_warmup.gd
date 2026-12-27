@@ -25,6 +25,8 @@ func test_every_effect_has_a_sample() -> void:
 		"InkSparks",
 		"Shaft",
 		"Trail",
+		"KickDust",
+		"Crumbs",
 	]:
 		assert_object(samples.get_node_or_null(label)).override_failure_message(label).is_not_null()
 
