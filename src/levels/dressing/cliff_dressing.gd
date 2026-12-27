@@ -49,7 +49,8 @@ var _placed: Dictionary[String, int] = {}
 ## thickness of the faces), folds (0-1, see
 ## the shader), skip (areas [x0, x1, z0, z1] with walls of their own), under_rim (true: no
 ## face rises over the ground behind the wall), flush (areas [x0, x1, z0, z1] where the faces
-## sink until their tops meet the ground behind them), library, library_metres, library_depth
+## sink until their tops meet the ground behind them), steeper (areas [x0, x1, z0, z1, min_slope]
+## where only steeper ground is rock), library, library_metres, library_depth
 ## (rock of the library over the faces, see LibraryRock).
 ## `height_at` is a Callable(x, z) -> float.
 func build(
@@ -103,12 +104,13 @@ func _find_places(groups: Dictionary[String, Array]) -> void:
 			var z := -_half + (j + rng.randf()) * SEARCH_STEP
 			var rise := _rise(x, z)
 			var slope := rise.length()
-			if slope > steep:
+			var least := _least_slope(Vector3(x, 0.0, z), steep)
+			if slope > least:
 				walls.append(Vector3(x, slope, z))
 			elif slope > 0.04:
 				# The foot of a wall: gentle here, steep a few metres uphill.
 				var up := Vector2(x, z) + rise / slope * 5.0
-				if _rise(up.x, up.y).length() > steep:
+				if _rise(up.x, up.y).length() > least:
 					feet.append(Vector3(x, slope, z))
 	_shuffle(walls, rng)
 	_shuffle(feet, rng)
@@ -159,6 +161,14 @@ func _flush(model: String, at: Vector3, size: float) -> float:
 			var back := Vector2(at.x, at.z) + up * deep * share + side * box.size.x * size * across
 			low = minf(low, float(_height_source.call(back.x, back.y)))
 	return box.end.y * size - (low - here) - RIM_OVER
+
+
+## Rise over run from which the ground is rock at a spot: `steeper` has turf on its lesser banks.
+func _least_slope(at: Vector3, usual: float) -> float:
+	for area: Array in _spec.get("steeper", []):
+		if at.x > area[0] and at.x < area[1] and at.z > area[2] and at.z < area[3]:
+			return maxf(usual, float(area[4]))
+	return usual
 
 
 ## True when `at` lies in one of the areas [x0, x1, z0, z1] listed under `key`.
