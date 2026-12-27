@@ -37,6 +37,8 @@ const SHELF := "wet_rock"
 const NOISE_SIZE := 512
 ## Ground read around the area, for the slope and the softened heights (m).
 const MARGIN := 3
+## The skin thins out over this much ground before paving and dry flats (m).
+const EDGE := 3.5
 
 var _corner := Vector2i.ZERO
 var _wide := 0
@@ -46,7 +48,8 @@ var _soft := PackedFloat32Array()
 
 
 ## Lays the skin inside `area` (x, z in metres), leaving out the paved rectangles
-## [x0, z0, x1, z1]. `height_at` takes x and z and returns the ground height.
+## [x0, z0, x1, z1], with no straight cut along them. `height_at` takes x and z and returns the
+## ground height.
 func build(area: Rect2i, height_at: Callable, sea: float, paved: Array) -> void:
 	_read_ground(area, height_at, sea)
 	var noise := _noise()
@@ -54,8 +57,13 @@ func build(area: Rect2i, height_at: Callable, sea: float, paved: Array) -> void:
 	var line := _line_material(noise)
 	for cx in range(area.position.x, area.end.x, CHUNK):
 		for cz in range(area.position.y, area.end.y, CHUNK):
-			_add_sheet(_chunk(Vector2i(cx, cz), sea, paved), skin)
-			_add_sheet(_line_chunk(Vector2i(cx, cz), sea, paved), line)
+			var here := Rect2(cx, cz, CHUNK, CHUNK).grow(EDGE)
+			var near := paved.filter(
+				func(r: Array) -> bool:
+					return here.intersects(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]))
+			)
+			_add_sheet(_chunk(Vector2i(cx, cz), sea, near), skin)
+			_add_sheet(_line_chunk(Vector2i(cx, cz), sea, near), line)
 	_heights.clear()
 	_soft.clear()
 
@@ -133,6 +141,7 @@ func _chunk(corner: Vector2i, sea: float, paved: Array) -> ArrayMesh:
 			for i in _fold(cells):
 				var rise := _rise(cells[i])
 				surface.set_normal(Vector3(-rise.x, 1.0, -rise.y).normalized())
+				surface.set_uv(Vector2(_off_paving(cells[i], paved), 0.0))
 				surface.add_vertex(_at(cells[i], sea + _heights[cells[i]] + LIFT))
 			count += 1
 	if count == 0:
@@ -178,6 +187,19 @@ func _line_chunk(corner: Vector2i, sea: float, paved: Array) -> ArrayMesh:
 		return null
 	surface.index()
 	return surface.commit()
+
+
+## 0 at the rim of the nearest paved or dry rectangle, 1 from EDGE metres away on.
+func _off_paving(cell: int, paved: Array) -> float:
+	var at := Vector2(_corner.x + cell % _wide, _corner.y + floori(float(cell) / _wide))
+	var nearest := EDGE
+	for rect: Array in paved:
+		var away := Vector2(
+			maxf(maxf(rect[0] - at.x, at.x - rect[2]), 0.0),
+			maxf(maxf(rect[1] - at.y, at.y - rect[3]), 0.0)
+		)
+		nearest = minf(nearest, away.length())
+	return nearest / EDGE
 
 
 func _is_paved(x: int, z: int, paved: Array) -> bool:

@@ -82,7 +82,7 @@ def cl_palisade(mb, R, a, b, h0, h1, k):
         with tint(mb, R.choice((CL_WOOD, CL_WOOD, CL_WOOD2, '#9A744E'))):
             log(mb, R, (p.x, p.y, -.6), (p.x+R.uniform(-.03, .03), p.y+R.uniform(-.02, .02), h), r, r*.9, wob=.13, seg=3, ends=(0, 1))
     d = (b-a).normalized(); n = Vector((d.y, -d.x, 0))
-    for z in (.95, min(h0, h1)-.42):
+    for z in (.62, min(h0, h1)-.28):
         with tint(mb, CL_WOOD2): log(mb, R, a+n*.13+Vector((0, 0, z)), b+n*.13+Vector((0, 0, z+R.uniform(-.05, .05))), .06, .055, wob=.12)
         for t in (.06, .94): p = a.lerp(b, t)+n*.13; cl_wrap(mb, p.x, p.y, z, .085, 3)
 
@@ -129,8 +129,9 @@ def coast_far_landing(R):
     cl_rail(mb, R, [(2.33, .1, T), (2.3, -1.15, T), (sx1+.14, -2.55, F+.30)], .13)
     cord(mb, [Vector((.20, -1.36, F+.49)), Vector((.30, -1.55, F+.18)), Vector((.42, -1.50, F+.02)), Vector((.62, -1.30, F-.10))], .028)
     rope_coil(mb, R, -.28, -.82, F+.01, .23, 2)
-    # parete di pali, sul fondo e sul fianco sinistro
-    cl_palisade(mb, R, (-2.45, 1.64), (1.12, 1.66), 2.55, 2.15, 17); cl_palisade(mb, R, (-2.5, -.15), (-2.5, 1.5), 1.75, 2.5, 8)
+    # parapetto di pali contro la risacca, alto al petto: dal pontile si vede la pedana, non un muro
+    cl_palisade(mb, R, (-2.45, 1.64), (1.12, 1.66), 1.68, 1.46, 17); cl_palisade(mb, R, (-2.5, -.15), (-2.5, 1.5), 1.34, 1.66, 8)
+    with tint(mb, CL_WOOD2): log(mb, R, (-2.5, 1.44, 2.10), (-.42, 1.44, 2.12), .058, .052, wob=.1)      # traversa delle reti fra i montanti della gronda
     # gronda di assi sull'angolo, con la lanterna
     for x in (-2.36, -.55):
         with tint(mb, CL_WOOD2):
@@ -149,8 +150,9 @@ def coast_far_landing(R):
     lantern(mb, R, -.62, .90, 1.95)
     # reti ocra e verde sulla parete
     cl_net(mb, R, -1.82, 1.46, 1.98, CL_OCRA, .36, 1.35); cl_net(mb, R, -1.12, 1.46, 2.06, CL_GREEN, .32, 1.45)
-    cl_net(mb, R, .12, 1.46, 1.90, CL_GREEN, .34, 1.15); cl_net(mb, R, .78, 1.46, 1.78, CL_OCRA, .30, 1.0)
-    cl_net(mb, R, -2.29, .55, 1.72, CL_OCRA, .28, 1.0, 90)
+    cl_net(mb, R, .12, 1.46, 1.42, CL_GREEN, .34, .78); cl_net(mb, R, .78, 1.46, 1.36, CL_OCRA, .30, .72)
+    cl_net(mb, R, -.42, 1.82, 1.44, CL_OCRA, .36, 1.05, 180); cl_net(mb, R, -1.72, 1.80, 1.50, CL_GREEN, .32, .95, 180)   # il lato verso il pontile
+    cl_net(mb, R, -2.29, .55, 1.34, CL_OCRA, .28, .72, 90)
     # barili, ceste, cassa
     cl_barrel(mb, R, -2.12, -.02, F, .29, .76); cl_barrel(mb, R, -2.08, .66, F, .26, .66, 40); cl_barrel(mb, R, -.45, 1.22, F, .25, .66, 15)
     coast_basket(mb, R, -1.55, .08, F, .30, .30)
@@ -164,7 +166,7 @@ def coast_far_landing(R):
     tufts(mb, R, [(-2.35, -.65), (-2.3, 1.3), (-.9, 1.45), (1.45, 1.35), (1.85, .85), (2.3, .45), (-.55, -1.25), (2.15, -.7), (-1.9, -1.25)], .7)
     flowers(mb, R, [(1.75, .7), (-.75, -1.18), (2.2, -.55)], '#F4F0DA')
     boxes = [((x0, y0, zb), (x1, y1, F)), ((sx0, y0-1.36, zb), (sx1, y0, F), -.24, F),
-             ((-2.62, 1.52, F), (1.25, 1.8, 2.4)), ((-2.65, -.25, F), (-2.38, 1.52, 2.2)), ((-2.42, -.32, F), (-1.82, .95, 1.15)), ((-1.88, -.24, F), (-1.24, .4, .85)),
+             ((-2.62, 1.52, F), (1.25, 1.8, 1.7)), ((-2.65, -.25, F), (-2.38, 1.52, 1.6)), ((-2.42, -.32, F), (-1.82, .95, 1.15)), ((-1.88, -.24, F), (-1.24, .4, .85)),
              ((-1.9, .8, F), (-1.3, 1.45, .9)), ((-.72, .95, F), (.82, 1.5, 1.05)), ((.85, .75, F), (1.4, 1.3, .9)), ((1.4, .65, F), (2.7, 2.1, 1.6)),
              ((.04, -1.33, F), (.32, -1.04, 1.5)), ((x0, -1.3, F), (.1, -1.1, 1.2)), ((2.2, -1.25, F), (2.45, .2, 1.2))]
     return mb, boxes

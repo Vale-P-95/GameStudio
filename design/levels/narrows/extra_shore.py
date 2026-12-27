@@ -77,3 +77,16 @@ _shore_objects = objects
 
 def objects(ground):
     return _shore_objects(ground) + [dict(k=k, x=x, z=z, yaw=yaw, zone="shore", y=round(ground(x, z) - 0.06, 2)) for k, x, z, yaw in BOATS]
+
+
+# la terrazza dell'argano (narrows-dettagli-3-angoli): lastricato a quota 12, a filo del terreno a monte; il gancio sporge oltre
+# il ciglio, sopra le barche. x, z del centro; l'argano sta sul lato della scala grande
+YARD, YARD_LEVEL, YARD_HIGH = (44.0, 54.4), 12.0, 1.35
+MOVE.append((("coast_yard_winch", 42.6, 52.5), dict(x=41.9, z=52.6, yaw=180.0, y=YARD_LEVEL)))
+CLEAR += [(42.0, 52.4, 3.4), (46.0, 52.4, 3.4), (42.0, 56.4, 3.4), (46.0, 56.4, 3.4)]
+REMOVE += [("coast_succulent", 47.56, 52.36), ("coast_lavender", 42.92, 57.73)]             # crescevano dove ora c'e' il lastricato
+_boat_objects = objects
+
+
+def objects(ground):
+    return _boat_objects(ground) + [dict(k="coast_winch_terrace", x=YARD[0], z=YARD[1], yaw=-90.0, zone="shore", y=round(YARD_LEVEL - YARD_HIGH, 2))]

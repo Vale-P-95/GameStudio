@@ -159,6 +159,7 @@
   "coast_garden_greenhouse": {"kit": "coast_garden_greenhouse", "shape": "", "size": [3.1, 2.8, 3.8], "collide": "kit", "visible_to": 110, "shadow": true, "steps": [11, 28]},
   "coast_brim_flowers": {"kit": "coast_brim_flowers", "shape": "", "size": [3.4, 1.0, 1.8], "collide": "none", "visible_to": 110, "shadow": true, "steps": [11, 28]},
   "coast_late_lamp_post": {"kit": "coast_late_lamp_post", "shape": "", "size": [0.5, 2.7, 0.9], "collide": "kit", "visible_to": 220, "shadow": true, "steps": [16, 45]},
-  "coast_harbour_climb": {"kit": "coast_harbour_climb", "shape": "", "size": [4.3, 7.4, 10.7], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [18, 45]}
+  "coast_harbour_climb": {"kit": "coast_harbour_climb", "shape": "", "size": [4.3, 7.4, 10.7], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [18, 45]},
+  "coast_winch_terrace": {"kit": "coast_winch_terrace", "shape": "", "size": [10.1, 6.0, 9.1], "collide": "kit", "visible_to": 260, "shadow": true, "steps": [20, 50]}
  }
 }

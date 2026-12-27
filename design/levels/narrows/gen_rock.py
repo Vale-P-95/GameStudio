@@ -24,6 +24,7 @@ import rock_sculpt as rock  # noqa: E402
 
 OUT = HERE.parents[2] / "assets/art/3d/environments/narrows/narrows_rock_walls"
 DATA = HERE.parents[2] / "src/levels/narrows/data/narrows_boulders.json"
+YARD = (39.9, 50.2, 48.1, 58.7)                       # lastricato dell'argano (coast_winch_terrace)
 ROCKS = 6
 # la grotta di Scilla: bocca nella rupe est sopra g.CAVE (asse z), soglia, mezza larghezza, imposta e freccia dell'arco (m)
 MOUTH = dict(z=g.CAVE[1], floor=22.0, wide=5.6, spring=26.6, rise=6.8)
@@ -237,8 +238,8 @@ def main():
         rng = np.random.default_rng(SEED)
         for n in range(ROCKS):
             rock.write_glb(OUT / f"boulder_{n}.glb", *rock.boulder(rng))
-        x0, z0, x1, z1 = porto.SANDY
-        spots = [b for b in boulders(land) if not (x0 < b[1] < x1 and z0 < b[3] < z1)]      # si tolgono dopo la semina, cosi' gli altri restano dove sono
+        bare = (porto.SANDY, YARD)
+        spots = [b for b in boulders(land) if not any(x0 < b[1] < x1 and z0 < b[3] < z1 for x0, z0, x1, z1 in bare)]      # si tolgono dopo la semina, cosi' gli altri restano dove sono
         rock.write_boulders(DATA, "gen_rock.py", spots)
         print("ok:", len(spots), "massi")
 

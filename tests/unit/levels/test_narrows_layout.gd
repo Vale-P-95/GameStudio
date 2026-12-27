@@ -9,6 +9,12 @@ const FIRST_TERRACE := 15.85
 const SHELF := 38.4
 ## The sandbar stays at most this far above the sea (m).
 const BAR_FREEBOARD := 1.0
+## Terrace of the winch (late_narrows_argano.py): paving above its origin, half its depth, and how
+## far the foot and the hook of the winch stand from its middle (m).
+const YARD_PAVING := 1.35
+const YARD_HALF_DEPTH := 3.9
+const WINCH_FOOT := 1.72
+const WINCH_REACH := 2.25
 
 
 func _layout() -> StillmereLayout:
@@ -105,3 +111,15 @@ func test_the_stilt_houses_stand_in_the_water_and_the_pans_on_dry_ground() -> vo
 	for kind: String in kinds:
 		assert_int(seen.get(kind, 0)).override_failure_message(kind).is_greater(0)
 		assert_bool(ResourceLoader.exists(KIT + "%s/%s.glb" % [kind, kind])).is_true()
+
+
+func test_the_winch_stands_on_its_terrace_and_hangs_its_hook_over_the_beach() -> void:
+	var placed: Dictionary[String, Dictionary] = {}
+	for item: Dictionary in _layout().data["objects"]:
+		placed[String(item["k"])] = item
+	var yard := placed["coast_winch_terrace"]
+	var winch := placed["coast_yard_winch"]
+	assert_float(float(winch["y"])).is_equal_approx(float(yard["y"]) + YARD_PAVING, 0.03)
+	var edge := float(yard["x"]) - YARD_HALF_DEPTH
+	assert_float(float(winch["x"]) - WINCH_FOOT).is_greater_equal(edge)
+	assert_float(float(winch["x"]) - WINCH_REACH).is_less(edge - 0.3)

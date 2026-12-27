@@ -25,7 +25,7 @@ GATES = [CLIMB_Z, 36.9, 55.4, 31.0]                 # dove una scala arriva sul 
 WARM = "#FFB058"
 CLEAR, LAMPS, SMOKES = [], [], []                            # li riempie objects(): dipendono dalle quote
 # due attrezzi del cortile delle reti che stavano sul passo della scala grande
-MOVE = [(("coast_wall_hangingbox", 46, 47.6), dict(x=47.0, z=52.6)), (("coast_tool_mallet", 44.4, 48.2), dict(x=45.4, z=51.0)), (("coast_tool_trap", 37, 48.6), dict(x=36.4, z=50.8))]
+MOVE = [(("coast_wall_hangingbox", 46, 47.6), dict(x=47.0, z=52.6)), (("coast_tool_mallet", 44.4, 48.2), dict(x=44.9, z=51.4, y=12.0)), (("coast_tool_trap", 37, 48.6), dict(x=36.4, z=50.8))]
 
 
 class Road:
@@ -128,7 +128,6 @@ def objects(ground):
     for i, z, up, kind, s in GREEN:                          # orti e cespugli fra le case, coricati sul pendio
         x, z_, _ = streets[i].at(z, -up)
         slope(kind, x, z_, s)
-    put("coast_yard_crates", 46.6, 55.2, 60)                 # cio' che l'argano ha appena tirato su
     for kind, x, z in (("coast_terrace_lemon", 107.9, -11.0), ("coast_terrace_thrift", 104.9, -11.2)):  # vasi attorno alla panca della vedetta
         put(kind, x, z, -90, 38.6)
     put("coast_fish_stall", 81.3, -25.0, 90, 32.1)           # in piazza: sui vicoli, larghi 3,3 m, chiudeva la scala di una casa

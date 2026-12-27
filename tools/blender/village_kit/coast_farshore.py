@@ -49,7 +49,7 @@ def stilt_house_b(R): return _stilt_house(R, 2.45, 3.15, True)
 
 def _salt_crust(mb, R, x0, x1, y0, y1, z, k):
     for _ in range(L3(k, k//2, 0)):
-        x, y = R.uniform(x0, x1), R.uniform(y0, y1); s = R.uniform(.025, .075)
+        x, y = R.uniform(x0, x1), R.uniform(y0, y1); s = R.uniform(.014, .046)
         a = R.uniform(0, 6.28); c, d = math.cos(a)*s, math.sin(a)*s; e = R.uniform(.7, 1.3)          # cristallo: ottaedro schiacciato, 8 triangoli
         V_ = [(x+c, y+d, z), (x-d*e, y+c*e, z), (x-c, y-d, z), (x+d*e, y-c*e, z), (x, y, z+s*.75), (x, y, z-s*.3)]
         with tint(mb, R.choice((SALT, SALT_HI, '#E8E2D4'))): mb.add(V_, [f for i in range(4) for f in ((i, (i+1) % 4, 4), ((i+1) % 4, i, 5))], [uv(PLASTER, .2+.15*i, .4) for i in range(6)], [1., .96, 1.02, .94, 1.12, .8], smooth=False)
@@ -69,14 +69,9 @@ def _pans(mb, R, nx, ny):
     with tint(mb, CLAY): quad(mb, [(x0-.32, y0-.32, .015), (-x0+.32, y0-.32, .015), (-x0+.32, -y0+.32, .015), (x0-.32, -y0+.32, .015)], S_PAINT[2], .9)
     for i in range(nx):
         for j in range(ny):
-            a, b = x0+i*POOL_W+.09, y0+j*POOL_D+.09; c, d = a+POOL_W-.18, b+POOL_D-.18; n = L3(6, 4, 2); col = BRINE if (i+j) % 2 else BRINE2
-            for u in range(n):
-                for v in range(n):
-                    p = [(lerp(a, c, (u+du)/n), lerp(b, d, (v+dv)/n), .11) for du, dv in ((0, 0), (1, 0), (1, 1), (0, 1))]
-                    with tint(mb, col): quad(mb, p, PLASTER, R.uniform(.82, 1.0))
-            if R.random() < .75:                                                                  # riflesso chiaro in diagonale
-                u, v, l = R.uniform(a+.2, c-.5), R.uniform(b+.2, d-.3), R.uniform(.35, .7)
-                with tint(mb, '#E4F6F0'): quad(mb, [(u, v, .114), (u+l, v+.04, .114), (u+l+.08, v+.11, .114), (u+.05, v+.07, .114)], PLASTER, 1.1)
+            a, b = x0+i*POOL_W+.09, y0+j*POOL_D+.09; c, d = a+POOL_W-.18, b+POOL_D-.18
+            mb.add([Vector(p) for p in ((a, b, .11), (c, b, .11), (c, d, .11), (a, d, .11))], [(0, 1, 2, 3)], [(0, 0), (1, 0), (1, 1), (0, 1)], [1.]*4, mat=cas_slot(), smooth=False)   # un solo specchio: la salamoia sta ferma
+            with tint(mb, '#D9E6DA' if (i+j) % 2 else '#C6DDD4'): quad(mb, [(a, b, .03), (c, b, .03), (c, d, .03), (a, d, .03)], PLASTER, .8)                                              # fondo chiaro che traspare
             for ex0, ex1, ey0, ey1 in ((a, c, b, b+.10), (a, c, d-.10, d), (a, a+.10, b, d), (c-.10, c, b, d)): _salt_crust(mb, R, ex0, ex1, ey0, ey1, .11, 5)
     for i in range(nx+1):
         x = x0+i*POOL_W

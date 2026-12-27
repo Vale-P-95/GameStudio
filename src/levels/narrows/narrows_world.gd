@@ -26,6 +26,10 @@ const LAYER_SAND := 2
 const LAYER_SHINGLE := 3
 const LAYER_STONE := 4
 const LAYER_SALT := 5
+## Beach that rises more than this between two vertices is the foot of a cliff (m): bare rock.
+const SCARP_RISE := 0.9
+## The scarps are looked for this far from the drawn foot of the cliff (m).
+const SCARP_REACH := 5
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {"road": [1.2, 1.8], "trail": [0.6, 1.0], "street": [0.9, 0.8]}
 const GROUND_NORMAL_DEPTH := 0.9
@@ -90,6 +94,21 @@ const REEF_SHADER := preload("res://assets/art/shaders/narrows_reef.gdshader")
 ## The reef is the rock of the gorge walls.
 const REEF_LOOK := {"library": "narrows_gorge_cliff", "library_metres": 3.0, "library_depth": 0.16}
 const REEF_KINDS := "mountain_gorge_rock"
+## The sea cave of the windward shore is one piece of the kit, cut out of the same cliffs.
+const COVE_KIND := "coast_cove_rock"
+const COVE_ROCK := "M_NR_CliffRock"
+## Shallow brine of the salt pans: still, clear, lighter than the sea.
+const PANS_KINDS := "coast_salt_pans"
+const BRINE := {
+	"deep_color": Color("#5FB9B4"),
+	"shallow_color": Color("#A9DDD0"),
+	"sky_shine": 0.22,
+	"alpha_shallow": 0.34,
+	"alpha_deep": 0.52,
+	"depth_fade": 0.35,
+	"wave_strength": 0.12,
+	"foam_strength": 0.0,
+}
 ## How much the grey detail of the old ground shows over the painted plate, which has its own.
 const GROUND_DETAIL := 0.12
 ## The paving comes from the library, warmer than the slabs of the plate.
@@ -171,6 +190,30 @@ func _paint_beach(shore: String, cliff: String, side: float) -> void:
 		back.append([float(point[0]) + side * SAND_UNDER_CLIFF, point[1]])
 	back.reverse()
 	ground.paint_area(edge + back, LAYER_SAND)
+	_bare_scarps(layout.data["lines"][cliff][0])
+
+
+## Where the beach climbs into the cliff behind it the ground pokes out in steep teeth: they are
+## rock like the wall, not sand.
+func _bare_scarps(cliff: Array) -> void:
+	var data := terrain.data
+	for i in range(1, cliff.size()):
+		var a := Vector2(cliff[i - 1][0], cliff[i - 1][1])
+		var b := Vector2(cliff[i][0], cliff[i][1])
+		for step in ceili(a.distance_to(b)):
+			var on := Vector2i(a.move_toward(b, step).round())
+			for x in range(on.x - SCARP_REACH, on.x + SCARP_REACH + 1):
+				var spot := Vector3(x, 0.0, on.y)
+				if not data.has_regionp(spot) or data.get_control_overlay_id(spot) != LAYER_SAND:
+					continue
+				var here := height_at(x, on.y)
+				var rise := maxf(
+					absf(height_at(x + 1.0, on.y) - here), absf(height_at(x - 1.0, on.y) - here)
+				)
+				rise = maxf(rise, absf(height_at(x, on.y + 1.0) - here))
+				rise = maxf(rise, absf(height_at(x, on.y - 1.0) - here))
+				if rise > SCARP_RISE:
+					data.set_control_auto(spot, true)
 
 
 ## The bank of cobbles the waves throw up along the water line: in cusps, thinning out seawards,
@@ -318,6 +361,8 @@ func _build_level_content() -> void:
 	(walls.get_child(0) as MeshInstance3D).material_override.set_shader_parameter(
 		"skip_unseen", true
 	)
+	_wear(COVE_KIND, COVE_ROCK, (walls.get_child(0) as MeshInstance3D).material_override)
+	_wear(PANS_KINDS, KitLibrary.WATER_MATERIAL, _brine())
 	_scour_boulders(walls)
 	var cave := ScyllaCave.new()
 	cave.name = "ScyllaCave"
@@ -343,6 +388,26 @@ func _scour_boulders(walls: GorgeWalls) -> void:
 			bare = group.material_override.duplicate()
 			bare.set_shader_parameter("moss_gain", SPRAY_MOSS)
 		group.material_override = bare
+
+
+## Lays `paint` on the surfaces called `label` of every piece whose kind starts with `kind`, at
+## all its levels of detail.
+func _wear(kind: String, label: String, paint: Material) -> void:
+	for group in objects.find_children(kind + "*", "MultiMeshInstance3D", true, false):
+		var piece := (group as MultiMeshInstance3D).multimesh.mesh
+		for i in piece.get_surface_count():
+			var plain := piece.surface_get_material(i)
+			if plain != null and plain.resource_name == label:
+				piece.surface_set_material(i, paint)
+
+
+func _brine() -> ShaderMaterial:
+	var water := StorybookAtmosphere.make_water_material("river")
+	StorybookAtmosphere.drop_mirror(water)
+	for key: String in BRINE:
+		water.set_shader_parameter(key, BRINE[key])
+	water.resource_name = KitLibrary.WATER_MATERIAL
+	return water
 
 
 ## The stones of the reef wear the mark of the tide.

@@ -1,5 +1,5 @@
 // Wet sand, tide pools and rivulets on the flats left by the ebb (Narrows, concept 09).
-// Everything comes from world position and height, so the mesh needs no UVs.
+// Everything comes from world position and height, so the UVs only tell how far the paving is.
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_back, specular_disabled, diffuse_lambert;
 
@@ -54,13 +54,17 @@ void fragment() {
 	field = max(field, dots * 0.8);
 	// no water rests on a bank that falls away: the pools draw back from it in curves
 	field -= smoothstep(0.08, 0.42, tilt) * 0.34;
+	// nor do they run straight into paving and dry flats: they end before, in curves (UV.x: 0 there)
+	float open_ground = smoothstep(0.0, 0.8, UV.x + (small - 0.5) * 0.5 * (1.0 - UV.x));
+	field -= (1.0 - open_ground) * 0.40;
+	fade *= smoothstep(0.0, 0.30, UV.x);
 	// not from the derivatives, which draw a hatching on the steps of the noise texture
 	float soft = 0.012 + length(VERTEX) * 0.0005;
 	float holds = smoothstep(0.02, 0.10, up) * low;
 
 	// rivulets: thin winding lines where a stretched noise crosses its middle value
 	float run = abs(texture(noise, vec2(bent.x * 0.012, bent.y * 0.034) + warp * 0.12).b - 0.52);
-	float stream = (1.0 - smoothstep(0.003, 0.010, run)) * smoothstep(0.45, 0.62, near.a) * holds;
+	float stream = (1.0 - smoothstep(0.003, 0.010, run)) * smoothstep(0.45, 0.62, near.a) * holds * open_ground;
 
 	float open_water = smoothstep(0.05, 0.3, holds);
 	float pool = max(smoothstep(-soft, soft, field) * open_water, stream * 0.8);

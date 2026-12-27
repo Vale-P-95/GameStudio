@@ -125,6 +125,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Modello leggero ricavato da quello ricco | inventata | in uso | pietre, tegole, edera ed erbe restano uguali quando un pezzo cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
 | Controllo delle comparse tra i livelli di dettaglio | inventata | in uso | trova edera, erbe e pietre che cambiano avvicinandosi, e ferma le PR che le peggiorano | [scheda](#controllo-delle-comparse-tra-i-livelli-di-dettaglio) |
 | Oggetti di scena da vicino a doghe, vimini e funi | inventata | in uso | 55 oggetti con giunti veri, senza texture nuove né crediti | [scheda](#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi) |
+| Bordi sfumati fra due superfici posate | inventata | in uso | le pozze di marea si ritirano in curva davanti a selciati e saline, senza tagli diritti | [scheda](#bordi-sfumati-fra-due-superfici-posate) |
 | Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
 | Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
 | Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
@@ -1189,6 +1190,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: circa 30 secondi per vista a 960x540.
 - **Limiti:** dopo un cambio di ora aspetta che il cielo si ridipinga: senza, la notte usciva rosa. Non misura i tempi. Resta un caso raro, non spiegato: una notte delle Pianure uscita con la luce chiara di un'altra ora e normale alla seconda foto. Una vista che stona si rifà prima di correggere i valori.
 - **Dove sta:** `tools/godot/light_lab.gd`.
+
+### Bordi sfumati fra due superfici posate
+- **Stato:** in uso a Narrows (27/12/2026).
+- **Problema:** la pelle bagnata della spiaggia finiva di netto sul bordo dei rettangoli asciutti (pontile, saline): le pozze erano tagliate con la riga.
+- **Come funziona:** ogni vertice della pelle porta in `UV.x` la distanza dal rettangolo più vicino (0 sul bordo, 1 da 3,5 m in poi). Lo shader alza con quella la soglia delle pozze, che si restringono seguendo il loro rumore, e dissolve la pelle.
+- **Costo:** nessuna texture né lettura in più nello shader; i rettangoli si provano solo nei riquadri che li toccano.
+- **Accanto, stesso giro:** al piede della rupe i vertici di sabbia più ripidi di 0,9 m tornano roccia (`_bare_scarps`): toglie i denti di sabbia appuntiti.
+- **Limiti:** vale per rettangoli; per forme libere serve una mappa delle distanze.
+- **Dove sta:** `src/levels/narrows/tide_flats.gd`, `assets/art/shaders/tide_flats.gdshader`, `narrows_world.gd`.
 
 ## Scartate
 

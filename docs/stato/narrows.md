@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Riva ovest e argano (27/12):** l'argano sta su una terrazza di pietra con un rimessino dei cordai, come nella tavola (`late_narrows_argano.py`): il gancio sporge sopra le barche, si sale dai gradini a sud o dal retro. Corretti anche: la roccia della grotta col colore arcobaleno, le pozze di marea tagliate in linea retta, i denti di sabbia al piede della rupe, l'acqua a squame delle saline e la palizzata cieca dell'approdo. [Prima e dopo](../../production/qa/evidence/environments/narrows-riva-ovest-2026-12-27.jpg). Costo sul PC da misurare.
 - **Scale e ingressi (27/12):** via le reti davanti a due case del quartiere rosa e la scala di banchina davanti alla pescheria; liberata la porta della schiera con bottega; il ponte del relitto ora regge ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Oggetti da vicino (26/12):** botti, casse, cesti, panche, sacchi e i 23 lampioni a braccio sono quelli rifatti; controllati al loro posto, poggiano a terra. La fiammella dei lampioni ora sta nella lanterna, non sul palo.
 - **Camini e pezzi sospesi (26/12):** il collare di pietre in cima ai camini tondi era staccato dalla canna; ora il comignolo si allarga e lo regge (`round_chimney` in `parts.py`, modelli corretti con `tools/pipelines/chimney_collar_fix.py`). Riattaccata l'edera di sei case `coast_lee_*` e la trave di `coast_terrace_hoist`. Le case rosa e la casa della banchina prendono la correzione quando vengono ricostruite.
@@ -30,14 +31,13 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 716 (sentieri delle terrazze).
 
 ## Problemi aperti
-- Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, ciuffi neri alla base del palo.
 - Vista terrazze in QHD 17,88 ms, sopra il limite.
 - Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
-- Dalla tavola mancano la fila di case contro la rupe, i pini contorti e l'osservatorio a padiglione.
-- L'argano sta sulla spiaggia: nella tavola è su una terrazza di pietra accanto a una casa.
+- Fra il rimessino dell'argano e la rupe resta una striscia stretta: ci si entra e se ne esce dalla stessa parte.
+- `verify_narrows` segnala N05 e N11 (10,5 contro il fondale): è la quota del pontile, voluta dal 26/12; va aggiornato il controllo.
 
 ## Prossimo passo
-Correggere i difetti della riva ovest.
+Misurare sul PC la vista delle terrazze (era a 17,88 ms in QHD) e portarla sotto il limite; poi orlo irregolare e reti appese al ciglio delle terrazze.
 
 ## Dove leggere
 - [livelli](../../design/levels/narrows/)
