@@ -28,7 +28,7 @@ SMUSSO = [(708, .9), (778, .9), (782, 3.2), (788, 6.5), (795, 9.6), (809, 14.6),
 # colonna, mezza costola in metri
 COSTOLA = [(708, .0021), (860, .0023), (1000, .0024), (1200, .0024), (1330, .0023), (1420, .0019), (1480, .0011), (1498, .0003)]
 FILO = .0042    # larghezza della fascia affilata
-POMO = [(407, 7.4), (408, 8.8), (410.5, 9.6), (414, 11.6), (419, 16.3), (425, 23.4), (430, 29), (434, 31), (438, 29.4), (443, 25.2), (451, 20.9), (459, 18.9), (467, 17.9), (470, 17.5), (471, 16.6), (471.2, 14)]
+POMO = [(407, 6.2), (408, 8.2), (410.5, 9.8), (414, 13.2), (419, 18.2), (425, 24.2), (430, 28.8), (434, 30.8), (438, 29.7), (443, 26.0), (451, 21.2), (459, 18.9), (467, 17.9), (470, 17.5), (471, 16.6), (471.2, 14)]
 MANICO = [(465, 13.4), (471, 14.6), (474, 15.8), (480, 16.2), (560, 17.8), (632, 19.3), (672, 20.4), (690, 21.8), (705, 22)]
 PIATTO_MANICO = .74   # spessore / larghezza del manico: raggio medio 1,45 cm sotto la mano
 GIRI, CORDA = 10, .00155
@@ -154,53 +154,60 @@ def acciaio(g):
     lungo = c("MINIMUM", c("MAXIMUM", c("DIVIDE", c("SUBTRACT", uv.outputs[1], .072), .06), 0.0), 1.0)
     onda = c("SUBTRACT", g["rumore"](g["coord"]((26, 15, 1), "UV"), 1.0, 3, 0, .45), .5)
     onda2 = c("SUBTRACT", g["rumore"](g["coord"]((85, 34, 1), "UV"), 1.0, 3, 0, .5), .5)
-    largo = c("ADD", uv.outputs[0], c("ADD", c("MULTIPLY", onda, .027), c("MULTIPLY", onda2, .0055)))
+    # correnti larghe: le fibre salgono e scendono di traverso, come sulla tavola
+    corrente = c("SUBTRACT", g["rumore"](g["coord"]((7, 9, 1), "UV"), 1.0, 2, 0, .4), .5)
+    largo = c("ADD", uv.outputs[0], c("ADD", c("MULTIPLY", corrente, .062), c("ADD", c("MULTIPLY", onda, .015), c("MULTIPLY", onda2, .0045))))
 
     def fibre(fitte, corte, det=4):
         v = n.new("ShaderNodeCombineXYZ")
         l.new(c("MULTIPLY", largo, fitte), v.inputs[0])
         l.new(c("MULTIPLY", uv.outputs[1], corte), v.inputs[1])
         return g["rumore"](v.outputs[0], 1.0, det, 0, .55)
-    grosse, medie, fini = fibre(210, 8, 4), fibre(560, 15), fibre(1700, 36, 2)
-    creste = c("MULTIPLY", g["rampa"](grosse, (.555, 0.0), (.59, 1.0), (.64, .05)), g["rampa"](medie, (.40, .2), (.62, 1.0)))
+    grosse, medie, fini = fibre(230, 14, 6), fibre(900, 40, 6), fibre(2600, 95, 3)
+    creste = c("MULTIPLY", g["rampa"](grosse, (.52, 0.0), (.575, 1.0), (.60, .12)), g["rampa"](medie, (.52, 0.0), (.64, 1.0)))
     creste = c("MULTIPLY", creste, lungo)
-    corpo = c("ADD", c("MULTIPLY", grosse, .55), c("ADD", c("MULTIPLY", medie, .30), c("MULTIPLY", fini, .15)))
+    corpo = c("ADD", c("MULTIPLY", grosse, .30), c("ADD", c("MULTIPLY", medie, .38), c("MULTIPLY", fini, .32)))
     macchie = g["rumore"](g["coord"]((1, 1, .6)), 40, 8, .5)
     pelle = g["rumore"](g["coord"]((1, 1, 1)), 240, 7, .3)
-    trama = g["mischia"](g["rampa"](corpo, (.36, 0.0), (.64, 1.0)), (.076, .079, .084), (.156, .155, .155))
-    liscio_ = g["mischia"](g["rampa"](pelle, (.3, 0.0), (.7, 1.0)), (.076, .079, .084), (.116, .119, .123))
-    base = g["mischia"](c("ADD", .22, c("MULTIPLY", lungo, .78)), liscio_, trama)
-    base = g["mischia"](c("MULTIPLY", creste, .62), base, (.34, .315, .29))
+    trama = g["mischia"](g["rampa"](corpo, (.38, 0.0), (.62, 1.0)), (.080, .083, .089), (.130, .130, .134))
+    liscio_ = g["mischia"](g["rampa"](pelle, (.3, 0.0), (.7, 1.0)), (.058, .060, .065), (.130, .131, .134))
+    base = g["mischia"](c("ADD", .72, c("MULTIPLY", lungo, .28)), liscio_, trama)
+    base = g["mischia"](c("MULTIPLY", creste, .48), base, (.31, .268, .225))
     base = g["mischia"](g["rampa"](macchie, (.58, 0.0), (.78, .40)), base, (.150, .105, .078))
-    dist = c("ADD", g["attributo"]("filo"), c("MULTIPLY", c("SUBTRACT", g["rumore"](g["coord"]((1, 1, .30)), 150, 7), .5), .42))
-    filo = g["rampa"](dist, (.33, 1.0), (.42, 0.0))
-    molato = g["mischia"](g["rampa"](pelle, (.35, 0.0), (.65, 1.0)), (.27, .262, .255), (.50, .485, .47))
+    dist = c("ADD", g["attributo"]("filo"), c("MULTIPLY", c("SUBTRACT", g["rumore"](g["coord"]((1, 1, .30)), 190, 8), .5), .26))
+    filo = g["rampa"](dist, (.24, 1.0), (.33, 0.0))
+    molato = g["mischia"](g["rampa"](pelle, (.35, 0.0), (.65, 1.0)), (.21, .207, .205), (.40, .392, .385))
     base = g["mischia"](c("MULTIPLY", filo, .85), base, molato)
-    base = g["mischia"](c("MULTIPLY", g["attributo"]("bordo"), .45), base, (.42, .41, .40))
+    base = g["mischia"](c("MULTIPLY", g["attributo"]("bordo"), .45), base, (.34, .335, .33))
     l.new(base, g["b"].inputs["Base Color"])
     g["b"].inputs["Metallic"].default_value = 1
     l.new(g["mischia"](filo, g["rampa"](corpo, (.35, .50), (.65, .38)), (.33, .33, .33)), g["b"].inputs["Roughness"])
-    g["rilievo"]((c("MULTIPLY", grosse, lungo), .00050), (c("MULTIPLY", medie, lungo), .00020), (pelle, .00022), (c("MULTIPLY", fini, lungo), .00005))
+    g["rilievo"]((c("MULTIPLY", grosse, lungo), .00045), (c("MULTIPLY", medie, lungo), .00014), (pelle, .00022), (c("MULTIPLY", fini, lungo), .00005))
 
 
 def bronzo(g):
-    """Bronzo di fusione consumato: chiaro sugli spigoli toccati, bruno sulle facce, pochi fori piccoli."""
+    """Bronzo di fusione consumato: patina bruna sulle facce, spigoli netti e lucidi dove si tocca, sporco e buchi accanto agli spigoli."""
     c = g["conto"]
-    macchie = g["rumore"](g["coord"]((1, 1, 1)), 48, 9, .3)
-    grana = g["rumore"](g["coord"]((1, 1, 1)), 520, 5, 0, .6)
-    fori = g["rumore"](g["coord"]((1, 1, 1)), 560, 3, 0, .5)
-    dove = g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 38, 3), (.42, 0.0), (.55, 1.0))
-    buchi = c("MULTIPLY", g["rampa"](fori, (.25, 1.0), (.31, 0.0)), dove)
-    base = g["mischia"](g["rampa"](macchie, (.35, 0.0), (.68, 1.0)), (.150, .088, .048), (.275, .174, .104))
-    base = g["mischia"](g["rampa"](grana, (.35, .25), (.6, 0.0)), base, (.12, .066, .034))
-    usura = c("MULTIPLY", g["attributo"]("bordo"), g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 90, 6), (.33, .35), (.60, 1.0)))
-    base = g["mischia"](c("MULTIPLY", usura, .85), base, (.64, .475, .335))
-    base = g["mischia"](c("MULTIPLY", buchi, .85), base, (.045, .028, .016))
+    uno = g["coord"]((1, 1, 1))
+    macchie, grana = g["rumore"](uno, 48, 9, .3), g["rumore"](uno, 620, 6, 0, .65)
+    velo = g["rumore"](uno, 150, 9, .8, .7)
+    fori = g["rumore"](uno, 480, 3, 0, .5)
+    bordo = g["attributo"]("bordo")
+    accanto = g["rampa"](bordo, (.02, 0.0), (.22, 1.0), (.50, 0.0))     # la fascia sottile a fianco dello spigolo
+    dove = c("MAXIMUM", g["rampa"](g["rumore"](uno, 38, 3), (.46, 0.0), (.58, .8)), accanto)
+    buchi = c("MULTIPLY", g["rampa"](fori, (.29, 1.0), (.34, 0.0)), dove)
+    base = g["mischia"](g["rampa"](macchie, (.35, 0.0), (.68, 1.0)), (.150, .080, .037), (.300, .175, .089))
+    base = g["mischia"](g["rampa"](velo, (.40, .55), (.58, 0.0)), base, (.100, .052, .024))
+    base = g["mischia"](g["rampa"](grana, (.35, .35), (.58, 0.0)), base, (.105, .055, .026))
+    base = g["mischia"](c("MULTIPLY", accanto, g["rampa"](velo, (.45, 0.0), (.62, .50))), base, (.070, .036, .019))
+    usura = c("MULTIPLY", g["rampa"](bordo, (.45, 0.0), (.85, 1.0)), g["rampa"](g["rumore"](uno, 90, 6), (.33, .40), (.58, 1.0)))
+    base = g["mischia"](c("MULTIPLY", usura, .50), base, (.60, .395, .240))
+    base = g["mischia"](c("MULTIPLY", buchi, .9), base, (.030, .018, .010))
     g["l"].new(base, g["b"].inputs["Base Color"])
     g["b"].inputs["Metallic"].default_value = 1
-    ruv = g["rampa"](macchie, (.3, .58), (.7, .46))
-    g["l"].new(g["mischia"](usura, ruv, (.40, .40, .40)), g["b"].inputs["Roughness"])
-    g["rilievo"]((macchie, .0005), (g["rampa"](fori, (.25, 0.0), (.31, 1.0)), .00012), (grana, .00010))
+    ruv = c("ADD", g["rampa"](macchie, (.3, .52), (.7, .38)), c("MULTIPLY", c("SUBTRACT", grana, .5), .25))
+    g["l"].new(g["mischia"](usura, ruv, (.30, .30, .30)), g["b"].inputs["Roughness"])
+    g["rilievo"]((macchie, .0006), (velo, .00018), (g["rampa"](fori, (.27, 0.0), (.34, 1.0)), .00022), (grana, .00010))
 
 
 def cuoio(scuro, chiaro, graffi, quanti=1.0, verso=.40):
@@ -211,19 +218,21 @@ def cuoio(scuro, chiaro, graffi, quanti=1.0, verso=.40):
         grana = g["nodo"]("ShaderNodeTexVoronoi", Scale=1100.0)
         g["l"].new(g["coord"]((1, 1, 1)), grana.inputs["Vector"])
         # screpolature: linee corte, soprattutto di traverso e solo in certe zone
-        crepe = g["linee"](g["coord"]((1, 1, verso)), 85, .017, 8, 1.6)
-        dove = g["rampa"](g["rumore"](g["coord"]((1, 1, verso)), 30, 7, 1.0, .65), (.44, 0.0), (.60, 1.0))
+        crepe = g["linee"](g["coord"]((1, 1, verso)), 130, .010, 10, .7)
+        rughe = g["rumore"](g["coord"]((1, 1, max(verso, .8) ** 1.4)), 230, 8, .9, .62)
+        dove = g["rampa"](g["rumore"](g["coord"]((1, 1, verso)), 30, 7, 1.0, .65), (.50, 0.0), (.68, 1.0))
         crepe = c("MULTIPLY", crepe, dove)
-        liso = g["rampa"](g["rumore"](g["coord"]((1, 1, verso)), 24, 10, 1.2, .74), (.52, 0.0), (.76, .55))
+        liso = g["rampa"](g["rumore"](g["coord"]((1, 1, verso)), 24, 10, 1.2, .74), (.50, 0.0), (.78, .42))
         base = g["mischia"](g["rampa"](pieghe, (.3, 0.0), (.75, 1.0)), scuro, chiaro)
-        base = g["mischia"](c("MULTIPLY", liso, quanti), base, tuple(x * .62 for x in graffi))
-        base = g["mischia"](c("MULTIPLY", crepe, .75 * quanti), base, graffi)
-        orlo = c("MULTIPLY", g["attributo"]("bordo"), g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 160, 6), (.42, 0.0), (.62, .9)))
+        base = g["mischia"](c("MULTIPLY", liso, quanti), base, tuple(x * .50 for x in graffi))
+        base = g["mischia"](g["rampa"](rughe, (.36, .60), (.50, 0.0)), base, tuple(x * .45 for x in scuro))
+        base = g["mischia"](c("MULTIPLY", crepe, .45 * quanti), base, tuple(x * .8 for x in graffi))
+        orlo = c("MULTIPLY", g["attributo"]("bordo"), g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 160, 6), (.42, 0.0), (.62, .8)))
         base = g["mischia"](orlo, base, graffi)
         g["l"].new(base, g["b"].inputs["Base Color"])
-        g["l"].new(g["rampa"](pieghe, (.3, .40), (.7, .56)), g["b"].inputs["Roughness"])
+        g["l"].new(g["rampa"](pieghe, (.3, .34), (.7, .52)), g["b"].inputs["Roughness"])
         g["b"].inputs["Specular IOR Level"].default_value = .5
-        g["rilievo"]((pieghe, .0007), (crepe, .00015), (grana.outputs[0], .00008))
+        g["rilievo"]((pieghe, .0011), (rughe, .00035), (crepe, .00010), (grana.outputs[0], .00008))
     return fai
 
 
@@ -235,10 +244,10 @@ def corda(g):
     lato = c("PINGPONG", c("MULTIPLY", s.outputs[1], 2.0), .5)
     punto = c("ABSOLUTE", c("SINE", c("MULTIPLY", c("ADD", s.outputs[0], c("MULTIPLY", lato, 2.6)), math.pi)))
     solco = c("MULTIPLY", g["rampa"](punto, (0, 0.0), (.55, 1.0)), g["rampa"](c("MINIMUM", lato, c("SUBTRACT", .5, lato)), (0, .35), (.10, 1.0)))
-    base = g["mischia"](solco, (.020, .008, .005), (.165, .072, .036))
-    base = g["mischia"](g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 150, 6), (.45, 0.0), (.7, .6)), base, (.080, .034, .019))
+    base = g["mischia"](solco, (.012, .0055, .0032), (.120, .053, .027))
+    base = g["mischia"](g["rampa"](g["rumore"](g["coord"]((1, 1, 1)), 150, 6), (.42, 0.0), (.66, .75)), base, (.042, .020, .012))
     g["l"].new(base, g["b"].inputs["Base Color"])
-    g["b"].inputs["Roughness"].default_value = .55
+    g["b"].inputs["Roughness"].default_value = .44
     g["rilievo"]((solco, .0006))
 
 
@@ -363,8 +372,8 @@ def lama(mat, fitto=True):
 
 
 # quota 0-1 lungo il braccio: centro (z), semialtezza, semispessore, quota della faccia piatta sull'altezza
-GUARDIA = [(0, .0215, .0232, .0178, .90), (.10, .0211, .0196, .0164, .82), (.22, .0207, .0150, .0148, .71), (.40, .0208, .0120, .0132, .64), (.60, .0220, .0112, .0123, .62),
-           (.80, .0248, .0114, .0121, .62), (.92, .0276, .0119, .0121, .62), (1, .0294, .0118, .0119, .60)]
+GUARDIA = [(0, .0215, .0232, .0178, .90), (.10, .0211, .0196, .0164, .82), (.22, .0207, .0150, .0148, .71), (.40, .0208, .0120, .0132, .64), (.60, .0220, .0112, .0123, .66),
+           (.80, .0248, .0114, .0121, .72), (.92, .0276, .0119, .0121, .77), (1, .0294, .0118, .0119, .78)]
 G_L = 98.5 * K
 
 
@@ -372,13 +381,13 @@ def sezione_guardia(u, k):
     q = max(math.sqrt(u * u + .012 ** 2) - .012, 0)
     c, h, s, fp = (interp(q, GUARDIA, i) for i in (1, 2, 3, 4))
     # la testa del braccio si chiude tonda
-    fine = max((q - .90) / .10, 0)
-    chiudi = math.sqrt(max(1 - fine ** 2.4 * .98, 0)) if fine else 1
-    h, s = h * (chiudi * .52 + .48), s * (chiudi * .52 + .48)
+    fine = max((q - .925) / .075, 0)
+    chiudi = math.sqrt(max(1 - fine ** 2.6 * .97, 0)) if fine else 1
+    h, s = h * (chiudi * .62 + .38), s * (chiudi * .72 + .28)
     pend = math.copysign(math.atan2(interp(min(q + .02, 1), GUARDIA) - interp(max(q - .02, 0), GUARDIA), .04 * G_L), u) * liscio(q / .3)
     poli = [(-h, s * .52), (-h * fp, s), (h * fp, s), (h, s * .52), (h, -s * .52), (h * fp, -s), (-h * fp, -s), (-h, -s * .52)]
-    p, sp = stondato(poli, .0030, k)
-    bordo = [max(a, math.exp(-(q / .012) ** 2) * (abs(y) > s * .8), min(fine * 1.2, 1) * .45) for a, (_, y) in zip(sp, p)]
+    p, sp = stondato(poli, .0022, k)
+    bordo = [max(a, math.exp(-(q / .005) ** 2) * (abs(y) > s * .8), min(fine * 1.2, 1) * .45) for a, (_, y) in zip(sp, p)]
     return [Vector((u * G_L - a * math.sin(pend), y, c + a * math.cos(pend))) for a, y in p], bordo
 
 
@@ -670,8 +679,8 @@ def cuciture(mat):
 def materiali():
     return {
         "acciaio": materiale("Spada_Acciaio", acciaio), "bronzo": materiale("Spada_Bronzo", bronzo),
-        "manico": materiale("Spada_Cuoio", cuoio((.021, .0115, .0070), (.056, .030, .0175), (.235, .108, .052), 1.0, 2.6)),
-        "fodero": materiale("Fodero_Cuoio", cuoio((.029, .0155, .0090), (.074, .040, .0230), (.255, .122, .058))),
+        "manico": materiale("Spada_Cuoio", cuoio((.014, .0075, .0046), (.044, .0225, .0130), (.225, .100, .046), 1.0, 2.6)),
+        "fodero": materiale("Fodero_Cuoio", cuoio((.024, .0130, .0080), (.070, .0385, .0225), (.225, .112, .056))),
         "corda": materiale("Spada_Cordino", corda), "filo": materiale("Fodero_Filo", tinta((.34, .175, .090), .65)),
         "ferro": materiale("Fodero_Ferro", tinta((.13, .13, .135), .40, 1.0)),
     }

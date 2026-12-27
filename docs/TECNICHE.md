@@ -124,6 +124,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Buca asciutta nel terreno a un metro | inventata | in uso | una fossa di 1,2 m entra in un terreno con un'altezza per metro senza che si veda lo scavo | [scheda](#buca-asciutta-nel-terreno-a-un-metro) |
 | Coppia di attrezzi con due metà diverse | adattata | in uso | il compasso diviso ha l'arco in una mano e la vite nell'altra | [scheda](#coppia-di-attrezzi-con-due-metà-diverse) |
 | Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
+| Testa da viste ravvicinate, quattro generatori a confronto | inventata | in uso | teste grandi il doppio e tre quarti veri portano lo scarto del profilo da 3,4 a 0,8 mm | [scheda](#testa-da-viste-ravvicinate) |
+| Atlante delle ciocche da curve | adattata | in prova | otto ciocche disegnate in Blender, colori presi dalla tavola, senza crediti | [scheda](#atlante-delle-ciocche-da-curve) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Musica dal filmato delle tavole | trovata | in uso | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
@@ -1337,3 +1339,31 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Poly Haven** ([addon valutati](ricerche/addon-blender/README.md)): altezza, normali e rugosità libere (CC0) come base, con il colore ridipinto da noi. L'addon non serve.
 - **Particelle che rimbalzano ed erba scelta dalla scheda grafica**: [classifica con stime](tech/tecniche-nuove-rendering-2026-12.md).
 - **Altre ricerche:** [tecniche Godot](tech/ricerca-tecniche-godot-2026-12.md), [salto grafico](tech/salto-grafico-godot-4.7.md), [acqua, cielo e meteo](ricerche/acqua-cielo-meteo/README.md), [castelli](ricerche/castelli-ambienti/README.md), [licenze dei modelli 3D](ricerche/licenze-modelli-3d/README.md).
+
+### Testa da viste ravvicinate
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** la prima testa 3D di Wren non gli somigliava. Nelle viste di partenza la testa era alta 640 pixel e mancavano i tre quarti.
+- **Come funziona:** due tavole 4K con tre teste l'una (fronte, tre quarti, profilo; poi l'altro lato e la nuca), stessa scala e stessa riga degli occhi. Ogni vista si ritaglia su grigio uniforme e va al generatore nell'ordine che chiede.
+- **Come si usa:** `python tools/blender/wren/testa_viste.py MODELLO.glb CARTELLA NOME GIRO ALTEZZA_TESTA luce,creta fronte,trequarti_sx,profilo_sx`, poi si confrontano i contorni con la tavola.
+- **Misurato:** scarto medio del contorno del viso, cloud, 27/12/2026, su una testa di 23,5 cm:
+
+| Generatore | Crediti | Profilo | Tre quarti | Fronte | Texture | In breve |
+|---|---|---|---|---|---|---|
+| Meshy 7.1 | 46 | 0,8 mm | 1,3 mm | 1,1 mm | 2K | forma più fedele e giovane, pelle morbida, solchi nei capelli |
+| Tripo H3.1 | 18 | 0,9 mm | 2,6 mm | 0,7 mm | 4K | pelle migliore, pieghe attorno alla bocca che invecchiano |
+| Rodin 2.5 | 38 | 2,3 mm | 2,1 mm | 2,4 mm | 4K | più lentiggini, testa più profonda dell'8%, segni scuri sulla fronte |
+| Hunyuan 3.1 | 22 | 3,4 mm | 3,9 mm | 1,0 mm | 4K | partito dalle viste vecchie: confronto non alla pari |
+
+- **Limiti:** il contorno non dice nulla su occhi e pieghe, che si guardano nelle viste in creta. Una prova sola per generatore.
+- **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/testa-quattro-generatori.jpg), [prompt, job e viste](../assets/ai-generated/prompts/wren-presa-testa-2026-12-27.md).
+
+### Atlante delle ciocche da curve
+- **Origine:** adattata
+- **Stato:** in prova
+- **Problema:** i capelli di Wren vanno rifatti a strisce, e serve una texture di ciocche vere.
+- **Come funziona:** Blender disegna otto tipi di ciocca con curve e li fotografa in una texture 4K; una seconda texture porta radice-punta, numero del filo e profondità.
+- **Come si usa:** `python tools/blender/wren/capelli_atlante.py CARTELLA`.
+- **Misurato:** non misurato in gioco: le strisce non sono ancora montate sulla testa.
+- **Limiti:** i colori vengono dalla tavola del volto; se cambia, va rifatta.
+- **Dove sta:** `tools/blender/wren/capelli_atlante.py`.

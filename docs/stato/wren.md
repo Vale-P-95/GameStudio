@@ -1,9 +1,14 @@
 # Wren: modello, animazioni, armi
 
-Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 28/12/2026, ore 1 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
 - Wren nuovo in 3D (D-066), volto e capelli rifiniti, salto, capriola e frenata da movimento catturato, piedi a terra.
+
+- **Rifacimento realistico dalle tavole definitive (27/12).**
+  - Testa: sei viste ravvicinate approvate da Valerio, poi quattro basi 3D a confronto (Hunyuan, Meshy, Rodin, Tripo). [Numeri](../TECNICHE.md#testa-da-viste-ravvicinate). Le basi stanno nei file del progetto, `wren/testa/`. Scelta di Valerio (27/12): forma di Meshy, pelle di Tripo, unite in Blender.
+  - Spada e fodero: costruiti in Blender ([spada.py](../../tools/blender/wren/spada.py)), 1,39 kg, 95 cm, 8.914 e 4.422 triangoli. [Confronto con la tavola](../../production/qa/evidence/wren-definitivo/spada-tavola-e-modello.jpg). Non ancora in gioco: i GLB stanno nei file del progetto, `wren/spada/`.
+  - Capelli: atlante delle ciocche pronto, strisce da montare sulla testa scelta.
 
 ## Decisioni e perché
 - Difetti rimandati da Valerio (24/12): balestra davanti al viso, asta che attraversa il corpo, scatto delle armi nuove, sei vestiti col corpo vecchio.

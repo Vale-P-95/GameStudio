@@ -929,4 +929,4 @@ Terza serie di tavole del porto e presa sulla spada: 4 (`gpt_image_2_6`) e 2 (`m
 
 Wren in movimento: 3 (`gpt_image_2_6`) e 1 (`muse_image_2_0`), 10 crediti, saldo 99,42. In attesa del parere di Valerio. Prompt e job: [prompts/wren-movimento-2026-12-27.md](prompts/wren-movimento-2026-12-27.md).
 
-Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della testa di Wren (`gpt_image_2_6`, 3,25) e base 3D della testa (`hunyuan3d_v3_1_image_to_3d`: primo tentativo scaduto, 22 crediti restituiti). Prompt, job ed esito: [prompts/wren-presa-testa-2026-12-27.md](prompts/wren-presa-testa-2026-12-27.md).
+Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della testa di Wren (`gpt_image_2_6`, 3,25) e base 3D della testa (`hunyuan3d_v3_1_image_to_3d`, 22, dopo un tentativo scaduto e rimborsato), tre tavole ravvicinate della testa (`gpt_image_2_6`, 9,75) e tre basi 3D di prova con Meshy 7.1, Rodin 2.5 e Tripo H3.1 (102). Prompt, job ed esito: [prompts/wren-presa-testa-2026-12-27.md](prompts/wren-presa-testa-2026-12-27.md).

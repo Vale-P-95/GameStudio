@@ -88,3 +88,83 @@ Valerio approva la spesa alle 20:10 UTC («ok» a tutte e due). Pagina della pre
 | Presa a due mani | `bdfe4cf6-4536-417e-ab08-8348980b87a2` | 2 | cinque riquadri buoni; il colpo è sbagliato (un solo avambraccio, bracciale a destra, lama corta) |
 | Viste rasate | `74e0e8e1-9998-4da8-800c-8d831da07e58` | 3,25 | stesso volto, quattro viste pulite; profili più piccoli del 4,5%, corretti nel ritaglio |
 | Base 3D della testa | `0cafdb14-b0fd-4660-b092-aad98e95399d` | 0 | scaduta dopo circa 35 minuti («Generation timed out»), 22 crediti restituiti; `hunyuan3d_v3_1_image_to_3d`, 500.000 facce, PBR; viste in `assets/art/concept/wren/testa-calco/` |
+| Base 3D della testa, secondo lancio | `2fce41dd-bfdc-49f3-a429-17e7f691dfa8` | 22 | arrivata, ma lontana dalla tavola: punta del naso avanti di circa 6 mm e bassa di circa 1 cm, metà uguali, poche lentiggini. Teste di partenza alte solo 640 pixel e senza tre quarti. Conservata per il confronto |
+
+## 4. Viste ravvicinate per la testa (sera del 27/12)
+
+Valerio, 23:15 UTC: «intanto crea delle tavole con le viste mancanti da dare come allegati». 23:20: prima si concordano e si verificano insieme le tavole, poi si lanciano Meshy, Rodin e Tripo (102 crediti). Sei viste approvate alle 23:25 (scheda) e alle 23:32 («Si vanno bene procedi»).
+
+Tutte `gpt_image_2_6`, alta, 4K, 16:9, 3,25 crediti l'una. Teste alte circa 1.210 pixel, quasi il doppio di prima.
+
+| Tavola | Job | Allegati | Esito |
+|---|---|---|---|
+| Lato sinistro | `d5dfb482-be17-4b38-95e2-88ce4d29eb59` | volto `e5194739`, viste rasate `74e0e8e1` | ruga fra le sopracciglia e sguardo laterale nel tre quarti: corretta sotto |
+| Lato destro e nuca, primo testo | `c596d353-ff0b-4ae6-94b0-44538b86c4c0` | come sopra più la prima tavola | fermata dal filtro, 3,25 crediti restituiti; riscritta senza l'allegato delle viste rasate e senza la riga sui vestiti |
+| Lato destro e nuca | `3a3bbfb7-4fea-4fbc-84c2-c9bcc74b0d47` | `d5dfb482`, `e5194739` | buona |
+| Lato sinistro corretto | `5a159469-9aab-4251-85c9-21aad8df5d37` | `d5dfb482`, `3a3bbfb7` | buona: sagome uguali alla prima al 99%, ruga sparita, sguardo dritto |
+
+### Lato sinistro
+
+```text
+Close head turnaround plate used as input for building the 3D head of the protagonist of a realistic medieval fantasy adventure video game: one single 16:9 plate on a plain even mid-grey background, exactly three pictures of the same head standing side by side in three equal columns, like three frames of one turntable that stops at 0, 45 and 90 degrees.
+
+Image 1 is the approved face: it is the only source for identity, skin colour, age and expression. Image 2 shows the same adult man of twenty with his hair shaved to three millimetres: it is the source for skull, hairline, forehead and ears. Keep exactly this person: lean oval face, long straight nose with a slight bump on the bridge and a softly rounded tip that does not droop, strong straight dark brown eyebrows with separate hairs, hazel brown eyes with a clear dark pupil, clean white sclera and one small catchlight, dense freckles across nose, cheeks and forehead, faint stubble on jaw and upper lip, full lower lip, small natural asymmetries between the two halves of the face, defined jaw, long neck. Do not beautify, do not change age.
+
+Left column: exact front view, nose pointing straight at the camera.
+Centre column: the same head turned 45 degrees, three-quarter view, nose pointing towards the left of the image; the near ear completely visible, the far eye completely visible, the bridge of the nose just clear of the far cheek.
+Right column: exact profile, 90 degrees, nose pointing left, only one eye and one ear visible, the full outline of forehead, nose, lips and chin sharp against the grey.
+
+Scale: each head fills its column. From the top of the skull to the chin it takes three fifths of the height of the plate, the neck continues below and ends in a clean horizontal cut just above the collar bones; no shoulders, no chest. Same size in all three; top of the skull, eyes, base of the nose, mouth and chin lie on the same horizontal lines across the plate. Head perfectly upright, chin level, never tilted. A strip of empty grey separates the three heads, nothing touches the borders.
+
+Expression: completely neutral and relaxed, brows at rest with no frown and no vertical crease between them, eyes naturally open and looking straight ahead along the direction of the face, lips closed without a smile, identical in all three.
+Hair: three millimetres, dark brown, no single strand on the skin, hairline and both ears clear.
+Light: flat and even from every side, as inside a white light tent, identical in the three pictures: no cast shadow under brow, nose or chin, no highlight on the skin, no rim light. True warm skin colour, not pale, not grey.
+Look: high resolution photographic head scan reference, very long lens, orthographic, no perspective distortion, pores, freckles, eyelashes and eyebrow hairs sharp everywhere, no depth of field blur. No clothes, no jewellery, no text, no letters, no numbers, no lines, no arrows, no logos, no watermark, no outlines, no frames.
+```
+
+### Lato destro e nuca
+
+```text
+Character head turnaround sheet for modelling the head of a video game protagonist in 3D: one single 16:9 plate on a plain even mid-grey background, exactly three pictures of the same head side by side in three equal columns, the continuation of the turntable shown in image 1.
+
+Image 1 is the first half of the sheet, with the nose pointing left: keep the same adult character, the same scale, the same height of every feature, the same neck crop, light, skin colour, very short hair and grey background. Image 2 is the approved face of the same character: use its views with the nose pointing right and its back view for identity; ignore its longer hair and its shirt.
+
+The three new pictures show the other side of the head and the back.
+Left column: exact profile, 90 degrees, nose pointing to the right of the image, one eye and one ear visible, clean outline of forehead, nose, lips and chin against the grey. The outline is the mirror of the profile in image 1: same forehead, same nose length, same height of the nose tip, same lips, same chin.
+Centre column: the head turned 45 degrees, three-quarter view, nose pointing towards the right of the image; near ear and far eye completely visible.
+Right column: exact back view, 180 degrees, both ears seen from behind, whorl on the crown, short natural hairline on the nape.
+
+Features: lean oval face, long straight nose with a slight bump on the bridge and a softly rounded tip that does not droop, strong straight dark brown eyebrows, hazel brown eyes with a clear dark pupil and clean white sclera, freckles across nose, cheeks and forehead, faint stubble, full lower lip, defined jaw. The freckles on this side are a natural new pattern of the same density, not a mirrored copy.
+
+Scale: from the top of the skull to the chin the head takes three fifths of the height of the plate; top of the skull, eyes, base of the nose, mouth and chin lie on the same horizontal lines in all three pictures; each picture is only head and neck, ending in a clean horizontal cut at the base of the neck. Head perfectly upright, chin level. A strip of empty grey separates the three heads, nothing touches the borders.
+
+Expression: neutral and calm, brows at rest, eyes open and looking straight ahead along the direction of the face, lips closed.
+Hair: three millimetres, dark brown, hairline and ears clear.
+Light: flat and even from every side, no cast shadow, no highlight on the skin, no rim light, true warm colours.
+Look: high resolution reference for 3D modelling, very long lens, orthographic, no perspective distortion, pores, freckles, eyelashes and eyebrow hairs sharp everywhere. No text, no letters, no numbers, no lines, no arrows, no logos, no watermark, no outlines, no frames.
+```
+
+### Correzione del lato sinistro
+
+```text
+Precise retouch of image 1, a character head turnaround sheet used for modelling the head of a video game protagonist in 3D. Return the same 16:9 plate with the same three pictures: front view on the left, three-quarter view with the nose pointing left in the centre, exact profile with the nose pointing left on the right.
+
+Keep everything of image 1 unchanged and in the same place: position, size and outline of the three heads, skull, hairline, very short hair, eyebrow shape and thickness, nose length and height of the nose tip, lips, chin, jaw, ears, neck and its horizontal cut, every freckle, stubble, skin colour, flat even light, plain mid-grey background, sharpness. The heights of eyes, nose, mouth and chin must stay on the same horizontal lines. Image 2 is the other half of the same sheet and is only a check for the same person, colour and light; do not copy its views.
+
+Make only these two corrections:
+1. Between the eyebrows, in the front view and in the three-quarter view, the skin is smooth and relaxed: remove the small vertical crease and the thin lines beside it, continue the natural pores and freckles there. The inner ends of the eyebrows rest at their natural height, not pulled together and not lowered. The forehead is relaxed too.
+2. In the centre picture, the three-quarter view, both eyes look straight ahead along the direction in which the face and the nose are pointing, towards the left of the image, not at the viewer and not to the side: the two irises sit centred in the eye openings as seen from this angle, the same calm gaze as in the front view, eyelids unchanged.
+
+The expression in all three pictures is neutral and calm, lips closed without a smile. High resolution reference for 3D modelling, orthographic, sharp pores, eyelashes and eyebrow hairs. No text, no letters, no numbers, no lines, no arrows, no logos, no watermark, no outlines, no frames.
+```
+
+## 5. Quattro modelli 3D a confronto
+
+Viste ritagliate a 1960 × 1960, stessa scala, fondo grigio uniforme: 1 fronte, 2 tre quarti sinistro, 3 profilo sinistro, 4 profilo destro, 5 tre quarti destro, 6 nuca. Questi modelli lavorano dalle immagini, senza testo.
+
+| Modello | Job | Viste, in ordine | Impostazioni | Crediti |
+|---|---|---|---|---|
+| Hunyuan 3.1 | `2fce41dd-bfdc-49f3-a429-17e7f691dfa8` | 4 vecchie viste rasate | 500.000 facce, PBR | 22 |
+| Meshy 7.1 | `cc38aad5-41c6-46e5-b78c-61b1394bef16` | 1, 2, 5, 3 | geometria 2K, 300.000 facce, simmetria spenta, PBR | 46 |
+| Rodin 2.5 | `53b195d5-72b7-49b0-af46-a879968b7a1c` | 1, 2, 5, 3, 4 | Extreme-High, 2 milioni di triangoli, HighPack 4K, PBR | 38 |
+| Tripo H3.1 | `1100df15-165b-45f6-b972-28893e05a4bc` | 1, 3, 6, 4 | geometria e texture dettagliate, PBR | 18 |
