@@ -148,7 +148,7 @@ voci:
     pr:
       - 876
     prove: []
-    note: 'Consiglio: +70% di superficie, da confermare. La PR 876 ha ridotto gli oggetti sparsi.'
+    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi.'
 
   - id: R-008
     titolo: Superfici con volume
