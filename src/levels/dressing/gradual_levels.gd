@@ -170,12 +170,16 @@ const PLANTED: Array[String] = [
 	"hold_arch_garden_bed_b",
 ]
 const BLADE_SHADER := "res://assets/art/shaders/kit_blades.gdshader"
+## Hook in the shaders of the kit, and the line that turns it on.
+const HOOK := "#ifdef PLANT_LEVELS"
+const DEFINE := "#define PLANT_LEVELS\n"
 
 static var _kit: Dictionary[String, Mesh] = {}
 static var _sources: Dictionary[String, Mesh] = {}
 static var _widths: Dictionary[String, Dictionary] = {}
 static var _bare: Dictionary[Material, Material] = {}
-static var _blades: Dictionary[BaseMaterial3D, ShaderMaterial] = {}
+static var _blades: Dictionary[Material, ShaderMaterial] = {}
+static var _shaders: Dictionary[Shader, Shader] = {}
 
 
 ## True for a piece of the kit whose levels change over stem by stem.
@@ -763,25 +767,50 @@ static func _lods_of(mesh: Mesh, surface: int) -> Dictionary:
 	return lods
 
 
-## Plain materials cannot thin out their blades: they get a shader with the same look.
+## The paint of a plant of the kit. Plain materials cannot thin out their blades: they get a shader
+## with the same look. The shaders of the kit are worn by houses and rocks too, which must not pay
+## for it: only the plants wear the variant with PLANT_LEVELS.
 static func _living(paint: Material) -> Material:
-	var plain := paint as BaseMaterial3D
-	if plain == null:
-		return paint
-	if not _blades.has(plain):
-		var made := ShaderMaterial.new()
-		made.resource_name = plain.resource_name
-		made.shader = load(BLADE_SHADER)
-		made.set_shader_parameter("albedo", plain.albedo_color)
-		if plain.albedo_texture != null:
-			made.set_shader_parameter("albedo_tex", plain.albedo_texture)
-		made.set_shader_parameter("vertex_paint", plain.vertex_color_use_as_albedo)
-		made.set_shader_parameter("roughness", plain.roughness)
-		made.set_shader_parameter("metallic", plain.metallic)
-		made.set_shader_parameter("specular", plain.metallic_specular)
-		if plain.normal_enabled:
-			made.set_shader_parameter("normal_tex", plain.normal_texture)
-			made.set_shader_parameter("normal_depth", plain.normal_scale)
-		made.next_pass = plain.next_pass
-		_blades[plain] = made
-	return _blades[plain]
+	if paint == null:
+		return null
+	if _blades.has(paint):
+		return _blades[paint]
+	var made: ShaderMaterial
+	if paint is ShaderMaterial:
+		made = KitSurface.copy_of(paint as ShaderMaterial)
+		made.shader = _growing(made.shader)
+	else:
+		made = _bladed(paint as BaseMaterial3D)
+	made.next_pass = _living(paint.next_pass)
+	_blades[paint] = made
+	# A level made out of another one brings paints that are ready.
+	_blades[made] = made
+	return made
+
+
+## The variant of `shader` whose levels change over stem by stem; one that always does is its own.
+static func _growing(shader: Shader) -> Shader:
+	if not shader.code.contains(HOOK):
+		return shader
+	if not _shaders.has(shader):
+		var made := Shader.new()
+		made.code = DEFINE + shader.code
+		_shaders[shader] = made
+	return _shaders[shader]
+
+
+static func _bladed(plain: BaseMaterial3D) -> ShaderMaterial:
+	var made := ShaderMaterial.new()
+	made.resource_name = plain.resource_name
+	made.shader = load(BLADE_SHADER)
+	made.set_shader_parameter("albedo", plain.albedo_color)
+	if plain.albedo_texture != null:
+		made.set_shader_parameter("albedo_tex", plain.albedo_texture)
+	made.set_shader_parameter("vertex_paint", plain.vertex_color_use_as_albedo)
+	made.set_shader_parameter("roughness", plain.roughness)
+	made.set_shader_parameter("metallic", plain.metallic)
+	made.set_shader_parameter("specular", plain.metallic_specular)
+	if plain.normal_enabled:
+		made.set_shader_parameter("normal_tex", plain.normal_texture)
+		made.set_shader_parameter("normal_depth", plain.normal_scale)
+	return made

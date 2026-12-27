@@ -351,7 +351,11 @@ func _bare(mesh: Mesh) -> Mesh:
 		if material == null or not material.next_pass is ShaderMaterial:
 			continue
 		var line := material.next_pass as ShaderMaterial
-		if line.shader == null or line.shader.resource_path != LandDressing.OUTLINE_SHADER:
+		if line.shader == null:
+			continue
+		# The line of a plant is a variant without a file of its own (GradualLevels).
+		var of_plant := line.shader.code.begins_with(GradualLevels.DEFINE)
+		if not of_plant and line.shader.resource_path != LandDressing.OUTLINE_SHADER:
 			continue
 		if not _bare_materials.has(material):
 			var copy := material.duplicate() as Material

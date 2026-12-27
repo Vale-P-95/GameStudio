@@ -264,6 +264,39 @@ func test_the_reach_follows_the_size_of_a_pixel() -> void:
 	assert_float(DrawDistance.reach_of(lens, 2560.0, 1.0)).is_equal_approx(1.333, 0.01)
 
 
+## Houses and rocks wear the same shaders as the plants of the kit: they must not pay for levels
+## they do not have, in every pass and at every vertex.
+func test_only_the_plants_wear_the_shaders_that_change_level() -> void:
+	var plain := KitLibrary.mesh("feather_grass_a", 0)
+	var grown := GradualLevels.kit_mesh("feather_grass_a", 0, [16.0, 45.0])
+	for i in grown.get_surface_count():
+		var code := (grown.surface_get_material(i) as ShaderMaterial).shader.code
+		if code.contains(GradualLevels.HOOK):
+			assert_str(code).starts_with(GradualLevels.DEFINE)
+			assert_int(code.count(GradualLevels.DEFINE)).is_equal(1)
+		var before := plain.surface_get_material(i) as ShaderMaterial
+		if before != null:
+			assert_str(before.shader.code).not_contains(GradualLevels.DEFINE)
+	for shader: String in ["kit_surface", "kit_leaves", "land_line", "storybook_linen", "floe_ice"]:
+		var hooked := load("res://assets/art/shaders/%s.gdshader" % shader) as Shader
+		assert_str(hooked.code.get_slice("gradual(", 0)).ends_with(
+			"#ifdef PLANT_LEVELS\n\tVERTEX = "
+		)
+
+
+## A piece keeps its line, and the line of a plant is over before its leaves change.
+func test_a_plant_keeps_the_line_and_the_values_of_its_paint() -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = load(KitSurface.SHADER)
+	paint.set_shader_parameter("grime", 0.4)
+	paint.next_pass = LandDressing.ink_material()
+	var living := GradualLevels._living(paint) as ShaderMaterial
+	assert_float(living.get_shader_parameter("grime")).is_equal(0.4)
+	assert_str((living.next_pass as ShaderMaterial).shader.code).starts_with(GradualLevels.DEFINE)
+	assert_object(GradualLevels._living(living)).is_same(living)
+	assert_str((paint.next_pass as ShaderMaterial).shader.code).not_contains(GradualLevels.DEFINE)
+
+
 ## Diagonal (m) of every fruit of a level: eight faces that share six corners, turned outwards.
 func _fruits(level: Mesh) -> PackedFloat32Array:
 	var sizes := PackedFloat32Array()
