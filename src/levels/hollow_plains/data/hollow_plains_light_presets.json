@@ -13,8 +13,7 @@
   "day_cycle": {
   "noon_elevation": 32,
   "sun_turn": 4,
-  "cloud_belt": "swept",
-  "belt_turn": 0,
+  "clouds": {"set": "swept", "count": 28, "size": [1.0, 2.0], "speed": 0.02},
   "range": {"name": "hollow_plains", "air": 1.5, "mist": 0.5, "mist_top": 1.2},
   "source": "le Hollow Plains seguono lo stesso orologio di Stillmere (D-056); esposizione più bassa perché la terra è chiara; alba e tramonto dorati e velati (concept hollow-plains), giorno azzurro con ombre viola (concept del Villaggio Vuoto)",
   "exposure": [1.25, 0.82, 0.8],
