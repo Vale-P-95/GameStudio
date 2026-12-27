@@ -33,7 +33,8 @@ def liscia(v, s):
     return [sum(p * v[min(n - 1, max(0, i + j - k))] for j, p in enumerate(pesi)) / sum(pesi) for i in range(n)]
 
 
-def main(uscita):
+def apri(uscita):
+    """Costruisce il porto e restituisce la scena e il raggio che misura le distanze libere."""
     import bpy
     from mathutils import Vector
 
@@ -44,6 +45,37 @@ def main(uscita):
     def raggio(o, verso, lungo):
         ok, p, *_ = scena.ray_cast(dg, Vector(o), Vector(verso).normalized(), distance=lungo)
         return (p - Vector(o)).length if ok else lungo
+    return scena, raggio
+
+
+def suolo(xs, ys, raggio, z=0.0):
+    """Quota sotto i piedi in ogni punto, partendo da z."""
+    zs = []
+    for x, y in zip(xs, ys):
+        # più raggi: fra due assi del ponte uno solo cadrebbe nel vuoto
+        z = z + 1.2 - min(raggio((x + a, y + b, z + 1.2), (0, 0, -1), 6) for a, b in ((0, 0), (0.09, 0), (-0.09, 0), (0, 0.09), (0, -0.09)))
+        zs.append(z)
+    return zs
+
+
+def maglie(scena, percorso):
+    """Scrive i triangoli del porto divisi per materiale, come li legge camminata.html."""
+    colori = {}
+    for o in scena.objects:
+        if o.type != "MESH":
+            continue
+        me = o.data
+        me.calc_loop_triangles()
+        out = colori.setdefault(me.materials[0].name, [])
+        for tr in me.loop_triangles:
+            for k in tr.vertices:
+                out += [round(q, 3) for q in o.matrix_world @ me.vertices[k].co]
+    json.dump(colori, open(percorso, "w"))
+
+
+def main(uscita):
+    scena, raggio = apri(uscita)
+    from mathutils import Vector  # esiste solo dopo aver caricato bpy
 
     # strada campionata nel tempo, con curve morbide
     xs, ys = [], []
@@ -55,11 +87,7 @@ def main(uscita):
     ys += [STRADA[-1][1]] * (5 * FPS)
     xs, ys = liscia(xs, 6), liscia(ys, 6)
     n = len(xs)
-    zs, z = [], 0.0
-    for x, y in zip(xs, ys):
-        # più raggi: fra due assi del ponte uno solo cadrebbe nel vuoto
-        z = z + 1.2 - min(raggio((x + a, y + b, z + 1.2), (0, 0, -1), 6) for a, b in ((0, 0), (0.09, 0), (-0.09, 0), (0, 0.09), (0, -0.09)))
-        zs.append(z)
+    zs = suolo(xs, ys, raggio)
     piedi = liscia(zs, 3)
     quota = liscia(zs, 9)
 
@@ -115,17 +143,7 @@ def main(uscita):
         tappe.append((nome, i))
         da = i
 
-    colori = {}
-    for o in scena.objects:
-        if o.type != "MESH":
-            continue
-        me = o.data
-        me.calc_loop_triangles()
-        out = colori.setdefault(me.materials[0].name, [])
-        for tr in me.loop_triangles:
-            for k in tr.vertices:
-                out += [round(q, 3) for q in o.matrix_world @ me.vertices[k].co]
-    json.dump(colori, open(uscita + "/porto.json", "w"))
+    maglie(scena, uscita + "/porto.json")
     json.dump(dict(fps=FPS, tappe=tappe, foto=foto), open(uscita + "/camminata.json", "w"))
     vicina = sum(a < 2.0 for a in stretta) / n
     print(f"{n / FPS:.0f} s; Wren coperto in {coperta} fotogrammi, al massimo {peggio / FPS:.2f} s di fila; "
