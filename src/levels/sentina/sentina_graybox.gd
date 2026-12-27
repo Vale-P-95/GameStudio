@@ -202,6 +202,7 @@ func _ready() -> void:
 	boss.setup(self, _wheel)
 	if with_player:
 		_build_player()
+	add_child(PaintWarmup.new())
 
 
 func _physics_process(delta: float) -> void:
