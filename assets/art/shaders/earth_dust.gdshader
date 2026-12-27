@@ -1,9 +1,9 @@
 // Dust that hangs behind a running foot (src/vfx/earth_kick.gd): one card per particle, a soft
 // ragged wisp with no outline. It opens as it ages, wears away from its thin side and drifts with
-// the shared wind. Sun, lamps and ambient light it.
+// the shared wind. Sun, lamps and ambient light it; in the shade it is as dark as the ground.
 // Cost per fragment: two reads of one noise.
 shader_type spatial;
-render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, specular_disabled;
+render_mode blend_mix, depth_draw_never, cull_disabled, specular_disabled;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 
@@ -40,7 +40,7 @@ void fragment() {
 	float reach = length(p + (vec2(broad, fine) - 0.5) * 0.7);
 	float body = 1.0 - smoothstep(0.1, 0.92, reach);
 	float worn = mix(0.05, 0.55, v_life);
-	float alpha = smoothstep(worn, worn + 0.6, body * (0.55 + grain));
+	float alpha = smoothstep(worn, worn + 0.8, body * (0.55 + grain));
 	// Nothing may reach the edge of the card, and the foot of the wisp melts into the ground.
 	alpha *= (1.0 - smoothstep(0.7, 1.0, max(abs(p.x), abs(p.y)))) * smoothstep(-0.8, -0.2, p.y);
 	alpha *= v_tint.a;
@@ -56,6 +56,6 @@ void fragment() {
 void light() {
 	// Light goes through dust: the side away from the sun is only a little darker.
 	float t = dot(NORMAL, LIGHT) * 0.5 + 0.5;
-	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
+	float reach = LIGHT_IS_DIRECTIONAL ? ATTENUATION : clamp(ATTENUATION * 4.0, 0.0, 1.0);
 	DIFFUSE_LIGHT += LIGHT_COLOR * mix(0.6, 1.1, t) * reach * (1.0 / PI);
 }

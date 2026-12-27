@@ -109,11 +109,7 @@ func _lay_ground(land: String, layer: String) -> void:
 		[heights, null, null], Vector3(-SIZE * 0.5, 0.0, -SIZE * 0.5), 0.0, 1.0
 	)
 	terrain.collision_mode = 1
-	# Software Vulkan (lavapipe) crashes on the ground arrays: there a mesh of the same shape and
-	# textures is seen in their place.
-	if RenderingServer.get_video_adapter_name().contains("llvmpipe"):
-		terrain.visible = false
-		_show_as_mesh(asset, heights)
+	_read_inside_the_maps()
 	var water := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(SIZE, SIZE * 0.5)
@@ -127,33 +123,9 @@ func _lay_ground(land: String, layer: String) -> void:
 	add_child(water)
 
 
-func _show_as_mesh(asset: Terrain3DTextureAsset, heights: Image) -> void:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var half := SIZE / 2
-	for z in range(half - 40, half + 24):
-		for x in range(half - 24, half + 24):
-			for corner: Vector2i in [
-				Vector2i(0, 0),
-				Vector2i(1, 0),
-				Vector2i(0, 1),
-				Vector2i(1, 0),
-				Vector2i(1, 1),
-				Vector2i(0, 1)
-			]:
-				var at := Vector2i(x, z) + corner
-				var spot := Vector2(at.x - half, at.y - half)
-				tool.set_uv(spot * asset.uv_scale)
-				tool.add_vertex(Vector3(spot.x, heights.get_pixelv(at).r, spot.y))
-	tool.index()
-	tool.generate_normals()
-	tool.generate_tangents()
-	var look := StandardMaterial3D.new()
-	look.albedo_texture = asset.albedo_texture
-	look.normal_enabled = true
-	look.normal_texture = asset.normal_texture
-	look.roughness = 0.95
-	var ground := MeshInstance3D.new()
-	ground.mesh = tool.commit()
-	ground.material_override = look
-	add_child(ground)
+## The plugin reads its region table past the end for the far ground: software Vulkan crashes on it.
+## The lands have the same cure in TerrainQuality.
+func _read_inside_the_maps() -> void:
+	terrain.material.shader_override_enabled = true
+	var shader := terrain.material.shader_override
+	shader.code = TerrainQuality._inside_the_maps(shader.code)

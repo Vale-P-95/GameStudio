@@ -8,6 +8,8 @@ const PACE := 6.0
 class FlatLand:
 	extends Node3D
 	var terrain := Terrain3D.new()
+	## Rise of the ground towards +x (m per metre).
+	var rise := 0.0
 
 	func _init(layer: String) -> void:
 		terrain.region_size = Terrain3D.SIZE_64
@@ -20,11 +22,14 @@ class FlatLand:
 
 	func _ready() -> void:
 		var heights := Image.create(64, 64, false, Image.FORMAT_RF)
+		for x in 64:
+			heights.fill_rect(Rect2i(x, 0, 1, 64), Color(x * rise, 0.0, 0.0))
 		terrain.data.import_images([heights, null, null], Vector3.ZERO, 0.0, 1.0)
 
 
-func _wren_on(layer: String) -> Player:
+func _wren_on(layer: String, rise := 0.0) -> Player:
 	var land: FlatLand = auto_free(FlatLand.new(layer))
+	land.rise = rise
 	add_child(land)
 	var player: Player = preload("res://src/gameplay/player/player.tscn").instantiate()
 	land.add_child(player)
@@ -140,3 +145,24 @@ func test_wet_boots_print_for_a_few_steps_and_then_raise_dust_again() -> void:
 	traces.step(player.global_position, true)
 	assert_int(_seen(traces, GPUParticles3D)).is_equal(2)
 	assert_int(_seen(traces, WetPrint)).is_equal(traces.most_prints)
+
+
+func test_a_print_lies_on_the_slope_between_two_vertices() -> void:
+	var player := _wren_on("silt", 0.2)
+	var traces := _traces(player)
+	traces._wet_steps = 6
+	player.global_position = Vector3(20.7, 4.14, 20.4)
+	traces.step(Vector3(20.7, 4.14, 20.4), true)
+	var prints := traces.find_children("*", "Decal", true, false).filter(
+		func(one: Decal) -> bool: return one.visible
+	)
+	assert_int(prints.size()).is_equal(1)
+	var at: Vector3 = prints[0].global_position
+	assert_float(at.y).is_equal_approx(at.x * 0.2, 0.005)
+	var up: Vector3 = prints[0].global_basis.y.normalized()
+	assert_float(up.x).is_equal_approx(-0.196, 0.01)
+
+
+func test_the_wet_flats_of_the_tide_give_no_dust() -> void:
+	assert_float(GroundUnderfoot.dry_part(0.2)).is_equal(0.0)
+	assert_float(GroundUnderfoot.dry_part(1.2)).is_equal(1.0)

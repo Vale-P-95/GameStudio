@@ -27,6 +27,10 @@ const LAND_COLORS := {
 }
 ## A foot higher than this over the ground stands on something else: a plank, a step, a rug (m).
 const TOUCH := 0.2
+## The flats the tide wets: no dust up to the first height over the sea, all of it from the second
+## (m). It is where the skin of NarrowsTideFlats keeps its pools.
+const TIDE_DAMP := Vector2(0.35, 0.9)
+const GroundHeight := preload("res://src/levels/ground_height.gd")
 
 
 ## The soil of `land` under a foot at `at`, with the keys of SOILS, already weighed by how much of
@@ -35,14 +39,22 @@ static func at(land: Node, at: Vector3) -> Dictionary:
 	var terrain := land.get(&"terrain") as Terrain3D if land != null else null
 	if terrain == null or terrain.data == null or terrain.assets == null:
 		return {}
-	var height := terrain.data.get_height(at)
+	var height := GroundHeight.at(terrain, at.x, at.z)
 	if is_nan(height) or absf(at.y - height) > TOUCH:
 		return {}
 	var painted := terrain.data.get_texture_id(at)
 	if is_nan(painted.x):
 		return {}
 	var plate := str(land.get(&"ground_plate"))
-	return blend(_layer(terrain, painted.x), _layer(terrain, painted.y), painted.z, plate)
+	var soil := blend(_layer(terrain, painted.x), _layer(terrain, painted.y), painted.z, plate)
+	if not soil.is_empty() and land.has_node(^"TideFlats"):
+		soil["dust"] *= dry_part(height - (land.get(&"layout") as StillmereLayout).water_level())
+	return soil
+
+
+## How dry (0..1) the flats of the tide are at `over` metres above the sea.
+static func dry_part(over: float) -> float:
+	return smoothstep(TIDE_DAMP.x, TIDE_DAMP.y, over)
 
 
 ## The soil of two layers that melt into each other, `share` (0..1) of the second, in the

@@ -4,6 +4,8 @@
 class_name GroundTraces
 extends Node
 
+const GroundHeight := preload("res://src/levels/ground_height.gd")
+
 @export var player: Player
 ## Below this pace (m/s) a step raises nothing; at `full_speed` it raises all it can.
 @export var kick_speed: float = 3.2
@@ -95,7 +97,7 @@ func step(foot: Vector3, left: bool) -> void:
 	if soil.is_empty():
 		return
 	var terrain := land.get(&"terrain") as Terrain3D
-	ground.y = terrain.data.get_height(ground)
+	ground.y = GroundHeight.at(terrain, ground.x, ground.z)
 	if wet > 0:
 		_print(ground, left, soil, float(wet) / most_prints, terrain)
 		return  # wet soles raise no dust
@@ -106,15 +108,25 @@ func step(foot: Vector3, left: bool) -> void:
 func _print(at: Vector3, left: bool, soil: Dictionary, wetness: float, terrain: Terrain3D) -> void:
 	var way := player.facing()
 	at -= way * toes_to_middle
-	var height := terrain.data.get_height(at)
-	var slope := terrain.data.get_normal(at)
-	if is_nan(height) or is_nan(slope.x):
+	at.y = GroundHeight.at(terrain, at.x, at.z)
+	if is_nan(at.y):
 		return
-	at.y = height
+	var slope := _slope(terrain, at)
 	# Clear for most of the walk, faint only in the last steps.
 	var strength := pow(clampf(wetness, 0.0, 1.0), 0.35) * float(soil["prints"])
 	_prints[_next].lay(at, way, slope, left, soil["color"], strength)
 	_next = (_next + 1) % _prints.size()
+
+
+## Normal of the ground as it is drawn around `at`, over the length of a boot.
+static func _slope(terrain: Terrain3D, at: Vector3) -> Vector3:
+	var reach := 0.15
+	var east := GroundHeight.at(terrain, at.x + reach, at.z)
+	var west := GroundHeight.at(terrain, at.x - reach, at.z)
+	var south := GroundHeight.at(terrain, at.x, at.z + reach)
+	var north := GroundHeight.at(terrain, at.x, at.z - reach)
+	var up := Vector3(west - east, reach * 2.0, north - south)
+	return up.normalized() if up.is_finite() else Vector3.UP
 
 
 func _in_water() -> bool:

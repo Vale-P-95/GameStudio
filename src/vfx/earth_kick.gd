@@ -15,7 +15,7 @@ const CRUMBS := 18
 const DUST_LIFE := 1.1
 const CRUMB_LIFE := 0.5
 ## Side of a wisp of dust, and of a crumb, before their own scale (m).
-const WISP := 0.5
+const WISP := 0.62
 const CRUMB := 0.022
 ## The crumbs come from under the dry skin of the ground: darker than its dust.
 const CRUMB_SHADE := 0.7
@@ -82,7 +82,7 @@ static func make_dust() -> GPUParticles3D:
 	motion.scale_min = 0.5
 	motion.scale_max = 1.5
 	motion.scale_curve = _curve([0.45, 0.85, 1.0])
-	motion.color_ramp = _ramp([0.0, 0.1, 0.45, 1.0], [0.0, 0.5, 0.3, 0.0])
+	motion.color_ramp = _ramp([0.0, 0.1, 0.45, 1.0], [0.0, 0.46, 0.28, 0.0])
 	var cloud := _emitter(motion, DUST, DUST_LIFE)
 	cloud.draw_pass_1 = _wisp()
 	return cloud

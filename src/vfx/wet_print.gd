@@ -9,9 +9,9 @@ const PIXELS := Vector2i(72, 128)
 const RELIEF := 0.9
 const WET_ROUGHNESS := 0.35
 ## Wet earth keeps this much of the light of the dry one.
-const DARKENED := 0.2
+const DARKENED := 0.14
 ## Cover of a print of a soaked boot.
-const COVER := 0.85
+const COVER := 0.94
 
 static var _maps: Dictionary[bool, Array] = {}
 
