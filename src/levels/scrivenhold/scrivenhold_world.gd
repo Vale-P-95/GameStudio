@@ -164,6 +164,7 @@ func _build_terrain() -> void:
 		var paving := terrain.assets.get_texture_asset(i)
 		paving.detiling_rotation = 0.0
 		paving.detiling_shift = 0.0
+	TerrainQuality.sides_by_face(terrain)
 	terrain.material.set_shader_param("detail_strength", GRAIN_STRENGTH)
 
 

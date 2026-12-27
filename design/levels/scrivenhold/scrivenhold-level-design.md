@@ -62,6 +62,8 @@ Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cort
 
 Sponde e ponticelli sono di calcare (`hold_canal_400`, `hold_canal_400_bridge` in `tools/blender/village_kit/canal204.py`): parapetto a pilastrini e pannelli di ferro, ponte ad arco con balaustra, lanterne e stendardi. Cinque chiatte (`hold_barge`, senza collisione), lampioni e paletti sulla riva ovest, lastre grandi sulla stessa riva. Pianta, quote e collisioni non cambiano: il canale resta largo 3,6 m, più stretto di quello della tavola.
 
+Una fila di lastre di calcare larga 95 cm corre lungo le due sponde e copre lo scalino del terreno; i ponti si attraversano su lastre larghe e sfalsate. A sud, dove il canale entra in città (x -7,4, z 88), sta la casa del guardiano della chiusa (`hold_sluice_house`): l'acqua passa sotto il suo arco, la porta di servizio dà sul retro, la terrazza con balaustra guarda il viale.
+
 Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto in `scrivenhold_world.gd`.
 
 ## 5. Verifiche

@@ -138,7 +138,7 @@ def avenue(p):
             p.put("hold_cobbles_400", 5.0, z, 180, y - 0.012)
             p.put("hold_kerb_400", -3.2, z, 0, y)
             p.put("hold_kerb_400", 7.0, z, 180, y)
-    p.put("hold_canal_mouth", XC, 88, 180, 0)
+    p.put("hold_sluice_house", XC, 88, 180, 0)
     # tavola 207: l'acquedotto parte dalle case del viale, scavalca il vicolo delle botteghe e porta l'acqua al giardino e al mercato.
     # Sul viale stava in asse e copriva la Cancelleria. Le mescite con le tende rosse stanno sotto le case di destra
     p.put("hold_aqueduct", *AQUEDUCT, 0, 4.8)

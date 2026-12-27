@@ -18,6 +18,17 @@ def iron_panel(mb, R, x, y0, y1):
         with tint(mb, KBRASS):
             for i in (3, 6, 9): y = lerp(y0, y1, i/12); cut_box(mb, x-.024, x+.024, y-.024, y+.024, .92, .06, 1.1)
 
+QUAY = .95                                                                                         # la terra vicino al canale scende su un metro di griglia: fin li' la copre la pietra
+def quay_flags(mb, Lh):
+    """Fila di lastroni di calcare a filo della strada, dietro la cimasa: copre il gradino del terreno e il retro del muro di sponda."""
+    a = CW/2; n = L3(5, 4, 2)
+    for sg in (-1, 1):
+        for i in range(n): lbox(mb, *sorted((sg*(a+.447), sg*(a+QUAY))), lerp(-Lh, Lh, i/n)+.006, lerp(-Lh, Lh, (i+1)/n)-.006, -.55, .025+.012*((i*2+(sg > 0)) % 3), .84+.07*((i*3+(sg > 0)) % 4))
+def quay_boxes(Lh):
+    """Sponde e fondo da calpestare: il muro e i lastroni dietro, fino alla strada."""
+    a = CW/2
+    return [((min(sg*a, sg*(a+QUAY)), -Lh, -CD), (max(sg*a, sg*(a+QUAY)), Lh, .04)) for sg in (-1, 1)]+[((-a, -Lh, -CD-.2), (a, Lh, -CD))]
+
 def canal_204(kind):
     def go(R):
         """Canale incassato, modulo di 4 m lungo Y, luce 3,6 m, acqua a -1,3 m. bridge = ponte ad arco di calcare con balaustra, lanterne e stendardi."""
@@ -33,7 +44,7 @@ def canal_204(kind):
                 stone_post(mb, sg*(a+.17), -Lh+.2, .24); iron_panel(mb, R, sg*(a+.17), -Lh+.35, Lh+.05)
         ripple(mb, R, lambda u, v: (lerp(-a, a, v), lerp(Lh, -Lh, u)), -1.3, '#1E2E5C', '#6F7FB8', cx=99, cy=0)
         quad(mb, [(-a, -Lh, -CD), (a, -Lh, -CD), (a, Lh, -CD), (-a, Lh, -CD)], PLASTER, .2)
-        b = [((sg*a-(0 if sg > 0 else .5), -Lh, -CD), (sg*a+(.5 if sg > 0 else 0), Lh, .05)) for sg in (-1, 1)]+[((-a, -Lh, -CD-.2), (a, Lh, -CD))]
+        quay_flags(mb, Lh); b = quay_boxes(Lh)
         if kind == 'bridge':
             bw = 1.5; E_ = a+.7; up = lambda x: .06+.42*(1-(x/E_)**2); un = lambda x: -1.05+1.0*math.sqrt(max(0, 1-(x/a)**2)); n = L3(16, 10, 6)
             X_ = [-E_]+[lerp(-a, a, i/n) for i in range(n+1)]+[E_]
@@ -59,10 +70,11 @@ def canal_204(kind):
                     with put(mb, sx*(E_+.05), sg*bw, 1.50): lantern_box(mb, R, .09, .14, .30)
                     with put(mb, 0, sg*bw, 0, 0 if sg < 0 else 180): wall_banner(mb, R, sx*(E_-.28), up(E_-.28)-.12, .95, .46, -.26)
             with tint(mb, HS2): sheet(mb, lambda u, v: (lambda x: Vector((x, lerp(-bw, bw, v), un(x))))(lerp(-a, a, u)), n, 2, S_PAINT[3], .5, lambda u, v: (tri_wave(u*3), .1+.8*v), flip=True, smooth=False)
-            for i in range(n+2):
-                x0, x1 = lerp(-E_, E_, i/(n+2)), lerp(-E_, E_, (i+1)/(n+2)); xm = (x0+x1)/2
-                for y0, y1 in ((-bw, 0), (0, bw)):
-                    with put(mb, xm, 0, up(xm), 0, 0, -math.degrees(math.atan2(up(x1)-up(x0), x1-x0))): lbox(mb, x0-xm+.004, x1-xm-.004, y0+.004, y1-.004, -.13, .03+R.uniform(-.004, .004), R.uniform(.9, 1.1))
+            k = L3(9, 9, 6)                                                                        # piano di lastre larghe a giunti sfalsati: le strisce lunghe di prima parevano assi
+            for i in range(k):
+                x0, x1 = lerp(-E_, E_, i/k), lerp(-E_, E_, (i+1)/k); xm = (x0+x1)/2; cut = ((-bw, -.42, .60, bw), (-bw, -.66, .30, bw), (-bw, -.24, .74, bw))[i % 3]
+                for j, (y0, y1) in enumerate(zip(cut, cut[1:])):
+                    with put(mb, xm, 0, up(xm), 0, 0, -math.degrees(math.atan2(up(x1)-up(x0), x1-x0))): lbox(mb, x0-xm+.006, x1-xm-.006, y0+.006, y1-.006, -.13, .03+.004*((i+2*j) % 3), .88+.07*((i*2+j*3) % 4))
             for sg in (-1, 1):
                 for s2 in (-1, 1): stone_post(mb, sg*(a+.17), s2*(Lh-.2), .24); iron_panel(mb, R, sg*(a+.17), *sorted((s2*(Lh-.2), s2*(bw+.1))))
             X2 = [lerp(-E_, E_, i/12) for i in range(13)]; V_ = [(x, y, z) for x in X2 for y in (-bw, bw) for z in (up(x)-.3, up(x)+.03)]; F_ = [f for i in range(12) for k in (4*i,) for f in ((k+1, k+5, k+7, k+3), (k, k+2, k+6, k+4), (k, k+4, k+5, k+1), (k+2, k+3, k+7, k+6))]+[(0, 1, 3, 2), (48, 50, 51, 49)]; b.append(('mesh', V_, F_))

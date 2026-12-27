@@ -11,6 +11,21 @@ const DETILE_SHIFT := 0.25
 ## as the upward part of the normal. On a long gentle slope a lower value stretches less.
 const PLUGIN_SIDE_VIEW := "i_normal.y <= 0.7071067811865475"
 const SIDE_VIEW := "i_normal.y <= side_view"
+## The plugin takes the texture of a steep side along the smoothed slope of each point. On a small
+## knoll, or a step cut for a canal, the ground really faces elsewhere and the texture smears into
+## stripes: there the side comes from the triangle itself, and a flat top keeps the view from
+## above. On a sharp crest the smoothed normal looks up while both faces fall away: those are seen
+## from the side too.
+const SIDE_TEST := "if (i_normal.y <= side_view) {"
+const SIDE_TEST_BY_FACE := """vec3 face = cross(base_ddy, base_ddx);
+	face = normalize(face + vec3(0.0, 1e-9, 0.0));
+	face *= face.y < 0.0 ? -1.0 : 1.0;
+	if (face.y < side_view || (i_normal.y <= side_view && face.y < 0.88)) {"""
+const SIDE_WAY := "round(normalize(-i_normal.xz) * 1.3065629648763765);"
+const SIDE_WAY_BY_FACE := """round(normalize(
+				i_normal.y > side_view || dot(normalize(i_normal.xz), normalize(face.xz)) < 0.8
+				? -face.xz : -i_normal.xz)
+				* 1.3065629648763765);"""
 const DETAIL_METRES := 2.5
 const DETAIL_STRENGTH := 0.55
 const DETAIL_FADE := Vector2(4.0, 22.0)
@@ -329,6 +344,16 @@ static func _detile(terrain: Terrain3D, flat_layer: int) -> void:
 	mat.set_shader_param("dual_scale_reduction", DUAL_SCALE_REDUCTION)
 	mat.set_shader_param("dual_scale_near", DUAL_SCALE_NEAR)
 	mat.set_shader_param("dual_scale_far", DUAL_SCALE_FAR)
+
+
+## Takes the side of every steep triangle from the triangle itself (SIDE_TEST_BY_FACE): for lands
+## with steps and knolls a few metres wide. Runs after apply().
+static func sides_by_face(terrain: Terrain3D) -> void:
+	var shader := terrain.material.shader_override
+	if shader != null and shader.code.contains(SIDE_TEST) and shader.code.contains(SIDE_WAY):
+		shader.code = shader.code.replace(SIDE_TEST, SIDE_TEST_BY_FACE).replace(
+			SIDE_WAY, SIDE_WAY_BY_FACE
+		)
 
 
 ## Patches the albedo line of Terrain3D's own shader so a detail texture (1 = unchanged)

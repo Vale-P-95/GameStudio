@@ -197,7 +197,7 @@ def sv_canal_rail(R):
             for z in (.50, .90): rod(mb, R, (X, -Lh, z), (X, Lh, z), .022)
     quad(mb, [(-a, -Lh, -CD), (a, -Lh, -CD), (a, Lh, -CD), (-a, Lh, -CD)], PLASTER, .2)
     tufts_at(mb, R, -a-.42, -a-.2, -Lh, Lh, .04, L3(5, 3, 1))
-    return mb, [((sg*a-(0 if sg > 0 else .5), -Lh, -CD), (sg*a+(.5 if sg > 0 else 0), Lh, .05)) for sg in (-1, 1)]+[((-a, -Lh, -CD-.2), (a, Lh, -CD))]
+    quay_flags(mb, Lh); return mb, quay_boxes(Lh)
 
 
 _cb = open(f"{HERE}/canal204.py").read()
