@@ -74,9 +74,8 @@ def maglie(scena, percorso):
 
 
 def main(uscita):
-    from mathutils import Vector
-
     scena, raggio = apri(uscita)
+    from mathutils import Vector  # esiste solo dopo aver caricato bpy
 
     # strada campionata nel tempo, con curve morbide
     xs, ys = [], []
