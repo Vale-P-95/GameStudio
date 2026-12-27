@@ -918,3 +918,7 @@ Studio della luce: 1 tavola 4K con sei luci, `gpt_image_2_6`, 3,25 crediti. In a
 Prova Muse contro GPT sul porto: 3 immagini (`muse_image_2_0` due, `gpt_image_2_6` una), 2,5 crediti. Tenuti i ritocchi di Muse e la tavola 3 di GPT. Prompt e job: [prompts/tavole-porto-narrows-2026-12-27.md](prompts/tavole-porto-narrows-2026-12-27.md).
 
 Tavole di dettaglio 1, 2, 4 (`gpt_image_2_6`) e 5, 6, 7, 8 (`muse_image_2_0`): 7 immagini, 7 crediti. In attesa del parere di Valerio. Prompt e job nello stesso file.
+
+Bozze di vestito e spada di Wren: 2 immagini (`gpt_image_2_6`, `muse_image_2_0`), 2,25 crediti. Scelti vestito B e spada a foglia. Prompt e job: [prompts/wren-vestito-spada-2026-12-27.md](prompts/wren-vestito-spada-2026-12-27.md).
+
+Seconda serie di tavole del porto: 2 (`gpt_image_2_6`) e 5 (`muse_image_2_0`), 7 immagini, 5,25 crediti, saldo 139,67. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-porto-narrows-2-2026-12-27.md](prompts/tavole-porto-narrows-2-2026-12-27.md).

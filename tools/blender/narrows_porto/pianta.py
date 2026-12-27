@@ -1,0 +1,400 @@
+"""Porto di The Narrows in grigio: misure, percorsi e passaggi liberi.
+
+Unica fonte delle misure del nuovo porto (metri; x est, y verso la rupe, z in alto,
+0 = sabbia con la bassa marea). Senza Blender espone solo i dati, usati da disegna.py.
+Con bpy costruisce il modello, misura i percorsi e rende le viste:
+
+    python pianta.py CARTELLA_DI_USCITA
+"""
+import json
+import math
+import sys
+
+BANCHINA, TERRAZZA, VELERIA, LOCANDA = 3.5, 10.5, 17.0, 23.0
+SALE = 6.7  # pavimento del deposito del sale, sopra la loggia
+RAGGIO_WREN = 0.35
+
+# nome: (x0, x1, y0, y1, pavimento, gronda, colmo, asse del colmo)
+EDIFICI = {
+    "Loggia del pesce": (9.5, 23.5, 10.0, 17.0, BANCHINA, 9.1, 11.0, "x"),
+    "Rimessa delle barche": (29.0, 39.0, 10.0, 18.0, BANCHINA, 7.7, 11.0, "x"),
+    "Casa 1": (8.0, 13.0, 25.6, 32.6, TERRAZZA, 18.5, 21.0, "y"),
+    "Casa 2": (13.6, 21.0, 25.6, 32.6, TERRAZZA, 16.8, 19.4, "x"),
+    "Casa 3": (21.6, 26.4, 25.6, 32.6, TERRAZZA, 14.8, 17.0, "x"),
+    "Veleria": (10.0, 24.0, 36.0, 42.0, VELERIA, 20.4, 22.6, "x"),
+    "Locanda": (11.0, 25.0, 55.0, 63.0, LOCANDA, 28.5, 32.5, "x"),
+}
+
+# nome: (x0, x1, y0, y1, quota)
+PIANI = {
+    "Banchina": (0.0, 26.5, 0.0, 10.0, BANCHINA),
+    "Banchina, testa della scala": (26.5, 29.0, 4.62, 10.0, BANCHINA),
+    "Soglia della porta": (23.5, 29.0, 10.0, 10.8, BANCHINA),
+    "Piazzale della rimessa": (29.0, 40.0, 4.0, 10.0, BANCHINA),
+    "Spalla dello scivolo": (29.0, 31.0, 0.0, 4.0, BANCHINA),
+    "Terrazza delle reti": (5.0, 24.0, 17.6, 33.0, TERRAZZA),
+    "Testa della scala": (24.0, 30.0, 23.04, 33.0, TERRAZZA),
+    "Piano della veleria": (5.0, 27.0, 33.0, 49.0, VELERIA),
+    "Pianerottolo della veleria": (27.0, 31.0, 36.7, 42.0, VELERIA),
+    "Piano della locanda": (1.0, 27.0, 49.0, 66.0, LOCANDA),
+    "Uscita a piedi": (27.0, 48.0, 52.46, 56.0, LOCANDA),
+    "Promontorio": (-33.0, -13.0, 45.0, 62.0, LOCANDA),
+}
+
+# nome: (x, y di partenza, quota di partenza, direzione, larghezza, alzate, altezza totale, pedata)
+SCALE = {
+    "Scala sull'acqua": (27.75, -0.7, 0.0, "y", 2.5, 20, 3.5, 0.28),
+    "Porta, prima rampa": (25.5, 10.8, BANCHINA, "y", 3.0, 18, 3.2, 0.28),
+    "Porta, seconda rampa": (25.5, 17.16, SALE, "y", 3.0, 22, 3.8, 0.28),
+    "Case, prima rampa": (28.25, 25.4, TERRAZZA, "y", 2.5, 18, 3.2, 0.28),
+    "Case, seconda rampa": (28.25, 31.66, 13.7, "y", 2.5, 19, 3.3, 0.28),
+    "Alta, prima rampa": (28.25, 42.0, VELERIA, "y", 2.5, 17, 3.0, 0.28),
+    "Alta, seconda rampa": (28.25, 47.98, 20.0, "y", 2.5, 17, 3.0, 0.28),
+    "Scala della torre": (1.7, 4.0, BANCHINA, "-x", 1.6, 12, 2.1, 0.30),
+    "Gradini della gru": (2.95, 3.4, BANCHINA, "x", 1.2, 8, 1.4, 0.28),
+}
+
+# pianerottoli fra due rampe: (x0, x1, y0, y1, quota)
+PIANEROTTOLI = {
+    "Pianerottolo del sale": (24.0, 27.0, 15.56, 17.16, SALE),
+    "Pianerottolo delle case": (27.0, 29.5, 30.16, 31.66, 13.7),
+    "Pianerottolo alto": (27.0, 29.5, 46.48, 47.98, 20.0),
+}
+
+TORRE = (-4.5, 4.0, 2.9, 17.5)  # centro, raggio alla base, quota della lanterna
+GRU = (7.5, 3.4, 2.6, BANCHINA + 1.4)
+SCIVOLO = (31.0, 36.0, -10.0, 4.0, BANCHINA)
+PONTE = (-13.0, 1.0, 51.1, 52.9, LOCANDA)
+ARCO = (-30.0, -8.0, 40.0, 66.0)
+
+# oggetti con uno scopo: (nome, x0, x1, y0, y1, quota, altezza, a cosa serve)
+OGGETTI = [
+    ("Banco del pesce", 10.3, 11.1, 11.2, 15.8, BANCHINA, 0.9, "pulire il pesce"),
+    ("Banco del pesce", 21.9, 22.7, 11.2, 14.6, BANCHINA, 0.9, "pulire il pesce"),
+    ("Botti del sale", 14.0, 17.4, 15.7, 16.4, BANCHINA, 1.0, "salare il pesce"),
+    ("Ceste della gru", 9.6, 10.4, 0.7, 1.5, BANCHINA, 0.6, "carico da sollevare"),
+    ("Barca in costruzione", 35.0, 37.4, 11.6, 16.6, BANCHINA, 1.8, "lavoro del carpentiere"),
+    ("Rastrelliera delle assi", 29.6, 30.4, 11.5, 17.0, BANCHINA, 2.0, "assi fuori dal passaggio"),
+    ("Stenditoio delle reti", 8.0, 12.0, 18.6, 19.4, TERRAZZA, 1.8, "asciugare le reti"),
+    ("Stenditoio delle reti", 14.5, 18.5, 18.6, 19.4, TERRAZZA, 1.8, "asciugare le reti"),
+    ("Panca con vista", 20.0, 22.4, 18.2, 18.7, TERRAZZA, 0.5, "sedersi e guardare il porto"),
+    ("Tavolo", 3.2, 5.2, 50.2, 51.0, LOCANDA, 0.8, "mangiare sotto la pergola"),
+    ("Tavolo", 6.4, 8.4, 50.2, 51.0, LOCANDA, 0.8, "mangiare sotto la pergola"),
+    ("Botti della locanda", 11.4, 13.0, 54.2, 54.9, LOCANDA, 1.0, "scorta, contro il muro"),
+]
+
+# nome: (principale?, punti x, y); la quota si legge dal modello
+PERCORSI = {
+    "Dalla spiaggia alla porta": (True, 0.0, [(27.75, -4), (27.75, 6.5), (25.5, 7.6), (25.5, 10.6)]),
+    "Dalla porta alle case": (True, BANCHINA, [(25.5, 10.6), (25.5, 24.35)]),
+    "Strada delle case": (True, TERRAZZA, [(25.5, 24.35), (6.5, 24.35)]),
+    "Dalle case alla veleria": (True, TERRAZZA, [(25.5, 24.35), (28.25, 24.35), (28.25, 37.5), (25.0, 39.0)]),
+    "Dalla veleria alla locanda": (True, VELERIA, [(28.25, 37.5), (28.25, 54.0), (18.0, 53.0)]),
+    "Dalla locanda al ponte": (True, LOCANDA, [(18.0, 53.0), (9.8, 52.4), (2.0, 52.0)]),
+    "Uscita a piedi": (True, LOCANDA, [(28.25, 54.2), (46.0, 54.2)]),
+    "Lungo la banchina": (True, BANCHINA, [(27.0, 7.6), (2.8, 7.6)]),
+    "Alla rimessa": (True, BANCHINA, [(27.0, 7.6), (33.5, 7.6), (33.0, 10.5), (33.0, 16.5)]),
+    "Dentro la loggia": (False, BANCHINA, [(14.8, 8.5), (14.8, 12.5), (18.2, 12.5), (18.2, 8.5)]),
+    "Alla torre": (False, BANCHINA, [(2.8, 7.0), (2.4, 4.0), (-1.3, 4.0)]),
+    "Alla gru": (False, BANCHINA, [(2.4, 6.4), (2.5, 3.4), (4.6, 3.4)]),
+    "Ponte di corda": (False, LOCANDA, [(2.0, 52.0), (-14.0, 52.0)]),
+}
+MINIMO = {True: 2.0, False: 1.2}
+
+
+def costruisci(uscita):
+    """Costruisce il modello, misura i percorsi e rende le viste."""
+    import bpy
+    from mathutils import Vector
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scena = bpy.context.scene
+
+    def materiale(nome, colore):
+        m = bpy.data.materials.new(nome)
+        m.use_nodes = True
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (*colore, 1)
+        b.inputs["Roughness"].default_value = 0.9
+        return m
+
+    mat = {
+        "roccia": materiale("roccia", (0.32, 0.32, 0.33)),
+        "piano": materiale("piano", (0.55, 0.55, 0.54)),
+        "muro": materiale("muro", (0.72, 0.70, 0.68)),
+        "tetto": materiale("tetto", (0.26, 0.28, 0.31)),
+        "legno": materiale("legno", (0.45, 0.38, 0.30)),
+        "sabbia": materiale("sabbia", (0.62, 0.55, 0.43)),
+        "mare": materiale("mare", (0.12, 0.28, 0.33)),
+        "wren": materiale("wren", (0.75, 0.42, 0.08)),
+    }
+
+    def maglia(nome, vertici, facce, m):
+        me = bpy.data.meshes.new(nome)
+        me.from_pydata(vertici, [], facce)
+        me.update()
+        me.materials.append(mat[m])
+        o = bpy.data.objects.new(nome, me)
+        scena.collection.objects.link(o)
+        return o
+
+    def scatola(nome, x0, x1, y0, y1, z0, z1, m):
+        v = [(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+        f = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+        return maglia(nome, v, f, m)
+
+    def cilindro(nome, x, y, r0, r1, z0, z1, m, n=8):
+        v = [(x + r * math.cos(2 * math.pi * (i + 0.5) / n), y + r * math.sin(2 * math.pi * (i + 0.5) / n), z)
+             for r, z in ((r0, z0), (r1, z1)) for i in range(n)]
+        f = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+        f += [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
+        return maglia(nome, v, f, m)
+
+    def trave(nome, a, b, lato, m):
+        a, b = Vector(a), Vector(b)
+        d = (b - a).normalized()
+        u = d.cross(Vector((0, 0, 1)))
+        u = (u if u.length > 0.01 else Vector((1, 0, 0))).normalized() * lato / 2
+        w = d.cross(u).normalized() * lato / 2
+        v = [p + s * u + t * w for p in (a, b) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        f = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+        return maglia(nome, v, f, m)
+
+    # terreno e piani
+    scatola("spiaggia", -2, 60, -40, 0, -1.5, 0, "sabbia")
+    scatola("mare", -90, 90, -90, 120, -2, -0.3, "mare")
+    for nome, (x0, x1, y0, y1, z) in {**PIANI, **PIANEROTTOLI}.items():
+        if nome == "Promontorio":
+            continue
+        scatola(nome, x0, x1, y0, y1, -1.5, z, "piano" if y0 < 33 else "roccia")
+    scatola("rupe est bassa", 40, 60, 2, 30, -1.5, 13, "roccia")
+    scatola("rupe est media", 30, 60, 18.2, 52.4, -1.5, 19, "roccia")
+    scatola("rupe est alta", 31, 60, 56, 90, -1.5, 34, "roccia")
+    scatola("rupe dietro", 1, 31, 66, 90, -1.5, 34, "roccia")
+    x0, x1, y0, y1, z = SCIVOLO
+    maglia("scivolo", [(x0, y0, 0), (x1, y0, 0), (x1, y1, z), (x0, y1, z), (x0, y1, -1), (x1, y1, -1)],
+           [(0, 1, 2, 3), (0, 3, 4), (1, 5, 2), (4, 3, 2, 5), (0, 4, 5, 1)], "piano")
+    scatola("spalla est", 36, 40, 0, 4, -1.5, z, "piano")
+
+    # scale
+    for nome, (x, y, z, verso, largo, n, alto, pedata) in SCALE.items():
+        for i in range(n):
+            h = z + alto * (i + 1) / n
+            a, b = i * pedata, (i + 1) * pedata
+            if i == n - 1:
+                b = a + 0.02
+            if verso == "y":
+                scatola(nome, x - largo / 2, x + largo / 2, y + a, y + b, z - 0.6, h, "piano")
+            else:
+                s = -1 if verso == "-x" else 1
+                scatola(nome, min(x + s * a, x + s * b), max(x + s * a, x + s * b),
+                        y - largo / 2, y + largo / 2, z - 0.6, h, "piano")
+
+    # edifici: pareti, aperture e tetto a due falde
+    def tetto(nome, x0, x1, y0, y1, gronda, colmo, asse):
+        s = 0.4
+        x0, x1, y0, y1 = x0 - s, x1 + s, y0 - s, y1 + s
+        if asse == "x":
+            c = (y0 + y1) / 2
+            v = [(x0, y0, gronda), (x1, y0, gronda), (x1, y1, gronda), (x0, y1, gronda), (x0, c, colmo), (x1, c, colmo)]
+            f = [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5), (3, 2, 1, 0)]
+        else:
+            c = (x0 + x1) / 2
+            v = [(x0, y0, gronda), (x1, y0, gronda), (x1, y1, gronda), (x0, y1, gronda), (c, y0, colmo), (c, y1, colmo)]
+            f = [(0, 4, 5, 3), (1, 2, 5, 4), (0, 1, 4), (2, 3, 5), (3, 2, 1, 0)]
+        maglia(nome + " tetto", v, f, "tetto")
+
+    def fronte_ad_archi(nome, x0, x1, y, z, luci, larga, alta, cima):
+        pila = ((x1 - x0) - luci * larga) / (luci + 1)
+        x = x0
+        for _ in range(luci + 1):
+            scatola(nome, x, x + pila, y, y + 0.6, z, z + alta, "muro")
+            x += pila + larga
+        scatola(nome, x0, x1, y, y + 0.6, z + alta, cima, "muro")
+
+    for nome, (x0, x1, y0, y1, z, gronda, colmo, asse) in EDIFICI.items():
+        tetto(nome, x0, x1, y0, y1, gronda, colmo, asse)
+        if nome in ("Loggia del pesce", "Rimessa delle barche"):
+            archi = (4, 2.6, 2.7) if nome.startswith("Loggia") else (2, 4.0, 3.4)
+            fronte_ad_archi(nome, x0, x1, y0, z, *archi, gronda)
+            scatola(nome, x0, x1, y1 - 0.5, y1, z, gronda, "muro")
+            scatola(nome, x0, x0 + 0.5, y0 + 0.6, y1 - 0.5, z, gronda, "muro")
+            scatola(nome, x1 - 0.5, x1, y0 + 0.6, y1 - 0.5, z, gronda, "muro")
+            scatola(nome + " pavimento", x0, x1, y0, y1, -1.4, z - 0.002, "piano")
+            if nome.startswith("Loggia"):
+                scatola(nome + " deposito", x0 + 0.5, x1 - 0.5, y0 + 0.6, y1 - 0.5, SALE - 0.3, SALE, "legno")
+                scatola("porta del sale", x1 - 0.02, x1 + 0.06, 15.75, 16.95, SALE, SALE + 2.2, "legno")
+        else:
+            scatola(nome, x0, x1, y0, y1, z - 0.5, gronda, "muro")
+            if nome == "Veleria":
+                scatola("porta della veleria", x1, x1 + 0.06, 38.4, 39.6, z, z + 2.2, "legno")
+                for i in range(5):
+                    a = x0 + 0.7 + i * 2.6
+                    scatola("sportello", a, a + 2.2, y0 - 0.06, y0, z + 0.9, z + 2.4, "legno")
+            else:
+                c = (x0 + x1) / 2
+                scatola(nome + " porta", c - 0.6, c + 0.6, y0 - 0.06, y0, z, z + 2.2, "legno")
+
+    # porta del porto e muri accanto alla scala
+    scatola("porta", 23.52, 24, 9.95, 10.8, BANCHINA, 7.0, "muro")
+    scatola("porta", 27, 28.98, 9.95, 10.8, BANCHINA, 7.0, "muro")
+    scatola("porta", 23.52, 28.98, 9.95, 10.8, 7.0, 8.4, "muro")
+    scatola("anta", 23.9, 24.0, 8.6, 10, BANCHINA, 6.9, "legno")
+    scatola("anta", 27.0, 27.1, 8.6, 10, BANCHINA, 6.9, "legno")
+    scatola("muro scala est", 27.0, 27.5, 10.8, 23.04, BANCHINA, TERRAZZA + 1.0, "muro")
+    scatola("muro scala ovest", 23.5, 24.0, 17.0, 23.04, SALE, TERRAZZA + 1.0, "muro")
+    scatola("riempimento", 27.5, 30, 18.0, 23.04, -1.5, TERRAZZA, "roccia")
+
+    # parapetti dove si cade
+    for a in [(5, 24, 17.6, 18.0, TERRAZZA), (5, 5.4, 18, 33, TERRAZZA), (27.0, 30, 22.6, 23.04, TERRAZZA),
+              (29.5, 30, 23.04, 36.7, TERRAZZA), (24, 27, 33, 33.4, VELERIA), (30.6, 31, 36.7, 42, VELERIA),
+              (1, 27, 49, 49.4, LOCANDA), (1, 1.4, 49.4, 51.0, LOCANDA), (1, 1.4, 53.0, 55, LOCANDA),
+              (29.5, 48, 52.46, 52.86, LOCANDA)]:
+        scatola("parapetto", *a[:4], a[4], a[4] + 1.0, "muro")
+
+    # torre, gru, ponte, vela
+    x, y, r, alto = TORRE
+    cilindro("sperone", x, y, r + 1.6, r + 0.3, -1.5, 5.6, "roccia", 10)
+    cilindro("torre", x, y, r, r - 0.6, 5.6, 14, "muro")
+    cilindro("lanterna", x, y, 0.4, 0.4, 14, 15, "legno")
+    for i in range(8):
+        a = 2 * math.pi * (i + 0.5) / 8
+        cilindro("colonna", x + 1.9 * math.cos(a), y + 1.9 * math.sin(a), 0.16, 0.16, 14, 16, "muro")
+    cilindro("cupola", x, y, 2.6, 0.1, 16, alto, "tetto")
+    scatola("soglia della torre", -2.3, -1.58, 3.2, 4.8, 3, 5.6, "piano")
+    x, y, r, z = GRU
+    cilindro("base della gru", x, y, r, r, BANCHINA, z, "muro", 20)
+    bpy.ops.mesh.primitive_torus_add(major_radius=2.0, minor_radius=0.14, location=(x + 0.9, y, z + 2.2), rotation=(0, math.pi / 2, 0))
+    bpy.context.object.data.materials.append(mat["legno"])
+    bpy.ops.mesh.primitive_torus_add(major_radius=2.0, minor_radius=0.14, location=(x - 0.3, y, z + 2.2), rotation=(0, math.pi / 2, 0))
+    bpy.context.object.data.materials.append(mat["legno"])
+    for dx in (-0.7, 1.3):
+        for dy in (-1.9, 1.9):
+            scatola("montante", x + dx - 0.12, x + dx + 0.12, y + dy - 0.12, y + dy + 0.12, z, z + 4.6, "legno")
+    tetto("gru", x - 0.8, x + 1.4, y - 2, y + 2, z + 4.6, z + 5.8, "y")
+    trave("braccio", (x + 0.3, y - 1.9, z + 3.6), (x + 0.3, -3.2, z + 6.2), 0.35, "legno")
+    trave("corda", (x + 0.3, -3.0, z + 6.0), (x + 0.3, -3.0, 2.4), 0.06, "legno")
+    cilindro("cesta", x + 0.3, -3.0, 0.45, 0.55, 1.7, 2.4, "legno", 12)
+    x0, x1, y0, y1, z = PONTE
+    for i in range(28):
+        a = x0 + (x1 - x0) * i / 28
+        cala = 0.6 * (1 - ((a - (x0 + x1) / 2) / ((x1 - x0) / 2)) ** 2)
+        scatola("asse del ponte", a, a + 0.49, y0, y1, z - cala - 0.08, z - cala, "legno")
+        for yy in (y0, y1):
+            scatola("corda del ponte", a, a + 0.5, yy - 0.03, yy + 0.03, z - cala + 1.0, z - cala + 1.06, "legno")
+    for xx in (x0 - 0.8, x1):
+        for yy in (y0 - 0.8, y1):
+            scatola("pilone", xx, xx + 0.8, yy, yy + 0.8, z - 1, z + 2.4, "muro")
+    trave("braccio della vela", (11, 37, 20.2), (3.0, 37, 20.8), 0.3, "legno")
+    scatola("vela", 3.4, 8.2, 36.97, 37.03, 16.6, 20.4, "wren")
+
+    # arco di mare e promontorio
+    x0, x1, y0, y1 = ARCO
+    n, luce, volta = 14, 5.5, 11.0
+    cx = (x0 + x1) / 2
+    prof = [(cx + luce * math.cos(math.pi * i / n), volta * math.sin(math.pi * i / n)) for i in range(n + 1)]
+    bordo = [(x1, -1.5), (x1, 14), (x1 - 4, LOCANDA), (x0 + 1, LOCANDA), (x0 - 3, 12), (x0 - 3, -1.5)]
+    contorno = [(cx + luce, -1.5)] + prof + [(cx - luce, -1.5)] + list(reversed(bordo))
+    k = len(contorno)
+    v = [(a, yy, b) for yy in (y0 + 5, y1 - 4) for a, b in contorno]
+    maglia("arco", v, [tuple(range(k)), tuple(reversed(range(k, 2 * k)))]
+           + [(i, k + i, k + (i + 1) % k, (i + 1) % k) for i in range(k)], "roccia")
+    for px, py in ((-20, 56), (-24, 53), (-17, 58), (-27, 57)):
+        cilindro("tronco", px, py, 0.25, 0.15, LOCANDA, 28, "legno")
+        cilindro("chioma", px + 1, py, 2.6, 1.0, 27, 29.4, "tetto", 9)
+
+    # pergola, barca, oggetti
+    for px in (2.4, 6, 9.6):
+        for py in (49.8, 51.2):
+            scatola("pergola", px - 0.09, px + 0.09, py - 0.09, py + 0.09, LOCANDA, 25.6, "legno")
+    scatola("pergola", 2, 10, 49.5, 51.5, 25.6, 25.75, "tetto")
+    scatola("barca a vela", 10, 17, -9.5, -7.2, 0.5, 1.7, "legno")
+    cilindro("albero", 13, -8.35, 0.1, 0.08, 1.5, 8.5, "legno")
+    scatola("barca a remi", 36.4, 37.9, 4.6, 8.6, BANCHINA, 4.1, "legno")
+    for nome, x0, x1, y0, y1, z, h, _ in OGGETTI:
+        scatola(nome, x0, x1, y0, y1, z, z + h, "legno")
+
+    # misura dei percorsi
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+
+    def raggio(o, d, lungo):
+        ok, p, *_ = scena.ray_cast(dg, Vector(o), Vector(d), distance=lungo)
+        return (p - Vector(o)).length if ok else lungo
+
+    esiti = {}
+    for nome, (principale, quota, punti) in PERCORSI.items():
+        z, minimo, dove, salto, testa, lungo = quota, 99, None, 0, 99, 0
+        profilo, primo = [], True
+        for a, b in zip(punti, punti[1:]):
+            a, b = Vector((*a, 0)), Vector((*b, 0))
+            passi = max(1, int((b - a).length / 0.1))
+            d = (b - a).normalized()
+            lato = Vector((-d.y, d.x, 0))
+            for i in range(passi + 1):
+                p = a.lerp(b, i / passi)
+                q = z + 1.2 - raggio((p.x, p.y, z + 1.2), (0, 0, -1), 6)
+                if not primo:
+                    salto = max(salto, abs(q - z))
+                primo = False
+                z = q
+                profilo.append((round(lungo + (p - a).length, 2), round(z, 2)))
+                testa = min(testa, raggio((p.x, p.y, z + 0.3), (0, 0, 1), 8) + 0.3)
+                for h in (0.45, 1.1):
+                    o = (p.x, p.y, z + h)
+                    s, t = raggio(o, lato, 6), raggio(o, -lato, 6)
+                    if s + t < minimo:
+                        minimo, dove = s + t, (round(p.x, 1), round(p.y, 1))
+            lungo += (b - a).length
+        esiti[nome] = dict(principale=principale, minimo=round(minimo, 2), dove=dove, richiesto=MINIMO[principale],
+                           gradino=round(salto, 3), altezza_libera=round(testa, 2), lunghezza=round(lungo, 1),
+                           passa=bool(minimo >= MINIMO[principale] - 0.005 and salto <= 0.2 and testa >= 2.2), profilo=profilo)
+    json.dump(esiti, open(uscita + "/percorsi.json", "w"), ensure_ascii=False, indent=1)
+    for nome, e in esiti.items():
+        print("OK " if e["passa"] else "NO ", nome, {k: v for k, v in e.items() if k != "profilo"})
+
+    # viste
+    scena.render.engine = "CYCLES"
+    scena.cycles.device = "CPU"
+    scena.cycles.samples = 24
+    scena.cycles.use_denoising = False
+    scena.render.resolution_x, scena.render.resolution_y = 1280, 720
+    scena.view_settings.view_transform = "Standard"
+    w = bpy.data.worlds.new("cielo")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.75, 0.82, 0.9, 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.7
+    scena.world = w
+    sole = bpy.data.objects.new("sole", bpy.data.lights.new("sole", "SUN"))
+    sole.data.energy = 2.6
+    sole.rotation_euler = (math.radians(48), 0, math.radians(-35))
+    scena.collection.objects.link(sole)
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    scena.collection.objects.link(cam)
+    scena.camera = cam
+
+    def scatta(nome, da, verso, lente):
+        cam.location = da
+        cam.rotation_euler = (Vector(verso) - Vector(da)).to_track_quat("-Z", "Y").to_euler()
+        cam.data.lens = lente
+        scena.render.filepath = f"{uscita}/{nome}.png"
+        bpy.ops.render.render(write_still=True)
+
+    def giocatore(nome, x, y, z, dx, dy, su=0.0):
+        """Vista di gioco: telecamera 3,75 m dietro il punto (x, y, z), che guarda verso (dx, dy)."""
+        d = Vector((dx, dy, 0)).normalized()
+        lato = Vector((d.y, -d.x, 0))
+        p = Vector((x, y, z))
+        scatta(nome, p - d * 3.75 + lato * 0.4 + Vector((0, 0, 2.05)), p + d * 6 + lato * 0.4 + Vector((0, 0, 1.6 + su)), 24)
+
+    scatta("insieme", (4, -46, 30), (13, 22, 9), 28)
+    giocatore("g1-banchina", 25.8, 6.6, BANCHINA, -1, 0.12)
+    giocatore("g2-porta", 25.6, 6.2, BANCHINA, 0, 1, 1.2)
+    giocatore("g3-case", 23.6, 23.7, TERRAZZA, -1, 0.06)
+    giocatore("a1-ponte", 3.0, 52.0, LOCANDA, -1, 0.0, -0.6)
+    scatta("a2-arco", (5.9, 20.0, TERRAZZA + 1.9), (-19, 47, 14.5), 22)
+    scatta("a3-promontorio", (-14.2, 46.4, LOCANDA + 1.8), (12, 21, 9.5), 26)
+
+
+if __name__ == "__main__":
+    costruisci(sys.argv[1])
