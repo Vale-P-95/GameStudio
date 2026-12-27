@@ -77,9 +77,10 @@ const ROCK_LOOK := {
 	"rock": "narrows_gorge_cliff",
 	"rock_metres": 5.0,
 	"rock_depth": 0.28,
-	"rock_hue": 0.5,
-	"crease_light": 0.68,
-	"rock_tint": Vector3(0.80, 0.78, 0.94),
+	"rock_hue": 0.4,
+	"crease_light": 0.60,
+	"shade_break": 1.0,
+	"rock_tint": Vector3(0.44, 0.47, 0.70),
 }
 ## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
 const FALL_LOOK := {
@@ -104,13 +105,14 @@ const RIVER_LOOK := {
 	# Clear water (plate 103, D-068): the bed shows, foam rings the stones, the sun barely draws on it.
 	"uniforms":
 	{
-		"alpha_shallow": 0.42,
-		"alpha_deep": 0.78,
+		"alpha_shallow": 0.1,
+		"alpha_deep": 0.62,
 		"depth_fade": 1.1,
 		"foam_strength": 0.7,
 		"foam_distance": 0.17,
 		"glitter": 0.3,
-		"caustics": 0.12,
+		"caustics": 0.07,
+		"sky_shine": 0.4,
 	},
 }
 ## The spills that join the river: the same water, shallow and without its baked current.
@@ -400,6 +402,7 @@ func _build_river() -> void:
 	river.name = "River"
 	river.setup(layout.data["river"]["pts"], RIVER_WIDTH, height_at, RIVER_LOOK)
 	add_child(river)
+	ground.run_water(river)
 	var gorge: AudioStream = load(AUDIO_DIR + GORGE_BED)
 	var points: Array = layout.data["river"]["pts"]
 	for i in range(1, points.size() - 1, 2):
@@ -426,6 +429,7 @@ func _build_river() -> void:
 		var course: Array = [head["at"]] + spill["pts"]
 		rill.setup(course, float(spill["width_m"]), _spill_height.bind(head), RILL_LOOK)
 		add_child(rill)
+		ground.run_water(rill)
 
 
 ## The bed of a rill: level with its pool up to the sill, then down to the ground in a short drop.

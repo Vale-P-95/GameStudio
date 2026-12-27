@@ -94,7 +94,7 @@ const SEA_LOOK := {
 	"wave_strength": 0.75,
 	"fresnel_strength": 0.20,
 	"fresnel_color": Color("#1C3860"),
-	"reflection_strength": 0.22,
+	"reflection_strength": 0.8,
 }
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0

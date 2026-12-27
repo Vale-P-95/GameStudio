@@ -42,3 +42,22 @@ func test_only_the_drop_is_a_waterfall() -> void:
 	for color in colors:
 		falls += 1 if color.r > 0.9 else 0
 	assert_int(falls).is_greater(0)
+
+
+func test_nothing_grows_or_lies_in_the_bed_of_a_brook() -> void:
+	var brook: Brook = auto_free(Brook.new())
+	brook.setup([[0.0, 0.0], [20.0, 0.0]], 4.0, func(_x: float, _z: float) -> float: return 0.0)
+	var ground := LandGround.new()
+	ground.run_water(brook)
+	assert_bool(ground.is_under_water(10.0, 1.2)).is_true()
+	assert_float(ground.bareness(10.0, 1.2)).is_equal(1.0)
+	assert_bool(ground.is_under_water(10.0, 3.0)).is_false()
+	assert_float(ground.bareness(10.0, 3.0)).is_equal(0.0)
+
+
+func test_nothing_grows_in_a_basin_but_grass_reaches_its_rim() -> void:
+	var ground := LandGround.new()
+	ground.fill_basin(Rect2(-20.0, 5.0, 10.0, 8.0))
+	assert_float(ground.bareness(-15.0, 9.0)).is_equal(1.0)
+	assert_float(ground.bareness(-9.0, 9.0)).is_equal(0.0)
+	assert_bool(ground.is_under_water(-15.0, 14.0)).is_false()

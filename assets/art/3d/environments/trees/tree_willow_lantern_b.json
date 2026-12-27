@@ -3,24 +3,24 @@
  "lods": [
   {
    "bark_tris": 9004,
-   "leaf_tris": 11790,
-   "bytes": 761880
+   "leaf_tris": 13436,
+   "bytes": 840956
   },
   {
    "bark_tris": 888,
-   "leaf_tris": 5490,
-   "bytes": 259120
+   "leaf_tris": 6516,
+   "bytes": 315516
   },
   {
    "bark_tris": 300,
-   "leaf_tris": 896,
-   "bytes": 57492
+   "leaf_tris": 1124,
+   "bytes": 77508
   }
  ],
  "size_m": [
-  5.17,
-  5.6,
-  7.29
+  6.38,
+  6.1,
+  7.64
  ],
  "bark": "willow_marsh"
 }

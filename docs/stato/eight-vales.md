@@ -15,6 +15,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Erba alleggerita, risaie, pinnacoli, poderi e mercato, scrigni.
 - Roccia scavata dietro le cascate, valle coltivata, eremo del campanaro, acqua al mulino (PR 753).
 - Luce portata verso le tavole, rivista il 26/12 sulla scena ricomposta: prati e muschi verde oliva invece che acidi (`leaf` nel blocco `grade`), pietra più calda, cielo più chiaro.
+- Chiome e foglie più piene e dettagliate da vicino: ginkgo a ventaglio, glicine, ortensia, ginepro, cachi, erba rossa, aceri, ciliegi, frutteto e gelso ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
+- Luce, ombra e nervature nelle chiome (cedri, aceri rossi, ginkgo): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- **Acqua (26/12, PR 840):** risaie con acqua ferma sopra il fango (`WATER_LOOK` in `rice_banks.gd`), fiume e polle più limpidi; cascate invariate.
 
 ## Decisioni e perché
 - L'erba fuori dalle distanze di dissolvenza non viene calcolata: stessa immagine (0,05% di pixel diversi), meno lavoro.

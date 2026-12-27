@@ -23,20 +23,21 @@ const TILES: Dictionary[String, int] = {"gorge": 6, "yard": 2}
 ## Detail of the mesh that casts the shadow of a wall, against the one on screen.
 const SHADOW_DETAIL := 0.12
 const VISIBLE_TO := 420.0
-## The crag of the village (plate 02): warm grey blocks, cracked across too, under golden moss.
-## The same shader as the gorge, with a rock of its own that breaks in squat ledges.
+## The crag of the village (plate 02): cool dark grey under golden moss, split by upright cracks.
+## The rock of the gorge, drawn finer because the player stands against it.
 const YARD := "yard"
 const YARD_LOOK := {
-	"rock": "shore_cliff",
-	"rock_metres": 3.5,
-	"rock_depth": 0.24,
-	"rock_hue": 0.35,
+	"rock": "narrows_gorge_cliff",
+	"rock_metres": 3.0,
+	"rock_depth": 0.20,
+	"rock_hue": 0.30,
 	"crease_light": 0.50,
+	"shade_break": 1.0,
 	"relief": 1.7,
-	"rock_tint": Vector3(0.70, 0.69, 0.72),
+	"rock_tint": Vector3(0.43, 0.50, 0.72),
 	"shadow_tint": Color(0.66, 0.62, 0.62),
 	"fold_shape": Vector2(0.45, 5.0),
-	"ink_color": Color(0.17, 0.13, 0.11),
+	"ink_color": Color(0.16, 0.15, 0.21),
 	"moss_light": Color(0.62, 0.60, 0.20),
 	"moss_deep": Color(0.24, 0.29, 0.10),
 	"cushion_tint": Vector3(1.45, 1.3, 0.8),

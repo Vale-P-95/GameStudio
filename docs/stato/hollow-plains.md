@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Pendii del colle (27/12):** erba secca, pietre ed erica al posto dell'argilla nuda sotto il grande arco, la piccionaia e sui fianchi; la rupe resta solo sotto la torre, dove è a picco ([tecnica](../TECNICHE.md#colle-di-zolla)). Prima e dopo: `production/qa/evidence/environments/pendii-e-rupi-2026-12-27.jpg`. Costo sul PC da misurare.
 - **Superfici con volume (26/12):** intonaco ocra, argilla e pietra di campo sulle case; massi, lastre e rupi di arenaria con grana e strati. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Oggetti da vicino (26/12):** rifatti 37 arredi sciolti (botti, secchi, casse, sacchi, cesti, giare, sedute, attrezzi: gli stessi in tutte le terre) e staccionate, cartello, abbeveratoio, passerella e spaventapasseri. Stesso nome e stesso ingombro ([tecnica](../TECNICHE.md#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi)). Da fare: circa 60 tratti di staccionata finiscono senza il palo di chiusura e le traverse restano a sbalzo; le stanze hanno ancora i vecchi arredi.
 - **Vita negli ambienti (26/12):** stendardi e insegne che seguono la raffica, piccioni attorno alla piccionaia, corvi sul villaggio vuoto, nibbi, pula e semi di cardo nell'aria, api alle arnie. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
@@ -16,6 +17,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
 - Luce portata verso le tavole, rivista due volte il 26/12: sole più basso (`noon_elevation` 32) che accende le facciate e getta ombre viola lunghe in piazza e nel cortile; terreno meno slavato, cielo più azzurro, luce delle 15.30 non più spenta, sera senza rosa.
+- Chiome e foglie più piene e dettagliate da vicino: querce, cespugli, pioppo e mandorlo; l'albero spinoso ha ora foglie e chiome piatte come nella tavola ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
+- Luce, ombra e nervature nelle chiome (querce, cespugli, albero spinoso): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- **Acqua (26/12, PR 840):** la cisterna mostra il fondo di terra e non ha più erba dentro, ruscelli limpidi.
 
 ## Decisioni e perché
 - I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737); dal 26/12 quelli da 2,5 m del borgo sono pietre a secco chiare e distinte, come nella sua tavola, senza perdere il profilo irregolare.
