@@ -17,6 +17,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Cartai, scalinata dei lampionai, archivi a ovest, borgo; chiostro, montacarichi e torre con una funzione (PR 762).
 - Chiome e foglie più piene e dettagliate da vicino: tiglio con le lanterne, fiore d'argento e vite a trombe ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (tiglio con le lanterne, cespugli): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- **Acqua (26/12, PR 840):** il getto della chiusa ha fili d'acqua invece di una macchia bianca, bordo del canale più morbido.
 
 ## Decisioni e perché
 - Il montacarichi aspetta Wren se è sotto e si chiama dai due capi.

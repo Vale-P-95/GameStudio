@@ -17,6 +17,7 @@ Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima d
 - Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
 - Chiome e foglie più piene e dettagliate da vicino: dieci cedri, acero d'ombra, mirtillo, pigne e felce gigante ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (cedri, acero d'ombra): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- **Acqua (26/12, PR 840):** torrente e cascata limpidi, senza aghi sulla superficie, salti come lamina sottile.
 
 ## Decisioni e perché
 - Il bosco usa fino a 65.536 nodi con valori propri, perché oltre il vecchio limite tronchi e ceppi uscivano rossi (E-50).
