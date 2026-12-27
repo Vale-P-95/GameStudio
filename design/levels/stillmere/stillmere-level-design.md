@@ -108,7 +108,7 @@ Il lago è un'ellisse di 660 × 480 m al centro. Circa metà (la parte nord) nel
 | The Ford | (20, 350) | Torrente Slow, mandriano, guado del kappa | S |
 | Shore Road e Bone Shrine | strada a sud del lago, santuario (150, 128) | Passaggio che introduce il lago e la costola | S |
 | The Sink | ellisse (60, 10), 340 × 280 m | Arena di Tarantasio | S |
-| Wyrmcrest Crag e Keep Road | (430, -440) | Rocca di Lady Ilda. Nello slice solo sagoma lontana e causeway allagato chiuso | F |
+| Wyrmcrest Crag e Keep Road | (430, -440) | Rocca di Lady Ilda. Modello vero, lo stesso della Sentina (`wyrmcrest_keep.gd`), con il portone chiuso in fondo alla strada | F |
 | North Reeds | (250, -230), (-120, -290) | Whisper Reeds (kelpie corretto, M-03), rifugio degli Unbound | F |
 | West Bog | (-515, -40) | Still Pool, rusalka (S-AQ1) | F |
 | Mill Creek | (-545, -335) | Pulpwater Mill (cap. 7, D-041) | F |
@@ -120,7 +120,7 @@ Il lago è un'ellisse di 660 × 480 m al centro. Circa metà (la parte nord) nel
 | Costola del santuario (bianca, alta più di una porta) | (150, 128) | Tutta la riva sud e dal belvedere S07g. È il punto più chiaro del livello |
 | Lanterna del villaggio (luce calda in nebbia) | (-210, 93) | Dal ponte S02 e dalla strada. Guida l'arrivo |
 | Crinale delle colline con la quercia del confine | (-310, 205) | Dal villaggio: indica "il bosco" |
-| Sagoma della rocca di Wyrmcrest | (430, -440) | Da tutto il lago, in nebbia. Mai raggiungibile nello slice |
+| Rocca di Wyrmcrest | (428, -440) | Da tutto il lago, in nebbia. Si arriva fino al portone, che resta chiuso |
 | Belvedere dei boscaioli (piattaforma a 3 m) | (-360, -168) | Dalla passerella del Cut Woods |
 
 ### 2.4 Percorso critico (tratti numerati sulla mappa)
@@ -586,7 +586,7 @@ Ogni zona è una scena separata. Il passaggio da una zona all'altra usa il caric
 
 - `floor_relief()` in `gen_layout.py` aggiunge dossi fino a 3,5 m, gobbe e spallette lungo i sentieri, solo sulla terra asciutta. Percorsi, POI, case, arene e punti di raccolta restano alla quota di prima.
 - `PropVariety` (`src/levels/stillmere/prop_variety.gd`) varia usura, misure, giro e inclinazione degli oggetti ripetuti; case e passerelle cambiano solo l'usura.
-- Oltre il bordo: colline con chiome (`horizon.woods` nel file di arredo) e la sagoma lontana della rocca (F01).
+- Oltre il bordo: colline con chiome (`horizon.woods` nel file di arredo) e la rocca di Wyrmcrest (F01), tre livelli dello stesso modello.
 
 
 ## Barche e pontili del villaggio (23/12/2026)

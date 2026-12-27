@@ -3,6 +3,8 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Rocca di Wyrmcrest vera (27/12):** il castello lontano non è più una sagoma liscia: è lo stesso della Sentina, con conci, travi, paglia, edera e la rupe, a (428, −440). Il portone chiuso sta dove finisce la strada; muri solidi. Tre livelli in dissolvenza ([tecnica](../TECNICHE.md#un-dungeon-che-è-anche-il-suo-punto-lontano)). Memoria video e costo da misurare sul PC.
+- **Porta della torre di vedetta (27/12):** il vano nero è chiuso dalla sua anta; il gabbiotto sta a piombo sulla torre storta.
 - **Strade con spessore (27/12):** il prato finisce in un taglio di 18 cm, sotto c'è la canaletta con le pozze, al centro i solchi dei carri; terra bruna invece che arancione. La larghezza cambia lungo il percorso. Nessun triangolo e nessuna texture in più; costo sul PC da misurare. Si regola nel blocco `roads` del file dressing ([tecnica](../TECNICHE.md#strade-con-spessore)).
 - **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** cinque gru, moscerini sull'acqua, reti e lanterne che dondolano; animali ridotti da 174 a 65 e al massimo 15 svegli insieme (erano 48). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.

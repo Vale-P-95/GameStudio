@@ -267,6 +267,7 @@ func _build_level_content() -> void:
 		+ LittleFolkMarket.footprints()
 		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
+		+ WyrmcrestKeep.footprints()
 	)
 	KelpieScenes.settle(self, LAYER_BANK)
 	_build_hodag_arena()
