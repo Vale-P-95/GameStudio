@@ -27,6 +27,8 @@ const SESSION := ^"/root/GameSession"
 ## Seconds between two readings of the clock of the game, as often as the clock itself moves.
 const EVERY := 0.2
 const SHADOW_SETTING := "rendering/lights_and_shadows/directional_shadow/size"
+## Frames given to a new land to have its terrain.
+const GROUND_TRIES := 120
 ## What we write on the environment of the land.
 const KEPT: Array[StringName] = [&"fog_enabled", &"volumetric_fog_enabled"]
 ## Darkening of CloudShadows under a high sun (its MAX_STRENGTH): tells how high the sun is.
@@ -51,6 +53,8 @@ var _had_compositor := false
 var _shadow_size: Variant
 var _outdoors := true
 var _wait := 0.0
+var _reads_ground := false
+var _tries := 0
 var _floor := NAN
 var _floor_at := Vector3.INF
 
@@ -133,12 +137,12 @@ func _ready() -> void:
 	ground.name = "AirGround"
 	ground.with_flow = true
 	add_child(ground)
-	if not ground.setup(_world, settings.data["water"]):
-		push_warning("LivingAir: this land has no terrain to read")
-		set_process(false)
 
 
 func _process(delta: float) -> void:
+	if not _reads_ground:
+		_read_ground()
+		return
 	if effect == null:
 		if ground.is_built() and _clock_is_ready():
 			_start()
@@ -160,6 +164,15 @@ func _process(delta: float) -> void:
 	if _wait <= 0.0:
 		_wait = EVERY
 		_read()
+
+
+## A land that has just been built has the regions of its terrain only some frames later.
+func _read_ground() -> void:
+	_reads_ground = ground.setup(_world, settings.data["water"])
+	_tries += 1
+	if not _reads_ground and _tries >= GROUND_TRIES:
+		push_warning("LivingAir: this land has no terrain to read")
+		set_process(false)
 
 
 func _exit_tree() -> void:
