@@ -1,8 +1,7 @@
 ## Blockout of Stillmere built at runtime from `stillmere_layout.json`
 ## (design/levels/stillmere/stillmere-level-design.md, section 6).
-## Everything is untextured primitives at true scale: terrain, water, POI pillars,
-## paths, the village boxes and the three arenas. The geometry numbers come from the
-## JSON, never from this script, so a new run of gen_layout.py changes the level.
+## Terrain, water, POI pillars, paths, the village and the three arenas, at true scale. The numbers
+## come from the JSON, never from this script: a new run of gen_layout.py changes the level.
 class_name StillmereWorld
 extends Node3D
 
@@ -282,8 +281,7 @@ func _build_level_content() -> void:
 	add_child(StillmereDetails.create(layout, height_at))
 
 
-## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
-## restores the starting values.
+## Graphics quality, with the values of the style test. `high` false restores the first ones.
 func apply_quality(high: bool) -> void:
 	SteadySun.map_side = shadow_map_size if high else 2048
 	RenderingServer.directional_shadow_atlas_set_size(SteadySun.map_side, true)
