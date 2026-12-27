@@ -218,9 +218,9 @@ def archive_yard(p):
     west, east, north = SQUARE
     wx, ex, nz = west + 0.12, east - 0.12, -29.3                             # fili delle facciate
     y = TERRACES[-1][0]
-    for k, z in (("hold_scaffold_a", -8.5), ("hold_archive_ladder", -14.2), ("hold_scaffold_b", -19.0), ("hold_bales_a", -22.4), ("hold_bales_c", -0.6), ("hold_archive_ladder", 3.4)):
+    for k, z in (("hold_scaffold_a", -8.5), ("hold_scaffold_b", -19.0), ("hold_bales_a", -22.4), ("hold_bales_c", -0.6)):
         p.put(k, wx, z, 90, y)
-    for k, z in (("hold_bales_b", 2.6), ("hold_scaffold_b", -3.6), ("hold_archive_ladder", -10.4), ("hold_scaffold_a", -15.6), ("hold_bales_c", -21.0)):
+    for k, z in (("hold_bales_b", 2.6), ("hold_scaffold_b", -3.6), ("hold_scaffold_a", -15.6), ("hold_bales_c", -21.0)):
         p.put(k, ex, z, -90, y)
     p.put("hold_timber_frame", -11.3, -30.15, 0, y)
     p.put("hold_bales_b", -15.4, -28.7, 0, y)

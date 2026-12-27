@@ -1,0 +1,18 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pass 3: cells the engine will not find in the history (uncovered by the camera's motion).
+// Written for the camera of this frame into the engine's integer density and emission maps.
+layout(set = 0, binding = 5, r32ui) uniform restrict writeonly uimage3D density_map;
+layout(set = 0, binding = 6, r32ui) uniform restrict writeonly uimage3D emissive_map;
+
+void main() {
+	ivec3 at = ivec3(gl_GlobalInvocationID);
+	ivec3 size = imageSize(density_map);
+	if (any(greaterThanEqual(at, size))) return;
+	vec3 v = air_cell_view((vec3(at) + 0.5) / vec3(size), size);
+	if (air_inside(air_hist_unit((f.to_hist * vec4(v, 1.0)).xyz))) return;
+	vec4 air = air_shade(at, size, air_cell_visibility(at, size, int(f.counts.y)));
+	float n = air_ign(vec2(at.xy) + 7.0 * float(at.z));
+	imageStore(density_map, at, uvec4(uint(air.a * 1024.0 + n)));
+	uvec3 e = min(uvec3(air.rgb * vec3(511.0, 511.0, 255.0) + n), uvec3(2047u, 2047u, 1023u));
+	imageStore(emissive_map, at, uvec4(e.r << 21 | e.g << 10 | e.b));
+}

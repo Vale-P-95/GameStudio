@@ -13,7 +13,9 @@ const CLOUD_REACH := 2450.0
 ## Seconds between two looks at the light of the land.
 const UPDATE_EVERY := 0.2
 ## Share of the light that is left on clouds and far air in the middle of the night.
-const NIGHT_SHARE := 0.10
+const NIGHT_SHARE := 0.24
+## Colour of that light: the moon on clouds and rock.
+const MOONLIT := Color(0.42, 0.56, 1.0)
 
 var _clouds := ShaderMaterial.new()
 var _spires: FarSpires
@@ -36,31 +38,35 @@ func setup(cloud_level: float) -> void:
 
 
 ## Sets the needles of rock and their bridges in the clouds (`rules`: see FarSpires.setup).
-func add_spires(rules: Dictionary, cloud_level: float) -> void:
+## `turf` is the ground of the valley, for their shelves.
+func add_spires(rules: Dictionary, cloud_level: float, turf: Texture2D = null) -> void:
 	_spires = FarSpires.new()
 	_spires.name = "FarSpires"
-	_spires.setup(rules, cloud_level)
+	_spires.setup(rules, cloud_level, turf)
 	add_child(_spires)
 
 
 ## Takes sun, sky and hour from the land and hands them to clouds and spires.
 func follow(sun: DirectionalLight3D, environment: Environment, hour: float) -> void:
-	var day := lerpf(1.0, NIGHT_SHARE, DayNightCycle.night_amount(hour))
+	var night := DayNightCycle.night_amount(hour)
+	var day := lerpf(1.0, NIGHT_SHARE, night)
 	var sky := environment.sky.sky_material as ShaderMaterial
 	var horizon: Color = sky.get_shader_parameter("sky_horizon_color")
 	var top: Color = sky.get_shader_parameter("sky_top_color")
 	var to_sun := sun.global_transform.basis.z
-	var lit := Color.WHITE.lerp(sun.light_color, 0.45) * day
+	var lit := Color.WHITE.lerp(sun.light_color, 0.45).lerp(MOONLIT, night) * day
 	_clouds.set_shader_parameter("light_color", lit)
-	_clouds.set_shader_parameter("shade_color", lit.lerp(top, 0.42) * lerpf(0.86, 1.0, 1.0 - day))
+	var shade := lit.lerp(top, 0.42) * lerpf(0.86, 1.0, 1.0 - day)
+	_clouds.set_shader_parameter("shade_color", shade)
 	_clouds.set_shader_parameter("far_color", horizon.lerp(lit, 0.35))
 	_clouds.set_shader_parameter("sun_way", Vector2(to_sun.x, to_sun.z))
 	if _spires != null:
-		_spires.material.set_shader_parameter("air_color", top.lerp(horizon, 0.62))
-		_spires.material.set_shader_parameter("air_light", day)
-		_spires.material.set_shader_parameter("sun_way", to_sun.normalized())
-		_spires.material.set_shader_parameter("sun_light", sun.light_color)
-		_spires.material.set_shader_parameter("sky_light", top.lerp(horizon, 0.5))
+		_spires.light(&"air_color", _paler(top.lerp(horizon, 0.72)))
+		_spires.light(&"air_light", day)
+		_spires.light(&"cloud_color", lit.lerp(shade, 0.35))
+		_spires.light(&"sun_way", to_sun.normalized())
+		_spires.light(&"sun_light", sun.light_color.lerp(MOONLIT, night))
+		_spires.light(&"sky_light", _paler(top.lerp(horizon, 0.5)).lerp(MOONLIT, night))
 
 
 func _process(delta: float) -> void:
@@ -99,3 +105,9 @@ func _cloud_sheet() -> ArrayMesh:
 	var sheet := ArrayMesh.new()
 	sheet.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return sheet
+
+
+## A colour of the sky as it lights rock: half of its blue is lost among clouds and haze.
+static func _paler(tint: Color) -> Color:
+	var grey := tint.get_luminance()
+	return tint.lerp(Color(grey, grey, grey), 0.5)

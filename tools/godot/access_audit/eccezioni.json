@@ -1,0 +1,25 @@
+{
+	"exceptions": [
+		{"check": "scala che non porta a niente", "piece": "corner_apple_ladder", "land": "hollow_plains", "reason": "Scala da raccolta appoggiata al melo: un attrezzo, non una salita."},
+		{"check": "scala che non si sale", "piece": "lean_to", "land": "hollow_plains", "reason": "Scala da lavoro della tettoia: sopra c'e' solo il tetto."},
+		{"check": "scala che non si sale", "piece": "mountain_basket_shop", "land": "eight_vales", "reason": "Scaletta in vendita fra i cesti della bottega."},
+		{"check": "scala che non porta a niente", "piece": "floe_faro_tower", "land": "floe", "reason": "Scala del guardiano per accendere il braciere: finisce al fuoco."},
+		{"check": "scala che non porta a niente", "piece": "coast_far_laundry", "land": "narrows", "reason": "Scaletta a libretto per stendere il bucato."},
+		{"check": "scala che non porta a niente", "piece": "hold_lamp_ladder", "land": "scrivenhold", "reason": "Scala a libretto del lampionaio, accanto al lampione."},
+		{"check": "scala che non si sale", "piece": "hold_shop_lamps", "land": "scrivenhold", "reason": "Scaletta della bottega dei lumi, per appendere le lanterne."},
+		{"check": "scala che non si sale", "piece": "hold_arch_copy_hall", "land": "scrivenhold", "reason": "Scaletta dello scaffale dei copisti."},
+		{"check": "scala che non si sale", "piece": "hold_arch_stall_d", "land": "scrivenhold", "reason": "Scaletta del banco, per i ripiani alti."},
+		{"check": "porta ostacolata", "piece": "floe_ice_house", "land": "floe", "reason": "Portello basso (1 m): la trave col pesce sta sopra il portello."},
+		{"check": "porta ostacolata", "piece": "coast_lee_tall_b", "land": "narrows", "at": [74.2, 25.5], "reason": "Panno steso sulla ringhiera del balcone, a un metro dalla porta."},
+		{"check": "porta ostacolata", "piece": "coast_row_workshop", "land": "narrows", "at": [95.6, 9.4], "reason": "Parapetto della scala di strada: davanti alla porta resta un passaggio largo un metro."},
+		{"check": "pavimento che non regge", "piece": "cave_cliff", "land": "hollow_plains", "reason": "Piede della rupe sotto il metro: nel gioco lo copre il terreno. Le terrazze delle scale reggono."},
+		{"check": "pavimento che non regge", "piece": "windmill_stone", "land": "hollow_plains", "reason": "Angoli della balconata fuori dalla ringhiera."},
+		{"check": "pavimento che non regge", "piece": "stairs_worn_curve_m", "land": "hollow_plains", "reason": "Bordi di sassi fuori dai gradini: sotto c'e' il pendio."},
+		{"check": "pavimento che non regge", "piece": "loft_ruin", "land": "hollow_plains", "reason": "Falda di paglia sopra il soppalco: il soppalco regge, il tetto non e' un piano."},
+		{"check": "pavimento che non regge", "piece": "coast_lee_*", "land": "narrows", "reason": "Dentro la casa: le stanze sono una scena a parte."},
+		{"check": "pavimento che non regge", "piece": "coast_row_workshop", "land": "narrows", "reason": "Tettoia di assi oltre il parapetto."},
+		{"check": "pavimento che non regge", "piece": "marsh_house_two", "land": "stillmere", "reason": "Dentro la casa: le stanze sono una scena a parte."},
+		{"check": "pavimento che non regge", "piece": "marsh_moss_steps", "land": "stillmere", "reason": "Bordo di sassi fuori dai gradini: sotto c'e' il pendio."},
+		{"check": "pavimento che non regge", "piece": "forest_arch_footbridge", "land": "cedar_deep", "reason": "Spalla di pietra ai piedi del ponte, dentro la riva."}
+	]
+}
