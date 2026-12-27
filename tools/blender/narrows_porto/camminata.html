@@ -61,13 +61,13 @@ function posa(f, fase, forza) {
 function luce(p) { sole.position.copy(p).add(new T.Vector3(-38, 58, 34)); sole.target.position.copy(p); sole.target.updateMatrixWorld() }
 window.disegna = i => {
   const f = giro.foto[i], a = giro.foto[Math.max(0, i - 2)], v = Math.hypot(f[0] - a[0], f[1] - a[1]) / (2 / giro.fps)
-  posa(f, passi[i] * Math.PI / 1.15, Math.min(1, v / 3)); wren.visible = true
+  posa(f, passi[i] * Math.PI / 1.15, Math.min(1, v / 3)); wren.visible = !window.senzaWren
   cam.fov = 53; cam.updateProjectionMatrix(); cam.position.copy(su(f[4], f[5], f[6])); cam.lookAt(su(f[7], f[8], f[9]))
   luce(wren.position); r.render(s, cam)
 }
 window.vista = o => {
   if (o.wren) posa([...o.wren, 0], 0, 0)
-  wren.visible = !!o.wren; cam.fov = o.fov || 53; cam.updateProjectionMatrix()
+  wren.visible = !!o.wren && !window.senzaWren; cam.fov = o.fov || 53; cam.updateProjectionMatrix()
   cam.position.copy(su(...o.da)); cam.lookAt(su(...o.verso))
   const k = o.largo || 32; Object.assign(sole.shadow.camera, { left: -k, right: k, top: k, bottom: -k }); sole.shadow.camera.updateProjectionMatrix()
   luce(su(...(o.centro || o.verso))); r.render(s, cam)
