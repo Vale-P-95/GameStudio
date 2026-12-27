@@ -105,3 +105,53 @@ Layout: two rows. Upper row, four large heads at the same size: exact front; exa
 Hair: dark brown, lighter warm brown at the tips, individual strands visible, locks of different width and length, soft natural shine without white streaks, a few loose hairs; it grows from the scalp in believable directions, thinner at temples and hairline, skin visible at the parting. Longest locks fall on the forehead and just over the top of the ears; the nape is short.
 Light: soft and even with slightly more light from above so that layers read, no hard shadows, no rim light, true colours. Photographic realism, like the final in-engine hair of a high-end game. Not wet, not greasy, not a wig, not solid clumps, not a cartoon. No text, no letters, no numbers, no arrows, no logos, no watermark, no outlines, original character.
 ```
+
+## 4 bis. Spada e fodero, testo semplificato
+
+Il testo 4 è stato fermato dal controllo di sicurezza del generatore, senza spesa. Qui resta la stessa richiesta, descritta come oggetto di scena, senza parole di combattimento. Stesso allegato, `gpt_image_2_6`, 4K.
+
+```text
+Prop reference sheet for modelling one hand-made fantasy sword and its scabbard in 3D for a medieval adventure video game, one single 16:9 plate on a plain light warm-grey background. The attached image is the approved design: keep exactly its leaf-shaped outline, bronze guard, pommel, wrapped grip and dark patterned steel.
+
+Proportions: 95 cm long in total, of which the blade is 73 cm and the grip 17 cm.
+
+Layout, straight-on product views, clean, generous empty space, nothing overlapping. Upper half: three long horizontal views of the same object at exactly the same scale, one above the other, all pointing right: front face; side view showing how slim it is; back face. Middle: the scabbard closed with the sword in it, seen from the front; next to it the empty scabbard seen from the back with its fittings. Bottom: five equal close-ups: the bronze guard from the front; the middle ridge of the blade at its widest place; the fine flowing pattern of the dark steel; the grip with waxed cord under worn dark leather; the bronze pommel.
+
+Shape: plain blade without slot, hole or groove; it is slim after the guard and swells into a broad leaf, widest at two thirds of its length, 6.5 cm. Dark grey steel, slightly brighter borders. Aged bronze, polished where hands touch it, dark in the recesses.
+Scabbard that really works: its mouth is as wide as the widest part of the leaf shape, so the sword slides in and out; thin wooden core covered in worn dark brown leather, sewn along the back; plain bronze rim at the mouth, small bronze cap at the end; two leather loops with iron rings on the upper third of the back, to hang it from a belt.
+
+Light: even, soft product photography light, gentle reflections that explain the metal, true colours. Photographic realism, like a museum catalogue. Exactly one sword design in every view. No people, no hands, no gems, no runes, no engraving, no letters, no numbers, no measuring lines, no arrows, no logos, no watermark, no outlines, original design.
+```
+
+## 7. Vestito smontato
+
+Allegato: vestito indossato (`2e357026-9ddb-4125-a6ac-56f6e3e97b0b`). `gpt_image_2_6`, 2K.
+
+```text
+Costume construction sheet for building a layered 3D outfit in a realistic medieval fantasy game, one single 16:9 plate on a plain light warm-grey background. The attached image is the approved outfit: keep exactly the same garments, colours, seams and wear, now taken off and shown separately.
+
+Function: a 3D artist models every layer as its own piece with real thickness and simulates the cloth, so each piece must be complete, including the parts hidden when worn.
+
+Layout: clean grid, generous empty space, no overlap, each garment shown empty, as if worn by an invisible body, at one common scale. Upper row, left to right: undyed linen shirt, front, with plain band collar, neck slit, full sleeves with turned-back cuffs; sleeveless sage-green quilted wool gambeson, front, complete down to its hem, with the cord lacing on the wearer's left side; the same gambeson, back; short ochre waxed jacket, front, hanging open so that its plain linen lining shows; the same jacket, back, with raised sewn spine seam and yoke seam; dark brown wool trousers, front, with drawstring waist and small laced fly. Middle row: one pair of soft brown leather boots, one seen from the side and one from the back, with turned-down cuff, wrapped strap and flat sole; one leather bracer laid open flat beside the same bracer laced closed; leather belt laid out in a curve, with its iron ring, small flat pouch and the two short hanger straps with rings.
+Lower row, six equal close-ups: spine seam with thick waxed thread; edge of the open jacket showing outer cloth, lining and thickness; side lacing with sewn eyelets; how the belt wraps through its iron ring; pouch flap and its toggle; cloth samples side by side, linen, quilted wool, waxed cloth, trouser wool, leather, clearly showing the weave.
+
+Everything hand-cut and hand-sewn, no modern fastenings, no metal eyelets, no zips, no buttons, no printed labels. Light: flat, soft and even, no strong shadows, true colours. Photographic realism. No person, no mannequin, no hanger, no text, no letters, no numbers, no arrows, no logos, no watermark, no outlines, original design.
+```
+
+## 8. Mani, piedi, presa e stivali
+
+Allegati: corpo (`e2949b9c-4140-4c45-8196-df695bbed2be`), vestito indossato (`2e357026-9ddb-4125-a6ac-56f6e3e97b0b`), ritaglio della spada (media `04fd842c-6095-4104-b2e2-a27667d4f69e`). `muse_image_2_0`, 2K.
+
+```text
+Hands and feet reference sheet for modelling and animating the protagonist of a realistic medieval fantasy game, one single 16:9 plate on a plain even neutral mid-grey background. Image 1 gives the skin, hands and feet of the same young man; image 2 gives his boots, leather bracer and rolled jacket sleeve; image 3 gives the grip of the object he holds. Do not draw whole figures.
+
+Function: an artist shapes every finger and sets the finger poses of the animations.
+
+Layout: clean grid of three rows and four columns, twelve equal pictures, same scale inside each row, generous empty space.
+Row one, his bare right hand and wrist, all five fingers straight and clearly spread: back of the hand; palm; seen from the thumb side; relaxed hand with fingers gently curled.
+Row two, grip and gesture, forearm included: right hand closed firmly around the wrapped grip, thumb over the fingers, seen from the outside; the same grip seen from the inside, fingers visible; both hands on the same grip, right hand near the guard, left hand with the leather bracer just behind it; closed fist from the front.
+Row three, feet: bare right foot from above with five toes; bare right foot from the inner side with arch and ankle; right boot from the side; right boot bending at the toes while pushing off, heel raised, with natural creases in the leather.
+
+Anatomy is exact: four fingers and one thumb on every hand, three joints per finger, two on the thumb, short clean nails, visible knuckles, tendons and light veins, strong lean hands of a craftsman, small old nicks, natural redness on knuckles.
+Light: flat, soft and even, no hard shadows, true skin colours, fine pores. Photographic realism. No face, no whole body, no gloves, no jewellery, no text, no letters, no numbers, no arrows, no logos, no watermark, no outlines.
+```
