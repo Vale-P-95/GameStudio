@@ -274,8 +274,8 @@ def costruisci(uscita, viste=True):
     scatola("riempimento", 27.5, 30, 18.0, 23.04, -1.5, TERRAZZA, "roccia")
 
     # parapetti dove si cade
-    for a in [(5, 24, 17.6, 18.0, TERRAZZA), (5, 5.4, 18, 33, TERRAZZA), (27.0, 30, 22.6, 23.04, TERRAZZA),
-              (29.5, 30, 23.04, 36.7, TERRAZZA), (24, 27, 33, 33.4, VELERIA), (30.6, 31, 36.7, 42, VELERIA),
+    for a in [(0, 9.5, 9.6, 10.0, BANCHINA), (5, 24, 17.6, 18.0, TERRAZZA), (5, 5.4, 18, 33, TERRAZZA), (27.0, 30, 22.6, 23.04, TERRAZZA),
+              (29.5, 30, 23.04, 36.7, TERRAZZA), (5, 27, 33, 33.4, VELERIA), (30.6, 31, 36.7, 42, VELERIA),
               (1, 27, 49, 49.4, LOCANDA), (1, 1.4, 49.4, 51.0, LOCANDA), (1, 1.4, 53.0, 55, LOCANDA),
               (29.5, 48, 52.46, 52.86, LOCANDA)]:
         scatola("parapetto", *a[:4], a[4], a[4] + 1.0, "muro")
@@ -319,12 +319,14 @@ def costruisci(uscita, viste=True):
     # arco di mare e promontorio
     x0, x1, y0, y1 = ARCO
     n, luce, volta = 14, 5.5, 11.0
-    cx = (x0 + x1) / 2
+    # la galleria è in diagonale: dalla terrazza delle reti ci si vede il tramonto attraverso
+    cx = 0.0
     prof = [(cx + luce * math.cos(math.pi * i / n), volta * math.sin(math.pi * i / n)) for i in range(n + 1)]
     bordo = [(x1, -1.5), (x1, 14), (x1 - 4, LOCANDA), (x0 + 1, LOCANDA), (x0 - 3, 12), (x0 - 3, -1.5)]
     contorno = [(cx + luce, -1.5)] + prof + [(cx - luce, -1.5)] + list(reversed(bordo))
     k = len(contorno)
-    v = [(a, yy, b) for yy in (y0 + 5, y1 - 4) for a, b in contorno]
+    foro = k - len(bordo)
+    v = [(a + (dx if i < foro else 0.0), yy, b) for yy, dx in ((y0 + 5, -16.5), (y1 - 4, -25.0)) for i, (a, b) in enumerate(contorno)]
     maglia("arco", v, [tuple(range(k)), tuple(reversed(range(k, 2 * k)))]
            + [(i, k + i, k + (i + 1) % k, (i + 1) % k) for i in range(k)], "roccia")
     for px, py in ((-20, 56), (-24, 53), (-17, 58), (-27, 57)):

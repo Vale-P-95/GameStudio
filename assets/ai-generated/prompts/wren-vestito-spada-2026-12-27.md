@@ -42,3 +42,9 @@ Bright, soft, even studio light with gentle reflections that explain the metal, 
 - Vestiti: job `833665ca-bc3e-413e-9ee0-1cde5657d1e4`. Spade: job `8b97cf70-c298-42da-9ca1-d9f282881300`. Pagina: https://claude.ai/artifact/X6EcuP3KqAyuYx9bvnqhbb.
 - **Scelta di Valerio (27/12/2026, 19:07 UTC):** «per Wren va bene l'outfit B. Per la spada quella a foglia». Quindi vestito 2 (centro) e spada della terza riga, senza la fessura della prima.
 - Da correggere nelle tavole definitive: volto più scavato di Wren A, cinghia del fodero troppo lunga.
+
+## Risultati e scelta
+
+- Vestiti: job `833665ca-bc3e-413e-9ee0-1cde5657d1e4`. Spade: job `8b97cf70-c298-42da-9ca1-d9f282881300`. Pagina: https://claude.ai/artifact/X6EcuP3KqAyuYx9bvnqhbb.
+- **Scelta di Valerio (27/12/2026, 19:07 UTC):** «per Wren va bene l'outfit B. Per la spada quella a foglia». Quindi vestito 2 (centro) e spada della terza riga, senza la fessura della prima.
+- Da correggere nelle tavole definitive: volto più scavato di Wren A, cinghia del fodero troppo lunga.

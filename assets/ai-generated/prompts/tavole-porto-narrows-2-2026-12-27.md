@@ -56,3 +56,20 @@ Allegati: porto approvato (`cdd89b23-ec95-45a3-854d-5bd79704e507`) a tutte trann
 | 6 | `muse_image_2_0`, `57933711-4e60-42de-af40-0a6436ac9396` | Lo scolo ha bisogno di una sorgente; bocca da semplificare |
 | 7 | `muse_image_2_0`, `21f17718-230d-424a-be17-345f1c27abfc` | Trave in una vasca aperta: va in una nicchia coperta |
 | 8 | `muse_image_2_0`, `01caee21-5221-4eee-801f-1841a80de0b9` | Braciere in mezzo alla scala; fuoco nella rimessa; mancano pergola e metà salita; torcia a cesto |
+
+## Risultati
+
+Generate alle 19:11 UTC: 7 immagini, 5,25 crediti, saldo 139,67. File in `/mnt/project-files/porto-narrows/`, pagina: https://claude.ai/artifact/Y8Vx1Eh6oABQAdMAVChJFY. In attesa del parere di Valerio.
+
+Allegati: porto approvato (`cdd89b23-ec95-45a3-854d-5bd79704e507`) a tutte tranne la 5; guida grigia alla 2 e alla 3; tavola delle case (`7355f605-db49-43aa-9951-7374ac959c36`) alla 2; solo barche e attrezzi (`7ce6098b-5125-46b2-a7a3-069da58bc76d`) alla 5.
+
+| Tavola | Modello e job | Da correggere in Blender |
+|---|---|---|
+| 1 | Blender, `tools/blender/narrows_porto/` | Nulla: 13 percorsi liberi su 13. Dà le misure valide |
+| 2 | `gpt_image_2_6`, `fa67b7f1-7833-4066-8ac8-3ed6ff4c0d54` | Banchi ancora sotto tre arcate; gradini della gru mancanti |
+| 3 | `gpt_image_2_6`, `1c93cd2e-47b8-4c26-a11e-31f57a9e51a0` | Vista grande dalla spiaggia e non dal promontorio: la guida grigia non è stata seguita; ponte lontano dalla locanda |
+| 4 | `muse_image_2_0`, `a4e471a0-2f76-4b1f-a438-4bd2419b8ee5` | Sbarra esterna solo per i depositi; incavo dei gradini troppo profondo; gancio senza anello |
+| 5 | `muse_image_2_0`, `3be6f302-1655-495d-bfd6-82061564de96` | Testa di cavallo sul cavalletto; morsetti a vite, rocchetto e occhielli di ottone moderni; trivella grande |
+| 6 | `muse_image_2_0`, `57933711-4e60-42de-af40-0a6436ac9396` | Lo scolo ha bisogno di una sorgente; bocca da semplificare |
+| 7 | `muse_image_2_0`, `21f17718-230d-424a-be17-345f1c27abfc` | Trave in una vasca aperta: va in una nicchia coperta |
+| 8 | `muse_image_2_0`, `01caee21-5221-4eee-801f-1841a80de0b9` | Braciere in mezzo alla scala; fuoco nella rimessa; mancano pergola e metà salita; torcia a cesto |

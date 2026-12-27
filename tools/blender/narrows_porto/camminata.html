@@ -41,7 +41,7 @@ const pezzo = (raggio, lungo, c, x, y, z) => {
 }
 const busto = pezzo(0.15, 0.34, '#c8821c', 0, 1.33, 0), testa = new T.Mesh(new T.SphereGeometry(0.115, 14, 12), tinta('#4b382b'))
 testa.position.set(0, 1.585, 0); testa.castShadow = true
-const arti = [[-0.09, 0.9, '#54443a', 0.075, 0.33, 0.065, 0.36, '#6b4526', 0], [0.09, 0.9, '#54443a', 0.075, 0.33, 0.065, 0.36, '#6b4526', Math.PI],
+const arti = [[-0.09, 0.9, '#54443a', 0.075, 0.33, 0.07, 0.43, '#6b4526', 0], [0.09, 0.9, '#54443a', 0.075, 0.33, 0.07, 0.43, '#6b4526', Math.PI],
   [-0.21, 1.36, '#c8821c', 0.05, 0.22, 0.042, 0.22, '#e0b08f', Math.PI], [0.21, 1.36, '#c8821c', 0.05, 0.22, 0.042, 0.22, '#e0b08f', 0]].map(a => {
   const alto = pezzo(a[3], a[4], a[2], a[0], a[1], 0), basso = pezzo(a[5], a[6], a[7], 0, -a[4] - 0.06, 0); alto.add(basso); wren.add(alto)
   return { alto, basso, fase: a[8], gamba: a[1] < 1 }

@@ -922,3 +922,7 @@ Tavole di dettaglio 1, 2, 4 (`gpt_image_2_6`) e 5, 6, 7, 8 (`muse_image_2_0`): 7
 Bozze di vestito e spada di Wren: 2 immagini (`gpt_image_2_6`, `muse_image_2_0`), 2,25 crediti. Scelti vestito B e spada a foglia. Prompt e job: [prompts/wren-vestito-spada-2026-12-27.md](prompts/wren-vestito-spada-2026-12-27.md).
 
 Seconda serie di tavole del porto: 2 (`gpt_image_2_6`) e 5 (`muse_image_2_0`), 7 immagini, 5,25 crediti, saldo 139,67. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-porto-narrows-2-2026-12-27.md](prompts/tavole-porto-narrows-2-2026-12-27.md).
+
+Bozze di vestito e spada di Wren: 2 immagini (`gpt_image_2_6`, `muse_image_2_0`), 2,25 crediti. Scelti vestito B e spada a foglia. Prompt e job: [prompts/wren-vestito-spada-2026-12-27.md](prompts/wren-vestito-spada-2026-12-27.md).
+
+Seconda serie di tavole del porto: 2 (`gpt_image_2_6`) e 5 (`muse_image_2_0`), 7 immagini, 5,25 crediti, saldo 139,67. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-porto-narrows-2-2026-12-27.md](prompts/tavole-porto-narrows-2-2026-12-27.md).

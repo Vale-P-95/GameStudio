@@ -19,10 +19,10 @@ STRADA = [(27.75, -7, 3.6), (27.75, 6.0, 3.6), (25.0, 7.6, 4.0), (16.2, 7.4, 3.6
           (18.2, 12.4, 2.6), (18.2, 8.6, 3.4), (20.5, 7.2, 3.8), (24.6, 7.4, 3.4), (25.5, 9.5, 3.4), (25.5, 23.0, 3.4), (24.2, 24.35, 3.8),
           (13.0, 24.35, 3.8), (10.6, 22.8, 3.4), (12.6, 21.0, 3.6), (21.4, 21.0, 3.6), (22.9, 22.8, 3.6), (24.8, 24.3, 3.6), (27.2, 24.35, 3.4),
           (28.25, 25.6, 3.4), (28.25, 52.0, 3.6), (26.4, 54.0, 3.8), (18.0, 53.2, 3.8), (9.8, 52.4, 3.8), (1.5, 52.0, 3.0),
-          (-13.6, 52.0, 3.0), (-15.2, 50.0, 2.4), (-14.6, 47.6, 2.0)]
+          (-17.6, 52.0, 3.0), (-18.6, 50.4, 2.6), (-16.4, 48.0, 2.0)]
 LUOGHI = [("Spiaggia", 27.75, -7), ("Banchina", 25.5, 7.0), ("Loggia del pesce", 14.8, 10.0), ("Porta del porto", 25.5, 9.2),
           ("Strada delle case", 24.2, 24.35), ("Terrazza delle reti", 11.5, 22.0), ("Salita alla veleria", 28.25, 26.0),
-          ("Veleria", 28.25, 37.2), ("Locanda", 27.4, 53.4), ("Ponte di corda", 1.5, 52.0), ("Promontorio", -14.4, 51.2)]
+          ("Veleria", 28.25, 37.2), ("Locanda", 27.4, 53.4), ("Ponte di corda", 1.5, 52.0), ("Promontorio", -16.4, 52.0)]
 
 
 def liscia(v, s):
@@ -57,7 +57,8 @@ def main(uscita):
     n = len(xs)
     zs, z = [], 0.0
     for x, y in zip(xs, ys):
-        z = z + 1.2 - raggio((x, y, z + 1.2), (0, 0, -1), 6)
+        # più raggi: fra due assi del ponte uno solo cadrebbe nel vuoto
+        z = z + 1.2 - min(raggio((x + a, y + b, z + 1.2), (0, 0, -1), 6) for a, b in ((0, 0), (0.09, 0), (-0.09, 0), (0, 0.09), (0, -0.09)))
         zs.append(z)
     piedi = liscia(zs, 3)
     quota = liscia(zs, 9)
@@ -72,7 +73,7 @@ def main(uscita):
             r += (t - r + math.pi) % (2 * math.pi) - math.pi
         rotta.append(r)
     fine = n - 5 * FPS
-    verso = math.atan2(21 - ys[-1], 14 - xs[-1])
+    verso = math.atan2(6 - ys[-1], 5 - xs[-1])
     verso = rotta[-1] + (verso - rotta[-1] + math.pi) % (2 * math.pi) - math.pi
     rotta = [q if i < fine else verso for i, q in enumerate(rotta)]
     corpo, camera = liscia(rotta, 4), liscia(rotta, 15)
@@ -98,7 +99,7 @@ def main(uscita):
         c = perno + v * stretta[i]
         d = Vector((math.cos(camera[i]), math.sin(camera[i]), 0))
         giu = -0.12 if i >= fine else 0.0
-        t = c + d * 6 + Vector((0, 0, -0.45 + 6 * (0.55 * pendenza[i] + giu)))
+        t = c + d * 6 + Vector((0, 0, -0.45 + 6 * (0.3 * pendenza[i] + giu)))
         petto = Vector((xs[i], ys[i], quota[i] + 1.2))
         w = petto - c
         nascosta = raggio(c, w, w.length) < w.length - 0.3
