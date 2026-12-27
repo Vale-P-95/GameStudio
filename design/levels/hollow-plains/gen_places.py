@@ -392,7 +392,7 @@ def lived_village(pl, near_road):
     s.house("house_wavy", -239.6, 97.0, look=(-240, 107), s=1.3)
     s.house("house_long", -259.4, 123.4, look=(-251, 117))
     s.house("washhouse", -233, 121, look=(-232, 112))
-    s.house("granary", -225, 138, look=(-236, 137))
+    s.house("granary", -225, 138, look=(-236, 137), up=-0.2)  # il terreno scende: la scala deve toccarlo
     s.house("windmill_stone", -271, 44, look=(-290, 66))
 
     # La porta del villaggio sulla strada che arriva dal Villaggio Vuoto, la casa del ricordo su quella del Pascolo

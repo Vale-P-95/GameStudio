@@ -249,7 +249,7 @@ def marsh_watchtower(R, LEAN=.15):
         lantern(mb, R, -.95, -X-.55, top+1.75); log(mb, R, (-.95, -X, top+1.95), (-.95, -X-.65, top+1.93), .04, wob=.1)
         boxes.append(((-X+.12, -X, top), (X+.12, X, top+H+1.2)))
     y_ = a+.28; path_rail(mb, R, [(-a-.28, -L+.05), (-a-.28, y_), (D-.08, y_), (D-.08, -y_), (-.6, -y_)], top)
-    web(mb, R, lambda u, v: Vector((lerp(-1.3, .4, u), a+.42+.05*math.sin(u*9), top+.9-v*(1.9+.5*math.sin(u*4)))), 12, 12); ladder(mb, R, (D+.18, .6, top-3.4), (D+.12, .6, top+.5), .5)
+    web(mb, R, lambda u, v: Vector((lerp(-1.3, .4, u), a+.42+.05*math.sin(u*9), top+.9-v*(1.9+.5*math.sin(u*4)))), 12, 12)
     goods(mb, R, F+.01, (('barrel', -2.45, -2.5), ('trap', 2.5, -2.5))); reeds(mb, R, [(R.uniform(-3.2, 3.2), R.choice((-1, 1))*R.uniform(1.2, 3.2)) for _ in range(18)], 1.5)
     lean = lambda z: LEAN*max(0, z-F)+.0016*max(0, z-F)**2
     for v in mb.v: v.x += lean(v.z)
