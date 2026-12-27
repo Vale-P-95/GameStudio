@@ -135,7 +135,7 @@ func _ask_new_game() -> void:
 
 ## Loads the land at `path`, ready to play, in place of the menu. Wren starts at
 ## `spot` when given, else where the land puts her (see PlayKit.open_land).
-func enter(path: String, spot: Variant = null, view_degrees := NAN) -> void:
+func enter(path: String, spot: Variant = null, view := 0.0) -> void:
 	if _loading:
 		return
 	_loading = true
@@ -143,7 +143,7 @@ func enter(path: String, spot: Variant = null, view_degrees := NAN) -> void:
 	# Two frames, so the note is on screen before the land is built.
 	await get_tree().process_frame
 	await get_tree().process_frame
-	fade.lift_over(PlayKit.open_land(get_tree(), path, spot, view_degrees))
+	fade.lift_over(PlayKit.open_land(get_tree(), path, spot, view))
 	queue_free()
 
 

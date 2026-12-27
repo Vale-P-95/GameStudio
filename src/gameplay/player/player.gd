@@ -126,7 +126,8 @@ var _combo_index := 0
 var _queued := Queued.NONE
 var _hit_active := false
 var _knockback := Vector3.ZERO
-var _spawn := Transform3D.IDENTITY
+## Where she comes back after a fall, away from a fight.
+var spawn_point := Transform3D.IDENTITY
 var _pose_tween: Tween
 var _formula_target: Node3D
 var _was_on_floor := true
@@ -158,7 +159,7 @@ var _stand_height := 1.8
 
 
 func _ready() -> void:
-	_spawn = global_transform
+	spawn_point = global_transform
 	add_child(_veil)
 	stamina.configure(stats)
 	health.max_health = stats.max_health
@@ -368,27 +369,10 @@ func formula_candidate() -> Node3D:
 	return best
 
 
-## Moves Wren to `spot`, which becomes her own restart point, looking towards
-## `view_yaw` (radians).
-func start_at(spot: Vector3, view_yaw: float) -> void:
-	global_position = spot
-	_spawn = global_transform
-	_air_peak_y = spot.y
-	if traversal != null:
-		traversal.forget_fall()
-	velocity = Vector3.ZERO
-	visual.rotation.y = view_yaw
-	_last_yaw = view_yaw
-	reset_physics_interpolation()
-	if camera_rig != null:
-		camera_rig.yaw = view_yaw
-		camera_rig.snap()
-
-
 ## Puts Wren back with full Ink and stamina: near the fight she lost (I-158),
 ## at the spawn point otherwise.
 func respawn() -> void:
-	global_transform = _restart.point_or(_spawn)
+	global_transform = _restart.point_or(spawn_point)
 	reset_physics_interpolation()
 	velocity = Vector3.ZERO
 	health.reset()
