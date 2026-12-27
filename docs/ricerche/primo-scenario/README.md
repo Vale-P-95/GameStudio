@@ -1,6 +1,6 @@
 # Fonti per il piano del primo scenario
 
-Ricerca del 27/12/2026, per il [piano di Stillmere](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9) (richiesta R-017 del [registro](../../richieste/README.md)). Pagine web aperte e lette; niente è stato provato nel gioco. I giudizi nella colonna "A cosa serve" sono di Claude.
+Ricerca del 27/12/2026, per il [piano di The Narrows](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9) (richiesta R-017 del [registro](../../richieste/README.md)). Pagine web aperte e lette; niente è stato provato nel gioco. I giudizi nella colonna "A cosa serve" sono di Claude.
 
 ## Stile
 
@@ -29,3 +29,14 @@ Ricerca del 27/12/2026, per il [piano di Stillmere](https://claude.ai/artifact/N
 | [Perché le porte dei giochi sono grandi](https://www.gamesradar.com/why-are-the-doors-so-big-in-video-games-some-developers-explain) | La scala vera sembra piccola con la telecamera alle spalle |
 | [Scala e proporzioni](https://worldofleveldesign.com/categories/ue5/guide-to-scale-dimensions-proportions.php) | Misure di partenza per porte, muri e passaggi |
 | [EA SEED, test automatici](https://www.ea.com/seed/news/seed-ml-research-aaa-game-testing) | I tester a copione si rompono quando il livello cambia |
+
+## Animazioni e spada (secondo giro, 27/12/2026)
+
+Letti in riassunto automatico, niente comprato o provato.
+
+| Fonte | A cosa serve |
+|---|---|
+| [Resonance: A Plague Tale Legacy, animazioni da cattura](https://80.lv/articles/crafting-moves-that-feel-natural-using-motion-capture-for-resonance-a-plague-tale-legacy) | Conferma il metodo misto: cattura, correzioni su livelli, dita a mano, video propri come riferimento, tempi della spada rivisti |
+| [Human Melee Animations](https://kevdev.itch.io/human-melee-animations) | 284 file FBX con sorgenti Blender: colpi, parate, schivata, estrazione. 23 $, in offerta a 11,50. Licenza per una persona o società; testo completo da leggere prima di comprare |
+| [Free 3D sword pack di MoCap Online](https://mocaponline.itch.io/free-3d-sword-animation-pack) | Prova gratuita con spada; la pagina non dice la licenza: non usare finché non è chiara |
+| [Confronto di strumenti da video](https://uthana.com/resources/best-ai-motion-capture-tools) | Prezzi e limiti; è scritto da uno dei venditori. Uno strumento a pagamento serve solo se il nostro studio non basta |

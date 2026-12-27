@@ -8,20 +8,20 @@ Per cercare e filtrare c'è la [pagina del registro](https://claude.ai/artifact/
 
 Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chiusa.
 
-## In corso (1)
+## In corso (2)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
 | R-016 | [Tracciare richieste, lavoro fatto e lavoro in corso](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Ogni richiesta ha una riga con condizione, stato e prova<br>Uno script rifiuta le righe incomplete<br>Valerio lo trova comodo da usare |  |
+| R-017 | [Piano per il primo scenario](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Scritto, rivisto il 27/12/2026 dopo i commenti di Valerio. Manca la sua approvazione finale. | Piano scritto con fasi, agenti, modelli e crediti<br>Valerio lo approva | [prova 1](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9) |
 
-## Fatto, da verificare (2)
+## Fatto, da verificare (1)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
-| R-017 | [Piano per il primo scenario](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Piano scritto con fasi, agenti, modelli e crediti<br>Valerio lo approva | [prova 1](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9) |
 | R-018 | [Fermare o no i test sul PC](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Risposta: no, i test continuano. Servono come base di confronto. | Risposta motivata | [prova 1](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) |
 
-## Chiesto, da approvare (15)
+## Chiesto, da approvare (20)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
@@ -37,9 +37,14 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-010 | [Porte e finestre varie](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Due case vicine non hanno la stessa coppia porta-finestra<br>Nessun vetro a tinta unita, di giorno e di notte | [PR 867](https://github.com/Vale-P-95/GameStudio/pull/867) |
 | R-011 | [Rilievo plausibile](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Ogni 60-80 m di percorso un cambio di almeno 3 m o una vista nuova<br>L'acqua scorre sempre verso il basso<br>Le creature aggirano gli ostacoli |  |
 | R-012 | [Verifica ricorrente dei difetti](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Nessun difetto grave aperto a un cancello<br>Nessun difetto già corretto che ritorna |  |
-| R-013 | [Tester automatici veloci](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Giro lampo sotto i 2 minuti, giro di Stillmere sotto i 10<br>Ritrovano i difetti inseriti apposta |  |
-| R-014 | [Wren: stile, tavole e modello 3D](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Stile, vestito e arma scelti da Valerio<br>Otto tavole definitive approvate<br>Modello in Godot sovrapponibile alle tavole, vista per vista, con le soglie scritte prima |  |
+| R-013 | [Tester automatici veloci](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Giro lampo sotto i 2 minuti, giro di The Narrows sotto i 10<br>Ritrovano i difetti inseriti apposta |  |
+| R-014 | [Wren: stile, tavole e modello 3D](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. | Stile, vestito e spada scelti da Valerio<br>Otto tavole definitive approvate<br>Modello in Godot sovrapponibile alle tavole, vista per vista, con le soglie scritte prima |  |
 | R-015 | [Wren: scheletro e animazioni](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Il piede a terra scivola meno di 2 cm<br>Braccia e gambe tengono almeno il 90% del volume nelle pose estreme<br>La ripresa in Godot coincide con quella di Blender<br>Valerio approva il video rallentato da quattro lati |  |
+| R-019 | [Partire da The Narrows, il porto, con viaggio in barca o via terra](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-115bb21f-9539)<br>Cambia l'ordine di lavoro, non la storia: The Narrows resta il capitolo 10. Stillmere viene dopo. | The Narrows supera i cinque cancelli del piano<br>Si parte e si torna in barca e via terra senza perdere salvataggio, oggetti o posizione |  |
+| R-020 | [Una spada originale come arma di base](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-738d7e66-794d)<br>Sostituisce la pertica da barcaiolo proposta da Claude. | Valerio sceglie la sagoma fra quattro bozze<br>Valerio approva la tavola definitiva<br>La spada è in mano a Wren nel gioco, con colpo leggero e pesante |  |
+| R-021 | [Miglior metodo possibile per le animazioni](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-a40d9291-9110)<br>Metodo scritto nella scheda Wren del piano: movimento umano vero come base, rifinitura a mano, prova in gioco. Completa la R-015. | Metodo scritto e approvato da Valerio<br>La camminata di Wren passa tutti gli otto passi |  |
+| R-022 | [Ottimizzare come uno studio e inventare tecniche nuove per Godot](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-ebbb4262-0c68)<br>Elenco e ordine delle tecniche nel piano, voce O-01. | The Narrows sotto i 16,7 ms in QHD sul PC di Valerio, con Wren in scena<br>Ogni tecnica nuova ha una misura e una scheda in docs/TECNICHE.md |  |
+| R-023 | [Creature da parte, solo ambiente e protagonista](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-395c3540-c40b)<br>I colpi di Wren si provano su un manichino. | Nessun lavoro sulle creature finché Valerio non le riprende |  |
 
 ## Proposto da Claude (11)
 

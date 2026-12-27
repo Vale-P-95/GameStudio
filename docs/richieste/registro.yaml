@@ -97,7 +97,7 @@ voci:
       - Wren entra ed esce da ogni porta e scala con 1,2 m liberi in larghezza e 2 m davanti
       - Il controllo gira a ogni modifica
     stato: chiesto
-    corsia: Terreno e percorsi
+    corsia: Terrazze, percorsi e viaggi
     fasi:
       - 1
       - 2
@@ -163,7 +163,7 @@ voci:
       - Censimento con voto da 1 a 5 di ogni superficie
       - Nessuna superficie sotto il 4 lungo i percorsi
     stato: chiesto
-    corsia: Superfici e castello
+    corsia: Superfici, roccia e faro
     fasi:
       - 1
       - 3
@@ -229,7 +229,7 @@ voci:
       - L'acqua scorre sempre verso il basso
       - Le creature aggirano gli ostacoli
     stato: chiesto
-    corsia: Terreno e percorsi
+    corsia: Terrazze, percorsi e viaggi
     fasi:
       - 1
       - 2
@@ -267,7 +267,7 @@ voci:
       in modo veloce, alla ricerca  anche dei bug citati sopra.
     in_gergo: Automated playtesting, scripted bots, visual regression
     fatto_quando:
-      - Giro lampo sotto i 2 minuti, giro di Stillmere sotto i 10
+      - Giro lampo sotto i 2 minuti, giro di The Narrows sotto i 10
       - Ritrovano i difetti inseriti apposta
     stato: chiesto
     corsia: Tester automatici
@@ -288,7 +288,7 @@ voci:
       Non dobbiamo perdere qualità o informazioni passando dal 2D al 3D in Blender e da Blender a Godot.
     in_gergo: Character concept, model sheet, high-to-low bake
     fatto_quando:
-      - Stile, vestito e arma scelti da Valerio
+      - Stile, vestito e spada scelti da Valerio
       - Otto tavole definitive approvate
       - Modello in Godot sovrapponibile alle tavole, vista per vista, con le soglie scritte prima
     stato: chiesto
@@ -299,6 +299,7 @@ voci:
       - 2
     pr: []
     prove: []
+    note: 'Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole.'
 
   - id: R-015
     titolo: 'Wren: scheletro e animazioni'
@@ -357,13 +358,14 @@ voci:
     fatto_quando:
       - Piano scritto con fasi, agenti, modelli e crediti
       - Valerio lo approva
-    stato: fatto
+    stato: in_corso
     corsia: Regia, registro e misure
     fasi:
       - 0
     pr: []
     prove:
       - https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
+    note: 'Scritto, rivisto il 27/12/2026 dopo i commenti di Valerio. Manca la sua approvazione finale.'
 
   - id: R-018
     titolo: Fermare o no i test sul PC
@@ -382,6 +384,116 @@ voci:
     prove:
       - https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
     note: 'Risposta: no, i test continuano. Servono come base di confronto.'
+
+  - id: R-019
+    titolo: Partire da The Narrows, il porto, con viaggio in barca o via terra
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-115bb21f-9539
+    richiesta: >-
+      Non sono convinto di aprtire da stillmere, perchè visivamente è un pò piatto. Partirei invece dall'0mabiente con il mare e il porto di cui non ricordo il nome, che è piu dinamico e vivace. poi da li si può facilmente pensare di andare in un'altra zona tramite barca o con altri mezzi via terra.
+    fatto_quando:
+      - The Narrows supera i cinque cancelli del piano
+      - Si parte e si torna in barca e via terra senza perdere salvataggio, oggetti o posizione
+    stato: chiesto
+    corsia: Terrazze, percorsi e viaggi
+    fasi:
+      - 1
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
+    note: >-
+      Cambia l'ordine di lavoro, non la storia: The Narrows resta il capitolo 10. Stillmere viene dopo.
+
+  - id: R-020
+    titolo: Una spada originale come arma di base
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-738d7e66-794d
+    richiesta: >-
+      no non mi piace. Pensavo ad una spada, che stilizzeremo in modo originale insieme
+    fatto_quando:
+      - Valerio sceglie la sagoma fra quattro bozze
+      - Valerio approva la tavola definitiva
+      - La spada è in mano a Wren nel gioco, con colpo leggero e pesante
+    stato: chiesto
+    corsia: 'Wren: animazioni e arma'
+    fasi:
+      - 0
+      - 1
+      - 3
+    pr: []
+    prove: []
+    note: >-
+      Sostituisce la pertica da barcaiolo proposta da Claude.
+
+  - id: R-021
+    titolo: Miglior metodo possibile per le animazioni
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-a40d9291-9110
+    richiesta: >-
+      devi identificare il miglior workflow possibile per la creazione di animazioni
+    fatto_quando:
+      - Metodo scritto e approvato da Valerio
+      - La camminata di Wren passa tutti gli otto passi
+    stato: chiesto
+    corsia: 'Wren: animazioni e arma'
+    fasi:
+      - 0
+      - 2
+      - 3
+    pr: []
+    prove: []
+    note: >-
+      Metodo scritto nella scheda Wren del piano: movimento umano vero come base, rifinitura a mano, prova in gioco. Completa la R-015.
+
+  - id: R-022
+    titolo: Ottimizzare come uno studio e inventare tecniche nuove per Godot
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-ebbb4262-0c68
+    richiesta: >-
+      per questo è sfidante. Bisogna ottimizzare tutto come un vero studio profesisonale di sviluppo e inventare tecniche nuove per godot
+    fatto_quando:
+      - The Narrows sotto i 16,7 ms in QHD sul PC di Valerio, con Wren in scena
+      - Ogni tecnica nuova ha una misura e una scheda in docs/TECNICHE.md
+    stato: chiesto
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
+    note: >-
+      Elenco e ordine delle tecniche nel piano, voce O-01.
+
+  - id: R-023
+    titolo: Creature da parte, solo ambiente e protagonista
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-395c3540-c40b
+    richiesta: >-
+      per il momento le creature mettiamole da parte. Concentriamoci su ambiente e protagonistas
+    fatto_quando:
+      - Nessun lavoro sulle creature finché Valerio non le riprende
+    stato: chiesto
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
+    note: >-
+      I colpi di Wren si provano su un manichino.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
@@ -420,7 +532,7 @@ voci:
     fatto_quando:
       - Da ogni incrocio si vede almeno un punto di riferimento
     stato: proposto
-    corsia: Terreno e percorsi
+    corsia: Terrazze, percorsi e viaggi
     fasi:
       - 2
     pr: []
@@ -491,7 +603,7 @@ voci:
     fatto_quando:
       - Densità delle texture uniforme lungo i percorsi
     stato: proposto
-    corsia: Superfici e castello
+    corsia: Superfici, roccia e faro
     fasi:
       - 1
       - 3
