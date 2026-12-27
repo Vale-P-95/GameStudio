@@ -165,6 +165,12 @@ static var _materials: Dictionary[String, ShaderMaterial] = {}
 static var _barks: Dictionary = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
+	_materials.clear()
+
+
 ## Number of levels of detail of a model: LOD_ENDS plus the far one.
 static func level_count() -> int:
 	return LEVELS
