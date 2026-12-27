@@ -188,7 +188,7 @@ def main():
         terrain=dict(size_m=N, region_size=256, regions="2 x 2", vertex_spacing=1.0, height_range=[H_MIN, H_MAX], r16_file="scrivenhold_height.r16",
                      r16_format="uint16 little-endian, righe da nord a sud, colonne da ovest a est; altezza = H_MIN + v/65535*(H_MAX-H_MIN)", water_level_y=None),
         objects=objects, occluders=city.occluders(objects), decks=city.decks(), falls=city.falls(), canal=city.water(), fires=[[CX, CZ, 0.1, 1.0]], lamps=lights, lamp_fade=130, puddles=city.puddles(), streaks=city.streaks([(q[0], q[1]) for q in lights]), drips=city.drips(objects),
-        smokes=[[32.3, 48.25, 11.8, 0.7], [61.5, 48.25, 11.8, 0.7], [-18.1, 47.1, 20.95, 0.9], [16.1, 27.0, 17.85, 0.9], [16.1, 64.9, 19.75, 0.9], [-18.1, 2.5, 17.85, 0.9]],
+        smokes=[[32.3, 48.25, 11.8, 0.7], [61.5, 48.25, 11.8, 0.7], [-18.1, 47.1, 20.95, 0.9], [16.1, 27.0, 17.85, 0.9], [16.1, 66.55, 19.75, 0.9], [-18.1, 4.35, 17.85, 0.9]],
         paved=PAVED, trodden=[[x, z, 12.0] for x in range(int(WEST), int(EAST) + 8, 12) for z in range(int(NORTH), int(SOUTH) + 8, 12)], lines={},
         paths={k: dict(kind=v["kind"], length_m=length(v["pts"]), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=[dict(p, y=round(ground(p["x"], p["z"]), 2)) for p in POIS], inkwells=[], arenas={}, critical_path=legs, critical_path_total_m=sum(leg["length_m"] for leg in legs),

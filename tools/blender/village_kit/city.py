@@ -237,8 +237,8 @@ def palazzo_end(R):
         with tint(mb, HS2): mb.add(P_[::-1], [tuple(range(6))], [uv(PLASTER, p[0]/6, (p[2]-top)/4) for p in P_[::-1]], [.5]*6, smooth=False)
         for i, z in enumerate(F[:-1]): cornice(mb, 0, w, z-.24, ((.10, .13), (.07, .20), (.09, .30)) if i == 0 else ((.08, .12), (.09, .20)), 1.8)
         cornice(mb, -.1, w+.1, top-.36, ((.12, .14), (.10, .24), (.14, .36)), 1.8)
-        for fl in range(3): [cut_win(mb, R, x, F[fl]+.82, .72, 1.35-.12*fl, R.random() < .6, ABLUE if x != Y else None, fl < 2) for x in (1.05, Y, w-1.05)]
-        cut_win(mb, R, Y, top+.75, .62, 1.0, True, None, True); cut_win(mb, R, 1.3, 1.15, .75, 1.2); cut_win(mb, R, w-1.3, 1.15, .75, 1.2)
+        for fl in range(3): [town_win(mb, R, x, F[fl]+.80, .78, town_front('a', fl)[0], R.random() < .6, ABLUE if x != Y else None, ('hood', 'tri', 'hood')[k] if fl == 0 else 'hood' if fl == 1 else 'key') for k, x in enumerate((1.05, Y, w-1.05))]
+        town_win(mb, R, Y, top+.75, .66, 1.05, True, None, 'hood', arch=False); [town_win(mb, R, x, 1.12, .84, 1.35, True, None, 'key', wall=.12, grate=True) for x in (1.3, w-1.3)]
         with tint(mb, HS3):
             [cut_box(mb, k*(w-.44), k*(w-.44)+.44, -.17, 0, i*.5+.27, .47) for k in (0, 1) for i in range(-1, 26) if i*.5+.27 < top-.4]
             for sg in (-1, 1):                                                                     # copertina lungo la mansarda

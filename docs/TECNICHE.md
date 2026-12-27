@@ -499,6 +499,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** un solo colle per terra; i ciuffi restano verticali, quindi sulle pareti a picco serve la rupe.
 - **Dove sta:** `src/levels/dressing/land_ground.gd`, `meadow_map.gd`, `cliff_dressing.gd`, `src/levels/terrain_quality.gd`; prova `tests/unit/levels/test_hill_turf.gd`.
 
+### Stanze vere dietro le finestre
+- **Origine:** inventata qui.
+- **Stato:** in uso sui palazzi di Scrivenhold (12 modelli e la testata).
+- **Problema:** le finestre accese erano una lastra arancione a filo del muro, tutte uguali; tende e libri vi stavano sopra come figurine.
+- **Come funziona:** il vano buca il muro e dietro c'è una stanza di 70 cm con pareti, soffitto e una cosa che dice chi ci abita (scaffale, scrittoio con candela, quadro e sedia, pianta), poi tende a pieghe, telaio e persiane a stecche. La luce è una cella di 36 px nella mappa di emissione che esiste già: in un verso va dal buio alla luce piena, nell'altro da brace a candela. Ogni vertice sceglie il suo punto, quindi una parete sfuma dal lume all'ombra senza luci in più e senza texture nuove. Lo stato di ogni finestra (lume alto o basso, tenda tirata, spenta, persiana chiusa) viene dal suo posto nel pezzo: è lo stesso a ogni distanza.
+- **Come si usa:** `town_win`, `town_door`, `town_flue`, `town_hoist` in `tools/blender/village_kit/town_windows.py`; la cella è `ROOM` in `light.py`. `palazzo(tipo, 2)` dà una seconda versione dello stesso palazzo.
+- **Scartato:** la cella arancione dei vetri (`LITC`) per le stanze: funziona a filo del muro, dove il colore lo dà la luce del giorno, ma dentro un vano in ombra diventa rosa salmone.
+- **Limite:** la stanza è profonda 70 cm e non ha una luce propria: non illumina la strada.
+
 ### Pietra propria per lastre e massi sciolti
 - **Origine:** adattata (stesso metodo di `M_HP_GorgeRock`).
 - **Stato:** in uso a Eight Vales (24 pezzi, pietra nuova) e Scrivenhold (7 pezzi, UV ritagliate).

@@ -10,7 +10,7 @@ from PIL import Image
 D = sys.argv[1]
 A = np.asarray(Image.open(f"{D}/hp_village_kit_albedo.png").convert("RGB")).astype(np.float32)/255
 N = np.asarray(Image.open(f"{D}/hp_village_kit_relief.png").convert("RGB")).copy()
-S = A.shape[0]; K = S//N.shape[0]; CELL = (2012, 1500, 72)                                         # x, y, lato: usata da LITC in parts.py
+S = A.shape[0]; K = S//N.shape[0]; CELL, ROOM = (2012, 1500, 72), (1500, 1500)                                         # x, y, lato: usata da LITC in parts.py
 
 
 def band(R, h, w, lo, hi):
@@ -40,4 +40,6 @@ for k in range(2):
     N[Y//K:(Y+512)//K, X//K:(X+512)//K] = np.clip(n*127.5+127.5, 0, 255)
 x, y, s = CELL; A[y:y+s, x:x+s] = (.90, .885, .855); N[y//K:(y+s)//K, x//K:(x+s)//K] = (128, 128, 255)
 E = np.zeros((S//2, S//2, 3), np.float32); u = np.linspace(0, 1, s//2, dtype=np.float32)[None, :, None]; E[y//2:(y+s)//2, x//2:(x+s)//2] = np.array([.46, .095, .010])*(1-u)+np.array([1., .40, .065])*u  # da brace a fiamma lungo u
+x, y = ROOM; b = np.linspace(1, 0, s//2, dtype=np.float32)[:, None, None]                        # luce delle stanze: in alto piena, in basso buio; a sinistra brace, a destra candela
+E[y//2:(y+s)//2, x//2:(x+s)//2] = (np.array([1., .47, .11])*(1-u)+np.array([1., .74, .32])*u)*b**np.array([.8, 1.05, 1.5])
 Image.fromarray((A*255+.5).astype(np.uint8)).save(f"{D}/hp_village_kit_albedo.png"); Image.fromarray(N).save(f"{D}/hp_village_kit_relief.png"); Image.fromarray((E*255+.5).astype(np.uint8)).save(f"{D}/hp_village_kit_glow.png")

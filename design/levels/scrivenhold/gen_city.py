@@ -396,7 +396,7 @@ def garden(p):
     for i, x in enumerate((30, 38, 46, 54, 62)):
         p.put("hold_roof_chimney", x + (-2.6, 2.4)[i % 2], 4.6, 0, GARDEN + 16.2)
     for i, z in enumerate((76, 60, 44, 28, 12)):
-        p.put("hold_roof_chimney", (XW - 3.4) if i % 2 else (XE + 3.4), z, 90, terrace(z) + 16.2 + (3.1 if z in (60, 44) else 0.0))
+        p.put("hold_roof_chimney", (XW - 3.4) if i % 2 else (XE + 3.4), z + (2.4 if z == 12 else 0), 90, terrace(z) + 16.2 + (3.1 if z in (60, 44) else 0.0))
     lamps = [(42.0, 14.0), (49.0, 28.0), (28.8, 21.8), (39.6, 40.0), (58.4, 18.0), (24.4, 35.0), (24.4, 53.0)]
     for x, z in lamps:
         p.put("hold_street_lamp", x, z, 0)
@@ -571,12 +571,24 @@ def objects(ground):
     lamps += west_district(p, ground)
     for gold, x, z, yaw, s_ in FIELD_TREES:
         p.put("tree_gold" if gold else "tree_green", x, z, yaw, ground(x, z), s_, "fields")
+    vary(p)
     ends(p)
     for o in p.items:                                                        # i sassi sporgono 8 cm: affondati, il piede non entra nella pietra
         if o["k"].startswith(("hold_paving", "hold_cobbles", "hold_kerb")):
             o["y"] = round(o["y"] - 0.015, 3)
     # Le lastre chiare sono tolte dal gioco (terreni nuovi): il selciato e' quello del terreno. Restano nel giro dei dadi, cosi' il resto non cambia.
     return [o for o in p.items if o["k"] not in ("hold_paving_a", "hold_paving_b")], lamps
+
+
+def vary(p):
+    """Di ogni palazzo a, b, c ci sono due versioni (porta, stanze accese e retro diversi): in ogni fila si alternano, cosi' lo stesso non torna mai a 24 metri."""
+    seen = {}
+    for o in p.items:
+        if o["k"] in PALAZZI:
+            row = (o["k"], o["yaw"], o["x"] if o["yaw"] else o["z"])
+            seen[row] = seen.get(row, 0) + 1
+            if seen[row] % 2 == 0:
+                o["k"] += "2"
 
 
 def ends(p):

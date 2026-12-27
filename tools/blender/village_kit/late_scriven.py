@@ -1,7 +1,7 @@
 # ---------- Scrivenhold, tavola 07 (viale): galleria coperta lunga, palazzi con un piano in piu' e orologio della torre della Cancelleria.
 _sv_src = open(f"{HERE}/avenue.py").read()
-_sv_src = _sv_src[_sv_src.index("def palazzo(kind):"):_sv_src.index("def sky_gallery(R):")]
-exec(compile(_sv_src.replace("def palazzo(kind):", "def sv_high_palazzo(kind):").replace("range(3)", "range(len(F)-1)").replace("R.random() < .72", "R.random() < .92").replace(".get(kind, AFL)", ".get(kind, (3.7, 6.9, 10.0, 13.1, 16.1))").replace("(4.4, 8.0, 11.5, 14.9)", "(4.4, 7.9, 11.3, 14.6, 17.6)"), "sv_high_palazzo", "exec"), globals())
+_sv_src = _sv_src[_sv_src.index("def palazzo(kind, salt=0):"):_sv_src.index("def sky_gallery(R):")]
+exec(compile(_sv_src.replace("def palazzo(kind, salt=0):", "def sv_high_palazzo(kind, salt=0):").replace("range(3)", "range(len(F)-1)").replace("R.random() < .72", "R.random() < .92").replace(".get(kind, AFL)", ".get(kind, (3.7, 6.9, 10.0, 13.1, 16.1))").replace("(4.4, 8.0, 11.5, 14.9)", "(4.4, 7.9, 11.3, 14.6, 17.6)"), "sv_high_palazzo", "exec"), globals())
 
 
 def sv_prism(mb, P, y0, y1, k=1., c=0., both=False):
@@ -221,4 +221,4 @@ def sv_bridge_rail(R):
     return mb, b
 
 
-LATE.update({**{f"hold_palazzo_800_{k}5": grey(weathered(sv_high_palazzo(k), .35, .7)) for k in "acf"}, "hold_sky_gallery_long": grey(weathered(sv_long_gallery, .35, .7)), "hold_chancellery_clock": sv_tower_clock, "hold_canal_400_rail": sv_canal_rail, "hold_canal_400_rail_bridge": sv_bridge_rail})
+LATE.update({**{f"hold_palazzo_800_{k}5": grey(weathered(sv_high_palazzo(k), .35, .7)) for k in "acf"}, **{f"hold_palazzo_800_{k}2": grey(weathered(palazzo(k, 2), .35, .7)) for k in "abc"}, "hold_sky_gallery_long": grey(weathered(sv_long_gallery, .35, .7)), "hold_chancellery_clock": sv_tower_clock, "hold_canal_400_rail": sv_canal_rail, "hold_canal_400_rail_bridge": sv_bridge_rail})

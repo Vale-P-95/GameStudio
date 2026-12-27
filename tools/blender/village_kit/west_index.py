@@ -105,6 +105,51 @@ def wix_shelves(mb, R, hw, sill, zs, y):
             x += w
         z += .46
 
+def wix_book(mb, W, x, t, y0, y1, z, h, col, tilt=0.):
+    """Libro in piedi col dorso verso -Y: dorso bombato con tre nervi e due filetti d'oro, piatti di tela, taglio di carta rientrato in testa."""
+    with put(mb, x+t/2, 0, z, 0, 0, tilt):
+        n = L3(4, 2, 1); a = t/2; P = [(-a, y1)]+[(-a*math.cos(math.pi*i/n), y0-a*.55*math.sin(math.pi*i/n)) for i in range(n+1)]+[(a, y1)]
+        with tint(mb, col):
+            for i, (p, q) in enumerate(zip(P, P[1:])): k = .72 if i in (0, n+1) else .82+.36*math.sin(math.pi*(i-.5)/n); mb.add([(*p, 0), (*q, 0), (*q, h), (*p, h)], [(0, 1, 2, 3)], [uv(PLASTER, .3+.05*i, v) for i, v in ((0, .2), (1, .2), (1, .5), (0, .5))], [k*.85, k*.85, k*1.1, k*1.1], smooth=False)
+            mb.add([(*p, h) for p in P], [tuple(range(len(P)))], [uv(PLASTER, .5, .5)]*len(P), [.95]*len(P), smooth=False)
+        with tint(mb, '#E6D9B8'): quad(mb, [(-a+.006, y0+.012, h+.002), (a-.006, y0+.012, h+.002), (a-.006, y1, h+.002), (-a+.006, y1, h+.002)], PLASTER, 1.05)
+        if C.lod: return
+        for zz, c, b in ((.16, KGOLD, .010), (.30, col, .016), (.52, col, .016), (.74, col, .016), (.86, KGOLD, .010)):
+            with tint(mb, c):
+                for i in range(1, n+1): p, q = P[i], P[i+1]; s_ = 1.09; mb.add([(p[0]*s_, y0+(p[1]-y0)*s_-.004, h*zz-b/2), (q[0]*s_, y0+(q[1]-y0)*s_-.004, h*zz-b/2), (q[0]*s_, y0+(q[1]-y0)*s_-.004, h*zz+b/2), (p[0]*s_, y0+(p[1]-y0)*s_-.004, h*zz+b/2)], [(0, 1, 2, 3)], [uv(PLASTER, .3, .3)]*4, [1.15]*4, smooth=False)
+def wix_niche(mb, R, cx, hw, sill, zs):
+    """Nicchia dei registri: armadio di quercia incassato nel pilone, tre palchetti di volumi interi, una lampada in alto e la grata di ferro che la chiude.
+    Il fondo e' legno, non luce: i libri si leggono perche' la lampada li prende da davanti."""
+    W, d, top = random.Random(repr((cx > 0, sill))), .42, zs+hw; n = L3(12, 8, 4); out = [(cx-hw, sill)]+arc(cx, hw, zs, n)+[(cx+hw, sill)]
+    for (xa, za), (xb, zb) in zip(out, out[1:]+out[:1]): lface(mb, [(xa, .10, za), (xb, .10, zb), (xb, 0, zb), (xa, 0, za)], .70, 'yz' if abs(xa-xb) < abs(za-zb) else 'xy')
+    with tint(mb, '#7A5234'):                                                                    # dentro: legno, piu' chiaro verso la lampada
+        for (xa, za), (xb, zb) in zip(out, out[1:]+out[:1]): mb.add([(xa, d, za), (xb, d, zb), (xb, .10, zb), (xa, .10, za)], [(0, 1, 2, 3)], [uv(WOODS[0], .1, .2), uv(WOODS[0], .4, .2), uv(WOODS[0], .4, .8), uv(WOODS[0], .1, .8)], [.45, .45, .85, .85], smooth=False)
+        g = [(x, d, z) for x, z in out]; mb.add(g, [tuple(range(len(g)))], [town_uv(.03+.40*((z-sill)/(top-sill))**3) for _, _, z in g], [.35+.45*(z-sill)/(top-sill) for _, _, z in g], smooth=False)
+    TOWN_WARM[0] = .55; ks = (sill+.02, sill+.45, sill+.87)
+    with tint(mb, '#8A5E3C'): [cut_box(mb, cx-hw+.004, cx+hw-.004, .11, d, z, .035, 1.1, .006) for z in ks]
+    for j, z in enumerate(ks):
+        x = cx-hw+.02; e = cx+hw-.02
+        while x < e-.035:
+            t = min(W.uniform(.042, .085)*L3(1, 1.6, 2.6), e-x); h = min(W.uniform(.25, .345), .36); gap = W.random()
+            if j == 1 and gap < .12 and x > cx: break                                            # il posto di un volume in consultazione
+            f0 = len(mb.f); wix_book(mb, W, x, t-.004, .17+W.uniform(-.015, .03), d-.01, z, h, W.choice(WIX_BOOKS[:6]), 5. if j == 1 and gap < .24 and x+t < e-.05 else 0.); town_warm(mb, f0, (.05, .09, .16)[j]*W.uniform(.8, 1.2), (1.,)); x += t+(.03 if j == 1 and gap < .24 else 0)
+    f0 = len(mb.f)
+    with tint(mb, '#D8C79E'):                                                                    # in alto, sotto l'arco, rotoli coricati
+        for k, (px, pz) in enumerate(((-.17, 0), (-.05, 0), (.07, 0), (-.11, .10), (.01, .10)) if C.lod < 2 else ()): lathe_y(mb, cx+px, .16, d-.03, ks[2]+.40+pz, .052, L3(9, 6, 4), 1.0-.06*k)
+    town_warm(mb, f0, .22, (1.,))
+    with put(mb, cx, .10, zs+.26, s=.55): lantern(mb, R, 0, 0, 0)
+    for i in range(m := L3(11, 7, 5)):                                                           # ghiera e davanzale come prima
+        a = math.pi*(i+.5)/m; w = 2*(hw+.075)*math.tan(math.pi/2/m); key = i == m//2
+        with put(mb, cx-hw*math.cos(a), 0, zs+hw*math.sin(a), 0, 0, math.degrees(a)-90): lbox(mb, -w/2+.006, w/2-.006, -.10-(.05 if key else 0), .02, 0, .15+(.08 if key else 0), 1.06+.08*(i % 2))
+    for sg in (-1, 1): lbox(mb, cx+sg*(hw+.075)-.105, cx+sg*(hw+.075)+.105, -.13, .02, zs-.20, zs, 1.12)
+    lbox(mb, cx-hw-.15, cx+hw+.15, -.20, .03, sill-.16, sill, 1.12)
+    for px in (-.24, 0, .24): zt = zs+math.sqrt(max(0, hw*hw-px*px)); lst_bar(mb, Vector((cx+px, .045, sill)), Vector((cx+px, .045, zt)), .011)   # grata: tre ferri verticali, due orizzontali
+    for z in (sill+.62, zs): lst_bar(mb, Vector((cx-hw, .045, z)), Vector((cx+hw, .045, z)), .012)
+def lathe_y(mb, x, y0, y1, z, r, n, k):
+    """Rotolo di carta coricato lungo Y: fianco e testa con la spirale scura."""
+    C_ = [(x+r*math.cos(2*math.pi*i/n), z+r*math.sin(2*math.pi*i/n)) for i in range(n)]
+    for i in range(n): a, b = C_[i], C_[(i+1) % n]; e = k*(.75+.35*math.sin(2*math.pi*(i+.5)/n)); mb.add([(a[0], y0, a[1]), (a[0], y1, a[1]), (b[0], y1, b[1]), (b[0], y0, b[1])], [(0, 3, 2, 1)], [uv(PLASTER, .3, .1*i)]*4, [e]*4, smooth=False)
+    mb.add([(a, y0, b) for a, b in C_], [tuple(range(n))], [uv(PLASTER, .5, .5)]*n, [k*.9]*n, smooth=False); q = [(x+(a-x)*.45, y0-.002, z+(b-z)*.45) for a, b in C_]; mb.add(q, [tuple(range(n))], [uv(PLASTER, .5, .5)]*n, [k*.4]*n, smooth=False)
 def wix_window(mb, R, a, rf, sill, hw=.55, spring=1.35, sill_floor=False):
     """Finestra ad arco su un'edicola piana: conci, ghiera, davanzale, vetro acceso, scaffali e grata di piombo."""
     zs = sill+spring; W = hw+.26; lo, hi = sill-(.0 if sill_floor else .18), zs+hw+.26; r = rf((lo+hi)/2)
@@ -426,8 +471,7 @@ def wix_arch_gate(R):
                     lbox(mb, *sorted((sg*(X-(.52 if q % 2 else .34)), sg*(X+.08))), -.12, .02, z+.008, z+.42, .98+.12*(q % 2)); z += .43; q += 1
                 lbox(mb, *sorted((sg*(hw-.04), sg*(X+.16))), -.26, .04, -.3, .34, .96); lbox(mb, *sorted((sg*(hw-.02), sg*(X+.11))), -.19, .04, .34, .55, 1.10)
                 x = sg*2.92                                                                     # nicchia con i libri
-                lopening(mb, R, x, .40, 1.35, 2.55, True, .34, .15, False, False, False, glow='#C98338')
-                with put(mb, x, 0, 0): wix_shelves(mb, R, .38, 1.35, 2.55, .28)
+                wix_niche(mb, R, x, .40, 1.35, 2.55)
                 lst_banner(mb, R, sg*2.98, 5.65, 2.05, .74, -.26)
                 with put(mb, sg*2.30, -.05, 4.55): lst_wall_lantern(mb, R)
             lcourse(mb, -X-.12, X+.12, top-.12, ((.14, .12), (.16, .26), (.14, .40)))
@@ -461,7 +505,7 @@ def wix_arch_gate(R):
             for sg in (-1, 1):
                 lbox(mb, sg*1.55-.2, sg*1.55+.2, -.16, .02, z0, z1, 1.08)
                 for k in range(5):
-                    with tint(mb, WIX_BOOKS[k]): cut_box(mb, sg*1.10-.22+.09*k, sg*1.10-.15+.09*k, -.06, 0, z0+.55+.05*(k % 3), .45+.05*(k % 3), 1., .006)
+                    wix_book(mb, R, sg*1.10-.22+.09*k, .078, -.10, 0, z0+.10, .42+.05*(k % 3), WIX_BOOKS[k])
                 lbox(mb, sg*1.10-.3, sg*1.10+.3, -.14, .02, z0, z0+.10, 1.14)
             lcourse(mb, -A, A, z1-.05, ((.12, .12), (.12, .24)))
     for sg in (-1, 1): lface(mb, [(sg*A, -sg*.62, z0), (sg*A, sg*.62, z0), (sg*A, sg*.62, z1), (sg*A, -sg*.62, z1)], .9, 'yz')

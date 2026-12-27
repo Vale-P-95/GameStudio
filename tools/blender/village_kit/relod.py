@@ -59,7 +59,7 @@ EXTRA, SMALL = 8000, 1000  # non oltre tanti triangoli in piu'; e piu' del doppi
 CRUMBS = 2  # quante volte piu' isole fa il colore: da qui in su una roccia e' dipinta faccia per faccia
 TINY = (150, 300, 600, 1200, 2400, 4800)  # chi aveva pochissimi triangoli prova anche con tanti cosi'
 FEW, EXTRA_FEW = 3, 10000  # i pezzi in poche copie possono averne di piu'
-LANDMARKS = {"castle_keep": 26000, "forest_log_giant": 6000, "mountain_bamboo_a": 2200, "mountain_bamboo_b": 2200, "mountain_bamboo_c": 3500, "cave_cliff": 26000, "marsh_bell_tower": 16000}  # si vedono da tutta la terra e ci si cammina intorno
+LANDMARKS = {"castle_keep": 26000, "forest_log_giant": 6000, "mountain_bamboo_a": 2200, "mountain_bamboo_b": 2200, "mountain_bamboo_c": 3500, "cave_cliff": 26000, "marsh_bell_tower": 16000, "hold_palazzo_800_tall": 14000, "hold_palazzo_800_a5": 12000}  # si vedono da tutta la terra e ci si cammina intorno
 # Ciuffi e cespugli a centinaia: quanti triangoli in piu' servono perche' da lontano non cambino, oltre il tetto delle copie.
 TUFTS = {"mountain_undergrowth_a": 1000, "mountain_undergrowth_b": 1300, "feather_grass_a": 800, "feather_grass_b": 400, "wheat_clump_a": 1800, "wheat_clump_b": 1800, "sage_bush": 1500, "red_bush": 900, "orchard_fruit": 4000}
 LANDMARKS |= TUFTS

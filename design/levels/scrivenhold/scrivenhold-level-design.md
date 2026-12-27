@@ -44,6 +44,7 @@ Un anello evita il vicolo cieco: androne a est, piazza bassa del mercato, corte 
 
 - **Quote.** `TERRACES` in `gen_city.py` decide i piani; muri, scale e canale ne discendono. `LevelDecks` stende i piani calpestabili dove modulo e terreno non combaciano.
 - **Case.** Palazzi da 8 m schiena contro schiena, con testate di pietra dove una fila finisce in vista. Due hanno l'androne passante.
+- **Facciate e retri.** Ogni tipo di palazzo ha le sue cornici: il piano nobile è il più alto e ornato, l'ultimo il più semplice. Il retro serve a chi ci vive: `a` ballatoio e scala di servizio, `b` e `bay` canna fumaria della cucina, `c` botole con la carrucola per le balle di carta, `tall` due canne fumarie; i comignoli stanno sopra le canne. Dei tipi `a`, `b`, `c` ci sono due versioni, alternate lungo ogni fila da `vary` in `gen_city.py`.
 - **Bagnato.** Parametro `wet` di `kit_surface.gdshader`, solo sui pezzi elencati in `WET_PIECES`.
 - **Peso.** Scatole di occlusione dentro le case (`occluders` nel layout): dalla strada, quello che sta dietro una fila di palazzi non viene disegnato. È attivo solo in questo livello.
 - **Strada sotto la pioggia.** `WetStreet` (`src/levels/dressing/wet_street.gd`) disegna le strisce dei lampioni (`streaks`) e le gocce da gallerie e gronde (`drips`), in due sole chiamate di disegno; la pioggia è `RainWeather`, accesa dal preset `hold_night`.
