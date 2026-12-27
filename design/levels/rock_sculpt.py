@@ -132,6 +132,9 @@ def sculpt(name, place, land, half, out_dir, seed):
     verticali massi arrotondati: dict(side, tall, bulge, chips), lato, altezza su lato, pancia (m) e lato delle scaglie;
     broad, facoltativo, lastroni larghi rotti a cenge d'erba: dict(cell, chips, step, lip, shelf), lato del lastrone e
     delle scaglie, altezze (min, max) fra una cengia e l'altra, sporgenza della zolla sul ciglio e delle cenge (m).
+    Un dosso con una grotta, che la heightmap non puo' dire: skin(gx, gz, h) = quota della pelle, solid(pieno, xs, ys, zs) =
+    il pieno senza la grotta, dressed(gx, gz) = dove c'e' roccia anche se in piano,
+    shade(x, y, z) = ombra dipinta, da 0 a 1.
     """
     rng = np.random.default_rng(seed)
     box = place["box"]
@@ -139,14 +142,22 @@ def sculpt(name, place, land, half, out_dir, seed):
     xs, zs = np.arange(X0, X1, STEP), np.arange(Z0, Z1, STEP)
     gx, gz = np.meshgrid(xs, zs, indexing="ij")
     h = nd.map_coordinates(land, [gz + half, gx + half], order=1).astype(np.float32)
+    ground = h
+    if "skin" in place:                                                        # un dosso aggiunto al terreno (vedi `solid` e `dressed`)
+        h = place["skin"](gx, gz, h).astype(np.float32)
     slope = np.hypot(*np.gradient(nd.gaussian_filter(h, 1.0), STEP))
-    wall = nd.gaussian_filter(nd.binary_dilation(slope > STEEP, iterations=3).astype(np.float32), 2.0)
+    steep = slope > STEEP
+    if "dressed" in place:
+        steep = steep | place["dressed"](gx, gz)
+    wall = nd.gaussian_filter(nd.binary_dilation(steep, iterations=3).astype(np.float32), 2.0)
     wall *= smoothstep(Z0, Z0 + 6, gz) * smoothstep(Z1, Z1 - 6, gz) * smoothstep(X0, X0 + 6, gx) * smoothstep(X1, X1 - 6, gx)
     rim = nd.gaussian_filter(nd.maximum_filter(h, int(9 / STEP)), 4.0)
     used = wall > 0.05
     ys = np.arange(h[used].min() - 1.5, h[used].max() + 2.0, STEP)
 
     solid = ys[None, :, None] < h[:, None, :]
+    if "solid" in place:                                                       # una grotta: la forma non sta piu' in una heightmap
+        solid = place["solid"](solid, xs, ys, zs) | (ys[None, :, None] < ground[:, None, :])
     far = 4.0 / STEP
     sdf = np.clip(nd.distance_transform_edt(solid), 0, far) - np.clip(nd.distance_transform_edt(~solid), 0, far)
     sdf = nd.gaussian_filter(sdf.astype(np.float32), 1.0) * STEP
@@ -251,6 +262,8 @@ def sculpt(name, place, land, half, out_dir, seed):
     pos, faces, _, _ = marching_cubes(field, 0.0)
     cell = np.clip(np.round(pos).astype(int), 0, np.array(field.shape) - 1)
     out = nd.map_coordinates(sdf, pos.T, order=1) < 0.08                          # davanti al terreno, non dentro
+    if "solid" in place:                                                       # volta e cima del dosso: in piano, ma il terreno non c'e'
+        out |= ys[0] + pos[:, 1] * STEP > nd.map_coordinates(ground, pos[:, [0, 2]].T, order=1) + 0.35
     inside = nd.map_coordinates(wall, pos[:, [0, 2]].T, order=1) > 0.02
     keep = (out & inside)[faces].any(1) & inside[faces].all(1)
     faces = faces[keep]
@@ -271,6 +284,8 @@ def sculpt(name, place, land, half, out_dir, seed):
                      + smoothstep(0.05, 0.40, nd.map_coordinates(nd.gaussian_filter(field, 2.5), pos.T, order=1)) * 0.6, 0, 1)
     moss = np.clip(damp * 0.55 + smoothstep(0.35, 0.8, nrm[:, 1]) * 0.9, 0, 1)
     world = np.stack([X0 + pos[:, 0] * STEP, ys[0] + pos[:, 1] * STEP, Z0 + pos[:, 2] * STEP], 1)
+    if "shade" in place:                                                       # dentro la grotta la roccia sta in ombra
+        cavity = np.maximum(cavity, place["shade"](world[:, 0], world[:, 1], world[:, 2]))
     colour = np.stack([tone, cavity, moss, np.ones_like(tone)], 1).clip(0, 1) * 255
 
     a, b, c = (world[faces[:, i]] for i in range(3))

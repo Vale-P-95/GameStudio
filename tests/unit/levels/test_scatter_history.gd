@@ -37,3 +37,22 @@ func test_nothing_grows_in_a_soft_spot() -> void:
 func test_a_log_that_would_reach_into_the_pool_goes() -> void:
 	assert_int(_left(_history(true), LOG, Vector3(8.0, 0.0, 0.0))).is_equal(0)
 	assert_int(_left(_history(true), LOG, Vector3(12.0, 0.0, 0.0))).is_equal(1)
+
+
+func test_places_and_paths_added_later_are_not_in_the_older_layout() -> void:
+	var layout := StillmereLayout.new()
+	layout.data = {
+		"paths": {"road": {"pts": []}, "new_trail": {"pts": []}},
+		"pois": [{"id": "C01"}, {"id": "C13a"}],
+	}
+	var base := {"paths_later": ["new_trail"], "pois_later": ["C13a"]}
+	var older := ScatterHistory.before(layout, base)
+	assert_array(older.paths().keys()).contains_exactly(["road"])
+	assert_int(older.pois().size()).is_equal(1)
+	assert_int(layout.pois().size()).is_equal(2)
+
+
+func test_ground_changed_later_is_known_by_its_box() -> void:
+	var history := ScatterHistory.new({}, {}, {"remade": [[-10.0, 0.0, 10.0, 20.0]]}, CELL)
+	assert_bool(history.is_remade(0.0, 5.0)).is_true()
+	assert_bool(history.is_remade(0.0, 25.0)).is_false()

@@ -2,8 +2,8 @@
 si spezzano in mensole, fessure, orlo di zolla sospeso. Seguono la heightmap del livello, quindi scala, ponti e
 sentieri restano liberi: se cambia `gen_gorge.py`, basta rilanciare.
 
-Uso:  python3 gen_gorge_rock.py [yard]   (dopo gen_layout.py; richiede numpy, scipy, scikit-image)
-Con `yard` rifa' solo la rupe del villaggio e lascia com'e' la gola coi suoi massi.
+Uso:  python3 gen_gorge_rock.py [yard|hollow]   (dopo gen_layout.py; richiede numpy, scipy, scikit-image)
+Con `yard` rifa' solo la rupe del villaggio, con `hollow` la conca della tavola 115 e la sua grotta, e lascia com'e' la gola coi suoi massi.
 Scrive anche i massi (boulder_<n>.glb) e dove stanno (cedar_deep_boulders.json). Scrive assets/art/3d/environments/cedar_deep/cedar_rock_walls/walls_<luogo>_<n>.glb, un tratto ogni TILE metri,
 in coordinate del livello. Colore dei vertici: R = tinta della lastra, G = fessure, B = muschio.
 """
@@ -15,6 +15,7 @@ import sys
 import numpy as np
 
 import gen_gorge as gorge
+import gen_hollow
 import gen_village as village
 from gen_layout import H_MAX, H_MIN, HALF, N
 
@@ -91,7 +92,8 @@ def places(info, paths):
         # il riquadro sfuma negli ultimi 6 m: deve superare la terrazza di altrettanto
         yard=dict(box=(min(xa, xb), max(xa, xb), min(za, zb), max(za, zb)), out=(0.75, 1.15), round=ROUND, paths=[paths["pact_return"]["pts"]],
                   ramps=[[[*village.world(village.STAIR[0]), yard], [*village.world(village.STAIR[1]), yard + village.TERRACE_RISE]]],
-                  slides=[(village.world(village.SLIDE[0]), village.world(village.SLIDE[1]), yard + village.TERRACE_RISE + 1.0, 6.0)]))
+                  slides=[(village.world(village.SLIDE[0]), village.world(village.SLIDE[1]), yard + village.TERRACE_RISE + 1.0, 6.0)]),
+        hollow=gen_hollow.rock_place(paths))
 
 
 def main():

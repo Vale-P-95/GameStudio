@@ -26,6 +26,7 @@
 		{"check": "edificio sospeso", "piece": "forest_spiral_stair", "land": "cedar_deep", "reason": "Scala a chiocciola attorno al tronco del cedro."},
 		{"check": "edificio sospeso", "piece": "forest_great_*", "land": "cedar_deep", "reason": "Costruito attorno al tronco del grande cedro."},
 		{"check": "edificio sospeso", "piece": "forest_ring_house", "land": "cedar_deep", "reason": "Casa sull'anello, legata al tronco del cedro."},
+		{"check": "edificio sospeso", "piece": "forest_beacon_tower", "land": "cedar_deep", "reason": "Casa del lume: poggia sul ceppo gigante, un pezzo a parte (forest_beacon_stump)."},
 		{"check": "edificio sospeso", "piece": "forest_far_lookout", "land": "cedar_deep", "reason": "Vedetta legata al tronco del cedro."},
 		{"check": "edificio sospeso", "piece": "mountain_bamboo_*", "land": "eight_vales", "reason": "Canne sul pendio: la base e' la fronda piu' bassa."},
 		{"check": "edificio sospeso", "piece": "mountain_cliff_pine", "land": "eight_vales", "reason": "Pino che cresce dalla parete della rupe."},
