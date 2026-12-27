@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Fuochi veri (27/12):** braciere grande, torce, calderoni, forni e fornaci; la fornace in rovina è spenta con la sua cenere, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 - **Scale e ingressi (27/12):** le terrazze della rupe delle grotte ora reggono Wren e le cinque scale si salgono; liberate le porte di vasaio, carradore, tintore e di una casa a schiera; collisioni aggiunte a mastio, fontana e altare ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Pendii del colle (27/12):** erba secca, pietre ed erica al posto dell'argilla nuda sotto il grande arco, la piccionaia e sui fianchi; la rupe resta solo sotto la torre, dove è a picco ([tecnica](../TECNICHE.md#colle-di-zolla)). Prima e dopo: `production/qa/evidence/environments/pendii-e-rupi-2026-12-27.jpg`. Costo sul PC da misurare.
 - **Superfici con volume (26/12):** intonaco ocra, argilla e pietra di campo sulle case; massi, lastre e rupi di arenaria con grana e strati. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
@@ -23,6 +22,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Chiome e foglie più piene e dettagliate da vicino: querce, cespugli, pioppo e mandorlo; l'albero spinoso ha ora foglie e chiome piatte come nella tavola ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (querce, cespugli, albero spinoso): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 - **Acqua (26/12, PR 840):** la cisterna mostra il fondo di terra e non ha più erba dentro, ruscelli limpidi.
+- **Fuochi veri (27/12):** braciere grande, torce, calderoni, forni e fornaci; la fornace in rovina è spenta con la sua cenere, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 
 ## Decisioni e perché
 - I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737); dal 26/12 quelli da 2,5 m del borgo sono pietre a secco chiare e distinte, come nella sua tavola, senza perdere il profilo irregolare.

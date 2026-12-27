@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Fuochi veri (27/12):** bracieri a cesto, forni di argilla e affumicatoio, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 - **Scale e ingressi (27/12):** via le reti davanti a due case del quartiere rosa e la scala di banchina davanti alla pescheria; liberata la porta della schiera con bottega; il ponte del relitto ora regge ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Oggetti da vicino (26/12):** botti, casse, cesti, panche, sacchi e i 23 lampioni a braccio sono quelli rifatti; controllati al loro posto, poggiano a terra. La fiammella dei lampioni ora sta nella lanterna, non sul palo.
 - **Camini e pezzi sospesi (26/12):** il collare di pietre in cima ai camini tondi era staccato dalla canna; ora il comignolo si allarga e lo regge (`round_chimney` in `parts.py`, modelli corretti con `tools/pipelines/chimney_collar_fix.py`). Riattaccata l'edera di sei case `coast_lee_*` e la trave di `coast_terrace_hoist`. Le case rosa e la casa della banchina prendono la correzione quando vengono ricostruite.
@@ -23,6 +22,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Chiome e foglie più piene e dettagliate da vicino: edera, gelsomino, cipresso e pino della costa ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (cedri, cespugli): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 - **Acqua (26/12, PR 840):** rupe, palafitte e barche si specchiano, via le stelline, riva bagnata. Da rifare: le pozze azzurre dipinte sulla spiaggia.
+- **Fuochi veri (27/12):** bracieri a cesto, forni di argilla e affumicatoio, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 
 ## Decisioni e perché
 

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dso8guvy5r75n"
-path="res://.godot/imported/srf_driftwood_detail.webp-b1bde8063e056129efd5f1cf4dec830a.ctex"
+path.s3tc="res://.godot/imported/srf_driftwood_detail.webp-b1bde8063e056129efd5f1cf4dec830a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/weapons/surfaces/srf_driftwood_detail.webp"
-dest_files=["res://.godot/imported/srf_driftwood_detail.webp-b1bde8063e056129efd5f1cf4dec830a.ctex"]
+dest_files=["res://.godot/imported/srf_driftwood_detail.webp-b1bde8063e056129efd5f1cf4dec830a.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

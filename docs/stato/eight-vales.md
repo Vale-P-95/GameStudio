@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Fuochi veri (27/12):** forni, bracieri, cucine del tè e torce, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 - **Scale e ingressi (27/12):** liberate le porte di casa da tè e mulino; collisioni aggiunte a granaio tondo e torre in rovina ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Collaudo a piedi (26/12):** le aiuole del tè ora fermano Wren, l'arco fasciato sta sul piano fra le due scarpate invece che sul bordo, la cassa del ponte rosso non sfiora più il sentiero.
 - **Superfici con volume (26/12):** intonaco avorio e pietra di campo; pareti di ardesia, muretti e sassi con strati veri, fango delle risaie. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
@@ -22,6 +21,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Chiome e foglie più piene e dettagliate da vicino: ginkgo a ventaglio, glicine, ortensia, ginepro, cachi, erba rossa, aceri, ciliegi, frutteto e gelso ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (cedri, aceri rossi, ginkgo): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 - **Acqua (26/12, PR 840):** risaie con acqua ferma sopra il fango (`WATER_LOOK` in `rice_banks.gd`), fiume e polle più limpidi; cascate invariate.
+- **Fuochi veri (27/12):** forni, bracieri, cucine del tè e torce, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 
 ## Decisioni e perché
 - L'erba fuori dalle distanze di dissolvenza non viene calcolata: stessa immagine (0,05% di pixel diversi), meno lavoro.

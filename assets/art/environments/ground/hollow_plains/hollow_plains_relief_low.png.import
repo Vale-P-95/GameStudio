@@ -3,7 +3,7 @@
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://dy2d4vi5q1512"
-path.bptc="res://.godot/imported/hollow_plains_relief_low.png-8bbd5e1a085c8d4f2a78b8ca3e759ed5.bptc.ctexarray"
+path.s3tc="res://.godot/imported/hollow_plains_relief_low.png-8bbd5e1a085c8d4f2a78b8ca3e759ed5.s3tc.ctexarray"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/ground/hollow_plains/hollow_plains_relief_low.png"
-dest_files=["res://.godot/imported/hollow_plains_relief_low.png-8bbd5e1a085c8d4f2a78b8ca3e759ed5.bptc.ctexarray"]
+dest_files=["res://.godot/imported/hollow_plains_relief_low.png-8bbd5e1a085c8d4f2a78b8ca3e759ed5.s3tc.ctexarray"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

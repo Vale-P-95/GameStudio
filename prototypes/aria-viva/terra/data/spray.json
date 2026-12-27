@@ -1,0 +1,10 @@
+{
+ "sea_spray": {
+  "mass": 0.9, "start": [0.6, 0.5, 0.6], "spread": [0.75, 0.6, 0.75], "life": 3.6,
+  "fade_in": 0.12, "fade_out": 0.4, "rate": 7.0, "burst": 1,
+  "area": [1.6, 0.3, 1.6], "push": 2.6, "ring": 0.9, "jitter": 0.5,
+  "rise": -0.35, "rise_time": 2.0, "drag": 1.1, "wind": 0.7,
+  "floor": 0.2,
+  "tint": [0.96, 0.99, 1.0]
+ }
+}

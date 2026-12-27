@@ -3,7 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Fuochi veri (27/12):** bracieri, calderoni delle mura, fonderia e cucine della cera, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
+- **Levante e case che poggiano (27/12):** le tre case dietro il giardino dell'orologio erano sollevate di 2,8 e 7,6 m; ora stanno a terra, come le mura di levante, l'ala d'angolo del mercato e la seconda rampa dei lampionai. I salti di 3,6 e 7,6 m hanno muri con balaustra; due scale e un androne uniscono giardino, cortile del mercato e vicolo delle mura. Riempita la fossa davanti alle case degli archivi. Il muro di 4,8 m del chiostro resta: si passa col montacarichi dei libri. Prima e dopo: `production/qa/evidence/environments/scrivenhold-case-poggiate-2026-12-27.jpg` ([controllo](../TECNICHE.md#controllo-degli-accessi)). Costo sul PC da misurare: 44 pezzi in più, nessun modello nuovo.
 - **Scale e ingressi (27/12):** tolte tre scale appoggiate ai muri del cortile dell'archivio, che non portavano a niente; impalcature e telaio si salgono, con piani solidi e botole ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Pezzi sospesi (26/12):** controllati tutti gli edifici: riattaccati pinnacoli, colmi, maniglie, lanterne e travi di 28 modelli `hold_*`, stessi triangoli. Restano: la trave di `hold_mill_house` corretta solo nel `.glb` (rigenerandola torna una fessura di 5 cm), una maniglia di `hold_corner_house` nel LOD2, i vetri rovesciati negli archi di `hold_archive_front_*`.
 - **Superfici con volume (26/12):** calcare e ardesia scalpellati sui palazzi, cubetti del viale posati a mano, mosaico delle piazze e prato nuovi. Alcune bugne restano striate: la loro UV nel modello è stirata. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
@@ -22,6 +22,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Chiome e foglie più piene e dettagliate da vicino: tiglio con le lanterne, fiore d'argento e vite a trombe ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (tiglio con le lanterne, cespugli): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 - **Acqua (26/12, PR 840):** il getto della chiusa ha fili d'acqua invece di una macchia bianca, bordo del canale più morbido.
+- **Fuochi veri (27/12):** bracieri, calderoni delle mura, fonderia e cucine della cera, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 
 ## Decisioni e perché
 - Il montacarichi aspetta Wren se è sotto e si chiama dai due capi.

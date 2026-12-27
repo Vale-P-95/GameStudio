@@ -41,35 +41,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_tarwood": {
+"M_ash": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarwood.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/tarwood.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 },
-"M_ochrecord": {
+"M_castiron": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
 },
-"M_mossreed": {
+"M_goldthread": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossreed.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/mossreed.tres"
-},
-"M_reed": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/reed.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/reed.tres"
-},
-"M_limewood": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/limewood.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/limewood.tres"
-},
-"M_pitch": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/pitch.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/pitch.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/goldthread.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/goldthread.tres"
 },
 "M_greenreed": {
 "use_external/enabled": true,
@@ -81,20 +66,35 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
 },
-"M_castiron": {
+"M_limewood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/limewood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/limewood.tres"
 },
-"M_ash": {
+"M_mossreed": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossreed.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/mossreed.tres"
 },
-"M_goldthread": {
+"M_ochrecord": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/goldthread.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/goldthread.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
+},
+"M_pitch": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/pitch.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/pitch.tres"
+},
+"M_reed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/reed.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/reed.tres"
+},
+"M_tarwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/tarwood.tres"
 }
 }
 }

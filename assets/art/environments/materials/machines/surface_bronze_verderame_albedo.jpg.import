@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqt3ueam2663q"
-path.bptc="res://.godot/imported/surface_bronze_verderame_albedo.jpg-2f47bfeafb0f2864aa0e76834579cdb0.bptc.ctex"
+path.s3tc="res://.godot/imported/surface_bronze_verderame_albedo.jpg-2f47bfeafb0f2864aa0e76834579cdb0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/materials/machines/surface_bronze_verderame_albedo.jpg"
-dest_files=["res://.godot/imported/surface_bronze_verderame_albedo.jpg-2f47bfeafb0f2864aa0e76834579cdb0.bptc.ctex"]
+dest_files=["res://.godot/imported/surface_bronze_verderame_albedo.jpg-2f47bfeafb0f2864aa0e76834579cdb0.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

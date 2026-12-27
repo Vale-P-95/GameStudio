@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csg4dcu3wr2um"
-path="res://.godot/imported/srf_leather_detail.webp-573c915aaf1ac8532bf15521140c7077.ctex"
+path.bptc="res://.godot/imported/srf_leather_detail.webp-573c915aaf1ac8532bf15521140c7077.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/weapons/surfaces/srf_leather_detail.webp"
-dest_files=["res://.godot/imported/srf_leather_detail.webp-573c915aaf1ac8532bf15521140c7077.ctex"]
+dest_files=["res://.godot/imported/srf_leather_detail.webp-573c915aaf1ac8532bf15521140c7077.bptc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

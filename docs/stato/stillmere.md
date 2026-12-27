@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Fuochi veri (27/12):** bracieri a cesto e pentoloni, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 - **Scale e ingressi (27/12):** le scale delle case partono da una pedana sull'acqua e arrivano al ballatoio; tolte quelle appese a torre e vedetta; porte libere. Scendendo da una scala sopra un pontile Wren si ferma sulle assi. La torre non ha più una parete invisibile davanti alla porta ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** cinque gru, moscerini sull'acqua, reti e lanterne che dondolano; animali ridotti da 174 a 65 e al massimo 15 svegli insieme (erano 48). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
@@ -19,6 +18,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Chiome e foglie più piene e dettagliate da vicino: salici, ontani, farfaraccio, mirto e ranuncoli ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (ontani, querce, salici): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 - **Acqua (26/12):** case, reti e lanterne si specchiano, la riva è bagnata e non avanza più di metri, i bassifondi si vedono. Conservati il blu scuro, le onde e la scia del sole del lago aperto (`LAKE_LOOK` in `stillmere_world.gd`).
+- **Fuochi veri (27/12):** bracieri a cesto e pentoloni, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 
 ## Decisioni e perché
 - Meccaniche del dungeon rimandate, nessuna scelta della leva nella Gola, nessun legame con inchiostro o trama nelle tavole (Valerio; finora scritto solo negli appunti del thread).

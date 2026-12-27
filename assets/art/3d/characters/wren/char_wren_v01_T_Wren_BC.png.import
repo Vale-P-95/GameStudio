@@ -20,7 +20,7 @@ dest_files=["res://.godot/imported/char_wren_v01_T_Wren_BC.png-26ef5b47c969982ab
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,7 +3,6 @@
 Stato al 26/12/2026, sera (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Fuochi veri (27/12):** bracieri, falò, stufe, calderoni e segnale di vetta; i due focolari freddi hanno cenere e legna, la finestra di budello isolata non è più accesa, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 - **Scale e ingressi (27/12):** nessuna scala o porta da correggere; collisioni aggiunte a collina di neve, archi, sperone e rupe del faro ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Superfici con volume (26/12):** pelli cucite, legno scrostato e pietra di campo; rupi e massi con licheni e fratture, neve battuta con impronte. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Terzo passaggio sulla tavola (26/12):** rifatti da vicino grotta e sperone (labbro di ghiaccio, roccia bruna con volume dalla libreria), falò basso di pietre con la neve sciolta attorno, due sedute di tronchi con pelli (`floe_fire_seats_a/b`), stenditoi, slitta e legna con neve modellata al piede. In primo piano a destra due affioramenti (`floe_outcrop_a/b`), massi con erba secca e blocchi di ghiaccio al posto di quattro pezzi piccoli. Pezzi in `late_floe_{rupe,fuoco,primopiano}.py`, posti in `tavola.py`. La brina comune non copre più falò, sedute, legna e slitta (`KitLibrary.SWEPT`). Prima e dopo: `production/qa/evidence/environments/floe-alla-tavola-3-2026-12-26.jpg`. Restano lontani: la grotta meno accesa della tavola, la roccia molto scura al tramonto, la casa di zolle poco sepolta. I blocchi di ghiaccio a destra della grotta non fermano Wren. Costo sul PC da misurare.
@@ -25,6 +24,7 @@ Stato al 26/12/2026, sera (Italia). Le PR in corso cambiano in fretta: prima di 
 - Chiome e foglie più piene e dettagliate da vicino: pino gelato e mirtillo rosso ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (pino gelato, betulla): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 - **Acqua (26/12, PR 840):** riflessi più netti di barca e ghiaccio, luccichio del sole sulle onde al posto delle stelline.
+- **Fuochi veri (27/12):** bracieri, falò, stufe, calderoni e segnale di vetta; i due focolari freddi hanno cenere e legna, la finestra di budello isolata non è più accesa, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 
 ## Decisioni e perché
 

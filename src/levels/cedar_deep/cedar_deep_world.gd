@@ -220,6 +220,18 @@ func _init() -> void:
 	ground.path_litter = 0.35
 
 
+## The air with volume needs the finished land. How to turn it off: living_air.gd.
+func _ready() -> void:
+	super._ready()
+	LivingAir.follow_quality(self, high_quality)
+
+
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	if is_node_ready():
+		LivingAir.follow_quality(self, high)
+
+
 ## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
 func _build_environment() -> void:
 	CedarOutposts.merge_into(layout.data)
@@ -369,19 +381,14 @@ func _build_atmosphere() -> void:
 		return
 	var shafts: Dictionary = lighting.atmosphere.get("light_shafts", {})
 	if not shafts.is_empty():
-		# The shafts fall at an angle of their own: a low sun would lay them along the ground.
-		var light_dir := -sun.global_transform.basis.z
-		var level := Vector3(light_dir.x, 0.0, light_dir.z).normalized()
-		light_dir = level.rotated(
-			level.cross(Vector3.UP).normalized(), -deg_to_rad(float(shafts.get("steep", 58.0)))
-		)
-		StorybookAtmosphere.build_light_shafts(
+		var beams := StorybookAtmosphere.build_light_shafts(
 			self,
 			_points_around_pois(shafts),
-			light_dir,
+			-sun.global_basis.z,
 			float(shafts.get("height", 38.0)),
 			Color(shafts.get("color", "#E8C468")) * float(shafts.get("strength", 1.0))
 		)
+		beams.sun = sun
 	var mist: Dictionary = lighting.atmosphere.get("ground_mist", {})
 	if not mist.is_empty():
 		StorybookAtmosphere.build_mist_spec(self, _points_around_pois(mist), mist)

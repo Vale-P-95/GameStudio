@@ -41,15 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_bark": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
-},
 "M_ash": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+},
+"M_bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
 },
 "M_pitch": {
 "use_external/enabled": true,
