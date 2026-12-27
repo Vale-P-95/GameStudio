@@ -4,10 +4,14 @@
 class_name FinishedCorner
 extends Node3D
 
+## The mesh nobody sees: plain walls and roof that throw the shadow of all the stones.
+const SHADOW := "Ombra"
 const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 
 ## The model: its surfaces are named after the materials they wear.
 @export var model: PackedScene
+## The meshes that throw a shadow of their own; for all the others SHADOW does.
+@export var casters: PackedStringArray = []
 ## The pieces of the grey plan it takes the place of. They are not drawn, and stay solid.
 @export var replaces: PackedStringArray = []
 ## Round things it adds where Wren walks: the middle of the base, with the radius (m) in w.
@@ -23,6 +27,8 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 ## The strength of a bounce for each unit of a sun straight overhead, and how far it reaches (m).
 @export var bounce_energy := 0.9
 @export var bounce_range := 8.0
+## What comes in from the open sky with the paving in the shade of the building (part of a bounce).
+@export_range(0.0, 1.0) var shade_share := 0.6
 
 var _lamps: Array[OmniLight3D] = []
 
@@ -31,6 +37,11 @@ func _ready() -> void:
 	var built := model.instantiate()
 	add_child(built)
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
+		if drawn.name == SHADOW:
+			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			continue
+		if not casters.has(drawn.name):
+			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
 			drawn.set_surface_override_material(i, load(MATERIALS % worn))
@@ -59,13 +70,16 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	var energy := bounce(sun.global_basis.z, sun.light_energy) * bounce_energy
+	var toward := global_basis.inverse() * sun.global_basis.z
+	var energy := bounce(toward, sun.light_energy, shade_share) * bounce_energy
 	for lamp in _lamps:
 		lamp.light_color = sun.light_color * bounce_color
 		lamp.light_energy = energy
 		lamp.visible = energy > 0.01
 
 
-## How much light a flat paving gives back, with the light coming from `to_light`.
-static func bounce(to_light: Vector3, strength: float) -> float:
-	return maxf(to_light.y, 0.0) * strength
+## How much light the paving in front (+Z) gives back, with the light coming from `to_light`: all of
+## it with the sun in front, `shade` of it with the sun behind the building.
+static func bounce(to_light: Vector3, strength: float, shade: float) -> float:
+	var lit := lerpf(shade, 1.0, smoothstep(-0.3, 0.3, to_light.z))
+	return sqrt(maxf(to_light.y, 0.0)) * strength * lit

@@ -9,8 +9,9 @@
 | Materiale | Ripetizione | Scansioni di partenza (Poly Haven, CC0) | Memoria video |
 |---|---|---|---|
 | pietra | 1,5 m, 4K | [rock_08](https://polyhaven.com/a/rock_08) | 50 MB |
-| intonaco | 4 m, 4K | [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered), rock_08 | 50 MB |
+| intonaco (con altezza, 2K) | 4 m, 4K | [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered), rock_08 | 55 MB |
 | ardesia | 2 m, 4K | rock_08 | 50 MB |
 | legno | 0,7 m, 2K | [rough_wood](https://polyhaven.com/a/rough_wood) | 17 MB |
+| corda (cime, rete, vimini) | 0,12 m, 512 | nessuna, fatta dallo script | 0,7 MB |
 
 Nessun credito e nessuna immagine generata.

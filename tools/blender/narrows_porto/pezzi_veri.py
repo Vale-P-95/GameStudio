@@ -11,9 +11,9 @@ import math
 import bpy
 import numpy as np
 
-LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0}
+LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0}
 # il colore dei vertici arriva lineare al gioco: qui si scrive come lo si vede
-CURVA = {"legno": 1.6, "ferro": 2.2, "corda": 2.2, "pesce": 2.2}
+CURVA = {"legno": 1.6, "ferro": 2.2, "corda": 1.45, "pesce": 2.2}
 
 
 class Cantiere:
@@ -39,12 +39,12 @@ class Cantiere:
         materiali = [m for m in LATI if self.parti[m]]
         for i, m in enumerate(materiali):
             for p, f, u, c, l in self.parti[m]:
-                punti.append(p), facce.append(f + base), uv.append(u.reshape(-1, 2)), colori.append(np.clip(c, 0, 1.3) ** CURVA.get(m, 1.0))
+                punti.append(p), facce.extend((f + base).tolist()), uv.append(u.reshape(-1, 2)), colori.append(np.clip(c, 0, 1.3) ** CURVA.get(m, 1.0))
                 mat.append(np.full(len(f), i)), liscio.append(np.full(len(f), l))
                 base += len(p)
-        punti, facce, uv, colori = (np.concatenate(v) for v in (punti, facce, uv, colori))
+        punti, uv, colori = (np.concatenate(v) for v in (punti, uv, colori))
         maglia = bpy.data.meshes.new(nome)
-        maglia.from_pydata(punti.tolist(), [], facce.tolist())
+        maglia.from_pydata(punti.tolist(), [], facce)
         for m in materiali:
             maglia.materials.append(bpy.data.materials.get(m) or bpy.data.materials.new(m))
         maglia.polygons.foreach_set("material_index", np.concatenate(mat))
@@ -100,11 +100,11 @@ def _rete(n):
 
 
 def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, ruvido=0.006, grosso=0.012, colore=(1, 1, 1),
-           senza=(), fibra=None, vena=0.45, liscio=True, dentro=0.0):
+           senza=(), fibra=None, liscio=True, dentro=0.0, muschio=0.0):
     """Un blocco smussato e irregolare. `posa` porta i punti locali (0..misure) nel mondo.
 
     `senza`: facce che nessuno vede, come (asse, verso). `fibra`: asse lungo cui corre la vena del legno.
-    `dentro`: quanto si scurisce il colore dove il blocco tocca la giunta.
+    `dentro`: quanto si scurisce il colore dove il blocco tocca la giunta. `muschio`: quanto verde ci cresce.
     """
     m = np.asarray(misure, float)
     r = np.minimum(tondo, m * 0.3)
@@ -143,6 +143,9 @@ def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, ruvido=0.006, g
     if dentro:
         bordo = (np.minimum(piano, m - piano) < r * 0.5).sum(1) >= 2
         c = c * np.where(bordo, 1 - dentro, 1)[:, None]
+        if muschio:
+            verde = np.where(bordo, 1.0, 0.45) * np.clip(onda(p, seme + 2, 0.5) * 0.6 + muschio * 2.2 - 0.25, 0, 0.9)
+            c = c * (1 - verde[:, None]) + MUSCHIO * verde[:, None]
     mondo = posa(p) if callable(posa) else p + np.asarray(posa, float)
     can.aggiungi(materiale, mondo, facce, uv, c, liscio)
 
@@ -150,6 +153,9 @@ def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, ruvido=0.006, g
 # ---------------------------------------------------------------- pietra
 
 CALDE = np.array([(1.00, 0.96, 0.90), (0.93, 0.91, 0.88), (1.06, 0.98, 0.88), (0.86, 0.85, 0.84), (1.0, 0.92, 0.84), (0.95, 0.96, 0.94)])
+
+
+MUSCHIO = np.array([0.40, 0.45, 0.20])
 
 
 def tinta_pietra(can, chiara=1.0, freddo=0.0):
@@ -166,12 +172,12 @@ def corsi(can, alto, da=0.22, a=0.36):
 
 
 def muro(can, largo, alto, posa, spesso=0.18, pezzo=(0.28, 0.62), corso=(0.22, 0.36), giunta=0.012, sporge=0.018,
-         fondo=None, chiara=1.0, passo=0.16, sporco=0.35, tono=None, tondo=0.03):
+         fondo=None, chiara=1.0, passo=0.16, sporco=0.35, tono=None, tondo=0.03, storto=0.012, muschio=None):
     """Muro di pietre squadrate a corsi irregolari, davanti a un piano di malta.
 
     Locale: x lungo il muro, y dentro il muro (0 = faccia), z in alto. `fondo(x)`: sotto quella quota il muro non c'è,
     così le pietre si tagliano sopra gli archi. `sporco`: quanto si scurisce il primo mezzo metro.
-    `tono(z)`: tinta in più secondo l'altezza.
+    `tono(z)`: tinta in più secondo l'altezza. `storto`: quanto le pietre escono di squadra. `muschio(z)`: da 0 a 1.
     """
     fondo = fondo or (lambda x: np.zeros_like(x))
     tagli = corsi(can, alto, *corso)
@@ -201,7 +207,9 @@ def muro(can, largo, alto, posa, spesso=0.18, pezzo=(0.28, 0.62), corso=(0.22, 0
                 return posa(np.stack([gx, p[:, 1] - fuori, giu + p[:, 2] / h * np.maximum(z1 - giunta / 2 - giu, 0.01)], 1))
 
             c = tinta_pietra(can, chiara) * (1 - sporco * max(0.0, 1 - (z0 + z1) / 2 / 0.6)) * (tono((z0 + z1) / 2) if tono else 1)
-            blocco(can, "pietra", (b - a - giunta, spesso, h), porta, tondo, passo, 0.005, 0.012, c, senza=((1, 1),), dentro=0.35)
+            verde = muschio((z0 + z1) / 2) * can.a_caso(0, 1) if muschio else 0
+            blocco(can, "pietra", (b - a - giunta, spesso, h), porta, tondo * can.a_caso(0.7, 1.5), passo, 0.005, storto, c,
+                   senza=((1, 1),), dentro=0.35, muschio=verde)
         xs = np.linspace(0, largo, max(2, int(largo / 0.12)) if fondo(np.array([0.0, largo / 2, largo])).any() else 2)
         giu = np.minimum(np.maximum(z0, fondo(xs)), z1)
         q = np.stack([np.r_[xs, xs], np.full(len(xs) * 2, 0.035), np.r_[giu, np.full(len(xs), z1)]], 1)
@@ -211,13 +219,35 @@ def muro(can, largo, alto, posa, spesso=0.18, pezzo=(0.28, 0.62), corso=(0.22, 0
         can.aggiungi("pietra", posa(q), f, q[f][:, :, [0, 2]], malta, False)
 
 
+def cuscino(can, dove, raggio, lungo_y=1.0, alto=0.22):
+    """Un cuscinetto di muschio: cupola bassa e irregolare."""
+    n, m = 9, 3
+    p, f = [(0, 0, raggio * alto)], []
+    for i in range(1, m + 1):
+        t = i / m
+        for j in range(n):
+            a = 2 * math.pi * j / n
+            r = raggio * t * can.a_caso(0.75, 1.2)
+            p.append((math.cos(a) * r * (0.55 if lungo_y > 1 else 1), math.sin(a) * r * lungo_y, raggio * alto * (1 - t * t) * can.a_caso(0.8, 1.15) - 0.002 * i))
+    for j in range(n):
+        k = (j + 1) % n
+        f.append([0, 1 + j, 1 + k, 1 + k])
+        for i in range(m - 1):
+            f.append([1 + i * n + j, 1 + (i + 1) * n + j, 1 + (i + 1) * n + k, 1 + i * n + k])
+    p = np.array(p)
+    c = MUSCHIO * can.a_caso(0.75, 1.25) * (1, can.a_caso(0.9, 1.05), 0.9)
+    for tre in (True, False):  # gli spicchi al centro sono triangoli
+        g = [q[:3] if tre else q for q in f if (q[2] == q[3]) == tre]
+        can.aggiungi("pietra", p + dove, g, (p[np.array(g)][:, :, :2] + can.caso.random(2)) * 2, c)
+
+
 def curva_arco(luce, freccia):
     """Raggio e altezza del centro (sotto l'imposta) di un arco ribassato."""
     r = (luce * luce / 4 + freccia * freccia) / (2 * freccia)
     return r, r - freccia
 
 
-def arco(can, luce, imposta, freccia, profondo, posa, conci=11, alto=0.40, giunta=0.012, sporge=0.03, chiara=1.04):
+def arco(can, luce, imposta, freccia, profondo, posa, conci=11, alto=0.40, giunta=0.012, sporge=0.03, chiara=1.04, muschio=0.0):
     """Conci di un arco ribassato. Locale: x dalla mezzeria, y dentro il muro, z dal pavimento."""
     r, sotto = curva_arco(luce, freccia)
     mezzo = math.asin(luce / 2 / r)
@@ -233,10 +263,10 @@ def arco(can, luce, imposta, freccia, profondo, posa, conci=11, alto=0.40, giunt
             return posa(np.stack([np.sin(a) * raggio, p[:, 1] - sporge, imposta - sotto + np.cos(a) * raggio], 1))
 
         blocco(can, "pietra", (largo - giunta, profondo + sporge, h), porta, 0.03, 0.15, 0.005, 0.012,
-               tinta_pietra(can, chiara), dentro=0.35)
+               tinta_pietra(can, chiara), dentro=0.35, muschio=muschio * can.a_caso(0, 1))
 
 
-def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spesso=0.12, chiara=0.92, sporco=None):
+def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spesso=0.12, chiara=0.92, sporco=None, muschio=None):
     """Lastre irregolari a filari. La faccia di sopra sta a `z` o poco sotto: Wren non inciampa."""
     filari = corsi(can, y1 - y0, *riga) + y0
     q = np.array([(x0, y0, z - 0.013), (x1, y0, z - 0.013), (x1, y1, z - 0.013), (x0, y1, z - 0.013)])
@@ -262,7 +292,9 @@ def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spe
                     return np.stack([x_, y_, z - giu - spesso + np.minimum(p[:, 2], spesso)], 1)
 
                 blocco(can, "pietra", (d - s - 0.012, b - a - 0.012, spesso), porta, 0.018, 0.2, 0.001, 0.003, c,
-                       senza=((2, 0),), dentro=0.3)
+                       senza=((2, 0),), dentro=0.3, muschio=muschio((s + d) / 2, (a + b) / 2) * can.a_caso(0, 1) if muschio else 0)
+                if muschio and can.caso.random() < muschio((s + d) / 2, (a + b) / 2) * 0.7:
+                    cuscino(can, (s + can.a_caso(-0.01, 0.01), can.a_caso(a, b), z - 0.012), can.a_caso(0.05, 0.13), lungo_y=can.a_caso(1.2, 2.6))
             x = d if d == x1 else x + w
 
 
@@ -422,7 +454,7 @@ def finestra(can, larga, alta, posa, aperte=(1.0, 1.0)):
         trave(can, P(s * (m + 0.03), 0.03, -0.05), P(s * (m + 0.03), 0.03, alta + 0.05), 0.09, 0.13, GRIGIO, su=fuori)
     trave(can, P(-m - 0.16, 0.0, -0.04), P(m + 0.16, 0.0, -0.04), 0.20, 0.08, GRIGIO, su=su)
     trave(can, P(-m - 0.12, 0.02, alta + 0.05), P(m + 0.12, 0.02, alta + 0.05), 0.14, 0.10, GRIGIO, su=su)
-    q = np.array([(-m, 0.22, 0), (m, 0.22, 0), (m, 0.22, alta), (-m, 0.22, alta)], float)
+    q = np.array([(-m - 0.3, 0.22, -0.3), (m + 0.3, 0.22, -0.3), (m + 0.3, 0.22, alta + 0.3), (-m - 0.3, 0.22, alta + 0.3)], float)
     can.aggiungi("legno", posa(q), [[0, 1, 2, 3]], q[None][:, :, [0, 2]], (0.035, 0.03, 0.028), False)
     trave(can, P(0, 0.14, 0), P(0, 0.14, alta), 0.04, 0.04, GRIGIO, su=fuori)
     trave(can, P(-m, 0.14, alta * 0.52), P(m, 0.14, alta * 0.52), 0.04, 0.035, GRIGIO, su=su)
@@ -558,32 +590,50 @@ def pesce(can, posa, lungo=0.42):
     can.aggiungi("pesce", posa(q), [[0, 4, 3, 2], [4, 0, 1, 2]], [[(0, 0)] * 4] * 2, (0.45, 0.45, 0.4), False)
 
 
-def rete(can, posa, larga=2.6, alta=1.5, maglia=0.13, cala=0.35, colore=(0.78, 0.66, 0.47)):
-    """Rete appesa a pioli per la cima: ricade a festoni. Locale: x, y dentro il muro, z dal piolo in giù."""
+def rete(can, posa, larga=2.4, alta=1.45, maglia=0.085, colore=(0.74, 0.58, 0.36)):
+    """Rete raccolta su due pioli: ricade in un festone profondo e finisce in due ciuffi. Locale: x, y dentro il muro, z dal piolo."""
     c = np.asarray(colore)
 
     def sta(u, v):
-        x = (u - 0.5) * larga * (1 - 0.30 * v * v)
-        festone = cala * (0.35 * np.sin(np.pi * ((u * 3) % 1)) + 0.65 * np.sin(np.pi * u))
-        z = -v * alta * (0.62 + 0.38 * np.sin(np.pi * u)) - festone * (1 - 0.3 * v)
-        y = -0.05 - 0.07 * np.sin(u * 19 + v * 2) * v - 0.06 * v
+        """u lungo la cima da un piolo all'altro, v dalla cima al lembo di sotto."""
+        t = 2 * u - 1
+        catena = 1 - t * t
+        x = t * larga / 2 * (1 - 0.13 * v * catena)
+        z = -catena * alta * (0.26 + 0.74 * v) - 0.10 * v * (1 - catena)
+        y = -0.06 - (0.05 + 0.05 * np.sin(u * 23 + v * 3)) * catena * (0.3 + v) - 0.03 * np.sin(v * 9 + u * 4) * catena
         return np.stack([x, y, z], -1)
 
-    nu, nv = int(larga / maglia), int(alta / maglia)
+    nu, nv = int(larga * 1.35 / maglia), int(alta * 0.8 / maglia)
     for verso in (1, -1):
         for i in range(-nv, nu + nv + 1):
-            v = np.linspace(0, 1, nv * 2 + 1)
+            v = np.linspace(0, 1, nv + 1)
             u = (i + verso * v * nv) / nu
             dentro = (u >= -1e-6) & (u <= 1 + 1e-6)
             if dentro.sum() > 1:
-                filo(can, posa(sta(u[dentro], v[dentro])), 0.0055, colore=c * can.a_caso(0.8, 1.1), k=3)
-    u = np.linspace(0, 1, 40)
-    filo(can, posa(sta(u, 0 * u) + (0, -0.005, 0)), 0.011, colore=c * 0.9)
-    filo(can, posa(sta(u, 0 * u + 1)), 0.009, colore=c * 0.8)
-    for k in np.linspace(0.04, 0.96, 12):
+                filo(can, posa(sta(u[dentro], v[dentro])), 0.0055, colore=c * can.a_caso(0.75, 1.12), k=3)
+    u = np.linspace(0, 1, 36)
+    for v, grosso in ((0, 0.013), (1, 0.011)):
+        filo(can, posa(sta(u, 0 * u + v)), grosso, colore=c * 0.85)
+    for k in np.linspace(0.08, 0.92, 11):  # sugheri sulla cima
         q = sta(np.array([k]), np.array([0.0]))[0]
-        tornito(can, [(0, -0.035), (0.026, -0.03), (0.033, 0), (0.026, 0.03), (0, 0.035)],
-                lambda p, q=q: posa(p[:, [2, 1, 0]] * (1, -1, 1) + q + (0, -0.01, -0.01)), "legno", (0.72, 0.52, 0.33), 10)
-    for k in (0.0, 1 / 3, 2 / 3, 1.0):
-        q = sta(np.array([k]), np.array([0.0]))[0]
-        tornito(can, [(0.0, 0.11), (0.016, 0.11), (0.018, -0.06)], lambda p, q=q: posa(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1) + q), "legno", BRUNO * 0.8, 8)
+        tornito(can, [(0, -0.04), (0.028, -0.034), (0.036, 0), (0.028, 0.034), (0, 0.04)],
+                lambda p, q=q: posa(p[:, [2, 1, 0]] * (1, -1, 1) + q + (0, -0.012, -0.01)), "legno", (0.78, 0.60, 0.42), 10)
+    for lato in (-1, 1):  # il piolo, il giro di cima e il ciuffo di rete raccolta che pende
+        q = np.array([lato * larga / 2, -0.06, 0.0])
+        tornito(can, [(0.0, 0.17), (0.020, 0.17), (0.024, -0.08)], lambda p, q=q: posa(np.stack([p[:, 0], -p[:, 2], p[:, 1] - 0.012], 1) + q), "legno", BRUNO * 0.8, 9)
+        for i in range(16):
+            t = np.linspace(0, 1, 7)
+            a, r = can.a_caso(0, 6.3), can.a_caso(0.02, 0.055)
+            fine = can.a_caso(0.42, 0.62)
+            gonfia = r * (0.45 + np.sin(t * math.pi * 0.85))
+            filo(can, posa(np.stack([q[0] + np.cos(a + t) * gonfia, q[1] - 0.02 + np.sin(a + t) * gonfia * 0.7, -t * fine], 1)), 0.006,
+                 colore=c * can.a_caso(0.7, 1.1), k=3)
+        for h in (0.06, 0.20):
+            anello(can, q + (0, -0.02, -h), 0.034, 0.010, lambda p, q=q, h=h: posa((p - q - (0, -0.02, -h))[:, [0, 2, 1]] + q + (0, -0.02, -h)), "corda", c * 0.7, 12, 5)
+
+
+def scatola(can, x0, x1, y0, y1, z0, z1):
+    """Scatola semplice che il giocatore non vede: getta l'ombra al posto di centinaia di pietre."""
+    p = np.array([(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], float)
+    f = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]
+    can.aggiungi("ombra", p, f, np.zeros((6, 4, 2)), (1, 1, 1), False)

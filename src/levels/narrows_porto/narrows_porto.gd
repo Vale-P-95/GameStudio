@@ -49,9 +49,9 @@ const PLACE_NEAR := 5.0
 @export_file("*.json") var lighting_path := "res://src/levels/narrows_porto/data/porto_luci.json"
 ## How far from the camera the sun throws shadows (m): the whole harbour and the arch.
 @export var shadow_distance := 130.0
-## How soft the edge of a shadow is: with the width of the sun it grows with the distance from what
-## throws it. Under 2 the edge beside the feet shows its steps.
-@export var sun_shadow_blur := 2.0
+## How soft the edge of a shadow is. The sun has no width (light_angular_distance): on the PC that
+## left steps and dots in the shadows, and let the low sun into rooms it does not reach.
+@export var sun_shadow_blur := 1.0
 ## Colours of the greybox by material name.
 @export var tints: Dictionary[String, Color] = {}
 

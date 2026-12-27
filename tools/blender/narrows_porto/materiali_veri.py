@@ -112,11 +112,13 @@ def intonaco():
     base = pari(rumore(11, 7, 1.9))
     medio = pari(rumore(15, 26, 1.5))
     misto = 0.62 * base + 0.38 * medio
-    a = pari(0.14 * misto + 0.44 * schegge(12, 5200, misto, 50) + 0.34 * schegge(13, 22000, misto, 30) + 0.08 * medio)
+    a = pari(0.14 * misto + 0.44 * schegge(12, 3000, misto, 50) + 0.34 * schegge(13, 15000, misto, 30) + 0.08 * medio)
     fine = rumore(16, 300, 1.2)
     rosa = sfuma(a, 0.415, 0.421)
     fondo = 1 - sfuma(a, 0.045, 0.052)
-    alto = rosa * 9 - fondo * 8 + gaussian_filter(fine, 1.2, mode="wrap") * 3
+    # spessore vero per il parallasse: 1 la mano rosa, 0,45 la mano chiara, 0 il muro; bordo un po' sbrecciato
+    spessore = gaussian_filter(rosa * 0.55 + (1 - fondo) * 0.45 + (fine - 0.5) * 0.10, 1.5, mode="wrap")
+    alto = rosa * 11 - fondo * 10 + gaussian_filter(fine, 1.2, mode="wrap") * 3
     alto = gaussian_filter(alto, 0.8, mode="wrap")
     gx, gy = normali(alto, 0.34)
 
@@ -134,7 +136,11 @@ def intonaco():
     # ombra e sporco raccolti sotto il bordo delle scaglie, taglio chiaro sul bordo
     ombra = np.clip(gaussian_filter(rosa, 9, mode="wrap") - rosa, 0, 1)
     taglio = np.clip(rosa - gaussian_filter(rosa, 3, mode="wrap"), 0, 1)
-    c = c * (1 - 0.55 * ombra[..., None]) + 0.10 * taglio[..., None]
+    c = c * (1 - 0.55 * ombra[..., None]) + 0.12 * taglio[..., None]
+    # la luce viene dall'alto: sotto ogni scaglia che sporge resta una riga d'ombra
+    riga = np.clip(gaussian_filter(np.roll(rosa, 11, 0), 2.5, mode="wrap") - rosa, 0, 1)
+    c = c * (1 - 0.42 * riga[..., None])
+    salva("intonaco_altezza", spessore, 2048)
     salva("intonaco_colore", c)
     salva("intonaco_normali", unisci_normali(gx, gy, apri("red_plaster_weathered_nor_gl", 2), 0.8), qualita=94)
     salva("intonaco_orm", orm(1 - 0.7 * ombra, 0.93 - 0.12 * rosa + 0.05 * (fine - 0.5)), 2048)
@@ -171,7 +177,23 @@ def legno():
     salva("legno_orm", orm(lum(apri("rough_wood_AO", lato=2048)) / 255, lum(apri("rough_wood_Rough", lato=2048)) / 255))
 
 
+def corda():
+    """Fibra ritorta per cime, rete e vimini; il colore sta nei vertici. Una ripetizione = 12 cm."""
+    lato = 512
+    v, u = np.mgrid[0:lato, 0:lato].astype(np.float32) / lato
+    fase = (u * 4 + v * 6 + 0.02 * np.sin(v * 37.7)) % 1
+    capo = np.sqrt(np.clip(1 - (2 * fase - 1) ** 2, 0, 1))
+    pelo = rumore(31, 60, 1.0, lato) - 0.5
+    fibra = np.sin((u * 40 + v * 18) * 2 * np.pi + pelo * 5) * 0.5 + 0.5
+    alto = capo * 14 + fibra * 1.5 + pelo * 3
+    gx, gy = normali(gaussian_filter(alto, 1, mode="wrap"), 0.8)
+    lungo = np.sqrt(gx * gx + gy * gy + 1)
+    chiaro = (0.42 + 0.50 * capo) * (0.88 + 0.16 * fibra) * (1 + pelo * 0.35)
+    salva("corda_colore", chiaro[..., None] * np.array([1.0, 0.97, 0.92]))
+    salva("corda_normali", np.stack([gx / lungo, gy / lungo, 1 / lungo], -1) * 0.5 + 0.5, qualita=94)
+
+
 if __name__ == "__main__":
     DA, A = sys.argv[1], sys.argv[2]
-    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, ardesia, legno]:
+    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, ardesia, legno, corda]:
         fai()

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/intonaco_colore.webp" id="1_colore"]
 [ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/intonaco_normali.webp" id="2_normali"]
 [ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/intonaco_orm.webp" id="3_orm"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/intonaco_altezza.webp" id="4_altezza"]
 
 [resource]
 resource_name = "intonaco"
@@ -14,3 +15,9 @@ normal_texture = ExtResource("2_normali")
 texture_filter = 5
 ao_enabled = true
 ao_light_affect = 0.4
+heightmap_enabled = true
+heightmap_scale = 0.35
+heightmap_deep_parallax = true
+heightmap_min_layers = 6
+heightmap_max_layers = 20
+heightmap_texture = ExtResource("4_altezza")

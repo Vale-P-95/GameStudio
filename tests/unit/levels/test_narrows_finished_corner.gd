@@ -35,13 +35,26 @@ func test_every_surface_of_the_corner_has_its_material() -> void:
 	var drawn := corner.find_children("*", "MeshInstance3D", true, false)
 	assert_array(drawn).is_not_empty()
 	for mesh: MeshInstance3D in drawn:
+		if mesh.name == FinishedCorner.SHADOW:
+			continue
 		for i in mesh.mesh.get_surface_count():
 			assert_object(mesh.get_surface_override_material(i)).is_not_null()
 
 
 func test_the_paving_gives_back_light_only_by_day() -> void:
-	assert_float(FinishedCorner.bounce(Vector3.UP, 2.0)).is_equal(2.0)
-	assert_float(FinishedCorner.bounce(Vector3(0.0, -0.3, 0.9), 2.0)).is_equal(0.0)
+	var front := FinishedCorner.bounce(Vector3(0.0, 0.6, 0.8), 2.0, 0.35)
+	var behind := FinishedCorner.bounce(Vector3(0.0, 0.6, -0.8), 2.0, 0.35)
+	assert_float(behind).is_equal_approx(front * 0.35, 0.001)
+	assert_float(FinishedCorner.bounce(Vector3(0.0, -0.3, 0.9), 2.0, 0.35)).is_equal(0.0)
+
+
+func test_every_stone_stays_out_of_the_shadow_pass_but_the_corner_has_a_shadow() -> void:
+	var corner: FinishedCorner = _level(false).get_node("Loggia")
+	var plain: MeshInstance3D = corner.find_child(FinishedCorner.SHADOW, true, false)
+	assert_object(plain).is_not_null()
+	assert_int(plain.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	for title in corner.casters:
+		assert_object(corner.find_child(title, true, false)).is_not_null()
 
 
 func test_deep_water_gives_wren_back_to_the_shore_and_never_lifts_her() -> void:
