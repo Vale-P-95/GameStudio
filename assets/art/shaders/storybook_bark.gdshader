@@ -51,6 +51,9 @@ uniform vec3 soil_color : source_color = vec3(0.33, 0.25, 0.17);
 uniform float soil_reach : hint_range(0.0, 0.5) = 0.08;
 uniform float soil_lies : hint_range(0.0, 1.0) = 0.0;
 
+// How much a trunk turns cool and dark towards its sides: in the haze, or in full shade, the light
+// alone leaves a bole as flat as a board.
+uniform float roundness : hint_range(0.0, 1.0) = 0.8;
 // The bole inside a crown stands in its shade: from which share of the height; 1 = nowhere.
 uniform float crown_from : hint_range(0.0, 1.0) = 1.0;
 
@@ -186,6 +189,8 @@ void fragment() {
 	// Where a root melts into the trunk the smooth normal can turn well away from the eye on a face
 	// still in sight: that is the hollow of the joint, not an edge, and the line must not fill it.
 	float rim = min(abs(dot(normalize(NORMAL), VIEW)), 1.0);
+	float turned_away = own_shape.w == 0.0 ? 0.0 : (1.0 - smoothstep(0.10, 0.85, rim)) * roundness;
+	paint *= 1.0 - turned_away * vec3(0.55, 0.48, 0.34);
 	// The line keeps about the same width on screen near and far.
 	float line_width = ink_width + clamp(fwidth(rim) * 1.2, 0.0, 0.35);
 	if (ink_pixels > 0.0) {

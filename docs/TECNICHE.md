@@ -649,9 +649,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 - **Stato:** in uso dal 27/12/2026 su cedri a colonna e giganti (`tools/blender/trees/crown_fringe.py`), dagli screenshot di Valerio a Cedar Deep.
 - **Problema:** la chioma si chiudeva tutta alla stessa altezza e il tronco in luce finiva su una linea netta.
-- **Come funziona:** copia venti rami dalla parte bassa della chioma, li gira attorno al tronco e li appende sempre più giù, più radi e più piccoli. I posti sono gli stessi nei tre livelli. Nella corteccia l'ombra della chioma comincia un poco sotto il bordo (`crown_from` in `barks.json`).
+- **Come funziona:** copia venti rami dalla parte bassa della chioma, li gira attorno al tronco e li appende sempre più giù, più radi e più piccoli. I posti sono gli stessi nei tre livelli. Nella corteccia l'ombra della chioma comincia un poco sotto il bordo (`crown_from` in `barks.json`). `roundness` in `storybook_bark.gdshader` scurisce e raffredda i fianchi del tronco: nella foschia la sola luce lo lasciava piatto come un'asse.
 - **Come si usa:** dopo `root_feet.py`, `python3 tools/blender/trees/crown_fringe.py assets/art/3d/environments/trees`. Si può ripetere.
 - **Misurato:** da 4.800 a 6.800 triangoli in più da vicino, da 1.200 a 1.600 a media distanza, da 280 a 390 da lontano; nessuna texture. Millisecondi da misurare sul PC.
+- **Prove:** `tests/unit/rendering/test_crown_fringe.gd`; [prima e dopo](../production/qa/evidence/alberi-sagome-radici/terre-prima-dopo.jpg).
 - **Limiti:** i rami copiati non hanno un legno proprio: stanno contro il tronco, dove non si vede.
 
 ### Radici e raccordi aggiunti ai modelli finiti
