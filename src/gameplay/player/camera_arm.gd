@@ -50,6 +50,20 @@ const WIDEN_SPEED := 40.0
 ## How quickly the measured speeds of the view follow the real ones (s).
 const RATE_SMOOTH := 0.05
 
+## A wall with an opening is looked for this far aside of the way back to the lens (m), on both.
+const DOOR_ASIDE: Array[float] = [0.6, 1.0, 1.5, 2.1]
+## The two sides of an opening are one wall: they face the same way, and lie on one plane (m).
+const DOOR_FACING := 0.95
+const DOOR_FLAT := 0.35
+## The lens comes in after her once it has this much room on her side of the opening (m).
+const DOOR_ROOM := 1.2
+## How long it takes to come in (s) and its highest speed (m/s): going straight, and while the view
+## turns, because then the wall beside the opening is about to hide her.
+const DOOR_PACE := Vector2(0.3, 5.0)
+const DOOR_PACE_TURNING := Vector2(0.15, 12.0)
+
+## Follows her through doors and arches, instead of watching her from behind the wall.
+var through_doors := false
 ## Layers that stop the camera.
 var mask := 1:
 	set(value):
@@ -128,6 +142,12 @@ func step(
 			var free := free_length_after(time, space, hold, look, wanted)
 			goal = minf(goal, free)
 			hurry = maxf(hurry, (length - free) / time)
+	if through_doors:
+		var door := _door_behind(space, hold, look)
+		if door >= DOOR_ROOM and door < goal:
+			var pace := DOOR_PACE_TURNING if absf(_turning.y) > 0.3 else DOOR_PACE
+			goal = door
+			hurry = maxf(hurry, minf((length - door) / pace.x, pace.y))
 	_calm += delta
 	if goal < length:
 		_calm = 0.0
@@ -205,6 +225,50 @@ func free_length_after(
 	time: float, space: PhysicsDirectSpaceState3D, hold: Vector3, look: Vector2, wanted: float
 ) -> float:
 	return free_length(space, _hold_after(space, hold, time), _look_after(look, time), wanted, true)
+
+
+## How far behind `hold` the lens is still on her side of the wall whose door or arch it looks
+## through, INF when it looks through none.
+func _door_behind(space: PhysicsDirectSpaceState3D, hold: Vector3, look: Vector2) -> float:
+	var back := backward(look)
+	var aside := Vector3.UP.cross(back).normalized()
+	var left := _walls_facing(space, hold, back, -aside)
+	if left.is_empty():
+		return INF
+	var right := _walls_facing(space, hold, back, aside)
+	for one in left:
+		for other in right:
+			if one.normal.dot(other.normal) < DOOR_FACING:
+				continue
+			if absf(one.distance_to(other.normal * other.d)) > DOOR_FLAT:
+				continue
+			var slant := -one.normal.dot(back)
+			return (one.distance_to(hold) - RADIUS) / slant
+	return INF
+
+
+## The walls that face her beside the way back to the lens, on the side of `aside`.
+func _walls_facing(
+	space: PhysicsDirectSpaceState3D, hold: Vector3, back: Vector3, aside: Vector3
+) -> Array[Plane]:
+	var walls: Array[Plane] = []
+	_ray.collision_mask = _now_mask
+	_ray.exclude = exclude
+	for far in DOOR_ASIDE:
+		var from := hold + aside * far
+		_ray.from = hold
+		_ray.to = from
+		if not space.intersect_ray(_ray).is_empty():
+			break
+		_ray.from = from
+		_ray.to = from + back * (length + far)
+		var hit := space.intersect_ray(_ray)
+		if hit.is_empty():
+			continue
+		var facing: Vector3 = hit["normal"]
+		if absf(facing.y) < 0.3 and facing.dot(back) < -0.35:
+			walls.append(Plane(facing, hit["position"]))
+	return walls
 
 
 ## The way from Wren to the camera for a pitch and a yaw.

@@ -197,6 +197,7 @@ func _ready() -> void:
 ## Stands behind her as `view` says from now on: gliding there, or at once.
 func use_view(view: CameraView, at_once := false) -> void:
 	_view = view
+	_arm.through_doors = view != null
 	_view_speed = Vector4.ZERO
 	if at_once:
 		_ease_view(0.0)

@@ -249,7 +249,8 @@ def costruisci(uscita, viste=True):
             scatola(nome, x0, x0 + m, y0 + m, y1 - m, z, gronda, "muro")
             scatola(nome, x1 - m, x1, y0 + m, y1 - m, z, gronda, "muro")
             scatola(nome + " soffitto", x0 + m, x1 - m, y0 + m, y1 - m, z + soffitto, z + soffitto + 0.25, "legno")
-            scatola(nome + " anta", c + 0.6, c + 0.66, y0 + m, y0 + m + 1.15, z, z + 2.18, "legno")
+            # aperta del tutto contro il muro: non taglia la stanza e non copre la telecamera
+            scatola(nome + " anta", c + 0.62, c + 1.77, y0 + m, y0 + m + 0.06, z, z + 2.18, "legno")
             for a, *b, h in arredi:
                 scatola(a, *b, z, z + h, "legno")
         else:

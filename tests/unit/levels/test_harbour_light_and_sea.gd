@@ -69,3 +69,25 @@ func test_quay_shelters_the_water_behind_the_tower() -> void:
 
 func _cell(map: Image, at: Vector2) -> Color:
 	return map.get_pixelv(Vector2i((at - HarbourSea.CORNER).floor()))
+
+
+func test_wren_finds_the_water_where_the_map_has_it() -> void:
+	var sea: HarbourSea = auto_free(HarbourSea.new())
+	sea.map = HarbourSea.read_map(sea.map_path)
+	assert_bool(is_nan(sea.surface_at(Vector3(DRY_SAND.x, 0.0, DRY_SAND.y)))).is_true()
+	var lowest := INF
+	var highest := -INF
+	for i in 24:
+		sea.time = i * HarbourSwell.PERIOD / 24.0
+		var top := sea.surface_at(Vector3(OPEN_SEA.x, -0.3, OPEN_SEA.y))
+		lowest = minf(lowest, top)
+		highest = maxf(highest, top)
+	# The swell goes as much over the still sea as under it, and never beyond its own height.
+	assert_float(highest).is_between(SEA_LEVEL + 0.08, SEA_LEVEL + sea.swell * 1.05)
+	assert_float(lowest).is_between(SEA_LEVEL - sea.swell * 1.05, SEA_LEVEL - 0.08)
+
+
+func test_the_swell_of_the_game_and_of_the_shader_say_the_same() -> void:
+	var said := FileAccess.get_file_as_string("res://assets/art/shaders/harbour_waves.gdshaderinc")
+	assert_str(said).contains("period = %.1f;" % HarbourSwell.PERIOD)
+	assert_str(said).contains("vec2(%.2f, %.2f)" % [HarbourSwell.WAY.x, HarbourSwell.WAY.y])

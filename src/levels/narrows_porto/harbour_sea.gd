@@ -10,6 +10,14 @@ const SIDE := 256
 const CORNER := Vector2(-150.0, -150.0)
 ## Channel of the map that holds the height of the bed.
 const BED := 3
+## Shallower than this (m) the sand is only wet.
+const FILM := 0.02
+## Depths where the water begins to hold her back and where it does so the most (m), and what is
+## left of her speed there.
+const HOLDS_BACK := Vector2(0.1, 1.0)
+const SLOWEST := 0.55
+## Deeper than this nobody runs (m).
+const TOO_DEEP_TO_RUN := 0.55
 
 @export_file("*.bin") var map_path := "res://src/levels/narrows_porto/data/porto_mare.bin"
 ## Height of the still sea (m).
@@ -26,6 +34,11 @@ var time := 0.0
 var map: Image
 var chart: ImageTexture
 var water: MeshInstance3D
+var rings: WaterRippleField
+var splash: WaterSplash
+var feet: WadingFeet
+## Who the water holds back.
+var wader: Player
 
 
 func _process(delta: float) -> void:
@@ -38,6 +51,57 @@ func _process(delta: float) -> void:
 	var step := half_size / cells * 2.0
 	water.position.x = snappedf(camera.global_position.x, step)
 	water.position.z = snappedf(camera.global_position.z, step)
+
+
+func _physics_process(_delta: float) -> void:
+	if wader == null:
+		return
+	var at := wader.global_position
+	wader.water_surface_y = surface_at(at)
+	# By the still level: the swell must not hold her and let her go at every crest.
+	var depth := level - at.y if not is_nan(wader.water_surface_y) else 0.0
+	wader.environment_speed_scale = lerpf(
+		1.0, SLOWEST, smoothstep(HOLDS_BACK.x, HOLDS_BACK.y, depth)
+	)
+	wader.sprint_allowed = depth < TOO_DEEP_TO_RUN
+
+
+## Rings, splashes and slower steps for `who` when she walks in.
+func welcome(who: Player) -> void:
+	wader = who
+	# The rings come from her feet here, not every so many steps.
+	for wake: WaterWake in who.find_children("*", "WaterWake", true, false):
+		wake.process_mode = Node.PROCESS_MODE_DISABLED
+	feet = WadingFeet.new()
+	feet.name = "WadingFeet"
+	feet.surface = surface_at
+	feet.splash = splash
+	feet.rings = rings
+	add_child(feet)
+	feet.watch(who)
+
+
+## Height of the water over a spot, swell and all, or NAN where the sand is dry or she is above it.
+func surface_at(at: Vector3) -> float:
+	var flat := Vector2(at.x, at.z)
+	var here := sea_at(flat)
+	var top := level + HarbourSwell.height(flat, here, time, level, swell)
+	# Under a quay the bed of the map is the quay itself: no water there.
+	return top if top - here.a > FILM and at.y - top < 2.0 else NAN
+
+
+## The map between its cells, as the shader reads it.
+func sea_at(at: Vector2) -> Color:
+	var spot := (at - CORNER - Vector2.ONE * 0.5).clamp(
+		Vector2.ONE * 0.5, Vector2.ONE * (SIDE - 1.5)
+	)
+	var cell := Vector2i(spot.floor())
+	var part := spot - Vector2(cell)
+	var near := map.get_pixelv(cell).lerp(map.get_pixelv(cell + Vector2i.RIGHT), part.x)
+	var far := map.get_pixelv(cell + Vector2i.DOWN).lerp(
+		map.get_pixelv(cell + Vector2i.ONE), part.x
+	)
+	return near.lerp(far, part.y)
 
 
 ## Lays the bed, painted with `sand`, and the water over it.
@@ -61,10 +125,20 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	paint.set_shader_parameter(
 		&"ripples_b", StorybookAtmosphere.noise_texture(512, 11.0, 3, 37, true)
 	)
-	paint.set_shader_parameter(&"lace", lace_texture(512))
+	var lace := lace_texture(512)
+	paint.set_shader_parameter(&"lace", lace)
 	tell(paint)
 	water.material_override = paint
 	add_child(water)
+	rings = WaterRippleField.new()
+	rings.name = "Rings"
+	rings.material = paint
+	rings.surface = surface_at
+	add_child(rings)
+	splash = WaterSplash.new()
+	splash.name = "Splash"
+	add_child(splash)
+	splash.build(lace)
 
 
 ## Gives a material that includes harbour_waves.gdshaderinc what it has to know of this sea.

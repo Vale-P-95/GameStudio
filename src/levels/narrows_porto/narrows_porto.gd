@@ -47,6 +47,9 @@ const PLACE_NEAR := 5.0
 @export_file("*.json") var lighting_path := "res://src/levels/narrows_porto/data/porto_luci.json"
 ## How far from the camera the sun throws shadows (m): the whole harbour and the arch.
 @export var shadow_distance := 130.0
+## How soft the edge of a shadow is: with the width of the sun it grows with the distance from what
+## throws it. Under 2 the edge beside the feet shows its steps.
+@export var sun_shadow_blur := 2.0
 ## Colours of the greybox by material name.
 @export var tints: Dictionary[String, Color] = {}
 
@@ -81,6 +84,7 @@ func _ready() -> void:
 	player = PLAYER.instantiate()
 	add_child(player)
 	welcome(player)
+	_sea.welcome(player)
 	choose_view(first_view, true)
 	go_to(start_place)
 	add_child(PauseMenu.new())
@@ -132,6 +136,18 @@ func choose_view(index: int, at_once := false) -> void:
 	view = views[_view_index].duplicate()
 	player.camera_rig.use_view(view, at_once)
 	_say_view()
+
+
+## Called by GraphicsSettings: soft shadows need many samples, or they turn into dots.
+func apply_quality(high: bool) -> void:
+	sun.shadow_blur = sun_shadow_blur
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		(
+			RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
+			if high
+			else RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+		)
+	)
 
 
 ## Moves the clock to one of LIGHTS and stops it there.

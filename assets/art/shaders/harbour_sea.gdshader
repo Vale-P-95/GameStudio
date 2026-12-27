@@ -29,6 +29,10 @@ uniform float refraction = 0.05;
 uniform float caustics : hint_range(0.0, 3.0) = 1.1;
 uniform float reflections : hint_range(0.0, 1.0) = 1.0;
 
+// Where feet and other things broke the surface (WaterRippleField): x, z, age (s), strength.
+uniform vec4 ripples[12];
+uniform int ripple_count = 0;
+
 varying vec2 at_rest;
 varying float lifted;
 
@@ -55,6 +59,30 @@ float chop(vec2 at, float share, out vec2 slope) {
 // How much of the short waves is left: they need water under them, and rocks keep the wind off.
 float chop_share(vec4 here) {
 	return smoothstep(0.02, 0.9, sea_level - here.a) * mix(0.35, 1.0, clamp(here.g, 0.0, 1.0));
+}
+
+// Rings of water at a point: slope (xy) and the foam that the blow leaves in the middle (z). A ring
+// is a few crests that widen at half a metre a second, longer and lower as they go.
+vec3 rings_at(vec2 at) {
+	vec3 sum = vec3(0.0);
+	for (int i = 0; i < ripple_count; i++) {
+		vec4 ring = ripples[i];
+		vec2 away = at - ring.xy;
+		float far = length(away);
+		float reach = 0.06 + 0.62 * pow(ring.z, 0.85);
+		float width = 0.09 + 0.11 * ring.z;
+		float band = (far - reach) / width;
+		if (far < 0.001 || band > 2.6 || far > 2.0) {
+			continue;
+		}
+		float left = 1.0 - clamp(ring.z / 2.0, 0.0, 1.0);
+		// The crests stand in a packet: sharp in front, a longer tail behind.
+		float packet = exp(-band * band * (band > 0.0 ? 1.6 : 0.42));
+		float lower = ring.w * left * left / (1.0 + far * 2.2);
+		sum.xy += away / far * cos(band * 3.6) * packet * lower;
+		sum.z += ring.w * smoothstep(0.2 + ring.z * 0.16, 0.02, far) * exp(-ring.z * 2.4);
+	}
+	return sum;
 }
 
 void vertex() {
@@ -155,6 +183,8 @@ void fragment() {
 			+ texture(ripples_a, at_rest.yx * 0.71 + (across - wind * 0.6) * water_time * 0.11).xy - 1.5;
 	float breeze = clamp(wind_field.z, 0.4, 1.8) * mix(0.35, 1.0, open);
 	slope += fine * ripple_strength * breeze * (1.0 - 0.72 * smoothstep(12.0, 140.0, away));
+	vec3 rings = ripple_count > 0 && away < 45.0 ? rings_at(at_rest) : vec3(0.0);
+	slope += rings.xy * 0.55;
 	vec3 up = normalize(vec3(-slope.x, 1.0, -slope.y));
 	vec3 normal = normalize((VIEW_MATRIX * vec4(up, 0.0)).xyz);
 	// Far waves show only the sides that lean to the eye.
@@ -206,6 +236,10 @@ void fragment() {
 	float foam = smoothstep(cut - 0.1, cut + 0.28, cells + (bubbles - 0.5) * 0.5) * smoothstep(0.03, 0.25, born);
 	// A thin white hem where the sheet of water ends on the sand.
 	float hem = (1.0 - smoothstep(0.004, 0.016, column)) * smoothstep(0.5, 0.75, cells + bubbles * 0.3);
+	// White water where a foot went in: bubbles that part and are gone in a second.
+	float stirred = clamp(rings.z, 0.0, 1.0);
+	float fizz = texture(lace, at_rest * 1.6 + fine * 0.08).r * 0.6 + bubbles * 0.5;
+	foam = max(foam, smoothstep(1.0 - stirred, 1.35 - stirred * 0.6, fizz) * 0.85);
 	foam = clamp(max(foam, hem * 0.5), 0.0, 1.0);
 
 	// The mirror, by the angle: two hundredths looking straight down, nearly all at a low angle.
