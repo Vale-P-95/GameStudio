@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><title>Camminata nel porto grigio</title>
+<style>body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+// Disegna porto.json e camminata.json. disegna(i) rende un fotogramma, vista({...}) uno scatto libero.
+import * as T from 'three'
+const q = new URLSearchParams(location.search), W = +(q.get('w') || 1280), H = +(q.get('h') || 720)
+const [porto, giro] = await Promise.all(['porto.json', 'camminata.json'].map(f => fetch(f).then(r => r.json())))
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+r.setSize(W, H, false); document.body.append(r.domElement)
+r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap
+const s = new T.Scene(); s.background = new T.Color('#bcd3e2'); s.fog = new T.Fog('#bcd3e2', 90, 230)
+const su = (x, y, z) => new T.Vector3(x, z, -y)          // Blender (z in alto) in three (y in alto)
+const tinte = { roccia: '#8b8781', piano: '#c9c3b8', muro: '#e6d9cf', tetto: '#6d7783', legno: '#b08a5e', sabbia: '#dcc798', mare: '#4f9aa8', wren: '#d08a1e' }
+for (const [nome, v] of Object.entries(porto)) {
+  const p = new Float32Array(v.length)
+  for (let i = 0; i < v.length; i += 3) { p[i] = v[i]; p[i + 1] = v[i + 2]; p[i + 2] = -v[i + 1] }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.computeVertexNormals()
+  const m = new T.MeshLambertMaterial({ color: tinte[nome], side: T.DoubleSide })
+  if (nome !== 'mare') m.onBeforeCompile = c => {         // griglia di 1 m, per leggere la scala
+    c.vertexShader = c.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vM;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvM = position;')
+    c.fragmentShader = c.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vM;').replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 nn = abs(normalize(cross(dFdx(vM), dFdy(vM)))); vec3 d = abs(fract(vM + 0.5) - 0.5); vec3 w = fwidth(vM) + 1e-4;
+      vec3 l = (1.0 - smoothstep(vec3(0.0), w * 1.4, d)) * step(nn, vec3(0.7)) * clamp(1.0 - w * 9.0, 0.0, 1.0);
+      diffuseColor.rgb *= 1.0 - 0.16 * max(l.x, max(l.y, l.z));`)
+  }
+  const o = new T.Mesh(g, m); o.castShadow = nome !== 'mare'; o.receiveShadow = true; s.add(o)
+}
+s.add(new T.HemisphereLight('#dcebf7', '#a89c88', 2.0))
+const sole = new T.DirectionalLight('#fff1d6', 2.6); sole.castShadow = true
+sole.shadow.mapSize.set(2048, 2048); sole.shadow.bias = -0.0006; sole.shadow.normalBias = 0.05
+Object.assign(sole.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 160 }); s.add(sole, sole.target)
+const cam = new T.PerspectiveCamera(50, W / H, 0.1, 400)
+
+// manichino di 1,70 m
+const wren = new T.Group(); s.add(wren)
+const tinta = c => new T.MeshLambertMaterial({ color: c })
+const pezzo = (raggio, lungo, c, x, y, z) => {
+  const g = new T.CapsuleGeometry(raggio, lungo, 4, 10); g.translate(0, -lungo / 2, 0)
+  const o = new T.Mesh(g, tinta(c)); o.position.set(x, y, z); o.castShadow = true; return o
+}
+const busto = pezzo(0.15, 0.34, '#c8821c', 0, 1.33, 0), testa = new T.Mesh(new T.SphereGeometry(0.115, 14, 12), tinta('#4b382b'))
+testa.position.set(0, 1.585, 0); testa.castShadow = true
+const arti = [[-0.09, 0.9, '#54443a', 0.075, 0.33, 0.065, 0.36, '#6b4526', 0], [0.09, 0.9, '#54443a', 0.075, 0.33, 0.065, 0.36, '#6b4526', Math.PI],
+  [-0.21, 1.36, '#c8821c', 0.05, 0.22, 0.042, 0.22, '#e0b08f', Math.PI], [0.21, 1.36, '#c8821c', 0.05, 0.22, 0.042, 0.22, '#e0b08f', 0]].map(a => {
+  const alto = pezzo(a[3], a[4], a[2], a[0], a[1], 0), basso = pezzo(a[5], a[6], a[7], 0, -a[4] - 0.06, 0); alto.add(basso); wren.add(alto)
+  return { alto, basso, fase: a[8], gamba: a[1] < 1 }
+})
+wren.add(busto, testa)
+
+const passi = [0]
+giro.foto.forEach((f, i) => { if (i) passi.push(passi[i - 1] + Math.hypot(f[0] - giro.foto[i - 1][0], f[1] - giro.foto[i - 1][1])) })
+function posa(f, fase, forza) {
+  wren.position.copy(su(f[0], f[1], f[2] + 0.02 + 0.03 * forza * Math.abs(Math.sin(fase)))); wren.rotation.y = f[3] - Math.PI / 2
+  for (const a of arti) {
+    const o = Math.sin(fase + a.fase)
+    a.alto.rotation.x = o * (a.gamba ? 0.6 : 0.5) * forza
+    a.basso.rotation.x = a.gamba ? -forza * Math.max(0, Math.cos(fase + a.fase)) * 1.0 : (0.25 + 0.7 * forza)
+  }
+}
+function luce(p) { sole.position.copy(p).add(new T.Vector3(-38, 58, 34)); sole.target.position.copy(p); sole.target.updateMatrixWorld() }
+window.disegna = i => {
+  const f = giro.foto[i], a = giro.foto[Math.max(0, i - 2)], v = Math.hypot(f[0] - a[0], f[1] - a[1]) / (2 / giro.fps)
+  posa(f, passi[i] * Math.PI / 1.15, Math.min(1, v / 3)); wren.visible = true
+  cam.fov = 53; cam.updateProjectionMatrix(); cam.position.copy(su(f[4], f[5], f[6])); cam.lookAt(su(f[7], f[8], f[9]))
+  luce(wren.position); r.render(s, cam)
+}
+window.vista = o => {
+  if (o.wren) posa([...o.wren, 0], 0, 0)
+  wren.visible = !!o.wren; cam.fov = o.fov || 53; cam.updateProjectionMatrix()
+  cam.position.copy(su(...o.da)); cam.lookAt(su(...o.verso))
+  const k = o.largo || 32; Object.assign(sole.shadow.camera, { left: -k, right: k, top: k, bottom: -k }); sole.shadow.camera.updateProjectionMatrix()
+  luce(su(...(o.centro || o.verso))); r.render(s, cam)
+}
+window.foto = qual => r.domElement.toDataURL('image/jpeg', qual)
+window.giro = giro; window.pronto = true
+</script>

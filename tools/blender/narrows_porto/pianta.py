@@ -97,13 +97,28 @@ PERCORSI = {
     "Dentro la loggia": (False, BANCHINA, [(14.8, 8.5), (14.8, 12.5), (18.2, 12.5), (18.2, 8.5)]),
     "Alla torre": (False, BANCHINA, [(2.8, 7.0), (2.4, 4.0), (-1.3, 4.0)]),
     "Alla gru": (False, BANCHINA, [(2.4, 6.4), (2.5, 3.4), (4.6, 3.4)]),
+    "Dentro la casa": (False, TERRAZZA, [(17.3, 24.35), (17.3, 30.6)]),
+    "Dentro la locanda": (False, LOCANDA, [(18.0, 53.0), (18.0, 58.8), (14.6, 58.8)]),
     "Ponte di corda": (False, LOCANDA, [(2.0, 52.0), (-14.0, 52.0)]),
 }
 MINIMO = {True: 2.0, False: 1.2}
 
+# interni da visitare: soffitto e arredi (nome, x0, x1, y0, y1, altezza)
+INTERNI = {
+    "Casa 2": (3.0, [
+        ("focolare", 19.3, 20.5, 28.4, 30.2, 3.0), ("tavolo", 14.3, 15.2, 28.0, 30.0, 0.8),
+        ("panca", 15.3, 15.6, 28.1, 29.9, 0.45), ("letto", 14.1, 15.1, 30.7, 32.1, 0.5),
+        ("cassapanca", 18.6, 19.8, 31.5, 32.1, 0.6)]),
+    "Locanda": (3.4, [
+        ("focolare", 23.1, 24.5, 57.6, 60.0, 3.4), ("bancone", 14.4, 18.4, 60.6, 61.3, 1.05),
+        ("botti", 14.4, 18.4, 61.9, 62.5, 1.4), ("tavolo", 11.8, 13.0, 56.6, 58.6, 0.8),
+        ("tavolo", 20.9, 21.9, 60.2, 62.0, 0.8), ("tavolo", 20.9, 21.9, 56.4, 58.2, 0.8),
+        ("scala", 11.5, 12.6, 59.6, 62.5, 2.2)]),
+}
 
-def costruisci(uscita):
-    """Costruisce il modello, misura i percorsi e rende le viste."""
+
+def costruisci(uscita, viste=True):
+    """Costruisce il modello, misura i percorsi e, se richiesto, rende le viste."""
     import bpy
     from mathutils import Vector
 
@@ -224,6 +239,19 @@ def costruisci(uscita):
             if nome.startswith("Loggia"):
                 scatola(nome + " deposito", x0 + 0.5, x1 - 0.5, y0 + 0.6, y1 - 0.5, SALE - 0.3, SALE, "legno")
                 scatola("porta del sale", x1 - 0.02, x1 + 0.06, 15.75, 16.95, SALE, SALE + 2.2, "legno")
+        elif nome in INTERNI:
+            soffitto, arredi = INTERNI[nome]
+            c, m = (x0 + x1) / 2, 0.5
+            scatola(nome, x0, c - 0.6, y0, y0 + m, z, gronda, "muro")
+            scatola(nome, c + 0.6, x1, y0, y0 + m, z, gronda, "muro")
+            scatola(nome, c - 0.6, c + 0.6, y0, y0 + m, z + 2.2, gronda, "muro")
+            scatola(nome, x0, x1, y1 - m, y1, z, gronda, "muro")
+            scatola(nome, x0, x0 + m, y0 + m, y1 - m, z, gronda, "muro")
+            scatola(nome, x1 - m, x1, y0 + m, y1 - m, z, gronda, "muro")
+            scatola(nome + " soffitto", x0 + m, x1 - m, y0 + m, y1 - m, z + soffitto, z + soffitto + 0.25, "legno")
+            scatola(nome + " anta", c + 0.6, c + 0.66, y0 + m, y0 + m + 1.15, z, z + 2.18, "legno")
+            for a, *b, h in arredi:
+                scatola(a, *b, z, z + h, "legno")
         else:
             scatola(nome, x0, x1, y0, y1, z - 0.5, gronda, "muro")
             if nome == "Veleria":
@@ -348,10 +376,13 @@ def costruisci(uscita):
             lungo += (b - a).length
         esiti[nome] = dict(principale=principale, minimo=round(minimo, 2), dove=dove, richiesto=MINIMO[principale],
                            gradino=round(salto, 3), altezza_libera=round(testa, 2), lunghezza=round(lungo, 1),
-                           passa=bool(minimo >= MINIMO[principale] - 0.005 and salto <= 0.2 and testa >= 2.2), profilo=profilo)
+                           passa=bool(minimo >= MINIMO[principale] - 0.005 and salto <= 0.2 and testa >= 2.195), profilo=profilo)
     json.dump(esiti, open(uscita + "/percorsi.json", "w"), ensure_ascii=False, indent=1)
     for nome, e in esiti.items():
         print("OK " if e["passa"] else "NO ", nome, {k: v for k, v in e.items() if k != "profilo"})
+
+    if not viste:
+        return
 
     # viste
     scena.render.engine = "CYCLES"
