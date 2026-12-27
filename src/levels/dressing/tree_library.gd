@@ -122,10 +122,14 @@ const LEAF_LOOK := {
 		# Needles are fine lines already: more relief would turn them into stripes.
 		"leaf_relief": 0.35,
 		# Boughs of the giants are wide: so are the patches.
-		"patch_waves": 0.55,
+		"patch_waves": 0.4,
 		"patch_variation": 1.0,
-		"mass_depth": 1.0,
-		"air_amount": 0.6,
+		"patch_warm": Vector3(2.0, 1.5, 0.6),
+		"patch_cool": Vector3(0.88, 0.94, 1.05),
+		# Seen from below, a giant is all underside: the tones come from its boughs instead.
+		"mass_depth": 0.4,
+		"air_hue": Vector3(1.0, 1.6, 2.75),
+		"air_amount": 0.95,
 	},
 }
 
