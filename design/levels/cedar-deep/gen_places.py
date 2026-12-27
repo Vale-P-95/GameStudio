@@ -84,7 +84,7 @@ def build(height):
     put("giant_cedar", (cave[0], cave[1] - 12.3), 0.0)
     inside = lambda x, y: (cave[0] + x, cave[1] - y)
     floor = gen_hollow.GROTTO["y"] + gen_hollow.STEP_UP
-    put("forest_offering_stump", inside(1.5, 7.3), 0.0, floor, 0.42)
+    put("forest_shingle_lantern", inside(1.5, 7.3), 200.0, floor)  # il ceppo delle offerte sta solo dal leshy
     for x, y, turn, s in ((-1.7, 5.6, 80, 0.8), (3.0, 5.2, 250, 0.7), (-1.3, 7.4, 140, 0.6)):
         put("forest_glow_caps", inside(x, y), turn, floor, s)
     lamp(inside(0.6, 5.2), floor + 1.1, 1.5, 6.5, "#7FD8C8")

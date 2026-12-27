@@ -58,13 +58,12 @@
    "zone": "places"
   },
   {
-   "k": "forest_offering_stump",
+   "k": "forest_shingle_lantern",
    "x": -27.1,
    "z": 151.3,
-   "yaw": 0.0,
+   "yaw": 200.0,
    "zone": "places",
-   "y": 34.55,
-   "s": 0.42
+   "y": 34.55
   },
   {
    "k": "forest_glow_caps",
