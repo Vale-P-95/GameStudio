@@ -29,14 +29,17 @@ static var _hero_materials: Dictionary[StandardMaterial3D, ShaderMaterial] = {}
 
 ## Returns a new Node3D named after the weapon. Empty if no part has a model.
 ## `in_hand` shows the model that moves on its own while in use (a flail whose
-## chain swings), when the weapon has one.
-static func build(weapon: Weapon, in_hand := false) -> Node3D:
+## chain swings), when the weapon has one; `second` the other half of a pair of twin tools.
+static func build(weapon: Weapon, in_hand := false, second := false) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Weapon_%s" % weapon.display_name.validate_node_name().replace(" ", "_")
 	root.add_to_group(GROUP)
 	if weapon.shows_hero():
 		var swings := in_hand and weapon.hand_scene != null
-		var hero := (weapon.hand_scene if swings else weapon.hero_scene).instantiate() as Node3D
+		var scene := weapon.hand_scene if swings else weapon.hero_scene
+		if second and weapon.off_hand_scene != null:
+			scene = weapon.off_hand_scene
+		var hero := scene.instantiate() as Node3D
 		hero.name = "Hero"
 		var roll := Basis(Vector3.UP, deg_to_rad(weapon.hero_roll_degrees))
 		hero.transform.basis = HERO_BASIS * roll * hero.transform.basis

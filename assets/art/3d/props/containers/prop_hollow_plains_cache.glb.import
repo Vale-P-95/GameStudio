@@ -121,6 +121,16 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
 },
+"M_plainsoil": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/plainsoil.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/plainsoil.tres"
+},
+"M_plainstraw": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/plainstraw.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/plainstraw.tres"
+},
 "M_rawclay": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/rawclay.tres",

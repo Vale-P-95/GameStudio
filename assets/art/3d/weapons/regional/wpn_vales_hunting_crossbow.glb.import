@@ -41,6 +41,51 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"M_bronze": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
+},
+"M_cord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
+},
+"M_horn": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
+},
+"M_jadecloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadecloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/jadecloth.tres"
+},
+"M_jadesilk": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
+},
+"M_leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+},
+"M_sinew": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/sinew.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/sinew.tres"
+},
+"M_slatesteel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/slatesteel.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/slatesteel.tres"
+},
+"M_tarred": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarred.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/tarred.tres"
+},
 "M_valewood": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/valewood.tres",
@@ -50,51 +95,6 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
-},
-"M_bronze": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
-},
-"M_jadecloth": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadecloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/jadecloth.tres"
-},
-"M_cord": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
-},
-"M_slatesteel": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/slatesteel.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/slatesteel.tres"
-},
-"M_horn": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
-},
-"M_sinew": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/sinew.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/sinew.tres"
-},
-"M_tarred": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarred.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/tarred.tres"
-},
-"M_leather": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
-},
-"M_jadesilk": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
 }
 }
 }

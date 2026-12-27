@@ -4,15 +4,53 @@ extends Control
 
 ## The land a new game starts in (I-153).
 const START_LAND := "res://src/levels/stillmere/stillmere_world.tscn"
-## Lands offered only to debug builds, as translation key and scene.
+## Lands offered only to debug builds, as translation key and scene; a land with a village
+## adds the open point in its middle (x, z) and the way Wren looks there, in degrees.
 const TEST_LANDS: Array[Array] = [
-	["UI.TRAVEL.LAND.STILLMERE", "res://src/levels/stillmere/stillmere_world.tscn"],
-	["UI.TRAVEL.LAND.CEDAR_DEEP", "res://src/levels/cedar_deep/cedar_deep_world.tscn"],
-	["UI.TRAVEL.LAND.HOLLOW_PLAINS", "res://src/levels/hollow_plains/hollow_plains_world.tscn"],
-	["UI.TRAVEL.LAND.NARROWS", "res://src/levels/narrows/narrows_world.tscn"],
-	["UI.TRAVEL.LAND.EIGHT_VALES", "res://src/levels/eight_vales/eight_vales_world.tscn"],
-	["UI.TRAVEL.LAND.SCRIVENHOLD", "res://src/levels/scrivenhold/scrivenhold_world.tscn"],
-	["UI.TRAVEL.LAND.FLOE", "res://src/levels/floe/floe_world.tscn"],
+	[
+		"UI.TRAVEL.LAND.STILLMERE",
+		"res://src/levels/stillmere/stillmere_world.tscn",
+		Vector2(-200, 80),
+		89.0,
+	],
+	[
+		"UI.TRAVEL.LAND.CEDAR_DEEP",
+		"res://src/levels/cedar_deep/cedar_deep_world.tscn",
+		Vector2(-25.5, 404),
+		-12.0,
+	],
+	[
+		"UI.TRAVEL.LAND.HOLLOW_PLAINS",
+		"res://src/levels/hollow_plains/hollow_plains_world.tscn",
+		Vector2(-310, 80),
+		90.0,
+	],
+	[
+		"UI.TRAVEL.LAND.NARROWS",
+		"res://src/levels/narrows/narrows_world.tscn",
+		Vector2(35.5, 7),
+		-11.0,
+	],
+	[
+		"UI.TRAVEL.LAND.EIGHT_VALES",
+		"res://src/levels/eight_vales/eight_vales_world.tscn",
+		Vector2(9, 1.2),
+		-2.0,
+	],
+	[
+		"UI.TRAVEL.LAND.SCRIVENHOLD",
+		"res://src/levels/scrivenhold/scrivenhold_world.tscn",
+		Vector2(1.5, 4),
+		0.0,
+	],
+	[
+		"UI.TRAVEL.LAND.FLOE",
+		"res://src/levels/floe/floe_world.tscn",
+		Vector2(3, 33),
+		6.0,
+	],
+	["UI.TRAVEL.LAND.WYRMCREST", "res://src/levels/sentina/sentina_exterior.tscn"],
+	["UI.TRAVEL.LAND.WYRMCREST_DEEP", "res://src/levels/sentina/sentina_graybox.tscn"],
 	["UI.MENU.RANGE", "res://src/levels/test_range/test_range.tscn"],
 ]
 
@@ -96,8 +134,8 @@ func _ask_new_game() -> void:
 
 
 ## Loads the land at `path`, ready to play, in place of the menu. Wren starts at
-## `spot` when given, else where the land puts her.
-func enter(path: String, spot: Variant = null) -> void:
+## `spot` when given, else where the land puts her (see PlayKit.open_land).
+func enter(path: String, spot: Variant = null, view := NAN) -> void:
 	if _loading:
 		return
 	_loading = true
@@ -105,7 +143,7 @@ func enter(path: String, spot: Variant = null) -> void:
 	# Two frames, so the note is on screen before the land is built.
 	await get_tree().process_frame
 	await get_tree().process_frame
-	fade.lift_over(PlayKit.open_land(get_tree(), path, spot))
+	fade.lift_over(PlayKit.open_land(get_tree(), path, spot, view))
 	queue_free()
 
 
@@ -162,5 +200,8 @@ func _test_lands(column: VBoxContainer) -> void:
 	var line := HFlowContainer.new()
 	column.add_child(line)
 	for land in TEST_LANDS:
-		var button := MenuSheet.button(line, land[0], enter.bind(land[1]))
+		var go := enter.bind(land[1])
+		if land.size() > 2:
+			go = enter.bind(land[1], land[2], land[3])
+		var button := MenuSheet.button(line, land[0], go)
 		button.add_theme_font_size_override("font_size", roundi(UiKit.px(24)))

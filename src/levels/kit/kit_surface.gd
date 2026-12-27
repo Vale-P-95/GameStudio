@@ -28,6 +28,13 @@ static var _copies: Array[ShaderMaterial] = []
 static var _place := ""
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_cache.clear()
+	_copies.clear()
+	_limestone.clear()
+
+
 ## Tints the bare stone of every kit piece, the ones already made included. Each land sets its own
 ## before it places anything (1, 1, 1 keeps the colour of the atlas).
 static func set_stone_tint(tint: Vector3) -> void:

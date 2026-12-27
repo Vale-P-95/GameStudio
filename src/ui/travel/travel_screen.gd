@@ -9,6 +9,11 @@ signal chosen(refuge: Dictionary)
 
 ## A refuge closer than this to Wren is the one she is at (m).
 const HERE := 12.0
+## The scenes of the castle are not named after their land.
+const CASTLE_LANDS: Dictionary[String, String] = {
+	LandPassages.CASTLE: "UI.TRAVEL.LAND.WYRMCREST",
+	LandPassages.BILGE: "UI.TRAVEL.LAND.WYRMCREST_DEEP",
+}
 
 var _refuges: Array[Dictionary] = []
 var _stores: Stores
@@ -61,6 +66,8 @@ func name_of(refuge: Dictionary) -> String:
 
 ## Translation key of the land at `scene_path`.
 static func land_key(scene_path: String) -> String:
+	if CASTLE_LANDS.has(scene_path):
+		return CASTLE_LANDS[scene_path]
 	return "UI.TRAVEL.LAND." + scene_path.get_file().trim_suffix("_world.tscn").to_upper()
 
 

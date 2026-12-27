@@ -46,10 +46,10 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 },
-"M_leather": {
+"M_brass": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/brass.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/brass.tres"
 },
 "M_cord": {
 "use_external/enabled": true,
@@ -61,10 +61,10 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/iron.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/iron.tres"
 },
-"M_brass": {
+"M_leather": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/brass.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/brass.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
 }
 }
 }
