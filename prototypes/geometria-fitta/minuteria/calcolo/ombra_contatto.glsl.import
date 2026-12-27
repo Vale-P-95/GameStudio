@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://qr26c7n3r2an"
+path="res://.godot/imported/ombra_contatto.glsl-3b5c0ab016412d03cb26020fe0fc7c4c.res"
+
+[deps]
+
+source_file="res://calcolo/ombra_contatto.glsl"
+dest_files=["res://.godot/imported/ombra_contatto.glsl-3b5c0ab016412d03cb26020fe0fc7c4c.res"]
+
+[params]
+

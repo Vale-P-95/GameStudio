@@ -24,6 +24,7 @@ CORRIDOR = 1.25                  # mezza larghezza libera dei sentieri (m)
 CRUST = 0.26                     # spessore della roccia accanto a scala e scivolo (m)
 SINK = 0.10                      # dove la roccia finisce scende sotto il terreno: nessun bordo tagliato
 LIP = 0.55                       # sporgenza della zolla sul ciglio
+TURF = 0.55                      # quanto la zolla di una cengia copre la roccia sotto (m)
 
 
 def smoothstep(a, b, x):
@@ -47,6 +48,16 @@ def cells(points, box, side, rng):
     seeds = seeds * side + [X0 - 2 * side, Z0 - 2 * side]
     near, index = cKDTree(seeds).query(points, k=2, workers=-1)
     return index[:, 0], near[:, 1] - near[:, 0], len(seeds)
+
+
+def blocks(points, side, tall, rng):
+    """Massi irregolari nello spazio, alti `tall` volte il lato: indice, distanza dal bordo e numero dei massi."""
+    q = points / [side, side * tall, side]
+    low = np.floor(q.min(0)) - 2
+    size = (np.ceil(q.max(0)) - low).astype(int) + 3
+    grid = np.stack(np.meshgrid(*(np.arange(n) for n in size), indexing="ij"), -1).reshape(-1, 3) + low
+    near, index = cKDTree(grid + rng.uniform(-0.40, 0.40, grid.shape)).query(q, k=2, workers=-1)
+    return index[:, 0], (near[:, 1] - near[:, 0]) * side, len(grid)
 
 
 def write_glb(path, pos, nrm, col, idx):
@@ -117,7 +128,13 @@ def sculpt(name, place, land, half, out_dir, seed):
     `land` e' la heightmap in metri, `half` meta' del suo lato. `place`: box (x0, x1, z0, z1); out, sporgenza delle
     lastre (min, max); paths, sentieri da lasciare liberi; ramps, liste di punti [x, z, quota] di scale; slides,
     scivoli (testa, piede, quota in testa, dislivello); falls, salti d'acqua (x, z, mezza larghezza, mezza profondita'
-    e, facoltative, le due quote fra cui vale: serve anche alle grotte).
+    e, facoltative, le due quote fra cui vale: serve anche alle grotte); round, facoltativo, al posto delle lastre
+    verticali massi arrotondati: dict(side, tall, bulge, chips), lato, altezza su lato, pancia (m) e lato delle scaglie;
+    broad, facoltativo, lastroni larghi rotti a cenge d'erba: dict(cell, chips, step, lip, shelf), lato del lastrone e
+    delle scaglie, altezze (min, max) fra una cengia e l'altra, sporgenza della zolla sul ciglio e delle cenge (m).
+    Un dosso con una grotta, che la heightmap non puo' dire: skin(gx, gz, h) = quota della pelle, solid(pieno, xs, ys, zs) =
+    il pieno senza la grotta, dressed(gx, gz) = dove c'e' roccia anche se in piano,
+    shade(x, y, z) = ombra dipinta, da 0 a 1.
     """
     rng = np.random.default_rng(seed)
     box = place["box"]
@@ -125,14 +142,22 @@ def sculpt(name, place, land, half, out_dir, seed):
     xs, zs = np.arange(X0, X1, STEP), np.arange(Z0, Z1, STEP)
     gx, gz = np.meshgrid(xs, zs, indexing="ij")
     h = nd.map_coordinates(land, [gz + half, gx + half], order=1).astype(np.float32)
+    ground = h
+    if "skin" in place:                                                        # un dosso aggiunto al terreno (vedi `solid` e `dressed`)
+        h = place["skin"](gx, gz, h).astype(np.float32)
     slope = np.hypot(*np.gradient(nd.gaussian_filter(h, 1.0), STEP))
-    wall = nd.gaussian_filter(nd.binary_dilation(slope > STEEP, iterations=3).astype(np.float32), 2.0)
+    steep = slope > STEEP
+    if "dressed" in place:
+        steep = steep | place["dressed"](gx, gz)
+    wall = nd.gaussian_filter(nd.binary_dilation(steep, iterations=3).astype(np.float32), 2.0)
     wall *= smoothstep(Z0, Z0 + 6, gz) * smoothstep(Z1, Z1 - 6, gz) * smoothstep(X0, X0 + 6, gx) * smoothstep(X1, X1 - 6, gx)
     rim = nd.gaussian_filter(nd.maximum_filter(h, int(9 / STEP)), 4.0)
     used = wall > 0.05
     ys = np.arange(h[used].min() - 1.5, h[used].max() + 2.0, STEP)
 
     solid = ys[None, :, None] < h[:, None, :]
+    if "solid" in place:                                                       # una grotta: la forma non sta piu' in una heightmap
+        solid = place["solid"](solid, xs, ys, zs) | (ys[None, :, None] < ground[:, None, :])
     far = 4.0 / STEP
     sdf = np.clip(nd.distance_transform_edt(solid), 0, far) - np.clip(nd.distance_transform_edt(~solid), 0, far)
     sdf = nd.gaussian_filter(sdf.astype(np.float32), 1.0) * STEP
@@ -174,23 +199,60 @@ def sculpt(name, place, land, half, out_dir, seed):
     warped = np.stack([x + bend * 1.1 + (y - top) * 0.10, z + np.roll(bend, 977) * 0.4 + bend * 0.7], 1)
     push = np.zeros(len(x), np.float32)
     crack = np.zeros(len(x), np.float32)
-    slab, edge, count = cells(warped, box, SLABS["cell"], rng)
-    ends = rng.uniform(1.0, 15.0, count)[slab]                                   # la lastra si spezza a questa quota sotto il ciglio
-    reach = rng.uniform(*place["out"], count)[slab]
-    tilt = rng.uniform(-0.25, 0.25, count)[slab] * (x + z - np.round((x + z) / 4) * 4)
-    broken = smoothstep(-0.25, 0.25, (top - y) - ends - tilt)
-    push += reach * (0.30 + 0.70 * broken)
-    split = 1 - smoothstep(0.04, 0.38, edge)
-    push -= split * SLABS["crack"]
-    crack = np.maximum(crack, split)
-    chip, edge, chips = cells(np.stack([warped[:, 0], warped[:, 1]], 1) + (y // 2.6)[:, None] * 0.37, box, CHIPS["cell"], rng)
-    push += rng.uniform(*CHIPS["out"], chips)[chip]
-    split = 1 - smoothstep(0.02, 0.20, edge)
-    push -= split * CHIPS["crack"]
-    crack = np.maximum(crack, split * 0.6)
-    push = np.maximum(push + fine * 0.10, 0.34 + fine * 0.04)
-    lip = np.exp(-((top - y - 0.45) / 0.55) ** 2)
-    push = push * (1 - 0.75 * lip) + lip * (LIP + 0.30 * bend)
+    shape = place.get("round")
+    broad = place.get("broad")
+    turf = np.zeros(len(x), np.float32)
+    if broad:                                                                    # contrafforti larghi, ognuno rotto in due o tre cenge
+        slab, edge, count = cells(warped, box, broad["cell"], rng)
+        side = broad["cell"]
+        reach = rng.uniform(*place["out"], count)
+        push += 0.45 * reach[slab]
+        push -= 0.55 * (1 - np.sqrt(np.clip(edge / (side * 0.5), 0, 1)))        # il lastrone ha il petto tondo
+        below = (top - y) + 0.35 * bend + rng.uniform(-0.10, 0.10, count)[slab] * (x + z - np.round((x + z) / 6) * 6)
+        level = np.zeros(count)
+        for n in range(3):                                                       # ogni cengia spinge fuori la roccia che le sta sotto
+            level = level + rng.uniform(*broad["step"], count)
+            grow = rng.uniform(0.35, 1.0, count) * broad["shelf"]
+            under = below - level[slab]
+            push += grow[slab] * smoothstep(-0.12, 0.30, under)
+            ledge = np.exp(-(np.maximum(under - 0.25, 0) / TURF) ** 2) * smoothstep(-0.30, 0.0, under)
+            turf = np.maximum(turf, ledge)
+            push += 0.22 * ledge                                                 # la zolla fa da grondaia
+        split = 1 - smoothstep(0.05, 0.60, edge)
+        push -= split * 0.95 * (1 - 0.6 * turf)
+        crack = np.maximum(crack, split * (1 - 0.7 * turf))
+        # facce minori dentro il lastrone: lunghe e verticali, poi spaccate di traverso
+        chip, edge, chips = cells(warped + (y // 4.1)[:, None] * 0.41, box, broad["chips"], rng)
+        push += rng.uniform(-0.22, 0.42, chips)[chip] * (1 - turf)
+        split = 1 - smoothstep(0.02, 0.26, edge)
+        push -= split * 0.26 * (1 - turf)
+        crack = np.maximum(crack, split * 0.7 * (1 - turf))
+    elif shape:                                                                    # massi con la pancia, spaccati anche di traverso
+        spots = np.stack([warped[:, 0], y + fine * 0.10, warped[:, 1]], 1)
+        slab, edge, count = blocks(spots, shape["side"], shape["tall"], rng)
+        push += rng.uniform(*place["out"], count)[slab] - shape["bulge"] * (1 - np.sqrt(np.clip(edge / (shape["side"] * 0.55), 0, 1)))
+        crack = np.maximum(crack, 1 - smoothstep(0.05, 0.42, edge))
+        chip, edge, chips = blocks(spots, shape["chips"], shape["tall"], rng)
+        push += rng.uniform(-0.06, 0.16, chips)[chip] - 0.10 * (1 - smoothstep(0.0, 0.16, edge))
+        crack = np.maximum(crack, 0.45 * (1 - smoothstep(0.02, 0.14, edge)))
+    else:
+        slab, edge, count = cells(warped, box, SLABS["cell"], rng)
+        ends = rng.uniform(1.0, 15.0, count)[slab]                                   # la lastra si spezza a questa quota sotto il ciglio
+        reach = rng.uniform(*place["out"], count)[slab]
+        tilt = rng.uniform(-0.25, 0.25, count)[slab] * (x + z - np.round((x + z) / 4) * 4)
+        broken = smoothstep(-0.25, 0.25, (top - y) - ends - tilt)
+        push += reach * (0.30 + 0.70 * broken)
+        split = 1 - smoothstep(0.04, 0.38, edge)
+        push -= split * SLABS["crack"]
+        crack = np.maximum(crack, split)
+        chip, edge, chips = cells(np.stack([warped[:, 0], warped[:, 1]], 1) + (y // 2.6)[:, None] * 0.37, box, CHIPS["cell"], rng)
+        push += rng.uniform(*CHIPS["out"], chips)[chip]
+        split = 1 - smoothstep(0.02, 0.20, edge)
+        push -= split * CHIPS["crack"]
+        crack = np.maximum(crack, split * 0.6)
+    push = np.maximum(push + fine * 0.10, (0.28 if shape else 0.34) + fine * 0.04)
+    lip = np.exp(-((top - y - 0.45) / (0.8 if broad else 0.55)) ** 2)
+    push = push * (1 - 0.75 * lip) + lip * ((broad["lip"] if broad else LIP) + 0.30 * bend)
     field = sdf.copy()
     push = np.minimum(push, tight)
     field[band] += push * here * upright
@@ -200,6 +262,8 @@ def sculpt(name, place, land, half, out_dir, seed):
     pos, faces, _, _ = marching_cubes(field, 0.0)
     cell = np.clip(np.round(pos).astype(int), 0, np.array(field.shape) - 1)
     out = nd.map_coordinates(sdf, pos.T, order=1) < 0.08                          # davanti al terreno, non dentro
+    if "solid" in place:                                                       # volta e cima del dosso: in piano, ma il terreno non c'e'
+        out |= ys[0] + pos[:, 1] * STEP > nd.map_coordinates(ground, pos[:, [0, 2]].T, order=1) + 0.35
     inside = nd.map_coordinates(wall, pos[:, [0, 2]].T, order=1) > 0.02
     keep = (out & inside)[faces].any(1) & inside[faces].all(1)
     faces = faces[keep]
@@ -209,12 +273,19 @@ def sculpt(name, place, land, half, out_dir, seed):
     maps[0][band] = rng.random(count)[slab] * 0.7 + rng.random(chips)[chip] * 0.3
     maps[1][band] = crack * here
     maps[2][band] = np.clip(0.5 + 0.5 * bend, 0, 1) * smoothstep(9.0, 0.0, top - y) * 0.75 + lip
+    if shape:                                                                    # zolla folta sul ciglio, che cola fra i massi
+        maps[2][band] = lip * 1.2 + smoothstep(2.6, 0.2, top - y) * np.clip(0.35 + 0.8 * bend, 0, 1) * 1.1
+    if broad:                                                                    # l'erba cola dal ciglio e dalle cenge a lingue disuguali
+        hang = smoothstep(0.9 + 1.8 * np.clip(0.5 + bend, 0, 1), 0.1, top - y)
+        maps[2][band] = np.maximum(lip, hang) * 1.4 + turf * np.clip(0.9 + 0.8 * bend, 0.2, 1) * 1.4
     tone, cavity, damp = (nd.map_coordinates(m, pos.T, order=1) for m in maps)
     hollow = nd.gaussian_filter(field, 2.5) - field
     cavity = np.clip(cavity * 0.8 + smoothstep(0.05, 0.45, nd.map_coordinates(hollow, pos.T, order=1) * -1) * 0.0
                      + smoothstep(0.05, 0.40, nd.map_coordinates(nd.gaussian_filter(field, 2.5), pos.T, order=1)) * 0.6, 0, 1)
     moss = np.clip(damp * 0.55 + smoothstep(0.35, 0.8, nrm[:, 1]) * 0.9, 0, 1)
     world = np.stack([X0 + pos[:, 0] * STEP, ys[0] + pos[:, 1] * STEP, Z0 + pos[:, 2] * STEP], 1)
+    if "shade" in place:                                                       # dentro la grotta la roccia sta in ombra
+        cavity = np.maximum(cavity, place["shade"](world[:, 0], world[:, 1], world[:, 2]))
     colour = np.stack([tone, cavity, moss, np.ones_like(tone)], 1).clip(0, 1) * 255
 
     a, b, c = (world[faces[:, i]] for i in range(3))

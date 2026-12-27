@@ -1,6 +1,7 @@
 """Builds the small ambient animals and exports one GLB each.
 
 Run: python tools/blender/wildlife.py [out_dir] [sheet.png]  (needs bpy 5.3).
+WILDLIFE_ONLY=crab,kite_fly in the environment builds just those, leaving other GLBs alone.
 Every animal is one mesh, one material, colours in "Col", facing +Y (Godot -Z).
 
 Rig data for the vertex shader, as read from the exported glTF:
@@ -16,10 +17,12 @@ import sys
 
 import bpy
 from mathutils import Euler, Vector, noise
+from mathutils.bvhtree import BVHTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "assets/art/3d/wildlife")
 SHEET = sys.argv[2] if len(sys.argv) > 2 else ""
+ONLY = {n.strip() for n in os.environ.get("WILDLIFE_ONLY", "").split(",") if n.strip()}
 
 BODY, WING, TAIL, HEAD, FORE, HIND = range(6)
 
@@ -422,28 +425,27 @@ def squirrel():
     return a
 
 
-def hare():
-    a = Animal(0.2, 38)
-    back, dark = (0.165, 0.105, 0.058), (0.06, 0.042, 0.030)
-    flank, belly = (0.30, 0.205, 0.11), (0.55, 0.50, 0.40)
+def hare_shape(back, dark, flank, belly, ear, mottle=0.2, fleck=1.4, light=False):
+    """The crouching hare; `light` drops sides where the outline does not need them."""
+    a = Animal(mottle, 38)
 
     def coat(p, up):
         c = mix(belly, flank, step(-0.65, -0.2, up))
         c = mix(c, back, step(0.1, 0.65, up))
-        return mix(c, dark, max(grain(p, 75), 0) * step(0.0, 0.6, up) * 1.4)
+        return mix(c, dark, max(grain(p, 75), 0) * step(0.0, 0.6, up) * fleck)
 
     a.tube([(V(0, -0.185, 0.095), 0.020, 0.022), (V(0, -0.155, 0.110), 0.066, 0.075),
             (V(0, -0.095, 0.130), 0.083, 0.094), (V(0, -0.020, 0.130), 0.070, 0.084),
             (V(0, 0.055, 0.135), 0.057, 0.069), (V(0, 0.100, 0.172), 0.042, 0.048),
             (V(0, 0.125, 0.205), 0.033, 0.036)],
-           9, coat, [(BODY, 0)] * 4 + [(HEAD, 0.0), (HEAD, 0.5), (HEAD, 0.9)], sub=2)
+           7 if light else 9, coat, [(BODY, 0)] * 4 + [(HEAD, 0.0), (HEAD, 0.5), (HEAD, 0.9)], sub=2)
     a.tube([(V(0, 0.095, 0.208), 0.012, 0.012), (V(0, 0.118, 0.220), 0.040, 0.042),
             (V(0, 0.155, 0.225), 0.043, 0.044), (V(0, 0.192, 0.212), 0.029, 0.031),
             (V(0, 0.219, 0.197), 0.018, 0.019), (V(0, 0.230, 0.192), 0.005, 0.006)],
-           9, lambda p, up: mix(belly, coat(p, up), step(-0.55, -0.1, up)), (HEAD, 1.0))
+           8 if light else 9, lambda p, up: mix(belly, coat(p, up), step(-0.55, -0.1, up)), (HEAD, 1.0))
     a.eye(V(0, 0.2275, 0.196), (0, 1, 0.15), 0.0075, (0.10, 0.045, 0.035), glint=False, sides=5)
     for s in (-1, 1):
-        a.eye(V(s * 0.0385, 0.164, 0.234), (s, 0.3, 0.12), 0.0115, (0.20, 0.085, 0.012), sides=7)
+        a.eye(V(s * 0.0385, 0.164, 0.234), (s, 0.3, 0.12), 0.0115, (0.20, 0.085, 0.012), sides=6 if light else 7)
         root = V(s * 0.017, 0.130, 0.255)
         lean = V(s * 0.030, -0.062, 0.135)
         width = V(0.017, -s * 0.012, 0)
@@ -451,25 +453,36 @@ def hare():
                  (root + lean * 0.62 + V(0, 0.006, 0), width * 1.02),
                  (root + lean * 0.86, width * 0.68), (root + lean, V(0, 0, 0))]
         a.blade(spine, (s * 0.7, 1, 0.45),
-                lambda j, c, q: dark if j >= 3 else ((0.34, 0.19, 0.14) if c == 0 else flank),
+                lambda j, c, q: dark if j >= 3 else (ear if c == 0 else flank),
                 (HEAD, 1.0), thick=-0.005,
-                under=lambda j, c, q: dark if j >= 3 else back)
+                under=lambda j, c, q: dark if j >= 3 else back, lean=light)
         # great folded haunch and long hind foot
         a.tube([(V(s * 0.048, -0.178, 0.100), 0.014, 0.022), (V(s * 0.070, -0.135, 0.100), 0.036, 0.068),
                 (V(s * 0.077, -0.085, 0.090), 0.034, 0.064), (V(s * 0.072, -0.042, 0.064), 0.022, 0.038),
                 (V(s * 0.064, -0.028, 0.042), 0.010, 0.014)],
-               10, coat, lambda p: (HIND, 0.45 * step(0.15, 0.04, p.z)))
+               6 if light else 10, coat, lambda p: (HIND, 0.45 * step(0.15, 0.04, p.z)))
         limb(a, [(V(s * 0.064, -0.135, 0.030), 0.024), (V(s * 0.068, -0.070, 0.019), 0.018),
                  (V(s * 0.070, 0.005, 0.014), 0.015), (V(s * 0.071, 0.030, 0.010), 0.008)],
-             5, shaded(flank, belly), HIND, 0.55)
+             4 if light else 5, shaded(flank, belly), HIND, 0.55)
         limb(a, [(V(s * 0.038, 0.055, 0.125), 0.028), (V(s * 0.038, 0.078, 0.066), 0.017),
                  (V(s * 0.036, 0.096, 0.018), 0.012), (V(s * 0.036, 0.120, 0.010), 0.010)],
-             6, shaded(flank, belly, -0.7, 0.0), FORE)
+             5 if light else 6, shaded(flank, belly, -0.7, 0.0), FORE)
     a.tube([(V(0, -0.172, 0.118), 0.018, 0.018), (V(0, -0.205, 0.138), 0.027, 0.027),
-            (V(0, -0.224, 0.160), 0.010, 0.010)], 8,
-           lambda p, up: dark if p.z > 0.158 else belly,
+            (V(0, -0.224, 0.160), 0.010, 0.010)], 6 if light else 8,
+           lambda p, up: dark if p.z > 0.158 and not light else belly,
            lambda p: (TAIL, (-0.172 - p.y) / 0.052))
     return a
+
+
+def hare():
+    return hare_shape((0.165, 0.105, 0.058), (0.06, 0.042, 0.030), (0.30, 0.205, 0.11),
+                      (0.55, 0.50, 0.40), (0.34, 0.19, 0.14))
+
+
+def snow_hare():
+    """Winter coat: cream white all over, only the ear tips stay black."""
+    return hare_shape((0.57, 0.54, 0.46), (0.020, 0.018, 0.018), (0.66, 0.63, 0.55),
+                      (0.74, 0.72, 0.66), (0.50, 0.34, 0.27), mottle=0.07, fleck=0.10, light=True)
 
 
 # --- insects ----------------------------------------------------------------
@@ -788,8 +801,622 @@ def duck():
     return a
 
 
+# --- closed wings, tails and feathers ----------------------------------------
+
+def loft(a, rings, paint, rig, spikes=None, spike_side=-1):
+    """Closed skin through rings of equal size, one colour per facet.
+
+    A ring of one point closes that end, any other end gets a flat cap. paint(i, k) colours
+    side k between rings i and i + 1. spikes = {i: point} pulls that side out to a point, for
+    feather tips. The winding follows the enclosed volume, so normals always face outwards.
+    """
+    rows = [[a.vert(p, rig(Vector(p))) for p in ring] for ring in rings]
+    size, faces = max(len(row) for row in rows), []
+    for i, (p, q) in enumerate(zip(rows, rows[1:])):
+        for k in range(size):
+            j, colour = (k + 1) % size, paint(i, k)
+            if len(p) == 1:
+                faces.append(((p[0], q[k], q[j]), colour))
+            elif len(q) == 1:
+                faces.append(((p[k], q[0], p[j]), colour))
+            elif spikes and k == spike_side and i in spikes:
+                tip = a.vert(spikes[i], rig(Vector(spikes[i])))
+                rim = (p[k], q[k], q[j], p[j])
+                faces += [((rim[n], rim[(n + 1) % 4], tip), colour) for n in range(4)]
+            else:
+                faces.append(((p[k], q[k], q[j], p[j]), colour))
+    if len(rows[0]) > 1:
+        faces.append((tuple(rows[0]), paint(0, 0)))
+    if len(rows[-1]) > 1:
+        faces.append((tuple(reversed(rows[-1])), paint(len(rows) - 2, 0)))
+    volume = 0.0
+    for ids, _ in faces:
+        for i in range(1, len(ids) - 1):
+            volume += a.verts[ids[0]].dot(a.verts[ids[i]].cross(a.verts[ids[i + 1]]))
+    for ids, colour in faces:
+        a.face(ids if volume > 0 else ids[::-1], [colour] * len(ids))
+
+
+def quill(a, root, tip, half, thick, colour, rig, twist=0.0, tipped=None):
+    """One stiff feather: a flat closed blade, `half` wide, lying level.
+
+    twist lifts one edge like a slat, so that neighbours overlap without touching.
+    """
+    root, tip = Vector(root), Vector(tip)
+    along = (tip - root).normalized()
+    side = V(0, 0, 1).cross(along).normalized()
+    slat = V(0, 0, twist * (1 if side.y > 0 else -1))
+    up = V(0, 0, thick)
+    rings = [[c + d * half * w, c + up * w, c - d * half * w]
+             for c, d, w in ((root, side, 0.8), (root.lerp(tip, 0.72), side + slat, 1.0))] + [[tip]]
+    loft(a, rings, lambda i, k: (tipped or colour) if i else colour, rig)
+
+
+def spread_wing(a, stations, top, below, hinge, half, z, paint, camber=0.075, edge=0.0012,
+                scallop=0.0, fingers=(), finger=None):
+    """Both outstretched wings, level, with a cambered closed section.
+
+    stations are (x, leading y, trailing y) from the hinge outwards; top and below list the
+    chord fractions where the skin has an edge. paint(i, chord, is_top) gives facet colours.
+    fingers are (root x, root y, tip x, tip y, half width) of the parted primaries.
+    """
+    def rig(q):
+        return (WING, (abs(q.x) - hinge) / (half - hinge))
+
+    def arch(t):
+        return (t / 0.28) ** 0.6 if t < 0.28 else 1.0 - ((t - 0.28) / 0.72) ** 1.4
+
+    chords = list(top) + list(below)[::-1]
+    for s in (-1, 1):
+        rings = []
+        for x, lead, trail in stations:
+            chord = lead - trail
+            ring = [V(s * x, lead - chord * t, z + camber * chord * arch(t) + edge * (t > 0.99))
+                    for t in top]
+            ring += [V(s * x, lead - chord * t,
+                       z + camber * chord * (0.42 * arch(t) - 0.40 * math.sin(math.pi * t) ** 0.5
+                                             * (1.0 - t)) - edge)
+                     for t in reversed(below)]
+            rings.append(ring)
+
+        def skin(i, k):
+            j = (k + 1) % len(chords)
+            fore = 0.0 if j == 0 else chords[j]
+            return paint(i, (chords[k] + fore) / 2, k < len(top))
+
+        spikes = {}
+        if scallop:
+            for i, (p, q) in enumerate(zip(stations, stations[1:])):
+                spikes[i] = V(s * (p[0] * 0.35 + q[0] * 0.65),
+                              p[2] * 0.35 + q[2] * 0.65 - scallop, z)
+        loft(a, rings, skin, rig, spikes, len(top) - 1)
+        for x0, y0, x1, y1, w in fingers:  # rooted between the two skins of the hand
+            lead, trail = stations[-1][1:]
+            root_z = z + camber * (lead - trail) * 0.62 * arch(min(max((lead - y0) / (lead - trail), 0.12), 0.9))
+            quill(a, V(s * x0, y0, root_z), V(s * x1, y1, z + camber * w), w,
+                  max(w * 0.12, 0.0012), finger[0], rig, 0.16, finger[1])
+
+
+def fan_tail(a, root, ends, rows, paint, half_root, thick, scallop, pitch=None):
+    """A closed tail fan. ends are the (x, y) corners of the feather ends, left to right,
+    seen from the root; rows the length fractions with an edge. paint(feather, row, is_top)."""
+    root = Vector(root)
+    reach = max(-y for _, y in ends)
+    turn = pitch or Euler((0, 0, 0)).to_matrix()
+    n = len(ends) - 1
+
+    def rig(q):
+        return (TAIL, (turn.inverted() @ (q - root)).y / -reach)
+
+    rings = []
+    for i, (x, y) in enumerate(ends):
+        side = i / n * 2 - 1
+        ring = []
+        for sign, order in ((1, rows), (-1, rows[::-1])):
+            for t in order:
+                arch = (1 - side * side) * thick * (2.2 - t) + sign * thick * 0.5
+                ring.append(turn @ V(side * half_root * (1 - t) + x * t, y * t, arch) + root)
+        rings.append(ring)
+    spikes = {}
+    for i, (p, q) in enumerate(zip(ends, ends[1:])):
+        spikes[i] = turn @ V((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - scallop, thick * 0.8) + root
+    last = len(rows) - 1
+    loft(a, rings, lambda i, k: paint(i, min(k, last - 1) if k <= last else max(2 * last - k, 0),
+                                      k <= last), rig, spikes, last)
+
+
+def flank(a, s, y, z, inside=0.0):
+    """x of the skin built so far, seen from side s at (y, z), or None beside it."""
+    tree = BVHTree.FromPolygons(a.verts, a.faces)
+    hit = tree.ray_cast(V(s, y, z), V(-s, 0, 0))[0]
+    return None if hit is None else abs(hit.x) - inside
+
+
+def closed_wing(a, path, paint, bulge, weight=(0.0, 1.0)):
+    """A folded wing laid on each flank: path of (y, centre z, half height, least x).
+
+    paint(i, row) with row 0 upper, 1 middle, 2 lower. Its rims lie just proud of the body.
+    """
+    first, last = path[0][0], path[-1][0]
+
+    def rig(q):
+        t = (first - q.y) / (first - last)
+        return (WING, weight[0] + (weight[1] - weight[0]) * step(0, 1, t))
+
+    sides = []
+    for s in (-1, 1):  # measure both flanks before the first wing covers them
+        rings = []
+        for y, z, h, least in path:
+            if h <= 0:
+                rings.append([V(s * least, y, z)])
+                continue
+            ring = []
+            for up, out in ((1.0, 0.45), (0.58, 1.05), (-0.5, 0.9), (-1.0, 0.1)):
+                x = max(flank(a, s, y, z + h * up) or 0.0, least)
+                ring.append(V(s * (x + bulge * out), y, z + h * up))
+            ring.append(V(s * max(min(abs(p.x) for p in ring) - bulge, 0.001), y, z))
+            rings.append(ring)
+        sides.append(rings)
+    for rings in sides:
+        loft(a, rings, lambda i, k: paint(i, 0 if k == 4 else min(k, 2)), rig)
+
+
+def face_eyes(a, y, z, radius, iris, out=(1, 0.3, 0.1), sides=6, **more):
+    """An eye on each side of the head, set on the skin that is already there."""
+    xs = [flank(a, s, y, z, radius * 0.12) for s in (-1, 1)]
+    for s, x in zip((-1, 1), xs):
+        a.eye(V(s * x, y, z), (s * out[0], out[1], out[2]), radius, iris, sides=sides, **more)
+
+
+def bill(a, points, sides, colour, depth=1.0):
+    """A beak through (y, z, half width)."""
+    a.tube([(V(0, y, z), w, w * depth) for y, z, w in points], sides, colour, (HEAD, 1.0),
+           root_cap=False)
+
+
+def body_of(rows):
+    return [(V(0, y, z), w, h) for y, z, w, h in rows]
+
+
+def neck_rig(weights):
+    return [(HEAD, w) if w is not None else (BODY, 0.0) for w in weights]
+
+
+def standing_legs(a, x, hip, heel, toe_y, radius, colour, thigh, scale, thigh_z, sides=5):
+    """Feathered thigh, bare shank and foot; hip and heel are (y, z)."""
+    for s in (-1, 1):
+        foot = V(s * x, toe_y, 0.0019 * scale)
+        limb(a, [(V(s * x * 0.9, hip[0], hip[1]), radius * 3.2),
+                 (V(s * x, heel[0], heel[1]), radius * 1.25), (foot, radius)], sides,
+             lambda p, up: thigh if p.z > thigh_z else colour, HIND)
+        bird_foot(a, s * x, toe_y, 0.0019 * scale, colour, scale)
+
+
+# --- pigeon -------------------------------------------------------------------
+
+PG_GREY, PG_PALE, PG_SLATE = (0.225, 0.265, 0.325), (0.335, 0.375, 0.425), (0.085, 0.10, 0.135)
+PG_BAR, PG_PINK = (0.022, 0.024, 0.032), (0.42, 0.095, 0.085)
+PG_GREEN, PG_VIOLET = (0.030, 0.150, 0.095), (0.165, 0.055, 0.170)
+
+
+def pigeon_coat(neck, throat):
+    """neck and throat are points on the axis: the sheen lies between them."""
+    neck, throat = Vector(neck), Vector(throat)
+    axis = throat - neck
+
+    def coat(p, up):
+        t = (p - neck).dot(axis) / axis.length_squared
+        c = mix(PG_PALE, PG_GREY, step(-0.5, 0.3, up))
+        sheen = mix(PG_VIOLET, PG_GREEN, step(0.25, 0.6, t + 0.10 * grain(p, 90)))
+        c = mix(c, sheen, step(-0.12, 0.10, t))
+        return mix(c, PG_SLATE, step(0.95, 1.15, t))
+    return coat
+
+
+def pigeon_head(a, o):
+    a.tube(body_of([(o.y - 0.018, o.z - 0.002, 0.008, 0.008), (o.y - 0.004, o.z, 0.0200, 0.0205),
+                    (o.y + 0.014, o.z, 0.0190, 0.0190), (o.y + 0.029, o.z - 0.004, 0.0105, 0.0110),
+                    (o.y + 0.034, o.z - 0.006, 0.0050, 0.0050)]), 8,
+           lambda p, up: mix(PG_SLATE, PG_GREY, 0.45), (HEAD, 1.0))
+    a.tube([(o + V(0, 0.028, -0.001), 0.0050, 0.0042), (o + V(0, 0.037, -0.0025), 0.0046, 0.0036),
+            (o + V(0, 0.041, -0.005), 0.0015, 0.0012)], 4, flat((0.62, 0.60, 0.56)), (HEAD, 1.0))
+    bill(a, [(o.y + 0.029, o.z - 0.006, 0.0056), (o.y + 0.044, o.z - 0.0085, 0.0036),
+             (o.y + 0.054, o.z - 0.0135, 0.0004)], 6, flat((0.045, 0.042, 0.046)))
+    face_eyes(a, o.y + 0.010, o.z + 0.004, 0.0058, (0.62, 0.17, 0.015))
+
+
+def pigeon_tail_paint(_i, row, top):
+    return (PG_GREY if top else PG_SLATE, PG_BAR, PG_SLATE)[row]
+
+
+def pigeon_perched():
+    a = Animal(0.12, 70)
+    a.tube(body_of([(-0.098, 0.074, 0.010, 0.009), (-0.070, 0.083, 0.031, 0.027),
+                    (-0.020, 0.095, 0.049, 0.046), (0.028, 0.115, 0.050, 0.050),
+                    (0.056, 0.146, 0.035, 0.038), (0.066, 0.176, 0.0225, 0.0250),
+                    (0.0735, 0.207, 0.0200, 0.0205)]), 10,
+           pigeon_coat((0, 0.045, 0.138), (0, 0.068, 0.187)),
+           neck_rig([None, None, None, 0.0, 0.35, 0.8, 1.0]), sub=2)
+    pigeon_head(a, V(0, 0.076, 0.207))
+    closed_wing(a, [(0.062, 0.122, 0.010, 0.0), (0.040, 0.117, 0.030, 0.0), (0.004, 0.109, 0.034, 0.0),
+                    (-0.012, 0.106, 0.034, 0.0), (-0.031, 0.102, 0.032, 0.0),
+                    (-0.046, 0.099, 0.030, 0.020), (-0.066, 0.094, 0.025, 0.020),
+                    (-0.105, 0.084, 0.012, 0.014), (-0.150, 0.070, 0.0, 0.008)],
+                lambda i, row: PG_BAR if i in (2, 4) and row > 0 or i == 7 else
+                (PG_SLATE if i == 6 else PG_PALE if i < 6 else PG_GREY), 0.010)
+    fan_tail(a, (0, -0.080, 0.077), [(-0.026, -0.098), (-0.013, -0.103), (0, -0.105),
+                                     (0.013, -0.103), (0.026, -0.098)],
+             (0, 0.72, 0.9, 1), pigeon_tail_paint, 0.020, 0.004, 0.003,
+             Euler((math.radians(17), 0, 0)).to_matrix())
+    standing_legs(a, 0.021, (-0.004, 0.066), (-0.010, 0.030), 0.004, 0.0034, PG_PINK, PG_GREY, 1.7, 0.045)
+    return a
+
+
+def pigeon_fly():
+    a = Animal(0.12, 70)
+    a.tube(body_of([(-0.105, 0.002, 0.012, 0.009), (-0.075, 0.000, 0.030, 0.025),
+                    (-0.025, -0.003, 0.047, 0.042), (0.030, -0.003, 0.050, 0.046),
+                    (0.070, 0.004, 0.036, 0.036), (0.098, 0.011, 0.0235, 0.0240),
+                    (0.118, 0.015, 0.0185, 0.0190)]), 8, pigeon_coat((0, 0.062, 0), (0, 0.112, 0)),
+           neck_rig([None, None, None, 0.0, 0.35, 0.8, 1.0]), sub=2)
+    pigeon_head(a, V(0, 0.126, 0.017))
+
+    def paint(i, chord, top):
+        if not top:
+            return (0.40, 0.43, 0.46) if chord < 0.72 else PG_GREY
+        if i >= 5 or i >= 3 and chord > 0.55:
+            return PG_SLATE
+        if i < 4 and 0.50 < chord < 0.62 or chord > 0.84:
+            return PG_BAR
+        return PG_PALE
+
+    spread_wing(a, [(0.035, 0.060, -0.062), (0.080, 0.076, -0.062), (0.128, 0.090, -0.060),
+                    (0.172, 0.084, -0.057), (0.215, 0.062, -0.058), (0.258, 0.030, -0.056),
+                    (0.296, -0.006, -0.050), (0.325, -0.046, -0.056)],
+                (0, 0.22, 0.50, 0.62, 0.84, 1), (0, 0.72, 1), 0.035, 0.325, 0.014, paint, scallop=0.007)
+    fan_tail(a, (0, -0.090, 0.002), [(-0.056, -0.080), (-0.038, -0.094), (-0.019, -0.101), (0, -0.103),
+                                     (0.019, -0.101), (0.038, -0.094), (0.056, -0.080)],
+             (0, 0.72, 0.9, 1), pigeon_tail_paint, 0.027, 0.004, 0.005)
+    for s in (-1, 1):
+        limb(a, [(V(s * 0.013, -0.050, -0.030), 0.005), (V(s * 0.014, -0.085, -0.021), 0.0032),
+                 (V(s * 0.014, -0.110, -0.013), 0.0040), (V(s * 0.014, -0.124, -0.012), 0.0008)], 4,
+             flat(PG_PINK), HIND)
+    return a
+
+
+# --- gull ---------------------------------------------------------------------
+
+GU_WHITE, GU_GREY, GU_BLACK = (0.70, 0.71, 0.70), (0.265, 0.305, 0.345), (0.020, 0.021, 0.025)
+GU_PINK, GU_BILL, GU_RED = (0.56, 0.255, 0.225), (0.66, 0.41, 0.035), (0.62, 0.018, 0.010)
+
+
+def gull_head(a, o):
+    a.tube(body_of([(o.y - 0.040, o.z - 0.004, 0.018, 0.018), (o.y - 0.012, o.z, 0.0345, 0.0350),
+                    (o.y + 0.020, o.z + 0.001, 0.0330, 0.0325), (o.y + 0.048, o.z - 0.006, 0.0200, 0.0210),
+                    (o.y + 0.060, o.z - 0.009, 0.0100, 0.0120)]), 8, flat(GU_WHITE), (HEAD, 1.0))
+    bill(a, [(o.y + 0.052, o.z - 0.009, 0.0105), (o.y + 0.0795, o.z - 0.0115, 0.0086),
+             (o.y + 0.0800, o.z - 0.0115, 0.0086), (o.y + 0.0960, o.z - 0.0145, 0.0080),
+             (o.y + 0.0965, o.z - 0.0147, 0.0078), (o.y + 0.112, o.z - 0.027, 0.0006)], 6,
+         lambda p, up: GU_RED if up < -0.2 and o.y + 0.0797 < p.y < o.y + 0.0963 else GU_BILL, 1.35)
+    face_eyes(a, o.y + 0.020, o.z + 0.008, 0.0080, (0.66, 0.50, 0.12), pupil=(0.03, 0.022, 0.015))
+
+
+def gull_perched():
+    a = Animal(0.05, 40)
+
+    def coat(p, up):
+        return mix(GU_WHITE, GU_GREY, step(0.35, 0.6, up) * step(-0.17, -0.13, p.y) * step(0.075, 0.045, p.y))
+
+    a.tube(body_of([(-0.215, 0.212, 0.012, 0.012), (-0.165, 0.210, 0.048, 0.042),
+                    (-0.080, 0.205, 0.081, 0.074), (0.010, 0.212, 0.086, 0.083),
+                    (0.072, 0.248, 0.062, 0.066), (0.098, 0.300, 0.040, 0.044),
+                    (0.112, 0.360, 0.0340, 0.0360)]), 10, coat,
+           neck_rig([None, None, None, 0.0, 0.35, 0.8, 1.0]), sub=2)
+    gull_head(a, V(0, 0.116, 0.362))
+    # white tertial crescent, then black primaries crossed over the tail
+    closed_wing(a, [(0.080, 0.232, 0.016, 0.0), (0.045, 0.232, 0.040, 0.0), (-0.030, 0.229, 0.046, 0.0),
+                    (-0.105, 0.225, 0.041, 0.0), (-0.150, 0.224, 0.034, 0.032),
+                    (-0.170, 0.222, 0.030, 0.028), (-0.250, 0.224, 0.015, 0.016),
+                    (-0.262, 0.224, 0.013, 0.014), (-0.335, 0.226, 0.0, 0.006)],
+                lambda i, row: GU_WHITE if i in (4, 6) else
+                GU_GREY if i < 4 else GU_BLACK, 0.016)
+    fan_tail(a, (0, -0.180, 0.206), [(-0.038, -0.108), (-0.019, -0.112), (0, -0.114), (0.019, -0.112),
+                                     (0.038, -0.108)],
+             (0, 0.6, 1), lambda i, row, top: GU_WHITE, 0.030, 0.006, 0.004)
+    standing_legs(a, 0.034, (-0.010, 0.158), (-0.018, 0.075), 0.004, 0.0058, GU_PINK, GU_WHITE, 2.6, 0.12)
+    for s in (-1, 1):  # webs between the front toes
+        x, y = s * 0.034, 0.004
+        tips = [V(x + dx * 0.0364, y + dy * 0.0416, 0.0026) for dx, dy in ((-0.48, 0.86), (0, 1.0), (0.48, 0.86))]
+        heel, lift = V(x, y + 0.004, 0.0026), V(0, 0, 0.0011)
+        loft(a, [[tips[0]], [heel + lift, tips[1] + lift, tips[1] - lift, heel - lift], [tips[2]]],
+             lambda i, k: mix(GU_PINK, GU_WHITE, 0.12), lambda q: (HIND, 1.0))
+    return a
+
+
+def gull_fly():
+    a = Animal(0.05, 40)
+
+    def coat(p, up):
+        return mix(GU_WHITE, GU_GREY, step(0.45, 0.75, up) * step(-0.12, -0.08, p.y) * step(0.125, 0.09, p.y))
+
+    a.tube(body_of([(-0.200, 0.004, 0.014, 0.012), (-0.150, 0.000, 0.042, 0.034),
+                    (-0.060, -0.005, 0.070, 0.062), (0.035, -0.004, 0.075, 0.068),
+                    (0.110, 0.004, 0.055, 0.054), (0.160, 0.010, 0.038, 0.039),
+                    (0.190, 0.013, 0.032, 0.033)]), 8, coat,
+           neck_rig([None, None, None, 0.0, 0.3, 0.75, 1.0]), sub=2)
+    gull_head(a, V(0, 0.205, 0.016))
+
+    def paint(i, chord, top):
+        if i >= 7 or i == 6 and chord < 0.6:
+            return GU_WHITE if i == 8 and 0.3 < chord < 0.8 else GU_BLACK
+        if chord > 0.84:
+            return GU_WHITE
+        return GU_GREY if top else mix(GU_WHITE, GU_GREY, 0.15 if chord < 0.5 else 0.4)
+
+    spread_wing(a, [(0.050, 0.092, -0.078), (0.130, 0.128, -0.068), (0.220, 0.166, -0.042),
+                    (0.300, 0.182, -0.018), (0.375, 0.164, -0.014), (0.455, 0.122, -0.030),
+                    (0.525, 0.076, -0.050), (0.590, 0.024, -0.074), (0.640, -0.026, -0.090),
+                    (0.675, -0.076, -0.100)],
+                (0, 0.30, 0.86, 1), (0, 0.5, 1), 0.050, 0.675, 0.020, paint,
+                camber=0.085, scallop=0.006)
+    fan_tail(a, (0, -0.170, 0.003), [(-0.080, -0.122), (-0.054, -0.134), (-0.027, -0.140), (0, -0.142),
+                                     (0.027, -0.140), (0.054, -0.134), (0.080, -0.122)],
+             (0, 1), lambda i, row, top: GU_WHITE if top else (0.60, 0.62, 0.62), 0.038, 0.005, 0.006)
+    for s in (-1, 1):
+        limb(a, [(V(s * 0.020, -0.100, -0.042), 0.008), (V(s * 0.021, -0.165, -0.026), 0.0048),
+                 (V(s * 0.022, -0.200, -0.016), 0.0080), (V(s * 0.022, -0.228, -0.015), 0.0012)], 4,
+             flat(GU_PINK), HIND)
+    return a
+
+
+# --- crow ---------------------------------------------------------------------
+
+CR_BLACK, CR_BLUE, CR_EDGE = (0.017, 0.018, 0.024), (0.033, 0.047, 0.088), (0.024, 0.029, 0.046)
+
+
+def crow_coat(p, up):
+    return mix(CR_BLACK, CR_BLUE, step(0.0, 0.8, up) * (0.75 + 0.6 * grain(p, 45)))
+
+
+def crow_head(a, o):
+    a.tube(body_of([(o.y - 0.034, o.z - 0.003, 0.014, 0.014), (o.y - 0.010, o.z, 0.0300, 0.0290),
+                    (o.y + 0.018, o.z + 0.001, 0.0285, 0.0275), (o.y + 0.042, o.z - 0.004, 0.0170, 0.0185),
+                    (o.y + 0.050, o.z - 0.006, 0.0110, 0.0125)]), 8, crow_coat, (HEAD, 1.0))
+    # stout bill, its ridge arched down to the tip
+    bill(a, [(o.y + 0.040, o.z - 0.004, 0.0122), (o.y + 0.060, o.z - 0.0045, 0.0110),
+             (o.y + 0.078, o.z - 0.008, 0.0074), (o.y + 0.092, o.z - 0.016, 0.0005)], 6,
+         lambda p, up: mix((0.020, 0.020, 0.023), (0.075, 0.078, 0.088), step(0.2, 0.9, up)), 1.4)
+    face_eyes(a, o.y + 0.020, o.z + 0.006, 0.0062, (0.085, 0.050, 0.030))
+
+
+def crow_perched():
+    a = Animal(0.10, 45)
+    a.tube(body_of([(-0.140, 0.130, 0.012, 0.012), (-0.105, 0.142, 0.040, 0.037),
+                    (-0.040, 0.166, 0.064, 0.062), (0.026, 0.196, 0.066, 0.067),
+                    (0.072, 0.238, 0.048, 0.050), (0.094, 0.276, 0.034, 0.035),
+                    (0.109, 0.312, 0.0290, 0.0310)]), 10, crow_coat,
+           neck_rig([None, None, None, 0.0, 0.35, 0.8, 1.0]), sub=2)
+    crow_head(a, V(0, 0.112, 0.314))
+    closed_wing(a, [(0.074, 0.218, 0.014, 0.0), (0.046, 0.208, 0.040, 0.0), (0.000, 0.190, 0.046, 0.0),
+                    (-0.050, 0.170, 0.042, 0.0), (-0.095, 0.152, 0.033, 0.026),
+                    (-0.150, 0.130, 0.020, 0.020), (-0.232, 0.098, 0.0, 0.008)],
+                lambda i, row: mix(CR_EDGE, CR_BLUE, (0.9, 0.35, 0.0)[row]) if i < 4 else
+                (CR_BLACK if row else CR_EDGE), 0.013)
+    fan_tail(a, (0, -0.115, 0.134), [(-0.034, -0.158), (-0.018, -0.168), (0, -0.172), (0.018, -0.168),
+                                     (0.034, -0.158)],
+             (0, 0.6, 1), lambda i, row, top: CR_EDGE if top and i % 2 else CR_BLACK, 0.024, 0.006, 0.006,
+             Euler((math.radians(23), 0, 0)).to_matrix())
+    for v in a.verts:  # settle on short, well trousered legs
+        v.z -= 0.022
+    standing_legs(a, 0.030, (-0.004, 0.104), (-0.016, 0.050), 0.006, 0.0058, (0.030, 0.029, 0.032),
+                  CR_BLACK, 2.6, 0.08)
+    return a
+
+
+def crow_fly():
+    a = Animal(0.10, 45)
+    a.tube(body_of([(-0.150, 0.002, 0.014, 0.011), (-0.110, 0.000, 0.036, 0.030),
+                    (-0.040, -0.004, 0.060, 0.054), (0.035, -0.004, 0.064, 0.059),
+                    (0.092, 0.003, 0.046, 0.046), (0.130, 0.009, 0.034, 0.034),
+                    (0.156, 0.012, 0.028, 0.028)]), 8, crow_coat,
+           neck_rig([None, None, None, 0.0, 0.35, 0.8, 1.0]), sub=2)
+    crow_head(a, V(0, 0.168, 0.015))
+
+    def paint(i, chord, top):
+        if not top:
+            return CR_EDGE if chord > 0.5 else CR_BLACK
+        return mix(CR_BLUE, CR_BLACK, 0.15 if chord < 0.3 else 0.45 if chord < 0.6 else 0.85)
+
+    spread_wing(a, [(0.045, 0.082, -0.098), (0.105, 0.102, -0.108), (0.170, 0.124, -0.106),
+                    (0.230, 0.122, -0.100), (0.285, 0.098, -0.098), (0.330, 0.066, -0.088)],
+                (0, 0.28, 0.58, 1), (0, 0.5, 1), 0.045, 0.475, 0.018, paint, scallop=0.012,
+                fingers=((0.285, 0.076, 0.428, 0.056, 0.0170), (0.290, 0.054, 0.462, 0.022, 0.0180),
+                         (0.295, 0.028, 0.475, -0.020, 0.0190), (0.295, 0.000, 0.460, -0.064, 0.0195),
+                         (0.290, -0.030, 0.424, -0.104, 0.0200), (0.275, -0.056, 0.374, -0.130, 0.0200)),
+                finger=(CR_EDGE, CR_BLACK))
+    fan_tail(a, (0, -0.130, 0.002), [(-0.078, -0.108), (-0.056, -0.132), (-0.029, -0.146), (0, -0.150),
+                                     (0.029, -0.146), (0.056, -0.132), (0.078, -0.108)],
+             (0, 1), lambda i, row, top: CR_EDGE if i % 2 else CR_BLACK, 0.034, 0.006, 0.008)
+    for s in (-1, 1):
+        limb(a, [(V(s * 0.018, -0.075, -0.040), 0.0075), (V(s * 0.019, -0.125, -0.022), 0.0042),
+                 (V(s * 0.019, -0.158, -0.014), 0.0060), (V(s * 0.019, -0.180, -0.014), 0.0010)], 4,
+             flat(CR_BLACK), HIND)
+    return a
+
+
+# --- kite ---------------------------------------------------------------------
+
+def kite_fly():
+    a = Animal(0.14, 34)
+    rust, brown, dark = (0.270, 0.082, 0.026), (0.095, 0.047, 0.026), (0.024, 0.019, 0.018)
+    straw, pale, white = (0.330, 0.205, 0.105), (0.50, 0.49, 0.45), (0.64, 0.62, 0.56)
+    tail, cere = (0.370, 0.125, 0.036), (0.62, 0.40, 0.04)
+
+    def coat(p, up):
+        c = mix(rust, brown, step(0.2, 0.7, up))
+        c = mix(c, dark, max(grain((p.x * 2.5, p.y, p.z), 60), 0) * 0.9)
+        return mix(c, pale, step(0.120, 0.165, p.y))
+
+    a.tube(body_of([(-0.190, 0.004, 0.016, 0.012), (-0.140, 0.001, 0.036, 0.030),
+                    (-0.050, -0.004, 0.060, 0.054), (0.045, -0.004, 0.066, 0.060),
+                    (0.115, 0.004, 0.050, 0.048), (0.160, 0.009, 0.038, 0.037),
+                    (0.190, 0.012, 0.031, 0.031)]), 8, coat,
+           neck_rig([None, None, None, 0.0, 0.3, 0.75, 1.0]), sub=2)
+    a.tube(body_of([(0.165, 0.011, 0.015, 0.015), (0.188, 0.015, 0.0310, 0.0300),
+                    (0.215, 0.016, 0.0290, 0.0280), (0.238, 0.011, 0.0160, 0.0175),
+                    (0.246, 0.009, 0.0100, 0.0115)]), 8,
+           lambda p, up: mix(pale, brown, max(grain((p.x * 3, p.y, p.z * 3), 70), 0) * 0.8), (HEAD, 1.0))
+    bill(a, [(0.238, 0.010, 0.0098), (0.252, 0.010, 0.0085), (0.265, 0.004, 0.0052),
+             (0.268, -0.010, 0.0005)], 6, lambda p, up: cere if p.y < 0.249 else dark, 1.3)
+    face_eyes(a, 0.217, 0.022, 0.0070, (0.62, 0.42, 0.06), out=(1, 0.4, 0.05))
+
+    def paint(i, chord, top):
+        if top:
+            if chord < 0.25:
+                return rust if i < 4 else brown
+            if chord < 0.52:
+                return straw if i < 4 else brown
+            return dark if i >= 4 or chord > 0.78 else brown
+        if chord < 0.32:
+            return rust if i < 5 else dark
+        if i >= 4:
+            return white
+        return brown if chord < 0.6 else dark
+
+    spread_wing(a, [(0.045, 0.086, -0.118), (0.140, 0.122, -0.128), (0.250, 0.166, -0.116),
+                    (0.350, 0.194, -0.096), (0.430, 0.182, -0.090), (0.505, 0.148, -0.088),
+                    (0.565, 0.106, -0.076)],
+                (0, 0.25, 0.52, 0.80, 1), (0, 0.32, 0.6, 1), 0.045, 0.80, 0.020, paint, scallop=0.013,
+                fingers=((0.490, 0.126, 0.722, 0.076, 0.0250), (0.500, 0.094, 0.780, 0.022, 0.0265),
+                         (0.505, 0.056, 0.800, -0.040, 0.0275), (0.505, 0.014, 0.768, -0.100, 0.0285),
+                         (0.500, -0.030, 0.700, -0.138, 0.0290)),
+                finger=(brown, dark))
+    ends = [(0.0, -0.208), (0.034, -0.226), (0.074, -0.268), (0.122, -0.335)]
+    fan_tail(a, (0, -0.160, 0.003), [(-x, y) for x, y in ends[:0:-1]] + ends, (0, 1),
+             lambda i, row, top: mix(tail if top else mix(tail, straw, 0.5), dark, 0.4 * (i in (0, 5))),
+             0.032, 0.005, 0.005)
+    for s in (-1, 1):
+        limb(a, [(V(s * 0.020, -0.080, -0.042), 0.014), (V(s * 0.020, -0.135, -0.028), 0.0065),
+                 (V(s * 0.020, -0.172, -0.017), 0.0010)], 4,
+             lambda p, up: cere if p.y < -0.12 else rust, HIND)
+    return a
+
+
+# --- crane --------------------------------------------------------------------
+
+def crane_fly():
+    a = Animal(0.07, 26)
+    grey, pale, ash = (0.300, 0.325, 0.345), (0.430, 0.450, 0.460), (0.165, 0.180, 0.195)
+    black, white, red = (0.020, 0.020, 0.024), (0.70, 0.70, 0.67), (0.52, 0.030, 0.018)
+
+    def coat(p, up):
+        c = mix(pale, grey, step(-0.5, 0.3, up))
+        if p.y > 0.22:  # black throat, white stripe down the sides and nape
+            c = mix(c, black if up < 0.15 else white, step(0.255, 0.315, p.y))
+        return c
+
+    a.tube(body_of([(-0.255, 0.004, 0.018, 0.015), (-0.190, 0.000, 0.055, 0.048),
+                    (-0.070, -0.008, 0.094, 0.088), (0.070, -0.006, 0.096, 0.092),
+                    (0.170, 0.008, 0.062, 0.062), (0.235, 0.016, 0.034, 0.036),
+                    (0.390, 0.019, 0.0210, 0.0235),
+                    (0.560, 0.026, 0.0190, 0.0205)]), 8, coat,
+           neck_rig([None, None, None, 0.0, 0.1, 0.25, 0.6, 1.0]), sub=2)
+    a.tube(body_of([(0.535, 0.025, 0.014, 0.014), (0.560, 0.029, 0.0255, 0.0270),
+                    (0.592, 0.030, 0.0255, 0.0260), (0.622, 0.024, 0.0150, 0.0160),
+                    (0.632, 0.022, 0.0100, 0.0110)]), 8,
+           lambda p, up: (red if p.y < 0.605 else black) if up > 0.8 else
+           (black if p.y > 0.60 or up < -0.6 else white), (HEAD, 1.0))
+    bill(a, [(0.622, 0.022, 0.0105), (0.665, 0.018, 0.0072), (0.735, 0.012, 0.0008)], 4,
+         lambda p, up: (0.20, 0.19, 0.13) if p.y < 0.68 else (0.36, 0.33, 0.22), 1.15)
+    face_eyes(a, 0.597, 0.034, 0.0068, (0.50, 0.12, 0.02), sides=5)
+
+    def paint(i, chord, top):
+        if chord > 0.70:
+            return black if i >= 3 else ash
+        if i >= 5:
+            return black if chord > 0.3 else ash
+        return (grey if chord > 0.28 else pale) if top else mix(grey, pale, 0.4)
+
+    spread_wing(a, [(0.070, 0.130, -0.165), (0.210, 0.165, -0.180), (0.360, 0.202, -0.176),
+                    (0.500, 0.220, -0.164), (0.610, 0.204, -0.158), (0.715, 0.166, -0.150),
+                    (0.790, 0.120, -0.126)],
+                (0, 0.28, 0.70, 1), (0, 0.70, 1), 0.070, 1.10, 0.030, paint, scallop=0.020,
+                fingers=((0.690, 0.146, 0.995, 0.104, 0.0285), (0.700, 0.108, 1.070, 0.042, 0.0300),
+                         (0.710, 0.066, 1.100, -0.026, 0.0310), (0.710, 0.018, 1.076, -0.096, 0.0320),
+                         (0.705, -0.032, 1.010, -0.156, 0.0330), (0.690, -0.080, 0.915, -0.196, 0.0330)),
+                finger=(black, black))
+    fan_tail(a, (0, -0.215, 0.004), [(-0.078, -0.112), (-0.040, -0.134), (0, -0.142), (0.040, -0.134),
+                                     (0.078, -0.112)],
+             (0, 0.62, 1), lambda i, row, top: grey if row == 0 else ash, 0.036, 0.009, 0.012)
+    for s in (-1, 1):  # legs trail far behind the tail
+        limb(a, [(V(s * 0.034, -0.170, -0.034), 0.024), (V(s * 0.030, -0.285, -0.024), 0.0115),
+                 (V(s * 0.028, -0.420, -0.016), 0.0105), (V(s * 0.026, -0.600, -0.012), 0.0070)], 4,
+             lambda p, up: grey if p.y > -0.28 else black, HIND, 0.0, 0.8)
+        for dx in (-0.014, 0.0, 0.014):
+            limb(a, [(V(s * 0.026, -0.592, -0.012), 0.0048), (V(s * 0.026 + dx, -0.690, -0.016), 0.0012)], 3,
+                 flat(black), HIND, 0.8, 1.0)
+    return a
+
+
+# --- shore --------------------------------------------------------------------
+
+def crab():
+    a = Animal(0.22, 190)
+    shell, dark, sand = (0.115, 0.125, 0.045), (0.042, 0.055, 0.026), (0.40, 0.33, 0.17)
+    leg, tip = (0.165, 0.150, 0.060), (0.30, 0.135, 0.045)
+
+    def skin(p, up):
+        c = mix(sand, shell, step(-0.35, 0.05, up))
+        return mix(c, dark, step(0.1, 0.5, up) * (0.45 + 1.3 * grain(p, 130)))
+
+    # carapace: narrow behind, broadest ahead of the middle, straight brow
+    a.tube(body_of([(-0.024, 0.0165, 0.010, 0.0035), (-0.016, 0.0180, 0.0185, 0.0080),
+                    (-0.002, 0.0195, 0.0290, 0.0110), (0.011, 0.0200, 0.0335, 0.0105),
+                    (0.021, 0.0200, 0.0240, 0.0075), (0.026, 0.0195, 0.0140, 0.0040)]), 8, skin)
+    for s in (-1, 1):
+        for x, y, dx, dy in ((0.0320, 0.012, 0.0032, 0.0030), (0.0285, 0.017, 0.0028, 0.0042),
+                             (0.0235, 0.021, 0.0020, 0.0046)):
+            base, out = V(s * x, y, 0.0200), V(s * dx, dy, 0.0) * 1.9
+            side = V(-out.y, out.x, 0).normalized() * 0.0042
+            loft(a, [[base - out * 0.6 + side, base - out * 0.6 - side, base - out * 0.6 + V(0, 0, 0.005)],
+                     [base + out]], lambda i, k: mix(shell, sand, 0.25), lambda q: (BODY, 0.0))
+        # stalked eyes
+        a.tube([(V(s * 0.0085, 0.0230, 0.0205), 0.0016, 0.0016), (V(s * 0.0095, 0.0265, 0.0275), 0.0015, 0.0015)],
+               3, flat(leg), root_cap=False)
+        a.tube([(V(s * 0.0095, 0.0262, 0.0265), 0.0012, 0.0012), (V(s * 0.0097, 0.0268, 0.0290), 0.0030, 0.0030),
+                (V(s * 0.0099, 0.0274, 0.0320), 0.0010, 0.0010)], 4, flat((0.012, 0.010, 0.010)),
+               root_cap=False)
+        # four walking legs, neighbours in opposite step
+        for n, (y0, x1, y1, z1, x2, y2) in enumerate(((0.012, 0.046, 0.022, 0.026, 0.061, 0.035),
+                                                       (0.004, 0.051, 0.006, 0.028, 0.069, 0.010),
+                                                       (-0.005, 0.049, -0.011, 0.027, 0.066, -0.018),
+                                                       (-0.013, 0.040, -0.026, 0.023, 0.052, -0.041))):
+            hip = V(s * (0.022 if n < 3 else 0.015), y0, 0.0165)
+            knee, foot = V(s * x1, y1, z1), V(s * x2, y2, 0.0)
+            wrist = knee.lerp(foot, 0.62) + V(s * 0.0015, 0, 0.0025)
+            across = V(0, 0, 1).cross(foot - hip).normalized()
+            up = (foot - hip).normalized() * 0.5 + V(0, 0, 0.85)
+            part, reach = FORE if (n + (s > 0)) % 2 else HIND, (foot - hip).length
+            loft(a, [[c + across * w, c + up * w, c - across * w, c - up * w * 0.5]
+                     for c, w in ((hip, 0.0034), (knee, 0.0034), (wrist, 0.0022))] + [[foot]],
+                 lambda i, k: tip if i == 2 else (leg if k < 2 else mix(leg, dark, 0.4)),
+                 lambda q: (part, (q - hip).length / reach))
+        # claws held in front: arm, swollen hand, two fingers
+        limb(a, [(V(s * 0.020, 0.013, 0.0165), 0.0050), (V(s * 0.039, 0.028, 0.0190), 0.0050),
+                 (V(s * 0.034, 0.038, 0.0160), 0.0040)], 3, flat(leg), BODY)
+        a.tube([(V(s * 0.036, 0.034, 0.0160), 0.0040, 0.0045), (V(s * 0.031, 0.043, 0.0155), 0.0068, 0.0088),
+                (V(s * 0.024, 0.051, 0.0150), 0.0050, 0.0070)], 5,
+               lambda p, up: mix(sand, mix(leg, shell, 0.4), step(-0.7, 0.0, up)))
+        for z0, z1 in ((0.0185, 0.0165), (0.0110, 0.0125)):
+            limb(a, [(V(s * 0.0245, 0.050, z0), 0.0036), (V(s * 0.0180, 0.0560, (z0 * 2.2 - z1 * 1.2)), 0.0026),
+                     (V(s * 0.0100, 0.0590, z1), 0.0004)], 3,
+                 lambda p, up: tip if abs(p.x) < 0.0165 else leg, BODY)
+    return a
+
+
 ANIMALS = (songbird_perched, songbird_fly, squirrel, hare, butterfly, dragonfly,
-           trout, frog, hen, duck)
+           trout, frog, hen, duck, pigeon_perched, pigeon_fly, gull_perched, gull_fly,
+           crow_perched, crow_fly, kite_fly, crane_fly, snow_hare, crab)
 
 
 def plumage_material():
@@ -811,30 +1438,33 @@ def export(obj, path):
 
 
 def contact_sheet(objects, path):
-    """Each animal twice (side, three-quarter), scaled to fill its cell."""
+    """Each animal twice (side, three-quarter), scaled to fill its cell.
+
+    Birds with spread wings get four views: from above, below, ahead and three-quarter.
+    """
     scene = bpy.context.scene
-    cols = 4
-    rows = math.ceil(len(objects) * 2 / cols)
-    flat_ones = {"songbird_fly", "butterfly", "dragonfly"}
-    for n, obj in enumerate(objects):
-        for view in range(2):
-            tilt = 62 if obj.name in flat_ones else (6 if view == 0 else 20)
-            yaw = (90 if view == 0 else 142)
-            if obj.name in flat_ones:
-                yaw = 180 if view == 0 else 130
-            rot = (Euler((math.radians(tilt), 0, 0)).to_matrix()
-                   @ Euler((0, 0, math.radians(yaw))).to_matrix())
-            pts = [rot @ v.co for v in obj.data.vertices]
-            lo = Vector([min(p[i] for p in pts) for i in range(3)])
-            hi = Vector([max(p[i] for p in pts) for i in range(3)])
-            k = 0.9 / max(hi.x - lo.x, hi.z - lo.z)
-            index = n * 2 + view
-            cell = V(index % cols + 0.5, 0, rows - index // cols - 0.5)
-            copy = obj.copy()
-            copy.rotation_euler = rot.to_euler()
-            copy.scale = (k, k, k)
-            copy.location = cell - (lo + hi) * 0.5 * k
-            scene.collection.objects.link(copy)
+    standing = ((6, 90), (20, 142))
+    views = {"butterfly": ((62, 180), (62, 130)), "dragonfly": ((62, 180), (62, 130))}
+    cells = []
+    for obj in objects:
+        spread = ((90, 180), (-90, 0), (4, 180), (32, 130))
+        cells += [(obj, *v) for v in (spread if obj.name.endswith("_fly") else views.get(obj.name, standing))]
+    cols = 4 if len(cells) <= 16 else 6
+    rows = math.ceil(len(cells) / cols)
+    for index, (obj, tilt, yaw) in enumerate(cells):
+        rot = (Euler((math.radians(tilt), 0, 0)).to_matrix()
+               @ Euler((0, 0, math.radians(yaw))).to_matrix())
+        pts = [rot @ v.co for v in obj.data.vertices]
+        lo = Vector([min(p[i] for p in pts) for i in range(3)])
+        hi = Vector([max(p[i] for p in pts) for i in range(3)])
+        k = 0.9 / max(hi.x - lo.x, hi.z - lo.z)
+        cell = V(index % cols + 0.5, 0, rows - index // cols - 0.5)
+        copy = obj.copy()
+        copy.rotation_euler = rot.to_euler()
+        copy.scale = (k, k, k)
+        copy.location = cell - (lo + hi) * 0.5 * k
+        scene.collection.objects.link(copy)
+    for obj in objects:
         obj.hide_render = True
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     cam.data.type = "ORTHO"
@@ -853,9 +1483,12 @@ def contact_sheet(objects, path):
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs[0].default_value = (0.36, 0.42, 0.44, 1)
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 24
+    scene.cycles.samples = 16
+    scene.render.threads_mode = "FIXED"
+    scene.render.threads = 2
     scene.view_settings.view_transform = "Standard"
-    scene.render.resolution_x, scene.render.resolution_y = cols * 420, rows * 420
+    size = min(420, 1600 // max(cols, rows))
+    scene.render.resolution_x, scene.render.resolution_y = cols * size, rows * size
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
 
@@ -865,7 +1498,12 @@ def main():
     material = plumage_material()
     os.makedirs(OUT, exist_ok=True)
     objects = []
+    unknown = ONLY - {make.__name__ for make in ANIMALS}
+    if unknown:
+        sys.exit("WILDLIFE_ONLY: no such animal: " + ", ".join(sorted(unknown)))
     for make in ANIMALS:
+        if ONLY and make.__name__ not in ONLY:
+            continue
         obj = make().build(make.__name__, material)
         export(obj, os.path.join(OUT, make.__name__ + ".glb"))
         tris = sum(len(p.vertices) - 2 for p in obj.data.polygons)

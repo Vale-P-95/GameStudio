@@ -1,26 +1,25 @@
 // Painted storybook sky (design/art/stillmere-bibbia-visiva.md section 7, decision of 21/12/2026).
-// Gradient from the light preset, a soft sun halo in the haze and two layers of slow,
-// cream clouds with three painted tones. No raymarching: the clouds are two noise lookups
-// projected on a flat dome, so the cost stays a few texture reads per sky pixel.
+// Gradient from the light preset, a soft sun halo in the haze, clouds with a baked volume
+// (tools/art/sky/bake_clouds.py) that cross it one by one, lit from where the sun stands, and a thin
+// moving ceiling over them. No raymarching: a sky pixel costs a few texture reads.
 shader_type sky;
-// The cumulus, the dearest part, is painted at half resolution and laid over the rest. The
-// Compatibility renderer keeps no alpha in that picture, so there it is painted at full size.
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
 render_mode use_debanding;
-#else
-render_mode use_debanding, use_half_res_pass;
-#define HALF_RES_HEAPS
-#endif
 
 uniform vec3 sky_top_color : source_color = vec3(0.56, 0.71, 0.8);
 uniform vec3 sky_horizon_color : source_color = vec3(0.95, 0.89, 0.75);
 uniform vec3 ground_color : source_color = vec3(0.55, 0.58, 0.52);
-// Exponent of the gradient: higher keeps the pale horizon band thinner.
+// How far under the horizon (dir.y) the sky turns into the ground. Deeper where a sea mirrors the
+// sky: the waves tilt the mirror a little under the horizon, and brown ground stained the water.
+uniform float ground_drop : hint_range(0.01, 1.0) = 0.08;
+// Exponent of the gradient: lower keeps the pale horizon band thinner.
 uniform float horizon_curve : hint_range(0.1, 4.0) = 0.7;
 uniform vec3 sun_glow_color : source_color = vec3(1.0, 0.85, 0.66);
 uniform float sun_glow_size : hint_range(0.0, 1.0) = 0.35;
 uniform float sun_glow_strength : hint_range(0.0, 2.0) = 0.6;
-uniform float sun_disc_size : hint_range(0.0, 0.1) = 0.005;
+// Radius of the sun and of the moon as one minus its cosine: 0.00044 is 1.7 degrees, three times
+// the true ones, as in the painted boards.
+uniform float sun_disc_size : hint_range(0.0, 0.1) = 0.00044;
+uniform float moon_disc_size : hint_range(0.0, 0.1) = 0.0008;
 
 uniform sampler2D cloud_noise : filter_linear_mipmap, repeat_enable;
 uniform vec3 cloud_light_color : source_color = vec3(0.98, 0.94, 0.86);
@@ -37,17 +36,48 @@ uniform float brush_strength : hint_range(0.0, 1.0) = 0.6;
 // How many painted tones the clouds use (3 = light, middle, shadow).
 uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
-// Tall heaps of cloud standing on the horizon, as in the concepts (0 none). Only by day.
-uniform float cumulus : hint_range(0.0, 1.3) = 0.8;
 // Where in the noise a land reads its clouds: two lands never stand under the same sky.
 uniform vec2 cloud_place = vec2(0.0);
-// One towering cloud at a bearing of the land, as a concept paints it behind its landmark:
-// xy the bearing on the ground (x, z), z how high it climbs (dir.y), w its half width (radians).
-uniform vec4 great_cloud = vec4(0.0);
+// The clouds that cross the sky, nearest first (cloud_drift.gd moves them). `cloud_sheet`: how much
+// light a cloud takes from its right, from its left and from the side of who looks (R, G, B) and
+// how much it covers (A).
+uniform sampler2D cloud_sheet : filter_linear_mipmap, hint_default_transparent;
+// Which way it stands (x, z), and there half its width, its foot over the horizon, its own number
+// and its height, all as shares of the distance.
+uniform vec2 cloud_way[32];
+uniform vec4 cloud_at[32];
+// Its place on the sheet: corner and size, the width negative when it is mirrored.
+uniform vec4 cloud_look[32];
+// How worn it is (0 whole, 1 gone), the air in front of it.
+uniform vec2 cloud_state[32];
+uniform int cloud_count = 0;
+uniform float cloud_gain : hint_range(0.3, 2.0) = 1.0;
+uniform float cloud_body : hint_range(0.0, 1.0) = 1.0;
+// How soft the clouds are (levels of detail lost): 0 crisp edges, 2 banks of mist.
+uniform float cloud_soft : hint_range(0.0, 4.0) = 0.0;
+// How low on the sky the thin ceiling comes down (dir.y): under it only the clouds are seen.
+uniform float ceiling_from : hint_range(0.0, 1.0) = 0.3;
+// The far scenery of the land, a full turn from north clockwise baked by tools/art/sky/bake_range.py:
+// the light it takes from right, left and viewer (RGB) and its cover (A); its own colour (RGB) and
+// how far it stands (A, square root of 30 km). It lies behind every mesh.
+uniform sampler2D range_light : filter_linear_mipmap, repeat_enable, hint_default_transparent;
+uniform sampler2D range_paint : source_color, filter_linear_mipmap, repeat_enable;
+uniform bool range_on = false;
+// Degrees over the horizon where the picture ends: high for a land among peaks.
+uniform float range_high = 21.0;
+// Share of the air of the horizon taken every 10 km.
+uniform float range_air : hint_range(0.0, 20.0) = 2.6;
+// Mist that lies at the foot of the scenery: how much, and how high (degrees).
+uniform float range_mist : hint_range(0.0, 1.0) = 0.6;
+uniform float range_mist_top : hint_range(0.1, 20.0) = 2.5;
+uniform float range_gain : hint_range(0.0, 3.0) = 1.0;
+// In a land closed by thick mist the far things fade into that mist, not into the sky.
+uniform float range_haze : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 haze_color : source_color = vec3(0.4, 0.5, 0.55);
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
-// How much larger than the sun's disc the moon is drawn (1 = the same).
-uniform float moon_size : hint_range(1.0, 8.0) = 1.0;
+// How much wider the disc of a land with a great moon covers (area, 1 = the common moon).
+uniform float moon_size : hint_range(1.0, 16.0) = 1.0;
 uniform float star_density : hint_range(0.0, 0.1) = 0.032;
 
 // `wind` is the direction on the ground. Minus: the pattern then travels downwind.
@@ -62,6 +92,18 @@ float cloud_density(vec2 uv, vec2 wind, float t) {
 	float n = a * 0.68 + b * 0.32 + (stroke - 0.5) * 0.3 * brush_strength;
 	float edge = 1.0 - cloud_coverage;
 	return smoothstep(edge - cloud_softness, edge + cloud_softness, n);
+}
+
+// Thin ice clouds: fibres drawn out along the wind, in patches, with no edge.
+float cirrus(vec2 uv, vec2 wind, float t) {
+	uv += cloud_place - wind * cloud_speed * t;
+	float patch_of = texture(cloud_noise, uv * 1.3).r;
+	vec2 along = vec2(dot(uv, wind), dot(uv, vec2(-wind.y, wind.x)));
+	along.y += (patch_of - 0.5) * 0.07;
+	float broad = texture(cloud_noise, along * vec2(1.1, 4.6) + vec2(0.21, 0.63)).r;
+	float fine = texture(cloud_noise, along * vec2(3.0, 19.0) + vec2(broad * 0.12, 0.0)).r;
+	float body = smoothstep(0.62 - cloud_coverage * 0.5, 1.02 - cloud_coverage * 0.35, patch_of * 0.6 + broad * 0.4);
+	return body * (0.35 + 0.65 * smoothstep(0.25, 0.75, fine * 0.65 + broad * 0.35));
 }
 
 // One painted star per cell of the sky dome, a few of them brighter and twinkling.
@@ -79,198 +121,230 @@ vec3 stars(vec3 dir, float t) {
 	return mix(vec3(0.75, 0.82, 1.0), vec3(1.0, 0.93, 0.75), fract(pick * 53.0)) * glow;
 }
 
-// The heaps on the horizon. rgb = their colour, a = how much they cover. Sampled on a circle,
-// so the bank closes on itself with no seam.
-// The billows of a cumulus, back to front: x along the bearing (in half widths), y the
-// climb (in heights), z the radius (in heights).
-const int GREAT_BILLOWS = 14;
-const vec3 GREAT_SHAPE[GREAT_BILLOWS] = {
-	vec3(1.05, 0.12, 0.17), vec3(-1.05, 0.14, 0.16), vec3(0.78, 0.22, 0.22),
-	vec3(0.42, 0.62, 0.24), vec3(0.12, 0.82, 0.21), vec3(-0.08, 0.66, 0.24),
-	vec3(-0.66, 0.42, 0.22), vec3(-0.80, 0.24, 0.20), vec3(0.50, 0.34, 0.28),
-	vec3(0.16, 0.50, 0.29), vec3(-0.38, 0.34, 0.27), vec3(0.72, 0.16, 0.17),
-	vec3(-0.08, 0.20, 0.30), vec3(0.34, 0.15, 0.24)
-};
-
-// One cumulus standing on the horizon: `off` is the angle from its centre, `wide` and `high`
-// its half width (radians) and climb (dir.y), `flip` -1 mirrors its billows. Built from
-// round billows instead of noise alone, so it keeps the solid, climbing shape of a painted
-// cumulus; the noise only roughens their rims.
-vec4 cumulus_cloud(vec3 dir, vec3 sun_dir, float t, float off, float wide, float high,
-		float flip) {
-	vec2 p = vec2(off / wide, dir.y / high);
-	if (abs(p.x) > 1.5 || p.y > 1.2 || dir.y < -0.01) {
-		return vec4(0.0);
-	}
-	// No billow climbs above this roof: the open sky over a heap costs nothing.
-	if (p.y > 1.3 - 0.55 * abs(p.x)) {
-		return vec4(0.0);
-	}
-	// From here both axes are in heights, so the billows stay round.
-	p.x *= wide / high;
-	vec2 uv = vec2(off * 1.9, dir.y * 1.9) + vec2(t * cloud_speed * 0.1);
-	float rough = textureLod(cloud_noise, uv, 0.0).r - 0.5;
-	float fine = textureLod(cloud_noise, uv * 3.3 + vec2(0.37, 0.11), 0.0).r - 0.5;
-	vec2 q = p + vec2(rough * 0.17, fine * 0.07);
-	vec2 centre = normalize(dir.xz + vec2(1e-5));
-	float side = dot(vec2(-centre.y, centre.x), sun_dir.xz) < 0.0 ? -1.0 : 1.0;
-	vec2 light_from = normalize(vec2(side * 0.7, 0.75));
-	float lit = 0.0;
-	float body = 0.0;
-	for (int i = 0; i < GREAT_BILLOWS; i++) {
-		vec2 from = q - vec2(GREAT_SHAPE[i].x * flip * wide / high, GREAT_SHAPE[i].y);
-		float r = GREAT_SHAPE[i].z;
-		float away = length(from);
-		float depth = r - away + rough * 0.09 + fine * 0.035;
-		float cover = smoothstep(-0.012, 0.012, depth);
-		if (cover <= 0.0) {
-			continue;
-		}
-		// A lit crown on the sun's side of every billow, a cool belly under it.
-		float turn = dot(from / max(r, 0.001), light_from);
-		float own = smoothstep(0.12, 0.42, turn + fine * 0.35 + rough * 0.4 + (p.y - 0.55) * 0.8);
-		// The rim of a billow in front melts into the one behind where both are in shade.
-		float over = cover * max(smoothstep(0.0, 0.09, depth), max(own, 1.0 - body));
-		lit = mix(lit, own, over);
-		body = max(body, cover);
-	}
-	vec3 shade = mix(cloud_shade_color, sky_horizon_color, 0.15 + 0.35 * (1.0 - clamp(p.y * 2.0, 0.0, 1.0)));
-	vec3 colour = mix(shade, cloud_light_color, lit);
-	colour = mix(sky_horizon_color, colour, smoothstep(0.0, 0.09, dir.y));
-	return vec4(colour, body * 0.96);
-}
-
-vec4 great_heap(vec3 dir, vec3 sun_dir, float t) {
-	vec2 round_about = normalize(dir.xz + vec2(1e-5));
-	vec2 centre = normalize(great_cloud.xy);
-	// Signed angle from the centre of the cloud, positive to the right of who looks at it.
-	float off = atan(centre.x * round_about.y - centre.y * round_about.x, dot(centre, round_about));
-	return cumulus_cloud(dir, sun_dir, t, off, great_cloud.w, great_cloud.z, 1.0);
-}
-
-// The bank: the horizon is cut in cells, each with its own heap or none. A heap never
-// reaches past the next cell, so a pixel looks at two of them.
-const float HEAP_CELLS = 8.0;
-
-vec4 heaps(vec3 dir, vec3 sun_dir, float t) {
-	if (dir.y > 0.62 * cumulus || cumulus <= 0.0) {
-		return vec4(0.0);
-	}
-	float around = atan(dir.z, dir.x) / 6.2831853 * HEAP_CELLS + t * cloud_speed * 0.4;
-	float own = floor(around);
-	float next = own + (fract(around) < 0.5 ? -1.0 : 1.0);
-	vec4 bank = vec4(0.0);
-	for (int i = 0; i < 2; i++) {
-		float cell = i == 0 ? next : own;
-		float id = mod(cell, HEAP_CELLS) + floor(cloud_place.x * 31.0 + cloud_place.y * 57.0);
-		vec3 dice = fract(vec3(id * 0.1031, id * 0.1137, id * 0.0973));
-		dice += dot(dice, dice.yzx + 33.33);
-		dice = fract((dice.xxy + dice.yzz) * dice.zyx);
-		// Some cells stay open sky.
-		if (dice.x < 0.22) {
-			continue;
-		}
-		// Mostly low heaps, here and there one that towers over them.
-		float high = (0.15 + dice.y * dice.y * 0.25) * cumulus / 0.8;
-		float wide = min(high * (1.2 + dice.z * 0.8), 0.44);
-		float off = (around - cell - 0.35 - dice.z * 0.3) / HEAP_CELLS * 6.2831853;
-		vec4 heap = cumulus_cloud(dir, sun_dir, t, off, wide, high, dice.x < 0.65 ? -1.0 : 1.0);
-		bank = vec4(mix(bank.rgb, heap.rgb, max(heap.a, step(bank.a, 0.0))),
-				max(bank.a, heap.a));
-	}
-	return bank;
-}
-
-// Both cumulus layers over nothing, colour already weighed by cover (so that stretching the
-// half resolution picture leaves no dark rim). The great one stands behind the bank.
-vec4 all_heaps(vec3 dir, vec3 sun_dir, float t) {
+// All the clouds in one direction over nothing: rgb already weighed by the cover in alpha.
+vec4 drifting(vec3 dir, vec3 sun_dir, float t) {
+	float climb = asin(clamp(dir.y, -1.0, 1.0));
+	// The bearing jumps at the west: the level of detail comes from the angle of a pixel.
+	float pixel = length(fwidth(dir)) * 0.7;
+	vec2 sheet = vec2(textureSize(cloud_sheet, 0));
+	vec2 ahead = normalize(dir.xz + vec2(1e-5));
+	float across = dot(vec2(-ahead.y, ahead.x), sun_dir.xz);
+	float front = -dot(ahead, sun_dir.xz);
+	float behind = max(-front, 0.0);
+	float high = max(sun_dir.y, 0.0) * 0.7 + 0.10;
+	vec3 share = vec3(max(across, 0.0), max(-across, 0.0), max(front, 0.0));
+	float all = share.r + share.g + share.b + high + behind * 0.8;
+	float glow = max(dot(dir, sun_dir), 0.0);
+	float near_sun = pow(glow, 12.0);
+	// The shade of a cloud holds the blue of the sky over it, its light the colour of the sun.
+	vec3 shade = mix(cloud_shade_color, sky_top_color, 0.22);
+	vec3 half_light = mix(cloud_shade_color, cloud_light_color, 0.62);
 	vec4 sum = vec4(0.0);
-	if (dir.y <= 0.0 || cumulus <= 0.0 || night_amount >= 1.0) {
-		return sum;
+	for (int i = 0; i < cloud_count; i++) {
+		vec4 at = cloud_at[i];
+		// Each stands upright on a plane that faces the land: its foot is straight, not an arc.
+		vec2 way = cloud_way[i];
+		float ahead_of = dot(dir.xz, way);
+		if (ahead_of <= 0.05) {
+			continue;
+		}
+		float x = dot(dir.xz, vec2(-way.y, way.x)) / (ahead_of * at.x);
+		float y = (dir.y / ahead_of - at.y) / at.w;
+		if (abs(x) >= 1.0 || y <= 0.0 || y >= 1.0) {
+			continue;
+		}
+		vec4 look = cloud_look[i];
+		vec2 state = cloud_state[i];
+		vec2 inside = vec2(x * 0.5 + 0.5, 1.0 - y);
+		// Its own noise travels with it and turns over slowly: the heads boil, the edges fray.
+		vec2 grain = vec2(x * at.x, y * at.w) / at.w * 0.55 + at.z * vec2(7.3, 3.9);
+		vec4 boil = textureLod(cloud_noise, grain + vec2(t * 0.0009, -t * 0.0016), 0.0);
+		float curl = textureLod(cloud_noise, grain * 3.1 + vec2(-t * 0.0021, t * 0.0013), 0.0).r;
+		vec2 bend = vec2(boil.r - 0.5, curl - 0.5) * vec2(0.055, 0.10) * smoothstep(0.0, 0.25, y);
+		inside = clamp(inside + bend * vec2(at.w / at.x, 1.0), 0.001, 0.999);
+		float lod = max(log2(pixel * abs(look.w) * sheet.y / at.w), 0.0) + cloud_soft;
+		// As it goes it loses its details first, then its body: a breath, not crumbs.
+		lod = max(lod, state.x * 4.0);
+		vec4 seen = textureLod(cloud_sheet, look.xy + inside * look.zw, lod);
+		// It wears away from the thin parts inwards, where the noise lets it.
+		float bite = state.x * (0.25 + 0.8 * boil.r + 0.25 * curl) + 0.10 * (boil.r - 0.4);
+		float cover = clamp((seen.a - max(bite, 0.0)) / max(1.0 - bite, 0.45), 0.0, 1.0);
+		cover *= smoothstep(0.0, 0.03, climb) * (1.0 - state.x * state.x);
+		if (cover <= 0.004) {
+			continue;
+		}
+		vec3 faces = look.z < 0.0 ? seen.grb : seen.rgb;
+		float lit = (dot(faces, share) + (faces.r + faces.g) * 0.5 * (high + behind * 0.45)) / all;
+		// From the belly to the crown without steps; only the last light keeps an edge.
+		lit *= mix(0.72, 1.0, smoothstep(0.0, 0.45, y));
+		vec3 colour = mix(shade, half_light, smoothstep(0.03, 0.42, lit));
+		colour = mix(colour, cloud_light_color, smoothstep(0.34, 0.78, lit));
+		// With the sun behind it a cloud is dark in the body and burns at the rim.
+		float rim = (1.0 - smoothstep(0.25, 0.95, cover)) * behind;
+		colour = mix(colour, cloud_light_color, rim * 0.6) * cloud_gain;
+		colour += sun_glow_color * near_sun * (0.10 + 0.7 * rim);
+		// The air lies thicker in front of what stands low and far.
+		colour = mix(colour, sky_horizon_color, clamp(state.y + 0.45 * exp(-climb * 11.0), 0.0, 1.0));
+		sum += vec4(colour, 1.0) * (cover * (1.0 - sum.a));
+		if (sum.a > 0.985) {
+			break;
+		}
 	}
-	if (great_cloud.z > 0.0) {
-		vec4 great = great_heap(dir, sun_dir, t);
-		sum = vec4(great.rgb * great.a, great.a);
+	return sum;
+}
+
+const float RANGE_LOW = -1.5; // degrees, the same number as in bake_range.py
+
+// Mountains, cliffs and woods kilometres away over nothing: rgb already weighed by the cover.
+// `closed`: 1 under an overcast sky, when the air is twice as thick.
+vec4 far_range(vec3 dir, vec3 sun_dir, float closed) {
+	float climb = degrees(asin(clamp(dir.y, -1.0, 1.0)));
+	float up = (climb - RANGE_LOW) / (range_high - RANGE_LOW);
+	if (up <= 0.0 || up >= 1.0) {
+		return vec4(0.0);
 	}
-	vec4 bank = heaps(dir, sun_dir, t);
-	return vec4(bank.rgb * bank.a, bank.a) + sum * (1.0 - bank.a);
+	vec2 uv = vec2(atan(dir.x, -dir.z) / TAU, 1.0 - up);
+	float pixel = length(fwidth(dir)) * 0.7;
+	float lod = max(log2(pixel * float(textureSize(range_light, 0).x) / TAU), 0.0);
+	// The picture closes on itself around, not up and down.
+	float edge = exp2(lod) / float(textureSize(range_light, 0).y);
+	uv.y = clamp(uv.y, edge, 1.0 - edge);
+	vec4 seen = textureLod(range_light, uv, lod);
+	if (seen.a <= 0.003) {
+		return vec4(0.0);
+	}
+	vec4 paint = textureLod(range_paint, uv, max(lod - 1.0, 0.0));
+	vec2 ahead = normalize(dir.xz + vec2(1e-5));
+	float across = dot(vec2(-ahead.y, ahead.x), sun_dir.xz);
+	float front = -dot(ahead, sun_dir.xz);
+	vec3 share = vec3(max(across, 0.0), max(-across, 0.0), max(front, 0.0));
+	float high = max(sun_dir.y, 0.0) * 0.5 + 0.06;
+	float behind = max(-front, 0.0);
+	float lit = (dot(seen.rgb, share) + (seen.r + seen.g) * 0.5 * high)
+			/ (share.r + share.g + share.b + high + behind * 1.4);
+	lit = smoothstep(0.05, 0.62, lit);
+	// The light of the clouds paints what it touches, the sky fills the shade.
+	vec3 fill = mix(cloud_shade_color, sky_top_color, 0.5) * 0.62;
+	vec3 colour = paint.rgb * mix(fill, cloud_light_color * 1.25, lit) * range_gain;
+	float thick = 1.0 - exp(-paint.a * paint.a * 3.0 * range_air * (1.0 + closed));
+	float foot = range_mist * (1.0 - smoothstep(0.0, range_mist_top, climb)) * smoothstep(0.05, 0.4, paint.a);
+	float glow = max(dot(dir, sun_dir), 0.0);
+	// Far things take the colour of the sky they stand against, a little paler.
+	vec3 air = mix(sky_horizon_color, sky_top_color, 0.88 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
+	// The mist is the land's own: rank after rank it gives way to the sky, and by night it thins.
+	float own = range_haze * (1.0 - 0.7 * paint.a) * (1.0 - night_amount);
+	colour = mix(colour, mix(air, haze_color, own), thick);
+	colour = mix(colour, mix(sky_horizon_color, haze_color, own), foot);
+	// Under the horizon it sinks in the haze of the ground.
+	float cover = seen.a * smoothstep(RANGE_LOW, RANGE_LOW + 0.4, climb);
+	return vec4(colour * cover, cover);
+}
+
+// How far `dir` is from the light (radians), measured on the screen: `dx` and `dy` are the steps of
+// `dir` from one pixel to the next. A wide lens draws a round thing as an egg near the edges of the
+// picture; measured this way sun and moon stay round everywhere. Good within some ten degrees.
+float round_distance(vec3 dir, vec3 to_light, vec3 dx, vec3 dy) {
+	vec3 away = to_light - dir;
+	float xx = dot(dx, dx);
+	float xy = dot(dx, dy);
+	float yy = dot(dy, dy);
+	float det = max(xx * yy - xy * xy, 1e-20);
+	float along = dot(dx, away);
+	float across = dot(dy, away);
+	vec2 pixels = vec2(yy * along - xy * across, xx * across - xy * along) / det;
+	float widest = 0.5 * (xx + yy) + sqrt(0.25 * (xx - yy) * (xx - yy) + xy * xy);
+	return length(pixels) * sqrt(widest);
 }
 
 void sky() {
 	vec3 dir = EYEDIR;
-	if (AT_HALF_RES_PASS) {
-#ifdef HALF_RES_HEAPS
+	vec3 dx = dFdx(dir);
+	vec3 dy = dFdy(dir);
+	float up = clamp(dir.y, 0.0, 1.0);
+	vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
+	col = mix(col, ground_color, smoothstep(0.0, -ground_drop, dir.y));
+
+	if (dir.y > 0.0 && night_amount > 0.0) {
+		float star_time = AT_CUBEMAP_PASS ? 0.0 : TIME;
+		col += stars(dir, star_time) * 1.5 * night_amount * smoothstep(0.02, 0.2, dir.y);
+	}
+
+	float veil = 0.0;
+	vec3 sun_dir = LIGHT0_DIRECTION;
+	float sun_dot = max(dot(dir, sun_dir), 0.0);
+	float halo = pow(sun_dot, mix(64.0, 2.0, sun_glow_size)) * sun_glow_strength;
+	if (LIGHT0_ENABLED) {
+		col += sun_glow_color * halo;
+	}
+
+	if (dir.y > 0.0) {
+		// Flat dome: farther clouds shrink toward the horizon like a painted backdrop.
+		vec2 uv = dir.xz / (dir.y + 0.25) * cloud_scale;
 		// The radiance pass skips the wind, so reflections do not need a new cubemap every frame.
-		vec4 heaped = all_heaps(dir, LIGHT0_DIRECTION, AT_CUBEMAP_PASS ? 0.0 : TIME);
-		COLOR = heaped.rgb;
-		ALPHA = heaped.a;
-#endif
-	} else {
-		float up = clamp(dir.y, 0.0, 1.0);
-		vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
-		col = mix(col, ground_color, smoothstep(0.0, -0.08, dir.y));
-
-		if (dir.y > 0.0 && night_amount > 0.0) {
-			float star_time = AT_CUBEMAP_PASS ? 0.0 : TIME;
-			col += stars(dir, star_time) * 1.5 * night_amount * smoothstep(0.02, 0.2, dir.y);
+		float t = AT_CUBEMAP_PASS ? 0.0 : TIME;
+		vec2 wind = dot(wind_field.xy, wind_field.xy) > 0.0 ? normalize(wind_field.xy) : vec2(0.95, 0.32);
+		float closed = smoothstep(0.62, 0.85, cloud_coverage);
+		if (closed < 1.0) {
+			// High over the clouds only threads of ice, combed by the wind.
+			float thread = cirrus(uv, wind, t) * smoothstep(ceiling_from, ceiling_from + 0.35, dir.y);
+			vec3 ice = mix(cloud_light_color, sky_top_color, 0.18) + sun_glow_color * halo * 0.35;
+			col = mix(col, ice, thread * cloud_opacity * 0.62 * (1.0 - closed));
 		}
-
-		vec3 sun_dir = LIGHT0_DIRECTION;
-		float sun_dot = max(dot(dir, sun_dir), 0.0);
-		float halo = pow(sun_dot, mix(64.0, 2.0, sun_glow_size)) * sun_glow_strength;
-		if (LIGHT0_ENABLED) {
-			col += sun_glow_color * halo;
-		}
-
-		if (dir.y > 0.0) {
-			// Flat dome: farther clouds shrink toward the horizon like a painted backdrop.
-			vec2 uv = dir.xz / (dir.y + 0.25) * cloud_scale;
-			// The radiance pass skips the wind, so reflections do not need a new cubemap every frame.
-			float t = AT_CUBEMAP_PASS ? 0.0 : TIME;
-			vec2 wind = dot(wind_field.xy, wind_field.xy) > 0.0 ? normalize(wind_field.xy) : vec2(0.95, 0.32);
+		if (closed > 0.0) {
+			// Overcast: one ceiling down to the horizon.
 			float d = cloud_density(uv, wind, t);
 			// Light comes from the sun side of each cloud: sample a little toward the sun.
 			float d_sun = cloud_density(uv + sun_dir.xz * 0.04, wind, t);
 			float lit = clamp(0.6 + (d - d_sun) * 2.5 + halo * 0.5, 0.0, 1.0);
-			// Painted tones with a soft step between them: a hard floor() drew stair edges.
+			// A hint of painted tones, never flat patches.
 			float band = lit * cloud_tones;
-			lit = (floor(band) + smoothstep(0.15, 0.85, fract(band))) / cloud_tones;
+			lit = mix(lit, (floor(band) + smoothstep(0.15, 0.85, fract(band))) / cloud_tones, 0.35);
 			vec3 cloud = mix(cloud_shade_color, cloud_light_color, lit);
 			cloud += sun_glow_color * halo * 0.35;
-			float fade = smoothstep(0.0, 0.12, dir.y);
-			col = mix(col, cloud, d * cloud_opacity * fade);
-			float day = 1.0 - night_amount;
-			if (cumulus > 0.0 && day > 0.0) {
-				// An overcast sky swallows them all.
-				float clear = day * (1.0 - smoothstep(0.6, 0.85, cloud_coverage));
-	#ifdef HALF_RES_HEAPS
-			vec4 heaped = HALF_RES_COLOR;
-#else
-			vec4 heaped = all_heaps(dir, sun_dir, t);
-#endif
-				col = col * (1.0 - heaped.a * clear) + heaped.rgb * clear;
-			}
+			col = mix(col, cloud, d * cloud_opacity * smoothstep(0.0, 0.12, dir.y) * closed);
 		}
-		if (LIGHT0_ENABLED && dir.y > -0.02) {
-			float disc_size = sun_disc_size * mix(1.0, moon_size, night_amount);
-			float disc = smoothstep(1.0 - disc_size, 1.0 - disc_size * 0.8, sun_dot);
-			// By night the same light is the moon: a paler, sharper disc.
-			vec3 disc_color = mix(sun_glow_color * 2.2, vec3(0.93, 0.95, 1.0), night_amount);
-			if (moon_size > 1.0 && night_amount > 0.0) {
-				// A large moon shows its seas, and wears a soft halo.
-				float seas = texture(cloud_noise, dir.xy * 5.5).r;
-				disc_color *= mix(1.0, 0.72 + 0.38 * smoothstep(0.3, 0.65, seas), night_amount);
-				col += vec3(0.42, 0.55, 0.85) * pow(sun_dot, 120.0) * 0.28 * night_amount;
-			}
-			col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35));
-			// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
-			float day = 1.0 - night_amount;
-			vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
-			vec3 lift = cross(side, sun_dir);
-			float angle = atan(dot(dir, lift), dot(dir, side));
-			float rays = 0.5 + 0.5 * sin(angle * 11.0 + sin(angle * 5.0) * 2.0);
-			col += sun_glow_color * (pow(sun_dot, 300.0) * 0.9 + pow(sun_dot, 28.0) * rays * 0.14) * day;
-		}
-		COLOR = col;
+		vec4 bank = drifting(dir, sun_dir, t) * cloud_body * (1.0 - closed);
+		col = col * (1.0 - bank.a) + bank.rgb;
+		veil = bank.a;
 	}
+	if (range_on) {
+		vec4 land = far_range(dir, sun_dir, smoothstep(0.62, 0.85, cloud_coverage));
+		col = col * (1.0 - land.a) + land.rgb;
+		veil = max(veil, land.a * 1.18);
+	}
+	// Beyond some 37 degrees nothing of what follows is left to see.
+	if (LIGHT0_ENABLED && dir.y > -0.02 && sun_dot > 0.8) {
+		vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
+		vec3 lift = cross(side, sun_dir);
+		vec2 off = vec2(dot(dir, side), dot(dir, lift));
+		float disc_size = mix(sun_disc_size, moon_disc_size * moon_size, night_amount);
+		float round_dot = sun_dot;
+		if (!AT_CUBEMAP_PASS && sun_dot > 0.97) {
+			round_dot = cos(min(round_distance(dir, sun_dir, dx, dy), 1.5));
+			round_dot = mix(sun_dot, round_dot, smoothstep(0.97, 0.99, sun_dot));
+		}
+		float disc = smoothstep(1.0 - disc_size, 1.0 - disc_size * 0.8, round_dot);
+		// The disc keeps a breath of the colour of the hour, or it clips to a flat acid yellow.
+		vec3 fire = mix(vec3(1.0, 0.97, 0.90), sun_glow_color / max(sun_glow_color.r, 0.01), 0.45);
+		// By night the same light is the moon: a paler, sharper disc.
+		vec3 disc_color = mix(fire * 1.7, vec3(0.93, 0.95, 1.0), night_amount);
+		if (night_amount > 0.0 && disc > 0.0) {
+			// The moon shows its seas, as large as its disc allows.
+			float seas = textureLod(cloud_noise, off * 5.0 / sqrt(moon_size) + 0.37, 0.0).r;
+			disc_color *= mix(1.0, 0.74 + 0.36 * smoothstep(0.3, 0.65, seas), night_amount);
+		}
+		if (moon_size > 1.0 && night_amount > 0.0) {
+			// A large one wears a soft halo.
+			col += vec3(0.42, 0.55, 0.85) * pow(sun_dot, 120.0) * 0.28 * night_amount;
+		}
+		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35) * (1.0 - veil * 0.85));
+		// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
+		float day = 1.0 - night_amount;
+		float angle = atan(off.y, off.x);
+		float rays = 0.5 + 0.5 * sin(angle * 11.0 + sin(angle * 5.0) * 2.0);
+		vec3 corona = fire * pow(round_dot, 1400.0) * 0.7;
+		corona += sun_glow_color * (pow(sun_dot, 180.0) * 0.22 + pow(sun_dot, 28.0) * rays * 0.14);
+		col += corona * day * (1.0 - veil * 0.7);
+	}
+	COLOR = col;
 }

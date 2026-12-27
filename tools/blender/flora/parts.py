@@ -12,7 +12,8 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "trees"))
-from make_tree import UP, Mesh, side_axes, to_object, unit  # noqa: E402
+import bark_relief  # noqa: E402
+from make_tree import BARKS, UP, Mesh, side_axes, to_object, unit  # noqa: E402
 
 ATLAS = 2048.0
 
@@ -20,8 +21,8 @@ ATLAS = 2048.0
 class Plant:
     """One level of detail of one plant."""
 
-    def __init__(self, layout, level, height):
-        self.bark, self.leaves = Mesh(), Mesh()
+    def __init__(self, layout, level, height, coat=None):
+        self.bark, self.leaves = Mesh(coat, coat is not None and level == 0), Mesh()
         self.layout, self.level, self.height = layout, level, height
 
     def uv(self, piece, u, v):
@@ -156,14 +157,17 @@ def arc(start, way, length, rise, droop, steps):
 
 
 def export(name, out, layout, height, build, levels=3):
-    """Builds the three levels with `build(plant, rng)` and writes GLB files and the report."""
+    """Builds the three levels with `build(plant, rng)` and writes GLB files and the report.
+    A plant listed in textures/bark/barks.json wears that bark, with its relief at the first level."""
+    worn = json.loads((BARKS / "barks.json").read_text())["models"].get(name)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     report = {"name": name, "lods": []}
     for level in range(levels):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         materials = [bpy.data.materials.new("bark"), bpy.data.materials.new("leaves")]
-        plant = Plant(layout, level, height)
+        coat = bark_relief.Bark(BARKS, worn) if worn else None
+        plant = Plant(layout, level, height, coat)
         build(plant, np.random.default_rng(sum(map(ord, name))))
         obj = to_object(f"{name}_LOD{level}", [plant.bark, plant.leaves], materials)
         bpy.context.view_layer.objects.active = obj
@@ -176,5 +180,7 @@ def export(name, out, layout, height, build, levels=3):
         report["lods"].append({"bark_tris": tris[0], "leaf_tris": tris[1], "bytes": path.stat().st_size})
     verts = np.array(plant.bark.v + plant.leaves.v)
     report["size_m"] = [round(float(x), 2) for x in np.ptp(verts, 0)]
+    if worn:
+        report["bark"] = worn
     (out / f"{name}.json").write_text(json.dumps(report, indent=1) + "\n")
     print(name, [(l["bark_tris"], l["leaf_tris"]) for l in report["lods"]], report["size_m"])

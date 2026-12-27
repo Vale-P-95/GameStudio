@@ -78,6 +78,8 @@ enum Surface { FLESH, FUR, SCALES, SHELL, BARK }
 ## Descending Resolve fractions for bosses with more than two phases
 ## (Tarantasio: 0.66, 0.33). When set, it replaces `phase_two_threshold`.
 @export var phase_thresholds: Array[float] = []
+## What it does in a fight with others while it waits for its turn to attack.
+@export var group_temper: GroupTemper
 
 
 ## Returns the line with `line_id`, or null.

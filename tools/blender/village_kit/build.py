@@ -13,13 +13,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(f"{HERE}/../hollow_plains_house_kit.py").read()
 exec(compile(_src[:_src.index("\nFAST = ")], "hollow_plains_house_kit.py", "exec"), globals())
 exec(compile(_src[_src.index("import struct\ndef patch"):_src.index("from PIL import Image as PI")], "patch", "exec"), globals())
-for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "hold.py", "avenue.py", "gorge.py", "floe.py", "bamboo.py", "shrine.py", "farm.py", "sink.py", "hand.py", "floe_coast.py", "city.py", "linen.py", "tales.py", "cedar_rites.py", "cedar_homes.py", "sawmill.py", "boats.py", "scenery.py", "chancery.py", "archive.py", "canal204.py", "aqueduct207.py", "gardens206.py", "eight_signs.py", "eight_goods.py", "signs.py", "street201.py", "crafts_marsh.py", "cedar_flora.py", "eight_land.py", "eight_green.py", "eight_edge.py", "cedar_marks.py", "cedar_camp.py", "cedar_stones.py", "little_folk.py", "base.py", "little_folk.py", "cedar_hives.py", "cedar_hunt.py", "cedar_ropes.py", "cedar_loft.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for part in ("parts.py", "forms.py", "wear.py", "craft.py", "shops.py", "houses.py", "structures.py", "lands.py", "links.py", "yards.py", "keep.py", "levels.py", "cedar.py", "ruins.py", "marsh.py", "vales.py", "square.py", "coast.py", "hold.py", "avenue.py", "gorge.py", "floe.py", "bamboo.py", "shrine.py", "farm.py", "sink.py", "hand.py", "floe_coast.py", "city.py", "linen.py", "tales.py", "cedar_rites.py", "cedar_homes.py", "sawmill.py", "boats.py", "scenery.py", "chancery.py", "archive.py", "canal204.py", "aqueduct207.py", "gardens206.py", "eight_signs.py", "eight_goods.py", "signs.py", "street201.py", "crafts_marsh.py", "cedar_flora.py", "eight_land.py", "eight_green.py", "eight_edge.py", "cedar_marks.py", "cedar_camp.py", "cedar_stones.py", "cedar_rooted.py", "little_folk.py", "base.py", "little_folk.py", "cedar_hives.py", "cedar_hunt.py", "cedar_ropes.py", "cedar_loft.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 ONLY = [a for a in sys.argv[3:] if not a.startswith("--")]
 os.makedirs(f'{OUT}/stats', exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); sc = bpy.context.scene
 MATS.append(MATS[1].copy()); MATS[2].name = "M_HP_HouseLeaf"                                       # terza superficie: foglie a doppia faccia coi colori dei vertici, senza contorno
 MATS.append(MATS[2].copy()); MATS[3].name = "M_HP_HouseCloth"                                      # quarta superficie: stoffa, nel gioco prende storybook_cloth.gdshader e si muove al vento
 MATS.append(MATS[2].copy()); MATS[4].name = "M_HP_Limestone"                                        # quinta superficie: calcare, nel gioco prende la superficie condivisa stone_city
 for n_ in ("M_HP_FloeRock", "M_HP_FloeIce", "M_HP_FloeBone", "M_HP_FloeWood"): MATS.append(MATS[2].copy()); MATS[-1].name = n_               # dalla sesta alla nona: ardesia, ghiaccio, osso e legno di Floe (triplanari nel gioco)
+MATS.append(MATS[2].copy()); MATS[-1].name = "M_HP_FloeBluff"; M_BLUFF = len(MATS)-1                    # decima: roccia bruna della rupe di Floe, la grana dell'ardesia sotto i colori dei vertici
+MATS.append(MATS[2].copy()); MATS[-1].name = "M_HP_FloeSnow"; M_SNOW = len(MATS)-1                      # undicesima: neve posata sui pezzi di Floe, nel gioco prende quella del terreno (nell'atlante l'intonaco di Floe e' pelle cucita)
 from PIL import Image as PI
 SMALL = tempfile.mkdtemp()
 for im in list(bpy.data.images):
@@ -75,7 +77,7 @@ for _f in sorted(__import__("glob").glob(f"{HERE}/detail_*.py")):
     try: exec(compile(open(_f).read(), os.path.basename(_f), "exec"), globals())
     except Exception as e: print("DETAIL", _f, "non caricato:", repr(e))
 ALL.update(DETAIL)
-for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "cedar_shop_resin.py", "cedar_shop_whet.py", "cedar_corner_colliers.py", "cedar_corner_spring.py", "cedar_flora_west.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
+for part in ("cedar_charcoal.py", "cedar_herbalist.py", "cedar_shop_herb.py", "cedar_shop_resin.py", "cedar_shop_whet.py", "cedar_corner_colliers.py", "cedar_corner_spring.py", "cedar_flora_west.py", "cedar_water_steps.py", "cedar_water_weir.py", "cedar_fall.py", "cedar_pool.py"): exec(compile(open(f"{HERE}/{part}").read(), part, "exec"), globals())
 CEDAR_WEST = {**CHARCOAL, **HERBALIST, **SHOP_HERB, **SHOP_RESIN, **SHOP_WHET, **CORNER_COLLIERS, **CORNER_SPRING, **FLORA_WEST}   # nuclei di Cedar Deep
 ALL.update(CEDAR_WEST); SEED_AT.update({v: CEDAR_WEST_SEED+k for k, v in enumerate(CEDAR_WEST)})
 ALL.update(FLOE_LATE)   # la Floe in coda: non sposta i semi degli altri
@@ -83,12 +85,26 @@ exec(compile(open(f"{HERE}/eight_zones.py").read(), "eight_zones.py", "exec"), g
 exec(compile(open(f"{HERE}/coast_terraces.py").read(), "coast_terraces.py", "exec"), globals()); ALL.update(TERRACES)   # terrazze sopra il porto dei Narrows, in coda
 exec(compile(open(f"{HERE}/scrivenhold_city.py").read(), "scrivenhold_city.py", "exec"), globals())   # Scrivenhold dalle tavole: parti e registrazione in quel file
 exec(compile(open(f"{HERE}/coast_farshore.py").read(), "coast_farshore.py", "exec"), globals()); ALL.update(FARSHORE)   # palafitte e saline dei Narrows, sempre in coda
+exec(compile(open(f"{HERE}/west_terraces.py").read(), "west_terraces.py", "exec"), globals()); ALL.update({k: scrivenhold_tuft(f) for k, f in WEST_TERRACES.items()}); BARE.update(WEST_TERRACES)   # gradinate del distretto ovest di Scrivenhold, in coda
+exec(compile(open(f"{HERE}/cedar_leat.py").read(), "cedar_leat.py", "exec"), globals()); SEED_AT.update({v: len(ALL) - len(WEST_TERRACES) + i for i, v in enumerate(LEAT)}); ALL.update(LEAT)   # canale di legno della segheria di Cedar Deep: tiene i semi di prima delle gradinate
+exec(compile(open(f"{HERE}/lean.py").read(), "lean.py", "exec"), globals())
+LATE = {}   # aggiunte per tema: un file late_<tema>.py che riempie LATE; il seme viene dal nome, quindi l'ordine non conta
+for _f in sorted(__import__("glob").glob(f"{HERE}/late_*.py")):
+    try: exec(compile(open(_f).read(), os.path.basename(_f), "exec"), globals())
+    except Exception as e: print("LATE", _f, "non caricato:", repr(e))
+ALL.update(LATE); SEED_AT.update({v: __import__("zlib").crc32(v.encode()) % 9973 for v in LATE})
+FINE_KIT = {}   # oggetti di scena rifatti da vicino (props_fine/): stesso nome, posto e seme del pezzo che sostituiscono; la collisione resta quella di prima
+for _f in ["lib.py"]+sorted(os.path.basename(q) for q in __import__("glob").glob(f"{HERE}/../props_fine/kit_*.py")):
+    try: exec(compile(open(f"{HERE}/../props_fine/{_f}").read(), _f, "exec"), globals())
+    except Exception as e: print("FINE_KIT", _f, "non caricato:", repr(e))
+ALL.update(FINE_KIT)
+exec(compile(open(f"{HERE}/bark_limbs.py").read(), "bark_limbs.py", "exec"), globals())   # corteccia vera sugli alberi unici: dopo tutti i pezzi, prima di costruirli
 for i, (v, fn) in enumerate(ALL.items()):
     i = SEED_AT.get(v, i)
     if ONLY and v not in ONLY: continue
     os.makedirs(f"{OUT}/{land(v)}/{v}", exist_ok=True)
     for lod in (0, 1, 2):
-        C = LodCfg(lod); DOORS.clear(); HANG.clear(); OPEN.clear(); SCARS.clear(); HOLES.clear(); COATS_.clear(); SKIP.clear(); MOVERS.clear(); mb, boxes = fn(random.Random(900+i*31)); (TALES[v](mb, random.Random(61+i)) if v in TALES else None); hang_up(mb, random.Random(7+i)); finish(mb); nb = line_backs(mb, v); print("FODERA", v, lod, nb) if nb else None; boxes = boxes+(clutter(mb, v, i, boxes[0], sides=(0, 2) if v.startswith('row_') else {'stables': (2, 3), 'joinery': (2,)}.get(v, (0, 1, 2, 3))) if v in LIVED else []); (None if v in CHANCERY or v in ARCHIVE or v in CANAL204 or v in AQUEDUCT207 or v in GARDENS206 or v in STREET201 or v in BARE or v in BARE else skirt(mb, random.Random(77+i), [q[:2] for q in boxes if len(q) == 2])); tidy(mb); o = mb.obj(v+("" if not lod else f"_LOD{lod}"), sc.collection); bpy.context.view_layer.update(); assert 'cobbles' in v or any(p.material_index == 1 for p in o.data.polygons), v
+        C = LodCfg(lod); DOORS.clear(); HANG.clear(); OPEN.clear(); SCARS.clear(); HOLES.clear(); COATS_.clear(); SKIP.clear(); MOVERS.clear(); SAME_TUFTS[0] = v.startswith('forest_'); LOG_END[0] = (1.22, 1.08, .92) if v.startswith('forest_') else None; bark_start(v); mb, boxes = fn(random.Random(900+i*31)); (TALES[v](mb, random.Random(61+i)) if v in TALES else None); hang_up(mb, random.Random(7+i)); finish(mb); nb = line_backs(mb, v); print("FODERA", v, lod, nb) if nb else None; boxes = boxes+(clutter(mb, v, i, boxes[0], sides=(0, 2) if v.startswith('row_') else {'stables': (2, 3), 'joinery': (2,)}.get(v, (0, 1, 2, 3))) if v in LIVED else []); (None if v in FINE_KIT or v in CHANCERY or v in ARCHIVE or v in CANAL204 or v in AQUEDUCT207 or v in GARDENS206 or v in STREET201 or v in BARE or v in BARE else skirt(mb, random.Random(77+i), [q[:2] for q in boxes if len(q) == 2])); tidy(mb); (print('LEAN', v, lod, lean(mb), 'facce mai visibili su', len(mb.f)) if v in LATE and lod < 2 else None); made_ = bark_add(mb, v, lod); o = mb.obj(v+("" if not lod else f"_LOD{lod}"), sc.collection); bark_normals(o, made_); bpy.context.view_layer.update(); assert 'cobbles' in v or v in FINE_KIT or any(p.material_index == 1 for p in o.data.polygons), v
         export(o, f"{OUT}/{land(v)}/{v}/{v}{'' if not lod else f'_LOD{lod}'}.glb"); d = o.dimensions; e = stats.setdefault(v, {"tri": []}); e["tri"].append(tri(o.data)); e.setdefault("check", []).append(check(o.data))
         if lod == 0: e["misure"] = [round(d.x, 1), round(d.y, 1), round(max(c[2] for c in o.bound_box), 1)]
         o.hide_set(True)
@@ -112,4 +128,7 @@ for i, (v, fn) in enumerate(ALL.items()):
         vs += [(x*math.cos(rot)-y*math.sin(rot), x*math.sin(rot)+y*math.cos(rot), top(x, y) if up else a[2]) for x in (a[0], b[0]) for y in (a[1], b[1]) for up in (0, 1)]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
     me = bpy.data.meshes.new(v+"_col-colonly"); me.from_pydata(vs, [], fs); c = bpy.data.objects.new(v+"_col-colonly", me); sc.collection.objects.link(c); export(c, f"{OUT}/{land(v)}/{v}/{v}_collision.glb", False)
     print("EDIFICIO", v, stats[v])
+# I modelli leggeri si ricavano da quello ricco (relod.py): altrimenti da lontano pietre e foglie stanno in altri punti e cambiano sotto gli occhi
+again = [f"{OUT}/{land(v)}/{v}" for v in stats]
+if again: __import__("subprocess").run([sys.executable, f"{HERE}/relod.py", *again], check=True)
 build_base(ONLY, stats); json.dump(stats, open(f"{OUT}/stats/{ONLY[0] if ONLY else 'tutti'}.json", "w"), indent=1); print("OK", round(time.time()-T0, 1))

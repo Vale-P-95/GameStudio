@@ -13,7 +13,7 @@ HOMES = [("coast_fishmonger", 41.2, -20.4, -90, QUAY), ("coast_quay_house", 42.0
          ("coast_boat_cabin_a", 49.0, -14.6, -90, g.T1), ("coast_boat_cabin_b", 48.8, -23.8, -82, g.T1), ("coast_net_house", 56.6, 14.6, -90, g.LEDGE),
          ("coast_house_pink", 64.2, -8.6, -90, g.T2), ("coast_house_pink_long", 64.6, -20.6, -90, g.T2), ("coast_boat_cabin_b", 70.4, 12.6, -100, g.T2), ("coast_house_pink", 70.8, 3.6, -90, g.T2), ("coast_boat_cabin_a", 49.4, -32.0, -68, g.T1),
          # case fitte sulla rupe (concept 09): in fondo al primo gradone, sui due ripiani nuovi e in alto
-         ("coast_loft_house", 55.4, -19.0, -90, g.T1), ("coast_shell_house", 55.4, -32.4, -90, g.T1), ("coast_gallery_houses", 49.4, 13.8, -90, g.T1),
+         ("coast_loft_house", 55.4, -19.0, -90, g.T1), ("coast_shell_house", 55.4, -32.4, -90, g.T1), ("coast_gallery_houses", 50.3, 13.8, -90, g.T1),
          ("coast_loft_house", 63.0, 14.4, -90, g.T2 - .2), ("coast_shell_house", 70.3, -6.4, -90, g.T2), ("coast_gallery_houses", 77.4, -10.4, -90, g.T3),
          ("coast_quay_house_teal", -66.8, 36.0, 90, 13.0), ("coast_boat_cabin_teal", -66.6, 11.4, 90, 13.0),
          ("coast_house_teal", -81.0, 7.4, 90, 16.25), ("coast_house_teal_long", -80.6, 26.6, 90, 16.25)]
@@ -37,7 +37,7 @@ YARD = [("coast_drying_rack", 44.4, -12.2, 90), ("coast_drying_rack", 37.4, 19.0
         # oggetti di scena delle tavole 160-167: il mercato del pesce sulla banchina e quello sopravvento
         ("coast_fish_stall", 40.4, -14.6, -90), ("coast_shell_stall", 40.5, -2.0, -90), ("coast_clay_oven", 43.4, -16.8, -60), ("coast_salt_mats", 38.0, 22.4, 30), ("coast_jar_cluster", 45.4, 18.0, -40),
         ("coast_signal_post", 37.0, 25.2, 0), ("coast_brazier", 41.4, -8.0, 0), ("coast_sea_chest", 37.6, -19.4, -80), ("coast_awning", 40.0, -24.2, -90),
-        ("coast_fish_stall", -62.6, 33.4, 90), ("coast_shell_stall", -63.0, 11.6, 70), ("coast_awning", -70.0, 27.0, 90), ("coast_brazier", -61.6, 19.0, 0), ("coast_sea_chest", -72.4, 23.2, 60),
+        ("coast_fish_stall", -62.6, 33.4, 90), ("coast_shell_stall", -63.0, 14.4, 70), ("coast_awning", -70.0, 27.0, 90), ("coast_brazier", -61.6, 19.0, 0), ("coast_sea_chest", -72.4, 23.2, 60),
         ("coast_jar_cluster", -60.0, 27.6, 0), ("coast_salt_mats", -64.6, 24.4, -20),
         # macchine della PR 665: la vasca del sale accanto al porto
         ("coast_salt_trough", 40.4, 9.0, -90)]

@@ -35,3 +35,10 @@ func test_leaves_masks_concepts_and_data_maps() -> void:
 		"res://assets/art/shaders/wren_socket_gain.png.import",
 	]:
 		assert_bool(Pack._belongs(path, WRITTEN)).override_failure_message(path).is_false()
+
+
+func test_gives_the_smaller_levels_to_masks_too() -> void:
+	var mask := "res://assets/art/3d/characters/wren/wear/T_Wren_WearMask_floe.png.import"
+	assert_bool(Pack._on_model(mask, WRITTEN)).is_true()
+	var flat := "[params]\n\nmipmaps/generate=false\n"
+	assert_str(Pack.turned(flat, Pack.NO_LEVELS, Pack.LEVELS)).contains("mipmaps/generate=true")

@@ -77,6 +77,7 @@ func _ready() -> void:
 	apply_preset(preset)
 	if with_player:
 		_build_player()
+	add_child(PaintWarmup.new())
 
 
 func _process(delta: float) -> void:

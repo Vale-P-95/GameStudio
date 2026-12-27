@@ -122,6 +122,10 @@ def finish(rgb, recipe):
     return pack(big, height), pack((normal * 0.5 + 0.5) * 255, rough)
 
 
+# Older terrain layers whose height is upside down: their stones are holes, against their own normal.
+SUNKEN = {"mud", "slate", "terrace"}
+
+
 def bring_along(name, tint):
     """A ready ground at SIZE, its colour times `tint`, from the material library or else from the older terrain layers; its
     height and roughness stay in the alpha."""
@@ -132,7 +136,12 @@ def bring_along(name, tint):
     for path in pair:
         with Image.open(path) as picture:
             whole = picture.convert("RGBA")
-            whole = np.array(whole if whole.width == SIZE else whole.resize((SIZE, SIZE), Image.LANCZOS))
+            # One channel at a time: Pillow blackens the colour where the alpha, here the height, is zero.
+            if whole.width != SIZE:
+                whole = Image.merge("RGBA", [c.resize((SIZE, SIZE), Image.LANCZOS) for c in whole.split()])
+            whole = np.array(whole)
+            if path == pair[0] and path.parent.name == "terrain" and name in SUNKEN:
+                whole[..., 3] = 255 - whole[..., 3]
         if path == pair[0]:
             whole[..., :3] = np.clip(whole[..., :3] * np.array(tint, np.float32), 0, 255)
         yield whole

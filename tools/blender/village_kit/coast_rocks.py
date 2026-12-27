@@ -19,25 +19,20 @@ def shore_tufts(mb, R, spots, k=14, h=.28):
     for x, y, z in spots:
         for _ in range(L3(k, k//2, k//5)): blade(mb, R, (x+R.gauss(0, .14), y+R.gauss(0, .14), z), R.uniform(h*.5, h), L3(.05, .08, .14), R.uniform(.3, .9), R.uniform(0, 6.28), 0, .55)
 
+STRATA_BEDS = ('#C79A78', '#DDBE98', '#B98468', '#E4CDA8', '#C08C6E', '#D2AC86', '#AD7A62')
+
 def coast_strata(R):
-    """Affioramento a strati corallo e crema su uno zoccolo d'ardesia. 4 m, alto 2,6."""
-    mb = MB(); z = 0.
-    for i, h in enumerate((.42, .34)):
-        rock_ledge(mb, R, R.uniform(-.1, .1), 0, z, 2.1-i*.12, 1.35-i*.08, h, R.choice(SLATE_B), 1); z += h*.96
-    for x0, w0, hs in ((-.55, 1.45, (.3, .22, .32, .18, .3, .24, .26)), (1.05, .95, (.26, .2, .28, .16))):   # due torri di strati, di altezza diversa
-        zz = z
-        for i, h in enumerate(hs):
-            lip = 1.14 if i == len(hs)-1 else R.choice((1.0, .86, .95, 1.08))
-            col = BANDS[(i+int(w0 < 1)*2) % len(BANDS)]; shift = .09*(len(hs)-i)-.3
-            for k, dx in enumerate((-.52, .08, .6)):   # ogni strato e' spezzato in conci: giunti e sbalzi irregolari
-                rock_ledge(mb, R, x0+shift+dx*w0+R.uniform(-.12, .12), R.uniform(-.26, .2), zz+R.uniform(-.025, .025), w0*lip*R.uniform(.46, .66), .78*lip*R.uniform(.7, 1.1), h*R.uniform(.9, 1.16), col, 2, 7)
-            zz += h*.99
-        if w0 > 1: top = zz
-        else: low = zz
-    z = top
-    shore_tufts(mb, R, [(-.9, .3, z), (-.2, -.2, z), (1.2, .1, low), (-1.6, .8, .72)])
-    rocks(mb, R, 2.0, -.7, .8, 6); rocks(mb, R, -1.9, .4, .9, 6); rocks(mb, R, .3, -1.1, .6, 4); rocks(mb, R, -.2, 1.0, .7, 4); shells_at(mb, R, -1.6, 1.8, -1.9, -1.45, L3(12, 6, 0))
-    return mb, [((-1.9, -1.15, 0), (1.9, 1.15, z))]
+    """Affioramento eroso: tre masse spaccate della stessa roccia a strati, tutte inclinate dallo stesso lato, con i banchi teneri rientrati; lastre basse e ciottoli al piede, nella sabbia. 4,6 x 3 m, alto 1,4, affonda di 1 m."""
+    mb = MB()
+    for x, y, t, rx, ry, rz in ((-.55, .10, 1.45, 1.35, .95, 0), (.85, -.25, .85, 1.15, .85, 12), (-1.55, -.55, .60, .80, .62, -14), (1.95, .30, .38, .75, .58, 20), (.15, -1.10, .28, .72, .46, 6)):
+        with put(mb, x, y, 0, rz, 6, 17): _sho_crag(mb, R, 0, 0, -1.0, t, rx, ry, beds=STRATA_BEDS)
+    for x, y, s_, rz in ((1.35, -1.35, .36, 30), (-1.0, -1.45, .28, -20), (-2.35, .25, .30, 70), (1.2, 1.15, .32, -40)):   # blocchi caduti, mezzi sepolti
+        with put(mb, x, y, 0, rz, R.uniform(-14, 14), R.uniform(-14, 14)): _sho_crag(mb, R, 0, 0, -.3, s_*.7, s_*1.3, s_, tide=-9, flat=1)
+    for _ in range(L3(18, 8, 0)):   # ciottoli al piede
+        a = R.uniform(0, 6.28); r = R.uniform(1.0, 1.35); s = R.uniform(.05, .15)
+        with tint(mb, R.choice(STRATA_BEDS)): boulder(mb, R, (math.cos(a)*r*2.0, math.sin(a)*r*1.2, -.03), (s*1.5, s*1.2, s*.8), .2)
+    shore_tufts(mb, R, [(-2.2, -.75, 0), (1.75, -.95, 0), (-1.2, 1.25, 0), (2.5, .5, 0)], 12, .30); shells_at(mb, R, -1.6, 1.8, -1.9, -1.45, L3(7, 4, 0))
+    return mb, [((-1.6, -.65, -.5), (.45, .8, 1.2)), ((.1, -.9, -.5), (1.7, .4, .65)), ((-2.1, -1., -.5), (-1.0, -.1, .45))]
 
 def coast_poolslab(R):
     """Lastrone di marea con la pozza, i sassi colorati e i coralli. 4,4 x 3, alto 0,55."""
@@ -105,7 +100,7 @@ def coast_paving(R):
         while x < 1.4:
             w = R.uniform(.5, .92)
             if not (R.random() < .24 and abs(x+w/2) > .25):
-                with put(mb, x+w/2+R.uniform(-.06, .06), y+d/2+R.uniform(-.06, .06), R.uniform(-.045, -.012), R.uniform(-11, 11), R.uniform(-3, 3), R.uniform(-3, 3)), tint(mb, R.choice(('#C0A882', '#A89A80', '#B9AE92', '#948C7C'))): ashlar(mb, R, (0, 0, 0), (w-R.uniform(.05, .2), d-R.uniform(.05, .18), .1))
+                with put(mb, x+w/2+R.uniform(-.06, .06), y+d/2+R.uniform(-.06, .06), R.uniform(-.045, -.012), R.uniform(-11, 11), R.uniform(-3, 3), R.uniform(-3, 3)), tint(mb, R.choice(('#FFBE6C', '#F2AE60', '#FFC87C', '#E4A45A'))): ashlar(mb, R, (0, 0, 0), (w-R.uniform(.05, .2), d-R.uniform(.05, .18), .1))
             x += w
         y += d
     shore_tufts(mb, R, [(-1.55, .3, 0), (1.55, -.5, 0), (.2, 1.22, 0), (-.4, -1.22, 0)], 12, .16)
@@ -114,3 +109,4 @@ def coast_paving(R):
     return mb, [((-1.5, -1.2, 0), (1.5, 1.2, .05))]
 
 ROCKS_N = {n: grassy(f) for n, f in dict(coast_strata=coast_strata, coast_poolslab=coast_poolslab, coast_corals=coast_corals, coast_boulders=coast_boulders, coast_ropefence=coast_ropefence, coast_paving=coast_paving).items()}
+ROCKS_N.update({n: lit_blades(ROCKS_N[n]) for n in ('coast_strata', 'coast_paving')})

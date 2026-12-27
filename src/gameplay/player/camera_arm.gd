@@ -212,8 +212,9 @@ static func backward(look: Vector2) -> Vector3:
 	return Basis.from_euler(Vector3(look.x, look.y, 0.0)).z
 
 
-## Moves a point from `from` toward `to` as far as a ball of the size of the lens can go.
-func slide(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3) -> Vector3:
+## Moves a point from `from` toward `to` as far as a ball of the size of the lens can go. With
+## `drawn` it stops at the walls as they are drawn too.
+func slide(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3, drawn := false) -> Vector3:
 	var far := from.distance_to(to)
 	if far < 0.001:
 		return to
@@ -221,6 +222,9 @@ func slide(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3) -> Vect
 	_ball.radius = RADIUS + SKIN
 	_now_mask = mask & ~DRAWN_LAYER
 	var free := _sweep_free(space, from, way, far)
+	if drawn and mask & DRAWN_LAYER:
+		_now_mask = DRAWN_LAYER
+		free = _sweep_plain(space, from, way, free)
 	_now_mask = mask
 	_ball.radius = RADIUS
 	return from + way * free
@@ -279,6 +283,12 @@ func _sweep_free(
 		return 0.0
 	if _now_mask & DRAWN_LAYER:
 		return _sweep_drawn(space, from, way, far)
+	return _sweep_plain(space, from, way, far)
+
+
+func _sweep_plain(
+	space: PhysicsDirectSpaceState3D, from: Vector3, way: Vector3, far: float
+) -> float:
 	_sweep.collision_mask = _now_mask
 	_sweep.exclude = exclude
 	_sweep.transform.origin = from

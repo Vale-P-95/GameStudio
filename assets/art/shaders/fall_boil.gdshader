@@ -6,6 +6,9 @@ render_mode blend_mix, depth_draw_never, cull_disabled, specular_disabled, shado
 uniform sampler2D flow_noise : filter_linear_mipmap, repeat_enable;
 uniform vec3 foam_color : source_color = vec3(0.95, 0.99, 0.99);
 uniform float metres = 9.0;
+uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
+// Metres over which the foam thins out against stones and banks: 0 leaves a cut edge.
+uniform float soft_foot = 0.0;
 
 void fragment() {
 	vec2 at = (UV - 0.5) * metres;
@@ -25,4 +28,10 @@ void fragment() {
 	ALBEDO = foam_color;
 	ROUGHNESS = 1.0;
 	ALPHA = clamp(full * 0.95 + net * 0.75 * smoothstep(1.0, 0.35, away), 0.0, 1.0) * smoothstep(1.0, 0.8, away);
+	if (soft_foot > 0.0) {
+		// The boil also tears into tongues on its rim, never one round outline.
+		ALPHA *= smoothstep(0.98, 0.55, away + (small - 0.5) * 0.9);
+		vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(depth_texture, SCREEN_UV).r, 1.0);
+		ALPHA *= smoothstep(0.0, soft_foot, VERTEX.z - behind.z / behind.w);
+	}
 }

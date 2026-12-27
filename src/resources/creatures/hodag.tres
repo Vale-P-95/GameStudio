@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://src/data/page_line_data.gd" id="5_65wy7"]
 [ext_resource type="Resource" path="res://src/resources/passages/bellow.tres" id="6_y4qea"]
 [ext_resource type="Script" path="res://src/data/creature_data.gd" id="7_iitl6"]
+[ext_resource type="Script" path="res://src/data/group_temper.gd" id="90_temper"]
 
 [sub_resource type="Resource" id="Resource_wnx1e"]
 script = ExtResource("5_65wy7")
@@ -22,6 +23,18 @@ text = "A sickening smell goes before it."
 script = ExtResource("5_65wy7")
 id = &"bellow"
 text = "Hides in marsh and cut woods. Bellows, but keeps away from those who fell the trees."
+
+[sub_resource type="Resource" id="Resource_temper"]
+script = ExtResource("90_temper")
+ring = 7.5
+near = 5.0
+boldness = 0.0
+circle = 1.0
+flank = 0.2
+probe = 0.25
+menace = 0.9
+watch = 0.4
+menace_time = 1.4
 
 [resource]
 script = ExtResource("7_iitl6")
@@ -43,3 +56,4 @@ sight_angle = 130.0
 leash_range = 28.0
 attacks = Array[ExtResource("1_gxve8")]([ExtResource("2_ea0il"), ExtResource("3_8l8ge"), ExtResource("4_heton")])
 phase_two_speed_scale = 1.3
+group_temper = SubResource("Resource_temper")

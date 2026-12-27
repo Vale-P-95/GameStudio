@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b0c0eg46f65qx"
+path="res://.godot/imported/chiudi.glsl-08c7498f78f7d101e6b9e10b7d74828a.res"
+
+[deps]
+
+source_file="res://calcolo/chiudi.glsl"
+dest_files=["res://.godot/imported/chiudi.glsl-08c7498f78f7d101e6b9e10b7d74828a.res"]
+
+[params]
+

@@ -36,6 +36,8 @@ const LANDS := {
 		"mullein_a",
 		"carrot_umbel_a",
 		"sunflower_plains_a",
+		"sunflower_plains_b",
+		"sunflower_plains_c",
 		"cornflower_a",
 		"thistle_globe_a",
 		"wheat_cracked_a",

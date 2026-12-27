@@ -130,6 +130,39 @@ func test_walks_to_the_next_place_at_the_pace_of_the_feet() -> void:
 	assert_float(before.y).is_equal_approx(2.0, 0.001)
 
 
+func test_people_far_away_move_a_few_times_a_second() -> void:
+	var life: VillageLife = auto_free(VillageLife.new())
+	life._settings = {"active_distance": 45.0, "visible_to": 100.0}
+	add_child(life)
+	life.set_process(false)
+	var camera := Camera3D.new()
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	life.add_child(camera)
+	camera.position.z = 60.0
+	camera.current = true
+	var routine := _add(_person([{"clip": "Hammer", "at": [0, 0], "face": [0, 1], "seconds": 9}]))
+	life.routines = [routine]
+	life.update_near(routine.villager.global_position + Vector3.RIGHT * 60.0)
+	assert_bool(routine.visible).is_true()
+	assert_bool(routine.villager.animator.active).is_false()
+	var from := routine.villager.animator.current_animation_position
+	for i in 10:
+		life._move_the_far(STEP, null)
+	var moved := routine.villager.animator.current_animation_position - from
+	# A third of a second, less or more one beat: each starts at its own moment.
+	assert_float(moved).is_between(0.2, 0.45)
+	# Behind the camera nobody pays for them.
+	camera.rotation.y = PI
+	from = routine.villager.animator.current_animation_position
+	for i in 10:
+		life._move_the_far(STEP, null)
+	assert_float(routine.villager.animator.current_animation_position).is_equal(from)
+	var gone := 101.0 + VillageLife.GONE_BY
+	life.update_near(routine.villager.global_position + Vector3.RIGHT * gone)
+	assert_bool(routine.visible).is_false()
+	assert_int(life._far.size()).is_equal(0)
+
+
 func test_sits_down_and_stands_up_without_jumps() -> void:
 	var steps := [
 		{"clip": "", "at": [0, 2], "face": [0, 3], "seconds": 0.5},
@@ -186,6 +219,52 @@ func test_goes_home_at_night_and_comes_back() -> void:
 		routine.advance(STEP, null)
 	assert_bool(routine.visible).is_true()
 	assert_float(routine.villager.position.length()).is_equal_approx(2.0, 0.3)
+
+
+func test_nobody_appears_or_vanishes_at_the_door_at_once() -> void:
+	var steps := [{"clip": "", "at": [0, 0], "face": [0, 1], "seconds": 5}]
+	var routine := _add(_person(steps, {"home": [2, 0]}))
+	routine.go_home(true)
+	var was := 1.0
+	while not routine.at_home:
+		routine.advance(STEP, null)
+		var size := _shown(routine)
+		assert_float(was - size).is_between(-0.001, 0.12)
+		was = size
+	assert_float(was).is_less(0.05)
+	routine.come_out()
+	assert_float(_shown(routine)).is_less(0.05)
+	for i in ceili(VillagerRoutine.DOOR_TIME / STEP) + 1:
+		routine.advance(STEP, null)
+		var size := _shown(routine)
+		assert_float(size - was).is_between(-0.001, 0.12)
+		was = size
+	assert_float(was).is_equal_approx(1.0, 0.001)
+
+
+## How much of a villager is seen: 1 whole, 0 nothing.
+func _shown(routine: VillagerRoutine) -> float:
+	var parts := routine.villager.find_children("*", "GeometryInstance3D", true, false)
+	return 1.0 - (parts[0] as GeometryInstance3D).transparency
+
+
+func test_whoever_starts_the_day_in_sight_comes_out_of_the_door() -> void:
+	var life: VillageLife = auto_free(VillageLife.new())
+	life._settings = {"active_distance": 45.0, "visible_to": 100.0, "hours": [6, 21]}
+	add_child(life)
+	life.set_process(false)
+	var camera := Camera3D.new()
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	life.add_child(camera)
+	camera.current = true
+	camera.position.z = 70.0
+	var steps := [{"clip": "", "at": [0, 0], "face": [0, 1], "seconds": 5}]
+	var routine := _add(_person(steps, {"home": [2, 0]}))
+	routine.go_home(false)
+	assert_bool(life._is_near(routine.villager.global_position)).is_false()
+	assert_bool(life._is_seen_coming_out(routine)).is_true()
+	camera.rotation.y = PI
+	assert_bool(life._is_seen_coming_out(routine)).is_false()
 
 
 func test_night_finds_them_on_the_way_and_they_still_go_by_their_own_road() -> void:

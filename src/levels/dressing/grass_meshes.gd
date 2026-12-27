@@ -1,7 +1,8 @@
 ## Patches of grass built in code: each mesh is about one square metre of mixed tufts, so a few
 ## thousand instances make a thick meadow. Vertex colour feeds storybook_grass.gdshader:
-## R = height along the blade, G = random per blade, B = ear of the seed heads. While LightInMatter
-## is on, A = edge of the blade a corner is on (0 or 1; 0.5 for all the rest).
+## R = height along the blade, G = random per blade, B = ear of the seed heads, A = edge of the
+## blade a corner is on: 0.5 in the middle and for all the rest, and each side of it as far as the
+## blade is wide there (see EDGE_SPAN), or 0 and 1 while LightInMatter is on.
 class_name GrassMeshes
 extends RefCounted
 
@@ -89,6 +90,15 @@ const MOSS := {
 const SAME_LAY := {"far_moss": "mid_moss"}
 ## Distance (m) where a patch of the rings gives way to its simpler version.
 const SIMPLER := {"mid_moss": ["far_moss", 26.0]}
+## Mown straw by kind: [rows, clumps in a row, stems in a clump, height (m), lying stalks, grains,
+## stalks combed in one small heap]. A patch is STUBBLE_SIDE wide: laid on a grid of that step
+## (`rows` of ScatterSource) its rows run on from one patch to the next.
+const STRAW := {
+	"stubble": [3, 9, 4, 0.17, 12, 0, 0],
+	"loose_straw": [0, 0, 0, 0.0, 46, 16, 0],
+	"straw_heap": [0, 0, 0, 0.0, 14, 6, 96],
+}
+const STUBBLE_SIDE := 1.2
 ## Levels of a scattered patch: [from (m), one blade kept in, growth of its width].
 const THINNER := [[18.0, 2, 1.4], [42.0, 5, 2.1]]
 ## Triangles under which a patch is left whole.
@@ -99,6 +109,8 @@ const GOLDEN := 2.39996
 const TOP_BY_MEAN := 2.7
 ## Blades of a tight bush that count against the light: the others stand right behind them.
 const BUSH_SHARE := 0.4
+## Half width (m) of a blade whose edges would be written as 0 and 1.
+const EDGE_SPAN := 0.07
 ## Ground a patch covers (m²): its tufts stand within 0.62 m of the middle.
 const PATCH_GROUND := 1.2
 
@@ -189,8 +201,11 @@ static func patch(kind: String) -> ArrayMesh:
 	if MOSS.has(kind):
 		_add_moss(surface, rng, MOSS[kind])
 		return surface.commit()
-	if MUSHROOMS.has(kind):
-		_add_mushrooms(surface, rng, MUSHROOMS[kind])
+	if MUSHROOMS.has(kind) or STRAW.has(kind):
+		if STRAW.has(kind):
+			_add_straw(surface, rng, STRAW[kind])
+		else:
+			_add_mushrooms(surface, rng, MUSHROOMS[kind])
 		return surface.commit()
 	if LILIES.has(kind):
 		_add_lilies(surface, rng, LILIES[kind])
@@ -214,6 +229,77 @@ static func patch(kind: String) -> ArrayMesh:
 			_add_ear(surface, rng, spot, EARS[kind])
 	surface.index()
 	return surface.commit()
+
+
+## What the sickle leaves: stiff stems cut at one height, in straight rows along X, and stalks
+## that lie as they were combed. The cut end takes the ear colour, so wind and tips leave it be.
+static func _add_straw(surface: SurfaceTool, rng: RandomNumberGenerator, spec: Array) -> void:
+	for row in int(spec[0]):
+		for clump in int(spec[1]):
+			var x := ((clump + 0.5) / float(spec[1]) - 0.5) * STUBBLE_SIDE + rng.randfn(0.0, 0.012)
+			var z := ((row + 0.5) / float(spec[0]) - 0.5) * STUBBLE_SIDE + rng.randfn(0.0, 0.014)
+			for i in int(spec[2]):
+				var out := Vector3(rng.randfn(0.0, 0.022), 0.0, rng.randfn(0.0, 0.016))
+				var foot := Vector3(x, -0.03, z) + out
+				var top := (
+					foot + out * 0.7 + Vector3.UP * (float(spec[3]) * rng.randf_range(0.93, 1.05))
+				)
+				var side := Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * PI) * 0.0055
+				_add_stalk(
+					surface, foot, top, side, Vector3.UP * 1.4 + out * 12.0, rng.randf(), 0.05
+				)
+	for i in int(spec[4]):
+		var at := _around_the_patch(rng)
+		var angle := rng.randfn(0.35, 0.32) if int(spec[0]) > 0 else rng.randf() * TAU
+		var way := Vector3(cos(angle), rng.randf_range(-0.05, 0.10), sin(angle))
+		way *= rng.randf_range(0.07, 0.17)
+		var side := Vector3(-way.z, 0.0, way.x).normalized() * 0.0052
+		at.y = rng.randf_range(0.015, 0.045)
+		_add_stalk(surface, at - way, at + way, side, Vector3.UP, rng.randf(), 0.42)
+	for i in int(spec[6]):
+		# From the dark bottom of the heap to its lit back, all raked the same way.
+		var share := (i + 0.5) / float(spec[6])
+		var across := rng.randf_range(-1.0, 1.0)
+		var back := 0.20 * share * (1.0 - across * across)
+		var at := Vector3(rng.randfn(0.0, 0.10), 0.02 + back, across * 0.24)
+		var angle := rng.randfn(0.0, 0.16)
+		var way := Vector3(cos(angle), rng.randf_range(-0.10, 0.04), sin(angle))
+		way *= rng.randf_range(0.20, 0.36)
+		var side := Vector3(-way.z, 0.0, way.x).normalized() * 0.007
+		var lit := Vector3(0.0, 1.0, across * 0.8)
+		_add_stalk(surface, at - way, at + way, side, lit, rng.randf(), 0.08 + 0.34 * share)
+	for i in int(spec[5]):
+		var at := _around_the_patch(rng) * 0.7 + Vector3.UP * 0.014
+		var way := Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU) * 0.016
+		_add_stalk(surface, at - way, at + way, way.cross(Vector3.UP) * 0.5, Vector3.UP, 0.02, 0.30)
+
+
+static func _around_the_patch(rng: RandomNumberGenerator) -> Vector3:
+	var spot := Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * STUBBLE_SIDE * 0.55
+	return Vector3(spot.x, 0.0, spot.y)
+
+
+## A stiff stalk, as wide at the cut end as at the foot; `low`: height share of its foot.
+static func _add_stalk(
+	surface: SurfaceTool,
+	from: Vector3,
+	to: Vector3,
+	side: Vector3,
+	way: Vector3,
+	tone: float,
+	low: float
+) -> void:
+	surface.set_uv(Vector2((from.x + to.x) * 0.5, (from.z + to.z) * 0.5))
+	var normal := way.normalized()
+	for corner: Array in [
+		[from - side, low, 0.0],
+		[from + side, low, 0.0],
+		[to + side, 0.42, 1.0],
+		[from - side, low, 0.0],
+		[to + side, 0.42, 1.0],
+		[to - side, 0.42, 1.0],
+	]:
+		_vertex(surface, corner[0], normal, corner[1], tone, corner[2])
 
 
 static func _add_tuft(
@@ -256,15 +342,17 @@ static func _add_blade(
 		var low := side * width * (1.0 - stops[i] * 0.45)
 		var high := side * width * (1.0 - stops[i + 1] * 0.45)
 		var tip := i == stops.size() - 2
-		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.0)
-		_vertex(surface, centres[i] + low, normal, stops[i], tone, 0.0, 1.0)
+		var from := _edge(low.length())
+		var to := _edge(high.length())
+		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.5 - from)
+		_vertex(surface, centres[i] + low, normal, stops[i], tone, 0.0, 0.5 + from)
 		if tip:
 			_vertex(surface, centres[i + 1], normal, stops[i + 1], tone, 0.0)
 			continue
-		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 1.0)
-		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.0)
-		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 1.0)
-		_vertex(surface, centres[i + 1] - high, normal, stops[i + 1], tone, 0.0, 0.0)
+		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 0.5 + to)
+		_vertex(surface, centres[i] - low, normal, stops[i], tone, 0.0, 0.5 - from)
+		_vertex(surface, centres[i + 1] + high, normal, stops[i + 1], tone, 0.0, 0.5 + to)
+		_vertex(surface, centres[i + 1] - high, normal, stops[i + 1], tone, 0.0, 0.5 - to)
 
 
 ## A thin stalk with a feathered head that nods to one side.
@@ -281,8 +369,8 @@ static func _add_ear(
 	var neck := foot + out * 0.07 + Vector3.UP * tall * 0.78
 	var normal := (Vector3.UP + out * 0.5).normalized()
 	var thin := 0.0035 * bold
-	_vertex(surface, foot - side * thin, normal, 0.0, tone, 0.0)
-	_vertex(surface, foot + side * thin, normal, 0.0, tone, 0.0)
+	_vertex(surface, foot - side * thin, normal, 0.0, tone, 0.0, 0.5 - _stalk_edge(thin))
+	_vertex(surface, foot + side * thin, normal, 0.0, tone, 0.0, 0.5 + _stalk_edge(thin))
 	_vertex(surface, neck, normal, 0.8, tone, 0.2)
 	var spikes := int(ear[2])
 	for i in spikes:
@@ -620,6 +708,16 @@ static func _add_petals(
 		_vertex(surface, wide + side * half, normal, 1.0, tone, 1.0)
 
 
+## How far from 0.5 the two edges of a blade are written, for its half width (m) there.
+static func _edge(half_width: float) -> float:
+	return 0.5 if LightInMatter.is_on() else minf(half_width / EDGE_SPAN, 1.0) * 0.5
+
+
+## The same for the stalk of an ear: LightInMatter leaves it out.
+static func _stalk_edge(half_width: float) -> float:
+	return 0.0 if LightInMatter.is_on() else _edge(half_width)
+
+
 static func _vertex(
 	surface: SurfaceTool,
 	at: Vector3,
@@ -629,6 +727,6 @@ static func _vertex(
 	ear: float,
 	edge := 0.5
 ) -> void:
-	surface.set_color(Color(height, tone, ear, edge if LightInMatter.is_on() else 1.0))
+	surface.set_color(Color(height, tone, ear, edge))
 	surface.set_normal(normal)
 	surface.add_vertex(at)

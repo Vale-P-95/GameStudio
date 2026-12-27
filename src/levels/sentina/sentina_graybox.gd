@@ -43,6 +43,53 @@ const TREAD := 0.5
 const DOOR := Vector2(4.0, 3.4)
 ## Where the furnishings of each zone are listed.
 const DRESSING := "res://src/levels/sentina/data/dressing/"
+## Pieces that hang on a wall or a vault and stick out of it: the camera meets them as drawn.
+const CAMERA_WALLS: Array[String] = [
+	"approdo_stair_arch",
+	"chiuse_gears",
+	"chiuse_lunette",
+	"chiuse_vault",
+	"chiuse_weights",
+	"chiuse_winch",
+	"east_hall_door",
+	"east_pit_arch",
+	"east_vault_rib",
+	"east_wheel_door",
+	"gola_wall_door",
+	"kappa_arch",
+	"kappa_grate_winch",
+	"kappa_niche",
+	"sala_gable_frame",
+	"sala_gallery",
+	"sala_hearth_dress",
+	"sala_window",
+	"sala_window_low",
+	"scala_rampa_north",
+	"scala_rampa_south",
+	"scala_salita_east",
+	"scala_salita_west",
+	"sotto_corridor_brace",
+	"sotto_door_head",
+	"sotto_rib",
+	"sotto_rib_door",
+	"sotto_shield_rail",
+	"sotto_vault_boards",
+	"volte_arch",
+	"volte_recess",
+	"volte_vault_a",
+	"volte_vault_b",
+	"volte_vault_c",
+	"volte_vault_end",
+	"west_gable_truss",
+	"west_vault",
+	"west_vault_end",
+]
+## Grates, full of gaps: for the camera each is one box.
+const CAMERA_BOXES: Array[String] = [
+	"approdo_gate",
+	"east_big_grate",
+	"gola_portcullis",
+]
 ## Furnishings that give light: position in the model, energy and reach.
 const LAMPS := {
 	"wall_lantern": [Vector3(0.0, -0.2, 0.6), 1.5, 7.5],
@@ -64,6 +111,23 @@ const SHAFTS: Array = [
 	[Vector3(12.0, 17.6, 12.0), 1.4, 4.2, 17.6],
 	[Vector3(51.0, 8.6, 12.0), 1.4, 3.0, 8.6],
 ]
+## The water of the sluices: dark green, clear over the first step, with the lamps broken on it.
+const WATER_LOOK := {
+	"deep_color": Color("#12302F"),
+	"shallow_color": Color("#2C5C55"),
+	"foam_color": Color("#B9CCC8"),
+	"depth_fade": 2.6,
+	"alpha_shallow": 0.25,
+	"alpha_deep": 0.9,
+	"sky_shine": 0.5,
+	"foam_distance": 0.07,
+	"foam_strength": 0.4,
+	"shore_fade": 0.3,
+	"wave_scale": 0.2,
+	"wave_strength": 0.35,
+	"fresnel_strength": 0.0,
+	"reflection_strength": 1.0,
+}
 const COLORS := {
 	"point": Color(0.9, 0.7, 0.2),
 	"kappa": Color(0.35, 0.5, 0.3),
@@ -92,6 +156,7 @@ var _swim: AnimatableBody3D
 var _wheel: Node3D
 var _gates: Dictionary[StringName, Array] = {}
 var _materials: Dictionary[String, StandardMaterial3D] = {}
+var _camera_walls := CameraWalls.new()
 var _from := 0.0
 var _to := 0.0
 var _clock := -1.0
@@ -137,6 +202,7 @@ func _ready() -> void:
 	boss.setup(self, _wheel)
 	if with_player:
 		_build_player()
+	add_child(PaintWarmup.new())
 
 
 func _physics_process(delta: float) -> void:
@@ -563,6 +629,11 @@ func _build_model(placed: Dictionary) -> void:
 	model.position = _vec(placed["at"])
 	model.rotation_degrees.y = placed["turn"]
 	add_child(model)
+	var boxed: bool = placed["model"] in CAMERA_BOXES
+	if boxed or placed["model"] in CAMERA_WALLS:
+		var drawn := _camera_walls.box_of(model) if boxed else _camera_walls.body_of(model)
+		drawn.transform = model.transform
+		add_child(drawn)
 	for box: Array in placed["solids"]:
 		var size := Vector3(box[3], box[3], box[3])
 		if box.size() > 4:
@@ -660,11 +731,9 @@ func _build_water() -> void:
 		bounds = bounds.merge(SentinaLayout.rect_of(entry))
 	var mesh := PlaneMesh.new()
 	mesh.size = bounds.size
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.12, 0.28, 0.26, 0.72)
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.roughness = 0.15
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var material := StorybookAtmosphere.make_water_material("lake")
+	for key: String in WATER_LOOK:
+		material.set_shader_parameter(key, WATER_LOOK[key])
 	mesh.material = material
 	_water = MeshInstance3D.new()
 	_water.mesh = mesh
@@ -712,6 +781,7 @@ func _build_player() -> void:
 	player.reset_physics_interpolation()
 	if player.camera_rig != null:
 		player.camera_rig.yaw = deg_to_rad(layout.data["spawn_yaw_deg"])
+		player.camera_rig.drawn_walls = true
 		player.camera_rig.water = func(_at: Vector3) -> float: return water_level
 
 

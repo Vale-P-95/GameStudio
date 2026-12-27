@@ -1,0 +1,27 @@
+# Trama, concept e Higgsfield
+
+Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+
+## Stato
+- Trama sospesa dal 21/12. Tavole di armi, ambienti e prop approvate (D-063, D-065).
+
+## Decisioni e perché
+- Sola magia: l'inchiostro vivo (D-064).
+- Acqua realistica, scartata quella a strati dipinti (D-068).
+- Ultimi 60 crediti solo per concept di ambienti, oggetti e armi.
+
+## PR
+- Unite: 198, 547, 549, 715.
+
+## Problemi aperti
+- Scelta della macrotrama (P-07).
+- Decisioni aperte in DECISIONI-APERTE.md.
+
+## Prossimo passo
+Niente lavoro sulla trama finché Valerio non la riapre.
+
+## Dove leggere
+- [narrativa](../../design/narrative/)
+- [prompt](../../design/art/guida-prompt-higgsfield.md)
+- [registro AI](../../assets/ai-generated/AI_ASSET_LOG.md)
+- [decisioni aperte](../DECISIONI-APERTE.md)

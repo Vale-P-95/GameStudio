@@ -46,35 +46,35 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 },
-"M_horn": {
+"M_cord": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
-},
-"M_redsilk": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
 },
 "M_feather": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/feather.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/feather.tres"
 },
-"M_redfeather": {
+"M_horn": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/redfeather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/redfeather.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
 },
 "M_leather": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
 },
-"M_cord": {
+"M_redfeather": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redfeather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redfeather.tres"
+},
+"M_redsilk": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
 }
 }
 }

@@ -13,6 +13,6 @@
   "mountain_pavilion": [{"room": "ev_pavilion_room", "step": 1.7, "drop": 0.6}]
  },
  "places": [
-  {"k": "mountain_house_red", "x": 18.0, "z": -54.0, "ways": [{"room": "ev_elders_house", "drop": 0.36}]}
+  {"k": "mountain_house_red", "x": 9.4, "z": -55.2, "ways": [{"room": "ev_elders_house", "drop": 0.36}]}
  ]
 }

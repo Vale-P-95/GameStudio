@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://c0y3etoh4hp2c"
+path="res://.godot/imported/cluster_cut.glsl-39694405e47113572ef1d2e59fe19135.res"
+
+[deps]
+
+source_file="res://cluster_cut.glsl"
+dest_files=["res://.godot/imported/cluster_cut.glsl-39694405e47113572ef1d2e59fe19135.res"]
+
+[params]
+

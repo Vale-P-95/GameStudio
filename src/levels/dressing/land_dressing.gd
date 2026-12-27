@@ -113,7 +113,7 @@ func build(
 	_layout = ScatterHistory.before(layout, base)
 	_blocked = {}
 	_mark_blocked(_layout)
-	_history = ScatterHistory.new(cleared, _blocked, base.get("objects_later", []), CLEAR_CELL)
+	_history = ScatterHistory.new(cleared, _blocked, base, CLEAR_CELL)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
 	_layout = layout
@@ -153,13 +153,14 @@ func _mark_blocked(layout: StillmereLayout) -> void:
 			for s in steps + 1:
 				_block_disc(a.lerp(b, float(s) / steps), PATH_CLEARANCE)
 	for spot: Array in layout.data.get("trodden", []):
-		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]))
+		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]), spot.size() < 4)
 	for entry: Dictionary in layout.pois():
 		var reach := float(_clearings.get(entry["id"], float(entry["r"]) * 0.6))
 		_block_disc(Vector2(float(entry["x"]), float(entry["z"])), reach)
 
 
-func _block_disc(center: Vector2, radius: float) -> void:
+## `hard` = false keeps the plants out but lets a tree stand at the edge: see ScatterHistory.
+func _block_disc(center: Vector2, radius: float, hard := true) -> void:
 	var reach := int(ceil(radius / CLEAR_CELL))
 	var base := Vector2i(floori(center.x / CLEAR_CELL), floori(center.y / CLEAR_CELL))
 	for dx in range(-reach, reach + 1):
@@ -167,7 +168,7 @@ func _block_disc(center: Vector2, radius: float) -> void:
 			var cell := base + Vector2i(dx, dz)
 			var middle := (Vector2(cell) + Vector2(0.5, 0.5)) * CLEAR_CELL
 			if middle.distance_to(center) <= radius + CLEAR_CELL * 0.5:
-				_blocked[cell] = true
+				_blocked[cell] = hard or _blocked.get(cell, false)
 
 
 func _is_blocked(x: float, z: float) -> bool:
@@ -236,6 +237,8 @@ func _scatter(rule: Dictionary) -> void:
 	var off_objects := float(rule.get("off_objects", 0.0))
 	var transforms: Array[Transform3D] = []
 	var colors: Array[Color] = []
+	# Drawn as before a change of the ground, to be taken away at the end.
+	var uprooted: Array[int] = []
 	var palette: Array = rule["colors"]
 	var scale_range: Array = rule.get("scale", [1.0, 1.0])
 	var attempts := wanted * (ATTEMPTS_PER_INSTANCE if zone == "" else ATTEMPTS_IN_ZONE)
@@ -255,10 +258,12 @@ func _scatter(rule: Dictionary) -> void:
 		if rule.get("avoid_fields", false) and _in_field(x, z):
 			continue
 		var h: float = _height_source.call(x, z)
-		if h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0)):
-			continue
 		var slope := _slope_at(x, z)
-		if slope > float(rule.get("max_slope", 1.0)) or slope < float(rule.get("min_slope", 0.0)):
+		var unfit := h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0))
+		unfit = unfit or slope > float(rule.get("max_slope", 1.0))
+		unfit = unfit or slope < float(rule.get("min_slope", 0.0))
+		var remade := unfit and _history != null and _history.is_remade(x, z)
+		if unfit and not remade:
 			continue
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
 		if room > 0.0 and not _take_room(x, z, room * scale, clear * scale):
@@ -280,9 +285,16 @@ func _scatter(rule: Dictionary) -> void:
 			basis = basis.rotated(Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU), lean)
 		if rule.get("hug", false):
 			basis = _along_the_ground(x, z) * basis
+		if remade:
+			uprooted.append(transforms.size())
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
+	uprooted.reverse()
+	for i in uprooted:
+		transforms.remove_at(i)
+		colors.remove_at(i)
+	ScatterHistory.clear(rule.get("bare", []), transforms, colors)
 	if _history != null:
 		_history.drop(rule, transforms, colors)
 	if transforms.is_empty():
@@ -374,7 +386,9 @@ func _material_for(rule: Dictionary) -> Material:
 		spec["fade_out"] = [reach * 0.72, reach * 0.95]
 		return GrassRing.plant_material(spec, _patches, String(rule["shape"]))
 	if rule.has("stone"):
-		return stone_material(rule["stone"])
+		var rock := stone_material(rule["stone"])
+		rock.set_shader_parameter("foot", float(rule.get("sink", 0.0)))
+		return rock
 	if rule.has("wind"):
 		return wind_material(rule["wind"])
 	if rule.get("textured", false):
@@ -385,12 +399,15 @@ func _material_for(rule: Dictionary) -> Material:
 	return paint
 
 
-## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional).
+## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional) and the
+## rock of the library it names (see LibraryRock).
 static func stone_material(stone: Dictionary) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.shader = STONE_SHADER
 	for key: String in stone:
-		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+		if not key.begins_with("library"):
+			paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+	LibraryRock.wear(paint, stone)
 	paint.set_shader_parameter("moss", 1.0 if stone.has("moss") else 0.0)
 	return paint
 
@@ -508,7 +525,11 @@ func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh, reach: float) -> v
 	caster.multimesh = light
 	caster.material_override = part.material_override
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	caster.visibility_range_end = minf(part.visibility_range_end, reach)
+	# The reach is for one stone: the group is measured from its middle.
+	var spots: Array[Transform3D] = []
+	for i in light.instance_count:
+		spots.append(light.get_instance_transform(i))
+	caster.visibility_range_end = minf(part.visibility_range_end, reach + LodBounds.spread(spots))
 	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	part.add_child(caster)
 
@@ -758,7 +779,8 @@ func _add_roots(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dict
 			at.origin -= at.basis.x * half / grow + part.position
 			var pick := rng.randi() % models.size()
 			if not laid.has(pick):
-				laid[pick] = []
+				var none: Array[Transform3D] = []
+				laid[pick] = none
 			laid[pick].append(at)
 	for pick: int in laid:
 		var many := MultiMesh.new()
@@ -774,6 +796,11 @@ func _add_roots(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dict
 		roots.multimesh = many
 		roots.visibility_range_end = float(spec["visible_to"])
 		add_child(roots)
+		# The grain of the bark does not show in a shadow: it starts from the second level.
+		var ends: Array = spec["lod_ends"]
+		_add_shadow(
+			roots, TreeLibrary.mesh(String(models[pick]), String(spec["atlas"]), ends.slice(1), 1)
+		)
 
 
 ## The thin line of stones, walls and houses: a warm sepia that stays brown in full sun and

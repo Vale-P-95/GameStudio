@@ -212,7 +212,6 @@ const SEEN_UNTIL: Dictionary[String, float] = {
 	"marsh_fungus_stump": 100,
 	"marsh_dead_snag2": 220,
 	"marsh_fallen_log2": 120,
-	"marsh_mod_frame": 160,
 	"marsh_mod_plankwall": 140,
 	"marsh_mod_wattlewall": 140,
 	"marsh_mod_reedfence": 140,
@@ -235,7 +234,7 @@ const DECKS: Dictionary[String, float] = {
 const CHIMNEYS: Dictionary[String, Vector3] = {
 	"marsh_house_two": Vector3(1.35, 9.62, -0.75),
 	"marsh_boat_house": Vector3(1.55, 7.15, -0.35),
-	"marsh_smokehouse": Vector3(-0.98, 10.9, 0.03),
+	"marsh_smokehouse": Vector3(-0.98, 11.3, 0.03),
 }
 ## Width of a puff at the mouth of a house chimney (m).
 const SMOKE_SIZE := 0.5

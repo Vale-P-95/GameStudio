@@ -1,6 +1,7 @@
 # ---------- Cedar Deep, tavola concept 103: la chiusa di tronchi (forest_log_weir) alleggerita a pari sagoma, ingombro e collisione.
 # Da eseguire dopo cedar_flora.py (e dopo story_props.py, che crea BARE) nello stesso namespace: ridefinisce il pezzo e tiene il suo seme.
 # Erba e felci sono lamine opache nella superficie delle foglie; resta un solo filo nella superficie dell'erba con alpha (build.py la richiede).
+WL_STONE = ('#6E706C', '#62655F', '#7B7A72', '#696B6A', '#75736B')                                 # la pietra del torrente, non un'ardesia blu
 def wl_log(mb, R, p0, p1, r0, r1, col):
     """Come bark_log, ma con i lati scelti per un tronco sottile."""
     p0, p1 = Vector(p0), Vector(p1); ax = p1-p0; L = ax.length; ax.normalize(); sx = ax.cross(Vector((0, 0, 1))).normalized(); sy = sx.cross(ax)
@@ -62,7 +63,7 @@ def wl_wall(mb, R, x0, x1, y0, y1, z, moss=.7, row=.42, wd=.75):
         while u < L-.1:
             w = wd*R.uniform(.75, 1.25); a0, a1 = max(0, u), min(L, u+w)
             if a1-a0 > .15:
-                p = a+d*((a0+a1)/2); st_rock(mb, R, (p.x+R.uniform(-.05, .05), p.y+R.uniform(-.05, .05), h), (a1-a0+.04, R.uniform(.55, .72), hh+.04), rz=ang+R.uniform(-4, 4), col=R.choice(FL_STONE), moss=moss if top and C.lod == 0 else (.15 if top and C.lod == 1 else 0), cuts=L3(2, 1, 0), depth=(.03, .1), rough=0)
+                p = a+d*((a0+a1)/2); st_rock(mb, R, (p.x+R.uniform(-.05, .05), p.y+R.uniform(-.05, .05), h), (a1-a0+.04, R.uniform(.55, .72), hh+.04), rz=ang+R.uniform(-4, 4), col=R.choice(WL_STONE), moss=moss if top and C.lod == 0 else (.15 if top and C.lod == 1 else 0), cuts=L3(2, 1, 0), depth=(.03, .1), rough=0)
             u += w
         h += hh; lv += 1
 def wl_grass(mb, R, x, y, s=1., z=0.):
@@ -102,7 +103,7 @@ def forest_log_weir(R):
         wl_wall(mb, R, sg*3.3, sg*3.05, .65, 2.4, .95, moss=.85, row=.42, wd=.65)
         for x, y, z in ((3.05, -.4, .78), (3.3, .32, 1.08), (3.2, 1.3, .93), (3.05, 2.2, .9)): wl_moss(mb, R, (sg*x, y, z), .36, .16)
         for p, s, a in (((sg*3.65, -.95, -.12), (.7, .65, .45), sg*20), ((sg*2.7, -.85, -.12), (.6, .5, .35), sg*55)):
-            st_rock(mb, R, p, s, rz=a, col=R.choice(FL_STONE), moss=.6 if C.lod < 2 else 0, cuts=L3(4, 2, 0), rough=0)
+            st_rock(mb, R, p, s, rz=a, col=R.choice(WL_STONE), moss=.6 if C.lod < 2 else 0, cuts=L3(4, 2, 0), rough=0)
     for _ in range(L3(16, 8, 4)):
         q = R.uniform(.12, .3); wl_cob(mb, R, (R.uniform(-2.0, 2.0), R.uniform(-1.4, -.6), -.03), (q*1.3, q, q*.45), R.choice(('#5A6070', '#74706A', '#8A7A62', '#6A7448')))
     for x in (-2.45, -1.4, 1.4, 2.45): wl_moss(mb, R, (x, .02, r*5.45), .24, .08)

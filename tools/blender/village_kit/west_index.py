@@ -311,7 +311,7 @@ def wix_annex(mb, R):
                 for y in (-1.42, -.88): plank(mb, R, (x, y, .41), (.09, .09, .82), long=2)
         for i in range(9):
             x = -.35+.17*i+R.uniform(-.03, .03)
-            with tint(mb, R.choice(WIX_BOOKS)): cut_box(mb, x, x+.13, -1.32+R.uniform(-.05, .1), -1.02, .88+R.uniform(.05, .26), R.uniform(.05, .26) if i % 3 else .06, 1., .008)
+            with tint(mb, R.choice(WIX_BOOKS)): y_, _, h = -1.32+R.uniform(-.05, .1), R.random(), R.uniform(.05, .26) if i % 3 else .06; cut_box(mb, x, x+.13, y_, -1.02, .876+h, h, 1., .008)   # poggia sul tavolo
         for x, y in ((-.2, -1.38), (.5, -1.40), (1.0, -.95)):
             with tint(mb, KPAPER): log(mb, R, (x, y, .93), (x+.32, y+.08, .93), .045, .045, wob=.02, seg=1)
         with put(mb, 1.45, -.45, 0): barrel(mb, R, .27, .70, col='#8A6444')

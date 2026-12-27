@@ -272,6 +272,81 @@ msgstr "Candle"
 msgid "UI.PROP.STUB"
 msgstr "Candle stub"
 
+msgid "UI.PROP.TOY"
+msgstr "Toy"
+
+msgid "UI.PROP.PICTURE"
+msgstr "Small picture"
+
+msgid "UI.PROP.CHART"
+msgstr "Drawn chart"
+
+msgid "UI.PROP.KEEPSAKE"
+msgstr "Keepsake"
+
+msgid "UI.PROP.SHELL"
+msgstr "Shell"
+
+msgid "UI.PROP.BELL"
+msgstr "Little bell"
+
+msgid "UI.PROP.INSTRUMENT"
+msgstr "Instrument"
+
+msgid "UI.PROP.LANTERN"
+msgstr "Lantern"
+
+msgid "UI.PROP.SCOOP"
+msgstr "Scoop"
+
+msgid "UI.PROP.TOOL"
+msgstr "Tool"
+
+msgid "UI.PROP.HAT"
+msgstr "Hat"
+
+msgid "UI.PROP.CUSHION"
+msgstr "Cushion"
+
+msgid "UI.PROP.BALL"
+msgstr "Ball of wool"
+
+msgid "UI.PROP.SACK"
+msgstr "Small sack"
+
+msgid "UI.PROP.BOX"
+msgstr "Box"
+
+msgid "UI.PROP.HONEYPOT"
+msgstr "Honey pot"
+
+msgid "UI.PROP.SPOOL"
+msgstr "Spool"
+
+msgid "UI.PROP.LINEN"
+msgstr "Roll of linen"
+
+msgid "UI.PROP.DRIED"
+msgstr "Dried meat"
+
+msgid "UI.PROP.CLAYLUMP"
+msgstr "Lump of clay"
+
+msgid "UI.PROP.FEATHER"
+msgstr "Heron feather"
+
+msgid "UI.PROP.INGOT"
+msgstr "Ingot"
+
+msgid "UI.PROP.RESIN"
+msgstr "Resin"
+
+msgid "UI.PROP.BROTH"
+msgstr "Bowl of broth"
+
+msgid "UI.PROP.REMEDY"
+msgstr "Remedy"
+
 msgid "UI.PROP.TANKARD"
 msgstr "Tankard"
 
@@ -400,6 +475,18 @@ msgstr "If the dragon’s woken, a book won’t help you."
 msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "The page for this one does not mention a dragon."
+
+msgid "UI.KELPIE.MOUNT"
+msgstr "[{key}] Climb on its back"
+
+msgid "UI.KELPIE.BRIDLE"
+msgstr "[{key}] Take the bridle"
+
+msgid "UI.KELPIE.PAGE"
+msgstr "[{key}] Write the kelpie in the Bestiary"
+
+msgid "UI.KELPIE.STRUGGLE"
+msgstr "Its skin holds you! Strike again and again!"
 
 msgid "UI.LESHY.STUMP"
 msgstr "[{key}] Stop at the stump"
@@ -1862,6 +1949,54 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "The Floe"
 
+msgid "UI.TRAVEL.LAND.WYRMCREST"
+msgstr "Wyrmcrest Castle"
+
+msgid "UI.TRAVEL.LAND.WYRMCREST_DEEP"
+msgstr "Wyrmcrest Bilges"
+
+msgid "UI.TRAVEL.LAND.NARROWS"
+msgstr "The Narrows"
+
+msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
+msgstr "Scrivenhold"
+
+msgid "UI.PASSAGE.road_stillmere"
+msgstr "{key}: follow the causeway to the castle"
+
+msgid "UI.PASSAGE.gate_stillmere"
+msgstr "{key}: go down to the causeway"
+
+msgid "UI.PASSAGE.road_castle"
+msgstr "{key}: take the road to Stillmere"
+
+msgid "UI.PASSAGE.boat_stillmere"
+msgstr "{key}: take the boat to the castle"
+
+msgid "UI.PASSAGE.boat_castle"
+msgstr "{key}: take the boat to Stillmere"
+
+msgid "UI.PASSAGE.door_ropes"
+msgstr "{key}: go down into the bilges"
+
+msgid "UI.PASSAGE.door_warden"
+msgstr "{key}: go down into the bilges"
+
+msgid "UI.PASSAGE.door_landing"
+msgstr "{key}: go out to the quay"
+
+msgid "UI.TRAVEL.REFUGE.road_stillmere"
+msgstr "The road to Stillmere"
+
+msgid "UI.TRAVEL.REFUGE.road_castle"
+msgstr "The causeway"
+
+msgid "UI.TRAVEL.REFUGE.boat_stillmere"
+msgstr "The village pier"
+
+msgid "UI.TRAVEL.REFUGE.boat_castle"
+msgstr "The castle quay"
+
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Reading Fire"
 
@@ -2215,6 +2350,18 @@ msgstr "Eight Vales beam mallet"
 
 msgid "Floe beam mallet"
 msgstr "Floe beam mallet"
+
+msgid "Cedar Deep marking maul"
+msgstr "Cedar Deep marking maul"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Hollow Plains coulter blade"
+
+msgid "Narrows line-caster"
+msgstr "Narrows line-caster"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Scrivenhold parted dividers"
 
 msgid "Stillmere binder's mallet"
 msgstr "Stillmere binder's mallet"
@@ -2602,6 +2749,102 @@ msgstr "Bows"
 
 msgid "UI.ARMS.KIND_CROSSBOW"
 msgstr "Crossbows"
+
+msgid "UI.MACHINE.HOIST"
+msgstr "Work the hoist [{key}]"
+
+msgid "UI.MACHINE.HOIST_CALL"
+msgstr "Send for the hoist [{key}]"
+
+msgid "UI.SERVICE.BOOKS"
+msgstr "Look over the paper and inks [{key}]"
+
+msgid "UI.SERVICE.BOOKS_TITLE"
+msgstr "The book market"
+
+msgid "UI.SERVICE.SELL"
+msgstr "Show what you have to sell [{key}]"
+
+msgid "UI.SERVICE.SELL_TITLE"
+msgstr "The buyer's table"
+
+msgid "UI.SERVICE.FOUNDRY"
+msgstr "Use the casting bench [{key}]"
+
+msgid "UI.SERVICE.FOUNDRY_TITLE"
+msgstr "The wax and seal foundry"
+
+msgid "UI.SERVICE.POT"
+msgstr "The pot by the fire [{key}]"
+
+msgid "UI.SERVICE.POT_TITLE"
+msgstr "Take a cup, leave the coins in the bowl"
+
+msgid "UI.SERVICE.LINE_BUY"
+msgstr "{name}  ·  {price} coins  (you have {owned})"
+
+msgid "UI.SERVICE.LINE_SELL"
+msgstr "{count} × {name}  ·  +{coins} coins  (you have {owned})"
+
+msgid "UI.SERVICE.LINE_MAKE"
+msgstr "{name} × {count}  ·  {cost}  (you have {owned})"
+
+msgid "UI.SERVICE.NOTHING"
+msgstr "Nothing in the bag that anyone here would buy."
+
+msgid "UI.SERVICE.TOWER_SEEN"
+msgstr "From the balcony the whole city lies open: I have drawn it on the map."
+
+msgid "UI.SERVICE.LINE_UP"
+msgstr "Pull up the line [{key}]"
+
+msgid "UI.SERVICE.LINE_FISH"
+msgstr "A char on the hook, split and salted: +{count} dried fish."
+
+msgid "UI.SERVICE.LINE_EMPTY"
+msgstr "Nothing on the hook. The fish will be back after a rest."
+
+msgid "UI.MAP.HOLD.TOWER"
+msgstr "The Index Tower"
+
+msgid "UI.MAP.HOLD.CLOISTER"
+msgstr "The copyists' cloister"
+
+msgid "UI.MAP.HOLD.BOOKS"
+msgstr "The book market"
+
+msgid "UI.MAP.HOLD.FOUNDRY"
+msgstr "The wax and seal foundry"
+
+msgid "UI.MAP.HOLD.MARKET"
+msgstr "The two-level market"
+
+msgid "UI.MAP.HOLD.GARDEN"
+msgstr "The clock garden"
+
+msgid "UI.MAP.HOLD.PAPER"
+msgstr "The paper makers' court"
+
+msgid "UI.MAP.HOLD.SQUARE"
+msgstr "Chancellery Square"
+
+msgid "UI.MAP.HOLD.MILL"
+msgstr "The paper-mill village"
+
+msgid "UI.MAP.HOLD.CAMP"
+msgstr "The camp outside the walls"
+
+msgid "UI.TRAVEL.REFUGE.K06"
+msgstr "The two-level market"
+
+msgid "UI.TRAVEL.REFUGE.K11"
+msgstr "The copyists' cloister"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_SPRING"
+msgstr "The fire by the warm spring"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_BEACON"
+msgstr "The beacon shelter"
 
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Pull the bridge lever [{key}]"

@@ -292,7 +292,7 @@ def cr_restnook(R):
     cr_pot(mb, R, -1.88, .36, .29, .66, ('#E99AB0', '#F4E6E0', '#D9738F'), .31, 46)
     cr_pot(mb, R, 1.62, -.22, .20, .34, ('#F0C24E', '#F4E6E0', '#E2764E'), .24, 32)
     cr_pot(mb, R, 1.70, -1.38, .14, .24, ('#C9607A', '#F4E6E0'), .16, 18)
-    basket(mb, R, -1.60, -.02, z, .23, .26, None)
+    coast_basket(mb, R, -1.60, -.02, z, .23, .26, None)
     leaves(mb, R, (-1.60, -.02, z+.30), (.19, .19, .11), 28, ('#5F8A3C', '#8DB04C', '#46702F'), .11)
     for i, (cx, cy, rz) in enumerate(((-1.20, -.20, 25), (-1.02, -.05, -30))):                  # panni buttati a terra
         with put(mb, cx, cy, z+.03+.025*i, rz, -90): cr_pillow(mb, R, .34, .22, .07, ('#D8C295', '#B7A27E')[i], None, False)

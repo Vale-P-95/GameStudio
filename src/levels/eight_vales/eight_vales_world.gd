@@ -51,6 +51,7 @@ const SIDE_WAY_BY_FACE := """round(normalize(
 				* 1.3065629648763765);"""
 const GRAIN := 0.1
 const GROUND_NORMAL_DEPTH := 0.9
+const THEME := "res://audio/music/mus_eight_vales_theme_01.ogg"
 const WIND_BED := "res://audio/ambience/amb_eight_vales_01.ogg"
 const FALL_BED := "res://audio/ambience/amb_cedar_gorge_01.ogg"
 const BROOK_BED := "res://audio/ambience/amb_brook_pools_%02d.ogg"
@@ -60,8 +61,12 @@ const BROOK_SOUND_STEP := 3
 const ROCK_TILES := {"gorge": 4, "edge": 6, "crag": 5}
 ## The walls wear the slate of the plate, the same that shows on the steep ground around them.
 const ROCK_LOOK := {
-	"rock_metres": 3.6,
-	"rock_tint": Vector3(0.62, 0.64, 0.72),
+	"rock": "vales_cliff",
+	"rock_metres": 7.0,
+	"rock_depth": 0.32,
+	"rock_hue": 0.4,
+	"crease_light": 0.74,
+	"rock_tint": Vector3(1.00, 1.05, 1.36),
 	"moss_gain": 0.06,
 	"moss_metres": 5.0,
 	"moss_light": Color("#84B162"),
@@ -78,20 +83,20 @@ const KIT_ROCKS: Array[String] = [
 const KIT_ROCK_TINT := Color(0.95, 1.05, 1.24)
 ## Water of the vale: jade in the pool, clear and quick in the stream.
 const POOL_LOOK := {
-	"deep_color": Color("#035068"),
-	"shallow_color": Color("#10A6AC"),
+	"deep_color": Color("#04697E"),
+	"shallow_color": Color("#1FBCA6"),
 	"foam_color": Color("#F2FBF6"),
-	"depth_fade": 3.0,
-	"alpha_shallow": 0.45,
-	"alpha_deep": 0.90,
-	"sky_shine": 0.12,
+	"depth_fade": 3.4,
+	"alpha_shallow": 0.18,
+	"alpha_deep": 0.76,
+	"sky_shine": 0.18,
 	"foam_distance": 0.24,
 	"foam_bands": 3.0,
 	"wave_scale": 0.16,
-	"wave_strength": 0.34,
-	"fresnel_strength": 0.0,
+	"wave_strength": 0.42,
+	"fresnel_strength": 0.10,
 	"fresnel_color": Color("#BFE6E4"),
-	"reflection_strength": 0.22,
+	"reflection_strength": 0.8,
 }
 const STREAM_LOOK := {
 	"water_color": Color("#1C7F86"),
@@ -99,7 +104,7 @@ const STREAM_LOOK := {
 	"foam_color": Color("#F4FBF8"),
 	"flow_speed": 0.9,
 	"mirror": 0.5,
-	"clearness": 0.7,
+	"clearness": 0.8,
 	"threads": 0.45,
 }
 const DECK_THICKNESS := 0.16
@@ -127,7 +132,6 @@ var _rescue := WedgeRescue.new(_rescue_data)
 func _init() -> void:
 	# As in Cedar Deep: the walls of the gorge close the view, and a shorter reach is lighter.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-	sun_shadow_blur = 1.6
 	shadow_distance = 140.0
 	layout_path = DATA_DIR + "eight_vales_layout.json"
 	heightmap_path = DATA_DIR + "eight_vales_height.r16"
@@ -311,18 +315,16 @@ func _build_level_content() -> void:
 	walls.use(ASSET_DIR + "vale_rock_walls/", ROCK_TILES, DATA_DIR + "eight_vales_boulders.json")
 	add_child(walls)
 	var look := ROCK_LOOK.duplicate()
-	look["rock_albedo"] = load(GroundPlates.path(ground_plate, "slate", "albedo"))
 	# The moss is the turf itself, so that no seam shows where rock and ground meet.
 	look["moss_albedo"] = load(GroundPlates.path(ground_plate, "terrace", "albedo"))
-	look["rock_normal"] = load(GroundPlates.path(ground_plate, "slate", "normal"))
 	walls.build(ground.patches(), look)
 	# Steep ground hides behind the sculpted walls, which cast its shadow already.
 	terrain.cast_shadows = RenderingServer.SHADOW_CASTING_SETTING_OFF
 	var horizon := HighHorizon.new()
 	horizon.name = "HighHorizon"
-	horizon.setup(ASSET_DIR + "vale_mountains/", CLOUD_LEVEL)
+	horizon.setup(CLOUD_LEVEL)
 	add_child(horizon)
-	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL)
+	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL, look["moss_albedo"])
 	_build_decks()
 	_build_plugs()
 	_build_streams()
@@ -417,6 +419,7 @@ func _build_streams() -> void:
 		stream.name = course
 		stream.setup(courses[course][0], float(courses[course][1]), height_at, STREAM_LOOK)
 		add_child(stream)
+		ground.run_water(stream)
 	var falls: Array = data["falls"]
 	for i in falls.size():
 		var spec: Dictionary = falls[i]
@@ -424,8 +427,18 @@ func _build_streams() -> void:
 		var fall := Waterfall.new()
 		fall.name = "Waterfall%d" % i
 		fall.position = Vector3(float(spec["x"]), top, float(spec["z"]))
+		fall.throw = float(spec.get("throw", Waterfall.THROW))
 		fall.setup(float(spec["width"]), top - float(spec["foot"]), RAINBOWS[i])
 		add_child(fall)
+	for spec: Dictionary in data.get("spouts", []):
+		var jet := Waterfall.new()
+		jet.name = "Spout"
+		jet.lip = 0.12
+		jet.throw = float(spec["throw"])
+		jet.position = Vector3(float(spec["x"]), float(spec["y"]), float(spec["z"]))
+		jet.rotation_degrees.y = float(spec["yaw"])
+		jet.setup(float(spec["width"]), float(spec["drop"]), 0.0, false)
+		add_child(jet)
 
 
 ## The pool is a sheet of its own, at its own level: squares wherever the ground is under water.
@@ -562,13 +575,15 @@ func _build_atmosphere() -> void:
 		StorybookAtmosphere.build_mist_spec(self, points, mist)
 
 
-## Mountain wind over the whole land, the roar at the foot of each fall and the water of the
-## brook along the village.
+## The land's own theme and mountain wind (design/audio/identita-musicale.md).
+static func land_audio() -> LandAudio:
+	return LandAudio.create(THEME, WIND_BED)
+
+
+## The theme and mountain wind over the whole land, the roar at the foot of each fall and the
+## water of the brook along the village.
 func _add_sounds() -> void:
-	var bed := LandAudio.new()
-	bed.name = "LandAudio"
-	bed.ambience = load(WIND_BED)
-	add_child(bed)
+	add_child(land_audio())
 	for fall: Dictionary in layout.data["falls"]:
 		var foot := Vector3(float(fall["x"]), float(fall["foot"]) + 1.0, float(fall["z"]))
 		_add_water_sound(FALL_BED, foot, 55.0)

@@ -1,6 +1,9 @@
 ## Edits of animation clips, libraries and blend trees for PlayerAnimator. All static.
 extends RefCounted
 
+## Its last pose is 9 cm higher than the first: Wren dropped by as much at every turn.
+const OPEN_LOOP := &"Climb"
+
 
 ## The `spans` of `source` (start and end in seconds) one after the other,
 ## resampled at 30 keys per second. Pure, so tests can check it.
@@ -82,6 +85,8 @@ static func prefer_cleaned(target: AnimationPlayer, library: StringName) -> void
 		if pack.has_animation(name):
 			var cleaned := pack.get_animation(name).duplicate() as Animation
 			cleaned.loop_mode = clip.loop_mode
+			if name == OPEN_LOOP:
+				close_loop(cleaned)
 			clip = cleaned
 		own.add_animation(name, clip)
 	target.remove_animation_library(&"")
@@ -162,3 +167,27 @@ static func add_carry_arm(
 	move_tree.connect_node(&"carry", 0, &"scale")
 	move_tree.connect_node(&"carry", 1, &"rest")
 	move_tree.connect_node(&"output", 0, &"carry")
+
+
+## Makes the last pose of a looping clip equal to its first, spreading the difference over the
+## whole clip: otherwise the body jumps once every turn. A closed loop is left as it is.
+static func close_loop(clip: Animation) -> void:
+	for track in clip.get_track_count():
+		var kind := clip.track_get_type(track)
+		if kind == Animation.TYPE_POSITION_3D:
+			var gap := (
+				clip.position_track_interpolate(track, 0.0)
+				- clip.position_track_interpolate(track, clip.length)
+			)
+			for key in clip.track_get_key_count(track):
+				var part := clip.track_get_key_time(track, key) / clip.length
+				var place: Vector3 = clip.track_get_key_value(track, key)
+				clip.track_set_key_value(track, key, place + gap * part)
+		elif kind == Animation.TYPE_ROTATION_3D:
+			var last := clip.rotation_track_interpolate(track, clip.length)
+			var gap := last.inverse() * clip.rotation_track_interpolate(track, 0.0)
+			for key in clip.track_get_key_count(track):
+				var part := clip.track_get_key_time(track, key) / clip.length
+				var turn: Quaternion = clip.track_get_key_value(track, key)
+				var closed := turn * Quaternion.IDENTITY.slerp(gap, part)
+				clip.track_set_key_value(track, key, closed.normalized())

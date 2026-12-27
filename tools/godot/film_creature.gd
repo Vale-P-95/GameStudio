@@ -6,15 +6,16 @@
 ## Usage (Forward+, see tools/godot/model_lab/godot_forward.sh):
 ##   godot_forward.sh --path . --write-movie out/film.avi --fixed-fps 30 \
 ##     -s res://tools/godot/film_creature.gd -- <creature.tscn> [timeline] [view] [distance]
-## <timeline> is "second:action/..." (or "-" for the default). Actions: walk, run, stop, turn,
+## <timeline> is "second:action/..." (or "-" for the default). Actions: walk, run, stop, turn
+## (walking), wheel (running),
 ## attack=<id>, hit, heavy, break, yield, roar, end.
-## <view> is side, quarter (default), front or face (close on the head). <distance> scales the
+## <view> is side, quarter (default), front, face (close on the head) or feet (low).
 ## camera.
 ## The name of each action is written on the frame. The first WARMUP frames are black: cut them.
 extends SceneTree
 
 const WARMUP := 30
-const YAWS := {"side": 90.0, "quarter": 45.0, "front": 8.0, "face": 30.0}
+const YAWS := {"side": 90.0, "quarter": 45.0, "front": 8.0, "face": 30.0, "feet": 75.0}
 
 # Untyped on purpose: with -s this script compiles before the autoloads, so no game class names.
 var _creature: CharacterBody3D
@@ -180,10 +181,13 @@ func _aim_camera() -> void:
 		var head := _head()
 		target = head
 		reach = maxf(_size.y * 1.1, 1.2) * _scale
+	elif _view == "feet":
+		target = _creature.global_position + Vector3.UP * _size.y * 0.14
+		reach *= 0.45
 	_focus = target if _frame < WARMUP else _focus.lerp(target, 0.12)
 	var forward: Vector3 = _creature.facing()
 	var dir := forward.rotated(Vector3.UP, yaw)
-	var up := 0.05 if _view == "face" else 0.22
+	var up := 0.05 if _view in ["face", "feet"] else 0.22
 	_camera.global_position = _focus + (dir + Vector3.UP * up).normalized() * reach
 	_camera.look_at(_focus)
 	_camera.make_current()
@@ -202,11 +206,11 @@ func _head() -> Vector3:
 
 func _apply(action: String) -> void:
 	_label.text = action
-	_turning = action == "turn"
+	_turning = action in ["turn", "wheel"]
 	match action.get_slice("=", 0):
 		"walk", "turn":
 			_move = _creature.data.walk_speed
-		"run":
+		"run", "wheel":
 			_move = _creature.data.run_speed
 		"stop":
 			_move = 0.0

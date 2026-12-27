@@ -27,6 +27,12 @@ static func cover(tree: SceneTree, text := "") -> ScreenFade:
 	return fade
 
 
+## Lifts once `land`, just opened, has prepared its paints.
+func lift_over(land: Node) -> void:
+	await PaintWarmup.over(land)
+	lift()
+
+
 ## Fades the dark away and frees the layer. Clicks pass through from now on.
 func lift() -> void:
 	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE

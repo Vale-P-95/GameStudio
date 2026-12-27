@@ -362,6 +362,8 @@ func _dress() -> void:
 			mesh.visibility_range_begin = ranges[level]
 			levels.append(mesh)
 			mesh.visibility_range_end = ranges[level + 1]
+			if level + 2 == ranges.size():
+				LevelBlend.end_at(mesh, ranges[level + 1])
 		else:
 			mesh.visibility_range_end = ranges[1]
 	levels.append(_shadow(levels, ranges[2]))

@@ -1,7 +1,9 @@
 ## The small animals: their data is complete and they keep to their hours.
 extends GdUnitTestSuite
 
-const LANDS := ["stillmere", "cedar_deep"]
+const LANDS := [
+	"hollow_plains", "stillmere", "cedar_deep", "eight_vales", "narrows", "floe", "scrivenhold"
+]
 
 
 func _kinds() -> Dictionary:
@@ -56,3 +58,9 @@ func test_a_running_wren_scares_from_farther_than_a_still_one() -> void:
 	assert_float(still).is_less(walking)
 	assert_float(walking).is_equal_approx(4.0, 0.001)
 	assert_float(running).is_equal_approx(6.0, 0.001)
+
+
+func test_animals_shrink_away_before_their_group_sleeps() -> void:
+	assert_float(Wildlife.shown_at(-5.0)).is_equal(1.0)
+	assert_float(Wildlife.shown_at(Wildlife.FADING * 0.5)).is_between(0.4, 0.6)
+	assert_float(Wildlife.shown_at(Wildlife.FADING)).is_equal(0.0)

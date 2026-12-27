@@ -76,7 +76,8 @@ def boulders(land):
             taken.append((spot[0], spot[1], size))
             out.append([int(rng.integers(ROCKS)), round(float(spot[0]), 2), round(at(land, *spot) + size * 0.16, 2), round(float(spot[1]), 2), round(rng.uniform(0, 360), 1), round(size, 2)])
             done += 1
-    return out
+    # attorno al borgo ne resta uno su due: da vicino erano loro, con le ombre, il peso piu' grande
+    return [b for i, b in enumerate(out) if i % 2 or not (abs(b[1]) < 30 and -45 < b[3] < 34)]
 
 
 def triangles(path):

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://baqg0x0tsnacr"
+path="res://.godot/imported/far_depth.glsl-15ff54a77dbc0c129a370fd3017a36a0.res"
+
+[deps]
+
+source_file="res://far_depth.glsl"
+dest_files=["res://.godot/imported/far_depth.glsl-15ff54a77dbc0c129a370fd3017a36a0.res"]
+
+[params]
+

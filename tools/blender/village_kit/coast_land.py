@@ -1,7 +1,7 @@
 import bmesh
 # ---------- paesaggio di Narrows (tavole 155, 156, 158): relitto, ancore, faro caduto, arco in rovina, legni di mare, ceppi, piante di riva e pino del vento
 # Quota 0 = sabbia. Scogli blu ardesia con i denti di cane, legni sbiancati, ruggine e verde acqua. Usa le funzioni di coast_props.py.
-SLATE_B, DRIFT_P, DRIFT_D, RUST, KELP, SUCC, ANEM = ('#4F6478', '#5E7486', '#445868'), '#B9A58C', '#8D7862', '#8A4A2C', ('#24483E', '#2F5A46', '#3A5E30'), ('#3E8A78', '#4FA08A', '#2F7466'), '#E8603C'
+SLATE_B, DRIFT_P, DRIFT_D, RUST, KELP, SUCC, ANEM = ('#4F6478', '#5E7486', '#445868'), '#B9A58C', '#8D7862', '#8A4A2C', ('#A08A3C', '#8C7A34', '#B59A4A'), ('#8CB88A', '#A4C896', '#78A67C'), '#E8603C'
 
 def rocks(mb, R, x, y, r, k, z=0.):
     """Gruppo di scogli d'ardesia con i denti di cane chiari sui fianchi."""
@@ -230,6 +230,7 @@ def coast_stump(R):
         a = R.uniform(0, 6.28); blade(mb, R, (math.cos(a)*.5, math.sin(a)*.5, .02), R.uniform(.08, .2), L3(.035, .05, .09), .6, R.uniform(0, 6.28), 0, .8)
     return mb, [((-.42, -.42, 0), (.42, .42, .9))]
 
+if "spray_crown" not in globals(): exec(compile(open(f"{HERE}/spray_crown.py").read(), "spray_crown.py", "exec"), globals())   # chiome di rametti dipinti
 def leaf_pad(mb, R, c, r, h, col, k):
     """Cuscino di chioma: tante foglioline su una cupola schiacciata."""
     c = Vector(c)
@@ -241,20 +242,33 @@ def leaf_pad(mb, R, c, r, h, col, k):
 
 def coast_windpine(R):
     """Pino del vento contorto sugli scogli, chioma verde acqua a palchi. 4,5 m."""
-    mb = MB()
+    R.seed(900+515*31)                                                                              # il seme con cui il pezzo sta nel gioco: la sua riga in ALL si e' spostata
+    mb = MB(); old = MB(); pads = []                                                               # `old` consuma i sorteggi della chioma di prima e tiene fermo il legno
     trunk = [(0, 0, .1), (-.35, .05, .9), (.3, -.05, 1.6), (.55, .05, 2.4), (-.05, 0, 3.05), (-.3, -.05, 3.7)]
     silver_log(mb, R, trunk, .30, .09, '#9A7A58')
     for a, pts, pr in ((2, [(1.2, -.1, 1.95), (1.75, -.15, 2.05)], .95), (3, [(1.2, .25, 3.0), (1.5, .3, 3.2)], .8), (4, [(-.9, -.15, 3.3), (-1.55, -.2, 3.35)], .9), (1, [(-1.0, .3, 1.55), (-1.35, .4, 1.62)], .62)):
         silver_log(mb, R, [trunk[a]]+pts, .11, .04, '#9A7A58')
         end = Vector(pts[-1])
         for dx, dy, s in ((0, 0, 1.), (-pr*.55, .2, .66), (pr*.45, -.25, .6)):
-            leaf_pad(mb, R, (end.x+dx, end.y+dy, end.z+.04), pr*s*.82, .42*s+.1, R.choice(('#1F6E70', '#27807C', '#1C5C66')), int(150*s))
+            leaf_pad(old, R, (end.x+dx, end.y+dy, end.z+.04), pr*s*.82, .42*s+.1, R.choice(('#1F6E70', '#27807C', '#1C5C66')), int(150*s)); pads.append(((end.x+dx, end.y+dy, end.z+.10), (pr*s*.95, pr*s*.95, .32*s+.08)))
     for dx, dz, pr in ((0, 0, .95), (.55, -.2, .6), (-.55, -.15, .55)):
-        leaf_pad(mb, R, (-.3+dx, -.05, 3.78+dz), pr, .5, R.choice(('#27807C', '#2F8A80')), int(170*pr))
+        leaf_pad(old, R, (-.3+dx, -.05, 3.78+dz), pr, .5, R.choice(('#27807C', '#2F8A80')), int(170*pr)); pads.append(((-.3+dx, -.05, 3.86+dz), (pr*1.08, pr*1.08, .42)))
+    spray_crown('coast_windpine', 'floe_flora', FULL_FLOE, pads, .42, 6.0, low=-.6, fit=.94, hang=.05, tufts=.8, side=.25, room=(0., .035, 0.))
     for i in range(6):
         a = i*1.05+.3; silver_log(mb, R, [(0, 0, .45), (math.cos(a)*.55, math.sin(a)*.55, .2), (math.cos(a)*1.0, math.sin(a)*1.0, .02)], .14, .03, '#9A7A58')
     rocks(mb, R, .1, 0, .9, 8)
     return mb, [((-.45, -.4, 0), (.45, .4, 2.2))]
+
+def lit_blades(fn):
+    """L'erba a doppia faccia nel gioco e' nera vista da dietro (normale girata verso terra): qui ogni filo diventa due facce opposte sulla superficie del kit."""
+    def go(R):
+        mb, boxes = fn(R); grass = [i for i, m in enumerate(mb.m) if m == 1]
+        for i in grass[1:]:                                                       # il primo filo resta erba: il kit vuole quella superficie
+            f = mb.f[i]; k = len(mb.v); mb.v += [mb.v[q].copy() for q in f]; mb.c += [tuple(min(1., c*1.25) for c in mb.c[q]) for q in f]
+            for q in f: mb.c[q] = tuple(min(1., c*1.25) for c in mb.c[q])
+            mb.m[i] = 0; mb.sm[i] = False; mb.f.append([k+j for j in range(len(f))][::-1]); mb.uv.append(list(mb.uv[i])[::-1]); mb.m.append(0); mb.sm.append(False)
+        return mb, boxes
+    return go
 
 def coast_kelp(R):
     """Mucchio di alghe brune con le vesciche, lasciato dalla marea."""
@@ -331,3 +345,4 @@ LAND_N = {"coast_wreck": coast_wreck, "coast_anchors": coast_anchors, "coast_fal
           "coast_driftlog": coast_driftlog, "coast_driftroot": coast_driftroot, "coast_stump": coast_stump, "coast_windpine": coast_windpine,
           "coast_kelp": coast_kelp, "coast_anemones": coast_anemones, "coast_thrift": coast_thrift, "coast_succulent": coast_succulent, "coast_lavender": coast_lavender}
 LAND_N = {n_: grassy(f_) for n_, f_ in LAND_N.items()}
+LAND_N.update({n_: lit_blades(LAND_N[n_]) for n_ in ('coast_kelp', 'coast_succulent', 'coast_thrift')})

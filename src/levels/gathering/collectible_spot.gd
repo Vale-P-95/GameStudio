@@ -117,6 +117,8 @@ static func make_motes() -> CPUParticles3D:
 	motes.color_ramp = fade
 	motes.position.y = 0.3
 	motes.visibility_range_end = 40.0
+	motes.visibility_range_end_margin = 6.0
+	motes.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	motes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return motes
 

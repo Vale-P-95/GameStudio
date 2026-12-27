@@ -10,8 +10,8 @@ const TASKS := "res://src/gameplay/creatures/tasks/"
 
 
 ## The "Hunt" way (design section 4): hostile creatures that fight.
-## Priority: yielded > stunned > fight (leash, roar, choose, approach,
-## attack, pause) > detect > patrol.
+## Priority: yielded > stunned > fight (leash, roar, turn, choose,
+## approach, attack, pause) > detect > patrol.
 static func build_hunter() -> BehaviorTree:
 	var root := BTDynamicSelector.new()
 
@@ -23,6 +23,7 @@ static func build_hunter() -> BehaviorTree:
 			_task("bt_detect_target"),
 			_task("bt_check_leash"),
 			_task("bt_roar"),
+			_task("bt_wait_turn"),
 			_task("bt_choose_attack"),
 			_task("bt_approach"),
 			_task("bt_attack"),

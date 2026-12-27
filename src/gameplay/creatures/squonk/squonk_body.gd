@@ -152,6 +152,13 @@ func gather(seconds: float) -> void:
 	_change.tween_method(set_melt, 1.0, 0.0, seconds).set_trans(Tween.TRANS_SINE)
 
 
+## Thins out into the damp air in `seconds`: dusk is over and nobody frightened it.
+func fade_away(seconds: float) -> void:
+	_restart()
+	_change.tween_method(set_melt, melt, 1.0, seconds).set_trans(Tween.TRANS_SINE)
+	_change.tween_callback(hide)
+
+
 ## 0 whole, 1 all water.
 func set_melt(value: float) -> void:
 	melt = value

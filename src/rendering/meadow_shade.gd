@@ -23,7 +23,7 @@ const RAKING := Vector2(0.35, 0.75)
 @export var turn := 2.2
 @export var splay := 0.6
 ## How much the blades of a tuft share one light (0-1).
-@export var together := 0.8
+@export var together := 1.0
 ## Light given back to the whole meadow, so that its mean stays what it was, and violet in the
 ## deepest hollows: under a raking sun (x) and a high one (y).
 @export var level := Vector2(1.19, 1.14)

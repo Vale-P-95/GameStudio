@@ -16,6 +16,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
+import lush_openland as lush  # noqa: E402
 from atlas import INK, blade, edge_of, lerp, rgb  # noqa: E402
 from make_tree import UP, reach_for, side_axes, tube, unit  # noqa: E402
 from parts import export  # noqa: E402
@@ -449,6 +450,24 @@ LAYOUT = {
 }
 
 
+def repaint(name, new, hue=True):
+    """A finer picture in the same rectangle, with the mean colour of the one it replaces."""
+    LAYOUT[name] = (LAYOUT[name][0], lush.like(LAYOUT[name][1], new, hue))
+
+
+for _name, _colours, _shade in (
+        ("gold_a", ["#E2AE38", "#EFC452", "#D2982C", "#F2CF6A"], "#8A5434"),
+        ("gold_b", ["#C99230", "#E0AE3C", "#B7862A", "#EBC258"], "#744432"),
+        ("silver", ["#B7BBAA", "#CDCFBE", "#9EA496", "#B9B4A6"], "#5E5A70")):
+    repaint(_name, lambda p, r, c=_colours, s=_shade: lush.coin_spray(p, r, [rgb(x) for x in c], rgb("#8A6A42"), rgb(s)))
+repaint("almond", lush.almond_sprig, hue=False)
+# The thorn tree lives in what was free of the atlas: added last, so nothing else changes its seed.
+THORN_GREENS = [rgb("#4F6A42"), rgb("#5E7848"), rgb("#415C40"), rgb("#768A50")]
+LAYOUT["thorn_a"] = ((1280, 512, 256, 128), lambda p, r: lush.thorn_spray(p, r, THORN_GREENS, rgb("#1F3230"), rgb("#6A4E3A")))
+LAYOUT["thorn_b"] = ((384, 1920, 256, 128), lambda p, r: lush.thorn_spray(p, r, THORN_GREENS, rgb("#22352C"), rgb("#6A4E3A")))
+LAYOUT["thorn_twig"] = ((1536, 1408, 64, 256), lambda p, r: lush.thorn_twig(p, r, rgb("#7A5A42")))
+
+
 # --- geometry ------------------------------------------------------------------------------
 
 def around(angle):
@@ -607,6 +626,11 @@ def poplar(plant, _):
             t = 0.16 + 0.9 * ((i + rng.random()) / count)
             fat = spread * math.sin(math.pi * min(1.0, 0.12 + 0.82 * t)) ** 0.7
             noise = np.array([rng.normal(0, 0.2), rng.normal(0, 0.55), rng.normal(0, 0.42)]) * fat
+            # Sprays gather in clumps along the bough, full above and shaded below.
+            beat = math.sin((t * 4.4 + index * 0.37) * math.tau)
+            t -= 0.030 * beat
+            noise = noise * np.array([1.0, 1.0 + 0.24 * math.cos((t * 4.4 + index * 0.37) * math.tau),
+                                      1.0 + 0.30 * math.cos((t * 4.4 + index * 0.37) * math.tau)])
             at = curve(start, mid, end, min(t, 1.0)) + noise + (end - mid) * max(0.0, t - 1.0)
             along = unit(2 * (1 - min(t, 1)) * (mid - start) + 2 * min(t, 1) * (end - mid))
             way = unit(along + X * 0.5 + rng.normal(0, 0.2, 3))
@@ -623,7 +647,7 @@ def poplar(plant, _):
             wide = length * (0.62 if silver else 0.72)
             plant.strip(piece, path, [wide] * (steps + 1), side, tone, share=0.95,
                         normal=unit(np.array([0, noise[1], noise[2] + 0.3])),
-                        openness=float(np.clip(0.68 + noise[2] * 0.35 + 0.1 * t, 0.3, 1.0)))
+                        openness=float(np.clip(0.64 + noise[2] * 1.15 + 0.08 * t, 0.22, 0.98)))
     # Dry grass at the foot.
     for i in range((22, 8, 0)[level]):
         way = around(i * 2.39996)
@@ -646,7 +670,7 @@ def almond(plant, _):
             foot = np.array([0.24, 0, 0])
             limb(plant, [foot + UP * 0.08, foot + way * 0.2 + UP * 0.025, foot + way * 0.36 - UP * 0.04],
                  [0.045, 0.024, 0.008], 4)
-    tips = []
+    limbs = []
     for i in range(9):
         angle = math.tau * i / 9 + rng.uniform(-0.25, 0.25)
         reach = rng.uniform(0.72, 1.08) * (1.0 if i % 3 else 0.55)
@@ -655,31 +679,38 @@ def almond(plant, _):
                                   0.044, 0.008, 0.42, 5)
         if level < 2 or i % 2 == 0:
             limb(plant, points, radii, (5, 3, 3)[level])
-        tips += [points[3], points[4], points[5]]
+        limbs += [points, points]
         side_end = points[2] + around(angle + rng.choice([-1.1, 1.1])) * rng.uniform(0.25, 0.4) + UP * 0.2
         twig = bend(points[2], side_end, UP * 0.06, 2)
         if level == 0:
             limb(plant, twig, [0.022, 0.012, 0.006], 3)
-        tips += [twig[1], twig[2]]
-    count, size = ((150, 0.30), (62, 0.43), (20, 0.70))[level]
-    for i in range(150):
-        tip = tips[i % len(tips)]
-        out = unit(tip * np.array([1, 1, 0]) + rng.normal(0, 0.45, 3) * np.array([1, 1, 0.5]))
-        way = unit(out + UP * rng.uniform(-0.05, 0.8))
-        at = tip + rng.normal(0, 0.075, 3)
-        turn, tone = rng.uniform(-1.0, 1.0), rng.random()
-        if i % (150 // count if level else 1) or (level == 2 and i // 7 >= count):
-            continue
-        a, b = side_axes(way)
-        side = a * math.cos(turn) + b * math.sin(turn)
-        path = [at + way * size * (s - 0.3) for s in ((0, 0.5, 1.0) if level == 0 else (0, 1.0))]
-        plant.strip("almond", path, [size * 0.75] * len(path), side, tone, share=0.75, normal=unit(out + UP * 1.2))
-    for i in range((88, 26, 4)[level]):
-        tip = tips[(i * 5) % len(tips)]
-        axis = unit(tip * np.array([1, 1, 0]) * 0.8 + UP * 0.9 + rng.normal(0, 0.4, 3))
-        at = tip + axis * rng.uniform(0.08, 0.19) + rng.normal(0, 0.06, 3)
-        cup(plant, "blossom", at, axis, rng.uniform(0, 6.3), rng.uniform(0.052, 0.072) * (1.0, 1.4, 2.6)[level], 0.012,
-            (5, 4, 4)[level], rng.random(), share=0.75)
+        limbs.append(twig)
+    # Leafy shoots dress every limb from its elbow to the end, close enough to make one low dome;
+    # they turn up to the light, so the wood shows from below only.
+    more = np.random.default_rng(1012)
+    count, size = ((228, 0.288), (98, 0.43), (26, 0.67))[level]
+    for i in range(count):
+        path = limbs[i % len(limbs)]
+        k = ((i // len(limbs)) + more.uniform(0.0, 0.9)) / max(1, count // len(limbs))
+        at, along = lush.along(path, 0.95 - 0.58 * min(1.0, k) ** 1.1)
+        out = unit(at * np.array([1, 1, 0]) + more.normal(0, 0.45, 3) * np.array([1, 1, 0]))
+        lift = more.uniform(0.0, 0.10)
+        at = at + np.array([more.normal(0, 0.12), more.normal(0, 0.12), lift])
+        way = unit(along * 0.35 + out * 0.75 + UP * more.uniform(0.1, 1.25))
+        side = lush.sideways(more, way, 1.5)
+        long = size * more.uniform(0.80, 1.15)
+        path = [at + way * long * (s - 0.25) - UP * long * 0.12 * s * s for s in ((0, 0.5, 1.0) if level == 0 else (0, 1.0))]
+        plant.strip("almond", path, [long * 0.75] * len(path), side, more.random(), share=0.75, normal=unit(out * 0.8 + UP * 1.2),
+                    openness=float(np.clip(0.50 + 2.2 * lift + 0.25 * way[2], 0.3, 0.92)))
+    # Open flowers in twos and threes on the lit side of the dome.
+    bunches = (40, 13, 4)[level]
+    for i in range(bunches):
+        at, _along = lush.along(limbs[(i * 5) % len(limbs)], 1.0 - 0.60 * ((i * 0.618) % 1.0))
+        heart = at + UP * more.uniform(0.06, 0.17) + more.normal(0, 0.05, 3)
+        for k in range((3, 2, 1)[level]):
+            axis = unit(heart * np.array([1, 1, 0]) * 0.7 + UP * 0.8 + around(k * 2.2 + i) * 0.55)
+            cup(plant, "blossom", heart + around(k * 2.2 + i) * (0.05 if level < 2 else 0.0) + UP * 0.018 * k, axis, more.uniform(0, 6.3),
+                more.uniform(0.038, 0.058) * (1.0, 1.4, 2.7)[level], 0.016, (5, 4, 4)[level], more.random(), share=0.75)
     # Fallen flowers and petals.
     for i in range((16, 6, 0)[level]):
         at = around(i * 2.39996) * rng.uniform(0.3, 1.05) + UP * rng.uniform(0.008, 0.02)
@@ -832,49 +863,136 @@ def carrot(plant, _):
 
 # --- plains sunflower ----------------------------------------------------------------------
 
-def sunflower(plant, _):
-    rng = np.random.default_rng(42)
-    level = plant.level
-    centre = np.array([0.03, -0.07, 1.22])
-    axis = unit(np.array([0.05, -1.0, 0.42]))
+def seed_head(plant, centre, axis, head, tone, wilt=0.0):
+    """The heart of a sunflower: a cushion with a dark ring of seeds and a paler rim of florets.
+    Two bands of the painted disc are laid on it, the seeds twice as large as painted."""
     a, b = side_axes(axis)
-    neck = centre - axis * 0.075
-    path = [np.array([0.05, 0.0, -0.03]), np.array([0.0, 0.01, 0.35]), np.array([-0.015, 0.02, 0.75]),
-            np.array([0.01, 0.055, 1.08]), neck]
-    stalk(plant, "stem_green", path if level < 2 else [path[0], path[2], path[4]], 0.022, 0.017, (7, 4, 3)[level], 0.4)
-    head = 0.125
-    profiles = (
-        [(head * 1.0, 0.0), (head * 0.93, 0.026), (head * 0.72, 0.046), (head * 0.45, 0.036), (head * 0.22, 0.024),
-         (0.002, 0.030)],
-        [(head, 0.0), (head * 0.72, 0.045), (head * 0.3, 0.028), (0.002, 0.03)],
-        [(head, 0.0), (head * 0.65, 0.042), (0.002, 0.032)],
-    )
-    revolve(plant, "sun_disc", centre, axis, profiles[level], (22, 12, 6)[level], 0.5, planar=True)
-    revolve(plant, "bud_scale", centre, axis, [(0.020, -0.07), (head * 0.6, -0.045), (head * 1.0, 0.0)], (14, 8, 5)[level], 0.4)
-    layers = [(22, "sun_ray", 0.215, 0.062, 0.008, 0.0), (20, "sun_ray_b", 0.195, 0.060, -0.008, 0.5)]
-    if level == 2:
-        layers = [(10, "sun_ray", 0.23, 0.105, 0.004, 0.0)]
-    elif level == 1:
-        layers = [(14, "sun_ray", 0.215, 0.085, 0.008, 0.0), (10, "sun_ray_b", 0.19, 0.085, -0.01, 0.5)]
-    for n, piece, length, width, lift, phase in layers:
+    sectors = (16, 10, 6)[plant.level]
+    high = head * (0.42 - 0.16 * wilt)
+    seeds = [(0.002, 0.62, 0.0), (0.34, 0.82, 0.16), (0.62, 0.98, 0.28), (0.78, 0.90, 0.37)]
+    rim = [(0.78, 0.90, 0.46), (0.93, 0.58, 0.66), (1.0, 0.0, 0.77)]
+    if plant.level == 1:
+        seeds, rim = [seeds[0], seeds[2], seeds[3]], [rim[0], rim[2]]
+    if plant.level == 2:
+        seeds, rim = [(0.002, 0.92, 0.0), (0.76, 0.86, 0.37)], [(0.76, 0.86, 0.46), rim[2]]
+    for band in (seeds, rim):
+        points, normals, uvs = [], [], []
+        for r, h, paint_r in band:
+            ring = [-math.tau * j / sectors for j in range(sectors + 1)]
+            flat = [a * math.cos(t) + b * math.sin(t) for t in ring]
+            points.append([centre + f * head * r + axis * high * h for f in flat])
+            normals.append([unit(axis + f * (1.5 * r ** 4 - 0.25 * (r < 0.3))) for f in flat])
+            uvs.append([(0.5 + 0.49 * paint_r * math.cos(t), 0.5 + 0.49 * paint_r * math.sin(t)) for t in ring])
+        plant.grid("sun_disc", points, normals, uvs, tone, 0.5, openness=0.30 if band is seeds else 0.98)
+    revolve(plant, "bud_scale", centre, axis, [(0.018, -head * 0.62), (head * 0.62, -head * 0.40), (head * 1.02, 0.0)],
+            (12, 8, 5)[plant.level], 0.4)
+
+
+def sun_petals(plant, rng, centre, axis, head, rows, wilt=0.0):
+    """Rows of (count, piece, length, width, rise, curl, phase). Near petals are folded along the
+    middle; the tips bend back, and curl over the face when they wilt."""
+    a, b = side_axes(axis)
+    for n, piece, length, width, rise, curl, phase in rows:
         for i in range(n):
-            ang = math.tau * (i + phase) / n + rng.uniform(-0.06, 0.06)
+            ang = math.tau * (i + phase) / n + rng.uniform(-0.07, 0.07)
             out = a * math.cos(ang) + b * math.sin(ang)
-            plant.petal(piece, centre + out * head * 0.82 + axis * lift, out, axis, length * rng.uniform(0.86, 1.1),
-                        width, rng.uniform(0.05, 0.25), -rng.uniform(0.1, 0.4), rng.random(), segments=(4, 2, 1)[level])
-    for i in range((16, 8, 0)[level]):
-        ang = math.tau * (i + 0.25) / (16, 8, 1)[level]
-        out = a * math.cos(ang) + b * math.sin(ang)
-        plant.petal("sun_leaf", centre + out * head * 0.6 - axis * 0.03, out, axis, 0.13, 0.042, -0.15, -0.25, 0.4,
-                    segments=2)
-    leaves = [(0.34, math.pi + 0.15, 0.34), (0.62, -0.1, 0.32), (0.80, math.pi - 0.35, 0.27), (0.22, 0.9, 0.24)]
-    for k, (z, ang, length) in enumerate(leaves):
-        way = around(ang)
-        root = np.array([0.0, 0.015, z])
-        tip = root + way * 0.11 + UP * 0.06
-        stalk(plant, "stem_green", [root, root + way * 0.05 + UP * 0.05, tip], 0.009, 0.006, (4, 3, 3)[level], 0.5)
-        leaf(plant, "sun_leaf", tip - way * 0.01, way, length, length * 0.62, 0.45, 0.75, (6, 3, 2)[level], rng.random(),
-             fold=0.022 if level == 0 else 0.0, share=0.6, twist=-0.45)
+            reach = head * length * rng.uniform(0.84, 1.12)
+            lift, turn = rise * rng.uniform(0.6, 1.4), curl * rng.uniform(0.6, 1.4)
+            steps = (3, 2, 1)[plant.level]
+            root = centre + out * head * 0.90 + axis * head * (0.05 if phase == 0 else -0.05)
+            path = [root + out * reach * t + axis * reach * (lift * t - turn * t * t) + rng.normal(0, 0.05 * wilt, 3) * head * t
+                    for t in np.linspace(0, 1, steps + 1)]
+            side = unit(np.cross(out, axis) + axis * rng.uniform(-0.3, 0.3))
+            plant.strip(piece, path, [head * width] * (steps + 1), side, rng.random(), share=0.6,
+                        fold=(-head * 0.14, 0.0, 0.0)[plant.level], normal=unit(axis + out * 0.35), openness=0.92)
+
+
+def heart_leaf(plant, root, way, length, rise, droop, tone, twist=0.0):
+    """A heart shaped leaf on its stalk, folded into a V, its lobes wider than its point."""
+    level = plant.level
+    tip = root + way * length * 0.36 + UP * length * 0.30
+    if level < 2:
+        stalk(plant, "stem_green", [root, root + way * length * 0.15 + UP * length * 0.20, tip][::(1, 2)[level]], 0.010, 0.007, 3, 0.5)
+    steps = (4, 3, 2)[level]
+    t = np.linspace(0, 1, steps + 1)
+    path = [tip - way * length * 0.10 + way * length * k + UP * length * (rise * k - droop * k * k) for k in t]
+    widths = [length * (1.02 - 0.42 * k) for k in t]
+    side = np.cross(UP, way) + UP * twist
+    plant.strip("sun_leaf", path, widths, side, tone, 0.6, fold=(-length * 0.20, -length * 0.16, 0.0)[level], normal=unit(UP + way * 0.2))
+
+
+def thick_stem(plant, path, r0, r1):
+    stalk(plant, "stem_green", path if plant.level < 2 else [path[0], path[len(path) // 2], path[-1]], r0, r1, (6, 4, 3)[plant.level], 0.4)
+
+
+def sun_leaves(plant, rng, spine, leaves, rise, droop):
+    for i, (t, ang, length) in enumerate(leaves):
+        if plant.level == 2 and i > 2:
+            break
+        k = t * (len(spine) - 1)
+        low = min(int(k), len(spine) - 2)
+        root = spine[low] + (spine[low + 1] - spine[low]) * (k - low)
+        heart_leaf(plant, root, around(ang), length, rise * rng.uniform(0.8, 1.2), droop, rng.random(), rng.uniform(-0.25, 0.25))
+
+
+SUN_ROWS = (
+    [(12, "sun_ray", 1.62, 0.62, 0.30, 0.42, 0.0), (12, "sun_ray_b", 1.50, 0.62, 0.02, 0.30, 0.5)],
+    [(11, "sun_ray", 1.62, 0.70, 0.30, 0.42, 0.0), (11, "sun_ray_b", 1.50, 0.70, 0.02, 0.30, 0.5)],
+    [(11, "sun_ray", 1.60, 0.98, 0.10, 0.20, 0.0)],
+)
+
+
+def sunflower(plant, _):
+    """In full bloom: one great head that faces the sun (-Y), a little nodding under its weight."""
+    rng = np.random.default_rng(42)
+    centre = np.array([0.03, -0.12, 1.30])
+    axis = unit(np.array([0.06, -1.0, 0.36]))
+    spine = [np.array(p) for p in ((0.05, 0.0, -0.05), (0.0, 0.02, 0.34), (-0.03, 0.04, 0.74), (0.0, 0.065, 1.10), (0.02, 0.035, 1.265))]
+    spine.append(centre - axis * 0.075)
+    thick_stem(plant, spine, 0.027, 0.019)
+    seed_head(plant, centre, axis, 0.135, 0.5)
+    sun_petals(plant, rng, centre, axis, 0.135, SUN_ROWS[plant.level])
+    if plant.level == 0:
+        sun_petals(plant, rng, centre - axis * 0.03, axis, 0.125, [(10, "sun_leaf", 0.62, 0.36, 0.0, 0.5, 0.25)])
+    sun_leaves(plant, rng, spine, [(0.20, math.pi + 0.2, 0.34), (0.34, -0.3, 0.33), (0.47, math.pi - 0.5, 0.29),
+                                   (0.13, 1.1, 0.27), (0.56, 0.6, 0.21)], 0.30, 0.75)
+
+
+def sunflower_twin(plant, _):
+    """Shorter, with a second head on a side branch, still half closed."""
+    rng = np.random.default_rng(77)
+    level = plant.level
+    centre, axis = np.array([-0.07, -0.13, 1.06]), unit(np.array([-0.22, -1.0, 0.16]))
+    spine = [np.array(p) for p in ((0.0, 0.0, -0.05), (0.03, 0.01, 0.30), (0.02, 0.03, 0.66), (-0.04, 0.05, 0.92), (-0.055, 0.0, 1.05))]
+    spine.append(centre - axis * 0.07)
+    thick_stem(plant, spine, 0.024, 0.017)
+    seed_head(plant, centre, axis, 0.122, 0.3)
+    rows = [(row[0] - (1 if level < 2 else 1), *row[1:]) for row in SUN_ROWS[level]]
+    sun_petals(plant, rng, centre, axis, 0.122, rows)
+    bud, look = np.array([0.24, -0.05, 0.86]), unit(np.array([0.5, -0.75, 0.62]))
+    branch = [spine[2] - UP * 0.10, np.array([0.13, 0.02, 0.66]), bud - look * 0.045]
+    stalk(plant, "stem_green", branch if level == 0 else branch[::2], 0.013, 0.011, (4, 3, 3)[level], 0.5)
+    revolve(plant, "bud_scale", bud, look, [(0.014, -0.05), (0.062, -0.02), (0.060, 0.03), (0.030, 0.045)][::(1, 1, 2)[level]],
+            (8, 6, 4)[level], 0.4)
+    sun_petals(plant, rng, bud + look * 0.02, look, 0.055, [((9, 7, 4)[level], "sun_ray", 1.75, 0.95, 1.05, 0.25, 0.0)])
+    sun_leaves(plant, rng, spine, [(0.17, 0.2, 0.32), (0.30, math.pi + 0.3, 0.32), (0.42, 2.0, 0.25), (0.50, -0.7, 0.23)], 0.34, 0.80)
+
+
+def sunflower_spent(plant, _):
+    """Past its season: the neck gives way, the heavy head looks at the ground, the petals that are
+    left hang and curl, the leaves droop along the stem. Its rule tints it brown."""
+    rng = np.random.default_rng(91)
+    level = plant.level
+    centre, axis = np.array([0.04, -0.27, 1.07]), unit(np.array([0.12, -0.72, -0.70]))
+    spine = [np.array(p) for p in ((0.0, 0.03, -0.05), (-0.03, 0.03, 0.38), (0.0, 0.05, 0.80), (0.02, 0.02, 1.10), (0.03, -0.09, 1.235), (0.035, -0.19, 1.21))]
+    spine.append(centre - axis * 0.075)
+    thick_stem(plant, spine, 0.023, 0.016)
+    seed_head(plant, centre, axis, 0.132, 0.2, wilt=1.0)
+    rows = ([(10, "sun_ray_b", 1.15, 0.46, 0.55, 0.05, 0.0), (9, "sun_ray_b", 1.35, 0.50, -0.05, -0.55, 0.5)],
+            [(9, "sun_ray_b", 1.15, 0.55, 0.55, 0.05, 0.0), (8, "sun_ray_b", 1.35, 0.55, -0.05, -0.55, 0.5)],
+            [(10, "sun_ray_b", 1.25, 0.80, 0.30, -0.20, 0.0)])[level]
+    sun_petals(plant, rng, centre, axis, 0.132, rows, wilt=1.0)
+    sun_leaves(plant, rng, spine, [(0.16, 0.4, 0.27), (0.27, math.pi + 0.1, 0.29), (0.38, -0.8, 0.25), (0.47, 2.4, 0.21)], -0.25, 1.05)
 
 
 # --- cornflower ----------------------------------------------------------------------------
@@ -1189,17 +1307,137 @@ def lichen(plant, _):
              (3, 2, 1)[level], rng.random(), share=1.0)
 
 
+# --- thorn tree ----------------------------------------------------------------------------
+
+# The crown, as flat layers combed towards +X: centre, half width, half depth, half height, where
+# the limb that carries it leaves the trunk (height).
+THORN_PADS = [
+    ((0.80, 0.05, 3.12), 0.74, 0.52, 0.18, 2.40),
+    ((-0.26, -0.20, 2.90), 0.56, 0.46, 0.16, 2.25),
+    ((1.38, -0.20, 2.60), 0.62, 0.46, 0.15, 2.10),
+    ((0.36, 0.58, 2.62), 0.54, 0.44, 0.15, 2.00),
+    ((-0.76, 0.16, 2.38), 0.50, 0.42, 0.14, 1.90),
+    ((1.02, 0.42, 2.04), 0.52, 0.40, 0.13, 1.60),
+    ((0.56, -0.64, 2.24), 0.46, 0.38, 0.13, 1.80),
+    ((-0.52, -0.30, 1.66), 0.44, 0.38, 0.15, 1.05),
+]
+THORN_SPRAY = [(0.0, 0.34, 0.66), (0.30, 0.02, 0.98), (0.97, 0.20, 0.80)]
+THORN_FLAT = [(0.0, 0.10, 0.90), (0.97, 0.12, 0.88)]
+
+
+def thorn(plant, _):
+    """The thorn of the plains: a slender trunk that writhes away from the wind, flat layers of small
+    dark leaves with sky between them, spines on trunk, limbs and twigs."""
+    rng = np.random.default_rng(3500)
+    more = np.random.default_rng(3501)
+    level = plant.level
+    spine = lush.curve_through([(-0.10, 0, -0.22), (0.0, 0, 0.0), (0.12, 0.02, 0.38), (-0.04, 0.05, 0.80), (0.10, 0.0, 1.16),
+                                (0.35, -0.05, 1.46), (0.38, -0.03, 1.74), (0.14, 0.04, 2.02), (0.16, 0.04, 2.32), (0.45, 0.04, 2.66)],
+                               (30, 26, 24)[level])
+    girth = np.interp(spine[:, 2], [-0.2, 0.4, 1.2, 2.0, 2.66], [0.165, 0.135, 0.108, 0.080, 0.042])
+    limb(plant, spine, girth, (14, 9, 5)[level], trunk=True)
+
+    def on_trunk(z):
+        return np.array([np.interp(z, spine[:, 2], spine[:, i]) for i in range(3)])
+
+    def tint(z):
+        return (plant.sway(z, 0.25), 1.0, 0.5, 1.0)
+
+    if level < 2:
+        # Roots that hold on to the dry ground, inside the foot of the box.
+        for i in range(5):
+            way = around(math.tau * i / 5 + 0.5)
+            limb(plant, [UP * 0.20 + way * 0.08, way * 0.21 + UP * 0.07, way * 0.36 + UP * 0.0, way * 0.50 - UP * 0.10],
+                 [0.085, 0.060, 0.034, 0.012], (6, 4)[level])
+    boughs = []
+    for index, (centre, wide, deep, thick, leave) in enumerate(THORN_PADS):
+        centre = np.array(centre)
+        start = on_trunk(leave)
+        flat = (centre - start) * np.array([1, 1, 0])
+        elbow = start + flat * 0.46 + UP * (centre[2] - start[2]) * 0.16 + rng.normal(0, 0.05, 3)
+        rise = start + flat * 0.74 + UP * (centre[2] - start[2]) * 0.66 + rng.normal(0, 0.05, 3)
+        end = centre + unit(flat + X * 0.3) * wide * 0.35 - UP * thick * 0.3
+        path = lush.curve_through([start, elbow, rise, end], (10, 8, 6)[level])
+        limb(plant, path, np.linspace(0.062 if index < 5 else 0.050, 0.012, len(path)), (6, 4, 3)[level])
+        boughs.append(path)
+        if level == 0:
+            for k in range(4):
+                way = around(k * 1.7 + index)
+                tip = centre + way * np.array([wide, deep, 0]) * 0.72
+                root = path[6 + k % 3]
+                limb(plant, bend(root, tip, UP * rng.uniform(-0.06, 0.05), 3), [0.017, 0.012, 0.008, 0.004], 3)
+    # Spines of the wood.
+    if level < 2:
+        for i in range((74, 30)[level]):
+            t = 0.10 + 0.86 * (i + 0.5) / (74, 30)[level]
+            at, way = lush.along(spine, t)
+            out = unit(np.cross(way, around(i * 2.39996)) + way * more.uniform(0.1, 0.5))
+            grip = float(np.interp(at[2], spine[:, 2], girth))
+            lush.spike(plant.bark, at + out * grip * 0.80, out, more.uniform(0.07, 0.16), 0.022, tint(at[2]))
+        for index, path in enumerate(boughs):
+            for i in range((13, 5)[level]):
+                at, way = lush.along(path, 0.10 + 0.85 * (i + 0.5) / (13, 5)[level])
+                out = unit(np.cross(way, around(i * 2.39996 + index)) + way * 0.3)
+                lush.spike(plant.bark, at + out * 0.012, out, more.uniform(0.06, 0.14), 0.016, tint(at[2]))
+    # The layers. Flat sprays close the floor and the rim; standing ones raise the uneven top.
+    full = sum(p[1] * p[2] for p in THORN_PADS)
+    total, long_, stand = ((720, 0.255, 0.50), (300, 0.350, 0.55), (88, 0.52, 0.60))[level]
+    top = 3.44
+    for index, (centre, wide, deep, thick, _leave) in enumerate(THORN_PADS):
+        centre = np.array(centre)
+        # Larger sprays reach farther: the layer draws in, so that the outline stays the same.
+        wide, deep = wide * (1.0, 0.95, 0.88)[level], deep * (1.0, 0.94, 0.84)[level]
+        count = max(4, int(round(total * wide * deep / full)))
+        for i in range(count):
+            spread = math.sqrt((i + 0.4) / count)
+            way = around(i * 2.39996 + index)
+            # The rim is lobed, never an oval.
+            lobe = 1.0 + 0.16 * math.sin(3 * (i * 2.39996) + index * 1.9)
+            ground = centre + way * np.array([wide, deep, 0]) * spread * lobe
+            high = 1 - spread ** 2.4
+            piece = "thorn_a" if more.random() < 0.55 else "thorn_b"
+            long = long_ * more.uniform(0.80, 1.18)
+            standing = (i * 0.618) % 1.0 < stand
+            if standing:
+                at = ground + UP * (thick * (0.95 * high * more.uniform(0.2, 1.0) - 0.55))
+                grow = unit(UP + way * 0.55 * spread + X * 0.22 + more.normal(0, 0.14, 3))
+                side = unit(np.cross(grow, around(more.uniform(0, math.tau))))
+                lit = 0.38 + 0.50 * high * (at[2] - centre[2] + thick) / (2 * thick) + 0.22 * spread
+            else:
+                at = ground - way * long * 0.45 + UP * (thick * more.uniform(-0.75, 0.35))
+                grow = unit(way + X * 0.35 + UP * more.uniform(-0.10, 0.45))
+                side = lush.sideways(more, grow, 0.35)
+                lit = 0.16 + 0.62 * spread
+            long = min(long, (top - at[2]) / max(0.2, grow[2]) / 0.97) if grow[2] > 0.2 else long
+            path = [at + grow * long * t - UP * long * (0.10 if standing else 0.22) * t * t for t in (0.0, 0.5, 1.0)]
+            lush.trimmed(plant, piece, path, long * 2.0, side, more.random(), THORN_SPRAY if level == 0 else THORN_FLAT, 0.75,
+                         normal=unit(way * spread * 0.8 + UP * 0.9), openness=float(np.clip(lit + more.uniform(-0.1, 0.1), 0.12, 0.93)))
+        # Bare spiny twigs stand out of every layer, most of them down the wind.
+        for i in range((8, 4, 1)[level]):
+            way = unit(around(i * 2.39996 + index * 0.9) + X * 0.5)
+            at = centre + way * np.array([wide, deep, 0]) * 0.72 + UP * thick * 0.2
+            grow = unit(way + UP * more.uniform(0.35, 1.1))
+            long = (0.40, 0.42, 0.50)[level] * more.uniform(0.8, 1.15)
+            if grow[2] * long + at[2] > 3.5 or (index == 0 and i == 0):
+                long = (3.5 - at[2]) / grow[2]
+            lush.trimmed(plant, "thorn_twig", [at, at + grow * long], min((0.16, 0.17, 0.12)[level], long * 0.36), lush.upright(grow), 0.4,
+                         [(0.0, 0.02, 0.98), (1.0, 0.10, 0.90)], 0.8, normal=unit(way + UP), openness=0.8)
+
+
 PLANTS = {
     "poplar_banner_a": (poplar, 9.6),
     "almond_blossom_a": (almond, 1.15),
     "mullein_a": (mullein, 1.55),
     "carrot_umbel_a": (carrot, 1.2),
     "sunflower_plains_a": (sunflower, 1.45),
+    "sunflower_plains_b": (sunflower_twin, 1.25),
+    "sunflower_plains_c": (sunflower_spent, 1.3),
     "cornflower_a": (cornflower, 0.8),
     "thistle_globe_a": (thistle, 1.2),
     "wheat_cracked_a": (wheat, 1.25),
     "tumbleweed_a": (tumbleweed, 0.78),
     "lichen_stone_a": (lichen, 0.35),
+    "thorn_a": (thorn, 3.5),
 }
 
 def main():
@@ -1208,7 +1446,14 @@ def main():
     for piece, ((x, y, w, h), _) in LAYOUT.items():
         assert x + w <= 2048 and y + h <= 2048 and not taken[y:y + h, x:x + w].any(), f"atlas overlap: {piece}"
         taken[y:y + h, x:x + w] = 1
-    paint.build(LAYOUT).save(OUT / "textures/tree_hollow_plains_flora_leaves.png", optimize=True)
+    # The thorn pieces are laid on the finished atlas: the empty pixels round the others, filled with
+    # the colour of the nearest leaf, stay as they were.
+    late = ("thorn_a", "thorn_b", "thorn_twig")
+    sheet, whole = paint.build({k: v for k, v in LAYOUT.items() if k not in late}), paint.build(LAYOUT)
+    for name in late:
+        x, y, w, h = LAYOUT[name][0]
+        sheet.paste(whole.crop((x, y, x + w, y + h)), (x, y))
+    sheet.save(OUT / "textures/tree_hollow_plains_flora_leaves.png", optimize=True)
     for name in wanted:
         build, height = PLANTS[name]
         export(f"tree_{name}", OUT, LAYOUT, height, build)

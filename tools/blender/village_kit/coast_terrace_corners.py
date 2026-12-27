@@ -224,7 +224,7 @@ def terrace_washline(R):
         for u in (.12, .88):                                                                      # mollette di legno
             p = f(u, at(0)-.04/L)
             with tint(mb, TC_TIMBER): plank(mb, R, (p.x, 0, zl(p.x)+.025), (.035, .095, .11), long=2)
-    basket(mb, R, 1.35, .25, 0, .27, .3)
+    coast_basket(mb, R, 1.35, .25, 0, .27, .3)
     for i, col in enumerate(('#EBDDBC', TC_TEAL)): tc_cushion(mb, (1.35, .25, .27+.055*i), (.34, .27, .08), col, 20-35*i)
     tc_pot(mb, R, -1.6, .12, .18, .32); tc_plant(mb, R, -1.6, .12, .28, .2, .34, bloom=12)
     tufts_at(mb, R, -X-.3, -X+.3, -.25, .3, 0, L3(5, 3, 1)); tufts_at(mb, R, X-.3, X+.3, -.25, .3, 0, L3(5, 3, 1))

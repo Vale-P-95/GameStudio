@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cghvg2luo1a2k"
+path="res://.godot/imported/semina.glsl-30727783e44367c250237e104e414091.res"
+
+[deps]
+
+source_file="res://calcolo/semina.glsl"
+dest_files=["res://.godot/imported/semina.glsl-30727783e44367c250237e104e414091.res"]
+
+[params]
+

@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://src/resources/attacks/kappa_shell_spin.tres" id="4_spin"]
 [ext_resource type="Script" path="res://src/data/page_line_data.gd" id="5_line"]
 [ext_resource type="Script" path="res://src/data/creature_data.gd" id="6_data"]
+[ext_resource type="Script" path="res://src/data/group_temper.gd" id="90_temper"]
 
 [sub_resource type="Resource" id="Line_seen"]
 script = ExtResource("5_line")
@@ -21,6 +22,18 @@ text = "Bow to it and it must bow back. The dish empties and its strength goes."
 script = ExtResource("5_line")
 id = &"cucumbers"
 text = "Fond of cucumbers, and of wrestling."
+
+[sub_resource type="Resource" id="Resource_temper"]
+script = ExtResource("90_temper")
+ring = 4.2
+near = 2.6
+boldness = 0.3
+circle = 0.8
+flank = 0.1
+probe = 1.0
+menace = 0.15
+watch = 0.5
+menace_time = 0.9
 
 [resource]
 script = ExtResource("6_data")
@@ -48,3 +61,4 @@ living_flesh = true
 living_give = 0.7
 living_muscle = 0.25
 living_frequency = 2.6
+group_temper = SubResource("Resource_temper")

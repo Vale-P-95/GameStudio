@@ -72,7 +72,9 @@ func test_tracks_lie_on_the_ground() -> void:
 	var flat := func(_x: float, _z: float) -> float: return 3.0
 	tracks.setup([{"kind": "boots", "pts": [[0, 0], [0, 10]]}], flat)
 	var prints := (tracks.get_child(0) as MultiMeshInstance3D).multimesh
-	assert_int(prints.instance_count).is_equal(floori(10.0 / 0.62))
+	assert_int(prints.instance_count).is_equal(
+		floori(10.0 / float(SnowTracks.KINDS["boots"]["step"]))
+	)
 	assert_float(tracks.get_child(0).position.y).is_equal_approx(3.0 + SnowTracks.LIFT, 0.001)
 
 

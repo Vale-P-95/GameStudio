@@ -41,6 +41,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"M_castiron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
+},
 "M_leather": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
@@ -50,11 +55,6 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
-},
-"M_castiron": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
 }
 }
 }

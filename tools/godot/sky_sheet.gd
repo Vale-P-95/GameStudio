@@ -85,6 +85,7 @@ func _paint(land: String, hour: float) -> void:
 	var material := _sky.sky_material as ShaderMaterial
 	material.set_shader_parameter("night_amount", DayNightCycle.night_amount(hour))
 	DayNightCycle.shape_sky(material, cycle)
+	DayNightCycle.make_drift(cycle, 1).show_on(material)
 	var light := DayNightCycle.light_at(hour, float(cycle.get("noon_elevation", 62.0)))
 	var turn := deg_to_rad(float(cycle.get("sun_turn", 0.0)))
 	var to_light := (light["to_light"] as Vector3).rotated(Vector3.UP, turn)

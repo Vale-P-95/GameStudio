@@ -153,9 +153,9 @@ def coast_far_landing(R):
     cl_net(mb, R, -2.29, .55, 1.72, CL_OCRA, .28, 1.0, 90)
     # barili, ceste, cassa
     cl_barrel(mb, R, -2.12, -.02, F, .29, .76); cl_barrel(mb, R, -2.08, .66, F, .26, .66, 40); cl_barrel(mb, R, -.45, 1.22, F, .25, .66, 15)
-    basket(mb, R, -1.55, .08, F, .30, .30)
+    coast_basket(mb, R, -1.55, .08, F, .30, .30)
     with put(mb, -1.55, .08, F+.19): rope_coil(mb, R, 0, 0, 0, .20, 2)
-    basket(mb, R, -1.6, 1.05, F, .28, .42, 'weed'); basket(mb, R, .55, 1.25, F, .25, .24); 
+    coast_basket(mb, R, -1.6, 1.05, F, .28, .42, 'weed'); coast_basket(mb, R, .55, 1.25, F, .25, .24); 
     with put(mb, .55, 1.25, F+.15): rope_coil(mb, R, 0, 0, 0, .16, 2)
     with put(mb, 1.12, 1.02, F, -14): crate(mb, R, .5, .36)
     rope_coil(mb, R, 1.12, 1.02, F+.23, .17, 2)

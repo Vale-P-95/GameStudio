@@ -608,3 +608,28 @@ muschiose sull'isolotto (regole `shrine_*` in `stillmere_dressing.json`). Attorn
 ## Mercatino del piccolo popolo (concept 210, 23/12/2026)
 
 Sotto il Plank Bridge (S02), sulla riva sud fra il pilone e il muro: sette banchi di canne, foglie e gusci di chiocciola, lanterne di baccello e un selciato di lastre. I banchi si vedono sempre; dal tramonto all'alba si accendono le lanterne e tre fate stanno dietro ai banchi. Wren puo' avvicinarsi e accovacciarsi, non ci sta dentro. Codice: `src/levels/stillmere/little_folk_market.gd`; pezzi: `tools/blender/village_kit/little_folk.py`. Il leprecauno resta al suo banco sul molo del villaggio.
+
+## Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-stillmere-2026-12-25.jpg`.
+
+- **Acqua sotto le palafitte.** `village_fen.py` scrive `pools.fens` in `stillmere_dressing.json`: canali e pozze profondi 0,36 m, che si guadano. Resta asciutto sotto oggetti, reperti, strade e passi dei paesani. Si rilancia quando si spostano oggetti o paesani del borgo.
+- `extra_still.py`: torbiera con la capanna dello scavatore, barche di canne in acqua, piccoli luoghi con una funzione nei vuoti lungo i percorsi.
+- Riva più scura e meno erba dorata, come nella tavola.
+
+**Secondo giro.** Immagini: `terra-alla-tavola-2-stillmere-2026-12-25.jpg`. In `extra_still.py`: seconda casa a scafo su pali con le sue passerelle, bucato e nasse; alla torbiera pontile, barca ormeggiata e cataste di torba. Il file contiene ora anche dieci pezzi che stavano solo nei dati installati, così rilanciare il generatore non li perde.
+
+### Il villaggio ricomposto sulla tavola 05 (26/12/2026)
+
+Immagine: `production/qa/evidence/environments/stillmere-tavola-2026-12-26.jpg`. Telecamera della tavola: occhio (-181; 4,4; 76), mira (-152,3; 4,7; 67,2), campo 50°.
+
+- `tavola_villaggio.py` gira per ultimo e usa solo pezzi già posati. Le posizioni delle case stanno nella tabella `HOUSES`, moli e barche in `MOVE`.
+- Chi sposta una casa con stanze aggiorna il suo posto in `stillmere_rooms.json` (vale entro 1 m), i passi in `stillmere_people.json` e i punti asciutti con `village_fen.py`.
+- La torre (`marsh_watchtower`) è già storta nel modello: per farla pendere altrove si gira, non si inclina. Con un'inclinazione in più la terza rampa non si sale.
+
+**Forme rifatte (26/12/2026, secondo giro).** Prima e dopo: `production/qa/evidence/environments/stillmere-forme-2026-12-26.jpg`. Pezzi in `tools/blender/village_kit/late_still_*.py`.
+
+- **Torre**: traliccio rastremato che pende, tavolato scuro solo in alto, ballatoio su puntoni, gabbiotto a otto lati, cappello di canne alto. Scala 1,75 in (-113,2; 75): la salita resta quella di prima. La quota è -0,47 perché il primo ripiano deve stare a filo del pontile: a -0,05 c'era un gradino di 45 cm che Wren non saliva.
+- **Pontili**: pochi pali sottili sotto il filo delle assi, uno solo più alto per ormeggiare. Il pezzo in (-131,3; 75) è girato di 225° perché quel palo non stia nel passaggio verso la torre.
+- **Scafi neri**: fasciame, chiglia curva e apertura ad arco con dentro la casa. **Case**: canne con spiovente irregolare, intonaco chiaro, legni verde acqua. **Affumicatoio**: piano alto tondo tutto finestre, tetto di canne, camino a lanterna.
+- **Canne**: solo a ciuffi ai bordi; il centro dell'acqua resta libero per le barche e i riflessi, come nella tavola.

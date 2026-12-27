@@ -60,7 +60,8 @@ func test_distance_versions_follow_each_other() -> void:
 		if level > 0:
 			assert_float(mesh.visibility_range_begin).is_equal(ends[level - 1])
 		ends.append(mesh.visibility_range_end)
-	assert_float(ends[2]).is_equal(0.0)
+	# There LevelBlend takes the figure away.
+	assert_float(ends[2]).is_equal(100.0)
 
 
 func test_the_shadow_is_cast_by_one_light_version_at_every_distance() -> void:

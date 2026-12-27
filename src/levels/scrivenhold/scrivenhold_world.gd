@@ -7,7 +7,9 @@ extends StillmereWorld
 
 const DATA_DIR := "res://src/levels/scrivenhold/data/"
 const OBJECTS_PATH := DATA_DIR + "scrivenhold_objects.json"
+const ROOMS_PATH := DATA_DIR + "scrivenhold_rooms.json"
 const PEOPLE_PATH := DATA_DIR + "scrivenhold_people.json"
+const SERVICES_PATH := DATA_DIR + "scrivenhold_services.json"
 const ASSET_DIR := "res://assets/art/3d/environments/scrivenhold/"
 ## Index of the ground layers in `_terrain_layers`.
 const LAYER_GRAVEL := 2
@@ -22,6 +24,17 @@ const GROUND_NORMAL_DEPTH := 1.0
 ## The grain of the hills close to the camera, kept faint: on cut stone it reads as orange peel.
 const GRAIN_STRENGTH := 0.15
 ## Ink-blue water between stone banks, still enough to mirror the lamps.
+## The water that spills over the locks: clear and blue as the canal, white only in its threads. In
+## the full sun of the square the snowy white of the great falls burnt out.
+const LOCK_LOOK := {
+	"white_color": Color("#A9B6C4"),
+	"boil_color": Color("#A2B0C0"),
+	"mid_color": Color("#6E86A6"),
+	"deep_color": Color("#2B3F6E"),
+	"clear": 0.12,
+	"strands": 2.2,
+	"soft_foot": 1.0,
+}
 const CANAL_LOOK := {
 	"deep_color": Color("#101A48"),
 	"shallow_color": Color("#27407C"),
@@ -34,7 +47,7 @@ const CANAL_LOOK := {
 	"foam_strength": 0.2,
 	"wave_scale": 0.22,
 	"wave_strength": 0.22,
-	"reflection_strength": 0.45,
+	"reflection_strength": 0.9,
 }
 const CITY_BED := "res://audio/ambience/amb_scrivenhold_01.ogg"
 const CANAL_BED := "res://audio/ambience/amb_plains_stream_01.ogg"
@@ -66,7 +79,7 @@ const WETNESS := 0.85
 const SETTS := "hold_cobbles_400"
 const SETTS_SHADER := preload("res://assets/art/shaders/library3d.gdshader")
 const SETTS_TOP := 0.06
-const SETTS_DEPTH := 0.03
+const SETTS_DEPTH := 0.06
 const SETTS_TINT := Color(0.90, 0.92, 0.84)
 ## Setts of the avenue after the rain, by night; the sun dries them.
 const SETTS_WET := 0.6
@@ -105,7 +118,6 @@ func _exit_tree() -> void:
 func _init() -> void:
 	# The streets are narrow: a shorter reach of the shadows is lighter and finer.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-	sun_shadow_blur = 1.6
 	shadow_distance = 120.0
 	layout_path = DATA_DIR + "scrivenhold_layout.json"
 	heightmap_path = DATA_DIR + "scrivenhold_height.r16"
@@ -216,6 +228,17 @@ func _build_level_content() -> void:
 	voices.name = "CityVoices"
 	voices.setup(layout.data["objects"])
 	add_child(voices)
+	add_child(LandServices.create(SERVICES_PATH, height_at))
+
+
+## The houses of the city with a furnished inside: the bindery, the lock house and four wings.
+func _furnished_houses() -> Array[Node3D]:
+	var houses := HouseRooms.furnish(objects, ROOMS_PATH)
+	for house in objects.buildings():
+		for door: Dictionary in house.get_meta(&"doors"):
+			if door.has("room") and not house in houses:
+				houses.append(house)
+	return houses
 
 
 ## The materials of the city: wet stone on the avenue, since it has just rained, and brighter
@@ -354,7 +377,9 @@ func _build_locks() -> void:
 		var fall := Waterfall.new()
 		fall.name = "LockFall%d" % i
 		fall.position = Vector3(float(spec["x"]), float(spec["top"]), float(spec["z"]))
-		fall.setup(float(spec["width"]), float(spec["top"]) - float(spec["foot"]), 0.0, false)
+		fall.setup(
+			float(spec["width"]), float(spec["top"]) - float(spec["foot"]), 0.0, false, LOCK_LOOK
+		)
 		add_child(fall)
 		var spot := LandSpot.new()
 		spot.stream = load(CANAL_BED)

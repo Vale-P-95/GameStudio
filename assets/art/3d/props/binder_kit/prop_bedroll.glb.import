@@ -46,15 +46,15 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/canvas.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/canvas.tres"
 },
-"M_saddle": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/saddle.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/saddle.tres"
-},
 "M_copper": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/copper.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/copper.tres"
+},
+"M_saddle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/saddle.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/saddle.tres"
 }
 }
 }

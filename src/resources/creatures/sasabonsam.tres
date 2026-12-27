@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://src/resources/attacks/s_dive.tres" id="5_dive"]
 [ext_resource type="Resource" path="res://src/resources/attacks/s_rake.tres" id="6_rake"]
 [ext_resource type="Resource" path="res://src/resources/attacks/s_slam.tres" id="7_slam"]
+[ext_resource type="Script" path="res://src/data/group_temper.gd" id="90_temper"]
 
 [sub_resource type="Resource" id="Line_1"]
 script = ExtResource("2_line")
@@ -40,6 +41,18 @@ category = 2
 kind = 1
 reveals = Array[StringName]([&"map_hint:watch_ridge"])
 
+[sub_resource type="Resource" id="Resource_temper"]
+script = ExtResource("90_temper")
+ring = 8.0
+near = 5.5
+boldness = 1.0
+circle = 0.7
+flank = 0.8
+probe = 0.2
+menace = 0.2
+watch = 0.8
+menace_time = 1.4
+
 [resource]
 script = ExtResource("3_data")
 id = &"sasabonsam"
@@ -66,3 +79,4 @@ living_flesh = true
 living_give = 0.8
 living_muscle = 0.22
 living_frequency = 2.4
+group_temper = SubResource("Resource_temper")

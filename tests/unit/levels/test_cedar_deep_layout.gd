@@ -73,6 +73,20 @@ func test_dressing_scatters_on_flat_ground_and_skips_paths() -> void:
 		]
 	}
 	var dressing: LandDressing = auto_free(LandDressing.new())
+	# The plants dropped by later changes of the land are not what is counted here.
+	layout.data.erase("scatter_base")
 	dressing.build(rules, layout, 1024.0, func(_x: float, _z: float) -> float: return 3.0)
 	assert_int(dressing.placed("t")).is_equal(50)
 	assert_int(dressing.placed("missing")).is_equal(0)
+
+
+func test_cedar_deep_never_rains() -> void:
+	# Valerio, 27/12/2026: no rain for now. It came from a scene and from every third rest.
+	var lighting := StillmereLighting.load_file(LIGHT)
+	assert_bool(lighting.presets.has("cedar_storm")).is_false()
+	assert_str(lighting.preset_for_scene("a2_storm")).is_equal("cedar_noon")
+	assert_str(lighting.next_preset("cedar_noon")).is_equal("cedar_dusk")
+	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LIGHT))
+	assert_bool((file["day_cycle"] as Dictionary).has("showers")).is_false()
+	for preset: String in file["day_cycle"]["rain"]:
+		assert_bool(lighting.presets.has(preset)).is_false()

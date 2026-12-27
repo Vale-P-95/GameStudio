@@ -1,11 +1,19 @@
 {
- "source": "Rooms behind the doors of the sawmill hamlet, one per leaf in the order of `doors` in cedar_deep_objects.json; read by HouseRooms. The long house has one doorway with two leaves.",
+ "source": "Rooms behind the doors of the sawmill hamlet and of the loggers' village, one per leaf in the order of `doors` in cedar_deep_objects.json; read by HouseRooms. The long house has one doorway with two leaves. `places` tells the two round houses and the two loggers' houses apart.",
  "kinds": {
   "forest_long_house": [{"room": "cd_long_house", "drop": 0.57}, {"room": "cd_long_house", "drop": 0.57}],
   "forest_root_hut": [{"room": "cd_root_hut", "drop": 0.48}],
   "forest_a_frame_hut": [{"room": "cd_a_frame", "drop": 0.48}],
-  "forest_stilt_hut": [{"room": "cd_stilt_hut", "drop": 1.47}],
-  "forest_sawmill": [{"room": "cd_saw_hall"}]
+  "forest_stilt_hut": [{"room": "cd_stilt_hut", "step": 0.4}],
+  "forest_sawmill": [{"room": "cd_saw_hall"}],
+  "forest_great_house": [{"room": "cd_great_hall"}, {"room": "cd_great_loft", "step": 0.52}],
+  "forest_great_ring_house": [{"room": "cd_ring_west", "step": 0.9}],
+  "forest_loggers_house": [{"room": "cd_hearth_school"}],
+  "forest_cliff_house": [{"room": "cd_cold_larder"}],
+  "forest_gallery_house": [{"room": "cd_carvers"}]
  },
- "places": []
+ "places": [
+  {"k": "forest_great_ring_house", "x": -3.46, "z": 377.66, "ways": [{"room": "cd_ring_east", "step": 0.9}]},
+  {"k": "forest_loggers_house", "x": -40.0, "z": 395.5, "ways": [{"room": "cd_infirmary"}]}
+ ]
 }

@@ -79,4 +79,6 @@ static func _reek() -> CPUParticles3D:
 	smoke.scale_amount_curve = grow
 	smoke.color_ramp = fade
 	smoke.visibility_range_end = 90.0
+	smoke.visibility_range_end_margin = 12.0
+	smoke.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	return smoke

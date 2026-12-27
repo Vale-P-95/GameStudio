@@ -1,0 +1,132 @@
+{
+ "groups": [
+  {
+   "kind": "hare",
+   "x": 9,
+   "z": 622,
+   "r": 11,
+   "count": 2,
+   "why": "Pascola tra i papaveri ai lati della strada d'ingresso, dove l'erba alta la nasconde: è il primo essere vivo che Wren incontra"
+  },
+  {
+   "kind": "songbird",
+   "x": 1,
+   "z": 553,
+   "r": 11,
+   "count": 5,
+   "why": "Becca i semi dei cardi lungo la strada e si posa sulla porta del pedaggio, sul cartello e sulle corde, che nessuno usa più"
+  },
+  {
+   "kind": "butterfly",
+   "x": -25,
+   "z": 425,
+   "r": 9,
+   "count": 6,
+   "why": "Il tratto con più papaveri e cardi in fiore lungo la strada, riparato dal muro del borgo"
+  },
+  {
+   "kind": "crow",
+   "x": -42,
+   "z": 293,
+   "r": 12,
+   "count": 4,
+   "why": "Il granaio grande del villaggio vuoto è rimasto senza guardiani: i corvi stanno sul tetto, sul pozzo e sui sacchi"
+  },
+  {
+   "kind": "songbird",
+   "x": -84,
+   "z": 311,
+   "r": 7,
+   "count": 6,
+   "why": "Le galline sono sparite con la gente: nel pollaio aperto i passeri finiscono il becchime rimasto"
+  },
+  {
+   "kind": "pigeon",
+   "x": -133,
+   "z": 284,
+   "r": 11,
+   "count": 6,
+   "why": "Raccolgono il grano caduto fra i granai tondi e dormono sulla passerella"
+  },
+  {
+   "kind": "hare",
+   "x": -195,
+   "z": 205,
+   "r": 13,
+   "count": 2,
+   "why": "Campi contesi e mai mietuti attorno ai cippi del crocevia: cibo e nessuno che caccia"
+  },
+  {
+   "kind": "pigeon",
+   "x": -228,
+   "z": 135,
+   "r": 11,
+   "count": 5,
+   "why": "Granaio usato ogni giorno: sotto la porta di carico cade sempre qualche chicco"
+  },
+  {
+   "kind": "hen",
+   "x": -301,
+   "z": 75.5,
+   "r": 4.5,
+   "count": 5,
+   "why": "Le galline dell'ortolana razzolano fra i banchi e fanno le uova nelle ceste di paglia, dove le cerca la figlia"
+  },
+  {
+   "kind": "pigeon",
+   "x": -292,
+   "z": 83,
+   "r": 7,
+   "count": 6,
+   "why": "I tetti bassi dei portici guardano la piazza: aspettano le briciole del mercato"
+  },
+  {
+   "kind": "songbird",
+   "x": -360,
+   "z": 64,
+   "r": 9,
+   "count": 5,
+   "why": "Avena e paglia delle stalle: i passeri stanno sul tetto e sui muri dell'orto"
+  },
+  {
+   "kind": "songbird",
+   "x": -102,
+   "z": 129,
+   "r": 9,
+   "count": 4,
+   "why": "La capanna del rifugio è l'unico tetto in mezzo all'erba, vicino a un albero e a un ceppo"
+  },
+  {
+   "kind": "hare",
+   "x": -24,
+   "z": -34,
+   "r": 12,
+   "count": 2,
+   "why": "Erba bassa attorno all'altarino della strada, lontano dalle case"
+  },
+  {
+   "kind": "crow",
+   "x": 213,
+   "z": -57,
+   "r": 10,
+   "count": 3,
+   "why": "Il campo alla gola secca: rubano dalla rastrelliera delle reti e stanno sulla tenda"
+  },
+  {
+   "kind": "songbird",
+   "x": 402,
+   "z": -110,
+   "r": 9,
+   "count": 4,
+   "why": "Ultimo tetto prima del Margine del Cielo: dopo la capanna non canta più nessuno"
+  },
+  {
+   "kind": "pigeon",
+   "x": -416,
+   "z": -370,
+   "r": 9,
+   "count": 9,
+   "why": "I piccioni della colombaia del colle: si scaldano sui muri di sostegno e sui tetti attorno alla torre"
+  }
+ ]
+}

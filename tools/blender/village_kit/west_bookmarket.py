@@ -427,7 +427,11 @@ def wb_platform(mb, R, z, hw=.92):
         for sx in (-1, 1):
             for sy in (-1, 1): cut_box(mb, sx*hw-.09, sx*hw+.09, sy*hw-.09, sy*hw+.09, z+.055, .22, .9, .008)
 
+WB_RISE = 4.8   # dislivello servito dal montacarichi: dal giardino dei copisti al mercato dei libri
+
 def wb_hoist(R):
+    """Montacarichi dei libri: incastellatura di legno, braccio per i carichi, argano. Si sale davanti (-Y) e si scende dietro (+Y), WB_RISE piu' in alto.
+    Piattaforma e fune sono parti mobili (machines.json): la fune e' lunga da carrucola ad anello e nel gioco si accorcia."""
     mb = MB(); H = 7.9; P = wb_post_xy; boxes = []
     # zoccoli di calcare e soglia
     for sx in (-1, 1):
@@ -451,14 +455,15 @@ def wb_hoist(R):
     for z in levels:
         q = P(z)
         for sg in (-1, 1):
-            timber(mb, R, (-q-.14, sg*q, z), (q+.14, sg*q, z), .17, .19, WB_DARK, (0, 0, 1)); timber(mb, R, (sg*q, -q, z-.02), (sg*q, q, z-.02), .17, .19, WB_DARK, (0, 0, 1))
+            if not (sg > 0 and z == 6.30): timber(mb, R, (-q-.14, sg*q, z), (q+.14, sg*q, z), .17, .19, WB_DARK, (0, 0, 1))    # dietro, allo sbarco, niente traversa ad altezza del viso
+            timber(mb, R, (sg*q, -q, z-.02), (sg*q, q, z-.02), .17, .19, WB_DARK, (0, 0, 1))
         for sx in (-1, 1):
             for sy in (-1, 1): wb_iron_plate(mb, R, sx*q, sy*(q+.125), z); wb_iron_plate(mb, R, sx*(q+.125), sy*q, z, 'y')
     bays = ((.60, 2.75), (2.75, 4.55), (4.55, 6.30), (6.30, 7.90))
     for j, (a, b) in enumerate(bays):
         qa, qb = P(a+.12), P(b-.12)
         for side in ('l', 'r', 'f', 'b'):
-            if (side == 'f' and j in (0, 3)) or (side == 'b' and j in (0, 3)): continue
+            if (side == 'f' and j in (0, 3)) or (side == 'b' and j in (0, 2, 3)): continue
             for d in (-1, 1):
                 if side in 'lr':
                     s = -1 if side == 'l' else 1; timber(mb, R, (s*(qa+.02*d), d*qa, a+.12), (s*(qb+.02*d), -d*qb, b-.12), .10, .09, WB_WOOD, (1, 0, 0))
@@ -471,21 +476,21 @@ def wb_hoist(R):
         if j in (0, 3):                                                                             # saette agli angoli del fronte e del retro
             for s in (-1, 1):
                 for sx in (-1, 1): timber(mb, R, (sx*P(b-.75), s*P(b-.75), b-.75), (sx*(P(b)-.60), s*P(b), b-.05), .11, .10, WB_DARK, (0, 1, 0))
-    # ballatoio di sbarco sul retro a 6,39
-    zd = 6.42; y0, y1, hx = 1.00, 2.55, 1.75
+    # ballatoio di sbarco sul retro, a filo della terrazza alta
+    zd = WB_RISE-.03; y0, y1, hx = 1.00, 2.55, 1.75
     with tint(mb, WB_DARK):
         for x in (-1.55, -.55, .55, 1.55): plank(mb, R, (x, (y0+y1)/2, zd-.12), (.15, y1-y0+.1, .17), long=1)
     k = L3(14, 10, 4)
     for i in range(k):
         with tint(mb, WB_WOOD if i % 3 else WB_LIGHT): plank(mb, R, (lerp(-hx, hx, (i+.5)/k), (y0+y1)/2, zd), (2*hx/k-.012, y1-y0, .06), long=1)
-    for x in (-1.55, 1.55): timber(mb, R, (x*P(4.6)/1.55, P(4.6), 4.7), (x, y1-.25, zd-.2), .14, .13, WB_WOOD, (1, 0, 0))
-    for x in (-.55, .55): timber(mb, R, (x, P(5.3), 5.25), (x, y1-.55, zd-.2), .11, .10, WB_WOOD, (1, 0, 0))
-    pr = [(-hx+.06, P(zd)+.14), (-hx+.06, y1-.06), (hx-.06, y1-.06), (hx-.06, P(zd)+.14)]
-    for a, b in zip(pr, pr[1:]): rail(mb, R, (a[0], a[1], zd+.02), (b[0], b[1], zd+.02), 1.0)
-    wb_crate(mb, R, -1.25, 2.05, zd+.03, .55, .48, .40, 6); wb_crate(mb, R, 1.22, 2.10, zd+.03, .52, .46, .36, -9, 'closed'); wb_bundle(mb, R, 1.22, 2.10, zd+.42, 4, 12)
+    for x in (-1.55, 1.55): timber(mb, R, (x*P(3.0)/1.55, P(3.0), 3.1), (x, y1-.25, zd-.2), .14, .13, WB_WOOD, (1, 0, 0))
+    for x in (-.55, .55): timber(mb, R, (x, P(3.7), 3.65), (x, y1-.55, zd-.2), .11, .10, WB_WOOD, (1, 0, 0))
+    for sg in (-1, 1):
+        a, b = (sg*(hx-.06), P(zd)+.14), (sg*(hx-.06), y1-.06); rail(mb, R, (a[0], a[1], zd+.02), (b[0], b[1], zd+.02), 1.0)
+    wb_crate(mb, R, -1.36, 1.95, zd+.03, .42, .48, .40, 6); wb_crate(mb, R, 1.36, 2.00, zd+.03, .40, .46, .36, -9, 'closed'); wb_bundle(mb, R, 1.36, 2.00, zd+.42, 4, 12)
     wb_lamp(mb, R, -1.55, y1+.02, zd+.98); wb_lamp(mb, R, 1.55, y1+.02, zd+.98)
     boxes.append(((-hx, P(zd)-.1, zd-.2), (hx, y1, zd+.03)))
-    for x0, x1, a, b in ((-hx, -hx+.12, 1.3, y1), (hx-.12, hx, 1.3, y1), (-hx, hx, y1-.12, y1)): boxes.append(((x0, a, zd), (x1, b, zd+1.05)))
+    for x0, x1, a, b in ((-hx, -hx+.12, 1.3, y1), (hx-.12, hx, 1.3, y1)): boxes.append(((x0, a, zd), (x1, b, zd+1.05)))
     # tetto a padiglione d'ardesia blu
     q = P(H)
     for y in (-q, q):
@@ -518,19 +523,17 @@ def wb_hoist(R):
     wb_crate(mb, R, -.17, yl-.05, zl+.04, .48, .50, .36, 4, 'closed'); wb_bundle(mb, R, .25, yl+.10, zl+.04, 6, 14); wb_bundle(mb, R, -.15, yl, zl+.44, 3, -20)
     cord(mb, [Vector((0, ya+.26, za-.14)), Vector((0, -.50, 7.98))], .024, ROPE)
     cord(mb, [Vector((.0, .50, 7.98)), Vector((1.0, .34, 4.0)), Vector((1.83, .26, 1.16))], .026, ROPE)
-    # piattaforma a terra con le funi
-    zp = .24; wb_platform(mb, R, zp)
+    # piattaforma, parte mobile: zp = piano a terra; la spondina dietro non c'e', si scende di la'
+    pf = MB(); zp = .24; ring = 2.62; wb_platform(pf, R, 0)
     for sx in (-.86, .86):
-        for sy in (-.86, .86): cord(mb, [Vector((sx, sy, zp+.04)), Vector((sx*.55, sy*.55, 1.55)), Vector((0, 0, 3.15))], .022, ROPE)
-    with tint(mb, KIRON): cord(mb, [Vector((.10*math.cos(a), 0, 3.24+.10*math.sin(a))) for a in (2*math.pi*i/10 for i in range(11))], .022, KIRON)
-    cord(mb, [Vector((0, -.50, 7.98)), Vector((0, -.10, 3.34))], .028, ROPE)
-    wb_crate(mb, R, -.52, .50, zp+.04, .56, .48, .42, 8); wb_crate(mb, R, .48, .55, zp+.04, .60, .50, .38, -5, 'closed'); wb_crate(mb, R, .50, .55, zp+.45, .46, .42, .32, 12, 'scrolls')
-    wb_stack(mb, R, -.55, .05, zp+.04, 7, .34, .26, 16); wb_bundle(mb, R, -.52, .50, zp+.50, 4, -15)
-    for sx in (-.86, .86):
-        for sy in (-.30, .86): wb_beam(mb, R, (sx, sy, zp), (sx, sy, zp+.95), .035, WB_DARK)
-        wb_beam(mb, R, (sx, -.34, zp+.93), (sx, .90, zp+.93), .032, WB_WOOD)
-    boxes.append(((-.92, -.92, 0), (.92, .92, zp+.04)))
-    boxes.append(((-.85, .28, zp), (.80, .84, zp+.75)))
+        for sy in (-.86, .86): cord(pf, [Vector((sx, sy, .04)), Vector((sx*.80, sy*.80, 1.95)), Vector((0, 0, ring-.09))], .022, ROPE)
+        for sy in (-.86, .86): wb_beam(pf, R, (sx, sy, 0), (sx, sy, .95), .035, WB_DARK)
+        wb_beam(pf, R, (sx, -.90, .93), (sx, .90, .93), .032, WB_WOOD)
+    with tint(pf, KIRON): cord(pf, [Vector((.10*math.cos(a), 0, ring+.10*math.sin(a))) for a in (2*math.pi*i/10 for i in range(11))], .022, KIRON)
+    wb_crate(pf, R, -.62, .60, .04, .36, .42, .38, 4); wb_stack(pf, R, -.62, .16, .04, 6, .30, .24, 10)
+    MOVERS.append(("platform", pf, [0, 0, zp], "z", "slide", 0, WB_RISE-zp, None))
+    rp = MB(); top = 7.98; cord(rp, [Vector((0, 0, 0)), Vector((0, 0, zp+ring+.10-top))], .028, ROPE)
+    MOVERS.append(("rope", rp, [0, 0, top], "z", "stretch", 0, WB_RISE-zp, None))
     # argano sul fianco destro: tamburo, ruota a pioli, manovella
     xw, zw = 1.83, .92
     for y in (-.62, .62):

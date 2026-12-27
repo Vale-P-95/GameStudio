@@ -18,8 +18,6 @@ const OUTSIDE := &"outside"
 ## Physics layers "world" and "interactable" (project settings).
 const WORLD_LAYER := 1
 const PROP_LAYER := 32
-## Stops only the camera, never a body.
-const CAMERA_LAYER := 128
 ## Hanging lamps draw on this layer: the light born at their flames skips them, so it neither burns
 ## a white spot under the wheel nor throws its shadow all over the room.
 const LAMP_RENDER_LAYER := 1 << 9
@@ -33,6 +31,44 @@ const CUTAWAY := {
 	"front": ["WallFront", "Ceiling", "Lamps"],
 	"corner": ["WallFront", "WallRight", "Ceiling", "Lamps"],
 }
+
+## Rooms paved with stone or tiles: a part of the id is enough.
+const STONE_FLOORS: Array[String] = [
+	"cellar",
+	"undercroft",
+	"smithy",
+	"bell_base",
+	"ev_gate_room",
+	"windmill_base",
+	"ev_water_mill",
+	"ev_tea_shop",
+	"paper_shop",
+]
+## Share of the highlight a lamp leaves: more than this and waxed boards look wet.
+const LAMP_SHINE := 0.35
+## The light of the rooms of each land, one file a land: {"land": {...}, "rooms": {id: {...}}}.
+## A room takes the values of its land, then its own. A missing value leaves the room as Blender
+## baked it:
+## - `fire`: strength of flames and lanterns, direct and bounced; `lamp_day`: the share of the
+##   lanterns that is left at midday, when the windows do the work (hearths burn on);
+## - `day`: strength of the daylight that bounces in the room; `beam`: of the patch and the ribbon
+##   of light under every window; `beam_color`: tint of both; `slope`: how steeply they fall;
+## - `shade`: colour of the air in the corners that neither fire nor windows reach, and
+##   `shade_level`: how much of it there is (0.05 is a hint, 0.2 a blue room);
+## - `exposure`: of the whole picture; `grade`: see LandGrade (of the land only: one table each);
+## - `lights`: {"2": {"energy": 1.5, "color": "#..", "range": 1.2}}, factors on one light of the
+##   data and a new colour for it.
+const MOOD_DIR := "res://src/levels/interiors/data/light"
+## Fall of the light from a window: metres down for each metre in.
+const BEAM_SLOPE := 0.72
+## The ribbon in the air grows less than the patch on the floor when `beam` goes up: the sun of the
+## plates draws clean shapes on the boards, it does not fill the room with haze.
+const RIBBON_SHARE := 0.6
+## An opening on the floor (m) in the very middle of the room is a window whose place the data has
+## lost (paper_loft, nr_tide_tower): it gets no beam.
+const LOWEST_SILL := 0.1
+## The colour tables of the lands visited so far: a table takes a tenth of a second.
+static var _grades: Dictionary[String, ImageTexture3D] = {}
 
 ## Room built on _ready(). Leave empty to call build() by hand.
 @export var room_id: StringName
@@ -52,6 +88,10 @@ const CUTAWAY := {
 @export var exit_size := Vector3(1.1, 2.0, 1.1)
 
 var _data: Dictionary = {}
+var _mood: Dictionary = {}
+## What the hour leaves of the lanterns, and of all the bounced firelight with the mood on top.
+var _lamp_level := 1.0
+var _fire_level := 1.0
 var _model: Node3D
 var _candles: Array[OmniLight3D] = []
 var _hearths: Array[HearthFire] = []
@@ -76,7 +116,9 @@ func _process(delta: float) -> void:
 		var slow := FlickerLight.value_noise(_time * 1.1, i * 17 + 3) - 0.5
 		var quick := FlickerLight.value_noise(_time * 6.0, i * 17 + 9) - 0.5
 		var base: float = light.get_meta(&"base_energy")
-		light.light_energy = base * (1.0 + flicker_amount * (slow * 1.2 + quick * 0.8))
+		light.light_energy = (
+			_lamp_level * base * (1.0 + flicker_amount * (slow * 1.2 + quick * 0.8))
+		)
 	for light: OmniLight3D in _hearth_lights:
 		var hearth := _hearth_lights[light]
 		light.light_energy = float(light.get_meta(&"base_energy")) * hearth.level
@@ -86,7 +128,7 @@ func _process(delta: float) -> void:
 		)
 	if not _hearths.is_empty():
 		# The bounced firelight on walls and ceiling breathes with the flames, a little less.
-		var level := lerpf(1.0, _hearths[0].level, 0.6)
+		var level := lerpf(1.0, _hearths[0].level, 0.6) * _fire_level
 		# A prop Wren takes is freed: it leaves the list with it.
 		for i in range(_glowing.size() - 1, -1, -1):
 			if is_instance_valid(_glowing[i]):
@@ -101,6 +143,19 @@ static func load_data(path: String = DATA_PATH) -> Dictionary:
 		return {}
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return parsed if parsed is Dictionary else {}
+
+
+## The light of a room (see MOOD_DIR): the values of its land under its own; empty if no land
+## lists it.
+static func mood_of(id: StringName) -> Dictionary:
+	for file in ResourceLoader.list_directory(MOOD_DIR):
+		if file.get_extension() != "json":
+			continue
+		var land := load_data(MOOD_DIR.path_join(file))
+		var rooms: Dictionary = land.get("rooms", {})
+		if rooms.has(String(id)):
+			return (land.get("land", {}) as Dictionary).merged(rooms[String(id)], true)
+	return {}
 
 
 ## Ids of the rooms in `data`.
@@ -134,14 +189,18 @@ static func validate(data: Dictionary) -> Array[String]:
 ## single pieces of interiors/furniture.
 static func dress(node: Node) -> void:
 	var kit := load(ASSET_DIR + "/interior_kit.tres") as Material
+	# The camera is kept out of walls and ceilings; what it may pass through dissolves before it.
+	var near := load(ASSET_DIR + "/interior_kit_near.tres") as Material
 	var foliage := load(ASSET_DIR + "/interior_foliage.tres") as Material
 	var glow := load(ASSET_DIR + "/interior_glow.tres") as Material
 	var window := load(ASSET_DIR + "/interior_window.tres") as Material
 	for mesh: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false):
+		var part := String(mesh.name)
+		var solid := part.begins_with("Wall") or part.begins_with("Ceiling")
 		for i in mesh.mesh.get_surface_count():
 			var source := mesh.mesh.surface_get_material(i)
 			var label := source.resource_name if source != null else ""
-			var picked := kit
+			var picked := kit if solid else near
 			if label.contains("Window"):
 				picked = window
 			elif label.contains("Glow"):
@@ -160,6 +219,7 @@ func build(id: StringName, data: Dictionary) -> bool:
 		return false
 	room_id = id
 	_data = room
+	_mood = mood_of(id)
 	_model = scene.instantiate() as Node3D
 	_model.name = "Model"
 	add_child(_model)
@@ -188,29 +248,22 @@ func build(id: StringName, data: Dictionary) -> bool:
 		_add_environment(look)
 	for mesh: Node in find_children("*", "MeshInstance3D", true, false):
 		_glowing.append(mesh as MeshInstance3D)
+	var shade := _linear(Color(String(_mood.get("shade", "#5a58a8"))))
+	shade *= float(_mood.get("shade_level", 0.0))
+	for mesh in _glowing:
+		mesh.set_instance_shader_parameter(&"shade", shade)
 	set_daylight(daylight_color, daylight)
 	return true
 
 
-## The walls and the ceiling as they are drawn, for the camera alone. The bodies meet simple boxes,
-## so that nothing catches Wren: the beams and the stones that stick out of them hid her.
+## The walls and the ceiling as they are drawn, for the camera alone (see CameraWalls).
 func _add_camera_walls() -> void:
-	var body := StaticBody3D.new()
-	body.name = "CameraWalls"
-	body.collision_layer = CAMERA_LAYER
-	body.collision_mask = 0
-	add_child(body)
-	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
-		if not (mesh.name.begins_with("Wall") or mesh.name.begins_with("Ceiling")):
-			continue
-		var shape := CollisionShape3D.new()
-		shape.shape = mesh.mesh.create_trimesh_shape()
-		body.add_child(shape)
-		shape.transform = mesh.transform
-		var above := mesh.get_parent() as Node3D
-		while above != self:
-			shape.transform = above.transform * shape.transform
-			above = above.get_parent() as Node3D
+	var walls := CameraWalls.new().body_of(
+		_model,
+		func(part: String) -> bool: return part.begins_with("Wall") or part.begins_with("Ceiling")
+	)
+	walls.transform = _model.transform
+	add_child(walls)
 
 
 ## True for the exits to the street: &"outside", or &"outside_<name>" for a second street door.
@@ -220,7 +273,7 @@ static func is_way_out(to: StringName) -> bool:
 
 ## Cellars and workshops with a fire are paved; the other rooms have boards.
 static func floor_of_room(id: StringName) -> String:
-	for word: String in ["cellar", "undercroft", "smithy", "bell_base", "gate_room"]:
+	for word: String in STONE_FLOORS:
 		if String(id).contains(word):
 			return "stone"
 	return "wood"
@@ -270,13 +323,17 @@ func _hide_props_on_cut_walls(enabled: bool) -> void:
 func _add_lights(lights: Array, look: Dictionary) -> void:
 	for i in lights.size():
 		var entry: Dictionary = lights[i]
+		var own: Dictionary = (_mood.get("lights", {}) as Dictionary).get(str(i), {})
 		var light := OmniLight3D.new()
 		light.name = "Light%d" % i
 		light.position = _vector(entry["pos"])
-		light.light_color = Color(String(entry["color"]))
+		light.light_color = Color(String(own.get("color", entry["color"])))
 		light.light_energy = float(entry["energy"]) * float(look.get("light_gain", 1.0))
+		light.light_energy *= float(own.get("energy", 1.0)) * float(_mood.get("fire", 1.0))
 		light.omni_range = float(entry["range"]) * float(look.get("range_gain", 1.0))
+		light.omni_range *= float(own.get("range", 1.0))
 		light.omni_attenuation = 1.35
+		light.light_specular = LAMP_SHINE
 		light.shadow_enabled = i < shadow_lights
 		light.shadow_blur = 1.8
 		light.shadow_bias = 0.05
@@ -298,18 +355,28 @@ func _add_lights(lights: Array, look: Dictionary) -> void:
 func set_daylight(color: Color, energy: float) -> void:
 	daylight_color = color
 	daylight = maxf(energy, 0.0)
-	var linear := color.srgb_to_linear()
-	var tint := Vector3(linear.r, linear.g, linear.b) * daylight
+	_lamp_level = lerpf(1.0, float(_mood.get("lamp_day", 1.0)), minf(daylight, 1.0))
+	# The bounced light is baked for hearth and lanterns together: it goes down half as much.
+	_fire_level = float(_mood.get("fire", 1.0)) * lerpf(1.0, _lamp_level, 0.5)
+	var beam := float(_mood.get("beam", 1.0))
+	var beam_color := color * Color(String(_mood.get("beam_color", "#ffffff")))
+	var tint := _linear(color) * daylight * float(_mood.get("day", 1.0))
 	for mesh: Node in find_children("*", "MeshInstance3D", true, false):
 		(mesh as MeshInstance3D).set_instance_shader_parameter(&"day_tint", tint)
+		(mesh as MeshInstance3D).set_instance_shader_parameter(&"fire_level", _fire_level)
 	if _shafts != null:
 		_shafts.visible = daylight > 0.05
+		_shafts.set_instance_shader_parameter(
+			&"day_tint", _linear(beam_color) * daylight * pow(beam, RIBBON_SHARE)
+		)
 	for light in _day_lights:
-		light.light_color = color
-		light.light_energy = 5.0 * daylight
+		light.light_color = beam_color
+		light.light_energy = 5.0 * daylight * beam
 		light.visible = daylight > 0.02
+	for light in _candles:
+		light.light_energy = float(light.get_meta(&"base_energy")) * _lamp_level
 	if _environment != null:
-		var fire := _vector(_data.get("bounce", [0.3, 0.25, 0.22]))
+		var fire := _vector(_data.get("bounce", [0.3, 0.25, 0.22])) * _fire_level
 		var day := _vector(_data.get("bounce_day", [0.0, 0.0, 0.0])) * tint
 		var sum := (fire + day) * BOUNCE_ENERGY
 		_environment.ambient_light_color = Color(sum.x, sum.y, sum.z).linear_to_srgb()
@@ -462,6 +529,7 @@ func _light_prop(body: Node3D, fire: Vector3, day: Vector3) -> void:
 func _add_daylight(windows: Array) -> void:
 	if windows.is_empty():
 		return
+	var slope := float(_mood.get("slope", BEAM_SLOPE))
 	var material := load(ASSET_DIR + "/interior_shaft.tres") as Material
 	var cookie := load(ASSET_DIR + "/interior_window_cookie.png") as Texture2D
 	var tool := SurfaceTool.new()
@@ -470,7 +538,11 @@ func _add_daylight(windows: Array) -> void:
 		var center := _vector(windows[i]["pos"])
 		var inward := _vector(windows[i]["dir"])
 		var size := Vector2(windows[i]["size"][0], windows[i]["size"][1])
-		var fall := (inward + Vector3.DOWN * 0.72).normalized()
+		if Vector2(center.x, center.z).length() < 0.1 and center.y - size.y * 0.5 < LOWEST_SILL:
+			continue
+		# Hatches and skylights may be written with their outer side: light comes down all the same.
+		inward.y = -absf(inward.y) if absf(inward.y) > 0.3 else inward.y
+		var fall := (inward + Vector3.DOWN * slope).normalized()
 		_add_shaft(tool, center + inward * 0.10, fall, size, i)
 		var spot := SpotLight3D.new()
 		spot.name = "Daylight%d" % i
@@ -481,7 +553,8 @@ func _add_daylight(windows: Array) -> void:
 		spot.light_specular = 0.8
 		add_child(spot)
 		_day_lights.append(spot)
-		spot.look_at_from_position(center + inward * 0.12, center + inward * 0.12 + fall)
+		var top := center + inward * 0.12
+		spot.look_at_from_position(top, top + fall, _sideways(fall).cross(fall))
 	tool.generate_normals()
 	var shafts := MeshInstance3D.new()
 	shafts.name = "Shafts"
@@ -492,10 +565,15 @@ func _add_daylight(windows: Array) -> void:
 	_shafts = shafts
 
 
+## Level direction across a beam; a beam that falls straight from a hatch has any.
+func _sideways(fall: Vector3) -> Vector3:
+	return Vector3.RIGHT if absf(fall.y) > 0.98 else fall.cross(Vector3.UP).normalized()
+
+
 ## Three crossed ribbons that widen from the pane to the floor.
 func _add_shaft(tool: SurfaceTool, top: Vector3, fall: Vector3, size: Vector2, seed: int) -> void:
 	var length := minf((top.y + size.y * 0.3) / maxf(0.1, -fall.y), 4.2)
-	var side := fall.cross(Vector3.UP).normalized()
+	var side := _sideways(fall)
 	var up := side.cross(fall).normalized()
 	for k in 3:
 		var angle := PI * float(k) / 3.0 + 0.26
@@ -589,7 +667,7 @@ func _add_environment(look: Dictionary) -> void:
 	# Same curve and white point as the open world (day_night_cycle.gd).
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_white = 4.0
-	env.tonemap_exposure = float(look.get("exposure", 1.0))
+	env.tonemap_exposure = float(look.get("exposure", 1.0)) * float(_mood.get("exposure", 1.0))
 	env.ssao_enabled = true
 	env.ssao_radius = 0.7
 	env.ssao_intensity = 3.0
@@ -597,6 +675,8 @@ func _add_environment(look: Dictionary) -> void:
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.05
 	env.adjustment_saturation = 0.94
+	if _mood.has("grade"):
+		env.adjustment_color_correction = _table_of(_mood["grade"])
 	env.glow_enabled = true
 	env.glow_intensity = 0.35
 	env.glow_hdr_threshold = 1.0
@@ -610,6 +690,23 @@ func _add_environment(look: Dictionary) -> void:
 	fill.light_color = Color(String(look["sun"]["color"]))
 	fill.light_energy = float(look["sun"]["energy"])
 	add_child(fill)
+
+
+## The colour table of a grade, kept for the next room that asks for the same one.
+static func _table_of(spec: Dictionary) -> ImageTexture3D:
+	var key := JSON.stringify(spec)
+	if not _grades.has(key):
+		var texture := ImageTexture3D.new()
+		var slices := LandGrade.table_slices(LandGrade.graded_slices(spec), 1.0)
+		var side := LandGrade.SIDE
+		texture.create(Image.FORMAT_RGB8, side, side, side, false, slices)
+		_grades[key] = texture
+	return _grades[key]
+
+
+func _linear(color: Color) -> Vector3:
+	var linear := color.srgb_to_linear()
+	return Vector3(linear.r, linear.g, linear.b)
 
 
 func _load_scene(path: String) -> PackedScene:

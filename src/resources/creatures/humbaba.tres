@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://src/resources/attacks/h_fire_word.tres" id="8_fire"]
 [ext_resource type="Resource" path="res://src/resources/attacks/h_death_breath.tres" id="9_breath"]
 [ext_resource type="Resource" path="res://src/resources/attacks/h_root_grasp.tres" id="10_grasp"]
+[ext_resource type="Script" path="res://src/data/group_temper.gd" id="90_temper"]
 
 [sub_resource type="Resource" id="Line_guard"]
 script = ExtResource("2_line")
@@ -41,6 +42,18 @@ category = 4
 kind = 1
 reveals = Array[StringName]([&"highlight_part:neck", &"prompt:tale_action:neck_strike"])
 
+[sub_resource type="Resource" id="Resource_temper"]
+script = ExtResource("90_temper")
+ring = 12.0
+near = 8.0
+boldness = 3.0
+circle = 0.6
+flank = 0.0
+probe = 0.0
+menace = 0.5
+watch = 1.0
+menace_time = 2.0
+
 [resource]
 script = ExtResource("3_data")
 id = &"humbaba"
@@ -67,3 +80,4 @@ phase_thresholds = Array[float]([0.86, 0.71, 0.57, 0.43, 0.29, 0.14])
 living_flesh = true
 living_give = 0.75
 living_frequency = 1.5
+group_temper = SubResource("Resource_temper")

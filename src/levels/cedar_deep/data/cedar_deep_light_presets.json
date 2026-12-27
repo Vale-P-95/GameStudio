@@ -2,31 +2,39 @@
  "source": "provvisorio: Cedar Deep non ha ancora una bibbia visiva. Luci in ordine di giornata (moment), da rivedere con l'art director",
  "atmosphere": {
   "source": "decisione del 21/12/2026 (acqua, cielo e nuvole): quasi niente cielo, raggi di luce dorati e nebbia bassa tra i tronchi",
-  "light_shafts": {"per_poi": 3, "strength": 0.6, "height": 38, "color": "#F2B84B", "spread": 14, "seed": 5},
+  "light_shafts": {"per_poi": 3, "strength": 0.6, "height": 38, "color": "#FFC670", "spread": 14, "seed": 5},
   "ground_mist": {"per_poi": 4, "size": [26, 5], "color": "#B9C8B4", "opacity": 0.2, "spread": 30, "seed": 9, "skip": ["C03a", "C03b", "C03c", "C03e"]}
  },
  "day_cycle": {
+    "clouds": {"set": "veils", "count": 28, "size": [1.8, 3.4], "swing": 0.2, "speed": 0.009},
+    "range": {"name": "cedar_deep", "air": 16.0, "mist": 0.8, "mist_top": 6.0, "haze": 1.0},
     "cloud_place": [0.31, 0.12],
-    "cumulus": 0.7,
     "rain": { "cedar_storm": 1.0 },
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056). cedar_storm è tempo atmosferico: ferma l'orologio",
-  "depth_fog": {"begin": 35, "end": 240, "strength": 210},
+  "depth_fog": {"begin": 25, "end": 100, "strength": 230},
+  "sun_turn": 115,
+  "noon_elevation": 40,
+  "exposure": [1.15, 0.87, 1.3],
+  "sky_light": 0.4,
+  "ground_drop": 0.3,
+  "lamp_day": 1.0,
+  "grade": {"contrast": 0.3, "depth": 0.24, "pivot": 0.62, "umber": 1.0, "shadow": [-0.006, 0.01], "light": [0.004, 0.014], "saturation": 0.97, "sea_sky": 1.1},
   "keys": [
-   {"hour": 0.0,  "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048", "cloud_coverage": 0.35},
-   {"hour": 4.8,  "preset": "cedar_night", "sky_top": "#1C2638", "sky_horizon": "#46505C"},
-   {"hour": 6.3,  "preset": "cedar_morning", "light_color": "#FFC48E", "sky_top": "#718AA6", "sky_horizon": "#EDC39E", "fog_density": 0.005, "fog_color": "#8E8478"},
-   {"hour": 8.5,  "preset": "cedar_morning", "light_color": "#FFCF88", "energy": 1.5, "sky_top": "#8FB0C4", "sky_horizon": "#F0DDAE", "fog_color": "#6C78AA", "fog_density": 0.0035, "ambient_energy": 0.78, "ambient_color": "#97A2C2"},
-   {"hour": 12.5, "preset": "cedar_noon", "sky_top": "#86B0CC", "sky_horizon": "#EADFB8", "fog_color": "#66709F", "fog_density": 0.0028, "ambient_color": "#929EC0", "ambient_energy": 0.82, "light_color": "#FFD48A", "energy": 1.7},
-   {"hour": 17.8, "preset": "cedar_dusk", "sky_top": "#66729E", "sky_horizon": "#F2A578", "fog_density": 0.005, "fog_color": "#7E5F66", "ambient_color": "#6E6288", "ambient_energy": 0.85},
-   {"hour": 19.5, "preset": "cedar_fires", "sky_top": "#2F3A5A", "sky_horizon": "#84677A"},
-   {"hour": 22.0, "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#2C4048"}
+   {"hour": 0.0,  "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#26383F", "cloud_coverage": 0.35, "fog_density": 0.0018, "cloud_light": "#2A3646", "cloud_shade": "#1C2632", "horizon_curve": 0.6, "ground": "#2C3034"},
+   {"hour": 4.8,  "preset": "cedar_night", "sky_top": "#1C2638", "sky_horizon": "#46505C", "fog_density": 0.0018, "cloud_light": "#6C7488", "cloud_shade": "#3A465C", "cloud_coverage": 0.35, "horizon_curve": 0.6, "ground": "#3A3834"},
+   {"hour": 6.3,  "preset": "cedar_morning", "light_color": "#FFB878", "energy": 2.0, "sky_top": "#5C7494", "sky_horizon": "#D8A478", "cloud_light": "#F0CCA0", "cloud_shade": "#747CA0", "horizon_curve": 0.6, "fog_density": 0.0045, "fog_color": "#6C768A", "ambient_color": "#80889A", "ground": "#6A4C34", "cloud_coverage": 0.25},
+   {"hour": 8.5,  "preset": "cedar_morning", "light_color": "#FFC066", "energy": 3.6, "sky_top": "#5E7E88", "sky_horizon": "#C0B07C", "cloud_light": "#E8D4A0", "cloud_shade": "#7C86A4", "cloud_coverage": 0.15, "horizon_curve": 0.6, "fog_color": "#6A768A", "fog_density": 0.004, "ambient_color": "#8A8A7E", "ambient_energy": 1.12, "ground": "#6A4C34"},
+   {"hour": 12.5, "preset": "cedar_noon", "light_color": "#FFC066", "energy": 3.6, "sky_top": "#5E7E88", "sky_horizon": "#C0B07C", "cloud_light": "#E8D4A0", "cloud_shade": "#7C86A4", "cloud_coverage": 0.15, "horizon_curve": 0.6, "fog_color": "#6A768A", "fog_density": 0.0035, "ambient_color": "#8A8A7E", "ambient_energy": 1.12, "ground": "#6A4C34"},
+   {"hour": 17.8, "preset": "cedar_dusk", "light_color": "#FFA45C", "energy": 1.6, "sky_top": "#50688C", "sky_horizon": "#D09C68", "cloud_light": "#F0B884", "cloud_shade": "#6C7098", "horizon_curve": 0.5, "fog_density": 0.0045, "fog_color": "#677086", "ambient_color": "#7A8094", "ambient_energy": 0.85, "ground": "#5E4434", "cloud_coverage": 0.25},
+   {"hour": 19.5, "preset": "cedar_fires", "sky_top": "#2A3A60", "sky_horizon": "#6E6488", "fog_color": "#485470", "ground": "#4A3A34", "cloud_light": "#9C8494", "cloud_shade": "#4C5474", "cloud_coverage": 0.35, "horizon_curve": 0.55},
+   {"hour": 22.0, "preset": "cedar_night", "sky_top": "#141E2C", "sky_horizon": "#26383F", "fog_density": 0.0018, "cloud_light": "#2A3646", "cloud_shade": "#1C2632", "cloud_coverage": 0.35, "horizon_curve": 0.6, "ground": "#2C3034"}
   ],
   "preset_hours": {"cedar_morning": 8.5, "cedar_noon": 12.5, "cedar_dusk": 17.8, "cedar_fires": 19.8, "cedar_night": 0.0}
  },
  "presets": {
   "cedar_morning": {"moment": 1, "light_color": "#FFE3B0", "energy": 1.1, "rot_x": -25, "rot_y": 50,  "ambient_color": "#9FB59B", "ambient_energy": 0.8, "fog_color": "#A7B8A4", "fog_density": 0.010},
   "cedar_noon":    {"moment": 2, "light_color": "#FFF2D0", "energy": 1.4, "rot_x": -62, "rot_y": 90,  "ambient_color": "#8FA88F", "ambient_energy": 0.8, "fog_color": "#9DB19D", "fog_density": 0.006},
-  "cedar_storm":   {"moment": 3, "light_color": "#C9D0C8", "energy": 0.5, "rot_x": -45, "rot_y": 120, "ambient_color": "#7B8A82", "ambient_energy": 0.8, "fog_color": "#8C998F", "fog_density": 0.014},
+  "cedar_storm":   {"off": "cedar_noon", "off_source": "Valerio, 27/12/2026: \"Per ora eliminiamo la pioggia\". Tolta la voce off, la pioggia torna", "moment": 3, "light_color": "#C9D0C8", "energy": 0.5, "rot_x": -45, "rot_y": 120, "ambient_color": "#7B8A82", "ambient_energy": 0.8, "fog_color": "#8C998F", "fog_density": 0.014},
   "cedar_dusk":    {"moment": 4, "light_color": "#FF9A5C", "energy": 0.9, "rot_x": -7,  "rot_y": 260, "ambient_color": "#8A8499", "ambient_energy": 0.6, "fog_color": "#A08F8C", "fog_density": 0.012},
   "cedar_fires":   {"moment": 5, "light_color": "#FFB070", "energy": 0.5, "rot_x": -5,  "rot_y": 265, "ambient_color": "#5E5A70", "ambient_energy": 0.5, "fog_color": "#6F6670", "fog_density": 0.013},
   "cedar_night":   {"moment": 6, "light_color": "#7F90C0", "energy": 0.2, "rot_x": -30, "rot_y": 200, "ambient_color": "#2A3A44", "ambient_energy": 0.45, "fog_color": "#2F3F48", "fog_density": 0.010}

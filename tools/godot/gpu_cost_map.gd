@@ -4,7 +4,8 @@
 ## scene, reads both and writes the table.
 ##
 ## Usage: godot --gpu-profile --path . --resolution 2560x1440 \
-##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds]
+##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds] [pictures folder]
+## With a folder, the variants that change the picture itself are saved there to be judged by eye.
 ## The views are those of `tools/godot/<land>_shots.gd`.
 extends Node
 
@@ -12,7 +13,34 @@ const WARM_UP := 30
 const MEASURED := 60
 ## A part with fewer things to draw than this is not worth a line of its own.
 const FEWEST_DRAWN := 3
+## The shaders of the leaves, and what to change in them to see what the crowns cost. A soft edge
+## (alpha to coverage) sends leaves to the transparent pass; without it they are drawn as solids.
+const LEAVES: Array[Shader] = [
+	preload("res://assets/art/shaders/storybook_leaves.gdshader"),
+	preload("res://assets/art/shaders/crown_leaves.gdshader"),
+]
+const LEAF_CHANGES: Dictionary[String, Dictionary] = {
+	"senza foglie, ombre tenute":
+	{"VERTEX *= far_shown(": "VERTEX *= (IN_SHADOW_PASS ? 1.0 : 0.0) * far_shown("},
+	"foglie con bordo netto":
+	{
+		"cull_disabled, alpha_to_coverage": "cull_disabled",
+		"ALPHA_ANTIALIASING_EDGE = 0.3;": "",
+		"ALPHA_TEXTURE_COORDINATE = texel;": "",
+	},
+}
 
+## Variants whose picture is worth looking at, and not only their time.
+const SEEN: Array[String] = [
+	"tutto",
+	"foglie con bordo netto",
+	"bordi e colori separati",
+	"con luce del cielo coperta",
+	"con memoria del suolo",
+	"con memoria del suolo e luce del cielo",
+]
+
+var _pictures := ""
 var _world: Node3D
 var _parts: Dictionary[String, Array] = {}
 ## Pictures drawn besides the one on screen, whose time counts too.
@@ -24,6 +52,7 @@ func _ready() -> void:
 	var land := args[0]
 	var views := args[1].split(",")
 	var rounds := int(args[2]) if args.size() > 2 else 2
+	_pictures = args[3] if args.size() > 3 else ""
 	var shots: Dictionary = load("res://tools/godot/%s_shots.gd" % land).get(&"VIEWS")
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
@@ -112,6 +141,7 @@ func _settings(view_name: String) -> void:
 	await _switched(view_name, "senza nebbia", environment, "fog_enabled", false)
 	await _switched(view_name, "senza volume", environment, "volumetric_fog_enabled", false)
 	await _switched(view_name, "senza MSAA", viewport, "msaa_3d", Viewport.MSAA_DISABLED)
+	await _leaves(view_name)
 	await _switched(view_name, "meta pixel per lato", viewport, "scaling_3d_scale", 0.5)
 	# What drawing edges and colours apart could give: as many edge points as pixels on the
 	# screen, a quarter of the colours.
@@ -140,7 +170,6 @@ func _sky_and_ground(view_name: String) -> void:
 		sky = node
 	if sky == null:
 		return
-	_keep_picture(view_name, "oggi")
 	SkyShade.apply(sky, SkyShade.new())
 	await _measure(view_name, "con luce del cielo coperta")
 	SkyShade.apply(sky, null)
@@ -157,21 +186,27 @@ func _sky_and_ground(view_name: String) -> void:
 		await _measure(view_name, "con memoria del suolo")
 		SkyShade.apply(sky, SkyShade.new())
 		await _measure(view_name, "con memoria del suolo e luce del cielo")
-		_keep_picture(view_name, "suolo_e_cielo")
 		SkyShade.apply(sky, null)
 	memory.forget()
 	memory.queue_free()
 	await get_tree().process_frame
 
 
-## The view as it is now, beside the numbers, with the video memory in use.
-func _keep_picture(view_name: String, variant: String) -> void:
-	var path := "user://cost_map_%s_%s.png" % [view_name, variant]
-	get_viewport().get_texture().get_image().save_png(path)
-	var megabytes := (
-		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576
-	)
-	print("%s: %d MB, %s" % [variant, megabytes, ProjectSettings.globalize_path(path)])
+func _leaves(view_name: String) -> void:
+	var whole: Array[String] = []
+	for shader in LEAVES:
+		whole.append(shader.code)
+	for label in LEAF_CHANGES:
+		for index in LEAVES.size():
+			var code := whole[index]
+			var changes := LEAF_CHANGES[label]
+			for old: String in changes:
+				assert(old in code, "gpu_cost_map: «%s» is no longer in the leaf shaders" % old)
+				code = code.replace(old, changes[old])
+			LEAVES[index].code = code
+		await _measure(view_name, label)
+	for index in LEAVES.size():
+		LEAVES[index].code = whole[index]
 
 
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:
@@ -204,6 +239,11 @@ func _measure(view_name: String, variant: String) -> void:
 		RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
 	)
 	print("COSTMAP|DONE|%.3f|%d|%d" % [total / frames, draws, triangles])
+	if _pictures != "" and variant in SEEN:
+		var file := "%s/%s_%s.png" % [_pictures, view_name, variant.replace(" ", "_")]
+		var error := get_viewport().get_texture().get_image().save_png(file)
+		if error != OK:
+			push_error("gpu_cost_map: %s not saved (%s)" % [file, error_string(error)])
 
 
 func _set_light(light: String) -> void:

@@ -48,18 +48,22 @@ const SAND_UNDER_CLIFF := 1.0
 const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7, "terraces": 4}
 ## The rock of the plate narrows-1: big grey-buff slabs, violet-blue in the shade.
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.66, 1.78, 1.46),
-	"rock_metres": 4.5,
-	"relief": 1.5,
+	"rock": "narrows_gorge_cliff",
+	"rock_tint": Vector3(1.29, 1.21, 0.98),
+	"rock_hue": 0.55,
+	"rock_metres": 6.5,
+	"rock_depth": 0.3,
+	"crease_light": 0.78,
+	"relief": 1.2,
 	"moss_gain": 0.20,
 	"moss_light": Color("#A4BC48"),
 	"moss_deep": Color("#4C6C38"),
-	"ink_color": Color("#2C2648"),
-	"shadow_tint": Color(0.42, 0.43, 0.88),
+	"ink_color": Color("#403B66"),
+	"shadow_tint": Color(0.50, 0.49, 0.72),
 }
 const SEA_LOOK := {
-	"deep_color": Color("#0C5A72"),
-	"shallow_color": Color("#5CD0C4"),
+	"deep_color": Color("#08506E"),
+	"shallow_color": Color("#38BDB8"),
 	"foam_color": Color("#F4FBF4"),
 	"depth_fade": 4.2,
 	"alpha_shallow": 0.5,
@@ -70,9 +74,9 @@ const SEA_LOOK := {
 	"glitter": 1.0,
 	"wave_scale": 0.07,
 	"wave_strength": 0.85,
-	"fresnel_strength": 0.24,
-	"fresnel_color": Color("#4E9CC0"),
-	"reflection_strength": 0.35,
+	"fresnel_strength": 0.3,
+	"fresnel_color": Color("#3A86BE"),
+	"reflection_strength": 0.85,
 }
 ## Ground the tide flats are searched over (x, z, width, depth in metres).
 const FLATS_AREA := Rect2i(-96, -192, 192, 384)
@@ -83,6 +87,8 @@ const WHIRL_RINGS := 40
 ## The stones of the reef and of the beach: small sea stacks with the mark of the tide on them, in
 ## place of the mossy stones of the gorges (narrows_objects.json gives them their model).
 const REEF_SHADER := preload("res://assets/art/shaders/narrows_reef.gdshader")
+## The reef is the rock of the gorge walls.
+const REEF_LOOK := {"library": "narrows_gorge_cliff", "library_metres": 3.0, "library_depth": 0.16}
 const REEF_KINDS := "mountain_gorge_rock"
 ## How much the grey detail of the old ground shows over the painted plate, which has its own.
 const GROUND_DETAIL := 0.12
@@ -90,6 +96,7 @@ const GROUND_DETAIL := 0.12
 const PAVING_TINT := Color(0.86, 0.82, 0.96)
 ## Salt is white under the warm light of the land.
 const SALT_TINT := Color(0.92, 0.97, 1.20)
+const THEME := "res://audio/music/mus_narrows_theme_01.ogg"
 const HARBOUR_BED := "res://audio/ambience/amb_narrows_harbour_01.ogg"
 
 var objects: ObjectPlacer
@@ -275,6 +282,8 @@ func _build_water() -> void:
 	water.position.y = layout.water_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water)
+	# Off the sandbar the strait is ten metres deep: she swims it, she does not walk on its bed.
+	_build_swim_depth()
 
 
 func _build_level_content() -> void:
@@ -341,6 +350,7 @@ func _dress_reef() -> void:
 	var rock := ShaderMaterial.new()
 	rock.shader = REEF_SHADER
 	rock.set_shader_parameter("sea", layout.water_level())
+	LibraryRock.wear(rock, REEF_LOOK)
 	for group in objects.find_children(REEF_KINDS + "*", "MultiMeshInstance3D", true, false):
 		(group as MultiMeshInstance3D).material_override = rock
 
@@ -410,12 +420,14 @@ func _build_whirlpool() -> void:
 	add_child(whirl)
 
 
-## The harbour over the whole land, and each voice where its piece stands.
+## The land's own theme over its ambience (design/audio/identita-musicale.md).
+static func land_audio() -> LandAudio:
+	return LandAudio.create(THEME, HARBOUR_BED)
+
+
+## The theme and the harbour over the whole land, and each voice where its piece stands.
 func _add_sounds() -> void:
-	var bed := LandAudio.new()
-	bed.name = "LandAudio"
-	bed.ambience = load(HARBOUR_BED)
-	add_child(bed)
+	add_child(land_audio())
 	var voices := NarrowsAudio.new()
 	voices.name = "NarrowsVoices"
 	add_child(voices)

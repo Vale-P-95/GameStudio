@@ -272,6 +272,81 @@ msgstr "Candela"
 msgid "UI.PROP.STUB"
 msgstr "Mozzicone"
 
+msgid "UI.PROP.TOY"
+msgstr "Giocattolo"
+
+msgid "UI.PROP.PICTURE"
+msgstr "Quadretto"
+
+msgid "UI.PROP.CHART"
+msgstr "Carta disegnata"
+
+msgid "UI.PROP.KEEPSAKE"
+msgstr "Ricordo"
+
+msgid "UI.PROP.SHELL"
+msgstr "Conchiglia"
+
+msgid "UI.PROP.BELL"
+msgstr "Campanella"
+
+msgid "UI.PROP.INSTRUMENT"
+msgstr "Strumento musicale"
+
+msgid "UI.PROP.LANTERN"
+msgstr "Lanterna"
+
+msgid "UI.PROP.SCOOP"
+msgstr "Sessola"
+
+msgid "UI.PROP.TOOL"
+msgstr "Attrezzo"
+
+msgid "UI.PROP.HAT"
+msgstr "Cappello"
+
+msgid "UI.PROP.CUSHION"
+msgstr "Cuscino"
+
+msgid "UI.PROP.BALL"
+msgstr "Gomitolo"
+
+msgid "UI.PROP.SACK"
+msgstr "Sacchetto"
+
+msgid "UI.PROP.BOX"
+msgstr "Cassetta"
+
+msgid "UI.PROP.HONEYPOT"
+msgstr "Vasetto di miele"
+
+msgid "UI.PROP.SPOOL"
+msgstr "Rocchetto"
+
+msgid "UI.PROP.LINEN"
+msgstr "Rotolo di lino"
+
+msgid "UI.PROP.DRIED"
+msgstr "Carne secca"
+
+msgid "UI.PROP.CLAYLUMP"
+msgstr "Pane d'argilla"
+
+msgid "UI.PROP.FEATHER"
+msgstr "Penna di airone"
+
+msgid "UI.PROP.INGOT"
+msgstr "Lingotto"
+
+msgid "UI.PROP.RESIN"
+msgstr "Resina"
+
+msgid "UI.PROP.BROTH"
+msgstr "Scodella di brodo"
+
+msgid "UI.PROP.REMEDY"
+msgstr "Rimedio"
+
 msgid "UI.PROP.TANKARD"
 msgstr "Boccale"
 
@@ -400,6 +475,18 @@ msgstr "Se il drago si è svegliato, un libro non ti salverà."
 msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "La pagina di questa cosa non parla di draghi."
+
+msgid "UI.KELPIE.MOUNT"
+msgstr "[{key}] Salire in groppa"
+
+msgid "UI.KELPIE.BRIDLE"
+msgstr "[{key}] Prendere la briglia"
+
+msgid "UI.KELPIE.PAGE"
+msgstr "[{key}] Scrivere il kelpie nel Bestiario"
+
+msgid "UI.KELPIE.STRUGGLE"
+msgstr "La sua pelle ti trattiene! Colpisci più volte, in fretta!"
 
 msgid "UI.LESHY.STUMP"
 msgstr "[{key}] Fermati al ceppo"
@@ -2090,6 +2177,54 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "Il Floe"
 
+msgid "UI.TRAVEL.LAND.WYRMCREST"
+msgstr "Castello di Wyrmcrest"
+
+msgid "UI.TRAVEL.LAND.WYRMCREST_DEEP"
+msgstr "Sentina di Wyrmcrest"
+
+msgid "UI.TRAVEL.LAND.NARROWS"
+msgstr "I Narrows"
+
+msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
+msgstr "Scrivenhold"
+
+msgid "UI.PASSAGE.road_stillmere"
+msgstr "{key}: segui la strada sull'acqua fino al castello"
+
+msgid "UI.PASSAGE.gate_stillmere"
+msgstr "{key}: scendi alla strada sull'acqua"
+
+msgid "UI.PASSAGE.road_castle"
+msgstr "{key}: prendi la strada per Stillmere"
+
+msgid "UI.PASSAGE.boat_stillmere"
+msgstr "{key}: prendi la barca per il castello"
+
+msgid "UI.PASSAGE.boat_castle"
+msgstr "{key}: prendi la barca per Stillmere"
+
+msgid "UI.PASSAGE.door_ropes"
+msgstr "{key}: scendi nella sentina"
+
+msgid "UI.PASSAGE.door_warden"
+msgstr "{key}: scendi nella sentina"
+
+msgid "UI.PASSAGE.door_landing"
+msgstr "{key}: esci sulla banchina"
+
+msgid "UI.TRAVEL.REFUGE.road_stillmere"
+msgstr "La strada per Stillmere"
+
+msgid "UI.TRAVEL.REFUGE.road_castle"
+msgstr "La strada sull'acqua"
+
+msgid "UI.TRAVEL.REFUGE.boat_stillmere"
+msgstr "Il pontile del villaggio"
+
+msgid "UI.TRAVEL.REFUGE.boat_castle"
+msgstr "La banchina del castello"
+
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Il fuoco della lettura"
 
@@ -2443,6 +2578,18 @@ msgstr "Maglio di trave di Eight Vales"
 
 msgid "Floe beam mallet"
 msgstr "Maglio di trave del Floe"
+
+msgid "Cedar Deep marking maul"
+msgstr "Maglio marchiatore di Cedar Deep"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Lama di coltro di Hollow Plains"
+
+msgid "Narrows line-caster"
+msgstr "Lanciasagole dei Narrows"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Compasso diviso di Scrivenhold"
 
 msgid "Stillmere binder's mallet"
 msgstr "Mazzuolo da legatore di Stillmere"
@@ -2830,6 +2977,102 @@ msgstr "Archi"
 
 msgid "UI.ARMS.KIND_CROSSBOW"
 msgstr "Balestre"
+
+msgid "UI.MACHINE.HOIST"
+msgstr "Aziona il montacarichi [{key}]"
+
+msgid "UI.MACHINE.HOIST_CALL"
+msgstr "Chiama il montacarichi [{key}]"
+
+msgid "UI.SERVICE.BOOKS"
+msgstr "Guarda carte e inchiostri [{key}]"
+
+msgid "UI.SERVICE.BOOKS_TITLE"
+msgstr "Il mercato dei libri"
+
+msgid "UI.SERVICE.SELL"
+msgstr "Mostra cosa hai da vendere [{key}]"
+
+msgid "UI.SERVICE.SELL_TITLE"
+msgstr "Il banco di chi compra"
+
+msgid "UI.SERVICE.FOUNDRY"
+msgstr "Usa il banco delle colate [{key}]"
+
+msgid "UI.SERVICE.FOUNDRY_TITLE"
+msgstr "La fonderia di cere e sigilli"
+
+msgid "UI.SERVICE.POT"
+msgstr "La pentola sul fuoco [{key}]"
+
+msgid "UI.SERVICE.POT_TITLE"
+msgstr "Prendi una tazza, lascia le monete nella ciotola"
+
+msgid "UI.SERVICE.LINE_BUY"
+msgstr "{name}  ·  {price} monete  (ne hai {owned})"
+
+msgid "UI.SERVICE.LINE_SELL"
+msgstr "{count} × {name}  ·  +{coins} monete  (ne hai {owned})"
+
+msgid "UI.SERVICE.LINE_MAKE"
+msgstr "{name} × {count}  ·  {cost}  (ne hai {owned})"
+
+msgid "UI.SERVICE.NOTHING"
+msgstr "Niente nella borsa che qui qualcuno comprerebbe."
+
+msgid "UI.SERVICE.TOWER_SEEN"
+msgstr "Dal ballatoio si vede tutta la città: l'ho disegnata sulla mappa."
+
+msgid "UI.SERVICE.LINE_UP"
+msgstr "Tira su la lenza [{key}]"
+
+msgid "UI.SERVICE.LINE_FISH"
+msgstr "Un salmerino all'amo, aperto e salato: +{count} pesce secco."
+
+msgid "UI.SERVICE.LINE_EMPTY"
+msgstr "Niente all'amo. I pesci torneranno dopo una sosta."
+
+msgid "UI.MAP.HOLD.TOWER"
+msgstr "La Torre degli Indici"
+
+msgid "UI.MAP.HOLD.CLOISTER"
+msgstr "Il chiostro dei copisti"
+
+msgid "UI.MAP.HOLD.BOOKS"
+msgstr "Il mercato dei libri"
+
+msgid "UI.MAP.HOLD.FOUNDRY"
+msgstr "La fonderia di cere e sigilli"
+
+msgid "UI.MAP.HOLD.MARKET"
+msgstr "Il mercato su due piani"
+
+msgid "UI.MAP.HOLD.GARDEN"
+msgstr "Il giardino dell'orologio"
+
+msgid "UI.MAP.HOLD.PAPER"
+msgstr "Il cortile dei cartai"
+
+msgid "UI.MAP.HOLD.SQUARE"
+msgstr "La piazza della Cancelleria"
+
+msgid "UI.MAP.HOLD.MILL"
+msgstr "Il borgo della cartiera"
+
+msgid "UI.MAP.HOLD.CAMP"
+msgstr "Il campo fuori le mura"
+
+msgid "UI.TRAVEL.REFUGE.K06"
+msgstr "Il mercato su due piani"
+
+msgid "UI.TRAVEL.REFUGE.K11"
+msgstr "Il chiostro dei copisti"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_SPRING"
+msgstr "Il fuoco della sorgente calda"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_BEACON"
+msgstr "Il riparo del faro"
 
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Aziona la leva del ponte [{key}]"

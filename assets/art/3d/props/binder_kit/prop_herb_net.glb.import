@@ -41,20 +41,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_reed": {
+"M_hemp": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/reed.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/reed.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
 },
 "M_mossreed": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/mossreed.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/mossreed.tres"
 },
-"M_hemp": {
+"M_reed": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/reed.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/reed.tres"
 }
 }
 }

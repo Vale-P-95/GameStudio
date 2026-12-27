@@ -18,4 +18,6 @@ hero_scene = ExtResource("6_hero")
 hero_head = ExtResource("3_part")
 hero_haft = ExtResource("4_part")
 hero_binding = ExtResource("5_part")
+hero_roll_degrees = 180.0
+stow_roll_degrees = 180.0
 stow_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.02)

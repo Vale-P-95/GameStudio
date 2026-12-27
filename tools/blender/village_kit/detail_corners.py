@@ -362,7 +362,7 @@ def coast_alley_stoop(R):
     # cose a terra
     dc_pot(mb, R, -1.88, -.55, 0, .25, staves=True, bloom='#E4A0A8', k=1.1)
     dc_pot(mb, R, -.98, -.40, 0, .19, bloom=None, k=1.)
-    basket(mb, R, -1.30, -.74, 0, .23, .24); dc_coil(mb, R, -1.30, -.74, .17, .17, 2, False)
+    coast_basket(mb, R, -1.30, -.74, 0, .23, .24); dc_coil(mb, R, -1.30, -.74, .17, .17, 2, False)
     dc_crate(mb, R, .66, .52, .54, 1.45, -.36, 0, -5)
     for i, (ang, z) in enumerate(((20, .585), (-35, .60), (65, .615))):          # ferri da pesca sulla cassa
         with put(mb, 1.42+i*.04, -.36, z, ang):
@@ -566,7 +566,7 @@ def coast_yard_nets(R):
             a = i*2.2
             with put(mb, -X-.02+math.cos(a)*.08, -.26+math.sin(a)*.06, 1.36+(i//3)*.10): lathe(mb, [(0, 0, .7), (.05, .02, .95), (.062, .06, 1.1), (.045, .1, 1), (0, .12, .9)], PLASTER, n=8)
     dc_tube(mb, [(X, -.04, 2.62), (X+.24, -.14, 2.60)], .02, DC_IRON, 4); dc_lantern(mb, R, X+.25, -.15, 1.98, 1., top=2.61)
-    basket(mb, R, 1.18, -.42, 0, .26, .27); dc_coil(mb, R, 1.18, -.42, .19, .19, 3, False)
+    coast_basket(mb, R, 1.18, -.42, 0, .26, .27); dc_coil(mb, R, 1.18, -.42, .19, .19, 3, False)
     dc_coil(mb, R, -1.15, -.40, 0, .22, 4)
     dc_tufts(mb, R, [(sg*X+R.uniform(-.3, .3), R.uniform(-.4, .4)) for sg in (-1, 1) for _ in range(6)]+[(-.4, .1), (.5, -.05)])
     return mb, [((-X-.24, -.45, 0), (-X+.2, .45, 2.7)), ((X-.2, -.25, 0), (X+.22, .25, 2.7)), ((-X+.2, -.16, .65), (X-.2, .18, 2.7)), ((.9, -.68, 0), (1.46, -.16, .36))]

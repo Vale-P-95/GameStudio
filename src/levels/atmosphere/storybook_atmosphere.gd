@@ -8,6 +8,8 @@ extends RefCounted
 
 const SKY_SHADER := preload("res://assets/art/shaders/storybook_sky.gdshader")
 const WATER_SHADER := preload("res://assets/art/shaders/storybook_water.gdshader")
+## The same water without its mirror: with it in view the engine copies no screen.
+const WATER_PLAIN := preload("res://assets/art/shaders/storybook_water_plain.gdshader")
 const MIST_SHADER := preload("res://assets/art/shaders/storybook_mist.gdshader")
 const SHAFT_SHADER := preload("res://assets/art/shaders/storybook_light_shaft.gdshader")
 
@@ -21,9 +23,18 @@ const WATER_KINDS := {
 	"sink": {"deep": "#3E4A3C", "shallow": "#4A5040", "foam": "#B5A845", "fade": 0.8},
 	"river": {"deep": "#3F5A52", "shallow": "#7E9C8E", "foam": "#DCE6DE", "fade": 0.35},
 }
+## The lake of Stillmere: clear over the shallows; waves that lean to the eye keep it dark.
+const LAKE_LOOK := {
+	"deep_color": Color("#1B4A46"),
+	"shallow_color": Color("#468072"),
+	"alpha_shallow": 0.6,
+	"shore_fade": 1.1,
+	"wave_strength": 0.16,
+	"swell_lean": 0.28,
+}
 
 
-## Sky values for a light preset. A preset may set `sky_top`, `sky_horizon`,
+## Sky values for a light preset. A preset may set `sky_top`, `sky_horizon`, `ground`,
 ## `cloud_coverage` and `cloud_light`; what it leaves out is derived from its fog and
 ## ambient colours, so every preset of every land gets a sky that matches its light.
 static func sky_values(preset: Dictionary) -> Dictionary:
@@ -44,7 +55,8 @@ static func sky_values(preset: Dictionary) -> Dictionary:
 	return {
 		"sky_top_color": top,
 		"sky_horizon_color": horizon,
-		"ground_color": fog.darkened(0.25),
+		# Also the light that the ground throws back up, in a land that asks for `sky_light`.
+		"ground_color": Color(preset["ground"]) if preset.has("ground") else fog.darkened(0.25),
 		"sun_glow_color": light,
 		"cloud_light_color": cloud_light.lightened(0.06),
 		"cloud_shade_color":
@@ -97,6 +109,12 @@ static func make_water_material(kind: String = "lake") -> ShaderMaterial:
 		material.set_shader_parameter("foam_distance", 0.12)
 		material.set_shader_parameter("wave_dir_a", Vector2(0.05, 0.02))
 	return material
+
+
+## Takes the mirror off a water: one whose strength is 0 would still ask for a copy of the screen.
+static func drop_mirror(water: ShaderMaterial) -> void:
+	water.shader = WATER_PLAIN
+	water.set_shader_parameter("reflection_strength", 0.0)
 
 
 ## A ReflectionProbe rendered once at start: the water near it reflects houses and boats
@@ -186,20 +204,18 @@ static func ellipse_points(
 
 
 ## Light shafts standing on the given ground points and leaning along `light_dir`, the
-## direction the light travels (from the sky toward the ground).
+## direction the light travels (from the sky toward the ground). Give the result a `sun` and they
+## follow it.
 static func build_light_shafts(
 	parent: Node3D, points: PackedVector3Array, light_dir: Vector3, height: float, color: Color
-) -> Node3D:
-	var root := Node3D.new()
+) -> LightShafts:
+	var root := LightShafts.new()
 	root.name = "LightShafts"
 	parent.add_child(root)
 	var material := ShaderMaterial.new()
 	material.shader = SHAFT_SHADER
 	material.set_shader_parameter("shaft_color", color)
 	material.set_shader_parameter("shaft_noise", _noise_texture(128, 8.0, 2, 71, false))
-	var axis := -light_dir.normalized()
-	if axis.y < 0.3:
-		axis = Vector3(axis.x, 0.3, axis.z).normalized()
 	for i in points.size():
 		var cone := CylinderMesh.new()
 		cone.top_radius = 0.55 + float(i % 3) * 0.45
@@ -217,19 +233,10 @@ static func build_light_shafts(
 		shaft.visibility_range_end = 220.0
 		shaft.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		shaft.visibility_range_end_margin = 30.0
-		# The cylinder's axis is +Y: point it at the sun and stand it on the ground point.
-		shaft.basis = _basis_from_up(axis)
-		shaft.position = points[i] + axis * height * 0.5
 		root.add_child(shaft)
+	root.stand(points, height)
+	root.lean(-light_dir)
 	return root
-
-
-static func _basis_from_up(up: Vector3) -> Basis:
-	var side := up.cross(Vector3.FORWARD)
-	if side.length() < 0.01:
-		side = up.cross(Vector3.RIGHT)
-	side = side.normalized()
-	return Basis(side, up, side.cross(up).normalized())
 
 
 ## Seamless noise baked on the spot (no NoiseTexture2D worker thread, so the first frame

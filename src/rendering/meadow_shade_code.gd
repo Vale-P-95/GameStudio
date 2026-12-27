@@ -8,7 +8,9 @@ const INCLUDE := '#include "res://src/rendering/meadow_shade.gdshaderinc"\n'
 const VERTEX := "void vertex() {"
 const FRAGMENT := "void fragment() {"
 const GRASS_HEAD := (
-	INCLUDE + "varying float ms_relief_here;\nvarying vec3 ms_lean;\nvarying float ms_mass;\n\n"
+	INCLUDE
+	+ "varying float ms_relief_here;\nvarying vec3 ms_lean;\nvarying float ms_mass;\n"
+	+ "varying float ms_own;\n\n"
 )
 const GROUND_HEAD := INCLUDE + "varying float ms_left;\n\n"
 ## The lines of storybook_grass.gdshader this file works on, and what follows each of them.
@@ -30,9 +32,19 @@ const GROWN := """
 			ms_tall *= mix(1.0 / max(COLOR.r, 0.25), 1.0, ms_depth);
 			ms_relief_here = ms_relief(ms_foot, ms_tall, ms_away);
 			ms_relief_here *= ms_shown(ms_away) * ms_blade_shade;
+			float ms_dot = 2.0 * ms_away / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
+			ms_own = mix(1.0, ms_there(ms_away, ms_dot), ms_shown(ms_away));
+			// The normal of a blade leans to the way it bows, so its edges are square to that.
+			float ms_edge = COLOR.a * 2.0 - 1.0;
+			if (abs(ms_edge) > 0.02 && !IN_SHADOW_PASS) {
+				vec3 ms_bow = normalize(vec3(-NORMAL.z, 0.0, NORMAL.x));
+				vec2 ms_half = (mat3(MODEL_MATRIX) * ms_bow).xz * ms_edge * EDGE_SPAN;
+				vec2 ms_sight = ms_foot - MAIN_CAM_INV_VIEW_MATRIX[3].xz;
+				world.xz += ms_widened(ms_half, ms_sight, ms_dot) * shown * ms_shown(ms_away);
+			}
 		}"""
 const NO_WAVE := "	v_wave = 0.0;"
-const NEUTRAL := "\n	ms_relief_here = 0.0;\n	ms_lean = vec3(0.0);\n	ms_mass = 0.0;"
+const NEUTRAL := "\n	ms_relief_here = 0.0;\n	ms_lean = vec3(0.0);\n	ms_mass = 0.0;\n	ms_own = 1.0;"
 const NORMAL_LINE := "NORMAL = FRONT_FACING ? NORMAL : -NORMAL;"
 ## The blades of one tuft share its light, as one mass: each keeps only a little of its own side.
 const TURNED := """
@@ -40,7 +52,13 @@ const TURNED := """
 	NORMAL = normalize(mix(NORMAL, normalize(ms_up + ms_lean * ms_turn), ms_mass));"""
 ## Fewer differences from blade to blade, so that the masses are read first.
 const GRAIN := "paint *= 0.86 + 0.28 * fract(v_tone * 13.0);"
-const CALMED := "\n	paint /= mix(1.0, 0.86 + 0.28 * fract(v_tone * 13.0), ms_mass * ms_calm);"
+const CALMED := """
+	paint /= mix(1.0, 0.86 + 0.28 * fract(v_tone * 13.0), ms_mass * ms_calm);
+	// Pale heads and dark feet thinner than a pixel flicker as one walks: they lean to the colour
+	// of the tuft, the heads everywhere and the rest as it goes away.
+	float ms_blur = max(v_ear * ms_ears, smoothstep(6.0, 30.0, -VERTEX.z) * ms_far);
+	paint = mix(paint, mix(blade, tip_color, 0.35), ms_mass * ms_blur);
+	paint *= mix(ms_behind, vec3(1.0), ms_own);"""
 const SKY := "AO = mix(0.45, 1.0, smoothstep(0.0, 0.6, v_height));"
 const SKY_SHADED := """
 	AO = mix(AO, 1.0, ms_mass * ms_calm * 0.6) * (1.0 - 0.45 * ms_hollowness(ms_relief_here));
@@ -94,7 +112,7 @@ static func grass(code: String) -> String:
 	code = code.replace(VERTEX, GRASS_HEAD + VERTEX)
 	for pair: Array in [
 		[NO_WAVE, NEUTRAL],
-		[REST, GROWN],
+		[REST, GROWN.replace("EDGE_SPAN", "%.3f" % GrassMeshes.EDGE_SPAN)],
 		[GRAIN, CALMED],
 		[NORMAL_LINE, TURNED],
 		[SKY, SKY_SHADED],

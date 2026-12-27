@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://src/resources/attacks/mp_vertical_bite.tres" id="5_bite"]
 [ext_resource type="Resource" path="res://src/resources/attacks/mp_howl.tres" id="6_howl"]
 [ext_resource type="Resource" path="res://src/resources/attacks/mp_palm_swing.tres" id="7_swing"]
+[ext_resource type="Script" path="res://src/data/group_temper.gd" id="90_temper"]
 
 [sub_resource type="Resource" id="Line_1"]
 script = ExtResource("2_line")
@@ -40,6 +41,18 @@ category = 2
 kind = 1
 reveals = Array[StringName]([&"map_hint:bent_palms"])
 
+[sub_resource type="Resource" id="Resource_temper"]
+script = ExtResource("90_temper")
+ring = 9.0
+near = 6.0
+boldness = 0.6
+circle = 0.5
+flank = 1.2
+probe = 0.1
+menace = 0.3
+watch = 0.9
+menace_time = 1.8
+
 [resource]
 script = ExtResource("3_data")
 id = &"mapinguari"
@@ -66,3 +79,4 @@ living_flesh = true
 living_give = 1.2
 living_muscle = 0.24
 living_frequency = 1.6
+group_temper = SubResource("Resource_temper")

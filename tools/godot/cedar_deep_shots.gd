@@ -18,6 +18,13 @@ const VIEWS := {
 	# The loggers' village at the Timber Yard, as in its concept and from the four levels.
 	"villaggio": [Vector3(-27.0, 3.2, 416.5), Vector3(-25, 5.0, 390), 70.0, "9.5"],
 	"villaggio_alto": [Vector3(-34, 44, 436), Vector3(-22, 0, 388), 60.0, "9.5"],
+	# From the hump of the road and from the four corners: the frames compared with the plate.
+	"villaggio_tavola": [Vector3(-27.0, 5.2, 421.0), Vector3(-25.0, 4.4, 390.0), 62.0, "9.5"],
+	"villaggio_arrivo": [Vector3(-33.0, 2.6, 427.0), Vector3(-25.0, 4.0, 390.0), 70.0, "9.5"],
+	"villaggio_cedri": [Vector3(-31.0, 1.7, 393.0), Vector3(-21.0, 9.0, 378.0), 80.0, "9.5"],
+	"villaggio_ritorno": [Vector3(-36.0, 1.7, 366.0), Vector3(-24.0, 5.0, 392.0), 75.0, "9.5"],
+	"villaggio_balconata": [Vector3(-9.6, 1.7, 400.6), Vector3(-34.0, -4.0, 392.0), 80.0, "9.5"],
+	"cresta_sentiero": [Vector3(87.5, 1.8, -99), Vector3(89, 1.4, -124), 72.0, "cedar_noon"],
 	"villaggio_strada": [Vector3(-31, 1.7, 401), Vector3(-34, 6, 372), 75.0, "cedar_morning"],
 	"villaggio_terrazza": [Vector3(-12, 1.8, 397), Vector3(-36, 3, 386), 75.0, "cedar_morning"],
 	# The water sawmill on the Cedar Run (plate 36).
@@ -34,6 +41,17 @@ const VIEWS := {
 	"apicoltori_alto": [Vector3(-108.0, 10.0, 401.0), Vector3(-116.0, 0.0, 388.0), 65.0, "11.0"],
 	"cacciatori": [Vector3(70.0, 3.2, 452.0), Vector3(66.0, 2.0, 437.0), 72.0, "cedar_morning"],
 	"cacciatori_alto": [Vector3(72.0, 10.0, 451.0), Vector3(66.0, 0.0, 438.0), 68.0, "11.0"],
+	# The watch of the cedar bridge, the House of the Lantern, the Weeping Hollow (plates 115-117).
+	"portineria": [Vector3(7.0, 18.0, 47.4), Vector3(26.0, 4.5, 38.2), 72.0, "cedar_dusk"],
+	"portineria_dentro": [Vector3(23.2, 2.2, 37.1), Vector3(28.6, 2.3, 38.5), 88.0, "cedar_dusk"],
+	"stendardi": [Vector3(12.4, 1.8, 39.0), Vector3(20.0, 3.4, 31.5), 70.0, "cedar_noon"],
+	"casa_lume": [Vector3(39.6, 2.2, 291.0), Vector3(48.0, 12.5, 272.0), 76.0, "cedar_dusk"],
+	"casa_lume_ponte": [Vector3(26.4, 9.6, 263.6), Vector3(47.0, 12.0, 271.2), 78.0, "cedar_dusk"],
+	"casa_lume_dentro": [Vector3(45.9, 9.4, 270.7), Vector3(50.0, 9.2, 272.2), 92.0, "cedar_dusk"],
+	"conca": [Vector3(-42.0, 4.0, 180.0), Vector3(-37.0, 3.0, 158.0), 70.0, "cedar_noon"],
+	"conca_alto": [Vector3(-38.0, 13.0, 187.0), Vector3(-38.0, 1.0, 162.0), 66.0, "cedar_noon"],
+	"conca_tettoia": [Vector3(-37.5, 1.8, 166.0), Vector3(-49.0, 1.6, 168.5), 76.0, "cedar_noon"],
+	"conca_grotta": [Vector3(-29.0, 1.8, 157.0), Vector3(-27.3, 1.1, 150.5), 84.0, "cedar_noon"],
 	# Objects of plates 100-113.
 	"oggetti_cantiere": [Vector3(-20, 6.0, 414), Vector3(-28, 1.0, 388), 72.0, "cedar_morning"],
 	"oggetti_campo": [Vector3(-46, 5.0, 134), Vector3(-61, 1.0, 119), 72.0, "cedar_noon"],
@@ -54,8 +72,15 @@ const VIEWS := {
 	"roccia_masso": [Vector3(-297, 4, 208), Vector3(-305, 2, 200), 72.0, "cedar_noon"],
 	"acqua_gradoni": [Vector3(-44, 5, -92), Vector3(-47, 2, -105), 72.0, "cedar_noon"],
 	"acqua_guado": [Vector3(-24, 4, -51), Vector3(-33, 2, -56), 72.0, "cedar_noon"],
-	"acqua_chiusa": [Vector3(122, 4, 365), Vector3(114, 1, 356), 72.0, "cedar_noon"],
+	"acqua_chiusa": [Vector3(50.0, 4.5, 174.0), Vector3(56.0, 1.0, 163.0), 72.0, "cedar_noon"],
+	"acqua_canale": [Vector3(61.0, 2.2, 190.0), Vector3(69.0, 2.6, 185.5), 80.0, "cedar_noon"],
 	"acqua_ponte": [Vector3(133, 3.5, 385), Vector3(122, 1.5, 392), 72.0, "cedar_noon"],
+	"acqua_polla": [Vector3(106.8, 2.4, 369.2), Vector3(102.8, 1.0, 360.8), 72.0, "cedar_noon"],
+	"polla_vicino": [Vector3(105.4, 2.0, 366.2), Vector3(102.8, 0.3, 361.2), 70.0, "cedar_noon"],
+	"torrente_cascata": [Vector3(37.6, 3.2, 115.5), Vector3(34.6, 2.0, 105.0), 70.0, "cedar_noon"],
+	"torrente_salti": [Vector3(43.6, 3.0, 135.5), Vector3(40.5, 0.6, 123.0), 72.0, "cedar_noon"],
+	"torrente_pozza": [Vector3(82.0, 2.6, 268.0), Vector3(88.0, 0.2, 277.0), 72.0, "cedar_noon"],
+	"torrente_valle": [Vector3(79.0, 4.0, 262.0), Vector3(84.5, 0.0, 250.0), 72.0, "cedar_morning"],
 	"scivolo": [Vector3(34.6, 2.5, 172), Vector3(36, 2.0, 188), 72.0, "cedar_noon"],
 	"oggetti_rocce": [Vector3(-180, 4.0, 48), Vector3(-169, 3.0, 57), 72.0, "cedar_noon"],
 	"oggetti_arco": [Vector3(347, 3.0, 73), Vector3(357, 3.0, 79), 72.0, "cedar_noon"],
@@ -129,7 +154,11 @@ func _ready() -> void:
 			RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
 		)
 		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out_dir, view_name])
-		print("saved %s: %d draw calls, %d primitives" % [view_name, draws, tris])
+		var memory := RenderingServer.get_rendering_info(
+			RenderingServer.RENDERING_INFO_VIDEO_MEM_USED
+		)
+		var report := "saved %s: %d draw calls, %d primitives, %d MB of video memory"
+		print(report % [view_name, draws, tris, memory / 1048576])
 	# The teardown of the level takes minutes on a software renderer: leave at once.
 	OS.kill(OS.get_process_id())
 

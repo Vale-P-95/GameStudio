@@ -35,9 +35,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 6
 	var column := MenuSheet.build(self, Color(0.0, 0.0, 0.0, 0.35), "UI.ARMS.STALL", 980)
-	_purse = UiKit.label("", 28)
+	_purse = MenuStyle.label("", 28)
 	column.add_child(_purse)
-	_thanks = UiKit.label("", 26)
+	_thanks = MenuStyle.label("", 26)
 	_thanks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_thanks)
 	var list := _list(column)
@@ -45,12 +45,15 @@ func _ready() -> void:
 	for i in _goods.size():
 		if _kind(i) != kind:
 			kind = _kind(i)
-			list.add_child(UiKit.label("UI.ARMS.KIND_" + kind, 28, UiKit.title_font()))
+			var heading := MenuStyle.label(
+				"UI.ARMS.KIND_" + kind, 28, MenuStyle.CREAM, MenuStyle.title_font()
+			)
+			list.add_child(heading)
 		var button := MenuSheet.button(list, "", buy.bind(i))
 		button.focus_entered.connect(_describe.bind(i))
 		button.mouse_entered.connect(_describe.bind(i))
 		_buttons.append(button)
-	_numbers = UiKit.label(" ", 28)
+	_numbers = MenuStyle.label(" ", 28)
 	_numbers.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_numbers)
 	_close = MenuSheet.button(column, "UI.BENCH.CLOSE", close)

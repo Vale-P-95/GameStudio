@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://jwot1ivj6l0w"
+path="res://.godot/imported/riquadri.glsl-6a23730bc1548f75f9a8925f2a546901.res"
+
+[deps]
+
+source_file="res://calcolo/riquadri.glsl"
+dest_files=["res://.godot/imported/riquadri.glsl-6a23730bc1548f75f9a8925f2a546901.res"]
+
+[params]
+

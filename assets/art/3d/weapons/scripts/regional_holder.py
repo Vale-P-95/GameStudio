@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 from mathutils import Matrix, Vector
-from regional_kit import TAU, Piece, charm, pick
+from regional_kit import LANDS, TAU, Piece, charm, pick
 from weapon_kit import rivet, solid, spline, sweep
 
 RADIUS = 0.022
@@ -25,7 +25,7 @@ def _strap(y, half, thick):
 
 def frog(land):
     p = Piece(land, 98)
-    metal = pick(land, "iron", "bronze", "floeiron")
+    metal = pick(land, "iron", "bronze", "floeiron") if land in LANDS else "collar"
     back = -RADIUS - 0.0062
     outline = []
     for k in range(40):
@@ -48,5 +48,6 @@ def frog(land):
         p.put(metal, sweep([(-0.0088, y, front + 0.0004), (0, y, front + 0.0016), (0.0090, y, front + 0.0010)], 0.0011, 7))
         for s in (1, -1):
             p.put(metal, rivet((s * 0.0290, y, back + 0.0024), (0, 0, 1), 0.0032))
-    charm(p, (0.030, -0.048, back + 0.004), 0.042)
+    if land in LANDS:
+        charm(p, (0.030, -0.048, back + 0.004), 0.042)
     return p

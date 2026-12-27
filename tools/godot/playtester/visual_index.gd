@@ -92,6 +92,10 @@ class Thing:
 	var place: Transform3D
 	var box: AABB
 
+	## False once the game has taken the thing away: a gate that opens, a pin of the boss.
+	func is_here() -> bool:
+		return is_instance_valid(node)
+
 
 static var _cell_name := RegEx.create_from_string("(_-?\\d+){2}(?=$|_roots|_outline|_crags)")
 
@@ -187,7 +191,7 @@ static func name_of(thing: Thing) -> String:
 func around(at: Vector3, margin: float) -> Array[Thing]:
 	var out: Array[Thing] = []
 	for thing: Thing in _cells.get(_cell(at.x, at.z), []):
-		if thing.box.grow(margin).has_point(at):
+		if thing.is_here() and thing.box.grow(margin).has_point(at):
 			out.append(thing)
 	return out
 

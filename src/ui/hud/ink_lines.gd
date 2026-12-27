@@ -338,7 +338,8 @@ func _draw_ink(y: float) -> void:
 func _draw_torn(start: Vector2, half: float, fill: float) -> void:
 	var x_cut := start.x + fill * line_length
 	var x_end := start.x + line_length
-	if x_end - x_cut < 2.0:
+	# A gap narrower than the tear makes a polygon that crosses itself.
+	if x_end - x_cut < maxf(2.0, tear_jag * 2.0):
 		return
 	var h := half * 1.25
 	var steps_long := maxi(int((x_end - x_cut) / 6.0), 2)

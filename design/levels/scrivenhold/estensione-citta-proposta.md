@@ -1,6 +1,6 @@
 # Proposta: nuovi quartieri per Scrivenhold
 
-> **Stato (24/12/2026): proposta, nulla è costruito.** Le tavole sono un riferimento: posizioni, misure e quote si fissano sulla pianta vera.
+> **Stato (25/12/2026): costruita; le funzioni della tavola 6 sono in gioco (`design/mechanics/luoghi-con-funzione.md`).** Le tavole sono un riferimento: posizioni, misure e quote si fissano sulla pianta vera.
 
 Tavole: `assets/art/concept/environments/scrivenhold-estensione-*.jpg` (mappa, veduta, cartai, scalinata, moduli).
 

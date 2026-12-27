@@ -104,9 +104,10 @@ const BOARDWALK_LIFT := 0.35
 @export var shadow_map_size: int = 4096
 ## Softness of the shadow edges: a finer one costs more where shadows fill the view.
 @export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-## Softness of the edge of the sun's shadow. MEDIUM reads 8 points in a circle 2 wide, HIGH reads
-## 16 in one 3 wide: 2.4 here gives the edge that HIGH had with 1.6, for half the readings.
-@export var sun_shadow_blur := 2.4
+## Softness of the edge of the sun's shadow, in texels of the first cascade (MEDIUM reads 8 points
+## in a circle twice as wide). The engine keeps that width in metres in the other three: under 2
+## the far shadows come out in steps.
+@export var sun_shadow_blur := 2.2
 ## The grass parts where Wren and the creatures walk and rises again (MeadowSteps). Off until it
 ## is measured on the reference PC.
 @export var grass_feels_steps := false
@@ -194,6 +195,8 @@ func _ready() -> void:
 		apply_preset(start_preset)
 	_build_atmosphere()
 	add_child(DrawDistance.new())
+	add_child(LevelBlend.new())
+	add_child(PaintWarmup.new())
 	if with_player:
 		_spawn_player()
 	if grass_feels_steps and not ground.grass.is_empty():
@@ -251,7 +254,6 @@ func _build_level_content() -> void:
 		StillmereLevels.deck_lines(levels_path) + StillmereLevels.yard_lines(levels_path)
 	):
 		ground.paint_line(line, 1.5, 0.9, LAYER_BANK)
-	ground.finish_paint()
 	# Before the dressing: no alder takes root in a stair or in a house.
 	layout.data["trodden"] = (
 		StillmereLevels.footprints(levels_path)
@@ -261,6 +263,7 @@ func _build_level_content() -> void:
 		+ MarshLights.footprints()
 		+ WildManScenes.footprints()
 	)
+	KelpieScenes.settle(self, LAYER_BANK)
 	_build_hodag_arena()
 	_build_kappa_ford()
 	_build_hollow()
@@ -273,7 +276,8 @@ func _build_level_content() -> void:
 ## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
 ## restores the starting values.
 func apply_quality(high: bool) -> void:
-	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size if high else 2048, true)
+	SteadySun.map_side = shadow_map_size if high else 2048
+	RenderingServer.directional_shadow_atlas_set_size(SteadySun.map_side, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		shadow_filter if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	)
@@ -307,7 +311,7 @@ func rest(poi_id: String = "") -> String:
 	if lighting == null:
 		return ""
 	var next := lighting.next_preset(current_preset)
-	if next == "" or not apply_preset(next):
+	if next == "" or not DayNightCycle.slide_to(self, next):
 		return ""
 	rested.emit(poi_id, next)
 	return next
@@ -448,6 +452,8 @@ func _build_water() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size, size)
 	var material := StorybookAtmosphere.make_water_material("lake")
+	for key: String in StorybookAtmosphere.LAKE_LOOK:
+		material.set_shader_parameter(key, StorybookAtmosphere.LAKE_LOOK[key])
 	var water := MeshInstance3D.new()
 	water.name = "Water"
 	water.mesh = plane
@@ -774,7 +780,7 @@ func _on_trigger_entered(body: Node3D, scene_id: String) -> void:
 	_fired_triggers[scene_id] = true
 	var preset := lighting.preset_for_scene(scene_id) if lighting != null else ""
 	if preset != "":
-		apply_preset(preset)
+		DayNightCycle.slide_to(self, preset)
 	scene_triggered.emit(scene_id)
 
 
@@ -797,8 +803,8 @@ func _build_placeholders() -> void:
 		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
 		var floor_y := maxf(height_at(pos.x, pos.z), layout.water_level())
 		var scene_path: String = CREATURE_SCENES.get(spec[0], "")
-		if scene_path != "" and ResourceLoader.exists(scene_path):
-			var creature: Node3D = (load(scene_path) as PackedScene).instantiate()
+		var creature: Node3D = CreatureModel.instance(scene_path) if scene_path != "" else null
+		if creature != null:
 			creature.name = String(spec[0]).capitalize()
 			creature.position = Vector3(pos.x, floor_y, pos.z)
 			creature.add_to_group("creature_spawn")

@@ -41,65 +41,65 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_clay": {
+"M_ash": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/clay.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/clay.tres"
-},
-"M_rustcap": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/rustcap.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/rustcap.tres"
-},
-"M_leather": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
-},
-"M_copper": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/copper.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/copper.tres"
-},
-"M_linen": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/linen.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/linen.tres"
-},
-"M_redwood": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/redwood.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/redwood.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 },
 "M_blackwood": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/blackwood.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/blackwood.tres"
 },
+"M_castiron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
+},
+"M_clay": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/clay.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/clay.tres"
+},
+"M_copper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/copper.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/copper.tres"
+},
+"M_leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+},
 "M_linden": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/linden.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/linden.tres"
 },
-"M_waxed": {
+"M_linen": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/waxed.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/waxed.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/linen.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/linen.tres"
 },
 "M_oak": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
 },
-"M_ash": {
+"M_redwood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redwood.tres"
 },
-"M_castiron": {
+"M_rustcap": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/rustcap.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/rustcap.tres"
+},
+"M_waxed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/waxed.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/waxed.tres"
 }
 }
 }

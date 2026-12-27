@@ -1,178 +1,306 @@
-# ---------- Cedar Deep: masso con radici (forest_rock_rooted_boulder), tavola concept 100, terza versione.
+# ---------- Cedar Deep: masso con radici (forest_rock_rooted_boulder), tavola concept 100, quarta versione.
 # Si carica subito dopo cedar_stones.py (che carica cedar_rocks.py): ridefinisce solo questo costruttore.
-# Pietra: poliedro irregolare a grandi facce. Radici: tubi tondi e rastremati, stesi sulla superficie della pietra
-# (mezzo raggio affondato), con biforcazioni, partenze dentro la roccia e punte che entrano nel terreno.
+# Pietra: scisto a banchi. Pochi blocchi tagliati da piani di frattura, tutti con la stessa giacitura (strati inclinati di
+# RB_DIP gradi verso destra), una spaccatura che stacca il blocco di destra, schegge mezze sepolte. Niente forme tonde.
+# Radici: una radice madre sale dal terreno dietro, scavalca la cresta e si divide; i rami seguono spaccatura, gradini
+# e spigoli, si assottigliano ed entrano nel terreno. Nessuna radice nasce dal nulla.
 RB_NAME = 'forest_rock_rooted_boulder'
-RK_PIECES[RB_NAME] = dict(amp=.45, round_=.12, cell=.6, dens=(34., 5., 2.), moss=(24., 2.5, 1.2), cap=(520, 110, 45))
+RK_PIECES[RB_NAME] = dict(amp=.45, round_=.12, cell=.6, dens=(34., 5., 2.), moss=(42., 10., 5.), cap=(520, 110, 45))
+RB_DIP, RB_DIP_TO = 17., -28.                                              # inclinazione degli strati e verso (gradi, 0 = destra, -90 = fronte)
+
+# Ogni blocco: at = centro a terra, sides = piani di frattura (gradi, distanza, inclinazione: + = si ritira salendo),
+# beds = quote degli strati lungo la normale (fine, sporgenza), tilt = inclinazione propria in piu' (gradi, verso),
+# caps = tagli del banco sommitale (gradi, distanza, inclinazione), splits = fratture {strato: (gradi, distanza, apertura, scorrimento)}, chips = angoli rotti (verso, alzo, profondita').
+RB_BLOCKS = (
+    # il masso intero: sperone che sporge in alto a sinistra, due banchi grossi, un letto sottile rientrante e mezza lastra in cima
+    dict(at=(-.50, .25), sides=((-98, 1.16, 6), (-150, 1.30, -7), (174, 1.26, -4), (116, 1.2, 9), (70, 1.2, 8), (4, .96, 1), (-40, 1.20, 9)),
+         beds=((.66, .06), (.75, -.05), (1.86, .0), (2.60, -.03)), caps=((-14, .78, 34), (-70, 1.05, 14)), bare=True, splits={0: (-172, .35, -3.5, .05), 2: (-14, .34, 3.5, .07)},
+         chips=((-125, 30, .10), (-62, 30, .20), (150, 40, .16)), moss=.36, hang=.3),
+    # il blocco staccato: scivolato a destra e in basso, la fessura si apre verso l'alto
+    dict(at=(1.12, -.18), tilt=(10., 5), sides=((186, .56, -2), (-122, .98, 4), (-78, 1.0, 5), (-28, .92, 6), (28, .95, 3), (88, 1.0, 4)),
+         beds=((.36, .05), (.44, -.05), (1.34, 0.)), chips=((-50, 30, .24), (20, 45, .15)), moss=.40, hang=.3),
+    # gradino dietro e zoccolo davanti: gli stessi strati che affiorano piu' in basso
+    dict(at=(.75, 1.05), sides=((-90, .8, 0), (175, 1.0, 5), (105, .72, 8), (50, .82, 5), (-8, .95, 6)), beds=((.72, .02),), chips=((60, 35, .18), (120, 30, .1)), moss=.5, hang=.3),
+    dict(at=(-.30, -.95), sides=((-97, .50, 6), (-150, .74, 5), (90, .8, 0), (-35, .72, 8), (0, .8, 4), (180, .85, 4)), beds=((.44, .0),), chips=((-65, 30, .14),), moss=.5, hang=.3),
+    # lastra caduta, appoggiata al fianco sinistro
+    dict(at=(-1.80, -.42), tilt=(74., -165), lo=-.12, sides=((-90, .66, 3), (-150, .75, 8), (170, .80, 6), (100, .50, 0), (15, .9, 0)), beds=((.20, 0.),), chips=((170, 10, .12), (110, 10, .12)), moss=.3, hang=.1),
+)
+# schegge al piede: (x, y, quota, raggio, seme)
+RB_CHUNKS = ((1.62, -1.18, .04, .40, 3), (1.98, -.72, .0, .24, 5), (.62, -1.52, .0, .26, 8), (-1.02, -1.62, .02, .30, 13), (-1.95, .55, .06, .36, 21), (.05, 1.78, .02, .30, 34), (1.9, 1.05, .0, .26, 55), (-1.35, 1.35, .02, .25, 89))
 
 
-def rb_stone(mb, R, c, r, rz, facets=17, **k):
-    """Masso poliedrico: scatola tagliata da piani irregolari, stesso ingombro del vecchio masso tondo."""
-    S = st_sub(R)
-    hx_, hy, hz = r[0]*1.02, r[1]*1.02, r[2]*1.04
-    V = [Vector((sx*hx_*1.7, sy*hy*1.7, sz*hz*1.7)) for sz in (-1, 1) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    faces = [[V[i] for i in q] for q in ST_QUADS]
-    for i in range(facets):                                                  # nessuna faccia della scatola sopravvive: solo piani obliqui
-        z = 1-2*(i+.5)/facets; a = i*2.39996+S.uniform(-.3, .3); z = max(-1., min(1., z+S.uniform(-.07, .07)))
-        n = Vector((math.cos(a)*math.sqrt(1-z*z), math.sin(a)*math.sqrt(1-z*z), z)).normalized()
-        reach = math.sqrt((n.x*hx_)**2+(n.y*hy)**2+(n.z*hz)**2)
-        faces = st_clip(faces, n, reach*S.uniform(.83, 1.02)*(1-.07*max(0., n.z)*(1-n.z)*4))   # spalle strette, forma a uovo
-    pts = [p for f in faces for p in f]
-    lo = [min(p[j] for p in pts) for j in range(3)]; hi = [max(p[j] for p in pts) for j in range(3)]; ext = (hx_, hy, hz)
-    faces = [[Vector([-ext[j]+(p[j]-lo[j])/(hi[j]-lo[j])*2*ext[j] for j in range(3)]) for p in f] for f in faces]
-    with put(mb, *c, rz): rb_facets(mb, S, faces, **k); return st_world(mb, faces)
+def rb_dir(a, e=0.):
+    a, e = math.radians(a), math.radians(e); return Vector((math.cos(a)*math.cos(e), math.sin(a)*math.cos(e), math.sin(e)))
 
 
-def rb_facets(mb, S, faces, moss=.6, hang=.3):
-    """Facce piane con spigoli smussati e chiari: stessa pietra e stesso muschio di cedar_rocks, senza arrotondamento."""
-    bm = st_faces_bm(faces); bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=.02); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    rim = set()
-    if C.lod == 0: rim = set(bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.055, segments=1, affect='EDGES', clamp_overlap=True)['faces'])
-    bm.normal_update()
-    M = mb.M; NM = M.to_3x3().inverted().transposed()
+def rb_frame(tilt=None):
+    """Giacitura: porta l'asse z sulla normale degli strati, piu' l'eventuale inclinazione propria del blocco."""
+    n = rb_dir(RB_DIP_TO)*math.sin(math.radians(RB_DIP))+Vector((0, 0, math.cos(math.radians(RB_DIP))))
+    M = Vector((0, 0, 1)).rotation_difference(n).to_matrix()
+    if tilt: M = Matrix.Rotation(math.radians(tilt[0]), 3, Vector((0, 0, 1)).cross(rb_dir(tilt[1]))) @ M
+    return M
+
+
+def rb_cut(M, at, sides, lo, hi, chips=()):
+    """Poliedro convesso a facce piane: fette fra due strati, chiuso dai piani di frattura."""
+    faces = [[Vector(p) for p in f] for f in ([[(v[0]*4, v[1]*4, v[2]*6-3) for v in (st_hex(2, 2, 1)[i] for i in q)] for q in ST_QUADS])]
+    for a, d, lean in sides: faces = st_clip(faces, rb_dir(a, lean), d)
+    faces = st_clip(st_clip(faces, Vector((0, 0, 1)), hi), Vector((0, 0, -1)), -lo)
+    for a, e, k in chips:
+        n = rb_dir(a, e); faces = st_clip(faces, n, max(n.dot(p) for f in faces for p in f)-k)
+    faces = [[M @ p+Vector((at[0], at[1], 0)) for p in f] for f in faces]
+    return st_clip(faces, Vector((0, 0, -1)), .52)                         # mezzo metro sotto terra
+
+
+def rb_blocks(R):
+    """Tutti i pezzi di pietra: (facce, muschio, ricaduta, seme) e i poliedri interi per la collisione."""
+    out, hulls = [], []
+    for b in RB_BLOCKS:
+        S = st_sub(R); M = rb_frame(b.get('tilt')); lo = b.get('lo', -1.6); beds = b['beds']
+        hulls.append(rb_cut(M, b['at'], b['sides'], lo, beds[-2 if b.get('caps') else -1][0], () if b.get('caps') else b['chips'][:2]))
+        for i, (hi, off) in enumerate(beds):
+            jit = [S.uniform(-.045, .045) for _ in b['sides']]; sd = st_sub(S); last = i == len(beds)-1
+            if C.lod == 2 and i and hi-lo < .13: continue                   # da lontano gli strati sottili si fondono col banco sopra
+            sides = [(a, d+off+j, l) for (a, d, l), j in zip(b['sides'], jit)]
+            if last: sides += b.get('caps', ())
+            f = rb_cut(M, b['at'], sides, lo, hi, b['chips'] if last else ())
+            if last and b.get('caps'): hulls.append(f)                      # lo sperone ha la sua collisione: a destra si cammina sul banco sotto
+            cut = b.get('splits', {}).get(i); parts = [f]                    # frattura verticale: due meta', una spostata di pochi centimetri
+            if cut:
+                n, n1 = M @ rb_dir(cut[0]), M @ rb_dir(cut[0]-cut[2]*(C.lod < 2)); q = M @ (rb_dir(cut[0])*cut[1])+Vector((*b['at'], 0))
+                slip = M @ rb_dir(cut[0]+(-70 if cut[0] > -90 else 80))*cut[3]   # la fessura si apre verso il fronte e dietro si chiude: niente luce attraverso
+                parts = [st_clip(f, n1, n1.dot(q)), [[p+slip for p in g] for g in st_clip(f, -n, -n.dot(q))]]
+            for f in parts:
+                if len(f) > 3: out.append((f, 0. if last and b.get('bare') else b['moss'], b['hang'], st_sub(sd)))
+            lo = hi
+    for x, y, z, r, sd in RB_CHUNKS:
+        S = random.Random(sd); M = rb_frame((S.uniform(5, 32), S.uniform(0, 360))); a0 = S.uniform(0, 90)
+        sides = [(a0+k*72+S.uniform(-18, 18), r*S.uniform(.72, 1.25), S.uniform(-4, 22)) for k in range(5)]
+        f = rb_cut(M, (x, y), sides, -.5, z+r*S.uniform(.55, .95), ((S.uniform(0, 360), 38, r*.25),))
+        if C.lod == 2 and r < .28: continue
+        out.append((f, .58, .1, S))
+        if r > .33: hulls.append(f)
+    return out, hulls
+
+
+def rb_solid(faces):
+    """Piani (normale verso l'esterno, distanza) di un poliedro convesso."""
     pts = [p for f in faces for p in f]; cc = sum(pts, Vector())/len(pts); pl = []
     for f in faces:
-        nn = (NM @ st_nrm(f)).normalized(); q = M @ f[0]
-        if nn.dot(q-M @ cc) < 0: nn = -nn
-        pl.append((nn, nn.dot(q)))
-    mb.solids = getattr(mb, 'solids', [])+[pl]
-    o = getattr(mb, 't', None); mb.t = None
+        n = st_nrm(f); n = -n if n.dot(f[0]-cc) < 0 else n; pl.append((n, n.dot(f[0])))
+    return pl
+
+
+def rb_inside(p, pl, m=.004): return all(n.dot(p)-d < m for n, d in pl)
+
+
+def rb_moss(mb, R, V, F, N, top, amount):
+    """Cuscini di muschio sui ripiani: bordo affondato nella pietra, gobbe gonfie, zolle sul colmo, qualche lingua dal ciglio."""
+    cfg = RK_PIECES[RB_NAME]; sd = R.uniform(0, 90); w = []
+    for p, n in zip(V, N):
+        v = rk_smooth(.55, .9, n.z)*1.15+.62*n3(p*1.15, 1., sd)+.24*n3(p*3.6, 1., sd+5)-1.0+.55*amount
+        if n.z > .02: v = max(v, (n3(Vector((p.x*3.1, p.y*3.1, p.z*.5)), 1., sd+13)-.34)*rk_smooth(top-.45, top-.05, p.z)*.9)
+        w.append(v if p.z > .05 else -1.)
+    keep = [f for f in F if min(w[i] for i in f) > 0]
+    up = {i: i for f in keep for i in f}                                    # isole separate: via i francobolli isolati
+    def root(i):
+        while up[i] != i: i = up[i]
+        return i
+    for f in keep:
+        for i in f[1:]: up[root(i)] = root(f[0])
+    size = {}
+    for f in keep: size[root(f[0])] = size.get(root(f[0]), 0.)+rk_area(V, [f])
+    keep = [f for f in keep if size[root(f[0])] > L3(.10, .22, .3)]
+    if not keep: return
+    used = sorted({i for f in keep for i in f}); mp = {j: i for i, j in enumerate(used)}; keep = [tuple(mp[i] for i in f) for f in keep]; count = {}
+    for f in keep:
+        for i, a in enumerate(f): k = frozenset((a, f[(i+1) % len(f)])); count[k] = count.get(k, 0)+1
+    rim = {i for k, c in count.items() if c == 1 for i in k}; P_ = []
+    for j, i in enumerate(used):
+        t = min(1., w[i]/.22); h = -.03 if j in rim else .035+.075*math.sqrt(t)*(1+.9*n3(V[i]*4.2, 1., sd+21))
+        P_.append(V[i]+N[i]*h)
+    V2, F2 = rk_decimate(P_, keep, int(max(L3(24, 10, 5), rk_area(P_, keep)*L3(*cfg['moss'])))); kd = KDTree(len(P_))
+    for i, p in enumerate(P_): kd.insert(p, i)
+    kd.balance(); a, b, c = (hx(q) for q in ST_MOSS); cs = []
+    for p in V2:
+        i = kd.find(p)[1]; g = min(1., max(0., .30+.9*n3(p*2.4, 1., sd+25)+.7*n3(p*7.5, 1., sd+27)+.35*(N[used[i]].z-.7)))
+        cs.append(tuple(z*(.55 if i in rim else 1.) for z in (mix3(a, b, g*2) if g < .5 else mix3(b, c, g*2-1))))
+    mb.add(V2, F2, [uv(S_PAINT[0], tri_wave(q.x*.9+q.z*.4), tri_wave(q.y*.9+q.z*.6)) for q in V2], cs, smooth=True)
+    if C.lod == 2: return
+    inner = [j for j in range(len(P_)) if j not in rim and N[used[j]].z > .5]; edge = sorted(rim); area = rk_area(P_, keep)
+    for _ in range(int(area*L3(8, 1.4, 0))):
+        if inner: j = R.choice(inner); g = n3(P_[j]*2.4, 1., sd+25); st_clump(mb, R, P_[j]-N[used[j]]*.045, N[used[j]], R.uniform(.10, .20)*L3(1, 1.4, 1), '#6E801F' if g > .12 else ST_MOSS[1] if g > -.25 else '#35510F', h=.5)
+    for _ in range(int(len(edge)*L3(.55, .12, 0))):
+        j = R.choice(edge); n = N[used[j]]; d = (Vector((R.uniform(-.8, .8), R.uniform(-.8, .8), R.uniform(-.9, .1)))+n*R.uniform(.2, .8)).normalized()
+        st_leaflet(mb, R, P_[j]+n*.03, d, R.uniform(.05, .12)*L3(1., 1.6, 1), ST_MOSS[1 if R.random() < .7 else 0], n)
+
+
+RB_RAYS = [Vector((math.cos(i*2.39996)*math.sqrt(1-z*z), math.sin(i*2.39996)*math.sqrt(1-z*z), z)) for i in range(40) for z in (1-2*(i+.5)/40,)]
+
+
+def rb_open(tree, p, n, reach=1.1):
+    """Quanto cielo vede un punto della pietra (0..1): scurisce la spaccatura, i sottosquadri e il piede."""
+    q = p+n*.03; hit = tot = 0.
+    for d in RB_RAYS:
+        w = d.dot(n)
+        if w <= .05: continue
+        tot += w; h = tree.ray_cast(q, d, reach); dist = h[3] if h[0] is not None else reach
+        if d.z < 0: dist = min(dist, max(0., -q.z/d.z))
+        hit += w*(1-min(1., dist/reach))
+    return 1-hit/tot if tot else 1.
+
+
+def rb_facets(mb, piece, tree, solids, k0):
+    """Facce piane con spigoli scheggiati e chiari; tinta ardesia, viola in ombra, occlusione nei colori dei vertici."""
+    faces, moss, hang, S = piece
+    bm = st_faces_bm(faces); bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=.015); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    size = max((a.co-b.co).length for a in bm.verts for b in bm.verts); rim = set()
+    if C.lod == 0 and size > .75: rim = set(bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(.034, size*.03), segments=1, affect='EDGES', clamp_overlap=True)['faces'])
+    lay = bm.faces.layers.float.new('k'); edge = bm.faces.layers.float.new('e')
+    for f in bm.faces: f[lay] = S.uniform(.80, 1.16); f[edge] = 1. if f in rim else 0.
+    others = [s_ for i, s_ in enumerate(solids) if i != k0]
+    step = L3(.66, 1.3, 9.)
+    for _ in range(4):                                                      # maglia piu' fitta sulle facce piane: serve solo ai colori
+        long_ = [e for e in bm.edges if e.calc_length() > step and any(f[edge] < .5 for f in e.link_faces)]
+        if not long_: break
+        bmesh.ops.subdivide_edges(bm, edges=long_, cuts=1, use_grid_fill=False); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=.003); bm.normal_update(); B = rb_frame().inverted()
     for f in bm.faces:
-        V = [v.co.copy() for v in f.verts]; nf = f.normal.copy(); wn = (NM @ nf).normalized()
-        k = S.uniform(.70, 1.24)*(1.6 if f in rim else 1.)
-        cols = []
+        V = [v.co.copy() for v in f.verts]; n = f.normal.copy(); c = f.calc_center_median()
+        if any(all(rb_inside(p, pl) for p in V) for pl in others): continue # faccia chiusa fra due strati
+        cols = []; e = f[edge]
         for v in V:
-            wp = M @ v; c = k*(1+.14*n3(wp*1.3, 1., 41))*(.62+.38*rk_smooth(-.05, .9, wp.z))
-            g = rk_smooth(.3, .85, wn.z)*.8
-            cols.append((c*(1+.02*g), c*(1+.18*g), c*(1-.20*g)*(1+.10*max(0., -wn.z))))
-        uvs = [rk_uv(M @ v, wn) for v in V]
-        mb.add(V, [tuple(range(len(V)))], lambda fi, i, u=uvs: u[i], cols, mat=RK_SLOT[0], smooth=False)
-    mb.t = o
-    st_bvh(mb, [[v.co.copy() for v in f.verts] for f in bm.faces])
-    # maglia fine solo per il muschio
+            ao = rb_open(tree, v.lerp(c, .12), n)
+            k = .86*f[lay]*(1+.13*n3(v*1.3, 1., 41))*(.24+.76*ao**1.25)*(1+.75*e*max(.25, n.z+.35))
+            g = rk_smooth(.45, .9, n.z)*.55; sh = rk_smooth(.35, -.35, n.dot(Vector((.55, -.5, .67))))
+            cols.append((k*(.84-.04*sh+.22*e), k*(.91+.12*g-.17*sh+.11*e), k*(1.27-.32*g+.16*sh-.18*e)))
+        L = B @ n
+        if abs(L.z) > .6: uvs = [rk_uv(v, n) for v in V]
+        else: uvs = [((B @ v).dot(Vector((-L.y, L.x, 0)))/RK_METRES*.75+k0*.13, (B @ v).z/RK_METRES*1.9+k0*.07) for v in V]   # le crepe della texture si stendono lungo gli strati
+        mb.add(V, [tuple(range(len(V)))], uvs, cols, mat=RK_SLOT[0], smooth=False)
+    # maglia fine solo per il muschio, senza le parti coperte dagli altri blocchi
     for _ in range(5):
-        long_ = [e for e in bm.edges if e.calc_length() > .24]
+        long_ = [e for e in bm.edges if e.calc_length() > .17]
         if not long_: break
         bmesh.ops.subdivide_edges(bm, edges=long_, cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bmesh.ops.triangulate(bm, faces=bm.faces[:]); bm.verts.index_update(); bm.normal_update()
-    V = [v.co.copy() for v in bm.verts]; F = [tuple(v.index for v in f.verts) for f in bm.faces]; bm.free()
-    N = rk_normals(V, F); zs = [(M @ v).z for v in V]
-    rk_moss(mb, st_sub(S), V, F, N, min(zs), max(zs), max(.72, moss) if moss > .7 else moss, hang)
+    V = [v.co.copy() for v in bm.verts]; hid = [any(rb_inside(p+v.normal*.02, pl, 0.) for pl in others) for p, v in zip(V, bm.verts)]
+    F = [tuple(v.index for v in f.verts) for f in bm.faces]; N = rk_normals(V, F); bm.free()
+    F = [f for f in F if not all(hid[i] for i in f)]
+    zs = [v.z for v in V]
+    if F and moss: rb_moss(mb, st_sub(S), V, F, N, max(zs), moss)
 
 
-def rb_surface(tree, a, z, out):
-    """Punto della pietra all'angolo a (gradi, -90 = fronte) e quota z; out = distanza dal masso lungo il terreno."""
-    a = math.radians(a); rad = Vector((math.cos(a), math.sin(a), 0))
-    zs = max(.3, z); origin = Vector((0, 0, min(2.3, max(.45, zs-.55))))
-    d = (rad*1.5+Vector((0, 0, zs))-origin).normalized()
-    hit = tree.ray_cast(origin+d*6., -d, 7.)
-    if hit[0] is None: hit = tree.find_nearest(origin+d*2.)
-    p, n = hit[0].copy(), hit[1].normalized()
-    if n.dot(d) < 0: n = -n
-    low = rk_smooth(.55, .02, z)                                            # al piede la radice lascia la pietra e corre a terra
-    p += rad*out*.55; p.z = p.z*(1-low)+z*low
-    n = (n*(1-low)+Vector((0, 0, 1))*low).normalized()
-    return p, n
+# Radici: punti (x, y, z) vicini alla pietra; z negativa = nel terreno. Ogni ramo: (madre, punti, raggi); si stacca dal punto della madre piu' vicino
+RB_ROOTS = (
+    # radice madre: esce dal terreno dietro, sale la parete, passa la sella a destra dello sperone e attraversa il fronte in diagonale
+    (None, ((-.80, 2.0, -.25), (-.62, 1.75, .22), (-.35, 1.5, .8), (-.55, 1.35, 1.4), (-.35, 1.05, 1.95), (-.2, .5, 2.15), (-.45, -.3, 2.15), (-.4, -.85, 1.75), (.0, -.95, 1.25), (.3, -1.15, .75), (.7, -1.4, .25), (1.15, -1.65, -.04), (1.45, -1.8, -.14)), .27, .05),
+    # ramo sinistro: segue il gradino sotto la lastra di cima e scende lo spigolo anteriore sinistro
+    (0, ((-.85, -.6, 2.3), (-1.3, -.8, 1.9), (-1.35, -.95, 1.3), (-1.2, -1.1, .75), (-1.45, -1.35, .3), (-1.65, -1.65, -.12)), .16, .03),
+    # ramo destro: scavalca la fessura, corre sul ciglio del blocco staccato e ne scende il fianco
+    (0, ((.3, .1, 1.9), (.75, -.15, 1.55), (1.15, -.6, 1.5), (1.45, -.95, 1.35), (1.7, -1.2, 1.0), (1.9, -1.25, .55), (2.05, -1.4, .1), (2.2, -1.55, -.12)), .18, .035),
+    # dietro: sul gradino basso
+    (0, ((-.1, 1.45, 1.35), (.3, 1.3, 1.0), (.6, 1.6, .7), (.85, 1.9, .25), (1.05, 2.05, -.12)), .14, .03),
+    (0, ((-.95, 1.5, .9), (-1.4, 1.2, .6), (-1.75, .95, .2), (-1.95, .8, -.12)), .13, .03),
+    # sottile, corre nel letto rientrante fra i due banchi
+    (0, ((-.05, -1.05, 1.1), (-.35, -1.05, .92), (-.75, -1.05, .95), (-1.0, -1.15, .6), (-.95, -1.45, .2), (-1.05, -1.65, -.12)), .10, .022),
+    # punte
+    (0, ((.25, -1.3, .5), (.15, -1.55, .2), (.2, -1.75, -.1)), .10, .022),
+    (2, ((1.5, -1.35, .8), (1.55, -1.5, .35), (1.72, -1.72, .06), (1.8, -1.85, -.12)), .08, .02),
+    (1, ((-1.65, -.75, 1.15), (-1.7, -.6, .85)), .07, .015),
+)
 
 
-def rb_root(mb, tree, ctrl, r0, r1, sink=(True, True), seed=0):
-    """Radice tonda lungo punti (angolo, quota, distanza): restituisce (centri, raggi)."""
-    S = random.Random(4000+seed)
-    C_ = [Vector((c[0], c[1], c[2] if len(c) > 2 else 0.)) for c in ctrl]
-    rough_len = sum(math.hypot(math.radians(b.x-a.x)*1.4, b.y-a.y)+abs(b.z-a.z) for a, b in zip(C_, C_[1:]))
-    m = max(L3(8, 4, 3), round(rough_len/L3(.27, 1.0, 1.5)))
-    path = st_path(C_, m)
-    Q, N, W = [], [], []
+def rb_out(solids, q, r):
+    """Porta fuori dalla pietra un punto finito dentro un blocco, per la faccia piu' vicina; r = distanza da tenere."""
+    for _ in range(5):
+        deep = [max(((n.dot(q)-d-r, n) for n, d in pl), key=lambda k: k[0]) for pl in solids]; deep = [k for k in deep if k[0] < -.004]
+        if not deep: break
+        e, n = max(deep, key=lambda k: k[0]) if _ % 2 else min(deep, key=lambda k: k[0]); q = q-n*e
+    return q
+
+
+def rb_root(mb, tree, P_, r0, r1, seed=0, lead=0):
+    """Radice tonda posata sulla pietra: i punti si appoggiano alla roccia vicina, poi si distendono."""
+    S = random.Random(4000+seed); length = sum((b-a).length for a, b in zip(P_, P_[1:])); m = max(L3(9, 5, 3), round(length/L3(.20, .42, .62)))
+    path = st_path(P_, m); Q, N, W = [], [], []
     for i, q in enumerate(path):
-        t = i/m
-        rr = lerp(r0, r1, t**.85)*(1+.13*n3((i*rough_len/m*2.6, seed, 2), 1.))*(1+.35*max(0., 1-t/.18))
-        p, n = rb_surface(tree, q.x, q.y, max(0., q.z))
-        lift = rr*.48+.025
-        if sink[0]: lift -= (rr*1.5+.04)*max(0., 1-t/.09)                    # nasce da dentro la roccia
-        if sink[1] and q.y < .3: lift -= (rr*1.3+.05)*rk_smooth(.82, 1., t)   # la punta entra nel terreno
-        side = n.cross(Vector((0, 0, 1))); wig = .045*n3((t*9., seed*3.1, 5), 1.)*(0 < i < m)
-        Q.append(p+n*lift+(side.normalized()*wig if side.length > .1 else Vector())); N.append(n); W.append(rr)
-    for _ in range(2):
+        t = i/m; rr = lerp(r0, r1, t**.9)*(1+.12*n3((t*length*2.2, seed, 2), 1.)); hit = tree.find_nearest(q)
+        d = q-hit[0]; n = hit[1].normalized(); n = d.normalized() if d.dot(n) > .03 and d.length > .03 else n
+        on = q.z > .16 and d.length < .8
+        if on: q = hit[0]+n*rr*.62
+        else: n = (n*.3+Vector((0, 0, 1))).normalized()
+        if 0 < i < m: s_ = n.orthogonal().normalized(); q = q+s_*.035*n3((t*length*1.9, seed*3.1, 5), 1.)
+        Q.append(q); N.append(n); W.append(rr)
+    if lead: Q[0] = P_[0]
+    for _ in range(L3(3, 2, 1)):
         Q[1:-1] = [Q[i]*.5+(Q[i-1]+Q[i+1])*.25 for i in range(1, m)]
         N[1:-1] = [(N[i]*2+N[i-1]+N[i+1]).normalized() for i in range(1, m)]
-    rb_tube(mb, S, Q, N, W, seed)
-    return Q, W
+    for _ in range(L3(2, 1, 1)):
+        for i in range(1, m):
+            if Q[i].z > .12: Q[i] = rb_out(mb.solids, Q[i], W[i]*L3(.62, 1., 1.2))
+        Q[1:-1] = [Q[i]*.6+(Q[i-1]+Q[i+1])*.2 for i in range(1, m)]
+    for i in range(1, m):
+        if Q[i].z > .12: Q[i] = rb_out(mb.solids, Q[i], W[i]*L3(.45, .8, 1.1))
+    rb_tube(mb, S, Q, N, W, seed); return Q, W
 
 
 def rb_tube(mb, S, Q, N, W, seed):
-    """Tubo liscio a sezione leggermente schiacciata contro la pietra; corteccia a fibre nel colore."""
-    m = len(Q)-1; n = L3(8, 4, 3) if W[0] > .11 else L3(5, 3, 3)
-    base = hx('#86401F'); vs, cs, us = [], [], []; dist = 0.; tw = S.uniform(-.55, .55); o = getattr(mb, 't', None); mb.t = None
+    """Sezione a coste, appena schiacciata contro la pietra; corteccia a fibre nel colore."""
+    m = len(Q)-1; n = L3(9, 5, 3) if W[0] > .13 else L3(7, 4, 3)
+    base = hx('#6E351C'); vs, cs, us = [], [], []; dist = 0.; tw = S.uniform(-.5, .5); o = getattr(mb, 't', None); mb.t = None
     for i, p in enumerate(Q):
         d = (Q[min(i+1, m)]-Q[max(i-1, 0)]).normalized()
         up = N[i]-d*N[i].dot(d); up = up.normalized() if up.length > 1e-4 else d.orthogonal().normalized()
         side = d.cross(up)
         if i: dist += (p-Q[i-1]).length
-        rr = W[i]
         for k in range(n+1):
             a = 6.283*(k % n)/n+dist*tw
-            rib = n3((math.cos(a)*2.3, math.sin(a)*2.3, dist*.7+seed), 1.)
-            g = 1+.10*rib
-            low = math.sin(a)                                                # -1 = contro la pietra
-            wide = 1.12+.20*max(0., -low); high = .90
-            vs.append(p+(side*math.cos(a)*wide+up*math.sin(a)*high)*rr*g)
-            v = vs[-1]
-            sh = .93+.42*rib+.14*n3((math.cos(a)*5, math.sin(a)*5, dist*1.6), 1.)+.20*max(0., low)
-            sh *= .55+.45*rk_smooth(-.95, .1, low)                           # ombra dove tocca la pietra
-            sh *= .62+.38*rk_smooth(-.05, .7, v.z)
-            warm = max(0., low)*.16
+            rib = n3((math.cos(a)*2.3, math.sin(a)*2.3, dist*.7+seed), 1.); low = math.sin(a)       # -1 = contro la pietra
+            v = p+(side*math.cos(a)*(1.10+.20*max(0., -low))+up*low*.92)*W[i]*(1+.34*rib); vs.append(v)
+            sh = .90+1.05*rib+.16*n3((math.cos(a)*5, math.sin(a)*5, dist*1.6), 1.)+.20*max(0., low)
+            sh *= .50+.50*rk_smooth(-.95, .1, low)                           # ombra dove tocca la pietra
+            sh *= .60+.40*rk_smooth(-.05, .6, v.z); warm = max(0., low)*.16
             cs.append((min(1, base[0]*sh*(1+warm)), min(1, base[1]*sh*(1+warm*.8)), min(1, base[2]*sh)))
             us.append(uv(CLEAN, tri_wave(dist*.35), .08+.84*k/n))
-    F = [(i*(n+1)+k, i*(n+1)+k+1, (i+1)*(n+1)+k+1, (i+1)*(n+1)+k) for i in range(m) for k in range(n)]
-    vs += [Q[0], Q[-1]+(Q[-1]-Q[-2]).normalized()*W[-1]*1.6]; us += [us[0]]*2; cs += [cs[0], cs[-1]]; e = m*(n+1)
-    mb.add(vs, F+[(k+1, k, len(vs)-2) for k in range(n)]+[(e+k, e+k+1, len(vs)-1) for k in range(n)], us, cs, smooth=True); mb.t = o
+    F = [(i*(n+1)+k, (i+1)*(n+1)+k, (i+1)*(n+1)+k+1, i*(n+1)+k+1) for i in range(m) for k in range(n)]
+    vs += [Q[0], Q[-1]+(Q[-1]-Q[-2]).normalized()*W[-1]*1.6]; us += [us[0], us[-1]]; cs += [cs[0], cs[-1]]; e = m*(n+1)
+    mb.add(vs, F+[(k, k+1, len(vs)-2) for k in range(n)]+[(e+k+1, e+k, len(vs)-1) for k in range(n)], us, cs, smooth=True); mb.t = o
 
 
-# (punti (angolo, quota, distanza a terra), raggio iniziale, raggio di punta)
-RB_ROOTS = (
-    # grande radice di traverso sul fronte, dalla spalla sinistra al piede destro
-    (((-160, 3.05), (-128, 2.9), (-108, 2.45), (-90, 1.95), (-72, 1.7), (-60, 1.15), (-44, .7), (-34, .28, .18), (-27, .06, .65), (-16, -.02, 1.15)), .33, .035),
-    # montante che s'intreccia sul fronte sinistro
-    (((-145, 3.15), (-124, 2.55), (-134, 1.95), (-115, 1.45), (-118, .9), (-103, .45), (-96, .12, .3), (-86, -.06, .75)), .22, .03),
-    # fianco sinistro
-    (((-178, 2.95), (-160, 2.35), (-148, 1.6), (-156, .95), (-146, .4, .1), (-152, .06, .55), (-166, -.07, .95)), .23, .03),
-    # corona: scavalca la cima e scende a destra
-    (((165, 2.6), (-170, 3.05), (-120, 3.2), (-75, 2.85), (-38, 2.6), (-8, 2.05), (8, 1.25), (-4, .55), (6, .06, .35), (14, -.08, .7)), .20, .03),
-    # retro
-    (((150, 3.1), (110, 2.55), (98, 1.7), (116, .95), (104, .35, .1), (96, .03, .55), (84, -.08, .9)), .23, .03),
-    (((180, 2.8), (158, 2.0), (170, 1.15), (150, .45, .1), (140, -.07, .65)), .17, .025),
-    (((70, 3.0), (48, 2.2), (58, 1.3), (38, .55), (46, -.07, .6)), .18, .025),
-)
-# biforcazioni: (radice madre, frazione lungo la madre, punti successivi, raggio in proporzione alla madre)
-RB_FORKS = (
-    (0, .28, ((-72, 2.3), (-52, 2.05), (-42, 1.55), (-20, 1.2), (-22, .65)), .55),
-    (0, .60, ((-66, .85), (-78, .45), (-68, .12, .25), (-58, -.07, .6)), .62),
-    (0, .78, ((-24, .2, .25), (-6, .03, .65), (4, -.07, .9)), .70),
-    (1, .42, ((-100, 1.9), (-84, 1.35), (-92, .8), (-80, .4)), .55),
-    (1, .72, ((-126, .4), (-128, .1, .3), (-120, -.07, .65)), .70),
-    (2, .55, ((-132, 1.05), (-126, .65), (-134, .2)), .55),
-    (3, .30, ((-108, 2.8), (-95, 2.55), (-99, 2.05)), .5),
-    (4, .50, ((128, 1.2), (134, .5), (126, -.06, .5)), .6),
-)
+def rb_skirt(mb, R, tree):
+    """Terriccio e muschio addossati al piede: un bordo basso e irregolare che chiude il contatto col terreno."""
+    S = st_sub(R); n = L3(46, 20, 11); V, cs, us = [], [], []; sd = 17.3; soil = hx('#4A3420'); moss = [hx(q) for q in ST_MOSS]
+    for i in range(n):
+        a = 6.283*i/n; d = Vector((math.cos(a), math.sin(a), 0)); h = tree.ray_cast(d*4+Vector((0, 0, .10)), -d, 4.)
+        r = 4-h[3] if h[0] is not None else 1.6
+        w = n3((d.x*2.2, d.y*2.2, sd), 1.); g = rk_smooth(-.25, .3, n3((d.x*1.7, d.y*1.7, sd+4), 1.))
+        for r_, z, k in ((r-.16, .13+.16*w, .75), (r+.06+.06*w, .07+.07*w, 1.), (r+.26+.24*w, -.06, .7)):
+            p = d*r_; p.z = z; V.append(p); q = min(1., max(0., g+.5*n3(p*3.1, 1., 7))); cs.append(tuple(c*k for c in mix3(soil, moss[1] if z > .05 else moss[0], q)))
+            us.append(uv(S_PAINT[0], tri_wave(p.x*.9), tri_wave(p.y*.9)))
+    F = [(i*3+j, i*3+j+1, ((i+1) % n)*3+j+1, ((i+1) % n)*3+j) for i in range(n) for j in range(2)]
+    mb.add(V, F, us, cs, smooth=True)
 
 
 def forest_rock_rooted_boulder(R):
-    """Masso di scisto poliedrico abbracciato da radici di cedro."""
-    mb = MB()
-    B = [rb_stone(mb, R, (0, 0, 1.4), (1.64, 1.45, 2.0), 14, moss=.56, hang=.3)]
-    B.append(st_rock(mb, R, (.75, .25, -.1), (1.3, 1.4, 1.5), rz=-25, cuts=9, moss=.7)); st_rock(mb, R, (-1.1, -.55, -.1), (.8, .8, .7), rz=40, cuts=7, moss=.8)
+    """Affioramento di scisto spaccato, a banchi inclinati, stretto dalle radici di un cedro."""
+    mb = MB(); pieces, hulls = rb_blocks(R); mb.solids = solids = [rb_solid(p[0]) for p in pieces]
+    for p in pieces: st_bvh(mb, p[0])
     tree = st_tree(mb)
-    mains = [rb_root(mb, tree, P_, r0, r1, seed=i*7+1) for i, (P_, r0, r1) in enumerate(RB_ROOTS)]
-    for j, (parent, t, pts, k) in enumerate(RB_FORKS):
-        if (C.lod == 2 and j % 2) or (C.lod == 1 and j % 3 == 2): continue
-        Q, W = mains[parent]; i = round(t*(len(Q)-1)); p = Q[i]
-        start = (math.degrees(math.atan2(p.y, p.x)), p.z, 0.)
-        first = pts[0]; delta = (first[0]-start[0]+180) % 360-180               # stesso giro dell'angolo
-        start = (first[0]-delta, start[1], 0.)
-        rb_root(mb, tree, (start,)+pts, W[i]*k*1.05, .016, sink=(False, True), seed=100+j)
-    st_grass(mb, R, [(-1.5, -1.0), (-.6, -1.6), (.55, -1.6), (1.6, -.95), (-1.75, .3), (1.75, .45)], 1.1); st_ferns(mb, R, [(-1.65, -.65, 0, .55), (.35, -1.6, 0, .38)])
-    st_leaves(mb, R, -2.0, 2.2, -2.1, -1.0, 30)
-    return mb, B
+    for i, p in enumerate(pieces): rb_facets(mb, p, tree, solids, i)
+    done = []
+    for i, (mother, pts, r0, r1) in enumerate(RB_ROOTS):
+        if (C.lod == 2 and i > 4) or (C.lod == 1 and i > 7): done.append(None); continue
+        P_ = [Vector(p) for p in pts]
+        if mother is not None:
+            Q, W = done[mother]; k = max(1, min(range(len(Q)), key=lambda j: (Q[j]-P_[0]).length)-1); P_ = [Q[k-1].lerp(Q[k], .3)]+P_; r0 = min(r0, W[k]*.9)
+        done.append(rb_root(mb, tree, P_, r0, r1, seed=i*7+1, lead=mother is not None))
+    rb_skirt(mb, R, tree)
+    st_grass(mb, R, [(-1.7, -1.15), (.95, -1.6), (-.75, -1.75), (2.05, -.2), (-2.05, .2), (1.6, 1.3)][:L3(6, 6, 2)], 1.1); st_ferns(mb, R, [(-1.9, -.95, 0, .5), (.35, -1.65, 0, .36), (1.2, 1.75, 0, .42)])
+    st_leaves(mb, R, -2.1, 2.2, -2.2, -1.5, 24)
+    for x0, x1, y0, y1, k in ((-.2, .4, -.5, .8, 10), (.8, 1.8, -.8, .4, 9), (-.8, .2, -1.4, -1.0, 7)):   # foglie rosse sui ripiani, come in tavola
+        st_leaves(mb, R, x0, x1, y0, y1, k, zf=lambda x, y: h[0].z+.10 if (h := tree.ray_cast(Vector((x, y, 5)), Vector((0, 0, -1))))[0] and abs(h[1].z) > .75 else -2.)
+    return mb, [st_world(mb, f) for f in hulls]
 
 
 CEDAR_STONES[RB_NAME] = rk_piece(RB_NAME, forest_rock_rooted_boulder, 9100+1*17)

@@ -127,6 +127,11 @@ void fragment() {
 static var _materials: Dictionary[String, Material] = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_materials.clear()
+
+
 ## A new instance of the model `piece`, painted and with the thin sepia outline.
 static func create(piece: String) -> Node3D:
 	var model: Node3D = (load(MODELS % piece) as PackedScene).instantiate()

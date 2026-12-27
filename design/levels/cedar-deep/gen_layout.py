@@ -26,7 +26,9 @@ import numpy as np
 from PIL import Image
 
 import gen_floor as floor
+import gen_hollow
 import gen_props as props
+import gen_stream
 import gen_water
 import gen_sawmill as sawmill
 import gen_gorge as gorge
@@ -85,11 +87,11 @@ PATHS = {
     "camp_to_watch": dict(kind="trail", pts=[(-60, 120), *gorge.RIM_PATH, gorge.LOG_BRIDGE["b"], (28, 22), (60, -35), (85, -95)]),
     "log_bridge": dict(kind="rope", pts=[gorge.LOG_BRIDGE["a"], gorge.LOG_BRIDGE["b"]]),
     "rope_bridge_2": dict(kind="rope", pts=[(72, -58), (86, -80)]),
-    "watch_to_hollow": dict(kind="trail", pts=[(85, -95), (85.5, -120), (75, -150), (50, -190), (30, -205)]),
+    "watch_to_hollow": dict(kind="trail", pts=[(85, -95), (90.5, -110), (90.5, -124), (84.5, -138), (75, -150), (50, -190), (30, -205)]),
     "dark_approach": dict(kind="trail", pts=[(30, -205), (10, -235), (-5, -265), (-20, -300)]),
-    "pact_return": dict(kind="return", pts=[(-20, -300), (-45, -200), (-60, -80), *gorge.RETURN_PATH, (38, 97), (48, 135), (45, 170), (35, 183), (34.5, 190), (30, 200), (40, 290), (6, 336), (-8, 341), (-20, 352), (-33, 358), village.ROAD[7], village.ROAD[6], village.ROAD[5], village.ROAD[village.HUB]]),
+    "pact_return": dict(kind="return", pts=[(-20, -300), (-45, -200), (-60, -80), *gorge.RETURN_PATH, (38, 97), (48, 135), (45, 170), (35, 183), (34.5, 190), (30, 200), (40, 290), (6, 336), (-8, 341), (-20, 352), (-33, 358), *reversed(village.ROAD[village.HUB:village.NORTH + 1])]),
     "log_slide": dict(kind="slide", pts=[(-60, 120), (-55, 200), (-50, 290), (-47, 358)]),
-    "basajaun_trail": dict(kind="tracking", pts=[(30, 200), (34.5, 190), (36, 176), (62, 175), (130, 190), (230, 160), (330, 100)]),
+    "basajaun_trail": dict(kind="tracking", pts=[(30, 200), (34.5, 190), (36, 176), (56.5, 177), (60, 185.5), (63.8, 188), (68.8, 186.8), (76, 186), (130, 190), (230, 160), (330, 100)]),
     "curupira_trail": dict(kind="tracking", pts=[(-290, 210), (-340, 130), (-345, 40)]),
     "fox_trail": dict(kind="tracking", pts=[(-60, -80), (-170, -110), (-300, -125), (-385, -125)]),
     "mapinguari_trail": dict(kind="tracking", pts=[(120, 380), (210, 340), (290, 300)]),
@@ -121,7 +123,7 @@ POIS = [
     poi("C02b", "Refuge Cistern Notes", "The Refuge", "L", "lore", -175, 455, 5, lore=["Margin notes"], note="Appunti sul muro del rifugio, facoltativi"),
     poi("C03a", "Timber Yard", "Timber Yard", "L", "quest", -28, 390, 40, ["M-05"], ["c5_lord_fell"], ["Fell's tally"], "Il cantiere, tronchi larghi come case. Hub di 5.1 e di 5.7"),
     poi("C03b", "Lord Fell's Table", "Timber Yard", "L", "quest", -23, 398, 8, ["M-05"], ["c5_lord_fell", "c5_yard_reading"], note="Dove il signore conta e dove il giocatore legge ad alta voce (5.7)"),
-    poi("C03c", "Yard Fire (R4)", "Timber Yard", "L", "rest", -24, 409, 6, ["M-05"], note="Riposo del cantiere; viaggio rapido con R1, R2, R3"),
+    poi("C03c", "Yard Fire (R4)", "Timber Yard", "L", "rest", -24.6, 411.6, 6, ["M-05"], note="Riposo del cantiere; viaggio rapido con R1, R2, R3"),
     poi("C03d", "Felled Cedar Row", "Timber Yard", "L", "vista", -5, 350, 10, note="File di cedri abbattuti: scala di cio che e in gioco"),
     poi("C03e", "Fell's Ledger Post", "Timber Yard", "L", "lore", -35, 402, 5, lore=["Fell's tally"], note="Conti dei morti e dei tronchi"),
     poi("C04a", "Storm Road", "Lower Forest", "L", "quest", -105, 312, 18, [], ["a2_storm"], note="Tratto della tempesta (A2): pioggia che indebolisce Wren, senza scontro. Lontano dai picchi"),
@@ -186,7 +188,7 @@ WATCH_RIDGE = dict(
         [(60, -80), (95, -70), (115, -105), (80, -120), (50, -108)])],
     rope_bridges=[dict(a="T1", b="T2"), dict(a="T2", b="T3"), dict(a="T3", b="T4"), dict(a="T4", b="T5")],
     hook_anchors=[dict(x=70, z=-100), dict(x=100, z=-85), dict(x=88, z=-115)],
-    cover=[dict(x=75, z=-75, len=9, yaw=30), dict(x=105, z=-95, len=8, yaw=-40), dict(x=65, z=-115, len=7, yaw=75)],
+    cover=[dict(x=72, z=-76, len=9, yaw=30), dict(x=105, z=-95, len=8, yaw=-40), dict(x=65, z=-115, len=7, yaw=75)],
     entrances=[dict(name="S (sentiero)", x=60, z=-35), dict(name="E ponte di corda 2", x=79, z=-69), dict(name="N (verso Hunter's Hollow)", x=75, z=-150)],
 )
 
@@ -329,6 +331,7 @@ def build_height():
     h = village.shape(X, Z, h, gorge_info["yard_y"])
     h = forest_floor(X, Z, h)
     h = sawmill.shape(X, Z, h)
+    h = gen_water.shape(X, Z, h, RIVER)
     # sorgenti: una piccola conca
     for p in POIS:
         if p["kind"] == "inkwell":
@@ -338,6 +341,11 @@ def build_height():
     pool = next(p for p in POIS if p["id"] == "C10c")
     w = smoothstep(20.0, 6.5, np.hypot(X - pool["x"], Z - pool["z"]))
     h = h * (1 - w) + 34.18 * w
+    # per ultimo il letto a pozze e salti: legge il terreno finito
+    before = h
+    h, _ = gen_stream.shape(X, Z, h, RIVER)
+    gorge_info["stream"] = gen_stream.dress(before, h, RIVER)
+    h = gen_hollow.shape(X, Z, h)
     return X, Z, gorge_info, np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
 
 
@@ -605,7 +613,9 @@ def main():
         inkwells.append(dict(id=ink["id"], scale=ink["scale"], note=ink["note"], x=p["x"], y=p["y"], z=p["z"], r=p["r"],
                              states=dict(alive="inchiostro che si muove piano (D-042)", quiet="fermo: nessuna creatura legata")))
     built = gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS + moss_clearing()
+    stream_boulders, stream_falls = gorge_info.pop("stream")
     water = gen_water.place(h, RIVER)
+    hollow_rills, hollow_falls, _ = gen_hollow.water(h)
     prop_objects, prop_rooms, prop_lamps, machines = props.place(h, built + water, PATHS, RIVER, props.people())
     data = dict(
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
@@ -618,8 +628,8 @@ def main():
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
         gorge=gorge_info, objects=built + water + prop_objects, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps() + prop_lamps, yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
-                sawmill_water=sawmill.water(h), puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF)),
-        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 4.0] for o in water] + floor.walked(),
+                sawmill_water=sawmill.water(h), rills=gen_water.rills(h, RIVER) + hollow_rills, falls=stream_falls + hollow_falls, lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF), banks=gen_stream.banks(RIVER)),
+        trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 3.4, 1] if o["k"] == "forest_root_pool" else [o["x"], o["z"], 4.0] for o in water] + gen_water.wet(h, RIVER) + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,
         arenas=dict(leshy=LESHY_ARENA, sasabonsam=WATCH_RIDGE, humbaba=GREAT_CEDAR_ARENA),
@@ -642,6 +652,8 @@ def main():
             shutil.copy(os.path.join(a.out, name), data_dir)
         with open(os.path.join(data_dir, "cedar_deep_sawmill_boulders.json"), "w", encoding="utf-8") as f:
             json.dump(dict(source="gen_sawmill.py: [modello, x, y, z, giro in gradi, misura]", boulders=sawmill.boulders(h)), f)
+        with open(os.path.join(data_dir, "cedar_deep_stream_boulders.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(source="gen_stream.py: [modello, x, y, z, giro in gradi, misura]", boulders=stream_boulders), f)
     print("ok: %d POI, percorso critico %d m, salita %d m, h min %.1f max %.1f, distanza max da un POI %d m (%s)" % (
         len(pois), data["critical_path_total_m"], sum(c["climb_m"] for c in crit), h.min(), h.max(), worst, where))
 

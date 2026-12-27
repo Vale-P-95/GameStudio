@@ -6,9 +6,11 @@
 class_name PlayerCamera
 extends Node
 
-## How fast a wall takes the room over her shoulder, and gives it back (m/s).
-const ROOM_TAKEN := 6.0
-const ROOM_GIVEN := 1.2
+## Seconds in which a wall takes the room over her shoulder, and gives it back.
+const ROOM_TAKEN := 0.09
+const ROOM_GIVEN := 0.45
+## Seconds in which the follow gets tighter or looser as the camera comes near or goes away.
+const LOOSE_TIME := 0.2
 ## Physics ticks in which the view follows Wren exactly after a snap: her interpolated place is
 ## still the old one in the first of them.
 const SNAP_TICKS := 3
@@ -112,6 +114,8 @@ var aiming := false
 var spring_limit := INF
 ## Highest the camera pivot may go (world height); the ceiling of a room lowers it.
 var ceiling := INF
+## True in a dungeon that has the walls as they are drawn (CameraWalls); the rooms need not say it.
+var drawn_walls := false
 
 ## 0 = normal view, 1 = pulled back for the large creature in `_giant`.
 var giant_blend := 0.0
@@ -149,8 +153,11 @@ var _shelter_ceiling := INF
 var _giant: CreatureData
 var _base_fov := 75.0
 var _focus_left := 0.0
+## How loosely the view follows her now (1 = with all its lag).
+var _loose := 1.0
 ## Room over her shoulder that the walls take away (m).
 var _no_room := 0.0
+var _no_room_speed := 0.0
 ## The view goes to its place at once in the next frame, and until this physics tick.
 var _is_cut := false
 var _cut_until := 0
@@ -395,10 +402,13 @@ func _place(delta: float) -> void:
 		cut = true
 	_last_feet = feet
 	# The nearer the camera, the less it may lag: a step would carry her out of the view.
+	# Not at once: when the arm shortens suddenly the lag would be made up in a single leap.
 	var near := clampf(_arm.length / LOOSE_FROM, 0.15, 1.0)
-	_follow(feet + _offset, 0.0 if cut else delta, near)
-	# The drawn walls are only in the rooms: out in the open nobody pays for asking them.
-	_arm.mask = wall_mask if is_finite(ceiling) else wall_mask & ~CameraArm.DRAWN_LAYER
+	_loose = near if cut else lerpf(_loose, near, 1.0 - exp(-delta / LOOSE_TIME))
+	_follow(feet + _offset, 0.0 if cut else delta, _loose)
+	# The drawn walls are only in closed places: out in the open nobody pays for asking them.
+	var closed := is_finite(ceiling) or drawn_walls
+	_arm.mask = wall_mask if closed else wall_mask & ~CameraArm.DRAWN_LAYER
 	var body := pcam.follow_target as CollisionObject3D
 	if body != null:
 		_arm.exclude = [body.get_rid()]
@@ -429,11 +439,16 @@ func _step_aside(
 	var far := by.length()
 	if far < 0.001:
 		_no_room = 0.0
+		_no_room_speed = 0.0
 		return from
-	var less := far - from.distance_to(_arm.slide(space, from, from + by))
+	var less := far - from.distance_to(_arm.slide(space, from, from + by, true))
 	if delta > 0.0:
-		var pace := ROOM_TAKEN if less > _no_room else ROOM_GIVEN
-		less = move_toward(_no_room, less, pace * delta)
+		var time := ROOM_TAKEN if less > _no_room else ROOM_GIVEN
+		var moved := MovementMath.smooth_damp(_no_room, less, _no_room_speed, time, delta)
+		less = moved.x
+		_no_room_speed = moved.y
+	else:
+		_no_room_speed = 0.0
 	_no_room = less
 	return from + by * clampf(1.0 - less / far, 0.0, 1.0)
 

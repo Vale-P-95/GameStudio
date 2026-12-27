@@ -95,7 +95,7 @@ Nessuna ferita e nessun numero in più: una linea d'oro sul modello e un suono d
 
 **B4. Vedere tutto.** Lock-on che passa tra le parti con lo stick destro, parte sottolineata inclusa; distanza della camera secondo la taglia; arco sul bordo dello schermo per gli attacchi fuori inquadratura, con colore e forma del segnale. La camera per Ḫumbaba più grande è della sessione animazioni e controlli: qui si aggiunge solo la regola per taglia.
 
-**B5. Gruppi equi** (I-137).
+**B5. Gruppi equi** (I-137). Regole e caratteri nel gioco: [scontri-di-gruppo.md](scontri-di-gruppo.md).
 
 - Un solo attacco impegnato alla volta su Wren nelle terre 1-3, due dalla quarta. Chi aspetta gira, si avvicina o fa versi.
 - Chi è fuori schermo ha 0,25 s di preavviso in più, indicatore e suono.

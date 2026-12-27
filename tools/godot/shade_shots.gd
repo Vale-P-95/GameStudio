@@ -2,8 +2,8 @@
 ## Usage: godot --path . --resolution 1280x720 res://tools/godot/shade_shots.tscn -- \
 ##   <out_dir> <view,view> <hour,hour> <mode,mode>
 ## Modes: "base", or techniques joined with "+": horizon, meadow, crown (nodes of the land with
-## `set_enabled(bool)`, named HorizonShadows, MeadowShade, CanopyVolume). "black" paints the leaves
-## black: against "base" it tells which pixels are leaves.
+## `set_enabled(bool)`, see NODES). "black" paints the leaves black: against "base" it tells
+## which pixels are leaves.
 ## Any other word ("off") is "base" again: after a technique it tells whether all is put back.
 ## The view "chioma" stands beside the shade of the lone oak, wherever the sun is;
 ## "chioma_vicino" looks down into it.

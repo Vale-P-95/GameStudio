@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://src/resources/attacks/t_beach_charge.tres" id="9_t_beach_charge"]
 [ext_resource type="Script" path="res://src/data/page_line_data.gd" id="20_line"]
 [ext_resource type="Script" path="res://src/data/creature_data.gd" id="21_data"]
+[ext_resource type="Script" path="res://src/data/group_temper.gd" id="90_temper"]
 
 [sub_resource type="Resource" id="Line_seen"]
 script = ExtResource("20_line")
@@ -32,6 +33,18 @@ text = "It fears those who drain the marsh. Someone stopped it once, and afterwa
 category = 3
 kind = 1
 reveals = Array[StringName]([&"map_hint:thin_flats", &"prompt:tale_action:open_sluices"])
+
+[sub_resource type="Resource" id="Resource_temper"]
+script = ExtResource("90_temper")
+ring = 13.0
+near = 10.0
+boldness = 3.0
+circle = 1.0
+flank = 0.1
+probe = 0.0
+menace = 0.3
+watch = 0.6
+menace_time = 2.0
 
 [resource]
 script = ExtResource("21_data")
@@ -60,3 +73,4 @@ living_flesh = true
 living_give = 1.0
 living_muscle = 0.12
 living_frequency = 1.0
+group_temper = SubResource("Resource_temper")

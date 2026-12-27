@@ -44,8 +44,9 @@ const OFFENCE := 90.0
 const LONGEST_WAIT := 180.0
 ## He is on the ring's side of this distance from the edge when Wren is lost (m).
 const INSIDE := 16.0
-## The mist starts this far from the edge (m), and takes this long to open again (s).
-const MIST_DEPTH := 14.0
+## The mist starts this far from the edge (m), and takes this long to open again (s). Only the last
+## steps: at 14 m it lay on the Storm Road, and whoever walked along the edge saw nothing but grey.
+const MIST_DEPTH := 6.0
 const MIST_OPENS := 2.6
 ## A step longer than this is not a step: Wren rested or travelled (m).
 const TRAVELLED := 8.0
@@ -273,6 +274,7 @@ static func gestures_for(line: String) -> Array:
 func _build(arena: Dictionary) -> void:
 	clues = LeshyClues.create(_world.height_at, center)
 	add_child(clues)
+	clues.follow_sun(_world.sun)
 	stump = Node3D.new()
 	stump.name = "Stump"
 	stump.position = _ground(Vector2(arena["offering_stump"][0], arena["offering_stump"][1]))
@@ -308,7 +310,7 @@ func _build(arena: Dictionary) -> void:
 
 
 func _add_station(text: String, reach: float, at: Vector3, action: Callable) -> Station:
-	var made := Station.create(tr(text), reach)
+	var made := Station.create(text, reach)
 	made.position = at
 	made.used.connect(func(_player: Node3D) -> void: action.call())
 	add_child(made)

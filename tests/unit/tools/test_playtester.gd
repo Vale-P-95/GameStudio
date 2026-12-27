@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 const FindingBook := preload("res://tools/godot/playtester/finding_book.gd")
 const Track := preload("res://tools/godot/playtester/track.gd")
 const ReportWriter := preload("res://tools/godot/playtester/report_writer.gd")
+const VisualIndex := preload("res://tools/godot/playtester/visual_index.gd")
 const MasterList := preload("res://tools/godot/playtester/master_list.gd")
 
 
@@ -110,3 +111,17 @@ func test_master_list_tells_a_repeated_defect_once_for_each_land() -> void:
 	assert_array(rows[0]["places"]).has_size(2)
 	assert_array(rows[2]["lands"]).is_equal(["floe", "narrows"])
 	assert_str(MasterList.headline(rows)).starts_with("3 difetti diversi: 2 critici")
+
+
+func test_visual_index_leaves_out_a_thing_taken_away_by_the_game() -> void:
+	var root: Node3D = auto_free(Node3D.new())
+	add_child(root)
+	var gate := MeshInstance3D.new()
+	gate.mesh = BoxMesh.new()
+	root.add_child(gate)
+	var index := VisualIndex.new()
+	index.build(root, [])
+	assert_int(index.around(Vector3.ZERO, 0.5).size()).is_equal(1)
+	gate.free()
+	assert_int(index.around(Vector3.ZERO, 0.5).size()).is_equal(0)
+	assert_str(index.first_between(Vector3.BACK, Vector3.FORWARD)).is_equal("")

@@ -12,6 +12,8 @@ const LevelWalker := preload("res://tools/godot/level_walker.gd")
 
 const POI_HEIGHT_TOLERANCE := 0.6
 const REST_POINTS := 3
+## Deep water off the sandbar, (x, z).
+const STRAIT := Vector2(-12.0, 80.0)
 
 
 func _ready() -> void:
@@ -39,6 +41,7 @@ func _ready() -> void:
 	if drift > 0.3:
 		problems.append("player does not stand on the terrain (%.2f m off)" % drift)
 	_check_colliders(world, problems)
+	await _check_strait(world, problems)
 	# The ground follows the walker from here on: the hero waits.
 	world.player.process_mode = Node.PROCESS_MODE_DISABLED
 	var walker: LevelWalker = LevelWalker.new(world)
@@ -56,6 +59,17 @@ func _ready() -> void:
 		printerr("PROBLEM: ", problem)
 	print("verify_narrows: ", "OK" if problems.is_empty() else "%d problems" % problems.size())
 	get_tree().quit(0 if problems.is_empty() else 1)
+
+
+## Drops the hero in the middle of the strait: she must float, not stand on its bed.
+func _check_strait(world: NarrowsWorld, problems: PackedStringArray) -> void:
+	world.player.global_position = Vector3(STRAIT.x, world.layout.water_level(), STRAIT.y)
+	for i in 180:
+		await get_tree().physics_frame
+	var depth := world.layout.water_level() - world.player.global_position.y
+	print("in the strait her feet are %.2f m under the water" % depth)
+	if depth > StillmereWater.DEEP_MIN + 0.3:
+		problems.append("the hero walks on the bed of the strait, %.2f m deep" % depth)
 
 
 ## One collider without a finite place breaks the search of the physics engine for everybody.

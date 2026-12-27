@@ -9,12 +9,13 @@ const LIMESTONE := LIMESTONE_DIR + "scrivenhold_limestone_%s.webp"
 const LIMESTONE_TINT := Color(0.86, 0.86, 0.9)
 const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
-## Atlas of the buildings of one land, same layout as the village one (tools land_atlas.py).
-const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s.png"
+## Atlas of the buildings of one land, same layout as the village one (tools land_atlas.py):
+## `albedo`, and `volume` with slope, height and hollows (tools atlas_volume.py).
+const LAND_ATLAS := "res://assets/art/3d/environments/%s/%s_kit/%s_kit_%s"
 ## Atlas of the house kit (fences, dry stone, hay) of Hollow Plains, same layout as hp_house_kit
 ## (tools atlas_house_kit.py).
 const PLAINS_HOUSE_DIR := "res://assets/art/3d/environments/hollow_plains/hollow_plains_house/"
-const PLAINS_HOUSE := PLAINS_HOUSE_DIR + "hollow_plains_house_%s.png"
+const PLAINS_HOUSE := PLAINS_HOUSE_DIR + "hollow_plains_house_%s"
 
 static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
@@ -25,6 +26,13 @@ static var _weather := Vector2.ZERO
 static var _copies: Array[ShaderMaterial] = []
 ## Atlas every kit piece wears while a place is loaded, whatever land it comes from.
 static var _place := ""
+
+
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_cache.clear()
+	_copies.clear()
+	_limestone.clear()
 
 
 ## Tints the bare stone of every kit piece, the ones already made included. Each land sets its own
@@ -58,14 +66,17 @@ static func _dress(made: ShaderMaterial) -> void:
 	# A land atlas would bleach it, so in any other land it keeps the textures of its model.
 	var house := albedo.resource_path.contains("hp_house_kit")
 	if house and land == "hollow_plains":
-		albedo = load(PLAINS_HOUSE % "albedo")
-		relief = load(PLAINS_HOUSE % "relief")
-		orm = load(PLAINS_HOUSE % "orm")
+		albedo = load(PLAINS_HOUSE % "albedo.png")
+		relief = load(PLAINS_HOUSE % "volume.webp")
+		orm = load(PLAINS_HOUSE % "orm.png")
 	elif not house and land != "":
-		albedo = load(LAND_ATLAS % [land, land, land, "albedo"])
-		relief = load(LAND_ATLAS % [land, land, land, "relief"])
+		albedo = load(LAND_ATLAS % [land, land, land, "albedo.png"])
+		relief = load(LAND_ATLAS % [land, land, land, "volume.webp"])
 	made.set_shader_parameter("albedo_atlas", albedo)
 	made.set_shader_parameter("normal_atlas", relief)
+	# The texture of a model is a plain slope map: it holds no height.
+	var deep := relief != null and relief.resource_path.ends_with("volume.webp")
+	made.set_shader_parameter("volume", 1.0 if deep else 0.0)
 	made.set_shader_parameter("orm_atlas", orm)
 
 
@@ -106,6 +117,15 @@ static func inked(material: Material, next: Material) -> Material:
 	return copy
 
 
+## A copy of a kit `material` for a piece that needs values of its own, outline included. It keeps
+## following the stone, the weather and the atlas of the land when it is one of the kit's.
+static func copy_of(material: ShaderMaterial) -> ShaderMaterial:
+	var copy := material.duplicate() as ShaderMaterial
+	if copy.has_meta("kit_key"):
+		_copies.append(copy)
+	return copy
+
+
 ## The grain shader with the textures of `source`; one shared material per source. `land` picks
 ## the atlas of that land ("" keeps the one of the model).
 static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
@@ -141,6 +161,14 @@ static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
 static func soaked(material: ShaderMaterial, amount: float) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial
 	copy.set_shader_parameter("soaked", amount)
+	_copies.append(copy)
+	return copy
+
+
+## A copy of a kit `material` that keeps off `amount` (0..1) of the snow and rime of the place.
+static func swept(material: ShaderMaterial, amount: float) -> ShaderMaterial:
+	var copy := material.duplicate() as ShaderMaterial
+	copy.set_shader_parameter("swept", amount)
 	_copies.append(copy)
 	return copy
 

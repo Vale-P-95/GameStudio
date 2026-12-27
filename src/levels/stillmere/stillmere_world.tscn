@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/levels/atmosphere/water_motion.gd" id="atmo_water"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="atmo_day"]
 [ext_resource type="Script" path="res://src/levels/wildlife/wildlife.gd" id="wild_life"]
+[ext_resource type="Script" path="res://src/levels/life/land_life.gd" id="land_life"]
 
 [node name="StillmereWorld" type="Node3D"]
 script = ExtResource("1_world")
@@ -37,3 +38,7 @@ script = ExtResource("5_wild_man")
 [node name="Wildlife" type="Node3D" parent="."]
 script = ExtResource("wild_life")
 data_path = "res://src/levels/wildlife/data/stillmere_wildlife.json"
+
+[node name="LandLife" type="Node3D" parent="."]
+script = ExtResource("land_life")
+data_path = "res://src/levels/life/data/stillmere_life.json"

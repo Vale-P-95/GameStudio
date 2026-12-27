@@ -6,11 +6,20 @@ class_name HollowPlainsWorld
 extends StillmereWorld
 
 ## Where the domovoj waits [x, z], by the loom.
+const THEME := "res://audio/music/mus_hollow_plains_theme_01.ogg"
+const DAY_BED := "res://audio/ambience/amb_plains_day_01.ogg"
 const DOMOVOJ_SPOT := Vector2(-90.4, 321.4)
 ## Warm cream of the walls and of the ruined keep, the lightest note of the village (concept
 ## hollow-plains-insieme-borgo-sotto-rovina.jpg).
 const STONE_TINT := Vector3(1.58, 1.38, 1.16)
 const DATA_DIR := "res://src/levels/hollow_plains/data/"
+## The hill brook: clear water over earth and stones, a little green, the sky only at a low angle.
+const BROOK_LOOK := {
+	"water_color": Color("#3A5A50"),
+	"light_color": Color("#86A596"),
+	"mirror": 0.8,
+	"clearness": 0.8,
+}
 const OBJECTS_PATH := DATA_DIR + "hollow_plains_objects.json"
 const PEOPLE_PATH := DATA_DIR + "hollow_plains_people.json"
 const TINT_PATH := DATA_DIR + "hollow_plains_tint.png"
@@ -86,6 +95,7 @@ func _prepare_layout() -> void:
 
 func _shape_terrain(heights: Image) -> void:
 	HollowPlainsZones.carve(heights, layout.data.get("carve", []))
+	super._shape_terrain(heights)
 
 
 ## Dry grass on the flat, pale sand on slopes and roads, broken stone in the stream bed and
@@ -167,9 +177,10 @@ func _build_level_content() -> void:
 	for course: Dictionary in layout.data.get("brooks", []):
 		var brook := Brook.new()
 		brook.name = String(course["id"]).to_pascal_case()
-		var look := {"flow": String(course["id"])}
+		var look := BROOK_LOOK.merged({"flow": String(course["id"])})
 		brook.setup(course["pts"], float(course["width_m"]), height_at, look)
 		objects.add_child(brook)
+		ground.run_water(brook)
 		_add_brook_sound(course["pts"])
 	RottenBoard.build(objects, layout.data.get("rotten_boards", []), LAYER_PLAYER_BODY)
 	_build_machines()
@@ -195,6 +206,10 @@ func _add_pool(pool: Dictionary) -> void:
 	var material := StorybookAtmosphere.make_water_material("lake")
 	material.set_shader_parameter("deep_color", Color(String(pool["deep"])))
 	material.set_shader_parameter("shallow_color", Color(String(pool["shallow"])))
+	# Clear at the steps, dark in the middle: the stones of the basin go down out of sight.
+	material.set_shader_parameter("depth_fade", 2.6)
+	material.set_shader_parameter("alpha_shallow", 0.3)
+	material.set_shader_parameter("foam_strength", 0.0)
 	var water := MeshInstance3D.new()
 	water.name = "Pool"
 	water.mesh = plane
@@ -226,12 +241,14 @@ func _build_machines() -> void:
 		add_child(machine)
 
 
-## The wind over the dry grass, with crows far away: the plains have no theme yet.
+## The land's own theme over its ambience (design/audio/identita-musicale.md).
+static func land_audio() -> LandAudio:
+	return LandAudio.create(THEME, DAY_BED)
+
+
+## The theme over the wind in the dry grass, with crows far away.
 func _add_land_bed() -> void:
-	var bed := LandAudio.new()
-	bed.name = "LandAudio"
-	bed.ambience = load("res://audio/ambience/amb_plains_day_01.ogg")
-	add_child(bed)
+	add_child(land_audio())
 	for village: Dictionary in layout.data["villages"]:
 		var centre: Array = village["c"]
 		var spot := LandSpot.new()
@@ -280,6 +297,14 @@ func _add_brook_sound(points: Array) -> void:
 ## Paints the control map of the terrain: stream first, then village squares and fields, and
 ## the roads on top.
 func _paint_ground() -> void:
+	ground.paint_turf(LAYER_GRAVEL)
+	# No grass grows through the water of a basin, and its bed is earth, not prairie.
+	for pool: Dictionary in layout.data.get("pools", []):
+		var corner := Vector2(float(pool["x0"]), float(pool["z0"]))
+		var far := Vector2(float(pool["x1"]), float(pool["z1"]))
+		ground.fill_basin(Rect2(corner, far - corner))
+		var bed_of := [[corner.x, corner.y], [far.x, corner.y], [far.x, far.y], [corner.x, far.y]]
+		ground.paint_area(bed_of, LAYER_DIRT)
 	var stream: Dictionary = layout.data["stream"]
 	# The stream shrank as it dried: cracked mud where the water used to reach, stones in its bed.
 	var bed := float(stream["width_m"])
