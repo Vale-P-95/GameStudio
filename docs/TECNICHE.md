@@ -1363,7 +1363,8 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 | Rodin 2.5 | 38 | 2,3 mm | 2,1 mm | 2,4 mm | 4K | più lentiggini, testa più profonda dell'8%, segni scuri sulla fronte |
 | Hunyuan 3.1 | 22 | 3,4 mm | 3,9 mm | 1,0 mm | 4K | partito dalle viste vecchie: confronto non alla pari |
 
-- **Limiti:** il contorno non dice nulla su occhi e pieghe, che si guardano nelle viste in creta. Una prova sola per generatore.
+- **Lezione (Valerio, 27/12/2026):** per i prossimi modelli si parte da Meshy per la forma e da Tripo per la pelle, nelle versioni più recenti e alla qualità massima, sempre da viste ravvicinate. L'unione delle due in Blender è in lavorazione.
+- **Limiti:** il contorno non dice nulla su occhi e pieghe, che si guardano nelle viste in creta. Una prova sola per generatore e un solo volto: su corpi, creature e oggetti la coppia non è ancora stata provata.
 - **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/testa-quattro-generatori.jpg), [prompt, job e viste](../assets/ai-generated/prompts/wren-presa-testa-2026-12-27.md).
 
 ### Atlante delle ciocche da curve
