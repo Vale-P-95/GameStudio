@@ -1,0 +1,9 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Stand-in for the pieces that other folders provide. Replace through AirFraction.heavy_code.
+float heavy_sigma(vec3 p) {
+	return 0.0;
+}
+
+float sun_through(vec3 p) {
+	return 1.0;
+}

@@ -103,7 +103,7 @@ def forest_tree_platform(R):
     R_ = TP_RO-.10
     gl, gr = Vector((-.44, -(R_*math.sin(math.radians(70))), Z)), Vector((.44, -(R_*math.sin(math.radians(70))), Z))
     runs = [ends[0], [tp_pol(180, R_, Z), tp_pol(197, R_*.965, Z), tp_pol(214, R_, Z), tp_pol(232, R_*.955, Z), tp_pol(250, R_, Z), gl],
-            [gr, tp_pol(290, R_, Z), tp_pol(308, R_*.955, Z), tp_pol(326, R_, Z), tp_pol(343, R_*.965, Z), tp_pol(360, R_, Z)], ends[1]]
+            [gr, tp_pol(290, R_, Z), tp_pol(308, R_*.955, Z), tp_pol(326, R_, Z)], ends[1]]                                       # fra 326 e 360 il varco della passerella
     done = []
     for run in runs:
         for p in run:
@@ -149,16 +149,21 @@ def forest_tree_platform(R):
     tp_crate(mb, R, -1.62, -.42, Z, .56, .44, 8)
     tp_crate(mb, R, -1.58, -.40, Z+.47, .38, .30, -18)
     tp_crate(mb, R, -1.20, -1.30, Z, .44, .34, 34)
-    tp_crate(mb, R, 1.72, -.38, Z, .50, .40, -6)
-    cc_keg(mb, R, 1.24, -1.22, Z, .24, .58)
-    cc_keg(mb, R, 1.66, -.98, Z, .20, .46)
-    cc_keg(mb, R, 1.74, -.40, Z+.44, .15, .32)
+    cc_keg(mb, R, -.98, -2.02, Z, .20, .46)
     if C.lod < 2:
         for k_ in range(3):                      # rotolo di corda
             pts = [Vector((-.62+math.cos(t)*(.24-k_*.035), -1.62+math.sin(t)*(.24-k_*.035), Z+.03+k_*.038)) for t in (6.283*j/L3(16, 8, 6) for j in range(L3(17, 9, 7)))]
             cord(mb, pts, .016, CC_ROPE)
         cp_moss(mb, R, [tp_pol(a, TP_RO-.03, Z-.10) for a in (205, 301)], .10)
-    return mb, [((-.45, -3.62, 0), (.45, -3.02, 1.8))]
+    # piano calpestabile a fasce, casse, corde del parapetto
+    tp_ = lambda a, r=TP_RO-.10: (math.cos(math.radians(a))*r, math.sin(math.radians(a))*r)
+    floor = [((-2.5, -.45, Z-.2), (2.5, .02, Z)), ((-2.35, -.95, Z-.2), (2.35, -.45, Z)), ((-2.1, -1.45, Z-.2), (2.1, -.95, Z)), ((-1.55, -1.95, Z-.2), (1.55, -1.45, Z)), ((-.95, -2.4, Z-.2), (.95, -1.95, Z))]
+    def wall(p, q):
+        """Lastra verticale fra due paletti: il parapetto ferma, non si attraversa."""
+        d = Vector((q[1]-p[1], p[0]-q[0])).normalized()*.05; c = [(p[0]-d.x, p[1]-d.y), (q[0]-d.x, q[1]-d.y), (q[0]+d.x, q[1]+d.y), (p[0]+d.x, p[1]+d.y)]
+        return ('mesh', [(*v, Z) for v in c]+[(*v, Z+1.) for v in c], [(3, 2, 1, 0), (4, 5, 6, 7)]+[(i, (i+1) % 4, 4+(i+1) % 4, 4+i) for i in range(4)])
+    rails = [wall(tp_(a), tp_(b)) for a, b in ((180, 214), (214, 250), (290, 326))]
+    return mb, floor+rails+[((-1.92, -.72, Z), (-1.30, -.12, Z+.8)), ((-1.45, -1.52, Z), (-.95, -1.08, Z+.34))]
 
 
 PLATFORM = {'forest_tree_platform': forest_tree_platform}

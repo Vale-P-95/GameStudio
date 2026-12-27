@@ -1,0 +1,14 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Textures read by the march and by the truth.
+layout(set = 0, binding = 1) uniform sampler2D depth_map;
+layout(set = 0, binding = 2) uniform sampler2D shadow_atlas;
+layout(set = 0, binding = 3) uniform sampler3D noise_map;
+layout(set = 0, binding = 4) uniform sampler2D blue_map;
+layout(set = 0, binding = 7) uniform sampler2D cloud_map;
+layout(set = 0, binding = 8) uniform sampler2D near_map;
+layout(set = 0, binding = 9) uniform sampler2D far_map;
+layout(set = 0, binding = 10) uniform sampler2D near_ground;
+layout(set = 0, binding = 11) uniform sampler2D far_ground;
+layout(set = 0, binding = 12) uniform sampler2D wake_map;
+layout(set = 0, binding = 13) uniform sampler3D heavy_noise;
+layout(set = 0, binding = 14) uniform sampler2D block_map;
