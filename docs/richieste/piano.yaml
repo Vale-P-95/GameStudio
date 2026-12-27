@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-028
-  testo: Porto approvato e telecamera scelta. In lavorazione la testa 3D di Wren e il porto percorribile in Godot.
+  testo: "Il porto grigio si percorre in Godot e aspetta la tua camminata sul PC. In lavorazione la testa 3D di Wren e le luci di mezzogiorno e tramonto."
 
 fasi:
   - nome: Stile e concept
@@ -13,6 +13,8 @@ fasi:
       passi:
         - {testo: Ventuno tavole del porto nuovo, approvate, stato: fatto, link: "https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh"}
         - {testo: Porto in modello grigio e camminata di prova, stato: fatto, link: "https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q"}
+        - {testo: "Porto grigio percorribile in Godot, 15 percorsi provati", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
+        - {testo: La tua camminata nel porto sul PC, stato: in corso}
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
@@ -32,8 +34,11 @@ fasi:
     ambiente:
       titolo: 100 × 100 m finiti
       passi:
+        - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
+        - {testo: "Luce di mezzogiorno e tramonto, poi il mare", stato: in corso}
+        - Primo angolo finito di 10 × 10 m, dopo la camminata
         - Molo, mare, scalinata e una casa con stanza
-        - Luce, acqua, erba e suoni al livello finale
+        - Erba e suoni al livello finale
         - Stessa scena con e senza contorno marrone
     wren:
       titolo: Tavole definitive
@@ -55,6 +60,8 @@ fasi:
       titolo: Modello e scheletro
       passi:
         - {testo: Testa 3D dalla tavola, stato: in corso}
+        - Capelli con gli strumenti gratuiti di Blender, dopo la testa
+        - "Corpo: Higgsfield o Blender, da decidere insieme"
         - Pezzi separati, maglia pulita, texture 4K
         - Scheletro nuovo con torsione e correzioni
         - Confronto con le tavole dentro Godot
