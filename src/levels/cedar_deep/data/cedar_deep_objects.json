@@ -166,6 +166,13 @@
   "forest_great_ring_west": {"kit": "forest_great_ring_west", "shape": "", "size": [13.6, 2.3, 13.7], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [30, 80]},
   "forest_great_ring_east": {"kit": "forest_great_ring_east", "shape": "", "size": [13.6, 2.3, 13.7], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [30, 80]},
   "forest_rope_bridge_16": {"kit": "forest_rope_bridge_16", "shape": "", "size": [19.6, 1.7, 3.3], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [30, 80]},
-  "forest_great_spiral_11": {"kit": "forest_great_spiral_11", "shape": "", "size": [11.7, 12.7, 6.2], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [30, 80]}
+  "forest_great_spiral_11": {"kit": "forest_great_spiral_11", "shape": "", "size": [11.7, 12.7, 6.2], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [30, 80]},
+  "forest_gatehouse": {"kit": "forest_gatehouse", "shape": "", "size": [12.5, 11.4, 9.2], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [35, 90], "building": true},
+  "forest_beacon_tower": {"kit": "forest_beacon_tower", "shape": "", "size": [15.9, 18.4, 15.7], "collide": "kit", "visible_to": 600, "shadow": true, "steps": [35, 90], "building": true},
+  "forest_beacon_stump": {"kit": "forest_beacon_stump", "shape": "", "size": [26.1, 8.0, 26.3], "collide": "kit", "visible_to": 450, "shadow": true, "steps": [50, 120]},
+  "forest_root_grotto": {"kit": "forest_root_grotto", "shape": "", "size": [15.2, 9.5, 16.5], "collide": "kit", "visible_to": 450, "shadow": true, "steps": [45, 110]},
+  "forest_gate_banners": {"kit": "forest_gate_banners", "shape": "", "size": [8.3, 6.0, 1.1], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+  "forest_spring_wall": {"kit": "forest_spring_wall", "shape": "", "size": [6.9, 1.6, 3.1], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]},
+  "forest_spring_shelter": {"kit": "forest_spring_shelter", "shape": "", "size": [7.1, 4.7, 5.8], "collide": "kit", "visible_to": 300, "shadow": true, "steps": [22, 60]}
  }
 }

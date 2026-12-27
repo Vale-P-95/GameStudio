@@ -1949,11 +1949,53 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "The Floe"
 
+msgid "UI.TRAVEL.LAND.WYRMCREST"
+msgstr "Wyrmcrest Castle"
+
+msgid "UI.TRAVEL.LAND.WYRMCREST_DEEP"
+msgstr "Wyrmcrest Bilges"
+
 msgid "UI.TRAVEL.LAND.NARROWS"
 msgstr "The Narrows"
 
 msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
 msgstr "Scrivenhold"
+
+msgid "UI.PASSAGE.road_stillmere"
+msgstr "{key}: follow the causeway to the castle"
+
+msgid "UI.PASSAGE.gate_stillmere"
+msgstr "{key}: go down to the causeway"
+
+msgid "UI.PASSAGE.road_castle"
+msgstr "{key}: take the road to Stillmere"
+
+msgid "UI.PASSAGE.boat_stillmere"
+msgstr "{key}: take the boat to the castle"
+
+msgid "UI.PASSAGE.boat_castle"
+msgstr "{key}: take the boat to Stillmere"
+
+msgid "UI.PASSAGE.door_ropes"
+msgstr "{key}: go down into the bilges"
+
+msgid "UI.PASSAGE.door_warden"
+msgstr "{key}: go down into the bilges"
+
+msgid "UI.PASSAGE.door_landing"
+msgstr "{key}: go out to the quay"
+
+msgid "UI.TRAVEL.REFUGE.road_stillmere"
+msgstr "The road to Stillmere"
+
+msgid "UI.TRAVEL.REFUGE.road_castle"
+msgstr "The causeway"
+
+msgid "UI.TRAVEL.REFUGE.boat_stillmere"
+msgstr "The village pier"
+
+msgid "UI.TRAVEL.REFUGE.boat_castle"
+msgstr "The castle quay"
 
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Reading Fire"
@@ -2308,6 +2350,18 @@ msgstr "Eight Vales beam mallet"
 
 msgid "Floe beam mallet"
 msgstr "Floe beam mallet"
+
+msgid "Cedar Deep marking maul"
+msgstr "Cedar Deep marking maul"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Hollow Plains coulter blade"
+
+msgid "Narrows line-caster"
+msgstr "Narrows line-caster"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Scrivenhold parted dividers"
 
 msgid "Stillmere binder's mallet"
 msgstr "Stillmere binder's mallet"

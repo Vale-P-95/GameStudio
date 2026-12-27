@@ -78,6 +78,9 @@ al 67% sono quelli imparati al 50%: impararli apposta può dare qualcosa in più
 `python tools/audit/gpu_cost_map.py --godot <godot> --land hollow_plains --views borgo_alto,arrivo,prato --size 2560x1440 --rounds 3 --only rebuild --out <cartella>`.
 Dà millisecondi e memoria video di FSR 1, FSR 2 e tecnica nostra al 67% e al 50%, contro il disegno di oggi.
 
+Prima misura sul PC (PR 888, 27/12, GTX 1660 Super, QHD, Cedar Deep), tecnica nostra al 50% con i numeri di prima: villaggio 25,53 → 19,23 ms,
+torrente 18,51 → 12,90. Mancano la versione con i numeri imparati, il 67% e il confronto con FSR 2.
+
 ## Prova della seconda idea: togliere letture al terreno
 
 **Che cosa legge oggi.** Colorando ogni punto secondo le letture di texture, il terreno delle Pianure ne fa in media da 7 a 11, anche

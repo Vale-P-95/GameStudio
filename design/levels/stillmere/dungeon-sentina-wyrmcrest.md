@@ -168,6 +168,16 @@ Ancora segnaposto: boss, kappa, fiato di febbre e sfiatatoi, barca di ritorno so
 - Differenze dalla scheda di sezione 7, da rifinire: niente nebbia dalla grata, la fase 1 non si accorcia con le tacche, mancano suoni e animazioni della rottura. La scelta di sezione 8 resta da approvare.
 - Prove: `test_sentina_boss.gd` (7 casi) e il percorso completo. Evidenza: `production/qa/evidence/levels/sentina-boss-gola.jpg`.
 
+### Come ci si arriva da Stillmere (27/12/2026)
+
+| Passaggio | Da | A | Come |
+|---|---|---|---|
+| Strada della rocca | Dove la strada di Stillmere lascia l'acqua, ai piedi della rupe | Inizio della strada sull'acqua, davanti al castello | a piedi, con la pagina del viaggio |
+| Barca | Pontile del villaggio | Banchina destra, dove è legata la chiatta | in barca, con la pagina del viaggio |
+| Porte delle torri d'acqua | Banchina sinistra e banchina destra | Porta dell'approdo della Sentina | una porta, schermo scuro |
+
+Chi supera l'inizio della strada e sale fino alla rocca vista da lontano trova lì lo stesso passaggio. Le porte del cortile e del mastio restano chiuse. Nessuna scena nuova: i passaggi sono sempre aperti, mentre nel gioco completo seguiranno M-03 e il capitolo 9 (§2). Dati: `src/levels/travel/data/passages.json`.
+
 ### Porto e cortile (25/12/2026, tavole 329 e 330)
 
 Sponda e cortile ovest sono rifatti sulle tavole approvate da Valerio il 25/12, con la sua condizione: ogni elemento deve funzionare davvero. Prima di modellare, per ogni pezzo:

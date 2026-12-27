@@ -52,6 +52,8 @@ SKY = np.array([150.0, 180.0, 215.0])
 SUN = np.array([0.45, 0.75, 0.48]) / np.linalg.norm([0.45, 0.75, 0.48])
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 SPRAYS, FINER = "M_HP_Leaves_", 8  # le chiome a rametti: l'atlante lo mette il gioco (kit_library.gd), qui si legge a pezzetti
+BARK = "M_HP_Bark_"
+SPREAD = np.array([(i + 1 / 3, j + 1 / 3, FINER - i - j - 2 / 3) for i in range(FINER) for j in range(FINER - i)]) / FINER  # punti sparsi su una faccia
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
 
@@ -70,6 +72,11 @@ def _picture(path):
 def sprays(name):
     """L'atlante di un materiale a rametti, o None se il materiale e' un altro."""
     return f"{ROOT}/trees/textures/tree_{name.removeprefix(SPRAYS)}_leaves.png" if name.startswith(SPRAYS) else None
+
+
+def bark(name):
+    """La corteccia che il gioco mette su un materiale M_HP_Bark_<nome> (kit_library.gd), o None: nel .glb c'e' solo un segnaposto."""
+    return f"{ROOT}/trees/textures/bark/tree_bark_{name.removeprefix(BARK)}_albedo.webp" if name.startswith(BARK) else None
 
 
 def _painted(corners, normals, uv, light, path):
@@ -121,12 +128,17 @@ def load(path, beside=None):
             if "COLOR_0" in a and "Bark" not in m.get("name", ""):  # sulle cortecce i colori dicono quanto le muove il vento
                 c = values(a["COLOR_0"])[t]
                 tint[..., : c.shape[-1]] *= c
+            elif "COLOR_0" in a and bark(m.get("name", "")):  # verde: ombra nelle pieghe, come in storybook_bark.gdshader
+                tint[..., :3] *= 0.62 + 0.38 * values(a["COLOR_0"])[t][..., 1:2]
             if "baseColorTexture" in surface and "TEXCOORD_0" in a:
                 image = info["images"][info["textures"][surface["baseColorTexture"]["index"]]["source"]]
-                pic = _picture(os.path.normpath(os.path.join(beside or os.path.dirname(path), image["uri"]))) if "uri" in image else None
+                coat = bark(m.get("name", "")) or ("uri" in image and os.path.normpath(os.path.join(beside or os.path.dirname(path), image["uri"])))
+                pic = _picture(coat) if coat else None
                 if pic is not None:
                     uv = values(a["TEXCOORD_0"])[t]
                     out_uv = np.concatenate([uv, uv.mean(1, keepdims=True)], 1)
+                    if bark(m.get("name", "")):  # una faccia larga copre molte placche: conta la media, non quattro punti
+                        out_uv = np.einsum("sv,tvc->tsc", SPREAD, uv)
                     px = pic[(out_uv[..., 1] % 1 * pic.shape[0]).astype(int) % pic.shape[0], (out_uv[..., 0] % 1 * pic.shape[1]).astype(int) % pic.shape[1]]
                     tint[..., :3] *= px.mean(1)[:, None, :3]
             if m.get("alphaMode", "OPAQUE") == "OPAQUE":
@@ -280,6 +292,8 @@ def textures(folder):
             image = info["images"][info["textures"][base["index"]]["source"]] if base else {}
             if sprays(m.get("name", "")):
                 found.add(os.path.relpath(sprays(m["name"]), f"{HERE}/../../.."))
+            if bark(m.get("name", "")):
+                found.add(os.path.relpath(bark(m["name"]), f"{HERE}/../../.."))
             if "uri" in image:
                 found.add(os.path.relpath(os.path.join(folder, image["uri"]), f"{HERE}/../../.."))
     return found
@@ -367,7 +381,7 @@ def earlier(folder, steps, commit):
             with open(path, "wb") as out:
                 subprocess.run(["git", "lfs", "smudge"], cwd=home, input=old.stdout, stdout=out, check=True)
             models.append(model(path, folder))
-    return sum(weight(compare(models[i], models[i + 1], away)) for i, away in list(enumerate(steps))[: len(models) - 1])
+    return sum(weight(compare(models[i], models[i + 1], away)) for i, away in list(enumerate(steps))[: max(0, len(models) - 1)])
 
 
 def main():

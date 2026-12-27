@@ -9,6 +9,11 @@ signal chosen(refuge: Dictionary)
 
 ## A refuge closer than this to Wren is the one she is at (m).
 const HERE := 12.0
+## The scenes of the castle are not named after their land.
+const CASTLE_LANDS: Dictionary[String, String] = {
+	LandPassages.CASTLE: "UI.TRAVEL.LAND.WYRMCREST",
+	LandPassages.BILGE: "UI.TRAVEL.LAND.WYRMCREST_DEEP",
+}
 
 var _refuges: Array[Dictionary] = []
 var _stores: Stores
@@ -35,7 +40,8 @@ func _ready() -> void:
 	layer = 6
 	var column := MenuSheet.build(self, Color(0.0, 0.0, 0.0, 0.35), "UI.TRAVEL.TITLE", 760)
 	var purse := tr("UI.TRAVEL.PURSE").format({"fare": _fare, "coins": _stores.coins})
-	column.add_child(UiKit.label(purse, 28))
+	column.add_child(MenuStyle.label(purse, 28, MenuStyle.CREAM_SOFT))
+	column.add_child(MenuSheet.spacer(20))
 	for refuge in _refuges:
 		var button := MenuSheet.button(column, name_of(refuge), choose.bind(refuge))
 		# Disabled buttons keep the focus, so a pad never loses its place.
@@ -61,6 +67,8 @@ func name_of(refuge: Dictionary) -> String:
 
 ## Translation key of the land at `scene_path`.
 static func land_key(scene_path: String) -> String:
+	if CASTLE_LANDS.has(scene_path):
+		return CASTLE_LANDS[scene_path]
 	return "UI.TRAVEL.LAND." + scene_path.get_file().trim_suffix("_world.tscn").to_upper()
 
 

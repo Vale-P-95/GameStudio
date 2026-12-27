@@ -39,9 +39,9 @@ PAD = 2.6                   # raggio delle teste di sponda che reggono il ponte
 # Ponte di corda: 20 m fra le passerelle ad anello di due cedri. Salite a chiocciola da 6 m: due a ovest, una a est.
 ROPE_CEDARS = [(-16.4, 24.2), (8.4, 4.8)]
 # Cedri che incorniciano la gola come nella tavola: accanto alla cengia, sopra la scala, sul fondo.
-CEDARS = [(-4.3, 66.0), (31.5, 35.5), (37.0, 60.0), (27.0, -1.0), (-28.5, 40.0), (-16.0, 84.0), (1.0, 104.0)]
+CEDARS = [(-4.3, 66.0), (33.8, 34.4), (37.0, 60.0), (27.0, -1.0), (-28.5, 40.0), (-16.0, 84.0), (1.0, 104.0)]
 # Giro di ogni cedro: le radici del modello arrivano a 8,8 m e il taglio alla loro base (2,2 m sotto il piede) deve restare nel terreno.
-CEDAR_TURN = {(-16.4, 24.2): 300, (8.4, 4.8): 30, (-4.3, 66.0): 40, (31.5, 35.5): 175, (37.0, 60.0): 115, (27.0, -1.0): 5, (-28.5, 40.0): 300, (-16.0, 84.0): 30,
+CEDAR_TURN = {(-16.4, 24.2): 300, (8.4, 4.8): 30, (-4.3, 66.0): 40, (33.8, 34.4): 20, (37.0, 60.0): 115, (27.0, -1.0): 5, (-28.5, 40.0): 300, (-16.0, 84.0): 30,
               (1.0, 104.0): 65}
 ROOT_SLOPE, ROOT_FILL = 0.28, 2.6      # pendenza del dosso sotto le radici, spessore massimo di terra riportata
 RING_RISE = [12.0, 6.0]
@@ -52,6 +52,7 @@ EAST_RIM = [(16.6, 34.0), LOG_BRIDGE["b"], (17.2, 43.4)]
 RAIL = 3.0                  # passo dei paletti del corrimano di corda
 LANTERNS = [(-0.9, 53.4), (16.6, 38.0), (9.4, 79.0), (15.0, 47.6)]
 CEDAR_PAD = 7.0
+GATEHOUSE, GATEHOUSE_REACH = (26.0, 38.2), 4.5       # portineria ai piedi del cedro (33.8, 34.4), vedi gen_places.py
 ROOTS, ROOT_FROM, ROOT_LENGTH = 9, 5.4, 9.0       # radici per cedro, distanza dall'asse, lunghezza del pezzo
 # Scala nella parete est: due rampe da tre moduli (2,5 m di salita su 4 di pianta) e un pianerottolo.
 STAIR_RISE = 15.0
@@ -275,6 +276,8 @@ def cedar_roots(h, half):
             ya, yb = ground(*a), ground(*b)
             rise = (yb - ya) / (ROOT_LENGTH * size)
             middle = ground((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            if math.dist(a, GATEHOUSE) < GATEHOUSE_REACH:
+                continue                                                # sotto il pavimento della portineria (gen_places.py)
             if abs(rise) > 0.55 or abs(middle - (ya + yb) / 2) > 0.8:
                 continue                                                # finirebbe nel vuoto o sotto terra
             out.append(dict(k="cedar_root", x=round(a[0], 2), z=round(a[1], 2), y=round(ya - 0.05, 2), zone="gorge", s=size,

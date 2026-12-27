@@ -132,6 +132,11 @@ La gola (concept `01-cedar-ponti.jpg`) sta fra il campo e la cresta. Dal ciglio 
 
 **C11d** radura dei ceppi (concept 213, Valerio 23/12/2026): a 27 m dalla strada fra Refuge e Timber Yard, per un sentiero breve. Nove ceppi di cedro con tre tacche d'ascia parallele, un pane sul ceppo grande, tre porte del piccolo popolo del muschio fra le radici di tre cedri e tre stenditoi di erbe. Facoltativa; i pezzi sono in `tools/blender/village_kit/little_folk.py`, la disposizione in `gen_layout.py` (`moss_clearing`).
 
+**Tre luoghi dalle tavole 115, 116 e 117 (27/12/2026).** Oggetti, luci e sentieri in `design/levels/cedar-deep/gen_places.py` (scrive `outposts/luoghi.json`), modelli in `tools/blender/village_kit/late_cedar_gate.py`, `late_cedar_tower.py`, `late_cedar_hollow.py`.
+- **C13a Bridge Watch**, la portineria (tavola 117). Sta sulla spalla est della gola, contro il cedro, fronte alla testa del ponte di tronco. Il guardiano conta chi sale e chi torna: registro sul banco, un piolo per ogni nome, campana. Gli stendardi rossi attraversano il sentiero della guardia e stanno su quando la cresta è chiusa per il sasabonsam. Si entra dai gradini, stanza libera al centro.
+- **C13b House of the Lantern**, la casa del lume (tavola 116). Torre a tetti sovrapposti su un ceppo di cedro largo 12 m, allo stesso piano del villaggio sulle funi. Ci si arriva con un ponte di 18 m dall'anello est, la cui apertura prima dava nel vuoto. Il lume in cima guida chi si perde nel bosco del leshy; dentro resta accesa una lanterna per ogni boscaiolo ancora fuori. Il ceppo è già tagliato da secoli: nessun cedro vivo porta il peso.
+- **C13c Weeping Hollow**, la conca della sorgente (tavola 115). La sorgente C06c corre fino al ciglio, cade per 9 m nella pozza, esce da sud e sparisce fra le radici di un cedro. Tettoia per chi viene a prendere acqua, muretto che la ripara dal vento, grotta di radici con una lanterna tenuta accesa da chi viene a prendere acqua (il ceppo delle offerte sta solo nel cerchio del leshy). È un luogo di riposo. Sentiero dal ritorno del patto allo scivolo dei tronchi, con una lastra sullo scolo. Terreno, acqua e roccia in `gen_hollow.py`.
+
 ### 3.7 Missioni nel livello
 
 | Missione | Dove | Note di livello |

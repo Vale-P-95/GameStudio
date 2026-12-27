@@ -3,12 +3,14 @@
 
 Uso:
   python tools/audit/gpu_cost_map.py --godot <eseguibile> --land hollow_plains \
-      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2] [--only rebuild|ground]
+      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2] [--only rebuild|ground] [--pictures]
   python tools/audit/gpu_cost_map.py --log <registro già salvato> --out <cartella>
 
 Avvia tools/godot/gpu_cost_map.tscn con --gpu-profile, salva il registro in <cartella>/<terra>.log
 e scrive <cartella>/<terra>.md. Il guadagno di una riga è quanto costa quella parte: "tutto" meno
 la vista senza la parte. Le parti si coprono a vicenda, quindi la somma non fa il totale.
+Con --pictures salva in <cartella>/immagini anche le varianti che cambiano l'immagine (foglie con
+bordo netto, bordi e colori separati), da confrontare a occhio con "tutto".
 """
 
 import argparse
@@ -100,6 +102,7 @@ def main():
     parser.add_argument("--size", default="2560x1440")
     parser.add_argument("--rounds", default="2")
     parser.add_argument("--only", choices=["rebuild", "ground"], help="solo i modi di ricostruire o solo il terreno")
+    parser.add_argument("--pictures", action="store_true")
     parser.add_argument("--log")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
@@ -112,7 +115,11 @@ def main():
         command = [args.godot, "--gpu-profile", "--disable-vsync", "--path", str(Path(__file__).parents[2])]
         command += ["--resolution", args.size, "res://tools/godot/gpu_cost_map.tscn"]
         command += ["--", args.land, args.views, args.rounds]
-        command += [args.only] if args.only else []
+        command += [args.only or "all"]
+        if args.pictures:
+            pictures = (out / "immagini").resolve()
+            pictures.mkdir(exist_ok=True)
+            command.append(pictures.as_posix())
         with log.open("w", encoding="utf-8") as sink:
             subprocess.run(command, stdout=sink, stderr=subprocess.STDOUT, check=False)
     lines = log.read_text(encoding="utf-8", errors="replace").splitlines()

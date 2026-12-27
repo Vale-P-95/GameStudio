@@ -58,8 +58,13 @@ func test_melee_weapons_point_forward_from_the_grip() -> void:
 
 
 func test_changing_a_part_goes_back_to_the_parts() -> void:
-	var weapon: Weapon = _weapons()[0].duplicate()
-	weapon.binding = load("res://src/resources/weapons/parts/binding_glue_rope.tres")
+	var other: WeaponPart = load("res://src/resources/weapons/parts/binding_glue_rope.tres")
+	var weapon: Weapon
+	for candidate in _weapons():
+		if candidate.binding != other:
+			weapon = candidate.duplicate()
+			break
+	weapon.binding = other
 	assert_bool(weapon.shows_hero()).is_false()
 
 

@@ -41,30 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_leather": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
-},
 "M_bronze": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
 },
-"M_navycloth": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
-},
 "M_cord": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
-},
-"M_vermilion": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
 },
 "M_jadecloth": {
 "use_external/enabled": true,
@@ -75,6 +60,21 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
+},
+"M_leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+},
+"M_navycloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
+},
+"M_vermilion": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
 }
 }
 }
