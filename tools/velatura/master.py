@@ -40,6 +40,21 @@ def load_sky(zone):
     return maps.reshape(len(frames), side, side), frames
 
 
+def land_of(zone):
+    """The name of the zone without things, or its own."""
+    card = Path(zone, "things.json")
+    return json.loads(card.read_text())["land"] if card.exists() else Path(zone).name
+
+
+def load_land(zone):
+    """The maps of the still land, their axes, and the maps of the things that stand on it."""
+    maps, frames = load_sky(zone)
+    land = land_of(zone)
+    if land == Path(zone).name:
+        return maps, frames, None
+    return load_sky(Path(zone).parent / land)[0], frames, maps
+
+
 def _shorter_step(place, axis):
     """The step to the neighbour nearest in depth: it does not jump over an edge."""
     back = torch.diff(place, dim=axis, prepend=place.narrow(axis, 0, 1))
@@ -141,9 +156,10 @@ def features(place, slope, axes, known, lens):
     return seen
 
 
-def openness(place, slope, maps, frames, bias=0.10, push=0.06):
+def openness(place, slope, maps, frames, things=None, bias=0.10, push=0.06):
     """The open share of the sky at each place (N x 3), weighed as light falls on its slope, and
-    whether the maps hold every side it needs. bias and push in metres, against stains."""
+    whether the maps hold every side it needs. `things` are the maps of what stands on the land.
+    bias and push in metres, against stains."""
     side = maps.shape[-1]
     place = place + slope * push
     light, total = torch.zeros(len(place)), torch.zeros(len(place))
@@ -159,6 +175,8 @@ def openness(place, slope, maps, frames, bias=0.10, push=0.06):
         x0, y0 = (value.floor().long().clamp(0, side - 2) for value in (x, y))
         part_x, part_y = (x - x0).float().clamp(0, 1), (y - y0).float().clamp(0, 1)
         nearest = torch.from_numpy(np.array(maps[index]))
+        if things is not None:
+            nearest = torch.maximum(nearest, torch.from_numpy(np.array(things[index])))
         limit = clip[:, 2] + bias * abs(lens[2, 2])  # depth is reversed: more is nearer the sky
         seen = 0
         for right in (0, 1):

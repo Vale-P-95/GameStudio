@@ -2,15 +2,21 @@
 ##
 ## Usage: godot --path . --rendering-method forward_plus --resolution 1920x1080 \
 ##   res://tools/godot/velatura/compare.tscn -- <land> <out_dir> <zones.json> <mode,mode>
-## Modes: `plain`, `sky_shade`, `baked` (Velatura without its network), `velatura`. The baked
+## Modes: `plain`, `sky_shade`, `baked` (Velatura without its network), `velatura`, which take
+## other values for its knobs as in `velatura+strength=0.6+sky_share=0`. The baked
 ## light of a zone is `<out_dir>/<zone>.baked` (32 bit numbers) with its `.json`. For each
 ## eye it writes `<zone>_<eye>_<mode>.png`, the
 ## darkness handed to the engine (`.shade.f32`) and the depth. A zone with "film": n takes n
-## pictures walking 4 cm at a time, to look for flicker.
+## pictures walking 4 cm at a time, to look for flicker; with "wind": n the eye stands still and the
+## plants move (put `--fixed-fps 30` before the scene, or each picture jumps by seconds). A zone
+## with "things" takes them from things.gd as capture.gd does, and the baked light of its "land".
 extends "res://tools/godot/velatura/capture.gd"
 
 const VelaturaEffect := preload("res://src/rendering/velatura/velatura.gd")
 const STEP := 0.04
+## The light of the sky follows the hour over some frames: taken earlier, the first way of each eye
+## would have more light than the others.
+const SETTLE := 24
 
 
 func _ready() -> void:
@@ -25,6 +31,7 @@ func _ready() -> void:
 				one.queue_free.call_deferred()
 	)
 	await _build_land(args[0])
+	add_child(_things)
 	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	for i in 3:
 		await get_tree().process_frame
@@ -35,6 +42,9 @@ func _ready() -> void:
 	for zone: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(args[2])):
 		# For the darkness alone the light of the land is not needed, and each picture is much quicker.
 		var plain: bool = zone.get("plain", false)
+		_put_things(zone)
+		var wind := zone.has("wind")
+		var count := int(zone.get("wind", zone.get("film", 1)))
 		_world.get("sun").shadow_enabled = not plain
 		get_viewport().debug_draw = (
 			Viewport.DEBUG_DRAW_UNSHADED if plain else Viewport.DEBUG_DRAW_DISABLED
@@ -46,7 +56,7 @@ func _ready() -> void:
 			var start := Vector3(eye[0], _floor(eye[0], eye[2]) + eye[1], eye[2])
 			camera.global_position = start
 			camera.rotation = Vector3(eye[4], eye[3], 0.0)
-			for i in 4:
+			for i in 4 if plain else SETTLE:
 				await get_tree().process_frame
 			for ring in _world.ground.grass:
 				ring.finish()
@@ -60,7 +70,7 @@ func _ready() -> void:
 					continue
 				camera.global_position = start
 				SkyShade.apply(node, SkyShade.new() if mode == "sky_shade" else null)
-				VelaturaEffect.apply(node, _velatura(mode, zone["name"]))
+				VelaturaEffect.apply(node, _velatura(mode, zone.get("land", zone["name"])))
 				if node.compositor == null:
 					node.compositor = Compositor.new()
 				var effects := node.compositor.compositor_effects.filter(
@@ -70,10 +80,11 @@ func _ready() -> void:
 				node.compositor.compositor_effects = effects
 				for i in 2:
 					await get_tree().process_frame
-				for k in int(zone.get("film", 1)):
-					camera.global_position = start + camera.global_basis.x * STEP * k
+				for k in count:
+					if not wind:
+						camera.global_position = start + camera.global_basis.x * STEP * k
 					var path := "%s/%s_%02d_%s" % [args[1], zone["name"], index, mode]
-					if zone.has("film"):
+					if count > 1:
 						path += "_%02d" % k
 					for tap: Object in [_tap, shade_tap]:
 						tap.seen_from = camera.global_transform
@@ -105,10 +116,13 @@ func _ready() -> void:
 
 
 func _velatura(mode: String, zone: String) -> Object:
-	if mode not in ["velatura", "baked"]:
+	var knobs := mode.split("+")
+	if knobs[0] not in ["velatura", "baked"]:
 		return null
 	var effect := VelaturaEffect.new()
-	effect.with_network = mode == "velatura"
+	effect.with_network = knobs[0] == "velatura"
+	for knob in knobs.slice(1):
+		effect.set(knob.get_slice("=", 0), knob.get_slice("=", 1).to_float())
 	var file := "%s/%s.baked" % [OS.get_cmdline_user_args()[1], zone]
 	var card: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(file + ".json"))
 	var corner: Array = card["corner"]

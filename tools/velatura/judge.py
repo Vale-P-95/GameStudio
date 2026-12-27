@@ -5,6 +5,7 @@ Usage: python tools/velatura/judge.py <compare_dir> <zones_dir> [--sheet out.png
 <compare_dir> comes from compare.gd, <zones_dir> from capture.gd. "fit" is the error once the way
 has been stretched to be as deep as the master: a taste for darkness does not count. With --net
 the darkness of Godot is checked against that of the network in PyTorch: they must agree.
+In a zone with things a second row counts only the points whose light they change.
 """
 
 import argparse
@@ -17,12 +18,14 @@ import net
 import numpy as np
 import torch
 import torch.nn.functional as F
+from lesson import LEAST_MOVED
 from master import (
     calm_slopes,
     features,
+    land_of,
     lens_of,
     load,
-    load_sky,
+    load_land,
     openness,
     slopes,
     to_land,
@@ -101,16 +104,22 @@ def main():
         stem = str(path).removesuffix("_plain.json")
         zone = re.sub(r"_\d+$", "", Path(stem).name)
         depth, card = load(f"{stem}_plain")
+        land = land_of(args.zones / zone)
         (x, y), known, place, slope = quarter(stem, depth, card)
         axes, origin = to_land(card)
         lean, _ = calm_slopes(slope, known, axes)
         used = known & (-place[..., 2] < FARTHEST)
         master, held = torch.ones(known.shape), torch.zeros(known.shape, dtype=torch.bool)
-        maps, frames = load_sky(args.zones / zone)
+        maps, frames, things = load_land(args.zones / zone)
         spot = place @ axes + origin
-        master[used], held[used] = openness(spot[used], lean[used], maps, frames)
+        master[used], held[used] = openness(spot[used], lean[used], maps, frames, things)
         if held.sum() < FEWEST_POINTS:
             continue
+        near = torch.zeros_like(held)
+        if things is not None:
+            still, _ = openness(spot[used], lean[used], maps, frames)
+            near[used] = (master[used] - still).abs() > LEAST_MOVED
+            near &= held
         row = [master]
         scores[zone, "nothing"].append(off(torch.ones(int(held.sum())), master[held]))
         for mode in MODES:
@@ -119,8 +128,10 @@ def main():
             shade = darkness(f"{stem}_{mode}", card)[y][:, x]
             row.append(shade)
             scores[zone, mode].append(off(shade[held], master[held]))
+            if near.sum() > FEWEST_POINTS // 10:
+                scores[f"{zone} near the things", mode].append(off(shade[near], master[near]))
         if trained and Path(f"{stem}_velatura.json").exists():
-            light = baked.load(args.pictures / zone)
+            light = baked.load(args.pictures / land)
             print(f"{Path(stem).name}: {agree(trained, f'{stem}_velatura', card, light):.4f} apart")
         rows.append(torch.cat(row, 1))
     print("zone, way: error, fit, likeness, views")

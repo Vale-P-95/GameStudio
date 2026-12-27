@@ -23,7 +23,8 @@ const SEEN_LAYERS := 7
 const FRAME_BYTES := 192
 
 ## What is missing to 1 is the light that comes back from walls and ground where no sky is seen.
-@export_range(0.0, 1.0, 0.05) var strength := 0.8
+## Above 0.6 the grade of the land turns the inside of a barn black at noon and at night.
+@export_range(0.0, 1.0, 0.05) var strength := 0.6
 ## Without the network the light baked for the land is used as it is: cheaper, and softer.
 @export var with_network := true
 ## Above 1 deepens the creases and leaves the open places alone.
@@ -32,8 +33,9 @@ const FRAME_BYTES := 192
 @export_range(0.0, 1.0, 0.05) var on_lights := 0.2
 ## Hue of the light of the sky; its strength comes from the environment.
 @export var sky_hue := Color(0.53, 0.6, 0.79)
-## How much of the plain ambient light of the land gives way to that hue.
-@export_range(0.0, 1.0, 0.05) var sky_share := 0.7
+## How much of the ambient light of the land gives way to that hue. At 0 each hour keeps its own
+## colours, and a picture as large as the screen is saved.
+@export_range(0.0, 1.0, 0.05) var sky_share := 0.0
 @export_range(0.2, 1.5, 0.05) var sky_fill := 0.9
 ## How open the land is where nothing was baked.
 @export_range(0.0, 1.0, 0.05) var open_beyond := 0.85
@@ -196,7 +198,7 @@ func _switch(on: bool) -> void:
 		_environment.get_rid(), on, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, on_lights, 1.0
 	)
 	# The server hides this one from scripts: the resource passes it on at once.
-	_environment.ssil_enabled = on
+	_environment.ssil_enabled = on and sky_share > 0.0
 
 
 ## Rooms put their own environment on the same node, with their own light and occlusion: there the
@@ -298,7 +300,14 @@ func _make(buffers: RenderSceneBuffersRD, whole: Vector2i, grid: Vector2i) -> Di
 			buffers, SCOPE, StringName(step["name"]), half_float, size, maxi(int(step["layers"]), 2)
 		)
 	_texture(buffers, ENGINE_SHADE, FINAL, RenderingDevice.DATA_FORMAT_R8_UNORM, whole, 1)
-	_texture(buffers, ENGINE_BOUNCE, FINAL, half_float, whole, 1)
+	# What falls out of a picture is not written: where it is not used, one point is enough.
+	var glow := whole if sky_share > 0.0 else Vector2i.ONE
+	if (
+		buffers.has_texture(ENGINE_BOUNCE, FINAL)
+		and buffers.get_texture_slice_size(ENGINE_BOUNCE, FINAL, 0) != glow
+	):
+		buffers.clear_context(ENGINE_BOUNCE)
+	_texture(buffers, ENGINE_BOUNCE, FINAL, half_float, glow, 1)
 	return sizes
 
 

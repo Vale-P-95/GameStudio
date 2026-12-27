@@ -48,7 +48,7 @@ quota di cielo scoperto: 0 è identico alla risposta giusta. "Adattato" toglie l
 | Solo luce calcolata prima | 0,098 | 0,097 | 0,079 | 0,078 | 0,74 e 0,72 |
 | **Velatura: luce calcolata prima e rete** | **0,086** | **0,085** | **0,072** | **0,070** | 0,82 e 0,77 |
 
-- **Il salto grande lo fa la luce calcolata prima.** La rete toglie un altro 8-12% di errore: grondaie, pozzo, giunti fra le pietre.
+- **Il salto grande lo fa la luce calcolata prima.** In una terra ferma questa prima rete toglieva un altro 8-12% di errore: grondaie, pozzo, giunti fra le pietre. Quella di oggi toglie di più (sezione seguente).
 - La rete **da sola**, senza griglia, non basta: errore 0,177 contro 0,070 (prova breve, sulle lezioni). Dallo schermo non si può sapere che cosa sta fuori campo.
 - Una rete doppia (33 mila numeri) non fa meglio: 0,069 contro 0,067. Teniamo la piccola.
 - Godot e PyTorch danno gli stessi numeri: differenza media 0,002 su 12 vedute.
@@ -56,9 +56,38 @@ quota di cielo scoperto: 0 è identico alla risposta giusta. "Adattato" toglie l
 **Tremolio camminando** (tre vedute, sei passi di 4 cm, stessi punti del mondo): l'ombra cambia in media di 2,0, 2,9 e 6,2
 su 255, contro 4,4, 5,3 e 9,0 di `SkyShade`. Il caso peggiore è sotto un albero.
 
-[Confronto a immagini](../../../production/qa/evidence/velatura/confronto.jpg): oggi, `SkyShade`, Velatura, nel borgo mai visto.
-
 `SkyShade` resta più ricca nei dettagli minuti (paglia, bordi sottili), ma scurisce anche dove il cielo si vede bene.
+
+## Che cosa sa fare solo la rete
+
+La luce calcolata prima conosce la terra vuota. Wren, i paesani, le creature e gli oggetti spostati non ci sono: la loro ombra
+può metterla solo la rete. L'abbiamo riallenata su 8 zone con loro in scena (334 vedute, 15 minuti sul processore, stessa
+grandezza di prima) e provata in due zone mai viste, con due creature mai viste (mapinguari e kelpie).
+
+Errore sulla quota di cielo, sulle vedute da 480x270 delle lezioni:
+
+| | Solo luce calcolata prima | Con la rete | Errore in meno |
+|---|---|---|---|
+| Borgo, terra ferma | 0,092 | 0,070 | 25% |
+| Campi e rocce, terra ferma | 0,062 | 0,055 | 12% |
+| Borgo, con Wren e creature | 0,120 | 0,087 | 27% |
+| Campi e rocce, con Wren e creature | 0,085 | 0,072 | 15% |
+| **Borgo, solo dove cade la loro ombra** | 0,240 | 0,170 | **29%** |
+| **Campi e rocce, solo dove cade la loro ombra** | 0,183 | 0,122 | **34%** |
+
+- **Dentro Godot**, 16 vedute a 1080p e 6 in QHD: attorno a Wren e alle creature l'errore scende del 27-29% a 1080p e del 26-31% in QHD. In QHD la rete regge senza riallenarla.
+- **Limite:** sotto una creatura grande il suolo resta più chiaro del giusto. La rete vede solo quello che sta nell'inquadratura e smussa.
+- **Piante al vento** (tre vedute ferme, sei passi): sulle cose ferme l'ombra cambia in media di 0,4 su 255 e sulle piante mosse di 10,9; con `SkyShade` 0,6 e 13,7.
+- **Ore del giorno:** quanto cielo si vede non dipende dall'ora, quindi non serve altro allenamento. Serviva invece una taratura. Con i valori di prima (`strength` 0,8 e una tinta del cielo fissa) a mezzogiorno il fienile era quasi nero e la terra perdeva il suo colore. Ora ogni ora tiene i suoi colori (`sky_share` 0), e nel fienile resta circa un terzo della luce di oggi a mezzogiorno e un quinto di notte.
+
+[Confronto a immagini](../../../production/qa/evidence/velatura/confronto.jpg): oggi, sola luce calcolata prima, Velatura, con Wren e creature.
+
+**A occhio la rete si vede poco.** Nell'immagine finita, fra sola luce calcolata prima e rete cambiano in modo percettibile (più di 8
+su 255) dal 2 all'11% dei punti, in tre vedute di mezzogiorno. Fra oggi e la sola luce calcolata prima dal 5 al 16%. La rete è più
+vicina al vero, ma se costa più di circa 0,2 ms conviene tenere solo la luce calcolata prima.
+
+**Un'altra strada da confrontare, non provata:** dare a Wren e alle creature poche sfere o capsule che le seguono e calcolare la loro
+ombra con una formula. Vale anche per ciò che sta fuori campo e potrebbe costare meno della rete, ma non fa grondaie, pozzi e oggetti minuti.
 
 ## Millisecondi: ancora da misurare
 
@@ -95,11 +124,10 @@ La terza è un lavoro a parte. Prima si misura FSR 1: se basta quello, la rete n
 
 - Provata in una terra sola, su zone di 80 metri. Oltre il bordo della griglia usa un valore fisso.
 - La griglia così com'è pesa 3,2 MB di memoria video per ettaro. Per terre intere va compressa: numeri a 8 bit e strati che seguono il suolo la portano a meno di 1 MB per ettaro (conto, non provato).
-- Oltre alla griglia servono circa 22 MB di immagini di lavoro a 1080p; 18 li usa anche `SkyShade`. È un conto, non una misura.
+- Oltre alla griglia servono circa 22 MB di immagini di lavoro a 1080p; 18 li usa anche `SkyShade`. Con `sky_share` 0, il valore di oggi, scendono a circa 6. È un conto, non una misura.
 - La griglia non sa di porte che si aprono, paesani e Wren: quelle ombre le mette solo la rete.
-- La rete è allenata per 1080p. In QHD i punti sono più fitti: da provare.
 - L'erba è trattata come il suolo su cui sta, per non farla tremolare.
-- Senza luce di rimbalzo i luoghi chiusi diventavano neri: `strength` 0,8 lascia un quinto della luce.
+- Senza luce di rimbalzo i luoghi chiusi diventavano neri: `strength` 0,6 lascia due quinti della luce.
 
 ## Fasi
 

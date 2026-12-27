@@ -15,10 +15,12 @@ import torch
 import torch.nn.functional as F
 from net import Net
 
-KEYS = ("seen", "open", "baked", "held", "calm")
+KEYS = ("seen", "open", "baked", "held", "calm", "moved")
 BATCH = 6
 CROP = (160, 256)
 RATE = 2.5e-3
+# How much more the shade of people, creatures and objects counts: they cover few points.
+MOVED = 2.0
 
 
 def pick(lessons, names):
@@ -58,10 +60,14 @@ def random_batch(data):
 
 @torch.no_grad()
 def errors(net, data):
-    held = data["held"] > 0
+    held, moved = data["held"] > 0, data["moved"] > 0
     parts = [{key: value[i : i + 4] for key, value in data.items()} for i in range(0, len(held), 4)]
     answer = torch.cat([guess(net, part) for part in parts])
-    return [(value - data["open"])[held].abs().mean() for value in (answer, data["baked"])]
+    return [
+        (value - data["open"])[where].abs().mean()
+        for where in (held, moved)
+        for value in (answer, data["baked"])
+    ]
 
 
 def main():
@@ -89,7 +95,7 @@ def main():
             group["lr"] = RATE * warm * (0.5 * (1 + math.cos(math.pi * done)) + 0.01)
         batch = random_batch(data)
         # Grass and leaves count less: their light is mostly chance.
-        weight = batch["held"] * (0.3 + 0.7 * batch["calm"])
+        weight = batch["held"] * (0.3 + 0.7 * batch["calm"]) * (1 + MOVED * batch["moved"])
         learner.zero_grad()
         loss(guess(net, batch), batch["open"], weight).backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
@@ -98,8 +104,9 @@ def main():
     torch.save({"sizes": net.sizes, "weights": net.state_dict()}, args.out)
     print(f"{steps} steps")
     for name in kept:
-        ours, baked = errors(net, pick(lessons, [name]))
+        ours, baked, near, near_baked = errors(net, pick(lessons, [name]))
         print(f"{name}: error {ours:.4f}, of the baked light alone {baked:.4f}")
+        print(f"  near the things {near:.4f}, of the baked light alone {near_baked:.4f}")
 
 
 if __name__ == "__main__":

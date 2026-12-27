@@ -6,9 +6,13 @@
 ## For each zone it writes the depth seen from DIRECTIONS sides of the sky (`sky.f32`, without
 ## grass) and, for each eye, the picture and its depth. The teacher works out from them how much
 ## sky each point sees, things out of the picture included.
+## With "things" (see things.gd) people, creatures and objects stand in the zone and `eyes` is how
+## many eyes look at them. `sky.f32` then holds them alone: the land comes from the zone named by
+## "land", which has the same centre and no things, and `things.json` says so.
 extends "res://tools/godot/land_views.gd"
 
 const DepthTap := preload("res://tools/godot/velatura/depth_tap.gd")
+const Things := preload("res://tools/godot/velatura/things.gd")
 const DIRECTIONS := 48
 const MAP := 1440
 const SPAN := 84.0
@@ -16,6 +20,7 @@ const REACH := 220.0
 const LOWEST := 0.06
 
 var _tap := DepthTap.new()
+var _things := Things.new()
 
 
 func _ready() -> void:
@@ -36,6 +41,7 @@ func _ready() -> void:
 				node.queue_free.call_deferred()
 	)
 	await _build_land(args[0])
+	add_child(_things)
 	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	for i in 3:
 		await get_tree().process_frame
@@ -46,6 +52,12 @@ func _ready() -> void:
 			continue
 		DirAccess.make_dir_recursive_absolute(out)
 		from = Time.get_ticks_msec()
+		_put_things(zone)
+		if zone.has("things"):
+			var card := {"land": zone["land"], "things": _things.names}
+			FileAccess.open(out.path_join("things.json"), FileAccess.WRITE).store_string(
+				JSON.stringify(card)
+			)
 		if not FileAccess.file_exists(out.path_join("sky.json")):
 			await _look_from_sky(zone, out)
 		print("%s: sky in %d s" % [zone["name"], (Time.get_ticks_msec() - from) / 1000])
@@ -91,6 +103,8 @@ func _look_from_sky(zone: Dictionary, out: String) -> void:
 	eye.compositor.compositor_effects = [tap]
 	room.add_child(eye)
 	eye.current = true
+	if zone.has("things"):
+		eye.cull_mask = Things.LAYER
 	# The levels of detail go by distance, so the eye stays in the middle and also sees behind.
 	RenderingServer.camera_set_orthogonal(eye.get_camera_rid(), SPAN, -REACH, REACH)
 	var sun: DirectionalLight3D = _world.get("sun")
@@ -145,6 +159,21 @@ func _look_from_sky(zone: Dictionary, out: String) -> void:
 	main.cull_mask = 0xFFFFF
 	for ring in _world.ground.grass:
 		ring.visible = true
+
+
+## Fills the zone with its things, if it has any, and turns the number of eyes into eyes on them.
+func _put_things(zone: Dictionary) -> void:
+	_things.clear()
+	if not zone.has("things"):
+		return
+	_things.scatter(zone["things"], Vector2(zone["centre"][0], zone["centre"][1]), _floor)
+	var eyes: Array = []
+	for i in int(zone["eyes"]):
+		var eye := _things.eye_towards(i % _things.spots.size())
+		if not eye.is_empty():
+			var at: Vector3 = eye[0]
+			eyes.append([at.x, at.y - _floor(at.x, at.z), at.z, eye[1], eye[2], eye[3], 13.0])
+	zone["eyes"] = eyes
 
 
 func _turn(eye: Camera3D, to: Transform3D) -> void:

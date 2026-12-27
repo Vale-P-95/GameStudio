@@ -2,6 +2,9 @@
 """Prepares the lesson of a zone: what the network reads, what the master says, the baked light.
 
 Usage: python tools/velatura/lesson.py <zone_dir> <lesson.pt>
+
+In a zone with people, creatures and objects the baked light knows the land alone, and `moved` marks
+where they change what the master says. The zone of the land is looked for beside it.
 """
 
 import argparse
@@ -14,7 +17,7 @@ from master import (
     features,
     lens_of,
     load,
-    load_sky,
+    load_land,
     openness,
     slopes,
     to_land,
@@ -26,6 +29,8 @@ from master import (
 FARTHEST = 120
 MOST_TOO_NEAR = 0.12
 LEAST_LAND = 0.25
+# A thing counts where it hides or opens this much of the sky.
+LEAST_MOVED = 0.05
 
 
 def look(stem):
@@ -47,11 +52,11 @@ def main():
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
     torch.set_grad_enabled(False)
-    maps, frames = load_sky(args.zone)
+    maps, frames, things = load_land(args.zone)
     views = [look(path.with_suffix("")) for path in sorted(args.zone.glob("eye_*.json"))]
     centre = torch.tensor(frames[0][3], dtype=torch.float64)
     light, corner = baked.bake(maps, frames, centre, lowest_ground(views, centre))
-    rows = {key: [] for key in ("seen", "open", "held", "baked", "calm")}
+    rows = {key: [] for key in ("seen", "open", "held", "baked", "calm", "moved")}
     for known, card, place, slope, axes, spot in views:
         far = -place[..., 2]
         used = known & (far < FARTHEST)
@@ -61,6 +66,11 @@ def main():
         lean, share = calm_slopes(slope, known, axes)
         answer, held = torch.ones(known.shape), torch.zeros(known.shape, dtype=torch.bool)
         answer[used], held[used] = openness(spot[used], lean[used], maps, frames)
+        moved = torch.zeros(known.shape, dtype=torch.bool)
+        if things is not None:
+            still = answer.clone()
+            answer[used], held[used] = openness(spot[used], lean[used], maps, frames, things)
+            moved = held & ((answer - still).abs() > LEAST_MOVED)
         base = torch.ones(known.shape)
         base[used] = baked.read(light, corner, spot[used], lean[used])
         seen = features(place, slope, axes, known, float(lens_of(card)[1, 1].abs()))
@@ -69,6 +79,7 @@ def main():
         rows["held"].append(held)
         rows["baked"].append(base.half())
         rows["calm"].append(share.half())
+        rows["moved"].append(moved)
     lesson = {key: torch.stack(row) for key, row in rows.items()}
     torch.save({**lesson, "light": light.half(), "corner": corner}, args.out)
     held = lesson["held"]
@@ -78,6 +89,10 @@ def main():
         f" error of the baked light {(base - answer).abs().mean():.4f},"
         f" of no shade at all {(1 - answer).abs().mean():.4f}"
     )
+    if things is not None:
+        moved = lesson["moved"]
+        off = (lesson["baked"].float() - lesson["open"].float())[moved].abs().mean()
+        print(f"  things change {moved.float().mean():.1%} of the points: there it is {off:.4f}")
 
 
 if __name__ == "__main__":

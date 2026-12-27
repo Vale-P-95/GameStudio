@@ -5,10 +5,11 @@ Che cos'è e che cosa abbiamo misurato: [docs/ricerche/velatura](../../docs/rice
 
 1. **Vedute e mappe dal cielo.** `godot --path . --rendering-method forward_plus --resolution 480x270 res://tools/godot/velatura/capture.tscn -- <terra> <zone_dir> <zone.json>`.
    `zone.json` è un elenco di `{"name", "centre": [x, z], "eyes": [[x, altezza, z, giro, inclinazione, angolo, ora], ...]}`. Se si interrompe, riparte dalla zona dopo.
+   Con `"things": {"count", "seed", "models": [...]}`, `"land"` e un numero in `"eyes"` la zona si riempie di personaggi, creature e oggetti: serve anche la zona `land`, la stessa senza di loro, nella stessa cartella.
 2. **Lezioni.** `python tools/velatura/lesson.py <zone_dir>/<zona> <lezioni>/<zona>.pt`, una per zona: quello che la rete vede, la risposta giusta e la luce calcolata prima.
 3. **Allenamento.** `python tools/velatura/train.py <lezioni> rete.pt --held <zone tenute per la prova>`.
 4. **Dentro Godot.** `python tools/velatura/export.py rete.pt` riscrive `src/rendering/velatura/`. `--lesson` e `--stem` scrivono la luce di una zona.
-5. **Confronto.** `compare.tscn` disegna le stesse vedute con ogni tecnica; `python tools/velatura/judge.py` misura l'errore di ognuna e controlla che Godot e PyTorch diano gli stessi numeri.
+5. **Confronto.** `compare.tscn` disegna le stesse vedute con ogni tecnica; `python tools/velatura/judge.py` misura l'errore di ognuna e controlla che Godot e PyTorch diano gli stessi numeri. Con `--fixed-fps 60` le nuvole e il vento stanno quasi fermi fra uno scatto e l'altro: senza, le immagini non si possono confrontare. Le manopole si provano nel nome: `velatura+strength=0.5`.
 
 `velatura.glsl.in` è lo shader da modificare: quello in `src/` è scritto dallo strumento.
 Se si cambia una formula in `master.py` o `baked.py`, va cambiata anche lì, e il passo 5 lo controlla.
