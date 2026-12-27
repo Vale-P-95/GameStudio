@@ -31,7 +31,6 @@ const SCREE_SEAT := 0.5
 const CELL := 64.0
 
 static var _meshes: Dictionary[String, Mesh] = {}
-
 var _spec: Dictionary = {}
 var _half := 0.0
 var _height_source: Callable
@@ -40,6 +39,11 @@ var _shapes: Dictionary[String, Shape3D] = {}
 var _taken: Dictionary[Vector2i, Array] = {}
 var _clear: Dictionary[Vector2i, bool] = {}
 var _placed: Dictionary[String, int] = {}
+
+
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
 
 
 ## `spec`: seed, faces and scree (names of models), min_slope (rise over run), spacing (m),

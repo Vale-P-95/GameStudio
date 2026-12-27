@@ -133,6 +133,16 @@ static var _floe_snow := {}
 static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
+	_shapes.clear()
+	_inks.clear()
+	_carved.clear()
+	_floe_snow.clear()
+	_floe_materials.clear()
+
+
 ## Mesh of a piece at a level of detail (0 near, 2 far); the nearest existing one when the
 ## piece has fewer levels, null when the piece is missing.
 static func mesh(piece: String, level: int, folder := "") -> Mesh:

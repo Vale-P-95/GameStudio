@@ -68,6 +68,11 @@ const WEAR: Array[Color] = [
 static var _copies: Dictionary[String, Material] = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_copies.clear()
+
+
 ## The size of a loose prop, its own for each place; (1, 1, 1) for the rest.
 static func size_at(piece: String, at: Vector3) -> Vector3:
 	if not LOOSE.has(piece):

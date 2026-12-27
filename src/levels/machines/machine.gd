@@ -30,7 +30,6 @@ const LAYER_WORLD := 1
 static var _data: Dictionary = {}
 static var _matters: Dictionary[String, StandardMaterial3D] = {}
 static var _dressed: Dictionary[Mesh, Mesh] = {}
-
 var kind := ""
 var key := ""
 ## Where a wind wagon rolls to, from where it is placed (level space, m).
@@ -52,6 +51,12 @@ var _light: OmniLight3D
 var _calls: Array[Array] = []
 var _speaker: AudioStreamPlayer3D
 var _near := 0
+
+
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_matters.clear()
+	_dressed.clear()
 
 
 static func data() -> Dictionary:
