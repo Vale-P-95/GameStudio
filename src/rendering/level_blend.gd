@@ -257,7 +257,7 @@ func _warm_up(switches: Array[Switch]) -> void:
 			if _is_bare_shadow(node):
 				_warm(holder, node, TwinCode.shade())
 				continue
-			for material in _paints_of(node):
+			for material in paints_of(node):
 				var twin := twin_of(material)
 				if twin != material:
 					_warm(holder, node, twin as ShaderMaterial)
@@ -273,7 +273,7 @@ func _warm_up(switches: Array[Switch]) -> void:
 
 
 func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> void:
-	var mesh := _mesh_of(node)
+	var mesh := mesh_of(node)
 	if mesh == null:
 		return
 	var key := (
@@ -305,14 +305,14 @@ func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> vo
 	# The ground or a wall before the camera must not keep it out of the picture.
 	sample.ignore_occlusion_culling = true
 	holder.add_child(sample)
-	sample.transform = _before_the_eye(mesh.get_aabb())
+	sample.transform = before_the_eye(mesh.get_aabb(), WARM_SIZE)
 	_set_phase(sample, -1.0)
 
 
 ## Brings a box, wherever it is and however large, to a speck around the origin. A cliff modelled
 ## far from its own origin stayed out of the picture, and was not drawn.
-static func _before_the_eye(box: AABB) -> Transform3D:
-	var share := WARM_SIZE / maxf(box.get_longest_axis_size(), 0.001)
+static func before_the_eye(box: AABB, size: float) -> Transform3D:
+	var share := size / maxf(box.get_longest_axis_size(), 0.001)
 	return Transform3D(Basis().scaled(Vector3.ONE * share), -box.get_center() * share)
 
 
@@ -328,11 +328,11 @@ static func vertex_kind(mesh: Mesh) -> String:
 
 
 ## The different paints a node shows.
-static func _paints_of(node: GeometryInstance3D) -> Array[Material]:
+static func paints_of(node: GeometryInstance3D) -> Array[Material]:
 	if node.material_override != null:
 		return [node.material_override]
 	var found: Array[Material] = []
-	var mesh := _mesh_of(node)
+	var mesh := mesh_of(node)
 	for i in mesh.get_surface_count() if mesh != null else 0:
 		var paint := mesh.surface_get_material(i)
 		if node is MeshInstance3D:
@@ -342,7 +342,7 @@ static func _paints_of(node: GeometryInstance3D) -> Array[Material]:
 	return found
 
 
-static func _mesh_of(node: GeometryInstance3D) -> Mesh:
+static func mesh_of(node: GeometryInstance3D) -> Mesh:
 	if node is MeshInstance3D:
 		return (node as MeshInstance3D).mesh
 	if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null:
@@ -579,7 +579,7 @@ static func _is_bare_shadow(node: GeometryInstance3D) -> bool:
 
 ## True for a mesh whose shadow does not depend on its paints.
 static func _is_solid(node: GeometryInstance3D) -> bool:
-	var mesh := _mesh_of(node)
+	var mesh := mesh_of(node)
 	for i in mesh.get_surface_count() if mesh != null else 0:
 		if mesh.surface_get_material(i) != null:
 			return false

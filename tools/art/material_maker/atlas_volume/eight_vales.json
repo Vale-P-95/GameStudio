@@ -1,0 +1,22 @@
+{
+ "paint": {
+  "face": "face_peeled_paint",
+  "scale": 1.0,
+  "start": [
+   0.0,
+   0.0
+  ],
+  "hue": 0.4,
+  "stain": 0.8
+ },
+ "plaster": {
+  "face": "face_ivory_lime",
+  "scale": 1.0,
+  "start": [
+   0.1,
+   0.2
+  ],
+  "hue": 0.85,
+  "stain": 0.6
+ }
+}

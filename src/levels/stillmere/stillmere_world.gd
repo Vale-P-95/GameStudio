@@ -24,9 +24,15 @@ const THIN_FLATS_DEPTH := 2.0
 const THIN_FLATS_HEIGHT := 2.0
 ## Slope (0-1) above which the auto shader shows the hill layer.
 const TERRAIN_AUTO_SLOPE := 1.0
-## The lake of the plates: peat green, darker where it is deep. The other lands have their own.
-const LAKE_DEEP := Color("#1B4A46")
-const LAKE_SHALLOW := Color("#468072")
+## The lake: clear over the shallows; waves that lean to the eye keep it dark under a pale sky.
+const LAKE_LOOK := {
+	"deep_color": Color("#1B4A46"),
+	"shallow_color": Color("#468072"),
+	"alpha_shallow": 0.6,
+	"shore_fade": 1.1,
+	"wave_strength": 0.16,
+	"swell_lean": 0.28,
+}
 ## A scene trigger is never smaller than this (m).
 const TRIGGER_MIN_RADIUS := 4.0
 ## Terrain3D collision mode "Dynamic / Game" (the addon exposes no named constant).
@@ -107,9 +113,10 @@ const BOARDWALK_LIFT := 0.35
 @export var shadow_map_size: int = 4096
 ## Softness of the shadow edges: a finer one costs more where shadows fill the view.
 @export var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-## Softness of the edge of the sun's shadow. MEDIUM reads 8 points in a circle 2 wide, HIGH reads
-## 16 in one 3 wide: 2.4 here gives the edge that HIGH had with 1.6, for half the readings.
-@export var sun_shadow_blur := 2.4
+## Softness of the edge of the sun's shadow, in texels of the first cascade (MEDIUM reads 8 points
+## in a circle twice as wide). The engine keeps that width in metres in the other three: under 2
+## the far shadows come out in steps.
+@export var sun_shadow_blur := 2.2
 ## The grass parts where Wren and the creatures walk and rises again (MeadowSteps). Off until it
 ## is measured on the reference PC.
 @export var grass_feels_steps := false
@@ -200,6 +207,7 @@ func _ready() -> void:
 	_build_atmosphere()
 	add_child(DrawDistance.new())
 	add_child(LevelBlend.new())
+	add_child(PaintWarmup.new())
 	if with_player:
 		_spawn_player()
 	if grass_feels_steps and not ground.grass.is_empty():
@@ -282,7 +290,8 @@ func _build_level_content() -> void:
 ## Graphics quality switch (same values as the style test, `_apply_quality`). `high` false
 ## restores the starting values.
 func apply_quality(high: bool) -> void:
-	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size if high else 2048, true)
+	SteadySun.map_side = shadow_map_size if high else 2048
+	RenderingServer.directional_shadow_atlas_set_size(SteadySun.map_side, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		shadow_filter if high else RenderingServer.SHADOW_QUALITY_SOFT_LOW
 	)
@@ -316,7 +325,7 @@ func rest(poi_id: String = "") -> String:
 	if lighting == null:
 		return ""
 	var next := lighting.next_preset(current_preset)
-	if next == "" or not apply_preset(next):
+	if next == "" or not DayNightCycle.slide_to(self, next):
 		return ""
 	rested.emit(poi_id, next)
 	return next
@@ -457,8 +466,8 @@ func _build_water() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size, size)
 	var material := StorybookAtmosphere.make_water_material("lake")
-	material.set_shader_parameter("deep_color", LAKE_DEEP)
-	material.set_shader_parameter("shallow_color", LAKE_SHALLOW)
+	for key: String in LAKE_LOOK:
+		material.set_shader_parameter(key, LAKE_LOOK[key])
 	var water := MeshInstance3D.new()
 	water.name = "Water"
 	water.mesh = plane
@@ -785,7 +794,7 @@ func _on_trigger_entered(body: Node3D, scene_id: String) -> void:
 	_fired_triggers[scene_id] = true
 	var preset := lighting.preset_for_scene(scene_id) if lighting != null else ""
 	if preset != "":
-		apply_preset(preset)
+		DayNightCycle.slide_to(self, preset)
 	scene_triggered.emit(scene_id)
 
 
@@ -808,8 +817,8 @@ func _build_placeholders() -> void:
 		var pos := Vector3(float(at[0]), 0.0, float(at[1]))
 		var floor_y := maxf(height_at(pos.x, pos.z), layout.water_level())
 		var scene_path: String = CREATURE_SCENES.get(spec[0], "")
-		if scene_path != "" and ResourceLoader.exists(scene_path):
-			var creature: Node3D = (load(scene_path) as PackedScene).instantiate()
+		var creature: Node3D = CreatureModel.instance(scene_path) if scene_path != "" else null
+		if creature != null:
 			creature.name = String(spec[0]).capitalize()
 			creature.position = Vector3(pos.x, floor_y, pos.z)
 			creature.add_to_group("creature_spawn")
@@ -971,25 +980,10 @@ func _add_solid_cylinder(
 	parent.add_child(body)
 
 
-## Thin unshaded ring that shows the footprint of an arena; no collision.
+## Shows the footprint of an arena while the labels of the blockout are on.
 func _add_ring(parent: Node3D, pos: Vector3, radius: float, color: Color) -> void:
-	if not show_poi_labels:
-		return
-	var mesh := TorusMesh.new()
-	mesh.inner_radius = radius - 0.4
-	mesh.outer_radius = radius
-	mesh.rings = 48
-	mesh.ring_segments = 4
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var instance := MeshInstance3D.new()
-	instance.name = "ArenaRing"
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.position = pos + Vector3(0.0, 0.3, 0.0)
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	parent.add_child(instance)
+	if show_poi_labels:
+		parent.add_child(ArenaRing.new(pos, radius, color))
 
 
 func _flat(color: Color) -> StandardMaterial3D:

@@ -21,7 +21,7 @@
 | `seed_audio` | Voce; provato anche per un verso | Sì, una | Cresce con la lunghezza del prompt: 2,6 con circa 400 caratteri, 8,1 con circa 1.400 |
 
 - **Versi di creature e suoni legati a un soggetto o a un luogo:** `seed_audio` con il concept allegato (`image_references`, una sola immagine) e un prompt compatto da circa 400 caratteri che tiene tutti i punti della struttura. Riferimento riuscito: `sfx_hodag_bellow_08` in `assets/ai-generated/prompts/audio-pilota-stillmere-2026-12-21.md`.
-- **Musica:** i modelli non accettano immagini. I dettagli visivi del luogo si scrivono nel prompt.
+- **Musica:** i modelli non accettano immagini. I dettagli visivi del luogo si scrivono nel prompt. Dal 26/12/2026 è in prova il filmato delle tavole con ElevenLabs `eleven_video_to_music_v1`: [scheda](../../docs/TECNICHE.md#musica-dal-filmato-delle-tavole).
 - **Mirelo** resta per i suoni senza un'immagine utile (carta, interfaccia, passi).
 - Prima di generare si legge sempre il preventivo: un prompt tre volte più lungo costa circa il triplo.
 - **Controllo dopo ogni lotto:** `seed_audio` nasce per la voce e può leggere il prompt ad alta voce invece di produrre il suono (successo una volta su 16 nel lotto 1). Se la durata supera di molto quella richiesta, il file è parlato e si scarta. I suoni molto delicati (foglie, vento) escono quasi muti, circa -40 LUFS: vanno alzati e possono avere fruscio.

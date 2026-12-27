@@ -185,10 +185,13 @@ def gable_boards(mb, R, x, f, y0, y1, zf, col, z0=0., n=16, t=.05):
         P = P if f > 0 else P[::-1]; reg = R.choice(W_PAINT); q = R.uniform(.84, 1.); k = len(P); U = [uv(reg, .1+.4*(z-z0), .15+.7*(y-a)/(b-a)) for y, z in P]
         with tint(mb, c): mb.add([(x+f*t/2, y, z) for y, z in P]+[(x-f*t/2, y, z) for y, z in P], [tuple(range(k)), tuple(range(2*k-1, k-1, -1))]+[(k+j, k+(j+1) % k, (j+1) % k, j) for j in range(k)], U*2, [q]*k+[.6*q]*k, smooth=False)
 def on_in(mb, r, deg, z=0.): a = math.radians(deg); return put(mb, r*math.cos(a), r*math.sin(a), z, deg-90)
-def rim(rm, R, bound, col, stones=None, t=.22, skip_door=None):
+def rim(rm, R, bound, col, stones=None, t=.22, skip_door=None, hole=None):
     """Bordo basso della stanza: trave o corso di pietre, perche' il taglio a pareti nascoste resti finito."""
     mb = rm.g['Base']; kx, ky = (1+.18/max(abs(q[i]) for q in bound) for i in (0, 1))
-    if stones: under(mb, [(x*kx, y*ky) for x, y in bound], '#4A4038', -.045)
+    if stones and hole:                                                                             # il fondo lascia aperto il vano della scala, altrimenti copre i gradini
+        ex, ey = (max(abs(q[i]) for q in bound)*k for i, k in ((0, kx), (1, ky)))
+        for f in ((-ex, hole[0], -ey, ey), (hole[1], ex, -ey, ey), (hole[0], hole[1], -ey, hole[2]), (hole[0], hole[1], hole[3], ey)): under(mb, rect_poly(*f), '#4A4038', -.045)
+    elif stones: under(mb, [(x*kx, y*ky) for x, y in bound], '#4A4038', -.045)
     for a, b in zip(bound, bound[1:]+bound[:1]):
         L = math.dist(a, b); an = math.atan2(b[1]-a[1], b[0]-a[0]); nx, ny = math.sin(an), -math.cos(an)
         if stones:
@@ -306,15 +309,16 @@ def dyer(R):
     for P in (rect_poly(-a, hx0, -.55, a), rect_poly(hx0, a, hy1, a)): fl_planks(mu, R, P, .24, ('#C99A5E', '#D3A468', '#BE8E54'), 'y', z2)
     for i in range(5): y_ = lerp(-.45, a-.12, i/4); x_ = hx0 if y_ < hy1 else a; box(mu, R, ((-a+x_)/2, y_, h+.06), (x_+a, .15, .20), wood, bev=.025)
     box(mu, R, ((-a+hx0)/2, -.58, h+.10), (hx0+a, .12, .30), wood, bev=.03); box(mu, R, (hx0, (hy1-.55)/2, h+.10), (.12, hy1+.55, .30), wood, 1, bev=.03); box(mu, R, ((hx0+a)/2, hy1, h+.10), (a-hx0, .12, .30), wood, bev=.03)
-    rm.box((-a, -.6, h), (hx0, a, z2)); rm.box((hx0, hy1, h), (a, a, z2))
+    rm.box((-a, -.6, h), (hx0, a, z2)); rm.box((hx0, hy1+.06, h), (a, a, z2))
     for p, q in (((-a+.1, -.5), (hx0, -.5)), ((hx0, -.5), (hx0, .30))):
         L = math.dist(p, q); n = max(1, round(L/.8)); [box(mu, R, (lerp(p[0], q[0], i/n), lerp(p[1], q[1], i/n), z2+.45), (.085, .085, .92), wood, 2) for i in range(n+1)]; an = Matrix.Rotation(math.atan2(q[1]-p[1], q[0]-p[0]), 4, 'Z'); [box(mu, R, ((p[0]+q[0])/2, (p[1]+q[1])/2, z2+z_), (L+.1, .07, .08), wood, 0, an) for z_ in (.48, .90)]
         rm.box((min(p[0], q[0])-.05, min(p[1], q[1])-.05, z2), (max(p[0], q[0])+.05, max(p[1], q[1])+.05, z2+.95))
     # scala ripida: da (2.05, -1.9) a (2.05, 1.05)
-    p0, p1 = Vector((2.02, -1.45, 0)), Vector((2.02, hy1, z2)); n = 12; v = p1-p0; pitch = math.atan2(v.z, v.y)
+    p0, p1 = Vector((2.02, -1.72, 0)), Vector((2.02, hy1, z2)); n = 12; v = p1-p0; pitch = math.atan2(v.z, v.y)
     for sx in (-1, 1): box(mu, R, tuple((p0+p1)/2+Vector((sx*.45, 0, 0))), (.07, v.length+.1, .20), wood, 1, Matrix.Rotation(pitch, 4, 'X'), .02); rod(mu, p0+Vector((sx*.47, .1, .95)), p1+Vector((sx*.47, .0, .92)), .032, wood, reg=W_PAINT[1]); [rod(mu, p0+v*t+Vector((sx*.47, 0, 0)), p0+v*t+Vector((sx*.47, 0, .95)), .025, wood) for t in (.06, .5, .94)]
+    for i in range(1, 12): q, t = p0+v*i/12, p0+v*(i+1)/12; rm.box((q.x-.52, q.y, q.z), (q.x-.46, t.y, t.z+.85))      # il corrimano tiene davvero: di lato non si cade
     for i in range(n): p = p0+v*(i+.6)/n; box(mu, R, tuple(p), (.88, .22, .05), '#A67A4C')
-    rm.info['ramp'] = [list(p0), list(p1), .9]
+    rm.info['ramp'] = [list(p0), list(p1+v*.015), .9]                                          # quattro dita oltre il bordo: chi sale non batte contro lo spigolo del solaio
     on_wall(rm, F, 'WallLeft', p_cauldron_stove(R), 1.75, out=.75); on_wall(rm, F, 'WallLeft', p_basket(R, .36, .40, 'wool'), .5, out=.48); on_wall(rm, F, 'WallLeft', p_basket(R, .27, .30, 'wool'), .42, out=1.15)
     rm.put(p_dye_tub(R, '#3E57B0'), .25, .55, 200); rm.put(p_dye_tub(R, '#B8365A', .56, .55), 1.05, -.55, -60); rm.put(p_bucket(R, .17, .28, '#3E57B0'), .1, -.42); rm.put(p_bucket(R, .16, .26, '#B8365A'), .30, -1.15)
     m = p_table(R, 1.35, .5, .72, '#8A5F3C', 'log'); 
@@ -502,7 +506,7 @@ def inn_common(R):
     on_wall(rm, F, 'WallLeft', p_inn_fireplace(R, h, False), 3.2); on_wall(rm, F, 'WallLeft', p_cloaks(R), 1.15, 1.78, solid=False); on_wall(rm, F, 'WallLeft', p_stool(R, .17, .42), 1.75, out=.45); on_wall(rm, F, 'WallLeft', p_basket(R, .30, .30, 'logs'), .75, out=.45)
     m = MB(); [rod(m, (x_, 0, 0), (x_*.4, .22, .95), .012) for x_ in (-.12, 0, .12)]; [rod(m, (x_*.4, .22, .95), (x_*.4, .24, 1.02), .02, BRASS) for x_ in (-.12, 0, .12)]; on_wall(rm, F, 'WallLeft', m, 1.95, out=.30, solid=False)
     rm.put(p_corner_bench(R, 1.95, 1.55), x0+.03, y1-.03); m = p_round_table(R, .48, .72, '#94603A'); feast(m, R, .72, (('stub', .02, .10), ('plate', -.20, .10, 'stew'), ('spoon', -.16, -.06, 40), ('tankard', .22, .16, 60), ('tankard', -.05, -.26, 200), ('coins', .16, -.12), ('crumbs', -.12, -.02))); rm.put(m, x0+1.32, y1-1.28)
-    on_wall(rm, F, 'WallBack', p_stairs(R, 2.75, h, .95), 3.75); rm.info['stair'] = [[x0+3.75+1.4, y1-.48, 0], [x0+3.75-1.35, y1-.48, h], .9]; rm.col.pop()
+    on_wall(rm, F, 'WallBack', p_stairs(R, 2.79, h, .95), 3.73); rm.info['stair'] = [[x0+3.75+1.4, y1-.48, 0], [x0+3.75-1.39, y1-.48, h], .9]; rm.col.pop()
     with put(wb, x0+3.75, y1, 0): box(wb, R, (-1.45, -.98, h/2), (.16, .16, h), wood, 2)
     rm.put(p_bar(R), x1-1.10, y1-1.45, 0); rm.col.pop(); cx, cy = x1-1.10, y1-1.45; rm.box((cx-1.3, cy-1.2, 0), (cx+1.05, cy-.55, 1.1)); rm.box((cx-1.3, cy-1.2, 0), (cx-.65, cy+.95, 1.1))
     m = MB(); [box(m, R, (0, y_, .30), (1.62, .10, .60), wood, 0, bev=.02) for y_ in (-.26, .26)]; [box(m, R, (x_, 0, .57), (.12, .66, .08), '#8E5C38', 1) for x_ in (-.75, 0, .75)]; rm.put(m, x1-.90, y1-.44)
@@ -625,6 +629,10 @@ def gentle_ramp(rm, p0, p1, w):
     if math.degrees(math.atan2(rise, run.length)) <= 45.5: return
     run = run.normalized()*rise/math.tan(math.radians(44.)); foot = (p1.x+run.x, p1.y+run.y, p0.z)
     rm.info.setdefault('ramps', []).append([*([round(q, 3) for q in (p.x, p.z, -p.y)] for p in (Vector(foot), p1)), round(w, 3)])
+def flights(rm):
+    """Annota in interiors.json le rampe della stanza, [piede, cima, larghezza], per tools/godot/stairs_check.gd.
+    Con SOLO_SCALE=1 il generatore aggiorna soltanto questo elenco, senza rifare i modelli."""
+    rm.info['stairs'] = [[*([round(p[0], 3), round(p[2], 3), round(-p[1], 3)] for p in rm.info[key][:2]), round(rm.info[key][2], 3)] for key in ('ramp', 'stair') if key in rm.info]
 def main():
     global C, MATS
     bpy.ops.wm.read_factory_settings(use_empty=True); MATS = materials(); g = bpy.data.materials.new("M_HP_InteriorGlow"); g.use_nodes = True; bs = g.node_tree.nodes["Principled BSDF"]; vc = g.node_tree.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"; g.node_tree.links.new(vc.outputs[0], bs.inputs["Emission Color"]); bs.inputs["Emission Strength"].default_value = 1.; MATS.append(g); g = g.copy(); g.name = 'M_HP_InteriorWindow'; MATS.append(g); C = LodCfg(0); C.stone_n, C.log_n = 14, 12; sc = bpy.context.scene; small = tempfile.mkdtemp()
@@ -639,7 +647,9 @@ def main():
     rd = lambda f, d: json.load(open(f"{OUT}/{f}")) if os.path.exists(f"{OUT}/{f}") else d; data = rd("interiors.json", dict(rooms={})); data['look'] = LOOK; furn = rd("furniture.json", {}); zlib = __import__('zlib')
     for name, fn in ROOMS.items():
         if ONLY and name not in ONLY: continue
-        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); grow(rm, *(q*w for q, w in zip(SPACE.get(name, (1, 1)), WIDER.get(name, (1, 1))))); settle(rm, random.Random(name+"vita")); rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
+        WINDOWS.clear(); rm = fn(random.Random(zlib.crc32(name.encode()))); rm.windows = list(WINDOWS); grow(rm, *(q*w for q, w in zip(SPACE.get(name, (1, 1)), WIDER.get(name, (1, 1))))); [f(rm, random.Random(name+' dopo')) for f in DOPO.get(name, ())]; settle(rm, random.Random(name+"vita")); flights(rm)
+        if 'SOLO_SCALE' in os.environ: data['rooms'][name]['stairs'] = rm.info['stairs']; continue
+        rm.g['Ceiling'].s = [(m, max(q, .86)) if m < .5 else (m, q) for m, q in getattr(rm.g['Ceiling'], 's', [])]; occlude(rm, depth=.40); grade(rm); objs = finish(rm, GROUPS, 'SENZA_LUCE' not in os.environ); d = f"{OUT}/{name}"; os.makedirs(d, exist_ok=True); n = export(objs, f"{d}/{name}.glb")
         walk(rm, name); cb = MB(); vs, fs = [], []
         for M, a, b_ in (c_ for i_, c_ in enumerate(rm.col) if i_ not in getattr(rm, 'loose', ())): k = len(vs); vs += [M @ Vector((x, y, z)) for x in (a[0], b_[0]) for y in (a[1], b_[1]) for z in (a[2], b_[2])]; fs += [tuple(k+q for q in f) for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
         for key in ('ramp', 'stair'):

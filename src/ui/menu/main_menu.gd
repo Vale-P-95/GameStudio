@@ -100,8 +100,7 @@ func enter(path: String, spot: Variant = null) -> void:
 	# Two frames, so the note is on screen before the land is built.
 	await get_tree().process_frame
 	await get_tree().process_frame
-	PlayKit.open_land(get_tree(), path, spot)
-	fade.lift()
+	fade.lift_over(PlayKit.open_land(get_tree(), path, spot))
 	queue_free()
 
 

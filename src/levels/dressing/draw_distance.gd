@@ -3,8 +3,8 @@
 ## The engine hides an instance, or a whole MultiMesh cell, at once, measuring from the centre
 ## of its box. So a 64 m cell of grass or rocks used to appear as one block, up to 45 m closer
 ## than its distance. Here the node lives longer by the radius of its box, and each thing
-## draws back on its own before its distance: in the shader (`vanish`, far_fade.gdshaderinc) or
-## with the pixel dither of a BaseMaterial3D. Levels of detail keep their switch distances.
+## draws back on its own before its distance, in the shader (`vanish`, far_fade.gdshaderinc), or
+## goes away with LevelBlend if its paint is a plain one. Levels of detail keep their distances.
 class_name DrawDistance
 extends Node
 
@@ -81,7 +81,7 @@ func soften(node: GeometryInstance3D) -> void:
 	# A large piece goes when its far edge is out of sight: nothing to shrink or dither.
 	if not large:
 		node.set_instance_shader_parameter(&"vanish", Vector2(vanish * FADE_FROM, vanish))
-		_dither(node, vanish)
+		_take_away_softly(node, vanish)
 
 
 func _radius(box: AABB) -> float:
@@ -145,7 +145,27 @@ func _starts_of(holder: Node) -> Dictionary:
 	return starts
 
 
-## Plain materials cannot read `vanish`: the node gets copies that dither with distance.
+## Plain materials cannot read `vanish`: LevelBlend takes away the things that wear them. A paint
+## that dithers with distance casts no shadow, because the engine measures that distance from the
+## light, so it is left to those that LevelBlend cannot copy.
+func _take_away_softly(node: GeometryInstance3D, vanish: float) -> void:
+	var plain := LevelBlend.paints_of(node).filter(_is_plain)
+	if plain.is_empty():
+		return
+	if plain.all(TwinCode.can_write):
+		LevelBlend.end_at(node, node.visibility_range_end)
+	else:
+		_dither(node, vanish)
+
+
+static func _is_plain(paint: Material) -> bool:
+	return (
+		paint is BaseMaterial3D
+		and (paint as BaseMaterial3D).distance_fade_mode == BaseMaterial3D.DISTANCE_FADE_DISABLED
+	)
+
+
+## Copies that dither with distance, for the paints without a twin.
 func _dither(node: GeometryInstance3D, vanish: float) -> void:
 	if node is MeshInstance3D:
 		var single := node as MeshInstance3D

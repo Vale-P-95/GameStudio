@@ -8,7 +8,9 @@
 ## - `depth` 0..1: deepens what is under it. Apart from `contrast`, or a cliff in shade goes black;
 ## - `shadow` / `light`: [red-green, yellow-blue] push of the dark and of the bright tones, OKLab;
 ## - `umber` 0..1: how far the violet of the shadows is brought to brown;
-## - `saturation`: of everything; `sea_sky`: of blues and turquoises only, on top of it.
+## - `saturation`: of everything; `sea_sky`: of blues and turquoises only, on top of it;
+## - `leaf`: [saturation, turn] of the greens of grass and leaves only. The turn, in radians, brings
+##   them toward the olive of the plates; the reds, the woods and the sky stay as they are.
 ## The night keeps its own blue: the grade fades out with the day.
 class_name LandGrade
 extends RefCounted
@@ -32,6 +34,9 @@ const PAINT_CHROMA := 0.13
 ## Hue of the turquoise-to-blue range (OKLab, radians) and its half width.
 const SEA_SKY := -2.35
 const SEA_SKY_REACH := 1.0
+## Hue of grass and leaves (OKLab, radians) and its half width: ochre and turquoise stay out of it.
+const LEAF := 2.2
+const LEAF_REACH := 0.7
 
 var _tables: Array[ImageTexture3D] = []
 var _step := -1
@@ -130,6 +135,9 @@ static func graded(colour: Color, spec: Dictionary) -> Color:
 
 	var blue := _near(hue, SEA_SKY, SEA_SKY_REACH) * smoothstep(0.02, 0.05, chroma)
 	tone *= float(spec.get("saturation", 1.0)) * lerpf(1.0, float(spec.get("sea_sky", 1.0)), blue)
+	var leaf := _pair(spec.get("leaf", [1.0, 0.0]))
+	var green := _near(hue, LEAF, LEAF_REACH) * smoothstep(0.02, 0.05, chroma)
+	tone = (tone * lerpf(1.0, leaf.x, green)).rotated(-leaf.y * green)
 	tone += _pair(spec.get("shadow", [])) * dark + _pair(spec.get("light", [])) * bright
 
 	lab.x = curve(

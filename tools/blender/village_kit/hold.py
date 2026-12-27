@@ -85,7 +85,10 @@ def hold_gate(mb, R, cx, r, zs, y, col='#9A6A42'):
     with put(mb, cx-r, y, 0):
         plank_wall(mb, R, 2*r, 0, 0, col, top=lambda x: zs+math.sqrt(max(0, r*r-(x-r)**2))-.02, step=.22)
         with tint(mb, HWD): [plank(mb, R, (r+sg*(r*.5+.01), -.09, z), (r*.94, .06, .17), long=0) for sg in (-1, 1) for z in (.35, zs-.05)]; plank(mb, R, (r, -.10, (zs+r)/2-.05), (.12, .06, zs+r-.25), long=2)
-        for sg in (-1, 1): rod(mb, R, (r+sg*.18, -.15, 1.0), (r+sg*.18, -.15, 1.28), .02)
+        for sg in (-1, 1):
+            b = len(mb.v); rod(mb, R, (r+sg*.18, -.15, 1.0), (r+sg*.18, -.15, 1.28), .02); inv, push = mb.M.inverted(), mb.M.to_3x3() @ Vector((0, .078, 0))
+            for i in range(b, len(mb.v)):                                                          # i due capi piegano fino alle assi: maniglia, non un ferro sospeso davanti alla porta
+                if abs((inv @ Vector(mb.v[i])).z-1.14) > .13: mb.v[i] = Vector(mb.v[i])+push
         flat_wall(mb, -.05, 2*r+.05, -.05, zs+r, .03, '#4A382C', .5)
 def bracket_sign(mb, R, x, y, z, kind=0):
     """Insegna di ferro con tavoletta: penna, chiave o libro, senza scritte."""

@@ -2,7 +2,8 @@
 si spezzano in mensole, fessure, orlo di zolla sospeso. Seguono la heightmap del livello, quindi scala, ponti e
 sentieri restano liberi: se cambia `gen_gorge.py`, basta rilanciare.
 
-Uso:  python3 gen_gorge_rock.py        (dopo gen_layout.py; richiede numpy, scipy, scikit-image)
+Uso:  python3 gen_gorge_rock.py [yard]   (dopo gen_layout.py; richiede numpy, scipy, scikit-image)
+Con `yard` rifa' solo la rupe del villaggio e lascia com'e' la gola coi suoi massi.
 Scrive anche i massi (boulder_<n>.glb) e dove stanno (cedar_deep_boulders.json). Scrive assets/art/3d/environments/cedar_deep/cedar_rock_walls/walls_<luogo>_<n>.glb, un tratto ogni TILE metri,
 in coordinate del livello. Colore dei vertici: R = tinta della lastra, G = fessure, B = muschio.
 """
@@ -24,6 +25,7 @@ import rock_sculpt as rock  # noqa: E402
 OUT = HERE.parents[2] / "assets/art/3d/environments/cedar_deep/cedar_rock_walls"
 DATA = HERE.parents[2] / "src/levels/cedar_deep/data/cedar_deep_boulders.json"
 SEED = 1941
+ROUND = dict(side=2.3, tall=1.35, bulge=0.80, chips=0.95)      # la rupe della casa grande: massi arrotondati, come nella tavola
 ROCKS = 6                        # modelli di masso
 
 
@@ -87,7 +89,7 @@ def places(info, paths):
                    paths=[paths[k]["pts"] for k in ("pact_return", "camp_to_watch")], ramps=[info["stair"]],
                    slides=[(*gorge.SLIDE, info["landing_y"], gorge.SLIDE_DROP)]),
         # il riquadro sfuma negli ultimi 6 m: deve superare la terrazza di altrettanto
-        yard=dict(box=(min(xa, xb), max(xa, xb), min(za, zb), max(za, zb)), out=(0.5, 1.15), paths=[paths["pact_return"]["pts"]],
+        yard=dict(box=(min(xa, xb), max(xa, xb), min(za, zb), max(za, zb)), out=(0.75, 1.15), round=ROUND, paths=[paths["pact_return"]["pts"]],
                   ramps=[[[*village.world(village.STAIR[0]), yard], [*village.world(village.STAIR[1]), yard + village.TERRACE_RISE]]],
                   slides=[(village.world(village.SLIDE[0]), village.world(village.SLIDE[1]), yard + village.TERRACE_RISE + 1.0, 6.0)]))
 
@@ -98,10 +100,14 @@ def main():
     layout = json.loads((HERE / "cedar_deep_layout.json").read_text())
     info = layout["gorge"]
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.glb"):
+    only = sys.argv[1] if len(sys.argv) > 1 else ""
+    for old in OUT.glob(f"walls_{only}_*.glb" if only else "*.glb"):
         old.unlink()
     for name, place in places(info, layout["paths"]).items():
-        print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
+        if only in ("", name):
+            print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
+    if only:
+        return
     rng = np.random.default_rng(SEED)
     models = []
     for n in range(ROCKS):

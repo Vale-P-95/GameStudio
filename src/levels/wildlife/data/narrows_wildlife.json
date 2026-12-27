@@ -1,0 +1,100 @@
+{
+ "groups": [
+  {
+   "kind": "gull",
+   "x": 30,
+   "z": -5,
+   "r": 9,
+   "count": 6,
+   "why": "Aspettano gli scarti sul tetto della pescheria e sui barili del molo"
+  },
+  {
+   "kind": "crab",
+   "x": 28,
+   "z": -29,
+   "r": 8,
+   "count": 8,
+   "why": "Battigia a nord della banchina: qui la corrente riporta le teste di pesce buttate dal molo"
+  },
+  {
+   "kind": "gull",
+   "x": 42,
+   "z": -58,
+   "r": 7,
+   "count": 4,
+   "why": "Lo sperone col pino prende il vento che risale la rupe: ci riposano fra un volo e l'altro"
+  },
+  {
+   "kind": "gull",
+   "x": 18,
+   "z": 55,
+   "r": 8,
+   "count": 5,
+   "why": "Posati sul relitto e sulle prue piantate nella sabbia"
+  },
+  {
+   "kind": "crab",
+   "x": -10,
+   "z": 57,
+   "r": 11,
+   "count": 8,
+   "why": "Il banco di sabbia fra le due rive resta bagnato e nessuno li disturba"
+  },
+  {
+   "kind": "songbird",
+   "x": 92,
+   "z": 49,
+   "r": 8,
+   "count": 6,
+   "why": "Passeri del quartiere rosa: briciole dai cesti e nidi sotto i coppi"
+  },
+  {
+   "kind": "gull",
+   "x": -62,
+   "z": 35,
+   "r": 8,
+   "count": 5,
+   "why": "Puntano il banco del pesce e i pesci stesi di Dorric"
+  },
+  {
+   "kind": "gull",
+   "x": -59,
+   "z": -14,
+   "r": 8,
+   "count": 4,
+   "why": "Le vasche del sale sono basse e tiepide: ci si posano sui bordi"
+  },
+  {
+   "kind": "crab",
+   "x": -52,
+   "z": -29,
+   "r": 7,
+   "count": 5,
+   "why": "Riga di alghe portata dalla marea sotto le palafitte"
+  },
+  {
+   "kind": "gull",
+   "x": 116,
+   "z": -17,
+   "r": 7,
+   "count": 5,
+   "why": "L'affumicatoio e i pesci appesi si sentono da tutta la scogliera"
+  },
+  {
+   "kind": "butterfly",
+   "x": 141,
+   "z": 10,
+   "r": 8,
+   "count": 6,
+   "why": "Orto dell'osservatorio: erbe in fiore al riparo della serra"
+  },
+  {
+   "kind": "crab",
+   "x": 31,
+   "z": 122,
+   "r": 8,
+   "count": 5,
+   "why": "Riva bassa all'attacco del pontile della capanna, fra le nasse"
+  }
+ ]
+}

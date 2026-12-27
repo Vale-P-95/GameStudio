@@ -1,0 +1,42 @@
+{
+  "paint": {
+    "face": "face_peeled_paint",
+    "scale": 1.0,
+    "start": [
+      0.0,
+      0.083984375
+    ],
+    "hue": 0.35
+  },
+  "plaster": {
+    "face": "face_city_limestone",
+    "scale": 1.0,
+    "start": [
+      0.1,
+      0.2
+    ],
+    "crease": 0.08,
+    "value": 0.93,
+    "contrast": 0.5
+  },
+  "stone_warm": {
+    "face": "face_city_limestone",
+    "scale": 1.0,
+    "start": [
+      0.45,
+      0.7
+    ],
+    "crease": 0.08,
+    "contrast": 0.5
+  },
+  "stone_cold": {
+    "face": "face_city_slate",
+    "scale": 1.0,
+    "start": [
+      0.2,
+      0.35
+    ],
+    "crease": 0.08,
+    "contrast": 0.7
+  }
+}

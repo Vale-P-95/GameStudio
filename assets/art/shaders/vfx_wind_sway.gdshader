@@ -125,11 +125,17 @@ void fragment() {
 
 void light() {
 	// Wrap a little so thin foliage is not black on its back face.
-	float lit = clamp(dot(NORMAL, LIGHT) * 0.75 + 0.25, 0.0, 1.0) * ATTENUATION;
+	// The shadow of the sun fades between two finished tones: through the bands its soft edge would
+	// come out as two hard steps, with the grain of the shadow map on them.
+	float seen = LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION;
+	float lit = clamp(dot(NORMAL, LIGHT) * 0.75 + 0.25, 0.0, 1.0) * seen;
 	float t1 = smoothstep(band_low - band_softness, band_low + band_softness, lit);
 	float t2 = smoothstep(band_high - band_softness, band_high + band_softness, lit);
 	vec3 tone = mix(shadow_tint, mid_tint, t1);
 	tone = mix(tone, light_tint, t2);
+	if (LIGHT_IS_DIRECTIONAL) {
+		tone = mix(shadow_tint, tone, ATTENUATION);
+	}
 	// Point and spot lights fade the whole ramp with distance, so the shadow tint does not
 	// spill as a hard-edged patch outside their range (the sun keeps the full ramp).
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);

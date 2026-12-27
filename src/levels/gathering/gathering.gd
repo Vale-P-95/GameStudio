@@ -15,7 +15,7 @@ const PICK_KINDS := {
 	&"river_stone": "stone",
 	&"clay": "stone",
 }
-const TAKES := {"herb": 1, "reed": 1, "wood": 2, "stone": 2}
+const TAKES := {"herb": 4, "reed": 4, "wood": 2, "stone": 2}
 
 var points: Array[GatherPoint] = []
 var _pick := AudioStreamPlayer.new()

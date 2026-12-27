@@ -4,6 +4,10 @@
 class_name WaterMotion
 extends Node
 
+## Side of the depth map of the lake (texels) and the depth (m) that it calls full.
+const BED_TEXELS := 256
+const BED_DEEP := 1.5
+
 ## Half size (m) and cells per side of the grid that follows the camera.
 @export var half_size := 900.0
 @export var cells := 160
@@ -13,6 +17,8 @@ extends Node
 @export var follow := 0.9
 
 var time := 0.0
+var _bed: Image
+var _bed_size := 0.0
 var _water: MeshInstance3D
 var _floaters: Array[Node3D] = []
 var _rest: Dictionary = {}
@@ -52,6 +58,30 @@ func height_at(point: Vector2) -> float:
 	return WaterWaves.height(point, time, direction, strength)
 
 
+## How much of the swell reaches a point: none on the flat shore, all of it over deep water. The
+## same curve as in storybook_water.gdshaderinc, so the hulls keep riding the drawn waves.
+func calm_at(point: Vector2) -> float:
+	if _bed == null:
+		return 1.0
+	var at := (point / _bed_size + Vector2(0.5, 0.5)) * BED_TEXELS
+	var depth := _bed.get_pixel(
+		clampi(int(at.x), 0, BED_TEXELS - 1), clampi(int(at.y), 0, BED_TEXELS - 1)
+	)
+	return smoothstep(0.04, 0.6, depth.r)
+
+
+## Depth of the water over a square land `size` metres wide, centred on the origin: 0 on dry
+## ground, 1 from BED_DEEP down.
+static func bed_map(ground_at: Callable, level: float, size: float) -> Image:
+	var image := Image.create_empty(BED_TEXELS, BED_TEXELS, false, Image.FORMAT_R8)
+	for j in BED_TEXELS:
+		for i in BED_TEXELS:
+			var at := (Vector2(i + 0.5, j + 0.5) / BED_TEXELS - Vector2(0.5, 0.5)) * size
+			var depth: float = (level - ground_at.call(at.x, at.y)) / BED_DEEP
+			image.set_pixel(i, j, Color(clampf(depth, 0.0, 1.0), 0.0, 0.0))
+	return image
+
+
 func _setup() -> void:
 	var world := get_parent()
 	if world == null or world.get("layout") == null:
@@ -63,7 +93,12 @@ func _setup() -> void:
 	_water = world.get_node_or_null("Water") as MeshInstance3D
 	if _water != null:
 		_water.mesh = graded_grid(half_size, cells)
-		(_water.material_override as ShaderMaterial).set_shader_parameter("wave_height", 1.0)
+		var paint := _water.material_override as ShaderMaterial
+		paint.set_shader_parameter("wave_height", 1.0)
+		_bed_size = world.layout.terrain_size()
+		_bed = bed_map(world.height_at, world.layout.water_level(), _bed_size)
+		paint.set_shader_parameter("bed_map", ImageTexture.create_from_image(_bed))
+		paint.set_shader_parameter("bed_size", _bed_size)
 		# The vertices move in the shader: keep the box tall enough for culling.
 		_water.custom_aabb = AABB(
 			Vector3(-half_size, -2.0, -half_size), Vector3(half_size * 2.0, 4.0, half_size * 2.0)
@@ -89,11 +124,12 @@ func _ride(node: Node3D) -> void:
 	var parent := node.get_parent() as Node3D
 	var origin := parent.global_transform * rest.origin if parent != null else rest.origin
 	var p := Vector2(origin.x, origin.z)
-	var lift := height_at(p) * follow
+	var share := follow * calm_at(p)
+	var lift := height_at(p) * share
 	var slope_x := (height_at(p + Vector2(1.0, 0.0)) - height_at(p - Vector2(1.0, 0.0))) * 0.5
 	var slope_z := (height_at(p + Vector2(0.0, 1.0)) - height_at(p - Vector2(0.0, 1.0))) * 0.5
 	var tilt := (
-		Basis(Vector3.BACK, atan(slope_x) * follow) * Basis(Vector3.RIGHT, -atan(slope_z) * follow)
+		Basis(Vector3.BACK, atan(slope_x) * share) * Basis(Vector3.RIGHT, -atan(slope_z) * share)
 	)
 	node.transform = Transform3D(tilt * rest.basis, rest.origin + Vector3(0.0, lift, 0.0))
 
@@ -106,11 +142,14 @@ static func graded_grid(half: float, cells_per_side: int) -> ArrayMesh:
 		coords.append(signf(u) * pow(absf(u), 2.2) * half)
 	var verts := PackedVector3Array()
 	var normals := PackedVector3Array()
+	# Without tangents the ripples of the shader have no side to lean to: the lake looked like milk.
+	var tangents := PackedFloat32Array()
 	var indices := PackedInt32Array()
 	for z in coords:
 		for x in coords:
 			verts.append(Vector3(x, 0.0, z))
 			normals.append(Vector3.UP)
+			tangents.append_array(PackedFloat32Array([1.0, 0.0, 0.0, 1.0]))
 	var row := cells_per_side + 1
 	for j in cells_per_side:
 		for i in cells_per_side:
@@ -120,6 +159,7 @@ static func graded_grid(half: float, cells_per_side: int) -> ArrayMesh:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TANGENT] = tangents
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

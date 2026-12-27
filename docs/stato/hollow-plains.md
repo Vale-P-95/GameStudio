@@ -3,16 +3,23 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Superfici con volume (26/12):** intonaco ocra, argilla e pietra di campo sulle case; massi, lastre e rupi di arenaria con grana e strati. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
+- **Oggetti da vicino (26/12):** rifatti 37 arredi sciolti (botti, secchi, casse, sacchi, cesti, giare, sedute, attrezzi: gli stessi in tutte le terre) e staccionate, cartello, abbeveratoio, passerella e spaventapasseri. Stesso nome e stesso ingombro ([tecnica](../TECNICHE.md#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi)). Da fare: circa 60 tratti di staccionata finiscono senza il palo di chiusura e le traverse restano a sbalzo; le stanze hanno ancora i vecchi arredi.
+- **Vita negli ambienti (26/12):** stendardi e insegne che seguono la raffica, piccioni attorno alla piccionaia, corvi sul villaggio vuoto, nibbi, pula e semi di cardo nell'aria, api alle arnie. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
+- **Forme del borgo rifatte sulla tavola (26/12, secondo giro):** torre con facce calme, cima frastagliata, bocca aperta con solai e chiocciola; grande arco largo e intero dentro il muro; mura di cresta a blocchi con monofore; muri a secco chiari senza siepe; case nella collina con tetto a monticello (`house_hill` rifatta, `house_burrow` nuova con porta tonda: apre la stessa stanza di `house_wavy`); scalinata larga in primo piano (`stairs_borgo`); colle verde-dorato. Pezzi in `tools/blender/village_kit/late_plains_*.py`. Prima e dopo: `production/qa/evidence/environments/hollow-plains-forme-2026-12-26.jpg`. Restano: pendii di argilla nuda sotto l'arco, albero spinoso troppo scuro e senza foglie, casa a gradoni piu' tonda che nella tavola.
+- **Ricomposta sulla tavola (26/12):** borgo sotto la rovina inquadrato come la sua tavola (`recompose_borgo.py`, che riscrive solo il colle): torre a destra sopra tutto, grande arco, mura che scendono, orto delle arnie a mezza costa, sorgente e ruscello, scala larga. Da fare: piazza (bisogna arretrare la fila sud di circa 8 m) e cortile dei mestieri (spostare il carradore). Prima e dopo: `production/qa/evidence/environments/hollow-plains-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): nuvole stirate dal vento a fondo piatto e una seconda linea di tavolati nella polvere, oltre quelli modellati. Si regola in `tools/art/sky/ranges/hollow_plains.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero su tutte le querce, il pioppo, il mandorlo gli alberi secchi, il tronco caduto, il ceppo e le radici: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Mulino di pietra e primo granaio tondo visitabili (PR 756).
-- Interni (26/12): si aprono le case a schiera del borgo (due stanze alternate) e i tre mulini di legno, dalla scala dietro. La tinozza dell'indaco è spostata di mezzo metro: chiudeva una soglia.
+- Interni (26/12): si aprono le case a schiera del borgo (due stanze alternate) e i tre mulini di legno, dalla scala dietro. La tinozza dell'indaco è spostata di mezzo metro: chiudeva una soglia. Tutte le 45 porte hanno la soglia a terra e libera: corretti casa a gradoni, sala degli anziani, erborista, casa sul ponte (carro spostato) e casa del portone. Alla casa col cortile si entra dal cancello; il mulino accanto al bottaio è 1,8 m più a est, perché la scala finiva contro il muro. Scala di `inn_cellar` rifatta in pietra con ringhiera di ferro: imbocco e pianerottolo sono sgombri.
+- Scale interne (26/12): tutte a misura di Wren. La locanda sbuca in un vano aperto nel soffitto; tintoria e granaio hanno rampe più dolci; nella grotta dell'erborista la scala è staccata dal muro. Controllo: `tools/godot/stairs_check.gd`.
 - Granai e mulino, cisterna, botteghe, porta e case del borgo, mura e fontana a pietre ritagliate, carro a vela, sentiero della gola.
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
-- Luce portata verso le tavole: meno giallo, più toni scuri, cielo più pieno.
+- Luce portata verso le tavole, rivista due volte il 26/12: sole più basso (`noon_elevation` 32) che accende le facciate e getta ombre viola lunghe in piazza e nel cortile; terreno meno slavato, cielo più azzurro, luce delle 15.30 non più spenta, sera senza rosa.
+- **Acqua (26/12, PR 840):** la cisterna mostra il fondo di terra e non ha più erba dentro, ruscelli limpidi.
 
 ## Decisioni e perché
-- I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737).
+- I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737); dal 26/12 quelli da 2,5 m del borgo sono pietre a secco chiare e distinte, come nella sua tavola, senza perdere il profilo irregolare.
 - Ogni zona del borgo ha il suo file in data/zones, per lavorare in parallelo.
 
 ## PR

@@ -103,7 +103,7 @@ func _reload() -> void:
 	var old := tree.current_scene
 	tree.root.remove_child(old)
 	old.queue_free()
-	PlayKit.open_land(tree, land, spot)
+	ScreenFade.cover(tree).lift_over(PlayKit.open_land(tree, land, spot))
 
 
 func _leave() -> void:

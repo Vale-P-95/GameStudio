@@ -32,3 +32,17 @@ func test_leaves_and_bark_do_not_write_over_each_other() -> void:
 			)
 			taken[place] = found.get_string(1)
 	assert_int(taken.size()).is_equal(3)
+
+
+## Trees at the back of a wood thin out sooner on the mesh that the others already hold: a list of
+## distances of their own would load it twice.
+func test_a_tree_at_the_back_shares_the_mesh_of_the_others() -> void:
+	var near := {"model": "tree_maple_shadow_a", "atlas": "cedar_deep_flora", "shadow": false}
+	var back := near.duplicate()
+	back["lod_bias"] = 0.5
+	var first: MeshInstance3D = auto_free(TreeLibrary.build(near, Transform3D.IDENTITY))
+	var second: MeshInstance3D = auto_free(TreeLibrary.build(back, Transform3D.IDENTITY))
+	assert_object(second.mesh).is_not_null()
+	assert_object(second.mesh).is_same(first.mesh)
+	assert_float(first.lod_bias).is_equal(1.0)
+	assert_float(second.lod_bias).is_equal_approx(0.5, 0.001)

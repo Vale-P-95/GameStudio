@@ -85,8 +85,16 @@ var _mist: ShaderMaterial
 ## Share of the ambient that comes from the painted sky, by direction: what looks up takes the blue
 ## of the zenith, what looks down the `ground` colour of the hour. 0 is one flat colour everywhere.
 var _sky_light := 0.0
+## What the cascades were last fitted to (near, reach, spread, side of the map), and the width of
+## the texel of the last one (m).
+var _seen_view := Vector4.ZERO
+var _texel := 0.0
 ## The colour grade of the land (`grade` of the day cycle); null leaves the picture as it is.
 var _grade: LandGrade
+## The change of light that is going on, if the story asked for one.
+var _fade: LightFade
+## What the water knows of the sun: direction and strength.
+var _glint := Vector4.ZERO
 
 
 func _ready() -> void:
@@ -99,23 +107,91 @@ func _process(delta: float) -> void:
 	var preset: String = _world.get("current_preset")
 	if preset != _seen_preset:
 		_seen_preset = preset
+		if _fade != null:
+			_fade.restore()
 		_rain.set_amount(float(_rain_presets.get(preset, 0.0)))
 		jump_to(preset)
 		# No sunbeams through a storm (weather presets hold the clock: apply() does not run).
 		if _shafts != null and _rain_presets.has(preset):
 			_shafts.set_shader_parameter("intensity", 0.0)
 		_wait = 0.0
-	elif not holding and day_minutes > 0.0:
+		if _fade != null:
+			_fade.aim()
+	elif not holding and day_minutes > 0.0 and not get_tree().paused:
 		var next := time_of_day + delta * 24.0 / (day_minutes * 60.0)
 		if next >= 24.0:
 			day += 1
 		time_of_day = fposmod(next, 24.0)
-	if holding:
-		return
 	_wait -= delta
-	if _wait <= 0.0:
+	if _wait <= 0.0 and not holding:
 		_wait = update_interval
+		if _fade != null:
+			_fade.restore()
 		apply()
+		if _fade != null:
+			_fade.aim()
+	elif not holding and _fade == null and _world.get("sun") != null:
+		# Every frame: five turns a second are seen as five jerks of every shadow. While the light
+		# fades the sun is in the hands of LightFade.
+		_turn_sun(_world.get("sun"), _to_light())
+	if _fade != null:
+		_go_on_fading(delta)
+
+
+## The light that is on now slides into the one that `change` sets, instead of giving way to it at
+## once (LightFade).
+func slide(change: Callable) -> void:
+	_remember_light()
+	change.call()
+	if _fade != null:
+		_fade.aim()
+		_fade.show(0.0)
+
+
+## Applies a preset to a land, sliding to it if the land has a clock. False for an unknown name.
+static func slide_to(land: Node, preset: String) -> bool:
+	var day := land.get_node_or_null(^"DayNightCycle") as DayNightCycle
+	var lighting: StillmereLighting = land.get("lighting")
+	if day == null or lighting == null or not lighting.presets.has(preset):
+		return land.call("apply_preset", preset)
+	day.slide(Callable(land, "apply_preset").bind(preset))
+	return true
+
+
+func _remember_light() -> void:
+	var sun: DirectionalLight3D = _world.get("sun")
+	var env: Environment = _world.get("environment")
+	if _keys.is_empty() or sun == null or env == null:
+		return
+	var paints := {}
+	if _shafts != null:
+		paints[_shafts] = ["intensity"]
+	if _mist != null:
+		paints[_mist] = ["mist_color"]
+	if _clouds != null:
+		paints[_clouds.material_override] = ["strength", "cloud_coverage"]
+	var others := {_rain: ["amount"]}
+	var wind := _world.get_node_or_null("WindField") as WindField
+	if wind != null:
+		others[wind] = ["storm"]
+	_fade = LightFade.new(sun, env, paints, others)
+	# The scene often opens a talk, which stops the game: the light must arrive all the same.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _go_on_fading(delta: float) -> void:
+	var goes_on := _fade.show(delta)
+	var glint := _glint
+	if goes_on and _fade.has_cloud():
+		# The moon of its own is told by a whole 1 (see apply).
+		var shown := fmod(glint.w, 1.0) * LightFade.cloud(smoothstep(0.0, 1.0, _fade.share))
+		glint.w = floorf(glint.w) + shown if shown > 0.0 else 0.0
+	RenderingServer.global_shader_parameter_set(&"sun_glint", glint)
+	_share_sky()
+	if not goes_on:
+		_fade = null
+		process_mode = Node.PROCESS_MODE_INHERIT
+		_refresh_probes()
 
 
 ## Moves the clock to the hour of a preset. A preset without an hour is weather: the clock
@@ -142,12 +218,11 @@ func apply() -> void:
 	var night := night_amount(time_of_day)
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
-	var to_light := (light["to_light"] as Vector3).rotated(Vector3.UP, deg_to_rad(sun_turn))
+	var to_light := _to_light()
 	var moon_size := 1.0
 	if not _moon.is_empty() and not is_day(time_of_day):
-		to_light = moon_direction(_moon)
 		moon_size = float(_moon.get("size", 1.0))
-	sun.basis = Basis.looking_at(-to_light, Vector3.UP)
+	_turn_sun(sun, to_light)
 	if env.sky != null and env.sky.sky_material is ShaderMaterial:
 		(env.sky.sky_material as ShaderMaterial).set_shader_parameter("moon_size", moon_size)
 	var glint := clampf(sun.light_energy, 0.0, 1.0) * (1.0 - 0.6 * night)
@@ -156,9 +231,8 @@ func apply() -> void:
 	glint = minf(glint, 0.99) * (1.0 - wet)
 	if moon_size > 1.0 and glint > 0.0:
 		glint += 1.0  # tells the water that this is a moon of its own
-	RenderingServer.global_shader_parameter_set(
-		&"sun_glint", Vector4(to_light.x, to_light.y, to_light.z, glint)
-	)
+	_glint = Vector4(to_light.x, to_light.y, to_light.z, glint)
+	RenderingServer.global_shader_parameter_set(&"sun_glint", _glint)
 	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
 	env.ambient_light_source = (
@@ -191,6 +265,38 @@ func apply() -> void:
 		_last_hour = int(time_of_day)
 		_refresh_probes()
 		hour_changed.emit(_last_hour)
+
+
+## Unit vector toward the light of this moment: the sun, or the moon where the land hangs it.
+func _to_light() -> Vector3:
+	if not _moon.is_empty() and not is_day(time_of_day):
+		return moon_direction(_moon)
+	var path: Vector3 = light_at(time_of_day, noon_elevation)["to_light"]
+	return path.rotated(Vector3.UP, deg_to_rad(sun_turn))
+
+
+## Turns the sun without shaking the edges of the shadows around the camera (SteadySun).
+func _turn_sun(sun: DirectionalLight3D, to_light: Vector3) -> void:
+	var camera := sun.get_viewport().get_camera_3d() if sun.is_inside_tree() else null
+	if camera == null or not sun.shadow_enabled:
+		sun.basis = Basis.looking_at(-to_light, Vector3.UP)
+		return
+	_fit_shadows(sun, camera)
+	sun.basis = SteadySun.turned(sun.basis, to_light, camera.global_position, _texel)
+
+
+## The cascades end where SteadySun needs them, for what the camera takes in now.
+func _fit_shadows(sun: DirectionalLight3D, camera: Camera3D) -> void:
+	var reach := minf(sun.directional_shadow_max_distance, camera.far)
+	var view := Vector4(camera.near, reach, SteadySun.spread_of(camera), SteadySun.map_side)
+	if view.is_equal_approx(_seen_view):
+		return
+	_seen_view = view
+	var ends := SteadySun.splits(view.x, view.y, view.z)
+	sun.directional_shadow_split_1 = ends[0]
+	sun.directional_shadow_split_2 = ends[1]
+	sun.directional_shadow_split_3 = ends[2]
+	_texel = SteadySun.texel_width(view.x, view.y, view.z)
 
 
 ## Haze that starts some way off and leaves the near ground clear. In this mode the density is
@@ -333,16 +439,17 @@ func read_cycle(parsed: Dictionary) -> void:
 		_grade = LandGrade.new(cycle["grade"])
 
 
-## Four cascades with blended seams: sharp near Wren, long across the valley.
+## Four cascades: fine near Wren, long across the valley.
 func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_blend_splits = false
 	# A short first cascade: crisp shadows of leaves and feet around Wren.
 	sun.directional_shadow_max_distance = _world.get("shadow_distance")
 	sun.directional_shadow_fade_start = 0.85
-	sun.directional_shadow_split_1 = 0.07
-	sun.directional_shadow_split_2 = 0.18
-	sun.directional_shadow_split_3 = 0.45
+	# Where the cascades end follows the camera: see _fit_shadows().
+	sun.directional_shadow_split_1 = SteadySun.REACH[0]
+	sun.directional_shadow_split_2 = SteadySun.REACH[1]
+	sun.directional_shadow_split_3 = SteadySun.REACH[2]
 	sun.shadow_normal_bias = 1.6
 
 

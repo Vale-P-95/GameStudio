@@ -3,12 +3,17 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
+- **Vita negli ambienti (26/12):** cinque gru, moscerini sull'acqua, reti e lanterne che dondolano; animali ridotti da 174 a 65 e al massimo 15 svegli insieme (erano 48). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
+- **Forme del villaggio rifatte sulla tavola (26/12, secondo giro):** torre che pende con traliccio e cappello alto, pontili con pochi pali sottili, scafi neri con l'apertura ad arco, tre case, affumicatoio a finestre tonde, barche, nasse e canne solo ai bordi (`late_still_*.py`). Torre e pontili provati a piedi. Prima e dopo: `production/qa/evidence/environments/stillmere-forme-2026-12-26.jpg`. Liberate due scale a pioli segnalate dal collaudo: affumicatoio e casa in (-233; 126). Resta, già presente prima: la discesa dal santuario si ferma contro una roccia.
+- **Villaggio ricomposto sulla tavola 05 (26/12):** scafo nero al centro, due case alte dietro, affumicatoio a destra, torre storta in fondo, acqua con le barche fra le case. Solo pezzi spostati, girati, scalati o tolti (`tavola_villaggio.py`): nessun modello e nessuna texture in più, triangoli in calo fra il 9 e il 12%. La torre si sale fino in cima. Prima e dopo: `production/qa/evidence/environments/stillmere-tavola-2026-12-26.jpg`.
 - Cielo e sfondo lontano (26/12): banchi di nuvole lunghi e morbidi, boschi bassi in fasce sempre più chiare fino alle colline. Si regola in `tools/art/sky/ranges/stillmere.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
 - Cortecce nuove con rilievo vero su tutti gli ontani, i salici (anche quello dei desideri) e il mirto: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
 - Terra giocabile con menu di partenza, prime scene, suolo mosso, sentieri vestiti, incontro con il kelpie alle Whisper Reeds, scrigni posati.
 - La Sentina (dungeon di Wyrmcrest) ha ambienti interni ed esterni, archi fioriti e intagli (PR 734 e 752).
 - Acqua bassa sotto le palafitte (`village_fen.py`), due case a scafo su pali, torbiera con pontile e barca (`extra_still.py`).
-- Luce portata verso le tavole: alba più scura e dorata, lago verde torba, meno foschia chiara.
+- Luce portata verso le tavole, rivista due volte il 26/12: di mattina presto il sole sorge accanto alla torre (`sun_turn` 28), il pontile è dorato e le ombre viola, non più brune; terreno più chiaro, sera senza rosa salmone, pontile leggibile di notte.
+- **Acqua (26/12):** case, reti e lanterne si specchiano, la riva è bagnata e non avanza più di metri, i bassifondi si vedono. Conservati il blu scuro, le onde e la scia del sole del lago aperto (`LAKE_LOOK` in `stillmere_world.gd`).
 
 - Memoria: le texture 4K dei modelli lontani lasciano la scheda e tornano prima che si veda (`TextureReach`, [scheda](../TECNICHE.md#texture-4k-solo-da-vicino)). Nel cloud circa 500 MB in meno, stessa immagine. Il picco del caricamento non cambia.
 - Riflessi dell'acqua con meno conti per punto, stessa immagine: aiuta dove l'acqua riempie lo schermo, come dal kelpie. Millisecondi da misurare.

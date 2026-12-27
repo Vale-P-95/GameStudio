@@ -11,6 +11,8 @@ const GRASS_PAINT_LIMIT := 0.6
 const LITTER := 0.35
 ## Grass keeps this far above the water (m).
 const SHORE := 0.12
+## Side (m) of the cells that know where a brook runs.
+const WET_CELL := 0.5
 
 ## Reeds stand between these heights over the water (m), densest between the inner two.
 const REED_BAND: Array[float] = [-0.75, -0.35, 0.18, 0.42]
@@ -36,9 +38,15 @@ var path_ragged := 1.0
 var path_threadbare := 0.0
 ## Litter (0-1) that lies on a painted path besides the usual one.
 var path_litter := 0.0
+## Cart roads, as [points, half width (m)]: the ground shader draws their ruts (RoadMap). They
+## win over the painted path on the same line. To be filled before `setup`.
+var cart_roads: Array = []
+## Bands swept clean of litter by who walks and drives there, as [points, half width (m)].
+var swept: Array = []
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
-
+## Cells of WET_CELL metres under running water: no grass and no fallen needles stand up there.
+var _wet := {}
 var _reed_beds := FastNoiseLite.new()
 var _dressing: LandDressing
 var _terrain: Terrain3D
@@ -139,8 +147,35 @@ func grows_grass(x: float, z: float) -> float:
 	return flat * room * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
 
 
+## Keeps grass and litter out of the bed of a brook: on a hand of water they stood over the surface
+## and hid it. To be called before `build`.
+func run_water(brook: Brook) -> void:
+	var reach := ceili(brook.course_width * 0.5 / WET_CELL)
+	for at in brook.course:
+		var middle := Vector2i((at / WET_CELL).floor())
+		for j in range(-reach, reach + 1):
+			for i in range(-reach, reach + 1):
+				if Vector2(i, j).length() * WET_CELL <= brook.course_width * 0.5:
+					_wet[middle + Vector2i(i, j)] = true
+
+
+## The same for the still water of a basin.
+func fill_basin(basin: Rect2) -> void:
+	var from := Vector2i((basin.position / WET_CELL).floor())
+	var to := Vector2i((basin.end / WET_CELL).floor())
+	for j in range(from.y, to.y + 1):
+		for i in range(from.x, to.x + 1):
+			_wet[Vector2i(i, j)] = true
+
+
+func is_under_water(x: float, z: float) -> bool:
+	return _wet.has(Vector2i(floori(x / WET_CELL), floori(z / WET_CELL)))
+
+
 ## 1 in the middle of a bare spot, 0 out of all of them.
 func bareness(x: float, z: float) -> float:
+	if is_under_water(x, z):
+		return 1.0
 	var bare := 0.0
 	for spot in bare_spots:
 		var away := Vector2(x - spot.x, z - spot.y).length()
@@ -167,7 +202,7 @@ func grows_reeds(x: float, z: float) -> float:
 ## Pebbles, twigs and straw (0-1) lie everywhere but on the bare layers; the middle of a path
 ## holds fewer of them than its edges.
 func holds_litter(x: float, z: float) -> float:
-	if _is_off_land(x, z):
+	if _is_off_land(x, z) or is_under_water(x, z) or _is_swept(x, z):
 		return 0.0
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data
@@ -177,6 +212,18 @@ func holds_litter(x: float, z: float) -> float:
 		return 0.0
 	var paint := data.get_control_blend(spot)
 	return LITTER + 0.35 * sin(PI * paint) + path_litter * paint
+
+
+func _is_swept(x: float, z: float) -> bool:
+	var at := Vector2(x, z)
+	for band: Array in swept:
+		var points: Array = band[0]
+		for i in points.size() - 1:
+			var a := Vector2(float(points[i][0]), float(points[i][1]))
+			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			if at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b)) < float(band[1]):
+				return true
+	return false
 
 
 func _is_off_land(x: float, z: float) -> bool:
@@ -292,4 +339,4 @@ func _meadow_map() -> MeadowMap:
 
 func _road_map() -> Image:
 	var lines := _painted_lines().map(func(line: Array) -> Array: return [line[0], line[1][0]])
-	return RoadMap.build(lines, _layout.terrain_size())
+	return RoadMap.build(cart_roads + lines, _layout.terrain_size())

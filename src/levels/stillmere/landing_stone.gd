@@ -8,7 +8,15 @@ const LODS: Array[float] = [14.0, 45.0]
 const TURN := Vector3(3.0, 60.0, -4.0)
 ## From the point of the layout (m): the planks stay free.
 const BESIDE := Vector3(0.0, -0.2, -1.8)
-const LOOK := {"stone": "#7F857E", "deep": "#4B5352", "lichen": "#8C9350", "dust": "#5A5238"}
+const LOOK := {
+	"stone": "#7F857E",
+	"deep": "#4B5352",
+	"lichen": "#8C9350",
+	"dust": "#5A5238",
+	"library": "stillmere_grey_erratic",
+	"library_metres": 1.5,
+	"library_depth": 0.08
+}
 const HEIGHT := 1.9
 const RADIUS := 0.55
 

@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 9.0,
+ "depth_m": 0.6,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Falesia ocra bruna a blocchi alti spezzati e cenge, viola nelle fenditure, muschio su poche cenge",
+ "px": 2048,
+ "normal_match": 0.82,
+ "normal_steepness": 0.94
+}

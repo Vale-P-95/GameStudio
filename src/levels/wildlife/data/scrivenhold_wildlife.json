@@ -1,0 +1,92 @@
+{
+ "groups": [
+  {
+   "kind": "songbird",
+   "x": 31,
+   "z": 200,
+   "r": 9,
+   "count": 5,
+   "why": "Passeri al campo dei viandanti: beccano le briciole attorno al fuoco e si posano su panche e casse"
+  },
+  {
+   "kind": "hare",
+   "x": 46,
+   "z": 222,
+   "r": 12,
+   "count": 2,
+   "why": "Lepri nei prati fuori le mura, dove nessuno coltiva"
+  },
+  {
+   "kind": "crow",
+   "x": 4,
+   "z": 150,
+   "r": 9,
+   "count": 4,
+   "why": "Cornacchie sulla strada: cercano grano caduto dai carri diretti alla porta"
+  },
+  {
+   "kind": "pigeon",
+   "x": 2,
+   "z": 112,
+   "r": 6,
+   "count": 8,
+   "why": "Piccioni sul selciato davanti alla porta, dove i carri si fermano per il controllo"
+  },
+  {
+   "kind": "pigeon",
+   "x": 46,
+   "z": 73,
+   "r": 8,
+   "count": 10,
+   "why": "Piccioni di piazza: bevono alla fontana e aspettano sulle tende dei banchi del pane"
+  },
+  {
+   "kind": "songbird",
+   "x": 45,
+   "z": 28,
+   "r": 6,
+   "count": 6,
+   "why": "Passeri del Giardino dell'orologio, al riparo fra siepi, pergole e fontana"
+  },
+  {
+   "kind": "songbird",
+   "x": -39,
+   "z": 17,
+   "r": 3.5,
+   "count": 5,
+   "why": "Passeri nel chiostro dei copisti: aiuole e pozzo, niente carri"
+  },
+  {
+   "kind": "pigeon",
+   "x": -39,
+   "z": -18,
+   "r": 3.5,
+   "count": 7,
+   "why": "Piccioni fra i banchi dei libri, dove i lettori mangiano in piedi"
+  },
+  {
+   "kind": "pigeon",
+   "x": 64,
+   "z": -24,
+   "r": 5,
+   "count": 7,
+   "why": "Piccioni nella corte dei cartai: bevono l'acqua delle canalette e si posano sugli stenditoi"
+  },
+  {
+   "kind": "pigeon",
+   "x": -66,
+   "z": 13,
+   "r": 6,
+   "count": 10,
+   "why": "Piccioni viaggiatori ai piedi della loro torre, prima di portare i dispacci della Cancelleria"
+  },
+  {
+   "kind": "hen",
+   "x": -63,
+   "z": 86,
+   "r": 3,
+   "count": 4,
+   "why": "Galline della stazione di posta: raspano l'avena caduta dalle mangiatoie dei cavalli"
+  }
+ ]
+}

@@ -27,6 +27,7 @@ import numpy as np
 from PIL import Image
 
 import extra_still
+import tavola_villaggio
 
 # ----------------------------------------------------------------- costanti
 N = 1536                     # campioni per lato = metri (vertex_spacing 1.0)
@@ -1515,6 +1516,7 @@ def main():
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
         pieces = (built := level_pieces()) + (crafts := village_crafts(h, built)) + (spots_ := places(h, built + crafts)) + scenery_pieces(h, built + crafts + spots_) + road_verge(h, built + crafts + spots_)
         extra_still.apply(pieces, lambda x, z: sample_height(h, x, z), doors)
+        tavola_villaggio.apply(pieces)
         json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=pieces), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
