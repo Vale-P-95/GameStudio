@@ -111,6 +111,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Stoffa simulata una volta sola | inventata | in uso | panni e stendardi con pieghe vere, mai uguali fra loro | [scheda](#stoffa-simulata-una-volta-sola) |
 | Pezzi del kit che ondeggiano per scatole | inventata | in uso | insegne, lanterne, drappi e corde si muovono senza riesportare i modelli | [scheda](#pezzi-del-kit-che-ondeggiano-per-scatole) |
 | Vita dell'aria (stormi, pulviscolo, sciami) | inventata | in uso | le terre restano vive a Wren ferma, un disegno per gruppo | [scheda](#vita-dellaria-stormi-pulviscolo-sciami) |
+| Ossa di torsione e mezze ossa alle giunture | adattata | in prova | braccia e gambe non si strizzano più nelle pose estreme | [scheda](#ossa-di-torsione-e-mezze-ossa-alle-giunture) |
 | Flow (code, stendardi, mantelli) | trovata | in prova | da tenere per le code; per i panni ha vinto la simulazione | [scheda](#flow-code-stendardi-e-mantelli-che-ondeggiano) |
 
 ### Blender, modelli e immagini
@@ -1029,6 +1030,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `src/rendering/ground_relief*`, `tools/relief/`, `prototypes/rilievo-vero/`; [ricerche](ricerche/rilievo-superfici/README.md).
 
 ## Tecniche in prova
+
+### Ossa di torsione e mezze ossa alle giunture
+- **Stato:** in prova in Blender su tubi con le misure di Wren (27/12/2026). In Godot manca il modificatore.
+- **Problema:** con le 53 ossa di oggi, girando la mano di 85° il polso scende al 54% della sezione e il ginocchio piegato al 42%.
+- **Come funziona:** tre ossa per tratto di arto distribuiscono il giro attorno all'asse. Un osso per giuntura gira della metà della piega e spinge di pochi millimetri verso l'esterno. Conta la sfumatura dei pesi: deve avere il massimo piatto, non a punta, altrimenti il ginocchio diventa uno spigolo.
+- **Risultato:** sezione al 94% nelle torsioni, 74-89% nelle pieghe; volume fra 93 e 98% in sette pose.
+- **Limiti:** resta una piccola fessura dietro il ginocchio a 130°, da chiudere con i pesi della maglia vera. L'osso di correzione deve avere gli stessi assi dell'osso che lo comanda.
+- **Dove sta:** `tools/blender/wren/scheletro.py`, [pagina](https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP).
 
 ### Geometria che si infittisce da vicino
 - **Origine:** adattata

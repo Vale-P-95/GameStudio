@@ -63,7 +63,7 @@ fasi:
         - Capelli con gli strumenti gratuiti di Blender, dopo la testa
         - "Corpo: Higgsfield o Blender, da decidere insieme"
         - Pezzi separati, maglia pulita, texture 4K
-        - Scheletro nuovo con torsione e correzioni
+        - {testo: "Scheletro nuovo con torsione e correzioni, provato in Blender", stato: in corso, link: "https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP"}
         - Confronto con le tavole dentro Godot
     cancello: Gli spazi si girano bene e Wren è fedele alle tavole?
     ricevi: La terra percorribile in grigio e Wren accanto alle sue tavole
