@@ -133,6 +133,13 @@ func _settings(view_name: String) -> void:
 			SkyShade.apply(node, SkyShade.new(slices))
 			await _measure(view_name, "con luce del cielo coperta, giri %d" % slices)
 		SkyShade.apply(node, null)
+		# And what a small network that guesses it for the whole land would cost instead.
+		var velatura := Velatura.new()
+		Velatura.apply(node, velatura)
+		await _measure(view_name, "con Velatura (rete)")
+		velatura.with_network = false
+		await _measure(view_name, "con Velatura (solo luce calcolata prima)")
+		Velatura.apply(node, null)
 
 
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:

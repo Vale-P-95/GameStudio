@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Velatura (27/12), prototipo spento:** luce calcolata prima più una rete nostra per le ombre d'ambiente ([scheda](../TECNICHE.md#velatura-luce-calcolata-prima-e-piccola-rete), [ricerca e piano](../ricerche/velatura/README.md)). Provata nelle Pianure Vuote nel cloud. Prossimo passo: millisecondi e occhio sul PC, prima di unire la PR.
 - **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
 - Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 99 materiali.

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b1m3m14xbiymr"
+path="res://.godot/imported/velatura.glsl-904f59280407e19c2bf37a97fc45c05d.res"
+
+[deps]
+
+source_file="res://src/rendering/velatura/velatura.glsl"
+dest_files=["res://.godot/imported/velatura.glsl-904f59280407e19c2bf37a97fc45c05d.res"]
+
+[params]
+

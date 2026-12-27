@@ -1,0 +1,101 @@
+{
+	"passes": [
+		{
+			"name": "e0",
+			"input": "x",
+			"skip": "known",
+			"layers": 2,
+			"stride": 1,
+			"up": false
+		},
+		{
+			"name": "d1",
+			"input": "e0",
+			"skip": "",
+			"layers": 3,
+			"stride": 2,
+			"up": false
+		},
+		{
+			"name": "e1",
+			"input": "d1",
+			"skip": "",
+			"layers": 3,
+			"stride": 1,
+			"up": false
+		},
+		{
+			"name": "d2",
+			"input": "e1",
+			"skip": "",
+			"layers": 4,
+			"stride": 2,
+			"up": false
+		},
+		{
+			"name": "e2",
+			"input": "d2",
+			"skip": "",
+			"layers": 4,
+			"stride": 1,
+			"up": false
+		},
+		{
+			"name": "d3",
+			"input": "e2",
+			"skip": "",
+			"layers": 4,
+			"stride": 2,
+			"up": false
+		},
+		{
+			"name": "e3",
+			"input": "d3",
+			"skip": "",
+			"layers": 4,
+			"stride": 1,
+			"up": false
+		},
+		{
+			"name": "u2",
+			"input": "e3",
+			"skip": "e2",
+			"layers": 3,
+			"stride": 1,
+			"up": true
+		},
+		{
+			"name": "u1",
+			"input": "u2",
+			"skip": "e1",
+			"layers": 2,
+			"stride": 1,
+			"up": true
+		},
+		{
+			"name": "k0",
+			"input": "e0",
+			"skip": "",
+			"layers": 2,
+			"stride": 1,
+			"up": false
+		},
+		{
+			"name": "u0",
+			"input": "u1",
+			"skip": "k0",
+			"layers": 2,
+			"stride": 1,
+			"up": true
+		},
+		{
+			"name": "out",
+			"input": "u0",
+			"skip": "known",
+			"layers": 1,
+			"stride": 1,
+			"up": false
+		}
+	],
+	"floats": 16504
+}

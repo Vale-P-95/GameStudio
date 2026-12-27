@@ -40,6 +40,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
 | Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 30 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
+| Velatura: luce calcolata prima e piccola rete | inventata | in prova | l'errore sulle ombre d'ambiente scende a un quarto di oggi; millisecondi da misurare sul PC | [scheda](#velatura-luce-calcolata-prima-e-piccola-rete) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
 | Ombre morbide che non tremano | inventata | in uso | bordi sfumati a ogni distanza e sole che gira a ogni fotogramma, senza letture in più | [scheda](#ombre-morbide-che-non-tremano) |
@@ -814,6 +815,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4% (rosso da 165 a 156 su 255 dopo la regolazione, prima 149). Di notte le ombre si approfondiscono senza perdere le finestre. Versione leggera, `SkyShade.new(1)`: a occhio uguale. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha le righe "con luce del cielo coperta, giri 2" (piena) e "giri 1" (leggera).
 - **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
 - **Dove sta:** `src/rendering/sky_shade.gd` e `.glsl`; [tech](tech/tecniche-nuove-rendering-2026-12.md) §9.
+
+### Velatura: luce calcolata prima e piccola rete
+- **Origine:** inventata, con idee di HDRNet e DLSS 5 ([ricerca](ricerche/velatura/README.md)). Nome provvisorio.
+- **Stato:** in prova, spenta. Aspetta la misura e l'occhio di Valerio sul PC.
+- **Problema:** sotto tetti, alberi e dentro i fienili la luce d'ambiente arriva come all'aperto. `SkyShade` guarda solo lo schermo e solo a 2,5 m: non sa di essere sotto un tetto.
+- **Come funziona:** prima del gioco si calcola quanto cielo vede ogni punto della terra, uno ogni metro. In gioco una rete di 16.504 numeri parte da lì e, guardando la profondità dello schermo, aggiunge le ombre piccole. Il risultato entra al posto dell'occlusione del motore, come fa `SkyShade`: non si usano insieme.
+- **Come si usa:** `Velatura.apply(world_environment, effetto)`, dopo `effetto.bake(...)` con la luce della zona; con `null` si toglie. `with_network = false` usa la sola luce calcolata prima. Manopole: `strength`, `power`, `on_lights`, `sky_hue`, `sky_share`, `sky_fill`. Strumenti: [tools/velatura](../tools/velatura/README.md).
+- **Misurato:** cloud, 1080p, 12 vedute di due zone mai usate per allenare. Errore sulla quota di cielo: oggi 0,39 e 0,31; `SkyShade` 0,22 e 0,27; sola luce calcolata prima 0,098 e 0,079; Velatura 0,086 e 0,072. Millisecondi **non misurati**, stima 0,4-0,65 ms a 1080p.
+- **Limiti:** una terra sola, zone di 80 m, 3,2 MB per ettaro finché la griglia non è compressa; porte e persone non sono nella griglia; allenata per 1080p.
+- **Dove sta:** `src/rendering/velatura/`, `tools/velatura/`, `tools/godot/velatura/`.
 
 ### Ombre d'orizzonte
 - **Stato:** spenta, solo Hollow Plains. Si accende se la misura sul PC la conferma.
