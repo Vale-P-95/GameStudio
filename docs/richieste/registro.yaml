@@ -427,7 +427,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Sostituisce la pertica da barcaiolo proposta da Claude. Il 27/12/2026 Valerio sceglie la lama a foglia fra quattro bozze (D-076). Tavola definitiva pronta, in attesa del suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Valerio approva le tavole di Wren e chiede di rifare la presa: rifatta, con le pose di combattimento, in attesa del suo parere: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV. Il 27/12/2026 Valerio boccia la presa: polso innaturale nelle due immagini a sinistra e manico troppo lungo a due mani; buone le due a destra. Chiede uno studio di un paio di tavole, da preparare con mano e spada a misura fissa.
+      Sostituisce la pertica da barcaiolo proposta da Claude. Il 27/12/2026 Valerio sceglie la lama a foglia fra quattro bozze (D-076). Tavola definitiva pronta, in attesa del suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Valerio approva le tavole di Wren e chiede di rifare la presa: rifatta, con le pose di combattimento, in attesa del suo parere: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV. Il 27/12/2026 Valerio boccia la presa: polso innaturale nelle due immagini a sinistra e manico troppo lungo a due mani; buone le due a destra. Chiede uno studio di un paio di tavole, da preparare con mano e spada a misura fissa. Due tavole nuove, 4 crediti, in attesa del suo parere: https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U. Nel riquadro del colpo a due mani la tavola è sbagliata e vale il modello.
 
   - id: R-021
     titolo: Miglior metodo possibile per le animazioni
@@ -559,7 +559,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Valerio approva la proposta il 27/12/2026: 3,5-4 m, Wren un po' di lato, tre distanze da provare. Dettagli nella scheda Wren del piano. Il 27/12/2026 chiede Wren di spalle e un po' a sinistra nel quadro, con video di prova fatti in Blender.
+      Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Valerio approva la proposta il 27/12/2026: 3,5-4 m, Wren un po' di lato, tre distanze da provare. Dettagli nella scheda Wren del piano. Il 27/12/2026 chiede Wren di spalle e un po' a sinistra nel quadro, con video di prova fatti in Blender. Vede sei versioni (https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn) e sceglie la Proposta (D-077); far scegliere la visuale al giocatore è annotato come idea I-164.
 
   - id: R-027
     titolo: Strumento per visi più realistici in Godot
