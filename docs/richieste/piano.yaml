@@ -24,7 +24,7 @@ fasi:
         - {testo: Cinque modelli di immagine a confronto, stato: fatto, link: "https://claude.ai/artifact/SMEnP4ZHHhan9yWWpVxbM3"}
         - {testo: "Volto, vestito e spada scelti", stato: fatto}
         - {testo: "Camminata, corsa e salto disegnati", stato: fatto, link: "https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV"}
-        - {testo: Presa sulla spada ridisegnata su misura, stato: in corso, link: "https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U"}
+        - {testo: Presa sulla spada ridisegnata su misura, stato: fatto, link: "https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U"}
         - {testo: Telecamera dietro la spalla scelta, stato: fatto, link: "https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn"}
         - Pelle e occhi, i nostri contro Human Shaders
     cancello: Scegli lo stile del gioco e i concept di ambiente e Wren
