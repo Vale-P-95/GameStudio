@@ -41,20 +41,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_leather": {
+"M_barkcord": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
 },
 "M_hemp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
 },
-"M_barkcord": {
+"M_leather": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
 },
 "M_mossrag": {
 "use_external/enabled": true,

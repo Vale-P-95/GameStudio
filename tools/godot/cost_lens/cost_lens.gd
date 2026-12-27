@@ -351,7 +351,13 @@ func _label(node: Node) -> String:
 		holder = holder.get_parent()
 	if holder != null and holder.get_parent() is GrassRing:
 		return "grass ring " + String(holder.get_parent().name)
-	return _bare(holder.name if holder != null else node.name)
+	var shown := holder if holder != null else node
+	# A node made in code without a name of its own is known by its model, or by its holder.
+	if String(shown.name).begins_with("@") and shown.get_parent() != null:
+		var mesh := _mesh_of(node as GeometryInstance3D)
+		var file := mesh.resource_path.get_slice("::", 0).get_file().get_basename()
+		return _bare(file if file != "" else String(shown.get_parent().name) + "/?")
+	return _bare(shown.name)
 
 
 ## A name without the cell numbers and the level at its end.

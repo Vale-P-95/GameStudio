@@ -22,7 +22,21 @@ static func load_file(path: String = DEFAULT_PATH) -> StillmereLighting:
 	lighting.presets = parsed["presets"]
 	lighting.scene_presets = parsed["scene_presets"]
 	lighting.atmosphere = parsed.get("atmosphere", {})
+	lighting._put_away()
 	return lighting
+
+
+## A preset with "off" is kept in the file but out of the game: no rest and no scene brings it, and
+## the scenes that asked for it get the preset that "off" names.
+func _put_away() -> void:
+	for preset_name: String in presets.keys():
+		var instead: String = presets[preset_name].get("off", "")
+		if instead == "":
+			continue
+		presets.erase(preset_name)
+		for scene_id: String in scene_presets:
+			if scene_presets[scene_id] == preset_name:
+				scene_presets[scene_id] = instead
 
 
 ## Preset name for a dialogue/scene id, or an empty string when the scene keeps the light.

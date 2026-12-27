@@ -893,3 +893,7 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ## 26/12/2026 · Suoni d'ambiente, lotto 2 (ElevenLabs)
 
 6 file (canneto di Stillmere, airone, porta delle Pianure, acqua sotto il ghiaccio del Floe), scelti da Valerio. Prompt completi, modello e id: [prompts/audio-ambienti-lotto-2-2026-12-26.md](prompts/audio-ambienti-lotto-2-2026-12-26.md). Circa 195 crediti.
+
+## Armi uniche di quattro terre (27/12/2026)
+
+4 tavole concept approvate da Valerio con `muse_image_2_0` 2k (6 generate, 1,5 crediti), in `assets/art/concept/weapons/`. I modelli in gioco sono costruiti in Blender. Prompt completi e job: [prompts/armi-uniche-2026-12-27.md](prompts/armi-uniche-2026-12-27.md).

@@ -42,6 +42,11 @@ var _clear: Dictionary[Vector2i, bool] = {}
 var _placed: Dictionary[String, int] = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
+
+
 ## `spec`: seed, faces and scree (names of models), min_slope (rise over run), spacing (m),
 ## scree_spacing (m), clear (m kept free around paths and objects), visible_to (m), colours
 ## (light, mid, dark, top), sizes (few: each has its own collision), clear_objects (m, when it is

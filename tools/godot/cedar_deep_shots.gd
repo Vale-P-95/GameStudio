@@ -41,6 +41,17 @@ const VIEWS := {
 	"apicoltori_alto": [Vector3(-108.0, 10.0, 401.0), Vector3(-116.0, 0.0, 388.0), 65.0, "11.0"],
 	"cacciatori": [Vector3(70.0, 3.2, 452.0), Vector3(66.0, 2.0, 437.0), 72.0, "cedar_morning"],
 	"cacciatori_alto": [Vector3(72.0, 10.0, 451.0), Vector3(66.0, 0.0, 438.0), 68.0, "11.0"],
+	# The watch of the cedar bridge, the House of the Lantern, the Weeping Hollow (plates 115-117).
+	"portineria": [Vector3(7.0, 18.0, 47.4), Vector3(26.0, 4.5, 38.2), 72.0, "cedar_dusk"],
+	"portineria_dentro": [Vector3(23.2, 2.2, 37.1), Vector3(28.6, 2.3, 38.5), 88.0, "cedar_dusk"],
+	"stendardi": [Vector3(12.4, 1.8, 39.0), Vector3(20.0, 3.4, 31.5), 70.0, "cedar_noon"],
+	"casa_lume": [Vector3(39.6, 2.2, 291.0), Vector3(48.0, 12.5, 272.0), 76.0, "cedar_dusk"],
+	"casa_lume_ponte": [Vector3(26.4, 9.6, 263.6), Vector3(47.0, 12.0, 271.2), 78.0, "cedar_dusk"],
+	"casa_lume_dentro": [Vector3(45.9, 9.4, 270.7), Vector3(50.0, 9.2, 272.2), 92.0, "cedar_dusk"],
+	"conca": [Vector3(-42.0, 4.0, 180.0), Vector3(-37.0, 3.0, 158.0), 70.0, "cedar_noon"],
+	"conca_alto": [Vector3(-38.0, 13.0, 187.0), Vector3(-38.0, 1.0, 162.0), 66.0, "cedar_noon"],
+	"conca_tettoia": [Vector3(-37.5, 1.8, 166.0), Vector3(-49.0, 1.6, 168.5), 76.0, "cedar_noon"],
+	"conca_grotta": [Vector3(-29.0, 1.8, 157.0), Vector3(-27.3, 1.1, 150.5), 84.0, "cedar_noon"],
 	# Objects of plates 100-113.
 	"oggetti_cantiere": [Vector3(-20, 6.0, 414), Vector3(-28, 1.0, 388), 72.0, "cedar_morning"],
 	"oggetti_campo": [Vector3(-46, 5.0, 134), Vector3(-61, 1.0, 119), 72.0, "cedar_noon"],

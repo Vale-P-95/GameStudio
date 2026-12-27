@@ -3,13 +3,16 @@
 tests/integration/levels/test_stillmere_details.gd 332
 tests/integration/levels/test_sentina_walkthrough.gd 154
 tests/integration/levels/test_land_combat_feedback.gd 151
+tests/integration/levels/test_building_access.gd 140
 tests/integration/levels/test_travel_in_stillmere.gd 74
 tests/integration/levels/test_sentina_walls.gd 67
 tests/integration/levels/test_sentina_exterior.gd 64
 tests/integration/levels/test_wild_man_in_stillmere.gd 63
 tests/integration/creatures/test_tarantasio.gd 62
 tests/integration/levels/test_hollow_plains_granary_walk.gd 58
+tests/integration/levels/test_scrivenhold_east_walk.gd 35
 tests/integration/levels/test_sentina_boss.gd 53
+tests/integration/levels/test_castle_passages.gd 46
 tests/integration/player/test_camera_course.gd 48
 tests/integration/creatures/test_sasabonsam.gd 44
 tests/integration/creatures/test_wild_man.gd 42

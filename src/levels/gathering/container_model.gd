@@ -22,6 +22,8 @@ const KINDS: PackedStringArray = [
 
 ## Parts of the models that Wren takes away.
 const INSIDE: PackedStringArray = ["Coins", "Goods", "Pages"]
+## The part that carries on the ground of the land: like the grass, no outline and no shadow.
+const SOD := &"Sod"
 
 static var _ink: ShaderMaterial
 
@@ -43,6 +45,9 @@ static func create(kind: String, tier: StringName = &"") -> ContainerModel:
 		if part != null:
 			part.visible = trim == tier
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if mesh.name == SOD:
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			continue
 		_ink_mesh(mesh)
 	var players := model.find_children("*", "AnimationPlayer", true, false)
 	node._player = players[0] if not players.is_empty() else null

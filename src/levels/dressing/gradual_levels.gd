@@ -182,6 +182,15 @@ static var _blades: Dictionary[Material, ShaderMaterial] = {}
 static var _shaders: Dictionary[Shader, Shader] = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory). The widths are only numbers and the
+## shaders are the same few in every land: they stay.
+static func forget() -> void:
+	_kit.clear()
+	_sources.clear()
+	_bare.clear()
+	_blades.clear()
+
+
 ## True for a piece of the kit whose levels change over stem by stem.
 static func is_plant(piece: String) -> bool:
 	if piece in PLANTED:

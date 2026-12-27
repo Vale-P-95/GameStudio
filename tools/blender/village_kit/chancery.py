@@ -178,17 +178,20 @@ def scaffold(kind):
                     log(mb, R, (x, -.02, zd-.14), (x, -D-.14, zd-.14), .06, wob=.05); log(mb, R, (x, -.09, zd-.95), (x, -D*.78, zd-.18), .048, wob=.05)
                 log(mb, R, (-W/2-.12, -D, zd-.09), (W/2+.12, -D, zd-.09), .055, wob=.05)
             if kind == 'a': log(mb, R, (-W/2, -D, .25), (0, -D, decks[0]-.3), .042); log(mb, R, (W/2, -D, decks[0]+.2), (0, -D, decks[1]-.3), .042)
-        hole = {0: (-1.55, -.85), 1: (.85, 1.55)}
+        way_up, hatch = (-1.55, -.85), (.88, 1.52, -.86)                                          # varco nella ringhiera davanti alla scala; botola del secondo piano (x, x, y da cui parte)
         for k, zd in enumerate(decks):
             m = L3(6, 4, 2)
             with tint(mb, KWOOD):
-                for i in range(m): deck_y = -D-.12+(D+.10)*(i+.5)/m; plank(mb, R, (R.uniform(-.03, .03), deck_y, zd-.03), (W+.22+R.uniform(-.06, .08), (D+.10)/m-.012, .06), long=0)
-            rail(mb, R, (-W/2, -D, zd), (W/2, -D, zd), .92)
+                for i in range(m):
+                    deck_y = -D-.12+(D+.10)*(i+.5)/m; c_, w_ = R.uniform(-.03, .03), W+.22+R.uniform(-.06, .08)
+                    runs = ((c_-w_/2, c_+w_/2),) if k == 0 or deck_y < hatch[2] else ((c_-w_/2, hatch[0]), (hatch[1], c_+w_/2))
+                    for x0, x1 in runs: plank(mb, R, ((x0+x1)/2, deck_y, zd-.03), (x1-x0, (D+.10)/m-.012, .06), long=0)
+            rail(mb, R, (-W/2 if k else way_up[1], -D, zd), (W/2, -D, zd), .92)
             for s_ in (-1, 1): rail(mb, R, (s_*W/2, -D, zd), (s_*W/2, -.12, zd), .92)
         ladder_run(mb, R, (-1.2, -D-.95, 0), (-1.2, -D-.05, decks[0]+.55))
-        if kind == 'a': ladder_run(mb, R, (1.2, -D+.55, decks[0]), (1.2, -.14, decks[1]+.55), .40)
+        if kind == 'a': ladder_run(mb, R, (1.2, -D+.55, decks[0]), (1.2, -.14, decks[1]+.70), .40)
         for k, zd in enumerate(decks):
-            x = .35 if k == 0 else -.9
+            x = -.10 if k == 0 else -.9
             crate_205(mb, R, x, -.52, zd, .62, .46); bale(mb, R, x, -.52, zd+.50, .46, .36, .22, 9)
             bale(mb, R, x+.78, -.45, zd, rz=-7); bale(mb, R, x+.80, -.44, zd+.29, .5, .4, .2, 11); scroll(mb, R, x-.55, -.75, zd, .55, .065, 70); scroll(mb, R, x-.62, -.58, zd, .48, .06, 62)
         with tint(mb, ROPE):
@@ -196,7 +199,10 @@ def scaffold(kind):
         sack_x = W/2+.02
         with put(mb, sack_x, -D-.28, .78), tint(mb, '#B7A683'): lathe(mb, [(0, 0, .7), (.17, .05, .9), (.20, .22, 1), (.12, .38, .9), (.045, .44, .8), (.08, .50, 1)], PLASTER, n=L3(12, 8, 5))
         crate_205(mb, R, .75, -.62, 0, .72, .56); crate_205(mb, R, .72, -.62, .60, .52, .42); bale(mb, R, 1.55, -.55, 0, rz=18); bale(mb, R, 1.56, -.53, .29, .48, .38, .22, -6); bale(mb, R, -.25, -.45, 0, .6, .45, .3, -4)
-        return mb, [((-W/2-.1, -D-.1, -.2), (W/2+.1, 0, 1.2)), ((-1.5, -D-1.0, -.2), (-.9, -D, 1.0))]
+        boxes = [((-W/2-.1, -D-.1, -.2), (W/2+.1, 0, 1.2)), ((-1.8, -1.47, decks[0]-.2), (1.8, 0, decks[0]))]
+        if kind == 'a': z1 = decks[1]; boxes += [((-1.8, -1.47, z1-.2), (hatch[0], 0, z1)), ((hatch[1], -1.47, z1-.2), (1.8, 0, z1)), ((hatch[0], -1.47, z1-.2), (hatch[1], hatch[2], z1))]
+        for k, zd in enumerate(decks): boxes += [((-W/2 if k else way_up[1], -D-.06, zd), (W/2, -D+.06, zd+.92))]+[((s_*W/2-.06, -D, zd), (s_*W/2+.06, 0, zd+.92)) for s_ in (-1, 1)]
+        return mb, boxes
     return go
 
 def timber_frame(R):
@@ -214,15 +220,19 @@ def timber_frame(R):
         log(mb, R, (-a-1.15, -D*.5, H), (-a, -D*.5, H-1.4), .075)
     for z in (3.5, 6.9, 10.2):
         with tint(mb, KWOOD):
-            for i in range(L3(7, 5, 2)): n = L3(7, 5, 2); plank(mb, R, (0, -D-.05+(D-.1)*(i+.5)/n, z), (2*a+.5, (D-.1)/n-.012, .07), long=0)
-        rail(mb, R, (-a, -D, z+.03), (a, -D, z+.03), .95)
+            for i in range(L3(7, 5, 2)):
+                n = L3(7, 5, 2); y = -D-.05+(D-.1)*(i+.5)/n
+                for x0, x1 in ((-a-.25, -.90), (-.20, a+.25)) if z == 6.9 and y > -1.36 else ((-a-.25, a+.25),): plank(mb, R, ((x0+x1)/2, y, z), (x1-x0, (D-.1)/n-.012, .07), long=0)      # botola per la seconda scala
+        for x0, x1 in ((-a, .18), (.92, a)) if z == 3.5 else ((-a, a),): rail(mb, R, (x0, -D, z+.03), (x1, -D, z+.03), .95)                                   # varco davanti alla prima
     ladder_run(mb, R, (.55, -D-.55, 0), (.55, -D-.02, 4.4)); ladder_run(mb, R, (-.55, -D+.6, 3.55), (-.55, -.35, 7.8), .42)
     with put(mb, -a-1.15, -D*.5, H-.35), tint(mb, KWOOD): wheel(mb, R, .26, .09)
     cord(mb, [Vector((-a-1.4, -D*.5, H-.35)), Vector((-a-1.4, -D*.5, 4.1))], .022, ROPE)
     with tint(mb, KIRON): [rod(mb, R, p, q, .025) for p, q in (((-a-1.4, -D*.5, 4.1), (-a-1.4, -D*.5, 3.9)), ((-a-1.4, -D*.5, 3.9), (-a-1.3, -D*.5, 3.82)), ((-a-1.3, -D*.5, 3.82), (-a-1.23, -D*.5, 3.95)))]
-    crate_205(mb, R, -.3, -.9, 3.54, .7, .55); bale(mb, R, .6, -.8, 3.54, rz=14); bale(mb, R, -.2, -1.0, 6.94, rz=-9); crate_205(mb, R, .4, -.8, 6.94, .55, .45)
+    crate_205(mb, R, .10, -.46, 3.54, .7, .55); bale(mb, R, .95, -.48, 3.54, rz=14); bale(mb, R, .85, -1.25, 6.94, rz=-9); crate_205(mb, R, .85, -.62, 6.94, .55, .45)
     crate_205(mb, R, -.35, -1.05, 0, .9, .7); crate_205(mb, R, -.3, -1.02, .74, .6, .46); bale(mb, R, .65, -.8, 0, rz=8)
-    return mb, [((x-.14, y-.14, -.3), (x+.14, y+.14, 3.4)) for x in (-a, a) for y in (-D, -.18)]+[((-.85, -1.55, -.3), (.2, -.55, 1.2))]
+    return mb, [((x-.14, y-.14, -.3), (x+.14, y+.14, 3.4)) for x in (-a, a) for y in (-D, -.18)]+[((-.85, -1.55, -.3), (.2, -.55, 1.2)),
+        ((-1.5, -2.1, 3.34), (1.5, -.1, 3.54)), ((-1.5, -2.1, 6.74), (-.9, -.1, 6.94)), ((-.2, -2.1, 6.74), (1.5, -.1, 6.94)), ((-.9, -2.1, 6.74), (-.2, -1.36, 6.94)),
+        ((-a, -D-.06, 3.54), (.18, -D+.06, 4.48)), ((.92, -D-.06, 3.54), (a, -D+.06, 4.48)), ((-a, -D-.06, 6.94), (a, -D+.06, 7.88))]
 
 def archive_crane(R):
     """Gru dell'Archivio (tavola 205): basamento di conci col tavolato, ritto a cavalletto, braccio inclinato con tiranti e carrucole, argano con ruota a pioli, cassa di rotoli appesa a tre catene."""

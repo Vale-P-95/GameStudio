@@ -4,9 +4,11 @@
 ## scene, reads both and writes the table.
 ##
 ## Usage: godot --gpu-profile --path . --resolution 2560x1440 \
-##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds] [kinds]
+##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds] [kinds] \
+##   [pictures folder]
 ## With `kinds` the parts are that many kinds of thing, the heaviest in each view (feather_grass_a,
 ## heath_shrubs...): to find which one costs more than in another version.
+## With a folder, the variants that change the picture itself are saved there to be judged by eye.
 ## The views are those of `tools/godot/<land>_shots.gd`.
 extends Node
 
@@ -27,7 +29,27 @@ const LIGHTER := [
 		"if (true) {",
 	],
 ]
+## The shaders of the leaves, and what to change in them to see what the crowns cost. A soft edge
+## (alpha to coverage) sends leaves to the transparent pass; without it they are drawn as solids.
+const LEAVES: Array[Shader] = [
+	preload("res://assets/art/shaders/storybook_leaves.gdshader"),
+	preload("res://assets/art/shaders/crown_leaves.gdshader"),
+]
+const LEAF_CHANGES: Dictionary[String, Dictionary] = {
+	"senza foglie, ombre tenute":
+	{"VERTEX *= far_shown(": "VERTEX *= (IN_SHADOW_PASS ? 1.0 : 0.0) * far_shown("},
+	"foglie con bordo netto":
+	{
+		"cull_disabled, alpha_to_coverage": "cull_disabled",
+		"ALPHA_ANTIALIASING_EDGE = 0.3;": "",
+		"ALPHA_TEXTURE_COORDINATE = texel;": "",
+	},
+}
 
+## Variants whose picture is worth looking at, and not only their time.
+const SEEN: Array[String] = ["tutto", "foglie con bordo netto", "bordi e colori separati"]
+
+var _pictures := ""
 var _world: Node3D
 var _parts: Dictionary[String, Array] = {}
 ## Pictures drawn besides the one on screen, whose time counts too.
@@ -39,6 +61,7 @@ func _ready() -> void:
 	var land := args[0]
 	var views := args[1].split(",")
 	var rounds := int(args[2]) if args.size() > 2 else 2
+	_pictures = args[4] if args.size() > 4 else ""
 	var shots: Dictionary = load("res://tools/godot/%s_shots.gd" % land).get(&"VIEWS")
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
@@ -177,6 +200,7 @@ func _settings(view_name: String) -> void:
 	await _switched(view_name, "senza nebbia", environment, "fog_enabled", false)
 	await _switched(view_name, "senza volume", environment, "volumetric_fog_enabled", false)
 	await _switched(view_name, "senza MSAA", viewport, "msaa_3d", Viewport.MSAA_DISABLED)
+	await _leaves(view_name)
 	await _switched(view_name, "meta pixel per lato", viewport, "scaling_3d_scale", 0.5)
 	# What drawing edges and colours apart could give: as many edge points as pixels on the
 	# screen, a quarter of the colours.
@@ -236,6 +260,23 @@ func _is_software() -> bool:
 	return RenderingServer.get_video_adapter_name().contains("llvmpipe")
 
 
+func _leaves(view_name: String) -> void:
+	var whole: Array[String] = []
+	for shader in LEAVES:
+		whole.append(shader.code)
+	for label in LEAF_CHANGES:
+		for index in LEAVES.size():
+			var code := whole[index]
+			var changes := LEAF_CHANGES[label]
+			for old: String in changes:
+				assert(old in code, "gpu_cost_map: «%s» is no longer in the leaf shaders" % old)
+				code = code.replace(old, changes[old])
+			LEAVES[index].code = code
+		await _measure(view_name, label)
+	for index in LEAVES.size():
+		LEAVES[index].code = whole[index]
+
+
 func _switched(view_name: String, label: String, on: Object, key: String, value: Variant) -> void:
 	var before: Variant = on.get(key)
 	if before == value:
@@ -266,6 +307,11 @@ func _measure(view_name: String, variant: String) -> void:
 		RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME
 	)
 	print("COSTMAP|DONE|%.3f|%d|%d" % [total / frames, draws, triangles])
+	if _pictures != "" and variant in SEEN:
+		var file := "%s/%s_%s.png" % [_pictures, view_name, variant.replace(" ", "_")]
+		var error := get_viewport().get_texture().get_image().save_png(file)
+		if error != OK:
+			push_error("gpu_cost_map: %s not saved (%s)" % [file, error_string(error)])
 
 
 func _set_light(light: String) -> void:

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c557q2yqepjq3"
-path.bptc="res://.godot/imported/range_scrivenhold_paint.png-2c0ab22703083762a1e43732b07d6982.bptc.ctex"
+path.s3tc="res://.godot/imported/range_scrivenhold_paint.png-2c0ab22703083762a1e43732b07d6982.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/sky/range_scrivenhold_paint.png"
-dest_files=["res://.godot/imported/range_scrivenhold_paint.png-2c0ab22703083762a1e43732b07d6982.bptc.ctex"]
+dest_files=["res://.godot/imported/range_scrivenhold_paint.png-2c0ab22703083762a1e43732b07d6982.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

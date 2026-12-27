@@ -297,6 +297,22 @@ func test_a_plant_keeps_the_line_and_the_values_of_its_paint() -> void:
 	assert_str((paint.next_pass as ShaderMaterial).shader.code).not_contains(GradualLevels.DEFINE)
 
 
+## The caches of the plants must not keep a land in memory once another one takes its place.
+func test_a_land_that_is_left_takes_its_plants_with_it() -> void:
+	var trees: Array[WeakRef] = [
+		weakref(TreeLibrary.mesh("tree_oak_a", "oak")),
+		weakref(TreeLibrary._level("tree_thrift_a", 1)),
+	]
+	# An assert on the mesh itself would keep it alive.
+	for tree in trees:
+		assert_bool(tree.get_ref() != null).is_true()
+	LandMemory.release()
+	for tree in trees:
+		assert_bool(tree.get_ref() == null).is_true()
+	assert_dict(GradualLevels._kit).is_empty()
+	assert_dict(GradualLevels._blades).is_empty()
+
+
 ## Diagonal (m) of every fruit of a level: eight faces that share six corners, turned outwards.
 func _fruits(level: Mesh) -> PackedFloat32Array:
 	var sizes := PackedFloat32Array()

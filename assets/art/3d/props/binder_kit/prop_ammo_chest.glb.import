@@ -41,60 +41,60 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_redwood": {
+"M_ash": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/redwood.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/redwood.tres"
-},
-"M_greenwood": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/greenwood.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/greenwood.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 },
 "M_castiron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
 },
-"M_mossrag": {
+"M_feather": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossrag.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/mossrag.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/feather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/feather.tres"
+},
+"M_greenwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/greenwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/greenwood.tres"
 },
 "M_hemp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
 },
+"M_horn": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
+},
+"M_mossrag": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossrag.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/mossrag.tres"
+},
 "M_oak": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
 },
-"M_ash": {
+"M_redfeather": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
-},
-"M_horn": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redfeather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redfeather.tres"
 },
 "M_redsilk": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
 },
-"M_feather": {
+"M_redwood": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/feather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/feather.tres"
-},
-"M_redfeather": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/redfeather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/redfeather.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redwood.tres"
 }
 }
 }

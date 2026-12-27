@@ -47,6 +47,24 @@ def _soften(ob, slot):
     layer.foreach_set("color", masks)
 
 
+# The part that carries on the ground of the land: the game draws it without outline nor shadow.
+SOD = "Sod"
+
+
+def _as_ground(ob):
+    """Lights the sod like the grass of the land: faces that look mostly up, no shade nor grime.
+    Dense turf shades itself in the bake and would come out darker than what grows round it."""
+    mesh = ob.data
+    up = [(Vector((0, 0, 1)) + 0.35 * Vector(corner.vector)).normalized() for corner in mesh.corner_normals]
+    mesh.normals_split_custom_set(up)
+    layer = ob.data.attributes["masks"].data
+    masks = np.empty(len(layer) * 4, np.float32)
+    layer.foreach_get("color", masks)
+    masks[1::4] = 1.0
+    masks[2::4] = 0.0
+    layer.foreach_set("color", masks)
+
+
 def surface(point, nu, nv, thick=0.008, ring=False):
     """Closed shell over `point(u, v) -> (x, y, z)`, u and v in 0..1 (`ring`: u wraps around).
     The cross product du x dv must point to the outer side; the inner face lies `thick` behind."""
@@ -226,6 +244,8 @@ def export(container, path):
     for name, part in container.parts.items():
         if name in built:
             ob = regional_export._join(built[name], name)
+            if name == SOD:
+                _as_ground(ob)
             ob.data.attributes.active_color = ob.data.attributes["masks"]
             move = Matrix.Translation(-_blender(part.pivot))
             if ob.data.shape_keys:

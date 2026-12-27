@@ -22,6 +22,15 @@ func test_merge_adds_lists_paint_paths_and_kinds() -> void:
 	assert_dict(data[CedarOutposts.KINDS_KEY]).contains_keys(["b"])
 
 
+func test_merge_tells_the_forest_what_is_new() -> void:
+	var data := {"scatter_base": {"objects_later": [[1.0, 2.0]], "note": "x"}}
+	CedarOutposts.merge(
+		data, {"scatter_base": {"objects_later": [[3.0, 4.0]], "pois_later": ["C"]}}
+	)
+	assert_int(data["scatter_base"]["objects_later"].size()).is_equal(2)
+	assert_array(data["scatter_base"]["pois_later"]).contains_exactly(["C"])
+
+
 func test_every_outpost_file_is_a_json_object() -> void:
 	for file: String in DirAccess.get_files_at(CedarOutposts.DIR):
 		if file.get_extension() != "json":

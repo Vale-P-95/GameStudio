@@ -41,45 +41,45 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_valewood": {
+"M_bark": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/valewood.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/valewood.tres"
-},
-"M_jadecloth": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadecloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/jadecloth.tres"
-},
-"M_cord": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
 },
 "M_bronze": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
 },
-"M_vermilion": {
+"M_cord": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
+},
+"M_jadecloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadecloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/jadecloth.tres"
 },
 "M_jadesilk": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
 },
-"M_bark": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
-},
 "M_redsilk": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
+},
+"M_valewood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/valewood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/valewood.tres"
+},
+"M_vermilion": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
 }
 }
 }

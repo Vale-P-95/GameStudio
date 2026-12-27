@@ -28,6 +28,11 @@ const FEVER_TINT := Color(0.80, 0.74, 0.36)
 static var _meshes: Dictionary[String, Mesh] = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
+
+
 ## A solid piece at `at` (its origin is on the ground or on the water line), turned by `yaw`
 ## degrees. Without a collision file, or with `solid` off, it is only seen.
 static func add_piece(

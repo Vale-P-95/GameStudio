@@ -3,8 +3,7 @@
  "atmosphere": {},
  "day_cycle": {
   "noon_elevation": 30,
-  "cloud_belt": "veils",
-  "belt_turn": 110,
+  "clouds": {"set": "veils", "count": 24, "size": [1.4, 3.0], "speed": 0.016},
   "range": {"name": "floe", "air": 0.9, "mist": 0.5, "mist_top": 1.2},
   "cloud_place": [0.16, 0.66],
   "source": "D-056",
