@@ -282,7 +282,7 @@ def floe_strap_rail(R):
         pelt(mb, R, lambda u, v: Vector((x+(u-.5)*w*(.8+.3*(1-v)), -.12-.04*math.sin(u*8)*(1-v), 1.84-(1-v)*h*(1-.14*abs(u-.5)*2))), col, k=6, h=.13)
     cord(mb, [Vector((1.05, -.06, 1.82)), Vector((1.05, -.12, 1.58))], .010, '#34302C'); fc_lamp(mb, R, (1.05, -.12, 1.27))
     fc_snow(mb, R, [(-1.2, 0, .34, .26, .11), (1.2, 0, .34, .26, .11)])
-    return mb, [((-1.3, -.12, 0), (-1.1, .12, 2.0), 'rot', 0), ((1.1, -.12, 0), (1.3, .12, 2.0), 'rot', 0)]
+    return mb, [((-1.3, -.12, 0), (-1.1, .12, 2.0), 'rot', 0), ((1.1, -.12, 0), (1.3, .12, 2.0), 'rot', 0), ((-1.1, -.14, .6), (1.1, .08, 1.9), 'rot', 0)]
 def floe_summit_beacon(R):
     """Faro di vetta: cumulo di pietre scure, conca col fuoco, tre zanne, due aste con le bandiere blu strappate (4 m)."""
     mb = MB()

@@ -17,6 +17,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
+import lush_openland as lush  # noqa: E402
 from atlas import rgb  # noqa: E402
 from make_tree import UP, reach_for, side_axes, tube, unit  # noqa: E402
 from parts import export  # noqa: E402
@@ -358,6 +359,48 @@ LAYOUT = {
 }
 
 
+def repaint(name, new):
+    """A finer picture in the same rectangle, with the mean colour of the one it replaces."""
+    LAYOUT[name] = (LAYOUT[name][0], lush.like(LAYOUT[name][1], new))
+
+
+for _name, _colours, _shade in (
+        ("fan_gold", ["#F6C22C", "#EFAE1E", "#FAD24A"], "#B4622A"),
+        ("fan_amber", ["#E9A51C", "#F4BE28", "#D89222"], "#9A4E24"),
+        ("fan_green", ["#3F9256", "#54A24E", "#2F8260"], "#2A4468"),
+        ("fan_olive", ["#6FA248", "#4C9050", "#97A83C"], "#2C5660"),
+        ("fan_blue", ["#5A62B0", "#47699A", "#6E62B4"], "#38366E")):
+    repaint(_name, lambda p, r, c=_colours, s=_shade: lush.fan_cluster(p, r, [rgb(x) for x in c], rgb(s)))
+repaint("fallen_fan", lambda p, r: lush.fan(p, (0.5, 0.04), math.pi / 2, 0.90, rgb("#EDB12E"), rgb("#B86E18"), r, shadow=False))
+repaint("raceme_a", lambda p, r: lush.raceme(p, r, rgb("#43248E"), rgb("#7440C0"), rgb("#BB98EC")))
+repaint("raceme_b", lambda p, r: lush.raceme(p, r, rgb("#523096"), rgb("#8E54CC"), rgb("#D2B2F2")))
+repaint("pinnate", lambda p, r: lush.pinnate(p, r, rgb("#5E8A38")))
+repaint("juniper_a", lush.juniper)
+repaint("juniper_b", lush.juniper)
+repaint("hyd_blue", lambda p, r: lush.florets(p, r, rgb("#233F92"), rgb("#3F6CC6"), rgb("#8EB6F0")))
+repaint("hyd_sky", lambda p, r: lush.florets(p, r, rgb("#3A5AAE"), rgb("#6E98DE"), rgb("#CDE2FA")))
+repaint("hyd_white", lambda p, r: lush.florets(p, r, rgb("#8FA6CC"), rgb("#DDE5EC"), rgb("#FFFDF4")))
+repaint("tuft_blue", lambda p, r: lush.tuft(p, r, rgb("#3458B0"), rgb("#86AEE8")))
+repaint("tuft_white", lambda p, r: lush.tuft(p, r, rgb("#A9BBD8"), rgb("#FDFBF0")))
+repaint("hyd_leaf", lambda p, r: lush.toothed(p, rgb("#3C7A40"), rgb("#9CC070")))
+repaint("plume", lambda p, r: lush.plume(p, r, rgb("#962846"), rgb("#F0A094")))
+repaint("plume_pale", lambda p, r: lush.plume(p, r, rgb("#B24E54"), rgb("#FBCBA6")))
+repaint("small_sprig", lambda p, r: lush.small_sprig(p, r, [rgb("#54783A"), rgb("#6E8A3C"), rgb("#8A8A3A")], rgb("#3E302C")))
+repaint("lance", lambda p, r: lush.leaf(p, (0.5, 0.0), math.pi / 2, 1.96, 0.46, rgb("#4C7E40"), peak=0.4, edge=2.0, veins=6,
+                                        rows=22))
+
+
+# Where the paint is, for the cards cut to it (lush.trimmed): (v, u from, u to).
+TAIL = [(0.0, 0.31, 0.68), (0.5, 0.11, 0.91), (1.0, 0.01, 0.99)]
+TAIL_SHORT = [(0.0, 0.25, 0.76), (1.0, 0.0, 1.0)]
+TAIL_FAR = [(0.08, 0.31, 0.69), (0.99, 0.09, 0.90)]
+PINNATE = [(0.03, 0.10, 0.84), (0.98, 0.22, 0.78)]
+PINNATE_BENT = [(0.03, 0.18, 0.76), (0.35, 0.08, 0.87), (0.98, 0.24, 0.76)]
+SPRIG = [(0.06, 0.09, 0.87), (0.97, 0.26, 0.77)]
+PLUMES = [(0.12, 0.27, 0.34), (0.35, 0.25, 0.53), (0.55, 0.26, 0.70), (0.75, 0.35, 0.90), (0.98, 0.56, 0.90)]
+BLADE = [(0.0, 0.10, 0.90), (0.35, 0.02, 0.98), (1.0, 0.34, 0.66)]
+
+
 # --- geometry helpers ----------------------------------------------------------------------
 
 def around(angle):
@@ -444,8 +487,33 @@ EIGHT = [
 ]
 
 
+def fantree_clump(plant, rng, centre, radius, out, count, size, gold, lean=0.45):
+    """A cushion of leaves on a bough: spurs that spring from its middle and close over the top,
+    blue in the shade below."""
+    golden = gold(centre)
+    for i in range(count):
+        high = 1.0 - 1.30 * (i + 0.5) / count
+        ring = math.sqrt(max(0.0, 1.0 - high * high))
+        d = around(i * 2.39996 + radius * 40) * ring + UP * high
+        long = size * rng.uniform(0.82, 1.16)
+        at = centre + d * np.array([1.0, 1.0, 0.62]) * (radius * rng.uniform(0.82, 1.08) - long * 0.62)
+        grow = unit(d + UP * 0.30 + out * lean + rng.normal(0, 0.16, 3))
+        lit = high + rng.uniform(-0.3, 0.3)
+        if rng.random() < golden + 0.18 * high:
+            piece = "fan_gold" if lit > 0.1 else "fan_amber"
+        elif lit < -0.30 and rng.random() < 0.75:
+            piece = "fan_blue"
+        else:
+            piece = "fan_green" if rng.random() < 0.68 else "fan_olive"
+        card(plant, piece, at, grow, lush.sideways(rng, grow), long, long * 1.05,
+             lush.cool(rng.random()) if piece == "fan_blue" else rng.random(),
+             pick(plant.level, 2, 1, 1), bend=0.12, normal=unit(d + UP * (-0.25 if piece == "fan_blue" else 0.45)),
+             openness=float(np.clip(0.60 + 0.34 * high, 0.18, 0.96)), share=0.55)
+
+
 def fantree(plant, _):
     rng = np.random.default_rng(801)
+    more = np.random.default_rng(1801)
     level = plant.level
     spine = [(0, 0, -0.3), (0.12, 0.02, 0.9), (-0.20, 0.08, 2.3), (0.22, -0.05, 3.8), (-0.14, 0, 5.2),
              (0.10, 0.05, 6.4), (-0.02, 0, 7.2)]
@@ -469,7 +537,7 @@ def fantree(plant, _):
         elbow = start + out * reach * 0.42 + UP * span[2] * 0.22 + side * rng.uniform(-0.2, 0.2)
         rise = start + out * reach * 0.76 + UP * span[2] * 0.62 + side * rng.uniform(-0.15, 0.15)
         thick = 0.30 - 0.016 * number
-        wood(plant, [start, elbow, rise, heart], thick, 0.09, pick(level, 9, 6, 4), pick(level, 9, 5, 3))
+        bough = wood(plant, [start, elbow, rise, heart], thick, 0.09, pick(level, 9, 6, 4), pick(level, 9, 5, 3))
         tip = heart + out * radius * 0.55 + UP * radius * 0.62
         # The ribs of the fan.
         for k, angle in enumerate((-0.78, -0.27, 0.27, 0.78)):
@@ -507,7 +575,11 @@ def fantree(plant, _):
             grow = unit(way + UP * lift + side * rng.uniform(-0.35, 0.35))
             across = unit(np.cross(UP, grow) + UP * rng.uniform(-0.45, 0.45))
             long = size * rng.uniform(0.85, 1.15)
-            card(plant, piece, at, grow, across, long, long * 1.05, rng.random(), pick(level, 2, 1, 1),
+            tone = rng.random()
+            # The heart of the plate is hidden: its leaves dress the bough instead.
+            if far < 0.88 and more.random() > pick(level, 0.24, 0.24, 0.36):
+                continue
+            card(plant, piece, at, grow, across, long, long * 1.05, tone, pick(level, 2, 1, 1),
                  bend=0.10 if not upright else 0.0, normal=unit(UP * 0.8 + way * 0.6 + UP * layer * 0.4),
                  openness=float(np.clip(0.55 + 0.35 * far + 0.2 * layer, 0.15, 1.0)), share=0.55)
         # A crest of gold at the very end of the branch.
@@ -516,6 +588,24 @@ def fantree(plant, _):
             grow = unit(out * 0.7 + UP * rng.uniform(0.2, 1.0) + side * rng.uniform(-0.7, 0.7))
             card(plant, "fan_gold", at, grow, np.cross(UP, grow), size * 0.95, size, rng.random(), 1,
                  normal=unit(UP + out * 0.5), openness=1.0)
+        # Cushions of leaves along the bough, from near the trunk to the plate.
+        span_ = np.linalg.norm(heart - start)
+        count = int(np.clip(round(span_ / 0.46), 4, 8))
+        for i in range(count):
+            t = 0.20 + 0.80 * (i + 0.5) / count
+            at, way = lush.along(bough, t)
+            turn = 1 if i % 2 else -1
+            # The two low arms carry the broadest layers, the leader the narrowest.
+            broad = (1.36, 1.36, 0.98, 0.95, 0.88, 0.88, 0.78, 0.74)[number]
+            fat = broad * (0.74 + 0.30 * math.sin(math.pi * min(1.0, 0.18 + 0.72 * t))) * more.uniform(0.90, 1.10)
+            at = at + UP * 0.30 * fat + unit(np.cross(UP, way)) * turn * 0.42 * fat
+            fantree_clump(plant, more, at, fat, unit(way + out * 0.4), int(pick(level, 37, 17, 3) * (0.55 + 0.50 * broad)),
+                          pick(level, 0.62, 0.83, 1.24), lambda c, k=t: float(np.clip((k - gold_from + 0.10) * 3.0, 0.0, 0.9)))
+    # Spurs all round the leader, as old ginkgos have: the crown closes between the boughs.
+    for i in range(10):
+        z, turn = 4.0 + 3.5 * i / 9, i * 2.39996 + 0.9
+        fantree_clump(plant, more, on_trunk(min(z, 7.2)) + around(turn) * 0.62, more.uniform(0.70, 0.88), around(turn),
+                      pick(level, 21, 10, 2), pick(level, 0.58, 0.76, 1.20), lambda c, h=z: 0.75 if h > 6.5 else 0.06)
     # Fallen leaves on the stones.
     if level == 0:
         for i in range(26):
@@ -547,30 +637,46 @@ def wisteria(plant, _):
                 crown + way * reach * 0.75 + UP * rng.uniform(0.2, 0.55), crown + way * reach + UP * rng.uniform(-0.3, 0.0)]
         if level < 2 or i % 2 == 0:
             wood(plant, path, 0.11, 0.02, pick(level, 5, 3, 3), pick(level, 6, 3, 2))
-    # The curtain: racemes under a dome, longer at the rim.
-    total = pick(level, 205, 96, 32)
-    wide = pick(level, 0.24, 0.34, 0.60)
-    for i in range(total):
-        angle = i * 2.39996
-        spread = math.sqrt((i + 0.5) / total)
+    # The curtain: tails that leave the dome outwards and then hang, in locks of uneven length.
+    more = np.random.default_rng(1802)
+    locks = pick(level, 141, 40, 16)
+    wide = pick(level, 0.227, 0.55, 0.947)
+    steps = pick(level, 3, 2, 2)
+    for i in range(locks * 3):
+        # Three tails a lock: one long, two shorter at its sides.
+        lock, part = divmod(i, 3)
+        spread = ((lock + 0.5) / locks) ** pick(level, 0.50, 0.46, 0.33) * more.uniform(0.95, 1.03)
+        angle = lock * 2.39996 + (part - 1) * 0.12 / (0.3 + spread) + 0.16 * math.sin(lock * 4.7)
         way = around(angle)
-        r = (0.55 + 1.75 * spread) * rng.uniform(0.9, 1.08)
-        top = crown + way * r + UP * (1.05 - 1.05 * spread ** 2.2 + rng.uniform(-0.2, 0.2))
-        drop = min(top[2] - 0.45, rng.uniform(0.45, 1.1) + 1.7 * spread ** 2 * rng.random())
-        if spread < 0.45:
-            drop *= 0.6
-        side = unit(np.cross(UP, way) + way * rng.uniform(-0.9, 0.9))
-        path = [top - UP * drop * t + way * 0.10 * math.sin(math.pi * t * 0.6) for t in np.linspace(0, 1, pick(level, 3, 2, 2))]
-        plant.strip("raceme_a" if rng.random() < 0.6 else "raceme_b", path, [wide] * len(path), side, rng.random(),
-                    0.9, normal=unit(way + UP * 0.6), openness=0.55 + 0.45 * spread)
-    for i in range(pick(level, 150, 56, 16)):
+        r = (0.25 + 2.29 * spread) * more.uniform(0.92, 1.05)
+        top = crown + way * r + UP * (0.90 - 0.95 * spread ** 2.2 + more.uniform(-0.16, 0.12))
+        # From one metre to two and a half: a few long tails among many short ones.
+        long = 0.82 + 0.42 * spread + 1.35 * ((lock * 0.7548777 + 0.31) % 1.0) ** 1.4 * min(1.0, spread)
+        drop = min(top[2] - 0.42, long * ((0.76, 1.06, 0.58) if level < 2 else (0.80, 1.25, 1.05))[part] * more.uniform(0.88, 1.10))
+        side = unit(np.cross(UP, way) + way * more.uniform(-1.0, 1.0) * pick(level, 0.8, 0.8, 3.0))
+        rows_ = steps if part == 1 else 2
+        out = 0.16 * more.uniform(0.5, 1.2) * (1.1 - 0.7 * spread)
+        # From the tip up: the foot of the picture is the thin end of the tail.
+        path = [top - UP * drop * t + way * out * math.sin(math.pi * min(1.0, t * 0.75)) for t in np.linspace(0, 1, rows_)]
+        width = wide * more.uniform(0.72, 1.12) * (0.72 + 0.26 * drop)
+        lush.trimmed(plant, "raceme_a" if more.random() < 0.72 - 0.25 * spread else "raceme_b", path[::-1], width, side,
+                     lush.cool(more.random()), TAIL_FAR if level == 2 else TAIL if part == 1 else TAIL_SHORT, 0.9,
+                     normal=unit(way * (0.62 + 0.38 * spread) + UP * (1.0 - 0.7 * spread)),
+                     openness=float(np.clip(0.34 + 0.34 * spread + more.uniform(-0.12, 0.10), 0.2, 0.74)))
+    # Leaves in small tufts at the ends of the shoots, not a lid over the flowers.
+    tufts, each = pick(level, (66, 4), (13, 4), (6, 2))
+    for i in range(tufts):
         way = around(i * 2.39996 + 1.0)
-        spread = math.sqrt((i + 0.5) / pick(level, 150, 56, 16))
-        at = crown + way * 2.15 * spread + UP * (1.0 - 1.0 * spread ** 2.2 + rng.uniform(0.0, 0.25))
-        grow = unit(way + UP * rng.uniform(-0.35, 0.45) + around(rng.uniform(0, 6.3)) * 0.6)
-        long = pick(level, 0.55, 0.75, 1.1) * rng.uniform(0.8, 1.15)
-        card(plant, "pinnate", at, grow, np.cross(UP, grow), long, long * 0.85, rng.random(), 1, bend=0.25,
-             openness=0.95, share=0.8)
+        spread = math.sqrt((i + 0.7) / tufts)
+        at = crown + way * 2.36 * spread + UP * (0.93 - 1.04 * spread ** 2.2 + more.uniform(0.0, 0.16))
+        turn = more.uniform(0, math.tau)
+        for k in range(each):
+            grow = unit(way * 0.75 + around(turn + k * math.tau / each) * 0.75 + UP * more.uniform(-0.35, 0.30))
+            long = pick(level, 0.46, 0.74, 1.08) * more.uniform(0.80, 1.2)
+            foot = at + more.normal(0, 0.04, 3)
+            path = [foot + grow * long * t - UP * 0.42 * long * t * t for t in (0.0, 0.5, 1.0)]
+            lush.trimmed(plant, "pinnate", path, long * 0.80, lush.sideways(more, grow, 0.4) if level == 0 else lush.upright(grow), more.random(),
+                         PINNATE_BENT if level == 0 and k == 1 else PINNATE, 0.8, normal=unit(way * 0.8 + UP * 0.6), openness=0.55)
 
 
 # --- persimmon -----------------------------------------------------------------------------
@@ -615,29 +721,47 @@ def persimmon(plant, _):
         if at[2] < 1.6 or any(np.linalg.norm(at - u) < 0.34 for u in used):
             continue
         used.append(at)
-        r = rng.uniform(0.115, 0.145) * pick(level, 1.0, 1.1, 1.3)
+        r = rng.uniform(0.115, 0.145) * pick(level, 1.0, 1.22, 1.65)
         foot = at - UP * (r * 1.75)
-        rows = pick(level, [(0, 0.05), (0.18, 0.78), (0.55, 1.0), (0.90, 0.80), (0.96, 0.10)],
+        rows = pick(level, [(0, 0.05), (0.10, 0.58), (0.32, 0.93), (0.62, 1.0), (0.88, 0.76), (0.96, 0.10)],
                     [(0, 0.05), (0.5, 1.0), (0.96, 0.08)], [(0, 0.05), (0.5, 1.0), (0.96, 0.08)])
-        revolve(plant, "fruit", foot, UP, [(h * r * 1.75, w * r) for h, w in rows], pick(level, 6, 4, 3),
+        revolve(plant, "fruit", foot, UP, [(h * r * 1.75, w * r) for h, w in rows], pick(level, 8, 5, 3),
                 rng.random(), openness=0.95, share=0.4)
         if level == 0:
             top = foot + UP * r * 1.70
             turn = around(rng.uniform(0, 6.3))
             card(plant, "calyx", top - turn * r * 0.75, turn, np.cross(UP, turn), r * 1.5, r * 1.5, 0.5, 1,
                  openness=1.0, share=0.4)
-    for i in range(pick(level, 96, 34, 8)):
+    for i in range(pick(level, 96, 0, 0)):
         at = hooks[rng.integers(0, len(hooks))] + rng.normal(0, 0.09, 3)
         grow = unit(around(rng.uniform(0, 6.3)) + UP * rng.uniform(0.0, 1.0))
         long = pick(level, 0.20, 0.28, 0.42) * rng.uniform(0.8, 1.2)
         card(plant, "small_sprig", at, grow, np.cross(UP, grow) + around(rng.uniform(0, 6.3)) * 0.4, long, long,
              rng.random(), 1, openness=0.95)
-    for i in range(pick(level, 34, 14, 3)):
+    for i in range(pick(level, 34, 0, 0)):
         at = hooks[rng.integers(0, len(hooks))]
         grow = unit(around(rng.uniform(0, 6.3)) * 0.8 + UP * rng.uniform(0.3, 1.4))
         long = rng.uniform(0.40, 0.65)
         card(plant, "twigs", at, grow, np.cross(UP, grow) + around(rng.uniform(0, 6.3)) * 0.5, long, long * 0.75, 0.5,
              1, openness=0.8)
+    # Leaves in pairs and threes at the ends of the twigs and beside the fruit.
+    more = np.random.default_rng(1803)
+    # The far levels have few leaves: each takes the hook that is farthest from those already dressed.
+    apart = [max(hooks, key=lambda h: h[2])]
+    while level and len(apart) < len(hooks):
+        apart.append(max(hooks, key=lambda h: min(np.linalg.norm(h - u) for u in apart)))
+    for i in range(pick(level, 128, 84, 32)):
+        at = hooks[(i * 7) % len(hooks)] if level == 0 else apart[i % len(apart)] + more.normal(0, 0.05, 3)
+        grow = unit(around(i * 2.39996) + UP * more.uniform(-0.1, 1.1))
+        long = pick(level, 0.235, 0.35, 0.552) * more.uniform(0.75, 1.2)
+        side, face = lush.sideways(more, grow, 0.7), unit(grow + UP * 1.2)
+        if level == 0:
+            card(plant, "small_sprig", at, grow, side, long, long * 0.95, more.random(), 1, normal=face,
+                 openness=more.uniform(0.55, 0.85))
+        else:
+            # Far off the leaves also stand for the bare twigs that are no longer there.
+            lush.trimmed(plant, "small_sprig", [at, at + grow * long], long * 0.95, lush.upright(grow), more.random(), SPRIG,
+                         normal=face, openness=more.uniform(0.55, 0.85))
     # Windfalls.
     if level == 0:
         for i in range(3):
@@ -665,25 +789,31 @@ def hydrangea(plant, _):
     for i, (at, axis, r, colour, tone) in enumerate(heads):
         if level > 0 and i % 2 and i > pick(level, 0, 11, 6):
             continue
-        r *= pick(level, 1.0, 1.04, 1.22)
-        sectors = pick(level, 8, 8, 4)
+        if colour != "hyd_white":
+            tone = lush.cool(tone)
+        r *= pick(level, 1.0, 1.07, 1.25)
+        sectors = pick(level, 11, 8, 5)
         lats = pick(level, [-0.5, 0.05, 0.6, 1.1, math.pi / 2], [-0.35, 0.55, math.pi / 2], [-0.2, 0.7, math.pi / 2])
         if level == 2:
             r *= 1.05
-        a, b = side_axes(axis)
+        # The painted head is laid over the ball like a cap: its top looks up, and the ragged edge of
+        # flowers falls under the ball.
+        b = UP - axis * axis[2]
+        b = unit(b) if np.linalg.norm(b) > 0.15 else side_axes(axis)[1]
+        a = np.cross(b, axis)
+        full = math.pi / 2 - lats[0]
         points, normals, uvs = [], [], []
         for k, lat in enumerate(lats):
             row, nrow, urow = [], [], []
+            paint_r = 0.475 * (math.pi / 2 - lat) / full
             for j in range(sectors + 1):
                 lon = math.tau * j / sectors
                 flat = a * math.cos(lon) + b * math.sin(lon)
                 d = flat * math.cos(lat) + axis * math.sin(lat)
-                bump = 1.0 + 0.09 * ((j % sectors + k) % 2)
-                row.append(at + d * r * bump * 0.95)
+                bump = 1.0 + 0.045 * math.sin(lon * 3 + i) * math.cos(lat)
+                row.append(at + d * r * bump)
                 nrow.append(d)
-                # The middle of the painted head, mirrored round the ball: florets keep their size.
-                across = (0.0, 0.5, 1.0, 0.5)[j % 4] if level < 2 else float(j % 2)
-                urow.append((0.22 + 0.56 * across, 0.22 + 0.56 * k / (len(lats) - 1)))
+                urow.append((0.5 + paint_r * math.cos(lon), 0.5 + paint_r * math.sin(lon)))
             points.append(row)
             normals.append(nrow)
             uvs.append(urow)
@@ -691,11 +821,19 @@ def hydrangea(plant, _):
         # Loose floret tufts break the outline of the ball.
         for j in range(pick(level, 10, 3, 0)):
             d = unit(axis * rng.uniform(0.0, 1.0) + (a * math.cos(j * 2.4) + b * math.sin(j * 2.4)))
-            x, y = side_axes(d)
-            centre = at + d * r * 0.98
-            size = r * rng.uniform(0.55, 0.75)
-            card(plant, "tuft_white" if colour == "hyd_white" else "tuft_blue", centre - x * size / 2, x, y, size, size, tone, 1, normal=d, openness=0.95, share=0.4)
+            # A piece of the ragged rim of the same picture stands out of the ball.
+            lean = np.cross(d, a * math.sin(j * 1.7) + b * math.cos(j * 1.7))
+            grow = unit(d * 0.75 + lean * 0.8)
+            across = unit(np.cross(grow, d))
+            foot = at + d * r * 0.90 - grow * r * 0.16
+            half, long = r * rng.uniform(0.40, 0.54), r * rng.uniform(0.44, 0.60)
+            u = 0.5 + 0.10 * math.sin(j * 2.9)
+            rows_ = [[foot - across * half, foot + across * half],
+                     [foot - across * half + grow * long, foot + across * half + grow * long]]
+            plant.grid(colour, rows_, [[d, d], [d, d]], [[(u - 0.24, 0.66), (u + 0.24, 0.66)], [(u - 0.24, 0.985), (u + 0.24, 0.985)]],
+                       tone, 0.4, openness=0.45 + 0.5 * min(1.0, foot[2] / plant.height))
     total = pick(level, 120, 40, 12)
+    more = np.random.default_rng(1804)
     for i in range(total):
         angle = i * 2.39996 + 0.7
         high = 0.85 - 1.0 * (i + 0.5) / total
@@ -708,6 +846,12 @@ def hydrangea(plant, _):
         long = pick(level, 0.42, 0.55, 0.80) * rng.uniform(0.8, 1.2)
         card(plant, "hyd_leaf", at, grow, np.cross(UP, grow) + UP * rng.uniform(-0.3, 0.3), long, long * 0.82,
              rng.random(), pick(level, 2, 1, 1), bend=0.3, normal=unit(way + UP), share=0.5)
+        if level < 2 and i % 2 and d[2] > -0.15:
+            # Young leaves in the seams between the heads, half hidden by them.
+            grow = unit(way * 0.9 + d * 0.5 + UP * more.uniform(0.0, 0.6) + more.normal(0, 0.25, 3))
+            long = pick(level, 0.30, 0.38, 0) * more.uniform(0.8, 1.2)
+            card(plant, "hyd_leaf", heart + d * np.array([0.99, 0.99, 1.06]) - grow * long * 0.25, grow, lush.sideways(more, grow, 0.35),
+                 long, long * 0.82, more.random(), pick(level, 2, 1, 1), bend=0.35, normal=unit(d + UP), openness=0.62, share=0.5)
         if level == 0 and i % 5 == 0:
             # Leaves that push out between the heads.
             out = heart + d * np.array([0.98, 0.98, 1.08])
@@ -850,7 +994,7 @@ def starwort(plant, _):
 def redgrass(plant, _):
     rng = np.random.default_rng(808)
     level = plant.level
-    total = pick(level, 90, 38, 12)
+    total = pick(level, 90, 54, 27)
     for i in range(total):
         angle = i * 2.39996
         way = around(angle)
@@ -858,11 +1002,16 @@ def redgrass(plant, _):
         long = rng.uniform(0.7, 1.35)
         lean, droop = rng.uniform(0.12, 0.55), rng.uniform(0.1, 0.85)
         path = [base + way * long * (lean * t + 0.45 * droop * t ** 2.5) + UP * long * (t - 0.55 * droop * t ** 2.6)
-                for t in np.linspace(0, 1, pick(level, 6, 4, 3))]
-        wide = pick(level, 0.038, 0.062, 0.14)
-        plant.strip("olive_blade" if i % 4 == 3 else "red_blade", path, [wide] * len(path), np.cross(UP, way) + way * rng.uniform(-0.5, 0.5),
-                    rng.random(), 0.8, normal=unit(way + UP))
-    count = pick(level, 17, 12, 6)
+                for t in np.linspace(0, 1, pick(level, 6, 4, 2 if i % 3 else 3))]
+        wide = pick(level, 0.038, 0.078, 0.145)
+        piece, side = "olive_blade" if i % 4 == 3 else "red_blade", np.cross(UP, way) + way * rng.uniform(-0.5, 0.5)
+        if level < 2:
+            plant.strip(piece, path, [wide] * len(path), side, rng.random(), 0.8, normal=unit(way + UP))
+        else:
+            lush.trimmed(plant, piece, path, wide, side, rng.random(), BLADE if i % 3 == 0 else BLADE[::2], 0.8, normal=unit(way + UP))
+    # The plumes stand in the same places at every level.
+    rng.random(5 * (90 - total))
+    count = pick(level, 17, 13, 14)
     for i in range(17):
         # The plumes all bow to the same side, as the wind has combed them.
         angle = i * 2.39996
@@ -874,8 +1023,10 @@ def redgrass(plant, _):
         tone = rng.random()
         if i >= count:
             continue
-        plant.stalk("red_blade",
-                    [base, base + blow * high * 0.06 + UP * high * 0.42, head], [0.008, 0.006, 0.004], 3, tone, share=0.7)
+        if level == 2:
+            lush.trimmed(plant, "red_blade", [base, head], 0.035, np.cross(UP, blow), tone, BLADE[::2], 0.7)
+        else:
+            plant.stalk("red_blade", [base, base + blow * high * 0.06 + UP * high * 0.42, head], [0.008, 0.006, 0.004], 3, tone, share=0.7)
         long = high * 0.46
         piece = "plume" if i % 3 else "plume_pale"
         grow = unit(blow * 0.55 + UP * 0.85)
@@ -889,8 +1040,8 @@ def redgrass(plant, _):
                 across = unit(np.cross(grow, across))
                 if np.dot(across, blow - UP * 0.5) < 0:
                     across = -across
-            plant.strip(piece, path, [long * pick(level, 0.50, 0.58, 0.75)] * len(path), across, tone, 1.0,
-                        normal=unit(UP + way * 0.4), openness=0.9)
+            lush.trimmed(plant, piece, path, long * pick(level, 0.52, 0.60, 0.68) * (1.0 if k == 0 else 0.55), across, tone,
+                         pick(level, PLUMES, PLUMES[:1] + PLUMES[2:], PLUMES[::2]), 1.0, normal=unit(UP + way * 0.4), openness=0.9)
 
 
 # --- lotus ---------------------------------------------------------------------------------
@@ -950,13 +1101,13 @@ def lotus(plant, _):
 def juniper_cliff(plant, _):
     """Origin on the lip of a ledge: the crown stands on top, the trunk creeps over towards +x
     and hangs down the face."""
-    rng = np.random.default_rng(810)
     level = plant.level
     # Little sway, and none lost below the origin.
     plant.sway = lambda z, share: float(min(0.45, 0.12 + abs(z) * 0.08) * share)
     spine = [(-0.75, 0, -0.55), (-0.55, 0, 0.0), (-0.05, 0.02, 0.45), (0.65, 0, 0.35), (1.15, -0.05, -0.35), (0.80, 0.05, -1.15),
              (1.20, 0, -1.95), (0.95, -0.08, -2.75), (1.30, 0, -3.50), (1.15, 0, -4.15)]
-    wood(plant, spine, 0.22, 0.035, pick(level, 9, 6, 4), pick(level, 24, 12, 7))
+    more = np.random.default_rng(1810)
+    creep = wood(plant, spine, 0.22, 0.035, pick(level, 9, 6, 4), pick(level, 24, 12, 7))
     wood(plant, [(0.0, 0, 0.42), (-0.15, 0.1, 1.0), (0.35, 0, 1.45), (0.85, -0.1, 1.55)], 0.14, 0.02,
          pick(level, 7, 4, 3), pick(level, 8, 4, 3))
     # Pads of needles: centre, radius, the point of the trunk that feeds them.
@@ -970,19 +1121,33 @@ def juniper_cliff(plant, _):
         radius *= 1.12
         if level < 2:
             wood(plant, [feed, (feed + centre) / 2 + UP * 0.08, centre], 0.06, 0.012, pick(level, 5, 3, 3), 3)
-        total = max(4, int(radius * radius * pick(level, 165, 56, 18)))
-        size = pick(level, 0.54, 0.74, 1.15)
-        for i in range(total):
-            angle = i * 2.39996 + number
-            spread = math.sqrt((i + 0.5) / total)
-            way = around(angle)
-            layer = rng.random()
-            at = centre + way * radius * spread * 0.85 + UP * (radius * 0.48 * (1 - spread ** 2) * layer - 0.16)
-            grow = unit(way * (0.2 + 0.9 * spread) + UP * rng.uniform(0.35, 1.3))
-            long = size * rng.uniform(0.75, 1.15)
-            card(plant, "juniper_a" if i % 2 else "juniper_b", at, grow,
-                 unit(np.cross(UP, grow) + around(rng.uniform(0, 6.3)) * 0.5), long, long * 0.8, rng.random(), 1,
-                 normal=unit(way * spread + UP), openness=float(np.clip(0.3 + 0.6 * layer + 0.25 * spread, 0, 1)))
+        # Every pad is a heap of round tufts, each a bunch of shoots from one point of a twig.
+        tufts = max(2, int(round(radius * radius * pick(level, 19, 13, 5.2))))
+        for k in range(tufts):
+            spread = math.sqrt((k + 0.4) / tufts)
+            way = around(k * 2.39996 + number)
+            heart = centre + way * radius * 0.78 * spread + UP * (radius * 0.40 * (1 - spread ** 2) * more.uniform(0.4, 1.1) - 0.17)
+            juniper_tuft(plant, more, heart, unit(way * spread + UP * 0.9), pick(level, 10, 5, 3), pick(level, 0.52, 0.67, 1.06),
+                         0.40 + 0.25 * spread + 0.25 * (heart[2] - centre[2]) / radius)
+    # Young shoots along the hanging trunk close the bare stretches between the pads.
+    for k in range(pick(level, 16, 9, 4)):
+        t = 0.30 + 0.67 * (k + 0.5) / pick(level, 16, 9, 4)
+        at, way = lush.along(creep, t)
+        out = unit(np.cross(way, UP) * (1 if k % 2 else -1) + around(k * 2.4) * 0.7)
+        juniper_tuft(plant, more, at + out * 0.07, unit(out + UP * 0.7), pick(level, 7, 4, 2), pick(level, 0.42, 0.56, 0.95), 0.42)
+
+
+def juniper_tuft(plant, rng, heart, axis, count, size, light):
+    """Shoots that spring from `heart` around `axis` and turn up to the light."""
+    for i in range(count):
+        d = around(i * 2.39996 + rng.uniform(0, 0.8))
+        open_ = math.sqrt((i + 0.3) / count)
+        grow = unit(axis * (1.15 - 0.55 * open_) + d * 0.95 * open_ + UP * 0.35)
+        long = size * rng.uniform(0.78, 1.18)
+        card(plant, "juniper_a" if i % 2 else "juniper_b", heart + d * 0.05, grow,
+             unit(np.cross(d + rng.normal(0, 0.35, 3), grow)), long, long * 0.80, rng.random(), 1,
+             normal=unit(axis * 0.7 + d * open_ * 0.7 + UP * 0.5),
+             openness=float(np.clip(light + 0.22 * grow[2] + rng.uniform(-0.1, 0.1), 0.1, 0.95)))
 
 
 # --- purple bellflower ---------------------------------------------------------------------

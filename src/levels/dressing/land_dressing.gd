@@ -237,6 +237,8 @@ func _scatter(rule: Dictionary) -> void:
 	var off_objects := float(rule.get("off_objects", 0.0))
 	var transforms: Array[Transform3D] = []
 	var colors: Array[Color] = []
+	# Drawn as before a change of the ground, to be taken away at the end.
+	var uprooted: Array[int] = []
 	var palette: Array = rule["colors"]
 	var scale_range: Array = rule.get("scale", [1.0, 1.0])
 	var attempts := wanted * (ATTEMPTS_PER_INSTANCE if zone == "" else ATTEMPTS_IN_ZONE)
@@ -256,10 +258,12 @@ func _scatter(rule: Dictionary) -> void:
 		if rule.get("avoid_fields", false) and _in_field(x, z):
 			continue
 		var h: float = _height_source.call(x, z)
-		if h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0)):
-			continue
 		var slope := _slope_at(x, z)
-		if slope > float(rule.get("max_slope", 1.0)) or slope < float(rule.get("min_slope", 0.0)):
+		var unfit := h < float(rule.get("min_h", -1000.0)) or h > float(rule.get("max_h", 1000.0))
+		unfit = unfit or slope > float(rule.get("max_slope", 1.0))
+		unfit = unfit or slope < float(rule.get("min_slope", 0.0))
+		var remade := unfit and _history != null and _history.is_remade(x, z)
+		if unfit and not remade:
 			continue
 		var scale := rng.randf_range(float(scale_range[0]), float(scale_range[1]))
 		if room > 0.0 and not _take_room(x, z, room * scale, clear * scale):
@@ -281,9 +285,15 @@ func _scatter(rule: Dictionary) -> void:
 			basis = basis.rotated(Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU), lean)
 		if rule.get("hug", false):
 			basis = _along_the_ground(x, z) * basis
+		if remade:
+			uprooted.append(transforms.size())
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
+	uprooted.reverse()
+	for i in uprooted:
+		transforms.remove_at(i)
+		colors.remove_at(i)
 	ScatterHistory.clear(rule.get("bare", []), transforms, colors)
 	if _history != null:
 		_history.drop(rule, transforms, colors)
@@ -376,7 +386,9 @@ func _material_for(rule: Dictionary) -> Material:
 		spec["fade_out"] = [reach * 0.72, reach * 0.95]
 		return GrassRing.plant_material(spec, _patches, String(rule["shape"]))
 	if rule.has("stone"):
-		return stone_material(rule["stone"])
+		var rock := stone_material(rule["stone"])
+		rock.set_shader_parameter("foot", float(rule.get("sink", 0.0)))
+		return rock
 	if rule.has("wind"):
 		return wind_material(rule["wind"])
 	if rule.get("textured", false):
@@ -387,12 +399,15 @@ func _material_for(rule: Dictionary) -> Material:
 	return paint
 
 
-## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional).
+## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional) and the
+## rock of the library it names (see LibraryRock).
 static func stone_material(stone: Dictionary) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.shader = STONE_SHADER
 	for key: String in stone:
-		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+		if not key.begins_with("library"):
+			paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+	LibraryRock.wear(paint, stone)
 	paint.set_shader_parameter("moss", 1.0 if stone.has("moss") else 0.0)
 	return paint
 

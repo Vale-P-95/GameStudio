@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/levels/narrows/narrows_world.gd" id="1"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/wind_field.gd" id="atmo_wind"]
 [ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="atmo_day"]
+[ext_resource type="Script" path="res://src/levels/life/land_life.gd" id="land_life"]
+[ext_resource type="Script" path="res://src/levels/wildlife/wildlife.gd" id="wild_life"]
 
 [node name="NarrowsWorld" type="Node3D"]
 script = ExtResource("1")
@@ -17,3 +19,11 @@ exposure_high_sun = 0.95
 exposure_low_sun = 0.95
 exposure_night = 1.15
 low_sun_fill = 1.0
+
+[node name="LandLife" type="Node3D" parent="."]
+script = ExtResource("land_life")
+data_path = "res://src/levels/life/data/narrows_life.json"
+
+[node name="Wildlife" type="Node3D" parent="."]
+script = ExtResource("wild_life")
+data_path = "res://src/levels/wildlife/data/narrows_wildlife.json"

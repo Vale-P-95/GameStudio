@@ -1,0 +1,21 @@
+{
+"land": {"fire": 0.8, "lamp_day": 0.45, "day": 2.0, "beam": 4.5, "beam_color": "#FFE2B4", "shade": "#517EA0", "shade_level": 0.5, "grade": {"contrast": 0.15, "depth": 0.1, "pivot": 0.6, "shadow": [0.008, -0.03], "light": [0.003, 0.008], "saturation": 1.08}},
+"rooms": {
+  "nr_drum_house": {"shade_level": 0.55, "lights": {"0": {"energy": 0.6, "color": "#FFA65C"}}},
+  "nr_drum_up": {"day": 2.4},
+  "nr_hull_cabin": {"fire": 0.65, "lamp_day": 0.4, "day": 1.5, "beam": 4.5, "slope": 0.6, "shade": "#5382AE", "shade_level": 0.7, "lights": {"0": {"energy": 1.2}, "1": {"energy": 0.7, "color": "#FFD0A0"}, "2": {"energy": 0.6, "color": "#FFD0A0"}, "3": {"energy": 0.5, "color": "#FFD0A0"}, "4": {"energy": 1.6, "color": "#FFB060"}, "5": {"energy": 1.4, "color": "#FFB060"}}},
+  "nr_lee_house": {"fire": 0.68, "day": 1.3, "beam": 2.5, "exposure": 0.94, "shade_level": 0.55},
+  "nr_loft_room": {"day": 1.7, "beam": 4, "lights": {"0": {"energy": 0.5, "color": "#FF9E55"}, "2": {"energy": 0.8}, "4": {"energy": 1.3, "color": "#FFB060"}}},
+  "nr_net_store": {"day": 2.6, "beam": 4, "lights": {"0": {"energy": 1.4, "color": "#FFB468", "range": 0.8}, "1": {"energy": 0.6}, "2": {"energy": 0.6, "range": 0.8}, "3": {"energy": 1.6, "color": "#FFB060"}}, "shade": "#5382AE", "shade_level": 0.65},
+  "nr_observatory": {"shade": "#6E66A0", "shade_level": 0.6, "day": 1.4, "lamp_day": 0.75, "beam_color": "#FFCB92", "fire": 0.9},
+  "nr_observer_home": {"shade": "#6E66A0", "shade_level": 0.55, "day": 1.5, "lamp_day": 0.75, "fire": 0.9, "lights": {"0": {"energy": 1.3, "color": "#FFA65C"}}},
+  "nr_pink_house": {"fire": 0.7, "day": 1.4, "beam": 3.2, "shade_level": 0.6, "exposure": 0.96},
+  "nr_quay_house": {"fire": 0.72, "day": 1.6, "shade_level": 0.6, "lights": {"0": {"energy": 0.65, "color": "#FFA65C"}}},
+  "nr_sail_loft": {"beam": 6, "slope": 0.55, "day": 2.2, "lights": {"0": {"energy": 0.8}}},
+  "nr_salt_house": {"shade_level": 0.55, "lights": {"0": {"energy": 0.6, "color": "#FFA65C"}}},
+  "nr_salt_up": {"day": 2.6, "lights": {"0": {"energy": 1.2, "color": "#FFB870", "range": 0.85}, "1": {"energy": 0.8, "range": 0.85}, "2": {"energy": 1.5, "color": "#FFB060"}}},
+  "nr_shell_shop": {},
+  "nr_shell_up": {"fire": 0.75, "day": 2.3},
+  "nr_tide_tower": {"beam": 3}
+}
+}

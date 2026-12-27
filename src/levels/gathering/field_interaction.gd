@@ -354,18 +354,23 @@ func _destinations() -> Array[Dictionary]:
 
 ## The belt draws on the Stores, with the slots chosen at the bench.
 func _bind_kit() -> void:
-	_stores.stock_starter(catalog)
-	_player.belt.bind_stores(_stores, catalog)
-	_player.pouch.bind_stores(_stores, catalog)
-	if _stores.belt_tools.is_empty():
+	bind_belt(_player, _stores, catalog)
+
+
+## The same for any scene with a `player`: her belt and pouch take from `stores`.
+static func bind_belt(player: Player, stores: Stores, items: ItemCatalog) -> void:
+	stores.stock_starter(items)
+	player.belt.bind_stores(stores, items)
+	player.pouch.bind_stores(stores, items)
+	if stores.belt_tools.is_empty():
 		return
 	var by_id := {}
 	for t in _all_tools():
 		by_id[t.id] = t
 	var chosen: Array[QuickToolData] = []
-	for id in _stores.belt_tools:
+	for id in stores.belt_tools:
 		chosen.append(by_id.get(id))
-	_player.belt.equip(chosen)
+	player.belt.equip(chosen)
 
 
 static func _all_tools() -> Array[QuickToolData]:

@@ -2177,6 +2177,54 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "Il Floe"
 
+msgid "UI.TRAVEL.LAND.WYRMCREST"
+msgstr "Castello di Wyrmcrest"
+
+msgid "UI.TRAVEL.LAND.WYRMCREST_DEEP"
+msgstr "Sentina di Wyrmcrest"
+
+msgid "UI.TRAVEL.LAND.NARROWS"
+msgstr "I Narrows"
+
+msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
+msgstr "Scrivenhold"
+
+msgid "UI.PASSAGE.road_stillmere"
+msgstr "{key}: segui la strada sull'acqua fino al castello"
+
+msgid "UI.PASSAGE.gate_stillmere"
+msgstr "{key}: scendi alla strada sull'acqua"
+
+msgid "UI.PASSAGE.road_castle"
+msgstr "{key}: prendi la strada per Stillmere"
+
+msgid "UI.PASSAGE.boat_stillmere"
+msgstr "{key}: prendi la barca per il castello"
+
+msgid "UI.PASSAGE.boat_castle"
+msgstr "{key}: prendi la barca per Stillmere"
+
+msgid "UI.PASSAGE.door_ropes"
+msgstr "{key}: scendi nella sentina"
+
+msgid "UI.PASSAGE.door_warden"
+msgstr "{key}: scendi nella sentina"
+
+msgid "UI.PASSAGE.door_landing"
+msgstr "{key}: esci sulla banchina"
+
+msgid "UI.TRAVEL.REFUGE.road_stillmere"
+msgstr "La strada per Stillmere"
+
+msgid "UI.TRAVEL.REFUGE.road_castle"
+msgstr "La strada sull'acqua"
+
+msgid "UI.TRAVEL.REFUGE.boat_stillmere"
+msgstr "Il pontile del villaggio"
+
+msgid "UI.TRAVEL.REFUGE.boat_castle"
+msgstr "La banchina del castello"
+
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Il fuoco della lettura"
 
@@ -2530,6 +2578,18 @@ msgstr "Maglio di trave di Eight Vales"
 
 msgid "Floe beam mallet"
 msgstr "Maglio di trave del Floe"
+
+msgid "Cedar Deep marking maul"
+msgstr "Maglio marchiatore di Cedar Deep"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Lama di coltro di Hollow Plains"
+
+msgid "Narrows line-caster"
+msgstr "Lanciasagole dei Narrows"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Compasso diviso di Scrivenhold"
 
 msgid "Stillmere binder's mallet"
 msgstr "Mazzuolo da legatore di Stillmere"

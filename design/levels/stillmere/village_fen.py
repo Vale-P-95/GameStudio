@@ -23,6 +23,8 @@ MARGIN = 0.5
 # La piana sta a quota 0,95 circa: piu' in alto si cammina sulle assi.
 GROUND = 1.0
 FOOTWAY = 0.6
+# Ai piedi della scala a pioli della casa in (-233, 126): sul fondo della pozza il primo piolo resta fuori portata.
+LADDER_FEET = [[-228.0, 126.0, 3.0]]
 SPEC = {"seed": 505, "depth": 0.36, "rise": 0.0, "metres": 19, "wet": 0.72, "path": 1.8,
         "fade": 3.2, "flat_up_to": 1.4, "poi": 2.0}
 
@@ -68,7 +70,7 @@ def dry_spots():
     wild = next((ROOT / "src").rglob("stillmere_wildlife.json"))
     spots += [[g["x"], g["z"], g["r"]] for g in json.loads(wild.read_text(encoding="utf-8"))["groups"]
               if g["kind"] == "hen" and inside(g["x"], g["z"])]
-    return spots + footways()
+    return spots + LADDER_FEET + footways()
 
 
 def footways():

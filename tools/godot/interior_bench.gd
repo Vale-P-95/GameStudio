@@ -2,17 +2,25 @@
 ##
 ## Usage (windowed, Forward+, vsync off):
 ##   godot --path . --rendering-method forward_plus --resolution 1920x1080 --disable-vsync \
-##     res://tools/godot/interior_bench.tscn -- <output folder> [room ...]
+##     res://tools/godot/interior_bench.tscn -- <output folder> [wren] [room ...]
 ## Without room names it measures every room. Four views per room, one from each quarter, looking
-## at the centre. Writes interior_bench.json: GPU ms, mean and worst (99%) frame, draw calls.
+## at the centre. With the word `wren` she stands where the door leaves her, with her clothes and
+## weapons: only so is the video memory the one of the game. Writes interior_bench.json: GPU ms,
+## mean and worst (99%) frame, draw calls, video memory.
 extends Node
 
 const WARMUP := 60
 const FRAMES := 180
+const PLAYER := "res://src/gameplay/player/player.tscn"
+const MB := 1048576.0
 
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
+	var hero: Player = null
+	if args.has("wren"):
+		args.remove_at(args.find("wren"))
+		hero = await _bring_wren()
 	var folder := args[0] if args.size() > 0 else "user://interior_bench"
 	DirAccess.make_dir_recursive_absolute(folder)
 	var data := InteriorRoom.load_data()
@@ -21,6 +29,7 @@ func _ready() -> void:
 	var results := {
 		"gpu": RenderingServer.get_video_adapter_name(),
 		"resolution": str(get_viewport().get_visible_rect().size),
+		"wren": hero != null,
 		"rooms": {},
 	}
 	for id in InteriorRoom.room_ids(data):
@@ -29,6 +38,8 @@ func _ready() -> void:
 		var room := InteriorRoom.new()
 		add_child(room)
 		room.build(id, data)
+		if hero != null:
+			hero.global_transform = room.global_transform * room.arrival()
 		var camera := Camera3D.new()
 		camera.fov = 68.0
 		camera.near = 0.05
@@ -58,6 +69,17 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+## Wren as the game starts her, clothes and weapons on; then she stands still.
+func _bring_wren() -> Player:
+	var hero := (load(PLAYER) as PackedScene).instantiate() as Player
+	hero.read_device_input = false
+	add_child(hero)
+	for i in WARMUP:
+		await get_tree().process_frame
+	hero.process_mode = Node.PROCESS_MODE_DISABLED
+	return hero
+
+
 func _measure(viewport_rid: RID) -> Dictionary:
 	for i in WARMUP:
 		await get_tree().process_frame
@@ -79,5 +101,6 @@ func _measure(viewport_rid: RID) -> Dictionary:
 		"frame_ms": snappedf(total / FRAMES, 0.01),
 		"worst_ms": snappedf(frames[int(FRAMES * 0.99) - 1], 0.01),
 		"draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		"video_mb": snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / MB, 0.1),
 		"triangles": Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
 	}

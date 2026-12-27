@@ -54,6 +54,12 @@ var _speaker: AudioStreamPlayer3D
 var _near := 0
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_matters.clear()
+	_dressed.clear()
+
+
 static func data() -> Dictionary:
 	if _data.is_empty():
 		_data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
@@ -467,7 +473,7 @@ func _build_control() -> void:
 	if _config["mode"] == "rest":
 		_build_refuge(at, radius)
 		return
-	_station = Station.create(tr(_config["prompt"]), radius)
+	_station = Station.create(_config["prompt"], radius)
 	_station.position = at
 	_station.used.connect(func(_player: Node3D) -> void: use())
 	# A control may ride on a part (the platform of a hoist): `control` is then from its pivot.
@@ -495,7 +501,7 @@ func _build_control() -> void:
 ## The places from which the machine is sent for: each one speaks only while the machine is away.
 func _build_calls() -> void:
 	for spec: Dictionary in _config.get("calls", []):
-		var call_point := Station.create(tr(spec["prompt"]), float(spec["radius"]))
+		var call_point := Station.create(spec["prompt"], float(spec["radius"]))
 		call_point.name = "Call%d" % _calls.size()
 		call_point.position = to_godot(spec["at"])
 		call_point.used.connect(func(_player: Node3D) -> void: use())

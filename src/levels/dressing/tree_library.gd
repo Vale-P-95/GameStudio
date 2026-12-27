@@ -83,6 +83,9 @@ const LEAF_LOOK := {
 		"light_tint": Vector3(0.98, 0.95, 0.82),
 		"through_strength": 0.22,
 		"edge_dissolve": 0.0,
+		# Petals and fruits share these sheets: they keep more of their own colour.
+		"patch_variation": 0.65,
+		"mass_depth": 0.4,
 	},
 	"maple":
 	{
@@ -116,7 +119,35 @@ const LEAF_LOOK := {
 		"mid_tint": Color(0.80, 0.86, 0.80),
 		"light_tint": Vector3(1.46, 1.36, 0.98),
 		"through_strength": 0.3,
+		# Needles are fine lines already: more relief would turn them into stripes.
+		"leaf_relief": 0.35,
+		# Boughs of the giants are wide: so are the patches.
+		"patch_waves": 0.4,
+		"patch_variation": 1.0,
+		"patch_warm": Vector3(2.0, 1.5, 0.6),
+		"patch_cool": Vector3(0.88, 0.94, 1.05),
+		# Seen from below, a giant is all underside: the tones come from its boughs instead.
+		"mass_depth": 0.4,
+		"air_hue": Vector3(1.0, 1.6, 2.75),
+		"air_amount": 0.95,
 	},
+}
+
+## Median linear brightness of the leaves of each atlas, the point their relief starts from.
+const LEAF_MID := {
+	"alder": 0.106,
+	"cedar": 0.059,
+	"maple": 0.126,
+	"oak": 0.125,
+	"shrub": 0.130,
+	"vale_garden": 0.252,
+	"cedar_deep_flora": 0.135,
+	"eight_vales_flora": 0.203,
+	"floe_flora": 0.195,
+	"hollow_plains_flora": 0.289,
+	"narrows_flora": 0.198,
+	"scrivenhold_flora": 0.106,
+	"stillmere_flora": 0.205,
 }
 
 ## The lands whose small plants wear the look of "stillmere_flora".
@@ -132,6 +163,12 @@ const FLORA_ATLASES: Array[String] = [
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
 static var _barks: Dictionary = {}
+
+
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
+	_materials.clear()
 
 
 ## Number of levels of detail of a model: LOD_ENDS plus the far one.
@@ -202,6 +239,8 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if part == "leaves":
 		var look := "stillmere_flora" if atlas in FLORA_ATLASES else atlas
 		_set_look(paint, LEAF_LOOK.get(look, {}))
+		if LEAF_MID.has(pictures):
+			paint.set_shader_parameter("leaf_mid", LEAF_MID[pictures])
 	if part == "bark":
 		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, pictures]
 		paint.set_shader_parameter("bark_normal", load(normal))
@@ -273,8 +312,10 @@ static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
 
 ## A tree ready to be added to the scene. `spec`: model (name, or a list of variants picked by
 ## `variant`), atlas, leaf_tint (colour, optional) or leaf_tints (a palette,
-## one colour per tree), scale (optional), visible_to (m), lod_ends
-## (optional, m: a giant keeps its finest level for longer).
+## one colour per tree), leaf_gain (optional, over 1 where a tint must add what a green leaf
+## does not have, as blue), scale (optional), visible_to (m), lod_ends
+## (optional, m: a giant keeps its finest level for longer), lod_bias (optional, under 1 for the
+## trees at the back of a wood: the same mesh, with no memory of its own, thins out sooner).
 static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
 	tree.transform = at.scaled_local(Vector3.ONE * float(spec.get("scale", 1.0)))
@@ -285,8 +326,17 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 	if tree.mesh == null:
 		push_warning("TreeLibrary: %s is not complete" % model)
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
+	tree.lod_bias = float(spec.get("lod_bias", 1.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
-	_add_shadow(tree, mesh(model, String(spec["atlas"]), ends.slice(1), 1))
+	# `shadow_level`: level of detail the shadow starts from; `shadow`: false for the trees at the
+	# back of a wood, that stand in the shade of the others.
+	var level := int(spec.get("shadow_level", 1))
+	# From the last level on, the shadow shares the thin mesh of the dressing (LandDressing).
+	var shade := ends.slice(level) if level < LEVELS - 1 else [LandDressing.THIN_SHADOW]
+	if spec.get("shadow", true):
+		_add_shadow(tree, mesh(model, String(spec["atlas"]), shade, level))
+	else:
+		tree.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return tree
 
 
@@ -309,4 +359,5 @@ static func _tint_of(spec: Dictionary, variant: int) -> Color:
 	var tints: Array = spec.get("leaf_tints", [spec.get("leaf_tint", "#FFFFFF")])
 	var tint := Color(String(tints[hash(variant * 7 + 3) % tints.size()]))
 	var shift := float(hash(variant) % 100) / 100.0 - 0.5
-	return Color(tint.r * (1.0 + shift * 0.16), tint.g * (1.0 + shift * 0.05), tint.b)
+	var toned := Color(tint.r * (1.0 + shift * 0.16), tint.g * (1.0 + shift * 0.05), tint.b)
+	return toned * float(spec.get("leaf_gain", 1.0))

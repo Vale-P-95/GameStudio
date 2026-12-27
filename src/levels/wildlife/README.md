@@ -1,6 +1,8 @@
 # Fauna degli ambienti
 
-Piccoli animali di Stillmere e Cedar Deep: uccelli, scoiattoli, lepri, galline, anatre, trote, rane, farfalle, libellule.
+Piccoli animali delle sette terre: uccelli, scoiattoli, lepri, galline, anatre, trote, rane, farfalle, libellule, piccioni, gabbiani, corvi, zigoli, lepri bianche, carpe, granchi. Stormi alti, pulviscolo e sciami stanno in `src/levels/life/`.
+
+**Regola:** ogni gruppo ha un `why` (perché vive lì) e nessun animale compare in vista: cresce lontano, un animale per fotogramma. Al massimo due o tre gruppi svegli insieme.
 
 - Sistema: `wildlife.gd` (un nodo `Wildlife` nella scena della terra), movimento in `critter_motion.gdshaderinc`.
 - Dati: `data/wildlife_kinds.json` (comportamento), `data/<terra>_wildlife.json` (dove vivono). Le altezze si chiedono al terreno.

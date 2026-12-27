@@ -836,8 +836,9 @@ def p_stairs(R, run=2.6, rise=2.9, w=.95, col='#7A4E30'):
         x0 = run/2-run*i/n; z = rise*(i+1)/n; box(mb, R, (x0-run/n/2-.01, -w/2, z-.025), (run/n+.05, w, .05), col, 1); box(mb, R, (x0-.01, -w/2, z-rise/n/2-.02), (.03, w-.02, rise/n-.03), '#9A6A42', 1)
         box(mb, R, (x0-run/n/2, -w+.02, (z-.05)/2), (run/n-.004, .05, z-.05), col, 2)
         if i % 1 == 0 and i < n-1: turn(mb, [(.022, 0, .7), (.030, .08, 1), (.016, .16, .8), (.030, .38, 1), (.016, .60, .8), (.024, .74, 1)], '#9A6238', (x0-run/n/2, -w+.04, z), n=8)
-    a, b = Vector((run/2-.05, -w+.04, .86+rise/n)), Vector((-run/2+.2, -w+.04, .80+rise*(n-.7)/n)); rod(mb, a, b, .042, '#9A6238', reg=W_PAINT[1])
-    turn(mb, [(.08, 0, .7), (.085, .25, 1), (.05, .30, .8), (.075, .55, 1), (.05, .85, .8), (.08, .92, 1), (.08, 1.08, 1), (.04, 1.10, .7), (.085, 1.18, 1), (.06, 1.26, 1), (0, 1.29, 1)], '#8A5636', (run/2+.02, -w+.04, 0), n=12); return mb
+    f = lambda x: Vector((x, -w+.04, .77+rise*(.5/n+.5-x/run))); rod(mb, f(run/2), f(-run/2+.05), .042, '#9A6238', reg=W_PAINT[1])      # il corrimano poggia in testa ai balaustri
+    for x, z in ((run/2+.02, 0), (-run/2+.05, rise)): turn(mb, [(.08, 0, .7), (.085, .25, 1), (.05, .30, .8), (.075, .55, 1), (.05, .85, .8), (.08, .92, 1), (.08, 1.08, 1), (.04, 1.10, .7), (.085, 1.18, 1), (.06, 1.26, 1), (0, 1.29, 1)], '#8A5636', (x, -w+.04, z), n=12)
+    return mb
 # ---------- camera della locanda
 def quilt(mb, w, L, h, cols, k=(6, 7), y0=0., drop=.34):
     """Trapunta a riquadri che cade ai lati del letto; testata verso +Y, y0 = bordo alto della coperta."""

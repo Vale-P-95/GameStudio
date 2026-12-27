@@ -36,8 +36,8 @@
   {
    "id": "hold_market",
    "kind": "SHELTER",
-   "x": 41.4,
-   "z": 73.6,
+   "x": 44.6,
+   "z": 72.8,
    "notice": 9,
    "label": "UI.MAP.HOLD.MARKET"
   },

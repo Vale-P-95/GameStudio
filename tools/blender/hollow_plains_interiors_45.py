@@ -337,7 +337,7 @@ def ev_teahouse(R):
         m = p_round_table(R, .52, .74, '#7E4630'); tea_things(m, R, .74, k); rm.put(m, tx, ty, a, solid=.78)
         for i in range(3): t = math.radians(a+45+120*i); rm.put(p_woven_stool(R), tx+.78*math.cos(t), ty+.78*math.sin(t), a+45+120*i+R.uniform(-8, 8))
     rm.put(p_rug(R, 3.5, .98, ('#7E2620', '#D9B45A', '#9E3426', '#E2C47A', '#6E1E1A')), 1.55, -1.10, 90, .003, solid=False)
-    on_wall(rm, F, 'WallBack', p_stairs(R, 2.7, h, .95, '#6E3826'), 6.05, out=.12); rm.col.pop(); rm.info['stair'] = [[-X+6.05+1.37, Y-.60, 0], [-X+6.05-1.33, Y-.60, h], .9]
+    on_wall(rm, F, 'WallBack', p_stairs(R, 3.0, h, .95, '#6E3826'), 6.20, out=.12); rm.col.pop(); rm.info['stair'] = [[-X+6.05+1.67, Y-.60, 0], [-X+6.05-1.33, Y-.60, h], .9]
     m = MB(); plant(m, R, 0, 0, 0, 1.5, '#D9533F', 1.8); on_wall(rm, F, 'WallRight', m, 6.28, out=.34, solid=.7)
     for t in (1.75, 5.75): m = MB(); [trailing(m, R, dx_, .02, .0, .85, 2) for dx_ in (-.30, 0, .30)]; on_wall(rm, F, 'WallRight', m, t, .98, .30, False)
     m = MB(); box(m, R, (0, 0, 0), (1.75, .045, .045), wd, 0, bev=.01); [drape_at(m, x, .66, 1.02, c, x*7) for x, c in ((-.42, VERMV), (.42, JADEV))]; on_wall(rm, F, 'WallRight', m, 2.35, h-.40, .20, False)

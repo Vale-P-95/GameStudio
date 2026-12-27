@@ -572,7 +572,7 @@ def o72_loft(rm, R):
     rail((x0+.04, y0+.06, 0), (x0+.04, Y-.90, 0))
     rail((x0+.04, y0+.06, 0), (O72_X-.10, y0+.06, 0))
     g = rm.g['Base']                                                                                  # scala
-    n, xs, ys, w = 11, -.20, Y-.46, .80
+    n, xs, ys, w = 11, -.50, Y-.46, .80
     run, st = (x0-xs)/n, z/n
     for i in range(n):
         x = xs+run*(i+.5)
@@ -860,10 +860,10 @@ def nr_sail_loft(R):
         rod(m, (x, .03, z), (x, -.16, z+.04), .015, '#94683F', n=8, reg=W_PAINT[1])
     on_wall(rm, F, 'WallLeft', m, 8.75, 2.05, .05, False)
     # sotto la finestra a timone
-    on_wall(rm, F, 'WallBack', p_bench(R, 1.25, .34, .42, O72_WOOD), X-1.38, out=.36)
+    on_wall(rm, F, 'WallBack', p_bench(R, 1.25, .34, .42, O72_WOOD), X-2.14, out=.36)
     m = MB()
     plant(m, R, 0, 0, 0, .95, O72_CORAL, 1.1)
-    on_wall(rm, F, 'WallBack', m, X-2.55, 0, .40)
+    on_wall(rm, F, 'WallLeft', m, 1.62, 0, .34)
     # sotto il soppalco
     on_wall(rm, F, 'WallRight', p_o72_twine(R), 1.20, out=.12)
     on_wall(rm, F, 'WallRight', p_sea_chest(R, .86, .46, .46, True), 2.75, out=.12)

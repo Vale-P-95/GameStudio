@@ -61,11 +61,16 @@ const WEAR: Array[Color] = [
 	Color(1.0, 1.0, 1.0),
 	Color(1.14, 1.09, 0.98),
 	Color(0.80, 0.83, 0.86),
-	Color(0.86, 0.96, 0.80),
+	Color(0.95, 0.96, 0.86),
 	Color(1.04, 0.90, 0.80),
 ]
 
 static var _copies: Dictionary[String, Material] = {}
+
+
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_copies.clear()
 
 
 ## The size of a loose prop, its own for each place; (1, 1, 1) for the rest.

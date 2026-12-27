@@ -109,7 +109,10 @@ func _transform_of(item: Dictionary, height_at: Callable) -> Transform3D:
 		turn *= Basis(Vector3.BACK, deg_to_rad(float(item["pitch"])))
 	var ground := float(item["y"]) if item.has("y") else float(height_at.call(x, z))
 	var at := Vector3(x, ground + float(item.get("up", 0.0)), z)
-	return Transform3D(turn.scaled(Vector3.ONE * float(item.get("s", 1.0))), at)
+	var size := float(item.get("s", 1.0))
+	# `sy` stretches the height alone: a rope ladder cut to the drop it hangs over.
+	var stretch := Vector3(size, size * float(item.get("sy", 1.0)), size)
+	return Transform3D(turn.scaled_local(stretch), at)
 
 
 ## An object with its own size (a ploughed field): one mesh built for it alone.
@@ -185,6 +188,8 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 		spots.append(at)
 		if body != null:
 			_add_collider(body, kind, at)
+		if KitExtras.data().has(info.get("kit", "")):
+			_add_extras(instance, String(info["kit"]), at)
 	if info.has("kit"):
 		# A layout object can end its group's shadow sooner (the small dressing of a far ledge).
 		if items[0].has("shadow_to"):
@@ -192,6 +197,17 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 			info["shadow_to"] = items[0]["shadow_to"]
 		_add_kit_levels(instance, spots, info)
 	_placed[kind] = placed(kind) + items.size()
+
+
+## What the collision of a grouped kit piece leaves out: its ladders and rails, see KitExtras.
+func _add_extras(host: Node3D, kit: String, at: Transform3D) -> void:
+	var body := StaticBody3D.new()
+	body.name = "%s_extras" % kit
+	body.set_meta(&"floor", kit)
+	body.collision_layer = LAYER_WORLD
+	body.transform = at.orthonormalized()
+	host.add_child(body, true)
+	KitExtras.add(body, kit, at.basis.get_scale())
 
 
 ## Farther levels of detail of a group of small kit pieces, at the same `spots`. The catalogue

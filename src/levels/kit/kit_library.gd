@@ -34,12 +34,25 @@ const WATER_LOOK := {
 }
 ## Pieces that water runs over, with how wet their timber is.
 const SOAKED := {"forest_waterwheel": 1.0, "forest_log_flume": 0.75}
+## Pieces kept clear of frost by a fire or by the hands that use them, with how much of it is gone:
+## the snow on them is the one modelled on the piece.
+const SWEPT: Dictionary[String, float] = {
+	"floe_fire_ring": 1.0,
+	"floe_fire_seats_a": 0.85,
+	"floe_fire_seats_b": 0.85,
+	"floe_log_bundle": 0.75,
+	"floe_travel_sled": 0.75,
+}
 const LEAF_MATERIAL := "M_HP_HouseLeaf"
-## Shared 4K surfaces (materials/surfaces/README.md) worn by the rock and the ice of the Floe.
-const FLOE_ROCK := "res://assets/art/environments/materials/floe/floe_rock_%s.webp"
+## Surfaces worn by the rock (see LibraryRock) and the ice of the Floe.
+const FLOE_ROCK := {"library": "floe_lichen_rock", "library_metres": 3.0, "library_depth": 0.20}
 const FLOE_ICE := "res://assets/art/environments/materials/floe/floe_ice_%s.webp"
 ## Pieces whose loose surface is snow: they wear the one of the ground.
 const FLOE_SNOWY: Array[String] = ["floe_ice_plate", "floe_sea_ice", "floe_snow_"]
+## Snow lying on a piece of the Floe: in the atlas its place is taken by sewn hide.
+const SNOW_MATERIAL := "M_HP_FloeSnow"
+## On the ground it lies against the terrain, whose light tint is warm: this one meets it.
+const FLOE_DRIFT_TINT := Color(1.07, 1.03, 0.99)
 const FLOE_SNOW_TINT := Color(0.84, 0.90, 0.98)
 const FLOE_BONE := "res://assets/art/environments/materials/floe/floe_bone_%s.webp"
 const FLOE_WOOD := "res://assets/art/environments/materials/floe/floe_wood_%s.webp"
@@ -50,10 +63,35 @@ const FLOE_SURFACES: Dictionary[String, String] = {
 	"M_HP_FloeBone": "floe_grain",
 	"M_HP_FloeWood": "floe_grain",
 }
+const SANDSTONE_MATERIAL := "M_HP_GorgeRock"
+const SANDSTONE := {
+	"stone": "#CDC1B4",
+	"deep": "#B9ABA8",
+	"dust": "#CDB993",
+	"library": "hollow_sandstone",
+	"library_metres": 4.0,
+	"library_depth": 0.2,
+	"library_grow": 0.0
+}
+## The brown bluff of the Floe: the spur of the ice cave and the outcrops by the road. On the
+## board it is a grey brown: nearly all the red painted on the model goes.
+const BLUFF_MATERIAL := "M_HP_FloeBluff"
+const FLOE_BLUFF_ROCK := {
+	"stone": "#D6D2D2",
+	"deep": "#A8A6B8",
+	"dust": "#DCDEE8",
+	"library": "narrows_gorge_cliff",
+	"library_metres": 5.0,
+	"library_depth": 0.22,
+	"library_grow": 0.0,
+	"library_hue": 0.15
+}
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
 ## Trunks and limbs of the village trees that wear a bark of tools/art/bark: the name follows.
 const BARK_PREFIX := "M_HP_Bark_"
+## Crowns of the village trees made of painted sprays: the leaf atlas of TreeLibrary follows.
+const SPRAYS_PREFIX := "M_HP_Leaves_"
 const LEAF_SHADER := "res://assets/art/shaders/kit_leaves.gdshader"
 ## Pieces of this land have living leaves (wind, light through them), by the word after the
 ## land in their name; "" is the look of the others.
@@ -90,8 +128,19 @@ const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _shapes: Dictionary[String, Array] = {}
 static var _inks: Dictionary[String, ShaderMaterial] = {}
-static var _floe_snow: StandardMaterial3D
+static var _carved: Dictionary[Dictionary, ShaderMaterial] = {}
+static var _floe_snow := {}
 static var _floe_materials: Dictionary[String, ShaderMaterial] = {}
+
+
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
+	_shapes.clear()
+	_inks.clear()
+	_carved.clear()
+	_floe_snow.clear()
+	_floe_materials.clear()
 
 
 ## Mesh of a piece at a level of detail (0 near, 2 far); the nearest existing one when the
@@ -106,14 +155,20 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 		found = mesh(piece, level - 1, folder)
 	KitCloth.dress(found)
 	_wear_bark(found)
+	_wear_sprays(found)
 	_add_grain(found, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
 	if found != null and SOAKED.has(piece):
 		_soak(found, SOAKED[piece])
+	if found != null and SWEPT.has(piece):
+		_sweep(found, SWEPT[piece])
 	if found != null and level == 0:
 		_add_outline(found, _ink_of(piece.get_slice("_", 0)))
 	_add_floe_surfaces(found)
+	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
+	_carve(found, BLUFF_MATERIAL, FLOE_BLUFF_ROCK, 0.12)
+	_lay_floe_snow(found, SNOW_MATERIAL)
 	if FLOE_SNOWY.any(piece.begins_with):
-		_lay_floe_snow(found)
+		_lay_floe_snow(found, LEAF_MATERIAL)
 	if found != null:
 		_face_with_limestone(found, level == 0)
 		_run_water(found)
@@ -121,6 +176,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 		_enliven_leaves(found, piece.get_slice("_", 1))
 		if piece.get_slice("_", 1) in GREEN_PIECES:
 			_green_grass(found, piece.get_slice("_", 1) == "retain")
+	KitSway.dress(found, piece)
 	_meshes[key] = found
 	return found
 
@@ -199,6 +255,15 @@ static func _wear_bark(target: Mesh) -> void:
 			target.surface_set_material(i, TreeLibrary.bark_material(bark))
 
 
+## The crown wears the leaves of a tree atlas, with their wind and their light.
+static func _wear_sprays(target: Mesh) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i)
+		if plain != null and plain.resource_name.begins_with(SPRAYS_PREFIX):
+			var atlas := plain.resource_name.trim_prefix(SPRAYS_PREFIX)
+			target.surface_set_material(i, TreeLibrary.material("leaves", atlas))
+
+
 static func _add_grain(target: Mesh, land: String) -> void:
 	for i in target.get_surface_count() if target != null else 0:
 		var plain := target.surface_get_material(i) as BaseMaterial3D
@@ -233,6 +298,14 @@ static func _soak(target: Mesh, amount: float) -> void:
 			target.surface_set_material(i, KitSurface.soaked(plain, amount))
 
 
+## Takes the frost of the place off the solid faces of a piece.
+static func _sweep(target: Mesh, amount: float) -> void:
+	for i in target.get_surface_count():
+		var plain := target.surface_get_material(i) as ShaderMaterial
+		if plain != null and plain.resource_name == SOLID_MATERIAL:
+			target.surface_set_material(i, KitSurface.swept(plain, amount))
+
+
 ## The slate and the ice of the Floe: surfaces of their own with the shared textures.
 static func _add_floe_surfaces(target: Mesh) -> void:
 	for i in target.get_surface_count() if target != null else 0:
@@ -241,22 +314,45 @@ static func _add_floe_surfaces(target: Mesh) -> void:
 			target.surface_set_material(i, _floe_material(plain.resource_name))
 
 
+## A rock modelled by itself keeps the colours painted on its vertices and takes grain, breaks and
+## their shade from the library: the surface `label` wears `look` (see LandDressing.stone_material).
+static func _carve(target: Mesh, label: String, look: Dictionary, hue := 1.0) -> void:
+	for i in target.get_surface_count() if target != null else 0:
+		var plain := target.surface_get_material(i)
+		if plain == null or plain.resource_name != label:
+			continue
+		if not _carved.has(look):
+			var rock := LandDressing.stone_material(look)
+			rock.resource_name = label
+			rock.set_shader_parameter("lichen", 0.0)
+			rock.set_shader_parameter("painted_hue", hue)
+			_carved[look] = rock
+		target.surface_set_material(i, _carved[look])
+
+
 ## The crust on the ice plates: the snow of the ground, laid from above, over the shades painted
 ## on the mesh. The cream plaster of the atlas made them look like torn paper.
-static func _lay_floe_snow(target: Mesh) -> void:
-	if _floe_snow == null:
-		_floe_snow = StandardMaterial3D.new()
-		_floe_snow.resource_name = LEAF_MATERIAL
-		_floe_snow.albedo_texture = load(FloeWorld.SNOW_ALBEDO)
-		_floe_snow.albedo_color = FLOE_SNOW_TINT
-		_floe_snow.vertex_color_use_as_albedo = true
-		_floe_snow.uv1_triplanar = true
-		_floe_snow.uv1_world_triplanar = true
-		_floe_snow.uv1_scale = Vector3.ONE * 0.25
-		_floe_snow.roughness = 0.85
+static func _lay_floe_snow(target: Mesh, label: String) -> void:
 	for i in target.get_surface_count() if target != null else 0:
-		if target.surface_get_material(i).resource_name == LEAF_MATERIAL:
-			target.surface_set_material(i, _floe_snow)
+		var plain := target.surface_get_material(i)
+		if plain != null and plain.resource_name == label:
+			target.surface_set_material(i, _snow_of_the_floe(label))
+
+
+## Made at its first use, so the other lands never load the snow.
+static func _snow_of_the_floe(label: String) -> StandardMaterial3D:
+	if not _floe_snow.has(label):
+		var snow := StandardMaterial3D.new()
+		snow.resource_name = LEAF_MATERIAL
+		snow.albedo_texture = load(FloeWorld.SNOW_ALBEDO)
+		snow.albedo_color = FLOE_DRIFT_TINT if label == SNOW_MATERIAL else FLOE_SNOW_TINT
+		snow.vertex_color_use_as_albedo = true
+		snow.uv1_triplanar = true
+		snow.uv1_world_triplanar = true
+		snow.uv1_scale = Vector3.ONE * 0.25
+		snow.roughness = 0.85
+		_floe_snow[label] = snow
+	return _floe_snow[label]
 
 
 ## Bone and wood keep the thin sepia ink of the kit. No ink hull on slate and ice: on hard
@@ -269,8 +365,7 @@ static func _floe_material(label: String) -> ShaderMaterial:
 	var file: String = FLOE_SURFACES[label]
 	made.shader = load("res://assets/art/shaders/%s.gdshader" % file)
 	if file == "floe_rock":
-		made.set_shader_parameter("rock_albedo", load(FLOE_ROCK % "albedo"))
-		made.set_shader_parameter("rock_normal", load(FLOE_ROCK % "normal"))
+		LibraryRock.wear(made, FLOE_ROCK)
 		made.set_shader_parameter("snow_albedo", load(FloeWorld.SNOW_ALBEDO))
 	elif file == "floe_ice":
 		made.set_shader_parameter("ice_albedo", load(FLOE_ICE % "albedo"))

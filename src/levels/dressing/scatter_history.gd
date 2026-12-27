@@ -6,6 +6,7 @@ extends RefCounted
 var _now: Dictionary
 var _before: Dictionary
 var _later_objects: Array
+var _remade: Array
 ## Spots x, z, radius that a tree may lean over, like a pool among its roots: their fourth value.
 var _soft_spots: Array
 var _cell: float
@@ -20,7 +21,17 @@ func _init(now: Dictionary, before_cells: Dictionary, base: Dictionary, cell: fl
 	_soft_spots = base.get("trodden_later", []).filter(
 		func(spot: Array) -> bool: return spot.size() > 3
 	)
+	_remade = base.get("remade", [])
 	_cell = cell
+
+
+## True where the ground itself changed later ([x0, z0, x1, z1] in "remade"): its slope of today
+## must not refuse a plant while the numbers are drawn, only take it away afterwards.
+func is_remade(x: float, z: float) -> bool:
+	for box: Array in _remade:
+		if x > float(box[0]) and z > float(box[1]) and x < float(box[2]) and z < float(box[3]):
+			return true
+	return false
 
 
 ## The layout as it was before the changes listed in `base`.
@@ -29,7 +40,13 @@ static func before(layout: StillmereLayout, base: Dictionary) -> StillmereLayout
 	older.data = layout.data.duplicate()
 	var paths: Dictionary = layout.paths().duplicate()
 	paths.merge(base.get("paths", {}), true)
+	for key: String in base.get("paths_later", []):
+		paths.erase(key)
 	older.data["paths"] = paths
+	var new_places: Array = base.get("pois_later", [])
+	older.data["pois"] = layout.data.get("pois", []).filter(
+		func(poi: Dictionary) -> bool: return not poi["id"] in new_places
+	)
 	var later: Array = base.get("trodden_later", [])
 	var spots: Array = layout.data.get("trodden", []).filter(
 		func(spot: Array) -> bool: return not spot in later

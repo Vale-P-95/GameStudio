@@ -26,6 +26,7 @@ import numpy as np
 from PIL import Image
 
 import gen_floor as floor
+import gen_hollow
 import gen_props as props
 import gen_stream
 import gen_water
@@ -187,7 +188,7 @@ WATCH_RIDGE = dict(
         [(60, -80), (95, -70), (115, -105), (80, -120), (50, -108)])],
     rope_bridges=[dict(a="T1", b="T2"), dict(a="T2", b="T3"), dict(a="T3", b="T4"), dict(a="T4", b="T5")],
     hook_anchors=[dict(x=70, z=-100), dict(x=100, z=-85), dict(x=88, z=-115)],
-    cover=[dict(x=75, z=-75, len=9, yaw=30), dict(x=105, z=-95, len=8, yaw=-40), dict(x=65, z=-115, len=7, yaw=75)],
+    cover=[dict(x=72, z=-76, len=9, yaw=30), dict(x=105, z=-95, len=8, yaw=-40), dict(x=65, z=-115, len=7, yaw=75)],
     entrances=[dict(name="S (sentiero)", x=60, z=-35), dict(name="E ponte di corda 2", x=79, z=-69), dict(name="N (verso Hunter's Hollow)", x=75, z=-150)],
 )
 
@@ -344,6 +345,7 @@ def build_height():
     before = h
     h, _ = gen_stream.shape(X, Z, h, RIVER)
     gorge_info["stream"] = gen_stream.dress(before, h, RIVER)
+    h = gen_hollow.shape(X, Z, h)
     return X, Z, gorge_info, np.clip(h, H_MIN + 0.01, H_MAX - 0.01).astype(np.float32)
 
 
@@ -613,6 +615,7 @@ def main():
     built = gorge.objects(gorge_info, h, HALF) + village.objects(gorge_info["yard_y"]) + sawmill.objects(h) + LESHY_OBJECTS + moss_clearing()
     stream_boulders, stream_falls = gorge_info.pop("stream")
     water = gen_water.place(h, RIVER)
+    hollow_rills, hollow_falls, _ = gen_hollow.water(h)
     prop_objects, prop_rooms, prop_lamps, machines = props.place(h, built + water, PATHS, RIVER, props.people())
     data = dict(
         schema=1, units="metri", axes="X est, Z sud, Y su; origine al centro del terreno; nord = -Z",
@@ -625,7 +628,7 @@ def main():
         decks=gorge.decks(gorge_info) + village.decks(gorge_info["yard_y"]),   # impalcati: [ax, az, ay, bx, bz, by, mezza larghezza]
         terrace=[list(p) for p in village.TERRACE],
         gorge=gorge_info, objects=built + water + prop_objects, fires=fires, lamps=lamps + gorge.lamps() + sawmill.lamps() + prop_lamps, yard_paint=village.paint(), smokes=village.smokes() + sawmill.smokes(),
-                sawmill_water=sawmill.water(h), rills=gen_water.rills(h, RIVER), falls=stream_falls, puddles=village.puddles(), lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF), banks=gen_stream.banks(RIVER)),
+                sawmill_water=sawmill.water(h), rills=gen_water.rills(h, RIVER) + hollow_rills, falls=stream_falls + hollow_falls, lines=dict(**village.lines(), rim=gorge.rim_lines(h, HALF), banks=gen_stream.banks(RIVER)),
         trodden=[[x, z, 12] for x, z in gorge.COURSE[1:]] + [[x, z, 7] for x, z in gorge.ROPE_CEDARS + gorge.CEDARS] + [list(r) for r in village.rooms()] + sawmill.rooms() + prop_rooms + [[o["x"], o["z"], 3.4, 1] if o["k"] == "forest_root_pool" else [o["x"], o["z"], 4.0] for o in water] + gen_water.wet(h, RIVER) + floor.walked(),
         paths={k: dict(kind=v["kind"], length_m=int(round(poly_len(v["pts"]))), pts=[list(p) for p in v["pts"]]) for k, v in PATHS.items()},
         pois=pois, inkwells=inkwells,

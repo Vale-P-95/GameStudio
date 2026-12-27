@@ -249,12 +249,13 @@ def marsh_watchtower(R, LEAN=.15):
         lantern(mb, R, -.95, -X-.55, top+1.75); log(mb, R, (-.95, -X, top+1.95), (-.95, -X-.65, top+1.93), .04, wob=.1)
         boxes.append(((-X+.12, -X, top), (X+.12, X, top+H+1.2)))
     y_ = a+.28; path_rail(mb, R, [(-a-.28, -L+.05), (-a-.28, y_), (D-.08, y_), (D-.08, -y_), (-.6, -y_)], top)
-    web(mb, R, lambda u, v: Vector((lerp(-1.3, .4, u), a+.42+.05*math.sin(u*9), top+.9-v*(1.9+.5*math.sin(u*4)))), 12, 12); ladder(mb, R, (D+.18, .6, top-3.4), (D+.12, .6, top+.5), .5)
+    web(mb, R, lambda u, v: Vector((lerp(-1.3, .4, u), a+.42+.05*math.sin(u*9), top+.9-v*(1.9+.5*math.sin(u*4)))), 12, 12)
     goods(mb, R, F+.01, (('barrel', -2.45, -2.5), ('trap', 2.5, -2.5))); reeds(mb, R, [(R.uniform(-3.2, 3.2), R.choice((-1, 1))*R.uniform(1.2, 3.2)) for _ in range(18)], 1.5)
     lean = lambda z: LEAN*max(0, z-F)+.0016*max(0, z-F)**2
     for v in mb.v: v.x += lean(v.z)
     DOORS[:] = [(d[0], (round(d[1][0]+lean(d[1][2]), 3), *d[1][1:]), *d[2:]) for d in DOORS]
-    return mb, [((p[0]+lean(q[2]), p[1], p[2]), (q[0]+lean(q[2]), q[1], q[2]), *h) for p, q, *h in boxes]
+    # le rampe lungo X seguono la torre storta ai due capi: se no in cima resta uno scalino e in fondo un vuoto
+    return mb, [((p[0]+lean(h[0] if h[2:] else q[2]), p[1], p[2]), (q[0]+lean(h[1] if h[2:] else q[2]), q[1], q[2]), *h) for p, q, *h in boxes]
 def pier(kind):
     def go(R):
         """Pontile largo 2,6 m, piano a 0,6 m, modulo da 4 m lungo Y; 'end' chiude con lanterna, scaletta e nasse."""

@@ -1,0 +1,43 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Stand-in for flusso/aria_pesante.glslinc: height mist filling the valley, with wisps of 3D
+// noise carried by the wind, plus a thin haze. Also declares what fallback_local needs.
+layout(set = 1, binding = 0) uniform sampler3D air_noise;
+layout(set = 1, binding = 1, std430) restrict readonly buffer AirFallback {
+	vec4 wind;    // xyz = distance travelled (m)
+	vec4 mist;    // density (1/m), level (m), scale height (m), wisp contrast
+	vec4 haze;    // density (1/m), scale height (m)
+	vec4 room_lo; // room with dusty air
+	vec4 room_hi;
+	vec4 dust;    // rgb tint, density (1/m)
+} fb;
+
+// Wisps 24, 12, 6, 3 and 1.5 m wide, mean 0. An octave fades out before it gets smaller than
+// two cells.
+float air_wisps(vec3 p) {
+	float sum = 0.0;
+	float wave = 24.0;
+	float amp = 0.5;
+	for (int o = 0; o < 5; o++) {
+		float keep = clamp(wave / max(air_cell, 1e-3) - 1.5, 0.0, 1.0);
+		if (keep <= 0.0) break;
+		vec3 q = (p - fb.wind.xyz * (1.0 + 0.23 * float(o))) / (wave * 64.0);
+		q.y *= 2.0;
+		sum += amp * keep * (textureLod(air_noise, q + vec3(0.37, 0.11, 0.73) * float(o), 0.0).r - 0.5);
+		wave *= 0.5;
+		amp *= 0.65;
+	}
+	return sum;
+}
+
+// The valley mist stays out of the room.
+float air_outdoors(vec3 p) {
+	vec3 in_by = min(p - fb.room_lo.xyz, fb.room_hi.xyz - p);
+	return 1.0 - smoothstep(-0.2, 0.2, min(in_by.x, min(in_by.y, in_by.z)));
+}
+
+float heavy_sigma(vec3 p) {
+	float high = max(p.y - fb.mist.y, 0.0);
+	float mist = fb.mist.x * exp(-high / fb.mist.z);
+	if (mist > 1e-5) mist *= max(1.0 + fb.mist.w * air_wisps(p + vec3(0.0, -0.3, 0.0) * high), 0.0);
+	return (mist + fb.haze.x * exp(-max(p.y, 0.0) / fb.haze.y)) * air_outdoors(p);
+}

@@ -166,6 +166,27 @@ func test_waking_up_at_the_spawn_point_leaves_the_room() -> void:
 	assert_bool(building.visible).is_true()
 
 
+func test_between_two_doors_of_a_corner_the_nearest_one_answers() -> void:
+	var player: CharacterBody3D = auto_free(CharacterBody3D.new())
+	player.collision_layer = 2
+	var collider := CollisionShape3D.new()
+	collider.shape = SphereShape3D.new()
+	player.add_child(collider)
+	add_child(player)
+	var building: Node3D = auto_free(Node3D.new())
+	add_child(building)
+	var visits: InteriorVisits = auto_free(InteriorVisits.new())
+	visits.setup(player, null, [building])
+	add_child(visits)
+	var one := {"at": [0, 0, 0], "yaw": 0.0, "width": 1.0, "room": "bakery"}
+	var other := one.merged({"at": [0.9, 0, 0], "room": "herbalist"}, true)
+	visits.add_building(building, [one, other])
+	for door: Dictionary in [one, other]:
+		player.position = InteriorVisits.doorstep(door).origin
+		await _settle()
+		assert_str(String(visits.offered())).is_equal(door["room"])
+
+
 func _settle() -> void:
 	for i in 4:
 		await get_tree().physics_frame
@@ -231,8 +252,19 @@ func test_the_elders_house_is_found_by_where_it_stands() -> void:
 		FileAccess.get_file_as_string(EightValesWorld.ROOMS_PATH)
 	)
 	var door := [{"at": [0, 0, 1], "yaw": 0.0, "width": 1.0}]
-	var on_shelf := HouseRooms.ways_of(table, "mountain_house_red_1", Vector2(18, -54), door)
-	var in_lane := HouseRooms.ways_of(table, "mountain_house_red_0", Vector2(28, -17), door)
+	# The elders live in the red house of the upper terrace, the weaver in the one of the lane below.
+	var layout: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string(EightValesWorld.DATA_DIR + "eight_vales_layout.json")
+	)
+	var red := (layout["objects"] as Array).filter(
+		func(house: Dictionary) -> bool: return house["k"] == "mountain_house_red"
+	)
+	assert_array(red).has_size(2)
+	red.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["y"] < b["y"])
+	var lane := Vector2(red[0]["x"], red[0]["z"])
+	var shelf := Vector2(red[1]["x"], red[1]["z"])
+	var on_shelf := HouseRooms.ways_of(table, "mountain_house_red_1", shelf, door)
+	var in_lane := HouseRooms.ways_of(table, "mountain_house_red_0", lane, door)
 	assert_str(on_shelf[0]["room"]).is_equal("ev_elders_house")
 	assert_str(in_lane[0]["room"]).is_equal("ev_weaver_house")
 	assert_array(HouseRooms.ways_of(table, "mill_0", Vector2.ZERO, door)).is_empty()

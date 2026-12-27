@@ -9,8 +9,12 @@ extends RefCounted
 const GRASS_PAINT_LIMIT := 0.6
 ## Litter (0-1) on open ground, and what the middle of a path adds.
 const LITTER := 0.35
+## Stones that show in the turf of a hill: strongest paint of their layer.
+const TURF_STONES := 0.42
 ## Grass keeps this far above the water (m).
 const SHORE := 0.12
+## Side (m) of the cells that know where a brook runs.
+const WET_CELL := 0.5
 
 ## Reeds stand between these heights over the water (m), densest between the inner two.
 const REED_BAND: Array[float] = [-0.75, -0.35, 0.18, 0.42]
@@ -36,9 +40,18 @@ var path_ragged := 1.0
 var path_threadbare := 0.0
 ## Litter (0-1) that lies on a painted path besides the usual one.
 var path_litter := 0.0
+## Cart roads, as [points, half width (m)]: the ground shader draws their ruts (RoadMap). They
+## win over the painted path on the same line. To be filled before `setup`.
+var cart_roads: Array = []
+## Bands swept clean of litter by who walks and drives there, as [points, half width (m)].
+var swept: Array = []
 ## Wear of the painted edges.
 var wear := FastNoiseLite.new()
+## Hill whose steep sides are turf, not bare earth: x, z and radius (m). From `ground.turf_hill`.
+var turf_hill := Vector3.ZERO
 
+## Cells of WET_CELL metres under running water: no grass and no fallen needles stand up there.
+var _wet := {}
 var _reed_beds := FastNoiseLite.new()
 var _dressing: LandDressing
 var _terrain: Terrain3D
@@ -65,6 +78,8 @@ func setup(
 	if layout.has_water():
 		water_level = layout.water_level()
 	if rules.has("ground"):
+		var hill: Array = rules["ground"].get("turf_hill", [0, 0, 0])
+		turf_hill = Vector3(float(hill[0]), float(hill[1]), float(hill[2]))
 		TerrainQuality.paint_storybook(terrain, rules["ground"], patches(), _road_map())
 
 
@@ -133,14 +148,42 @@ func grows_grass(x: float, z: float) -> float:
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data
 	# On a steep bank, painted or not, the bare earth shows.
-	var flat := smoothstep(0.80, 0.93, data.get_normal(spot).y) * (1.0 - bareness(x, z))
+	var slopes := MeadowMap.flat_at(x, z, turf_hill)
+	var flat := smoothstep(slopes.x, slopes.y, data.get_normal(spot).y) * (1.0 - bareness(x, z))
 	if data.get_control_auto(spot):
 		return flat * room
 	return flat * room * (1.0 - smoothstep(0.05, GRASS_PAINT_LIMIT, data.get_control_blend(spot)))
 
 
+## Keeps grass and litter out of the bed of a brook: on a hand of water they stood over the surface
+## and hid it. To be called before `build`.
+func run_water(brook: Brook) -> void:
+	var reach := ceili(brook.course_width * 0.5 / WET_CELL)
+	for at in brook.course:
+		var middle := Vector2i((at / WET_CELL).floor())
+		for j in range(-reach, reach + 1):
+			for i in range(-reach, reach + 1):
+				if Vector2(i, j).length() * WET_CELL <= brook.course_width * 0.5:
+					_wet[middle + Vector2i(i, j)] = true
+
+
+## The same for the still water of a basin.
+func fill_basin(basin: Rect2) -> void:
+	var from := Vector2i((basin.position / WET_CELL).floor())
+	var to := Vector2i((basin.end / WET_CELL).floor())
+	for j in range(from.y, to.y + 1):
+		for i in range(from.x, to.x + 1):
+			_wet[Vector2i(i, j)] = true
+
+
+func is_under_water(x: float, z: float) -> bool:
+	return _wet.has(Vector2i(floori(x / WET_CELL), floori(z / WET_CELL)))
+
+
 ## 1 in the middle of a bare spot, 0 out of all of them.
 func bareness(x: float, z: float) -> float:
+	if is_under_water(x, z):
+		return 1.0
 	var bare := 0.0
 	for spot in bare_spots:
 		var away := Vector2(x - spot.x, z - spot.y).length()
@@ -167,7 +210,7 @@ func grows_reeds(x: float, z: float) -> float:
 ## Pebbles, twigs and straw (0-1) lie everywhere but on the bare layers; the middle of a path
 ## holds fewer of them than its edges.
 func holds_litter(x: float, z: float) -> float:
-	if _is_off_land(x, z):
+	if _is_off_land(x, z) or is_under_water(x, z) or _is_swept(x, z):
 		return 0.0
 	var spot := Vector3(x, 0.0, z)
 	var data := _terrain.data
@@ -179,11 +222,40 @@ func holds_litter(x: float, z: float) -> float:
 	return LITTER + 0.35 * sin(PI * paint) + path_litter * paint
 
 
+func _is_swept(x: float, z: float) -> bool:
+	var at := Vector2(x, z)
+	for band: Array in swept:
+		var points: Array = band[0]
+		for i in points.size() - 1:
+			var a := Vector2(float(points[i][0]), float(points[i][1]))
+			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
+			if at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b)) < float(band[1]):
+				return true
+	return false
+
+
 func _is_off_land(x: float, z: float) -> bool:
 	var half := _layout.terrain_size() * 0.5 - 1.0
 	if absf(x) > half or absf(z) > half:
 		return true
 	return is_finite(water_level) and float(_height_at.call(x, z)) < water_level + SHORE
+
+
+## Turf on the hill of the land (`turf_hill`), where the slope alone would lay bare earth: the grass
+## layer everywhere, `stones` in small pockets. Call before the other paint.
+func paint_turf(stones: int) -> void:
+	var middle := Vector2(turf_hill.x, turf_hill.y)
+	var reach := ceili(turf_hill.z)
+	for x in range(int(middle.x) - reach, int(middle.x) + reach + 1):
+		for z in range(int(middle.y) - reach, int(middle.y) + reach + 1):
+			var away := middle.distance_to(Vector2(x, z)) / maxf(turf_hill.z, 1.0)
+			if away >= 1.0:
+				continue
+			# The border is ragged: turf gives way to earth in patches.
+			if away + wear.get_noise_2d(x * 0.5, z * 0.5) * 0.25 > 0.95:
+				continue
+			var pocket := smoothstep(0.12, 0.45, wear.get_noise_2d(x + 500.0, z))
+			paint_point(Vector2(x, z), stones, pocket * TURF_STONES)
 
 
 ## Paints every path whose kind is in `painted_paths`.
@@ -286,10 +358,11 @@ func _meadow_map() -> MeadowMap:
 	for spot in bare_spots:
 		discs.append([Vector2(spot.x, spot.y), spot.z, 0.7])
 	var map := MeadowMap.new(_rules["grass_rings"], _layout.terrain_size())
+	map.turf_hill = turf_hill
 	map.read_ground(_terrain.data, discs, water_level + SHORE)
 	return map
 
 
 func _road_map() -> Image:
 	var lines := _painted_lines().map(func(line: Array) -> Array: return [line[0], line[1][0]])
-	return RoadMap.build(lines, _layout.terrain_size())
+	return RoadMap.build(cart_roads + lines, _layout.terrain_size())

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2g8bcml7cbpt"
-path.bptc="res://.godot/imported/gravel_albedo_height.webp-a37d91ffb567a5c89b52ef43e00a0000.bptc.ctex"
+path.s3tc="res://.godot/imported/gravel_albedo_height.webp-a37d91ffb567a5c89b52ef43e00a0000.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/ground/eight_vales/gravel_albedo_height.webp"
-dest_files=["res://.godot/imported/gravel_albedo_height.webp-a37d91ffb567a5c89b52ef43e00a0000.bptc.ctex"]
+dest_files=["res://.godot/imported/gravel_albedo_height.webp-a37d91ffb567a5c89b52ef43e00a0000.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

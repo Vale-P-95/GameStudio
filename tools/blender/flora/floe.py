@@ -15,6 +15,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
+import lush_northcoast as lush  # noqa: E402
 from atlas import INK, lerp, rgb  # noqa: E402
 from limb_joint import Joints  # noqa: E402
 from make_tree import UP, reach_for, side_axes, tube, unit  # noqa: E402
@@ -315,17 +316,74 @@ def whorl_shoot(piece, rng):
         paint.blade(piece, (0.5, 0.87), a, 0.30, 0.46, rgb("#8CB23C"), peak=0.68, veins=False, width=1.8)
 
 
+def fine_needles(piece, rng, frosted):
+    """A brush of thin needles that all lean forward: crowded and dark where they leave the shoot,
+    they part towards the tips, so the sky opens between them and the rim is never a leaf edge."""
+    piece.line([(0.5, 0.0), (0.505, 0.20), (0.5, 0.42)], rgb("#2E2A33"), 9.0)
+    dark = [rgb("#1F3F55"), rgb("#2A5267"), rgb("#35657A"), rgb("#24485C")]
+    half = [(0.018, 0.0), (0.026, 0.25), (0.027, 0.55), (0.020, 0.85), (0.0, 1.0)]
+    for layer, (count, reach) in enumerate(((54, 0.80), (50, 1.0), (44, 1.0))):
+        for k in range(count):
+            t = ((k * 0.618034 + layer * 0.37) % 1.0)
+            side = 1 if k % 2 else -1
+            lean = (1.22 - 1.08 * t ** 0.9) * rng.uniform(0.72, 1.12)
+            length = rng.uniform(0.36, 0.56) * reach * (1.0 - 0.16 * t) * (1.0 - 0.16 * math.sin(min(lean, 1.57)))
+            colour = lerp(dark[rng.integers(0, 4)], (12, 24, 44), (0.50, 0.18, 0.0)[layer])
+            if layer == 2:
+                colour = lerp(colour, rgb("#8CC0C4"), rng.uniform(0.15, 0.55))
+            if frosted and layer > 0 and t > 0.08:
+                colour = lerp(rgb("#5FB89E"), rgb("#E4FFE6"), rng.uniform(0.1, 1.0) * (0.35 + 0.3 * layer))
+            lush.leaf(piece, half, (0.5, 0.02 + 0.44 * t), math.pi / 2 - side * lean, length, colour,
+                      curl=side * rng.uniform(-0.10, 0.34), width=0.8, steps=8, veins=0, rib=0.1, depth=1.0, rim=0.2, base=0.62)
+
+
+def fine_oval_leaf(piece, rng, colour):
+    piece.line([(0.5, 0.0), (0.5, 0.10)], lerp(colour, (120, 60, 40), 0.6), 5.0)
+    lush.leaf(piece, lush.lance(0.68, 0.52, 0.62), (0.5, 0.05), math.pi / 2, 1.24, colour, curl=0.03, width=2.4, steps=22,
+              veins=5, gloss=0.42, rib=0.5)
+
+
+def fine_cow_sprig(piece, rng):
+    """A shoot of cowberry: ovals in whorls, waxy, the young ones on top, a few gone red."""
+    piece.line([(0.5, 0.0), (0.51, 0.4), (0.5, 0.72)], rgb("#6A3624"), 6.0)
+    colours = ["#4E7A34", "#65903A", "#3C6A38", "#80953A", "#3F7230", "#5A8434", "#B0502A", "#C2622E"]
+    for whorl in range(7):
+        y = 0.06 + 0.58 * whorl / 6
+        many = 6 if whorl < 6 else 5
+        for k in range(many):
+            fan = (k + 0.5) / many * 2 - 1
+            order = -abs(fan)
+            angle = math.pi / 2 - fan * (1.75 - 0.85 * whorl / 6) + rng.uniform(-0.12, 0.12)
+            colour = rgb(colours[rng.integers(0, len(colours))])
+            colour = lerp(colour, (30, 46, 40), 0.30 * (1 - whorl / 6) * (1 + order))
+            lush.leaf(piece, lush.lance(0.62, 0.55, 0.65), (0.5, y), angle, rng.uniform(0.23, 0.31) * (1 - 0.12 * whorl / 6),
+                      colour, curl=rng.uniform(-0.1, 0.1), width=1.8, steps=12, veins=3, gloss=0.30)
+
+
+def cow_tuft(piece, rng):
+    """The same shoot from above: two whorls of ovals round a bud, dark under, waxy on top."""
+    colours = ["#4E7A34", "#65903A", "#3C6A38", "#80953A", "#5A8434", "#B0502A", "#C2622E", "#4E7A34"]
+    for whorl, (many, length, start) in enumerate([(9, 0.48, 0.0), (7, 0.36, 0.4), (4, 0.21, 0.9)]):
+        for k in range(many):
+            colour = lerp(rgb(colours[rng.integers(0, len(colours))]), (30, 46, 40), (0.36, 0.12, 0.0)[whorl])
+            lush.leaf(piece, lush.lance(0.60, 0.60, 0.65), (0.5, 0.5), start + math.tau * k / many + rng.uniform(-0.12, 0.12),
+                      length * rng.uniform(0.90, 1.0), colour, width=2.0, steps=14, veins=4, gloss=0.30)
+
+
 LAYOUT = {
-    "needle_a": ((0, 0, 512, 512), lambda p, r: needles(p, r, False)),
-    "needle_b": ((512, 0, 512, 512), lambda p, r: needles(p, r, False)),
-    "needle_tip": ((1024, 0, 512, 512), lambda p, r: needles(p, r, True)),
+    "needle_a": ((0, 0, 512, 512), lush.same_mean(
+        lambda p, r: fine_needles(p, r, False), lambda p, r: needles(p, r, False), 0.92)),
+    "needle_b": ((512, 0, 512, 512), lush.same_mean(
+        lambda p, r: fine_needles(p, r, False), lambda p, r: needles(p, r, False), 0.92)),
+    "needle_tip": ((1024, 0, 512, 512), lush.same_mean(
+        lambda p, r: fine_needles(p, r, True), lambda p, r: needles(p, r, True), 0.92)),
     "birch_bark": ((1536, 0, 256, 1024), birch_bark),
     "coral": ((1792, 0, 256, 512), coral),
     "icicle": ((1792, 512, 128, 384), lambda p, r: icicle(p)),
     "catkin": ((1920, 512, 128, 384), catkin),
     "glass": ((0, 512, 384, 384), glass),
     "shoot": ((384, 512, 384, 768), whorl_shoot),
-    "cow_sprig": ((768, 512, 512, 512), cow_sprig),
+    "cow_sprig": ((768, 512, 512, 512), lush.same_mean(fine_cow_sprig, cow_sprig)),
     "poppy_petal": ((1280, 512, 256, 256), poppy_petal),
     "poppy_leaf": ((1280, 768, 256, 384), lambda p, r: lobed_leaf(p, rgb("#6E8C62"), 4, 0.58)),
     "twig": ((0, 896, 128, 512), lambda p, r: solid_stem(p, rgb("#6E4C46"), rgb("#B09088"), r)),
@@ -339,14 +397,18 @@ LAYOUT = {
     "daisy": ((256, 1408, 384, 384), daisy),
     "stamens": ((256, 1792, 192, 192), stamens),
     "avens_leaf": ((640, 1408, 384, 512), lambda p, r: lobed_leaf(p, rgb("#4E7446"), 4, 0.66)),
-    "cow_leaf": ((1024, 1408, 192, 256), lambda p, r: oval_leaf(p, rgb("#4C7C30"))),
-    "cow_red": ((1216, 1408, 192, 256), lambda p, r: oval_leaf(p, rgb("#B44626"))),
+    "cow_leaf": ((1024, 1408, 192, 256), lush.same_mean(
+        lambda p, r: fine_oval_leaf(p, r, rgb("#4C7C30")), lambda p, r: oval_leaf(p, rgb("#4C7C30")))),
+    "cow_red": ((1216, 1408, 192, 256), lush.same_mean(
+        lambda p, r: fine_oval_leaf(p, r, rgb("#B44626")), lambda p, r: oval_leaf(p, rgb("#B44626")))),
     "berry": ((1408, 1408, 128, 128), lambda p, r: berry(p)),
     "pink_bell": ((1536, 1408, 128, 192), lambda p, r: pink_bell(p)),
     "poppy_bud": ((1664, 1408, 128, 192), poppy_bud),
     "dark_leaf": ((1792, 1408, 128, 512), lambda p, r: paint.blade(
         p, (0.5, 0.0), math.pi / 2, 3.95, 0.21, rgb("#384C66"), peak=0.62, width=2.4, steps=30)),
     "vine": ((1920, 1408, 128, 512), lambda p, r: solid_stem(p, rgb("#8A4426"), rgb("#D08450"), r)),
+    # Added after the others, in a free corner: no region moves.
+    "cow_tuft": ((1600, 1024, 384, 384), cow_tuft),
 }
 
 
@@ -421,6 +483,9 @@ def leaf(plant, piece, root, way, length, width, rise, droop, tone, steps=2, fol
     path = [root + way * length * t + UP * length * (rise * t - droop * t * t) for t in np.linspace(0, 1, steps + 1)]
     side = unit(np.cross(UP, way)) + UP * roll
     plant.strip(piece, path, [width] * (steps + 1), side, tone, share, fold=fold, normal=unit(UP + way * 0.3))
+
+
+COW_FAR = 14
 
 
 # --- frost pine ----------------------------------------------------------------------------
@@ -536,6 +601,27 @@ def pine(plant, _):
                 uvs.append(urow)
             openness = float(np.clip(0.30 + 0.45 * spread + 0.35 * max(0.0, way[2]) + (0.25 if frosted else 0.0), 0, 1))
             plant.grid(piece, points2, normals, uvs, tone, 0.45, openness)
+        # Shorter tufts out of the heart of the pad close the star its long ones leave. They have
+        # their own generator: the wood and the first tufts stay where they were.
+        more = np.random.default_rng(1700 + index)
+        for i in range(int((0.9 + 1.0 * radius) * (6, 5, 0)[level])):
+            angle = i * 2.39996 + index * 1.3 + 0.8
+            spread = (0.25, 0.62, 0.85)[i % 3]
+            flat = around(angle)
+            lift = 0.42 * (1 - spread ** 2) + (0.16 if i % 3 else 0.05)
+            base = centre + flat * radius * spread * 0.62 + UP * radius * lift
+            way = unit(flat * (0.55 + 0.5 * spread) + UP * more.uniform(0.25, 0.85))
+            length = min(more.uniform(0.36, 0.48), radius) * (1.0, 1.2, 1.0)[level]
+            roll = more.uniform(-0.9, 0.9)
+            side0 = unit(np.cross(UP, way) + flat * 0.01)
+            side = side0 * math.cos(roll) + unit(np.cross(way, side0)) * math.sin(roll)
+            normal = unit(flat * spread + UP * (1.1 - 0.5 * spread))
+            frosted = spread > 0.55 and math.cos(angle - lit) > 0.45
+            steps = (2, 1, 1)[level]
+            path = [base + way * length * t - UP * 0.10 * length * t * t for t in np.linspace(0, 1, steps + 1)]
+            plant.strip("needle_tip" if frosted else ("needle_a" if i % 2 else "needle_b"), path, [length * 0.92] * (steps + 1),
+                        side, more.random(), 0.45, fold=0.07 * length if level == 0 else 0.0, normal=normal,
+                        openness=0.55 + 0.35 * spread)
         # Icicles under the rim of the pads.
         for i in range(2 if r > 66 else 1):
             angle = math.pi * (1.25 + 0.5 * i) + rng.uniform(-0.7, 0.7) + (math.pi if index % 3 == 0 else 0)
@@ -964,8 +1050,8 @@ def cowberry(plant, _):
                      length * (1.0, 1.35, 2.2)[level], length * 0.68 * (1.0, 1.35, 2.2)[level], rise, 0.3, tone,
                      steps=1, share=0.4, roll=rng.uniform(-0.3, 0.3))
     # The heart of the mound: shoots of small leaves.
-    for i in range((80, 32, 18)[level]):
-        n = (80, 32, 18)[level]
+    for i in range((20, 12, 8)[level]):
+        n = (20, 12, 8)[level]
         angle = i * 2.39996
         s = math.sqrt((i + 0.5) / n)
         x, y = math.cos(angle) * 0.50 * s, math.sin(angle) * 0.36 * s
@@ -977,14 +1063,9 @@ def cowberry(plant, _):
         path = [foot, foot + way * length * 0.55 + UP * 0.012, foot + way * length]
         plant.strip("cow_sprig", path if level == 0 else path[::2], [length * 0.85] * (3 if level == 0 else 2), side,
                     tone, share=0.45, normal=unit(around(angle) * s + UP))
-        if level == 0 and i % 2 == 0:
-            p = np.array([x, y, body(x, y)])
-            normal = unit(np.array([x * 2, y * 2 - 0.2, 0.6]))
-            card(plant, "cow_red" if i % 6 == 0 else "cow_leaf", p + normal * 0.02, normal, 0.085, rng.uniform(0, 6.3),
-                 rng.random(), cup=0.012)
     # A low fringe of shoots that closes the foot of the mound.
-    for i in range((24, 8, 0)[level]):
-        angle = math.tau * i / (24, 8, 0)[level] + rng.uniform(-0.15, 0.15)
+    for i in range((6, 4, 0)[level]):
+        angle = math.tau * i / (6, 4, 0)[level] + rng.uniform(-0.15, 0.15)
         foot = np.array([math.cos(angle) * 0.34, math.sin(angle) * 0.25, 0.04])
         way = unit(around(angle) + UP * rng.uniform(0.15, 0.6))
         length = rng.uniform(0.18, 0.25) * (1.0, 1.3, 1.0)[level]
@@ -992,6 +1073,32 @@ def cowberry(plant, _):
         plant.strip("cow_sprig", path if level == 0 else path[::2], [length * 0.85] * (3 if level == 0 else 2),
                     unit(np.cross(UP, way) + UP * rng.uniform(-0.4, 0.4)), rng.random(), share=0.3,
                     normal=unit(around(angle) * 0.5 + UP))
+    # Whorls of leaves at the end of every shoot: the skin of the mound, leaf by leaf, over painted
+    # tufts that close it; patches gone red with the frost, as on the plate.
+    skin = np.random.default_rng(1047)
+    many = (72, 44, COW_FAR)[level]
+    for i in range(many):
+        angle = i * 2.39996 + 0.9
+        s = math.sqrt((i + 0.5) / many) * 1.20
+        x, y = math.cos(angle) * 0.53 * s, math.sin(angle) * 0.385 * s
+        z = max(0.055, body(x, y) - 0.01 + skin.uniform(-0.03, 0.03))
+        axis = unit(np.array([x * 2.4, y * 3.2, 0.75]) + skin.normal(0, 0.16, 3))
+        at = np.array([x, y, z])
+        patch = math.sin(x * 7 + 1.0) + math.sin(y * 9 + x * 4)
+        size = skin.uniform(0.155, 0.205) * (1.0, 1.23, 2.25)[level]
+        card(plant, "cow_tuft", at, axis, size, skin.uniform(0, 6.3), skin.random(), cup=0.02 if level == 0 else 0.0,
+             cells=1, share=0.4, openness=0.62 + 0.25 * s)
+        if level == 0 or level == 1 and i % 2 == 0:
+            a, b = side_axes(axis)
+            turn = skin.uniform(0, 6.3)
+            for j in range((4, 3)[level]):
+                ang = turn + math.tau * j / (4, 3)[level]
+                out = a * math.cos(ang) + b * math.sin(ang)
+                long = skin.uniform(0.070, 0.105) * (1.0, 1.4)[level]
+                red = skin.random() < (0.62 if patch > 0.5 else 0.14)
+                lush.blade3d(plant, "cow_red" if red else "cow_leaf", at + axis * 0.012, unit(out + axis * skin.uniform(0.3, 1.0)),
+                             axis, long, long * 0.72, skin.random(), 0.45, 0.95, steps=2 if level == 0 and j < 3 else 1,
+                             sag=0.18 if level == 0 and j < 3 else 0.0)
     # Berries in clusters.
     clusters = [(-0.44, -0.10, 0.46, 2), (-0.16, -0.39, 0.27, 4), (0.22, -0.37, 0.36, 4), (0.53, -0.12, 0.35, 3),
                 (-0.50, -0.36, 0.08, 2), (0.06, -0.24, 0.46, 2), (0.66, -0.23, 0.08, 1), (0.40, 0.24, 0.30, 2)]
@@ -1002,10 +1109,10 @@ def cowberry(plant, _):
                                                  + 0.012 * (j % 2)])
             if level == 2 and j > 0 or level == 1 and j > 2:
                 continue
-            prof = [profile[0], profile[1], profile[3], profile[4]] if level == 0 else [profile[0], profile[2], profile[4]]
+            prof = profile if level == 0 else [profile[0], profile[2], profile[4]]
             grow = (1.0, 1.05, 1.4)[level]
             revolve(plant, "berry", at + UP * 0.037 * grow, UP + np.array([0, 0.3, 0]),
-                    [(d * grow * 1.22, r * grow * 1.22) for d, r in prof], (5, 4, 3)[level], rng.random(), share=0.4)
+                    [(d * grow * 1.22, r * grow * 1.22) for d, r in prof], (6, 4, 3)[level], rng.random(), share=0.4)
     # Pink-white bells at the tips of the runners.
     bell = [(0.0, 0.003), (0.010, 0.017), (0.033, 0.020), (0.048, 0.015), (0.056, 0.019)]
     for k, tip in enumerate(tips):
@@ -1018,6 +1125,7 @@ def cowberry(plant, _):
             revolve(plant, "pink_bell", at, UP + np.array([0.3 * (1 - j), 0, 0]),
                     [(d * grow, r * grow) for d, r in prof], (5, 4, 3)[level], rng.random(), share=0.45,
                     scallop=0.10 if level == 0 else 0.0, turn=k)
+    lush.clamp(plant.leaves, (-0.78, -0.517, 0.006), (0.854, 0.487, 0.626))
 
 
 # --- coral lichen --------------------------------------------------------------------------

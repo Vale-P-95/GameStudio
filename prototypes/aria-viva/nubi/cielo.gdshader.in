@@ -1,0 +1,35 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Test sky: the clouds of the game's sky read where the view ray meets the cloud layer.
+shader_type sky;
+
+uniform sampler2D nubi_noise : filter_linear_mipmap, repeat_enable;
+uniform vec3 nubi_sun;
+uniform vec4 nubi_layer;
+uniform vec4 nubi_wind;
+uniform vec4 nubi_window;
+uniform vec4 nubi_shift;
+uniform vec3 top_color : source_color;
+uniform vec3 horizon_color : source_color;
+uniform vec3 sun_color : source_color;
+#define NUBI_NO_MAP
+//#NUBI
+
+void sky() {
+	vec3 dir = EYEDIR;
+	float up = clamp(dir.y, 0.0, 1.0);
+	vec3 col = mix(horizon_color, top_color, pow(up, 0.55));
+	float sun_dot = max(dot(dir, nubi_sun), 0.0);
+	col += sun_color * (pow(sun_dot, 40.0) * 0.45 + pow(sun_dot, 3000.0) * 3.0);
+	if (dir.y > 0.01) {
+		float reach = (nubi_layer.x - POSITION.y) / dir.y;
+		vec2 at = POSITION.xz + dir.xz * reach;
+		float lod = clamp(log2(reach / dir.y * 0.003 / (nubi_layer.y / 512.0)), 0.0, 6.0);
+		float d = nubi_density(at, lod);
+		float toward = nubi_density(at + nubi_sun.xz * 36.0, lod);
+		float lit = clamp(0.6 + (d - toward) * 2.5, 0.0, 1.0);
+		vec3 cloud = mix(top_color * 0.75 + horizon_color * 0.15,
+				mix(vec3(1.0), sun_color, 0.4) * 0.95, lit);
+		col = mix(col, cloud, d * 0.9 * smoothstep(0.02, 0.16, dir.y));
+	}
+	COLOR = col;
+}

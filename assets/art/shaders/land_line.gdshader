@@ -7,6 +7,10 @@ shader_type spatial;
 render_mode cull_front;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#ifdef KIT_SWAY
+#include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/kit_sway.gdshaderinc"
+#endif
 
 uniform vec3 ink : source_color = vec3(0.486, 0.353, 0.259);
 // Metres: near the camera, growth per metre, ceiling.
@@ -21,6 +25,9 @@ uniform float setback = 0.015;
 uniform float shade_lift = 0.06;
 
 void vertex() {
+#ifdef KIT_SWAY
+	kit_sway(VERTEX, NORMAL, MODEL_MATRIX, TIME);
+#endif
 	float shown = far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	VERTEX *= shown;
 	float dist = length((MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);

@@ -17,7 +17,7 @@ FOOT = dict(
     house_aframe=(-2.55, -2.7, 2.55, 3.0), house_b=(-3.55, -2.62, 3.55, 2.71), house_bridge=(-4.35, -1.6, 4.35, 1.6),
     house_courtyard=(-3.7, -3.6, 3.7, 3.5), house_hill=(-4.2, -2.4, 4.2, 1.85), house_long=(-4.55, -2.62, 4.71, 2.72),
     house_stepped=(-3.4, -3.2, 3.35, 2.6), house_thatch=(-3.55, -2.62, 3.71, 2.72), house_tower=(-2.1, -2.1, 3.0, 2.24),
-    house_twin=(-2.3, -2.3, 4.9, 2.3), house_wavy=(-4.3, -2.55, 4.3, 2.05), inn=(-3.6, -2.85, 4.82, 3.73),
+    house_twin=(-2.3, -2.3, 4.9, 2.3), house_wavy=(-4.3, -2.55, 4.3, 2.05), house_burrow=(-4.1, -2.0, 4.4, 2.1), inn=(-3.6, -2.85, 4.82, 3.73),
     market_hall=(-3.18, -3.18, 3.18, 3.18), castle_keep=(-7.4, -7.4, 8.4, 8.2), ruined_tower=(-2.45, -2.45, 2.45, 2.45), shop_bakery=(-2.6, -2.55, 3.75, 2.95),
     shop_cartwright=(-3.57, -2.27, 3.57, 2.27), shop_dyer=(-2.05, -2.05, 2.8, 3.2), shop_herbalist=(-2.2, -2.2, 3.4, 2.2),
     shop_potter=(-3.35, -1.95, 3.9, 3.3), shop_smithy=(-3.85, -2.15, 3.1, 2.15), washhouse=(-3.3, -2.2, 3.3, 2.2),
@@ -82,7 +82,7 @@ FLOOR_GAP = 36                                          # l'aia ha un cordolo co
 SUNKEN_LANE = [(-34, 385), (-44, 350), (-50, 328), (-54, 315), around(EMPTY, FLOOR_GAP, 11), around(EMPTY, FLOOR_GAP, 5), EMPTY]
 FARM_WEST = [EMPTY, around(EMPTY, FLOOR_GAP + 180, 5), around(EMPTY, FLOOR_GAP + 180, 10.6), (-73, 291.4), (-95, 281), (-118, 268)]
 KEEP = dict(borgo.KEEP, c=borgo.world(borgo.KEEP["at"]))     # il rialzo del mastio, dietro il cortile
-HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE]
+HILL_LANE = [(-350, -280), (-364, -304)] + [borgo.world(p) for p in borgo.LANE[:borgo.LANE_TO_ARCH]]
 
 
 SUNKEN = dict(pts=SUNKEN_LANE[:3], drop=0.7, half=2.4, bank=2.6)
@@ -166,7 +166,7 @@ def corners(item):
 # comignoli accesi: bocca della canna nel modulo (x, alto, z), misurata sui modelli. Fumano solo i luoghi abitati:
 # nel Villaggio Vuoto i camini sono spenti
 CHIMNEYS = dict(
-    house_courtyard=(2.6, 5.0, -2.6), house_hill=(2.6, 4.45, -0.2), house_stepped=(-1.2, 7.5, -2.4), house_wavy=(3.0, 4.75, -1.0), inn=(-3.6, 9.8, -0.2),
+    house_courtyard=(2.6, 5.0, -2.6), house_hill=(2.6, 4.45, -0.2), house_stepped=(-1.2, 7.5, -2.4), house_wavy=(3.0, 4.75, -1.0), house_burrow=(-1.9, 4.5, -0.9), inn=(-3.6, 9.8, -0.2),
     row_house_4x1_a=(1.2, 6.0, -0.8), row_house_4x2_d=(-1.2, 8.3, -0.8), row_house_4x2_f=(-1.2, 8.3, -0.8), row_house_6x2_a=(2.4, 8.3, -0.8),
     row_house_6x2_c=(2.4, 8.3, -0.8), shop_bakery=(1.2, 6.1, -0.8), shop_herbalist=(-1.6, 6.0, -0.8), shop_smithy=(-3.0, 7.5, 0.2),
 )
@@ -324,7 +324,7 @@ def lived_village(pl, near_road):
     for k, x, z, yaw in [("stall_vegetables", -296.4, 80.4, 215), ("stall_cloth", -289.4, 76.0, -90), ("stall_vegetables", -289.4, 71.6, -90), ("stall_pottery", -290.6, 68.9, -20),
                          ("stall_vegetables", -314.8, 73.4, 100), ("stall_cloth", -311.2, 81.9, 180)]:
         s.put(k, x, z, yaw, 1.4)
-    s.put("cart", -315, 82.4, 110, 1.6)
+    s.put("cart", -313.9, 81.5, 172, 1.6)
     # primo piano a destra del portico, attorno al pozzo e sotto la tettoia del mercato (concept)
     for k, x, z, yaw in [("handcart", -299.0, 80.4, 118), ("crate_apples", -299.9, 80.9, -14), ("basket_logs", -299.6, 82.4, 20), ("sack_pile", -294.7, 81.8, 20), ("barrel_water", -294.4, 80.8, 0),
                          ("basket_straw", -298.0, 82.9, 0), ("crate_apples", -297.2, 82.7, 24), ("big_jar", -302.6, 82.6, 0), ("pot", -303.2, 82.4, 0), ("pot", -302.2, 82.2, 0),
@@ -353,7 +353,7 @@ def lived_village(pl, near_road):
     s.house("shop_potter", -329.2, 59.2, s=1.3)
     s.house("house_tower", -338.2, 60.8, cellar=True, s=1.35)     # la torre dal tetto blu, sopra il muro del cortile
     s.house("joinery", -347.6, 59.6)
-    s.house("windmill_wood", -355.0, 77.0, look=(-320, 77), s=1.5)   # le pale spuntano sopra il carradore
+    s.house("windmill_wood", -353.2, 77.0, look=(-320, 77), s=1.5)   # le pale spuntano sopra il carradore
     # la strada dell'ovest: scuderia e bottaio fanno da ingresso al cortile
     s.house("stables", -360.5, 61.4)
     s.house("cooperage", -368.6, 79.0, yaw=180, s=1.3)
@@ -392,7 +392,7 @@ def lived_village(pl, near_road):
     s.house("house_wavy", -239.6, 97.0, look=(-240, 107), s=1.3)
     s.house("house_long", -259.4, 123.4, look=(-251, 117))
     s.house("washhouse", -233, 121, look=(-232, 112))
-    s.house("granary", -225, 138, look=(-236, 137))
+    s.house("granary", -225, 138, look=(-236, 137), up=-0.2)  # il terreno scende: la scala deve toccarlo
     s.house("windmill_stone", -271, 44, look=(-290, 66))
 
     # La porta del villaggio sulla strada che arriva dal Villaggio Vuoto, la casa del ricordo su quella del Pascolo

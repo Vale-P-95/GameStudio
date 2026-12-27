@@ -29,6 +29,21 @@ func test_a_work_blow_is_heard_once_a_loop() -> void:
 	assert_bool(WorkSounds.crossed(0.9, 0.45, 0.4)).is_true()
 
 
+func test_every_work_has_its_sound() -> void:
+	for clip in WorkSounds.WORK:
+		assert_object(Sfx.takes(WorkSounds.WORK[clip])).is_not_null()
+
+
+func test_strokes_of_a_work_are_in_order_and_inside_its_clip() -> void:
+	for clip in WorkSounds.STROKES:
+		assert_bool(WorkSounds.WORK.has(clip)).is_true()
+		var last := 0.0
+		for share: float in WorkSounds.STROKES[clip]:
+			assert_float(share).is_greater(last)
+			assert_float(share).is_less(1.0)
+			last = share
+
+
 func test_every_surface_has_an_impact() -> void:
 	for surface: int in CreatureData.Surface.values():
 		var format := CreatureFoley.IMPACT_DIR % CreatureFoley.IMPACTS[surface]

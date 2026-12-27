@@ -64,8 +64,12 @@ const RIMS: Dictionary[String, Array] = {
 const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
 const SNOW_ALBEDO := "res://assets/art/environments/terrain/terrain_snow_albedo.png"
 const ROCK_LOOK := {
-	"rock_tint": Vector3(0.56, 0.64, 0.86),
-	"rock_metres": 6.0,
+	"rock": "narrows_gorge_cliff",
+	"rock_tint": Vector3(0.80, 0.79, 0.84),
+	"rock_hue": 0.3,
+	"rock_metres": 5.0,
+	"crease_light": 0.62,
+	"rock_depth": 0.28,
 	"shadow_tint": Color(0.46, 0.52, 0.72),
 	"mid_tint": Color(0.94, 0.93, 0.92),
 	"light_tint": Vector3(1.24, 1.18, 1.08),
@@ -90,18 +94,19 @@ const SEA_LOOK := {
 	"wave_strength": 0.75,
 	"fresnel_strength": 0.20,
 	"fresnel_color": Color("#1C3860"),
-	"reflection_strength": 0.22,
+	"reflection_strength": 0.8,
 }
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0
-## The sun itself is small and far (one minus the cosine of its radius).
-const SUN_DISC := 0.0011
 ## Width (0-1) and strength of the gold around the sun: the horizon itself is grey, or its orange
 ## turns the blue dusk mauve.
 const SUN_GLOW := Vector2(0.55, 0.75)
 const DECK_THICKNESS := 0.16
+const THEME := "res://audio/music/mus_floe_theme_01.ogg"
 const WIND_BED := "res://audio/ambience/amb_floe_01.ogg"
-const SHORE_BED := "res://audio/ambience/amb_lake_shore_02.ogg"
+## Water gurgling under the lip of the ice, two takes in turn along the shore.
+const SHORE_BED := "res://audio/ambience/amb_floe_water_%02d.ogg"
+const SHORE_SOUND_DB := -2.0
 ## One point of the shore out of this many has the sound of the water.
 const SHORE_SOUND_STEP := 3
 const SHORE_SOUND_REACH := 42.0
@@ -223,7 +228,6 @@ func _build_environment() -> void:
 	var sky := environment.sky.sky_material as ShaderMaterial
 	sky.set_shader_parameter("sun_glow_size", SUN_GLOW.x)
 	sky.set_shader_parameter("sun_glow_strength", SUN_GLOW.y)
-	sky.set_shader_parameter("sun_disc_size", SUN_DISC)
 
 
 ## The sea runs to the horizon, dark and slow.
@@ -259,8 +263,6 @@ func _build_level_content() -> void:
 	add_child(walls)
 	var look := ROCK_LOOK.duplicate()
 	look["moss_albedo"] = load(SNOW_ALBEDO)
-	look["rock_albedo"] = load(KitLibrary.FLOE_ROCK % "albedo")
-	look["rock_normal"] = load(KitLibrary.FLOE_ROCK % "normal")
 	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), look)
 	_build_decks()
 	var tracks := SnowTracks.new()
@@ -373,16 +375,20 @@ func _build_decks() -> void:
 			body.add_child(part)
 
 
-## Polar wind over the whole land, and the slap of the water along the edge of the ice.
+## The land's own theme over its ambience (design/audio/identita-musicale.md).
+static func land_audio() -> LandAudio:
+	return LandAudio.create(THEME, WIND_BED)
+
+
+## The theme and polar wind over the whole land, and the slap of the water along the edge of
+## the ice.
 func _add_sounds() -> void:
-	var bed := LandAudio.new()
-	bed.name = "LandAudio"
-	bed.ambience = load(WIND_BED)
-	add_child(bed)
+	add_child(land_audio())
 	var shore: Array = layout.data["lines"]["coast"][0]
 	for i in range(1, shore.size(), SHORE_SOUND_STEP):
 		var spot := LandSpot.new()
-		spot.stream = load(SHORE_BED)
+		spot.stream = load(SHORE_BED % [floori(float(i) / SHORE_SOUND_STEP) % 2 + 1])
+		spot.volume_db = SHORE_SOUND_DB
 		spot.position = Vector3(float(shore[i][0]), layout.water_level(), float(shore[i][1]))
 		spot.max_distance = SHORE_SOUND_REACH
 		spot.unit_size = SHORE_SOUND_REACH / 8.0
