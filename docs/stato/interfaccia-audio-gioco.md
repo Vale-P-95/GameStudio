@@ -33,6 +33,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Interni, difetti minori: pietre del focolare chiare in `cd_root_hut`; solo uno dei due granai tondi si apre.
 - Raccolte: mancano Eight Vales, Hollow Plains, Scrivenhold e i pezzi nelle case di Stillmere.
 - Suoni nuovi non ancora ascoltati nel gioco.
+- Ambiente abbassato il 27/12 dopo la prova di Valerio (bus Ambience -6 dB, letto -9 dB, tetto e suoni singoli radi) e passo sul legno per pontili, scale a pioli, scala a chiocciola e rampe di banchina: da riprovare sul PC.
 - Idee approvate in pausa: I-139, 140, 141, 144, 146, 149, 151, poi I-60 e I-73.
 - Non esiste ancora un sistema per la musica di combattimento: il brano c'è, manca chi lo fa partire.
 
