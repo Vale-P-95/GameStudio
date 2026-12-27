@@ -77,3 +77,14 @@ BOTTOM ROW, forward roll: 5 diving low, hips high, hands reaching for the floor,
 
 Cloth reacts to the motion: jacket hem lifts in the jump, slides toward the shoulders in the roll, trousers fold at the knees. Anatomy exact: two arms, two legs, five fingers. Same face, hair and outfit in all eight figures. Soft even light, true colours, photographic realism. No motion blur, no speed lines, no text, no letters, no numbers, no arrows, no logos, no watermark, no outlines.
 ```
+
+## Risultati
+
+Pagina: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV. Originali nella cartella condivisa `wren/movimento/`. Spesa 10 crediti, saldo 99,42. In attesa del parere di Valerio.
+
+| Tavola | Job | Da correggere nel modello |
+|---|---|---|
+| 1 Camminata e corsa | `bfbb55e5-8946-49ef-b287-43b724a8c191` | puntale del fodero di bronzo, non di ferro |
+| 2 Spada | `be75ea8e-b2c9-40fe-bd12-d0fa516d0562` | lama a foglia scura della tavola 4 bis; fodero vuoto sempre sul fianco |
+| 3 Nel gioco | `a66a0978-ab96-422a-b578-02a3155318ba` | nella guardia il ponte è diventato una scala: vale la tavola del porto |
+| 4 Salto e capriola | `81e2f443-6879-45af-9a62-990519d53502` | capriola: la seconda posa va all'indietro, non usarla |

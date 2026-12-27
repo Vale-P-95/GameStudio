@@ -924,3 +924,7 @@ Bozze di vestito e spada di Wren: 2 immagini (`gpt_image_2_6`, `muse_image_2_0`)
 Seconda serie di tavole del porto: 2 (`gpt_image_2_6`) e 5 (`muse_image_2_0`), 7 immagini, 5,25 crediti, saldo 139,67. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-porto-narrows-2-2026-12-27.md](prompts/tavole-porto-narrows-2-2026-12-27.md).
 
 Tavole definitive di Wren: 8 tavole (`gpt_image_2_6` sette, `muse_image_2_0` una), 19,25 crediti, saldo 120,42. Corpo e volto approvati; le altre sei in attesa del parere di Valerio, con la presa sulla spada da rifare. Prompt e job: [prompts/wren-definitive-2026-12-27.md](prompts/wren-definitive-2026-12-27.md).
+
+Terza serie di tavole del porto e presa sulla spada: 4 (`gpt_image_2_6`) e 2 (`muse_image_2_0`), 11 crediti, saldo 109,42. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-porto-narrows-3-2026-12-27.md](prompts/tavole-porto-narrows-3-2026-12-27.md).
+
+Wren in movimento: 3 (`gpt_image_2_6`) e 1 (`muse_image_2_0`), 10 crediti, saldo 99,42. In attesa del parere di Valerio. Prompt e job: [prompts/wren-movimento-2026-12-27.md](prompts/wren-movimento-2026-12-27.md).

@@ -427,7 +427,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Sostituisce la pertica da barcaiolo proposta da Claude. Il 27/12/2026 Valerio sceglie la lama a foglia fra quattro bozze (D-076). Tavola definitiva pronta, in attesa del suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ.
+      Sostituisce la pertica da barcaiolo proposta da Claude. Il 27/12/2026 Valerio sceglie la lama a foglia fra quattro bozze (D-076). Tavola definitiva pronta, in attesa del suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Valerio approva le tavole di Wren e chiede di rifare la presa: rifatta, con le pose di combattimento, in attesa del suo parere: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV.
 
   - id: R-021
     titolo: Miglior metodo possibile per le animazioni
@@ -514,7 +514,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. Li approva tutti e cinque, da unire ai primi due in uno stile solo. Le prove sono tre dosaggi: porto vissuto (caldi), luce da quadro (freddi), vento e colore (accesi). Per Wren scelti il volto A, il vestito B e la spada a foglia (D-076). Il 27/12/2026 approva corpo e volto di Wren; le altre sei tavole aspettano il suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ.
+      È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. Li approva tutti e cinque, da unire ai primi due in uno stile solo. Le prove sono tre dosaggi: porto vissuto (caldi), luce da quadro (freddi), vento e colore (accesi). Per Wren scelti il volto A, il vestito B e la spada a foglia (D-076). Il 27/12/2026 approva corpo e volto di Wren; le altre sei tavole aspettano il suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Approva le altre sei tavole e ne chiede quattro in movimento, 10 crediti, pronte: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV.
 
   - id: R-025
     titolo: Mappa cliccabile del piano
@@ -629,7 +629,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      25 tavole guardate: 8 subito, 10 dopo, 2 come pianta, 5 da parte. Elenco in assets/ai-generated/prompts/test-modelli-narrows-2026-12-27.md. Il 27/12 Valerio ha chiesto edifici nuovi e di non allegare la vecchia tavola: assets/ai-generated/prompts/porto-narrows-ripensato-2026-12-27.md. Otto tavole nuove generate, in attesa del suo parere: https://claude.ai/artifact/YNqbRJZ6Fr5D9YqGL52yqE. Altre otto, chieste da lui, con pianta misurata: https://claude.ai/artifact/Y8Vx1Eh6oABQAdMAVChJFY. Regola aggiunta (D-075): niente oggetti a caso o sul percorso. Valerio approva altre cinque tavole del porto (10,75 crediti), da generare dopo che ha visto la camminata nel modello grigio: https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q.
+      25 tavole guardate: 8 subito, 10 dopo, 2 come pianta, 5 da parte. Elenco in assets/ai-generated/prompts/test-modelli-narrows-2026-12-27.md. Il 27/12 Valerio ha chiesto edifici nuovi e di non allegare la vecchia tavola: assets/ai-generated/prompts/porto-narrows-ripensato-2026-12-27.md. Otto tavole nuove generate, in attesa del suo parere: https://claude.ai/artifact/YNqbRJZ6Fr5D9YqGL52yqE. Altre otto, chieste da lui, con pianta misurata: https://claude.ai/artifact/Y8Vx1Eh6oABQAdMAVChJFY. Regola aggiunta (D-075): niente oggetti a caso o sul percorso. Valerio approva altre cinque tavole del porto (10,75 crediti), da generare dopo che ha visto la camminata nel modello grigio: https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q. Generate le ultime cinque tavole del porto: https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

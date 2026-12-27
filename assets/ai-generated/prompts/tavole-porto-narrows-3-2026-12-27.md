@@ -83,3 +83,16 @@ Bottom right: relaxed carry, right arm hanging at the side, wrist soft, fingers 
 
 Exact anatomy: four fingers and one thumb on every hand, three joints per finger, natural pressure of the skin against the wrapping, light veins, clean short nails. Flat soft even light, no hard shadows, true colours, photographic realism. No face, no whole body, no gloves, no text, no letters, no numbers, no arrows, no logos, no watermark, no outlines.
 ```
+
+## Risultati
+
+Pagina: https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh. Originali nella cartella condivisa `porto-narrows/tavola3-*.png` e `wren/tavole-definitive/8b-presa.png`. Spesa 11 crediti, saldo 109,42. In attesa del parere di Valerio.
+
+| Tavola | Job | Da correggere nel modello |
+|---|---|---|
+| 1 Dall'alto | `e0b2f6c3-076d-4d0b-9322-1f1533c9e907` | casetta di troppo accanto al ponte; banchi sotto gli archi |
+| 2 Parte bassa | `3075bc47-eaf5-4f0d-a6de-90810e1adc79` | botti e banchi fuori dal passaggio |
+| 3 Parte alta | `1f8bf67e-9611-4de2-b358-0d4ed29e425d` | allargare il foro dell'arco per il sole al centro |
+| 4 Interni | `3ed5cfa1-757f-4ed2-a0ca-26a745de12c0` | niente vetri alle finestre, solo ante |
+| 5 Confini | `d5adc11d-cd35-4343-9e3c-6824ab6b770e` | sbarra del portone dall'altro lato; massi irregolari e senza varchi |
+| 6 Presa sulla spada | `0580a0bd-a018-4478-88ab-a6b841b33390` | a due mani l'impugnatura è più lunga del vero: la sinistra si appoggia sul pomolo |
