@@ -59,7 +59,8 @@ func test_flames_and_chimney_smoke_are_gone_before_they_stop_being_drawn() -> vo
 	assert_float(smoke._shown).is_less(0.02)
 	assert_float(smoke._look.get_shader_parameter("density")).is_less(0.02)
 	camera.global_position.z = 20.0
-	fire._process(0.0)
+	# A fire out of sight looks for the camera only every LOOK_AGAIN seconds.
+	fire._process(HearthFire.LOOK_AGAIN)
 	smoke._process(1.0)
 	assert_float(fire._flame.scale.x / fire._box.x).is_equal_approx(1.0, 0.001)
 	assert_float(smoke._look.get_shader_parameter("density")).is_equal(ChimneySmoke.DENSITY)

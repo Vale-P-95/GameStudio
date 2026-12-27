@@ -30,6 +30,11 @@ SAME_FIRE = 0.75
 FEW = 8
 # Height of the flames over a bed that had none, by the width of the bed, and its limits (m).
 RISE, LOW, HIGH = 0.45, 0.13, 0.32
+# No fire indoors stands taller than this (m).
+TALLEST = 0.45
+# A pot over the middle of the coals (within OVER metres), with a gap below it, stops the flames:
+# their tongues rise LICK times the height of the fire.
+OVER, GAP, LICK = 0.12, 0.08, 1.35
 
 
 def shells(faces, where):
@@ -66,14 +71,15 @@ def beds(boxes):
 
 
 def look(path, darken):
-    """The beds of coals and the glowing panes of a room; darkens the panes when asked."""
-    model, coals, panes = Model(path), [], []
+    """The beds of coals, the glowing panes and all points of a room; darkens the panes if asked."""
+    model, coals, panes, points = Model(path), [], [], []
     names = [stuff["name"] for stuff in model.head["materials"]]
     for node in model.head["nodes"]:
         if "mesh" not in node:
             continue
         for part in model.head["meshes"][node["mesh"]]["primitives"]:
             data = part["attributes"]
+            points.append(model.read(data["POSITION"]))
             if "Glow" not in names[part["material"]] or "TEXCOORD_1" not in data:
                 continue
             where, kind = model.read(data["POSITION"]), model.read(data["TEXCOORD_1"])[:, 0]
@@ -102,7 +108,16 @@ def look(path, darken):
                 raw[own, :3] = (raw[own, :3] * 0.12).astype(raw.dtype)
     if darken and panes:
         model.save()
-    return beds(coals), panes
+    return beds(coals), panes, np.concatenate(points)
+
+
+def under_pot(tall, foot, points):
+    """Height of a fire at `foot` that would be `tall`, kept below the pot that hangs over it."""
+    above = points[np.hypot(points[:, 0] - foot[0], points[:, 2] - foot[2]) < OVER][:, 1] - foot[1]
+    # What rises from the bed without a gap is its wood.
+    above = np.concatenate([[0.0], np.sort(above[above > 0.0])])
+    hung = above[1:][np.diff(above) > GAP]
+    return min(tall, TALLEST, max(hung[0] / LICK, LOW) if len(hung) else TALLEST)
 
 
 def nearest(fire, coals):
@@ -117,7 +132,7 @@ def nearest(fire, coals):
     return best
 
 
-def light(room, coals, panes):
+def light(room, coals, panes, points):
     """Gives the fires of a room their measures; returns how many it added or changed."""
     fires, before = room.setdefault("fires", []), json.dumps(room.get("fires", []))
     whole = [bed for bed in coals if bed[2] >= FEW]
@@ -146,7 +161,7 @@ def light(room, coals, panes):
             else:
                 wide *= 0.6
             fire["pos"] = [round(float(value), 3) for value in fire["pos"]]
-            tall = max(fire["size"][1] * 1.15, 0.12)
+            tall = under_pot(max(fire["size"][1] * 1.15, 0.12), fire["pos"], points)
             fire["flame"] = [round(float(value), 2) for value in (wide, tall, deep)]
             fire["size"] = [round(float(value), 3) for value in fire["size"]]
     for low, high, wide, tall, yaw in panes:
@@ -173,8 +188,8 @@ def main():
     book = ROOMS / "interiors.json"
     data, changed = json.loads(book.read_text()), []
     for name, room in sorted(data["rooms"].items()):
-        coals, panes = look(ROOMS / name / f"{name}.glb", not check)
-        if light(room, coals, panes):
+        coals, panes, points = look(ROOMS / name / f"{name}.glb", not check)
+        if light(room, coals, panes, points):
             changed.append(name)
             print(name, len(room["fires"]), "fires", len(panes), "panes")
     if not check and changed:

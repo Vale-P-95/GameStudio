@@ -95,10 +95,10 @@ void fragment() {
 			if (heat <= 0.0) {
 				continue;
 			}
-			float ramp = clamp(heat * 1.55 * (1.0 - 0.45 * p.y), 0.0, 1.0);
+			float ramp = clamp(heat * 1.3 * (1.0 - 0.55 * p.y), 0.0, 1.0);
 			ramp = mix(ramp, (floor(ramp * 4.0) + smoothstep(0.25, 0.75, fract(ramp * 4.0))) / 4.0, painted);
 			vec3 col = mix(edge_color, body_color, smoothstep(0.04, 0.40, ramp));
-			col = mix(col, core_color, smoothstep(0.42, 0.92, ramp));
+			col = mix(col, core_color, smoothstep(0.50, 1.0, ramp));
 			float drop = 1.0 - exp(-smoothstep(0.0, 0.16, heat) * mix(0.55, 1.0, ramp) * thick * metres);
 			light += (1.0 - cover) * drop * col * mix(0.60, 1.15, ramp);
 			cover += (1.0 - cover) * drop;
