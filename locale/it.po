@@ -2177,6 +2177,12 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "Il Floe"
 
+msgid "UI.TRAVEL.LAND.WYRMCREST"
+msgstr "Castello di Wyrmcrest"
+
+msgid "UI.TRAVEL.LAND.WYRMCREST_DEEP"
+msgstr "Sentina di Wyrmcrest"
+
 msgid "UI.TRAVEL.LAND.NARROWS"
 msgstr "I Narrows"
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn28otjjtj8n0"
-path.bptc="res://.godot/imported/hp_paving_albedo_height.webp-a0b00d90f0dfdf9453912c5874d8075a.bptc.ctex"
+path.s3tc="res://.godot/imported/hp_paving_albedo_height.webp-a0b00d90f0dfdf9453912c5874d8075a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/ground/hollow_plains/hp_paving_albedo_height.webp"
-dest_files=["res://.godot/imported/hp_paving_albedo_height.webp-a0b00d90f0dfdf9453912c5874d8075a.bptc.ctex"]
+dest_files=["res://.godot/imported/hp_paving_albedo_height.webp-a0b00d90f0dfdf9453912c5874d8075a.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

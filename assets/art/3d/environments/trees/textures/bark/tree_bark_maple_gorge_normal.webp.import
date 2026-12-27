@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bu5xju8jqp5c2"
-path.bptc="res://.godot/imported/tree_bark_maple_gorge_normal.webp-078427ecc89cc4d8226e199e83624d45.bptc.ctex"
+path.s3tc="res://.godot/imported/tree_bark_maple_gorge_normal.webp-078427ecc89cc4d8226e199e83624d45.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/3d/environments/trees/textures/bark/tree_bark_maple_gorge_normal.webp"
-dest_files=["res://.godot/imported/tree_bark_maple_gorge_normal.webp-078427ecc89cc4d8226e199e83624d45.bptc.ctex"]
+dest_files=["res://.godot/imported/tree_bark_maple_gorge_normal.webp-078427ecc89cc4d8226e199e83624d45.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

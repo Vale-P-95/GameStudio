@@ -41,40 +41,40 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_navycloth": {
+"M_cord": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
 },
 "M_jadecloth": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/jadecloth.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/jadecloth.tres"
 },
-"M_cord": {
+"M_jadesilk": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
-},
-"M_palerope": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/palerope.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/palerope.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
 },
 "M_mossreed": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/mossreed.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/mossreed.tres"
 },
+"M_navycloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
+},
+"M_palerope": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/palerope.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/palerope.tres"
+},
 "M_reed": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/reed.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/reed.tres"
-},
-"M_jadesilk": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
 },
 "M_slate": {
 "use_external/enabled": true,

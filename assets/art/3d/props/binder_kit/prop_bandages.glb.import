@@ -41,15 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_linen": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/linen.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/linen.tres"
-},
 "M_hemp": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/hemp.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/hemp.tres"
+},
+"M_linen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/linen.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/linen.tres"
 }
 }
 }
