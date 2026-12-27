@@ -142,6 +142,30 @@ func test_the_twin_of_a_plain_paint_has_all_its_values() -> void:
 		assert_array(names).contains([String(value)])
 
 
+func test_the_twin_takes_what_changed_in_its_paint() -> void:
+	var blend: LevelBlend = auto_free(LevelBlend.new())
+	var paint := ShaderMaterial.new()
+	paint.shader = Shader.new()
+	paint.shader.code = (
+		"shader_type spatial; uniform float wet; uniform vec3 spots[2]; "
+		+ "void fragment() { ALBEDO = spots[0] * wet; }"
+	)
+	var spots: Array[Vector3] = [Vector3.ZERO, Vector3.ONE]
+	paint.set_shader_parameter("wet", 0.2)
+	paint.set_shader_parameter("spots", spots)
+	var twin := blend.twin_of(paint) as ShaderMaterial
+	assert_float(twin.get_shader_parameter("wet")).is_equal_approx(0.2, 0.0001)
+	spots[0] = Vector3.UP
+	paint.set_shader_parameter("wet", 0.9)
+	paint.set_shader_parameter("spots", spots)
+	assert_object(blend.twin_of(paint)).is_same(twin)
+	assert_float(twin.get_shader_parameter("wet")).is_equal_approx(0.9, 0.0001)
+	assert_vector(twin.get_shader_parameter("spots")[0]).is_equal(Vector3.UP)
+	paint.set_shader_parameter("wet", null)
+	blend.twin_of(paint)
+	assert_that(twin.get_shader_parameter("wet")).is_null()
+
+
 func _level(begin: float, end: float, at := Vector3.ZERO) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.mesh = BoxMesh.new()

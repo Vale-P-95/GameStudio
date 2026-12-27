@@ -19,8 +19,11 @@ const MEADOW_SHADER := "res://assets/art/shaders/meadow_grass.gdshader"
 ## Cells refilled in one frame while the viewer walks.
 const CELLS_PER_FRAME := 2
 ## Time all the rings of a land share in one frame to fill cells while the viewer walks
-## (microseconds). A longer queue means a start or a jump, and is filled at full pace.
+## (microseconds). A cell that does not fit waits half filled, out of sight, for the next frame.
+## A longer queue means a start or a jump, and is filled at full pace.
 const FRAME_BUDGET_USEC := 3000
+## Patches laid between two looks at the clock.
+const PATCHES_PER_LOOK := 4
 ## Farthest a blade can stand from the centre of its cell, against the side of the cell.
 const CELL_RADIUS := 1.0
 const COLOUR_KEYS := {
@@ -45,11 +48,26 @@ var _meshes: Dictionary[String, Mesh] = {}
 var _cells: Dictionary[Vector2i, Node3D] = {}
 var _spare: Array[Node3D] = []
 var _waiting: Array[Vector2i] = []
+## The cell being filled, null when there is none.
+var _filling: Filling
 var _center := Vector2i(1 << 20, 0)
 var _zones: LandZones
 var _patches := FastNoiseLite.new()
 ## Height of the grass by clump, handed to the patches while LightInMatter is on; null when off.
 var _meadow: MeadowMap
+
+
+## A cell on its way: what is needed to go on laying its patches from where they stopped.
+class Filling:
+	var cell: Vector2i
+	var holder: Node3D
+	var origin: Vector3
+	var rng := RandomNumberGenerator.new()
+	## The next patch to lay, out of `per_cell`.
+	var next := 0
+	## For each kind of patch: where it is drawn, and how many are laid.
+	var parts: Dictionary[String, MultiMesh] = {}
+	var counts: Dictionary[String, int] = {}
 
 
 ## `spec`: cell (m), reach (cells on each side), per_cell (patches), kinds (names of
@@ -178,12 +196,14 @@ func _process(_delta: float) -> void:
 		_budget_frame = frame
 		_budget_spent = 0
 	for i in CELLS_PER_FRAME:
-		if walking and _budget_spent >= FRAME_BUDGET_USEC:
+		var left := FRAME_BUDGET_USEC - _budget_spent
+		if walking and left <= 0:
 			return
 		var start := Time.get_ticks_usec()
-		if not _fill_next():
-			return
+		var goes_on := _fill_next(start + left if walking else 0)
 		_budget_spent += Time.get_ticks_usec() - start
+		if not goes_on:
+			return
 
 
 ## Moves the square of cells so that it is centred on `viewer`; new cells wait their turn.
@@ -197,11 +217,15 @@ func follow(viewer: Vector3) -> void:
 			_cells[cell].hide()
 			_spare.append(_cells[cell])
 			_cells.erase(cell)
+	if _filling != null and not _in_reach(_filling.cell):
+		_spare.append(_filling.holder)
+		_filling = null
 	_waiting.clear()
 	for dx in range(-_reach, _reach + 1):
 		for dz in range(-_reach, _reach + 1):
 			var cell := center + Vector2i(dx, dz)
-			if _in_reach(cell) and not _cells.has(cell):
+			var is_begun := _filling != null and _filling.cell == cell
+			if _in_reach(cell) and not _cells.has(cell) and not is_begun:
 				_waiting.append(cell)
 	# The nearest cells come last in the list and are taken first.
 	_waiting.sort_custom(
@@ -253,14 +277,23 @@ func _in_reach(cell: Vector2i) -> bool:
 	return (cell - _center).length() <= _reach + 0.7
 
 
-func _fill_next() -> bool:
-	if _waiting.is_empty():
+## Fills the next cell, or goes on with the one begun, until the clock says `stop` (microseconds;
+## 0: to its end). False when there is nothing left to do now.
+func _fill_next(stop := 0) -> bool:
+	if _filling == null:
+		if _waiting.is_empty():
+			return false
+		_filling = _begin(_waiting.pop_back())
+	if not _lay_patches(_filling, stop):
 		return false
-	var cell: Vector2i = _waiting.pop_back()
-	var holder: Node3D = _spare.pop_back() if _spare else _new_holder()
-	_fill(holder, cell)
-	holder.show()
-	_cells[cell] = holder
+	var done := _filling
+	_filling = null
+	for part: MultiMeshInstance3D in done.holder.get_children():
+		var used: int = done.counts.get(String(part.name), 0)
+		part.multimesh.visible_instance_count = used
+		part.visible = used > 0
+	done.holder.show()
+	_cells[done.cell] = done.holder
 	return true
 
 
@@ -282,6 +315,7 @@ func _new_holder() -> Node3D:
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_limit_range(part)
 		holder.add_child(part)
+	holder.hide()
 	add_child(holder)
 	return holder
 
@@ -303,19 +337,35 @@ func _limit_range(part: MultiMeshInstance3D) -> void:
 	part.set_meta(DrawDistance.DONE, true)
 
 
-func _fill(holder: Node3D, cell: Vector2i) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(cell) + int(_spec.get("seed", 1))
+func _begin(cell: Vector2i) -> Filling:
+	var filling := Filling.new()
+	filling.cell = cell
+	filling.holder = _spare.pop_back() if _spare else _new_holder()
+	filling.rng.seed = hash(cell) + int(_spec.get("seed", 1))
 	var corner := Vector2(cell) * _cell
 	var height := float(_height_source.call(corner.x, corner.y))
 	# The corner of a cell on the rim of the land has no ground: its height is not a number.
-	var origin := Vector3(corner.x, height if is_finite(height) else 0.0, corner.y)
-	holder.position = origin
+	filling.origin = Vector3(corner.x, height if is_finite(height) else 0.0, corner.y)
+	filling.holder.position = filling.origin
+	for part: MultiMeshInstance3D in filling.holder.get_children():
+		filling.parts[String(part.name)] = part.multimesh
+	return filling
+
+
+## Lays the patches of a cell until its end (true) or until the clock says `stop` (false).
+func _lay_patches(filling: Filling, stop: int) -> bool:
+	var rng := filling.rng
+	var corner := Vector2(filling.cell) * _cell
 	var limits: Array = _spec["scale"]
-	var counts: Dictionary[String, int] = {}
-	var side := int(ceil(sqrt(float(_spec["per_cell"]))))
+	var total := int(_spec["per_cell"])
+	var is_litter: bool = _spec.get("litter", false)
+	var side := int(ceil(sqrt(float(total))))
 	var step := _cell / side
-	for i in int(_spec["per_cell"]):
+	while filling.next < total:
+		var i := filling.next
+		if stop > 0 and i % PATCHES_PER_LOOK == 0 and Time.get_ticks_usec() >= stop:
+			return false
+		filling.next += 1
 		# A jittered grid covers the ground evenly, without holes or heaps.
 		var x := corner.x + (i % side + rng.randf()) * step
 		var z := corner.y + (floorf(float(i) / side) + rng.randf()) * step
@@ -329,24 +379,20 @@ func _fill(holder: Node3D, cell: Vector2i) -> void:
 		var pick := clampi(
 			int((clump + (spread - 0.5) * 0.25) * _kinds.size()), 0, _kinds.size() - 1
 		)
-		if _spec.get("litter", false):
+		if is_litter:
 			pick = rng.randi() % _kinds.size()
 		else:
 			size *= (0.75 + 0.5 * clump) * (0.45 + 0.55 * share)
 		var key := _kinds[pick]
-		var multi := (holder.get_node(key) as MultiMeshInstance3D).multimesh
-		var count: int = counts.get(key, 0)
-		multi.set_instance_transform(count, _lay(x, z, turn, size, origin))
+		var count: int = filling.counts.get(key, 0)
+		filling.parts[key].set_instance_transform(count, _lay(x, z, turn, size, filling.origin))
 		var tint := _zones.tint_at(x, z) if _zones != null else Color.WHITE
 		var custom := tint.srgb_to_linear()
 		if _meadow != null:
 			custom.a = _meadow.top(clump, share)
-		multi.set_instance_custom_data(count, custom)
-		counts[key] = count + 1
-	for part: MultiMeshInstance3D in holder.get_children():
-		var used: int = counts.get(String(part.name), 0)
-		part.multimesh.visible_instance_count = used
-		part.visible = used > 0
+		filling.parts[key].set_instance_custom_data(count, custom)
+		filling.counts[key] = count + 1
+	return true
 
 
 ## A patch lies on the slope of the ground: a metre of flat mesh would float on a hill. Next to

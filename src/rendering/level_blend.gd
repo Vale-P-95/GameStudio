@@ -83,6 +83,8 @@ var _waiting: Array[Node] = []
 ## Paints that leave out pixels, by the paint they stand for, and their shaders by code.
 var _twins: Dictionary[Material, ShaderMaterial] = {}
 var _shaders: Dictionary[String, Shader] = {}
+## Names of the values of each shader: to list them is slow.
+var _uniforms: Dictionary[Shader, Array] = {}
 ## Pairs of twin and kind of mesh already drawn once.
 var _warmed: Dictionary[String, bool] = {}
 ## How many changes wear the twins of a shared mesh right now.
@@ -611,13 +613,12 @@ func twin_of(material: Material) -> Material:
 	if material is BaseMaterial3D:
 		var values := TwinCode.values_of(material as BaseMaterial3D)
 		for key in values:
-			twin.set_shader_parameter(key, values[key])
+			_hand_over(twin, key, values[key])
 		return twin
 	var painted := material as ShaderMaterial
-	for uniform: Dictionary in painted.shader.get_shader_uniform_list():
-		var key: String = uniform["name"]
+	for key: StringName in _uniforms_of(painted.shader):
 		var value: Variant = painted.get_shader_parameter(key)
-		twin.set_shader_parameter(key, value)
+		_hand_over(twin, key, value)
 		if value == null:
 			# A picture lent by its number (the ground array on the ice of the Floe) is known to
 			# the renderer alone.
@@ -625,6 +626,23 @@ func twin_of(material: Material) -> Material:
 			if value is RID:
 				RenderingServer.material_set_param(twin.get_rid(), key, value)
 	return twin
+
+
+## Gives a value to a twin only when it is a new one: each value written, even the same, makes the
+## renderer prepare the whole paint again.
+static func _hand_over(twin: ShaderMaterial, key: StringName, value: Variant) -> void:
+	# A list is shared, not copied: changed in place, it would look the same as before.
+	if typeof(value) < TYPE_ARRAY and is_same(twin.get_shader_parameter(key), value):
+		return
+	twin.set_shader_parameter(key, value)
+
+
+func _uniforms_of(shader: Shader) -> Array:
+	if not _uniforms.has(shader):
+		_uniforms[shader] = shader.get_shader_uniform_list().map(
+			func(uniform: Dictionary) -> StringName: return uniform["name"]
+		)
+	return _uniforms[shader]
 
 
 ## Paints that share a code share the shader too: each one is compiled once.

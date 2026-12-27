@@ -83,6 +83,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Luce che scivola nei momenti della trama | inventata | in uso | sole, cielo e pioggia non cambiano più in un fotogramma | [scheda](#luce-che-scivola-nei-momenti-della-trama) |
 | Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
+| Erba seminata a fette | inventata | in uso | nessun fotogramma oltre il limite di 3 ms, stessi ciuffi; millisecondi sul PC da misurare | [scheda](#erba-seminata-a-fette) |
+| Caccia agli scatti script per script | inventata | in uso | dice quale script ha rallentato ogni fotogramma, anche senza scheda video | [scheda](#caccia-agli-scatti-script-per-script) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
 | Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; circa 1,2 ms in meno alle Pianure | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
 | Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
@@ -380,6 +382,25 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** ciuffi saltati: 0,05% di punti diversi nell'immagine, millisecondi non misurati (PR 560). Fili coricati: nessuna misura annotata.
 - **Limiti:** il guadagno in millisecondi non è noto.
 - **Dove sta:** `assets/art/shaders/storybook_grass.gdshader`, `src/levels/dressing/grass_ring.gd`.
+
+### Erba seminata a fette
+- **Stato:** in uso in tutte le terre; misura sul PC da fare.
+- **Problema:** camminando, l'erba attorno a Wren si semina a celle. Il limite di 3 ms per fotogramma si guardava solo a cella finita, e una cella da 32 m ne chiede 5-8: dove più anelli cambiano cella insieme, come all'ingresso del borgo delle Pianure, il gioco scattava (E-255).
+- **Come funziona:** una cella si può lasciare a metà e riprendere al fotogramma dopo. L'orologio si guarda ogni quattro ciuffi. La cella resta nascosta finché non è piena, e nasce dove i fili sono ancora coricati dalla dissolvenza. I ciuffi sono gli stessi, uno per uno, perché il sorteggio riprende da dove era rimasto.
+- **Come si usa:** da solo. `FRAME_BUDGET_USEC` è il tempo per fotogramma, comune a tutti gli anelli.
+- **Misurato:** nel cloud, senza scheda video, corsa verso il borgo e passo verso il pascolo: fotogramma peggiore dell'erba da 7,1-8,5 a 3,4 ms; p99 di tutto il fotogramma da 9,0 a 7,5 ms e da 8,2 a 7,1. Media uguale: il lavoro è lo stesso, distribuito meglio.
+- **Limiti:** le celle nuove si completano qualche fotogramma più tardi.
+- **Provato insieme:** `LevelBlend` riscrive nelle vernici dei cambi solo i valori davvero cambiati: otto cambi nello stesso fotogramma da 3,3 a 1,4 ms.
+- **Dove sta:** `src/levels/dressing/grass_ring.gd`, `src/rendering/level_blend.gd`; test `tests/unit/levels/test_grass_ring.gd`.
+
+### Caccia agli scatti script per script
+- **Stato:** in uso.
+- **Problema:** le misure dicevano dove il gioco scattava, non chi lo faceva scattare.
+- **Come funziona:** Wren corre lungo un sentiero della terra con comandi, armi e interfaccia. Lo strumento chiama al posto del motore il lavoro di ogni script e lo cronometra: ogni fotogramma lento esce con i nomi. Elenca anche le vernici comparse dopo il caricamento, che la scheda video dovrebbe preparare durante il cammino.
+- **Come si usa:** le parole sono in testa a `tools/godot/hitch_hunt.gd`. Sul PC con `whole` misura il gioco com'è (media, p95, p99, peggiore, memoria video, programmi preparati); con `--headless --fixed-fps 60` funziona nel cloud e misura solo gli script.
+- **Trovato:** nelle Pianure animali, attrezzi e suoni di lavoro dei paesani non superano 1,6 ms, e camminando non compare nessuna vernice nuova: non erano loro la causa.
+- **Limiti:** nel cloud mancano disegno e invio alla scheda. `LevelBlend` senza scheda scrive le sue vernici al primo cambio e non in caricamento, quindi la prima volta sembra più lento di quanto è. La terra intera su scheda video simulata (lavapipe) supera i 12 GB di memoria: scartata.
+- **Dove sta:** `tools/godot/hitch_hunt.gd`, `tools/godot/hitch_hunt.tscn`.
 
 ### Terreno: un passaggio dove il suolo è uniforme
 - **Stato:** in uso.

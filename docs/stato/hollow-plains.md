@@ -33,7 +33,8 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Problemi aperti
 - Ombra che manca con antialiasing 2x: la PR 720 dice di non unire prima di averla corretta.
-- Restano rari fotogrammi oltre 33 ms; lampi di luce segnalati e mai riprodotti.
+- **Scatto all'ingresso del borgo (27/12):** trovata la causa, l'erba che si semina attorno a Wren (E-255); corretto a parità di erba ([tecnica](../TECNICHE.md#erba-seminata-a-fette)), misura prima e dopo sul PC da fare. Restano nella luce del giorno punte da 2-3 ms cinque volte al secondo.
+- Lampi di luce segnalati e mai riprodotti.
 - Il tunnel non porta ancora alla piazza; colori e luce più piatti della tavola.
 - Millisecondi di mura e fontana non misurati sulla 1660 Super.
 
