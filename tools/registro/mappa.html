@@ -11,6 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,syste
 header{background:var(--sea);color:#fff;padding:28px max(4vw,16px) 0}header>*,main>*{max-width:1240px;margin-inline:auto}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin-block:0 10px;font-weight:800}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}h3{font-size:18px;margin:0 0 8px}p{margin:0 0 12px}ul{margin:0;padding-inline-start:20px}
+li small{color:var(--mid);font-size:14px;margin-inline-start:8px}li.fatto::marker{content:'✓ ';color:var(--mid);font-weight:700}li.in-corso::marker{content:'● ';color:var(--go)}li.in-corso small{color:var(--go);font-weight:600}
 #ora{display:flex;flex-wrap:wrap;gap:4px 12px;margin-block:0 8px}#ora b{color:var(--sand)}
 #rotta{display:block;width:100%;overflow:visible}#rotta text{fill:#fff;text-anchor:middle;font-family:inherit;stroke:var(--sea);stroke-width:6;stroke-linejoin:round;paint-order:stroke}#rotta [aria-pressed=true] text,#rotta [role=button]:hover text{stroke:var(--lit)}
 #rotta [role=button]{cursor:pointer;outline:none}#rotta .campo{fill:transparent}#rotta [aria-pressed=true] .campo{fill:var(--lit)}
@@ -64,7 +65,10 @@ a{color:inherit;text-underline-offset:3px}.fasi{display:flex;flex-wrap:wrap;gap:
     return el;
   };
   const filone = v => D.corsie.find(c => c.nome === v.corsia).filone;
-  const lista = passi => h('ul', {}, ...passi.map(p => h('li', {}, p)));
+  const lista = passi => h('ul', {}, ...passi.map(p => {
+    const q = typeof p === 'string' ? { testo: p } : p;
+    return h('li', q.stato ? { class: q.stato.replace(' ', '-') } : {}, q.link ? h('a', { href: q.link }, q.testo) : q.testo, q.stato ? h('small', {}, q.stato) : null);
+  }));
 
   const rotta = () => {
     const largo = svg.clientWidth, alto = largo < 820, attiva = D.voci.find(v => v.id === voce);

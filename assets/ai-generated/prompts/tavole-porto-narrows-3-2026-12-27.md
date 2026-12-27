@@ -86,7 +86,7 @@ Exact anatomy: four fingers and one thumb on every hand, three joints per finger
 
 ## Risultati
 
-Pagina: https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh. Originali nella cartella condivisa `porto-narrows/tavola3-*.png` e `wren/tavole-definitive/8b-presa.png`. Spesa 11 crediti, saldo 109,42. In attesa del parere di Valerio.
+Pagina: https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh. Originali nella cartella condivisa `porto-narrows/tavola3-*.png` e `wren/tavole-definitive/8b-presa.png`. Spesa 11 crediti, saldo 109,42. Tavole 1-5 approvate da Valerio il 27/12/2026. La 6 no: polso innaturale a sinistra e manico troppo lungo a due mani.
 
 | Tavola | Job | Da correggere nel modello |
 |---|---|---|

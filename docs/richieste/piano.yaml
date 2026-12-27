@@ -4,25 +4,26 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-028
-  testo: Pronte le ultime tavole del porto e Wren in movimento. Aspettano il parere di Valerio, poi arriva il piano finale da approvare.
+  testo: Porto approvato, ventuno tavole. Restano la presa sulla spada, da rifare partendo da un modello, e i video per scegliere la telecamera.
 
 fasi:
   - nome: Stile e concept
     ambiente:
       titolo: Concept del porto
       passi:
-        - Otto tavole che abbiamo già, ridisegnate nello stile scelto
+        - {testo: Ventuno tavole del porto nuovo, approvate, stato: fatto, link: "https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh"}
+        - {testo: Porto in modello grigio e camminata di prova, stato: fatto, link: "https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q"}
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
       titolo: Concept di Wren
       passi:
-        - Sette giochi di riferimento uniti in uno stile solo
-        - Accordo su tavole, testi e spesa, a tappe
-        - Cinque modelli di immagine a parità di prompt, voto alla cieca
-        - Tre prove di stile con il modello vincente
-        - Bozze del vestito e quattro sagome di spada
-        - Tre distanze di telecamera provate in grigio
+        - {testo: Sette giochi di riferimento uniti in uno stile solo, stato: fatto}
+        - {testo: Cinque modelli di immagine a confronto, stato: fatto, link: "https://claude.ai/artifact/SMEnP4ZHHhan9yWWpVxbM3"}
+        - {testo: "Volto, vestito e spada scelti", stato: fatto}
+        - {testo: "Camminata, corsa e salto disegnati", stato: fatto, link: "https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV"}
+        - {testo: Presa sulla spada da rifare, stato: in corso}
+        - {testo: Telecamera dietro la spalla provata in grigio, stato: in corso}
         - Pelle e occhi, i nostri contro Human Shaders
     cancello: Scegli lo stile del gioco e i concept di ambiente e Wren
     ricevi: Le tre prove di stile affiancate, sullo stesso Wren e sullo stesso scorcio del porto
@@ -37,9 +38,8 @@ fasi:
     wren:
       titolo: Tavole definitive
       passi:
-        - Corpo, volto, dettagli del volto, capelli
-        - Mani e piedi, vestito, costruzione del vestito
-        - Spada con materiali, giunture e usura
+        - {testo: "Corpo, volto e capelli", stato: fatto, link: "https://claude.ai/artifact/1Y9ti7GVnNKs4GNh9cxiAR"}
+        - {testo: "Mani, piedi, vestito e spada", stato: fatto, link: "https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ"}
     cancello: È questo il livello che vuoi ovunque?
     ricevi: Una build da provare sul PC e le foto prima e dopo
 
