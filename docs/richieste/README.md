@@ -21,7 +21,7 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | --- | --- | --- | --- |
 | R-018 | [Fermare o no i test sul PC](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Risposta: no, i test continuano. Servono come base di confronto. | Risposta motivata | [prova 1](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) |
 
-## Chiesto, da approvare (20)
+## Chiesto, da approvare (21)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
@@ -40,11 +40,12 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-013 | [Tester automatici veloci](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Giro lampo sotto i 2 minuti, giro di The Narrows sotto i 10<br>Ritrovano i difetti inseriti apposta |  |
 | R-014 | [Wren: stile, tavole e modello 3D](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. | Stile, vestito e spada scelti da Valerio<br>Otto tavole definitive approvate<br>Modello in Godot sovrapponibile alle tavole, vista per vista, con le soglie scritte prima |  |
 | R-015 | [Wren: scheletro e animazioni](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Il piede a terra scivola meno di 2 cm<br>Braccia e gambe tengono almeno il 90% del volume nelle pose estreme<br>La ripresa in Godot coincide con quella di Blender<br>Valerio approva il video rallentato da quattro lati |  |
-| R-019 | [Partire da The Narrows, il porto, con viaggio in barca o via terra](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-115bb21f-9539)<br>Cambia l'ordine di lavoro, non la storia: The Narrows resta il capitolo 10. Stillmere viene dopo. | The Narrows supera i cinque cancelli del piano<br>Si parte e si torna in barca e via terra senza perdere salvataggio, oggetti o posizione |  |
+| R-019 | [Partire da The Narrows, il porto, con viaggio in barca o via terra](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-115bb21f-9539)<br>Angolo campione portato da 60 × 60 a 100 × 100 metri su sua richiesta (commento e9d5a21a-87d0). | The Narrows supera i cinque cancelli del piano<br>Si parte e si torna in barca e via terra senza perdere salvataggio, oggetti o posizione |  |
 | R-020 | [Una spada originale come arma di base](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-738d7e66-794d)<br>Sostituisce la pertica da barcaiolo proposta da Claude. | Valerio sceglie la sagoma fra quattro bozze<br>Valerio approva la tavola definitiva<br>La spada è in mano a Wren nel gioco, con colpo leggero e pesante |  |
 | R-021 | [Miglior metodo possibile per le animazioni](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-a40d9291-9110)<br>Metodo scritto nella scheda Wren del piano: movimento umano vero come base, rifinitura a mano, prova in gioco. Completa la R-015. | Metodo scritto e approvato da Valerio<br>La camminata di Wren passa tutti gli otto passi |  |
 | R-022 | [Ottimizzare come uno studio e inventare tecniche nuove per Godot](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-ebbb4262-0c68)<br>Elenco e ordine delle tecniche nel piano, voce O-01. | The Narrows sotto i 16,7 ms in QHD sul PC di Valerio, con Wren in scena<br>Ogni tecnica nuova ha una misura e una scheda in docs/TECNICHE.md |  |
 | R-023 | [Creature da parte, solo ambiente e protagonista](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-395c3540-c40b)<br>I colpi di Wren si provano su un manichino. | Nessun lavoro sulle creature finché Valerio non le riprende |  |
+| R-024 | [Decidere prima lo stile grafico e i concept, senza trama](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-90816e05-370e)<br>È il cancello 0 del piano. | Valerio sceglie lo stile grafico fra le prove<br>Valerio approva i concept di molo, case, stanza e scogliera<br>Valerio approva i concept di Wren, vestito e spada |  |
 
 ## Proposto da Claude (11)
 
@@ -53,7 +54,7 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | O-01 | [Budget di millisecondi e memoria per corsia](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Ogni PR dichiara costo prima e dopo<br>Nessuna unione oltre il tetto della corsia |  |
 | O-02 | [Angolo campione di 60 x 60 m](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Valerio lo indica come livello da estendere |  |
 | O-03 | [Punti di riferimento e orientamento senza segnalini](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Da ogni incrocio si vede almeno un punto di riferimento |  |
-| O-04 | [Primo quarto d'ora completo](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Arrivo, scoperta, incontro e ricompensa giocabili senza interruzioni |  |
+| O-04 | [Dieci minuti piacevoli da esplorare](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Arrivo, salita, vista e scoperta percorribili senza interruzioni |  |
 | O-05 | [Sensazione dei comandi e telecamera](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Valerio approva risposta, peso e impatto nella prova guidata |  |
 | O-06 | [Vita del villaggio](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Ogni abitante ha un mestiere, un orario e una reazione a Wren |  |
 | O-07 | [Foto prima e dopo da 12 punti fissi](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Le 12 foto si rifanno con un comando, a ogni cancello |  |

@@ -405,7 +405,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Cambia l'ordine di lavoro, non la storia: The Narrows resta il capitolo 10. Stillmere viene dopo.
+      Angolo campione portato da 60 × 60 a 100 × 100 metri su sua richiesta (commento e9d5a21a-87d0).
 
   - id: R-020
     titolo: Una spada originale come arma di base
@@ -495,6 +495,26 @@ voci:
     note: >-
       I colpi di Wren si provano su un manichino.
 
+  - id: R-024
+    titolo: Decidere prima lo stile grafico e i concept, senza trama
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-90816e05-370e
+    richiesta: >-
+      Altra cosa: per il momento cic oncentriamo solo su ambiente di gioco, protagonista e animazioni. Niente riferimenti alla trama. Ciò che va deciso in questa fase è lo stile grafico del gioco e quindi i vari concept design di ambienti e protagonsita.
+    fatto_quando:
+      - Valerio sceglie lo stile grafico fra le prove
+      - Valerio approva i concept di molo, case, stanza e scogliera
+      - Valerio approva i concept di Wren, vestito e spada
+    stato: chiesto
+    corsia: Direzione artistica
+    fasi:
+      - 0
+    pr: []
+    prove: []
+    note: >-
+      È il cancello 0 del piano.
+
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
     origine: Claude
@@ -539,12 +559,12 @@ voci:
     prove: []
 
   - id: O-04
-    titolo: Primo quarto d'ora completo
+    titolo: Dieci minuti piacevoli da esplorare
     origine: Claude
     data: '2026-12-27'
     fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
     fatto_quando:
-      - Arrivo, scoperta, incontro e ricompensa giocabili senza interruzioni
+      - Arrivo, salita, vista e scoperta percorribili senza interruzioni
     stato: proposto
     corsia: Direzione artistica
     fasi:
