@@ -15,7 +15,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Luce portata verso le tavole, rivista due volte il 26/12: di mattina presto il sole sorge accanto alla torre (`sun_turn` 28), il pontile è dorato e le ombre viola, non più brune; terreno più chiaro, sera senza rosa salmone, pontile leggibile di notte.
 - **Acqua (26/12):** case, reti e lanterne si specchiano, la riva è bagnata e non avanza più di metri, i bassifondi si vedono. Conservati il blu scuro, le onde e la scia del sole del lago aperto (`LAKE_LOOK` in `stillmere_world.gd`).
 
-- Memoria: le texture 4K dei modelli lontani lasciano la scheda e tornano prima che si veda (`TextureReach`, [scheda](../TECNICHE.md#texture-4k-solo-da-vicino)). Nel cloud circa 500 MB in meno, stessa immagine. Il picco del caricamento non cambia.
+- Memoria: le texture 4K dei modelli lontani lasciano la scheda e tornano prima che si veda (`TextureReach`, [scheda](../TECNICHE.md#texture-4k-solo-da-vicino)). Sul PC le viste hodag, approdo e villaggio scendono da 4,23 GB a 3,25-3,62, stessa immagine. Il picco del caricamento non cambia. I millisecondi vanno rimisurati dopo la correzione del 27/12 (PR 806).
 - Riflessi dell'acqua con meno conti per punto, stessa immagine: aiuta dove l'acqua riempie lo schermo, come dal kelpie. Millisecondi da misurare.
 
 ## Decisioni e perché

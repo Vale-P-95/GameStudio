@@ -52,10 +52,12 @@ class Look:
 	extends RefCounted
 	var node: GeometryInstance3D
 	var box := AABB()
-	## Sparsest texels on a metre, at scale 1. 0 = whole: not measured, or not measured yet.
+	## Sparsest texels on a metre, at scale 1. 0 or less = whole: it could not be measured.
 	var texels := 0.0
 	## Texels that one UV unit is worth.
 	var texels_per_uv := 0.0
+	var mesh: Mesh
+	var surface := 0
 	var place := Transform3D()
 	var bounds := AABB()
 	var scale := 0.0
@@ -85,21 +87,6 @@ class Entry:
 
 static var _only: TextureReach
 
-
-## One surface of a mesh whose UVs have to be measured, and the models that wait for it.
-class Measure:
-	extends RefCounted
-	var mesh: Mesh
-	var surface := 0
-	var key := ""
-	var looks: Array[Look] = []
-	var uv := 0.0
-
-	## On a thread of the engine: it reads the triangles back from the card.
-	func run() -> void:
-		uv = TextureLevels.sparsest_uv(mesh, surface)
-
-
 ## The node whose models are always seen from near: Wren.
 var near: Node
 ## True = everything goes back to full size and stays there: to compare.
@@ -114,9 +101,6 @@ var slowest_msec := 0
 var _entries: Array[Entry] = []
 var _by_texture: Dictionary[int, Entry] = {}
 var _densities: Dictionary[String, float] = {}
-var _measures: Dictionary[String, Measure] = {}
-var _measuring: Measure
-var _measure_task := -1
 ## What each material reads, while the models of a land are being read.
 var _slots: Dictionary[int, Array] = {}
 var _waiting: Array[Entry] = []
@@ -146,20 +130,25 @@ static func watch(world: Node, player: Node) -> void:
 	world.tree_exiting.connect(_only.close, CONNECT_ONE_SHOT)
 
 
-## Notes the models under `root` now. Their UVs are measured afterwards, one mesh at a time.
+## Notes the models under `root` and lets go at once what is far from the camera. It belongs to the
+## loading: a mesh is read back from the card, which makes the frame wait for all that is being
+## drawn. Done one mesh a frame while playing, the reference PC lost 8 ms a frame at the start.
 func read(root: Node) -> void:
 	var started := Time.get_ticks_msec()
 	for node in root.find_children("*", "GeometryInstance3D", true, false):
 		_add(node, true)
 	_slots.clear()
-	_drop_useless_measures()
+	for entry in _entries:
+		for look in entry.looks:
+			if look.texels < 0.0:
+				look.texels = _density(look) * look.texels_per_uv
+	_let_go_of_the_far()
 	read_msec += Time.get_ticks_msec() - started
 
 
 ## Stops saving memory: what is still alive is made whole again, a few textures at a time.
 func close() -> void:
 	_closing = true
-	_measures.clear()
 
 
 ## Megabytes on the card for the textures looked after, and what they would take whole.
@@ -171,14 +160,14 @@ func weight() -> Vector2:
 
 
 ## How many textures are looked after, how many wait for a finer level, and how many for a coarser
-## one or for a measure.
+## one.
 func state() -> Vector3i:
 	var late := 0
 	var early := 0
 	for entry in _entries:
 		late += int(wanted(entry, 0.0) < entry.now)
 		early += int(wanted(entry, BEHIND) > entry.now)
-	return Vector3i(_entries.size(), late, early + _measures.size())
+	return Vector3i(_entries.size(), late, early)
 
 
 ## The level that `entry` needs now, seen from `behind` metres nearer still.
@@ -235,12 +224,6 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	while _measure_task >= 0 and not WorkerThreadPool.is_task_completed(_measure_task):
-		# The thread waits for the card, and the card waits for this one.
-		RenderingServer.force_sync()
-		OS.delay_usec(100)
-	if _measure_task >= 0:
-		WorkerThreadPool.wait_for_task_completion(_measure_task)
 	for entry in _waiting:
 		WorkerThreadPool.wait_for_task_completion(entry.task)
 		if entry.fresh.is_valid():
@@ -250,7 +233,6 @@ func _exit_tree() -> void:
 
 func _process(_delta: float) -> void:
 	_swap_one()
-	_measure_one()
 	var seen := 0
 	for i in _entries.size():
 		if seen >= LOOKS_PER_FRAME or _waiting.size() >= READS_AT_ONCE:
@@ -284,33 +266,21 @@ func _decide(entry: Entry) -> void:
 		_ask(entry, coarser)
 
 
-## Forgets the measures that only textures left whole for good were waiting for.
-func _drop_useless_measures() -> void:
-	var needed: Dictionary[Look, bool] = {}
+## Lets go now, all together, of the levels that the camera cannot see from where it is.
+func _let_go_of_the_far() -> void:
+	var far: Array[Entry] = []
 	for entry in _entries:
-		for look in entry.looks:
-			needed[look] = true
-	for key: String in _measures.keys():
-		if not _measures[key].looks.any(func(look: Look) -> bool: return needed.has(look)):
-			_measures.erase(key)
-
-
-## Takes the UVs of the mesh just measured and sends the next one.
-func _measure_one() -> void:
-	if _measure_task >= 0:
-		if not WorkerThreadPool.is_task_completed(_measure_task):
-			return
-		WorkerThreadPool.wait_for_task_completion(_measure_task)
-		_measure_task = -1
-		_measures.erase(_measuring.key)
-		_densities[_measuring.key] = _measuring.uv
-		for look in _measuring.looks:
-			look.texels = _measuring.uv * look.texels_per_uv
-		_measuring = null
-	if _measures.is_empty() or _closing:
+		var level := wanted(entry, BEHIND)
+		if entry.task < 0 and level > entry.now:
+			entry.asked = level
+			far.append(entry)
+	if far.is_empty():
 		return
-	_measuring = _measures.values()[0]
-	_measure_task = WorkerThreadPool.add_task(_measuring.run, false, "TextureReach")
+	var load_one := func(i: int) -> void: far[i].load_level()
+	var group := WorkerThreadPool.add_group_task(load_one, far.size(), -1, false, "TextureReach")
+	WorkerThreadPool.wait_for_group_task_completion(group)
+	for entry in far:
+		_put(entry)
 
 
 func _ask(entry: Entry, level: int) -> void:
@@ -330,24 +300,29 @@ func _swap_one() -> void:
 		WorkerThreadPool.wait_for_task_completion(entry.task)
 		_waiting.erase(entry)
 		entry.task = -1
-		var texture: Texture2D = entry.texture.get_ref()
-		var fresh := entry.fresh
-		entry.fresh = RID()
-		if not fresh.is_valid():
-			push_warning("TextureReach: %s cannot be read, it stays as it is" % entry.source)
-			_forget(entry)
-		elif texture == null:
-			RenderingServer.free_rid(fresh)
-		else:
-			var rid := texture.get_rid()
-			RenderingServer.texture_replace(rid, fresh)
-			# The new content brings its own size and no name: put the old ones back.
-			RenderingServer.texture_set_size_override(rid, entry.levels.width, entry.levels.height)
-			RenderingServer.texture_set_path(rid, entry.source)
-			if entry.asked < entry.now:
-				slowest_msec = maxi(slowest_msec, Time.get_ticks_msec() - entry.asked_at)
-			entry.now = entry.asked
+		if entry.asked < entry.now:
+			slowest_msec = maxi(slowest_msec, Time.get_ticks_msec() - entry.asked_at)
+		_put(entry)
 		return
+
+
+## Puts in place the picture that `entry` has read.
+func _put(entry: Entry) -> void:
+	var texture: Texture2D = entry.texture.get_ref()
+	var fresh := entry.fresh
+	entry.fresh = RID()
+	if not fresh.is_valid():
+		push_warning("TextureReach: %s cannot be read, it stays as it is" % entry.source)
+		_forget(entry)
+	elif texture == null:
+		RenderingServer.free_rid(fresh)
+	else:
+		var rid := texture.get_rid()
+		RenderingServer.texture_replace(rid, fresh)
+		# The new content brings its own size and no name: put the old ones back.
+		RenderingServer.texture_set_size_override(rid, entry.levels.width, entry.levels.height)
+		RenderingServer.texture_set_path(rid, entry.source)
+		entry.now = entry.asked
 
 
 ## Metres from the camera to the box around a model.
@@ -457,7 +432,13 @@ func _note(
 			if slot.metres:
 				look.texels = look.texels_per_uv
 			else:
-				_measure(look, mesh, surface)
+				# Measured by read(), if no other model leaves the texture whole. While playing a
+				# mesh never seen before is not measured: its texture stays whole as long as it lives.
+				look.mesh = mesh
+				look.surface = surface
+				look.texels = -1.0
+				if not loading and _densities.has(_key(look)):
+					look.texels = _density(look) * look.texels_per_uv
 		entry.looks.append(look)
 
 
@@ -481,19 +462,16 @@ func _fix(entry: Entry) -> void:
 		_entries.erase(entry)
 
 
-## Gives `look` the density of its mesh, now if it is known or when its turn comes.
-func _measure(look: Look, mesh: Mesh, surface: int) -> void:
-	var key := "%d/%d" % [mesh.get_rid().get_id(), surface]
-	if _densities.has(key):
-		look.texels = _densities[key] * look.texels_per_uv
-		return
-	if not _measures.has(key):
-		var measure := Measure.new()
-		measure.key = key
-		measure.mesh = mesh
-		measure.surface = surface
-		_measures[key] = measure
-	_measures[key].looks.append(look)
+## UV units on a metre of the surface that `look` shows, where they are fewest.
+func _density(look: Look) -> float:
+	var key := _key(look)
+	if not _densities.has(key):
+		_densities[key] = TextureLevels.sparsest_uv(look.mesh, look.surface)
+	return _densities[key]
+
+
+static func _key(look: Look) -> String:
+	return "%d/%d" % [look.mesh.get_rid().get_id(), look.surface]
 
 
 func _entry_of(texture: Texture2D, loading: bool) -> Entry:
