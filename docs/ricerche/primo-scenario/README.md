@@ -53,3 +53,26 @@ Letti in riassunto automatico, tranne la galleria di Dishonored 2 (solo trovata)
 | [Dishonored 2, pittura](https://thecreatorsproject.vice.com/en/article/bmyw8q/how-painting-opened-worlds-of-possibility-for-dishonored-2) e [ritratti](https://www.pcgamer.com/dishonored-2-gallery-character-portraits-from-karnaca) | Realismo pittorico, da pittori realisti francesi e sovietici e N.C. Wyeth |
 | [Fable](https://worthplaying.com/article/2026/1/22/news/148777-fable-comes-to-ps5-xsx-and-pc-this-fall-reveals-details-about-its-world-combat-customization-and-more-screens-trailer/) | «Fiaba, non fantasy» |
 | [Hogwarts Legacy, ambienti](https://80.lv/articles/an-in-engine-look-at-hogwarts-legacy-s-environments) | Realistico |
+
+## Telecamera e movimento in terza persona (27/12/2026)
+
+Letti in riassunto automatico. Nessuna fonte dà le misure originali della telecamera di Hogwarts Legacy: quelle del piano sono proposte nostre, da provare.
+
+| Fonte | A cosa serve |
+|---|---|
+| [Mod delle telecamere di Hogwarts Legacy](https://www.nexusmods.com/hogwartslegacy/mods/2448) | Il gioco ha impostazioni separate per interni, esterni, volo, mira e nuoto; distanza, lato e altezza si regolano a parte |
+| [Comandi di Hogwarts Legacy](https://progameguides.com/hogwarts-legacy/all-controls-for-hogwarts-legacy-pc-ps5-xbox/) | Passo lento, corsa, schivata, salto, aggancio del bersaglio e mira tenuta premuta |
+| [Impostazioni di telecamera consigliate](https://progameguides.com/hogwarts-legacy/hogwarts-legacy-best-camera-settings/) | Sensibilità, accelerazione e velocità di inseguimento sono regolabili dal giocatore |
+
+## Altri stili, fra Dishonored 2 e Hogwarts Legacy (27/12/2026)
+
+Letti in riassunto automatico, tranne Kotaku, ArtStation e 80.lv (gallerie solo trovate, non aperte). Gli abbinamenti con Wren e il porto e il giudizio sulla fattibilità sono nostri.
+
+| Fonte | A cosa serve |
+|---|---|
+| [The Witcher 3, tavole](https://kotaku.com/the-fantastic-art-of-the-witcher-3-1746981936) | Porto vissuto, legno consumato |
+| Clair Obscur: Expedition 33, [galleria](https://magazine.artstation.com/2025/05/sandfall-interactive-clair-obscur-expedition-33-art-blast/) e [intervista](https://www.creativebloq.com/3d/video-game-design/clair-obscur-expedition-33s-art-director-jokes-how-he-wanted-to-make-a-realistic-version-of-spongebob) | Volti realistici, colori e forme propri di ogni zona, influenza di Dishonored |
+| A Plague Tale: Requiem, [galleria](https://80.lv/articles/art-dump-a-plague-tale-requiem-s-characters-environments), [ambientazione](https://news.xbox.com/en-us/2022/06/12/plague-tale-requiem-creating-a-new-setting/) e [requisiti](https://wccftech.com/a-plague-tale-requiem-pc-requirements-1080-60-fps-rtx-3070/) | Porti affollati e colori vivi della Provenza; pesante già a 1080p |
+| [Ghost of Yōtei](https://www.gamesradar.com/games/open-world/ghost-of-yoteis-art-director-wanted-the-rpg-to-look-like-a-living-painting-but-the-detail-required-stresses-even-me-out-when-the-wind-blows-the-trees-know-how-strong-the-wind-is) | «Quadro vivo»: togliere elementi invece di aggiungerne, vento collegato a tutto |
+| [GreedFall: The Dying World](https://www.creativebloq.com/3d/video-game-design/exploring-the-baroque-art-dna-of-greedfall-the-dying-world) | Città portuale, semi-realismo, luce da pittura classica |
+| [Avowed](https://wccftech.com/avowed-art-director-explains-why-the-studio-went-with-a-vibrant-colorful-style/) | Scartato: colori molto accesi, lontano dalla direzione scelta |

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa del piano</title>
+<meta name="claude:search" content="Mappa cliccabile del piano di sviluppo di un videogioco: una rotta di mare con cinque fasi e cinque cancelli, divisa fra ambiente e protagonista. Si tocca una fase, un cancello, una corsia o un obiettivo per leggere cosa si fa e a che punto è. Infografica, roadmap, flowchart, diagramma di flusso.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10242d,#eaf1ef);--mid:light-dark(#4b5d65,#a8bac0);--line:light-dark(#cbd5d6,#2a434e);--sea:light-dark(#0f5b70,#0c3f50);--lit:light-dark(#1a7189,#155468);--sand:#f0dfb4;--red:#ff6a3d;--go:light-dark(#b53a12,#ff9068);--soft:light-dark(#e6f1f3,#132d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);color:#fff;padding:28px max(4vw,16px) 0}header>*,main>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin-block:0 10px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}h3{font-size:18px;margin:0 0 8px}p{margin:0 0 12px}ul{margin:0;padding-inline-start:20px}
+#ora{display:flex;flex-wrap:wrap;gap:4px 12px;margin-block:0 8px}#ora b{color:var(--sand)}
+#rotta{display:block;width:100%;overflow:visible}#rotta text{fill:#fff;text-anchor:middle;font-family:inherit;stroke:var(--sea);stroke-width:6;stroke-linejoin:round;paint-order:stroke}#rotta [aria-pressed=true] text,#rotta [role=button]:hover text{stroke:var(--lit)}
+#rotta [role=button]{cursor:pointer;outline:none}#rotta .campo{fill:transparent}#rotta [aria-pressed=true] .campo{fill:var(--lit)}
+#rotta [role=button]:hover .campo{fill:var(--lit)}#rotta [role=button]:focus-visible .campo{stroke:var(--sand);stroke-width:3}
+#rotta .via{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;pointer-events:none}#rotta .viva{stroke:var(--sand);stroke-width:5;stroke-dasharray:none}
+main{padding:32px max(4vw,16px) 56px}section{margin-block:0 44px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}button:hover{background:var(--soft)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-block:20px}
+.gate{background:var(--soft);padding:16px 20px;border-radius:6px;display:grid;gap:2px}.gate b{font-size:20px;line-height:1.3}.gate p{margin:0}
+.lavoro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.voci{display:grid;gap:6px;margin-block:0 22px}.voci button{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.voci b{white-space:nowrap}.voci span{font-weight:600}.voci small,.stato{font-size:14px}.voci small{color:var(--mid)}[aria-pressed=true] small{color:inherit}
+#scheda{border-top:4px solid var(--go);padding-block:16px;position:sticky;top:12px}blockquote{margin:0 0 12px;padding:12px 16px;background:var(--soft);border-radius:6px;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}.fasi{display:flex;flex-wrap:wrap;gap:6px;margin-block:0 12px}
+.riga{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;border-width:0 0 1px;border-radius:0}
+.celle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.celle i{font-style:normal;font-size:14px;text-align:center;min-height:26px;line-height:26px;border-radius:4px}
+.celle .si{background:var(--sea);color:#fff;font-weight:600}.testa{padding:8px 12px;color:var(--mid);font-size:14px}
+#chi{padding:12px;background:var(--soft)}#chi p{margin:0}
+@media(max-width:820px){.lavoro{grid-template-columns:minmax(0,1fr)}#scheda{position:static;margin-block:0 10px}}
+@media(max-width:600px){.due,.riga{grid-template-columns:minmax(0,1fr)}.voci button{grid-template-columns:56px minmax(0,1fr)}.voci small{grid-column:2}}
+</style></head><body>
+<header><h1>Mappa del piano: The Narrows</h1><p id="ora"></p>
+<svg id="rotta" role="group" aria-label="Rotta del piano: cinque fasi, ognuna divisa fra ambiente e Wren, che si ricongiungono in un cancello dove decide Valerio"></svg></header>
+<main>
+<section id="fase" aria-live="polite"></section>
+<section><h2>Obiettivi di questa fase</h2><p>Tocca un obiettivo per leggere la richiesta e quando si può dire fatto. Sulla rotta si accendono tutte le fasi in cui ci si lavora.</p>
+<div class="lavoro"><div id="elenco"></div><aside id="lato"><div id="scheda"></div></aside></div></section>
+<section><h2>Chi lavora quando</h2><p>Il numero è quanti obiettivi ha la corsia in quella fase. Tocca una riga per vedere solo quelli.</p>
+<div class="riga testa"><span>Corsia</span><span class="celle"><i>Fase 0</i><i>Fase 1</i><i>Fase 2</i><i>Fase 3</i><i>Fase 4</i></span></div><div id="corsie"></div></section>
+<p>Dettagli completi: <a id="doc">documento del piano</a> e <a href="{{REGISTRO}}">registro delle richieste</a>.</p>
+</main>
+<script id="dati" type="application/json">{{DATI}}</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('dati').textContent), $ = i => document.getElementById(i);
+  const NS = 'http://www.w3.org/2000/svg', svg = $('rotta'), scheda = $('scheda');
+  const FILONI = [['entrambi', 'Direzione artistica, per ambiente e Wren'], ['ambiente', 'Ambiente'], ['wren', 'Wren'], ['regia', 'Regole, misure e controlli']];
+  let fase = D.adesso.fase, voce = '', corsia = '';
+  // I testi entrano sempre come testo, mai come codice della pagina.
+  const h = (tag, attr, ...figli) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attr || {})) k === 'onclick' ? el.addEventListener('click', v) : el.setAttribute(k, v);
+    el.append(...figli.filter(f => f != null));
+    return el;
+  };
+  const s = (tag, attr, testo) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attr)) el.setAttribute(k, v);
+    if (testo != null) el.textContent = testo;
+    return el;
+  };
+  const filone = v => D.corsie.find(c => c.nome === v.corsia).filone;
+  const lista = passi => h('ul', {}, ...passi.map(p => h('li', {}, p)));
+
+  const rotta = () => {
+    const largo = svg.clientWidth, alto = largo < 820, attiva = D.voci.find(v => v.id === voce);
+    const passo = alto ? 212 : (largo - 90) / 5, H = alto ? 5 * passo + 100 : 350, asse = alto ? largo / 2 : 170, ampio = alto ? largo * .27 : 92;
+    const punto = (lungo, lato) => alto ? [asse + lato, 34 + lungo] : [34 + lungo, asse + lato];
+    svg.setAttribute('viewBox', `0 0 ${largo} ${H}`);
+    svg.style.height = H + 'px';
+    svg.replaceChildren();
+    const pulsante = (nome, premuto, azione) => {
+      const g = s('g', { role: 'button', tabindex: 0, 'aria-label': nome, 'aria-pressed': premuto });
+      g.addEventListener('click', azione);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); azione(); } });
+      svg.append(g);
+      return g;
+    };
+    D.fasi.forEach((f, i) => {
+      const a = i * passo, m = a + passo / 2, b = a + passo;
+      const accesa = attiva ? attiva.fasi.includes(i) : corsia ? D.voci.some(v => v.corsia === corsia && v.fasi.includes(i)) : i === fase;
+      const g = pulsante(`Fase ${i}, ${f.nome}`, i === fase, () => scegli(i));
+      g.append(s('rect', alto ? { class: 'campo', x: 0, y: 34 + a + 4, width: largo, height: passo - 8, rx: 6 } : { class: 'campo', x: 34 + a + 4, y: 4, width: passo - 8, height: 336, rx: 6 }));
+      for (const [lato, chi] of [[-1, 'ambiente'], [1, 'wren']]) {
+        const viva = accesa && (!(attiva || corsia) || [chi, 'regia', 'entrambi'].includes(attiva ? filone(attiva) : D.corsie.find(c => c.nome === corsia).filone));
+        const [ax, ay] = punto(a, 0), [bx, by] = punto(b, 0), [px, py] = punto(m, lato * ampio);
+        const [c1x, c1y] = punto(a + passo * .2, lato * ampio), [c2x, c2y] = punto(b - passo * .2, lato * ampio);
+        g.append(s('path', { class: 'via' + (viva ? ' viva' : ''), d: `M${ax} ${ay}Q${c1x} ${c1y} ${px} ${py}Q${c2x} ${c2y} ${bx} ${by}` }));
+        g.append(s('circle', { cx: px, cy: py, r: 10, fill: viva ? 'var(--sand)' : '#fff' }));
+        const righe = [chi === 'wren' ? 'Wren' : 'Ambiente', f[chi].titolo], sotto = alto || lato > 0;
+        righe.forEach((r, k) => g.append(s('text', { x: alto ? largo / 2 + lato * largo * .25 : px, y: sotto ? py + 30 + k * 19 : py - 38 + k * 19, 'font-size': k ? 15 : 13, 'font-weight': k ? 600 : 400 }, r)));
+      }
+      const [tx, ty] = punto(m, 0);
+      g.append(s('text', { x: tx, y: ty + (alto ? -34 : -2), 'font-size': 22, 'font-weight': 800 }, `Fase ${i}`));
+      g.append(s('text', { x: tx, y: ty + (alto ? -14 : 18), 'font-size': 14 }, f.nome));
+    });
+    D.fasi.forEach((f, i) => {
+      const [x, y] = punto((i + 1) * passo, 0);
+      const g = pulsante(`Cancello ${i}: ${f.cancello}`, i === fase, () => { scegli(i); $('cancello').scrollIntoView({ block: 'center' }); });
+      g.append(s('rect', { x: x - 34, y: y - 34, width: 68, height: 76, fill: 'transparent' }));
+      g.append(s('ellipse', { cx: x, cy: y + 13, rx: 20, ry: 6, fill: 'var(--sand)' }));
+      g.append(s('path', { d: `M${x - 9} ${y + 12}L${x - 5} ${y - 16}H${x + 5}L${x + 9} ${y + 12}Z`, fill: '#fff' }));
+      g.append(s('path', { d: `M${x - 7.6} ${y + 2}L${x - 6.4} ${y - 6}H${x + 6.4}L${x + 7.6} ${y + 2}ZM${x - 7} ${y - 16}L${x} ${y - 27}L${x + 7} ${y - 16}Z`, fill: 'var(--red)' }));
+      g.append(s('text', { x, y: y + 36, 'font-size': 13, 'font-weight': 600 }, alto ? `Cancello ${i}` : `Canc. ${i}`));
+    });
+    const [bx, by] = punto(D.adesso.fase * passo, 0);
+    const barca = s('g', { transform: `translate(${bx} ${by})`, 'pointer-events': 'none' });
+    barca.append(s('path', { d: 'M-15 4H15L9 13H-9Z', fill: 'var(--red)' }), s('path', { d: 'M-1 1V-22L-13 1ZM2 1V-17L12 1Z', fill: '#fff' }), s('text', { y: 32, 'font-size': 13, 'font-weight': 600 }, 'Siamo qui'));
+    svg.append(barca);
+  };
+
+  const mostraFase = () => {
+    const f = D.fasi[fase];
+    $('fase').replaceChildren(
+      h('h2', {}, `Fase ${fase}. ${f.nome}`),
+      h('div', { class: 'due' }, ...[['ambiente', 'Ambiente'], ['wren', 'Wren']].map(([k, n]) => h('div', {}, h('h3', {}, `${n}: ${f[k].titolo}`), lista(f[k].passi)))),
+      h('div', { class: 'gate', id: 'cancello' }, h('span', {}, `Cancello ${fase}, decidi tu`), h('b', {}, f.cancello), h('p', {}, `Ricevi: ${f.ricevi}.`)));
+  };
+  const mostraScheda = () => {
+    const v = D.voci.find(x => x.id === voce);
+    if (!v) { $('lato').append(scheda); scheda.replaceChildren(h('p', {}, 'Nessun obiettivo scelto.')); return; }
+    const c = D.corsie.find(x => x.nome === v.corsia);
+    scheda.replaceChildren(
+      h('h3', {}, `${v.id}. ${v.titolo}`), h('p', { class: 'stato' }, `${v.stato}. Corsia: ${v.corsia}, guida ${c.guida}.`),
+      v.richiesta ? h('blockquote', {}, v.richiesta) : h('p', {}, 'Obiettivo proposto da Claude.'),
+      h('h3', {}, 'Fatto quando'), lista(v.fatto_quando), h('h3', { style: 'margin-top:14px' }, 'Fasi'),
+      h('div', { class: 'fasi' }, ...v.fasi.map(i => h('button', { 'aria-pressed': i === fase, onclick: () => scegli(i, true) }, `Fase ${i}`))),
+      v.note ? h('p', {}, v.note) : null,
+      h('p', {}, h('a', { href: v.fonte }, 'Messaggio originale'), ...v.pr.flatMap(n => [', ', h('a', { href: `https://github.com/Vale-P-95/GameStudio/pull/${n}` }, `PR ${n}`)])));
+    const b = document.querySelector(`[data-v="${v.id}"]`);
+    innerWidth <= 820 && b ? b.after(scheda) : $('lato').append(scheda);
+  };
+  const mostraElenco = () => {
+    $('lato').append(scheda);
+    const qui = D.voci.filter(v => v.fasi.includes(fase) && (!corsia || v.corsia === corsia)), pezzi = [];
+    if (corsia) pezzi.push(h('p', {}, `Solo la corsia ${corsia}. `, h('button', { id: 'tutte', onclick: () => { corsia = ''; tutto(); } }, 'Mostra tutte')));
+    if (!qui.length) pezzi.push(h('p', {}, 'Questa corsia non lavora in questa fase.'));
+    for (const [k, nome] of FILONI) {
+      const gruppo = qui.filter(v => filone(v) === k);
+      if (gruppo.length) pezzi.push(h('h3', {}, nome), h('div', { class: 'voci' }, ...gruppo.map(v => h('button', { 'data-v': v.id, 'aria-pressed': v.id === voce, onclick: () => { voce = voce === v.id ? '' : v.id; tutto(); document.querySelector(`[data-v="${v.id}"]`).focus({ preventScroll: true }); } }, h('b', {}, v.id), h('span', {}, v.titolo), h('small', {}, v.stato)))));
+    }
+    $('elenco').replaceChildren(...pezzi);
+  };
+  const mostraCorsie = () => {
+    const pezzi = [];
+    for (const c of D.corsie) {
+      const conta = D.fasi.map((_, i) => D.voci.filter(v => v.corsia === c.nome && v.fasi.includes(i)).length);
+      pezzi.push(h('button', { class: 'riga', 'aria-pressed': corsia === c.nome, onclick: () => { corsia = corsia === c.nome ? '' : c.nome; voce = ''; tutto(); } },
+        h('span', {}, c.nome), h('span', { class: 'celle' }, ...conta.map((n, i) => h('i', { class: n ? 'si' : '', 'aria-label': `Fase ${i}: ${n}` }, n || '')))));
+      if (corsia === c.nome) pezzi.push(h('div', { id: 'chi' }, h('p', {}, `Guida: ${c.guida}. Sotto-agenti: ${c.aiuti}.`)));
+    }
+    $('corsie').replaceChildren(...pezzi);
+  };
+  const tutto = () => { rotta(); mostraFase(); mostraElenco(); mostraScheda(); mostraCorsie(); };
+  const scegli = (i, tieni) => {
+    fase = i;
+    if (!tieni) voce = '';
+    tutto();
+    svg.querySelectorAll('[role=button]')[i].focus({ preventScroll: true });
+  };
+  $('ora').append(h('b', {}, 'Adesso'), h('span', {}, D.adesso.testo));
+  $('doc').href = D.documento;
+  voce = D.voci.find(v => v.fasi.includes(fase) && v.id === D.adesso.voce)?.id || '';
+  tutto();
+  let prima = svg.clientWidth;
+  const osserva = new ResizeObserver(() => { if (svg.clientWidth !== prima) { prima = svg.clientWidth; rotta(); mostraScheda(); } });
+  osserva.observe(svg);
+}
+</script></body></html>

@@ -6,6 +6,8 @@ Cosa ha chiesto Valerio, a che punto è e con quale prova. **Fatto** lo dichiara
 
 Per cercare e filtrare c'è la [pagina del registro](https://claude.ai/artifact/G9RAg2FoVa8LJRdseCoo9P): chi aggiorna il registro ripubblica lì il file scritto da `genera --html`.
 
+Per orientarsi fra fasi, cancelli e obiettivi c'è la [mappa cliccabile del piano](https://claude.ai/artifact/UVRgPtNcTmV3uTomhgJ76S): si ripubblica allo stesso modo con `genera --mappa`; fasi e corsie stanno in `piano.yaml`.
+
 Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chiusa.
 
 ## In corso (2)
@@ -15,13 +17,14 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-016 | [Tracciare richieste, lavoro fatto e lavoro in corso](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Ogni richiesta ha una riga con condizione, stato e prova<br>Uno script rifiuta le righe incomplete<br>Valerio lo trova comodo da usare |  |
 | R-017 | [Piano per il primo scenario](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Scritto, rivisto il 27/12/2026 dopo i commenti di Valerio. Manca la sua approvazione finale. | Piano scritto con fasi, agenti, modelli e crediti<br>Valerio lo approva | [prova 1](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9) |
 
-## Fatto, da verificare (1)
+## Fatto, da verificare (2)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
 | R-018 | [Fermare o no i test sul PC](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Risposta: no, i test continuano. Servono come base di confronto. | Risposta motivata | [prova 1](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) |
+| R-025 | [Mappa cliccabile del piano](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi) | Fasi, cancelli, corsie e obiettivi si aprono con un tocco<br>La mappa si genera dal registro, quindi mostra lo stato vero | [PR 887](https://github.com/Vale-P-95/GameStudio/pull/887), [prova 1](https://claude.ai/artifact/UVRgPtNcTmV3uTomhgJ76S) |
 
-## Chiesto, da approvare (21)
+## Chiesto, da approvare (22)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
@@ -45,14 +48,15 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-021 | [Miglior metodo possibile per le animazioni](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-a40d9291-9110)<br>Metodo scritto nella scheda Wren del piano: movimento umano vero come base, rifinitura a mano, prova in gioco. Completa la R-015. | Metodo scritto e approvato da Valerio<br>La camminata di Wren passa tutti gli otto passi |  |
 | R-022 | [Ottimizzare come uno studio e inventare tecniche nuove per Godot](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-ebbb4262-0c68)<br>Elenco e ordine delle tecniche nel piano, voce O-01. | The Narrows sotto i 16,7 ms in QHD sul PC di Valerio, con Wren in scena<br>Ogni tecnica nuova ha una misura e una scheda in docs/TECNICHE.md |  |
 | R-023 | [Creature da parte, solo ambiente e protagonista](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-395c3540-c40b)<br>I colpi di Wren si provano su un manichino. | Nessun lavoro sulle creature finché Valerio non le riprende |  |
-| R-024 | [Decidere prima lo stile grafico e i concept, senza trama](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-90816e05-370e)<br>È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). | Valerio sceglie quali stili provare, prima di generare immagini<br>Valerio sceglie lo stile grafico fra le prove<br>Valerio approva i concept di molo, case, stanza e scogliera<br>Valerio approva i concept di Wren, vestito e spada |  |
+| R-024 | [Decidere prima lo stile grafico e i concept, senza trama](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-90816e05-370e)<br>È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. | Valerio sceglie quali stili provare, prima di generare immagini<br>Valerio sceglie lo stile grafico fra le prove<br>Valerio approva i concept di molo, case, stanza e scogliera<br>Valerio approva i concept di Wren, vestito e spada |  |
+| R-026 | [Terza persona come Hogwarts Legacy](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Dettagli nella scheda Wren del piano. | Valerio prova tre distanze di telecamera nello stesso percorso e ne sceglie una<br>La telecamera ha un comportamento proprio all'aperto, in corsa, in combattimento, nelle stanze e sulle scale<br>Nessun muro o mobile copre Wren per più di mezzo secondo nel percorso di prova<br>Partenze, arresti, giri e passi di lato hanno un'animazione propria |  |
 
 ## Proposto da Claude (11)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
 | O-01 | [Budget di millisecondi e memoria per corsia](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Ogni PR dichiara costo prima e dopo<br>Nessuna unione oltre il tetto della corsia |  |
-| O-02 | [Angolo campione di 60 x 60 m](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Valerio lo indica come livello da estendere |  |
+| O-02 | [Angolo campione di 100 x 100 m](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Valerio lo indica come livello da estendere |  |
 | O-03 | [Punti di riferimento e orientamento senza segnalini](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Da ogni incrocio si vede almeno un punto di riferimento |  |
 | O-04 | [Dieci minuti piacevoli da esplorare](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Arrivo, salita, vista e scoperta percorribili senza interruzioni |  |
 | O-05 | [Sensazione dei comandi e telecamera](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Valerio approva risposta, peso e impatto nella prova guidata |  |

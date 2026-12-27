@@ -3,7 +3,7 @@
 
 Uso:
     python3 tools/registro/registro.py controlla [--base origin/main]
-    python3 tools/registro/registro.py genera [--html pagina.html]
+    python3 tools/registro/registro.py genera [--html pagina.html] [--mappa mappa.html]
 
 "controlla" esce con 1 se una riga è incompleta, se il README non corrisponde al registro o,
 con --base, se una riga presente in quel ramo è stata cancellata.
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import subprocess
 import sys
@@ -26,7 +27,10 @@ ROOT = Path(__file__).resolve().parents[2]
 REGISTRO = ROOT / "docs/richieste/registro.yaml"
 README = ROOT / "docs/richieste/README.md"
 PAGINA = "https://claude.ai/artifact/G9RAg2FoVa8LJRdseCoo9P"
+MAPPA = "https://claude.ai/artifact/UVRgPtNcTmV3uTomhgJ76S"
 MODELLO = Path(__file__).with_name("pagina.html")
+PIANO = ROOT / "docs/richieste/piano.yaml"
+MODELLO_MAPPA = Path(__file__).with_name("mappa.html")
 
 STATI = {
     "in_corso": "In corso",
@@ -117,6 +121,9 @@ def pagina_md(voci: list[dict]) -> str:
         f"Per cercare e filtrare c'è la [pagina del registro]({PAGINA}): chi aggiorna il registro ripubblica lì "
         "il file scritto da `genera --html`.",
         "",
+        f"Per orientarsi fra fasi, cancelli e obiettivi c'è la [mappa cliccabile del piano]({MAPPA}): si ripubblica "
+        "allo stesso modo con `genera --mappa`; fasi e corsie stanno in `piano.yaml`.",
+        "",
         "Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chiusa.",
         "",
     ]
@@ -164,7 +171,30 @@ def pagina_html(voci: list[dict]) -> str:
         if conteggi[s]
     )
     modello = MODELLO.read_text(encoding="utf-8")
-    return modello.replace("{{FILTRI}}", filtri).replace("{{SCHEDE}}", "\n".join(schede))
+    return modello.replace("{{FILTRI}}", filtri).replace("{{MAPPA}}", MAPPA).replace("{{SCHEDE}}", "\n".join(schede))
+
+
+def errori_piano(voci: list[dict], piano: dict) -> list[str]:
+    """Controlla che ogni voce del registro trovi posto nella mappa del piano."""
+    corsie = {c["nome"] for c in piano["corsie"]}
+    fasi = range(len(piano["fasi"]))
+    errori = [f"{v['id']}: corsia '{v['corsia']}' assente da piano.yaml" for v in voci if v.get("corsia") not in corsie]
+    errori += [f"{v['id']}: fasi mancanti o non previste" for v in voci if not v.get("fasi") or set(v["fasi"]) - set(fasi)]
+    if piano["adesso"]["fase"] not in fasi:
+        errori.append("piano.yaml: 'adesso.fase' non prevista")
+    return errori
+
+
+def pagina_mappa(voci: list[dict], piano: dict) -> str:
+    """Genera la mappa cliccabile: le fasi da piano.yaml, gli obiettivi dal registro."""
+    campi = ("id", "titolo", "richiesta", "fatto_quando", "corsia", "fasi", "note", "fonte")
+    schede = [
+        {**{c: v.get(c) for c in campi}, "stato": STATI[v["stato"]], "pr": v.get("pr") or []}
+        for v in voci
+        if v["stato"] != "annullato"
+    ]
+    dati = json.dumps({**piano, "voci": schede}, ensure_ascii=False).replace("<", "\\u003c")
+    return MODELLO_MAPPA.read_text(encoding="utf-8").replace("{{REGISTRO}}", PAGINA).replace("{{DATI}}", dati)
 
 
 def main() -> int:
@@ -175,6 +205,7 @@ def main() -> int:
     c.add_argument("--base", help="ramo con cui confrontare, per trovare righe cancellate")
     g = comandi.add_parser("genera")
     g.add_argument("--html", type=Path, help="scrive anche la pagina da pubblicare")
+    g.add_argument("--mappa", type=Path, help="scrive anche la mappa cliccabile del piano")
     args = parser.parse_args()
 
     voci = leggi(REGISTRO.read_text(encoding="utf-8"))
@@ -185,7 +216,8 @@ def main() -> int:
         subprocess.run(["git", "rev-parse", "--verify", "--quiet", args.base], cwd=ROOT, check=True, capture_output=True)
         git = subprocess.run(["git", "show", f"{args.base}:{percorso}"], cwd=ROOT, capture_output=True, text=True)
         vecchie = leggi(git.stdout) if git.returncode == 0 else None
-    errori = controlla(voci, vecchie)
+    piano = yaml.safe_load(PIANO.read_text(encoding="utf-8"))
+    errori = controlla(voci, vecchie) or errori_piano(voci, piano)
     if not errori and args.comando == "controlla":
         if not README.exists() or README.read_text(encoding="utf-8") != pagina_md(voci):
             errori = ["README.md non aggiornato: esegui 'python3 tools/registro/registro.py genera'"]
@@ -196,6 +228,8 @@ def main() -> int:
         README.write_text(pagina_md(voci), encoding="utf-8")
         if args.html:
             args.html.write_text(pagina_html(voci), encoding="utf-8")
+        if args.mappa:
+            args.mappa.write_text(pagina_mappa(voci, piano), encoding="utf-8")
     print(f"Registro a posto: {len(voci)} voci.")
     return 0
 

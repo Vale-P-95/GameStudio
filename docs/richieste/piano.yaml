@@ -1,0 +1,102 @@
+# Fasi, cancelli e corsie del piano, letti da tools/registro/registro.py per la mappa cliccabile.
+# Gli obiettivi non si ripetono qui: stanno in registro.yaml, con la loro corsia e le loro fasi.
+documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
+adesso:
+  fase: 0
+  voce: R-024
+  testo: Direzione scelta, a metà fra Dishonored 2 e Hogwarts Legacy. Tocca a te confermare le tre prove; fino ad allora nessuna immagine.
+
+fasi:
+  - nome: Stile e concept
+    ambiente:
+      titolo: Concept del porto
+      passi:
+        - Concept di molo, case, stanza e scogliera
+        - Misure sul PC e foto da 12 punti fissi
+        - PR pronte unite dopo la misura
+    wren:
+      titolo: Concept di Wren
+      passi:
+        - Stili scelti insieme, prima di ogni immagine
+        - Prove dello stesso Wren negli stili scelti
+        - Bozze del vestito e quattro sagome di spada
+        - Prova in grigio di telecamera e movimento
+    cancello: Scegli lo stile del gioco e i concept di ambiente e Wren
+    ricevi: Le prove di stile affiancate, sullo stesso Wren e sullo stesso scorcio del porto
+
+  - nome: Angolo campione
+    ambiente:
+      titolo: 100 × 100 m finiti
+      passi:
+        - Molo, mare, scalinata e una casa con stanza
+        - Luce, acqua, erba e suoni al livello finale
+        - Stessa scena con e senza contorno marrone
+    wren:
+      titolo: Tavole definitive
+      passi:
+        - Corpo, volto, dettagli del volto, capelli
+        - Mani e piedi, vestito, costruzione del vestito
+        - Spada con materiali, giunture e usura
+    cancello: È questo il livello che vuoi ovunque?
+    ricevi: Una build da provare sul PC e le foto prima e dopo
+
+  - nome: Volumi in grigio
+    ambiente:
+      titolo: Spazi più grandi
+      passi:
+        - Scale, terrazze, case e stanze più grandi
+        - Partenza in barca e via terra
+        - Si cammina tutto prima di decorare
+    wren:
+      titolo: Modello e scheletro
+      passi:
+        - Pezzi separati, maglia pulita, texture 4K
+        - Scheletro nuovo con torsione e correzioni
+        - Confronto con le tavole dentro Godot
+    cancello: Gli spazi si girano bene e Wren è fedele alle tavole?
+    ricevi: La terra percorribile in grigio e Wren accanto alle sue tavole
+
+  - nome: Produzione
+    ambiente:
+      titolo: Tutta la terra
+      passi:
+        - Case, stanze, flora, roccia e faro
+        - Porte e finestre tutte diverse
+        - L'angolo campione è il metro di tutto
+    wren:
+      titolo: Animazioni
+      passi:
+        - Camminata, corsa, salto, capriola
+        - Partenze, arresti, giri e passi di lato
+        - Attacco leggero e attacco pesante
+        - Una alla volta, ognuna chiusa prima della successiva
+    cancello: Tutta la terra regge il confronto con l'angolo campione?
+    ricevi: The Narrows completa e un video rallentato di ogni animazione
+
+  - nome: Rifinitura
+    ambiente:
+      titolo: Vita e fluidità
+      passi:
+        - Suoni e vita del villaggio
+        - Prestazioni dentro i 16,7 ms
+        - Caccia finale ai difetti
+    wren:
+      titolo: Sensazione in mano
+      passi:
+        - Risposta ai comandi, telecamera, impatto
+        - Stoffa e capelli in movimento
+    cancello: Lo giochi dall'inizio alla fine e lo approvi
+    ricevi: La versione completa, con una prova guidata di 10 minuti
+
+corsie:
+  - {nome: Direzione artistica, filone: entrambi, guida: Opus 5.6, aiuti: Nessuno}
+  - {nome: "Luce, cielo e acqua", filone: ambiente, guida: Opus 5.6, aiuti: "2 Opus: uno acqua, uno cielo e ombre"}
+  - {nome: "Terrazze, percorsi e viaggi", filone: ambiente, guida: Opus 5.6, aiuti: "1 Sonnet: controlli di pendenza e accessi"}
+  - {nome: Erba e flora, filone: ambiente, guida: Opus 5.6, aiuti: "3 Sonnet: un gruppo di specie ciascuno"}
+  - {nome: "Case, interni, porte e finestre", filone: ambiente, guida: Opus 5.6, aiuti: "6 Sonnet: 3-4 stanze ciascuno"}
+  - {nome: "Superfici, roccia e faro", filone: ambiente, guida: Opus 5.6, aiuti: "4 Sonnet: legno, muri, roccia, sabbia"}
+  - {nome: Suono, filone: ambiente, guida: Sonnet 5.6, aiuti: "1 Sonnet: superfici sotto i passi"}
+  - {nome: "Wren: tavole, modello, scheletro", filone: wren, guida: Opus 5.6, aiuti: Nessuno}
+  - {nome: "Wren: animazioni e arma", filone: wren, guida: Opus 5.6, aiuti: Nessuno}
+  - {nome: "Regia, registro e misure", filone: regia, guida: Sonnet 5.6, aiuti: Nessuno}
+  - {nome: Tester automatici, filone: regia, guida: Opus 5.6, aiuti: "2 Sonnet: un gruppo di controlli ciascuno"}

@@ -46,6 +46,17 @@ class TestRegistro(unittest.TestCase):
         self.assertTrue(registro.controlla([proposta]))
         self.assertEqual(registro.controlla([{**proposta, "approvazione": FIRMA}]), [])
 
+    def test_ogni_voce_trova_posto_nella_mappa(self):
+        piano = {"fasi": [{}, {}], "corsie": [{"nome": "Regia"}], "adesso": {"fase": 0}}
+        self.assertEqual(registro.errori_piano([voce(fasi=[0, 1])], piano), [])
+        self.assertTrue(registro.errori_piano([voce(fasi=[2])], piano))
+        self.assertTrue(registro.errori_piano([voce(fasi=[0], corsia="Altra")], piano))
+        self.assertTrue(registro.errori_piano([voce()], piano))
+
+    def test_testi_della_mappa_non_diventano_codice(self):
+        piano = {"fasi": [{}], "corsie": [], "adesso": {"fase": 0}}
+        self.assertNotIn("</script><b>", registro.pagina_mappa([voce(fasi=[0], titolo="</script><b>")], piano))
+
     def test_riga_cancellata_o_ripetuta_e_rifiutata(self):
         self.assertTrue(registro.controlla([voce()], [voce(), voce(id="R-002")]))
         self.assertTrue(registro.controlla([voce(), voce()]))
