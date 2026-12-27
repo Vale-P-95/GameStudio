@@ -1,6 +1,8 @@
 // The tones inside a crown: sprays that lean to gold or to blue in patches as wide as a bough, and
 // single leaves that part from their neighbours. Shared by the leaf shaders. No texture of its own.
 
+const vec3 EYE = vec3(0.30, 0.59, 0.11);
+
 group_uniforms tones;
 // How far the patches of the crown part from the tint of the tree: 0 leaves it one colour.
 uniform float patch_variation : hint_range(0.0, 1.0) = 0.8;
@@ -12,6 +14,9 @@ uniform vec3 patch_warm = vec3(1.42, 1.26, 0.66);
 uniform float mass_depth : hint_range(0.0, 1.0) = 0.8;
 uniform vec3 mass_under = vec3(0.42, 0.58, 0.80);
 uniform vec3 mass_top = vec3(1.26, 1.16, 0.90);
+// A tint can only dim a pure green: the cool parts also borrow this hue, at the same brightness.
+uniform vec3 air_hue = vec3(0.50, 0.98, 1.62);
+uniform float air_amount : hint_range(0.0, 1.0) = 0.42;
 // Contrast between a leaf, its veins and rim and the leaves around it.
 uniform float leaf_relief : hint_range(0.0, 1.0) = 0.6;
 uniform vec3 relief_cool = vec3(0.74, 0.88, 1.10);
@@ -36,10 +41,15 @@ vec3 mass_tone(float up, float open_part) {
 	return mix(vec3(1.0), mix(mass_under, mass_top, high), mass_depth);
 }
 
+// The blue of the open air on the cool patches and on what looks down.
+vec3 cool_hue(vec3 paint, float at, float up) {
+	float cool = 0.6 * max(-at, 0.0) * patch_variation + 0.6 * (1.0 - smoothstep(-0.5, 0.5, up)) * mass_depth;
+	return mix(paint, dot(paint, EYE) * air_hue, air_amount * min(cool, 1.0));
+}
+
 // The picture against its own blur, some levels up: over 1 on lit leaves, rims and veins, under 1
 // on the leaves behind. It fades by itself when the picture is small on the screen.
 vec3 leaf_relief_tone(sampler2D picture, vec3 colour, vec2 uv, float mip) {
-	const vec3 EYE = vec3(0.30, 0.59, 0.11);
 	float around = dot(textureLod(picture, uv, mip + 4.5).rgb, EYE);
 	float part = clamp(dot(colour, EYE) / max(around, 0.004), 0.25, 2.6);
 	vec3 hue = mix(relief_cool, relief_warm, smoothstep(0.45, 1.6, part));

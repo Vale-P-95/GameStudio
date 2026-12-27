@@ -86,7 +86,8 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = texel;
 
 	vec3 paint = tex.rgb * v_tint;
-	paint *= leaf_relief_tone(leaves_tex, tex.rgb, UV, mip) * patch_tone(clamp(v_patch * 0.75 + (v_tone - 0.5) * 0.9, -1.0, 1.0));
+	float patch_at = clamp(v_patch * 0.75 + (v_tone - 0.5) * 0.9, -1.0, 1.0);
+	paint *= leaf_relief_tone(leaves_tex, tex.rgb, UV, mip) * patch_tone(patch_at);
 	paint *= 1.0 + (v_tone - 0.5) * tone_variation;
 	// Some sprays lean to gold, some to green.
 	paint *= mix(vec3(1.06, 1.0, 0.86), vec3(0.94, 1.02, 1.04), fract(v_tone * 7.0));
@@ -95,7 +96,8 @@ void fragment() {
 	paint *= mix(vec3(1.0), sunny_tint * 1.12, smoothstep(0.75, 1.0, v_open));
 	// Godot turns the normal of back faces: the clump normal is right on both sides.
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
-	paint *= mass_tone((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y, open_part);
+	float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+	paint = cool_hue(paint * mass_tone(up, open_part), patch_at, up);
 	ALBEDO = clamp(paint, 0.0, 1.0);
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;

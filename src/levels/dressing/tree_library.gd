@@ -84,8 +84,8 @@ const LEAF_LOOK := {
 		"through_strength": 0.22,
 		"edge_dissolve": 0.0,
 		# Petals and fruits share these sheets: they keep more of their own colour.
-		"patch_variation": 0.5,
-		"mass_depth": 0.6,
+		"patch_variation": 0.65,
+		"mass_depth": 0.4,
 	},
 	"maple":
 	{
@@ -120,7 +120,12 @@ const LEAF_LOOK := {
 		"light_tint": Vector3(1.46, 1.36, 0.98),
 		"through_strength": 0.3,
 		# Needles are fine lines already: more relief would turn them into stripes.
-		"leaf_relief": 0.3,
+		"leaf_relief": 0.35,
+		# Boughs of the giants are wide: so are the patches.
+		"patch_waves": 0.55,
+		"patch_variation": 1.0,
+		"mass_depth": 1.0,
+		"air_amount": 0.6,
 	},
 }
 
