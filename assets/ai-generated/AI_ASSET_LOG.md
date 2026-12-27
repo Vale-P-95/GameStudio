@@ -906,3 +906,7 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ## Secondo test dei modelli: Wren uomo di 20 anni e porto fantasy realistico (27/12/2026)
 
 6 immagini di prova con tre modelli a parità di prompt, 2K, 7,5 crediti Higgsfield. Servono a scegliere il modello, non entrano nel gioco. Prompt completi e job: [prompts/test-modelli-narrows-2-2026-12-27.md](prompts/test-modelli-narrows-2-2026-12-27.md).
+
+## Porto di The Narrows ripensato (27/12/2026)
+
+3 immagini di concept dal solo testo, senza tavola allegata, con `gpt_image_2_6`, `seedream_5_5` e `muse_image_2_0`, 2K, 3,75 crediti Higgsfield. In attesa della scelta di Valerio. Prompt completo e job: [prompts/porto-narrows-ripensato-2026-12-27.md](prompts/porto-narrows-ripensato-2026-12-27.md).

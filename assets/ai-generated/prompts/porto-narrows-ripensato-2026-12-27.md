@@ -1,6 +1,6 @@
 # Il porto di The Narrows ripensato in chiave realistica (bozza del 27/12/2026)
 
-**Stato: da approvare. Nessuna immagine generata.** Valerio (27/12/2026) ha scelto Wren A del [secondo test](test-modelli-narrows-2-2026-12-27.md) e ha chiesto di ripensare il porto senza allegare la tavola: resta la descrizione dell'ambiente, gli edifici cambiano forma e funzione in chiave realistica, con lo stile di Wren.
+**Stato: approvato da Valerio il 27/12/2026 alle 18:00 UTC ("Ok procedi. Mi raccomando il prompt ottimizzato").** Valerio (27/12/2026) ha scelto Wren A del [secondo test](test-modelli-narrows-2-2026-12-27.md) e ha chiesto di ripensare il porto senza allegare la tavola: resta la descrizione dell'ambiente, gli edifici cambiano forma e funzione in chiave realistica, con lo stile di Wren.
 
 ## Cosa resta del luogo
 
@@ -26,7 +26,7 @@ Le stesse materie della sua giacca: tela cerata ocra per vele e tende, lino greg
 
 **Come ci si muove:** sabbia, scivolo o scala, banchina, poi una sola scala principale larga 2,5 m con pianerottoli davanti a ogni gruppo di porte. Porte alte 2,2 m. Ogni edificio si raggiunge a piedi.
 
-## Prova proposta
+## Prova fatta
 
 Nessuna immagine allegata, stesso testo per tre modelli, 2K 4:3, primo risultato tenuto.
 
@@ -37,10 +37,39 @@ Nessuna immagine allegata, stesso testo per tre modelli, 2K 4:3, primo risultato
 | `muse_image_2_0` | 0,25 |
 | **Totale, 3 immagini** | **3,75** |
 
+Generate il 27/12/2026 alle 18:01 UTC, 2K 4:3, `use_case` places, saldo da 167,67 a 163,92. Job: `gpt_image_2_6` `57b1a07d-a756-462e-b032-4b252a528e6b`, `seedream_5_5` `cc979aa4-6c19-4c4a-975b-6524c0558c2d`, `muse_image_2_0` `1925142b-23de-4deb-b6a5-1645dce7f61b`. Originali in `/mnt/project-files/porto-narrows/`. Le lettere G, H, I si abbinano ai modelli dopo la scelta.
+
 ## Testo in inglese
 
+Ottimizzato prima di generare: resa in apertura, luogo descritto per piani dal basso in alto, un edificio per riga, misure e costruzione in positivo. Tolti gli elenchi delle vecchie forme da evitare (tetti a barca, conchiglie, faro a fasce), perché nominarle può farle comparire, e i riferimenti che non aggiungevano nulla.
+
 ```text
-Realistic environment concept for a third-person fantasy action RPG, one single 4:3 image that looks like an in-engine view from a current high-end game. A small working fishing harbour in a narrow sea inlet between two tall cliffs, low tide, seen from slightly above the beach at the height of a second-floor window, looking along the quay towards the village that climbs the cliff on the right in four natural rock ledges; open sea and a hazy far shore on the left. Function: the player arrives on foot from the beach, reads the whole route at a glance, and walks it to the top. The people are boatbuilders: they join oak like ship frames and mend everything in plain sight. Architecture is sober, heavy and believable, straight ridges and plumb walls, like a real old Atlantic harbour, nothing whimsical. Buildings from the sea upwards. 1: a quay wall of large dressed stone blocks, 6 m wide, iron mooring rings, one stone stair down to the sand and one sloping stone slipway. 2: beside the slipway, a long stone boat shed with two wide open arches, a half-repaired boat inside on timber blocks, a plain gabled slate roof. 3: next to it, the fish loggia, four stone arches at ground level with stone cutting tables and a drain channel in the paving, one plastered upper floor used as a salt store. 4: on the quay edge, one oak swing crane on a stone base with a hand winch, one pulley, one rope and one iron hook lifting one wicker basket. 5: at the end of the quay, on its own rock spur, an eight-sided stone tide tower 14 m tall, bare weathered stone, tide marks cut into its base, a small bell, an iron and glass lantern on top, its door above high water. 6: on the second ledge, three narrow fishermen's houses in a row, stone ground floor for nets, two plastered floors above, small deep windows, slate roofs held down with stones against the wind. 7: on the third ledge, a long sailmaker's loft of tarred boards on a stone base, a row of tall windows, an outside beam with one ochre canvas sail hung to dry. 8: on the top ledge, a two-storey stone and plaster inn with a wide chimney and a paved terrace with a simple pergola behind a dry-stone retaining wall. 9: above it, a rope and plank bridge between two stone piers, leading to a headland with wind-bent pines. One main stone stair, 2.5 m wide with landings, joins every ledge and reaches every door. On the sand: one clinker-built sailing boat about 7 m long leaning on wooden props, two rowing boats pulled up on the slipway. Colours of this shore: lime plaster in a faded dusty rose, worn through to stone; doors and shutters in weathered sea green; ochre waxed canvas, undyed linen, dark tarred oak, iron and grey slate. Real scale: doors 2.2 m high, storeys 3 m, walls 70 cm thick at the openings. Materials: layered grey sea rock with cracks and lichen, grass only where soil can stay; plaster patched, cracked and stained below the sills; oak silvered by sun and darker where hands and ropes touch it; lowest stones dark, wet and grown with weed and small barnacles; wet sand with shallow tide pools and footprints near the stair. Water: clear and shallow over sand, foam only where it meets stone, natural reflections. Everything stands on something: foundations stepped into rock, beams resting on walls, stairs reaching doors, ropes tied at both ends, water draining to the sea. Few well-chosen objects, only where someone works: nets, oars, baskets, barrels. Wind: grass, nets and the sail move the same way. Quality references, only for level of realism, light and craft, never for places, buildings or symbols: The Witcher 3 for timber and stone worn by use; A Plague Tale: Requiem for believable working harbours; Hogwarts Legacy for solid historical construction; GreedFall: The Dying World for a salt-beaten port in classical light; Dishonored 2 for one strong light and clear shadows; Ghost of Yotei for few elements and visible wind; Clair Obscur: Expedition 33 for one colour mood. Light: late-afternoon sun from the left, long clear shadows, cool sky fill, light sea haze. Look: realistic fantasy, 28 mm lens, everything in focus, natural contrast, muted earthy palette. Not a painting, not an illustration, not storybook art, no outlines, no curved or sagging roofs, no boat-shaped roofs, no seashell roofs, no striped lighthouse, no crooked chimneys. No people, no text, no signs, no logos, no watermark, no existing franchise designs, original design.
+In-engine screenshot quality view of a small working fishing harbour, realistic fantasy, from a current high-end third-person action RPG. Photographic realism in materials and light, sober historical construction, natural imperfection. Single 4:3 image, eye height of a second-floor window, 28 mm lens, everything in focus.
+
+PLACE. A narrow sea inlet between two tall cliffs of layered grey rock, at low tide. Open sea and a hazy far shore on the left. On the right the village climbs the cliff on four natural rock ledges. The player arrives on foot across the beach in the foreground, reads the whole route at one glance and walks it to the top.
+
+FOREGROUND. Wet sand with shallow tide pools. One clinker-built sailing boat, 7 m long, leaning on wooden props. Behind it a quay wall of large dressed stone blocks with iron mooring rings, one stone stair down to the sand and one sloping stone slipway with two rowing boats pulled up.
+
+FIRST LEDGE, THE QUAY, 6 m wide, left to right:
+- Tide tower at the far seaward end, on its own rock spur: eight-sided, 14 m tall, bare weathered stone, tide marks cut into the base, small bell, iron and glass lantern on top, door above high water. The landmark of the scene.
+- Oak swing crane at the quay edge: stone base, one arm, hand winch, one pulley, one rope, one iron hook holding one wicker basket over the water.
+- Fish loggia: four stone arches at ground level, stone cutting tables, a drain channel in the paving running to the sea, one plastered floor above for storing salt.
+- Boat shed at the head of the slipway: long, low, stone, two wide arches, a half-repaired hull inside on timber blocks.
+
+SECOND LEDGE. Three narrow fishermen's houses side by side: stone ground floor for nets, two plastered floors above, small deep-set windows.
+THIRD LEDGE. Sailmaker's loft: long, dark tarred boards on a stone base, a row of tall windows, one outside beam with one ochre canvas sail hung to dry.
+TOP LEDGE. Two-storey stone and plaster inn, wide chimney, paved terrace with a simple pergola, held by a dry-stone retaining wall. Above it a rope and plank bridge between two stone piers leads to a headland with wind-bent pines.
+ONE ROUTE. A single stone stair, 2.5 m wide with landings, joins all ledges and reaches every door.
+
+CONSTRUCTION. Straight ridges, plumb walls, simple gabled roofs of grey slate, a few stones laid on them against the wind. Heavy oak beams with visible pegged joints. Doors 2.2 m high, storeys 3 m, walls 70 cm thick at the openings. Foundations are stepped into the rock, beams rest on walls, ropes are tied at both ends, gutters and channels lead water to the sea. Repairs are visible: replaced planks, patched plaster, re-pointed stone.
+
+MATERIALS AND COLOUR. Lime plaster in faded dusty rose, worn through to stone and stained below the sills. Doors and shutters in weathered sea green. Ochre waxed canvas, undyed linen, silvered oak darkened where hands and ropes touch it, iron, slate. Lowest stones dark and wet with weed and barnacles. Cliff rock with cracks and lichen, grass only where soil can stay. Muted earthy palette. Few objects, only where someone works: nets, oars, baskets, barrels.
+
+LIGHT AND AIR. Late-afternoon sun from the left, long clear shadows, cool sky fill, light sea haze that separates the ledges. Clear shallow water over sand, foam only where it meets stone, true reflections. Wind moves grass, nets and sail the same way.
+
+QUALITY REFERENCES for realism, light and craft only, not for places, buildings or symbols: The Witcher 3 for worn timber and stone, A Plague Tale: Requiem for a believable harbour, Hogwarts Legacy for solid historical building, Dishonored 2 for one strong light and clear shapes, Ghost of Yotei for few elements and visible wind.
+
+Original design. An empty harbour with no people. No text, signs, logos or watermark. No outlines, brushwork or illustration look.
 ```
 
 ## Cosa cambia nel piano
