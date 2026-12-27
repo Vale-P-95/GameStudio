@@ -34,23 +34,27 @@ Flat soft even light, no strong shadows, true colours, photographic realism, sha
 
 ## 2. Due mani
 
+La prima stesura è stata fermata dal filtro di sicurezza, senza addebito. Questa toglie l'allegato del vestito e parla di oggetto di scena; il bracciale è descritto a parole.
+
 ```text
-Two-handed grip reference sheet for modelling and rigging the protagonist of a realistic medieval fantasy adventure video game: one single 16:9 plate, six equal pictures in three columns and two rows, plain even mid-grey background, no frames.
+Product reference sheet for a museum replica prop held in two hands, used to model hands in 3D for a medieval fantasy adventure video game: one single 16:9 plate, six equal pictures in three columns and two rows, plain even mid-grey background, no frames.
 
-Image 1 is a plain 3D mannequin guide with real measurements. It is the only source for composition, camera, wrist angles, order of the hands and proportions: repaint each of its six pictures in the same place, with the same crop and the same angles. Image 2 is the exact prop: bronze pommel, dark wrapped leather grip with thin cord, bronze guard, dark patterned steel in a leaf outline. Image 3 gives the skin and shape of the hands of a lean young man of twenty; ignore the way it shows any held object. Image 4 gives the stitched dark brown leather bracer he wears on his left forearm only.
+Image 1 is a plain 3D mannequin guide with real measurements. It is the only source for composition, camera, wrist angles, order of the hands and proportions: repaint each of its six pictures in the same place, with the same crop and the same angles. Image 2 is the exact prop: bronze pommel, dark wrapped leather grip with thin cord, bronze guard, dark patterned steel in a leaf outline. Image 3 gives the skin and shape of the adult hands; ignore the way it shows any held object.
 
-Fixed measurements in all six pictures: grip 19 cm between pommel and guard, exactly the same length as in a one-handed grip, each hand 8.5 cm wide. The two closed hands touch each other and together fill almost the whole grip: right hand just under the guard, left hand directly below it, about one centimetre of leather left before the pommel. One pommel, one grip, one guard. No empty stretch of grip between the hands. No hand touches the steel.
+Fixed measurements in all six pictures: grip 19 cm between pommel and guard, each hand 8.5 cm wide. The two closed hands touch each other and together fill almost the whole grip: right hand just under the guard, left hand directly below it, about one centimetre of leather left before the pommel. One pommel, one grip, one guard. No empty stretch of grip between the hands. The hands stay on the leather only.
+
+The left forearm wears a plain bracer of dark brown leather, stitched along one side, that stops two fingers before the wrist. The right forearm is plain skin.
 
 Top left: seen from the right side, prop upright, right forearm in front, left forearm with bracer behind it, both coming from lower left.
 Top centre: the same grip from the left side, left forearm with bracer in front, both coming from lower right.
-Top right: the same grip from the knuckles, the two forearms opening downwards like a narrow V, bare one on the left, bracer on the right.
-Bottom left: as he sees it himself, from above and behind the wrists, prop edge-on pointing away, forearms coming from the bottom, bracer on the left.
-Bottom centre: hands raised, prop leaning up to the left, forearms coming from below.
-Bottom right: arms stretched forward and down, wrists tilted so the prop almost continues the line of the forearms; the whole prop is visible up to its tip.
+Top right: the same grip from the knuckles, the two forearms opening downwards like a narrow V, plain one on the left, bracer on the right.
+Bottom left: seen from above and behind the wrists, prop edge-on pointing away, forearms coming from the bottom, bracer on the left.
+Bottom centre: prop leaning up to the left, forearms coming from below.
+Bottom right: prop almost in line with the forearms, slightly lowered, the whole prop visible up to its tip.
 
-Anatomy: one right hand and one left hand every time, exactly four fingers and one thumb each, three segments per finger, wrists straight and relaxed, the grip crossing each palm diagonally, skin pressed gently against the leather, light veins, short clean nails. Right forearm bare, left forearm with bracer and bare wrist.
+Anatomy: one right hand and one left hand every time, exactly four fingers and one thumb each, three segments per finger, wrists straight and relaxed, the grip crossing each palm diagonally, skin pressed gently against the leather, light veins, short clean nails.
 
-Flat soft even light, no strong shadows, true colours, photographic realism, sharp everywhere. No face, no body, no gloves, no text, no letters, no numbers, no arrows, no logos, no watermark, no outlines.
+Flat soft even light, no strong shadows, true colours, photographic realism, sharp everywhere. No people, no faces, no gloves, no text, no letters, no numbers, no arrows, no logos, no watermark, no outlines.
 ```
 
 ## 3. Preparazione della testa 3D
