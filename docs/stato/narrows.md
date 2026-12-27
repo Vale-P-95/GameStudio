@@ -17,6 +17,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Luce portata verso le tavole, rivista il 26/12: cielo azzurro pieno, nuvole bianco caldo, sera dorata e non più malva (`narrows_light_presets.json`, blocco `grade`). Il sole del pomeriggio ora sta di fronte a sinistra, come nella tavola (`sun_turn` -128; era -135 nella PR 836, scelto su foto senza le pareti di roccia, E-210): luce radente e calda sulla rupe, riflesso dorato sul mare, ombre viola che vengono verso chi guarda, tramonto dietro i pini. La mattina illumina il porto da davanti. Provato anche con le ombre della PR 801.
 - Interni (26/12): sette stanze nuove (osservatorio con ballatoio, casa del guardiano, veleria, torre delle maree, casa della banchina, casa degli aquiloni, casa rosa) e 18 case che prima restavano chiuse ora si aprono. Restano chiuse: pescheria, casa delle reti, case basse e botteghe del quartiere rosa, palafitte, vicolo della riva ovest. Tutte le 36 porte hanno la soglia a terra e libera: la casa a ballatoio del porto è 0,9 m più indietro (i gradini finivano nel vuoto), banco del pesce, reti e panca non chiudono più due scalette del quartiere rosa. Scale di `nr_drum_house` e `nr_shell_shop` rifatte ad angolo, con pianerottolo e vano aperto nel soffitto; `nr_shell_up` ha 7,7 m² comodi (erano 5,2). `nr_salt_house` ha ancora la vecchia rampa dritta: si sale, ma è ripida.
 - Scale interne (26/12): tutte a misura di Wren. La casa del sale sale ad angolo, con parapetto di pesci segati nel legno e il cassone del sale nel sottoscala; nella veleria la rampa è più dolce e la panca non sta più davanti. Controllo: `tools/godot/stairs_check.gd`.
+- **Acqua (26/12, PR 840):** rupe, palafitte e barche si specchiano, via le stelline, riva bagnata. Da rifare: le pozze azzurre dipinte sulla spiaggia.
 
 ## Decisioni e perché
 
@@ -25,7 +26,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 716 (sentieri delle terrazze).
 
 ## Problemi aperti
-- Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, bordo netto dell'acqua, ciuffi neri alla base del palo.
+- Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, ciuffi neri alla base del palo.
 - Vista terrazze in QHD 17,88 ms, sopra il limite.
 - Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
 - Dalla tavola mancano la fila di case contro la rupe, i pini contorti e l'osservatorio a padiglione.
