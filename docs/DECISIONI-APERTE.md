@@ -32,13 +32,6 @@
 - **Sblocca:** pagina Steam, teaser, testi in inglese, copioni.
 - **Leggi:** [glossario.md](glossario.md) §7, [pitch.md](pitch.md).
 
-## 5. Genere e pronomi di Wren
-
-- **Opzioni:** pronomi fissi (lui o lei) · neutri (they) · scelta del giocatore.
-- **Consiglio:** neutro o scelta del giocatore, coerente con "aspetto scelto dal giocatore" e con la variante H (D-047). Nei testi italiani si usa già la forma neutra.
-- **Sblocca:** dialoghi, doppiaggio, localizzazione.
-- **Leggi:** [glossario.md](glossario.md) §6 (incoerenza 6).
-
 ## 6. Makara a Stillmere e selkie al Floe
 
 - **Opzioni:** (a) aggiungere il **makara** (benevolo, prova) come guardiano del lago a Stillmere, o la **naga** se serve più grande; (b) spostare la **selkie** dai Narrows al Floe, dove oggi ci sono solo ostili.
@@ -88,4 +81,4 @@
 
 ## Già chiuse (non servono più)
 
-P-01 (annotare rende più vera una creatura): superata da D-046. Nome arena di Tarantasio: ora **The Sink**. Passage e Warden nei testi italiani: applicati (PR 153). Terrain3D 1.1.0 o 1.2.0: la 1.1.0 installata è l'ultima stabile pubblicata, la 1.2.0 stabile non esiste ancora ([ADR 0004](decisions/0004-fisica-jolt-effetti.md)).
+Genere di Wren (punto 5): uomo, 20 anni, D-071. P-01 (annotare rende più vera una creatura): superata da D-046. Nome arena di Tarantasio: ora **The Sink**. Passage e Warden nei testi italiani: applicati (PR 153). Terrain3D 1.1.0 o 1.2.0: la 1.1.0 installata è l'ultima stabile pubblicata, la 1.2.0 stabile non esiste ancora ([ADR 0004](decisions/0004-fisica-jolt-effetti.md)).
