@@ -114,6 +114,8 @@ strato si legge scende da 0,70 a 0,01 per gli angoli e a 0,35 per gli strati. La
 | Pianure, strada | 5,4 e 4,9 | 0,01 | 0,01% |
 | Pianure, arrivo | 6,8 e 6,2 | 0,03 | 0% |
 
+![Borgo prima e dopo, con le letture per punto](../../../production/qa/evidence/velatura/terreno.jpg)
+
 A occhio, anche ingrandendo i riquadri peggiori, le due immagini sono uguali. Camminando non è stato misurato.
 **Che cosa aspettarsi:** a dicembre togliere un terzo delle letture ha dato circa 1,2 ms alle Pianure sul PC. Il guadagno di adesso va misurato:
 `python tools/audit/gpu_cost_map.py --godot <godot> --land hollow_plains --views borgo_alto,salita,arrivo --size 2560x1440 --rounds 3 --only ground --out <cartella>`.
