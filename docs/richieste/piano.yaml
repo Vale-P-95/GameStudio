@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-024
-  testo: Direzione scelta, a metà fra Dishonored 2 e Hogwarts Legacy. Tocca a te confermare le tre prove; fino ad allora nessuna immagine.
+  testo: Riferimenti di stile e telecamera decisi. Tocca a te dare il via alle tre prove di stile; fino ad allora nessuna immagine.
 
 fasi:
   - nome: Stile e concept
@@ -17,12 +17,13 @@ fasi:
     wren:
       titolo: Concept di Wren
       passi:
-        - Stili scelti insieme, prima di ogni immagine
-        - Prove dello stesso Wren negli stili scelti
+        - Sette giochi di riferimento uniti in uno stile solo
+        - Tre prove con pesi e colori diversi, stesso Wren e stesso porto
         - Bozze del vestito e quattro sagome di spada
-        - Prova in grigio di telecamera e movimento
+        - Tre distanze di telecamera provate in grigio
+        - Pelle e occhi, i nostri contro Human Shaders
     cancello: Scegli lo stile del gioco e i concept di ambiente e Wren
-    ricevi: Le prove di stile affiancate, sullo stesso Wren e sullo stesso scorcio del porto
+    ricevi: Le tre prove di stile affiancate, sullo stesso Wren e sullo stesso scorcio del porto
 
   - nome: Angolo campione
     ambiente:

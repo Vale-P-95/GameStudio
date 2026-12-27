@@ -514,7 +514,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World.
+      È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. Li approva tutti e cinque, da unire ai primi due in uno stile solo. Le prove sono tre dosaggi: porto vissuto (caldi), luce da quadro (freddi), vento e colore (accesi).
 
   - id: R-025
     titolo: Mappa cliccabile del piano
@@ -559,7 +559,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Dettagli nella scheda Wren del piano.
+      Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Valerio approva la proposta il 27/12/2026: 3,5-4 m, Wren un po' di lato, tre distanze da provare. Dettagli nella scheda Wren del piano.
 
   - id: R-027
     titolo: Strumento per visi più realistici in Godot
@@ -582,7 +582,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Probabilmente Human Shaders di MatMADNESS, da confermare.
+      È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
