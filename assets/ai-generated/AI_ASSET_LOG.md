@@ -909,4 +909,6 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 
 ## Porto di The Narrows ripensato (27/12/2026)
 
-3 immagini di concept dal solo testo, senza tavola allegata, con `gpt_image_2_6`, `seedream_5_5` e `muse_image_2_0`, 2K, 3,75 crediti Higgsfield. In attesa della scelta di Valerio. Prompt completo e job: [prompts/porto-narrows-ripensato-2026-12-27.md](prompts/porto-narrows-ripensato-2026-12-27.md).
+3 immagini di concept dal solo testo, senza tavola allegata, con `gpt_image_2_6`, `seedream_5_5` e `muse_image_2_0`, 2K, 3,75 crediti Higgsfield. Scelta la versione di `gpt_image_2_6`. Prompt completo e job: [prompts/porto-narrows-ripensato-2026-12-27.md](prompts/porto-narrows-ripensato-2026-12-27.md).
+
+Versione fantasy medievale: 1 immagine con `gpt_image_2_6`, con la versione scelta come allegato, 2 crediti. In attesa del parere di Valerio. Prompt e job: [prompts/porto-narrows-medievale-2026-12-27.md](prompts/porto-narrows-medievale-2026-12-27.md).

@@ -1,6 +1,6 @@
-# Il porto di The Narrows, versione fantasy medievale (bozza del 27/12/2026)
+# Il porto di The Narrows, versione fantasy medievale (27/12/2026)
 
-**Stato: da approvare. Nessuna immagine generata.** Valerio (18:04 UTC) ha scelto H come base con la luce di I, e ha chiesto che il porto si legga come fantasy in ambientazione medievale. Prima prova: [porto ripensato](porto-narrows-ripensato-2026-12-27.md). Lettere: G `seedream_5_5`, H `gpt_image_2_6`, I `muse_image_2_0`.
+**Stato: generata il 27/12/2026 alle 18:20 UTC, dopo il "Procedi" di Valerio; in attesa del suo parere.** Job `94d11468-38e0-4b56-b792-bf9654fa5c1a`, 2 crediti, originale in `/mnt/project-files/porto-narrows/porto-medievale-1.png`. Valerio (18:04 UTC) ha scelto H come base con la luce di I, e ha chiesto che il porto si legga come fantasy in ambientazione medievale. Prima prova: [porto ripensato](porto-narrows-ripensato-2026-12-27.md). Lettere: G `seedream_5_5`, H `gpt_image_2_6`, I `muse_image_2_0`.
 
 **Il limite dei documenti:** `design/narrative/bibbia-narrativa.md` dice che il mondo è un medioevo semplice e che di soprannaturale c'è una cosa sola, legata alla trama. Quindi niente luci magiche o cristalli. Il fantasy viene da natura eccezionale, scala e ingegno degli artigiani.
 
@@ -65,3 +65,12 @@ LOOK. High-end third-person fantasy RPG environment, in-engine quality, 28 mm le
 ## Controllo dopo la generazione
 
 Scala continua dalla sabbia alla locanda attraverso la porta; ruota della gru collegata alla corda; lancetta unica e nessun numero; tre case, loggia con il piano di sopra; arco di mare che non copre la torre; niente vetri grandi, tubi o ringhiere; luce calda da sinistra.
+
+## Esito del primo giro
+
+Riusciti: fuoco, gru a ruota, porta, arco di mare, piano del sale, scala continua, luce calda, finestra in primo piano tolta. Da correggere:
+
+- Il quadrante sembra un orologio. Meglio un'asta verticale con un indicatore che sale e scende come l'acqua.
+- Le porte delle tre case danno quasi sul tetto della loggia: manca una strada larga 2,5 m.
+- Legno e intonaco troppo puliti e uguali: servono usura, rosa più spento, tre case diverse.
+- Insegne troppo grandi, vetri accanto alle imposte, paletti con catena sulla banchina, un secondo arco non richiesto.
