@@ -108,15 +108,16 @@ strato si legge scende da 0,70 a 0,01 per gli angoli e a 0,35 per gli strati. La
 | Cedar Deep, villaggio_strada | 6,0 e 5,3 | 0,33 | 0,02% |
 | Cedar Deep, villaggio_ritorno | 7,6 e 5,7 | 0,08 | 0,10% |
 | Cedar Deep, sentiero | 9,8 e 4,9 | 0,16 | 0,63% |
-| Cedar Deep, oggetti_santuario | 7,9 e 5,6 | 0,09 | 0,25% |
-| Pianure, borgo_alto | almeno 13,9 e 7,0 | 0,61 | 1,39%, in parte ombre che si stavano ancora muovendo |
-| Pianure, salita | 9,8 e 7,4 | 0,03 | 0,07% |
-| Pianure, strada | 5,4 e 4,9 | 0,01 | 0,01% |
-| Pianure, arrivo | 6,8 e 6,2 | 0,03 | 0% |
+| Cedar Deep, oggetti_santuario | 7,8 e 5,6 | 0,09 | 0,25% |
+| Pianure, borgo_alto | almeno 13,7 e 4,4 | 0,61 | 1,39%, in parte ombre che si stavano ancora muovendo |
+| Pianure, salita | 9,6 e 6,6 | 0,03 | 0,07% |
+| Pianure, strada | 5,3 e 4,7 | 0,01 | 0,01% |
+| Pianure, arrivo | 6,6 e 5,8 | 0,03 | 0% |
 
 ![Borgo prima e dopo, con le letture per punto](../../../production/qa/evidence/velatura/terreno.jpg)
 
 A occhio, anche ingrandendo i riquadri peggiori, le due immagini sono uguali. Camminando non è stato misurato.
+
 **Che cosa aspettarsi:** a dicembre togliere un terzo delle letture ha dato circa 1,2 ms alle Pianure sul PC. Il guadagno di adesso va misurato:
 `python tools/audit/gpu_cost_map.py --godot <godot> --land hollow_plains --views borgo_alto,salita,arrivo --size 2560x1440 --rounds 3 --only ground --out <cartella>`.
 
