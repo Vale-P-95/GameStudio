@@ -20,9 +20,21 @@ const SOLID := {
 	"basket": Vector3(0.50, 0.38, 0.50),
 	"eight_vales_cache": Vector3(0.60, 1.20, 0.95),
 	"floe_cache": Vector3(1.25, 0.95, 1.20),
+	"cedar_deep_cache": Vector3(3.40, 4.20, 4.00),
+	"hollow_plains_cache": Vector3(1.25, 0.36, 1.25),
+	"narrows_cache": Vector3(1.30, 0.85, 0.95),
+	"scrivenhold_cache": Vector3(1.96, 2.20, 0.52),
 }
-## Where that box stands, when not in the middle: the winch beside its chest.
-const SOLID_AT := {"eight_vales_cache": Vector3(-1.45, 0.0, 0.0)}
+## Where that box stands, when not in the middle: the winch beside its chest, the trunk with the
+## deck before its door.
+const SOLID_AT := {
+	"eight_vales_cache": Vector3(-1.45, 0.0, 0.0),
+	"cedar_deep_cache": Vector3(0.0, 0.0, 0.55),
+}
+## Where one reaches it from, when the middle is too far inside: the front of the deck.
+const REACH_AT := {"cedar_deep_cache": Vector3(0.0, 0.0, 2.2)}
+## The sod around a cache that is dug in dry ground, to walk on over the hollow (m).
+const SOD := {"hollow_plains_cache": Vector3(3.4, 0.3, 3.4)}
 ## What is left to bump into once open: the ice has melted round the chest.
 const SOLID_OPEN := {"floe_cache": Vector3(0.76, 0.46, 0.50)}
 ## What the interact key says for each kind of container, and for the cache of each land.
@@ -105,7 +117,7 @@ static func create(row: Dictionary, chest: bool, player_layer: int) -> WeaponSpo
 	shape.radius = REACH
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
-	collider.position.y = 0.8
+	collider.position = REACH_AT.get(row.get("container", ""), Vector3.ZERO) + Vector3.UP * 0.8
 	spot.add_child(collider)
 	for item: String in row.get("items", {}):
 		spot.items[StringName(item)] = int(row["items"][item])
@@ -201,6 +213,10 @@ func _build_container(row: Dictionary) -> void:
 		_body = solid(size)
 		_body.position = SOLID_AT.get(model_id, Vector3.ZERO)
 		add_child(_body)
+	if SOD.has(model_id):
+		var sod := solid(SOD[model_id])
+		sod.position.y = -SOD[model_id].y
+		add_child(sod)
 
 
 func _build_chest() -> void:

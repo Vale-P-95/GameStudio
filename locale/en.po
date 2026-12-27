@@ -2309,6 +2309,18 @@ msgstr "Eight Vales beam mallet"
 msgid "Floe beam mallet"
 msgstr "Floe beam mallet"
 
+msgid "Cedar Deep marking maul"
+msgstr "Cedar Deep marking maul"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Hollow Plains coulter blade"
+
+msgid "Narrows line-caster"
+msgstr "Narrows line-caster"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Scrivenhold parted dividers"
+
 msgid "Stillmere binder's mallet"
 msgstr "Stillmere binder's mallet"
 

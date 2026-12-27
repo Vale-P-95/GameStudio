@@ -160,6 +160,15 @@ python assets/art/3d/weapons/scripts/make_regional_resources.py                 
 
 Confronti con le tavole: `production/qa/evidence/armi-regionali/`.
 
+### Pezzi unici di Cedar Deep, Hollow Plains, Narrows e Scrivenhold (27/12/2026)
+
+`cedar_marking_maul`, `plains_coulter_blade`, `narrows_line_caster` (con `narrows_bolt`), `scrivenhold_parted_dividers` (e `_off`, la metà della mano sinistra), dalle tavole in `assets/art/concept/weapons/`. Li disegna `scripts/land_uniques.py`.
+
+- **Nome della terra in una parola** (`cedar`, `plains`): gli script dividono il nome al primo `_`.
+- **Gemelle diverse**: `Weapon.off_hand_scene` è il modello della seconda metà; senza, la mano sinistra porta la stessa arma.
+- **Materiali**: 19 nuovi in `src/resources/weapons/surfaces/`, tutti sulle superfici 4K già condivise.
+- **Guardarle in gioco**: `tools/godot/weapon_sheet.tscn` (da ferme e in mano, in guardia, sulla schiena, nei colpi). Prove 13-15 in `production/qa/evidence/armi-regionali/`.
+
 ### Dove si trovano nel gioco (24/12/2026)
 
 Luoghi, casse, botteghe e prezzi: `src/resources/weapons/regional/weapon_finds.json` (regole in `design/mechanics/armi-oggetti-valuta.md` §15).

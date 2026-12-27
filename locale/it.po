@@ -2537,6 +2537,18 @@ msgstr "Maglio di trave di Eight Vales"
 msgid "Floe beam mallet"
 msgstr "Maglio di trave del Floe"
 
+msgid "Cedar Deep marking maul"
+msgstr "Maglio marchiatore di Cedar Deep"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Lama di coltro di Hollow Plains"
+
+msgid "Narrows line-caster"
+msgstr "Lanciasagole dei Narrows"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Compasso diviso di Scrivenhold"
+
 msgid "Stillmere binder's mallet"
 msgstr "Mazzuolo da legatore di Stillmere"
 
