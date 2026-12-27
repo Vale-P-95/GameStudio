@@ -30,6 +30,8 @@ const PLACE_STEP := 0.01
 const PLACES := Vector2(0.25, 0.5)
 ## Wren falls into the sea when she is this far under its surface (m).
 const DROWNS := 1.2
+## The deepest water (m) she is brought back to: well short of DROWNS, or she would drown again.
+const FIRM_DEPTH := 0.6
 ## A place is reached within this distance (m).
 const PLACE_NEAR := 5.0
 
@@ -193,7 +195,7 @@ func _put(at: Vector3, yaw: float) -> void:
 	player.global_position = at + Vector3.UP * 0.1
 	player.velocity = Vector3.ZERO
 	player.spawn_point = player.global_transform
-	_firm = player.global_transform
+	_firm.origin = at
 	player.visual.rotation.y = yaw
 	player.reset_physics_interpolation()
 	player.traversal.forget_fall()
@@ -202,8 +204,11 @@ func _put(at: Vector3, yaw: float) -> void:
 	player.camera_rig.snap()
 
 
-## True with ground all around her feet: not on the very edge she is about to fall from.
+## True with ground all around her feet, and no deep water: not on the very edge she is about to
+## fall from, nor where she is about to drown.
 func _is_firm() -> bool:
+	if player.global_position.y < float(data["mare"]) - FIRM_DEPTH:
+		return false
 	var space := get_world_3d().direct_space_state
 	for way: Vector3 in [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
 		var from := player.global_position + way * 0.6 + Vector3.UP * 0.5
@@ -275,6 +280,10 @@ func _build() -> void:
 	var tools: Dictionary[String, SurfaceTool] = {}
 	var world := _add_body("Collisions", WORLD_LAYER)
 	var steps := _add_body("Steps", STEP_LAYER)
+	var finished: Dictionary[String, bool] = {}
+	for corner: FinishedCorner in find_children("*", "FinishedCorner", false, false):
+		for title in corner.replaces:
+			finished[title] = true
 	for piece: Dictionary in data["pezzi"]:
 		var faces := _faces_of(piece)
 		var shape := CollisionShape3D.new()
@@ -295,7 +304,7 @@ func _build() -> void:
 			shape.shape = hull
 		var body := steps if piece.has("gradino") else world
 		body.add_child(shape, true)
-		if not piece.has("materiale"):
+		if finished.has(piece["nome"]) or not piece.has("materiale"):
 			continue
 		var material: String = piece["materiale"]
 		if not tools.has(material):

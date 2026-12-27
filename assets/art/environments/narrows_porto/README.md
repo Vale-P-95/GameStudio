@@ -1,0 +1,16 @@
+# Porto dei Narrows: pezzi finiti
+
+- `loggia_pesce.glb`: il primo angolo finito (loggia del pesce, lastricato, bordo della banchina, oggetti). Si rifà con
+  `python3 tools/blender/narrows_porto/angolo_loggia.py assets/art/environments/narrows_porto/loggia_pesce.glb`:
+  le misure vengono da `pianta.py`, i pezzi riutilizzabili da `pezzi_veri.py`.
+- `*.tres`: i materiali. Le superfici del modello portano il loro nome; il colore dei vertici tinge ogni pietra e ogni asse.
+- `*_colore`, `*_normali`, `*_orm`: fatte con `tools/blender/narrows_porto/materiali_veri.py`, compresse BC7 con mipmap.
+
+| Materiale | Ripetizione | Scansioni di partenza (Poly Haven, CC0) | Memoria video |
+|---|---|---|---|
+| pietra | 1,5 m, 4K | [rock_08](https://polyhaven.com/a/rock_08) | 50 MB |
+| intonaco | 4 m, 4K | [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered), rock_08 | 50 MB |
+| ardesia | 2 m, 4K | rock_08 | 50 MB |
+| legno | 0,7 m, 2K | [rough_wood](https://polyhaven.com/a/rough_wood) | 17 MB |
+
+Nessun credito e nessuna immagine generata.

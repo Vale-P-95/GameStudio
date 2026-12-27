@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="9_day"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_sea.gd" id="10_sea"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/arch_beam.gd" id="11_beam"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="12_corner"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/loggia_pesce.glb" id="13_loggia"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_near.tres" id="3_near"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_medium.tres" id="4_medium"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_far.tres" id="5_far"]
@@ -52,6 +54,14 @@ environment = SubResource("Env_noon")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 light_angular_distance = 0.5
 shadow_enabled = true
+
+[node name="Loggia" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("12_corner")
+model = ExtResource("13_loggia")
+replaces = PackedStringArray("Loggia del pesce", "Loggia del pesce tetto", "Loggia del pesce deposito", "porta del sale", "Banco del pesce", "Botti del sale")
+solids = PackedVector4Array(18.75, 3.5, -16, 0.27, 19.45, 3.5, -16.05, 0.24, 20.3, 3.5, -15.98, 0.29, 22.88, 3.5, -9.58, 0.3, 22.62, 3.5, -8.98, 0.27)
+sun = NodePath("../Sun")
+bounces = PackedVector3Array(13.2, 4.1, -11.4, 16.5, 4.1, -11.4, 19.8, 4.1, -11.4)
 
 [node name="Sea" type="Node3D" parent="."]
 script = ExtResource("10_sea")
