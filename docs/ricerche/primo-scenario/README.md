@@ -76,3 +76,13 @@ Letti in riassunto automatico, tranne Kotaku, ArtStation e 80.lv (gallerie solo 
 | [Ghost of Yōtei](https://www.gamesradar.com/games/open-world/ghost-of-yoteis-art-director-wanted-the-rpg-to-look-like-a-living-painting-but-the-detail-required-stresses-even-me-out-when-the-wind-blows-the-trees-know-how-strong-the-wind-is) | «Quadro vivo»: togliere elementi invece di aggiungerne, vento collegato a tutto |
 | [GreedFall: The Dying World](https://www.creativebloq.com/3d/video-game-design/exploring-the-baroque-art-dna-of-greedfall-the-dying-world) | Città portuale, semi-realismo, luce da pittura classica |
 | [Avowed](https://wccftech.com/avowed-art-director-explains-why-the-studio-went-with-a-vibrant-colorful-style/) | Scartato: colori molto accesi, lontano dalla direzione scelta |
+
+## Pelle e occhi realistici in Godot (27/12/2026)
+
+Letti in riassunto automatico, niente scaricato o provato.
+
+| Fonte | A cosa serve |
+|---|---|
+| [Human Shaders](https://github.com/matmadness/HumanShaders) | Pelle, occhio e velo umido. MIT e CC BY 4.0, Godot 4.5 o successivi, non più mantenuto. Testa Digital Emily 2 con licenza poco chiara: non usarla nel gioco. Testa Infinite CC BY 3.0: va bene per il confronto |
+| [Dimostrazione su itch.io](https://matmadness.itch.io/godot-human-shaders) | Provata dall'autore su RTX 3060; segnalati problemi con schede AMD, risolti con driver o d3d12 |
+| [Digital Production](https://digitalproduction.com/2025/09/23/skin-deep-code-clean-free-human-shaders-for-godot-yes-godot-not-unreal/) | Avverte che la pelle realistica pesa e va regolata per ogni personaggio |

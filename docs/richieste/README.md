@@ -24,7 +24,7 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-018 | [Fermare o no i test sul PC](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Risposta: no, i test continuano. Servono come base di confronto. | Risposta motivata | [prova 1](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) |
 | R-025 | [Mappa cliccabile del piano](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi) | Fasi, cancelli, corsie e obiettivi si aprono con un tocco<br>La mappa si genera dal registro, quindi mostra lo stato vero | [PR 887](https://github.com/Vale-P-95/GameStudio/pull/887), [prova 1](https://claude.ai/artifact/UVRgPtNcTmV3uTomhgJ76S) |
 
-## Chiesto, da approvare (22)
+## Chiesto, da approvare (23)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
@@ -50,6 +50,7 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-023 | [Creature da parte, solo ambiente e protagonista](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-395c3540-c40b)<br>I colpi di Wren si provano su un manichino. | Nessun lavoro sulle creature finché Valerio non le riprende |  |
 | R-024 | [Decidere prima lo stile grafico e i concept, senza trama](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-90816e05-370e)<br>È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. | Valerio sceglie quali stili provare, prima di generare immagini<br>Valerio sceglie lo stile grafico fra le prove<br>Valerio approva i concept di molo, case, stanza e scogliera<br>Valerio approva i concept di Wren, vestito e spada |  |
 | R-026 | [Terza persona come Hogwarts Legacy](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Dettagli nella scheda Wren del piano. | Valerio prova tre distanze di telecamera nello stesso percorso e ne sceglie una<br>La telecamera ha un comportamento proprio all'aperto, in corsa, in combattimento, nelle stanze e sulle scale<br>Nessun muro o mobile copre Wren per più di mezzo secondo nel percorso di prova<br>Partenze, arresti, giri e passi di lato hanno un'animazione propria |  |
+| R-027 | [Strumento per visi più realistici in Godot](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>Probabilmente Human Shaders di MatMADNESS, da confermare. | Valerio conferma che lo strumento è quello giusto<br>Confronto affiancato con wren_skin e wren_eye, stesso volto, luce e inquadratura<br>Costo in millisecondi e memoria misurato sul PC di Valerio<br>Il vincitore è provato sul nuovo volto di Wren |  |
 
 ## Proposto da Claude (11)
 

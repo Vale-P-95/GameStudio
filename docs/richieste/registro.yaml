@@ -561,6 +561,29 @@ voci:
     note: >-
       Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Dettagli nella scheda Wren del piano.
 
+  - id: R-027
+    titolo: Strumento per visi più realistici in Godot
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      tra l'altro, se scegliessimo questo genere di grafica piu realistica, non potremmo sferuttare quell took che ti avevo madnato tempo fa che avevano sviluppato proprio per godot per rendere i visi piu realistici? Era un sito.
+    in_gergo: Skin and eye shaders
+    fatto_quando:
+      - Valerio conferma che lo strumento è quello giusto
+      - Confronto affiancato con wren_skin e wren_eye, stesso volto, luce e inquadratura
+      - Costo in millisecondi e memoria misurato sul PC di Valerio
+      - Il vincitore è provato sul nuovo volto di Wren
+    stato: chiesto
+    corsia: 'Wren: tavole, modello, scheletro'
+    fasi:
+      - 0
+      - 2
+    pr: []
+    prove: []
+    note: >-
+      Probabilmente Human Shaders di MatMADNESS, da confermare.
+
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
     origine: Claude
