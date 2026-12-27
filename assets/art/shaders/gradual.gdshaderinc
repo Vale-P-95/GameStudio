@@ -9,8 +9,6 @@
 // Metres of today against those of the reference screen, at the same size on screen: set by
 // DrawDistance.
 global uniform float plant_reach;
-// TRIAL, not for the main: 1 = no stem widened, 2 = the work of gradual() done twice.
-global uniform float plant_trial;
 // Slot 8 is `vanish`, 9 the tint of the leaves. A tree larger than its model keeps its levels
 // for longer.
 instance uniform float plant_size : instance_index(10) = 1.0;
@@ -55,7 +53,7 @@ float gradual_width(float kind, float away) {
 
 // The vertex of a plant. `lens` = PROJECTION_MATRIX[1][1], `lines` = height of the screen in
 // pixels, 0 in the shadows: there nothing is widened.
-vec3 gradual_once(vec3 vertex, vec4 inward, vec2 span, mat4 model, vec3 eye, float lens, float lines) {
+vec3 gradual(vec3 vertex, vec4 inward, vec2 span, mat4 model, vec3 eye, float lens, float lines) {
 	if (inward == vec4(0.0) && span == vec2(0.0)) {
 		return vertex;
 	}
@@ -81,16 +79,4 @@ vec3 gradual_once(vec3 vertex, vec4 inward, vec2 span, mat4 model, vec3 eye, flo
 		}
 	}
 	return vertex + inward.xyz * (1.0 - share * wide);
-}
-
-vec3 gradual(vec3 vertex, vec4 inward, vec2 span, mat4 model, vec3 eye, float lens, float lines) {
-	vec3 once = gradual_once(vertex, inward, span, model, eye, lens, plant_trial == 1.0 ? 0.0 : lines);
-	if (plant_trial == 2.0) {
-		// Zero at run time, but the compiler cannot know it.
-		float nothing = plant_trial - 2.0;
-		vec3 twice = gradual_once(vertex + nothing, inward + nothing, span + nothing, model, eye + nothing,
-				lens + nothing, lines);
-		once = mix(once, twice, 0.5);
-	}
-	return once;
 }
