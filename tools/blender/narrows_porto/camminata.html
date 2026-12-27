@@ -1,12 +1,13 @@
 <!doctype html><meta charset="utf-8"><title>Camminata nel porto grigio</title>
 <style>body{margin:0;background:#222}canvas{display:block}</style>
-<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./jsm/"}}</script>
 <script type="module">
-// Disegna porto.json e camminata.json. disegna(i) rende un fotogramma, vista({...}) uno scatto libero.
+// Disegna porto.json e camminata.json (o ?giro=altro.json; con ?wren=modello.glb usa le sue animazioni). disegna(i) rende un fotogramma, vista({...}) uno scatto libero.
 import * as T from 'three'
 import { figura } from './manichino.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 const q = new URLSearchParams(location.search), W = +(q.get('w') || 1280), H = +(q.get('h') || 720)
-const [porto, giro] = await Promise.all(['porto.json', 'camminata.json'].map(f => fetch(f).then(r => r.json())))
+const [porto, giro] = await Promise.all(['porto.json', q.get('giro') || 'camminata.json'].map(f => fetch(f).then(r => r.json())))
 const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
 r.setSize(W, H, false); document.body.append(r.domElement)
 r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap
@@ -49,6 +50,32 @@ const arti = [[-0.09, 0.9, '#54443a', 0.075, 0.33, 0.07, 0.43, '#6b4526', 0], [0
 })
 wren.add(busto, testa)
 
+// modello con scheletro, tutto di un colore: camminata, corsa e scatto si mescolano secondo la velocità
+let vivo
+if (q.get('wren')) {
+  const g = await new GLTFLoader().loadAsync(q.get('wren')); vivo = { g: g.scene, m: new T.AnimationMixer(g.scene) }
+  g.scene.traverse(o => { if (o.isMesh) { o.material = tinta('#cf8a35'); o.castShadow = o.receiveShadow = true; o.frustumCulled = false } })
+  const piede = g.scene.getObjectByName('DEF-footL'), v = new T.Vector3()
+  vivo.clip = ['Idle_Loop', 'Walk_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop'].map(nome => {
+    const c = g.animations.find(a => a.name === nome), a = vivo.m.clipAction(c), z = []
+    a.play()
+    for (let i = 0; i < 60; i++) { a.time = c.duration * i / 60; vivo.m.update(0); g.scene.updateMatrixWorld(true); piede.getWorldPosition(v); z.push([v.y, v.z]) }
+    a.stop()
+    // falcata: velocità del piede mentre è a terra per la durata del ciclo
+    const terra = Math.min(...z.map(p => p[0])) + 0.025, giu = z.map((p, i) => [p, z[(i + 1) % 60]]).filter(([p, s]) => p[0] < terra && s[0] < terra).map(([p, s]) => p[1] - s[1]).sort((x, y) => x - y)
+    return { a, durata: c.duration, falcata: giu[giu.length >> 1] * 60 }
+  })
+  vivo.clip.forEach(c => { c.a.play(); c.a.setEffectiveWeight(0); c.a.timeScale = 0 })
+  vivo.vel = vivo.clip.map((c, i) => i ? c.falcata / c.durata : 0); window.falcate = vivo.clip.map((c, i) => [c.falcata, vivo.vel[i]])
+  s.add(g.scene); wren.scale.setScalar(0)
+  let fase = 0
+  vivo.pesi = giro.foto.map((f, i) => {
+    const v = f[11], p = [0, 0, 0, 0], [, a, b, c] = vivo.vel
+    if (v < 0.9 * a) { p[1] = v / a / 0.9; p[0] = 1 - p[1] } else if (v < b) { p[2] = Math.max(0, (v - 0.9 * a) / (b - 0.9 * a)); p[1] = 1 - p[2] } else { p[3] = Math.min(1, (v - b) / (c - b)); p[2] = 1 - p[3] }
+    const passo = [1, 2, 3].reduce((t, k) => t + p[k] * vivo.clip[k].falcata, 0) + p[0] * vivo.clip[1].falcata
+    fase += v / giro.fps / passo; return [p, fase % 1]
+  })
+}
 const passi = [0]
 giro.foto.forEach((f, i) => { if (i) passi.push(passi[i - 1] + Math.hypot(f[0] - giro.foto[i - 1][0], f[1] - giro.foto[i - 1][1])) })
 function posa(f, fase, forza) {
@@ -62,8 +89,13 @@ function posa(f, fase, forza) {
 function luce(p) { sole.position.copy(p).add(new T.Vector3(-38, 58, 34)); sole.target.position.copy(p); sole.target.updateMatrixWorld() }
 window.disegna = i => {
   const f = giro.foto[i], a = giro.foto[Math.max(0, i - 2)], v = Math.hypot(f[0] - a[0], f[1] - a[1]) / (2 / giro.fps)
-  posa(f, passi[i] * Math.PI / 1.15, Math.min(1, v / 3)); wren.visible = !window.senzaWren
-  cam.fov = 53; cam.updateProjectionMatrix(); cam.position.copy(su(f[4], f[5], f[6])); cam.lookAt(su(f[7], f[8], f[9]))
+  posa(f, passi[i] * Math.PI / 1.15, Math.min(1, v / 3)); wren.visible = !vivo && !window.senzaWren
+  if (vivo) {
+    const [p, fase] = vivo.pesi[i]
+    vivo.clip.forEach((c, k) => { c.a.setEffectiveWeight(p[k]); c.a.time = k ? fase * c.durata : i / giro.fps % c.durata }); vivo.m.update(0)
+    vivo.g.position.copy(su(f[0], f[1], f[2])); vivo.g.rotation.y = f[3] + Math.PI / 2
+  }
+  cam.fov = f[10] || 53; cam.updateProjectionMatrix(); cam.position.copy(su(f[4], f[5], f[6])); cam.lookAt(su(f[7], f[8], f[9]))
   luce(wren.position); r.render(s, cam)
 }
 let statua
