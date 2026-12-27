@@ -35,7 +35,6 @@
 		{"check": "edificio sospeso", "piece": "floe_faro_tower", "land": "floe", "reason": "Il faro sta sul suo scoglio, un pezzo a parte."},
 		{"check": "edificio sospeso", "piece": "hold_sky_gallery_long", "land": "scrivenhold", "reason": "Galleria coperta fra due file di palazzi."},
 		{"check": "edificio sospeso", "piece": "hold_lamp_stair", "land": "scrivenhold", "reason": "Seconda rampa: poggia sui muri che la chiudono sui tre lati."},
-		{"check": "edificio sospeso", "piece": "hold_muri_watchpost", "land": "scrivenhold", "reason": "Guardiola a sbalzo sul camminamento delle mura."},
-		{"check": "edificio sospeso", "piece": "hold_palazzo_800_tall", "land": "scrivenhold", "at": [15.6, 4.0], "reason": "Ultima casa del viale, sul salto verso il vicolo: il retro lo reggono i due ordini di muro."}
+		{"check": "edificio sospeso", "piece": "hold_muri_watchpost", "land": "scrivenhold", "reason": "Guardiola a sbalzo sul camminamento delle mura."}
 	]
 }
