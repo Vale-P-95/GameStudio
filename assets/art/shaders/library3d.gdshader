@@ -69,9 +69,15 @@ float reached(vec3 to_light) {
 void light() {
 	float facing = dot(NORMAL, LIGHT);
 	float own = shade_strength > 0.0 ? mix(1.0, reached(LIGHT), shade_strength) : 1.0;
-	float lit = clamp(facing * 0.72 + 0.28, 0.0, 1.0) * ATTENUATION * own;
+	// The shadow of the sun fades between two finished tones: through the bands its soft edge would
+	// come out as two hard steps, with the grain of the shadow map on them.
+	float seen = LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION;
+	float lit = clamp(facing * 0.72 + 0.28, 0.0, 1.0) * seen * own;
 	vec3 tone = mix(shadow_tint, mid_tint, smoothstep(0.10, 0.32, lit));
 	tone = mix(tone, light_tint, smoothstep(0.48, 0.78, lit));
+	if (LIGHT_IS_DIRECTIONAL) {
+		tone = mix(shadow_tint, tone, ATTENUATION);
+	}
 	tone *= mix(1.0, 0.36 + 0.62 * clamp(facing, 0.0, 1.0) * own, relief_light);
 	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
 	DIFFUSE_LIGHT += LIGHT_COLOR * tone * reach * (1.0 / PI);

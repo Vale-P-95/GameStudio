@@ -477,11 +477,11 @@ def _va_cherry(name, tall, lean):
             a = 1.05*i+S.uniform(-.25, .25); q = S.uniform(1.15, 1.75) if i < 5 else .15; e = b+Vector((math.cos(a)*q, math.sin(a)*q, H*S.uniform(.22, .40)+(.55 if i == 5 else 0))); m = b.lerp(e, .5)+Vector((0, 0, .16))
             es_tube(mb, [b, b.lerp(m, .5), m, e], [.13, .10, .075, .035], '#5E4438', L3(7, 5, 3), jit=.14, seed=i); pads.append((e+Vector((0, 0, .12)), S.uniform(.80, 1.02)))
             for sg in (-1, 1): t = m+Vector((-math.sin(a)*sg*.55, math.cos(a)*sg*.55, S.uniform(.30, .55))); es_tube(mb, [m, t], [.05, .02], '#5E4438', L3(5, 4, 3)); pads.append((t+Vector((0, 0, .08)), S.uniform(.52, .70)))
-        for c, s in pads:                                                                             # cuore d'ombra e petali a rombo rivolti fuori
-            es_rev_at(mb, c.x, c.y, c.z-s*.42, ((0, s*.10, .40), (s*.50, s*.18, .48), (s*.60, s*.42, .66), (s*.38, s*.68, .85), (0, s*.78, .95)), L3(8, 6, 5), '#D98AA6')
+        spray_crown(name, 'vale_garden', FULL_VALE['cherry'], [(c, (s, s, s*.70)) for c, s in pads], .44, 4.7, low=-.85, hang=.35, tufts=.7, fit=.93, lift=(.36, .85), stand=.35, arch=.24, sky=-.62, sunny=.55); old = MB()
+        for c, s in pads:                                                                             # sorteggi dei petali di prima: tengono fermi quelli a terra e l'erba
             for _ in range(en_k(int(215*s), 8, .36, .13)):
                 d = en_dir(R, -.45, 1.); p = c+Vector((d.x*s*.95, d.y*s*.95, d.z*s*.62+.03))*1.; q = c+(p-c)*R.uniform(.66, 1.04)
-                en_leaf(mb, q, d+Vector((R.gauss(0, .3), R.gauss(0, .3), .25)), R.uniform(.070, .122)*L3(1, 1.55, 2.6), R.choice(_va_PINK if R.random() < .93 else EN_LEAF), .80+.24*max(0, d.z), R.uniform(0, 6.28), .68)
+                en_leaf(old, q, d+Vector((R.gauss(0, .3), R.gauss(0, .3), .25)), R.uniform(.070, .122)*L3(1, 1.55, 2.6), R.choice(_va_PINK if R.random() < .93 else EN_LEAF), .80+.24*max(0, d.z), R.uniform(0, 6.28), .68)
         for _ in range(en_k(70, 10, .4, .2)): a, q = R.uniform(0, 6.28), R.uniform(.3, 2.1); en_leaf(mb, (math.cos(a)*q, math.sin(a)*q, .03), (R.gauss(0, .15), R.gauss(0, .15), 1), .045*L3(1, 1.4, 2.), R.choice(_va_PINK), 1.05, R.uniform(0, 6.28))
         es_grass(mb, R, [(math.cos(a)*.45, math.sin(a)*.45) for a in (.2, 1.3, 2.6, 3.7, 5.)], 1.2)
         return mb, [((-.26+lean*.2, -.24, -.3), (.26+lean*.4, .24, 1.5))]

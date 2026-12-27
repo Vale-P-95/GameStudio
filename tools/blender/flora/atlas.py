@@ -49,6 +49,15 @@ class Piece:
                           outline=edge + (255,) if edge else None, width=SUPER)
 
 
+def own_tone(colour, at, much=1.0):
+    """The colour of one leaf among many: it leans to blue or to yellow and is a little lighter or
+    darker. It comes from the place `at`, so no other leaf moves when it changes."""
+    own = np.random.default_rng([int(at[0] * 4096) + 9999, int(at[1] * 4096) + 9999])
+    lean, value = float(np.clip(own.normal(0, 0.6), -1, 1)) * much, 1 + own.normal(0, 0.13) * much
+    way = (0.80, 0.95, 1.12) if lean < 0 else (1.38, 1.14, 0.74)
+    return tuple(int(max(0, min(255, c * value * (1 + (w - 1) * abs(lean))))) for c, w in zip(colour, way))
+
+
 def edge_of(colour):
     return lerp(colour, INK, 0.62)
 

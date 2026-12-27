@@ -113,14 +113,20 @@ func is_before_the_cloud() -> bool:
 
 ## True if the sun has to jump, and so a cloud passes.
 func has_cloud() -> bool:
-	var turned: float = (_from_sun["turn"] as Quaternion).angle_to(_to_sun["turn"])
-	return rad_to_deg(turned) > SLIDES_UNDER
+	return rad_to_deg(_way(_from_sun).angle_to(_way(_to_sun))) > SLIDES_UNDER
+
+
+## Where the light comes from. Its roll does not count: nobody sees it, and SteadySun turns it.
+static func _way(sun: Dictionary) -> Vector3:
+	return (sun["turn"] as Quaternion) * Vector3.BACK
 
 
 func _show_sun(mix: float) -> void:
 	var color := (_from_sun["color"] as Color).lerp(_to_sun["color"], mix)
 	var energy := lerpf(_from_sun["energy"], _to_sun["energy"], mix)
-	var turn := (_from_sun["turn"] as Quaternion).slerp(_to_sun["turn"], mix)
+	# Leaning without rolling: a roll would cut every edge of the shadows again at each frame.
+	var lean := Quaternion(_way(_from_sun), _way(_to_sun))
+	var turn := Quaternion.IDENTITY.slerp(lean, mix) * (_from_sun["turn"] as Quaternion)
 	if has_cloud():
 		energy *= cloud(mix)
 		turn = _from_sun["turn"] if is_before_the_cloud() else _to_sun["turn"]
