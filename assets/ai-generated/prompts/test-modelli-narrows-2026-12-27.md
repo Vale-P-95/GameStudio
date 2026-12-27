@@ -1,6 +1,6 @@
 # Test dei modelli di immagine a parità di prompt: Wren e porto di The Narrows (27/12/2026)
 
-**Stato: generate il 27/12/2026, in attesa del voto di Valerio.** Via libera di Valerio alle 17:37 UTC ("ok partiamo"). 10 immagini, 13 crediti, saldo da 188,17 a 175,17. L'allegato non ha cambiato il costo.
+**Stato: superato.** Valerio ha notato due errori nei testi: Wren descritto come donna e porto dipinto invece che realistico. Il voto non serve più, si rifà con [questo file](test-modelli-narrows-2-2026-12-27.md). **Generate il 27/12/2026.** Via libera di Valerio alle 17:37 UTC ("ok partiamo"). 10 immagini, 13 crediti, saldo da 188,17 a 175,17. L'allegato non ha cambiato il costo.
 
 Cinque modelli, stessi due prompt, 2K, Wren in 16:9 e porto in 4:3 come la tavola, stesso allegato per il porto e nessuno per Wren, primo risultato tenuto senza ripetizioni. Totale 10 immagini, 13 crediti (preventivi del 27/12/2026 senza allegato; si richiede il preventivo con l'allegato prima di partire).
 

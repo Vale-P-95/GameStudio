@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-028
-  testo: Dieci immagini di prova sono pronte. Scegli una lettera per Wren e una per il porto, poi decidiamo insieme la tappa dopo.
+  testo: Il primo test aveva due errori nei testi, su Wren e sul realismo del porto. Decidi chi è Wren e se rifarlo; prima non si genera niente.
 
 fasi:
   - nome: Stile e concept
