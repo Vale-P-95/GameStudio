@@ -137,7 +137,7 @@ def lst_shell(mb, R, X, Y, G, E, jet):
     for i, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y-jet, Y)[1:]):
         with put(mb, x, y, 0, rz):
             timber_wall(mb, R, w, E-G, G, LST_PL, 3, (0, -2), wood=LST_WOOD)
-            with put(mb, w/2, -.03, G+.75): win(mb, R, .6, .95, frame=HWD, lit=i != 1)
+            with put(mb, w/2, -.03, G+.75): town_small(mb, R, .6, .95, frame=HWD, trim=HWD, lit=i != 1)
     with tint(mb, LST_WOOD):
         for i in range(L3(7, 5, 3)):
             x = lerp(-X+.18, X-.18, i/(L3(7, 5, 3)-1))
@@ -155,7 +155,7 @@ def lamp_house(R):
     with put(mb, 0, -Y, 0):
         lwall(mb, -X, X, -.3, G, [(-1.55, .62, [(-.3, 1.85)]), (1.25, .85, [(.95, 1.65)])])
         lst_reveal(mb, -1.55, .62, -.3, 1.85, .34)
-        lopening(mb, R, 1.25, .85, .95, 1.65, True, .34, .24)
+        lopening(mb, R, 1.25, .85, .95, 1.65, True, .34, .24, room=True)
         with put(mb, -2.17, .30, 0): plank_wall(mb, R, 1.24, 0, 0, LST_WOOD, top=lambda x: 1.85+math.sqrt(max(0, .3844-(x-.62)**2)), step=.2)
         with tint(mb, KIRON):
             for z in (.45, 1.55): plank(mb, R, (-1.75, .23, z), (.75, .03, .07))
@@ -168,13 +168,13 @@ def lamp_house(R):
     with put(mb, -X, -Y-jet, 0): timber_wall(mb, R, 2*X, E-G, G, LST_PL, 4, (0, -3), wood=LST_WOOD)
     with put(mb, 0, -Y-jet, 0):
         for x in (-.95, .95):
-            with put(mb, x, -.04, 3.95): win(mb, R, .85, 1.15, shutters=None, frame=HWD, lit=True)
+            with put(mb, x, -.04, 3.95): town_small(mb, R, .85, 1.15, frame=HWD, trim=HWD, lit=True)
             lst_boxflowers(mb, R, x, -.20, 3.78, 1.05)
         lst_banner(mb, R, 2.55, 5.35, 2.2, .7, -.22)
         with tint(mb, LST_PL): lst_gable_tri(mb, X, E, ZR-.1)
         with tint(mb, LST_WOOD):
             for a, b in (((-X, E), (X, E)), ((0, E), (0, ZR-.25)), ((-1.5, E), (-.1, ZR-1.0)), ((1.5, E), (.1, ZR-1.0))): beam(mb, R, a, b, .15, .14)
-        with put(mb, 0, -.04, E+.45): win(mb, R, .55, .70, frame=HWD, lit=True)
+        with put(mb, 0, -.04, E+.45): town_small(mb, R, .55, .70, frame=HWD, trim=HWD, lit=True)
     with put(mb, 0, Y, 0, 180):
         with tint(mb, LST_PL): lst_gable_tri(mb, X, E, ZR-.1)
     lst_shell(mb, R, X, Y, G, E, jet)
@@ -239,7 +239,7 @@ def lamp_workshop(R):
     with put(mb, -X, -Y-jet, 0): timber_wall(mb, R, 2*X, E-G, G, LST_PL, 5, (0, -4), wood=LST_WOOD)
     with put(mb, 0, -Y-jet, 0):
         for x in (-1.4, .0, 1.4):
-            with put(mb, x, -.04, G+.75): win(mb, R, .72, 1.05, frame=HWD, lit=True)
+            with put(mb, x, -.04, G+.75): town_small(mb, R, .72, 1.05, frame=HWD, trim=HWD, lit=True)
         lst_banner(mb, R, -2.8, E-.15, 2.1, .7, -.24)
         lst_boxflowers(mb, R, .0, -.20, G+.58, 3.6)
     lst_shell(mb, R, X, Y, G, E, jet)

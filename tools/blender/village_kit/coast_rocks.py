@@ -1,5 +1,5 @@
 # ---------- rocce e sentiero di Narrows (tavole 154 e 159): affioramento a strati rossi, lastrone con la pozza, massi legati, staccionata di corda, lastre e coralli
-# Quota 0 = sabbia. Usa rocks/silver_log/ashlar di coast_land.py e le funzioni di coast_props.py.
+# Quota 0 = sabbia. Usa rocks/silver_log/hewn_block di coast_land.py e le funzioni di coast_props.py.
 BANDS = ('#D9694C', '#E8B78A', '#C9563E', '#F0DCC0', '#B5503C', '#E58A62')
 
 def rock_ledge(mb, R, cx, cy, z, rx, ry, h, col, k_, n=13):
@@ -100,7 +100,7 @@ def coast_paving(R):
         while x < 1.4:
             w = R.uniform(.5, .92)
             if not (R.random() < .24 and abs(x+w/2) > .25):
-                with put(mb, x+w/2+R.uniform(-.06, .06), y+d/2+R.uniform(-.06, .06), R.uniform(-.045, -.012), R.uniform(-11, 11), R.uniform(-3, 3), R.uniform(-3, 3)), tint(mb, R.choice(('#FFBE6C', '#F2AE60', '#FFC87C', '#E4A45A'))): ashlar(mb, R, (0, 0, 0), (w-R.uniform(.05, .2), d-R.uniform(.05, .18), .1))
+                with put(mb, x+w/2+R.uniform(-.06, .06), y+d/2+R.uniform(-.06, .06), R.uniform(-.045, -.012), R.uniform(-11, 11), R.uniform(-3, 3), R.uniform(-3, 3)), tint(mb, R.choice(('#FFBE6C', '#F2AE60', '#FFC87C', '#E4A45A'))): hewn_block(mb, R, (0, 0, 0), (w-R.uniform(.05, .2), d-R.uniform(.05, .18), .1))
             x += w
         y += d
     shore_tufts(mb, R, [(-1.55, .3, 0), (1.55, -.5, 0), (.2, 1.22, 0), (-.4, -1.22, 0)], 12, .16)

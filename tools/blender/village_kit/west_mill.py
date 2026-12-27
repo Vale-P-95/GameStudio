@@ -77,7 +77,7 @@ def ml_house(R):
     mb = MB(); X, Y, G, E, ZR, jet = 3.2, 2.6, 3.1, 5.6, 8.4, .35
     with put(mb, 0, -Y, 0):
         lwall(mb, -X, X, -.3, G, [(-1.35, .68, [(-.3, 1.8)]), (1.3, .6, [(.95, 1.7)])])
-        ml_door(mb, R, -1.35, .68, 1.8); lopening(mb, R, 1.3, .6, .95, 1.7, True, .34, .22)
+        ml_door(mb, R, -1.35, .68, 1.8); lopening(mb, R, 1.3, .6, .95, 1.7, True, .34, .22, room=True)
         lst_boxflowers(mb, R, 1.3, -.26, .66, 1.3)
         ml_field(mb, R, -X+.3, X-.3, .5, 2.7, 16, ((-2.4, -.3, -1, 2.9), (.35, 2.25, .4, 2.65)))
         lcourse(mb, -X, X, G-.05, ((.14, .12),))
@@ -86,7 +86,7 @@ def ml_house(R):
     with put(mb, -X, -Y-jet, 0): timber_wall(mb, R, 2*X, E-G, G, ML_PL, 4, (0, -3), wood=ML_WOOD)
     with put(mb, 0, -Y-jet, 0):
         for x in (-1.6, 1.6):
-            with put(mb, x, -.04, G+.75): win(mb, R, .72, 1.0, frame=HWD, lit=True, shutters='#3F5484')
+            with put(mb, x, -.04, G+.75): town_small(mb, R, .72, 1.0, frame=HWD, trim=HWD, lit=True, shut='#3F5484')
         with tint(mb, ML_PL): lst_gable_tri(mb, X, E, ZR-.1)
         with tint(mb, ML_WOOD):
             for a, b in (((-X, E), (X, E)), ((-1.0, E), (-1.0, ZR-.95)), ((1.0, E), (1.0, ZR-.95)), ((-2.2, E), (-1.0, ZR-1.0)), ((2.2, E), (1.0, ZR-1.0))): beam(mb, R, a, b, .15, .14)
@@ -105,7 +105,7 @@ def ml_house(R):
             for x in (-.15, .15): cord(mb, [Vector((x, -.25, .06)), Vector((x, -.22, .46)), Vector((0, 0, .62)), Vector((x, .22, .46)), Vector((x, .25, .06))], .012, ROPE)
     with put(mb, 0, Y, 0, 180):
         lwall(mb, -X, X, -.3, G, [(-1.3, .5, [(.95, 1.7)]), (1.3, .5, [(.95, 1.7)])], .93)
-        for x in (-1.3, 1.3): lopening(mb, R, x, .5, .95, 1.7, x < 0, .3, .2)
+        for x in (-1.3, 1.3): lopening(mb, R, x, .5, .95, 1.7, x < 0, .3, .2, room=True)
         lcourse(mb, -X, X, G-.05, ((.14, .12),))
         with tint(mb, ML_PL): lst_gable_tri(mb, X, E, ZR-.1)
         with tint(mb, ML_WOOD):
@@ -117,7 +117,7 @@ def ml_house(R):
         with put(mb, x, y, 0, rz):
             timber_wall(mb, R, w, E-G, G, ML_PL, 4, (0, -3), wood=ML_WOOD)
             for u in (.3, .7):
-                with put(mb, w*u, -.03, G+.95): win(mb, R, .55, .85, frame=HWD, lit=u < .5)
+                with put(mb, w*u, -.03, G+.95): town_small(mb, R, .55, .85, frame=HWD, trim=HWD, lit=u < .5)
     with tint(mb, ML_WOOD):
         for i in range(L3(7, 5, 3)):
             x = lerp(-X+.18, X-.18, i/(L3(7, 5, 3)-1)); plank(mb, R, (x, -Y-jet/2+.02, G-.04), (.16, jet+.14, .17), long=1)
@@ -129,7 +129,7 @@ def ml_house(R):
     # annesso a una falda (legnaia chiusa) sul fianco sinistro
     ax, ay0, ay1 = -X-1.7, -1.1, 2.4
     with put(mb, ax, ay0, 0): lwall(mb, 0, 1.7, -.3, 1.95, [(.85, .46, [(-.3, 1.3)])], .95); ml_door(mb, R, .85, .46, 1.3, .24)
-    with put(mb, ax, ay1, 0, -90): lwall(mb, 0, ay1-ay0, -.3, 1.95, [(1.75, .34, [(.85, 1.25)])], .92); lopening(mb, R, 1.75, .34, .85, 1.25, True, .24, .16)
+    with put(mb, ax, ay1, 0, -90): lwall(mb, 0, ay1-ay0, -.3, 1.95, [(1.75, .34, [(.85, 1.25)])], .92); lopening(mb, R, 1.75, .34, .85, 1.25, True, .24, .16, room=True)
     with put(mb, -X, ay1, 0, 180): lwall(mb, 0, 1.7, -.3, 1.95, (), .85)
     for y in (ay0, ay1):
         lface(mb, [(ax, y, 1.95), (-X, y, 1.95), (-X, y, 2.75)] if y == ay0 else [(-X, y, 1.95), (ax, y, 1.95), (-X, y, 2.75)], .95)
@@ -261,7 +261,7 @@ def ml_cottage_a(R):
     mb = MB(); X, Y, E, ZR = 2.3, 2.0, 2.75, 5.5
     with put(mb, 0, -Y, 0):
         lwall(mb, -X, X, -.3, E, [(-.95, .6, [(-.3, 1.75)]), (1.0, .5, [(.9, 1.55)])])
-        ml_door(mb, R, -.95, .6, 1.75, .3, col='#5E4030'); lopening(mb, R, 1.0, .5, .9, 1.55, True, .3, .2)
+        ml_door(mb, R, -.95, .6, 1.75, .3, col='#5E4030'); lopening(mb, R, 1.0, .5, .9, 1.55, True, .3, .2, room=True)
         lst_boxflowers(mb, R, 1.0, -.25, .62, 1.15)
         ml_field(mb, R, -X+.3, X-.3, .5, 2.6, 14, ((-1.85, -.05, -1, 2.7), (.2, 1.8, .4, 2.4)))
         # portico: tettuccio d'ardesia su mensole
@@ -272,17 +272,17 @@ def ml_cottage_a(R):
         with tint(mb, ML_WOOD):
             plank(mb, R, (1.15, -.42, .45), (1.25, .34, .07))
             for x in (.62, 1.68): plank(mb, R, (x, -.42, .22), (.08, .3, .42), long=2)
-    with put(mb, 0, Y, 0, 180): lwall(mb, -X, X, -.3, E, [(0, .42, [(.95, 1.55)])], .92); lopening(mb, R, 0, .42, .95, 1.55, False, .28, .18)
+    with put(mb, 0, Y, 0, 180): lwall(mb, -X, X, -.3, E, [(0, .42, [(.95, 1.55)])], .92); lopening(mb, R, 0, .42, .95, 1.55, False, .28, .18, room=True)
     for q, (x, y, rz, w) in enumerate(face_sides(-X, X, -Y, Y)):
         if q in (1, 3):
             with put(mb, x, y, 0, rz):
-                lwall(mb, 0, w, -.3, E, [(w*(.68 if q == 1 else .4), .42, [(.95, 1.55)])], .9); lopening(mb, R, w*(.68 if q == 1 else .4), .42, .95, 1.55, q == 3, .28, .18)
+                lwall(mb, 0, w, -.3, E, [(w*(.68 if q == 1 else .4), .42, [(.95, 1.55)])], .9); lopening(mb, R, w*(.68 if q == 1 else .4), .42, .95, 1.55, q == 3, .28, .18, room=True)
     for y, rz in ((-Y, 0), (Y, 180)):
         with put(mb, 0, y, 0, rz):
             with tint(mb, ML_PL2): lst_gable_tri(mb, X, E, ZR-.08)
             with tint(mb, ML_WOOD):
                 for a, b in (((-X, E), (X, E)), ((-.55, E), (-.55, ZR-.72)), ((.55, E), (.55, ZR-.72)), ((-1.55, E), (-.55, ZR-.95)), ((1.55, E), (.55, ZR-.95)), ((-.55, E+1.25), (.55, E+1.25))): beam(mb, R, a, b, .14, .13)
-            with put(mb, 0, -.04, E+.35): win(mb, R, .52, .68, frame=HWD, lit=rz == 0)
+            with put(mb, 0, -.04, E+.35): town_small(mb, R, .52, .68, frame=HWD, trim=HWD, lit=rz == 0)
     ml_quoins(mb, X, Y, .3, E-.05, .34); ml_plinth(mb, R, -X, X, -Y, Y, ((-1.65, -.25),))
     with put(mb, 0, 0, 0, 90): slate_gable(mb, R, -Y-.42, Y+.32, X+.45, E-.16, ZR, AROOF, sag=-.09, board=(1, 1))
     # camino esterno a scarpa sul fianco destro
@@ -312,7 +312,7 @@ def ml_cottage_b(R):
         with tint(mb, KIRON): lst_bar(mb, (-.3, .06, .95), (-.3, .06, 1.1), .018)
         lbox(mb, -1.4, .02, -.45, .12, -.3, .07, .95)
         for x in (.75, 1.85):
-            with put(mb, x, -.04, 1.45): win(mb, R, .6, .72, frame=HWD, lit=x < 1, shutters='#4E6E5A')
+            with put(mb, x, -.04, 1.45): town_small(mb, R, .6, .72, frame=HWD, trim=HWD, lit=x < 1, shut='#4E6E5A')
         with put(mb, .24, 0, 2.05): lst_wall_lantern(mb, R)
         lcourse(mb, -X, -1.42, B_-.08, ((.14, .08),)); lcourse(mb, .04, X, B_-.08, ((.14, .08),))
         ml_field(mb, R, .1, X-.2, .4, .95, 6); ml_field(mb, R, -X+.2, -1.4, .4, .95, 4)
@@ -322,7 +322,7 @@ def ml_cottage_b(R):
     with put(mb, cx, Y, 0, 180):
         lwall(mb, -X, X, -.3, B_, (), .9)
         with put(mb, -X, 0, 0): timber_wall(mb, R, 2*X, E-B_, B_, ML_PL, 4, (1, -3), wood=ML_DARK)
-        with put(mb, .6, -.04, 1.5): win(mb, R, .6, .7, frame=HWD, lit=False)
+        with put(mb, .6, -.04, 1.5): town_small(mb, R, .6, .7, frame=HWD, trim=HWD, lit=False)
     for x, rz in ((cx-X, -90), (cx+X, 90)):
         with put(mb, x, 0, 0, rz):
             lwall(mb, -Y, Y, -.3, B_, (), .92)
@@ -331,7 +331,7 @@ def ml_cottage_b(R):
             with tint(mb, ML_DARK):
                 for a, b in (((-Y, E), (Y, E)), ((0, E), (0, ZR-.25)), ((-1.0, E), (0, E+1.0)), ((1.0, E), (0, E+1.0))): beam(mb, R, a, b, .14, .13)
             if rz < 0:
-                with put(mb, .5, -.04, E+.25): win(mb, R, .42, .5, frame=HWD, lit=True)
+                with put(mb, .5, -.04, E+.25): town_small(mb, R, .42, .5, frame=HWD, trim=HWD, lit=True)
     ml_plinth(mb, R, cx-X, cx+X, -Y, Y, ((cx-1.4, cx+.02),))
     with put(mb, cx, 0, 0): gable_roof(mb, R, -X-.42, X+.35, Y+.45, E-.15, ZR, 'shingle', ML_GREY, sag=-.1, flare=.08)
     global HROOF
@@ -385,10 +385,10 @@ def ml_pigeontower(R):
         with put(mb, x, y, 0, rz):
             if q == 0:
                 lwall(mb, 0, w, -.3, H, [(w/2, .62, [(-.3, 1.75), (3.6, 4.3)])])
-                ml_door(mb, R, w/2, .62, 1.75, .32); lopening(mb, R, w/2, .42, 3.6, 4.3, True, .3, .2)
+                ml_door(mb, R, w/2, .62, 1.75, .32); lopening(mb, R, w/2, .42, 3.6, 4.3, True, .3, .2, room=True)
             else:
                 lwall(mb, 0, w, -.3, H, [(w/2, .24, [(2.0 if q == 1 else 2.8, 2.6 if q == 1 else 3.4), (4.5, 5.0)])], .9 if q % 2 else .95)
-                lopening(mb, R, w/2, .24, 2.0 if q == 1 else 2.8, 2.6 if q == 1 else 3.4, q != 2, .26, .16); lopening(mb, R, w/2, .24, 4.5, 5.0, q == 1, .26, .16)
+                lopening(mb, R, w/2, .24, 2.0 if q == 1 else 2.8, 2.6 if q == 1 else 3.4, q != 2, .26, .16, room=True); lopening(mb, R, w/2, .24, 4.5, 5.0, q == 1, .26, .16, room=True)
             ml_field(mb, R, .3, w-.3, 1.1, 5.6, 18, ((w/2-.9, w/2+.9, -1, 5.4),))
             lcourse(mb, 0, w, 3.05 if q else 2.9, ((.14, .09),)); lcourse(mb, -.12, w+.12, H-.4, ((.14, .12), (.16, .22)))
     ml_quoins(mb, A, A, .9, H-.45, .38)
@@ -459,11 +459,11 @@ def ml_post(R):
         with put(mb, .75, 0, 2.72): awning(mb, R, 1.95, .75, .34, '#A3322C', '#8C2A26', 8)
         ml_field(mb, R, -X+.3, X-.3, .4, 2.4, 10, ((-1.8, -.3, -1, 2.5), (-.2, 1.7, .5, 2.6)))
         with put(mb, -.22, 0, 1.95): lst_wall_lantern(mb, R)
-    with put(mb, cx, Y1, 0, 180): lwall(mb, -X, X, -.3, G, [(0, .42, [(.95, 1.55)])], .9); lopening(mb, R, 0, .42, .95, 1.55, True, .28, .18)
+    with put(mb, cx, Y1, 0, 180): lwall(mb, -X, X, -.3, G, [(0, .42, [(.95, 1.55)])], .9); lopening(mb, R, 0, .42, .95, 1.55, True, .28, .18, room=True)
     for x, rz in ((x0, -90), (x1, 90)):
         with put(mb, x, (Y0+Y1)/2, 0, rz):
             hy = (Y1-Y0)/2
-            lwall(mb, -hy, hy, -.3, G, [(0, .42, [(.95, 1.55)])], .92); lopening(mb, R, 0, .42, .95, 1.55, rz > 0, .28, .18)
+            lwall(mb, -hy, hy, -.3, G, [(0, .42, [(.95, 1.55)])], .92); lopening(mb, R, 0, .42, .95, 1.55, rz > 0, .28, .18, room=True)
             with tint(mb, ML_PL): lst_gable_tri(mb, hy, E, ZR-.08)
             with tint(mb, ML_WOOD):
                 for a, b in (((-hy, E), (hy, E)), ((0, E), (0, ZR-.25))): beam(mb, R, a, b, .14, .13)
@@ -472,7 +472,7 @@ def ml_post(R):
             timber_wall(mb, R, w, E-G, G, ML_PL, 4, (0, -3), wood=ML_WOOD); lcourse(mb, 0, w, G-.1, ((.14, .12),))
     with put(mb, cx, Y0, 0):
         for x in (-1.0, 1.0):
-            with put(mb, x, -.05, G+.45): win(mb, R, .55, .62, frame=HWD, lit=True)
+            with put(mb, x, -.05, G+.45): town_small(mb, R, .55, .62, frame=HWD, trim=HWD, lit=True)
     for x in (x0, x1):
         for y in (Y0, Y1):
             for i in range(7): lbox(mb, x-(.26 if i % 2 else .2), x+(.26 if i % 2 else .2), y-(.2 if i % 2 else .26), y+(.2 if i % 2 else .26), .34+i*.31, .34+i*.31+.29, 1.0+.1*(i % 2))

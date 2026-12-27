@@ -19,11 +19,8 @@ def _pz_glass(mb, f0):
 
 
 def _pz_arch(mb, R, cx, hw, sill, zs, depth, ring):
-    """Finestrone ad arco acceso, con gli stessi listelli a ogni distanza."""
-    f0 = len(mb.f); lopening(mb, R, cx, hw, sill, zs, True, depth, ring, False); _pz_glass(mb, f0); y = depth-.07; b = .045+.02*hw
-    with tint(mb, '#4A3528'):
-        for x0, x1, z0, z1 in [(cx-b/2, cx+b/2, sill, zs+hw), (cx-hw, cx+hw, zs-b, zs+b)]+[(cx-hw, cx+hw, lerp(sill, zs, q)-b/2, lerp(sill, zs, q)+b/2) for q in (.33, .66)]+[(cx+s_*hw*.5-b/2, cx+s_*hw*.5+b/2, sill, zs+hw*.86) for s_ in (-1, 1)]:
-            quad(mb, [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], PLASTER, 1.)
+    """Finestrone ad arco acceso con la sala vera dietro i vetri, uguale a ogni distanza."""
+    lopening(mb, R, cx, hw, sill, zs, True, depth, ring, False, room=True)
 
 
 def _pz_banner(mb, R, x, y, z, s_):
@@ -76,18 +73,11 @@ def _pz_wall(mb, x0, x1, z0, z1, cols, k=1.):
 
 
 def _pz_win(mb, R, cx, hw, sill, top, lit, crown=""):
-    """Finestra incassata di 42 cm: spallette in ombra, vetri, croce di legno, stipiti, davanzale e cappello che fa ombra."""
+    """Finestra incassata di 42 cm: spallette in ombra, telaio e stanza vera (town_windows.py), stipiti, davanzale e cappello che fa ombra."""
     d = .42; h = top-sill
     for (xa, za), (xb, zb), ax in (((cx-hw, sill), (cx-hw, top), 'yz'), ((cx-hw, top), (cx+hw, top), 'xy'), ((cx+hw, top), (cx+hw, sill), 'yz'), ((cx+hw, sill), (cx-hw, sill), 'xy')):
         lface(mb, [(xa, d, za), (xb, d, zb), (xb, 0, zb), (xa, 0, za)], .58 if za+zb > 2*sill+.1 else .9, ax)
-    with tint(mb, '#FFC45C' if lit else '#27304E'):
-        mb.add([(cx-hw, d, sill), (cx+hw, d, sill), (cx+hw, d, top), (cx-hw, d, top)], [(0, 1, 2, 3)], [uv(LITC if lit else PLASTER, *q) for q in ((.3, .3), (.7, .3), (.6, .6), (.4, .6))], [.86, .92, 1.1, 1.05], smooth=False)
-    with tint(mb, '#4A3A34'):
-        for x0, x1, z0, z1 in ((cx-.05, cx+.05, sill, top), (cx-hw, cx+hw, sill+h*.66, sill+h*.66+.10)):
-            quad(mb, [(x0, d-.05, z0), (x1, d-.05, z0), (x1, d-.05, z1), (x0, d-.05, z1)], PLASTER, 1.)
-        if C.lod < 2:
-            for x0, x1, z0, z1 in [(cx-hw, cx-hw+.09, sill, top), (cx+hw-.09, cx+hw, sill, top), (cx-hw, cx+hw, sill, sill+.12), (cx-hw, cx+hw, top-.09, top)]+[(cx-hw, cx+hw, sill+h*q, sill+h*q+.045) for q in (.24, .45)]+[(cx+s_*hw*.5-.022, cx+s_*hw*.5+.022, sill, top) for s_ in (-1, 1)]:
-                quad(mb, [(x0, d-.04, z0), (x1, d-.04, z0), (x1, d-.04, z1), (x0, d-.04, z1)], PLASTER, .95)
+    with put(mb, cx, d-.10, sill): town_win(mb, R, 0, 0, 2*hw-.02, h-.01, lit, None, 'flat', wall=.0, box=False, bare=True)   # telaio, vetri e stanza vera
     for sg in (-1, 1): _pz_box(mb, *sorted((cx+sg*hw, cx+sg*(hw+.20))), -.12, 0, sill, top, 1.06, "flr")
     _pz_box(mb, cx-hw-.20, cx+hw+.20, -.14, 0, top, top+.24, 1.10, "flru")
     _pz_box(mb, cx-hw-.32, cx+hw+.32, -.26, 0, sill-.18, sill, 1.10)

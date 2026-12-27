@@ -33,23 +33,33 @@ def lwall(mb, x0, x1, z0, z1, cols=(), k=1.):
         q(cx-hw, cx+hw, low, z1)
     q(at, x1, z0, z1)
 
-def lopening(mb, R, cx, hw, sill, zs, lit=True, depth=.34, ring=.22, bars=True, door=False, hood=True, glow=None):
-    """Vano ad arco: spallette in ombra, vetro (acceso o spento) sul fondo, piombature, ghiera di conci di calcare, davanzale."""
+def lopening(mb, R, cx, hw, sill, zs, lit=True, depth=.34, ring=.22, bars=True, door=False, hood=True, glow=None, room=False):
+    """Vano ad arco: spallette in ombra, vetro (acceso o spento) sul fondo, piombature, ghiera di conci di calcare, davanzale.
+    room = al posto del vetro piatto il telaio con la stanza vera delle finestre dei palazzi (town_windows.py); 'hall' = androne aperto,
+    la parete di fondo sfuma dalla lampada in alto al buio dei bordi."""
     n = L3(12, 8, 4); out = [(cx-hw, sill)]+arc(cx, hw, zs, n)+[(cx+hw, sill)]
     for (xa, za), (xb, zb) in zip(out, out[1:]+out[:1]): lface(mb, [(xa, depth, za), (xb, depth, zb), (xb, 0, zb), (xa, 0, za)], .62, 'yz' if abs(xa-xb) < abs(za-zb) else 'xy')
-    glass = [(x, depth-.02, z) for x, z in out[::-1]][::-1]
-    top = zs+hw
-    with tint(mb, glow or ('#FFC45C' if lit else '#27304E')), fired(lit):
-        mb.add(glass, [tuple(range(len(glass)))], [uv(LITC if lit else PLASTER, .3+.4*(x-cx+hw)/(2*hw), .3+.4*(z-sill)/max(.1, top-sill)) for x, _, z in glass], [1.1 if z > zs-.2 else .92 for _, _, z in glass], smooth=False)
-    if bars and C.lod < 2:
-        with tint(mb, '#4A3528' if door else '#3A3A44'):
-            for t in ((-.36, 0, .36) if hw > .8 else (0,)): cut_box(mb, cx+t*hw-.04, cx+t*hw+.04, depth-.09, depth-.03, zs+hw*math.sqrt(1-t*t), zs+hw*math.sqrt(1-t*t)-sill, 1.)
-            z = sill+(.85 if door else .7)
-            while z < zs+.1: cut_box(mb, cx-hw, cx+hw, depth-.085, depth-.035, z, .075, 1.); z += .95 if door else .66
-    if bars and C.lod < 2:                                                                        # telaio di legno lungo l'arco e lunetta a raggi
-        cord(mb, [Vector((x, depth-.07, z)) for x, z in out+[out[0]]], .055 if hw > .8 else .04, '#4A3528')
-        cord(mb, [Vector((cx-hw, depth-.07, zs)), Vector((cx+hw, depth-.07, zs))], .045, '#4A3528')
-        for a in (.25, .5, .75) if C.lod == 0 else (): cord(mb, [Vector((cx, depth-.07, zs)), Vector((cx-hw*math.cos(math.pi*a), depth-.07, zs+hw*math.sin(math.pi*a)))], .022, '#4A3528')
+    if room == 'hall':
+        o, TOWN_WARM[0], c, m = Vector((cx, 0, zs+hw*.25)), .5, len(out), L3(5, 3, 2); at = lambda i, j: (o.x+(out[i % c][0]-o.x)*j/m, depth-.02, o.z+(out[i % c][1]-o.z)*j/m)
+        g = lambda p: .08+.48*math.exp(-((Vector((p[0], 0, p[2]))-o).length/1.25)**2)
+        for i in range(c):
+            for j in range(m): q = [at(i, j), at(i, j+1), at(i+1, j+1), at(i+1, j)]; q = q[1:] if j == 0 else q; town_glow(mb, q[::-1], [g(p) for p in q[::-1]], True)
+    elif room:
+        with put(mb, cx, depth-.10, sill): town_win(mb, R, 0, 0, 2*hw-.02, zs+hw-sill-.01, lit, None, 'flat', arch=True, wall=.0, box=False, bare=True)
+    else:
+        glass = [(x, depth-.02, z) for x, z in out[::-1]][::-1]
+        top = zs+hw
+        with tint(mb, glow or ('#FFC45C' if lit else '#27304E')), fired(lit):
+            mb.add(glass, [tuple(range(len(glass)))], [uv(LITC if lit else PLASTER, .3+.4*(x-cx+hw)/(2*hw), .3+.4*(z-sill)/max(.1, top-sill)) for x, _, z in glass], [1.1 if z > zs-.2 else .92 for _, _, z in glass], smooth=False)
+        if bars and C.lod < 2:
+            with tint(mb, '#4A3528' if door else '#3A3A44'):
+                for t in ((-.36, 0, .36) if hw > .8 else (0,)): cut_box(mb, cx+t*hw-.04, cx+t*hw+.04, depth-.09, depth-.03, zs+hw*math.sqrt(1-t*t), zs+hw*math.sqrt(1-t*t)-sill, 1.)
+                z = sill+(.85 if door else .7)
+                while z < zs+.1: cut_box(mb, cx-hw, cx+hw, depth-.085, depth-.035, z, .075, 1.); z += .95 if door else .66
+        if bars and C.lod < 2:                                                                        # telaio di legno lungo l'arco e lunetta a raggi
+            cord(mb, [Vector((x, depth-.07, z)) for x, z in out+[out[0]]], .055 if hw > .8 else .04, '#4A3528')
+            cord(mb, [Vector((cx-hw, depth-.07, zs)), Vector((cx+hw, depth-.07, zs))], .045, '#4A3528')
+            for a in (.25, .5, .75) if C.lod == 0 else (): cord(mb, [Vector((cx, depth-.07, zs)), Vector((cx-hw*math.cos(math.pi*a), depth-.07, zs+hw*math.sin(math.pi*a)))], .022, '#4A3528')
     if door:                                                                                       # ante di legno aperte contro le spallette
         with tint(mb, HWD):
             for sg in (-1, 1): [plank(mb, R, (cx+sg*(hw-.14-.11*i), depth-.12-.015*i, (sill+zs)/2), (.11, .07, zs-sill-.05), long=2) for i in range(L3(4, 4, 2))]; [plank(mb, R, (cx+sg*(hw-.30), depth-.19, z), (.55, .05, .13), long=0) for z in (sill+.55, zs-.45)]

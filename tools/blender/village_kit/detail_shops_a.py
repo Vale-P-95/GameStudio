@@ -115,7 +115,7 @@ def da_beam(mb, R, a, b, r=.09, col=da_WOOD, sq=True):
 
 def da_post(mb, R, x, y, h, r=.11, col=da_WOOD):
     """Pilastro squadrato su plinto di pietra, con i chiodi."""
-    with tint(mb, R.choice(da_STONE)): ashlar(mb, R, (x, y, .09), (r*3, r*3, .2))
+    with tint(mb, R.choice(da_STONE)): hewn_block(mb, R, (x, y, .09), (r*3, r*3, .2))
     with tint(mb, col): plank(mb, R, (x, y, (h+.16)/2), (r*2, r*2, h-.16), long=2, bev=.035)
     if C.lod == 0:
         for sx, sy in ((-1, 0), (0, -1)): da_ball(mb, (x+sx*r, y+sy*r, h-.42), .028, .028, .028, da_IRONC, 6, 4, IRON)
@@ -139,7 +139,7 @@ def da_wall(mb, R, a, b, h, col=da_PINK, stones=True):
             x = 0
             while x < L-.1:
                 w = min(R.uniform(.28, .5), L-x)
-                with tint(mb, R.choice(da_STONE)): ashlar(mb, R, (x+w/2, -.02, .11), (w-.02, .2, .22))
+                with tint(mb, R.choice(da_STONE)): hewn_block(mb, R, (x+w/2, -.02, .11), (w-.02, .2, .22))
                 x += w
 
 def da_door(mb, R, x, y, rz, w=1.02, h=2.2):
@@ -154,7 +154,7 @@ def da_door(mb, R, x, y, rz, w=1.02, h=2.2):
         with tint(mb, da_WOOD):
             for sg in (-1, 1): plank(mb, R, (sg*(w/2+.09), -.12, (h+.05)/2), (.15, .14, h+.05), long=2)
             plank(mb, R, (0, -.13, h+.12), (w+.56, .18, .18))
-        with tint(mb, da_STONE[0]): ashlar(mb, R, (0, -.26, .05), (w+.25, .34, .1))
+        with tint(mb, da_STONE[0]): hewn_block(mb, R, (0, -.26, .05), (w+.25, .34, .1))
 
 def da_counter(mb, R, x0, x1, y, rz=0, depth=.56):
     """Banco: piano spesso di assi a quota .95, fronte di assi verticali, mensole. Fronte verso -Y locale, y = filo del muro."""
@@ -246,7 +246,7 @@ def da_apron(mb, R, x0, x1, y0, y1, hole=(-1.9, 1.9, -1.4, 1.8)):
             edge = cx < hole[0] or cx > hole[1] or cy < hole[2] or cy > hole[3]
             corner = min(cx-x0, x1-cx)+min(cy-y0, y1-cy) < .6
             if edge and not corner and R.random() < .93:
-                with tint(mb, R.choice(da_STONE)), put(mb, cx+R.uniform(-.03, .03), cy+R.uniform(-.03, .03), R.uniform(-.035, -.015), R.uniform(-7, 7)): ashlar(mb, R, (0, 0, 0), (w-.06, d-.06, .09))
+                with tint(mb, R.choice(da_STONE)), put(mb, cx+R.uniform(-.03, .03), cy+R.uniform(-.03, .03), R.uniform(-.035, -.015), R.uniform(-7, 7)): hewn_block(mb, R, (0, 0, 0), (w-.06, d-.06, .09))
             x += w
         y += d
     for _ in range(L3(34, 14, 0)):

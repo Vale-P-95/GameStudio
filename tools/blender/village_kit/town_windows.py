@@ -1,6 +1,6 @@
 # ---------- Scrivenhold, finestre e retri dei palazzi a schiera (tavola 07): prima di avenue.py, che li usa in palazzo, bovindo e testata
 # Ogni finestra decide da sola che cosa si vede dietro i vetri (own: stesso posto nel pezzo, stessa stanza). TOWN_SALT cambia le stanze di una variante senza toccare le altre.
-TOWN_SALT, TOWN_WOOD = [0], ['#6B4E38']
+TOWN_SALT, TOWN_WOOD, TOWN_TRIM = [0], ['#6B4E38'], [None]                                      # TOWN_TRIM: colore della cornice; None = pietra dei palazzi
 TOWN_CLOTH = ('#8E3B34', '#3F5A6B', '#A98A52', '#6A5470', '#4E6650')
 TOWN_BOOKS = ('#8A3A30', '#5C4630', '#A07A42', '#3C4E70', '#B08E58', '#4C6C50', '#D8C79E')
 TOWN_WARM = [.7]                                                                                 # tinta del lume della stanza che si sta costruendo: 0 = brace, 1 = candela
@@ -110,15 +110,15 @@ def town_head(mb, w, z, style, d=.12):
         for k in range(n): p, q, u, v = A(k, r), A(k+1, r), A(k+1, r-.08), A(k, r-.08); sv_prism(mb, [(v[0], max(z, v[1])), (u[0], max(z, u[1])), (q[0], max(z, q[1])+.004), (p[0], max(z, p[1])+.004)], -.24, 0, 1.0+.05*(k % 2))
     elif style == 'key':
         sv_prism(mb, [(-.075, z-.20), (.075, z-.20), (.115, z+.07), (-.115, z+.07)], -.19, 0, 1.08, .016)
-def town_win(mb, R, x, z, w=.84, h=1.5, lit=True, shut=None, head='hood', sill=True, arch=False, plain=False, mood=None, grate=False, wall=.05, box=None):
+def town_win(mb, R, x, z, w=.84, h=1.5, lit=True, shut=None, head='hood', sill=True, arch=False, plain=False, mood=None, grate=False, wall=.05, box=None, bare=False):
     """Finestra di palazzo: vano, telaio a due ante col sopraluce, stanza vera dietro i vetri accesi, tende, persiane a stecche, cornice di pietra.
-    lit = in casa c'e' qualcuno; il resto (lume alto o basso, tenda tirata, persiana accostata, fiori) lo decide il posto della finestra."""
+    bare = senza cornice: la mette chi chiama, con le sue pietre. lit = in casa c'e' qualcuno; il resto (lume alto o basso, tenda tirata, persiana accostata, fiori) lo decide il posto della finestra."""
     with put(mb, x, 0, z):
         W = own(mb, w, h, TOWN_SALT[0]); opening(mb, w+.3, h+.2); q = W.random(); wood = TOWN_WOOD[0]; fren = not sill and h > 1.9
         mood = mood or (('bright' if q < .46 else 'low' if q < .72 else 'drawn' if q < .90 else 'half') if lit else ('dark' if q < .55 or not shut else 'closed'))
         if mood == 'half' and not shut: mood = 'low'
         r = w/2; hs = h-r if arch else h; n = 10; poly = [(-r, 0), (r, 0)]+([(r*math.cos(math.pi*i/n), hs+r*math.sin(math.pi*i/n)) for i in range(n+1)] if arch else [(r, h), (-r, h)]); f0 = len(mb.f)
-        with tint(mb, ACUT[2]): tube(mb, poly, (-wall, .085), (.80, .52))
+        with tint(mb, TOWN_TRIM[0] or ACUT[2]): tube(mb, poly, (-wall, .085), (.80, .52))
         TOWN_WARM[0] = W.uniform(.35, 1.) if mood == 'bright' else W.uniform(.1, .7); lamp = {'bright': W.uniform(.95, 1.12), 'low': W.uniform(.5, .75), 'drawn': W.uniform(.9, 1.2), 'half': W.uniform(.8, 1.1)}.get(mood, 0); cloth = W.choice(TOWN_CLOTH); what = W.choice(('books', 'books', 'desk', 'plant', 'picture', 'picture'))
         if lamp: town_room(mb, W, w, h, lamp, '' if mood == 'drawn' else what)
         elif mood == 'dark':                                                                      # spenta: ogni vetro riflette il cielo con la sua inclinazione
@@ -142,15 +142,16 @@ def town_win(mb, R, x, z, w=.84, h=1.5, lit=True, shut=None, head='hood', sill=T
         if grate:                                                                                # inferriata del piano terra
             for i in range(4): p = lerp(-r+.10, r-.10, i/3); rod(mb, R, (p, -wall-.03, -.01), (p, -wall-.03, h+.01), .013)
             for v in (h*.28, h*.72): rod(mb, R, (-r-.05, -wall-.03, v), (r+.05, -wall-.03, v), .015)
-        with tint(mb, ACUT[2]):
-            if arch:
+        with tint(mb, TOWN_TRIM[0] or ACUT[2]):
+            if bare: pass
+            elif arch:
                 with put(mb, 0, 0, 0): cut_arch(mb, 0, r+.02, hs, 9, .17, .13)
                 for sg in (-1, 1): cut_box(mb, *sorted((sg*(r+.02), sg*(r+.19))), -.12, 0, hs-.12, hs-.12, .96); cut_box(mb, *sorted((sg*(r+.0), sg*(r+.23))), -.16, 0, hs, .12, 1.06)
             elif plain: cut_box(mb, -r-.16, r+.16, -.09, 0, h+.17, .17, 1., .014); [cut_box(mb, *sorted((sg*r, sg*(r+.12))), -.07, 0, h, h, .94, .012) for sg in (-1, 1)]
             else:
                 for sg in (-1, 1): cut_box(mb, *sorted((sg*r, sg*(r+.15))), -.10, 0, h, h, .96); (cut_box(mb, *sorted((sg*(r+.10), sg*(r+.155))), -.125, 0, h, h, 1.04, .010) if C.lod < 2 else None)
                 cut_box(mb, -r-.155, r+.155, -.11, 0, h+.15, .15, 1.02); (cut_box(mb, -r-.175, r+.175, -.14, 0, h+.15, .045, 1.06, .010) if C.lod < 2 else None); town_head(mb, w, h+.20 if head in ('tri', 'seg', 'hood') else h+.15, head)
-            if sill: cut_box(mb, -r-.22, r+.22, -.20, .06, 0, .10, 1.06); [cut_box(mb, sg*(r+.06)-.06, sg*(r+.06)+.06, -.14, 0, -.10, .14, .88) for sg in ((-1, 1) if not plain and C.lod < 2 else ())]
+            if sill and not bare: cut_box(mb, -r-.22, r+.22, -.20, .06, 0, .10, 1.06); [cut_box(mb, sg*(r+.06)-.06, sg*(r+.06)+.06, -.14, 0, -.10, .14, .88) for sg in ((-1, 1) if not plain and C.lod < 2 else ())]
         if shut:
             lw = r-.005; y = -.155
             for sg in (-1, 1):
@@ -163,6 +164,13 @@ def town_win(mb, R, x, z, w=.84, h=1.5, lit=True, shut=None, head='hood', sill=T
             [rod(mb, R, (p, -.335, .10), (p, -.10, -.10), .010) for p in (-r*.6, r*.6)]
             with put(mb, 0, .01, .13): posy(mb, W, w-.12); [blade(mb, W, (W.uniform(-r+.08, r-.08), -.24+W.uniform(-.07, .07), 0), W.uniform(.10, .22), .045, W.uniform(.3, .9), W.uniform(0, 6.28), W.choice((0, 2)), .6) for _ in range(L3(22, 8, 3))]
         hole(mb, poly, .1, f0, ())                                                                # alla fine: il vano buca il muro, non le persiane chiuse e i fiori di questa finestra
+def town_small(mb, R, w=.6, h=.9, lit=True, box=None, shut=None, frame=None, trim=None, head=None, arch=False, bare=False):
+    """Finestra delle case comuni (mercato, mura, case di carta e delle lampade): la stessa dei palazzi, in piccolo e con una cornice semplice.
+    Il posto decide che cosa si vede dentro; trim = colore della cornice (legno nelle case a graticcio)."""
+    W = own(mb, w, h, 77); q = W.random(); old = TOWN_WOOD[0], TOWN_TRIM[0]
+    TOWN_WOOD[0], TOWN_TRIM[0] = frame or old[0], trim
+    try: town_win(mb, R, 0, 0, w, h, lit, shut or None, head or ('key' if not trim and q < .5 else 'flat'), arch=arch, plain=True, box=bool(box), wall=.05, bare=bare)
+    finally: TOWN_WOOD[0], TOWN_TRIM[0] = old
 def town_front(kind, fl):
     """Finestre di un piano: altezza, cappello. Il piano nobile e' il piu' alto e ornato, l'ultimo il piu' semplice; ogni palazzo ha la sua coppia."""
     H = {'a': ((1.55, 'seg'), (1.5, 'hood'), (1.2, 'key')), 'b': ((1.55, 'hood'), (1.5, 'tri'), (1.15, 'flat')), 'c': ((1.6, 'arch'), (1.5, 'flat'), (1.15, 'key')), 'd': ((1.6, 'hood'), (1.5, 'seg'), (1.2, 'key')), 'e': ((1.45, 'hood'), (1.4, 'key'), (1.1, 'flat')), 'f': ((1.75, 'tri'), (1.7, 'tri'), (1.4, 'key'))}[kind]

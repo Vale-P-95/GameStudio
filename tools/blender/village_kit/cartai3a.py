@@ -25,17 +25,16 @@ def c3a_paper(mb, R, x, y, z, w=.34, d=.26, h=.16):
         with tint(mb, R.choice(C3A_PAPER)): cut_box(mb, x-w/2+R.uniform(-.012, .012), x+w/2+R.uniform(-.012, .012), y-d/2, y+d/2, z+h*(i+1)/n, h/n*.9, R.uniform(.92, 1.06), .006)
 
 def c3a_room(mb, R, x0, x1, z0, z1, D=1.0):
-    """Interno illuminato di una bottega: scatola calda, fondo acceso, scaffali con risme e vasetti, lampada."""
-    with tint(mb, '#B98A58'):
-        quad(mb, [(x0, D, z0), (x1, D, z0), (x1, D, z1), (x0, D, z1)], PLASTER, .9)
-        quad(mb, [(x0, .2, z0), (x0, D, z0), (x0, D, z1), (x0, .2, z1)], PLASTER, .62)
-        quad(mb, [(x1, D, z0), (x1, .2, z0), (x1, .2, z1), (x1, D, z1)], PLASTER, .62)
-        quad(mb, [(x0, .2, z1), (x0, D, z1), (x1, D, z1), (x1, .2, z1)], PLASTER, .45)
-        quad(mb, [(x0, .05, z0), (x1, .05, z0), (x1, D, z0), (x0, D, z0)], W_NAT[1], .7)
-    with tint(mb, '#FFC45C'), fired(True):                                                          # alone della lampada sul fondo
-        cx, cz = (x0+x1)/2, z1-.55; n = L3(12, 8, 6)
-        mb.add([(cx, D-.01, cz)]+[(cx+min(.6, (x1-x0)*.42)*math.cos(6.2832*i/n), D-.01, cz+.48*math.sin(6.2832*i/n)) for i in range(n)], [(0, 1+i, 1+(i+1) % n) for i in range(n)], [uv(LITC, .5, .5)]+[uv(LITC, .2, .3)]*n, [1.15]+[.75]*n, smooth=False)
-    for z in (z0+1.05, z0+1.55, z0+2.05):
+    """Interno illuminato di una bottega: pareti che sfumano dalla lampada appesa agli angoli bui, scaffali con risme e vasetti."""
+    cx, cz, m, TOWN_WARM[0] = (x0+x1)/2, z1-.62, L3(6, 4, 2), .55; lamp = Vector((cx, .55, cz))
+    def wall(a, b, c, k):                                                                          # parete a riquadri: chiara vicino alla lampada, scura negli angoli
+        P_ = lambda i, j: Vector(a)+(Vector(b)-Vector(a))*(i/m)+(Vector(c)-Vector(a))*(j/m); g = lambda p: k*(.10+.42*math.exp(-((p-lamp).length/1.25)**2))
+        for i in range(m):
+            for j in range(m): q = [P_(i, j), P_(i+1, j), P_(i+1, j+1), P_(i, j+1)]; town_glow(mb, [tuple(p) for p in q], [g(p) for p in q], True)
+    wall((x0, D, z0), (x1, D, z0), (x0, D, z1), 1.); wall((x0, .2, z0), (x0, D, z0), (x0, .2, z1), .9); wall((x1, D, z0), (x1, .2, z0), (x1, D, z1), .9); wall((x0, D, z1), (x1, D, z1), (x0, .2, z1), .7)
+    with tint(mb, '#B98A58'): quad(mb, [(x0, .05, z0), (x1, .05, z0), (x1, D, z0), (x0, D, z0)], W_NAT[1], .7)
+    log_iron(mb, R, (cx, .55, z1), (cx, .55, z1-.32)); lantern(mb, R, cx, .55, z1-.32)              # la lampada che fa quella luce
+    for z in ((z0+.55,) if z0 > .5 else ())+(z0+1.05, z0+1.55, z0+2.05):                            # dietro un banco anche un ripiano basso
         if z > z1-.35: continue
         with tint(mb, C3A_WOOD): plank(mb, R, ((x0+x1)/2, D-.14, z), (x1-x0-.1, .24, .05))
         x = x0+.2
@@ -171,7 +170,7 @@ def c3a_floor(mb, R, x0, x1, z0, z1, o, col, front=(), bays=4, brace=(0, 3), sid
             c3a_timber(mb, R, wl, h, z0, col, bays if q % 2 == 0 else 3, brace if q % 2 == 0 and max(brace, default=0) < bays else (0, 2))
             if q == 0:
                 for i, (wx, ww, wh, lit) in enumerate(front):
-                    with put(mb, wx-x0, -.07, z0+min(.9, h-wh-.3)): win(mb, R, ww, wh, frame=C3A_WOOD, lit=lit, box=i in boxes)
+                    with put(mb, wx-x0, -.07, z0+min(.9, h-wh-.3)): town_small(mb, R, ww, wh, frame=C3A_WOOD, trim=C3A_WOOD, lit=lit, box=i in boxes)
             else:
                 for i in range(back if q == 2 else 1):
                     with put(mb, wl*(i+.5)/(back if q == 2 else 1), -.06, z0+.9): c3a_cheapwin(mb, R, .7, min(.95, h-1.2), R.random() < .5)
@@ -191,7 +190,7 @@ def c3a_front_gable(mb, R, x0, x1, yf, zE, zR, col):
     with put(mb, xc, 0, 0, 90): c3a_roof(mb, R, yf-.45, Y+.12, hw+.34, zE-.12, zR, col, .10)
     for y, rz in ((yf, 0), (Y, 180)):
         with put(mb, xc, y, zE, rz): tri_front(mb, R, hw, zR-zE-.2, C3A_PLA[0], C3A_WOOD)
-    with put(mb, xc, yf-.08, zE+.45): win(mb, R, .62, .85, frame=C3A_WOOD, lit=True)
+    with put(mb, xc, yf-.08, zE+.45): town_small(mb, R, .62, .85, frame=C3A_WOOD, trim=C3A_WOOD, lit=True)
     with tint(mb, C3A_WOOD):
         log(mb, R, (xc, yf, zR-.22), (xc, yf-.62, zR-.08), .07, wob=.05, seg=1); rod(mb, R, (xc, yf-.42, zR-.3), (xc, yf-.42, zR+.55), .045)
 
@@ -272,7 +271,7 @@ def c3a_loft(R):
     with put(mb, 0, -Y, 0):
         lwall(mb, -X, X, -.3, F, [(-2.0, 1.05, [(-.3, 1.75)]), (1.0, 1.05, [(.9, 1.75)]), (3.05, .5, [(-.3, 2.0)])])
         for cx, hw, s, zs, door_ in ((-2.0, 1.05, -.3, 1.75, True), (1.0, 1.05, .9, 1.75, False), (3.05, .5, -.3, 2.0, True)):
-            lopening(mb, R, cx, hw, s, zs, True, .45 if hw > .8 else .28, .24, not door_ or hw < .8, False, False, glow='#C9873C' if door_ else None)
+            lopening(mb, R, cx, hw, s, zs, True, .45 if hw > .8 else .28, .24, not door_ or hw < .8, False, False, room='hall' if hw > .8 and door_ else True)
         with tint(mb, '#3A281C'):                                                                   # torchio da carta in controluce nell'androne
             for x in (-2.55, -1.45): cut_box(mb, x-.07, x+.07, .30, .42, 1.9, 2.2, 1.)
             for z, h in ((1.95, .16), (1.15, .12), (.55, .22)): cut_box(mb, -2.6, -1.4, .28, .42, z, h, 1.)

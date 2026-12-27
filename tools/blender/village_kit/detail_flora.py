@@ -150,7 +150,7 @@ def coast_plant_bougainvillea(R):
         x = -X-.06
         while x < X+.05:
             w = R.uniform(.26, .44); w = X+.06-x if X+.06-x-w < .18 else w
-            with tint(mb, R.choice(('#A8A29A', '#948E8A', '#B8AE9E'))): ashlar(mb, R, (x+w/2, 0, (za+zb)/2), (w-.014, T*2+.14-row*.03, zb-za-.012))
+            with tint(mb, R.choice(('#A8A29A', '#948E8A', '#B8AE9E'))): hewn_block(mb, R, (x+w/2, 0, (za+zb)/2), (w-.014, T*2+.14-row*.03, zb-za-.012))
             x += w
     # intonaco corallo: due facce mosse e i fianchi, con lo spigolo consumato
     nx, nz = L3(9, 5, 2), L3(9, 5, 2)

@@ -158,7 +158,7 @@ def coast_fallen_light(R):
     chain(mb, R, [(.9, -.95, 1.35), (1.4, -1.35, .3), (2.3, -1.6, .06)])
     return mb, [((-2.8, -1.1, 0), (1.0, 1.1, 1.8)), ((1.0, -.9, 0), (2.7, .9, 1.0))]
 
-def ashlar(mb, R, c, size):
+def hewn_block(mb, R, c, size):
     """Concio libero: parallelepipedo smussato con gli angoli consumati e la pietra del muro su ogni faccia."""
     h = [q/2 for q in size]; bev = min(.05, min(size)*.18); P_ = []
     for corner in ((sx, sy, sz) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)):
@@ -176,7 +176,7 @@ def coast_ruin_arch(R):
     """Arco di pietra in rovina con la catena: due piloni a conci, ghiera, gradini. Passaggio largo 1,9 m, alto 3 m."""
     mb = MB()
     def block(x, y, z, sx, sy, sz):
-        with tint(mb, R.choice(('#8E9EA4', '#7E929C', '#A0ACA8', '#74868E'))): ashlar(mb, R, (x+R.uniform(-.025, .025), y+R.uniform(-.025, .025), z), (sx-.02, sy, sz-.02))
+        with tint(mb, R.choice(('#8E9EA4', '#7E929C', '#A0ACA8', '#74868E'))): hewn_block(mb, R, (x+R.uniform(-.025, .025), y+R.uniform(-.025, .025), z), (sx-.02, sy, sz-.02))
     for sx in (-1, 1):
         for i in range(8):
             w = .92 if i < 2 else .76 if i < 7 else .9
@@ -187,7 +187,7 @@ def coast_ruin_arch(R):
         for i in range(3): block(sx*1.38, -.62-i*.26, .3-i*.11, .9-i*.08, .28, .2)
     for i in range(11):
         a = math.pi*(i+.5)/11; c = Vector((math.cos(a)*1.17, 0, 2.15+math.sin(a)*1.02))
-        with put(mb, c.x, c.y, c.z, 0, 0, 90-math.degrees(a)), tint(mb, R.choice(('#8E9EA4', '#A0ACA8', '#B0B8B0'))): ashlar(mb, R, (0, 0, 0), (.34, .74, .36))
+        with put(mb, c.x, c.y, c.z, 0, 0, 90-math.degrees(a)), tint(mb, R.choice(('#8E9EA4', '#A0ACA8', '#B0B8B0'))): hewn_block(mb, R, (0, 0, 0), (.34, .74, .36))
     for x, z, w in ((-1.45, 3.22, .9), (-.55, 3.38, .8), (.3, 3.42, .9), (1.35, 3.2, .75), (-.9, 3.66, .55)): block(x, 0, z, w, .72, .3)
     chain(mb, R, [(-.72, -.42, 3.0), (-.66, -.44, 1.9), (-.78, -.42, 1.35)])
     for x, y, r, k in ((-2.0, -.3, .7, 5), (2.0, .2, .75, 5), (1.7, -.9, .4, 3)): rocks(mb, R, x, y, r, k)

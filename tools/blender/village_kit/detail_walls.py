@@ -20,7 +20,7 @@ def dw_rock(mb, R, c, size, col=None, n=16):
 
 def dw_block(mb, R, c, size, cols=DW_STONE, rz=0, ry=0, rx=0):
     with put(mb, c[0], c[1], c[2], rz, rx, ry), tint(mb, R.choice(cols)):
-        if not C.lod: ashlar(mb, R, (0, 0, 0), size); return
+        if not C.lod: hewn_block(mb, R, (0, 0, 0), size); return
         h = [q/2 for q in size]; cell = R.choice(STONES); vs = [(x, y, z) for x in (-h[0], h[0]) for y in (-h[1], h[1]) for z in (-h[2], h[2])]   # da lontano una scatola
         for f, sh in (((0, 1, 3, 2), .9), ((4, 6, 7, 5), .9), ((0, 4, 5, 1), .96), ((2, 3, 7, 6), .9), ((1, 5, 7, 3), 1.08)):
             mb.add([vs[i] for i in f], [(0, 1, 2, 3)], [uv(cell, .2, .2), uv(cell, .7, .2), uv(cell, .7, .7), uv(cell, .2, .7)], [sh]*4, smooth=False)

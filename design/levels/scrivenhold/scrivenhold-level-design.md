@@ -141,3 +141,4 @@ La camera di ogni tavola è stata ricavata dai conti di prospettiva e non si cam
 **Mercato.** Piazza bassa a 0 m, corte a 1,6 m, giardino a 5,2 m. Dalla corte si scende per due scale, a nord (x 47,2) e a est (z 76,4); la fontana sta in mezzo ai banchi. La torre dell'orologio è a levante del giardino (69,4 · 49). A sud-ovest il loggiato del riposo (x 33..43, z 89, alto 3,6 m, scala a x 33) è il punto da cui si guarda la tavola.
 
 Modelli nuovi in `tools/blender/village_kit/late_scriven.py`.
+- **Finestre del mercato (27/12/2026):** le case attorno alla piazza hanno la stanza vera dietro i vetri, come i palazzi del viale, ma restano case di bottega: cornici di pietre a spacco, finestre più alte (0,66 x 1,12 m), persiane blu nella casa d'angolo, verdi nell'ala col portone, rosse in quella con l'abbaino. Così le ali ripetute si distinguono senza cambiare pianta né collisioni.

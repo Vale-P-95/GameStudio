@@ -28,16 +28,19 @@ def flat_wall(mb, x0, x1, z0, z1, y, col, k=.8, back=False):
     P_ = [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
     with tint(mb, col): quad(mb, P_[::-1] if back else P_, PLASTER, k)
 def hold_win(mb, R, x, z, w=.62, h=.95, lit=True, box=False, shut=None):
-    """Finestra con cornice e davanzale di pietra."""
-    with put(mb, x, -.03, z): win(mb, R, w, h, frame=HWD, lit=lit, box=box, shutters=shut)
+    """Finestra con cornice e davanzale di pietre a spacco e la stanza vera dietro i vetri (town_windows.py).
+    shut = colore delle persiane, che prendono il posto degli stipiti."""
+    with put(mb, x, -.03, z): town_small(mb, R, w, h, lit, box, shut, HWD, bare=True)
     with tint(mb, HS3):
-        if not shut: stone(mb, R, x-w/2-.24, z, .16, h, .13); stone(mb, R, x+w/2+.08, z, .16, h, .13)
-        stone(mb, R, x-w/2-.28, z+h+.05, w+.56, .19, .17)
-        if not box: stone(mb, R, x-w/2-.24, z-.22, w+.48, .14, .20)
+        if not shut:
+            for sg in (-1, 1):
+                a, b = own(mb, x, z, sg).uniform(.28, .42)*h, own(mb, x, z, sg).uniform(.64, .74)*h                  # tre conci per lato, uno piu' lungo che morde nel muro
+                for i, (p, q) in enumerate(((0, a), (a, b), (b, h))): d = .16+.07*(i == 1); stone(mb, R, x+w/2+.01 if sg > 0 else x-w/2-.01-d, z+p, d, q-p, .13)
+        stone(mb, R, x-w/2-.24, z+h, w+.48, .20, .17); stone(mb, R, x-w/2-.26, z-.15, w+.52, .15, .24)
 def string_course(mb, R, x0, x1, z, h=.18, d=.20, col=HS3):
     n = max(1, round((x1-x0)/L3(1.0, 1.3, 2.4)))
     with tint(mb, col): [stone(mb, R, lerp(x0, x1, i/n), z, (x1-x0)/n, h, d) for i in range(n)]
-def upper_wall(mb, R, w, z0, z1, wins=(), lit=(1, 1, 1, 1), pil=True):
+def upper_wall(mb, R, w, z0, z1, wins=(), lit=(1, 1, 1, 1), pil=True, shut=None):
     """Piano alto: intonaco chiaro, trave di legno al piede, parapetto a riquadri, lesene di pietra e finestre."""
     with tint(mb, HPL): plaster_wall(mb, R, w, z1-z0, z0)
     with tint(mb, HWD): beam(mb, R, (0, z0+.10), (w, z0+.10), .22, .24); beam(mb, R, (0, z0+.72), (w, z0+.72), .13, .15); beam(mb, R, (0, z1-.08), (w, z1-.08), .20, .22)
@@ -47,7 +50,7 @@ def upper_wall(mb, R, w, z0, z1, wins=(), lit=(1, 1, 1, 1), pil=True):
             for i in range(n+1): x = min(w-.13, max(.13, w*i/n)); [stone(mb, R, x-.13, a, .26, b-a, .13) for a, b in ((z0+.22, z0+.64), (z0+.80, lerp(z0+.8, z1-.2, .5)), (lerp(z0+.8, z1-.2, .5), z1-.2))]
     if C.lod < 2:
         with tint(mb, HWD): [beam(mb, R, (w*(i+.5)/round(w/1), z0+.22), (w*(i+.5)/round(w/1), z0+.66), .07, .10) for i in range(round(w/1))]
-    for i, x in enumerate(wins): hold_win(mb, R, x, z0+1.02, .60, .90, lit=bool(lit[i % len(lit)]))
+    for i, x in enumerate(wins): hold_win(mb, R, x, z0+1.0, .66, 1.12, lit=bool(lit[i % len(lit)]), shut=shut)
 def slate_gable(mb, R, x0, x1, yh, zE, zR, col=HROOF, sag=0., flare=.10, board=(1, 1), ridge=True):
     """Tetto d'ardesia azzurra con colmi di pietra e mensole in gronda; board = tavola di bordo ai due capi."""
     for sg in (-1, 1):
@@ -70,7 +73,7 @@ def hold_dormer(mb, R, x, y, z, rz=0, w=1.05, dep=1.7, lit=True):
             with tint(mb, HPL): quad(mb, P_ if sg > 0 else P_[::-1], PLASTER, .8)
         with put(mb, 0, 0, 1.05): gable_tri(mb, w/2, .58, HPL)
         with tint(mb, HWD): [beam(mb, R, (sg*w/2, -.3), (sg*w/2, 1.05), .12, .14) for sg in (-1, 1)]; beam(mb, R, (-w/2-.08, 1.05), (w/2+.08, 1.05), .13, .16); beam(mb, R, (-w/2-.05, 0), (w/2+.05, 0), .13, .18); [beam(mb, R, (sg*(w/2+.12), 1.0), (0, 1.66), .11, .15) for sg in (-1, 1)]
-        with put(mb, 0, -.02, .16): win(mb, R, .50, .68, frame=HWD, lit=lit)
+        with put(mb, 0, -.02, .16): town_small(mb, R, .50, .68, lit, frame=HWD, trim=HWD)
         with put(mb, 0, 0, 0, 90): gable_roof(mb, R, -.22, dep+.1, w/2+.24, .92, 1.72, 'slate', HROOF, su=.30, sv=.26, T=.08)
 def stack(mb, R, x, y, z0, z1, a=.34, pots=2):
     """Camino quadro di conci con cornice e comignoli di terracotta."""
@@ -122,18 +125,18 @@ def wing(kind):
                 hold_gate(mb, R, 1.15, .60, 1.75, .16, '#7F4E36'); flat_wall(mb, 2.5, 3.5, 1.0, 2.1, -.13, HWD, .5); hold_win(mb, R, 3.0, 1.05, .80, .95, True, True); bracket_sign(mb, R, 2.05, -.10, 2.75, R.randrange(3))
             else: arch_front(mb, R, 0, w, F-.18, cx, r, zs)
             if kind == 'door': hold_gate(mb, R, cx, r, zs, .30)
-            string_course(mb, R, 0, w, F-.18, .20, .24); upper_wall(mb, R, w, F, H, (1.0, 3.0), (R.random() < .7, R.random() < .7))
+            string_course(mb, R, 0, w, F-.18, .20, .24); upper_wall(mb, R, w, F, H, (1.0, 3.0), (R.random() < .7, R.random() < .7), shut={'door': '#4E6B66', 'high': '#7A4A38'}.get(kind))
         if kind in ('a', 'high'):                                                                         # portico passante: parete di fondo in ombra, solaio a travi
             with put(mb, -2, .35, 0):
                 with tint(mb, '#CDB99A'): plaster_wall(mb, R, w, F+.1, -.3)
                 with put(mb, 2.9, -.02, 0): door(mb, R, .95, 2.0, col='#6E4A34', step=False)
-                with put(mb, 1.1, -.03, 1.1): win(mb, R, .7, .8, frame=HWD, lit=True)
+                with put(mb, 1.1, -.03, 1.1): town_small(mb, R, .7, .8, True, frame=HWD, trim=HWD)
             with tint(mb, '#8A6A4C'): quad(mb, [(-2, .4, F-.2), (2, .4, F-.2), (2, -Y+.4, F-.2), (-2, -Y+.4, F-.2)], W_NAT[1], .42); [log(mb, R, (x, -Y+.4, F-.30), (x, .4, F-.30), .11, wob=.08, seg=2) for x in (-1.5, -.5, .5, 1.5)]
             log_iron(mb, R, (0, -1.1, F-.35), (0, -1.1, F-.75)); lantern(mb, R, 0, -1.1, F-.75)
         with put(mb, 2, Y, 0, 180):
             with tint(mb, HPL): plaster_wall(mb, R, w, H, -.3)
             with tint(mb, HS): stone_field(mb, R, 0, w, -.3, .75, .12, row=(.26, .38), wd=(.4, .8), top_jag=.1)
-            [hold_win(mb, R, x, F+1.02, .60, .90, lit=x < 2) for x in (1.0, 3.0)]; string_course(mb, R, 0, w, F-.18, .20, .14)
+            [hold_win(mb, R, x, F+1.0, .66, 1.12, lit=x < 2) for x in (1.0, 3.0)]; string_course(mb, R, 0, w, F-.18, .20, .14)
         for sg in (-1, 1):                                                                        # testate chiuse, nascoste quando le ali si accostano
             P_ = [(sg*2, -Y, F), (sg*2, Y, F), (sg*2, Y, H+.05), (sg*2, 0, zR-.12), (sg*2, -Y, H+.05)]
             with tint(mb, HPL): mb.add(P_, [tuple(range(5)) if sg > 0 else tuple(range(5))[::-1]], [uv(PLASTER, .5+p[1]/6, (p[2]-F)/6) for p in P_], [.85]*5, smooth=False)
@@ -166,11 +169,11 @@ def corner_house(R):
             else: ashlar(mb, R, lambda p, z_: [(0, w)], -.3, F-.18); hold_win(mb, R, w/2, 1.15, .7, 1.0)
             if q == 1:
                 with put(mb, 1.7, 0, 0), tint(mb, HS3): voussoirs_front(mb, R, .66, 1.6, -.02, 9, .26)
-            string_course(mb, R, 0, w, F-.18, .20, .24); upper_wall(mb, R, w, F, H, (1.1, 3.3, 5.5) if q % 2 == 0 else (1.5, 4.5), (1, 0, 1), pil=True)
+            string_course(mb, R, 0, w, F-.18, .20, .24); upper_wall(mb, R, w, F, H, (1.1, 3.3, 5.5) if q % 2 == 0 else (1.5, 4.5), (1, 0, 1), shut='#5B6E86')
             with tint(mb, HS3): [stone(mb, R, a, i*.40-.25, .30+.16*((i+e) % 2), .38, .17) for i in range(9) for e, a in ((0, -.03),)]
             if q % 2:
                 with put(mb, w/2, -.01, H): tri_front(mb, R, Y, zR-H-.2, HPL, HWD); 
-                with put(mb, w/2, -.05, H+1.0): win(mb, R, .5, .75, frame=HWD, lit=True)
+                with put(mb, w/2, -.05, H+1.0): town_small(mb, R, .5, .75, True, frame=HWD, trim=HWD)
     slate_gable(mb, R, -X-.45, X+.45, Y+.52, H-.16, zR, HROOF2, sag=.10); hold_dormer(mb, R, -.5, -Y+.75, H+.95, 0, 1.15, 2.0); stack(mb, R, 1.9, .75, zR-1.6, zR+.95, .38)
     goods(mb, R, 0, (('barrel', 1.35, -Y-.55), ('crate', -2.8, -Y-.55))); tufts_at(mb, R, -X, X, -Y-.4, -Y-.15, 0, L3(24, 10, 3)); tufts_at(mb, R, -X, X, Y+.15, Y+.4, 0, L3(16, 7, 2)); cushions_(mb, R, [(R.uniform(-X, X), -Y-.2, 0, R.uniform(.08, .18)) for _ in range(7)])
     return mb, [((-X, -Y, -.3), (X, Y, H+1.2))]
@@ -182,7 +185,7 @@ def timber_house(R):
             if q == 0:
                 ashlar(mb, R, arch_gap(0, w, 3.2, .70, 1.65), -.3, F-.05); arch_plate(mb, 0, w, F-.05, 3.2, .68, 1.65, .02, HS2); arch_soffit(mb, 3.2, .68, 1.65, -.16, .3); hold_gate(mb, R, 3.2, .68, 1.65, .2, '#6E4A34')
                 with put(mb, 3.2, 0, 0), tint(mb, HS3): voussoirs_front(mb, R, .68, 1.65, -.02, 9, .27)
-                with put(mb, 1.15, -.12, 1.0): arch_win(mb, R, .62, 1.15, True, HWD, st=HS3)
+                with put(mb, 1.15, -.12, 1.0): town_small(mb, R, .62, 1.15, True, frame=HWD, trim=HS3, arch=True)
                 bracket_sign(mb, R, 2.1, -.12, 2.7, 0)
             else: ashlar(mb, R, lambda p, z_: [(0, w)], -.3, F-.05); hold_win(mb, R, w/2, 1.15, .7, .95) if q != 2 else None
     with tint(mb, HWD): [log(mb, R, (x, -Y+.4, F-.12), (x, -Y-o-.12, F-.12), .10, wob=.1, seg=1) for x in (-2.1, -1.05, 0, 1.05, 2.1)]; [log(mb, R, (sg*(X-.4), y, F-.12), (sg*(X+o+.12), y, F-.12), .10, wob=.1, seg=1) for sg in (-1, 1) for y in (-1.6, 0, 1.6)]
@@ -192,10 +195,10 @@ def timber_house(R):
             with thick(1.2): timber_wall(mb, R, w, H-F, F, HPL, 4, brace=(0, 3), wood='#8E6038')
             with tint(mb, '#8E6038'): beam(mb, R, (-.05, F+.08), (w+.05, F+.08), .22, .22); beam(mb, R, (-.05, H-.05), (w+.05, H-.05), .20, .22)
             for x1 in ((w/2,) if q == 0 else (1.4, w-1.4)):
-                with put(mb, x1, -.07, F+1.0): win(mb, R, .72 if q else .85, .88, frame=HWD, lit=True, box=q == 0)
+                with put(mb, x1, -.07, F+1.0): town_small(mb, R, .72 if q else .85, .88, True, box=q == 0, frame=HWD, trim=HWD)
             if q % 2 == 0:
                 with put(mb, w/2, -.01, H): tri_front(mb, R, x_, zR-H-.2, HPL, '#8E6038')
-                with put(mb, w/2+.62, -.06, H+.55): win(mb, R, .42, .55, frame=HWD, lit=True)
+                with put(mb, w/2+.62, -.06, H+.55): town_small(mb, R, .42, .55, True, frame=HWD, trim=HWD)
     with put(mb, 0, 0, 0, 90): slate_gable(mb, R, -y_-.45, y_+.45, x_+.45, H-.16, zR, HROOF2, sag=.12)
     hold_dormer(mb, R, x_-.75, -.3, H+.85, 90, 1.0, 1.8); stack(mb, R, -.75, 1.1, zR-1.8, zR+.65)
     goods(mb, R, 0, (('barrel', -1.95, -Y-.5), ('basket', -1.3, -Y-.45), ('pot', 2.15, -Y-.4))); tufts_at(mb, R, -X, X, -Y-.4, -Y-.15, 0, L3(18, 8, 3))
