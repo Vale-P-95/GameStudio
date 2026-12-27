@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Scale e ingressi (27/12):** liberate le porte di casa da tè e mulino; collisioni aggiunte a granaio tondo e torre in rovina ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Massi (27/12):** i 47 massi del kit erano coni con la muratura stirata; vestono le lastre di ardesia delle pareti (`SLATE_ROCKS`) ([tecnica](../TECNICHE.md#pietra-stirata-ridisegnata-dalla-forma)).
 - **Collaudo a piedi (26/12):** le aiuole del tè ora fermano Wren, l'arco fasciato sta sul piano fra le due scarpate invece che sul bordo, la cassa del ponte rosso non sfiora più il sentiero.
 - **Superfici con volume (26/12):** intonaco avorio e pietra di campo; pareti di ardesia, muretti e sassi con strati veri, fango delle risaie. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).

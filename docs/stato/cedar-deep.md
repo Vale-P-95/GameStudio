@@ -3,6 +3,7 @@
 Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Scale e ingressi (27/12):** la piattaforma sul cedro regge e si apre sul ponte di corda; le scale di corda del villaggio sulle funi arrivano all'anello alto (prima lo superavano di sei metri) e si salgono; lanterna dei boscaioli spostata dalla porta ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Massi del bosco (27/12):** roccia grigia a fenditure nette, muschio sopra, tolte le macchie rosa e bianche che li facevano sembrare sfocati.
 - **Rupe del villaggio e gola (27/12):** pietra grigio viola scura a fenditure verticali, come nelle tavole 01 e 02, al posto di quella crema; le ombre larghe seguono le crepe e non la sfocano più (`shade_break` in `gorge_rock.gdshader`). Anche i moduli di rupe della valle vestono la stessa roccia: circa 11 MB in meno. Prima e dopo: `production/qa/evidence/environments/pendii-e-rupi-2026-12-27.jpg`. Costo sul PC da misurare.
 - **Collaudo a piedi (26/12, sera):** nessun difetto critico. Corretti: il sentiero dei cacciatori passava dentro un cedro di fondo, il tronco del riparo stava sul sentiero per il Watch Ridge, le due scale di corda dei nuclei non comparivano (`forest_rope_ladder` senza voce in catalogo; ora sono accorciate con `sy`).

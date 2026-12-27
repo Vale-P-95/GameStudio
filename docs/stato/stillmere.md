@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Scale e ingressi (27/12):** le scale delle case partono da una pedana sull'acqua e arrivano al ballatoio; tolte quelle appese a torre e vedetta; porte libere. Scendendo da una scala sopra un pontile Wren si ferma sulle assi. La torre non ha più una parete invisibile davanti alla porta ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Terra dei sentieri (27/12):** rifatta con zolle, sassi mezzi sepolti, crepe e paglie che hanno volume da vicino, al posto delle macchie sfocate ([scheda](../TECNICHE.md#suoli-scolpiti-ground_sculptpy)).
 - **Superfici con volume, ora anche in gioco (27/12):** case, pontili, muri e oggetti di `StillmereLevels` e `SinkProps` tenevano ancora la texture piatta del modello: `KitLibrary.dress` li veste con l'atlante della palude, con grana e rilievo. Rupi, menhir e isolotti vestono il masso erratico della libreria invece della muratura. Costo sul PC da misurare ([tecnica](../TECNICHE.md#pietra-stirata-ridisegnata-dalla-forma)).
 - **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).

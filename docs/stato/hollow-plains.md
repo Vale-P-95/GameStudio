@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Scale e ingressi (27/12):** le terrazze della rupe delle grotte ora reggono Wren e le cinque scale si salgono; liberate le porte di vasaio, carradore, tintore e di una casa a schiera; collisioni aggiunte a mastio, fontana e altare ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Terra battuta (27/12):** rifatta con zolle, sassi e crepe che hanno volume da vicino ([scheda](../TECNICHE.md#suoli-scolpiti-ground_sculptpy)).
 - **Pendii del colle (27/12):** erba secca, pietre ed erica al posto dell'argilla nuda sotto il grande arco, la piccionaia e sui fianchi; la rupe resta solo sotto la torre, dove è a picco ([tecnica](../TECNICHE.md#colle-di-zolla)). Prima e dopo: `production/qa/evidence/environments/pendii-e-rupi-2026-12-27.jpg`. Costo sul PC da misurare.
 - **Sassi (27/12):** mucchi di sassi nei campi e masso in bilico vestono l'arenaria della libreria; pietra stirata dei muri ridisegnata ([tecnica](../TECNICHE.md#pietra-stirata-ridisegnata-dalla-forma)).

@@ -44,6 +44,8 @@ def build(height):
             item["y"] = round(y, 2)
         if s != 1.0:
             item["s"] = s
+        if sy is not None:
+            item["sy"] = sy
         out["objects"].append(item)
 
     def lamp(p, up=2.0, colour="#FFB45A", energy=2.2, reach=8.0):
