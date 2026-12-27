@@ -15,7 +15,8 @@
 ## "fermo" (only the air is drawn again, over the kept picture), "senza_sole" (the sun is put out:
 ## what is left tells sunlit ground from shade), "stato" (writes down the state of the land),
 ## "registra" (that many frames written for `ripeti.gd`, only with gioco=1), "passo" and "gira" (how
-## far the camera goes, in metres, and turns, in degrees, at each of them)};
+## far the camera goes, in metres, and turns, in degrees, at each of them), "tempo" (a preset of
+## light in place of the hour, such as a storm), "leshy" (0-1, the mist of the leshy's ring)};
 ## {"fine": true} closes.
 extends SceneTree
 
@@ -262,7 +263,17 @@ func _shoot_order(
 		else:
 			shot = _shot_of(_spec["views"][order["vista"]], shots)
 		_aim(world, shot, spec["target_above_ground"])
-		await _set_hour(world, spec["clock_preset"], float(order["ora"]))
+		if order.has("tempo"):
+			world.get_node(^"DayNightCycle").set("holding", false)
+			world.call("apply_preset", order["tempo"])
+			for i in 3:
+				await process_frame
+		else:
+			await _set_hour(world, spec["clock_preset"], float(order["ora"]))
+		if order.has("leshy"):
+			var mist := LeshyMist.new()
+			mist.amount = float(order["leshy"])
+			mist.apply(world.get("environment"))
 		for ring: Object in (world.get("ground") as Object).get("grass"):
 			ring.call("finish")
 	(world.get("sun") as Light3D).visible = not order.get("senza_sole", false)

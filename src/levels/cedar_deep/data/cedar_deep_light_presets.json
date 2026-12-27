@@ -6,8 +6,7 @@
   "ground_mist": {"per_poi": 4, "size": [26, 5], "color": "#B9C8B4", "opacity": 0.2, "spread": 30, "seed": 9, "skip": ["C03a", "C03b", "C03c", "C03e"]}
  },
  "day_cycle": {
-    "cloud_belt": "veils",
-    "belt_turn": 60,
+    "clouds": {"set": "veils", "count": 28, "size": [1.8, 3.4], "swing": 0.2, "speed": 0.009},
     "range": {"name": "cedar_deep", "air": 16.0, "mist": 0.8, "mist_top": 6.0, "haze": 1.0},
     "cloud_place": [0.31, 0.12],
     "rain": { "cedar_storm": 1.0 },

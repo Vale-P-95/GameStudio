@@ -1,16 +1,18 @@
-"""Bakes the cloud belts of the sky: clouds with a real volume, lit from three sides, laid on a strip
-that goes once around half of the sky.
+"""Bakes the clouds of the sky: a dozen of clouds with a real volume for each set, lit from three
+sides and laid apart on one sheet. The game moves each on its own (cloud_drift.gd).
 
-    python3 bake_clouds.py <belt> <out.png> [--draft]
+    python3 bake_clouds.py <set> <folder> [--draft] [--soft]
 
-Each cloud is a heap of puffs (big ones, with smaller ones budding from them) carved by noise in
-a grid. Light is walked through the grid from the right, from the left and from the side of the
-viewer; the strip keeps the three in R, G and B and the cover in A, so the sky shader can light the
-same cloud from any place of the sun with one look at the picture.
+It writes clouds_<set>.png and clouds_<set>.json, where each cloud is on the sheet. A cloud is a heap
+of puffs (big ones, with smaller ones budding from them) carved by noise in a grid. Light is walked
+through the grid from the right, from the left and from the side of the viewer; the sheet keeps the
+three in R, G and B and the cover in A, so the sky shader can light the same cloud from any place of
+the sun with one look at the picture.
 """
 import argparse
+import json
 import math
-import sys
+import os
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -18,9 +20,8 @@ from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-SPAN = 180.0            # degrees of bearing covered by the strip: it repeats twice around
-TOP = 45.0              # degrees above the horizon at its upper edge
 WIDTH, HEIGHT = 4096, 1024
+GAP = 12                # empty pixels around each cloud, for the smaller mipmaps
 MARGIN = 0.19           # how far from a puff the noise can still find cloud
 CELLS = 128             # side of the grids of noise
 LIGHTS = {"right": (0.80, 0.55, -0.25), "left": (-0.80, 0.55, -0.25), "front": (0.0, 0.55, -0.83)}
@@ -188,57 +189,62 @@ def _shine(rho, way, cell):
     return 0.60 * np.exp(-0.75 * out) + 0.26 * np.exp(-0.16 * out) + 0.14 * np.exp(-0.035 * out)
 
 
-def lay(strip, cloud, foot, bearing, climb, scale):
-    """Sets a cloud on the strip, over what is already there."""
-    rows, cols = cloud.shape[:2]
-    left = int(bearing / SPAN * strip.shape[1]) - cols // 2
-    bottom = strip.shape[0] - int(climb * scale) + foot
-    top = bottom - rows
-    a, b = max(top, 0), min(bottom, strip.shape[0])
-    if a >= b:
-        return
-    columns = np.arange(left, left + cols) % strip.shape[1]
-    part = cloud[a - top:b - top]
-    under = strip[a:b][:, columns]
-    strip[a:b, columns] = part + under * (1.0 - part[..., 3:])
-
-
-def belt(name, scale):
-    """The clouds of a belt, far ones first: spec, bearing, climb of the base, height (degrees)."""
+def flock(name):
+    """The clouds of a set, no two alike: spec and height in pixels before packing."""
     rng = np.random.default_rng({"cumuli": 5, "swept": 8, "veils": 13, "storm": 21}[name])
     out = []
     if name == "cumuli":
-        # Along the horizon small far heaps, in groups; then a few towers; then loose clouds above.
-        for i in range(20):
-            if rng.random() < 0.25:
-                continue
-            tall = rng.uniform(1.6, 5.0)
-            out.append((dict(wide=rng.uniform(1.0, 2.6), cores=int(rng.integers(5, 12)), slope=rng.uniform(0.35, 0.9)), (i + rng.uniform(0, 0.9)) * SPAN / 20, rng.uniform(-0.5, 0.9), tall))
-        for bearing, tall, wide, slope in ((12, 19, 1.0, 0.42), (31, 9, 1.7, 0.6), (74, 13, 1.5, 0.5), (92, 23, 0.9, 0.5), (112, 10, 1.9, 0.8), (150, 15, 1.25, 0.45)):
-            out.append((dict(wide=wide, cores=11, slope=slope, sweep=0.12), bearing, rng.uniform(0.3, 1.6), tall))
-        for bearing, climb, tall, wide in ((48, 13, 5.5, 2.0), (60, 20, 3.2, 1.6), (128, 16, 7.0, 1.7), (168, 21, 5.0, 2.1), (5, 24, 3.4, 1.8), (146, 25, 2.6, 1.6)):
-            out.append((dict(wide=wide, cores=8, slope=0.7, ragged=1.6, sweep=0.35, torn=0.3), bearing, climb, tall))
+        for wide, slope, tall in ((0.95, 0.42, 470), (1.25, 0.6, 400), (0.85, 0.36, 430), (1.5, 0.75, 330)):
+            out.append((dict(kind="tower", wide=wide, cores=11, slope=slope, sweep=0.12), tall))
+        for wide, slope, tall in ((1.9, 0.8, 215), (1.6, 0.5, 235), (2.2, 0.95, 180), (1.3, 0.6, 210)):
+            out.append((dict(kind="heap", wide=wide, cores=9, slope=slope, sweep=0.12), tall))
+        for wide, torn, tall in ((2.1, 0.3, 150), (1.7, 0.42, 165), (2.5, 0.36, 130), (1.4, 0.5, 150)):
+            out.append((dict(kind="wisp", wide=wide, cores=8, slope=0.7, ragged=1.7, sweep=0.35, torn=torn), tall))
     elif name == "swept":
-        for i in range(16):
-            if rng.random() < 0.3:
-                continue
-            out.append((dict(wide=rng.uniform(1.4, 3.4), cores=8, slope=0.8, sweep=0.3), (i + rng.uniform(0, 0.9)) * SPAN / 16, rng.uniform(-0.3, 1.2), rng.uniform(1.2, 3.2)))
-        for bearing, climb, tall, wide in ((22, 3, 7, 1.9), (66, 2, 12, 1.3), (118, 4, 6.5, 2.2), (155, 2, 9.5, 1.5), (40, 13, 5.5, 2.6), (92, 11, 5, 2.4),
-                                           (140, 15, 7.5, 2.3), (176, 12, 5, 2.5), (8, 21, 6, 2.8), (70, 19, 5, 2.6), (112, 22, 5.5, 2.7), (160, 22, 4.5, 2.6)):
-            out.append((dict(wide=wide, cores=9, slope=0.55, ragged=1.5, sweep=0.95, torn=0.34), bearing, climb, tall))
+        for wide, slope, tall in ((1.3, 0.5, 330), (1.9, 0.6, 250), (1.5, 0.45, 290)):
+            out.append((dict(kind="tower", wide=wide, cores=9, slope=slope, ragged=1.5, sweep=0.8, torn=0.34), tall))
+        for wide, slope, tall in ((2.2, 0.6, 200), (2.6, 0.8, 170), (1.8, 0.5, 210), (2.4, 0.9, 160)):
+            out.append((dict(kind="heap", wide=wide, cores=9, slope=slope, ragged=1.5, sweep=0.95, torn=0.34), tall))
+        for wide, torn, tall in ((2.8, 0.34, 120), (2.3, 0.45, 130), (3.0, 0.4, 105), (2.0, 0.5, 125)):
+            out.append((dict(kind="wisp", wide=wide, cores=8, slope=0.7, ragged=1.8, sweep=1.0, torn=torn), tall))
     elif name == "veils":
-        # Long low banks, one over the other: thin ones near the horizon, broad ones above.
-        for climb, tall, count in ((0.0, 1.0, 8), (1.8, 1.5, 7), (4.4, 2.3, 6), (8.4, 3.4, 5), (14.0, 4.4, 4), (21.0, 5.0, 2)):
-            for i in range(count):
-                out.append((dict(wide=rng.uniform(1.5, 2.6), cores=int(rng.integers(8, 13)), slope=rng.uniform(0.5, 0.9), ragged=1.6, torn=0.34, sweep=0.35, dense=11.0, edge=0.08,
-                                 stretch=rng.uniform(2.0, 3.4)),
-                            (i + rng.uniform(0, 0.9)) * SPAN / count, climb * rng.uniform(0.85, 1.15), tall * rng.uniform(0.6, 1.25)))
+        # Long low banks.
+        for i in range(13):
+            kind = ("tower", "heap", "wisp")[i % 3]
+            out.append((dict(kind=kind, wide=rng.uniform(1.5, 2.6), cores=int(rng.integers(8, 13)),
+                             slope=rng.uniform(0.5, 0.9), ragged=1.6, torn=rng.uniform(0.3, 0.45), sweep=0.35,
+                             dense=11.0, edge=0.08, stretch=rng.uniform(1.8, 3.2)),
+                        {"tower": 200, "heap": 150, "wisp": 105}[kind] * rng.uniform(0.85, 1.15)))
     elif name == "storm":
-        for climb, tall, count in ((0.0, 6, 9), (3.5, 10, 7), (10, 13, 6), (18, 12, 6), (27, 14, 5)):
-            for i in range(count):
-                out.append((dict(wide=rng.uniform(1.7, 2.8), cores=12, slope=rng.uniform(0.6, 1.0), fat=1.1, ragged=1.7, torn=0.4, sweep=0.35, dense=22.0),
-                            (i + rng.uniform(0, 0.9)) * SPAN / count, climb * rng.uniform(0.8, 1.2), tall * rng.uniform(0.75, 1.2)))
-    return [(dict(spec, seed=int(rng.integers(1, 999))), a, b, c) for spec, a, b, c in out]
+        for i in range(10):
+            kind = ("tower", "heap", "tower", "heap", "wisp")[i % 5]
+            out.append((dict(kind=kind, wide=rng.uniform(1.5, 2.6), cores=12, slope=rng.uniform(0.6, 1.0), fat=1.1,
+                             ragged=1.7, torn=rng.uniform(0.35, 0.5), sweep=0.35, dense=22.0),
+                        {"tower": 330, "heap": 250, "wisp": 170}[kind] * rng.uniform(0.9, 1.1)))
+    return [(dict(spec, seed=int(rng.integers(1, 999))), tall) for spec, tall in out]
+
+
+def trim(image, foot):
+    """Only the rows and columns with some cloud, and how many rows lie under its base."""
+    rows = np.nonzero(image[..., 3].max(1) > 0.01)[0]
+    cols = np.nonzero(image[..., 3].max(0) > 0.01)[0]
+    below = image.shape[0] - 1 - rows[-1]
+    return image[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1], foot - below
+
+
+def pack(sizes, width, height):
+    """Where each picture goes on the sheet, row after row, or None when they do not fit."""
+    order = sorted(range(len(sizes)), key=lambda i: -sizes[i][0])
+    spots, x, y, tall = [None] * len(sizes), GAP, GAP, 0
+    for i in order:
+        h, w = sizes[i]
+        if x + w + GAP > width:
+            x, y, tall = GAP, y + tall + GAP, 0
+        if w + 2 * GAP > width or y + h + GAP > height:
+            return None
+        spots[i] = (x, y)
+        x, tall = x + w + GAP, max(tall, h)
+    return spots
 
 
 GRIDS = _noise_grids()
@@ -252,33 +258,47 @@ def halved(image):
 
 
 def main():
-    ask = argparse.ArgumentParser(description=__doc__)
-    ask.add_argument("belt")
-    ask.add_argument("out")
-    ask.add_argument("--draft", action="store_true")
-    ask.add_argument("--soft", action="store_true", help="half size, for a land with belt_soft over 1")
+    ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ask.add_argument("set")
+    ask.add_argument("folder")
+    ask.add_argument("--draft", action="store_true", help="a quarter of the size")
+    ask.add_argument("--soft", action="store_true", help="half size, for a land with soft clouds")
     args = ask.parse_args()
     share = 4 if args.draft else 1
     width, height = WIDTH // share, HEIGHT // share
-    scale = height / TOP
-    clouds = belt(args.belt, scale)
-    strip = np.zeros((height, width, 4), np.float32)
+    jobs = flock(args.set)
     with ProcessPoolExecutor(3) as pool:
-        baked = pool.map(bake_cloud, [(c[0], c[3] * scale) for c in clouds])
-        for (spec, bearing, climb, tall), (_, image, foot) in zip(clouds, baked):
-            lay(strip, image, foot, bearing, climb, scale)
-    cover = np.clip(strip[..., 3:], 0, 1)
-    light = strip[..., :3] / np.maximum(cover, 1e-3)
+        baked = [(spec, *trim(image, foot)) for spec, image, foot in
+                 pool.map(bake_cloud, [(spec, tall / share) for spec, tall in jobs])]
+    # The largest scale at which they all fit.
+    for scale in np.arange(1.3, 0.3, -0.02):
+        sizes = [(int(im.shape[0] * scale), int(im.shape[1] * scale)) for _, im, _ in baked]
+        spots = pack(sizes, width, height)
+        if spots:
+            break
+    print(f"{args.set}: {len(baked)} clouds, scale {scale:.2f}")
+    sheet = np.zeros((height, width, 4), np.float32)
+    listed = []
+    for (spec, image, foot), (h, w), (x, y) in zip(baked, sizes, spots):
+        small = ndimage.zoom(image, (h / image.shape[0], w / image.shape[1], 1), order=1)[:h, :w]
+        sheet[y:y + small.shape[0], x:x + small.shape[1]] = small
+        listed.append({"kind": spec["kind"], "rect": [round(v, 5) for v in (x / width, y / height, w / width, h / height)],
+                       "aspect": round(w / h, 3), "foot": round(foot * scale / h, 3)})
+    cover = np.clip(sheet[..., 3:], 0, 1)
+    light = sheet[..., :3] / np.maximum(cover, 1e-3)
     # Outside the clouds the light of the nearest one goes on: no dark rim when the picture shrinks.
     void = cover[..., 0] < 0.02
-    if void.any():
-        rows, cols = ndimage.distance_transform_edt(void, return_distances=False, return_indices=True)
-        light = light[rows, cols]
+    rows, cols = ndimage.distance_transform_edt(void, return_distances=False, return_indices=True)
+    light = light[rows, cols]
     done = (np.clip(np.concatenate([light, cover], -1), 0, 1) * 255 + 0.5).astype(np.uint8)
     image = Image.fromarray(done, "RGBA")
     if args.soft:
         image = halved(image)
-    image.save(args.out)
+    name = os.path.join(args.folder, f"clouds_{args.set}" + ("_soft" if args.soft else ""))
+    image.save(name + ".png")
+    with open(name + ".json", "w", encoding="utf-8") as out:
+        json.dump({"clouds": listed}, out, indent=1)
+        out.write("\n")
 
 
 if __name__ == "__main__":
