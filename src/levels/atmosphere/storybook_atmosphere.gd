@@ -204,20 +204,18 @@ static func ellipse_points(
 
 
 ## Light shafts standing on the given ground points and leaning along `light_dir`, the
-## direction the light travels (from the sky toward the ground).
+## direction the light travels (from the sky toward the ground). Give the result a `sun` and they
+## follow it.
 static func build_light_shafts(
 	parent: Node3D, points: PackedVector3Array, light_dir: Vector3, height: float, color: Color
-) -> Node3D:
-	var root := Node3D.new()
+) -> LightShafts:
+	var root := LightShafts.new()
 	root.name = "LightShafts"
 	parent.add_child(root)
 	var material := ShaderMaterial.new()
 	material.shader = SHAFT_SHADER
 	material.set_shader_parameter("shaft_color", color)
 	material.set_shader_parameter("shaft_noise", _noise_texture(128, 8.0, 2, 71, false))
-	var axis := -light_dir.normalized()
-	if axis.y < 0.3:
-		axis = Vector3(axis.x, 0.3, axis.z).normalized()
 	for i in points.size():
 		var cone := CylinderMesh.new()
 		cone.top_radius = 0.55 + float(i % 3) * 0.45
@@ -235,19 +233,10 @@ static func build_light_shafts(
 		shaft.visibility_range_end = 220.0
 		shaft.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		shaft.visibility_range_end_margin = 30.0
-		# The cylinder's axis is +Y: point it at the sun and stand it on the ground point.
-		shaft.basis = _basis_from_up(axis)
-		shaft.position = points[i] + axis * height * 0.5
 		root.add_child(shaft)
+	root.stand(points, height)
+	root.lean(-light_dir)
 	return root
-
-
-static func _basis_from_up(up: Vector3) -> Basis:
-	var side := up.cross(Vector3.FORWARD)
-	if side.length() < 0.01:
-		side = up.cross(Vector3.RIGHT)
-	side = side.normalized()
-	return Basis(side, up, side.cross(up).normalized())
 
 
 ## Seamless noise baked on the spot (no NoiseTexture2D worker thread, so the first frame

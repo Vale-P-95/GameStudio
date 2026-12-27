@@ -5,10 +5,11 @@ const FOLDER := "res://src/rendering/living_air/"
 const HOURS: Array[float] = [0.0, 6.0, 9.5, 12.5, 18.0, 18.9, 19.5, 23.9]
 
 
-func test_living_air_cedar_deep_file_turns_it_on() -> void:
+func test_living_air_cedar_deep_waits_for_its_measure() -> void:
 	var settings := AirSettings.for_land("cedar_deep")
 	assert_object(settings).is_not_null()
-	assert_bool(settings.get("data")["on"]).is_true()
+	# D-069: on only once the time on the graphics card is inside its budget.
+	assert_bool(settings.get("data")["on"]).is_false()
 
 
 func test_living_air_land_without_file_has_none() -> void:

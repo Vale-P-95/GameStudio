@@ -273,6 +273,7 @@ static func gestures_for(line: String) -> Array:
 func _build(arena: Dictionary) -> void:
 	clues = LeshyClues.create(_world.height_at, center)
 	add_child(clues)
+	clues.follow_sun(_world.sun)
 	stump = Node3D.new()
 	stump.name = "Stump"
 	stump.position = _ground(Vector2(arena["offering_stump"][0], arena["offering_stump"][1]))
