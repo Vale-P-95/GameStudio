@@ -914,3 +914,5 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 Versione fantasy medievale: 2 immagini con `gpt_image_2_6`, primo e secondo giro, 4 crediti in tutto. In attesa del parere di Valerio. Prompt e job: [prompts/porto-narrows-medievale-2026-12-27.md](prompts/porto-narrows-medievale-2026-12-27.md).
 
 Studio della luce: 1 tavola 4K con sei luci, `gpt_image_2_6`, 3,25 crediti. In attesa del parere di Valerio. Prompt e job: [prompts/luce-narrows-2026-12-27.md](prompts/luce-narrows-2026-12-27.md).
+
+Prova Muse contro GPT sul porto: 3 immagini (`muse_image_2_0` due, `gpt_image_2_6` una), 2,5 crediti. Tenuti i ritocchi di Muse e la tavola 3 di GPT. Prompt e job: [prompts/tavole-porto-narrows-2026-12-27.md](prompts/tavole-porto-narrows-2026-12-27.md).

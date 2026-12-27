@@ -1,6 +1,6 @@
 # Tavole di dettaglio del porto di The Narrows (bozza del 27/12/2026)
 
-**Stato: da approvare. Nessuna immagine generata.** Servono a costruire in Blender il porto approvato (`porto-medievale-2.png`, job `737d7847-5c7e-42a4-b74c-2e41745bff99`). Sostituiscono le otto tavole vecchie dell'angolo di 100 × 100 m.
+**Stato: approvate da Valerio alle 18:43 UTC, in pausa dopo la prova Muse contro GPT (in fondo).** Fatta la tavola 3. Servono a costruire in Blender il porto approvato (`porto-medievale-2.png`, job `737d7847-5c7e-42a4-b74c-2e41745bff99`). Sostituiscono le otto tavole vecchie dell'angolo di 100 × 100 m.
 
 ## Elenco
 
@@ -62,3 +62,29 @@ Production design sheet for building a 3D game environment. The attached image i
 ## Controllo dopo la generazione
 
 I lati di ogni edificio combaciano; porte da 2,2 m rispetto alla sagoma; corda dell'asta attaccata alla freccia; vela libera dalla casa; ogni porta raggiungibile; superfici chiare e vive, mai cupe.
+
+## Prova Muse contro GPT (27/12/2026)
+
+Idea di Valerio: Muse sa replicare le tavole di GPT e applicare solo le modifiche chieste? 3 immagini, 2,5 crediti, saldo 154,17. Allegato a tutte: porto medievale, secondo giro. Originali in `/mnt/project-files/porto-narrows/`.
+
+| Prova | Modello e job | Esito |
+| --- | --- | --- |
+| A. Tre ritocchi alla tavola del porto | `muse_image_2_0`, `f19b4c90-cb35-410a-aee3-c665bfee24b3` | Corda e vela corrette, un paletto con catena rimasto. Non richiesto: tolte carrucola, corda e cesta della gru; inquadratura spostata di circa 11 pixel su 2336 |
+| B. Tavola 3 | `muse_image_2_0`, `dcf48d84-3aa3-4d7b-9c07-9ff5ef646d11` | Case diverse da quelle del porto, un piano in meno, stessa insegna per tutte, fianchi in prospettiva, scritte vietate. Scartata |
+| B. Tavola 3 | `gpt_image_2_6`, `7355f605-db49-43aa-9951-7374ac959c36` | Case fedeli. Da correggere in Blender: retro della seconda e terza casa con il tetto girato, strada in salita invece che piana, vela di troppo |
+
+**Metodo che ne esce:** GPT crea le forme, Muse ritocca, e dal ritocco si ritagliano solo le zone chieste, riallineate e sfumate sull'originale. Così tutto il resto è l'originale, pixel per pixel. Il porto corretto è `porto-medievale-3.png` e diventa il riferimento per le prossime tavole.
+
+**Tavole restanti, proposta:** 1, 2 e 4 con GPT (6 crediti), perché devono restare identiche al porto; 5, 6, 7 e 8 con Muse (1 credito), perché mostrano cose nuove. Totale 7 invece di 8,75. Ogni ritocco con Muse 0,25 invece di 2.
+
+Testo della prova A:
+
+```text
+Edit the attached image. Make exactly three small corrections and leave every other pixel-level detail as it is: same camera, same framing, same buildings, same stones, same light, same colours, same sky, same sea, same boats.
+
+1. TIDE GAUGE ROPE. On the tower, the rope that comes out of the small stone slot now hangs short. Extend it straight down along the notched oak board until it is tied to the bronze arrow near the bottom, so the arrow clearly hangs from the rope.
+2. QUAY POSTS. Between the tower steps and the round stone base of the crane there are two thin metal posts joined by a chain. Remove posts and chain; show clean stone paving and the low stone edge of the quay, with the sea behind.
+3. SAIL. The ochre canvas sail behind the tall narrow house is half hidden by it. Move its oak beam to the left so the whole sail hangs free in front of the cliff, fully visible, not touching the house. The beam stays fixed to the sailmaker's loft behind.
+
+Do not redesign, restyle, sharpen, brighten or move anything else. Do not add objects, people, text or logos. Photographic realism identical to the attached image.
+```
