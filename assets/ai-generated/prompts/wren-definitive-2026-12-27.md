@@ -155,3 +155,19 @@ Row three, feet: bare right foot from above with five toes; bare right foot from
 Anatomy is exact: four fingers and one thumb on every hand, three joints per finger, two on the thumb, short clean nails, visible knuckles, tendons and light veins, strong lean hands of a craftsman, small old nicks, natural redness on knuckles.
 Light: flat, soft and even, no hard shadows, true skin colours, fine pores. Photographic realism. No face, no whole body, no gloves, no jewellery, no text, no letters, no numbers, no arrows, no logos, no watermark, no outlines.
 ```
+
+## Risultati
+
+Pagine: [corpo e volto](https://claude.ai/artifact/1Y9ti7GVnNKs4GNh9cxiAR), [le altre sei](https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ). File originali nella cartella condivisa `wren/tavole-definitive/`. Spesa 19,25 crediti, saldo 120,42.
+
+| Tavola | Job | Crediti | Esito e correzioni da fare nel modello |
+|---|---|---|---|
+| 1 Corpo | `e2949b9c-4140-4c45-8196-df695bbed2be` | 3,25 | approvata da Valerio |
+| 2 Volto | `e5194739-4c27-41f3-b6a5-3d66cf8228ef` | 3,25 | approvata da Valerio |
+| 3 Vestito indossato | `2e357026-9ddb-4125-a6ac-56f6e3e97b0b` | 3,25 | fedele; la patta dei pantaloni si prende dalla tavola 7 |
+| 4 Spada, primo testo | `57fbf3e4-f9d1-47db-b1c1-c239083fa4bf` | 0 | fermata dal controllo di sicurezza |
+| 4 bis Spada | `ae0605ec-9e65-42ee-83dc-0e16fcfe93fd` | 3,25 | buona; lama da modellare simmetrica, come nel primo piano |
+| 5 Dettagli ed espressioni | `7793f839-ee02-45b1-bad7-bf9655d6c74b` | 2 | buona; ignorare il segno simile a una lacrima nell'occhio di profilo |
+| 6 Capelli | `a32f4b13-d9a8-440d-925f-f1365a00b255` | 2 | buona; ignorare le punte rossicce delle ciocche |
+| 7 Vestito smontato | `7d498ecd-8935-4de3-833b-d6984925f955` | 2 | buona; occhielli cuciti a mano, non di metallo |
+| 8 Mani, piedi, stivali | `434cc006-b96d-4320-a9b2-967afd5be1e2` | 0,25 | mani e piedi buoni; le tre immagini con la spada sono sbagliate (impugnatura oltre la guardia, due pomoli) e vanno rifatte |
