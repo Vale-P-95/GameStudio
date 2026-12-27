@@ -1,6 +1,6 @@
 # Il porto di The Narrows, versione fantasy medievale (27/12/2026)
 
-**Stato: generata il 27/12/2026 alle 18:20 UTC, dopo il "Procedi" di Valerio; in attesa del suo parere.** Job `94d11468-38e0-4b56-b792-bf9654fa5c1a`, 2 crediti, originale in `/mnt/project-files/porto-narrows/porto-medievale-1.png`. Valerio (18:04 UTC) ha scelto H come base con la luce di I, e ha chiesto che il porto si legga come fantasy in ambientazione medievale. Prima prova: [porto ripensato](porto-narrows-ripensato-2026-12-27.md). Lettere: G `seedream_5_5`, H `gpt_image_2_6`, I `muse_image_2_0`.
+**Stato: generata il 27/12/2026 alle 18:20 UTC, dopo il "Procedi" di Valerio.** Secondo giro in fondo alla pagina. Job `94d11468-38e0-4b56-b792-bf9654fa5c1a`, 2 crediti, originale in `/mnt/project-files/porto-narrows/porto-medievale-1.png`. Valerio (18:04 UTC) ha scelto H come base con la luce di I, e ha chiesto che il porto si legga come fantasy in ambientazione medievale. Prima prova: [porto ripensato](porto-narrows-ripensato-2026-12-27.md). Lettere: G `seedream_5_5`, H `gpt_image_2_6`, I `muse_image_2_0`.
 
 **Il limite dei documenti:** `design/narrative/bibbia-narrativa.md` dice che il mondo è un medioevo semplice e che di soprannaturale c'è una cosa sola, legata alla trama. Quindi niente luci magiche o cristalli. Il fantasy viene da natura eccezionale, scala e ingegno degli artigiani.
 
@@ -74,3 +74,23 @@ Riusciti: fuoco, gru a ruota, porta, arco di mare, piano del sale, scala continu
 - Le porte delle tre case danno quasi sul tetto della loggia: manca una strada larga 2,5 m.
 - Legno e intonaco troppo puliti e uguali: servono usura, rosa più spento, tre case diverse.
 - Insegne troppo grandi, vetri accanto alle imposte, paletti con catena sulla banchina, un secondo arco non richiesto.
+
+## Secondo giro
+
+Approvato da Valerio alle 18:27 UTC ("Si procedi"). `gpt_image_2_6` high, 2K 4:3, 2 crediti, saldo 159,92. Job `737d7847-5c7e-42a4-b74c-2e41745bff99`, originale in `/mnt/project-files/porto-narrows/porto-medievale-2.png`. Allegati: il primo giro per la composizione e la versione H solo per l'usura dei materiali.
+
+```text
+Refine the first attached image, a medieval fantasy harbour. Keep its camera, composition, light, cliff, beach, boats, treadwheel crane, harbour gate, stair, boat shed, inn, rope bridge and the place of every building. Use the second attached image only as the reference for surface realism: the same worn, uneven, sun-bleached stone, plaster and wood. Do not copy its buildings. Change only the points below.
+
+1. TIDE GAUGE instead of the round dial. Remove the round dial completely; no clock, no circle, no hands. In its place one tall vertical oak board, 6 m high and 60 cm wide, bolted to the tower wall with iron brackets, with evenly spaced carved notches and no numerals. One bronze pointer shaped like a simple arrow slides up and down the board on a rope that enters the wall through a small stone slot above; a float in a shaft inside the tower moves it. The pointer now sits near the bottom: low tide.
+
+2. A STREET IN FRONT OF THE THREE HOUSES. Between the house doors and the roof of the fish loggia add a clearly visible paved stone lane, 2.5 m wide, level, with a low stone parapet on the loggia side. It starts from a landing on the main stair and passes all three doors. The loggia roof sits lower than the lane, so a person can walk along it and enter each house. The sailmaker's loft behind also has its own narrow landing joined to the main stair.
+
+3. THREE DIFFERENT HOUSES, lived in for generations. Different widths, heights and roof ridges. Left: narrow and tall, mostly rough stone, one jettied timber floor. Middle: the widest, two timber floors, a lean-to for nets. Right: the lowest, stone below and weathered boards above. Irregular hand-hewn oak beams, silver-grey, split and slightly uneven, with pegs; simple structural bracing, few diagonals, no decorative pattern. Lime plaster in a faded, dusty, greyed rose, thin, stained by salt and rain, worn through to stone and lath in places. The same wear on the loggia's upper floor and the inn. Slates uneven, some replaced, moss in the joints.
+
+4. SMALLER DETAILS. Trade emblems half as large, carved shallowly into the lintel beam itself, weathered. No glass anywhere: small openings with sea-green wooden shutters, some open on a dark interior. Remove the metal posts and chain on the quay and the metal handrails on the tower steps; use low stone kerbs. Only one sea arch, the large one; the smaller second arch becomes solid cliff. The tower canopy has stone pillars and a stone roof, no timber near the fire. The crane rope runs visibly from the wheel axle along the jib to the pulley and down to the basket.
+
+REALISM. Photographic, in-engine quality of a high-end third-person fantasy RPG. Natural contrast and muted colours, not saturated, no glow, no halo, no uniform sharpening. Every stone, beam and slate slightly different. Air and light haze give depth. Warm low sun from the left, soft blue shadows. Straight ridges, plumb walls, believable weight, everything rests on something. No people, no creatures, no magic, no text, no numerals, no flags, no logos, no watermark, no illustration look, original design.
+```
+
+**Esito:** le quattro correzioni ci sono. Da sistemare nel modello 3D, senza un'altra immagine: la corda dell'asta si ferma prima della freccia, restano due paletti con catena accanto alla gru, la casa alta copre metà della vela. In attesa del parere di Valerio.
