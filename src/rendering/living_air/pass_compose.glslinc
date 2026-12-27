@@ -1,0 +1,115 @@
+// Pass 3, full resolution: transmittance of the base air from its table for every pixel and colour,
+// the small maps enlarged by depth, clouds on the ground. Runs after transparents, so water,
+// outlines and shaders with fog_disabled get the air too.
+// A point works on 2x2 pixels: where they lie at the same distance, which is nearly everywhere, the
+// air in front of them is one.
+layout(set = 0, binding = 1) uniform sampler2D depth_map;
+layout(set = 0, binding = 2) uniform sampler2D shadow_atlas;
+layout(set = 0, binding = 3) uniform sampler2D small_a;
+layout(set = 0, binding = 4) uniform sampler2D small_b;
+layout(rgba16f, set = 0, binding = 5) uniform restrict image2D color;
+layout(set = 0, binding = 16) uniform sampler2D air_table;
+
+//INCLUDE
+
+const ivec2 PLACE[4] = ivec2[4](ivec2(0, 1), ivec2(1, 1), ivec2(1, 0), ivec2(0, 0));
+
+// The air in front of a place of the screen (in pixels) with that depth: what it lets through and what
+// it adds; `shaded` = how much the clouds take from the light of the ground.
+void air_before(vec2 place, float depth, out vec3 through, out vec3 air, out float shaded) {
+	vec3 v = view_ray(place / u.sizes.xy, u.lens.xy);
+	float stretch = length(v);
+	float end = ray_distance(depth, stretch);
+	vec3 dir = mat3(u.cam) * (v / stretch);
+
+	// Four depths in one read. Where they agree the card mixes the four neighbours by itself; across
+	// an edge only those on the same side count.
+	vec2 size = vec2(textureSize(small_a, 0));
+	vec2 at = place / float(HISTORY) - 0.5;
+	ivec2 base = ivec2(floor(at));
+	vec4 far = textureGather(small_a, (vec2(base) + 1.0) / size, 2);
+	vec4 off = abs(far - end) / (end + 0.5);
+	vec2 a;
+	vec4 b;
+	if (max(max(off.x, off.y), max(off.z, off.w)) < 0.05) {
+		vec2 uv = (at + 0.5) / size;
+		a = textureLod(small_a, uv, 0.0).xy;
+		b = textureLod(small_b, uv, 0.0);
+	} else {
+		vec2 f = at - vec2(base);
+		vec4 w = vec4((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y));
+		w = (w + 0.001) * exp(-off * off * 900.0);
+		float total = w.x + w.y + w.z + w.w;
+		if (total < 1e-5) {
+			// Nobody is on this side: the closest one.
+			float least = min(min(off.x, off.y), min(off.z, off.w));
+			w = vec4(equal(off, vec4(least)));
+			total = w.x + w.y + w.z + w.w;
+		}
+		a = vec2(0.0);
+		b = vec4(0.0);
+		for (int i = 0; i < 4; i++) {
+			if (w[i] > 0.01 * total) {
+				ivec2 q = clamp(base + PLACE[i], ivec2(0), ivec2(size) - 1);
+				a += w[i] * texelFetch(small_a, q, 0).xy;
+				b += w[i] * texelFetch(small_b, q, 0);
+			}
+		}
+		total = dot(w, vec4(greaterThan(w, vec4(0.01 * total))));
+		a /= total;
+		b /= total;
+	}
+
+	vec2 depths = table_depths(dir.y, end);
+	vec3 tau_low = depths.x * u.low_ext.rgb;
+	vec3 tau_high = depths.y * u.high_ext.rgb;
+	vec3 tau = tau_low + tau_high;
+	vec3 albedo = (tau_low * u.low_albedo.rgb + tau_high * u.high_albedo.rgb) / max(tau, 1e-7);
+	through = exp(-tau);
+	float mu = dot(dir, u.sunward.xyz);
+	air = mix(u.shade.rgb, air_lit(mu), a.x) * albedo * (1.0 - through) * a.y;
+	if (b.x > 1e-4) {
+		air += (fog_lit(mu) * b.y + u.fog_sky.rgb * b.z) * air_expm1_over(b.x);
+		through *= exp(-b.x);
+	}
+	air = air_shoulder(air);
+	// Clouds take away only the direct sun, and only where it arrives. How much, b.w, is as soft as they
+	// are and comes from the small map.
+	shaded = 0.0;
+	if (depth > 0.0 && b.w > 0.004) {
+		shaded = b.w * scene_lit(u.cam[3].xyz + dir * end + u.sunward.xyz * (0.05 + 0.002 * end));
+	}
+}
+
+void main() {
+	ivec2 corner = ivec2(gl_GlobalInvocationID.xy) * 2;
+	ivec2 size = imageSize(color);
+	if (any(greaterThanEqual(corner, size))) {
+		return;
+	}
+	vec4 depths = textureGather(depth_map, (vec2(corner) + 1.0) / u.sizes.xy, 0);
+	float near = max(max(depths.x, depths.y), max(depths.z, depths.w));
+	float far = min(min(depths.x, depths.y), min(depths.z, depths.w));
+	bool one = near <= far * 1.01;
+	vec3 through;
+	vec3 air;
+	float shaded;
+	if (one) {
+		air_before(vec2(corner) + 1.0, 0.5 * (near + far), through, air, shaded);
+	}
+	// Up close there is no air to see: nothing to read and write back.
+	if (one && shaded == 0.0 && all(greaterThan(through, vec3(0.9995))) && all(lessThan(air, vec3(0.0005)))) {
+		return;
+	}
+	for (int i = 0; i < 4; i++) {
+		ivec2 pixel = corner + PLACE[i];
+		if (any(greaterThanEqual(pixel, size))) {
+			continue;
+		}
+		if (!one) {
+			air_before(vec2(pixel) + 0.5, depths[i], through, air, shaded);
+		}
+		vec4 old = imageLoad(color, pixel);
+		imageStore(color, pixel, vec4(old.rgb * (1.0 - shaded) * through + air, old.a));
+	}
+}
