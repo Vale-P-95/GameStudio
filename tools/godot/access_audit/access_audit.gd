@@ -1,5 +1,6 @@
 ## Checks that people could use the buildings of a land from outside: ladders that stand on
-## something and lead somewhere, doors with nothing in the way, planks that carry Wren.
+## something and lead somewhere, doors with nothing in the way, planks that carry Wren, houses
+## that stand on the ground.
 ##
 ## It measures what is drawn, not only what is solid: a barrel without a collider in front of a
 ## door is still in front of a door. The findings are observations; what is meant to be so is
@@ -60,6 +61,16 @@ const FLOOR_WIDE := 0.7
 const FLOOR_HIGH := 0.55
 ## What Wren steps up without a jump (m).
 const FLOOR_STEP := 0.36
+## A building is at least this tall and this wide (m); its base is what it draws this near its
+## lowest point, looked at on this grid (m).
+const HOUSE_TALL := 4.0
+const HOUSE_WIDE := 2.5
+const BASE_THICK := 0.6
+const BASE_CELL := 0.5
+## It hangs when this share of the base has more than this much air under it (m). Under a smaller
+## share it is a house across a step, with the air on the inside.
+const BASE_AIR := 0.6
+const BASE_SHARE := 0.4
 ## Where the pieces are looked at one by one, away from the land.
 const STAGE := Vector3(0.0, 3000.0, 0.0)
 const STAGE_STEP := 60.0
@@ -75,6 +86,7 @@ var _ladders: Dictionary = {}
 var _holder: Node3D
 var _faces: Dictionary[String, PackedVector3Array] = {}
 var _shown: Dictionary[int, bool] = {}
+var _bases: Dictionary[String, PackedVector3Array] = {}
 var _stages: Dictionary[String, Vector3] = {}
 
 
@@ -107,6 +119,7 @@ func run() -> Array[Dictionary]:
 	for i in pieces.size():
 		_check_ladders(pieces[i])
 		_check_doors(pieces[i], i)
+		_check_base(pieces[i])
 	return findings
 
 
@@ -433,6 +446,65 @@ func _is_edge(at: Vector3, sill: Vector3, out: Vector3) -> bool:
 		return false
 	var past := Vector3(at.x, sill.y + 0.4, at.z) + out * EDGE_PAST
 	return _floor_under(past) < sill.y - EDGE_DROP
+
+
+# --- bases
+
+
+func _check_base(piece: Dictionary) -> void:
+	var place: Transform3D = piece["at"]
+	var base := _base_of(piece["piece"])
+	var hanging := 0
+	var most := 0.0
+	for point in base:
+		var at := place * point
+		var air := at.y - _floor_under(at + Vector3.DOWN * 0.02, WORLD)
+		if air > BASE_AIR and not _over_water(at):
+			hanging += 1
+			most = maxf(most, air)
+	if base.is_empty() or hanging < base.size() * BASE_SHARE:
+		return
+	_add(
+		"edificio sospeso",
+		piece["piece"],
+		place.origin,
+		"%d%% della base non poggia, fino a %.1f m" % [100 * hanging / base.size(), most]
+	)
+
+
+## The lowest point of a building in each cell of its base; empty for what is no building.
+func _base_of(piece: String) -> PackedVector3Array:
+	if _bases.has(piece):
+		return _bases[piece]
+	_bases[piece] = PackedVector3Array()
+	var faces := hard_faces(piece)
+	if faces.is_empty():
+		return _bases[piece]
+	var box := AABB(faces[0], Vector3.ZERO)
+	for point in faces:
+		box = box.expand(point)
+	if box.size.y < HOUSE_TALL or minf(box.size.x, box.size.z) < HOUSE_WIDE:
+		return _bases[piece]
+	var lowest: Dictionary[Vector2i, Vector3] = {}
+	for point in faces:
+		if point.y > box.position.y + BASE_THICK:
+			continue
+		var cell := Vector2i((Vector2(point.x, point.z) / BASE_CELL).floor())
+		if not lowest.has(cell) or point.y < lowest[cell].y:
+			lowest[cell] = point
+	_bases[piece] = PackedVector3Array(lowest.values())
+	return _bases[piece]
+
+
+## Boats and houses on piles: under them there is water, not air.
+func _over_water(at: Vector3) -> bool:
+	var layout: StillmereLayout = _world.get("layout")
+	if layout == null or not layout.has_water():
+		return false
+	return (
+		float(_world.height_at(at.x, at.z)) < layout.water_level()
+		and at.y < layout.water_level() + BASE_AIR
+	)
 
 
 # --- floors

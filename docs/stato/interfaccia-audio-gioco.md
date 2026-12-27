@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Menu delle terre (27/12):** nelle build di prova ogni terra porta Wren in mezzo al suo villaggio (punto in `TEST_LANDS`, `src/ui/menu/main_menu.gd`; lo controlla `tests/integration/levels/test_menu_village_spawn.gd`: se si spostano case o oggetti, il test dice il punto libero più vicino). Aggiunti al menu il castello di Wyrmcrest e la sua Sentina. «Nuova partita», salvataggi e viaggi non cambiano.
 - Menu e sottomenu con gamepad (D-067), suoni in sincrono, luoghi e armi che suonano (PR 712), raccolte, scrigni.
 - Suoni, lotto 1 del 26/12: più varianti per passi su erba e ghiaccio, schivata e fendente; zoccoli e tuffo propri del kelpie; gabbiani, corvi e piccioni con voce quando scappano; tende, insegne e api si sentono dove si muovono (`src/levels/audio/air_sounds.gd`).
 - Suoni, lotto 2 del 26/12: più varianti per freccia, fionda (prima era muta, E-188), lama a segno, passi di hodag e leshy; sonagli e campanelle si sentono dove sono appesi, gru e nibbi chiamano dagli stormi, i granchi corrono, le due caldaie della ceralacca bollono, la pesca nel ghiaccio ha il suo suono e la marea si sente lungo il crepaccio del Floe.

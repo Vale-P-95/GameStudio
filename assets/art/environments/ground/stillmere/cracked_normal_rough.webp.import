@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0v78e6nini66"
-path.bptc="res://.godot/imported/cracked_normal_rough.webp-0a92ab9c5b0c9ea9f886b61bb064f36e.bptc.ctex"
+path.s3tc="res://.godot/imported/cracked_normal_rough.webp-0a92ab9c5b0c9ea9f886b61bb064f36e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/ground/stillmere/cracked_normal_rough.webp"
-dest_files=["res://.godot/imported/cracked_normal_rough.webp-0a92ab9c5b0c9ea9f886b61bb064f36e.bptc.ctex"]
+dest_files=["res://.godot/imported/cracked_normal_rough.webp-0a92ab9c5b0c9ea9f886b61bb064f36e.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
