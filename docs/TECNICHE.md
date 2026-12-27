@@ -537,6 +537,24 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Scartato:** la roccia di libreria sulle scalinate di Scrivenhold (macchie e fratture coprivano la riga dei gradini, e si perdeva il bagnato della notte); `vales_slab` sulle scale di Eight Vales (lisce e gialle); alzate dei gradini con la stessa luce delle pedate (da lontano la scala pareva una colata: ora sono in ombra, `RISER_SHADE`).
 - **Limiti:** una chiamata di disegno in più per pezzo che ha anche legno o stoffa; per i muri interi resta l'atlante.
 
+### Fianchi del terreno presi dal triangolo
+- **Origine:** inventata qui.
+- **Stato:** in uso a Eight Vales e Scrivenhold.
+- **Problema:** sui salti ripidi del terreno (sponde, gradoni) la pietra si stirava in verticale: la direzione da cui proiettarla veniva dalla normale smussata, che su un salto di un solo metro resta quasi verticale.
+- **Come funziona:** lo shader ricava la pendenza dal triangolo stesso e, dove è ripido, proietta la superficie di lato. Nessun triangolo e nessuna texture in più.
+- **Come si usa:** `TerrainQuality.sides_by_face(terrain)` nel `_build_terrain` della terra.
+- **Limiti:** non aggiunge forma: un salto del terreno va comunque coperto con un bordo vero dove si guarda da vicino.
+
+### Un dungeon che è anche il suo punto lontano
+- **Origine:** inventata qui.
+- **Stato:** in uso a Stillmere (rocca di Wyrmcrest).
+- **Problema:** il castello lontano era una sagoma liscia, mentre la rocca vera esisteva già, in 40 materiali, fuori dalla Sentina.
+- **Come funziona:** `stillmere_keep.py` unisce rupe, castello e portone in un modello solo con al massimo nove superfici; la tinta di ogni materiale passa nel colore dei vertici. Tre livelli: 265, 115 e 32 mila triangoli, con dissolvenza a 75 e 230 m. I conci sono 4.700 blocchetti staccati da 18 triangoli: ridurli li rimpicciolisce e apre fessure. A media distanza restano interi, si tolgono solo le facce che nessun raggio raggiunge e dietro sta una pelle rientrata di 10 cm. Da lontano muri e tetti sono una pelle sola, a cubetti di 24 cm (i fogli aperti si ispessiscono prima di 30 cm verso l'interno), il disegno lo stende lo shader, l'edera resta e il muschio diventa tinta della pietra e della roccia che copriva.
+- **Come si controlla:** `pop_check.py` non vede i disegni stesi dallo shader; i livelli si fotografano uno accanto all'altro, nel motore, alla distanza del cambio.
+- **Come si usa:** chi cambia la rocca modifica `sentina_exterior.py` e rilancia `python3 tools/blender/stillmere_keep.py`.
+- **Scartato:** ridurre conci e paglia pezzo per pezzo: sotto il 20% i muri diventavano schegge e i tetti sparivano, la rocca pareva una rovina.
+- **Limiti:** aggiunge a Stillmere le texture della Sentina (pietra, paglia, legno, edera).
+
 ### Cortecce con rilievo inciso nel tronco
 - **Origine:** adattata
 - **Stato:** in uso su tutti gli alberi di `trees/` e su alberi, ceppi, tronchi caduti e rampicanti dei kit dei villaggi (circa 50 pezzi): `bark_limbs.py` raccoglie i tubi di legno dalle funzioni già scritte, scarta la loro superficie e li ricostruisce con corteccia e innesti, senza toccare chiome e collisioni.

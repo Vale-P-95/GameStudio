@@ -367,7 +367,7 @@ def earlier(folder, steps, commit):
             with open(path, "wb") as out:
                 subprocess.run(["git", "lfs", "smudge"], cwd=home, input=old.stdout, stdout=out, check=True)
             models.append(model(path, folder))
-    return sum(weight(compare(models[i], models[i + 1], away)) for i, away in list(enumerate(steps))[: len(models) - 1])
+    return sum(weight(compare(models[i], models[i + 1], away)) for i, away in list(enumerate(steps))[: max(0, len(models) - 1)])
 
 
 def main():
