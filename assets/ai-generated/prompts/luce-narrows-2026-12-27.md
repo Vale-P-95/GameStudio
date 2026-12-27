@@ -1,6 +1,6 @@
-# Studio della luce al porto di The Narrows (bozza del 27/12/2026)
+# Studio della luce al porto di The Narrows (27/12/2026)
 
-**Stato: da approvare. Nessuna immagine generata.** Valerio (18:31 UTC): «A partire da questa tavola, farei uno studio della luce, per scegliere gli effetti migliori, anche in funzione dell'ora del giorno». La base è il [secondo giro del porto medievale](porto-narrows-medievale-2026-12-27.md), job `737d7847-5c7e-42a4-b74c-2e41745bff99`.
+**Stato: generata il 27/12/2026 alle 18:33 UTC, dopo il "Procedi" di Valerio; in attesa del suo parere.** Job `76a2a7f1-d1ac-481d-a248-372c8e5b94a9`, 3,25 crediti, saldo 156,67, originale in `/mnt/project-files/porto-narrows/luce-sei-ore.png`. Valerio (18:31 UTC): «A partire da questa tavola, farei uno studio della luce, per scegliere gli effetti migliori, anche in funzione dell'ora del giorno». La base è il [secondo giro del porto medievale](porto-narrows-medievale-2026-12-27.md), job `737d7847-5c7e-42a4-b74c-2e41745bff99`.
 
 ## Una regola sola per il sole
 
@@ -58,3 +58,13 @@ LOOK. Photographic, in-engine quality of a high-end third-person fantasy RPG, na
 ## Controllo dopo la generazione
 
 Stesse costruzioni in ogni riquadro; ombre coerenti con il percorso del sole; luce calda solo da fuochi, finestre e torce; percorso leggibile in tutte e sei.
+
+## Esito
+
+Edifici uguali in tutti i riquadri, luci calde solo da fonti vere, percorso leggibile. Correzioni da portare nel gioco, senza rifare la tavola:
+
+- **Riquadro 2:** chiesto come mattino da destra, ma il sole arriva dal mare. È un pomeriggio, ed è la luce che legge meglio le facciate, perché il villaggio guarda a ovest. Al mattino le facciate stanno in ombra con luce di cielo.
+- **Alba:** il primo sole deve toccare anche la cima della torre.
+- **Mezzogiorno:** ombre delle nuvole poco visibili.
+- **Di giorno** il fuoco della torre resta acceso in tutti i riquadri: nel gioco si spegne, la legna serve di notte e nella foschia.
+- **Mareggiata:** barca sulla sabbia e vela stesa vanno messe al riparo.

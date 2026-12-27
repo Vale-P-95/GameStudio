@@ -912,3 +912,5 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 3 immagini di concept dal solo testo, senza tavola allegata, con `gpt_image_2_6`, `seedream_5_5` e `muse_image_2_0`, 2K, 3,75 crediti Higgsfield. Scelta la versione di `gpt_image_2_6`. Prompt completo e job: [prompts/porto-narrows-ripensato-2026-12-27.md](prompts/porto-narrows-ripensato-2026-12-27.md).
 
 Versione fantasy medievale: 2 immagini con `gpt_image_2_6`, primo e secondo giro, 4 crediti in tutto. In attesa del parere di Valerio. Prompt e job: [prompts/porto-narrows-medievale-2026-12-27.md](prompts/porto-narrows-medievale-2026-12-27.md).
+
+Studio della luce: 1 tavola 4K con sei luci, `gpt_image_2_6`, 3,25 crediti. In attesa del parere di Valerio. Prompt e job: [prompts/luce-narrows-2026-12-27.md](prompts/luce-narrows-2026-12-27.md).
