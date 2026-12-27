@@ -8,6 +8,14 @@ func test_every_land_of_the_menu_exists() -> void:
 		assert_str(tr(land[0])).is_not_equal(land[0])
 
 
+func test_the_menu_offers_every_land() -> void:
+	var offered := MainMenu.TEST_LANDS.map(func(land: Array) -> String: return land[1])
+	for folder in DirAccess.get_directories_at("res://src/levels"):
+		var world := "res://src/levels/%s/%s_world.tscn" % [folder, folder]
+		if ResourceLoader.exists(world):
+			assert_array(offered).contains([world])
+
+
 func test_the_menu_starts_on_continue_or_new_game() -> void:
 	var menu: MainMenu = auto_free(load("res://src/ui/menu/main_menu.tscn").instantiate())
 	add_child(menu)

@@ -2177,6 +2177,12 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "Il Floe"
 
+msgid "UI.TRAVEL.LAND.NARROWS"
+msgstr "I Narrows"
+
+msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
+msgstr "Scrivenhold"
+
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Il fuoco della lettura"
 
