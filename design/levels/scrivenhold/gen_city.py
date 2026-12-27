@@ -25,7 +25,7 @@ WALLS = (-52.0, 88.0, -62.0, 93.5)      # mura: ovest, est, nord, sud
 COURT, GARDEN = 1.6, 5.2                # corte alta del mercato, giardino dell'orologio
 PLAZA = (37.0, 51.5, 68.0, 83.5)        # piazza bassa del mercato: x0, x1, z0, z1 (quota 0)
 ENTRY = (73.0, 79.0)                    # varco dal vicolo al mercato (z)
-CITY_HALL = 1.7                         # scala della Cancelleria: 24 m di fronte, 51 m con la cuspide
+CITY_HALL = (46.0, 16.8, 6.8)           # Cancelleria: fronte, gronda, profondita' del pieno (occlusione); la guglia sta a 52 m
 AQUEDUCT = (35.1, 40.0)                 # piloni a x 19,4 / 27,4 / 42,8 / 47,4
 CAMP = (34.0, 196.0)                    # campo fuori le mura
 PALAZZI = ("hold_palazzo_800_a", "hold_palazzo_800_b", "hold_palazzo_800_c")
@@ -216,14 +216,14 @@ def avenue(p):
 def archive_yard(p):
     """Il cortile del Grande Archivio (concept 205): il cantiere sta contro i muri, il centro resta libero per l'arena."""
     west, east, north = SQUARE
-    wx, ex, nz = west + 0.12, east - 0.12, north - 0.45                      # fili delle facciate
+    wx, ex, nz = west + 0.12, east - 0.12, -29.3                             # fili delle facciate
     y = TERRACES[-1][0]
     for k, z in (("hold_scaffold_a", -8.5), ("hold_archive_ladder", -14.2), ("hold_scaffold_b", -19.0), ("hold_bales_a", -22.4), ("hold_bales_c", -0.6), ("hold_archive_ladder", 3.4)):
         p.put(k, wx, z, 90, y)
     for k, z in (("hold_bales_b", 2.6), ("hold_scaffold_b", -3.6), ("hold_archive_ladder", -10.4), ("hold_scaffold_a", -15.6), ("hold_bales_c", -21.0)):
         p.put(k, ex, z, -90, y)
-    p.put("hold_timber_frame", -12.4, nz, 0, y)
-    p.put("hold_bales_b", -16.4, nz, 0, y)
+    p.put("hold_timber_frame", -11.3, -30.15, 0, y)
+    p.put("hold_bales_b", -15.4, -28.7, 0, y)
     p.put("hold_archive_crane", 18.6, nz, 0, y, s=1.3)
     p.put("hold_bales_c", 22.6, nz, 0, y)
     for x, z in ((-16.4, -7.5), (-16.4, -16.5), (19.4, -7.5), (19.4, -16.5)):
@@ -242,10 +242,11 @@ def archive_yard(p):
 def square(p):
     west, east, north = SQUARE
     fa, fb, fc = FRONTS
-    p.put("hold_chancellery", XS, -35.2, 0, s=CITY_HALL)
-    p.put("hold_chancellery_clock", XS, -35.2 + 2.62 * CITY_HALL, 0, y=12.8 + 18.0 * CITY_HALL, s=CITY_HALL)   # quadrante sul terzo ordine, in asse al viale
-    for x in (XS - 17.5, XS + 17.5):                                         # ali col tetto blu, grandi quanto la torre chiede (tavola 07)
-        p.put(fb, x, -32.6, 0, s=1.4)
+    p.put("hold_chancellery", XS, -35.2, 0)                                  # palazzo della tavola 07: portico a z -26, gradini fino a z -24, ali a -31,7, padiglioni a -29,6
+    for dx, dz, yaw in ((0, 3.93, 0), (3.43, 0.5, 90), (-3.43, 0.5, -90)):   # quadranti sulla torre: uno in asse al viale, due verso il mercato e gli archivi
+        p.put("hold_chancellery_clock", XS + dx, -35.2 + dz, yaw, y=12.8 + 30.45, s=1.4)
+    for x in (*range(-20, -4, 4), *range(8, 25, 4)):                         # lastre fino al filo delle ali
+        p.put("hold_flags_400", x + 0.5, -30, 0, 12.822)
     for i, z in enumerate((-4, -12, -20, -28)):
         p.put((fc, fa, fb, "hold_arch_gate")[i], west - 2.6, z, 90)            # a z -28 si passa al mercato dei libri
         p.put((fb, fc, fa, fc)[i], east + 2.6, z, -90)
@@ -593,7 +594,7 @@ def ends(p):
 
 def occluders(items):
     """Scatole piene dentro le case: [centro, misure, yaw]. Nell'androne la scatola parte da sopra la volta."""
-    size = {"hold_palazzo_800": (7.9, 13.5, 4.4, 0), "hold_archive_front": (7.9, 12, 4.4, 0), "hold_palazzo_800_a5": (7.9, 16.6, 4.4, 0), "hold_palazzo_800_c5": (7.9, 16.6, 4.4, 0), "hold_palazzo_800_f5": (7.9, 16.6, 4.4, 0), "hold_timber_house": (4.2, 5.6, 4.0, 0), "hold_clock_tower": (2.6, 11, 2.6, 0), "hold_palazzo_800_arch": (7.9, 9.6, 4.4, 3.9), "hold_chancellery_clock": None, "hold_chancellery": (13.4 * CITY_HALL, 8.8 * CITY_HALL, 6.8 * CITY_HALL, 0), "hold_palazzo_800_bay": (7.9, 12.2, 4.4, 0), "hold_city_wall": (8, 7, 2.2, 0), "hold_wing_400": (4, 2.8, 3.6, 3.5), "hold_corner_house": (6, 7.5, 5.4, 0)}
+    size = {"hold_palazzo_800": (7.9, 13.5, 4.4, 0), "hold_archive_front": (7.9, 12, 4.4, 0), "hold_palazzo_800_a5": (7.9, 16.6, 4.4, 0), "hold_palazzo_800_c5": (7.9, 16.6, 4.4, 0), "hold_palazzo_800_f5": (7.9, 16.6, 4.4, 0), "hold_timber_house": (4.2, 5.6, 4.0, 0), "hold_clock_tower": (2.6, 11, 2.6, 0), "hold_palazzo_800_arch": (7.9, 9.6, 4.4, 3.9), "hold_chancellery_clock": None, "hold_chancellery": (*CITY_HALL, 0), "hold_palazzo_800_bay": (7.9, 12.2, 4.4, 0), "hold_city_wall": (8, 7, 2.2, 0), "hold_wing_400": (4, 2.8, 3.6, 3.5), "hold_corner_house": (6, 7.5, 5.4, 0)}
     out = []
     for o in items:
         key = next((k for k in sorted(size, key=len, reverse=True) if o["k"].startswith(k)), None)

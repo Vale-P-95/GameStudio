@@ -7,6 +7,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/kit_relief.gdshaderinc"
 #ifdef KIT_SWAY
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/kit_sway.gdshaderinc"
@@ -37,10 +38,17 @@ uniform float soaked : hint_range(0.0, 1.0) = 0.0;
 // Weather of a place, painted over the same atlas: rain-worn masonry (city) and rime (ice).
 uniform float grime : hint_range(0.0, 1.0) = 0.0;
 uniform float frost : hint_range(0.0, 1.0) = 0.0;
+// How much of that snow a fire or busy hands keep off this piece.
+uniform float swept : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 sky_in_water : source_color = vec3(0.30, 0.40, 0.72);
 uniform float grain_colour : hint_range(0.0, 2.0) = 1.0;
 uniform float wood_boost : hint_range(0.0, 2.0) = 1.4;
 uniform float grain_depth : hint_range(0.0, 2.0) = 0.8;
+// 1 when normal_atlas holds height and hollows too (see kit_relief): the atlases of the lands.
+uniform float volume : hint_range(0.0, 1.0) = 0.0;
+// Metres over which the parallax of the relief gives way to its slopes alone.
+uniform float volume_from = 12.0;
+uniform float volume_to = 20.0;
 uniform float fade_from = 8.0;
 uniform float fade_to = 14.0;
 
@@ -86,12 +94,21 @@ void fragment() {
 	}
 	vec2 ddx = dFdx(UV);
 	vec2 ddy = dFdy(UV);
+	float sunlit = 1.0;
+	float share = volume * (1.0 - smoothstep(volume_from, volume_to, length(VERTEX)));
+	if (share > 0.0) {
+		vec3 to_sun = (VIEW_MATRIX * vec4(sun_glint.xyz, 0.0)).xyz;
+		at = kit_relief(normal_atlas, at, ddx, ddy, VERTEX, NORMAL, to_sun, share, sunlit);
+	}
 	vec3 orm = textureGrad(orm_atlas, at, ddx, ddy).rgb;
 	vec3 base = textureGrad(albedo_atlas, at, ddx, ddy).rgb * COLOR.rgb * tint;
 	if (UV.y >= 0.25 && UV.y < 0.5) {
 		base *= stone_tint;
 	}
-	vec2 relief = textureGrad(normal_atlas, at, ddx, ddy).rg;
+	vec4 shape = textureGrad(normal_atlas, at, ddx, ddy);
+	vec2 relief = shape.rg;
+	// The hollows see less sky, and the sun leaves them first.
+	float hollow = mix(1.0, shape.a, volume);
 	float rough = orm.g;
 
 	float near = 1.0 - smoothstep(fade_from, fade_to, length(VERTEX));
@@ -139,7 +156,8 @@ void fragment() {
 	ROUGHNESS = mix(mix(rough, 0.26 + rough * 0.2, damp), 0.02, pool);
 	SPECULAR = mix(0.5, 0.65, damp);
 	METALLIC = orm.b;
-	AO = mix(1.0, orm.r, 0.6);
+	AO = mix(1.0, orm.r, 0.6) * hollow * mix(0.45, 1.0, sunlit);
+	AO_LIGHT_AFFECT = volume * 0.75;
 	NORMAL_MAP = vec3(clamp(mix(relief, vec2(0.5), max(damp * 0.85, pool)), 0.0, 1.0), 1.0);
 	EMISSION = texture(glow_atlas, UV).rgb * glow_colour * glow_energy;
 	// Standing water lies flat over the round stones, or each one shines like a bead of glass.
@@ -200,10 +218,10 @@ void fragment() {
 		float lie = smoothstep(0.66, 1.0, facing_up + (broad - 0.5) * 0.7 + (fine - 0.5) * 0.3);
 		float climb = 1.0 - smoothstep(0.0, 0.9, ground_at.y - foot_y + (broad - 0.5) * 0.9);
 		float rime = smoothstep(0.70, 0.95, fine * 0.55 + broad * 0.5);
-		float snow = clamp(max(lie, max(climb * 0.85, rime * 0.55)) * frost, 0.0, 1.0);
+		float snow = clamp(max(lie, max(climb * 0.85, rime * 0.55)) * frost * (1.0 - swept), 0.0, 1.0);
 		ALBEDO = mix(ALBEDO, vec3(0.64, 0.72, 0.84) * (0.9 + fine * 0.2), snow);
 		ROUGHNESS = mix(ROUGHNESS, 0.55, snow);
-		NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), lie * frost * 0.7);
+		NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), lie * frost * (1.0 - swept) * 0.7);
 		EMISSION += vec3(0.5, 0.6, 0.8) * step(0.93, noise(face * 60.0)) * snow * 0.25;
 	}
 }

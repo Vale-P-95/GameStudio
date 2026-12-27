@@ -187,7 +187,7 @@ WATCH_RIDGE = dict(
         [(60, -80), (95, -70), (115, -105), (80, -120), (50, -108)])],
     rope_bridges=[dict(a="T1", b="T2"), dict(a="T2", b="T3"), dict(a="T3", b="T4"), dict(a="T4", b="T5")],
     hook_anchors=[dict(x=70, z=-100), dict(x=100, z=-85), dict(x=88, z=-115)],
-    cover=[dict(x=75, z=-75, len=9, yaw=30), dict(x=105, z=-95, len=8, yaw=-40), dict(x=65, z=-115, len=7, yaw=75)],
+    cover=[dict(x=72, z=-76, len=9, yaw=30), dict(x=105, z=-95, len=8, yaw=-40), dict(x=65, z=-115, len=7, yaw=75)],
     entrances=[dict(name="S (sentiero)", x=60, z=-35), dict(name="E ponte di corda 2", x=79, z=-69), dict(name="N (verso Hunter's Hollow)", x=75, z=-150)],
 )
 

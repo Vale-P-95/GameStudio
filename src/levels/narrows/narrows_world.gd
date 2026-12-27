@@ -48,14 +48,18 @@ const SAND_UNDER_CLIFF := 1.0
 const ROCK_TILES := {"harbour": 8, "lee": 7, "south": 8, "windward": 9, "west": 7, "terraces": 4}
 ## The rock of the plate narrows-1: big grey-buff slabs, violet-blue in the shade.
 const ROCK_LOOK := {
-	"rock_tint": Vector3(1.66, 1.78, 1.46),
-	"rock_metres": 4.5,
-	"relief": 1.5,
+	"rock": "narrows_gorge_cliff",
+	"rock_tint": Vector3(1.29, 1.21, 0.98),
+	"rock_hue": 0.55,
+	"rock_metres": 6.5,
+	"rock_depth": 0.3,
+	"crease_light": 0.78,
+	"relief": 1.2,
 	"moss_gain": 0.20,
 	"moss_light": Color("#A4BC48"),
 	"moss_deep": Color("#4C6C38"),
-	"ink_color": Color("#2C2648"),
-	"shadow_tint": Color(0.42, 0.43, 0.88),
+	"ink_color": Color("#403B66"),
+	"shadow_tint": Color(0.50, 0.49, 0.72),
 }
 const SEA_LOOK := {
 	"deep_color": Color("#08506E"),
@@ -83,6 +87,8 @@ const WHIRL_RINGS := 40
 ## The stones of the reef and of the beach: small sea stacks with the mark of the tide on them, in
 ## place of the mossy stones of the gorges (narrows_objects.json gives them their model).
 const REEF_SHADER := preload("res://assets/art/shaders/narrows_reef.gdshader")
+## The reef is the rock of the gorge walls.
+const REEF_LOOK := {"library": "narrows_gorge_cliff", "library_metres": 3.0, "library_depth": 0.16}
 const REEF_KINDS := "mountain_gorge_rock"
 ## How much the grey detail of the old ground shows over the painted plate, which has its own.
 const GROUND_DETAIL := 0.12
@@ -344,6 +350,7 @@ func _dress_reef() -> void:
 	var rock := ShaderMaterial.new()
 	rock.shader = REEF_SHADER
 	rock.set_shader_parameter("sea", layout.water_level())
+	LibraryRock.wear(rock, REEF_LOOK)
 	for group in objects.find_children(REEF_KINDS + "*", "MultiMeshInstance3D", true, false):
 		(group as MultiMeshInstance3D).material_override = rock
 

@@ -68,5 +68,9 @@
    "hours": [8, 18.5],
    "in_rain": false
   }
- ]
+ ],
+  "sounds": [
+    {"sound": "cedar_crowns", "pieces": ["giant_cedar", "cedar_back_giant"], "height": 14},
+    {"sound": "cedar_raven", "pieces": ["giant_cedar", "cedar_back_giant"], "height": 18}
+  ]
 }

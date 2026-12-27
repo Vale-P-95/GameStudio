@@ -162,5 +162,9 @@
    "in_rain": false,
    "why": "attorno alle cassette di frutta matura del banco su palafitta"
   }
- ]
+ ],
+  "sounds": [
+    {"sound": "vales_bamboo", "pieces": ["mountain_bamboo_", "mountain_wall_bamboo"], "height": 3},
+    {"sound": "vales_choughs", "pieces": ["mountain_cliff_pine"], "height": 25}
+  ]
 }

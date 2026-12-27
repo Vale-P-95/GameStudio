@@ -185,7 +185,7 @@ def floe_ice_landing(R):
         for h, s_, r in ((.96, .11, .030), (.55, .09, .022)):
             for a, b in ((-1.38, 0), (0, 1.38)): cord(mb, sag((x, a, h), (x, b, h), s_), r)
         snow_strip(mb, R, lambda t: Vector((sg*1.50, lerp(-1.3, 1.3, t), -.02)), 6, (.14, .24), .08)
-    return mb, [((-X, -Y, -.4), (X, Y, 0))]+[((sg*(FV_HW+.22)-.07, -Y, 0), (sg*(FV_HW+.22)+.07, Y, 1.05)) for sg in (-1, 1)]
+    return mb, [((-X, -Y, -.4), (X, Y, 0)), ((-1.45, -1.4, -2.6), (1.45, Y, -.4))]+[((sg*(FV_HW+.22)-.07, -Y, 0), (sg*(FV_HW+.22)+.07, Y, 1.05)) for sg in (-1, 1)]
 
 
 def floe_ice_rail(R):
