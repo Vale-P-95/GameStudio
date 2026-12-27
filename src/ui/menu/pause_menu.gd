@@ -99,11 +99,7 @@ func _reload() -> void:
 	if land == "" or not ResourceLoader.exists(land):
 		land = MainMenu.START_LAND
 		spot = null
-	var tree := get_tree()
-	var old := tree.current_scene
-	tree.root.remove_child(old)
-	old.queue_free()
-	ScreenFade.cover(tree).lift_over(PlayKit.open_land(tree, land, spot))
+	LandSwap.reload(get_tree(), land, spot)
 
 
 func _leave() -> void:

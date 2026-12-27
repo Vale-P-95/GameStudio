@@ -13,6 +13,9 @@ const WORLD_LAYER := 1
 const CLEAR := 2.6
 ## Share of the radius of a pit that is flat bed.
 const PIT_FLOOR := 0.35
+## Half the width of a hollow in dry ground: with one height for each metre, the four around its
+## middle go down and the sod of the model hides the slopes.
+const HOLLOW_HALF := 1.0
 ## Seconds the goods show in the open container before they are gone.
 const PUT_AWAY := 1.6
 
@@ -77,9 +80,12 @@ static func tread(layout: Dictionary, land_id: String) -> void:
 
 ## Digs the hollows a cache needs under the water ("pit": radius and bed under the water, in
 ## metres), before the terrain takes `heights` (one float for each metre, centred on the origin).
+## In dry ground "hollow" does it: radius to level at the "y" of the cache, and depth.
 static func dig(heights: Image, land_id: String, water_level: float) -> void:
 	var half := heights.get_size() / 2
 	for row: Dictionary in WeaponFindsData.containers(land_id):
+		if row.has("hollow"):
+			_hollow(heights, row)
 		if not row.has("pit"):
 			continue
 		var middle := Vector2(float(row["x"]), float(row["z"]))
@@ -95,6 +101,21 @@ static func dig(heights: Image, land_id: String, water_level: float) -> void:
 				var was := heights.get_pixelv(at).r
 				var now := lerpf(bed, was, smoothstep(PIT_FLOOR, 1.0, away))
 				heights.set_pixelv(at, Color(minf(was, now), 0.0, 0.0))
+
+
+static func _hollow(heights: Image, row: Dictionary) -> void:
+	var middle := Vector2(float(row["x"]), float(row["z"]))
+	var radius := float(row["hollow"][0])
+	var level := float(row["y"])
+	var half := heights.get_size() / 2
+	for z in range(ceili(middle.y - radius), floori(middle.y + radius) + 1):
+		for x in range(ceili(middle.x - radius), floori(middle.x + radius) + 1):
+			var away := (Vector2(x, z) - middle).abs()
+			if away.length() > radius:
+				continue
+			var inside := maxf(away.x, away.y) < HOLLOW_HALF
+			var now := level - (float(row["hollow"][1]) if inside else 0.0)
+			heights.set_pixelv(Vector2i(x, z) + half, Color(now, 0.0, 0.0))
 
 
 ## Stands everything on what is really under it, once the land's bodies exist.

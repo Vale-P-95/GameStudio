@@ -54,6 +54,12 @@ var _speaker: AudioStreamPlayer3D
 var _near := 0
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_matters.clear()
+	_dressed.clear()
+
+
 static func data() -> Dictionary:
 	if _data.is_empty():
 		_data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))

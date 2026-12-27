@@ -75,6 +75,7 @@ func _prepare_layout() -> void:
 
 func _shape_terrain(heights: Image) -> void:
 	HollowPlainsZones.carve(heights, layout.data.get("carve", []))
+	super._shape_terrain(heights)
 
 
 ## Dry grass on the flat, pale sand on slopes and roads, broken stone in the stream bed and

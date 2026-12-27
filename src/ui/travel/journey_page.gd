@@ -13,7 +13,9 @@ var _refuge: Dictionary = {}
 var _sheet: JourneySheet
 
 
-## Starts the journey to `refuge` ({land, id, spot}) from the current scene of `tree`.
+## Starts the journey to `refuge` ({land, id, spot}) from the current scene of `tree`. A passage
+## between two lands (LandPassages) adds `view`, the way Wren looks on arrival in degrees, and
+## `means`, what takes her there.
 static func travel(tree: SceneTree, refuge: Dictionary) -> JourneyPage:
 	var page := JourneyPage.new()
 	page._refuge = refuge
@@ -27,6 +29,7 @@ func _ready() -> void:
 	_sheet = JourneySheet.new()
 	_sheet.caption = tr(TravelScreen.land_key(_refuge["land"]))
 	_sheet.place = tr("UI.TRAVEL.REFUGE." + _refuge["id"])
+	_sheet.by_boat = _refuge.get("means", "") == "boat"
 	_sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_sheet.modulate.a = 0.0
 	add_child(_sheet)
@@ -40,7 +43,7 @@ func _run() -> void:
 	draw.tween_property(_sheet, "modulate:a", 1.0, FADE_TIME)
 	draw.tween_property(_sheet, "drawn", 1.0, DRAW_TIME).set_trans(Tween.TRANS_SINE)
 	await draw.finished
-	_arrive(tree)
+	await _arrive(tree)
 	tree.paused = false
 	for i in SETTLE_FRAMES:
 		await tree.process_frame
@@ -63,9 +66,6 @@ func _arrive(tree: SceneTree) -> void:
 		player.reset_physics_interpolation()
 		player.camera_rig.snap()
 	else:
-		# Out of the tree at once, so two lands are never alive together.
-		tree.root.remove_child(here)
-		here.queue_free()
-		PlayKit.open_land(tree, land, spot)
+		await LandSwap.go(tree, land, spot, _refuge.get("view", NAN))
 	GameSession.journey.note(land, spot)
 	GameSession.save_game()
