@@ -107,7 +107,7 @@ def maple_pad(piece, rng, colours, vein, count=22):
         size = rng.uniform(0.165, 0.225)
         at = (0.5 + math.cos(a) * far - math.cos(lean) * size * 0.45, 0.5 + math.sin(a) * far - math.sin(lean) * size * 0.45)
         colour = lerp(colours[int(rng.integers(0, len(colours)))], lush.COOL, 0.38 * k / count + rng.uniform(0, 0.10))
-        fine_maple(piece, rng, at, lean, size, colour, lerp(colour, vein, 0.55), 1.3, 0.34)
+        fine_maple(piece, rng, at, lean, size, colour, lerp(colour, vein, 0.68), 1.3, 0.34)
 
 
 def fine_single(piece, rng, colour, vein, stalk):

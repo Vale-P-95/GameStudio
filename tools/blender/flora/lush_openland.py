@@ -10,7 +10,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 
-from atlas import INK, lerp, rgb  # noqa: F401
+from atlas import INK, lerp, own_tone, rgb  # noqa: F401
 from make_tree import UP, unit
 
 LIGHT = (255, 246, 200)
@@ -452,6 +452,7 @@ def thorn_spray(piece, rng, greens, shade, twig):
                 if not (0.02 < x < 0.98 and 0.03 < y < 0.97):
                     continue
                 colour = lerp(greens[rng.integers(0, len(greens))], shade, max(0.0, dark + 0.22 * max(0.0, -math.sin(a))))
+                colour = own_tone(colour, (x, y), 1.2)
                 leaf(piece, (x - math.cos(turn) * size * 0.5, max(0.01, y - math.sin(turn) * size * 0.5 * aspect)), turn, size, 0.66,
                      colour, rows=4, veins=0, edge=0.6, peak=0.55, shade=0.24)
 

@@ -88,6 +88,9 @@ const LEAF_LOOK := {
 		"light_tint": Vector3(0.98, 0.95, 0.82),
 		"through_strength": 0.22,
 		"edge_dissolve": 0.0,
+		# Petals and fruits share these sheets: they keep more of their own colour.
+		"patch_variation": 0.65,
+		"mass_depth": 0.4,
 	},
 	"maple":
 	{
@@ -121,7 +124,35 @@ const LEAF_LOOK := {
 		"mid_tint": Color(0.80, 0.86, 0.80),
 		"light_tint": Vector3(1.46, 1.36, 0.98),
 		"through_strength": 0.3,
+		# Needles are fine lines already: more relief would turn them into stripes.
+		"leaf_relief": 0.35,
+		# Boughs of the giants are wide: so are the patches.
+		"patch_waves": 0.4,
+		"patch_variation": 1.0,
+		"patch_warm": Vector3(2.0, 1.5, 0.6),
+		"patch_cool": Vector3(0.88, 0.94, 1.05),
+		# Seen from below, a giant is all underside: the tones come from its boughs instead.
+		"mass_depth": 0.4,
+		"air_hue": Vector3(1.0, 1.6, 2.75),
+		"air_amount": 0.95,
 	},
+}
+
+## Median linear brightness of the leaves of each atlas, the point their relief starts from.
+const LEAF_MID := {
+	"alder": 0.106,
+	"cedar": 0.059,
+	"maple": 0.126,
+	"oak": 0.125,
+	"shrub": 0.130,
+	"vale_garden": 0.252,
+	"cedar_deep_flora": 0.135,
+	"eight_vales_flora": 0.203,
+	"floe_flora": 0.195,
+	"hollow_plains_flora": 0.289,
+	"narrows_flora": 0.198,
+	"scrivenhold_flora": 0.106,
+	"stillmere_flora": 0.205,
 }
 
 ## The lands whose small plants wear the look of "stillmere_flora".
@@ -254,6 +285,8 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if part == "leaves":
 		var look := "stillmere_flora" if atlas in FLORA_ATLASES else atlas
 		_set_look(paint, LEAF_LOOK.get(look, {}))
+		if LEAF_MID.has(pictures):
+			paint.set_shader_parameter("leaf_mid", LEAF_MID[pictures])
 	if part == "bark":
 		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, pictures]
 		paint.set_shader_parameter("bark_normal", load(normal))
