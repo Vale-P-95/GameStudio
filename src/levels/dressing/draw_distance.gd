@@ -44,6 +44,9 @@ var _whole_land := false
 
 
 func _ready() -> void:
+	var trial := 1.0 if GradualLevels.trial("w") else 2.0 if GradualLevels.trial("d") else 0.0
+	RenderingServer.global_shader_parameter_set(&"plant_trial", trial)
+	print("GS_PLANTS trial: ", OS.get_environment("GS_PLANTS"))
 	var land := get_parent()
 	_whole_land = true
 	for node in land.find_children("*", "GeometryInstance3D", true, false):

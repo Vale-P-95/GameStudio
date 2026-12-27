@@ -246,6 +246,8 @@ static func _steps_of(info: Dictionary) -> Array:
 ## The plants of the kit pass from one level to the next stem by stem (GradualLevels).
 static func is_gradual(info: Dictionary) -> bool:
 	var piece := String(info.get("kit", ""))
+	if GradualLevels.trial("k"):
+		return false
 	return GradualLevels.is_plant(piece) and GradualLevels.can_change(KitLibrary.mesh(piece, 0))
 
 

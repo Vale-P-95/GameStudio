@@ -467,3 +467,50 @@ static func _fewer_sides(arrays: Array) -> PackedInt32Array:
 		if not lighter.is_empty() and lighter.size() <= whole.size() * TRUNK_SHARE:
 			return lighter
 	return whole
+
+
+## TRIAL, not for the main: the thinner patches as they are today.
+static func of_patch(source: Mesh, keep_one_in: int, growth: float) -> ArrayMesh:
+	var thin := ArrayMesh.new()
+	for i in source.get_surface_count():
+		var arrays := _fewer_sprays_today(
+			source.surface_get_arrays(i), keep_one_in, Vector3(growth, 1.0, growth)
+		)
+		thin.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return thin
+
+
+static func _fewer_sprays_today(
+	arrays: Array, keep_one_in := 2, growth := Vector3.ONE * 1.4
+) -> Array:
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var boss := PackedInt32Array(range(points.size()))
+	for t in range(0, index.size(), 3):
+		var a := _root(boss, index[t])
+		boss[_root(boss, index[t + 1])] = a
+		boss[_root(boss, index[t + 2])] = _root(boss, a)
+	var sprays: Dictionary[int, PackedInt32Array] = {}
+	for t in range(0, index.size(), 3):
+		var spray := _root(boss, index[t])
+		if not sprays.has(spray):
+			sprays[spray] = PackedInt32Array()
+		sprays[spray].append_array(index.slice(t, t + 3))
+	var kept := PackedInt32Array()
+	var turn := 0
+	for spray in sprays:
+		turn += 1
+		if turn % keep_one_in != 1:
+			continue
+		var members: Dictionary[int, bool] = {}
+		for v in sprays[spray]:
+			members[v] = true
+		var middle := Vector3.ZERO
+		for v in members:
+			middle += points[v] / members.size()
+		for v in members:
+			points[v] = middle + (points[v] - middle) * growth
+		kept.append_array(sprays[spray])
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_INDEX] = kept
+	return arrays
