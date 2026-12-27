@@ -13,7 +13,9 @@
 ## "attesa", "misura", "dati" (values that replace those of the file of the land, block by block),
 ## "rifai" (the fog runs from the start again), "gela" (after the shot the picture is kept),
 ## "fermo" (only the air is drawn again, over the kept picture), "senza_sole" (the sun is put out:
-## what is left tells sunlit ground from shade), "stato" (writes down the state of the land)};
+## what is left tells sunlit ground from shade), "stato" (writes down the state of the land),
+## "registra" (that many frames written for `ripeti.gd`, only with gioco=1), "passo" and "gira" (how
+## far the camera goes, in metres, and turns, in degrees, at each of them)};
 ## {"fine": true} closes.
 extends SceneTree
 
@@ -227,7 +229,7 @@ func _picture(name: String, wait: int) -> void:
 
 
 func _obey(world: Node3D, spec: Dictionary, shots: Dictionary) -> void:
-	var living: GDScript = load(_here.path_join("attach.gd"))
+	var living: GDScript = load(AIR if _options["gioco"] == "1" else _here.path_join("attach.gd"))
 	var file: String = _options["ordini"]
 	print("ordini: aspetto %s" % file)
 	while true:
@@ -266,12 +268,14 @@ func _shoot_order(
 	(world.get("sun") as Light3D).visible = not order.get("senza_sole", false)
 	if order.get("modo", "aria") == "aria":
 		if living.get("effect_instead") == null:
-			living.set("effect_instead", _frozen_air())
+			living.set("effect_instead", _tool_air())
 		if not await _tune(world, order, living):
 			return
 	else:
 		living.call("remove", world)
 	await _picture(order["nome"], int(order.get("attesa", _options["attesa"])))
+	if order.has("registra"):
+		await _record(world.get_node(^"LivingAir").get("effect"), order)
 	if order.get("stato", false):
 		_write_state(world, order["nome"])
 	if order.get("gela", false):
@@ -282,13 +286,27 @@ func _shoot_order(
 		_freeze(world, true)
 
 
-## frozen_air.gd as if it stood in `aria/`: the effect looks for its shaders beside its own script.
-func _frozen_air() -> GDScript:
+## Frames in a row, written in a folder each, with the camera on the move if asked.
+func _record(effect: Object, order: Dictionary) -> void:
+	var step: Array = order.get("passo", [0.0, 0.0, 0.0])
+	for i in int(order["registra"]):
+		if i > 0:
+			_camera.translate_object_local(Vector3(step[0], step[1], step[2]))
+			_camera.rotate_y(deg_to_rad(float(order.get("gira", 0.0))))
+		effect.set("wanted", _options["uscita"].path_join("%s/%02d" % [order["nome"], i]))
+		await RenderingServer.frame_post_draw
+
+
+## frozen_air.gd or recorder.gd as if it stood beside the effect, which looks there for its shaders.
+func _tool_air() -> GDScript:
+	var game: bool = _options["gioco"] == "1"
+	var file := "recorder.gd" if game else "frozen_air.gd"
+	var beside := AIR.get_base_dir() if game else _here.path_join("../aria").simplify_path()
 	var made := GDScript.new()
-	made.source_code = FileAccess.get_file_as_string(_here.path_join("frozen_air.gd"))
-	made.resource_path = _here.path_join("../aria/frozen_air.gd").simplify_path()
+	made.source_code = FileAccess.get_file_as_string(_here.path_join(file))
+	made.resource_path = beside.path_join(file)
 	if made.reload() != OK:
-		_fail("frozen_air.gd non si compila")
+		_fail("%s non si compila" % file)
 	return made
 
 

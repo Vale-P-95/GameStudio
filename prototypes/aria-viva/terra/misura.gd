@@ -5,6 +5,9 @@
 ## Other words: viste=villaggio_tavola,gola (names of views.json), giri=3, fotogrammi=300,
 ## attesa=90 (frames before each measure), qualita=0|1|2 (0 = full; the land chooses if absent).
 ## prova=1 only tries the script on software drawing: no Wren, low quality, times worth nothing.
+## For the air it also writes, pass by pass, the time on the card ("aria", ms, mean of the frames;
+## a pass that does not run at every frame counts for its share), and once for each view what the
+## engine alone spends to hand colours and depth to an effect that does nothing ("vuoto").
 ## Wren and her weapons stand in front of the camera. For every view and turn it writes the mean and
 ## the 95th percentile of the graphics card and of the processor, the worst frame, and the memory.
 extends SceneTree
@@ -12,6 +15,7 @@ extends SceneTree
 const VIEWS := "data/views.json"
 ## The air of the game, not the one of the prototype.
 const AIR := "res://src/rendering/living_air/living_air.gd"
+const KIT := "res://src/rendering/living_air/gpu_kit.gd"
 const WREN_AHEAD := 5.0
 
 var _options := {
@@ -71,6 +75,7 @@ func _run() -> void:
 		"views": {},
 	}
 	var living: GDScript = load(AIR)
+	(load(KIT) as GDScript).set("mark_time", true)
 	for view in _views(spec):
 		var clock := _world.get_node(^"DayNightCycle")
 		clock.set("holding", false)
@@ -85,6 +90,8 @@ func _run() -> void:
 		if not trial:
 			await _measure()  # thrown away: shaders and textures of the view still arrive
 		var turns: Array[Dictionary] = []
+		living.call("remove", _world)
+		var nothing := await _measure_nothing()
 		for turn in int(_options["giri"]):
 			living.call("remove", _world)
 			var off := await _measure()
@@ -102,7 +109,7 @@ func _run() -> void:
 			root.disable_3d = false
 			turns.append({"off": off, "on": await _measure()})
 			print("%s giro %d: %s" % [view, turn + 1, turns[-1]])
-		report["views"][view] = turns
+		report["views"][view] = {"giri": turns, "vuoto": nothing}
 	var file := FileAccess.open(_options["uscita"], FileAccess.WRITE)
 	if file == null:
 		printerr("misura: non riesco a scrivere '%s'" % _options["uscita"])
@@ -162,6 +169,35 @@ func _floor_at(at: Vector3) -> float:
 	return ground
 
 
+## An effect that asks for what ours asks and does nothing.
+func _measure_nothing() -> Dictionary:
+	var idle := CompositorEffect.new()
+	idle.effect_callback_type = CompositorEffect.EFFECT_CALLBACK_TYPE_POST_TRANSPARENT
+	idle.access_resolved_color = true
+	idle.access_resolved_depth = true
+	var before := _camera.compositor
+	_camera.compositor = Compositor.new()
+	_camera.compositor.compositor_effects = [idle]
+	var found := await _measure()
+	_camera.compositor = before
+	return found
+
+
+## Adds the times of the passes of the air in the last finished frame to `sums`.
+func _add_passes(sums: Dictionary) -> void:
+	var rd := RenderingServer.get_rendering_device()
+	var last := 0
+	for i in rd.get_captured_timestamps_count():
+		var name := rd.get_captured_timestamp_name(i)
+		if not name.begins_with("aria "):
+			continue
+		var now := rd.get_captured_timestamp_gpu_time(i)
+		if not name.ends_with(" begins"):
+			var pass_name := name.trim_prefix("aria ")
+			sums[pass_name] = float(sums.get(pass_name, 0.0)) + (now - last) / 1e6
+		last = now
+
+
 func _measure() -> Dictionary:
 	for i in int(_options["attesa"]):
 		_camera.make_current()
@@ -170,6 +206,7 @@ func _measure() -> Dictionary:
 	var frame := PackedFloat32Array()
 	var gpu := PackedFloat32Array()
 	var cpu := PackedFloat32Array()
+	var passes := {}
 	var last := Time.get_ticks_usec()
 	for i in int(_options["fotogrammi"]):
 		await process_frame
@@ -178,10 +215,14 @@ func _measure() -> Dictionary:
 		last = now
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(screen))
 		cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(screen))
+		_add_passes(passes)
+	for name: String in passes:
+		passes[name] = snappedf(float(passes[name]) / frame.size(), 0.001)
 	return {
 		"frame_ms": _summary(frame),
 		"gpu_ms": _summary(gpu),
 		"render_cpu_ms": _summary(cpu),
+		"aria": passes,
 		"video_mb": roundi(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0),
 	}
 

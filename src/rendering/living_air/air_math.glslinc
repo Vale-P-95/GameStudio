@@ -48,8 +48,8 @@ float air_sun_left(vec4 layers, float h, float sin_sun) {
 
 // Henyey-Greenstein, integral 1 over the sphere; mu = 1 looks into the sun.
 float air_hg(float mu, float g) {
-	float d = max(1.0 + g * g - 2.0 * g * mu, 1e-4);
-	return (1.0 - g * g) / (12.566370614 * d * sqrt(d));
+	float r = inversesqrt(max(1.0 + g * g - 2.0 * g * mu, 1e-4));
+	return (1.0 - g * g) * 0.0795774715 * r * r * r;
 }
 
 float air_phase(float mu, float g_front, float g_back, float back_weight) {

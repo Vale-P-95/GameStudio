@@ -1,6 +1,6 @@
-# Aria viva: stato al 27/12/2026, 03:00 (ora italiana)
+# Aria viva: stato al 27/12/2026, mattina
 
-**Dal 27/12 la versione di Cedar Deep vive in `src/rendering/living_air/` (D-069): le correzioni si fanno lì.** Qui restano le prove, i confronti e le terre non ancora accese. Provato solo con disegno software nel cloud, sulla valle di prova, a Cedar Deep e alle Eight Vales. **Nessun millisecondo misurato.**
+**Dal 27/12 la versione di Cedar Deep vive in `src/rendering/living_air/` (D-069): le correzioni si fanno lì.** Qui restano le prove, i confronti e le terre non ancora accese. Provato solo con disegno software nel cloud, sulla valle di prova, a Cedar Deep e alle Eight Vales. **Misurata sul PC la notte del 27/12: +2,3 ms in QHD, non passata; alleggerita in mattinata (che cosa e perché: scheda in `docs/TECNICHE.md`), da rimisurare con obiettivo 0,5 ms.** Gli shader di `aria/` qui sono quelli di prima: chi accende un'altra terra parte da quelli del gioco.
 
 ## Che cosa c'è
 
@@ -32,11 +32,17 @@ Villaggio al secondo giro con case tonde e bosco fitto (PR 793, 795), luce e col
 
 ## Prossimi passi, in ordine
 
+0. Se la seconda misura non basta, guardare i tempi per passaggio che ora scrive `terra/misura.gd` ("aria" e "vuoto") e lavorare solo sul più caro.
 1. Misura in QHD con Wren sul PC (thread "Eliminare scatti, pop-in e lampi"): millisecondi, memoria, MSAA 2x. Comando pronto: `terra/misura.gd`.
 2. Stillmere e Narrows sono tarate sulla luce nuova (foto del 26/12). Stillmere sul PC è già al limite (4443 MB, 16,95 ms): misurare memoria e millisecondi prima di unire.
 3. `LocalAir.advance` fuori da GDScript (circa 1,1 ms di processore).
 4. Le altre terre: una scheda in `terra/data/` per ognuna; pioggia mai guardata.
 5. Per accendere un'altra terra: portare il suo file dati e i pezzi che le servono (acqua, spruzzi) in `src/rendering/living_air/`.
+
+## Provare uno shader in secondi
+
+1. `terra/scatta.sh gioco=1 ordini=/tmp/o.json ...` con un ordine `{"nome": "tav", "vista": "villaggio_tavola", "ora": 9.5, "registra": 1}`: scrive in una cartella tutto quello che l'aria legge in quel fotogramma. Con `registra` 10, `passo` e `gira` registra una camminata. In QHD circa un minuto e mezzo a fotogramma.
+2. `terra/ripeti.sh da=/tmp/r/tav con=<cartella dell'effetto> uscita=/tmp/tav.f16 fermo=48 conta=1`: rifà solo l'aria, circa 9 secondi, e conta le letture. `assesta=32` dà l'immagine che la camminata dovrebbe avere, per misurare grana ed errore in movimento.
 
 ## Il gioco importato nel cloud
 

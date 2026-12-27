@@ -21,6 +21,7 @@ extends RefCounted
 enum Level { NEAR, FAR }
 enum Pass { FILL, SPEED, LIMIT, MASS, READ }
 
+const Kit := preload("gpu_kit.gd")
 const Numbers := preload("heavy_air_settings.gd")
 const SIDE := 256
 const CELL: Array[float] = [2.0, 8.0]
@@ -50,6 +51,8 @@ var far_map: RID
 var near_ground: RID
 var far_ground: RID
 var noise_map: RID
+## Grows whenever one of the maps above has changed.
+var version := 0
 
 var _rd: RenderingDevice
 var _shader: RID
@@ -319,8 +322,12 @@ func release() -> void:
 func _drive(
 	eye: Vector3, delta: float, wind: Vector2, night: float, bodies: PackedVector4Array
 ) -> void:
+	if Kit.mark_time:
+		_rd.capture_timestamp("aria flow begins")
 	follow(eye)
 	step(delta, wind, night, bodies)
+	if Kit.mark_time:
+		_rd.capture_timestamp("aria flow")
 
 
 static func _origin_for(at: Vector2, cell: float, side: int) -> Vector2i:
@@ -360,6 +367,8 @@ func _read(level: int, fresh: bool) -> void:
 
 
 func _run(list: int, level: int, mode: int, from: Vector2i, groups: Vector2i, fresh: bool) -> void:
+	if mode == Pass.READ:
+		version += 1
 	var grid := _levels[level]
 	var wide := level == Level.NEAR and use_far
 	var far_low := Vector2(_levels[Level.FAR].origin) * CELL[Level.FAR]

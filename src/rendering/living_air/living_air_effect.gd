@@ -1,7 +1,7 @@
 ## All the air of a land in one effect: base mist and haze with shafts of sun, the fog that flows
 ## (HeavyAir), clouds that darken air and ground, blue distances.
 ## Small resolution finds how much of the light arrives; full resolution multiplies it by closed
-## formulas, so edges stay sharp.
+## formulas, so edges stay sharp. The formulas are worked out once a frame, in a small table.
 ##
 ##     var air := LivingAirEffect.new()
 ##     air.quality = LivingAirEffect.Quality.LIGHT   # before attach
@@ -12,8 +12,8 @@
 class_name LivingAirEffect
 extends CompositorEffect
 
-## FULL: a ray for 3x3 pixels, history at 1/2. MEDIUM: the same rays, history at 1/3.
-## LIGHT: a ray for 4x4 pixels, fewer steps.
+## How fine the small maps are, see LEVELS. FULL: a history finer than its rays. LIGHT: fewer rays
+## and steps.
 enum Quality { FULL, MEDIUM, LIGHT }
 
 const Atlas := preload("shadow_atlas.gd")
@@ -24,13 +24,19 @@ const Settings := preload("living_air_settings.gd")
 const FLOATS := 16 * 6 + 4 * 30
 const HALVES := RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT
 const BYTE := RenderingDevice.DATA_FORMAT_R8_UNORM
-## [pixels for a ray (side), pixels for a texel of the history (side), steps in the base air, most
-## steps in the fog, shortest one (m)]
-const LEVELS: Array[Array] = [[3, 2, 16, 8, 1.5], [3, 3, 16, 8, 2.0], [4, 4, 12, 6, 3.0]]
+## [lines of rays on the screen, lines of the history, steps in the base air, most steps in the fog,
+## shortest one (m)]. Lines and not pixels: the air is as fine to the eye on every screen, and on a
+## larger one it does not cost more. 360 lines are a ray for 4x4 pixels in QHD, for 3x3 in full HD.
+const LEVELS: Array[Array] = [
+	[480, 720, 16, 8, 1.5], [360, 360, 16, 8, 2.0], [300, 300, 12, 6, 3.0]
+]
 ## Between two frames, more than this is a cut: the history is dropped.
 const JUMP_M := 6.0
 const JUMP_COS := 0.8
 const NEW_WEIGHT := 0.1
+## Sides of the table of the closed forms (air_table.glslinc) and of the map of the gaps of a wood.
+const TABLE := 256
+const GAPS := 1024
 const TRIES := 4
 
 var settings: Settings = Settings.new()
@@ -56,6 +62,10 @@ var _blue: RID
 var _blocks: RID
 var _empty: RID
 var _empty_solid: RID
+var _table: RID
+var _gaps: RID
+## Which maps of the fog `_blocks` was made from.
+var _blocks_of := -1
 var _raw: Array[RID] = []
 var _past: Array[RID] = []
 var _size := Vector2i.ZERO
@@ -64,8 +74,9 @@ var _prev := Transform3D()
 var _prev_tan := Vector2.ONE
 var _usable := false
 var _tries := 0
-var _scale := 3
-var _history := 2
+## Pixels on a side for a ray and for a texel of the history; 0 = not compiled yet.
+var _scale := 0
+var _history := 0
 var _broken := false
 
 
@@ -78,8 +89,6 @@ func _init() -> void:
 ## Turns the air on: adds this effect and a small head that must run before the opaques.
 func attach(compositor: Compositor, sun: DirectionalLight3D) -> void:
 	_sun = sun
-	_scale = LEVELS[quality][0]
-	_history = LEVELS[quality][1]
 	_head = Head.new()
 	(_head as Head).body = weakref(self)
 	compositor.compositor_effects = compositor.compositor_effects + [_head, self]
@@ -108,10 +117,11 @@ func cut() -> void:
 
 ## Bytes on the card for a screen, without HeavyAir.
 func bytes_for(screen: Vector2i) -> int:
-	var rays := _small(screen, LEVELS[quality][0])
-	var past := _small(screen, LEVELS[quality][1])
-	var targets := (rays.x * rays.y * 2 + past.x * past.y * 4) * 8
-	return targets + Clouds.bytes() + 32 ** 3 + 64 ** 2 + 40 * 64 * 4 + FLOATS * 4
+	var rays := _small(screen, _pixels_for(screen, LEVELS[quality][0]))
+	var past := _small(screen, _pixels_for(screen, LEVELS[quality][1]))
+	var targets := (rays.x * rays.y * 3 + past.x * past.y * 4) * 8
+	var maps := TABLE * TABLE * 8 + GAPS * GAPS
+	return targets + maps + Clouds.bytes() + 32 ** 3 + 64 ** 2 + 40 * 64 * 8 + FLOATS * 4
 
 
 ## The map of the clouds for other shaders: {map: RID, window, shift, height, penumbra}. The way
@@ -158,6 +168,8 @@ func _render_callback(_type: int, data: RenderData) -> void:
 		return
 	if screen != _size:
 		_make_targets(screen)
+	if _broken:
+		return
 	var eye := scene.get_cam_transform()
 	var lens := scene.get_cam_projection()
 	var tan_half := Vector2(1.0 / lens.x.x, 1.0 / absf(lens.y.y))
@@ -182,8 +194,10 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 	var given := Kit.single(RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER, 0, _buffer)
 	var shadows := _atlas.atlas if _has_atlas() else _empty
 	var fog := _fog_maps()
-	if _fog_is_on():
+	if _fog_is_on() and _blocks_of != int(heavy.get("version")):
+		_blocks_of = heavy.get("version")
 		_make_blocks(given, fog)
+	_run("table", [given, Kit.image(1, _table)], Vector2i(TABLE, TABLE))
 	var air: Array[RDUniform] = [
 		given,
 		Kit.sampled(1, _sharp, depth),
@@ -192,6 +206,8 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 		Kit.sampled(4, _sharp, _blue),
 		Kit.sampled(7, _soft, _clouds.map),
 		Kit.sampled(14, _sharp, _blocks),
+		Kit.sampled(15, _wrap, _gaps),
+		Kit.sampled(16, _soft, _table),
 	]
 	for i in fog.size():
 		air.append(Kit.sampled(8 + i, _wrap, fog[i]))
@@ -200,7 +216,8 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 	var before := 2 - now
 	air.append(Kit.image(5, _raw[0]))
 	air.append(Kit.image(6, _raw[1]))
-	_run("march" if _fog_is_on() else "march_clear", air, small)
+	air.append(Kit.image(17, _raw[2]))
+	_run(_scaled("march" if _fog_is_on() else "march_clear"), air, small)
 	var resolve: Array[RDUniform] = [
 		given,
 		Kit.sampled(1, _soft, _raw[0]),
@@ -209,9 +226,10 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 		Kit.sampled(4, _soft, _past[before + 1]),
 		Kit.image(5, _past[now]),
 		Kit.image(6, _past[now + 1]),
-		Kit.sampled(7, _sharp, depth),
+		Kit.sampled(7, _sharp, _raw[2] if _scale == _history else depth),
+		Kit.sampled(8, _soft, _clouds.map),
 	]
-	_run("resolve", resolve, _small(screen, _history))
+	_run(_scaled("resolve"), resolve, _small(screen, _history))
 	var compose: Array[RDUniform] = [
 		given,
 		Kit.sampled(1, _sharp, depth),
@@ -219,9 +237,9 @@ func _draw(depth: RID, color: RID, screen: Vector2i) -> void:
 		Kit.sampled(3, _soft, _past[now]),
 		Kit.sampled(4, _soft, _past[now + 1]),
 		Kit.image(5, color),
-		Kit.sampled(7, _soft, _clouds.map),
+		Kit.sampled(16, _soft, _table),
 	]
-	_run("compose", compose, screen)
+	_run(_scaled("compose"), compose, _small(screen, 2))
 
 
 func _make_blocks(given: RDUniform, fog: Array[RID]) -> void:
@@ -231,6 +249,11 @@ func _make_blocks(given: RDUniform, fog: Array[RID]) -> void:
 	maps.append(Kit.image(5, _blocks))
 	_run("blocks", maps, Vector2i(32, 64))
 	_run("roof", maps, Vector2i(8, 8))
+
+
+## Name of a pass for the blocks in use.
+func _scaled(name: String) -> String:
+	return "%s %d %d" % [name, _scale, _history]
 
 
 func _run(
@@ -267,6 +290,11 @@ func _has_atlas() -> bool:
 	return _atlas.atlas.is_valid() and _kit.rd.texture_is_valid(_atlas.atlas) and _sun_casts()
 
 
+## Side in pixels of a block, to have about `lines` of them from top to bottom.
+static func _pixels_for(screen: Vector2i, lines: int) -> int:
+	return clampi(roundi(screen.y / float(lines)), 2, 6)
+
+
 func _small(screen: Vector2i, by: int) -> Vector2i:
 	return (screen + Vector2i(by - 1, by - 1)) / by
 
@@ -277,31 +305,15 @@ func _setup() -> void:
 	_atlas = Atlas.new(_kit.rd)
 	_clouds = Clouds.new(_kit)
 	var data := _kit.text("air_data.glslinc")
-	var light := _kit.text("air_math.glslinc") + _kit.text("air_light.glslinc")
-	var maths := light + _kit.text("air_ramp.glslinc")
-	var medium := (
-		data
-		+ _kit.text("air_bind.glslinc")
-		+ maths
-		+ _kit.text("air_seen.glslinc")
-		+ _kit.text("heavy_bind.glslinc")
-		+ _kit.text("heavy_air.glslinc")
-		+ _kit.text("puffs_none.glslinc")
-		+ _kit.text("air_medium.glslinc")
-	)
-	var scale_text := "#define SCALE %d\n#define HISTORY %d\n"
-	scale_text = scale_text % [_scale, _history]
-	var march := medium + _kit.text("air_slices.glslinc") + _kit.text("pass_march.glslinc")
-	_add_pass("march", march, scale_text)
-	_add_pass("march_clear", march, scale_text + "#define NO_FOG\n")
-	_add_pass("resolve", data + _kit.text("pass_resolve.glslinc"), scale_text)
-	var compose := _kit.text("pass_compose.glslinc")
-	# The bindings come first: `cloud_through` and `scene_lit` read them.
-	compose = compose.replace("//INCLUDE", maths + _kit.text("air_seen.glslinc"))
-	_add_pass("compose", data + compose, scale_text)
+	var table := _kit.text("air_table.glslinc")
+	var closed := _kit.text("air_math.glslinc") + _kit.text("air_ramp.glslinc")
 	var blocks := data + _kit.text("pass_blocks.glslinc")
 	_add_pass("blocks", blocks, "")
 	_add_pass("roof", blocks, "#define ROOF\n")
+	_add_pass(
+		"table", data + closed + table + _kit.text("pass_table.glslinc"), "#define MAKES_TABLE\n"
+	)
+	_add_pass("gaps", _kit.text("pass_gaps.glslinc"), "")
 	var zero := PackedByteArray()
 	zero.resize(FLOATS * 4)
 	_buffer = _kit.keep(_kit.rd.storage_buffer_create(FLOATS * 4, zero))
@@ -320,9 +332,46 @@ func _setup() -> void:
 	blue.load_png_from_buffer(FileAccess.get_file_as_bytes(path))
 	blue.convert(Image.FORMAT_R8)
 	_blue = _kit.texture(BYTE, Vector3i(64, 64, 1), blue.get_data())
-	_blocks = _kit.texture(RenderingDevice.DATA_FORMAT_R32_SFLOAT, Vector3i(40, 64, 1))
+	_blocks = _kit.texture(RenderingDevice.DATA_FORMAT_R32G32_SFLOAT, Vector3i(40, 64, 1))
+	_table = _kit.texture(HALVES, Vector3i(TABLE, TABLE, 1))
+	_gaps = _kit.texture(BYTE, Vector3i(GAPS, GAPS, 1))
+	if not _broken:
+		_run("gaps", [Kit.image(1, _gaps)], Vector2i(GAPS, GAPS))
 	_empty = _kit.texture(HALVES, Vector3i.ONE)
 	_empty_solid = _kit.texture(BYTE, Vector3i(2, 2, 2), PackedByteArray([0, 0, 0, 0, 0, 0, 0, 0]))
+
+
+## The passes that know how many pixels a block has: more of them when another size of the screen
+## asks for it; the old ones stay ready for when it comes back.
+func _compile_scaled() -> void:
+	var end := _scaled("")
+	if _shaders.has("march" + end):
+		return
+	var data := _kit.text("air_data.glslinc")
+	var light := _kit.text("air_math.glslinc") + _kit.text("air_light.glslinc")
+	var table := _kit.text("air_table.glslinc")
+	var medium := (
+		data
+		+ _kit.text("air_bind.glslinc")
+		+ light
+		+ table
+		+ _kit.text("air_seen.glslinc")
+		+ _kit.text("heavy_bind.glslinc")
+		+ _kit.text("heavy_air.glslinc")
+		+ _kit.text("air_medium.glslinc")
+	)
+	var scale_text := "#define SCALE %d\n#define HISTORY %d\n"
+	scale_text = scale_text % [_scale, _history]
+	var march := medium + _kit.text("pass_march.glslinc")
+	_add_pass("march" + end, march, scale_text)
+	_add_pass("march_clear" + end, march, scale_text + "#define NO_FOG\n")
+	var resolve := _kit.text("pass_resolve.glslinc")
+	# The bindings come first: `cloud_through` and `scene_lit` read them.
+	resolve = resolve.replace("//INCLUDE", _kit.text("air_seen.glslinc"))
+	_add_pass("resolve" + end, data + resolve, scale_text + "#define NO_SHADOW\n")
+	var compose := _kit.text("pass_compose.glslinc")
+	compose = compose.replace("//INCLUDE", light + table + _kit.text("air_seen.glslinc"))
+	_add_pass("compose" + end, data + compose, scale_text + "#define NO_CLOUDS\n")
 
 
 func _add_pass(name: String, body: String, defines: String) -> void:
@@ -342,10 +391,17 @@ func _make_targets(screen: Vector2i) -> void:
 	_past.clear()
 	_size = screen
 	_usable = false
-	for i in 6:
-		var small := _small(screen, _scale if i < 2 else _history)
-		var made := _kit.texture(HALVES, Vector3i(small.x, small.y, 1))
-		(_raw if i < 2 else _past).append(made)
+	var scale := _pixels_for(screen, LEVELS[quality][0])
+	var history := _pixels_for(screen, LEVELS[quality][1])
+	if scale != _scale or history != _history:
+		_scale = scale
+		_history = history
+		_compile_scaled()
+	for i in 7:
+		var small := _small(screen, _scale if i < 3 else _history)
+		var form := RenderingDevice.DATA_FORMAT_R32G32_SFLOAT if i == 2 else HALVES
+		var made := _kit.texture(form, Vector3i(small.x, small.y, 1))
+		(_raw if i < 3 else _past).append(made)
 
 
 func _write_data(eye: Transform3D, tan_half: Vector2, planes: Vector2, screen: Vector2i) -> void:
@@ -435,6 +491,9 @@ func _release() -> void:
 	_size = Vector2i.ZERO
 	_usable = false
 	_tries = 0
+	_blocks_of = -1
+	_scale = 0
+	_history = 0
 	_broken = false
 
 

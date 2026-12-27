@@ -7,7 +7,14 @@ layout(set = 0, binding = 3) uniform sampler2D past_a;
 layout(set = 0, binding = 4) uniform sampler2D past_b;
 layout(rgba16f, set = 0, binding = 5) uniform restrict writeonly image2D now_a;
 layout(rgba16f, set = 0, binding = 6) uniform restrict writeonly image2D now_b;
+#if SCALE == HISTORY
+layout(set = 0, binding = 7) uniform sampler2D raw_depths;  // nearest and farthest depth of each block
+#else
 layout(set = 0, binding = 7) uniform sampler2D depth_map;
+#endif
+layout(set = 0, binding = 8) uniform sampler2D cloud_map;
+
+//INCLUDE
 
 // The four rays around a texel, then a ring for what has little or no past.
 const int CLOSEST = 4;
@@ -105,9 +112,13 @@ void main() {
 	}
 	// The texel stands for the nearest or the farthest thing in its block, in a checkerboard: when
 	// enlarging, both sides of an edge find a neighbour of their own.
+#if SCALE == HISTORY
+	vec2 depths = texelFetch(raw_depths, texel, 0).rg;
+#else
 	ivec2 near_at;
 	ivec2 far_at;
 	vec2 depths = block_depths(depth_map, texel * HISTORY, HISTORY, near_at, far_at);
+#endif
 	bool nearest = ((texel.x + texel.y) & 1) == 0;
 	vec2 middle = (vec2(texel) + 0.5) * float(HISTORY);
 	vec3 v = view_ray(middle / u.sizes.xy, u.lens.xy);
@@ -229,6 +240,12 @@ void main() {
 		float narrow = clamp((count - 3.0) / 3.0, 0.0, 1.0) * (1.0 - moving);
 		value_a = mix(kept_a, mix(mean_a, fresh_a, narrow), weight);
 		value_b = mix(kept_b, mix(mean_b, fresh_b, narrow), weight);
+	}
+	// How much the clouds darken the ground here: no past, it is smooth by itself.
+	value_b.w = 0.0;
+	if (depths.x > 0.0 && u.dust.w > 0.0 && u.cloud.y > 0.0) {
+		vec3 way = normalize(mat3(u.cam) * v);
+		value_b.w = u.dust.w * (1.0 - cloud_through(u.cam[3].xyz + way * here, 0.0));
 	}
 	imageStore(now_a, texel, vec4(value_a, here, count));
 	imageStore(now_b, texel, value_b);
