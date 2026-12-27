@@ -9,11 +9,8 @@
  "day_cycle": {
   "noon_elevation": 60,
   "sun_turn": 28,
-  "cloud_belt": "veils_soft",
-  "belt_turn": 0,
-  "range": {"name": "stillmere", "air": 6.0, "mist": 0.85, "mist_top": 2.4, "haze": 0.85},
-  "belt_soft": 0.7, "belt_gain": 0.8, "ceiling_from": 0.0,
-  "belt_opacity": 0.8,
+  "clouds": {"set": "veils_soft", "count": 26, "size": [1.6, 3.2], "soft": 0.4, "gain": 0.85, "body": 0.8, "speed": 0.008},
+  "range": {"name": "stillmere", "air": 6.0, "mist": 0.85, "mist_top": 2.4, "haze": 0.85}, "ceiling_from": 0.0,
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte con alba e tramonto (D-056). Ore dei preset della bibbia visiva; il tempo atmosferico (overcast, tarantasio) ferma l'orologio",
   "showers": {"chance": 0.45, "hours": 2.5, "peak": 0.85},
   "fog_aerial": 0.45,

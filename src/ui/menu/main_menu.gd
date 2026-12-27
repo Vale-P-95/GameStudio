@@ -6,8 +6,13 @@ extends Control
 const START_LAND := "res://src/levels/stillmere/stillmere_world.tscn"
 ## Lands offered only to debug builds, as translation key and scene.
 const TEST_LANDS: Array[Array] = [
-	["UI.MENU.CEDAR", "res://src/levels/cedar_deep/cedar_deep_world.tscn"],
-	["UI.MENU.PLAINS", "res://src/levels/hollow_plains/hollow_plains_world.tscn"],
+	["UI.TRAVEL.LAND.STILLMERE", "res://src/levels/stillmere/stillmere_world.tscn"],
+	["UI.TRAVEL.LAND.CEDAR_DEEP", "res://src/levels/cedar_deep/cedar_deep_world.tscn"],
+	["UI.TRAVEL.LAND.HOLLOW_PLAINS", "res://src/levels/hollow_plains/hollow_plains_world.tscn"],
+	["UI.TRAVEL.LAND.NARROWS", "res://src/levels/narrows/narrows_world.tscn"],
+	["UI.TRAVEL.LAND.EIGHT_VALES", "res://src/levels/eight_vales/eight_vales_world.tscn"],
+	["UI.TRAVEL.LAND.SCRIVENHOLD", "res://src/levels/scrivenhold/scrivenhold_world.tscn"],
+	["UI.TRAVEL.LAND.FLOE", "res://src/levels/floe/floe_world.tscn"],
 	["UI.MENU.RANGE", "res://src/levels/test_range/test_range.tscn"],
 ]
 
@@ -151,10 +156,10 @@ static func _title(column: VBoxContainer) -> void:
 	column.add_child(MenuSheet.spacer(70))
 
 
-## Debug builds only: walk straight into a land under test, on one small line.
+## Debug builds only: walk straight into a land under test, on small wrapping lines.
 func _test_lands(column: VBoxContainer) -> void:
 	column.add_child(MenuStyle.label("UI.MENU.TEST_LANDS", 24, MenuStyle.GOLD))
-	var line := HBoxContainer.new()
+	var line := HFlowContainer.new()
 	column.add_child(line)
 	for land in TEST_LANDS:
 		var button := MenuSheet.button(line, land[0], enter.bind(land[1]))

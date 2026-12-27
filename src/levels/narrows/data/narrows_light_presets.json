@@ -16,8 +16,7 @@
   }
  },
  "day_cycle": {
-  "cloud_belt": "cumuli",
-  "belt_turn": 90,
+  "clouds": {"set": "cumuli", "count": 30, "size": [0.8, 1.7], "gain": 1.02},
   "range": {"name": "narrows", "air": 2.6, "mist": 0.5, "mist_top": 1.6},
   "cloud_place": [0.73, 0.21],
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
