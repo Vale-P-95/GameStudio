@@ -560,7 +560,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Problema:** i contenitori erano piccoli e dello stesso colore del suolo.
 - **Come funziona:** `ContainerGlow` legge il contorno vero del coperchio (inviluppo convesso dei suoi vertici, visto dall'alto) e ci costruisce intorno una striscia sottile e un ventaglio di raggi, più il cartoncino del luccichio. Un solo shader li disegna in una volta; tempo e distanza li calcola la scheda video, senza lavoro del processore. Una piccola luce senza ombre scalda il terreno entro 16 m.
 - **Come si usa:** automatica in `ContainerModel.create(...)`; ogni numero sta in `src/resources/containers/container_look.json`.
-- **Misurato:** cloud: Wren apre tutti i contenitori delle sette terre (133 su 133 con le armi, 48 collezionabili su 48) e nessuno tocca muri o arredi nuovi. Nessuna texture aggiunta. Millisecondi e memoria sul PC ancora da misurare.
+- **Misurato:** cloud: Wren apre tutti i contenitori delle sette terre (133 su 133 con le armi, 48 collezionabili su 48) e nessuno tocca muri o arredi nuovi. Aspetto controllato in gioco a Stillmere, Floe, Cedar Deep ed Eight Vales; nelle altre tre terre solo sui modelli. Nessuna texture aggiunta. Millisecondi e memoria sul PC ancora da misurare.
 - **Limiti:** il contorno è convesso: una rientranza del coperchio resta coperta. Un coperchio nuovo deve chiamarsi `Lid`, `Cap`, `Cloth` o `Hide`.
 - **Dove sta:** `src/vfx/container_glow.gd`, `src/levels/gathering/container_look.gd`, `assets/art/shaders/container_glow.gdshader`, `tests/unit/containers/test_container_look.gd`.
 
