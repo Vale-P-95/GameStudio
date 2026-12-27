@@ -8,6 +8,8 @@ const POINTS := 64
 const GAP_EVERY := 3
 ## Size of the sheet, as a share of the screen.
 const SHEET := Vector2(0.78, 0.82)
+## Corner of the painted page kept whole, with all its flourish, as a share of its width.
+const CORNER := 0.36
 ## Outline of the boat, in ninetieths of the height of the sheet.
 const BOAT_HULL: Array[Vector2] = [
 	Vector2(-3.4, -1.0), Vector2(3.6, -1.2), Vector2(2.4, 0.6), Vector2(-2.4, 0.6)
@@ -24,10 +26,19 @@ var drawn := 0.0:
 		queue_redraw()
 
 var _paper: StyleBoxTexture
+# Held here: a font let go after the drawing takes its letters with it.
+var _title: Font
+var _hand: Font
 
 
 func _ready() -> void:
 	_paper = UiKit.paper_box(&"page")
+	_paper.set_texture_margin_all(_paper.texture.get_width() * CORNER)
+	# This sheet is wide and the page is tall: tiles would show their joins.
+	_paper.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+	_paper.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+	_title = UiKit.title_font()
+	_hand = UiKit.hand_font()
 
 
 ## The point of the way at `t` (0 to 1), inside the sheet `page`.
@@ -58,8 +69,8 @@ func _draw() -> void:
 		var dir := Vector2.UP.rotated(k * PI * 0.5)
 		MapSketch.draw_nib(self, rose + dir * nib, dir, nib * 0.85, nib * 0.14, UiPalette.SEPIA)
 	draw_circle(rose, nib * 0.12, UiPalette.GOLD, true, -1.0, true)
-	_write(caption, page, 0.19, 60.0, UiKit.title_font())
-	_write(place, page, 0.86, 40.0, UiKit.hand_font())
+	_write(caption, page, 0.19, 60.0, _title)
+	_write(place, page, 0.86, 40.0, _hand)
 
 
 func _draw_paper(page: Rect2) -> void:
