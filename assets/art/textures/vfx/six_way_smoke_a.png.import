@@ -17,7 +17,7 @@ dest_files=["res://.godot/imported/six_way_smoke_a.png-778e78e6b09b6666c326e03b9
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

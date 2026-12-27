@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csd5eltjjb2r"
-path.bptc="res://.godot/imported/surface_rock_mountain_normal.png-a7759810687e408555906fe7a85b6c8f.bptc.ctex"
+path.s3tc="res://.godot/imported/surface_rock_mountain_normal.png-a7759810687e408555906fe7a85b6c8f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/materials/machines/surface_rock_mountain_normal.png"
-dest_files=["res://.godot/imported/surface_rock_mountain_normal.png-a7759810687e408555906fe7a85b6c8f.bptc.ctex"]
+dest_files=["res://.godot/imported/surface_rock_mountain_normal.png-a7759810687e408555906fe7a85b6c8f.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

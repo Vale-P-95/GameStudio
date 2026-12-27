@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu0v8f2ho66x7"
-path.bptc="res://.godot/imported/surface_thatch_albedo.png-9dd1934a9ae98a24906712e17746bfdb.bptc.ctex"
+path.s3tc="res://.godot/imported/surface_thatch_albedo.png-9dd1934a9ae98a24906712e17746bfdb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/materials/machines/surface_thatch_albedo.png"
-dest_files=["res://.godot/imported/surface_thatch_albedo.png-9dd1934a9ae98a24906712e17746bfdb.bptc.ctex"]
+dest_files=["res://.godot/imported/surface_thatch_albedo.png-9dd1934a9ae98a24906712e17746bfdb.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

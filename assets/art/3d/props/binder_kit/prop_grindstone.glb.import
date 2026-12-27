@@ -41,10 +41,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_stone": {
+"M_ash": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/stone.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/stone.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+},
+"M_bronze": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
 },
 "M_castiron": {
 "use_external/enabled": true,
@@ -56,20 +61,15 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
 },
-"M_bronze": {
+"M_stone": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/stone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/stone.tres"
 },
 "M_water": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/water.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/water.tres"
-},
-"M_ash": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 }
 }
 }
