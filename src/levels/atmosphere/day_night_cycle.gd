@@ -85,6 +85,10 @@ var _mist: ShaderMaterial
 ## Share of the ambient that comes from the painted sky, by direction: what looks up takes the blue
 ## of the zenith, what looks down the `ground` colour of the hour. 0 is one flat colour everywhere.
 var _sky_light := 0.0
+## What the cascades were last fitted to (near, reach, spread, side of the map), and the width of
+## the texel of the last one (m).
+var _seen_view := Vector4.ZERO
+var _texel := 0.0
 ## The colour grade of the land (`grade` of the day cycle); null leaves the picture as it is.
 var _grade: LandGrade
 ## The change of light that is going on, if the story asked for one.
@@ -126,6 +130,10 @@ func _process(delta: float) -> void:
 		apply()
 		if _fade != null:
 			_fade.aim()
+	elif not holding and _fade == null and _world.get("sun") != null:
+		# Every frame: five turns a second are seen as five jerks of every shadow. While the light
+		# fades the sun is in the hands of LightFade.
+		_turn_sun(_world.get("sun"), _to_light())
 	if _fade != null:
 		_go_on_fading(delta)
 
@@ -210,12 +218,11 @@ func apply() -> void:
 	var night := night_amount(time_of_day)
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
-	var to_light := (light["to_light"] as Vector3).rotated(Vector3.UP, deg_to_rad(sun_turn))
+	var to_light := _to_light()
 	var moon_size := 1.0
 	if not _moon.is_empty() and not is_day(time_of_day):
-		to_light = moon_direction(_moon)
 		moon_size = float(_moon.get("size", 1.0))
-	sun.basis = Basis.looking_at(-to_light, Vector3.UP)
+	_turn_sun(sun, to_light)
 	if env.sky != null and env.sky.sky_material is ShaderMaterial:
 		(env.sky.sky_material as ShaderMaterial).set_shader_parameter("moon_size", moon_size)
 	var glint := clampf(sun.light_energy, 0.0, 1.0) * (1.0 - 0.6 * night)
@@ -258,6 +265,38 @@ func apply() -> void:
 		_last_hour = int(time_of_day)
 		_refresh_probes()
 		hour_changed.emit(_last_hour)
+
+
+## Unit vector toward the light of this moment: the sun, or the moon where the land hangs it.
+func _to_light() -> Vector3:
+	if not _moon.is_empty() and not is_day(time_of_day):
+		return moon_direction(_moon)
+	var path: Vector3 = light_at(time_of_day, noon_elevation)["to_light"]
+	return path.rotated(Vector3.UP, deg_to_rad(sun_turn))
+
+
+## Turns the sun without shaking the edges of the shadows around the camera (SteadySun).
+func _turn_sun(sun: DirectionalLight3D, to_light: Vector3) -> void:
+	var camera := sun.get_viewport().get_camera_3d() if sun.is_inside_tree() else null
+	if camera == null or not sun.shadow_enabled:
+		sun.basis = Basis.looking_at(-to_light, Vector3.UP)
+		return
+	_fit_shadows(sun, camera)
+	sun.basis = SteadySun.turned(sun.basis, to_light, camera.global_position, _texel)
+
+
+## The cascades end where SteadySun needs them, for what the camera takes in now.
+func _fit_shadows(sun: DirectionalLight3D, camera: Camera3D) -> void:
+	var reach := minf(sun.directional_shadow_max_distance, camera.far)
+	var view := Vector4(camera.near, reach, SteadySun.spread_of(camera), SteadySun.map_side)
+	if view.is_equal_approx(_seen_view):
+		return
+	_seen_view = view
+	var ends := SteadySun.splits(view.x, view.y, view.z)
+	sun.directional_shadow_split_1 = ends[0]
+	sun.directional_shadow_split_2 = ends[1]
+	sun.directional_shadow_split_3 = ends[2]
+	_texel = SteadySun.texel_width(view.x, view.y, view.z)
 
 
 ## Haze that starts some way off and leaves the near ground clear. In this mode the density is
@@ -400,16 +439,17 @@ func read_cycle(parsed: Dictionary) -> void:
 		_grade = LandGrade.new(cycle["grade"])
 
 
-## Four cascades with blended seams: sharp near Wren, long across the valley.
+## Four cascades: fine near Wren, long across the valley.
 func _shadows(sun: DirectionalLight3D) -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sun.directional_shadow_blend_splits = false
 	# A short first cascade: crisp shadows of leaves and feet around Wren.
 	sun.directional_shadow_max_distance = _world.get("shadow_distance")
 	sun.directional_shadow_fade_start = 0.85
-	sun.directional_shadow_split_1 = 0.07
-	sun.directional_shadow_split_2 = 0.18
-	sun.directional_shadow_split_3 = 0.45
+	# Where the cascades end follows the camera: see _fit_shadows().
+	sun.directional_shadow_split_1 = SteadySun.REACH[0]
+	sun.directional_shadow_split_2 = SteadySun.REACH[1]
+	sun.directional_shadow_split_3 = SteadySun.REACH[2]
 	sun.shadow_normal_bias = 1.6
 
 
