@@ -142,6 +142,8 @@ La camera di ogni tavola è stata ricavata dai conti di prospettiva e non si cam
 
 **Mercato.** Piazza bassa a 0 m, corte a 1,6 m, giardino a 5,2 m. Dalla corte si scende per due scale, a nord (x 47,2) e a est (z 76,4); la fontana sta in mezzo ai banchi. La torre dell'orologio è a levante del giardino (69,4 · 49). A sud-ovest il loggiato del riposo (x 33..43, z 89, alto 3,6 m, scala a x 33) è il punto da cui si guarda la tavola.
 
+**Levante.** La fila di case sotto le mura (x 76) parte dal suo suolo: cortile 1,6 m a sud di z 48, giardino 5,2 m fino a z 4, terrazza alta 12,8 m oltre. I salti sono muri con balaustra. Si passa a piedi con due scale di 3,6 m (dietro la torre dell'orologio, x 66 z 56; nel vicolo delle mura, x 82,5 z 48) e con l'androne a z 36, che unisce giardino e vicolo. Regole in `east_row()` di `gen_city.py`; prova a piedi in `tests/integration/levels/test_scrivenhold_east_walk.gd`.
+
 Modelli nuovi in `tools/blender/village_kit/late_scriven.py`.
 - **Attacco al suolo (27/12/2026):** ogni muro porta al piede lo sporco della strada, a chiazze irregolari lungo il muro: la città è usata, non appena posata.
 - **Finestre degli archivi a ovest (27/12/2026):** ogni casa degli studiosi dice chi ci abita da ciò che si vede dietro i vetri; nelle facciate dell'archivio dominano scaffali, scrittoi e tende tirate.

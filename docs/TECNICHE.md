@@ -35,6 +35,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
 | Nuvole cotte con volume vero | adattata | in uso | cumuli, veli e nubi cariche come nelle tavole, meno conti di prima | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
 | Nuvole una per una che nascono, viaggiano e si sciolgono | inventata qui | in uso | un cielo mai uguale, senza volumi calcolati nel gioco | [scheda](#nuvole-che-vivono) |
+| Sole e luna rotondi in tutto lo schermo | inventata qui | in uso | un obiettivo largo non li allunga più a uovo ai bordi, senza costo misurabile | [scheda](#sole-e-luna-rotondi) |
 | Striscia di nuvole cotta attorno all'orizzonte | inventata qui | scartata il 27/12 | la stessa striscia sei volte e quasi ferma: una tavola dipinta | [scheda](#nuvole-che-vivono) |
 | Sfondi lontani cotti con rilievo vero | adattata | in uso | catene, rupi e boschi fino a 24 km senza un triangolo | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
 | Guglie scolpite, ritratti di alberi veri e costruzioni del kit a mezza distanza | adattata | in uso | il vuoto di Eight Vales ha roccia, cedri e una fortezza veri a 200-700 m, con meno triangoli di prima | [scheda](#mezza-distanza-scolpita) |
@@ -143,7 +144,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
 | Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
 | Controllo delle radici sospese | inventata | in uso | ha trovato 8 cedri giganti con radici in aria | [scheda](#controllo-delle-radici-sospese) |
-| Controllo degli accessi | inventata | in uso | scale sospese, porte ostacolate e piani senza collisione: 109 segnalazioni nel primo giro | [scheda](#controllo-degli-accessi) |
+| Controllo degli accessi | inventata | in uso | scale ed edifici sospesi, porte ostacolate e piani senza collisione: 109 segnalazioni nel primo giro | [scheda](#controllo-degli-accessi) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 #### Giudice alla cieca contro il concept
@@ -168,11 +169,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ### Controllo degli accessi
 - **Origine:** inventata
 - **Stato:** in uso, nei test di ogni PR.
-- **Problema:** scale che finivano a mezz'aria, oggetti davanti alle porte, assi che non reggevano Wren (Valerio, 27/12/2026).
-- **Come funziona:** trova le scale nei modelli dalle file di pioli, poi in ogni terra guarda con raggi che cosa c'è sotto il piede, se in cima si sta in piedi, che cosa sta davanti alle porte e quali piani raggiungibili non hanno collisione.
+- **Problema:** scale che finivano a mezz'aria, oggetti davanti alle porte, assi che non reggevano Wren (Valerio, 27/12/2026); case intere sollevate da terra.
+- **Come funziona:** trova le scale nei modelli dalle file di pioli, poi in ogni terra guarda con raggi che cosa c'è sotto il piede, se in cima si sta in piedi, che cosa sta davanti alle porte e quali piani raggiungibili non hanno collisione. Di ogni edificio guarda anche la base: se oltre il 40% ha più di 60 cm d'aria sotto, è sospeso.
 - **Come si usa:** `godot --headless --path . -s res://tools/godot/access_audit/run.gd -- <terra>`; con `floors` per i pavimenti.
 - **Misurato:** 12.000 pezzi in 7 terre, 10-30 secondi l'una, nel cloud (27/12).
-- **Limiti:** non guarda le stanze interne; una scala in un modello nuovo si vede solo dopo `tools/audit/find_ladders.py`.
+- **Limiti:** non guarda le stanze interne; una scala in un modello nuovo si vede solo dopo `tools/audit/find_ladders.py`; una casa a cavallo di un salto, sospesa per meno del 40% della base, non viene segnalata.
 - **Dove sta:** [tools/godot/access_audit/](../tools/godot/access_audit/README.md), `tests/integration/levels/test_building_access.gd`.
 
 ### Facce rovesce nei modelli
@@ -476,6 +477,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trappole:** una nuvola larga curvata lungo l'orizzonte diventa un arcobaleno: va disegnata su un piano tangente. Una lunga e vicina si inclina come un bastone: chi è largo nasce lontano. Sciogliere con un rumore fine lascia briciole che sembrano uccelli: prima si perde il dettaglio (immagini più piccole del foglio), poi il corpo. Chi esce prima del tempo mentre cresce deve tornare indietro da dov'è, non saltare a «intera»: lo prende `test_no_cloud_appears_or_vanishes_at_once`.
 - **Limiti:** le nuvole non gettano ombre proprie: quelle a terra restano un disegno a parte, con lo stesso vento.
 - **Dove sta:** `src/levels/atmosphere/cloud_drift.gd`, `assets/art/shaders/storybook_sky.gdshader` (`drifting`, `cirrus`), `tools/art/sky/bake_clouds.py`, `tests/unit/levels/test_cloud_drift.gd`.
+
+### Sole e luna rotondi
+- **Stato:** in uso nelle sette terre dal 27/12/2026.
+- **Problema:** il disco del sole era largo 11,5 gradi (quello vero 0,5), giallo piatto, e vicino ai bordi dello schermo si allungava a uovo, perché un obiettivo largo stira tutto ciò che sta di lato.
+- **Come funziona:** `round_distance` in `storybook_sky.gdshader` misura la distanza dal sole in pixel, con i passi della direzione da un pixel all'altro (`dFdx`, `dFdy`): il disco resta un cerchio ovunque, senza sapere nulla della telecamera. La cubemap dei riflessi usa la distanza semplice.
+- **Misure:** sole 3,4 gradi (`sun_disc_size`), luna 4,6 (`moon_disc_size`). Narrows tiene la sua grande luna delle tavole, 14,5 gradi: `moon.size` 10 nei preset (è un rapporto di area).
+- **Raggi:** partono dallo stesso punto, il centro del disco è la direzione della luce.
+- **Costo:** uguale a prima (88,5 contro 89,4 ms per fotogramma nel cloud senza scheda, 21 viste, due giri): i conti attorno al sole si saltano oltre 37 gradi.
+- **Trappola:** moltiplicare il colore della luce per farlo brillare lo taglia in un giallo acido: prima si schiarisce verso il bianco, poi si alza.
+- **Dove sta:** `assets/art/shaders/storybook_sky.gdshader`, prova in `tests/unit/levels/test_land_sky.gd`.
 
 ### Mezza distanza scolpita
 - **Stato:** in uso a Eight Vales dal 27/12/2026 (guglie, cedri, ponti e fortezza nel mare di nuvole). Adattata: impostori e triplanare sono noti, la catena è nostra.

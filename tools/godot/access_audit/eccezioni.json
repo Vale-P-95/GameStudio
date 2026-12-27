@@ -20,6 +20,22 @@
 		{"check": "pavimento che non regge", "piece": "coast_row_workshop", "land": "narrows", "reason": "Tettoia di assi oltre il parapetto."},
 		{"check": "pavimento che non regge", "piece": "marsh_house_two", "land": "stillmere", "reason": "Dentro la casa: le stanze sono una scena a parte."},
 		{"check": "pavimento che non regge", "piece": "marsh_moss_steps", "land": "stillmere", "reason": "Bordo di sassi fuori dai gradini: sotto c'e' il pendio."},
-		{"check": "pavimento che non regge", "piece": "forest_arch_footbridge", "land": "cedar_deep", "reason": "Spalla di pietra ai piedi del ponte, dentro la riva."}
+		{"check": "pavimento che non regge", "piece": "forest_arch_footbridge", "land": "cedar_deep", "reason": "Spalla di pietra ai piedi del ponte, dentro la riva."},
+		{"check": "edificio sospeso", "piece": "forest_log_bridge", "land": "cedar_deep", "reason": "Tronco che fa da ponte: poggia sulle due rive."},
+		{"check": "edificio sospeso", "piece": "forest_log_slide", "land": "cedar_deep", "reason": "Scivolo dei tronchi: scende sui suoi cavalletti."},
+		{"check": "edificio sospeso", "piece": "forest_spiral_stair", "land": "cedar_deep", "reason": "Scala a chiocciola attorno al tronco del cedro."},
+		{"check": "edificio sospeso", "piece": "forest_great_*", "land": "cedar_deep", "reason": "Costruito attorno al tronco del grande cedro."},
+		{"check": "edificio sospeso", "piece": "forest_ring_house", "land": "cedar_deep", "reason": "Casa sull'anello, legata al tronco del cedro."},
+		{"check": "edificio sospeso", "piece": "forest_far_lookout", "land": "cedar_deep", "reason": "Vedetta legata al tronco del cedro."},
+		{"check": "edificio sospeso", "piece": "mountain_bamboo_*", "land": "eight_vales", "reason": "Canne sul pendio: la base e' la fronda piu' bassa."},
+		{"check": "edificio sospeso", "piece": "mountain_cliff_pine", "land": "eight_vales", "reason": "Pino che cresce dalla parete della rupe."},
+		{"check": "edificio sospeso", "piece": "mountain_covered_bridge", "land": "eight_vales", "reason": "Ponte coperto: poggia sui due muri."},
+		{"check": "edificio sospeso", "piece": "mountain_retain_300_crag", "land": "eight_vales", "reason": "Muro di sostegno in cima alla rupe: sotto c'e' la roccia."},
+		{"check": "edificio sospeso", "piece": "mountain_erem_terrace", "land": "eight_vales", "reason": "Terrazza dell'eremo sul ciglio: il muro scende lungo la rupe."},
+		{"check": "edificio sospeso", "piece": "floe_faro_tower", "land": "floe", "reason": "Il faro sta sul suo scoglio, un pezzo a parte."},
+		{"check": "edificio sospeso", "piece": "hold_sky_gallery_long", "land": "scrivenhold", "reason": "Galleria coperta fra due file di palazzi."},
+		{"check": "edificio sospeso", "piece": "hold_lamp_stair", "land": "scrivenhold", "reason": "Seconda rampa: poggia sui muri che la chiudono sui tre lati."},
+		{"check": "edificio sospeso", "piece": "hold_muri_watchpost", "land": "scrivenhold", "reason": "Guardiola a sbalzo sul camminamento delle mura."},
+		{"check": "edificio sospeso", "piece": "hold_palazzo_800_tall", "land": "scrivenhold", "at": [15.6, 4.0], "reason": "Ultima casa del viale, sul salto verso il vicolo: il retro lo reggono i due ordini di muro."}
 	]
 }

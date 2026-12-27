@@ -46,16 +46,6 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/blackwood.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/blackwood.tres"
 },
-"M_vermilion": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
-},
-"M_navycloth": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
-},
 "M_bronze": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
@@ -76,6 +66,11 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/jadesilk.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/jadesilk.tres"
 },
+"M_navycloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
+},
 "M_sinew": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/sinew.tres",
@@ -85,6 +80,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/tarred.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/tarred.tres"
+},
+"M_vermilion": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
 }
 }
 }

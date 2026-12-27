@@ -41,35 +41,20 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_oak": {
+"M_bronze": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
 },
 "M_castiron": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/castiron.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/castiron.tres"
 },
-"M_bronze": {
+"M_flame": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
-},
-"M_pitch": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/pitch.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/pitch.tres"
-},
-"M_stone": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/stone.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/stone.tres"
-},
-"M_slatesteel": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/slatesteel.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/slatesteel.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/flame.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/flame.tres"
 },
 "M_gold": {
 "use_external/enabled": true,
@@ -81,45 +66,60 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/navycloth.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/navycloth.tres"
 },
-"M_redsilk": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
-},
-"M_parchment": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/parchment.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/parchment.tres"
-},
-"M_tarred": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarred.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/tarred.tres"
-},
 "M_navyhide": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/navyhide.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/navyhide.tres"
 },
-"M_vermilion": {
+"M_oak": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/oak.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/oak.tres"
 },
 "M_oxblood": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/oxblood.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/oxblood.tres"
 },
+"M_parchment": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/parchment.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/parchment.tres"
+},
+"M_pitch": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/pitch.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/pitch.tres"
+},
+"M_redsilk": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
+},
+"M_slatesteel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/slatesteel.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/slatesteel.tres"
+},
+"M_stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/stone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/stone.tres"
+},
+"M_tarred": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarred.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/tarred.tres"
+},
+"M_vermilion": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/vermilion.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/vermilion.tres"
+},
 "M_wax": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/wax.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/wax.tres"
-},
-"M_flame": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/flame.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/flame.tres"
 }
 }
 }

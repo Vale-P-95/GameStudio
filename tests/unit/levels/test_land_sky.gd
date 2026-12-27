@@ -64,3 +64,20 @@ func test_the_pictures_of_the_sky_are_compressed_for_the_card() -> void:
 		assert_int(how.load(folder + file)).is_equal(OK)
 		assert_int(how.get_value("params", "compress/mode")).is_equal(2)
 		assert_bool(how.get_value("params", "mipmaps/generate")).is_true()
+
+
+func test_the_sun_is_a_small_disc_and_only_narrows_has_a_great_moon() -> void:
+	# Headless there is no renderer to ask for the default values: they are read in the code.
+	var code := (load("res://assets/art/shaders/storybook_sky.gdshader") as Shader).code
+	var sun := _default_of(code, "sun_disc_size")
+	var moon := _default_of(code, "moon_disc_size")
+	assert_float(rad_to_deg(acos(1.0 - sun)) * 2.0).is_between(2.0, 4.0)
+	for land in LANDS:
+		var size := float((_cycle(land).get("moon", {}) as Dictionary).get("size", 1.0))
+		var wide := rad_to_deg(acos(1.0 - moon * size)) * 2.0
+		assert_float(wide).is_between(3.0, 15.0 if land == "narrows" else 6.0)
+
+
+func _default_of(code: String, uniform_name: String) -> float:
+	var pattern := RegEx.create_from_string("uniform float %s[^=]*= ([0-9.]+);" % uniform_name)
+	return float(pattern.search(code).get_string(1))

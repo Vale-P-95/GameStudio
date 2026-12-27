@@ -102,8 +102,6 @@ const SEA_LOOK := {
 }
 ## Side of the sheet of the sea, to the horizon (m).
 const SEA_SIZE := 6000.0
-## The sun itself is small and far (one minus the cosine of its radius).
-const SUN_DISC := 0.0011
 ## Width (0-1) and strength of the gold around the sun: the horizon itself is grey, or its orange
 ## turns the blue dusk mauve.
 const SUN_GLOW := Vector2(0.55, 0.75)
@@ -275,7 +273,6 @@ func _build_environment() -> void:
 	var sky := environment.sky.sky_material as ShaderMaterial
 	sky.set_shader_parameter("sun_glow_size", SUN_GLOW.x)
 	sky.set_shader_parameter("sun_glow_strength", SUN_GLOW.y)
-	sky.set_shader_parameter("sun_disc_size", SUN_DISC)
 
 
 ## The sea runs to the horizon, dark and slow.
