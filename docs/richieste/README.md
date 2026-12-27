@@ -10,12 +10,13 @@ Per orientarsi fra fasi, cancelli e obiettivi c'è la [mappa cliccabile del pian
 
 Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chiusa.
 
-## In corso (2)
+## In corso (3)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
 | R-016 | [Tracciare richieste, lavoro fatto e lavoro in corso](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) | Ogni richiesta ha una riga con condizione, stato e prova<br>Uno script rifiuta le righe incomplete<br>Valerio lo trova comodo da usare |  |
 | R-017 | [Piano per il primo scenario](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Scritto, rivisto il 27/12/2026 dopo i commenti di Valerio. Manca la sua approvazione finale. | Piano scritto con fasi, agenti, modelli e crediti<br>Valerio lo approva | [prova 1](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9) |
+| R-028 | [Accordo su tavole e spesa, test dei modelli di immagine](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>Candidati: Muse Image 2.0, Nano Banana 3, Seedream 5.5, GPT Image 2.6, Kling Image 4.0. Prima tappa 10 immagini, 13 crediti. FLUX 3.1 escluso: nel confronto del 24/12/2026 ha cambiato inquadratura e aggiunto case. | Valerio approva elenco, testi e spesa di ogni tappa prima che si generi<br>Cinque modelli provati con gli stessi due testi, su Wren e sul porto<br>Valerio vota senza sapere quale modello ha fatto cosa<br>Il modello scelto e il costo reale sono scritti nella guida ai prompt | [prova 1](https://claude.ai/artifact/SMEnP4ZHHhan9yWWpVxbM3) |
 
 ## Fatto, da verificare (2)
 
@@ -24,7 +25,7 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-018 | [Fermare o no i test sul PC](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj)<br>Risposta: no, i test continuano. Servono come base di confronto. | Risposta motivata | [prova 1](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj) |
 | R-025 | [Mappa cliccabile del piano](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi) | Fasi, cancelli, corsie e obiettivi si aprono con un tocco<br>La mappa si genera dal registro, quindi mostra lo stato vero | [PR 887](https://github.com/Vale-P-95/GameStudio/pull/887), [prova 1](https://claude.ai/artifact/UVRgPtNcTmV3uTomhgJ76S) |
 
-## Chiesto, da approvare (25)
+## Chiesto, da approvare (24)
 
 | Codice | Cosa | Fatto quando | Collegamenti |
 | --- | --- | --- | --- |
@@ -51,7 +52,6 @@ Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chius
 | R-024 | [Decidere prima lo stile grafico e i concept, senza trama](https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9#comment-90816e05-370e)<br>È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. Li approva tutti e cinque, da unire ai primi due in uno stile solo. Le prove sono tre dosaggi: porto vissuto (caldi), luce da quadro (freddi), vento e colore (accesi). | Valerio sceglie quali stili provare, prima di generare immagini<br>Valerio sceglie lo stile grafico fra le prove<br>Valerio approva i concept di molo, case, stanza e scogliera<br>Valerio approva i concept di Wren, vestito e spada |  |
 | R-026 | [Terza persona come Hogwarts Legacy](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>Il gioco è già in terza persona, con telecamera centrata a 5 m. Cambiano distanza, posizione di Wren nel quadro e peso del movimento. Valerio approva la proposta il 27/12/2026: 3,5-4 m, Wren un po' di lato, tre distanze da provare. Dettagli nella scheda Wren del piano. | Valerio prova tre distanze di telecamera nello stesso percorso e ne sceglie una<br>La telecamera ha un comportamento proprio all'aperto, in corsa, in combattimento, nelle stanze e sulle scale<br>Nessun muro o mobile copre Wren per più di mezzo secondo nel percorso di prova<br>Partenze, arresti, giri e passi di lato hanno un'animazione propria |  |
 | R-027 | [Strumento per visi più realistici in Godot](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026. | Valerio conferma che lo strumento è quello giusto<br>Confronto affiancato con wren_skin e wren_eye, stesso volto, luce e inquadratura<br>Costo in millisecondi e memoria misurato sul PC di Valerio<br>Il vincitore è provato sul nuovo volto di Wren |  |
-| R-028 | [Accordo su tavole e spesa, test dei modelli di immagine](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>Candidati: Muse Image 2.0, Nano Banana 3, Seedream 5.5, GPT Image 2.6, Kling Image 4.0. Prima tappa 10 immagini, 13 crediti. FLUX 3.1 escluso: nel confronto del 24/12/2026 ha cambiato inquadratura e aggiunto case. | Valerio approva elenco, testi e spesa di ogni tappa prima che si generi<br>Cinque modelli provati con gli stessi due testi, su Wren e sul porto<br>Valerio vota senza sapere quale modello ha fatto cosa<br>Il modello scelto e il costo reale sono scritti nella guida ai prompt |  |
 | R-029 | [Partire dalle tavole di The Narrows che abbiamo già](https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi)<br>25 tavole guardate: 8 subito, 10 dopo, 2 come pianta, 5 da parte. Elenco in assets/ai-generated/prompts/test-modelli-narrows-2026-12-27.md. | Le 8 tavole dell'angolo campione sono ridisegnate nello stile scelto e approvate da Valerio<br>Le 10 tavole del resto della terra sono aggiornate prima di costruirlo<br>Ogni tavola nuova mostra lo stesso luogo di quella di partenza |  |
 
 ## Proposto da Claude (11)

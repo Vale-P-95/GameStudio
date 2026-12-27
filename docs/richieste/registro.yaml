@@ -597,13 +597,14 @@ voci:
       - Cinque modelli provati con gli stessi due testi, su Wren e sul porto
       - Valerio vota senza sapere quale modello ha fatto cosa
       - Il modello scelto e il costo reale sono scritti nella guida ai prompt
-    stato: chiesto
+    stato: in_corso
     corsia: Direzione artistica
     fasi:
       - 0
       - 1
     pr: []
-    prove: []
+    prove:
+      - https://claude.ai/artifact/SMEnP4ZHHhan9yWWpVxbM3
     note: >-
       Candidati: Muse Image 2.0, Nano Banana 3, Seedream 5.5, GPT Image 2.6, Kling Image 4.0. Prima tappa 10 immagini, 13 crediti. FLUX 3.1 escluso: nel confronto del 24/12/2026 ha cambiato inquadratura e aggiunto case.
 

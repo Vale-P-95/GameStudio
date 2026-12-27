@@ -897,3 +897,8 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ## Armi uniche di quattro terre (27/12/2026)
 
 4 tavole concept approvate da Valerio con `muse_image_2_0` 2k (6 generate, 1,5 crediti), in `assets/art/concept/weapons/`. I modelli in gioco sono costruiti in Blender. Prompt completi e job: [prompts/armi-uniche-2026-12-27.md](prompts/armi-uniche-2026-12-27.md).
+
+
+## Test dei modelli su Wren e porto di The Narrows (27/12/2026)
+
+10 immagini di prova con cinque modelli a parità di prompt, 2K, 13 crediti Higgsfield. Servono a scegliere il modello, non entrano nel gioco. Prompt completi e job: [prompts/test-modelli-narrows-2026-12-27.md](prompts/test-modelli-narrows-2026-12-27.md).
