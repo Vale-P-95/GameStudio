@@ -37,7 +37,7 @@ Nessuna immagine allegata, stesso testo per tre modelli, 2K 4:3, primo risultato
 | `muse_image_2_0` | 0,25 |
 | **Totale, 3 immagini** | **3,75** |
 
-Generate il 27/12/2026 alle 18:01 UTC, 2K 4:3, `use_case` places, saldo da 167,67 a 163,92. Job: `gpt_image_2_6` `57b1a07d-a756-462e-b032-4b252a528e6b`, `seedream_5_5` `cc979aa4-6c19-4c4a-975b-6524c0558c2d`, `muse_image_2_0` `1925142b-23de-4deb-b6a5-1645dce7f61b`. Originali in `/mnt/project-files/porto-narrows/`. Le lettere G, H, I si abbinano ai modelli dopo la scelta.
+Generate il 27/12/2026 alle 18:01 UTC, 2K 4:3, `use_case` places, saldo da 167,67 a 163,92. Job: `gpt_image_2_6` `57b1a07d-a756-462e-b032-4b252a528e6b`, `seedream_5_5` `cc979aa4-6c19-4c4a-975b-6524c0558c2d`, `muse_image_2_0` `1925142b-23de-4deb-b6a5-1645dce7f61b`. Originali in `/mnt/project-files/porto-narrows/`. Lettere: G `seedream_5_5`, H `gpt_image_2_6`, I `muse_image_2_0`. Valerio ha scelto H con la luce di I, da portare verso il fantasy medievale: [seguito](porto-narrows-medievale-2026-12-27.md).
 
 ## Testo in inglese
 
