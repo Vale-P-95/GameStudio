@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-028
-  testo: "Il porto grigio si percorre in Godot e aspetta la tua camminata sul PC. In lavorazione la testa 3D di Wren e le luci di mezzogiorno e tramonto."
+  testo: "In corso due lavori: gli interni del porto, con i video da guardare prima delle tavole, e la testa di Wren, con quattro modelli 3D a confronto. Il porto grigio è sul tuo PC e aspetta la tua camminata."
 
 fasi:
   - nome: Stile e concept
@@ -15,6 +15,8 @@ fasi:
         - {testo: Porto in modello grigio e camminata di prova, stato: fatto, link: "https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q"}
         - {testo: "Porto grigio percorribile in Godot, 15 percorsi provati", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
         - {testo: La tua camminata nel porto sul PC, stato: in corso}
+        - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: in corso}
+        - "Otto tavole degli interni, tetto di 20 crediti"
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
@@ -36,10 +38,10 @@ fasi:
       passi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
         - {testo: "Luce di mezzogiorno e tramonto, poi il mare", stato: in corso}
-        - Primo angolo finito di 10 × 10 m, dopo la camminata
+        - {testo: "Prime parti finite in Godot: cancello, scale, loggia, rimessa e tre case", stato: in corso}
         - Molo, mare, scalinata e una casa con stanza
         - Erba e suoni al livello finale
-        - Stessa scena con e senza contorno marrone
+        - {testo: "Contorno marrone tolto: stile realistico, senza linee", stato: fatto}
     wren:
       titolo: Tavole definitive
       passi:
@@ -59,7 +61,9 @@ fasi:
     wren:
       titolo: Modello e scheletro
       passi:
-        - {testo: Testa 3D dalla tavola, stato: in corso}
+        - {testo: Sei viste del volto approvate, stato: fatto}
+        - {testo: "Testa 3D: quattro modelli a confronto", stato: in corso}
+        - {testo: Spada e fodero in Blender, stato: in corso}
         - Capelli con gli strumenti gratuiti di Blender, dopo la testa
         - "Corpo: Higgsfield o Blender, da decidere insieme"
         - Pezzi separati, maglia pulita, texture 4K
@@ -103,13 +107,13 @@ fasi:
 
 corsie:
   - {nome: Direzione artistica, filone: entrambi, guida: Opus 5.6, aiuti: Nessuno}
-  - {nome: "Luce, cielo e acqua", filone: ambiente, guida: Opus 5.6, aiuti: "2 Opus: uno acqua, uno cielo e ombre"}
-  - {nome: "Terrazze, percorsi e viaggi", filone: ambiente, guida: Opus 5.6, aiuti: "1 Sonnet: controlli di pendenza e accessi"}
-  - {nome: Erba e flora, filone: ambiente, guida: Opus 5.6, aiuti: "3 Sonnet: un gruppo di specie ciascuno"}
-  - {nome: "Case, interni, porte e finestre", filone: ambiente, guida: Opus 5.6, aiuti: "6 Sonnet: 3-4 stanze ciascuno"}
-  - {nome: "Superfici, roccia e faro", filone: ambiente, guida: Opus 5.6, aiuti: "4 Sonnet: legno, muri, roccia, sabbia"}
-  - {nome: Suono, filone: ambiente, guida: Sonnet 5.6, aiuti: "1 Sonnet: superfici sotto i passi"}
+  - {nome: "Luce, cielo e acqua", filone: ambiente, guida: Opus 5.6, aiuti: Solo se servono}
+  - {nome: "Terrazze, percorsi e viaggi", filone: ambiente, guida: Opus 5.6, aiuti: Solo se servono}
+  - {nome: Erba e flora, filone: ambiente, guida: Opus 5.6, aiuti: Solo se servono}
+  - {nome: "Case, interni, porte e finestre", filone: ambiente, guida: Opus 5.6, aiuti: Solo se servono}
+  - {nome: "Superfici, roccia e faro", filone: ambiente, guida: Opus 5.6, aiuti: Solo se servono}
+  - {nome: Suono, filone: ambiente, guida: Sonnet 5.6, aiuti: Solo se servono}
   - {nome: "Wren: tavole, modello, scheletro", filone: wren, guida: Opus 5.6, aiuti: Nessuno}
   - {nome: "Wren: animazioni e arma", filone: wren, guida: Opus 5.6, aiuti: Nessuno}
   - {nome: "Regia, registro e misure", filone: regia, guida: Sonnet 5.6, aiuti: Nessuno}
-  - {nome: Tester automatici, filone: regia, guida: Opus 5.6, aiuti: "2 Sonnet: un gruppo di controlli ciascuno"}
+  - {nome: Tester automatici, filone: regia, guida: Opus 5.6, aiuti: Solo se servono}

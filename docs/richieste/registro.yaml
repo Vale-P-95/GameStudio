@@ -631,6 +631,28 @@ voci:
     note: >-
       25 tavole guardate: 8 subito, 10 dopo, 2 come pianta, 5 da parte. Elenco in assets/ai-generated/prompts/test-modelli-narrows-2026-12-27.md. Il 27/12 Valerio ha chiesto edifici nuovi e di non allegare la vecchia tavola: assets/ai-generated/prompts/porto-narrows-ripensato-2026-12-27.md. Otto tavole nuove generate, in attesa del suo parere: https://claude.ai/artifact/YNqbRJZ6Fr5D9YqGL52yqE. Altre otto, chieste da lui, con pianta misurata: https://claude.ai/artifact/Y8Vx1Eh6oABQAdMAVChJFY. Regola aggiunta (D-075): niente oggetti a caso o sul percorso. Valerio approva altre cinque tavole del porto (10,75 crediti), da generare dopo che ha visto la camminata nel modello grigio: https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q. Generate le ultime cinque tavole del porto: https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh. Tavole del porto approvate il 27/12/2026: «Bene invece per le tavole del porto».
 
+  - id: R-030
+    titolo: Interni del porto, funzionali e tutti diversi
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      Si. Ricorda che gli ambienti e gli oggetti devono essere funzionali. Nessun oggetto messo a caso. La composizione degli ambienti deve essere ben studiata. Fai in modo inoltre che gli ambienti non siano uno uguale all'altro
+    fatto_quando:
+      - Valerio approva i video grigi di locanda, casa dei pescatori, rimessa e loggia
+      - Otto tavole approvate, dentro il tetto di 20 crediti
+      - Le quattro stanze si visitano nel gioco e sono fedeli alle tavole
+    stato: in_corso
+    corsia: Case, interni, porte e finestre
+    fasi:
+      - 0
+      - 1
+      - 3
+    pr: []
+    prove: []
+    note: >-
+      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Prima i video, poi le tavole.
+
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
     origine: Claude

@@ -111,6 +111,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Stoffa simulata una volta sola | inventata | in uso | panni e stendardi con pieghe vere, mai uguali fra loro | [scheda](#stoffa-simulata-una-volta-sola) |
 | Pezzi del kit che ondeggiano per scatole | inventata | in uso | insegne, lanterne, drappi e corde si muovono senza riesportare i modelli | [scheda](#pezzi-del-kit-che-ondeggiano-per-scatole) |
 | Vita dell'aria (stormi, pulviscolo, sciami) | inventata | in uso | le terre restano vive a Wren ferma, un disegno per gruppo | [scheda](#vita-dellaria-stormi-pulviscolo-sciami) |
+| Luce di Cycles nei vertici per i modelli grigi | inventata | in uso | video di prova con luce vera senza rendere ogni fotogramma | [scheda](#luce-di-cycles-nei-vertici-per-i-modelli-grigi) |
 | Ossa di torsione e mezze ossa alle giunture | adattata | in prova | braccia e gambe non si strizzano più nelle pose estreme | [scheda](#ossa-di-torsione-e-mezze-ossa-alle-giunture) |
 | Flow (code, stendardi, mantelli) | trovata | in prova | da tenere per le code; per i panni ha vinto la simulazione | [scheda](#flow-code-stendardi-e-mantelli-che-ondeggiano) |
 
@@ -1030,6 +1031,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Dove sta:** `src/rendering/ground_relief*`, `tools/relief/`, `prototypes/rilievo-vero/`; [ricerche](ricerche/rilievo-superfici/README.md).
 
 ## Tecniche in prova
+
+### Luce di Cycles nei vertici per i modelli grigi
+
+- **Dove:** `tools/blender/narrows_porto/interni.py` e `interni.html`.
+- **Come:** ogni faccia si divide in quadretti di 13 cm, Cycles calcola la luce una volta sola negli angoli, il browser disegna i fotogrammi con Wren animata. Una stanza chiede 1-3 minuti di calcolo, 400 fotogrammi circa 40 secondi.
+- **Attenzione:** gli angoli esatti cadono dentro i pezzi vicini e diventano neri. Si leggono su una copia dei quadretti rientrata del 14% e staccata di 4 mm, poi si fa la media fra gli angoli in comune. Le facce girate al contrario restano nere: prima si orientano.
+- **Limite:** le ombre hanno la finezza dei quadretti. Serve per decidere spazi e composizione, non per le immagini finali.
 
 ### Ossa di torsione e mezze ossa alle giunture
 - **Stato:** in prova su tubi con le misure di Wren (27/12/2026). In Godot la calcola `LimbHelpers`, che nelle sette pose coincide con Blender entro 0,02 mm. Non è ancora attaccato a nessun personaggio: il Wren di oggi non ha queste ossa.
