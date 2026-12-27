@@ -23,6 +23,15 @@ const WATER_KINDS := {
 	"sink": {"deep": "#3E4A3C", "shallow": "#4A5040", "foam": "#B5A845", "fade": 0.8},
 	"river": {"deep": "#3F5A52", "shallow": "#7E9C8E", "foam": "#DCE6DE", "fade": 0.35},
 }
+## The lake of Stillmere: clear over the shallows; waves that lean to the eye keep it dark.
+const LAKE_LOOK := {
+	"deep_color": Color("#1B4A46"),
+	"shallow_color": Color("#468072"),
+	"alpha_shallow": 0.6,
+	"shore_fade": 1.1,
+	"wave_strength": 0.16,
+	"swell_lean": 0.28,
+}
 
 
 ## Sky values for a light preset. A preset may set `sky_top`, `sky_horizon`, `ground`,
