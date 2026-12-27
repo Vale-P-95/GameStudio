@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro delle richieste</title>
+<meta name="claude:search" content="Registro delle richieste di un videogioco: ogni riga dice cosa è stato chiesto, a che punto è, quando si può dire fatto e con quale prova. Si filtra per stato e si cerca per parola. Tracker, elenco attività, requisiti.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8eee9);--sea:light-dark(#bfe3ee,#17394a);--line:light-dark(#c9cfc4,#2c4553);--mid:light-dark(#4a5a62,#a9bbc2);--go:light-dark(#a8551b,#f0a56b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+header,main{padding:32px max(5vw,16px)}header{background:var(--sea)}header>*,main>*{max-width:960px;margin-inline:auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin-block:0 12px;font-weight:800}header p{margin-block:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px}
+button{cursor:pointer}button b{margin-inline-end:8px;font-weight:800}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input{width:100%;margin-block:0 16px;display:block}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+details{border-top:1px solid var(--line)}summary{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;cursor:pointer;list-style:none}
+summary span{font-weight:600}summary i{font-style:normal;font-size:14px;color:var(--mid)}summary i.in_corso,summary i.fatto{color:var(--go);font-weight:600}
+details>div{padding:0 0 20px 76px;max-width:76ch}blockquote{margin:0 0 12px;padding:12px 16px;background:var(--sea);border-radius:6px}
+h3{font-size:16px;margin:12px 0 4px}ul{margin:0;padding-inline-start:20px}a{color:inherit;text-underline-offset:3px}
+@media(max-width:600px){summary{grid-template-columns:56px minmax(0,1fr)}summary i{grid-column:2}details>div{padding-inline-start:0}}
+</style></head><body>
+<header><h1>Registro delle richieste</h1><p>Fatto lo dichiara chi ha lavorato, con una prova. Verificato lo dà solo Valerio. Apri una riga per leggere le parole originali e la condizione per chiuderla.</p>
+<nav aria-label="Filtra per stato">{{FILTRI}}</nav></header>
+<main><input id="cerca" type="search" placeholder="Cerca una parola, per esempio erba" aria-label="Cerca nel registro">
+<div id="elenco">{{SCHEDE}}</div><p id="vuoto" hidden>Nessuna richiesta con questi filtri.</p></main>
+<script>
+{
+  const righe = [...document.querySelectorAll('details')], bottoni = [...document.querySelectorAll('button')];
+  const cerca = document.getElementById('cerca');
+  let stato = '';
+  const mostra = () => {
+    const parola = cerca.value.trim().toLowerCase();
+    let viste = 0;
+    for (const r of righe) {
+      r.hidden = (stato && r.dataset.s !== stato) || !r.textContent.toLowerCase().includes(parola);
+      if (!r.hidden) viste++;
+    }
+    for (const b of bottoni) b.setAttribute('aria-pressed', b.dataset.f === stato);
+    document.getElementById('vuoto').hidden = viste > 0;
+  };
+  for (const b of bottoni) b.addEventListener('click', () => { stato = stato === b.dataset.f ? '' : b.dataset.f; mostra(); });
+  cerca.addEventListener('input', mostra);
+}
+</script></body></html>

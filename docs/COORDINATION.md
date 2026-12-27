@@ -188,7 +188,7 @@ Le skill di pubblicazione, live ops e dei generi diversi dal nostro non si usano
 ### Fine compito
 
 1. Rileggi le tue modifiche contro i documenti di livello più alto: contraddici qualcosa?
-2. Se hai preso o applicato una decisione di Valerio: riga in DECISIONS.md.
+2. Se hai preso o applicato una decisione di Valerio: riga in DECISIONS.md. Se il lavoro risponde a una sua richiesta, aggiorna la riga in `docs/richieste/registro.yaml` con PR e prova, poi `python3 tools/registro/registro.py genera`.
 3. Se hai introdotto un fatto che compare in più documenti: `entities.yaml`.
 4. Se hai generato un asset: riga in `AI_ASSET_LOG.md` con prompt completo, modello, crediti spesi.
 5. Se hai aggiunto o tolto una skill: aggiorna `SKILLS.md`.

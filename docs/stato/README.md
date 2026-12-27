@@ -4,6 +4,7 @@ Serve a ripartire in un thread nuovo senza rileggere conversazioni lunghe: **leg
 
 | Pagina | Cosa contiene |
 | --- | --- |
+| [Registro delle richieste](../richieste/README.md) | Cosa ha chiesto Valerio dal 27/12, a che punto è, con quale prova |
 | [priorita-valerio.md](priorita-valerio.md) | Lista di Valerio del 24/12, cose rimandate |
 | [stillmere.md](stillmere.md) | Stillmere, kelpie, Sentina |
 | [cedar-deep.md](cedar-deep.md) | Cedar Deep |

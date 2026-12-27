@@ -1,0 +1,545 @@
+# Registro delle richieste. Regole e comandi in tools/registro/registro.py; pagina leggibile: README.md.
+# Le righe non si cancellano: una richiesta ritirata diventa "annullato" con il motivo in "note".
+voci:
+
+  - id: R-001
+    titolo: Ambiente fluido, dettagliato e realistico
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Rendere più fluido, dettagliato e realistico l'ambiente di gioco. Capire cosa rende l'ambiente ancora
+      troppo "AI Slop".
+    in_gergo: Coesione visiva e densità di dettaglio (art direction, visual hierarchy, set dressing)
+    fatto_quando:
+      - Dalle 12 viste fisse si riconosce subito dove guardare
+      - Nel confronto alla cieca le viste sono giudicate dello stesso mondo delle tavole
+    stato: chiesto
+    corsia: Direzione artistica
+    fasi:
+      - 1
+      - 3
+    pr: []
+    prove: []
+
+  - id: R-002
+    titolo: Cielo, luce e acqua
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Curare nei minimi dettagli la fisica di cielo, luce, acqua. Il cielo non deve essere una tavola monocolore,
+      con nuvole di forma fissata e immobili. La luce deve essere diffusiva, e integrarsi e sinergizzare con gli
+      oggetti di scena creando ombre morbide, sfumate e dinamiche. L'acqua deve avere delle rive realistiche e non
+      tagliare di netto il terreno attorno, deve riflettere in modo realistico ciò che è attorno e non deve risultare
+      monocromatica alla vista.
+    in_gergo: Lighting, atmospheric scattering, water shading, shoreline blending
+    fatto_quando:
+      - Nessun bordo netto fra acqua e terra nelle viste fisse
+      - Nessun riflesso a blocchi
+      - Luce convincente all'alba, a mezzogiorno, al tramonto e di notte
+    stato: chiesto
+    corsia: Luce, cielo e acqua
+    fasi:
+      - 1
+      - 3
+    pr:
+      - 865
+      - 864
+    prove: []
+
+  - id: R-003
+    titolo: Flora varia
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Diversificare la flora, per non renderla piatta e ripetitiva, sia nei colori sia nelle specie. Le
+      singole specie non devono avere le stesse forme/sagome ripetute all'infinito.
+    in_gergo: Biome composition, species palette, silhouette variation
+    fatto_quando:
+      - Nessuna sagoma ripetuta due volte vicina nella stessa vista
+      - Nessuna specie supera il 35% degli alberi
+    stato: chiesto
+    corsia: Erba e flora
+    fasi:
+      - 1
+      - 3
+    pr:
+      - 871
+      - 788
+    prove: []
+
+  - id: R-004
+    titolo: Ogni oggetto ha un motivo
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Non posizionare oggetti e/o edifici a caso sparsi per la mappa. Ogni oggetto/edificio deve essere
+      funzionale, oppure scenografico ma con senso.
+    in_gergo: Environmental storytelling, prop placement rules
+    fatto_quando:
+      - Zero oggetti senza motivo nell'elenco degli oggetti posati
+    stato: chiesto
+    corsia: Direzione artistica
+    fasi:
+      - 1
+      - 3
+    pr: []
+    prove: []
+
+  - id: R-005
+    titolo: Ingressi liberi
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Fare attenzione agli ingressi di porte, scale ed edifici, che non siano intralciati da oggetti posizionati
+      a caso.
+    in_gergo: Player metrics, collision clearance, critical path
+    fatto_quando:
+      - Wren entra ed esce da ogni porta e scala con 1,2 m liberi in larghezza e 2 m davanti
+      - Il controllo gira a ogni modifica
+    stato: chiesto
+    corsia: Terreno e percorsi
+    fasi:
+      - 1
+      - 2
+    pr: []
+    prove: []
+
+  - id: R-006
+    titolo: Suono legato al luogo
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: 'Curare nei minimi dettagli il sonoro: quando il personaggio passa sulle varie superfici ci deve
+      essere il sonoro corretto. Gli attuali sonori poco convincenti vanno rianalizzati e rifatti con mia supervisione.
+      I rumori ambientali di fondo (non il tema musicale dello scenario) non devono essere invasivi e continui all''infinito.
+      I suoni ambientali devono essere  presenti con l''ambiente che circonda il protagonista e non messi come riempitivo.'
+    in_gergo: Surface-driven footsteps, diegetic ambience, spatial audio
+    fatto_quando:
+      - Il 100% delle superfici calpestabili ha il suono giusto
+      - Valerio ha approvato a orecchio passi e ambiente
+    stato: chiesto
+    corsia: Suono
+    fasi:
+      - 1
+      - 4
+    pr: []
+    prove: []
+
+  - id: R-007
+    titolo: Interni più grandi e ordinati
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Una sensazione che ho avuto giocando è che la perdita di verosimiglianza durante il gioco l'ho percepita
+      dall'interno degli ambienti, per via della loro dimensione. Essendo ancora molto piccoli, si ha difficoltà
+      ad orientarsi e l'arredo diventa caotico. Vanno ingranditi almeno del 70%, dando maggiore senso all'arredamento.
+      Ovviamente, anche dall'esterno gli edifici dovranno risultare più grandi per rispecchiare le dimensioni interne.
+    in_gergo: Interior scale, circulation space, camera-friendly layout
+    fatto_quando:
+      - Superficie delle stanze +70%, esterni cresciuti con loro
+      - Almeno il 55% del pavimento libero e passaggi larghi almeno 1,5 m
+      - La telecamera non tocca muri o soffitto nel giro di prova
+    stato: chiesto
+    corsia: Case, interni, porte e finestre
+    fasi:
+      - 1
+      - 2
+      - 3
+    pr:
+      - 876
+    prove: []
+    note: 'Consiglio: +70% di superficie, da confermare. La PR 876 ha ridotto gli oggetti sparsi.'
+
+  - id: R-008
+    titolo: Superfici con volume
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Curare tutte le superfici, di rocce, terreni, oggetti, edifici, identificando quelli che attualmente
+      risultano di basso livello e rifarli in Blender o materialmaker per ottenere un risultato voluminoso, dettagliato
+      e tridimensionale.
+    in_gergo: Material pass, trim sheets, texel density
+    fatto_quando:
+      - Censimento con voto da 1 a 5 di ogni superficie
+      - Nessuna superficie sotto il 4 lungo i percorsi
+    stato: chiesto
+    corsia: Superfici e castello
+    fasi:
+      - 1
+      - 3
+    pr:
+      - 866
+      - 863
+    prove: []
+
+  - id: R-009
+    titolo: Erba che non spunta
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: 'Quando ho giocato stamattina, mentre il personaggio camminava o correva, approva dell''erba intorno
+      a lui: non è l''effetto che volevo, io voglio evitare il più possibile o popin, e questo effetto attuale fa
+      solo apparire in modo graduale erba dove non c''era, oltretutto ad una distanza molto ravvicinata, cosa che
+      lo rende estremamente evidente e fastidioso.'
+    in_gergo: Pop-in, LOD transition, density falloff
+    fatto_quando:
+      - Su tre percorsi, camminando e correndo, il controllo automatico non trova comparse entro 35 m
+      - Valerio non le nota giocando
+    stato: chiesto
+    corsia: Erba e flora
+    fasi:
+      - 0
+      - 1
+    pr:
+      - 788
+    prove: []
+    note: La PR 881 toglie gli scatti ma non questo effetto.
+
+  - id: R-010
+    titolo: Porte e finestre varie
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Curare e diversificare le superfici di porte e finestre. Per le finestre, per evitare che siano superfici
+      monocolore viste dall'esterno, si potrebbero usare tecniche di internal mapping. Per farlo si può usare un
+      piccolo budget higgsfield e i software Blender e materialmaker.
+    in_gergo: Modular kit, interior mapping, emissive variation
+    fatto_quando:
+      - Due case vicine non hanno la stessa coppia porta-finestra
+      - Nessun vetro a tinta unita, di giorno e di notte
+    stato: chiesto
+    corsia: Case, interni, porte e finestre
+    fasi:
+      - 1
+      - 3
+    pr:
+      - 867
+    prove: []
+
+  - id: R-011
+    titolo: Rilievo plausibile
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: 'Cercare di non rendere l''ambiente di gioco estremamente piatto da un punto di vista orografico:
+      realizzare una orografia plausibile per lo scenario specifico, in modo da dare dinamicità al gioco.'
+    in_gergo: Orography, verticality, sightlines
+    fatto_quando:
+      - Ogni 60-80 m di percorso un cambio di almeno 3 m o una vista nuova
+      - L'acqua scorre sempre verso il basso
+      - Le creature aggirano gli ostacoli
+    stato: chiesto
+    corsia: Terreno e percorsi
+    fasi:
+      - 1
+      - 2
+    pr: []
+    prove: []
+
+  - id: R-012
+    titolo: Verifica ricorrente dei difetti
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Durante lo sviluppo dei vari punti, verificare in modo ricorsivo tutti i bug di gioco e visivi del
+      gioco.
+    in_gergo: Continuous QA, regression suite, bug triage
+    fatto_quando:
+      - Nessun difetto grave aperto a un cancello
+      - Nessun difetto già corretto che ritorna
+    stato: chiesto
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
+
+  - id: R-013
+    titolo: Tester automatici veloci
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Realizzare delle sorte di collaudatori automatici molto veloci che possano testare il gioco in Claude
+      in modo veloce, alla ricerca  anche dei bug citati sopra.
+    in_gergo: Automated playtesting, scripted bots, visual regression
+    fatto_quando:
+      - Giro lampo sotto i 2 minuti, giro di Stillmere sotto i 10
+      - Ritrovano i difetti inseriti apposta
+    stato: chiesto
+    corsia: Tester automatici
+    fasi:
+      - 0
+      - 1
+    pr: []
+    prove: []
+
+  - id: R-014
+    titolo: 'Wren: stile, tavole e modello 3D'
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Dobbiamo rivedere l'aspetto dei personaggi, a partire dal protagonista ( per il momento manteniamo
+      i nostri NPC che usiamo come riferimento base per testare il gioco). Voglio ottenere una grafica da fantasy
+      RPG, ma più realistica rispetto ad adesso. [...] fedele alla rappresentazione 2D al 100% in ogni dettaglio.
+      Non dobbiamo perdere qualità o informazioni passando dal 2D al 3D in Blender e da Blender a Godot.
+    in_gergo: Character concept, model sheet, high-to-low bake
+    fatto_quando:
+      - Stile, vestito e arma scelti da Valerio
+      - Otto tavole definitive approvate
+      - Modello in Godot sovrapponibile alle tavole, vista per vista, con le soglie scritte prima
+    stato: chiesto
+    corsia: 'Wren: tavole, modello, scheletro'
+    fasi:
+      - 0
+      - 1
+      - 2
+    pr: []
+    prove: []
+
+  - id: R-015
+    titolo: 'Wren: scheletro e animazioni'
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Terminato il modello 3D, dobbiamo costruire il workflow perfetto per fornire le animazioni più fluide
+      e realistiche possibili, partendo da camminata, corsa, salto, capriola, colpo leggero e colpo pesante. Le
+      animazioni devono tenere conto in modo realistico dell'anatomia corretta del corpo del personaggio, per evitare
+      effetti gomma, arti che risultano vuoti sotto l'abbigliamento e problemi simili. [...]
+    in_gergo: Deformation rig, locomotion set, game feel
+    fatto_quando:
+      - Il piede a terra scivola meno di 2 cm
+      - Braccia e gambe tengono almeno il 90% del volume nelle pose estreme
+      - La ripresa in Godot coincide con quella di Blender
+      - Valerio approva il video rallentato da quattro lati
+    stato: chiesto
+    corsia: 'Wren: animazioni e arma'
+    fasi:
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
+
+  - id: R-016
+    titolo: Tracciare richieste, lavoro fatto e lavoro in corso
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: 'D''ora in poi dobbiamo tenere traccia in modo più preciso e verifibile di ciò che è stato chiesto,
+      quello che è stato eseguito e ciò che è in corso di sviluppo: identifica te il modo migliore per farlo che
+      sia facilmente fruibile e recuperabile nel tempo.'
+    in_gergo: Requirements traceability
+    fatto_quando:
+      - Ogni richiesta ha una riga con condizione, stato e prova
+      - Uno script rifiuta le righe incomplete
+      - Valerio lo trova comodo da usare
+    stato: in_corso
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+    pr: []
+    prove: []
+
+  - id: R-017
+    titolo: Piano per il primo scenario
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: Fatto questo, crea un piano per portare avanti questi obiettivi che ti ho elencato (più altri che
+      dovrai suggerire te su cui ancora non ho pensato) in parallelo con il numero di subagenti ottimale per ogni
+      task e il modello di Claude più efficiente per quel task specifico. Creato il piano lo revisionismo insieme
+      per mia approvazione e poi partiremo con il lavoro.
+    in_gergo: Production plan
+    fatto_quando:
+      - Piano scritto con fasi, agenti, modelli e crediti
+      - Valerio lo approva
+    stato: fatto
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+    pr: []
+    prove:
+      - https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
+
+  - id: R-018
+    titolo: Fermare o no i test sul PC
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    richiesta: dimmi se è il caso di stoppare i test se per fare quanto segue verrebbero falsati oppure se ci sono
+      altre ragioni per cui ha senso stoppare adesso
+    fatto_quando:
+      - Risposta motivata
+    stato: fatto
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+    pr: []
+    prove:
+      - https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    note: 'Risposta: no, i test continuano. Servono come base di confronto.'
+
+  - id: O-01
+    titolo: Budget di millisecondi e memoria per corsia
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Ogni PR dichiara costo prima e dopo
+      - Nessuna unione oltre il tetto della corsia
+    stato: proposto
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+    pr: []
+    prove: []
+
+  - id: O-02
+    titolo: Angolo campione di 60 x 60 m
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Valerio lo indica come livello da estendere
+    stato: proposto
+    corsia: Direzione artistica
+    fasi:
+      - 1
+    pr: []
+    prove: []
+
+  - id: O-03
+    titolo: Punti di riferimento e orientamento senza segnalini
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Da ogni incrocio si vede almeno un punto di riferimento
+    stato: proposto
+    corsia: Terreno e percorsi
+    fasi:
+      - 2
+    pr: []
+    prove: []
+
+  - id: O-04
+    titolo: Primo quarto d'ora completo
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Arrivo, scoperta, incontro e ricompensa giocabili senza interruzioni
+    stato: proposto
+    corsia: Direzione artistica
+    fasi:
+      - 2
+      - 4
+    pr: []
+    prove: []
+
+  - id: O-05
+    titolo: Sensazione dei comandi e telecamera
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Valerio approva risposta, peso e impatto nella prova guidata
+    stato: proposto
+    corsia: 'Wren: animazioni e arma'
+    fasi:
+      - 4
+    pr: []
+    prove: []
+
+  - id: O-06
+    titolo: Vita del villaggio
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Ogni abitante ha un mestiere, un orario e una reazione a Wren
+    stato: proposto
+    corsia: Direzione artistica
+    fasi:
+      - 4
+    pr: []
+    prove: []
+
+  - id: O-07
+    titolo: Foto prima e dopo da 12 punti fissi
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Le 12 foto si rifanno con un comando, a ogni cancello
+    stato: proposto
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+    pr: []
+    prove: []
+
+  - id: O-08
+    titolo: Nitidezza uniforme e kit di pezzi modulari
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Densità delle texture uniforme lungo i percorsi
+    stato: proposto
+    corsia: Superfici e castello
+    fasi:
+      - 1
+      - 3
+    pr: []
+    prove: []
+
+  - id: O-09
+    titolo: Opzioni di comandi, testi, contrasto e grafica
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Ogni opzione funziona e resta salvata
+    stato: proposto
+    corsia: Regia, registro e misure
+    fasi:
+      - 4
+    pr: []
+    prove: []
+
+  - id: O-10
+    titolo: Salvataggio provato in ogni punto della terra
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Salvataggio e ripresa riusciti in tutti i luoghi della terra
+    stato: proposto
+    corsia: Tester automatici
+    fasi:
+      - 2
+      - 4
+    pr: []
+    prove: []
+
+  - id: O-11
+    titolo: Prova guidata di 10 minuti a ogni cancello
+    origine: Claude
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi?thread=cmsg_0198PpwULuu1nc9PSBFN4WxiTAnbveEkkFxuqJ4FhPU6Bj
+    fatto_quando:
+      - Stesse domande a ogni cancello, risposte conservate
+    stato: proposto
+    corsia: Regia, registro e misure
+    fasi:
+      - 1
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
