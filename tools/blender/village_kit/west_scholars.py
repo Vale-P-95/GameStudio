@@ -38,17 +38,23 @@ def sch_lattice(mb, cx, hw, z0, z1, y, step=.34):
             a, b = -hw, hw; t0, t1 = sorted(((z0-c)*s, (z1-c)*s)); a, b = max(a, t0), min(b, t1)
             if b-a > .08: lst_bar(mb, (cx+a, y, c+s*a), (cx+b, y, c+s*b), .009)
 
-def sch_win(mb, R, cx, hw, sill, zs, lit=True, depth=.26, ring=.17, shut=False):
-    """Vano ad arco in un muro di calcare (piano y = 0): spallette, ghiera, vetro a losanghe, davanzale. shut = ante di legno aperte."""
+def sch_win(mb, R, cx, hw, sill, zs, lit=True, depth=.26, ring=.17, shut=False, inside='room'):
+    """Vano ad arco in un muro di calcare (piano y = 0): spallette, ghiera, vetri a losanghe con la stanza vera dietro, davanzale. shut = ante di legno aperte.
+    inside: 'room' = stanza; 'bay' = bovindo, fondo vicino e tenda tirata; 'lantern' = torretta stretta o sala gia' modellata dietro il muro, chiarore che sfuma."""
     lst_reveal(mb, cx, hw, sill, zs, depth, .62, ring)
-    n = L3(10, 7, 4); out = [(cx-hw, sill), (cx+hw, sill)]+arc(cx, hw, zs, n)[::-1]
-    sch_pane(mb, [(x, depth-.03, z) for x, z in out], lit)
-    with tint(mb, '#4A3528'):
-        sch_lattice(mb, cx, hw-.03, sill, zs, depth-.06, .30 if hw < .7 else .38)
-        for x in (-hw+.03, 0, hw-.03): cut_box(mb, cx+x-.028, cx+x+.028, depth-.11, depth-.05, zs, zs-sill, 1.)
-        cut_box(mb, cx-hw, cx+hw, depth-.11, depth-.05, zs+.03, .07, 1.)
-        if C.lod < 2:
-            for a in (.25, .5, .75): lst_bar(mb, (cx, depth-.08, zs), (cx-hw*math.cos(math.pi*a), depth-.08, zs+hw*math.sin(math.pi*a)), .018)
+    def lead(x, z0, z1, y):
+        with tint(mb, '#4A3528'): sch_lattice(mb, x, hw-.03, z0, z1, y, .30 if hw < .7 else .38)
+    if inside == 'lantern' and lit:
+        n = L3(10, 7, 4); hall_glow(mb, [(cx-hw, sill)]+arc(cx, hw, zs, n)+[(cx+hw, sill)], cx, sill+.3, depth-.02)
+        with tint(mb, '#4A3528'):
+            for x in (-hw+.03, 0, hw-.03): cut_box(mb, cx+x-.028, cx+x+.028, depth-.11, depth-.05, zs, zs-sill, 1.)
+            cut_box(mb, cx-hw, cx+hw, depth-.11, depth-.05, zs+.03, .07, 1.)
+        lead(cx, sill, zs, depth-.045)
+    else:
+        deep, TOWN_DEEP[0] = TOWN_DEEP[0], .42 if inside == 'bay' else TOWN_DEEP[0]
+        try:
+            with put(mb, cx, depth-.10, sill): town_win(mb, R, 0, 0, 2*hw-.02, zs+hw-sill-.01, lit, None, 'flat', arch=True, wall=.0, box=False, bare=True, bars=lambda: lead(0, 0, zs-sill, .055), mood='drawn' if inside == 'bay' else None)
+        finally: TOWN_DEEP[0] = deep
     lbox(mb, cx-hw-ring-.03, cx+hw+ring+.03, -.20, .03, sill-.15, sill, 1.14)
     if shut:
         with tint(mb, '#46695E'):
@@ -295,7 +301,7 @@ def arch_scholar_a(R):
             L_ = math.hypot(q_[0]-p[0], q_[1]-p[1]); an = math.degrees(math.atan2(q_[1]-p[1], q_[0]-p[0])); hw_ = min(.45, L_/2-.14)
             with put(mb, p[0], p[1], 0, an):
                 lwall(mb, 0, L_, za, zb, [(L_/2, hw_, [(za+.42, zb-.30-hw_)])], 1.02)
-                sch_win(mb, R, L_/2, hw_, za+.42, zb-.30-hw_, True, .14, .09)
+                sch_win(mb, R, L_/2, hw_, za+.42, zb-.30-hw_, True, .14, .09, inside='bay')
                 lbox(mb, -.06, .06, -.07, .06, za, zb, 1.14)
                 lcourse(mb, -.04, L_+.04, za-.02, ((.14, .09),)); lcourse(mb, -.06, L_+.06, zb-.12, ((.12, .10), (.10, .17)))
         top = [(bx-hwb-.14, .02), (bx-.68, -d-.20), (bx+.68, -d-.20), (bx+hwb+.14, .02)]
@@ -321,7 +327,7 @@ def arch_scholar_a(R):
         a = math.pi*(2*i+1)/8; a2 = math.pi*(2*i+3)/8; p = (cx+r*math.cos(a), cy+r*math.sin(a)); q_ = (cx+r*math.cos(a2), cy+r*math.sin(a2)); L_ = math.dist(p, q_)
         with put(mb, p[0], p[1], 0, math.degrees(math.atan2(q_[1]-p[1], q_[0]-p[0]))):
             lwall(mb, 0, L_, Z, zt, [(L_/2, .28, [(Z+.85, Z+1.65)])], .98 if i % 2 else 1.06)
-            sch_win(mb, R, L_/2, .28, Z+.85, Z+1.65, i not in (2, 3), .16, .10)
+            sch_win(mb, R, L_/2, .28, Z+.85, Z+1.65, i not in (2, 3), .16, .10, inside='lantern')
             lbox(mb, -.09, .09, -.10, .05, Z, zt-.1, 1.12)
             lcourse(mb, -.05, L_+.05, Z, ((.24, .09),)); lcourse(mb, -.05, L_+.05, zt-.22, ((.12, .10), (.14, .20)))
     with put(mb, cx, cy, 0): sch_dome(mb, R, r*1.02, 1.55, 16, zt+.04)
@@ -373,7 +379,8 @@ def arch_scholar_b(R):
         for c in (-.25, .75, 1.73, 2.69):
             with put(mb, 0, -.10, 0):
                 n = 8; hw = .27; zs = 4.75; out = [(c-hw, 3.85), (c+hw, 3.85)]+arc(c, hw, zs, n)[::-1]
-                sch_pane(mb, [(x, -.01, z) for x, z in out], c != 1.73)
+                if c == 1.73: sch_pane(mb, [(x, -.01, z) for x, z in out], False)
+                else: hall_glow(mb, [out[0]]+out[2:][::-1]+[out[1]], c, 4.2+.35*math.sin(c*5), -.01)
                 with tint(mb, '#4A3528'):
                     sch_lattice(mb, c, hw-.02, 3.85, zs, -.04, .24); sch_poly(mb, [Vector((x, -.05, z)) for x, z in out+[out[0]]], .045, '#4A3528')
                 with tint(mb, SCH_GOLD): lathe(mb, [(0, -.06, .8), (.06, 0, 1.2), (0, .06, 1.)], PLASTER, c=(c, .05, zs+hw+.17), n=8)
@@ -402,7 +409,7 @@ def arch_scholar_b(R):
             if k == 1: lwall(mb, 0, wl, Z, ZT, (), .95); sch_blocks(mb, R, wl, Z+.2, ZT-.4, 6)
             else:
                 lwall(mb, 0, wl, Z, ZT, [(wl/2, .42, [(Z+.85, Z+1.6)])], 1.02 if k == 0 else .94)
-                sch_win(mb, R, wl/2, .42, Z+.85, Z+1.6, k != 3, .22, .14)
+                sch_win(mb, R, wl/2, .42, Z+.85, Z+1.6, k != 3, .22, .14, inside='lantern')
             lcourse(mb, 0, wl, ZT-.34, ((.14, .12), (.20, .26))); lcourse(mb, 0, wl, Z, ((.20, .08),))
     for x, sx in ((-X, -1), (tx, 1)):
         for y, sy in ((-Y, -1), (-Y+d, 1)): sch_quoins(mb, R, x, y, Z+.2, ZT-.34, sx, sy)
@@ -607,7 +614,7 @@ def arch_copy_hall(R):
     # retro: muro cieco con monofore alte
     with put(mb, X, Y, 0, 180):
         lwall(mb, 0, 2*X, -.3, H, [(X+c, .55, [(2.7, 3.45)]) for c in bays], .9)
-        for c in bays: sch_win(mb, R, X+c, .55, 2.7, 3.45, True, .26, .18)
+        for c in bays: sch_win(mb, R, X+c, .55, 2.7, 3.45, True, .26, .18, inside='lantern')
         for i in range(6): buttress(mb, X-7.5+3*i, 0, .46, ((-.3, 2.2, .55), (2.2, H-.15, .32)))
         lcourse(mb, 0, 2*X, H-.28, ((.14, .12), (.14, .26), (.16, .40)))
         sch_blocks(mb, R, 2*X, .4, 2.4, 30)
@@ -633,7 +640,7 @@ def arch_copy_hall(R):
     for c in (-6.0, -3.0, 0.0, 3.0, 6.0):
         for sill, zs in ((.75, 2.0), (3.0, 3.75)):
             top = arc(c, .40, zs, L3(8, 6, 4))
-            sch_pane(mb, [(x, yb-.03, z) for x, z in [(c-.40, sill), (c+.40, sill)]+top[::-1]], True)
+            sch_pane(mb, [(x, yb-.03, z) for x, z in [(c-.40, sill), (c+.40, sill)]+top[::-1]], False, '#8FB0CC')   # da dentro si vede il cielo, non un lume
             sch_poly(mb, [Vector((x, yb-.06, z)) for x, z in [(c-.42, sill)]+arc(c, .42, zs, L3(8, 6, 4))+[(c+.42, sill), (c-.42, sill)]], .045, SCH_WOOD2)
             sch_bar(mb, (c, yb-.07, sill), (c, yb-.07, zs+.40), .025, SCH_WOOD2); sch_bar(mb, (c-.40, yb-.07, zs), (c+.40, yb-.07, zs), .025, SCH_WOOD2)
     with put(mb, -2.2, yb-.5, 0): ladder_run(mb, R, (0, -.55, 0), (0, .08, 2.6))
@@ -691,7 +698,7 @@ def arch_copy_hall(R):
     for sg in (-1, 1):
         with put(mb, sg*X, 0, 0, 90*sg):
             lwall(mb, -Y, Y, -.3, H, [(c, .55, [(1.0, 2.7)]) for c in (-1.5, 1.5)], .94)
-            for c in (-1.5, 1.5): sch_win(mb, R, c, .55, 1.0, 2.7, True, .28, .18)
+            for c in (-1.5, 1.5): sch_win(mb, R, c, .55, 1.0, 2.7, True, .28, .18, inside='lantern')
             sch_quoins(mb, R, -Y, 0, .3, H-.3, -1, -1); sch_quoins(mb, R, Y, 0, .3, H-.3, 1, -1)
             lbox(mb, -Y, Y, -.09, .02, -.3, .30, .9)
             lcourse(mb, -Y, Y, H-.28, ((.14, .12), (.14, .26), (.16, .40)))

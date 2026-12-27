@@ -511,10 +511,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Stanze vere dietro le finestre
 - **Origine:** inventata qui.
-- **Stato:** in uso a Scrivenhold: palazzi del viale, case e portici del mercato, case di carta e delle lampade, mulino, Cancelleria.
+- **Stato:** in uso a Scrivenhold: palazzi del viale, case e portici del mercato, case di carta e delle lampade, mulino, Cancelleria, archivi a ovest.
 - **Problema:** le finestre accese erano una lastra arancione a filo del muro, tutte uguali; tende e libri vi stavano sopra come figurine.
 - **Come funziona:** il vano buca il muro e dietro c'è una stanza di 70 cm con pareti, soffitto e una cosa che dice chi ci abita (scaffale, scrittoio con candela, quadro e sedia, pianta), poi tende a pieghe, telaio e persiane a stecche. La luce è una cella di 36 px nella mappa di emissione che esiste già: in un verso va dal buio alla luce piena, nell'altro da brace a candela. Ogni vertice sceglie il suo punto, quindi una parete sfuma dal lume all'ombra senza luci in più e senza texture nuove. Lo stato di ogni finestra (lume alto o basso, tenda tirata, spenta, persiana chiusa) viene dal suo posto nel pezzo: è lo stesso a ogni distanza.
-- **Come si usa:** `town_win`, `town_door`, `town_flue`, `town_hoist` in `tools/blender/village_kit/town_windows.py`; la cella è `ROOM` in `light.py`. `palazzo(tipo, 2)` dà una seconda versione dello stesso palazzo. Nelle case comuni `town_small` (cornice di legno o di pietra liscia) o `hold_win` (pietre a spacco, `shut` = colore delle persiane); per gli archi `lopening(..., room=True)`.
+- **Come si usa:** `town_win`, `town_door`, `town_flue`, `town_hoist` in `tools/blender/village_kit/town_windows.py`; la cella è `ROOM` in `light.py`. `palazzo(tipo, 2)` dà una seconda versione dello stesso palazzo. Nelle case comuni `town_small` (cornice di legno o di pietra liscia) o `hold_win` (pietre a spacco, `shut` = colore delle persiane); per gli archi `lopening(..., room=True)`; `sch_win(..., inside=)` per i vetri a losanghe: `room`, `bay` (bovindo: fondo vicino e tenda tirata) o `lantern` (torretta stretta, o muro con una sala già modellata dietro: `hall_glow`, un chiarore che sfuma).
 - **Scartato:** la cella arancione dei vetri (`LITC`) per le stanze: funziona a filo del muro, dove il colore lo dà la luce del giorno, ma dentro un vano in ombra diventa rosa salmone.
 - **Limite:** la stanza è profonda 70 cm e non ha una luce propria: non illumina la strada.
 

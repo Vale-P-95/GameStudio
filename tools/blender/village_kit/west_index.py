@@ -158,7 +158,7 @@ def wix_window(mb, R, a, rf, sill, hw=.55, spring=1.35, sill_floor=False):
         for sg in (-1, 1): lface(mb, [(sg*W, .32, lo), (sg*W, 0, lo), (sg*W, 0, hi), (sg*W, .32, hi)][::-sg], .84, 'yz')
         lface(mb, [(-W, 0, hi), (W, 0, hi), (W, .32, hi), (-W, .32, hi)], 1.1, 'xy'); lface(mb, [(-W, .32, lo), (W, .32, lo), (W, 0, lo), (-W, 0, lo)], .7, 'xy')
         lbox(mb, -W-.05, W+.05, -.10, .02, hi-.02, hi+.10, 1.12)
-        lopening(mb, R, 0, hw, sill, zs, True, .44, .17, False, sill_floor, glow='#D8903E')
+        lopening(mb, R, 0, hw, sill, zs, True, .44, .17, False, sill_floor, room='hall')
         wix_shelves(mb, R, hw-.02, sill, zs, .38)
         if C.lod < 2:
             path = [(-hw, sill)]+arc(0, hw, zs, L3(8, 6, 4))+[(hw, sill)]
@@ -481,7 +481,7 @@ def wix_arch_gate(R):
     for sg in (-1, 1):                                                                        # fianchi e pareti del passaggio
         with put(mb, sg*X, 0, 0, 90*sg):
             lwall(mb, -Y, Y, -.3, top, [(0, .34, [(3.4, 4.5)])], .9)
-            lopening(mb, R, 0, .34, 3.4, 4.5, True, .26, .14, False, False, False, glow='#D8903E')
+            lopening(mb, R, 0, .34, 3.4, 4.5, True, .26, .14, False, False, False, room='hall')
             with put(mb, 0, -.02, 2.35): lst_wall_lantern(mb, R)
             lcourse(mb, -Y, Y, top-.12, ((.14, .12), (.16, .26), (.14, .40))); lcourse(mb, -Y, Y, .34, ((.12, .10),))
         for j in range(7):
@@ -520,7 +520,7 @@ def wix_arch_gate(R):
             wix_wall(mb, R, lambda z: .68, .28, 1.55, [(270, 24, .42, 1.36), (90, 24, .42, 1.36), (0 if sg > 0 else 180, 24, .42, 1.36)], .32)
             for a in (270, 90, 0 if sg > 0 else 180):
                 with put(mb, *wix_pol(.66, a, 0), a+90):
-                    lopening(mb, R, 0, .24, .45, 1.08, True, .20, .10, False, False, False, glow='#E49A45')
+                    lopening(mb, R, 0, .24, .45, 1.08, True, .20, .10, False, False, False, room='hall')
                     lwall(mb, -.30, .30, .40, 1.40, [(0, .24, [(.45, 1.08)])], 1.05)
                     with tint(mb, '#33333C'): lst_bar(mb, (0, .08, .45), (0, .08, 1.32), .014); lst_bar(mb, (-.24, .08, .98), (.24, .08, .98), .012)
             wix_ring(mb, R, .2, .84, 1.55, 1.70, 10, 1.1); wix_ring(mb, R, .2, .94, 1.70, 1.82, 8, 1.14)

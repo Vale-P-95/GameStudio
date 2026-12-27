@@ -33,17 +33,20 @@ def lwall(mb, x0, x1, z0, z1, cols=(), k=1.):
         q(cx-hw, cx+hw, low, z1)
     q(at, x1, z0, z1)
 
+def hall_glow(mb, out, cx, cz, y):
+    """Fondo di un vano senza stanza (androne, nicchia, torretta): sfuma dal lume in (cx, cz) al buio dei bordi."""
+    o, TOWN_WARM[0], c, m = Vector((cx, 0, cz)), .5, len(out), L3(5, 3, 2); at = lambda i, j: (o.x+(out[i % c][0]-o.x)*j/m, y, o.z+(out[i % c][1]-o.z)*j/m)
+    g = lambda p: .08+.48*math.exp(-((Vector((p[0], 0, p[2]))-o).length/1.25)**2)
+    for i in range(c):
+        for j in range(m): q = [at(i, j), at(i, j+1), at(i+1, j+1), at(i+1, j)]; q = q[1:] if j == 0 else q; town_glow(mb, q[::-1], [g(p) for p in q[::-1]], True)
+
 def lopening(mb, R, cx, hw, sill, zs, lit=True, depth=.34, ring=.22, bars=True, door=False, hood=True, glow=None, room=False):
     """Vano ad arco: spallette in ombra, vetro (acceso o spento) sul fondo, piombature, ghiera di conci di calcare, davanzale.
     room = al posto del vetro piatto il telaio con la stanza vera delle finestre dei palazzi (town_windows.py); 'hall' = androne aperto,
     la parete di fondo sfuma dalla lampada in alto al buio dei bordi."""
     n = L3(12, 8, 4); out = [(cx-hw, sill)]+arc(cx, hw, zs, n)+[(cx+hw, sill)]
     for (xa, za), (xb, zb) in zip(out, out[1:]+out[:1]): lface(mb, [(xa, depth, za), (xb, depth, zb), (xb, 0, zb), (xa, 0, za)], .62, 'yz' if abs(xa-xb) < abs(za-zb) else 'xy')
-    if room == 'hall':
-        o, TOWN_WARM[0], c, m = Vector((cx, 0, zs+hw*.25)), .5, len(out), L3(5, 3, 2); at = lambda i, j: (o.x+(out[i % c][0]-o.x)*j/m, depth-.02, o.z+(out[i % c][1]-o.z)*j/m)
-        g = lambda p: .08+.48*math.exp(-((Vector((p[0], 0, p[2]))-o).length/1.25)**2)
-        for i in range(c):
-            for j in range(m): q = [at(i, j), at(i, j+1), at(i+1, j+1), at(i+1, j)]; q = q[1:] if j == 0 else q; town_glow(mb, q[::-1], [g(p) for p in q[::-1]], True)
+    if room == 'hall': hall_glow(mb, out, cx, zs+hw*.25, depth-.02)
     elif room:
         with put(mb, cx, depth-.10, sill): town_win(mb, R, 0, 0, 2*hw-.02, zs+hw-sill-.01, lit, None, 'flat', arch=True, wall=.0, box=False, bare=True)
     else:
@@ -97,7 +100,7 @@ def buttress(mb, x, y, w, stages):
 def archive_front(kind):
     def go(R):
         """Facciata del cortile, passo 8 m, profonda 5,2 m, in calcare: portale ad arco, lesene, due ordini di finestre alte, cornicione e coronamento. a = parapetto (13 m), b = terzo ordine e tetto blu (15,6 m), c = balcone e frontone (12,4 m)."""
-        mb = MB(); X, Y = 4., 2.6; top = {'a': 13.0, 'b': 15.6, 'c': 12.4}[kind]; bays = (-2.55, 0., 2.55)
+        TOWN_SALT[0] = 40+ord(kind); mb = MB(); X, Y = 4., 2.6; top = {'a': 13.0, 'b': 15.6, 'c': 12.4}[kind]; bays = (-2.55, 0., 2.55)
         floors = [(5.0, 7.0), (9.0, 10.7 if kind != 'c' else 10.3)]+([(12.6, 13.9)] if kind == 'b' else [])
         door = {'a': 0., 'b': -2.55, 'c': 2.55}[kind]
         with put(mb, 0, -Y, 0):
@@ -110,9 +113,9 @@ def archive_front(kind):
             for x, _, ops in cols:
                 if x == door:
                     lopening(mb, R, x, 1.0, -.3, 2.3, False, .45, .34, False, True); hold_gate(mb, R, x, 1.0, 2.3, .34, '#5E4030')
-                else: lopening(mb, R, x, .56, *ops[0], R.random() < .7)
+                else: lopening(mb, R, x, .56, *ops[0], R.random() < .7, room=True)
                 for j, (sill, zs) in enumerate(ops[1:]):
-                    lopening(mb, R, x, .56, sill, zs, R.random() < (.85 if j == 0 else .55))
+                    lopening(mb, R, x, .56, sill, zs, R.random() < (.85 if j == 0 else .55), room=True)
             for px in (-3.72, -1.28, 1.28, 3.72):
                 lbox(mb, px-.30, px+.30, -.24, .02, -.3, .75, 1.02); lbox(mb, px-.21, px+.21, -.15, .02, .75, top-.45, 1.07)
                 for z in (4.2, 8.35, top-.75): lbox(mb, px-.30, px+.30, -.26, .02, z, z+.30, 1.15)
@@ -135,14 +138,14 @@ def archive_front(kind):
             with put(mb, x, y, 0, rz):
                 lwall(mb, 0, wl, -.3, top+(.75 if kind in 'ac' else 0), [(wl*(i+.5)/(2 if wl < 6 else 3), .45, [(sill, zs) for sill, zs in floors]) for i in range(2 if wl < 6 else 3)], .9)
                 for i in range(2 if wl < 6 else 3):
-                    for sill, zs in floors: lopening(mb, R, wl*(i+.5)/(2 if wl < 6 else 3), .45, sill, zs, R.random() < .4, .24, .18, C.lod == 0)
+                    for sill, zs in floors: lopening(mb, R, wl*(i+.5)/(2 if wl < 6 else 3), .45, sill, zs, R.random() < .4, .24, .18, C.lod == 0, room=True)
                 lcourse(mb, 0, wl, 4.2, ((.12, .12),)); lcourse(mb, 0, wl, top-.45, ((.16, .16), (.18, .34)))
         lface(mb, [(-X, -Y, top+.04), (X, -Y, top+.04), (X, Y, top+.04), (-X, Y, top+.04)], .7, 'xy')
         if kind == 'b':
             with put(mb, 0, 0, 0): swept_hip(mb, R, X-.1, Y-.1, .35, top-.15, 2.6, 2.4, .06, AROOF, .14, su=.42, sv=.36)
             [pinnacle(mb, sx*(X-.35), -Y+.15, top+.05, .8) for sx in (-1, 1)]
         stack(mb, R, {'a': -2.6, 'b': 2.2, 'c': 2.9}[kind], .9, top, top+1.9, .36, 3)
-        hidden_tuft(mb, R, 0, 1.0)
+        hidden_tuft(mb, R, 0, 1.0); TOWN_SALT[0] = 0
         return mb, [((-X, -Y, -.3), (X, Y, top+1.0))]
     return go
 

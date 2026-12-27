@@ -4,6 +4,7 @@ TOWN_SALT, TOWN_WOOD, TOWN_TRIM = [0], ['#6B4E38'], [None]                      
 TOWN_CLOTH = ('#8E3B34', '#3F5A6B', '#A98A52', '#6A5470', '#4E6650')
 TOWN_BOOKS = ('#8A3A30', '#5C4630', '#A07A42', '#3C4E70', '#B08E58', '#4C6C50', '#D8C79E')
 TOWN_WARM = [.7]                                                                                 # tinta del lume della stanza che si sta costruendo: 0 = brace, 1 = candela
+TOWN_DEEP = [.82]                                                                                 # dove sta la parete di fondo: meno nei bovindi, che hanno il muro alle spalle
 def town_uv(b):
     """Punto della cella delle stanze nella mappa di luce (light.py): b da 0 a 1 va dal buio alla luce piena, cosi' una parete sfuma dal lume all'ombra."""
     b = min(1., max(0., b)); return ((1500+8+56*TOWN_WARM[0])/4096, 1-(1572-5-62*b)/4096)
@@ -16,7 +17,7 @@ def town_warm(mb, f0, b, sides=(1., 1.3, 1.2, .4, .4, 0.)):
     for i in range(f0, len(mb.f)): mb.uv[i] = [town_uv(b*sides[(i-f0) % len(sides)])]*len(mb.f[i])
 def town_room(mb, W, w, h, lamp, what):
     """Stanza dietro la finestra, profonda 70 cm: pareti, soffitto e pavimento presi dalla luce, e una cosa che dice chi ci sta: scaffale, scrittoio o pianta."""
-    X, y0, y1, m = w/2+.15, .12, .82, L3(6, 4, 2); gx, gz = W.uniform(-.5, .5)*w, h*W.uniform(.42, .72)
+    X, y0, y1, m = w/2+.15, .12, TOWN_DEEP[0], L3(6, 4, 2); gx, gz = W.uniform(-.5, .5)*w, h*W.uniform(.42, .72)
     g = lambda x, z, y: lamp*(.12+.88*math.exp(-(((x-gx)/.50)**2+((z-gz)/.80)**2)*.9))*(1-.45*(y1-y)/(y1-y0)); f = lambda *P: town_glow(mb, list(P), [g(*(p[0], p[2], p[1])) for p in P])
     for i in range(m):
         for j in range(m):
@@ -110,9 +111,9 @@ def town_head(mb, w, z, style, d=.12):
         for k in range(n): p, q, u, v = A(k, r), A(k+1, r), A(k+1, r-.08), A(k, r-.08); sv_prism(mb, [(v[0], max(z, v[1])), (u[0], max(z, u[1])), (q[0], max(z, q[1])+.004), (p[0], max(z, p[1])+.004)], -.24, 0, 1.0+.05*(k % 2))
     elif style == 'key':
         sv_prism(mb, [(-.075, z-.20), (.075, z-.20), (.115, z+.07), (-.115, z+.07)], -.19, 0, 1.08, .016)
-def town_win(mb, R, x, z, w=.84, h=1.5, lit=True, shut=None, head='hood', sill=True, arch=False, plain=False, mood=None, grate=False, wall=.05, box=None, bare=False):
+def town_win(mb, R, x, z, w=.84, h=1.5, lit=True, shut=None, head='hood', sill=True, arch=False, plain=False, mood=None, grate=False, wall=.05, box=None, bare=False, bars=True):
     """Finestra di palazzo: vano, telaio a due ante col sopraluce, stanza vera dietro i vetri accesi, tende, persiane a stecche, cornice di pietra.
-    bare = senza cornice: la mette chi chiama, con le sue pietre. lit = in casa c'e' qualcuno; il resto (lume alto o basso, tenda tirata, persiana accostata, fiori) lo decide il posto della finestra."""
+    bare = senza cornice: la mette chi chiama, con le sue pietre. bars = listelli; una funzione se i vetri hanno piombature proprie: la chiama qui, prima che il vano si chiuda. lit = in casa c'e' qualcuno; il resto (lume alto o basso, tenda tirata, persiana accostata, fiori) lo decide il posto della finestra."""
     with put(mb, x, 0, z):
         W = own(mb, w, h, TOWN_SALT[0]); opening(mb, w+.3, h+.2); q = W.random(); wood = TOWN_WOOD[0]; fren = not sill and h > 1.9
         mood = mood or (('bright' if q < .46 else 'low' if q < .72 else 'drawn' if q < .90 else 'half') if lit else ('dark' if q < .55 or not shut else 'closed'))
@@ -136,9 +137,10 @@ def town_win(mb, R, x, z, w=.84, h=1.5, lit=True, shut=None, head='hood', sill=T
             if tr: cut_box(mb, -r+.05, r-.05, .034, .10, tr+.03, .06, 1.08, .010)
             lo = .42 if fren else .05
             if fren: [cut_box(mb, a, b, .062, .10, .42, .37, .92, .012) for a, b in ((-r+.05, -.034), (.034, r-.05))]; [cut_box(mb, a, b, .050, .07, .36, .25, 1.02, .02) for a, b in ((-r+.11, -.09), (.09, r-.11))]
-            hi = (tr-.03 if tr else h-.05); m = max(2, round((hi-lo)/.36)) if C.lod < 2 else 1
+            hi = (tr-.03 if tr else h-.05); m = max(2, round((hi-lo)/.36)) if C.lod < 2 and bars is True else 1
             for i in range(1, m): cut_box(mb, -r+.05, r-.05, .066, .10, lerp(lo, hi, i/m)+.011, .022, 1., .004)
             if arch: [sv_bar(mb, (0, hs), ((r-.05)*math.cos(a), hs+(r-.05)*math.sin(a)), .03, .022, .083) for a in (math.pi*.25, math.pi*.75)]
+        if callable(bars): bars()
         if grate:                                                                                # inferriata del piano terra
             for i in range(4): p = lerp(-r+.10, r-.10, i/3); rod(mb, R, (p, -wall-.03, -.01), (p, -wall-.03, h+.01), .013)
             for v in (h*.28, h*.72): rod(mb, R, (-r-.05, -wall-.03, v), (r+.05, -wall-.03, v), .015)

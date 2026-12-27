@@ -142,4 +142,5 @@ La camera di ogni tavola è stata ricavata dai conti di prospettiva e non si cam
 
 Modelli nuovi in `tools/blender/village_kit/late_scriven.py`.
 - **Attacco al suolo (27/12/2026):** ogni muro porta al piede lo sporco della strada, a chiazze irregolari lungo il muro: la città è usata, non appena posata.
+- **Finestre degli archivi a ovest (27/12/2026):** ogni casa degli studiosi dice chi ci abita da ciò che si vede dietro i vetri; nelle facciate dell'archivio dominano scaffali, scrittoi e tende tirate.
 - **Finestre del mercato (27/12/2026):** le case attorno alla piazza hanno la stanza vera dietro i vetri, come i palazzi del viale, ma restano case di bottega: cornici di pietre a spacco, finestre più alte (0,66 x 1,12 m), persiane blu nella casa d'angolo, verdi nell'ala col portone, rosse in quella con l'abbaino. Così le ali ripetute si distinguono senza cambiare pianta né collisioni.

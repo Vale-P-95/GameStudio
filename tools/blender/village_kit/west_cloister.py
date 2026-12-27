@@ -183,7 +183,7 @@ def wc_bay(kind):
             wc_cushion(mb, R, -1.40, .84, .50, .62, .42, '#96302C'); wc_cushion(mb, R, -.62, .84, .50, .55, .42, '#3E5478')
             wc_book(mb, R, -.98, .76, .50, rz=14); wc_book(mb, R, -.99, .77, .55, .20, .15, .045, -8)
             with put(mb, -1.0, 1.09, 0):                                                          # nicchia con lume
-                with tint(mb, '#FFC45C'), fired(True): mb.add([(x_, 0, z_) for x_, z_ in ((-.26, 1.35), (.26, 1.35))]+[(x_, 0, z_) for x_, z_ in arc(0, .26, 1.80, 8)[::-1]], [tuple(range(11))], [uv(LITC, .5, .35)]*11, [.55]*11, smooth=False)
+                hall_glow(mb, [(-.26, 1.35)]+arc(0, .26, 1.80, 8)+[(.26, 1.35)], -.06, 1.62, -.015)
                 wc_voussoirs(mb, 0, .26, 1.80, .12, .10, 1.1, L3(9, 7, 5))
                 for sg in (-1, 1): lbox(mb, sg*.32-.06, sg*.32+.06, -.10, .02, 1.35, 1.80, 1.08)
                 lbox(mb, -.44, .44, -.20, .02, 1.23, 1.35, 1.16)
