@@ -1,6 +1,6 @@
 # Studio della luce al porto di The Narrows (27/12/2026)
 
-**Stato: generata il 27/12/2026 alle 18:33 UTC, dopo il "Procedi" di Valerio; in attesa del suo parere.** Job `76a2a7f1-d1ac-481d-a248-372c8e5b94a9`, 3,25 crediti, saldo 156,67, originale in `/mnt/project-files/porto-narrows/luce-sei-ore.png`. Valerio (18:31 UTC): «A partire da questa tavola, farei uno studio della luce, per scegliere gli effetti migliori, anche in funzione dell'ora del giorno». La base è il [secondo giro del porto medievale](porto-narrows-medievale-2026-12-27.md), job `737d7847-5c7e-42a4-b74c-2e41745bff99`.
+**Stato: generata il 27/12/2026 alle 18:33 UTC, dopo il "Procedi" di Valerio.** Valerio (18:38 UTC) approva cinque luci e chiede un mezzogiorno più vivo. Job `76a2a7f1-d1ac-481d-a248-372c8e5b94a9`, 3,25 crediti, saldo 156,67, originale in `/mnt/project-files/porto-narrows/luce-sei-ore.png`. Valerio (18:31 UTC): «A partire da questa tavola, farei uno studio della luce, per scegliere gli effetti migliori, anche in funzione dell'ora del giorno». La base è il [secondo giro del porto medievale](porto-narrows-medievale-2026-12-27.md), job `737d7847-5c7e-42a4-b74c-2e41745bff99`.
 
 ## Una regola sola per il sole
 
@@ -68,3 +68,7 @@ Edifici uguali in tutti i riquadri, luci calde solo da fonti vere, percorso legg
 - **Mezzogiorno:** ombre delle nuvole poco visibili.
 - **Di giorno** il fuoco della torre resta acceso in tutti i riquadri: nel gioco si spegne, la legna serve di notte e nella foschia.
 - **Mareggiata:** barca sulla sabbia e vela stesa vanno messe al riparo.
+
+## Mezzogiorno più vivo
+
+Valerio: «Mezzogiorno userei una luce un po' più viva e vivace per non rendere il gioco troppo cupo e scuro». Il riquadro è stato corretto a mano, senza crediti: luminosità media da 0,45 a 0,60, ombre aperte, pietra e legno più caldi, mare e cielo più saturi, nessun bianco bruciato (meno dello 0,01% dei pixel). È l'obiettivo da raggiungere in Godot, con sole più forte, più luce dal cielo e meno foschia grigia: nessun costo sulla scheda video. Non serve rifare la tavola.

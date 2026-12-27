@@ -88,6 +88,8 @@ Hub e momenti speciali: **Archive** (prologo) in carta e seppia quasi monocromi,
 
 ### Luce e atmosfera
 
+**Mai cupo (D-074, 27/12/2026):** di giorno luce viva, ombre aperte e colori pieni. Il buio resta a notte e mareggiata, e anche lì il percorso si legge sempre. Vale per tavole, preset di luce e materiali.
+
 - Una luce direzionale con ombre (2 cascate in Godot, che ne offre 1, 2 o 4; 2048), cielo che fa da riempimento, ombre colorate di freddo e luci di caldo.
 - Ombreggiatura a rampa morbida a tre toni, non a due: serve alla grana carta.
 - Rim light dorato sulle creature (fresnel), intensità legata al valore di pagina: più intera, più calda.
