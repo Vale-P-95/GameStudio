@@ -77,6 +77,9 @@ func _init(villager: Villager) -> void:
 	name = "WorkSounds"
 	bus = &"SFX"
 	unit_size = 4.0
+	# The work of the people is heard under Wren's own steps, however close.
+	volume_db = LandSpot.BEHIND_DB
+	max_db = LandSpot.CEILING_DB
 	max_distance = 40.0
 	# A long stroke ends on its own while the next one begins.
 	max_polyphony = 2

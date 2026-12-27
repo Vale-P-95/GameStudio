@@ -55,6 +55,7 @@ Il tema di terra ha il colore della palude; i motivi delle creature si aggiungon
 - **Bus:** `Master ← Music ← MusicDuck`, `SFX`, `Ambience`, `UI`, `Voice`. Cursori in decibel con curva al quadrato, muto a zero. Nessun suono su Master.
 - **Loudness:** circa -24 LUFS integrati (±2) per PC e TV, true peak non oltre -1 dBTP. Misura su una cattura di 2-5 minuti di partita con `ffmpeg ebur128`.
 - **Prima misura (21/12/2026):** tre catture di 45 secondi nel campo di prova, una per creatura, con tema e palude. Prima: hodag -18,9, Kappa -21,6 (tranquillo), Tarantasio -18,6 LUFS. Dopo aver abbassato tema, palude e versi di 4 dB (7 per il Tarantasio): -23,0, -23,8 (in lotta) e -22,0 LUFS, picco massimo -1,6 dBFS. Mancano passi, colpi e voce: quando arrivano, si rimisura su una partita di 2-5 minuti.
+- **Ambiente sotto tutto (27/12/2026, dopo la prova di Valerio nel gioco):** la bus Ambience ha un taglio di -6 dB (`Trim`), il letto di ogni terra suona a -9 dB, nessun punto sonoro supera -6 dB (`LandSpot.CEILING_DB`) e i suoni singoli stanno 4 dB più indietro e riposano il doppio. Lo stesso tetto vale per mestieri degli abitanti e animali piccoli.
 - **Ducking:** la musica scende quando parla la voce. Compressore con sidechain sulla bus Voice, rilascio 300-500 ms.
 - **Musica adattiva:** `AudioStreamInteractive` con file Ogg Vorbis (solo Ogg e MP3 portano `bpm` e `bar_beats`) e stati esplorazione, studio, combattimento.
 - **Effetti ripetuti:** `AudioStreamRandomizer` con 3-4 take e variazione di tono di circa un semitono.
