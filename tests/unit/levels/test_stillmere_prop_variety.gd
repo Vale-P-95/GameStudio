@@ -36,3 +36,31 @@ func test_the_house_with_a_flue_smokes_at_its_mouth() -> void:
 	var smokes := house.find_children("*", "GPUParticles3D", false, false)
 	assert_int(smokes.size()).is_equal(1)
 	assert_float((smokes[0] as Node3D).position.y).is_greater(8.0)
+
+
+func test_the_houses_wear_the_surfaces_of_the_kit() -> void:
+	var house: StaticBody3D = auto_free(StillmereLevels.single("marsh_house_two"))
+	var kit := 0
+	for part: MeshInstance3D in house.find_children("*", "MeshInstance3D", true, false):
+		for i in part.mesh.get_surface_count():
+			var paint := part.get_active_material(i)
+			if paint != null and paint.resource_name == KitLibrary.SOLID_MATERIAL:
+				assert_object(paint).is_instanceof(ShaderMaterial)
+				kit += 1
+	assert_int(kit).is_greater(0)
+
+
+func test_a_worn_rock_keeps_its_own_drawing() -> void:
+	var mesh := KitLibrary.mesh("marsh_crag", 0)
+	# Every shade of wear, on places that differ.
+	for step in 12:
+		var body: Node3D = auto_free(Node3D.new())
+		var part := MeshInstance3D.new()
+		part.mesh = mesh
+		body.add_child(part)
+		PropVariety.weather(body, "marsh_crag", Vector3(step * 3.7, 0.0, step * 1.9))
+		for i in mesh.get_surface_count():
+			var before := mesh.surface_get_material(i) as ShaderMaterial
+			if before != null and before.resource_name == KitLibrary.SOLID_MATERIAL:
+				var worn := part.get_active_material(i) as ShaderMaterial
+				assert_object(worn.shader).is_same(before.shader)

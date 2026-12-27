@@ -200,6 +200,7 @@ static func _mesh(piece: String, level: int) -> Mesh:
 	var key := piece + LODS[level]
 	if not _meshes.has(key):
 		_meshes[key] = LandDressing.mesh_from_scene("%s%s/%s.glb" % [DIR, piece, key])
+		KitLibrary.dress(_meshes[key], piece)
 	return _meshes[key]
 
 

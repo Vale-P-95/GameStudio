@@ -57,6 +57,7 @@ varying flat float stone_shift;
 varying vec3 ground_at;
 varying float facing_up;
 varying vec3 local_at;
+varying vec3 local_up;
 varying flat float foot_y;
 
 float hash(vec2 p) {
@@ -75,6 +76,7 @@ float noise(vec2 p) {
 
 void vertex() {
 	local_at = VERTEX;
+	local_up = NORMAL;
 	foot_y = MODEL_MATRIX[3].y;
 #ifdef KIT_SWAY
 	kit_sway(VERTEX, NORMAL, MODEL_MATRIX, TIME);
@@ -95,6 +97,14 @@ void fragment() {
 	vec2 ddx = dFdx(UV);
 	vec2 ddy = dFdy(UV);
 	float sunlit = 1.0;
+	vec2 drawn = UV;
+	vec3 right;
+	vec3 rise;
+	if (kit_lay_again(local_at, local_up, VERTEX, NORMAL, drawn, ddx, ddy, right, rise)) {
+		at = drawn;
+		TANGENT = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(right, 0.0)).xyz);
+		BINORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(rise, 0.0)).xyz);
+	}
 	float share = volume * (1.0 - smoothstep(volume_from, volume_to, length(VERTEX)));
 	if (share > 0.0) {
 		vec3 to_sun = (VIEW_MATRIX * vec4(sun_glint.xyz, 0.0)).xyz;
@@ -115,9 +125,9 @@ void fragment() {
 	if (near > 0.0) {
 		// pixel of the 4096 atlas: wood strips above 1024, stone to 2048, plaster and turf to
 		// 3072, then thatch on the left and the small cells on the right
-		vec2 px = UV * 4096.0;
-		vec2 dx = dFdx(px);
-		vec2 dy = dFdy(px);
+		vec2 px = drawn * 4096.0;
+		vec2 dx = ddx * 4096.0;
+		vec2 dy = ddy * 4096.0;
 		bool wood = px.y < 1024.0 || (px.y >= 3072.0 && px.y < 3584.0 && px.x >= 2048.0 && px.x < 3072.0);
 		bool straw = (px.y >= 3072.0 && px.x < 2048.0) || (px.y >= 2048.0 && px.y < 3072.0 && px.x >= 2048.0);
 		bool plain = px.y >= 3584.0 && px.x >= 2560.0;  // shadow, blades and glass stay smooth

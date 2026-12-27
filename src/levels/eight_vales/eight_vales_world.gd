@@ -81,6 +81,20 @@ const KIT_ROCKS: Array[String] = [
 	"mountain_gorge_rock_a", "mountain_gorge_rock_b", "mountain_ford_stone"
 ]
 const KIT_ROCK_TINT := Color(0.95, 1.05, 1.24)
+## The boulders wear the slabs of the wall itself: the atlas has no drawing for a natural rock.
+## Their light and dark stay the ones painted on the mesh, without its brown.
+const SLATE_ROCKS: Array[String] = ["mountain_gorge_rock_a", "mountain_gorge_rock_b"]
+const SLATE_LOOK := {
+	"stone": "#EDF2FF",
+	"deep": "#B9BEDC",
+	"dust": "#A9A58C",
+	"moss": "#B4C46A",
+	"library": "vales_cliff",
+	"library_metres": 2.4,
+	"library_depth": 0.16,
+	"library_grow": 0.5,
+	"library_hue": 0.35
+}
 ## Water of the vale: jade in the pool, clear and quick in the stream.
 const POOL_LOOK := {
 	"deep_color": Color("#04697E"),
@@ -344,6 +358,10 @@ func _build_level_content() -> void:
 ## The kit keeps one mesh per piece for the whole game, and the Narrows use the same rocks: they
 ## get their own paint back when this land is left.
 func _turn_kit_rocks_to_slate() -> void:
+	var slate := LandDressing.stone_material(SLATE_LOOK)
+	slate.resource_name = KitLibrary.SOLID_MATERIAL
+	slate.set_shader_parameter("lichen", 0.0)
+	slate.set_shader_parameter("painted_hue", 0.0)
 	for piece in KIT_ROCKS:
 		for level in KitLibrary.LOD_SUFFIXES.size():
 			var mesh := KitLibrary.mesh(piece, level)
@@ -353,7 +371,9 @@ func _turn_kit_rocks_to_slate() -> void:
 				var paint := mesh.surface_get_material(i) as ShaderMaterial
 				if paint != null and paint.resource_name == KitLibrary.SOLID_MATERIAL:
 					_kit_paint[mesh] = [i, paint]
-					mesh.surface_set_material(i, KitSurface.tinted(paint, KIT_ROCK_TINT))
+					var carved := piece in SLATE_ROCKS
+					var worn := slate if carved else KitSurface.tinted(paint, KIT_ROCK_TINT)
+					mesh.surface_set_material(i, worn)
 
 
 func _exit_tree() -> void:

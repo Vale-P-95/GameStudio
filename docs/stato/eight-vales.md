@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Massi (27/12):** i 47 massi del kit erano coni con la muratura stirata; vestono le lastre di ardesia delle pareti (`SLATE_ROCKS`) ([tecnica](../TECNICHE.md#pietra-stirata-ridisegnata-dalla-forma)).
 - **Collaudo a piedi (26/12):** le aiuole del tè ora fermano Wren, l'arco fasciato sta sul piano fra le due scarpate invece che sul bordo, la cassa del ponte rosso non sfiora più il sentiero.
 - **Superfici con volume (26/12):** intonaco avorio e pietra di campo; pareti di ardesia, muretti e sassi con strati veri, fango delle risaie. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Montagne (26/12):** due cime alte 31 gradi riempivano il cielo a destra del borgo come un muro grigio. Ora fra 17 e 28 gradi di bussola la catena si abbassa e le cime stanno staccate, con cielo e cumuli attorno; oltre i 32 gradi risale, con una vetta innevata sopra le risaie. Prima e dopo: `production/qa/evidence/environments/eight-vales-montagne-2026-12-26.jpg`.

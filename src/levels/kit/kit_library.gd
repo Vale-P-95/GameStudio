@@ -86,6 +86,42 @@ const FLOE_BLUFF_ROCK := {
 	"library_grow": 0.0,
 	"library_hue": 0.15
 }
+## Rocks shaped by nature that were painted with the masonry of the atlas, stretched over the
+## boulder: they wear a rock of the library of their land, with no seams and breaks of their own.
+## Light and dark stay the ones painted on the mesh, with little of its brown.
+const ERRATIC := {
+	"stone": "#DDE3F2",
+	"deep": "#AEB5CC",
+	"dust": "#8E8468",
+	"moss": "#B4C46A",
+	"library": "stillmere_grey_erratic",
+	"library_metres": 2.6,
+	"library_depth": 0.14,
+	"library_grow": 0.5,
+	"library_hue": 0.35
+}
+const FIELD_ROCK := {
+	"stone": "#A87A52",
+	"deep": "#7C5843",
+	"dust": "#CDB993",
+	"library": "hollow_sandstone",
+	"library_metres": 2.4,
+	"library_depth": 0.12,
+	"library_grow": 0.5,
+	"library_hue": 0.35
+}
+const ROCK_PAINTED_HUE := 0.12
+## Rows of the atlas (0..1) with stone, plaster and turf: above them timber, below straw and rope.
+const STONE_ROWS := Vector2(0.25, 0.75)
+const CARVED_META := &"carved"
+const NATURAL_ROCKS: Dictionary[String, Dictionary] = {
+	"marsh_crag": ERRATIC,
+	"marsh_menhir": ERRATIC,
+	"marsh_islet_a": ERRATIC,
+	"marsh_islet_b": ERRATIC,
+	"field_rocks": FIELD_ROCK,
+	"balanced_rock": FIELD_ROCK
+}
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
 ## Trunks and limbs of the village trees that wear a bark of tools/art/bark: the name follows.
@@ -156,6 +192,7 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	_add_floe_surfaces(found)
 	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
 	_carve(found, BLUFF_MATERIAL, FLOE_BLUFF_ROCK, 0.12)
+	_carve_natural(found, piece)
 	_lay_floe_snow(found, SNOW_MATERIAL)
 	if FLOE_SNOWY.any(piece.begins_with):
 		_lay_floe_snow(found, LEAF_MATERIAL)
@@ -169,6 +206,13 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	KitSway.dress(found, piece)
 	_meshes[key] = found
 	return found
+
+
+## The same surfaces as mesh() for a piece placed as a scene of its own: the atlas of its land with
+## grain and relief, or a rock of the library. The materials go on the shared mesh, once.
+static func dress(target: Mesh, piece: String) -> void:
+	_add_grain(target, ATLAS_LANDS.get(piece.get_slice("_", 0), ""))
+	_carve_natural(target, piece)
 
 
 static func _folder(piece: String) -> String:
@@ -311,13 +355,59 @@ static func _carve(target: Mesh, label: String, look: Dictionary, hue := 1.0) ->
 		var plain := target.surface_get_material(i)
 		if plain == null or plain.resource_name != label:
 			continue
-		if not _carved.has(look):
-			var rock := LandDressing.stone_material(look)
-			rock.resource_name = label
-			rock.set_shader_parameter("lichen", 0.0)
-			rock.set_shader_parameter("painted_hue", hue)
-			_carved[look] = rock
-		target.surface_set_material(i, _carved[look])
+		target.surface_set_material(i, _rock_material(label, look, hue))
+
+
+static func _rock_material(label: String, look: Dictionary, hue: float) -> ShaderMaterial:
+	if not _carved.has(look):
+		var rock := LandDressing.stone_material(look)
+		rock.resource_name = label
+		rock.set_shader_parameter("lichen", 0.0)
+		rock.set_shader_parameter("painted_hue", hue)
+		_carved[look] = rock
+	return _carved[look]
+
+
+## The stone of a natural rock on a surface of its own that wears the library; the ropes, poles and
+## planks tied to it keep the kit.
+static func _carve_natural(target: Mesh, piece: String) -> void:
+	var whole := target as ArrayMesh
+	if whole == null or not NATURAL_ROCKS.has(piece) or whole.has_meta(CARVED_META):
+		return
+	whole.set_meta(CARVED_META, true)
+	var made := []
+	for i in whole.get_surface_count():
+		var paint := whole.surface_get_material(i)
+		var arrays := whole.surface_get_arrays(i)
+		if paint == null or paint.resource_name != SOLID_MATERIAL:
+			made.append([arrays, paint])
+			continue
+		var parts := _stone_and_rest(arrays)
+		if not parts[1].is_empty():
+			var rest := arrays.duplicate()
+			rest[Mesh.ARRAY_INDEX] = parts[1]
+			made.append([rest, paint])
+		arrays[Mesh.ARRAY_INDEX] = parts[0]
+		made.append(
+			[arrays, _rock_material(SOLID_MATERIAL, NATURAL_ROCKS[piece], ROCK_PAINTED_HUE)]
+		)
+	whole.clear_surfaces()
+	for part: Array in made:
+		whole.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, part[0])
+		whole.surface_set_material(whole.get_surface_count() - 1, part[1])
+
+
+## Triangles of a kit surface as [on the stone and earth of the atlas, on its other zones].
+static func _stone_and_rest(arrays: Array) -> Array[PackedInt32Array]:
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var stone := PackedInt32Array()
+	var rest := PackedInt32Array()
+	for t in range(0, indices.size(), 3):
+		var drawn := (uvs[indices[t]].y + uvs[indices[t + 1]].y + uvs[indices[t + 2]].y) / 3.0
+		var into := stone if drawn >= STONE_ROWS.x and drawn < STONE_ROWS.y else rest
+		into.append_array(indices.slice(t, t + 3))
+	return [stone, rest]
 
 
 ## The crust on the ice plates: the snow of the ground, laid from above, over the shades painted

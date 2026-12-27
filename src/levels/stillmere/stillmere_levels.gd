@@ -385,6 +385,7 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 		model.position.y = float(entry["lift"])
 		for node in model.find_children("*", "MeshInstance3D", true, false):
 			var mesh := node as MeshInstance3D
+			KitLibrary.dress(mesh.mesh, piece)
 			mesh.visibility_range_begin = LOD_RANGES[level]
 			parts.append(mesh)
 			if level + 1 < LOD_RANGES.size():
@@ -411,6 +412,8 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			leaf.position = Vector3(float(door["x"]), float(door["y"]), float(door["z"])) * scale
 			leaf.rotation_degrees.y = float(door["yaw"])
 			leaf.scale = scale
+			for node in leaf.find_children("*", "MeshInstance3D", true, false):
+				KitLibrary.dress((node as MeshInstance3D).mesh, piece)
 			body.add_child(leaf)
 	var stops: bool = bool(entry["solid"]) and not WALKED_OVER.has(piece)
 	if stops and BOXED.has(piece):

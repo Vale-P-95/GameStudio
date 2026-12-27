@@ -97,18 +97,35 @@ static func weather(body: Node3D, piece: String, at: Vector3) -> void:
 		if part.mesh == null:
 			continue
 		for i in part.mesh.get_surface_count():
-			var source := part.get_active_material(i) as BaseMaterial3D
-			if source != null:
+			var source := part.get_active_material(i)
+			if source is BaseMaterial3D or _is_stone_or_kit(source):
 				part.set_surface_override_material(i, _weathered(source, shade))
 
 
-static func _weathered(source: BaseMaterial3D, shade: int) -> Material:
+static func _is_stone_or_kit(material: Material) -> bool:
+	return material is ShaderMaterial and material.resource_name == KitLibrary.SOLID_MATERIAL
+
+
+static func _weathered(source: Material, shade: int) -> Material:
 	var key := "%d/%d" % [source.get_instance_id(), shade]
 	if not _copies.has(key):
-		var copy := source.duplicate() as BaseMaterial3D
-		copy.albedo_color = source.albedo_color * WEAR[shade]
-		_copies[key] = copy
+		_copies[key] = _tinted(source, WEAR[shade])
 	return _copies[key]
+
+
+static func _tinted(source: Material, wear: Color) -> Material:
+	var plain := source as BaseMaterial3D
+	if plain != null:
+		var copy := plain.duplicate() as BaseMaterial3D
+		copy.albedo_color = plain.albedo_color * wear
+		return copy
+	var painted := source as ShaderMaterial
+	if painted.shader != LandDressing.STONE_SHADER:
+		return KitSurface.tinted(painted, wear)
+	var rock := painted.duplicate() as ShaderMaterial
+	for part: String in ["stone_color", "deep_color"]:
+		rock.set_shader_parameter(part, (painted.get_shader_parameter(part) as Color) * wear)
+	return rock
 
 
 ## 0-1, the same every time for the same place and question.
