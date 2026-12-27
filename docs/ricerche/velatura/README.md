@@ -53,6 +53,11 @@ quota di cielo scoperto: 0 è identico alla risposta giusta. "Adattato" toglie l
 - Una rete doppia (33 mila numeri) non fa meglio: 0,069 contro 0,067. Teniamo la piccola.
 - Godot e PyTorch danno gli stessi numeri: differenza media 0,002 su 12 vedute.
 
+**Tremolio camminando** (tre vedute, sei passi di 4 cm, stessi punti del mondo): l'ombra cambia in media di 2,0, 2,9 e 6,2
+su 255, contro 4,4, 5,3 e 9,0 di `SkyShade`. Il caso peggiore è sotto un albero.
+
+[Confronto a immagini](../../../production/qa/evidence/velatura/confronto.jpg): oggi, `SkyShade`, Velatura, nel borgo mai visto.
+
 `SkyShade` resta più ricca nei dettagli minuti (paglia, bordi sottili), ma scurisce anche dove il cielo si vede bene.
 
 ## Millisecondi: ancora da misurare
@@ -90,6 +95,7 @@ La terza è un lavoro a parte. Prima si misura FSR 1: se basta quello, la rete n
 
 - Provata in una terra sola, su zone di 80 metri. Oltre il bordo della griglia usa un valore fisso.
 - La griglia così com'è pesa 3,2 MB di memoria video per ettaro. Per terre intere va compressa: numeri a 8 bit e strati che seguono il suolo la portano a meno di 1 MB per ettaro (conto, non provato).
+- Oltre alla griglia servono circa 22 MB di immagini di lavoro a 1080p; 18 li usa anche `SkyShade`. È un conto, non una misura.
 - La griglia non sa di porte che si aprono, paesani e Wren: quelle ombre le mette solo la rete.
 - La rete è allenata per 1080p. In QHD i punti sono più fitti: da provare.
 - L'erba è trattata come il suolo su cui sta, per non farla tremolare.
