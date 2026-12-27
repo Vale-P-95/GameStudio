@@ -633,3 +633,7 @@ Immagine: `production/qa/evidence/environments/stillmere-tavola-2026-12-26.jpg`.
 - **Pontili**: pochi pali sottili sotto il filo delle assi, uno solo più alto per ormeggiare. Il pezzo in (-131,3; 75) è girato di 225° perché quel palo non stia nel passaggio verso la torre.
 - **Scafi neri**: fasciame, chiglia curva e apertura ad arco con dentro la casa. **Case**: canne con spiovente irregolare, intonaco chiaro, legni verde acqua. **Affumicatoio**: piano alto tondo tutto finestre, tetto di canne, camino a lanterna.
 - **Canne**: solo a ciuffi ai bordi; il centro dell'acqua resta libero per le barche e i riflessi, come nella tavola.
+
+## Strade (27 dicembre 2026)
+
+Profilo dei sentieri: dosso al centro alla quota del terreno, canaletta fino a 18 cm sotto il bordo del prato, solchi a 80 cm dal centro solo sulla strada; la palude rosicchia i bordi (`MARSH_RAGGED` 1,9). Il profilo è solo disegnato, non cambia heightmap né collisioni: dati nel blocco `roads` del file dressing, tecnica in `docs/TECNICHE.md` ("Strade con spessore").

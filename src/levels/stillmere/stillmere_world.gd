@@ -70,6 +70,8 @@ const MARSH_PATHS := {
 	"shortcut": [0.45, 1.2],
 }
 const LAYER_BANK := 2
+## The marsh gnaws at its paths: here a cart passes, there only feet.
+const MARSH_RAGGED := 1.9
 const MARSH_UV_SCALE := 0.12
 ## The painted mud is redder than the banks of the concepts, and the wet one so dark that a path
 ## reads as a black ribbon.
@@ -154,6 +156,7 @@ func _init() -> void:
 	if get_script() == StillmereWorld:
 		ground_plate = "stillmere"
 		ground = MarshGround.new()
+		ground.path_ragged = MARSH_RAGGED
 	ground.painted_paths = MARSH_PATHS
 	ground.path_layer = LAYER_BANK
 
@@ -194,6 +197,7 @@ func _ready() -> void:
 	if lighting != null:
 		apply_preset(start_preset)
 	_build_atmosphere()
+	ground.cut_roads()
 	add_child(DrawDistance.new())
 	add_child(LevelBlend.new())
 	add_child(PaintWarmup.new())

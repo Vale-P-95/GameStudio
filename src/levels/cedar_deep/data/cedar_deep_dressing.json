@@ -3,7 +3,7 @@
   "seed": 777,
   "clearings": {"C09a": 58, "C07e": 20, "C11d": 10},
   "patches": {"metres": 26, "strength": 1.0, "saturation": 0.66, "zone_strength": 0.0, "bare": 0.6, "bare_color": "#4B4238", "gold": [0.92, 0.97, 0.88], "olive": [0.8, 0.92, 0.74], "sienna": [0.82, 0.84, 0.84]},
-  "ground": {"meadow_color": "#4A5A2C", "meadow_from_to": [45, 120], "meadow_strength": 0.4, "blend_sharpness": 0.6, "relief": 1.0},
+  "ground": {"meadow_color": "#4A5A2C", "meadow_from_to": [45, 120], "meadow_strength": 0.4, "blend_sharpness": 0.6, "relief": 1.0, "roads": {"over": [1, 2, 3, 4, 5], "depth": 0.14, "rut": 0.07, "metres": 3.0, "pools": 0.5}},
   "grass_rings": [
     {"litter": true, "seed": 77, "cell": 5, "reach": 4, "per_cell": 52, "scale": [0.8, 1.7], "kinds": ["needles", "duff", "needles", "duff", "cones", "twigs", "needles", "needles", "cones", "pebbles", "duff"], "fade_out": [15, 21], "colours": {"stone": "#77768A", "wood": "#7A482C", "straw": "#A2582C", "leaf": "#7C3E22"}},
     {"seed": 777, "cell": 5, "reach": 3, "per_cell": 34, "scale": [0.7, 1.2], "clump_metres": 9, "kinds": ["moss", "dry", "moss", "ferns_small", "moss", "fern", "dry", "ferns_small", "fern"], "fade_out": [13, 18], "freshness": 0.4, "sway": 0.06, "colours": {"root": "#22301F", "body": "#39552F", "tip": "#75893F", "fresh": "#2F5238", "ear": "#98A058"}},

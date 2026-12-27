@@ -16,6 +16,9 @@ const SHORE := 0.12
 ## Side (m) of the cells that know where a brook runs.
 const WET_CELL := 0.5
 
+## Where a road with relief breaks off, as a share of the soft border of its paint.
+const EDGE_IN_SOFT := 0.45
+
 ## Reeds stand between these heights over the water (m), densest between the inner two.
 const REED_BAND: Array[float] = [-0.75, -0.35, 0.18, 0.42]
 
@@ -364,5 +367,24 @@ func _meadow_map() -> MeadowMap:
 
 
 func _road_map() -> Image:
-	var lines := _painted_lines().map(func(line: Array) -> Array: return [line[0], line[1][0]])
-	return RoadMap.build(cart_roads + lines, _layout.terrain_size())
+	if _road_look().is_empty():
+		var lines := _painted_lines().map(func(line: Array) -> Array: return [line[0], line[1][0]])
+		return RoadMap.build(cart_roads + lines, _layout.terrain_size())
+	# The cut edge of a road runs where its paint, and with it the bare earth, is half gone.
+	var cut := _painted_lines().map(
+		func(line: Array) -> Array: return [line[0], line[1][0] + line[1][1] * EDGE_IN_SOFT]
+	)
+	var sway := func(x: float, z: float, half: float) -> float:
+		return wear.get_noise_2d(x, z) * minf(half * 0.45, 1.6) * path_ragged
+	return RoadMap.build(cart_roads + cut, _layout.terrain_size(), sway)
+
+
+## `roads` block of the painted ground, empty when its roads are flat paint (RoadRelief).
+func _road_look() -> Dictionary:
+	return _rules.get("ground", {}).get("roads", {})
+
+
+## Gives the roads their edges and ruts, when the land asks for them. Call after every other
+## change to the shader of the ground.
+func cut_roads() -> void:
+	RoadRelief.apply(_terrain, _road_look(), path_layer)

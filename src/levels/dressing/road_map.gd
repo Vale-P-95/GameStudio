@@ -7,8 +7,9 @@ extends RefCounted
 const REACH := 8.0
 
 
-## `lines`: a list of [points, half width (m)], points being [x, z] pairs around the origin.
-static func build(lines: Array, land_size: float) -> Image:
+## `lines`: a list of [points, half width (m)], points being [x, z] pairs around the origin. With a
+## `sway`, a Callable(x, z, half width) -> float, the road is that much narrower at a point (m).
+static func build(lines: Array, land_size: float, sway := Callable()) -> Image:
 	var side := int(land_size)
 	var image := Image.create_empty(side, side, false, Image.FORMAT_RGH)
 	image.fill(Color(1.0, 0.0, 0.0))
@@ -18,11 +19,13 @@ static func build(lines: Array, land_size: float) -> Image:
 		for i in points.size() - 1:
 			var a := Vector2(float(points[i][0]), float(points[i][1]))
 			var b := Vector2(float(points[i + 1][0]), float(points[i + 1][1]))
-			_draw_stretch(image, a, b, half / REACH)
+			_draw_stretch(image, a, b, half, sway)
 	return image
 
 
-static func _draw_stretch(image: Image, a: Vector2, b: Vector2, wide: float) -> void:
+static func _draw_stretch(
+	image: Image, a: Vector2, b: Vector2, half: float, sway: Callable
+) -> void:
 	var middle := Vector2(image.get_size()) * 0.5
 	var low := (a.min(b) - Vector2.ONE * REACH + middle).floor().clamp(
 		Vector2.ZERO, Vector2(image.get_size() - Vector2i.ONE)
@@ -35,4 +38,7 @@ static func _draw_stretch(image: Image, a: Vector2, b: Vector2, wide: float) -> 
 			var at := Vector2(x + 0.5, y + 0.5) - middle
 			var away := at.distance_to(Geometry2D.get_closest_point_to_segment(at, a, b)) / REACH
 			if away < image.get_pixel(x, y).r:
-				image.set_pixel(x, y, Color(away, wide, 0.0))
+				var wide := half
+				if sway.is_valid():
+					wide -= float(sway.call(at.x, at.y, half))
+				image.set_pixel(x, y, Color(away, wide / REACH, 0.0))

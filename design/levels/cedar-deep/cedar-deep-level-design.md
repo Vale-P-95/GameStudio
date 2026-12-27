@@ -296,3 +296,7 @@ Confronto con `cedar-deep-great-cedars-concept.jpg` e `cedar-deep-watch-ridge-co
 3. `forest_cairn_axe` per gli undici cumuli (C10f), `forest_fallen_giant` per il cedro caduto (C10e).
 4. Cresta: `forest_hook_chain` ai tre `hook_anchors`, `forest_rope_ladder` e `forest_claw_bark` sui cinque cedri (raggio 3,5 m), `forest_fungus_log` a terra. La posa dello scatto `cresta` va cambiata: oggi l'immagine esce nera.
 5. Luce `cedar_fires` più scura e azzurra, da concordare con la sessione delle luci.
+
+## Strade (27 dicembre 2026)
+
+Profilo delle strade: canaletta fino a 14 cm sotto il muschio, solchi fino a 7 cm con pozze; la strada del villaggio tiene i colori del piazzale (`dress_yard`) e prende da qui il rilievo. Il profilo è solo disegnato, non cambia heightmap né collisioni: dati nel blocco `roads` del file dressing, tecnica in `docs/TECNICHE.md` ("Strade con spessore").

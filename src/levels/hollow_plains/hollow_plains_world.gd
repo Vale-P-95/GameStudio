@@ -33,8 +33,13 @@ const LAYER_STONE := 4
 const LAYER_CLAY := 5
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {
-	"road": [2.2, 2.6], "trail": [0.9, 1.8], "return": [0.5, 1.4], "tracking": [0.3, 1.0]
+	"road": [1.8, 2.1], "trail": [0.9, 1.8], "return": [0.5, 1.4], "tracking": [0.3, 1.0]
 }
+
+## How far the edges of a road wander, against the usual wear.
+const PLAINS_RAGGED := 1.5
+## Soft border of the lanes of the village (m).
+const LANE_SOFT := 0.9
 
 ## The three-tone light of paint_storybook keeps the low sun from drawing every
 ## straw as a black line, so the relief stays strong.
@@ -53,6 +58,7 @@ var _zones: Dictionary = {}
 func _init() -> void:
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_DIRT
+	ground.path_ragged = PLAINS_RAGGED
 	ground.bare_layers = [LAYER_PLOUGHED, LAYER_STONE, LAYER_CLAY]
 	layout_path = DATA_DIR + "hollow_plains_layout.json"
 	heightmap_path = DATA_DIR + "hollow_plains_height.r16"
@@ -71,6 +77,8 @@ func _init() -> void:
 func _prepare_layout() -> void:
 	_zones = HollowPlainsZones.load_all()
 	HollowPlainsZones.merge(layout.data, _zones)
+	for lane: Dictionary in layout.data.get("lanes", []):
+		ground.cart_roads.append([lane["pts"], float(lane["width_m"]) * 0.5 + LANE_SOFT * 0.45])
 
 
 func _shape_terrain(heights: Image) -> void:
@@ -306,7 +314,7 @@ func _paint_ground() -> void:
 	_paint_gardens()
 	ground.paint_paths()
 	for lane: Dictionary in layout.data.get("lanes", []):
-		ground.paint_line(lane["pts"], float(lane["width_m"]) * 0.5, 0.9, LAYER_DIRT)
+		ground.paint_line(lane["pts"], float(lane["width_m"]) * 0.5, LANE_SOFT, LAYER_DIRT)
 	for course: Dictionary in layout.data.get("brooks", []):
 		ground.paint_line(course["pts"], float(course["width_m"]) * 0.6, 1.0, LAYER_GRAVEL)
 	for area: Dictionary in layout.data.get("paved", []):

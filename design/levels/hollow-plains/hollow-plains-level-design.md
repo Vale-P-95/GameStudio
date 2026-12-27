@@ -332,3 +332,7 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 ## 10. Vicino alle tavole (25/12/2026)
 
 Immagini: `production/qa/evidence/environments/terra-alla-tavola-hollow-plains-2026-12-25.jpg`. Pagliai, balle, covoni e girasoli rifatti senza texture nuove (`tools/blender/hollow_plains_hay_install.py`). La memoria video della terra non cambia.
+
+## Strade (27 dicembre 2026)
+
+Profilo delle strade: larghe circa 5 m, dosso al centro alla quota del terreno, canaletta fino a 17 cm sotto il bordo, solchi fino a 12 cm; chi si scansa lascia una seconda coppia di solchi. Il profilo è solo disegnato, non cambia heightmap né collisioni: dati nel blocco `roads` del file dressing, tecnica in `docs/TECNICHE.md` ("Strade con spessore").

@@ -499,6 +499,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** un solo colle per terra; i ciuffi restano verticali, quindi sulle pareti a picco serve la rupe.
 - **Dove sta:** `src/levels/dressing/land_ground.gd`, `meadow_map.gd`, `cliff_dressing.gd`, `src/levels/terrain_quality.gd`; prova `tests/unit/levels/test_hill_turf.gd`.
 
+### Strade con spessore
+- **Origine:** adattata (parallasse a rilievo) con il disegno del profilo inventato qui.
+- **Stato:** in uso a Stillmere, nelle Pianure e a Cedar Deep; costo sul PC da misurare.
+- **Problema:** una strada era una macchia dipinta sulla griglia da un metro del terreno: sfumata su due metri, larga sempre uguale, senza un bordo e senza dislivello.
+- **Come funziona:** `RoadMap` dice a ogni punto quanto è lontana la strada e quanto è larga lì. Lo shader del suolo ne ricava un profilo in metri: prato, taglio, canaletta sotto il bordo, dosso al centro, solchi dei carri. Lo sguardo scende in quel profilo (da 3 a 6 passi e 4 dimezzamenti) e trova la parete di terra sotto il prato; due letture verso il sole danno l'ombra del bordo. La terra è campionata da sola, con la sua misura e le sue pietre; la crosta secca o le pozze riempiono dove serve. La vernice del terreno segue la stessa ondulazione, quindi l'erba finisce dove finisce il taglio.
+- **Come si usa:** blocco `roads` dentro `ground` nel file `*_dressing.json` della terra; valori e significato in `RoadRelief.DEFAULTS` (`src/levels/dressing/road_relief.gd`). Senza il blocco la terra resta com'è. `path_ragged` nel mondo regola quanto cambia la larghezza.
+- **Perché non una striscia di mesh:** avrebbe aggiunto triangoli e livelli di dettaglio, quindi comparse. Qui non c'è niente che compare: lo spessore si appiattisce fra 13 e 24 m, il colore resta.
+- **Limiti:** il centro della strada resta alla quota vera, perché lì stanno i piedi: solo canaletta e solchi scendono. Un piede fermo dentro un solco resta alto di qualche centimetro. Sotto i 5 cm di larghezza sullo schermo il taglio si sfuma.
+- **Scartato:** cercare il punto con passi fissi e una sola correzione: sul taglio si vedevano gradini a curve di livello. Chiazze di prato fra le ruote: senza fili d'erba veri parevano pezzi caduti.
+
 ### Stanze vere dietro le finestre
 - **Origine:** inventata qui.
 - **Stato:** in uso sui palazzi di Scrivenhold (12 modelli e la testata).
