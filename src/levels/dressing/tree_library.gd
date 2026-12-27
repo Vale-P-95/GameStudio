@@ -133,6 +133,49 @@ const LEAF_LOOK := {
 	},
 }
 
+## How far each tree may part from its model (own_shape.gdshaderinc): lean, swell of the boughs and
+## stretch, as shares. By the start of the name, the longest first; a plant that is not here keeps
+## its shape: it climbs a wall, hangs on a window or lies on the ground.
+const OWN_SHAPES := {
+	"tree_cedar_giant": Vector3(0.03, 0.30, 0.12),
+	"tree_cedar_column": Vector3(0.05, 0.34, 0.20),
+	"tree_cedar_wide": Vector3(0.05, 0.34, 0.20),
+	"tree_cedar_young": Vector3(0.08, 0.34, 0.24),
+	"tree_cedar_a": Vector3(0.05, 0.34, 0.22),
+	"tree_cedar_b": Vector3(0.05, 0.34, 0.22),
+	"tree_oak": Vector3(0.09, 0.30, 0.18),
+	"tree_alder_a": Vector3(0.09, 0.30, 0.20),
+	"tree_alder_b": Vector3(0.09, 0.30, 0.20),
+	"tree_alder_high": Vector3(0.08, 0.30, 0.18),
+	"tree_alder_tall": Vector3(0.08, 0.30, 0.20),
+	"tree_alder_lean": Vector3(0.07, 0.28, 0.18),
+	"tree_alder_bush": Vector3(0.12, 0.34, 0.24),
+	"tree_willow": Vector3(0.07, 0.26, 0.16),
+	"tree_thorn": Vector3(0.12, 0.34, 0.22),
+	"tree_poplar": Vector3(0.05, 0.22, 0.16),
+	"tree_almond": Vector3(0.10, 0.30, 0.20),
+	"tree_maple": Vector3(0.09, 0.30, 0.18),
+	"tree_birch": Vector3(0.09, 0.28, 0.20),
+	"tree_pine": Vector3(0.08, 0.26, 0.16),
+	"tree_linden": Vector3(0.04, 0.22, 0.10),
+	"tree_treefern": Vector3(0.12, 0.16, 0.20),
+	"tree_bush": Vector3(0.14, 0.38, 0.26),
+	"tree_dry": Vector3(0.14, 0.36, 0.26),
+	"tree_myrtle": Vector3(0.12, 0.34, 0.24),
+}
+
+## Trees whose bole carries platforms, stairs and bridges: only their crown has a shape of its own.
+const BUILT_ON := "tree_cedar_giant"
+
+## Where the slope under a tree is read: a circle as wide as its roots (m, plus a share of the
+## height), in so many points. Past the steepest slope the roots dive instead of climbing.
+const ROOTS_AT_LEAST := 0.5
+const ROOTS_SHARE := 0.045
+const ROOT_POINTS := 8
+const ROOTS_STEEPEST := 0.75
+## How far from the ground a tree may be set down and still follow its slope (m).
+const ON_THE_GROUND := 1.5
+
 ## Median linear brightness of the leaves of each atlas, the point their relief starts from.
 const LEAF_MID := {
 	"alder": 0.106,
@@ -163,6 +206,7 @@ const FLORA_ATLASES: Array[String] = [
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, ShaderMaterial] = {}
 static var _barks: Dictionary = {}
+static var _heights: Dictionary[String, float] = {}
 
 
 ## Number of levels of detail of a model: LOD_ENDS plus the far one.
@@ -310,7 +354,10 @@ static func _set_look(paint: ShaderMaterial, look: Dictionary) -> void:
 ## does not have, as blue), scale (optional), visible_to (m), lod_ends
 ## (optional, m: a giant keeps its finest level for longer), lod_bias (optional, under 1 for the
 ## trees at the back of a wood: the same mesh, with no memory of its own, thins out sooner).
-static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshInstance3D:
+## `height_at` (x, z) lays the roots along the ground (`rooted`); without it the foot is level.
+static func build(
+	spec: Dictionary, at: Transform3D, variant: int = 0, height_at: Callable = Callable()
+) -> MeshInstance3D:
 	var tree := MeshInstance3D.new()
 	tree.transform = at.scaled_local(Vector3.ONE * float(spec.get("scale", 1.0)))
 	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
@@ -322,6 +369,12 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 	tree.visibility_range_end = float(spec.get("visible_to", 900.0))
 	tree.lod_bias = float(spec.get("lod_bias", 1.0))
 	tree.set_instance_shader_parameter("leaf_tint", _tint_of(spec, variant))
+	# `own_shape`: false for a tree that must stay as it was built.
+	var own := bool(spec.get("own_shape", true))
+	if own:
+		give_shape(tree, model)
+	if own and height_at.is_valid():
+		tree.transform = rooted(tree.transform, model, height_at)
 	# `shadow_level`: level of detail the shadow starts from; `shadow`: false for the trees at the
 	# back of a wood, that stand in the shade of the others.
 	var level := int(spec.get("shadow_level", 1))
@@ -329,9 +382,75 @@ static func build(spec: Dictionary, at: Transform3D, variant: int = 0) -> MeshIn
 	var shade := ends.slice(level) if level < LEVELS - 1 else [LandDressing.THIN_SHADOW]
 	if spec.get("shadow", true):
 		_add_shadow(tree, mesh(model, String(spec["atlas"]), shade, level))
+		if own and tree.has_node("Shadow"):
+			give_shape(tree.get_node("Shadow") as GeometryInstance3D, model)
 	else:
 		tree.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return tree
+
+
+## The values that part the trees of `model` from one another: all zero for a plant that keeps
+## the shape it was built with. The last one is the height of the model (m), negative when only
+## the crown may move.
+static func own_shape_of(model: String) -> Vector4:
+	var best := ""
+	for start: String in OWN_SHAPES:
+		if model.begins_with(start) and start.length() > best.length():
+			best = start
+	if best.is_empty():
+		return Vector4.ZERO
+	if not _heights.has(model):
+		var source := LandDressing.mesh_from_scene("%s%s_LOD%d.glb" % [DIR, model, LEVELS - 1])
+		_heights[model] = source.get_aabb().end.y if source != null else 0.0
+	var share: Vector3 = OWN_SHAPES[best]
+	var height: float = _heights[model] * (-1.0 if best == BUILT_ON else 1.0)
+	return Vector4(share.x, share.y, share.z, height)
+
+
+## The place of a tree whose flare and roots lie along the ground instead of cutting the slope: the
+## basis is sheared, and own_shape.gdshaderinc brings back level all that stands over the foot, so
+## the trunk stays upright. `middle`: what to add to `at` to be in the space of `height_at`.
+static func rooted(
+	at: Transform3D, model: String, height_at: Callable, middle: Vector3 = Vector3.ZERO
+) -> Transform3D:
+	var shape := own_shape_of(model)
+	if is_zero_approx(shape.w) or not at.basis.y.normalized().is_equal_approx(Vector3.UP):
+		return at
+	var foot := at.origin + middle
+	var radius := (ROOTS_AT_LEAST + absf(shape.w) * ROOTS_SHARE) * at.basis.y.length()
+	# On a terrace or a quay the terrain under it says nothing.
+	if not absf(float(height_at.call(foot.x, foot.z)) - foot.y) < ON_THE_GROUND:
+		return at
+	var heights: Array[float] = []
+	var slope := Vector2.ZERO
+	var mean := 0.0
+	for i in ROOT_POINTS:
+		var way := Vector2.from_angle(TAU * i / ROOT_POINTS)
+		var high := float(height_at.call(foot.x + way.x * radius, foot.z + way.y * radius))
+		if not is_finite(high):
+			return at
+		heights.append(high)
+		mean += high / ROOT_POINTS
+		slope += way * high * 2.0 / (ROOT_POINTS * radius)
+	# On the brink of a cliff the ground is no slope: the less it is flat, the less they follow it.
+	var bumps := 0.0
+	for i in ROOT_POINTS:
+		var plane := mean + slope.dot(Vector2.from_angle(TAU * i / ROOT_POINTS)) * radius
+		bumps += absf(heights[i] - plane) / (ROOT_POINTS * radius)
+	slope = slope.limit_length(ROOTS_STEEPEST) * clampf(1.3 - bumps * 4.0, 0.0, 1.0)
+	var along := Basis(Vector3(1.0, slope.x, 0.0), Vector3.UP, Vector3(0.0, slope.y, 1.0))
+	return Transform3D(along * at.basis, at.origin)
+
+
+## Gives the trees of a node their own figures. Cells, far blocks and shadows of one tree all
+## need it, or the shadow would stand beside the crown.
+static func give_shape(node: GeometryInstance3D, model: String) -> void:
+	var shape := own_shape_of(model)
+	if is_zero_approx(shape.w):
+		return
+	node.set_instance_shader_parameter("own_shape", shape)
+	# The box of the mesh does not know that the crown has moved.
+	node.extra_cull_margin = absf(shape.w) * (shape.x + shape.y * 0.5 + shape.z)
 
 
 ## The shadow of a tree comes from its second level of detail: a giant would draw all its leaves

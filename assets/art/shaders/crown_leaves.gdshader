@@ -12,6 +12,7 @@ render_mode cull_disabled, alpha_to_coverage;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/own_shape.gdshaderinc"
 #include "res://assets/art/shaders/crown_light.gdshaderinc"
 #include "res://assets/art/shaders/leaf_tones.gdshaderinc"
 
@@ -97,10 +98,12 @@ void vertex() {
 	vec3 eye = MAIN_CAM_INV_VIEW_MATRIX[3].xyz;
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, eye);
 	vec3 rest = VERTEX;
+	VERTEX = own_figure(VERTEX, MODEL_MATRIX);
 	v_open = COLOR.g;
 	v_tone = COLOR.b;
 	// A far block joins trees of several tints: theirs travels with each instance.
 	v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
+	v_tint *= own_tint(MODEL_MATRIX[3].xyz);
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	if (!IN_SHADOW_PASS) {

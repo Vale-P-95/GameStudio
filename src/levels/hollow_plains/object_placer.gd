@@ -410,7 +410,7 @@ func _add_trees(key: String, items: Array, height_at: Callable) -> void:
 	for item: Dictionary in items:
 		var at := _transform_of(item, height_at)
 		var spot := Vector2i(roundi(float(item["x"]) * 10.0), roundi(float(item["z"]) * 10.0))
-		add_child(TreeLibrary.build(info["tree"], at, absi(hash(spot))))
+		add_child(TreeLibrary.build(info["tree"], at, absi(hash(spot)), height_at))
 		if solid:
 			_add_collider(body, kind, at)
 	_placed[kind] = placed(kind) + items.size()

@@ -8,6 +8,7 @@ render_mode cull_disabled, alpha_to_coverage;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/own_shape.gdshaderinc"
 #include "res://assets/art/shaders/leaf_tones.gdshaderinc"
 
 group_uniforms surface;
@@ -48,11 +49,13 @@ varying float v_gap;
 varying float v_patch;
 
 void vertex() {
+	VERTEX = own_figure(VERTEX, MODEL_MATRIX);
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_open = COLOR.g;
 	v_tone = COLOR.b;
 	// A far block joins trees of several tints: theirs travels with each instance.
 	v_tint = INSTANCE_CUSTOM.a > 0.5 ? INSTANCE_CUSTOM.rgb : leaf_tint;
+	v_tint *= own_tint(MODEL_MATRIX[3].xyz);
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	v_gap = 0.0;
 	if (cloud_gaps > 0.0) {

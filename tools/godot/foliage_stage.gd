@@ -2,6 +2,7 @@
 ## Usage: godot --path . --resolution WxH res://tools/godot/foliage_stage.tscn -- <jobs.json>
 ## jobs: [{"out", "model", "atlas", "tint", "at": [x, y, z], "look": [x, y, z], "fov", "yaw",
 ## "scale", "preset", "land"}]; "kit" in place of model and atlas shows a piece of the building kit.
+## "grove": [count, metres] sets a row of the same plant along x, each with its own figure.
 extends Node3D
 
 const PRESETS := "res://src/levels/%s/data/%s_light_presets.json"
@@ -85,6 +86,20 @@ func _plant(job: Dictionary) -> MeshInstance3D:
 	plant.rotation_degrees.y = float(job.get("yaw", 0.0))
 	plant.scale = Vector3.ONE * float(job.get("scale", 1.0))
 	plant.set_instance_shader_parameter("leaf_tint", Color(String(job.get("tint", "#FFFFFF"))))
+	if job.has("grove"):
+		var count := int(job["grove"][0])
+		TreeLibrary.give_shape(plant, String(job["model"]))
+		plant.position.x = float(job["grove"][1]) * count * -0.5
+		var single := plant.duplicate() as MeshInstance3D
+		for i in range(1, count):
+			var next := single.duplicate() as MeshInstance3D
+			TreeLibrary.give_shape(next, String(job["model"]))
+			next.set_instance_shader_parameter(
+				"leaf_tint", Color(String(job.get("tint", "#FFFFFF")))
+			)
+			next.position = Vector3(float(job["grove"][1]) * i / plant.scale.x, 0.0, 0.0)
+			plant.add_child(next)
+		single.free()
 	return plant
 
 

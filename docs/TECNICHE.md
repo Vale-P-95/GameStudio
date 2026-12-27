@@ -40,8 +40,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
 | Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
 | Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 30 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
-| Chiome a rametti dal bordo ritagliato | inventata | in uso | chiome piene senza buchi né legno nudo, rametti veri al posto delle cupole di carta; millisecondi non misurati sul PC | [scheda](#chiome-a-rametti-dal-bordo-ritagliato) |
-| Toni di luce, ombra e singola foglia nelle chiome | inventata | in uso | chiome non più di un solo verde, coste e tessuto leggibili da vicino; millisecondi da misurare sul PC | [scheda](#toni-di-luce-ombra-e-singola-foglia-nelle-chiome) |
+| Chiome a rametti dal bordo ritagliato | inventata | in uso | chiome piene senza buchi né legno nudo, rametti veri al posto delle cupole di carta; sul PC da -0,33 a +0,13 ms di media | [scheda](#chiome-a-rametti-dal-bordo-ritagliato) |
+| Toni di luce, ombra e singola foglia nelle chiome | inventata | in uso | chiome non più di un solo verde, coste e tessuto leggibili da vicino; sul PC nessun costo (17,91 ms contro 18,05 nel villaggio di Cedar Deep) | [scheda](#toni-di-luce-ombra-e-singola-foglia-nelle-chiome) |
+| Una sagoma per ogni albero | inventata | in uso | centinaia di alberi dello stesso modello non sembrano più stampati; niente modelli né memoria in più; millisecondi da misurare sul PC | [scheda](#una-sagoma-per-ogni-albero) |
+| Radici e raccordi aggiunti ai modelli finiti | inventata | in uso | i tronchi entrano nel terreno con radici vere e i rami nascono dal legno, senza rifare gli alberi | [scheda](#radici-e-raccordi-aggiunti-ai-modelli-finiti) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -606,13 +608,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** ogni carta porta un rametto dipinto ed è tagliata sul contorno del disegno, quindi non si paga il vuoto trasparente. I rametti stanno sui fianchi dei rami, sotto il legno e attorno al fusto; carte scure al centro chiudono i buchi e fanno profondità. Le carte ruotano verso chi guarda da terra e sono arcuate: di taglio non diventano righe. Per posto e numero si sceglie ogni volta il rametto più lontano da quelli già messi. Nei cedri alti i rami si raccolgono a piani, con ombra alla base di ogni piano.
 - **Come si usa:** `make_tree.py`, `make_conifer.py` (con `conifer_sprays.py`), le terre in `tools/blender/flora/` (con `lush_wetwood.py`, `lush_openland.py`, `lush_northcoast.py`). Per un pezzo del kit: `spray_crown.py`, materiale `M_HP_Leaves_<atlante>`; `kit_library.gd` gli mette le foglie del gioco (vento, luce attraverso). Poi i modelli lontani: `relevel.py` per le piante basse, `respray.py` per gli alberi del kit.
 - **Controlli:** `tools/godot/foliage_stage.tscn` fotografa molte piante in un giro solo, con la luce della loro terra. `pop_check.py` legge ora l'atlante dei rametti.
-- **Misurato:** cloud, a parità di tronco. Triangoli di foglie del modello vicino da -10% a +60% secondo la pianta. Una texture in più (`tree_vale_garden_leaves.png`, 2048, BC7): circa 5,6 MB di memoria video, dove ci sono quegli alberi. Millisecondi sul PC non misurati.
+- **Misurato:** cloud, a parità di tronco. Triangoli di foglie del modello vicino da -10% a +60% secondo la pianta. Una texture in più (`tree_vale_garden_leaves.png`, 2048, BC7): circa 5,6 MB di memoria video, dove ci sono quegli alberi. PC (27/12/2026), quattro viste: media da -0,33 a +0,13 ms, 95° percentile da -0,39 a +0,25, memoria video al massimo +7 MB.
 - **Scartate per strada:** rametti piatti stesi sopra il ramo (spariscono di taglio), ventagli di carte, carte tangenti alla cupola, foglie di geometria piegata (sembrano carta), aghi troppo fitti (si fondono in una foglia), code del glicine tutte larghe uguali, scelta a caso delle carte per i livelli lontani.
 - **Limiti:** nei due ciliegi le cime al sole tendono al pesca, colore dello shader delle foglie. Restano da rifare `mountain_mound_shrub`, `mountain_cloud_shrub`, `mountain_blossom_tree`, `hold_arch_garden_hedge`.
 - **Prove:** `production/qa/evidence/chiome-piene/`, prima a sinistra e dopo a destra.
 
 ### Toni di luce, ombra e singola foglia nelle chiome
-- **Stato:** in uso (PR in attesa della misura sul PC).
+- **Stato:** in uso, misurato sul PC il 27/12/2026 (Cedar Deep, villaggio: media da 18,05 a 17,91 ms, p99 da 19,64 a 19,50, stessa memoria).
 - **Problema:** le chiome si leggevano come un blocco di un solo verde e le foglie come sagome colorate (richiesta di Valerio, 26/12/2026).
 - **Come funziona:** tre passaggi nello shader delle foglie: macchie larghe calde e fredde calcolate dal punto del mondo, quindi uguali in tutti i livelli di dettaglio e nei blocchi lontani; parti rivolte in basso fredde e scure, cime calde e chiare, con le parti fredde che prendono anche un poco dell'azzurro dell'aria (una tinta da sola può soltanto scurire un verde puro); ogni foglia confrontata con la luminosità tipica del suo atlante (`LEAF_MID`), così coste e bordi risaltano da vicino e svaniscono da soli lontano. Negli atlanti ogni foglia ha un tono suo, tessuto, coste doppie (scura e chiara) e qualche bordo ingiallito.
 - **Come si usa:** da sola, su ogni albero di `TreeLibrary`. Regole in `LEAF_LOOK`: `patch_variation`, `patch_waves`, `mass_depth`, `air_amount`, `leaf_relief`. Atlanti: `tree_textures.py`, `conifer_sprays.py`, `own_tone` in `tools/blender/flora/atlas.py`.
@@ -620,6 +622,25 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** gli aghi hanno rilievo basso (0,3) o diventano strisce; petali e frutti stanno negli stessi atlanti e tengono toni più tenui. Il tono di ogni foglia viene dal suo posto: sagome e modelli lontani restano identici.
 - **Dove sta:** `assets/art/shaders/leaf_tones.gdshaderinc`, letto da `storybook_leaves` e `crown_leaves`.
 - **Immagini:** `production/qa/evidence/foglie-luce-ombra/`.
+
+### Una sagoma per ogni albero
+
+- **Stato:** in uso dal 27/12/2026 su tutti gli alberi e i cespugli di `TreeLibrary` (rampicanti, tronchi caduti e radici restano come sono).
+- **Problema:** 4.200 cedri a colonna in due sole forme, 900 pini in due, 45 alberi spinosi in una: cambiavano solo giro e misura, e un gruppo di alberi sembrava fatto con lo stampo.
+- **Come funziona:** `own_shape.gdshaderinc` sposta i vertici partendo dal punto in cui l'albero tocca terra. Ogni albero pende, si allarga, si allunga e gonfia i rami dal suo lato, e ha un verde un po' suo. Il piede non si muove, quindi collisione e terreno restano giusti. Corteccia, foglie, ombra, livelli di dettaglio e blocchi lontani usano la stessa regola: la foglia resta sul suo rametto e nulla salta quando cambia il livello.
+- **Come si usa:** quanto può cambiare una specie è in `TreeLibrary.OWN_SHAPES` (pendenza, rigonfiamento, allungamento). `give_shape(nodo, modello)` lo dà al nodo e allarga il suo riquadro. Nei cedri giganti, che portano case e ponti, si muove solo la chioma. `"own_shape": false` nella scheda di un albero lo lascia com'è.
+- **Prove:** `tests/unit/rendering/test_own_shape.gd`; file dei lavori con `"grove"` in `tools/godot/foliage_stage.gd` per vedere in fila le copie di uno stesso modello.
+- **Limiti:** le normali non seguono la deformazione (non si nota). Non ruota i rami: due alberi vicini con lo stesso giro hanno ancora i rami nello stesso ordine.
+
+### Radici e raccordi aggiunti ai modelli finiti
+
+- **Stato:** in uso dal 27/12/2026 su 26 alberi (`tools/blender/trees/root_feet.py`).
+- **Problema:** i tronchi finivano in una svasatura tagliata dal suolo, come oggetti poggiati, e i rami di conifere, spinosi e cachi uscivano dal legno di netto.
+- **Come funziona:** legge il .glb finito e aggiunge alla corteccia radici che continuano i lobi della svasatura, si biforcano e si tuffano nel terreno. Sui pendii `TreeLibrary.rooted` inclina il piede lungo il terreno e `own_shape.gdshaderinc` rimette in piano tutto quello che sta sopra: le radici seguono la discesa e il tronco resta dritto. Alla base dei rami in vista mette un cono di corteccia che vicino al tronco ne prende la luce. I salici hanno già le radici: si ripiega l'orlo che restava sospeso. Il cachi ha un nodo dove si aprono i rami. Nello shader della corteccia terra o neve salgono al piede con un bordo irregolare (`soil_color`, `soil_reach`, `soil_lies` in `barks.json`).
+- **Come si usa:** dopo aver rigenerato un albero, `python3 tools/blender/trees/root_feet.py assets/art/3d/environments/trees <modello>`. Si può ripetere: toglie quello che aveva messo. I tre livelli prendono le radici dal modello vicino, quindi non si spostano.
+- **Misurato:** da 900 a 3.300 triangoli in più da vicino, da 150 a 1.200 a media distanza, circa 100 da lontano; +3 MB di file in tutto, nessuna texture.
+- **Limiti:** le radici seguono la pendenza media sotto l'albero (fino a circa 37 gradi), non ogni gobba. Sull'orlo di una rupe, su terrazze e moli il piede resta in piano.
+- **Scartate per strada:** colletti larghi quanto il tronco sui rami grossi (gradino), radici che partono sopra la svasatura (sembrano appoggiate), terra su tutta la radice (sparisce la corteccia), radici più profonde verso la punta per non restare sospese sui pendii (a valle si vedevano pareti di terra).
 
 ### Modello leggero ricavato da quello ricco
 - **Origine:** inventata.

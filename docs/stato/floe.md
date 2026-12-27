@@ -19,8 +19,9 @@ Stato al 26/12/2026, sera (Italia). Le PR in corso cambiano in fretta: prima di 
 - Banchisa a mosaico, segnale di fuoco, campo ricomposto per funzioni; primo piano riempito per gruppi e orme lungo i giri dei paesani (`extra_vita.py`, `tracks()` in `gen_camp.py`).
 - Crepaccio di marea fra villaggio e piano alto, dal concept della mappa; i 15 sentieri restano percorribili (PR 774).
 - Luce portata verso le tavole, rivista due volte il 26/12 sul campo ricomposto: sole basso d'inverno (`noon_elevation` 30), cielo del tramonto azzurro con nuvole dorate, case e roccia non più blu scure; neve color pesca dove batte il sole basso, blu nell'ombra, nuvole calde al tramonto, mattina senza malva.
-- Chiome e foglie più piene e dettagliate da vicino: pino gelato e mirtillo rosso ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
-- Luce, ombra e nervature nelle chiome (pino gelato, betulla): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- Chiome e foglie più piene e dettagliate da vicino: pino gelato e mirtillo rosso ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Misurato sul PC: nessun costo percepibile (da -0,33 a +0,13 ms di media).
+- Luce, ombra e nervature nelle chiome (pino gelato, betulla): fatto e misurato sul PC, nessun costo ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- Alberi non più fatti con lo stampo (pini nella neve e betulle, con la neve al piede): sagoma e verde propri per ogni albero, radici che seguono il terreno, rami raccordati al tronco ([sagoma](../TECNICHE.md#una-sagoma-per-ogni-albero), [radici](../TECNICHE.md#radici-e-raccordi-aggiunti-ai-modelli-finiti), 27/12). Millisecondi da misurare sul PC.
 - **Acqua (26/12, PR 840):** riflessi più netti di barca e ghiaccio, luccichio del sole sulle onde al posto delle stelline.
 
 ## Decisioni e perché

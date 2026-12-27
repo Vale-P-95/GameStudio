@@ -2,7 +2,8 @@
 
 Usage: python make_conifer.py <recipe> <out_dir> [--seed N] [--name NAME] [--bark NAME]
 Same conventions, vertex colours and outputs as make_tree.py: one GLB per LOD, a "bark" and a
-"leaves" surface, painted by storybook_bark.gdshader and storybook_leaves.gdshader.
+"leaves" surface, painted by storybook_bark.gdshader and storybook_leaves.gdshader. Afterwards
+root_feet.py gives the model its roots and the collars of its limbs.
 
 The crown is made of tiers of drooping boughs. Each bough carries overlapping alpha-cut sprays
 (conifer_sprays.py paints them): left and right, over and under its wood, at the tip and beside

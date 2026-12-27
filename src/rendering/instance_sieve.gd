@@ -206,13 +206,14 @@ static func gives_way(node: GeometryInstance3D, late: Dictionary[Node, Array]) -
 func _key_of(node: MultiMeshInstance3D, far: MultiMeshInstance3D) -> String:
 	var paint := node.material_override
 	return (
-		"%d|%d|%s|%s|%s|%s"
+		"%d|%d|%s|%s|%s|%s|%s"
 		% [
 			node.multimesh.mesh.get_instance_id(),
 			paint.get_instance_id() if paint != null else 0,
 			node.multimesh.use_colors,
 			node.multimesh.use_custom_data,
 			node.get_instance_shader_parameter(&"leaf_tint") != null,
+			node.get_instance_shader_parameter(&"own_shape"),
 			far.multimesh.mesh.get_instance_id() if far != null else 0
 		]
 	)
@@ -254,7 +255,7 @@ func _pile_up(cells: Array) -> int:
 	var box := AABB()
 	var widest := 0.0
 	for cell: MultiMeshInstance3D in cells:
-		var reach := cell.global_transform * cell.get_aabb()
+		var reach := (cell.global_transform * cell.get_aabb()).grow(cell.extra_cull_margin)
 		widest = maxf(widest, reach.size.length() * 0.5)
 		box = reach if box.size == Vector3.ZERO else box.merge(reach)
 		_hush(cell)
@@ -263,7 +264,7 @@ func _pile_up(cells: Array) -> int:
 	if gone <= 0.0 and first.visibility_range_end > 0.0:
 		gone = first.visibility_range_end + widest
 	pile.constants = constants_of(
-		first.multimesh.mesh.get_aabb(),
+		first.multimesh.mesh.get_aabb().grow(first.extra_cull_margin),
 		pile,
 		gone,
 		first.multimesh.use_colors,
@@ -304,6 +305,10 @@ func _list_node(
 	node.set_meta(DrawDistance.DONE, true)
 	if vanish.y > 0.0:
 		node.set_instance_shader_parameter(&"vanish", vanish)
+	# Trees that share a model have a figure of their own (own_shape.gdshaderinc).
+	var figure: Variant = like.get_instance_shader_parameter(&"own_shape")
+	if figure != null:
+		node.set_instance_shader_parameter(&"own_shape", figure)
 	add_child(node)
 	return node
 

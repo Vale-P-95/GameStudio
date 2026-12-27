@@ -13,8 +13,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - La Sentina (dungeon di Wyrmcrest) ha ambienti interni ed esterni, archi fioriti e intagli (PR 734 e 752).
 - Acqua bassa sotto le palafitte (`village_fen.py`), due case a scafo su pali, torbiera con pontile e barca (`extra_still.py`).
 - Luce portata verso le tavole, rivista due volte il 26/12: di mattina presto il sole sorge accanto alla torre (`sun_turn` 28), il pontile è dorato e le ombre viola, non più brune; terreno più chiaro, sera senza rosa salmone, pontile leggibile di notte.
-- Chiome e foglie più piene e dettagliate da vicino: salici, ontani, farfaraccio, mirto e ranuncoli ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
-- Luce, ombra e nervature nelle chiome (ontani, querce, salici): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- Chiome e foglie più piene e dettagliate da vicino: salici, ontani, farfaraccio, mirto e ranuncoli ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Misurato sul PC: nessun costo percepibile (da -0,33 a +0,13 ms di media).
+- Luce, ombra e nervature nelle chiome (ontani, querce, salici): fatto e misurato sul PC, nessun costo ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- Alberi non più fatti con lo stampo (ontani, querce e salici): sagoma e verde propri per ogni albero, radici che seguono il terreno, rami raccordati al tronco ([sagoma](../TECNICHE.md#una-sagoma-per-ogni-albero), [radici](../TECNICHE.md#radici-e-raccordi-aggiunti-ai-modelli-finiti), 27/12). Millisecondi da misurare sul PC.
 - **Acqua (26/12):** case, reti e lanterne si specchiano, la riva è bagnata e non avanza più di metri, i bassifondi si vedono. Conservati il blu scuro, le onde e la scia del sole del lago aperto (`LAKE_LOOK` in `stillmere_world.gd`).
 
 ## Decisioni e perché

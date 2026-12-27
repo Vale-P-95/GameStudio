@@ -4,6 +4,7 @@ Usage: python make_tree.py <recipe> <out_dir> [--seed N] [--name NAME] [--bark N
 --bark takes a bark of tools/art/bark (textures/bark/tree_bark_<NAME>_*): its width sets the UVs
 of every limb and its relief is cut into the trunk of the first level (bark_relief.py).
 Runs with Blender (`blender -b --python make_tree.py -- ...`) or with the `bpy` module.
+Afterwards root_feet.py gives the model its roots and the collars of its limbs.
 
 The crown is made of alpha-cut leaf sprays set on rounded clumps, like the masses of leaves of
 the concepts. Most sprays lie on their clump like tiles, tips down; small ones stand out of its

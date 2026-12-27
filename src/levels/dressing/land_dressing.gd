@@ -266,7 +266,8 @@ func _scatter(rule: Dictionary) -> void:
 			continue
 		if rule.get("afloat", false):
 			h = float_level()
-		if rule.has("seat"):
+		# A tree that follows the slope with its roots needs no digging in.
+		if rule.has("seat") and not (rule.has("bush") and _has_roots(rule["bush"])):
 			h = _seat(x, z, h, float(rule["seat"]) * scale)
 		h -= float(rule.get("sink", 0.0)) * scale
 		# `yaw` (degrees, with `yaw_jitter`): all the instances face one way, like trees that a
@@ -584,6 +585,8 @@ func _add_bushes(
 			# lies in the ground. Both in metres at scale 1.
 			at.origin -= at.basis.x * float(spec.get("middle", 0.0))
 			at.origin.y -= float(spec.get("sink", 0.0)) * at.basis.y.length()
+		else:
+			at = TreeLibrary.rooted(at, model, _height_source)
 		at.origin -= middle
 		multi.set_instance_transform(i, at)
 		spots.append(at)
@@ -597,6 +600,7 @@ func _add_bushes(
 	part.multimesh = multi
 	part.visibility_range_end = float(ends[-1])
 	part.set_instance_shader_parameter("leaf_tint", colors[members[0]])
+	TreeLibrary.give_shape(part, model)
 	add_child(part)
 	# `shadow_level`: level of detail the shadow starts from (1, or 2 where the trees are many).
 	var level := int(spec.get("shadow_level", 1))
@@ -605,6 +609,8 @@ func _add_bushes(
 	# `shadow`: false for the small plants of a marsh, whose shade nobody misses.
 	if spec.get("shadow", true):
 		_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+		if part.has_node("Shadow"):
+			TreeLibrary.give_shape(part.get_node("Shadow") as GeometryInstance3D, model)
 	else:
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if spec.has("trunk"):
@@ -673,6 +679,7 @@ func _join_far(rule: Dictionary, parts: Dictionary[Vector2i, MultiMeshInstance3D
 		far.visibility_range_begin = begin
 		far.visibility_range_end = float(ends[-1])
 		far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		TreeLibrary.give_shape(far, String(near[0].get_meta("model")))
 		add_child(far)
 		for part: MultiMeshInstance3D in near:
 			part.visibility_range_end = 0.0
@@ -728,6 +735,11 @@ func _seat(x: float, z: float, h: float, radius: float) -> float:
 		if is_finite(level):
 			low = minf(low, level)
 	return low
+
+
+static func _has_roots(spec: Dictionary) -> bool:
+	var models: Array = spec["model"] if spec["model"] is Array else [spec["model"]]
+	return TreeLibrary.own_shape_of(String(models[0])) != Vector4.ZERO
 
 
 ## Shears a flat patch along the slope under it: a mat of moss follows a mound, blades stay up.

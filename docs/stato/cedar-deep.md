@@ -16,8 +16,9 @@ Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima d
 - Villaggio dei boscaioli ricomposto sulla tavola 02: sperone con la casa della campana, strada, ponti, parapetto, vedetta e primo piano da lavoro. Cedri della gola senza più radici sospese. Secondo giro sulle masse: casa alta quasi 18 m sullo sperone, due cedri più grandi con case tonde e scale a chiocciola attorno al tronco, cielo chiuso da 11 cedri lontani, cavalletto grande con la sega. Terzo giro: case tonde a 16,5 m, più vicine e dentro l'inquadratura della tavola.
 - Scala della casa alta (26/12): sbuca in un vano aperto con la sega lunga a riposo, al posto del finto buco nero nel soffitto. Controllo: `tools/godot/stairs_check.gd`.
 - Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
-- Chiome e foglie più piene e dettagliate da vicino: dieci cedri, acero d'ombra, mirtillo, pigne e felce gigante ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
-- Luce, ombra e nervature nelle chiome (cedri, acero d'ombra): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- Chiome e foglie più piene e dettagliate da vicino: dieci cedri, acero d'ombra, mirtillo, pigne e felce gigante ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Misurato sul PC: nessun costo percepibile (da -0,33 a +0,13 ms di media).
+- Luce, ombra e nervature nelle chiome (cedri, acero d'ombra): fatto e misurato sul PC, nessun costo ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- Alberi non più fatti con lo stampo (cedri, acero e mirtillo): sagoma e verde propri per ogni albero, radici che seguono il terreno, rami raccordati al tronco ([sagoma](../TECNICHE.md#una-sagoma-per-ogni-albero), [radici](../TECNICHE.md#radici-e-raccordi-aggiunti-ai-modelli-finiti), 27/12). Millisecondi da misurare sul PC.
 - **Acqua (26/12, PR 840):** torrente e cascata limpidi, senza aghi sulla superficie, salti come lamina sottile.
 
 ## Decisioni e perché

@@ -8,6 +8,7 @@ shader_type spatial;
 
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/own_shape.gdshaderinc"
 
 group_uniforms surface;
 uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -44,6 +45,15 @@ uniform float foot_reach : hint_range(0.0, 1.5) = 0.0;
 uniform float foot_scale = 1.0;
 uniform vec3 foot_tint : source_color = vec3(1.0);
 
+// Earth, or snow, heaped against the foot and between the roots: how high it climbs (m), with a
+// ragged edge. Earth leaves the backs of the roots bare (soil_lies 0), snow lies on them (1).
+uniform vec3 soil_color : source_color = vec3(0.33, 0.25, 0.17);
+uniform float soil_reach : hint_range(0.0, 0.5) = 0.08;
+uniform float soil_lies : hint_range(0.0, 1.0) = 0.0;
+
+// The bole inside a crown stands in its shade: from which share of the height; 1 = nowhere.
+uniform float crown_from : hint_range(0.0, 1.0) = 1.0;
+
 group_uniforms ink;
 uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
 uniform float ink_width : hint_range(0.0, 0.6) = 0.2;
@@ -63,8 +73,11 @@ uniform float band_softness : hint_range(0.001, 0.3) = 0.12;
 
 varying vec3 v_world;
 varying vec3 v_up;
+varying float v_deep;
 
 void vertex() {
+	v_deep = own_shape.w == 0.0 ? 0.0 : smoothstep(crown_from, crown_from + 0.12, VERTEX.y / abs(own_shape.w));
+	VERTEX = own_figure(VERTEX, MODEL_MATRIX);
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_up = normalize(MODEL_NORMAL_MATRIX * NORMAL);
@@ -162,6 +175,13 @@ void fragment() {
 		float rime = smoothstep(0.56, 0.86, held) * rime_amount;
 		paint = mix(paint, rime_color * (0.78 + 0.28 * coat.a), rime);
 	}
+	float heaped = COLOR.b * 1.2 - soil_reach * (0.15 + 1.5 * tufts) + (nap - 0.5) * 0.07;
+	heaped += max(v_up.y, 0.0) * mix(0.10, -0.12, soil_lies);
+	// Logs, boughs and loose roots have no foot: their height on the trunk is zero from end to end.
+	float soil = own_shape.w == 0.0 ? 0.0 : 1.0 - smoothstep(-0.015, 0.03, heaped);
+	paint = mix(paint, soil_color * (0.7 + 0.6 * nap), soil);
+	bump = mix(bump, vec3(0.5, 0.5, 1.0), soil * 0.7);
+	paint *= 1.0 - v_deep * vec3(0.58, 0.50, 0.42);
 	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
 	// Where a root melts into the trunk the smooth normal can turn well away from the eye on a face
 	// still in sight: that is the hollow of the joint, not an edge, and the line must not fill it.
