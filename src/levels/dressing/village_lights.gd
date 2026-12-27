@@ -139,7 +139,8 @@ func _add_glow(data: Dictionary, height_at: Callable) -> void:
 			var glass: Dictionary = LampGlow.GLASS[post["k"]]
 			# The foot of the lantern, placed as ObjectPlacer places it.
 			var foot := float(post["y"]) if post.has("y") else float(height_at.call(x, z))
-			var at := Vector3(x, foot + float(glass["height"]), z)
+			var yaw := float(post.get("yaw", 0.0))
+			var at := Vector3(x, foot, z) + LampGlow.glass_offset(post["k"], yaw)
 			var colour := Color(String(specs[i][3]))
 			var moths := shown.size() % MOTHS_EVERY == 0
 			shown.append(LampGlow.lamp(at, colour, glass["half"], i, true, moths))

@@ -109,7 +109,10 @@ func _transform_of(item: Dictionary, height_at: Callable) -> Transform3D:
 		turn *= Basis(Vector3.BACK, deg_to_rad(float(item["pitch"])))
 	var ground := float(item["y"]) if item.has("y") else float(height_at.call(x, z))
 	var at := Vector3(x, ground + float(item.get("up", 0.0)), z)
-	return Transform3D(turn.scaled(Vector3.ONE * float(item.get("s", 1.0))), at)
+	var size := float(item.get("s", 1.0))
+	# `sy` stretches the height alone: a rope ladder cut to the drop it hangs over.
+	var stretch := Vector3(size, size * float(item.get("sy", 1.0)), size)
+	return Transform3D(turn.scaled_local(stretch), at)
 
 
 ## An object with its own size (a ploughed field): one mesh built for it alone.
