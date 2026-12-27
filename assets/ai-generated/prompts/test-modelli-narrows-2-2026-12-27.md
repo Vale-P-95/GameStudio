@@ -1,6 +1,18 @@
-# Secondo test dei modelli: Wren giusto e porto realistico (bozza del 27/12/2026)
+# Secondo test dei modelli: Wren giusto e porto realistico (27/12/2026)
 
-**Stato: da approvare. Nessuna immagine generata.** Il primo test ([file](test-modelli-narrows-2026-12-27.md)) non vale per scegliere: descriveva Wren come una donna, scelta mai fatta da Valerio, e chiedeva un porto dipinto invece che realistico, con la tavola illustrata come allegato.
+**Stato: generate il 27/12/2026, in attesa della scelta di Valerio.** Via libera alle 17:48 UTC ("Procedi"). 6 immagini, 7,5 crediti, saldo da 175,17 a 167,67. Il primo test ([file](test-modelli-narrows-2026-12-27.md)) non vale per scegliere: descriveva Wren come una donna, scelta mai fatta da Valerio, e chiedeva un porto dipinto invece che realistico, con la tavola illustrata come allegato.
+
+## Generazioni
+
+Confronto alla cieca: https://claude.ai/artifact/Ca5UiACH499FoPjicXe4CV. Le lettere si abbinano ai modelli qui solo dopo la scelta. Originali in `/mnt/project-files/test-modelli-narrows-2-2026-12-27/`.
+
+| Modello | Job Wren (16:9) | Job porto (4:3) |
+| --- | --- | --- |
+| `muse_image_2_0` | `07a64839-b541-4471-8f33-aa77eaceff6e` | `1179812b-7193-49e3-966c-40e1f7084d5c` |
+| `seedream_5_5` | `651d5a6c-b6e8-41c1-9026-0b2f77cbd22d` | `47aaf429-1645-49b7-8efc-ecc83a4274e9` |
+| `gpt_image_2_6` | `3749fc0e-773a-4f9b-be4f-9220883625d0` | `4106d052-c2aa-4228-a5ff-ca3b8a3446b8` |
+
+**Tecnica utile:** la tavola illustrata in grigio e sfocata come allegato tiene la disposizione senza trascinare i contorni disegnati. Nel primo test, con la tavola a colori, tre modelli su cinque li avevano tenuti.
 
 ## Cosa cambia
 
