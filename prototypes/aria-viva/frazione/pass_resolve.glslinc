@@ -1,0 +1,80 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pass 2, small resolution: depth-aware means of the raw values (wide for new pixels and for the
+// clamp, narrow once there is history), then our own history.
+// Output: (lit fraction, extra optical depth, surface distance, frames accumulated).
+layout(set = 0, binding = 1) uniform sampler2D raw_map;
+layout(set = 0, binding = 2) uniform sampler2D history;
+layout(rgba16f, set = 0, binding = 3) uniform restrict writeonly image2D resolved;
+
+void main() {
+	ivec2 texel = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = imageSize(resolved);
+	if (any(greaterThanEqual(texel, size))) {
+		return;
+	}
+	vec4 here = texelFetch(raw_map, texel, 0);
+	vec2 mean = vec2(0.0);
+	vec2 square = vec2(0.0);
+	float total = 0.0;
+	vec2 near_sum = vec2(0.0);  // the narrow 3x3 that feeds a long history: thin shafts survive
+	float near_total = 0.0;
+	for (int y = -2; y <= 2; y++) {
+		for (int x = -2; x <= 2; x++) {
+			vec4 s = texelFetch(raw_map, clamp(texel + ivec2(x, y), ivec2(0), size - 1), 0);
+			float w = exp(-float(x * x + y * y) / 4.0)
+					* max(1.0 - abs(s.z - here.z) / (0.12 * here.z + 0.2), 0.0);
+			mean += w * s.xy;
+			square += w * s.xy * s.xy;
+			total += w;
+			if (abs(x) <= 1 && abs(y) <= 1) {
+				float k = w * w * w;
+				near_sum += k * s.xy;
+				near_total += k;
+			}
+		}
+	}
+	mean /= total;  // never zero: the centre weighs 1
+	vec2 dev = sqrt(max(square / total - mean * mean, vec2(0.0)));
+	vec2 value = mean;
+	float count = 1.0;
+	if (u.past.w > 0.5) {
+		ivec2 pixel = chosen_pixel_uv(texel);
+		vec3 v = view_ray((vec2(pixel) + 0.5) / u.sizes.xy, u.lens.xy);
+		vec3 dir = normalize(mat3(u.cam) * v);
+		// Where the light of this ray was on screen, and how far the surface was, a frame ago.
+		vec3 air = (u.prev_view * vec4(u.cam[3].xyz + dir * here.w, 1.0)).xyz;
+		vec3 wall = (u.prev_view * vec4(u.cam[3].xyz + dir * here.z, 1.0)).xyz;
+		float expected = here.z >= u.reach.z * 0.999 ? u.reach.z : length(wall);
+		if (air.z < -0.05) {
+			vec2 ndc = air.xy / (-air.z * u.past.xy);
+			vec2 uv = vec2(ndc.x, -ndc.y) * 0.5 + 0.5;
+			vec2 at = uv * u.sizes.xy / float(SCALE) - 0.5;
+			ivec2 base = ivec2(floor(at));
+			vec2 f = at - vec2(base);
+			vec3 old = vec3(0.0);
+			float good = 0.0;
+			for (int i = 0; i < 4; i++) {
+				ivec2 q = base + ivec2(i & 1, i >> 1);
+				if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, size))) {
+					continue;
+				}
+				vec4 s = texelFetch(history, q, 0);
+				if (abs(s.z - expected) > 0.12 * expected + 0.2) {
+					continue;  // something else was there: drop it, no trails
+				}
+				float w = ((i & 1) == 1 ? f.x : 1.0 - f.x) * ((i >> 1) == 1 ? f.y : 1.0 - f.y);
+				old += w * s.xyw;
+				good += w;
+			}
+			if (good > 0.05) {
+				old /= good;
+				vec2 room = 1.5 * dev + vec2(0.02, 0.01);
+				vec2 kept = clamp(old.xy, mean - room, mean + room);
+				count = min(old.z + 1.0, 32.0);
+				vec2 fresh = mix(mean, near_sum / near_total, clamp((count - 1.0) / 6.0, 0.0, 1.0));
+				value = mix(kept, fresh, max(1.0 / count, u.tune.y));
+			}
+		}
+	}
+	imageStore(resolved, texel, vec4(value, here.z, count));
+}

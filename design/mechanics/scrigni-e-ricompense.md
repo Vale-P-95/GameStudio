@@ -71,13 +71,15 @@ Valerio, 27/12/2026: in gioco erano piccoli e si confondevano con l'ambiente. Fo
 - In ogni terra 4 fagotti (40 monete) e 6 cesti di materiali. Floe ed Eight Vales hanno anche le loro casse lunghe col modello della terra; Cedar Deep 4 cofanetti e un astuccio, posati su ceppi diversi.
 - **Eight Vales**: il forziere è appeso all'argano sopra il torrente e dà il mazzafrusto a campana, che prima era in una borsa.
 - **Floe**: la cassa è nel ghiaccio davanti alla prua del relitto e dà il piccone del relitto. Sciolto il ghiaccio resta la cassa, e ci si può camminare accanto.
-- **Cedar Deep, Hollow Plains, Narrows, Scrivenhold**: il nascondiglio ha il suo posto nei dati ma il campo `waits` lo tiene fuori dal gioco finché non c'è il premio.
-  Quando arriva: Hollow Plains vuole una fossa nel terreno e un orlo di zolle sul modello; Cedar Deep, Narrows e Scrivenhold le collisioni in `WeaponSpot.SOLID`; Cedar Deep anche una portata più lunga, perché l'assito sporge.
+- **Cedar Deep**: la dispensa nel cedro cavo dà il maglio marchiatore, col quale i tagliaboschi segnavano i tronchi. Si apre da davanti all'assito.
+- **Hollow Plains**: la fossa del grano dà la lama di coltro, il coltello dell'aratro lasciato indietro. Il terreno si scava per lei (`hollow` nella riga: raggio spianato e profondità) e una striscia di zolla del modello copre lo scavo.
+- **Narrows**: la cassa nella fessura dà il lanciasagole, balestra fatta coi pezzi di una barca.
+- **Scrivenhold**: lo schedario sotto la terrazza dà il compasso diviso, due metà diverse per le due mani.
+- Un nascondiglio nuovo senza premio si tiene fuori dal gioco con `"waits": true` nella sua riga.
 
 ## Da decidere o verificare
 
 - **Bauli delle fogge e astucci delle mappe del tesoro**: non posati, perché vestiti come premio e mappe non sono ancora nel gioco.
-- **Nascondigli di Cedar Deep, Hollow Plains, Narrows e Scrivenhold**: il pezzo unico non esiste, perché mancano le finiture delle armi di quelle terre (armi e valuta §15). Il posto è scelto, il premio no.
 - Quanti contenitori per terra: a Stillmere sono 21, da 10 a 15 nelle altre.
 - Bassa marea, lampada che scioglie, argano e righelli sono meccaniche da costruire. Stillmere e Hollow Plains sono le più economiche.
 - La cera dei sigilli deve restare ambra: in alcune tavole esce rossa, che è il colore dei segni della Cancelleria.

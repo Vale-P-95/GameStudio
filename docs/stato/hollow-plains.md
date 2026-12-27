@@ -3,6 +3,8 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Nascondiglio acceso (27/12):** la fossa del grano, scavata davvero nel terreno, si apre e dà la lama di coltro ([armi](../../design/mechanics/armi-oggetti-valuta.md#15-dove-si-trovano-le-armi-delle-terre)).
+- **Scale e ingressi (27/12):** le terrazze della rupe delle grotte ora reggono Wren e le cinque scale si salgono; liberate le porte di vasaio, carradore, tintore e di una casa a schiera; collisioni aggiunte a mastio, fontana e altare ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Pendii del colle (27/12):** erba secca, pietre ed erica al posto dell'argilla nuda sotto il grande arco, la piccionaia e sui fianchi; la rupe resta solo sotto la torre, dove è a picco ([tecnica](../TECNICHE.md#colle-di-zolla)). Prima e dopo: `production/qa/evidence/environments/pendii-e-rupi-2026-12-27.jpg`. Costo sul PC da misurare.
 - **Superfici con volume (26/12):** intonaco ocra, argilla e pietra di campo sulle case; massi, lastre e rupi di arenaria con grana e strati. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Oggetti da vicino (26/12):** rifatti 37 arredi sciolti (botti, secchi, casse, sacchi, cesti, giare, sedute, attrezzi: gli stessi in tutte le terre) e staccionate, cartello, abbeveratoio, passerella e spaventapasseri. Stesso nome e stesso ingombro ([tecnica](../TECNICHE.md#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi)). Da fare: circa 60 tratti di staccionata finiscono senza il palo di chiusura e le traverse restano a sbalzo; le stanze hanno ancora i vecchi arredi.

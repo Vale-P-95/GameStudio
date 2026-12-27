@@ -1,0 +1,37 @@
+// Pass 0c: the table of air_table.glslinc. Needs air_math and air_ramp.
+layout(rgba16f, set = 0, binding = 1) uniform restrict writeonly image2D table;
+
+void main() {
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	bool places = at.y >= int(TABLE_ROWS);
+	float dy = table_row_way(float(places ? at.y - int(TABLE_ROWS) : at.y) + 0.5);
+	float eye_h = u.cam[3].y - u.low_ext.w;
+	AirLayer low = air_layer(u.low, eye_h, dy);
+	AirLayer high = air_layer(u.high, eye_h, dy);
+	float part = float(at.x) / (TABLE.x - 1.0);
+	float most = u.high_ext.w;
+	if (!places) {
+		float t = part * part * most;
+		imageStore(table, at, vec4(air_layer_tau(low, t), air_layer_tau(high, t), 0.0, 0.0));
+		return;
+	}
+	float whole = 1.0 - exp(-min(air_layer_tau(low, most) + air_layer_tau(high, most), 9.0));
+	float goal = -log(1.0 - part * whole);
+	// By halves, on the square root of the distance: the depth only grows along the ray.
+	float from = sqrt(min(low.from, high.from) / most);
+	float to = 1.0;
+	for (int i = 0; i < 18; i++) {
+		float middle = 0.5 * (from + to);
+		float t = middle * middle * most;
+		if (air_layer_tau(low, t) + air_layer_tau(high, t) < goal) {
+			from = middle;
+		} else {
+			to = middle;
+		}
+	}
+	float t = from * from * most;
+	float dense_low = air_layer_sigma(low, t) * clamp((t - low.from) / (low.to - low.from), 0.0, 1.0);
+	float dense_high = air_layer_sigma(high, t) * clamp((t - high.from) / (high.to - high.from), 0.0, 1.0);
+	float dense = max(dense_low + dense_high, 1e-7);
+	imageStore(table, at, vec4(t, dense_low / dense, min(1.0 / (dense * exp(-goal)), 6e4), whole));
+}

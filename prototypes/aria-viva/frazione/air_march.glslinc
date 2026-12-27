@@ -1,0 +1,67 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Lit fraction of one ray. Needs air_math.glslinc above it, and these, defined by whoever includes:
+//   float air_sun_seen(vec3 p, float t);  0 in shadow, 1 lit (p world, t distance from the eye)
+//   float air_noise(vec3 p);              -1..1, mean 0, already drifted by the wind
+//   float heavy_sigma(vec3 p);            extra density in 1/m (the contract's replaceable function)
+//
+// The ray is cut in `n` slices holding equal shares of the closed-form (1 - T). One sun lookup per
+// slice. The same walk measures how much the real density (noise, heavy air) differs from the
+// closed form, so the result is:
+//   x = lit fraction, weighted by what each slice really sends to the eye
+//   y = real optical depth minus closed-form optical depth
+//   z = mean distance (from the eye) of the light that reaches it, used to reproject
+
+struct AirRay {
+	vec3 eye;
+	vec3 dir;
+	float start;  // no air before this distance
+	float end;  // distance of the surface (or of the sky)
+	vec4 layers;
+	float y_ref;
+	float sin_sun;
+	float sun_fade;  // 0..1, how much the air above dims the sun
+	float noise_strength;  // 0..1, applied to the low layer only
+	float noise_period;  // metres of one noise cell
+};
+
+vec3 air_march(AirRay r, int n, float jitter) {
+	float span = r.end - r.start;
+	if (span <= 0.0) {
+		return vec3(1.0, 0.0, r.end);
+	}
+	vec3 o = r.eye + r.dir * r.start;
+	float oh = o.y - r.y_ref;
+	// Past tau = 9 less than 0.02 % of the light is left.
+	float total = min(air_tau(r.layers, oh, r.dir.y, span), 9.0);
+	float share = total * air_expm1_over(total);  // 1 - exp(-total), without cancellation
+	float closed_before = 0.0;
+	float real = 0.0;
+	float sum_w = 0.0;
+	float sum_v = 0.0;
+	float sum_t = 0.0;
+	for (int i = 0; i < n; i++) {
+		float closed_after = i + 1 == n ? total : -log(1.0 - share * float(i + 1) / float(n));
+		float closed = closed_after - closed_before;
+		float goal = -log(1.0 - share * (float(i) + jitter) / float(n));
+		float t = air_distance(r.layers, oh, r.dir.y, goal, span);
+		vec3 p = o + r.dir * t;
+		vec2 here = air_layers(r.layers, p.y - r.y_ref);
+		float model = max(here.x + here.y, 1e-7);
+		float stretch = closed / model;  // metres covered by this slice
+		float fade = clamp(r.noise_period / max(stretch, 1e-3), 0.0, 1.0);
+		float sigma = model + here.x * r.noise_strength * fade * air_noise(p) + heavy_sigma(p);
+		float thick = clamp(closed * sigma / model, 0.0, 9.0);
+		float w = exp(-real) * thick * air_expm1_over(thick);
+		float left = mix(1.0, air_sun_left(r.layers, p.y - r.y_ref, r.sin_sun), r.sun_fade);
+		float v = air_sun_seen(p, t + r.start) * left;
+		sum_w += w;
+		sum_v += w * v;
+		sum_t += w * (t + r.start);
+		real += thick;
+		closed_before = closed_after;
+	}
+	if (sum_w < 1e-9) {
+		return vec3(1.0, 0.0, r.end);
+	}
+	return vec3(sum_v / sum_w, real - total, sum_t / sum_w);
+}

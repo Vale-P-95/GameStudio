@@ -7,6 +7,11 @@
 class_name PlayerTraversal
 extends RefCounted
 
+## Under the top of a ladder the deck it serves ends: the floor below is looked for from there
+## down, in steps (m).
+const LADDER_DECK := 0.9
+const LADDER_STEP := 0.25
+
 var p: Player
 
 var _path_from := Vector3.ZERO
@@ -258,11 +263,23 @@ func _try_ladder(dir: Vector3) -> bool:
 func _start_ladder(ladder: KitLadder, from_above: bool) -> void:
 	_ladder = ladder
 	_ladder_stick_held = from_above
-	_ladder_floor = ground_height(ladder.hold_at(ladder.foot.y), ladder.foot.y + 1.2, ladder.foot.y)
+	_ladder_floor = _floor_of(ladder)
 	_ladder_height = ladder.top.y - 0.35 if from_above else p.global_position.y + 0.1
 	p.visual.rotation.y = MovementMath.yaw_of(-ladder.normal)
 	p.velocity = Vector3.ZERO
 	p._set_state(Player.State.CLIMB)
+
+
+## Where a climb down ends: the first floor met along the rungs. A ladder can go on under a jetty
+## or a deck built over its foot.
+func _floor_of(ladder: KitLadder) -> float:
+	var height := ladder.top.y - LADDER_DECK
+	while height > ladder.foot.y + LADDER_STEP:
+		var floor_y := ground_height(ladder.hold_at(height), height + LADDER_STEP, ladder.foot.y)
+		if floor_y >= height:
+			return floor_y
+		height -= LADDER_STEP
+	return ground_height(ladder.hold_at(ladder.foot.y), ladder.foot.y + 1.2, ladder.foot.y)
 
 
 func _process_ladder(delta: float) -> void:

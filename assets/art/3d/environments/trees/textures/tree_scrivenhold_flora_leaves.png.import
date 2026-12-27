@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3decjsvcsgsx"
-path.bptc="res://.godot/imported/tree_scrivenhold_flora_leaves.png-ff8559ac15dc54034962248ae3661cf1.bptc.ctex"
+path.s3tc="res://.godot/imported/tree_scrivenhold_flora_leaves.png-ff8559ac15dc54034962248ae3661cf1.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/3d/environments/trees/textures/tree_scrivenhold_flora_leaves.png"
-dest_files=["res://.godot/imported/tree_scrivenhold_flora_leaves.png-ff8559ac15dc54034962248ae3661cf1.bptc.ctex"]
+dest_files=["res://.godot/imported/tree_scrivenhold_flora_leaves.png-ff8559ac15dc54034962248ae3661cf1.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

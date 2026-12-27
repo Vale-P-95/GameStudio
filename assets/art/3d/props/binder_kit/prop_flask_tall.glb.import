@@ -41,30 +41,10 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_glass": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/glass.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/glass.tres"
-},
-"M_liquid": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/liquid.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/liquid.tres"
-},
-"M_mossreed": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossreed.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/mossreed.tres"
-},
 "M_bark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
-},
-"M_saddle": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/saddle.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/saddle.tres"
 },
 "M_copper": {
 "use_external/enabled": true,
@@ -76,10 +56,30 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/cord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/cord.tres"
 },
+"M_glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/glass.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/glass.tres"
+},
+"M_liquid": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/liquid.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/liquid.tres"
+},
 "M_mossrag": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/mossrag.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/mossrag.tres"
+},
+"M_mossreed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossreed.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/mossreed.tres"
+},
+"M_saddle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/saddle.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/saddle.tres"
 }
 }
 }

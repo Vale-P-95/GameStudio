@@ -50,7 +50,7 @@
 		{
 			"id": "wet_cloth",
 			"model": "res://assets/art/3d/props/village_goods/basket_laundry/basket_laundry.glb",
-			"at": [-318.95, 0, 70.62],
+			"at": [-318.95, 0, 70.0],
 			"yaw": 70,
 			"hold": "belly",
 			"grip": [0.18, 0.04]
@@ -295,7 +295,7 @@
 				{
 					"from": 6,
 					"steps": [
-						{"take": "wet_cloth", "at": [-318.63, 70.73], "by": "w25"},
+						{"take": "wet_cloth", "at": [-318.63, 70.11], "by": "w25"},
 						{"leave": [-312.5, 0, 70.0, 20], "at": [-312.62, 70.32], "by": "w26"},
 						{
 							"clip": "Hang_Cloth",
@@ -316,7 +316,7 @@
 							"by": "w31"
 						},
 						{"take": "wet_cloth", "at": [-311.95, 80.39], "by": "w30"},
-						{"leave": "back", "at": [-318.63, 70.73], "by": "w25"},
+						{"leave": "back", "at": [-318.63, 70.11], "by": "w25"},
 						{"clip": "Stir", "at": [-315.4, 68.2], "face": [-315.4, 67.4], "seconds": [16, 24], "by": "w27"}
 					]
 				},

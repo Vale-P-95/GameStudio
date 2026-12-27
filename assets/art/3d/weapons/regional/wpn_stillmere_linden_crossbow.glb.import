@@ -41,6 +41,26 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"M_ash": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
+},
+"M_barkcord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
+},
+"M_bone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bone.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bone.tres"
+},
+"M_horn": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
+},
 "M_linden": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/linden.tres",
@@ -51,45 +71,20 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/marshiron.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/marshiron.tres"
 },
-"M_reedcloth": {
+"M_mossrag": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/reedcloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/reedcloth.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossrag.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/mossrag.tres"
 },
 "M_ochrecord": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
 },
-"M_mossrag": {
+"M_reedcloth": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/mossrag.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/mossrag.tres"
-},
-"M_ash": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
-},
-"M_bone": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/bone.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/bone.tres"
-},
-"M_tarwood": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarwood.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/tarwood.tres"
-},
-"M_barkcord": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
-},
-"M_horn": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/reedcloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/reedcloth.tres"
 },
 "M_sinew": {
 "use_external/enabled": true,
@@ -100,6 +95,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/tarred.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/tarred.tres"
+},
+"M_tarwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/tarwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/tarwood.tres"
 }
 }
 }

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://m88fxi0jvmdb"
-path.bptc="res://.godot/imported/range_cedar_deep_light.png-779c6492d18b134dd2e223d159ecd203.bptc.ctex"
+path.s3tc="res://.godot/imported/range_cedar_deep_light.png-779c6492d18b134dd2e223d159ecd203.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/sky/range_cedar_deep_light.png"
-dest_files=["res://.godot/imported/range_cedar_deep_light.png-779c6492d18b134dd2e223d159ecd203.bptc.ctex"]
+dest_files=["res://.godot/imported/range_cedar_deep_light.png-779c6492d18b134dd2e223d159ecd203.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

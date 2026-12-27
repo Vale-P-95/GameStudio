@@ -24,6 +24,8 @@ const KINDS: PackedStringArray = [
 const LIDS: PackedStringArray = ["Lid", "Cap", "Cloth", "Hide"]
 ## Parts of the models that Wren takes away.
 const INSIDE: PackedStringArray = ["Coins", "Goods", "Pages"]
+## The part that carries on the ground of the land: like the grass, no outline and no shadow.
+const SOD := &"Sod"
 
 static var _ink: ShaderMaterial
 
@@ -49,6 +51,9 @@ static func create(kind: String, tier: StringName = &"") -> ContainerModel:
 	var known := kind_of(kind)
 	var shows := known != "" and known != "cache"
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if mesh.name == SOD:
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			continue
 		_ink_mesh(mesh, kind if shows else "")
 	if shows:
 		node.scale = Vector3.ONE * ContainerLook.scale_of(known)
