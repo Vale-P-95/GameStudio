@@ -1032,12 +1032,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ## Tecniche in prova
 
 ### Ossa di torsione e mezze ossa alle giunture
-- **Stato:** in prova in Blender su tubi con le misure di Wren (27/12/2026). In Godot manca il modificatore.
+- **Stato:** in prova su tubi con le misure di Wren (27/12/2026). In Godot la calcola `LimbHelpers`, che nelle sette pose coincide con Blender entro 0,02 mm. Non è ancora attaccato a nessun personaggio: il Wren di oggi non ha queste ossa.
 - **Problema:** con le 53 ossa di oggi, girando la mano di 85° il polso scende al 54% della sezione e il ginocchio piegato al 42%.
 - **Come funziona:** tre ossa per tratto di arto distribuiscono il giro attorno all'asse. Un osso per giuntura gira della metà della piega e spinge di pochi millimetri verso l'esterno. Conta la sfumatura dei pesi: deve avere il massimo piatto, non a punta, altrimenti il ginocchio diventa uno spigolo.
 - **Risultato:** sezione al 94% nelle torsioni, 74-89% nelle pieghe; volume fra 93 e 98% in sette pose.
 - **Limiti:** resta una piccola fessura dietro il ginocchio a 130°, da chiudere con i pesi della maglia vera. L'osso di correzione deve avere gli stessi assi dell'osso che lo comanda.
-- **Dove sta:** `tools/blender/wren/scheletro.py`, [pagina](https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP).
+- **Dove sta:** `tools/blender/wren/scheletro.py`, `src/gameplay/player/limb_helpers.gd`, [pagina](https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP).
 
 ### Geometria che si infittisce da vicino
 - **Origine:** adattata
