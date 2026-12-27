@@ -77,9 +77,10 @@ const ROCK_LOOK := {
 	"rock": "narrows_gorge_cliff",
 	"rock_metres": 5.0,
 	"rock_depth": 0.28,
-	"rock_hue": 0.5,
-	"crease_light": 0.68,
-	"rock_tint": Vector3(0.80, 0.78, 0.94),
+	"rock_hue": 0.4,
+	"crease_light": 0.60,
+	"shade_break": 1.0,
+	"rock_tint": Vector3(0.44, 0.47, 0.70),
 }
 ## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
 const FALL_LOOK := {
