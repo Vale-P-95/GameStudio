@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgcg30n4svl36"
-path.bptc="res://.godot/imported/cloud_belt_veils.png-557ac86764e9d279f679b4b8d438640e.bptc.ctex"
+uid="uid://bgygrq8easg2n"
+path.bptc="res://.godot/imported/clouds_veils.png-c8cd98b95aa2820f7cd27c617ac9600b.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/art/sky/cloud_belt_veils.png"
-dest_files=["res://.godot/imported/cloud_belt_veils.png-557ac86764e9d279f679b4b8d438640e.bptc.ctex"]
+source_file="res://assets/art/sky/clouds_veils.png"
+dest_files=["res://.godot/imported/clouds_veils.png-c8cd98b95aa2820f7cd27c617ac9600b.bptc.ctex"]
 
 [params]
 

@@ -14,14 +14,13 @@ func test_a_land_picks_its_own_clouds() -> void:
 	var sky := ShaderMaterial.new()
 
 	DayNightCycle.shape_sky(
-		sky, {"cloud_place": [0.3, 0.6], "cloud_belt": "swept", "belt_turn": 40, "belt_soft": 1.5}
+		sky, {"cloud_place": [0.3, 0.6], "clouds": {"set": "swept", "soft": 0.4}}
 	)
 
 	assert_vector(sky.get_shader_parameter("cloud_place")).is_equal(Vector2(0.3, 0.6))
-	var belt := sky.get_shader_parameter("cloud_belt") as Texture2D
-	assert_str(belt.resource_path).is_equal(DayNightCycle.CLOUD_BELT % "swept")
-	assert_float(sky.get_shader_parameter("belt_turn")).is_equal_approx(40.0, 0.001)
-	assert_float(sky.get_shader_parameter("belt_soft")).is_equal_approx(1.5, 0.001)
+	var sheet := sky.get_shader_parameter("cloud_sheet") as Texture2D
+	assert_str(sheet.resource_path).is_equal(CloudDrift.SHEET % "swept")
+	assert_float(sky.get_shader_parameter("cloud_soft")).is_equal_approx(0.4, 0.001)
 
 
 func test_a_land_that_says_nothing_has_cumuli_and_a_bare_horizon() -> void:
@@ -29,8 +28,8 @@ func test_a_land_that_says_nothing_has_cumuli_and_a_bare_horizon() -> void:
 
 	DayNightCycle.shape_sky(sky, {})
 
-	var belt := sky.get_shader_parameter("cloud_belt") as Texture2D
-	assert_str(belt.resource_path).is_equal(DayNightCycle.CLOUD_BELT % "cumuli")
+	var sheet := sky.get_shader_parameter("cloud_sheet") as Texture2D
+	assert_str(sheet.resource_path).is_equal(CloudDrift.SHEET % "cumuli")
 	assert_bool(sky.get_shader_parameter("range_on")).is_false()
 
 
@@ -48,7 +47,9 @@ func test_a_land_without_a_far_range_lets_go_of_the_one_before() -> void:
 func test_every_land_has_its_clouds_and_its_far_country() -> void:
 	for land in LANDS:
 		var cycle := _cycle(land)
-		assert_bool(ResourceLoader.exists(DayNightCycle.CLOUD_BELT % cycle["cloud_belt"])).is_true()
+		var set_name: String = cycle["clouds"]["set"]
+		assert_bool(ResourceLoader.exists(CloudDrift.SHEET % set_name)).is_true()
+		assert_int(CloudDrift.pictures_of(set_name).size()).is_greater_equal(8)
 		assert_str(cycle["range"]["name"]).is_equal(land)
 		assert_bool(ResourceLoader.exists(DayNightCycle.RANGE_LIGHT % land)).is_true()
 		assert_bool(ResourceLoader.exists(DayNightCycle.RANGE_PAINT % land)).is_true()

@@ -1,7 +1,7 @@
 // Painted storybook sky (design/art/stillmere-bibbia-visiva.md section 7, decision of 21/12/2026).
-// Gradient from the light preset, a soft sun halo in the haze, a belt of clouds with a baked volume
-// (tools/art/sky/bake_clouds.py) that the sun lights from where it stands, and a thin moving
-// ceiling over it. No raymarching: a sky pixel costs a few texture reads.
+// Gradient from the light preset, a soft sun halo in the haze, clouds with a baked volume
+// (tools/art/sky/bake_clouds.py) that cross it one by one, lit from where the sun stands, and a thin
+// moving ceiling over them. No raymarching: a sky pixel costs a few texture reads.
 shader_type sky;
 render_mode use_debanding;
 
@@ -35,21 +35,24 @@ uniform float cloud_tones : hint_range(1.0, 8.0) = 3.0;
 uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.9;
 // Where in the noise a land reads its clouds: two lands never stand under the same sky.
 uniform vec2 cloud_place = vec2(0.0);
-// The belt of clouds, half a turn wide and 45 degrees high: how much light a cloud takes from its
-// right, from its left and from the side of who looks (R, G, B) and how much it covers (A).
-uniform sampler2D cloud_belt : filter_linear_mipmap, repeat_enable, hint_default_transparent;
-// Its turn around the land (degrees), so a land can stand its great cloud behind a landmark.
-uniform float belt_turn = 0.0;
-// The painted colours are for paper: in the light of the day a cloud is brighter than that.
-uniform float belt_gain : hint_range(0.5, 2.0) = 1.2;
-uniform float belt_opacity : hint_range(0.0, 1.0) = 1.0;
-// A second, smaller and slower row of the same clouds low on the horizon (0 none).
-uniform float belt_far : hint_range(0.0, 1.0) = 0.8;
-// How soft the belt is (levels of detail lost): 0 painted edges, 2 a veil of mist.
-uniform float belt_soft : hint_range(0.0, 4.0) = 0.0;
-// Turns of the belt in a second: one an hour, when TIME starts again, so it never jumps.
-uniform float belt_speed = 0.00027778;
-// How low on the sky the thin ceiling comes down (dir.y): under it only the belt is seen.
+// The clouds that cross the sky, nearest first (cloud_drift.gd moves them). `cloud_sheet`: how much
+// light a cloud takes from its right, from its left and from the side of who looks (R, G, B) and
+// how much it covers (A).
+uniform sampler2D cloud_sheet : filter_linear_mipmap, hint_default_transparent;
+// Which way it stands (x, z), and there half its width, its foot over the horizon, its own number
+// and its height, all as shares of the distance.
+uniform vec2 cloud_way[32];
+uniform vec4 cloud_at[32];
+// Its place on the sheet: corner and size, the width negative when it is mirrored.
+uniform vec4 cloud_look[32];
+// How worn it is (0 whole, 1 gone), the air in front of it.
+uniform vec2 cloud_state[32];
+uniform int cloud_count = 0;
+uniform float cloud_gain : hint_range(0.3, 2.0) = 1.0;
+uniform float cloud_body : hint_range(0.0, 1.0) = 1.0;
+// How soft the clouds are (levels of detail lost): 0 crisp edges, 2 banks of mist.
+uniform float cloud_soft : hint_range(0.0, 4.0) = 0.0;
+// How low on the sky the thin ceiling comes down (dir.y): under it only the clouds are seen.
 uniform float ceiling_from : hint_range(0.0, 1.0) = 0.3;
 // The far scenery of the land, a full turn from north clockwise baked by tools/art/sky/bake_range.py:
 // the light it takes from right, left and viewer (RGB) and its cover (A); its own colour (RGB) and
@@ -88,6 +91,18 @@ float cloud_density(vec2 uv, vec2 wind, float t) {
 	return smoothstep(edge - cloud_softness, edge + cloud_softness, n);
 }
 
+// Thin ice clouds: fibres drawn out along the wind, in patches, with no edge.
+float cirrus(vec2 uv, vec2 wind, float t) {
+	uv += cloud_place - wind * cloud_speed * t;
+	float patch_of = texture(cloud_noise, uv * 1.3).r;
+	vec2 along = vec2(dot(uv, wind), dot(uv, vec2(-wind.y, wind.x)));
+	along.y += (patch_of - 0.5) * 0.07;
+	float broad = texture(cloud_noise, along * vec2(1.1, 4.6) + vec2(0.21, 0.63)).r;
+	float fine = texture(cloud_noise, along * vec2(3.0, 19.0) + vec2(broad * 0.12, 0.0)).r;
+	float body = smoothstep(0.62 - cloud_coverage * 0.5, 1.02 - cloud_coverage * 0.35, patch_of * 0.6 + broad * 0.4);
+	return body * (0.35 + 0.65 * smoothstep(0.25, 0.75, fine * 0.65 + broad * 0.35));
+}
+
 // One painted star per cell of the sky dome, a few of them brighter and twinkling.
 vec3 stars(vec3 dir, float t) {
 	vec2 cell = dir.xz / (dir.y + 0.35) * 90.0;
@@ -103,60 +118,76 @@ vec3 stars(vec3 dir, float t) {
 	return mix(vec3(0.75, 0.82, 1.0), vec3(1.0, 0.93, 0.75), fract(pick * 53.0)) * glow;
 }
 
-const float BELT_TOP = 0.7853982; // 45 degrees
-
-// One row of the belt over nothing: rgb already weighed by the cover in alpha. `size` shrinks it,
-// `flip` -1 mirrors it (and the two sides of its light).
-vec4 belt_row(vec3 dir, float climb, vec3 sun_dir, float t, float turn, float size, float flip,
-		float haze) {
-	float up = climb / (BELT_TOP * size);
-	if (up >= 1.0) {
-		return vec4(0.0);
-	}
-	float around = atan(dir.z, dir.x) / PI;
-	vec2 uv = vec2(flip * (around / size - turn - t * belt_speed), 1.0 - up);
-	// The edges breathe and curl slowly.
-	vec2 curl = textureLod(cloud_noise, uv * vec2(9.0, 2.2) + vec2(t * 0.0021, t * 0.0013), 0.0).rg;
-	uv += (curl.r - 0.5) * vec2(0.0016, 0.0060);
+// All the clouds in one direction over nothing: rgb already weighed by the cover in alpha.
+vec4 drifting(vec3 dir, vec3 sun_dir, float t) {
+	float climb = asin(clamp(dir.y, -1.0, 1.0));
 	// The bearing jumps at the west: the level of detail comes from the angle of a pixel.
 	float pixel = length(fwidth(dir)) * 0.7;
-	float lod = max(log2(pixel * float(textureSize(cloud_belt, 0).x) / (PI * size)), 0.0) + belt_soft;
-	vec4 seen = textureLod(cloud_belt, uv, lod);
-	float cover = seen.a * smoothstep(1.0, 0.86, up) * smoothstep(0.004, 0.05, climb);
-	if (cover <= 0.003) {
-		return vec4(0.0);
-	}
+	vec2 sheet = vec2(textureSize(cloud_sheet, 0));
 	vec2 ahead = normalize(dir.xz + vec2(1e-5));
-	float across = dot(vec2(-ahead.y, ahead.x), sun_dir.xz) * flip;
+	float across = dot(vec2(-ahead.y, ahead.x), sun_dir.xz);
 	float front = -dot(ahead, sun_dir.xz);
-	float high = max(sun_dir.y, 0.0) * 0.55 + 0.08;
 	float behind = max(-front, 0.0);
+	float high = max(sun_dir.y, 0.0) * 0.7 + 0.10;
 	vec3 share = vec3(max(across, 0.0), max(-across, 0.0), max(front, 0.0));
-	float both = (seen.r + seen.g) * 0.5;
-	float lit = (dot(seen.rgb, share) + both * (high + behind * 0.45))
-			/ (share.r + share.g + share.b + high + behind * 0.8);
-	// Three painted planes with soft passages: belly, turn of the form, crown.
-	lit = smoothstep(0.08, 0.30, lit) * 0.42 + smoothstep(0.30, 0.56, lit) * 0.58;
-	// With the sun behind it a cloud is dark in the body and burns at the rim.
+	float all = share.r + share.g + share.b + high + behind * 0.8;
 	float glow = max(dot(dir, sun_dir), 0.0);
-	float rim = (1.0 - smoothstep(0.35, 0.98, seen.a)) * behind;
-	vec3 colour = mix(cloud_shade_color, cloud_light_color, clamp(lit + rim * 0.7, 0.0, 1.0));
-	colour *= belt_gain;
-	colour += sun_glow_color * (pow(glow, 12.0) * (0.10 + 0.7 * rim));
-	// The air lies thicker in front of what stands low.
-	colour = mix(colour, sky_horizon_color, clamp(haze + 0.55 * exp(-climb * 11.0), 0.0, 1.0));
-	return vec4(colour * cover, cover);
-}
-
-vec4 belt(vec3 dir, vec3 sun_dir, float t) {
-	float climb = asin(clamp(dir.y, 0.0, 1.0));
-	vec4 near = belt_row(dir, climb, sun_dir, t, belt_turn / 180.0, 1.0, 1.0, 0.0);
-	if (belt_far <= 0.0 || near.a > 0.99) {
-		return near;
+	float near_sun = pow(glow, 12.0);
+	// The shade of a cloud holds the blue of the sky over it, its light the colour of the sun.
+	vec3 shade = mix(cloud_shade_color, sky_top_color, 0.22);
+	vec3 half_light = mix(cloud_shade_color, cloud_light_color, 0.62);
+	vec4 sum = vec4(0.0);
+	for (int i = 0; i < cloud_count; i++) {
+		vec4 at = cloud_at[i];
+		// Each stands upright on a plane that faces the land: its foot is straight, not an arc.
+		vec2 way = cloud_way[i];
+		float ahead_of = dot(dir.xz, way);
+		if (ahead_of <= 0.05) {
+			continue;
+		}
+		float x = dot(dir.xz, vec2(-way.y, way.x)) / (ahead_of * at.x);
+		float y = (dir.y / ahead_of - at.y) / at.w;
+		if (abs(x) >= 1.0 || y <= 0.0 || y >= 1.0) {
+			continue;
+		}
+		vec4 look = cloud_look[i];
+		vec2 state = cloud_state[i];
+		vec2 inside = vec2(x * 0.5 + 0.5, 1.0 - y);
+		// Its own noise travels with it and turns over slowly: the heads boil, the edges fray.
+		vec2 grain = vec2(x * at.x, y * at.w) / at.w * 0.55 + at.z * vec2(7.3, 3.9);
+		vec4 boil = textureLod(cloud_noise, grain + vec2(t * 0.0009, -t * 0.0016), 0.0);
+		float curl = textureLod(cloud_noise, grain * 3.1 + vec2(-t * 0.0021, t * 0.0013), 0.0).r;
+		vec2 bend = vec2(boil.r - 0.5, curl - 0.5) * vec2(0.055, 0.10) * smoothstep(0.0, 0.25, y);
+		inside = clamp(inside + bend * vec2(at.w / at.x, 1.0), 0.001, 0.999);
+		float lod = max(log2(pixel * abs(look.w) * sheet.y / at.w), 0.0) + cloud_soft;
+		// As it goes it loses its details first, then its body: a breath, not crumbs.
+		lod = max(lod, state.x * 4.0);
+		vec4 seen = textureLod(cloud_sheet, look.xy + inside * look.zw, lod);
+		// It wears away from the thin parts inwards, where the noise lets it.
+		float bite = state.x * (0.25 + 0.8 * boil.r + 0.25 * curl) + 0.10 * (boil.r - 0.4);
+		float cover = clamp((seen.a - max(bite, 0.0)) / max(1.0 - bite, 0.45), 0.0, 1.0);
+		cover *= smoothstep(0.0, 0.03, climb) * (1.0 - state.x * state.x);
+		if (cover <= 0.004) {
+			continue;
+		}
+		vec3 faces = look.z < 0.0 ? seen.grb : seen.rgb;
+		float lit = (dot(faces, share) + (faces.r + faces.g) * 0.5 * (high + behind * 0.45)) / all;
+		// From the belly to the crown without steps; only the last light keeps an edge.
+		lit *= mix(0.72, 1.0, smoothstep(0.0, 0.45, y));
+		vec3 colour = mix(shade, half_light, smoothstep(0.03, 0.42, lit));
+		colour = mix(colour, cloud_light_color, smoothstep(0.34, 0.78, lit));
+		// With the sun behind it a cloud is dark in the body and burns at the rim.
+		float rim = (1.0 - smoothstep(0.25, 0.95, cover)) * behind;
+		colour = mix(colour, cloud_light_color, rim * 0.6) * cloud_gain;
+		colour += sun_glow_color * near_sun * (0.10 + 0.7 * rim);
+		// The air lies thicker in front of what stands low and far.
+		colour = mix(colour, sky_horizon_color, clamp(state.y + 0.45 * exp(-climb * 11.0), 0.0, 1.0));
+		sum += vec4(colour, 1.0) * (cover * (1.0 - sum.a));
+		if (sum.a > 0.985) {
+			break;
+		}
 	}
-	// It stands still, as what is far does. A third as large: the half turn is cut in three, so the row still closes on itself.
-	vec4 far = belt_row(dir, climb, sun_dir, 0.0, belt_turn / 60.0 + 0.41, 1.0 / 3.0, -1.0, 0.30);
-	return near + far * belt_far * (1.0 - near.a);
+	return sum;
 }
 
 const float RANGE_LOW = -1.5; // degrees, the same number as in bake_range.py
@@ -231,21 +262,27 @@ void sky() {
 		// The radiance pass skips the wind, so reflections do not need a new cubemap every frame.
 		float t = AT_CUBEMAP_PASS ? 0.0 : TIME;
 		vec2 wind = dot(wind_field.xy, wind_field.xy) > 0.0 ? normalize(wind_field.xy) : vec2(0.95, 0.32);
-		float d = cloud_density(uv, wind, t);
-		// Light comes from the sun side of each cloud: sample a little toward the sun.
-		float d_sun = cloud_density(uv + sun_dir.xz * 0.04, wind, t);
-		float lit = clamp(0.6 + (d - d_sun) * 2.5 + halo * 0.5, 0.0, 1.0);
-		// Painted tones with a soft step between them: a hard floor() drew stair edges.
-		float band = lit * cloud_tones;
-		lit = (floor(band) + smoothstep(0.15, 0.85, fract(band))) / cloud_tones;
-		vec3 cloud = mix(cloud_shade_color, cloud_light_color, lit);
-		cloud += sun_glow_color * halo * 0.35;
-		// Overcast it closes down to the horizon, otherwise it leaves the low sky to the belt.
 		float closed = smoothstep(0.62, 0.85, cloud_coverage);
-		float fade = mix(smoothstep(ceiling_from, ceiling_from + 0.35, dir.y), smoothstep(0.0, 0.12, dir.y), closed);
-		// Over the belt it is a veil, not a second set of clouds.
-		col = mix(col, cloud, d * cloud_opacity * fade * mix(0.5, 1.0, closed));
-		vec4 bank = belt(dir, sun_dir, t) * belt_opacity * (1.0 - closed);
+		if (closed < 1.0) {
+			// High over the clouds only threads of ice, combed by the wind.
+			float thread = cirrus(uv, wind, t) * smoothstep(ceiling_from, ceiling_from + 0.35, dir.y);
+			vec3 ice = mix(cloud_light_color, sky_top_color, 0.18) + sun_glow_color * halo * 0.35;
+			col = mix(col, ice, thread * cloud_opacity * 0.62 * (1.0 - closed));
+		}
+		if (closed > 0.0) {
+			// Overcast: one ceiling down to the horizon.
+			float d = cloud_density(uv, wind, t);
+			// Light comes from the sun side of each cloud: sample a little toward the sun.
+			float d_sun = cloud_density(uv + sun_dir.xz * 0.04, wind, t);
+			float lit = clamp(0.6 + (d - d_sun) * 2.5 + halo * 0.5, 0.0, 1.0);
+			// A hint of painted tones, never flat patches.
+			float band = lit * cloud_tones;
+			lit = mix(lit, (floor(band) + smoothstep(0.15, 0.85, fract(band))) / cloud_tones, 0.35);
+			vec3 cloud = mix(cloud_shade_color, cloud_light_color, lit);
+			cloud += sun_glow_color * halo * 0.35;
+			col = mix(col, cloud, d * cloud_opacity * smoothstep(0.0, 0.12, dir.y) * closed);
+		}
+		vec4 bank = drifting(dir, sun_dir, t) * cloud_body * (1.0 - closed);
 		col = col * (1.0 - bank.a) + bank.rgb;
 		veil = bank.a;
 	}

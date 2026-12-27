@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca8vpv06xj2a6"
-path.bptc="res://.godot/imported/cloud_belt_storm.png-5c38bda789c85e204313fbdc06b91357.bptc.ctex"
+uid="uid://3e76xl3bo6an"
+path.bptc="res://.godot/imported/clouds_veils_soft.png-af5d9549cdd224b303c18e2917787bbc.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/art/sky/cloud_belt_storm.png"
-dest_files=["res://.godot/imported/cloud_belt_storm.png-5c38bda789c85e204313fbdc06b91357.bptc.ctex"]
+source_file="res://assets/art/sky/clouds_veils_soft.png"
+dest_files=["res://.godot/imported/clouds_veils_soft.png-af5d9549cdd224b303c18e2917787bbc.bptc.ctex"]
 
 [params]
 
