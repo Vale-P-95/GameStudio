@@ -154,11 +154,14 @@ func _paint_ground() -> void:
 	for shore: String in ["east", "west"]:
 		_paint_shingle(layout.data["lines"][shore][0])
 	_paint_salt()
+	var areas: Array[Rect2] = []
 	for floor_rect: Array in layout.data["paved"]:
 		var from := Vector2(floor_rect[0], floor_rect[1])
 		var to := Vector2(floor_rect[2], floor_rect[3])
+		areas.append(Rect2(from, to - from))
 		var corners := [[from.x, from.y], [to.x, from.y], [to.x, to.y], [from.x, to.y]]
 		ground.paint_area(corners, LAYER_STONE)
+	ground.fray_edges(areas, [LAYER_STONE])
 
 
 ## Sand from under the sea to the foot of the cliff; `side` is 1 where the land lies east.

@@ -4,6 +4,8 @@
 class_name LibraryRock
 extends RefCounted
 
+## How much of the blots painted on the vertices of a stone shows under a rock of the library.
+const PAINTED_LIGHT := 0.35
 const DIR := "res://assets/art/environments/library3d/"
 
 
@@ -17,6 +19,7 @@ static func wear(paint: ShaderMaterial, spec: Dictionary) -> void:
 	paint.set_shader_parameter("library_albedo", load(drawing + "_albedo_height.webp"))
 	paint.set_shader_parameter("library_normal", load(drawing + "_normal_rough.webp"))
 	paint.set_shader_parameter("library_share", 1.0)
+	paint.set_shader_parameter("painted_light", PAINTED_LIGHT)
 	for key: String in spec:
 		if key.begins_with("library_"):
 			paint.set_shader_parameter(key, float(spec[key]))

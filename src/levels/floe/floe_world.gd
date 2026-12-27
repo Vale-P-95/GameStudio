@@ -25,9 +25,9 @@ const GROUND_NORMAL_DEPTH := 1.0
 ## The low warm sun turns the cream of the painted snow to sand and the blue of the ice to teal:
 ## these tints bring the colours in the game back to those of the plate.
 const TINTS: Dictionary[int, Color] = {
-	LAYER_SNOW: Color(1.02, 1.07, 1.20),
+	LAYER_SNOW: Color(0.92, 0.90, 0.90),
 	LAYER_ROCK: Color(0.55, 0.68, 1.0),
-	LAYER_TROD: Color(0.80, 0.88, 1.04),
+	LAYER_TROD: Color(0.70, 0.77, 0.87),
 	LAYER_ICE: Color(1.0, 1.04, 1.20),
 	LAYER_BLACK_ICE: Color(0.78, 0.90, 1.12),
 	LAYER_SHINGLE: Color(1.10, 1.08, 1.10),
@@ -59,6 +59,17 @@ const RIMS: Dictionary[String, Array] = {
 	"floe_spring_pool": [LAYER_SHINGLE, 4.7, 2.6],
 	"floe_steam_crack": [LAYER_ICE, 2.6, 2.4],
 	"floe_ice_crack": [LAYER_ICE, 1.6, 2.0],
+}
+## Shrubs and low plants live where the wind keeps the snow thin: stones and earth show at their
+## foot, as [bare half width, soft border (m), paint (0-1)] by the start of the rule's name.
+const BARED: Dictionary[String, Array] = {
+	"upland_cowberry": [0.55, 1.1, 0.78],
+	"road_avens": [0.35, 1.0, 0.66],
+	"foot_avens": [0.35, 1.0, 0.66],
+	"road_saxifrage": [0.35, 1.0, 0.66],
+	"upland_lichen": [0.40, 1.0, 0.70],
+	"road_birches": [0.45, 1.1, 0.70],
+	"bank_birches": [0.45, 1.1, 0.70],
 }
 ## Pieces of sculpted rock by place (gen_rock.py).
 const ROCK_TILES := {"camp": 5, "north": 9, "south": 7}
@@ -146,6 +157,7 @@ func _ready() -> void:
 	super._ready()
 	_freeze_ridges()
 	_paint_plates()
+	_bare_the_roots()
 
 
 ## What Wren treads on, for the sound of the steps.
@@ -293,6 +305,21 @@ func _freeze_ridges() -> void:
 	for part: Node in dressing.get_children():
 		if String(part.get_meta(&"rule_id", "")) in ICE_RULES:
 			(part as MultiMeshInstance3D).material_override = ice
+
+
+## The ground at the foot of the shrubs, once the dressing has found their places.
+func _bare_the_roots() -> void:
+	if dressing == null or terrain == null:
+		return
+	for part: Node in dressing.get_children():
+		var rim: Array = BARED.get(String(part.get_meta(&"rule_id", "")), [])
+		if rim.is_empty() or not part.has_meta(&"spots"):  # the far forms stand on the same spots
+			continue
+		var middle := (part as Node3D).position
+		for spot: Transform3D in part.get_meta(&"spots"):
+			var at := [middle.x + spot.origin.x, middle.z + spot.origin.z]
+			ground.paint_line([at, at], rim[0], rim[1], LAYER_SHINGLE, rim[2], 1.2)
+	ground.finish_paint()
 
 
 ## The flat tops of the ice show the painted snow and ice of the ground, cracked by the pressure:

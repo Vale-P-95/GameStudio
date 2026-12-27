@@ -22,7 +22,7 @@ const LOOK := {
 	"deep": "#33324A",
 	"lichen": "#6F8240",
 	"dust": "#3A3848",
-	"library": "boulder_mossy",
+	"library": "rock_mountain",
 	"library_metres": 1.0,
 	"library_depth": 0.04
 }

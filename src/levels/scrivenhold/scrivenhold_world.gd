@@ -169,11 +169,14 @@ func _build_terrain() -> void:
 
 func _paint_ground() -> void:
 	ground.paint_paths()
+	var areas: Array[Rect2] = []
 	for area: Array in layout.data["paved"]:
 		var low := Vector2(area[0], area[1])
 		var high := Vector2(area[2], area[3])
 		var corners := [[low.x, low.y], [high.x, low.y], [high.x, high.y], [low.x, high.y]]
 		ground.paint_area(corners, PAVED_LAYERS[area[4]])
+		areas.append(Rect2(low, high - low))
+	ground.fray_edges(areas, [LAYER_COBBLE, LAYER_PAVING])
 	_wear_the_apron()
 
 

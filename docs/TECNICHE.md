@@ -488,7 +488,26 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** calcolato in BC7 con mipmap: atlante da 5,6 a 22,4 MB per terra, roccia di una terra da 2,8 a 11,2 MB, Floe 45 MB in meno (tolta una roccia da 4096), terreni invariati. Millisecondi sul PC da misurare. Prima e dopo in `production/qa/evidence/environments/superfici-volume-2026-12-26.jpg`.
 - **Limiti:** il contorno di un pezzo resta quello del modello. Dove l'UV è stirata più di 3-7 volte (alcune travi e bugne) o il pezzo è dipinto con pochi pixel (foglie, stoffe) la profondità si spegne, altrimenti compaiono puntini. Le parti stirate le corregge la [pietra ridisegnata dalla forma](#pietra-stirata-ridisegnata-dalla-forma).
 - **Ombre che seguono le crepe (27/12):** nelle pareti le ombre larghe dipinte nei vertici erano nuvole morbide e facevano sembrare sfocata una roccia nitida. `shade_break` (0-1, spento se non richiesto) le rompe con l'altezza della roccia: il buio va nelle crepe, la luce sugli spigoli. In uso a Cedar Deep; da provare a Narrows ed Eight Vales.
+- **Massi sparsi senza macchie (27/12):** i colori dipinti nei vertici (uno ogni dieci centimetri) moltiplicavano la roccia della libreria e la coprivano di chiazze morbide. `painted_light` ne tiene solo un terzo quando il masso veste una roccia (`LibraryRock.PAINTED_LIGHT`), in tutte le terre.
 - **Dove sta:** `assets/art/shaders/kit_relief.gdshaderinc`, `library_rock.gdshaderinc`, `gorge_rock.gdshader`, `src/levels/dressing/library_rock.gd`, foto con `tools/godot/surface_closeups.tscn`.
+
+### Suoli scolpiti (`ground_sculpt.py`)
+- **Origine:** inventata (campo di altezze e luce ricavata dalla forma sono noti; nuovo è comporre zolle, briciole, sassi sfaccettati, crepe e paglie in metri veri).
+- **Stato:** in uso su terra dei sentieri di Stillmere e Hollow Plains, neve e neve battuta di Floe.
+- **Problema:** gli strati cuciti dalle tavole erano macchie larghe e morbide: da due metri la terra sembrava sfocata, senza una zolla né un sasso con volume.
+- **Come funziona:** prima si costruisce l'altezza in metri su una mattonella che si ripete, poi da quella si ricavano pendenza, incavi e colore: il chiaro sta sugli spigoli, lo scuro nelle fessure, e altezza, normali e tinta raccontano la stessa forma. La neve ha creste di vento; quella battuta orme di stivale con il bordo sbriciolato.
+- **Come si usa:** `python3 tools/art/ground_sculpt.py assets/art/environments/ground/<terra> <ricetta>` (`stillmere`, `hollow_plains`, `floe_snow`, `floe_trod`), circa 30 secondi. Una alla volta: usa molta memoria.
+- **Misurato:** stessi file, stessa misura e stesso numero di strati: memoria video invariata.
+- **Provato e tolto:** il fango delle risaie di Eight Vales sta sotto l'acqua, crepe e sassi asciutti lì non hanno senso.
+- **Limiti:** è uno script Python, non Material Maker né Blender. Il contorno del terreno resta quello della maglia; il volume è disegno, altezza di fusione e normali.
+
+### Bordi vivi: erba tra le lastre e radici nella ghiaia
+- **Origine:** inventata.
+- **Stato:** in uso a Narrows e Scrivenhold (lastricati), a Floe (cespugli e betulle).
+- **Problema:** i lastricati finivano contro l'erba con una riga dritta; a Floe i cespugli erano appoggiati sulla neve intatta.
+- **Come funziona:** `LandGround.fray_edges` abbassa a macchie la forza delle ultime lastre e ne sparge qualcuna fuori: la fusione per altezza fa entrare l'erba nelle fughe. I lati dove due lastricati si toccano restano interi. A Floe `_bare_the_roots` dipinge ghiaia ai piedi di ogni cespuglio dopo averlo posato, come dove il vento spazza la neve.
+- **Misurato:** solo pittura della mappa del terreno al caricamento, nessun disegno in più.
+- **Dove sta:** `src/levels/dressing/land_ground.gd`, `src/levels/floe/floe_world.gd` (`BARED`), prove in `tests/unit/levels/test_frayed_edges.gd`.
 
 ### Colle di zolla
 - **Origine:** inventata.

@@ -17,6 +17,9 @@ uniform float moss : hint_range(0.0, 1.0) = 0.0;
 uniform float lichen : hint_range(0.0, 1.0) = 0.35;
 // How much of the hue painted on the vertices stays: 1 = all, 0 = its light and dark alone.
 uniform float painted_hue : hint_range(0.0, 1.0) = 1.0;
+// How much of the light and dark painted on the vertices stays. A vertex every ten centimetres can
+// only paint wide soft blots: under a rock of the library, which has breaks of its own, they blur it.
+uniform float painted_light : hint_range(0.0, 1.0) = 1.0;
 // Height of the ground on the stone, in its own space: how deep the scatter sinks it.
 uniform float foot = 0.0;
 uniform float ink_strength : hint_range(0.0, 1.0) = 0.55;
@@ -24,6 +27,9 @@ uniform float ink_strength : hint_range(0.0, 1.0) = 0.55;
 uniform vec3 shadow_tint : source_color = vec3(0.60, 0.56, 0.74);
 uniform vec3 mid_tint : source_color = vec3(0.98, 0.95, 0.90);
 uniform vec3 light_tint = vec3(1.36, 1.27, 1.10);
+
+// Mean of the light painted by make_rock.py.
+const float PAINTED_MEAN = 0.58;
 
 varying vec3 v_local;
 varying vec3 v_up;
@@ -68,19 +74,22 @@ void fragment() {
 	vec3 bump = vec3(0.0);
 	float sunlit = 1.0;
 	float height = 0.5;
+	vec3 soil = dust_color;
 	if (library_share > 0.0) {
 		vec3 sight = -VIEW * mat3(VIEW_MATRIX);
 		vec4 rock = library_rock(v_rock_at, v_rock_up, sight * v_rock_turn, sun_glint.xyz * v_rock_turn,
 			length(VERTEX), bump, sunlit);
 		paint = rock_paint(paint, rock);
+		// The soil on the foot stains the rock: its breaks still show.
+		soil = rock_paint(soil, rock);
 		height = mix(0.5, rock.a, library_share);
 	}
 	float spots = smoothstep(0.56, 0.66, noise3(v_local * 4.7 + 9.0)) * smoothstep(0.1, 0.7, v_up.y);
 	paint = mix(paint, lichen_color, spots * lichen);
 	// The soil climbs the foot with a ragged edge and settles in the breaks first.
 	float over = v_up.x - foot;
-	float ragged = over + ((wash - 0.5) * 0.30 + (height - 0.5) * 0.20) * library_share;
-	paint = mix(paint, dust_color, (1.0 - smoothstep(0.02, 0.38, ragged)) * mix(0.6, 0.75, library_share));
+	float ragged = over + ((wash - 0.5) * 0.30 + (height - 0.5) * 0.45) * library_share;
+	paint = mix(paint, soil, (1.0 - smoothstep(0.02, 0.38, ragged)) * 0.6);
 	float soft = 0.0;
 	if (moss > 0.0) {
 		// Cushions: a ragged edge that follows the hollows, dark where the tuft starts.
@@ -105,6 +114,7 @@ void fragment() {
 	// Little sky reaches the line where the stone touches the ground.
 	paint *= mix(1.0, 0.62, (1.0 - smoothstep(0.0, 0.13, over)) * library_share);
 	vec3 tint = mix(vec3(dot(COLOR.rgb, vec3(0.30, 0.55, 0.15))), COLOR.rgb, painted_hue);
+	tint = mix(vec3(PAINTED_MEAN), tint, painted_light);
 	ALBEDO = mix(paint * tint, ink_color, line * ink_strength);
 	if (library_share > 0.0) {
 		// Moss fills the breaks. After the rim: the ink follows the stone, not its grain.

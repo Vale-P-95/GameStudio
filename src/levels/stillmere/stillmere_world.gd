@@ -76,7 +76,7 @@ const MARSH_UV_SCALE := 0.12
 const GROUND_TINTS := {
 	"mud": Color(0.80, 0.90, 1.02),
 	"marsh": Color(0.92, 0.95, 0.98),
-	"wetmud": Color(1.75, 1.62, 1.50),
+	"wetmud": Color(1.20, 1.18, 1.08),
 	"bank": Color(1.25, 1.22, 1.20),
 }
 ## Boardwalk planks float this far above the higher of terrain and water (design 5.2).

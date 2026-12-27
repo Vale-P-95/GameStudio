@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Terra dei sentieri (27/12):** rifatta con zolle, sassi mezzi sepolti, crepe e paglie che hanno volume da vicino, al posto delle macchie sfocate ([scheda](../TECNICHE.md#suoli-scolpiti-ground_sculptpy)).
 - **Superfici con volume, ora anche in gioco (27/12):** case, pontili, muri e oggetti di `StillmereLevels` e `SinkProps` tenevano ancora la texture piatta del modello: `KitLibrary.dress` li veste con l'atlante della palude, con grana e rilievo. Rupi, menhir e isolotti vestono il masso erratico della libreria invece della muratura. Costo sul PC da misurare ([tecnica](../TECNICHE.md#pietra-stirata-ridisegnata-dalla-forma)).
 - **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** cinque gru, moscerini sull'acqua, reti e lanterne che dondolano; animali ridotti da 174 a 65 e al massimo 15 svegli insieme (erano 48). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.

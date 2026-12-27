@@ -11,6 +11,10 @@ const GRASS_PAINT_LIMIT := 0.6
 const LITTER := 0.35
 ## Stones that show in the turf of a hill: strongest paint of their layer.
 const TURF_STONES := 0.42
+## The rim of a pavement: how much of its last slabs shows through the turf, and of the loose ones
+## just outside, from the most overgrown to the cleanest (paint, 0-1).
+const FRAY_IN := Vector2(0.52, 0.95)
+const FRAY_OUT := Vector2(-0.30, 0.50)
 ## Grass keeps this far above the water (m).
 const SHORE := 0.12
 ## Side (m) of the cells that know where a brook runs.
@@ -319,6 +323,48 @@ func paint_area(points: Array, layer: int) -> void:
 			):
 				_terrain.data.set_control_blend(spot, 0.0)
 				paint_point(Vector2(x, z), layer, 1.0)
+
+
+## Lets the turf into the straight border of the pavements painted by `paint_area` with `layers`: it
+## creeps between the last slabs, and a few of them lie in the grass outside. Call after all the
+## areas; a side where two pavements or a pavement and a road meet stays whole.
+func fray_edges(areas: Array[Rect2], layers: Array[int]) -> void:
+	var data := _terrain.data
+	var rims: Dictionary[Vector2i, Vector2] = {}
+	for area in areas:
+		var low := Vector2i(area.position.floor()) - Vector2i.ONE
+		var high := Vector2i(area.end.ceil()) + Vector2i.ONE
+		for x in range(low.x, high.x + 1):
+			for z in range(low.y, high.y + 1):
+				var inside := _paved_with(x, z, layers)
+				if inside < 0 or not data.has_regionp(Vector3(x, 0.0, z)):
+					continue
+				for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var next := Vector2i(x, z) + side
+					var spot := Vector3(next.x, 0.0, next.y)
+					if data.has_regionp(spot) and data.get_control_auto(spot):
+						rims[Vector2i(x, z)] = Vector2(inside, 1.0)
+						rims[next] = Vector2(inside, 0.0)
+	for at in rims:
+		var span := FRAY_IN if rims[at].y > 0.5 else FRAY_OUT
+		var worn := clampf(0.5 + wear.get_noise_2d(at.x * 2.3, at.y * 2.3) * 1.3, 0.0, 1.0)
+		var paint := lerpf(span.x, span.y, worn)
+		if rims[at].y > 0.5:
+			data.set_control_blend(Vector3(at.x, 0.0, at.y), paint)
+		elif paint > 0.0:
+			paint_point(Vector2(at), int(rims[at].x), paint)
+
+
+## The layer of `layers` that wholly covers a ground vertex, or -1.
+func _paved_with(x: int, z: int, layers: Array[int]) -> int:
+	var spot := Vector3(x, 0.0, z)
+	var data := _terrain.data
+	if not data.has_regionp(spot) or data.get_control_auto(spot):
+		return -1
+	if data.get_control_blend(spot) < 1.0:
+		return -1
+	var layer := data.get_control_overlay_id(spot)
+	return layer if layer in layers else -1
 
 
 ## Blends `layer` over layer 0 at one ground vertex; the strongest paint wins.
