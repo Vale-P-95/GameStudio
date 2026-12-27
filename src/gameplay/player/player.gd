@@ -96,6 +96,8 @@ var tools := PlayerTools.new(self)
 ## Aims and shoots the sling or the bow (mosse 20-21).
 var shooter := PlayerShooter.new(self)
 
+## Where she comes back after a fall, away from a fight.
+var spawn_point := Transform3D.IDENTITY
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _coyote_left := 0.0
 var _jump_buffer_left := 0.0
@@ -126,8 +128,6 @@ var _combo_index := 0
 var _queued := Queued.NONE
 var _hit_active := false
 var _knockback := Vector3.ZERO
-## Where she comes back after a fall, away from a fight.
-var spawn_point := Transform3D.IDENTITY
 var _pose_tween: Tween
 var _formula_target: Node3D
 var _was_on_floor := true

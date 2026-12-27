@@ -41,20 +41,30 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"M_reedcloth": {
+"M_ash": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/reedcloth.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/reedcloth.tres"
-},
-"M_leather": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 },
 "M_barkcord": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/barkcord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/barkcord.tres"
+},
+"M_feather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/feather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/feather.tres"
+},
+"M_horn": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
+},
+"M_leather": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/leather.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/leather.tres"
 },
 "M_marshiron": {
 "use_external/enabled": true,
@@ -71,20 +81,10 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/ochrecord.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/ochrecord.tres"
 },
-"M_ash": {
+"M_reedcloth": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
-},
-"M_horn": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
-},
-"M_feather": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/feather.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/feather.tres"
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/reedcloth.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/reedcloth.tres"
 }
 }
 }

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d34boi6tfclvu"
-path="res://.godot/imported/srf_bone_normal.webp-30f538c19c90dd63fc0692f1d08bef9b.ctex"
+path.s3tc="res://.godot/imported/srf_bone_normal.webp-30f538c19c90dd63fc0692f1d08bef9b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/weapons/surfaces/srf_bone_normal.webp"
-dest_files=["res://.godot/imported/srf_bone_normal.webp-30f538c19c90dd63fc0692f1d08bef9b.ctex"]
+dest_files=["res://.godot/imported/srf_bone_normal.webp-30f538c19c90dd63fc0692f1d08bef9b.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
