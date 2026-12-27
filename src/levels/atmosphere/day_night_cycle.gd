@@ -82,6 +82,9 @@ var _rain_presets: Dictionary = {}
 var _showers: Dictionary = {}
 ## How much the distance takes the colour of the sky; under 0 the preset's own value stays.
 var _fog_aerial := -1.0
+## A sun that climbs and sets as the true one does over a place: {"latitude", "tilt"} in degrees
+## (sun_over()). Empty: the plain arc of light_at().
+var _sun_path: Dictionary = {}
 ## Distance fog: {"begin", "end" (m), "strength"}. Empty keeps the exponential fog.
 var _depth_fog: Dictionary = {}
 var _mist: ShaderMaterial
@@ -233,7 +236,7 @@ func apply() -> void:
 		return
 	var wet := Showers.amount(day, time_of_day, _showers)
 	var values := Showers.overcast(sample(_keys, time_of_day), wet)
-	var light := light_at(time_of_day, noon_elevation)
+	var light := _light_now()
 	var night := night_amount(time_of_day)
 	sun.light_color = values["light_color"]
 	sun.light_energy = float(values["energy"]) * float(light["fade"])
@@ -290,8 +293,14 @@ func apply() -> void:
 func _to_light() -> Vector3:
 	if not _moon.is_empty() and not is_day(time_of_day):
 		return moon_direction(_moon)
-	var path: Vector3 = light_at(time_of_day, noon_elevation)["to_light"]
+	var path: Vector3 = _light_now()["to_light"]
 	return path.rotated(Vector3.UP, deg_to_rad(sun_turn))
+
+
+func _light_now() -> Dictionary:
+	if _sun_path.is_empty() or not is_day(time_of_day):
+		return light_at(time_of_day, noon_elevation)
+	return sun_over(time_of_day, float(_sun_path["latitude"]), float(_sun_path["tilt"]))
 
 
 ## Turns the sun without shaking the edges of the shadows around the camera (SteadySun).
@@ -341,6 +350,25 @@ static func light_at(hour: float, noon_degrees: float) -> Dictionary:
 	var flat := Vector3(cos(azimuth), 0.0, 0.35 + sin(azimuth) * 0.65).normalized()
 	var to_light := flat * cos(elevation) + Vector3.UP * sin(elevation)
 	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, 0.06, height)}
+
+
+## The same as light_at(), on the path of the true sun of a day of the year: `latitude` of the
+## place and `tilt` of the
+## sun over the equator (23.4 at midsummer), in degrees. Noon stands south (+Z); at
+## midsummer in the north it rises in the north-east, climbs slowly and sets in the north-west. The
+## hours of light stay those of the clock, whatever the length of the true day.
+static func sun_over(hour: float, latitude: float, tilt: float) -> Dictionary:
+	var place := deg_to_rad(latitude)
+	var season := deg_to_rad(tilt)
+	var half_day := acos(clampf(-tan(place) * tan(season), -1.0, 1.0))
+	var share := clampf((hour - SUNRISE) / (SUNSET - SUNRISE), 0.0, 1.0)
+	var turn := (share * 2.0 - 1.0) * half_day
+	var up := sin(place) * sin(season) + cos(place) * cos(season) * cos(turn)
+	var south := sin(place) * cos(season) * cos(turn) - cos(place) * sin(season)
+	var to_light := Vector3(-cos(season) * sin(turn), up, south)
+	# A light flat on the ground draws endless shadows: it stops a degree over the sea.
+	to_light.y = maxf(up, sin(deg_to_rad(1.0)))
+	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, sin(deg_to_rad(2.0)), up)}
 
 
 static func is_day(hour: float) -> bool:
@@ -443,6 +471,7 @@ func read_cycle(parsed: Dictionary) -> void:
 	var exposure: Array = cycle.get("exposure", [exposure_low_sun, exposure_high_sun])
 	noon_elevation = float(cycle.get("noon_elevation", noon_elevation))
 	sun_turn = float(cycle.get("sun_turn", sun_turn))
+	_sun_path = cycle.get("sun_path", {})
 	exposure_low_sun = float(exposure[0])
 	exposure_high_sun = float(exposure[1])
 	exposure_night = float(exposure[2]) if exposure.size() > 2 else exposure_low_sun

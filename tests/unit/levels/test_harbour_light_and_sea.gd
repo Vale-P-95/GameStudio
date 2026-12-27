@@ -1,0 +1,71 @@
+## The light and the sea of the new harbour: the true path of the sun, the beam through the arch and
+## the map that carries the swell to the beach.
+extends GdUnitTestSuite
+
+const LATITUDE := 66.0
+const MIDSUMMER := 23.4
+const TUNNEL := Vector2(-8.5, -17.0)
+const EDGES := Vector2(4.0, 16.0)
+## Points of the map (x, z): open sea, the shallows before the beach, and the dry sand.
+const OPEN_SEA := Vector2(-120.0, 10.0)
+const SHALLOWS := Vector2(-9.0, 20.0)
+const DRY_SAND := Vector2(10.0, 20.0)
+const SEA_LEVEL := -0.3
+
+
+func _toward_sun(hour: float) -> Vector3:
+	return DayNightCycle.sun_over(hour, LATITUDE, MIDSUMMER)["to_light"]
+
+
+func test_midsummer_sun_climbs_in_the_south_and_sets_in_the_north_west() -> void:
+	var middle := (DayNightCycle.SUNRISE + DayNightCycle.SUNSET) * 0.5
+	var noon := _toward_sun(middle)
+	assert_float(rad_to_deg(asin(noon.y))).is_equal_approx(90.0 - LATITUDE + MIDSUMMER, 0.1)
+	assert_float(noon.z).is_greater(0.0)
+	assert_float(noon.x).is_equal_approx(0.0, 0.001)
+	var dawn := _toward_sun(DayNightCycle.SUNRISE + 0.1)
+	var dusk := _toward_sun(DayNightCycle.SUNSET - 0.1)
+	assert_bool(dawn.x > 0.0 and dawn.z < 0.0).is_true()
+	assert_bool(dusk.x < 0.0 and dusk.z < 0.0).is_true()
+
+
+func test_sun_never_jumps_and_goes_out_at_the_horizon() -> void:
+	var before := _toward_sun(DayNightCycle.SUNRISE)
+	for i in range(1, 131):
+		var now := _toward_sun(DayNightCycle.SUNRISE + i * 0.1)
+		assert_float(rad_to_deg(before.angle_to(now))).is_less(3.0)
+		before = now
+	var last := DayNightCycle.sun_over(DayNightCycle.SUNSET, LATITUDE, MIDSUMMER)
+	assert_float(last["fade"]).is_equal_approx(0.0, 0.001)
+
+
+func test_beam_shines_only_with_a_low_sun_in_line_with_the_tunnel() -> void:
+	var slope := 10.0 / TUNNEL.length()
+	var low := Vector3(TUNNEL.x, 0.8, TUNNEL.y).normalized()
+	assert_float(ArchBeam.share_through(low, TUNNEL, slope, EDGES)).is_equal_approx(1.0, 0.001)
+	var high := Vector3(TUNNEL.x, 20.0, TUNNEL.y).normalized()
+	assert_float(ArchBeam.share_through(high, TUNNEL, slope, EDGES)).is_equal(0.0)
+	var aside := Vector3(TUNNEL.y, 0.8, -TUNNEL.x).normalized()
+	assert_float(ArchBeam.share_through(aside, TUNNEL, slope, EDGES)).is_equal(0.0)
+
+
+func test_swell_comes_from_the_open_and_breaks_before_the_beach() -> void:
+	var map := HarbourSea.read_map("res://src/levels/narrows_porto/data/porto_mare.bin")
+	assert_object(map).is_not_null()
+	var open := _cell(map, OPEN_SEA)
+	var shallows := _cell(map, SHALLOWS)
+	var sand := _cell(map, DRY_SAND)
+	assert_float(open.r).is_less(shallows.r)
+	assert_float(shallows.r).is_less(sand.r)
+	assert_float(open.b).is_equal(0.0)
+	assert_float(shallows.b).is_greater(0.3)
+	assert_bool(open.a < shallows.a and shallows.a < SEA_LEVEL and sand.a > SEA_LEVEL).is_true()
+
+
+func test_quay_shelters_the_water_behind_the_tower() -> void:
+	var map := HarbourSea.read_map("res://src/levels/narrows_porto/data/porto_mare.bin")
+	assert_float(_cell(map, Vector2(-1.0, -20.0)).g).is_less(_cell(map, OPEN_SEA).g)
+
+
+func _cell(map: Image, at: Vector2) -> Color:
+	return map.get_pixelv(Vector2i((at - HarbourSea.CORNER).floor()))

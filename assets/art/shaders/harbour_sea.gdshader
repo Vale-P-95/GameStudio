@@ -1,0 +1,231 @@
+// The sea of the new harbour of The Narrows, as close as it gets to true water: it takes colour from
+// the metres of water the light goes through, shows the bed bent by the ripples, gives back the sky
+// by the angle one looks at it from, and its swell turns to the beach, rises, breaks and leaves foam
+// that wears out. The swell comes from a map (harbour_waves.gdshaderinc), the rest is worked out here.
+shader_type spatial;
+render_mode cull_disabled, depth_draw_always;
+
+#include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/harbour_waves.gdshaderinc"
+// Toward the sun (xyz) and how hard it shines (w), set by DayNightCycle.
+global uniform vec4 sun_glint;
+
+uniform sampler2D depth_texture : hint_depth_texture, filter_linear;
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D ripples_a : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D ripples_b : hint_normal, filter_linear_mipmap, repeat_enable;
+// Cells with bright walls: the lace of the foam and the net of light on the bed.
+uniform sampler2D lace : filter_linear_mipmap, repeat_enable;
+
+// Share of each colour lost in a metre of water: red goes first.
+uniform vec3 absorption = vec3(0.42, 0.075, 0.055);
+// What the water itself sends back when it is deep.
+uniform vec3 body_color : source_color = vec3(0.01, 0.19, 0.24);
+// How quickly that covers the bed (share for each metre).
+uniform float murk = 0.16;
+uniform vec3 foam_color : source_color = vec3(0.93, 0.96, 0.95);
+uniform float ripple_strength : hint_range(0.0, 1.0) = 0.42;
+uniform float refraction = 0.05;
+uniform float caustics : hint_range(0.0, 3.0) = 1.1;
+uniform float reflections : hint_range(0.0, 1.0) = 1.0;
+
+varying vec2 at_rest;
+varying float lifted;
+
+// Four short waves on the back of the swell: heading from the wind (rad), length and height (m).
+const vec3 CHOP[4] = vec3[](
+	vec3(0.25, 7.3, 0.022), vec3(-0.6, 4.7, 0.014), vec3(0.95, 3.1, 0.009), vec3(-1.3, 2.1, 0.006)
+);
+
+float chop(vec2 at, float share, out vec2 slope) {
+	vec2 wind = normalize(wind_field.xy + vec2(0.0001));
+	float height = 0.0;
+	slope = vec2(0.0);
+	for (int i = 0; i < 4; i++) {
+		vec2 way = mat2(vec2(cos(CHOP[i].x), sin(CHOP[i].x)), vec2(-sin(CHOP[i].x), cos(CHOP[i].x))) * wind;
+		float k = WAVE_TAU / CHOP[i].y;
+		float angle = k * dot(way, at) - sqrt(9.81 * k) * water_time + float(i) * 1.7;
+		float high = CHOP[i].z * share * wind_field.z;
+		height += high * sin(angle);
+		slope += way * (high * k * cos(angle));
+	}
+	return height;
+}
+
+// How much of the short waves is left: they need water under them, and rocks keep the wind off.
+float chop_share(vec4 here) {
+	return smoothstep(0.02, 0.9, sea_level - here.a) * mix(0.35, 1.0, clamp(here.g, 0.0, 1.0));
+}
+
+void vertex() {
+	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	at_rest = world.xz;
+	vec4 here = sea_at(at_rest);
+	float turns;
+	vec2 slope;
+	lifted = swell_height(at_rest, here, turns) + chop(at_rest, chop_share(here), slope);
+	VERTEX.y += lifted;
+}
+
+float scene_z(vec2 uv, mat4 inv_projection) {
+	vec4 view = inv_projection * vec4(uv * 2.0 - 1.0, textureLod(depth_texture, uv, 0.0).r, 1.0);
+	return view.z / view.w;
+}
+
+// What stands in the mirror: rgb, and in a how sure we are. The first step is a different share of a
+// stride in every pixel, so that long strides leave a fine grain and not stairs.
+vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projection) {
+	float stride = 0.35;
+	vec3 p = from + ray * stride * grain;
+	vec2 hidden = vec2(-1.0);
+	for (int i = 0; i < 24; i++) {
+		p += ray * stride;
+		vec4 clip = projection * vec4(p, 1.0);
+		if (clip.w <= 0.0) {
+			break;
+		}
+		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
+		if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+			break;
+		}
+		float behind = scene_z(uv, inv_projection) - p.z;
+		if (behind > 0.0 && behind < stride * 2.0 + 0.4) {
+			vec3 q = p;
+			float half_step = stride * 0.5;
+			q -= ray * half_step;
+			for (int j = 0; j < 5; j++) {
+				vec4 c = projection * vec4(q, 1.0);
+				uv = c.xy / c.w * 0.5 + 0.5;
+				half_step *= 0.5;
+				q += ray * (scene_z(uv, inv_projection) > q.z ? -half_step : half_step);
+			}
+			if (abs(scene_z(uv, inv_projection) - q.z) < 0.25 + stride * 0.2) {
+				hidden = uv;
+				break;
+			}
+		}
+		if (behind <= 0.0) {
+			hidden = vec2(-1.0);
+		} else if (hidden.x < 0.0) {
+			hidden = uv;
+		}
+		stride *= 1.22;
+	}
+	if (hidden.x < 0.0) {
+		return vec4(0.0);
+	}
+	vec2 edge = smoothstep(vec2(0.0), vec2(0.07), hidden) * smoothstep(vec2(0.0), vec2(0.07), 1.0 - hidden);
+	return vec4(textureLod(screen_texture, hidden, 0.0).rgb, edge.x * edge.y);
+}
+
+// The net of light that the ripples gather on the bed, seen where the sun reaches it.
+float light_net(vec2 bed, float depth) {
+	vec2 slide = wind_field.xy * water_time * 0.035;
+	float a = texture(lace, bed * 0.23 + slide).r;
+	float b = texture(lace, bed * 0.31 - slide * 0.8 + 0.37).r;
+	float net = pow(min(a, b), 2.2) * 3.2;
+	return net * smoothstep(0.03, 0.5, depth) * exp(-depth * 0.33);
+}
+
+void fragment() {
+	vec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float away = -VERTEX.z;
+	vec4 here = sea_at(at_rest);
+
+	// Slope of the swell from two points beside this one, of the short waves from their own sum.
+	float turns;
+	float unused;
+	float step_m = 0.35 + away * 0.012;
+	float high = swell_height(at_rest, here, turns);
+	vec2 beside = vec2(step_m, 0.0);
+	vec2 slope = vec2(
+		swell_height(at_rest + beside.xy, sea_at(at_rest + beside.xy), unused) - high,
+		swell_height(at_rest + beside.yx, sea_at(at_rest + beside.yx), unused) - high) / step_m;
+	vec2 chop_slope;
+	float open = chop_share(here);
+	chop(at_rest, open, chop_slope);
+	slope += chop_slope * smoothstep(160.0, 30.0, away);
+
+	// Ripples of three sizes, carried by the wind. Far off they are finer than a pixel: what they
+	// did to the picture goes into the roughness, or the sea would sparkle like sand.
+	vec2 wind = wind_field.xy;
+	vec2 across = vec2(-wind.y, wind.x);
+	vec2 fine = texture(ripples_a, at_rest * 0.11 + wind * water_time * 0.045).xy
+			+ texture(ripples_b, at_rest * 0.29 - (wind * 0.8 + across * 0.5) * water_time * 0.06).xy
+			+ texture(ripples_a, at_rest.yx * 0.71 + (across - wind * 0.6) * water_time * 0.11).xy - 1.5;
+	float breeze = clamp(wind_field.z, 0.4, 1.8) * mix(0.35, 1.0, open);
+	slope += fine * ripple_strength * breeze * (1.0 - 0.72 * smoothstep(12.0, 140.0, away));
+	vec3 up = normalize(vec3(-slope.x, 1.0, -slope.y));
+	vec3 normal = normalize((VIEW_MATRIX * vec4(up, 0.0)).xyz);
+	// Far waves show only the sides that lean to the eye.
+	float facing = dot(normal, VIEW);
+	normal = normalize(normal + VIEW * max(0.04 - facing, 0.0));
+	NORMAL = normal;
+
+	// The bed: how much water stands over it, and how much the light went through.
+	float raw = textureLod(depth_texture, SCREEN_UV, 0.0).r;
+	vec4 bed_view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, raw, 1.0);
+	bed_view.xyz /= bed_view.w;
+	vec3 bed = (INV_VIEW_MATRIX * vec4(bed_view.xyz, 1.0)).xyz;
+	float column = max(world.y - bed.y, 0.0);
+	vec2 bend = (VIEW_MATRIX * vec4(up.x, 0.0, up.z, 0.0)).xy * refraction
+			* min(column, 1.5) * 6.0 / max(away, 2.0);
+	vec2 under = SCREEN_UV + bend;
+	float under_z = scene_z(under, INV_PROJECTION_MATRIX);
+	if (under_z < VERTEX.z) {
+		vec4 bent = INV_PROJECTION_MATRIX * vec4(under * 2.0 - 1.0, textureLod(depth_texture, under, 0.0).r, 1.0);
+		bed_view.xyz = bent.xyz / bent.w;
+		bed = (INV_VIEW_MATRIX * vec4(bed_view.xyz, 1.0)).xyz;
+	} else {
+		under = SCREEN_UV;
+	}
+	float depth = max(world.y - bed.y, 0.0);
+	// Light bends down as it enters: its way is never much longer than the water is deep.
+	float path = min(max(VERTEX.z - bed_view.z, 0.0), depth * 1.5);
+	vec3 passed = exp(-absorption * (path + depth));
+	float veil = exp(-murk * path);
+	// A sun flat on the sea is thrown back by its surface: hardly any of it gets in.
+	float gets_in = mix(0.12, 1.0, smoothstep(0.02, 0.5, sun_glint.y));
+	vec3 seen = textureLod(screen_texture, under, 0.0).rgb;
+	float sunny = clamp(sun_glint.w, 0.0, 1.0) * smoothstep(0.02, 0.5, sun_glint.y);
+	vec2 lit_by = bed.xz + sun_glint.xz / max(sun_glint.y, 0.2) * depth;
+	seen *= 1.0 + light_net(lit_by, depth) * caustics * sunny - 0.12 * caustics * sunny;
+
+	// Foam: born along the front that breaks, it stays behind the crest, opens into lace and goes.
+	float age = fract(turns);
+	float front = smoothstep(0.9, 0.99, age);
+	float worn = mix(age, 0.0, front);
+	// It does not break the same all along: thick here, a few threads there.
+	float uneven = texture(ripples_b, at_rest * 0.021 + floor(turns) * 0.37).r * 0.6
+			+ texture(ripples_a, at_rest * 0.075 + floor(turns) * 0.61).g * 0.4;
+	float born = here.b * max(front, exp(-age * 2.6)) * smoothstep(0.38, 0.6, uneven);
+	vec2 dragged = at_rest - normalize(swell_way) * age * 0.7;
+	float cells = texture(lace, dragged * 0.42 + fine * 0.05).r * 0.6 + texture(lace, dragged * 1.15).r * 0.4;
+	float bubbles = texture(ripples_b, at_rest * 1.7).r;
+	float cut = 1.0 - born * (0.72 - worn * 0.3);
+	float foam = smoothstep(cut - 0.1, cut + 0.28, cells + (bubbles - 0.5) * 0.5) * smoothstep(0.03, 0.25, born);
+	// A thin white hem where the sheet of water ends on the sand.
+	float hem = (1.0 - smoothstep(0.004, 0.016, column)) * smoothstep(0.5, 0.75, cells + bubbles * 0.3);
+	foam = clamp(max(foam, hem * 0.5), 0.0, 1.0);
+
+	// The mirror, by the angle: two hundredths looking straight down, nearly all at a low angle.
+	float looks = clamp(dot(normal, VIEW), 0.0, 1.0);
+	float fresnel = 0.02 + 0.98 * pow(1.0 - looks, 5.0);
+	fresnel *= 1.0 - 0.45 * smoothstep(20.0, 250.0, away);
+	vec4 mirror = vec4(0.0);
+	if (reflections > 0.0 && fresnel > 0.035 && foam < 0.9) {
+		float grain = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+		mirror = mirrored(VERTEX, reflect(-VIEW, normal), grain, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
+		mirror.a *= reflections;
+	}
+	float clear = 1.0 - foam;
+	// Lit by the sun and the sky: the body of the water and the foam. Sent as it is: bed and mirror.
+	ALBEDO = mix(body_color * (1.0 - veil) * gets_in, foam_color, foam);
+	EMISSION = (seen * mix(0.35, 1.0, gets_in) * passed * veil * (1.0 - fresnel) + mirror.rgb * mirror.a * fresnel) * clear;
+	ROUGHNESS = mix(mix(0.045, 0.2, smoothstep(8.0, 220.0, away)), 0.9, foam);
+	METALLIC = 0.0;
+	// 0.25 is the mirror of water (0.02). Where something stands in the mirror there is no sky.
+	SPECULAR = 0.25 * (1.0 - mirror.a) * clear;
+	// The last millimetres are a film that ends without a line.
+	ALPHA = smoothstep(0.0, 0.018, column);
+}

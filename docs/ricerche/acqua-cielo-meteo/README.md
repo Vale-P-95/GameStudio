@@ -105,3 +105,16 @@ La "novità" è prudente: non abbiamo fatto una ricerca di priorità. "Combinazi
 5. **La pioggia che scrive e cancella le tracce.** Sulla mappa dell'idea 2, pioggia, corrente e vento sfumano impronte e filo d'inchiostro, trascinandoli a valle: la pista si legge in base al tempo trascorso. Impronte che invecchiano esistono; l'unione con advezione dell'inchiostro e caccia è una **combinazione forse nuova**, da verificare.
 
 Ordine consigliato: 2 e 3 (costo basso, effetto su tutte le terre), poi 1, poi 4 e 5. Ogni passo va misurato sulla 1660 Super.
+
+## 8. Aggiunte del 27/12/2026: proprietà di luce e acqua
+
+Elenco delle proprietà richiesto da Valerio (13 di luce, 14 di acqua): [documento](https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF).
+
+| Fonte | Da prendere |
+|---|---|
+| [Note di Godot 4.7](https://godotengine.org/releases/4.7/) `[A]`, quasi tutta | luci rettangolari vere (`AreaLight3D`), uscita HDR; nulla di pronto per l'acqua |
+| [GodotOceanWaves, copia di sebbasim](https://github.com/sebbasim/GodotOceanWaves) `[A]` | mare calcolato con FFT; non dichiara tempi e non parla di rive |
+| [OceanPro 1.0](https://forum.godotengine.org/t/oceanpro-1-0-gpu-fft-ocean-system-for-godot-4-7/144004) `[V]`, [acqua ad assorbimento](https://godotshaders.com/shader/absorption-based-stylized-water/) `[V]` | da aprire se servirà un mare aperto con tempesta |
+| [Unità fisiche di luce e camera](https://docs.godotengine.org/en/stable/tutorials/3d/physical_light_and_camera_units.html) `[V]` | la pagina non si è caricata per intero |
+
+Il mare del porto (`tools/blender/narrows_porto/mare.py`) usa fisica da manuale, senza codice altrui: dispersione lineare, iconale con fast marching, energia lungo i raggi, rottura a un'ampiezza di 0,4 volte la profondità.

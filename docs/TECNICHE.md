@@ -58,6 +58,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Raggi dipinti che seguono il sole | inventata | in uso | coni leggeri che puntano sempre al sole disegnato in cielo e si allungano quando è basso (`light_shafts.gd`); prima avevano un angolo fisso e non tornavano | Cedar Deep, qualità bassa compresa |
 | Aria con volume e nebbia | adattata | nel gioco a Cedar Deep, spenta | raggi e profondità netti; sul PC costava 2,3 ms in QHD, troppo: alleggerita, da rimisurare | [scheda](#aria-con-volume) |
+| Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
+| Sole con il suo vero percorso (latitudine e stagione) e raggio dipinto nell'arco | adattata | in prova nel porto grigio | porta il tramonto dentro l'arco; costo nullo | [scheda](#sole-con-il-suo-vero-percorso) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
 | Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
@@ -1107,6 +1109,25 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** valori nuovi per il prato a ciuffi; per le micro-ombre, quelle di contatto limitate a suolo e oggetti solidi, così l'erba non sfarfalla.
 - **Misurato:** cloud: differenza fra fotogrammi +5% rispetto a oggi, contro +14% prima dei valori nuovi. Micro-ombre **mai avviate**.
 - **Limiti:** le micro-ombre si scartano se la differenza non si vede a colpo d'occhio.
+
+### Mare che conosce la riva
+- **Origine:** inventata qui, da fisica nota (equazione dell'iconale, conservazione dell'energia, rottura sul basso fondale). Fonti in `docs/ricerche/acqua-cielo-meteo/`.
+- **Stato:** in prova nel porto grigio di Narrows (PR 889). Le terre del gioco non cambiano.
+- **Problema:** le onde del gioco vicino a riva si spengono soltanto: nessuna gira verso la spiaggia, si alza, si rompe o bagna la sabbia.
+- **Come funziona:** uno script calcola una volta sola, casella per casella, quando arriva l'onda lunga, quanto è alta, dove si rompe e quanto è fondo. Nel gioco basta leggere quella mappa: l'onda è `coseno(tempo - arrivo)`, quindi le creste si piegano da sole attorno agli scogli e verso la riva. La schiuma nasce dove l'onda si rompe e si consuma con il tempo passato dalla cresta, senza simulazioni. La sabbia legge la stessa mappa e sa da quanto è stata bagnata: scura e lucida, poi asciutta. Il colore viene dai metri d'acqua attraversati (il rosso si perde per primo), il riflesso dall'angolo.
+- **Come si usa:** `python3 tools/blender/narrows_porto/mare.py` rifà la mappa quando cambia la pianta; nodo `HarbourSea`; chi deve bagnarsi include `harbour_waves.gdshaderinc` e riceve i valori da `HarbourSea.tell()`.
+- **Misurato:** mappa 256 x 256 da 512 KB. Millisecondi sul PC **non misurati** (stima 0,8-1,5 ms con il mare a tutto schermo: la parte cara sono i riflessi, 24 passi).
+- **Limiti:** un solo verso dell'onda lunga; niente spruzzi in aria contro gli scogli; Wren non fa ancora cerchi in quest'acqua; la luce che danza sotto l'arco manca.
+- **Imparato:** il fondale bagnato e lucido sotto l'acqua dà macchie verdi col sole basso: la pellicola lucida va tolta sotto il pelo del mare.
+- **Dove sta:** `src/levels/narrows_porto/harbour_sea.gd`, `assets/art/shaders/harbour_sea.gdshader`, `assets/art/shaders/harbour_waves.gdshaderinc`, `tools/blender/narrows_porto/mare.py`; prove `tests/unit/levels/test_harbour_light_and_sea.gd`.
+
+### Sole con il suo vero percorso
+- **Origine:** adattata (formule dell'astronomia).
+- **Stato:** in uso solo nel porto grigio; le altre terre restano sull'arco semplice.
+- **Problema:** nell'arco semplice il sole non scende sotto 11 gradi e sorge e tramonta a est e ovest: a Narrows il tramonto dentro l'arco di roccia era impossibile.
+- **Come funziona:** `sun_path` in `day_cycle` dà latitudine e stagione, e il sole segue il cammino che avrebbe davvero. A 66 gradi, in piena estate, sorge a nord-est dietro la rupe e tramonta a nord-ovest, in asse con la galleria.
+- **Costo:** nullo. `ArchBeam` aggiunge un raggio dipinto che esce dall'arco solo in quei minuti: una mesh trasparente.
+- **Dove sta:** `DayNightCycle.sun_over`, `src/levels/narrows_porto/arch_beam.gd`, `src/levels/narrows_porto/data/porto_luci.json`.
 
 ### Acqua viva
 - **Stato:** in prova (solo scena separata).

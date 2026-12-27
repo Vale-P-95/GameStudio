@@ -5,12 +5,19 @@
 ## The camera is over Wren's shoulder and its distance is chosen while playing:
 ## B the next view, mouse wheel nearer and farther, K and L Wren nearer to the middle and to the
 ## left, N the next place. On the gamepad the view changes with Select.
+## H changes the light (LIGHTS), J lets the hours run and stops them.
 class_name NarrowsPorto
 extends Node3D
 
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const LAYOUT := "res://src/levels/narrows_porto/data/porto_grigio.json"
 const SURFACE := preload("res://src/levels/narrows_porto/greybox.gdshader")
+## The lights that are ready, by preset of data/porto_luci.json, and what the player reads.
+const LIGHTS: Dictionary[String, String] = {
+	"narrows_noon": "Mezzogiorno", "narrows_dusk": "Tramonto"
+}
+## Real minutes of a day while the hours run.
+const RUNNING_DAY := 6.0
 const WORLD_LAYER := 1
 ## Only her feet find the steps of the stairs: body and camera go on a smooth slope over their
 ## edges, or each riser would stop her for a moment.
@@ -34,6 +41,12 @@ const PLACE_NEAR := 5.0
 @export var start_place := "Spiaggia"
 ## Pitch of the camera when she is put somewhere (degrees).
 @export var start_pitch := -7.4
+## The light of the start, one of LIGHTS.
+@export var current_preset := "narrows_noon"
+## File of the lights, read by DayNightCycle.
+@export_file("*.json") var lighting_path := "res://src/levels/narrows_porto/data/porto_luci.json"
+## How far from the camera the sun throws shadows (m): the whole harbour and the arch.
+@export var shadow_distance := 130.0
 ## Colours of the greybox by material name.
 @export var tints: Dictionary[String, Color] = {}
 
@@ -41,12 +54,18 @@ var data: Dictionary = {}
 var player: Player
 ## The view in use: a copy, so that the wheel does not change the one it comes from.
 var view: CameraView
+## What DayNightCycle asks of a land.
+var sun: DirectionalLight3D
+var environment: Environment
+var lighting: StillmereLighting
 
 var _view_index := 0
 var _place := ""
 ## Last place where she stood firm, where she comes back after a fall into the sea.
 var _firm := Transform3D.IDENTITY
 
+@onready var _clock: DayNightCycle = $DayNightCycle
+@onready var _sea: HarbourSea = $Sea
 @onready var _words: Label = %Words
 @onready var _place_words: Label = %PlaceWords
 
@@ -54,6 +73,8 @@ var _firm := Transform3D.IDENTITY
 func _ready() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
 	_build()
+	_fill_sea()
+	_light()
 	if not with_player:
 		$Overlay.visible = false
 		return
@@ -88,6 +109,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				choose_view(_view_index + 1)
 			KEY_N when not key.echo:
 				go_to(_next_place())
+			KEY_H when not key.echo:
+				show_light(LIGHTS.keys()[(LIGHTS.keys().find(current_preset) + 1) % LIGHTS.size()])
+			KEY_J when not key.echo:
+				_clock.day_minutes = 0.0 if _clock.day_minutes > 0.0 else RUNNING_DAY
 			KEY_K:
 				nudge_view(0.0, PLACE_STEP)
 			KEY_L:
@@ -107,6 +132,15 @@ func choose_view(index: int, at_once := false) -> void:
 	view = views[_view_index].duplicate()
 	player.camera_rig.use_view(view, at_once)
 	_say_view()
+
+
+## Moves the clock to one of LIGHTS and stops it there.
+func show_light(preset: String) -> void:
+	current_preset = preset
+	_clock.day_minutes = 0.0
+	_clock.jump_to(preset)
+	if view != null:
+		_say_view()
 
 
 ## Moves the camera `farther` (m), and Wren by `aside` in the width of the picture.
@@ -189,7 +223,35 @@ func _say_view() -> void:
 		% [_view_index + 1, views.size(), view.label, far, roundi(view.slow_place * 100.0)]
 	)
 	_words.text += "B cambia vista   Rotella vicino e lontano   K / L Wren al centro o a sinistra"
-	_words.text += "   N luogo dopo"
+	_words.text += "   N luogo dopo\n"
+	_words.text += (
+		"Luce: %s   H cambia luce   J ferma e fa scorrere le ore" % LIGHTS[current_preset]
+	)
+
+
+## The sea, its bed in the colour of the sand, and wet feet for all that stands in it.
+func _fill_sea() -> void:
+	var sand := _surface("sabbia")
+	_sea.level = float(data["mare"])
+	_sea.build(sand, WORLD_LAYER)
+	_sea.tell(sand)
+	for drawn: MeshInstance3D in find_children("Drawn_*", "MeshInstance3D", false, false):
+		_sea.tell(drawn.material_override)
+
+
+func _surface(material: String) -> ShaderMaterial:
+	var surface := ShaderMaterial.new()
+	surface.shader = SURFACE
+	surface.set_shader_parameter(&"tint", tints.get(material, Color.GRAY))
+	return surface
+
+
+## The painted sky, and what the clock needs to light the place.
+func _light() -> void:
+	sun = $Sun
+	environment = ($WorldEnvironment as WorldEnvironment).environment
+	environment.sky = StorybookAtmosphere.make_sky()
+	lighting = StillmereLighting.load_file(lighting_path)
 
 
 ## Draws the pieces, one mesh for each material, and gives each its collision.
@@ -231,10 +293,7 @@ func _build() -> void:
 		var drawn := MeshInstance3D.new()
 		drawn.name = "Drawn_" + material
 		drawn.mesh = tools[material].commit()
-		var surface := ShaderMaterial.new()
-		surface.shader = SURFACE
-		surface.set_shader_parameter(&"tint", tints.get(material, Color.GRAY))
-		drawn.material_override = surface
+		drawn.material_override = _surface(material)
 		add_child(drawn)
 
 
