@@ -18,6 +18,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Interni (26/12): sette stanze nuove (osservatorio con ballatoio, casa del guardiano, veleria, torre delle maree, casa della banchina, casa degli aquiloni, casa rosa) e 18 case che prima restavano chiuse ora si aprono. Restano chiuse: pescheria, casa delle reti, case basse e botteghe del quartiere rosa, palafitte, vicolo della riva ovest. Tutte le 36 porte hanno la soglia a terra e libera: la casa a ballatoio del porto è 0,9 m più indietro (i gradini finivano nel vuoto), banco del pesce, reti e panca non chiudono più due scalette del quartiere rosa. Scale di `nr_drum_house` e `nr_shell_shop` rifatte ad angolo, con pianerottolo e vano aperto nel soffitto; `nr_shell_up` ha 7,7 m² comodi (erano 5,2). `nr_salt_house` ha ancora la vecchia rampa dritta: si sale, ma è ripida.
 - Scale interne (26/12): tutte a misura di Wren. La casa del sale sale ad angolo, con parapetto di pesci segati nel legno e il cassone del sale nel sottoscala; nella veleria la rampa è più dolce e la panca non sta più davanti. Controllo: `tools/godot/stairs_check.gd`.
 - **Acqua (26/12, PR 840):** rupe, palafitte e barche si specchiano, via le stelline, riva bagnata. Da rifare: le pozze azzurre dipinte sulla spiaggia.
+- **Movimento (26/12):** il mare ha onde vere, le barche in acqua ci dondolano sopra, cerchi e spruzzi attorno a Wren. Altezza delle onde: `SWELL` in `narrows_world.gd`.
 
 ## Decisioni e perché
 

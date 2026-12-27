@@ -725,10 +725,15 @@ func _check_landing(fall_speed: float) -> void:
 		landed.emit(fall_speed)
 		traversal.on_touchdown(_air_peak_y - global_position.y)
 		if fall_speed >= stats.heavy_landing_speed:
-			Feedback.emit(Feedback.Tier.MEDIUM, global_position, Feedback.DUST, 0.0)
 			_squash(Vector3(1.15, 0.82, 1.15))
-		else:
-			Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
+		# No dust rises from the bed of a lake: there WaterWake splashes.
+		if is_nan(water_surface_y):
+			var tier := (
+				Feedback.Tier.MEDIUM
+				if fall_speed >= stats.heavy_landing_speed
+				else Feedback.Tier.SMALL
+			)
+			Feedback.emit(tier, global_position, Feedback.DUST, 0.0)
 	_was_on_floor = on_floor
 
 

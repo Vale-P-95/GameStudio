@@ -52,3 +52,36 @@ func test_only_the_water_with_a_mirror_copies_the_screen() -> void:
 	assert_str(water.shader.resource_path).ends_with("storybook_water.gdshader")
 	StorybookAtmosphere.drop_mirror(water)
 	assert_str(water.shader.resource_path).ends_with("storybook_water_plain.gdshader")
+
+
+func test_only_the_boats_on_the_water_ride_the_waves() -> void:
+	var lake := _lake()
+	var boat: Node3D = auto_free(Node3D.new())
+	add_child(boat)
+	for at: Vector3 in [Vector3(30, 0.2, 0), Vector3(-5, 0.5, 0), Vector3(30, 4, 0)]:
+		lake._add_part(boat, -1, Transform3D(Basis(), at), LEVEL)
+	assert_int(lake._hulls.size()).is_equal(1)
+	# The far model and the shadow of the same boat move with it.
+	lake._add_part(boat, 0, Transform3D(Basis(), Vector3(30, 0.2, 0)), LEVEL)
+	assert_int(lake._hulls.size()).is_equal(1)
+	assert_int((lake._hulls.values()[0] as WaterMotion.Hull).parts.size()).is_equal(2)
+
+
+func test_a_hull_rises_with_the_wave_under_it_and_lies_still_on_the_shore() -> void:
+	var lake := _lake()
+	lake.time = 3.0
+	lake.swell = 2.0
+	var out := Vector3(30.0, 0.0, 4.0)
+	var lift := (lake.sway_at(out) * out).y
+	assert_float(lift).is_equal_approx(lake.height_at(Vector2(30.0, 4.0)) * lake.follow, 0.001)
+	assert_float(absf(lift)).is_greater(0.0)
+	var beach := Vector3(-5.0, 0.0, 0.0)
+	assert_vector(lake.sway_at(beach) * beach).is_equal_approx(beach, Vector3.ONE * 0.0001)
+
+
+## The shader reads the bed map in metres: both sides must agree on what a full map means.
+func test_the_shader_and_the_bed_map_share_the_same_depth() -> void:
+	var code := FileAccess.get_file_as_string(
+		"res://assets/art/shaders/storybook_water.gdshaderinc"
+	)
+	assert_str(code).contains("const float BED_DEEP = %.1f;" % WaterMotion.BED_DEEP)

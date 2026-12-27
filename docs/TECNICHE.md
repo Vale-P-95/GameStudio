@@ -52,6 +52,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
+| Barche e cerchi sull'acqua di ogni terra | inventata | in uso | onde, barche che dondolano e cerchi anche a Narrows e Floe; costo sul PC da misurare | [scheda](#barche-e-cerchi-sullacqua-di-ogni-terra) |
+| Schiuma viva sotto le cascate | inventata | in uso | mucchi di schiuma che nascono sotto il getto e si sfrangiano, al posto di un disco | [scheda](#schiuma-viva-sotto-le-cascate) |
+| Spruzzi di chi entra in acqua | inventata | in uso | gocce e lembi d'acqua, piccoli nella corsa e alti nella caduta | [scheda](#spruzzi-di-chi-entra-in-acqua) |
 | Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
 | Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
 | Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
@@ -320,8 +323,31 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** una mappa della profondità, calcolata al caricamento, spegne l'onda dove l'acqua è bassa, e le barche la leggono allo stesso modo. Lo shader misura l'acqua in verticale e non lungo lo sguardo, scioglie gli ultimi centimetri in una pellicola irregolare che lascia il terreno bagnato, e piega il fondale con le increspature. Dove si specchia una casa non si somma più il cielo. Il sole brilla sulle faccette delle onde. Sull'acqua aperta vista di sbieco le onde si inclinano verso chi guarda (`swell_lean`): danno indietro il cielo alto e non la foschia dell'orizzonte, quindi il lago resta scuro e la scia del sole si allunga e si spezza.
 - **Come si usa:** `WaterMotion` fa tutto da solo; ogni terra regola `alpha_shallow`, `shore_fade` e `depth_fade` del suo materiale, i ruscelli `clearness`, il lago aperto `swell_lean` e `wave_strength`. Per vedere un cambio in pochi secondi: `tools/godot/water_bench.tscn -- <cartella> stillmere,narrows`; nella terra vera: `tools/godot/water_film.tscn`.
 - **Misurato:** cloud, stesse inquadrature prima e dopo. PC: millisecondi e memoria da misurare; la mappa pesa 64 KB.
-- **Limiti:** il fondale piegato c'è solo nell'acqua con lo specchio, che ha già la copia dello schermo. Solo Stillmere ha onde vere.
+- **Limiti:** il fondale piegato c'è solo nell'acqua con lo specchio, che ha già la copia dello schermo. Onde vere a Stillmere e, dal 26/12, a Narrows e Floe ([scheda](#barche-e-cerchi-sullacqua-di-ogni-terra)).
 - **Dove sta:** `storybook_water.gdshaderinc`, `storybook_brook.gdshader`, `water_motion.gd`; E-205, E-206, E-207.
+
+### Barche e cerchi sull'acqua di ogni terra
+- **Stato:** in uso a Stillmere, Narrows e Floe (26/12/2026).
+- **Problema:** il mare di Narrows e Floe era un piano fermo, con le barche immobili e nessun cerchio attorno ai passi. Le barche di queste terre sono gruppi disegnati in un colpo solo (`MultiMesh`): non hanno un nodo proprio da muovere.
+- **Come funziona:** `WaterMotion` cerca gli scafi per posto e non per nodo. Modello vicino, modelli lontani, ombra e corpo solido che stanno nello stesso punto sono un solo scafo e si muovono insieme. Galleggia solo ciò che sta a pelo d'acqua dove c'è fondo: le barche tirate in secco restano ferme.
+- **Come si usa:** `WaterMotion.stir(self, ["rowboat"], altezza, mezzo_lato)` dopo la mappa della profondità; `altezza` è quanto sono alte le onde rispetto al lago (Narrows 1,7, Floe 1,3).
+- **Misurato:** cloud, 24 fotogrammi a Narrows: la barca rolla e l'ombra la segue. Costo sul PC da misurare.
+- **Limiti:** oltre 90 metri dalla telecamera gli scafi stanno fermi, il movimento sarebbe sotto il pixel. I nomi in `GROUNDED` (case-barca) non si muovono mai.
+- **Dove sta:** `src/levels/atmosphere/water_motion.gd`, prove in `tests/unit/levels/test_water_shore.gd`.
+
+### Schiuma viva sotto le cascate
+- **Stato:** in uso su tutte le cascate con vasca (26/12/2026).
+- **Problema:** la schiuma ai piedi del getto era un disco chiaro e piatto, con una stella al centro.
+- **Come funziona:** due disegni di rumore si allargano dal getto e si danno il cambio, così non c'è un centro che si vede; la superficie si alza a mucchi, prende luce e ombra, e il bordo si strappa in trina.
+- **Limiti:** il disegno che scorre dal centro verso fuori (primo tentativo) crea una stella: non rifarlo.
+- **Dove sta:** `assets/art/shaders/fall_boil.gdshader`, `src/levels/dressing/waterfall.gd`; prova rapida: `water_bench.tscn -- <cartella> falls`.
+
+### Spruzzi di chi entra in acqua
+- **Stato:** in uso in ogni terra con l'acqua (26/12/2026).
+- **Problema:** Wren correva e cadeva nell'acqua senza sollevarne una goccia.
+- **Come funziona:** una sola emissione corona il punto d'impatto. Quattro carte su cinque portano una rosa di gocce piccole, la quinta un lembo che si strappa. Nella corsa uno spruzzo a ogni cerchio, nella caduta uno solo, alto quanto era veloce la caduta.
+- **Limiti:** un colore chiaro e pieno sembrava ovatta al sole: l'acqua è quasi trasparente e si vede per i riflessi. Una goccia per carta sembrava un petalo: le gocce restano piccole solo se la carta ne porta molte. Chi nuota in acqua profonda prendeva il turchese delle secche e sembrava una sagoma luminosa: il colore chiaro ora viene dal fondo (mappa della profondità), non dal corpo. Serve `render_priority` sopra l'acqua, altrimenti il lago copre gli spruzzi.
+- **Dove sta:** `src/vfx/water_splash.gd`, `assets/art/shaders/water_splash.gdshader`, `src/gameplay/player/water_wake.gd`; prova rapida: `water_bench.tscn -- <cartella> splash`.
 
 ### Acqua senza copia dello schermo
 - **Origine:** adattata

@@ -16,6 +16,7 @@ Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima d
 - Scala della casa alta (26/12): sbuca in un vano aperto con la sega lunga a riposo, al posto del finto buco nero nel soffitto. Controllo: `tools/godot/stairs_check.gd`.
 - Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
 - **Acqua (26/12, PR 840):** torrente e cascata limpidi, senza aghi sulla superficie, salti come lamina sottile.
+- **Schiuma (26/12):** sotto la cascata il disco piatto è diventato schiuma irregolare che si sfrangia; la cascata è invariata.
 
 ## Decisioni e perché
 - Il bosco usa fino a 65.536 nodi con valori propri, perché oltre il vecchio limite tronchi e ceppi uscivano rossi (E-50).

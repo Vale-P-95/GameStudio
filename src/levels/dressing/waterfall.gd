@@ -12,6 +12,8 @@ const NOISE := ChimneySmoke.FLOW_NOISE
 const ROWS := 26
 const COLUMNS := 14
 const VISIBLE_TO := 420.0
+## Cells per side of the disc of foam: enough for its heaps to rise and sink.
+const BOIL_CELLS := 20
 const SPRAY_TO := 150.0
 ## How far the water runs over the lip before it falls, and how far it is thrown (m).
 const LIP := 1.0
@@ -110,11 +112,15 @@ func _sheet(width: float, drop: float, front: float) -> ArrayMesh:
 func _add_boil(foot: Vector3, width: float, look: Dictionary) -> void:
 	var disc := PlaneMesh.new()
 	disc.size = Vector2.ONE * width * 2.3
+	disc.subdivide_width = BOIL_CELLS
+	disc.subdivide_depth = BOIL_CELLS
 	var foam := ShaderMaterial.new()
 	foam.shader = BOIL
 	foam.render_priority = 2
 	foam.set_shader_parameter("flow_noise", NOISE)
 	foam.set_shader_parameter("metres", width * 2.3)
+	foam.set_shader_parameter("finer", clampf(4.0 / width, 1.0, 2.5))
+	foam.set_shader_parameter("heave", minf(width * 0.05, 0.22))
 	foam.set_shader_parameter("soft_foot", float(look.get("soft_foot", 0.0)))
 	if look.has("boil_color"):
 		foam.set_shader_parameter("foam_color", look["boil_color"])

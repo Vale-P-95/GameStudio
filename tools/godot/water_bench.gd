@@ -36,6 +36,10 @@ func _ready() -> void:
 	for i in 6:
 		_box(Vector3(0.2, 3.0, 0.2), Vector3(-3.0 + i * 1.6, 0.0, -9.0), Color(0.3, 0.2, 0.13))
 	_box(Vector3(1.4, 1.0, 1.1), Vector3(2.2, -0.1, -2.6), Color(0.5, 0.5, 0.48))
+	# A net hung between two posts: what breaks a mirror into dots.
+	for i in 9:
+		_box(Vector3(1.6, 0.02, 0.02), Vector3(-0.6, 0.5 + i * 0.12, -9.0), Color(0.5, 0.4, 0.26))
+		_box(Vector3(0.02, 1.0, 0.02), Vector3(-1.3 + i * 0.18, 0.98, -9.0), Color(0.5, 0.4, 0.26))
 	var water := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(200.0, 200.0)
@@ -88,6 +92,16 @@ func _ready() -> void:
 			Vector3(1.0, 3.3, -5.0),
 			Vector3(-3.0, 0.2, -11.5)
 		)
+	if wanted.is_empty() or "falls" in wanted:
+		water.material_override = StorybookAtmosphere.make_water_material("lake")
+		for key: String in StillmereWorld.LAKE_LOOK:
+			water.material_override.set_shader_parameter(key, StillmereWorld.LAKE_LOOK[key])
+		await _falls(eye, args[0])
+	if wanted.is_empty() or "splash" in wanted:
+		water.material_override = StorybookAtmosphere.make_water_material("lake")
+		for key: String in StillmereWorld.LAKE_LOOK:
+			water.material_override.set_shader_parameter(key, StillmereWorld.LAKE_LOOK[key])
+		await _splashes(eye, args[0])
 	if wanted.is_empty() or "brooks" in wanted:
 		await _brooks(eye, args[0])
 	OS.kill(OS.get_process_id())
@@ -172,6 +186,24 @@ func _height(x: float, z: float) -> float:
 	return y
 
 
+## The foot of the waterfalls: the wide one of the forest and the spout of a lock.
+func _falls(eye: Camera3D, out: String) -> void:
+	var lock: Dictionary = (
+		load("res://src/levels/scrivenhold/scrivenhold_world.gd").get_script_constant_map()
+	)
+	_box(Vector3(9.0, 3.4, 1.5), Vector3(4.0, 1.4, -13.2), Color(0.36, 0.35, 0.34))
+	for spec: Array in [[2.4, 3.1, 3.2, {}], [6.8, 3.1, 1.2, lock["LOCK_LOOK"]]]:
+		var fall := Waterfall.new()
+		fall.setup(spec[2], spec[1], 0.0, false, spec[3])
+		fall.position = Vector3(spec[0], spec[1], -12.4)
+		add_child(fall)
+	await _shot(eye, out + "/falls_low.jpg", Vector3(3.6, 1.7, -4.5), Vector3(4.0, 0.6, -11.0))
+	await _shot(eye, out + "/falls_quay.jpg", Vector3(3.6, 3.4, -6.5), Vector3(3.6, 0.0, -10.5))
+	for i in 12:
+		await RenderingServer.frame_post_draw
+	await _shot(eye, out + "/falls_sun.jpg", Vector3(3.6, 3.4, -6.5), Vector3(3.6, 0.0, -10.5))
+
+
 ## The same groove with the water of every brook of the game.
 func _brooks(eye: Camera3D, out: String) -> void:
 	var cedar: Dictionary = (
@@ -224,3 +256,19 @@ func _box(size: Vector3, at: Vector3, color: Color) -> void:
 	node.material_override = StandardMaterial3D.new()
 	node.material_override.albedo_color = color
 	add_child(node)
+
+
+## A running step and a fall from high up, side by side, a few frames after they broke the water.
+func _splashes(eye: Camera3D, out: String) -> void:
+	var from := Vector3(0.2, 1.5, 0.4)
+	for after: int in [3, 8, 13]:
+		# Also clears the first page of the game away.
+		await _shot(eye, "%s/splash_00.jpg" % out, from, Vector3(0.2, 0.5, -4.0))
+		var step := WaterSplash.spawn(self, Vector3(-1.0, 0.0, -4.0), Vector3(4.0, 0.0, 0.0), 0.2)
+		var fall := WaterSplash.spawn(self, Vector3(1.2, 0.0, -4.0), Vector3.ZERO, 1.0)
+		for i in after:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg("%s/splash_%02d.jpg" % [out, after], 0.92)
+		step.queue_free()
+		fall.queue_free()
