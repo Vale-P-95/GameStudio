@@ -25,6 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRO = ROOT / "docs/richieste/registro.yaml"
 README = ROOT / "docs/richieste/README.md"
+PAGINA = "https://claude.ai/artifact/G9RAg2FoVa8LJRdseCoo9P"
 MODELLO = Path(__file__).with_name("pagina.html")
 
 STATI = {
@@ -112,6 +113,9 @@ def pagina_md(voci: list[dict]) -> str:
         "",
         "Cosa ha chiesto Valerio, a che punto è e con quale prova. **Fatto** lo dichiara chi ha lavorato, "
         "con una prova. **Verificato** lo dà solo Valerio. Le righe non si cancellano mai.",
+        "",
+        f"Per cercare e filtrare c'è la [pagina del registro]({PAGINA}): chi aggiorna il registro ripubblica lì "
+        "il file scritto da `genera --html`.",
         "",
         "Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chiusa.",
         "",

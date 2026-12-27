@@ -4,6 +4,8 @@
 
 Cosa ha chiesto Valerio, a che punto è e con quale prova. **Fatto** lo dichiara chi ha lavorato, con una prova. **Verificato** lo dà solo Valerio. Le righe non si cancellano mai.
 
+Per cercare e filtrare c'è la [pagina del registro](https://claude.ai/artifact/G9RAg2FoVa8LJRdseCoo9P): chi aggiorna il registro ripubblica lì il file scritto da `genera --html`.
+
 Le PR elencate sono il lavoro collegato, non la prova che la richiesta sia chiusa.
 
 ## In corso (1)
