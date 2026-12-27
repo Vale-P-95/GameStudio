@@ -3,7 +3,7 @@
 
 Uso:
   python tools/audit/gpu_cost_map.py --godot <eseguibile> --land hollow_plains \
-      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2] [--only rebuild]
+      --views borgo_alto,piazza_alto,arrivo --out <cartella> [--size 2560x1440] [--rounds 2] [--only rebuild|ground]
   python tools/audit/gpu_cost_map.py --log <registro già salvato> --out <cartella>
 
 Avvia tools/godot/gpu_cost_map.tscn con --gpu-profile, salva il registro in <cartella>/<terra>.log
@@ -99,7 +99,7 @@ def main():
     parser.add_argument("--views", default="borgo_alto,piazza_alto,arrivo")
     parser.add_argument("--size", default="2560x1440")
     parser.add_argument("--rounds", default="2")
-    parser.add_argument("--only", choices=["rebuild"], help="solo i modi di disegnare meno punti e ricostruire")
+    parser.add_argument("--only", choices=["rebuild", "ground"], help="solo i modi di ricostruire o solo il terreno")
     parser.add_argument("--log")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()

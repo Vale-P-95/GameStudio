@@ -5,7 +5,8 @@
 ##
 ## Usage: godot --gpu-profile --path . --resolution 2560x1440 \
 ##   res://tools/godot/gpu_cost_map.tscn -- <land> <view,view...> [rounds] [only]
-## `only` is `rebuild`: just the ways to draw fewer points and put the picture together again.
+## `only` is `rebuild`: just the ways to draw fewer points and put the picture together again,
+## or `ground`: just the ground as it is, read whole from afar, and hidden.
 ## The views are those of `tools/godot/<land>_shots.gd`.
 extends Node
 
@@ -64,6 +65,11 @@ func _ready() -> void:
 			await _measure(view_name, "tutto")
 			if only == "rebuild":
 				await _rebuilt(view_name)
+				await _measure(view_name, "tutto")
+				continue
+			if only == "ground":
+				await _ground_read_whole(view_name)
+				await _without(view_name, "terreno")
 				await _measure(view_name, "tutto")
 				continue
 			for part in _parts:
@@ -126,6 +132,7 @@ func _settings(view_name: String) -> void:
 	viewport.msaa_3d = Viewport.MSAA_4X
 	await _switched(view_name, "meta pixel per lato, bordi 4x", viewport, "scaling_3d_scale", 0.5)
 	viewport.msaa_3d = edges
+	await _ground_read_whole(view_name)
 	await _rebuilt(view_name)
 	# What the light of the sky that knows what covers it would cost.
 	for node: WorldEnvironment in _world.find_children("*", "WorldEnvironment", true, false):
@@ -140,6 +147,21 @@ func _settings(view_name: String) -> void:
 		velatura.with_network = false
 		await _measure(view_name, "con Velatura (solo luce calcolata prima)")
 		Velatura.apply(node, null)
+
+
+## The ground as it was before it read fewer layers from afar.
+func _ground_read_whole(view_name: String) -> void:
+	var ground: Shader = _world.get("terrain").material.shader_override
+	var code := ground.code
+	var whole := code
+	for far: float in [TerrainQuality.FAR_CORNER_REACH, TerrainQuality.FAR_LAYER_REACH]:
+		whole = whole.replace(
+			"mix(%.2f, %.2f, smoothstep(" % [TerrainQuality.LAYER_REACH, far],
+			"mix(%.2f, %.2f, smoothstep(" % [TerrainQuality.LAYER_REACH, TerrainQuality.LAYER_REACH]
+		)
+	ground.code = whole
+	await _measure(view_name, "terreno letto per intero da lontano")
+	ground.code = code
 
 
 ## Fewer points drawn, and what puts the full picture together again: the whole price of each way.

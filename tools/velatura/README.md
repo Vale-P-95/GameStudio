@@ -21,4 +21,11 @@ Se si cambia una formula in `master.py` o `baked.py`, va cambiata anche lì, e i
 2. **Imparare.** `python tools/velatura/weave.py <cartella> numeri.pt --kind numbers`. I numeri imparati si copiano in `src/rendering/split_shading.gd`.
 3. **Confronto.** Lo stesso comando del passo 1 con `native,fsr2_67,split_50,split_67` al posto di `record`, poi `python tools/velatura/shrink.py <cartella> --judge`.
 
+## Materiali più leggeri che sembrino uguali
+
+`godot --path . --rendering-method forward_plus --fixed-fps 60 --resolution 960x540 res://tools/godot/velatura/simplify.tscn -- <terra> <cartella> <viste> [ingrandimento] [gradi in basso]`
+apre la terra e aspetta. Ogni file `ask_<nome>.json` messo nella cartella è una variante di uno shader (testo vecchio, testo nuovo): torna l'immagine
+di ogni vista con quella variante. Con ingrandimento 2,67 i punti sono quelli di QHD. Si confronta con `<vista>__again.png`; il primo giro,
+`today`, può avere la luce ancora in assestamento.
+
 Serve molta memoria: circa 20 GB fra memoria e disco di scambio per una terra intera nel cloud.

@@ -71,6 +71,12 @@ bool one_ground_here(uint control, ivec3 index[4]) {
 ## The ground weighs every layer with a power of its share plus its height (40 at our sharpness):
 ## one whose share is this far behind cannot show, whatever its height, and is not read.
 const LAYER_REACH := 0.7
+## Far away a pixel covers more ground than the blend between two corners: from the first to the
+## second distance (m) the reach shrinks to these, down to the strongest corner alone.
+const FAR_CORNER_REACH := 0.01
+const FAR_LAYER_REACH := 0.35
+const FAR_REACH_FROM := 10.0
+const FAR_REACH_TO := 30.0
 const STORYBOOK_HEAD := """#include "res://assets/art/shaders/ground_patches.gdshaderinc"
 uniform vec3 meadow_color : source_color = vec3(0.8, 0.65, 0.35);
 uniform vec2 meadow_band = vec2(40.0, 110.0);
@@ -358,7 +364,13 @@ uniform vec2 detail_fade = vec2(4.0, 22.0);"""
 			"ALBEDO = mat.albedo_height.rgb * color_map.rgb;",
 			"""ALBEDO = mat.albedo_height.rgb * color_map.rgb;
 	float detail_near = 1.0 - smoothstep(detail_fade.x, detail_fade.y, length(VERTEX));
-	vec3 detail = texture(detail_tex, v_vertex.xz / detail_metres).rgb * 2.0;
+	vec2 detail_dx = dFdx(v_vertex.xz) / detail_metres;
+	vec2 detail_dy = dFdy(v_vertex.xz) / detail_metres;
+	vec3 detail = vec3(1.0);
+	if (detail_near > 0.0) {
+		vec2 detail_at = v_vertex.xz / detail_metres;
+		detail = textureGrad(detail_tex, detail_at, detail_dx, detail_dy).rgb * 2.0;
+	}
 	ALBEDO *= mix(vec3(1.0), detail, detail_strength * detail_near);"""
 		)
 	)
@@ -418,25 +430,33 @@ static func only_seen_layers(code: String) -> String:
 		if code.count(needed) != 1:
 			push_warning("TerrainQuality: the terrain shader changed, it reads every layer")
 			return code
-	var reach := "%.2f" % LAYER_REACH
+	var reach := (
+		"mix(%.2f, %%.2f, smoothstep(%.1f, %.1f, length(v_vertex - v_camera_pos)))"
+		% [LAYER_REACH, FAR_REACH_FROM, FAR_REACH_TO]
+	)
 	var corners := """	if (bilerp) {
 		float most = max(max(weights[0], weights[1]), max(weights[2], weights[3]));
 		weights *= step(vec4(most - %s), weights);
 	}
 
 """
-	code = code.replace(struct_line, corners % reach + struct_line)
+	code = code.replace(struct_line, corners % (reach % FAR_CORNER_REACH) + struct_line)
 	code = code.replace(
-		first_line, "	if (weight <= 0.0) {\n		return;\n	}\n" + first_line
+		first_line,
+		(
+			"	if (weight <= 0.0) {\n		return;\n	}\n"
+			+ "	float layer_reach = %s;\n" % (reach % FAR_LAYER_REACH)
+			+ first_line
+		)
 	)
 	code = code.replace(
-		base_layer, "	if (blend < 1.0 && texture_weight[0] > texture_weight[1] - %s\n" % reach
+		base_layer, "	if (blend < 1.0 && texture_weight[0] > texture_weight[1] - layer_reach\n"
 	)
 	return code.replace(
 		over_layer,
 		(
 			"	if (blend > 0.0 && texture_id[1] != texture_id[0]"
-			+ " && texture_weight[1] > texture_weight[0] - %s\n" % reach
+			+ " && texture_weight[1] > texture_weight[0] - layer_reach\n"
 		)
 	)
 
