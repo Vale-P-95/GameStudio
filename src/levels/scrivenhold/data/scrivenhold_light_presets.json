@@ -3,7 +3,7 @@
  "atmosphere": {},
  "day_cycle": {
   "clouds": {"set": "storm", "count": 32, "size": [2.4, 4.2], "gain": 0.9, "swing": 0.1, "speed": 0.018},
-  "range": {"name": "scrivenhold", "air": 2.2, "mist": 0.55, "mist_top": 2.0},
+  "range": {"name": "scrivenhold", "air": 0.4, "mist": 0.4, "mist_top": 2.0},
   "cloud_place": [
    0.86,
    0.37

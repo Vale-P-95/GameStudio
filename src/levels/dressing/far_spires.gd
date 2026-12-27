@@ -12,7 +12,9 @@ const TREE_SHADER := preload("res://assets/art/shaders/far_trees.gdshader")
 const BUILT_SHADER := preload("res://assets/art/shaders/far_built.gdshader")
 const ROCK := "res://assets/art/environments/library3d/vales_cliff_%s.webp"
 const ATLAS := "res://assets/art/3d/environments/eight_vales/eight_vales_kit/%s"
-const GLOW := "res://assets/art/3d/environments/hollow_plains/hp_village_kit/hp_village_kit_glow.png"
+const GLOW := (
+	"res://assets/art/3d/environments/hollow_plains/hp_village_kit/" + "hp_village_kit_glow.png"
+)
 const SHAPES: Array[String] = ["a", "b", "c", "d", "e"]
 ## The spires are drawn by sector around the valley, so those behind the eye cost nothing.
 const SECTORS := 6
@@ -34,9 +36,10 @@ var _random := RandomNumberGenerator.new()
 var _fortress_at := Vector2.INF
 
 
-## `rules` holds `seed`, `spires` ([x, z, top, radius, needles around]
-## and, if it matters, the shape), `bridges` ([x0, z0, x1, z1, deck height]), `fortress` ([x, z, floor height, yaw]), `trees` (on a whole needle) and `look`
-## (uniforms of the rock, by name). `turf` is the ground of the valley.
+## `rules` holds `seed`, `spires` ([x, z, top, radius, needles around] and, if it matters, the
+## shape), `bridges` ([x0, z0, x1, z1, deck height]), `fortress` ([x, z, floor height, yaw]),
+## `trees` (on a whole needle) and `look` (uniforms of the rock, by name). `turf` is the ground of
+## the valley.
 func setup(rules: Dictionary, cloud_level: float, turf: Texture2D = null) -> void:
 	_random.seed = int(rules.get("seed", 1))
 	_paint(rules.get("look", {}), cloud_level, turf)
