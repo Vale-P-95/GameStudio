@@ -1,0 +1,65 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pure maths of the air: no textures, no layouts. Used by the passes and by test_math.gd.
+#define AIR_PI 3.14159265358979
+
+// (1 - exp(-x)) / x, with the series where the plain form loses all its digits.
+float air_expm1x(float x) {
+	return abs(x) < 0.01 ? 1.0 - x * 0.5 + x * x / 6.0 : (1.0 - exp(-x)) / x;
+}
+
+// Henyey-Greenstein, integrates to 1 on the sphere. mu = 1 looks at the sun.
+float air_hg(float mu, float g) {
+	float d = 1.0 + g * g - 2.0 * g * mu;
+	return (1.0 - g * g) / (4.0 * AIR_PI * d * sqrt(d));
+}
+
+// Two lobes, a convex mix: it still integrates to 1.
+float air_phase(float mu, float g_forward, float g_back, float back) {
+	return mix(air_hg(mu, g_forward), air_hg(mu, g_back), back);
+}
+
+// Multiple scattering as octaves (Wrenninge): octave n carries weight b^n, sees optical depth
+// a^n * tau and a phase of eccentricity g * c^n. The weights are normalised to sum 1, so with
+// tau = 0 it never gives more light than single scattering; deep in thick air it gives more.
+float air_octaves(float mu, float tau, vec3 lobes, vec3 abc, int count) {
+	float sum = 0.0;
+	float total = 0.0;
+	float a = 1.0;
+	float b = 1.0;
+	float c = 1.0;
+	for (int n = 0; n < count; n++) {
+		sum += b * air_phase(mu, lobes.x * c, lobes.y * c, lobes.z) * exp(-a * tau);
+		total += b;
+		a *= abc.x;
+		b *= abc.y;
+		c *= abc.z;
+	}
+	return sum / total;
+}
+
+// Length of the ray over its depth: the engine integrates along the depth only.
+float air_ray_stretch(vec3 view) {
+	return length(view) / max(-view.z, 1e-6);
+}
+
+// Interleaved gradient noise (Jimenez): neighbouring cells get well spread values.
+float air_ign(vec2 p) {
+	return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
+}
+
+// R3 low discrepancy sequence in 32 bit fixed point, shifted per cell. Mean 0.5 in each axis,
+// and no loss of precision however large n grows.
+vec3 air_jitter(ivec3 cell, uint n) {
+	float x = air_ign(vec2(cell.xy) + 5.588238 * float(cell.z & 63));
+	float y = air_ign(vec2(cell.yz) + 5.588238 * float(cell.x & 63) + 17.0);
+	float z = air_ign(vec2(cell.zx) + 5.588238 * float(cell.y & 63) + 41.0);
+	uvec3 seed = uvec3(vec3(x, y, z) * 4294967040.0);
+	uvec3 at = seed + n * uvec3(3518319149u, 2882110339u, 2360945575u);
+	return vec3(at >> 8u) * (1.0 / 16777216.0);
+}
+
+// One step of the temporal mean: alpha from the frame time (independent of the frame rate),
+// a plain running average while the history is young.
+float air_blend(float alpha, float age) {
+	return max(alpha, 1.0 / (age + 1.0));
+}

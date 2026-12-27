@@ -1,0 +1,27 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Test surface: the clouds dim only the direct sun.
+shader_type spatial;
+render_mode cull_disabled, fog_disabled;
+
+uniform vec3 albedo;
+uniform sampler2D nubi_noise : filter_linear_mipmap, repeat_enable;
+uniform sampler2D nubi_map : filter_linear_mipmap, repeat_disable;
+uniform vec3 nubi_sun;
+uniform vec4 nubi_layer;
+uniform vec4 nubi_wind;
+uniform vec4 nubi_window;
+uniform vec4 nubi_shift;
+//#NUBI
+varying float through;
+
+void fragment() {
+	ALBEDO = albedo;
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+	through = sun_through((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
+}
+
+void light() {
+	DIFFUSE_LIGHT += clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION * LIGHT_COLOR / PI
+			* through;
+}

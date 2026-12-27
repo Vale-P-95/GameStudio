@@ -1,0 +1,90 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Numbers shared by the passes of LivingAirEffect, in the order written by `_write_data`.
+layout(set = 0, binding = 0, std430) restrict readonly buffer Data {
+	mat4 cam;  // view -> world
+	mat4 prev_view;  // world -> view of the frame before
+	mat4 shadow[4];  // world -> (atlas u, atlas v, depth)
+	vec4 splits;  // where each cascade ends (m along the axis of the camera); w = 0: no shadows
+	vec4 lens;  // tan half fov x, y; view distance = z / (depth + w)
+	vec4 past;  // tan half fov x, y of the frame before, frame number, history usable
+	vec4 sunward;  // xyz toward the sun, w = sine of its height
+	vec4 low;  // extinction at base_y (1/m), 1 / scale height, ramp from, ramp to (m from the eye)
+	vec4 high;
+	vec4 low_ext;  // rgb share of the extinction, w = base_y
+	vec4 high_ext;  // rgb, w = length of the rays that end in the sky
+	vec4 low_albedo;  // rgb, w = strength of the noise
+	vec4 high_albedo;  // rgb, w = period of the noise (m)
+	vec4 drift;  // xyz offset of the noise (m), w = how much the air above dims the sun
+	vec4 sun;  // rgb irradiance, w = steps in the base air
+	vec4 lit;  // rgb ambient of sunlit air, w = most steps in the fog
+	vec4 shade;  // rgb ambient of air in shadow, w = shortest step in the fog (m)
+	vec4 lobes;  // g ahead, g behind, share behind, w = weight of the new frame
+	vec4 fog_sun;  // rgb irradiance on the fog, w = reach of the fog (m)
+	vec4 fog_sky;  // rgb light of the sky on the fog, w = part left at the bottom
+	vec4 fog_shape;  // density gain, deep share, deep reach, how soon the sky dims
+	vec4 fog_lobes;  // as lobes, w = 1 with fog
+	vec4 dust;  // rgb tint of the dust, w = part of a surface's light that is direct sun
+	vec4 cloud;  // height (m), 1 = on, penumbra, metres of a texel
+	vec4 cloud_window;  // origin x, z on the layer, side (m), texels
+	vec4 cloud_shift;  // xy metres moved since the bake, z = where the fog begins (m from the eye), w = 1 / how
+			// many metres it takes to be whole
+	vec4 near_window;
+	vec4 far_window;
+	vec4 wake_window;
+	vec4 wind;  // x, z (m/s), z = time (s)
+	vec4 sizes;  // full w, h, small w, h
+	vec4 canopy;  // top of the crowns (m, world; far below = none), 1 / their depth, part open, 1 / gap (m)
+	vec4 canopy_far;  // the wood closes from here to there (m from the eye); z = 1 / most light of the air, 0 = no end; w = sun left over the wood
+} u;
+
+// View-space ray of a point of the screen, z = -1.
+vec3 view_ray(vec2 uv, vec2 tan_half) {
+	return vec3((uv.x * 2.0 - 1.0) * tan_half.x, (1.0 - uv.y * 2.0) * tan_half.y, -1.0);
+}
+
+// Distance along the ray from the eye; reversed Z, 0 = nothing drawn (sky).
+float ray_distance(float depth, float stretch) {
+	if (depth <= 0.0) {
+		return u.high_ext.w;
+	}
+	return min(u.lens.z / (depth + u.lens.w) * stretch, u.high_ext.w);
+}
+
+// Depths of a block of `scale` x `scale` pixels, four at a time: nearest and farthest of them (reversed
+// Z: x = nearest) and the pixels where they are.
+vec2 block_depths(sampler2D depth, ivec2 corner, int scale, out ivec2 near_at, out ivec2 far_at) {
+	const ivec2 PLACE[4] = ivec2[4](ivec2(0, 1), ivec2(1, 1), ivec2(1, 0), ivec2(0, 0));
+	vec2 size = vec2(textureSize(depth, 0));
+	vec2 found = vec2(-1.0, 1e9);
+	near_at = corner;
+	far_at = corner;
+	for (int y = 0; y < scale; y += 2) {
+		for (int x = 0; x < scale; x += 2) {
+			ivec2 at = corner + min(ivec2(x, y), scale - 2);
+			vec4 four = textureGather(depth, (vec2(at) + 1.0) / size, 0);
+			for (int i = 0; i < 4; i++) {
+				if (four[i] > found.x) {
+					found.x = four[i];
+					near_at = at + PLACE[i];
+				}
+				if (four[i] < found.y) {
+					found.y = four[i];
+					far_at = at + PLACE[i];
+				}
+			}
+		}
+	}
+	return found;
+}
+
+// Where in its block the ray of this frame goes: every pixel in turn, neighbours in time far apart.
+ivec2 turn_place(int scale) {
+	int many = scale * scale;
+	int k = (int(u.past.z) % many) * (2 * scale - 1) % many;
+	return ivec2(k % scale, k / scale);
+}
+
+// An edge crosses the block when its depths differ by more than this.
+bool depths_differ(vec2 found) {
+	return found.x > found.y * 1.02;
+}

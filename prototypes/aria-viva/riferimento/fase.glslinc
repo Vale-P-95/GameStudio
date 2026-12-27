@@ -1,0 +1,10 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Two Henyey-Greenstein lobes, each one normalised to 1 over the sphere.
+// c = dot(view ray, towards the sun): 1 when looking at the sun. lobes = (g ahead, g behind, share behind).
+float hg(float c, float g) {
+	float d = 1.0 + g * g - 2.0 * g * c;
+	return 0.07957747154594767 * (1.0 - g * g) / (d * sqrt(d));
+}
+float two_lobes(float c, vec3 lobes) {
+	return mix(hg(c, lobes.x), hg(c, lobes.y), lobes.z);
+}

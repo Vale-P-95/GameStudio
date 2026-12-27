@@ -138,7 +138,8 @@ def quay():
     kinds = {2: "coast_quay_300_deck", 4: "coast_quay_300_steps", 12: "coast_quay_300_steps", 14: "coast_quay_300_deck"}
     out = [(kinds.get(i, "coast_quay_300_" + "ab"[i % 3 == 1]), 33.9, -25.5 + 3 * i, -90) for i in range(18) if i not in (5, 6, 7, 8)]
     out += [("coast_quay_300_" + "ab"[i % 2], 24.9, -10.5 + 3 * i, -90) for i in range(4)]
-    out += [("coast_quay_300_" + "ab"[(i + side) % 2], 26.4 + 3 * i, z, yaw) for side, (z, yaw) in enumerate(((0.0, 0), (-12.0, 180))) for i in range(3)]
+    # la scala della banchina ("b") non sta davanti alla porta del pescivendolo
+    out += [("coast_quay_300_" + "ab"[side and (i + side) % 2], 26.4 + 3 * i, z, yaw) for side, (z, yaw) in enumerate(((0.0, 0), (-12.0, 180))) for i in range(3)]
     return out
 
 

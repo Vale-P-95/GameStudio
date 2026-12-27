@@ -35,6 +35,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
 | Nuvole cotte con volume vero | adattata | in uso | cumuli, veli e nubi cariche come nelle tavole, meno conti di prima | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
 | Nuvole una per una che nascono, viaggiano e si sciolgono | inventata qui | in uso | un cielo mai uguale, senza volumi calcolati nel gioco | [scheda](#nuvole-che-vivono) |
+| Sole e luna rotondi in tutto lo schermo | inventata qui | in uso | un obiettivo largo non li allunga più a uovo ai bordi, senza costo misurabile | [scheda](#sole-e-luna-rotondi) |
 | Striscia di nuvole cotta attorno all'orizzonte | inventata qui | scartata il 27/12 | la stessa striscia sei volte e quasi ferma: una tavola dipinta | [scheda](#nuvole-che-vivono) |
 | Sfondi lontani cotti con rilievo vero | adattata | in uso | catene, rupi e boschi fino a 24 km senza un triangolo | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
 | Guglie scolpite, ritratti di alberi veri e costruzioni del kit a mezza distanza | adattata | in uso | il vuoto di Eight Vales ha roccia, cedri e una fortezza veri a 200-700 m, con meno triangoli di prima | [scheda](#mezza-distanza-scolpita) |
@@ -55,7 +56,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Ombre di contatto | adattata | spenta | da vicino i fili d'erba sfarfallano | [scheda](#ombre-di-contatto) |
 | Micro-ombre a terra e prato più fermo | adattata | in prova | prato migliorato; micro-ombre mai avviate | [scheda](#prato-più-fermo-e-micro-ombre-a-terra) |
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
-| Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
+| Raggi dipinti che seguono il sole | inventata | in uso | coni leggeri che puntano sempre al sole disegnato in cielo e si allungano quando è basso (`light_shafts.gd`); prima avevano un angolo fisso e non tornavano | Cedar Deep, qualità bassa compresa |
+| Aria con volume e nebbia | adattata | nel gioco a Cedar Deep, spenta | raggi e profondità netti; sul PC costava 2,3 ms in QHD, troppo: alleggerita, da rimisurare | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
 | Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
@@ -142,6 +144,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
 | Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
 | Controllo delle radici sospese | inventata | in uso | ha trovato 8 cedri giganti con radici in aria | [scheda](#controllo-delle-radici-sospese) |
+| Controllo degli accessi | inventata | in uso | scale sospese, porte ostacolate e piani senza collisione: 109 segnalazioni nel primo giro | [scheda](#controllo-degli-accessi) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 #### Giudice alla cieca contro il concept
@@ -162,6 +165,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** non distingue i pezzi sospesi di proposito; presume il terreno a quota 0.
 - **Correggere senza riesportare:** quando il difetto è lo stesso in molti modelli si spostano solo i vertici dentro il `.glb` (numpy), LOD compresi, e si corregge anche il generatore: triangoli, UV e materiali restano identici. Per i camini: `python3 tools/pipelines/chimney_collar_fix.py --check <cartella>` elenca i difetti, senza `--check` li corregge; rifarlo è innocuo.
 - **Dove sta:** `docs/ricerche/video-youtube/prove/pezzi_sospesi.py`.
+
+### Controllo degli accessi
+- **Origine:** inventata
+- **Stato:** in uso, nei test di ogni PR.
+- **Problema:** scale che finivano a mezz'aria, oggetti davanti alle porte, assi che non reggevano Wren (Valerio, 27/12/2026).
+- **Come funziona:** trova le scale nei modelli dalle file di pioli, poi in ogni terra guarda con raggi che cosa c'è sotto il piede, se in cima si sta in piedi, che cosa sta davanti alle porte e quali piani raggiungibili non hanno collisione.
+- **Come si usa:** `godot --headless --path . -s res://tools/godot/access_audit/run.gd -- <terra>`; con `floors` per i pavimenti.
+- **Misurato:** 12.000 pezzi in 7 terre, 10-30 secondi l'una, nel cloud (27/12).
+- **Limiti:** non guarda le stanze interne; una scala in un modello nuovo si vede solo dopo `tools/audit/find_ladders.py`.
+- **Dove sta:** [tools/godot/access_audit/](../tools/godot/access_audit/README.md), `tests/integration/levels/test_building_access.gd`.
 
 ### Facce rovesce nei modelli
 - **Stato:** in uso.
@@ -464,6 +477,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trappole:** una nuvola larga curvata lungo l'orizzonte diventa un arcobaleno: va disegnata su un piano tangente. Una lunga e vicina si inclina come un bastone: chi è largo nasce lontano. Sciogliere con un rumore fine lascia briciole che sembrano uccelli: prima si perde il dettaglio (immagini più piccole del foglio), poi il corpo. Chi esce prima del tempo mentre cresce deve tornare indietro da dov'è, non saltare a «intera»: lo prende `test_no_cloud_appears_or_vanishes_at_once`.
 - **Limiti:** le nuvole non gettano ombre proprie: quelle a terra restano un disegno a parte, con lo stesso vento.
 - **Dove sta:** `src/levels/atmosphere/cloud_drift.gd`, `assets/art/shaders/storybook_sky.gdshader` (`drifting`, `cirrus`), `tools/art/sky/bake_clouds.py`, `tests/unit/levels/test_cloud_drift.gd`.
+
+### Sole e luna rotondi
+- **Stato:** in uso nelle sette terre dal 27/12/2026.
+- **Problema:** il disco del sole era largo 11,5 gradi (quello vero 0,5), giallo piatto, e vicino ai bordi dello schermo si allungava a uovo, perché un obiettivo largo stira tutto ciò che sta di lato.
+- **Come funziona:** `round_distance` in `storybook_sky.gdshader` misura la distanza dal sole in pixel, con i passi della direzione da un pixel all'altro (`dFdx`, `dFdy`): il disco resta un cerchio ovunque, senza sapere nulla della telecamera. La cubemap dei riflessi usa la distanza semplice.
+- **Misure:** sole 3,4 gradi (`sun_disc_size`), luna 4,6 (`moon_disc_size`). Narrows tiene la sua grande luna delle tavole, 14,5 gradi: `moon.size` 10 nei preset (è un rapporto di area).
+- **Raggi:** partono dallo stesso punto, il centro del disco è la direzione della luce.
+- **Costo:** uguale a prima (88,5 contro 89,4 ms per fotogramma nel cloud senza scheda, 21 viste, due giri): i conti attorno al sole si saltano oltre 37 gradi.
+- **Trappola:** moltiplicare il colore della luce per farlo brillare lo taglia in un giallo acido: prima si schiarisce verso il bianco, poi si alza.
+- **Dove sta:** `assets/art/shaders/storybook_sky.gdshader`, prova in `tests/unit/levels/test_land_sky.gd`.
 
 ### Mezza distanza scolpita
 - **Stato:** in uso a Eight Vales dal 27/12/2026 (guglie, cedri, ponti e fortezza nel mare di nuvole). Adattata: impostori e triplanare sono noti, la catena è nostra.
@@ -973,12 +996,18 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Prossimo passo:** Cedar Deep vera, con Wren e le armi.
 
 ### Aria con volume
-- **Stato:** in prova, PR 732 aperta: ha errori noti e non va ancora unita.
+
+- **Origine:** adattata; il modo di mettere i campioni e di unire nebbia, raggi e nuvole è nostro. Studi e fonti in `docs/ricerche/aria-volume/`.
+- **Stato:** nel gioco a Cedar Deep ma **spenta** (D-069): la misura del 27/12 non è passata, ora è alleggerita e va rimisurata. In prova nelle altre terre.
 - **Problema:** l'aria non ha corpo: niente raggi, nebbia che scorre o foschia che si illumina.
-- **Come funziona:** un effetto solo calcola quanta luce resta nell'aria lungo lo sguardo, con raggi, nebbia fredda che scende nelle conche, ombre delle nuvole e vapore. Due metodi in gara: una formula precisa ma cara, e una griglia di celle più leggera ma imprecisa oltre 160 m.
-- **Misurato:** cloud: errore della luce 0,5-0,6% con la formula, 4,5-10% con le celle. Millisecondi **non misurati**; stime da 2 a 5 ms contro 0,8-1,3, con un limite di circa 1 ms.
-- **Limiti:** D-026 e D-053 escludono la nebbia volumetrica: per accenderla serve la decisione di Valerio.
-- **Dove sta:** `prototypes/aria-viva/STATO.md` sul ramo [`claude/project-thread-cr4y6o`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-cr4y6o/prototypes/aria-viva).
+- **Come funziona:** un effetto solo segue lo sguardo di un punto ogni nove e chiede alle ombre del sole dove l'aria è illuminata. I tratti si mettono con una formula chiusa e si pesano con lo spessore esatto dell'aria, senza tentativi ripetuti; i fotogrammi vicini ricompongono l'immagine piena. La nebbia fredda è una piccola simulazione che scende nelle conche e gira attorno a rocce e case. Le nuvole fanno ombra insieme a terra e aria. Nei boschi fitti i vuoti fra le chiome sono un disegno fermo nel mondo portato giù lungo il sole: raggi e aria in ombra anche dove le ombre del motore finiscono. Servono vuoti piccoli e rari con un sole forte: con tanti vuoti la luce si somma in un velo giallo e i raggi spariscono. L'aria sopra le chiome ha una luce a parte, così il cielo tiene il suo colore; col sole basso i vuoti si misurano di traverso alla luce. Le tinte vengono dal sole e dalla nebbia della terra, così l'aria non cambia i colori scelti da chi cura la luce.
+- **Come si usa:** una terra chiama `LivingAir.follow_quality`; i numeri stanno in `src/rendering/living_air/data/<terra>.json`. **Per spegnerla:** `"on": false` in quel file, oppure `-- --no-living-air` per una sola partita; con la qualità grafica bassa è già spenta. Per confrontare: `prototypes/aria-viva/terra/scatta.sh gioco=1`; per misurare: `terra/misura.gd`, che scrive anche il tempo di ogni passaggio. Per provare modifiche agli shader in secondi: `terra/scatti.gd` registra fotogrammi veri (ordine `registra`) e `terra/ripeti.sh` rifà solo l'aria su quelli.
+- **Misurato sul PC (GTX 1660 Super, 27/12, prima di alleggerirla):** QHD +2,3 ms (villaggio 23,1 → 25,5; gola 25,3 → 27,5; bosco 20,2 → 22,4), +1,4 alla qualità leggera, 1080p +1,2/1,7, +35 MB. Limite 0,9 ms: non passata.
+- **Alleggerita il 27/12, da rimisurare (obiettivo 0,5 ms):** letture in QHD da 46 a circa 18 milioni per fotogramma e molti meno conti, scarto medio dell'immagine 0,14% da fermo; in cammino la grana sale da 0,3% a 0,5% e a occhio non si distingue. Che cosa ha reso: (1) le formule chiuse dipendono solo da distanza e pendenza dello sguardo, quindi si calcolano una volta a fotogramma in una tabella 256x256, e una lettura vale centinaia di conti; la stessa tabella rovesciata dà il posto dei campioni; (2) si chiede prima se il vuoto fra le chiome è aperto, e solo allora si leggono ombre e nuvole; (3) dove il bosco è chiuso non si cammina, e dove l'aria o la nebbia sono sottili si guarda in meno punti; (4) l'ultimo passaggio lavora su 2x2 pixel e salta quelli senza aria davanti; (5) la finezza si conta in righe dello schermo, non in pixel: in QHD un raggio ogni 4x4; (6) il riepilogo della nebbia si rifà solo quando la nebbia cambia.
+- **Imparato:** contare le letture non basta a stimare il tempo. La stima di 1-1,5 ms ignorava i conti per raggio e per pixel, che erano la parte grossa.
+- **Provato su:** Cedar Deep (villaggio nuovo, gola, bosco, sera), Stillmere e Narrows a confronto con le loro tavole, Eight Vales in una vista sola; tutto in disegno software.
+- **Limiti:** in movimento resta un po' di grana (circa due volte meno di prima) e i raggi sottili si ammorbidiscono; le chiome sono una media del bosco, non seguono ogni albero. I pezzi di shader sono file `.glslinc` letti a mano: quando si farà l'esportazione vanno aggiunti ai file inclusi, con `data/*.json` e `blue_noise.png`.
+- **Dove sta:** `src/rendering/living_air/`; prove, confronti e altre terre in `prototypes/aria-viva/` (stato in `STATO.md`).
 
 ### Luce nelle stoffe
 - **Stato:** in prova, sul ramo [`claude/project-thread-djgbvp`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-djgbvp/tools/art/sheet_light), spenta. Pronti i primi sette pezzi.

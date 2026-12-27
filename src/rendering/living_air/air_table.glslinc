@@ -1,0 +1,33 @@
+// The closed forms of the air read from a small table, made once a frame by pass_table.glslinc. For
+// one eye they depend on two numbers only, how far one looks and how much up or down, so a read
+// takes the place of hundreds of operations a ray and a pixel. Needs air_data.glslinc and the
+// sampler `air_table`, linear and clamped.
+//
+// Lower half: r, g = depth of the low mist and of the haze up to a distance.
+// Upper half: a distance for each share of the light of the longest ray; r = metres, g = part of the
+// air there that is low mist, b = metres for each unit of light, a = light
+// of the longest ray.
+const vec2 TABLE = vec2(256.0, 256.0);
+const float TABLE_ROWS = 128.0;
+
+// Finer near the horizon, where a little up or down changes much.
+float table_row(float dy) {
+	return (sign(dy) * sqrt(abs(dy)) * 0.5 + 0.5) * (TABLE_ROWS - 1.0) + 0.5;
+}
+
+float table_row_way(float row) {
+	float v = (row - 0.5) / (TABLE_ROWS - 1.0) * 2.0 - 1.0;
+	return sign(v) * v * v;
+}
+
+#ifndef MAKES_TABLE
+vec2 table_depths(float dy, float t) {
+	float across = sqrt(t / u.high_ext.w) * (TABLE.x - 1.0) + 0.5;
+	return textureLod(air_table, vec2(across, table_row(dy)) / TABLE, 0.0).rg;
+}
+
+// `share` = light wanted over the light of the longest ray in this direction.
+vec4 table_place(float row, float share) {
+	return textureLod(air_table, vec2(share * (TABLE.x - 1.0) + 0.5, row + TABLE_ROWS) / TABLE, 0.0);
+}
+#endif
