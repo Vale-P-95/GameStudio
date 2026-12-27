@@ -22,8 +22,8 @@ const TEST_LANDS: Array[Array] = [
 	[
 		"UI.TRAVEL.LAND.HOLLOW_PLAINS",
 		"res://src/levels/hollow_plains/hollow_plains_world.tscn",
-		Vector2(-317.5, 81),
-		-96.0,
+		Vector2(-310, 80),
+		90.0,
 	],
 	[
 		"UI.TRAVEL.LAND.NARROWS",
