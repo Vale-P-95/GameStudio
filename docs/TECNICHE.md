@@ -43,6 +43,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
+| Ombre morbide che non tremano | inventata | in uso | bordi sfumati a ogni distanza e sole che gira a ogni fotogramma, senza letture in più | [scheda](#ombre-morbide-che-non-tremano) |
 | Ombre d'orizzonte | adattata | spenta | ombre lontane con meno disegni; costo non misurato | [scheda](#ombre-dorizzonte) |
 | Ciuffi e conche nel prato | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#ciuffi-e-conche-nel-prato) |
 | Chiome come volumi | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#chiome-come-volumi) |
@@ -51,6 +52,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
 | Aria con volume e nebbia | adattata | in prova | costo stimato alto ed errori aperti | [scheda](#aria-con-volume) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
+| Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
 | Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
 | Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
 | Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
@@ -231,11 +233,25 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ### Ombra del sole con metà letture
 - **Stato:** in uso in Pianure, Stillmere, Narrows e Floe. Le altre terre leggevano già 8 punti.
 - **Problema:** il bordo morbido dell'ombra costa caro, perché ogni punto dello schermo legge la mappa delle ombre 16 volte.
-- **Come funziona:** si legge 8 volte e si allarga la sfumatura (`sun_shadow_blur` da 1,6 a 2,4). Il bordo resta uguale.
+- **Come funziona:** si legge 8 volte e si allarga la sfumatura (`sun_shadow_blur` da 1,6 a 2,4, poi 2,2 con le [ombre morbide](#ombre-morbide-che-non-tremano)). Il bordo resta uguale.
 - **Come si usa:** è già attiva. Si torna indietro rimettendo i due valori.
 - **Misurato:** PC, QHD: da 0,6 a 1,4 ms in meno (PR 638 e 642). Cloud, 1080p: differenza media dell'immagine 0,14 su 255.
 - **Limiti:** con 4 letture da vicino si vede la grana. In movimento lo sfarfallio è stato controllato solo nel cloud.
 - **Dove sta:** PR 642; [tech/tecniche-nuove-rendering-2026-12.md](tech/tecniche-nuove-rendering-2026-12.md) §1.
+
+### Ombre morbide che non tremano
+- **Stato:** in uso in tutte le terre con il ciclo del giorno.
+- **Problema:** i bordi delle ombre erano a gradini e punteggiati, e tutte le ombre scattavano cinque volte al secondo (segnalato da Valerio il 26/12/2026).
+- **Come funziona:** tre cause, tre rimedi.
+  1. *Il sole girava a scatti.* Il ciclo lo spostava ogni 0,2 s: ora a ogni fotogramma. Da solo non basta: Godot aggancia i punti della mappa delle ombre a una griglia che passa per l'origine del mondo, e a 600 m dall'origine un centesimo di grado la fa scorrere di 10 cm: ogni bordo si ritaglia altrove. `SteadySun` fa girare la luce attorno a chi guarda: sopra di lui la griglia si sposta solo di passi fissi, interi per la fascia vicina. Per riuscirci usa il rollio della luce, che non si vede, e uno scarto di direzione sotto 0,01 gradi circa. Il passo è un punto dell'ultima fascia, un quinto o un decimo: più si è vicini all'origine, più un passo gira la luce, e l'ombra lunga di una cosa alta si vedeva saltare. I raggi delle quattro fasce stanno in proporzione 1:2:5:10, così un passo intero vale un numero intero di punti in tutte.
+  2. *I tre toni tagliavano il bordo.* La sfumatura passava dentro le soglie della luce a tre toni e ne usciva come due gradini con la grana sopra. Ora il tono in luce si calcola a parte e l'ombra sfuma fra i due toni finiti (`storybook_ramp.gdshaderinc`, suolo, cortecce, pietre, erba, scogliere).
+  3. *La sfumatura spariva lontano.* Godot tiene uguale in metri la larghezza del bordo: nella terza e quarta fascia restava meno di un punto della mappa. I nuovi confini delle fasce la tengono più larga.
+- **Come si usa:** agisce da sola. Chi scrive uno shader con i toni non moltiplica `ATTENUATION` dentro le soglie: sfuma fra i due toni finiti. Chi cambia la grandezza della mappa delle ombre scrive anche `SteadySun.map_side`. Prova: `tools/godot/shadow_film.tscn`.
+- **Misurato:** scena di prova su lavapipe, 1280×720, terra a circa 390 m dall'origine, pixel che cambiano di colpo tra un fotogramma e l'altro: prima fino a 3373 a ogni scatto del sole (5 volte al secondo); con la sola sfumatura nuova 735; con il sole mosso a ogni fotogramma ma griglia libera circa 590 sempre; con `SteadySun` circa 0, massimo 2. Vicino all'origine 9-24. Stillmere vera (cloud, 1280×720, vento fermo, 4 secondi, 300 m dall'origine): alla riva i salti passano da circa 1300 pixel ogni 0,2 s a circa 120 per fotogramma, senza picchi; alla casa da circa 2450 a circa 800 ogni 0,2 s, tutti sulle ombre sottili delle case lontane. Le altre sei terre (cloud, 1280×720, fermi per un secondo; punti dello schermo che cambiano a uno scatto, su immagine un poco sfocata come la vede l'occhio, prima e dopo): in primo piano Cedar Deep 415 → 55, Pianure 871 → 363, Eight Vales 9099 → 5543, Narrows 1404 → 1174, Scrivenhold 3179 → 461, Floe 10022 → 8150 benché lì le ombre siano ora molto più scure; in lontananza Cedar Deep 5531 → 2079, Eight Vales 1982 → 869, Scrivenhold 8242 → 1288, Pianure e Narrows uguali, Floe 171 → 266. CPU circa 0,04 ms a fotogramma, nessuna lettura in più della mappa, circa 5% di triangoli d'ombra in più (cinque viste di Stillmere). Sul PC (GTX 1660 Super, QHD, Stillmere vista peggiore, 6 giri alternati, 27/12): 18,40 → 18,30 ms, GPU 17,92 → 17,84, p99 19,6 invariato, memoria video uguale (4284 MB). Misurato il commit b0f0305c; dopo sono cambiati solo la grandezza del passo del sole e un colore di Floe.
+- **Limiti:** quando il campo visivo cambia (mira, corsa) la griglia si ricalcola. Al confine tra due fasce il bordo si sposta ancora di 2-3 cm, ma la sfumatura (larga uguale prima e dopo, 18 cm) lo copre: prima era un gradino netto. La griglia sta ferma attorno a chi guarda: oltre i 100 m circa, a ogni suo passo le ombre più sottili (gronde di paglia) si ritagliano ancora un poco. Chiome ed erba mosse dal vento cambiano comunque ombra. Le foglie tengono le loro soglie.
+- **Toni:** il tono d'ombra del suolo (`ground.tones` nel file di allestimento) va scelto guardando un'ombra portata, non solo il lato in ombra: a Floe era così chiaro che sulla neve né Wren né le tende facevano ombra.
+- **Scartate:** griglia libera vicino all'origine e passi interi ovunque (primo valore scelto): contando solo i punti che cambiano molto sembravano meglio, ma con la penombra larga tante piccole variazioni si vedono come un tremito (Narrows 1870 punti a fotogramma contro 184); `directional_shadow_blend_splits` (bordi ancora più regolari da lontano, ma raddoppia le letture: circa 1 ms); 4 letture con fasce sfumate (stesso costo di oggi, ma grana visibile).
+- **Dove sta:** `src/rendering/steady_sun.gd`, `src/levels/atmosphere/day_night_cycle.gd`; prova `tests/unit/rendering/test_steady_sun.gd`; immagini `production/qa/evidence/rendering/ombre-morbide-prima-dopo.jpg` e `ombre-sei-terre-prima-dopo.jpg`.
 
 ### Dissolvenza in lontananza
 - **Stato:** in uso.
@@ -297,6 +313,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** non ho trovato misure annotate.
 - **Limiti:** copre solo gli effetti dell'elenco.
 - **Dove sta:** `src/vfx/pipeline_warmup.gd`; test `tests/unit/vfx/test_pipeline_warmup.gd`.
+
+### Riva ferma e acqua limpida
+- **Origine:** inventata
+- **Stato:** in uso in tutte le terre (D-068).
+- **Problema:** le onde allagavano e asciugavano metri di riva piatta; il bordo era un taglio dritto lungo i triangoli del terreno; l'acqua era opaca già a una mano di profondità; il sole lasciava stelline.
+- **Come funziona:** una mappa della profondità, calcolata al caricamento, spegne l'onda dove l'acqua è bassa, e le barche la leggono allo stesso modo. Lo shader misura l'acqua in verticale e non lungo lo sguardo, scioglie gli ultimi centimetri in una pellicola irregolare che lascia il terreno bagnato, e piega il fondale con le increspature. Dove si specchia una casa non si somma più il cielo. Il sole brilla sulle faccette delle onde. Sull'acqua aperta vista di sbieco le onde si inclinano verso chi guarda (`swell_lean`): danno indietro il cielo alto e non la foschia dell'orizzonte, quindi il lago resta scuro e la scia del sole si allunga e si spezza.
+- **Come si usa:** `WaterMotion` fa tutto da solo; ogni terra regola `alpha_shallow`, `shore_fade` e `depth_fade` del suo materiale, i ruscelli `clearness`, il lago aperto `swell_lean` e `wave_strength`. Per vedere un cambio in pochi secondi: `tools/godot/water_bench.tscn -- <cartella> stillmere,narrows`; nella terra vera: `tools/godot/water_film.tscn`.
+- **Misurato:** cloud, stesse inquadrature prima e dopo. PC: millisecondi e memoria da misurare; la mappa pesa 64 KB.
+- **Limiti:** il fondale piegato c'è solo nell'acqua con lo specchio, che ha già la copia dello schermo. Solo Stillmere ha onde vere.
+- **Dove sta:** `storybook_water.gdshaderinc`, `storybook_brook.gdshader`, `water_motion.gd`; E-205, E-206, E-207.
 
 ### Acqua senza copia dello schermo
 - **Origine:** adattata

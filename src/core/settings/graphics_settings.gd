@@ -166,7 +166,8 @@ func shadow_map_size(land: Node = null) -> int:
 func _apply_quality(viewport: Viewport, land: Node) -> void:
 	if land != null and land.has_method("apply_quality"):
 		land.call("apply_quality", effective_quality() != Quality.LOW)
-	RenderingServer.directional_shadow_atlas_set_size(shadow_map_size(land), true)
+	SteadySun.map_side = shadow_map_size(land)
+	RenderingServer.directional_shadow_atlas_set_size(SteadySun.map_side, true)
 	viewport.msaa_3d = MSAA[antialiasing]
 
 

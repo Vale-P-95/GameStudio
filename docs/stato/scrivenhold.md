@@ -15,6 +15,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Bottega dei cartai visitabile, con stenditoio al piano di sopra (PR 756).
 - Interni (26/12): stanza del guardiano della chiusa (`hold_mill_house`) e alloggio dei copisti dietro quattro porte delle ali lunghe (`scrivenhold_rooms.json`). Le altre case restano chiuse.
 - Cartai, scalinata dei lampionai, archivi a ovest, borgo; chiostro, montacarichi e torre con una funzione (PR 762).
+- **Acqua (26/12, PR 840):** il getto della chiusa ha fili d'acqua invece di una macchia bianca, bordo del canale più morbido.
 
 ## Decisioni e perché
 - Il montacarichi aspetta Wren se è sotto e si chiama dai due capi.

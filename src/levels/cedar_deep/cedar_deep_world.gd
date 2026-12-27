@@ -105,13 +105,14 @@ const RIVER_LOOK := {
 	# Clear water (plate 103, D-068): the bed shows, foam rings the stones, the sun barely draws on it.
 	"uniforms":
 	{
-		"alpha_shallow": 0.42,
-		"alpha_deep": 0.78,
+		"alpha_shallow": 0.1,
+		"alpha_deep": 0.62,
 		"depth_fade": 1.1,
 		"foam_strength": 0.7,
 		"foam_distance": 0.17,
 		"glitter": 0.3,
-		"caustics": 0.12,
+		"caustics": 0.07,
+		"sky_shine": 0.4,
 	},
 }
 ## The spills that join the river: the same water, shallow and without its baked current.
@@ -192,7 +193,7 @@ func _init() -> void:
 	shadow_map_size = 2048
 	# 0.8 ms less in the gorge on a GTX 1660 Super, with the same look.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-	sun_shadow_blur = 1.6
+	sun_shadow_blur = 2.0
 	# The trunks and the mist close the view long before.
 	shadow_distance = 140.0
 	start_preset = "cedar_morning"
@@ -401,6 +402,7 @@ func _build_river() -> void:
 	river.name = "River"
 	river.setup(layout.data["river"]["pts"], RIVER_WIDTH, height_at, RIVER_LOOK)
 	add_child(river)
+	ground.run_water(river)
 	var gorge: AudioStream = load(AUDIO_DIR + GORGE_BED)
 	var points: Array = layout.data["river"]["pts"]
 	for i in range(1, points.size() - 1, 2):
@@ -427,6 +429,7 @@ func _build_river() -> void:
 		var course: Array = [head["at"]] + spill["pts"]
 		rill.setup(course, float(spill["width_m"]), _spill_height.bind(head), RILL_LOOK)
 		add_child(rill)
+		ground.run_water(rill)
 
 
 ## The bed of a rill: level with its pool up to the sill, then down to the ground in a short drop.

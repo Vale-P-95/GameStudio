@@ -48,7 +48,7 @@ func setup(width: float, drop: float, bow := 0.0, with_spray := true, look := {}
 		part.material_override = water
 		_place(part, VISIBLE_TO)
 	var foot := Vector3(0.0, 0.05 - drop, throw + lip * 0.6)
-	_add_boil(foot, width, float(look.get("soft_foot", 0.0)))
+	_add_boil(foot, width, look)
 	if with_spray:
 		_add_spray(foot, width, drop, look)
 	if bow > 0.0:
@@ -107,7 +107,7 @@ func _sheet(width: float, drop: float, front: float) -> ArrayMesh:
 	return tool.commit()
 
 
-func _add_boil(foot: Vector3, width: float, soft_foot: float) -> void:
+func _add_boil(foot: Vector3, width: float, look: Dictionary) -> void:
 	var disc := PlaneMesh.new()
 	disc.size = Vector2.ONE * width * 2.3
 	var foam := ShaderMaterial.new()
@@ -115,7 +115,9 @@ func _add_boil(foot: Vector3, width: float, soft_foot: float) -> void:
 	foam.render_priority = 2
 	foam.set_shader_parameter("flow_noise", NOISE)
 	foam.set_shader_parameter("metres", width * 2.3)
-	foam.set_shader_parameter("soft_foot", soft_foot)
+	foam.set_shader_parameter("soft_foot", float(look.get("soft_foot", 0.0)))
+	if look.has("boil_color"):
+		foam.set_shader_parameter("foam_color", look["boil_color"])
 	disc.material = foam
 	var part := MeshInstance3D.new()
 	part.name = "Boil"
