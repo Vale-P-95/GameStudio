@@ -15,6 +15,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
+import lush_northcoast as lush  # noqa: E402
 from atlas import blade, edge_of, lerp, rgb  # noqa: E402
 from make_tree import UP, reach_for, side_axes, unit  # noqa: E402
 from parts import export  # noqa: E402
@@ -252,6 +253,44 @@ def wrack_frond(piece, rng):
         piece.disc(rng.uniform(0.2, 0.8), rng.uniform(0.05, 0.95), rng.uniform(0.018, 0.05), rgb("#9C9446"))
 
 
+def fine_teal_leaf(piece, rng, colour):
+    """A thick, glossy lance leaf: pale midrib, a cool half, the sky on its lit side."""
+    lush.leaf(piece, lush.lance(0.355, 0.46, 0.85), (0.5, 0.01), math.pi / 2, 0.98 * piece.h / piece.w, colour, curl=0.03,
+              width=2.4, steps=30, veins=8, gloss=0.20, rib=0.6)
+
+
+def fine_heart_leaf(piece, rng, colour):
+    """The heart leaf hangs: notch and stalk at the top of the piece, tip at the bottom."""
+    piece.line([(0.5, 1.0), (0.51, 0.93), (0.5, 0.84)], lerp(colour, (190, 190, 120), 0.4), 5.0)
+    lush.leaf(piece, lush.HEART, (0.5, 0.975), -math.pi / 2, 0.95, colour, curl=0.06, width=2.6, steps=22, veins=6, gloss=0.16)
+
+
+def fine_silver_petal(piece, rng):
+    """A broad petal like beaten silver: cool folds that run to the heart, a white rim."""
+    half = [(0.05, 0.0), (0.10, 0.08), (0.18, 0.20), (0.27, 0.34), (0.34, 0.48), (0.385, 0.62), (0.39, 0.74), (0.355, 0.85),
+            (0.28, 0.93), (0.18, 0.975), (0.08, 0.975), (0.0, 0.955)]
+    lush.leaf(piece, half, (0.5, 0.02), math.pi / 2, 1.16, rgb("#DDE4E6"), width=2.2, steps=20, veins=0, depth=0.8, rim=0.22, rib=0.0)
+    for k in range(-3, 4):
+        x = k * 0.10
+        top = 0.86 - 1.1 * x * x * 4
+        tone = rgb("#A9BFCB") if k % 2 else rgb("#FBFCF8")
+        piece.line([(0.5 + x * 0.15, 0.06), (0.5 + x * 0.8, 0.45), (0.5 + x * 1.05, top)], tone, 1.4 if k % 2 else 2.4)
+    piece.shape([(0.44, 0.02), (0.56, 0.02), (0.60, 0.20), (0.5, 0.30), (0.40, 0.20)], rgb("#B9C9A8"))
+
+
+def vine_spray(piece, rng):
+    """Heart leaves that hang over one another, for the body of the trumpet vine."""
+    tones = [rgb("#23806A"), rgb("#3A9266"), rgb("#1E6E62"), rgb("#2E8A68")]
+    places = list(lush.spots(26, 0.36))
+    for k, (x, y, a, r) in enumerate(sorted(places, key=lambda q: -q[1] + rng.uniform(-0.14, 0.14))):
+        front = k / len(places)
+        colour = lerp(tones[rng.integers(0, 4)], (18, 50, 60), 0.42 * (1 - front))
+        size = rng.uniform(0.24, 0.33)
+        angle = -math.pi / 2 + (x - 0.5) * 1.6 + rng.uniform(-0.5, 0.5)
+        root = (x - math.cos(angle) * size * 0.45, y - math.sin(angle) * size * 0.45)
+        lush.leaf(piece, lush.HEART, root, angle, size, colour, curl=rng.uniform(-0.12, 0.12), width=1.6, steps=12, veins=4)
+
+
 def layout():
     """Shelf packing of the pieces into the 2048 atlas: name -> (rectangle, painter)."""
     leaf = paint.petal
@@ -265,15 +304,19 @@ def layout():
         ("grass", 96, 768, lambda p, r: long_blade(p, r, rgb("#2F8674"))),
         ("ribbon", 128, 768, lambda p, r: long_blade(p, r, rgb("#1F7460"), 4)),
         ("ribbon_b", 128, 768, lambda p, r: long_blade(p, r, rgb("#4C7A3E"), 3)),
-        ("teal_leaf", 192, 512, lambda p, r: teal_leaf(p, r, rgb("#1F6466"))),
-        ("teal_leaf_b", 192, 512, lambda p, r: teal_leaf(p, r, rgb("#2C7A66"))),
-        ("silver_petal", 320, 384, silver_petal),
+        ("teal_leaf", 192, 512, lush.same_mean(
+            lambda p, r: fine_teal_leaf(p, r, rgb("#1F6466")), lambda p, r: teal_leaf(p, r, rgb("#1F6466")))),
+        ("teal_leaf_b", 192, 512, lush.same_mean(
+            lambda p, r: fine_teal_leaf(p, r, rgb("#2C7A66")), lambda p, r: teal_leaf(p, r, rgb("#2C7A66")))),
+        ("silver_petal", 320, 384, lush.same_mean(fine_silver_petal, silver_petal)),
         ("holly", 320, 448, lambda p, r: spiny_leaf(p, r, rgb("#6F9478"), rgb("#D6DEC0"), 4)),
         ("bract", 160, 448, lambda p, r: spiny_leaf(p, r, rgb("#3D6590"), rgb("#B4CCDC"), 3)),
         ("trumpet", 320, 320, trumpet_face),
         ("corolla", 192, 384, lambda p, r: gradient(p, [(0, rgb("#C99A34")), (0.3, rgb("#EE8430")), (1, rgb("#DA4030"))], r, streak=60)),
-        ("heart", 256, 256, lambda p, r: heart_leaf(p, r, rgb("#23806A"))),
-        ("heart_b", 256, 256, lambda p, r: heart_leaf(p, r, rgb("#3A9266"))),
+        ("heart", 256, 256, lush.same_mean(
+            lambda p, r: fine_heart_leaf(p, r, rgb("#23806A")), lambda p, r: heart_leaf(p, r, rgb("#23806A")))),
+        ("heart_b", 256, 256, lush.same_mean(
+            lambda p, r: fine_heart_leaf(p, r, rgb("#3A9266")), lambda p, r: heart_leaf(p, r, rgb("#3A9266")))),
         ("thistle", 320, 256, thistle_head),
         ("pink", 192, 192, lambda p, r: sea_pink(p, r, rgb("#EE93AC"), rgb("#C8507C"))),
         ("pink_pale", 192, 192, lambda p, r: sea_pink(p, r, rgb("#F8EDE4"), rgb("#DC90A0"))),
@@ -299,6 +342,8 @@ def layout():
         assert y + h <= 2048, f"atlas full at {name}"
         out[name] = ((x, y, w, h), painter)
         x, shelf = x + w, max(shelf, h)
+    # In the free corner of the atlas, after the packed pieces: none of them moves.
+    out["vine_spray"] = ((1512, 1544, 504, 496), vine_spray)
     return out
 
 
@@ -539,6 +584,18 @@ def sailtree(plant, _):
                   foot - np.array([0.55 * size, 0.1, 0.02]), rng.random(), 0.03, ((4, 5), (2, 3), (1, 1))[level], 0.0)
 
 
+# Outlines the rebuilt plants keep (Blender axes, metres): low and high corner.
+SILVER_BOX = ((-1.114, -1.172, -0.09), (1.12, 1.169, 1.981))
+VINE_BOX = ((-1.581, -0.885, -0.05), (1.555, 0.248, 3.101))
+# The few leaves of the last level stand steeper: seen from the side they fill what many flat ones fill.
+SILVER_FAR = 0.75
+VINE_FAR = 38
+# Hanging strands: x at the lip, height of the tip, drift (as the stems above), half width.
+VINE_STRANDS = [(-0.15, 0.02, 0.16, 0.24), (0.22, 0.10, -0.12, 0.20), (-0.55, 1.05, -0.30, 0.22), (0.65, 1.25, 0.25, 0.22),
+                (-1.15, 1.75, -0.15, 0.20), (0.05, 0.35, 0.05, 0.22), (-0.72, 0.92, 0.0, 0.18), (0.76, 1.18, 0.0, 0.18),
+                (1.14, 1.88, 0.08, 0.20), (0.44, 0.66, 0.10, 0.17), (-0.38, 1.45, 0.0, 0.20)]
+
+
 # --- silver bloom --------------------------------------------------------------------------
 
 def silver_flower(plant, at, facing, size, tone, turn):
@@ -561,8 +618,48 @@ def silver_flower(plant, at, facing, size, tone, turn):
             card(plant, "orange" if k % 2 else "white", tip, unit(facing - UP * 0.2), 0.028, 0.7, share=0.7)
 
 
+SILVER_FLOWERS = [(-0.30, -0.72, 0.92, 0.55), (0.52, -0.55, 1.18, 0.52), (-0.92, -0.15, 1.28, 0.40),
+                  (-0.12, -0.20, 1.80, 0.42), (0.55, 0.35, 1.45, 0.40), (-0.45, 0.62, 1.35, 0.45),
+                  (0.95, -0.02, 0.95, 0.36), (0.12, 0.85, 1.05, 0.42)]
+
+
+def in_flower(root, along, length):
+    """Does a leaf enter the bowl of an open flower, or the air in front of it?"""
+    for x, y, z, size in SILVER_FLOWERS:
+        facing = unit(np.array([x * 0.7, y - 0.1, 0.5]))
+        for t in (0.15, 0.4, 0.6, 0.8, 1.0):
+            away = root + along * length * t - UP * length * 0.12 * t * t - np.array([x, y, z])
+            deep = float(np.dot(away, facing))
+            wide = float(np.linalg.norm(away - facing * deep))
+            if -0.10 * size + 0.36 * wide - 0.05 < deep < 1.1 * size and wide < 0.60 * size + 0.05:
+                return True
+    return False
+
+
+def ruff(plant, rng, at, axis, count, long, k):
+    """A whorl of leaves round `axis`: they rise, spread and bow, each its own size."""
+    level = plant.level
+    a, b = side_axes(axis)
+    turn = rng.uniform(0, 6.3)
+    for j in range(count):
+        ang = turn + math.tau * j / count + rng.uniform(-0.25, 0.25)
+        out = a * math.cos(ang) + b * math.sin(ang)
+        length = long * rng.uniform(0.72, 1.12) * (1.0, 1.15, 1.45)[level]
+        along = unit(out + axis * rng.uniform(0.25, 0.8) + UP * (0.0, 0.0, SILVER_FAR)[level])
+        tone = rng.random()
+        if in_flower(at, along, length):
+            # It would pierce a flower: it folds back under it.
+            along = unit(out - axis * 0.35)
+            if in_flower(at, along, length):
+                continue
+        lush.blade3d(plant, "teal_leaf" if (j + k) % 3 else "teal_leaf_b", at, along, unit(axis + UP * 0.4), length,
+                     length * 0.38 * (1.0, 1.6, 3.2)[level], tone, 0.7, None, steps=(2, 2, 1)[level],
+                     sag=0.20 if level < 2 else 0.0)
+
+
 def silverbloom(plant, _):
     rng = np.random.default_rng(32)
+    fuller = np.random.default_rng(1032)
     level = plant.level
     tips = []
     for i in range(8):
@@ -585,32 +682,54 @@ def silverbloom(plant, _):
         lengths = rng.uniform(0.34, 0.52, 8)
         for j in range(n):
             out = around(turn + math.tau * j / n)
-            along = unit(out + UP * (0.55 - 0.3 * (j % 2)) + way * 0.25)
+            along = unit(out + UP * ((0.55 - 0.3 * (j % 2)) if level < 2 else 0.55 + SILVER_FAR) + way * 0.25)
             length = lengths[j] * (1.0, 1.15, 1.5)[level]
+            if in_flower(tip - UP * 0.04, along, length):
+                continue
             path = bend(tip - UP * 0.04, along, 0.22, length, (2, 2, 1)[level])
-            wide = np.interp(np.linspace(0, 1, len(path)), [0, 0.5, 1], [0.17, 0.22, 0.17]) * (1.0, 1.45, 2.8)[level]
+            wide = np.interp(np.linspace(0, 1, len(path)), [0, 0.5, 1], [0.155, 0.195, 0.155]) * (1.0, 1.55, 3.9)[level]
             plant.strip("teal_leaf" if (j + k) % 3 else "teal_leaf_b", path, wide, np.cross(UP, along), tones[j],
                         share=0.7, normal=unit(UP + out * 0.5))
     # Open flowers: placed as on the plate, broad face to the outside.
-    flowers = [(-0.30, -0.72, 0.92, 0.55), (0.52, -0.55, 1.18, 0.52), (-0.92, -0.15, 1.28, 0.40),
-               (-0.12, -0.20, 1.80, 0.42), (0.55, 0.35, 1.45, 0.40), (-0.45, 0.62, 1.35, 0.45),
-               (0.95, -0.02, 0.95, 0.36), (0.12, 0.85, 1.05, 0.42)]
-    for k, (x, y, z, size) in enumerate(flowers):
+    for k, (x, y, z, size) in enumerate(SILVER_FLOWERS):
         at = np.array([x, y, z])
         facing = unit(np.array([x * 0.7, y - 0.1, 0.5]))
-        silver_flower(plant, at, facing, size * (1.0, 1.05, 1.15)[level], rng.random(), k * 0.9)
+        silver_flower(plant, at, facing, size * (1.0, 1.10, 1.36)[level], rng.random(), k * 0.9)
+        # A twig carries every flower from the nearest branch, with a ruff of leaves behind it.
+        near = min((t for t, _ in tips), key=lambda t: np.linalg.norm(t - at) + 2.0 * max(0.0, t[2] - at[2]))
+        if level < 2:
+            limb(plant, "stem_dark", [near, (near + at) / 2 - facing * 0.10 - UP * 0.03, at - facing * 0.01], [0.014, 0.010],
+                 (2, 1)[level], 3, share=0.6)
+        ruff(plant, fuller, at - facing * size * 0.22, unit(facing * 0.2 + UP * 0.3), (5, 3, 1)[level], 0.33, k)
+    # Low and inner whorls close the crown between the bare feet and the flowers.
+    for k in range((12, 9, 5)[level]):
+        angle = k * 2.39996 + 0.5
+        far = 0.40 + 0.42 * ((k * 0.618034) % 1.0)
+        at = around(angle) * far + UP * (0.62 + 0.50 * ((k * 0.381966 + 0.2) % 1.0) - 0.12 * far)
+        root = around(angle) * far * 0.42 + UP * at[2] * 0.62
+        if level == 0:
+            limb(plant, "stem_dark", [root, (root + at) / 2 + UP * 0.03, at], [0.014, 0.008], 2, 3, share=0.4)
+        ruff(plant, fuller, at, unit(around(angle) * 0.6 + UP * 0.6), (5, 3, 1)[level], 0.40, k + 20)
     for i in range(18):
         angle = i * 2.39996 + 0.7
         far = 0.2 + 0.85 * math.sqrt((i + 0.5) / 18)
         at = around(angle) * far + UP * (1.78 - 0.55 * far + rng.uniform(-0.2, 0.12))
         axis = unit(UP + around(angle) * far * 0.6)
         tone = rng.random()
-        if i >= (16, 7, 2)[level]:
+        if i >= (16, 7, 4)[level]:
             continue
         body(plant, "silver_petal", at, axis, 0.18, 0.052, (5, 4, 3)[level], 1, tone, 0.7,
              openness=1.0, v_range=(0.25, 0.95))
         if level == 0:
             lathe(plant, "stem_green", [at - axis * 0.11, at + axis * 0.04], [0.009, 0.032], 4, tone, 0.7)
+            ruff(plant, fuller, at - axis * 0.10, axis, 2, 0.24, i)
+    lush.blade3d(plant, "teal_leaf", np.array([0.16, 0.80, 0.86]), np.array([0.1, 1.0, 0.12]), UP, 0.375, 0.15, 0.4, 0.7, None,
+                 steps=(2, 2, 1)[level])
+    # The bud on top of the crown, at every level: it gives the plant its height.
+    body(plant, "silver_petal", np.array([0.10, 0.26, 1.78]), unit(np.array([0.1, 0.15, 1.0])), 0.205, 0.055, (5, 4, 3)[level], 1, 0.6,
+         0.7, openness=1.0, v_range=(0.25, 0.95))
+    lathe(plant, "stem_green", [np.array([0.06, 0.20, 1.42]), np.array([0.10, 0.26, 1.80])], [0.009, 0.030], (4, 3, 3)[level], 0.6, 0.7)
+    lush.clamp(plant.leaves, *SILVER_BOX)
 
 
 # --- trumpet vine --------------------------------------------------------------------------
@@ -661,29 +780,60 @@ def trumpetvine(plant, _):
                                            for t in (0.3, 0.6, 0.85, 1.0)]
         limb(plant, "vine", points, [0.028, 0.022, 0.008], (6, 2, 1)[level], 3, share=0.4)
 
-    def leaf_at(at, size, tone, piece):
-        out = unit(np.array([rng.uniform(-0.6, 0.6), -1.0, rng.uniform(0.0, 0.9)]))
-        down = unit(np.array([rng.uniform(-0.8, 0.8), rng.uniform(-0.3, 0.1), rng.uniform(-1.0, 0.1)]))
-        down = unit(down - out * np.dot(down, out))
-        steps = 1
-        path = [at + down * size * t + out * size * 0.14 * math.sin(math.pi * t * 0.7) for t in (-0.3, 0.7)]
-        plant.strip(piece, path, [size] * (steps + 1), np.cross(out, down), tone, share=0.6,
-                    normal=unit(out + UP * 0.6), openness=0.55 + 0.45 * tone)
+    # The body: the crown lies on the lip from end to end; from it strands of different length hang
+    # along the stems, two of them down to the ground.
+    def cover(p):
+        x, z = p
+        edge = 0.07 * math.sin(x * 5.3) + 0.05 * math.sin(x * 11 + 1)
+        crown = math.exp(-(((z - 2.50 - edge) / (0.40 - 0.10 * abs(x))) ** 2)) * (1.0 if abs(x) < 1.42 else 0.0)
+        thick = crown
+        for x0, bottom, drift, wide in VINE_STRANDS:
+            t = (2.40 - z) / (2.40 - bottom)
+            if 0 <= t <= 1.04:
+                # Broad where it leaves the lip, thin at the tip, never the same width twice.
+                w = wide * (1.25 - 0.75 * t) * (1 + 0.22 * math.sin(z * 9 + x0 * 7))
+                thick = max(thick, math.exp(-(((x - x0 - drift * math.sin(t * 5)) / w) ** 2)))
+        return thick
 
-    # Masses of heart leaves: the crown on the ledge, the fall in the middle, the skirt.
-    total = (330, 100, 30)[level]
-    masses = [(0.42, (0.0, 2.45), (1.45, 0.34)), (0.36, (0.02, 1.70), (0.55, 0.80)), (0.10, (0.0, 0.72), (0.34, 0.55)),
-              (0.05, (-0.9, 1.85), (0.3, 0.4)), (0.04, (0.85, 1.75), (0.28, 0.45)), (0.03, (0.0, 0.1), (0.75, 0.12))]
-    for share, centre, spread in masses:
-        for i in range(max(2, int(total * share))):
-            r = math.sqrt(rng.random())
-            a = rng.uniform(0, math.tau)
-            x, z = centre[0] + spread[0] * r * math.cos(a), centre[1] + spread[1] * r * math.sin(a)
-            at = surface(x, z) + np.array([0, -0.20 * (1 - r) - rng.uniform(0, 0.12), 0])
-            if z > 2.3:
-                at[1] += rng.uniform(0.0, 0.6) * min(1.0, (z - 2.3) * 3)
-            at[2] = max(0.07, at[2])
-            leaf_at(at, rng.uniform(0.17, 0.27) * (1.0, 1.55, 2.7)[level], rng.random(), "heart" if i % 3 else "heart_b")
+    def anywhere(r):
+        return r.uniform(-1.46, 1.46), r.uniform(0.08, 2.92)
+
+    def relief(p, r, deep):
+        """A point of the mass and the way it faces; the crown is a cushion that leans back."""
+        x, z = p
+        here = min(1.0, cover(p))
+        at = surface(x, z) + np.array([0, -deep * (0.10 + 0.26 * here), 0])
+        back = 0.0
+        if z > 2.35:
+            back = min(1.0, (z - 2.35) / 0.45)
+            at[1] += back * r.uniform(0.05, 0.62)
+        e = 0.05
+        slope = np.array([cover((x + e, z)) - cover((x - e, z)), cover((x, z + e)) - cover((x, z - e))]) / (2 * e)
+        normal = np.array([-0.16 * slope[0], -1.0 + 0.7 * back, -0.14 * slope[1] + 0.25 + 0.8 * back])
+        return at, unit(normal), here
+
+    fill = np.random.default_rng(1033)
+    count, size = ((40, 0.46), (28, 0.50), (VINE_FAR, 0.635))[level]
+    for p in lush.scatter(fill, count, anywhere, lambda q: max(0.0, cover(q) - 0.25) ** 0.5, 9 if level == 0 else 30):
+        at, normal, here = relief(p, fill, 0.35)
+        normal = unit(normal + fill.normal(0, 0.15, 3))
+        down = unit(-UP + np.array([fill.uniform(-0.5, 0.5), 0, 0]))
+        down = unit(down - normal * np.dot(down, normal))
+        wide = size * fill.uniform(0.85, 1.15)
+        side = np.cross(normal, -down)
+        top = at + -down * wide * 0.5
+        rows = [[top + down * wide * (1 - v) + side * wide * (u - 0.5) for u in (0, 1)] for v in (0, 1)]
+        plant.grid("vine_spray", rows, [[normal] * 2] * 2, [[(0, 0), (1, 0)], [(0, 1), (1, 1)]], fill.random(), 0.55,
+                   (0.42 if level < 2 else 0.62) + 0.2 * here)
+    # Heart leaves one by one, tips hanging out of the mass.
+    count = (350, 135, 0)[level]
+    for i, p in enumerate(lush.scatter(fill, count, anywhere, lambda q: max(0.0, cover(q) - 0.10) ** 0.7, 9 if level == 0 else 30)):
+        at, normal, here = relief(p, fill, fill.uniform(0.55, 1.0))
+        normal = unit(normal + UP * 0.25 + fill.normal(0, 0.26, 3))
+        down = unit(np.array([fill.uniform(-0.8, 0.8), -0.25, -1.0]))
+        wide = fill.uniform(0.145, 0.25) * (1.0, 1.32)[min(level, 1)] * (0.8 + 0.2 * here)
+        lush.blade3d(plant, "heart" if i % 3 else "heart_b", at - down * wide * 0.4, down, normal, wide, wide, fill.random(),
+                     0.6, 0.60 + 0.40 * here, steps=2 if level == 0 else 1, sag=0.18 if level == 0 else 0.0, flip=True)
     # Trumpets, where the plate has them: x, y, z, then where the mouth looks.
     flowers = [(-1.12, -0.30, 2.62, -0.8, -0.4, 0.5), (-0.68, -0.28, 2.92, -0.6, -0.3, 0.8), (-0.14, -0.20, 3.00, 0.0, -0.3, 1.0),
                (0.52, -0.24, 2.98, 0.4, -0.3, 0.9), (1.20, -0.35, 2.66, 0.6, -0.4, 0.7), (-0.20, -0.72, 2.62, -0.1, -1, 0.2),
@@ -716,6 +866,7 @@ def trumpetvine(plant, _):
             curl = t * t * 7.5
             path.append(path[-1] + (way * math.cos(curl) + UP * math.sin(curl)) * 0.55 / (9, 6)[level] * (1 - 0.5 * t))
         plant.stalk("vine", path, np.linspace(0.011, 0.004, len(path)), 3, 0.7, share=0.8)
+    lush.clamp(plant.leaves, *VINE_BOX)
 
 
 # --- sea holly -----------------------------------------------------------------------------

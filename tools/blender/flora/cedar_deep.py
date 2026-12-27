@@ -17,6 +17,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
+import lush_wetwood as lush  # noqa: E402
 from atlas import blade, edge_of, rgb  # noqa: E402
 from make_tree import UP, reach_for, side_axes, tube, unit  # noqa: E402
 from parts import export  # noqa: E402
@@ -74,6 +75,81 @@ def maple_cluster(piece, rng, colours, vein, count=34):
         colour = colours[int(rng.integers(0, len(colours)))]
         colour = lerp(colour, (12, 24, 30), 0.22 * (1 - k / count))
         maple_leaf(piece, at, a, size, colour, lerp(colour, vein, 0.6), rng, 1.5, detail=k > count // 2)
+
+
+def maple_outline(at, angle, size, rng, aspect):
+    pts = []
+    for sign, side in ((-1, MAPLE_SIDE), (1, MAPLE_SIDE[::-1])):
+        for d, r in side:
+            r *= size * rng.uniform(0.95, 1.05)
+            a = angle - sign * math.radians(d)
+            pts.append((at[0] + math.cos(a) * r, at[1] + math.sin(a) * r * aspect))
+        if sign < 0:
+            pts = [(at[0] + math.cos(angle) * size, at[1] + math.sin(angle) * size * aspect)] + pts
+    return pts
+
+
+def fine_maple(piece, rng, at, angle, size, colour, vein, width, shadow=0.0):
+    """A maple leaf whose lobes fold along their veins. Same outline as `maple_leaf`."""
+    aspect = piece.w / piece.h
+    ribs = [(at[0] + math.cos(angle + math.radians(d)) * r * size, at[1] + math.sin(angle + math.radians(d)) * r * size * aspect)
+            for d, r in ((0, 0.95), (48, 0.84), (-48, 0.84), (107, 0.60), (-107, 0.60))]
+    lush.lobed_leaf(piece, at, maple_outline(at, angle, size, rng, aspect), ribs, colour, vein, width, 6, shadow,
+                    forks=2 if size > 0.2 else 1, relief=0.20)
+
+
+def maple_pad(piece, rng, colours, vein, count=22):
+    """A pad of large leaves, tips outwards, the ones of the rim under the ones of the heart."""
+    for k in range(count - 1, -1, -1):
+        far = min(0.40, 0.36 * math.sqrt((k + 0.35) / count) + rng.uniform(-0.05, 0.06))
+        a = k * GOLDEN + rng.uniform(-0.25, 0.25)
+        lean = a + rng.uniform(-0.55, 0.55)
+        size = rng.uniform(0.165, 0.225)
+        at = (0.5 + math.cos(a) * far - math.cos(lean) * size * 0.45, 0.5 + math.sin(a) * far - math.sin(lean) * size * 0.45)
+        colour = lerp(colours[int(rng.integers(0, len(colours)))], lush.COOL, 0.38 * k / count + rng.uniform(0, 0.10))
+        fine_maple(piece, rng, at, lean, size, colour, lerp(colour, vein, 0.55), 1.3, 0.34)
+
+
+def fine_single(piece, rng, colour, vein, stalk):
+    piece.line([(0.5, 0.01), (0.52, 0.14), (0.5, 0.32)], stalk, 6.0)
+    fine_maple(piece, rng, (0.5, 0.31), math.pi / 2, 0.66, colour, vein, 2.6)
+
+
+def tufts(piece, rng):
+    """Moss: little stars of blades over a dark mat, lit on the side of the sun."""
+    spots = []
+    for _ in range(330):
+        a, r = rng.uniform(0, math.tau), 0.43 * rng.random() ** 0.55
+        r *= 1 + 0.10 * math.sin(a * 5 + 0.7)
+        spots.append((0.5 + math.cos(a) * r, 0.5 + math.sin(a) * r))
+    for x, y in spots:
+        piece.disc(x, y, 0.030, lerp(rgb("#3E5426"), lush.COOL, 0.25))
+    for x, y in sorted(spots, key=lambda p: -p[1]):
+        light = min(1.0, max(0.0, 0.45 + (x - 0.5) * lush.LIGHT[0] * 1.1 + (y - 0.5) * lush.LIGHT[1] * 1.1
+                             + rng.uniform(-0.22, 0.22)))
+        colour = lerp(rgb("#4A6229"), rgb("#A6B050"), light)
+        turn = rng.uniform(0, math.tau)
+        for k in range(6):
+            blade(piece, (x, y), turn + k * 1.05, rng.uniform(0.028, 0.044), 0.40, lerp(colour, (30, 44, 34), 0.10 * (k % 3)),
+                  peak=0.40, veins=False, width=0.6, steps=6)
+
+
+def fine_lance(piece, colour, veins=7):
+    """The outline of `lance_leaf` with a modelled blade."""
+    aspect = piece.w / piece.h
+    lush.fine_leaf(piece, (0.5, 0.01), math.pi / 2, 0.97 / aspect, 0.94 * aspect, colour, peak=0.44, veins=veins, width=2.6,
+                   steps=16, shadow=0.0)
+
+
+def fine_heart(piece, rng, colour, vein):
+    pts = []
+    for i in range(72):
+        t = i / 72 * math.tau
+        y = 0.028 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))
+        yy = 0.40 - y + 0.07 * max(0.0, 1 - abs(i / 72 * 60 - 30) / 7)
+        pts.append((0.5 + 0.46 * math.sin(t) ** 3 * (1 + 0.012 * math.sin(i * 1.9)), min(0.99, yy * 0.98 + 0.02)))
+    ends = [(0.5, 0.94), (0.82, 0.62), (0.18, 0.62), (0.92, 0.36), (0.08, 0.36), (0.74, 0.08), (0.26, 0.08)]
+    lush.lobed_leaf(piece, (0.5, 0.20), pts, ends, colour, vein, 2.8, 8, forks=3, relief=0.22)
 
 
 def single_maple(piece, rng, colour, vein, stalk):
@@ -292,21 +368,42 @@ def cone_scale(piece, rng):
 
 DARK = [rgb("#1C3527"), rgb("#25422B"), rgb("#2E4C30"), rgb("#1E3A33")]
 MID = [rgb("#3F5C36"), rgb("#56703C"), rgb("#6E8448"), rgb("#4A6650")]
+BILBERRY = [rgb("#2C4A34"), rgb("#35563A"), rgb("#28423A"), rgb("#3E5A38")]
 GOLD = [rgb("#D8C462"), rgb("#E8D478"), rgb("#BDB455"), rgb("#9DA44C")]
 
 LAYOUT = {
-    "maple_d1": ((0, 0, 384, 384), lambda p, r: maple_cluster(p, r, DARK, rgb("#7C9A58"))),
-    "maple_d2": ((384, 0, 384, 384), lambda p, r: maple_cluster(p, r, DARK[:3] + [rgb("#35502C")], rgb("#8AA45C"), 28)),
-    "maple_mid": ((768, 0, 384, 384), lambda p, r: maple_cluster(p, r, MID, rgb("#B8C27A"))),
-    "maple_g1": ((1152, 0, 384, 384), lambda p, r: maple_cluster(p, r, GOLD, rgb("#F6E8A0"))),
-    "maple_g2": ((1536, 0, 384, 384), lambda p, r: maple_cluster(p, r, GOLD[1:] + [MID[2]], rgb("#F6E8A0"), 28)),
+    "maple_d1": ((0, 0, 384, 384), lush.matched(
+        lambda p, r: maple_pad(p, r, DARK, rgb("#7C9A58")),
+        lambda p, r: maple_cluster(p, r, DARK, rgb("#7C9A58")))),
+    "maple_d2": ((384, 0, 384, 384), lush.matched(
+        lambda p, r: maple_pad(p, r, DARK[:3] + [rgb("#35502C")], rgb("#8AA45C"), 20),
+        lambda p, r: maple_cluster(p, r, DARK[:3] + [rgb("#35502C")], rgb("#8AA45C"), 28))),
+    "maple_mid": ((768, 0, 384, 384), lush.matched(
+        lambda p, r: maple_pad(p, r, MID, rgb("#B8C27A")),
+        lambda p, r: maple_cluster(p, r, MID, rgb("#B8C27A")))),
+    "maple_g1": ((1152, 0, 384, 384), lush.matched(
+        lambda p, r: maple_pad(p, r, GOLD, rgb("#F6E8A0")),
+        lambda p, r: maple_cluster(p, r, GOLD, rgb("#F6E8A0")))),
+    "maple_g2": ((1536, 0, 384, 384), lush.matched(
+        lambda p, r: maple_pad(p, r, GOLD[1:] + [MID[2]], rgb("#F6E8A0"), 20),
+        lambda p, r: maple_cluster(p, r, GOLD[1:] + [MID[2]], rgb("#F6E8A0"), 28))),
     "stem_green": ((1920, 0, 128, 384), lambda p, r: paint.stem(p, rgb("#6A8440"), r)),
-    "leaf_dark": ((0, 384, 256, 256), lambda p, r: single_maple(p, r, rgb("#213826"), rgb("#5E7A44"), rgb("#7A3A24"))),
-    "leaf_gold": ((256, 384, 256, 256), lambda p, r: single_maple(p, r, rgb("#D5C264"), rgb("#F4E8A8"), rgb("#8A5A2C"))),
-    "leaf_pale": ((512, 384, 256, 256), lambda p, r: single_maple(p, r, rgb("#A9B07A"), rgb("#E0DCA8"), rgb("#A04A36"))),
-    "leaf_dead": ((768, 384, 256, 256), lambda p, r: single_maple(p, r, rgb("#8C5436"), rgb("#C08A52"), rgb("#5A3020"))),
-    "heart": ((1024, 384, 320, 384), lambda p, r: heart_leaf(p, r, rgb("#2F5A32"), rgb("#86A652"))),
-    "heart_young": ((1344, 384, 192, 256), lambda p, r: heart_leaf(p, r, rgb("#4E7A34"), rgb("#B4C266"))),
+    "leaf_dark": ((0, 384, 256, 256), lush.matched(
+        lambda p, r: fine_single(p, r, rgb("#213826"), rgb("#5E7A44"), rgb("#7A3A24")),
+        lambda p, r: single_maple(p, r, rgb("#213826"), rgb("#5E7A44"), rgb("#7A3A24")))),
+    "leaf_gold": ((256, 384, 256, 256), lush.matched(
+        lambda p, r: fine_single(p, r, rgb("#D5C264"), rgb("#F4E8A8"), rgb("#8A5A2C")),
+        lambda p, r: single_maple(p, r, rgb("#D5C264"), rgb("#F4E8A8"), rgb("#8A5A2C")))),
+    "leaf_pale": ((512, 384, 256, 256), lush.matched(
+        lambda p, r: fine_single(p, r, rgb("#A9B07A"), rgb("#E0DCA8"), rgb("#A04A36")),
+        lambda p, r: single_maple(p, r, rgb("#A9B07A"), rgb("#E0DCA8"), rgb("#A04A36")))),
+    "leaf_dead": ((768, 384, 256, 256), lush.matched(
+        lambda p, r: fine_single(p, r, rgb("#8C5436"), rgb("#C08A52"), rgb("#5A3020")),
+        lambda p, r: single_maple(p, r, rgb("#8C5436"), rgb("#C08A52"), rgb("#5A3020")))),
+    "heart": ((1024, 384, 320, 384), lush.matched(
+        lambda p, r: fine_heart(p, r, rgb("#2F5A32"), rgb("#86A652")), lambda p, r: heart_leaf(p, r, rgb("#2F5A32"), rgb("#86A652")))),
+    "heart_young": ((1344, 384, 192, 256), lush.matched(
+        lambda p, r: fine_heart(p, r, rgb("#4E7A34"), rgb("#B4C266")), lambda p, r: heart_leaf(p, r, rgb("#4E7A34"), rgb("#B4C266")))),
     "sorrel": ((1536, 384, 256, 256), lambda p, r: sorrel_leaf(p, r)),
     "sorrel_flower": ((1792, 384, 192, 192), lambda p, r: sorrel_flower(p)),
     "frond": ((0, 640, 384, 896), lambda p, r: frond(p, r, rgb("#3F6630"), rgb("#6A5A2A"))),
@@ -315,10 +412,12 @@ LAYOUT = {
     "lily_leaf": ((896, 768, 192, 512), lambda p, r: lance_leaf(p, r, rgb("#41682F"), rgb("#C9C878"), stripes=True)),
     "lily_petal": ((1088, 768, 192, 384), lambda p, r: lily_petal(p)),
     "fox_bell": ((1280, 768, 192, 256), lambda p, r: fox_bell(p, r)),
-    "bil_leaf": ((1472, 640, 192, 256), lambda p, r: lance_leaf(p, r, rgb("#2C4A34"), rgb("#769060"))),
-    "seed_leaf": ((1664, 640, 192, 256), lambda p, r: lance_leaf(p, r, rgb("#5C8436"), rgb("#BCC870"))),
+    "bil_leaf": ((1472, 640, 192, 256), lush.matched(
+        lambda p, r: fine_lance(p, rgb("#2C4A34")), lambda p, r: lance_leaf(p, r, rgb("#2C4A34"), rgb("#769060")))),
+    "seed_leaf": ((1664, 640, 192, 256), lush.matched(
+        lambda p, r: fine_lance(p, rgb("#5C8436")), lambda p, r: lance_leaf(p, r, rgb("#5C8436"), rgb("#BCC870")))),
     "scale": ((1856, 640, 192, 192), lambda p, r: cone_scale(p, r)),
-    "moss": ((1280, 1024, 384, 384), lambda p, r: moss(p, r)),
+    "moss": ((1280, 1024, 384, 384), lush.matched(lambda p, r: tufts(p, r), lambda p, r: moss(p, r))),
     "cap": ((1664, 896, 256, 256), lambda p, r: cup_cap(p, r)),
     "cap_under": ((1920, 896, 128, 256), lambda p, r: gradient(p, r, rgb("#E2BE88"), rgb("#A06438"), 40)),
     "coral": ((1664, 1152, 128, 512), lambda p, r: gradient(p, r, rgb("#B2421E"), rgb("#FFD08A"), 24)),
@@ -332,6 +431,13 @@ LAYOUT = {
     "berry": ((1152, 1536, 128, 128), lambda p, r: solid(p, rgb("#27305A"), rgb("#8C9CC8"))),
     "anther": ((1280, 1536, 64, 64), lambda p, r: solid(p, rgb("#C9741E"), rgb("#F2C45A"))),
     "seed": ((1344, 1536, 128, 128), lambda p, r: solid(p, rgb("#4A2C1A"), rgb("#A8764A"))),
+    # Pieces added in the free part of the atlas: the ones above keep their place.
+    "bil_sprig_a": ((1152, 1664, 384, 384), lush.matched(
+        lambda p, r: lush.sprig(p, r, BILBERRY, rgb("#6A3A30"), 25, (0.27, 0.35), 0.62, 0.44, (0.30, 1.55), 0.68, tip=rgb("#4A6A3E"), loose=0.35),
+        lambda p, r: lance_leaf(p, r, rgb("#2C4A34"), rgb("#769060")))),
+    "bil_sprig_b": ((1536, 1664, 384, 384), lush.matched(
+        lambda p, r: lush.sprig(p, r, BILBERRY[::-1], rgb("#6A3A30"), 23, (0.28, 0.36), 0.60, 0.44, (0.40, 1.65), 0.66, loose=0.35,
+                                droop=0.06), lambda p, r: lance_leaf(p, r, rgb("#2C4A34"), rgb("#769060")))),
 }
 
 
@@ -439,6 +545,94 @@ TIERS = [
 ]
 
 
+def maple_fillers():
+    """Dark clouds in the heart of the crown, around the bole and over the inner half of the limbs:
+    the wood shows in windows and not from end to end."""
+    bole = [(6.75, 0.30), (7.6, 0.40), (8.5, 0.55), (9.4, 1.10), (10.2, 1.55)]
+    out = [(np.array([x, 0.05, z]) + np.array([math.cos(a), math.sin(a), 0]) * 0.95 + UP * 0.18 * math.sin(a * 3), 0.80)
+           for i, (z, x) in enumerate(bole) for a in [i * 1.1 + k * math.tau / 3 for k in range(3)]]
+    # A low ring that hangs in front of the fork, whatever side the eye comes from.
+    out += [(np.array([1.1 + math.cos(a) * 1.25, 0.0 + math.sin(a) * 1.25, 5.75 + 0.25 * math.sin(a * 2)]), 0.80)
+            for a in [0.5 + k * math.tau / 5 for k in range(5)]]
+    return out
+
+
+def maple_clouds(plant, crown, boughs):
+    """The leaves: every tier is a ring of lumps around a higher one, and a lump is a ball of shingled
+    pads, tips down. The light is that of the lumps, so the crown reads as thick clouds."""
+    rng = np.random.default_rng(1012)
+    level = plant.level
+    pieces = [["maple_d1", "maple_d2"], ["maple_mid", "maple_d1", "maple_mid"], ["maple_g1", "maple_g2"]]
+    lumps = []
+    for index, (centre, radii_, tint) in enumerate(TIERS):
+        centre, (rx, ry, rz) = np.array(centre, float), radii_
+        if index == 12:
+            # The top sits on the tier below it instead of floating over it.
+            centre = centre + np.array([0.35, 0.10, -0.42])
+        many = 3 if index == 12 else 6 if rx > 1.85 else 5
+        if tint == 2:
+            rx, ry = rx * 0.94, ry * 0.94
+        size = np.array([rx, ry, rz])
+        lumps.append((centre + UP * rz * 0.42, size * np.array([0.50, 0.50, 0.72]), tint, centre, size, index))
+        for k in range(many):
+            a = k * math.tau / many + index * 0.9 + rng.uniform(-0.2, 0.2)
+            far = rng.uniform(0.60, 0.72)
+            at = centre + np.array([math.cos(a) * rx, math.sin(a) * ry, 0]) * far + UP * rng.uniform(-0.28, 0.16) * rz
+            lumps.append((at, size * np.array([0.42, 0.42, 0.80]) * rng.uniform(0.88, 1.10), tint, centre, size, index))
+    for index, (centre, r) in enumerate(maple_fillers()):
+        lumps.append((centre, np.array([r, r, r * 0.62]), 0 if centre[2] < 10 else 1, centre, np.array([r, r, r * 0.62]) * 1.6,
+                      index + 20))
+    for index, (points, high) in enumerate(boughs):
+        # Dark sprays under the limbs and around the fork: from below they stand before the wood.
+        if high < 9.0:
+            for k in (2, 4):
+                p = points[k] - UP * 0.16
+                r = np.array([0.62, 0.62, 0.42])
+                lumps.append((p, r, 0, p, r * 2.0, 60 + index))
+    count, wide, bend = ((8, 0.95, 3), (5, 1.17, 3), (3, 1.435, 2))[level]
+    for number, (at, r, tint, centre, size, index) in enumerate(lumps):
+        for i in range(count if tint < 2 else count + 1) if index < 20 else range((5, 3, 2)[level] if index < 60 else (4, 2, 1)[level]):
+            # Golden spiral from the top of the ball to a little under its waist.
+            high = 1.0 - 1.42 * (i + 0.5) / ((count if tint < 2 else count + 1) if index < 20 else (5, 3, 2)[level] if index < 60 else (4, 2, 1)[level])
+            a = i * GOLDEN + number * 1.7 + rng.uniform(-0.3, 0.3)
+            if index >= 60:
+                high = 0.30 - 0.80 * i / 3
+            flat = math.sqrt(max(0.0, 1 - high * high))
+            d = np.array([math.cos(a) * flat, math.sin(a) * flat, high])
+            p = at + d * r * rng.uniform(0.86, 1.06)
+            away = unit((p - centre) * np.array([1, 1, 0]) + around(a) * 0.35)
+            n = unit(d / r * 0.55 + away * 0.25 + UP * 0.30)
+            # The pad lies on the ball, its tip lifted a little off it.
+            down = unit(away - n * np.dot(away, n) - UP * 0.12)
+            across = unit(np.cross(n, down) + UP * rng.uniform(-0.25, 0.25))
+            card_size = rng.uniform(0.84, 1.10) * wide
+            piece = pieces[tint][int(rng.integers(0, len(pieces[tint])))]
+            if tint == 0 and high > 0.15 and rng.random() < 0.75:
+                piece = "maple_mid"
+            if tint == 2 and high < -0.25:
+                piece = "maple_mid"
+            spread = min(1.0, float(np.linalg.norm((p - centre)[:2] / size[:2])))
+            openness = 0.67 + 0.30 * max(0.0, high) + 0.30 * spread + (0.14 if tint == 2 else 0) - (0.22 if high < 0 else 0)                 - (0.22 if index >= 20 else 0)
+
+            def mass(_, n=n, p=p, centre=centre, size=size):
+                return unit(n * 0.7 + unit((p - centre) / size) * 0.35 + unit(p - crown) * 0.35)
+
+            path = [p + down * card_size * (t - 0.5) - UP * 0.16 * card_size * max(0.0, 2 * t - 1) ** 2
+                    + n * 0.05 * card_size * math.sin(math.pi * t) for t in np.linspace(0, 1, bend)]
+            lush.ribbon(plant, piece, path, [card_size] * bend, across, rng.random(), mass, openness, share=0.75,
+                        fold=0.07 if level == 0 else 0.0, twist=rng.uniform(-0.3, 0.3))
+        # Large single leaves that break the edge of the lump.
+        if level == 0 and index < 20:
+            single = ("leaf_dark", "leaf_dark", "leaf_gold")[tint]
+            for i in range(3):
+                a = i * 2.09 + number + rng.uniform(-0.5, 0.5)
+                d = around(a)
+                p = at + d * r * rng.uniform(0.90, 1.04) + UP * rng.uniform(-0.7, -0.15) * r[2]
+                along = unit(d - UP * rng.uniform(0.1, 0.8))
+                card(plant, single if (i + number) % 5 else "leaf_pale", p, along, unit(np.cross(UP, d) + UP * rng.uniform(-0.3, 0.3)),
+                     0.32, 0.32, rng.random(), unit(d * 0.6 + UP), 0.8, 0.75, droop=0.10)
+
+
 def maple(plant, _):
     rng = np.random.default_rng(12)
     level = plant.level
@@ -475,6 +669,7 @@ def maple(plant, _):
             continue
         bark_tube(plant, root, [0.33, 0.25, 0.16, 0.10, 0.03], (6, 5, 3)[level], skip=1 + (level == 2))
     crown = np.array([1.2, 0.1, 8.2])
+    boughs = []
     # Limbs: each tier has its own, leaving the bole well below it and reaching up and out.
     for index, (centre, radii_, tint) in enumerate(TIERS):
         centre = np.array(centre, float)
@@ -486,6 +681,7 @@ def maple(plant, _):
         points, lr = reach_for(rng, start, unit(unit(flat) + UP * 0.35), end, r0, 0.035, 0.16, 8)
         if level < 2 or index < 10:
             bark_tube(plant, points, lr, (7, 5, 3)[level], skip=(1, 2, 4)[level])
+        boughs.append((points, centre[2]))
         # Forks that spread through the tier and show under it.
         if level < 2:
             for k in range((4, 2)[level]):
@@ -496,53 +692,7 @@ def maple(plant, _):
                 twig, tr = reach_for(rng, points[at], unit(points[at + 1] - points[at]), tip, lr[at] * 0.6, 0.012,
                                      0.22, 5)
                 bark_tube(plant, twig, tr, (4, 3)[level], skip=(1, 2)[level])
-    # Leaves: shingled clusters over each pad, a ragged drooping rim and a darker belly.
-    count_of, size_of = ((0.90, 1.04), (0.50, 1.35), (0.11, 2.6))[level]
-    pieces = [["maple_d1", "maple_d2"], ["maple_mid", "maple_d1", "maple_mid"], ["maple_g1", "maple_g2"]]
-    for index, (centre, radii_, tint) in enumerate(TIERS):
-        centre = np.array(centre, float)
-        rx, ry, rz = radii_
-        total = max(5, int(17 * rx * ry * count_of))
-        for i in range(total):
-            a = i * GOLDEN + index
-            spread = math.sqrt((i + 0.5) / total)
-            wobble = 1 + 0.16 * math.sin(3 * a + index) + rng.uniform(-0.07, 0.07)
-            d = np.array([math.cos(a), math.sin(a), 0.0])
-            at = centre + d * spread * wobble * np.array([rx, ry, 1])
-            dome = (1 - spread ** 2) * rz * 0.75 - 0.25 * rz * spread ** 3
-            layer = rng.random()
-            at = at + UP * (dome - (0.55 * rz if layer < 0.22 else 0.0) + rng.uniform(-0.14, 0.14))
-            tilt = rng.uniform(0.02, 0.30) + 0.50 * spread ** 3
-            along = unit(d * math.cos(tilt) - UP * math.sin(tilt) + around(rng.uniform(0, 6.3)) * 0.2)
-            across = unit(np.cross(UP, d) + UP * rng.uniform(-0.35, 0.35))
-            size = rng.uniform(0.72, 0.98) * size_of
-            kinds = pieces[tint]
-            piece = kinds[int(rng.integers(0, len(kinds)))]
-            # The lit upper side of the dark tiers catches a paler green, the gold ones a shade.
-            if tint == 0 and at[2] > centre[2] + rz * 0.45 and rng.random() < 0.3:
-                piece = "maple_mid"
-            if tint == 2 and layer < 0.22:
-                piece = "maple_mid"
-            normal = unit((at - centre) / np.array([rx, ry, rz]) * 0.6 + unit(at - crown) * 0.45 + UP * 0.35)
-            openness = float(np.clip(0.20 + 0.45 * spread + 0.22 * dome / rz + (0.22 if tint == 2 else 0)
-                                     - (0.2 if layer < 0.22 else 0), 0.05, 1.0))
-            card(plant, piece, at, along, across, size, size, rng.random(), normal, openness, 0.75,
-                 fold=0.09 if level == 0 else 0.0, droop=0.14 if level < 2 else 0.0)
-            # Upright fringe so the pads keep their thickness seen from the ground.
-            if (spread > 0.62 and i % 2 == 0) or (level == 2 and i % 3 == 0):
-                side = unit(np.cross(UP, d))
-                card(plant, piece, at - UP * 0.06 * size, side, unit(UP + d * 0.45), size * 0.9, size * 0.55,
-                     rng.random(), unit(d + UP * 0.6), openness * 0.85, 0.75)
-        # Single leaves that break the edge of the pad.
-        if level == 0:
-            single = ("leaf_dark", "leaf_dark", "leaf_gold")[tint]
-            for i in range(int(9 * rx)):
-                a = i * math.tau / int(9 * rx) + rng.uniform(-0.2, 0.2)
-                d = around(a)
-                at = centre + d * np.array([rx, ry, 1]) * rng.uniform(0.98, 1.18) + UP * rng.uniform(-0.45, 0.15)
-                along = unit(d - UP * rng.uniform(0.0, 0.7))
-                card(plant, single if i % 4 else "leaf_pale", at, along, unit(np.cross(UP, d)), 0.46, 0.46,
-                     rng.random(), unit(d * 0.5 + UP), 0.8, 0.75)
+    maple_clouds(plant, crown, boughs)
     # The foot of the tree: moss on the roots, ferns, fallen leaves.
     if level < 2:
         for i in range((16, 7)[level]):
@@ -801,13 +951,13 @@ def vine(plant, _):
         path = [on_vine(t) for t in np.linspace(0, 1, steps + 1)]
         plant.stalk("stem_red", path, np.linspace(0.028, 0.008, steps + 1) * (1, 1.1, 1.4)[level], (4, 3, 3)[level],
                     0.5, share=0.1)
-        leaves = (22, 16, 10)[k]
+        leaves = (27, 20, 13)[k]
         for i in range(leaves):
             t = (i + rng.uniform(0.1, 0.9)) / leaves
             size = rng.uniform(0.30, 0.46) * (1.0 - 0.38 * t)
             spin = rng.uniform(-0.9, 0.9)
             tone = rng.random()
-            if (level == 1 and i % 2) or (level == 2 and i % 12):
+            if (level == 1 and i % 2) or (level == 2 and i % 5):
                 continue
             at = on_vine(t)
             a = math.atan2(at[1], at[0]) + spin
@@ -897,38 +1047,94 @@ def bilberry(plant, _):
         tips.append((points, way))
         if level < 2 or i % 4 == 0:
             bark_tube(plant, points, radii, (3, 3, 3)[level], skip=(2, 3, 5)[level])
+    # The stems stand in the shade of the leaves: openness 0 as inside a crown, and the tint of a foot.
+    plant.bark.c = [(c[0], 0.0, c[2] * 0.12, c[3]) for c in plant.bark.c]
+    more = np.random.default_rng(1072)
+
+    def mass(p):
+        return unit((p - UP * 0.42) * np.array([1, 1, 0.9]) + UP * 0.36)
+
+    def spot(points, t):
+        i = int(min(t, len(points) - 1.001))
+        return points[i] + (points[i + 1] - points[i]) * (t - i)
+
+    # The coat: sprays that lie on the dome of the bush, so the eye
+    # meets the face of the leaves; a second, shorter row under the skirt hides the feet of the stems.
+    count, grow, bend = ((70, 1.0, 4), (36, 1.255, 3), (36, 1.57, 2))[level]
+    for i in range(count):
+        high = 1.0 - 1.46 * (i + 0.5) / count
+        a = i * GOLDEN
+        flat = math.sqrt(1 - high * high)
+        swell = 1 + 0.10 * math.sin(3 * a + 1.0) + more.uniform(-0.18, 0.02)
+        d = np.array([math.cos(a) * flat * 0.60, math.sin(a) * flat * 0.62, high * 0.76])
+        # The foot of the bush is narrower than its crown.
+        d[:2] *= 1 + 0.42 * min(0.0, high)
+        p = UP * 0.46 + d * swell
+        n = unit(np.array([d[0], d[1], d[2] * 0.85]))
+        length = more.uniform(0.24, 0.30) * grow
+        away = unit(d * np.array([1, 1, 0]) + around(a * 3) * 0.12)
+        # A shoot starts inside, on the stems, and comes out climbing: half its face looks at the eye
+        # both in the middle of the bush and on its outline, where a card laid on the dome is a line.
+        climb = unit(UP - n * n[2] + away * 0.35 * max(0.0, high) + np.cross(n, away) * more.uniform(-0.9, 0.9))
+        # Turned to one side and the other of the dome by turns: a card laid flat on it would be a line
+        # on the outline of the bush, one that stands off it a line in the middle.
+        fall = unit(climb * 0.8 + n * more.uniform(0.15, 0.75))
+        lean = (1 if i % 2 else -1) * more.uniform(0.35, 1.0)
+        path = [p + fall * length * (t - 0.75) - UP * length * 0.12 * t * t for t in np.linspace(0, 1, bend)]
+        lush.ribbon(plant, "bil_sprig_a" if i % 2 else "bil_sprig_b", path, [length] * bend,
+                    np.cross(n, fall) * math.cos(lean) + n * math.sin(lean), more.random(), mass, (0.80, 0.84, 0.98)[level] + 0.24 * high + 0.12 * swell,
+                    share=0.55, twist=more.uniform(-0.5, 0.5))
+    # The heart: dark sprays that stand around the stems from the ground up and close the view to them.
+    inner, skirt = (39, 21, 16)[level], (28, 15, 12)[level]
+    for i in range(inner):
+        a, high = i * GOLDEN + 0.8, (i - skirt + 0.5) / (inner - skirt)
+        if i < skirt:
+            # The first ones stand in two rings, at the foot and at half height, face outwards.
+            a, high = i * math.tau / skirt + 0.3, 0.04 + 0.44 * (i % 2)
+        way = around(a)
+        far = 0.31 + 0.07 * (i % 2) if i < skirt else 0.25 + 0.31 * high + more.uniform(-0.03, 0.05)
+        p = way * far + UP * (0.02 + 0.70 * high)
+        length = more.uniform(0.26, 0.33) * grow
+        fall = unit(UP + way * more.uniform(0.10, 0.35) + around(a + 1.57) * more.uniform(-0.7, 0.7) * (0.6 if i < skirt else 1.0))
+        path = [p + fall * length * t + way * length * 0.16 * t * t for t in np.linspace(0, 1, bend)]
+        lush.ribbon(plant, "bil_sprig_a" if i % 2 else "bil_sprig_b", path, [length * (1.18 if i < skirt else 1.0)] * bend,
+                    np.cross(way, fall) + way * more.uniform(-0.4, 0.4) * (i >= skirt), more.random(), mass, 0.50 + 0.30 * high, share=0.55,
+                    twist=more.uniform(-0.4, 0.4))
+    # Every stem ends in a spray; the tallest wears a few more down to the dome.
+    tallest = max(range(len(tips)), key=lambda k: tips[k][0][-1][2])
     for i, (points, way) in enumerate(tips):
-        for k in range(10):
-            t = 1.6 + 3.4 * k / 9
-            at = points[int(min(t, 4.999))] + (points[int(min(t, 4.999)) + 1] - points[int(min(t, 4.999))]) \
-                * (t - int(min(t, 4.999)))
-            out = unit(around(k * GOLDEN + i) + way * 0.5)
-            lean = unit(out + UP * rng.uniform(-0.25, 0.8))
-            length = rng.uniform(0.19, 0.27)
-            tone = rng.random()
-            if level == 1 and k % 3 or level == 2 and k % 6 != 3:
+        for k in range((2, 2, 1)[level] if i != tallest else (9, 6, 4)[level]):
+            if level == 2 and i % 2 and i != tallest:
                 continue
-            length *= (1.0, 1.5, 2.3)[level]
-            centre = at + lean * length * 0.55
-            across = unit(np.cross(lean, UP))
-            path = [centre + lean * length * (s - 0.5) for s in (0, 0.5, 1)]
-            plant.strip("bil_leaf", path, [length * 0.90] * 3, across, tone, share=0.55,
-                        normal=unit(out * 0.5 + UP),
-                        openness=float(np.clip(0.2 + at[2] * 0.45 + 0.3 * np.linalg.norm(at[:2]), 0.1, 1)))
-    # Berries in little bunches that hang outside the leaves.
-    total = (22, 14, 4)[level]
-    for i in range(total):
-        points, way = tips[(i * 7) % 17]
-        at = points[3 + i % 3] + unit(way + around(i * GOLDEN) * 0.7) * rng.uniform(0.10, 0.19) - UP * 0.03
-        for j in range((2, 1, 1)[level]):
-            off = around(j * 2.2 + i) * 0.038 - UP * 0.026 * j
-            size = rng.uniform(0.031, 0.040) * (1.0, 1.15, 1.6)[level]
-            if level == 0:
-                blob(plant, "berry", at + off, size * 1.08, 5, 3, rng.random(), share=0.55, openness=0.9)
-            else:
-                blob(plant, "berry", at + off, size, 4, 2, rng.random(), share=0.55, openness=0.9)
-    for i in range((4, 2, 0)[level]):
-        moss_pad(plant, around(i * GOLDEN) * 0.28 + UP * 0.02, UP, 0.22, rng.random(), i)
+            at = spot(points, 5.0 - (0.40 if i != tallest else 0.24) * k) - UP * (0.08 if k == 0 else 0.04)
+            out = unit(way * 0.7 + around(i * 1.1 + k * GOLDEN) * (0.4 if k == 0 else 2.0))
+            length = more.uniform(0.21, 0.27) * (1.0, 1.15, 1.35)[level]
+            path = [at + out * length * ((0.45 if k == 0 else 0.70) * s - 0.04) + UP * length * ((0.95 if k == 0 else 0.60) * s - 0.40 * s * s)
+                    for s in np.linspace(0, 1, bend)]
+            lush.ribbon(plant, "bil_sprig_a" if (i + k) % 2 else "bil_sprig_b", path, [length] * bend, np.cross(UP, out),
+                        more.random(), mass, 0.85, share=0.55, twist=more.uniform(-0.4, 0.4))
+    # Single leaves near the eye: they give the rim its depth.
+    for i in range((16, 8, 0)[level]):
+        points, way = tips[(i * 5) % 17]
+        at = spot(points, more.uniform(2.2, 5.0))
+        out = unit(way + around(more.uniform(0, 6.3)) * 0.9)
+        length = more.uniform(0.13, 0.19) * (1.0, 1.25, 1.0)[level]
+        root = at + out * more.uniform(0.02, 0.12)
+        path = [root + out * length * s + UP * length * (0.55 * s - 0.65 * s * s) for s in (0, 0.5, 1)]
+        lush.ribbon(plant, "bil_leaf", path, [length * 0.62] * 3, np.cross(UP, out), more.random(), mass,
+                    0.45 + 0.35 * at[2], share=0.55, fold=0.012 if level == 0 else 0.0, twist=more.uniform(-0.6, 0.6))
+    # Berries in bunches that hang under the sprays of the rim.
+    for i in range((13, 11, 6)[level]):
+        a = i * GOLDEN + 0.5
+        high = 0.62 - 0.15 * (i * 5 % 7)
+        flat = math.sqrt(1 - high * high)
+        at = UP * 0.46 + np.array([math.cos(a) * flat * 0.56, math.sin(a) * flat * 0.58, high * 0.73]) * (1 + 0.4 * min(0.0, high))
+        for j in range((3, 1, 1)[level]):
+            off = around(j * 2.1 + i) * 0.036 - UP * 0.030 * j
+            size = more.uniform(0.030, 0.037) * (1.0, 1.5, 1.7)[level]
+            blob(plant, "berry", at + off, size, (6, 4, 4)[level], (3, 2, 2)[level], more.random(), share=0.55, openness=0.9)
+    for i in range((3, 2, 0)[level]):
+        moss_pad(plant, around(i * GOLDEN) * 0.30 + UP * 0.02, UP, 0.19, more.random(), i)
 
 
 # --- rotten log with coral fungus and cup mushrooms ----------------------------------------
@@ -1098,20 +1304,21 @@ def cone(plant, rng, centre, axis, length, radius):
     level = plant.level
     axis = unit(axis)
     a, b = side_axes(axis)
-    blob(plant, "seed", centre, radius * 0.72, (10, 8, 6)[level], (6, 4, 3)[level], 0.4,
+    blob(plant, "seed", centre, radius * (0.72, 0.74, 0.78)[level], (10, 8, 6)[level], (6, 4, 3)[level], 0.4,
          scale=(1, 1, length / radius / 1.5), axis=axis, share=0.0)
-    total = (80, 30, 10)[level]
+    total = (80, 48, 24)[level]
     for i in range(total):
         t = (i + 0.5) / total
         ang = i * GOLDEN
         out = a * math.cos(ang) + b * math.sin(ang)
         r = radius * math.sin(math.pi * (0.10 + 0.80 * t)) ** 0.6 * (1 - 0.25 * t)
         root = centre + axis * length * (t - 0.5) + out * r * 0.62
-        size = radius * (0.72 - 0.25 * t) * (1.0, 1.4, 2.0)[level]
-        tip = root + out * size * 0.62 + axis * size * 0.55
-        mid = root + out * size * 0.48 + axis * size * 0.10
+        size = radius * (0.92 - 0.34 * t) * (1.0, 1.18, 1.55)[level]
+        # Broad scales that lie one over the other and lift only at their lip.
+        tip = root + out * size * 0.50 + axis * size * 0.72
+        mid = root + out * size * 0.40 + axis * size * 0.16
         plant.strip("scale", [root, mid, tip] if level == 0 else [root, tip],
-                    [size * 0.75, size, size * 0.55] if level == 0 else [size * 0.9, size * 0.8],
+                    [size * 0.85, size * 1.05, size * 0.80] if level == 0 else [size * 0.9, size * 0.8],
                     np.cross(axis, out), rng.random(), share=0.0, normal=unit(out + axis * 0.3),
                     openness=float(0.55 + 0.45 * t))
 
@@ -1136,7 +1343,7 @@ def seedlings(plant, _):
             for s in (0, math.pi):
                 way = around(turn + s)
                 length = 0.11 + 0.028 * j
-                leaf(plant, "seed_leaf", at, way, length, length * 0.62, 0.75, 0.45, rng.random(),
+                leaf(plant, "seed_leaf", at, way, length, length * 0.66, 0.80, 0.72, rng.random(),
                      steps=(4, 2, 1)[level], fold=0.01 if level == 0 else 0.0, share=0.4, openness=0.95 - 0.15 * j)
     # Low young leaves of the maple, fallen leaves, seeds and twigs.
     for i in range((48, 22, 7)[level]):
@@ -1145,9 +1352,9 @@ def seedlings(plant, _):
         at = around(a) * far * np.array([1, 0.72, 1]) + UP * (0.012 + 0.05 * rng.random() * (i % 3 == 0))
         d = around(rng.uniform(0, 6.3))
         piece = ("leaf_dead", "leaf_dead", "leaf_dead", "leaf_dark", "leaf_pale")[i % 5]
-        size = rng.uniform(0.09, 0.16) * (1.0, 1.2, 1.6)[level]
+        size = rng.uniform(0.09, 0.16) * (1.0, 1.45, 2.3)[level]
         card(plant, piece, at, d, np.cross(UP, d), size, size, rng.random(),
-             UP, 0.75, 0.0, fold=0.012 if level == 0 else 0.0)
+             UP, 0.75, 0.0, fold=0.026 if level == 0 else 0.0, droop=-0.10 - 0.05 * (i % 3))
     for i in range((24, 10, 3)[level]):
         a = rng.uniform(0, math.tau)
         at = around(a) * rng.uniform(0.15, 0.68) * np.array([1, 0.75, 1]) + UP * 0.012
@@ -1161,7 +1368,7 @@ def seedlings(plant, _):
     for i in range((9, 5, 3)[level]):
         a = i * GOLDEN
         moss_pad(plant, around(a) * 0.46 * math.sqrt((i + 0.5) / (9, 5, 3)[level]) * np.array([1, 0.75, 1])
-                 + UP * 0.006, UP, rng.uniform(0.09, 0.15), rng.random(), a)
+                 + UP * 0.006, UP, rng.uniform(0.09, 0.15) * (1.0, 1.2, 1.7)[level], rng.random(), a)
 
 
 PLANTS = {

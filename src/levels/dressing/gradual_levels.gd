@@ -775,6 +775,10 @@ static func _living(paint: Material) -> Material:
 		return null
 	if _blades.has(paint):
 		return _blades[paint]
+	var ready := paint as ShaderMaterial
+	if ready != null and not ready.shader.code.contains(HOOK) and ready.next_pass == null:
+		# The leaves of the trees always change over: they keep the paint they share.
+		return ready
 	var made: ShaderMaterial
 	if paint is ShaderMaterial:
 		made = KitSurface.copy_of(paint as ShaderMaterial)

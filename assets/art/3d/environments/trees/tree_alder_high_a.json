@@ -5,18 +5,18 @@
  "lods": [
   {
    "bark_tris": 25708,
-   "leaf_tris": 1632,
-   "bytes": 855664
+   "leaf_tris": 2448,
+   "bytes": 897284
   },
   {
    "bark_tris": 2526,
-   "leaf_tris": 182,
-   "bytes": 119092
+   "leaf_tris": 256,
+   "bytes": 125456
   },
   {
    "bark_tris": 908,
-   "leaf_tris": 64,
-   "bytes": 44460
+   "leaf_tris": 80,
+   "bytes": 45836
   }
  ],
  "size_m": [
@@ -25,5 +25,17 @@
   13.26
  ],
  "trunk_radius_m": 0.29,
+ "leaf_box_m": [
+  [
+   -2.911,
+   -2.981,
+   8.695
+  ],
+  [
+   4.495,
+   4.468,
+   13.532
+  ]
+ ],
  "bark": "alder_marsh"
 }
