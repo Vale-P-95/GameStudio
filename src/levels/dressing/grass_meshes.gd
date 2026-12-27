@@ -165,12 +165,6 @@ static func patch_for_scatter(kind: String, finest: int = 0) -> ArrayMesh:
 	var whole := tool.commit()
 	if whole.surface_get_array_index_len(0) / 3 < SMALL_PATCH:
 		return LodMesh.packed(whole)
-	if GradualLevels.trial("g"):
-		var levels: Array[ArrayMesh] = [whole]
-		for step: Array in [[18.0, 2, 1.4], [42.0, 5, 2.1]]:
-			levels.append(ThinMesh.of_patch(whole, step[1], step[2]))
-		var ends := THINNER.map(func(step: Array) -> float: return step[0])
-		return joined(levels.slice(finest), ends.slice(finest))
 	return LodMesh.thin_out(whole, THINNER, finest)
 
 
@@ -183,7 +177,7 @@ static func joined(patches: Array[ArrayMesh], ends: Array) -> ArrayMesh:
 		tool.index()
 		levels.append(tool.commit())
 	var whole := ArrayMesh.new()
-	LodMesh.join(whole, levels, ends, "", not GradualLevels.trial("g"))
+	LodMesh.join(whole, levels, ends, "", true)
 	return whole
 
 

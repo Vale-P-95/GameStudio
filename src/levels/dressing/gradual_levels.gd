@@ -178,12 +178,6 @@ static var _bare: Dictionary[Material, Material] = {}
 static var _blades: Dictionary[BaseMaterial3D, ShaderMaterial] = {}
 
 
-## TRIAL, not for the main: GS_PLANTS names what goes back to the levels of the engine: k the
-## plants of the kit, t the trees and bushes, g the grass; w and d are for the shader.
-static func trial(what: String) -> bool:
-	return OS.get_environment("GS_PLANTS").contains(what)
-
-
 ## True for a piece of the kit whose levels change over stem by stem.
 static func is_plant(piece: String) -> bool:
 	if piece in PLANTED:
