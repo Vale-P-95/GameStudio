@@ -109,6 +109,15 @@ const WOOD_WORDS: Array[String] = [
 	"balcony",
 	"barn",
 	"gallery",
+	"jetty",
+	"ladder",
+	# Pieces whose name does not say the boards they are walked on.
+	"spiral",
+	"herb_steps",
+	"quay_300_steps",
+	"lee_altana",
+	"loft_ruin",
+	"sawmill",
 ]
 const STONE_WORDS: Array[String] = [
 	"pillar",
@@ -125,6 +134,7 @@ const STONE_WORDS: Array[String] = [
 	"gate",
 	"well",
 	"threshing",
+	"quay",
 ]
 ## Seconds from the start of each whoosh to its loudest part: it starts this
 ## much before the blow, so the two are heard and seen together.
