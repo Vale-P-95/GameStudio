@@ -14,13 +14,16 @@ SCENES = "src/gameplay/player/equipment/regional"
 MODELS = "assets/art/3d/weapons/regional/wpn_%s.glb"
 LANDS = {"stillmere": "Stillmere", "vales": "Eight Vales", "floe": "Floe"}
 BINDING = {"stillmere": "waxed_cord", "vales": "iron_bands", "floe": "sinew_twist"}
+# Lands with one weapon only, the prize of their hidden cache (land_uniques.py).
+CACHE_LANDS = {"cedar": "Cedar Deep", "plains": "Hollow Plains", "narrows": "Narrows", "scrivenhold": "Scrivenhold"}
+BINDING.update(cedar="glue_rope", plains="iron_bands", narrows="tarred_hemp", scrivenhold="leather_wrap")
 # Haft by land when a weapon does not name one.
 SHORT = {"stillmere": "short_oak", "vales": "short_oak", "floe": "bone_grip"}
 LONG = {"stillmere": "oak_pole", "vales": "ash_pole", "floe": "ash_pole"}
 
 
 def every(part):
-    return dict.fromkeys(LANDS, part)
+    return dict.fromkeys((*LANDS, *CACHE_LANDS), part)
 
 
 # weapon: (family, name, head, haft by land, start and end of the swing trail)
@@ -76,6 +79,10 @@ WEAPONS = {
     "linden_crossbow": ("crossbow", "linden crossbow", "hunting_bolt", every("light_stock"), None),
     "crank_crossbow": ("crossbow", "crank crossbow", "barbed_bolt", every("hunting_stock"), None),
     "carved_crossbow": ("crossbow", "carved crossbow", "hunting_bolt", every("hunting_stock"), None),
+    "marking_maul": ("maul", "marking maul", "binder_mallet", every("oak_pole"), (0.58, 0.79)),
+    "coulter_blade": ("blade", "coulter blade", "serpent_blade", every("short_oak"), (0.18, 0.75)),
+    "line_caster": ("crossbow", "line-caster", "barbed_bolt", every("hunting_stock"), None),
+    "parted_dividers": ("twin", "parted dividers", "needle_cutter", every("short_oak"), (0.08, 0.33)),
     "lever_crossbow": ("crossbow", "lever crossbow", "barbed_bolt", every("hunting_stock"), None),
 }
 
@@ -100,13 +107,18 @@ CARRIED = {
     "twin": (stow(-170, 0.083, 0.0, -0.177), 0.0, 0.95),
     "crossbow": (stow(0, 0, 0.02, 0.13), 0.22, 1.25),
 }
+# Too big for the pose of its family: the head lies flat behind the shoulder, clear of the hair.
+OWN_POSE = {"marking_maul": stow(-10, 0.03, 0.03, 0.08)}
 # Blades ride hilt up over the shoulder; the short ones sit lower, hilt at the scarf.
 SHORT_BLADES = ("bone_knife", "cleaver", "reed_knife", "sickle")
 # Models whose edge faces up in the hand: a quarter turn lays them flat on the coat.
 FLAT = ("pole", "blade", "hook", "twin")
 
 # One-off weapons (plates 80-81) exist in one land only.
-ONLY = {"wrecker_pick": "floe", "warden_spear": "stillmere"}
+ONLY = {"wrecker_pick": "floe", "warden_spear": "stillmere", "marking_maul": "cedar", "coulter_blade": "plains",
+        "line_caster": "narrows", "parted_dividers": "scrivenhold"}
+# Twin tools whose second half is another model: the file is <weapon>_off.glb.
+PARTED = ("parted_dividers",)
 
 
 def save(path, text):
@@ -189,13 +201,15 @@ def weapon(land, kind):
         uses.append(("PackedScene", swing_scene(name, held, CHAIN if family == "flail" else ""), "hand_scene"))
     if family == "crossbow":
         uses.append(("PackedScene", crossbow_scene(name, land), "hand_scene"))
+    if kind in PARTED:
+        uses.append(("PackedScene", MODELS % (name + "_off"), "off_hand_scene"))
     if family in CARRIED:
         uses.append(("PackedScene", HOLDER % land, "stow_holder"))
     lines = ['[gd_resource type="Resource" script_class="Weapon" format=3]', ""]
     for i, (kind_, path, _) in enumerate(uses, 1):
         assert os.path.exists(path), path
         lines.append('[ext_resource type="%s" path="res://%s" id="%d"]' % (kind_, path, i))
-    lines += ["", "[resource]", 'script = ExtResource("1")', 'display_name = "%s %s"' % (LANDS[land], label)]
+    lines += ["", "[resource]", 'script = ExtResource("1")', 'display_name = "%s %s"' % ({**LANDS, **CACHE_LANDS}[land], label)]
     lines += ['%s = ExtResource("%d")' % (key, i) for i, (_, _, key) in enumerate(uses, 1) if key]
     # The bench rebuilds the weapon from its parts once one of them changes.
     lines += ['hero_%s = ExtResource("%d")' % (key, i) for i, key in ((3, "head"), (4, "haft"), (5, "binding"))]
@@ -203,11 +217,14 @@ def weapon(land, kind):
         lines.append("trail_span = Vector2(%s, %s)" % trail)
     if family in CARRIED:
         pose, at, wide = CARRIED[family]
-        lines += ["stow_offset = " + pose, "stow_holder_fit = Vector2(%s, %s)" % (at, wide)]
+        lines += ["stow_offset = " + OWN_POSE.get(kind, pose), "stow_holder_fit = Vector2(%s, %s)" % (at, wide)]
     if kind in SHORT_BLADES:
         lines.append("stow_offset = " + stow(0, 0, 0.0, 0.16))
-    if family in FLAT:
+    if family in FLAT or kind in OWN_POSE:
         lines.append("stow_roll_degrees = 90.0")
+    if family == "crossbow":
+        # Rail up in the hand. The second half turn leaves it on the back as it was.
+        lines += ["hero_roll_degrees = 180.0", "stow_roll_degrees = 180.0"]
     save("%s/%s.tres" % (OUT, name), "\n".join(lines) + "\n")
 
 
@@ -218,8 +235,8 @@ def main():
     for kind, (family, *_) in WEAPONS.items():
         if not os.path.exists("src/resources/weapons/families/%s.tres" % family):
             continue
-        for land in LANDS:
-            if ONLY.get(kind, land) == land:
+        for land in (*LANDS, *CACHE_LANDS):
+            if ONLY.get(kind, land if land in LANDS else None) == land:
                 weapon(land, kind)
                 made += 1
     print("WEAPONS", made)

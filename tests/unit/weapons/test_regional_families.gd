@@ -5,6 +5,8 @@ extends GdUnitTestSuite
 const DIR := "res://src/resources/weapons/regional/"
 const FAMILIES: Array[String] = ["maul", "flail", "hook", "twin", "crossbow"]
 const PER_LAND := 30
+## The marking maul, the line-caster and the parted dividers, from the hidden caches.
+const FROM_CACHES := 3
 
 
 func _weapon(id: String) -> Weapon:
@@ -38,7 +40,7 @@ func test_every_land_weapon_of_the_five_families_is_valid() -> void:
 		assert_bool(weapon.shows_hero()).override_failure_message(name).is_true()
 		assert_object(weapon.stow_holder).override_failure_message(name).is_not_null()
 		assert_float(weapon.compute_stats().damage).is_greater(0.0)
-	assert_int(count).is_equal(PER_LAND * 3)
+	assert_int(count).is_equal(PER_LAND * 3 + FROM_CACHES)
 
 
 func test_flail_in_the_hand_has_a_swinging_chain_and_on_the_back_a_still_one() -> void:
@@ -64,6 +66,23 @@ func test_twin_tools_ride_as_a_mirrored_pair_with_their_straps() -> void:
 	assert_float(second.basis.determinant()).is_greater(0.0)
 	for model in pair:
 		assert_object(model.get_node_or_null("Holder")).is_not_null()
+
+
+func test_the_parted_dividers_are_two_different_halves_in_hand_and_on_the_back() -> void:
+	var weapon := _weapon("scrivenhold_parted_dividers")
+	var paths: Array[String] = []
+	for in_hand: bool in [true, false]:
+		for second: bool in [false, true]:
+			var half: Node3D = auto_free(WeaponVisual.build(weapon, in_hand, second))
+			var model: Node3D = half if half.scene_file_path != "" else half.get_child(0)
+			paths.append(model.scene_file_path)
+	assert_str(paths[0]).ends_with("parted_dividers.glb")
+	assert_str(paths[1]).ends_with("parted_dividers_off.glb")
+	assert_array(paths.slice(2)).is_equal(paths.slice(0, 2))
+
+
+func test_the_other_twin_tools_are_the_same_in_both_hands() -> void:
+	assert_object(_weapon("floe_awl").off_hand_scene).is_null()
 
 
 func test_one_stowed_maul_is_one_model() -> void:
@@ -93,3 +112,20 @@ func test_crossbow_without_bolts_left_shows_an_empty_rail() -> void:
 	add_child(visual)
 	visual.follow(false, false, 2.0, 0.1)
 	assert_bool(visual.is_loaded()).is_false()
+
+
+## The rail of a model lies on the side of the palm: without half a turn it is held upside down.
+func test_crossbows_are_held_upright() -> void:
+	var seen := 0
+	var paths: Array[String] = ["res://src/resources/weapons/hunting_crossbow.tres"]
+	for file in DirAccess.get_files_at(DIR):
+		if file.contains(".tres"):
+			paths.append(DIR + file.trim_suffix(".remap"))
+	for path in paths:
+		var weapon: Weapon = load(path)
+		if weapon.family.id != &"crossbow":
+			continue
+		seen += 1
+		assert_float(weapon.hero_roll_degrees).override_failure_message(path).is_equal(180.0)
+		assert_float(weapon.stow_roll_degrees).override_failure_message(path).is_equal(180.0)
+	assert_int(seen).is_greater(18)

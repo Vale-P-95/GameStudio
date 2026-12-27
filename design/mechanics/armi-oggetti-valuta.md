@@ -547,17 +547,26 @@ Le armi delle tavole 49-81 hanno tre finiture: Stillmere, Eight Vales e Floe. Og
 | --- | --- | --- | --- |
 | Lasciata nel mondo | 16 o 17 | Piantata a terra, in un ceppo, su uno zaino o una borsa, con le cose di chi l'ha lasciata; pulviscolo dorato, nessun segno sulla mappa | fonte `world` della §5 |
 | Cassa lunga | 3 o 4 | Il coperchio si apre e resta aperto; ognuna tiene due armi, una lunga e una corta; le 40 monete di borse per terra stanno in 4 [fagotti](scrigni-e-ricompense.md) | fonte `world` della §5 |
-| Nascondiglio | 1 | Un segno lo tradisce ([scrigni](scrigni-e-ricompense.md)); a Stillmere il rampino a mulinello, in Eight Vales il mazzafrusto a campana, al Floe il piccone del relitto | pezzo unico |
+| Nascondiglio | 1 | Un segno lo tradisce ([scrigni](scrigni-e-ricompense.md)); a Stillmere il rampino a mulinello, in Eight Vales il mazzafrusto a campana, al Floe il piccone del relitto, a Cedar Deep il maglio marchiatore, in Hollow Plains la lama di coltro, ai Narrows il lanciasagole, a Scrivenhold il compasso diviso | pezzo unico |
 | Bottega | 23 o 24 pezzi comuni, divisi per famiglia | Da 35 a 65 monete | fonte `recipe` della §5 |
 | Bottega, pezzi maggiori | 3 | 150, 200 e 250 monete, con sconto e dono della §14 | §8 e I-59 |
 
 - **Prezzi**: crescono del 25% per terra **giocata** (§14, regola 5): l'ordine delle terre visitate è salvato.
 - **Pezzi unici**: la lancia del Warden (tavola 80) è nella cassa della tana dell'hodag, il piccone del relitto (tavola 81) nel blocco di ghiaccio presso il relitto.
+- **Pezzi unici delle altre quattro terre (27/12/2026)**: ognuno è un attrezzo di chi viveva lì, con la mossa della sua famiglia.
+
+| Terra | Arma | Famiglia | Cos'era |
+| --- | --- | --- | --- |
+| Cedar Deep | maglio marchiatore | magli | martello dei tagliaboschi: un cuneo spacca, l'altra faccia stampa l'ascia sui tronchi |
+| Hollow Plains | lama di coltro | lame | il coltello dell'aratro, consumato a mezzaluna dalla terra |
+| Narrows | lanciasagole | balestre | due remi e una barra del timone: tirava una fune dalla barca alla rupe |
+| Scrivenhold | compasso diviso | gemelle | compasso da mappe aperto in due: una metà ha l'arco graduato, l'altra la vite |
+
 - **Il gancio da barca** al fuoco dei boscaioli (S06f) è la pertica con roncola prevista dal livello di Stillmere.
 - **Scegliere le armi**: al banco di un rifugio, voce "Scegli le armi", con due posti per le mani e uno per la fionda. Un posto vuoto porta l'arma di partenza. I pezzi del calzolaio restano sulle armi di partenza.
 - **Cinque famiglie nuove (24/12/2026)**: magli, mazzafrusti, ganci, gemelle e balestre, 30 per terra. In ogni terra 10 sono nel mondo, 3 o 4 nelle casse, le altre in bottega da 35 a 65 monete. Le mosse sono quelle della §4.
 - **Come si portano**: un'arma riposta sta sulla schiena in una cinghia di cuoio della sua terra. Il mazzafrusto pende a testa in giù, le gemelle si incrociano. La posa di ogni famiglia è nella tabella `CARRIED` di `make_regional_resources.py`.
 - **Balestre**: il dardo e la corda tesa si vedono solo quando l'arma è carica, e la corda torna indietro durante la ricarica.
 - **Erba alta**: intorno a ogni arma lasciata nel mondo c'è un cerchio libero di 2,6 m, così si vede dal sentiero.
-- **Mancano**: le finiture di Cedar Deep, Hollow Plains, Narrows e Scrivenhold.
+- **Mancano**: le finiture di Cedar Deep, Hollow Plains, Narrows e Scrivenhold per le armi comuni; di ognuna c'è solo il pezzo unico.
 - **Economia**: con le missioni secondarie e la vendita dei materiali non ancora in gioco, in Stillmere si guadagnano 70 monete (tre pagine e quattro fagotti) delle 270 previste. Bastano per un pezzo comune o due; i maggiori restano lontani finché quelle entrate non arrivano, tranne quello in dono a terra completa.

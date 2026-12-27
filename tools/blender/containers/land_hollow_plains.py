@@ -866,11 +866,30 @@ def pot(part, slot, spot, size, seed):
     part.put("ash", wk.torus((0, 2.04 * s, 0), 0.34 * s, 0.015 * s, seg=20, tube=4), m)
 
 
+def sod(part, seed=23):
+    """The strip of sod round the pit. The ground of the level has one height for each metre, so
+    the hollow dug for the pit is 3 m wide: this covers it, level with the ground, and thins out
+    into it (design/mechanics/scrigni-e-ricompense.md)."""
+    rng = random.Random(seed)
+    # Green only by the damp clay of the pit, then the bare dry earth of the plain.
+    for slot, rows in (("mossreed", [(0.80, -0.05), (0.80, -0.008), (1.02, -0.004), (1.12, 0.004)]),
+                       ("plainsoil", [(1.12, 0.004), (1.28, 0.010), (1.50, 0.012), (1.68, 0.0), (1.86, -0.05)])):
+        lip = wk.lathe(rows[::-1], 72,  # from outside in: the face looks up
+                       0.0, 1.0, 0, 0.0)
+        lip.verts = [(x * k, y, z * k) for x, y, z in lip.verts for k in [1 + (0.035 * math.sin(5 * math.atan2(z, x) + 1) + 0.022 * math.sin(11 * math.atan2(z, x))) * min(1.0, max(0.0, math.hypot(x, z) - 0.95) / 0.3)]]
+        part.put(slot, lip)
+    turf(part, 1.00, 1.22, 330, 0.066, seed, ("mossreed", "greenreed", "reed"), 0.006)
+    # Longer and drier outwards, until it is the grass of the plain.
+    for inner, outer, count, height, slots in ((1.12, 1.50, 620, 0.09, ("plainstraw", "plainstraw", "reed")), (1.30, 1.80, 820, 0.15, ("plainstraw",)), (1.50, 1.95, 520, 0.24, ("plainstraw",))):
+        turf(part, inner, outer, count, height, rng.randrange(99), slots, 0.004)
+
+
 @container
 def cache():
     """Hidden cache (plate 06), a clay-lined pit 1.12 m wide and 0.44 m deep under a turfed stone
     slab. A pole lying by is set under the front edge, levers it, and the slab slides back off.
-    Origin: ground level at the centre of the pit; the pit goes BELOW the ground."""
+    Origin: ground level at the centre of the pit; the pit goes BELOW the ground, in the hollow
+    that the level digs for it ("hollow" in its row), and a strip of sod closes the gap."""
     c = Container("hollow_plains_cache", 81, 4.0)
     body = c.part("Body")
     rng = random.Random(17)
@@ -889,6 +908,7 @@ def cache():
         body.put("clay", wk.box((0, 0, 0), (0.105, 0.052, 0.150), 0.018, 2), at((0.625) * math.cos(a), 0.006 + rng.uniform(-0.004, 0.003), 0.625 * math.sin(a), ry=-math.degrees(a)))
     annulus(body, "mossreed", 0.68, 0.82, -0.006, 0.006, 56, 0.004, 3)
     turf(body, 0.69, 0.83, 170, 0.048, 5)
+    sod(c.part("Sod"))
     straw(body, (0, floor + 0.022, 0), (0.37, 0.014, 0.37), 220, 6, 0.20, 0.0045)
     straw(body, (0, floor + 0.022, 0), (0.24, 0.012, 0.50), 90, 8, 0.18, 0.0045)
     y = floor + 0.02
