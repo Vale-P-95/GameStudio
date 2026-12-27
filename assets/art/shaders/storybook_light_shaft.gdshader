@@ -12,10 +12,15 @@ uniform float flicker_speed = 0.15;
 uniform sampler2D shaft_noise : filter_linear_mipmap, repeat_enable;
 
 void fragment() {
-	float facing = abs(dot(normalize(NORMAL), normalize(VIEW)));
+	// Seen almost along its axis, as when looking toward the sun, no side of a cone faces the eye:
+	// measured against the most it can face, its middle stays as bright as from the side.
+	vec3 axis = normalize((VIEW_MATRIX * vec4(MODEL_MATRIX[1].xyz, 0.0)).xyz);
+	float most = max(length(cross(axis, normalize(VIEW))), 0.12);
+	float facing = min(abs(dot(normalize(NORMAL), normalize(VIEW))) / most, 1.0);
 	float core = pow(facing, edge_softness);
-	// UV.y runs from the top of the cone (0) to the ground (1).
-	float along = smoothstep(0.0, 0.25, UV.y) * smoothstep(1.0, 0.7, UV.y);
+	// UV.y runs from the top of the cone (0) to the ground (1). The top goes out slowly: against the
+	// open sky a sharp end looks like a comet.
+	float along = smoothstep(0.0, 0.6, UV.y) * smoothstep(1.0, 0.7, UV.y);
 	vec2 seed = MODEL_MATRIX[3].xz * 0.021;
 	float streaks = texture(shaft_noise, vec2(UV.x * 3.0 + seed.x, TIME * flicker_speed + seed.y)).r;
 	float fade = smoothstep(near_fade, near_fade * 3.0, -VERTEX.z);
