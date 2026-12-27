@@ -620,7 +620,7 @@ voci:
     fatto_quando:
       - Le 8 tavole dell'angolo campione sono ridisegnate nello stile scelto e approvate da Valerio
       - Le 10 tavole del resto della terra sono aggiornate prima di costruirlo
-      - Ogni tavola nuova mostra lo stesso luogo di quella di partenza
+      - Ogni tavola nuova tiene l'ambiente di quella di partenza, con edifici ripensati in chiave realistica
     stato: chiesto
     corsia: Direzione artistica
     fasi:
@@ -629,7 +629,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      25 tavole guardate: 8 subito, 10 dopo, 2 come pianta, 5 da parte. Elenco in assets/ai-generated/prompts/test-modelli-narrows-2026-12-27.md.
+      25 tavole guardate: 8 subito, 10 dopo, 2 come pianta, 5 da parte. Elenco in assets/ai-generated/prompts/test-modelli-narrows-2026-12-27.md. Il 27/12 Valerio ha chiesto edifici nuovi e di non allegare la vecchia tavola: assets/ai-generated/prompts/porto-narrows-ripensato-2026-12-27.md.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

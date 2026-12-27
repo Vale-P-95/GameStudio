@@ -1,10 +1,10 @@
 # Secondo test dei modelli: Wren giusto e porto realistico (27/12/2026)
 
-**Stato: generate il 27/12/2026, in attesa della scelta di Valerio.** Via libera alle 17:48 UTC ("Procedi"). 6 immagini, 7,5 crediti, saldo da 175,17 a 167,67. Il primo test ([file](test-modelli-narrows-2026-12-27.md)) non vale per scegliere: descriveva Wren come una donna, scelta mai fatta da Valerio, e chiedeva un porto dipinto invece che realistico, con la tavola illustrata come allegato.
+**Stato: generate il 27/12/2026, scelta fatta: Wren A, nessun porto.** I tre porti sembrano la vecchia tavola con un filtro: si riparte da [qui](porto-narrows-ripensato-2026-12-27.md). Via libera alle 17:48 UTC ("Procedi"). 6 immagini, 7,5 crediti, saldo da 175,17 a 167,67. Il primo test ([file](test-modelli-narrows-2026-12-27.md)) non vale per scegliere: descriveva Wren come una donna, scelta mai fatta da Valerio, e chiedeva un porto dipinto invece che realistico, con la tavola illustrata come allegato.
 
 ## Generazioni
 
-Confronto alla cieca: https://claude.ai/artifact/Ca5UiACH499FoPjicXe4CV. Le lettere si abbinano ai modelli qui solo dopo la scelta. Originali in `/mnt/project-files/test-modelli-narrows-2-2026-12-27/`.
+Confronto alla cieca: https://claude.ai/artifact/Ca5UiACH499FoPjicXe4CV. Lettere: A e D `gpt_image_2_6`, B e F `muse_image_2_0`, C ed E `seedream_5_5`. Originali in `/mnt/project-files/test-modelli-narrows-2-2026-12-27/`.
 
 | Modello | Job Wren (16:9) | Job porto (4:3) |
 | --- | --- | --- |
