@@ -53,6 +53,10 @@ const SNOWED_ICE: Array[String] = [
 ## The broken plates over a warm spring, and how much less snow lies on them.
 const WARM_CRACK := "floe_steam_crack"
 const WARM_SWEPT := 0.24
+## Frozen ponds (m): full ice up to `deep` over the bottom, none past `rim`; the bottom stands at
+## least `above_sea`, or the ice would run down the edge of the shelf. Where the low ground is
+## less than `least` of the place there is no pond: a scrap of black on the snow reads as a stain.
+const POND := {"deep": 0.2, "rim": 0.55, "above_sea": 0.9, "least": 0.35}
 ## Ground around what breaks the snow, as [layer, bare half width, soft border] (m): the warm
 ## water of a spring melts it down to the stones, a crack shows the broken sheet under it.
 const RIMS: Dictionary[String, Array] = {
@@ -212,15 +216,56 @@ func _paint_ground() -> void:
 			ground.paint_line([at, at], rim[1], rim[2], rim[0], 1.0, 1.5, 0.5)
 
 
-## A sheet of black ice [x, z, half width, half depth], swept clean by the wind.
+## A sheet of black ice [x, z, half width, half depth], swept clean by the wind. It is water that
+## gathered and froze: it fills the lowest ground of its place and never climbs a ridge.
 func _paint_ice(sheet: Array) -> void:
 	var half := Vector2(float(sheet[2]), float(sheet[3]))
 	var core := minf(half.x, half.y)
 	var along := half - Vector2.ONE * core
 	var at := Vector2(float(sheet[0]), float(sheet[1]))
-	var from := at - along
-	var to := at + along
-	ground.paint_line([[from.x, from.y], [to.x, to.y]], core * 0.7, core * 0.5, LAYER_BLACK_ICE)
+	var reach := Vector2i((half * 1.2).ceil())
+	var heights := {}
+	for x in range(int(at.x) - reach.x, int(at.x) + reach.x + 1):
+		for z in range(int(at.y) - reach.y, int(at.y) + reach.y + 1):
+			var spot := Vector2(x, z)
+			var away := spot.distance_to(
+				Geometry2D.get_closest_point_to_segment(spot, at - along, at + along)
+			)
+			away += ground.wear.get_noise_2d(x, z) * minf(core * 0.4, 1.6)
+			if away < core * 1.2:
+				heights[spot] = Vector2(height_at(x, z), away)
+	var shore := float(layout.data["terrain"]["water_level_y"]) + POND["above_sea"]
+	var level := pond_level(heights.values(), shore)
+	if pond_share(heights.values(), level) < POND["least"]:
+		return
+	for spot: Vector2 in heights:
+		var strength := pond_ice(heights[spot].x - level)
+		strength *= 1.0 - smoothstep(core * 0.7, core * 1.2, heights[spot].y)
+		if strength > 0.0:
+			ground.paint_point(spot, LAYER_BLACK_ICE, strength)
+
+
+## The lowest of `places` (x is the height, m) that stands above `shore`: the bottom of the pond.
+static func pond_level(places: Array, shore: float) -> float:
+	var lowest := INF
+	for place: Vector2 in places:
+		if place.x >= shore:
+			lowest = minf(lowest, place.x)
+	return lowest
+
+
+## Part (0..1) of `places` that a pond with its bottom at `level` covers.
+static func pond_share(places: Array, level: float) -> float:
+	var under := places.filter(func(place: Vector2) -> bool: return pond_ice(place.x - level) > 0.3)
+	return float(under.size()) / maxf(places.size(), 1.0)
+
+
+## How much black ice (0..1) lies on ground `above` the bottom of its pond (m); none below it,
+## where the shelf falls to the sea.
+static func pond_ice(above: float) -> float:
+	if above < 0.0:
+		return 0.0
+	return 1.0 - smoothstep(float(POND["deep"]), float(POND["rim"]), above)
 
 
 ## The low sun of the north lays a golden glow over the sea.

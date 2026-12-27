@@ -48,6 +48,7 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 
 ## 4. Come è costruito
 
+- **Lastre e gradini.** Ogni gradino, lastra da lastricato e sasso da guado è una pietra sola, con roccia propria (`M_HP_ValeSlab`): il disegno a file di sassi resta ai muri.
 - **Rocce.** Pareti, ciglio e rupe sono scolpiti in coordinate di livello (`rock_sculpt.py`, lo stesso di Cedar Deep) e lasciano liberi sentieri, scale e cascate.
 - **Acqua.** La pozza è un foglio a sé a quota 40: si nuota solo lì. Il torrente e il ruscello seguono il terreno; le due cascate (`Waterfall`) hanno schiuma, spruzzi e l'arcobaleno che si vede solo con il sole alto.
 - **Lontano.** Catene innevate cotte nel cielo (`tools/art/sky/ranges/eight_vales.py`, luce del sole del momento); `HighHorizon`: mare di nuvole a quota 24 e pinnacoli, che seguono la luce dell'ora.

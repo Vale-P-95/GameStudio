@@ -475,6 +475,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** il contorno di un pezzo resta quello del modello. Dove l'UV è stirata più di 3-7 volte (alcune travi e bugne) o il pezzo è dipinto con pochi pixel (foglie, stoffe) la profondità si spegne, altrimenti compaiono puntini. Le parti prese da un tratto stirato dell'atlante restano striate: va rifatta l'UV del modello.
 - **Dove sta:** `assets/art/shaders/kit_relief.gdshaderinc`, `library_rock.gdshaderinc`, `gorge_rock.gdshader`, `src/levels/dressing/library_rock.gd`, foto con `tools/godot/surface_closeups.tscn`.
 
+### Pietra propria per lastre e massi sciolti
+- **Origine:** adattata (stesso metodo di `M_HP_GorgeRock`).
+- **Stato:** in uso a Eight Vales (24 pezzi, pietra nuova) e Scrivenhold (7 pezzi, UV ritagliate).
+- **Problema:** le fasce di pietra dell'atlante sono disegnate per i muri. Su una lastra sola ogni gradino pareva un muretto; stirate su un gradino lungo parevano legno; con la tinta scura dei massi l'azzurro usciva blu notte.
+- **Come funziona:** uno script sposta le facce di pietra del `.glb` su un secondo materiale, senza toccare forme, colori dei vertici e livelli. Nel gioco quel materiale prende una roccia di `library3d` proiettata da tre lati: non serve l'UV, quindi niente si stira. La terra nelle fughe si scurisce nel colore dei vertici. Dove il disegno dell'atlante è già una pietra sola (Scrivenhold) si rifanno solo le UV dei lati stirati più di 1,5 volte: ogni lastra ha il suo ritaglio, 0,30 di atlante per metro nei due versi, e i livelli lontani usano i ritagli del modello ricco. Bagnato, neve e contorno restano, e la memoria non cambia.
+- **Come si usa:** `python tools/blender/village_kit/loose_stone.py [pezzo ...]`, dopo `build.py` e `relod.py`; i pezzi sono in `PIECES`, l'aspetto in `SLABS` (`kit_library.gd`).
+- **Scartato:** la roccia di libreria sulle scalinate di Scrivenhold (macchie e fratture coprivano la riga dei gradini, e si perdeva il bagnato della notte); `vales_slab` sulle scale di Eight Vales (lisce e gialle); alzate dei gradini con la stessa luce delle pedate (da lontano la scala pareva una colata: ora sono in ombra, `RISER_SHADE`).
+- **Limiti:** una chiamata di disegno in più per pezzo che ha anche legno o stoffa; per i muri interi resta l'atlante.
+
 ### Cortecce con rilievo inciso nel tronco
 - **Origine:** adattata
 - **Stato:** in uso su tutti gli alberi di `trees/` e su alberi, ceppi, tronchi caduti e rampicanti dei kit dei villaggi (circa 50 pezzi): `bark_limbs.py` raccoglie i tubi di legno dalle funzioni già scritte, scarta la loro superficie e li ricostruisce con corteccia e innesti, senza toccare chiome e collisioni.

@@ -86,6 +86,23 @@ const FLOE_BLUFF_ROCK := {
 	"library_grow": 0.0,
 	"library_hue": 0.15
 }
+## Loose slabs, steps and boulders of a land (tools loose_stone.py): one stone each, where the atlas
+## draws a whole wall. No UV, so nothing stretches on a long thin step.
+const SLABS: Dictionary[String, Dictionary] = {
+	"M_HP_ValeSlab":
+	{
+		"stone": "#8292B4",
+		"deep": "#4E5C84",
+		"dust": "#4E5C84",
+		"library": "rock_mountain",
+		"library_metres": 3.4,
+		"library_depth": 0.08,
+		"library_grow": 0.0,
+		"library_hue": 0.05
+	},
+}
+## How much of the colour painted on a slab stays: its light and dark, and a hint of the hue.
+const SLAB_HUE := 0.25
 ## Faces of pale limestone: graded from the shared stone_city surface, not from the atlas.
 const LIMESTONE_MATERIAL := "M_HP_Limestone"
 ## Trunks and limbs of the village trees that wear a bark of tools/art/bark: the name follows.
@@ -118,9 +135,9 @@ const GREEN_TINT := Color(0.60, 0.74, 0.60)
 ## The ivy on the great walls of the village covers the whole hill: darker, so the stone reads.
 const WALL_GREEN_TINT := Color(0.38, 0.54, 0.36)
 ## Ink of the pieces of a land, by the first word of their name; the others keep the common
-## sepia. The stones and the plots of the vale are open at the back: where a gap shows the
-## inside, the ink fills it, and the common one read as patches of orange clay.
-const LAND_INKS := {"mountain": Color("#2C2A2C")}
+## sepia. The stones of the vale and the steps of the hold are open at the back: where a gap shows
+## the inside, the ink fills it, and the common one read as patches of orange clay.
+const LAND_INKS := {"mountain": Color("#2C2A2C"), "hold": Color("#3A322E")}
 const LOD_SUFFIXES: Array[String] = ["", "_LOD1", "_LOD2"]
 
 static var _meshes: Dictionary[String, Mesh] = {}
@@ -153,6 +170,8 @@ static func mesh(piece: String, level: int, folder := "") -> Mesh:
 	_add_floe_surfaces(found)
 	_carve(found, SANDSTONE_MATERIAL, SANDSTONE)
 	_carve(found, BLUFF_MATERIAL, FLOE_BLUFF_ROCK, 0.12)
+	for slab: String in SLABS:
+		_carve(found, slab, SLABS[slab], SLAB_HUE)
 	_lay_floe_snow(found, SNOW_MATERIAL)
 	if FLOE_SNOWY.any(piece.begins_with):
 		_lay_floe_snow(found, LEAF_MATERIAL)

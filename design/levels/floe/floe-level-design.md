@@ -47,6 +47,7 @@ Due anelli evitano i vicoli ciechi: la banchisa a nord riporta dal campo alla ba
 ## 4. Come è costruito
 
 - **Terreno.** Quattro strati dipinti: neve, roccia a lastroni sui pendii (`terrain_frostcliff`, un disegno ogni 45 m circa), neve calpestata, ghiaccio marino. La neve ha toni di luce suoi (`tones` nel file di vegetazione), così l'ombra è blu e non viola.
+- **Specchi di ghiaccio nero.** Acqua gelata, quindi solo nel punto più basso del loro posto (`POND` in `floe_world.gd`); dove il basso è meno di un terzo del posto resta la neve.
 - **Riva.** Una spezzata con denti di qualche metro; il bordo è fatto con i pezzi `floe_shelf_edge_*`, e le lastre che si staccano gli stanno addosso.
 - **Neve mossa.** Dune di vento, gradini di ghiaccio e creste di pressione fra un luogo e l'altro; vicino alle rampe il terreno resta dolce. Sul cammino: scheletro di balena, due archi di ghiaccio, torri di ghiaccio, torrioni di roccia sul piano alto. Il bordo della banchisa è coperto di lastre accavallate, mai dove si cammina.
 - **Roccia e ghiaccio dei pezzi (tavola concept 172).** Lastroni blu notte e ghiaccio sfaccettato con le superfici condivise `rock_mountain` e `ice_glacier` (copie in `materials/floe/`, rifatte da `tools/art/material_maker/floe_surfaces.py`), shader `floe_rock` e `floe_ice` senza contorno sui due materiali (il contorno si apriva sugli spigoli vivi), coltri di neve spessa dal costruttore `floe.py`.

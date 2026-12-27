@@ -83,3 +83,13 @@ func test_the_aurora_shows_from_sunset_to_dawn() -> void:
 	assert_float(Aurora.strength_at(17.6)).is_between(0.5, 0.95)
 	assert_float(Aurora.strength_at(23.0)).is_equal(1.0)
 	assert_float(Aurora.strength_at(2.0)).is_equal(1.0)
+
+
+func test_a_frozen_pond_fills_the_low_ground_and_not_the_ridge() -> void:
+	var places := [Vector2(9.0, 0.0), Vector2(11.4, 0.0), Vector2(11.5, 1.0), Vector2(15.1, 2.0)]
+	var level := FloeWorld.pond_level(places, 10.9)
+	assert_float(level).is_equal_approx(11.4, 0.001)
+	assert_float(FloeWorld.pond_ice(11.5 - level)).is_equal(1.0)
+	assert_float(FloeWorld.pond_ice(15.1 - level)).is_equal(0.0)
+	assert_float(FloeWorld.pond_ice(9.0 - level)).is_equal(0.0)
+	assert_float(FloeWorld.pond_share(places, level)).is_equal_approx(0.5, 0.001)

@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Scale di pietra (27/12):** scalinata del viale, scale di piazza, basamenti e lastricati hanno la pietra lavorata a misura uguale nei due versi (`loose_stone.py`): prima, stirata sui gradini lunghi, pareva legno. La linea di contorno dei pezzi `hold_*` è bruno scuro (`LAND_INKS`): quella comune faceva righe arancioni fra i gradini. Restano con la vecchia superficie `hold_stairs_360`, `hold_arch_steps_*` e la scala della terrazza, che sono soprattutto muri.
 - **Pezzi sospesi (26/12):** controllati tutti gli edifici: riattaccati pinnacoli, colmi, maniglie, lanterne e travi di 28 modelli `hold_*`, stessi triangoli. Restano: la trave di `hold_mill_house` corretta solo nel `.glb` (rigenerandola torna una fessura di 5 cm), una maniglia di `hold_corner_house` nel LOD2, i vetri rovesciati negli archi di `hold_archive_front_*`.
 - **Superfici con volume (26/12):** calcare e ardesia scalpellati sui palazzi, cubetti del viale posati a mano, mosaico delle piazze e prato nuovi. Alcune bugne restano striate: la loro UV nel modello è stirata. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Oggetti da vicino (26/12):** rifatti paletti di ghisa, cippi col sigillo, forzieri, carte, cippi con catena, colonna con campana e bacile delle ceneri, stesso ingombro ([tecnica](../TECNICHE.md#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi)).
