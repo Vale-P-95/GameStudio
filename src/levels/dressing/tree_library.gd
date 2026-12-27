@@ -133,6 +133,23 @@ const LEAF_LOOK := {
 	},
 }
 
+## Median linear brightness of the leaves of each atlas, the point their relief starts from.
+const LEAF_MID := {
+	"alder": 0.106,
+	"cedar": 0.059,
+	"maple": 0.126,
+	"oak": 0.125,
+	"shrub": 0.130,
+	"vale_garden": 0.252,
+	"cedar_deep_flora": 0.135,
+	"eight_vales_flora": 0.203,
+	"floe_flora": 0.195,
+	"hollow_plains_flora": 0.289,
+	"narrows_flora": 0.198,
+	"scrivenhold_flora": 0.106,
+	"stillmere_flora": 0.205,
+}
+
 ## The lands whose small plants wear the look of "stillmere_flora".
 const FLORA_ATLASES: Array[String] = [
 	"cedar_deep_flora",
@@ -216,6 +233,8 @@ static func material(part: String, atlas: String) -> ShaderMaterial:
 	if part == "leaves":
 		var look := "stillmere_flora" if atlas in FLORA_ATLASES else atlas
 		_set_look(paint, LEAF_LOOK.get(look, {}))
+		if LEAF_MID.has(pictures):
+			paint.set_shader_parameter("leaf_mid", LEAF_MID[pictures])
 	if part == "bark":
 		var normal := "%stextures/tree_%s_bark_normal.png" % [DIR, pictures]
 		paint.set_shader_parameter("bark_normal", load(normal))

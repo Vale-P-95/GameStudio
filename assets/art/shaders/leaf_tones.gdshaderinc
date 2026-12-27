@@ -19,6 +19,8 @@ uniform vec3 air_hue = vec3(0.50, 0.98, 1.62);
 uniform float air_amount : hint_range(0.0, 1.0) = 0.42;
 // Contrast between a leaf, its veins and rim and the leaves around it.
 uniform float leaf_relief : hint_range(0.0, 1.0) = 0.6;
+// Linear brightness of the leaves of the picture: `TreeLibrary` gives each atlas its own.
+uniform float leaf_mid : hint_range(0.01, 1.0) = 0.15;
 uniform vec3 relief_cool = vec3(0.74, 0.88, 1.10);
 uniform vec3 relief_warm = vec3(1.22, 1.08, 0.80);
 
@@ -47,11 +49,10 @@ vec3 cool_hue(vec3 paint, float at, float up) {
 	return mix(paint, dot(paint, EYE) * air_hue, air_amount * min(cool, 1.0));
 }
 
-// The picture against its own blur, some levels up: over 1 on lit leaves, rims and veins, under 1
-// on the leaves behind. It fades by itself when the picture is small on the screen.
-vec3 leaf_relief_tone(sampler2D picture, vec3 colour, vec2 uv, float mip) {
-	float around = dot(textureLod(picture, uv, mip + 4.5).rgb, EYE);
-	float part = clamp(dot(colour, EYE) / max(around, 0.004), 0.25, 2.6);
+// A leaf against the usual brightness of its picture (`leaf_mid`): over 1 on lit leaves, rims and
+// veins, under 1 on the leaves behind. Far away the picture is all of that brightness, so it fades.
+vec3 leaf_relief_tone(vec3 colour) {
+	float part = clamp(dot(colour, EYE) / leaf_mid, 0.35, 2.0);
 	vec3 hue = mix(relief_cool, relief_warm, smoothstep(0.45, 1.6, part));
 	return mix(vec3(1.0), hue * pow(part, 0.35), leaf_relief);
 }
