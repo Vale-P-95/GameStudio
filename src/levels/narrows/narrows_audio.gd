@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 		if _waits[voice] > 0.0:
 			continue
 		var rest: Vector2 = VOICES[voice][1]
-		_waits[voice] = randf_range(rest.x, rest.y)
+		_waits[voice] = randf_range(rest.x, rest.y) * LandSpot.REST
 		if camera == null or (_night and VOICES[voice][3]):
 			continue
 		var near := places_near(voice, camera.global_position)
@@ -136,6 +136,8 @@ func _add_voice(voice: String, objects: Array) -> void:
 	player.name = voice.to_pascal_case()
 	player.stream = Sfx.takes(CALL % voice, 1.05)
 	player.bus = &"Ambience"
+	player.volume_db = LandSpot.BEHIND_DB
+	player.max_db = LandSpot.CEILING_DB
 	player.max_distance = VOICES[voice][2]
 	player.unit_size = player.max_distance / 6.0
 	add_child(player)

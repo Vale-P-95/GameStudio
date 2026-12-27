@@ -354,7 +354,7 @@ func _build_level_content() -> void:
 	horizon.name = "HighHorizon"
 	horizon.setup(CLOUD_LEVEL)
 	add_child(horizon)
-	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL)
+	horizon.add_spires(LandDressing.load_rules(FAR_PATH), CLOUD_LEVEL, look["moss_albedo"])
 	_build_decks()
 	_build_plugs()
 	_build_streams()

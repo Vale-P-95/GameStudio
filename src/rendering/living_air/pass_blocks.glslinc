@@ -1,0 +1,63 @@
+// Highest top of the fog in blocks of 8x8 cells, near level (rows 0-31) and far level (32-63):
+// a ray then skips the empty land and never misses a bank. Texel (32, 0) = highest of all; from
+// (32, 8) the near level again in 8x8 cells of 64 m, to skip in long strides.
+// With each top (r) goes the densest fog of the block (g): it tells how many looks a ray needs there.
+// Pass 0a makes the blocks, 0b (ROOF) the highest and the long strides.
+layout(set = 0, binding = 1) uniform sampler2D near_map;
+layout(set = 0, binding = 2) uniform sampler2D far_map;
+layout(set = 0, binding = 3) uniform sampler2D near_ground;
+layout(set = 0, binding = 4) uniform sampler2D far_ground;
+layout(rg32f, set = 0, binding = 5) uniform restrict image2D blocks;
+
+const float NONE = -1e6;
+
+#ifdef ROOF
+shared vec2 highest[64];
+#endif
+
+void main() {
+#ifdef ROOF
+	ivec2 cell = ivec2(gl_GlobalInvocationID.xy);
+	vec2 roof = vec2(NONE, 0.0);
+	for (int i = 0; i < 16; i++) {
+		roof = max(roof, imageLoad(blocks, cell * 4 + ivec2(i & 3, i >> 2)).rg);
+	}
+	imageStore(blocks, cell + ivec2(32, 8), vec4(roof, 0.0, 0.0));
+	// The highest of all: each point looks at its part, the first gathers them.
+	int own = int(gl_LocalInvocationIndex);
+	vec2 high = vec2(NONE, 0.0);
+	for (int i = own; i < 2048; i += 64) {
+		high = max(high, imageLoad(blocks, ivec2(i & 31, i >> 5)).rg);
+	}
+	highest[own] = high;
+	barrier();
+	if (own == 0) {
+		for (int i = 1; i < 64; i++) {
+			high = max(high, highest[i]);
+		}
+		imageStore(blocks, ivec2(32, 0), vec4(high, 0.0, 0.0));
+	}
+#else
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	if (at.x >= 32) {
+		return;
+	}
+	bool far = at.y >= 32;
+	ivec2 from = ivec2(at.x, at.y & 31) * 8;
+	vec2 top = vec2(NONE, 0.0);
+	// One cell more on every side: the maps are read with linear filtering.
+	for (int y = -1; y <= 8; y++) {
+		for (int x = -1; x <= 8; x++) {
+			ivec2 cell = (from + ivec2(x, y)) & 255;
+			vec4 air = far ? texelFetch(far_map, cell, 0) : texelFetch(near_map, cell, 0);
+			float ground = far ? texelFetch(far_ground, cell, 0).r : texelFetch(near_ground, cell, 0).r;
+			float thick = air.x + u.near_window.w - ground;
+			// The shader of the fog lifts the top over a lump by up to 1.45.
+			if (thick > 0.05 && air.y > 1e-5) {
+				top = max(top, vec2(ground + 1.45 * thick, air.y));
+			}
+		}
+	}
+	imageStore(blocks, at, vec4(top, 0.0, 0.0));
+#endif
+}

@@ -91,6 +91,15 @@ def _sh_slab_legs(mb, R, xs, ys, F, r=.082):
             for x in (xs[0], xs[-1]): log(mb, R, (x, ys[0], F-.95), (x, ys[0]+.62, F-.24), .045, wob=.12, seg=2)
             log(mb, R, (xs[0], ys[-1]+.10, .5), (xs[1], ys[-1]+.10, F-.5), .042, wob=.12); log(mb, R, (xs[-1]+.10, ys[1], .5), (xs[-1]+.10, ys[-1], F-.5), .042, wob=.12)
 def _sh_leg_boxes(xs, ys, F): return [((x-.12, y-.12, -2.), (x+.12, y+.12, F-.1)) for x in xs for y in ys]
+def _sh_landing(mb, R, x, y1, w=1.7, d=1.5, z=.12):
+    """Approdo ai piedi della scala: pedana di assi su pali corti, un palmo sopra l'acqua; a terra e' il tavolato davanti a casa. Rende la scatola."""
+    x0, x1, y0 = x-w/2, x+w/2, y1-d; planks_y(mb, R, x0, x1, y0, y1, z)
+    with tint(mb, BOAT2): [log(mb, R, (x0-.08, y, z-.15), (x1+.08, y, z-.15), .07, wob=.10) for y in (y0+.18, y1-.18)]
+    with tint(mb, _SH_POLE):
+        for sx in (x0+.12, x1-.12):
+            for y in (y0+.18, y1-.18): log(mb, R, (sx, y, -1.6), (sx, y, z-.10), .075, .07, wob=.12, seg=1, ends=(0, 0))
+        log(mb, R, (x1+.02, y0+.10, -1.6), (x1+.05, y0+.10, z+.86), .075, .065, wob=.12)                                                       # bitta: qui si lega la barca
+    wrap(mb, x1+.045, y0+.10, z+.62, .085, 3); return ((x0, y0, -.9), (x1, y1, z))
 def _srail(mb, R, a, b, h=.92, k=None):
     """Parapetto di pertiche sottili."""
     a, b = Vector(a), Vector(b); U = Vector((0, 0, h)); L = (b-a).length; k = k or max(1, round(L/1.0))
@@ -149,30 +158,30 @@ def marsh_house_small(R):
     mb = MB(); F = 3.; X, Y = 1.65, 1.6; x0, x1, y0, y1 = -2.15, 2.15, -3.0, 2.0; xs, ys = (-1.85, 0, 1.85), (-2.7, -.5, 1.7); _sh_slab_legs(mb, R, xs, ys, F); slab(mb, R, x0, x1, y0, y1, F)
     zR, low, skin = _sh_cabin(mb, R, X, Y, F, 2.05, 1.78, over=.72, end=.80, dz=.10, hatch='shut', doors=((0, 2.35),), wins=((0, .95), (1, 1.6), (3, 1.6)), col=_SH_WASH, roof=dict(sag=.30, T=.31, courses=2, lean=.24, horn=.38))
     _srail(mb, R, (x0+.1, y0+.1, F), (.35, y0+.1, F), .92, 2); _srail(mb, R, (1.25, y0+.1, F), (x1-.1, y0+.1, F), .92, 1); _srail(mb, R, (x0+.1, y0+.1, F), (x0+.1, -Y, F), .92, 1); _srail(mb, R, (x1-.1, y0+.1, F), (x1-.1, -Y, F), .92, 1)
-    ladder(mb, R, (.8, y0-.95, -.6), (.8, y0-.02, F+.85), .56); _sh_pipe(mb, R, .75, .75, F+2.7, zR+.95); _sh_lantern(mb, R, -.02, -Y-.34, F+1.78, -Y)
+    ladder(mb, R, (.8, y0-.95, .12), (.8, y0-.02, F+.85), .56); land = _sh_landing(mb, R, .8, y0-.35); _sh_pipe(mb, R, .75, .75, F+2.7, zR+.95); _sh_lantern(mb, R, -.02, -Y-.34, F+1.78, -Y)
     hung_net(mb, R, x0+.2, -.6, y0+.06, F+.88, 1.7, 1.); _sh_wallnet(mb, R, 1.42, -Y-.02, F+1.72, .34, .8)
     with put(mb, X, 0, 0, 90): _sh_wallnet(mb, R, -1.10, -.02, F+1.75, .5, .95, 2.)
     with tint(mb, _SH_POLE): log(mb, R, (-1.62, -Y-.40, F+1.80), (-.30, -Y-.40, F+1.80), .026, wob=.1); [log(mb, R, (x, -Y+.02, F+1.80), (x, -Y-.46, F+1.80), .024, wob=.06, seg=1) for x in (-1.52, -.40)]
     fishes(mb, R, (-1.45, -Y-.40, F+1.78), (-.45, -Y-.40, F+1.78), 4, .30)
     goods(mb, R, F+.01, (('barrel', -1.7, -2.45), ('basket', -1.05, -2.2), ('trap', 1.70, -2.40))); _spumpkin(mb, -.55, -2.35, F, .17); _spumpkin(mb, -.25, -2.55, F, .13, '#E0933C'); _spumpkin(mb, 1.62, -1.92, F, .15)
     reeds(mb, R, [(R.choice((-1, 1))*R.uniform(1.6, 2.6), R.uniform(-2.4, 2.2)) for _ in range(14)], 1.4)
-    return mb, [((x0, y0, F-.3), (x1, y1, F)), ((-X, -Y, F), (X, Y, zR-.4))]+_sh_leg_boxes(xs, ys, F)
+    return mb, [((x0, y0, F-.3), (x1, y1, F)), ((-X, -Y, F), (X, Y, zR-.4)), land]+_sh_leg_boxes(xs, ys, F)
 def marsh_house_gable(R):
     """Casa col gran timpano: assi argentate intere fino al colmo, porta verde acqua sotto la lanterna, ballatoio su tre lati."""
     mb = MB(); F = 3.; X, Y = 2.35, 2.0; x0, x1, y0, y1 = -3.5, 3.5, -3.35, 2.4; xs, ys = (-3.15, -1.05, 1.05, 3.15), (-3.0, -.4, 2.05); _sh_slab_legs(mb, R, xs, ys, F, .088); slab(mb, R, x0, x1, y0, y1, F)
     zR, low, skin = _sh_cabin(mb, R, X, Y, F, 2.25, 2.35, over=.74, end=.78, dz=.10, doors=((0, 2.95),), wins=((0, 1.05), (1, 1.1), (1, 2.9), (3, 1.2), (3, 2.8)), bays=(1, 2), posts=((0, 2.08),), roof=dict(sag=.38, T=.33, courses=3, lean=.32, rods=0, horn=.46))
     _srail(mb, R, (x0+.1, y0+.1, F), (-.55, y0+.1, F), .95, 3); _srail(mb, R, (.65, y0+.1, F), (x1-.1, y0+.1, F), .95, 3); [_srail(mb, R, (sg*(x1-.1), y0+.1, F), (sg*(x1-.1), y1-.2, F), .95, 5) for sg in (-1, 1)]
-    ladder(mb, R, (.05, y0-1.0, -.6), (.05, y0-.02, F+.9), .60); _sh_lantern(mb, R, 1.42, -Y-.42, F+1.86, -Y); _sh_pipe(mb, R, -1.0, .9, F+3.0, zR+.75, .12)
+    ladder(mb, R, (.05, y0-1.0, .12), (.05, y0-.02, F+.9), .60); land = _sh_landing(mb, R, .05, y0-.40); _sh_lantern(mb, R, 1.42, -Y-.42, F+1.86, -Y); _sh_pipe(mb, R, -1.0, .9, F+3.0, zR+.75, .12)
     hung_net(mb, R, x0+.3, -1.5, y0+.06, F+.92, 1.7, 2.); draped(mb, R, 2.4, y0+.1, F+.97, .7, .62, '#5E9384', '#D9D0A8')
     with tint(mb, _SH_POLE): log(mb, R, (X+.42, -1.8, F+2.0), (X+.42, 1.5, F+2.0), .030, wob=.1); [log(mb, R, (X-.02, y, F+2.0), (X+.48, y, F+2.0), .026, wob=.06, seg=1) for y in (-1.6, 1.3)]
     fishes(mb, R, (X+.42, -1.4, F+1.97), (X+.42, 1.1, F+1.97), 6, .36)
     goods(mb, R, F+.01, (('barrel', -2.0, -2.40), ('barrel', -2.95, -2.75), ('barrel', 1.98, -2.40), ('crate', 2.95, -2.3), ('basket', 2.9, -1.5), ('trap', -2.95, -.6), ('trap', -2.95, .35), ('rope', 1.4, -2.9)))
     for x, y, r in ((2.42, -2.55, .18), (2.36, -2.92, .13), (-1.45, -2.45, .16), (2.95, .2, .19), (2.92, .62, .14)): _spumpkin(mb, x, y, F, r, R.choice(('#D9772E', '#E0933C')))
     reeds(mb, R, [(R.choice((-1, 1))*R.uniform(2.6, 3.9), R.uniform(-2.8, 2.6)) for _ in range(18)], 1.5)
-    return mb, [((x0, y0, F-.3), (x1, y1, F)), ((-X, -Y, F), (X, Y, zR-.6)), ((x0, y0, F), (-.55, y0+.18, F+1)), ((.65, y0, F), (x1, y0+.18, F+1)), ((x0, y0, F), (x0+.18, y1, F+1)), ((x1-.18, y0, F), (x1, y1, F+1))]+_sh_leg_boxes(xs, ys, F)
+    return mb, [((x0, y0, F-.3), (x1, y1, F)), ((-X, -Y, F), (X, Y, zR-.6)), ((x0, y0, F), (-.55, y0+.18, F+1)), ((.65, y0, F), (x1, y0+.18, F+1)), ((x0, y0, F), (x0+.18, y1, F+1)), ((x1-.18, y0, F), (x1, y1, F+1)), land]+_sh_leg_boxes(xs, ys, F)
 def marsh_house_two(R):
     """Casa a due livelli: bottega a 1,2 m e abitazione a 3,6 m, gronda bassa sul fronte, pilastri verde acqua, colmo fermato da pertiche e corde."""
-    mb = MB(); F, F2 = 1.2, 3.62; X, Y = 2.35, 1.75; x0, x1, y0, y1 = -3.2, 3.2, -3.4, 2.1; xs, ys = (-2.9, -.95, .95, 2.9), (-3.1, -.6, 1.8); _sh_slab_legs(mb, R, xs, ys, F, .10); slab(mb, R, x0, x1, y0, y1, F); post = '#80937C'
+    mb = MB(); F, F2 = 1.2, 3.62; X, Y = 2.35, 1.75; x0, x1, y0, y1 = -3.2, 3.2, -4.3, 2.1; xs, ys = (-2.9, -.95, .95, 2.9), (-4.0, -.9, 1.8); _sh_slab_legs(mb, R, xs, ys, F, .10); slab(mb, R, x0, x1, y0, y1, F); post = '#80937C'
     _sh_walls(mb, R, X, Y, F, F2-F-.10, doors=((0, 1.15), ), wins=((0, 3.35, .80, False), (1, 1.7, .8), (3, 1.75, .8)), bays=(2, 1), wood=post); yb = -Y-1.25
     with tint(mb, _SH_POLE):
         for x in (-2.2, -.75, .75, 2.2): log(mb, R, (x, yb-.12, F2-.22), (x, Y, F2-.22), .09, wob=.12); log(mb, R, (x, -Y-.06, F2-1.0), (x, yb+.22, F2-.30), .06, wob=.14, seg=2) if abs(x) > 1 else None
@@ -181,16 +190,16 @@ def marsh_house_two(R):
     planks_y(mb, R, -X-.25, X+.25, yb, -Y+.05, F2-.06); quad(mb, [(-X, -Y, F2-.12), (X, -Y, F2-.12), (X, Y, F2-.12), (-X, Y, F2-.12)][::-1], W_NAT[1], .5)
     zR, low, skin = _sh_cabin(mb, R, X+.12, Y+.12, F2-.02, 2.42, 2.1, 'eave', over=.60, end=.62, dz=.16, hatch='lit', doors=((0, 2.5, '#A8794C'),), wins=((0, .95), (0, 3.9), (1, 1.9), (3, 1.9)), bays=(1, 1), wood=post, roof=dict(sag=.24, T=.35, courses=3, lean=.20, rods=5, horn=.36, cap=.20)); zb = F2-.05
     _srail(mb, R, (-X-.18, yb+.08, zb), (-.35, yb+.08, zb), .92, 2); _srail(mb, R, (.45, yb+.08, zb), (X+.18, yb+.08, zb), .92, 2); [_srail(mb, R, (sg*(X+.18), yb+.08, zb), (sg*(X+.18), -Y-.1, zb), .92, 1) for sg in (-1, 1)]
-    ladder(mb, R, (.05, yb-.80, F), (.05, yb-.02, zb+.85), .56); _sh_pipe(mb, R, 1.35, .75, F2+2.6, 9.62, .13); _sh_lantern(mb, R, 1.95, -Y-.36, F+1.72, -Y)
+    ladder(mb, R, (.05, yb-.62, F), (.05, yb-.02, zb+.85), .56); stair(mb, R, (-2.45, y0-2.15, -.6), (-2.45, y0+.05, F), 1.1, ()); _sh_pipe(mb, R, 1.35, .75, F2+2.6, 9.62, .13); _sh_lantern(mb, R, 1.95, -Y-.36, F+1.72, -Y)
     with put(mb, 0, 0, 0): lantern(mb, R, X+.42, -Y-.42, F2+1.62)
-    hung_net(mb, R, -X, -.6, yb+.04, zb+.88, 1.7, 3.); hung_net(mb, R, x0+.1, x0+1.0, y0+.4, F+1.5, 1.2, 5.)
-    with tint(mb, _SH_POLE): [log(mb, R, (x, y0+.4, F-.1), (x, y0+.4, F+1.65), .042, wob=.16) for x in (x0+.05, x0+1.05)]; log(mb, R, (x0-.05, y0+.4, F+1.58), (x0+1.15, y0+.4, F+1.58), .034, wob=.12)
+    hung_net(mb, R, -X, -.6, yb+.04, zb+.88, 1.7, 3.); hung_net(mb, R, x1-1.0, x1-.1, y0+.4, F+1.5, 1.2, 5.)
+    with tint(mb, _SH_POLE): [log(mb, R, (x, y0+.4, F-.1), (x, y0+.4, F+1.65), .042, wob=.16) for x in (x1-1.05, x1-.05)]; log(mb, R, (x1-1.15, y0+.4, F+1.58), (x1+.05, y0+.4, F+1.58), .034, wob=.12)
     with put(mb, -X, 0, 0, -90): _sh_wallnet(mb, R, 1.05, -.03, F+1.95, .55, 1.1, 1.)
     bunches(mb, R, (.6, yb+.5, F2-.12), (2.1, yb+.5, F2-.12), 5, ('#8C7A46', '#A98A4A', '#7E8F4E'))
     with tint(mb, _SH_POLE): log(mb, R, (.75, -Y-.36, F2+1.72), (2.35, -Y-.36, F2+1.72), .024, wob=.08); [log(mb, R, (x, -Y-.10, F2+1.72), (x, -Y-.42, F2+1.72), .022, wob=.05, seg=1) for x in (.85, 2.25)]
     bunches(mb, R, (.8, -Y-.36, F2+1.74), (1.45, -Y-.36, F2+1.74), 2, ('#A9743E', '#8C5A34')); fishes(mb, R, (1.7, -Y-.36, F2+1.70), (2.25, -Y-.36, F2+1.70), 2, .34)
-    goods(mb, R, F+.01, (('barrel', 2.75, -2.1), ('barrel', 2.80, -2.85), ('crate', 1.6, -2.75), ('basket', 1.9, -2.25), ('trap', -2.75, -2.0), ('trap', -2.7, -1.2), ('rope', -1.7, -2.9))); goods(mb, R, zb+.01, (('basket', 1.9, -2.55), ('crate', 1.25, -2.62)))
-    for x, y, z, r in ((.62, -2.15, F, .17), (.95, -2.35, F, .13), (2.35, -2.45, zb, .15), (-.72, -2.62, zb, .16)): _spumpkin(mb, x, y, z, r, R.choice(('#D9772E', '#E0933C')))
+    goods(mb, R, F+.01, (('barrel', 2.75, -2.1), ('barrel', 2.80, -2.85), ('crate', 1.75, -2.15), ('trap', -2.75, -1.35), ('rope', 1.7, -3.55))); goods(mb, R, zb+.01, (('basket', 1.9, -2.55), ('crate', 1.25, -2.62)))
+    for x, y, z, r in ((1.15, -2.02, F, .17), (1.30, -2.34, F, .13), (2.35, -2.45, zb, .15), (-.72, -2.62, zb, .16)): _spumpkin(mb, x, y, z, r, R.choice(('#D9772E', '#E0933C')))
     reeds(mb, R, [(R.choice((-1, 1))*R.uniform(2.6, 3.7), R.uniform(-3.0, 2.4)) for _ in range(16)], 1.3)
-    return mb, [((x0, y0, F-.3), (x1, y1, F)), ((-X, -Y, F), (X, Y, F2)), ((-X-.12, -Y-.12, F2), (X+.12, Y+.12, zR-.5)), ((-X-.25, yb, F2-.25), (X+.25, -Y, F2-.05))]+_sh_leg_boxes(xs, ys, F)+[((x-.12, yb+.08, F), (x+.12, yb+.32, F2-.25)) for x in (-2.38, 2.38)]
+    return mb, [((x0, y0, F-.3), (x1, y1, F)), ((-X, -Y, F), (X, Y, F2)), ((-X-.12, -Y-.12, F2), (X+.12, Y+.12, zR-.5)), ((-X-.25, yb, F2-.25), (X+.25, -Y, F2-.05)), ((-3.0, y0-2.15, -2.), (-1.9, y0, F), -.6, F)]+_sh_leg_boxes(xs, ys, F)+[((x-.12, yb+.08, F), (x+.12, yb+.32, F2-.25)) for x in (-2.38, 2.38)]
 LATE.update({'marsh_house_small': marsh_house_small, 'marsh_house_gable': marsh_house_gable, 'marsh_house_two': marsh_house_two})

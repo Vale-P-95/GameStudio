@@ -1,0 +1,101 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(rgba16f, set = 0, binding = 0) uniform restrict image2D picture;
+layout(set = 0, binding = 1) uniform sampler2D depth_map;
+layout(set = 0, binding = 2, std140) uniform View {
+	mat4 to_world;
+	vec4 eye; // w = time
+	vec4 sun; // toward it, w = strength
+	vec4 wind; // x, z, how golden the sun is 0..1, strength of the sky
+	vec4 near_window;
+	vec4 far_window;
+	vec4 wake_window;
+} view;
+layout(set = 0, binding = 3) uniform sampler2D near_map;
+layout(set = 0, binding = 4) uniform sampler2D far_map;
+layout(set = 0, binding = 5) uniform sampler2D near_ground;
+layout(set = 0, binding = 6) uniform sampler2D far_ground;
+layout(set = 0, binding = 7) uniform sampler2D wake_map;
+layout(set = 0, binding = 8) uniform sampler3D noise_map;
+layout(set = 0, binding = 9) uniform sampler2D fine_map; // 256 m around the origin
+
+#define HEAVY_NEAR near_map
+#define HEAVY_FAR far_map
+#define HEAVY_NEAR_GROUND near_ground
+#define HEAVY_FAR_GROUND far_ground
+#define HEAVY_WAKE wake_map
+#define HEAVY_NOISE noise_map
+#define HEAVY_NEAR_WINDOW view.near_window
+#define HEAVY_FAR_WINDOW view.far_window
+#define HEAVY_WAKE_WINDOW view.wake_window
+#define HEAVY_WIND view.wind.xy
+#define HEAVY_TIME view.eye.w
+//PASTE
+
+float lobe(float mu, float g) {
+	return (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * mu, 1.5);
+}
+
+// Hills, wall and house between a point and the sun, with a soft rim.
+float lit(vec3 p) {
+	float open = 1.0;
+	float t = 1.5;
+	for (int i = 0; i < 9; i++) {
+		vec3 q = p + view.sun.xyz * t;
+		vec2 uv = (q.xz + 128.0) / 256.0;
+		if (all(greaterThan(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
+			open = min(open, 0.5 + (q.y - textureLod(fine_map, uv, 0.0).y) / (0.12 * t));
+		}
+		t *= 1.6;
+	}
+	return clamp(open, 0.0, 1.0);
+}
+
+void main() {
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = imageSize(picture);
+	if (any(greaterThanEqual(at, size))) {
+		return;
+	}
+	vec2 uv = (vec2(at) + 0.5) / vec2(size);
+	float depth = texelFetch(depth_map, at, 0).r;
+	vec4 seen = view.to_world * vec4(uv * 2.0 - 1.0, max(depth, 1e-6), 1.0);
+	vec3 ray = seen.xyz / seen.w - view.eye.xyz;
+	float reach = min(length(ray), 420.0);
+	ray = normalize(ray);
+	float mu = dot(ray, view.sun.xyz);
+	float phase = mix(lobe(mu, 0.7), lobe(mu, -0.15), 0.55);
+	float grain = fract(52.9829189 * fract(dot(vec2(at), vec2(0.06711056, 0.00583715))));
+	vec3 light = vec3(0.0);
+	vec3 gold = mix(vec3(1.0, 0.92, 0.78), vec3(1.0, 0.68, 0.32), view.wind.z);
+	float through = 1.0;
+	float before = 0.0;
+	for (int i = 0; i < 128; i++) {
+		// Steps grow with distance: 128 of them are dense near the eye.
+		float far_end = reach * pow((float(i) + 1.0) / 128.0, 1.6);
+		float t = mix(before, far_end, grain);
+		float along = far_end - before;
+		before = far_end;
+		vec3 p = view.eye.xyz + ray * t;
+		HeavyColumn c = heavy_column(p.xz);
+		vec2 fog = heavy_sigma_depth(c, p);
+		float sigma = fog.x;
+		if (sigma <= 1e-5) {
+			continue;
+		}
+		float x = sigma * along;
+		float pass_by = exp(-x);
+		float shade = fog.y / max(view.sun.y, 0.08);
+		// Fog hands light on: a part comes through much deeper than one straight ray would.
+		float straight = exp(-shade) + 0.35 * exp(-0.25 * shade);
+		vec3 sunny = gold * view.sun.w * 0.62 * phase * straight * lit(p);
+		vec3 sky = vec3(0.36, 0.47, 0.68) * view.wind.w * (0.35 + 0.4 * exp(-0.35 * fog.y));
+		light += through * (1.0 - pass_by) * (sunny + sky);
+		through *= pass_by;
+		if (through < 0.01) {
+			break;
+		}
+	}
+	vec4 old = imageLoad(picture, at);
+	imageStore(picture, at, vec4(old.rgb * through + light, old.a));
+}

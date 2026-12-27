@@ -1,0 +1,372 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Pass 1, one ray for a block of SCALE x SCALE pixels. One ray, three mediums, one order: the fog is
+// walked first, only where it lies, keeping its depth step by step; the base air is then walked in
+// slices of equal light, and each slice knows how much fog stands before it. Every fog step knows the
+// air before it in closed form. So what is in front covers what is behind, for both.
+// raw_a = lit fraction, veil (light of the air that gets past the fog), surface distance, mean distance
+// raw_b = extra optical depth (fog + noise), sun on the fog, sky on the fog (as if thin), share of dust
+// NO_FOG: the way for lands and rooms without HeavyAir.
+layout(rgba16f, set = 0, binding = 5) uniform restrict writeonly image2D raw_a;
+layout(rgba16f, set = 0, binding = 6) uniform restrict writeonly image2D raw_b;
+
+const int SPANS = 6;
+const int FOG_MOST = 12;
+const float NONE = -1e6;
+
+#ifndef NO_FOG
+// Highest top of the fog around xz, in cells of 64 m or (near the eye) of 16 m.
+float block_top(vec2 xz, bool fine, out float side, out bool finer) {
+	vec2 from = xz - u.near_window.xy;
+	float rim = min(min(from.x, from.y), min(u.near_window.z - from.x, u.near_window.z - from.y));
+	float top = NONE;
+	finer = rim > 0.0;
+	fine = fine && finer;
+	side = fine ? 16.0 : 64.0;
+	if (finer) {
+		ivec2 at = fine ? ivec2(floor(xz / 16.0)) & 31 : (ivec2(floor(xz / 64.0)) & 7) + ivec2(32, 8);
+		top = texelFetch(block_map, at, 0).r;
+	}
+	// A cell of 64 m may leave the near window: then what lies past it counts too.
+	if (rim < (fine ? 32.0 : 96.0)) {
+		top = max(top, texelFetch(block_map, (ivec2(floor(xz / 64.0)) & 31) + ivec2(0, 32), 0).r);
+	}
+	return top;
+}
+
+// Stretches of the ray under the top of the fog.
+int fog_spans(vec3 eye, vec3 dir, float end, out vec2 spans[SPANS]) {
+	int count = 0;
+	float roof = texelFetch(block_map, ivec2(32, 0), 0).r;
+	if (u.fog_lobes.w < 0.5 || roof < -1e5) {
+		return 0;
+	}
+	float t = 0.0;
+	float stop = min(end, u.fog_sun.w);
+	if (eye.y > roof) {
+		t = dir.y < 0.0 ? (roof - eye.y) / dir.y : stop;
+	} else if (dir.y > 0.0) {
+		stop = min(stop, (roof - eye.y) / dir.y);
+	}
+	vec3 safe = mix(dir, vec3(1e-6), lessThan(abs(dir), vec3(1e-6)));
+	vec2 slope = 1.0 / safe.xz;
+	float coarse_until = -1.0;
+	for (int i = 0; i < 40 && t < stop; i++) {
+		vec3 p = eye + dir * (t + 0.01);
+		bool fine = t < coarse_until;
+		float side;
+		bool finer;
+		float top = block_top(p.xz, fine, side, finer);
+		vec2 wall = (floor(p.xz / side) + step(vec2(0.0), slope)) * side;
+		vec2 out_at = (wall - eye.xz) * slope;
+		float next = min(max(min(out_at.x, out_at.y), t + 0.05), stop);
+		vec2 inside = vec2(t, next);
+		float cross_at = (top - eye.y) / safe.y;
+		if (dir.y > 0.0) {
+			inside.y = min(inside.y, cross_at);
+		} else {
+			inside.x = max(inside.x, cross_at);
+		}
+		if (inside.y > inside.x) {
+			if (!fine && finer) {
+				coarse_until = next - 0.02;  // something here: look closer
+				continue;
+			}
+			if (count > 0 && inside.x - spans[count - 1].y < 0.5) {
+				spans[count - 1].y = inside.y;
+			} else if (count < SPANS) {
+				spans[count++] = inside;
+			} else {
+				spans[SPANS - 1].y = inside.y;
+			}
+		}
+		t = next;
+	}
+	return count;
+}
+
+float span_distance(vec2 spans[SPANS], int count, float s) {
+	for (int i = 0; i < count; i++) {
+		float wide = spans[i].y - spans[i].x;
+		if (s <= wide || i + 1 == count) {
+			return min(spans[i].x + s, spans[i].y);
+		}
+		s -= wide;
+	}
+	return 0.0;
+}
+#endif
+
+vec3 ray_at(vec2 pixel) {
+	return normalize(mat3(u.cam) * view_ray(pixel / u.sizes.xy, u.lens.xy));
+}
+
+// `scene_lit` as the mean of the four texels around, in one read: the shadow of leaves and twigs comes
+// out as the gray it is from here, not as black or white by chance. The judge keeps the hard one.
+float scene_soft(vec3 p) {
+	float z = dot(p - u.cam[3].xyz, -u.cam[2].xyz);
+	if (z >= u.splits.w) {
+		return 1.0;
+	}
+	int i = z < u.splits.x ? 0 : z < u.splits.y ? 1 : z < u.splits.z ? 2 : 3;
+	vec3 at = (u.shadow[i] * vec4(p, 1.0)).xyz;
+	vec4 four = textureGather(shadow_atlas, at.xy, 0);
+	float lit = dot(vec4(greaterThanEqual(vec4(at.z + 0.0004), four)), vec4(0.25));
+	return mix(lit, 1.0, smoothstep(0.85, 1.0, z / u.splits.w));
+}
+
+// Clouds are soft: a read serves a stretch of ray as long as their blur is wide, and is taken in the
+// middle of it. `t` only grows, but for the first look of a new walk (`cloud_until` back to 0).
+vec3 ray_dir;
+float cloud_until = 0.0;
+float cloud_open = 1.0;
+float cloud_near(vec3 p, float t, float extra) {
+	if (t >= cloud_until) {
+		float reach = clamp((u.cloud.x - p.y) * u.cloud.z / max(u.sunward.y, 0.1), 2.0, 4.0);
+		cloud_until = t + reach;
+		cloud_open = cloud_through(p + ray_dir * reach * 0.5, extra);
+	}
+	return cloud_open;
+}
+
+// Eddies too: the slices are shorter than they are.
+float eddy_at = -1e9;
+float eddy = 0.0;
+float eddy_near(vec3 p, float t) {
+	if (abs(t - eddy_at) > 0.6 * u.high_albedo.w) {
+		eddy_at = t;
+		eddy = air_noise(p);
+	}
+	return eddy;
+}
+
+// Depth reached by a walk at distance t: `i` only goes forward.
+#define WALKED(AT, TAU, MANY, T, I) \
+	(I < MANY ? mix(TAU[I], TAU[I + 1], clamp((T - AT[I]) / max(AT[I + 1] - AT[I], 1e-4), 0.0, 1.0)) \
+			: TAU[MANY])
+
+void main() {
+	ivec2 texel = ivec2(gl_GlobalInvocationID.xy);
+#ifdef PUFFS
+	if (gl_LocalInvocationIndex == 0u) {
+		vec2 corner = vec2(gl_WorkGroupID.xy) * 8.0 * float(SCALE);
+		vec3 axis = ray_at(corner + 4.0 * float(SCALE));
+		float cosine = 1.0;
+		for (int i = 0; i < 4; i++) {
+			vec2 to = vec2(i & 1, i >> 1) * 8.0 * float(SCALE);
+			cosine = min(cosine, dot(axis, ray_at(corner + to)));
+		}
+		puff_group(u.cam[3].xyz, axis, cosine);
+	}
+	barrier();
+#endif
+	if (any(greaterThanEqual(texel, imageSize(raw_a)))) {
+		return;
+	}
+	// The pixel of this ray: every one of the block in turn; across an edge the nearest or the
+	// farthest, in a checkerboard, so both sides are seen every frame.
+	ivec2 near_at;
+	ivec2 far_at;
+	vec2 depths = block_depths(depth_map, texel * SCALE, SCALE, near_at, far_at);
+	ivec2 pixel = texel * SCALE + turn_place(SCALE);
+	float depth;
+	if (depths_differ(depths)) {
+		bool nearest = ((texel.x + texel.y) & 1) == 0;
+		pixel = nearest ? near_at : far_at;
+		depth = nearest ? depths.x : depths.y;
+	} else {
+		depth = texelFetch(depth_map, min(pixel, ivec2(u.sizes.xy) - 1), 0).r;
+	}
+	vec3 v = view_ray((vec2(pixel) + 0.5) / u.sizes.xy, u.lens.xy);
+	vec3 eye = u.cam[3].xyz;
+	vec3 dir = normalize(mat3(u.cam) * v);
+	float end = ray_distance(depth, length(v));
+	ray_dir = dir;
+	// Blue noise in space, golden ratio in time.
+	float blue = texelFetch(blue_map, texel & 63, 0).r;
+	float jitter = fract(blue + 0.61803398875 * mod(u.past.z, 64.0) + 0.5 / 256.0);
+	float jitter_fog = fract(jitter + 0.5);
+	AirLayer low = air_layer(u.low, eye.y - u.low_ext.w, dir.y);
+	AirLayer high = air_layer(u.high, eye.y - u.low_ext.w, dir.y);
+
+	float sunny = 0.0;
+	float skyward = 0.0;
+	float dusty = 0.0;
+	float seen_from = 0.0;
+	float seen_sum = 0.0;
+	float fog = 0.0;
+
+#ifdef PUFFS
+	// Puffs: what each step holds. Their light waits for the fog in front of them.
+	float puff_t[PUFF_MOST + 1];
+	float puff_tau[PUFF_MOST + 1];
+	vec4 puff_light[PUFF_MOST];  // depth of the step, sun, sky, dust
+	int puffs = 0;
+	vec2 own;
+	puff_t[0] = 0.0;
+	puff_tau[0] = 0.0;
+	if (puff_span(eye, dir, end, own)) {
+		puffs = PUFF_MOST;
+		puff_t[0] = own.x;
+		float bounced = 0.0795775 / air_phase(dot(dir, u.sunward.xyz), u.fog_lobes.x, u.fog_lobes.y, u.fog_lobes.z);
+		float wide = (own.y - own.x) / float(PUFF_MOST);
+		for (int i = 0; i < PUFF_MOST; i++) {
+			float t = own.x + (float(i) + jitter) * wide;
+			vec3 p = eye + dir * t;
+			vec3 left;
+			vec4 puff = puff_air(p, left);
+			float open = puff.a > 1e-5 ? scene_soft(p) * cloud_near(p, t, 0.0) * sun_left(p.y) * canopy_through(p, t) : 0.0;
+			float warm = clamp((1.0 - puff.b) / max(1.0 - u.dust.b, 1e-3), 0.0, 1.0);
+			puff_light[i] = vec4(puff.a * wide, (left.x + left.y * bounced) * open, left.z, warm);
+			puff_t[i + 1] = own.x + float(i + 1) * wide;
+			puff_tau[i + 1] = puff_tau[i] + puff.a * wide;
+		}
+		cloud_until = 0.0;
+	}
+#define PUFFS_BEFORE(T, I) WALKED(puff_t, puff_tau, puffs, T, I)
+#else
+#define PUFFS_BEFORE(T, I) 0.0
+#endif
+
+	int steps = 0;
+#ifndef NO_FOG
+	vec2 spans[SPANS];
+	int count = fog_spans(eye, dir, end, spans);
+	float whole = 0.0;
+	for (int i = 0; i < count; i++) {
+		whole += spans[i].y - spans[i].x;
+	}
+	float fog_t[FOG_MOST + 1];
+	float fog_tau[FOG_MOST + 1];
+	fog_t[0] = end;
+	fog_tau[0] = 0.0;
+	if (whole > 0.0) {
+		steps = clamp(int(ceil(whole / u.shade.w)), 2, min(int(u.lit.w), FOG_MOST));
+		fog_t[0] = spans[0].x;
+		float before = 0.0;
+		int q = 0;
+		HeavyColumn column;
+		vec2 column_at = vec2(1e9);
+		for (int i = 0; i < steps; i++) {
+			// Short steps where the fog begins: there it hides the rest.
+			float part = float(i + 1) / float(steps);
+			float after = whole * part * sqrt(part);
+			float t = span_distance(spans, count, mix(before, after, jitter_fog));
+			vec3 p = eye + dir * t;
+			// Points within half a cell of the maps share what does not change with height.
+			if (distance(p.xz, column_at) > 1.0 + 0.01 * t) {
+				column = heavy_column(p.xz);
+				column_at = p.xz;
+			}
+			vec3 here = fog_in(column, p);
+			here.x *= fog_grown(t);
+			if (here.x > 1e-5) {
+				float x = here.x * (after - before);
+#ifdef PUFFS
+				while (q < puffs && puff_t[q + 1] < t) {
+					q++;
+				}
+#endif
+				float ahead = air_layer_tau(low, t) + air_layer_tau(high, t) + PUFFS_BEFORE(t, q);
+				float w = exp(-ahead - fog) * x * air_expm1_over(x);
+				// Shadows change faster than the fog: two looks at them in each step.
+				float other = span_distance(spans, count, mix(before, after, fract(jitter_fog + 0.5)));
+				float open = 0.5 * (scene_soft(p) + scene_soft(eye + dir * other));
+				open *= cloud_near(p, t, 0.08 * (after - before)) * sun_left(p.y) * canopy_through(p, t);
+				sunny += w * here.y * open;
+				skyward += w * here.z;
+				seen_from += w * t;
+				seen_sum += w;
+				fog += x;
+			}
+			before = after;
+			fog_t[i + 1] = span_distance(spans, count, after);
+			fog_tau[i + 1] = fog;
+			if (fog > 4.5) {
+				steps = i + 1;  // what is behind sends less than a hundredth
+			}
+		}
+	}
+	cloud_until = 0.0;
+#define FOG_BEFORE(T, I) WALKED(fog_t, fog_tau, steps, T, I)
+#else
+#define FOG_BEFORE(T, I) 0.0
+#endif
+
+#ifdef PUFFS
+	for (int i = 0, q = 0; i < puffs; i++) {
+		float t = 0.5 * (puff_t[i] + puff_t[i + 1]);
+#ifndef NO_FOG
+		while (q < steps && fog_t[q + 1] < t) {
+			q++;
+		}
+#endif
+		vec4 held = puff_light[i];
+		float ahead = air_layer_tau(low, t) + air_layer_tau(high, t) + puff_tau[i] + FOG_BEFORE(t, q);
+		float w = exp(-ahead) * held.x * air_expm1_over(held.x);
+		sunny += w * held.y;
+		skyward += w * held.z;
+		dusty += w * held.w;
+		seen_from += w * t;
+		seen_sum += w;
+	}
+	dusty /= max(seen_sum, 1e-6);
+	fog += puff_tau[puffs];
+#endif
+
+	// Base air, in slices of equal light.
+	slices_begin(low, high, end);
+	float total = slice_total;
+	float lit = 1.0;
+	float veil = 1.0;
+	float extra = fog;
+	if (slice_share > 1e-4) {
+		int n = int(u.sun.w);
+		int j = 0;
+		int q = 0;
+		float real = 0.0;
+		float sum_w = 0.0;
+		float sum_seen = 0.0;
+		float sum_v = 0.0;
+		for (int i = 0; i < n; i++) {
+			AirSlice s = slice_next(i, n, jitter);
+			float t = s.t;
+			float thick = s.thick;
+			vec3 p = eye + dir * t;
+			// Eddies smaller than the slice average out.
+			float rough = u.low_albedo.w * clamp(u.high_albedo.w / max(s.metres, 1e-3), 0.0, 1.0) * s.mist;
+			if (rough > 0.03) {
+				thick *= 1.0 + rough * eddy_near(p, t);
+			}
+#ifndef NO_FOG
+			while (j < steps && fog_t[j + 1] < t) {
+				j++;
+			}
+#endif
+#ifdef PUFFS
+			while (q < puffs && puff_t[q + 1] < t) {
+				q++;
+			}
+#endif
+			float w = exp(-real - FOG_BEFORE(t, j) - PUFFS_BEFORE(t, q)) * thick * air_expm1_over(thick);
+			if (w > 0.02 * slice_share / float(n)) {
+				sum_v += w * scene_soft(p) * cloud_near(p, t, 0.08 * s.metres) * sun_left(p.y) * canopy_through(p, t);
+				sum_seen += w;
+			}
+			sum_w += w;
+			seen_from += w * t;
+			real += thick;
+		}
+		lit = sum_v / max(sum_seen, 1e-6);
+		veil = sum_w / (total * air_expm1_over(total));
+		extra = fog + real - total;
+		seen_sum += sum_w;
+	}
+	// The light of the fog goes out as if the fog were thin; the full resolution bends it with the mean
+	// depth. Bending each ray instead would make thick fog too dark: rays differ, exp is not straight.
+	float thin = 1.0 / air_expm1_over(max(extra, 0.0));
+	sunny *= thin;
+	skyward *= thin;
+	float mean_t = seen_sum > 1e-5 ? seen_from / seen_sum : end;
+	imageStore(raw_a, texel, vec4(lit, veil, end, mean_t));
+	imageStore(raw_b, texel, vec4(extra, sunny, skyward, dusty));
+}

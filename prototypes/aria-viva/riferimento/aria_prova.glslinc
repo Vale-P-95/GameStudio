@@ -1,0 +1,36 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Analytic air to try the reference with: no texture, no clock, the same numbers on every run.
+// Same three functions as the contract. Metres, extinction in 1/m.
+
+// Thin haze that fades with height, plus a heavy bank in the valley with a wavy top.
+float heavy_sigma(vec3 p) {
+	float haze = 0.0045 * exp(-max(p.y + 6.0, 0.0) / 22.0);
+	float top = -1.0 + 1.3 * sin(p.x * 0.13 + 0.7) * sin(p.z * 0.11) + 0.5 * sin(p.x * 0.31 - p.z * 0.23);
+	float bank = 0.03 * (1.0 - smoothstep(-1.2, 1.8, p.y - top));
+	return haze + bank;
+}
+
+// Wide soft cloud shadow that slides down along the sun, so it is the same all along a sun ray.
+float sun_through(vec3 p) {
+	vec2 q = p.xz - SUNWARD.xz * (p.y / max(SUNWARD.y, 0.05));
+	float s = sin(q.x * 0.021 + 1.1) * sin(q.y * 0.017 + 0.9);
+	return mix(0.35, 1.0, smoothstep(-0.55, 0.05, s));
+}
+
+// Warm dust in the room of the house and one white puff over the stream: (tint, extinction).
+vec4 local_air(vec3 p) {
+	vec3 away = abs(p - vec3(0.0, 3.4, 0.0)) - vec3(4.3, 2.1, 3.8);
+	float dust = max(away.x, max(away.y, away.z)) < 0.0 ? 0.06 : 0.0;
+	vec3 r = (p - vec3(-22.0, 1.5, 0.0)) / vec3(5.0, 3.0, 5.0);
+	float puff = 0.12 * exp(-2.0 * dot(r, r));
+	float sum = dust + puff;
+	vec3 tint = sum > 1e-7 ? (vec3(1.0, 0.86, 0.66) * dust + vec3(1.0) * puff) / sum : vec3(1.0);
+	return vec4(tint, sum);
+}
+
+// Optional fourth function: the share of the sky that gets here. Under a roof most of it is shut out.
+#define HAS_SKY_THROUGH
+float sky_through(vec3 p) {
+	vec3 away = abs(p - vec3(0.0, 3.4, 0.0)) - vec3(4.5, 2.4, 4.0);
+	return max(away.x, max(away.y, away.z)) < 0.0 ? 0.2 : 1.0;
+}

@@ -4057,14 +4057,6 @@
    "y": 12.8
   },
   {
-   "k": "hold_archive_ladder",
-   "x": -21.38,
-   "z": -14.2,
-   "yaw": 90,
-   "zone": "city",
-   "y": 12.8
-  },
-  {
    "k": "hold_scaffold_b",
    "x": -21.38,
    "z": -19.0,
@@ -4089,14 +4081,6 @@
    "y": 12.8
   },
   {
-   "k": "hold_archive_ladder",
-   "x": -21.38,
-   "z": 3.4,
-   "yaw": 90,
-   "zone": "city",
-   "y": 12.8
-  },
-  {
    "k": "hold_bales_b",
    "x": 24.38,
    "z": 2.6,
@@ -4108,14 +4092,6 @@
    "k": "hold_scaffold_b",
    "x": 24.38,
    "z": -3.6,
-   "yaw": -90,
-   "zone": "city",
-   "y": 12.8
-  },
-  {
-   "k": "hold_archive_ladder",
-   "x": 24.38,
-   "z": -10.4,
    "yaw": -90,
    "zone": "city",
    "y": 12.8

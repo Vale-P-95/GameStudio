@@ -39,7 +39,8 @@ const BEFORE_EYES := 0.6
 ## A clue never comes out of nothing under Wren's eyes: this far (m), or behind their back.
 const UNSEEN := 26.0
 const VISIBLE_TO := 70.0
-## The light that falls on the pressed grass, through the only gap of the crowns.
+## The light that falls on the pressed grass, through the only gap of the crowns: how it leans
+## until follow_sun() gives it the sun of the land.
 const SUNBEAM := Vector3(0.35, -1.0, 0.2)
 const SUNBEAM_HEIGHT := 30.0
 const SUNBEAM_COLOR := Color(1.0, 0.82, 0.48)
@@ -51,6 +52,7 @@ var shown := 0
 var _things: Array[Node3D] = []
 var _looked := 0.0
 var _catalog: BestiaryCatalog
+var _sunbeam: LightShafts
 
 
 ## Discs of ground kept free of trees and tall grass: x, z, radius.
@@ -80,7 +82,7 @@ static func create(ground: Callable, from: Vector2) -> LeshyClues:
 		if clue["key"] == &"no_shadow_mark":
 			_lay_on_slope(thing, place, ground)
 			# Pressed in full sun: whoever lay here should have thrown a shadow.
-			StorybookAtmosphere.build_light_shafts(
+			clues._sunbeam = StorybookAtmosphere.build_light_shafts(
 				thing, PackedVector3Array([Vector3.ZERO]), SUNBEAM, SUNBEAM_HEIGHT, SUNBEAM_COLOR
 			)
 		place.add_child(thing)
@@ -88,6 +90,11 @@ static func create(ground: Callable, from: Vector2) -> LeshyClues:
 		clues.add_child(place)
 	clues._catalog = load(CATALOG)
 	return clues
+
+
+## The sunbeam leans with the sun of the land from now on.
+func follow_sun(sun: DirectionalLight3D) -> void:
+	_sunbeam.sun = sun
 
 
 ## True once Wren has read clue number `index`.
