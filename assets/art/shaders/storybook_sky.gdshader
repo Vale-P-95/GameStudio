@@ -16,7 +16,10 @@ uniform float horizon_curve : hint_range(0.1, 4.0) = 0.7;
 uniform vec3 sun_glow_color : source_color = vec3(1.0, 0.85, 0.66);
 uniform float sun_glow_size : hint_range(0.0, 1.0) = 0.35;
 uniform float sun_glow_strength : hint_range(0.0, 2.0) = 0.6;
-uniform float sun_disc_size : hint_range(0.0, 0.1) = 0.005;
+// Radius of the sun and of the moon as one minus its cosine: 0.00044 is 1.7 degrees, three times
+// the true ones, as in the painted boards.
+uniform float sun_disc_size : hint_range(0.0, 0.1) = 0.00044;
+uniform float moon_disc_size : hint_range(0.0, 0.1) = 0.0008;
 
 uniform sampler2D cloud_noise : filter_linear_mipmap, repeat_enable;
 uniform vec3 cloud_light_color : source_color = vec3(0.98, 0.94, 0.86);
@@ -73,8 +76,8 @@ uniform float range_haze : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 haze_color : source_color = vec3(0.4, 0.5, 0.55);
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
-// How much larger than the sun's disc the moon is drawn (1 = the same).
-uniform float moon_size : hint_range(1.0, 8.0) = 1.0;
+// How much wider the disc of a land with a great moon covers (area, 1 = the common moon).
+uniform float moon_size : hint_range(1.0, 16.0) = 1.0;
 uniform float star_density : hint_range(0.0, 0.1) = 0.032;
 
 // `wind` is the direction on the ground. Minus: the pattern then travels downwind.
@@ -237,8 +240,26 @@ vec4 far_range(vec3 dir, vec3 sun_dir, float closed) {
 	return vec4(colour * cover, cover);
 }
 
+// How far `dir` is from the light (radians), measured on the screen: `dx` and `dy` are the steps of
+// `dir` from one pixel to the next. A wide lens draws a round thing as an egg near the edges of the
+// picture; measured this way sun and moon stay round everywhere. Good within some ten degrees.
+float round_distance(vec3 dir, vec3 to_light, vec3 dx, vec3 dy) {
+	vec3 away = to_light - dir;
+	float xx = dot(dx, dx);
+	float xy = dot(dx, dy);
+	float yy = dot(dy, dy);
+	float det = max(xx * yy - xy * xy, 1e-20);
+	float along = dot(dx, away);
+	float across = dot(dy, away);
+	vec2 pixels = vec2(yy * along - xy * across, xx * across - xy * along) / det;
+	float widest = 0.5 * (xx + yy) + sqrt(0.25 * (xx - yy) * (xx - yy) + xy * xy);
+	return length(pixels) * sqrt(widest);
+}
+
 void sky() {
 	vec3 dir = EYEDIR;
+	vec3 dx = dFdx(dir);
+	vec3 dy = dFdy(dir);
 	float up = clamp(dir.y, 0.0, 1.0);
 	vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
 	col = mix(col, ground_color, smoothstep(0.0, -ground_drop, dir.y));
@@ -291,25 +312,39 @@ void sky() {
 		col = col * (1.0 - land.a) + land.rgb;
 		veil = max(veil, land.a * 1.18);
 	}
-	if (LIGHT0_ENABLED && dir.y > -0.02) {
-		float disc_size = sun_disc_size * mix(1.0, moon_size, night_amount);
-		float disc = smoothstep(1.0 - disc_size, 1.0 - disc_size * 0.8, sun_dot);
+	// Beyond some 37 degrees nothing of what follows is left to see.
+	if (LIGHT0_ENABLED && dir.y > -0.02 && sun_dot > 0.8) {
+		vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
+		vec3 lift = cross(side, sun_dir);
+		vec2 off = vec2(dot(dir, side), dot(dir, lift));
+		float disc_size = mix(sun_disc_size, moon_disc_size * moon_size, night_amount);
+		float round_dot = sun_dot;
+		if (!AT_CUBEMAP_PASS && sun_dot > 0.97) {
+			round_dot = cos(min(round_distance(dir, sun_dir, dx, dy), 1.5));
+			round_dot = mix(sun_dot, round_dot, smoothstep(0.97, 0.99, sun_dot));
+		}
+		float disc = smoothstep(1.0 - disc_size, 1.0 - disc_size * 0.8, round_dot);
+		// The disc keeps a breath of the colour of the hour, or it clips to a flat acid yellow.
+		vec3 fire = mix(vec3(1.0, 0.97, 0.90), sun_glow_color / max(sun_glow_color.r, 0.01), 0.45);
 		// By night the same light is the moon: a paler, sharper disc.
-		vec3 disc_color = mix(sun_glow_color * 2.2, vec3(0.93, 0.95, 1.0), night_amount);
+		vec3 disc_color = mix(fire * 1.7, vec3(0.93, 0.95, 1.0), night_amount);
+		if (night_amount > 0.0 && disc > 0.0) {
+			// The moon shows its seas, as large as its disc allows.
+			float seas = textureLod(cloud_noise, off * 5.0 / sqrt(moon_size) + 0.37, 0.0).r;
+			disc_color *= mix(1.0, 0.74 + 0.36 * smoothstep(0.3, 0.65, seas), night_amount);
+		}
 		if (moon_size > 1.0 && night_amount > 0.0) {
-			// A large moon shows its seas, and wears a soft halo.
-			float seas = texture(cloud_noise, dir.xy * 5.5).r;
-			disc_color *= mix(1.0, 0.72 + 0.38 * smoothstep(0.3, 0.65, seas), night_amount);
+			// A large one wears a soft halo.
 			col += vec3(0.42, 0.55, 0.85) * pow(sun_dot, 120.0) * 0.28 * night_amount;
 		}
 		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35) * (1.0 - veil * 0.85));
 		// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
 		float day = 1.0 - night_amount;
-		vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
-		vec3 lift = cross(side, sun_dir);
-		float angle = atan(dot(dir, lift), dot(dir, side));
+		float angle = atan(off.y, off.x);
 		float rays = 0.5 + 0.5 * sin(angle * 11.0 + sin(angle * 5.0) * 2.0);
-		col += sun_glow_color * (pow(sun_dot, 300.0) * 0.9 + pow(sun_dot, 28.0) * rays * 0.14) * day * (1.0 - veil * 0.7);
+		vec3 corona = fire * pow(round_dot, 1400.0) * 0.7;
+		corona += sun_glow_color * (pow(sun_dot, 180.0) * 0.22 + pow(sun_dot, 28.0) * rays * 0.14);
+		col += corona * day * (1.0 - veil * 0.7);
 	}
 	COLOR = col;
 }
