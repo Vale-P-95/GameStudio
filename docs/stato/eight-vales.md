@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Dietro le cascate (27/12):** nella fascia bagnata il prato lascia posto all'ardesia, senza più riquadri d'erba dietro il velo d'acqua (`_slate_behind_the_falls`), e accanto all'acqua il terreno arretra di un metro e non buca più la parete di roccia (`_hollow_beside_the_falls`); nessun pezzo in più.
 - **Scale e sassi (27/12):** lastre, gradini, lastricati, sassi da guado, massi, cippi e tumuli hanno una pietra propria a lastroni al posto della superficie dei muri (`loose_stone.py`, `SLABS` in `kit_library.gd`): niente più muretti disegnati su un gradino, toppe color asse nelle fughe, massi blu notte.
 - **Collaudo a piedi (26/12):** le aiuole del tè ora fermano Wren, l'arco fasciato sta sul piano fra le due scarpate invece che sul bordo, la cassa del ponte rosso non sfiora più il sentiero.
 - **Superfici con volume (26/12):** intonaco avorio e pietra di campo; pareti di ardesia, muretti e sassi con strati veri, fango delle risaie. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).

@@ -35,20 +35,12 @@ const KNOLL_ROCK := 0.75
 ## drawn finer than on the great slopes (percent, as Terrain3D counts it).
 const KNOLL_TONES: Array[Color] = [Color(0.64, 0.66, 0.78), Color(0.90, 0.91, 1.0)]
 const KNOLL_SCALE := -60.0
-## The plugin takes the texture of a steep side along the smoothed slope of each point. On a small
-## knoll the ground really faces elsewhere and the texture smears into stripes: there the side comes
-## from the triangle itself, and a flat top keeps the view from above. On a sharp crest the
-## smoothed normal looks up while both faces fall away: those are seen from the side too.
-const SIDE_TEST := "if (i_normal.y <= side_view) {"
-const SIDE_TEST_BY_FACE := """vec3 face = cross(base_ddy, base_ddx);
-	face = normalize(face + vec3(0.0, 1e-9, 0.0));
-	face *= face.y < 0.0 ? -1.0 : 1.0;
-	if (face.y < side_view || (i_normal.y <= side_view && face.y < 0.88)) {"""
-const SIDE_WAY := "round(normalize(-i_normal.xz) * 1.3065629648763765);"
-const SIDE_WAY_BY_FACE := """round(normalize(
-				i_normal.y > side_view || dot(normalize(i_normal.xz), normalize(face.xz)) < 0.8
-				? -face.xz : -i_normal.xz)
-				* 1.3065629648763765);"""
+## How far from the lip of a fall its spray keeps the rock bare (m), and from which drop to the next
+## metre of ground: the flat shelves keep their turf.
+const SPRAY_REACH := 7.0
+const SPRAY_DROP := 0.7
+## Half the width of the hewn wall behind a fall (m).
+const FALL_WALL := 4.0
 const GRAIN := 0.1
 const GROUND_NORMAL_DEPTH := 0.9
 const THEME := "res://audio/music/mus_eight_vales_theme_01.ogg"
@@ -170,11 +162,34 @@ func _build_terrain() -> void:
 		asset.detiling_shift = 0.0
 	# The grain of the old photographic ground would cover the painted strokes.
 	terrain.material.set_shader_param("detail_strength", GRAIN)
-	var shader := terrain.material.shader_override
-	if shader != null and shader.code.contains(SIDE_TEST) and shader.code.contains(SIDE_WAY):
-		shader.code = shader.code.replace(SIDE_TEST, SIDE_TEST_BY_FACE).replace(
-			SIDE_WAY, SIDE_WAY_BY_FACE
-		)
+	TerrainQuality.sides_by_face(terrain)
+	_hollow_beside_the_falls()
+
+
+## The hewn wall behind a fall stands a metre behind the ground on both sides of the water, and the
+## squares of the ground came out through it: there the cliff steps back one metre. Under the water
+## nothing moves, or the stream would fall too soon.
+func _hollow_beside_the_falls() -> void:
+	for fall: Dictionary in layout.data["falls"]:
+		var half := float(fall["width"]) * 0.5
+		var middle := (float(fall["top"]) + float(fall["foot"])) * 0.5
+		var x := roundf(float(fall["x"]) - FALL_WALL)
+		while x <= float(fall["x"]) + FALL_WALL:
+			if absf(x - float(fall["x"])) > half:
+				_step_back(x, float(fall["z"]), middle)
+			x += 1.0
+	terrain.data.update_maps(Terrain3DRegion.TYPE_HEIGHT)
+
+
+## Lowers to the foot the last point above `middle` of the column `x`, near the lip at `z`.
+func _step_back(x: float, z: float, middle: float) -> void:
+	for ahead: int in [2, 1, 0, -1, -2]:
+		var row := z + ahead
+		if height_at(x, row) > middle:
+			var foot := height_at(x, row + 2.0)
+			terrain.data.set_height(Vector3(x, 0.0, row), foot)
+			terrain.data.set_height(Vector3(x, 0.0, row + 1.0), foot)
+			return
 
 
 func _make_terrain_assets() -> Terrain3DAssets:
@@ -206,6 +221,7 @@ func _paint_ground() -> void:
 	ground.paint_paths()
 	_turf_on_the_steep_sides()
 	_turf_behind_the_walls()
+	_slate_behind_the_falls()
 	_slate_on_the_knoll()
 	for spot: Array in data["paved"]:
 		var at := [spot[0], spot[1]]
@@ -242,6 +258,20 @@ func _turf_behind_the_walls() -> void:
 			for z in range(int(area[2]), int(area[3]) + 1):
 				if _slope_at(Vector2(x, z)) > WALL_SLOPE:
 					_lay_turf(Vector2(x, z))
+
+
+## Beside and behind a fall the spray leaves bare slate. The steps there are so tall that one square
+## of ground covers metres of height: turf and rock by turns drew a chessboard on the cliff.
+func _slate_behind_the_falls() -> void:
+	for fall: Dictionary in layout.data["falls"]:
+		var lip := Vector2(float(fall["x"]), float(fall["z"]))
+		var reach := Vector2(float(fall["width"]) * 0.5, 0.0) + Vector2.ONE * SPRAY_REACH
+		for x in range(int(lip.x - reach.x), int(lip.x + reach.x) + 1):
+			for z in range(int(lip.y - reach.y), int(lip.y + reach.y) + 1):
+				if _drop_at(Vector2(x, z)) > SPRAY_DROP:
+					_lay(Vector2(x, z), LAYER_SLATE, 0.0)
+					terrain.data.set_color(Vector3(x, 0.0, z), KNOLL_TONES[0])
+					terrain.data.set_control_scale(Vector3(x, 0.0, z), KNOLL_SCALE)
 
 
 ## The knoll is the same rock as the wall that wraps it: slate on every side that falls away, turf
