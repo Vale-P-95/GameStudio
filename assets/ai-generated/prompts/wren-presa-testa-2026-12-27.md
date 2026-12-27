@@ -77,3 +77,14 @@ Bottom right: exact right profile, ninety degrees, nose pointing right.
 
 Neutral relaxed expression, mouth closed, eyes open. Orthographic look with a very long lens, no perspective distortion, head upright in all four. Flat even light from every side, no cast shadows, no bright highlights on skin, matte true colours, pores and freckles sharp. No text, no letters, no numbers, no lines, no logos, no watermark, no outlines, no accessories.
 ```
+
+## Risultati
+
+Valerio approva la spesa alle 20:10 UTC («ok» a tutte e due). Pagina della presa: https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U.
+
+| Immagine | Job | Crediti | Esito |
+|---|---|---|---|
+| Presa a una mano | `58e78e2d-7960-497e-a759-6c5d2e9a319f` | 2 | sei riquadri fedeli alla guida |
+| Presa a due mani | `bdfe4cf6-4536-417e-ab08-8348980b87a2` | 2 | cinque riquadri buoni; il colpo è sbagliato (un solo avambraccio, bracciale a destra, lama corta) |
+| Viste rasate | `74e0e8e1-9998-4da8-800c-8d831da07e58` | 3,25 | stesso volto, quattro viste pulite; profili più piccoli del 4,5%, corretti nel ritaglio |
+| Base 3D della testa | `0cafdb14-b0fd-4660-b092-aad98e95399d` | 22 | `hunyuan3d_v3_1_image_to_3d`, 500.000 facce, PBR; viste in `assets/art/concept/wren/testa-calco/` |

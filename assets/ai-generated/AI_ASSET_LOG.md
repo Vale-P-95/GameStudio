@@ -928,3 +928,5 @@ Tavole definitive di Wren: 8 tavole (`gpt_image_2_6` sette, `muse_image_2_0` una
 Terza serie di tavole del porto e presa sulla spada: 4 (`gpt_image_2_6`) e 2 (`muse_image_2_0`), 11 crediti, saldo 109,42. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-porto-narrows-3-2026-12-27.md](prompts/tavole-porto-narrows-3-2026-12-27.md).
 
 Wren in movimento: 3 (`gpt_image_2_6`) e 1 (`muse_image_2_0`), 10 crediti, saldo 99,42. In attesa del parere di Valerio. Prompt e job: [prompts/wren-movimento-2026-12-27.md](prompts/wren-movimento-2026-12-27.md).
+
+Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della testa di Wren (`gpt_image_2_6`, 3,25) e base 3D della testa (`hunyuan3d_v3_1_image_to_3d`, 22). Prompt, job ed esito: [prompts/wren-presa-testa-2026-12-27.md](prompts/wren-presa-testa-2026-12-27.md).

@@ -332,6 +332,7 @@ Richiesta di Valerio. Sedici idee numerate (creature, personaggi, ambienti, ogge
 | --- | --- | --- | --- | --- | --- | --- |
 | I-162 | Spiriti e piccoli popoli nuovi accanto a fate e leprecauno | Folklore europeo e giapponese (vedi fonti) | La regola della sola magia d'inchiostro resta, se Valerio conferma: oggetti come doni concreti, luoghi curati dalle creature | Bestiario, Narrativa, Level design, Meccaniche | Alta | accettata in parte (Valerio, 23/12/2026): in produzione 209, 210, 212, 213, 214, 216; scartate 208, 211, 215, 217 |
 | I-163 | Pennellata d'inchiostro sulle parti veloci durante i colpi | Smear frames dell'animazione disegnata (conoscenza generale) | Seconda copia della mesh tirata indietro, del colore della creatura che asciuga in seppia. Provata nel prototipo `prototypes/anim_viva` | Animazione, Technical art | Media | scartata (Valerio, 25/12/2026): si legge come una macchia nera che si sposta sul corpo |
+| I-164 | Il giocatore sceglie la visuale dalle opzioni | Valerio, 27/12/2026 | Voce «Visuale» con Proposta, Vicina, Media, Lontana e Quasi al centro: stesso sistema, valori diversi. «Molto a sinistra» esclusa finché dà scatti vicino ai muri. [Filmati](https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn) | UI/UX, Animazione | Media | proposta, per il futuro |
 
 ## Schede per gioco di riferimento
 
