@@ -503,6 +503,7 @@ voci:
     richiesta: >-
       Altra cosa: per il momento cic oncentriamo solo su ambiente di gioco, protagonista e animazioni. Niente riferimenti alla trama. Ciò che va deciso in questa fase è lo stile grafico del gioco e quindi i vari concept design di ambienti e protagonsita.
     fatto_quando:
+      - Valerio sceglie quali stili provare, prima di generare immagini
       - Valerio sceglie lo stile grafico fra le prove
       - Valerio approva i concept di molo, case, stanza e scogliera
       - Valerio approva i concept di Wren, vestito e spada
@@ -513,7 +514,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      È il cancello 0 del piano.
+      È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144).
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

@@ -40,3 +40,16 @@ Letti in riassunto automatico, niente comprato o provato.
 | [Human Melee Animations](https://kevdev.itch.io/human-melee-animations) | 284 file FBX con sorgenti Blender: colpi, parate, schivata, estrazione. 23 $, in offerta a 11,50. Licenza per una persona o società; testo completo da leggere prima di comprare |
 | [Free 3D sword pack di MoCap Online](https://mocaponline.itch.io/free-3d-sword-animation-pack) | Prova gratuita con spada; la pagina non dice la licenza: non usare finché non è chiara |
 | [Confronto di strumenti da video](https://uthana.com/resources/best-ai-motion-capture-tools) | Prezzi e limiti; è scritto da uno dei venditori. Uno strumento a pagamento serve solo se il nostro studio non basta |
+
+## Stili da scegliere (terzo giro, 27/12/2026)
+
+Letti in riassunto automatico, tranne la galleria di Dishonored 2 (solo trovata). Servono a indicare una direzione, niente si copia.
+
+| Fonte | Stile |
+|---|---|
+| [Sea of Thieves](https://www.shacknews.com/article/109011/shacknews-best-art-style-of-2018-sea-of-thieves) | Caricatura, acqua molto curata |
+| [Kena](https://www.pcgamer.com/au/kena-bridge-of-spirits-is-a-familiar-adventure-game-elevated-by-amazing-art/) | Film d'animazione |
+| [Ocarina of Time 2026](https://www.gamesradar.com/games/the-legend-of-zelda/nintendo-says-zelda-ocarina-of-time-remake-isnt-aiming-for-realistic-graphics-and-thats-great-for-everyone-but-young-link/) | Non punta al realismo; stoffa con trama, occhi esagerati |
+| [Dishonored 2, pittura](https://thecreatorsproject.vice.com/en/article/bmyw8q/how-painting-opened-worlds-of-possibility-for-dishonored-2) e [ritratti](https://www.pcgamer.com/dishonored-2-gallery-character-portraits-from-karnaca) | Realismo pittorico, da pittori realisti francesi e sovietici e N.C. Wyeth |
+| [Fable](https://worthplaying.com/article/2026/1/22/news/148777-fable-comes-to-ps5-xsx-and-pc-this-fall-reveals-details-about-its-world-combat-customization-and-more-screens-trailer/) | «Fiaba, non fantasy» |
+| [Hogwarts Legacy, ambienti](https://80.lv/articles/an-in-engine-look-at-hogwarts-legacy-s-environments) | Realistico |
