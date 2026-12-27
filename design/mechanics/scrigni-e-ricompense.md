@@ -46,6 +46,18 @@ Uno per terra, il premio di una Mappe del tesoro (un pezzo d'arma unico). Ognuno
 4. Nessuna parte di creature (D-020).
 5. Niente si perde per sempre (piano dell'inventario §4).
 
+## Farsi notare
+
+Valerio, 27/12/2026: in gioco erano piccoli e si confondevano con l'ambiente. Forza e misure sono una proposta che può ancora cambiare: **stanno tutte in `src/resources/containers/container_look.json`** e valgono per le sette terre.
+
+- **Grandezza:** cassa lunga, baule e astuccio × 1,3; cesta × 1,35; fagotto × 1,55; cofanetto × 1,7. I più piccoli crescono di più: il fagotto era largo 36 cm e il cofanetto 26. Cresce anche ciò contro cui Wren urta, e il fagotto ora ha un corpo.
+- **Colore:** legno e metalli più chiari e meno sporchi, con la stessa tinta. Le superfici già pallide non cambiano. A Floe è il contrario: legno e metalli più scuri, perché lo sfondo è neve. Le superfici delle armi non sono toccate.
+- **Luce dal coperchio:** un filo d'oro lungo il bordo e raggi morbidi che ne escono, più forti da vicino. Nel fagotto escono dal nodo.
+- **Granelli:** salgono dal coperchio, larghi quanto lui.
+- **Luccichio:** una stella breve sul metallo ogni 5 secondi, da 5 a 66 m, che cresce con la distanza per restare leggibile.
+- **Aperto si spegne:** la luce si gonfia mentre il coperchio si alza, poi finisce per sempre, anche ricaricando la partita. Con "riduci i lampi" si spegne senza gonfiarsi.
+- **I nascondigli restano com'erano**, senza luce: li tradisce solo il segno.
+
 ## Com'è a Stillmere
 
 - 4 fagotti da 10 monete, 6 cesti di materiali, 4 casse lunghe, 4 cofanetti, 2 astucci e la nassa affondata.

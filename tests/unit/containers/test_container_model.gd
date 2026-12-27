@@ -28,6 +28,9 @@ func test_every_surface_has_a_material_of_the_game() -> void:
 		for kind: String in KINDS + ["cache_sign"]:
 			var model: ContainerModel = auto_free(ContainerModel.create(land + "_" + kind))
 			for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+				# The light round the lid is not a surface.
+				if mesh.get_parent() is ContainerGlow:
+					continue
 				for i in mesh.mesh.get_surface_count():
 					var material := mesh.get_active_material(i)
 					(

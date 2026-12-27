@@ -20,12 +20,15 @@ const KINDS: PackedStringArray = [
 	"bundle", "basket", "long_case", "trunk", "casket", "page_case", "cache"
 ]
 
+## The part that lifts, or the cloth that a bundle is tied in.
+const LIDS: PackedStringArray = ["Lid", "Cap", "Cloth", "Hide"]
 ## Parts of the models that Wren takes away.
 const INSIDE: PackedStringArray = ["Coins", "Goods", "Pages"]
 
 static var _ink: ShaderMaterial
 
 var _player: AnimationPlayer
+var _glow: ContainerGlow
 
 
 ## `kind` is a file name without "prop_", like "stillmere_trunk"; `tier`: "", &"iron", &"copper".
@@ -42,8 +45,14 @@ static func create(kind: String, tier: StringName = &"") -> ContainerModel:
 		var part := model.find_child("Tier_%s" % trim, true, false) as Node3D
 		if part != null:
 			part.visible = trim == tier
+	# A cache is told by its sign alone: it keeps its size and its colours, and gives no light.
+	var known := kind_of(kind)
+	var shows := known != "" and known != "cache"
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-		_ink_mesh(mesh)
+		_ink_mesh(mesh, kind if shows else "")
+	if shows:
+		node.scale = Vector3.ONE * ContainerLook.scale_of(known)
+		node._add_glow(kind, model, known == "bundle")
 	var players := model.find_children("*", "AnimationPlayer", true, false)
 	node._player = players[0] if not players.is_empty() else null
 	return node
@@ -61,6 +70,7 @@ static func kind_of(model_id: String) -> String:
 static func place(row: Dictionary, parent: Node3D) -> ContainerModel:
 	var model_id := String(row["container"])
 	var box := create(model_id, StringName(row.get("tier", "")))
+	var grown := box.scale.x
 	parent.add_child(WeaponSpot.near_only(box))
 	if row.has("on"):
 		var stand := (load(row["on"][0]) as PackedScene).instantiate() as Node3D
@@ -76,7 +86,7 @@ static func place(row: Dictionary, parent: Node3D) -> ContainerModel:
 		parent.add_child(mark)
 	for entry: Array in row.get("with", []):
 		var thing := WeaponSpot.prop(entry[0])
-		thing.position = Vector3(entry[1], 0.0, entry[2])
+		thing.position = Vector3(entry[1], 0.0, entry[2]) * grown
 		thing.rotation_degrees.y = entry[3]
 		thing.scale = Vector3.ONE * float(entry[4])
 		parent.add_child(thing)
@@ -92,6 +102,8 @@ func can_open() -> bool:
 func open(at_once := false) -> void:
 	if not can_open():
 		return
+	if _glow != null:
+		_glow.release(at_once)
 	_player.get_animation(CLIP).loop_mode = Animation.LOOP_NONE
 	_player.play(CLIP)
 	if at_once:
@@ -107,12 +119,28 @@ func empty() -> void:
 			goods.visible = false
 
 
+## Where the lid is, in the space of whoever holds this container; empty for a cache.
+func lid_box() -> AABB:
+	return transform * _glow.around() if _glow != null else AABB()
+
+
 ## Seconds the opening lasts, 0 without one.
 func open_time() -> float:
 	return _player.get_animation(CLIP).length if can_open() else 0.0
 
 
-static func _ink_mesh(mesh: MeshInstance3D) -> void:
+func _add_glow(model_id: String, model: Node3D, knot: bool) -> void:
+	for part in LIDS:
+		var lid := model.find_child(part, true, false) as MeshInstance3D
+		if lid != null:
+			_glow = ContainerGlow.create(model_id, model, lid, knot)
+			add_child(_glow)
+			return
+	push_warning("ContainerModel: %s has no lid to light" % model_id)
+
+
+## `apart`: the container whose colours have to stand out from its land, or empty.
+static func _ink_mesh(mesh: MeshInstance3D, apart: String) -> void:
 	if _ink == null:
 		_ink = ShaderMaterial.new()
 		_ink.shader = OUTLINE
@@ -126,4 +154,6 @@ static func _ink_mesh(mesh: MeshInstance3D) -> void:
 			continue
 		var copy := paint.duplicate() as ShaderMaterial
 		copy.next_pass = _ink
+		if apart != "":
+			ContainerLook.set_apart(copy, apart)
 		mesh.set_surface_override_material(i, copy)

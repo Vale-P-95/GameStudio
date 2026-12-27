@@ -105,6 +105,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Stoffa simulata una volta sola | inventata | in uso | panni e stendardi con pieghe vere, mai uguali fra loro | [scheda](#stoffa-simulata-una-volta-sola) |
 | Pezzi del kit che ondeggiano per scatole | inventata | in uso | insegne, lanterne, drappi e corde si muovono senza riesportare i modelli | [scheda](#pezzi-del-kit-che-ondeggiano-per-scatole) |
 | Vita dell'aria (stormi, pulviscolo, sciami) | inventata | in uso | le terre restano vive a Wren ferma, un disegno per gruppo | [scheda](#vita-dellaria-stormi-pulviscolo-sciami) |
+| Luce che esce dal coperchio | inventata | in attesa di misura | un disegno a contenitore, nessuna texture | [scheda](#luce-che-esce-dal-coperchio) |
 | Flow (code, stendardi, mantelli) | trovata | in prova | da tenere per le code; per i panni ha vinto la simulazione | [scheda](#flow-code-stendardi-e-mantelli-che-ondeggiano) |
 
 ### Blender, modelli e immagini
@@ -540,6 +541,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto.
 - **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
 - **Dove sta:** `assets/art/3d/props/containers/`.
+
+### Luce che esce dal coperchio
+- **Stato:** pronta, da misurare in QHD sul PC (27/12/2026).
+- **Problema:** i contenitori erano piccoli e dello stesso colore del suolo.
+- **Come funziona:** `ContainerGlow` legge il contorno vero del coperchio (inviluppo convesso dei suoi vertici, visto dall'alto) e ci costruisce intorno una striscia sottile e un ventaglio di raggi, più il cartoncino del luccichio. Un solo shader li disegna in una volta; tempo e distanza li calcola la scheda video, senza lavoro del processore. Una piccola luce senza ombre scalda il terreno entro 16 m.
+- **Come si usa:** automatica in `ContainerModel.create(...)`; ogni numero sta in `src/resources/containers/container_look.json`.
+- **Misurato:** cloud: Wren apre tutti i contenitori delle sette terre (133 su 133 con le armi, 48 collezionabili su 48) e nessuno tocca muri o arredi nuovi. Nessuna texture aggiunta. Millisecondi e memoria sul PC ancora da misurare.
+- **Limiti:** il contorno è convesso: una rientranza del coperchio resta coperta. Un coperchio nuovo deve chiamarsi `Lid`, `Cap`, `Cloth` o `Hide`.
+- **Dove sta:** `src/vfx/container_glow.gd`, `src/levels/gathering/container_look.gd`, `assets/art/shaders/container_glow.gdshader`, `tests/unit/containers/test_container_look.gd`.
 
 ### Luoghi con una funzione, letti da un elenco
 - **Stato:** in uso a Scrivenhold e a Floe.

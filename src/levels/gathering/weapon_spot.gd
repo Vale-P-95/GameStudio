@@ -14,8 +14,9 @@ const LID_TIME := 0.7
 ## Drawn up to this distance (m).
 const VISIBLE_TO := 70.0
 const CHEST_SIZE := Vector3(1.34, 0.36, 0.42)
-## What Wren bumps into, by kind of container or by model. The others are small enough to step over.
+## What Wren bumps into, by kind of container or by model, before ContainerLook makes it larger.
 const SOLID := {
+	"bundle": Vector3(0.30, 0.24, 0.30),
 	"long_case": Vector3(1.40, 0.38, 0.50),
 	"basket": Vector3(0.50, 0.38, 0.50),
 	"eight_vales_cache": Vector3(0.60, 1.20, 0.95),
@@ -117,6 +118,8 @@ static func create(row: Dictionary, chest: bool, player_layer: int) -> WeaponSpo
 		spot._build_set(String(row["set"]))
 	spot._motes = CollectibleSpot.make_motes()
 	spot._motes.position.y = 0.6
+	if spot._box != null:
+		CollectibleSpot.fit_motes(spot._motes, spot._box)
 	# A cache is told by its sign alone.
 	spot._motes.visible = spot.kind != "cache"
 	spot.add_child(spot._motes)
@@ -198,7 +201,7 @@ func _build_container(row: Dictionary) -> void:
 	_box = ContainerModel.place(row, self)
 	var size: Vector3 = SOLID.get(model_id, SOLID.get(kind, Vector3.ZERO))
 	if size != Vector3.ZERO:
-		_body = solid(size)
+		_body = solid(size * _box.scale.x)
 		_body.position = SOLID_AT.get(model_id, Vector3.ZERO)
 		add_child(_body)
 

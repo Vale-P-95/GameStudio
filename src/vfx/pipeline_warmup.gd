@@ -115,6 +115,9 @@ static func _add_ambient(holder: Node3D) -> void:
 	)
 	var grain := {"count": 2, "colors": ["#ffffff"], "size": [0.1, 0.1], "swarm": [0.5, 0.5]}
 	holder.add_child(LandLife.make_motes(grain))
+	var chest := ContainerGlow.sample()
+	chest.name = "ContainerGlow"
+	holder.add_child(chest)
 	holder.add_child(InkSparks.create(2, {}, func(_at: Vector3) -> float: return 0.0))
 
 

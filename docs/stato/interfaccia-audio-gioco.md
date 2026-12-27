@@ -4,6 +4,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - Menu e sottomenu con gamepad (D-067), suoni in sincrono, luoghi e armi che suonano (PR 712), raccolte, scrigni.
+- Contenitori più grandi e riconoscibili (27/12): luce dal coperchio, granelli e luccichio, spenti una volta aperti ([scheda](../TECNICHE.md#luce-che-esce-dal-coperchio)). Millisecondi in QHD da misurare.
 - Suoni, lotto 1 del 26/12: più varianti per passi su erba e ghiaccio, schivata e fendente; zoccoli e tuffo propri del kelpie; gabbiani, corvi e piccioni con voce quando scappano; tende, insegne e api si sentono dove si muovono (`src/levels/audio/air_sounds.gd`).
 - Suoni, lotto 2 del 26/12: più varianti per freccia, fionda (prima era muta, E-188), lama a segno, passi di hodag e leshy; sonagli e campanelle si sentono dove sono appesi, gru e nibbi chiamano dagli stormi, i granchi corrono, le due caldaie della ceralacca bollono, la pesca nel ghiaccio ha il suo suono e la marea si sente lungo il crepaccio del Floe.
 - Suoni, lotto 3 del 26/12: 4 o 5 varianti per i passi su legno, pietra, fango, acqua, ghiaia, foglie e neve, per fendente e colpo pesante, atterraggio, hodag e Tarantasio colpiti. Tutte le varianti nuove dei tre lotti hanno lo stesso volume percepito di quelle vecchie (E-189). Scopa, zappa e telaio degli abitanti, già registrati, ora si sentono (`work_sounds.gd`).

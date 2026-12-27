@@ -47,6 +47,8 @@ static func create(row: Dictionary, player_layer: int) -> CollectibleSpot:
 	else:
 		spot._build_look(String(row["model"]))
 	spot._motes = make_motes()
+	if spot._box != null:
+		fit_motes(spot._motes, spot._box)
 	spot.add_child(spot._motes)
 	return spot
 
@@ -121,6 +123,20 @@ static func make_motes() -> CPUParticles3D:
 	motes.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	motes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return motes
+
+
+## Makes the motes rise from the lid of `box`, as wide as it is.
+static func fit_motes(motes: CPUParticles3D, box: ContainerModel) -> void:
+	var around := box.lid_box()
+	if not around.has_volume():
+		return
+	var look := ContainerLook.part("motes")
+	motes.amount = int(look["amount"])
+	(motes.mesh as QuadMesh).size = Vector2.ONE * float(look["size"])
+	motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	motes.emission_box_extents = Vector3(around.size.x * 0.5, 0.03, around.size.z * 0.5)
+	motes.position = around.get_center()
+	motes.visibility_range_end = float(look["seen_to"])
 
 
 func _build_look(model_id: String) -> void:

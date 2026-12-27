@@ -23,6 +23,7 @@ func test_every_effect_has_a_sample() -> void:
 		"Fireflies",
 		"LampGlow",
 		"InkSparks",
+		"ContainerGlow",
 		"Shaft",
 		"Trail",
 	]:
