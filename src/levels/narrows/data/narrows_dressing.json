@@ -1,6 +1,7 @@
 {
  "source": "design/art/art-direction.md e concept 09 (22/12/2026). Numeri di ambientazione, non di gioco",
  "seed": 909,
+ "foot": {"climb": 0.4, "hide": 0.72, "round": 0.15, "color": "#5C5A38", "seam": "#8A8474"},
  "clearings": {
   "N04": 5,
   "N09": 7,

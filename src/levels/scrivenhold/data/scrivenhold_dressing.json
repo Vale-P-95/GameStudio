@@ -1,6 +1,7 @@
 {
  "source": "design/levels/scrivenhold/scrivenhold-level-design.md. Numeri di ambientazione, non di gioco",
  "seed": 1213,
+ "foot": {"climb": 0.55, "hide": 0.7, "round": 0.0, "color": "#6B5D48", "seam": "#7C7468"},
  "clearings": {},
  "auto_slope": 0.85,
  "patches": {

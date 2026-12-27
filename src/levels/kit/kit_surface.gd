@@ -6,6 +6,7 @@ const SHADER := "res://assets/art/shaders/kit_surface.gdshader"
 ## Pale limestone, graded from the shared surface stone_city (source art, never imported).
 const LIMESTONE_DIR := "res://assets/art/3d/environments/scrivenhold/limestone/"
 const LIMESTONE := LIMESTONE_DIR + "scrivenhold_limestone_%s.webp"
+const LIMESTONE_SHADER := "res://assets/art/shaders/limestone.gdshader"
 const LIMESTONE_TINT := Color(0.86, 0.86, 0.9)
 const GRAIN := "res://assets/art/environments/materials/gorge/%s"
 const MINERAL := "res://assets/art/3d/environments/hollow_plains/hp_house_kit/hp_grain_%s.png"
@@ -19,7 +20,7 @@ const PLAINS_HOUSE := PLAINS_HOUSE_DIR + "hollow_plains_house_%s"
 
 static var _cache: Dictionary[Array, ShaderMaterial] = {}
 static var _stone_tint := Vector3.ONE
-static var _limestone: Dictionary[bool, StandardMaterial3D] = {}
+static var _limestone: Dictionary[bool, ShaderMaterial] = {}
 ## Weather painted on every piece of the place: x rain-worn masonry, y rime and snow.
 static var _weather := Vector2.ZERO
 ## Copies with an outline of their own: they follow the stone of the land too.
@@ -84,17 +85,14 @@ static func set_weather(grime: float, frost: float) -> void:
 
 ## Pale ashlar for facades built with their own UVs (one tile every 8 m); the vertex colour only
 ## shades it. `inked` adds the sepia outline of the closest level.
-static func limestone(inked_too: bool) -> StandardMaterial3D:
+static func limestone(inked_too: bool) -> ShaderMaterial:
 	if not _limestone.has(inked_too):
-		var made := StandardMaterial3D.new()
+		var made := ShaderMaterial.new()
 		made.resource_name = "M_HP_Limestone"
-		made.albedo_texture = load(LIMESTONE % "albedo")
-		made.albedo_color = LIMESTONE_TINT
-		made.normal_enabled = true
-		made.normal_texture = load(LIMESTONE % "normal")
-		made.vertex_color_use_as_albedo = true
-		made.roughness = 0.95
-		made.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		made.shader = load(LIMESTONE_SHADER)
+		made.set_shader_parameter("albedo_map", load(LIMESTONE % "albedo"))
+		made.set_shader_parameter("normal_map", load(LIMESTONE % "normal"))
+		made.set_shader_parameter("tint", LIMESTONE_TINT)
 		if inked_too:
 			made.next_pass = LandDressing.ink_material()
 		_limestone[inked_too] = made

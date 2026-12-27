@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/ground_foot.gdshaderinc"
 #include "res://assets/art/shaders/floe_triplanar.gdshaderinc"
 
 uniform sampler2D ice_albedo : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -31,11 +32,13 @@ uniform float swept = 0.0;
 
 varying vec3 at;
 varying vec3 facing;
+varying float over_ground;
 
 void vertex() {
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	over_ground = foot_over(at, -1000.0);
 }
 
 vec2 hash2(vec2 p) {
@@ -169,4 +172,11 @@ void fragment() {
 	ROUGHNESS = max(ROUGHNESS, flat_top * 0.62);
 	SPECULAR = mix(0.6, 0.25, flat_top);
 	EMISSION = base * inner_light * (1.0 - snow) + rim_colour * grazing * 0.06 * (1.0 - drifted);
+	vec2 foot = foot_touch(at, -1000.0, over_ground, facing, 1.0, length(VERTEX));
+	if (foot.x + foot.y > 0.0) {
+		ALBEDO = mix(ALBEDO, foot_heaped, foot.x) * mix(vec3(1.0), foot_line, foot.y);
+		ROUGHNESS = mix(ROUGHNESS, 0.9, foot.x);
+		EMISSION *= 1.0 - foot.x;
+		NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, foot.x * foot_land.w));
+	}
 }

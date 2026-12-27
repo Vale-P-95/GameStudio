@@ -518,6 +518,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Scartato:** la cella arancione dei vetri (`LITC`) per le stanze: funziona a filo del muro, dove il colore lo dà la luce del giorno, ma dentro un vano in ombra diventa rosa salmone.
 - **Limite:** la stanza è profonda 70 cm e non ha una luce propria: non illumina la strada.
 
+### Attacco al suolo di muri e oggetti
+- **Origine:** adattata (miscela col terreno per quota, provata prima sulle rocce in `docs/ricerche/video-youtube/prove/roccia_al_suolo.md`).
+- **Stato:** in uso a Floe, Narrows e Scrivenhold.
+- **Problema:** muri, blocchi di ghiaccio e casse toccavano terra con un taglio netto, come posati un momento prima.
+- **Come funziona:** la mappa delle quote della terra va una volta sola agli shader (`GroundFoot`, 1 MB per terra). Ogni superficie sa quanto sta sopra il suolo: in basso prende terra, sporco o neve con un bordo irregolare, e negli ultimi 10 cm la giunta si scurisce. Dove il pezzo poggia su un lastricato o un pontile fino a 1,8 m sopra il terreno vale la sua origine. Nessun triangolo e nessun oggetto in più; tra 38 e 60 m sfuma, quindi niente comparse.
+- **Come si usa:** blocco `foot` nel file di allestimento della terra: `climb` (altezza in metri; nelle terre con neve case e oggetti ne prendono il 40%), `hide` (quanto copre), `round` (1 = la neve arrotonda lo spigolo), `color`, `seam`. Senza il blocco non cambia nulla. Uno shader nuovo include `ground_foot.gdshaderinc` e chiama `foot_over` nei vertici e `foot_touch` alla fine.
+- **Dove davanti alla superficie il suolo scende di colpo, conta quello 80 cm più avanti**, lungo la sua normale: un muro che regge una terrazza ha il terreno alto alle spalle, e letto sotto di sé prendeva una fascia scura a mezza altezza.
+- **Scartato:** stessa altezza di neve per tutto (le slitte sparivano sotto il bianco); bordo sfumato (sulla porta delle case pareva nebbia, ora è netto e sgranato); giunta scura anche sulle superfici piane (tagliava le lastre con una riga dritta).
+- **Limiti:** rupi e massi con materiale di roccia condiviso non lo usano ancora.
+
 ### Pietra propria per lastre e massi sciolti
 - **Origine:** adattata (stesso metodo di `M_HP_GorgeRock`).
 - **Stato:** in uso a Eight Vales (24 pezzi, pietra nuova) e Scrivenhold (7 pezzi, UV ritagliate).

@@ -3,6 +3,8 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Attacco al suolo (27/12):** terra umida e un filo d'ombra al piede di case, pali e oggetti ([tecnica](../TECNICHE.md#attacco-al-suolo-di-muri-e-oggetti)). Si regola nel blocco `foot` di `src/levels/narrows/data/narrows_dressing.json`. Costo sul PC da misurare.
+- **Resta (27/12):** il prato liscio e gonfio in cima alle rupi è il muschio del materiale delle rocce condivise, non è stato toccato.
 - **Oggetti da vicino (26/12):** botti, casse, cesti, panche, sacchi e i 23 lampioni a braccio sono quelli rifatti; controllati al loro posto, poggiano a terra. La fiammella dei lampioni ora sta nella lanterna, non sul palo.
 - **Camini e pezzi sospesi (26/12):** il collare di pietre in cima ai camini tondi era staccato dalla canna; ora il comignolo si allarga e lo regge (`round_chimney` in `parts.py`, modelli corretti con `tools/pipelines/chimney_collar_fix.py`). Riattaccata l'edera di sei case `coast_lee_*` e la trave di `coast_terrace_hoist`. Le case rosa e la casa della banchina prendono la correzione quando vengono ricostruite.
 - **Superfici con volume (26/12):** intonaco salato, pietra di banchina e legno scrostato con spessore; rupe, massi, scogli e pendii con strati e fratture, sabbia di marea nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).

@@ -213,6 +213,7 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	KitSurface.set_place_atlas("")
 	KitSurface.set_weather(0.0, 0.0)
+	GroundFoot.lift()
 
 
 ## Paints the control map of the terrain. The lands add their own strokes before the paths.
@@ -407,13 +408,11 @@ func _build_terrain() -> void:
 	terrain.name = "Terrain"
 	terrain.region_size = Terrain3D.SIZE_256
 	terrain.vertex_spacing = 1.0
-	# Blockout: no texture layers yet, but a real renderer needs an assets list and a material.
 	terrain.assets = _make_terrain_assets()
 	GroundPlates.apply(terrain.assets, ground_plate)
 	terrain.material = Terrain3DMaterial.new()
 	terrain.material.auto_shader_enabled = true
 	add_child(terrain)
-	var half := layout.terrain_size() / 2.0
 	var size := int(layout.terrain_size())
 	var image: Image = Terrain3DUtil.load_image(
 		heightmap_path,
@@ -425,7 +424,8 @@ func _build_terrain() -> void:
 	MarshPools.carve(image, layout, rules.get("pools", {}))
 	MarshPools.round_off(image, layout)
 	_shape_terrain(image)
-	terrain.data.import_images([image, null, null], Vector3(-half, 0.0, -half), 0.0, 1.0)
+	GroundFoot.lay(image, layout.terrain_size(), rules.get("foot", {}))
+	terrain.data.import_images([image, null, null], Vector3(-1.0, 0.0, -1.0) * size / 2.0, 0.0, 1.0)
 	terrain.collision_mode = COLLISION_DYNAMIC_GAME
 	# Terrain3D shows the overlay on flat ground, so the flat layer is it and the steep one the base.
 	# Set once the data exists and the material has its shader, or the values are lost.

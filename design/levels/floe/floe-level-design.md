@@ -113,3 +113,6 @@ Tavola approvata: `floe-interni-1-casa-lunga-e-officina.jpg`. Immagini: `product
 - Un posto per ogni lavoro: pelli davanti alla casa di zolle; calderone, stufa e tavolo dietro di lei; legna e dispensa verso la ghiacciaia; kayak al riparo della seconda tenda; reti ai piedi del pontile.
 - Il vecchio campo a nord sulla banchisa sta ora sul ripiano dell'orlo, (17; -42), dietro lo sperone.
 - `rupe.py`: via il dente di roccia dietro la scala, spalla più bassa davanti: la scala si legge contro il cielo. Grotta più larga che alta. `camp_walk` passa fra la casa lunga e la casa di zolle.
+
+### Attacco al suolo (27/12/2026)
+La neve si accumula al piede di tutto ciò che sta fermo: blocchi, tende, casse, pali. Dice da quanto tempo una cosa è lì e unisce il campo al terreno.

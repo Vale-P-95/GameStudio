@@ -5,6 +5,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/ground_foot.gdshaderinc"
 #include "res://assets/art/shaders/floe_triplanar.gdshaderinc"
 #include "res://assets/art/shaders/library_rock.gdshaderinc"
 
@@ -19,11 +20,13 @@ uniform vec3 snow_shade : source_color = vec3(0.66, 0.76, 0.92);
 
 varying vec3 at;
 varying vec3 facing;
+varying float over_ground;
 
 void vertex() {
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	facing = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	over_ground = foot_over(at, -1000.0);
 }
 
 void fragment() {
@@ -67,4 +70,10 @@ void fragment() {
 	SPECULAR = 0.3;
 	AO = rock_shade(mix(sunlit, 1.0, snow * 0.5));
 	AO_LIGHT_AFFECT = 0.8;
+	vec2 foot = foot_touch(at, -1000.0, over_ground, facing, 1.0, length(VERTEX));
+	if (foot.x + foot.y > 0.0) {
+		ALBEDO = mix(ALBEDO, foot_heaped, foot.x) * mix(vec3(1.0), foot_line, foot.y);
+		ROUGHNESS = mix(ROUGHNESS, 0.9, foot.x);
+		NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, foot.x * foot_land.w));
+	}
 }

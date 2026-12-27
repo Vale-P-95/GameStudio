@@ -279,6 +279,22 @@ anti_aliasing/quality/use_debanding=true
 
 [shader_globals]
 
+foot_field={
+"type": "sampler2D",
+"value": ""
+}
+foot_heaped={
+"type": "vec3",
+"value": Vector3(0.1, 0.1, 0.1)
+}
+foot_land={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+foot_line={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
 sky_farside={
 "type": "vec3",
 "value": Vector3(0.2, 0.22, 0.3)

@@ -247,7 +247,7 @@ func _dress_the_stone() -> void:
 	for piece in WET_PIECES:
 		_retouch(piece, WET_TINT, "wet", WETNESS)
 	for inked: bool in [false, true]:
-		KitSurface.limestone(inked).normal_scale = LIMESTONE_RELIEF
+		KitSurface.limestone(inked).set_shader_parameter("normal_scale", LIMESTONE_RELIEF)
 	_retouch("hold_street_lamp", Color.WHITE, "glow_energy", LAMP_GLASS)
 
 

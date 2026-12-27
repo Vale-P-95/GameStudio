@@ -7,6 +7,7 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://assets/art/shaders/far_fade.gdshaderinc"
+#include "res://assets/art/shaders/ground_foot.gdshaderinc"
 #include "res://assets/art/shaders/kit_relief.gdshaderinc"
 #ifdef KIT_SWAY
 #include "res://assets/art/shaders/wind.gdshaderinc"
@@ -58,6 +59,7 @@ varying vec3 ground_at;
 varying float facing_up;
 varying vec3 local_at;
 varying flat float foot_y;
+varying float over_ground;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -82,6 +84,7 @@ void vertex() {
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	stone_shift = floor(hash(floor(MODEL_MATRIX[3].xz * 0.37)) * 8.0) / 8.0;
 	ground_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	over_ground = foot_over(ground_at, foot_y);
 	facing_up = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y;
 }
 
@@ -223,5 +226,17 @@ void fragment() {
 		ROUGHNESS = mix(ROUGHNESS, 0.55, snow);
 		NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5, 0.5, 1.0), lie * frost * (1.0 - swept) * 0.7);
 		EMISSION += vec3(0.5, 0.6, 0.8) * step(0.93, noise(face * 60.0)) * snow * 0.25;
+	}
+	// Last, over the weather: what the ground heaps against the foot of the piece.
+	vec3 facing = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	// Snow is lower on what people use and move than on the ice that has always been there.
+	float reach = mix(1.0, 0.4, foot_land.w);
+	vec2 foot = foot_touch(ground_at, foot_y, over_ground, facing, reach, length(VERTEX));
+	if (foot.x + foot.y > 0.0) {
+		float heap = foot.x * (1.0 - swept);
+		ALBEDO = mix(ALBEDO, foot_heaped, heap) * mix(vec3(1.0), foot_line, foot.y);
+		ROUGHNESS = mix(ROUGHNESS, 0.95, heap);
+		NORMAL_MAP_DEPTH = 1.0 - heap * 0.7;
+		NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, heap * foot_land.w));
 	}
 }

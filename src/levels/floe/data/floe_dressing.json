@@ -1,6 +1,7 @@
 {
  "source": "design/levels/floe/floe-level-design.md e concept 10. Numeri di ambientazione, non di gioco",
  "seed": 1010,
+ "foot": {"climb": 0.45, "hide": 0.95, "round": 0.75, "color": "#E4EEFA", "seam": "#BFD0EA"},
  "clearings": {},
  "auto_slope": 0.75,
  "patches": {
