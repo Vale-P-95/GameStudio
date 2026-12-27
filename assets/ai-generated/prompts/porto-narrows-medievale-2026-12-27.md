@@ -93,4 +93,4 @@ Refine the first attached image, a medieval fantasy harbour. Keep its camera, co
 REALISM. Photographic, in-engine quality of a high-end third-person fantasy RPG. Natural contrast and muted colours, not saturated, no glow, no halo, no uniform sharpening. Every stone, beam and slate slightly different. Air and light haze give depth. Warm low sun from the left, soft blue shadows. Straight ridges, plumb walls, believable weight, everything rests on something. No people, no creatures, no magic, no text, no numerals, no flags, no logos, no watermark, no illustration look, original design.
 ```
 
-**Esito:** le quattro correzioni ci sono. Da sistemare nel modello 3D, senza un'altra immagine: la corda dell'asta si ferma prima della freccia, restano due paletti con catena accanto alla gru, la casa alta copre metà della vela. In attesa del parere di Valerio.
+**Esito:** le quattro correzioni ci sono. Da sistemare nel modello 3D, senza un'altra immagine: la corda dell'asta si ferma prima della freccia, restano due paletti con catena accanto alla gru, la casa alta copre metà della vela. Valerio l'ha presa come base per lo [studio della luce](luce-narrows-2026-12-27.md).
