@@ -3,9 +3,9 @@
 ##
 ## Usage (needs a display; in CI or a container wrap with xvfb-run):
 ##   godot --path . --resolution 1920x1080 --fixed-fps 30 --write-movie out/travel.avi \
-##     -s res://tools/godot/capture_travel.gd [-- <folder for stills> <warm up frames> <road>]
+##     res://tools/godot/capture_travel.tscn [-- <folder for stills> <warm up frames> <road>]
 ## With "road" as third word only the run is filmed. The speeds of the run are printed.
-extends SceneTree
+extends Node
 
 const WORLD := "res://src/levels/stillmere/stillmere_world.tscn"
 const FROM := "S04f"
@@ -14,16 +14,16 @@ const ALSO: PackedStringArray = ["S06f", "S08a"]
 ## Where Wren stands, from the middle of a refuge (m).
 const BESIDE := Vector3(1.8, 0.3, 1.2)
 ## Seconds of the film at which each thing happens.
-const BENCH_AT := 2.0
-const GUIDES_AT := 4.0
-const CHOOSE_AT := 6.5
-const ROAD_AT := 13.0
-const END_AT := 21.0
+const BENCH_AT := 1.5
+const GUIDES_AT := 2.8
+const CHOOSE_AT := 4.8
+const ROAD_AT := 10.5
+const END_AT := 17.0
 ## Shortest road good for the run (m), and how far ahead of her she looks for the way (m).
 const ROAD_LENGTH := 90.0
 const LOOK_AHEAD := 5.0
 ## Seconds of the stills, when a folder is given.
-const STILLS: Array[float] = [1.0, 3.0, 5.5, 7.4, 8.6, 12.5, 16.0, 19.0]
+const STILLS: Array[float] = [1.0, 2.4, 4.2, 6.4, 7.6, 10.2, 12.0, 14.0, 16.5]
 
 var _world: Node
 var _frame := 0
@@ -37,7 +37,9 @@ var _next := 0
 var _speeds: PackedFloat32Array = []
 
 
-func _initialize() -> void:
+func _ready() -> void:
+	# The journey pauses the game; the film goes on.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:
 		_folder = args[0]
@@ -47,17 +49,21 @@ func _initialize() -> void:
 		_second = ROAD_AT
 		_done = {&"bench": true, &"guides": true, &"choose": true}
 	_world = (load(WORLD) as PackedScene).instantiate()
-	root.add_child.call_deferred(_world)
+	_world.process_mode = Node.PROCESS_MODE_PAUSABLE
+	get_tree().root.add_child.call_deferred(_world)
 
 
-func _process(delta: float) -> bool:
+func _process(delta: float) -> void:
 	if _world == null or not _world.is_node_ready():
-		return false
+		return
 	_frame += 1
 	if _frame == 2:
 		_prepare()
+	# The welcome screen of the first launch would cover the film.
+	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		(node as PresetScreen).keep_default()
 	if _frame < _warm_up:
-		return false
+		return
 	_second += delta
 	if _once(&"bench", BENCH_AT):
 		_world.field.open_bench()
@@ -72,20 +78,21 @@ func _process(delta: float) -> bool:
 	for at in STILLS:
 		if _folder != "" and _once(StringName("still%.1f" % at), at):
 			_still(at)
-	if _second < END_AT:
-		return false
-	print("Road speeds every frame (m/s): ", _speeds)
-	return true
+	if _second >= END_AT:
+		print("Road speeds every frame (m/s): ", _speeds)
+		get_tree().quit()
 
 
 func _prepare() -> void:
-	current_scene = _world
-	var session: Node = root.get_node("GameSession")
-	session.travel.load_state({})
-	session.stores.add_coins(20)
+	# The journey looks for the land in the current scene.
+	get_tree().current_scene = _world
+	GameSession.travel.load_state({})
+	GameSession.stores.add_coins(20)
 	for id in PackedStringArray([FROM, TO]) + ALSO:
-		session.travel.note_refuge(WORLD, id, _world.layout.poi_position(id) + BESIDE)
+		GameSession.travel.note_refuge(WORLD, id, _world.layout.poi_position(id) + BESIDE)
 	_world.player.global_position = _world.layout.poi_position(FROM) + BESIDE
+	_world.player.reset_physics_interpolation()
+	_world.player.camera_rig.snap()
 
 
 ## Puts her on the road nearest to the refuge she reached, all of it known, with a long run ahead.
@@ -104,7 +111,7 @@ func _start_run() -> void:
 				_road = points.slice(i)
 	var all := TravelRoads.build(paths, 4.0)
 	for id in all.stretches:
-		root.get_node("GameSession").travel.learn(WORLD, id)
+		GameSession.travel.learn(WORLD, id)
 	var player: Player = _world.player
 	var start := Vector3(_road[0].x, 0.0, _road[0].y)
 	start.y = _world.height_at(start.x, start.z) + 0.3
@@ -139,7 +146,7 @@ func _once(what: StringName, at: float) -> bool:
 
 
 func _press_starting(text: String) -> void:
-	for node in root.find_children("*", "Button", true, false):
+	for node in get_tree().root.find_children("*", "Button", true, false):
 		var button := node as Button
 		if tr(button.text).begins_with(text) and button.is_visible_in_tree():
 			button.pressed.emit()
@@ -149,4 +156,4 @@ func _press_starting(text: String) -> void:
 
 func _still(at: float) -> void:
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_jpg("%s/travel_%04.1f.jpg" % [_folder, at], 0.92)
+	get_viewport().get_texture().get_image().save_jpg("%s/travel_%04.1f.jpg" % [_folder, at], 0.92)
