@@ -101,12 +101,18 @@ static func limestone(inked_too: bool) -> StandardMaterial3D:
 	return _limestone[inked_too]
 
 
+## Keeps `copy` in step with the land. A rock of the library on a kit piece has no atlas to change.
+static func _follow(copy: ShaderMaterial) -> void:
+	if copy.has_meta("kit_key"):
+		_copies.append(copy)
+
+
 ## A copy of a kit `material` drawn again by `next`, such as the sepia outline.
 static func inked(material: Material, next: Material) -> Material:
 	var copy := material.duplicate() as Material
 	copy.next_pass = next
 	if copy is ShaderMaterial:
-		_copies.append(copy as ShaderMaterial)
+		_follow(copy as ShaderMaterial)
 	return copy
 
 
@@ -114,8 +120,7 @@ static func inked(material: Material, next: Material) -> Material:
 ## following the stone, the weather and the atlas of the land when it is one of the kit's.
 static func copy_of(material: ShaderMaterial) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial
-	if copy.has_meta("kit_key"):
-		_copies.append(copy)
+	_follow(copy)
 	return copy
 
 
@@ -154,7 +159,7 @@ static func from(source: BaseMaterial3D, land := "") -> ShaderMaterial:
 static func soaked(material: ShaderMaterial, amount: float) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial
 	copy.set_shader_parameter("soaked", amount)
-	_copies.append(copy)
+	_follow(copy)
 	return copy
 
 
@@ -162,7 +167,7 @@ static func soaked(material: ShaderMaterial, amount: float) -> ShaderMaterial:
 static func swept(material: ShaderMaterial, amount: float) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial
 	copy.set_shader_parameter("swept", amount)
-	_copies.append(copy)
+	_follow(copy)
 	return copy
 
 
@@ -171,5 +176,5 @@ static func tinted(material: ShaderMaterial, tint: Color) -> ShaderMaterial:
 	var copy := material.duplicate() as ShaderMaterial
 	var before: Variant = copy.get_shader_parameter("tint")
 	copy.set_shader_parameter("tint", tint if before == null else tint * (before as Color))
-	_copies.append(copy)
+	_follow(copy)
 	return copy

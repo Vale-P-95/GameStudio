@@ -32,6 +32,15 @@ func test_built_stone_keeps_the_atlas() -> void:
 	assert_object(_rock(KitLibrary.mesh("wall_low_straight", 0))).is_null()
 
 
+func test_copies_of_a_rock_do_not_ask_for_the_atlas_of_a_land() -> void:
+	var rock := _rock(KitLibrary.mesh("marsh_crag", 0))
+	var kept := KitSurface._copies.size()
+	KitSurface.inked(rock, ShaderMaterial.new())
+	KitSurface.tinted(rock, Color.GRAY)
+	KitSurface.copy_of(rock)
+	assert_int(KitSurface._copies.size()).is_equal(kept)
+
+
 func _rock(mesh: Mesh) -> ShaderMaterial:
 	for i in mesh.get_surface_count():
 		var paint := mesh.surface_get_material(i) as ShaderMaterial
