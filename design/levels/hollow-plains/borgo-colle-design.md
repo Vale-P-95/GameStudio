@@ -25,6 +25,19 @@ verso monte, 2,8° in giù, campo 52°. Da lì ogni massa ha avuto il suo posto:
 - Orto delle arnie più basso (2,1 m) e a mezza costa: dall'alto della via si vede dentro.
 - Casa a onda accanto alla casa nella collina, ponticello fra il sentiero e il loro cortile, sorgente con vasca nel cortile di sopra.
 
+## Le forme della tavola (26/12/2026, secondo giro)
+
+Prima e dopo: `production/qa/evidence/environments/hollow-plains-forme-2026-12-26.jpg`.
+
+- **Scalinata** (`stairs_borgo`, `FLIGHT_*` in `gen_borgo.py`): scende 4,6 m in 14 m con una curva dolce, dal ripiano delle arnie al prato
+  basso. `FLIGHT_AXIS` e' l'asse del modello: se si rifa' il pezzo si aggiorna qui, perche' da li' vengono lo scavo del terreno
+  (`FLIGHT_BED`, 30 cm sotto i gradoni), il sentiero e le zone senza erba.
+- **Arco** a scala 1,1 (era 1,3): il modello nuovo ha gia' 6 m di luce e muro spesso 2,4 m.
+- **Muri di contenimento**: i moduli non stanno mai piu' larghi del loro passo di 3 m, altrimenti resta una fessura.
+- **Mura di cresta**: sequenza `cabcaba`, due moduli girati, cosi' le torrette non si ripetono.
+- **Casa nella collina con porta tonda** (`house_burrow`) al posto della casa a onda; la stanza dentro e' la stessa.
+- **Prato**: tutto il colle e' tinto di verde-dorato (`greens()`), la tavola lo stacca dalla piana di grano.
+
 ## Rigenerare il borgo
 
 `hollow_plains_layout.json` ha correzioni fatte a mano: `gen_layout.py --install` le perde, quindi non si usa. Dopo una modifica a

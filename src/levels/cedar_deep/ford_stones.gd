@@ -17,7 +17,15 @@ const BUILT := 9.0
 ## Pieces that pass over the trail and help nobody across.
 const NO_CROSSING: Array[String] = ["forest_mill_leat", "forest_leat_box"]
 const VISIBLE_TO := 110.0
-const LOOK := {"stone": "#6E6C80", "deep": "#33324A", "lichen": "#6F8240", "dust": "#3A3848"}
+const LOOK := {
+	"stone": "#6E6C80",
+	"deep": "#33324A",
+	"lichen": "#6F8240",
+	"dust": "#3A3848",
+	"library": "boulder_mossy",
+	"library_metres": 1.0,
+	"library_depth": 0.04
+}
 
 
 ## `points` is the course of the stream; `height_at` a Callable(x, z) -> float.

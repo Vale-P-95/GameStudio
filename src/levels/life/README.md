@@ -40,3 +40,10 @@ Ogni voce ha un campo `why`: il motivo per cui quella cosa sta in quel posto. Se
 | `spin` | cerchio o girandola; `heading` = asse orizzontale, senza = verticale | radianti al secondo |
 
 Foto di controllo: `tools/godot/sway_shots.gd`. Solo i pezzi elencati usano la variante mossa degli shader: gli altri non costano nulla in più.
+
+## Suoni della natura (`sounds`)
+
+Vento nella vegetazione, animali lontani e legno vecchio, con il punto di provenienza. Ogni voce
+ha `sound` (uno di `AirSounds.NATURE_LOOPS` o `NATURE_NOW_AND_THEN`), `height` in metri sopra il
+suolo e i luoghi: `pieces` (inizio del nome dei pezzi) oppure `lines` del layout con `step`.
+Volumi, portata e pause sono in `src/levels/audio/air_sounds.gd`.

@@ -107,7 +107,7 @@ func setup(who: Node3D, sky: WorldEnvironment, outdoors: Array[Node3D]) -> void:
 	_rooms = InteriorRoom.load_data()
 	_build_screen()
 	_door_open = _door_player("open", 2)
-	_door_close = _door_player("close", 1)
+	_door_close = _door_player("close", 4)
 	_room_tone.name = "RoomTone"
 	_room_tone.bus = &"Ambience"
 	add_child(_room_tone)

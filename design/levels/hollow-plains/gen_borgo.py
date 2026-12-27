@@ -22,7 +22,7 @@ def ring(c, r, a0, a1, n):
 # dal più basso al più alto: il successivo copre il precedente
 SHELVES = [
     dict(id="foot", level=-11.9, poly=[(-33, 38), (-34, 45), (-28, 54), (-8, 58), (8, 58), (20, 55), (27, 48), (10, 46), (-3, 41), (-7, 37.5), (-20, 38)]),
-    dict(id="bank", level=-7.3, poly=[(3.0, 31.0), (0.9, 34.6), (-1.4, 38.4), (-2.6, 41.8), (-1.4, 45.6), (3, 48.4), (10, 49), (20, 46), (24, 38), (22, 31), (16, 29.5), (6, 30.8)]),
+    dict(id="bank", level=-7.3, poly=[(3.0, 31.0), (2.3, 34.6), (0.4, 38.4), (-1.4, 42.2), (-0.8, 45.8), (3, 48.4), (10, 49), (20, 46), (24, 38), (22, 31), (16, 29.5), (6, 30.8)]),
     dict(id="apron", level=-6.9, poly=ring(APIARY[:2], APIARY[2] + 1.6, -95, 130, 13)),
     dict(id="garden", level=-8.4, poly=[(-29.5, 25), (-30, 34), (-29, 41), (-25.5, 44.6), (-21, 43.0), (-15.4, 38.2), (-10.2, 34.0), (-7.8, 32.5), (-5.6, 31.6), (-5.0, 24.5)]),
     dict(id="upper", level=-4.1, poly=[(-22.5, 8), (-26, 17), (-27.2, 21.4), (-23.5, 24.4), (-14.5, 23.6), (-8, 23), (-5.0, 23.2), (-3.9, 21.0), (-3.0, 17.5), (0, 15.5), (0, 8)]),
@@ -34,7 +34,6 @@ SHELVES = [
 RAMPS = [
     dict(half=1.6, pts=[(0.0, 30.2, -7.3), (-0.7, 26.4, -6.4), (-1.9, 21, -4.95), (-1.7, 16.6, -4.1), (2.2, 13.1, -2.3), (8.4, 9.2, -0.6), (11.6, 5.6, 1.2), (12.8, 2.6, 1.7)]),
     dict(half=1.4, pts=[(18.4, -7.0, 4.85), (16.2, -9.4, 5.75), (15.8, -13.0, 7.6), (15.6, -15.6, 9.0)]),
-    dict(half=2.6, pts=[(-4.2, 36.6, -10.5), (-5.0, 37.9, -10.55), (-7.2, 41.6, -11.9)]),
     dict(half=1.0, pts=[(-4.3, 21.6, -4.7), (-4.2, 23.2, -5.8), (-4.1, 25, -7.1), (-3.9, 28.6, -8.5), (-4.9, 32.2, -9.1), (-8.3, 35.2, -10.2), (-13.4, 38.9, -11.4), (-18.0, 43.8, -11.9)]),
 ]
 # le due spalle del ponticello
@@ -42,10 +41,25 @@ SHOULDERS = [dict(half=1.0, pts=[(-9.0, 32.2, -8.4), (-6.4, 31.9, -8.3), (-5.2, 
 # scale: (u, v) del bordo da cui scendono, direzione di discesa in gradi locali, quota in cima
 STAIR_RISE, STAIR_RUN = 3.25, 7.8                       # stairs_worn_curve: gradoni ad arco, larghi 4,5 m
 CREST_SIZE = 1.35                                       # le mura di cresta si toccano: rotte, ma continue come nel concept
-STAIRS = [((0.0, 30.6), -34.0, -7.3), ((15.6, -7.0), -14.0, 4.85)]
-LANE = [(12, 72), (8, 60), (1.4, 53.0), (-4.6, 47.0), (-6.4, 41.6), (-4.3, 37.0), (0.0, 30.6), (-0.7, 26.4), (-1.9, 21), (-1.7, 16.6), (2.2, 13.1), (8.4, 9.2), (11.6, 5.6), (12.8, 2.6), (13.6, -0.4),
+STAIRS = [((15.6, -7.0), -14.0, 4.85)]
+# la scalinata del primo piano (stairs_borgo): bordo alto, direzione, quota; asse del modello (x, avanti, giu', mezza larghezza)
+FLIGHT_AT, FLIGHT_DEG, FLIGHT_LEVEL = (0.0, 30.6), -28.0, -7.3
+FLIGHT_AXIS = [(0, 0, 0, 2.2), (-0.05, 2.0, 0.66, 2.29), (-0.21, 3.99, 1.31, 2.37), (-0.46, 5.98, 1.97, 2.46), (-0.82, 7.94, 2.63, 2.54),
+               (-1.28, 9.89, 3.29, 2.63), (-1.84, 11.81, 3.94, 2.71), (-2.5, 13.7, 4.6, 2.8)]
+
+
+def _flight(x, ahead):
+    s, c = math.sin(math.radians(FLIGHT_DEG)), math.cos(math.radians(FLIGHT_DEG))
+    return round(FLIGHT_AT[0] + x * c + ahead * s, 2), round(FLIGHT_AT[1] - x * s + ahead * c, 2)
+
+
+FLIGHT = [_flight(x, a) for x, a, *_ in FLIGHT_AXIS]
+# il terreno resta 30 cm sotto i gradoni e torna al prato dove finiscono le ultime lastre
+FLIGHT_BED = dict(half=2.9, pts=[(*p, FLIGHT_LEVEL - down - 0.3) for p, (_, _, down, _) in zip(FLIGHT, FLIGHT_AXIS)] + [(*_flight(-3.2, 15.6), -11.95)])
+RAMPS.insert(2, FLIGHT_BED)                             # prima del letto del ruscello, che le passa accanto
+LANE = [(12, 72), (4, 62), (-4.6, 53.0), (-9.2, 46.0), *FLIGHT[:0:-2], (0.0, 30.6), (-0.7, 26.4), (-1.9, 21), (-1.7, 16.6), (2.2, 13.1), (8.4, 9.2), (11.6, 5.6), (12.8, 2.6), (13.6, -0.4),
         (15.6, -7.0), (16.2, -9.4), (15.8, -13.0), (15.6, -14.6)]
-LANE_TO_ARCH = 15                                      # fin qui e' il sentiero della mappa; oltre, la salita al mastio
+LANE_TO_ARCH = next(n for n, p in enumerate(LANE) if p == (12.8, 2.6)) + 1                                     # fin qui e' il sentiero della mappa; oltre, la salita al mastio
 BROOK = [(-4.3, 21.5), (-4.2, 23.2), (-4.1, 25), (-3.9, 28.6), (-4.9, 32.2), (-8.3, 35.2), (-13.4, 38.9), (-18.0, 43.8), (-22.5, 49), (-28.5, 56), (-36, 72)]
 # muri di contenimento: (altezza del modulo, scala, quota del ripiano che reggono, spezzata percorsa con la valle a destra di chi guarda dall'alto)
 WALLS = [
@@ -54,7 +68,7 @@ WALLS = [
     (250, 1.0, -6.9, [(-2.5, 23.4), (-2.7, 27.0)]),
     (250, 1.05, -4.7, ring(APIARY[:2], APIARY[2], -104, 104, 11)),
     (250, 1.35, -8.4, [(-29, 41), (-25.5, 44.6), (-21, 43.0), (-15.4, 38.2), (-10.2, 34.0), (-7.9, 32.7)]),
-    (250, 1.7, -7.3, [(3.0, 31.0), (0.9, 34.6), (-1.4, 38.4), (-2.6, 41.8), (-1.4, 45.6), (3, 48.4), (10, 49), (20, 46)]),
+    (250, 1.7, -7.3, [(3.0, 31.0), (2.3, 34.6), (0.4, 38.4), (-1.4, 42.2), (-0.8, 45.8), (3, 48.4), (10, 49), (20, 46)]),
 ]
 # orti a filari davanti alle case nella collina: (u, v, gradi, scala, specie); i primi si vedono dalla scala
 GARDENS = [(-15.4, 35.2, 4, 1.0, ""), (-19.9, 35.6, -3, 1.0, "_beans"), (-18.0, 38.4, 3, 1.0, "_squash"), (-22.4, 38.9, -4, 0.95, "_herbs"), (-21.4, 41.4, 3, 0.9, "")]
@@ -85,6 +99,8 @@ def near(p, line):
 
 
 def on_stairs(p, aside=3.0):
+    if near(p, FLIGHT) < aside:
+        return True
     for edge, deg, _level in STAIRS:
         s, c = math.sin(math.radians(deg)), math.cos(math.radians(deg))
         du, dv = p[0] - edge[0], p[1] - edge[1]
@@ -120,7 +136,7 @@ def retaining(s, rng):
             du, dv = b[0] - a[0], b[1] - a[1]
             deg = facing_right(a, b)
             nu, nv = math.sin(math.radians(deg)), math.cos(math.radians(deg))
-            count = max(1, round(math.hypot(du, dv) / (2.9 * size)))
+            count = max(1, math.ceil(math.hypot(du, dv) / (3.0 * size) - 0.04))      # i moduli si addentano: mai piu' larghi del passo
             for i in range(count):
                 t = (i + 0.5) / count
                 p = (a[0] + du * t, a[1] + dv * t)
@@ -138,8 +154,8 @@ def crests(s):
     """Mura rotte che scendono dal mastio: più alte vicino alla torre, sempre più basse verso valle."""
     for n, line in enumerate(CRESTS):
         for i, (a, b) in enumerate(zip(line[:-1], line[1:])):
-            tall = ("cbbbaba", "ba", "a")[n][i]
-            deg = facing_right(b, a)                                     # i moduli salgono verso il mastio
+            tall = ("cabcaba", "ba", "a")[n][i]
+            deg = facing_right(b, a) + (180 if (n, i) in ((0, 3), (0, 4)) else 0)      # i moduli salgono verso il mastio; due sono girati: niente denti in fila
             p = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
             s.put("castle_crest_" + tall, *world(p), turn(deg), 3.0, CREST_SIZE, span=round(math.hypot(b[0] - a[0], b[1] - a[1]) / 2, 2))
 
@@ -152,10 +168,10 @@ def place(s, rng):
         s.house(k, *world((u, v)), yaw=turn(deg), **extra)
 
     house("castle_keep", *KEEP["at"], -46, s=1.12, cellar=True)   # lo spigolo crollato guarda la salita
-    put("castle_arch_great", 12.6, 3.0, -8, 0.0, 1.3)
+    put("castle_arch_great", 12.6, 3.0, -8, 0.0, 1.1)
     crests(s)
     house("house_hill", -20.8, 28.0, 3, s=1.15)
-    house("house_wavy", -9.8, 27.8, 9, s=0.95)
+    house("house_burrow", -9.8, 27.8, 9, s=1.05)
     house("house_stepped", -15.8, 16.2, -6, s=1.15)
     house("house_aframe", -6.5, 12.6, -18, s=1.3)
     house("dovecote", 3.4, 6.2, 0)
@@ -164,7 +180,7 @@ def place(s, rng):
         a = math.radians(deg)
         put("beehive_skep", APIARY[0] + 5.7 * math.sin(a), APIARY[1] + 5.7 * math.cos(a), deg, 0.7, 1.4)
     retaining(s, rng)
-    put("stairs_wide", -5.7, 39.2, -30, 1.0, shelf=-10.6)          # gli ultimi gradini, larghi, sul prato della via
+    put("stairs_borgo", *FLIGHT_AT, FLIGHT_DEG, 2.6, shelf=FLIGHT_LEVEL)   # la scalinata larga che riempie il primo piano
     for edge, deg, level in STAIRS:
         a, half = math.radians(deg), STAIR_RUN / 2 - 1.2
         put("stairs_worn_curve_m", edge[0] + half * math.sin(a), edge[1] + half * math.cos(a), deg, 2.6, shelf=level)
@@ -184,7 +200,10 @@ def place(s, rng):
     put("fence_post", -21.8, 46.4, 12, 0.6, 2.6)                    # il palo storto che segna il guado, in primo piano
     for u, v, deg in [(-3.1, 23.2, 92), (-2.4, 26.2, 92)]:
         put("fence_a" if rng.random() < 0.5 else "fence_b", u, v, deg, 0.0, 1.35)
-    put("fence_b", -4.0, 34.0, 56, 0.0, 1.2, pitch=22)               # il parapetto della scala, inclinato come i gradini
+    for (u, v), out in ((FLIGHT[2], 2.7), (FLIGHT[3], 2.8)):          # il parapetto della scala, inclinato come i gradini
+        put("fence_b", u - out * 0.88, v - out * 0.47, 90 + FLIGHT_DEG, 0.0, 1.0, pitch=18)
+    for i, (u, v) in enumerate([(9.0, 45.6), (11.9, 45.3), (14.8, 44.4), (17.4, 42.9)]):     # il recinto del pascolo sul prato basso
+        put("fence_a" if i % 2 else "fence_b", u, v, (2, 12, 24, 34)[i], 0.0, 1.0)
     for u, v, k, size in [(-24.6, 37.6, "thorn_tree", 2.2), (17.0, 38.0, "tree_gold", 0.8), (28, 60, "walnut_tree", 0.8)]:
         put(k, u, v, u * 13, 2.2, size)
     for i, (a, b) in enumerate(zip(BROOK[:-1], BROOK[1:])):      # sassi sulle sponde e nel letto
@@ -210,7 +229,9 @@ def worn(rng):
 def greens():
     """Verde piu' fresco dove c'e' acqua o ombra: (spezzata nel mondo, raggio, colore, peso)."""
     line = lambda pts: [world(p) for p in pts]
-    out = [(line(BROOK), 4.6, (0.46, 0.88, 0.44), 0.95)]
+    # tutto il colle e' prato verde-dorato, non sabbia: la tavola lo stacca dalla piana di grano
+    out = [(line([(2, -30), (2, 10), (-4, 40)]), 44.0, (0.56, 0.90, 0.46), 0.85)]
+    out += [(line(BROOK), 4.6, (0.46, 0.88, 0.44), 0.95)]
     out += [(line(w), 2.8, (0.56, 0.90, 0.54), 0.8) for _, _, _, w in WALLS]
     out += [(line(c), 3.4, (0.60, 0.90, 0.58), 0.75) for c in CRESTS]
     out += [(line([(u, v), (u + 0.1, v)]), 4.2, (0.58, 0.92, 0.52), 0.8) for u, v, *_ in GARDENS]

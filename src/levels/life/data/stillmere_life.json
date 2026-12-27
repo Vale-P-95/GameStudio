@@ -60,5 +60,9 @@
    "count": 18,
    "why": "ristagno coperto di ninfee sotto la passerella del santuario, verso sera"
   }
+ ],
+ "sounds": [
+  {"sound": "stillmere_reeds", "pieces": ["marsh_reed_bed"], "height": 1.2},
+  {"sound": "stillmere_heron", "pieces": ["marsh_reed_bed"], "height": 3}
  ]
 }

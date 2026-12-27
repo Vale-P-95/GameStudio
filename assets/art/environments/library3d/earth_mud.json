@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 5.0,
+ "depth_m": 0.15,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Fango scuro battuto dai carri: solchi, orme di zoccoli e stivali, fondi umidi, ciottoli e aghi",
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 2.11
+}

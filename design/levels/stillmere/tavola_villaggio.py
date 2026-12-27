@@ -25,7 +25,7 @@ HOUSES = [  # pezzo, x e z di prima -> x, y, z, yaw, pianta, altezza
     # in fondo al pontile. La torre e' storta gia' nel modello: girata cosi' pende a destra per chi arriva, e la prima rampa
     # guarda il villaggio. Inclinarla ancora romperebbe la salita
     (("marsh_boat_house", -175.6, 59.8), (-125.7, 0.475, 69.0, -80, 1.0, 1.0)),
-    (("marsh_watchtower", -125.18, 78.82), (-114.0, -0.05, 74.5, -90, 1.5, 1.5)),
+    (("marsh_watchtower", -125.18, 78.82), (-113.2, -0.47, 75.0, -90, 1.75, 1.75)),
 ]
 
 REMOVE = [  # chiudevano l'acqua fra il pontile e le case, o stavano dove adesso c'e' una casa
@@ -44,14 +44,14 @@ MOVE = [
     (("marsh_catwalk_6", -156.8, 63.0), dict(x=-143.4, z=65.3, yaw=-14, y=-0.125)),
     (("marsh_catwalk_6", -144.6, 63.0), dict(x=-141.8, z=59.5, yaw=-17, y=-0.125)),
     # attorno al secondo scafo, fino alla torre
-    (("marsh_pier_4", -129.59, 74.41), dict(x=-131.3, z=75.0, yaw=45)), (("marsh_pier_4", -158.0, 69.4), dict(x=-127.0, z=76.7)),
+    (("marsh_pier_4", -129.59, 74.41), dict(x=-131.3, z=75.0, yaw=225)), (("marsh_pier_4", -158.0, 69.4), dict(x=-127.0, z=76.7)),
     (("marsh_pier_4", -168.0, 74.6), dict(x=-122.7, z=75.7)),
     (("marsh_pier_nets", -130.6, 68.7), dict(x=-119.5, z=72.5, yaw=153)),
     # il banco del pesce sta davanti all'affumicatoio, reti e panni sul ramo del pontile
     (("marsh_fish_rack", -168.0, 75.3), dict(x=-158.0)), (("marsh_net_rack", -168.0, 68.3), dict(x=-163.5, z=65.4, yaw=94)),
     (("marsh_laundry", -156.3, 69.0), dict(x=-161.2, z=66.6, yaw=94)),
     (("marsh_fish_traps", -170.5, 74.9), dict(x=-167.4, z=76.8, y=-0.1)), (("marsh_fish_traps", -160.5, 69.4), dict(x=-158.9, z=66.3, y=-0.1)),
-    (("marsh_fish_traps", -159.3, 74.4), dict(x=-152.6, z=86.0, y=1.68, yaw=10)), (("marsh_fish_traps", -170.9, 64.4), dict(x=-166.6, z=61.0, y=-0.1)),
+    (("marsh_fish_traps", -159.3, 74.4), dict(x=-152.6, z=84.8, y=1.68, yaw=10)), (("marsh_fish_traps", -170.9, 64.4), dict(x=-166.6, z=61.0, y=-0.1)),
     # barche: la grande di canne in primo piano, due nello specchio d'acqua fra i pontili, le altre fuori dalle case
     (("marsh_reed_boat", -167.0, 63.5), dict(x=-167.4, z=66.8, yaw=-84)), (("marsh_reed_boat", -133.0, 69.0), dict(x=-157.6, z=63.6, yaw=60)),
     (("marsh_reed_boat", -133.5, 76.6), dict(x=-157.3, z=68.0, yaw=28)),

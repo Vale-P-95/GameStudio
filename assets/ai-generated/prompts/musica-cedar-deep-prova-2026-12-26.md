@@ -1,6 +1,6 @@
 # Tema di Cedar Deep: prova con e senza filmato (26/12/2026)
 
-Prova chiesta da Valerio il 26/12/2026. **In attesa del suo ascolto: nessuno dei due brani è nel gioco.** ElevenLabs, connettore completo, piano Starter; una sola generazione per versione. File: `/mnt/project-files/audio/musica-cedar-deep-prova/`.
+Prova chiesta da Valerio il 26/12/2026. **Valerio ha scelto la versione con il filmato (26/12):** è nel gioco come `audio/music/mus_cedar_deep_theme_01.ogg`, tagliata a 113,5 s e portata a -20 LUFS. ElevenLabs, connettore completo, piano Starter; una sola generazione per versione. File: `/mnt/project-files/audio/musica-cedar-deep-prova/`.
 
 | File | Modello | Generazione | Crediti |
 | --- | --- | --- | --- |

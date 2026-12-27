@@ -55,7 +55,7 @@ Approvate da Valerio il 23/12/2026. La piazza della Cancelleria (K09) è il cort
 
 **Arena.** Il centro resta libero tra le due file di lampioni (circa 36 × 28 m; prima si contavano 46 × 28 m da muro a muro). La sessione dei combattimenti lo tenga presente.
 
-**Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro la torre del Grande Archivio (`hold_chancellery`: corpo di 14 m, due ordini tra contrafforti e guglie, portale acceso, medaglione, due stendardi, cuspide blu; in gioco è scalata 1,7 e porta il quadrante `hold_chancellery_clock`). Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
+**Facciate e torre (tavola 205).** Il cortile ha facciate proprie in calcare chiaro (`hold_archive_front_a/b/c`) e al centro il palazzo della Cancelleria (`hold_chancellery`, tavola 07): fronte di 46 m con portico a colonne e timpano, ali a mansarda con abbaini, padiglioni d'angolo, torre a gradoni con guglia alta 52,5 m e quadrante `hold_chancellery_clock` su tre lati. Porta e soglia sono dove erano. Modello in `tools/blender/village_kit/late_scriven_palazzo.py`; le finestre accese sono le stesse a ogni distanza. Pezzi in `tools/blender/village_kit/archive.py`. Il calcare è la superficie condivisa `stone_city` schiarita, in `assets/art/3d/environments/scrivenhold/limestone/`. Gli altri palazzi della città non cambiano.
 
 ## Il canale (tavola 204)
 

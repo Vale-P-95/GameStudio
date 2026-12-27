@@ -49,7 +49,8 @@ var _placed: Dictionary[String, int] = {}
 ## thickness of the faces), folds (0-1, see
 ## the shader), skip (areas [x0, x1, z0, z1] with walls of their own), under_rim (true: no
 ## face rises over the ground behind the wall), flush (areas [x0, x1, z0, z1] where the faces
-## sink until their tops meet the ground behind them).
+## sink until their tops meet the ground behind them), library, library_metres, library_depth
+## (rock of the library over the faces, see LibraryRock).
 ## `height_at` is a Callable(x, z) -> float.
 func build(
 	spec: Dictionary,
@@ -68,6 +69,7 @@ func build(
 	_material.set_shader_parameter("folds", float(spec.get("folds", 0.0)))
 	if spec.has("bed_metres"):
 		_material.set_shader_parameter("bed_metres", float(spec["bed_metres"]))
+	LibraryRock.wear(_material, spec)
 	GroundPatches.apply(_material, patches)
 	_keep_clear(layout)
 	var groups: Dictionary[String, Array] = {}

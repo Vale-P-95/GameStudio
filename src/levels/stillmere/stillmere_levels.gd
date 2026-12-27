@@ -234,7 +234,7 @@ const DECKS: Dictionary[String, float] = {
 const CHIMNEYS: Dictionary[String, Vector3] = {
 	"marsh_house_two": Vector3(1.35, 9.62, -0.75),
 	"marsh_boat_house": Vector3(1.55, 7.15, -0.35),
-	"marsh_smokehouse": Vector3(-0.98, 10.9, 0.03),
+	"marsh_smokehouse": Vector3(-0.98, 11.3, 0.03),
 }
 ## Width of a puff at the mouth of a house chimney (m).
 const SMOKE_SIZE := 0.5

@@ -344,6 +344,11 @@
    "tail_sway": 0.008
   },
   "fly_model": "pigeon_fly",
+  "voice": "pigeon",
+  "pause": [
+   5,
+   12
+  ],
   "calls": false,
   "raised": 0.7,
   "climbs": 7.0
@@ -378,6 +383,11 @@
    "tail_sway": 0.008
   },
   "fly_model": "gull_fly",
+  "voice": "gull",
+  "pause": [
+   6,
+   14
+  ],
   "calls": false,
   "raised": 0.7,
   "climbs": 7.0
@@ -411,6 +421,11 @@
    "tail_sway": 0.008
   },
   "fly_model": "crow_fly",
+  "voice": "crow",
+  "pause": [
+   8,
+   18
+  ],
   "calls": false,
   "raised": 0.7,
   "climbs": 7.0
@@ -542,6 +557,11 @@
   ],
   "in_rain": true,
   "ink": 0.002,
+  "voice": "crab",
+  "pause": [
+   12.0,
+   30.0
+  ],
   "reach": 30.0,
   "back_after": 20.0,
   "tints": [
