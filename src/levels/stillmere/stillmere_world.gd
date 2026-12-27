@@ -24,15 +24,6 @@ const THIN_FLATS_DEPTH := 2.0
 const THIN_FLATS_HEIGHT := 2.0
 ## Slope (0-1) above which the auto shader shows the hill layer.
 const TERRAIN_AUTO_SLOPE := 1.0
-## The lake: clear over the shallows; waves that lean to the eye keep it dark under a pale sky.
-const LAKE_LOOK := {
-	"deep_color": Color("#1B4A46"),
-	"shallow_color": Color("#468072"),
-	"alpha_shallow": 0.6,
-	"shore_fade": 1.1,
-	"wave_strength": 0.16,
-	"swell_lean": 0.28,
-}
 ## A scene trigger is never smaller than this (m).
 const TRIGGER_MIN_RADIUS := 4.0
 ## Terrain3D collision mode "Dynamic / Game" (the addon exposes no named constant).
@@ -461,8 +452,8 @@ func _build_water() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(size, size)
 	var material := StorybookAtmosphere.make_water_material("lake")
-	for key: String in LAKE_LOOK:
-		material.set_shader_parameter(key, LAKE_LOOK[key])
+	for key: String in StorybookAtmosphere.LAKE_LOOK:
+		material.set_shader_parameter(key, StorybookAtmosphere.LAKE_LOOK[key])
 	var water := MeshInstance3D.new()
 	water.name = "Water"
 	water.mesh = plane

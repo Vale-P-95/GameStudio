@@ -8,18 +8,18 @@
   },
   {
    "bark_tris": 0,
-   "leaf_tris": 976,
-   "bytes": 54012
+   "leaf_tris": 697,
+   "bytes": 43936
   },
   {
    "bark_tris": 0,
-   "leaf_tris": 648,
-   "bytes": 36596
+   "leaf_tris": 468,
+   "bytes": 33920
   }
  ],
  "size_m": [
-  1.9,
-  1.8,
-  1.97
+  2.0,
+  2.21,
+  1.71
  ]
 }
