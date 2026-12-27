@@ -1,0 +1,12 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+#define HEAVY_NEAR near_map
+#define HEAVY_FAR far_map
+#define HEAVY_NEAR_GROUND near_ground
+#define HEAVY_FAR_GROUND far_ground
+#define HEAVY_WAKE wake_map
+#define HEAVY_NOISE heavy_noise
+#define HEAVY_NEAR_WINDOW u.near_window
+#define HEAVY_FAR_WINDOW u.far_window
+#define HEAVY_WAKE_WINDOW u.wake_window
+#define HEAVY_WIND u.wind.xy
+#define HEAVY_TIME u.wind.z

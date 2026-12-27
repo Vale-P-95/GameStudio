@@ -1,0 +1,72 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// The one 64^3 texture of the detail, made once. It repeats without a seam.
+// r = soft lumps (rounded cells broken by finer ones), mean 0.5
+// g b a = a field that turns and never piles up (curl of a noise), 0.5 = still
+#define SIDE 64
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 8) in;
+layout(rgba8, set = 0, binding = 0) uniform restrict writeonly image3D noise_map;
+
+uvec3 scramble(uvec3 v) {
+	v = v * 1664525u + 1013904223u;
+	v.x += v.y * v.z;
+	v.y += v.z * v.x;
+	v.z += v.x * v.y;
+	v ^= v >> 16u;
+	v.x += v.y * v.z;
+	v.y += v.z * v.x;
+	v.z += v.x * v.y;
+	return v;
+}
+
+vec3 random(ivec3 cell, int period, uint seed) {
+	uvec3 c = uvec3(cell - period * ivec3(floor(vec3(cell) / float(period))));
+	return vec3(scramble(c + seed * uvec3(17u, 59u, 83u))) / 4294967295.0;
+}
+
+float cells(vec3 p, int period, uint seed) {
+	ivec3 base = ivec3(floor(p));
+	float best = 9.0;
+	for (int i = 0; i < 27; i++) {
+		ivec3 c = base + ivec3(i % 3, (i / 3) % 3, i / 9) - 1;
+		vec3 d = vec3(c) + random(c, period, seed) - p;
+		best = min(best, dot(d, d));
+	}
+	return 1.0 - clamp(sqrt(best), 0.0, 1.0);
+}
+
+float gradient_noise(vec3 p, int period, uint seed) {
+	ivec3 base = ivec3(floor(p));
+	vec3 f = p - vec3(base);
+	vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+	float sum = 0.0;
+	for (int i = 0; i < 8; i++) {
+		ivec3 o = ivec3(i & 1, (i >> 1) & 1, i >> 2);
+		vec3 g = normalize(random(base + o, period, seed) * 2.0 - 1.0 + 1e-4);
+		vec3 w = mix(1.0 - u, u, vec3(o));
+		sum += w.x * w.y * w.z * dot(g, f - vec3(o));
+	}
+	return sum;
+}
+
+vec3 potential(vec3 uvw) {
+	vec3 sum = vec3(0.0);
+	for (int i = 0; i < 3; i++) {
+		uint seed = uint(20 + i);
+		sum[i] = gradient_noise(uvw * 4.0, 4, seed) + 0.4 * gradient_noise(uvw * 8.0, 8, seed + 5u);
+	}
+	return sum;
+}
+
+void main() {
+	vec3 uvw = (vec3(gl_GlobalInvocationID) + 0.5) / float(SIDE);
+	float lumps = 0.55 * cells(uvw * 4.0, 4, 1u) + 0.3 * cells(uvw * 8.0, 8, 2u);
+	lumps += 0.15 * cells(uvw * 16.0, 16, 3u);
+	lumps += 0.35 * gradient_noise(uvw * 4.0, 4, 9u) + 0.15 * gradient_noise(uvw * 10.0, 10, 11u);
+	const float E = 0.5 / float(SIDE);
+	vec3 px = potential(uvw + vec3(E, 0, 0)) - potential(uvw - vec3(E, 0, 0));
+	vec3 py = potential(uvw + vec3(0, E, 0)) - potential(uvw - vec3(0, E, 0));
+	vec3 pz = potential(uvw + vec3(0, 0, E)) - potential(uvw - vec3(0, 0, E));
+	vec3 curl = vec3(py.z - pz.y, pz.x - px.z, px.y - py.x) / (2.0 * E) / 14.0;
+	lumps = (lumps - 0.44) * 1.7 + 0.5;
+	imageStore(noise_map, ivec3(gl_GlobalInvocationID), vec4(lumps, curl * 0.5 + 0.5));
+}
