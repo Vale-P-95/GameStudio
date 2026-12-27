@@ -17,6 +17,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Luce del cielo e memoria del suolo accese in qualità media e alta (PR 720, aperta).
 - Luce portata verso le tavole, rivista due volte il 26/12: sole più basso (`noon_elevation` 32) che accende le facciate e getta ombre viola lunghe in piazza e nel cortile; terreno meno slavato, cielo più azzurro, luce delle 15.30 non più spenta, sera senza rosa.
 - Chiome e foglie più piene e dettagliate da vicino: querce, cespugli, pioppo e mandorlo; l'albero spinoso ha ora foglie e chiome piatte come nella tavola ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
+- **Acqua (26/12, PR 840):** la cisterna mostra il fondo di terra e non ha più erba dentro, ruscelli limpidi.
 
 ## Decisioni e perché
 - I muri di sostegno restano quelli vecchi: ritagliati perdevano carattere (PR 737); dal 26/12 quelli da 2,5 m del borgo sono pietre a secco chiare e distinte, come nella sua tavola, senza perdere il profilo irregolare.
