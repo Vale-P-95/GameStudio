@@ -8,6 +8,10 @@
 [ext_resource type="Script" path="res://src/levels/narrows_porto/arch_beam.gd" id="11_beam"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="12_corner"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/loggia_pesce.glb" id="13_loggia"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/porta_porto.glb" id="14_porta"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scala_porta.glb" id="15_scala"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_barche.glb" id="16_rimessa"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/case_terrazza.glb" id="17_case"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_near.tres" id="3_near"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_medium.tres" id="4_medium"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_far.tres" id="5_far"]
@@ -20,6 +24,7 @@ ambient_light_source = 3
 tonemap_mode = 2
 ssao_enabled = true
 ssao_radius = 1.2
+ssao_light_affect = 0.35
 fog_enabled = true
 fog_sky_affect = 0.0
 glow_enabled = true
@@ -61,7 +66,34 @@ casters = PackedStringArray("LoggiaFacciata", "Oggetti")
 replaces = PackedStringArray("Loggia del pesce", "Loggia del pesce tetto", "Loggia del pesce deposito", "porta del sale", "Banco del pesce", "Botti del sale")
 solids = PackedVector4Array(18.6, 3.5, -16, 0.27, 19.4, 3.5, -16.05, 0.24, 20.15, 3.5, -15.98, 0.29, 22.88, 3.5, -9.58, 0.3, 22.62, 3.5, -8.98, 0.27)
 sun = NodePath("../Sun")
-bounces = PackedVector3Array(13.2, 4.1, -11.4, 16.5, 4.1, -11.4, 19.8, 4.1, -11.4)
+bounces = PackedVector3Array(14.0, 4.1, -11.6, 19.4, 4.1, -11.6)
+
+[node name="Porta" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("14_porta")
+casters = PackedStringArray("PortaAnte")
+replaces = PackedStringArray("porta", "anta")
+
+[node name="Scala" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("15_scala")
+casters = PackedStringArray()
+replaces = PackedStringArray("Porta, prima rampa", "Porta, seconda rampa", "muro scala est", "muro scala ovest")
+
+[node name="Rimessa" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("12_corner")
+model = ExtResource("16_rimessa")
+casters = PackedStringArray("RimessaFacciata", "RimessaOggetti")
+replaces = PackedStringArray("Rimessa delle barche", "Rimessa delle barche tetto", "Rimessa delle barche pavimento", "Rastrelliera delle assi")
+solids = PackedVector4Array(31.28, 3.5, -17.0, 0.36, 34.8, 3.5, -17.15, 0.22, 32.55, 3.5, -17.14, 0.36, 33.2, 3.5, -17.14, 0.36, 33.85, 3.5, -17.14, 0.36, 34.0, 3.5, -11.63, 0.27, 34.0, 3.5, -12.47, 0.27, 29.92, 3.5, -11.02, 0.31, 37.98, 3.5, -17.02, 0.45)
+sun = NodePath("../Sun")
+bounces = PackedVector3Array(34, 4.1, -12)
+
+[node name="Case" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("17_case")
+casters = PackedStringArray("CaseAperture")
+replaces = PackedStringArray("Casa 1", "Casa 1 tetto", "Casa 1 porta", "Casa 2 tetto", "Casa 3", "Casa 3 tetto", "Casa 3 porta")
 
 [node name="Sea" type="Node3D" parent="."]
 script = ExtResource("10_sea")

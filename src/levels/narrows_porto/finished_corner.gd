@@ -4,7 +4,8 @@
 class_name FinishedCorner
 extends Node3D
 
-## The mesh nobody sees: plain walls and roof that throw the shadow of all the stones.
+## How the name of the mesh nobody sees begins: plain walls and roof that throw the shadow of all
+## the stones.
 const SHADOW := "Ombra"
 const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 
@@ -37,7 +38,7 @@ func _ready() -> void:
 	var built := model.instantiate()
 	add_child(built)
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
-		if drawn.name == SHADOW:
+		if drawn.name.begins_with(SHADOW):
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			continue
 		if not casters.has(drawn.name):

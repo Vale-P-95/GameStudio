@@ -61,6 +61,24 @@ PIANEROTTOLI = {
     "Pianerottolo alto": (27.0, 29.5, 46.48, 47.98, 20.0),
 }
 
+# il muro a destra della scala della porta scende con i gradini, come nella tavola: (y0, y1, cima)
+def muro_scala_est():
+    """Tratti lunghi quattro gradini, con la cima 1,1 m sopra il gradino più alto di ciascuno."""
+    tratti = []
+    for nome in ("Porta, prima rampa", "Porta, seconda rampa"):
+        _, y, z, _, _, alzate, alto, pedata = SCALE[nome]
+        for i in range(0, alzate - 1, 4):
+            a, b = y + i * pedata, y + min(i + 4, alzate) * pedata
+            tratti.append((a, b, z + alto * min(i + 4, alzate) / alzate + 1.1))
+    # il pianerottolo segue la fine della prima rampa; l'ultimo tratto arriva alla terrazza
+    pieni = []
+    for k, (a, _, cima) in enumerate(tratti):
+        pieni.append((a, tratti[k + 1][0] if k + 1 < len(tratti) else 23.04, min(cima, TERRAZZA + 1.0)))
+    return pieni
+
+
+PORTA_CIMA = 7.9  # cima del muro sopra l'arco della porta del porto
+
 TORRE = (-4.5, 4.0, 2.9, 17.5)  # centro, raggio alla base, quota della lanterna
 GRU = (7.5, 3.4, 2.6, BANCHINA + 1.4)
 SCIVOLO = (31.0, 36.0, -10.0, 4.0, BANCHINA)
@@ -267,12 +285,15 @@ def costruisci(uscita, viste=True):
     # porta del porto e muri accanto alla scala
     scatola("porta", 23.52, 24, 9.95, 10.8, BANCHINA, 7.0, "muro")
     scatola("porta", 27, 28.98, 9.95, 10.8, BANCHINA, 7.0, "muro")
-    scatola("porta", 23.52, 28.98, 9.95, 10.8, 7.0, 8.4, "muro")
+    scatola("porta", 23.52, 28.98, 9.95, 10.8, 7.0, PORTA_CIMA, "muro")
     scatola("anta", 23.9, 24.0, 8.6, 10, BANCHINA, 6.9, "legno")
     scatola("anta", 27.0, 27.1, 8.6, 10, BANCHINA, 6.9, "legno")
-    scatola("muro scala est", 27.0, 27.5, 10.8, 23.04, BANCHINA, TERRAZZA + 1.0, "muro")
+    for y0, y1, cima in muro_scala_est():
+        scatola("muro scala est", 27.0, 27.5, y0, y1, BANCHINA, cima, "muro")
     scatola("muro scala ovest", 23.5, 24.0, 17.0, 23.04, SALE, TERRAZZA + 1.0, "muro")
-    scatola("riempimento", 27.5, 30, 18.0, 23.04, -1.5, TERRAZZA, "roccia")
+    for y0, y1, cima in muro_scala_est():  # terra a gradoni, sempre più bassa del muro che la tiene
+        if y1 > 18.0:
+            scatola("riempimento", 27.5, 30, max(y0, 18.0), y1, -1.5, min(cima - 0.3, TERRAZZA), "roccia")
 
     # fessure e vuoti accanto alle scale, trovati camminando in Godot
     scatola("muro scala ovest", 23.5, 24.0, 10.8, 15.56, -1.4, SALE + 1.0, "muro")

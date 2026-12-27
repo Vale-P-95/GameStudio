@@ -27,7 +27,9 @@ LUCI, LARGA, ALTA = 4, 2.6, 2.7
 IMPOSTA, CONCIO = 1.95, 0.40
 MURO = 0.6
 SPORTO = 0.4
-LASTRE = (12.9, 23.5)  # il lastricato e il bordo, lungo la banchina
+LASTRE = (0.0, 26.5)  # il lastricato e il bordo, lungo la banchina
+# il resto del piano davanti alla porta e alla rimessa: (x0, x1, y0, y1)
+PIAZZALI = ((26.5, 29.0, 4.62, 10.0), (29.0, 40.0, 4.0, 10.0))
 FINESTRE = ((1, (1.0, 0.93)), (3, (0.95, 1.0)))  # sopra quale arco, e quanto sono aperte le ante
 
 PILA = (X1 - X0 - LUCI * LARGA) / (LUCI + 1)
@@ -175,7 +177,7 @@ def tetto(c):
 def dentro(c):
     fondo, soffitto = Y1 - 0.5, SALE - 0.3 - Z
     lungo = fondo - Y0 - MURO
-    for largo, posa in ((X1 - X0 - 1.0, lambda p: p + (X0 + 0.5, fondo, Z)), (lungo + 0.06, verso_est(X0 + 0.5, Y0 + MURO)),
+    for largo, posa in ((X1 - X0 - 0.84, lambda p: p + (X0 + 0.42, fondo, Z)), (lungo + 0.06, verso_est(X0 + 0.5, Y0 + MURO)),
                         (lungo + 0.06, verso_ovest(X1 - 0.5, fondo + 0.06))):
         # sasso raccolto, non squadrato: nessuno spende scalpello dove si appoggiano le botti
         muro(c, largo, soffitto, posa, pezzo=(0.16, 0.60), corso=(0.14, 0.36), sporge=0.045, storto=0.026, tondo=0.045, passo=0.24,
@@ -201,9 +203,11 @@ def terreno(c):
         pila = min(abs(x - X0 - PILA / 2 - i * (PILA + LARGA)) for i in range(LUCI + 1))
         return 0.10 + 0.75 * math.exp(-(Y0 - y) / 0.5) * math.exp(-max(0, pila - 0.3) / 0.35) + 0.35 * math.exp(-(y - 0.6) / 0.5)
 
-    lastricato(c, a, b, 0.62, Y0, quota, sporco=porte, muschio=verde)
+    lastricato(c, a, b, 0.62, Y0, quota, sporco=porte, muschio=verde, passo=0.4)
+    for piazza in PIAZZALI:
+        lastricato(c, *piazza, quota, sporco=porte, muschio=lambda x, y: 0.12, passo=0.4)
     lastricato(c, X0 + 0.45, X1 - 0.45, Y0, Y1 - 0.45, quota, riga=(0.5, 0.8), pezzo=(0.6, 1.2), chiara=0.86,
-               sporco=lambda x, y: 0.95)
+               sporco=lambda x, y: 0.95, passo=0.4)
     x = a
     while x < b - 0.05:  # il cordolo: pietre lunghe, consumate dalle cime
         w = min(c.a_caso(0.9, 1.5), b - x)
@@ -220,8 +224,8 @@ def terreno(c):
         return np.array([0.36, 0.42, 0.32]) * (1 - t) + np.array([1.0, 1.0, 0.98]) * t
 
     muro(c, b - a, Z - 0.35 + 1.5, lambda p: p + (a, -0.045, -1.5), spesso=0.22, pezzo=(0.6, 1.3), corso=(0.36, 0.52), sporge=0.03, tondo=0.045,
-         passo=0.2, sporco=0, tono=marea, chiara=0.95, storto=0.02, muschio=lambda z: 0.25)
-    for x in (a + 2.2, a + 7.4):  # anelli per legare le barche tirate a riva, a portata di mano dalla spiaggia
+         passo=0.32, sporco=0, tono=marea, chiara=0.95, storto=0.02, muschio=lambda z: 0.25)
+    for x in (15.1, 20.3):  # anelli per legare le barche tirate a riva, a portata di mano dalla spiaggia
         posa = lambda p, x=x: p + (x, -0.12, 1.45)
         anello(c, np.array([0, -0.03, -0.12]), 0.12, 0.016, posa, n=20)
         blocco(c, "ferro", (0.07, 0.12, 0.07), lambda p: posa(p + (-0.035, -0.045, -0.02)), 0.01, 0.3, 0, 0, (0.2, 0.17, 0.15))
@@ -270,7 +274,7 @@ def oggetti(c):
         if x + 0.3 < 23.52:
             botte(c, lambda p, x=x, y=y: p + (x, y, Z + 0.012), 0.30, 0.95)
             OGGETTI.append(("Botte pronta", x, y, Z, 0.30, 0.95))
-    cesta(c, lambda p: p + (22.62, 8.98, Z + 0.012), 0.27, 0.48)
+    cesta(c, lambda p: p + (22.62, 8.98, Z + 0.012), 0.27, 0.48, fine=2)
     OGGETTI.append(("Cesta pronta", 22.62, 8.98, Z, 0.27, 0.48))
 
 

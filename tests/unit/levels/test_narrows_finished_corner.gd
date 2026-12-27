@@ -15,14 +15,18 @@ func _level(with_player: bool) -> NarrowsPorto:
 	return auto_free(level)
 
 
-func test_the_corner_takes_the_place_of_grey_pieces_that_stay_solid() -> void:
+func _corners(level: NarrowsPorto) -> Array[Node]:
+	return level.find_children("*", "FinishedCorner", false, false)
+
+
+func test_the_corners_take_the_place_of_grey_pieces_that_stay_solid() -> void:
 	var level := _level(false)
-	var corner: FinishedCorner = level.get_node("Loggia")
 	var names := {}
 	for piece: Dictionary in level.data["pezzi"]:
 		names[piece["nome"]] = true
-	for title in corner.replaces:
-		assert_bool(names.has(title)).override_failure_message("no piece " + title).is_true()
+	for corner: FinishedCorner in _corners(level):
+		for title in corner.replaces:
+			assert_bool(names.has(title)).override_failure_message("no piece " + title).is_true()
 	await get_tree().physics_frame
 	var query := PhysicsPointQueryParameters3D.new()
 	query.position = WALL
@@ -30,15 +34,15 @@ func test_the_corner_takes_the_place_of_grey_pieces_that_stay_solid() -> void:
 	assert_array(found).is_not_empty()
 
 
-func test_every_surface_of_the_corner_has_its_material() -> void:
-	var corner: FinishedCorner = _level(false).get_node("Loggia")
-	var drawn := corner.find_children("*", "MeshInstance3D", true, false)
-	assert_array(drawn).is_not_empty()
-	for mesh: MeshInstance3D in drawn:
-		if mesh.name == FinishedCorner.SHADOW:
-			continue
-		for i in mesh.mesh.get_surface_count():
-			assert_object(mesh.get_surface_override_material(i)).is_not_null()
+func test_every_surface_of_the_corners_has_its_material() -> void:
+	for corner: FinishedCorner in _corners(_level(false)):
+		var drawn := corner.find_children("*", "MeshInstance3D", true, false)
+		assert_array(drawn).is_not_empty()
+		for mesh: MeshInstance3D in drawn:
+			if mesh.name.begins_with(FinishedCorner.SHADOW):
+				continue
+			for i in mesh.mesh.get_surface_count():
+				assert_object(mesh.get_surface_override_material(i)).is_not_null()
 
 
 func test_the_paving_gives_back_light_only_by_day() -> void:
@@ -48,13 +52,15 @@ func test_the_paving_gives_back_light_only_by_day() -> void:
 	assert_float(FinishedCorner.bounce(Vector3(0.0, -0.3, 0.9), 2.0, 0.35)).is_equal(0.0)
 
 
-func test_every_stone_stays_out_of_the_shadow_pass_but_the_corner_has_a_shadow() -> void:
-	var corner: FinishedCorner = _level(false).get_node("Loggia")
-	var plain: MeshInstance3D = corner.find_child(FinishedCorner.SHADOW, true, false)
-	assert_object(plain).is_not_null()
-	assert_int(plain.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
-	for title in corner.casters:
-		assert_object(corner.find_child(title, true, false)).is_not_null()
+func test_every_corner_throws_its_shadow_with_a_plain_shape() -> void:
+	for corner: FinishedCorner in _corners(_level(false)):
+		var plain: MeshInstance3D = corner.find_child(FinishedCorner.SHADOW + "*", true, false)
+		assert_object(plain).is_not_null()
+		assert_int(plain.cast_shadow).is_equal(
+			GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		)
+		for title in corner.casters:
+			assert_object(corner.find_child(title, true, false)).is_not_null()
 
 
 func test_deep_water_gives_wren_back_to_the_shore_and_never_lifts_her() -> void:

@@ -266,7 +266,7 @@ def arco(can, luce, imposta, freccia, profondo, posa, conci=11, alto=0.40, giunt
                tinta_pietra(can, chiara), dentro=0.35, muschio=muschio * can.a_caso(0, 1))
 
 
-def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spesso=0.12, chiara=0.92, sporco=None, muschio=None):
+def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spesso=0.12, chiara=0.92, sporco=None, muschio=None, passo=0.2):
     """Lastre irregolari a filari. La faccia di sopra sta a `z` o poco sotto: Wren non inciampa."""
     filari = corsi(can, y1 - y0, *riga) + y0
     q = np.array([(x0, y0, z - 0.013), (x1, y0, z - 0.013), (x1, y1, z - 0.013), (x0, y1, z - 0.013)])
@@ -291,7 +291,7 @@ def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spe
                     y_ = p[:, 1] + a + 0.006 + storto[2] * u + storto[3] * (1 - u)
                     return np.stack([x_, y_, z - giu - spesso + np.minimum(p[:, 2], spesso)], 1)
 
-                blocco(can, "pietra", (d - s - 0.012, b - a - 0.012, spesso), porta, 0.018, 0.2, 0.001, 0.003, c,
+                blocco(can, "pietra", (d - s - 0.012, b - a - 0.012, spesso), porta, 0.018, passo, 0.001, 0.003, c,
                        senza=((2, 0),), dentro=0.3, muschio=muschio((s + d) / 2, (a + b) / 2) * can.a_caso(0, 1) if muschio else 0)
                 if muschio and can.caso.random() < muschio((s + d) / 2, (a + b) / 2) * 0.7:
                     cuscino(can, (s + can.a_caso(-0.01, 0.01), can.a_caso(a, b), z - 0.012), can.a_caso(0.05, 0.13), lungo_y=can.a_caso(1.2, 2.6))
@@ -517,25 +517,25 @@ def botte(can, posa, raggio=0.30, alta=0.95, doghe=16, coperta=True):
                    BRUNO * can.a_caso(0.85, 1.1), fibra=1, senza=((2, 0),))
 
 
-def cesta(can, posa, raggio=0.27, alta=0.42, file=15, colore=(0.70, 0.60, 0.45), manici=True):
-    """Cesta di vimini intrecciata davvero, filo per filo."""
-    stecche = 22
+def cesta(can, posa, raggio=0.27, alta=0.42, file=15, colore=(0.70, 0.60, 0.45), manici=True, fine=1):
+    """Cesta di vimini intrecciata davvero, filo per filo. `fine` = 2 per le ceste che si guardano da vicino."""
+    stecche, file = (22, file) if fine == 1 else (30, int(file * 1.5))
     r = lambda z: raggio * (0.80 + 0.20 * z / alta)
     c = np.asarray(colore)
     for i in range(stecche):
         a = 2 * math.pi * i / stecche
         z = np.linspace(0.0, alta + 0.01, 4)
         filo(can, posa(np.stack([np.cos(a) * r(z), np.sin(a) * r(z), z], 1)), 0.006, colore=c * can.a_caso(0.8, 1.0), k=4)
-    passi = stecche * 2
+    passi = stecche * (2 if fine == 1 else 3)
     for f in range(file):
         a = np.linspace(0, 2 * math.pi, passi + 1)
         z = np.full(passi + 1, (f + 0.5) / file * alta)
         q = r(z) + 0.009 * np.cos(a * stecche / 2 + math.pi * f)
-        filo(can, posa(np.stack([np.cos(a) * q, np.sin(a) * q, z], 1)), alta / file * 0.55, colore=c * can.a_caso(0.78, 1.14), k=4)
-    a = np.linspace(0, 2 * math.pi, 33)
+        filo(can, posa(np.stack([np.cos(a) * q, np.sin(a) * q, z], 1)), alta / file * 0.55, colore=c * can.a_caso(0.78, 1.14), k=4 if fine == 1 else 5)
+    a = np.linspace(0, 2 * math.pi, 65)
     for giro in (0, math.pi):
-        q = r(alta) + 0.012 * np.cos(a * 11 + giro)
-        filo(can, posa(np.stack([np.cos(a) * q, np.sin(a) * q, alta + 0.012 + 0.012 * np.sin(a * 11 + giro)], 1)), 0.013, colore=c * 0.95, k=5)
+        q = r(alta) + 0.012 * np.cos(a * 9 + giro)
+        filo(can, posa(np.stack([np.cos(a) * q, np.sin(a) * q, alta + 0.012 + 0.012 * np.sin(a * 9 + giro)], 1)), 0.013, colore=c * 0.95, k=5)
     tornito(can, [(0.0, 0.03), (r(0) - 0.005, 0.03)], posa, "corda", c * 0.45, 16)
     if manici:
         for lato in (0, math.pi):
@@ -571,23 +571,45 @@ def banco(can, posa, lungo, largo=0.8, alto=0.9):
 
 
 def pesce(can, posa, lungo=0.42):
-    """Merluzzo appoggiato sul fianco."""
-    t = np.linspace(0, 1, 12)
-    r = 0.115 * lungo * np.array([0.12, 0.62, 0.92, 1.0, 0.98, 0.88, 0.74, 0.58, 0.42, 0.28, 0.22, 0.24]) * 1.25
-    n = 10
+    """Merluzzo appoggiato sul fianco: dorso bruno a macchie, ventre chiaro, pinne, occhio e branchia. La testa sta in x = 0."""
+    t = np.array([0, 0.03, 0.08, 0.14, 0.20, 0.23, 0.30, 0.38, 0.47, 0.57, 0.67, 0.77, 0.86, 0.92])
+    r = np.array([0.018, 0.052, 0.082, 0.103, 0.116, 0.112, 0.120, 0.118, 0.106, 0.086, 0.062, 0.042, 0.028, 0.026])
+    n = 14
     a = np.linspace(0, 2 * math.pi, n, endpoint=False)
-    p, c = [], []
-    for ti, ri in zip(t, r):
-        for b in a:
-            p.append((ti * lungo, math.cos(b) * ri * 1.25, max(0, 0.45 * ri + math.sin(b) * ri * 0.55)))
-            schiena = 0.5 + 0.5 * math.cos(b)
-            c.append(np.array([0.78, 0.78, 0.74]) * (1 - schiena) + np.array([0.33, 0.35, 0.31]) * schiena)
-    f = [[i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n] for i in range(11) for j in range(n)]
-    p = np.array(p)
-    f = np.array(f)
-    can.aggiungi("pesce", posa(p), f[:, ::-1], p[f[:, ::-1]][:, :, :2], np.array(c))
-    q = np.array([(0.96, 0.02, 0.012), (1.16, 0.085, 0.008), (1.10, 0, 0.010), (1.16, -0.085, 0.008), (0.96, -0.02, 0.012)]) * lungo
-    can.aggiungi("pesce", posa(q), [[0, 4, 3, 2], [4, 0, 1, 2]], [[(0, 0)] * 4] * 2, (0.45, 0.45, 0.4), False)
+    T, A = np.meshgrid(t, a, indexing="ij")
+    R = np.repeat(r[:, None], n, 1)
+    curva = 0.03 * np.sin(T * 3.0)
+    p = np.stack([T, np.cos(A) * R + curva, np.maximum(0.004, 0.55 * R + np.sin(A) * R * 0.55)], -1).reshape(-1, 3)
+    dorso = np.clip(0.5 + 0.75 * np.cos(A), 0, 1).ravel()
+    macchie = np.clip(onda(p * 1.0, int(can.caso.integers(1 << 30)), 0.10), 0, 1) * dorso
+    c = np.array([0.70, 0.68, 0.61]) * (1 - dorso[:, None]) + np.array([0.40, 0.37, 0.27]) * dorso[:, None]
+    c = c * (1 - 0.45 * macchie[:, None])
+    c[(T.ravel() == 0.23)] *= 0.55  # la fessura della branchia
+    c[(T.ravel() == 0)] *= 0.45  # la bocca
+    m = len(t)
+    f = np.array([[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(m - 1) for j in range(n)])
+    f = f[:, ::-1]
+    can.aggiungi("pesce", posa(p * lungo), f, p[f][:, :, :2], c)
+    alto = 0.066
+
+    def pinna(punti, tinta):
+        q = np.array(punti, float) * lungo
+        k = [[0, i, i + 1, i + 1] for i in range(1, len(q) - 1)]
+        k = [g[:3] for g in k]
+        can.aggiungi("pesce", posa(q), k, [[(0, 0)] * 3] * len(k), tinta, False)
+
+    bruno = (0.36, 0.33, 0.25)
+    for x0, x1, h in ((0.27, 0.42, 0.075), (0.45, 0.62, 0.060), (0.65, 0.78, 0.045)):  # tre dorsali
+        y = lambda x: np.interp(x, t, r) + 0.03 * math.sin(x * 3) - 0.012
+        pinna([(x0, y(x0), alto * 0.8), (x0 + (x1 - x0) * 0.3, y(x0) + h, 0.03), (x0 + (x1 - x0) * 0.7, y(x1) + h * 0.7, 0.025), (x1, y(x1), alto * 0.5)], bruno)
+    for x0, x1, h in ((0.46, 0.62, 0.050), (0.65, 0.77, 0.040)):  # due anali
+        y = lambda x: -np.interp(x, t, r) + 0.03 * math.sin(x * 3) + 0.012
+        pinna([(x0, y(x0), alto * 0.6), (x1, y(x1), alto * 0.4), (x0 + (x1 - x0) * 0.6, y(x1) - h * 0.8, 0.02), (x0 + (x1 - x0) * 0.25, y(x0) - h, 0.02)], (0.48, 0.45, 0.36))
+    pinna([(0.25, 0.0, 0.130), (0.30, 0.028, 0.128), (0.40, 0.030, 0.118), (0.38, -0.02, 0.120)], (0.42, 0.38, 0.28))
+    pinna([(0.90, 0.030, 0.02), (1.03, 0.095, 0.014), (1.00, 0.012, 0.018), (1.03, -0.075, 0.014), (0.90, -0.018, 0.02)], bruno)
+    for raggio, z, tinta in ((0.021, 0.118, (0.62, 0.56, 0.36)), (0.013, 0.121, (0.05, 0.05, 0.05))):
+        q = [(0.095 + math.cos(b) * raggio, 0.030 + math.sin(b) * raggio, z) for b in a]
+        pinna(q, tinta)
 
 
 def rete(can, posa, larga=2.4, alta=1.45, maglia=0.085, colore=(0.74, 0.58, 0.36)):

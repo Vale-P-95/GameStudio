@@ -3,6 +3,9 @@
 - `loggia_pesce.glb`: il primo angolo finito (loggia del pesce, lastricato, bordo della banchina, oggetti). Si rifà con
   `python3 tools/blender/narrows_porto/angolo_loggia.py assets/art/environments/narrows_porto/loggia_pesce.glb`:
   le misure vengono da `pianta.py`, i pezzi riutilizzabili da `pezzi_veri.py`.
+- `porta_porto.glb`, `scala_porta.glb`, `rimessa_barche.glb`, `case_terrazza.glb`: gli altri edifici, ognuno dallo script con lo
+  stesso nome in `tools/blender/narrows_porto/`. Dopo una modifica a `pianta.py`: `esporta.py`, poi i cinque script.
+  Anteprima in 30 secondi senza Godot: `anteprima.py`.
 - `*.tres`: i materiali. Le superfici del modello portano il loro nome; il colore dei vertici tinge ogni pietra e ogni asse.
 - `*_colore`, `*_normali`, `*_orm`: fatte con `tools/blender/narrows_porto/materiali_veri.py`, compresse BC7 con mipmap.
 
