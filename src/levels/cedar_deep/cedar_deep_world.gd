@@ -208,6 +208,18 @@ func _init() -> void:
 	ground.path_litter = 0.35
 
 
+## The air with volume needs the finished land. How to turn it off: living_air.gd.
+func _ready() -> void:
+	super._ready()
+	LivingAir.follow_quality(self, high_quality)
+
+
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	if is_node_ready():
+		LivingAir.follow_quality(self, high)
+
+
 ## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
 func _build_environment() -> void:
 	CedarOutposts.merge_into(layout.data)

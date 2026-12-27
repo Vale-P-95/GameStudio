@@ -10,6 +10,8 @@
 extends SceneTree
 
 const VIEWS := "data/views.json"
+## The air of the game, not the one of the prototype.
+const AIR := "res://src/rendering/living_air/living_air.gd"
 const WREN_AHEAD := 5.0
 
 var _options := {
@@ -68,7 +70,7 @@ func _run() -> void:
 		"msaa": root.msaa_3d,
 		"views": {},
 	}
-	var living: GDScript = load(here.path_join("attach.gd"))
+	var living: GDScript = load(AIR)
 	for view in _views(spec):
 		var clock := _world.get_node(^"DayNightCycle")
 		clock.set("holding", false)

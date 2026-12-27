@@ -3,6 +3,8 @@
 ##
 ## Arguments, all optional: vista=gola,gola_guado,gola_ponte  ora=11  modo=oggi,aria,ritorno
 ## misura=960x540  attesa=40  uscita=/folder  quote=1 (map of the heights)  bassa=1 (low quality)
+## gioco=1 (the air of the game,
+## not the one of the prototype)
 ## "ritorno" is the view after the air is taken off: it must look like "oggi".
 ##
 ## ordini=/file.json keeps the land open and shoots what the file asks, again and again, without
@@ -16,6 +18,7 @@
 extends SceneTree
 
 const VIEWS := "data/views.json"
+const AIR := "res://src/rendering/living_air/living_air.gd"
 
 var _here := ""
 var _spec: Dictionary = {}
@@ -28,6 +31,7 @@ var _options := {
 	"uscita": "",
 	"quote": "0",
 	"bassa": "0",
+	"gioco": "0",
 	"ordini": "",
 }
 var _camera: Camera3D
@@ -183,7 +187,7 @@ func _set_hour(world: Node, preset: String, hour: float) -> void:
 
 
 func _shoot(world: Node3D, view: String, mode: String, hour: float) -> void:
-	var living: GDScript = load(_here.path_join("attach.gd"))
+	var living: GDScript = load(AIR if _options["gioco"] == "1" else _here.path_join("attach.gd"))
 	if living == null:
 		_fail("attach.gd non si carica")
 		return

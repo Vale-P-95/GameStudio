@@ -1,6 +1,6 @@
-# Aria viva: stato al 26/12/2026, 18:00 (ora italiana)
+# Aria viva: stato al 27/12/2026, 03:00 (ora italiana)
 
-Prototipo, spento: nessun file del gioco è toccato. Provato solo con disegno software nel cloud, sulla valle di prova, a Cedar Deep e alle Eight Vales. **Nessun millisecondo misurato.**
+**Dal 27/12 la versione di Cedar Deep vive in `src/rendering/living_air/` (D-069): le correzioni si fanno lì.** Qui restano le prove, i confronti e le terre non ancora accese. Provato solo con disegno software nel cloud, sulla valle di prova, a Cedar Deep e alle Eight Vales. **Nessun millisecondo misurato.**
 
 ## Che cosa c'è
 
@@ -36,7 +36,7 @@ Villaggio al secondo giro con case tonde e bosco fitto (PR 793, 795), luce e col
 2. Stillmere e Narrows sono tarate sulla luce nuova (foto del 26/12). Stillmere sul PC è già al limite (4443 MB, 16,95 ms): misurare memoria e millisecondi prima di unire.
 3. `LocalAir.advance` fuori da GDScript (circa 1,1 ms di processore).
 4. Le altre terre: una scheda in `terra/data/` per ognuna; pioggia mai guardata.
-5. Prima di accenderla nel gioco: D-026 e D-053 escludono la volumetrica, serve la decisione di Valerio.
+5. Per accendere un'altra terra: portare il suo file dati e i pezzi che le servono (acqua, spruzzi) in `src/rendering/living_air/`.
 
 ## Il gioco importato nel cloud
 
