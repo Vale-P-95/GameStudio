@@ -22,6 +22,8 @@ from tree_textures import ATLAS, CELL, INK, SUPER, dilate, lerp  # noqa: E402
 
 MEAN = (43.0, 80.4, 60.4)
 DEEP, SHADE, BODY, LIGHT, RIM = (17, 41, 50), (25, 58, 55), (42, 86, 60), (82, 126, 70), (142, 170, 92)
+# What a twig of its own leans to, as factors: the blue of old needles, the yellow of the young.
+OLD, YOUNG = np.array([0.72, 0.86, 1.16], np.float32), np.array([1.34, 1.13, 0.82], np.float32)
 EDGE = lerp(INK, SHADE, 0.55)
 TWIG = lerp(INK, (112, 54, 40), 0.35)
 # Half width of the spray along its length, as shares of the cell: the card is cut on it.
@@ -143,8 +145,9 @@ def spray(rng, size):
     layers.append((0.62, axis, size * 0.012, 0.20, 0.92))
     layers.sort(key=lambda item: item[0])
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    own = np.random.default_rng([int(axis[-1][0] * 16), 7])
     for order, points, thick, tip, full in layers:
-        sheet = twig_layer(points, size, rng, thick, tip, full)
+        sheet = twig_tone(twig_layer(points, size, rng, thick, tip, full), points, own, size)
         # Its shade on the twigs that are already there, a little lower.
         mask = sheet.getchannel("A").resize((size // 4, size // 4)).filter(ImageFilter.GaussianBlur(size * 0.0035))
         cast = np.zeros((size // 4, size // 4), np.float32)
@@ -156,6 +159,18 @@ def spray(rng, size):
         image = Image.fromarray(np.dstack([rgb, done[..., 3]]).astype(np.uint8))
         image.alpha_composite(sheet)
     return image
+
+
+def twig_tone(sheet, points, rng, size):
+    """One twig in its own green, from blue to yellow, and paler towards its tip."""
+    lean = float(np.clip(rng.normal(0.0, 0.55), -1, 1))
+    ys, xs = np.mgrid[0:size, 0:size].astype(np.float32)
+    foot, way = np.array(points[0]), np.array(points[-1]) - np.array(points[0])
+    along = np.clip(((xs - foot[0]) * way[0] + (ys - foot[1]) * way[1]) / max(float(way @ way), 1.0), 0, 1)[..., None]
+    push = np.clip(lean + 0.75 * along ** 1.8 - 0.22, -1, 1)
+    paint = np.asarray(sheet, np.float32)
+    tone = 1 + np.where(push < 0, (OLD - 1) * -push, (YOUNG - 1) * push)
+    return Image.fromarray(np.dstack([np.clip(paint[..., :3] * tone, 0, 255), paint[..., 3]]).astype(np.uint8))
 
 
 def to_mean(cell):

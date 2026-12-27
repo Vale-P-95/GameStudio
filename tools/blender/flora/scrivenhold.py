@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "trees")]
 import atlas as paint  # noqa: E402
 import lush_northcoast as lush  # noqa: E402
-from atlas import rgb  # noqa: E402
+from atlas import own_tone, rgb  # noqa: E402
 from make_tree import UP, reach_for, side_axes, tube, unit  # noqa: E402
 from parts import export  # noqa: E402
 from tree_textures import lerp  # noqa: E402
@@ -294,6 +294,7 @@ def fine_linden_spray(piece, rng, silver=0.08):
         front = k / len(places)
         colour = SILVER if rng.random() < silver else [NAVY, TEAL, BLUE, TEAL][rng.integers(0, 4)]
         colour = lerp(lerp(colour, DARK, 0.30 * (1 - front)), (104, 156, 150), 0.22 * front * rng.random())
+        colour = own_tone(colour, (x, y))
         size = rng.uniform(0.21, 0.30)
         angle = -math.pi / 2 + (x - 0.5) * 1.7 + rng.uniform(-0.5, 0.5)
         root = (x - math.cos(angle) * size * 0.45, y - math.sin(angle) * size * 0.45)

@@ -123,6 +123,21 @@ def leaf_body(kind, x, y, turn):
     return wide, None, np.abs(y)
 
 
+# What a leaf of its own leans to, as factors: cool and young green, gold, and the bronze of a few old ones.
+OWN_COOL, OWN_WARM = np.array([0.82, 0.97, 1.02], np.float32), np.array([1.20, 1.09, 0.72], np.float32)
+OLD_RIM = np.array([1.42, 0.96, 0.62], np.float32)
+
+
+def tissue(x, y, own):
+    """The flesh of a leaf 1 long: soft blotches, and the net of small veins that cross from one
+    side rib to the next. Around 0, for the lightness of the colour."""
+    a, b, c = own.uniform(0, 6.28, 3)
+    blotch = np.sin(x * 9.0 + a + 1.4 * np.sin(y * 13.0 + b)) * np.sin(y * 15.0 + c + 1.2 * np.sin(x * 7.0 + a))
+    net = np.abs(np.sin(np.abs(y) * 88.0 + 1.3 * np.sin(x * 21.0 + b)))
+    cross = np.abs(np.sin(x * 61.0 + 1.6 * np.sin(np.abs(y) * 30.0 + c)))
+    return 0.10 * blotch - 0.085 * (net < 0.24) - 0.060 * (cross < 0.20)
+
+
 def paint_leaf(canvas, spec, at, angle, length, tone, rng, young=0.0):
     """Paints one leaf over the canvas (premultiplied RGBA, 0..1) with its shade on those below.
     The leaf bends along its rib and is turned a little: one half shows less than the other."""
@@ -169,6 +184,9 @@ def paint_leaf(canvas, spec, at, angle, length, tone, rng, young=0.0):
 
     x, y = local(0, 0)
     edge, quilt, rib = shape(x, y)
+    # Its own colours come from its place, so the leaves stay where they are when these change.
+    own = np.random.default_rng([int(at[0] * 16) + 9999, int(at[1] * 16) + 9999])
+    lean, value, old = float(np.clip(own.normal(0, 0.62), -1, 1)), own.normal(0, 0.055), own.random() < 0.13
     alpha = np.clip(edge + 0.5, 0, 1)
     if quilt is None:
         # Side ribs leave the middle one and lean to the tip.
@@ -182,7 +200,7 @@ def paint_leaf(canvas, spec, at, angle, length, tone, rng, young=0.0):
         side_rib = np.zeros(x.shape, np.float32)
     ramp = np.array([spec["shade"], spec["mid"], spec["light"], spec["glow"]], np.float32) / 255
     # From the foot of the leaf to its tip, and up on the part between the ribs.
-    pos = tone + 0.16 * (np.clip(x, 0, 1) - 0.45) + 0.07 * (quilt - 0.5) + 0.20 * young
+    pos = tone + value + 0.22 * (np.clip(x, 0, 1) - 0.45) + 0.13 * (quilt - 0.5) + 0.20 * young
     normal_side = np.array([-sin, cos]) @ LIGHT
     lit = 0.5 + 0.5 * np.tanh(y * 60 * np.sign(normal_side)) * min(1.0, 0.35 + abs(normal_side))
     pos = pos + 0.10 * (lit - 0.5)
@@ -194,10 +212,23 @@ def paint_leaf(canvas, spec, at, angle, length, tone, rng, young=0.0):
     colour = colour * (cool + (1 - cool) * lit[..., None])
     if young:
         colour = colour * (1 - 0.35 * young) + ramp[3] * np.array([0.98, 1.06, 0.86], np.float32) * 0.35 * young
+    colour = colour * (1 + (OWN_COOL - 1) * -lean if lean < 0 else 1 + (OWN_WARM - 1) * lean)
+    colour = colour * (1 + tissue(x, y, own))[..., None]
+    if old and kind != "palm":
+        # Bronze that creeps in from the rim and the tip.
+        creep = smooth(0.10 * length, 0.0, edge) * smooth(0.25, 0.95, x + 0.10 * np.sin(y * 40 + lean * 9))
+        colour = colour * (1 + (OLD_RIM - 1) * (creep * 0.85)[..., None])
+    # A soft shine along the half that turns to the light.
+    shine = np.exp(-(((np.abs(y) - half * 0.42) / (half * 0.20)) ** 2)) * lit * np.sin(math.pi * np.clip(x, 0, 1))
+    colour = colour * (1 + 0.20 * shine)[..., None]
     pale = np.clip(ramp[2] * 0.45 + colour * 0.75, 0, 1)
     ink = np.array(lerp(INK, spec["shade"], 0.35), np.float32) / 255
     main_rib = (1 - smooth(0.006, 0.017, rib)) * (x < 0.93) * (x > 0.02)
-    colour += (colour * 0.72 - colour) * side_rib[..., None] * 0.75
+    colour += (colour * 0.60 - colour) * side_rib[..., None] * 0.85
+    if kind != "palm":
+        # The lit flank of every side rib, just behind its dark thread.
+        after = np.abs(run - 0.13 - np.round(run - 0.13)) * spacing
+        colour += (pale - colour) * (np.where(inside, 1 - smooth(0.003, 0.012, after), 0.0) * (0.25 + 0.75 * lit))[..., None] * 0.55
     colour += (pale - colour) * main_rib[..., None] * 0.80
     # Light caught by the rim on the side of the light, then the thin sepia edge.
     fine = max(2.0, length * 0.020)
