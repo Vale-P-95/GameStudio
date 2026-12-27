@@ -283,6 +283,10 @@ plant_reach={
 "type": "float",
 "value": 1.0
 }
+plant_trial={
+"type": "float",
+"value": 0.0
+}
 sky_farside={
 "type": "vec3",
 "value": Vector3(0.2, 0.22, 0.3)

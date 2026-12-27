@@ -207,7 +207,8 @@ static func mesh(
 		var whole := 0.0
 		for level in finest:
 			whole = maxf(whole, LodMesh.area_of(_level(model, level), part))
-		LodMesh.join(joined, levels, ends, part, use != Use.SHADOW, use == Use.ALONE, whole)
+		var soft := use != Use.SHADOW and not GradualLevels.trial("t")
+		LodMesh.join(joined, levels, ends, part, soft, soft and use == Use.ALONE, whole)
 		if joined.get_surface_count() > 0:
 			var last := joined.get_surface_count() - 1
 			if joined.surface_get_material(last) == null:
