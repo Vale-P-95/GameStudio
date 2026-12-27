@@ -210,6 +210,21 @@ func jump_to(preset_name: String) -> void:
 		_share_sky()
 
 
+## The light preset whose hour is the closest to now; the one in force where the clock stands still.
+func nearest_preset() -> String:
+	var best := String(_world.get("current_preset"))
+	if holding:
+		return best
+	var gap := INF
+	for preset_name: String in _hours:
+		var off := absf(float(_hours[preset_name]) - time_of_day)
+		off = minf(off, 24.0 - off)
+		if off < gap:
+			gap = off
+			best = preset_name
+	return best
+
+
 ## Writes sun, environment, sky and effects for the current time.
 func apply() -> void:
 	var sun: DirectionalLight3D = _world.get("sun")

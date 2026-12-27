@@ -21,6 +21,9 @@ const MAX_GRAFTS := 3
 ## grip, when it differs from the one carried (a sling hangs loose from the
 ## fist but is coiled on the hip). Null shows the carried model.
 @export var hand_scene: PackedScene
+## Model of the second of two twin tools, when the halves differ (the dividers parted at the
+## hinge). Null shows `hero_scene` in both hands.
+@export var off_hand_scene: PackedScene
 ## Stock parts of the hero model. The hero model shows only while the weapon
 ## still has exactly these parts and no grafts; once a part changes at the
 ## bench it is built from its parts again. Leave all three empty to always

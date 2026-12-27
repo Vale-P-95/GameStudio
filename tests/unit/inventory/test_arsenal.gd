@@ -1,6 +1,9 @@
 ## Unit tests for the land weapons Wren owns, finds and buys (armi-oggetti-valuta.md §14, §15).
 extends GdUnitTestSuite
 
+## Lands with no weapons of their own yet, apart from the prize of the hidden cache.
+const ONLY_CACHES: Array[String] = ["cedar_deep", "hollow_plains", "narrows", "scrivenhold"]
+
 var _arsenal: Arsenal
 var _stores: Stores
 var _bestiary: Bestiary
@@ -48,7 +51,7 @@ func test_finds_every_land_weapon_has_one_source() -> void:
 
 func test_finds_leave_out_no_weapon_of_the_playable_families() -> void:
 	var placed: Array[StringName] = []
-	for land: String in WeaponFindsData.table()["lands"]:
+	for land: String in WeaponFindsData.table()["lands"].keys() + ONLY_CACHES:
 		placed.append_array(WeaponFindsData.sources(land).keys())
 	for file in DirAccess.get_files_at("res://src/resources/weapons/regional"):
 		var id := StringName(file.trim_suffix(".remap").get_basename())

@@ -1,8 +1,9 @@
 # Stillmere e la Sentina di Wyrmcrest
 
-Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 27/12/2026, ore 17 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Dalla palude al castello, giocando (27/12):** al castello di Wyrmcrest si arriva a piedi, in fondo alla strada della rocca, o in barca dal pontile del villaggio; dalle due banchine una porta scende nella Sentina. Si torna indietro dagli stessi punti. Le due terre non stanno mai in memoria insieme. Punti e testi: `src/levels/travel/data/passages.json` e chiavi `UI.PASSAGE.*`. Immagini: `production/qa/evidence/stillmere-castello-2026-12-27.jpg` ([tecnica](../TECNICHE.md#scambio-di-terra-con-le-raccolte-svuotate)). Tempi e memoria sul PC da misurare.
 - **Scale e ingressi (27/12):** le scale delle case partono da una pedana sull'acqua e arrivano al ballatoio; tolte quelle appese a torre e vedetta; porte libere. Scendendo da una scala sopra un pontile Wren si ferma sulle assi. La torre non ha più una parete invisibile davanti alla porta ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** cinque gru, moscerini sull'acqua, reti e lanterne che dondolano; animali ridotti da 174 a 65 e al massimo 15 svegli insieme (erano 48). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
@@ -28,12 +29,13 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Problemi aperti
 - Kelpie: in 1080p il limite di 16,7 ms è rispettato in media (16,1) e al 95% (16,7), non al 99% (26,1: picchi isolati, causa non cercata); in QHD no (23,4 di media, 29,7 al 99%). Picco di memoria video 4864 MB in 1080p e 5412 in QHD su 6144. Manca il confronto in QHD con la stessa scena senza kelpie: `tools/godot/kelpie_shots.tscn` misura solo la scena con lui.
-- Sentina non misurata in QHD (PC).
+- Sentina non misurata in QHD (PC). Da misurare anche il viaggio Stillmere-castello e ritorno: durata del caricamento e memoria video dopo ogni scambio.
+- Nel disegno il castello si raggiunge dopo M-03 e la Sentina nel capitolo 9: oggi strada, barca e porte sono sempre aperte, per poterli giocare. Quando le missioni saranno nel gioco vanno chiuse fino a quei momenti.
 - Video della partenza mai mandato a Valerio.
 - Lavatoio, reti e nasse accanto al molo sopra l'acqua (controllo di posizionamento, PR 696).
 
 ## Prossimo passo
-Misurare in QHD la zona del kelpie con e senza di lui, poi cercare i picchi; memoria della posa sul kelpie (thread delle tecniche di animazione). Dopo le meccaniche: collegamento Sentina-Stillmere, suoni, rifiniture del boss.
+Misurare in QHD la zona del kelpie con e senza di lui, poi cercare i picchi; memoria della posa sul kelpie (thread delle tecniche di animazione). Dopo le meccaniche: suoni, rifiniture del boss.
 
 ## Dove leggere
 - [level design](../../design/levels/stillmere-level-design.md)
