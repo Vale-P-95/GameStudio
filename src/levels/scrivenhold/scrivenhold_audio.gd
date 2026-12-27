@@ -13,6 +13,8 @@ const BELL_HOURS := Vector2i(6, 21)
 const MARKET_HOURS := Vector2i(7, 20)
 ## A stall above this height belongs to the upper floor of the market.
 const UPPER_FLOOR := 1.0
+## Takes recorded much hotter than the other beds, brought level with them (dB).
+const HOT_DB: Dictionary[String, float] = {"market_busy": -8.0, "fountain_square": -8.0}
 
 var _markets: Array[LandSpot] = []
 var _bell := AudioStreamPlayer3D.new()
@@ -98,6 +100,7 @@ func _add_loop(bed: String, at: Vector3, unit_size: float, reach: float, take :=
 	spot.stream = load(BED % [bed, take])
 	spot.unit_size = unit_size
 	spot.max_distance = reach
+	spot.volume_db = HOT_DB.get(bed, 0.0)
 	spot.position = at + Vector3.UP * 1.0
 	add_child(spot)
 	return spot

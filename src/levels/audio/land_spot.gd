@@ -9,12 +9,24 @@ const PEAT_BOG := Vector2(-30.0, 268.0)
 const LOCK_HOUSE := Vector2(116.0, 223.0)
 const BELL_TOWER := Vector2(-112.0, -84.0)
 
+## Loudest a place of the land gets, even from right beside it (dB): without it a
+## sound grows as Wren walks up to it and covers steps, music and voices.
+const CEILING_DB := -6.0
+## A sound heard now and then rests this many times its listed pause.
+const REST := 2.0
+## And it sits this much behind the rest (dB).
+const BEHIND_DB := -4.0
+
 ## Seconds of rest between two plays, picked at random in this range. Both at
 ## zero means the stream loops without rest.
 @export var pause_min := 0.0
 @export var pause_max := 0.0
 
 var _wait := 0.0
+
+
+func _init() -> void:
+	max_db = CEILING_DB
 
 
 ## The crackle of one fire (a hearth, the forge), heard from a few steps away.
@@ -102,7 +114,8 @@ static func add_lake_shore(parent: Node, lake: Dictionary, level: float) -> void
 func _ready() -> void:
 	bus = &"Ambience"
 	if pause_max > 0.0:
-		_wait = randf_range(pause_min, pause_max)
+		volume_db += BEHIND_DB
+		_wait = randf_range(pause_min, pause_max) * REST
 		return
 	set_process(false)
 	if stream is AudioStreamOggVorbis:
@@ -117,5 +130,5 @@ func _process(delta: float) -> void:
 		return
 	_wait -= delta
 	if _wait <= 0.0:
-		_wait = randf_range(pause_min, pause_max)
+		_wait = randf_range(pause_min, pause_max) * REST
 		play()

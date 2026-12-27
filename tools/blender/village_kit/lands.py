@@ -266,7 +266,7 @@ def loggers_house(R):
     with tint(mb, '#C07048'):
         for x, L_ in ((-3.56, 1.7), (-3.42, 1.45)): lay(mb, S, Vector((x, -Y-.62, .02)), Vector((x+.05, -Y-.22, L_)), .12, .035, Vector((1, 0, 0)))
     with put(mb, 1.22, -Y-.55, 0): barrel(mb, _lh_S("botte"), .27, .74, col='#B4683E')
-    lp = [(-2.35, yb), (0., yb), (2.35, yb)]; [porch_lantern(mb, _lh_S("lanterna"), x, y, H-.33, .08, 1.) for x, y in lp]
+    lp = [(-2.35, yb), (.86, yb), (2.35, yb)]; [porch_lantern(mb, _lh_S("lanterna"), x, y, H-.33, .08, 1.) for x, y in lp]
     lamplight(mb, 0, [(x, y+.1, H-.6) for x, y in lp]+[(-2.2, -Y-.4, 1.3), (2.1, -Y-.4, 1.3), (xd, -Y-.5, 1.3), (1.15, Y+.4, 1.25)], 1.25, .55)
     S = _lh_S("tetto"); curved_roof(mb, S, f, 4, .27, moss=1.); curved_roof(mb, S, g, 3, .27, moss=1.); horn_ridge(mb, S, f, .46, .56, L3(.17, .17, .205), '#B65C3A', L3(.10, .10, .145)); ridge_moss(mb, S, f, g, 2*X+1.7)
     for u, sg in ((0, -1), (1, 1)): [scroll_beam(mb, _lh_S(f"mantovana {u} {s_}"), [h(u, v)+Vector((sg*.09, 0, .01)) for v in (.97, .70, .44, .20, .06, 0)], (0, s_, 0), L3(.14, .14, .165), .21, '#B65C3A') for h, s_ in ((f, -1), (g, 1))]
@@ -365,8 +365,8 @@ def tea_shop(R):
         with tint(mb, gr): log(mb, R, (3.6, y*.98, T2-.1), (3.6, y*.98, za-.15), .09, wob=.08)
     with put(mb, 3.6, -2.55, za-.35, 60): log(mb, R, (0, 0, 0), (0, -1.0, .02), .05, wob=.1); lantern(mb, R, 0, -.35, -.18); [log_iron(mb, R, (sg*.0, -.75+sg*.15, 0), (0, -.75+sg*.15, -.22)) for sg in (-1, 1)]; 
     with put(mb, 4.25, -2.93, za-.75, -30): fish_sign(mb, R, '#9A6A48') if False else lathe(mb, [(.10, -.12, .8), (.20, 0, 1), (.21, .12, 1), (.10, .22, 1), (.05, .25, .9), (.05, .30, 1), (0, .32, 1)], TERRA, n=L3(12, 8, 6))     # insegna: teiera
-    for x, y, zz, s_ in ((-1.9, -2.5, T2, 1.2), (.7, -2.5, T2, 1.2), (2.6, -2.45, T2, 1.0), (-2.4, -3.35, T1, 1.3), (1.4, -3.35, T1, 1.2)): merge(mb, pot(R, s_, True), x, y, zz)
-    with put(mb, 1.75, -2.5, T2): plank(mb, R, (0, 0, .42), (1.2, .34, .07)); [log(mb, R, (sg*.45, 0, 0), (sg*.45, 0, .4), .06, seg=1) for sg in (-1, 1)]
+    for x, y, zz, s_ in ((-1.9, -2.5, T2, 1.2), (0., -2.5, T2, 1.2), (3.3, -2.45, T2, 1.0), (-2.4, -3.35, T1, 1.3), (3.0, -3.35, T1, 1.2)): merge(mb, pot(R, s_, True), x, y, zz)
+    with put(mb, 2.45, -2.5, T2): plank(mb, R, (0, 0, .42), (1.2, .34, .07)); [log(mb, R, (sg*.45, 0, 0), (sg*.45, 0, .4), .06, seg=1) for sg in (-1, 1)]
     return mb, [((-4.75, -3.75, -.4), (4.75, 3.75, T1)), ((-3.85, -2.9, T1), (3.85, 2.9, T2)), ((-2.95, -2.05, T2), (2.95, 2.05, za)), ((-2.2, -1.5, za), (2.2, 1.5, zb)), ((-2.05, -1.6, zb), (2.05, 1.6, z3+.06)), ((-1.55, -1.1, z3), (1.55, 1.1, zc+1.0))]+[((-1.5, -3.7-.32*3, -.2), (.3, -3.7, 0), 0., T1), ((-1.5, -2.85-.30*3, T1-.2), (.3, -2.85, T1), T1, T2)]
 def water_mill(R):
     mb = MB(); a, H = 1.75, 3.15; gr = '#5A6CA8'
@@ -407,7 +407,7 @@ def water_mill(R):
     log(mb, R, (1.15, -a+.2, 1.25), (1.15, -a-1.55, 1.25), .13, wob=.05)
     log(mb, R, (b-.1, -b+.3, zE-.35), (b+1.65, -b+.1, zE-.15), .08, wob=.1); log(mb, R, (b, -b+.3, zE-1.1), (b+.9, -b+.2, zE-.28), .06, wob=.1, seg=2); log_iron(mb, R, (b+1.5, -b+.12, zE-.18), (b+1.5, -b+.12, zE-.75)); lantern(mb, R, b+1.5, -b+.12, zE-.9)
     with put(mb, -b-.1, -b-.45, z+.05): barrel(mb, R, .26, .6)
-    for i in range(12): t = R.uniform(0, 6.28); d = R.uniform(2.3, 2.9); boulder(mb, R, (math.cos(t)*d, abs(math.sin(t))*d*.9+(-.2 if i % 2 else 0), -.35), (R.uniform(.6, 1.3), R.uniform(.5, 1.0), R.uniform(.6, 1.1)), .16)
+    for i in range(12): t = R.uniform(0, 6.28); d = R.uniform(2.3, 2.9); x_, y_ = math.cos(t)*d, abs(math.sin(t))*d*.9+(-.2 if i % 2 else 0); boulder(mb, R, (x_, max(y_, 2.1) if x_ < 0 else y_, -.35), (R.uniform(.6, 1.3), R.uniform(.5, 1.0), R.uniform(.6, 1.1)), .16)
     cushions_(mb, R, [(R.choice((-1, 1))*R.uniform(1.7, 1.95), R.uniform(-1.6, 1.8), R.uniform(-.2, H-.3), R.uniform(.16, .30)) for _ in range(9)]+[(R.uniform(-1.6, 0), -a-.12, R.uniform(.2, H-.4), R.uniform(.16, .28)) for _ in range(5)]); red_lantern(mb, R, -b-.35, -b-.35, zE-.5)
     return mb, [((-a-.1, -a-.1, -.8), (a+.1, a+.1, H)), ((-b-.5, -b-.75, H), (b+.85, b+.1, H+.16)), ((-b, -b, H), (b, b, zE+.9)), ((.55, -a-1.65, -.8), (1.75, -a-1.2, 1.2))]
 def water_wheel(R):

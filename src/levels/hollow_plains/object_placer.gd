@@ -189,6 +189,8 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 		spots.append(at)
 		if body != null:
 			_add_collider(body, kind, at)
+		if KitExtras.data().has(info.get("kit", "")):
+			_add_extras(instance, String(info["kit"]), at)
 	if info.has("kit"):
 		# A layout object can end its group's shadow sooner (the small dressing of a far ledge).
 		if items[0].has("shadow_to"):
@@ -197,6 +199,17 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 		_add_kit_levels(instance, spots, info)
 		KitFires.light_up(instance, String(info["kit"]), spots)
 	_placed[kind] = placed(kind) + items.size()
+
+
+## What the collision of a grouped kit piece leaves out: its ladders and rails, see KitExtras.
+func _add_extras(host: Node3D, kit: String, at: Transform3D) -> void:
+	var body := StaticBody3D.new()
+	body.name = "%s_extras" % kit
+	body.set_meta(&"floor", kit)
+	body.collision_layer = LAYER_WORLD
+	body.transform = at.orthonormalized()
+	host.add_child(body, true)
+	KitExtras.add(body, kit, at.basis.get_scale())
 
 
 ## Farther levels of detail of a group of small kit pieces, at the same `spots`. The catalogue

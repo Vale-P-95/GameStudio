@@ -177,3 +177,12 @@ func test_birds_of_the_day_sleep_at_night() -> void:
 	assert_bool(AirSounds.is_day(12.0)).is_true()
 	assert_bool(AirSounds.is_day(23.0)).is_false()
 	assert_bool(AirSounds.is_day(3.0)).is_false()
+
+
+func test_a_place_never_grows_louder_than_the_ceiling() -> void:
+	var spot: LandSpot = auto_free(LandSpot.new())
+	assert_float(spot.max_db).is_equal(LandSpot.CEILING_DB)
+	var sounds: AirSounds = auto_free(AirSounds.new())
+	sounds.add_hive(Vector3.ZERO, Callable())
+	add_child(sounds)
+	assert_float(sounds.bees.player.max_db).is_equal(LandSpot.CEILING_DB)
