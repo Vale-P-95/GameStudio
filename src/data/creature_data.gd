@@ -13,6 +13,13 @@ enum Size { SMALL, MEDIUM, LARGE, HUGE }
 ## What a blow throws off the body.
 enum Surface { FLESH, FUR, SCALES, SHELL, BARK }
 
+## Soft flesh that swings and muscles that swell (LivingBody). Tuned body by body.
+@export var living_flesh := false
+## How far the soft parts follow their swing, how much the muscles swell, and how many
+## swings a second: the heavier the body, the slower and the fuller.
+@export_range(0.0, 2.0) var living_give := 1.2
+@export_range(0.0, 1.0) var living_muscle := 0.18
+@export_range(0.5, 5.0) var living_frequency := 1.9
 @export var id: StringName
 @export var display_name: String
 @export var disposition := Disposition.HOSTILE
@@ -71,6 +78,8 @@ enum Surface { FLESH, FUR, SCALES, SHELL, BARK }
 ## Descending Resolve fractions for bosses with more than two phases
 ## (Tarantasio: 0.66, 0.33). When set, it replaces `phase_two_threshold`.
 @export var phase_thresholds: Array[float] = []
+## What it does in a fight with others while it waits for its turn to attack.
+@export var group_temper: GroupTemper
 
 
 ## Returns the line with `line_id`, or null.

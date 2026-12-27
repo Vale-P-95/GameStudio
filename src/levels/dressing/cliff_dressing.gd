@@ -21,6 +21,12 @@ const SIZES: Array[float] = [0.8, 1.05, 1.4]
 const COME_OUT := 0.7
 ## A face kept under the rim may still show this much over it (m).
 const RIM_OVER := 0.25
+## A base goes this far under the lowest ground below it, so no side hangs in the air (m).
+const SEAT_MARGIN := 0.15
+## The most a piece sinks to seat its base, as a share of its height above its origin: the
+## rest stays in sight also where the ground drops away sharply.
+const FACE_SEAT := 0.35
+const SCREE_SEAT := 0.5
 ## Side of the groups drawn together (m).
 const CELL := 64.0
 
@@ -36,13 +42,21 @@ var _clear: Dictionary[Vector2i, bool] = {}
 var _placed: Dictionary[String, int] = {}
 
 
+## Lets go of what the land just left has loaded (LandMemory).
+static func forget() -> void:
+	_meshes.clear()
+
+
 ## `spec`: seed, faces and scree (names of models), min_slope (rise over run), spacing (m),
 ## scree_spacing (m), clear (m kept free around paths and objects), visible_to (m), colours
 ## (light, mid, dark, top), sizes (few: each has its own collision), clear_objects (m, when it is
-## not the same as for the paths), depth (share of the thickness of the faces), folds (0-1, see
+## not the same as for the paths), bed_metres (height of the painted beds), depth (share of the
+## thickness of the faces), folds (0-1, see
 ## the shader), skip (areas [x0, x1, z0, z1] with walls of their own), under_rim (true: no
 ## face rises over the ground behind the wall), flush (areas [x0, x1, z0, z1] where the faces
-## sink until their tops meet the ground behind them).
+## sink until their tops meet the ground behind them), steeper (areas [x0, x1, z0, z1, min_slope]
+## where only steeper ground is rock), library, library_metres, library_depth
+## (rock of the library over the faces, see LibraryRock).
 ## `height_at` is a Callable(x, z) -> float.
 func build(
 	spec: Dictionary,
@@ -59,6 +73,9 @@ func build(
 	for key: String in spec.get("colours", {}):
 		_material.set_shader_parameter("%s_color" % key, Color(spec["colours"][key]))
 	_material.set_shader_parameter("folds", float(spec.get("folds", 0.0)))
+	if spec.has("bed_metres"):
+		_material.set_shader_parameter("bed_metres", float(spec["bed_metres"]))
+	LibraryRock.wear(_material, spec)
 	GroundPatches.apply(_material, patches)
 	_keep_clear(layout)
 	var groups: Dictionary[String, Array] = {}
@@ -92,12 +109,13 @@ func _find_places(groups: Dictionary[String, Array]) -> void:
 			var z := -_half + (j + rng.randf()) * SEARCH_STEP
 			var rise := _rise(x, z)
 			var slope := rise.length()
-			if slope > steep:
+			var least := _least_slope(Vector3(x, 0.0, z), steep)
+			if slope > least:
 				walls.append(Vector3(x, slope, z))
 			elif slope > 0.04:
 				# The foot of a wall: gentle here, steep a few metres uphill.
 				var up := Vector2(x, z) + rise / slope * 5.0
-				if _rise(up.x, up.y).length() > steep:
+				if _rise(up.x, up.y).length() > least:
 					feet.append(Vector3(x, slope, z))
 	_shuffle(walls, rng)
 	_shuffle(feet, rng)
@@ -150,6 +168,14 @@ func _flush(model: String, at: Vector3, size: float) -> float:
 	return box.end.y * size - (low - here) - RIM_OVER
 
 
+## Rise over run from which the ground is rock at a spot: `steeper` has turf on its lesser banks.
+func _least_slope(at: Vector3, usual: float) -> float:
+	for area: Array in _spec.get("steeper", []):
+		if at.x > area[0] and at.x < area[1] and at.z > area[2] and at.z < area[3]:
+			return maxf(usual, float(area[4]))
+	return usual
+
+
 ## True when `at` lies in one of the areas [x0, x1, z0, z1] listed under `key`.
 func _within(key: String, at: Vector3) -> bool:
 	for area: Array in _spec.get(key, []):
@@ -168,7 +194,7 @@ func _rise(x: float, z: float) -> Vector2:
 	return Vector2(east - west, south - north) / (b * 2.0)
 
 
-## Adds a piece that turns its back to the hill, `sink` metres into the ground.
+## Adds a piece that turns its back to the hill, at least `sink` metres into the ground.
 func _put(
 	groups: Dictionary[String, Array],
 	model: String,
@@ -183,11 +209,31 @@ func _put(
 	var thick := float(_spec.get("depth", 1.0))
 	var basis := Basis(Vector3.UP, turn).scaled_local(Vector3(size, size, size * thick))
 	var out := -rise.normalized() * (COME_OUT * thick if at.y > float(_spec["min_slope"]) else 0.0)
-	var spot := Transform3D(basis, Vector3(at.x + out.x, height - sink, at.z + out.y))
+	var spot := Transform3D(basis, Vector3(at.x + out.x, height, at.z + out.y))
+	spot.origin.y -= _seat(model, spot, size, sink)
 	var key := "%s_%d_%d" % [model, floori(at.x / CELL), floori(at.z / CELL)]
 	if not groups.has(key):
 		groups[key] = []
 	groups[key].append([model, size, spot])
+
+
+## `sink`, or more when the ground drops away under the width of the base of the piece. `spot`
+## is the piece before sinking, at the height of the ground of its place.
+func _seat(model: String, spot: Transform3D, size: float, sink: float) -> float:
+	var mesh := mesh_of(model)
+	if mesh == null:
+		return sink
+	var box := mesh.get_aabb()
+	var low := spot.origin.y
+	for share: float in [0.05, 0.275, 0.5, 0.725, 0.95]:
+		var x := box.position.x + box.size.x * share
+		for z: float in [box.position.z * 0.4, 0.0, box.end.z * 0.6]:
+			var under := spot * Vector3(x, 0.0, z)
+			low = minf(low, float(_height_source.call(under.x, under.z)))
+	# The bottom of the model is under its origin by box.position.y already.
+	var need := spot.origin.y - low + box.position.y * size + SEAT_MARGIN
+	var most := box.end.y * size * (SCREE_SEAT if _spec["scree"].has(model) else FACE_SEAT)
+	return maxf(sink, minf(need, most))
 
 
 func _add_group(key: String, pieces: Array) -> void:

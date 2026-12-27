@@ -6,6 +6,7 @@ extends RefCounted
 
 signal changed
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 const LANDS := {
 	"stillmere": "res://src/levels/stillmere/data/stillmere_collectibles.json",
 	"cedar_deep": "res://src/levels/cedar_deep/data/cedar_deep_collectibles.json",
@@ -66,7 +67,7 @@ func save_state() -> Dictionary:
 
 func load_state(state: Dictionary) -> void:
 	found.clear()
-	for id: String in state.get("found", []):
+	for id in SaveRead.as_texts(state.get("found")):
 		found.append(StringName(id))
 	changed.emit()
 

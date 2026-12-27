@@ -1,0 +1,108 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dj5elkj3imb3o"
+path="res://.godot/imported/prop_eight_vales_page_case.glb-6f25450faec41510f21a2a3fb90fe39c.scn"
+
+[deps]
+
+source_file="res://assets/art/3d/props/containers/prop_eight_vales_page_case.glb"
+dest_files=["res://.godot/imported/prop_eight_vales_page_case.glb-6f25450faec41510f21a2a3fb90fe39c.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"M_bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bark.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bark.tres"
+},
+"M_brass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/brass.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/brass.tres"
+},
+"M_bronze": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/bronze.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/bronze.tres"
+},
+"M_copper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/copper.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/copper.tres"
+},
+"M_floeiron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/floeiron.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/floeiron.tres"
+},
+"M_gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/gold.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/gold.tres"
+},
+"M_greenwood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/greenwood.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/greenwood.tres"
+},
+"M_jade": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/jade.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/jade.tres"
+},
+"M_linden": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/linden.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/linden.tres"
+},
+"M_parchment": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/parchment.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/parchment.tres"
+},
+"M_redcord": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redcord.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redcord.tres"
+},
+"M_wax": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/wax.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/wax.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

@@ -1,0 +1,12 @@
+{
+ "family": "land_cedar",
+ "tile_m": 2.8,
+ "depth_m": 0.12,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Muschio folto con felci, sassi grigio-viola e qualche ago rosso",
+ "px": 2048,
+ "normal_match": 0.85,
+ "normal_steepness": 1.42
+}

@@ -50,7 +50,7 @@ Il ritorno breve scende dalla casa degli anziani lungo la rupe a ovest e riporta
 
 - **Rocce.** Pareti, ciglio e rupe sono scolpiti in coordinate di livello (`rock_sculpt.py`, lo stesso di Cedar Deep) e lasciano liberi sentieri, scale e cascate.
 - **Acqua.** La pozza è un foglio a sé a quota 40: si nuota solo lì. Il torrente e il ruscello seguono il terreno; le due cascate (`Waterfall`) hanno schiuma, spruzzi e l'arcobaleno che si vede solo con il sole alto.
-- **Lontano.** `HighHorizon`: montagne dipinte dall'alto e mare di nuvole a quota 24, che seguono la luce dell'ora.
+- **Lontano.** Catene innevate cotte nel cielo (`tools/art/sky/ranges/eight_vales.py`, luce del sole del momento); `HighHorizon`: mare di nuvole a quota 24 e pinnacoli, che seguono la luce dell'ora.
 - **Distanze di dettaglio.** Bambù, aceri e pini cambiano modello a 16 e 46 m, il sottobosco a 12 e 30 m (`lod` e `cell` in `eight_vales_objects.json`).
 - **Suoni.** Vento di montagna ovunque, lo scroscio ai piedi delle due cascate, il ruscello lungo il borgo. Sono i suoni già presenti di Pianure e Cedar Deep: la valle non ha ancora un tema suo.
 
@@ -87,3 +87,23 @@ Terzo giro (23/12, tavole 136-153): modelli Blender del kit del villaggio (`eigh
 - Risaie: i ripiani seguono le curve di livello del terreno (`gen_vale.py`, funzioni `rice_*`, con `skimage.measure.find_contours`); su ogni ciglio corre un argine di terra (`src/levels/eight_vales/rice_banks.gd`), le file di riso stanno solo sulla parte piana.
 - Peso (triangoli visibili più ombre, 720p): scala della gola 3,8 milioni, gola 3,4. Le pareti di roccia fanno ombra da un livello di dettaglio leggero (`GorgeWalls.SHADOW_DETAIL`) e il terreno non fa ombra propria. Bambù, iris e sottobosco stanno in celle da 10 m vicino al giocatore; oltre 60 m una cella da 40 m disegna tutto insieme (`ObjectPlacer`, `MERGE_FROM` e `MERGE_CELL`).
 - Le viste si scattano una per processo: con due viste di fila l'erba della prima resta sospesa nella seconda.
+
+## 6. Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-eight-vales-2026-12-25.jpg`.
+
+- `extra_gola.py`: roccia scavata dietro le due cascate, al posto del terreno a gradoni.
+- `extra_valle.py`: sei luoghi di lavoro lungo la strada e il rio (casa da tè, giardino della luna, tintoria e altri).
+- `extra_erem.py`: l'eremo del campanaro sul ciglio, dove prima c'era solo il pendio; si raggiunge dal sentiero della cresta.
+- Il mulino del borgo riceve l'acqua da un canale e la restituisce al rio.
+
+## 7. Il borgo aperto sul vuoto (26/12/2026)
+
+Immagini: `production/qa/evidence/environments/eight-vales-tavola-2026-12-26.jpg` (stessa inquadratura della tavola 06).
+
+- **Vuoto a destra:** il ciglio a nord-est è abbassato e senza abeti. È la direzione in cui lo sguardo esce dal borgo.
+- **Una sola salita:** scala larga in diagonale dal lastricato alla casa da tè, con parapetti di pietra. Le case si affacciano sulla scala, di tre quarti.
+- **Gerarchia:** la casa da tè (scala 1,42) è la sagoma più alta; padiglione e ponte coperto la seguono, le botteghe stanno sotto.
+- **Porte:** ponte coperto, casa da tè, forno e casa col balcone sono stati liberati da parapetti, panche e vuoti sulla soglia. Dopo ogni spostamento si lancia `doors_check.gd -- eight_vales`.
+- **Muri:** nessun tratto dritto lungo. Il ciglio cambia quota, gli spigoli hanno un torrione tondo, dove il muro è alto la fila bassa sporge a gradino, e la roccia viva interrompe la muratura. Lungo le scale il parapetto sale con i gradini.
+- **Muschio:** cuscini con pietra nuda in mezzo, mai un cordone continuo sul ciglio.

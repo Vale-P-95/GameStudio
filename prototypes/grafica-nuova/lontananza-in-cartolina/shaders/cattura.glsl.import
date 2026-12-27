@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dvfxoscylqopg"
+path="res://.godot/imported/cattura.glsl-b2e61d2cd3e432c6ce6f56eca6b2c51e.res"
+
+[deps]
+
+source_file="res://shaders/cattura.glsl"
+dest_files=["res://.godot/imported/cattura.glsl-b2e61d2cd3e432c6ce6f56eca6b2c51e.res"]
+
+[params]
+

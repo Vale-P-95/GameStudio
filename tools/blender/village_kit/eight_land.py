@@ -30,19 +30,20 @@ def el_shade(mb, v0, z1=1.4):
 def el_rock(mb, S, c, rad, rz=0., col=None, snow=0., moss=0., cuts=13, tilt=0.):
     """Masso sfaccettato: sfera tagliata da piani a caso. snow/moss: soglia di normale (0 = niente), es. .55."""
     big = max(rad) > .9
-    n, m = L3(12 if big else 10, 9, 7), L3(8 if big else 6, 5, 4)
+    n, m = L3(22 if big else 16, 11, 7), L3(15 if big else 11, 7, 4)
     P_ = []
     for _ in range(cuts):
         d = Vector((S.gauss(0, 1), S.gauss(0, 1), S.gauss(0, .9))).normalized(); P_.append((d, S.uniform(.70, .95)))
     P_ += [(Vector((0, 0, 1)), .90), (Vector((.45, -.3, .85)).normalized(), .84), (Vector((-.55, .2, .8)).normalized(), .84), (Vector((0, 0, -1)), .55)]
     col = col or S.choice(EL_ROCK); sd = S.uniform(0, 90); k0 = S.uniform(.9, 1.06)
     M = Matrix.Translation(Vector(c)) @ Matrix.Rotation(math.radians(rz), 4, 'Z') @ Matrix.Rotation(math.radians(tilt), 4, 'Y')
-    V_ = []
+    V_, edge = [], []
     for j in range(m+1):
         ph = -math.pi/2+math.pi*j/m
         for i in range(n):
             a = 2*math.pi*(i+.5*(j % 2))/n; d = Vector((math.cos(ph)*math.cos(a), math.cos(ph)*math.sin(a), math.sin(ph)))
-            r = min([1.08]+[h/d.dot(p) for p, h in P_ if d.dot(p) > .05])
+            near = sorted([1.08]+[h/d.dot(p) for p, h in P_ if d.dot(p) > .05])
+            r = near[0]; edge.append(max(0., 1-(near[1]-near[0])/.07) if len(near) > 1 else 0.)
             V_.append(M @ Vector((d.x*r*rad[0], d.y*r*rad[1], d.z*r*rad[2])))
     ctr = M @ Vector()
     old = getattr(mb, 't', None); mb.t = None
@@ -57,7 +58,8 @@ def el_rock(mb, S, c, rad, rz=0., col=None, snow=0., moss=0., cuts=13, tilt=0.):
                 nn.normalize(); mid = (p[0]+p[1]+p[2])/3
                 if nn.dot(mid-ctr) < 0: p = p[::-1]; nn = -nn
                 wob = n3((mid.x*.9+sd, mid.y*.9, mid.z*.9), 1.)
-                k = k0*(.82+.24*max(0, nn.z)+.10*nn.x+.06*wob); cc = base
+                # spigoli chiari tra le facce, come le pennellate delle tavole
+                k = k0*(.86+.24*max(0, nn.z)+.10*nn.x+.06*wob+.20*sum(edge[q] for q in tri)/3); cc = base
                 up = (mid.z-ctr.z)/max(.01, rad[2])
                 if snow and nn.z+.45*wob+.18*up > snow+.12: cc = white; k = .98+.12*nn.z
                 elif moss and nn.z+.9*n3((mid.x*2.3, mid.y*2.3, sd), 1.) > moss+.35: cc = green; k = .9+.2*nn.z
@@ -215,31 +217,43 @@ def mountain_crag_pinnacle(_):
 
 
 def mountain_crag_arch(_):
-    """Arco naturale: passaggio largo 2,6 m e alto 3, piedritti di massi sovrapposti, chiave innevata."""
+    """Arco naturale a strati di ardesia (tavola 136): passaggio largo 2,6 m, conci squadrati, neve in chiave."""
     mb = MB(); S, R = el_rng('mountain_crag_arch')
     for sg in (-1, 1):
-        z = .28
-        for i, (rx, ry, rz) in enumerate(((1.15, 1.05, .52), (.98, .92, .46), (.90, .86, .50), (.82, .80, .44), (.78, .82, .48))):
-            x = sg*(1.32+rx*.92+S.uniform(-.08, .10))
-            el_core(mb, (x, 0, z), (rx*.8, ry*.8, rz*1.5))
-            el_rock(mb, S, (x, S.uniform(-.12, .12), z), (rx, ry, rz), S.uniform(0, 180), moss=.7 if i % 2 else 0., tilt=S.uniform(-8, 8))
-            z += rz*1.22
-    # massi dell'arco
+        z = -.05
+        for i, (w, d, h) in enumerate(((2.25, 2.0, .62), (1.75, 1.7, .56), (1.95, 1.8, .50), (1.55, 1.55, .60), (1.80, 1.7, .52))):
+            el_core(mb, (sg*(1.45+w*.34), 0, z+h/2), (w*.62, d*.62, h*1.2))
+            cut = S.uniform(.45, .62) if i % 2 == 0 else 1.
+            x0 = 1.36+S.uniform(0, .07)
+            for part, off in ((cut, 0.), (1.-cut, cut)):
+                if part <= 0: continue
+                el_block(mb, S, (sg*(x0+w*(off+part/2)), S.uniform(-.12, .12), z+h/2), (w*part-.03, d*S.uniform(.88, 1.04), h*1.04), S.uniform(-6, 6), jit=.09, bev=.09)
+            z += h*.97
+    # conci dell'arco, con la faccia lunga lungo il raggio
     N = 7
     for i in range(N):
-        a = math.pi*(i+.5)/N; x, z = -math.cos(a)*2.0, 2.90+math.sin(a)*1.18
-        el_rock(mb, S, (x, S.uniform(-.1, .1), z), (.66, .78, .56), S.uniform(-15, 15), moss=.7 if i % 3 == 1 else 0., snow=.55 if 1 < i < 5 else 0., tilt=(i-(N-1)/2)*21)
-    el_snow(mb, R, [(-.6, -.15, 4.65), (.1, .1, 4.68), (-1.5, -.1, 4.29), (.75, -.25, 4.5)], (.34, .55))
-    for x, y, z, s_ in ((2.0, -.3, 3.9, .7), (1.25, .1, 4.5, .55), (-2.25, -.3, 3.72, .62), (-2.95, -.75, 1.55, .5), (2.6, -.6, 1.05, .55)): el_bush(mb, R, (x, y, z), s_, 80)
-    el_moss(mb, R, [(x, -.72+R.uniform(-.05, .1), z) for x, z in ((-1.9, 4.25), (-.9, 4.66), (.4, 4.66), (1.5, 4.48), (2.3, 3.9), (-2.6, 3.75), (-2.5, 1.1), (2.55, 2.18), (-2.0, 2.7))], (.16, .28))
-    el_grass(mb, R, [(x, -.55, z) for x, z in ((1.65, 4.45), (2.25, 3.92), (-1.0, 4.66), (-2.45, 3.75), (.55, 4.66))], 1.15)
+        a = math.pi*(i+.5)/N; deg = math.degrees(a)-90
+        x, z = -math.cos(a)*1.90, 2.62+math.sin(a)*1.55
+        top = 2 <= i <= 4
+        el_block(mb, S, (x, S.uniform(-.09, .09), z), (.92, S.uniform(1.45, 1.7), S.uniform(.86, 1.02)), S.uniform(-4, 4), jit=.08, bev=.10, ry=deg)
+        # lastra di strato appoggiata sull'estradosso
+        ox, oz = -math.cos(a)*2.52, 2.62+math.sin(a)*2.12
+        el_block(mb, S, (ox, S.uniform(-.1, .1), oz), (1.02, S.uniform(1.15, 1.45), .34), S.uniform(-7, 7), S.choice(EL_FLAG), jit=.13, bev=.08, ry=deg)
+        if top:
+            el_block(mb, S, (ox*1.02, S.uniform(-.08, .08), oz+.2), (.98, 1.05, .15), S.uniform(-10, 10), '#E6EEFC', jit=.22, bev=.06, ry=deg)
+    el_snow(mb, R, [(-1.35, -.55, 4.55), (-.6, -.62, 4.82), (.15, -.6, 4.93), (.85, -.55, 4.74), (1.5, -.3, 4.45)], (.2, .34))
+    for x, y, z, s_ in ((2.45, -.25, 3.75, .78), (1.75, .15, 4.3, .55), (-2.5, -.2, 3.62, .7), (-3.1, -.8, 1.2, .55), (2.95, -.7, 1.1, .6), (-1.9, .3, 4.2, .5)): el_bush(mb, R, (x, y, z), s_, 90)
+    el_moss(mb, R, [(x, -.78+R.uniform(-.06, .1), z) for x, z in ((-2.3, 3.95), (-1.7, 4.45), (1.2, 4.72), (1.95, 4.28), (2.55, 3.6), (-2.75, 2.7), (-3.0, 1.68), (-1.5, 1.1), (2.0, 2.2), (2.9, 1.7), (-2.2, .62))], (.18, .3))
+    el_grass(mb, R, [(x, y, z) for x, y, z in ((1.9, -.4, 4.42), (2.45, -.45, 3.95), (-2.0, -.4, 4.3), (-2.6, -.45, 3.75), (.9, .35, 4.85), (-3.1, -.6, 1.65), (3.0, -.55, 1.65))], 1.25)
+    el_bracket(mb, R, -2.15, -.95, 1.95, 1.0, .42)
+    # pietre cadute ai piedi
     for sg in (-1, 1):
-        for x, y, rx, rz_, a in ((3.05, -.7, .55, .7, 20), (3.2, .55, .65, .85, -30), (1.6, -1.05, .38, .42, 50), (1.7, 1.0, .5, .6, 5)):
-            el_rock(mb, S, (sg*x, y+S.uniform(-.1, .1), rz_*.4), (rx, rx*.9, rz_), sg*a, moss=.6, tilt=sg*14)
-    el_pebbles(mb, S, [(S.choice((-1, 1))*S.uniform(1.2, 3.8), S.uniform(-1.5, 1.2)) for _ in range(14)])
-    el_grass(mb, R, [(x, y, 0) for x, y in ((-3.5, -.8), (-2.3, -1.25), (-1.15, -.95), (1.15, -.9), (2.5, -1.3), (3.65, -.3), (-1.2, .9), (1.2, .95))], 1.1)
+        for x, y, q, a in ((3.55, -.75, .62, 20), (3.75, .45, .8, -30), (2.1, -1.2, .4, 50), (2.3, 1.15, .55, 5), (3.2, -1.25, .3, 70)):
+            el_block(mb, S, (sg*x, y+S.uniform(-.1, .1), q*.3), (q*1.15, q, q*.8), sg*a, jit=.2, rx=S.uniform(-14, 14), ry=sg*S.uniform(6, 22))
+    el_pebbles(mb, S, [(S.choice((-1, 1))*S.uniform(1.4, 4.1), S.uniform(-1.6, 1.3)) for _ in range(18)])
+    el_grass(mb, R, [(x, y, 0) for x, y in ((-3.9, -.8), (-2.6, -1.35), (-1.35, -1.0), (1.35, -.95), (2.7, -1.4), (4.0, -.3), (-1.4, .95), (1.4, 1.0))], 1.1)
     el_shade(mb, 0, 2.2)
-    return mb, [((-3.5, -1.05, -.2), (-1.3, 1.05, 2.7)), ((1.3, -1.05, -.2), (3.5, 1.05, 2.7)), ((-2.8, -.8, 2.7), (-.9, .8, 4.3)), ((.9, -.8, 2.7), (2.6, .8, 4.3)), ((-.9, -.8, 3.55), (.9, .8, 4.65))]
+    return mb, [((-3.7, -1.05, -.2), (-1.3, 1.05, 2.7)), ((1.3, -1.05, -.2), (3.7, 1.05, 2.7)), ((-2.9, -.85, 2.7), (-.9, .85, 4.3)), ((.9, -.85, 2.7), (2.9, .85, 4.3)), ((-.9, -.85, 3.55), (.9, .85, 4.9))]
 
 
 def mountain_terrace_ledge(_):
@@ -301,7 +315,7 @@ def mountain_terrace_ledge(_):
 def mountain_snow_boulder(_):
     """Grande masso sfaccettato con cappuccio di neve e corona di sassi."""
     mb = MB(); S, R = el_rng('mountain_snow_boulder')
-    el_rock(mb, S, (0, 0, 1.12), (1.55, 1.38, 1.5), 15, '#66759A', snow=.56, cuts=24)
+    el_rock(mb, S, (0, 0, 1.12), (1.55, 1.38, 1.5), 15, '#CDC6BA', snow=.34, cuts=24)
     el_rock(mb, S, (-.55, -.5, .55), (.8, .7, .75), 40, moss=.55)
     el_rock(mb, S, (1.4, -.35, .34), (.62, .55, .65), -20, snow=.7, tilt=15)
     el_rock(mb, S, (1.75, .35, .2), (.36, .34, .42), 60, tilt=20)

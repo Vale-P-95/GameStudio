@@ -21,6 +21,15 @@ uniform float shade_turn : hint_range(0.0, 1.0) = 0.55;
 
 varying float v_occlusion;
 
+// The living variants (creature_paint_living*.gdshader) swing with the pose memory.
+#ifdef LIVING
+#include "res://assets/art/shaders/living_motion.gdshaderinc"
+
+void vertex() {
+	living_deform(VERTEX, NORMAL, BONE_INDICES, BONE_WEIGHTS, CUSTOM0);
+}
+#endif
+
 void fragment() {
 	vec3 orm = texture(orm_tex, UV).rgb;
 	ALBEDO = texture(skin_tex, UV).rgb * tint.rgb;

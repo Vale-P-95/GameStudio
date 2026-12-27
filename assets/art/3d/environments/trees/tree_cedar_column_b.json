@@ -4,19 +4,19 @@
  "seed": 5,
  "lods": [
   {
-   "bark_tris": 14880,
-   "leaf_tris": 13824,
-   "bytes": 1105660
+   "bark_tris": 23752,
+   "leaf_tris": 13210,
+   "bytes": 1420376
   },
   {
    "bark_tris": 4200,
-   "leaf_tris": 2680,
-   "bytes": 301696
+   "leaf_tris": 3276,
+   "bytes": 422636
   },
   {
    "bark_tris": 360,
-   "leaf_tris": 720,
-   "bytes": 60556
+   "leaf_tris": 888,
+   "bytes": 89408
   }
  ],
  "size_m": [
@@ -24,5 +24,6 @@
   11.88,
   34.0
  ],
- "trunk_radius_m": 0.95
+ "trunk_radius_m": 0.95,
+ "bark": "cedar_mossy"
 }

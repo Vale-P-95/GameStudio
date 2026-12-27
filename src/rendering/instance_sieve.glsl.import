@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dkjebptxac4vv"
+path="res://.godot/imported/instance_sieve.glsl-10cb3462caaac1f4dfdd75179f395b1d.res"
+
+[deps]
+
+source_file="res://src/rendering/instance_sieve.glsl"
+dest_files=["res://.godot/imported/instance_sieve.glsl-10cb3462caaac1f4dfdd75179f395b1d.res"]
+
+[params]
+

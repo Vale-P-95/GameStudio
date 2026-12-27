@@ -1,11 +1,11 @@
 {
  "anvil": {
   "size": [
-   1.09,
-   0.91,
-   0.78
+   1.05,
+   0.89,
+   0.8
   ],
-  "triangles": 480
+  "triangles": 3827
  },
  "apothecary": {
   "size": [
@@ -33,43 +33,43 @@
  },
  "barrel_ramp": {
   "size": [
-   1.58,
-   0.75,
+   1.55,
+   0.71,
    0.7
   ],
-  "triangles": 616
+  "triangles": 4104
  },
  "barrel_water": {
   "size": [
-   0.73,
-   0.8,
-   0.73
+   0.72,
+   0.81,
+   0.72
   ],
-  "triangles": 156
+  "triangles": 4216
  },
  "basket_logs": {
   "size": [
-   0.64,
-   0.43,
-   0.65
+   0.66,
+   0.42,
+   0.64
   ],
-  "triangles": 640
+  "triangles": 5904
  },
  "basket_straw": {
   "size": [
-   0.65,
-   0.48,
+   0.66,
+   0.49,
    0.65
   ],
-  "triangles": 2560
+  "triangles": 6804
  },
  "basket_wool": {
   "size": [
    0.68,
-   0.48,
-   0.68
+   0.52,
+   0.69
   ],
-  "triangles": 1554
+  "triangles": 7530
  },
  "bellows": {
   "size": [
@@ -85,15 +85,15 @@
    0.45,
    0.32
   ],
-  "triangles": 264
+  "triangles": 1163
  },
  "big_jar": {
   "size": [
    0.73,
-   0.99,
-   0.72
+   0.96,
+   0.73
   ],
-  "triangles": 1952
+  "triangles": 5660
  },
  "boot_bench": {
   "size": [
@@ -137,19 +137,19 @@
  },
  "bucket": {
   "size": [
-   0.35,
+   0.36,
    0.43,
-   0.34
+   0.33
   ],
-  "triangles": 264
+  "triangles": 2328
  },
  "buried_jar": {
   "size": [
    1.07,
-   1.11,
-   1.09
+   1.12,
+   1.06
   ],
-  "triangles": 5028
+  "triangles": 6109
  },
  "butcher_table": {
   "size": [
@@ -177,11 +177,11 @@
  },
  "cask": {
   "size": [
-   0.73,
-   0.86,
-   0.91
+   0.7,
+   0.87,
+   0.9
   ],
-  "triangles": 860
+  "triangles": 6033
  },
  "cask_table": {
   "size": [
@@ -201,11 +201,11 @@
  },
  "chair": {
   "size": [
-   0.45,
+   0.44,
    1.21,
-   0.51
+   0.5
   ],
-  "triangles": 968
+  "triangles": 5330
  },
  "chandelier": {
   "size": [
@@ -257,11 +257,11 @@
  },
  "coal_bin": {
   "size": [
-   0.89,
-   0.69,
-   0.8
+   0.9,
+   0.67,
+   0.82
   ],
-  "triangles": 6528
+  "triangles": 4679
  },
  "console_table": {
   "size": [
@@ -281,19 +281,19 @@
  },
  "crate_apples": {
   "size": [
-   0.65,
-   0.38,
-   0.5
+   0.68,
+   0.4,
+   0.45
   ],
-  "triangles": 3756
+  "triangles": 7692
  },
  "crate_empty": {
   "size": [
-   0.63,
-   0.33,
+   0.68,
+   0.32,
    0.45
   ],
-  "triangles": 748
+  "triangles": 3503
  },
  "desk": {
   "size": [
@@ -330,18 +330,18 @@
  "dye_tub_indigo": {
   "size": [
    1.11,
-   1.08,
-   1.11
+   1.06,
+   1.09
   ],
-  "triangles": 1026
+  "triangles": 4792
  },
  "dye_tub_madder": {
   "size": [
    1.11,
-   1.08,
-   1.11
+   1.06,
+   1.09
   ],
-  "triangles": 1026
+  "triangles": 4792
  },
  "fabric_rack": {
   "size": [
@@ -377,11 +377,11 @@
  },
  "flour_chest": {
   "size": [
-   1.01,
-   0.6,
-   0.77
+   1.02,
+   0.57,
+   0.78
   ],
-  "triangles": 944
+  "triangles": 4868
  },
  "folding_table": {
   "size": [
@@ -401,11 +401,11 @@
  },
  "grain_bin": {
   "size": [
-   0.69,
+   0.68,
    1.12,
-   0.95
+   0.94
   ],
-  "triangles": 612
+  "triangles": 6725
  },
  "great_casks": {
   "size": [
@@ -417,11 +417,11 @@
  },
  "grindstone": {
   "size": [
-   0.76,
+   0.75,
    0.95,
    1.04
   ],
-  "triangles": 736
+  "triangles": 5428
  },
  "hammock": {
   "size": [
@@ -433,11 +433,11 @@
  },
  "handcart": {
   "size": [
-   1.7,
-   0.61,
-   0.83
+   1.67,
+   0.54,
+   0.87
   ],
-  "triangles": 2644
+  "triangles": 7560
  },
  "herbal_counter": {
   "size": [
@@ -545,11 +545,11 @@
  },
  "lumber_rack": {
   "size": [
-   1.71,
-   2.55,
-   0.51
+   1.7,
+   2.56,
+   0.5
   ],
-  "triangles": 704
+  "triangles": 4511
  },
  "mangle": {
   "size": [
@@ -593,19 +593,19 @@
  },
  "packs": {
   "size": [
-   1.11,
+   1.08,
    0.83,
-   0.56
+   0.54
   ],
-  "triangles": 3025
+  "triangles": 7204
  },
  "paint_bucket": {
   "size": [
-   0.72,
-   0.47,
-   0.67
+   0.69,
+   0.44,
+   0.65
   ],
-  "triangles": 474
+  "triangles": 3532
  },
  "peel": {
   "size": [
@@ -633,11 +633,11 @@
  },
  "pot_iron": {
   "size": [
-   0.38,
+   0.39,
    0.52,
-   0.38
+   0.39
   ],
-  "triangles": 402
+  "triangles": 3426
  },
  "proof_shelf": {
   "size": [
@@ -657,11 +657,11 @@
  },
  "rocking_chair": {
   "size": [
-   0.62,
+   0.65,
    1.21,
-   1.15
+   1.14
   ],
-  "triangles": 2572
+  "triangles": 6088
  },
  "round_table": {
   "size": [
@@ -669,7 +669,7 @@
    0.78,
    1.2
   ],
-  "triangles": 1440
+  "triangles": 3201
  },
  "rug_oval": {
   "size": [
@@ -705,11 +705,11 @@
  },
  "sack_pile": {
   "size": [
-   1.72,
-   1.27,
+   1.7,
+   1.24,
    1.02
   ],
-  "triangles": 5080
+  "triangles": 7396
  },
  "scale_bench": {
   "size": [
@@ -745,11 +745,11 @@
  },
  "shaving_horse": {
   "size": [
-   1.43,
-   0.96,
-   0.76
+   1.4,
+   0.95,
+   0.75
   ],
-  "triangles": 828
+  "triangles": 4214
  },
  "shelf_bottles": {
   "size": [
@@ -817,27 +817,27 @@
  },
  "spades": {
   "size": [
-   0.88,
-   1.42,
-   0.4
+   0.85,
+   1.43,
+   0.39
   ],
-  "triangles": 400
+  "triangles": 3100
  },
  "spinning_wheel": {
   "size": [
    1.04,
    1.28,
-   0.49
+   0.48
   ],
-  "triangles": 1096
+  "triangles": 7589
  },
  "spoke_barrel": {
   "size": [
-   0.55,
-   1.04,
-   0.55
+   0.54,
+   1.01,
+   0.53
   ],
-  "triangles": 492
+  "triangles": 4846
  },
  "spring_basin": {
   "size": [
@@ -890,10 +890,10 @@
  "stool": {
   "size": [
    0.38,
-   0.47,
+   0.46,
    0.38
   ],
-  "triangles": 264
+  "triangles": 2672
  },
  "stool_cushion": {
   "size": [
@@ -905,11 +905,11 @@
  },
  "straw_broom": {
   "size": [
-   0.26,
-   0.46,
-   0.11
+   0.23,
+   0.45,
+   0.08
   ],
-  "triangles": 1320
+  "triangles": 3434
  },
  "straw_disc": {
   "size": [
@@ -930,10 +930,10 @@
  "table": {
   "size": [
    1.82,
-   0.81,
+   0.8,
    0.85
   ],
-  "triangles": 528
+  "triangles": 5660
  },
  "tapestry": {
   "size": [
@@ -986,10 +986,10 @@
  "trestle": {
   "size": [
    0.7,
-   0.56,
-   0.5
+   0.55,
+   0.49
   ],
-  "triangles": 156
+  "triangles": 1340
  },
  "trunk_brown": {
   "size": [
@@ -1033,11 +1033,11 @@
  },
  "wheel_stand": {
   "size": [
-   1.02,
-   1.57,
-   0.64
+   0.98,
+   1.55,
+   0.62
   ],
-  "triangles": 1836
+  "triangles": 5217
  },
  "wheelbarrow_clay": {
   "size": [

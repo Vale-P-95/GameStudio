@@ -462,6 +462,8 @@ def field_gate(mb, R):
 
 
 # nome: (funzione, scatole di collisione (min, max), seme)
+exec(compile(open(f"{HERE}/hollow_plains_sandstone.py", encoding="utf-8").read(), "hollow_plains_sandstone.py", "exec"),
+     globals())
 PIECES = {
     "kerb_stones_a": (lambda mb, R: kerb(mb, R, 0), None, 11),
     "kerb_stones_b": (lambda mb, R: kerb(mb, R, 1), None, 29),
@@ -469,9 +471,9 @@ PIECES = {
     "milestone": (milestone, [((-.25, -.17, 0), (.25, .17, 1.18))], 7),
     "wheat_clump_a": (lambda mb, R: wheat(mb, R, 0), None, 41),
     "wheat_clump_b": (lambda mb, R: wheat(mb, R, 1), None, 57),
-    "outcrop_a": (outcrop_a, [((-2.3, -1.15, 0), (2.2, 1.2, .80)), ((-2.0, -.75, .80), (1.1, 1.1, 1.40)),
+    "outcrop_a": (ochre(outcrop_a), [((-2.3, -1.15, 0), (2.2, 1.2, .80)), ((-2.0, -.75, .80), (1.1, 1.1, 1.40)),
                               ((-1.9, -.5, 1.40), (.4, 1.0, 2.15)), ((1.4, -1.1, 0), (2.7, .4, .75))], 13),
-    "outcrop_b": (outcrop_b, [((-1.45, -1.2, 0), (1.45, 1.2, .85)), ((-1.2, -.95, .85), (1.05, 1.0, 2.55)),
+    "outcrop_b": (ochre(outcrop_b), [((-1.45, -1.2, 0), (1.45, 1.2, .85)), ((-1.2, -.95, .85), (1.05, 1.0, 2.55)),
                               ((-1.2, -.8, 2.55), (.8, .9, 3.90)), ((.95, -1.1, 0), (2.15, .0, .92)), ((-2.2, -.7, 0), (-1.2, 1.0, 2.2))], 19),
     "field_gate": (field_gate, [((-2.5, -.24, 0), (-1.2, .24, .95)), ((1.2, -.24, 0), (2.5, .24, .95)),
                                 ((-1.28, -.23, 0), (-.85, .23, 1.40)), ((.85, -.23, 0), (1.28, .23, 1.40)),
@@ -533,3 +535,5 @@ for name, (fn, boxes, seed) in PIECES.items():
     stats[name] = entry
     print(name, entry, flush=True)
 json.dump(stats, open(stats_path, "w"), indent=1)
+if os.path.basename(__file__) == "hollow_plains_roadside.py":      # gli altri generatori leggono questa coda e fanno da se'
+    finish_pieces(OUT)

@@ -1,0 +1,12 @@
+{
+ "family": "narrows",
+ "tile_m": 3.0,
+ "depth_m": 0.09,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Lastre d'ardesia dello scalo, con sabbia ocra ed erba nelle fughe",
+ "px": 2048,
+ "normal_match": 0.82,
+ "normal_steepness": 2.42
+}

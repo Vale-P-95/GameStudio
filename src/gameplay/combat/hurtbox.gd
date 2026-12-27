@@ -54,8 +54,13 @@ func receive_hit(info: DamageInfo) -> bool:
 	if receiver != null and receiver.has_method("filter_hit"):
 		if not receiver.filter_hit(info):
 			return false
+	var victim := WeaponEffects.victim_of(damageable)
+	if victim != null and not info.blocked:
+		WeaponEffects.before_hit(info, victim)
 	if damageable != null:
 		damageable.apply_damage(info)
+	if victim != null and not info.blocked:
+		WeaponEffects.after_hit(info, victim)
 	hit_received.emit(info)
 	Events.hit_landed.emit(info)
 	var at := global_position + Vector3.UP * 0.9

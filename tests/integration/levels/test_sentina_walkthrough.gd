@@ -57,6 +57,9 @@ func test_wren_walks_the_whole_dungeon() -> void:
 	# The great wheel still bars the Throat: stop it, then go through.
 	await _walk([[19, 33], [19, 30], [19, 22], [20, 12]])
 	await _turn("freno_ruota")
+	# The fight has its own suite (test_sentina_boss.gd): here it is taken as won.
+	_world.boss.defeat()
+	await _settle()
 	await _walk(
 		[[19, 22], [19, 33], [42, 33], [45.5, 33], [45.5, 45], [50, 45], [50, 39], [50, 26.5]]
 	)

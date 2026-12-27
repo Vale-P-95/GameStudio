@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/crossbow_quick.tres" id="m_crossbow_quick"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/crossbow_aimed.tres" id="m_crossbow_aimed"]
+[ext_resource type="Script" path="res://src/data/weapons/shot_profile.gd" id="5_profile"]
+[ext_resource type="Script" path="res://src/data/sling_ammo_data.gd" id="6_ammo"]
+[ext_resource type="Resource" path="res://src/resources/ammo/hunting_bolt.tres" id="7_hunting"]
+[ext_resource type="Resource" path="res://src/resources/ammo/barbed_bolt.tres" id="8_barbed"]
+
+[sub_resource type="Resource" id="shot"]
+script = ExtResource("5_profile")
+tap_time = 0.2
+charge_time = 0.6
+reload_time = 2.0
+aim_walk = 0.35
+speed = 55.0
+charged_speed = 1.15
+charged_damage = 1.2
+gravity_scale = 0.2
+lifetime = 2.0
+
+[resource]
+script = ExtResource("1_family")
+id = &"crossbow"
+display_name = "Crossbow"
+light_moves = Array[ExtResource("2_attack")]([ExtResource("m_crossbow_quick")])
+heavy_move = ExtResource("m_crossbow_aimed")
+base_stamina_cost = 0.0
+ranged = true
+shot = SubResource("shot")
+ammo = Array[ExtResource("6_ammo")]([ExtResource("7_hunting"), ExtResource("8_barbed")])
+held_right = true

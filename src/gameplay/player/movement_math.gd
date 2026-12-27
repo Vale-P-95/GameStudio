@@ -26,3 +26,16 @@ static func turn_toward(yaw: float, target_yaw: float, speed: float, delta: floa
 ## Yaw (around +Y) that makes -Z point along `dir`.
 static func yaw_of(dir: Vector3) -> float:
 	return atan2(-dir.x, -dir.z)
+
+
+## Critically damped spring for one number (Game Programming Gems 4, 1.10): follows `goal` within
+## `time` seconds the same way at any frame rate. Gives the new value (x) and its speed (y).
+static func smooth_damp(
+	from: float, goal: float, speed: float, time: float, delta: float
+) -> Vector2:
+	var omega := 2.0 / maxf(time, 0.0001)
+	var x := omega * delta
+	var decay := 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x)
+	var gap := from - goal
+	var push := (speed + omega * gap) * delta
+	return Vector2(goal + (gap + push) * decay, (speed - omega * push) * decay)

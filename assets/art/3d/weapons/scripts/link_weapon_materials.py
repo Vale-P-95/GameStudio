@@ -3,7 +3,7 @@
 Usage: python link_weapon_materials.py   (from the repository root, after Godot has imported the
 GLBs once; import again afterwards)
 
-Every `M_<name>` slot of the GLBs in parts/, regional/ and props/binder_kit/ becomes
+Every `M_<name>` slot of the GLBs in parts/, regional/ and props/binder_kit/ and props/containers/ becomes
 src/resources/weapons/surfaces/<name>.tres, a ShaderMaterial over weapon_part.gdshader and the
 shared surfaces. Colours here are sRGB, as a painter picks them. Edit this table, not the .tres."""
 
@@ -16,7 +16,7 @@ import struct
 SURFACES = "assets/art/3d/weapons/surfaces/srf_%s_%s.webp"
 MATERIALS = "src/resources/weapons/surfaces"
 SHADER = "assets/art/shaders/weapon_part.gdshader"
-PARTS = ("assets/art/3d/weapons/parts/*.glb", "assets/art/3d/weapons/regional/*.glb", "assets/art/3d/props/binder_kit/*.glb")
+PARTS = ("assets/art/3d/weapons/parts/*.glb", "assets/art/3d/weapons/regional/*.glb", "assets/art/3d/props/binder_kit/*.glb", "assets/art/3d/props/containers/*.glb")
 
 # name: (surface, tiles per metre (across, along), colour, light, dark, roughness, metallic, extras)
 STEEL = {"wear": 0.55, "worn_colour": "f0f1ef", "worn_roughness": 0.22, "grime": 0.5, "contrast": 1.3}
@@ -122,6 +122,26 @@ TABLE = {
     "redcord": ("fibre", (15.0, 6.0), "9c3f22", "cf6c42", "5c1f10", 0.55, 0.0, CORD),
     "greenfeather": ("bone", (15.0, 15.0), "36493a", "5d7a58", "1a251c", 0.60, 0.0, {"wear": 0.0, "grime": 0.35, "contrast": 1.5, "relief": 0.6}),
     "gilttip": ("bone", (15.0, 15.0), "b08a35", "ddb95f", "6f5218", 0.65, 0.0, {"wear": 0.0, "grime": 0.4, "contrast": 1.4, "relief": 0.6}),
+    # The prizes of the four caches (land_uniques.py): cedar, plough iron, boat timber, brass.
+    "cedarburl": ("wood", (3.0, 1.1), "74301c", "a4502f", "3a130b", 0.55, 0.0, {**WOOD, "worn_colour": "b0643f", "grime_colour": "1e0a06", "contrast": 1.5, "wear": 0.3}),
+    "cedarhaft": ("wood", (3.0, 1.1), "713d22", "935934", "44210f", 0.50, 0.0, {**WOOD, "worn_colour": "a87048", "grime_colour": "2a130a"}),
+    "mosscord": ("fibre", (12.0, 5.0), "263a28", "42583c", "121f16", 0.72, 0.0, {**CORD, "worn_colour": "4a5d42", "grime_colour": "0b120c"}),
+    "thornwood": ("driftwood", (2.0, 0.8), "85755f", "a8987f", "4c4032", 0.80, 0.0, {**WOOD, "worn_colour": "b5a68c", "contrast": 1.4}),
+    "campiron": ("iron", (3.0, 3.0), "4f4a45", "7a746d", "2b2725", 0.50, 0.40, {**IRON, "worn_colour": "948e86", "contrast": 0.55, "ground_colour": "99958d"}),
+    "fieldiron": ("rust", (3.0, 3.0), "4a3a30", "7a4f30", "261d19", 0.66, 0.35, {**IRON, "worn_colour": "97806a", "wear": 0.6, "grime_colour": "80512a", "relief": 1.3, "contrast": 1.2}),
+    "patina": ("bronze", (4.0, 4.0), "37705d", "588f79", "1f463b", 0.62, 0.25, {**BRASS, "worn_colour": "b87448", "wear": 0.55, "grime_colour": "17352c"}),
+    "greenbronze": ("bronze", (3.5, 3.5), "585f47", "8a8259", "333f31", 0.46, 0.45, {**BRASS, "worn_colour": "a97a45", "wear": 0.5, "grime_colour": "1f4438", "contrast": 1.3}),
+    "saltoak": ("driftwood", (2.0, 0.8), "71604f", "a09280", "42342a", 0.74, 0.0, {**WOOD, "worn_colour": "b9ab96", "contrast": 1.5, "grime_colour": "20170f"}),
+    "oarpaint": ("lacquer", (3.0, 1.2), "2a6f6c", "468a82", "184a4a", 0.52, 0.0, {"wear": 0.5, "worn_colour": "8a7f6d", "worn_roughness": 0.75, "grime": 0.6, "grime_colour": "0f3536", "contrast": 0.6, "relief": 0.6}),
+    "oarstripe": ("lacquer", (3.0, 1.2), "8fc0b0", "aed3c4", "639589", 0.52, 0.0, {"wear": 0.5, "worn_colour": "8a7f6d", "worn_roughness": 0.75, "grime": 0.6, "grime_colour": "3b6660", "contrast": 0.5, "relief": 0.6}),
+    "sailcloth": ("cloth", (7.0, 7.0), "b3a486", "d0c3a6", "7d7058", 0.90, 0.0, {**CORD, "worn_colour": "ddd2b8"}),
+    "coralcord": ("fibre", (15.0, 6.0), "d6533a", "ee8063", "962f20", 0.70, 0.0, {**CORD, "worn_colour": "f6a58c", "grime_colour": "5a1a10"}),
+    "moonfloat": ("bone", (3.5, 2.0), "d6e0dc", "f2f7f4", "a3b3b0", 0.40, 0.0, {**WOOD, "worn_colour": "ffffff", "grime": 0.5, "inner_colour": "a9c8d6", "inner_energy": 0.18}),
+    "nightleather": ("leather", (4.0, 4.0), "1d2649", "323f6b", "0f152e", 0.55, 0.0, {**HIDE, "worn_colour": "4f5c88", "grime_colour": "0a0e22"}),
+    "whetted": ("steel", (2.0, 5.0), "a9a7a1", "d6d3cb", "77736c", 0.28, 0.6, {**STEEL, "wear": 0.3, "contrast": 1.6, "relief": 0.6}),
+    "strawcord": ("fibre", (12.0, 5.0), "a97e38", "cda458", "6e4f20", 0.85, 0.0, {**CORD, "worn_colour": "d6b26a"}),
+    "rein": ("leather", (4.0, 4.0), "70401f", "935c31", "452510", 0.55, 0.0, {**HIDE, "worn_colour": "a8713f", "grime_colour": "2a1509"}),
+    "oldbrass": ("iron", (4.0, 4.0), "94682f", "b88a48", "61431d", 0.42, 0.55, {**BRASS, "wear": 0.55, "worn_colour": "d3a860", "grime_colour": "33291a"}),
     # Plates 76-79: field kit and workshop.
     "greenwood": ("lacquer", (3.0, 1.2), "2f3a2a", "4e5c42", "171d14", 0.55, 0.0, {**WOOD, "worn_colour": "6b5a40", "grime_colour": "0e120c"}),
     "saddle": ("leather", (4.0, 4.0), "9a5a2c", "c27f47", "633415", 0.52, 0.0, {**HIDE, "worn_colour": "d39a62", "grime_colour": "3a1e0c"}),
@@ -137,6 +157,9 @@ TABLE = {
     "heronfeather": ("bone", (15.0, 15.0), "9a9b99", "c6c6c0", "5f6163", 0.75, 0.0, {"wear": 0.0, "grime": 0.35, "contrast": 1.6, "relief": 0.6}),
     "darkfeather": ("bone", (15.0, 15.0), "3b3d42", "5d6067", "1e1f23", 0.70, 0.0, {"wear": 0.0, "grime": 0.4, "contrast": 1.4, "relief": 0.6}),
     "rawclay": ("stone", (7.0, 7.0), "8f6241", "b58560", "5d3b25", 0.92, 0.0, {"wear": 0.4, "worn_colour": "c79a74", "grime": 0.9, "grime_colour": "3c2416", "contrast": 1.3}),
+    # The sod round the pit: tuned on the earth and the grass of the plain, as the level lights them.
+    "plainsoil": ("stone", (3.0, 3.0), "c67f42", "dd9d5a", "8f5a2c", 0.95, 0.0, {"wear": 0.0, "grime": 0.0, "contrast": 1.0, "relief": 0.8}),
+    "plainstraw": ("fibre", (12.0, 5.0), "e8ae4c", "f8d47c", "b27e34", 0.90, 0.0, {**CORD, "worn_colour": "f8d47c", "wear": 0.2, "grime": 0.0}),
     "flame": ("bone", (3.0, 3.0), "ffab3c", "ffd27a", "f27a18", 0.60, 0.0, {"wear": 0.0, "grime": 0.0, "relief": 0.0, "inner_colour": "ff8a1e", "inner_energy": 1.1}),
     "ember": ("stone", (6.0, 6.0), "a83a12", "f08a2c", "4a1608", 0.85, 0.0, {"wear": 0.4, "worn_colour": "ffb04a", "grime": 0.6, "grime_colour": "1a0b06", "contrast": 1.6, "inner_colour": "e0480c", "inner_energy": 1.4}),
     "reddust": ("stone", (9.0, 9.0), "b3261c", "d64a38", "7a130d", 0.95, 0.0, {"wear": 0.0, "grime": 0.4, "grime_colour": "4a0a07"}),
@@ -148,7 +171,7 @@ TABLE = {
 
 
 # Slots that need real transparency use a plain material: base colour, alpha, roughness.
-CLEAR = {"glass": ("c9d3b0", 0.30, 0.06)}
+CLEAR = {"glass": ("c9d3b0", 0.30, 0.06), "clearice": ("a9d6ee", 0.42, 0.08)}
 
 
 def colour(text):

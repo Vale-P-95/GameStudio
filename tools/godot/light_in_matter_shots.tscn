@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/godot/light_in_matter_shots.gd" id="1_lm"]
+
+[node name="LightInMatterShots" type="Node"]
+script = ExtResource("1_lm")

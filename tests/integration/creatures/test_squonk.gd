@@ -145,3 +145,18 @@ func test_its_voice_sobs_with_the_clip_and_the_rain_covers_it() -> void:
 	assert_bool(voice.sob.playing).is_true()
 	voice.dissolve(1.0)
 	assert_bool(voice.rain.playing).is_true()
+
+
+func test_when_dusk_is_over_it_thins_out_and_does_not_vanish_at_once() -> void:
+	_hour = 19.0
+	_step(0.1)
+	_squonk.body._change.custom_step(Squonk.GATHER_TIME)
+	_hour = 12.0
+	_step(0.1)
+	assert_int(_squonk.state).is_equal(Squonk.State.AWAY)
+	assert_bool(_squonk.body.visible).is_true()
+	assert_float(_squonk.body.melt).is_less(0.2)
+	_squonk.body._change.custom_step(Squonk.GATHER_TIME * 0.5)
+	assert_float(_squonk.body.melt).is_between(0.3, 0.7)
+	_squonk.body._change.custom_step(Squonk.GATHER_TIME)
+	assert_bool(_squonk.body.visible).is_false()

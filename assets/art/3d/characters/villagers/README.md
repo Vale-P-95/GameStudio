@@ -33,9 +33,24 @@ Cinque cambi di volto e vestito (`model` in villagers.json): solo texture nuove,
 
 ## La vita del villaggio
 
-`VillageLife` (`src/gameplay/villagers/village_life.gd`) legge `src/levels/<terra>/data/<terra>_people.json` e muove i paesani; ogni persona è un `VillagerRoutine`, che spiega in testa al file tutte le voci del JSON. Per aggiungere qualcuno basta una voce nuova: chi è, dove sta, che gesto fa e per quanto. Chi è lontano più di `active_distance` si ferma, oltre `visible_to` sparisce; dopo le 21 rientra in casa chi ha `home`.
+`VillageLife` (`src/gameplay/villagers/village_life.gd`) legge `src/levels/<terra>/data/<terra>_people.json` e muove i paesani; ogni persona è un `VillagerRoutine`, che spiega in testa al file tutte le voci del JSON. Sono abitate Stillmere, Pianure, Cedar Deep, Eight Vales, Narrows, Floe e Scrivenhold.
 
-Per guardarli e controllarli nel livello vero: `tools/godot/village_life_shots.tscn` (modo `check`: urti e piedi staccati da terra, di giorno e nel tragitto tra casa e lavoro; `people`, `strip`, `views`, `night`: immagini).
+- **Giornata**: `day` divide le ore in parti (lavoro, pasto, chiusura), ognuna con i suoi passi; dopo le 21 rientra in casa chi ha `home`. Chi è lontano più di `active_distance` si ferma, oltre `visible_to` sparisce.
+- **Cose vere** (`items`, `VillageItem`): si prendono da un punto, si portano (davanti, in spalla, di lato, in mano) e si lasciano altrove. Un passo che prende una cosa si salta se la cosa non è lì. Ogni cosa deve tornare al suo posto o finire `"away"`.
+- **Mani sul lavoro** (`touch`, `VillagerHands`): il punto vero dove le mani arrivano, qualunque sia la statura; correggono fino a 0,4 m.
+- **Piedi** (`VillagerFooting`): stanno fermi mentre il corpo gira o si piega, e fanno un passetto quando serve. `"floor": "solid"` per tutti: pontili, scale e gradini fino a 0,32 m.
+- **Passaggi tra i gesti** (`VillagerBlend`): a ogni cambio di clip il corpo conserva posa e velocità e le lascia svanire, invece di dissolvere una clip nell'altra. Un gesto interrotto a metà non strappa.
+- **Strade** (`ways`, `links`): le trova lo strumento, non si scrivono a mano. Dopo ogni cambio di posti, case o postazioni:
+
+```
+godot --headless --path . res://tools/godot/village_life_shots.tscn -- <terra> <cartella> roads
+python3 tools/pipelines/village_roads.py <terra> <cartella>/<terra>_roads.json
+godot --headless --path . res://tools/godot/village_life_shots.tscn -- <terra> <cartella> check
+```
+
+`check` percorre tutta la giornata: urti, piedi staccati, mani lontane, passi mai raggiunti, sedili di altezza sbagliata. `people`, `strip`, `views` e `night` fanno le immagini, `villager_motion_audit.tscn` misura scivolamenti e scatti, `village_film.tscn` gira i filmati.
+
+I gesti di lavoro (`villager_work_anims.glb`, 71 clip) si fanno con `scripts/work/`, vedi il README lì dentro. Quando e con quale mano ogni gesto tocca il lavoro sta in `src/resources/villagers/work_clips.json`, scritto dallo stesso script. Attrezzi: `../../props/village_tools/`; merci e postazioni: `../../props/village_goods/`.
 
 Il banco da sega di Cedar Deep (`../../environments/cedar_deep/sawbuck/`) è fatto da `scripts/cavalletto.py`.
 
@@ -43,7 +58,7 @@ Il banco da sega di Cedar Deep (`../../environments/cedar_deep/sawbuck/`) è fat
 
 Dieci figure dai concept 04 e 06 (giacche incrociate, fasce, paglia): `old_tam`, `old_edda`, `vales_elder`, `vales_baker`, `vat_brewer`, `goatherd`, `bridge_porter`, `rice_farmer`, `vales_child` e `rice_helper`, che riusa il modello di `rice_farmer` con altre tinte. Si fanno con `paesani3.py <figura>`, poi `esporta.py <figura>` e `esporta.py dati3`, che aggiunge le voci al JSON senza toccare le altre. Il corpo nascosto sotto la giacca viene tolto (`togli_coperte`), così nei gesti ampi non la buca. Maren manca: dalla base di Pim sembrava un bambino, le serve una base propria.
 
-I posti stanno in `src/levels/eight_vales/data/eight_vales_people.json`: cinque tra risaie e gola, cinque nel borgo. La fornaia e l'anziano della piazza hanno `"y": 76.06`, perché camminano sulle lastre, che non hanno collisione; se la piazza del forno cambia quota va cambiato anche quel numero. Il tino piccolo del mastro è un `props` con `"scale"`: lo stesso modello dei tini grandi, al 60%.
+I posti stanno in `src/levels/eight_vales/data/eight_vales_people.json`. Chi ha una `"y"` cammina sulle lastre della piazza e del cortile alto; se quelle quote cambiano va cambiato anche quel numero.
 
 ## Come si usano
 

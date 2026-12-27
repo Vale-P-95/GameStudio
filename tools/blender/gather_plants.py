@@ -202,6 +202,33 @@ def cord(m, x, radius, height, colour):
     m.tube(ring, [0.012] * 15, colour, 5)
 
 
+def hemp(m):
+    """Hemp left to dry by the nets: two tied sheaves of pale stalks lying crossed, a coil of combed fibre."""
+    for sheaf, (yaw, lift) in enumerate(((0.15, 0.09), (0.95, 0.24))):
+        along = Vector((math.cos(yaw), math.sin(yaw), 0.0))
+        across = Vector((-along.y, along.x, 0.0))
+        for i in range(34):
+            a, r = random.uniform(0, math.tau), 0.085 * math.sqrt(random.random())
+            y, z = math.cos(a) * r, math.sin(a) * r
+            points = []
+            for t in (-1.0, -0.32, 0.0, 0.34, 1.0):
+                spread = 0.72 + 0.75 * abs(t) ** 1.5 + random.uniform(-0.06, 0.06)
+                end = along * (t * random.uniform(0.46, 0.56)) + across * (y * spread)
+                points.append(end + Vector((0, 0, max(0.012, lift + z * spread - 0.03 * t * t))))
+            m.tube(points, [0.009, 0.010, 0.010, 0.009, 0.006], ("C9B27A", "B79C62", "D8C592", "9C8A50")[i % 4], 5, "E6D6A8")
+            if i % 3 == 0:
+                tip = points[-1]
+                m.leaf(tip, tip + along * random.uniform(0.08, 0.14) + across * random.uniform(-0.09, 0.09), 0.03, "8E9A55", 0.05, 3)
+        for t in (-0.17, 0.19):
+            ring = [along * (t + 0.01 * k) + across * (math.cos(b) * 0.088) + Vector((0, 0, lift + math.sin(b) * 0.088))
+                    for k in range(3) for b in [math.tau * j / 14 for j in range(14)]]
+            m.tube(ring, [0.009] * len(ring), "7A5A34", 5)
+    for turn in range(4):  # the combed fibre, coiled on the ground
+        ring = [(-0.30 + math.cos(b) * (0.13 - 0.016 * turn), -0.36 + math.sin(b) * (0.13 - 0.016 * turn),
+                 0.028 + 0.034 * turn + 0.004 * math.sin(b * 5 + turn)) for b in [math.tau * j / 22 for j in range(23)]]
+        m.tube(ring, [0.026] * 23, ("E2D3A6", "D3C08C")[turn % 2], 7)
+
+
 def ash_wood(m):
     """A tied bundle of straight pale ash poles."""
     spots = [(-0.1, 0.04), (0, 0.04), (0.1, 0.04), (-0.05, 0.12), (0.05, 0.12), (0, 0.2)]
@@ -283,9 +310,54 @@ def offering(m):
             m.leaf(top, top + out * 0.6 + side * spread, 0.13, "568C3A" if i % 2 else "497A32", 0.04, 4)
 
 
+def honey(m):
+    """A clay crock brimming with honey, a comb leaning on it and a wooden dipper."""
+    m.tube([(0, 0, 0), (0, 0, 0.05), (0, 0, 0.17), (0, 0, 0.27), (0, 0, 0.31)],
+           [0.11, 0.165, 0.175, 0.11, 0.13], "A4573A", 14, "E8A21C")
+    m.tube([(0, 0, 0.255), (0, 0, 0.275)], [0.118, 0.118], "7A4A28", 14)
+    m.blob((0, 0, 0.314), (0.1, 0.1, 0.022), "F0AE22", 0.04, 2)
+    m.tube([(0.02, 0, 0.32), (0.13, -0.03, 0.45), (0.2, -0.05, 0.52)], [0.012, 0.012, 0.014], "C99A62", 6)
+    for k in range(4):
+        at = Vector((0.03, 0.0, 0.33)).lerp(Vector((0.08, -0.015, 0.39)), k / 3)
+        m.blob(at, (0.032, 0.032, 0.008), "8A5E36", 0.05, 1)
+    for i in range(-3, 4):
+        for j in range(5):
+            x, z = i * 0.048 + (j % 2) * 0.024, 0.035 + j * 0.043
+            if x * x + (z - 0.08) ** 2 > 0.018:
+                continue
+            m.tube([(-0.25 + x, -0.1, z), (-0.25 + x, -0.05, z + 0.01)], [0.027, 0.027],
+                   "E0A52C", 6, "A86E14" if (i + j) % 3 else "F2C95A")
+    for k in range(3):
+        m.blob((0.11 + 0.012 * k, -0.12, 0.25 - 0.08 * k), (0.018, 0.018, 0.034), "F0B93A", 0.1, 2)
+
+
+def dried_food(m):
+    """A small trestle with dark strips of meat and split fish hung on it to dry."""
+    for x in (-0.36, 0.36):
+        for y in (-0.13, 0.13):
+            m.tube([(x, y, 0), (x, 0, 0.62)], [0.022, 0.018], "6B5036", 6)
+    m.tube([(-0.43, 0, 0.61), (0.43, 0, 0.61)], [0.022, 0.022], "8A6A48", 8, "C99A62")
+    for i, x in enumerate([-0.27, -0.17, -0.07]):
+        low = 0.28 + 0.04 * (i % 2)
+        m.tube([(x, 0, 0.62), (x + 0.012, 0.012, 0.47), (x - 0.008, -0.006, low)],
+               [0.018, 0.034, 0.012], "7A3B2A" if i % 2 else "8E4A32", 5)
+    for i, x in enumerate([0.07, 0.21]):
+        top = 0.57 - 0.02 * i
+        m.tube([(x, 0, 0.63), (x, 0, top)], [0.006, 0.006], "D8C49A", 4)
+        m.blob((x, 0, top - 0.12), (0.055, 0.022, 0.125), "C08A4E", 0.06, 2)
+        m.blob((x, -0.02, top - 0.12), (0.012, 0.008, 0.1), "8A5E36", 0.05, 1)
+        for side in (-1, 1):
+            tail = Vector((x, 0, top - 0.235))
+            m.leaf(tail, tail + Vector((side * 0.055, 0, -0.07)), 0.05, "9C6B3C", 0.0, 3)
+    m.blob((0.06, -0.2, 0.045), (0.14, 0.11, 0.05), "BCA766", 0.12, 2)
+    for k in range(3):
+        m.blob((-0.02 + 0.08 * k, -0.2, 0.095), (0.05, 0.035, 0.025), "7A3B2A", 0.25, 1)
+
+
 def main():
     for index, build in enumerate(
-        [herbs, rush, reed, clay, river_stone, ash_wood, oak_wood, beeswax, heron_feather, offering]
+        [herbs, rush, reed, clay, river_stone, ash_wood, oak_wood, beeswax, heron_feather, offering,
+         honey, dried_food, hemp]
     ):
         random.seed(57 + index)
         model = Model()

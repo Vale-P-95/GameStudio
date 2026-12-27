@@ -6,6 +6,7 @@ extends RefCounted
 
 signal changed
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 ## What he can make in Stillmere.
 const OFFERS: Array[String] = [
 	"res://src/resources/weapons/parts/binding_leather_wrap.tres",
@@ -85,8 +86,13 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> void:
-	found = bool(state.get("found", false))
-	order = String(state.get("order", ""))
-	ready = bool(state.get("ready", false))
-	fitted.assign(state.get("fitted", []))
+	found = SaveRead.as_bool(state.get("found"))
+	order = SaveRead.as_text(state.get("order"))
+	if not OFFERS.has(order):
+		order = ""
+	ready = SaveRead.as_bool(state.get("ready"))
+	fitted.clear()
+	for path in SaveRead.as_texts(state.get("fitted")):
+		if OFFERS.has(path):
+			fitted.append(path)
 	changed.emit()

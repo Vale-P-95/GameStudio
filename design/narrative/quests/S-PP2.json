@@ -1,0 +1,48 @@
+{
+  "questId": "S-PP2",
+  "name": "Il pane sulla pietra",
+  "type": "Side",
+  "questKind": "side",
+  "goal": "Convincere il domovoj della casa del telaio a raggiungere la famiglia salvata",
+  "offer": {
+    "giverNpcId": null,
+    "note": "Si scopre nella casa del telaio: una brace ancora accesa. Dopo il ventre la famiglia è tornata ma non osa rientrare"
+  },
+  "prerequisites": [
+    {
+      "type": "QuestState",
+      "questId": "M-06",
+      "state": "Completed"
+    }
+  ],
+  "stages": [
+    {
+      "stageId": "s_pp2_s1",
+      "completionMode": "All",
+      "objectives": [
+        {
+          "objectiveId": "s_pp2_gather",
+          "type": "Custom",
+          "description": "Porta pane e sale, un vecchio stivale e una pentola per la brace"
+        },
+        {
+          "objectiveId": "s_pp2_invite",
+          "type": "Custom",
+          "description": "Invita il domovoj accanto al focolare"
+        },
+        {
+          "objectiveId": "s_pp2_carry",
+          "type": "Custom",
+          "description": "Porta la pentola alla nuova casa della famiglia"
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "Narrative",
+      "description": "Appunti sul domovoj"
+    }
+  ],
+  "isFailable": false
+}

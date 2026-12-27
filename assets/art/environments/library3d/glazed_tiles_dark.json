@@ -1,0 +1,12 @@
+{
+ "family": "roof",
+ "tile_m": 1.6,
+ "depth_m": 0.11,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Tegole curve invetriate grigio ardesia, per padiglioni e portali",
+ "px": 1024,
+ "normal_match": 0.81,
+ "normal_steepness": 0.93
+}

@@ -22,3 +22,4 @@ cooldown = 6.0
 aim_cutoff = 0.45
 hit_type = 2
 follow_ups = Array[StringName]([&"mp_vertical_bite"])
+step_in = 0.6

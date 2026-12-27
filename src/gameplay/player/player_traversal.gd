@@ -7,6 +7,11 @@
 class_name PlayerTraversal
 extends RefCounted
 
+## Under the top of a ladder the deck it serves ends: the floor below is looked for from there
+## down, in steps (m).
+const LADDER_DECK := 0.9
+const LADDER_STEP := 0.25
+
 var p: Player
 
 var _path_from := Vector3.ZERO
@@ -54,9 +59,9 @@ func _try_obstacle(dir: Vector3, on_floor: bool) -> bool:
 			obstacle.height > p.stats.vault_max_height
 			and obstacle.height <= p.stats.ledge_max_height
 		):
-			p._jump_buffer_left = 0.0
-			start_ledge(obstacle)
-			return true
+			if start_ledge(obstacle):
+				p._jump_buffer_left = 0.0
+				return true
 	if obstacle.climbable and facing_wall and moving:
 		var near := Vector2(obstacle.face_point.x - feet.x, obstacle.face_point.z - feet.z).length()
 		if near < 0.5 and (not obstacle.has_top or obstacle.height > p.stats.vault_max_height):
@@ -72,8 +77,7 @@ func _try_obstacle(dir: Vector3, on_floor: bool) -> bool:
 		and obstacle.height >= p.stats.vault_min_height
 		and obstacle.height <= p.stats.vault_max_height
 	):
-		start_vault(obstacle, flat_speed)
-		return true
+		return start_vault(obstacle, flat_speed)
 	return false
 
 
@@ -89,26 +93,62 @@ func scan(ahead: Vector3) -> TraversalProbe.Obstacle:
 	)
 
 
-## Mossa 6: hand on the obstacle, legs over, speed kept.
-func start_vault(obstacle: TraversalProbe.Obstacle, speed: float) -> void:
+## Mossa 6: hand on the obstacle, legs over, speed kept. False, and nothing
+## happens, when there is no free place to land.
+func start_vault(obstacle: TraversalProbe.Obstacle, speed: float) -> bool:
 	var into := -obstacle.normal
 	var face := Vector3(obstacle.face_point.x, p.global_position.y, obstacle.face_point.z)
 	var landing := face + into * (p.stats.vault_max_depth + 0.45)
-	landing.y = ground_height(landing, obstacle.top_point.y + 0.5, p.global_position.y)
+	var over := obstacle.top_point.y + TraversalProbe.OVER_CLEARANCE
+	if not _is_clear_over(obstacle.top_point, Vector3(landing.x, over, landing.z)):
+		return false
+	# No ground found is a drop: she leaves the path in the air and falls.
+	landing.y = ground_height(landing, over, p.global_position.y)
+	if landing.y > obstacle.top_point.y - 0.3 or not _fits(landing):
+		return false
 	p.visual.rotation.y = MovementMath.yaw_of(into)
 	var arc := obstacle.top_point.y + 0.25 - maxf(p.global_position.y, landing.y)
 	_start_path(landing, arc, p.stats.vault_time, into * speed)
 	p._set_state(Player.State.VAULT)
+	return true
 
 
-## Mossa 7: grabs the edge and pulls up onto it.
-func start_ledge(obstacle: TraversalProbe.Obstacle) -> void:
+## Mossa 7: grabs the edge and pulls up onto it. False, and nothing happens,
+## when there is no free place to stand up there.
+func start_ledge(obstacle: TraversalProbe.Obstacle) -> bool:
 	var into := -obstacle.normal
 	var top := obstacle.top_point + into * 0.35
+	var over := obstacle.top_point.y + 0.5
+	if not _is_clear_over(obstacle.top_point, Vector3(top.x, over, top.z)):
+		return false
+	# The top may still rise a little: stand on it, not in it.
+	top.y = maxf(top.y, ground_height(top, over, top.y))
+	if not _fits(top):
+		return false
 	p.visual.rotation.y = MovementMath.yaw_of(into)
 	_start_path(top, 0.0, p.stats.ledge_time, Vector3.ZERO)
 	Feedback.emit(Feedback.Tier.SMALL, obstacle.top_point, Feedback.DUST, 0.0)
 	p._set_state(Player.State.LEDGE)
+	return true
+
+
+func _is_clear_over(top: Vector3, to: Vector3) -> bool:
+	return TraversalProbe.is_clear_over(
+		p.get_world_3d().direct_space_state, top, to, p.collision_mask, [p.get_rid()]
+	)
+
+
+## True when Wren fits standing at [param feet].
+func _fits(feet: Vector3) -> bool:
+	var capsule := p.body_shape.shape as CapsuleShape3D
+	return TraversalProbe.fits(
+		p.get_world_3d().direct_space_state,
+		feet,
+		capsule.radius,
+		p._stand_height,
+		p.collision_mask,
+		[p.get_rid()]
+	)
 
 
 func _start_path(to: Vector3, arc: float, seconds: float, exit_velocity: Vector3) -> void:
@@ -223,11 +263,23 @@ func _try_ladder(dir: Vector3) -> bool:
 func _start_ladder(ladder: KitLadder, from_above: bool) -> void:
 	_ladder = ladder
 	_ladder_stick_held = from_above
-	_ladder_floor = ground_height(ladder.hold_at(ladder.foot.y), ladder.foot.y + 1.2, ladder.foot.y)
+	_ladder_floor = _floor_of(ladder)
 	_ladder_height = ladder.top.y - 0.35 if from_above else p.global_position.y + 0.1
 	p.visual.rotation.y = MovementMath.yaw_of(-ladder.normal)
 	p.velocity = Vector3.ZERO
 	p._set_state(Player.State.CLIMB)
+
+
+## Where a climb down ends: the first floor met along the rungs. A ladder can go on under a jetty
+## or a deck built over its foot.
+func _floor_of(ladder: KitLadder) -> float:
+	var height := ladder.top.y - LADDER_DECK
+	while height > ladder.foot.y + LADDER_STEP:
+		var floor_y := ground_height(ladder.hold_at(height), height + LADDER_STEP, ladder.foot.y)
+		if floor_y >= height:
+			return floor_y
+		height -= LADDER_STEP
+	return ground_height(ladder.hold_at(ladder.foot.y), ladder.foot.y + 1.2, ladder.foot.y)
 
 
 func _process_ladder(delta: float) -> void:

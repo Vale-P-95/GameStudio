@@ -8,6 +8,8 @@
 class_name CedarDeepWorld
 extends StillmereWorld
 
+## Where the moss woman stands [x, z].
+const MOSS_WOMAN_SPOT := Vector2(-45.0, 458.2)
 ## Half width of the painted band and of its soft border, by path kind (m).
 const PAINTED_PATHS := {
 	"road": [1.3, 1.7],
@@ -18,22 +20,39 @@ const PAINTED_PATHS := {
 	"tracking": [0.35, 1.0],
 	"rope": [0.3, 1.0],
 }
-## Ground layers: moss and grass, needle litter on the steep ground, trodden red earth.
+## Ground layers: moss and grass, needle litter under the great cedars, trodden earth.
+const LAYER_NEEDLES := 1
 const LAYER_EARTH := 2
-## Sawdust and chips where the loggers cut, wet mud in the cart ruts.
+## Sawdust and chips where the loggers cut, wet mud along the river.
 const LAYER_SAWDUST := 3
 const LAYER_MUD := 4
-const RUT_WIDTH := 0.22
-const GROUND_UV_SCALE := 0.14
+## The red earth that a cut slope shows, under the banks held by roots.
+const LAYER_RED_EARTH := 5
+## Trees that shed the litter: full radius and soft border of the needles, at scale 1 (m).
+const LITTER_TREES := {"giants": [4.6, 4.0], "columns": [1.6, 2.4]}
+const LITTER_STRENGTH := 0.8
+## The cart road of the village (plate 02): painted core and soft border, then the half width of
+## the pale mud where the ground shader draws the ruts, and of the band without needles (m).
+const YARD_ROAD: Array[float] = [1.9, 1.0]
+const YARD_ROAD_HALF := 2.3
+const YARD_SWEPT := 2.2
+## The yard round the trestle: brown earth instead of the red of the land, orange chips.
+const YARD_LOOK := {
+	"at": [-28.0, 398.0, 30.0, 40.0],
+	"earth": Vector3(1.0, 1.90, 3.2),
+	"chips": Vector3(1.25, 0.85, 0.55),
+	"turf": Vector3(1.30, 1.25, 1.0),
+	"mud": Color("#7A5D42"),
+	"sky": Color("#5E9CEB"),
+}
 const GROUND_NORMAL_DEPTH := 0.8
-## The trodden earth of the concept is a brown under fallen needles, not a red.
-const EARTH_TINT := Color(0.56, 0.70, 0.82)
 ## The modelled cedars of the two arenas. They keep the cylinder of the blockout as collider.
 const RIDGE_CEDAR := {
 	"model": ["tree_cedar_giant_a", "tree_cedar_giant_b"],
 	"atlas": "cedar",
 	"lod_ends": [60.0, 170.0],
 	"visible_to": 1100.0,
+	"foot": [4.8, 3.5],
 }
 const GREAT_CEDAR := {
 	"model": "tree_cedar_great", "atlas": "cedar", "lod_ends": [140.0, 320.0], "visible_to": 1400.0
@@ -52,18 +71,64 @@ const CEDAR_HEIGHT := 45.0
 const GREAT_CEDAR_HEIGHT := 70.0
 const PLATFORM_RADIUS := 4.5
 const PLATFORM_THICKNESS := 0.4
+## The stones of the stream fill half the picture from the bank: no texture read that cannot show.
+const ROCK_LOOK := {
+	"skip_unseen": true,
+	"rock": "narrows_gorge_cliff",
+	"rock_metres": 5.0,
+	"rock_depth": 0.28,
+	"rock_hue": 0.4,
+	"crease_light": 0.60,
+	"shade_break": 1.0,
+	"rock_tint": Vector3(0.44, 0.47, 0.70),
+}
+## The falls of the Cedar Run: green clear water between thin white threads (plate 103).
+const FALL_LOOK := {
+	"mid_color": Color("#8FCFC6"),
+	"deep_color": Color("#2F8583"),
+	"strands": 2.6,
+	"clear": 0.09,
+	"soft_foot": 0.35,
+	"mist": 0.15,
+	"mist_depth": 1.4,
+}
 ## The water fills the groove that the terrain has for it.
 const SAWMILL_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_sawmill_boulders.json"
+const STREAM_BOULDERS := "res://src/levels/cedar_deep/data/cedar_deep_stream_boulders.json"
 const RIVER_WIDTH := 4.6
 const RIVER_LOOK := {
-	"water_color": Color("#17303A"),
-	"light_color": Color("#33596A"),
-	"foam_color": Color("#C9D6D2"),
-	"mirror": 0.25,
-	"clearness": 0.45,
-	"threads": 1.0,
+	"water_color": Color("#0F4A52"),
+	"light_color": Color("#2F9A96"),
+	"foam_color": Color("#E4EEE6"),
+	"mirror": 0.3,
 	"flow": "cedar_run",
+	# Clear water (plate 103, D-068): the bed shows, foam rings the stones, the sun barely draws on it.
+	"uniforms":
+	{
+		"alpha_shallow": 0.1,
+		"alpha_deep": 0.62,
+		"depth_fade": 1.1,
+		"foam_strength": 0.7,
+		"foam_distance": 0.17,
+		"glitter": 0.3,
+		"caustics": 0.07,
+		"sky_shine": 0.4,
+	},
 }
+## The spills that join the river: the same water, shallow and without its baked current.
+const RILL_LOOK := {
+	"water_color": Color("#2B4F48"),
+	"light_color": Color("#6E9C8E"),
+	"foam_color": Color("#E4EEE6"),
+	"mirror": 0.05,
+	"clearness": 1.6,
+	"threads": 0.9,
+	"ragged": 0.7,
+	"strokes": 0.35,
+}
+const SPRING_DEEP := Color("#1E5A66")
+const SPRING_SHALLOW := Color("#4FA3A0")
+const SPRING_VISIBLE_TO := 160.0
 const OBJECTS_PATH := "res://src/levels/cedar_deep/data/cedar_deep_objects.json"
 ## Rope bridge of the kit and the span it is built for (m).
 const ROPE_BRIDGE := "forest_rope_bridge_18"
@@ -114,6 +179,9 @@ const CEDAR_CREAK := "sfx/sfx_amb_cedar_creak_01.wav"
 const SQUONK_HOLLOW := 0.95
 
 var objects: ObjectPlacer
+## The banks of red earth: their places are found when the ground is painted.
+var _banks: RedBanks
+var _bank_spots: Array[Transform3D] = []
 
 
 func _init() -> void:
@@ -125,12 +193,14 @@ func _init() -> void:
 	shadow_map_size = 2048
 	# 0.8 ms less in the gorge on a GTX 1660 Super, with the same look.
 	shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-	sun_shadow_blur = 1.6
+	sun_shadow_blur = 2.0
 	# The trunks and the mist close the view long before.
 	shadow_distance = 140.0
 	start_preset = "cedar_morning"
+	gathering_path = "res://src/levels/cedar_deep/data/cedar_deep_gathering.json"
 	dressing_path = "res://src/levels/cedar_deep/data/cedar_deep_dressing.json"
 	landing_path = ""
+	ground_plate = "cedar_deep"
 	terrain_detail = "res://assets/art/environments/terrain/detail/terrain_humus_detail.png"
 	ground.painted_paths = PAINTED_PATHS
 	ground.path_layer = LAYER_EARTH
@@ -140,31 +210,69 @@ func _init() -> void:
 	ground.path_litter = 0.35
 
 
-## Forest floor: humus, needle litter on the steep ground, red cedar bark earth on the banks.
+## The air with volume needs the finished land. How to turn it off: living_air.gd.
+func _ready() -> void:
+	super._ready()
+	LivingAir.follow_quality(self, high_quality)
+
+
+func apply_quality(high: bool) -> void:
+	super.apply_quality(high)
+	if is_node_ready():
+		LivingAir.follow_quality(self, high)
+
+
+## The outposts join the layout here: it is loaded by now and nothing is built or painted yet.
+func _build_environment() -> void:
+	CedarOutposts.merge_into(layout.data)
+	var road: Array = layout.data["lines"]["yard_road"][0]
+	ground.cart_roads = [[road, YARD_ROAD_HALF]]
+	ground.swept = [[road, YARD_SWEPT]]
+	# Nor where they saw, split and cook.
+	var middle := Vector2(YARD_LOOK["at"][0], YARD_LOOK["at"][1])
+	for spot: Array in layout.data["yard_paint"]["earth"] + layout.data["yard_paint"]["sawdust"]:
+		if middle.distance_to(Vector2(spot[0], spot[1])) < YARD_LOOK["at"][3]:
+			var at := [spot[0], spot[1]]
+			ground.swept.append([[at, at], float(spot[2]) + float(spot[3])])
+	super._build_environment()
+
+
+## Forest floor, from the swatches of the plate cedar-deep-1-rocce-terreni: moss, needle litter
+## on the steep ground, trodden earth, chips of the loggers, wet mud, the red earth of the cuts.
 func _terrain_layers() -> Array:
 	return [
 		["humus", Color("#4A4034")],
 		["needles", Color("#2F4A3A")],
 		["cedar", Color("#7A5A46")],
 		["straw", Color("#C08A4E")],
-		["mud", Color("#3E2E26")]
+		["mud", Color("#3E2E26")],
+		["red_earth", Color("#8A3A1E")]
 	]
+
+
+## Rain washes the needles off the steep ground: red earth shows there, with moss on it.
+func _build_terrain() -> void:
+	super._build_terrain()
+	terrain.material.set_shader_param("auto_base_texture", LAYER_RED_EARTH)
 
 
 func _make_terrain_assets() -> Terrain3DAssets:
 	var assets := super._make_terrain_assets()
 	for i in assets.get_texture_count():
-		var asset: Terrain3DTextureAsset = assets.get_texture_asset(i)
-		asset.uv_scale = GROUND_UV_SCALE
-		asset.normal_depth = GROUND_NORMAL_DEPTH
-	assets.get_texture_asset(LAYER_EARTH).albedo_color = EARTH_TINT
+		assets.get_texture_asset(i).normal_depth = GROUND_NORMAL_DEPTH
 	return assets
 
 
-## Trodden earth in the yard and at the camps, the bed of the river, then the paths.
+## Wet mud where the river runs, red earth where a slope is cut, trodden earth in the yard and at
+## the camps, then the paths. The needles come later, when the trees stand (_paint_litter).
 func _paint_ground() -> void:
 	var river: Dictionary = layout.data["river"]
-	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 2.5, LAYER_EARTH)
+	ground.paint_line(river["pts"], RIVER_WIDTH * 0.5, 2.5, LAYER_MUD)
+	var walled: Array = LandDressing.load_rules(dressing_path)["cliffs"].get("skip", [])
+	_banks = RedBanks.new()
+	_banks.name = "RedBanks"
+	_bank_spots = _banks.find(layout, height_at, walled)
+	RedBanks.paint(ground, _bank_spots, LAYER_RED_EARTH)
 	var yard: Dictionary = layout.data["yard_paint"]
 	_paint_spots(yard["earth"], LAYER_EARTH)
 	for poi: Dictionary in layout.pois():
@@ -173,10 +281,33 @@ func _paint_ground() -> void:
 			var reach := float(poi["r"])
 			ground.paint_line([at, at], reach * 0.3, reach * 0.4, LAYER_EARTH)
 	ground.paint_paths()
+	# Moss does not eat into the road of the village: the carts pass every day.
+	var road: Array = layout.data["lines"]["yard_road"][0]
+	ground.paint_line(road, YARD_ROAD[0], YARD_ROAD[1], LAYER_EARTH, 1.0, 0.5)
 	# Over the paint of the road, which would win as the stronger one.
 	_paint_spots(yard["sawdust"], LAYER_SAWDUST)
-	for rut: Array in yard["ruts"]:
-		ground.paint_line(rut, RUT_WIDTH, 0.6, LAYER_MUD, 1.0)
+
+
+## Needles lie where they fall: round the foot of each great cedar, but not on paths and banks.
+func _paint_litter() -> void:
+	if dressing == null:
+		return
+	for part in dressing.get_children():
+		var reach: Array = LITTER_TREES.get(part.get_meta("rule_id", ""), [])
+		if reach.is_empty() or not part.has_meta("spots"):
+			continue
+		for spot: Transform3D in part.get_meta("spots"):
+			var at := (part as Node3D).position + spot.origin
+			var size := spot.basis.y.length()
+			var foot := [at.x, at.z]
+			ground.paint_line(
+				[foot, foot],
+				float(reach[0]) * size,
+				float(reach[1]) * size,
+				LAYER_NEEDLES,
+				LITTER_STRENGTH
+			)
+	ground.finish_paint()
 
 
 ## Round patches of one layer: [x, z, full radius, soft border].
@@ -190,19 +321,24 @@ func _build_level_content() -> void:
 	# The barrels, carts and tools of the villages are the ones of the Hollow Plains kit.
 	var kinds := ObjectPlacer.load_kinds(HollowPlainsWorld.OBJECTS_PATH)
 	kinds.merge(ObjectPlacer.load_kinds(OBJECTS_PATH), true)
+	kinds.merge(layout.data.get(CedarOutposts.KINDS_KEY, {}), true)
 	objects = ObjectPlacer.new()
 	objects.name = "Objects"
 	add_child(objects)
 	objects.build(layout.data["objects"], kinds, height_at)
 	VillageLights.build(objects, layout.data, height_at)
+	_build_machines()
 	_build_river()
+	_build_springs()
+	_build_cuts()
 	var walls := GorgeWalls.new()
 	walls.name = "GorgeWalls"
 	add_child(walls)
-	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}))
+	walls.build(LandDressing.load_rules(dressing_path).get("patches", {}), ROCK_LOOK)
 	_build_sawmill(LandDressing.load_rules(dressing_path).get("patches", {}))
 	_build_timber_yard()
 	_sound_stump_clearing()
+	_add_moss_woman()
 	VillageLife.build(self, PEOPLE_PATH, height_at)
 	_build_leshy_ring()
 	# Before the dressing: no cedar takes root in what he leaves for Wren to find.
@@ -215,28 +351,34 @@ func _build_level_content() -> void:
 	_build_squonk_glen()
 
 
+## The great machines of the forest, where the layout places them.
+func _build_machines() -> void:
+	for spot: Dictionary in layout.data.get("machines", []):
+		var machine := Machine.create(spot["kind"], spot["key"])
+		machine.position = Vector3(spot["x"], spot["y"], spot["z"])
+		machine.rotation.y = deg_to_rad(spot["yaw"])
+		add_child(machine)
+
+
 ## Cedar Deep is "closed, almost without sky" (art direction): the atmosphere is golden
 ## light shafts between the trunks and low mist on the forest floor, both scattered around
 ## the points of interest so the player meets them along the paths.
 func _build_atmosphere() -> void:
 	super._build_atmosphere()
+	_paint_litter()
+	TerrainQuality.dress_yard(terrain, YARD_LOOK)
 	if lighting == null:
 		return
 	var shafts: Dictionary = lighting.atmosphere.get("light_shafts", {})
 	if not shafts.is_empty():
-		# The shafts fall at an angle of their own: a low sun would lay them along the ground.
-		var light_dir := -sun.global_transform.basis.z
-		var level := Vector3(light_dir.x, 0.0, light_dir.z).normalized()
-		light_dir = level.rotated(
-			level.cross(Vector3.UP).normalized(), -deg_to_rad(float(shafts.get("steep", 58.0)))
-		)
-		StorybookAtmosphere.build_light_shafts(
+		var beams := StorybookAtmosphere.build_light_shafts(
 			self,
 			_points_around_pois(shafts),
-			light_dir,
+			-sun.global_basis.z,
 			float(shafts.get("height", 38.0)),
 			Color(shafts.get("color", "#E8C468")) * float(shafts.get("strength", 1.0))
 		)
+		beams.sun = sun
 	var mist: Dictionary = lighting.atmosphere.get("ground_mist", {})
 	if not mist.is_empty():
 		StorybookAtmosphere.build_mist_spec(self, _points_around_pois(mist), mist)
@@ -267,25 +409,96 @@ func _build_river() -> void:
 	river.name = "River"
 	river.setup(layout.data["river"]["pts"], RIVER_WIDTH, height_at, RIVER_LOOK)
 	add_child(river)
+	ground.run_water(river)
 	var gorge: AudioStream = load(AUDIO_DIR + GORGE_BED)
 	var points: Array = layout.data["river"]["pts"]
 	for i in range(1, points.size() - 1, 2):
 		var at := _ground(float(points[i][0]), float(points[i][1]))
 		_add_spot(river, "Gorge%d" % i, gorge, at + Vector3.UP, 45.0)
+	for spot: Array in layout.data.get("falls", []):
+		var fall := Waterfall.new()
+		fall.name = "StreamFall"
+		fall.position = Vector3(float(spot[0]), float(spot[1]), float(spot[2]))
+		fall.rotation_degrees.y = float(spot[3])
+		fall.setup(float(spot[4]), float(spot[5]), 0.0, true, FALL_LOOK)
+		river.add_child(fall)
+		fall.global_position = fall.position
+	# The spill of the pool among the roots, down to the river.
+	for spill: Dictionary in layout.data.get("rills", []):
+		var rill := Brook.new()
+		rill.name = "Rill_%s" % spill["piece"]
+		var head: Dictionary = spill["head"]
+		# No grass grows in the pool, nor in the bed of the rill.
+		var basin: Array = spill["basin"]
+		ground.bare_spots.append(Vector3(basin[0], basin[1], basin[2]))
+		for at: Array in spill["pts"]:
+			ground.bare_spots.append(Vector3(at[0], at[1], 1.4))
+		var course: Array = [head["at"]] + spill["pts"]
+		rill.setup(course, float(spill["width_m"]), _spill_height.bind(head), RILL_LOOK)
+		add_child(rill)
+		ground.run_water(rill)
 
 
-## The moving water of the sawmill and the mossy boulders around its step in the stream.
+## The bed of a rill: level with its pool up to the sill, then down to the ground in a short drop.
+func _spill_height(x: float, z: float, head: Dictionary) -> float:
+	var ground := height_at(x, z)
+	var away := Vector2(x, z).distance_to(Vector2(head["at"][0], head["at"][1]))
+	var drop := smoothstep(float(head["flat"]), float(head["drop"]), away)
+	return maxf(ground, lerpf(float(head["y"]) + 0.01 - Brook.DEPTH, ground, drop))
+
+
+## The banks of red earth held by roots and the stones laid at the bare fords: nothing is solid.
+func _build_cuts() -> void:
+	if _banks != null:
+		add_child(_banks)
+		var patches: Dictionary = LandDressing.load_rules(dressing_path).get("patches", {})
+		_banks.build(_bank_spots, ground_plate, patches)
+	var stones := FordStones.new()
+	stones.name = "FordStones"
+	add_child(stones)
+	stones.build(layout, layout.data["river"]["pts"], height_at)
+
+
+## The still water of the springs of the outposts, a disc inside each stone rim.
+func _build_springs() -> void:
+	for spring: Array in layout.data.get("springs", []):
+		var disc := CylinderMesh.new()
+		disc.top_radius = float(spring[3])
+		disc.bottom_radius = disc.top_radius
+		disc.height = 0.02
+		disc.cap_bottom = false
+		disc.radial_segments = 32
+		var material := StorybookAtmosphere.make_water_material("river")
+		# A clear pool under the crowns: no march over the screen, the stones show through.
+		material.set_shader_parameter("deep_color", SPRING_DEEP)
+		material.set_shader_parameter("shallow_color", SPRING_SHALLOW)
+		StorybookAtmosphere.drop_mirror(material)
+		material.set_shader_parameter("foam_strength", 0.0)
+		material.set_shader_parameter("shore_fade", 0.2)
+		material.set_shader_parameter("alpha_shallow", 0.6)
+		var water := MeshInstance3D.new()
+		water.name = "Spring"
+		water.mesh = disc
+		water.material_override = material
+		water.position = Vector3(float(spring[0]), float(spring[1]), float(spring[2]))
+		water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		water.visibility_range_end = SPRING_VISIBLE_TO
+		add_child(water)
+
+
+## The moving water of the sawmill, the boulders around its step and those of the whole stream.
 func _build_sawmill(patches: Dictionary) -> void:
 	var water := SawmillWater.new()
 	water.name = "SawmillWater"
 	water.setup(layout.data["sawmill_water"])
 	add_child(water)
 	_sound_sawmill(water, layout.data["sawmill_water"])
-	var stones := GorgeWalls.new()
-	stones.name = "SawmillBoulders"
-	stones.use(GorgeWalls.DIR, {}, SAWMILL_BOULDERS)
-	add_child(stones)
-	stones.build(patches)
+	for rows: String in [SAWMILL_BOULDERS, STREAM_BOULDERS]:
+		var stones := GorgeWalls.new()
+		stones.name = "SawmillBoulders" if rows == SAWMILL_BOULDERS else "StreamBoulders"
+		stones.use(GorgeWalls.DIR, {}, rows)
+		add_child(stones)
+		stones.build(patches, ROCK_LOOK)
 
 
 ## The wheel under the mouth of the flume and the step of the stream below it.
@@ -311,6 +524,12 @@ func _furnished_houses() -> Array[Node3D]:
 ## A looping stream that keeps one of `takes`, picked when the land loads.
 func _either(takes: Array) -> AudioStream:
 	return load(AUDIO_DIR + takes[randi() % takes.size()])
+
+
+## The moss woman stands by the great notched stump (S-PP4).
+func _add_moss_woman() -> void:
+	var at := _ground(MOSS_WOMAN_SPOT.x, MOSS_WOMAN_SPOT.y)
+	add_child(LittleDweller.create("donna_muschio", at, 40.0))
 
 
 ## The Notched Stump Clearing: the hush of the moss folk and, now and then, one of their doors.
@@ -389,6 +608,10 @@ func _build_watch_ridge() -> void:
 			BARK
 		)
 		_dress_cedar(root, "Cedar_%s" % cedar["id"], ground_at, RIDGE_CEDAR)
+		var trunk := root.get_node("Cedar_%s" % cedar["id"]) as Node3D
+		var middle := Vector3.DOWN * CEDAR_HEIGHT * 0.5
+		var foot := TrunkBodies.new().foot(Transform3D(Basis(), middle), RIDGE_CEDAR["foot"])
+		trunk.find_children("*", "CollisionShape3D", true, false)[0].add_sibling(foot)
 		var top := ground_at + Vector3(0.0, float(cedar["platform_y"]), 0.0)
 		platform_tops[cedar["id"]] = top
 		_add_solid_cylinder(
@@ -603,19 +826,30 @@ func _build_cedar_creatures() -> void:
 	var root := Node3D.new()
 	root.name = "Creatures"
 	add_child(root)
-	var hum := layout.arena("humbaba")
-	var keeper: Array = hum["keeper_spot"]
-	var humbaba := (load(HUMBABA_SCENE) as PackedScene).instantiate() as Node3D
+	_place_humbaba(root)
+	_place_sasabonsam(root)
+	_place_mapinguari(root)
+
+
+func _place_humbaba(root: Node3D) -> void:
+	var humbaba := CreatureModel.instance(HUMBABA_SCENE)
+	if humbaba == null:
+		return
+	var keeper: Array = layout.arena("humbaba")["keeper_spot"]
 	humbaba.name = "Humbaba"
 	humbaba.position = _ground(float(keeper[0]), float(keeper[1]))
 	_register_creature(root, humbaba, "humbaba")
 
+
+func _place_sasabonsam(root: Node3D) -> void:
+	var hunter := CreatureModel.instance(SASABONSAM_SCENE) as Sasabonsam
+	if hunter == null:
+		return
 	var arena := layout.arena("sasabonsam")
 	var cedar: Dictionary = arena["cedars"][2]
 	var trunk := _ground(float(cedar["x"]), float(cedar["z"]))
 	var center: Array = arena["center"]
 	var inward := Vector3(float(center[0]) - trunk.x, 0.0, float(center[1]) - trunk.z).normalized()
-	var hunter := (load(SASABONSAM_SCENE) as PackedScene).instantiate() as Sasabonsam
 	hunter.name = "Sasabonsam"
 	# The bough grows across his gaze, so his legs hang in front of it over the path.
 	var along := inward.cross(Vector3.UP)
@@ -627,11 +861,15 @@ func _build_cedar_creatures() -> void:
 	hunter.bough = _add_bough(root, seat - along * SASABONSAM_PERCH, along)
 	_register_creature(root, hunter, "sasabonsam")
 
-	# The mapinguari crouches in his marsh, off the main road, facing the trail that leads there.
+
+## The mapinguari crouches in his marsh, off the main road, facing the trail that leads there.
+func _place_mapinguari(root: Node3D) -> void:
+	var mapinguari := CreatureModel.instance(MAPINGUARI_SCENE) as Mapinguari
+	if mapinguari == null:
+		return
 	var marsh := layout.poi_position("F01")
 	var trail: Array = layout.data["paths"]["mapinguari_trail"]["pts"]
 	var back := Vector3(trail[-2][0] - marsh.x, 0.0, trail[-2][1] - marsh.z)
-	var mapinguari := (load(MAPINGUARI_SCENE) as PackedScene).instantiate() as Mapinguari
 	mapinguari.name = "Mapinguari"
 	mapinguari.position = _ground(marsh.x, marsh.z)
 	(mapinguari.get_node("Visual") as Node3D).rotation.y = MovementMath.yaw_of(back)

@@ -23,9 +23,31 @@ const _PAD_NAMES := {
 	JOY_BUTTON_DPAD_DOWN: ["D-pad ↓", "D-pad ↓"],
 	JOY_BUTTON_DPAD_LEFT: ["D-pad ←", "D-pad ←"],
 	JOY_BUTTON_DPAD_RIGHT: ["D-pad →", "D-pad →"],
+	JOY_BUTTON_MISC1: ["Share", "Mute"],
 }
 
 var device := Device.KEYBOARD
+
+
+func _ready() -> void:
+	Input.joy_connection_changed.connect(on_joy_connection_changed)
+
+
+## A pad in use that drops out pauses the game and hands prompts to the keyboard.
+func on_joy_connection_changed(_pad: int, connected: bool) -> void:
+	if connected or device == Device.KEYBOARD:
+		return
+	device = Device.KEYBOARD
+	HintData.device = device
+	device_changed.emit(device)
+	var tree := get_tree()
+	if tree.paused or tree.get_first_node_in_group("player") == null:
+		return
+	# The same press Esc sends, so whoever owns the pause answers it.
+	var press := InputEventAction.new()
+	press.action = &"pause"
+	press.pressed = true
+	Input.parse_input_event(press)
 
 
 func _input(event: InputEvent) -> void:
@@ -86,4 +108,5 @@ static func _event_name(event: InputEvent, for_device: Device) -> String:
 			return "RT" if xbox else "R2"
 		JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y:
 			return "LS" if xbox else "L"
-	return ""
+	var right := motion.axis in [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]
+	return ("RS" if xbox else "R") if right else ""

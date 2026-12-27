@@ -9,6 +9,7 @@ extends Node3D
 
 const GROUP := &"creature_mark"
 const STAIN_SHADER := preload("res://src/shaders/pigment_stain.gdshader")
+const STAIN_LIVING_SHADER := preload("res://src/shaders/pigment_stain_living.gdshader")
 const SMEAR_SHADER := preload("res://src/shaders/pigment_smear.gdshader")
 ## Metres walked between two smears.
 const SMEAR_STEP := 1.6
@@ -88,6 +89,9 @@ func _ready() -> void:
 		_visual = get_parent() as Node3D
 	_stain = ShaderMaterial.new()
 	_stain.shader = STAIN_SHADER
+	var creature := get_parent() as Creature
+	if creature != null and creature.living != null:
+		creature.living.dress(_stain, STAIN_LIVING_SHADER)
 	_stain.set_shader_parameter(&"colour", ammo.colour)
 	_stain.set_shader_parameter(&"seed", float(hash(ammo.id) % 64))
 	for node in _visual.find_children("*", "MeshInstance3D", true, false):

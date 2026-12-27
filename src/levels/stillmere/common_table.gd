@@ -13,8 +13,8 @@ const CANDLE_ENERGY := 0.7
 ## The flame of the candle model: height over the table top and halo around it (m).
 const WICK := 0.16
 const CANDLE_HALO := 0.22
-## Beyond this the small halos of the candles are not drawn (m).
-const GLOW_SEEN := 30.0
+## Beyond this the small halos of the candles are not drawn (m): past their own fade.
+const GLOW_SEEN := LanternPost.GLOW_SEEN
 
 ## The diners' places on the benches of the long table.
 const SEATS: Array[Vector3] = [
@@ -38,7 +38,7 @@ func _ready() -> void:
 	_seat_diners()
 	Events.creature_catalogued.connect(func(_id: StringName) -> void: _seat_diners())
 	Events.game_loaded.connect(func(_slot: int) -> void: _seat_diners())
-	var station := Station.create(tr("Sit at the table") + "  [{key}]", 2.6)
+	var station := Station.create("Sit at the table", 2.6, "  [{key}]")
 	station.name = "Station"
 	station.used.connect(func(_player: Node3D) -> void: sit())
 	add_child(station)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/maul_light_1.tres" id="m_maul_light_1"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/maul_light_2.tres" id="m_maul_light_2"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/maul_drop.tres" id="m_maul_drop"]
+
+[resource]
+script = ExtResource("1_family")
+id = &"maul"
+display_name = "Maul"
+light_moves = Array[ExtResource("2_attack")]([ExtResource("m_maul_light_1"), ExtResource("m_maul_light_2")])
+heavy_move = ExtResource("m_maul_drop")
+base_stamina_cost = 16.0
+trail_span = Vector2(0.55, 0.85)

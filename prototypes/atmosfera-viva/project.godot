@@ -1,0 +1,23 @@
+; PROTOTYPE - NOT FOR PRODUCTION
+config_version=5
+
+[application]
+
+config/name="Atmosfera viva (prototipi)"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[shader_globals]
+
+weather_cloud={ "type": "sampler2D", "value": "" }
+weather_ground={ "type": "sampler2D", "value": "" }
+weather_noise={ "type": "sampler2D", "value": "" }
+weather_puffs={ "type": "sampler3D", "value": "" }
+weather_map={ "type": "vec4", "value": Vector4(4096, 1, 420, 380) }
+weather_wind={ "type": "vec4", "value": Vector4(0, 0, 0, 0) }
+weather_sun={ "type": "vec4", "value": Vector4(0, 1, 0, 0) }
+weather_flash={ "type": "vec4", "value": Vector4(0, 0, 0, 0) }

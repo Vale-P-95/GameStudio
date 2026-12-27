@@ -151,7 +151,17 @@ Confronto con il gioco: `production/qa/evidence/environments/hollow-plains-luogh
 | Cortile dei mestieri | (-338, 74), a ovest della piazza | Fucina, vasaio, falegname, carraio, tintoria, casa-torre, muro rialzato, arco d'ingresso; fuori dall'arco scuderia e bottaio | Bulgasari (patto), botteghe |
 | Fattoria con l'aia | (-60, 300), Villaggio Vuoto | Aia rotonda lastricata, case basse in cerchio, granaio grande, pollaio, panni ancora stesi, via incassata tra muri a secco | Scena 6.1, haetae, tracce di chi è andato via |
 | Porta del villaggio | (-221, 162), strada dal Villaggio Vuoto | Due torri e passaggio di 3 m con ante aperte, muri a secco ai lati; sulla strada del Pascolo la casa del ricordo | Ingresso al Villaggio Abitato, segnale da lontano |
-| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Collina di 26 m con otto quote irregolari tra 0 e -10,9 m, muri a secco con edera, scala consumata in due rampe da 3,25 m, ruscello a curve con felci e ciottoli, orto rotondo delle arnie, case nella collina, mura di cresta continue che scendono dal mastio, grande arco d'ingresso, mastio squarciato su un rialzo di 4,6 m | Luogo facoltativo, landmark visibile da lontano |
+| Borgo sotto la rovina | collina nord-ovest (-430, -380) | Colle ripido con otto quote irregolari tra +9,2 m (mastio) e -11,9 m (prato della via), muri a secco con edera, scala consumata da 3,25 m più i gradini larghi al piede, sorgente con vasca, ruscello a curve con ponticello con felci e ciottoli, orto rotondo delle arnie, case nella collina, mura di cresta continue che scendono dal mastio, grande arco d'ingresso, mastio squarciato in fondo a destra, su un masso che domina le case di 10 m, raggiunto dall'arco con una seconda scala | Luogo facoltativo, landmark visibile da lontano |
+
+Dalla tavola concept 133 (approvata il 23/12): al centro dell'aia sta una fontana asciutta con bacili di rame ossidato, attorno gli alberi da frutto del villaggio con la frutta caduta, una pergola con i teli e le funi con i panni lungo la via.
+
+Dalla tavola concept 134: sulla sponda est del torrente secco, poco a nord dell'attraversamento (226, -78), la parete di arenaria con le case nella roccia: grotte ad arco su tre quote, ballatoi di assi, scale a pioli, una grotta col focolare acceso, e un arco di roccia lontano a nord.
+
+Dalla tavola concept 135: a Sky's Edge (480, -250) il cerchio di pietre sta su una collina bassa (+4,5 m), raggio circa 13 m, con la lastra al centro e un menhir caduto; ci si arriva da sud per una pista in terra con il palo dallo straccio rosso, muretti e mucchi di sassi, con una fattoria abbandonata a ovest.
+
+Dalle tavole 118-131: campana su palo, rastrelliera delle cipolle, paiolo su treppiede, cavalletto degli attrezzi, tappeto steso, tenda di toppe ed edicola delle offerte nel villaggio; reti, paioli, fiaccole e tenda alla gola; anello delle offerte, pali dei nastri e braciere sulla collina del cerchio; lanterna di confine e resti di macina sulla strada d'ingresso; massi in bilico e guglie a strati come mete in campo aperto.
+
+Secondo lotto (tavole 118-131): rocce a tavolo, lastroni, pietraie, cordoli e acciottolati; fontanile, guado, passerella, pozzo asciutto, canne e cascata asciutta; rovine con arco, fornace e angolo di casa; mobili, contenitori, cibo, lumi, cippi, tappeti e stenditoi; alberi secchi, tronchi, ceppi, radici, cespugli e funghi. In campo aperto nulla dentro le arene.
 
 **Cantine e sotterranei** (campo `cellar` nel layout; Valerio, 22 dicembre: interni grandi quanto ciò che si vede fuori, cantine e piani superiori dove l'edificio lo permette).
 | Edificio | Sotto | Accesso |
@@ -175,6 +185,9 @@ Attorno alle botole resta libero almeno 1,8 m. Prove: 41 porte su 41 raggiunte a
 (base e cella del campanaro), stanza sopra il portale, sotterraneo e archivio del mastio, cantina del granaio, e gli ingressi dalle botole di locanda e vasaio.
 Portoni e botole a due ante hanno l'ingresso nel campo `ways` del catalogo, perché nessuna delle due ante sta al centro.
 Mancano granaio, fucina e carradore (le stanze hanno un lato aperto o un arrivo stretto: le corregge chi cura gli interni), sala degli anziani, casa-torre e case 9-16.
+Dal 26/12/2026 si aprono anche le case a schiera (`row_house_*`: `hp_row_parlour`, cucina di una famiglia di sette, e `hp_row_workroom`, bottega della cappellaia, alternate fra vicini)
+e i mulini di legno (`windmill_wood`: `hp_post_mill`, dalla scala dietro; la porta davanti dà nel vuoto e resta chiusa).
+Immagini: `production/qa/evidence/environments/hollow-plains-interni-2026-12-26.jpg`.
 Davanti alla porta compare il tasto per entrare; si torna fuori davanti alla stessa porta. Una stanza alla volta è in memoria, 400 m sotto il terreno.
 In una stanza la telecamera si avvicina (2,4 m) e resta sotto il soffitto; chi arriva da una scala compare ai suoi piedi, girato verso il lato con più spazio per la telecamera.
 Immagini: `production/qa/evidence/environments/hollow-plains-porte-interni-2026-12-22.jpg`, `hollow-plains-porte-interni-2-2026-12-22.jpg` e `hollow-plains-piazza-stretta-2026-12-22.jpg` (confronto con i concept).
@@ -313,3 +326,9 @@ Hollow Plains ha un **consiglio di capifamiglia**, non un signore. Valerio ha ap
 1. P0 con volumi provvisori (case, granai, sala): per il blockout giocabile; moduli Blender in arrivo dalla prova di edifici modulari.
 2. P0 pronti: pozzi, carri, alberi di spine, staccionate semplici.
 3. P1 dopo il blockout approvato; P2 in rifinitura. Nessuna nuova base Hunyuan per ora (decisione di Valerio del 22 dicembre).
+
+**Dettagli delle tavole approvate (24/12).** `data/zones/dettagli.json`: girasoli secchi, achillea, fichi d'India, pali con edera, paglia, argano da corda, mantice, tavolo abbandonato, pere al posto delle arance su quattro alberi e il carro a vela su 36 m di piano a sud-ovest del borgo (`machines`, costruito da `hollow_plains_world.gd`). Negozi, muri e angoli sono nei kit di botteghe, granai e porta. Il sentiero `evening_return` ora gira attorno alla parete della gola.
+
+## 10. Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-hollow-plains-2026-12-25.jpg`. Pagliai, balle, covoni e girasoli rifatti senza texture nuove (`tools/blender/hollow_plains_hay_install.py`). La memoria video della terra non cambia.

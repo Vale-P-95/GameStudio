@@ -1,0 +1,26 @@
+{
+ "name": "tree_willow_lantern_b",
+ "lods": [
+  {
+   "bark_tris": 9004,
+   "leaf_tris": 13436,
+   "bytes": 840956
+  },
+  {
+   "bark_tris": 888,
+   "leaf_tris": 6516,
+   "bytes": 315516
+  },
+  {
+   "bark_tris": 300,
+   "leaf_tris": 1124,
+   "bytes": 77508
+  }
+ ],
+ "size_m": [
+  6.38,
+  6.1,
+  7.64
+ ],
+ "bark": "willow_marsh"
+}

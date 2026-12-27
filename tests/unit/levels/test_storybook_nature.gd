@@ -113,17 +113,26 @@ func _cliffs(objects: Array) -> CliffDressing:
 	return cliffs
 
 
+func _placed(cliffs: CliffDressing, models: Array) -> int:
+	return models.reduce(func(sum: int, model: String) -> int: return sum + cliffs.placed(model), 0)
+
+
 func test_rock_grows_on_the_bank_and_debris_at_its_foot() -> void:
 	var cliffs := _cliffs([])
-	assert_int(cliffs.placed("cliff_a") + cliffs.placed("cliff_b")).is_greater(3)
-	assert_int(cliffs.placed("scree_a") + cliffs.placed("scree_b")).is_greater(3)
+	var spec: Dictionary = LandDressing.load_rules(DRESSING)["cliffs"]
+	assert_array(spec["faces"]).contains(
+		["hp_strata_a", "hp_strata_b", "hp_strata_c", "hp_strata_d"]
+	)
+	assert_array(spec["scree"]).contains_exactly_in_any_order(["hp_scree_a", "hp_scree_b"])
+	assert_int(_placed(cliffs, spec["faces"])).is_greater(3)
+	assert_int(_placed(cliffs, spec["scree"])).is_greater(3)
 	for node in cliffs.get_children():
 		if not node is MultiMeshInstance3D:
 			continue
 		var group := node as MultiMeshInstance3D
 		for i in group.multimesh.instance_count:
 			var x := (group.position + group.multimesh.get_instance_transform(i).origin).x
-			var foot := String(group.name).begins_with("scree")
+			var foot := String(group.name).begins_with("hp_scree")
 			assert_float(x).is_between(-8.0 if foot else -3.0, 4.0 if foot else 11.0)
 
 

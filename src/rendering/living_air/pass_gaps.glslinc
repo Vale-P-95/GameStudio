@@ -1,0 +1,13 @@
+// Once, at the start: the random numbers of the gaps of the wood, one for each cell of the ground.
+layout(r8, set = 0, binding = 1) uniform restrict writeonly image2D gaps;
+
+float gap_hash(vec2 at) {
+	vec3 q = fract(vec3(at.xyx) * 0.1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+void main() {
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	imageStore(gaps, at, vec4(gap_hash(vec2(at - imageSize(gaps) / 2))));
+}

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/twin_light_1.tres" id="m_twin_light_1"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/twin_light_2.tres" id="m_twin_light_2"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/twin_light_3.tres" id="m_twin_light_3"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/twin_light_4.tres" id="m_twin_light_4"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/twin_light_5.tres" id="m_twin_light_5"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/twin_stitch.tres" id="m_twin_stitch"]
+
+[resource]
+script = ExtResource("1_family")
+id = &"twin"
+display_name = "Twin tools"
+light_moves = Array[ExtResource("2_attack")]([ExtResource("m_twin_light_1"), ExtResource("m_twin_light_2"), ExtResource("m_twin_light_3"), ExtResource("m_twin_light_4"), ExtResource("m_twin_light_5")])
+heavy_move = ExtResource("m_twin_stitch")
+base_stamina_cost = 6.0
+trail_span = Vector2(0.1, 0.3)

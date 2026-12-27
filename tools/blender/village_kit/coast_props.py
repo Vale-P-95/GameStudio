@@ -77,7 +77,7 @@ def fish_row(mb, R, a, b, k, l=.46):
         t = (i+.5)/k; p = a.lerp(b, t)-Vector((0, 0, .05*4*t*(1-t))); cord(mb, [p, p+Vector((0, 0, -.09))], .008)
         with put(mb, p.x, p.y, p.z-.09, R.uniform(-30, 30), 0, R.uniform(-6, 6)): fish(mb, R, l*R.uniform(.85, 1.1))
 
-def basket(mb, R, x, y, z, r=.3, h=.2, fill=None):
+def coast_basket(mb, R, x, y, z, r=.3, h=.2, fill=None):
     """Cesto intrecciato a cerchi, con dentro pesci, cozze, conchiglie o sale."""
     with put(mb, x, y, z):
         with tint(mb, '#A87C46'):
@@ -152,7 +152,7 @@ def coast_fish_stall(R):
     with tint(mb, SEA_WOOD2):
         for i in range(12): plank(mb, R, (lerp(-X+.12, X-.12, i/11), -Y+.33, .42), (.21, .05, .8), long=2)
     drape(mb, R, -.75, -Y+.02, .86, .9, .74, .5, AQUA); drape(mb, R, .45, -Y+.02, .863, .75, .74, .58, CORAL)
-    basket(mb, R, -.95, -Y+.02, .93, .34, .17, 'fish'); basket(mb, R, -.12, -Y-.02, .9, .25, .12, 'weed')
+    coast_basket(mb, R, -.95, -Y+.02, .93, .34, .17, 'fish'); coast_basket(mb, R, -.12, -Y-.02, .9, .25, .12, 'weed')
     with tint(mb, '#A9804E'): plank(mb, R, (.62, -Y+.05, .93), (.7, .4, .05))
     for i in range(3):
         with put(mb, .45+i*.17, -Y+.05+i*.02, .975, 80+R.uniform(-15, 15), 90), put(mb, 0, 0, .14): fish(mb, R, .3)
@@ -165,7 +165,7 @@ def coast_fish_stall(R):
             with tint(mb, R.choice(('#D9C59C', '#C8A97E', '#EDE0C2'))): boulder(mb, R, (x+math.cos(a)*d, -Y+math.sin(a)*d, 1.62+R.uniform(-.13, .13)), (.06, .055, .05), .1)
         web(mb, R, lambda u, v, x=x, r=r: Vector((x+math.cos(u*6.283)*r*1.25*math.sin(math.pi*(.12+v*.86)), -Y+math.sin(u*6.283)*r*1.25*math.sin(math.pi*(.12+v*.86)), 1.8-v*.36)), 9, 5, floats=0)
     lantern(mb, R, X+.1, -Y-.16, 1.6); HANG.clear()
-    basket(mb, R, -1.05, -.2, 0, .3, .34); basket(mb, R, -1.05, -.2, .33, .27, .3, 'shell'); jar(mb, R, -.45, -Y+.1, 0, .2)
+    coast_basket(mb, R, -1.05, -.2, 0, .3, .34); coast_basket(mb, R, -1.05, -.2, .33, .27, .3, 'shell'); jar(mb, R, -.45, -Y+.1, 0, .2)
     rope_coil(mb, R, .35, -Y+.05, .03, .24, 3)
     with put(mb, .95, -.2, .02):
         crate(mb, R, .6, .34)
@@ -184,8 +184,8 @@ def coast_shell_stall(R):
     patched_cloth(mb, R, roof, CREAM, [(.0, .0, .42, .998, AQUA), (.55, .5, .18, .3, CORAL), (.72, .1, .15, .24, AQUA)], 20, 12)
     for sx in (-1, 1): tassel(mb, R, (sx*(X+.2), -Y-.12, 1.72))
     table(mb, R, 0, -.08, 2.1, .7, .68); drape(mb, R, .15, -.08, .68, .5, .72, .48, CORAL)
-    basket(mb, R, -.68, .03, .76, .33, .15, 'mussel'); basket(mb, R, .08, .14, .76, .3, .2, 'shell'); basket(mb, R, .72, -.06, .74, .31, .13, 'shell')
-    basket(mb, R, -.85, -.62, 0, .26, .24, 'mussel'); basket(mb, R, .82, -.6, 0, .3, .2, 'shell'); jar(mb, R, .45, -.22, .72, .07, AQUA, CREAM, False)
+    coast_basket(mb, R, -.68, .03, .76, .33, .15, 'mussel'); coast_basket(mb, R, .08, .14, .76, .3, .2, 'shell'); coast_basket(mb, R, .72, -.06, .74, .31, .13, 'shell')
+    coast_basket(mb, R, -.85, -.62, 0, .26, .24, 'mussel'); coast_basket(mb, R, .82, -.6, 0, .3, .2, 'shell'); jar(mb, R, .45, -.22, .72, .07, AQUA, CREAM, False)
     rope_coil(mb, R, -.3, -.6, .03, .2, 3)
     return mb, [((-X-.15, -.5, 0), (X+.15, .65, .8))]
 
@@ -228,7 +228,7 @@ def coast_clay_oven(R):
         with tint(mb, '#B99052'):
             for i in range(9): plank(mb, R, (0, (i-4)*.05, 0), (.65, .046, .016))
         with put(mb, .24, 0, .05, 90, 90), put(mb, 0, 0, .0): fish(mb, R, .44)
-    basket(mb, R, .68, .45, 0, .2, .13, 'weed')
+    coast_basket(mb, R, .68, .45, 0, .2, .13, 'weed')
     return mb, [((-.62, -.62, 0), (.62, .62, .9))]
 
 def coast_salt_mats(R):
@@ -245,7 +245,7 @@ def coast_salt_mats(R):
             a = R.uniform(0, 6.28); d = R.random()**.5*r; s = R.uniform(.012, .028)
             with tint(mb, '#FFFCF4'): boulder(mb, R, (x+math.cos(a)*d, y+math.sin(a)*d, .03+h*max(0, 1-d/r)**.8), (s, s, s), .25)
     mound(-.45, .2, .42, .34); mound(.55, -.3, .3, .21)
-    basket(mb, R, -.55, -.42, 0, .26, .13, 'salt'); jar(mb, R, .12, -.52, 0, .075, AQUA, CREAM, False)
+    coast_basket(mb, R, -.55, -.42, 0, .26, .13, 'salt'); jar(mb, R, .12, -.52, 0, .075, AQUA, CREAM, False)
     with tint(mb, SEA_WOOD): log(mb, R, (.05, .45, .09), (.42, .25, .07), .03, .025, seg=1); log(mb, R, (-.06, .51, .09), (.06, .445, .09), .085, .06, seg=1, flat=.4)
     shells_at(mb, R, -1.1, 1.1, -.8, .7, L3(10, 4, 0))
     return mb, [((-.95, -.3, 0), (.15, .65, .25))]
@@ -287,7 +287,7 @@ def coast_awning(R):
     with put(mb, -.2, .1, .012, 8):
         for i in range(n):
             with tint(mb, (AQUA, CREAM, '#C2A05E', CORAL)[(i*i//3+i) % 4]): plank(mb, R, (lerp(-.9, .9, (i+.5)/n), 0, 0), (1.8/n-.004, 1.2, .016), long=1)
-    table(mb, R, .5, .55, 1.1, .45, .42); basket(mb, R, -.7, .55, .03, .28, .3, 'shell'); jar(mb, R, .75, .55, .46, .11); jar(mb, R, .35, .55, .46, .085, TERRA_P, CREAM)
+    table(mb, R, .5, .55, 1.1, .45, .42); coast_basket(mb, R, -.7, .55, .03, .28, .3, 'shell'); jar(mb, R, .75, .55, .46, .11); jar(mb, R, .35, .55, .46, .085, TERRA_P, CREAM)
     with tint(mb, AQUA): log(mb, R, (-.55, -.25, .12), (.15, -.3, .12), .11, wob=.08, seg=3)
     wrap(mb, -.2, -.27, .12, .0, 1)
     return mb, [((sx*(X+.07)-.14, sy*(Y+.05)-.14, 0), (sx*(X+.07)+.14, sy*(Y+.05)+.14, 2.4)) for sx in (-1, 1) for sy in (-1, 1)]

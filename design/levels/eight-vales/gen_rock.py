@@ -76,7 +76,8 @@ def boulders(land):
             taken.append((spot[0], spot[1], size))
             out.append([int(rng.integers(ROCKS)), round(float(spot[0]), 2), round(at(land, *spot) + size * 0.16, 2), round(float(spot[1]), 2), round(rng.uniform(0, 360), 1), round(size, 2)])
             done += 1
-    return out
+    # attorno al borgo ne resta uno su due: da vicino erano loro, con le ombre, il peso piu' grande
+    return [b for i, b in enumerate(out) if i % 2 or not (abs(b[1]) < 30 and -45 < b[3] < 34)]
 
 
 def triangles(path):
@@ -144,9 +145,7 @@ def main():
                 old.unlink()
             print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
     if "boulders" in wanted:
-        rng = np.random.default_rng(SEED)
-        for n in range(ROCKS):
-            rock.write_glb(OUT / f"boulder_{n}.glb", *rock.boulder(rng))
+        # i modelli boulder_0..5.glb vengono da tools/blender/rocks/make_vales_rocks.py --kind boulder
         spots = boulders(land)
         rock.write_boulders(DATA, "gen_rock.py", spots)
         print("ok:", len(spots), "massi")

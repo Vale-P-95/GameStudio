@@ -4,19 +4,19 @@
  "seed": 8,
  "lods": [
   {
-   "bark_tris": 5192,
-   "leaf_tris": 8544,
-   "bytes": 567868
+   "bark_tris": 9712,
+   "leaf_tris": 12350,
+   "bytes": 994196
   },
   {
    "bark_tris": 180,
-   "leaf_tris": 1760,
-   "bytes": 97708
+   "leaf_tris": 2346,
+   "bytes": 209704
   },
   {
    "bark_tris": 72,
-   "leaf_tris": 600,
-   "bytes": 44444
+   "leaf_tris": 722,
+   "bytes": 66944
   }
  ],
  "size_m": [
@@ -24,5 +24,6 @@
   6.38,
   17.0
  ],
- "trunk_radius_m": 0.36
+ "trunk_radius_m": 0.36,
+ "bark": "hemlock"
 }

@@ -1,0 +1,12 @@
+{
+ "family": "land_stillmere",
+ "tile_m": 3.6,
+ "depth_m": 0.12,
+ "lands": [
+  "stillmere"
+ ],
+ "note": "Fango spaccato a grandi placche, con crepe viola e piccole pozze",
+ "px": 2048,
+ "normal_match": 0.93,
+ "normal_steepness": 1.41
+}

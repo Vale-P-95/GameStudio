@@ -1,0 +1,26 @@
+{
+ "name": "tree_maple_shadow_a",
+ "lods": [
+  {
+   "bark_tris": 12154,
+   "leaf_tris": 8660,
+   "bytes": 828316
+  },
+  {
+   "bark_tris": 2100,
+   "leaf_tris": 2320,
+   "bytes": 229376
+  },
+  {
+   "bark_tris": 324,
+   "leaf_tris": 672,
+   "bytes": 73056
+  }
+ ],
+ "size_m": [
+  11.3,
+  9.09,
+  12.78
+ ],
+ "bark": "maple_vales"
+}

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b71a64tsx0e46"
-path="res://.godot/imported/srf_slate_detail.webp-1e95353ec683ba06c76fa91422bf72db.ctex"
+path.s3tc="res://.godot/imported/srf_slate_detail.webp-1e95353ec683ba06c76fa91422bf72db.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/weapons/surfaces/srf_slate_detail.webp"
-dest_files=["res://.godot/imported/srf_slate_detail.webp-1e95353ec683ba06c76fa91422bf72db.ctex"]
+dest_files=["res://.godot/imported/srf_slate_detail.webp-1e95353ec683ba06c76fa91422bf72db.s3tc.ctex"]
 
 [params]
 

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+; PROTOTYPE - NOT FOR PRODUCTION
+
+[ext_resource type="Script" path="res://scripts/prova.gd" id="1"]
+
+[node name="Prova" type="Node3D"]
+script = ExtResource("1")

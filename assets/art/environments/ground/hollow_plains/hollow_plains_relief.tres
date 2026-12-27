@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GroundReliefLayers" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/rendering/ground_relief_layers.gd" id="1"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/art/environments/ground/hollow_plains/hollow_plains_relief_low.png" id="2"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/art/environments/ground/hollow_plains/hollow_plains_relief_high.png" id="3"]
+[ext_resource type="Image" path="res://assets/art/environments/ground/hollow_plains/hollow_plains_relief_probe.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+depth = PackedFloat32Array(0.05, 0.04, 0.07, 0.12, 0.055, 0.07)
+level = PackedFloat32Array(0.5608, 0.5922, 0.2784, 0.3451, 0.8488, 0.6745)
+swell = PackedFloat32Array(0.6, 1, 1, 0, 0, 1)
+joints = PackedFloat32Array(0, 0, 0, 0, 1, 0)
+low = ExtResource("2")
+high = ExtResource("3")
+probes = ExtResource("4")

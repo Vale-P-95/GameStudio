@@ -1,5 +1,5 @@
 ## Open fires, warm lamps, chimney smoke and puddles of the villages, from the lists of a layout
-## file: `fires` [x, z, height, scale], `lamps` [x, z, height, colour, energy, range],
+## file: `fires` [x, z, height, scale], `lamps` [x, z, height, colour, energy, range, fade?],
 ## `smokes` [x, z, height, scale] and `puddles` [x, z, length, width, yaw].
 ## `lamp_fade` (m), when given, is the distance where the lamps start to fade.
 ## The lamps follow the clock of the land: low by day, full from dusk to dawn. All of them waver;
@@ -31,6 +31,10 @@ var _glow: LampGlow
 var _time := 0.0
 var _share := 1.0
 var _night := 1.0
+## Where they are going: a story moment that moves the clock lights the lamps little by little.
+var _share_aim := 1.0
+var _night_aim := 1.0
+var _followed := false
 
 
 ## Adds everything the lists of `data` ask for to `host`. `height_at` is a
@@ -58,9 +62,9 @@ static func build(host: Node3D, data: Dictionary, height_at: Callable) -> Villag
 	return lights
 
 
-## Share of its full energy that a lamp gives at an hour of the day.
-static func lamp_share(hour: float) -> float:
-	return lerpf(1.0, DAY_SHARE, DayNightCycle.shaft_strength(hour))
+## Share of its full energy that a lamp gives at an hour of the day; `day` is what it keeps at noon.
+static func lamp_share(hour: float, day := DAY_SHARE) -> float:
+	return lerpf(1.0, day, DayNightCycle.shaft_strength(hour))
 
 
 func _process(delta: float) -> void:
@@ -69,6 +73,8 @@ func _process(delta: float) -> void:
 	if _wait <= 0.0:
 		_wait = UPDATE_EVERY
 		_follow_clock()
+	_share = move_toward(_share, _share_aim, delta / LightFade.SECONDS)
+	_night = move_toward(_night, _night_aim, delta / LightFade.SECONDS)
 	for i in _lamps.size():
 		_lamps[i].light_energy = _energies[i] * _share * LampGlow.flicker(_time, i)
 	if _glow != null:
@@ -81,8 +87,12 @@ func _follow_clock() -> void:
 		_clock = _find_clock()
 		if _clock == null:
 			return
-	_share = lamp_share(_clock.time_of_day)
-	_night = DayNightCycle.night_amount(_clock.time_of_day)
+	_share_aim = lamp_share(_clock.time_of_day, _clock.lamp_day)
+	_night_aim = DayNightCycle.night_amount(_clock.time_of_day)
+	if not _followed:
+		_followed = true
+		_share = _share_aim
+		_night = _night_aim
 
 
 ## The clock is a child of the land that holds this node.
@@ -103,8 +113,10 @@ func _add_lamp(spec: Array, height_at: Callable) -> void:
 	light.light_energy = float(spec[4])
 	light.omni_range = float(spec[5])
 	light.distance_fade_enabled = true
-	light.distance_fade_begin = _fade
-	light.distance_fade_length = _fade * 0.4
+	# A seventh value ends an accent lamp sooner than the others.
+	var fade := float(spec[6]) if spec.size() > 6 else _fade
+	light.distance_fade_begin = fade
+	light.distance_fade_length = fade * 0.4
 	add_child(light)
 	_lamps.append(light)
 	_energies.append(light.light_energy)
@@ -127,7 +139,8 @@ func _add_glow(data: Dictionary, height_at: Callable) -> void:
 			var glass: Dictionary = LampGlow.GLASS[post["k"]]
 			# The foot of the lantern, placed as ObjectPlacer places it.
 			var foot := float(post["y"]) if post.has("y") else float(height_at.call(x, z))
-			var at := Vector3(x, foot + float(glass["height"]), z)
+			var yaw := float(post.get("yaw", 0.0))
+			var at := Vector3(x, foot, z) + LampGlow.glass_offset(post["k"], yaw)
 			var colour := Color(String(specs[i][3]))
 			var moths := shown.size() % MOTHS_EVERY == 0
 			shown.append(LampGlow.lamp(at, colour, glass["half"], i, true, moths))

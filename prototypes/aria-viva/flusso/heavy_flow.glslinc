@@ -1,0 +1,383 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// One level of the heavy air: a thin layer of cold air on a scrolling square of cells.
+// Text only: HeavyAir puts `#version 450` in front and compiles it once; MODE picks the pass.
+//
+// A cell is named by its place in the world: cell I covers [I, I+1) * dx. It always lives in texel
+// I mod SIZE, so when the window moves nothing is copied: only the cells that enter are written.
+// u is on the left face (toward -X) of a cell, v on its near face (toward -Z).
+
+#define SIZE 256
+#define FILL 0
+#define SPEED 1
+#define LIMIT 2
+#define MASS 3
+#define READ 4
+
+layout(constant_id = 0) const int MODE = 0;
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(rg32f, set = 0, binding = 0) uniform restrict image2D layer_in; // h (m), q (g/m2)
+layout(rg32f, set = 0, binding = 1) uniform restrict writeonly image2D layer_out;
+// 32 bits: with 16 the push of a gentle slope in one step is lost in the rounding.
+layout(rg32f, set = 0, binding = 2) uniform restrict image2D speed_in; // u, v (m/s)
+layout(rg32f, set = 0, binding = 3) uniform restrict image2D speed_out;
+layout(rgba32f, set = 0, binding = 4) uniform restrict image2D land; // floor, crest u, crest v, drag
+layout(rg32f, set = 0, binding = 5) uniform restrict image2D flux; // speed * thickness on a face
+layout(r32f, set = 0, binding = 6) uniform restrict image2D limit;
+layout(rgba16f, set = 0, binding = 7) uniform restrict image2D result; // top - ref, 1/m, u, v
+layout(r32f, set = 0, binding = 8) uniform restrict writeonly image2D bare; // true ground (m)
+layout(set = 0, binding = 9) uniform sampler2D far_result; // `result` of the wider level
+layout(set = 0, binding = 10) uniform sampler2D fine_map; // ground, top of obstacle, extra drag
+layout(set = 0, binding = 11) uniform sampler2D wide_map;
+
+layout(set = 0, binding = 12, std140) uniform Settings {
+	float gravity; // reduced gravity (m/s2)
+	float drag;
+	float wind_drag;
+	float damping; // 1/s
+	float cooling; // m/s of new cold air at night
+	float cool_depth; // the layer stops growing at this thickness (m)
+	float loss_night; // 1/s
+	float loss_day; // 1/s
+	float water_thin; // g/m3 of a film
+	float water_deep; // more g/m3 for each metre of depth
+	float water_most; // g/m3
+	float condense; // 1/s
+	float evaporate; // g/m2/s in the sun, whatever the depth: thin places go first
+	float extinction; // m2/g
+	float wind_loss; // 1/s for each m/s of wind
+	float smoothing; // s, how slowly the read map follows
+	vec4 fine_window; // x, z, metres per texel, texels
+	vec4 wide_window;
+	float patchy; // 0..1, how unevenly the ground warms
+	float patch_size; // m, the pattern repeats after this (four patches)
+	vec2 spare;
+} set_up;
+
+layout(set = 0, binding = 14) uniform sampler3D noise_map;
+
+struct Body {
+	vec4 place; // x, y, z, radius
+	vec4 motion; // vx, vz, height, -
+};
+layout(set = 0, binding = 13, std430) restrict readonly buffer Bodies { Body bodies[]; };
+
+layout(push_constant, std430) uniform Push {
+	ivec2 origin; // lowest cell of the window
+	ivec2 from; // first cell of this dispatch
+	vec2 wind; // m/s
+	float dt;
+	float night; // 0 day, 1 night
+	float dx;
+	float ref;
+	float edge; // pull toward the wider level in the outer 8 cells; below 0: they drain instead
+	int body_count;
+	vec4 far_window; // x, z, side, 1 when there is a wider level
+	int fresh; // the read map takes the new value at once
+	int still; // no sources and no losses
+	vec2 lean; // horizontal part of the sun over its height; 0 = the same sun everywhere
+} push;
+
+ivec2 texel(ivec2 cell) { return cell & (SIZE - 1); }
+
+ivec2 inside(ivec2 cell) { return clamp(cell, push.origin, push.origin + SIZE - 1); }
+
+vec4 ground_at(vec2 xz, bool detailed) {
+	vec4 w = set_up.fine_window;
+	ivec2 at = ivec2(floor((xz - w.xy) / w.z));
+	if (detailed && all(greaterThanEqual(at, ivec2(0))) && all(lessThan(at, ivec2(w.w)))) {
+		return texelFetch(fine_map, at, 0);
+	}
+	// The wide map is coarse: its ground is read smoothly, or its texels would be terraces that
+	// hold the fog. Its obstacles stay whole.
+	w = set_up.wide_window;
+	vec2 place = (xz - w.xy) / w.z - 0.5;
+	ivec2 last = ivec2(w.w) - 1;
+	ivec2 low = ivec2(floor(place));
+	vec2 f = place - vec2(low);
+	vec4 a = texelFetch(wide_map, clamp(low, ivec2(0), last), 0);
+	vec4 b = texelFetch(wide_map, clamp(low + ivec2(1, 0), ivec2(0), last), 0);
+	vec4 c = texelFetch(wide_map, clamp(low + ivec2(0, 1), ivec2(0), last), 0);
+	vec4 d = texelFetch(wide_map, clamp(low + ivec2(1, 1), ivec2(0), last), 0);
+	vec4 here = mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+	vec4 nearest = f.y < 0.5 ? (f.x < 0.5 ? a : b) : (f.x < 0.5 ? c : d);
+	return vec4(here.x, here.x + max(0.0, nearest.y - nearest.x), here.zw);
+}
+
+// Highest obstacle in the rectangle between two cell centres, as wide as their common face.
+// Bare ground does not count: a crest is a wall, not a lump of the slope.
+float crest(vec2 middle, float reach) {
+	float top = -1e9;
+	int n = int(ceil(push.dx / min(push.dx * 0.25, 1.0)));
+	for (int j = 0; j <= n; j++) {
+		for (int i = 0; i <= n; i++) {
+			vec2 at = middle + (vec2(i, j) / float(n) - 0.5) * reach;
+			vec4 here = ground_at(at, true);
+			top = here.y > here.x + 0.2 ? max(top, here.y) : top;
+		}
+	}
+	return top;
+}
+
+vec4 wider(vec2 xz) { return textureLod(far_result, xz / push.far_window.z, 0.0); }
+
+// Thickness and water that the wider level would have over `floor_y`.
+vec2 layer_from_wider(vec2 xz, float floor_y) {
+	if (push.far_window.w < 0.5) {
+		return vec2(0.0);
+	}
+	vec4 w = wider(xz);
+	float h = max(0.0, w.x + push.ref - floor_y);
+	return vec2(h, h * w.y / set_up.extinction);
+}
+
+float border(ivec2 cell) {
+	ivec2 near = min(cell - push.origin, push.origin + SIZE - 1 - cell);
+	return abs(push.edge) * clamp(1.0 - float(min(near.x, near.y)) / 8.0, 0.0, 1.0);
+}
+
+void fill(ivec2 cell) {
+	vec2 middle = (vec2(cell) + 0.5) * push.dx;
+	float bottom = 0.0;
+	float roof = 0.0;
+	float rough = 0.0;
+	float taken = 0.0;
+	for (int j = 0; j < 4; j++) {
+		for (int i = 0; i < 4; i++) {
+			vec4 here = ground_at(middle + ((vec2(i, j) + 0.5) / 4.0 - 0.5) * push.dx, true);
+			bottom += here.x / 16.0;
+			roof += here.y / 16.0;
+			rough += here.z / 16.0;
+			taken += here.y > here.x + 0.2 ? 1.0 / 16.0 : 0.0;
+		}
+	}
+	// A cell mostly inside a building starts from its roof: fog may lie on it, never in it.
+	float floor_y = taken > 0.6 ? roof : bottom;
+	float crest_u = crest(middle - vec2(0.5 * push.dx, 0.0), push.dx);
+	float crest_v = crest(middle - vec2(0.0, 0.5 * push.dx), push.dx);
+	ivec2 t = texel(cell);
+	imageStore(land, t, vec4(floor_y, crest_u, crest_v, set_up.drag + rough));
+	imageStore(bare, t, vec4(bottom));
+	imageStore(layer_in, t, vec4(layer_from_wider(middle, floor_y), 0.0, 0.0));
+	vec2 speed = vec2(0.0);
+	if (push.far_window.w > 0.5) {
+		speed.x = wider(middle - vec2(0.5 * push.dx, 0.0)).z;
+		speed.y = wider(middle - vec2(0.0, 0.5 * push.dx)).w;
+	}
+	imageStore(speed_in, t, vec4(speed, 0.0, 0.0));
+}
+
+// New speed on one face and what it carries. a is upwind when speed > 0, b when it is < 0.
+vec2 face(float old, float across, float wind, float top_a, float top_b, float floor_a,
+		float floor_b, float wall, float rough) {
+	float bare_step = max(floor_a, floor_b);
+	float z = max(wall, bare_step);
+	float push_a = z > bare_step ? max(top_a, z) : top_a;
+	float push_b = z > bare_step ? max(top_b, z) : top_b;
+	float deep = max(max(top_a, top_b) - z, 0.25);
+	float speed = length(vec2(old, across));
+	float k = set_up.wind_drag * abs(wind - old) / deep;
+	float made = old - push.dt * set_up.gravity * (push_b - push_a) / push.dx + push.dt * k * wind;
+	made /= 1.0 + push.dt * (rough * speed / deep + k + set_up.damping);
+	made = clamp(made, -push.dx / (4.0 * push.dt), push.dx / (4.0 * push.dt));
+	return vec2(made, z);
+}
+
+float carried(float speed, float top_a, float top_b, float z) {
+	float thick = max(0.0, (speed > 0.0 ? top_a : top_b) - z);
+	return thick < 1e-4 ? 0.0 : thick;
+}
+
+void speed(ivec2 cell) {
+	vec2 near[9]; // speeds of the 3 x 3 cells around
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			near[(j + 1) * 3 + i + 1] = imageLoad(speed_in, texel(inside(cell + ivec2(i, j)))).xy;
+		}
+	}
+	vec4 g = imageLoad(land, texel(cell));
+	vec4 gx = imageLoad(land, texel(cell - ivec2(1, 0)));
+	vec4 gz = imageLoad(land, texel(cell - ivec2(0, 1)));
+	float top = g.x + imageLoad(layer_in, texel(cell)).x;
+	float top_x = gx.x + imageLoad(layer_in, texel(cell - ivec2(1, 0))).x;
+	float top_z = gz.x + imageLoad(layer_in, texel(cell - ivec2(0, 1))).x;
+	float to_cells = push.dt / push.dx;
+	vec2 made = vec2(0.0);
+	vec2 moved = vec2(0.0);
+	vec2 middle = (vec2(cell) + 0.5) * push.dx;
+	float pull = push.edge > 0.0 && push.far_window.w > 0.5 ? border(cell) : 0.0;
+	vec2 forced = vec2(0.0);
+	float grip = 0.0;
+	for (int i = 0; i < push.body_count; i++) {
+		Body body = bodies[i];
+		// Only what is as large as a cell moves the layer: the rest is drawn by the wake.
+		if (body.place.w >= 0.75 * push.dx && body.place.y < top + 1.0) {
+			float in_it = 1.0 - smoothstep(0.6, 1.3, distance(middle, body.place.xz) / body.place.w);
+			forced = mix(forced, body.motion.xy, in_it);
+			grip = max(grip, in_it);
+		}
+	}
+	grip *= 1.0 - exp(-4.0 * push.dt);
+	if (cell.x > push.origin.x) {
+		vec2 at = vec2(near[4].x, 0.25 * (near[4].y + near[7].y + near[3].y + near[6].y));
+		vec2 back = -at * to_cells; // never more than a quarter of a cell
+		ivec2 b = ivec2(floor(back));
+		vec2 f = back - vec2(b);
+		int k = (b.y + 1) * 3 + b.x + 1;
+		float old = mix(mix(near[k].x, near[k + 1].x, f.x), mix(near[k + 3].x, near[k + 4].x, f.x), f.y);
+		vec2 r = face(old, at.y, push.wind.x, top_x, top, gx.x, g.x, g.y, 0.5 * (g.w + gx.w));
+		r.x = mix(r.x, forced.x, grip);
+		if (pull > 0.0) {
+			r.x = mix(r.x, wider(middle - vec2(0.5 * push.dx, 0.0)).z, pull);
+		}
+		float thick = carried(r.x, top_x, top, r.y);
+		made.x = thick > 0.0 ? r.x : 0.0;
+		moved.x = made.x * thick;
+	}
+	if (cell.y > push.origin.y) {
+		vec2 at = vec2(0.25 * (near[4].x + near[5].x + near[1].x + near[2].x), near[4].y);
+		vec2 back = -at * to_cells;
+		ivec2 b = ivec2(floor(back));
+		vec2 f = back - vec2(b);
+		int k = (b.y + 1) * 3 + b.x + 1;
+		float old = mix(mix(near[k].y, near[k + 1].y, f.x), mix(near[k + 3].y, near[k + 4].y, f.x), f.y);
+		vec2 r = face(old, at.x, push.wind.y, top_z, top, gz.x, g.x, g.z, 0.5 * (g.w + gz.w));
+		r.x = mix(r.x, forced.y, grip);
+		if (pull > 0.0) {
+			r.x = mix(r.x, wider(middle - vec2(0.0, 0.5 * push.dx)).w, pull);
+		}
+		float thick = carried(r.x, top_z, top, r.y);
+		made.y = thick > 0.0 ? r.x : 0.0;
+		moved.y = made.y * thick;
+	}
+	imageStore(speed_out, texel(cell), vec4(made, 0.0, 0.0));
+	imageStore(flux, texel(cell), vec4(moved, 0.0, 0.0));
+}
+
+// Flow through the four faces: left, right, near, far. The rim of the window is shut.
+vec4 faces(ivec2 cell) {
+	ivec2 last = push.origin + SIZE - 1;
+	vec2 here = imageLoad(flux, texel(cell)).xy;
+	float right = cell.x < last.x ? imageLoad(flux, texel(cell + ivec2(1, 0))).x : 0.0;
+	float beyond = cell.y < last.y ? imageLoad(flux, texel(cell + ivec2(0, 1))).y : 0.0;
+	return vec4(here.x, right, here.y, beyond);
+}
+
+void limit_out(ivec2 cell) {
+	vec4 f = faces(cell);
+	float leaving = max(-f.x, 0.0) + max(f.y, 0.0) + max(-f.z, 0.0) + max(f.w, 0.0);
+	float h = imageLoad(layer_in, texel(cell)).x;
+	float asked = leaving * push.dt / push.dx;
+	imageStore(limit, texel(cell), vec4(asked > h ? h / asked : 1.0));
+}
+
+// What crosses a face, seen from the cell: positive when it enters. x air, y water.
+vec2 crossing(float flow, vec3 self, ivec2 other_cell) {
+	if (flow == 0.0) {
+		return vec2(0.0);
+	}
+	vec3 from = self;
+	if (flow > 0.0) {
+		from.xy = imageLoad(layer_in, texel(other_cell)).xy;
+		from.z = imageLoad(limit, texel(other_cell)).x;
+	}
+	float air = flow * from.z;
+	return vec2(air, from.x > 0.0 ? air * (from.y / from.x) : 0.0);
+}
+
+// How much of the sun's warmth this cell gets, about 1 on average: a bank turned to the sun and
+// dry ground free themselves first, so the layer opens in places instead of fading as one.
+float warmth(ivec2 cell) {
+	vec2 grade = vec2(imageLoad(land, texel(inside(cell + ivec2(1, 0)))).x
+			- imageLoad(land, texel(inside(cell - ivec2(1, 0)))).x,
+			imageLoad(land, texel(inside(cell + ivec2(0, 1)))).x
+			- imageLoad(land, texel(inside(cell - ivec2(0, 1)))).x) / (2.0 * push.dx);
+	float turned = clamp(1.0 - dot(push.lean, grade), 0.2, 2.0);
+	vec2 at = (vec2(cell) + 0.5) * push.dx / set_up.patch_size;
+	float lump = textureLod(noise_map, vec3(at, 0.37), 0.0).r;
+	return turned * (1.0 + set_up.patchy * (2.0 * smoothstep(0.25, 0.75, lump) - 1.0));
+}
+
+void mass(ivec2 cell) {
+	vec4 f = faces(cell);
+	vec3 self = vec3(imageLoad(layer_in, texel(cell)).xy, imageLoad(limit, texel(cell)).x);
+	vec2 gain = crossing(f.x, self, cell - ivec2(1, 0)) + crossing(-f.y, self, cell + ivec2(1, 0));
+	gain += crossing(f.z, self, cell - ivec2(0, 1)) + crossing(-f.w, self, cell + ivec2(0, 1));
+	vec2 layer = max(self.xy + gain * push.dt / push.dx, 0.0);
+	if (push.still == 0) {
+		float day = 1.0 - push.night;
+		float grown = push.dt * set_up.cooling * push.night;
+		grown *= max(0.0, 1.0 - layer.x / set_up.cool_depth);
+		float lost = set_up.loss_night + set_up.loss_day * day + set_up.wind_loss * length(push.wind);
+		layer *= exp(-push.dt * lost); // what leaves takes its water along
+		layer.x += grown;
+		float dense = min(set_up.water_thin + set_up.water_deep * layer.x, set_up.water_most);
+		float wanted = dense * layer.x - layer.y;
+		// Water appears slowly and, when the layer has become shallower, goes a little slower still.
+		layer.y += wanted * (1.0 - exp(-push.dt * set_up.condense * (wanted > 0.0 ? push.night : 0.5)));
+		if (day > 0.0) {
+			layer.y = max(0.0, layer.y - push.dt * set_up.evaporate * day * warmth(cell));
+		}
+	}
+	float pull = push.edge == 0.0 ? 0.0 : border(cell);
+	if (pull > 0.0) {
+		vec2 there = vec2(0.0);
+		if (push.edge > 0.0) {
+			float floor_y = imageLoad(land, texel(cell)).x;
+			there = layer_from_wider((vec2(cell) + 0.5) * push.dx, floor_y);
+		}
+		layer = mix(layer, there, pull);
+	}
+	imageStore(layer_out, texel(cell), vec4(layer, 0.0, 0.0));
+}
+
+// Map for whoever draws. Next to a shore the top is carried on flat under the bank, so that one
+// smooth reading of top minus ground meets the ground by itself. Behind a wall it is mirrored
+// instead, and the thickness crosses zero on the face, where the wall is.
+void read_map(ivec2 cell) {
+	vec4 g = imageLoad(land, texel(cell));
+	vec2 self = imageLoad(layer_in, texel(cell)).xy;
+	vec4 sum = vec4(0.0); // top, density, -, weight
+	const ivec2 STEP[4] = ivec2[4](ivec2(-1, 0), ivec2(1, 0), ivec2(0, -1), ivec2(0, 1));
+	for (int i = 0; i < 4; i++) {
+		ivec2 other = inside(cell + STEP[i]);
+		vec2 there = imageLoad(layer_in, texel(other)).xy;
+		if (there.x < 0.01 || other == cell) {
+			continue;
+		}
+		vec4 floor_there = imageLoad(land, texel(other));
+		float wall = i == 0 ? g.y : (i == 1 ? floor_there.y : (i == 2 ? g.z : floor_there.z));
+		float top = floor_there.x + there.x;
+		bool shut = wall > max(g.x, floor_there.x) && top <= wall + 0.05;
+		float weight = min(there.x, 1.0);
+		sum += weight * vec4(shut ? g.x - there.x : top, there.y / there.x, 0.0, 1.0);
+	}
+	vec2 shore = sum.w > 0.0 ? sum.xy / sum.w : vec2(g.x - 1.0, 0.0);
+	vec2 own = vec2(g.x + self.x, self.x > 1e-4 ? self.y / self.x : 0.0);
+	vec2 shown = mix(shore, own, smoothstep(0.0, 0.15, self.x));
+	vec2 here = imageLoad(speed_in, texel(cell)).xy;
+	vec2 next = vec2(imageLoad(speed_in, texel(inside(cell + ivec2(1, 0)))).x,
+			imageLoad(speed_in, texel(inside(cell + ivec2(0, 1)))).y);
+	vec4 made = vec4(shown.x - push.ref, shown.y * set_up.extinction, 0.5 * (here + next));
+	if (push.fresh == 0) {
+		vec4 before = imageLoad(result, texel(cell));
+		vec2 slow = 1.0 - exp(-push.dt / (set_up.smoothing * vec2(0.25, 1.0)));
+		made = mix(before, made, slow.xxyy);
+	}
+	imageStore(result, texel(cell), made);
+}
+
+void main() {
+	ivec2 cell = push.from + ivec2(gl_GlobalInvocationID.xy);
+	if (MODE == FILL) {
+		fill(cell);
+	} else if (MODE == SPEED) {
+		speed(cell);
+	} else if (MODE == LIMIT) {
+		limit_out(cell);
+	} else if (MODE == MASS) {
+		mass(cell);
+	} else {
+		read_map(cell);
+	}
+}

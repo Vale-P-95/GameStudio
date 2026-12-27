@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/player/equipment/crossbow_visual.gd" id="1_bow"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_floe_lever_crossbow.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_floe_bolt.glb" id="3_bolt"]
+
+[node name="Crossbow" type="Node3D"]
+script = ExtResource("1_bow")
+bolt_scene = ExtResource("3_bolt")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

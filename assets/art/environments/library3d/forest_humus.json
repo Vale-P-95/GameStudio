@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 3.5,
+ "depth_m": 0.13,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Terriccio scuro con radici affioranti e foglie morte: bosco fitto",
+ "px": 2048,
+ "normal_match": 0.89,
+ "normal_steepness": 1.52
+}

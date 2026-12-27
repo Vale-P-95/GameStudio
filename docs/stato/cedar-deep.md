@@ -1,0 +1,53 @@
+# Cedar Deep
+
+Stato al 26/12/2026, ore 14 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+
+## Stato
+- **Nascondiglio acceso (27/12):** la dispensa nel cedro cavo si apre e dà il maglio marchiatore dei tagliaboschi ([armi](../../design/mechanics/armi-oggetti-valuta.md#15-dove-si-trovano-le-armi-delle-terre)).
+- **Scale e ingressi (27/12):** la piattaforma sul cedro regge e si apre sul ponte di corda; le scale di corda del villaggio sulle funi arrivano all'anello alto (prima lo superavano di sei metri) e si salgono; lanterna dei boscaioli spostata dalla porta ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
+- **Rupe del villaggio e gola (27/12):** pietra grigio viola scura a fenditure verticali, come nelle tavole 01 e 02, al posto di quella crema; le ombre larghe seguono le crepe e non la sfocano più (`shade_break` in `gorge_rock.gdshader`). Anche i moduli di rupe della valle vestono la stessa roccia: circa 11 MB in meno. Prima e dopo: `production/qa/evidence/environments/pendii-e-rupi-2026-12-27.jpg`. Costo sul PC da misurare.
+- **Collaudo a piedi (26/12, sera):** nessun difetto critico. Corretti: il sentiero dei cacciatori passava dentro un cedro di fondo, il tronco del riparo stava sul sentiero per il Watch Ridge, le due scale di corda dei nuclei non comparivano (`forest_rope_ladder` senza voce in catalogo; ora sono accorciate con `sy`).
+- **Superfici con volume (26/12):** intonaco di argilla e pietra di campo; pareti e massi con fratture, terra rossa e fango nuovi. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
+- **Bosco attorno al villaggio (26/12):** 21 cedri di fondo da est a ovest passando per sud (`BOSCO_GIRO`): il cielo aperto tra i tronchi non si vede più dalla strada, dal cortile, dalla terrazza e sotto i cedri. Sottobosco lontano blu-viola invece che verde-azzurro. Memoria uguale. Prima e dopo: `production/qa/evidence/environments/cedar-deep-villaggio-bosco-intorno-2026-12-26.jpg`.
+- **Villaggio dei boscaioli, quarto giro (26/12):** 17 pezzi rifatti sulla tavola 02: tetti ad assi larghe con cuscini di muschio, case tonde dorate su mensole curve, casa alta con balconi, tronchi con gli anelli, scivolo, gru e cavalletto. Strada di fango con solchi e pozze, rupe grigia a blocchi, 11 tronchi e il sottobosco che chiudono il fondo. Ogni dettaglio c'è a tutte le distanze: in 13 pezzi il modello leggero nasce da quello ricco (`RELOD` in `build.py`). Vista della tavola nel cloud: primitive da 4,78 a 4,27 milioni, memoria da 1.996 a 1.985 MB. Prima e dopo: `production/qa/evidence/environments/cedar-deep-villaggio-quarto-giro-2026-12-26.jpg`. Misura sul PC da fare.
+- **Vita negli ambienti (26/12):** sei corvi, polline nei raggi, api alle arnie, amuleti e lanterne che dondolano; animali ridotti da 147 a 59 e al massimo 14 svegli insieme (erano 31). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
+- Cielo e sfondo lontano (26/12): le pareti della valle coperte di cedri giganti, fila su fila nella foschia. Si regola in `tools/art/sky/ranges/cedar_deep.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
+- **Pioggia tolta per ora (27/12, D-070):** via la pioggia e la luce spenta che portava. Il grigio piatto era la nebbia dell'anello del leshy, che tocca la stessa strada: ora si chiude solo negli ultimi 6 m prima del bordo invece di 14 (`MIST_DEPTH`). La pioggia arrivava con la scena della Strada della Tempesta e con un riposo su sei, e lì l'orologio si fermava. Per rimetterla basta togliere `off` da `cedar_storm` in `cedar_deep_light_presets.json`. Resta da decidere il testo della scena `a2_storm`, che parla ancora di pioggia.
+- **Raggi dal sole visibile (27/12):** i raggi dipinti seguono il sole a ogni ora (`src/levels/atmosphere/light_shafts.gd`); prima avevano un'inclinazione fissa di 58°. Prima e dopo: `production/qa/evidence/environments/cedar-deep-raggi-dal-sole-2026-12-27.jpg`.
+- **Aria con volume (27/12, D-069): nel gioco ma spenta.** La prima misura in QHD costava 2,3 ms e non è passata; alleggerita, aspetta la seconda. Raggi da dietro tronchi e case, foschia e nebbia bassa calcolati da noi, al posto dei raggi e dei fogli di nebbia dipinti. Si accende con `"on": true` in `src/rendering/living_air/data/cedar_deep.json`.
+- Nuvole (27/12): una dozzina di forme diverse che nascono, viaggiano col vento e si sciolgono; non più una striscia fissa. Si regolano nel blocco `clouds` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-che-vivono)). Costo sul PC da misurare.
+- Luce portata verso la tavola dei boscaioli, rivista il 26/12: sole basso dietro il villaggio, raggi d'oro, lanterne accese anche di giorno, fondo blu-grigio appena viola invece che verde acqua, primo piano più caldo (`cedar_deep_light_presets.json`). Costo in QHD da misurare.
+- Cortecce nuove con rilievo vero su tutti i cedri, i ceppi, i tronchi caduti, le radici, l'acero e la felce arborea: otto cortecce diverse: [elenco](../../design/art/cortecce-per-terra.md). Fluidità sul PC da misurare.
+- Suolo del bosco con dossi e sentieri, carbonai, resina, erbolaria, villaggio sulle funi, collezionabili (23 pezzi).
+- Villaggio dei boscaioli ricomposto sulla tavola 02: sperone con la casa della campana, strada, ponti, parapetto, vedetta e primo piano da lavoro. Cedri della gola senza più radici sospese. Secondo giro sulle masse: casa alta quasi 18 m sullo sperone, due cedri più grandi con case tonde e scale a chiocciola attorno al tronco, cielo chiuso da 11 cedri lontani, cavalletto grande con la sega. Terzo giro: case tonde a 16,5 m, più vicine e dentro l'inquadratura della tavola.
+- Scala della casa alta (26/12): sbuca in un vano aperto con la sega lunga a riposo, al posto del finto buco nero nel soffitto. Controllo: `tools/godot/stairs_check.gd`.
+- Acqua (tavole 36 e 103): chiusa e canale che muovono la segheria, torrente a pozze e salti, cascata di 3,6 m, polla ai piedi di un cedro vivo, con radici della sua stessa corteccia (`bark_of_cedar.py`) e il suo ruscello. Misurata sul PC in QHD: pozza 18,74 ms, polla 18,53, cascata 19,62, tutte più svelte di prima.
+- Chiome e foglie più piene e dettagliate da vicino: dieci cedri, acero d'ombra, mirtillo, pigne e felce gigante ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
+- Luce, ombra e nervature nelle chiome (cedri, acero d'ombra): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
+- **Acqua (26/12, PR 840):** torrente e cascata limpidi, senza aghi sulla superficie, salti come lamina sottile.
+
+## Decisioni e perché
+- Il bosco usa fino a 65.536 nodi con valori propri, perché oltre il vecchio limite tronchi e ceppi uscivano rossi (E-50).
+
+- Terreno e layout si rigenerano da `design/levels/cedar-deep/gen_*.py`: chi unisce per secondo una modifica al terreno rilancia i generatori, non risolve a mano `layout.json` e `height.r16`.
+- Dopo ogni modifica al layout si lancia `scatter_note.py`, così il bosco già seminato non si rimescola.
+
+## PR
+- Unite: 528, 540, 694, 707, 714, 727, 786, 793, 795, 799, 802, 828.
+
+## Problemi aperti
+- Piattaforme del Watch Ridge T1-T5 invisibili, inghiottite dal tronco.
+- Cascata nella spaccatura della tavola 103: non fatta: davanti alla parete della gola sembrava un oggetto posato.
+- In QHD le viste sul torrente stanno a 18,5-19,6 ms, sopra i 16,7. Main era più svelto fino a `ef28447f` (pozza 16,87): il rincaro è in verifica nel lavoro sulle prestazioni.
+- Tavole non ancora in gioco: 115 (bacino con grotta di radici), 116 (torre a pagoda), 117 (portineria e stendardi sul ponte di cedro caduto), 105 (passerelle), 113 (tenda e ringhiera del piazzale), 110 (torcia, braciere, lampade a fungo), 102 (muschio a barba, fiori bianchi), 101 (cedro con contrafforte di assi).
+- Villaggio ricomposto: misura sul PC da fare (nel cloud, progetto ridotto: primo giro 1877 → 1886 MB; secondo giro 1998 → 2004 MB, chiamate di disegno 3259 → 3206 e triangoli 2,89 → 3,66 milioni nella vista della tavola).
+- Colori del villaggio: i cedri lontani escono viola per la foschia blu-viola, i tronchi vicini troppo arancio per luce e tinte. Segnalato a chi cura luce e cortecce, con le prove.
+- Misure sul PC non complete (erbolaria fino a 34k triangoli, cascata 31k).
+- Manca la clip per la strada conosciuta a 9 m/s (vedi wren.md).
+
+## Prossimo passo
+Riportare le viste sul torrente sotto 16,7 ms in QHD, poi scegliere quali tavole mancanti costruire.
+
+## Dove leggere
+- [livelli](../../design/levels/cedar-deep/)
+- [incontri](../../design/mechanics/incontri-cedar-deep.md)

@@ -1,0 +1,26 @@
+{
+ "name": "tree_vine_heartleaf_a",
+ "lods": [
+  {
+   "bark_tris": 4776,
+   "leaf_tris": 2198,
+   "bytes": 234880
+  },
+  {
+   "bark_tris": 180,
+   "leaf_tris": 981,
+   "bytes": 58036
+  },
+  {
+   "bark_tris": 70,
+   "leaf_tris": 218,
+   "bytes": 23780
+  }
+ ],
+ "size_m": [
+  1.74,
+  1.6,
+  3.74
+ ],
+ "bark": "cedar_mossy"
+}

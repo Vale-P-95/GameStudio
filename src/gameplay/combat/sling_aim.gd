@@ -30,7 +30,12 @@ static func launch(player: Player, charge: float) -> PackedVector3Array:
 	var aim := direction(player)
 	var profile := player.shooter.profile
 	var speed := profile.speed_at(charge)
-	if player.is_aiming() and player.camera_rig != null:
+	if player.lock_on.is_locked():
+		# The view follows the foe by itself, so the crosshair cannot be put on it: the shot goes to
+		# the foe, raised or not.
+		var goal := player.lock_on.target_point()
+		aim = SlingStone.lead_for_drop(origin, goal, speed, profile.gravity_scale) - origin
+	elif player.is_aiming() and player.camera_rig != null:
 		# Aimed shot: toward the crosshair, lifted for the stone's small drop.
 		var hit := player.camera_rig.aim_hit()
 		if hit.has("point"):
@@ -38,8 +43,6 @@ static func launch(player: Player, charge: float) -> PackedVector3Array:
 				SlingStone.lead_for_drop(origin, hit["point"], speed, profile.gravity_scale)
 				- origin
 			)
-	elif player.lock_on.is_locked():
-		aim = player.lock_on.target_point() - origin
 	return [origin, aim.normalized() * speed]
 
 

@@ -16,151 +16,54 @@
   }
  },
  "day_cycle": {
+  "clouds": {"set": "cumuli", "count": 28, "size": [0.7, 1.6], "speed": 0.017},
+  "range": {"name": "eight_vales", "air": 0.75, "mist": 0.55, "mist_top": 3.0},
+  "cloud_place": [0.21, 0.54],
   "source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
   "noon_elevation": 46,
-  "exposure": [1.2, 0.88, 1.1],
+  "exposure": [1.02, 0.68, 1.1],
+  "preset_hours": {"vale_dawn": 6.4, "vale_morning": 9.0, "vale_noon": 13.0, "vale_dusk": 17.8, "vale_night": 0.0},
+  "fog_sun_scatter": 0.2,
+  "sky_light": 0.6,
+  "ground_drop": 0.5,
+  "lamp_day": 1.0,
+  "grade": {"contrast": 0.42, "depth": 0.26, "pivot": 0.66, "umber": 0.3, "shadow": [0.005, 0.01], "light": [0.01, 0.01], "saturation": 0.94, "sea_sky": 1.75, "leaf": [0.78, 0.27]},
   "keys": [
-   {
-    "hour": 0,
-    "preset": "vale_night",
-    "sky_top": "#101A38",
-    "sky_horizon": "#2E4470",
-    "cloud_coverage": 0.25
-   },
-   {
-    "hour": 4.8,
-    "preset": "vale_night",
-    "sky_top": "#1C2850",
-    "sky_horizon": "#5A6494",
-    "cloud_coverage": 0.25
-   },
-   {
-    "hour": 6.4,
-    "preset": "vale_dawn",
-    "sky_top": "#5468AC",
-    "sky_horizon": "#FFB48C",
-    "cloud_light": "#FFDCC0",
-    "cloud_coverage": 0.3,
-    "horizon_curve": 0.6
-   },
-   {
-    "hour": 8.5,
-    "preset": "vale_morning",
-    "sky_top": "#2468C8",
-    "sky_horizon": "#B0D2F0",
-    "cloud_light": "#FFF6E6",
-    "cloud_coverage": 0.42,
-    "horizon_curve": 0.45
-   },
-   {
-    "hour": 10.5,
-    "preset": "vale_morning",
-    "sky_top": "#1A62CC",
-    "sky_horizon": "#9CCBF4",
-    "cloud_light": "#FFFAF0",
-    "cloud_coverage": 0.42,
-    "horizon_curve": 0.4,
-    "energy": 2.7
-   },
-   {
-    "hour": 13,
-    "preset": "vale_noon",
-    "sky_top": "#1A62CA",
-    "sky_horizon": "#9CCAF4",
-    "cloud_light": "#FFFFFA",
-    "cloud_coverage": 0.4,
-    "horizon_curve": 0.4
-   },
-   {
-    "hour": 16,
-    "preset": "vale_noon",
-    "light_color": "#FFDDA4",
-    "sky_top": "#3A7CC8",
-    "sky_horizon": "#E0E4E6",
-    "cloud_light": "#FFF0D8",
-    "cloud_coverage": 0.28,
-    "horizon_curve": 0.5
-   },
-   {
-    "hour": 17.8,
-    "preset": "vale_dusk",
-    "sky_top": "#5460A4",
-    "sky_horizon": "#FFA468",
-    "cloud_light": "#FFD0A4",
-    "cloud_coverage": 0.34,
-    "horizon_curve": 0.6
-   },
-   {
-    "hour": 19.2,
-    "preset": "vale_dusk",
-    "light_color": "#E88A6C",
-    "energy": 0.7,
-    "sky_top": "#36407C",
-    "sky_horizon": "#C47C84",
-    "cloud_light": "#E0A0A0",
-    "cloud_coverage": 0.32,
-    "horizon_curve": 0.6
-   },
-   {
-    "hour": 21.5,
-    "preset": "vale_night",
-    "sky_top": "#141E40",
-    "sky_horizon": "#34487A",
-    "cloud_coverage": 0.25
-   }
-  ],
-  "preset_hours": {
-   "vale_dawn": 6.4,
-   "vale_morning": 9.0,
-   "vale_noon": 13.0,
-   "vale_dusk": 17.8,
-   "vale_night": 0.0
-  },
-  "fog_sun_scatter": 0.2
+   {"hour": 0, "preset": "vale_night", "sky_top": "#101A38", "sky_horizon": "#2E4470", "cloud_coverage": 0.25, "cloud_light": "#506696", "ground": "#212C45", "horizon_curve": 0.7},
+   {"hour": 4.8, "preset": "vale_night", "sky_top": "#1C2850", "sky_horizon": "#5A6494", "cloud_coverage": 0.25, "cloud_light": "#6D7AAD", "ground": "#212C45", "horizon_curve": 0.7},
+   {"hour": 6.4, "preset": "vale_dawn", "sky_top": "#6C9CDC", "sky_horizon": "#F4DCBC", "cloud_light": "#FFDCC0", "cloud_coverage": 0.3, "horizon_curve": 0.3, "ground": "#A29C93"},
+   {"hour": 8.5, "preset": "vale_morning", "sky_top": "#5AA4E4", "sky_horizon": "#DCEAF0", "cloud_light": "#FFF6E6", "cloud_coverage": 0.34, "horizon_curve": 0.2, "ground": "#6A6A4C"},
+   {"hour": 10.5, "preset": "vale_morning", "sky_top": "#5AA4E4", "sky_horizon": "#DCEAF0", "cloud_light": "#FFFAF0", "cloud_coverage": 0.34, "horizon_curve": 0.2, "energy": 3.8, "ground": "#6A6A4C"},
+   {"hour": 13, "preset": "vale_noon", "sky_top": "#4A9AE0", "sky_horizon": "#D0E4F0", "cloud_light": "#FFFFFA", "cloud_coverage": 0.34, "horizon_curve": 0.2, "ground": "#6A6A4C"},
+   {"hour": 16, "preset": "vale_noon", "light_color": "#FFC47C", "sky_top": "#4088D4", "sky_horizon": "#E0E4E6", "cloud_light": "#FFF0D8", "cloud_coverage": 0.28, "horizon_curve": 0.3, "ground": "#6A6A4C"},
+   {"hour": 17.8, "preset": "vale_dusk", "sky_top": "#88A0C0", "sky_horizon": "#FFBE74", "cloud_light": "#FFD0A4", "cloud_coverage": 0.34, "horizon_curve": 0.6, "ground": "#AE8D66"},
+   {"hour": 19.2, "preset": "vale_dusk", "light_color": "#E88A6C", "energy": 0.7, "sky_top": "#4C5C90", "sky_horizon": "#E09C74", "cloud_light": "#E0A0A0", "cloud_coverage": 0.32, "horizon_curve": 0.6, "ground": "#AE8D66"},
+   {"hour": 21.5, "preset": "vale_night", "sky_top": "#141E40", "sky_horizon": "#34487A", "cloud_coverage": 0.25, "cloud_light": "#54689C", "ground": "#212C45", "horizon_curve": 0.7}
+  ]
  },
  "presets": {
   "vale_dawn": {
    "moment": 1,
-   "light_color": "#FFB072",
-   "energy": 1.2,
+   "light_color": "#FFAA64",
+   "energy": 2.0,
    "rot_x": -12,
    "rot_y": 70,
-   "ambient_color": "#7C86BC",
+   "ambient_color": "#9898A8",
    "ambient_energy": 0.6,
-   "fog_color": "#C9BFD8",
+   "fog_color": "#D8D0C4",
    "fog_density": 0.0009
   },
-  "vale_morning": {
-   "moment": 2,
-   "light_color": "#FFC27A",
-   "energy": 2.6,
-   "rot_x": -27,
-   "rot_y": 45,
-   "ambient_color": "#9298BC",
-   "ambient_energy": 0.55,
-   "fog_color": "#C6D2DC",
-   "fog_density": 0.0004
-  },
-  "vale_noon": {
-   "moment": 3,
-   "light_color": "#FFE8C0",
-   "energy": 2.1,
-   "rot_x": -60,
-   "rot_y": 5,
-   "ambient_color": "#8098C8",
-   "ambient_energy": 0.44,
-   "fog_color": "#B4D0EA",
-   "fog_density": 0.0003
-  },
+  "vale_morning": {"moment": 2, "light_color": "#FFA050", "energy": 4.4, "rot_x": -27, "rot_y": 45, "ambient_color": "#A8A4A8", "ambient_energy": 1.0, "fog_color": "#C6D2DC", "fog_density": 0.0004},
+  "vale_noon": {"moment": 3, "light_color": "#FFBC78", "energy": 3.4, "rot_x": -60, "rot_y": 5, "ambient_color": "#A4A0A0", "ambient_energy": 0.85, "fog_color": "#B4D0EA", "fog_density": 0.0003},
   "vale_dusk": {
    "moment": 4,
    "light_color": "#FF9A54",
-   "energy": 1.4,
+   "energy": 2.3,
    "rot_x": -10,
    "rot_y": 280,
-   "ambient_color": "#8478B4",
-   "ambient_energy": 0.68,
-   "fog_color": "#D8AFA4",
+   "ambient_color": "#968E9C",
+   "ambient_energy": 0.75,
+   "fog_color": "#E8BC88",
    "fog_density": 0.0008
   },
   "vale_night": {

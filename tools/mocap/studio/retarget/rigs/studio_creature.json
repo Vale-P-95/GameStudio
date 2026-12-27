@@ -1,0 +1,6 @@
+{
+  "name": "studio_creature",
+  "match": ["hips", "chest", "fingers.L", "thigh.L"],
+  "map": {"knuckle.L": "fingers.L", "knuckle.R": "fingers.R"},
+  "limits": {"arm_out": 0, "knee_in": 0.06}
+}

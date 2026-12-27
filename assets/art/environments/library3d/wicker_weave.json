@@ -1,0 +1,18 @@
+{
+ "family": "roof",
+ "tile_m": 1.2,
+ "depth_m": 0.07,
+ "lands": [
+  "stillmere",
+  "cedar_deep",
+  "hollow_plains",
+  "eight_vales",
+  "narrows",
+  "floe",
+  "scrivenhold"
+ ],
+ "note": "Vimini intrecciato su paletti, per recinti, graticci e ceste",
+ "px": 1024,
+ "normal_match": 0.77,
+ "normal_steepness": 0.87
+}

@@ -1,0 +1,12 @@
+{
+ "family": "land_vales",
+ "tile_m": 4.0,
+ "depth_m": 0.3,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Parete di ardesia a lastre inclinate, con ombre viola e macchie ocra",
+ "px": 2048,
+ "normal_match": 0.97,
+ "normal_steepness": 0.56
+}

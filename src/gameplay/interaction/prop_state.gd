@@ -2,6 +2,7 @@
 ## and where the moved ones were left. Saved by GameSession under "props".
 class_name PropState
 extends RefCounted
+const SaveRead := preload("res://src/core/save/save_read.gd")
 
 var taken: Dictionary[String, bool] = {}
 ## Key -> [x, y, z, rx, ry, rz] in the space of the prop's parent.
@@ -48,9 +49,12 @@ func save_state() -> Dictionary:
 
 func load_state(state: Dictionary) -> void:
 	taken.clear()
-	for key: String in state.get("taken", []):
+	for key in SaveRead.as_texts(state.get("taken")):
 		taken[key] = true
 	moved.clear()
-	var places: Dictionary = state.get("moved", {})
-	for key: String in places:
-		moved[key] = places[key]
+	var places := SaveRead.as_dict(state.get("moved"))
+	for key: Variant in places:
+		var place := SaveRead.as_array(places[key])
+		var numbers := place.filter(func(v: Variant) -> bool: return v is float or v is int)
+		if place.size() == 6 and numbers.size() == 6:
+			moved[str(key)] = place

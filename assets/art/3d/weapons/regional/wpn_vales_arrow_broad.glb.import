@@ -46,25 +46,25 @@ _subresources={
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/ash.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/ash.tres"
 },
-"M_horn": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
-},
-"M_redsilk": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
-"use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
-},
 "M_feather": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/feather.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/feather.tres"
 },
+"M_horn": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/horn.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/horn.tres"
+},
 "M_redfeather": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://src/resources/weapons/surfaces/redfeather.tres",
 "use_external/path": "res://src/resources/weapons/surfaces/redfeather.tres"
+},
+"M_redsilk": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://src/resources/weapons/surfaces/redsilk.tres",
+"use_external/path": "res://src/resources/weapons/surfaces/redsilk.tres"
 },
 "M_slatesteel": {
 "use_external/enabled": true,

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bkglgeyw3pibd"
+path="res://.godot/imported/hollow_plains_relief_probe.png-2fe6063cc5c6b1a0a1a3fde68a2dfad2.image"
+
+[deps]
+
+source_file="res://assets/art/environments/ground/hollow_plains/hollow_plains_relief_probe.png"
+dest_files=["res://.godot/imported/hollow_plains_relief_probe.png-2fe6063cc5c6b1a0a1a3fde68a2dfad2.image"]
+
+[params]
+

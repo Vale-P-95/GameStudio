@@ -162,7 +162,8 @@ func _on_hit_landed(info: DamageInfo) -> void:
 
 
 func _vibrate(motors: Vector3) -> void:
-	if motors == Vector3.ZERO:
+	# Nothing shakes on the desk while keyboard and mouse are playing.
+	if motors == Vector3.ZERO or HintData.device == InputGlyphs.Device.KEYBOARD:
 		return
 	for pad in Input.get_connected_joypads():
 		Input.start_joy_vibration(pad, motors.x, motors.y, motors.z)

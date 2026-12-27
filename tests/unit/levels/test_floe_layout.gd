@@ -51,7 +51,9 @@ func test_dressing_lines_exist() -> void:
 	for rule: Dictionary in rules["rules"]:
 		assert_bool(rule.has("bush") or rule.has("grass") or rule.has("stone")).is_true()
 		if rule.has("near"):
-			assert_bool(lines.has(rule["near"]["line"])).is_true()
+			# "paths" is ScatterSource's name for the layout's roads and trails.
+			var line: String = rule["near"]["line"]
+			assert_bool(line == "paths" or lines.has(line)).is_true()
 
 
 func test_every_place_is_on_the_ice() -> void:
@@ -70,7 +72,9 @@ func test_tracks_lie_on_the_ground() -> void:
 	var flat := func(_x: float, _z: float) -> float: return 3.0
 	tracks.setup([{"kind": "boots", "pts": [[0, 0], [0, 10]]}], flat)
 	var prints := (tracks.get_child(0) as MultiMeshInstance3D).multimesh
-	assert_int(prints.instance_count).is_equal(floori(10.0 / 0.62))
+	assert_int(prints.instance_count).is_equal(
+		floori(10.0 / float(SnowTracks.KINDS["boots"]["step"]))
+	)
 	assert_float(tracks.get_child(0).position.y).is_equal_approx(3.0 + SnowTracks.LIFT, 0.001)
 
 

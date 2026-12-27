@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("1_outfit")
 id = &"default"
-display_name = "Bound coat"
-description = "The binder's apprentice coat, undyed linen, with the kit on the belt."
+display_name = "Short binder's jacket"
+description = "Ochre waxed linen closed with bone toggles, cut short for climbing, with the kit on the belt."
 accessories = Array[ExtResource("2_acc")]([])
 body_scene = ExtResource("3_body")
 back_depth = 0.155

@@ -1,0 +1,62 @@
+{
+ "ruin_arch": {
+  "triangoli": [
+   10212,
+   4270,
+   825
+  ],
+  "misure_m": [
+   4.8,
+   3.67,
+   2.51
+  ]
+ },
+ "ruin_kiln": {
+  "triangoli": [
+   21638,
+   9354,
+   2358
+  ],
+  "misure_m": [
+   4.88,
+   2.49,
+   3.93
+  ]
+ },
+ "ruin_house_corner": {
+  "triangoli": [
+   30386,
+   12226,
+   2763
+  ],
+  "misure_m": [
+   5.98,
+   4.56,
+   4.73
+  ]
+ },
+ "rope_trestle_fence": {
+  "triangoli": [
+   22968,
+   5436,
+   779
+  ],
+  "misure_m": [
+   5.08,
+   1.79,
+   1.73
+  ]
+ },
+ "ruin_wall_window": {
+  "triangoli": [
+   8847,
+   3570,
+   843
+  ],
+  "misure_m": [
+   4.23,
+   2.72,
+   1.92
+  ]
+ }
+}

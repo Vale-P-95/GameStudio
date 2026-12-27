@@ -8,6 +8,7 @@ id = &"pole_light_2"
 display_name = "Sweep"
 damage = 1.1
 poise_damage = 1.2
+anim = &"thrust"
 windup = 0.16
 active = 0.12
 recovery = 0.3

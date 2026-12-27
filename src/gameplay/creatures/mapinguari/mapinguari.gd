@@ -172,8 +172,7 @@ func _step_leap(attack: AttackData, delta: float) -> void:
 		var way := _landing - global_position
 		way.y = 0.0
 		way /= maxf(contact - second, delta)
-		velocity.x = way.x
-		velocity.z = way.z
+		_set_drive(way)
 	elif _was_in_air:
 		_was_in_air = false
 		var point := global_position + facing() * leap_short

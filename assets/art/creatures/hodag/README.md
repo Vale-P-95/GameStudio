@@ -25,6 +25,8 @@ Sorgenti (`.blend` e texture 4K separate) in `/mnt/project-files/sorgenti-creatu
 `hodag_gore`, `hodag_spine_sweep`, `hodag_charge`. Si generano con `tools/creature_pipeline/animazione/` (vedi `docs/tools/creature-pipeline.md`).
 Fotogrammi in `production/qa/evidence/creature-pipeline/creature-rifinite-2026-12-22/hodag_clip.jpg`.
 
+Dal 24/12 le clip sono più ampie (attesa di 8 s, passo da 1,64 m/s, cornata e carica con più anticipo, resa più bassa). La base non ha l'osso della mandibola: il muggito vive di testa e corpo.
+
 ## Parti rompibili
 
 `hodag_rigged.glb` ha due mesh a parte, `Horns` (le due corna) e `TailTip` (la lancia della coda). Basta nasconderle: sotto c'è già un moncone spezzato.

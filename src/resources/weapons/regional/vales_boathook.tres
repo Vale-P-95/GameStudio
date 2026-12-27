@@ -19,3 +19,4 @@ hero_head = ExtResource("3")
 hero_haft = ExtResource("4")
 hero_binding = ExtResource("5")
 trail_span = Vector2(0.75, 1.2)
+stow_roll_degrees = 90.0

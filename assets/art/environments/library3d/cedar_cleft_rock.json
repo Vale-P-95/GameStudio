@@ -1,0 +1,12 @@
+{
+ "family": "land_cedar",
+ "tile_m": 4.0,
+ "depth_m": 0.3,
+ "lands": [
+  "cedar_deep"
+ ],
+ "note": "Granito a grandi facce spaccate, caldo e viola, con muschio sulle sporgenze",
+ "px": 2048,
+ "normal_match": 0.87,
+ "normal_steepness": 0.85
+}

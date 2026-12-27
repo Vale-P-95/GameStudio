@@ -57,6 +57,9 @@ var _fresh: Array[String] = []
 var _index: ItemList
 var _page: RichTextLabel
 var _ids: Array[StringName] = []
+var _mouse_before := Input.MOUSE_MODE_VISIBLE
+## Screen opened from the book, while it is up.
+var _child: CanvasLayer
 
 
 func _ready() -> void:
@@ -73,17 +76,23 @@ func _ready() -> void:
 	_quill.stream = load(QUILL_SOUND)
 	_quill.bus = &"UI"
 	add_child(_quill)
+	GameSession.glyphs.device_changed.connect(_on_device_changed)
 
 
 ## The book key is read before the GUI: Tab would otherwise only move the
 ## focus between the book's buttons and never close it.
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("bestiary"):
+	if event.is_action_pressed("bestiary") and not is_instance_valid(_child):
+		# Dialogue, bench or options hold the game: the book waits.
+		if not is_open() and get_tree().paused:
+			return
 		toggle()
 		get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(_child):
+		return
 	var button := event as InputEventJoypadButton
 	if is_open() and button != null and button.pressed:
 		if button.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
@@ -101,11 +110,32 @@ func is_open() -> bool:
 
 ## Opens or closes the book. The world waits while it is open.
 func toggle() -> void:
+	if not is_open() and get_tree().paused:
+		return
 	_book.visible = not _book.visible
 	get_tree().paused = _book.visible
 	if _book.visible:
+		_mouse_before = Input.mouse_mode
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		refresh()
+		_focus_tab()
+	else:
+		Input.mouse_mode = _mouse_before
 	_play_paper("wren_page_turn" if _book.visible else "wren_book_close")
+
+
+func _focus_tab() -> void:
+	for tab: Button in [_pages_tab, _bench_tab, _kit_tab, _map_button]:
+		if tab.button_pressed:
+			tab.grab_focus()
+			return
+	# An empty book has not marked a tab yet.
+	_pages_tab.button_pressed = true
+	_pages_tab.grab_focus()
+
+
+func _on_device_changed(_device: InputGlyphs.Device) -> void:
+	_update_language_button()
 
 
 ## Rebuilds the index from the Bestiary and shows the first page.
@@ -332,26 +362,29 @@ static func help_bbcode(book: HintBook, translate: Callable) -> String:
 
 
 func _on_comfort_pressed() -> void:
-	var screen := GameSession.open_presets()
-	screen.closed.connect(func() -> void: get_tree().paused = is_open())
+	_follow(GameSession.open_presets(), _comfort_button)
 
 
 func _on_audio_pressed() -> void:
-	var screen := AudioScreen.new()
-	get_tree().root.add_child(screen)
-	screen.closed.connect(_audio_button.grab_focus)
+	_open_screen(AudioScreen.new(), _audio_button)
 
 
 func _on_assist_pressed() -> void:
-	var screen := AssistScreen.new()
-	get_tree().root.add_child(screen)
-	screen.closed.connect(_assist_button.grab_focus)
+	_open_screen(AssistScreen.new(), _assist_button)
 
 
 func _on_controls_pressed() -> void:
-	var screen := ControlsScreen.new()
+	_open_screen(ControlsScreen.new(), _controls_button)
+
+
+func _open_screen(screen: CanvasLayer, back_to: Button) -> void:
 	get_tree().root.add_child(screen)
-	screen.closed.connect(_controls_button.grab_focus)
+	_follow(screen, back_to)
+
+
+func _follow(screen: CanvasLayer, back_to: Button) -> void:
+	_child = screen
+	screen.connect("closed", back_to.grab_focus)
 
 
 func _on_language_pressed() -> void:

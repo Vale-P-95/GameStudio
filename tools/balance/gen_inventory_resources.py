@@ -13,7 +13,7 @@ CATALOG = ROOT / "design/mechanics/data/armi-oggetti.json"
 NAMES = {
     "ash_wood": "Ash wood", "oak_wood": "Oak wood", "reed": "Reeds", "rush": "Rushes",
     "leather": "Leather", "iron": "Iron", "waxed_thread": "Waxed thread",
-    "hide_glue": "Hide glue", "rope": "Rope", "beeswax": "Beeswax", "lead": "Lead",
+    "hide_glue": "Hide glue", "rope": "Rope", "beeswax": "Beeswax", "honey": "Honey", "dried_food": "Dried meat and fish", "lead": "Lead",
     "heron_feather": "Heron feather", "clay": "Clay", "river_stone": "River stones",
     "linen": "Bandage linen", "herbs": "Healing herbs", "common_ink": "Common ink",
     "paper": "Paper", "pitch": "Pitch", "cedar_resin": "Cedar resin", "ox_bone": "Ox bone",

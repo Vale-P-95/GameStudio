@@ -23,6 +23,9 @@ extends Resource
 ## Multiplier on the damage to the creature's posture.
 @export var poise_scale: float = 1.0
 
+## Special mechanic this shot adds to every blow (AttackData.effect).
+@export var effect: StringName
+
 @export_group("Mark")
 ## Seconds a hit creature stays marked; 0 leaves no mark.
 @export var mark_time: float = 0.0
@@ -63,4 +66,6 @@ static func load_shot(
 		shot.damage *= ammo.head.damage / maxf(weapon.head.damage, 0.01)
 		shot.poise_damage *= ammo.poise_scale
 		shot.hit_type = ammo.head.hit_type
+		if ammo.effect != &"":
+			shot.effect = ammo.effect
 	return shot

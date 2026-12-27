@@ -1,0 +1,132 @@
+{
+ "patches": {
+  "metres": 70,
+  "strength": 1.0,
+  "saturation": 0.85,
+  "zone_strength": 0.32,
+  "bare": 0.9,
+  "bare_color": "#A08A6E",
+  "gold": [
+   1.06,
+   1.0,
+   0.9
+  ],
+  "olive": [
+   0.93,
+   0.95,
+   0.8
+  ],
+  "sienna": [
+   1.02,
+   0.92,
+   0.82
+  ]
+ },
+ "grass_rings": [
+  {
+   "seed": 606,
+   "cell": 5,
+   "reach": 3,
+   "per_cell": 54,
+   "scale": [
+    0.8,
+    1.25
+   ],
+   "clump_metres": 14,
+   "kinds": [
+    "dry",
+    "meadow",
+    "tall",
+    "barley"
+   ],
+   "fade_out": [
+    13,
+    18
+   ],
+   "freshness": 0.16,
+   "sway": 0.13,
+   "colours": {
+    "root": "#94603A",
+    "body": "#D6974A",
+    "tip": "#F6C97E",
+    "fresh": "#94984F",
+    "ear": "#FAD29A"
+   }
+  },
+  {
+   "seed": 606,
+   "cell": 12,
+   "reach": 4,
+   "per_cell": 125,
+   "scale": [
+    0.95,
+    1.45
+   ],
+   "clump_metres": 14,
+   "kinds": [
+    "mid_dry",
+    "mid_meadow",
+    "mid_tall",
+    "mid_barley"
+   ],
+   "fade_in": [
+    12,
+    17
+   ],
+   "thin_share": 0.45,
+   "thin_over": [
+    20,
+    30
+   ],
+   "fade_out": [
+    42,
+    54
+   ],
+   "freshness": 0.16,
+   "sway": 0.13,
+   "colours": {
+    "root": "#94603A",
+    "body": "#D6974A",
+    "tip": "#F6C97E",
+    "fresh": "#94984F",
+    "ear": "#FAD29A"
+   }
+  },
+  {
+   "seed": 606,
+   "cell": 32,
+   "reach": 4,
+   "per_cell": 300,
+   "scale": [
+    1.05,
+    1.65
+   ],
+   "clump_metres": 14,
+   "kinds": [
+    "far"
+   ],
+   "fade_in": [
+    40,
+    52
+   ],
+   "thin_share": 0.35,
+   "thin_over": [
+    62,
+    80
+   ],
+   "fade_out": [
+    105,
+    140
+   ],
+   "freshness": 0.16,
+   "sway": 0.13,
+   "colours": {
+    "root": "#94603A",
+    "body": "#D6974A",
+    "tip": "#F6C97E",
+    "fresh": "#94984F",
+    "ear": "#FAD29A"
+   }
+  }
+ ]
+}

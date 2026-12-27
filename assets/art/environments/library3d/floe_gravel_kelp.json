@@ -1,0 +1,12 @@
+{
+ "family": "land_floe",
+ "tile_m": 3.0,
+ "depth_m": 0.14,
+ "lands": [
+  "floe"
+ ],
+ "note": "Spiaggia ghiacciata di ghiaia e ciottoli, con pellicola di ghiaccio e fuco brinato",
+ "px": 2048,
+ "normal_match": 0.79,
+ "normal_steepness": 0.87
+}

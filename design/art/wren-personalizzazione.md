@@ -72,6 +72,8 @@ Ogni arma ha una sola riga d'inchiostro d'oro vicino all'impugnatura: è l'unico
 
 Il cappotto chiaro di base non convince Valerio, che chiede alternative che non falsino le proporzioni del corpo. Sei proposte aderenti, senza volumi su busto e spalle e con le gambe libere, in due tavole: `assets/art/concept/characters/wren/vestiti-base/`. 1 giacca corta ocra, 2 farsetto allacciato, 3 tunica incrociata, 4 maglione con imbracatura, 5 giacca con due code, 6 casacca da palude. Valerio le ha approvate entrambe (23/12) e vuole il 3D da zero: proporzioni e struttura in [wren-proporzioni-nuovo-3d.md](wren-proporzioni-nuovo-3d.md). Il cappotto attuale resta come provvisorio.
 
+**In gioco dal 24/12/2026 (D-066).** Vestito 1 (`outfit_default`, giacca corta ocra) sostituisce il cappotto; vestito 2 (`outfit_laced`, farsetto allacciato di lana salvia) si sceglie dalla personalizzazione. Stesso corpo, stessa testa, stesse mani e accessori (borsa con libro, cintura, boccette) sullo scheletro H; lo sporco delle terre copre entrambi. Script: `assets/art/3d/characters/wren/scripts/outfits_h/`. Prove: `production/qa/evidence/wren-vestiti-base/`. I vestiti 3, 4, 5 e 6 sono fermi per scelta di Valerio.
+
 ## Modelli 3D dai concept (21/12/2026, sostituiscono quelli da script)
 
 Valerio ha giudicato "orrendi" i pezzi costruiti via script. Armi, outfit e oggetti rapidi si rifanno con il metodo delle creature approvate (regola qualità 3D):

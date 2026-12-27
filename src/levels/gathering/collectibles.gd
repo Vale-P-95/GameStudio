@@ -8,6 +8,7 @@ extends Node3D
 ## Ray from this far above the terrain, to land on decks and docks.
 const RAY_UP := 4.0
 const WORLD_LAYER := 1
+const PUT_AWAY := WeaponFinds.PUT_AWAY
 
 var spots: Array[CollectibleSpot] = []
 var land: String
@@ -35,7 +36,7 @@ func build(
 		add_child(spot)
 		spots.append(spot)
 		if collection.has(spot.id):
-			spot.on_found()
+			spot.on_found(true)
 
 
 func _ready() -> void:
@@ -45,13 +46,19 @@ func _ready() -> void:
 ## Lays the collectibles of `room` in it, at their place in the room's space.
 func furnish(room: Node3D, room_id: StringName) -> void:
 	for row: Dictionary in _collection.rows(land):
-		if StringName(row.get("room", "")) != room_id or _collection.has(StringName(row["id"])):
+		if StringName(row.get("room", "")) != room_id:
+			continue
+		var had := _collection.has(StringName(row["id"]))
+		# An open container stays in its room.
+		if had and not row.has("container"):
 			continue
 		var spot := CollectibleSpot.create(row, _player_layer)
 		var at: Array = row["pos"]
 		spot.position = Vector3(at[0], at[1], at[2])
 		room.add_child(spot)
 		spots.append(spot)
+		if had:
+			spot.on_found(true)
 
 
 func _on_node_added(node: Node) -> void:
@@ -92,12 +99,25 @@ func collect(spot: CollectibleSpot, skills: SkillTree) -> bool:
 		return false
 	spot.on_found()
 	UiSounds.play(self, "ui_confirm")
-	Events.margin_note_requested.emit(
+	var words: Array[String] = [
 		tr("UI.COLL.FOUND").format({"name": tr(Collection.key(spot.id, "NAME"))})
-	)
+	]
 	if _collection.is_complete(land, spot.family):
 		var family := tr("UI.COLL.FAMILY.%s" % String(spot.family).to_upper())
-		Events.margin_note_requested.emit(tr("UI.COLL.FAMILY_DONE").format({"name": family}))
+		words.append(tr("UI.COLL.FAMILY_DONE").format({"name": family}))
 		if Collection.POINT_FAMILIES.has(spot.family):
 			skills.earn(StringName("set_%s_%s" % [land, spot.family]))
+	_tell(words, spot)
 	return true
+
+
+## Says what was inside when it shows, then Wren puts it away.
+func _tell(words: Array[String], spot: CollectibleSpot) -> void:
+	if spot.reveal_time() > 0.0 and is_inside_tree():
+		await get_tree().create_timer(spot.reveal_time()).timeout
+	for line in words:
+		Events.margin_note_requested.emit(line)
+	if spot.reveal_time() > 0.0 and is_inside_tree():
+		await get_tree().create_timer(PUT_AWAY).timeout
+		if is_instance_valid(spot):
+			spot.clear_out()

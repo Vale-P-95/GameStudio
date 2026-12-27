@@ -1,6 +1,7 @@
-## "Pencil pages", opened from the book: the combat aids of the piano (B3).
-## Separate switches and sliders, never a difficulty level; creatures and
-## rewards stay the same. Changes apply at once and are saved on close.
+## Accessibility, from the options or the book: the three comfort switches and
+## the "pencil pages" combat aids (B3). Separate switches and sliders, never a
+## difficulty level; creatures and rewards stay the same. Changes apply at once
+## and are saved on close.
 class_name AssistScreen
 extends CanvasLayer
 
@@ -23,8 +24,13 @@ const ROWS: Array[Array] = [
 var settings: AccessibilitySettings
 ## Where the values are kept.
 var path := "user://settings.cfg"
+## Injected in tests; GameSession's when left empty.
+var presets: ComfortPresets
+## Set by OptionsHub when the screen is one of its tabs.
+var hub: OptionsHub
 
 var _was_paused := false
+var _sliders: Dictionary[StringName, HSlider] = {}
 
 
 func _ready() -> void:
@@ -32,6 +38,8 @@ func _ready() -> void:
 	layer = 20
 	if settings == null:
 		settings = GameSession.accessibility
+	if presets == null:
+		presets = GameSession.presets
 	var first := _build()
 	_was_paused = get_tree().paused
 	get_tree().paused = true
@@ -52,95 +60,55 @@ func close() -> void:
 	queue_free()
 
 
-func _build() -> HSlider:
-	var shade := ColorRect.new()
-	shade.color = Color(UiPalette.PAPER, 0.96)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-	var centre := CenterContainer.new()
-	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(centre)
-	var column := VBoxContainer.new()
-	column.custom_minimum_size.x = 680
-	column.add_theme_constant_override("separation", 14)
-	centre.add_child(column)
-	var title := Label.new()
-	title.text = "UI.ASSIST.TITLE"
-	title.add_theme_font_size_override("font_size", 32)
-	title.add_theme_color_override("font_color", UiPalette.SEPIA)
-	column.add_child(title)
-	var note := Label.new()
-	note.text = "UI.ASSIST.NOTE"
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.add_theme_color_override("font_color", UiPalette.GRAPHITE)
-	column.add_child(note)
-	var first: HSlider
-	for row in ROWS:
-		var slider := _slider(column, row)
+func _build() -> Control:
+	var body := OptionsPage.build(self, &"access", "UI.ASSIST.TITLE", hub)
+	MenuSheet.section(body, "UI.OPTIONS.COMFORT")
+	var first: Control
+	for key: StringName in [&"sight", &"hearing", &"motion"]:
+		var row := MenuSheet.row(body, "UI.PRESETS.SHORT_" + String(key).to_upper(), Callable())
+		row.name = String(key)
+		row.text = MenuSheet.on_off(presets.get(key))
+		row.pressed.connect(_toggle_preset.bind(key, row))
 		if first == null:
-			first = slider
-	_switch(column, &"offscreen_indicator", "UI.ASSIST.OFFSCREEN")
-	var done := Button.new()
-	done.text = "UI.AUDIO.DONE"
-	done.custom_minimum_size = Vector2(120, 40)
-	done.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	done.pressed.connect(close)
-	UiSounds.click(done)
-	column.add_child(done)
+			first = row
+	MenuSheet.section(body, "UI.ASSIST.TITLE")
+	var note := MenuStyle.label("UI.ASSIST.NOTE", 26, MenuStyle.CREAM_SOFT)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(note)
+	for spec: Array in ROWS:
+		var key: StringName = spec[0]
+		var slider := MenuSheet.slider_row(
+			body,
+			spec[1],
+			Vector3(spec[2], spec[3], spec[4]),
+			settings.get(key),
+			func(value: float) -> void: _apply(key, value)
+		)
+		slider.name = String(key)
+		_sliders[key] = slider
+	var check := MenuSheet.row(body, "UI.ASSIST.OFFSCREEN", Callable())
+	check.name = "offscreen_indicator"
+	check.text = MenuSheet.on_off(settings.offscreen_indicator)
+	check.pressed.connect(
+		func() -> void:
+			_apply(&"offscreen_indicator", not settings.offscreen_indicator)
+			check.text = MenuSheet.on_off(settings.offscreen_indicator)
+	)
+	OptionsPage.footer(body, close, hub)
 	return first
 
 
-func _slider(parent: Container, spec: Array) -> HSlider:
-	var key: StringName = spec[0]
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
-	parent.add_child(row)
-	var label := Label.new()
-	label.text = spec[1]
-	label.custom_minimum_size.x = 260
-	label.add_theme_color_override("font_color", UiPalette.SEPIA)
-	row.add_child(label)
-	var slider := HSlider.new()
-	slider.name = String(key)
-	slider.min_value = spec[2]
-	slider.max_value = spec[3]
-	slider.step = spec[4]
-	slider.value = settings.get(key)
-	slider.custom_minimum_size.y = 32
-	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(slider)
-	var percent := Label.new()
-	percent.custom_minimum_size.x = 64
-	percent.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	percent.add_theme_color_override("font_color", UiPalette.GRAPHITE)
-	percent.text = _percent(slider.value)
-	row.add_child(percent)
-	slider.value_changed.connect(
-		func(value: float) -> void:
-			_apply(key, value)
-			percent.text = _percent(value)
-	)
-	return slider
-
-
-func _switch(parent: Container, key: StringName, text: String) -> void:
-	var check := CheckButton.new()
-	check.name = String(key)
-	check.text = text
-	check.button_pressed = settings.get(key)
-	for state: String in ["font_color", "font_focus_color", "font_hover_color"]:
-		check.add_theme_color_override(state, UiPalette.SEPIA)
-	for state: String in ["font_pressed_color", "font_hover_pressed_color"]:
-		check.add_theme_color_override(state, UiPalette.LIVING_INK)
-	check.toggled.connect(func(on: bool) -> void: _apply(key, on))
-	parent.add_child(check)
+## The comfort switches also set some of the sliders below.
+func _toggle_preset(key: StringName, row: Button) -> void:
+	presets.set(key, not presets.get(key))
+	presets.apply(settings)
+	presets.save()
+	row.text = MenuSheet.on_off(presets.get(key))
+	for name in _sliders:
+		_sliders[name].value = settings.get(name)
 
 
 func _apply(key: StringName, value: Variant) -> void:
 	settings.set(key, value)
 	if key == &"game_speed":
 		Engine.time_scale = settings.game_speed
-
-
-static func _percent(value: float) -> String:
-	return "%d%%" % roundi(value * 100.0)

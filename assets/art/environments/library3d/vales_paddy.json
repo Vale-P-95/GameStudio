@@ -1,0 +1,12 @@
+{
+ "family": "land_vales",
+ "tile_m": 3.0,
+ "depth_m": 0.12,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Risaia allagata: acqua turchese, lingue di limo, piantine di riso in file irregolari",
+ "px": 2048,
+ "normal_match": 0.76,
+ "normal_steepness": 0.61
+}

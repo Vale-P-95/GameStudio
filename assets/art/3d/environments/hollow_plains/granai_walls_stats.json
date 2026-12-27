@@ -1,0 +1,62 @@
+{
+ "granai_wattle": {
+  "triangoli": [
+   12172,
+   2971,
+   750
+  ],
+  "misure_m": [
+   3.27,
+   2.07,
+   1.18
+  ]
+ },
+ "granai_plaster_ruin": {
+  "triangoli": [
+   20120,
+   7358,
+   2782
+  ],
+  "misure_m": [
+   3.38,
+   2.53,
+   1.33
+  ]
+ },
+ "granai_plank_fence": {
+  "triangoli": [
+   8432,
+   2493,
+   666
+  ],
+  "misure_m": [
+   3.43,
+   2.47,
+   1.43
+  ]
+ },
+ "granai_plank_gate": {
+  "triangoli": [
+   17132,
+   6054,
+   1652
+  ],
+  "misure_m": [
+   3.35,
+   2.63,
+   1.67
+  ]
+ },
+ "granai_leanto_thatch": {
+  "triangoli": [
+   9024,
+   2346,
+   886
+  ],
+  "misure_m": [
+   3.68,
+   2.29,
+   2.24
+  ]
+ }
+}

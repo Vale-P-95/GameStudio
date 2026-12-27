@@ -1,7 +1,37 @@
 # ---------- The Floe: accampamento dei cacciatori sul ghiaccio (concept 10-floe-costa)
 # Osso, pelli scure cucite, legno scarso, neve azzurrata e ghiaccio celeste. Quota 0 = neve calpestata; il mare sta a -1,2 m sotto il bordo della banchisa.
 BONE, HIDES, FWOOD, ICE_T, ICE_M, ICE_D = '#D9CDB2', ('#7E5A40', '#6B4C38', '#8E6A4A', '#5C4436'), '#7A5238', '#D8EEFB', '#62BEE2', '#17628E'
-FSNOW = '#DCE8F4'; FROCK = ('#6E6660', '#7C7268', '#5E5A5C')
+FSNOW = '#DCE8F4'; FROCK = ('#3F465C', '#4B546C', '#333A50')
+SEPOLTI += ('floe_rock_tor', 'floe_serac_')   # coltre gia' chiusa da seal_snow: la fodera, tagliata sull'altra diagonale, ne bucava il dritto con triangoli bruni
+M_ROCK, M_ICE = 5, 6                                                                                # superfici "ardesia" e "ghiaccio": nel gioco hanno i materiali di Material Maker
+def slate(mb, f):
+    """Tutto quello che f() aggiunge diventa ardesia: nel colore dei vertici R = chiaro e scuro, G = neve."""
+    nf, nv = len(mb.f), len(mb.v); f(); C_ = mb.c[nv:]; mean = sum(sum(c) for c in C_)/max(1, 3*len(C_))
+    mb.c[nv:] = [(min(1.6, max(.35, sum(c)/3/max(.01, mean))), 0., 0.) for c in C_]; mb.m[nf:] = [M_ROCK]*(len(mb.m)-nf)
+def snow_blanket(mb, R, P_, thick, flip=False, edge=.50, sealed=False):
+    """Coltre di neve spessa posata sulle facce che guardano in su: bordo tondo che sporge di poco."""
+    NI, NJ = len(P_)-1, len(P_[0])-1
+    def tilt(i, j):                                                                                # media delle celle vicine: coltri larghe, non schegge sparse
+        a, b, c, d = max(0, i-1), min(NI, i+2), max(0, j-1), min(NJ, j+2); p, q, r, t = P_[a][c], P_[b][c], P_[b][d], P_[a][d]; n = (r-p).cross(t-q)
+        if n.length < 1e-7: return 0
+        m = (p+r)*.5; return (-n if flip else n).normalized().z+.14*n3((m.x*.55, m.y*.55, m.z*.55), 1.)
+    W_ = {(i, j): tilt(i, j) for i in range(NI) for j in range(NJ)}
+    near = lambda U, i, j: sum((i+a, j+b) in U for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    U = {q for q, v in W_.items() if v > edge}
+    U = {q for q in U if near(U, *q) >= 2}
+    for _ in range(2): U |= {q for q, v in W_.items() if v > edge-.22 and near(U, *q) >= 2}
+    if not U: return
+    V_, ix, cs = [], {}, []
+    def vert(i, j):
+        if (i, j) not in ix:
+            around = [(i-a, j-b) for a in (0, 1) for b in (0, 1) if 0 <= i-a < NI and 0 <= j-b < NJ]; w = sum(q in U for q in around)/max(1, len(around)); p = P_[i][j]
+            lift = .012+thick*(w**1.6)*(.75+.5*n3((p.x*1.3, p.y*1.3, p.z*1.3), 1.)); ix[(i, j)] = len(V_); V_.append(p+Vector((0, 0, lift))); k = .80+.24*w; cs.append((k*.97, k*1.0, min(1.14, k*1.07)))
+        return ix[(i, j)]
+    F = [tuple(vert(*q) for q in ((i, j), (i+1, j), (i+1, j+1), (i, j+1))) for i, j in sorted(U)]
+    if sealed: F = seal_snow(P_, V_, F, ix, cs)
+    if flip: F = [f[::-1] for f in F]
+    o = getattr(mb, 't', None); mb.t = None
+    mb.add(V_, F, [uv(PLASTER, tri_wave(v.x*.31), tri_wave(v.y*.31)) for v in V_], cs, smooth=True); mb.t = o
 def catmull(P_, n):
     P_ = [Vector(p) for p in P_]; Q = []
     for i in range(n+1):
@@ -34,7 +64,7 @@ def f_rocks(mb, R, P_, s=(.18, .34), cap=.6):
     """Pietre attorno a una base, una parte con il cappuccio di neve."""
     for x, y in P_:
         a = R.uniform(*s)
-        with tint(mb, R.choice(FROCK)), put(mb, x, y, 0, R.uniform(0, 180)): boulder(mb, R, (0, 0, -.03), (a*1.45, a*1.2, a), rough=.12)
+        with put(mb, x, y, 0, R.uniform(0, 180)): slate(mb, lambda: boulder(mb, R, (0, 0, -.03), (a*1.45, a*1.2, a), rough=.12))
         if R.random() < cap and C.lod < 2: snow_heap(mb, R, x, y, a*.60, a*.52, a*.42, 0, a*.62)
 def dead_grass(mb, R, x, y, k=9, s=1.):
     for _ in range(L3(k, k//2, 2)): blade(mb, R, (x+R.gauss(0, .10*s), y+R.gauss(0, .08*s), -.02), R.uniform(.16, .46)*s, L3(.02, .035, .08), R.uniform(.2, .9), R.uniform(0, 6.28), 1, R.uniform(.9, 1.15))
@@ -267,6 +297,25 @@ def floe_banner_post(R):
     if C.lod < 2: [cord(mb, [Vector((-.30+.09*i, 0, 3.24)), Vector((-.30+.09*i, .02, 3.0-.08*i))], .008) or bone(mb, R, [(-.30+.09*i, .02, 3.0-.08*i), (-.29+.09*i, 0, 2.90-.08*i), (-.30+.09*i, 0, 2.80-.08*i)], (.012, .018, .005)) for i in range(3)]
     f_rocks(mb, R, [(.30*math.cos(a), .30*math.sin(a)) for a in (.2, 1.4, 2.6, 3.7, 5.)], (.18, .28), .5); snow_strip(mb, R, lambda t: Vector((.55*math.cos(6.28*t), .5*math.sin(6.28*t), -.04)), 6, (.18, .32), .11); return mb, [((-.14, -.14, 0), (.14, .14, 3.5))]
 # ---- ghiaccio
+def seal_snow(P_, V_, F, ix, cs):
+    """Chiude la coltre sopra le rocce a guglie: la distende (le punte escono come roccia nuda), fa scendere l'orlo dentro la pietra e dove
+    un lembo resta rovesciato gli da' un dritto anche di la'. Aperta, il rovescio si vedrebbe bruno pieno per via del contorno.
+    Rende triangoli: dritto e rovescio devono essere tagliati sulla stessa diagonale."""
+    ties = {k: set() for k in range(len(V_))}
+    for f in F:
+        for a, b in zip(f, f[1:]+f[:1]): ties[a].add(b); ties[b].add(a)
+    for _ in range(3): V_[:] = [v.lerp(sum((V_[k] for k in ties[i]), Vector())/len(ties[i]), .55) for i, v in enumerate(V_)]
+    sides = [(a, b) for f in F for a, b in zip(f, f[1:]+f[:1])]; known = set(sides); hem = {}; mid = sum(V_, Vector())/len(V_)
+    at = {k: q for q, k in ix.items()}; T = [t for f in F for t in ((f[0], f[1], f[2]), (f[0], f[2], f[3]))]; skirt_ = []
+    for a, b in sides:
+        if (b, a) in known or C.lod == 2: continue
+        for k in (a, b):
+            if k not in hem:
+                q, p = V_[k], P_[at[k][0]][at[k][1]]; hem[k] = len(V_); cs.append(tuple(c*.86 for c in cs[k]))
+                V_.append(Vector((lerp(q.x, mid.x, .04), lerp(q.y, mid.y, .04), min(q.z, p.z)-.16)))
+        skirt_ += [(b, a, hem[a]), (b, hem[a], hem[b])]
+    def rise(t): n = (V_[t[1]]-V_[t[0]]).cross(V_[t[2]]-V_[t[0]]); return n.normalized().z if n.length > 1e-9 else 1
+    return T+skirt_+[t[::-1] for t in T if rise(t) < .06]
 def ice_add(mb, vs, F, k=None, zr=None):
     """Facce piane di ghiaccio: neve e celeste chiaro in alto, turchese a mezza altezza, blu in basso, con variazione per faccia."""
     z0, z1 = zr or (min(v.z for v in vs), max(v.z for v in vs)); T, M, D = hx(ICE_T), hx(ICE_M), hx(ICE_D); o = getattr(mb, 't', None); mb.t = None
@@ -274,7 +323,7 @@ def ice_add(mb, vs, F, k=None, zr=None):
         P_ = [vs[i] for i in f]; n = (P_[1]-P_[0]).cross(P_[2]-P_[0]); n = n.normalized() if n.length > 1e-9 else Vector((0, 0, 1)); e = (.90+.22*((q*37) % 11)/10)*(k[q] if k else 1); cs = []
         for p in P_:
             t = max(0, min(1, (p.z-z0)/max(.01, z1-z0))); c = [lerp(D[i], M[i], min(1, t*1.7)) if t < .59 else lerp(M[i], T[i], (t-.59)/.41) for i in range(3)]; c = [lerp(c[i], T[i], max(0, n.z)*.80) for i in range(3)]; cs.append(tuple(min(1.6, x*e) for x in c))
-        mb.add(P_, [tuple(range(len(P_)))], [uv(PLASTER, tri_wave((p.x+p.y)*.31+q*.17), tri_wave(p.z*.4+q*.11)) for p in P_], cs, smooth=False)
+        mb.add(P_, [tuple(range(len(P_)))], [uv(PLASTER, tri_wave((p.x+p.y)*.31+q*.17), tri_wave(p.z*.4+q*.11)) for p in P_], cs, M_ICE, smooth=False)
     mb.t = o
 def ice_spike(mb, R, p, h, r, lean=(0, 0), n=None, zr=None):
     """Cristallo sfaccettato: prisma irregolare che si stringe, punta scheggiata a sbieco."""
@@ -335,9 +384,9 @@ def crag(R, x0, x1, z0, z1, cell=(.95, 1.7), wrap_=0, edge=None, amp=.42):
             B.append((((dx/cell[0])**2+((z-sz)/cell[1])**2)**.5, o+kx*dx+kz*(z-sz), t))
         B.sort(key=lambda q: q[0]); return B[0][1], B[0][2], B[1][0]-B[0][0]
     return f
-def rock_grid(mb, R, P_, tone, snow_=.52, col='#716D70', flip=False, moss_=.10, fs=1., top=FSNOW, gl=(1.02, 1.05, 1.10)):
+def rock_grid(mb, R, P_, tone, snow_=.52, col='#716D70', flip=False, moss_=.10, fs=1., top=FSNOW, gl=(1.02, 1.05, 1.10), mat=None):
     """Griglia di punti P_[i][j] resa a facce piane: roccia a strati, neve dove la faccia guarda in su, un poco di muschio secco."""
-    c0, cs_, cm = hx(col), hx(top), hx('#6C6C46' if top == FSNOW else '#5C7034'); o = getattr(mb, 't', None); mb.t = None; NI, NJ = len(P_)-1, len(P_[0])-1
+    c0, cs_, cm = hx(col), hx(top), hx('#6C6C46' if top == FSNOW else '#5C7034'); mat = mat if mat is not None else (M_ICE if c0[2] > c0[0]*1.35 else M_ROCK); o = getattr(mb, 't', None); mb.t = None; NI, NJ = len(P_)-1, len(P_[0])-1
     def wide(i, j):                                                                                # normale media dei dintorni: la neve sta a chiazze sulle cenge larghe, non a schegge
         a, b, c, d = max(0, i-1), min(NI, i+2), max(0, j-1), min(NJ, j+2); n = (P_[b][c]-P_[a][c]+P_[b][d]-P_[a][d]).cross(P_[a][d]-P_[a][c]+P_[b][d]-P_[b][c]); return (-n if flip else n).normalized().z if n.length > 1e-7 else 0
     ss = lambda a, b, x: (lambda t: t*t*(3-2*t))(min(1, max(0, (x-a)/(b-a)))); W_ = []
@@ -353,8 +402,8 @@ def rock_grid(mb, R, P_, tone, snow_=.52, col='#716D70', flip=False, moss_=.10, 
                 if n.length < 1e-7: continue
                 n = n.normalized(); n, p, t = (-n, p[::-1], t[::-1]) if flip else (n, p, t); k0 = K[min(t)]; C_ = []
                 for k, v in zip(t, p):                                                             # bordo della neve e del muschio sfumato sui vertici
-                    ws, wm = W_[ix[k][0]][ix[k][1]]; ws *= min(1, max(0, (n.z+.10)*5)); rk = k0[0]*(.60+.40*min(1, K[k][1]*3.2))*(.86+.32*max(0, n.z)+.18*n.x)*(.90+.40*n3((v.x*1.9*fs, v.y*1.9*fs, v.z*.38*fs), 1.)+.20*n3((v.x*5.*fs, v.y*5.*fs, v.z*1.1*fs), 1.)); C_.append(tuple(min(1.6, lerp(lerp(a, m, wm)*rk, w*d, ws)) for a, m, w, d in zip(c0, cm, cs_, gl)))
-                mb.add(p, [(0, 1, 2)], [uv(PLASTER, tri_wave(v.x*.27+v.y*.2), tri_wave(v.z*.31)) for v in p], C_, smooth=False)
+                    ws, wm = W_[ix[k][0]][ix[k][1]]; ws *= min(1, max(0, (n.z+.10)*5)); rk = k0[0]*(.60+.40*min(1, K[k][1]*3.2))*(.86+.32*max(0, n.z)+.18*n.x)*(.90+.40*n3((v.x*1.9*fs, v.y*1.9*fs, v.z*.38*fs), 1.)+.20*n3((v.x*5.*fs, v.y*5.*fs, v.z*1.1*fs), 1.)); C_.append((min(1.6, rk), ws, wm) if mat == M_ROCK else tuple(min(1.6, lerp(lerp(a, m, wm)*rk, w*d, ws)) for a, m, w, d in zip(c0, cm, cs_, gl)))
+                mb.add(p, [(0, 1, 2)], [uv(PLASTER, tri_wave(v.x*.27+v.y*.2), tri_wave(v.z*.31)) for v in p], C_, mat, smooth=False)
     mb.t = o
 def icicles(mb, R, x0, x1, y, z, k):
     for _ in range(L3(k, k//2, 0)): ice_spike(mb, R, (R.uniform(x0, x1), y+R.uniform(-.06, .06), z), -R.uniform(.18, .75), R.uniform(.028, .062), n=4, zr=(z-.8, z+.05))
@@ -390,6 +439,14 @@ def cliff(kind):
         for x in [R.uniform(-2.6, 2.6) for _ in range(L3(6, 4, 0))]: k = round((x+3)/6*nx); icicles(mb, R, x-.30, x+.30, P_[k][nz].y-.18, H-.14, 5)
         for _ in range(L3(18, 7, 0)):                                                              # erba secca e radici corte nelle fessure alte
             i, j = R.randrange(1, nx), R.randrange(nz//3, nz-1); p = P_[i][j]; [blade(mb, R, (p.x+R.gauss(0, .09), p.y-.02, p.z), R.uniform(.16, .44), .026, R.uniform(.5, 1.4), R.uniform(3.6, 5.8), 1, 1.) for _ in range(L3(7, 4, 0))]
+        for x, z, s_ in {'a': ((-1.7, 2.3, 1.), (1.5, 4.6, .85)), 'b': ((.4, 3.1, .9),)}[kind]:                  # rinforzi dei cacciatori: trave e osso in croce, legati
+            yf = min(P_[round((x+dx+3)/6*nx)][round((z+dz+.3)/(H+.3)*nz)].y for dx in (-.6*s_, -.3*s_, 0, .3*s_, .6*s_) for dz in (-.5*s_, 0, .5*s_))-.11
+            with tint(mb, '#9A8870'): log(mb, R, (x-.72*s_, yf, z-.50*s_), (x+.72*s_, yf+.03, z+.46*s_), .10*s_, .085*s_, wob=.16)
+            bone(mb, R, [(x-.60*s_, yf-.10, z+.52*s_), (x, yf-.15, z), (x+.62*s_, yf-.10, z-.50*s_)], (.095*s_, .070*s_, .10*s_))
+            for ex in (-1, 1): bone(mb, R, [(x+ex*.62*s_, yf-.10, z-ex*.50*s_), (x+ex*.74*s_, yf-.11, z-ex*.60*s_)], (.11*s_, .075*s_))
+            if C.lod < 2:
+                for k in range(L3(5, 2, 0)): q = (k-2)*.045*s_; cord(mb, [Vector((x-.17*s_+q, yf-.14, z+.14*s_+q)), Vector((x+q, yf-.27*s_, z+q)), Vector((x+.17*s_+q, yf-.14, z-.14*s_+q))], .017*s_, '#5A4434')
+                fringe(mb, R, lambda t, x=x, z=z, yf=yf, s_=s_: (Vector((x+(t-.5)*.34*s_, yf-.20, z-.10*s_)), Vector((0, -1, 0))), 3, .13*s_, .34*s_, ('#B8AC98', '#8E8270', '#6E6256'))
         snow_strip(mb, R, lambda t: Vector((lerp(-2.7, 2.7, t), P_[round((lerp(-2.7, 2.7, t)+3)/6*nx)][0].y-.12, -.06)), 9, (.40, .85), .42); f_rocks(mb, R, [(x, -1.0-R.uniform(0, .7)) for x in [R.uniform(-2.5, 2.5) for _ in range(5)]], (.22, .50), .7)
         return mb, [((-3, -.15, -.3), (3, 1.4, 2.5)), ((-3, .25, 2.5), (3, 2.0, 5.2)), ((-3, .75, 5.2), (3, 4.0, H))]
     return go
@@ -438,13 +495,13 @@ def ice_cave(R):
     def icol(p, q): d = p.y/D; t = max(0, min(1, p.z/ah)); c = [lerp(lerp(B_[i], G_[i], min(1, d*3)), D_[i], max(0, d-.30)/.70*(.35+.65*t)) for i in range(3)]; g = 1.+.9*max(0, 1-t*2.2)*d; return tuple(min(1.7, x*g*(.80+.42*((q*29) % 13)/12)) for x in c)
     F = [(j*m+i, (j+1)*m+i, (j+1)*m+i+1, j*m+i+1) for j in range(nD) for i in range(nA)]
     for q, f in enumerate(F):
-        for tri in ((f[0], f[1], f[2]), (f[0], f[2], f[3])): P_ = [V_[i] for i in tri]; q_ = q*2+(tri[1] == f[2]); mb.add(P_, [(0, 1, 2)], [uv(PLASTER, tri_wave(p.x*.3+p.y*.2), tri_wave(p.z*.3)) for p in P_], [icol(p, q_) for p in P_], smooth=False)
-    e = nD*m; c = Vector((0, D+.5, -.12)); [mb.add([V_[e+i+1], V_[e+i], c], [(0, 1, 2)], [uv(PLASTER, .3, .3)]*3, [icol(V_[e+i+1], i), icol(V_[e+i], i), (.35, 1.1, 1.4)], smooth=False) for i in range(nA)]
+        for tri in ((f[0], f[1], f[2]), (f[0], f[2], f[3])): P_ = [V_[i] for i in tri]; q_ = q*2+(tri[1] == f[2]); mb.add(P_, [(0, 1, 2)], [uv(PLASTER, tri_wave(p.x*.3+p.y*.2), tri_wave(p.z*.3)) for p in P_], [icol(p, q_) for p in P_], M_ICE, smooth=False)
+    e = nD*m; c = Vector((0, D+.5, -.12)); [mb.add([V_[e+i+1], V_[e+i], c], [(0, 1, 2)], [uv(PLASTER, .3, .3)]*3, [icol(V_[e+i+1], i), icol(V_[e+i], i), (.35, 1.1, 1.4)], M_ICE, smooth=False) for i in range(nA)]
     for i in range(L3(26, 13, 4)):                                                                 # fondo: due file di cristalli contro la parete
         x = lerp(-2.5, 2.5, (i+R.random())/L3(26, 13, 4)); ice_spike(mb, R, (x, D-.05-R.uniform(0, 1.0), 0), R.uniform(1.0, 3.4)*(1-.10*x*x), R.uniform(.24, .50), (R.uniform(-.12, .12), -.10), zr=(-1.2, 3.6))
     n2 = L3(9, 5, 3); vs = [Vector((lerp(-aw-.2, aw+.2, i/n2)*(1-.28*(j/n2)**1.5), lerp(-1.2, D+.3, j/n2), .03+.10*n3((i*.9, j*.9, 5), 1.)*(j > 0))) for j in range(n2+1) for i in range(n2+1)]   # pavimento gelato
     for j in range(n2):
-        for i in range(n2): q = j*(n2+1)+i; P_ = [vs[k] for k in (q, q+1, q+n2+2, q+n2+1)]; mb.add(P_, [(0, 1, 2, 3)], [uv(PLASTER, .2+.6*(k in (1, 2)), .2+.6*(k > 1)) for k in range(4)], [tuple(x*(.86+.3*((q*7) % 5)/4) for x in (lerp(.62, .10, j/n2), lerp(.86, .62, j/n2), lerp(1.0, .86, j/n2)))]*4, smooth=False)
+        for i in range(n2): q = j*(n2+1)+i; P_ = [vs[k] for k in (q, q+1, q+n2+2, q+n2+1)]; mb.add(P_, [(0, 1, 2, 3)], [uv(PLASTER, .2+.6*(k in (1, 2)), .2+.6*(k > 1)) for k in range(4)], [tuple(x*(.86+.3*((q*7) % 5)/4) for x in (lerp(.62, .10, j/n2), lerp(.86, .62, j/n2), lerp(1.0, .86, j/n2)))]*4, M_ICE, smooth=False)
     mb.t = o
     for i in range(L3(38, 22, 9)):                                                                 # ghiera di cristalli attorno alla bocca, puntati verso l'interno e in avanti
         u = (i+R.uniform(.1, .9))/L3(38, 22, 9); p = arch(u, 0); d = Vector((p.x, 0, p.z-1.6)).normalized(); h = R.uniform(.55, 1.35); r = R.uniform(.16, .34); a = math.degrees(math.atan2(d.x, d.z))+R.uniform(-22, 22)
@@ -470,7 +527,7 @@ def ice_cave(R):
     for _ in range(L3(26, 10, 2)): p = rocky(R.uniform(.12, .88), R.uniform(.35, .95)); [blade(mb, R, (p.x+R.gauss(0, .25), p.y-.18, p.z), R.uniform(.2, .55), L3(.03, .05, .1), R.uniform(.4, 1.2), R.uniform(0, 6.28), 1, 1.) for _ in range(L3(8, 4, 2))]
     for sg in (-1, 1): 
         for x, y, s_ in ((4.6, -.9, .85), (5.6, -1.1, 1.05), (6.7, -.7, .9), (4.1, -1.6, .42), (6.1, -1.9, .5)):
-            with tint(mb, R.choice(FROCK)), put(mb, sg*x, y, 0, R.uniform(0, 180)): boulder(mb, R, (0, 0, -.1), (s_*2., s_*1.6, s_*1.5), rough=.15)
+            with put(mb, sg*x, y, 0, R.uniform(0, 180)): slate(mb, lambda: boulder(mb, R, (0, 0, -.1), (s_*2., s_*1.6, s_*1.5), rough=.15))
             snow_heap(mb, R, sg*x, y, s_*.86, s_*.70, s_*.50, 0, s_*.98)
     [ice_spike(mb, R, (sg*x, y, 0), h, r, (sg*.15, -.12)) for sg, x, y, h, r in ((1, 3.6, -1.3, 1.9, .50), (1, 4.4, -1.8, 1.1, .36), (-1, 3.7, -1.2, 1.5, .44), (-1, 3.2, -1.9, .7, .28), (1, 3.0, -2.0, .6, .25))]
     blade(mb, R, (4.2, -1.2, -.05), .3, .02, .4, 0, 1, 1.); k = 14; C_ = [arch(i/k, d) for d in (0, .5, 1) for i in range(k+1)]; Fc = [(j*(k+1)+i, j*(k+1)+i+1, (j+1)*(k+1)+i+1, (j+1)*(k+1)+i) for j in range(2) for i in range(k)]; Fc += [(2*(k+1)+i, 2*(k+1)+i+1, len(C_)) for i in range(k)]
@@ -534,7 +591,7 @@ def cliff_stairs(R):
     V = [(sg*x, y, z) for y, x1, x2, h in ((-.5, 1.75, 2.2, 0.), (5.5, 1.75, 3.7, 3.3), (12.5, 1.75, 5.3, 7.4)) for sg, x, z in ((-1, x2, -.3), (-1, x1, h), (1, x1, h), (1, x2, -.3))]
     F = [(j*4+i+1, j*4+i, (j+1)*4+i, (j+1)*4+i+1)[::-1] for j in range(2) for i in range(3)]; F = [F[k] for k in (0, 2, 3, 5)]+[(0, 1, 2, 3)[::-1]]
     return mb, [('mesh', V, F), ((-1.75, 0, -.4), (1.75, L+.34, 0), 0., 7.4), ((-1.75, L+.34, 6.6), (1.75, L+.9, 7.4))]
-def height_mass(mb, R, W, D, H, sd, n, ridge, col, snow_, moss_, amp, base=-.4, pw=1.25, peaks=((0, 0, 1.),), **kw):
+def height_mass(mb, R, W, D, H, sd, n, ridge, col, snow_, moss_, amp, base=-.4, pw=1.25, peaks=((0, 0, 1.),), sealed=False, **kw):
     """Massa di roccia, neve o ghiaccio su pianta ovale W x D, alta H: creste, spalle e canaloni; il bordo scende a base."""
     q = L3(n, n//2, n//4); cr = crag(R, -W/2, W/2, -D/2, D/2, (W/11, D/9), amp=amp); P_, T_ = [], []
     def pt(i, j):
@@ -544,7 +601,7 @@ def height_mass(mb, R, W, D, H, sd, n, ridge, col, snow_, moss_, amp, base=-.4, 
         return Vector((x+s_*n3((a*6, b*6, sd+5), 1.), y+s_*n3((a*6, b*6, sd+8), 1.), max(base, z))), (t, g)
     for i in range(q+1):
         c_ = [pt(i, j) for j in range(q+1)]; P_.append([a for a, _ in c_]); T_.append([b for _, b in c_])
-    rock_grid(mb, R, P_, T_, snow_, col, False, moss_, min(1, 14/W), **kw); return P_
+    rock_grid(mb, R, P_, T_, snow_, col, False, moss_, min(1, 14/W), **kw); snow_blanket(mb, R, P_, min(.9, .075*H+.08), edge=.46 if W < 40 else .42, sealed=sealed); return P_
 def mass_mesh(P_, k):
     I = list(range(0, len(P_)-1, k))+[len(P_)-1]; n = len(I); V = [tuple(P_[i][j]) for i in I for j in I]; return ('mesh', V, [(a*n+b, (a+1)*n+b, (a+1)*n+b+1, a*n+b+1) for a in range(n-1) for b in range(n-1)])
 def snow_hill(R):
@@ -568,7 +625,8 @@ def snow_rock(kind):
     def go(R):
         """Scoglio spaccato e innevato con erba secca. a = 3,4 x 2,8 m, alto 1,9; b = basso e largo, alto 0,8."""
         mb = MB(); W, D, H, sd, pk = (3.5, 2.9, 2.3, 4.2, ((-.12, .1, 1.), (.45, -.15, .62), (-.55, -.3, .45))) if kind == 'a' else (2.6, 1.9, 1.0, 9.3, ((-.3, .05, 1.), (.42, -.1, .72)))
-        P_ = height_mass(mb, R, W, D, H, sd, 38, .34, '#77706C', .80, .14, .30 if kind == 'a' else .17, -.25, .62, pk); rock_tufts(mb, R, P_, 12)
+        P_ = height_mass(mb, R, W, D, H, sd, 38, .34, '#77706C', .80, .14, .30 if kind == 'a' else .17, -.25, .62, pk, sealed=True); rock_tufts(mb, R, P_, 12)
+        for a, h_ in ((-1.25, .95), (-.95, .55), (2.2, .75), (.9, .5)): ice_spike(mb, R, (W*.50*math.cos(a), D*.50*math.sin(a), -.08), h_*(1 if kind == 'a' else .65), h_*.34, (math.cos(a)*.45, math.sin(a)*.45), zr=(-.3, h_*1.2))
         f_rocks(mb, R, [(W*.56*math.cos(a), D*.56*math.sin(a)) for a in (-.6, -1.9, .5, 2.8)], (.20, .46), .5); snow_strip(mb, R, lambda t: Vector((W*.50*math.cos(6.28*t), D*.50*math.sin(6.28*t), -.06)), 11, (.30, .60), .16)
         [dead_grass(mb, R, x*W*.55, y*D*.55, 14, 1.2) for x, y in ((.8, -.6), (-.85, -.5), (.2, -1.))]; return mb, [mass_mesh(P_, L3(5, 3, 2))]
     return go
@@ -609,7 +667,7 @@ def serac(kind):
     def go(R):
         """Torri di ghiaccio azzurro coperte di neve. a = gruppo di 6,4 x 5,2 m, alto 5,6; b = gradino lungo 9,4 x 3,8 m, alto 2,5."""
         mb = MB(); a_ = kind == 'a'; W, D, H, sd, pk = (6.6, 5.4, 6.4, 5.1, ((-.25, .05, 1.), (.36, -.12, .72), (.05, .45, .56))) if a_ else (9.6, 4.0, 3.0, 2.7, ((-.5, 0, 1.), (0, .1, .86), (.5, -.05, .96)))
-        P_ = height_mass(mb, R, W, D, H, sd, 52, .30, '#69B2DA', .70, -2, .44 if a_ else .34, -.4, .34 if a_ else .26, pk)
+        P_ = height_mass(mb, R, W, D, H, sd, 52, .30, '#69B2DA', .70, -2, .44 if a_ else .34, -.4, .34 if a_ else .26, pk, sealed=True)
         for i in range(L3(15, 8, 2)): a = 6.28*(i+R.random()*.7)/L3(15, 8, 2); ice_spike(mb, R, (math.cos(a)*W*.50, math.sin(a)*D*.50, -.05), R.uniform(.35, 1.5 if a_ else .9), R.uniform(.18, .42), (math.cos(a)*.22, math.sin(a)*.22))
         for i in range(L3(6, 4, 0)): a = R.uniform(0, 6.28); ice_slab(mb, R, math.cos(a)*(W/2+.5), math.sin(a)*(D/2+.5), R.uniform(.5, 1.0), R.uniform(.35, .7), R.uniform(.15, .45), .5, R.uniform(0, 180), R.uniform(-16, 16))
         snow_strip(mb, R, lambda t: Vector((W*.50*math.cos(6.28*t), D*.52*math.sin(6.28*t), -.06)), 15, (.40, .85), .26); return mb, [mass_mesh(P_, L3(5, 3, 2))]
@@ -621,7 +679,15 @@ def ice_arch(R):
         a, g = math.pi*u, 2*math.pi*v; r = lerp(1.85, .80, math.sin(a)**.8); c = Vector((-math.cos(a)*4.6, .5*math.sin(a*2), math.sin(a)**.85*5.5-.4)); out = Vector((-math.cos(a), 0, math.sin(a)*.9+.02)).normalized()
         q = 1+.34*n3((c.x*.55+math.cos(g)*1.1, c.z*.55, math.sin(g)*1.1+3), 1.)+.34*round(4*n3((c.x*1.0+math.cos(g)*1.7, c.z*.8, math.sin(g)*1.9+7), 1.))/4+.20*abs(n3((c.x*2.3+math.cos(g)*2.6, c.z*1.1, math.sin(g)*2.8), 1.)); return c+(out*math.cos(g)+Vector((0, 1.25, 0))*math.sin(g))*r*q
     P_ = [[pt(i/nU, (j % nV)/nV) for j in range(nV+1)] for i in range(nU+1)]; T_ = [[(1.0+.50*n3((p.x*.8, p.y*.8, p.z*.5), 1.)+.22*max(0, 1-p.z/3), .4) for p in c_] for c_ in P_]; m = P_[nU//2]; e = (P_[nU//2+1][0]-m[0]).cross(m[1]-m[0]).z
-    rock_grid(mb, R, P_, T_, .34, '#7CC6E6', e < 0, -2)
+    rock_grid(mb, R, P_, T_, .62, '#7CC6E6', e < 0, -2, mat=M_ICE); snow_blanket(mb, R, P_, .24, e < 0, .62)
+    for i in range(L3(46, 24, 0)):                                                                 # cristalli che escono dalla volta, coricati lungo l'arco
+        u, v = (i+R.random())/L3(46, 24, 1), R.choice((R.uniform(.55, .95), R.uniform(.05, .45)))*1.; u = min(.97, max(.03, u)); p = pt(u, v); c = pt(u, v+.5).lerp(p, .5); d = (p-c).normalized(); h = R.uniform(.45, 1.25)
+        tang = (pt(min(1, u+.03), v)-pt(max(0, u-.03), v)).normalized()*(1 if u < .5 else -1); ax = (d*.55+tang*.8).normalized()
+        ice_spike(mb, R, p-d*.30, h*max(.35, ax.z) if ax.z > .25 else h*.45, R.uniform(.20, .40), (ax.x/max(.45, ax.z), ax.y/max(.45, ax.z)), zr=(p.z-1.1, p.z+.9))
+    for sg in (-1, 1):                                                                             # blocchi di ardesia ai piedi, con il loro cappello di neve
+        for x, y, s_ in ((5.9, -1.1, 1.15), (4.2, -1.55, .70), (6.3, .9, .95), (3.9, 1.4, .55)):
+            with put(mb, sg*x, y, 0, R.uniform(0, 180)): slate(mb, lambda: boulder(mb, R, (0, 0, -.1), (s_*1.5, s_*1.15, s_*1.2), rough=.17))
+            snow_heap(mb, R, sg*x, y, s_*.66, s_*.52, s_*.34, 0, s_*.82)
     for i in range(L3(22, 10, 3)):                                                                 # ghiaccioli sotto la volta
         p = pt(R.uniform(.24, .76), .5+R.uniform(-.10, .10))
         with put(mb, p.x, p.y, p.z+.12, 0, 180): ice_spike(mb, R, (0, 0, 0), R.uniform(.35, 1.15), R.uniform(.06, .14), n=5, zr=(-.5, 1.1))
@@ -632,7 +698,8 @@ def ice_arch(R):
     return mb, [('mesh', [tuple(P_[i][j]) for i in I for j in J], [(a*k+b, (a+1)*k+b, (a+1)*k+b+1, a*k+b+1) for a in range(len(I)-1) for b in range(k-1)])]
 def rock_tor(R):
     """Torrione di roccia spaccata con cenge di neve, 7,4 x 5,8 m, alto 5,6: spezza i pendii del piano alto."""
-    mb = MB(); W, D = 7.6, 6.0; P_ = height_mass(mb, R, W, D, 6.6, 6.9, 54, .40, '#77706C', .74, .12, .62, -.6, .40, ((-.22, .10, 1.), (.40, -.18, .66), (.02, -.52, .46))); rock_tufts(mb, R, P_, 26)
+    mb = MB(); W, D = 7.6, 6.0; P_ = height_mass(mb, R, W, D, 6.6, 6.9, 54, .40, '#77706C', .74, .12, .62, -.6, .40, ((-.22, .10, 1.), (.40, -.18, .66), (.02, -.52, .46)), sealed=True); rock_tufts(mb, R, P_, 26)
+    for a, h_ in ((-.9, 2.6), (-.7, 1.5), (-1.15, 1.2), (2.3, 1.9), (2.55, 1.0), (.25, 1.3)): ice_spike(mb, R, (W*.47*math.cos(a), D*.47*math.sin(a), -.1), h_*R.uniform(.85, 1.15), h_*.20, (math.cos(a)*.38, math.sin(a)*.38), zr=(-.4, h_*1.1))
     f_rocks(mb, R, [(W*.54*math.cos(a), D*.54*math.sin(a)) for a in (-.4, -1.2, -2.2, .7, 1.7, 2.8)], (.35, .85), .7); snow_strip(mb, R, lambda t: Vector((W*.50*math.cos(6.28*t), D*.50*math.sin(6.28*t), -.06)), 15, (.45, .95), .28)
     return mb, [mass_mesh(P_, L3(5, 3, 2))]
 FLOE = {"floe_whale_bones": whale_bones, "floe_serac_a": serac('a'), "floe_serac_b": serac('b'), "floe_ice_arch": ice_arch, "floe_rock_tor": rock_tor,

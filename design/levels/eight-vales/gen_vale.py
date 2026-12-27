@@ -16,8 +16,8 @@ POOL_Y, SHELF_Y, TOP_Y, BRIDGE_Y = 40.0, 47.8, 66.0, 53.2
 STEP_RISE, STEP_RUN = 1.2, 3.6              # mountain_path_steps
 STAIR_RISE, STAIR_RUN = 3.25, 7.8           # mountain_stairs
 
-LOWER_FALL = dict(u=-2.0, lip=30.0, top=SHELF_Y, foot=POOL_Y, width=5.4)
-UPPER_FALL = dict(u=-2.0, lip=52.0, top=TOP_Y - 0.5, foot=SHELF_Y, width=4.6)
+LOWER_FALL = dict(u=-2.0, lip=30.0, top=SHELF_Y, foot=POOL_Y, width=5.4, throw=2.2)
+UPPER_FALL = dict(u=-2.0, lip=52.0, top=TOP_Y - 0.5, foot=SHELF_Y, width=4.6, throw=3.0)
 POOL = dict(c=(-2.0, 14.5), a=12.5, b=13.5)
 BRIDGE_SIZE = 1.35                          # il ponte vermiglio domina la gola: 19 m, come nella tavola
 BRIDGE = ((-11.45, 38.0), (7.45, 38.0))
@@ -52,14 +52,14 @@ ROAD_IN = [(-46, -103), (-36, -78), (-27, -48), (-20, -24), (-13.6, -6), (-9.4, 
 FORD = [(-7.4, 2.8), (-5.2, 2.2), (-2.9, 2.9), (-0.6, 2.1), (1.7, 2.8), (4.0, 2.3), (6.2, 3.0), (8.4, 2.7)]
 OUTFLOW = [(-1.0, 1.0), (-3, -18), (6, -48), (-4, -78), (0, -103)]
 # torrente del pianoro, in coordinate della mappa, da sotto il borgo alla cascata alta: (x, z, quota del letto)
-RIVER = [(-0.5, 2.0, 71.6), (-6, 14, 70.0), (-2, 26, 69.0), (1.5, 38, 68.2), (-4, 52, 67.2), (1, 66, 66.4), (0.5, 82, 65.6), (-2, 98, 65.2)]
+RIVER = [(-2.2, 2.4, 71.6), (-6, 14, 70.0), (-2, 26, 69.0), (1.5, 38, 68.2), (-4, 52, 67.2), (1, 66, 66.4), (0.5, 82, 65.6), (-2, 98, 65.2)]
 RIVER_HALF = 2.4
 VALE_PATH = [(-12, 66), (-14, 56), (-12, 46), (-6.5, 40.0), (-3.6, 38.86), (6, 36.2), (10.5, 28), (10.0, 18), (8.5, 9.5)]
 VALE_BRIDGE = ((1.3, 37.5), 15.5, 1.5)       # centro, rotazione, misura: scavalca il torrente da riva a riva
 GROVE = 250                                 # ciuffi di bambu' e aceri sui versanti della gola
-EDGE = [(256, 90), (170, 74), (130, 62), (90, 52), (55, 45), (25, 38), (0, 34), (-14, 34.5), (-30, 36), (-44, 35), (-60, 32), (-78, 21), (-95, 22), (-125, 38), (-170, 70), (-256, 110)]   # ciglio a est: (z, x)
+EDGE = [(256, 90), (170, 74), (130, 62), (90, 52), (55, 45), (25, 38), (0, 34), (-14, 34.5), (-30, 36), (-44, 35), (-60, 30), (-78, 20), (-95, 22), (-125, 36), (-142, 16), (-162, 4), (-184, 30), (-206, 90), (-256, 100)]   # ciglio a est: (z, x)
 # prato e boschi ai lati: quota per z, da nord a sud
-SIDE = [(-256, 150), (-200, 152), (-150, 134), (-110, 116), (-80, 101), (-40, 90), (-10, 78), (8, 73), (40, 69.5), (65, 67.5), (100, 68), (125, 65), (150, 57), (175, 50), (205, 47), (256, 45)]
+SIDE = [(-256, 92), (-215, 95), (-180, 108), (-150, 118), (-110, 116), (-80, 101), (-40, 90), (-10, 78), (8, 73), (40, 69.5), (65, 67.5), (100, 68), (125, 65), (150, 57), (175, 50), (205, 47), (256, 45)]
 WEST = [(-256, 60), (-90, 34), (-40, 30), (0, 52), (60, 66), (110, 44), (160, 56), (256, 80)]     # dove comincia il versante: (z, -x)
 RICE = dict(box=(-62.0, -10.0, -4.0, 62.0), step=0.9)       # ventaglio di risaie a ovest del torrente
 
@@ -358,7 +358,8 @@ def objects():
         put("mountain_" + kind, (x, z), rng.uniform(0, 360), None, rng.uniform(low, high), "vale")
     put("mountain_banners", (32.0, 40.0), 80, None, 1.0, "vale")
     put("bench", (30.0, 42.0), 90, None, 1.0, "vale")
-    return out
+    # Il masso della riva est a (11.8, 130.8) sporgeva nel vuoto con tre sassi sospesi.
+    return [o for o in out if not (o["k"] == "mountain_gorge_rock_a" and math.dist((o["x"], o["z"]), (11.8, 130.8)) < 0.5)]
 
 
 def rice_curves(want, flat, inner=0.0, space=1.2, shortest=3.0):

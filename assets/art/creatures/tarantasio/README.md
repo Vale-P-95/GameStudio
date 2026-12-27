@@ -26,6 +26,9 @@ Sorgenti (`.blend`, tavola, base grezza, texture separate) in `/mnt/project-file
 
 `Idle`, `Walk`, `Run`, `Hit`, `Yield`, `Roar`, `Attack` e una clip per ogni attacco, con il nome del suo `AttackData.id`: `t_reed_lunge`, `t_bite_pair`, `t_tail_slap`, `t_fever_breath`, `t_fog_lunge`, `t_shore_slam`, `t_tail_sweep`, `t_beach_charge`.
 La coreografia è in `tools/creature_pipeline/animazione/clip_tarantasio.py`; i tempi ripetono i file `src/resources/attacks/t_*.tres`: se cambiano, vanno riesportate.
+Per riscrivere solo le animazioni, senza Blender e senza toccare pelle e texture: `tools/creature_pipeline/animazione/applica_clip.py`
+(una volta su `tarantasio_rigged.glb` e una su `tarantasio_tired.glb`). Collo, tronco e coda hanno un'onda che corre dalla testa alla punta
+(`serpeggio`) e un contraccolpo smorzato dopo gli impatti (`frustata`).
 
 ## In gioco
 

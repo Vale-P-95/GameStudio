@@ -1,0 +1,109 @@
+== A. scena intera, soglia 0,5 (raggi esatti), percento di area; celle da 1,5 m ==
+elevazione 11: ombra vera 58.0% dell'area (suolo 49.1, case 5.6, chiome 8.9, tronchi 0.9)
+  com'e'                               ombra falsa  2.05  ombra persa  2.83  errore medio contro sole a disco 0.053
+  solo penombra corretta               ombra falsa  2.07  ombra persa  2.76  errore medio contro sole a disco 0.053
+  solo filtro dopo il confronto        ombra falsa  1.86  ombra persa  2.76  errore medio contro sole a disco 0.052
+  solo tronchi fuori dalla chioma      ombra falsa  1.79  ombra persa  2.90  errore medio contro sole a disco 0.051
+  solo scarto 0,10 invece di 0,35      ombra falsa  2.13  ombra persa  2.25  errore medio contro sole a disco 0.049
+  solo solidi dal texel vicino         ombra falsa  2.38  ombra persa  2.56  errore medio contro sole a disco 0.053
+  tutte tranne scarto e texel vicino   ombra falsa  1.65  ombra persa  2.83  errore medio contro sole a disco 0.052
+elevazione 25: ombra vera 19.5% dell'area (suolo 12.2, case 2.5, chiome 5.0, tronchi 0.4)
+  com'e'                               ombra falsa  2.14  ombra persa  0.94
+  solo penombra corretta               ombra falsa  2.22  ombra persa  0.84
+  solo filtro dopo il confronto        ombra falsa  1.92  ombra persa  0.86
+  solo tronchi fuori dalla chioma      ombra falsa  1.88  ombra persa  0.94
+  solo scarto 0,10 invece di 0,35      ombra falsa  2.08  ombra persa  0.56
+  solo solidi dal texel vicino         ombra falsa  2.26  ombra persa  0.69
+  tutte tranne scarto e texel vicino   ombra falsa  1.69  ombra persa  0.86
+elevazione 62: ombra vera 3.9% dell'area (suolo 0.0, case 0.6, chiome 3.4, tronchi 0.1)
+  com'e'                               ombra falsa  0.83  ombra persa  0.31
+  solo penombra corretta               ombra falsa  0.87  ombra persa  0.29
+  solo filtro dopo il confronto        ombra falsa  0.64  ombra persa  0.52
+  solo tronchi fuori dalla chioma      ombra falsa  0.82  ombra persa  0.31
+  solo scarto 0,10 invece di 0,35      ombra falsa  0.84  ombra persa  0.38
+  solo solidi dal texel vicino         ombra falsa  0.97  ombra persa  0.20
+  tutte tranne scarto e texel vicino   ombra falsa  0.64  ombra persa  0.51
+[17.3 s]
+
+== A2. ombra falsa/persa per tipo di oggetto a 11 gradi (altri tolti) ==
+  solo suolo           vera 49.22%  falsa  0.02  persa  2.39  rapporto area 0.95
+  solo case, piano     vera  5.47%  falsa  1.21  persa  0.40  rapporto area 1.15
+  solo alberi, piano   vera  9.26%  falsa  3.49  persa  0.67  rapporto area 1.30
+
+== B. penombra: bordo dell'ombra di un muro lungo alto H, terreno piano, 11 gradi ==
+  H=6 m, distanza 31 m; sole vero: fascia 1.3 m
+    com'e'                   salto massimo su 1,5 m 0.59, fascia  3.0 m, attraversamenti di 0,5 a [2.6] m; luce a -8,-6..+8 m [1.0, 1.0, 1.0, 1.0, 1.0, 0.72, 0.02, 0.0, 0.0]
+    penombra corretta        salto massimo su 1,5 m 0.59, fascia  3.0 m, attraversamenti di 0,5 a [2.6] m; luce a -8,-6..+8 m [1.0, 1.0, 1.0, 1.0, 1.0, 0.72, 0.02, 0.0, 0.0]
+    penombra + texel vicino  salto massimo su 1,5 m 0.59, fascia  3.0 m, attraversamenti di 0,5 a [2.6] m; luce a -8,-6..+8 m [1.0, 1.0, 1.0, 1.0, 1.0, 0.72, 0.02, 0.0, 0.0]
+  H=20 m, distanza 103 m; sole vero: fascia 4.5 m
+    com'e'                   salto massimo su 1,5 m 0.30, fascia  8.0 m, attraversamenti di 0,5 a [3.0] m; luce a -8,-6..+8 m [1.0, 1.0, 1.0, 1.0, 0.78, 0.69, 0.29, 0.18, 0.01]
+    penombra corretta        salto massimo su 1,5 m 0.30, fascia 10.7 m, attraversamenti di 0,5 a [3.0] m; luce a -8,-6..+8 m [1.0, 1.0, 1.0, 0.95, 0.77, 0.69, 0.29, 0.18, 0.01]
+    penombra + texel vicino  salto massimo su 1,5 m 0.30, fascia 10.7 m, attraversamenti di 0,5 a [1.5] m; luce a -8,-6..+8 m [1.0, 1.0, 0.95, 0.85, 0.75, 0.39, 0.18, 0.02, 0.0]
+  H=60 m, distanza 309 m; sole vero: fascia 13.6 m
+    com'e'                   salto massimo su 1,5 m 0.38, fascia  2.4 m, attraversamenti di 0,5 a [] m; luce a -8,-6..+8 m [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    penombra corretta        salto massimo su 1,5 m 0.38, fascia  2.4 m, attraversamenti di 0,5 a [] m; luce a -8,-6..+8 m [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    penombra + texel vicino  salto massimo su 1,5 m 0.28, fascia 30.4 m, attraversamenti di 0,5 a [-4.2] m; luce a -8,-6..+8 m [0.76, 0.76, 0.47, 0.47, 0.47, 0.46, 0.19, 0.19, 0.19]
+  blocco spesso 45 m, H=60 (toglie l'effetto del muro sottile): luce appena fuori dal bordo e salto fra celle vicine
+    com'e'                   salto 0.53 (luce 1.00 -> 0.47)
+    penombra corretta        salto 0.29 (luce 0.76 -> 0.47)
+    penombra + texel vicino  salto 0.29 (luce 0.76 -> 0.47)
+  parte dell'ombra persa per muri sottili (10 m .. bordo - 5 m):
+    spesso 1.5 m, H=20: persa 22.4%  col texel vicino  0.0%
+    spesso 1.5 m, H=40: persa 24.6%  col texel vicino  0.0%
+    spesso 1.5 m, H=60: persa 26.7%  col texel vicino  0.0%
+    spesso 3.0 m, H=20: persa 10.3%  col texel vicino  0.0%
+    spesso 3.0 m, H=40: persa 24.6%  col texel vicino  0.0%
+    spesso 3.0 m, H=60: persa 26.7%  col texel vicino  0.0%
+    spesso 4.5 m, H=20: persa  0.0%  col texel vicino  0.0%
+    spesso 4.5 m, H=40: persa 13.5%  col texel vicino  0.0%
+    spesso 4.5 m, H=60: persa 24.1%  col texel vicino  0.0%
+    spesso 6.0 m, H=20: persa  0.0%  col texel vicino  0.0%
+    spesso 6.0 m, H=40: persa 13.5%  col texel vicino  0.0%
+    spesso 6.0 m, H=60: persa 24.1%  col texel vicino  0.0%
+
+== C. anello falso: chioma sospesa 3-8 m, sole a 62 gradi, terreno piano ==
+  11 gradi: ombra su punti dove nessuna delle 4 celle ne ha: 16.7 m2, fino a 0.96 di buio (ombra giusta 168 m2)
+  30 gradi: ombra su punti dove nessuna delle 4 celle ne ha: 6.1 m2, fino a 0.96 di buio (ombra giusta 74 m2)
+  62 gradi: ombra su punti dove nessuna delle 4 celle ne ha: 0.0 m2, fino a 0.00 di buio (ombra giusta 41 m2)
+  tra due celle (banda 1,8-6,8 m e vuota): buio agli estremi 0.00/0.00, massimo in mezzo 0.96
+
+== D. passaggio con l'ombra di Godot (60 m, fade_start 0,85), caster vicino (<25 m) ==
+  sull'asse: buio minimo 0.82 a 53.4 m; nella luce a toni t1=0.26 (0 = ombra piena)
+  a 30 gradi dall'asse: buio minimo 1.00
+  a 45 gradi dall'asse: buio minimo 1.00
+
+== E. punti campionati: celle vuote sotto un tetto piano ==
+  12x10 m (mesh in scala x1): 1753 punti, celle senza tetto 0.0%
+  30x20 m (mesh in scala x1): 2000 punti, celle senza tetto 3.6%
+  60x40 m (mesh in scala x1): 2000 punti, celle senza tetto 45.5%
+  60x40 m (mesh in scala x10): 260 punti, celle senza tetto 92.7%
+  200x100 m (mesh in scala x1): 2000 punti, celle senza tetto 90.3%
+
+== F. passi: torre stretta e muro sottile, altezza d'ombra letta / vera ==
+  larga 1 celle, H=30 m, letta a 86 m: rapporto min -0.02 medio 0.39 max 0.59; col texel vicino min 1.00 max 1.02
+  larga 2 celle, H=30 m, letta a 86 m: rapporto min 0.50 medio 0.80 max 1.00; col texel vicino min 1.00 max 1.02
+  larga 4 celle, H=60 m, letta a 162 m: rapporto min 0.73 medio 0.94 max 1.00; col texel vicino min 0.98 max 1.03
+  larga 4 celle, H=90 m, letta a 240 m: rapporto min -0.01 medio 0.86 max 1.01; col texel vicino min 0.98 max 1.01
+  bordo laterale (larghezza dell'ombra a terra / vera):
+    torre 12 m, H=15, a 54 m: 12.0 m contro 12,0; col texel vicino 12.0
+    torre 12 m, H=30, a 108 m: 12.0 m contro 12,0; col texel vicino 12.0
+    torre 12 m, H=60, a 216 m: 9.0 m contro 12,0; col texel vicino 12.0
+
+== G. parametri limite ==
+  growth=0.025: muro da 200 m a 690 m, ombra 46.5 m (vera 65.9), passi 140
+  growth=0.0: muro da 200 m a 690 m, ombra -0.3 m (vera 65.9), passi 400
+  sole a -2 gradi, piano vuoto: ombra 6.52 m, passi 86, luce 0.00
+  sole a 0 gradi, piano vuoto: ombra 0.00 m, passi 86, luce 1.00
+  sole a 90 gradi, piano vuoto: ombra -4.00 m, passi 0, luce 1.00
+
+== H. mezza precisione: errore massimo di luce, RGBA16F contro 32 bit ==
+  a  0 m dal suolo: 0.0014
+  a 10 m dal suolo: 0.0076
+
+== I. ritmo degli aggiornamenti (day_minutes 24, soglia 0,25 gradi) ==
+  ore  7.0: sole 0.28 gradi/s, soglia ogni 0.90 s; un giro dura 16+30 fotogrammi = 0,77 s a 60/s, 1,53 s a 30/s
+  ore  9.0: sole 0.23 gradi/s, soglia ogni 1.10 s; un giro dura 16+30 fotogrammi = 0,77 s a 60/s, 1,53 s a 30/s
+  ore 12.5: sole 0.11 gradi/s, soglia ogni 2.31 s; un giro dura 16+30 fotogrammi = 0,77 s a 60/s, 1,53 s a 30/s
+  ore 17.8: sole 0.28 gradi/s, soglia ogni 0.91 s; un giro dura 16+30 fotogrammi = 0,77 s a 60/s, 1,53 s a 30/s
+
+totale 24.8 s

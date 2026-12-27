@@ -1,0 +1,12 @@
+{
+ "family": "land_vales",
+ "tile_m": 4.0,
+ "depth_m": 0.12,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Lastrone di roccia grigio-azzurra a grandi placche, muschio nelle fessure",
+ "px": 2048,
+ "normal_match": 0.86,
+ "normal_steepness": 1.31
+}

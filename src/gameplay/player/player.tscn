@@ -184,6 +184,7 @@ script = ExtResource("6_host")
 [node name="PlayerPCam" type="Node3D" parent="CameraRig" node_paths=PackedStringArray("follow_target")]
 script = ExtResource("7_pcam")
 priority = 10
+tween_on_load = false
 follow_mode = 6
 follow_target = NodePath("../..")
 follow_offset = Vector3(0, 1.5, 0)

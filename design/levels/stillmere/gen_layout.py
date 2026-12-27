@@ -26,6 +26,9 @@ import random
 import numpy as np
 from PIL import Image
 
+import extra_still
+import tavola_villaggio
+
 # ----------------------------------------------------------------- costanti
 N = 1536                     # campioni per lato = metri (vertex_spacing 1.0)
 HALF = N // 2                # 768
@@ -44,14 +47,14 @@ PATHS = {
     "shore_road": dict(kind="road", slice=True, pts=[(-215, 118), (-150, 175), (-60, 215), (40, 230), (110, 207), (150, 190), (230, 172), (320, 118), (395, 58)]),
     "ford_road": dict(kind="road", slice=True, pts=[(40, 228), (38, 290), (25, 340)]),
     "drove_road": dict(kind="road", slice=False, pts=[(25, 345), (80, 420), (150, 520), (230, 600)]),
-    "keep_road": dict(kind="road", slice=False, pts=[(395, 58), (440, -40), (455, -200), (440, -380), (430, -430)]),
+    "keep_road": dict(kind="road", slice=False, pts=[(395, 58), (440, -40), (455, -200), (440, -380), (428, -421)]),
     "woods_path": dict(kind="trail", slice=True, pts=[(-235, 105), (-265, 150), (-310, 205), (-355, 258), (-410, 308)]),
     "deer_trail": dict(kind="tracking", slice=True, pts=[(-410, 312), (-385, 360), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 352)]),
     "cutwoods_boardwalk": dict(kind="boardwalk", slice=True, pts=[(-250, 32), (-295, 5), (-335, -35), (-370, -80), (-395, -125), (-410, -150)]),
     "spit_boardwalk": dict(kind="boardwalk", slice=True, pts=[(150, 190), (146, 176), (155, 164), (166, 153), (166, 143)]),
     "landing_dock": dict(kind="boardwalk", slice=True, pts=[(-232, 72), (-205, 72), (-180, 72)]),
     "mill_creek_path": dict(kind="trail", slice=False, pts=[(-410, -150), (-470, -230), (-520, -300), (-545, -335)]),
-    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-160, 90), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
+    "punt_lane": dict(kind="punt", slice=True, pts=[(-180, 76), (-167, 92), (-110, 95), (-40, 125), (50, 150), (120, 145)]),
     "old_goat_path": dict(kind="shortcut", slice=True, pts=[(-410, 308), (-370, 240), (-300, 160), (-262, 125)]),
 }
 STREAM = [(-500, 330), (-430, 375), (-340, 415), (-250, 438), (-145, 442), (-60, 425), (-10, 392), (20, 350), (40, 310), (70, 262), (100, 215), (108, 182)]
@@ -109,7 +112,7 @@ POIS = [
     poi("S08f", "Kappa Inkwell", "The Ford", "S", "inkwell", 46, 304, 7, lore=["Black spring in the Slow"], note="Sorgente di inchiostro vivo (D-042): sorgiva nera che alimenta lo Slow, 45 m a monte-sud del guado. Il fango attorno e nero e liscio"),
     poi("S10i", "Tarantasio Inkwell", "The Sink", "S", "inkwell", 40, -40, 12, lore=["Black pool at the lake bottom"], note="Sorgente di inchiostro vivo (D-042): polla nera sul fondo del bacino profondo; dalla superficie e una macchia scura che si muove. Solo vista, nessuna immersione nello slice"),
     poi("F01", "Keep of Wyrmcrest", "Wyrmcrest Crag", "F", "reserved", 430, -440, 40, ["M-03", "M-04"], note="Rocca di Lady Ilda: nello slice solo sagoma lontana"),
-    poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie corretto, di notte"),
+    poi("F03", "Whisper Reeds", "North Reeds", "F", "reserved", 250, -230, 45, ["M-03"], note="Il kelpie, di notte: lingua di fango e polla profonda"),
     poi("F04", "Still Pool", "West Bog", "F", "reserved", -515, -40, 30, ["S-AQ1"], note="Rusalka"),
     poi("F05", "Open Lake (cuero)", "The Sink", "F", "reserved", 150, -190, 40, note="Cuero, 'una pelle sull'acqua'"),
     poi("F06", "Pulpwater Mill", "Mill Creek", "F", "reserved", -545, -335, 35, ["M-08"], note="Il mulino delle brutte copie (capitolo 7)"),
@@ -260,7 +263,7 @@ def shrine_pieces(add):
         piece = "marsh_alder_b" if i % 2 else "marsh_alder_a"
         add(piece, float(x), 0.0, float(z), float(i * 97 % 360))
     for i, (x, z, y) in enumerate([(175.5, 120, 2.8), (157, 127, 2.8), (171.5, 118, 4.85)]):
-        add("stillmere_alder_a", float(x), y, float(z), float(i * 137 % 360), solid=False)
+        add("stillmere_alder_a", float(x), y, float(z), float(i * 137 % 360))
     for i, (x, z) in enumerate([(148, 136), (144, 142), (184, 121), (181, 140), (150, 172),
                                 (170, 165), (148, 112), (167, 101)]):
         add("marsh_lily_pads", float(x), 0.02, float(z), float(i * 71 % 360), solid=False)
@@ -407,20 +410,18 @@ def land_village(add):
         ("marsh_laundry", -219, 62, 25), ("marsh_net_rack", -194, 80, 90),
         ("marsh_fish_rack", -276, 93, 90), ("marsh_laundry", -276, 116, 0),
         ("marsh_net_rack", -258, 62, 90), ("marsh_laundry", -200, 120, 40),
-        ("marsh_fish_rack", -244, 118, 100),
+        ("marsh_fish_rack", -240, 119.5, 100),
     ]:
         add(piece, float(x), ground_y(x, z), float(z), float(yaw))
     for i, (x, z) in enumerate([(-214, 100), (-193, 77), (-245, 62), (-204, 63), (-236, 116),
                                 (-257, 118), (-266, 100), (-190, 108), (-240, 50)]):
-        add("marsh_fish_traps", float(x), ground_y(x, z), float(z), float(i * 71 % 360),
-            solid=False)
+        add("marsh_fish_traps", float(x), ground_y(x, z), float(z), float(i * 71 % 360))
     for x, z, yaw in [(-190, 92, 25), (-188, 64, 100), (-203, 99, -60)]:
-        add("marsh_reed_boat", float(x), ground_y(x, z), float(z), float(yaw))
+        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw))
     for i, (x, z) in enumerate([(-227, 147), (-247, 141), (-242, 148), (-186, 122), (-188, 42),
                                 (-236, 40), (-286, 56), (-280, 64), (-292, 140), (-286, 148),
                                 (-214, 30), (-170, 122), (-188, 99), (-285, 80), (-287, 118)]):
-        add("stillmere_alder_a", float(x), ground_y(x, z) - 0.15, float(z), float(i * 97 % 360),
-            solid=False)
+        add("stillmere_alder_a", float(x), ground_y(x, z) - 0.15, float(z), float(i * 97 % 360))
     for i, (x, z) in enumerate([(-184, 92), (-176, 100), (-186, 58), (-181, 48), (-183, 112)]):
         add("stillmere_driftwood", float(x), ground_y(x, z), float(z), float(i * 63 % 360),
             solid=False)
@@ -468,12 +469,14 @@ def stilt_village(add):
     add("marsh_fish_rack", -168.0, deck, 75.3, 0.0)
     add("marsh_net_rack", -153.8, deck, 75.4, 0.0)
     add("marsh_laundry", -143.6, deck, 75.3, -6.0, solid=False)
-    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.0, 0), (-146.0, 69.3, 60),
-                      (-163.0, 75.0, 110), (-134.5, 69.6, 35)]:
-        add("marsh_fish_traps", x, deck, z, float(yaw), solid=False)
+    # nessuna nassa attraverso gli slarghi: (-160.5, 69.4) sta sul bordo, (-159.3, 74.4) sulle assi
+    for x, z, yaw in [(-170.5, 74.9, 20), (-160.5, 69.4, 90), (-146.0, 69.3, 60),
+                      (-159.3, 74.4, 100), (-134.5, 69.6, 35)]:
+        add("marsh_fish_traps", x, deck, z, float(yaw))
     for x, z, yaw in [(-172, 68.6, 95), (-173.5, 76.0, 80), (-156.0, 92.0, 40),
                       (-133, 69.0, 82), (-133.5, 76.6, 120), (-167, 63.5, 20)]:
-        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw), solid=False)
+        # la barca in (-156, 92) sta sulla rotta del barchino: resta attraversabile
+        add("marsh_reed_boat", float(x), 0.02, float(z), float(yaw), solid=(x, z) != (-156.0, 92.0))
     moorings(add)
     reeds = [(-168, 60), (-161, 60.5), (-154, 60), (-147, 60), (-136, 59), (-166, 80),
              (-154, 82.5), (-143.5, 82), (-134, 82), (-121, 74), (-129, 66), (-171, 83),
@@ -487,8 +490,10 @@ def moorings(add):
     """Barche e pontili fitti (concept 05, tavola 43): pontiletti, ormeggi e barche diverse."""
     # un molo sottile che scende a sud tra le case, col piano alla quota del pontile principale,
     # e due teste con le reti stese
-    for z in (77.9, 81.9):
-        add("marsh_jetty_narrow", -164.0, PIER_Y + 0.15, z, 0.0)
+    # il primo tratto lega il molo al pontile principale; 1 cm piu basso, per non sfarfallare
+    # dove le assi si sovrappongono
+    for z, y in [(75.5, PIER_Y + 0.14), (77.9, PIER_Y + 0.15), (81.9, PIER_Y + 0.15)]:
+        add("marsh_jetty_narrow", -164.0, y, z, 0.0)
     add("marsh_pier_nets", -164.0, PIER_Y, 85.9, 180.0)
     add("marsh_pier_nets", -130.6, PIER_Y, 68.7, 180.0)
     # prua verso +X a yaw 0; l'acqua comincia a est di x = -168
@@ -507,10 +512,11 @@ def moorings(add):
         ("marsh_boat_fisher", -147.0, 84.6, 4),
         ("marsh_boat_skiff", -139.6, 83.6, 176),
     ]:
-        add(piece, x, 0.02, z, float(yaw), solid=False)
+        add(piece, x, 0.02, z, float(yaw))
     for x, z, yaw in [(-160.5, 90.0, 0), (-120.5, 71.0, 70), (-149.0, 57.5, 140),
                       (-129.0, 87.0, 215), (-167.0, 56.0, 300)]:
-        add("marsh_mooring_cluster", x, 0.0, z, float(yaw), solid=False)
+        # il primo ormeggio e sulla rotta del barchino
+        add("marsh_mooring_cluster", x, 0.0, z, float(yaw), solid=(x, z) != (-160.5, 90.0))
 
 
 # ------------------------------------------------------------ paesaggio (tavole 82-87)
@@ -719,6 +725,231 @@ def village_crafts(h, taken):
     return out
 
 
+# ------------------------------------------------- luoghi d'insieme (tavole 96-99)
+# (nome, centro cercato, membri): membro = (pezzo, destra, avanti verso la strada, rotazione, suolo, indispensabile)
+PLACE_SETS = (
+    ("torbiera", (-30.0, 268.0), (
+        ("marsh_peat_hut", 0.0, 0.0, 0.0, "land", True),
+        ("marsh_peat_stack", -5.6, 1.6, 20.0, "land", True),
+        ("marsh_peat_stack", 5.4, 2.2, -35.0, "land", False),
+        ("marsh_peat_stack", 6.4, -2.4, 75.0, "land", False),
+        ("marsh_eel_rack", -5.2, 6.0, 10.0, "land", False),
+        ("marsh_peat_bank", -8.5, -3.0, 90.0, "land", False),
+        ("marsh_tool_rack", 3.6, 5.4, -15.0, "land", False),
+        ("marsh_lamp_crook", 1.6, 7.6, 180.0, "land", False),
+        ("marsh_lookout", 12.0, -9.0, 20.0, "land", False),
+        ("marsh_work_bench", 5.5, 3.5, -35.0, "land", False),
+        ("marsh_tool_rack", 8.0, 1.0, -70.0, "land", False),
+        ("marsh_fire_bowl", 1.5, 6.0, 0.0, "land", False),
+        ("marsh_peat_stack", -9.0, 5.0, 30.0, "land", False),
+        ("marsh_peat_stack", -12.0, -4.0, -15.0, "land", False),
+        ("marsh_peat_bank", -14.0, 8.0, 60.0, "land", False),
+        ("marsh_reed_boat", 12.0, 7.0, 75.0, "water", False),
+        ("marsh_boat_skiff", -13.0, 13.0, -40.0, "water", False),
+        ("marsh_basket_stack", 3.0, -5.5, 90.0, "land", False),
+        ("marsh_corner_reedshelter", -18.0, -8.0, 20.0, "land", False),
+        ("marsh_kit_peat", -6.0, 7.5, 40.0, "land", False),
+        ("marsh_mod_peatwall", -16.0, 2.0, 90.0, "land", False),
+        ("marsh_mod_peatwall", -16.0, 4.1, 90.0, "land", False),
+        ("marsh_mod_wovenfence", -4.0, -9.0, 0.0, "land", False),
+        ("marsh_mod_wovenfence", -2.0, -9.0, 0.0, "land", False),
+        ("marsh_shop_candles", 17.0, 4.0, -60.0, "land", False),
+        ("marsh_tuft_cottongrass", 7.0, 11.0, 0.0, "land", False),
+        ("marsh_moss_mound", -8.0, 12.0, 0.0, "land", False),
+        ("marsh_fungus_stump", 15.0, -4.0, 0.0, "land", False),
+        ("marsh_dead_snag2", -20.0, 12.0, 0.0, "land", False),
+        ("marsh_mod_frame", 10.0, 13.0, 15.0, "land", False),
+        ("marsh_mod_plankwall", -9.0, -13.0, 0.0, "land", False),
+        ("marsh_kit_mooring", 5.0, 13.0, 0.0, "land", False),
+    )),
+    ("capanne", (262.0, 214.0), (
+        ("marsh_round_hut", 0.0, 0.0, 0.0, "land", True),
+        ("marsh_round_hut", -9.5, -3.0, 25.0, "land", True),
+        ("marsh_round_hut", 9.0, -5.5, -30.0, "land", False),
+        ("marsh_round_hut", -3.0, -11.0, 8.0, "land", False),
+        ("marsh_cook_pot", -3.8, 5.2, 0.0, "land", False),
+        ("marsh_drying_line", 6.2, 2.4, -60.0, "land", False),
+        ("marsh_basket_stack", -7.0, 2.2, 40.0, "land", False),
+        ("marsh_wattle", 5.0, -11.5, 0.0, "land", False),
+        ("marsh_wattle", -11.0, -9.0, 70.0, "land", False),
+        ("marsh_lamp_crook", 2.2, 6.4, 180.0, "land", False),
+        ("marsh_eel_rack", -1.5, 9.5, 0.0, "land", False),
+        ("marsh_fire_bowl", 0.5, 5.6, 0.0, "land", False),
+        ("marsh_net_frame", 11.5, 2.0, -40.0, "land", False),
+        ("marsh_net_rack", -12.5, 3.0, 70.0, "land", False),
+        ("marsh_fish_rack", 12.5, -11.0, -20.0, "land", False),
+        ("marsh_boat_skiff", 8.0, 12.0, 40.0, "water", False),
+        ("marsh_reed_boat", -10.0, 11.0, -60.0, "water", False),
+        ("marsh_shrine_aedicule", -8.0, 9.0, 20.0, "land", False),
+        ("marsh_shop_fish", 15.0, 6.0, -55.0, "land", False),
+        ("marsh_shop_weaver", -16.0, -4.0, 60.0, "land", False),
+        ("marsh_corner_understilt", -4.0, 17.0, 180.0, "bank", False),
+        ("marsh_kit_netmend", 5.0, 7.5, 30.0, "land", False),
+        ("marsh_kit_lantern", -2.5, 7.0, 0.0, "land", False),
+        ("marsh_mod_reedfence", -4.0, -17.0, 0.0, "land", False),
+        ("marsh_mod_reedfence", -2.0, -17.0, 0.0, "land", False),
+        ("marsh_mod_reedfence", 0.0, -17.0, 0.0, "land", False),
+        ("marsh_mod_wattlewall", 9.0, -14.0, 30.0, "land", False),
+        ("marsh_tuft_iris", 12.0, 13.0, 0.0, "bank", False),
+        ("marsh_tuft_cattail", -14.0, 9.0, 0.0, "bank", False),
+        ("marsh_tuft_marigold", 8.0, 9.0, 0.0, "land", False),
+    )),
+    ("chiusa", (120.0, 222.0), (
+        ("marsh_peat_hut", 0.0, 0.0, 0.0, "land", True),
+        ("marsh_sluice", -7.5, 2.5, 0.0, "bank", True),
+        ("marsh_net_frame", -5.4, 2.5, 30.0, "land", False),
+        ("marsh_basket_stack", 4.8, 2.6, 0.0, "land", False),
+        ("marsh_wattle", 5.8, -2.5, 80.0, "land", False),
+        ("marsh_lamp_crook", -2.0, 6.0, 180.0, "land", False),
+        ("marsh_net_frame", 6.5, 6.0, -30.0, "land", False),
+        ("marsh_fish_rack", -2.0, -7.0, 10.0, "land", False),
+        ("marsh_work_bench", 3.0, 5.5, 160.0, "land", False),
+        ("marsh_boat_skiff", -12.0, 7.0, 70.0, "water", False),
+        ("marsh_mooring_post", -9.5, 6.0, 0.0, "bank", False),
+        ("marsh_shop_boatyard", 11.0, 3.0, -70.0, "land", False),
+        ("marsh_kit_mooring", -6.0, 6.0, 0.0, "land", False),
+        ("marsh_kit_mudshoes", 2.0, 4.5, 0.0, "land", False),
+        ("marsh_kit_spears", -4.0, -4.0, 45.0, "land", False),
+        ("marsh_mod_stonebase", -10.0, -6.0, 0.0, "land", False),
+        ("marsh_mod_ropedeck", -12.0, 11.0, 70.0, "water", False),
+        ("marsh_mod_ropedeck", -10.0, 13.0, 70.0, "bank", False),
+        ("marsh_mod_ropedeck", -9.0, 9.0, 0.0, "land", False),
+        ("marsh_tuft_cattail", -11.0, -2.0, 0.0, "bank", False),
+        ("marsh_fallen_log2", 6.0, -8.0, 40.0, "land", False),
+        ("marsh_tuft_iris", 8.0, 8.0, 0.0, "land", False),
+    )),
+    ("campanile", (-112.0, -84.0), (
+        ("marsh_bell_tower", 0.0, 0.0, 0.0, "water", True),
+        ("marsh_pier_4", 0.0, 6.0, 0.0, "deck", False),
+        ("marsh_pier_4", 0.3, 10.0, 4.0, "deck", False),
+        ("marsh_pier_4", 1.4, 16.5, 16.0, "deck", False),
+        ("marsh_old_posts", -5.0, 4.0, 30.0, "water", False),
+        ("marsh_old_posts", 5.5, 11.0, -60.0, "water", False),
+        ("marsh_hull_ribs", -6.5, -3.5, 50.0, "water", False),
+        ("marsh_candle_raft", 4.0, 5.0, 0.0, "float", False),
+        ("marsh_candle_raft", -3.0, 13.0, 40.0, "float", False),
+        ("marsh_shrine_aedicule", -6.5, 17.0, 100.0, "water", False),
+        ("marsh_chest", 2.6, 9.0, -70.0, "deck", False),
+        ("marsh_reed_mat", -2.5, 2.5, 20.0, "float", False),
+        ("marsh_wreck_a", 9.0, -4.0, -30.0, "water", False),
+        ("marsh_fish_rack", -8.0, 9.0, 50.0, "water", False),
+        ("marsh_fever_reeds_a", 5.0, -6.0, 0.0, "water", False),
+        ("marsh_fever_reeds_b", -6.5, 0.5, 90.0, "water", False),
+        ("marsh_corner_shrine", -16.0, 8.0, 120.0, "water", False),
+        ("marsh_kit_reedcut", 3.0, 13.0, 0.0, "deck", False),
+        ("marsh_tuft_cattail", 7.0, 0.0, 0.0, "water", False),
+        ("marsh_tuft_cattail", -5.0, -7.0, 0.0, "water", False),
+        ("marsh_tuft_iris", -9.0, 4.0, 0.0, "water", False),
+    )),
+)
+PLACE_HALF = {"marsh_shop_fish": 3.6, "marsh_shop_weaver": 3.8, "marsh_shop_boatyard": 3.9, "marsh_shop_candles": 3.5, "marsh_corner_understilt": 5.0,
+              "marsh_corner_shrine": 4.0, "marsh_corner_reedshelter": 4.0, "marsh_peat_hut": 4.0, "marsh_round_hut": 3.0, "marsh_bell_tower": 3.5, "marsh_pier_4": 1.5}
+
+
+def places(h, taken):
+    """Capanno del torbaiolo, villaggio di capanne tonde, casa della chiusa e campanile nella palude."""
+    spots = placed_spots()
+    solid = [(p["x"], p["z"], 3.0) for p in taken] + [(x, z, r - 1.0) for x, z, r in spots]
+    roads = [np.array(v["pts"], float) for v in PATHS.values()]
+
+    def nearest_road(x, z):
+        best = (1e9, x, z + 1.0)
+        for pts in roads:
+            a, b = pts[:-1], pts[1:]
+            d = b - a
+            t = np.clip(((np.array([x, z]) - a) * d).sum(1) / (d * d).sum(1), 0.0, 1.0)
+            q = a + d * t[:, None]
+            gap = np.hypot(*(q - (x, z)).T)
+            i = int(gap.argmin())
+            if gap[i] < best[0]:
+                best = (float(gap[i]), float(q[i][0]), float(q[i][1]))
+        return best
+
+    def fits(piece, x, z, ground):
+        y = sample_height(h, x, z) - WATER_Y
+        half = PLACE_HALF.get(piece, 1.2)
+        if ground == "land":
+            if y < 0.2 or nearest_road(x, z)[0] < half + 1.6:
+                return False
+            if max(abs(sample_height(h, x + half / 2, z) - sample_height(h, x - half / 2, z)),
+                   abs(sample_height(h, x, z + half / 2) - sample_height(h, x, z - half / 2))) > 0.45:
+                return False
+        elif ground == "bank":
+            if not -1.0 <= y <= 0.35:
+                return False
+        elif not -2.2 <= y <= -0.15:
+            return False
+        return all(math.hypot(x - a, z - b) >= r + half for a, b, r in solid)
+
+    out = []
+    rings = [(0.0, 0.0)] + [(r * math.cos(k * math.pi / 12), r * math.sin(k * math.pi / 12))
+                            for r in range(4, 81, 4) for k in range(24)]
+    for name, (cx, cz), members in PLACE_SETS:
+        for ox, oz in rings:
+            x0, z0 = cx + ox, cz + oz
+            _, rx, rz = nearest_road(x0, z0)
+            yaw = math.degrees(math.atan2(rx - x0, rz - z0))
+            c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            found, missing = [], False
+            for piece, right, fwd, turn, ground, needed in members:
+                x, z = x0 + right * c + fwd * s, z0 - right * s + fwd * c
+                if fits(piece, x, z, ground):
+                    y = dict(deck=0.47, float=WATER_Y, water=WATER_Y - 0.05, bank=WATER_Y).get(
+                        ground, sample_height(h, x, z) - 0.05)
+                    found.append(dict(piece=piece, x=round(x, 2), y=round(y, 2), z=round(z, 2),
+                                      yaw=round(yaw + turn, 2), sy=1.0, solid=ground != "float",
+                                      lift=0.0, pitch=0.0, doors=doors(piece)))
+                elif needed:
+                    missing = True
+                    break
+            if not missing and len(found) >= (len(members) * 2 + 2) // 3:
+                out += found
+                solid += [(p["x"], p["z"], PLACE_HALF.get(p["piece"], 1.2)) for p in found]
+                print("luogo", name, "a", round(x0), round(z0), "pezzi", len(found))
+                break
+        else:
+            print("luogo", name, "senza posto")
+    return out
+
+
+# ------------------------------------------------- ciglio della strada d'ingresso (primi 15 minuti)
+VERGE = ("marsh_wattle", "marsh_tuft_cattail", "marsh_tuft_iris", "marsh_mod_wovenfence", "marsh_tuft_cottongrass", "marsh_marker_stakes", "marsh_path_litter", "marsh_stone_cairn",
+         "marsh_tether_stump", "marsh_path_litter", "marsh_post_notched", "marsh_old_posts")
+VERGE_EVERY = 11.0
+
+
+def road_verge(h, taken):
+    """Staccionate di canne, pietre, paline e ceppi sui due cigli, dalla porta al villaggio."""
+    rng = np.random.default_rng(1500)
+    solid = [(p["x"], p["z"]) for p in taken]
+    spots = [(x, z, r) for x, z, r in placed_spots() if r > 3]
+    out, k, walked, side = [], 0, 6.0, 1
+    pts = PATHS["archive_road"]["pts"]
+    for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+        length = math.hypot(bx - ax, bz - az)
+        ux, uz = (bx - ax) / length, (bz - az) / length
+        while walked < length:
+            off = (2.7 + float(rng.uniform(0.0, 0.4))) * side
+            x, z = ax + ux * walked - uz * off, az + uz * walked + ux * off
+            y = sample_height(h, x, z)
+            v = SCENERY_VILLAGE
+            if (not (v[0] <= x <= v[1] and v[2] <= z <= v[3]) and y - WATER_Y > 0.3
+                    and math.hypot(x - SIGN_CLEAR[0], z - SIGN_CLEAR[1]) > SIGN_CLEAR[2]
+                    and abs(y - sample_height(h, ax + ux * walked, az + uz * walked)) < 0.9
+                    and all(math.hypot(x - a, z - b) > 4.0 for a, b in solid)
+                    and all(math.hypot(x - a, z - b) > r for a, b, r in spots)):
+                piece = VERGE[k % len(VERGE)]
+                # la staccionata corre lungo la strada, il resto sta come capita
+                yaw = math.degrees(math.atan2(ux, uz)) + 90.0 if piece == "marsh_wattle" else float(rng.uniform(-180, 180))
+                out.append(dict(piece=piece, x=round(x, 2), y=round(y - 0.05, 2), z=round(z, 2), yaw=round(yaw, 2),
+                                sy=1.0, solid=True, lift=0.0, pitch=0.0, doors=[]))
+                solid.append((x, z))
+                k, side = k + 1, -side
+            walked += VERGE_EVERY
+        walked -= length
+    return out
+
+
 # ------------------------------------------------------------ suolo mosso
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src",
                         "levels", "stillmere", "data")
@@ -755,6 +986,7 @@ def floor_relief(X, Z, h):
         road = np.minimum(road, dist_to_polyline(X, Z, p["pts"]))
     mask *= calm(dist_to_polyline(X, Z, STREAM), 9, 17)
     mask *= calm(dist_to_polyline(X, Z, FORD_ROUTE), 3, 10)
+    mask *= calm(dist_to_polyline(X, Z, KELPIE_TONGUE), 5, 14)
     for x, z, r in placed_spots():
         i0, i1 = max(int(z - r - 9) + HALF, 0), min(int(z + r + 10) + HALF, N)
         j0, j1 = max(int(x - r - 9) + HALF, 0), min(int(x + r + 10) + HALF, N)
@@ -762,7 +994,7 @@ def floor_relief(X, Z, h):
         mask[i0:i1, j0:j1] *= calm(d, r, r + 8)
     # villaggio, arene e banco del santuario
     for cx, cz, rx, rz in [(-235, 80, 58, 52), (-425, -178, HODAG["rx"] + 6, HODAG["rz"] + 6),
-                           (20, 350, 34, 34), (SHRINE[0], 150, 34, 52)]:
+                           (20, 350, 34, 34), (248, -240, 44, 44), (SHRINE[0], 150, 34, 52)]:
         mask *= calm(np.hypot((X - cx) / rx, (Z - cz) / rz), 1.0, 1.3)
     dry = smoothstep(0.25, 0.75, h).astype(np.float32)
 
@@ -803,6 +1035,29 @@ def dist_to_polyline(X, Z, pts):
         t = np.clip(((X - x0) * dx + (Z - z0) * dz) / L2, 0, 1)
         d = np.minimum(d, np.hypot(X - (x0 + t * dx), Z - (z0 + t * dz)))
     return d
+
+# Whisper Reeds (kelpie): a tongue of mud from the north shore to the edge of a deep black pool,
+# with tussocks around it, so the shallows are not one flat floor.
+KELPIE_POOL = dict(c=(232.0, -224.0), r=17.0, bed=-2.6)
+KELPIE_TONGUE = [(292, -283), (276, -270), (266, -258), (254, -250), (247, -241)]
+
+
+def whisper_reeds(X, Z, h):
+    wobble, grain = fbm(SEED + 41, 14, 3), fbm(SEED + 43, 5, 2)
+    near = smoothstep(62, 44, np.hypot(X - 248, Z + 240))
+    # tussocks and channels in the shallows around the arena
+    lumps = smoothstep(0.08, 0.55, wobble) * 0.55 - smoothstep(0.1, 0.6, -wobble) * 0.28
+    h = h + near * (lumps + 0.07 * grain)
+    # the tongue of mud, humped and uneven
+    dt = dist_to_polyline(X, Z, KELPIE_TONGUE) + 1.6 * wobble
+    w = smoothstep(7.5, 2.0, dt)
+    h = h * (1 - w) + np.maximum(h, 0.2 + 0.09 * wobble + 0.05 * grain) * w
+    # the pool: an irregular bowl with a steep lip
+    cx, cz = KELPIE_POOL["c"]
+    d = np.hypot(X - cx, Z - cz) * (1 + 0.16 * wobble) / KELPIE_POOL["r"]
+    w = smoothstep(1.05, 0.55, d)
+    return h * (1 - w) + (KELPIE_POOL["bed"] + 0.15 * grain) * w
+
 
 def build_height():
     ax = np.arange(N, dtype=np.float32) - HALF
@@ -908,6 +1163,7 @@ def build_height():
     h = add_levels(X, Z, h)
     h = shrine_levels(X, Z, h)
     h = floor_relief(X, Z, h)
+    h = whisper_reeds(X, Z, h)
     # cresta di bordo che chiude il mondo
     edge = np.maximum(np.abs(X), np.abs(Z))
     rim = 26 * smoothstep(560, 745, edge) * (0.8 + 0.4 * (noise_big + 1) / 2)
@@ -1258,7 +1514,10 @@ def main():
     with open(os.path.join(a.out, "stillmere_layout.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "stillmere_levels.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=(built := level_pieces()) + (crafts := village_crafts(h, built)) + scenery_pieces(h, built + crafts)), f, indent=1)
+        pieces = (built := level_pieces()) + (crafts := village_crafts(h, built)) + (spots_ := places(h, built + crafts)) + scenery_pieces(h, built + crafts + spots_) + road_verge(h, built + crafts + spots_)
+        extra_still.apply(pieces, lambda x, z: sample_height(h, x, z), doors)
+        tavola_villaggio.apply(pieces)
+        json.dump(dict(bridge=dict(a=list(BRIDGE_A), b=list(BRIDGE_B), deck_y=CREST), pieces=pieces), f, indent=1)
     svg_map(h, os.path.join(a.out, "stillmere_map.svg"), data)
     svg_arenas(os.path.join(a.out, "stillmere_arenas.svg"))
     prev = ((h - H_MIN) / (H_MAX - H_MIN) * 255).astype(np.uint8)

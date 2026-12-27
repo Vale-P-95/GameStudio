@@ -1,0 +1,12 @@
+{
+ "family": "narrows",
+ "tile_m": 3.6,
+ "depth_m": 0.09,
+ "lands": [
+  "narrows"
+ ],
+ "note": "Crosta di sale a placche color crema che affonda nella salamoia verde acqua",
+ "px": 2048,
+ "normal_match": 0.97,
+ "normal_steepness": 2.01
+}

@@ -1,0 +1,14 @@
+{
+ "family": "wood",
+ "tile_m": 2.1,
+ "depth_m": 0.13,
+ "lands": [
+  "cedar_deep",
+  "floe",
+  "narrows"
+ ],
+ "note": "Parete di tronchi tondi sovrapposti, con resti di corteccia, muschio e argilla nelle fughe",
+ "px": 2048,
+ "normal_match": 0.98,
+ "normal_steepness": 0.95
+}

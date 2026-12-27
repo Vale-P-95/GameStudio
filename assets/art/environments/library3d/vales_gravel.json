@@ -1,0 +1,12 @@
+{
+ "family": "land_vales",
+ "tile_m": 3.0,
+ "depth_m": 0.16,
+ "lands": [
+  "eight_vales"
+ ],
+ "note": "Ghiaia di torrente grigio-azzurra su sabbia ocra, con germogli",
+ "px": 2048,
+ "normal_match": 0.85,
+ "normal_steepness": 0.88
+}

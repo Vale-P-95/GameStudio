@@ -1,8 +1,14 @@
-"""GEM-X body motion on CPU for one video with a plain backdrop (no person detector)."""
-import os, sys, time
+"""GEM-X body motion on CPU for one video with a plain backdrop (no person detector).
+
+GEM-X runs on a 30 Hz timeline and would reach it with ffmpeg `fps=30`, which shows a 24 fps video
+one picture in five twice: the motion then pulses. Here every true picture is given to it once
+(stamped 1/30 s apart); extract.py records the real rate and from_gem puts the take back on it.
+"""
+import os, subprocess, sys, time
 import numpy as np, torch
 from scipy import ndimage
 from gem.inference import body_video as bv
+from gem.inference import video as gem_video
 from gem.common.detectors.tracks import TrackResult, smooth_boxes, square_crops
 
 
@@ -31,11 +37,27 @@ def backdrop_boxes(frames, detector, **_):
                        [np.ones(1)] * n, ["backdrop"] * n)
 
 
+def true_frames(input_path, output_path, *, start=0.0, duration=None):
+    """Replaces GEM's normalize_video: no repeated and no invented pictures."""
+    if start or duration is not None:
+        raise ValueError("run.py takes the whole clip")
+    source = gem_video._metadata(input_path)
+    stride = max(1, round(source["fps"] / 30))  # 60 fps: every other picture
+    pick = f"select=not(mod(n\\,{stride}))," if stride > 1 else ""
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", str(input_path),
+                    "-map", "0:v:0", "-vf", pick + "settb=1/30,setpts=N,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+                    "-r", "30", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-an",
+                    str(output_path)], check=True)
+    source["sample_fps"] = source["fps"] / stride
+    return {"source": source, "normalized": gem_video._metadata(output_path)}
+
+
 class NoDetector:
     def __init__(self, *a, **k): pass
 
 
 bv.detect_track, bv.YOLOXONNX = backdrop_boxes, NoDetector
+gem_video.normalize_video = true_frames  # run_body_video imports it when called
 torch.set_num_threads(4)
 t0 = time.time()
 config = bv.load_body_video_config(os.path.join(os.environ["GEM_DIR"], "weights/body_video_native77.yaml"))

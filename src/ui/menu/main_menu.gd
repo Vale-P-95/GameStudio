@@ -4,16 +4,58 @@ extends Control
 
 ## The land a new game starts in (I-153).
 const START_LAND := "res://src/levels/stillmere/stillmere_world.tscn"
-## Lands offered only to debug builds, as translation key and scene.
+## Lands offered only to debug builds, as translation key and scene; a land with a village
+## adds the open point in its middle (x, z) and the way Wren looks there, in degrees.
 const TEST_LANDS: Array[Array] = [
-	["UI.MENU.CEDAR", "res://src/levels/cedar_deep/cedar_deep_world.tscn"],
-	["UI.MENU.PLAINS", "res://src/levels/hollow_plains/hollow_plains_world.tscn"],
+	[
+		"UI.TRAVEL.LAND.STILLMERE",
+		"res://src/levels/stillmere/stillmere_world.tscn",
+		Vector2(-200, 80),
+		89.0,
+	],
+	[
+		"UI.TRAVEL.LAND.CEDAR_DEEP",
+		"res://src/levels/cedar_deep/cedar_deep_world.tscn",
+		Vector2(-25.5, 404),
+		-12.0,
+	],
+	[
+		"UI.TRAVEL.LAND.HOLLOW_PLAINS",
+		"res://src/levels/hollow_plains/hollow_plains_world.tscn",
+		Vector2(-310, 80),
+		90.0,
+	],
+	[
+		"UI.TRAVEL.LAND.NARROWS",
+		"res://src/levels/narrows/narrows_world.tscn",
+		Vector2(35.5, 7),
+		-11.0,
+	],
+	[
+		"UI.TRAVEL.LAND.EIGHT_VALES",
+		"res://src/levels/eight_vales/eight_vales_world.tscn",
+		Vector2(9, 1.2),
+		-2.0,
+	],
+	[
+		"UI.TRAVEL.LAND.SCRIVENHOLD",
+		"res://src/levels/scrivenhold/scrivenhold_world.tscn",
+		Vector2(1.5, 4),
+		0.0,
+	],
+	[
+		"UI.TRAVEL.LAND.FLOE",
+		"res://src/levels/floe/floe_world.tscn",
+		Vector2(3, 33),
+		6.0,
+	],
+	["UI.TRAVEL.LAND.WYRMCREST", "res://src/levels/sentina/sentina_exterior.tscn"],
+	["UI.TRAVEL.LAND.WYRMCREST_DEEP", "res://src/levels/sentina/sentina_graybox.tscn"],
 	["UI.MENU.RANGE", "res://src/levels/test_range/test_range.tscn"],
 ]
 
 var _column: VBoxContainer
 var _first: Button
-var _language: Button
 var _loading := false
 
 
@@ -21,47 +63,59 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	add_child(MenuBackdrop.new())
-	_column = MenuSheet.build(self, Color.TRANSPARENT, "The Last Word of the Bestiary", 620)
-	# The page lies to the left, the painting stays in sight beside it.
-	(_column.get_parent().get_parent() as Control).anchor_right = 0.52
-	MenuSheet.reveal(_column)
-	if GameSession.save_service.has_slot(GameSession.DEFAULT_SLOT):
+	_column = MenuSheet.build(self, Color.TRANSPARENT, "", 620)
+	_title(_column)
+	var saves := GameSession.save_service
+	var any := false
+	for slot in SaveService.SLOTS:
+		any = any or saves.has_slot(slot)
+	if saves.latest_slot() >= 0:
 		_first = MenuSheet.button(_column, "UI.MENU.CONTINUE", continue_game)
-	var fresh := MenuSheet.button(_column, "UI.MENU.NEW_GAME", new_game)
+	var fresh := MenuSheet.button(_column, "UI.MENU.NEW_GAME", _ask_new_game)
 	if _first == null:
 		_first = fresh
-	if OS.is_debug_build():
-		var header := UiKit.label("UI.MENU.TEST_LANDS", 24, null, UiKit.INK_SOFT)
-		header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_column.add_child(header)
-		for land in TEST_LANDS:
-			MenuSheet.button(_column, land[0], enter.bind(land[1]))
-	_column.add_child(HSeparator.new())
-	MenuSheet.button(_column, "UI.MENU.GRAPHICS", _open.bind(GraphicsScreen))
-	MenuSheet.button(_column, "UI.MENU.AUDIO", _open.bind(AudioScreen))
-	MenuSheet.button(_column, "UI.MENU.CONTROLS", _open.bind(ControlsScreen))
-	_language = MenuSheet.button(_column, "", _next_language)
+	if any:
+		MenuSheet.button(_column, "UI.MENU.LOAD", _open_slots.bind(SlotsScreen.Mode.LOAD))
+	MenuSheet.button(_column, "UI.MENU.OPTIONS", _open_options)
+	MenuSheet.button(_column, "UI.MENU.CREDITS", _open.bind(CreditsScreen))
 	MenuSheet.button(_column, "UI.MENU.QUIT", func() -> void: get_tree().quit())
+	_column.add_child(MenuSheet.spacer(30))
+	if OS.is_debug_build():
+		_test_lands(_column)
 	_column.add_child(MenuFooter.create(false))
-	_show_language()
-	ScreenFade.cover(get_tree()).lift.call_deferred()
+	MenuSheet.reveal(_column)
+	_open_from_the_dark.call_deferred()
+
+
+## The window takes no new children while this scene is entering it: called once it has.
+func _open_from_the_dark() -> void:
+	ScreenFade.cover(get_tree()).lift()
 
 
 ## The first-launch comfort screen may take the focus: take it back after it.
 func _process(_delta: float) -> void:
-	if not get_tree().paused and get_viewport().gui_get_focus_owner() == null:
+	if (
+		not get_tree().paused
+		and _column.is_visible_in_tree()
+		and get_viewport().gui_get_focus_owner() == null
+	):
 		_first.grab_focus()
 
 
-## Starts from the beginning, at the Road Gate of Stillmere.
-func new_game() -> void:
+## Starts from the beginning, at the Road Gate of Stillmere, in `slot`.
+func new_game(slot: int = GameSession.DEFAULT_SLOT) -> void:
+	GameSession.active_slot = slot
 	GameSession.new_game()
 	enter(START_LAND)
 
 
-## Goes back to where the last save left Wren.
+## Goes back to where the most recent save left Wren.
 func continue_game() -> void:
-	if not GameSession.load_game():
+	load_slot(GameSession.save_service.latest_slot())
+
+
+func load_slot(slot: int) -> void:
+	if slot < 0 or not GameSession.load_game(slot):
 		return
 	var land := GameSession.journey.land
 	if land == "" or not ResourceLoader.exists(land):
@@ -70,9 +124,18 @@ func continue_game() -> void:
 		enter(land, GameSession.journey.spot)
 
 
+## A new game takes the first empty bookmark; with none left, one is chosen.
+func _ask_new_game() -> void:
+	for slot in SaveService.SLOTS:
+		if not GameSession.save_service.has_slot(slot):
+			new_game(slot)
+			return
+	_open_slots(SlotsScreen.Mode.NEW)
+
+
 ## Loads the land at `path`, ready to play, in place of the menu. Wren starts at
-## `spot` when given, else where the land puts her.
-func enter(path: String, spot: Variant = null) -> void:
+## `spot` when given, else where the land puts her (see PlayKit.open_land).
+func enter(path: String, spot: Variant = null, view := NAN) -> void:
 	if _loading:
 		return
 	_loading = true
@@ -80,23 +143,65 @@ func enter(path: String, spot: Variant = null) -> void:
 	# Two frames, so the note is on screen before the land is built.
 	await get_tree().process_frame
 	await get_tree().process_frame
-	PlayKit.open_land(get_tree(), path, spot)
-	fade.lift()
+	fade.lift_over(PlayKit.open_land(get_tree(), path, spot, view))
 	queue_free()
 
 
+func _open_slots(mode: SlotsScreen.Mode) -> void:
+	var screen := SlotsScreen.new(mode)
+	screen.chosen.connect(
+		func(slot: int) -> void:
+			screen.queue_free()
+			if mode == SlotsScreen.Mode.NEW:
+				new_game(slot)
+			else:
+				load_slot(slot)
+	)
+	_show(screen)
+
+
+func _open_options() -> void:
+	_show(OptionsHub.new())
+
+
 func _open(screen: Variant) -> void:
-	var child: CanvasLayer = screen.new()
+	_show(screen.new())
+
+
+## Opens `child` over the menu and gives the focus back when it closes.
+func _show(child: Node) -> void:
 	var back := get_viewport().gui_get_focus_owner()
-	child.connect("closed", back.grab_focus)
+	_column.visible = false
+	child.connect(
+		"closed",
+		func() -> void:
+			_column.visible = true
+			if is_instance_valid(back):
+				back.grab_focus()
+	)
 	get_tree().root.add_child(child)
 
 
-func _next_language() -> void:
-	GameSession.language.cycle()
-	_show_language()
+static func _title(column: VBoxContainer) -> void:
+	var over := MenuStyle.label("THE LAST WORD", 40, MenuStyle.GOLD, MenuStyle.strong_font())
+	column.add_child(over)
+	var name := MenuStyle.label("of the Bestiary", 100, MenuStyle.CREAM, MenuStyle.title_font())
+	name.add_theme_constant_override("shadow_offset_y", 3)
+	name.add_theme_color_override("font_shadow_color", Color(MenuStyle.INK_SHADE, 0.7))
+	for label: Label in [over, name]:
+		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	column.add_child(name)
+	column.add_child(MenuSheet.spacer(70))
 
 
-func _show_language() -> void:
-	var name := GameSession.language.display_name(GameSession.language.current())
-	_language.text = tr("UI.MENU.LANGUAGE").format({"name": name})
+## Debug builds only: walk straight into a land under test, on small wrapping lines.
+func _test_lands(column: VBoxContainer) -> void:
+	column.add_child(MenuStyle.label("UI.MENU.TEST_LANDS", 24, MenuStyle.GOLD))
+	var line := HFlowContainer.new()
+	column.add_child(line)
+	for land in TEST_LANDS:
+		var go := enter.bind(land[1])
+		if land.size() > 2:
+			go = enter.bind(land[1], land[2], land[3])
+		var button := MenuSheet.button(line, land[0], go)
+		button.add_theme_font_size_override("font_size", roundi(UiKit.px(24)))

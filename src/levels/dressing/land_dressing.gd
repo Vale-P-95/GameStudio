@@ -12,9 +12,6 @@ const SHADOW_REACH := 75.0
 const CLEAR_CELL := 4.0
 ## Side of the squares that hold the rooms of the trunks: no room is wider (m).
 const ROOM_CELL := 16.0
-## Height of the cylinder that stops the player at a trunk, and step of its radius (m).
-const TRUNK_HEIGHT := 12.0
-const TRUNK_STEP := 0.1
 const LAYER_WORLD := 1
 ## Height of the floating leaves over still water (m).
 const AFLOAT := 0.03
@@ -59,6 +56,7 @@ static var _ink: ShaderMaterial
 
 var _rules: Array = []
 var _seed := 1
+var _history: ScatterHistory
 var _blocked: Dictionary[Vector2i, bool] = {}
 var _height_source: Callable
 var _half := 0.0
@@ -68,7 +66,8 @@ var _zones: LandZones
 var _patches: Dictionary = {}
 ## Free radius (m) of the points of interest that do not keep the usual share of theirs.
 var _clearings: Dictionary = {}
-var _trunks: Dictionary[Vector2, CylinderShape3D] = {}
+var _trunks := TrunkBodies.new()
+var _lanes: WalkLanes
 ## Cells close to the objects of the layout, by distance (`off_objects`).
 var _by_objects: Dictionary[float, Dictionary] = {}
 var _hulls: Dictionary[Mesh, ConvexPolygonShape3D] = {}
@@ -104,8 +103,23 @@ func build(
 	_half = terrain_size / 2.0
 	_fields = layout.data.get("fields", [])
 	_mark_blocked(layout)
+	var base: Dictionary = layout.data.get("scatter_base", {})
+	if base.is_empty():
+		for rule: Dictionary in _rules:
+			_scatter(rule)
+		return
+	# One rejected candidate more would move every plant after it: see ScatterHistory.
+	var cleared := _blocked
+	_layout = ScatterHistory.before(layout, base)
+	_blocked = {}
+	_mark_blocked(_layout)
+	_history = ScatterHistory.new(cleared, _blocked, base, CLEAR_CELL)
 	for rule: Dictionary in _rules:
 		_scatter(rule)
+	_layout = layout
+	_blocked = cleared
+	_history = null
+	_by_objects.clear()
 
 
 ## Number of instances placed by the rule with this id (0 when unknown).
@@ -128,6 +142,7 @@ func is_kept_clear(x: float, z: float) -> bool:
 
 
 func _mark_blocked(layout: StillmereLayout) -> void:
+	_lanes = WalkLanes.new(layout)
 	var paths := layout.paths()
 	for key: String in paths:
 		var pts: Array = paths[key]["pts"]
@@ -138,13 +153,14 @@ func _mark_blocked(layout: StillmereLayout) -> void:
 			for s in steps + 1:
 				_block_disc(a.lerp(b, float(s) / steps), PATH_CLEARANCE)
 	for spot: Array in layout.data.get("trodden", []):
-		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]))
+		_block_disc(Vector2(float(spot[0]), float(spot[1])), float(spot[2]), spot.size() < 4)
 	for entry: Dictionary in layout.pois():
 		var reach := float(_clearings.get(entry["id"], float(entry["r"]) * 0.6))
 		_block_disc(Vector2(float(entry["x"]), float(entry["z"])), reach)
 
 
-func _block_disc(center: Vector2, radius: float) -> void:
+## `hard` = false keeps the plants out but lets a tree stand at the edge: see ScatterHistory.
+func _block_disc(center: Vector2, radius: float, hard := true) -> void:
 	var reach := int(ceil(radius / CLEAR_CELL))
 	var base := Vector2i(floori(center.x / CLEAR_CELL), floori(center.y / CLEAR_CELL))
 	for dx in range(-reach, reach + 1):
@@ -152,7 +168,7 @@ func _block_disc(center: Vector2, radius: float) -> void:
 			var cell := base + Vector2i(dx, dz)
 			var middle := (Vector2(cell) + Vector2(0.5, 0.5)) * CLEAR_CELL
 			if middle.distance_to(center) <= radius + CLEAR_CELL * 0.5:
-				_blocked[cell] = true
+				_blocked[cell] = hard or _blocked.get(cell, false)
 
 
 func _is_blocked(x: float, z: float) -> bool:
@@ -253,7 +269,13 @@ func _scatter(rule: Dictionary) -> void:
 		if rule.has("seat"):
 			h = _seat(x, z, h, float(rule["seat"]) * scale)
 		h -= float(rule.get("sink", 0.0)) * scale
-		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(1, flat, 1) * scale)
+		# `yaw` (degrees, with `yaw_jitter`): all the instances face one way, like trees that a
+		# wind has bent; without it every instance turns at random.
+		var turn := rng.randf() * TAU
+		if rule.has("yaw"):
+			var jitter := float(rule.get("yaw_jitter", 0.0))
+			turn = deg_to_rad(float(rule["yaw"]) + (turn / TAU * 2.0 - 1.0) * jitter)
+		var basis := Basis(Vector3.UP, turn).scaled(Vector3(1, flat, 1) * scale)
 		if rule.has("tilt"):
 			var lean := deg_to_rad(rng.randf_range(0.0, float(rule["tilt"])))
 			basis = basis.rotated(Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU), lean)
@@ -262,6 +284,9 @@ func _scatter(rule: Dictionary) -> void:
 		transforms.append(Transform3D(basis, Vector3(x, h, z)))
 		var color := Color(palette[rng.randi() % palette.size()])
 		colors.append(color * _zones.tint_at(x, z) if zone_tint else color)
+	ScatterHistory.clear(rule.get("bare", []), transforms, colors)
+	if _history != null:
+		_history.drop(rule, transforms, colors)
 	if transforms.is_empty():
 		return
 	var cells := _split(transforms, _cell_side(rule))
@@ -294,6 +319,9 @@ func _scatter(rule: Dictionary) -> void:
 	var material := _material_for(rule)
 	for cell: Vector2i in cells:
 		var part := _add_cell(rule, cell, cells[cell], transforms, colors, mesh, material)
+		# A dead tree is a mesh of its own, not a bush: its trunk stops the player all the same.
+		if rule.has("trunk"):
+			add_child(_trunks.body(part, _local(cells[cell], transforms, part.position), rule))
 		if shade != null and rule.get("shadow", false):
 			_add_light_shadow(part, shade, _shadow_reach(rule))
 
@@ -346,9 +374,11 @@ func _material_for(rule: Dictionary) -> Material:
 		var spec: Dictionary = rule["grass"].duplicate()
 		var reach := float(rule.get("visible_to", DEFAULT_RANGE))
 		spec["fade_out"] = [reach * 0.72, reach * 0.95]
-		return GrassRing.make_material(spec, _patches)
+		return GrassRing.plant_material(spec, _patches, String(rule["shape"]))
 	if rule.has("stone"):
-		return stone_material(rule["stone"])
+		var rock := stone_material(rule["stone"])
+		rock.set_shader_parameter("foot", float(rule.get("sink", 0.0)))
+		return rock
 	if rule.has("wind"):
 		return wind_material(rule["wind"])
 	if rule.get("textured", false):
@@ -359,12 +389,15 @@ func _material_for(rule: Dictionary) -> Material:
 	return paint
 
 
-## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional).
+## Painted stone with the colours of `stone` (stone, deep, lichen, dust: all optional) and the
+## rock of the library it names (see LibraryRock).
 static func stone_material(stone: Dictionary) -> ShaderMaterial:
 	var paint := ShaderMaterial.new()
 	paint.shader = STONE_SHADER
 	for key: String in stone:
-		paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+		if not key.begins_with("library"):
+			paint.set_shader_parameter("%s_color" % key, Color(stone[key]))
+	LibraryRock.wear(paint, stone)
 	paint.set_shader_parameter("moss", 1.0 if stone.has("moss") else 0.0)
 	return paint
 
@@ -417,7 +450,8 @@ func _add_cell(
 		at.origin -= origin
 		multi.set_instance_transform(i, at)
 		if grassy:
-			multi.set_instance_custom_data(i, colors[members[i]].srgb_to_linear())
+			var tint := colors[members[i]]
+			multi.set_instance_custom_data(i, GrassRing.plant_data(tint, at, rule["shape"]))
 		else:
 			multi.set_instance_color(i, colors[members[i]])
 	var instance := MultiMeshInstance3D.new()
@@ -434,10 +468,42 @@ func _add_cell(
 	)
 	add_child(instance)
 	if rule.get("solid", false):
-		_add_hulls(instance, mesh, members, transforms)
+		var stopping := _stopping(rule, mesh, members, transforms)
+		if not stopping.is_empty():
+			_add_hulls(instance, mesh, stopping, transforms)
 	if rule.get("outline", false):
 		_add_outline(instance, multi, float(rule.get("outline_to", 160.0)))
 	return instance
+
+
+## The transforms of `members`, measured from `origin`.
+static func _local(
+	members: PackedInt32Array, transforms: Array[Transform3D], origin: Vector3
+) -> Array[Transform3D]:
+	var spots: Array[Transform3D] = []
+	for i in members:
+		spots.append(transforms[i].translated(-origin))
+	return spots
+
+
+## The instances of `members` that get a collider. A rule with `solid_from` leaves out the small
+## ones (scale under it) and those that reach into a walk lane: a road is never closed by a stone.
+func _stopping(
+	rule: Dictionary, mesh: Mesh, members: PackedInt32Array, transforms: Array[Transform3D]
+) -> PackedInt32Array:
+	if not rule.has("solid_from"):
+		return members
+	var box := mesh.get_aabb()
+	var half := maxf(box.size.x, box.size.z) * 0.5
+	var kept := PackedInt32Array()
+	for i in members:
+		var size := transforms[i].basis.x.length()
+		var at := transforms[i].origin
+		if size < float(rule["solid_from"]):
+			continue
+		if _lanes.leaves_open(Vector2(at.x, at.z), half * size):
+			kept.append(i)
+	return kept
 
 
 ## The shadow of plants and stones comes from their lighter levels.
@@ -449,7 +515,11 @@ func _add_light_shadow(part: MultiMeshInstance3D, mesh: Mesh, reach: float) -> v
 	caster.multimesh = light
 	caster.material_override = part.material_override
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	caster.visibility_range_end = minf(part.visibility_range_end, reach)
+	# The reach is for one stone: the group is measured from its middle.
+	var spots: Array[Transform3D] = []
+	for i in light.instance_count:
+		spots.append(light.get_instance_transform(i))
+	caster.visibility_range_end = minf(part.visibility_range_end, reach + LodBounds.spread(spots))
 	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	part.add_child(caster)
 
@@ -483,7 +553,7 @@ func _add_hulls(
 ## A cell of trees or bushes: `bush` is a spec of TreeLibrary (model, or a list the cells take
 ## in turn; atlas; lod_ends, the last one is where they vanish; trunk, radius of its collider;
 ## trunk_height, m; lying, length (m) of a log that rests on the ground at both ends; roots, see
-## _add_roots). The whole cell takes one of the colours of the rule.
+## _add_roots; foot, see TrunkBodies). The whole cell takes one of the colours of the rule.
 func _add_bushes(
 	rule: Dictionary,
 	cell: Vector2i,
@@ -532,9 +602,13 @@ func _add_bushes(
 	var level := int(spec.get("shadow_level", 1))
 	var shade := steps.slice(0, steps.size() - level)
 	shade.append(maxf(THIN_SHADOW, float(shade[-1]) * 1.5 if shade else 0.0))
-	_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+	# `shadow`: false for the small plants of a marsh, whose shade nobody misses.
+	if spec.get("shadow", true):
+		_add_shadow(part, TreeLibrary.mesh(model, String(spec["atlas"]), shade, level))
+	else:
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if spec.has("trunk"):
-		_add_trunks(part, spots, spec)
+		add_child(_trunks.body(part, spots, spec))
 	if spec.has("roots"):
 		_add_roots(part, spots, spec["roots"])
 	return part
@@ -711,41 +785,6 @@ func _add_roots(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dict
 		roots.multimesh = many
 		roots.visibility_range_end = float(spec["visible_to"])
 		add_child(roots)
-
-
-## Colliders that stop the player at the trunks of a cell: standing cylinders, `trunk` metres of
-## radius at scale 1, or boxes along the logs that lie on the ground.
-func _add_trunks(part: MultiMeshInstance3D, trees: Array[Transform3D], spec: Dictionary) -> void:
-	var radius := float(spec["trunk"])
-	var body := StaticBody3D.new()
-	body.name = "%s_trunks" % part.name
-	body.collision_layer = LAYER_WORLD
-	body.position = part.position
-	for at in trees:
-		var size := at.basis.y.length()
-		var shape := CollisionShape3D.new()
-		if spec.has("lying"):
-			var box := BoxShape3D.new()
-			box.size = Vector3(float(spec["lying"]), radius * 1.7, radius * 1.7) * size
-			shape.shape = box
-			shape.basis = at.basis.orthonormalized()
-			shape.position = at.origin + at.basis.y * radius * 0.74
-		else:
-			var tall := float(spec.get("trunk_height", TRUNK_HEIGHT / size)) * size
-			shape.shape = _trunk_shape(snappedf(radius * size, TRUNK_STEP), snappedf(tall, 0.1))
-			shape.position = at.origin + Vector3.UP * (tall * 0.5 - 1.0)
-		body.add_child(shape)
-	add_child(body)
-
-
-func _trunk_shape(radius: float, tall: float) -> CylinderShape3D:
-	var key := Vector2(radius, tall)
-	if not _trunks.has(key):
-		var shape := CylinderShape3D.new()
-		shape.radius = radius
-		shape.height = tall
-		_trunks[key] = shape
-	return _trunks[key]
 
 
 ## The thin line of stones, walls and houses: a warm sepia that stays brown in full sun and

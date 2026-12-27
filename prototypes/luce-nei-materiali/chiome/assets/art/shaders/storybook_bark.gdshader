@@ -1,0 +1,130 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Bark of the trees built by tools/blender/trees/make_tree.py: painted plates, moss and earth
+// near the ground, and a thin sepia line where the trunk turns away from the eye, in place of
+// a second mesh for the outline.
+// Vertex colour: R = sway, G = openness, B = height on the trunk (0 ground, 1 at 1.2 m),
+// A = 1 where the bark has its own width, 0 where it is stretched four times.
+shader_type spatial;
+
+#include "res://assets/art/shaders/wind.gdshaderinc"
+#include "res://assets/art/shaders/far_fade.gdshaderinc"
+
+group_uniforms surface;
+uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D bark_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float normal_depth : hint_range(0.0, 2.0) = 1.0;
+instance uniform vec3 bark_tint : source_color = vec3(1.0);
+// Dead wood: what is left of the red, green and blue of the living bark.
+uniform vec3 weathering = vec3(1.0);
+uniform vec3 moss_color : source_color = vec3(0.46, 0.47, 0.22);
+uniform float moss_amount : hint_range(0.0, 1.0) = 0.45;
+// How far the moss climbs on the foot, as a share of the mossy height, and the size of a tuft (m).
+uniform float moss_reach : hint_range(0.0, 1.5) = 0.55;
+uniform float moss_metres = 0.6;
+// 0 = an even coat, 1 = moss only in patches of about `patch_metres`.
+uniform float moss_patches : hint_range(0.0, 1.0) = 0.0;
+uniform float patch_metres = 1.6;
+// Pale crusts scattered on the trunk.
+uniform vec3 lichen_color : source_color = vec3(0.66, 0.68, 0.55);
+uniform float lichen_amount : hint_range(0.0, 1.0) = 0.0;
+
+group_uniforms ink;
+uniform vec3 ink_color : source_color = vec3(0.29, 0.188, 0.129);
+uniform float ink_width : hint_range(0.0, 0.6) = 0.2;
+
+group_uniforms wind;
+uniform float sway_amplitude = 0.22;
+
+group_uniforms ramp;
+uniform vec3 shadow_tint : source_color = vec3(0.56, 0.53, 0.76);
+uniform vec3 mid_tint : source_color = vec3(1.0, 0.96, 0.90);
+uniform vec3 light_tint = vec3(1.42, 1.28, 1.02);
+uniform float band_low : hint_range(0.0, 1.0) = 0.16;
+uniform float band_high : hint_range(0.0, 1.0) = 0.58;
+uniform float band_softness : hint_range(0.001, 0.3) = 0.12;
+
+varying vec3 v_world;
+varying vec3 v_up;
+
+void vertex() {
+	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_up = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	vec3 offset = wind_offset(MODEL_MATRIX[3].xyz, v_world, COLOR.r, sway_amplitude, TIME);
+	VERTEX += inverse(mat3(MODEL_MATRIX)) * offset;
+}
+
+float tuft_noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(
+		mix(wind_hash(i), wind_hash(i + vec2(1.0, 0.0)), f.x),
+		mix(wind_hash(i + vec2(0.0, 1.0)), wind_hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+void fragment() {
+	// On the flare the plates repeat instead of stretching: two whole numbers of them, blended.
+	float stretch = 1.0 + 3.0 * (1.0 - COLOR.a);
+	float few = floor(stretch + 0.01);
+	float more = smoothstep(0.3, 0.7, stretch - few);
+	vec2 near_x = dFdx(UV);
+	vec2 near_y = dFdy(UV);
+	vec2 low = vec2(few, 1.0);
+	vec3 paint = textureGrad(bark_tex, UV * low, near_x * low, near_y * low).rgb;
+	vec3 bump = textureGrad(bark_normal, UV * low, near_x * low, near_y * low).rgb;
+	if (more > 0.0) {
+		vec2 high = vec2(few + 1.0, 1.0);
+		paint = mix(paint, textureGrad(bark_tex, UV * high, near_x * high, near_y * high).rgb, more);
+		bump = mix(bump, textureGrad(bark_normal, UV * high, near_x * high, near_y * high).rgb, more);
+	}
+	paint *= bark_tint * weathering;
+	float luma = dot(paint, vec3(0.3, 0.6, 0.1));
+	// Moss sits on the upper side of the limbs and climbs the foot of the trunk.
+	vec2 skin = vec2(v_world.x + v_world.z * 0.7, v_world.y * 0.8 + v_world.z * 0.35) / moss_metres;
+	float tufts = tuft_noise(skin) * 0.6 + tuft_noise(skin * 2.9 + 7.0) * 0.4;
+	// Near the eye the cushion is made of tips: a ragged edge, dark where it meets the bark.
+	float near = 1.0 - smoothstep(14.0, 30.0, length(VERTEX));
+	float nap = 0.5;
+	if (near > 0.0) {
+		nap = mix(0.5, tuft_noise(skin * 9.0) * 0.55 + tuft_noise(skin * 23.0 + 5.0) * 0.45, near);
+	}
+	float cover = moss_reach * (0.35 + 1.3 * tufts) - COLOR.b + (nap - 0.5) * 0.30;
+	float climb = smoothstep(mix(-0.40, -0.03, near), mix(0.35, 0.11, near), cover);
+	float above = v_up.y + (tufts - 0.5) * 0.9 + (nap - 0.5) * 0.4;
+	float moss = max(smoothstep(mix(0.35, 0.50, near), mix(0.8, 0.64, near), above) * 0.8, climb);
+	float patch_at = tuft_noise(skin * moss_metres / patch_metres + 3.0) * 0.7 + tufts * 0.3;
+	moss *= mix(1.0, smoothstep(0.46, 0.60, patch_at), moss_patches);
+	// Crusts with a ragged edge: each layer of noise is turned, or its grid shows as squares.
+	vec2 turned = mat2(vec2(0.80, 0.60), vec2(-0.60, 0.80)) * skin;
+	float crust = tuft_noise(turned * 1.1 + 31.0) * 0.42 + tuft_noise(skin * 3.1) * 0.33;
+	crust += tuft_noise(turned.yx * 8.3 + 11.0) * 0.25;
+	float lichen = smoothstep(0.60, 0.68, crust);
+	paint = mix(paint, lichen_color * (0.7 + luma), lichen * lichen_amount);
+	float cushion = moss * moss_amount;
+	vec3 green = moss_color * mix(0.5 + luma * 1.2 + tufts * 0.4, 0.34 + luma * 0.6 + tufts * 0.4 + nap * 0.8, near);
+	green *= 1.0 - 0.45 * near * (1.0 - smoothstep(0.35, 0.95, moss));
+	paint = mix(paint, green, cushion);
+	vec2 tips = vec2(nap, tuft_noise(skin * 9.0 + 31.0)) - 0.5;
+	bump = mix(bump, vec3(0.5 + tips * 0.9, 1.0), cushion * near);
+	paint *= mix(0.62, 1.0, COLOR.g) * mix(0.72, 1.0, smoothstep(0.0, 0.22, COLOR.b));
+	float rim = clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0);
+	// The line keeps about the same width on screen near and far.
+	float line_width = ink_width + clamp(fwidth(rim) * 1.2, 0.0, 0.35);
+	paint = mix(ink_color, paint, smoothstep(line_width * 0.55, line_width, rim));
+	ALBEDO = clamp(paint, 0.0, 1.0);
+	NORMAL_MAP = bump;
+	NORMAL_MAP_DEPTH = normal_depth;
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+}
+
+void light() {
+	float lit = clamp(dot(NORMAL, LIGHT) * 0.85 + 0.15, 0.0, 1.0) * ATTENUATION;
+	float t1 = smoothstep(band_low - band_softness, band_low + band_softness, lit);
+	float t2 = smoothstep(band_high - band_softness, band_high + band_softness, lit);
+	vec3 tone = mix(shadow_tint, mid_tint, t1);
+	tone = mix(tone, light_tint, t2);
+	float reach = LIGHT_IS_DIRECTIONAL ? 1.0 : clamp(ATTENUATION * 4.0, 0.0, 1.0);
+	DIFFUSE_LIGHT += LIGHT_COLOR * tone * reach * (1.0 / PI);
+}

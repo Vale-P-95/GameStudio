@@ -12,6 +12,8 @@ const DEFAULT_SLOT := 0
 var data := DataRegistry.new()
 ## File layer. Replace in tests with one pointing at a temp folder.
 var save_service := SaveService.new()
+## Slot that saving and loading use when none is named.
+var active_slot := DEFAULT_SLOT
 ## The player's book. Saved under "bestiary".
 var bestiary := Bestiary.new()
 ## Coins, materials, kit and weapon rack. Saved under "stores".
@@ -22,6 +24,8 @@ var arsenal := Arsenal.new()
 var page_rewards := PageRewards.new(arsenal, stores, bestiary, data)
 ## Loose objects taken or moved. Saved under "props".
 var props := PropState.new()
+## Where the great machines have been left. Saved under "machines".
+var machines := MachineState.new()
 ## Wren's skills and points. Saved under "skills".
 var skills := SkillTree.new()
 var collection := Collection.new()
@@ -37,6 +41,8 @@ var audio := AudioVolumes.new()
 var controls := ControlBindings.new()
 ## Picture options, kept in user settings.
 var graphics := GraphicsSettings.new()
+## Camera sensitivity and inversion, kept in user settings.
+var camera := CameraSettings.new()
 ## Lessons of the first quarter hour already given. Saved under "onboarding".
 var onboarding := OnboardingState.new()
 ## The first-launch comfort switches, kept in user settings.
@@ -67,6 +73,7 @@ func _ready() -> void:
 	register_saveable("stores", stores)
 	register_saveable("arsenal", arsenal)
 	register_saveable("props", props)
+	register_saveable("machines", machines)
 	register_saveable("skills", skills)
 	register_saveable("collection", collection)
 	register_saveable("hints", hints)
@@ -86,8 +93,10 @@ func _ready() -> void:
 	language.load_saved()
 	audio.load_saved()
 	controls.load_saved()
+	camera.load_saved()
 	graphics.load_saved()
 	graphics.apply_window(get_window())
+	add_child(AutoGraphicsDriver.new(graphics))
 	accessibility.load_assist()
 	Engine.time_scale = accessibility.game_speed
 	if presets.load_saved():
@@ -134,14 +143,12 @@ func collect_state() -> Dictionary:
 	return state
 
 
-## Hands each provider its part of `state`. Missing keys are skipped.
+## Hands each provider its part of `state`. A provider whose part is missing
+## (or is not a Dictionary) starts anew, not from the game being played.
 func apply_state(state: Dictionary) -> void:
 	for key in _saveables:
-		if state.has(key):
-			_saveables[key].load_state(state[key])
-	# A save older than the story starts it anew, not from the choices just made.
-	if not state.has("story"):
-		story.load_state({})
+		var part: Variant = state.get(key)
+		_saveables[key].load_state(part if part is Dictionary else {})
 
 
 ## Puts every registered system back to the state of a new game. The save on
@@ -151,22 +158,26 @@ func new_game() -> void:
 		_saveables[key].load_state({})
 
 
-## Saves every registered system to `slot`.
-func save_game(slot: int = DEFAULT_SLOT) -> Error:
-	var err := save_service.save_slot(slot, collect_state())
+## Saves every registered system to `slot`, or to `active_slot` if negative.
+func save_game(slot: int = -1) -> Error:
+	var target := active_slot if slot < 0 else slot
+	var err := save_service.save_slot(target, collect_state())
 	if err == OK:
-		Events.game_saved.emit(slot)
+		active_slot = target
+		Events.game_saved.emit(target)
 	return err
 
 
-## Loads `slot` into every registered system. Returns false if the slot is
-## missing or unreadable.
-func load_game(slot: int = DEFAULT_SLOT) -> bool:
-	var state := save_service.load_slot(slot)
+## Loads `slot` (or `active_slot` if negative) into every registered system.
+## Returns false, changing nothing, if the slot is missing or unreadable.
+func load_game(slot: int = -1) -> bool:
+	var target := active_slot if slot < 0 else slot
+	var state := save_service.load_slot(target)
 	if state.is_empty():
 		return false
+	active_slot = target
 	apply_state(state)
-	Events.game_loaded.emit(slot)
+	Events.game_loaded.emit(target)
 	return true
 
 

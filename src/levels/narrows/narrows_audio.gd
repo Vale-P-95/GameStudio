@@ -28,6 +28,7 @@ var _players: Dictionary[String, AudioStreamPlayer3D] = {}
 var _places: Dictionary[String, Array] = {}
 var _waits: Dictionary[String, float] = {}
 var _night := false
+var _wreck: LandSpot
 var _clock: DayNightCycle
 
 
@@ -54,6 +55,10 @@ func setup(data: Dictionary, height_at: Callable, water_level: float) -> void:
 			winds += 1
 			var at := Vector3(float(poi["x"]), float(poi["y"]) + 6.0, float(poi["z"]))
 			_add_loop("cliff_wind", winds, at, 10.0, 70.0)
+	for piece: Dictionary in data["objects"]:
+		if piece["k"] == "coast_wreck":
+			var at := Vector3(float(piece["x"]), float(piece["y"]) + 1.5, float(piece["z"]))
+			_wreck = _add_loop("wreck", 1, at, 5.0, 40.0)
 	for voice: String in VOICES:
 		_add_voice(voice, data["objects"])
 
@@ -67,7 +72,7 @@ func _process(delta: float) -> void:
 		if _waits[voice] > 0.0:
 			continue
 		var rest: Vector2 = VOICES[voice][1]
-		_waits[voice] = randf_range(rest.x, rest.y)
+		_waits[voice] = randf_range(rest.x, rest.y) * LandSpot.REST
 		if camera == null or (_night and VOICES[voice][3]):
 			continue
 		var near := places_near(voice, camera.global_position)
@@ -100,6 +105,12 @@ func set_night(night: bool) -> void:
 	for spot in _shore:
 		spot.stream = bed
 		spot.play(randf() * bed.get_length())
+	if _wreck != null:
+		# The hulk has its own creak by night.
+		var hulk: AudioStreamOggVorbis = load(BED % ["wreck", 2 if night else 1])
+		hulk.loop = true
+		_wreck.stream = hulk
+		_wreck.play(randf() * hulk.get_length())
 
 
 func _find_clock() -> void:
@@ -125,6 +136,8 @@ func _add_voice(voice: String, objects: Array) -> void:
 	player.name = voice.to_pascal_case()
 	player.stream = Sfx.takes(CALL % voice, 1.05)
 	player.bus = &"Ambience"
+	player.volume_db = LandSpot.BEHIND_DB
+	player.max_db = LandSpot.CEILING_DB
 	player.max_distance = VOICES[voice][2]
 	player.unit_size = player.max_distance / 6.0
 	add_child(player)

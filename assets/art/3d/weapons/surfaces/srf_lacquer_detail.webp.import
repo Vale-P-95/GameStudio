@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chfwq35e0ckpb"
-path="res://.godot/imported/srf_lacquer_detail.webp-43f65c156e1c9fca7e197fb007dd9ace.ctex"
+path.s3tc="res://.godot/imported/srf_lacquer_detail.webp-43f65c156e1c9fca7e197fb007dd9ace.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/weapons/surfaces/srf_lacquer_detail.webp"
-dest_files=["res://.godot/imported/srf_lacquer_detail.webp-43f65c156e1c9fca7e197fb007dd9ace.ctex"]
+dest_files=["res://.godot/imported/srf_lacquer_detail.webp-43f65c156e1c9fca7e197fb007dd9ace.s3tc.ctex"]
 
 [params]
 

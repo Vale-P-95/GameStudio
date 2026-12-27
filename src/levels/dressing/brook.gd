@@ -8,6 +8,8 @@ const WATER := preload("res://assets/art/shaders/storybook_brook.gdshader")
 const FLOW_MAP := "res://assets/art/textures/water/flow_%s.png"
 ## Distance between two cross sections (m).
 const STEP := 0.4
+## The same for a course narrower than NARROW, whose bends would show corners.
+const STEP_NARROW := 0.12
 ## The water over the bottom of the groove (m).
 const DEPTH := 0.22
 ## Slope (metres down per metre) that is a full waterfall.
@@ -19,12 +21,17 @@ const SWELL := 0.22
 ## Below this width (m) a course also opens into pools, this much wider.
 const NARROW := 1.5
 const POOL := 1.3
+const COURSE_STEP := 0.4
+
+## Middle of the water every COURSE_STEP metres, in x and z, and its width (m) there.
+var course := PackedVector2Array()
+var course_width := 0.0
 
 
 ## `points` are x, z pairs from the spring down; `height_at` gives the ground at x, z. `look`
 ## replaces uniforms of the water shader (water_color, light_color, foam_color, mirror, clearness).
 ## With `look.flow`, the name of a baked flow map, the river runs on the lake shader instead: its
-## current, its foam and a real mirror.
+## current, its foam and a real mirror; `look.uniforms` then sets any other value of that shader.
 func setup(points: Array, width: float, height_at: Callable, look := {}) -> void:
 	var curve := Curve2D.new()
 	for i in points.size():
@@ -35,6 +42,9 @@ func setup(points: Array, width: float, height_at: Callable, look := {}) -> void
 	var start := curve.sample_baked(0.0)
 	position = Vector3(start.x, height_at.call(start.x, start.y), start.y)
 	mesh = _build(curve, width, height_at)
+	course_width = width
+	for i in int(curve.get_baked_length() / COURSE_STEP) + 1:
+		course.append(curve.sample_baked(i * COURSE_STEP))
 	if look.has("flow"):
 		material_override = _flowing(look, width, curve.get_baked_length())
 	else:
@@ -56,15 +66,25 @@ func _flowing(look: Dictionary, width: float, length: float) -> ShaderMaterial:
 	material.set_shader_parameter("foam_color", look.get("foam_color", Color(0.93, 0.95, 0.9)))
 	# A dim mirror does not earn its march over the screen: under the cedars the frame is full.
 	var mirror := float(look.get("mirror", 1.0))
-	material.set_shader_parameter("reflection_strength", mirror if mirror > 0.3 else 0.0)
+	if mirror > 0.3:
+		material.set_shader_parameter("reflection_strength", mirror)
+	else:
+		StorybookAtmosphere.drop_mirror(material)
 	material.set_shader_parameter("sky_shine", 0.5 * mirror)
-	material.set_shader_parameter("alpha_shallow", 1.0 - 0.45 * float(look.get("clearness", 0.6)))
+	# A hand of water hides little: the wet stones of the bed are most of what one sees.
+	var clearness := clampf(float(look.get("clearness", 0.6)), 0.0, 1.0)
+	material.set_shader_parameter("alpha_shallow", lerpf(0.5, 0.05, clearness))
+	material.set_shader_parameter("alpha_deep", lerpf(0.9, 0.55, clearness))
+	material.set_shader_parameter("depth_fade", 0.9)
 	# A narrow bed: the shore bands and the soft edge of a lake would cover it all.
 	material.set_shader_parameter("foam_strength", 0.0)
 	material.set_shader_parameter("shore_fade", 0.25)
 	material.set_shader_parameter("flow_map", load(FLOW_MAP % look["flow"]))
 	material.set_shader_parameter("flow_length", length)
 	material.set_shader_parameter("flow_width", width)
+	var extra: Dictionary = look.get("uniforms", {})
+	for key: String in extra:
+		material.set_shader_parameter(key, extra[key])
 	return material
 
 
@@ -75,16 +95,22 @@ func _spot(pair: Array) -> Vector2:
 func _build(curve: Curve2D, width: float, height_at: Callable) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var rows := int(curve.get_baked_length() / STEP)
+	var step := STEP_NARROW if width < NARROW else STEP
+	var rows := int(curve.get_baked_length() / step)
 	var level := INF
+	# A fall is read over STEP metres however fine the rows are, or every dip would turn white.
+	var behind := roundi(STEP / step)
+	var levels := PackedFloat32Array()
 	for i in rows + 1:
-		var along := i * STEP
+		var along := i * step
 		var at := curve.sample_baked(along)
 		var ahead := curve.sample_baked(along + 0.1) - curve.sample_baked(along - 0.1)
 		var bed: float = height_at.call(at.x, at.y)
-		var before := level
 		level = minf(level, bed + DEPTH)  # water never climbs
-		var fall := clampf((before - level) / STEP / FALL_SLOPE, 0.0, 1.0) if i > 0 else 0.0
+		levels.append(level)
+		var back_row := maxi(i - behind, 0)
+		var run := maxi(i - back_row, 1) * step
+		var fall := clampf((levels[back_row] - level) / run / FALL_SLOPE, 0.0, 1.0)
 		var wide := width * (1.0 + SWELL * sin(along * 1.3) * cos(along * 0.47))
 		if width < NARROW:
 			# A hill brook pools where it rests and pinches where it drops, or it is a pipe.

@@ -1,0 +1,66 @@
+# Carro a vela (tavola 222): scafo su 4 ruote, albero, due pennoni, vela, capanna, timone, ancora
+def R(x,y,w,h) = ((x+6)/4096, 1-(y+h-6)/4096, (x+w-6)/4096, 1-(y+6)/4096)
+def wood(i) = R(2048*(i%2), 256*((i//2)%4), 2048, 256)
+def W(m,i,t) = m | box_uv(rect=wood(i)) | vcolor(color=(t,t*0.96,t*0.9)) | mat("kit")
+def beam(p0,p1,r,i) = W(tube([p0,p1],r=r), i, 0.9)
+# scafo: sezioni lungo X (poppa -2.4, prua +2.4), bordo in alto
+def sect(w,zb,zt) = [(-w,zt),(-w*0.93,zb+0.22),(-w*0.55,zb),(w*0.55,zb),(w*0.93,zb+0.22),(w,zt)]
+ST = [(-2.45,0.62,1.05,1.95),(-1.9,0.85,0.8,1.62),(-0.9,0.98,0.68,1.42),(0.4,0.98,0.66,1.38),(1.4,0.82,0.74,1.48),(2.15,0.5,0.95,1.72),(2.6,0.12,1.3,2.05)]
+def sx(w,zb,zt,x) = [(x,p[0],p[1]) for p in sect(w,zb,zt)]
+hull = W(sheet([sx(w,zb,zt,x) for (x,w,zb,zt) in ST], t=0.07), 2, 0.92)
+def rail(s,dz,r,i,t) = W(tube([(x, s*(w*(1.0 if dz>-0.1 else 0.965)+0.03), zt+dz) for (x,w,zb,zt) in ST], r=r), i, t)
+rail_l = rail(1,0,0.06,1,0.8)
+rail_r = rail(-1,0,0.06,3,0.8)
+stripe_l = rail(1,-0.2,0.035,5,0.8) | vcolor(color=(0.75,0.32,0.2))
+stripe_r = rail(-1,-0.2,0.035,5,0.8) | vcolor(color=(0.75,0.32,0.2))
+_pk = W(box(3.9,0.2,0.05) | bevel(all,0.01), 1, 0.95)
+deck = inst(_pk, at=[(0,-0.72+0.205*k,0.98) for k in range(8)])
+# ruota: cerchione, cerchio di ferro, mozzo, 10 raggi
+_felloe = W(pipe(0.66,0.54,0.13,segs=24), 4, 0.85) | rot(90,0,0)
+_tire = pipe(0.7,0.65,0.15,segs=24) | rot(90,0,0) | box_uv(rect=R(2048,3584,512,512)) | mat("kit")
+_hub = W(cyl(0.14,0.3,segs=12), 6, 0.75) | rot(90,0,0)
+_cap = cyl(0.07,0.38,segs=10) | rot(90,0,0) | box_uv(rect=R(2048,3584,512,512)) | mat("kit")
+_spoke = W(cyl(0.04,0.45,segs=8), 2, 0.95) | move(0,0,0.34)
+WP = [(-1.5,-1.12,0.7),(1.45,-1.12,0.7),(-1.5,1.12,0.7),(1.45,1.12,0.7)]
+felloes = inst(_felloe, at=WP)
+tires = inst(_tire, at=WP)
+hubs = inst(_hub, at=WP)
+caps = inst(_cap, at=WP)
+spokes = inst(_spoke, at=[p for p in WP for k in range(10)], rot=[(0,36*k,0) for p in WP for k in range(10)])
+axle_a = beam((-1.5,-1.2,0.7),(-1.5,1.2,0.7),0.08,0)
+axle_f = beam((1.45,-1.2,0.7),(1.45,1.2,0.7),0.08,2)
+# albero e pennoni
+mast = beam((0.25,0,0.8),(0.25,0,5.6),0.09,1)
+yard_top = beam((0.42,-1.75,5.1),(0.42,1.75,4.75),0.055,3)
+yard_low = beam((0.42,-1.6,2.75),(0.42,1.6,2.65),0.045,5)
+bowsprit = beam((2.2,0,1.6),(3.35,0,2.3),0.06,4)
+def sail_pt(i,j) = (0.45+0.55*sin(pi*i/12)*sin(pi*j/12*0.9+0.15), (-1.65+3.3*j/12)*(1-0.04*sin(pi*i/12)), 5.05-0.02*j*1.2-(2.35-0.1*j/12)*i/12)
+sail = sheet([[sail_pt(i,j) for j in range(13)] for i in range(13)], t=0.015) | box_uv(rect=R(0,2048,2048,1024)) | vcolor(color=(0.98,0.68,0.36)) | mat("kit")
+def patch(i0,j0,c) = sheet([[(sail_pt(i0+a,j0+b)[0]+0.018, sail_pt(i0+a,j0+b)[1], sail_pt(i0+a,j0+b)[2]) for b in range(3)] for a in range(4)], t=0.008) | box_uv(rect=R(0,2048,2048,1024)) | vcolor(color=c) | mat("kit")
+patch_a = patch(2,2,(0.85,0.45,0.25))
+patch_b = patch(6,8,(0.92,0.8,0.55))
+# corde
+def rope(a,b) = tube([a,((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2-0.08),b], r=0.016) | box_uv(rect=R(3584,3072,512,512)) | mat("kit")
+ROPES = [((0.25,0,5.55),(3.35,0,2.3)),((0.25,0,5.55),(-2.4,0,1.95)),((0.25,0,5.55),(-0.4,0.98,1.42)),((0.25,0,5.55),(-0.4,-0.98,1.42)),((0.42,-1.6,2.75),(1.6,-0.75,1.5)),((0.42,1.6,2.65),(1.6,0.75,1.5))]
+r0 = rope(ROPES[0][0], ROPES[0][1])
+r1 = rope(ROPES[1][0], ROPES[1][1])
+r2 = rope(ROPES[2][0], ROPES[2][1])
+r3 = rope(ROPES[3][0], ROPES[3][1])
+r4 = rope(ROPES[4][0], ROPES[4][1])
+r5 = rope(ROPES[5][0], ROPES[5][1])
+# capanna di poppa
+_post = W(cyl(0.05,1.1,segs=8), 0, 0.8)
+hposts = inst(_post, at=[(x,y,1.55) for x in [-2.0,-0.75] for y in [-0.68,0.68]])
+def hroof(s) = sheet([[(-2.2+1.6*i/6, s*0.95*j/4, 2.55-0.42*j/4+(noise(i*0.8,j*0.8,0,4)-0.5)*0.07) for j in range(5)] for i in range(7)], t=0.1) | box_uv(rect=R(0,3072,2048,1024)) | mat("kit")
+roof_l = hroof(1)
+roof_r = hroof(-1)
+ridge = beam((-2.3,0,2.62),(-0.5,0,2.62),0.05,6)
+wall = W(box(1.2,0.05,0.55), 3, 0.85) | move(-1.38,0.7,1.6)
+wall2 = wall | move(0,-1.4,0)
+# timone e ancora
+rudder = W(extrude2d([(0,0),(0.55,0),(0.55,0.75),(0.12,0.95),(0,0.95)],-0.03,0.03) | rot(90,0,0), 7, 0.85) | move(-3.0,0,0.75)
+tiller = beam((-2.55,0,1.7),(-2.1,0,2.0),0.035,1)
+def iron(m) = m | box_uv(rect=R(2048,3584,512,512)) | mat("kit")
+shank = iron(tube([(-2.9,-0.95,0.08),(-2.3,-0.9,0.55)], r=0.045))
+arms = iron(tube([(-3.15,-0.75,0.3),(-3.05,-0.95,0.08),(-2.9,-0.95,0.06),(-2.75,-1.1,0.08),(-2.62,-1.2,0.3)], r=0.04))
+chain = rope((-2.3,-0.9,0.55),(-2.05,-0.8,1.55))

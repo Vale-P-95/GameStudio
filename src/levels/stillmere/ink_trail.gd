@@ -21,6 +21,8 @@ const MOTES_PATH := "res://src/levels/stillmere/ink_motes.gdshader"
 @export var visible_to: float = 45.0
 
 var _points: PackedVector3Array = PackedVector3Array()
+var _pieces: Array[MeshInstance3D] = []
+var _unrolled := 1.0
 
 
 ## Lays the thread along `route` (x and z used). `surface` is a
@@ -42,7 +44,21 @@ func build(route: PackedVector3Array, surface: Callable) -> void:
 		var piece := _piece(first, last, material)
 		piece.add_child(_motes(first, last, piece.position, mote))
 		add_child(piece)
+		_pieces.append(piece)
 		first = last
+
+
+## Draws the thread up to `share` of its length, 0..1, each piece growing after the one before;
+## at 0 nothing is drawn.
+func unroll(share: float) -> void:
+	visible = share > 0.0
+	if share == _unrolled:
+		return
+	_unrolled = share
+	for i in _pieces.size():
+		var grown := clampf(share * _pieces.size() - i, 0.0, 1.0)
+		_pieces[i].visible = grown > 0.0
+		_pieces[i].scale = Vector3.ONE * maxf(smoothstep(0.0, 1.0, grown), 0.001)
 
 
 ## The points of the thread, from the start of the route to its end.

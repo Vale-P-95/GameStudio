@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_ground",
+ "tile_m": 3.0,
+ "depth_m": 0.07,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Terra rosso-ocra spaccata in zolle di misure diverse, con punti sbriciolati: conche secche e calanchi.",
+ "px": 2048,
+ "normal_match": 0.95,
+ "normal_steepness": 0.82
+}

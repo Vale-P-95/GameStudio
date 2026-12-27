@@ -12,6 +12,7 @@ Usage:
 import os
 import sys
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -50,6 +51,11 @@ def _proxy_weights(ob, arm):
         with _ctx(proxy):
             bpy.ops.object.voxel_remesh()
         _parent([proxy], arm, "ARMATURE_AUTO")
+        if all(not v.groups for v in proxy.data.vertices):
+            # bone heat fails for the whole mesh when the remesh leaves floating specks (thin hair): drop them and retry
+            _largest_island(proxy)
+            proxy.vertex_groups.clear()
+            _parent([proxy], arm, "ARMATURE_AUTO")
         dt = ob.modifiers.new("WeightTransfer", "DATA_TRANSFER")
         dt.object = proxy
         dt.use_vert_data = True
@@ -67,6 +73,30 @@ def _proxy_weights(ob, arm):
         if not data.users:
             bpy.data.meshes.remove(data)
 
+
+
+def _largest_island(ob):
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    seen, parts = set(), []
+    for v in bm.verts:
+        if v in seen:
+            continue
+        seen.add(v)
+        part, todo = [], [v]
+        while todo:
+            a = todo.pop()
+            part.append(a)
+            for e in a.link_edges:
+                b = e.other_vert(a)
+                if b not in seen:
+                    seen.add(b)
+                    todo.append(b)
+        parts.append(part)
+    keep = max(parts, key=len)
+    bmesh.ops.delete(bm, geom=[v for part in parts if part is not keep for v in part], context="VERTS")
+    bm.to_mesh(ob.data)
+    bm.free()
 
 
 def _height(obs):

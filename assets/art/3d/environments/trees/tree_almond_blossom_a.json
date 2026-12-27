@@ -1,0 +1,26 @@
+{
+ "name": "tree_almond_blossom_a",
+ "lods": [
+  {
+   "bark_tris": 702,
+   "leaf_tris": 1544,
+   "bytes": 124132
+  },
+  {
+   "bark_tris": 186,
+   "leaf_tris": 610,
+   "bytes": 61844
+  },
+  {
+   "bark_tris": 76,
+   "leaf_tris": 68,
+   "bytes": 11592
+  }
+ ],
+ "size_m": [
+  2.61,
+  2.26,
+  1.39
+ ],
+ "bark": "cherry_vales"
+}

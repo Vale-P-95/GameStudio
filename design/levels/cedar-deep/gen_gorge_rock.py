@@ -2,7 +2,8 @@
 si spezzano in mensole, fessure, orlo di zolla sospeso. Seguono la heightmap del livello, quindi scala, ponti e
 sentieri restano liberi: se cambia `gen_gorge.py`, basta rilanciare.
 
-Uso:  python3 gen_gorge_rock.py        (dopo gen_layout.py; richiede numpy, scipy, scikit-image)
+Uso:  python3 gen_gorge_rock.py [yard]   (dopo gen_layout.py; richiede numpy, scipy, scikit-image)
+Con `yard` rifa' solo la rupe del villaggio e lascia com'e' la gola coi suoi massi.
 Scrive anche i massi (boulder_<n>.glb) e dove stanno (cedar_deep_boulders.json). Scrive assets/art/3d/environments/cedar_deep/cedar_rock_walls/walls_<luogo>_<n>.glb, un tratto ogni TILE metri,
 in coordinate del livello. Colore dei vertici: R = tinta della lastra, G = fessure, B = muschio.
 """
@@ -24,7 +25,30 @@ import rock_sculpt as rock  # noqa: E402
 OUT = HERE.parents[2] / "assets/art/3d/environments/cedar_deep/cedar_rock_walls"
 DATA = HERE.parents[2] / "src/levels/cedar_deep/data/cedar_deep_boulders.json"
 SEED = 1941
+ROUND = dict(side=2.3, tall=1.35, bulge=0.80, chips=0.95)      # la rupe della casa grande: massi arrotondati, come nella tavola
 ROCKS = 6                        # modelli di masso
+
+
+def ground(land, x, z):
+    """Quota del terreno fra i campioni (bilineare)."""
+    fx, fz = np.clip(x + HALF, 0, N - 1.001), np.clip(z + HALF, 0, N - 1.001)
+    j, i = fx.astype(int), fz.astype(int)
+    tx, tz = fx - j, fz - i
+    return (land[i, j] * (1 - tx) + land[i, j + 1] * tx) * (1 - tz) + (land[i + 1, j] * (1 - tx) + land[i + 1, j + 1] * tx) * tz
+
+
+def unbury(land, spots, models):
+    """Sul pendio la quota minima attorno al centro seppellisce il masso: se ne esce meno del 15% della sua
+    altezza, lo si alza finche' ne esce il 45%. Non tocca il generatore di numeri casuali."""
+    for spot in spots:
+        model, x, y, z, turn, size = spot
+        v = models[model] * size
+        c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        out = (y + v[:, 1] - ground(land, x + c * v[:, 0] + s * v[:, 2], z - s * v[:, 0] + c * v[:, 2])).max()
+        tall = np.ptp(v[:, 1])
+        if out < 0.15 * tall:
+            spot[2] = round(float(y + 0.45 * tall - out), 2)
+    return spots
 
 
 def boulders(land, layout):
@@ -58,13 +82,14 @@ def boulders(land, layout):
 def places(info, paths):
     """Luoghi da vestire: riquadro (x0, x1, z0, z1), sporgenza delle lastre; rampe, scivolo e sentieri da lasciare liberi."""
     yard = info["yard_y"]
-    corners = [village.world(p) for p in ((6.0, 12.0), (46.0, 52.0))]
+    corners = [village.world(p) for p in ((-6.0, 3.0), (50.0, 58.0))]
     (xa, za), (xb, zb) = corners
     return dict(
         gorge=dict(box=(-52.0, 50.0, -40.0, 104.0), out=(0.55, 2.1),
                    paths=[paths[k]["pts"] for k in ("pact_return", "camp_to_watch")], ramps=[info["stair"]],
                    slides=[(*gorge.SLIDE, info["landing_y"], gorge.SLIDE_DROP)]),
-        yard=dict(box=(min(xa, xb), max(xa, xb), min(za, zb), max(za, zb)), out=(0.25, 0.95), paths=[paths["pact_return"]["pts"]],
+        # il riquadro sfuma negli ultimi 6 m: deve superare la terrazza di altrettanto
+        yard=dict(box=(min(xa, xb), max(xa, xb), min(za, zb), max(za, zb)), out=(0.75, 1.15), round=ROUND, paths=[paths["pact_return"]["pts"]],
                   ramps=[[[*village.world(village.STAIR[0]), yard], [*village.world(village.STAIR[1]), yard + village.TERRACE_RISE]]],
                   slides=[(village.world(village.SLIDE[0]), village.world(village.SLIDE[1]), yard + village.TERRACE_RISE + 1.0, 6.0)]))
 
@@ -75,14 +100,21 @@ def main():
     layout = json.loads((HERE / "cedar_deep_layout.json").read_text())
     info = layout["gorge"]
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*.glb"):
+    only = sys.argv[1] if len(sys.argv) > 1 else ""
+    for old in OUT.glob(f"walls_{only}_*.glb" if only else "*.glb"):
         old.unlink()
     for name, place in places(info, layout["paths"]).items():
-        print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
+        if only in ("", name):
+            print("ok:", name, rock.sculpt(name, place, land, HALF, OUT, SEED), "triangoli")
+    if only:
+        return
     rng = np.random.default_rng(SEED)
+    models = []
     for n in range(ROCKS):
-        rock.write_glb(OUT / f"boulder_{n}.glb", *rock.boulder(rng))
-    spots = boulders(land, layout)
+        shape = rock.boulder(rng)
+        rock.write_glb(OUT / f"boulder_{n}.glb", *shape)
+        models.append(shape[0])
+    spots = unbury(land, boulders(land, layout), models)
     rock.write_boulders(DATA, "gen_gorge_rock.py", spots)
     print("ok:", len(spots), "massi")
 

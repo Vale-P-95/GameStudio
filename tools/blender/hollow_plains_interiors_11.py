@@ -14,7 +14,7 @@ def p_fur_stump(R, col='#A8876A'):
     for q, k, dz in ((.245, 64, -.13), (.225, 58, -.09), (.19, 52, -.05), (.145, 42, -.02), (.095, 28, 0), (.045, 14, .005)):                                      # ciocche a giri, dal bordo al centro
         for i in range(k):
             a = 6.2832*(i+R.uniform(-.3, .3))/k; c, d = math.cos(a), math.sin(a); l = R.uniform(.06, .11); z = .478+dz*.55 if q < .2 else .455+dz*.35; w = R.uniform(-.25, .25)
-            tube(mb, [(q*c, q*d, z+.012), ((q+l*.55)*math.cos(a+w*.3), (q+l*.55)*math.sin(a+w*.3), z+.020-(.02 if q > .2 else 0)), ((q+l)*math.cos(a+w*.6), (q+l)*math.sin(a+w*.6), z-.012-(.085 if q > .2 else .012))], .0125, .002, tuple_hex(col, R.uniform(.80, 1.16)), 5, PLASTER, 2)
+            tube(mb, [(q*c, q*d, z+.012), ((q+l*.55)*math.cos(a+w*.3), (q+l*.55)*math.sin(a+w*.3), z+.020-(.02 if q > .2 else 0)), ((q+l)*math.cos(a+w*.6), (q+l)*math.sin(a+w*.6), z-.012-(.085 if q > .2 else .012))], .0125, .002, tuple_hex(col, R.uniform(.80, 1.16)), 4, PLASTER, 2)
     return mb
 def p_fire_ring(R, r=.60):
     """Focolare di pietre a terra, braci, ceppi incrociati, treppiede con catena e paiolo."""
@@ -322,7 +322,7 @@ def p_bunks(R, L=1.86, w=.80):
         f = lambda u, v: Vector((L/2-.50-D*v, -w/2+(u-.5)*W*1.12, hz+.028*math.sin(v*9+u*4+seed)*math.sin(u*7+seed)-(.20*max(0, (abs(u-.5)-.42)/.08)**1.5 if u < .5 else .03*max(0, (u-.92)/.08))))
         for i in range(12):
             for j in range(18):
-                with tint(mb, pat(i, j)): sheet(mb, lambda u, v: f((i+u)/12, (j+v)/18), 2, 2, PLASTER, 1., lambda u, v: (.3+.1*u, .3+.1*v), flip=True)
+                with tint(mb, pat(i, j)): sheet(mb, lambda u, v: f((i+u)/12, (j+v)/18), 2, 2, PLASTER, 1., lambda u, v: (.3+.1*u, .3+.1*v), flip=False)
         with put(mb, L/2-.06, -w/2, 0, -90): cushion(mb, (0, -.24, z+.23), .46, '#CDBFA6', -48, 6*(-1)**seed, .15)
     for z in (.62, .86): pole(mb, R, (-L/2+.05, -w-.0, z), (-L/2+.38, -w-.0, z), .020, '#8E7A62')
     [pole(mb, R, (x, -w-.01, .1), (x, -w-.01, 1.40), .024, '#8E7A62') for x in (-L/2+.38,)]; mb.s = getattr(mb, 's', None) or None; return mb

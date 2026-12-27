@@ -1,0 +1,15 @@
+{
+ "family": "wood",
+ "tile_m": 2.0,
+ "depth_m": 0.045,
+ "lands": [
+  "stillmere",
+  "narrows",
+  "floe",
+  "eight_vales"
+ ],
+ "note": "Tavolato bagnato per pontili, passerelle e palafitte, con pozze lucide e alghe nelle fughe",
+ "px": 1024,
+ "normal_match": 0.82,
+ "normal_steepness": 2.27
+}

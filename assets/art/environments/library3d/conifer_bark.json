@@ -1,0 +1,14 @@
+{
+ "family": "wood",
+ "tile_m": 1.2,
+ "depth_m": 0.07,
+ "lands": [
+  "cedar_deep",
+  "stillmere",
+  "narrows"
+ ],
+ "note": "Corteccia di conifera a solchi profondi, per tronchi giganti e radici",
+ "px": 1024,
+ "normal_match": 0.96,
+ "normal_steepness": 1.11
+}

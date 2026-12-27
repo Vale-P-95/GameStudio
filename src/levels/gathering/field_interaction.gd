@@ -79,7 +79,7 @@ func _process(_delta: float) -> void:
 	elif arms != null:
 		var found := WeaponFindsData.weapon(arms.weapon_id)
 		values["name"] = tr(found.display_name) if found != null else ""
-		text = tr(WeaponFinds.prompt_key(arms)).format(values)
+		text = tr(arms.prompt_key()).format(values)
 	elif weapon_finds != null and weapon_finds.at_stall(_player):
 		text = tr("UI.HUD.OPEN_STALL").format(values)
 	elif spot != null:
@@ -156,7 +156,7 @@ func _take_weapon_with_gesture() -> bool:
 	var spot := weapon_finds.in_reach(_player) if weapon_finds != null else null
 	if spot == null:
 		return false
-	_gesture(spot.global_position, weapon_finds.take.bind(spot, _stores))
+	_gesture(spot.global_position, weapon_finds.take.bind(spot, _stores, catalog))
 	return true
 
 
@@ -210,6 +210,10 @@ func restock() -> void:
 	_player.belt.refill()
 	if gathering != null:
 		gathering.regrow()
+	var keys: Array[String] = []
+	for node in get_tree().get_nodes_in_group(Machine.GROUP):
+		keys.append(String(node.get("key")))
+	GameSession.machines.rested(keys)
 
 
 ## Opens the binder's bench over the game.
@@ -220,6 +224,8 @@ func open_bench() -> BenchPanel:
 	bench.travel_requested.connect(open_travel)
 	bench.can_choose_weapons = not GameSession.arsenal.owned.is_empty()
 	bench.weapons_requested.connect(open_rack.bind(bench))
+	# The rest saved before the bench opened: keep what was changed here too.
+	bench.closed.connect(GameSession.save_game)
 	add_child(bench)
 	return bench
 
@@ -235,6 +241,7 @@ func open_rack(bench: BenchPanel) -> ArsenalPanel:
 	panel.setup(GameSession.arsenal, weapons)
 	bench.add_child(panel)
 	panel.closed.connect(bench.focus_close)
+	panel.closed.connect(GameSession.save_game)
 	return panel
 
 
@@ -283,9 +290,11 @@ func _build_collectibles() -> void:
 ## The weapons left in the world, the chests and the stall of this land.
 func _build_weapon_finds() -> void:
 	var land := WeaponFindsData.land_id(_world.layout_path)
-	if WeaponFindsData.land(land).is_empty():
+	var with_weapons := not WeaponFindsData.land(land).is_empty()
+	if not with_weapons and WeaponFindsData.containers(land).is_empty():
 		return
-	GameSession.arsenal.enter(land)
+	if with_weapons:
+		GameSession.arsenal.enter(land)
 	for spot in WeaponFinds.clearings(land):
 		_world.ground.clearings.append(spot)
 	weapon_finds = WeaponFinds.new()
@@ -345,18 +354,23 @@ func _destinations() -> Array[Dictionary]:
 
 ## The belt draws on the Stores, with the slots chosen at the bench.
 func _bind_kit() -> void:
-	_stores.stock_starter(catalog)
-	_player.belt.bind_stores(_stores, catalog)
-	_player.pouch.bind_stores(_stores, catalog)
-	if _stores.belt_tools.is_empty():
+	bind_belt(_player, _stores, catalog)
+
+
+## The same for any scene with a `player`: her belt and pouch take from `stores`.
+static func bind_belt(player: Player, stores: Stores, items: ItemCatalog) -> void:
+	stores.stock_starter(items)
+	player.belt.bind_stores(stores, items)
+	player.pouch.bind_stores(stores, items)
+	if stores.belt_tools.is_empty():
 		return
 	var by_id := {}
 	for t in _all_tools():
 		by_id[t.id] = t
 	var chosen: Array[QuickToolData] = []
-	for id in _stores.belt_tools:
+	for id in stores.belt_tools:
 		chosen.append(by_id.get(id))
-	_player.belt.equip(chosen)
+	player.belt.equip(chosen)
 
 
 static func _all_tools() -> Array[QuickToolData]:

@@ -1,0 +1,12 @@
+; PROTOTYPE - NOT FOR PRODUCTION
+config_version=5
+
+[application]
+run/main_scene="res://bench.tscn"
+config/name="Regista del fotogramma"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/vsync/vsync_mode=0

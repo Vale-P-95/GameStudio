@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 ## a crosshair on screen and aimed stones that fly where it points.
 
 const TEST_RANGE := "res://src/levels/test_range/test_range.tscn"
+const CameraFoe := preload("res://tools/godot/playtester/camera_foe.gd")
 
 var _runner: GdUnitSceneRunner
 var _player: Player
@@ -124,3 +125,20 @@ func test_the_aim_help_works_only_with_the_gamepad() -> void:
 	assert_object(rig.aim_pull()).is_null()
 	GameSession.accessibility.aim_assist = before
 	target.queue_free()
+
+
+func test_a_shot_at_a_locked_foe_flies_at_it_from_the_first_moment() -> void:
+	var foe: Node3D = auto_free(CameraFoe.new())
+	add_child(foe)
+	foe.global_position = _player.global_position + Vector3(0.0, 0.0, 8.0)
+	_player.lock_on.target = foe
+	await PhysicsTicks.run(self, 60)
+	for ticks: int in [16, 60]:
+		await _aim(ticks)
+		assert_bool(_player.is_aiming()).is_true()
+		var shot := SlingAim.launch(_player, 1.0)
+		var goal: Vector3 = _player.lock_on.target_point() - shot[0]
+		var off := Vector2(shot[1].x, shot[1].z).angle_to(Vector2(goal.x, goal.z))
+		assert_float(absf(rad_to_deg(off))).is_less(1.5)
+		_player.input.sling_held = false
+		await PhysicsTicks.run(self, 60)

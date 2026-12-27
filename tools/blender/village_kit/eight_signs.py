@@ -290,19 +290,19 @@ def es_paper_lantern(mb, R, p, r, style):
             for q in range(s_):
                 e, f = q/s_, (q+1)/s_; A0, T0, A1, T1 = lerp(a0, a1, e), lerp(t0, t1, e), lerp(a0, a1, f), lerp(t0, t1, f)
                 es_add(mb, [on(A0, T0-w/2, k), on(A1, T1-w/2, k), on(A1, T1+w/2, k), on(A0, T0+w/2, k)], [(0, 1, 2, 3)], col, .95)
-    teal, ver = '#2F8F66', '#C4441F'
+    teal, ver = '#1C7A4C', '#B82E10'
     if C.lod < 2:
-        for t, col in ((-.54, teal), (-.68, ver)): stroke([(2*math.pi*i/4, t) for i in range(5)], .045, col, 1.016)
+        for t, col in ((-.54, teal), (-.68, ver)): stroke([(2*math.pi*i/4, t) for i in range(5)], .065, col, 1.016)
     reps = 3
     for q in range(reps):
         a = -math.pi/2+2*math.pi*q/reps-.95+style*.13
         peaks = ((0, -.34), (.34, .24), (.55, -.02), (.90, .56), (1.30, -.06), (1.50, .14), (1.90, -.34))
-        stroke([(a+x, y-.05*(style % 2)) for x, y in peaks], .115, teal)
+        stroke([(a+x, y-.05*(style % 2)) for x, y in peaks], .19, teal)
         if C.lod < 2:
-            stroke([(a+x, y) for x, y in ((.58, -.30), (.90, .18), (1.22, -.30))], .075, teal, 1.02)
-            stroke([(a+x, y) for x, y in ((.12, -.40), (.34, -.08), (.56, -.40))], .085, ver, 1.024)
-            stroke([(a+x, y) for x, y in ((1.34, -.40), (1.55, -.14), (1.76, -.40))], .085, ver, 1.024)
-            stroke([(a+x, y) for x, y in ((.72, -.40), (.90, -.14), (1.08, -.40))], .06, ver, 1.028)
+            stroke([(a+x, y) for x, y in ((.58, -.30), (.90, .18), (1.22, -.30))], .12, teal, 1.02)
+            stroke([(a+x, y) for x, y in ((.12, -.40), (.34, -.08), (.56, -.40))], .13, ver, 1.024)
+            stroke([(a+x, y) for x, y in ((1.34, -.40), (1.55, -.14), (1.76, -.40))], .13, ver, 1.024)
+            stroke([(a+x, y) for x, y in ((.72, -.40), (.90, -.14), (1.08, -.40))], .10, ver, 1.028)
     top = c.z+rz*math.sin(1.20); bot = c.z-rz*math.sin(1.20); rc = r*math.cos(1.20)
     with put(mb, c.x, c.y, 0):
         es_rev(mb, ((rc*1.18, top-.01, .7), (rc*1.22, top+r*.14, 1.05), (rc*.8, top+r*.18, .9), (0, top+r*.19, .9)), L3(14, 8, 6), ES_BRONZE, smooth=False)
@@ -425,11 +425,11 @@ def mountain_torch_post(R):
     es_plate(mb, R, (-.55, -.075, 1.83), (.14, .03, .23), rivets=((0, -.02, .06), (0, -.02, -.06)))
     x = -.52
     with put(mb, x, .02, 1.92):
-        es_rev(mb, ((.0, 0, .6), (.17, .0, .8), (.20, .05, 1.), (.19, .09, .8), (.215, .14, .95), (.245, .34, 1.1), (.27, .36, 1.), (.265, .43, 1.15), (.22, .44, .7), (.18, .38, .4), (0, .36, .3)), L3(20, 14, 8), ES_BRONZE)
+        es_rev(mb, ((.0, 0, .6), (.17, .0, .8), (.20, .05, 1.), (.19, .09, .8), (.215, .14, .95), (.245, .34, 1.1), (.27, .36, 1.), (.265, .43, 1.15), (.22, .44, .7), (.18, .38, .4), (0, .36, .3)), L3(20, 14, 8), '#6C5430')
         for z, r in ((.14, .222), (.33, .247)): es_ring(mb, (0, 0, z), r, .016, ES_BRASS, 'z')
-        es_rev(mb, ((.224, .17, .9), (.232, .24, 1.0)), L3(20, 14, 8), '#3F7A5E')
-        es_lash(mb, (0, 0, .22), 'z', .235, .235, 3, .022)
-        es_dome(mb, (0, -.24, .29), .035, ES_BRASS)
+        es_rev(mb, ((.224, .13, .9), (.245, .22, 1.05)), L3(20, 14, 8), '#3F9A72')              # fascia di giada scoperta
+        es_lash(mb, (0, 0, .285), 'z', .25, .25, 3, .022)
+        es_dome(mb, (0, -.235, .175), .035, ES_BRASS)
         es_flame(mb, R, (0, 0, .39), .66, .16, 6)
     es_lash(mb, (x+.04, .02, 1.83), 'x', .12, .13, 3, .022)
     es_ring(mb, (x+.02, -.02, 1.66), .045, .016, ES_BRONZE, 'x'); es_ring(mb, (x+.02, -.02, 1.54), .09, .024, ES_BRONZE, 'y')

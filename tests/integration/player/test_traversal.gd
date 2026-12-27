@@ -212,6 +212,26 @@ func test_walking_off_the_deck_takes_the_ladder_down() -> void:
 	assert_float(_player.global_position.y).is_less(0.3)
 
 
+## A jetty built over the foot of the ladder: the climb down ends on its planks, not under them.
+func test_the_ladder_down_ends_on_the_jetty_over_its_foot() -> void:
+	var ladder := _ladder_deck()
+	ladder.foot.y -= 1.0
+	_box(Vector3(4.0, 0.3, 3.0), START + Vector3(0, 0.6, -1.4))
+	await PhysicsTicks.run(self, 2)
+	_player.global_position = ladder.exit
+	_player.input.move = Vector2(0, 1)
+	await PhysicsTicks.run(self, 40)
+	assert_int(_player.state).is_equal(Player.State.CLIMB)
+	for i in 220:
+		await PhysicsTicks.run(self, 1)
+		if _player.state != Player.State.CLIMB:
+			break
+	_player.input.move = Vector2.ZERO
+	await PhysicsTicks.run(self, 20)
+	assert_int(_player.state).is_equal(Player.State.MOVE)
+	assert_float(_player.global_position.y).is_equal_approx(START.y + 0.9, 0.05)
+
+
 func test_the_camera_knows_a_closed_room_from_the_open() -> void:
 	var feet := START + Vector3(0, -0.1, -8.0)
 	for side: Vector3 in [Vector3(-2, 0, 0), Vector3(2, 0, 0), Vector3(0, 0, -2)]:

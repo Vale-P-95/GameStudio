@@ -1,0 +1,15 @@
+{
+ "family": "wood",
+ "tile_m": 1.6,
+ "depth_m": 0.1,
+ "lands": [
+  "cedar_deep",
+  "hollow_plains",
+  "stillmere",
+  "floe"
+ ],
+ "note": "Catasta di legna vista di testa: anelli, spacchi radiali e corteccia",
+ "px": 1024,
+ "normal_match": 0.78,
+ "normal_steepness": 0.68
+}

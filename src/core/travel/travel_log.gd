@@ -3,6 +3,7 @@
 ## Saved under "travel" by GameSession.
 class_name TravelLog
 extends RefCounted
+const SaveRead := preload("res://src/core/save/save_read.gd")
 
 ## Land scene path -> refuge id -> spot (Vector3).
 var _refuges: Dictionary = {}
@@ -56,12 +57,13 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	_refuges = {}
 	_roads = {}
-	var refuge_state: Dictionary = state.get("refuges", {})
-	for land: String in refuge_state:
-		for id: String in refuge_state[land]:
-			var at: Array = refuge_state[land][id]
-			note_refuge(land, id, Vector3(float(at[0]), float(at[1]), float(at[2])))
-	var road_state: Dictionary = state.get("roads", {})
-	for land: String in road_state:
-		for id: Variant in road_state[land]:
-			learn(land, String(id))
+	var refuge_state := SaveRead.as_dict(state.get("refuges"))
+	for land: Variant in refuge_state:
+		var spots := SaveRead.as_dict(refuge_state[land])
+		for id: Variant in spots:
+			if SaveRead.as_array(spots[id]).size() >= 3:
+				note_refuge(str(land), str(id), SaveRead.as_vector3(spots[id]))
+	var road_state := SaveRead.as_dict(state.get("roads"))
+	for land: Variant in road_state:
+		for id in SaveRead.as_texts(road_state[land]):
+			learn(str(land), id)

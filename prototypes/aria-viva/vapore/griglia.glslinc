@@ -1,0 +1,33 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Fills the 16x8x16 cells: which puffs touch each one, which can stand between it and the sun.
+// Every test is on the safe side. Goes after vapore.glslinc, with LOCAL_WRITES_GRID defined.
+layout(local_size_x = 64) in;
+
+void main() {
+	uint at = gl_GlobalInvocationID.x;
+	ivec3 c = ivec3(at % 16u, (at / 16u) % 8u, at / 128u);
+	vec3 size = 1.0 / local_data.grid_rate.xyz;
+	vec3 middle = local_data.grid_lo.xyz + (vec3(c) + 0.5) * size;
+	vec3 room = 0.5005 * size;
+	uvec4 found = uvec4(0u);
+	int count = int(local_data.grid_lo.w);
+	for (int i = 0; i < count; i++) {
+		LocalPuff o = local_data.puff[i];
+		vec3 q = local_turn(o, middle - o.place.xyz);
+		// Half size of the box around the cell, as seen in the space of the puff.
+		vec3 wide = vec3(dot(abs(o.rx.xyz), room), dot(abs(o.ry.xyz), room), dot(abs(o.rz.xyz), room));
+		bool box = local_is_room(o);
+		float far = (box ? 1.7321 : 1.0 + o.ry.w) + length(wide) + 1e-3;
+		bool touches = box ? all(lessThanEqual(abs(q), 1.001 + wide)) : dot(q, q) <= far * far;
+		vec3 d = local_turn(o, local_data.sunward.xyz);
+		vec3 near = q + d * max(-dot(q, d) / dot(d, d), 0.0);
+		uint bit = 1u << (i & 31);
+		if (touches) {
+			found[i >> 5] |= bit;
+		}
+		if (touches || dot(near, near) <= far * far) {
+			found[2 + (i >> 5)] |= bit;
+		}
+	}
+	local_cells.mask[at] = found;
+}

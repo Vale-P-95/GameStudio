@@ -11,6 +11,8 @@ extends Resource
 ## How it shoots when carried in the hands (a bow); null for melee families and
 ## for the sling, which is always with Wren.
 @export var shot: ShotProfile
+## A shooting weapon held by the right hand (a crossbow); a bow is in the left.
+@export var held_right := false
 ## Kinds of shots for `shot`, in the order the ammunition key steps through them.
 @export var ammo: Array[SlingAmmoData] = []
 ## Worn on the hip while a weapon of this family is carried; its nodes

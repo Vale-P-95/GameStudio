@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/hook_light_1.tres" id="m_hook_light_1"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/hook_light_2.tres" id="m_hook_light_2"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/hook_light_3.tres" id="m_hook_light_3"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/hook_cast.tres" id="m_hook_cast"]
+
+[resource]
+script = ExtResource("1_family")
+id = &"hook"
+display_name = "Hook and line"
+light_moves = Array[ExtResource("2_attack")]([ExtResource("m_hook_light_1"), ExtResource("m_hook_light_2"), ExtResource("m_hook_light_3")])
+heavy_move = ExtResource("m_hook_cast")
+base_stamina_cost = 9.0
+trail_span = Vector2(0.8, 1.2)

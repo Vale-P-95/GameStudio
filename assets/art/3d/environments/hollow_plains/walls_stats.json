@@ -1,0 +1,98 @@
+{
+ "walls_plaster_broken": {
+  "triangoli": [
+   11836,
+   5210,
+   1286
+  ],
+  "misure_m": [
+   3.02,
+   2.48,
+   1.27
+  ]
+ },
+ "walls_planks": {
+  "triangoli": [
+   6474,
+   2628,
+   498
+  ],
+  "misure_m": [
+   3.15,
+   2.46,
+   1.09
+  ]
+ },
+ "walls_wattle": {
+  "triangoli": [
+   9416,
+   1408,
+   522
+  ],
+  "misure_m": [
+   3.03,
+   1.99,
+   0.99
+  ]
+ },
+ "walls_gate_arch": {
+  "triangoli": [
+   14020,
+   10152,
+   1578
+  ],
+  "misure_m": [
+   3.08,
+   2.72,
+   1.55
+  ]
+ },
+ "walls_window": {
+  "triangoli": [
+   9696,
+   4740,
+   832
+  ],
+  "misure_m": [
+   3.07,
+   2.6,
+   1.04
+  ]
+ },
+ "walls_thatch_lean": {
+  "triangoli": [
+   4419,
+   1388,
+   609
+  ],
+  "misure_m": [
+   3.24,
+   2.83,
+   1.49
+  ]
+ },
+ "walls_palisade_gate": {
+  "triangoli": [
+   5322,
+   1738,
+   588
+  ],
+  "misure_m": [
+   3.12,
+   2.17,
+   1.14
+  ]
+ },
+ "walls_stair": {
+  "triangoli": [
+   15372,
+   6432,
+   1836
+  ],
+  "misure_m": [
+   3.05,
+   1.71,
+   2.04
+  ]
+ }
+}

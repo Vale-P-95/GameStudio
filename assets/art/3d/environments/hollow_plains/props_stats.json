@@ -1,0 +1,194 @@
+{
+ "bell_post": {
+  "triangoli": [
+   11728,
+   3175,
+   554
+  ],
+  "misure_m": [
+   2.2,
+   2.76,
+   1.59
+  ]
+ },
+ "ribbon_pole": {
+  "triangoli": [
+   9664,
+   2789,
+   360
+  ],
+  "misure_m": [
+   1.87,
+   2.91,
+   1.45
+  ]
+ },
+ "offering_shrine": {
+  "triangoli": [
+   15936,
+   4588,
+   944
+  ],
+  "misure_m": [
+   2.27,
+   2.36,
+   1.97
+  ]
+ },
+ "offering_ring": {
+  "triangoli": [
+   9348,
+   4281,
+   1338
+  ],
+  "misure_m": [
+   3.24,
+   0.66,
+   3.18
+  ]
+ },
+ "lantern_shrine": {
+  "triangoli": [
+   3428,
+   1065,
+   660
+  ],
+  "misure_m": [
+   1.67,
+   2.02,
+   1.55
+  ]
+ },
+ "brazier_great": {
+  "triangoli": [
+   22812,
+   6790,
+   1214
+  ],
+  "misure_m": [
+   2.43,
+   1.07,
+   2.51
+  ]
+ },
+ "torch_post": {
+  "triangoli": [
+   10668,
+   3355,
+   1044
+  ],
+  "misure_m": [
+   1.28,
+   2.03,
+   1.3
+  ]
+ },
+ "cloth_tent": {
+  "triangoli": [
+   18808,
+   5064,
+   606
+  ],
+  "misure_m": [
+   4.33,
+   2.79,
+   3.49
+  ]
+ },
+ "rug_rail": {
+  "triangoli": [
+   13152,
+   3721,
+   570
+  ],
+  "misure_m": [
+   2.87,
+   1.23,
+   1.33
+  ]
+ },
+ "net_rack": {
+  "triangoli": [
+   27200,
+   5431,
+   1062
+  ],
+  "misure_m": [
+   2.76,
+   2.01,
+   1.18
+  ]
+ },
+ "onion_rack": {
+  "triangoli": [
+   30944,
+   13149,
+   6114
+  ],
+  "misure_m": [
+   2.45,
+   2.06,
+   1.25
+  ]
+ },
+ "cauldron_tripod": {
+  "triangoli": [
+   11936,
+   3515,
+   1014
+  ],
+  "misure_m": [
+   2.31,
+   1.86,
+   2.26
+  ]
+ },
+ "tool_rest": {
+  "triangoli": [
+   6448,
+   1890,
+   516
+  ],
+  "misure_m": [
+   3.52,
+   1.93,
+   1.63
+  ]
+ },
+ "millstone_remains": {
+  "triangoli": [
+   7768,
+   2749,
+   954
+  ],
+  "misure_m": [
+   3.79,
+   1.74,
+   2.59
+  ]
+ },
+ "balanced_rock": {
+  "triangoli": [
+   18360,
+   4542,
+   888
+  ],
+  "misure_m": [
+   4.42,
+   4.24,
+   3.52
+  ]
+ },
+ "layered_pillar": {
+  "triangoli": [
+   37356,
+   9678,
+   1422
+  ],
+  "misure_m": [
+   8.21,
+   9.2,
+   4.3
+  ]
+ }
+}

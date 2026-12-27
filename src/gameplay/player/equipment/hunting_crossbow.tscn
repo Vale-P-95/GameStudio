@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/hero/wpn_hero_crossbow.glb" id="1_model"]
+
+[node name="HuntingCrossbow" type="Node3D"]
+editor_description = "The model was made with the bow toward the butt end of the shaft. Turned here so that it is held behind the trigger, bow ahead, at the size of the crossbows of the lands; tilted so that the stock and its bolt box clear the coat."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(-0.8, 0, 0, 0, -0.72505, -0.33809, 0, -0.33809, 0.72505, 0, 0.16699, 0.020491)

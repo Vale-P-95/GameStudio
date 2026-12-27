@@ -60,6 +60,11 @@ func direction() -> Vector2:
 	return Vector2.from_angle(deg_to_rad(direction_degrees))
 
 
+## Seconds the wind has been blowing, for `strength_at`.
+func time() -> float:
+	return _time
+
+
 ## Strength multiplier at a time: mean plus two slow, out-of-step swells.
 static func strength_at(time: float, mean: float, swing: float, period: float) -> float:
 	var t := TAU * time / maxf(period, 0.001)

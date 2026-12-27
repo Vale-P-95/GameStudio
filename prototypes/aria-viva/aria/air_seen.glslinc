@@ -1,0 +1,80 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// What stands between a point and the sun: clouds and things. Needs air_data and the samplers
+// `cloud_map` and `shadow_atlas`.
+
+// The same as `sun_through` of nubi.glslinc in one read: the width of the penumbra
+// picks the mip; the mean of all is wanted only near the rim of the map. `extra` widens it by the stretch of ray it stands for.
+float cloud_through(vec3 p, float extra) {
+	float climb = u.cloud.x - p.y;
+	float up = smoothstep(0.02, 0.1, u.sunward.y) * u.cloud.y;
+	if (climb <= 0.0 || up <= 0.0) {
+		return 1.0;
+	}
+	float slope = max(u.sunward.y, 0.1);
+	float away = climb / slope;
+	vec2 at = p.xz + u.sunward.xz * away;
+	vec2 uv = (at - u.cloud_shift.xy - u.cloud_window.xy) / u.cloud_window.z;
+	vec2 inside = min(uv, 1.0 - uv);
+	float radius = away * u.cloud.z / sqrt(slope) + extra;
+	// One read is a little sharper than their four: a wider mip makes up for it.
+	float lod = log2(max(1.35 * radius / u.cloud.w, 1.0));
+	float open = textureLod(cloud_map, uv, lod).r;
+	float rim = min(inside.x, inside.y);
+	if (rim < 0.06) {
+		open = mix(textureLod(cloud_map, vec2(0.5), 16.0).r, open, smoothstep(0.0, 0.06, rim));
+	}
+	return mix(1.0, open, up);
+}
+
+// The air never gets brighter than `most`: a clearing full of sun stays a veil and thin shafts keep their
+// strength. The hue does not change.
+vec3 air_shoulder(vec3 light) {
+	float over = u.canopy_far.z * dot(light, vec3(0.2126, 0.7152, 0.0722));
+	return light / sqrt(1.0 + over * over);
+}
+
+// The gaps of a wood, carried down along the sun: fixed to the world, so shafts stand still while one
+// walks. Two sizes of smooth noise cut at the height that leaves the wanted part open.
+float gap_hash(vec2 at) {
+	vec3 q = fract(vec3(at.xyx) * 0.1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+float gap_noise(vec2 at) {
+	vec2 cell = floor(at);
+	vec2 f = at - cell;
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(gap_hash(cell), gap_hash(cell + vec2(1.0, 0.0)), f.x),
+			mix(gap_hash(cell + vec2(0.0, 1.0)), gap_hash(cell + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+// `t` = metres from the eye: the drawn trees shade the near air by themselves, the many behind them do not.
+float canopy_through(vec3 p, float t) {
+	float under = clamp((u.canopy.x - p.y) * u.canopy.y, 0.0, 1.0);
+	if (under <= 0.0) {
+		return u.canopy_far.w;
+	}
+	float up = max(u.sunward.y, 0.15);
+	vec2 at = p.xz - u.sunward.xz * p.y / up;
+	// Under 30 degrees the gaps are measured across the light: a low sun would flatten every shaft to a
+	// thread.
+	vec2 way = u.sunward.xz / max(length(u.sunward.xz), 1e-4);
+	at = (at + way * dot(at, way) * (min(up * 2.0, 1.0) - 1.0)) * u.canopy.w;
+	float leaves = 0.65 * gap_noise(at) + 0.35 * gap_noise(at * 2.3 + 17.0);
+	float cut = 0.5 + 0.62 * (0.5 - u.canopy.z);
+	float deep = smoothstep(u.canopy_far.x, u.canopy_far.y, t);
+	return mix(u.canopy_far.w, smoothstep(cut - 0.09, cut + 0.09, leaves) * (1.0 - deep), under);
+}
+
+// Shadow of the scene from the engine's own atlas: 0 in shadow, 1 lit.
+float scene_lit(vec3 p) {
+	float z = dot(p - u.cam[3].xyz, -u.cam[2].xyz);
+	if (z >= u.splits.w) {
+		return 1.0;
+	}
+	int i = z < u.splits.x ? 0 : z < u.splits.y ? 1 : z < u.splits.z ? 2 : 3;
+	vec3 at = (u.shadow[i] * vec4(p, 1.0)).xyz;
+	float lit = at.z + 0.0004 >= textureLod(shadow_atlas, at.xy, 0.0).r ? 1.0 : 0.0;
+	return mix(lit, 1.0, smoothstep(0.85, 1.0, z / u.splits.w));
+}

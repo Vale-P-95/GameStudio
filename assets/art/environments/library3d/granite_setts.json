@@ -1,0 +1,12 @@
+{
+ "family": "ground_dry",
+ "tile_m": 3.0,
+ "depth_m": 0.05,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Selciato di granito a ventaglio, con muschio nelle fughe",
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 3.23
+}

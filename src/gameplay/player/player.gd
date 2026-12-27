@@ -96,6 +96,8 @@ var tools := PlayerTools.new(self)
 ## Aims and shoots the sling or the bow (mosse 20-21).
 var shooter := PlayerShooter.new(self)
 
+## Where she comes back after a fall, away from a fight.
+var spawn_point := Transform3D.IDENTITY
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _coyote_left := 0.0
 var _jump_buffer_left := 0.0
@@ -126,7 +128,6 @@ var _combo_index := 0
 var _queued := Queued.NONE
 var _hit_active := false
 var _knockback := Vector3.ZERO
-var _spawn := Transform3D.IDENTITY
 var _pose_tween: Tween
 var _formula_target: Node3D
 var _was_on_floor := true
@@ -158,7 +159,7 @@ var _stand_height := 1.8
 
 
 func _ready() -> void:
-	_spawn = global_transform
+	spawn_point = global_transform
 	add_child(_veil)
 	stamina.configure(stats)
 	health.max_health = stats.max_health
@@ -371,7 +372,8 @@ func formula_candidate() -> Node3D:
 ## Puts Wren back with full Ink and stamina: near the fight she lost (I-158),
 ## at the spawn point otherwise.
 func respawn() -> void:
-	global_transform = _restart.point_or(_spawn)
+	global_transform = _restart.point_or(spawn_point)
+	reset_physics_interpolation()
 	velocity = Vector3.ZERO
 	health.reset()
 	stamina.configure(stats)

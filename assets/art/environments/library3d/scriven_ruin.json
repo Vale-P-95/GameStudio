@@ -1,0 +1,13 @@
+{
+ "family": "land_scriven",
+ "tile_m": 4.0,
+ "depth_m": 0.1,
+ "lands": [
+  "scrivenhold",
+  "hollow_plains"
+ ],
+ "note": "Lastricato in rovina: lastroni spaccati, terra sabbiosa, erbacce, ciottoli e cocci di mattone.",
+ "px": 2048,
+ "normal_match": 0.85,
+ "normal_steepness": 2.27
+}

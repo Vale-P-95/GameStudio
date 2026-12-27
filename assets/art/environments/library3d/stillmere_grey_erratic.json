@@ -1,0 +1,12 @@
+{
+ "family": "land_stillmere",
+ "tile_m": 3.0,
+ "depth_m": 0.2,
+ "lands": [
+  "stillmere"
+ ],
+ "note": "Masso erratico grigio azzurro a piani larghi, con muschio ed erba",
+ "px": 2048,
+ "normal_match": 0.8,
+ "normal_steepness": 1.43
+}

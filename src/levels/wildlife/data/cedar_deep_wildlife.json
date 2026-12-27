@@ -1,0 +1,132 @@
+{
+ "groups": [
+  {
+   "kind": "songbird",
+   "x": -97,
+   "z": 468,
+   "r": 8,
+   "count": 5,
+   "why": "Passeri sul tetto di scandole della campana e sui cippi del confine: il primo riparo asciutto per chi esce dalla foresta"
+  },
+  {
+   "kind": "hen",
+   "x": -153,
+   "z": 429,
+   "r": 5,
+   "count": 4,
+   "why": "Galline del rifugio: beccano i chicchi e le bacche che cadono fra i vassoi a seccare e i sacchi di tela"
+  },
+  {
+   "kind": "butterfly",
+   "x": -195,
+   "z": 478,
+   "r": 6,
+   "count": 4,
+   "why": "Farfalle sulle aiuole e sulle digitali dell'erbolaria, i soli fiori coltivati della valle"
+  },
+  {
+   "kind": "butterfly",
+   "x": -112,
+   "z": 385,
+   "r": 6,
+   "count": 4,
+   "why": "Farfalle attorno al banco del miele: le attira la cera colata, come le api delle arnie accanto"
+  },
+  {
+   "kind": "hen",
+   "x": -24,
+   "z": 411,
+   "r": 5,
+   "count": 4,
+   "why": "Galline del cantiere: stanno dove si mangia, tra il fuoco, la pentola e gli sgabelli"
+  },
+  {
+   "kind": "songbird",
+   "x": -24,
+   "z": 399,
+   "r": 9,
+   "count": 5,
+   "why": "Uccelletti sulla rimessa degli attrezzi: frugano segatura e trucioli in cerca di larve del legno"
+  },
+  {
+   "kind": "squirrel",
+   "x": -2,
+   "z": 350,
+   "r": 8,
+   "count": 2,
+   "why": "Scoiattoli sui cedri abbattuti: le pigne delle cime sono rimaste a terra"
+  },
+  {
+   "kind": "hare",
+   "x": 70,
+   "z": 429,
+   "r": 8,
+   "count": 2,
+   "why": "Lepri al margine del campo dei cacciatori: brucano l'erba nuova della radura, lontano dalle pelli tese"
+  },
+  {
+   "kind": "trout",
+   "x": 60,
+   "z": 180,
+   "r": 12,
+   "count": 4,
+   "why": "Trote sotto lo sbarramento della segheria: la corrente porta loro gli insetti caduti dal legno"
+  },
+  {
+   "kind": "dragonfly",
+   "x": 61,
+   "z": 184,
+   "r": 10,
+   "count": 3,
+   "why": "Libellule sull'acqua rallentata dallo sbarramento, dove il taglio del bosco lascia entrare il sole"
+  },
+  {
+   "kind": "songbird",
+   "x": 25,
+   "z": 209,
+   "r": 10,
+   "count": 4,
+   "why": "Uccelletti sui tetti della casa lunga e sulle cataste della segheria, asciutti e scaldati dal fumo dei camini"
+  },
+  {
+   "kind": "songbird",
+   "x": -59,
+   "z": 125,
+   "r": 7,
+   "count": 4,
+   "why": "Uccelletti sul tettuccio della tabella e sulla lanterna del vecchio campo: aspettano le briciole del focolare"
+  },
+  {
+   "kind": "butterfly",
+   "x": -40,
+   "z": 150,
+   "r": 7,
+   "count": 4,
+   "why": "Farfalle alla sorgente del campo: bevono i sali dal fango umido"
+  },
+  {
+   "kind": "trout",
+   "x": 11,
+   "z": 59,
+   "r": 9,
+   "count": 4,
+   "why": "Trote nella pozza sotto il ponte di cedro, ferme controcorrente nell'acqua fonda e fredda"
+  },
+  {
+   "kind": "frog",
+   "x": -6,
+   "z": 18,
+   "r": 9,
+   "count": 3,
+   "why": "Rane al guado: le pietre piatte e bagnate sono il loro posto per cacciare"
+  },
+  {
+   "kind": "songbird",
+   "x": 26,
+   "z": -201,
+   "r": 7,
+   "count": 3,
+   "why": "Gli ultimi uccelli prima del bosco sacro, sul cippo e sulla lanterna del riposo: oltre la linea d'ascia non ne canta più nessuno"
+  }
+ ]
+}

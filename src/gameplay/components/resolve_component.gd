@@ -39,6 +39,7 @@ var immune := false
 var _cracked := false
 var _stun_left := 0.0
 var _held_left := 0.0
+var _posture_stall := 0.0
 
 
 func _ready() -> void:
@@ -67,13 +68,15 @@ func reset() -> void:
 	poise = max_poise
 	_stun_left = 0.0
 	_held_left = 0.0
+	_posture_stall = 0.0
 	_update_cracked()
 	resolve_changed.emit(resolve, max_resolve)
 
 
 ## Final Resolve loss for a raw hit, without applying it.
 func damage_for(info: DamageInfo) -> float:
-	var amount := CombatTypes.compute_damage(info.amount, info.hit_type, skin, defense)
+	var armour := maxf(defense - info.defense_pierce, 0.0) if info.weak_point else defense
+	var amount := CombatTypes.compute_damage(info.amount, info.hit_type, skin, armour)
 	if is_stunned():
 		amount *= stun_damage_scale
 	return amount
@@ -131,13 +134,19 @@ func apply_offense(amount: float) -> void:
 
 func tick(delta: float) -> void:
 	_held_left = maxf(_held_left - delta, 0.0)
+	_posture_stall = maxf(_posture_stall - delta, 0.0)
 	if _stun_left > 0.0:
 		_stun_left = maxf(_stun_left - delta, 0.0)
 		if _stun_left == 0.0:
 			stun_ended.emit()
-	elif poise < max_poise:
+	elif poise < max_poise and _posture_stall == 0.0:
 		poise = minf(poise + poise_regen * delta, max_poise)
 		_update_cracked()
+
+
+## Stops the posture from coming back for `seconds` (the Stitch).
+func stall_posture(seconds: float) -> void:
+	_posture_stall = maxf(_posture_stall, seconds)
 
 
 ## True while the posture is under half and not yet broken (piano A2).

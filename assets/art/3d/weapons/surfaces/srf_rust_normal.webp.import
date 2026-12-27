@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qp7rgar7rbhs"
-path="res://.godot/imported/srf_rust_normal.webp-7a883dc5212df80fb85609c8a545abbb.ctex"
+path.s3tc="res://.godot/imported/srf_rust_normal.webp-7a883dc5212df80fb85609c8a545abbb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/art/3d/weapons/surfaces/srf_rust_normal.webp"
-dest_files=["res://.godot/imported/srf_rust_normal.webp-7a883dc5212df80fb85609c8a545abbb.ctex"]
+dest_files=["res://.godot/imported/srf_rust_normal.webp-7a883dc5212df80fb85609c8a545abbb.s3tc.ctex"]
 
 [params]
 

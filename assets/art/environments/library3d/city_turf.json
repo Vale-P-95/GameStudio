@@ -1,0 +1,12 @@
+{
+ "family": "ground",
+ "tile_m": 5.0,
+ "depth_m": 0.07,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Prato basso delle terrazze: ciuffi, trifoglio, tratti calpestati e qualche foglia caduta.",
+ "px": 2048,
+ "normal_match": 0.78,
+ "normal_steepness": 4.3
+}

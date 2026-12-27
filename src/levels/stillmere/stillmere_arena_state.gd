@@ -7,6 +7,7 @@ extends Node
 
 signal inkwell_changed(inkwell_id: String, state: StringName)
 
+const SaveRead := preload("res://src/core/save/save_read.gd")
 const ALIVE := &"alive"
 const QUIET := &"quiet"
 
@@ -34,6 +35,9 @@ func save_state() -> Dictionary:
 
 
 func load_state(state: Dictionary) -> void:
-	var saved: Dictionary = state.get("inkwells", {})
-	for id: String in saved:
-		set_inkwell_state(id, StringName(saved[id]))
+	var saved := SaveRead.as_dict(state.get("inkwells"))
+	for id: String in _states.keys():
+		if not saved.has(id):
+			set_inkwell_state(id, ALIVE)
+	for id: Variant in saved:
+		set_inkwell_state(str(id), StringName(SaveRead.as_text(saved[id], String(ALIVE))))

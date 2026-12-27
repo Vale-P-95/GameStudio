@@ -1,0 +1,12 @@
+{
+ "family": "land_scriven",
+ "tile_m": 4.0,
+ "depth_m": 0.06,
+ "lands": [
+  "scrivenhold"
+ ],
+ "note": "Piazza a lastre blu, rosse e grigie con riquadri di cubetti: piazze e cortili.",
+ "px": 2048,
+ "normal_match": 0.99,
+ "normal_steepness": 4.28
+}

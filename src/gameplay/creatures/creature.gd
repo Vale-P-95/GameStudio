@@ -17,6 +17,7 @@ signal roared
 signal catalogued
 
 const TELL_SHADER := preload("res://src/vfx/creature_tell.gdshader")
+const TELL_LIVING_SHADER := preload("res://src/vfx/creature_tell_living.gdshader")
 const TELEGRAPH_PARRYABLE := Color(1.0, 0.97, 0.85)
 const TELEGRAPH_DODGE := Color(0.6, 0.02, 0.06)
 ## Opacity of the tell glow laid over a 3D model.
@@ -40,6 +41,17 @@ const CRACKED_BREATH_HZ := 1.6
 const CRACKED_PACE := 0.65
 ## Seconds to sink into the cracked posture and to rise out of it.
 const CRACKED_EASE := 0.6
+## How hard an attack that travels throws the body forward and brakes it, m/s2.
+const LUNGE_RATE := 50.0
+## Closer than this to its goal the body goes straight at it, whichever way it looks.
+const CLOSE := 1.0
+## How far ahead of its solid nose a charge strikes: less, and it would only shove.
+const CHARGE_LEAD := 0.9
+## Seconds before and after the blow lands in which the body throws itself into it.
+const STEP_IN_LEAD := 0.1
+const STEP_IN_FOLLOW := 0.2
+## Share of the reach the target may be at for a step to still have room.
+const STEP_IN_ROOM := 0.62
 
 @export var data: CreatureData
 ## Windups at least this long count as charged: a sling stone breaks them.
@@ -48,6 +60,12 @@ const CRACKED_EASE := 0.6
 @export var bait_smell_range: float = 0.0
 ## Patrol route. Empty means the creature idles where it starts.
 @export var patrol_points: Array[Node3D] = []
+
+@export_group("Weight")
+## How fast the body gathers speed and loses it, m/s2: nothing this big starts or stops
+## in one frame.
+@export var speed_up: float = 11.0
+@export var slow_down: float = 17.0
 
 @export_group("First encounter")
 ## Extra seconds of white tell on parryable moves until Wren's first parry
@@ -86,9 +104,16 @@ var has_tired_clips := false
 ## no attack.
 var strike_in := -1.0
 
+## The body's pose memory, or null: overlays laid on the skin must be dressed with it.
+var living: LivingBody
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+## Ground velocity the brain asks for; the body gets there at its own rate.
+var _drive := Vector3.ZERO
 var _attack_time := -1.0
 var _hit_active := false
+## Metres of the step into the blow: all of it, and what is already done.
+var _step_in := 0.0
+var _stepped := 0.0
 var _speed_scale := 1.0
 var _clue_timer := 0.0
 var _ink_telling := false
@@ -121,6 +146,12 @@ func _ready() -> void:
 	if model != null:
 		CreatureInk.apply(model)
 		CreaturePaint.apply(model)
+		if data.living_flesh:
+			living = LivingBody.attach(model, self)
+			if living != null:
+				living.tune(data.living_give, data.living_muscle, data.living_frequency)
+				if _tell_material is ShaderMaterial:
+					living.dress(_tell_material, TELL_LIVING_SHADER)
 	resolve.posture_broken.connect(_on_posture_broken)
 	resolve.held.connect(cancel_attack)
 	resolve.yielded.connect(_on_yielded)
@@ -147,7 +178,27 @@ func _physics_process(delta: float) -> void:
 		_update_phase()
 	if not is_on_floor():
 		_fall(delta)
+	_gather_speed(delta)
 	move_and_slide()
+
+
+## Brings the ground speed towards what the brain asks for.
+func _gather_speed(delta: float) -> void:
+	var flat := Vector2(velocity.x, velocity.z)
+	var wanted := Vector2(_drive.x, _drive.z)
+	var rate := speed_up if wanted.length() > flat.length() else slow_down
+	if is_attacking() and current_attack.travel_speed > 0.0:
+		rate = LUNGE_RATE
+	flat = flat.move_toward(wanted, rate * delta)
+	velocity.x = flat.x
+	velocity.z = flat.y
+
+
+## Sets the ground velocity at once: leaps and landings, which carry their own weight.
+func _set_drive(way: Vector3) -> void:
+	_drive = Vector3(way.x, 0.0, way.z)
+	velocity.x = way.x
+	velocity.z = way.z
 
 
 ## Falls only towards a ground that is there. The terrain has collision just around Wren: a
@@ -185,7 +236,8 @@ func facing() -> Vector3:
 	return -visual.global_basis.z
 
 
-## Moves toward `point` at `speed` (walk/run), turning to face it.
+## Moves toward `point` at `speed` (walk/run), turning to face it. It goes the way it looks:
+## with the goal behind it, it turns first instead of sliding sideways.
 func move_toward_point(point: Vector3, speed: float, delta: float) -> void:
 	var to := point - global_position
 	to.y = 0.0
@@ -194,8 +246,9 @@ func move_toward_point(point: Vector3, speed: float, delta: float) -> void:
 		return
 	var dir := to.normalized()
 	var pace := _speed_scale * (CRACKED_PACE if resolve.is_cracked() else 1.0)
-	velocity.x = dir.x * speed * pace
-	velocity.z = dir.z * speed * pace
+	var ahead := clampf(facing().dot(dir) * 1.3 - 0.3, 0.0, 1.0)
+	var way := dir if to.length() < CLOSE else facing()
+	_drive = way * speed * pace * ahead
 	face(point, delta)
 
 
@@ -210,9 +263,9 @@ func face(point: Vector3, delta: float, speed_scale := 1.0) -> void:
 	)
 
 
+## Asks the body to stand; it brakes at its own rate.
 func stop() -> void:
-	velocity.x = 0.0
-	velocity.z = 0.0
+	_drive = Vector3.ZERO
 
 
 ## Flat distance to a node.
@@ -245,8 +298,11 @@ func start_attack(attack: AttackData) -> bool:
 	_hit_active = false
 	var box := hitbox_shape.shape as BoxShape3D
 	if box != null:
-		box.size.z = maxf(attack.reach, 1.0) if attack.travel_speed <= 0.0 else 2.0
+		var charges := attack.travel_speed > 0.0
+		box.size.z = _nose() + CHARGE_LEAD if charges else maxf(attack.reach, 1.0)
 		hitbox_shape.position.z = -box.size.z * 0.5
+	_stepped = 0.0
+	_step_in = 0.0
 	# A low sweep is told by the ink on the ground, not by a tint on the body.
 	_ink_telling = attack.jumpable
 	if attack.jumpable:
@@ -256,6 +312,15 @@ func start_attack(attack: AttackData) -> bool:
 		_set_tell(attack.parryable, true)
 	attack_started.emit(attack)
 	return true
+
+
+## Metres from the middle of the body to the front of what is solid in it.
+func _nose() -> float:
+	var front := 0.9
+	if _snout != null:
+		var ball := _snout.shape as SphereShape3D
+		front = maxf(front, absf(_snout_rest.z) + (ball.radius if ball != null else 0.5))
+	return front
 
 
 func is_attacking() -> bool:
@@ -339,6 +404,10 @@ func _step_attack(delta: float) -> void:
 	strike_in = a.windup - t if t < a.windup else -1.0
 	if t < a.windup:
 		stop()
+		if a.step_in > 0.0 and t < a.windup - STEP_IN_LEAD:
+			_step_in = a.step_in
+			if foe != null:
+				_step_in = clampf(distance_to(foe) - a.reach * STEP_IN_ROOM, 0.0, a.step_in)
 		if foe != null and t < a.windup * a.aim_cutoff:
 			face(foe.global_position, delta, 2.0)
 	elif t < a.windup + a.active:
@@ -346,9 +415,7 @@ func _step_attack(delta: float) -> void:
 			_hit_active = true
 			_set_tell(true, false)
 			hitbox.activate(a)
-		var push := facing() * a.travel_speed
-		velocity.x = push.x
-		velocity.z = push.z
+		_drive = facing() * a.travel_speed
 	elif t < a.total_time():
 		if _hit_active:
 			_hit_active = false
@@ -357,6 +424,21 @@ func _step_attack(delta: float) -> void:
 	else:
 		_start_cooldown(a)
 		_attack_time = -1.0
+	if _step_in > 0.0:
+		_throw_body(t - a.windup, delta)
+
+
+## Moves the body into the blow, `second` seconds from the contact, and draws the hitbox back
+## by as much.
+func _throw_body(second: float, delta: float) -> void:
+	if second < -STEP_IN_LEAD or _stepped >= _step_in:
+		return
+	var done := _step_in * smoothstep(-STEP_IN_LEAD, STEP_IN_FOLLOW, second + delta)
+	_set_drive(facing() * (done - _stepped) / delta)
+	hitbox_shape.position.z += done - _stepped
+	_stepped = done
+	if done >= _step_in:
+		_drive = Vector3.ZERO
 
 
 ## Never shortens a longer cooldown: a broken part retires its attack for good.

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://c35yashy7jcli"
+path="res://.godot/imported/meadow_shade.glsl-25394d4faafd6f56cea6159b7a569e5b.res"
+
+[deps]
+
+source_file="res://src/rendering/meadow_shade.glsl"
+dest_files=["res://.godot/imported/meadow_shade.glsl-25394d4faafd6f56cea6159b7a569e5b.res"]
+
+[params]
+

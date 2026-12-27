@@ -53,6 +53,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 ## 4. Come è costruito
 
 - **Quote.** Il mare sta a 10 m. Banchina a 12,6 m, poi piani a 15,85, 19,1, 22,35, 25,6, 28,85 e 32,1 m: ogni salto è una scala del kit da 3,25 m su 7,8 m. La riva sopravvento ha due piani, a 13 e 16,25 m. `FLOORS`, `WEST_FLOORS` e `STAIRS` in `gen_strait.py` decidono tutto.
+- **Mare fondo.** Fuori dal banco lo stretto è profondo dieci metri: Wren lo nuota con la testa fuori (piano `SwimDepth`, come nel lago di Stillmere), non cammina sul fondo.
 - **Case.** 15 case fra porto (11) e riva sopravvento (4, color acqua), elencate in `HOMES` di `gen_harbour.py`. La torre delle maree è il faro.
 - **Banchine.** Moduli di 3 m, con scalette e pontili, sul filo delle due rive.
 - **Barche e mestieri.** Barche in secca e a galla, reti, pesce ad asciugare, nasse, panni e lampioni (pezzi `marsh_*` di Stillmere). Il ponte di corda viene da Cedar Deep, botti e panche da Hollow Plains.
@@ -62,7 +63,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 - **Luce.** Giorno e notte (D-056), preset alba, mattino, mezzogiorno, tramonto e notte; il riposo li scorre in ordine.
 - **Suono.** Il villaggio dei barcaioli su tutta la terra e la risacca lungo le due rive.
 
-- **Interni.** Nove stanze sulla tavola approvata `narrows-interni-concept.jpg`. Le porte stanno in `narrows_rooms.json`; le case non elencate restano chiuse.
+- **Interni.** Sedici stanze: nove sulla tavola approvata `narrows-interni-concept.jpg`, sette del 26/12/2026 (osservatorio e veleria sulle loro tavole approvate, le altre dalle case già in gioco). Le porte stanno in `narrows_rooms.json`; le case non elencate restano chiuse. La stessa stanza può stare dietro più porte, mai in due case vicine (`places`).
 
 | Casa | Stanze | Cosa racconta |
 | --- | --- | --- |
@@ -71,10 +72,16 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 | Casa del sale (`coast_gallery_houses`) | `nr_salt_house`, `nr_salt_up` | Pesce ad asciugare, ghiaccio e sale; sopra, il letto fatto con una barca |
 | Bottega delle conchiglie (`coast_shell_house`) | `nr_shell_shop`, `nr_shell_up` | Banco di conchiglie e coralli; sopra, la camera di chi ci lavora |
 | Case nello scafo (`coast_boat_cabin_*`) | `nr_hull_cabin` | Una barca rovesciata: costole di legno, oblò, canne e reti |
+| Osservatorio (`coast_terrace_observatory`) | `nr_observatory`, `nr_observer_home` | Il telescopio punta alla fessura della cupola; il ballatoio si percorre; dalla botola si scende nella casa del guardiano |
+| Bottega della terrazza delle vele (`coast_row_workshop`) | `nr_sail_loft` | Una vela a metà cucitura scende dal soppalco sul tavolo lungo |
+| Torre delle maree (`coast_tide_tower`) | `nr_tide_tower` | Il pozzo in contatto col mare muove la ruota di rame: si legge quanto è alta la marea |
+| Casa della banchina (`coast_quay_house`) | `nr_quay_house` | Cucina di pescatori: il pescato sul tavolo, il camino, i letti a castello |
+| Case alte del quartiere rosa (`coast_lee_tall`) | `nr_lee_house` | Chi costruisce aquiloni e segnavento prova il vento con un mantice |
+| Casa rosa (`coast_house_pink`) | `nr_pink_house` | Due anziani, agrumi nel bow-window, marmellate per il porto |
 
 ## 5. Verifiche
 
-- Interni: `production/qa/evidence/environments/narrows-interni-2026-12-23.jpg`, tavola approvata sopra e stanze nel gioco sotto.
+- Interni: `production/qa/evidence/environments/narrows-interni-2026-12-23.jpg`, tavola approvata sopra e stanze nel gioco sotto; seconda serie `narrows-interni-nuovi-2026-12-26.jpg`.
 - `tools/godot/verify_narrows.tscn`: una capsula percorre gli undici sentieri nei due sensi. All'ultima prova: 1 intoppo su 11 percorsi (una barca a remi sul sentiero della banchina). La barca è stata spostata nei dati, ma la prova non è stata ripetuta.
 - `tests/unit/levels/test_narrows_layout.gd`: catalogo, pezzi e pareti presenti, ciclo delle luci, quote del porto e del banco, colori delle rive.
 - `tools/godot/narrows_shots.tscn`: undici inquadrature per il confronto con il concept. Con il renderer software e qualità bassa: 850-1.410 chiamate di disegno, 1,6-2,4 milioni di primitive.
@@ -95,3 +102,42 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 ## La bassa marea
 
 La sabbia scoperta dalla marea ha una pelle a parte (`src/levels/narrows/tide_flats.gd`, `assets/art/shaders/tide_flats.gdshader`): sabbia bagnata, pozze, bordi di schiuma, rigagnoli e onde lasciate nella sabbia, dal rumore in coordinate del mondo. Non ha collisioni e non cambia il terreno.
+
+## La riva ovest: palafitte e saline
+
+*24 dicembre 2026, tavole di estensione approvate da Valerio (PR 660, moduli “casa su palafitte” e “vasche del sale”). Skill usate: `level-design`.*
+
+A nord del villaggio sopravvento, fra la rupe e il mare: tre case su pali nell'acqua (ballatoio, scala sul pontile, reti e barili sotto), un pontile di assi a filo della sabbia e cinque moduli di vasche con rastrello, cassa e mucchi di sale. Le case seguono i colori della riva di Dorric (muri d'acqua, imposte corallo), non il rosa della tavola.
+
+| Cosa | Funzione |
+| --- | --- |
+| Sentiero `farshore` | Porto → banco di sabbia → villaggio sopravvento → pontile: la riva si raggiunge a piedi |
+| N15 Salt Pans | Vista sulle saline; il sale spiega il pesce conservato sulle due rive |
+| N16 Stilt Houses | Secondo punto di riposo della terra (scorre la luce), di fronte al porto |
+| Raccolta | Giunchi, canne e canapa (`narrows_farshore_gathering.json`) |
+
+Il sale non è ancora un materiale dell'inventario: aggiungerlo è una scelta di economia. Le porte delle palafitte sono soglie, senza interno.
+
+File: `gen_farshore.py` (piana, pezzi, sentiero, luoghi), `tools/blender/village_kit/coast_farshore.py` (quattro modelli), `narrows_farshore.json` (catalogo). Foto: `tools/godot/farshore_shots.tscn`; confronto in `production/qa/evidence/environments/narrows-riva-ovest-2026-12-24.jpg`. Non misurato sul PC.
+
+### Angoli e flora (tavole di dettaglio 3 e 4)
+
+- Quattro angoli: argano del sale accanto alle vasche, sosta con panca sulla rupe, bucato a sud delle palafitte, approdo con barca in acqua.
+- Dieci piante e rocce: salicornia, erba delle dune, rocce con balani, muschio e felci, aiuola, limone in vaso, bouganville, edera, rosmarino.
+- La casa grande sull'acqua è rosa come nella tavola; le altre due restano verde acqua.
+
+Prossimo passo, non fatto: usare le superfici 4K dei Narrows (PR 682: salt_crust, coral_plaster, fish_net) su saline e palafitte;
+grotta, pontile e scala dell'approdo come nella tavola; il sale come materiale d'inventario (scelta di economia); misura sul PC.
+
+## Vicino alle tavole (25/12/2026)
+
+Immagini: `production/qa/evidence/environments/terra-alla-tavola-narrows-2026-12-25.jpg`. I dati stanno in quattro file che `gen_layout.py` unisce in coda:
+
+- `extra_lee.py`: il quartiere rosa sul pendio, quattro strade in piano sostenute da muri a valle, scale fra una e l'altra.
+- `extra_terr.py`: terrazze con case a filo sul lato a monte e passeggiata verso il mare; osservatorio con gradinata, orto e pergola.
+- `extra_cave.py`: la grotta-approdo a ovest, raggiungibile a piedi dalla spiaggia.
+- `extra_shore.py`: scogli al posto delle rocce verdi, battigia non più dritta, vicolo a Ponente.
+
+In cima alla scala dell'affumicatoio una rampa invisibile di lato (`decks`) toglie un gradino di 23 cm che fermava chi scendeva.
+
+**Secondo giro.** Immagini: `terra-alla-tavola-2-narrows-2026-12-25.jpg`. In `extra_lee.py` le righe `LIFE` mettono nelle quattro strade rosa bucato, reti ad asciugare, casse, corde e vasi, sempre contro il muro o il parapetto: al centro si passa. Casse appena scaricate accanto all'argano.

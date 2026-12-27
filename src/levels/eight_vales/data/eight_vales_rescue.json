@@ -1,0 +1,13 @@
+{
+ "source": "wedge_rescue.gd: scritto a mano",
+ "stuck_seconds": 1.2,
+ "still_radius_m": 0.25,
+ "remember_every_s": 0.5,
+ "remembered": 40,
+ "away_m": 4.0,
+ "repeat_seconds": 20.0,
+ "steady_floor_s": 0.5,
+ "plugs": [
+  {"note": "pozzo nella parete ovest sopra le scale: si sta in piedi ma non si esce", "top": [-17.5, 62.3, 112.6], "size": [1.8, 4.0, 1.6]}
+ ]
+}

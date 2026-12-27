@@ -2,12 +2,12 @@
   "schema": 1,
   "land": "stillmere",
   "items": [
-    {"id": "reed_whistle", "family": "keepsake", "x": -214, "z": 60, "model": "whistle"},
+    {"id": "reed_whistle", "family": "keepsake", "x": -214, "z": 60, "model": "whistle", "container": "stillmere_casket", "yaw": 0},
     {"id": "serpent_token", "family": "keepsake", "x": 388, "z": 60, "model": "token"},
-    {"id": "fair_ticket", "family": "keepsake", "x": -458, "z": -214, "model": "ticket"},
-    {"id": "ribbon_letter", "family": "keepsake", "x": -227, "z": 108, "model": "letter"},
+    {"id": "fair_ticket", "family": "keepsake", "x": -459.6, "z": -212.6, "model": "ticket", "container": "stillmere_casket", "tier": "copper", "yaw": 20},
+    {"id": "ribbon_letter", "family": "keepsake", "x": -227, "z": 108, "model": "letter", "container": "stillmere_casket", "yaw": 0},
     {"id": "cheese_press", "family": "keepsake", "x": -537, "z": 388, "model": "press"},
-    {"id": "boat_float", "family": "keepsake", "x": -184, "z": 73, "model": "float"},
+    {"id": "boat_float", "family": "keepsake", "x": -183.2, "z": 72.2, "model": "float", "container": "stillmere_casket", "yaw": 0},
     {"id": "pole_ferrule", "family": "keepsake", "x": 131, "z": 151, "model": "ferrule"},
     {"id": "chalk_stub", "family": "keepsake", "x": -192, "z": 68, "model": "chalk"},
     {"id": "ox_bell", "family": "keepsake", "x": 147, "z": 446, "model": "bell"},
@@ -25,7 +25,7 @@
     {"id": "sketch_deer_water", "family": "sketch", "x": -297, "z": 431, "model": "charcoal"},
     {"id": "recipe_fever_bark", "family": "recipe", "x": -122, "z": 168, "model": "recipe"},
     {"id": "recipe_herder_cheese", "family": "recipe", "x": -407, "z": 313, "model": "recipe"},
-    {"id": "page_register", "family": "torn_page", "x": -247, "z": 63, "model": "page"},
-    {"id": "page_hodag_note", "family": "torn_page", "x": -379, "z": -107, "model": "page"}
+    {"id": "page_register", "family": "torn_page", "x": -247, "z": 63, "model": "page", "container": "stillmere_page_case", "yaw": 0},
+    {"id": "page_hodag_note", "family": "torn_page", "x": -380.3, "z": -105, "model": "page", "container": "stillmere_page_case", "yaw": 0}
   ]
 }

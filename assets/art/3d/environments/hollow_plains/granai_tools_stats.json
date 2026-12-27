@@ -1,0 +1,86 @@
+{
+ "granai_tools_post": {
+  "triangoli": [
+   5124,
+   2051,
+   790
+  ],
+  "misure_m": [
+   2.01,
+   1.67,
+   1.05
+  ]
+ },
+ "granai_pitchfork": {
+  "triangoli": [
+   2614,
+   1015,
+   300
+  ],
+  "misure_m": [
+   1.17,
+   1.79,
+   1.01
+  ]
+ },
+ "granai_winnow_basket": {
+  "triangoli": [
+   5780,
+   2122,
+   397
+  ],
+  "misure_m": [
+   1.08,
+   0.27,
+   0.94
+  ]
+ },
+ "granai_quern": {
+  "triangoli": [
+   2456,
+   966,
+   610
+  ],
+  "misure_m": [
+   1.3,
+   0.76,
+   1.07
+  ]
+ },
+ "granai_grain_bucket": {
+  "triangoli": [
+   4406,
+   1442,
+   334
+  ],
+  "misure_m": [
+   0.94,
+   0.51,
+   0.9
+  ]
+ },
+ "granai_handcart": {
+  "triangoli": [
+   5462,
+   2400,
+   1198
+  ],
+  "misure_m": [
+   1.85,
+   0.81,
+   1.13
+  ]
+ },
+ "granai_grindstone": {
+  "triangoli": [
+   3558,
+   1002,
+   534
+  ],
+  "misure_m": [
+   1.39,
+   1.04,
+   0.83
+  ]
+ }
+}

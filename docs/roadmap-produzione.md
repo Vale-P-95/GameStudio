@@ -132,6 +132,8 @@ Assumendo 1 Warden e circa 6 creature minori per terra: creature 12 + 6 x 4 = 36
 | 7-8 | Rifinitura, 60 fps, playtest con 5 persone, domanda sulle quattro domande dello slice |
 | 9-10 | Correzioni, catture per teaser e screenshot, decisione su M2 e sullo scope |
 
+**Viste da recuperare per i 60 fps in QHD** (misure sul PC di riferimento di Valerio): Hollow Plains `vicino_corso`, circa 19,8 ms (PR 628: +1,1 ms accettati, prima la copriva una lastra senza texture).
+
 ## 9. Limiti
 
 Le stime di lavoro sono assunzioni (nessuna misura reale oltre i tre mostri già creati in forma grezza); i numeri dei crediti vengono dal registro e dalle quote, ma i prezzi possono cambiare; il numero di creature di ruolo per terra viene da una lettura di `regioni-e-creature.md` e non da un conteggio completo; le date dipendono dal giorno 0 reale e dalle decisioni 1-3.

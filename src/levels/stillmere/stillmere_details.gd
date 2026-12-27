@@ -2,12 +2,13 @@
 ## ink thread on the deer trail (I-26), the silence and the birds before the
 ## Warden (I-10, I-122), the common table (I-118), the leprechaun's bench (I-114),
 ## the fairies' ring and the bell on the road (I-156), the little folk market under the
-## Plank Bridge, the false lights of the west bog. Kept apart from StillmereWorld, which
-## builds the land itself.
+## Plank Bridge, the false lights of the west bog, the people at work. Kept apart from
+## StillmereWorld, which builds the land itself.
 class_name StillmereDetails
 extends Node3D
 
 const TRACKING_PATH := "deer_trail"
+const PEOPLE_PATH := "res://src/levels/stillmere/data/stillmere_people.json"
 const WARDEN_ARENA := "tarantasio"
 ## Spots by point of interest and offset from it, metres.
 ## The two widenings of the village pier, on the planks.
@@ -57,6 +58,7 @@ static func create(layout: StillmereLayout, ground: Callable) -> StillmereDetail
 				var ahead := player.global_position + to_lake.normalized() * BIRDS_AHEAD
 				birds.flush(ahead, Vector3(approach.centre.x, ahead.y, approach.centre.y))
 		)
+	VillageLife.build(node, PEOPLE_PATH, ground)
 	node._place(CommonTable.new(), TABLE_SPOT)
 	node._place(CobblerBench.new(), COBBLER_SPOT)
 	var bell := RoadBell.new()

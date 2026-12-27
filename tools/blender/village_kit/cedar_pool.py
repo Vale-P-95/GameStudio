@@ -1,0 +1,89 @@
+# ---- Polla tra le radici (tavola concept 103) con lo specchio d'acqua. Ridefinisce forest_root_pool di cedar_flora.py senza toccarlo:
+# stessa geometria e stesso seme, piu' fondo scuro e pelo dell'acqua a z = 0,30. Le facce d'acqua sono
+# "M_cedar_water" (cas_slot di cedar_cascade.py): nel gioco prendono l'acqua dei fiumi (kit_library.gd).
+# Va caricato dopo cedar_flora_west.py (che porta cedar_cascade.py).
+POOL_Z = .30
+POOL_STONE = ('#6E706C', '#62655F', '#7B7A72', '#696B6A', '#75736B')          # la pietra del torrente (gorge_rock), non un'ardesia blu
+POOL_SEED = 7300 + 15 * 23                                                    # il seme che il pezzo ha in FLORA
+
+
+def pool_as_lod(lod, f, mb, *a, **k):
+    """Chiama un aiutante del kit con il dettaglio di un altro LOD."""
+    g = globals()
+    old = g["C"]
+    g["C"] = LodCfg(lod)
+    try:
+        return f(mb, *a, **k)
+    finally:
+        g["C"] = old
+
+
+def pool_lighten(ns):
+    """LOD0 sotto i 12000 triangoli: ciottoli del fondo (sott'acqua) al dettaglio del LOD2, felci e muschio piu' magri."""
+    cob, ball, ferns, rock = ns["fl_cob"], ns["fl_mossball"], ns["st_ferns"], ns["fl_rock"]
+    ns["fl_cob"] = lambda mb, R, p, s, *a, **k: pool_as_lod(2 if p[2] < 0 else 1, cob, mb, R, p, s, *a, **k)
+    ns["fl_mossball"] = lambda mb, R, p, r, h, fuzz=1.: ball(mb, R, p, r, h, fuzz * .55)
+    ns["st_ferns"] = lambda mb, R, pts: pool_as_lod(1, ferns, mb, R, pts)
+    ns["fl_rock"] = lambda mb, R, pos, size, *a, **k: pool_as_lod(1, rock, mb, R, pos, size, *a, **k) if size[2] < .4 else rock(mb, R, pos, size, *a, **k)
+
+
+def pool_root(mb, path, rad, *a, **k):
+    """Radice con la corteccia del cedro gigante da cui esce (bark_of_cedar.py): qui si raccoglie solo il tubo."""
+    cd_hook()
+    steps = (len(path) - 1) * 5
+    _limb_path(mb, spline(path, steps)[0], [rad(i / steps) for i in range(steps + 1)])
+
+
+def pool_dry(R):
+    """La polla asciutta di cedar_flora.py, con i suoi aiutanti: floe_tools.py ridefinisce fl_tuft e altri nomi fl_*, qui si rileggono gli originali."""
+    ns = dict(globals())                                                      # copia di adesso: C (il LOD) e' quello giusto
+    exec(compile(open(f"{HERE}/cedar_flora.py").read(), "cedar_flora.py", "exec"), ns)
+    ns["FL_STONE"] = POOL_STONE
+    if C.lod == 0:
+        pool_lighten(ns)
+    ns["great_root"] = pool_root
+    rock = ns["fl_rock"]                                                      # corona di massi rotti e sghembi, non di scatole
+    ns["fl_rock"] = lambda mb, R, pos, size, rz=0, moss=.8, cuts=5, **k: rock(mb, R, pos, size, rz=rz + R.uniform(-14, 14), moss=moss, cuts=cuts + L3(6, 4, 1), depth=(.06, .2), **k)
+    ns["fl_bark"] = ns["fl_pad"] = lambda *a, **k: None                       # il fusto e' il cedro gigante del bosco: la polla gli sta fra le radici
+    mb, B = ns["forest_root_pool"](R)
+    return mb, B[:-1]                                                         # l'ultima scatola era quella del fusto
+
+
+def pool_pt(r, a, z):
+    """Stessa ellisse del pezzo: angolo in gradi, y schiacciata a 0,86."""
+    return Vector((math.cos(math.radians(a)) * r, math.sin(math.radians(a)) * r * .86, z))
+
+
+def pool_disc(mb, rings, n, mat, col):
+    """Ellisse ad anelli concentrici [(raggio, quota)], facce in su; col(k) = tinta dell'anello."""
+    vs = [Vector((0, 0, rings[0][1]))]
+    cs = [col(0)]
+    for k, (r, z) in enumerate(rings[1:], 1):
+        for i in range(n):
+            vs.append(pool_pt(r, 360 * i / n, z))
+            cs.append(col(k))
+    fs = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+    for k in range(len(rings) - 2):
+        a, b = 1 + k * n, 1 + (k + 1) * n
+        fs += [(a + i, b + i, b + (i + 1) % n, a + (i + 1) % n) for i in range(n)]
+    old = getattr(mb, 't', None)
+    mb.t = None
+    mb.add(vs, fs, [uv(PLASTER, .5 + v.x / 6, .5 + v.y / 6) for v in vs], cs, mat=mat, smooth=False)
+    mb.t = old
+
+
+def forest_root_pool_wet(R):
+    """Polla cinta da grandi radici, piena: diametro interno 4 m, scolo a destra davanti. Pelo dell'acqua a z = 0,30."""
+    mb, B = pool_dry(R)
+    n = L3(32, 20, 12)
+    # fondo: ardesia verde-azzurra, piu' scura al centro (sotto i ciottoli alti, sopra il terreno)
+    bed = [hx(c) for c in ('#1E4A50', '#24545A', '#3A645C', '#5A6A58')]
+    pool_disc(mb, ((0, .012), (.8, .012), (1.5, .010), (2.35, .008)), n, 0, lambda k: bed[k])
+    # pelo dell'acqua: l'orlo finisce sotto le pietre della corona
+    pool_disc(mb, ((0, POOL_Z), (1.3, POOL_Z), (2.42, POOL_Z)), n, cas_slot(), lambda k: (1., 1., 1.))
+    # la lama sulla soglia non e' nel pezzo: il rigagnolo (Brook) parte dal pelo della polla e scavalca la soglia
+    return mb, B
+
+
+FLORA["forest_root_pool"] = fl_piece(forest_root_pool_wet, POOL_SEED)
+ALL["forest_root_pool"] = FLORA["forest_root_pool"]                           # stessa posizione in ALL: i semi degli altri non si muovono

@@ -28,6 +28,8 @@ Scrivi il prompt in inglese, come un brief da art director, in questo ordine. Og
 
 Lunghezza: 200–300 parole. Meno non basta, più fa ignorare le ultime righe: le cose che contano stanno all'inizio e alla fine.
 
+**Funzione e terra (regola di Valerio, 24/12/2026).** Ciò che si crea non è fine a se stesso: ogni prompt dice a cosa serve nel gioco (che cosa fa il giocatore o la gente del luogo) e lega forma, materiali e meccanismo alla sua macroambientazione. Se `muse_image_2_0` diventa ripetitivo, si può provare un altro modello non costoso, stimando prima.
+
 ## 3. Viste e riquadri per tavola
 
 | Soggetto | Layout consigliato (16:9) |

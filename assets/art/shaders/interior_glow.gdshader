@@ -4,6 +4,8 @@
 shader_type spatial;
 render_mode unshaded, shadows_disabled, cull_disabled;
 
+#include "res://assets/art/shaders/lens_fade.gdshaderinc"
+
 uniform sampler2D flow_noise : filter_linear_mipmap, repeat_enable;
 uniform vec3 crust_color : source_color = vec3(0.13, 0.07, 0.06);
 uniform vec3 heart_color : source_color = vec3(1.0, 0.33, 0.05);
@@ -34,6 +36,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (lens_dissolves(length(VERTEX), FRAGCOORD.xy)) {
+		discard;
+	}
 	vec3 col = COLOR.rgb * glass_energy;
 	if (abs(UV2.x - 1.0) < 0.25) {
 		// Coals breathe: heat runs through the cracks and the crust greys where it has cooled.

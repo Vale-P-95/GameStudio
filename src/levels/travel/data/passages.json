@@ -1,0 +1,13 @@
+{
+ "source": "docs/stato/stillmere.md",
+ "ends": {
+  "road_stillmere": {"land": "res://src/levels/stillmere/stillmere_world.tscn", "at": [449.0, 0.7, -268.0], "reach": 6.0, "rise": 2.5, "to": "road_castle", "means": "foot", "arrive": [450.5, 0.7, -257.0], "view": 180.0, "props": [["marsh_lamp_post", 452.2, 0.7, -266.5, 0.0], ["marsh_stone_cairn", 446.3, 0.7, -267.5, 20.0]]},
+  "gate_stillmere": {"land": "res://src/levels/stillmere/stillmere_world.tscn", "at": [430.0, 48.4, -410.0], "reach": 9.0, "rise": 6.0, "to": "road_castle", "means": "foot", "arrive": [450.5, 0.7, -257.0], "view": 180.0},
+  "road_castle": {"land": "res://src/levels/sentina/sentina_exterior.tscn", "at": [-4.9, 0.64, 95.0], "reach": 3.0, "to": "road_stillmere", "means": "foot", "arrive": [-3.6, 0.64, 90.0], "view": -3.0},
+  "boat_stillmere": {"land": "res://src/levels/stillmere/stillmere_world.tscn", "at": [-123.5, 1.07, 76.2], "reach": 2.2, "to": "boat_castle", "means": "boat", "arrive": [-126.2, 1.07, 76.3], "view": 90.0, "props": [["marsh_boat_skiff", -122.9, 0.02, 79.4, 86.0]]},
+  "boat_castle": {"land": "res://src/levels/sentina/sentina_exterior.tscn", "at": [24.2, 0.9, 28.4], "reach": 2.0, "to": "boat_stillmere", "means": "boat", "arrive": [22.0, 0.9, 28.8], "view": 36.0},
+  "door_ropes": {"land": "res://src/levels/sentina/sentina_exterior.tscn", "at": [6.15, 0.9, 28.4], "reach": 1.6, "to": "door_landing", "means": "door", "arrive": [9.0, 0.9, 28.0], "view": -90.0},
+  "door_warden": {"land": "res://src/levels/sentina/sentina_exterior.tscn", "at": [21.73, 0.9, 25.09], "reach": 1.6, "to": "door_landing", "means": "door", "arrive": [22.0, 0.9, 27.2], "view": -90.0},
+  "door_landing": {"land": "res://src/levels/sentina/sentina_graybox.tscn", "at": [-47.0, 6.0, 11.0], "reach": 1.8, "to": "door_warden", "means": "door", "arrive": [-45.0, 6.05, 11.5], "view": -90.0}
+ }
+}

@@ -81,10 +81,23 @@ func _check_scenes_and_rest(world: CedarDeepWorld, problems: PackedStringArray) 
 				problems.append("no trigger for scene %s" % scene_id)
 			if world.lighting.preset_for_scene(scene_id) == "":
 				problems.append("scene %s has no light preset" % scene_id)
-	if get_tree().get_nodes_in_group("creature_spawn").size() != 2:
-		problems.append("expected two creatures")
-	if get_tree().get_nodes_in_group("rest_point").size() != 4:
-		problems.append("expected four rest points")
+	var creatures := get_tree().get_nodes_in_group("creature_spawn").map(
+		func(node: Node) -> String: return node.get_meta("creature_id")
+	)
+	for id: String in ["humbaba", "sasabonsam", "mapinguari"]:
+		if id not in creatures:
+			problems.append("missing creature %s" % id)
+	# One rest point for each of the layout (outposts add theirs); resting machines are extra.
+	var rests := world.layout.pois().filter(
+		func(poi: Dictionary) -> bool: return poi["kind"] == "rest"
+	)
+	if rests.is_empty() or world.get_node("RestPoints").get_child_count() != rests.size():
+		problems.append(
+			(
+				"%d rest points for %d places to rest"
+				% [world.get_node("RestPoints").get_child_count(), rests.size()]
+			)
+		)
 	if get_tree().get_nodes_in_group("humbaba_fire").size() != 7:
 		problems.append("expected seven fires")
 	var before := world.current_preset

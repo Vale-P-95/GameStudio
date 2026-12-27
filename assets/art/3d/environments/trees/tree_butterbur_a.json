@@ -1,0 +1,25 @@
+{
+ "name": "tree_butterbur_a",
+ "lods": [
+  {
+   "bark_tris": 0,
+   "leaf_tris": 3640,
+   "bytes": 121660
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 948,
+   "bytes": 38236
+  },
+  {
+   "bark_tris": 0,
+   "leaf_tris": 308,
+   "bytes": 16916
+  }
+ ],
+ "size_m": [
+  1.79,
+  1.67,
+  1.06
+ ]
+}

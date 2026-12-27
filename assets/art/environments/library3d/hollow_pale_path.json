@@ -1,0 +1,12 @@
+{
+ "family": "land_hollow_ground",
+ "tile_m": 3.0,
+ "depth_m": 0.04,
+ "lands": [
+  "hollow_plains"
+ ],
+ "note": "Sabbia chiara battuta con paglia caduta e pochi ciottoli: sentieri e spiazzi dei villaggi.",
+ "px": 2048,
+ "normal_match": 0.94,
+ "normal_steepness": 0.82
+}

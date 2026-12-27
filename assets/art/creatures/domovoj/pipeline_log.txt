@@ -1,0 +1,73 @@
+
+===== 1_prep =====
+/tmp/fz/blender -b --factory-startup --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/prep.py -- /tmp/fz/out/domovoj/_work/job.json
+12:18:15 | INFO: Data are loaded, start creating Blender stuff
+12:18:15 | INFO: Blender create Mesh node node_0
+12:18:16 | INFO: glTF import finished in 1.52s
+Info: Saved as "domovoj_high.blend"
+RESULT {"step": "prep", "tris_raw": 493358, "welded_verts": 74414, "parts_found": 1, "parts_kept": 1, "holes_filled": 0, "boundary_edges": 0, "nonmanifold_edges": 0, "facing": "-Y", "scale": 0.4996, "height_total_m": 0.55, "tris_high": 493358, "dimensions_m": [0.952, 0.629, 1.101], "seconds": 11.5}
+/home/user/GameStudio/tools/creature_pipeline/blender/prep.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m and m.use_nodes:
+
+===== 3_decimate =====
+/tmp/fz/blender -b /tmp/fz/out/domovoj/_work/domovoj_high.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/decimate.py -- /tmp/fz/out/domovoj/_work/job.json
+00:00.342  blend            | Read blend: "/tmp/fz/out/domovoj/_work/domovoj_high.blend"
+Info: Saved as "domovoj_low.blend"
+RESULT {"step": "decimate", "tris_before": 493358, "tris_low": 80000, "opposite_face_edges": 3482, "edges": 120000, "seconds": 6.1}
+
+===== 4_uv =====
+/tmp/fz/blender -b /tmp/fz/out/domovoj/_work/domovoj_low.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/uv_xatlas.py -- domovoj --head-frac 0.38 --head-axis z --density 2.8 --res 4096 --save /tmp/fz/out/domovoj/_work/domovoj_uv.blend
+00:00.365  blend            | Read blend: "/tmp/fz/out/domovoj/_work/domovoj_low.blend"
+Info: Saved as "domovoj_uv.blend"
+RESULT {"isole": 2411, "copertura": 0.545, "atlanti": 1, "facce_senza_area": 1461, "tela": [4837, 4807]}
+
+===== 5_bake =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/_work/domovoj_uv.blend /home/user/GameStudio/.claude/skills/blender-texture-baking/scripts/bake_maps.py -- --low domovoj --high domovoj_high --maps normal basecolor roughness ao --res 4096 --samples 8 --margin-px 8 --device CPU --out /tmp/fz/out/domovoj/textures --name Domovoj --save /tmp/fz/out/domovoj/_work/domovoj_baked.blend --extrusion 0.0018
+{"ok":true,"device":"CPU","extrusion":0.0018,"res":4096,"maps":{"normal":"//../textures/T_Domovoj_N.png","basecolor":"//../textures/T_Domovoj_BC.png","roughness":"//../textures/T_Domovoj_R.png","ao":"//../textures/T_Domovoj_AO.png"},"saved":"/tmp/fz/out/domovoj/_work/domovoj_baked.blend"}
+
+===== 6_materiale =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/_work/domovoj_baked.blend /home/user/GameStudio/.claude/skills/blender-pbr-materials/scripts/build_pbr_material.py -- --name M_Domovoj --textures /tmp/fz/out/domovoj/textures --objects domovoj --save /tmp/fz/out/domovoj/_work/domovoj_mat.blend
+{"ok":true,"material":"M_Domovoj","maps":{"basecolor":"T_Domovoj_BC.png","roughness":"T_Domovoj_R.png","ao":"T_Domovoj_AO.png","normal":"T_Domovoj_N.png"},"assigned":["domovoj"],"saved":"/tmp/fz/out/domovoj/_work/domovoj_mat.blend"}
+
+===== 7_finalize =====
+/tmp/fz/blender -b /tmp/fz/out/domovoj/_work/domovoj_mat.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/finalize.py -- /tmp/fz/out/domovoj/_work/job.json
+00:00.395  blend            | Read blend: "/tmp/fz/out/domovoj/_work/domovoj_mat.blend"
+Info: Deleted 5 data-block(s)
+Info: Saved as "domovoj.blend"
+Info: Total files 4 | Changed 4 | Failed 0
+Info: Saved "domovoj.blend"
+RESULT {"step": "finalize", "materials": ["M_Domovoj"], "images": ["//textures/T_Domovoj_AO.png", "//textures/T_Domovoj_BC.png", "//textures/T_Domovoj_N.png", "//textures/T_Domovoj_R.png"], "tris": 80000}
+
+===== 8_qa =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/domovoj.blend /home/user/GameStudio/.claude/skills/blender-asset-qa/scripts/qa_check.py -- --objects domovoj --profile game --max-tris 84000
+{"ok":true,"pass":true,"errors":[],"warnings":["hidden back-to-back faces: domovoj (145 pairs) - delete to save tris"],"skipped":[],"ground_z":0.0,"zfighting":[],"floating":[],"back_to_back":[{"where":"domovoj","tri_pairs":145}],"enclosed":[],"objects":{"domovoj":{"verts":39920,"faces":80000,"tris":80000,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":27.0}}}
+
+===== 8_lod =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/domovoj.blend /home/user/GameStudio/.claude/skills/blender-game-optimization/scripts/make_lods.py -- --objects domovoj --mode collapse --ratios 0.5 0.2 --save /tmp/fz/out/domovoj/domovoj.blend
+{"ok":true,"mode":"collapse","lods":{"domovoj":{"LOD0":80000,"LOD1":40000,"LOD2":16000}},"warnings":[],"screen_size_hint":{"LOD1":0.5,"LOD2":0.25,"LOD3":0.125},"note":"check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter","saved":"/tmp/fz/out/domovoj/domovoj.blend"}
+
+===== 9_export =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/domovoj.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects domovoj --out /tmp/fz/out/domovoj/domovoj.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/fz/out/domovoj/domovoj.glb","ok":true,"kb":48631.2,"objects":["domovoj"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":80000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_check_export =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/domovoj.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/check_export.py -- --file /tmp/fz/out/domovoj/domovoj.glb --source-objects domovoj --max-tris 84000 --max-materials 1
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/fz/out/domovoj/domovoj.glb","bytes":49798340,"frame":1,"source":{"meshes":1,"tris":80000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.4760091,0.3144338,0.5500065],"center_m":[1.5854835510253906e-05,4.788488149642944e-05,0.2750468804479169],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":80000,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.4760091,0.3144338,0.5500065],"center_m":[1.5854835510253906e-05,4.788488149642944e-05,0.2750468804479169],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":3,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+
+===== 9_export_lod1 =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/domovoj.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects domovoj_LOD1 --out /tmp/fz/out/domovoj/domovoj_LOD1.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/fz/out/domovoj/domovoj_LOD1.glb","ok":true,"kb":47246.1,"objects":["domovoj_LOD1"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":40000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 9_export_lod2 =====
+/tmp/fz/venv/bin/python /home/user/GameStudio/.claude/skills/blender-core/scripts/run_in_blender.py --blend /tmp/fz/out/domovoj/domovoj.blend /home/user/GameStudio/.claude/skills/blender-export-pipelines/scripts/export_asset.py -- --preset godot --objects domovoj_LOD2 --out /tmp/fz/out/domovoj/domovoj_LOD2.glb
+{"ok":true,"preset":"godot","format":"gltf","files":[{"file":"/tmp/fz/out/domovoj/domovoj_LOD2.glb","ok":true,"kb":46353.6,"objects":["domovoj_LOD2"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":3,"animations":0,"skins":0,"tris":16000,"extensions":[],"animation_names":[]}}],"warnings":[]}
+
+===== 10_review =====
+/tmp/fz/blender -b /tmp/fz/out/domovoj/domovoj.blend --python-exit-code 1 --python /home/user/GameStudio/tools/creature_pipeline/blender/review_render.py -- /tmp/fz/out/domovoj/_work/job.json
+00:00.313  blend            | Read blend: "/tmp/fz/out/domovoj/domovoj.blend"
+00:00.366  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:20: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("Grigio"); s.world = w; w.use_nodes = True
+/home/user/GameStudio/tools/creature_pipeline/blender/review_render.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  clay = bpy.data.materials.new("Clay"); clay.use_nodes = True
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory

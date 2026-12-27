@@ -97,7 +97,7 @@ def keep_undercroft(R):
     for _ in range(26): grass(b, R, R.uniform(-4.6, 4.6), R.choice((-1, 1))*R.uniform(2.2, 3.4), 9, .16)
     on_wall(rm, F, 'WallBack', p_wall_lantern(R), 3.15, 1.62, out=.26, solid=False); on_wall(rm, F, 'WallBack', p_wall_lantern(R), 8.35, 1.62, out=.26, solid=False); on_wall(rm, F, 'WallFront', p_wall_lantern(R), 6.85, 1.62, out=.26, solid=False)
     for x, y, z, e, l in ((-1.85, 3.0, 1.55, 2.8, 5.), (3.35, 3.0, 1.55, 2.6, 5.), (3.55, -.55, 1.65, 2.0, 4.2), (-1.85, -3.0, 1.55, 2.2, 4.6)): rm.light('omni', (x, y, z), '#FFB45E', e, l)
-    rm.exits += [dict(to='outside', at=[sx, lz, -(y1-.62)]), dict(to='keep_archive', at=[X-.15, 0, -(Y-1.75)])]; rm.info.update(size=[2*X, 2*Y, 4.05], spawn=[-3.0, .05, 1.0], cam='corner', sky=2.4); return rm
+    rm.exits += [dict(to='outside', at=[sx, lz, -(y1-.34)]), dict(to='keep_archive', at=[X-.15, 0, -(Y-1.75)])]; rm.info.update(size=[2*X, 2*Y, 4.05], spawn=[-3.0, .05, 1.0], cam='corner', sky=2.4); return rm
 def keep_archive(R):
     rm = Room('keep_archive'); ap, h, rise = 3.0, 2.45, 1.75; r = ap/math.cos(math.pi/8); W = 2*r*math.sin(math.pi/8); b = rm.g['Base']; B = ngon(r, 8, .5); poly_box(rm, B, 3.); lime = ('#E6D8B6', '#DCCCA8', '#EEE2C4', '#D4C39E'); gold = '#D2A64A'; at = ringer(rm, ap)
     ter, grn, ivo = ('#B4633E', '#A85836', '#C07048'), ('#3F7A56', '#366C4C', '#4A8860'), ('#EADDBC', '#E0D0AA'); S = S_PAINT[0]

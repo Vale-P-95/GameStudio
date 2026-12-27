@@ -3,12 +3,30 @@
 class_name LandSpot
 extends AudioStreamPlayer3D
 
+## Places of the marsh with their own sound [x, z]: the peat bog, the lock house
+## and the bell tower that stands in the lake.
+const PEAT_BOG := Vector2(-30.0, 268.0)
+const LOCK_HOUSE := Vector2(116.0, 223.0)
+const BELL_TOWER := Vector2(-112.0, -84.0)
+
+## Loudest a place of the land gets, even from right beside it (dB): without it a
+## sound grows as Wren walks up to it and covers steps, music and voices.
+const CEILING_DB := -6.0
+## A sound heard now and then rests this many times its listed pause.
+const REST := 2.0
+## And it sits this much behind the rest (dB).
+const BEHIND_DB := -4.0
+
 ## Seconds of rest between two plays, picked at random in this range. Both at
 ## zero means the stream loops without rest.
 @export var pause_min := 0.0
 @export var pause_max := 0.0
 
 var _wait := 0.0
+
+
+func _init() -> void:
+	max_db = CEILING_DB
 
 
 ## The crackle of one fire (a hearth, the forge), heard from a few steps away.
@@ -48,6 +66,31 @@ static func add_shrine(parent: Node, at: Vector3) -> void:
 	parent.add_child(spot)
 
 
+## The peat bog, the lock house and the drowned bell of Stillmere.
+static func add_marsh(parent: Node, height_at: Callable, water_level: float) -> void:
+	var places := {
+		"PeatBog": [PEAT_BOG, 30.0, load("res://audio/ambience/amb_peat_bog_01.ogg")],
+		"LockHouse": [LOCK_HOUSE, 28.0, load("res://audio/ambience/amb_lock_house_01.ogg")],
+		"DrownedBell":
+		[BELL_TOWER, 110.0, Sfx.takes("res://audio/sfx/sfx_drowned_bell_%02d.wav", 1.02)],
+	}
+	for key: String in places:
+		var at: Vector2 = places[key][0]
+		var reach: float = places[key][1]
+		var spot := LandSpot.new()
+		spot.name = key
+		spot.stream = places[key][2]
+		spot.unit_size = reach / 6.0
+		spot.max_distance = reach
+		var ground: float = height_at.call(at.x, at.y)
+		spot.position = Vector3(at.x, maxf(ground, water_level) + 2.0, at.y)
+		if key == "DrownedBell":
+			# It strikes now and then, and carries over the water.
+			spot.pause_min = 25.0
+			spot.pause_max = 60.0
+		parent.add_child(spot)
+
+
 ## Water lapping at four points of the edge of a lake ellipse (`c`, `a`, `b`).
 static func add_lake_shore(parent: Node, lake: Dictionary, level: float) -> void:
 	if lake.is_empty():
@@ -71,7 +114,8 @@ static func add_lake_shore(parent: Node, lake: Dictionary, level: float) -> void
 func _ready() -> void:
 	bus = &"Ambience"
 	if pause_max > 0.0:
-		_wait = randf_range(pause_min, pause_max)
+		volume_db += BEHIND_DB
+		_wait = randf_range(pause_min, pause_max) * REST
 		return
 	set_process(false)
 	if stream is AudioStreamOggVorbis:
@@ -86,5 +130,5 @@ func _process(delta: float) -> void:
 		return
 	_wait -= delta
 	if _wait <= 0.0:
-		_wait = randf_range(pause_min, pause_max)
+		_wait = randf_range(pause_min, pause_max) * REST
 		play()

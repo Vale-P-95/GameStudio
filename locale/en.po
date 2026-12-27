@@ -272,6 +272,81 @@ msgstr "Candle"
 msgid "UI.PROP.STUB"
 msgstr "Candle stub"
 
+msgid "UI.PROP.TOY"
+msgstr "Toy"
+
+msgid "UI.PROP.PICTURE"
+msgstr "Small picture"
+
+msgid "UI.PROP.CHART"
+msgstr "Drawn chart"
+
+msgid "UI.PROP.KEEPSAKE"
+msgstr "Keepsake"
+
+msgid "UI.PROP.SHELL"
+msgstr "Shell"
+
+msgid "UI.PROP.BELL"
+msgstr "Little bell"
+
+msgid "UI.PROP.INSTRUMENT"
+msgstr "Instrument"
+
+msgid "UI.PROP.LANTERN"
+msgstr "Lantern"
+
+msgid "UI.PROP.SCOOP"
+msgstr "Scoop"
+
+msgid "UI.PROP.TOOL"
+msgstr "Tool"
+
+msgid "UI.PROP.HAT"
+msgstr "Hat"
+
+msgid "UI.PROP.CUSHION"
+msgstr "Cushion"
+
+msgid "UI.PROP.BALL"
+msgstr "Ball of wool"
+
+msgid "UI.PROP.SACK"
+msgstr "Small sack"
+
+msgid "UI.PROP.BOX"
+msgstr "Box"
+
+msgid "UI.PROP.HONEYPOT"
+msgstr "Honey pot"
+
+msgid "UI.PROP.SPOOL"
+msgstr "Spool"
+
+msgid "UI.PROP.LINEN"
+msgstr "Roll of linen"
+
+msgid "UI.PROP.DRIED"
+msgstr "Dried meat"
+
+msgid "UI.PROP.CLAYLUMP"
+msgstr "Lump of clay"
+
+msgid "UI.PROP.FEATHER"
+msgstr "Heron feather"
+
+msgid "UI.PROP.INGOT"
+msgstr "Ingot"
+
+msgid "UI.PROP.RESIN"
+msgstr "Resin"
+
+msgid "UI.PROP.BROTH"
+msgstr "Bowl of broth"
+
+msgid "UI.PROP.REMEDY"
+msgstr "Remedy"
+
 msgid "UI.PROP.TANKARD"
 msgstr "Tankard"
 
@@ -400,6 +475,18 @@ msgstr "If the dragon’s woken, a book won’t help you."
 msgctxt "dialogue"
 msgid "The page for this one does not mention a dragon."
 msgstr "The page for this one does not mention a dragon."
+
+msgid "UI.KELPIE.MOUNT"
+msgstr "[{key}] Climb on its back"
+
+msgid "UI.KELPIE.BRIDLE"
+msgstr "[{key}] Take the bridle"
+
+msgid "UI.KELPIE.PAGE"
+msgstr "[{key}] Write the kelpie in the Bestiary"
+
+msgid "UI.KELPIE.STRUGGLE"
+msgstr "Its skin holds you! Strike again and again!"
 
 msgid "UI.LESHY.STUMP"
 msgstr "[{key}] Stop at the stump"
@@ -1190,6 +1277,21 @@ msgstr "Medium"
 msgid "UI.GRAPHICS.HIGH"
 msgstr "High"
 
+msgid "UI.GRAPHICS.AUTO"
+msgstr "Automatic graphics"
+
+msgid "UI.GRAPHICS.UPSCALER"
+msgstr "Image reconstruction"
+
+msgid "UI.GRAPHICS.UPSCALER_SIMPLE"
+msgstr "Simple"
+
+msgid "UI.GRAPHICS.UPSCALER_SHARP"
+msgstr "Sharp (FSR 1)"
+
+msgid "UI.GRAPHICS.UPSCALER_TEMPORAL"
+msgstr "Temporal (FSR 2.2)"
+
 msgid "UI.GRAPHICS.DONE"
 msgstr "Done"
 
@@ -1222,6 +1324,39 @@ msgstr "All the {name} of Stillmere are in the notebook."
 
 msgid "UI.HUD.OPEN_CHEST"
 msgstr "{key}  Open the chest"
+
+msgid "UI.HUD.UNTIE_BUNDLE"
+msgstr "{key}  Untie the bundle"
+
+msgid "UI.HUD.OPEN_BASKET"
+msgstr "{key}  Open the basket"
+
+msgid "UI.HUD.PULL_ROPE"
+msgstr "{key}  Pull the rope"
+
+msgid "UI.HUD.OPEN_CASKET"
+msgstr "{key}  Open the casket"
+
+msgid "UI.HUD.BREAK_SEAL"
+msgstr "{key}  Break the seal"
+
+msgid "UI.HUD.MELT_RESIN"
+msgstr "{key}  Melt the resin"
+
+msgid "UI.HUD.LEVER_SLAB"
+msgstr "{key}  Lever up the slab"
+
+msgid "UI.HUD.LOWER_CHEST"
+msgstr "{key}  Lower the chest"
+
+msgid "UI.HUD.TURN_WHEEL"
+msgstr "{key}  Turn the wheel"
+
+msgid "UI.HUD.MELT_ICE"
+msgstr "{key}  Melt the ice"
+
+msgid "UI.HUD.ALIGN_RULERS"
+msgstr "{key}  Line up the rulers"
 
 msgid "UI.HUD.OPEN_STALL"
 msgstr "{key}  Look at the weapons for sale"
@@ -1814,6 +1949,54 @@ msgstr "Eight Vales"
 msgid "UI.TRAVEL.LAND.FLOE"
 msgstr "The Floe"
 
+msgid "UI.TRAVEL.LAND.WYRMCREST"
+msgstr "Wyrmcrest Castle"
+
+msgid "UI.TRAVEL.LAND.WYRMCREST_DEEP"
+msgstr "Wyrmcrest Bilges"
+
+msgid "UI.TRAVEL.LAND.NARROWS"
+msgstr "The Narrows"
+
+msgid "UI.TRAVEL.LAND.SCRIVENHOLD"
+msgstr "Scrivenhold"
+
+msgid "UI.PASSAGE.road_stillmere"
+msgstr "{key}: follow the causeway to the castle"
+
+msgid "UI.PASSAGE.gate_stillmere"
+msgstr "{key}: go down to the causeway"
+
+msgid "UI.PASSAGE.road_castle"
+msgstr "{key}: take the road to Stillmere"
+
+msgid "UI.PASSAGE.boat_stillmere"
+msgstr "{key}: take the boat to the castle"
+
+msgid "UI.PASSAGE.boat_castle"
+msgstr "{key}: take the boat to Stillmere"
+
+msgid "UI.PASSAGE.door_ropes"
+msgstr "{key}: go down into the bilges"
+
+msgid "UI.PASSAGE.door_warden"
+msgstr "{key}: go down into the bilges"
+
+msgid "UI.PASSAGE.door_landing"
+msgstr "{key}: go out to the quay"
+
+msgid "UI.TRAVEL.REFUGE.road_stillmere"
+msgstr "The road to Stillmere"
+
+msgid "UI.TRAVEL.REFUGE.road_castle"
+msgstr "The causeway"
+
+msgid "UI.TRAVEL.REFUGE.boat_stillmere"
+msgstr "The village pier"
+
+msgid "UI.TRAVEL.REFUGE.boat_castle"
+msgstr "The castle quay"
+
 msgid "UI.TRAVEL.REFUGE.S04f"
 msgstr "Reading Fire"
 
@@ -2167,6 +2350,18 @@ msgstr "Eight Vales beam mallet"
 
 msgid "Floe beam mallet"
 msgstr "Floe beam mallet"
+
+msgid "Cedar Deep marking maul"
+msgstr "Cedar Deep marking maul"
+
+msgid "Hollow Plains coulter blade"
+msgstr "Hollow Plains coulter blade"
+
+msgid "Narrows line-caster"
+msgstr "Narrows line-caster"
+
+msgid "Scrivenhold parted dividers"
+msgstr "Scrivenhold parted dividers"
 
 msgid "Stillmere binder's mallet"
 msgstr "Stillmere binder's mallet"
@@ -2524,3 +2719,369 @@ msgstr "Floe wrecker's pick"
 
 msgid "Stillmere warden's spear"
 msgstr "Stillmere warden's spear"
+
+msgid "UI.ARMS.KIND_MAJOR"
+msgstr "Finest pieces"
+
+msgid "UI.ARMS.KIND_POLE"
+msgstr "Polearms"
+
+msgid "UI.ARMS.KIND_BLADE"
+msgstr "Blades"
+
+msgid "UI.ARMS.KIND_MAUL"
+msgstr "Mauls"
+
+msgid "UI.ARMS.KIND_FLAIL"
+msgstr "Flails"
+
+msgid "UI.ARMS.KIND_HOOK"
+msgstr "Hooks and lines"
+
+msgid "UI.ARMS.KIND_TWIN"
+msgstr "Twin tools"
+
+msgid "UI.ARMS.KIND_SLING"
+msgstr "Slings"
+
+msgid "UI.ARMS.KIND_SHORTBOW"
+msgstr "Bows"
+
+msgid "UI.ARMS.KIND_CROSSBOW"
+msgstr "Crossbows"
+
+msgid "UI.MACHINE.HOIST"
+msgstr "Work the hoist [{key}]"
+
+msgid "UI.MACHINE.HOIST_CALL"
+msgstr "Send for the hoist [{key}]"
+
+msgid "UI.SERVICE.BOOKS"
+msgstr "Look over the paper and inks [{key}]"
+
+msgid "UI.SERVICE.BOOKS_TITLE"
+msgstr "The book market"
+
+msgid "UI.SERVICE.SELL"
+msgstr "Show what you have to sell [{key}]"
+
+msgid "UI.SERVICE.SELL_TITLE"
+msgstr "The buyer's table"
+
+msgid "UI.SERVICE.FOUNDRY"
+msgstr "Use the casting bench [{key}]"
+
+msgid "UI.SERVICE.FOUNDRY_TITLE"
+msgstr "The wax and seal foundry"
+
+msgid "UI.SERVICE.POT"
+msgstr "The pot by the fire [{key}]"
+
+msgid "UI.SERVICE.POT_TITLE"
+msgstr "Take a cup, leave the coins in the bowl"
+
+msgid "UI.SERVICE.LINE_BUY"
+msgstr "{name}  ·  {price} coins  (you have {owned})"
+
+msgid "UI.SERVICE.LINE_SELL"
+msgstr "{count} × {name}  ·  +{coins} coins  (you have {owned})"
+
+msgid "UI.SERVICE.LINE_MAKE"
+msgstr "{name} × {count}  ·  {cost}  (you have {owned})"
+
+msgid "UI.SERVICE.NOTHING"
+msgstr "Nothing in the bag that anyone here would buy."
+
+msgid "UI.SERVICE.TOWER_SEEN"
+msgstr "From the balcony the whole city lies open: I have drawn it on the map."
+
+msgid "UI.SERVICE.LINE_UP"
+msgstr "Pull up the line [{key}]"
+
+msgid "UI.SERVICE.LINE_FISH"
+msgstr "A char on the hook, split and salted: +{count} dried fish."
+
+msgid "UI.SERVICE.LINE_EMPTY"
+msgstr "Nothing on the hook. The fish will be back after a rest."
+
+msgid "UI.MAP.HOLD.TOWER"
+msgstr "The Index Tower"
+
+msgid "UI.MAP.HOLD.CLOISTER"
+msgstr "The copyists' cloister"
+
+msgid "UI.MAP.HOLD.BOOKS"
+msgstr "The book market"
+
+msgid "UI.MAP.HOLD.FOUNDRY"
+msgstr "The wax and seal foundry"
+
+msgid "UI.MAP.HOLD.MARKET"
+msgstr "The two-level market"
+
+msgid "UI.MAP.HOLD.GARDEN"
+msgstr "The clock garden"
+
+msgid "UI.MAP.HOLD.PAPER"
+msgstr "The paper makers' court"
+
+msgid "UI.MAP.HOLD.SQUARE"
+msgstr "Chancellery Square"
+
+msgid "UI.MAP.HOLD.MILL"
+msgstr "The paper-mill village"
+
+msgid "UI.MAP.HOLD.CAMP"
+msgstr "The camp outside the walls"
+
+msgid "UI.TRAVEL.REFUGE.K06"
+msgstr "The two-level market"
+
+msgid "UI.TRAVEL.REFUGE.K11"
+msgstr "The copyists' cloister"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_SPRING"
+msgstr "The fire by the warm spring"
+
+msgid "UI.TRAVEL.REFUGE.FLOE_BEACON"
+msgstr "The beacon shelter"
+
+msgid "UI.MACHINE.BRIDGE"
+msgstr "Pull the bridge lever [{key}]"
+
+msgid "UI.MACHINE.ENGINE"
+msgstr "Start the correcting engine [{key}]"
+
+msgid "UI.MACHINE.ARCHIVE"
+msgstr "Work the archive treadle [{key}]"
+
+msgid "UI.MACHINE.ARCHIVE_DRAWER"
+msgstr "A drawer slides open: clean paper."
+
+msgid "UI.MACHINE.HORN"
+msgstr "Turn the cedar ear [{key}]"
+
+msgid "UI.MACHINE.HORN_HEARD"
+msgstr "The horn stops: something that way, about {n} paces."
+
+msgid "UI.MACHINE.HORN_SILENT"
+msgstr "Only wind in the cedars."
+
+msgid "UI.MACHINE.MIRROR"
+msgstr "Turn the mirror with the capstan [{key}]"
+
+msgid "UI.MACHINE.MIRROR_LIT"
+msgstr "The mirror catches the moon and lays it on the shore."
+
+msgid "UI.MACHINE.MIRROR_DAY"
+msgstr "The mirror waits for the moon."
+
+msgid "UI.MACHINE.DREDGER"
+msgstr "Lower the dredging scoop [{key}]"
+
+msgid "UI.MACHINE.DREDGER_HAUL"
+msgstr "The scoop comes up full of clay."
+
+msgid "UI.MACHINE.DREDGER_EMPTY"
+msgstr "The bed is still clouded: try again after a rest."
+
+msgid "UI.MACHINE.WAGON"
+msgstr "Loose the sail [{key}]"
+
+msgid "UI.TRAVEL.REFUGE.sledge_house"
+msgstr "The sledge house"
+
+msgid "Terrible. Kills those who enter the forest."
+msgstr "Terrible. Kills those who enter the forest."
+
+msgid "Set there to keep the trees and to frighten people. He watches without rest."
+msgstr "Set there to keep the trees and to frighten people. He watches without rest."
+
+msgid "It is felling a great cedar that calls him. Not walking. Cutting."
+msgstr "It is felling a great cedar that calls him. Not walking. Cutting."
+
+msgid "Seven splendours wrap him like armour. He lives with his seven sons."
+msgstr "Seven splendours wrap him like armour. He lives with his seven sons."
+
+msgid "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+msgstr "A king and his companion came for fame and timber. They killed him and his sons. The companion was doomed to die for it."
+
+msgid "Devours."
+msgstr "Devours."
+
+msgid "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly."
+msgstr "An ape-faced giant with long dense fur, one eye, and a mouth from nose to belly."
+
+msgid "He walks upright on donkey hooves turned backward."
+msgstr "He walks upright on donkey hooves turned backward."
+
+msgid "Bullets bounce off his fur. His navel is his only weakness."
+msgstr "Bullets bounce off his fur. His navel is his only weakness."
+
+msgid "He bends palm trees to eat their fruit."
+msgstr "He bends palm trees to eat their fruit."
+
+msgid "Strikes from above."
+msgstr "Strikes from above."
+
+msgid "Tall, thin and hairy, with very long legs and hooked feet."
+msgstr "Tall, thin and hairy, with very long legs and hooked feet."
+
+msgid "He sits on high branches and lets his legs hang down."
+msgstr "He sits on high branches and lets his legs hang down."
+
+msgid "He snatches hunters passing below."
+msgstr "He snatches hunters passing below."
+
+msgid "He prefers a hunter who walks alone."
+msgstr "He prefers a hunter who walks alone."
+
+msgid "Bellow"
+msgstr "Bellow"
+
+msgid "A roar that staggers what is near and sends small creatures running."
+msgstr "A roar that staggers what is near and sends small creatures running."
+
+msgid "Leather wrap"
+msgstr "Leather wrap"
+
+msgid "Glue and rope"
+msgstr "Glue and rope"
+
+msgid "Bundle of reeds"
+msgstr "Bundle of reeds"
+
+msgid "Honey"
+msgstr "Honey"
+
+msgid "Dried meat and fish"
+msgstr "Dried meat and fish"
+
+msgid "UI.MENU.LOAD"
+msgstr "Load"
+
+msgid "UI.MENU.OPTIONS"
+msgstr "Options"
+
+msgid "UI.MENU.CREDITS"
+msgstr "Credits"
+
+msgid "UI.OPTIONS.TITLE"
+msgstr "Options"
+
+msgid "UI.OPTIONS.GAME"
+msgstr "Game"
+
+msgid "UI.OPTIONS.VIDEO"
+msgstr "Video"
+
+msgid "UI.OPTIONS.AUDIO"
+msgstr "Audio"
+
+msgid "UI.OPTIONS.CONTROLS"
+msgstr "Controls"
+
+msgid "UI.OPTIONS.ACCESS"
+msgstr "Accessibility"
+
+msgid "UI.OPTIONS.BACK"
+msgstr "Back"
+
+msgid "UI.OPTIONS.LANGUAGE"
+msgstr "Language"
+
+msgid "UI.OPTIONS.COMFORT"
+msgstr "Comfort"
+
+msgid "UI.FOOTER.TAB"
+msgstr "change tab"
+
+msgid "UI.PRESETS.SHORT_SIGHT"
+msgstr "Easier on the eyes"
+
+msgid "UI.PRESETS.SHORT_HEARING"
+msgstr "Sounds written on screen"
+
+msgid "UI.PRESETS.SHORT_MOTION"
+msgstr "Less motion"
+
+msgid "UI.CONTROLS.CAMERA"
+msgstr "Camera"
+
+msgid "UI.CONTROLS.KEYS"
+msgstr "Buttons"
+
+msgid "UI.CONTROLS.MOUSE_SPEED"
+msgstr "Mouse sensitivity"
+
+msgid "UI.CONTROLS.STICK_SPEED"
+msgstr "Stick sensitivity"
+
+msgid "UI.CONTROLS.INVERT_X"
+msgstr "Invert horizontal"
+
+msgid "UI.CONTROLS.INVERT_Y"
+msgstr "Invert vertical"
+
+msgid "UI.CONTROLS.TAKEN"
+msgstr "That input is taken: give this action one first."
+
+msgid "UI.PAUSE.LOAD"
+msgstr "Return to the last reading"
+
+msgid "UI.CONFIRM.YES"
+msgstr "Yes"
+
+msgid "UI.CONFIRM.NO"
+msgstr "No"
+
+msgid "UI.CONFIRM.OVERWRITE"
+msgstr "Overwrite this bookmark? The game in it will be lost."
+
+msgid "UI.CONFIRM.DELETE"
+msgstr "Delete this bookmark? It cannot be recovered."
+
+msgid "UI.CONFIRM.LOAD"
+msgstr "Return to the last reading? What happened since will be lost."
+
+msgid "UI.CONFIRM.MENU"
+msgstr "Return to the main menu? What happened since the last reading will be lost."
+
+msgid "UI.CONFIRM.QUIT"
+msgstr "Quit the game? What happened since the last reading will be lost."
+
+msgid "UI.SLOTS.LOAD"
+msgstr "Load"
+
+msgid "UI.SLOTS.NEW"
+msgstr "New game"
+
+msgid "UI.SLOTS.NAME"
+msgstr "Bookmark {number}"
+
+msgid "UI.SLOTS.EMPTY"
+msgstr "empty"
+
+msgid "UI.SLOTS.BROKEN"
+msgstr "damaged save"
+
+msgid "UI.SLOTS.PAGES"
+msgstr "pages: {count}"
+
+msgid "UI.SLOTS.DELETE"
+msgstr "Delete"
+
+msgid "UI.CREDITS.GAME"
+msgstr "A game by"
+
+msgid "UI.CREDITS.ENGINE"
+msgstr "Engine"
+
+msgid "UI.CREDITS.ADDONS"
+msgstr "Components"
+
+msgid "UI.CREDITS.FONTS"
+msgstr "Fonts"
+
+msgid "UI.KEY.ENTER"
+msgstr "Enter"

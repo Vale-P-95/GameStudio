@@ -3,7 +3,8 @@
 Percorso provato il 23/12/2026 sul salto in corsa. Riferimenti e licenze: `docs/tech/mocap-da-video-2026-12.md`.
 
 1. Video: camera fissa, fondo grigio liscio, atleta in abiti aderenti (il cappotto lungo nasconde le gambe), tutto in quadro.
-2. `GEM_DIR=<clone di NVlabs/GEM-X> python run.py video.mp4 presa.pt` (CPU, circa 8 minuti per 4 s di video).
+2. `GEM_DIR=<clone di NVlabs/GEM-X> python run.py video.mp4 presa.pt` (CPU, 10-15 minuti per 4-5 s di video).
+   Gli dà i fotogrammi veri del video, senza ripeterne per arrivare a 30 fps (vedi `studio/README.md`).
 3. `GEM_DIR=... python extract.py presa.pt presa.npz`
 4. `python retarget.py char_wren_v01.glb presa.npz <cartella> wren_runjump` (Python 3.13 con `bpy` 5.3).
 5. `python rename.py <cartella>/wren_runjump.glb clip.glb`

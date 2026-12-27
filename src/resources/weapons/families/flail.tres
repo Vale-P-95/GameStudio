@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/flail_light_1.tres" id="m_flail_light_1"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/flail_light_2.tres" id="m_flail_light_2"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/flail_light_3.tres" id="m_flail_light_3"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/flail_whirl.tres" id="m_flail_whirl"]
+
+[resource]
+script = ExtResource("1_family")
+id = &"flail"
+display_name = "Flail"
+light_moves = Array[ExtResource("2_attack")]([ExtResource("m_flail_light_1"), ExtResource("m_flail_light_2"), ExtResource("m_flail_light_3")])
+heavy_move = ExtResource("m_flail_whirl")
+base_stamina_cost = 13.0
+trail_span = Vector2(0.45, 0.68)

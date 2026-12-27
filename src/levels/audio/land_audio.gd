@@ -20,8 +20,8 @@ extends Node
 
 @export_group("Ambience")
 @export var ambience_fade_in := 2.0
-## Level of the land bed: with the theme it keeps the calm play near -24 LUFS.
-@export var ambience_volume_db := -4.0
+## Level of the land bed: it stays under the theme and under Wren's steps.
+@export var ambience_volume_db := -9.0
 
 @export_group("Warden approach")
 ## How far music and ambience drop at the edge of a Warden's arena (I-10).
@@ -36,6 +36,15 @@ var _wait := 0.0
 var _hush: Tween
 var _music_player := AudioStreamPlayer.new()
 var _ambience_player := AudioStreamPlayer.new()
+
+
+## The player of a land built from code: its theme over its ambience, by path.
+static func create(theme: String, bed: String) -> LandAudio:
+	var land := LandAudio.new()
+	land.name = "LandAudio"
+	land.music = load(theme)
+	land.ambience = load(bed)
+	return land
 
 
 func _ready() -> void:

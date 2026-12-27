@@ -25,20 +25,22 @@ static func dress(model: Node) -> void:
 
 
 ## Paints the surfaces of `mesh` that still wear a plain material, and gives the face its life.
-## `wear` is the dirt of the land, laid over the clothes of the first surface.
+## `wear` is the dirt of the land, laid over the clothes.
 static func dress_mesh(mesh: MeshInstance3D, wear: CoatWear = null) -> void:
 	if mesh.mesh == null:
 		return
 	var face: Array[ShaderMaterial] = []
 	var eyes: Array[ShaderMaterial] = []
 	for surface in mesh.mesh.get_surface_count():
+		var worn := mesh.get_active_material(surface) as ShaderMaterial
+		if worn != null and worn.shader == BODY:
+			_soil(worn, wear, is_unrolled(mesh.mesh, surface), surface == 0)
 		var plain := mesh.get_active_material(surface) as BaseMaterial3D
 		if not takes_paint(plain):
 			continue
 		var paint := painted(plain)
-		if surface == 0 and wear != null and wear.albedo != null and wear.mask != null:
-			paint.set_shader_parameter(&"wear_tex", wear.albedo)
-			paint.set_shader_parameter(&"wear_mask", wear.mask)
+		if paint.shader == BODY:
+			_soil(paint, wear, is_unrolled(mesh.mesh, surface), surface == 0)
 		mesh.set_surface_override_material(surface, paint)
 		if paint.shader == SKIN:
 			face.append(paint)
@@ -52,6 +54,29 @@ static func dress_mesh(mesh: MeshInstance3D, wear: CoatWear = null) -> void:
 		life.name = FACE_NODE
 		mesh.add_child(life)
 	life.setup(face, eyes)
+
+
+## Lays the dirt on one material. Outfits with the unrolled body in their second UV take it on every
+## piece of cloth and leather; the older coats only on the first surface, in their own layout.
+## No wear cleans the piece.
+static func _soil(paint: ShaderMaterial, wear: CoatWear, unrolled: bool, first: bool) -> void:
+	paint.set_shader_parameter(&"wear_unrolled", 0.0)
+	paint.set_shader_parameter(&"wear_tex", null)
+	paint.set_shader_parameter(&"wear_mask", null)
+	if wear == null:
+		return
+	if unrolled and wear.unrolled != null:
+		paint.set_shader_parameter(&"wear_tex", wear.unrolled)
+		paint.set_shader_parameter(&"wear_unrolled", 1.0)
+	elif not unrolled and first and wear.albedo != null and wear.mask != null:
+		paint.set_shader_parameter(&"wear_tex", wear.albedo)
+		paint.set_shader_parameter(&"wear_mask", wear.mask)
+
+
+## True when the surface carries the unrolled body in its second UV.
+static func is_unrolled(mesh: Mesh, surface: int) -> bool:
+	var solid := mesh as ArrayMesh
+	return solid != null and (solid.surface_get_format(surface) & Mesh.ARRAY_FORMAT_TEX_UV2) != 0
 
 
 static func takes_paint(material: BaseMaterial3D) -> bool:

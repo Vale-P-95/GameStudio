@@ -1,0 +1,358 @@
+{
+ "id": "donna_muschio",
+ "steps": {
+  "1_prep": {
+   "ok": true,
+   "seconds": 12.6,
+   "result": {
+    "step": "prep",
+    "tris_raw": 485784,
+    "welded_verts": 84335,
+    "parts_found": 1,
+    "parts_kept": 1,
+    "holes_filled": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "facing": "-Y",
+    "scale": 0.4866,
+    "height_total_m": 0.55,
+    "tris_high": 485784,
+    "dimensions_m": [
+     0.54,
+     0.66,
+     1.13
+    ],
+    "seconds": 11.1
+   }
+  },
+  "3_decimate": {
+   "ok": true,
+   "seconds": 7.1,
+   "result": {
+    "step": "decimate",
+    "tris_before": 485784,
+    "tris_low": 80000,
+    "opposite_face_edges": 4768,
+    "edges": 120000,
+    "seconds": 6.3
+   }
+  },
+  "4_uv": {
+   "ok": true,
+   "seconds": 17.7,
+   "result": {
+    "isole": 2567,
+    "copertura": 0.47,
+    "atlanti": 1,
+    "facce_senza_area": 581,
+    "tela": [
+     5187,
+     5209
+    ]
+   }
+  },
+  "5_bake": {
+   "ok": true,
+   "seconds": 381.4,
+   "result": {
+    "ok": true,
+    "device": "CPU",
+    "extrusion": 0.0018,
+    "res": 4096,
+    "maps": {
+     "normal": "//../textures/T_DonnaMuschio_N.png",
+     "basecolor": "//../textures/T_DonnaMuschio_BC.png",
+     "roughness": "//../textures/T_DonnaMuschio_R.png",
+     "ao": "//../textures/T_DonnaMuschio_AO.png"
+    },
+    "saved": "/tmp/fz/out/donna_muschio/_work/donna_muschio_baked.blend"
+   }
+  },
+  "6_materiale": {
+   "ok": true,
+   "seconds": 1.0,
+   "result": {
+    "ok": true,
+    "material": "M_DonnaMuschio",
+    "maps": {
+     "basecolor": "T_DonnaMuschio_BC.png",
+     "roughness": "T_DonnaMuschio_R.png",
+     "ao": "T_DonnaMuschio_AO.png",
+     "normal": "T_DonnaMuschio_N.png"
+    },
+    "assigned": [
+     "donna_muschio"
+    ],
+    "saved": "/tmp/fz/out/donna_muschio/_work/donna_muschio_mat.blend"
+   }
+  },
+  "7_finalize": {
+   "ok": true,
+   "seconds": 0.8,
+   "result": {
+    "step": "finalize",
+    "materials": [
+     "M_DonnaMuschio"
+    ],
+    "images": [
+     "//textures/T_DonnaMuschio_AO.png",
+     "//textures/T_DonnaMuschio_BC.png",
+     "//textures/T_DonnaMuschio_N.png",
+     "//textures/T_DonnaMuschio_R.png"
+    ],
+    "tris": 80000
+   }
+  },
+  "8_qa": {
+   "ok": true,
+   "seconds": 5.5,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "hidden back-to-back faces: donna_muschio (57 pairs) - delete to save tris"
+    ],
+    "skipped": [],
+    "ground_z": 0.0,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+     {
+      "where": "donna_muschio",
+      "tri_pairs": 57
+     }
+    ],
+    "enclosed": [],
+    "objects": {
+     "donna_muschio": {
+      "verts": 39886,
+      "faces": 80000,
+      "tris": 80000,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 23.7
+     }
+    }
+   }
+  },
+  "8_lod": {
+   "ok": true,
+   "seconds": 2.5,
+   "result": {
+    "ok": true,
+    "mode": "collapse",
+    "lods": {
+     "donna_muschio": {
+      "LOD0": 80000,
+      "LOD1": 40000,
+      "LOD2": 16000
+     }
+    },
+    "warnings": [],
+    "screen_size_hint": {
+     "LOD1": 0.5,
+     "LOD2": 0.25,
+     "LOD3": 0.125
+    },
+    "note": "check each LOD silhouette (look/review_shots) and UV seams; LOD3+ may need a billboard/imposter",
+    "saved": "/tmp/fz/out/donna_muschio/donna_muschio.blend"
+   }
+  },
+  "9_export": {
+   "ok": true,
+   "seconds": 4.1,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/fz/out/donna_muschio/donna_muschio.glb",
+      "ok": true,
+      "kb": 48786.1,
+      "objects": [
+       "donna_muschio"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 80000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_check_export": {
+   "ok": true,
+   "seconds": 1.1,
+   "result": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "file": "/tmp/fz/out/donna_muschio/donna_muschio.glb",
+    "bytes": 49956988,
+    "frame": 1,
+    "source": {
+     "meshes": 1,
+     "tris": 80000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.2628931,
+      0.3210632,
+      0.5500568
+     ],
+     "center_m": [
+      1.9900500774383545e-05,
+      2.3342669010162354e-05,
+      0.27503073485877394
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": []
+    },
+    "imported": {
+     "meshes": 1,
+     "tris": 80000,
+     "materials": 1,
+     "skinned": 0,
+     "morphs": 0,
+     "morph_names": [],
+     "dimensions_m": [
+      0.2628931,
+      0.3210632,
+      0.5500568
+     ],
+     "center_m": [
+      1.9900500774383545e-05,
+      2.3342669010162354e-05,
+      0.27503073485877394
+     ],
+     "uv_issues": null,
+     "empty_meshes": [],
+     "missing_uv": [],
+     "missing_material": [],
+     "images": 3,
+     "missing_images": [],
+     "armatures": 0,
+     "bones": 0,
+     "actions": 0,
+     "clips": [],
+     "clip_ranges": {},
+     "fps": 24.0
+    },
+    "positions": null
+   }
+  },
+  "9_export_lod1": {
+   "ok": true,
+   "seconds": 3.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/fz/out/donna_muschio/donna_muschio_LOD1.glb",
+      "ok": true,
+      "kb": 47414.2,
+      "objects": [
+       "donna_muschio_LOD1"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 40000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "9_export_lod2": {
+   "ok": true,
+   "seconds": 3.9,
+   "result": {
+    "ok": true,
+    "preset": "godot",
+    "format": "gltf",
+    "files": [
+     {
+      "file": "/tmp/fz/out/donna_muschio/donna_muschio_LOD2.glb",
+      "ok": true,
+      "kb": 46501.5,
+      "objects": [
+       "donna_muschio_LOD2"
+      ],
+      "summary": {
+       "nodes": 1,
+       "meshes": 1,
+       "materials": 1,
+       "images": 3,
+       "animations": 0,
+       "skins": 0,
+       "tris": 16000,
+       "extensions": [],
+       "animation_names": []
+      }
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "10_review": {
+   "ok": false,
+   "seconds": 0.5,
+   "result": null
+  }
+ },
+ "ok": false,
+ "bake_device": "CPU",
+ "qa_pass": true,
+ "qa_errors": [],
+ "export_pass": true,
+ "tris": 80000,
+ "dimensions_m": [
+  0.2628931,
+  0.3210632,
+  0.5500568
+ ],
+ "error": "10_review fallito (codice -6); vedi /tmp/fz/out/donna_muschio/pipeline_log.txt",
+ "seconds": 441.9
+}

@@ -8,6 +8,15 @@ extends Node
 const VIEWS := {
 	"guglia": [Vector3(60, 30, -420), Vector3(150, 60, -735), 62.0, "plains_morning"],
 	"vicino_corso": [Vector3(-399, 3.0, -329), Vector3(-409, 0.2, -318), 60.0, "13.0"],
+	# Ground and rock, for the plate of rocks and terrains.
+	"parete_a": [Vector3(-453.6, 2.0, -317.6), Vector3(-446.0, 6.0, -324.9), 66.0, "14.8"],
+	"parete_b": [Vector3(-345.2, 2.0, -356.0), Vector3(-354.8, 6.0, -361.0), 66.0, "14.8"],
+	"parete_c": [Vector3(-438.7, 2.0, -312.8), Vector3(-436.8, 6.0, -323.0), 66.0, "14.8"],
+	"lastre": [Vector3(419.6, 1.7, 23.9), Vector3(414.9, 0.8, 20.3), 62.0, "14.8"],
+	"lastre_b": [Vector3(-480.6, 1.9, 501.4), Vector3(-488.2, 0.6, 496.4), 62.0, "14.8"],
+	"strada": [Vector3(-206, 2.0, 184), Vector3(-196, 0.0, 197.3), 66.0, "14.8"],
+	"letto": [Vector3(196.5, 2.0, -212), Vector3(198.5, 0.0, -233.9), 66.0, "14.8"],
+	"prato": [Vector3(-277.3, 1.7, -94.3), Vector3(-272, 0.0, -90), 66.0, "14.8"],
 	"sperone": [Vector3(-392, 5, -338), Vector3(-410, 0, -362), 70.0, "14.8"],
 	"sperone_alto": [Vector3(-402, 34, -332), Vector3(-409, 0, -360), 60.0, "14.8"],
 	"casello": [Vector3(1.6, 2.4, 565), Vector3(-1.4, 2.4, 546), 62.0, "plains_morning"],
@@ -15,6 +24,28 @@ const VIEWS := {
 	"ingresso": [Vector3(0.5, 2.2, 600), Vector3(-2.0, 2.0, 540), 62.0, "plains_morning"],
 	"arrivo": [Vector3(2, 2.2, 440), Vector3(-45, 2, 320), 65.0, "plains_morning"],
 	"villaggio_vuoto": [Vector3(-34, 5, 346), Vector3(-72, 1, 282), 70.0, "plains_morning"],
+	"frutteto": [Vector3(-50.5, 3.4, 327), Vector3(-60, 1.6, 298), 66.0, "plains_morning"],
+	"fontana": [Vector3(-52, 2.0, 309), Vector3(-61, 1.2, 299), 66.0, "plains_morning"],
+	"frutto_vicino": [Vector3(-61, 2.0, 330), Vector3(-67, 2.6, 319), 66.0, "plains_morning"],
+	"gola": [Vector3(199, 5.0, -38), Vector3(232, 6.0, -88), 66.0, "14.8"],
+	"gola_vicino": [Vector3(214, 2.6, -68), Vector3(236, 6.0, -82), 68.0, "14.8"],
+	"gola_fronte": [Vector3(196, 9.0, -74), Vector3(230, 6.0, -80), 66.0, "14.8"],
+	"cerchio": [Vector3(462, 7.0, -212), Vector3(480, 3.0, -250), 66.0, "14.8"],
+	"cerchio_vicino": [Vector3(473, 3.0, -232), Vector3(481, 3.0, -251), 66.0, "14.8"],
+	"prop_cloth_tent":
+	[Vector3(-24.9, 2.0, 324.3), Vector3(-28.0, 1.0, 318.0), 60.0, "plains_morning"],
+	"prop_offering_shrine":
+	[Vector3(-38.3, 2.0, 375.8), Vector3(-40.2, 1.0, 372.0), 60.0, "plains_morning"],
+	"prop_millstone_remains": [Vector3(11.5, 2.0, 404.9), Vector3(9.0, 1.0, 400.0), 60.0, "14.8"],
+	"prop_layered_pillar": [Vector3(126.2, 5.0, 122.7), Vector3(118.5, 4.0, 107.4), 60.0, "14.8"],
+	"prop_net_rack": [Vector3(221.9, 2.0, -56.2), Vector3(220.0, 1.0, -60.0), 60.0, "14.8"],
+	"prop_dead_tree": [Vector3(259.9, 5.3, 242.3), Vector3(255.0, 2.0, 232.4), 60.0, "14.8"],
+	"prop_fallen_trunk": [Vector3(455.4, 2.0, -205.4), Vector3(453.2, 0.5, -209.9), 60.0, "14.8"],
+	"prop_root_tangle": [Vector3(-433.0, 1.4, 76.2), Vector3(-434.6, 0.3, 73.0), 60.0, "14.8"],
+	"prop_sage_bush": [Vector3(-377.7, 1.2, -375.7), Vector3(-378.9, 0.4, -378.0), 60.0, "14.8"],
+	"prop_red_bush": [Vector3(-374.5, 1.2, -302.2), Vector3(-375.7, 0.4, -304.5), 60.0, "14.8"],
+	"prop_aia": [Vector3(-52, 6.0, 326), Vector3(-60, 0.8, 296), 74.0, "plains_morning"],
+	"prop_gola": [Vector3(204, 6.0, -60), Vector3(222, 0.8, -84), 74.0, "14.8"],
 	"villaggio_vuoto_alto": [Vector3(-20, 34, 400), Vector3(-65, 0, 290), 60.0, "plains_morning"],
 	"villaggio_abitato": [Vector3(-262, 24, 150), Vector3(-312, 2, 70), 62.0, "plains_noon"],
 	"sala_capifamiglia": [Vector3(-290, 2.2, 78), Vector3(-318, 4, 98), 65.0, "plains_noon"],
@@ -81,8 +112,20 @@ func _ready() -> void:
 	for node in get_tree().root.find_children("*", "PresetScreen", true, false):
 		node.queue_free()
 	get_tree().paused = false
+	var views := VIEWS.duplicate()
+	for spec: Dictionary in world.layout.data.get("views", []):  # views of the zone files
+		var eye: Array = spec["eye"]
+		var target: Array = spec["target"]
+		views[spec["name"]] = [
+			Vector3(eye[0], eye[1], eye[2]),
+			Vector3(target[0], target[1], target[2]),
+			float(spec.get("fov", 62.0)),
+			String(spec.get("light", "plains_morning"))
+		]
+	if args.size() < 2:
+		wanted = PackedStringArray(views.keys())
 	for view_name in wanted:
-		var view: Array = VIEWS[view_name]
+		var view: Array = views[view_name]
 		camera.fov = view[2]
 		await _set_light(world, view[3])
 		camera.global_position = _above(world, view[0])

@@ -6,16 +6,26 @@ extends MultiMeshInstance3D
 
 const SHADER := "res://assets/art/shaders/lamp_glow.gdshader"
 ## Kit pieces with a glass to fill: height of its middle over the foot (m) and half size (m),
-## measured on the glow faces of the models.
+## measured on the glow faces of the models. "out" is how far the glass hangs in front of the
+## post (m, along the +Z of the piece); a lantern on top of its post has none.
 const GLASS := {
 	"hold_street_lamp": {"height": 3.12, "half": Vector2(0.22, 0.26)},
 	"forest_lantern_post": {"height": 1.89, "half": Vector2(0.142, 0.18)},
-	"marsh_lamp_post": {"height": 2.125, "half": Vector2(0.135, 0.125)},
+	"marsh_lamp_post": {"height": 2.125, "half": Vector2(0.135, 0.125), "out": 0.55},
+	"floe_ice_lantern": {"height": 0.5, "half": Vector2(0.16, 0.28)},
+	"floe_hide_lantern": {"height": 0.4, "half": Vector2(0.14, 0.22)},
 }
 const MOTHS := 3
 const HALO_RADIUS := 0.8
 ## Room around a lamp that the vertex shader may draw in (m).
 const BOUNDS := 1.5
+
+
+## Where the glass of the piece `kind` is, from the foot of a piece turned by `yaw` degrees.
+static func glass_offset(kind: String, yaw: float) -> Vector3:
+	var glass: Dictionary = GLASS[kind]
+	var hung := Vector3(0.0, float(glass["height"]), float(glass.get("out", 0.0)))
+	return Basis(Vector3.UP, deg_to_rad(yaw)) * hung
 
 
 ## One draw for all `lamps`, each a Dictionary made by [method lamp].
