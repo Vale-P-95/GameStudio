@@ -37,6 +37,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Nuvole una per una che nascono, viaggiano e si sciolgono | inventata qui | in uso | un cielo mai uguale, senza volumi calcolati nel gioco | [scheda](#nuvole-che-vivono) |
 | Striscia di nuvole cotta attorno all'orizzonte | inventata qui | scartata il 27/12 | la stessa striscia sei volte e quasi ferma: una tavola dipinta | [scheda](#nuvole-che-vivono) |
 | Sfondi lontani cotti con rilievo vero | adattata | in uso | catene, rupi e boschi fino a 24 km senza un triangolo | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
+| Guglie scolpite, ritratti di alberi veri e costruzioni del kit a mezza distanza | adattata | in uso | il vuoto di Eight Vales ha roccia, cedri e una fortezza veri a 200-700 m, con meno triangoli di prima | [scheda](#mezza-distanza-scolpita) |
 | Umore di luce delle stanze | inventata | in uso | giorno e notte diversi, sole dalle finestre e angoli freddi in 115 stanze senza una luce in più | [scheda](#umore-di-luce-delle-stanze) |
 | Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
 | Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
@@ -142,6 +143,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
 | Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
 | Controllo delle radici sospese | inventata | in uso | ha trovato 8 cedri giganti con radici in aria | [scheda](#controllo-delle-radici-sospese) |
+| Controllo degli accessi | inventata | in uso | scale sospese, porte ostacolate e piani senza collisione: 109 segnalazioni nel primo giro | [scheda](#controllo-degli-accessi) |
 | Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
 
 #### Giudice alla cieca contro il concept
@@ -162,6 +164,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** non distingue i pezzi sospesi di proposito; presume il terreno a quota 0.
 - **Correggere senza riesportare:** quando il difetto è lo stesso in molti modelli si spostano solo i vertici dentro il `.glb` (numpy), LOD compresi, e si corregge anche il generatore: triangoli, UV e materiali restano identici. Per i camini: `python3 tools/pipelines/chimney_collar_fix.py --check <cartella>` elenca i difetti, senza `--check` li corregge; rifarlo è innocuo.
 - **Dove sta:** `docs/ricerche/video-youtube/prove/pezzi_sospesi.py`.
+
+### Controllo degli accessi
+- **Origine:** inventata
+- **Stato:** in uso, nei test di ogni PR.
+- **Problema:** scale che finivano a mezz'aria, oggetti davanti alle porte, assi che non reggevano Wren (Valerio, 27/12/2026).
+- **Come funziona:** trova le scale nei modelli dalle file di pioli, poi in ogni terra guarda con raggi che cosa c'è sotto il piede, se in cima si sta in piedi, che cosa sta davanti alle porte e quali piani raggiungibili non hanno collisione.
+- **Come si usa:** `godot --headless --path . -s res://tools/godot/access_audit/run.gd -- <terra>`; con `floors` per i pavimenti.
+- **Misurato:** 12.000 pezzi in 7 terre, 10-30 secondi l'una, nel cloud (27/12).
+- **Limiti:** non guarda le stanze interne; una scala in un modello nuovo si vede solo dopo `tools/audit/find_ladders.py`.
+- **Dove sta:** [tools/godot/access_audit/](../tools/godot/access_audit/README.md), `tests/integration/levels/test_building_access.gd`.
 
 ### Facce rovesce nei modelli
 - **Stato:** in uso.
@@ -464,6 +476,18 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trappole:** una nuvola larga curvata lungo l'orizzonte diventa un arcobaleno: va disegnata su un piano tangente. Una lunga e vicina si inclina come un bastone: chi è largo nasce lontano. Sciogliere con un rumore fine lascia briciole che sembrano uccelli: prima si perde il dettaglio (immagini più piccole del foglio), poi il corpo. Chi esce prima del tempo mentre cresce deve tornare indietro da dov'è, non saltare a «intera»: lo prende `test_no_cloud_appears_or_vanishes_at_once`.
 - **Limiti:** le nuvole non gettano ombre proprie: quelle a terra restano un disegno a parte, con lo stesso vento.
 - **Dove sta:** `src/levels/atmosphere/cloud_drift.gd`, `assets/art/shaders/storybook_sky.gdshader` (`drifting`, `cirrus`), `tools/art/sky/bake_clouds.py`, `tests/unit/levels/test_cloud_drift.gd`.
+
+### Mezza distanza scolpita
+- **Stato:** in uso a Eight Vales dal 27/12/2026 (guglie, cedri, ponti e fortezza nel mare di nuvole). Adattata: impostori e triplanare sono noti, la catena è nostra.
+- **Problema:** fra la valle e le montagne cotte nel cielo (200-700 m) c'erano forme nate dal codice con un colore pieno: Valerio vedeva «ritagli piatti», abeti a sagoma tutti uguali e una pagoda su blocchi lisci. Le ombre diventavano azzurro acceso.
+- **Rocce:** `tools/blender/rocks/make_far_needles.py` scolpisce cinque guglie (colonne, spaccature verticali, ripiani) in un volume, le riduce a 5.200 triangoli e scrive nei vertici cielo visto, erba e spigoli. Lo shader ci stende l'ardesia della valle da tre lati, con la vena in piedi.
+- **Alberi:** `tools/art/far/bake_far_trees.py` ritrae otto cedri veri della valle: un foglio di colore, uno con il verso di ogni ramo e il cielo che vede. Ogni albero costa due triangoli e prende comunque il sole dell'ora dal lato giusto.
+- **Fortezza e ponti:** `tools/blender/village_kit/late_vales_fortress.py`, con i pezzi e l'atlante delle case; un'unità vale 4 m. Si spedisce solo il livello più leggero.
+- **Luce:** `far_light.gdshaderinc`, uguale per i tre: sole e cielo dell'ora, ombra cotta, aria. Il piede si scioglie a grana nel mare di nuvole vero: tingerlo del colore delle nuvole lasciava un bordo, perché luce e ombra del mare cambiano da punto a punto.
+- **Costo:** 358 mila triangoli nella vista larga contro 369 mila di prima; memoria 2,8 MB in più (i due fogli dei cedri), perché ardesia e atlante sono già caricati dalla valle. Millisecondi sul PC da misurare.
+- **Trappole:** il colore del cielo usato puro come luce d'ombra tinge tutto d'azzurro: a mezza distanza se ne tiene metà. La vena orizzontale fa sembrare le guglie pile di piatti. Di notte serve la luna, o restano sagome nere.
+- **Limiti:** pensate per essere viste da oltre 150 m, dalla valle; Wren non ci arriva.
+- **Dove sta:** `src/levels/dressing/far_spires.gd`, posizioni in `eight_vales_far.json`, modelli in `assets/art/3d/environments/eight_vales/far/`, prova in `tests/unit/levels/test_far_spires.gd`.
 
 ### Luce d'ombra dal cielo dipinto
 - **Stato:** in uso nelle terre che la chiedono. Costo sul PC da misurare.

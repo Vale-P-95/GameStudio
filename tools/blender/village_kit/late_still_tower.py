@@ -111,15 +111,14 @@ def marsh_watchtower_late(R):
         for (x0, y0), (x1, y1) in zip(ps[1:]+ps[:1], ps[2:]+ps[:2]):
             d = (Vector((x1, y1, 0))-Vector((x0, y0, 0))).normalized()*.14; log(mb, R, (x0-d.x, y0-d.y, zr(x0)-.20), (x1+d.x, y1+d.y, zr(x1)-.20), .062, wob=.1)
     log(mb, R, (.55, -X, top+1.92), (.55, -X-.62, top+1.90), .04, wob=.1); lantern(mb, R, .55, -X-.52, top+1.72)
-    boxes.append(((-X+.12, -X, top), (X+.12, X, top+2.+1.2)))
+    hut = ((-X+.12+lean(top), -X, top), (X+.12+lean(top), X, top+3.2))                            # la pendenza e' quella del pavimento: con quella del tetto la parete usciva davanti alla porta
     y_ = a+.28; path_rail(mb, R, [(-a-.28, -L+.05), (-a-.28, y_), (D-.08, y_), (D-.08, -y_), (-.6, -y_)], top)
-    ladder(mb, R, (D-.34, -2.34, top-3.5), (D-.34, -2.17, top+.80), .46)
     goods(mb, R, F+.01, (('barrel', -2.45, -2.5), ('trap', 2.5, -2.5))); reeds(mb, R, [(R.uniform(-3.4, 3.2), R.choice((-1, 1))*R.uniform(1.2, 3.2)) for _ in range(18)], 1.5)
     for v in mb.v: v.x += lean(v.z)
     DOORS[:] = [(d[0], (round(d[1][0]+lean(d[1][2]), 3), *d[1][1:]), *d[2:]) for d in DOORS]
     climb = [((p[0]+lean(h[0] if h[2:] else q[2]), p[1], p[2]), (q[0]+lean(h[1] if h[2:] else q[2]), q[1], q[2]), *h) for p, q, *h in boxes]
     foot_ = [(lambda p, p2: ((min(p.x, p2.x)-.14, min(p.y, p2.y)-.14, -2.), (max(p.x, p2.x)+.14, max(p.y, p2.y)+.14, 1.4)))(leg(sx, sy, -.6), leg(sx, sy, 1.)) for sx, sy in S4]
-    return mb, climb+foot_+[((4.15, -1.52, -2.), (5.0, -1.18, 1.4))]
+    return mb, climb+[hut]+foot_+[((4.15, -1.52, -2.), (5.0, -1.18, 1.4))]
 
 
 LATE["marsh_watchtower"] = marsh_watchtower_late

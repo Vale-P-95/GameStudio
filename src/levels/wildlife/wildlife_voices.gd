@@ -9,7 +9,7 @@ const SOUND := "res://audio/sfx/sfx_wildlife_%s_%%02d.wav"
 ## Voices that may sound at once.
 const PLAYERS := 3
 ## Seconds between one unprompted call and the next, whatever the kind.
-const QUIET := Vector2(5.0, 14.0)
+const QUIET := Vector2(12.0, 30.0)
 ## Only animals this near the listener call unprompted (m).
 const HEARING := 28.0
 
@@ -36,6 +36,8 @@ func setup(land: Wildlife, kinds: Dictionary) -> void:
 	for i in PLAYERS:
 		var player := AudioStreamPlayer3D.new()
 		player.bus = &"SFX"
+		player.volume_db = LandSpot.BEHIND_DB
+		player.max_db = LandSpot.CEILING_DB
 		player.unit_size = 5.0
 		player.max_distance = 40.0
 		add_child(player)
