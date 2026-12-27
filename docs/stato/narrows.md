@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Scale e ingressi (27/12):** via le reti davanti a due case del quartiere rosa e la scala di banchina davanti alla pescheria; liberata la porta della schiera con bottega; il ponte del relitto ora regge ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
 - **Oggetti da vicino (26/12):** botti, casse, cesti, panche, sacchi e i 23 lampioni a braccio sono quelli rifatti; controllati al loro posto, poggiano a terra. La fiammella dei lampioni ora sta nella lanterna, non sul palo.
 - **Camini e pezzi sospesi (26/12):** il collare di pietre in cima ai camini tondi era staccato dalla canna; ora il comignolo si allarga e lo regge (`round_chimney` in `parts.py`, modelli corretti con `tools/pipelines/chimney_collar_fix.py`). Riattaccata l'edera di sei case `coast_lee_*` e la trave di `coast_terrace_hoist`. Le case rosa e la casa della banchina prendono la correzione quando vengono ricostruite.
 - **Superfici con volume (26/12):** intonaco salato, pietra di banchina e legno scrostato con spessore; rupe, massi, scogli e pendii con strati e fratture, sabbia di marea nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).

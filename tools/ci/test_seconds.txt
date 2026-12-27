@@ -3,6 +3,7 @@
 tests/integration/levels/test_stillmere_details.gd 332
 tests/integration/levels/test_sentina_walkthrough.gd 154
 tests/integration/levels/test_land_combat_feedback.gd 151
+tests/integration/levels/test_building_access.gd 140
 tests/integration/levels/test_travel_in_stillmere.gd 74
 tests/integration/levels/test_sentina_walls.gd 67
 tests/integration/levels/test_sentina_exterior.gd 64

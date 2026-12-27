@@ -417,7 +417,8 @@
    "z": 255.31,
    "yaw": 10.0,
    "zone": "hamlets",
-   "y": 25.77
+   "y": 25.77,
+   "sy": 0.456
   },
   {
    "k": "forest_loft_charms",
@@ -442,7 +443,8 @@
    "z": 245.31,
    "yaw": 10.0,
    "zone": "hamlets",
-   "y": 25.77
+   "y": 25.77,
+   "sy": 0.456
   },
   {
    "k": "forest_loft_charms",
