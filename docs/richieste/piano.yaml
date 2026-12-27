@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-028
-  testo: Muse va bene per i ritocchi, GPT per le nuove viste degli edifici. Scegli se proseguire così con le tavole restanti.
+  testo: Le otto tavole del porto sono pronte da guardare. Poi si sceglie vestito e spada di Wren, prima di generarli.
 
 fasi:
   - nome: Stile e concept
@@ -50,6 +50,7 @@ fasi:
         - Scale, terrazze, case e stanze più grandi
         - Partenza in barca e via terra
         - Si cammina tutto prima di decorare
+        - Nessun oggetto senza scopo o sul passaggio
     wren:
       titolo: Modello e scheletro
       passi:

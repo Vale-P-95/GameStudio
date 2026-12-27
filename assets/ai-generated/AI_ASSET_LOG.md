@@ -916,3 +916,5 @@ Versione fantasy medievale: 2 immagini con `gpt_image_2_6`, primo e secondo giro
 Studio della luce: 1 tavola 4K con sei luci, `gpt_image_2_6`, 3,25 crediti. In attesa del parere di Valerio. Prompt e job: [prompts/luce-narrows-2026-12-27.md](prompts/luce-narrows-2026-12-27.md).
 
 Prova Muse contro GPT sul porto: 3 immagini (`muse_image_2_0` due, `gpt_image_2_6` una), 2,5 crediti. Tenuti i ritocchi di Muse e la tavola 3 di GPT. Prompt e job: [prompts/tavole-porto-narrows-2026-12-27.md](prompts/tavole-porto-narrows-2026-12-27.md).
+
+Tavole di dettaglio 1, 2, 4 (`gpt_image_2_6`) e 5, 6, 7, 8 (`muse_image_2_0`): 7 immagini, 7 crediti. In attesa del parere di Valerio. Prompt e job nello stesso file.

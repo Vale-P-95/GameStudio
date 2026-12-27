@@ -88,6 +88,8 @@ Hub e momenti speciali: **Archive** (prologo) in carta e seppia quasi monocromi,
 
 ### Luce e atmosfera
 
+**Niente a caso, niente in mezzo (D-075, 27/12/2026):** ogni edificio, percorso e oggetto ha uno scopo o un motivo scenografico e lascia libero il passaggio. Proposta di misura: 2 m sui percorsi principali, 1,2 m sui secondari.
+
 **Mai cupo (D-074, 27/12/2026):** di giorno luce viva, ombre aperte e colori pieni. Il buio resta a notte e mareggiata, e anche lì il percorso si legge sempre. Vale per tavole, preset di luce e materiali.
 
 - Una luce direzionale con ombre (2 cascate in Godot, che ne offre 1, 2 o 4; 2048), cielo che fa da riempimento, ombre colorate di freddo e luci di caldo.

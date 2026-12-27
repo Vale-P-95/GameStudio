@@ -1,6 +1,6 @@
 # Tavole di dettaglio del porto di The Narrows (bozza del 27/12/2026)
 
-**Stato: approvate da Valerio alle 18:43 UTC, in pausa dopo la prova Muse contro GPT (in fondo).** Fatta la tavola 3. Servono a costruire in Blender il porto approvato (`porto-medievale-2.png`, job `737d7847-5c7e-42a4-b74c-2e41745bff99`). Sostituiscono le otto tavole vecchie dell'angolo di 100 × 100 m.
+**Stato: tutte e otto generate, in attesa del parere di Valerio.** Modelli e costi effettivi in fondo. Servono a costruire in Blender il porto approvato (`porto-medievale-2.png`, job `737d7847-5c7e-42a4-b74c-2e41745bff99`). Sostituiscono le otto tavole vecchie dell'angolo di 100 × 100 m.
 
 ## Elenco
 
@@ -59,6 +59,14 @@ Production design sheet for building a 3D game environment. The attached image i
 8. ROCKS, SHORE AND PLANTS, 16:9. Top row: the large sea arch from the sea and from the harbour, and one cliff section with layered grey rock, ledges and grass only where soil can stay. Middle row: five separate boulders with barnacles and weed below the tide line, a shallow tide pool, the edge where wet sand, dry sand and quay stone meet. Bottom row: plants with full shape and one close-up each: two wind-bent pines, coarse coastal grass, thrift, samphire, brown seaweed, grey lichen on stone. Fresh, lively natural greens.
 ```
 
+## Aggiunta alle tavole 1, 2 e 4
+
+Nasce dagli errori della tavola 3 (tetti girati sul retro). Va dopo il testo specifico.
+
+```text
+ROOF AND WALL CONSISTENCY. The four elevations of one building describe one single solid: front and back have the same outline, mirrored; the roof ridge keeps the same direction in every view; doors, floors and eaves stay at the same height from side to side; ground lines are level.
+```
+
 ## Controllo dopo la generazione
 
 I lati di ogni edificio combaciano; porte da 2,2 m rispetto alla sagoma; corda dell'asta attaccata alla freccia; vela libera dalla casa; ogni porta raggiungibile; superfici chiare e vive, mai cupe.
@@ -88,3 +96,21 @@ Edit the attached image. Make exactly three small corrections and leave every ot
 
 Do not redesign, restyle, sharpen, brighten or move anything else. Do not add objects, people, text or logos. Photographic realism identical to the attached image.
 ```
+
+## Le sette tavole restanti (27/12/2026)
+
+Approvate da Valerio alle 18:48 UTC ("ok. Ora come procediamo?", in risposta alla proposta da 7 crediti). 7 immagini, 7 crediti, saldo 147,17. Allegato a tutte: `porto-medievale-3.png` (media `cdd89b23-ec95-45a3-854d-5bd79704e507`). Testo: base comune, testo specifico e, per 1, 2 e 4, l'aggiunta. 2K. Originali in `/mnt/project-files/porto-narrows/`.
+
+| Tavola | Modello e job | Da correggere in Blender |
+| --- | --- | --- |
+| 1 | `gpt_image_2_6`, `dcef1ddc-4269-4e1b-978e-bb2e51d845b7` | Gradini per salire sulla base della gru; vano separato per corda e galleggiante, oggi attraversa la scala |
+| 2 | `gpt_image_2_6`, `1a6ed86c-076f-4101-94dd-ffa0b110ed3a` | Banchi e botti chiudono tre arcate su quattro; scala sul retro impossibile contro la terrazza (errore del prompt), ingresso di fianco; via i camini |
+| 4 | `gpt_image_2_6`, `afda0d6f-e63c-4336-8deb-33bb2c0e3856` | Porta della veleria dal lato della scala; niente sportelli sul retro; frontone mancante nella vista dall'alto; botti lontane dalla porta |
+| 5 | `muse_image_2_0`, `4fa9bf4e-3355-47cb-82e6-b64e6e4dad94` | Un tavolo in meno in locanda; assi e corde sulla rastrelliera; botola fuori dal passaggio; via tubo di metallo e finestre a riquadri; porta della casa |
+| 6 | `muse_image_2_0`, `9fc8b034-36a7-4054-baf5-e418972485b4` | Ha aggiunto edifici: tenuto solo il ritaglio `tavola-6-materiali-solo.png`; pietra della banchina dalla tavola 2 |
+| 7 | `muse_image_2_0`, `7ce6098b-5125-46b2-a7a3-069da58bc76d` | Ascia disegnata come piccone; torcia come candela; barca a vela da portare a 7 m |
+| 8 | `muse_image_2_0`, `d993468d-3c5e-487e-ae87-f5e1b5367739` | Scogli troppo simili fra loro |
+
+**Misure:** le sagome umane non sono in scala fra una vista e l'altra. Valgono le misure scritte nei testi, non quelle lette sull'immagine.
+
+**Controllo D-075:** oggetti sul passaggio nelle tavole 2, 4 e 5, da spostare già nel modello grigio.
