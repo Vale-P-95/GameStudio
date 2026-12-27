@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Fuochi veri (27/12):** bracieri a cesto e pentoloni, più ogni stufa e focolare delle stanze ([tecnica](../TECNICHE.md#fuoco-vero-in-ogni-focolare)). Dopo ogni ricostruzione di pezzi o stanze rilanciare i due script di `tools/blender/fire_beds/`.
 - **Superfici con volume (26/12):** calce di palude con macchie e scrostature, pietra di campo; massi erratici e rupi con grana, torba nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
 - **Vita negli ambienti (26/12):** cinque gru, moscerini sull'acqua, reti e lanterne che dondolano; animali ridotti da 174 a 65 e al massimo 15 svegli insieme (erano 48). Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
 - **Forme del villaggio rifatte sulla tavola (26/12, secondo giro):** torre che pende con traliccio e cappello alto, pontili con pochi pali sottili, scafi neri con l'apertura ad arco, tre case, affumicatoio a finestre tonde, barche, nasse e canne solo ai bordi (`late_still_*.py`). Torre e pontili provati a piedi. Prima e dopo: `production/qa/evidence/environments/stillmere-forme-2026-12-26.jpg`. Liberate due scale a pioli segnalate dal collaudo: affumicatoio e casa in (-233; 126). Resta, già presente prima: la discesa dal santuario si ferma contro una roccia.

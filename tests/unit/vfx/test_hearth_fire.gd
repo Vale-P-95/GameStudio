@@ -31,7 +31,7 @@ func test_layers_can_be_turned_off() -> void:
 	fire.with_smoke = false
 	fire.with_sparks = false
 	add_child(fire)
-	assert_int(fire.get_child_count()).is_equal(3)
+	assert_int(fire.get_child_count()).is_equal(1)
 	assert_float(fire.level).is_between(0.72, 1.22)
 
 
@@ -51,7 +51,7 @@ func test_flames_and_chimney_smoke_are_gone_before_they_stop_being_drawn() -> vo
 		camera.global_position.z = step * 0.7
 		fire._process(0.0)
 		smoke._process(1.0)
-		var shown := fire._cards[0].scale.x
+		var shown := fire._flame.scale.x / fire._box.x
 		assert_float(was - shown).is_between(-0.0001, 0.12)
 		was = shown
 		if camera.global_position.z > 89.0:
@@ -61,5 +61,34 @@ func test_flames_and_chimney_smoke_are_gone_before_they_stop_being_drawn() -> vo
 	camera.global_position.z = 20.0
 	fire._process(0.0)
 	smoke._process(1.0)
-	assert_float(fire._cards[0].scale.x).is_equal(1.0)
+	assert_float(fire._flame.scale.x / fire._box.x).is_equal_approx(1.0, 0.001)
 	assert_float(smoke._look.get_shader_parameter("density")).is_equal(ChimneySmoke.DENSITY)
+
+
+func test_a_hearth_left_cold_shows_only_its_bed() -> void:
+	var fire: HearthFire = auto_free(HearthFire.new())
+	fire.lit = false
+	fire.with_light = true
+	add_child(fire)
+	assert_int(fire.get_child_count()).is_equal(1)
+	assert_str(String(fire.get_child(0).name)).is_equal("Bed")
+	assert_bool(fire.is_processing()).is_false()
+
+
+func test_beds_share_one_material_and_each_kind_has_its_model() -> void:
+	var seen: Array[Mesh] = []
+	for kind: HearthFire.Bed in HearthFire.Bed.values():
+		var mesh := HearthFire.bed_mesh(kind)
+		assert_object(mesh).is_not_null()
+		assert_bool(seen.has(mesh)).is_false()
+		assert_object(mesh.surface_get_material(0)).is_same(HearthFire._bed_material)
+		seen.append(mesh)
+
+
+func test_a_layout_can_colour_the_light_of_a_fire() -> void:
+	var fire: HearthFire = auto_free(HearthFire.new())
+	fire.with_light = true
+	add_child(fire)
+	fire.shine(Color.RED, 3.0, 12.0)
+	assert_float(fire._light.omni_range).is_equal(12.0)
+	assert_that(fire._light.light_color).is_equal(Color.RED)

@@ -90,6 +90,7 @@ static func build_samples(world: Node) -> Node3D:
 static func _add_fire(holder: Node3D) -> void:
 	var fire := HearthFire.new()
 	fire.name = "Hearth"
+	fire.bed = HearthFire.Bed.WOOD
 	holder.add_child(fire)
 
 

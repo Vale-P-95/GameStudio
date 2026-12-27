@@ -46,6 +46,8 @@ const STONE_FLOORS: Array[String] = [
 ]
 ## Share of the highlight a lamp leaves: more than this and waxed boards look wet.
 const LAMP_SHINE := 0.35
+## A fire smaller than this gives no smoke, sparks or hot air (m).
+const SMALL_FIRE := 0.3
 ## The light of the rooms of each land, one file a land: {"land": {...}, "rooms": {id: {...}}}.
 ## A room takes the values of its land, then its own. A missing value leaves the room as Blender
 ## baked it:
@@ -409,8 +411,19 @@ func _add_ramps(ramps: Array, floor_kind: String) -> void:
 func _add_fire(entry: Dictionary) -> void:
 	var fire := HearthFire.new()
 	fire.name = "Hearth%d" % _hearths.size()
-	fire.size = Vector2(float(entry["size"][0]) * 1.9, float(entry["size"][1]) * 1.15)
-	fire.depth = fire.size.x * 0.35
+	if entry.has("flame"):
+		var flame := _vector(entry["flame"])
+		fire.size = Vector2(flame.x, flame.y)
+		fire.depth = flame.z
+	else:
+		fire.size = Vector2(float(entry["size"][0]) * 1.9, float(entry["size"][1]) * 1.15)
+		fire.depth = fire.size.x * 0.35
+	fire.rotation_degrees.y = float(entry.get("yaw", 0.0))
+	# Behind the bars of a stove, or on a wick, nobody sees them.
+	var airy := maxf(fire.size.x, fire.depth) > SMALL_FIRE
+	fire.with_haze = airy
+	fire.with_smoke = airy
+	fire.with_sparks = airy
 	fire.noise_seed = _hearths.size() + 1
 	fire.position = _vector(entry["pos"])
 	add_child(fire)

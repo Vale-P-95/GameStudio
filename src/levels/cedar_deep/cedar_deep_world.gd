@@ -137,6 +137,16 @@ const ROPE_BRIDGE_STEPS: Array[float] = [26.0, 60.0]
 const ROPE_BRIDGE_REACH := 420.0
 const ROPE_BRIDGE_SPAN := 18.0
 const FIRE_HEIGHT := 1.2
+## The fire on the logs of a stone basin, as KitFires describes one, and its height (m).
+const BASIN_FIRE := {
+	"size": [0.8, 1.0],
+	"bed": "coals",
+	"bed_size": [0.9, 0.9],
+	"energy": 1.8,
+	"range": 9.0,
+	"seen_from": 160.0
+}
+const BASIN_FIRE_FOOT := 0.44
 const FIRE_LIGHT_RANGE := 22.0
 const CLUE_COLOR := Color(0.24, 0.43, 0.69)
 const BARK := Color(0.33, 0.22, 0.14)
@@ -787,16 +797,18 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	var has_basin := ResourceLoader.exists(MODEL_FIRE_BASIN)
 	if has_basin:
 		holder.add_child((load(MODEL_FIRE_BASIN) as PackedScene).instantiate())
+		var fire := KitFires.create(BASIN_FIRE)
+		fire.position.y = BASIN_FIRE_FOOT
+		holder.add_child(fire)
+		return
 	if ResourceLoader.exists(VFX_FIRE):
 		var fire := (load(VFX_FIRE) as PackedScene).instantiate() as Node3D
-		fire.position.y = 0.4 if has_basin else 0.0
 		holder.add_child(fire)
 		return
 	var mesh := CylinderMesh.new()
-	var flame_scale := 0.5 if has_basin else 1.0
-	mesh.top_radius = 0.7 * flame_scale
-	mesh.bottom_radius = 0.9 * flame_scale
-	mesh.height = FIRE_HEIGHT * flame_scale
+	mesh.top_radius = 0.7
+	mesh.bottom_radius = 0.9
+	mesh.height = FIRE_HEIGHT
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(0.9, 0.45, 0.1)
 	material.emission_enabled = true
@@ -804,7 +816,7 @@ func _add_fire(parent: Node3D, fire_id: String, at: Vector3) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = material
-	instance.position.y = FIRE_HEIGHT * 0.5 * flame_scale + (0.4 if has_basin else 0.0)
+	instance.position.y = FIRE_HEIGHT * 0.5
 	holder.add_child(instance)
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.65, 0.3)

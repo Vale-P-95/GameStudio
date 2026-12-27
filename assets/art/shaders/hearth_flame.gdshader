@@ -1,105 +1,112 @@
-// Painted fire for hearths, forges, ovens and campfires (src/vfx/hearth_fire.gd stacks three cards).
-// Tongues rise from a moving height profile, bend with the draught and break into licks at the tips.
+// Living fire with a body: the ray that enters the box of the flame walks through it and gathers
+// tongues that rise, bend with the draught, split and burn out (src/vfx/hearth_fire.gd). It keeps
+// its volume from the side, from above and when the camera walks round it, in one draw call.
 // Premultiplied alpha: the body of the flame covers what is behind it, the glow only adds light.
 shader_type spatial;
-render_mode skip_vertex_transform, blend_premul_alpha, depth_draw_never, cull_disabled, unshaded, shadows_disabled, fog_disabled;
+render_mode blend_premul_alpha, depth_draw_never, cull_back, unshaded, shadows_disabled, fog_disabled;
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
-uniform vec3 core_color : source_color = vec3(1.0, 0.80, 0.30);
-uniform vec3 body_color : source_color = vec3(1.0, 0.44, 0.05);
-uniform vec3 edge_color : source_color = vec3(0.88, 0.14, 0.01);
-uniform vec3 root_color : source_color = vec3(0.25, 0.32, 0.75);
-uniform float energy : hint_range(0.0, 8.0) = 1.4;
-// How many tongues across the card.
-uniform float tongues : hint_range(0.5, 8.0) = 3.0;
+// Four independent smooth fields, seamless (tools/vfx/make_fire_noise.py).
+uniform sampler3D fire_noise : filter_linear, repeat_enable, hint_default_white;
+uniform vec3 core_color : source_color = vec3(1.0, 0.84, 0.36);
+uniform vec3 body_color : source_color = vec3(1.0, 0.42, 0.05);
+uniform vec3 edge_color : source_color = vec3(0.86, 0.17, 0.015);
+uniform float energy : hint_range(0.0, 8.0) = 2.0;
 uniform float speed : hint_range(0.1, 4.0) = 1.0;
-// 0 = smooth gradient, 1 = three painted bands.
-uniform float painted : hint_range(0.0, 1.0) = 0.35;
+// 0 = smooth gradient, 1 = painted bands.
+uniform float painted : hint_range(0.0, 1.0) = 0.45;
 instance uniform float seed = 0.0;
 // Strength of the fire, written every frame by the script.
 instance uniform float level = 1.0;
+// Width, height and depth of the flames (m); the box is wider, to leave room for the draught.
+instance uniform vec3 extent = vec3(0.8, 0.6, 0.4);
+
+const int STEPS = 18;
+// How much wider than the flames the box is (ROOM of the script).
+const vec3 ROOM = vec3(1.5, 1.45, 1.5);
+
+varying vec3 from_eye;
+varying flat vec3 eye;
 
 void vertex() {
-	// Turns around the vertical axis only, so the flame always stands on its logs.
-	vec3 center = MODEL_MATRIX[3].xyz;
-	vec3 look = INV_VIEW_MATRIX[3].xyz - center;
-	look.y = 0.0;
-	look = length(look) > 0.001 ? normalize(look) : vec3(0.0, 0.0, 1.0);
-	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), look));
-	vec3 scale = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), 1.0);
-	vec3 world = center + side * VERTEX.x * scale.x + vec3(0.0, 1.0, 0.0) * VERTEX.y * scale.y;
-	VERTEX = (VIEW_MATRIX * vec4(world, 1.0)).xyz;
-	NORMAL = (VIEW_MATRIX * vec4(look, 0.0)).xyz;
+	eye = (inverse(MODEL_MATRIX) * vec4(INV_VIEW_MATRIX[3].xyz, 1.0)).xyz;
+	from_eye = VERTEX - eye;
 }
 
-float cell(vec2 p) {
-	vec3 q = fract(vec3(p.xyx) * 0.1031);
-	q += dot(q, q.yzx + 33.33);
-	return fract((q.x + q.y) * q.z);
-}
-
-// Smooth value noise, 0..1: soft shapes without any grain.
-float flow(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-	return mix(mix(cell(i), cell(i + vec2(1.0, 0.0)), f.x),
-			mix(cell(i + vec2(0.0, 1.0)), cell(i + vec2(1.0, 1.0)), f.x), f.y);
+// Heat of the fire at a point: x and z in -1..1 across the bed, y in 0..1 up to the tallest tip.
+// 0 or less outside, 1 in the heart.
+float heat_at(vec3 p, float t) {
+	float y = max(p.y, 0.0);
+	float off = seed * 0.37;
+	// The size of the licks follows the metres, so a small fire has few tongues and a wide one many.
+	vec3 m = p * vec3(extent.x * 0.5, extent.y, extent.z * 0.5) / clamp(extent.x, 0.22, 0.9);
+	vec4 slow = textureLod(fire_noise, vec3(m.x * 0.34, m.y * 0.30 - t * 0.42, m.z * 0.34) + off, 0.0);
+	vec4 quick = textureLod(fire_noise, vec3(m.x * 0.62, m.y * 0.46 - t * 0.86, m.z * 0.62) - off, 0.0);
+	// The draught carries the tips away, the foot stays on the logs.
+	vec2 lean = (slow.xy - 0.5) * 1.5 * y + (quick.zw - 0.5) * 0.9 * y * (1.0 - 0.3 * y);
+	vec2 at = p.xz + lean;
+	// Narrow where it leaves the wood, full a hand above it.
+	at *= mix(1.45, 1.0, smoothstep(0.0, 0.22, y));
+	float around = dot(at, at);
+	// Every spot of the bed throws its own tongue, that climbs and falls back.
+	vec2 bed = at * extent.xz * 0.5 / clamp(extent.x, 0.22, 0.9);
+	float rise = textureLod(fire_noise, vec3(bed.x * 0.80, t * 0.23 + off, bed.y * 0.80), 0.0).z;
+	float top = min(mix(0.10, 1.12, smoothstep(0.22, 0.80, rise)) * (1.06 - 0.60 * around) * level, 1.36);
+	float v = y / max(top, 0.06);
+	float body = 1.0 - around * (0.95 + 1.5 * v);
+	body = min(body, (1.0 - v) * 1.35);
+	// Bites that eat the flame from the sides, stronger towards the tip.
+	body -= (0.62 - quick.x) * smoothstep(0.05, 0.85, v) * 1.35;
+	// Nothing reaches the walls of the box, or the flame would look cut with a knife.
+	vec3 edge = smoothstep(vec3(1.12, 1.20, 1.12), ROOM * vec3(0.99), abs(p));
+	return body - max(edge.x, max(edge.y, edge.z)) * 1.2;
 }
 
 void fragment() {
-	float t = TIME * speed;
-	float y = 1.0 - UV.y;
-	float x = UV.x * 2.0 - 1.0;
-	// The draught bends the whole fire; the curl climbs with the flame and grows towards the tips.
-	float sway = (flow(vec2(t * 0.55, seed * 5.1)) - 0.5) * 0.34;
-	float curl = flow(vec2(x * 1.1 + seed * 9.0, y * 2.6 - t * 2.1)) - 0.5;
-	float ripple = flow(vec2(x * 2.6 - seed * 7.0, y * 5.5 - t * 3.9)) - 0.5;
-	float px = x + sway * y * y + curl * 0.72 * smoothstep(0.05, 0.9, y) + ripple * 0.20 * smoothstep(0.1, 0.8, y);
-	float heat = 0.0;
-	float shape = 0.0;
-	int count = int(clamp(tongues * 1.8, 2.0, 7.0));
-	for (int i = 0; i < count; i++) {
-		float own = float(i) * 3.17 + seed * 11.0;
-		// Evenly spread, each drifting a little.
-		float slot = (float(i) + 0.5) / float(count) * 2.0 - 1.0;
-		float place = slot * 0.66 + (flow(vec2(t * 0.35, own)) - 0.5) * 0.30;
-		// Each tongue climbs, stretches and falls back at its own pace; the middle ones are taller.
-		float rise = mix(0.30, 1.08, flow(vec2(t * 1.15 + own, own * 1.7)));
-		rise *= (1.0 - 0.50 * slot * slot) * level;
-		float wide = (0.58 / float(count) + 0.07) * (0.80 + 0.45 * flow(vec2(t * 0.7, own + 4.0)));
-		float v = y / max(rise, 0.05);
-		float belly = pow(max(1.0 - v, 0.0), 0.72) * (0.70 + 1.10 * v);
-		float inside = 1.0 - abs(px - place) / max(wide * belly, 0.001);
-		inside -= max(ripple, 0.0) * 1.1 * smoothstep(0.45, 1.0, v);
-		inside *= step(v, 1.0);
-		shape = max(shape, inside);
-		heat = max(heat, clamp(inside * 1.25, 0.0, 1.0) * (1.0 - 0.78 * pow(v, 0.9)));
-	}
-	// Now and then a lick tears off the top and burns out on its way up.
-	for (int i = 0; i < 2; i++) {
-		float clock = t * 0.62 + float(i) * 0.5 + seed * 3.0;
-		float turn = floor(clock);
-		float age = fract(clock);
-		vec2 at = vec2((cell(vec2(turn, seed + float(i))) - 0.5) * 0.7, 0.42 + age * 0.52);
-		vec2 off = (vec2(px, y) - at) / (vec2(0.085, 0.10) * (1.0 - age) * level);
-		float drop = 1.0 - length(off + vec2(0.0, off.y * 0.25 * sign(off.y)));
-		shape = max(shape, drop * step(0.12, age));
-		heat = max(heat, clamp(drop, 0.0, 1.0) * 0.42 * step(0.12, age));
-	}
-	// Rounded foot, sunk among the logs.
-	float foot = smoothstep(0.0, 0.10, y - 0.10 * x * x);
-	float body = smoothstep(0.0, 0.16, shape) * foot * smoothstep(1.0, 0.86, abs(x)) * smoothstep(1.0, 0.9, y);
-	float ramp = clamp(heat * 1.35, 0.0, 1.0);
-	ramp = mix(ramp, (floor(ramp * 4.0) + smoothstep(0.30, 0.70, fract(ramp * 4.0))) / 4.0, painted);
-	vec3 col = mix(edge_color, body_color, smoothstep(0.06, 0.42, ramp));
-	col = mix(col, core_color, smoothstep(0.45, 0.95, ramp));
-	float root = smoothstep(0.13, 0.0, y) * (1.0 - smoothstep(0.3, 0.9, ramp));
-	col = mix(col, root_color, root * 0.12);
+	vec3 dir = from_eye;
+	// The mesh is a box of one metre standing on its foot, stretched by the node.
+	const vec3 half_box = vec3(0.5);
+	const vec3 middle = vec3(0.0, 0.5, 0.0);
+	vec3 inv_dir = 1.0 / (dir + vec3(1e-6));
+	vec3 a = (middle - half_box - eye) * inv_dir;
+	vec3 b = (middle + half_box - eye) * inv_dir;
+	vec3 low = min(a, b);
+	vec3 high = max(a, b);
+	float near = max(max(low.x, low.y), max(low.z, 0.0));
+	float far = min(high.x, min(high.y, high.z));
+	// The logs, the pot and the mouth of the oven stop the ray.
 	float depth = texture(depth_texture, SCREEN_UV).r;
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depth, 1.0);
-	float soft = clamp((VERTEX.z - behind.z / behind.w) / 0.06, 0.0, 1.0);
-	float alpha = body * mix(0.55, 0.95, smoothstep(0.0, 0.5, ramp)) * soft;
-	ALBEDO = col * energy * mix(0.55, 1.0, ramp) * alpha * mix(0.8, 1.1, level);
-	ALPHA = alpha * 0.85;
+	float wall = (behind.z / behind.w) / VERTEX.z;
+	float stop = min(far, wall);
+	float walk = (stop - near) / float(STEPS);
+	float metres = walk * length(VERTEX);
+	float t = TIME * speed;
+	// Half a step of dither hides the layers without showing any grain.
+	float dither = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+	vec3 light = vec3(0.0);
+	float cover = 0.0;
+	if (metres > 0.0) {
+		// The same fire looks as solid in an oven as in a bonfire.
+		float thick = 15.0 / min(extent.x, extent.z);
+		for (int i = 0; i < STEPS; i++) {
+			vec3 p = (eye + dir * (near + (float(i) + 0.35 + 0.3 * dither) * walk)) * ROOM * vec3(2.0, 1.0, 2.0);
+			float heat = heat_at(p, t);
+			if (heat <= 0.0) {
+				continue;
+			}
+			float ramp = clamp(heat * 1.55 * (1.0 - 0.45 * p.y), 0.0, 1.0);
+			ramp = mix(ramp, (floor(ramp * 4.0) + smoothstep(0.25, 0.75, fract(ramp * 4.0))) / 4.0, painted);
+			vec3 col = mix(edge_color, body_color, smoothstep(0.04, 0.40, ramp));
+			col = mix(col, core_color, smoothstep(0.42, 0.92, ramp));
+			float drop = 1.0 - exp(-smoothstep(0.0, 0.16, heat) * mix(0.55, 1.0, ramp) * thick * metres);
+			light += (1.0 - cover) * drop * col * mix(0.60, 1.15, ramp);
+			cover += (1.0 - cover) * drop;
+			if (cover > 0.97) {
+				break;
+			}
+		}
+	}
+	ALBEDO = light * energy * mix(0.8, 1.1, level);
+	ALPHA = cover * 0.88;
 }

@@ -42,7 +42,12 @@ var _followed := false
 static func build(host: Node3D, data: Dictionary, height_at: Callable) -> VillageLights:
 	var lights := VillageLights.new()
 	lights.name = "VillageLights"
+	var burning := KitFires.burning(host)
 	for spec: Array in data.get("fires", []):
+		# A piece that burns by itself only wants the sound.
+		if KitFires.at(burning, _spot(spec, height_at)) != null:
+			LandSpot.add_fire(lights, _spot(spec, height_at), 0)
+			continue
 		var fire := (load(VFX_FIRE) as PackedScene).instantiate() as Node3D
 		fire.position = _spot(spec, height_at)
 		fire.scale = Vector3.ONE * float(spec[3])
@@ -55,6 +60,10 @@ static func build(host: Node3D, data: Dictionary, height_at: Callable) -> Villag
 		lights.add_child(smoke)
 	lights._fade = float(data.get("lamp_fade", LAMP_FADE))
 	for spec: Array in data.get("lamps", []):
+		var hearth := KitFires.at(burning, _spot(spec, height_at))
+		if hearth != null and hearth.with_light:
+			hearth.shine(Color(String(spec[3])), float(spec[4]), float(spec[5]))
+			continue
 		lights._add_lamp(spec, height_at)
 	lights._add_glow(data, height_at)
 	lights._add_puddles(data.get("puddles", []), height_at)

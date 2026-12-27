@@ -59,6 +59,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
 | Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
 | Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
+| Fuoco vero in ogni focolare (fiamma con volume, letto di legna o brace) | inventata | in uso | al posto di coni arancioni, vetri piatti e focolari vuoti | [scheda](#fuoco-vero-in-ogni-focolare) |
 | Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
 | Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
 | Orme disegnate lungo i giri dei paesani | inventata | in uso a Floe | le piste dicono dove si cammina, senza calcoli mentre si gioca | [scheda](#orme-disegnate-lungo-i-giri-dei-paesani) |
@@ -665,6 +666,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Nelle terre:** cloud, 26/12, stesse inquadrature prima e dopo, senza Wren e armi, texture importate a 1024 px. Memoria dei modelli dell'intera terra: Hollow Plains 813 → 825 MB, Scrivenhold 432 → 437, Cedar Deep 382 → 387, Eight Vales 362 → 365; texture uguali. Appoggio a terra e luce uguali a prima ([tavola](../production/qa/evidence/oggetti-da-vicino/nelle-terre-prima-dopo.jpg)). Narrows fotografata dopo l'unione: tutto a posto, corretta la fiammella dei lampioni; a Stillmere e Floe nessuno di questi oggetti è sparso all'aperto. `pop_check.py`: 36 cambi di modello, 0 da rifare.
 - **Limiti:** le stanze già costruite tengono i vecchi arredi nel proprio GLB finché non si rifanno. `relod.py` prima della PR 846 toglieva la catena ai due lampioni e la lanterna restava sospesa; con la versione di ora no. I colori si giudicano nel gioco: in Blender il legno del kit sembra più caldo di quanto è (`f_warm` compensa).
 - **Dove sta:** `tools/blender/props_fine/`.
+
+### Fuoco vero in ogni focolare
+- **Origine:** inventata; la marcia dei raggi dentro una scatola è una tecnica nota.
+- **Stato:** in uso su 45 pezzi del kit (tutte le terre), 79 stanze, i sette fuochi di Cedar Deep e Sentina.
+- **Problema:** bracieri e forni avevano coni arancioni modellati o un vetro arancione piatto, molti calderoni e stufe non avevano fiamma, e il fuoco già usato nelle case era fatto di cartoncini piatti.
+- **Come funziona:** `HearthFire` disegna la fiamma in una sola scatola: 18 passi in un rumore 3D (32³, 128 KB) danno lingue con volume da ogni lato, fermate dagli oggetti davanti. Sotto ci sono tre letti modellati (legna, brace, focolare spento con cenere e ceppi mezzi bruciati) con le crepe che si accendono e si spengono. Fiamma, letto e luce seguono la stessa forza, così tremano insieme. Un fuoco lontano controlla la telecamera solo quattro volte al secondo.
+- **Come si usa:** dove arde un pezzo del kit lo dice `src/levels/kit/kit_fires.json` (piede, misura, letto, luce, `lit` falso per i focolari spenti); una lampada o un fuoco del layout nello stesso punto non si somma, passa solo i suoi valori. Dopo ogni ricostruzione: `strip_painted_fire.py` toglie coni e lumi dai pezzi, `room_fires.py` trova brace e stufe nelle stanze e scrive la misura della fiamma in `interiors.json`. Con `--check` dicono solo che cosa manca.
+- **Misurato:** cloud, 27/12. Memoria: 11,3 MB in tutto (due texture 2048 in BC7 e il rumore), una volta sola per terra; i 45 pezzi perdono in tutto circa 40.000 triangoli da vicino. Fiamma: un disegno invece di tre. Millisecondi sul PC non misurati ([oggetti all'aperto](../production/qa/evidence/fuochi/oggetti-prima-dopo.jpg), [stanze](../production/qa/evidence/fuochi/stanze-prima-dopo.jpg)).
+- **Limiti:** la luce dei fuochi all'aperto non fa ombra. Le candele e le lucerne piccole restano senza letto, fumo e scintille.
+- **Dove sta:** `src/vfx/hearth_fire.gd`, `assets/art/shaders/hearth_flame.gdshader`, `fire_bed.gdshader`, `src/levels/kit/kit_fires.gd`, `tools/blender/fire_beds/`.
 
 ### Ricomporre un borgo sulla sua tavola
 

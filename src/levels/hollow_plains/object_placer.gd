@@ -147,6 +147,7 @@ func _add_building(item: Dictionary, height_at: Callable) -> void:
 	var doors: Array = _kinds[kind].get("doors", [])
 	building.set_meta(&"doors", doors + (_kinds[kind].get("ways", []) as Array))
 	add_child(building)
+	KitFires.light_up(building, String(_kinds[kind]["kit"]), [Transform3D.IDENTITY])
 	_placed[kind] = placed(kind) + 1
 
 
@@ -194,6 +195,7 @@ func _add_group(key: String, items: Array, height_at: Callable) -> void:
 			info = info.duplicate()
 			info["shadow_to"] = items[0]["shadow_to"]
 		_add_kit_levels(instance, spots, info)
+		KitFires.light_up(instance, String(info["kit"]), spots)
 	_placed[kind] = placed(kind) + items.size()
 
 

@@ -70,11 +70,11 @@ def floe_hide_dome(R):
     w_end(mb, R); return mb, [((-1.6, -1.4, 0), (1.6, 1.7, 1.5), 'rot', 0), ((-1.0, -1.7, 1.4), (1.0, 1.0, 1.95), 'rot', 0)]
 
 def floe_gut_window(R):
-    """Parete di pelle e pali con finestra di budello tesa e accesa, tettuccio di zolle e neve, ossa appese; 2,3 x 2 m."""
+    """Parete di pelle e pali con finestra di budello tesa, spenta (dietro non abita nessuno), tettuccio di zolle e neve, ossa appese; 2,3 x 2 m."""
     mb = MB(); wx, z0, z1 = .66, .72, 1.58
     for x0, x1, a, b in ((-1.02, -wx, .05, 1.78), (wx, 1.02, .05, 1.78), (-wx, wx, .05, z0), (-wx, wx, z1, 1.78)):
         two_faced(mb, lambda u, v: Vector((lerp(x0, x1, u), .03*math.sin(u*7)*math.sin(v*6), lerp(a, b, v))), L3(6, 3, 1), L3(5, 3, 1), R.choice(('#7A5C42', '#846648')), lambda u, v: .84+.34*n3((u*4, v*4, x0), 1.), t=.07)
-    with tint(mb, '#F0B048'): quad(mb, [(-wx, -.02, z0), (wx, -.02, z0), (wx, -.02, z1), (-wx, -.02, z1)], LITC, .9); quad(mb, [(wx, .0, z0), (-wx, .0, z0), (-wx, .0, z1), (wx, .0, z1)], LITC, .7)
+    with tint(mb, '#BFAE8E'): quad(mb, [(-wx, -.02, z0), (wx, -.02, z0), (wx, -.02, z1), (-wx, -.02, z1)], PLASTER, .9); quad(mb, [(wx, .0, z0), (-wx, .0, z0), (-wx, .0, z1), (wx, .0, z1)], PLASTER, .7)
     for a, b in (((-.34, z0), (-.30, z1)), ((.32, z0), (.36, z1)), ((-wx, 1.30), (wx, 1.34)), ((-wx, z0+.12), (.0, z1)), ((.30, z0), (wx, 1.2))): cord(mb, [Vector((a[0], -.05, a[1])), Vector((b[0], -.05, b[1]))], .018, '#7A5030')
     for x in (-wx-.05, wx+.05): w_stick(mb, R, (x, -.08, z0-.1), (x, -.08, z1+.1), .065, frost=0)
     for x in (-1.08, 1.08): w_stick(mb, R, (x, 0, -.1), (x*1.01, 0, 1.86), .13, .11)

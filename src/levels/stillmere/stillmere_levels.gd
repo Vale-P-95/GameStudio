@@ -428,6 +428,8 @@ static func _build_piece(entry: Dictionary) -> Node3D:
 			body.add_child(shape)
 		solid.free()
 	KitExtras.add(body, piece, scale)
+	var lifted := Vector3(0.0, float(entry["lift"]), 0.0)
+	KitFires.light_up(body, piece, [Transform3D(Basis.from_scale(scale), lifted)])
 	PropVariety.weather(body, piece, body.position)
 	if CHIMNEYS.has(piece):
 		var smoke := ChimneySmoke.new()

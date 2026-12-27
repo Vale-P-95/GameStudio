@@ -1,11 +1,15 @@
 class_name HearthFire
 extends Node3D
-## A fire to look at: three layers of painted flames, sparks, thin smoke and hot air, driven by one
-## strength value that breathes like real wood burning. Reusable for hearths, ovens, forges and
-## campfires: the logs and the coals belong to the place, not to this node.
+## The one fire of the game: flames with a body, sparks, thin smoke and hot air, driven by one
+## strength value that breathes like real wood burning. Reusable for hearths, ovens, forges,
+## braziers and campfires. Where the place has no wood or coals of its own, [member bed] lays them;
+## a fire that is not [member lit] shows what it left, ash and half burnt logs.
 ##
 ## Read [member level] to make lights and shadows follow the flames. The value depends only on
 ## [member noise_seed] and on time, so tests and replays always get the same fire.
+
+## What lies under the flames.
+enum Bed { NONE, WOOD, COALS }
 
 const FLAME_SHADER := preload("res://assets/art/shaders/hearth_flame.gdshader")
 const SMOKE_SHADER := preload("res://assets/art/shaders/hearth_smoke.gdshader")
@@ -14,11 +18,34 @@ const SPARK_SHADER := preload("res://assets/art/shaders/vfx_spark.gdshader")
 const FLOW_NOISE := preload(
 	"res://assets/art/3d/environments/hollow_plains/interiors/interior_wear_noise.png"
 )
+const FIRE_NOISE := preload("res://assets/art/textures/vfx/fire_noise.png")
+const BED_SHADER := preload("res://assets/art/shaders/fire_bed.gdshader")
+const BED_DIR := "res://assets/art/3d/props/fire_beds/"
+const BED_MODELS: Array[String] = ["fire_bed_cold", "fire_bed_wood", "fire_bed_coals"]
+## How much wider and taller than the flames their box is; the same numbers are in the shader.
+const FLAME_ROOM := Vector3(1.5, 1.45, 1.5)
+## The flames are taller than the nominal height: the tips come and go above it.
+const FLAME_RISE := 1.25
+## A fire nobody sees looks for the camera this often (s).
+const LOOK_AGAIN := 0.25
+## Its light is gone at this distance (m), when it follows [member seen_from].
+const LIGHT_SEEN_FROM := 45.0
+## Its light hangs this much over the flames (m): closer it would bleach the bed.
+const LIGHT_ABOVE := 0.15
+
+static var _shared_flame: ArrayMesh
+static var _shared_beds: Dictionary[int, Mesh] = {}
+static var _bed_material: ShaderMaterial
 
 ## Width and height of the flames (m).
 @export var size := Vector2(0.8, 0.6)
 ## Depth of the bed of coals (m).
 @export var depth := 0.3
+## False for a hearth left cold: only the bed, with ash and half burnt logs.
+@export var lit := true
+@export var bed := Bed.NONE
+## Width and depth of the bed (m); 0 takes them from the flames.
+@export var bed_size := Vector2.ZERO
 @export var with_sparks := true
 @export var with_smoke := true
 ## Costs a copy of the screen: turn it off on the low quality preset.
@@ -28,6 +55,8 @@ const FLOW_NOISE := preload(
 @export var light_color := Color("ffb070")
 @export var light_energy := 2.0
 @export var light_range := 6.0
+## How far in front of the fire its light hangs (m): out of the mouth of an oven.
+@export var light_ahead := 0.0
 ## Shadows of its own light; out in the open they cost more than they show.
 @export var light_shadows := true
 ## Beyond this the flames, sparks and smoke are not drawn (m); 0 draws them at any distance.
@@ -40,7 +69,11 @@ const FLOW_NOISE := preload(
 var level := 1.0
 
 var _time := 0.0
-var _cards: Array[MeshInstance3D] = []
+var _flame: MeshInstance3D
+var _bed: MeshInstance3D
+## Size of the box of the flames (m).
+var _box := Vector3.ONE
+var _look_again := 0.0
 ## Share of their size the flames show, by the distance of the camera.
 var _shown := 1.0
 var _light: OmniLight3D
@@ -50,53 +83,65 @@ func _ready() -> void:
 	if seed_from_place:
 		noise_seed = 1 + absi(roundi(global_position.x * 7.0 + global_position.z * 13.0)) % 997
 	_time = float(noise_seed) * 13.7
-	_build_flames()
-	if with_haze:
-		_build_haze()
-	if with_smoke:
-		_build_smoke()
-	if with_sparks:
-		_build_sparks()
-	if with_light:
-		_light = OmniLight3D.new()
-		_light.light_color = light_color
-		_light.omni_range = light_range
-		_light.omni_attenuation = 1.35
-		_light.shadow_enabled = light_shadows
-		add_child(_light)
+	if bed != Bed.NONE or not lit:
+		_build_bed()
+	if lit:
+		_build_flame()
+		_build_air()
+	if with_light and lit:
+		_build_light()
 	if seen_from > 0.0:
-		for part in find_children("*", "GeometryInstance3D", false, false):
+		for part in find_children("*", "GeometryInstance3D", true, false):
 			(part as GeometryInstance3D).visibility_range_end = seen_from
-	_process(0.0)
+	set_process(lit)
+	if lit:
+		_process(0.0)
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	_look_again -= delta
+	if _shown > 0.0 or _look_again <= 0.0:
+		_look_again = LOOK_AGAIN
+		_fade_far()
+	if _shown <= 0.0 and _light == null:
+		return
 	level = level_at(_time, noise_seed)
-	_fade_far()
 	if _shown > 0.0:
-		for card in _cards:
-			card.set_instance_shader_parameter(&"level", level)
+		_flame.set_instance_shader_parameter(&"level", level)
+		if _bed != null:
+			_bed.set_instance_shader_parameter(&"level", level)
 	if _light != null:
 		_light.light_energy = light_energy * level
-		_light.position = Vector3(0.0, size.y * 0.7, 0.0) + sway_at(_time, noise_seed)
+		_light.position = (
+			Vector3(0.0, size.y + LIGHT_ABOVE, light_ahead) + sway_at(_time, noise_seed)
+		)
+
+
+## Gives its own light the colour, strength and reach a layout asks for, also after it is lit.
+func shine(color: Color, energy: float, reach: float) -> void:
+	light_color = color
+	light_energy = energy
+	light_range = reach
+	if _light != null:
+		_light.light_color = color
+		_light.omni_range = reach
 
 
 ## The flames sink into the logs before the distance where they are no longer drawn.
 func _fade_far() -> void:
-	if seen_from <= 0.0 or _cards.is_empty():
+	if seen_from <= 0.0 or _flame == null:
 		return
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
 	# DrawDistance may have moved it farther.
-	var gone := _cards[0].visibility_range_end
+	var gone := _flame.visibility_range_end
 	var shown := shown_from(camera.global_position.distance_to(global_position), gone)
 	if shown == _shown:
 		return
 	_shown = shown
-	for card in _cards:
-		card.scale = Vector3.ONE * maxf(shown, 0.001)
+	_flame.scale = _box * maxf(shown, 0.001)
 
 
 ## Share of its size a flame shows `far` metres away, when at `gone` metres nothing is drawn.
@@ -124,36 +169,89 @@ static func sway_at(time: float, salt: int) -> Vector3:
 	)
 
 
-func _build_flames() -> void:
-	# Back to front: width, height, offset in depth, tongues, speed, energy.
-	var layers: Array[Array] = [
-		[1.12, 1.12, -0.32, 2.3, 0.80, 1.15],
-		[0.95, 0.88, 0.02, 2.2, 1.00, 1.9],
-		[0.74, 0.60, 0.34, 1.8, 1.25, 2.2],
-	]
-	for i in layers.size():
-		var layer := layers[i]
-		var material := ShaderMaterial.new()
-		material.shader = FLAME_SHADER
-		material.set_shader_parameter(&"tongues", float(layer[3]) * maxf(size.x / 0.8, 0.45))
-		material.set_shader_parameter(&"speed", layer[4])
-		material.set_shader_parameter(&"energy", layer[5])
-		material.render_priority = 2 + i
-		var quad := QuadMesh.new()
-		quad.size = Vector2(size.x * float(layer[0]), size.y * float(layer[1]) * 1.35)
-		quad.center_offset = Vector3(0.0, quad.size.y * 0.5, 0.0)
-		quad.material = material
-		var card := MeshInstance3D.new()
-		card.name = "Flame%d" % i
-		card.mesh = quad
-		card.position.z = depth * float(layer[2])
-		card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		card.custom_aabb = AABB(
-			Vector3(-size.x, -0.1, -size.x), Vector3(size.x * 2.0, size.y * 1.6, size.x * 2.0)
-		)
-		card.set_instance_shader_parameter(&"seed", float(noise_seed) * 0.713 + i * 1.37)
-		add_child(card)
-		_cards.append(card)
+func _build_flame() -> void:
+	var extent := Vector3(size.x, size.y * FLAME_RISE, maxf(depth, size.x * 0.6))
+	_box = extent * FLAME_ROOM
+	_flame = MeshInstance3D.new()
+	_flame.name = "Flame"
+	_flame.mesh = _flame_mesh()
+	_flame.scale = _box
+	_flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_flame.set_instance_shader_parameter(&"seed", fposmod(float(noise_seed) * 0.713, 61.0))
+	_flame.set_instance_shader_parameter(&"extent", extent)
+	add_child(_flame)
+
+
+## A box of one metre standing on its foot, with the flame material: every fire shares it.
+static func _flame_mesh() -> Mesh:
+	if _shared_flame != null:
+		return _shared_flame
+	var material := ShaderMaterial.new()
+	material.shader = FLAME_SHADER
+	material.set_shader_parameter(&"fire_noise", FIRE_NOISE)
+	material.render_priority = 2
+	var tool := SurfaceTool.new()
+	tool.append_from(BoxMesh.new(), 0, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.5, 0.0)))
+	_shared_flame = tool.commit()
+	_shared_flame.surface_set_material(0, material)
+	return _shared_flame
+
+
+func _build_bed() -> void:
+	var wide := bed_size
+	if wide == Vector2.ZERO:
+		wide = Vector2(size.x * 1.15, maxf(depth, size.x * 0.6) * 1.15)
+	_bed = MeshInstance3D.new()
+	_bed.name = "Bed"
+	_bed.mesh = bed_mesh(bed if lit else Bed.NONE)
+	_bed.scale = Vector3(wide.x, (wide.x + wide.y) * 0.5, wide.y)
+	_bed.set_instance_shader_parameter(&"level", 1.0 if lit else 0.0)
+	add_child(_bed)
+
+
+## The model of a bed with its material; Bed.NONE is the hearth gone cold.
+static func bed_mesh(kind: Bed) -> Mesh:
+	if _shared_beds.has(kind):
+		return _shared_beds[kind]
+	var mesh := LandDressing.mesh_from_scene("%s%s.glb" % [BED_DIR, BED_MODELS[kind]])
+	if mesh == null:
+		push_warning("HearthFire: no model %s" % BED_MODELS[kind])
+		return null
+	mesh = mesh.duplicate() as Mesh
+	if _bed_material == null:
+		_bed_material = ShaderMaterial.new()
+		_bed_material.shader = BED_SHADER
+		_bed_material.set_shader_parameter(&"fire_noise", FIRE_NOISE)
+		for map: String in ["albedo", "normal"]:
+			var image := load("%sfire_bed_%s.png" % [BED_DIR, map]) as Texture2D
+			_bed_material.set_shader_parameter("%s_atlas" % map, image)
+	for surface in mesh.get_surface_count():
+		mesh.surface_set_material(surface, _bed_material)
+	_shared_beds[kind] = mesh
+	return mesh
+
+
+func _build_air() -> void:
+	if with_haze:
+		_build_haze()
+	if with_smoke:
+		_build_smoke()
+	if with_sparks:
+		_build_sparks()
+
+
+func _build_light() -> void:
+	_light = OmniLight3D.new()
+	_light.light_color = light_color
+	_light.omni_range = light_range
+	_light.omni_attenuation = 1.35
+	_light.shadow_enabled = light_shadows
+	_light.light_specular = 0.15
+	if seen_from > 0.0:
+		_light.distance_fade_enabled = true
+		_light.distance_fade_begin = minf(seen_from, LIGHT_SEEN_FROM) * 0.7
+		_light.distance_fade_length = minf(seen_from, LIGHT_SEEN_FROM) * 0.3
+	add_child(_light)
 
 
 func _build_haze() -> void:
