@@ -98,3 +98,12 @@ func test_distant_specks_of_plain_paint_fade_by_themselves() -> void:
 		GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	)
 	assert_float(motes.visibility_range_end_margin).is_greater(0.0)
+
+
+func test_the_flame_burns_in_the_lantern_that_hangs_from_the_arm() -> void:
+	var glass := LampGlow.glass_offset("marsh_lamp_post", 0.0)
+	assert_vector(glass).is_equal_approx(LanternPost.FLAME, Vector3.ONE * 0.02)
+	var turned := LampGlow.glass_offset("marsh_lamp_post", 90.0)
+	assert_vector(turned).is_equal_approx(Vector3(glass.z, glass.y, 0.0), Vector3.ONE * 0.001)
+	var on_top := LampGlow.glass_offset("forest_lantern_post", 90.0)
+	assert_float(Vector2(on_top.x, on_top.z).length()).is_equal_approx(0.0, 0.001)
