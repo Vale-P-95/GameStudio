@@ -607,6 +607,28 @@ voci:
     note: >-
       Candidati: Muse Image 2.0, Nano Banana 3, Seedream 5.5, GPT Image 2.6, Kling Image 4.0. Prima tappa 10 immagini, 13 crediti. FLUX 3.1 escluso: nel confronto del 24/12/2026 ha cambiato inquadratura e aggiunto case.
 
+  - id: R-029
+    titolo: Partire dalle tavole di The Narrows che abbiamo già
+    origine: Valerio
+    data: '2026-12-27'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      un ultima cosa e poi giuro che finisco con i commenti: partiamo dalle tavole che abbiamo già per los cenario che abbiamo deciso, ma andranno aggiornate con lo stile grafico che decideremo per il gioco e per il protagonsita.
+    in_gergo: Concept repaint
+    fatto_quando:
+      - Le 8 tavole dell'angolo campione sono ridisegnate nello stile scelto e approvate da Valerio
+      - Le 10 tavole del resto della terra sono aggiornate prima di costruirlo
+      - Ogni tavola nuova mostra lo stesso luogo di quella di partenza
+    stato: chiesto
+    corsia: Direzione artistica
+    fasi:
+      - 0
+      - 3
+    pr: []
+    prove: []
+    note: >-
+      25 tavole guardate: 8 subito, 10 dopo, 2 come pianta, 5 da parte. Elenco in assets/ai-generated/prompts/test-modelli-narrows-2026-12-27.md.
+
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
     origine: Claude
