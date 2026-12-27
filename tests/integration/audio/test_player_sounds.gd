@@ -104,10 +104,22 @@ func test_each_attack_colour_and_range_has_its_cue() -> void:
 
 func test_the_pieces_of_the_villages_sound_as_what_they_are() -> void:
 	for wooden: String in [
-		"marsh_pier_4", "marsh_walkway_high", "marsh_stairs_wood", "PierModule2"
+		"marsh_pier_4",
+		"marsh_walkway_high",
+		"marsh_stairs_wood",
+		"PierModule2",
+		"floe_jetty_300",
+		"marsh_jetty_narrow",
+		"forest_spiral_stair",
+		"forest_rope_ladder",
+		"coast_quay_300_steps",
+		"coast_quay_300_deck",
+		"coast_lee_altana"
 	]:
 		assert_str(PlayerSounds.step_for(wooden, false)).is_equal("wren_step_wood")
-	for stony: String in ["marsh_stairs_stone", "stairs_worn", "paving", "marsh_retain_250"]:
+	for stony: String in [
+		"marsh_stairs_stone", "stairs_worn", "paving", "marsh_retain_250", "coast_quay_300_a"
+	]:
 		assert_str(PlayerSounds.step_for(stony, false)).is_equal("wren_step_stone")
 
 
