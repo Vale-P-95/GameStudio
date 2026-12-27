@@ -72,7 +72,7 @@
    "moss_repeat": 5,
    "ink_pixels": 3.0,
    "soil_color": "#43351F",
-   "crown_from": 0.46
+   "crown_from": 0.36
   },
   "cedar_column": {
    "weathering": [
@@ -87,7 +87,7 @@
    "moss_repeat": 3,
    "ink_pixels": 3.0,
    "soil_color": "#43351F",
-   "crown_from": 0.46
+   "crown_from": 0.36
   },
   "alder_marsh": {
    "moss_color": "#74803F",
@@ -140,7 +140,7 @@
    "moss_repeat": 3,
    "ink_pixels": 3.0,
    "soil_color": "#43351F",
-   "crown_from": 0.46
+   "crown_from": 0.36
   },
   "cedar_young": {
    "moss_patches": 0.85,
@@ -265,7 +265,7 @@
    "rime_amount": 0.45,
    "rime_color": "#D8D4C8",
    "soil_color": "#857A60",
-   "crown_from": 0.46
+   "crown_from": 0.36
   },
   "cedar_salt_young": {
    "moss_amount": 0.0,
@@ -280,7 +280,7 @@
    "moss_repeat": 2,
    "ink_pixels": 3.0,
    "soil_color": "#5E4A30",
-   "crown_from": 0.46
+   "crown_from": 0.36
   },
   "cedar_vales_young": {
    "moss_amount": 0.1,

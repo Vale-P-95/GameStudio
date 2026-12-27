@@ -44,6 +44,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Toni di luce, ombra e singola foglia nelle chiome | inventata | in uso | chiome non più di un solo verde, coste e tessuto leggibili da vicino; sul PC nessun costo (17,91 ms contro 18,05 nel villaggio di Cedar Deep) | [scheda](#toni-di-luce-ombra-e-singola-foglia-nelle-chiome) |
 | Una sagoma per ogni albero | inventata | in uso | centinaia di alberi dello stesso modello non sembrano più stampati; niente modelli né memoria in più; millisecondi da misurare sul PC | [scheda](#una-sagoma-per-ogni-albero) |
 | Radici e raccordi aggiunti ai modelli finiti | inventata | in uso | i tronchi entrano nel terreno con radici vere e i rami nascono dal legno, senza rifare gli alberi | [scheda](#radici-e-raccordi-aggiunti-ai-modelli-finiti) |
+| Rami pendenti sotto la chioma | inventata | in uso | i cedri alti non sembrano più tronchi segati con un albero posato sopra; i pezzi stanno negli stessi posti nei tre livelli, quindi non saltano | [scheda](#rami-pendenti-sotto-la-chioma) |
 | Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
 | Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
 | Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
@@ -632,13 +633,22 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Prove:** `tests/unit/rendering/test_own_shape.gd`; file dei lavori con `"grove"` in `tools/godot/foliage_stage.gd` per vedere in fila le copie di uno stesso modello.
 - **Limiti:** le normali non seguono la deformazione (non si nota). Non ruota i rami: due alberi vicini con lo stesso giro hanno ancora i rami nello stesso ordine.
 
+### Rami pendenti sotto la chioma
+
+- **Stato:** in uso dal 27/12/2026 su cedri a colonna e giganti (`tools/blender/trees/crown_fringe.py`), dagli screenshot di Valerio a Cedar Deep.
+- **Problema:** la chioma si chiudeva tutta alla stessa altezza e il tronco in luce finiva su una linea netta.
+- **Come funziona:** copia venti rami dalla parte bassa della chioma, li gira attorno al tronco e li appende sempre più giù, più radi e più piccoli. I posti sono gli stessi nei tre livelli. Nella corteccia l'ombra della chioma comincia un poco sotto il bordo (`crown_from` in `barks.json`).
+- **Come si usa:** dopo `root_feet.py`, `python3 tools/blender/trees/crown_fringe.py assets/art/3d/environments/trees`. Si può ripetere.
+- **Misurato:** da 4.800 a 6.800 triangoli in più da vicino, da 1.200 a 1.600 a media distanza, da 280 a 390 da lontano; nessuna texture. Millisecondi da misurare sul PC.
+- **Limiti:** i rami copiati non hanno un legno proprio: stanno contro il tronco, dove non si vede.
+
 ### Radici e raccordi aggiunti ai modelli finiti
 
 - **Stato:** in uso dal 27/12/2026 su 26 alberi (`tools/blender/trees/root_feet.py`).
 - **Problema:** i tronchi finivano in una svasatura tagliata dal suolo, come oggetti poggiati, e i rami di conifere, spinosi e cachi uscivano dal legno di netto.
 - **Come funziona:** legge il .glb finito e aggiunge alla corteccia radici che continuano i lobi della svasatura, si biforcano e si tuffano nel terreno. Sui pendii `TreeLibrary.rooted` inclina il piede lungo il terreno e `own_shape.gdshaderinc` rimette in piano tutto quello che sta sopra: le radici seguono la discesa e il tronco resta dritto. Alla base dei rami in vista mette un cono di corteccia che vicino al tronco ne prende la luce. I salici hanno già le radici: si ripiega l'orlo che restava sospeso. Il cachi ha un nodo dove si aprono i rami. Nello shader della corteccia terra o neve salgono al piede con un bordo irregolare (`soil_color`, `soil_reach`, `soil_lies` in `barks.json`).
 - **Come si usa:** dopo aver rigenerato un albero, `python3 tools/blender/trees/root_feet.py assets/art/3d/environments/trees <modello>`. Si può ripetere: toglie quello che aveva messo. I tre livelli prendono le radici dal modello vicino, quindi non si spostano.
-- **Misurato:** da 900 a 3.300 triangoli in più da vicino, da 150 a 1.200 a media distanza, circa 100 da lontano; +3 MB di file in tutto, nessuna texture.
+- **Misurato:** da 900 a 3.300 triangoli in più da vicino, da 150 a 1.200 a media distanza, circa 100 da lontano; con i rami pendenti +4 MB di file in tutto, nessuna texture.
 - **Limiti:** le radici seguono la pendenza media sotto l'albero (fino a circa 37 gradi), non ogni gobba. Sull'orlo di una rupe, su terrazze e moli il piede resta in piano.
 - **Scartate per strada:** colletti larghi quanto il tronco sui rami grossi (gradino), radici che partono sopra la svasatura (sembrano appoggiate), terra su tutta la radice (sparisce la corteccia), radici più profonde verso la punta per non restare sospese sui pendii (a valle si vedevano pareti di terra).
 

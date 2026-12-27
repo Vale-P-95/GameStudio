@@ -76,7 +76,7 @@ varying vec3 v_up;
 varying float v_deep;
 
 void vertex() {
-	v_deep = own_shape.w == 0.0 ? 0.0 : smoothstep(crown_from, crown_from + 0.12, VERTEX.y / abs(own_shape.w));
+	v_deep = own_shape.w == 0.0 ? 0.0 : smoothstep(crown_from, crown_from + 0.14, VERTEX.y / abs(own_shape.w));
 	VERTEX = own_figure(VERTEX, MODEL_MATRIX);
 	VERTEX *= far_shown(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
