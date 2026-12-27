@@ -16,25 +16,25 @@ const TEST_LANDS: Array[Array] = [
 	[
 		"UI.TRAVEL.LAND.CEDAR_DEEP",
 		"res://src/levels/cedar_deep/cedar_deep_world.tscn",
-		Vector2(-26, 405),
+		Vector2(-25.5, 404),
 		-12.0,
 	],
 	[
 		"UI.TRAVEL.LAND.HOLLOW_PLAINS",
 		"res://src/levels/hollow_plains/hollow_plains_world.tscn",
-		Vector2(-318, 80),
+		Vector2(-317.5, 81),
 		-96.0,
 	],
 	[
 		"UI.TRAVEL.LAND.NARROWS",
 		"res://src/levels/narrows/narrows_world.tscn",
-		Vector2(36, 6),
+		Vector2(35.5, 7),
 		-11.0,
 	],
 	[
 		"UI.TRAVEL.LAND.EIGHT_VALES",
 		"res://src/levels/eight_vales/eight_vales_world.tscn",
-		Vector2(8, 3),
+		Vector2(9, 1.2),
 		-2.0,
 	],
 	[

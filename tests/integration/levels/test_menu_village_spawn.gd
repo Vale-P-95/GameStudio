@@ -17,7 +17,10 @@ func test_wren_arrives_on_open_ground_in_every_village() -> void:
 func _arrive(path: String, spot: Vector2, view: float) -> void:
 	var level := PlayKit.open_land(get_tree(), path, spot, view)
 	var player := level.get("player") as Player
-	await PhysicsTicks.run(self, SETTLE_TICKS)
+	# A villager may greet her on arrival and hold the game: the test lets it run on.
+	for tick in SETTLE_TICKS:
+		get_tree().paused = false
+		await get_tree().physics_frame
 	var at := player.global_position
 	var drift := Vector2(at.x, at.z).distance_to(spot)
 	var fine := (
