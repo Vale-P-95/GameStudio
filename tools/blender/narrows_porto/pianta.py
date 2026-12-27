@@ -307,6 +307,9 @@ def costruisci(uscita, viste=True):
         for y0 in (3.0, 4.8):
             scatola("muro scala della torre", x0, x1, y0, y0 + 0.2, BANCHINA, cima, "muro")
 
+    # fra la rimessa e la rupe resta un metro vuoto: un muro pieno lo chiude, trovato camminando sul PC
+    scatola("muro accanto alla rimessa", 39.0, 40.2, 10.0, 10.5, -1.5, 6.3, "muro")
+
     # parapetti dove si cade
     for a in [(0, 9.5, 9.6, 10.0, BANCHINA), (5, 24, 17.6, 18.0, TERRAZZA), (5, 5.4, 18, 33, TERRAZZA), (27.0, 30, 22.6, 23.04, TERRAZZA),
               (29.5, 30, 23.04, 36.7, TERRAZZA), (5, 27, 33, 33.4, VELERIA), (30.6, 31, 36.7, 42, VELERIA),

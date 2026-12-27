@@ -275,6 +275,7 @@
 {"nome": "muro scala della torre", "materiale": "muro", "scatola": [-0.1, 3.5, -5.0, 1.7, 5.6, -4.8]}, 
 {"nome": "muro scala della torre", "materiale": "muro", "scatola": [-1.6, 3.5, -3.2, -0.1, 6.6, -3.0]}, 
 {"nome": "muro scala della torre", "materiale": "muro", "scatola": [-1.6, 3.5, -5.0, -0.1, 6.6, -4.8]}, 
+{"nome": "muro accanto alla rimessa", "materiale": "muro", "scatola": [39.0, -1.5, -10.5, 40.2, 6.3, -10.0]}, 
 {"nome": "parapetto", "materiale": "muro", "scatola": [0.0, 3.5, -10.0, 9.5, 4.5, -9.6]}, 
 {"nome": "ferma al parapetto", "scatola": [0.0, 4.5, -10.0, 9.5, 4.8, -9.6]}, 
 {"nome": "parapetto", "materiale": "muro", "scatola": [5.0, 10.5, -18.0, 24.0, 11.5, -17.6]}, 
