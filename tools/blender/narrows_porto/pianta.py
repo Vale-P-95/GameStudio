@@ -22,7 +22,7 @@ EDIFICI = {
     "Casa 2": (13.6, 21.0, 25.6, 32.6, TERRAZZA, 16.8, 19.4, "x"),
     "Casa 3": (21.6, 26.4, 25.6, 32.6, TERRAZZA, 14.8, 17.0, "x"),
     "Veleria": (10.0, 24.0, 36.0, 42.0, VELERIA, 20.4, 22.6, "x"),
-    "Locanda": (11.0, 25.0, 55.0, 63.0, LOCANDA, 28.5, 32.5, "x"),
+    "Locanda": (11.0, 25.0, 55.0, 64.0, LOCANDA, 28.5, 32.5, "x"),
 }
 
 STANZA_CASA_2 = (13.95, 20.65, 26.1, 33.6)  # dentro i muri: x0, x1, y0, y1; il fondo è scavato sotto il piano della veleria
@@ -30,6 +30,14 @@ FONDO_RIMESSA = 18.35  # faccia interna del muro di fondo, scavato nella rupe; l
 BOTOLA_SALE = (17.56, 18.76, 14.3, 15.5)  # fra la loggia e il deposito del sale
 FONDO_LOGGIA = 17.4  # scavato sotto la terrazza delle reti
 PORTE = {"Casa 2": (1.46, 2.54)}  # larghezza e altezza nel muro: col telaio di legno resta un passaggio di 1,30 x 2,45; le altre porte sono 1,2 x 2,2
+SPALLA_CASA = 0.42  # quanto della spalla della porta è della stanza: il muro di fuori fa il resto
+SOPPALCO = LOCANDA + 3.52  # il piano dei letti della locanda: sotto la trave di bordo restano 3,20 m
+VANO_LOCANDA = (17.22, 18.78, LOCANDA - 0.03, LOCANDA + 2.59)  # col telaio un passaggio di 1,40 x 2,50, a due ante
+FINESTRE_LOCANDA = {  # x0, x1, z0, z1 sulla facciata; y0, y1, z0, z1 a ponente
+    "basse": ((12.9, 14.1, LOCANDA + 0.95, LOCANDA + 2.2), (15.15, 16.25, LOCANDA + 0.95, LOCANDA + 2.2), (20.4, 21.9, LOCANDA + 0.95, LOCANDA + 2.2)),
+    "alte": ((15.4, 16.5, LOCANDA + 3.75, LOCANDA + 4.95), (20.6, 21.7, LOCANDA + 3.75, LOCANDA + 4.95)),
+    "ovest": ((55.75, 56.75, LOCANDA + 0.95, LOCANDA + 2.2), (59.0, 60.2, LOCANDA + 4.25, LOCANDA + 5.2)),
+}
 
 # nome: (x0, x1, y0, y1, quota)
 PIANI = {
@@ -57,6 +65,7 @@ SCALE = {
     "Alta, prima rampa": (28.25, 42.0, VELERIA, "y", 2.5, 17, 3.0, 0.28),
     "Alta, seconda rampa": (28.25, 47.98, 20.0, "y", 2.5, 17, 3.0, 0.28),
     "Scala della torre": (1.7, 4.0, BANCHINA, "-x", 1.6, 12, 2.1, 0.30),
+    "Scala della locanda": (19.66, 62.70, LOCANDA, "-x", 1.28, 18, 3.52, 0.28),
     "Gradini della gru": (2.95, 3.4, BANCHINA, "x", 1.2, 8, 1.4, 0.28),
 }
 
@@ -93,9 +102,19 @@ ARCO = (-30.0, -8.0, 40.0, 66.0)
 
 # oggetti con uno scopo: (nome, x0, x1, y0, y1, quota, altezza, a cosa serve)
 OGGETTI = [
-    ("Banco del pesce", 10.3, 11.1, 11.2, 15.8, BANCHINA, 0.9, "pulire il pesce"),
-    ("Banco del pesce", 21.9, 22.7, 11.2, 14.6, BANCHINA, 0.9, "pulire il pesce"),
-    ("Botti del sale", 14.0, 17.4, 15.7, 16.4, BANCHINA, 1.0, "salare il pesce"),
+    ("loggia banco della pulitura", 10.0, 10.88, 11.35, 16.05, BANCHINA, 0.93, "pulire il pesce"),
+    ("loggia banco della vendita", 22.1, 23.0, 11.35, 14.95, BANCHINA, 0.93, "pesare e vendere"),
+    ("loggia sorgente", 15.5, 17.5, 16.52, 17.4, BANCHINA, 0.75, "acqua dolce per lavare"),
+    ("loggia vasca del sale", 17.72, 19.36, 16.62, 17.4, BANCHINA, 0.78, "salare il pesce"),
+    ("loggia vasca del sale", 20.28, 21.52, 16.62, 17.4, BANCHINA, 0.78, "salare il pesce"),
+    ("loggia botti", 21.72, 22.94, 16.68, 17.32, BANCHINA, 0.84, "portare via il pesce salato"),
+    ("loggia tonni", 13.6, 15.4, 16.72, 17.4, BANCHINA, 2.2, "frollare i tonni"),
+    ("loggia lesena", 12.93, 13.43, 10.6, 10.88, BANCHINA, 2.0, "reggere gli archi"),
+    ("loggia lesena", 12.93, 13.43, 17.12, 17.4, BANCHINA, 2.0, "reggere gli archi"),
+    ("loggia lesena", 16.25, 16.75, 10.6, 10.88, BANCHINA, 2.0, "reggere gli archi"),
+    ("loggia lesena", 16.25, 16.75, 17.12, 17.4, BANCHINA, 2.0, "reggere gli archi"),
+    ("loggia lesena", 19.57, 20.07, 10.6, 10.88, BANCHINA, 2.0, "reggere gli archi"),
+    ("loggia lesena", 19.57, 20.07, 17.12, 17.4, BANCHINA, 2.0, "reggere gli archi"),
     ("Ceste della gru", 9.6, 10.4, 0.7, 1.5, BANCHINA, 0.6, "carico da sollevare"),
     # dentro la rimessa: gli stessi ingombri di rimessa_interno.py; lo scafo è in tre pezzi, stretto a prua e a poppa
     ("Barca in costruzione", 34.42, 36.18, 12, 14.6, BANCHINA, 1.6, "lavoro del carpentiere"),
@@ -132,7 +151,9 @@ PERCORSI = {
     "Alla torre": (False, BANCHINA, [(2.8, 7.0), (2.4, 4.0), (-1.3, 4.0)]),
     "Alla gru": (False, BANCHINA, [(2.4, 6.4), (2.5, 3.4), (4.6, 3.4)]),
     "Dentro la casa": (False, TERRAZZA, [(17.3, 24.35), (17.3, 30.6)]),
-    "Dentro la locanda": (False, LOCANDA, [(18.0, 53.0), (18.0, 58.8), (14.6, 58.8)]),
+    "Dentro la locanda": (False, LOCANDA, [(18.0, 53.0), (18.0, 57.9), (15.4, 59.4), (15.4, 61.3), (20.5, 61.3), (20.3, 62.7), (14.3, 62.7), (14.3, 58.0)]),
+    "Attorno alla tavola della locanda": (False, LOCANDA, [(18.0, 57.9), (22.5, 57.7), (22.4, 61.1), (18.4, 61.1)]),
+    "Dietro il banco della locanda": (False, LOCANDA, [(15.4, 59.0), (15.4, 61.4), (13.24, 61.4), (13.24, 56.3)]),
     "Ponte di corda": (False, LOCANDA, [(2.0, 52.0), (-14.0, 52.0)]),
 }
 MINIMO = {True: 2.0, False: 1.2}
@@ -147,11 +168,18 @@ INTERNI = {
         ("casa sgabello", 19.3, 19.6, 27.0, 27.3, 0.43), ("casa sgabello", 19.93, 20.23, 26.85, 27.15, 0.43),
         ("casa sgabello", 18.62, 18.92, 32.4, 32.7, 0.38), ("casa pietra dell'acqua", 20.12, 20.65, 28.83, 29.89, 1.0),
         ("casa culla", 18.1, 18.6, 30.3, 31.2, 1.2), ("casa cesta", 14.22, 14.66, 26.8, 27.24, 0.3)]),
-    "Locanda": (3.4, [
-        ("focolare", 23.1, 24.5, 57.6, 60.0, 3.4), ("bancone", 14.4, 18.4, 60.6, 61.3, 1.05),
-        ("botti", 14.4, 18.4, 61.9, 62.5, 1.4), ("tavolo", 11.8, 13.0, 56.6, 58.6, 0.8),
-        ("tavolo", 20.9, 21.9, 60.2, 62.0, 0.8), ("tavolo", 20.9, 21.9, 56.4, 58.2, 0.8),
-        ("scala", 11.5, 12.6, 59.6, 62.5, 2.2)]),
+    "Locanda": (None, [  # la sala sale fino al tetto
+        ("locanda pedana del camino", 23.1, 24.5, 57.83, 61.17, 0.32), ("locanda spalla del camino", 23.45, 24.5, 57.95, 58.39, 5.0),
+        ("locanda spalla del camino", 23.45, 24.5, 60.61, 61.05, 5.0), ("locanda fuoco", 23.6, 24.5, 58.39, 60.61, 0.9),
+        ("locanda banco", 13.87, 14.75, 57.17, 60.73, 1.08), ("locanda botti", 11.5, 12.62, 56.95, 60.8, 1.35),
+        ("locanda mensole", 11.5, 11.82, 56.95, 61.05, 2.6), ("locanda pilastro", 14.77, 15.03, 59.37, 59.63, 3.2),
+        ("locanda tavola lunga", 19.5, 21.7, 59.04, 59.96, 0.78), ("locanda panca", 19.58, 21.62, 58.46, 58.78, 0.45),
+        ("locanda panca", 19.58, 21.62, 60.22, 60.54, 0.45), ("locanda tavolo tondo", 15.33, 16.17, 56.13, 56.97, 0.77),
+        ("locanda sgabello", 14.95, 15.29, 56.55, 56.89, 0.45), ("locanda sgabello", 15.85, 16.19, 57.01, 57.35, 0.45),
+        ("locanda tavolo d'angolo", 21.55, 23.05, 62.25, 62.92, 0.76), ("locanda cassapanca", 21.35, 23.25, 63.05, 63.5, 1.12),
+        ("locanda sgabello", 21.78, 22.12, 61.71, 62.05, 0.44), ("locanda sgabello", 22.55, 22.89, 61.75, 62.09, 0.44),
+        ("locanda panca alta", 23.86, 24.5, 55.86, 57.5, 1.75), ("locanda legna", 23.7, 24.5, 61.3, 63.1, 0.86),
+        ("locanda remi", 20.28, 21.24, 63.27, 63.5, 3.1), ("locanda dispensa", 14.99, 16.55, 62.13, 63.5, 2.04)]),
 }
 
 
@@ -227,6 +255,13 @@ def costruisci(uscita, viste=True):
                 scatola(nome, u0, u1, v0, v1, -1.5, z, "piano")
             scatola("Casa 2 pavimento", a, b, c, STANZA_CASA_2[3], -1.5, z, "piano")
             continue
+        if nome == "Piano della locanda":  # sotto la sala è un pezzo a sé, come in Casa 2
+            u = 0.44
+            a, b, c, d = (EDIFICI["Locanda"][i] + v for i, v in enumerate((u, -u, u, -u)))
+            for u0, u1, v0, v1 in ((x0, x1, y0, c), (x0, x1, d, y1), (x0, a, c, d), (b, x1, c, d)):
+                scatola(nome, u0, u1, v0, v1, -1.5, z, "roccia")
+            scatola("Locanda pavimento", a, b, c, d, -1.5, z, "piano")
+            continue
         if nome == "Piano della veleria":  # il fondo di Casa 2 entra nella terra sotto il piano
             a, b, _, d = STANZA_CASA_2
             a, b, d = a - 0.2, b + 0.2, d + 0.2  # dietro le pietre vere, che non sono in piano
@@ -272,6 +307,10 @@ def costruisci(uscita, viste=True):
             c = (x0 + x1) / 2
             v = [(x0, y0, gronda), (x1, y0, gronda), (x1, y1, gronda), (x0, y1, gronda), (c, y0, colmo), (c, y1, colmo)]
             f = [(0, 4, 5, 3), (1, 2, 5, 4), (0, 1, 4), (2, 3, 5), (3, 2, 1, 0)]
+        if nome == "Locanda":  # dentro si vede il tetto: sotto resta solo la sporgenza
+            a, b, g, d = x0 + s + 0.3, x1 - s - 0.3, y0 + s + 0.3, y1 - s - 0.3
+            v += [(a, g, gronda), (b, g, gronda), (b, d, gronda), (a, d, gronda)]
+            f = f[:-1] + [(1, 0, 6, 7), (2, 1, 7, 8), (3, 2, 8, 9), (0, 3, 9, 6)]
         maglia(nome + " tetto", v, f, "tetto")
 
     def fronte_ad_archi(nome, x0, x1, y, z, luci, larga, alta, cima):
@@ -282,12 +321,46 @@ def costruisci(uscita, viste=True):
             x += pila + larga
         scatola(nome, x0, x1, y, y + 0.6, z + alta, cima, "muro")
 
+    def bucato(nome, asse, a, b, u0, u1, z0, z1, buchi):
+        """Un muro fra `a` e `b` di spessore, lungo da u0 a u1, con le aperture già tagliate."""
+        tu, tz = (sorted({p, q, *[v for h in buchi for v in h[i:i + 2]]}) for p, q, i in ((u0, u1, 0), (z0, z1, 2)))
+        for c, d in zip(tu[:-1], tu[1:]):
+            fila = [(e, f) for e, f in zip(tz[:-1], tz[1:]) if not any(h[0] < (c + d) / 2 < h[1] and h[2] < (e + f) / 2 < h[3] for h in buchi)]
+            uniti = []
+            for e, f in fila:
+                if uniti and uniti[-1][1] == e:
+                    uniti[-1] = (uniti[-1][0], f)
+                else:
+                    uniti.append((e, f))
+            for e, f in uniti:
+                scatola(nome, *((c, d, a, b) if asse == "x" else (a, b, c, d)), e, f, "muro")
+
+    def muri_della_locanda(nome, x0, x1, y0, y1, z, gronda):
+        m = 0.44  # dietro l'intonaco e le pietre vere, che non sono in piano
+        porta = (*VANO_LOCANDA[:2], z, VANO_LOCANDA[3])
+        bucato(nome, "x", y0, y0 + m, x0, x1, z, gronda, [porta, *FINESTRE_LOCANDA["basse"], *FINESTRE_LOCANDA["alte"]])
+        bucato(nome, "y", x0, x0 + m, y0 + m, y1 - m, z, gronda, FINESTRE_LOCANDA["ovest"])
+        bucato(nome, "x", y1 - m, y1, x0, x1, z, gronda, [])
+        bucato(nome, "y", x1 - m, x1, y0 + m, y1 - m, z, gronda, [])
+        q, orlo = SOPPALCO, 14.9
+        scatola("locanda soppalco", x0 + 0.5, orlo + 0.10, y0 + 0.5, y1 - 0.5, q - 0.32, q, "legno")
+        scatola("locanda balaustra", orlo - 0.06, orlo + 0.06, y0 + 0.5, 62.06, q, q + 1.02, "legno")
+        for y in (55.75, 57.65, 59.55):
+            scatola("locanda letto", 11.54, 13.47, y, y + 0.95, q, q + 0.5, "legno")
+            scatola("locanda baule", 11.59, 12.01, y + 1.12, y + 1.78, q, q + 0.38, "legno")
+        for i in range(17):  # il corrimano sul fianco aperto
+            x = 19.66 - i * 0.28
+            h = z + (i + 1) * 3.52 / 18
+            scatola("locanda corrimano", x - 0.28, x, 62.06, 62.13, h, h + 0.95, "legno")
+        for a, *b, h in INTERNI[nome][1]:
+            scatola(a, *b, z, z + h, "legno")
+
     for nome, (x0, x1, y0, y1, z, gronda, colmo, asse) in EDIFICI.items():
         tetto(nome, x0, x1, y0, y1, gronda, colmo, asse)
         if nome in ("Loggia del pesce", "Rimessa delle barche"):
             archi = (4, 2.6, 2.7) if nome.startswith("Loggia") else (2, 4.0, 3.4)
             fronte_ad_archi(nome, x0, x1, y0, z, *archi, gronda)
-            f = FONDO_RIMESSA if nome.startswith("Rimessa") else y1 - 0.5
+            f = FONDO_RIMESSA if nome.startswith("Rimessa") else FONDO_LOGGIA
             scatola(nome, x0, x1, f, f + 0.5, z, gronda, "muro")
             scatola(nome, x0, x0 + 0.5, y0 + 0.6, f, z, gronda, "muro")
             scatola(nome, x1 - 0.5, x1, y0 + 0.6, f, z, gronda, "muro")
@@ -295,6 +368,8 @@ def costruisci(uscita, viste=True):
             if nome.startswith("Loggia"):
                 scatola(nome + " deposito", x0 + 0.5, x1 - 0.5, y0 + 0.6, y1 - 0.5, SALE - 0.3, SALE, "legno")
                 scatola("porta del sale", x1 - 0.02, x1 + 0.06, 15.75, 16.95, SALE, SALE + 2.2, "legno")
+        elif nome == "Locanda":
+            muri_della_locanda(nome, x0, x1, y0, y1, z, gronda)
         elif nome in INTERNI:
             soffitto, arredi = INTERNI[nome]
             c, m = (x0 + x1) / 2, 0.5
@@ -338,7 +413,10 @@ def costruisci(uscita, viste=True):
     scatola("muro scala ovest", 23.5, 24.0, 17.0, 23.04, SALE, TERRAZZA + 1.0, "muro")
     for y0, y1, cima in muro_scala_est():  # terra a gradoni, sempre più bassa del muro che la tiene
         if y1 > 18.0:
-            scatola("riempimento", 27.5, 30, max(y0, 18.0), y1, -1.5, min(cima - 0.3, TERRAZZA), "roccia")
+            sotto, rimessa = max(y0, 18.0), FONDO_RIMESSA + 0.5  # accanto alla rimessa si ferma al suo muro
+            for a, b, x in ((sotto, min(y1, rimessa), 29.0), (max(sotto, rimessa), y1, 30)):
+                if b > a:
+                    scatola("riempimento", 27.5, x, a, b, -1.5, min(cima - 0.3, TERRAZZA), "roccia")
 
     # fessure e vuoti accanto alle scale, trovati camminando in Godot
     scatola("muro scala ovest", 23.5, 24.0, 10.8, 15.56, -1.4, SALE + 1.0, "muro")

@@ -79,6 +79,26 @@ uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
 // How much wider the disc of a land with a great moon covers (area, 1 = the common moon).
 uniform float moon_size : hint_range(1.0, 16.0) = 1.0;
 uniform float star_density : hint_range(0.0, 0.1) = 0.032;
+// A land that asks for it gets, under an overcast sky, low layers with dark bellies and no sun
+// through them, in place of the even ceiling.
+uniform float stratus : hint_range(0.0, 1.0) = 0.0;
+// The mist a land stands in, seen against the sky: thick on the horizon, thin overhead.
+uniform float mist_veil : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 mist_color : source_color = vec3(0.7, 0.72, 0.73);
+// With the sun low only the sky about it burns: `sky_horizon_color` stands there, this one on the
+// far side. At 0 the horizon has one colour all around.
+uniform float far_side : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 far_side_color : source_color = vec3(0.66, 0.74, 0.79);
+
+// The horizon in the direction of `dir`.
+vec3 horizon_at(vec3 dir, vec3 sun_dir) {
+	if (far_side <= 0.0) {
+		return sky_horizon_color;
+	}
+	float toward = dot(normalize(dir.xz + vec2(1e-5)), normalize(sun_dir.xz + vec2(1e-5)));
+	float warm = smoothstep(-0.25, 1.0, toward);
+	return mix(sky_horizon_color, far_side_color, far_side * (1.0 - warm * warm));
+}
 
 // `wind` is the direction on the ground. Minus: the pattern then travels downwind.
 float cloud_density(vec2 uv, vec2 wind, float t) {
@@ -104,6 +124,42 @@ float cirrus(vec2 uv, vec2 wind, float t) {
 	float fine = texture(cloud_noise, along * vec2(3.0, 19.0) + vec2(broad * 0.12, 0.0)).r;
 	float body = smoothstep(0.62 - cloud_coverage * 0.5, 1.02 - cloud_coverage * 0.35, patch_of * 0.6 + broad * 0.4);
 	return body * (0.35 + 0.65 * smoothstep(0.25, 0.75, fine * 0.65 + broad * 0.35));
+}
+
+// How thick the low clouds are over one point of their base: heaps joined in banks, their edges torn.
+// `coarse` 1 leaves the rags out, for the samples that only look for light.
+float heaps(vec2 at, vec2 wind, float t, float coarse) {
+	at -= wind * cloud_speed * t * 6.0;
+	vec4 broad = texture(cloud_noise, at * 0.075 + cloud_place);
+	float bank = texture(cloud_noise, at * 0.03 + 0.61).r;
+	float heap = texture(cloud_noise, at * 0.21 + vec2(broad.r, bank) * 0.22).r;
+	float body = bank * 0.42 + broad.r * 0.36 + heap * 0.22;
+	if (coarse < 1.0) {
+		// Round heads: noise folded on itself.
+		float fold = abs(texture(cloud_noise, at * 0.37 + heap * 0.18).r * 2.0 - 1.0);
+		body += (0.32 - fold) * 0.11;
+	}
+	return smoothstep(0.38, 0.6, body);
+}
+
+// The overcast sky in one direction: a pale ceiling, and under it low banks with a body: bright
+// where they face the light above, dark under the belly.
+vec3 lowering(vec3 dir, vec3 sun_dir, vec2 wind, float t) {
+	// A curved ceiling: near the horizon the clouds crowd without being drawn into lines.
+	float high = max(dir.y, 0.0);
+	vec2 at = dir.xz * (2.0 / (high + sqrt(high * high + 0.2)));
+	float thick = heaps(at, wind, t, 0.0);
+	// Farther along the ground is lower in the picture: thicker behind than before, it is the crown.
+	float beyond = heaps(at * 1.10, wind, t, 1.0);
+	float before = heaps(at * 0.90, wind, t, 1.0);
+	float lit = clamp(0.5 + (beyond - before) * 1.5, 0.0, 1.0);
+	vec3 pale = mix(cloud_light_color, sky_horizon_color, 0.3);
+	vec3 belly = cloud_shade_color * 0.72;
+	vec3 body = mix(belly, cloud_light_color, smoothstep(0.1, 1.0, lit) * mix(1.0, 0.55, thick));
+	vec3 colour = mix(pale, body, thick * 0.9);
+	// The sun is only a broad paler place, never a disc.
+	colour *= 1.0 + 0.14 * pow(max(dot(dir, sun_dir), 0.0), 5.0);
+	return mix(colour, sky_horizon_color, exp(-high * 9.0) * 0.8);
 }
 
 // One painted star per cell of the sky dome, a few of them brighter and twinkling.
@@ -139,6 +195,7 @@ vec4 drifting(vec3 dir, vec3 sun_dir, float t) {
 	// The shade of a cloud holds the blue of the sky over it, its light the colour of the sun.
 	vec3 shade = mix(cloud_shade_color, sky_top_color, 0.22);
 	vec3 half_light = mix(cloud_shade_color, cloud_light_color, 0.62);
+	vec3 low_sky = horizon_at(dir, sun_dir);
 	vec4 sum = vec4(0.0);
 	for (int i = 0; i < cloud_count; i++) {
 		vec4 at = cloud_at[i];
@@ -184,7 +241,7 @@ vec4 drifting(vec3 dir, vec3 sun_dir, float t) {
 		colour = mix(colour, cloud_light_color, rim * 0.6) * cloud_gain;
 		colour += sun_glow_color * near_sun * (0.10 + 0.7 * rim);
 		// The air lies thicker in front of what stands low and far.
-		colour = mix(colour, sky_horizon_color, clamp(state.y + 0.45 * exp(-climb * 11.0), 0.0, 1.0));
+		colour = mix(colour, low_sky, clamp(state.y + 0.45 * exp(-climb * 11.0), 0.0, 1.0));
 		sum += vec4(colour, 1.0) * (cover * (1.0 - sum.a));
 		if (sum.a > 0.985) {
 			break;
@@ -230,11 +287,12 @@ vec4 far_range(vec3 dir, vec3 sun_dir, float closed) {
 	float foot = range_mist * (1.0 - smoothstep(0.0, range_mist_top, climb)) * smoothstep(0.05, 0.4, paint.a);
 	float glow = max(dot(dir, sun_dir), 0.0);
 	// Far things take the colour of the sky they stand against, a little paler.
-	vec3 air = mix(sky_horizon_color, sky_top_color, 0.88 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
+	vec3 low_sky = horizon_at(dir, sun_dir);
+	vec3 air = mix(low_sky, sky_top_color, 0.88 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
 	// The mist is the land's own: rank after rank it gives way to the sky, and by night it thins.
 	float own = range_haze * (1.0 - 0.7 * paint.a) * (1.0 - night_amount);
 	colour = mix(colour, mix(air, haze_color, own), thick);
-	colour = mix(colour, mix(sky_horizon_color, haze_color, own), foot);
+	colour = mix(colour, mix(low_sky, haze_color, own), foot);
 	// Under the horizon it sinks in the haze of the ground.
 	float cover = seen.a * smoothstep(RANGE_LOW, RANGE_LOW + 0.4, climb);
 	return vec4(colour * cover, cover);
@@ -261,7 +319,7 @@ void sky() {
 	vec3 dx = dFdx(dir);
 	vec3 dy = dFdy(dir);
 	float up = clamp(dir.y, 0.0, 1.0);
-	vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
+	vec3 col = mix(horizon_at(dir, LIGHT0_DIRECTION), sky_top_color, pow(up, horizon_curve));
 	col = mix(col, ground_color, smoothstep(0.0, -ground_drop, dir.y));
 
 	if (dir.y > 0.0 && night_amount > 0.0) {
@@ -270,9 +328,11 @@ void sky() {
 	}
 
 	float veil = 0.0;
+	// How much of sun and rays low layers and mist put out.
+	float hidden = max(stratus * smoothstep(0.62, 0.85, cloud_coverage), mist_veil);
 	vec3 sun_dir = LIGHT0_DIRECTION;
 	float sun_dot = max(dot(dir, sun_dir), 0.0);
-	float halo = pow(sun_dot, mix(64.0, 2.0, sun_glow_size)) * sun_glow_strength;
+	float halo = pow(sun_dot, mix(64.0, 2.0, sun_glow_size)) * sun_glow_strength * (1.0 - hidden);
 	if (LIGHT0_ENABLED) {
 		col += sun_glow_color * halo;
 	}
@@ -302,6 +362,9 @@ void sky() {
 			vec3 cloud = mix(cloud_shade_color, cloud_light_color, lit);
 			cloud += sun_glow_color * halo * 0.35;
 			col = mix(col, cloud, d * cloud_opacity * smoothstep(0.0, 0.12, dir.y) * closed);
+			if (stratus > 0.0) {
+				col = mix(col, lowering(dir, sun_dir, wind, t), stratus * closed);
+			}
 		}
 		vec4 bank = drifting(dir, sun_dir, t) * cloud_body * (1.0 - closed);
 		col = col * (1.0 - bank.a) + bank.rgb;
@@ -313,7 +376,7 @@ void sky() {
 		veil = max(veil, land.a * 1.18);
 	}
 	// Beyond some 37 degrees nothing of what follows is left to see.
-	if (LIGHT0_ENABLED && dir.y > -0.02 && sun_dot > 0.8) {
+	if (LIGHT0_ENABLED && dir.y > -0.02 && sun_dot > 0.8 && hidden < 1.0) {
 		vec3 side = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.001)));
 		vec3 lift = cross(side, sun_dir);
 		vec2 off = vec2(dot(dir, side), dot(dir, lift));
@@ -337,14 +400,17 @@ void sky() {
 			// A large one wears a soft halo.
 			col += vec3(0.42, 0.55, 0.85) * pow(sun_dot, 120.0) * 0.28 * night_amount;
 		}
-		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35) * (1.0 - veil * 0.85));
+		col = mix(col, disc_color, disc * (1.0 - cloud_coverage * 0.35) * (1.0 - veil * 0.85) * (1.0 - hidden));
 		// A soft corona and a few uneven rays, so the sun reads as light and not as a coin.
 		float day = 1.0 - night_amount;
 		float angle = atan(off.y, off.x);
 		float rays = 0.5 + 0.5 * sin(angle * 11.0 + sin(angle * 5.0) * 2.0);
 		vec3 corona = fire * pow(round_dot, 1400.0) * 0.7;
 		corona += sun_glow_color * (pow(sun_dot, 180.0) * 0.22 + pow(sun_dot, 28.0) * rays * 0.14);
-		col += corona * day * (1.0 - veil * 0.7);
+		col += corona * day * (1.0 - veil * 0.7) * (1.0 - hidden);
+	}
+	if (mist_veil > 0.0) {
+		col = mix(col, mist_color, mist_veil * mix(0.72, 1.0, exp(-max(dir.y, 0.0) * 4.0)));
 	}
 	COLOR = col;
 }

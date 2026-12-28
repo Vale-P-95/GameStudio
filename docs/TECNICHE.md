@@ -46,18 +46,18 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
 | [Acqua e riva](#acqua-e-riva) | 16 | 8 | 5 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
-| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 10 | 8 | 1 |
-| [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
+| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
+| [Luce e ombre](#luce-e-ombre) | 37 | 8 | 19 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 24 | 9 | 4 |
-| [Piante](#piante) | 14 | 6 | 1 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 22 | 1 |  |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 28 | 9 | 8 |
+| [Piante](#piante) | 15 | 6 | 2 |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 23 | 12 | 2 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 9 | 5 | 4 |
-| [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 14 |  |  |
+| [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
 
@@ -124,6 +124,8 @@ Schede complete: [tecniche/cielo.md](tecniche/cielo.md)
 | <a id="sfumature-senza-bande"></a>[Sfumature senza bande](tecniche/cielo.md#sfumature-senza-bande) | in gioco | Toglie le strisce nelle sfumature del cielo e della nebbia. |
 | <a id="sole-con-il-suo-vero-percorso"></a>[Sole con il suo vero percorso](tecniche/cielo.md#sole-con-il-suo-vero-percorso) | nel porto di prova | Il sole segue il percorso vero per latitudine e stagione, e al tramonto passa dentro l'arco. |
 | <a id="porto-sotto-un-cielo-vero"></a>[Porto sotto un cielo vero](tecniche/cielo.md#porto-sotto-un-cielo-vero) | strumento in uso | Illumina il porto con la foto di un cielo vero, per confrontarlo con il nostro. |
+| <a id="tempo-grigio-del-porto"></a>[Tempo grigio del porto](tecniche/cielo.md#tempo-grigio-del-porto) | nel porto di prova | Chiude il cielo del porto con nubi basse o con la foschia, e spegne sole e ombre nette. |
+| <a id="orizzonte-a-due-colori"></a>[Orizzonte a due colori](tecniche/cielo.md#orizzonte-a-due-colori) | nel porto di prova | Al tramonto accende solo il cielo attorno al sole e lascia azzurro quello dalla parte opposta. |
 
 ### Luce e ombre
 
@@ -164,6 +166,10 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="macchie-di-sole-sotto-le-chiome"></a>[Macchie di sole sotto le chiome](tecniche/luce.md#macchie-di-sole-sotto-le-chiome) | scartata | Disegnava a terra le macchie di sole che filtrano fra le foglie. |
 | <a id="ombre-che-si-allargano-con-la-distanza"></a>[Ombre che si allargano con la distanza](tecniche/luce.md#ombre-che-si-allargano-con-la-distanza) | scartata | Sfumava le ombre quanto più erano lontane da ciò che le fa. |
 | <a id="strati-di-luce-salvati-senza-schermo"></a>[Strati di luce salvati senza schermo](tecniche/luce.md#strati-di-luce-salvati-senza-schermo) | scartata | Salvava la luce delle stanze direttamente da Godot senza schermo. |
+| <a id="sole-che-entra-in-una-stanza-cotta-solo-dalle-sue-aperture"></a>[Sole che entra in una stanza cotta solo dalle sue aperture](tecniche/luce.md#sole-che-entra-in-una-stanza-cotta-solo-dalle-sue-aperture) | nel porto di prova | Dentro una stanza il sole batte solo dove passa davvero da una porta o da una finestra. |
+| <a id="candele-senza-lampade"></a>[Candele senza lampade](tecniche/luce.md#candele-senza-lampade) | nel porto di prova | Le candele accese illuminano la stanza senza aggiungere una sola luce in tempo reale. |
+| <a id="riflessi-del-mare-sulle-volte"></a>[Riflessi del mare sulle volte](tecniche/luce.md#riflessi-del-mare-sulle-volte) | nel porto di prova | La luce del sole rimbalzata dal mare corre sui soffitti delle stanze aperte sull'acqua. |
+| <a id="pulizia-della-luce-calcolata-nei-punti"></a>[Pulizia della luce calcolata nei punti](tecniche/luce.md#pulizia-della-luce-calcolata-nei-punti) | strumento in uso | Toglie puntini e macchie dalla luce calcolata in Blender, senza ricalcolarla. |
 
 ### Nebbia, fumo e raggi
 
@@ -185,7 +191,11 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | Tecnica | Stato | Che cosa fa |
 |---|---|---|
 | <a id="grotta-nella-roccia-scolpita-dentro-una-terra-allaperto"></a>[Grotta nella roccia scolpita, dentro una terra all'aperto](tecniche/superfici.md#grotta-nella-roccia-scolpita-dentro-una-terra-allaperto) | in gioco | Una grotta con la volta, scolpita nella roccia, in cui si entra a piedi dalla terra all'aperto. |
+| <a id="scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto"></a>[Scogli e pietrame da scansioni portati al colore del porto](tecniche/superfici.md#scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto) | nel porto di prova | Porta scansioni di scogli veri al colore del porto e li riveste con la stessa marea degli scogli. |
+| <a id="rupe-a-strati-in-un-pezzo-solo"></a>[Rupe a strati in un pezzo solo](tecniche/superfici.md#rupe-a-strati-in-un-pezzo-solo) | nel porto di prova | Trasforma i blocchi grigi di una rupe in una parete unica, con strati inclinati, fratture e cenge che continuano da un capo all'altro. |
+| <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
+| <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | nel porto di prova | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
 | <a id="atlante-con-volume-e-rocce-della-libreria"></a>[Atlante con volume e rocce della libreria](tecniche/superfici.md#atlante-con-volume-e-rocce-della-libreria) | in gioco | Fa sporgere pietre, tavole e tegole delle case e dà grana vera alle rocce, senza toccare i modelli. |
@@ -216,6 +226,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | Tecnica | Stato | Che cosa fa |
 |---|---|---|
 | <a id="radure-morbide-nella-semina"></a>[Radure morbide nella semina](tecniche/piante.md#radure-morbide-nella-semina) | in gioco | Apre una radura attorno a un luogo senza cancellare gli alberi vicini. |
+| <a id="piante-del-porto-muri-rupe-e-pini"></a>[Piante del porto: muri, rupe e pini](tecniche/piante.md#piante-del-porto-muri-rupe-e-pini) | nel porto di prova | Fa crescere dalle fughe del muro armeria, finocchio marino, felce e muschio, e in cima alle rupi festuca, ginestrone, erica e pini quasi dritti. |
 | <a id="aggiungere-un-luogo-senza-spostare-il-bosco"></a>[Aggiungere un luogo senza spostare il bosco](tecniche/piante.md#aggiungere-un-luogo-senza-spostare-il-bosco) | in gioco | Aggiunge un sentiero o un oggetto senza rimescolare il bosco già approvato. |
 | <a id="erba-meno-lavoro-per-ciò-che-non-si-vede"></a>[Erba: meno lavoro per ciò che non si vede](tecniche/piante.md#erba-meno-lavoro-per-ciò-che-non-si-vede) | in gioco | Non disegna i ciuffi d'erba che nessuno può vedere. |
 | <a id="cortecce-con-rilievo-inciso-nel-tronco"></a>[Cortecce con rilievo inciso nel tronco](tecniche/piante.md#cortecce-con-rilievo-inciso-nel-tronco) | in gioco | Incide le scanalature della corteccia nella forma del tronco, non solo nel disegno. |
@@ -258,6 +269,9 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="capelli-mossi-da-quattro-ossa"></a>[Capelli mossi da quattro ossa](tecniche/wren.md#capelli-mossi-da-quattro-ossa) | in prova | Muove i capelli con quattro ossa, lasciando ferme le radici. |
 | <a id="human-shaders-sul-volto-di-wren"></a>[Human Shaders sul volto di Wren](tecniche/wren.md#human-shaders-sul-volto-di-wren) | in prova | Materiali realistici per pelle, occhi e velo umido, presi da un progetto libero e adattati. |
 | <a id="confronto-con-ottica-lunga"></a>[Confronto con ottica lunga](tecniche/wren.md#confronto-con-ottica-lunga) | strumento in uso | Confronta volto e tavola con un'ottica che non deforma i lineamenti. |
+| <a id="wren-definitiva-in-godot-come-in-blender"></a>[Wren definitiva in Godot come in Blender](tecniche/wren.md#wren-definitiva-in-godot-come-in-blender) | in prova | Porta in Godot il volto, le mani e i vestiti approvati, quasi indistinguibili dal render di Blender. |
+| <a id="fascia-dombra-per-il-volto"></a>[Fascia d'ombra per il volto](tecniche/wren.md#fascia-dombra-per-il-volto) | in prova | Fa tornare sul viso le ombre di capelli, naso e mento senza perdere quelle dello sfondo. |
+| <a id="ombra-leggera-per-le-lanterne"></a>[Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Una copia di Wren di 27 mila triangoli che proietta soltanto l'ombra delle lanterne, al posto dei 302 mila del corpo intero. |
 
 ### Animazioni e contatto dei piedi
 
@@ -326,6 +340,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="precisione-di-calcolo-adattiva-vrs"></a>[Precisione di calcolo adattiva (VRS)](tecniche/fluidita.md#precisione-di-calcolo-adattiva-vrs) | scartata | Calcolava meno colori nelle zone piatte dell'immagine. |
 | <a id="altre-prove-di-alleggerimento"></a>[Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Quattro prove per disegnare meno: oggetti coperti, ombre più corte, celle più piccole, letture condivise. |
 | <a id="passare-a-godot-48-per-il-caricamento-delle-texture"></a>[Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Passare a una versione più nuova del motore per caricare le texture a pezzi. |
+| <a id="ombre-leggere-delle-stanze"></a>[Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine. |
 
 ### Telecamera
 
@@ -375,6 +390,7 @@ Schede complete: [tecniche/blender.md](tecniche/blender.md)
 | <a id="ritocco-economico-di-una-tavola"></a>[Ritocco economico di una tavola](tecniche/blender.md#ritocco-economico-di-una-tavola) | strumento in uso | Corregge solo un ritaglio della tavola con il modello economico. |
 | <a id="addon-e-strumenti-di-blender-non-adottati"></a>[Addon e strumenti di Blender non adottati](tecniche/blender.md#addon-e-strumenti-di-blender-non-adottati) | scartata | Elenco degli strumenti di Blender valutati e non adottati, con il motivo. |
 | <a id="tavola-illustrata-sfocata-come-disposizione"></a>[Tavola illustrata sfocata come disposizione](tecniche/blender.md#tavola-illustrata-sfocata-come-disposizione) | scartata | Usava la vecchia tavola sfocata per tenere le posizioni in un nuovo stile. |
+| <a id="controllo-di-una-stanza-prima-di-calcolarne-la-luce"></a>[Controllo di una stanza prima di calcolarne la luce](tecniche/blender.md#controllo-di-una-stanza-prima-di-calcolarne-la-luce) | strumento in uso | Trova da solo facce al rovescio, oggetti appesi al nulla, superfici stirate e fessure sul cielo. |
 
 ### Suono e musica
 

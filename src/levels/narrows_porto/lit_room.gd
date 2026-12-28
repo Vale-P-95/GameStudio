@@ -8,9 +8,21 @@ extends Node3D
 ## The light of the room fades into that of the quay in the thickness of its walls and floor (m).
 const AIR_EDGE := 0.35
 ## As many openings as the shader of the room looks at.
-const OPENINGS := 4
+const OPENINGS := 6
 ## What the room is drawn on, so that the lamps that stand for bounced light can leave it out.
 const ROOM_LAYER := 1 << 6
+## What throws the shadows of the room: only what shines inside it has to draw it. For the lights
+## outside, the front and the roof of the house already stand in the way.
+const SHAPE_LAYER := 1 << 11
+## Who comes into the room and throws a shadow by its fire: the harbour around is left out.
+const GUEST_LAYER := 1 << 12
+## The shape of the room the eye is in or near: there the sun and the open sky draw it too, or they
+## would reach a lamp or Wren through its walls. Of the other rooms nobody sees the difference.
+const NEAR_LAYER := 1 << 13
+## How near (m).
+const NEAR := 10.0
+## Higher than this over the floor, water has run off (m).
+const WET_FLOOR := 0.18
 const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
 const SURFACE := preload("res://src/levels/narrows_porto/room_surface.gdshader")
 const CLOTH := preload("res://src/levels/narrows_porto/room_cloth.gdshader")
@@ -60,6 +72,8 @@ const FIRE_AT_NOON := 0.4
 @export var direct := 2.6
 ## How much of the sun the sea throws up on the vaults, for a room open on the water.
 @export var sea_glints := 0.0
+## How much water lies on its floor, for a room that is washed all day.
+@export_range(0.0, 1.0) var wet := 0.0
 ## What of the sky, of the fire and of the sun reaches somebody in the middle of the room, on the
 ## average of its walls: the light of the layers is for the room alone, Wren gets hers from this.
 @export var share_of_sky := Vector3(0.040, 0.035, 0.031)
@@ -88,6 +102,7 @@ var _outdoors := 1.0
 ## 0 with the shutters of the night, 1 at noon.
 var _day := 1.0
 var _materials: Array[ShaderMaterial] = []
+var _shapes: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
@@ -111,6 +126,8 @@ func _ready() -> void:
 		for plain: MeshInstance3D in thrown.find_children("*", "MeshInstance3D", true, false):
 			plain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			plain.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			plain.layers = SHAPE_LAYER | NEAR_LAYER
+			_shapes.append(plain)
 	_air = ReflectionProbe.new()
 	_air.position = inside.get_center()
 	_air.size = inside.grow(AIR_EDGE).size
@@ -142,11 +159,19 @@ func _process(delta: float) -> void:
 		# Over the sea and high, it can only come in by an opening: the walls let nothing through.
 		_tell(&"sun_way", sun.global_basis.z if high > 0.0 else Vector3.ZERO)
 		_tell(&"room_sun", _vector(light) * sun_strength * enters(hour))
+		# From behind the front it could only come in by the cracks of the corners.
+		if sun.global_basis.z.z > 0.0:
+			sun.light_cull_mask |= ROOM_LAYER
+			sun.shadow_caster_mask |= SHAPE_LAYER
+		else:
+			sun.light_cull_mask &= ~ROOM_LAYER
+			sun.shadow_caster_mask &= ~SHAPE_LAYER
 	if fire != null:
 		fire.share = lerpf(1.0, FIRE_AT_NOON, _day)
 		_tell(&"room_fire", fire.glow() * fire_strength)
 		_tell(&"room_heart", fire.heart())
 		fire.eye = _eye
+	_show_shape()
 	_fill_air()
 	_shade_wren()
 	_shelter_wren()
@@ -187,6 +212,20 @@ func _tell(what: StringName, value: Variant) -> void:
 		material.set_shader_parameter(what, value)
 
 
+func _show_shape() -> void:
+	var camera := get_viewport().get_camera_3d()
+	var near := camera == null
+	if not near:
+		near = is_near(inside, global_transform.affine_inverse() * camera.global_position)
+	for plain in _shapes:
+		plain.layers = SHAPE_LAYER | (NEAR_LAYER if near else 0)
+
+
+## Whether an eye at `at` is in `room` or near it.
+static func is_near(room: AABB, at: Vector3) -> bool:
+	return room.grow(NEAR).has_point(at)
+
+
 ## The light that fills the room for all that is not part of it: Wren, her weapons, what she drops.
 ## It takes the place of the open sky, whose blue has no business in here at night.
 func _fill_air() -> void:
@@ -225,6 +264,8 @@ func _shelter_wren() -> void:
 		return
 	_outdoors = outdoors
 	for part: MeshInstance3D in _wren.find_children("*", "MeshInstance3D", true, false):
+		if part.name != PlainShadow.TWIN:
+			PlainShadow.give(part, GUEST_LAYER)
 		for i in part.get_surface_override_material_count():
 			_dim_shade(part.get_active_material(i) as ShaderMaterial, outdoors)
 		_dim_shade(part.material_override as ShaderMaterial, outdoors)
@@ -300,6 +341,8 @@ func _wear(worn: String) -> ShaderMaterial:
 	material.set_shader_parameter(&"through", look.through)
 	material.set_shader_parameter(&"flow", look.flow)
 	material.set_shader_parameter(&"sea_glints", sea_glints)
+	material.set_shader_parameter(&"wet", wet)
+	material.set_shader_parameter(&"wet_below", to_global(inside.position).y + WET_FLOOR)
 	var middles := PackedVector3Array()
 	for at in opening_at:
 		middles.append(global_transform * at)

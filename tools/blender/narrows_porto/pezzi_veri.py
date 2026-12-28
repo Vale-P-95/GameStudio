@@ -267,11 +267,19 @@ def arco(can, luce, imposta, freccia, profondo, posa, conci=11, alto=0.40, giunt
                tinta_pietra(can, chiara), dentro=0.35, muschio=muschio * can.a_caso(0, 1))
 
 
+def piano_fitto(can, materiale, x0, x1, y0, y1, z, colore, passo=0.3):
+    """Il fondo dei giunti: a scacchi, perché la luce calcolata sta sui punti e quattro angoli soli la porterebbero dal mare fin nell'ombra."""
+    n, m = (max(1, math.ceil((b - a) / passo)) for a, b in ((x0, x1), (y0, y1)))
+    X, Y = np.meshgrid(np.linspace(x0, x1, n + 1), np.linspace(y0, y1, m + 1), indexing="ij")
+    p = np.stack([X, Y, 0 * X + z], -1).reshape(-1, 3)
+    f = np.array([[i * (m + 1) + j, (i + 1) * (m + 1) + j, (i + 1) * (m + 1) + j + 1, i * (m + 1) + j + 1] for i in range(n) for j in range(m)])
+    can.aggiungi(materiale, p, f, p[f][:, :, :2], colore, False)
+
+
 def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spesso=0.12, chiara=0.92, sporco=None, muschio=None, passo=0.2):
     """Lastre irregolari a filari. La faccia di sopra sta a `z` o poco sotto: Wren non inciampa."""
     filari = corsi(can, y1 - y0, *riga) + y0
-    q = np.array([(x0, y0, z - 0.009), (x1, y0, z - 0.009), (x1, y1, z - 0.009), (x0, y1, z - 0.009)])
-    can.aggiungi("giunta", q, [[0, 1, 2, 3]], q[None][:, :, :2], (0.92, 0.90, 0.86), False)
+    piano_fitto(can, "giunta", x0, x1, y0, y1, z - 0.009, (0.92, 0.90, 0.86))
     for a, b in zip(filari[:-1], filari[1:]):
         x = x0 - can.a_caso(0, 0.4)
         while x < x1 - 0.02:
@@ -639,7 +647,6 @@ def pesce(can, posa, lungo=0.42, scaglie=False):
     c[(T.ravel() == 0)] *= 0.45  # la bocca
     m = len(t)
     f = np.array([[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(m - 1) for j in range(n)])
-    f = f[:, ::-1]
     can.aggiungi("pesce", posa(p * lungo), f, p[f][:, :, :2], c)
     alto = 0.066
     occhio = -0.022 if scaglie else 0.0  # il muso sottile è più basso

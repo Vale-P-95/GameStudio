@@ -4,7 +4,8 @@
 ## at sunset, and sets the native picture beside the one rebuilt by FSR 2.
 ##
 ## Usage, one command, under eight minutes:
-##   godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <folder> [WxH]
+##   godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <folder> [WxH] [riva]
+## With `riva` it stands where rocks and plants fill the view, and looks for no other point.
 ## It takes the whole screen. It writes costi.json, costi.md and the pictures into <folder>, after
 ## every view, so that a run cut short still leaves what it measured. It stops with an error, and
 ## measures nothing, on a screen that is not of the size asked for.
@@ -46,6 +47,21 @@ const LAST_START := 420.0
 ## The camera turns this much a frame before a moving picture (degrees), for so many frames.
 const TURN := 0.4
 const TURNING := 45
+## Where the shore fills the view: x and z, the height to look for the ground from, heading in w.
+const SHORE_SPOTS: Array[Vector4] = [
+	Vector4(38.0, 0.6, 12.0, -0.63),
+	Vector4(27.75, 0.6, 13.0, 0.24),
+	Vector4(-15.5, 23.4, -51.7, 1.25),
+]
+## What rocks and plants of the shore are called in the table, and the nodes that draw them.
+const SHORE: Dictionary[String, NodePath] = {
+	"rocce della rupe": ^"Rocks",
+	"massi della riva": ^"Boulders",
+	"piante basse della riva": ^"Plants",
+	"pini": ^"Pines",
+	"angolo delle pozze": ^"TideCorner",
+	"tutta la riva": ^".",
+}
 const MB := 1048576.0
 
 var _level: NarrowsPorto
@@ -86,7 +102,9 @@ func _ready() -> void:
 		return
 	await _open_level()
 	_find_voices()
-	var spots := await _worst_spots()
+	var spots := _shore_spots() if args.has("riva") else await _worst_spots()
+	if spots.is_empty():
+		_faults.append("nessun punto con terra sotto")
 	for light: String in NarrowsPorto.LIGHTS:
 		for spot in spots:
 			await _go(light, spot)
@@ -304,6 +322,9 @@ func _find_voices() -> void:
 	for many in _level.find_children("*", "MultiMeshInstance3D", true, false):
 		plants.append([many, &"visible", false])
 	_say("piante", plants)
+	var shore := _level.get_node_or_null("HarbourShore")
+	for title in SHORE:
+		_say(title, [[shore.get_node(SHORE[title]), &"visible", false]] if shore != null else [])
 	_say("Wren da vicino", [[_level.player, &"visible", false]])
 	var finish := _on(picture, [&"glow_enabled", &"adjustment_enabled"])
 	finish.append([picture, &"tonemap_mode", Environment.TONE_MAPPER_LINEAR])
@@ -383,6 +404,16 @@ func _worst_spots() -> Array[Vector4]:
 		looked_at.append({"luce": one["luce"], "punto": spot_name(at), "ms": one["ms"]})
 	_found = {"punti_guardati": looked_at}
 	print("HARBOUR|%.0f s|SPOTS|%d guardati|%s" % [_spent(), seen.size(), spots])
+	return spots
+
+
+func _shore_spots() -> Array[Vector4]:
+	var spots: Array[Vector4] = []
+	for spot in SHORE_SPOTS:
+		var ground := _ground_under(spot)
+		if ground != Vector3.INF:
+			spots.append(Vector4(ground.x, ground.y, ground.z, spot.w))
+	_found = {"punti_guardati": spots.map(spot_name)}
 	return spots
 
 

@@ -3,6 +3,8 @@ extends GdUnitTestSuite
 ## controller, there and back: stairs, doors, narrow passages and the rope bridge must let her
 ## through on foot, without a jump, a vault or a fall. One Wren per route, all at once.
 
+## The beach is not a floor: its sand rises and falls by this much around the layout (m).
+const BUMPS := 0.05
 const LEVEL := preload("res://src/levels/narrows_porto/narrows_porto.tscn")
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 ## A corner of a route is taken within this distance (m).
@@ -122,7 +124,7 @@ func test_every_place_has_ground_and_room() -> void:
 		(
 			assert_float((hit["position"] as Vector3).y)
 			. override_failure_message(title)
-			. is_equal_approx(at.y, 0.05)
+			. is_equal_approx(at.y, BUMPS)
 		)
 		(
 			assert_bool(TraversalProbe.fits(space, at, 0.35, 1.8, 1))
