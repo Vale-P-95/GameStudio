@@ -345,7 +345,10 @@ def log_end(c, made_dir):
     sy = np.clip(np.round(cy + np.sin(a) * far).astype(int), 0, h - 1)
     sx = np.clip(np.round(cx + np.cos(a) * far).astype(int), 0, w - 1)
     m = {k: v_[sy, sx] for k, v_ in s.items() if k != "opacity"}
-    m["albedo"] = colour(flatten(m["albedo"], 0.5, 0.12), (146, 113, 79), 1.0, 0.95)
+    outside = np.hypot(u, v) > 0.49                                  # never sampled by the disc: plain bark
+    ring = (r > 0.96) & ~outside
+    m["albedo"][outside] = m["albedo"][ring].mean(0)
+    m["albedo"] = colour(flatten(m["albedo"], 0.5, 0.12), (128, 97, 68), 1.15, 0.95)
     m.setdefault("rough", np.full((n, n), 0.85, np.float32))
     return m
 
