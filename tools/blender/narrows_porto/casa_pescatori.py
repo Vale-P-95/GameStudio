@@ -279,7 +279,7 @@ def focolare(c):
     # paiolo alla catena, a un gancio nella cappa
     px, py, pz = fx, fy, Z + 0.86
     tornito(c, [(0, 0), (0.035, 0.001), (0.068, 0.007), (0.098, 0.020), (0.123, 0.040), (0.140, 0.067), (0.149, 0.097), (0.149, 0.125), (0.143, 0.152), (0.134, 0.175), (0.128, 0.190), (0.133, 0.199), (0.140, 0.205), (0.142, 0.213), (0.132, 0.213), (0.120, 0.19), (0.132, 0.15), (0.13, 0.12), (0, 0.12)],
-            lambda p: p + (px, py, pz), "ferro", (0.13, 0.12, 0.115), 64)
+            lambda p: p + (px, py, pz), "ferro", (0.20, 0.185, 0.175), 64)
     t = np.linspace(0, math.pi, 17)
     filo(c, np.stack([px + 0.145 * np.cos(t), np.full(17, py), pz + 0.18 + 0.19 * np.sin(t)], 1), 0.006, "ferro", (0.14, 0.13, 0.12), 6)
     for i in range(17):
@@ -649,7 +649,7 @@ def sporca(o):
     dentro = (p[:, 0] > 19.17) & (p[:, 0] < np.where(p[:, 1] > 30.82, 20.6, 20.28)) & (p[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + 1.70)
     d = p - FUOCO
     sale = np.exp(-(np.hypot(d[:, 0], np.maximum(0, -d[:, 1]) * 0.6) / (0.62 + 0.25 * np.clip(d[:, 2], 0, 2))) ** 2)
-    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.52 + sale * 0.75 + macchia * 0.32, 0, 0.975), 0)
+    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.30 + sale * 0.72 + macchia * np.where(nomi == "calce", 0.07, 0.30), 0, 0.975), 0)
     # fuoco pulito: subito dietro la fiamma la pietra brucia chiara
     nero *= 1 - 0.40 * np.exp(-(np.hypot(d[:, 0], d[:, 2] - 0.18) / 0.16) ** 2)
     # sbuffo scuro sul bordo della cappa e sulla trave
@@ -663,7 +663,7 @@ def sporca(o):
     c[:, :3] = c[:, :3] * (1 - 0.985 * arde) + np.array([0.006, 0.005, 0.0045]) * arde
     # il fondo del paiolo è nero di fumo: non fa da specchio alla fiamma
     fondo = np.where((nomi == "ferro") & (np.hypot(d[:, 0], d[:, 1]) < 0.17), 1 - liscia(Z + 0.89, Z + 0.97, p[:, 2]), 0)[:, None]
-    c[:, :3] *= 1 - 0.5 * fondo
+    c[:, :3] *= 1 - 0.25 * fondo
     # cenere chiara sul piano attorno ai ceppi
     cenere = np.where((nomi == "pietra") & (p[:, 2] > Z + 0.38) & (p[:, 2] < Z + 0.42), np.exp(-(np.hypot(d[:, 0], d[:, 1]) / (0.26 + 0.06 * macchia)) ** 4), 0)[:, None] * 0.75
     c[:, :3] = c[:, :3] * (1 - cenere) + np.array([0.42, 0.39, 0.36]) * cenere

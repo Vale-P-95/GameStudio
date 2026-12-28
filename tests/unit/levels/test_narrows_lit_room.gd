@@ -66,3 +66,13 @@ func test_every_material_of_the_room_has_its_look() -> void:
 func test_the_bounced_light_has_a_layer_for_each_source() -> void:
 	var room: LitRoom = auto_free((load(ROOM) as PackedScene).instantiate())
 	assert_int(room.layers.get_layers()).is_equal(2 + LitRoom.SUN_HOURS.size())
+
+
+func test_wren_leaves_the_shade_of_the_open_air_at_the_door() -> void:
+	var room := AABB(Vector3.ZERO, Vector3(6.0, 3.0, 6.0))
+	assert_float(LitRoom.outdoors_at(room, Vector3(3.0, 1.0, 7.0))).is_equal(1.0)
+	assert_float(LitRoom.outdoors_at(room, Vector3(3.0, 5.0, 3.0))).is_equal(1.0)
+	assert_float(LitRoom.outdoors_at(room, Vector3(3.0, 1.0, 3.0))).is_equal(LitRoom.SHELTER)
+	assert_float(LitRoom.outdoors_at(room, Vector3(3.0, 1.0, 5.5))).is_between(
+		LitRoom.SHELTER + 0.01, 0.99
+	)

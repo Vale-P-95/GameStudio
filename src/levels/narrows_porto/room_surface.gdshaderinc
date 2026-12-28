@@ -86,7 +86,7 @@ float beside_wren(vec3 smooth_face) {
 		vec3 way = wren_at + vec3(0.0, BALL[i].x, 0.0) - world_at;
 		float far = max(length(way), BALL[i].y);
 		float seen = clamp(dot(smooth_face, way / far) + 0.15, 0.0, 1.0);
-		left *= 1.0 - min(1.7 * seen * BALL[i].y * BALL[i].y / (far * far), 0.85);
+		left *= 1.0 - min(1.15 * seen * BALL[i].y * BALL[i].y / (far * far), 0.7);
 	}
 	return left;
 }

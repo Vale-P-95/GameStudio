@@ -14,10 +14,11 @@ uniform float brightness = 2.0;
 const int STEPS = 44;
 // Where the logs cross: the licks start from here (share of the half width and depth) and climb to
 // this share of the height.
-const int LICKS = 6;
+const int LICKS = 9;
 const vec4 LICK[LICKS] = {
 	vec4(0.02, 0.05, 1.00, 0.40), vec4(-0.42, 0.12, 0.72, 0.30), vec4(0.40, -0.10, 0.80, 0.32),
-	vec4(-0.14, -0.48, 0.62, 0.27), vec4(0.22, 0.48, 0.58, 0.27), vec4(-0.68, -0.22, 0.36, 0.20)};
+	vec4(-0.14, -0.48, 0.62, 0.27), vec4(0.22, 0.48, 0.58, 0.27), vec4(-0.68, -0.22, 0.36, 0.20),
+	vec4(0.78, 0.55, 0.34, 0.17), vec4(-0.72, 0.62, 0.40, 0.18), vec4(0.08, 0.86, 0.38, 0.19)};
 
 varying vec3 at;
 
@@ -36,7 +37,7 @@ vec3 hot(float heat) {
 }
 
 // How much burning gas there is at `p` (metres from the middle of the bed) and how hot: x, y.
-vec2 burning(vec3 p) {
+vec2 burning(vec3 p, float tall[LICKS]) {
 	float y = p.y / extent.y;
 	if (y < 0.0) {
 		return vec2(0.0);
@@ -46,13 +47,11 @@ vec2 burning(vec3 p) {
 	vec3 swirl = textureLod(noise, vec3(p.x * 1.5, climb * 0.62, p.z * 1.5), 0.0).xyz - 0.5;
 	vec3 fine = textureLod(noise, vec3(p.x * 4.2 + 0.3, climb * 1.55, p.z * 4.2), 0.0).yzw - 0.5;
 	float loose = smoothstep(0.02, 0.75, y);
-	vec2 q = p.xz + swirl.xz * 0.34 * loose * extent.x + fine.xz * 0.12 * loose * extent.x;
+	vec2 q = p.xz + swirl.xz * 0.34 * loose * extent.x + fine.xz * 0.22 * loose * extent.x;
 	float gas = 0.0;
 	for (int i = 0; i < LICKS; i++) {
 		vec4 lick = LICK[i];
-		float own = textureLod(noise, vec3(float(i) * 0.37, clock * 0.31 + float(i) * 0.61, 0.5), 0.0).x;
-		float tall = lick.z * mix(0.55, 1.25, smoothstep(0.25, 0.75, own)) * level;
-		float v = y / tall;
+		float v = y / tall[i];
 		if (v > 1.35) {
 			continue;
 		}
@@ -63,12 +62,12 @@ vec2 burning(vec3 p) {
 		gas = max(gas, (1.0 - gap) * (1.0 - smoothstep(0.75, 1.35, v)));
 	}
 	// Cold air bites in from the sides and tears the tips off.
-	gas -= smoothstep(0.10, 1.0, y) * max(0.42 + (swirl.y + fine.y * 0.7) * 1.5, 0.05);
+	gas -= smoothstep(0.10, 1.0, y) * max(0.42 + (swirl.y + fine.y * 1.1) * 1.6, 0.05);
 	gas = clamp(gas * 1.7, 0.0, 1.0);
 	float heat = clamp(gas * (1.05 - 0.45 * y) + 0.10, 0.0, 1.0);
 	// Nothing may reach the lid of the box, or the flame ends in a straight cut.
 	gas *= 1.0 - smoothstep(1.15, 1.45, y);
-	return vec2(smoothstep(0.0, 0.35, gas), heat);
+	return vec2(smoothstep(0.05, 0.24, gas), heat);
 }
 
 void fragment() {
@@ -89,12 +88,18 @@ void fragment() {
 	float walk = (far - near) / float(STEPS);
 	vec3 light = vec3(0.0);
 	float seen = 1.0;
+	// Each lick breathes on its own: the same for the whole picture, asked once.
+	float tall[LICKS];
+	for (int i = 0; i < LICKS; i++) {
+		float own = textureLod(noise, vec3(float(i) * 0.37, clock * 0.31 + float(i) * 0.61, 0.5), 0.0).x;
+		tall[i] = LICK[i].z * mix(0.55, 1.25, smoothstep(0.25, 0.75, own)) * level;
+	}
 	if (walk > 0.0) {
 		float shift = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 		for (int i = 0; i < STEPS; i++) {
 			vec3 p = eye + way * (near + (float(i) + shift) * walk);
 			p.y += room.y;
-			vec2 gas = burning(p);
+			vec2 gas = burning(p, tall);
 			if (gas.x <= 0.0) {
 				continue;
 			}

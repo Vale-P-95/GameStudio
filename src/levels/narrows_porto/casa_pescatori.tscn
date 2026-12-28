@@ -74,7 +74,7 @@ roughness = 0.95
 script = ExtResource("5_look")
 texture = "interni/ferro_battuto"
 gain = Vector3(25, 31, 33)
-metallic = 1.0
+metallic = 0.45
 
 [sub_resource type="Resource" id="Look_panno"]
 script = ExtResource("5_look")

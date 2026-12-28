@@ -14,6 +14,8 @@ const CLOTH := preload("res://src/levels/narrows_porto/room_cloth.gdshader")
 const SUN_HOURS: Array[float] = [9.8, 10.9, 12.0, 13.0, 14.1, 15.2]
 ## The first and last hours the sun looks into the openings, which face south.
 const SUN_ENTERS := Vector2(8.8, 16.2)
+## What is left, well inside, of the colour the sun gives Wren in full shade: see _shelter_wren().
+const SHELTER := 0.12
 
 @export var model: PackedScene
 ## The bounced light: sky, fire, then one layer for each of SUN_HOURS.
@@ -45,7 +47,7 @@ const SUN_ENTERS := Vector2(8.8, 16.2)
 @export_range(0.0, 1.0) var sky_at_dusk := 0.3
 @export var sun_strength := 12.0
 @export var fire_strength := 4.0
-@export var direct := 0.55
+@export var direct := 0.9
 ## What of the sky, of the fire and of the sun reaches somebody in the middle of the room, on the
 ## average of its walls: the light of the layers is for the room alone, Wren gets hers from this.
 @export var share_of_sky := Vector3(0.040, 0.035, 0.031)
@@ -69,6 +71,8 @@ var _air: ReflectionProbe
 var _air_drawn := -1.0
 var _lights: Dictionary[StringName, Vector3] = {}
 var _wren: Node3D
+## How much of the shade of the open air Wren still carries: 1 outside, SHELTER well inside.
+var _outdoors := 1.0
 ## 0 with the shutters of the night, 1 at noon.
 var _day := 1.0
 var _materials: Array[ShaderMaterial] = []
@@ -127,6 +131,7 @@ func _process(delta: float) -> void:
 		fire.eye = _eye
 	_fill_air()
 	_shade_wren()
+	_shelter_wren()
 	_open_eye(delta)
 
 
@@ -188,6 +193,50 @@ func _shade_wren() -> void:
 	if _wren != null and _wren.is_visible_in_tree():
 		at = _wren.global_position
 	_tell(&"wren_at", at)
+
+
+## In the open the paint of Wren keeps the colour of the sun even in full shade (wren_light): under
+## a roof that would light her orange at dusk with a sun that does not reach her.
+func _shelter_wren() -> void:
+	var outdoors := 1.0
+	if _wren != null:
+		var at := global_transform.affine_inverse() * _wren.global_position + Vector3.UP
+		outdoors = outdoors_at(inside, at)
+	if absf(outdoors - _outdoors) < 0.02 and (outdoors != 1.0 or _outdoors == 1.0):
+		return
+	_outdoors = outdoors
+	for part: MeshInstance3D in _wren.find_children("*", "MeshInstance3D", true, false):
+		for i in part.get_surface_override_material_count():
+			_dim_shade(part.get_active_material(i) as ShaderMaterial, outdoors)
+		_dim_shade(part.material_override as ShaderMaterial, outdoors)
+
+
+## 1 outside `room`, SHELTER a metre and more inside it.
+static func outdoors_at(room: AABB, at: Vector3) -> float:
+	var low := at - room.position
+	var high := room.end - at
+	var deep := minf(minf(low.x, high.x), minf(low.z, high.z))
+	if low.y < 0.0 or high.y < 0.0:
+		deep = 0.0
+	return lerpf(1.0, SHELTER, smoothstep(0.0, 1.0, deep))
+
+
+static func _dim_shade(material: ShaderMaterial, share: float) -> void:
+	if material == null or material.shader == null:
+		return
+	for what: StringName in [&"shade_tint", &"hair_shade_tint"]:
+		var kept := StringName("outdoor_%s" % what)
+		if not material.has_meta(kept):
+			var now: Variant = material.get_shader_parameter(what)
+			if now == null:
+				now = RenderingServer.shader_get_parameter_default(material.shader.get_rid(), what)
+			if now == null:
+				continue
+			material.set_meta(kept, now)
+		var full: Variant = material.get_meta(kept)
+		var color: Color = full if full is Color else Color(full.x, full.y, full.z)
+		var dim := color.srgb_to_linear() * share
+		material.set_shader_parameter(what, Color(dim.r, dim.g, dim.b).linear_to_srgb())
 
 
 func _open_eye(delta: float) -> void:
