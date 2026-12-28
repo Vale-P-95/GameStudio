@@ -3,7 +3,7 @@
   "nome": "porto",
   "titolo": "Porto intero, voce per voce",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "1b354f413",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -27,7 +27,7 @@
   "nome": "stanze",
   "titolo": "Stanze del porto, voce per voce e FSR 2",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "1b354f413",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -54,7 +54,7 @@
   "nome": "riva",
   "titolo": "Rocce e piante del porto, gruppo per gruppo",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "1b354f413",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -80,7 +80,7 @@
   "nome": "meteo",
   "titolo": "Cielo e meteo del porto",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "1b354f413",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -104,7 +104,7 @@
   "nome": "wren",
   "titolo": "Wren da vicino",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "1b354f413",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
