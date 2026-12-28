@@ -83,3 +83,17 @@ func test_the_lanterns_are_lit_by_day_only_under_a_dark_sky() -> void:
 		_clock.apply()
 		for corner: FinishedCorner in corners:
 			assert_float(corner.gloom).is_equal_approx(_weather.lamps_lit * overcast, 0.0001)
+
+
+func test_at_sunset_the_horizon_has_two_colours_and_only_the_clock_of_that_hour_asks_for_them(
+) -> void:
+	_clock.apply()
+	assert_float(_sky(&"far_side")).is_equal(0.0)
+	assert_float(_port.environment.ambient_light_sky_contribution).is_equal_approx(0.5, 0.0001)
+	_clock.time_of_day = 18.4
+	_clock.apply()
+	assert_float(_sky(&"far_side")).is_equal(1.0)
+	assert_float(_port.environment.ambient_light_sky_contribution).is_equal_approx(0.2, 0.0001)
+	_weather.overcast = 1.0
+	_clock.apply()
+	assert_float(_sky(&"far_side")).is_less(0.5)

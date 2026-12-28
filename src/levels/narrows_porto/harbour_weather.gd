@@ -82,6 +82,9 @@ func _dress() -> void:
 	]:
 		var now: Color = paint.get_shader_parameter(told[0])
 		paint.set_shader_parameter(told[0], now.lerp(told[1], share))
+	# Behind a closed sky no side of the horizon burns.
+	var two_sided := float(paint.get_shader_parameter(&"far_side"))
+	paint.set_shader_parameter(&"far_side", two_sided * (1.0 - share))
 	var covered := float(paint.get_shader_parameter(&"cloud_coverage"))
 	paint.set_shader_parameter(&"cloud_coverage", lerpf(covered, 0.92, overcast))
 	if mist > 0.0:

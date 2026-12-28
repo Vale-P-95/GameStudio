@@ -134,3 +134,15 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** `DayNightCycle.lit` avvisa quando l'ora ha messo la sua luce; il nodo spegne quasi il sole, alza la luce del cielo, cambia i colori e accende le lanterne in parte, senza ombre. Nello shader `stratus` disegna mucchi bassi su una volta curva: il chiaro si ricava confrontando lo spessore poco davanti e poco dietro, così ogni nube ha testa chiara e pancia scura.
 - **Trappole:** su un soffitto piano le nubi verso l'orizzonte si stirano in strisce: serve la volta. La luce diffusa del motore entra uguale anche sotto i tetti e appiattisce la loggia: la toglie il velo del bagnato dove la mappa dei tetti nasconde il cielo.
 - **Limiti:** i colori sono del giorno; alba e notte sono da regolare.
+
+### Orizzonte a due colori
+- **Che cosa fa:** Al tramonto accende solo il cielo attorno al sole e lascia azzurro quello dalla parte opposta.
+- **Stato:** nel porto di prova. Approvato da Valerio il 28/12/2026; spento per le altre terre.
+- **Dove sta:** `horizon_at()` in `assets/art/shaders/storybook_sky.gdshader`, voci `far_side`, `far_side_color` e `sky_light` nelle ore di `src/levels/narrows_porto/data/porto_luci.json`. PR 904.
+- **Costo:** non misurato sul PC; nessuna lettura in più, solo poche operazioni per punto di cielo.
+- **Fonte:** inventata qui, guardando foto di cieli veri.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/tramonto-giorno-prima-dopo-2026-12-28.jpg)
+- **Esito in breve:** il tramonto non è più viola e arancio dappertutto, e le ombre sono neutre
+- **Problema:** una tinta unica colorava cielo, nebbia e pietra; la luce diffusa malva faceva viola le ombre.
+- **Come funziona:** l'orizzonte passa da un colore all'altro secondo l'angolo dal sole. La luce diffusa è bruna e in quell'ora prende meno blu dal cielo.
+- **Trappola:** una voce delle ore vale solo se c'è in tutte le ore: se manca in una delle due vicine, il ciclo la salta.
