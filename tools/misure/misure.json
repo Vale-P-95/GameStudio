@@ -3,7 +3,7 @@
   "nome": "porto",
   "titolo": "Porto, voce per voce",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "PORTO",
+  "commit": "49c6639763adf0a348202061a698005fb4512a5d",
   "comando": [
    "{godot}",
    "--path",
