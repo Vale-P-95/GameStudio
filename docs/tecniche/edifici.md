@@ -127,3 +127,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra.
 - **Come funziona:** Ardesie da lontano cotte in una texture che si ripete, con cambio netto (`far_from` in `FinishedCorner`).
 - **Esito:** Lastre e vimini più fini di un pixel tremolano a ogni passo, le mipmap no; 4 MB in tutto. Le lastre di bordo sono ripetute identiche dall'altra parte: nessuna giunta. Scartati: il passaggio a puntini di Godot (si vede attraverso la cesta) e la cesta liscia senza intreccio (sembra un secchio). Il tremolio si misura con `tools/godot/shimmer_check.tscn`.
+
+### Torre a facce con pietre piegate sugli spigoli
+- **Che cosa fa:** Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati.
+- **Stato:** nel porto di prova. Usata per la torre della luce.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/torre.py), [fuoco](../../src/levels/narrows_porto/light_tower.gd). PR 910.
+- **Costo:** 284 mila triangoli da vicino, 33 mila oltre i 26-30 m, 14 MB di modello, nessuna texture nuova. Millisecondi da misurare sul PC.
+- **Fonte:** nostra.
+- **Immagine:** [torre e gru](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
+- **Come funziona:** ogni pietra d'angolo è un blocco solo, piegato lungo lo spigolo; i corsi girano alla stessa quota su tutte le facce e si fermano alle quote di porta e feritoie. La roccia sotto è una maglia sola: fra massi vicini si vede sempre il più sporgente, e gli spacchi restano fra uno e l'altro.
+- **Versione lontana e ombra:** lo stesso script, con gli stessi numeri a caso, rifà ogni pezzo a spigoli vivi: stesse tinte negli stessi posti, un ottavo dei triangoli. La stessa maglia getta l'ombra a ogni distanza (`far_shadows` in `FinishedCorner`).
+
+### Banchina, scala e scivolo dalla linea della salita
+- **Che cosa fa:** Muri, gradini e rampa di pietra che si tagliano da soli sulla pendenza; i bassi sono scuri e verdi dove arriva la marea.
+- **Stato:** nel porto di prova. Usata per scala sull'acqua, scivolo delle barche, spalle e undici parapetti.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/riva.py). PR 910.
+- **Costo:** 265 mila triangoli da vicino in 14 pezzi, 39 mila da lontano, nessuna texture nuova. Millisecondi da misurare sul PC.
+- **Fonte:** nostra.
+- **Immagine:** [scala e scivolo](../../production/qa/evidence/narrows-porto/scala-scivolo-2026-12-28.jpg)
+- **Come funziona:** lo scivolo nasce in piano, lastre e guide insieme, e poi prende la pendenza; le pietre dei fianchi sopra la linea si schiacciano su di essa e quelle tutte sopra si tolgono. Godot misura la distanza dal centro del pezzo, quindi un muro lungo passa alla versione lontana più tardi: lo script stampa la distanza giusta per ognuno.

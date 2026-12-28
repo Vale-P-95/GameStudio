@@ -86,7 +86,7 @@ def muro_scala_est():
 PORTA_CIMA = 7.9  # cima del muro sopra l'arco della porta del porto
 
 TORRE = (-4.5, 4.0, 2.9, 17.5)  # centro, raggio alla base, quota della lanterna
-GRU = (7.5, 3.4, 2.6, BANCHINA + 1.4)
+GRU = (7.75, 3.4, 2.85, BANCHINA + 1.4)  # centro, raggio e cima del basamento: il resto è in gru_ruota.py
 SCIVOLO = (31.0, 36.0, -10.0, 4.0, BANCHINA)
 PONTE = (-13.0, 1.0, 51.1, 52.9, LOCANDA)
 ARCO = (-30.0, -8.0, 40.0, 66.0)
@@ -96,7 +96,7 @@ OGGETTI = [
     ("Banco del pesce", 10.3, 11.1, 11.2, 15.8, BANCHINA, 0.9, "pulire il pesce"),
     ("Banco del pesce", 21.9, 22.7, 11.2, 14.6, BANCHINA, 0.9, "pulire il pesce"),
     ("Botti del sale", 14.0, 17.4, 15.7, 16.4, BANCHINA, 1.0, "salare il pesce"),
-    ("Ceste della gru", 9.6, 10.4, 0.7, 1.5, BANCHINA, 0.6, "carico da sollevare"),
+    ("Ceste della gru", 14.85, 15.7, 0.8, 2.35, BANCHINA, 0.45, "vuote, accanto al tavolato dove posa la gru"),
     # dentro la rimessa: gli stessi ingombri di rimessa_interno.py; lo scafo è in tre pezzi, stretto a prua e a poppa
     ("Barca in costruzione", 34.42, 36.18, 12, 14.6, BANCHINA, 1.6, "lavoro del carpentiere"),
     ("Barca in costruzione, prua", 34.85, 35.75, 10.95, 12, BANCHINA, 1.8, "lavoro del carpentiere"),
@@ -374,17 +374,6 @@ def costruisci(uscita, viste=True):
     scatola("soglia della torre", -2.3, -1.58, 3.2, 4.8, 3, 5.6, "piano")
     x, y, r, z = GRU
     cilindro("base della gru", x, y, r, r, BANCHINA, z, "muro", 20)
-    bpy.ops.mesh.primitive_torus_add(major_radius=2.0, minor_radius=0.14, location=(x + 0.9, y, z + 2.2), rotation=(0, math.pi / 2, 0))
-    bpy.context.object.data.materials.append(mat["legno"])
-    bpy.ops.mesh.primitive_torus_add(major_radius=2.0, minor_radius=0.14, location=(x - 0.3, y, z + 2.2), rotation=(0, math.pi / 2, 0))
-    bpy.context.object.data.materials.append(mat["legno"])
-    for dx in (-0.7, 1.3):
-        for dy in (-1.9, 1.9):
-            scatola("montante", x + dx - 0.12, x + dx + 0.12, y + dy - 0.12, y + dy + 0.12, z, z + 4.6, "legno")
-    tetto("gru", x - 0.8, x + 1.4, y - 2, y + 2, z + 4.6, z + 5.8, "y")
-    trave("braccio", (x + 0.3, y - 1.9, z + 3.6), (x + 0.3, -3.2, z + 6.2), 0.35, "legno")
-    trave("corda", (x + 0.3, -3.0, z + 6.0), (x + 0.3, -3.0, 2.4), 0.06, "legno")
-    cilindro("cesta", x + 0.3, -3.0, 0.45, 0.55, 1.7, 2.4, "legno", 12)
     x0, x1, y0, y1, z = PONTE
     for i in range(28):
         a = x0 + (x1 - x0) * i / 28

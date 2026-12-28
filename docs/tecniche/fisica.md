@@ -77,3 +77,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** metodo di Jakobsen, letto solo in riassunto.
 - **Come funziona:** la corda è una fila di 16-24 punti; a ogni passo si rimettono alla distanza giusta, tre o quattro volte.
 - **Limiti:** le corde del gioco di oggi ondeggiano soltanto ([scheda](vento.md#pezzi-del-kit-che-ondeggiano-per-scatole)).
+
+### Gru a ruota mossa a piedi
+- **Che cosa fa:** Wren cammina nella ruota e alza il carico; spinge il timone e gira tutta la gru dalla riva alla banchina.
+- **Stato:** nel porto di prova.
+- **Dove sta:** [codice](../../src/levels/narrows_porto/harbour_crane.gd), [modello](../../tools/blender/narrows_porto/gru_ruota.py). PR 910.
+- **Costo:** cinque pezzi che si muovono, nessuna simulazione. Millisecondi da misurare sul PC.
+- **Fonte:** gru a ruota medievali da porto; meccanica nostra.
+- **Immagine:** [torre e gru](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
+- **Come funziona:** la ruota non è un corpo fisico che rotola: chi cammina sta su tavole ferme, invisibili e curve, e la velocità dei suoi passi divisa per il raggio (2 m) fa girare la ruota disegnata. L'asse è il tamburo (0,19 m): un metro di passi alza il carico di 9 cm. Lei viene riportata ogni istante poco avanti al punto più basso, dove il suo peso farebbe davvero girare la ruota. Il carico è un pendolo smorzato; la fune scorre con la texture.
+- **Regole:** un carico basso non passa il bordo della banchina, va prima alzato; a fine corsa la ruota si ferma e lei sale contro le tavole; la ruota vuota torna piano con l'apertura in basso.
+- **Imparato:** una ruota con collisioni vere che girano sotto i piedi trascina e fa saltare chi ci cammina. La prova automatica fa il giro intero: alza dalla sabbia dove le barche restano in secca, esce, spinge, rientra, posa.

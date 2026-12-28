@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CameraView" format=3]
+
+[ext_resource type="Script" path="res://src/data/camera_view.gd" id="1_view"]
+
+[resource]
+script = ExtResource("1_view")
+label = "Ruota della gru"
+height = 1.7
+slow_distance = 8.0
+slow_place = 0.5
+slow_fov = 62.0
+fast_distance = 8.0
+fast_place = 0.5
+fast_fov = 62.0

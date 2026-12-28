@@ -7,6 +7,9 @@
   stesso nome in `tools/blender/narrows_porto/`. Dopo una modifica a `pianta.py`: `esporta.py`, poi i cinque script.
   Anteprima in 30 secondi senza Godot: `anteprima.py`.
 - `lanterne.glb`: le cinque lanterne, da `lanterne.py`, che stampa anche i punti delle fiamme da mettere nella scena.
+- `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
+  della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.
+- `riva_scivolo.glb`: scala sull'acqua, scivolo, spalle e parapetti, da `riva.py`, che stampa anche le distanze di `far_from`.
 - `ardesia_lontana_*`: le ardesie viste da lontano, cotte da `tetto_lontano.py`; si rifanno se cambia `ardesia`.
 - `*.tres`: i materiali. Le superfici del modello portano il loro nome; il colore dei vertici tinge ogni pietra e ogni asse.
 - `*_colore`, `*_normali`, `*_orm`: fatte con `tools/blender/narrows_porto/materiali_veri.py`, compresse BC7 con mipmap.

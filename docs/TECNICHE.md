@@ -327,10 +327,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Piante](#piante) | 14 | 6 | 1 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 22 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
-| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
+| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 9 | 5 | 4 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 11 | 5 | 6 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 14 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
@@ -570,6 +570,7 @@ Schede complete: [tecniche/fisica.md](tecniche/fisica.md)
 | <a id="luce-nelle-stoffe"></a>[Luce nelle stoffe](tecniche/fisica.md#luce-nelle-stoffe) | in prova | Fa passare la luce attraverso tende, vele e panni. |
 | <a id="galleggiamento-degli-oggetti"></a>[Galleggiamento degli oggetti](tecniche/fisica.md#galleggiamento-degli-oggetti) | spenta | Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde. |
 | <a id="corda-a-punti"></a>[Corda a punti](tecniche/fisica.md#corda-a-punti) | solo studiata | Farebbe muovere una corda tesa fra due pali con il vento e con chi la tocca. |
+| <a id="gru-a-ruota-mossa-a-piedi"></a>[Gru a ruota mossa a piedi](tecniche/fisica.md#gru-a-ruota-mossa-a-piedi) | nel porto di prova | Wren cammina nella ruota e alza il carico; spinge il timone e gira tutta la gru dalla riva alla banchina. |
 
 ### Fluidità e memoria
 
@@ -627,6 +628,8 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="edificio-costruito-pietra-per-pietra"></a>[Edificio costruito pietra per pietra](tecniche/edifici.md#edificio-costruito-pietra-per-pietra) | nel porto di prova | Uno script mette ogni pietra, tegola e asse, tutte un po' diverse. |
 | <a id="un-aiutante-per-edificio-con-pezzi-comuni"></a>[Un aiutante per edificio con pezzi comuni](tecniche/edifici.md#un-aiutante-per-edificio-con-pezzi-comuni) | nel porto di prova | Più edifici crescono insieme con gli stessi pezzi e restano nello stesso stile. |
 | <a id="ardesie-e-ceste-semplificate-da-lontano"></a>[Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Da lontano sostituisce tegole e vimini fini con un'immagine che non tremola. |
+| <a id="torre-a-facce-con-pietre-piegate-sugli-spigoli"></a>[Torre a facce con pietre piegate sugli spigoli](tecniche/edifici.md#torre-a-facce-con-pietre-piegate-sugli-spigoli) | nel porto di prova | Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati. |
+| <a id="banchina-scala-e-scivolo-dalla-linea-della-salita"></a>[Banchina, scala e scivolo dalla linea della salita](tecniche/edifici.md#banchina-scala-e-scivolo-dalla-linea-della-salita) | nel porto di prova | Muri, gradini e rampa di pietra che si tagliano da soli sulla pendenza; i bassi sono scuri e verdi dove arriva la marea. |
 
 ### Modelli, Blender e tavole
 

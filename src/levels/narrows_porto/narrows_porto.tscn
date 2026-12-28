@@ -8,6 +8,12 @@
 [ext_resource type="Script" path="res://src/levels/narrows_porto/arch_beam.gd" id="11_beam"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="12_corner"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/loggia_pesce.glb" id="13_loggia"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_crane.gd" id="20_crane"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/light_tower.gd" id="23_tower"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/torre_luce.glb" id="24_torre"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/riva_scivolo.glb" id="25_riva"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/gru_ruota.glb" id="21_gru"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/view_wheel.tres" id="22_wheel"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/porta_porto.glb" id="14_porta"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scala_porta.glb" id="15_scala"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_barche.glb" id="16_rimessa"]
@@ -140,6 +146,59 @@ picture = NodePath("../WorldEnvironment")
 script = ExtResource("12_corner")
 model = ExtResource("19_stenditoi")
 replaces = PackedStringArray("Stenditoio delle reti")
+
+[node name="Gru" type="Node3D" parent="."]
+position = Vector3(7.75, 4.9, -3.4)
+script = ExtResource("20_crane")
+wheel_view = ExtResource("22_wheel")
+model = ExtResource("21_gru")
+replaces = PackedStringArray("base della gru", "Gradini della gru", "Ceste della gru")
+far_from = Dictionary[String, float]({
+"GruArdesie": 24.0,
+"GruBase": 26.0,
+"GruCarico": 10.0,
+"GruCasa": 26.0,
+"GruCeste": 8.0,
+"GruPuleggia": 26.0,
+"GruRuota": 26.0
+})
+far_shadows = true
+
+[node name="Torre" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("23_tower")
+model = ExtResource("24_torre")
+replaces = PackedStringArray("sperone", "torre", "lanterna", "colonna", "cupola", "soglia della torre", "Scala della torre", "muro scala della torre")
+far_from = Dictionary[String, float]({
+"TorreFuoco": 30.0,
+"TorreMuro": 30.0,
+"TorreRoccia": 30.0,
+"TorreScala": 28.0,
+"TorreTetto": 26.0
+})
+far_shadows = true
+sun = NodePath("../Sun")
+
+[node name="Riva" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("25_riva")
+replaces = PackedStringArray("scivolo", "spalla est", "Spalla dello scivolo", "Scala sull'acqua", "muro accanto alla rimessa", "parapetto")
+far_from = Dictionary[String, float]({
+"Parapetto0": 25.0,
+"Parapetto1": 30.0,
+"Parapetto10": 30.0,
+"Parapetto2": 28.0,
+"Parapetto3": 22.0,
+"Parapetto4": 27.0,
+"Parapetto5": 32.0,
+"Parapetto6": 23.0,
+"Parapetto7": 34.0,
+"Parapetto8": 21.0,
+"Parapetto9": 22.0,
+"RivaScala": 23.0,
+"RivaScivolo": 28.0,
+"RivaSpalle": 26.0
+})
+far_shadows = true
 
 [node name="Sea" type="Node3D" parent="."]
 script = ExtResource("10_sea")
