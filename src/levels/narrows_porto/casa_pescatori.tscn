@@ -11,7 +11,7 @@
 script = ExtResource("5_look")
 texture = "interni/pietra_scalpellata"
 repeats = 0.75
-gain = Vector3(1.11, 1.03, 0.94)
+gain = Vector3(1.13, 1.05, 0.954)
 fine = 0.5
 
 [sub_resource type="Resource" id="Look_calce"]
@@ -22,7 +22,7 @@ fine = 0.35
 [sub_resource type="Resource" id="Look_assi"]
 script = ExtResource("5_look")
 texture = "interni/legno_calpestato"
-gain = Vector3(1.86, 2.02, 1.95)
+gain = Vector3(1.67, 1.98, 2.19)
 fine = 0.6
 
 [sub_resource type="Resource" id="Look_legno"]
@@ -30,7 +30,7 @@ script = ExtResource("5_look")
 texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
-gain = Vector3(0.94, 1.2, 1.78)
+gain = Vector3(0.87, 1.17, 1.99)
 normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_tavole"]
@@ -38,7 +38,7 @@ script = ExtResource("5_look")
 texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
-gain = Vector3(0.94, 1.2, 1.78)
+gain = Vector3(0.87, 1.17, 1.99)
 normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_trave"]
@@ -46,7 +46,7 @@ script = ExtResource("5_look")
 texture = "interni/rovere_scuro"
 repeats = 0.35
 turned = true
-gain = Vector3(6, 12, 25)
+gain = Vector3(5.14, 11.8, 30.7)
 fine = 0.6
 
 [sub_resource type="Resource" id="Look_vernice"]
@@ -63,7 +63,7 @@ script = ExtResource("5_look")
 texture = "interni/rovere_scuro"
 repeats = 0.35
 turned = true
-gain = Vector3(5.6, 10.2, 20)
+gain = Vector3(5.33, 9.73, 19.2)
 
 [sub_resource type="Resource" id="Look_corda"]
 script = ExtResource("5_look")
@@ -73,7 +73,7 @@ roughness = 0.95
 [sub_resource type="Resource" id="Look_ferro"]
 script = ExtResource("5_look")
 texture = "interni/ferro_battuto"
-gain = Vector3(25, 31, 33)
+gain = Vector3(25.9, 31, 32.5)
 metallic = 0.45
 
 [sub_resource type="Resource" id="Look_panno"]

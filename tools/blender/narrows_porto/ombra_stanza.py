@@ -12,7 +12,7 @@ import bmesh  # noqa: I001  dopo bpy, che lo porta con sé
 import numpy as np
 from mathutils.bvhtree import BVHTree
 
-RESTA = {"corda": 0.22, "panno": 0.20, "coccio": 0.18, "ferro": 0.25, "pesce": 0.5, "vernice": 0.5}  # quota dei triangoli
+RESTA = {"corda": 0.22, "panno": 0.20, "coccio": 0.18, "ferro": 0.25, "pesce": 0.5, "vernice": 1.0, "pietra": 0.7}  # quota dei triangoli
 RESTO = 0.32
 POCHI = 500  # sotto queste facce non conviene togliere nulla
 SOTTO = ("assi",)  # il pavimento sta sotto a tutto: non fa ombra su niente

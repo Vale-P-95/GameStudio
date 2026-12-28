@@ -27,6 +27,8 @@ uniform vec3 room_sun;
 // The two layers of the sun around this hour, and how far between them.
 uniform vec3 room_hour;
 uniform vec3 room_heart;
+// Towards the sun while it looks into the openings, or zero.
+uniform vec3 sun_way;
 // Her feet: the ground under her takes less of the light of the room.
 uniform vec3 wren_at = vec3(0.0, -1000.0, 0.0);
 // Balls that stand for her: height of the middle and radius (m).
@@ -111,6 +113,25 @@ float mirrored_openings(vec3 way, float rough) {
 	return min(seen, 1.0);
 }
 
+// Whether the sun can be seen from here through an opening. The light shape of the shadows is a
+// little smaller than the room and would let slivers of sun in under the sills.
+float sees_the_sun() {
+	if (sun_way.z < 0.05) {
+		return 1.0;
+	}
+	float seen = 0.0;
+	for (int i = 0; i < OPENINGS; i++) {
+		float walk = (opening_at[i].z - world_at.z) / sun_way.z;
+		if (walk <= 0.0) {
+			return 1.0;
+		}
+		vec2 gap = abs(world_at.xy + sun_way.xy * walk - opening_at[i].xy) - opening_half[i];
+		vec2 inside = 1.0 - smoothstep(vec2(0.02), vec2(0.05), gap);
+		seen = max(seen, inside.x * inside.y);
+	}
+	return seen;
+}
+
 void fragment() {
 	vec2 at = (turned ? UV.yx : UV) * repeats;
 	vec3 map = texture(albedo_map, at).rgb;
@@ -132,7 +153,7 @@ void fragment() {
 	float dry = COLOR.a;
 	vec3 paint = min(map * mix(BARE, COLOR.rgb * gain, painted ? orm.b : 1.0), vec3(0.92));
 	// By the fire the lamp of the flames is the only thing that shines straight on: it is left alone.
-	ALBEDO = paint * mix(min(direct, 0.9), direct, smoothstep(1.3, 2.6, distance(world_at, room_heart)));
+	ALBEDO = paint * mix(min(direct, 0.9), direct * sees_the_sun(), smoothstep(1.3, 2.6, distance(world_at, room_heart)));
 	NORMAL_MAP = tap * 0.5 + 0.5;
 	NORMAL_MAP_DEPTH = normal_depth * mix(0.25, 1.0, dry);
 	ROUGHNESS = mix(0.10, clamp(orm.g * roughness, 0.05, 1.0), dry);

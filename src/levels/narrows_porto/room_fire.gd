@@ -32,6 +32,9 @@ const FLAME_SEEN := 2.9
 var level := 1.0
 ## How far the eye is open (LitRoom).
 var eye := 1.35
+## Share of its light that is seen on the room: by day the eye closes and a fire lights little more
+## than its own hearth (LitRoom).
+var share := 1.0
 
 var _time := 0.0
 var _light: OmniLight3D
@@ -85,7 +88,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_time += delta
 	level = level_at(_time, noise_seed, size.x)
-	_light.light_energy = light_energy * level
+	_light.light_energy = light_energy * level * share
 	_light.position = Vector3.UP * heart_height + sway_at(_time, noise_seed, size.x)
 	_flame.set_shader_parameter(&"level", level)
 	_flame.set_shader_parameter(&"clock", _time)
@@ -98,7 +101,7 @@ func _process(delta: float) -> void:
 
 ## Colour and strength of what the fire throws around the room, for its layer of bounced light.
 func glow() -> Vector3:
-	var light := light_color.srgb_to_linear() * light_energy * GLOW * level
+	var light := light_color.srgb_to_linear() * light_energy * GLOW * level * share
 	return Vector3(light.r, light.g, light.b)
 
 

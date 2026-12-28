@@ -20,6 +20,8 @@ const SHELTER := 0.12
 const SHELTER_AT_NIGHT := 0.5
 ## What the room keeps of the lamp of the fire, that must not grow with `direct`.
 const DIRECT_AT_DUSK := 0.9
+## What is left on the room of the light of the fire at noon, for an eye used to the day.
+const FIRE_AT_NOON := 0.4
 
 @export var model: PackedScene
 ## The bounced light: sky, fire, then one layer for each of SUN_HOURS.
@@ -130,8 +132,11 @@ func _process(delta: float) -> void:
 		var light := sun.light_color.srgb_to_linear() * sun.light_energy
 		var high := smoothstep(0.2, 0.5, sun.global_basis.z.y)
 		_tell(&"direct", lerpf(DIRECT_AT_DUSK, direct, high * enters(hour)))
+		# Over the sea and high, it can only come in by an opening: the walls let nothing through.
+		_tell(&"sun_way", sun.global_basis.z if high > 0.0 else Vector3.ZERO)
 		_tell(&"room_sun", _vector(light) * sun_strength * enters(hour))
 	if fire != null:
+		fire.share = lerpf(1.0, FIRE_AT_NOON, _day)
 		_tell(&"room_fire", fire.glow() * fire_strength)
 		_tell(&"room_heart", fire.heart())
 		fire.eye = _eye
