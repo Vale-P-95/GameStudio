@@ -53,6 +53,14 @@ const SHORE_SPOTS: Array[Vector4] = [
 	Vector4(27.75, 0.6, 13.0, 0.24),
 	Vector4(-15.5, 23.4, -51.7, 1.25),
 ]
+## The crane and the tower from the quay, always looked at: x and z, height, heading in w.
+const QUAY_SPOT := Vector4(19.0, 4.1, -4.2, 1.57)
+## The works of the harbour, by name in the table and node that draws them.
+const WORKS: Dictionary[String, NodePath] = {
+	"torre": ^"Torre",
+	"gru": ^"Gru",
+	"scala e scivolo": ^"Riva",
+}
 ## What rocks and plants of the shore are called in the table, and the nodes that draw them.
 const SHORE: Dictionary[String, NodePath] = {
 	"rocce della rupe": ^"Rocks",
@@ -108,11 +116,13 @@ func _ready() -> void:
 	await _open_level()
 	_find_voices()
 	var spots := _shore_spots() if args.has("riva") else await _worst_spots()
+	if not args.has("riva"):
+		spots.append_array(_standing([QUAY_SPOT]))
 	if spots.is_empty():
 		_faults.append("nessun punto con terra sotto")
 	# Without a graphics card this only proves that everything runs: one place in each light will do.
 	if _software:
-		spots = spots.slice(0, 1)
+		spots = spots.slice(-1)
 	for light: String in _lights:
 		for spot in spots:
 			await _go(light, spot)
@@ -198,8 +208,8 @@ static func table(rows: Array[Dictionary]) -> String:
 			return left < float(voices[b]["gpu"]) / int(voices[b]["volte"])
 	)
 	var lines: Array[String] = [
-		"| Voce | GPU ms | Risparmio ms | Fotogramma medio | Peggiore | Memoria MB | 3D disegnato |",
-		"|---|---|---|---|---|---|---|",
+		"| Voce | GPU ms | Risparmio ms | Fotogramma medio | Peggiore | Triangoli (M) | Memoria MB | 3D disegnato |",
+		"|---|---|---|---|---|---|---|---|",
 	]
 	for title: String in names:
 		var kept := voices[title]
@@ -211,13 +221,14 @@ static func table(rows: Array[Dictionary]) -> String:
 			lines
 			. append(
 				(
-					"| %s | %.2f | %s | %.2f | %.2f | %.0f | %s |"
+					"| %s | %.2f | %s | %.2f | %.2f | %.2f | %.0f | %s |"
 					% [
 						title if title == WHOLE or title == REBUILT else "senza " + title,
 						gpu,
 						saved,
 						kept["medio"] / times,
 						kept["peggiore"],
+						float(row["triangoli"]) / 1e6,
 						row["memoria_mb"],
 						row["risoluzione"],
 					]
@@ -333,6 +344,9 @@ func _find_voices() -> void:
 	var shore := _level.get_node_or_null("HarbourShore")
 	for title in SHORE:
 		_say(title, [[shore.get_node(SHORE[title]), &"visible", false]] if shore != null else [])
+	for title in WORKS:
+		var work := _level.get_node_or_null(WORKS[title])
+		_say(title, [[work, &"visible", false]] if work != null else [])
 	_say("Wren da vicino", [[_level.player, &"visible", false]])
 	var finish := _on(picture, [&"glow_enabled", &"adjustment_enabled"])
 	finish.append([picture, &"tonemap_mode", Environment.TONE_MAPPER_LINEAR])
@@ -417,12 +431,18 @@ func _worst_spots() -> Array[Vector4]:
 	return spots
 
 
-func _shore_spots() -> Array[Vector4]:
+## Of `places`, those with ground below, brought down to it.
+func _standing(places: Array[Vector4]) -> Array[Vector4]:
 	var spots: Array[Vector4] = []
-	for spot in SHORE_SPOTS:
+	for spot in places:
 		var ground := _ground_under(spot)
 		if ground != Vector3.INF:
 			spots.append(Vector4(ground.x, ground.y, ground.z, spot.w))
+	return spots
+
+
+func _shore_spots() -> Array[Vector4]:
+	var spots := _standing(SHORE_SPOTS)
 	_found = {"punti_guardati": spots.map(spot_name)}
 	return spots
 
