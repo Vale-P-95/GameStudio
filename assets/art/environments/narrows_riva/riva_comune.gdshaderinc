@@ -1,0 +1,97 @@
+// Le fasce della marea, uguali per muro, massi e banco: tutto si decide dalla quota sul mare, così la linea
+// passa dritta da una pietra all'altra. Contro il muro in ombra sale di più, sui massi al sole di meno.
+uniform sampler2D macchie : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform sampler2D balani_colore : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D balani_normali : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D licheni_colore : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D licheni_normali : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float quota_muro = 0.92;
+uniform float quota_massi = 0.52;
+uniform float muro_z = 0.0;
+uniform float licheni_quanti : hint_range(0.0, 1.0) = 0.62;
+
+float linea_alghe(float z) {
+	return mix(quota_muro, quota_massi, smoothstep(0.15, 1.6, z - muro_z));
+}
+
+struct Riva {
+	vec3 colore;
+	vec3 normale; // nel mondo
+	float ruvido;
+	float ombra;
+	float lucido;
+};
+
+// Un foglio steso sul mondo dai tre lati; si legge solo il lato che conta.
+void stendi(sampler2D foto, sampler2D rilievo, vec3 p, vec3 n, float metri, out vec4 c, out vec3 spinta, out float ombra) {
+	vec3 w = pow(abs(n), vec3(8.0));
+	w /= w.x + w.y + w.z;
+	c = vec4(0.0);
+	spinta = vec3(0.0);
+	ombra = 0.0;
+	vec3 q = p / metri;
+	vec3 dx = dFdx(q), dy = dFdy(q);
+	if (w.x > 0.06) {
+		vec2 uv = vec2(q.z + 0.37, -q.y);
+		vec4 t = textureGrad(foto, uv, vec2(dx.z, -dx.y), vec2(dy.z, -dy.y));
+		vec3 r = textureGrad(rilievo, uv, vec2(dx.z, -dx.y), vec2(dy.z, -dy.y)).xyz;
+		c += t * w.x; spinta += vec3(0.0, r.y * 2.0 - 1.0, r.x * 2.0 - 1.0) * w.x; ombra += r.z * w.x;
+	}
+	if (w.y > 0.06) {
+		vec2 uv = vec2(q.x, q.z + 0.71);
+		vec4 t = textureGrad(foto, uv, dx.xz, dy.xz);
+		vec3 r = textureGrad(rilievo, uv, dx.xz, dy.xz).xyz;
+		c += t * w.y; spinta += vec3(r.x * 2.0 - 1.0, 0.0, 1.0 - r.y * 2.0) * w.y; ombra += r.z * w.y;
+	}
+	if (w.z > 0.06) {
+		vec2 uv = vec2(q.x, -q.y);
+		vec4 t = textureGrad(foto, uv, vec2(dx.x, -dx.y), vec2(dy.x, -dy.y));
+		vec3 r = textureGrad(rilievo, uv, vec2(dx.x, -dx.y), vec2(dy.x, -dy.y)).xyz;
+		c += t * w.z; spinta += vec3(r.x * 2.0 - 1.0, r.y * 2.0 - 1.0, 0.0) * w.z; ombra += r.z * w.z;
+	}
+	float tot = dot(w, step(vec3(0.06), w));
+	c /= tot; spinta /= tot; ombra /= tot;
+}
+
+void marea(inout Riva s, vec3 p, vec3 faccia, float forza) {
+	vec2 u = vec2(p.x + p.z * 0.83, p.y + p.z * 0.31);
+	vec4 m1 = texture(macchie, u / 2.9);
+	vec4 m2 = texture(macchie, u / 0.83 + 0.3);
+	float e = p.y - linea_alghe(p.z) + (m1.g - 0.5) * 0.20 + (m2.g - 0.5) * 0.09;
+	float fine = m2.b * 0.6 + m1.b * 0.4;
+	// sotto la linea: pellicola di alga, pietra bagnata
+	float sotto = smoothstep(0.06, -0.10, e) * forza;
+	float verde = sotto * smoothstep(0.35, 0.75, m1.r * 0.6 + fine * 0.5);
+	s.colore = mix(s.colore, s.colore * vec3(0.52, 0.48, 0.36), sotto * 0.85);
+	s.colore = mix(s.colore, vec3(0.060, 0.066, 0.020) * (0.6 + fine), verde * 0.45);
+	s.ruvido = mix(s.ruvido, 0.34 + 0.25 * fine, sotto);
+	// fascia nera: lichene a crosta dove arrivano solo gli spruzzi
+	float nera = smoothstep(-0.10, 0.04, e) * smoothstep(0.78, 0.26, e);
+	nera = smoothstep(0.36, 0.62, nera + (fine - 0.5) * 0.62 + (m1.g - 0.5) * 0.35) * forza;
+	s.colore = mix(s.colore, vec3(0.017, 0.0175, 0.018) * (0.55 + 0.9 * m2.a) + s.colore * 0.045, nera * 0.97);
+	s.ruvido = mix(s.ruvido, 0.85, nera);
+	s.lucido = mix(s.lucido, 0.10, nera);
+	// balani: fitti sulla linea, radi sotto
+	float folti = (smoothstep(-0.22, -0.04, e) * smoothstep(0.20, 0.06, e) * 0.90 + 0.10 * sotto) * (0.05 + 1.25 * mix(m1.b, m2.g, 0.5)) * forza;
+	if (folti > 0.03) {
+		vec4 c; vec3 r; float o;
+		stendi(balani_colore, balani_normali, p, faccia, 0.42, c, r, o);
+		float ci = smoothstep(1.0 - folti - 0.05, 1.0 - folti + 0.05, c.a) * step(0.12, c.a);
+		s.colore = mix(s.colore * mix(1.0, 0.72, folti), c.rgb * 0.70, ci);
+		s.normale = normalize(mix(s.normale, faccia, ci * 0.5) + r * ci * 1.0);
+		s.ruvido = mix(s.ruvido, 0.72, ci);
+		s.lucido = mix(s.lucido, 0.35, ci);
+		s.ombra *= mix(1.0, o, ci);
+	}
+	// licheni: all'asciutto, più fitti dove la pietra guarda il cielo
+	float asciutto = smoothstep(0.34, 0.72, e) * licheni_quanti * (0.55 + 0.45 * smoothstep(-0.2, 0.7, faccia.y)) * smoothstep(0.32, 0.62, m1.r * 0.62 + m1.g * 0.42) * forza;
+	if (asciutto > 0.03) {
+		vec4 c; vec3 r; float o;
+		stendi(licheni_colore, licheni_normali, p, faccia, 0.95, c, r, o);
+		float ci = smoothstep(1.0 - asciutto - 0.03, 1.0 - asciutto + 0.03, c.a) * step(0.12, c.a);
+		s.colore = mix(s.colore, c.rgb * 0.92, ci * 0.94);
+		s.normale = normalize(s.normale + r * ci * 0.8);
+		s.ruvido = mix(s.ruvido, 0.95, ci);
+		s.ombra *= mix(1.0, o, ci);
+	}
+}

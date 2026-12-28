@@ -73,6 +73,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Orme disegnate lungo i giri dei paesani | inventata | in uso a Floe | le piste dicono dove si cammina, senza calcoli mentre si gioca | [scheda](#orme-disegnate-lungo-i-giri-dei-paesani) |
 | Erba che sente chi passa | adattata | spenta | manca la prova in uno scontro vero | [scheda](#terreno-che-sente-chi-passa) |
 | Acqua sotto un villaggio | adattata | in uso | palafitte con i piedi nell'acqua | [scheda](#acqua-sotto-un-villaggio) |
+| Fasce di marea legate alla quota nel mondo | inventata | in prova | licheni, balani e pietra nera sulla stessa linea su muro, massi e sabbia, senza dipingere ogni pezzo | [scheda](#riva-del-porto-marea-massi-e-alghe) |
+| Balani e licheni su un foglio con l'ordine di comparsa nel canale alfa | inventata | in prova | la quantità cambia senza mai tagliare un guscio a metà | [scheda](#riva-del-porto-marea-massi-e-alghe) |
+| Fronde posate una a una sulla pietra vera | inventata | in prova | ogni alga parte dalla roccia, cade per peso e si appoggia | [scheda](#riva-del-porto-marea-massi-e-alghe) |
 
 ### Fluidità e memoria
 
@@ -405,6 +408,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud, stesse inquadrature prima e dopo. PC: millisecondi e memoria da misurare; la mappa pesa 64 KB.
 - **Limiti:** il fondale piegato c'è solo nell'acqua con lo specchio, che ha già la copia dello schermo. Solo Stillmere ha onde vere.
 - **Dove sta:** `storybook_water.gdshaderinc`, `storybook_brook.gdshader`, `water_motion.gd`; E-205, E-206, E-207.
+
+### Riva del porto: marea, massi e alghe
+- **Origine:** inventata, con massi e sabbia da scansioni CC0.
+- **Stato:** in prova, nell'angolo campione sotto lo scolo della banchina.
+- **Problema:** scogli e muro dovevano sembrare bagnati dalla stessa marea, con alghe che pendono dalla pietra e non tappeti incollati.
+- **Come funziona:** le fasce (licheni gialli, licheni neri, balani, alghe) si calcolano dalla quota nel mondo in un pezzo di shader condiviso. Balani e licheni stanno su un foglio che si ripete; il canale alfa dice a ognuno quando comparire, così non esistono mezzi gusci. Le fronde nascono in Blender da un punto della pietra, cadono per il loro peso e si fermano dove toccano. Le alghe hanno tre livelli, uno ogni 3 m di riva.
+- **Come si usa:** [come si rifà](../assets/art/environments/narrows_riva/README.md).
+- **Misurato:** cloud, inquadratura della tavola a 1280×720: 50 disegni e 1,27 milioni di triangoli con le ombre. A 10 m e a 25 m il cambio delle alghe, fotografato dallo stesso punto con i due livelli, si vede appena. Memoria delle texture 108 MB in BC7, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
+- **Limiti:** la marea è ferma e le alghe non si muovono. Il cambio fra i livelli delle alghe è netto.
+- **Provato e scartato:** fronde disegnate come file di tondi (parevano salsicce: ora il contorno è un'unica forma), strisce con le facce al contrario (alghe nere), rumore fine sul banco di roccia (carta stropicciata), pietra da costruzione sul banco di roccia (sembrava gesso).
+- **Dove sta:** `tools/blender/narrows_porto_verde/`, `assets/art/environments/narrows_riva/`, `src/levels/narrows_porto/riva/`.
 
 ### Acqua senza copia dello schermo
 - **Origine:** adattata
