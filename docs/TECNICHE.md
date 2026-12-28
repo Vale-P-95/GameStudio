@@ -463,6 +463,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
+- **Tecniche degli studi per il porto** (ombre, stanze, seconda luce, ripetizioni), con l'elenco delle prove sul PC: [candidate](ricerche/alleggerimento/tecniche-degli-studi.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
 - **Sfumatura scura alla base** di muri e rocce: [sesto giro](ricerche/video-youtube/README.md#sesto-giro-26122026-blender-con-claude-higgsfield-material-maker).
