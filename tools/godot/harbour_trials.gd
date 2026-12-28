@@ -9,8 +9,9 @@
 ## turned (a negative number is what culling saves). The voices of harbour_cost (shadows of the sun,
 ## of the open sky and of the lamps, the sea...) are measured by harbour_cost itself.
 ## For each view it writes the picture of each change beside the one without it, of the very same
-## instant, and counts the points that differ. Look at them before believing a saving. The fire that
-## stands still does not show in a still picture: it has to be judged moving.
+## instant, and counts the points that differ; "controllo" is how many differ with no change at all.
+## Look at them before believing a saving. The fire that stands still does not show in a still
+## picture: it has to be judged moving.
 extends "res://tools/godot/harbour_cost.gd"
 
 const Occluders := preload("res://tools/godot/harbour_occluders.gd")
@@ -21,6 +22,7 @@ const FULL_FILTER := "filtro delle ombre pieno"
 const NEAR_REACH := 90.0
 
 var _seen: Array[Dictionary] = []
+var _made: Dictionary = {}
 
 
 ## The filter of the shadows is not a property of anything: this makes it one.
@@ -44,11 +46,17 @@ class Filter:
 
 func _open_level() -> void:
 	await super()
+	# Without a graphics card only the working of the trial is checked: the shadow maps go small, or
+	# a single frame takes minutes and the memory runs out.
+	if _software:
+		RenderingServer.directional_shadow_atlas_set_size(512, true)
+		get_viewport().positional_shadow_atlas_size = 512
+		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	var holder := Node3D.new()
 	holder.name = "TrialOccluders"
 	_level.add_child(holder)
 	var made := Occluders.add(holder, _solid_meshes())
-	_found["occlusori"] = made
+	_made = made
 	print("HARBOUR|OCCLUDERS|%s" % JSON.stringify(made))
 	if made["occlusori"] == 0:
 		_fail("nessun occlusore: la prova dell'occlusion culling non dice niente")
@@ -88,6 +96,7 @@ func _find_voices() -> void:
 
 ## The dearest points of the routes, and the middle of every lit room.
 func _worst_spots() -> Array[Vector4]:
+	print("HARBOUR|cerco i punti peggiori")
 	var spots := await super()
 	var rooms: Array[Vector4] = []
 	for room: LitRoom in _level.find_children("*", "LitRoom", false, false):
@@ -101,7 +110,11 @@ func _worst_spots() -> Array[Vector4]:
 ## Instead of the FSR 2 pair: each change and the game as it is, at the very same instant.
 func _compare(light: String, spot: Vector4) -> void:
 	get_tree().paused = true
+	# The sea and the clouds move by the clock of the shaders, which a pause does not stop.
+	var pace := Engine.time_scale
+	Engine.time_scale = 0.0
 	var name_of := "%s_%s" % [light, spot_name(spot)]
+	print("HARBOUR|immagini|%s" % name_of)
 	var as_it_is := await _picture()
 	_pictures[name_of + "_com_e"] = as_it_is
 	for title: String in _voices:
@@ -117,7 +130,13 @@ func _compare(light: String, spot: Vector4) -> void:
 		var points := Occluders.different(as_it_is, picture)
 		_seen.append({"vista": name_of, "voce": title, "punti_diversi": points})
 		print("HARBOUR|IMAGE|%s|%s|%d punti diversi" % [name_of, title, points])
+	# The same picture once more: what differs here differs by itself, and is no change of ours.
+	var again := Occluders.different(as_it_is, await _picture())
+	_seen.append({"vista": name_of, "voce": "controllo", "punti_diversi": again})
+	print("HARBOUR|IMAGE|%s|controllo|%d punti diversi" % [name_of, again])
+	_found["occlusori"] = _made
 	_found["immagini"] = _seen
+	Engine.time_scale = pace
 	get_tree().paused = false
 
 

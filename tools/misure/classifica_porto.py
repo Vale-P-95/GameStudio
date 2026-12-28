@@ -75,6 +75,10 @@ def classifica(dati):
         "|---|---|---|---|---|---|",
     ]
     cambiati = punti_cambiati(dati)
+    if "controllo" in cambiati:
+        righe.insert(
+            -3, f"Punti diversi senza cambiare niente (controllo): {cambiati['controllo']}."
+        )
     trovate = voci(dati)
     media = {v: sum(x[0] for x in viste) / len(viste) for v, viste in trovate.items()}
     for voce in sorted(trovate, key=lambda v: (v in A_PARTE, -media[v])):
