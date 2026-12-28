@@ -1,6 +1,6 @@
 # I Narrows, il porto delle due rive: design del livello
 
-> **Livello precedente.** Descrive la terra di 512 × 512 m ancora nel gioco. Dal 27/12/2026 il porto si rifà in stile realistico, con edifici ripensati (D-072, D-073), e la mappa obiettivo è porto più tre zone (D-079). Schede e pianta nuove sono in corso; fino ad allora lo stato è in [narrows.md](../../../docs/stato/narrows.md).
+> **Livello precedente.** Descrive la terra di 512 × 512 m ancora nel gioco. Dal 27/12/2026 il porto si rifà in stile realistico, con edifici ripensati (D-072, D-073), e la mappa obiettivo è porto più tre zone (D-079). [Pianta e schede nuove](https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb) sono approvate sulla carta e questa terra resta solo magazzino di pezzi. Lo stato è in [narrows.md](../../../docs/stato/narrows.md).
 
 > **Fuori dal gioco (scelta di Valerio, 23/12/2026):** l'adaro non si usa e non si rifà. La sua arena (N08), la missione e il dialogo `c10_adaro_after` restano da riassegnare.
 
