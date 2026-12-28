@@ -76,7 +76,7 @@ float wood_scratch(vec2 uv, float s) {
 }
 float wood_h(vec2 uv, float wear, float s) {
     vec4 l = wood_layers(uv, s);
-    float h = 0.62 + l.x * 0.10 * (0.4 + wear) + (l.w - 0.5) * 0.07 + l.y * 0.06;
+    float h = 0.62 + l.x * 0.06 * (0.4 + wear) + (l.w - 0.5) * 0.045 + l.y * 0.06;
     h += (nz_f(uv, vec2(3.0, 7.0), 3, s + 71.0) - 0.5) * 0.30;          // hand-planed undulation
     vec3 d = nz_cell(uv, vec2(46.0), s + 73.0);
     h -= wear * 0.16 * step(0.86, d.z) * (1.0 - smoothstep(0.08, 0.26, d.x));   // dents
@@ -88,19 +88,19 @@ vec3 wood_c(vec2 uv, float wear, float s) {
     vec4 l = wood_layers(uv, s);
     float big = nz_f(uv, vec2(2.0, 4.0), 4, s + 81.0);
     float mid = nz_f(uv, vec2(5.0, 34.0), 3, s + 83.0);
-    vec3 c = mix(vec3(0.400, 0.305, 0.222), vec3(0.500, 0.392, 0.290), smoothstep(0.25, 0.75, mid));
+    vec3 c = mix(vec3(0.420, 0.322, 0.236), vec3(0.488, 0.380, 0.280), smoothstep(0.25, 0.75, mid));
     c = mix(c, vec3(0.485, 0.432, 0.368), smoothstep(0.40, 0.72, big) * 0.45);   // grey where the oil is gone
-    c = mix(c, c * vec3(0.68, 0.63, 0.57), clamp(l.x, 0.0, 1.0) * 0.38);
+    c = mix(c, c * vec3(0.68, 0.63, 0.57), clamp(l.x, 0.0, 1.0) * 0.22);
     float grime = nz_f(uv, vec2(7.0, 11.0), 5, s + 87.0);
     c *= 0.82 + 0.36 * grime;                                                  // trodden dirt
     c = mix(c, c * 0.84, smoothstep(0.60, 0.78, nz_f(uv, vec2(23.0, 37.0), 4, s + 89.0)) * wear);
-    c *= 0.90 + 0.20 * l.w;
-    c *= 1.0 - 0.15 * smoothstep(0.66, 0.90, nz_v(uv + vec2(0.0, (nz_f(uv, vec2(2.0, 6.0), 4, s) - 0.5) * 0.047), vec2(210.0, 1100.0), s + 61.0)) * (0.4 + l.x);
+    c *= 0.945 + 0.11 * l.w;
+    c *= 1.0 - 0.07 * smoothstep(0.66, 0.90, nz_v(uv + vec2(0.0, (nz_f(uv, vec2(2.0, 6.0), 4, s) - 0.5) * 0.047), vec2(210.0, 1100.0), s + 61.0)) * (0.4 + l.x);
     vec3 kk = nz_cell(uv, vec2(2.0, 5.0), s + 23.0);
     float kring = 0.5 + 0.5 * sin(kk.x * 170.0 + 4.0 * nz_v(uv, vec2(30.0), s + 4.0));
     c = mix(c, vec3(0.27, 0.19, 0.125) * (0.8 + 0.35 * kring + 0.3 * l.w), l.y * 0.50);
     if (kk.z > 0.90) c *= 1.0 - 0.28 * exp(-pow((kk.x - 0.13) * 22.0, 2.0));
-    c = mix(c, vec3(0.17, 0.12, 0.08), l.z * 0.8);
+    c = mix(c, vec3(0.20, 0.145, 0.10), l.z * 0.55);
     vec3 d = nz_cell(uv, vec2(46.0), s + 73.0);
     c *= 1.0 - wear * 0.22 * step(0.86, d.z) * (1.0 - smoothstep(0.08, 0.24, d.x));
     float st = smoothstep(0.62, 0.78, nz_f(uv, vec2(4.0, 6.0), 4, s + 91.0));
@@ -187,18 +187,18 @@ STONE = COMMON + """
 const int ST_ROWS = 15;
 // x: distance to the joint (tile units, >0 inside the stone), y: stone id, zw: position inside the stone -1..1
 vec4 st_block(vec2 uv, float s) {
-    vec2 w = uv + (vec2(nz_f(uv, vec2(14.0), 3, s + 1.0), nz_f(uv, vec2(8.0), 3, s + 2.0)) - 0.5) * vec2(0.017, 0.014)
+    vec2 w = uv + (vec2(nz_f(uv, vec2(14.0), 3, s + 1.0), nz_f(uv, vec2(8.0), 3, s + 2.0)) - 0.5) * vec2(0.007, 0.006)
                 + (vec2(nz_f(uv, vec2(60.0), 3, s + 3.0), nz_f(uv, vec2(60.0), 3, s + 4.0)) - 0.5) * 0.0067;
     float tot = 0.0;
-    for (int i = 0; i < ST_ROWS; i++) tot += 0.55 + 1.05 * nz_h(vec2(float(i), 3.0), s);
+    for (int i = 0; i < ST_ROWS; i++) tot += 0.85 + 0.30 * nz_h(vec2(float(i), 3.0), s);
     float y = fract(w.y) * tot, y0 = 0.0, hh = 1.0; int row = 0;
-    for (int i = 0; i < ST_ROWS; i++) { float h = 0.55 + 1.05 * nz_h(vec2(float(i), 3.0), s);
+    for (int i = 0; i < ST_ROWS; i++) { float h = 0.85 + 0.30 * nz_h(vec2(float(i), 3.0), s);
         if (y >= y0 && y < y0 + h) { row = i; hh = h; break; } y0 += h; }
-    int n = 6 + int(nz_h(vec2(float(row), 7.0), s) * 3.99);
+    int n = 10 + int(nz_h(vec2(float(row), 7.0), s) * 2.99);
     float wt = 0.0;
-    for (int i = 0; i < n; i++) wt += 0.55 + 0.9 * nz_h(vec2(float(row), float(i) + 11.0), s);
-    float x = fract(w.x + nz_h(vec2(float(row), 5.0), s)) * wt, x0 = 0.0, ww = 1.0; int col = 0;
-    for (int i = 0; i < n; i++) { float a = 0.55 + 0.9 * nz_h(vec2(float(row), float(i) + 11.0), s);
+    for (int i = 0; i < n; i++) wt += 0.75 + 0.5 * nz_h(vec2(float(row), float(i) + 11.0), s);
+    float x = fract(w.x + (mod(float(row), 2.0) * 0.5 + 0.3 * nz_h(vec2(float(row), 5.0), s)) / float(n)) * wt, x0 = 0.0, ww = 1.0; int col = 0;
+    for (int i = 0; i < n; i++) { float a = 0.75 + 0.5 * nz_h(vec2(float(row), float(i) + 11.0), s);
         if (x >= x0 && x < x0 + a) { col = i; ww = a; break; } x0 += a; }
     float dx = min(x - x0, x0 + ww - x) / wt, dy = min(y - y0, y0 + hh - y) / tot;
     float r = 0.002 + 0.005 * nz_h(vec2(float(row), float(col)), s + 2.0);   // rounded corners
@@ -211,7 +211,7 @@ float st_chip(vec2 uv, float s) {   // bites out of the edges
     return smoothstep(0.55, 0.78, nz_f(uv, vec2(30.0), 4, s + 61.0));
 }
 float st_mortar(vec4 b, vec2 uv, float s) {   // 1 in the joint
-    b.x -= st_chip(uv, s) * 0.006;
+    b.x -= st_chip(uv, s) * 0.0045;
     float gap = 0.0020 + 0.0043 * nz_f(uv, vec2(21.0), 3, s + 5.0);
     return 1.0 - smoothstep(gap - 0.0008, gap + 0.0008, b.x);
 }
@@ -219,9 +219,9 @@ float stone_face(vec2 uv, vec4 b, float s) {
     vec2 off = vec2(b.y, fract(b.y * 7.13));
     vec3 c = nz_cell(uv + off * 0.3, vec2(20.0), s + 9.0);     // broken facets
     vec2 tilt = vec2(fract(b.y * 13.7), fract(b.y * 29.3)) - 0.5;
-    float f = 0.62 + dot(tilt, b.zw) * 0.20 + (fract(b.y * 3.1) - 0.5) * 0.14;
+    float f = 0.62 + dot(tilt, b.zw) * 0.12 + (fract(b.y * 3.1) - 0.5) * 0.09;
     f += (c.z - 0.5) * 0.10 * smoothstep(0.0, 0.25, c.y - c.x);
-    f += (nz_f(uv + off, vec2(21.0), 5, s + 11.0) - 0.5) * 0.34;
+    f += (nz_f(uv + off, vec2(21.0), 5, s + 11.0) - 0.5) * 0.28;
     f += (nz_f(uv + off, vec2(105.0), 3, s + 13.0) - 0.5) * 0.085;
     vec3 t = nz_cell(uv + off, vec2(87.0, 165.0), s + 15.0);   // chisel bites
     f -= (1.0 - smoothstep(0.1, 0.55, t.x)) * step(0.45, t.z) * 0.045;
@@ -280,7 +280,7 @@ float pale_saw(vec2 uv, float s) {   // teeth marks across the grain, in uneven 
 }
 float pale_h(vec2 uv, float wear, float s) {
     vec4 l = wood_layers(uv, s);
-    float h = 0.62 + l.x * 0.05 + (l.w - 0.5) * 0.10 + (nz_f(uv, vec2(3.0, 7.0), 3, s + 71.0) - 0.5) * 0.16;
+    float h = 0.62 + l.x * 0.03 + (l.w - 0.5) * 0.055 + (nz_f(uv, vec2(3.0, 7.0), 3, s + 71.0) - 0.5) * 0.16;
     h += (nz_f(uv, vec2(180.0, 420.0), 2, s + 115.0) - 0.5) * 0.09;
     return clamp(h - pale_saw(uv, s) * 0.11 - l.z * 0.30, 0.0, 1.0);
 }
@@ -289,10 +289,10 @@ vec3 pale_c(vec2 uv, float wear, float s) {
     float mid = nz_f(uv, vec2(4.0, 29.0), 4, s + 83.0), big = nz_f(uv, vec2(2.0, 5.0), 4, s + 81.0);
     vec3 c = mix(vec3(0.66, 0.545, 0.395), vec3(0.755, 0.645, 0.485), smoothstep(0.3, 0.7, mid));
     c = mix(c, vec3(0.62, 0.595, 0.54), smoothstep(0.45, 0.75, big) * wear);     // silvered by salt air
-    c = mix(c, c * vec3(0.78, 0.70, 0.60), clamp(l.x, 0.0, 1.0) * 0.55);
-    c *= 0.91 + 0.18 * l.w;
+    c = mix(c, c * vec3(0.78, 0.70, 0.60), clamp(l.x, 0.0, 1.0) * 0.30);
+    c *= 0.95 + 0.10 * l.w;
     c = mix(c, vec3(0.34, 0.245, 0.16), l.y * 0.60);
-    c = mix(c, vec3(0.30, 0.23, 0.16), l.z * 0.7);
+    c = mix(c, vec3(0.36, 0.28, 0.20), l.z * 0.5);
     c *= 1.0 - 0.07 * pale_saw(uv, s);
     c *= 0.90 + 0.20 * nz_f(uv, vec2(13.0, 17.0), 5, s + 117.0);
     return clamp(c, 0.0, 1.0);
@@ -313,7 +313,7 @@ float oak_check(vec2 uv, float s) {   // drying splits along the grain
 }
 float oak_h(vec2 uv, float wear, float s) {
     vec4 l = wood_layers(uv, s);
-    float h = 0.62 + l.x * 0.12 + (l.w - 0.5) * 0.10 + (nz_f(uv, vec2(3.0, 6.0), 3, s + 71.0) - 0.5) * 0.34;
+    float h = 0.62 + l.x * 0.07 + (l.w - 0.5) * 0.055 + (nz_f(uv, vec2(3.0, 6.0), 3, s + 71.0) - 0.5) * 0.34;
     return clamp(h - oak_check(uv, s) * 0.42 - l.z * 0.2, 0.0, 1.0);
 }
 vec3 oak_c(vec2 uv, float wear, float s) {
@@ -321,8 +321,8 @@ vec3 oak_c(vec2 uv, float wear, float s) {
     float mid = nz_f(uv, vec2(5.0, 34.0), 3, s + 83.0), big = nz_f(uv, vec2(2.0, 4.0), 4, s + 81.0);
     vec3 c = mix(vec3(0.245, 0.170, 0.108), vec3(0.355, 0.255, 0.165), smoothstep(0.25, 0.75, mid));
     c = mix(c, vec3(0.34, 0.285, 0.225), smoothstep(0.5, 0.78, big) * wear);
-    c = mix(c, c * 0.62, clamp(l.x, 0.0, 1.0) * 0.65);
-    c *= 0.86 + 0.28 * l.w;
+    c = mix(c, c * 0.68, clamp(l.x, 0.0, 1.0) * 0.42);
+    c *= 0.92 + 0.16 * l.w;
     c = mix(c, c * 1.45, oak_ray(uv, s) * 0.5);
     c = mix(c, vec3(0.13, 0.09, 0.06), max(l.y * 0.6, oak_check(uv, s) * 0.85));
     c *= 0.85 + 0.30 * nz_f(uv, vec2(9.0, 13.0), 5, s + 117.0);
@@ -350,7 +350,7 @@ float chisel_marks(vec2 uv, float s) {
 }
 float chisel_h(vec2 uv, float wear, float s) {
     float h = 0.55 + (nz_f(uv, vec2(5.0), 5, s + 11.0) - 0.5) * 0.55 + (nz_f(uv, vec2(40.0), 4, s + 13.0) - 0.5) * 0.18;
-    h -= chisel_marks(uv, s) * (0.17 - 0.09 * wear);
+    h -= chisel_marks(uv, s) * (0.095 - 0.05 * wear);
     vec3 p = nz_cell(uv + nz_w(uv, 260.0, s), vec2(70.0), s + 17.0);
     h -= step(0.94, p.z) * (1.0 - smoothstep(0.1, 0.45, p.x)) * 0.10;
     return clamp(h, 0.0, 1.0);
@@ -360,7 +360,7 @@ vec3 chisel_c(vec2 uv, float wear, float s) {
     c = mix(c, vec3(0.60, 0.535, 0.43), smoothstep(0.55, 0.75, nz_f(uv, vec2(3.0), 5, s + 37.0)) * 0.6);
     c *= 0.88 + 0.24 * nz_f(uv + nz_w(uv, 180.0, s), vec2(180.0), 3, s + 39.0);
     c = mix(c, vec3(0.70, 0.695, 0.66), smoothstep(0.64, 0.76, nz_f(uv, vec2(11.0), 5, s + 35.0)) * 0.4);
-    c *= 1.0 + 0.10 * chisel_marks(uv, s);
+    c *= 1.0 + 0.035 * chisel_marks(uv, s);
     return clamp(c, 0.0, 1.0);
 }
 float chisel_r(vec2 uv, float wear, float s) { return clamp(0.80 - 0.18 * wear * smoothstep(0.45, 0.7, nz_f(uv, vec2(4.0), 4, s + 51.0)), 0.0, 1.0); }
@@ -423,10 +423,11 @@ float cloth_r(vec2 uv, float wear, float s) { return 0.93; }
 
 # ---------------------------------------------------------------- wrought iron (hoops, straps, pots); B of ORM = metal
 IRON = COMMON + """
-float iron_rust(vec2 uv, float wear, float s) {
-    float n = nz_f(uv, vec2(5.0), 6, s + 21.0);
-    float hollow = 1.0 - smoothstep(0.1, 0.55, nz_cell(uv + nz_w(uv, 80.0, s), vec2(34.0), s + 3.0).x);
-    return smoothstep(0.66 - 0.16 * wear, 0.76 - 0.10 * wear, n + hollow * 0.05);
+float iron_rust(vec2 uv, float wear, float s) {   // only in the bottom of the hammer hollows
+    vec3 c = nz_cell(uv + nz_w(uv, 70.0, s), vec2(46.0), s + 5.0);
+    float d = c.x + (nz_f(uv, vec2(190.0), 3, s + 3.0) - 0.5) * 0.35;
+    float some = smoothstep(0.56 - 0.2 * wear, 0.68 - 0.2 * wear, nz_f(uv, vec2(5.0), 5, s + 21.0));
+    return (1.0 - smoothstep(0.16, 0.36, d)) * some;
 }
 float iron_m(vec2 uv, float wear, float s) { return 1.0 - iron_rust(uv, wear, s); }
 float iron_h(vec2 uv, float wear, float s) {   // shallow hammer blows, then pitting
@@ -469,6 +470,161 @@ vec3 clay_c(vec2 uv, float wear, float s) {
 float clay_r(vec2 uv, float wear, float s) { return clamp(0.82 + (nz_f(uv, vec2(9.0), 4, s + 31.0) - 0.5) * 0.2, 0.0, 1.0); }
 """
 
+# ---------------------------------------------------------------- twisted hemp rope: U along the rope, V once around
+ROPE = COMMON + """
+// x: height, y: strand id, z: fibre
+vec3 rope_l(vec2 uv, float s) {
+    vec2 w = uv + (nz_v(uv, vec2(9.0, 3.0), s + 1.0) - 0.5) * vec2(0.0, 0.025);
+    float t = w.y * 3.0 + w.x * 2.0;
+    float id = mod(floor(t), 3.0), q = fract(t) * 2.0 - 1.0;
+    float body = sqrt(max(0.0, 1.0 - q * q * q * q));
+    float y = fract(fract(t) * 3.0 + w.x * 9.0);                       // yarns, laid against the twist
+    float yarn = sqrt(max(0.0, 1.0 - pow(y * 2.0 - 1.0, 2.0)));
+    float fib = nz_f(vec2(uv.x * 9.0 - uv.y * 4.0, uv.y * 7.0 + uv.x * 3.0), vec2(9.0, 40.0), 3, s + 5.0);
+    return vec3(body * (0.72 + 0.20 * yarn) + (fib - 0.5) * 0.12, id, fib);
+}
+float rope_h(vec2 uv, float wear, float s) {
+    return clamp(rope_l(uv, s).x + (nz_f(uv, vec2(120.0), 2, s + 9.0) - 0.5) * 0.14 * wear, 0.0, 1.0);
+}
+vec3 rope_c(vec2 uv, float wear, float s) {
+    vec3 l = rope_l(uv, s);
+    vec3 c = mix(vec3(0.54, 0.42, 0.25), vec3(0.72, 0.60, 0.40), nz_f(uv, vec2(17.0, 23.0), 4, s + 11.0));
+    c *= 0.62 + 0.42 * smoothstep(0.0, 0.8, l.x);
+    c *= 0.82 + 0.36 * l.z;
+    c = mix(c, vec3(0.40, 0.34, 0.25), wear * smoothstep(0.5, 0.75, nz_f(uv, vec2(5.0), 4, s + 13.0)) * 0.7);  // tar and hands
+    return clamp(c, 0.0, 1.0);
+}
+float rope_r(vec2 uv, float wear, float s) { return 0.90; }
+"""
+
+# ---------------------------------------------------------------- wicker: upright stakes, weavers over and under
+WICKER = COMMON + """
+// x: height, y: rod tone, z: 1 on a stake
+vec3 wicker_l(vec2 uv, float s) {
+    const float ST = 14.0, RW = 56.0;
+    vec2 w = uv + vec2(nz_v(uv, vec2(7.0, 11.0), s + 1.0) - 0.5, nz_v(uv, vec2(13.0, 7.0), s + 2.0) - 0.5) * vec2(0.008, 0.007);
+    float row = mod(floor(w.y * RW), RW), fy = fract(w.y * RW) * 2.0 - 1.0;
+    float over = cos(3.14159265 * (w.x * ST + row));                   // +1 in front of a stake, -1 behind
+    fy /= 0.82 + 0.36 * nz_h(vec2(row, 4.0), s + 6.0);                        // rods of uneven thickness
+    float round_y = sqrt(max(0.0, 1.0 - fy * fy * 0.92));
+    float weave = (0.30 + 0.34 * over + 0.30 * round_y) * step(0.02, round_y);
+    float fx = fract(w.x * ST) * 2.0 - 1.0;                             // stake centred between the integers
+    float stake = abs(fx) < 0.30 ? 0.24 + 0.40 * sqrt(max(0.0, 1.0 - pow(fx / 0.30, 2.0))) : 0.0;
+    float sx = mod(floor(w.x * ST), ST);
+    if (stake > weave) return vec3(stake, nz_h(vec2(sx, 1.0), s + 7.0), 1.0);
+    return vec3(weave, nz_h(vec2(row, 2.0), s + 8.0), 0.0);
+}
+float wicker_h(vec2 uv, float wear, float s) {
+    vec3 l = wicker_l(uv, s);
+    return clamp(l.x + (nz_f(uv, vec2(40.0, 300.0), 3, s + 9.0) - 0.5) * 0.08, 0.0, 1.0);
+}
+vec3 wicker_c(vec2 uv, float wear, float s) {
+    vec3 l = wicker_l(uv, s);
+    vec3 c = mix(vec3(0.56, 0.40, 0.21), vec3(0.74, 0.58, 0.35), l.y);
+    c *= 0.55 + 0.50 * smoothstep(0.0, 0.85, l.x);
+    vec2 g = l.z > 0.5 ? vec2(400.0, 30.0) : vec2(30.0, 400.0);
+    c *= 0.86 + 0.28 * nz_f(uv, g, 3, s + 11.0);
+    c = mix(c, vec3(0.47, 0.42, 0.34), wear * smoothstep(0.5, 0.75, nz_f(uv, vec2(4.0), 5, s + 13.0)) * 0.6);   // weathered grey
+    return clamp(c, 0.0, 1.0);
+}
+float wicker_r(vec2 uv, float wear, float s) { return clamp(0.62 + 0.3 * wear * nz_f(uv, vec2(5.0), 4, s + 15.0), 0.0, 1.0); }
+"""
+
+# ---------------------------------------------------------------- bark: U along the log, V once around
+BARK = COMMON + """
+// x: distance from a furrow, y: plate id
+vec2 bark_l(vec2 uv, float s) {
+    vec2 w = uv + (vec2(nz_f(uv, vec2(5.0, 9.0), 4, s + 1.0), nz_f(uv, vec2(5.0, 9.0), 4, s + 2.0)) - 0.5) * vec2(0.14, 0.07);
+    w += (nz_f(uv, vec2(31.0), 3, s + 3.0) - 0.5) * 0.015;
+    vec3 c = nz_cell(w, vec2(2.0, 14.0), s + 5.0);
+    return vec2(c.y - c.x, c.z);
+}
+float bark_h(vec2 uv, float wear, float s) {
+    vec2 l = bark_l(uv, s);
+    float h = 0.18 + 0.50 * smoothstep(0.02, 0.38, l.x) + (l.y - 0.5) * 0.16;
+    h += (nz_f(uv, vec2(23.0, 61.0), 4, s + 7.0) - 0.5) * 0.36 + (nz_f(uv, vec2(5.0, 90.0), 4, s + 12.0) - 0.5) * 0.45;
+    return clamp(h, 0.0, 1.0);
+}
+vec3 bark_c(vec2 uv, float wear, float s) {
+    vec2 l = bark_l(uv, s);
+    vec3 c = mix(vec3(0.34, 0.27, 0.21), vec3(0.52, 0.45, 0.36), nz_f(uv, vec2(9.0, 23.0), 4, s + 11.0));
+    c = mix(vec3(0.27, 0.205, 0.15), c, smoothstep(0.0, 0.45, l.x));
+    c *= 0.72 + 0.56 * nz_f(uv, vec2(5.0, 90.0), 4, s + 12.0);                  // fibres along the log
+    c *= 0.82 + 0.36 * nz_f(uv, vec2(60.0, 150.0), 3, s + 13.0);
+    c = mix(c, vec3(0.62, 0.61, 0.54), wear * smoothstep(0.58, 0.72, nz_f(uv, vec2(7.0, 9.0), 5, s + 17.0)) * smoothstep(0.2, 0.4, l.x));  // lichen
+    return clamp(c, 0.0, 1.0);
+}
+float bark_r(vec2 uv, float wear, float s) { return 0.92; }
+"""
+
+# ---------------------------------------------------------------- one sawn log end (not tiling): put it on the end cap
+LOGEND = COMMON + """
+// x: distance from the pith (1 = outer bark), y: angle 0..1
+vec2 logend_p(vec2 uv, float s) {
+    vec2 d = (uv - 0.5) * 2.0;
+    float a = atan(d.y, d.x) / 6.2831853 + 0.5;
+    float wob = 1.0 + (nz_v(vec2(a, 0.0), vec2(5.0, 1.0), s + 1.0) - 0.5) * 0.10;
+    vec2 pith = vec2(nz_h(vec2(1.0), s), nz_h(vec2(2.0), s)) * 0.14 - 0.07;
+    float rim = length(d) / (0.97 * wob);
+    float r = mix(length(d - pith), length(d), smoothstep(0.1, 0.85, rim));
+    return vec2(r / (0.97 * wob), a);
+}
+float logend_check(vec2 p, float s) {   // drying cracks from the pith outwards
+    float m = 0.0;
+    for (int i = 0; i < 5; i++) {
+        float fi = float(i);
+        float a = nz_h(vec2(fi, 3.0), s);
+        float len = 0.30 + 0.60 * nz_h(vec2(fi, 4.0), s);
+        float da = abs(fract(p.y - a + (nz_v(vec2(p.x, fi), vec2(11.0, 8.0), s + 2.0) - 0.5) * 0.035 + 0.5) - 0.5);
+        float wid = (0.002 + 0.006 * nz_h(vec2(fi, 5.0), s)) * max(0.0, 1.0 - p.x / len);
+        m = max(m, (1.0 - smoothstep(wid * 0.4, wid, da * p.x)) * step(0.001, wid));
+    }
+    return m * (1.0 - smoothstep(0.80, 0.86, p.x));
+}
+float logend_h(vec2 uv, float wear, float s) {
+    vec2 p = logend_p(uv, s);
+    float bark = smoothstep(0.84, 0.87, p.x);
+    float ring = smoothstep(0.55, 0.95, fract(p.x * 17.0 + nz_v(vec2(p.y, p.x), vec2(9.0, 5.0), s + 3.0) * 1.6));
+    float wood = 0.55 + ring * 0.07 + (nz_f(uv, vec2(60.0), 3, s + 5.0) - 0.5) * 0.12 - logend_check(p, s) * 0.45;
+    wood += 0.012 * sin((uv.x + uv.y * 0.35) * 150.0);                     // saw strokes
+    float bk = 0.62 + (nz_f(uv, vec2(31.0), 4, s + 7.0) - 0.5) * 0.7;
+    return clamp(mix(wood, bk, bark), 0.0, 1.0);
+}
+vec3 logend_c(vec2 uv, float wear, float s) {
+    vec2 p = logend_p(uv, s);
+    float bark = smoothstep(0.84, 0.87, p.x);
+    float ring = smoothstep(0.55, 0.95, fract(p.x * 17.0 + nz_v(vec2(p.y, p.x), vec2(9.0, 5.0), s + 3.0) * 1.6));
+    vec3 c = mix(vec3(0.72, 0.58, 0.40), vec3(0.55, 0.40, 0.25), smoothstep(0.55, 0.20, p.x));   // heartwood
+    c = mix(c, c * 0.68, ring);
+    c *= 0.84 + 0.32 * nz_f(uv, vec2(40.0), 4, s + 9.0);
+    c *= 1.0 + 0.02 * sin((uv.x + uv.y * 0.35) * 150.0);
+    c = mix(c, vec3(0.50, 0.46, 0.40), wear * smoothstep(0.45, 0.75, nz_f(uv, vec2(4.0), 5, s + 11.0)) * 0.6);
+    c = mix(c, vec3(0.20, 0.13, 0.08), logend_check(p, s));
+    vec3 bk = mix(vec3(0.20, 0.14, 0.095), vec3(0.45, 0.37, 0.28), nz_f(uv, vec2(31.0), 4, s + 7.0));
+    return clamp(mix(c, bk, bark), 0.0, 1.0);
+}
+float logend_r(vec2 uv, float wear, float s) { return 0.88; }
+"""
+
+# ---------------------------------------------------------------- shared masks: R soot, G edge wear, B water (V runs down)
+MASKS = COMMON + """
+vec3 masks_c(vec2 uv, float wear, float s) {
+    vec2 w = uv + (vec2(nz_f(uv, vec2(5.0), 4, s + 1.0), nz_f(uv, vec2(5.0), 4, s + 2.0)) - 0.5) * 0.10;
+    float soot = smoothstep(0.30, 0.78, nz_f(w, vec2(3.0), 6, s + 3.0));
+    soot *= 0.72 + 0.28 * nz_f(w + vec2(0.0, uv.x * 0.0), vec2(17.0, 7.0), 4, s + 5.0);
+    soot = clamp(soot + (nz_f(uv, vec2(220.0), 2, s + 7.0) - 0.5) * 0.16, 0.0, 1.0);
+    float edge = nz_f(w, vec2(11.0), 6, s + 11.0) * 0.7 + nz_f(uv, vec2(60.0), 3, s + 13.0) * 0.3;
+    edge = smoothstep(0.62 - 0.22 * wear, 0.70, edge);
+    float x = uv.x + (nz_f(uv, vec2(3.0, 13.0), 4, s + 15.0) - 0.5) * 0.035;
+    float run = smoothstep(0.54, 0.78, nz_f(vec2(x, uv.y), vec2(23.0, 2.0), 4, s + 17.0));
+    run *= smoothstep(0.25, 0.60, nz_f(uv, vec2(5.0, 3.0), 3, s + 19.0));
+    float pool = smoothstep(0.55, 0.66, nz_f(w, vec2(4.0), 5, s + 21.0));
+    return vec3(soot, edge, clamp(max(run, pool * 0.85), 0.0, 1.0));
+}
+float masks_h(vec2 uv, float wear, float s) { return 0.5; }
+float masks_r(vec2 uv, float wear, float s) { return 0.9; }
+"""
+
 # name: (glsl, function prefix, relief in metres, wear, seed, tile in metres, export pixels, ORM blue)
 SPECS = {
     "porto_floor_wood": (WOOD, "wood", 0.007, 0.6, 3.0, 2.0, 4096, None),
@@ -481,6 +637,11 @@ SPECS = {
     "porto_coarse_cloth": (CLOTH, "cloth", 0.0025, 0.5, 2.0, 0.5, 2048, None),
     "porto_wrought_iron": (IRON, "iron", 0.006, 0.2, 7.0, 1.0, 2048, "iron"),
     "porto_terracotta": (CLAY, "clay", 0.003, 0.4, 3.0, 0.5, 2048, None),
+    "porto_rope": (ROPE, "rope", 0.006, 0.4, 2.0, 0.1, 1024, None),
+    "porto_wicker": (WICKER, "wicker", 0.008, 0.4, 4.0, 0.6, 1024, None),
+    "porto_bark": (BARK, "bark", 0.009, 0.5, 6.0, 0.32, 1024, None),
+    "porto_log_end": (LOGEND, "logend", 0.004, 0.4, 5.0, 0.12, 1024, None),
+    "porto_masks": (MASKS, "masks", 0.001, 0.5, 3.0, 2.0, 1024, None),
 }
 
 
