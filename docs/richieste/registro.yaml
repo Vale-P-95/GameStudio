@@ -168,11 +168,12 @@ voci:
       - 1
       - 3
     pr:
+      - 892
       - 866
       - 863
     prove: []
     note: >-
-      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; in corso una prova su tre.
+      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; dieci sono pronte (PR 892) e aspettano il parere di Valerio.
 
   - id: R-009
     titolo: Erba che non spunta
@@ -303,7 +304,7 @@ voci:
       - 890
     prove: []
     note: >-
-      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; modelli Meshy e Tripo fatti, Claude propone Tripo per tutto il corpo. In lavorazione occhi separati e texture 4K.
+      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; per il corpo sceglie solo Tripo. Nella notte Wren completo in Blender, con mani, abiti separati e scheletro (PR 890): secondo giro in corso, da verificare. Non è ancora nel gioco.
 
   - id: R-015
     titolo: 'Wren: scheletro e animazioni'
@@ -591,7 +592,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026. Il 28/12/2026 approva la prova subito dopo la testa, a quattro versioni, con adattamento a Godot 4.7.2 e una nostra copia migliorata.
+      È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026. Il 28/12/2026 approva la prova subito dopo la testa, a quattro versioni, con adattamento a Godot 4.7.2 e una nostra copia migliorata. Prova fatta: Claude consiglia la nostra copia solo da vicino e il materiale normale a distanza di gioco. Da verificare.
 
   - id: R-028
     titolo: Accordo su tavole e spesa, test dei modelli di immagine
@@ -657,10 +658,11 @@ voci:
       - 0
       - 1
       - 3
-    pr: []
+    pr:
+      - 889
     prove: []
     note: >-
-      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. In corso la casa dei pescatori, prima stanza al livello finale, dentro il porto senza stacchi; poi le altre tre.
+      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. La casa dei pescatori è unita al porto senza stacchi (PR 889), in misura sul PC e da verificare; poi le altre tre.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

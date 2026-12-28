@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 01:30. In corso tre lavori: la casa dei pescatori al livello finale, la testa di Wren con il corpo 3D già pronto, e le superfici con Material Maker. Il fronte del porto è finito e fermo: è sul tuo PC e aspetta la tua camminata."
+  testo: "Aggiornato il 28/12 alle 05:00. Tre cose nuove aspettano il tuo parere: il nuovo Wren completo in Blender, dieci superfici, il porto con gradini, tramonto e malta corretti. In corso il secondo giro su Wren e la misura della casa dei pescatori sul PC."
 
 fasi:
   - nome: Stile e concept
@@ -28,7 +28,7 @@ fasi:
         - {testo: "Camminata, corsa e salto disegnati", stato: fatto, link: "https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV"}
         - {testo: Presa sulla spada ridisegnata su misura, stato: fatto, link: "https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U"}
         - {testo: Telecamera dietro la spalla scelta, stato: fatto, link: "https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn"}
-        - "Volto realistico in Godot: quattro versioni a confronto, subito dopo la testa"
+        - {testo: "Volto realistico in Godot: prova fatta, aspetta il tuo parere", stato: in corso}
     cancello: Scegli lo stile del gioco e i concept di ambiente e Wren
     ricevi: Le tre prove di stile affiancate, sullo stesso Wren e sullo stesso scorcio del porto
 
@@ -39,10 +39,10 @@ fasi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
         - {testo: "Luce di mezzogiorno e tramonto, poi il mare", stato: in corso}
         - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
-        - {testo: "Casa dei pescatori: la prima stanza al livello finale", stato: in corso}
-        - {testo: "Superfici realistiche con Material Maker: prova su tre", stato: in corso}
+        - {testo: "Casa dei pescatori unita al porto: misura sul PC e secondo giro, poi il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
+        - {testo: "Dieci superfici con Material Maker pronte: aspettano il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/892"}
         - Molo, mare e scalinata, poi le altre tre stanze
-        - "Difetti da correggere: piedi sui gradini, luce al tramonto, ardesie, malta sotto l'arco"
+        - {testo: "Piedi sui gradini, tramonto e malta corretti, 15 percorsi su 15: da verificare", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
         - Erba e suoni al livello finale
         - {testo: "Contorno marrone tolto: stile realistico, senza linee", stato: fatto}
     wren:
@@ -66,11 +66,10 @@ fasi:
       passi:
         - {testo: Sei viste del volto approvate, stato: fatto}
         - {testo: "Testa 3D scelta: forma di Meshy, pelle di Tripo", stato: fatto}
-        - {testo: "Testa: occhi separati e texture 4K", stato: in corso}
+        - {testo: "Wren completo in Blender: testa, corpo, mani, abiti e scheletro. Secondo giro, poi il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/890"}
         - {testo: Spada e fodero in Blender, stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/890"}
         - Capelli con gli strumenti gratuiti di Blender, dopo la testa
-        - {testo: "Corpo: quattro viste approvate, modelli Meshy e Tripo fatti. Claude consiglia Tripo", stato: fatto}
-        - "Corpo in Blender: testa nuova, giacca separata, scheletro"
+        - {testo: "Corpo e mani: viste approvate, modelli Tripo fatti", stato: fatto}
         - Pezzi separati, maglia pulita, texture 4K
         - {testo: "Scheletro nuovo con torsione e correzioni, provato in Blender e Godot", stato: in corso, link: "https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP"}
         - Confronto con le tavole dentro Godot
