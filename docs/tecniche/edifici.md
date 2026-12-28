@@ -132,7 +132,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati.
 - **Stato:** nel porto di prova. Usata per la torre della luce.
 - **Dove sta:** [script](../../tools/blender/narrows_porto/torre.py), [fuoco](../../src/levels/narrows_porto/light_tower.gd). PR 910.
-- **Costo:** 198 mila triangoli da vicino, 27 mila oltre i 22-24 m, 208 per l'ombra, nessuna texture nuova. Millisecondi da misurare sul PC.
+- **Costo:** 178 mila triangoli da vicino, 27 mila oltre i 22-24 m, 208 per l'ombra, nessuna texture nuova. Millisecondi da misurare sul PC.
 - **Fonte:** nostra.
 - **Immagine:** [torre e gru](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
 - **Come funziona:** ogni pietra d'angolo è un blocco solo, piegato lungo lo spigolo; i corsi girano alla stessa quota su tutte le facce e si fermano alle quote di porta e feritoie. La rete delle pietre si dirada sopra la testa, le ardesie del tetto sono a spigoli vivi: da dodici metri non si distingue. La roccia sotto è quella a strati della rupe.
