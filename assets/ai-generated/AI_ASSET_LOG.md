@@ -897,3 +897,7 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 ## Armi uniche di quattro terre (27/12/2026)
 
 4 tavole concept approvate da Valerio con `muse_image_2_0` 2k (6 generate, 1,5 crediti), in `assets/art/concept/weapons/`. I modelli in gioco sono costruiti in Blender. Prompt completi e job: [prompts/armi-uniche-2026-12-27.md](prompts/armi-uniche-2026-12-27.md).
+
+## Piante e rocce del porto di The Narrows (28/12/2026)
+
+Quattro tavole con `gpt_image_2_6`, 4K, qualità alta: linea di marea, scala e muri, rupe e promontorio, dettagli. 13 crediti sui 20 concordati, saldo 317,17, nessun rifacimento. Servono solo da guida per modellare. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-piante-rocce-porto-2026-12-28.md](prompts/tavole-piante-rocce-porto-2026-12-28.md).
