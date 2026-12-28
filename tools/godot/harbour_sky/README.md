@@ -24,6 +24,13 @@ godot --path . res://tools/godot/harbour_sky/harbour_sky.tscn -- CARTELLA mare 0
   '{"environment": {"fog_sky_affect": 1.0}}'
 ```
 
+Le sagome restano le stesse e si leggono con ogni tempo? Le modifiche `{"sagome": true}` salvano anche la forma senza luce; il riquadro (parti dell'immagine da 0 a 1) sono gli archi della loggia:
+
+```bash
+godot --path . res://tools/godot/harbour_sky/harbour_sky.tscn -- CARTELLA pietra 0 1 960 540 Pioggia,Coperto nostro '{"sagome": true}'
+python3 tools/godot/harbour_sky/sagome.py CARTELLA/pietra 0.18,0.14,0.5,0.35
+```
+
 ## Misura sul PC
 
 Un comando solo, con Wren e le armi in scena. Costo di ogni tempo e delle sue parti, con memoria video:

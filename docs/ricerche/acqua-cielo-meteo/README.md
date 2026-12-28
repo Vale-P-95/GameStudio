@@ -1,5 +1,7 @@
 # Acqua, cielo, nuvole e meteo: guida di lettura
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [pioggia](../../tecniche/pioggia.md), [acqua](../../tecniche/acqua.md), [cielo](../../tecniche/cielo.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 24/12/2026. Obiettivo: resa dipinta a mano su GTX 1660 Super, Godot 4.7.
 `[A]` = pagina aperta durante la ricerca; `[V]` = vista solo nei risultati di ricerca (contenuto non verificato).
 "Da prendere" è un suggerimento nostro, non una sintesi garantita della fonte. Nessun codice è stato copiato.

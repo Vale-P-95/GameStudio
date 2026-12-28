@@ -2,6 +2,8 @@
 
 Vale per ogni sessione che genera immagini (concept, riferimenti per il 3D, tavole). Completa la regola di `CLAUDE.md` (prompt estremamente dettagliati, informazioni prese dalle altre sessioni, registro in `AI_ASSET_LOG.md`) e la regola di risparmio di `docs/COORDINATION.md` §9. Nata dal confronto Muse/Seedream del 21/12/2026 (`assets/ai-generated/prompts/confronto-muse-seedream-2026-12-21.md`).
 
+> **Dal 28/12/2026 (D-085):** GPT Image 2.6 per le tavole del porto e di Wren, Muse per le prove economiche. Per altre creature e terre il modello si concorda quando si riprendono: le righe su Seedream qui sotto restano come esperienza, non come regola. Stile: realistico, senza contorno (D-078).
+
 ## 1. Quale modello e quanto costa
 
 | Uso | Modello | Costo | Note |

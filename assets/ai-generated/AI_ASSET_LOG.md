@@ -932,3 +932,11 @@ Wren in movimento: 3 (`gpt_image_2_6`) e 1 (`muse_image_2_0`), 10 crediti, saldo
 Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della testa di Wren (`gpt_image_2_6`, 3,25) e base 3D della testa (`hunyuan3d_v3_1_image_to_3d`: primo tentativo scaduto, 22 crediti restituiti). Prompt, job ed esito: [prompts/wren-presa-testa-2026-12-27.md](prompts/wren-presa-testa-2026-12-27.md).
 
 Interni del porto: otto tavole e due correzioni (`gpt_image_2_6`, 2K), 10 immagini, 17,5 crediti sui 20 concordati. Approvate da Valerio il 28/12/2026. Prompt e job: [prompts/interni-porto-narrows-2026-12-28.md](prompts/interni-porto-narrows-2026-12-28.md).
+
+## Wren, tavole di dettaglio per i primi piani (28/12/2026)
+
+2 tavole con `gpt_image_2_6` alta 4K, 6,5 crediti: volto da vicino, mani e materiali. Riferimenti per il modello, non entrano nel gioco. Prompt completi, allegati, job e difetti da ignorare: [prompts/wren-primi-piani-2026-12-28.md](prompts/wren-primi-piani-2026-12-28.md).
+
+## Piante e rocce del porto di The Narrows (28/12/2026)
+
+Quattro tavole con `gpt_image_2_6`, 4K, qualità alta: linea di marea, scala e muri, rupe e promontorio, dettagli. 13 crediti sui 20 concordati, saldo 317,17, nessun rifacimento. Servono solo da guida per modellare. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-piante-rocce-porto-2026-12-28.md](prompts/tavole-piante-rocce-porto-2026-12-28.md).

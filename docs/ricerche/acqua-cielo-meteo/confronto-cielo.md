@@ -36,6 +36,21 @@ Il tramonto nel porto è già a 12,8 ms su 16,7 (PC di Valerio). Le previsioni q
 | 5 cielo coperto, 10 nuvole | da misurare | qualche lettura in più per punto di cielo; più memoria video per le forme nuove |
 | 7 foschia | quasi nullo | stessa nebbia con altri valori |
 
+### Pioggia a 2560 × 1440, strato per strato
+
+Stime dal numero di letture per punto e dalla parte di schermo coperta, per la scheda di Valerio. **Nessuna è una misura**: i numeri veri li darà il giro unico sul PC.
+
+| Strato | Letture per punto | Schermo coperto | Stima |
+|---|---|---|---|
+| Bagnato e ombra sotto i tetti | 5 su terra aperta, 18-30 su muri e sotto i tetti, più 16 passi solo nelle pozze | circa 60% | 0,6-1,2 ms |
+| Quattro veli in un foglio solo | 1 più 2 per ogni velo davanti a ciò che si vede | 100% | 0,3-0,6 ms |
+| 9000 gocce vicine | 2 | pochi punti | 0,1-0,3 ms |
+| 1400 schizzi e gronde | 1-2 | pochissimi punti | sotto 0,1 ms |
+| Nubi basse | 12 | solo il cielo | 0,1-0,2 ms |
+| Lanterne accese di giorno | luci piccole, senza ombra | vicino alla loggia | sotto 0,2 ms |
+
+Già alleggerito a parità di resa: i veli erano quattro cilindri fusi uno sull'altro e ora sono uno; oltre 25 m la mappa dei tetti si legge metà delle volte (meno dello 0,3% dei punti cambia in modo visibile). Se la misura supera 1,5 ms in tutto, il passo seguente è calcolare i veli a metà risoluzione. Col coperto il sole quasi spento può togliere le sue ombre: è il risparmio più grande possibile, da provare.
+
 ## Limiti
 
 - La foto porta cielo e luce, non pioggia né bagnato: per quelli valgono i video. La foschia vera è calcolata per 90 m di visibilità.

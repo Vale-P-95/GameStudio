@@ -11,7 +11,11 @@ var _clock: DayNightCycle
 
 func before_test() -> void:
 	_port = auto_free((load(HARBOUR) as PackedScene).instantiate())
+	_port.with_player = false
 	add_child(_port)
+	# The clock reads its hours and paints its sky after the first frames.
+	for i in 3:
+		await get_tree().process_frame
 	_weather = _port.get_node("Weather") as HarbourWeather
 	_clock = _port.get_node("DayNightCycle") as DayNightCycle
 	_clock.set_process(false)
@@ -42,6 +46,7 @@ func test_when_it_clears_everything_is_as_before() -> void:
 	_weather.overcast = 1.0
 	_weather.mist = 1.0
 	_clock.apply()
+	assert_array(_light()).is_not_equal(before)
 	_weather.overcast = 0.0
 	_weather.mist = 0.0
 	_clock.apply()
@@ -68,3 +73,13 @@ func _light() -> Array:
 
 func _sky(title: StringName) -> Variant:
 	return (_port.environment.sky.sky_material as ShaderMaterial).get_shader_parameter(title)
+
+
+func test_the_lanterns_are_lit_by_day_only_under_a_dark_sky() -> void:
+	var corners := _port.find_children("*", "FinishedCorner", false, false)
+	assert_array(corners).is_not_empty()
+	for overcast: float in [0.0, 1.0]:
+		_weather.overcast = overcast
+		_clock.apply()
+		for corner: FinishedCorner in corners:
+			assert_float(corner.gloom).is_equal_approx(_weather.lamps_lit * overcast, 0.0001)

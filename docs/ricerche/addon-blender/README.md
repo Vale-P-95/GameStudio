@@ -1,5 +1,7 @@
 # Otto addon per Blender: valutazione
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [blender](../../tecniche/blender.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026, chiesta da Valerio. Domanda: quali di questi addon servono davvero al gioco (Blender 5.3.1, Godot 4.7.2,
 GTX 1660 Super da 6 GB, vendita su Steam anche in Europa)? Nessuno è stato installato sul PC.
 
