@@ -17,6 +17,11 @@ PEZZI = {  # x0, y0, x1, y1
     "lama": (1536, 0, 1600, 1024), "carnosa": (1600, 0, 1728, 1024), "stelo": (1728, 0, 1792, 1024),
     "pinna_a": (0, 512, 256, 896), "pinna_b": (256, 512, 512, 896), "pinna_c": (512, 512, 768, 896),
     "muschio_a": (768, 512, 1152, 896), "muschio_b": (1152, 512, 1536, 896), "seta": (1792, 0, 1856, 1024),
+    "filo": (0, 1024, 48, 2048), "spiga": (48, 1024, 256, 2048), "ginestrone_a": (256, 1024, 640, 1664), "ginestrone_b": (640, 1024, 1024, 1664),
+    "fiore_ginestrone": (256, 1664, 640, 2048), "erica_a": (1024, 1024, 1280, 1792), "erica_b": (1280, 1024, 1536, 1792),
+    "petalo": (1024, 1792, 1216, 2048),
+    "aghi_a": (1536, 1024, 2048, 1536), "aghi_b": (1536, 1536, 2048, 2048),
+    "aghi_lontani": (664, 1672, 984, 2040),  # staccato dai vicini: nelle copie ridotte il petalo rosa ci finiva dentro
 }
 
 
@@ -125,7 +130,7 @@ def pinna(F, box, seme):
     meta, alto = (box[2] - box[0]) / 2, box[3] - box[1]
     t, v = y / alto, (x - meta) / (meta - 8)
     v = v - 0.10 * np.sin(t * 2.4)
-    w = PchipInterpolator([0, 0.06, 0.18, 0.45, 0.75, 0.92, 1.0], [0.10, 0.45, 0.86, 0.90, 0.74, 0.46, 0.05])(t)
+    w = PchipInterpolator([0, 0.06, 0.18, 0.45, 0.75, 0.92, 1.0], [0.10, 0.34, 0.74, 0.90, 0.78, 0.50, 0.08])(t)
     w = w * (1 + np.where(v > 0, 0.10, -0.08) * (1 - sfuma(t, 0.15, 0.6)))  # un lato della base ha l'orecchietta
     denti = 0.055 * np.abs(np.sin(t * 24 + r.uniform(0, 6))) * sfuma(t, 0.1, 0.3)
     fuori = np.maximum(np.abs(v) - w + denti, t - 0.985) * meta
@@ -160,6 +165,132 @@ def muschio(F, box, seme):
         F.metti(b, fuori, np.broadcast_to(c, fuori.shape + (3,)) * (0.7 + 0.5 * np.clip(u, 0, 1))[..., None], 8 * k + 5 * (1 - u), 0.6)
 
 
+def spina(F, box, p0, p1, r0, r1, c0, c1, h, passa=0.6):
+    """Bastoncino che si assottiglia da p0 a p1 (pixel dentro il riquadro): ago, spina, rametto o petalo."""
+    p0, p1, m = np.array(p0, float), np.array(p1, float), max(r0, r1) + 3
+    a = np.clip(np.floor(np.minimum(p0, p1) - m), 0, None).astype(int)
+    b = np.minimum(np.ceil(np.maximum(p0, p1) + m), (box[2] - box[0], box[3] - box[1])).astype(int)
+    if (b - a).min() < 2:
+        return
+    q = (box[0] + a[0], box[1] + a[1], box[0] + b[0], box[1] + b[1])
+    x, y = griglia(q)
+    x, y, d = x + a[0] - p0[0], y + a[1] - p0[1], p1 - p0
+    lungo = max(np.hypot(*d), 1e-3)
+    t = np.clip((x * d[0] + y * d[1]) / lungo ** 2, 0, 1)
+    dist, r = np.hypot(x - d[0] * t, y - d[1] * t), r0 + (r1 - r0) * t
+    s = np.clip(dist / np.maximum(r, 0.5), 0, 1)
+    c = (np.array(c0) * (1 - t[..., None]) + np.array(c1) * t[..., None]) * (1.12 - 0.38 * s ** 2)[..., None]
+    F.metti(q, dist - r, c, h + 4 * np.sqrt(1 - s ** 2), passa)
+
+
+def ginestrone(F, box, seme):
+    """Rametto di ginestrone: fusto verde e spine rigide a tre a tre, fitte, verde azzurro con la punta gialla."""
+    r = np.random.default_rng(seme)
+    m, H = (box[2] - box[0]) / 2, box[3] - box[1]
+    piega = r.normal(0, 26)
+    asse = lambda t: np.array([m + piega * np.sin(t * 2.2), 6 + (H - 90) * t])
+    spina(F, box, asse(0), asse(0.5), 6, 5, (0.070, 0.055, 0.025), (0.050, 0.070, 0.022), 2)
+    spina(F, box, asse(0.5), asse(1), 5, 3, (0.050, 0.070, 0.022), (0.060, 0.105, 0.030), 2)
+    for i in range(130):
+        t = (i / 130) ** 0.9
+        p, lato = asse(t), (-1, 1, 0.3, -0.4)[i % 4]
+        ang = lato * r.uniform(0.55, 1.15)
+        L = r.uniform(50, 118) * (1 - 0.45 * t) * (1 if abs(lato) == 1 else 0.8)
+        tono = r.uniform(0.6, 1.3) * (0.7 + 0.5 * i / 130)
+        q = p + np.array([np.sin(ang), np.cos(ang)]) * L
+        spina(F, box, p, q, 4.2, 1.1, np.array([0.048, 0.088, 0.018]) * tono, np.array([0.135, 0.165, 0.038]) * tono, 4 + i * 0.02)
+        for k in range(3):
+            u = r.uniform(0.25, 0.75)
+            a2 = ang + r.choice((-1, 1)) * r.uniform(0.5, 0.95)
+            b0 = p + (q - p) * u
+            spina(F, box, b0, b0 + np.array([np.sin(a2), np.cos(a2)]) * L * r.uniform(0.22, 0.42), 2.7, 0.9, np.array([0.054, 0.096, 0.020]) * tono, np.array([0.155, 0.170, 0.042]) * tono, 5 + i * 0.02)
+
+
+def fiore_ginestrone(F, box):
+    """Fiore di ginestrone di fronte: vessillo tondo diviso in cima, due ali strette, carena; giallo oro."""
+    r = np.random.default_rng(9)
+    m = (box[2] - box[0]) / 2
+    oro, fondo, chiaro = np.array([0.78, 0.44, 0.012]), np.array([0.62, 0.27, 0.008]), np.array([0.86, 0.58, 0.05])
+    spina(F, box, (m, 8), (m, m * 0.5), 26, 40, (0.10, 0.09, 0.02), (0.30, 0.22, 0.03), 1)
+    for lato in (-1, 1):
+        for k in range(7):
+            a = lato * (0.10 + 0.16 * k)
+            spina(F, box, (m, m * 0.55), (m + np.sin(a) * m * 0.92, m * 0.55 + np.cos(a) * m * 1.12), 14, 44 - 3 * k, fondo, chiaro * r.uniform(0.9, 1.05), 2 + k * 0.3, 0.8)
+    for lato in (-1, 1):
+        spina(F, box, (m, m * 0.50), (m + lato * m * 0.42, m * 1.05), 16, 36, oro * 0.8, oro * 1.05, 7, 0.8)
+    spina(F, box, (m, m * 0.45), (m, m * 1.0), 20, 30, oro * 0.72, oro * 0.95, 10, 0.7)
+
+
+def erica(F, box, seme):
+    """Spiga di erica: foglioline ad ago sul fusto e campanelle viola a grappolo nella meta' alta."""
+    r = np.random.default_rng(seme)
+    m, H = (box[2] - box[0]) / 2, box[3] - box[1]
+    spina(F, box, (m, 4), (m, H - 60), 5, 3, (0.085, 0.050, 0.028), (0.075, 0.060, 0.030), 1)
+    for i in range(150):
+        t = i / 150
+        a = r.choice((-1, 1)) * r.uniform(0.35, 1.25)
+        p = np.array([m + r.normal(0, 3), 8 + (H - 80) * t])
+        tono = r.uniform(0.55, 1.3)
+        spina(F, box, p, p + np.array([np.sin(a), np.cos(a)]) * r.uniform(24, 48), 3.0, 1.2, np.array([0.030, 0.048, 0.016]) * tono, np.array([0.062, 0.090, 0.026]) * tono, 2)
+    for i in range(48):
+        t = i / 48
+        p = np.array([m + r.normal(0, 6), H * 0.40 + (H * 0.545) * t])
+        a = r.uniform(-1.9, 1.9)
+        L = r.uniform(30, 46) * (1 - 0.35 * t)
+        q = p + np.array([np.sin(a), 0.25 * np.cos(a) - 0.10]) * r.uniform(20, 56) * (1 - 0.55 * t)
+        tono = r.uniform(0.65, 1.25)
+        g = q + np.array([np.sin(a) * 0.45, -0.75]) * L
+        viola, orlo = np.array([0.31, 0.050, 0.20]) * tono, np.array([0.45, 0.14, 0.33]) * tono
+        spina(F, box, p, q, 1.6, 1.4, (0.16, 0.05, 0.08), (0.16, 0.05, 0.08), 3)
+        spina(F, box, q, g, 9.5 * (1 - 0.3 * t), 11.5 * (1 - 0.3 * t), viola, viola * 1.15, 5 + i * 0.05, 0.75)
+        spina(F, box, g, g + np.array([0, -4]), 9 * (1 - 0.3 * t), 6, orlo, orlo, 6 + i * 0.05, 0.75)
+
+
+def aghi(F, box, seme):
+    """Getto di pino marittimo: aghi lunghi e rigidi a coppie, dal rametto verso la punta."""
+    r = np.random.default_rng(seme)
+    m, H = (box[2] - box[0]) / 2, box[3] - box[1]
+    spina(F, box, (m, 2), (m, H * 0.50), 7, 5, (0.085, 0.060, 0.035), (0.130, 0.095, 0.045), 1, 0.1)
+    for i in range(84):
+        k = i / 84
+        p = np.array([m + r.normal(0, 3), 6 + H * 0.48 * (0.10 + 0.90 * k)])
+        a = (r.integers(-5, 6) * 0.27) * (1.05 - 0.45 * k) + r.normal(0, 0.045)  # a mazzetti, con aria in mezzo: da lontano resta una stella di aghi
+        L = H * r.uniform(0.34, 0.50)
+        q = p + np.array([np.sin(a), np.cos(a)]) * L
+        q = np.clip(q, 6, (2 * m - 6, H - 6))
+        tono = r.uniform(0.55, 1.15) * (0.65 + 0.55 * k)
+        for c in (-1, 1):
+            spina(F, box, p, q + np.array([np.cos(a), -np.sin(a)]) * c * r.uniform(4, 11), 2.5, 1.6, np.array([0.052, 0.092, 0.016]) * tono, np.array([0.115, 0.165, 0.032]) * tono, 2 + 4 * k, 0.45)
+
+
+def aghi_lontani(F, box):
+    """Lo stesso getto visto da oltre dieci metri: pochi raggi larghi e staccati, che restano una stella anche nelle copie ridotte."""
+    r = np.random.default_rng(72)
+    m, H = (box[2] - box[0]) / 2, box[3] - box[1]
+    spina(F, box, (m, 2), (m, H * 0.45), 8, 6, (0.085, 0.060, 0.035), (0.130, 0.095, 0.045), 1, 0.1)
+    for a in np.linspace(-1.75, 1.75, 17):
+        a = a + r.normal(0, 0.04)
+        p = np.array([m, H * (0.40 - 0.10 * abs(a))])
+        q = np.clip(p + np.array([np.sin(a), np.cos(a)]) * H * r.uniform(0.42, 0.56), 5, (2 * m - 5, H - 5))
+        tono = r.uniform(0.65, 1.15)
+        spina(F, box, p, q, 6.5, 2.4, np.array([0.055, 0.095, 0.018]) * tono, np.array([0.115, 0.165, 0.032]) * tono, 3, 0.45)
+
+
+def spiga(F, box):
+    """Culmo di festuca con la pannocchia: rametti corti e spighette color paglia rossiccia."""
+    r = np.random.default_rng(12)
+    m, H = (box[2] - box[0]) / 2, box[3] - box[1]
+    spina(F, box, (m, 0), (m, H - 60), 3.4, 1.8, (0.10, 0.115, 0.045), (0.30, 0.20, 0.10), 1)
+    for i in range(46):
+        t = i / 46
+        y = H * 0.56 + (H * 0.40) * t
+        a, L = r.choice((-1, 1)) * r.uniform(0.25, 0.75), r.uniform(20, 95) * (1 - 0.75 * t)
+        q = np.array([m + np.sin(a) * L, y + np.cos(a) * L * 0.8])
+        spina(F, box, (m, y), q, 1.4, 1.2, (0.28, 0.19, 0.09), (0.28, 0.19, 0.09), 1)
+        c = np.array([0.36, 0.225, 0.125]) * r.uniform(0.7, 1.25)
+        spina(F, box, q, q + np.array([np.sin(a) * 0.4, 1]) * min(r.uniform(24, 40), H - 6 - q[1]), 5.0, 1.4, c * 0.8, c * 1.15, 3)
+
+
 if __name__ == "__main__":
     F = Foglio()
     fiore(F, PEZZI["fiore_a"], 1, False)
@@ -173,4 +304,15 @@ if __name__ == "__main__":
         pinna(F, PEZZI["pinna_" + k], 20 + i)
     for i, k in enumerate("ab"):
         muschio(F, PEZZI["muschio_" + k], 30 + i)
+    lama(F, PEZZI["filo"], ([0, 0.1, 0.6, 0.9, 1], [0.8, 0.9, 0.75, 0.4, 0.08]), ([0.075, 0.090, 0.036], [0.085, 0.125, 0.045], [0.26, 0.19, 0.09]), 3, 0.4)
+    spiga(F, PEZZI["spiga"])
+    ginestrone(F, PEZZI["ginestrone_a"], 50)
+    ginestrone(F, PEZZI["ginestrone_b"], 51)
+    fiore_ginestrone(F, PEZZI["fiore_ginestrone"])
+    erica(F, PEZZI["erica_a"], 60)
+    erica(F, PEZZI["erica_b"], 61)
+    aghi(F, PEZZI["aghi_a"], 70)
+    aghi(F, PEZZI["aghi_b"], 71)
+    aghi_lontani(F, PEZZI["aghi_lontani"])
+    lama(F, PEZZI["petalo"], ([0, 0.12, 0.45, 0.78, 0.94, 1], [0.16, 0.34, 0.80, 0.98, 0.72, 0.40]), ([0.72, 0.42, 0.48], [0.66, 0.13, 0.31], [0.74, 0.24, 0.40]), 3, 0.05, 0.9)
     F.salva(sys.argv[1])

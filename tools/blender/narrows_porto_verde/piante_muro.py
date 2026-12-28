@@ -3,86 +3,18 @@
     python3 piante_muro.py USCITA.glb
 
 Ogni pianta nasce nell'origine con la parete dietro (y positivo) e il cielo in alto (z): la radice sta nella fessura.
-Vertici: rosso = meta' del tono (il file tiene solo 0..1), verde = quanto la muove il vento, blu = eta' (0 fresca, 1 secca), alfa = luce che arriva (0 in fondo al cespo).
 """
 import math
 import sys
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
-from foglie_porto import LATO, PEZZI
+from pianta_viva import SU, Pianta, a_caso, curva, esporta
 
 USCITA = sys.argv[1]
-SU = Vector((0, 0, 1))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-materiale = bpy.data.materials.new("foglie_porto")
-
-
-class Pianta:
-    """Tre livelli insieme: ogni pezzo dice in quali compare e quanto si allarga per coprire quelli tolti."""
-
-    def __init__(self, nome):
-        self.nome, self.l = nome, [([], [], [], [], []) for _ in range(3)]
-
-    def vertice(self, k, p, n, uv, c):
-        v, _, uvs, cs, ns = self.l[k]
-        v.append(tuple(p)); ns.append(tuple(n)); uvs.append(uv); cs.append(c)
-        return len(v) - 1
-
-    def foglia(self, k, assi, larga, pezzo, tono, eta, vento, luce, colonne=1, cresta=0.0, piatta=0.0):
-        """Striscia lungo `assi` (punto, normale, lato); `vento` e `luce` sono coppie radice, punta."""
-        x0, y0, x1, y1 = PEZZI[pezzo]
-        m, base = len(assi) - 1, None
-        for i, (p, n, l) in enumerate(assi):
-            t = i / m
-            for j in range(colonne + 1):
-                s = j / colonne * 2 - 1
-                q = p + l * (larga * 0.5 * s) + n * (larga * cresta * (1 - s * s))
-                nn = (n + l * s * (0.25 + cresta) + SU * piatta).normalized()
-                a = self.vertice(k, q, nn, ((x0 + (x1 - x0) * (j / colonne)) / LATO, 1 - (y0 + (y1 - y0) * (0.004 + 0.992 * t)) / LATO),
-                                 (tono * 0.5, vento[0] + (vento[1] - vento[0]) * t, eta, luce[0] + (luce[1] - luce[0]) * t))
-                base = a if base is None else base
-        for i in range(m):
-            for j in range(colonne):
-                a = base + i * (colonne + 1) + j
-                self.l[k][1].append((a, a + 1, a + colonne + 2, a + colonne + 1))
-
-    def finisci(self):
-        for k, (v, f, uv, c, n) in enumerate(self.l):
-            me = bpy.data.meshes.new(f"{self.nome}_l{k}")
-            me.from_pydata(v, [], f)
-            idx = [l.vertex_index for l in me.loops]
-            me.uv_layers.new(name="UVMap").data.foreach_set("uv", np.array(uv, np.float32)[idx].ravel())
-            me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.array(c, np.float32).ravel())
-            for p in me.polygons:
-                p.use_smooth = True
-            me.materials.append(materiale)
-            me.normals_split_custom_set_from_vertices(n)
-            bpy.context.scene.collection.objects.link(bpy.data.objects.new(me.name, me))
-        print(self.nome, [sum(len(q) - 2 for q in x[1]) for x in self.l], flush=True)
-
-
-def curva(p, d, lungo, passi, piega, r, vaga=0.0, davanti=0.004):
-    """Asse che parte da p verso d e si piega di `piega` (vettore) lungo la strada; non entra nella parete."""
-    p, d, assi = Vector(p), Vector(d).normalized(), []
-    lato = d.cross(SU)
-    lato = lato.normalized() if lato.length > 0.05 else Vector((1, 0, 0))
-    lato.rotate(Matrix.Rotation(r.normal(0, 0.5), 3, d))
-    for i in range(passi + 1):
-        lato = (lato - d * lato.dot(d)).normalized()
-        n = lato.cross(d).normalized()
-        assi.append((p.copy(), n, lato.copy()))
-        d = (d + (Vector(piega) + Vector(r.normal(0, vaga, 3))) / passi).normalized()
-        p = p + d * (lungo / passi)
-        p.y = min(p.y, -davanti)
-    return assi
-
-
-def a_caso(r):
-    v = Vector(r.normal(0, 1, 3))
-    return v.normalized()
 
 
 def armeria(nome, seme, R, fiori):
@@ -102,10 +34,10 @@ def armeria(nome, seme, R, fiori):
             punti.append((p, n))
     for i in range(0, len(punti), 5):  # il cuore scuro di foglie vecchie: tra una rosetta e l'altra non si vede il muro
         n = punti[i][1]
-        c, lato = punti[i][0] * 0.72, n.cross(a_caso(r)).normalized()
-        alto, h = n.cross(lato), R * 0.42
+        c, lato = punti[i][0] * 0.60, n.cross(a_caso(r)).normalized()
+        alto, h = n.cross(lato), R * 0.33
         for k in range(3):
-            P.foglia(k, [(c - alto * h, n, lato), (c + alto * h, n, lato)], h * 2, "muschio_a", 0.8, 0.6, (0, 0), (0.30, 0.30))
+            P.foglia(k, [(c - alto * h, n, lato), (c + alto * h, n, lato)], h * 2, "muschio_a", 1.1, 0.85, (0, 0), (0.55, 0.55))
     for i, (p, n) in enumerate(punti):
         eta = 1.0 if r.random() < 0.07 else r.uniform(0, 0.25)
         tono = r.uniform(1.4, 2.0)
@@ -132,7 +64,7 @@ def armeria(nome, seme, R, fiori):
         cima = assi[-1][0]
         su = (assi[-1][0] - assi[-2][0]).normalized()
         testa = r.uniform(0.0095, 0.0145) * (0.75 if secco else 1)
-        for k, (n_f, largo) in enumerate(((15, 0.0175), (8, 0.0225), (3, 0.0310))):
+        for k, (n_f, largo) in enumerate(((17, 0.0140), (8, 0.0215), (3, 0.0310))):
             for j in range(n_f):
                 z = 1 - 1.25 * (j + 0.4) / n_f
                 a = j * 2.39996 + i
@@ -142,6 +74,13 @@ def armeria(nome, seme, R, fiori):
                 m = (m + a_caso(r) * (0.55, 0.40, 0.2)[k]).normalized()  # ogni fiorellino guarda un po' dove vuole
                 lato = m.cross(a_caso(r)).normalized(); alto = m.cross(lato)
                 h = largo * r.uniform(0.85, 1.1) * (0.72 if secco else 1) / 2
+                if k == 0 and not secco:  # da vicino i petali sono veri: cinque, a coppa, staccati
+                    for e in range(5):
+                        b = e * 1.2566 + j
+                        fuori = lato * math.cos(b) + alto * math.sin(b)
+                        via, traverso = (fuori * 0.80 + m * 0.60).normalized(), m.cross(fuori).normalized()
+                        P.foglia(0, [(c, (m - fuori * 0.6).normalized(), traverso), (c + via * h * 1.02, (m - fuori * 0.35).normalized(), traverso)], h * 0.80, "petalo", r.uniform(0.95, 1.35), 0.0, (1.0, 1.0), (0.45 + 0.3 * max(z, 0), 0.65 + 0.35 * max(z, 0)))
+                    continue
                 P.foglia(k, [(c - alto * h, (m - alto * 0.3).normalized(), lato), (c + alto * h, (m + alto * 0.3).normalized(), lato)], h * 2,
                          "fiore_secco" if secco else ("fiore_a", "fiore_b")[j % 2], r.uniform(0.62, 1.20) * (0.72 + 0.33 * z), 0.0, (1.0, 1.0), (0.35 + 0.65 * max(z, 0),) * 2)
     P.finisci()
@@ -194,7 +133,7 @@ def felce(nome, seme, R, fronde):
         tono = r.uniform(1.35, 1.95)
         for k in range(3):
             P.foglia(k, (asse, asse[::2], [asse[0], asse[5], asse[-1]])[k], 0.0024 * (1, 1.2, 1.5)[k], "stelo", 0.75, 0, (0, 0.6), (0.2, 0.9), 1, 0.3)
-        coppie = max(int(l / 0.0128), 8)
+        coppie = max(int(l / 0.0145), 7)
         for j in range(coppie):
             t = 0.16 + 0.82 * j / (coppie - 1)
             u = t * passi
@@ -215,7 +154,7 @@ def felce(nome, seme, R, fronde):
                         continue
                     passi_f = (3, 1, 1)[k]
                     assi = [(p + dp * lung * q / passi_f - m * lung * 0.16 * (q / passi_f) ** 2 + m * 0.001, (m + dp * 0.35 * q / passi_f).normalized(), lp) for q in range(passi_f + 1)]
-                    P.foglia(k, assi, lung * 0.58 * (1, 1, 1.9)[k], pezzo, tono * r.uniform(0.9, 1.1), eta, (0.05 + 0.5 * t, 0.1 + 0.6 * t), (0.45 + 0.4 * t, 0.7 + 0.3 * t), (2, 1, 1)[k], (0.10, 0, 0)[k], 0.15)
+                    P.foglia(k, assi, lung * 0.44 * (1, 1, 1.9)[k], pezzo, tono * r.uniform(0.9, 1.1), eta, (0.05 + 0.5 * t, 0.1 + 0.6 * t), (0.45 + 0.4 * t, 0.7 + 0.3 * t), (2, 1, 1)[k], (0.10, 0, 0)[k], 0.15)
     P.finisci()
 
 
@@ -257,4 +196,4 @@ for i, (R, fronde) in enumerate(((0.19, 19), (0.25, 26), (0.13, 12))):
     felce("felce_" + "abc"[i], 31 + i, R, fronde)
 for i, (lungo, quanti) in enumerate(((0.26, 30), (0.46, 54), (0.11, 12))):
     muschio("muschio_" + "abc"[i], 41 + i, lungo, quanti)
-bpy.ops.export_scene.gltf(filepath=USCITA, export_format="GLB", export_yup=True, export_materials="EXPORT", export_image_format="NONE", export_vertex_color="ACTIVE", export_tangents=False)
+esporta(USCITA)

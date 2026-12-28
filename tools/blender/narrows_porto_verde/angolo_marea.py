@@ -230,6 +230,9 @@ for o in [muro, terreno] + massi:
 BVH = BVHTree.FromPolygons(vert, tri)
 
 
+BAGNATA = [1.0]  # 1 = appena uscita dall'acqua, 0 = asciugata dal sole; vale per le fronde posate da qui in poi
+
+
 class Foglie:
     """Raccoglie strisce di fronde con le loro coordinate sul foglio."""
 
@@ -247,7 +250,7 @@ class Foglie:
                 lato = l * math.cos(a) + n * math.sin(a)
                 self.v.append(p + lato * w + n * larga * (cresta * (1 - s * s) + riccio * s * math.sin(t * 11 + fase * 6.28 + s * 1.3)))
                 self.n.append((n + lato * s * 0.35 + l.cross(n) * riccio * 2.2 * s * math.cos(t * 11 + fase * 6.28 + s * 1.3)).normalized())
-                self.c.append((tono, t, fase, 1.0))
+                self.c.append((tono, t, fase, BAGNATA[0]))
                 self.uv.append(((box[0] + (box[2] - box[0]) * k / colonne) / 4096, 1 - (box[1] + (box[3] - box[1]) * t) / 2048))
         for j in range(len(assi) - 1):
             for k in range(colonne):
@@ -361,7 +364,9 @@ for o in massi:
             break
         if all((c_[i] - p) @ (c_[i] - p) > 0.21 ** 2 for p in presi):
             presi.append(c_[i])
+            BAGNATA[0] = caso.uniform(0.1, 0.5) if c_[i][2] > linea(c_[i][1]) - 0.12 and caso.random() < 0.45 else caso.uniform(0.85, 1.0)  # solo i ciuffi in cima asciugano
             ciuffo_fuco(c_[i], n_[i], int(caso.integers(11, 19)), 0.075, caso.uniform(0.34, 0.60) * (1.0 if me.polygons and len(me.polygons) > 6000 else 0.7))
+BAGNATA[0] = 1.0
 # 3. qualche fronda spiaggiata sul banco basso
 for _ in range(170):
     x, y = caso.uniform(12.2, 17.2), caso.uniform(-6.2, -1.7)
@@ -377,10 +382,10 @@ for i in range(40):
     x, z = sx + caso.normal(0, 0.13), caso.uniform(0.16, 0.80)
     a, m, _, _ = BVH.find_nearest(Vector((x, -0.3, z)))
     l = caso.uniform(0.16, 0.32)
-    posa(cade(a, m, (caso.normal(0, 0.12), -0.15, -1), l, 9, i / 46 * 1.8, 0.1, 0.05), l * 0.40, ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.7, 1.2), i % 3 != 2, 0.10, 0.2, 4, 0.13)
+    posa(cade(a, m, (caso.normal(0, 0.12), -0.15, -1), l, 9, i / 46 * 1.8, 0.1, 0.05), l * 0.44, ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.7, 1.1), i % 3 != 2, 0.06, 0.15, 4, 0.06)
     conta["ulva"] += 1
 lung = [math.dist(a, b) for a, b in zip(RIGAGNOLO[:-1], RIGAGNOLO[1:])]
-for i in range(300):
+for i in range(210):
     t = caso.random() ** 1.5 * sum(lung) * 0.92
     k = 0
     while t > lung[k]:
@@ -391,8 +396,8 @@ for i in range(300):
     h = suolo(*q)[0]
     ang = math.atan2(d[1], d[0]) + caso.normal(0, 0.38)
     l = caso.uniform(0.16, 0.30)
-    posa(cade((*q, h + 0.003), (0, 0, 1), (math.cos(ang), math.sin(ang), 0.05), l, 8, caso.uniform(0, 1.6), 0.95, 0.05), l * 0.42,
-         ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.65, 1.2), i % 3 != 2, 0.06, 0.15, 4, 0.12)
+    posa(cade((*q, h + 0.003), (0, 0, 1), (math.cos(ang), math.sin(ang), 0.05), l, 8, caso.uniform(-0.25, 0.25), 0.95, 0.04), l * 0.46,
+         ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.65, 1.2), i % 3 != 2, 0.02, 0.05, 4, 0.035)
     conta["ulva"] += 1
 # 5. alga rossa: orla le pozze, metà nell'acqua
 for k, p in enumerate(POZZE):
@@ -584,30 +589,35 @@ fuga = [(j, i) for j, i in zip(*np.where(fondo_muro - vicini > 0.014))]
 piantate = []
 
 
-def pianta_qui(specie, quante, z0, z1, distanza, seme, x0=X0, x1=X1):
-    """Sceglie fughe vere, a gruppi e mai in fila; le forme a, b, c si alternano."""
-    fatte = 0
-    for _ in range(6000):
-        if fatte >= quante:
-            break
-        j, i = fuga[int(caso.integers(len(fuga)))]
-        x_, z_ = xs[i], zs[j]
-        if not (z0 < z_ < z1 and x0 < x_ < x1) or rumore(x_, z_, 0.55, seme) < 0.02 or abs(x_ - sx) < 0.3 and z_ < sz + 0.4:
-            continue
-        if any(math.hypot(x_ - p[1], z_ - p[2]) < distanza * (1 if p[0].split("_")[0] == specie else 0.55) for p in piantate):
-            continue
-        piana = all(fondo_muro[j, q] - vicini[j, q] > 0.008 for q in (max(i - 5, 0), min(i + 5, len(xs) - 1)))
-        forma = "abc"[int(caso.choice(3, p=(0.4, 0.3, 0.3)))]
-        if specie == "muschio" and not piana:  # le file lunghe solo nelle fughe orizzontali
-            forma = "c"
-        piantate.append((f"{specie}_{forma}", x_, z_, float(min(fondo_muro[j, i], vicini[j, i] + 0.012)), caso.uniform(0.8, 1.2), caso.normal(0, 0.30)))
-        fatte += 1
+fondi = np.array([float((fondo_muro - vicini)[j, i]) for j, i in fuga])
 
 
-pianta_qui("finocchio", 7, 1.45, 3.2, 0.60, 201)
-pianta_qui("armeria", 12, 1.60, 9.0, 0.34, 202)
-pianta_qui("felce", 5, 1.25, 1.75, 0.35, 203, sx - 1.6, sx + 1.4)
-pianta_qui("muschio", 26, 1.40, 9.0, 0.22, 204)
+def pianta_qui(specie, gruppi, distanza):
+    """`gruppi`: (x, z, quante, largo). La terra sta nelle fughe piu' fonde: li' si cresce fitti, altrove il muro resta nudo."""
+    for gx, gz, quante, largo in gruppi:
+        d2 = np.array([((xs[i] - gx) / largo) ** 2 + ((zs[j] - gz) / (largo * 0.8)) ** 2 for j, i in fuga])
+        peso = np.exp(-d2) * np.clip(fondi, 0, 0.05) ** 1.5 * np.array([zs[j] > 1.24 and not (abs(xs[i] - sx) < 0.3 and zs[j] < sz + 0.4) for j, i in fuga])
+        fatte = 0
+        for q in caso.choice(len(fuga), 500, p=peso / peso.sum()):
+            if fatte >= quante:
+                break
+            j, i = fuga[q]
+            x_, z_ = xs[i], zs[j]
+            if any(math.hypot(x_ - p[1], z_ - p[2]) < distanza * (1 if p[0].split("_")[0] == specie else 0.7) for p in piantate):
+                continue
+            piana = all(fondo_muro[j, w] - vicini[j, w] > 0.008 for w in (max(i - 5, 0), min(i + 5, len(xs) - 1)))
+            forma = "bac"[min(fatte, 2)] if caso.random() < 0.6 else "abc"[int(caso.integers(3))]  # la piu' vecchia e grande in mezzo, le giovani attorno
+            if specie == "muschio" and not piana:  # le file lunghe solo nelle fughe orizzontali
+                forma = "c"
+            piantate.append((f"{specie}_{forma}", x_, z_, float(min(fondo_muro[j, i], vicini[j, i] + 0.012)), caso.uniform(0.75, 1.2), caso.normal(0, 0.30)))
+            fatte += 1
+
+
+# l'acqua dello scolo tiene umida la pietra attorno: felci, muschio e finocchio stanno li'; l'armeria vuole sole e terra asciutta
+pianta_qui("felce", ((sx - 0.75, 1.42, 4, 0.40), (sx + 0.85, 1.40, 2, 0.25)), 0.17)
+pianta_qui("finocchio", ((sx + 2.0, 2.0, 4, 0.55), (sx - 4.6, 1.85, 2, 0.30)), 0.24)
+pianta_qui("armeria", ((sx + 2.7, 2.55, 6, 0.55), (sx - 1.9, 2.30, 3, 0.30), (sx + 7.2, 2.75, 2, 0.30)), 0.20)
+pianta_qui("muschio", ((sx, 1.75, 13, 0.95), (sx + 2.4, 2.3, 6, 0.70), (sx - 2.2, 2.75, 5, 0.60)), 0.16)
 giri = []
 for nome, x_, z_, y_, scala, gira in piantate:  # da Blender (z in alto) a Godot (y in alto)
     co, se = math.cos(gira) * scala, math.sin(gira) * scala

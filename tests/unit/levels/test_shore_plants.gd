@@ -5,8 +5,8 @@ const LIBRARY := "res://assets/art/environments/narrows_riva/piante_muro.glb"
 const PLANTING := "res://src/levels/narrows_porto/riva/tide_corner_plants.tres"
 
 
-func _library_names() -> PackedStringArray:
-	var built := (load(LIBRARY) as PackedScene).instantiate()
+func _library_names(path := LIBRARY) -> PackedStringArray:
+	var built := (load(path) as PackedScene).instantiate()
 	var names := PackedStringArray()
 	for found: Node in built.find_children("*", "MeshInstance3D", true, false):
 		names.append(String(found.name))
@@ -25,6 +25,15 @@ func test_every_plant_has_all_its_levels() -> void:
 	for kind in (load(PLANTING) as ShorePlanting).kinds:
 		for level in ShorePlants.LEVELS:
 			assert_array(names).contains(["%s_l%d" % [kind, level]])
+
+
+func test_cliff_and_rocks_have_all_their_levels() -> void:
+	for path in ["piante_rupe", "rocce_rupe"]:
+		var names := _library_names("res://assets/art/environments/narrows_riva/%s.glb" % path)
+		assert_int(names.size()).is_greater(0)
+		for found in names:
+			for level in ShorePlants.LEVELS:
+				assert_array(names).contains([found.left(-1) + str(level)])
 
 
 func test_no_gap_between_levels() -> void:

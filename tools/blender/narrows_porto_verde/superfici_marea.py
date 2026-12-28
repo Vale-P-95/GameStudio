@@ -274,7 +274,7 @@ def biforca(F, r, radice, larghi, alto, livelli, bolle=0.0, gonfie=0.0, onda=0.1
             for t0 in np.arange(0.22, 0.86, 0.17):
                 if r.random() < bolle:
                     i = int(t0 * n); d = punti[i + 1] - punti[i]; d = d / np.hypot(*d); no = np.array([-d[1], d[0]])
-                    rb = raggi[i] * r.uniform(0.34, 0.46)
+                    rb = raggi[i] * r.uniform(0.40, 0.54)
                     for segno in ((-1, 1) if r.random() < 0.75 else (1,)):
                         F.bolla(punti[i] + no * segno * raggi[i] * 0.55, rb, 1.18, d)
         if punta:
@@ -298,12 +298,12 @@ def alghe():
     lunga = gaussian_filter(np.random.default_rng(35).standard_normal((H, L)).astype(np.float32), (26, 1.3))  # venature lungo la fronda
     lunga /= lunga.std() * 4
 
-    def posa(F, dipingi):
+    def posa(F, dipingi, scura=0.55):
         x0, y0, x1, y1 = F.box
         z = np.s_[y0:y1, x0:x1]
         cop = np.clip(0.5 - F.fuori, 0, 1)
         c, h, p = dipingi(F, fine[z], media[z], larga[z], lunga[z])
-        ombra = 1 - 0.55 * np.clip(1 - F.fuori / 12, 0, 1) * (cop < 1)  # la lamina sotto si scurisce accanto a quella sopra
+        ombra = 1 - scura * np.clip(1 - F.fuori / 12, 0, 1) * (cop < 1)  # la lamina sotto si scurisce accanto a quella sopra
         q = cop[..., None]
         colore[z] = colore[z] * ombra[..., None] * (1 - q) + c * q
         quota[z] = np.where(cop > 0.5, quota[z] * 0.35 + h, quota[z])
@@ -316,10 +316,10 @@ def alghe():
         costa = np.exp(-(s * F.r / 5.5) ** 2) * np.clip(1.2 - F.t, 0.25, 1)
         punta = sfuma(F.t + (la - 0.5) * 0.16 + (me - 0.5) * 0.08, 0.55, 1.15)
         orlo = sfuma(s, 0.75, 1.0)
-        m = np.clip(0.75 * punta + 0.22 * orlo * (0.2 + punta) - 0.20 * costa, 0, 1)[..., None]
-        c = np.array([0.026, 0.0225, 0.0105]) * (1 - m) + np.array([0.105, 0.070, 0.017]) * m
+        m = np.clip(0.60 * punta + 0.22 * orlo * (0.2 + punta) - 0.20 * costa, 0, 1)[..., None]
+        c = np.array([0.0175, 0.0150, 0.0060]) * (1 - m) + np.array([0.046, 0.030, 0.0075]) * m
         g = F.gonfio[..., None]
-        c = c * (1 - g * 0.6) + np.array([0.085, 0.066, 0.026]) * g * 0.6
+        c = c * (1 - g * 0.6) + np.array([0.070, 0.056, 0.022]) * g * 0.6
         c = c * ((0.86 + 0.20 * me + 0.22 * la + 0.16 * lu) * (1 - 0.35 * np.exp(-(s * F.r / 3.2) ** 2)))[..., None]
         c = c + (fi > 0.972)[..., None] * (1 - g) * 0.022  # criptostomi: puntini chiari sulla lamina
         h = 5 * np.sqrt(np.clip(1 - s ** 6, 0, 1)) + 7.5 * costa + F.quota + 5.0 * (me - 0.5) + 0.8 * lu
@@ -334,12 +334,12 @@ def alghe():
 
     def ulva(tinta):
         def dipingi(F, fi, me, la, lu):
-            """Nastri larghi e sottili come carta velina: dove si piegano la luce passa meno."""
+            """Lamina di due cellule: niente nervature, solo pieghe larghe e lisce; dove e' doppia il verde si fa piu' scuro."""
             s = np.clip(F.s, 0, 1)
-            onda = np.sin(F.yy * 0.085 + 9 * la + 3.0 * s * np.sign(np.sin(F.xx * 0.05))) * sfuma(s, 0.15, 0.95)
-            pieghe = 0.5 + 0.5 * onda
-            c = tinta * (0.62 + 0.55 * pieghe + 0.30 * me + 0.10 * lu)[..., None] + np.array([0.030, 0.022, 0.0]) * sfuma(F.t, 0.6, 1.0)[..., None]
-            return c, 3 * np.sqrt(np.clip(1 - s ** 8, 0, 1)) + 8.0 * onda + 4 * (me - 0.5), np.clip(0.70 + 0.30 * pieghe, 0, 1)
+            piega = np.sin(F.yy * 0.021 + 8 * la + 2.2 * s * np.sign(F.xx - 188)) * sfuma(s, 0.05, 0.8)
+            doppia = alfa[F.box[1]:F.box[3], F.box[0]:F.box[2]]
+            c = tinta * (0.86 + 0.20 * la + 0.12 * piega + 0.16 * sfuma(s, 0.86, 1.0))[..., None] * (1 - 0.30 * doppia)[..., None]
+            return c, 9.0 * piega + 10 * (la - 0.5), np.clip(0.95 - 0.35 * doppia, 0, 1)
         return dipingi
 
     for i in range(8):
@@ -348,24 +348,27 @@ def alghe():
         for sopra in range(2):  # due rami dallo stesso piede, uno sull'altro
             F = Fronda((x0 + 5, y0, x0 + 635, y0 + 1020))
             biforca(F, r, (315 + r.normal(0, 8), 3), [24, 24, 26, 25, 23, 20], 1006 * (0.985, 0.78)[sopra], 4 - (sopra and i % 2),
-                    (0.5, 0.35, 0.2, 0.55, 0.4, 0, 0.45, 0.3)[i], (0.5, 0.2, 0.7, 0.0, 0.8, 0.4, 0.3, 0.6)[i], onda=0.045, ventaglio=0.12, primo=0.45, corti=0.22)
+                    (0.42, 0.30, 0.20, 0.50, 0.36, 0.12, 0.46, 0.28)[i], (0.5, 0.2, 0.7, 0.0, 0.8, 0.4, 0.3, 0.6)[i], onda=0.045, ventaglio=0.12, primo=0.45, corti=0.22)
             posa(F, fuco)
     for i in range(4):
         r = np.random.default_rng(60 + i)
         x0, y0 = 2562 + (i % 2) * 384, (i // 2) * 1024
-        for k in range(8):  # dal nastro piu' lungo, dietro, a quelli corti davanti
+        for k in range(3):  # tre lamine larghe, dalla piu' lunga dietro alla piu' corta davanti
             F = Fronda((x0 + 4, y0, x0 + 380, y0 + 1020))
-            q = np.array([188 + r.normal(0, 26), 3.0]); a = r.normal(0, 0.10); meta = 60 + 256 * ((k * 0.618 + r.uniform(0, 0.2)) % 1)
-            lung = 1010 * np.clip(1.02 - 0.075 * k + r.normal(0, 0.05), 0.35, 0.985); n = 40; punti = [q.copy()]
+            q = np.array([188 + r.normal(0, 26), 3.0]); a = r.normal(0, 0.10); meta = 110 + 156 * ((k * 0.618 + r.uniform(0, 0.2)) % 1)
+            lung = 1010 * np.clip(1.02 - 0.20 * k + r.normal(0, 0.05), 0.35, 0.985); n = 40; punti = [q.copy()]
             for j in range(n):
                 a = a * 0.86 + r.normal(0, 0.11) + (meta - q[0]) / 376 * 0.16
                 q = q + np.array([math.sin(a), math.cos(a)]) * lung / n
-                q[0] = np.clip(q[0], 40, 336); q[1] = min(q[1], 1000); punti.append(q.copy())
+                q[0] = np.clip(q[0], 100, 276); q[1] = min(q[1], 1000); punti.append(q.copy())
             t = np.linspace(0, 1, n + 1)
             mosso = np.interp(t * n, np.arange(0, n + 1, 2), r.normal(0, 1, n // 2 + 1))
-            raggi = r.uniform(24, 44) * np.interp(t, [0, 0.12, 0.4, 0.85, 1], [0.35, 0.7, 1, 0.95, 0.5]) * (1 + 0.24 * mosso)
+            raggi = np.minimum(r.uniform(74, 104) * np.interp(t, [0, 0.10, 0.35, 0.8, 1], [0.12, 0.5, 1, 1.05, 0.7]) * (1 + 0.20 * mosso), np.minimum(np.array(punti)[:, 0], 376 - np.array(punti)[:, 0]) - 6)
             F.ramo(np.array(punti), np.maximum(raggi, 5), 0, 1)
-            posa(F, ulva(np.array([0.040, 0.092, 0.006]) * r.uniform(0.55, 1.25) + np.array([0.028, 0.012, 0]) * r.random()))
+            z = np.s_[y0:y0 + 1020, x0 + 4:x0 + 380]
+            orlo = 6 * np.sin(F.yy * 0.060 + 7 * larga[z] + 0.02 * F.xx) * (0.3 + larga[z]) + 20 * (media[z] - 0.5) + 60 * (larga[z] - 0.5)
+            F.fuori = F.fuori + orlo * sfuma(F.s, 0.5, 1.0)  # orlo arricciato e strappato qua e la'
+            posa(F, ulva(np.array([0.046, 0.115, 0.010]) * r.uniform(0.75, 1.2) + np.array([0.022, 0.010, 0]) * r.random()), 0.12)
     for i in range(3):
         r = np.random.default_rng(70 + i)
         for sopra in range(2):
