@@ -24,9 +24,12 @@ uniform sampler2D trod_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D sole_dry : filter_linear_mipmap, repeat_disable;
 uniform sampler2D sole_wet : filter_linear_mipmap, repeat_disable;
 
-// The gravel of a built shore: the blue of its vertices says where. The bed has no colours: white.
+// The gravel of a built shore and the damp sand by its pools, by the colour of its vertices: red is
+// how far the pools are (up to a half), green how damp, blue the gravel. The bed has none: white.
 uniform sampler2D gravel_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D gravel_normal : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D pool_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D pool_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D gravel_spots : hint_default_black, filter_linear_mipmap, repeat_enable;
 
 // x, z, heading (rad), and how much is left of it, plus 2 for a left foot; below zero it was
@@ -122,6 +125,13 @@ void fragment() {
 	lay(dry_albedo, dry_normal, high * (1.0 - walked) / total, uv, other, turned, grads, other_grads, colour, tilt);
 	lay(trod_albedo, trod_normal, high * walked / total, uv, other, turned, grads, other_grads, colour, tilt);
 	if (COLOR.r < 0.999) {
+		// The same tones as spiaggia.gdshader, or the edge of the pools would show as a line.
+		float pools = 1.0 - min(COLOR.r * 2.0, 1.0);
+		float damp = COLOR.g + (texture(gravel_spots, at / 3.7).g - 0.5) * 0.35;
+		vec3 mud = texture(pool_albedo, at / 1.9).rgb * vec3(0.62, 0.66, 0.70);
+		mud *= mix(0.98, 0.34, smoothstep(0.18, 0.75, damp));
+		colour = mix(colour, mud, pools);
+		tilt = mix(tilt, (texture(pool_normal, at / 1.9).xy * 2.0 - 1.0) * 1.9, pools);
 		float spots = texture(gravel_spots, at / 3.7).g * 0.5 + (texture(gravel_spots, at / 0.9).b - 0.5) * 0.35;
 		float stones = smoothstep(0.5, 0.68, COLOR.b * 0.75 + spots);
 		colour = mix(colour, texture(gravel_albedo, at / 1.3).rgb, stones);

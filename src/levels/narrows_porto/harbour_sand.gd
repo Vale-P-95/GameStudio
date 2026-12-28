@@ -13,11 +13,13 @@ const STATES := {
 	"shell": "conchiglie",
 	"trod": "smossa",
 }
-## Samplers of the gravel, and what the built shore calls them.
+## Samplers of the gravel and of the damp sand by the pools, and what the built shore calls them.
 const GRAVEL := {
 	"gravel_albedo": "ghiaia_colore",
 	"gravel_normal": "ghiaia_normali",
 	"gravel_spots": "macchie",
+	"pool_albedo": "sabbia_colore",
+	"pool_normal": "sabbia_normali",
 }
 ## Prints kept: the array of the shader.
 const KEPT := 48
@@ -53,7 +55,7 @@ func _init() -> void:
 	material.set_shader_parameter(&"sole_wet", load(MAPS + "orma_bagnata.png"))
 
 
-## Takes from the material of a built shore the gravel that lies on its sand.
+## Takes from the material of a built shore the gravel on its sand, and the sand by its pools.
 func take_gravel(from: ShaderMaterial) -> void:
 	for part: String in GRAVEL:
 		material.set_shader_parameter(
