@@ -25,7 +25,7 @@ I numeri sono valori lineari delle immagini, letti da `confronto.py` nella vista
 
 ## Tramonto e giorno proposti
 
-- **Tramonto.** L'orizzonte ha due colori: caldo dalla parte del sole, azzurro grigio dall'altra (`far_side` nello shader del cielo, spento per tutte le terre finché Valerio non approva). Le ombre erano viola perché la luce diffusa era malva (`#A294BC`): ora è bruna (`#B8A48E`) e prende meno blu dal cielo (0,3 invece di 0,5). Il sole passa da arancio a oro (`#FFA04C`), così il caldo sta solo dove batte.
+- **Tramonto.** L'orizzonte ha due colori: caldo dalla parte del sole, azzurro grigio dall'altra (`far_side` nello shader del cielo, spento per tutte le terre finché Valerio non approva). Le ombre erano viola perché la luce diffusa era malva (`#A294BC`): ora è bruna (`#B3A78B`) e prende meno blu dal cielo (0,2 invece di 0,5). Il sole passa da arancio a oro (`#FFA04C`), così il caldo sta solo dove batte.
 - **Giorno.** Sole da 2,3 a 3,1 e cielo un po' più scuro: la pietra al sole si stacca dall'ombra, come nella foto.
 - **Costo:** solo valori, più un prodotto per punto di cielo.
 

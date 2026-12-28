@@ -10,8 +10,8 @@
    "ground_color": "#8C8274"
   },
   "environment": {
-   "ambient_light_color": "#B8A48E",
-   "ambient_light_sky_contribution": 0.3,
+   "ambient_light_color": "#B3A78B",
+   "ambient_light_sky_contribution": 0.2,
    "fog_light_color": "#C6B4A2"
   },
   "sun": {
