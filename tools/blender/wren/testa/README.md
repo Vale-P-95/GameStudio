@@ -13,6 +13,7 @@ Gli script numerati si lanciano in ordine e si scambiano i file nella cartella d
 | 23 | render di controllo con ottica lunga, come la tavola |
 | 24-29 | capelli rifiniti, palpebra e segni ripuliti, ciglia nuove, testa rimontata |
 | 30 | 52 espressioni, denti, gengive e lingua |
+| 31 | schiarisce i puntini quasi neri lasciati dal generatore su tempie e zigomi |
 
 `prova_solo_tripo.py` rimette la stessa testa sulla forma di Tripo; `misura_larghezze.py` confronta le proporzioni con la tavola.
 

@@ -13,6 +13,7 @@ Stato al 28/12/2026, ore 6 (Italia). Le PR in corso cambiano in fretta: prima di
   - Corpo: generato con Meshy e Tripo, scelto Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/corpo-meshy-e-tripo.jpg). Basi nei file del progetto, `wren/corpo/`.
   - Mano destra: quattro viste approvate e modello Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/mano-viste-e-modello.jpg). Base in `wren/mano/`.
   - Personaggio montato: testa, mani, abiti separati, superfici 4K, 52 espressioni e scheletro da 98 ossa. [Script](../../tools/blender/wren/corpo/README.md), file in `wren/corpo/lavoro/`. Non è nel gioco.
+  - Materiali del volto: quattro versioni provate in Godot sul PC, [numeri e scelta](../TECNICHE.md#human-shaders-sul-volto-di-wren). [Tavola riassuntiva](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg) con i difetti rimasti.
 
 ## Decisioni e perché
 - Difetti rimandati da Valerio (24/12): balestra davanti al viso, asta che attraversa il corpo, scatto delle armi nuove, sei vestiti col corpo vecchio.
@@ -28,7 +29,7 @@ Stato al 28/12/2026, ore 6 (Italia). Le PR in corso cambiano in fretta: prima di
 - Lancia e balestra guardate solo a occhio con il vestito 1.
 
 ## Prossimo passo
-Wren realistico: espressioni, denti e lingua; poi mani e corpo in Blender (giacca separata, lacci, scheletro); poi la prova di Human Shaders in Godot.
+Wren realistico: capelli più mossi e scuri come nella tavola, collo e lacci del farsetto modellati, impugnatura della spada. Poi versioni leggere, esportazione e misura del personaggio intero in Godot.
 
 Decidere se le PR 563 e 580 vanno unite o chiuse.
 

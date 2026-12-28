@@ -115,6 +115,14 @@ for n in('w_giacca','w_farsetto','w_farsetto_sotto','w_braghe','w_stivali','w_br
     if n in('w_bracciale','w_lacci'):D=separa(X,np.ones((len(X),1)),['DEF-forearm.L'])
     else:
         W0=trasf(X);W0=ritira(W0,.075,.150) if n=='w_giacca' else ritira(W0,.055,.105) if 'farsetto' in n else W0;D=separa(X,W0,CORPO)
+        if 'farsetto' in n or n=='w_braghe':  # la cintura e' rigida: sta col bacino, le cosce muovono solo cio' che pende sotto
+            g=ls((X[:,2]-.925)/.045);h=np.zeros(len(X))
+            for k in D:
+                if 'thigh' in k or 'glute' in k:h+=D[k]*g;D[k]=D[k]*(1-g)
+            c=g*(1-ls((X[:,2]-1.03)/.05))  # e non si torce col busto dentro la fascia
+            for k in D:
+                if 'spine' in k:h+=D[k]*c;D[k]=D[k]*(1-c)
+            D['DEF-hips']=D['DEF-hips']+h
         if n=='w_giacca':
             br=sum(D[k] for k in D if any(q in k for q in('arm','elbow','deltoid')));m=ls((1.26-X[:,2])/.24)*np.clip(1-br*1.6,0,1)*.9;ang=np.degrees(np.arctan2(X[:,0],-(X[:,1]-.032)));K={k:v*(1-m) for k,v in D.items()};pe={k:np.exp(-((ang-a+180)%360-180)**2/(2*28**2)) for k,(a,_) in LEMBI.items()};st=sum(pe.values());basso=ls((1.17-X[:,2])/.10)
             for k in LEMBI:K[f'DEF-jacket.{k}.1']=m*pe[k]/st*(1-basso);K[f'DEF-jacket.{k}.2']=m*pe[k]/st*basso

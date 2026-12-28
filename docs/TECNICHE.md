@@ -237,7 +237,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Coni, tessellazione e ritaglio dei bordi | adattata | scartata | più letture, sassi arrotondati, contorno scoperto | [scheda](#rilievo-vero-delle-superfici) |
 | Volume alle articolazioni (dual quaternion) | adattata | messa da parte | la differenza si nota poco | [scheda](#memoria-della-posa-animazione-viva) |
 | Luce in pelle e capelli di Wren, piume e ali | adattata | scartata | nessun guadagno visibile | [scheda](#luce-che-attraversa-i-materiali) |
-| Human Shaders di MatMADNESS (pelle, occhio, velo umido) | trovata | da provare | adatta a un volto realistico; dichiarata per Godot 4.5, non più mantenuta, costo non noto. Il tentativo precedente sulla pelle era su un volto senza pori | [ricerca](ricerche/primo-scenario/README.md) |
+| Human Shaders di MatMADNESS (pelle, occhio, velo umido) | adattata | in prova | gira su Godot 4.7.2; la nostra copia toglie il rosso acceso da naso e orecchie allo stesso costo. Serve nei primi piani e nei dialoghi, non alla distanza di gioco | [scheda](#human-shaders-sul-volto-di-wren) |
 | Modello grigio misurato in Blender come fonte unica: misure, controllo dei percorsi, pianta quotata e guida di inquadratura per le tavole | inventata | usata | trova gli errori prima di modellare (scala impossibile, pavimento mancante) senza crediti. Come guida per GPT funziona sulle viste ravvicinate; una vista d'insieme opposta a quella del riferimento viene ignorata | [script](../tools/blender/narrows_porto/), [tavole](../assets/ai-generated/prompts/tavole-porto-narrows-2-2026-12-27.md) |
 | Camminata nel modello grigio: Blender esporta le maglie, three.js le disegna nel cloud senza scheda grafica, con telecamera in terza persona che evita i muri | inventata | usata | 56 s a 1280x720 in circa 95 s di calcolo, zero crediti. Misura per quanto tempo il protagonista resta nascosto (massimo 0,20 s) e ha trovato due parapetti mancanti e un tramonto che dalla locanda non si vedeva. Le viste fisse servono da guida di inquadratura per le tavole | [script](../tools/blender/narrows_porto/) |
 | Scatti del modello grigio, senza personaggio, montati nella stessa griglia della tavola e allegati a GPT Image come unica fonte di inquadratura; la tavola approvata è l'unica fonte di aspetto | inventata | usata, passo fisso del piano | nelle viste ad altezza giocatore inquadratura e aperture seguono la guida al primo tentativo; la vista dall'alto la segue meno e aggiunge una casetta. Con due immagini di aspetto molto simili alla guida, il riquadro più grande copia quelle | [guide](../tools/blender/narrows_porto/guide/) |
@@ -1449,7 +1449,7 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Stato:** in uso
 - **Problema:** i pesi automatici di Blender su abiti vuoti e sovrapposti danno schegge: il lato interno vede l'osso e quello esterno no.
 - **Come funziona:** tutti i pezzi diventano una griglia di voxel da 7 mm, riempita fetta per fetta. I pesi automatici si calcolano su questo corpo pieno, e ogni vestito li legge con una media dei punti vicini: fodera e stoffa si muovono insieme. Torsione, correzioni di gomito e ginocchio e ossa della giacca si ricavano dopo, con una formula.
-- **Lezione:** il braccio alzato trascinava il fianco della giacca. Oltre 15 cm dall'osso del braccio, 10 nel farsetto, il peso torna al busto. La giacca chiede 8 ossa per punto: con 4 il bordo si frastaglia.
+- **Lezione:** il braccio alzato trascinava il fianco della giacca. Oltre 15 cm dall'osso del braccio, 10 nel farsetto, il peso torna al busto. La cintura segue solo il bacino: se la muovono anche le cosce, borsa e pendenti si staccano quando ci si accovaccia. La giacca chiede 8 ossa per punto: con 4 il bordo si frastaglia.
 - **Dove sta:** `tools/blender/wren/corpo/18_collega.py`, pose in `pose.py`.
 
 ### Espressioni dal volto MakeHuman
@@ -1459,3 +1459,23 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Come funziona:** la testa usa la topologia di MakeHuman (CC0), quindi i suoi spostamenti di labbra, guance e sopracciglia si trasportano sulla forma nuova. Il battito delle palpebre è costruito a parte perché l'occhio è più grande. Denti, gengive e lingua sono procedurali.
 - **Limiti:** nella «a» i denti di sopra si vedono poco. Provate a occhio otto espressioni su 52.
 - **Dove sta:** `tools/blender/wren/testa/30_espressioni.py`.
+
+### Human Shaders sul volto di Wren
+- **Origine:** adattata da [Human Shaders](https://github.com/matmadness/humanshaders) di MatMADNESS, licenza MIT
+- **Stato:** in prova, non nel gioco
+- **Problema:** pelle e occhi con i materiali normali sembrano duri nei primi piani.
+- **Che cosa abbiamo corretto nella copia:** l'occlusione si moltiplicava a ogni luce; la luce che attraversa le orecchie ignorava le ombre e arrossava anche naso e labbro; il rumore cambiava nel tempo; la diffusione si spegneva oltre un metro; il rilievo si leggeva tre volte per ogni luce.
+- **Risultati sul PC** (GTX 1660 SUPER, 1920x1080, media di due misure, tutta la scena di prova):
+
+| Distanza | Normale | Pelle di Godot | Originale | Nostra |
+|---|---|---|---|---|
+| Primo piano, mezzogiorno | 4,99 ms | 5,70 | 5,66 | 5,53 |
+| Dialogo, mezzogiorno | 2,66 | 3,18 | 3,10 | 3,20 |
+| Gioco (3,2 m), mezzogiorno | 0,84 | 1,29 | 1,27 | 1,28 |
+| Gioco (3,2 m), lanterna | 0,97 | 1,60 | 1,59 | 1,59 |
+
+- **Capelli:** nel primo piano di mezzogiorno pesano 1,8 ms, a distanza di gioco 0,14.
+- **Memoria:** 604 MiB, di cui 435 di texture, con tutte le versioni caricate insieme. Quella di ogni versione da sola non è misurata.
+- **Lezione:** le tre pelli avanzate costano uguale, entro l'errore di misura. Alla distanza di gioco non si distinguono: lì basta il materiale normale, che risparmia 0,4-0,6 ms.
+- **Limiti:** manca il confronto con `wren_skin` e `wren_eye`, legati al volto vecchio. La scansione Digital Emily del pacchetto non va usata: licenza non chiara.
+- **Dove sta:** `prototypes/volto-materiali/`, immagini in `production/qa/evidence/wren-definitivo/riepilogo-notte.jpg`.

@@ -11,7 +11,7 @@ Gli script numerati si lanciano in ordine dalla radice del repository e si scamb
 | 17 | giunture lette sulle tavole; 17a e 17b fanno borsa e pendenti dalla tavola 7 |
 | 18 | 98 ossa, con quelle di giacca, borsa e pendenti, e pesi |
 
-`pose.py` rende le pose estreme, `video.py RESTO MODULO` i fotogrammi del filmato di prova, `creta.py` un controllo rapido. `cuoci_ao.py` ed `esporta_testa.py` preparano il volto per la prova dei materiali in `prototypes/volto-materiali/`.
+`pose.py` rende le pose estreme, `video.py RESTO MODULO` i fotogrammi del filmato di prova, `creta.py` un controllo rapido, `luce_tavola.py` le rese con la luce morbida delle tavole. `cuoci_ao.py` ed `esporta_testa.py` preparano il volto per la prova dei materiali in `prototypes/volto-materiali/`.
 
 I file pesanti stanno nei file del progetto, `wren/corpo/lavoro/`.
 **Da sapere:** i percorsi sono stati unificati dopo, e la catena intera non è ancora stata rilanciata da zero in questa forma.

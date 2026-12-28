@@ -4,7 +4,7 @@ shader_type spatial;
 render_mode cull_disabled, alpha_to_coverage;
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D dati : filter_linear_mipmap, repeat_disable;
-uniform float saturazione = 0.74;
+uniform float saturazione = 0.95;
 uniform vec3 centro_testa = vec3(0.0, 1.585, -0.02);
 uniform float tondo : hint_range(0.0, 1.0) = 0.65;
 varying vec3 fuori;
@@ -26,7 +26,7 @@ void fragment() {
 	varia = d.g;
 	float striscia = mix(0.22, 2.3, clamp((rumore(UV * vec2(150.0, 2.2)) - 0.20) / 0.60, 0.0, 1.0));
 	vec3 c = t.rgb;
-	c = mix(vec3(max(c.r, max(c.g, c.b))), c, saturazione) * mix(0.8, 2.0, d.g) * striscia * COLOR.rgb * 3.2 * vec3(0.66, 0.60, 0.55);
+	c = mix(vec3(max(c.r, max(c.g, c.b))), c, saturazione) * mix(0.8, 2.0, d.g) * striscia * COLOR.rgb * 2.1 * vec3(0.72, 0.58, 0.51);
 	ALBEDO = c;
 	tono = c;
 	// la massa prende luce come un volume, non come strisce piatte

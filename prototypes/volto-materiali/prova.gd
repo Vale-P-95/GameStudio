@@ -243,6 +243,7 @@ func _foto(filtro: PackedStringArray) -> void:
 	DirAccess.make_dir_recursive_absolute("res://foto")
 	for l: String in LUCI:
 		_luce(l)
+		var cielo_pronto := false
 		for d: String in DISTANZE:
 			_distanza(d)
 			for v: String in VERSIONI:
@@ -250,7 +251,9 @@ func _foto(filtro: PackedStringArray) -> void:
 				if Array(filtro).any(func(f: String) -> bool: return f not in nome):
 					continue
 				_versione(v)
-				await _aspetta(4)
+				# il cielo si ricalcola in piu' fotogrammi: senza attesa la prima foto di ogni luce resta al buio
+				await _aspetta(6 if cielo_pronto else 60)
+				cielo_pronto = true
 				get_viewport().get_texture().get_image().save_png("res://foto/%s.png" % nome)
 				print("foto ", nome)
 
@@ -267,10 +270,13 @@ func _misura() -> void:
 			for l: String in ["mezzogiorno", "lanterna"]:
 				_luce(l)
 				_distanza(d)
-				for v: String in VERSIONI + ["senza"]:
+				for v: String in VERSIONI + ["nostra_senza_capelli", "senza"]:
 					_testa.visible = v != "senza"
 					if v != "senza":
-						_versione(v)
+						_versione(v.get_slice("_senza", 0))
+						for m in _pezzi():
+							if String(m.name).begins_with("wren_capelli"):
+								m.visible = "capelli" not in v
 					await _aspetta(40)
 					var t: Array[float] = []
 					for i in 240:

@@ -23,8 +23,8 @@ uniform float speculare : hint_range(0.0, 1.0) = 0.42;
 uniform float diffusione : hint_range(0.0, 1.0) = 0.42;
 uniform float morbidezza : hint_range(0.0, 8.0) = 4.0;
 uniform vec3 avvolge = vec3(0.27, 0.16, 0.11);
-uniform float passa_luce : hint_range(0.0, 4.0) = 1.6;
-uniform vec3 sangue : source_color = vec3(0.95, 0.22, 0.10);
+uniform float passa_luce : hint_range(0.0, 4.0) = 0.65;
+uniform vec3 sangue : source_color = vec3(0.86, 0.33, 0.19);
 
 varying vec3 n_r;
 varying vec3 n_g;
@@ -42,7 +42,8 @@ void fragment() {
 	mat3 base = mat3(TANGENT, BINORMAL, NORMAL);
 	vec3 m = texture(mappe, UV).rgb;
 	chiuso = m.r * mix(1.0, m.g, 0.55);
-	sottile = m.b;
+	// sotto una certa soglia (labbro, base del naso) la luce non passa
+	sottile = smoothstep(0.30, 0.95, m.b);
 	vec2 n0 = texture(normale, UV).xy;
 	// pori: solo dove un poro e' piu' grande di un pixel
 	float passo = length(fwidth(UV)) * scala_pori * 24.0;

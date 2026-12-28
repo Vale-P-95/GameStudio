@@ -28,7 +28,7 @@ def posa(i):
     # i piedi restano dove sono: il bacino scende quanto chiedono le gambe
     bpy.context.view_layer.update();c=r.pose.bones['DEF-foot.L'].head;v['bz']=.085-c.z;abbassa_bacino(r,v['bz'],(.038-c.y));busto(r,(0,0,1),v['bt']);testa(r,(0,0,1),-v['bt']*.55);testa(r,(1,0,0),v['te']+1.2*math.sin(t*1.7))
     # borsa e pendenti: la coscia li spinge, il resto li fa oscillare
-    o_=traccia[i];S.ruota(r,'DEF-borsa',(1,0,0),-.88*v['an']);S.ruota(r,'DEF-borsa',(0,0,1),.12*v['bt'])
+    o_=traccia[i];S.ruota(r,'DEF-borsa',(1,0,0),-.62*v['an']);S.ruota(r,'DEF-borsa',(0,0,1),.12*v['bt'])
     for q in(1,2):S.ruota(r,f'DEF-pendente_{q}',(1,0,0),-.80*v['an']-(o_['SL'][0]-5)*.5)
     for k,(a,b) in traccia[i].items():giacca(r,k,a,b*.6)
     bl=max([max(0,1-abs(t-q)/.09) for q in(.9,3.1,5.0,6.9,8.4)])
