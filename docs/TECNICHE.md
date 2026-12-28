@@ -1059,6 +1059,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
   intreccio, placche) va modellata: la superficie porta solo la grana.
 - **Dove sta:** fonti in `docs/ricerche/superfici-interni/README.md`.
 
+### Dettaglio ripetibile per i vestiti dei personaggi
+- **Stato:** in prova (28/12). Materiali consegnati, non ancora montati su Wren.
+- **Problema:** il colore del modello è uno solo per tutto l'atlante e da vicino cuoio e tessuti sono lisci.
+- **Come funziona:** tasselli 1024 con normali e un dettaglio impacchettato (moltiplicatore del colore neutro, rugosità, occlusione fine), tolte le variazioni larghe per non mostrare la ripetizione. Grana da scansioni CC0; cordino e filo da un nodo shader di Material Maker. Le maschere di usura nascono dalla geometria (pieghe, bordi, sfregamento) sulle UV esistenti.
+- **Come si usa:** `tools/art/material_maker/garment_surfaces.py <cartella> [--godot <bin> --mm <dir>]` e `wren_wear_masks.py <glb> <png>`. Nessun credito.
+- **Misurato:** memoria calcolata in BC7, circa 2,7 MB a materiale e 5,3 MB le maschere. Millisecondi non misurati.
+- **Trappole:** le pieghe lunghe di una scansione si riconoscono subito in un tassello di 12 cm (scegliere il ritaglio più uniforme); le costine del farsetto sono già nel modello e non vanno rifatte nel tassello.
+- **Dove sta:** script in `tools/art/material_maker/`, grafi in `assets/art/characters/wren/materials/`.
+
 ### Geometria che si infittisce da vicino
 - **Origine:** adattata
 - **Stato:** in prova, cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.

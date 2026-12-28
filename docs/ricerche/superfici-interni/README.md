@@ -25,3 +25,8 @@ e non entrano nel repo.
 
 Il vimini prende ancora la vena dal rovere: non c'è una scansione del rametto singolo.
 Le immagini scaricate, con fonte e confronto, stanno nei file del progetto in `ricerche/riferimenti-reali/superfici/`.
+
+## Vestiti di Wren (28/12/2026)
+
+Tutte CC0: Poly Haven `fabric_leather_02`, `fabric_leather_01`, `caban`, `rough_linen`, `denim_fabric_03`;
+ambientCG `Leather030`, `Leather033A`. `Rope001` (ambientCG) solo come riferimento per cordino e filo.
