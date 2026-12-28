@@ -8,8 +8,15 @@ extends Node3D
 const VERSIONI := ["normale", "pelle_godot", "human_shaders", "nostra"]
 const LUCI := ["mezzogiorno", "tramonto", "lanterna", "controluce"]
 ## distanza dal volto, angolo di vista verticale, altezza della mira
-const DISTANZE := {"primo": [0.62, 26.0, 1.585], "dialogo": [1.5, 32.0, 1.52], "gioco": [3.2, 60.0, 1.35]}
+const DISTANZE := {
+	"primo": [0.62, 26.0, 1.585],
+	"dialogo": [1.5, 32.0, 1.52],
+	"gioco": [3.2, 60.0, 1.35],
+	"lontano": [14.0, 60.0, 1.2]
+}
 
+## Altezza del modello rispetto a 1,70 m: le inquadrature restano le stesse.
+var _scala := 1.0
 var _testa: Node3D
 var _camera := Camera3D.new()
 var _sole := DirectionalLight3D.new()
@@ -110,35 +117,94 @@ func _materiali() -> void:
 	b.subsurf_scatter_transmittance_depth = 0.02
 	b.subsurf_scatter_transmittance_boost = 0.0
 	var hs := "HumanShaders/Resources/"
-	var o := _sh("HumanShaders/skin_shader.gdshader", {
-		"albedo": Color.WHITE, "texture_albedo": c, "roughness": 1.0, "specular": 0.6, "double_specularity": true,
-		"texture_roughness": r, "metallic": 0.0, "metallic_texture_channel": Vector4(0, 1, 0, 0), "texture_normal": n,
-		"normal_strength": 1.0, "use_micro_detail": true, "micro_detail_scale": 60.0, "micro_normal_strength": 0.25,
-		"micro_ao_strength": 0.15, "texture_micro_detail": _tex(hs + "MicroDetail/skin_micro_nrm_ao.png"),
-		"use_ambient_occlusion": true, "ambient_occlusion_texture": mp, "ao_strength": 0.5, "ao_block_light": 0.3,
-		"use_subsurface_scattering": true, "use_noise": true, "subsurface_scattering_strength": 0.25, "skin_smoothness": 4.0,
-		"skin_fallof_smoothness": 1.0, "lightwarp": _tex(hs + "lightwarp_skin1.tres"),
-		"texture_sss_noise": _tex(hs + "InterleavedGradientNoise.png"), "translucency": true, "translucency_strength": 0.25,
-		"texture_translucency": mp, "texture_translucency_color": _tex(hs + "translucency_gradient.tres"),
-		"uv1_scale": Vector3.ONE, "uv2_scale": Vector3.ONE})
-	var d := _sh("nostri/wren_pelle_viva.gdshader", {"colore": c, "normale": n, "rugosita": r, "mappe": mp,
-		"pori": _tex(hs + "MicroDetail/skin_micro_nrm_ao.png")})
+	var o := _sh(
+		"HumanShaders/skin_shader.gdshader",
+		{
+			"albedo": Color.WHITE,
+			"texture_albedo": c,
+			"roughness": 1.0,
+			"specular": 0.6,
+			"double_specularity": true,
+			"texture_roughness": r,
+			"metallic": 0.0,
+			"metallic_texture_channel": Vector4(0, 1, 0, 0),
+			"texture_normal": n,
+			"normal_strength": 1.0,
+			"use_micro_detail": true,
+			"micro_detail_scale": 60.0,
+			"micro_normal_strength": 0.25,
+			"micro_ao_strength": 0.15,
+			"texture_micro_detail": _tex(hs + "MicroDetail/skin_micro_nrm_ao.png"),
+			"use_ambient_occlusion": true,
+			"ambient_occlusion_texture": mp,
+			"ao_strength": 0.5,
+			"ao_block_light": 0.3,
+			"use_subsurface_scattering": true,
+			"use_noise": true,
+			"subsurface_scattering_strength": 0.25,
+			"skin_smoothness": 4.0,
+			"skin_fallof_smoothness": 1.0,
+			"lightwarp": _tex(hs + "lightwarp_skin1.tres"),
+			"texture_sss_noise": _tex(hs + "InterleavedGradientNoise.png"),
+			"translucency": true,
+			"translucency_strength": 0.25,
+			"texture_translucency": mp,
+			"texture_translucency_color": _tex(hs + "translucency_gradient.tres"),
+			"uv1_scale": Vector3.ONE,
+			"uv2_scale": Vector3.ONE
+		}
+	)
+	var d := _sh(
+		"nostri/wren_pelle_viva.gdshader",
+		{
+			"colore": c,
+			"normale": n,
+			"rugosita": r,
+			"mappe": mp,
+			"pori": _tex(hs + "MicroDetail/skin_micro_nrm_ao.png")
+		}
+	)
 	var occ := _tex("testa/occhio_colore.jpg")
 	var ea := _std(Color.WHITE, 0.3, 0.35)
 	ea.albedo_texture = occ
-	var ec := _sh("HumanShaders/eye_shader.gdshader", {"sclera_albedo": Color.WHITE, "iris_albedo": Color.WHITE,
-		"sclera_albedo_texture": _tex("testa/occhio_sclera.png"), "iris_albedo_texture": _tex("testa/occhio_iride.png"),
-		"sclera_normal_texture": _tex(hs + "Eye/eye_sclera_nrm.png"), "iris_normal_texture": _tex(hs + "Eye/eye_iris_nrm.png"),
-		"normal_strength": 1.0, "iris_scale": 1.83, "roughness": 0.1, "specular": 0.6, "metallic": 0.0, "use_heightmap": true,
-		"texture_heightmap": _tex(hs + "Eye/eye_iris_parallax.png"), "heightmap_scale": 16.0, "heightmap_flip": Vector2(1, 1),
-		"subsurface_scattering": true, "subsurface_scattering_strength": 0.2, "uv1_scale": Vector3.ONE})
+	var ec := _sh(
+		"HumanShaders/eye_shader.gdshader",
+		{
+			"sclera_albedo": Color.WHITE,
+			"iris_albedo": Color.WHITE,
+			"sclera_albedo_texture": _tex("testa/occhio_sclera.png"),
+			"iris_albedo_texture": _tex("testa/occhio_iride.png"),
+			"sclera_normal_texture": _tex(hs + "Eye/eye_sclera_nrm.png"),
+			"iris_normal_texture": _tex(hs + "Eye/eye_iris_nrm.png"),
+			"normal_strength": 1.0,
+			"iris_scale": 1.83,
+			"roughness": 0.1,
+			"specular": 0.6,
+			"metallic": 0.0,
+			"use_heightmap": true,
+			"texture_heightmap": _tex(hs + "Eye/eye_iris_parallax.png"),
+			"heightmap_scale": 16.0,
+			"heightmap_flip": Vector2(1, 1),
+			"subsurface_scattering": true,
+			"subsurface_scattering_strength": 0.2,
+			"uv1_scale": Vector3.ONE
+		}
+	)
 	var ed := _sh("nostri/wren_occhio_vivo.gdshader", {"colore": occ})
 	var cor := _std(Color.BLACK, 0.05)
 	cor.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	var cornea := _sh("nostri/wren_cornea.gdshader", {})
-	_mat = {"normale": [a, ea, cor], "pelle_godot": [b, ea, cor], "human_shaders": [o, ec, null], "nostra": [d, ed, cornea]}
+	_mat = {
+		"normale": [a, ea, cor],
+		"pelle_godot": [b, ea, cor],
+		"human_shaders": [o, ec, null],
+		"nostra": [d, ed, cornea]
+	}
 	# parti uguali in tutte le versioni
-	var cap := _sh("nostri/wren_capelli.gdshader", {"colore": _tex("testa/capelli_colore.png"), "dati": _tex("testa/capelli_dati.jpg")})
+	var cap := _sh(
+		"nostri/wren_capelli.gdshader",
+		{"colore": _tex("testa/capelli_colore.png"), "dati": _tex("testa/capelli_dati.jpg")}
+	)
 	var ab := StandardMaterial3D.new()
 	ab.albedo_texture = _tex("testa/abiti_colore.jpg")
 	ab.normal_enabled = true
@@ -197,12 +263,16 @@ func _luce(l: String) -> void:
 			_sole.light_color = Color(1.0, 0.955, 0.88)
 			_sole.light_energy = 1.45
 			_sole.rotation_degrees = Vector3(-52, 38, 0)
-			_cielo_di(Color(0.25, 0.45, 0.80), Color(0.72, 0.80, 0.88), Color(0.34, 0.31, 0.27), 0.95)
+			_cielo_di(
+				Color(0.25, 0.45, 0.80), Color(0.72, 0.80, 0.88), Color(0.34, 0.31, 0.27), 0.95
+			)
 		"tramonto":
 			_sole.light_color = Color(1.0, 0.60, 0.30)
 			_sole.light_energy = 1.6
 			_sole.rotation_degrees = Vector3(-10, 62, 0)
-			_cielo_di(Color(0.26, 0.33, 0.55), Color(0.95, 0.62, 0.42), Color(0.24, 0.19, 0.17), 0.62)
+			_cielo_di(
+				Color(0.26, 0.33, 0.55), Color(0.95, 0.62, 0.42), Color(0.24, 0.19, 0.17), 0.62
+			)
 		"lanterna":
 			_lanterna.light_color = Color(1.0, 0.62, 0.30)
 			_lanterna.light_energy = 1.1
@@ -210,13 +280,17 @@ func _luce(l: String) -> void:
 			_riempi.light_color = Color(0.45, 0.58, 0.95)
 			_riempi.light_energy = 0.10
 			_riempi.rotation_degrees = Vector3(-40, -120, 0)
-			_cielo_di(Color(0.03, 0.05, 0.12), Color(0.07, 0.09, 0.16), Color(0.02, 0.02, 0.03), 0.5)
+			_cielo_di(
+				Color(0.03, 0.05, 0.12), Color(0.07, 0.09, 0.16), Color(0.02, 0.02, 0.03), 0.5
+			)
 			_ambiente.tonemap_exposure = 1.15
 		"controluce":
 			_sole.light_color = Color(1.0, 0.86, 0.66)
 			_sole.light_energy = 2.6
 			_sole.rotation_degrees = Vector3(-24, 158, 0)
-			_cielo_di(Color(0.30, 0.44, 0.70), Color(0.88, 0.82, 0.74), Color(0.36, 0.32, 0.27), 0.85)
+			_cielo_di(
+				Color(0.30, 0.44, 0.70), Color(0.88, 0.82, 0.74), Color(0.36, 0.32, 0.27), 0.85
+			)
 
 
 func _cielo_di(alto: Color, orizzonte: Color, terra: Color, forza: float) -> void:
@@ -231,10 +305,12 @@ func _cielo_di(alto: Color, orizzonte: Color, terra: Color, forza: float) -> voi
 func _distanza(d: String, giro := 14.0) -> void:
 	var p: Array = DISTANZE[d]
 	var a := deg_to_rad(giro)
-	var mira := Vector3(0, p[2], 0.02)
+	var mira := Vector3(0, p[2], 0.02) * _scala
 	_camera.fov = p[1]
 	_camera.near = 0.05
-	_camera.position = mira + Vector3(sin(a), 0.0 if d != "gioco" else 0.18, cos(a)) * float(p[0])
+	_camera.position = (
+		mira + Vector3(sin(a), 0.0 if d != "gioco" else 0.18, cos(a)) * float(p[0]) * _scala
+	)
 	_camera.look_at(mira)
 	_sole.directional_shadow_max_distance = float(p[0]) + 1.0
 
@@ -269,8 +345,12 @@ func _foto(filtro: PackedStringArray) -> void:
 
 ## Mediana di 240 fotogrammi, tre giri alternati: cosi' il calore della scheda non premia chi viene prima.
 func _misura() -> void:
-	var esito := {"scheda": RenderingServer.get_video_adapter_name(), "schermo": str(get_viewport().size),
-			"driver": str(OS.get_video_adapter_driver_info()), "prove": []}
+	var esito := {
+		"scheda": RenderingServer.get_video_adapter_name(),
+		"schermo": str(get_viewport().size),
+		"driver": str(OS.get_video_adapter_driver_info()),
+		"prove": []
+	}
 	var vp := get_viewport().get_viewport_rid()
 	_luce("mezzogiorno")
 	var valori := {}
@@ -296,10 +376,30 @@ func _misura() -> void:
 	for k: String in valori:
 		var x: Array = valori[k]
 		x.sort()
-		esito.prove.append({"distanza": k.get_slice("|", 0), "luce": k.get_slice("|", 1), "versione": k.get_slice("|", 2),
-				"ms_mediana": snappedf(x[1], 0.001), "ms_min": snappedf(x[0], 0.001), "ms_max": snappedf(x[2], 0.001)})
-	esito.memoria_mib = snappedf(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0, 0.1)
-	esito.texture_mib = snappedf(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576.0, 0.1)
+		esito.prove.append(
+			{
+				"distanza": k.get_slice("|", 0),
+				"luce": k.get_slice("|", 1),
+				"versione": k.get_slice("|", 2),
+				"ms_mediana": snappedf(x[1], 0.001),
+				"ms_min": snappedf(x[0], 0.001),
+				"ms_max": snappedf(x[2], 0.001)
+			}
+		)
+	esito.memoria_mib = snappedf(
+		(
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)
+			/ 1048576.0
+		),
+		0.1
+	)
+	esito.texture_mib = snappedf(
+		(
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED)
+			/ 1048576.0
+		),
+		0.1
+	)
 	var f := FileAccess.open("res://misure.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(esito, " "))
 	print(JSON.stringify(esito))

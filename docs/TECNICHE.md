@@ -1543,6 +1543,31 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Limiti:** nella «a» i denti di sopra si vedono poco. Provate a occhio otto espressioni su 52.
 - **Dove sta:** `tools/blender/wren/testa/30_espressioni.py`.
 
+### Peli più sottili di un pixel
+- **Origine:** inventata
+- **Stato:** in prova, non nel gioco
+- **Problema:** ciglia e sopracciglia modellate diventavano una fila di puntini neri, anche con MSAA e SMAA, perché la pelle con diffusione passa da un'immagine a parte.
+- **Come funziona:** il vertice allarga il filo fino a 1,5 pixel e lo rende trasparente quanto lo ha allargato. La mezza larghezza vera sta nella seconda UV.
+- **Da sapere:** quella larghezza è una misura: se il modello cambia scala va scalata anche lei.
+- **Dove sta:** `prototypes/volto-materiali/nostri/wren_peli.gdshader`, `tools/blender/wren/testa/39_peli_sguardo.py`.
+
+### Strisce dei capelli ritagliate sul dipinto
+- **Origine:** pratica comune, script nostro
+- **Stato:** in prova, tempi sul PC da misurare
+- **Problema:** il 58% dell'area delle strisce era trasparente, e la scheda video la calcolava lo stesso.
+- **Come funziona:** ogni anello di vertici si stringe fino al bordo del dipinto, con 14 pixel di margine per le mipmap. Posizione e UV scorrono insieme, quindi l'immagine non cambia.
+- **Misurato:** area da 14.710 a 10.352 cm² (−30%).
+- **Provato e scartato:** togliere le ciocche mai visibili. Da 60 direzioni solo 43 su 3.104 coprono meno di 20 pixel: non conviene.
+- **Dove sta:** `tools/blender/wren/testa/41_capelli_stretti.py`.
+
+### Versioni per la distanza con le espressioni
+- **Origine:** inventata
+- **Stato:** in prova, tempi sul PC da misurare
+- **Come funziona:** Blender riduce ogni pezzo e interpola pesi e UV; le espressioni si riportano dal pezzo intero con le coordinate dentro il triangolo più vicino. I capelli perdono anelli, poi ciocche, e quelle rimaste si allargano.
+- **Misurato:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. A 3,4 m le due immagini differiscono in media di 0,56 su 255 (rendering in Cycles, rumore compreso).
+- **Lezione:** Blender crea le espressioni nuove già accese: senza azzerarle il volto è deformato.
+- **Dove sta:** `tools/blender/wren/corpo/24_lod.py`.
+
 ### Human Shaders sul volto di Wren
 - **Origine:** adattata da [Human Shaders](https://github.com/matmadness/humanshaders) di MatMADNESS, licenza MIT
 - **Stato:** in prova, non nel gioco
@@ -1561,5 +1586,6 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Con i capelli del secondo giro (97.610 triangoli):** la nostra versione a mezzogiorno costa 5,8-6,1 ms in primo piano, 3,3-3,4 a distanza di dialogo e 1,32-1,34 a distanza di gioco. I capelli pesano 2,0-2,3 ms in primo piano e circa 0,19 in gioco. Memoria 622 MiB, di cui 451 di texture. Tre corse, tutte con un altro Godot aperto: la scena vuota è rimasta a 0,36-0,37 ms, ma una corsa pulita manca.
 - **Memoria:** 604 MiB, di cui 435 di texture, con tutte le versioni caricate insieme. Quella di ogni versione da sola non è misurata.
 - **Lezione:** le tre pelli avanzate costano uguale, entro l'errore di misura. Alla distanza di gioco non si distinguono: lì basta il materiale normale, che risparmia 0,4-0,6 ms.
+- **Vicino e lontano (28/12):** ogni effetto della nostra pelle cala fra 1,8 e 3 m fino a coincidere con il materiale leggero, poi si cambia materiale. A 3,1 m la differenza media è 0,14-0,17 su 255: il cambio non si vede.
 - **Limiti:** manca il confronto con `wren_skin` e `wren_eye`, legati al volto vecchio. La scansione Digital Emily del pacchetto non va usata: licenza non chiara.
 - **Dove sta:** `prototypes/volto-materiali/`, immagini in `production/qa/evidence/wren-definitivo/riepilogo-notte.jpg`.

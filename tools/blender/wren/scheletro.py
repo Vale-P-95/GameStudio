@@ -129,6 +129,7 @@ def torsione(q):
 def aiuti(ob, attivi=True):
     """Calcola torsione e correzioni dalla posa. E' la stessa regola da portare in Godot in un SkeletonModifier3D."""
     pb = ob.pose.bones
+    scala = ob.data.get("scala_corpo", 1.0)  # 23_altezza.py
     for lato in "LR":
         for osso, dopo in (("upper_arm", "forearm"), ("forearm", "hand"), ("thigh", "shin"), ("shin", "foot")):
             radice = osso in ("upper_arm", "thigh")
@@ -148,9 +149,32 @@ def aiuti(ob, attivi=True):
             fuori = Vector((0, 0, 0))
             if attivi and q.angle > .01:
                 asse = Vector(q.axis)
-                fuori = (mezza @ asse.cross(Vector((0, 1, 0)))) * -spinta * (1 - math.cos(q.angle))
+                fuori = (mezza @ asse.cross(Vector((0, 1, 0)))) * -spinta * scala * (1 - math.cos(q.angle))
             p.location = fuori
+    cintura(ob, attivi)
     bpy.context.view_layer.update()
+
+
+def cintura(ob, attivi=True):
+    """La borsa e i pendenti si alzano quando la coscia sale oltre i 45 gradi, cosi' restano appoggiati sopra la stoffa.
+
+    Regola misurata sulla mesh: a 60, 75 e 90 gradi d'anca restano sotto le braghe meno del 2% dei punti della borsa.
+    """
+    pb = ob.pose.bones
+    for nome, lato, giro, quanto in (("borsa", "R", 202, 1.05), ("pendente_1", "L", -30, .4), ("pendente_2", "L", -4, .3)):
+        p = pb.get(f"DEF-{nome}")
+        if p is None:
+            continue
+        coscia = pb[f"DEF-thigh.{lato}"]
+        riposo = coscia.bone.matrix_local.to_3x3()
+        verso = riposo @ coscia.matrix_basis.to_3x3() @ Vector((0, 1, 0))
+        piega = math.degrees(math.atan2(-verso.y, -verso.z))
+        alza = max(0.0, piega - 45) * attivi
+        a = math.radians(giro + (1 if lato == "R" else -1) * min(25, alza * .55))
+        asse = Vector((0, 0, -1)).cross(Vector((math.cos(a), math.sin(a), 0)))
+        p.rotation_mode = "QUATERNION"
+        q = p.bone.matrix_local.to_quaternion()
+        p.rotation_quaternion = q.inverted() @ Quaternion(asse, math.radians(alza * quanto)) @ q
 
 
 # ---------------------------------------------------------------- manichino

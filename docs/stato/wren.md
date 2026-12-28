@@ -16,8 +16,11 @@ Stato al 28/12/2026, ore 7 (Italia). Le PR in corso cambiano in fretta: prima di
   - Terzo giro, solo testa (28/12): pieghe delle orecchie, lentiggini, rossore, pori e barba, capelli rifatti e bordi sfumati in Godot ([costo misurato](../TECNICHE.md#riga-e-rosa-dei-capelli-guidate): Wren intero 1,2 ms a distanza di gioco, 8,5 in primo piano, 421 MiB).
   - Personaggio montato: testa, mani, abiti separati, superfici 4K, 52 espressioni e scheletro da 98 ossa. [Script](../../tools/blender/wren/corpo/README.md), file in `wren/corpo/lavoro/`. Non è nel gioco.
   - Materiali del volto: quattro versioni provate in Godot sul PC, [numeri e scelta](../TECNICHE.md#human-shaders-sul-volto-di-wren). [Tavola riassuntiva](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg) con i difetti rimasti.
+  - Quarto giro (28/12): occhi, sopracciglia e lentiggini rifatti sulle misure della tavola; ascelle, borsa, mani a riposo e fianco delle braghe corretti; [tavola dello scheletro](../../production/qa/evidence/wren-definitivo/scheletro-180.jpg); versioni per la distanza da 118 mila e 25 mila triangoli ([come](../TECNICHE.md#versioni-per-la-distanza-con-le-espressioni)).
+  - **Altezza 1,80 m** (suola compresa, senza capelli; 1,83 con). Scala uniforme: le proporzioni sono identiche al millesimo. La spada segue la mano: da 95 a 100,6 cm.
 
 ## Decisioni e perché
+- 28/12: Wren passa da 1,70 a 1,80 m, prima delle animazioni e insieme alle stanze.
 - Difetti rimandati da Valerio (24/12): balestra davanti al viso, asta che attraversa il corpo, scatto delle armi nuove, sei vestiti col corpo vecchio.
 - Nessun sotto-agente sulle animazioni di Wren (regola del progetto).
 
@@ -31,7 +34,7 @@ Stato al 28/12/2026, ore 7 (Italia). Le PR in corso cambiano in fretta: prima di
 - Lancia e balestra guardate solo a occhio con il vestito 1.
 
 ## Prossimo passo
-Wren realistico: parere di Valerio sul modello (terzo giro). Poi versioni leggere, esportazione e misura del personaggio intero in Godot.
+Wren realistico: misure sul PC delle versioni leggere, poi la sola camminata da movimento catturato e il suo video.
 
 Decidere se le PR 563 e 580 vanno unite o chiuse.
 

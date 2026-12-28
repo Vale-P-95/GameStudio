@@ -22,8 +22,8 @@ ROSSORE = [((0, -0.118, 1.556), 0.019, 0.50), ((0, -0.108, 1.572), 0.012, 0.35),
 ]
 TINTA_ROSSA = np.array([1.015, 0.875, 0.875])
 # (centro, raggio, numero, raggio massimo in mm)
-LENTIGGINI = [((0, -0.112, 1.562), 0.018, 60, 0.75), ((0, -0.090, 1.630), 0.034, 40, 0.7)] + [
-    v for s in (1, -1) for v in (((s * 0.036, -0.085, 1.560), 0.027, 85, 0.85), ((s * 0.040, -0.040, 1.470), 0.045, 90, 0.8))
+LENTIGGINI = [((0, -0.112, 1.562), 0.018, 95, 0.55), ((0, -0.090, 1.630), 0.034, 60, 0.5)] + [
+    v for s in (1, -1) for v in (((s * 0.036, -0.085, 1.560), 0.030, 165, 0.6), ((s * 0.040, -0.040, 1.470), 0.045, 70, 0.55))
 ]
 
 blend, f_colore, f_normale, esce_colore, esce_normale = sys.argv[1:6]
@@ -73,7 +73,7 @@ for c, r, q in ROSSORE:
     rosso = np.maximum(rosso, q * campana(c, r))
 rosso *= pelle * np.clip(0.85 + 0.30 * rumore(7, 1), 0.3, 1.3)
 colore *= 1 + su(rosso) * (TINTA_ROSSA - 1)
-tono = pelle * (0.022 * rumore(11, 2) + 0.018 * rumore(3.5, 3))
+tono = pelle * (0.034 * rumore(11, 2) + 0.026 * rumore(3.5, 3))
 colore *= 1 + su(tono) * np.array([0.7, 1.0, 1.1])
 
 # lentiggini: punti sulla superficie, disegnati con la misura vera in mm
@@ -94,12 +94,12 @@ for c, r, quante, massimo in LENTIGGINI:
         lobi = rng.integers(1, 4)  # bordo irregolare: una o più macchie accostate
         for _ in range(lobi):
             dx, dy = rng.normal(0, raggio * 0.45, 2) if lobi > 1 else (0, 0)
-            a, h = raggio * rng.uniform(0.6, 1.0), raggio * rng.uniform(0.5, 0.95)
+            a, h = raggio * rng.uniform(0.6, 1.0), raggio * rng.uniform(0.7, 1.35)
             X, Y = x * N * 2 + dx, y * N * 2 + dy
             penna.ellipse((X - a, Y - h, X + a, Y + h), fill=k)
         tot += 1
 macchia = gaussian_filter(np.asarray(strato.resize((N, N), Image.BOX)).astype(np.float32) / 255, 1.6)[..., None]
-colore *= 1 - macchia * np.array([0.38, 0.55, 0.62], np.float32)
+colore *= 1 - macchia * np.array([0.40, 0.60, 0.68], np.float32)
 print("lentiggini", tot)
 
 # pori: pozzetti fitti di 0,2-0,3 mm, più marcati su naso e guance

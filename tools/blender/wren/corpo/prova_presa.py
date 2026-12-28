@@ -15,9 +15,9 @@ def stringi(r,L):
     for i in(1,2):S.ruota(r,f'DEF-thumb.0{i+1}.{L}',Vector(p['asse']),g[2+i])
 def spada(r,L='R'):
     """matrice della spada (z lungo la lama, x = filo, guardia a z=.058) attaccata all'osso della mano"""
-    q=PR[L];z=Vector(q['lungo']);x=Vector(q['filo']);y=z.cross(x);T=Matrix((x,y,z)).transposed().to_4x4();T.translation=Vector(q['centro'])+z*(q['guardia']-.054);bpy.context.view_layer.update();b=r.pose.bones[f'DEF-hand.{L}'];return r.matrix_world@b.matrix@b.bone.matrix_local.inverted()@T
+    k=r.data.get('scala_corpo',1);q=PR[L];z=Vector(q['lungo']);x=Vector(q['filo']);y=z.cross(x);T=Matrix((x,y,z)).transposed().to_4x4();T.translation=(Vector(q['centro'])+z*(q['guardia']-.054))*k;T=T@Matrix.Scale(k,4);bpy.context.view_layer.update();b=r.pose.bones[f'DEF-hand.{L}'];return r.matrix_world@b.matrix@b.bone.matrix_local.inverted()@T
 if __name__=='__main__':
-    s,co,r=scena('/tmp/wren-corpo/wren_rig.blend',760,620,10);bpy.ops.import_scene.gltf(filepath='/mnt/project-files/wren/spada/wpn_wren_sword.glb');sp=bpy.context.selected_objects[0];sp.rotation_mode='QUATERNION'
+    s,co,r=scena(sys.argv[1] if len(sys.argv)>1 else '/tmp/wren-corpo/wren_rig.blend',760,620,10);bpy.ops.import_scene.gltf(filepath='/mnt/project-files/wren/spada/wpn_wren_sword.glb');sp=bpy.context.selected_objects[0];sp.rotation_mode='QUATERNION'
     S.azzera(r);stringi(r,'R');stringi(r,'L');S.aiuti(r);sp.matrix_world=spada(r);bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
     MS=sp.matrix_world;t=BVHTree.FromPolygons([MS@v.co for v in sp.data.vertices],[tuple(p.vertices) for p in sp.data.polygons]);m=bpy.data.objects['wren_mano_dx'].evaluated_get(dg);W=m.matrix_world;D=[]
     for v in m.data.vertices:

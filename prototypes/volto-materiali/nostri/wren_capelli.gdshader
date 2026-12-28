@@ -5,7 +5,7 @@ render_mode cull_disabled, depth_prepass_alpha;
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D dati : filter_linear_mipmap, repeat_disable;
 uniform float saturazione = 0.95;
-uniform vec3 centro_testa = vec3(0.0, 1.585, -0.02);
+uniform vec3 centro_testa = vec3(0.0, 1.679, -0.021);
 uniform float tondo : hint_range(0.0, 1.0) = 0.65;
 varying vec3 fuori;
 varying float varia;

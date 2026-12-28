@@ -1,17 +1,34 @@
 extends "res://prova.gd"
 ## Personaggio intero di Wren in Godot: costo e memoria, con i capelli a parte.
 ##   -- foto      salva foto/intero_<distanza>.png
+##   -- volto=x   primo piano con le quattro luci, salvato come foto/x_<luce>.png
 ##   -- misura    scrive misure_intero.json
 
-## corpo = senza capelli; taglio = capelli con alfa a taglio netto invece che sfumata; vuota = solo cielo e luci
-const PROVE := ["intero", "corpo", "taglio", "vuota"]
-const VISTE := ["primo", "gioco"]
+## Che cosa si misura a ogni distanza. l0 = versione da vicino, l1 = distanza di gioco, l2 = lontano;
+## larghi = l0 con i capelli non ritagliati (solo se il GLB li contiene); corpo = l0 senza capelli;
+## taglio = capelli con alfa a taglio netto invece che sfumata; vuota = solo cielo e luci
+const PROVE := {
+	"primo": ["l0", "larghi", "corpo", "taglio", "vuota"],
+	"dialogo": ["l0", "larghi", "corpo", "l1", "vuota"],
+	"gioco": ["l0", "larghi", "corpo", "l1", "vuota"],
+	"lontano": ["l0", "l1", "l2", "vuota"]
+}
+const VISTE := ["primo", "dialogo", "gioco", "lontano"]
+## Oltre questi metri dalla camera entra la versione piu' leggera.
+const CAMBI := {"l1": 3.0, "l2": 12.0}
 
 var _capelli: Array[MeshInstance3D] = []
+var _livelli := {"l0": [], "l1": [], "l2": [], "larghi": []}
 var _sfumati: ShaderMaterial
 var _netti: ShaderMaterial
 var _scheletro: Skeleton3D
+var _vicina: ShaderMaterial
+var _lontana: ShaderMaterial
 var _tempo := 0.0
+
+
+func _init() -> void:
+	_scala = 1.05938  # Wren alto 1,80 m
 
 
 func _ready() -> void:
@@ -33,6 +50,8 @@ func _ready() -> void:
 	var arg := OS.get_cmdline_user_args()
 	if arg.size() and arg[0] == "misura":
 		await _misura_intero(memoria)
+	elif arg.size() and arg[0].begins_with("volto"):
+		await _foto_volto(arg[0].get_slice("=", 1) if "=" in arg[0] else "nostra")
 	else:
 		await _foto_intero()
 	get_tree().quit()
@@ -98,6 +117,10 @@ func _vesti() -> void:
 			"pori": _tex("HumanShaders/Resources/MicroDetail/skin_micro_nrm_ao.png")
 		}
 	)
+	_vicina = pelle
+	_lontana = _sh("nostri/wren_pelle_lontana.gdshader", {})
+	for k: String in ["colore", "normale", "rugosita", "mappe"]:
+		_lontana.set_shader_parameter(k, pelle.get_shader_parameter(k))
 	var occhio := _sh(
 		"nostri/wren_occhio_vivo.gdshader", {"colore": _tex("testa/occhio_colore.jpg")}
 	)
@@ -106,8 +129,9 @@ func _vesti() -> void:
 	abiti.roughness_texture = _tex("testa/abiti_orm.jpg")
 	abiti.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
 	abiti.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var ciglia := _std(Color(0.012, 0.008, 0.006).linear_to_srgb(), 0.6, 0.2)
-	ciglia.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var peli := _sh("nostri/wren_peli.gdshader", {})
+	peli.render_priority = -1
+	cornea.render_priority = -2
 	var ferro := _std(Color(0.30, 0.29, 0.28), 0.45)
 	ferro.metallic = 1.0
 	# un materiale per ogni superficie del pezzo; se sono meno, vale l'ultimo
@@ -116,12 +140,13 @@ func _vesti() -> void:
 		"wren_collo": [pelle],
 		"wren_occhio": [occhio],
 		"wren_cornea": [cornea],
-		"wren_ciglia": [ciglia],
-		"wren_caruncola": [_std(Color(0.66, 0.34, 0.28).linear_to_srgb(), 0.3)],
+		"wren_ciglia": [peli],
+		"wren_sopracciglia": [peli],
+		"wren_caruncola": [_std(Color(0.30, 0.14, 0.11).linear_to_srgb(), 0.35, 0.3)],
 		"wren_bocca":
 		[
-			_std(Color(0.62, 0.52, 0.38).linear_to_srgb(), 0.18),
-			_std(Color(0.38, 0.11, 0.095).linear_to_srgb(), 0.3)
+			_sh("nostri/wren_bocca.gdshader", {"tinta": Color(0.81, 0.75, 0.65), "ruvido": 0.18}),
+			_sh("nostri/wren_bocca.gdshader", {"tinta": Color(0.65, 0.37, 0.34), "ruvido": 0.3})
 		],
 		"wren_mano_dx": [_con_mappe("testa/mano_dx_colore.jpg", "testa/mano_dx_normale.jpg", 0.55)],
 		"wren_mano_sx": [_con_mappe("testa/mano_sx_colore.jpg", "testa/mano_sx_normale.jpg", 0.55)],
@@ -136,6 +161,10 @@ func _vesti() -> void:
 	tabella["w_pendente"] = tabella["w_borsa"]
 	for m in _pezzi():
 		var x := String(m.name)
+		var livello := x.right(2) if x.right(3) in ["_l1", "_l2"] else "l0"
+		if x.ends_with("_larghi"):
+			livello = "larghi"
+		_livelli[livello].append(m)
 		if x.begins_with("wren_capelli"):
 			_capelli.append(m)
 			m.visible = false
@@ -149,8 +178,32 @@ func _vesti() -> void:
 			continue
 		for i in m.mesh.get_surface_count():
 			m.set_surface_override_material(i, tabella[chiave][mini(i, tabella[chiave].size() - 1)])
-		if chiave in ["wren_ciglia", "wren_cornea"]:
+		if chiave in ["wren_ciglia", "wren_cornea", "wren_sopracciglia"]:
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Pelle completa da vicino, leggera oltre la distanza a cui le due coincidono.
+func _pelle(da_lontano: bool) -> void:
+	for m: MeshInstance3D in _livelli["l0"]:
+		if m.name in ["wren_testa", "wren_collo"]:
+			m.set_surface_override_material(0, _lontana if da_lontano else _vicina)
+
+
+## Mostra una sola versione; "auto" le lascia cambiare da sole con la distanza, come in gioco.
+func _livello(quale: String) -> void:
+	for l: String in _livelli:
+		for m: MeshInstance3D in _livelli[l]:
+			m.visible = l == quale or (quale == "auto" and l != "larghi")
+			m.visibility_range_begin = 0.0
+			m.visibility_range_end = 0.0
+			if quale != "auto":
+				continue
+			if l != "l0":
+				m.visibility_range_begin = CAMBI[l] if l in CAMBI else 0.0
+			if l != "l2":
+				m.visibility_range_end = CAMBI["l1" if l == "l0" else "l2"]
+			m.visibility_range_begin_margin = 0.15
+			m.visibility_range_end_margin = 0.15
 
 
 func _pettina() -> void:
@@ -170,15 +223,22 @@ func _pettina() -> void:
 	assert("ALPHA_SCISSOR" in taglio.code)
 	_netti.shader = taglio
 	for m in _capelli:
-		m.material_override = _sfumati
-		m.visible = true
+		m.material_override = _netti if m in _livelli["l2"] else _sfumati
+	for l in ["l1", "l2"]:
+		for m: MeshInstance3D in _livelli[l]:
+			if String(m.name).begins_with("wren_testa") or String(m.name).begins_with("wren_collo"):
+				m.set_surface_override_material(0, _lontana)
+	_livello("auto")
 
 
 func _prova(v: String) -> void:
 	_testa.visible = v != "vuota"
+	_livello(v if v in ["l1", "l2"] else "l0")
 	for m in _capelli:
-		m.visible = v != "corpo"
-		m.material_override = _netti if v == "taglio" else _sfumati
+		var largo: bool = m in _livelli["larghi"]
+		if m in _livelli["l0"] or largo:
+			m.visible = v == "larghi" if largo else v in ["l0", "taglio"]
+			m.material_override = _netti if v == "taglio" else _sfumati
 
 
 func _foto_intero() -> void:
@@ -193,6 +253,19 @@ func _foto_intero() -> void:
 		print("foto ", d)
 
 
+func _foto_volto(nome: String) -> void:
+	DirAccess.make_dir_recursive_absolute("res://foto")
+	_distanza("primo")
+	for l: String in LUCI:
+		_luce(l)
+		get_viewport().scaling_3d_scale = 0.25
+		await _aspetta(54)
+		get_viewport().scaling_3d_scale = 1.0
+		await _aspetta(6)
+		get_viewport().get_texture().get_image().save_png("res://foto/%s_%s.png" % [nome, l])
+		print("foto ", l)
+
+
 ## Mediana di 240 fotogrammi, cinque giri alternati.
 func _misura_intero(memoria: Dictionary) -> void:
 	var vp := get_viewport().get_viewport_rid()
@@ -200,8 +273,11 @@ func _misura_intero(memoria: Dictionary) -> void:
 	for giro in 5:
 		for d: String in VISTE:
 			_distanza(d)
-			for v: String in PROVE:
+			for v: String in PROVE[d]:
+				if v == "larghi" and _livelli["larghi"].is_empty():
+					continue
 				_prova(v)
+				_pelle(d in ["gioco", "lontano"])
 				await _aspetta(40)
 				var t: Array[float] = []
 				for i in 240:

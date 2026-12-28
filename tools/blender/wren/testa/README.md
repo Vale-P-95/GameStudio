@@ -18,6 +18,10 @@ Gli script numerati si lanciano in ordine e si scambiano i file nella cartella d
 | 35 | narici e orecchie ricolorate seguendo la forma (`zona_texel.py` è la parte comune a 34 e 35) |
 | 36 | pieghe delle orecchie più profonde, con un tetto di 1,3 mm |
 | 37 | rossore, lentiggini e pori |
+| 38 | palpebre, piega, caruncola e sopracciglia ridipinte sul piano frontale a 25 pixel per millimetro, dai contorni letti sulla tavola |
+| 39 | palpebra alta abbassata di 0,47 mm senza toccare il battito; 520 peli di sopracciglia modellati, con le loro espressioni |
+| 40 | iride nocciola oliva, più chiara in basso, con l'ombra della palpebra |
+| 41 | strisce dei capelli ritagliate sulla parte dipinta: 30% di area in meno, stessa immagine (si lancia sul personaggio montato, dopo `corpo/23_altezza.py`) |
 
 `prova_solo_tripo.py` rimette la stessa testa sulla forma di Tripo; `misura_larghezze.py` confronta le proporzioni con la tavola.
 
