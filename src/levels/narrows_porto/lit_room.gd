@@ -7,6 +7,10 @@ extends Node3D
 
 ## The light of the room fades into that of the quay in the thickness of its walls and floor (m).
 const AIR_EDGE := 0.35
+## As many openings as the shader of the room looks at.
+const OPENINGS := 4
+## What the room is drawn on, so that the lamps that stand for bounced light can leave it out.
+const ROOM_LAYER := 1 << 6
 const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
 const SURFACE := preload("res://src/levels/narrows_porto/room_surface.gdshader")
 const CLOTH := preload("res://src/levels/narrows_porto/room_cloth.gdshader")
@@ -54,6 +58,8 @@ const FIRE_AT_NOON := 0.4
 @export var sun_strength := 12.0
 @export var fire_strength := 4.0
 @export var direct := 2.6
+## How much of the sun the sea throws up on the vaults, for a room open on the water.
+@export var sea_glints := 0.0
 ## What of the sky, of the fire and of the sun reaches somebody in the middle of the room, on the
 ## average of its walls: the light of the layers is for the room alone, Wren gets hers from this.
 @export var share_of_sky := Vector3(0.040, 0.035, 0.031)
@@ -90,6 +96,7 @@ func _ready() -> void:
 	var made: Dictionary[String, ShaderMaterial] = {}
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		drawn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		drawn.layers = ROOM_LAYER
 		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
@@ -263,6 +270,9 @@ func _open_eye(delta: float) -> void:
 		return
 	var here := inside.has_point(global_transform.affine_inverse() * camera.global_position)
 	var wanted := lerpf(eye_opens_dark, eye_opens, sqrt(_day)) if here else 1.0
+	if not here and absf(_eye - 1.0) < 0.002:
+		# Another room may have the eye now.
+		return
 	_eye = wanted if delta == 0.0 else lerpf(_eye, wanted, 1.0 - exp(-delta * 3.0 / eye_seconds))
 	picture.camera_attributes.exposure_multiplier = _eye
 
@@ -288,10 +298,16 @@ func _wear(worn: String) -> ShaderMaterial:
 	material.set_shader_parameter(&"roughness", look.roughness)
 	material.set_shader_parameter(&"metallic", look.metallic)
 	material.set_shader_parameter(&"through", look.through)
+	material.set_shader_parameter(&"flow", look.flow)
+	material.set_shader_parameter(&"sea_glints", sea_glints)
 	var middles := PackedVector3Array()
 	for at in opening_at:
 		middles.append(global_transform * at)
+	var halves := opening_half.duplicate()
+	while middles.size() < OPENINGS:  # the shader always looks at all of them: far and shut
+		middles.append(Vector3(0.0, -500.0, middles[0].z if not middles.is_empty() else 0.0))
+		halves.append(Vector2(0.01, 0.01))
 	material.set_shader_parameter(&"opening_at", middles)
-	material.set_shader_parameter(&"opening_half", opening_half)
+	material.set_shader_parameter(&"opening_half", halves)
 	_materials.append(material)
 	return material

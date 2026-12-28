@@ -95,6 +95,8 @@ func _ready() -> void:
 		var lamp := _add_lamp(at, bounce_color, bounce_range)
 		lamp.omni_attenuation = 0.8
 		lamp.light_specular = 0.0
+		# A lit room has the light that comes back from the paving worked out already.
+		lamp.light_cull_mask &= ~LitRoom.ROOM_LAYER
 		_lamps.append(lamp)
 	for at in flames:
 		var flame := _add_lamp(at, flame_color, flame_range)

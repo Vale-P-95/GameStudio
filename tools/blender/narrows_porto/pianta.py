@@ -25,7 +25,11 @@ EDIFICI = {
     "Locanda": (11.0, 25.0, 55.0, 63.0, LOCANDA, 28.5, 32.5, "x"),
 }
 
-STANZA_CASA_2 = (14.1, 20.5, 26.1, 32.1)  # dentro i muri: x0, x1, y0, y1
+STANZA_CASA_2 = (13.95, 20.65, 26.1, 33.6)  # dentro i muri: x0, x1, y0, y1; il fondo è scavato sotto il piano della veleria
+FONDO_RIMESSA = 18.35  # faccia interna del muro di fondo, scavato nella rupe; la falda del tetto ci arriva già
+BOTOLA_SALE = (17.56, 18.76, 14.3, 15.5)  # fra la loggia e il deposito del sale
+FONDO_LOGGIA = 17.4  # scavato sotto la terrazza delle reti
+PORTE = {"Casa 2": (1.46, 2.54)}  # larghezza e altezza nel muro: col telaio di legno resta un passaggio di 1,30 x 2,45; le altre porte sono 1,2 x 2,2
 
 # nome: (x0, x1, y0, y1, quota)
 PIANI = {
@@ -93,8 +97,18 @@ OGGETTI = [
     ("Banco del pesce", 21.9, 22.7, 11.2, 14.6, BANCHINA, 0.9, "pulire il pesce"),
     ("Botti del sale", 14.0, 17.4, 15.7, 16.4, BANCHINA, 1.0, "salare il pesce"),
     ("Ceste della gru", 9.6, 10.4, 0.7, 1.5, BANCHINA, 0.6, "carico da sollevare"),
-    ("Barca in costruzione", 35.0, 37.4, 11.6, 16.6, BANCHINA, 1.8, "lavoro del carpentiere"),
-    ("Rastrelliera delle assi", 29.6, 30.4, 11.5, 17.0, BANCHINA, 2.0, "assi fuori dal passaggio"),
+    # dentro la rimessa: gli stessi ingombri di rimessa_interno.py; lo scafo è in tre pezzi, stretto a prua e a poppa
+    ("Barca in costruzione", 34.42, 36.18, 12, 14.6, BANCHINA, 1.6, "lavoro del carpentiere"),
+    ("Barca in costruzione, prua", 34.85, 35.75, 10.95, 12, BANCHINA, 1.8, "lavoro del carpentiere"),
+    ("Barca in costruzione, poppa", 34.85, 35.75, 14.6, 15.65, BANCHINA, 1.8, "lavoro del carpentiere"),
+    ("Rastrelliera delle assi", 29.5, 30.45, 11.1, 15.75, BANCHINA, 2.4, "assi fuori dal passaggio"),
+    ("rimessa remi", 29.5, 30.2, 10.6, 11.05, BANCHINA, 2.0, "remi finiti, vicino all'uscita"),
+    ("rimessa legna", 29.5, 30.05, 16.2, 16.6, BANCHINA, 0.3, "scorta del fuoco"),
+    ("rimessa focolare", 29.5, 30.85, 17, 18.35, BANCHINA, 1.0, "scaldare la caldaia del vapore"),
+    ("rimessa cassa del vapore", 31, 33.98, 17.45, 18.35, BANCHINA, 1.45, "ammorbidire le assi da piegare"),
+    ("rimessa argano", 34.2, 36.4, 17.3, 18.35, BANCHINA, 1.25, "tirare a secco le barche"),
+    ("rimessa banco", 37.85, 38.5, 12.2, 15.3, BANCHINA, 0.9, "attrezzi del maestro d'ascia"),
+    ("rimessa pece e botte", 37.72, 38.5, 16.58, 18.15, BANCHINA, 0.9, "calafatare, lontano dal fuoco"),
     ("Stenditoio delle reti", 8.0, 12.0, 18.6, 19.4, TERRAZZA, 1.8, "asciugare le reti"),
     ("Stenditoio delle reti", 14.5, 18.5, 18.6, 19.4, TERRAZZA, 1.8, "asciugare le reti"),
     ("Panca con vista", 20.0, 22.4, 18.2, 18.7, TERRAZZA, 0.5, "sedersi e guardare il porto"),
@@ -125,14 +139,14 @@ MINIMO = {True: 2.0, False: 1.2}
 
 # interni da visitare: soffitto e arredi (nome, x0, x1, y0, y1, altezza)
 INTERNI = {
-    "Casa 2": (3.0, [
+    "Casa 2": (3.4, [
         # gli stessi ingombri di casa_pescatori.py, che li disegna; i nomi non si ripetono in altre stanze
-        ("casa focolare", 18.95, 20.5, 30.42, 32.1, 3.0), ("casa letto", 14.1, 15.5, 29.97, 32.1, 2.45),
-        ("casa scala", 16.09, 17.01, 30.85, 32.1, 2.9), ("casa cassapanca", 14.42, 16.28, 26.1, 26.66, 0.5),
+        ("casa focolare", 19.1, 20.65, 31.92, 33.6, 3.4), ("casa letto", 13.95, 15.35, 31.47, 33.6, 2.45),
+        ("casa scala", 16.54, 17.46, 31.72, 33.6, 3.3), ("casa cassapanca", 14.42, 16.28, 26.1, 26.66, 0.5),
         ("casa tavolo", 18.55, 20.35, 26.1, 26.82, 0.8), ("casa sgabello", 18.65, 18.95, 26.87, 27.17, 0.43),
         ("casa sgabello", 19.3, 19.6, 27.0, 27.3, 0.43), ("casa sgabello", 19.93, 20.23, 26.85, 27.15, 0.43),
-        ("casa sgabello", 18.47, 18.77, 30.9, 31.2, 0.38), ("casa pietra dell'acqua", 19.97, 20.5, 28.28, 29.34, 1.0),
-        ("casa culla", 17.75, 18.25, 29.15, 30.05, 1.2), ("casa cesta", 14.22, 14.66, 26.8, 27.24, 0.3)]),
+        ("casa sgabello", 18.62, 18.92, 32.4, 32.7, 0.38), ("casa pietra dell'acqua", 20.12, 20.65, 28.83, 29.89, 1.0),
+        ("casa culla", 18.1, 18.6, 30.3, 31.2, 1.2), ("casa cesta", 14.22, 14.66, 26.8, 27.24, 0.3)]),
     "Locanda": (3.4, [
         ("focolare", 23.1, 24.5, 57.6, 60.0, 3.4), ("bancone", 14.4, 18.4, 60.6, 61.3, 1.05),
         ("botti", 14.4, 18.4, 61.9, 62.5, 1.4), ("tavolo", 11.8, 13.0, 56.6, 58.6, 0.8),
@@ -207,14 +221,24 @@ def costruisci(uscita, viste=True):
             continue
         if nome == "Terrazza delle reti":
             # Sotto la stanza di Casa 2 il piano è un pezzo a sé: la stanza finita ci posa il suo pavimento.
-            a, b, c, d = STANZA_CASA_2
-            for u0, u1, v0, v1 in ((x0, x1, y0, c), (x0, a, c, d), (b, x1, c, d), (x0, x1, d, y1)):
+            a, b, c, _ = STANZA_CASA_2
+            d = y1
+            for u0, u1, v0, v1 in ((x0, x1, y0, c), (x0, a, c, d), (b, x1, c, d)):
                 scatola(nome, u0, u1, v0, v1, -1.5, z, "piano")
-            scatola("Casa 2 pavimento", a, b, c, d, -1.5, z, "piano")
+            scatola("Casa 2 pavimento", a, b, c, STANZA_CASA_2[3], -1.5, z, "piano")
+            continue
+        if nome == "Piano della veleria":  # il fondo di Casa 2 entra nella terra sotto il piano
+            a, b, _, d = STANZA_CASA_2
+            a, b, d = a - 0.2, b + 0.2, d + 0.2  # dietro le pietre vere, che non sono in piano
+            for u0, u1, v0, v1, giu in ((x0, a, y0, y1, -1.5), (b, x1, y0, y1, -1.5), (a, b, d, y1, -1.5), (a, b, y0, d, TERRAZZA + 3.65)):
+                scatola(nome, u0, u1, v0, v1, giu, z, "roccia")
             continue
         scatola(nome, x0, x1, y0, y1, -1.5, z, "piano" if y0 < 33 else "roccia")
     scatola("rupe est bassa", 40, 60, 2, 30, -1.5, 13, "roccia")
-    scatola("rupe est media", 30, 60, 18.2, 52.4, -1.5, 19, "roccia")
+    # il fondo della rimessa entra nella rupe, sotto la falda
+    f = FONDO_RIMESSA + 0.4
+    for u0, u1, v0, v1, giu in ((39, 60, 18.2, f, -1.5), (30, 60, f, 52.4, -1.5), (30, 39, 18.2, f, 7.9)):
+        scatola("rupe est media", u0, u1, v0, v1, giu, 19, "roccia")
     scatola("rupe est alta", 31, 60, 56, 90, -1.5, 34, "roccia")
     scatola("rupe dietro", 1, 31, 66, 90, -1.5, 34, "roccia")
     x0, x1, y0, y1, z = SCIVOLO
@@ -263,26 +287,31 @@ def costruisci(uscita, viste=True):
         if nome in ("Loggia del pesce", "Rimessa delle barche"):
             archi = (4, 2.6, 2.7) if nome.startswith("Loggia") else (2, 4.0, 3.4)
             fronte_ad_archi(nome, x0, x1, y0, z, *archi, gronda)
-            scatola(nome, x0, x1, y1 - 0.5, y1, z, gronda, "muro")
-            scatola(nome, x0, x0 + 0.5, y0 + 0.6, y1 - 0.5, z, gronda, "muro")
-            scatola(nome, x1 - 0.5, x1, y0 + 0.6, y1 - 0.5, z, gronda, "muro")
-            scatola(nome + " pavimento", x0, x1, y0, y1, -1.4, z - 0.002, "piano")
+            f = FONDO_RIMESSA if nome.startswith("Rimessa") else y1 - 0.5
+            scatola(nome, x0, x1, f, f + 0.5, z, gronda, "muro")
+            scatola(nome, x0, x0 + 0.5, y0 + 0.6, f, z, gronda, "muro")
+            scatola(nome, x1 - 0.5, x1, y0 + 0.6, f, z, gronda, "muro")
+            scatola(nome + " pavimento", x0, x1, y0, f + 0.5, -1.4, z - 0.002, "piano")
             if nome.startswith("Loggia"):
                 scatola(nome + " deposito", x0 + 0.5, x1 - 0.5, y0 + 0.6, y1 - 0.5, SALE - 0.3, SALE, "legno")
                 scatola("porta del sale", x1 - 0.02, x1 + 0.06, 15.75, 16.95, SALE, SALE + 2.2, "legno")
         elif nome in INTERNI:
             soffitto, arredi = INTERNI[nome]
             c, m = (x0 + x1) / 2, 0.5
-            scatola(nome, x0, c - 0.6, y0, y0 + m, z, gronda, "muro")
-            scatola(nome, c + 0.6, x1, y0, y0 + m, z, gronda, "muro")
-            scatola(nome, c - 0.6, c + 0.6, y0, y0 + m, z + 2.2, gronda, "muro")
-            scatola(nome, x0, x1, y1 - m, y1, z, gronda, "muro")
-            scatola(nome, x0, x0 + m, y0 + m, y1 - m, z, gronda, "muro")
-            scatola(nome, x1 - m, x1, y0 + m, y1 - m, z, gronda, "muro")
-            scatola(nome + " soffitto", x0 + m, x1 - m, y0 + m, y1 - m, z + soffitto, z + soffitto + 0.25, "legno")
+            larga, alta = PORTE.get(nome, (1.2, 2.2))
+            a, b, _, d = STANZA_CASA_2 if nome == "Casa 2" else (x0 + m, x1 - m, y0 + m, y1 - m)
+            scatola(nome, x0, c - larga / 2, y0, y0 + m, z, gronda, "muro")
+            scatola(nome, c + larga / 2, x1, y0, y0 + m, z, gronda, "muro")
+            scatola(nome, c - larga / 2, c + larga / 2, y0, y0 + m, z + alta, gronda, "muro")
+            scatola(nome, x0, x1, min(d, y1 - m), y1, z + (soffitto if d > y1 else 0), gronda, "muro")
+            if d > y1:
+                scatola(nome, x0, x1, d, d + m, z, z + soffitto + 0.25, "muro")
+            scatola(nome, x0, a, y0 + m, min(d, y1), z, gronda, "muro")
+            scatola(nome, b, x1, y0 + m, min(d, y1), z, gronda, "muro")
+            scatola(nome + " soffitto", a, b, y0 + m, d, z + soffitto, z + soffitto + 0.25, "legno")
             # aperta del tutto contro il muro: non taglia la stanza e non copre la telecamera
             if nome == "Casa 2":  # girata sui cardini di ponente, fra la luce della finestra e chi entra
-                scatola(nome + " anta", c - 0.64, c - 0.50, y0 + m, y0 + m + 1.07, z, z + 2.18, "legno")
+                scatola(nome + " anta", c - 0.77, c - 0.63, y0 + m, y0 + m + larga - 0.13, z, z + alta - 0.02, "legno")
             else:
                 scatola(nome + " anta", c + 0.62, c + 1.77, y0 + m, y0 + m + 0.06, z, z + 2.18, "legno")
             for a, *b, h in arredi:

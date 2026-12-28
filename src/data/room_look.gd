@@ -15,6 +15,8 @@ extends Resource
 ## The texture again, four times smaller, over itself: keeps its grain sharp under the nose.
 @export_range(0.0, 1.0) var fine := 0.0
 @export var normal_depth := 1.0
+## Water: how fast its ripples run along the unwrapping (m/s); 0 for everything that stands still.
+@export var flow := 0.0
 ## Multiplies the roughness of the texture.
 @export var roughness := 1.0
 ## Multiplies the blue of the ORM texture, or stands alone without one.

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_barche.glb" id="16_rimessa"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/case_terrazza.glb" id="17_case"]
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/casa_pescatori.tscn" id="18_casa"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/rimessa_interno.tscn" id="18_rimessa"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/stenditoi.glb" id="19_stenditoi"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_near.tres" id="3_near"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_medium.tres" id="4_medium"]
@@ -104,12 +105,11 @@ replaces = PackedStringArray("Porta, prima rampa", "Porta, seconda rampa", "muro
 [node name="Rimessa" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
 script = ExtResource("12_corner")
 model = ExtResource("16_rimessa")
-casters = PackedStringArray("RimessaFacciata", "RimessaOggetti")
-replaces = PackedStringArray("Rimessa delle barche", "Rimessa delle barche tetto", "Rimessa delle barche pavimento", "Rastrelliera delle assi")
+casters = PackedStringArray("RimessaFacciata")
+replaces = PackedStringArray("Rimessa delle barche", "Rimessa delle barche tetto", "Rimessa delle barche pavimento")
 far_from = Dictionary[String, float]({
 "RimessaArdesie": 24.0
 })
-solids = PackedVector4Array(31.28, 3.5, -17.0, 0.36, 34.8, 3.5, -17.15, 0.22, 32.55, 3.5, -17.14, 0.36, 33.2, 3.5, -17.14, 0.36, 33.85, 3.5, -17.14, 0.36, 34.0, 3.5, -11.63, 0.27, 34.0, 3.5, -12.47, 0.27, 29.92, 3.5, -11.02, 0.31, 37.98, 3.5, -17.02, 0.45)
 sun = NodePath("../Sun")
 bounces = PackedVector3Array(34, 4.1, -12)
 
@@ -127,6 +127,11 @@ sun = NodePath("../Sun")
 flames = PackedVector3Array(13.18, 5.76, -12.6, 19.82, 5.76, -12.6, 34, 6.19, -14, 23.14, 6, -9.59, 28.12, 6, -9.52)
 
 [node name="CasaPescatori" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_casa")]
+sun = NodePath("../Sun")
+clock = NodePath("../DayNightCycle")
+picture = NodePath("../WorldEnvironment")
+
+[node name="RimessaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_rimessa")]
 sun = NodePath("../Sun")
 clock = NodePath("../DayNightCycle")
 picture = NodePath("../WorldEnvironment")
