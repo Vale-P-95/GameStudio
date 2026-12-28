@@ -60,6 +60,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Aria con volume e nebbia | adattata | nel gioco a Cedar Deep, spenta | raggi e profondità netti; sul PC costava 2,3 ms in QHD, troppo: alleggerita, da rimisurare | [scheda](#aria-con-volume) |
 | Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
 | Vasche dell'acqua: lo stesso mare sotto otto cieli fotografati, con il riferimento vero ritagliato dalla stessa foto | adattata | in uso come strumento | vero e gioco hanno la stessa luce, quindi ogni differenza è colpa dell'acqua | [scheda](#vasche-dellacqua) |
+| Luci spezzate, riflessi e onde contro gli ostacoli: luce propria dello shader e mappa delle distanze dalle pareti | adattata | in prova nel porto grigio | scia di scintille e cerchi attorno ai pali senza simulazioni; costo sul PC da misurare | [scheda](#luci-spezzate-riflessi-e-onde-contro-gli-ostacoli-nel-mare-del-porto) |
 | Sole con il suo vero percorso (latitudine e stagione) e raggio dipinto nell'arco | adattata | in prova nel porto grigio | porta il tramonto dentro l'arco; costo nullo | [scheda](#sole-con-il-suo-vero-percorso) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
@@ -1170,13 +1171,24 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Vasche dell'acqua
 - **Origine:** adattata. L'idea delle vasche grigie affiancate viene da uno sviluppatore indipendente visto da Valerio (28/12/2026); nostri il cielo vero come luce e come riferimento, e l'unione in una fila sola.
-- **Stato:** in uso come strumento di prova. Il mare del gioco non è cambiato: si aspetta il parere di Valerio.
+- **Stato:** in uso come strumento di prova. Le prime correzioni trovate qui sono nel mare del porto (28/12/2026).
 - **Problema:** nella scena del porto luce, sabbia, nebbia e colori si mescolano, e non si capisce se un difetto è dell'acqua o del resto.
 - **Come funziona:** ogni vasca è un mondo separato (`SubViewport` con `own_world_3d`), con lo stesso shader del porto e una foto a 360 gradi scattata sull'acqua (Poly Haven, CC0). La foto illumina, fa da sfondo e, ritagliata con la stessa esposizione e la stessa resa filmica, è il riferimento.
 - **Come si usa:** [README](../tools/godot/water_tanks/README.md). Altri valori si provano dalla riga di comando, senza toccare lo shader.
-- **Trovato:** con `murk` 0,75 (oggi 0,16), `body_color` (0,10; 0,16; 0,14) e `ripple_strength` 0,8 (oggi 0,42) spariscono il turchese da piscina e la macchia unica del sole. Elenco completo e correzioni: [confronto](ricerche/acqua-cielo-meteo/confronto-vasche.md).
+- **Trovato:** con `murk` 0,75 (era 0,16), `body_color` (0,10; 0,16; 0,14) e `ripple_strength` 0,8 (era 0,42) spariscono il turchese da piscina e la macchia unica del sole. Elenco completo e correzioni: [confronto](ricerche/acqua-cielo-meteo/confronto-vasche.md).
 - **Limiti:** onde un po' ammorbidite nelle foto a 360 gradi; fondo grigio neutro, non la sabbia del porto; costo sul PC non misurato.
 - **Dove sta:** `tools/godot/water_tanks/`.
+
+### Luci spezzate, riflessi e onde contro gli ostacoli nel mare del porto
+- **Origine:** adattata (riflesso di Beckmann, mappa di distanze); la partenza dell'onda dalla parete a ogni cresta è nostra.
+- **Stato:** in uso nel porto grigio di Narrows, nelle vasche si confronta con l'acqua vera.
+- **Problema:** sole, luna e lanterne facevano una macchia tonda; i riflessi erano a schegge; le onde attraversavano pali e muri, con un filo bianco fisso attorno.
+- **Come funziona:** funzione `light()` propria, che vede increspature più fini vicino all'occhio e una luce più larga lontano. Il raggio dei riflessi usa solo le onde ampie, e l'immagine sfuma con la distanza della cosa riflessa. Una seconda mappa (`porto_sponde.bin`, 512 x 512, un quarto di metro) dice quanto è lontana la parete più vicina: da lì ripartono onde corte e una schiuma breve.
+- **Come si usa:** `mare.py` rifà anche questa mappa. `lapping` regola le onde contro gli ostacoli (0 le spegne), `ripple_strength` la scia delle luci.
+- **Misurato:** 512 KB in più di memoria video. Millisecondi sul PC **non misurati**: più letture di texture per punto, e calcoli per ogni luce.
+- **Limiti:** la mappa copre 128 metri attorno alla banchina e vale solo per cose ferme; l'acqua non sale lungo i pali; un riflesso che esce dallo schermo sparisce.
+- **Imparato:** un tetto unico alla forza delle scintille brucia di bianco il sole lontano: lì i punti si fondono, e il tetto va abbassato con la distanza. Un colore misurato su un fondo neutro va ricontrollato nella scena vera.
+- **Dove sta:** `assets/art/shaders/harbour_sea.gdshader`, `src/levels/narrows_porto/harbour_sea.gd`, `tools/blender/narrows_porto/mare.py`.
 
 ### Sole con il suo vero percorso
 - **Origine:** adattata (formule dell'astronomia).

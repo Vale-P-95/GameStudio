@@ -11,6 +11,8 @@ const FOLDER := "res://tools/godot/water_tanks/"
 ## Inside of the tank (m): x, z of the first corner and size. As in prepara.py.
 const POOL := Rect2(-24.0, -6.0, 38.0, 12.0)
 const MAP_SIDE := 64
+## Cells on a side of the map of what stands in the water, over the same square.
+const EDGE_CELLS := 512
 const MAP_CORNER := Vector2(-32.0, -32.0)
 ## Still water, floor, foot of the ramp and its top (m).
 const LEVEL := 0.0
@@ -39,6 +41,7 @@ var next_quay: MeshInstance3D
 
 var _greys: Array[ShaderMaterial] = []
 var _chart: ImageTexture
+var _edges: ImageTexture
 
 
 static func create(spec: Dictionary, picture: Vector2i) -> WaterTank:
@@ -86,6 +89,10 @@ func _load_map() -> void:
 	var bytes := FileAccess.get_file_as_bytes(FOLDER + "vasca_mare.bin")
 	map = Image.create_from_data(MAP_SIDE, MAP_SIDE, false, Image.FORMAT_RGBAH, bytes)
 	_chart = ImageTexture.create_from_image(map)
+	var edges := FileAccess.get_file_as_bytes(FOLDER + "vasca_sponde.bin")
+	_edges = ImageTexture.create_from_image(
+		Image.create_from_data(EDGE_CELLS, EDGE_CELLS, false, Image.FORMAT_RH, edges)
+	)
 
 
 func _light(spec: Dictionary) -> void:
@@ -225,6 +232,9 @@ func _fill(spec: Dictionary) -> void:
 	# As DayNightCycle tells it: never more than 0.99.
 	var glint := clampf(float(spec["sole_forza"]), 0.0, 0.99)
 	paint.set_shader_parameter(&"sun_glint", Vector4(toward.x, toward.y, toward.z, glint))
+	paint.set_shader_parameter(&"edge_map", _edges)
+	paint.set_shader_parameter(&"edge_corner", MAP_CORNER)
+	paint.set_shader_parameter(&"edge_side", float(MAP_SIDE))
 	for each: ShaderMaterial in _greys + [paint]:
 		each.set_shader_parameter(&"sea_map", _chart)
 		each.set_shader_parameter(&"map_corner", MAP_CORNER)

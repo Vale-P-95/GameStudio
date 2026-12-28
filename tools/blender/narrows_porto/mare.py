@@ -12,7 +12,8 @@ LATO x LATO caselle da un metro, quattro mezzi numeri (float16) per casella:
 
 L'onda rallenta dove l'acqua e' bassa: il tempo di arrivo e' la soluzione dell'equazione
 dell'iconale (fast marching), quindi le creste girano da sole verso la spiaggia e aggirano gli
-scogli. L'altezza segue l'energia lungo i raggi, cala dove uno scoglio ripara dal largo e cresce
+scogli. In piu' scrive `porto_sponde.bin`: per ogni quarto di metro, quanto dista la parete, lo
+scoglio o il palo piu' vicino, da cui nascono i cerchi e il risucchio. L'altezza segue l'energia lungo i raggi, cala dove uno scoglio ripara dal largo e cresce
 sul basso fondale, finche' supera 0,4
 volte la profondita' e l'onda si rompe. Qui serve solo Python con numpy e scipy.
 """
@@ -35,6 +36,8 @@ G = 9.81
 SPIAGGIA = (-2.0, 60.0, 0.0, 40.0)  # x0, x1, z0, z1: il piano di sabbia della pianta
 FONDO_MAX = 9.0
 ROTTURA = 0.4  # altezza (semiampiezza) su profondita' a cui l'onda si rompe
+LATO_SPONDE, ANGOLO_SPONDE, METRI_SPONDE = 512, (-60.0, -70.0), 128.0
+LONTANO = 8.0  # m, oltre non serve sapere quanto dista la sponda
 RISALITA = 0.28  # semiampiezza sul bagnasciuga, per ogni metro al largo
 
 
@@ -72,6 +75,20 @@ def muri(pezzi, mare, x, z):
     asse = -16.5 + (-45.0 - z) / 17.0 * -8.5
     pieno |= (z > -62) & (z < -45) & (x > -33) & (x < -8) & (np.abs(x - asse) > 5.5)
     return pieno
+
+
+def sponde(pieno, lato, angolo, metri, pali=()):
+    """Distanza (m) da cio' che esce dall'acqua. `pieno(x, z)` dice dove c'e' roccia o muro,
+    `pali` sono cerchi (x, z, raggio), piu' sottili di una casella."""
+    fine = metri / lato / 2
+    c = (np.arange(lato * 2) + 0.5) * fine
+    x, z = np.meshgrid(c + angolo[0], c + angolo[1])
+    dentro = pieno(x, z)
+    d = np.maximum(ndimage.distance_transform_edt(~dentro) * fine - fine / 2, 0) if dentro.any() else x * 0 + LONTANO
+    for px, pz, raggio in pali:
+        d = np.minimum(d, np.maximum(np.hypot(x - px, z - pz) - raggio, 0))
+    d = d.reshape(lato, 2, lato, 2).mean((1, 3))
+    return np.minimum(d, LONTANO).astype("<f2").tobytes()
 
 
 def velocita(prof):
@@ -189,6 +206,8 @@ def main():
     dati = np.stack([riempi(np.where(buono, t, 0), buono), riempi(alto, buono), riempi(rotta, buono), fondo], -1)
     dati[..., 0] -= dati[..., 0].min()
     (DATI / "porto_mare.bin").write_bytes(dati.astype("<f2").tobytes())
+    bordi = sponde(lambda a, b: muri(pianta["pezzi"], mare, a, b), LATO_SPONDE, ANGOLO_SPONDE, METRI_SPONDE)
+    (DATI / "porto_sponde.bin").write_bytes(bordi)
     c0 = c[LATO // 2, 0]
     print(f"velocita al largo {c0:.3f} m/s, tempi 0-{dati[..., 0].max():.1f} s, altezza max {alto[buono].max():.2f}")
     return dati, pieno

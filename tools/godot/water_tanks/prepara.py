@@ -68,6 +68,9 @@ def luce(voce):
     )
 
 
+PALI = [(-19.0, 2.6, 0.18), (-15.5, 2.6, 0.18), (-12.0, 2.6, 0.18), (-8.5, 2.6, 0.18), (-16.5, NORD + 0.35, 0.18)]
+
+
 def fondale(x, _z):
     salita = np.clip((x - RAMPA) / (EST - RAMPA), 0, 1)
     return FONDO + (CIMA - FONDO) * salita
@@ -95,6 +98,15 @@ def onde():
     dati = np.stack(campi, -1)
     dati[..., 0] -= dati[..., 0].min()
     (QUI / "vasca_mare.bin").write_bytes(dati.astype("<f2").tobytes())
+    (QUI / "vasca_sponde.bin").write_bytes(mare.sponde(ostacoli, 512, (-32.0, -32.0), 64.0, PALI))
+
+
+def ostacoli(x, z):
+    """Muri, gradini fuori dall'acqua e blocco, come in water_tank.gd. La rampa e' una riva."""
+    muro = (z < NORD) | (z > SUD) | (x < -24.0)
+    gradini = (x > -11.0) & (x < -9.25) & (z < NORD + 1.6)
+    blocco = (x > -6.2) & (x < -4.6) & (z > -1.6) & (z < 0.0)
+    return muro | gradini | blocco
 
 
 def main():

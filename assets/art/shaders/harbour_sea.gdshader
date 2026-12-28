@@ -20,14 +20,21 @@ uniform sampler2D lace : filter_linear_mipmap, repeat_enable;
 // Share of each colour lost in a metre of water: red goes first.
 uniform vec3 absorption = vec3(0.42, 0.075, 0.055);
 // What the water itself sends back when it is deep.
-uniform vec3 body_color : source_color = vec3(0.01, 0.19, 0.24);
+uniform vec3 body_color : source_color = vec3(0.075, 0.17, 0.165);
 // How quickly that covers the bed (share for each metre).
-uniform float murk = 0.16;
+uniform float murk = 0.75;
 uniform vec3 foam_color : source_color = vec3(0.93, 0.96, 0.95);
-uniform float ripple_strength : hint_range(0.0, 1.0) = 0.42;
+uniform float ripple_strength : hint_range(0.0, 1.0) = 0.8;
 uniform float refraction = 0.05;
 uniform float caustics : hint_range(0.0, 3.0) = 1.1;
 uniform float reflections : hint_range(0.0, 1.0) = 1.0;
+// How far every point is from the nearest wall, rock or post that stands in the water (m), with the
+// first corner (x, z) and the side (m) of that map. Without a map nothing stands in the way.
+uniform sampler2D edge_map : filter_linear, repeat_disable, hint_default_white;
+uniform vec2 edge_corner = vec2(0.0);
+uniform float edge_side = 0.0;
+// How much the water moves against what stands in it.
+uniform float lapping : hint_range(0.0, 2.0) = 1.0;
 
 // Where feet and other things broke the surface (WaterRippleField): x, z, age (s), strength.
 uniform vec4 ripples[12];
@@ -35,6 +42,10 @@ uniform int ripple_count = 0;
 
 varying vec2 at_rest;
 varying float lifted;
+// For the lights: the surface with its finest ripples, how rough it is below that, and the foam.
+varying vec3 glint_normal;
+varying float glint_width;
+varying float foamy;
 
 // Four short waves on the back of the swell: heading from the wind (rad), length and height (m).
 const vec3 CHOP[4] = vec3[](
@@ -85,6 +96,38 @@ vec3 rings_at(vec2 at) {
 	return sum;
 }
 
+float edge_at(vec2 at) {
+	return textureLod(edge_map, (at - edge_corner) / edge_side, 0.0).r;
+}
+
+// What the water does against a wall, a rock or a post: every crest that hits it throws back a packet
+// of short waves, and bursts into a little foam. Slope (xy) and foam (z).
+vec3 lapping_at(vec2 at, vec4 here, float turns) {
+	vec2 inside = (at - edge_corner) / max(edge_side, 0.001);
+	if (edge_side <= 0.0 || any(lessThan(inside, vec2(0.0))) || any(greaterThan(inside, vec2(1.0)))) {
+		return vec3(0.0);
+	}
+	float far = edge_at(at);
+	if (far > 4.5) {
+		return vec3(0.0);
+	}
+	const float NEAR = 0.2;
+	vec2 out_way = vec2(edge_at(at + vec2(NEAR, 0.0)) - edge_at(at - vec2(NEAR, 0.0)),
+			edge_at(at + vec2(0.0, NEAR)) - edge_at(at - vec2(0.0, NEAR)));
+	out_way /= max(length(out_way), 0.02);
+	// Not every stretch of wall answers alike, nor every wave.
+	float uneven = 0.35 + 1.3 * texture(ripples_b, at * 0.09 + floor(turns) * 0.19).g;
+	float power = lapping * smoothstep(0.03, 0.5, sea_level - here.a) * clamp(here.g, 0.12, 1.0) * uneven;
+	// The packet leaves the wall when the crest gets there and goes off at half the speed of its waves.
+	float since_short = fract(turns - far / (0.62 * period));
+	float since_long = fract(turns - far / (0.95 * period));
+	float short_wave = cos(7.0 * far - 8.29 * water_time) * exp(-far * 1.1) * (0.25 + exp(-since_short * 3.5));
+	float long_wave = cos(3.0 * far - 5.42 * water_time) * exp(-far * 0.5) * (0.2 + exp(-since_long * 3.0));
+	vec2 slope = out_way * (short_wave * 0.34 + long_wave * 0.19) * power;
+	float burst = exp(-fract(turns) * 2.6) * smoothstep(0.0, 0.03, fract(turns));
+	return vec3(slope, exp(-far * 4.5) * burst * power);
+}
+
 void vertex() {
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	at_rest = world.xz;
@@ -102,10 +145,11 @@ float scene_z(vec2 uv, mat4 inv_projection) {
 
 // What stands in the mirror: rgb, and in a how sure we are. The first step is a different share of a
 // stride in every pixel, so that long strides leave a fine grain and not stairs.
-vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projection) {
-	float stride = 0.35;
+vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projection, float height_px) {
+	float stride = 0.15;
 	vec3 p = from + ray * stride * grain;
 	vec2 hidden = vec2(-1.0);
+	float gone = 0.0;
 	for (int i = 0; i < 24; i++) {
 		p += ray * stride;
 		vec4 clip = projection * vec4(p, 1.0);
@@ -129,6 +173,7 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 			}
 			if (abs(scene_z(uv, inv_projection) - q.z) < 0.25 + stride * 0.2) {
 				hidden = uv;
+				gone = distance(from, q);
 				break;
 			}
 		}
@@ -136,14 +181,17 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 			hidden = vec2(-1.0);
 		} else if (hidden.x < 0.0) {
 			hidden = uv;
+			gone = distance(from, p);
 		}
-		stride *= 1.22;
+		stride *= 1.28;
 	}
 	if (hidden.x < 0.0) {
 		return vec4(0.0);
 	}
 	vec2 edge = smoothstep(vec2(0.0), vec2(0.07), hidden) * smoothstep(vec2(0.0), vec2(0.07), 1.0 - hidden);
-	return vec4(textureLod(screen_texture, hidden, 0.0).rgb, edge.x * edge.y);
+	// The ripples too small to draw smear the picture, the more the farther its thing stands off.
+	float smear = gone / max(gone - from.z, 0.1) * height_px * 0.012;
+	return vec4(textureLod(screen_texture, hidden, clamp(log2(max(smear, 1.0)), 0.0, 4.0)).rgb, edge.x * edge.y);
 }
 
 // The net of light that the ripples gather on the bed, seen where the sun reaches it.
@@ -182,15 +230,31 @@ void fragment() {
 			+ texture(ripples_b, at_rest * 0.29 - (wind * 0.8 + across * 0.5) * water_time * 0.06).xy
 			+ texture(ripples_a, at_rest.yx * 0.71 + (across - wind * 0.6) * water_time * 0.11).xy - 1.5;
 	float breeze = clamp(wind_field.z, 0.4, 1.8) * mix(0.35, 1.0, open);
-	slope += fine * ripple_strength * breeze * (1.0 - 0.72 * smoothstep(12.0, 140.0, away));
+	vec3 lap = lapping_at(at_rest, here, turns);
+	slope += lap.xy;
+	float ripple = ripple_strength * breeze * (1.0 - 0.72 * smoothstep(12.0, 140.0, away));
+	// What stands on the shore is mirrored by the broad waves: every small one would tear it to bits.
+	vec2 broad = slope + fine * ripple * 0.4;
+	slope += fine * ripple;
 	vec3 rings = ripple_count > 0 && away < 45.0 ? rings_at(at_rest) : vec3(0.0);
 	slope += rings.xy * 0.55;
+	broad += rings.xy * 0.55;
 	vec3 up = normalize(vec3(-slope.x, 1.0, -slope.y));
 	vec3 normal = normalize((VIEW_MATRIX * vec4(up, 0.0)).xyz);
 	// Far waves show only the sides that lean to the eye.
 	float facing = dot(normal, VIEW);
 	normal = normalize(normal + VIEW * max(0.04 - facing, 0.0));
 	NORMAL = normal;
+	// Lights are so small that each crest shows its own: they see two finer ripples more. Far off those
+	// are lost in a pixel, and widen the light instead.
+	float close = 1.0 - smoothstep(6.0, 45.0, away);
+	vec2 crisp = texture(ripples_b, at_rest * 1.9 + across * water_time * 0.16).xy
+			+ texture(ripples_a, at_rest.yx * 3.7 - wind * water_time * 0.21).xy - 1.0;
+	vec2 sharp = slope + crisp * ripple * 2.2 * close;
+	glint_normal = normalize((VIEW_MATRIX * vec4(normalize(vec3(-sharp.x, 1.0, -sharp.y)), 0.0)).xyz);
+	glint_width = mix(0.13, 0.022, close) * mix(0.6, 1.0, open);
+	vec3 calm = normalize((VIEW_MATRIX * vec4(normalize(vec3(-broad.x, 1.0, -broad.y)), 0.0)).xyz);
+	calm = normalize(calm + VIEW * max(0.04 - dot(calm, VIEW), 0.0));
 
 	// The bed: how much water stands over it, and how much the light went through.
 	float raw = textureLod(depth_texture, SCREEN_UV, 0.0).r;
@@ -236,11 +300,17 @@ void fragment() {
 	float foam = smoothstep(cut - 0.1, cut + 0.28, cells + (bubbles - 0.5) * 0.5) * smoothstep(0.03, 0.25, born);
 	// A thin white hem where the sheet of water ends on the sand.
 	float hem = (1.0 - smoothstep(0.004, 0.016, column)) * smoothstep(0.5, 0.75, cells + bubbles * 0.3);
+	// Only on a beach: against a wall or a post it would be a chalk line that never moves.
+	hem *= 1.0 - smoothstep(0.15, 0.4, sea_level - here.a);
 	// White water where a foot went in: bubbles that part and are gone in a second.
 	float stirred = clamp(rings.z, 0.0, 1.0);
 	float fizz = texture(lace, at_rest * 1.6 + fine * 0.08).r * 0.6 + bubbles * 0.5;
 	foam = max(foam, smoothstep(1.0 - stirred, 1.35 - stirred * 0.6, fizz) * 0.85);
+	// Against a wall: froth that comes with the crest and is gone before the next.
+	float froth = texture(lace, at_rest * 1.9 + fine * 0.1).r * 0.5 + bubbles * 0.5;
+	foam = max(foam, smoothstep(0.92 - lap.z * 0.55, 1.12 - lap.z * 0.4, froth) * 0.7);
 	foam = clamp(max(foam, hem * 0.5), 0.0, 1.0);
+	foamy = foam;
 
 	// The mirror, by the angle: two hundredths looking straight down, nearly all at a low angle.
 	float looks = clamp(dot(normal, VIEW), 0.0, 1.0);
@@ -249,12 +319,13 @@ void fragment() {
 	vec4 mirror = vec4(0.0);
 	if (reflections > 0.0 && fresnel > 0.035 && foam < 0.9) {
 		float grain = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
-		mirror = mirrored(VERTEX, reflect(-VIEW, normal), grain, PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
+		mirror = mirrored(VERTEX, reflect(-VIEW, calm), grain, PROJECTION_MATRIX, INV_PROJECTION_MATRIX,
+				VIEWPORT_SIZE.y);
 		mirror.a *= reflections;
 	}
 	float clear = 1.0 - foam;
 	// Lit by the sun and the sky: the body of the water and the foam. Sent as it is: bed and mirror.
-	ALBEDO = mix(body_color * (1.0 - veil) * gets_in, foam_color, foam);
+	ALBEDO = mix(body_color * (1.0 - veil), foam_color, foam);
 	EMISSION = (seen * mix(0.35, 1.0, gets_in) * passed * veil * (1.0 - fresnel) + mirror.rgb * mirror.a * fresnel) * clear;
 	ROUGHNESS = mix(mix(0.045, 0.2, smoothstep(8.0, 220.0, away)), 0.9, foam);
 	METALLIC = 0.0;
@@ -262,4 +333,25 @@ void fragment() {
 	SPECULAR = 0.25 * (1.0 - mirror.a) * clear;
 	// The last millimetres are a film that ends without a line.
 	ALPHA = smoothstep(0.0, 0.018, column);
+}
+
+// Sun, moon and lanterns. The mirror of a light is not a disc: it is the sum of all the small slopes
+// that turn it to the eye, so it stretches toward who looks and breaks into sparks.
+void light() {
+	float down = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	float high = (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y;
+	// A light flat on the sea hardly gets in: most is thrown back.
+	float gets_in = mix(mix(0.12, 1.0, smoothstep(0.02, 0.5, high)), 1.0, foamy);
+	DIFFUSE_LIGHT += down * gets_in * ATTENUATION * LIGHT_COLOR / PI;
+	vec3 half_way = normalize(LIGHT + VIEW);
+	float up = clamp(dot(glint_normal, half_way), 0.001, 1.0);
+	float tilt = (1.0 - up * up) / (up * up);
+	float width = glint_width * glint_width;
+	float turned = exp(-tilt / width) / (PI * width * up * up * up * up);
+	float grazing = max(clamp(dot(glint_normal, LIGHT), 0.0, 1.0), clamp(dot(glint_normal, VIEW), 0.0, 1.0));
+	float bounce = 0.02 + 0.98 * pow(1.0 - clamp(dot(LIGHT, half_way), 0.0, 1.0), 5.0);
+	float spark = turned * bounce * 0.25 / max(grazing, 0.12) * smoothstep(-0.02, 0.08, high);
+	// Far away the sparks run together into a band: together they are as bright as one, not as all.
+	float most = mix(4.0, 1.3, smoothstep(0.03, 0.1, glint_width));
+	SPECULAR_LIGHT += min(spark, most) * (1.0 - foamy) * ATTENUATION * LIGHT_COLOR / PI;
 }

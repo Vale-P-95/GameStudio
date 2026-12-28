@@ -8,6 +8,11 @@ const SEA := preload("res://assets/art/shaders/harbour_sea.gdshader")
 ## Cells on a side of the map, one metre each, and its first corner (x, z).
 const SIDE := 256
 const CORNER := Vector2(-150.0, -150.0)
+## The map of how far the nearest wall, rock or post is: cells on a side, first corner (x, z), side
+## (m). As in mare.py.
+const EDGE_CELLS := 512
+const EDGE_CORNER := Vector2(-60.0, -70.0)
+const EDGE_SIDE := 128.0
 ## Channel of the map that holds the height of the bed.
 const BED := 3
 ## Shallower than this (m) the sand is only wet.
@@ -20,6 +25,7 @@ const SLOWEST := 0.55
 const TOO_DEEP_TO_RUN := 0.55
 
 @export_file("*.bin") var map_path := "res://src/levels/narrows_porto/data/porto_mare.bin"
+@export_file("*.bin") var edges_path := "res://src/levels/narrows_porto/data/porto_sponde.bin"
 ## Height of the still sea (m).
 @export var level := -0.3
 ## Half the height of the swell out at sea (m): 0.22 on a fair day.
@@ -127,6 +133,9 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	)
 	var lace := lace_texture(512)
 	paint.set_shader_parameter(&"lace", lace)
+	paint.set_shader_parameter(&"edge_map", ImageTexture.create_from_image(read_edges(edges_path)))
+	paint.set_shader_parameter(&"edge_corner", EDGE_CORNER)
+	paint.set_shader_parameter(&"edge_side", EDGE_SIDE)
 	tell(paint)
 	water.material_override = paint
 	add_child(water)
@@ -163,6 +172,15 @@ static func read_map(path: String) -> Image:
 		push_error("Sea map of the wrong size: %s" % path)
 		return null
 	return Image.create_from_data(SIDE, SIDE, false, Image.FORMAT_RGBAH, bytes)
+
+
+## The distances from what stands in the water, or null when the file is not the one expected.
+static func read_edges(path: String) -> Image:
+	var bytes := FileAccess.get_file_as_bytes(path)
+	if bytes.size() != EDGE_CELLS * EDGE_CELLS * 2:
+		push_error("Map of the edges of the wrong size: %s" % path)
+		return null
+	return Image.create_from_data(EDGE_CELLS, EDGE_CELLS, false, Image.FORMAT_RH, bytes)
 
 
 ## Cells with bright walls, seamless: the lace of the foam and the light on the bed.

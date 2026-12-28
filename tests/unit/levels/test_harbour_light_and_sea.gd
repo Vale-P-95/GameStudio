@@ -11,6 +11,10 @@ const OPEN_SEA := Vector2(-120.0, 10.0)
 const SHALLOWS := Vector2(-9.0, 20.0)
 const DRY_SAND := Vector2(10.0, 20.0)
 const SEA_LEVEL := -0.3
+const EDGES_MAP := "res://src/levels/narrows_porto/data/porto_sponde.bin"
+## Points of the map of the edges: inside the quay, and open water with nothing around.
+const IN_THE_QUAY := Vector2(14.0, -10.0)
+const CLEAR_WATER := Vector2(-30.0, 25.0)
 
 
 func _toward_sun(hour: float) -> Vector3:
@@ -91,3 +95,21 @@ func test_the_swell_of_the_game_and_of_the_shader_say_the_same() -> void:
 	var said := FileAccess.get_file_as_string("res://assets/art/shaders/harbour_waves.gdshaderinc")
 	assert_str(said).contains("period = %.1f;" % HarbourSwell.PERIOD)
 	assert_str(said).contains("vec2(%.2f, %.2f)" % [HarbourSwell.WAY.x, HarbourSwell.WAY.y])
+
+
+func test_ripples_know_how_far_the_quay_is() -> void:
+	var edges := HarbourSea.read_edges(EDGES_MAP)
+	assert_object(edges).is_not_null()
+	assert_float(_edge(edges, IN_THE_QUAY)).is_equal(0.0)
+	assert_float(_edge(edges, CLEAR_WATER)).is_greater(4.0)
+	# Walking away from the front of the quay the distance grows by as much as one walks.
+	var step := HarbourSea.EDGE_SIDE / HarbourSea.EDGE_CELLS
+	var at := IN_THE_QUAY
+	while _edge(edges, at) == 0.0 and at.y < CLEAR_WATER.y:
+		at.y += step
+	assert_float(_edge(edges, at + Vector2(0.0, 2.0)) - _edge(edges, at)).is_equal_approx(2.0, 0.3)
+
+
+func _edge(edges: Image, at: Vector2) -> float:
+	var cell := (at - HarbourSea.EDGE_CORNER) / HarbourSea.EDGE_SIDE * HarbourSea.EDGE_CELLS
+	return edges.get_pixelv(Vector2i(cell.floor())).r
