@@ -2,7 +2,7 @@
 ## time the walk, to film it and to measure the frame on the PC.
 ##
 ##   godot --path . res://src/levels/narrows_porto/zone/zone_tour.tscn -- [film=DIR] [part=all]
-##     [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1]
+##     [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1] [after=0]
 ## part: all, quarry, cellar, reef; wreck goes round the ship alone.
 ## film: writes a JPEG per frame (add --fixed-fps 30). bench:
 ## writes the times of the frames and the video memory. views: draws only the still views of the
@@ -244,7 +244,7 @@ func _steer(goal: Vector2, after: Vector2) -> void:
 		look = goal.lerp(after, minf((LOOK_AHEAD - left) / maxf(goal.distance_to(after), 0.1), 1.0))
 	var rig := _wren.camera_rig
 	var turn := 1.0 - exp(-CAMERA_TURN * get_physics_process_delta_time())
-	if here.distance_to(look) > 0.8:
+	if here.distance_to(look) > 0.8 and _wren.state != Player.State.CLIMB:
 		rig.yaw = lerp_angle(rig.yaw, _yaw_to(look), turn)
 	var falls := (
 		_wren.is_on_floor() and _wren.get_floor_normal().y < 0.97 and _wren.velocity.y < -0.5
@@ -294,6 +294,10 @@ func _on_ground(at: Vector2) -> Vector3:
 
 func _keep_frame() -> void:
 	if not _options.has("film"):
+		return
+	# after: seconds that go by without a picture, to film the end of a round quickly.
+	RenderingServer.render_loop_enabled = _clock >= float(_options.get("after", "0"))
+	if not RenderingServer.render_loop_enabled:
 		return
 	var picture := get_viewport().get_texture().get_image()
 	picture.save_jpg("%s/%05d.jpg" % [_options["film"], _frame], 0.9)

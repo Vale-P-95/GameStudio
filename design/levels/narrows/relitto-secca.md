@@ -13,7 +13,7 @@ Cocca da carico di 29 m per 9, un albero di 19 m, cabina sotto il cassero. **Pro
 5. La porta della cabina è chiusa dalla cima dell'albero caduta. Una fune porta l'occhio fino all'argano di prua.
 6. Strada alta: tre salti di 2,2 m su due scogli fino alla prua. Chi cade è nel campo e risale.
 7. L'argano solleva la cima. In cabina la cassa sta al sole, sotto il tetto crollato; il focolare è contro la parete.
-8. Dalla cabina si apre la grata: cala una scala, e stiva e ponte restano collegati.
+8. Dalla cabina si apre la grata: cala una scala, e stiva e ponte restano collegati. La scala sta sul bordo di prua della botola, lunga 2,25 m verso poppa: quando Wren comincia a scendere la vista le gira dietro in mezzo secondo e passa dalla botola con lei.
 9. Le tavole del tetto cadute dentro fanno da rampa fino alla vedetta, facoltativa. Dal ponte la vedetta non si raggiunge: una prova automatica lo controlla, perché altrimenti si salterebbe l'argano.
 
 ## Misure
@@ -27,13 +27,13 @@ Ogni colore ha una causa, così chi modella sa dove metterlo.
 |---|---|---|
 | Ponte, cassero, murate al sole | rovere grigio argento, vena aperta | sole e vento |
 | Tavole alte sotto gli aggetti, lato porto, interno della cabina | resti di ocra rossa e ocra gialla, a scaglie | dove la pioggia non batte |
-| Opera viva | catrame di pino bruno, toppe quadrate di piombo grigio | riparazioni sotto la linea d'acqua |
+| Opera viva | catrame di pino bruno chiaro, sbiadito, mai nero, toppe quadrate di piombo grigio | riparazioni sotto la linea d'acqua |
 | Giunti del fasciame | muschio verde bruno sotto listelli, grappe di ferro | calafataggio delle cocche |
 | Sotto chiodi, cardini del timone, staffe | colature di ruggine arancio, solo verso il basso | ferro e sale |
 | Pulegge dei bozzelli, piastra della cassa | bronzo verde chiaro | sale |
 | Piede dello scafo, solo lato mare, fino a 1 m | alghe verdi, cirripedi chiari, cozze | mareggiate |
 | Bordi alti orizzontali | licheni arancio e grigio chiaro | spruzzi senza sommersione |
-| Rotture | rovere color miele, scheggiato | legno di cuore |
+| Rotture | rovere grigio, scheggiato ma smussato, appena più chiaro del fasciame | il naufragio è vecchio di anni: anche le rotture hanno preso sole e sale |
 | Stiva | macine crema, sale bianco sui corsi alti, corsi bassi umidi | ombra e umidità |
 | Fra i due pezzi | ciottoli chiari di zavorra | usciti dalla rottura |
 | Pennone | due strisce di tela ocra | troppo in alto per chi l'ha recuperata |
@@ -41,10 +41,11 @@ Ogni colore ha una causa, così chi modella sa dove metterlo.
 
 I licheni neri della fascia bassa, veri in natura, non si usano: sembrerebbero inchiostro.
 
-## Da decidere
-Valerio non ha detto nulla su queste proposte: il lavoro va avanti così, si cambiano facilmente.
-- Ricompensa nella cassa: il lanciasagole, che serviva a tirare una fune dalla barca alla rupe. Oggi sta nella fessura della riva vecchia ([scrigni](../../mechanics/scrigni-e-ricompense.md)).
-- Testa intagliata in cima al dritto di prua, per riconoscere la nave da lontano. Le cocche vere non l'avevano.
+## Scelte
+Approvate con le tavole il 28/12/2026, 16:56:
+- nave di 29 m che portava macine da mulino (l'origine resta fuori dalla trama finché non se ne parla);
+- testa d'ariete intagliata in cima al dritto di prua, per riconoscere la nave da lontano: le cocche vere non l'avevano;
+- ricompensa nella cassa: il lanciasagole, che serviva a tirare una fune dalla barca alla rupe. Oggi sta nella fessura della riva vecchia ([scrigni](../../mechanics/scrigni-e-ricompense.md)): si sposta quando si costruisce la secca.
 
 ## Mancano
 Interazione vera con l'argano (nel grigio basta avvicinarsi), nemici, misura sul PC.

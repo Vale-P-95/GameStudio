@@ -19,7 +19,7 @@ POPPA, GRADI_POPPA = (-44.0, 21.5), -80.0
 PRUA, GRADI_PRUA = (-35.4, -0.4), -55.0
 # larghezza dello scafo a ogni quota, in parti della mezza nave
 SEZIONE = [(-0.6, 0.50), (0.45, 0.68), (1.6, 0.86), (2.9, 0.97), (4.2, 1.0), (5.4, 0.97), (8.5, 0.9)]
-BOCCAPORTO = (-5.5, -4.3, -1.75, -0.65)
+BOCCAPORTO = (-6.1, -4.3, -1.75, -0.65)  # lunga verso poppa: chi scende guarda la prua e la telecamera la segue da qui
 # il tetto crollato della cabina: u0, u1 e il lato verso il ponente; dall'altro arriva alla murata
 CROLLO = (-5.5, -2.9, 0.1)
 TRONCONI, SALTO = 0.0, 0.0  # distanza fra i due pezzi e lunghezza dei salti, scritte da _massi_alti
@@ -86,7 +86,7 @@ def _tavolato(k, f, u0, u1, w0, w1, sopra, spesso, nome, m="legno"):
 
 
 def _poppa(k):
-    ordinate = [-6.5, -5.5, -4.3, -2.4, -0.6, 1.2, 2.8, 4.4, 5.6, 6.5]
+    ordinate = [-6.5, -6.1, -5.5, -4.3, -2.4, -0.6, 1.2, 2.8, 4.4, 5.6, 6.5]
     for u0, u1 in zip(ordinate, ordinate[1:]):
         for lato in (-1, 1):
             coperto, varco = u1 <= -2.4, lato < 0 and u0 == 1.2
@@ -159,7 +159,7 @@ def _poppa(k):
     k.solido("cassa del capitano", [p(-5.0 + vero(a), 1.05 + vero(b), ponte(-5.0, 1.05) + vero(h)) for a in (-0.55, 0.55) for b in (-0.3, 0.3) for h in (-0.05, 0.6)], "sabbia")
     k.solido("cuccetta", [p(-5.7 + vero(a), 2.25 + vero(b), ponte(-5.7, 2.25) + vero(h)) for a in (-0.7, 0.7) for b in (-0.45, 0.45) for h in (-0.05, 0.5)], "legno")
     # il focolare della nave: mattoni su un letto di terra, contro la parete, lontano dalle assi del passaggio
-    k.solido("focolare", [p(-3.15 + vero(a), -2.0 + vero(b), ponte(-3.15, -2.0) + vero(h)) for a in (-0.6, 0.6) for b in (-0.65, 0.65) for h in (-0.1, 0.45)], "muro")
+    k.solido("focolare", [p(-3.1 + vero(a), -2.3 + vero(b), ponte(-3.1, -2.3) + vero(h)) for a in (-0.6, 0.6) for b in (-0.65, 0.65) for h in (-0.1, 0.45)], "muro")
     # una macina rotolata fuori dalla spaccatura: segna il campo e fa da riparo
     x, y, z = p(9.4, -4.2, SCOGLI)
     k.cilindro("macina", (x - 0.12, y, z + 0.52), (x + 0.12, y + 0.12, z + 0.62), 0.62, 0.62, "muro", 12)
@@ -226,21 +226,22 @@ def costruisci(k):
         return dict(nome=nome, centro=k.punto(*p(u, w, z)), misure=[mw * SCALA, h * SCALA, mu * SCALA], gradi=gira, apre=k.punto(*apre), **altro)
 
     def pioli(u, w, sotto, sopra, **altro):
+        # si sale guardando la prua: chi scende arriva dalla porta, e la telecamera ha la cabina e la stiva dietro
         n = p(1, 0)
-        return dict(piede=k.punto(*p(u, w, sotto)), cima=k.punto(*p(u, w, sopra)), verso=[(n[0] - POPPA[0]) / SCALA, -(n[1] - POPPA[1]) / SCALA],
-                    uscita=k.punto(*p(u - 0.75, w, sopra)), **altro)
+        return dict(piede=k.punto(*p(u, w, sotto)), cima=k.punto(*p(u, w, sopra)), verso=[(POPPA[0] - n[0]) / SCALA, -(POPPA[1] - n[1]) / SCALA],
+                    uscita=k.punto(*p(u + 0.6, w, sopra)), **altro)
 
     b0, b1, b2, b3 = BOCCAPORTO
     um, wm = (b0 + b1) / 2, (b2 + b3) / 2
     zb = ponte(um, wm)
     cancelli = [
         cancello("Cima dell'albero caduta", -1.75, -0.4, ponte(-1.75, -0.4) + 1.45, 0.7, 3.4, 3.0, q(0.6, 0, ponte_di_prua(0.6) + vero(1.0))),
-        cancello("Grata del boccaporto", um, wm, zb - 0.1, b1 - b0, b3 - b2, 0.1, p(um, wm + 0.6, zb + vero(1.3)), grata=True),
+        cancello("Grata del boccaporto", um, wm, zb - 0.1, b1 - b0, b3 - b2, 0.1, p(b1 + 0.35, wm + 0.5, zb + vero(1.3)), grata=True),
     ]
-    scale = [pioli(b0 + 0.05, wm, STIVA, ponte(b0, wm), dopo="Grata del boccaporto")]
+    scale = [pioli(b1 - 0.05, wm, STIVA, ponte(b1, wm), dopo="Grata del boccaporto")]
     alta = [p(3.0, -1.4, ponte(3, -1.4)), p(6.35, -2.0, ponte(6.35, -2.0)), *centri, q(-4.0, -1.6, ponte_di_prua(-4)), q(0.4, 0, ponte_di_prua(0.4))]
     giro = [p(-9.6, 0.95), p(-6.0, 0.95), p(-3.4, 0.9), p(0.4, 1.3), p(6.8, 0.0), p(9.0, 0.85), p(12.0, 1.9), p(11.7, 2.35), p(4.6, 2.2), p(3.0, -0.6), *alta[1:], q(-4.0, -1.6), *centri[::-1],
-            p(5.6, -2.0), p(3.0, -1.6), p(-1.1, 0.0), p(-3.4, 0.0), p(-4.9, 0.1), p(b0 - 0.75, wm + 0.1), p(-3.2, wm), p(-3.4, 0.9), p(-6.0, 0.95), p(-9.6, 0.95)]
+            p(5.6, -2.0), p(3.0, -1.6), p(-1.1, 0.0), p(-3.4, 0.0), p(-4.8, 0.2), p(-3.6, -0.3), p(-3.65, wm), p(-4.9, wm), p(-6.0, 0.95), p(-9.6, 0.95)]
     scogli = [p(5.2, -7.4, 0.5), p(3.6, -5.6, 1.75), p(2.0, -4.75, 3.2), p(2.0, -2.4, ponte(2.0, -2.4))]
     tetto = [p(-3.0, 1.1, ponte(-3.0, 1.1)), p(-3.1, 2.35, ponte(-3.1, 2.35)), p(-5.1, 2.35, ponte(-5.1, 2.35) + 1.13), p(-6.0, 2.2, ponte(-6.0, 2.2) + CASSERO), p(-4.2, -1.4, ponte(-4.2, -1.4) + CASSERO)]
     porta = [k.punto(*p(u, 0.0, ponte(u, 0))) for u in (-1.1, -3.4)]

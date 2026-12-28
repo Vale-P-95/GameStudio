@@ -11,6 +11,10 @@ const LANTERN_COLOR := Color(1.0, 0.72, 0.42)
 const LANTERN_REACH := 11.0
 ## Between the rungs of a ladder (m).
 const RUNG_GAP := 0.3
+## The camera turns behind her in this time (s) when she starts down from the top of a ladder: that
+## is, with her feet nearer to it than this (m).
+const HATCH_TURN := 0.45
+const HATCH_NEAR := 1.2
 
 ## In the shaft of the hoist the rock keeps the camera near her: a wide view, from higher up, with
 ## her and the sling at the side of the picture.
@@ -20,6 +24,8 @@ var carriers: Array[ZoneCarrier] = []
 var gates: Array[ZoneGate] = []
 
 var _rides := false
+var _hatch_time := 0.0
+var _hatch_yaw := NAN
 
 
 ## The same steps as the harbour, on the wider layout.
@@ -57,12 +63,34 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if player == null or ride_view == null or carriers.is_empty():
+	if player == null:
+		return
+	_look_down_the_hatch(delta)
+	if ride_view == null or carriers.is_empty():
 		return
 	var rides := carriers[0].carries(player.global_position)
 	if rides != _rides:
 		_rides = rides
 		player.camera_rig.use_view(ride_view if rides else view)
+
+
+## Going down a ladder she turns round, and the lens would stay over the deck she came from: it
+## comes round behind her, where the hatch is open, and follows her through it.
+func _look_down_the_hatch(delta: float) -> void:
+	if player.state != Player.State.CLIMB:
+		_hatch_time = 0.0
+		return
+	var starts := _hatch_time <= 0.0
+	_hatch_time += delta
+	if starts:
+		_hatch_yaw = NAN
+		for ladder: KitLadder in get_tree().get_nodes_in_group(KitLadder.GROUP):
+			if ladder.top.distance_to(player.global_position) < HATCH_NEAR:
+				_hatch_yaw = MovementMath.yaw_of(-ladder.normal)
+	if is_nan(_hatch_yaw) or _hatch_time > HATCH_TURN * 3.0:
+		return
+	var turn := 1.0 - exp(-delta * 3.0 / HATCH_TURN)
+	player.camera_rig.yaw = lerp_angle(player.camera_rig.yaw, _hatch_yaw, turn)
 
 
 ## The cellar has no daylight past its mouth: lanterns lead from there to the hoist.

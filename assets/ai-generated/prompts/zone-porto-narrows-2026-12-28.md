@@ -1,6 +1,6 @@
 # Tavole delle tre zone nuove del porto di Narrows (28/12/2026)
 
-`gpt_image_2_6`, 16:9, 2K, qualità high, 2 crediti a immagine. Quindici immagini, 30 crediti (14 per le tavole d'insieme sui 20 concordati, 6 per tre tavole di dettaglio sui 12, 10 per il relitto sui 10). In attesa del parere di Valerio.
+`gpt_image_2_6`, 16:9, 2K, qualità high, 2 crediti a immagine. Quindici immagini, 30 crediti (14 per le tavole d'insieme sui 20 concordati, 6 per tre tavole di dettaglio sui 12, 10 per il relitto sui 10). Tutte approvate da Valerio il 28/12: cantina, cava e pineta alle 16:25, secca e relitto alle 16:56.
 Ordine scelto da Valerio: grigio percorribile, tavole d'insieme, dettagli. Guide: scatti del grigio senza Wren, montati nella griglia della tavola (`guida-a/b/c.jpg`).
 
 | Tavola | Job | Allegati (immagine 1, 2, 3) | Esito |
@@ -11,18 +11,18 @@ Ordine scelto da Valerio: grigio percorribile, tavole d'insieme, dettagli. Guide
 | **Cava e pineta, finale** | `c94b1da4-d1a6-4146-8535-5e7463bffc58` | tavola prima; guida b | approvata da Valerio il 28/12, 16:25 |
 | Secca, prima | `8981ce1b-9755-454b-a10f-9446ec5f08d0` | guida c; porto dall'alto; rocce e piante | scartata: poppa come una cassa, prua come una barchetta, fune senza uso |
 | Secca, seconda | `ca74c0c3-dbe0-4852-b979-08b042797464` | tavola prima; guida c; porto dall'alto | scartata: scala dalla banchina, nasse sparite, fune con un tratto cieco |
-| **Secca, finale** | `ed8aaeee-89ff-4af7-8b83-e108feb11b76` | tavola seconda; guida c | da approvare; il relitto avrà due tavole sue |
+| **Secca, finale** | `ed8aaeee-89ff-4af7-8b83-e108feb11b76` | tavola seconda; guida c | approvata da Valerio il 28/12, 16:56 |
 | **Dettaglio cantina** | `2537d419-cff5-43db-bc0b-4bc9181917f4` | cantina finale; barche e attrezzi `7ce6098b-5125-46b2-a7a3-069da58bc76d`; materiali `9fc8b034-36a7-4054-baf5-e418972485b4` | approvata da Valerio il 28/12, 16:25 |
 | **Dettaglio cava e pineta** | `816c2c20-d712-4412-90f0-7edf966a02fa` | cava finale; barche e attrezzi; materiali | approvata da Valerio il 28/12, 16:25 |
 | Relitto esterni, prima | `31420c20-fd2a-496c-b73a-61221d665631` | viste grigie della nave di 29 m (`guida-relitto-e`); secca finale | porta dal lato sbagliato, cabina senza parete |
 | Relitto esterni, seconda | `e1e8f0f2-3d88-487c-97c8-e0b0b7d94c0d` | prima; viste grigie | buone tre viste su quattro; in alto a sinistra il ponte sparisce |
 | Relitto esterni, terza | `8bde5bc6-2953-476c-9615-51358f926d39` | prima; viste grigie | buona la vista in alto a sinistra, fune fuori posto |
-| **Relitto esterni, finale** | montaggio senza crediti: seconda, più la prima vista della terza con la fune della prima | - | da approvare |
-| **Relitto interni** | `91b7a748-f2e5-4592-a89f-6fd3a2fcac48` | viste grigie degli interni (`guida-relitto-i`); esterni, prima | da approvare |
-| **Relitto materiali e oggetti** | `cad03b70-4306-4ba1-8444-4eee19e6ba43` | esterni, seconda; interni; dettaglio cantina | da approvare; tolta una striscia sbagliata sul bordo alto |
-| **Dettaglio secca** | `19ec3ab3-5218-4c9f-b77d-78701f823749` | secca finale; dettaglio cantina | da approvare |
+| **Relitto esterni, finale** | montaggio senza crediti: seconda, più la prima vista della terza con la fune della prima | - | approvata da Valerio il 28/12, 16:56 |
+| **Relitto interni** | `91b7a748-f2e5-4592-a89f-6fd3a2fcac48` | viste grigie degli interni (`guida-relitto-i`); esterni, prima | approvata da Valerio il 28/12, 16:56 |
+| **Relitto materiali e oggetti** | `cad03b70-4306-4ba1-8444-4eee19e6ba43` | esterni, seconda; interni; dettaglio cantina | approvata da Valerio il 28/12, 16:56; tolta una striscia sbagliata sul bordo alto |
+| **Dettaglio secca** | `19ec3ab3-5218-4c9f-b77d-78701f823749` | secca finale; dettaglio cantina | approvata da Valerio il 28/12, 16:56 |
 
-**Quando si modella:** le case del porto sullo sfondo della secca non fanno testo, vale il porto approvato. Nasse: si usa il modello già approvato nella tavola degli attrezzi. Il ceppo del freno va contro la ruota piccola dell'argano.
+**Quando si modella:** correzioni, materiali e ordine stanno in [costruire-le-zone.md](../../../design/levels/narrows/costruire-le-zone.md). In più: le case del porto sullo sfondo della secca non fanno testo, vale il porto approvato. Nasse: si usa il modello già approvato nella tavola degli attrezzi. Il ceppo del freno va contro la ruota piccola dell'argano.
 Le materie nuove sono sei: roccia con sale, roccia di marea con cirripedi, fronte e suolo di cava, ardesia spaccata, terra con aghi. Lastre, quercia, ferro, corda e tela sono quelle del porto; la corteccia di pino si confronta prima con quelle che abbiamo.
 **Tolti dagli elenchi di partenza:** scaffali del pesce salato e sacchi di sale (in una grotta umida si guastano: il pesce sta nell'affumicatoio, il sale in botti sollevate), vetro smerigliato (nessuno lo usa), pece nera lucida (si confonde con l'inchiostro: è bruna come miele bruciato).
 
@@ -164,7 +164,7 @@ K. One stone-built corner of the quarry shelter: oak post on a stone foot, pegge
 
 Crediti: 10 per il relitto (tetto deciso da Valerio), 2 per il dettaglio della secca. Materiali e cause in [relitto-secca](../../../design/levels/narrows/relitto-secca.md).
 
-**Quando si modella:** misure, aperture e lato della grata si prendono dal grigio. Il catrame è bruno, mai nero: nel campione è troppo scuro. La nave sta su un ripiano asciutto: alghe e cozze solo al piede, lato mare.
+**Quando si modella:** correzioni, materiali e ordine stanno in [costruire-le-zone.md](../../../design/levels/narrows/costruire-le-zone.md). In più: misure, aperture e lato della grata si prendono dal grigio. Il catrame è bruno, mai nero: nel campione è troppo scuro. La nave sta su un ripiano asciutto: alghe e cozze solo al piede, lato mare.
 
 ### Esterni, prima
 
