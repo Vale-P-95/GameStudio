@@ -1,9 +1,9 @@
-"""Superfici degli esterni del porto che si calpestano: lastre del selciato, giunte e assi del pontile.
+"""Superfici degli esterni del porto: lastre del selciato, giunte, assi del pontile e ardesie dei tetti.
 
-    python3 -I materiali_esterni.py CARTELLA_SCANSIONI CARTELLA_USCITA [lastra|giunta|assito]
+    python3 -I materiali_esterni.py CARTELLA_SCANSIONI CARTELLA_USCITA [lastra|giunta|assito|ardesia]
 
 Scansioni CC0 di Poly Haven, scaricate da polyhaven.com (NOME_diff.jpg, NOME_nor_gl.jpg, NOME_rough.jpg,
-NOME_ao.jpg): rock_face_03 e wood_planks_grey a 4K, gravelly_sand (diff e nor_gl) a 2K.
+NOME_ao.jpg): rock_face_03 e wood_planks_grey a 4K, gravelly_sand (diff e nor_gl) a 2K, patterned_slate_tiles a 4K (NOME_Diffuse, NOME_nor_gl, NOME_Rough).
 Toni presi dalla tavola dei materiali del porto e dalle foto vere di confronto. Zero crediti.
 """
 
@@ -155,7 +155,60 @@ def assito():
     salva("assito_orm", orm(1 - 0.6 * spacco, ruvido), 2048)
 
 
+def _mosaico(nome, mappe, lato=LATO, pezzo=384, semi=51):
+    """Pezzi presi solo dentro le lastre di una scansione (mai sulle fughe), accostati sfumando: resta lo spacco, spariscono i giunti."""
+    foto_ = {m: np.asarray(foto(f"{nome}_{m}"), np.float32) / 255 for m in mappe}
+    g = lum(foto_["Diffuse"])
+    dentro = gaussian_filter((np.abs(g - np.median(g)) < 0.07).astype(np.float32), 6)
+    caso = np.random.default_rng(semi)
+    buoni = []
+    while len(buoni) < 60:
+        y, x = caso.integers(0, lato - pezzo, 2)
+        if (dentro[y:y + pezzo:8, x:x + pezzo:8] > 0.9).mean() > 0.97:
+            buoni.append((y, x))
+    r = np.clip(np.minimum(np.arange(pezzo) + 1, pezzo - np.arange(pezzo)) / (pezzo * 0.35), 0, 1).astype(np.float32)
+    peso = np.outer(r, r)[..., None]
+    medie = {m: foto_[m][dentro > 0.9].mean(0) for m in mappe}
+    somma = {m: np.zeros((lato, lato, 3), np.float32) for m in mappe}
+    quadro = np.zeros((lato, lato, 1), np.float32)
+    passo = pezzo // 2
+    for y in range(0, lato, passo):
+        for x in range(0, lato, passo):
+            by, bx = buoni[caso.integers(len(buoni))]
+            dy, dx = caso.integers(-passo // 4, passo // 4 + 1, 2)
+            dove = np.ix_(np.arange(y + dy, y + dy + pezzo) % lato, np.arange(x + dx, x + dx + pezzo) % lato)
+            for m in mappe:
+                t = foto_[m][by:by + pezzo, bx:bx + pezzo]
+                somma[m][dove] += (t - t.mean((0, 1)) + medie[m]) * peso
+            quadro[dove] += peso
+    return {m: somma[m] / quadro for m in mappe}
+
+
+def ardesia():
+    """Ardesia grigio azzurra a spacco come nella tavola 6: liscia, poco lichene, muschio scuro a chiazze. Ripetizione = 2 m."""
+    s = _mosaico("patterned_slate_tiles", ("Diffuse", "nor_gl", "Rough"))
+    g = lum(s["Diffuse"])
+    fine = g - gaussian_filter(g, 40, mode="wrap")
+    fine /= fine.std() * 5  # circa -0,5..0,5
+    freddo = sfuma(pari(rumore(52, 7)), 0.25, 0.75)[..., None]
+    c = np.array([0.270, 0.290, 0.312], np.float32) * (1 - freddo) + np.array([0.222, 0.262, 0.312], np.float32) * freddo
+    c = c * (1 + np.clip(fine, -0.6, 0.6)[..., None] * 0.55)
+    strati = pari(rumore(53, 14, 1.7))
+    scalini = np.floor(strati * 7) / 7 + sfuma((strati * 7) % 1, 0.0, 0.2) / 7  # lo spacco: pochi gradini larghi
+    c *= 1 + (scalini - 0.5)[..., None] * 0.16
+    chiaro = sfuma(pari(0.55 * pari(rumore(54, 15)) + 0.45 * pari(rumore(55, 200, 1.3))), 0.93, 0.955)
+    ocra = sfuma(pari(0.6 * pari(rumore(56, 11, 1.6)) + 0.4 * pari(rumore(57, 170, 1.3))), 0.962, 0.978)
+    muschio = sfuma(pari(0.7 * pari(rumore(58, 5, 1.7)) + 0.3 * pari(rumore(59, 120, 1.3))), 0.86, 0.95)
+    for m, colore, quanto in ((chiaro, (0.40, 0.43, 0.41), 0.55), (ocra, (0.46, 0.39, 0.20), 0.6), (muschio, (0.13, 0.17, 0.09), 0.6)):
+        c = mischia(c, colore, m * quanto)
+    salva("ardesia_colore", c)
+    gx, gy = normali(gaussian_filter(scalini * 14 + chiaro * 2 + ocra * 2 + muschio * 4, 1.2, mode="wrap"), 0.30)
+    salva("ardesia_normali", unisci_normali(gx, gy, np.clip(gaussian_filter(s["nor_gl"], (2, 2, 0), mode="wrap") * 255, 0, 255).astype(np.uint8), 0.22), qualita=94)
+    ruvido = 0.50 + 0.5 * (lum(s["Rough"]) - lum(s["Rough"]).mean()) + 0.3 * np.maximum(muschio, np.maximum(ocra, chiaro))
+    salva("ardesia_orm", orm(np.ones_like(g), np.clip(ruvido, 0, 1)), 2048)
+
+
 if __name__ == "__main__":
     veri.DA, veri.A = sys.argv[1], sys.argv[2]
-    for fai in [globals()[n] for n in sys.argv[3:]] or [lastra, giunta, assito]:
+    for fai in [globals()[n] for n in sys.argv[3:]] or [lastra, giunta, assito, ardesia]:
         fai()

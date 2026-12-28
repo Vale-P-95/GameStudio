@@ -146,27 +146,6 @@ def intonaco():
     salva("intonaco_orm", orm(1 - 0.7 * ombra, 0.93 - 0.12 * rosa + 0.05 * (fine - 0.5)), 2048)
 
 
-def ardesia():
-    """Ardesia grigio-azzurra a strati, con lichene ocra e muschio. Una ripetizione = 2 m."""
-    a = pari(rumore(21, 10, 1.7))
-    strati = np.floor(a * 16) / 16 + sfuma((a * 16) % 1, 0.0, 0.12) / 16
-    g = lum(apri("rock_08_Diffuse")) / 255
-    g = g - g.mean(dtype=np.float64)
-    freddo = pari(rumore(22, 6))[..., None]
-    c = np.array([0.205, 0.222, 0.25]) * (1 - freddo) + np.array([0.265, 0.258, 0.255]) * freddo
-    c = c * (1 + g[..., None] * 1.5 + (strati - 0.5)[..., None] * 0.28)
-    macchie = pari(0.6 * pari(rumore(23, 12, 1.6)) + 0.4 * pari(rumore(24, 170, 1.3)))
-    ocra = sfuma(macchie, 0.915, 0.945)
-    grigio = sfuma(pari(0.55 * pari(rumore(25, 16)) + 0.45 * pari(rumore(26, 220, 1.3))), 0.88, 0.92)
-    for m, colore, quanto in ((grigio, (0.44, 0.46, 0.42), 0.5), (ocra, (0.55, 0.43, 0.19), 0.75)):
-        m = (m * quanto)[..., None]
-        c = c * (1 - m) + np.array(colore) * (1 + g[..., None]) * m
-    gx, gy = normali(gaussian_filter(strati * 60 + ocra * 5 + grigio * 3, 1.0, mode="wrap"), 0.30)
-    salva("ardesia_colore", c)
-    salva("ardesia_normali", unisci_normali(gx, gy, apri("rock_08_nor_gl"), 0.55), qualita=94)
-    salva("ardesia_orm", orm(np.ones_like(a), 0.62 + 0.28 * np.maximum(ocra, grigio) + 0.1 * (a - 0.5)), 2048)
-
-
 def legno():
     """Legno vecchio, neutro: il colore di ogni pezzo sta nei vertici. Una ripetizione = 0,7 m."""
     c = apri("rough_wood_Diffuse", lato=2048).astype(np.float32) / 255
@@ -215,5 +194,6 @@ def vimini():
 
 if __name__ == "__main__":
     DA, A = sys.argv[1], sys.argv[2]
-    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, ardesia, legno, corda, vimini]:
+    # l'ardesia la fa materiali_esterni.py
+    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, legno, corda, vimini]:
         fai()
