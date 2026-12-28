@@ -61,6 +61,8 @@ PREDEFINITI = {
     # giri in piu' attorno alla verticale, in gradi, coppie [secondo finale, gradi]: positivo = verso la sinistra di Wren.
     # Le braccia seguono il petto; i piedi restano dove sono.
     "torci": {},
+    # mento al petto e testa verso la spalla sinistra, in gradi rispetto al busto: [secondo finale, avanti, a sinistra]
+    "raccogli_testa": None,
     "filo_segue": 0.8,  # quanto il filo resta legato all'avambraccio anche nel colpo: alto = polso piu' naturale
     "fasi": {},  # nome: secondo finale in cui comincia; diventano segnalibri dell'azione
     "frusta": None,  # coppie [secondo finale, gradi]: di quanto il polso distende la lama nel colpo
@@ -514,6 +516,10 @@ def anima(ob, scheda, regole_corpo=None, arma=None, scosta=None):
         arma = Arma(P, ob, scheda, n, avambracci)
     inclina = curva(scheda["inclina"], n)
     raccogli = {q: curva(scheda["raccogli"].get(q), n) for q in "LR"}
+    raccolta = np.zeros((n, 2))
+    if scheda["raccogli_testa"]:
+        chiavi = np.array(scheda["raccogli_testa"], float)
+        raccolta = np.column_stack([curva(chiavi[:, [0, i]].tolist(), n) for i in (1, 2)])
     torci = {x: curva(scheda["torci"].get(x), n) for x in ("bacino", "petto", "testa")}
     ginocchia = {q: verso_ginocchio(pos, d, j, src, s, piedi[q][1], scheda["ginocchio_sul_piede"])
                  for q, src, s in (("L", "Left", 1), ("R", "Right", -1))}
@@ -523,6 +529,8 @@ def anima(ob, scheda, regole_corpo=None, arma=None, scosta=None):
         rb, rs, rt = d[k, 0], d[k, j["Spine1"]], d[k, j["Head"]]
         if inclina[k]:  # il busto si piega dal bacino, la testa compensa per meta'
             rb, rs, rt = (C.giro("X", inclina[k] * u) @ r for u, r in ((0.35, rb), (1.0, rs), (0.5, rt)))
+        if raccolta[k].any():
+            rt = rs @ C.giro("X", raccolta[k, 0]) @ C.giro("Y", raccolta[k, 1]) @ rs.T @ rt
         gira = C.giro("Z", torci["petto"][k])
         rb, rs, rt = C.giro("Z", torci["bacino"][k]) @ rb, gira @ rs, C.giro("Z", torci["testa"][k]) @ rt
         P.metti("DEF-hips", rb)
@@ -670,8 +678,8 @@ if __name__ == "__main__":
                   "al fotogramma", int(quota.argmax()))
             if quota.min() > -0.004 and quota.max() < 0.012:
                 break
-            larga = np.pad(0.003 - quota, 2, mode="edge")
-            alza += liscia(np.max([larga[i:i + info["n"]] for i in range(5)], axis=0), 1.5)
+            larga = np.pad(0.003 - quota, 1, mode="edge")
+            alza += liscia(np.max([larga[i:i + info["n"]] for i in range(3)], axis=0), 1.2)
             P, pose, info = anima(ob, scheda, alza, None, scosta)
             bpy.data.actions.remove(azione)
             azione = C.scrivi(ob, c, P, pose, scheda["nome"])

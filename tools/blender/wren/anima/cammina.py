@@ -88,7 +88,7 @@ CORSA = REGOLE | {
     "lembi": 1.3,
 }
 # Corsa di gioco: 6 m/s da una cattura gia' veloce (4,85), con falcata piu' lunga dell'8% e ritmo piu' svelto del 12%.
-VELOCE = CORSA | {"dentro_braccia": 0.45, "falcata": 1.08, "ritmo": 0.88, "stacco": -38.0, "cede": 0.06, "braccia": 0.95, "gomito": 0.88}
+VELOCE = CORSA | {"inclina_bacino": 9.0, "inclina_petto": 14.0, "dentro_braccia": 0.45, "falcata": 1.08, "ritmo": 0.88, "stacco": -38.0, "cede": 0.06, "braccia": 0.95, "gomito": 0.88}
 ANDATURE = {"cammina": REGOLE, "trotta": CORSA, "corre": VELOCE}
 
 
