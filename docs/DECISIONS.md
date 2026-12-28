@@ -23,7 +23,7 @@ Ricostruito il 20/12/2026 dai documenti del repository. Dove un documento riport
 | D-006 | 20/12/2026 | Regola Higgsfield: ogni prompt è dettagliatissimo e costruito sui documenti delle altre sessioni; ogni asset va nel registro con il prompt completo; i crediti si stimano prima di generare | `CLAUDE.md`, istruzioni del progetto | Approvata |
 | D-007 | 20/12/2026 | Regola skill: prima di ogni compito si consulta `docs/SKILLS.md`, si caricano ed eseguono davvero le skill della disciplina, e il riepilogo le elenca | `CLAUDE.md`, [SKILLS.md](SKILLS.md) | Approvata |
 | D-008 | 20/12/2026 | Regola coerenza: `design/` e `docs/` sono la fonte di verità condivisa; si leggono prima di lavorare, si aggiornano con PR, i conflitti con altre sessioni si segnalano invece di cambiarli | Istruzioni del progetto | Approvata |
-| D-009 | 20/12/2026 | Vincolo di prestazioni: PC di Valerio con GTX 1660 Super 6 GB, 1080p a 60 fps | [art-direction.md](../design/art/art-direction.md) (vincoli di partenza) | Approvata |
+| D-009 | 20/12/2026 | Vincolo di prestazioni: PC di Valerio con GTX 1660 Super 6 GB, 1080p a 60 fps (risoluzione superata da D-086) | [art-direction.md](../design/art/art-direction.md) (vincoli di partenza) | Approvata |
 
 ### Narrativa e mondo
 
@@ -125,6 +125,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-082 | 28/12/2026 | Superfici, piante, rocce, acqua e cielo si ricavano da foto, video e scansioni vere con licenza adatta, verso il fotorealismo dove possibile. Ogni riferimento si conserva con fonte, licenza e confronto con il nostro risultato | Valerio, chat del progetto; [stato](stato/narrows.md) | Approvata |
 | D-083 | 27/12/2026 | Basi 3D di volti e forme organiche: Meshy per la forma, Tripo per la pelle, nelle versioni più recenti e alla qualità massima, unite in Blender. Per il corpo di Wren vale solo Tripo, più fedele alla tavola. Per i volti prevale su D-051 e su Hunyuan di D-084 | Valerio, chat del progetto; [stato](stato/wren.md) | Approvata; provata su un solo volto e un solo corpo |
 | D-085 | 28/12/2026 | Modelli Higgsfield: **GPT Image 2.6** per le tavole del porto e di Wren, **Muse Image 2.0** per le prove economiche; per altre creature e altre terre si concorda quando si riprendono. Crediti sopra i 60 di riserva: prima alle tavole, video solo se li chiede Valerio. Ogni spesa si concorda come sempre. Sostituisce la regola del 21/12/2026 (Muse per ambienti e prop, Seedream per le creature) | Valerio, scheda di decisione del 28/12/2026: «Sì, entrambe» | Approvata |
+| D-086 | 28/12/2026 | Traguardo di prestazioni del progetto: **60 fotogrammi al secondo stabili a 2560 × 1440** (16,7 ms anche nei punti peggiori) sulla GTX 1660 Super, con la grafica voluta. Supera la risoluzione di D-009 | [misure-prestazioni.md](tech/misure-prestazioni.md) | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

@@ -6,7 +6,7 @@
 
 Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. Il test sul Bonnacon è in `production/qa/evidence/bonnacon-pipeline-test/`. Prima impressione di Valerio: la versione B (base Higgsfield + rifinitura) è nettamente migliore. Valerio ha scelto la **variante c**: diorama 09 (materiali) + resa leggera 04 (grana di carta, pigmento nelle ombre) + contorno a inchiostro 08, con l'incisione 05 solo per Bestiario e interfaccia. Il criterio di verifica della sezione 2 resta il metro per gli shader di Godot. Questo documento non duplica quel test.
 
-Vincoli di partenza: sviluppatore solo, aiuto di AI e Blender, PC target GTX 1660 Super 6 GB, Godot 4.7.2 Forward+, 1080p a 60 fps.
+Vincoli di partenza: sviluppatore solo, aiuto di AI e Blender, PC target GTX 1660 Super 6 GB, Godot 4.7.2 Forward+, 2560 × 1440 a 60 fps stabili (16,7 ms anche nei punti peggiori, D-086; fino al 27/12/2026 era 1080p, D-009).
 
 ## Decisioni da prendere (per Valerio)
 
@@ -126,7 +126,7 @@ Dettaglio "alla scala della pittura": pennellate e gradienti, mai rumore fotogra
 | Edificio, pezzo modulare | 2–15k | trim sheet condivisi | 128–256 px/m |
 | Albero | 1–3k, LOD a 300 | atlante | 128 px/m |
 
-Scena completa a 1080p / 60 fps: **2–3 milioni di triangoli visibili**, **max 1500 draw call**, **VRAM ≤ 4 GB** (margine su 6 GB). Texture compresse VRAM (BC7), mipmap sempre attive. LOD e HLOD obbligatori per il mondo aperto (vedi skill `godot-genre-open-world`). Tre LOD per ogni creatura: 100% / 40% / 12%.
+Scena completa a 2560 × 1440 / 60 fps (D-086; i numeri qui sotto erano stati scelti per 1080p, da riverificare): **2–3 milioni di triangoli visibili**, **max 1500 draw call**, **VRAM ≤ 4 GB** (margine su 6 GB). Texture compresse VRAM (BC7), mipmap sempre attive. LOD e HLOD obbligatori per il mondo aperto (vedi skill `godot-genre-open-world`). Tre LOD per ogni creatura: 100% / 40% / 12%.
 
 ## 4. Linee guida per elemento
 

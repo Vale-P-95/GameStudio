@@ -1,5 +1,7 @@
 # Superfici degli interni: scansioni di materiali veri
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [superfici](../../tecniche/superfici.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 28/12/2026. Domanda: come rendere fotorealistiche le superfici degli interni del porto.
 
 Le scansioni sono di [Poly Haven](https://polyhaven.com/textures) e [ambientCG](https://ambientcg.com), licenza [CC0](https://polyhaven.com/license)

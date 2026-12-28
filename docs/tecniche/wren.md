@@ -1,0 +1,302 @@
+# Wren: pelle, capelli, occhi e abiti
+
+Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una scheda: [modello](../TECNICHE.md#modello-di-scheda).
+
+### Pelle, occhi e capelli di Wren di oggi
+- **Che cosa fa:** Dà a Wren pelle morbida, labbro umido, occhi che seguono lo sguardo e capelli con una fascia di luce.
+- **Stato:** in gioco. È la Wren di adesso; quella nuova è in prova nelle altre schede di questa pagina.
+- **Dove sta:** `assets/art/shaders/wren_skin.gdshader`, `wren_eye.gdshader`, `wren_hair.gdshader`, `wren_surface.gdshaderinc`. PR non annotata.
+- **Costo:** non misurato.
+- **Fonte:** nostra; scheda ricavata dal codice il 28/12/2026.
+- **Immagine:** [occhi nel gioco](../../production/qa/evidence/wren-volto/11-occhi-finale.jpg)
+
+### Dettaglio ripetibile per i vestiti dei personaggi
+- **Che cosa fa:** Aggiunge trama di lino, lana e cuoio ai vestiti visti da vicino.
+- **Stato:** in prova. (28/12). Materiali consegnati, non ancora montati su Wren.
+- **Dove sta:** script in `tools/art/material_maker/`, grafi in `assets/art/characters/wren/materials/`. Scheda dalla PR 901.
+- **Costo:** Memoria calcolata in BC7, circa 2,7 MB a materiale e 5,3 MB le maschere. Millisecondi non misurati.
+- **Fonte:** nostra.
+- **Problema:** il colore del modello è uno solo per tutto l'atlante e da vicino cuoio e tessuti sono lisci.
+- **Come funziona:** tasselli 1024 con normali e un dettaglio impacchettato (moltiplicatore del colore neutro, rugosità, occlusione fine), tolte le variazioni larghe per non mostrare la ripetizione. Grana da scansioni CC0; cordino e filo da un nodo shader di Material Maker. Le maschere di usura nascono dalla geometria (pieghe, bordi, sfregamento) sulle UV esistenti.
+- **Come si usa:** `tools/art/material_maker/garment_surfaces.py <cartella> [--godot <bin> --mm <dir>]` e `wren_wear_masks.py <glb> <png>`. Nessun credito.
+- **Trappole:** le pieghe lunghe di una scansione si riconoscono subito in un tassello di 12 cm (scegliere il ritaglio più uniforme); le costine del farsetto sono già nel modello e non vanno rifatte nel tassello.
+
+### Testa da viste ravvicinate
+- **Che cosa fa:** Costruisce la testa partendo da viste ravvicinate della tavola, molto più precise.
+- **Stato:** in prova.
+- **Dove sta:** [confronto](../../production/qa/evidence/wren-definitivo/testa-quattro-generatori.jpg), [prompt, job e viste](../../assets/ai-generated/prompts/wren-presa-testa-2026-12-27.md). PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/wren-definitivo/testa-quattro-generatori.jpg)
+- **Esito in breve:** teste grandi il doppio e tre quarti veri portano lo scarto del profilo da 3,4 a 0,8 mm
+- **Problema:** la prima testa 3D di Wren non gli somigliava. Nelle viste di partenza la testa era alta 640 pixel e mancavano i tre quarti.
+- **Come funziona:** due tavole 4K con tre teste l'una (fronte, tre quarti, profilo; poi l'altro lato e la nuca), stessa scala e stessa riga degli occhi. Ogni vista si ritaglia su grigio uniforme e va al generatore nell'ordine che chiede.
+- **Come si usa:** `python tools/blender/wren/testa_viste.py MODELLO.glb CARTELLA NOME GIRO ALTEZZA_TESTA luce,creta fronte,trequarti_sx,profilo_sx`, poi si confrontano i contorni con la tavola.
+- **Misurato:** scarto medio del contorno del viso, cloud, 27/12/2026, su una testa di 23,5 cm:
+
+| Generatore | Crediti | Profilo | Tre quarti | Fronte | Texture | In breve |
+|---|---|---|---|---|---|---|
+| Meshy 7.1 | 46 | 0,8 mm | 1,3 mm | 1,1 mm | 2K | forma più fedele e giovane, pelle morbida, solchi nei capelli |
+| Tripo H3.1 | 18 | 0,9 mm | 2,6 mm | 0,7 mm | 4K | pelle migliore, pieghe attorno alla bocca che invecchiano |
+| Rodin 2.5 | 38 | 2,3 mm | 2,1 mm | 2,4 mm | 4K | più lentiggini, testa più profonda dell'8%, segni scuri sulla fronte |
+| Hunyuan 3.1 | 22 | 3,4 mm | 3,9 mm | 1,0 mm | 4K | partito dalle viste vecchie: confronto non alla pari |
+- **Lezione (Valerio, 27/12/2026):** per i prossimi modelli si parte da Meshy per la forma e da Tripo per la pelle, nelle versioni più recenti e alla qualità massima, sempre da viste ravvicinate. L'unione delle due è riuscita ([scheda](#unione-elastica-di-due-teste-generate)). Per i corpi vestiti vale l'inverso: **Meshy per la forma dei volti, Tripo per i corpi vestiti** (28/12/2026), perché Tripo rende più netti unghie, bracciale, stivali e fibbia. Anche la mano destra viene da Tripo.
+- **Limiti:** il contorno non dice nulla su occhi e pieghe, che si guardano nelle viste in creta. Una prova sola per generatore e un solo volto: su corpi, creature e oggetti la coppia non è ancora stata provata.
+
+### Atlante delle ciocche da curve
+- **Che cosa fa:** Disegna le ciocche di capelli in Blender e le raccoglie in una sola immagine.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/capelli_atlante.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** adattata
+- **Esito in breve:** otto ciocche disegnate in Blender, colori presi dalla tavola, senza crediti
+- **Problema:** i capelli di Wren vanno rifatti a strisce, e serve una texture di ciocche vere.
+- **Come funziona:** Blender disegna otto tipi di ciocca con curve e li fotografa in una texture 4K; una seconda texture porta radice-punta, numero del filo e profondità.
+- **Come si usa:** `python tools/blender/wren/capelli_atlante.py CARTELLA`.
+- **Misurato:** non misurato in gioco: le strisce non sono ancora montate sulla testa.
+- **Limiti:** i colori vengono dalla tavola del volto; se cambia, va rifatta.
+
+### Unione elastica di due teste generate
+- **Che cosa fa:** Unisce la forma di una testa generata con la pelle di un'altra.
+- **Stato:** in prova.
+- **Dove sta:** [confronto](../../production/qa/evidence/wren-definitivo/testa-meshy-tripo-contro-solo-tripo.jpg). PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Immagine:** [confronto](../../production/qa/evidence/wren-definitivo/testa-meshy-tripo-contro-solo-tripo.jpg)
+- **Esito in breve:** forma di Meshy e pelle di Tripo sulla stessa testa, scarto mediano 0,01 mm dalla forma
+- **Problema:** Meshy ha la forma migliore, Tripo la pelle migliore, ma le due teste non coincidono.
+- **Come funziona:** 478 punti del volto trovati sulle due teste danno la prima corrispondenza; una deformazione elastica in cinque giri porta Tripo su Meshy. Il colore si cuoce sulla testa finale; dalle normali di Tripo si prende solo il dettaglio sotto 2,5 mm.
+- **Come si usa:** passi 01-12 in `tools/blender/wren/testa/`.
+- **Misurato:** testa finale contro forma scolpita, cloud, 28/12/2026: mediana 0,01 mm, 99% entro 0,2 mm. Contro la testa solo Tripo la somiglianza con la tavola è pari (circa 1,5 mm di fronte), ma Tripo scava pieghe che invecchiano.
+- **Limiti:** orecchie, orli e bocca vanno trattati a parte. Provata su un volto solo.
+
+### Topologia MakeHuman adattata al volto
+- **Che cosa fa:** Dà al volto una maglia ordinata, con anelli attorno a occhi e bocca, che si può animare.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/testa/05_base_makehuman.py`, `06_avvolgi.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** adattata. Maglia base di MakeHuman e unità facciali ARKit, licenza CC0, prese dal pacchetto Python `anny` 0.6.2.
+- **Esito in breve:** maglia pulita da 17.905 vertici, pronta per 52 espressioni
+- **Problema:** le teste generate hanno triangoli a caso: palpebre e labbra non si possono animare.
+- **Come funziona:** la maglia si stende sulla forma, con anelli concentrici attorno a occhi e bocca appoggiati sul bulbo e sulle labbra.
+- **Come si usa:** passi 05-07.
+- **Misurato:** 17.905 vertici, circa 10-13 texel per mm sul volto a 4K.
+- **Limiti:** le 52 espressioni non sono ancora trasferite. Instant Meshes è servito solo per le prove; QuadriFlow è stato provato e scartato.
+- **Provato: QuadriFlow per la testa:** scartata. provato sulla forma e scartato: per le espressioni servono anelli su occhi e bocca.
+
+### Capelli guidati dalla tavola
+- **Che cosa fa:** Legge dalla tavola verso e volume dei capelli e ci posa le ciocche.
+- **Stato:** in prova.
+- **Dove sta:** [confronto](../../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg). PR 890.
+- **Costo:** 69.346 triangoli nella prima versione, 97.610 nella seconda; il guscio è coperto dalle viste al 94%. Costo in gioco non misurato.
+- **Fonte:** inventata
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg)
+- **Esito in breve:** verso dei fili e volume letti dalle quattro viste, senza crediti
+- **Problema:** strisce disposte con regole scritte a mano davano un altro taglio: poco volume, ciuffo dritto, rosa fuori posto, ciocche a corda.
+- **Come funziona:** le quattro viste della tavola si allineano alla testa; il tensore di struttura legge il verso dei fili, la sagoma dà lo spessore. Verso e volume finiscono su un guscio attorno alla testa; ogni striscia lo segue dalla radice e si ferma dove nella tavola i capelli finiscono.
+- **Come si usa:** passi 16-22; il secondo argomento di `22_capelli.py` è il seme.
+- **Secondo giro (28/12/2026):** le strisce strette da 3-7 mm con molti fili uguali parevano corde. Ora sono larghe 8-14 mm, con meno fili e più grossi, tono diverso per ciocca e onda lunga in fase con le vicine. Un'onda più corta di 5 cm sembra crespa.
+- **Limiti:** la vista di profilo della tavola non coincide in profondità con quella di fronte, quindi si allinea per punti estremi. Il contrasto dei fili è ancora nel materiale di Blender: va cotto nell'atlante prima di Godot.
+- **Scartato:** DiffLocks, che ricostruisce i capelli da una foto, non provato: la [licenza](https://difflocks.is.tue.mpg.de/license.html) è di un istituto di ricerca e va verificata.
+- **Riflesso in controluce:** con l'indice di rifrazione normale (1,5) la sommità diventava grigia. In Blender 1,12, con riflesso tinto di bruno.
+- **Provato: DiffLocks (capelli da una foto):** scartata. licenza di un istituto di ricerca, da verificare prima di un uso commerciale.
+
+### Colletto e lacci costruiti sul collo
+- **Che cosa fa:** Costruisce colletto e lacci veri attorno al collo.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/corpo/colletto.py`, chiamato da `05_pezzi.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Esito in breve:** pezzi veri al posto del disegno spiegazzato
+- **Problema:** nel modello generato colletto, camicia e lacci erano pieghe fuse e disegno strisciato.
+- **Come funziona:** si misura il raggio del collo per angolo e altezza e il colletto si costruisce a quella distanza, con spessore, cordoncino e orlo di lino. La giacca si allarga dove lo toccherebbe. Il fianco del farsetto si liscia, poi si posano lacci e occhielli veri. Dove le tavole non vedono, il panno pulito copre il residuo nero del generatore.
+- **Limiti:** le altezze sono scritte per questo abito.
+
+### Colore della pelle dalla tavola
+- **Che cosa fa:** Porta la pelle del modello al colore della tavola.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/testa/32_pelle_tavola.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Immagine:** [prima e dopo](../../production/qa/evidence/wren-definitivo/volto-quattro-luci-prima-dopo.jpg)
+- **Esito in breve:** scarto del volto da 7,5 a 0,8
+- **Problema:** la pelle generata era più arancione della tavola e aveva perso lentiggini e barba corta.
+- **Come funziona:** si confrontano i rapporti rosso/verde e verde/blu in cinque punti del volto, che non dipendono dalla luce, e si applica un solo guadagno a volto e mani. Sopracciglia, lentiggini e peli corti si aggiungono sulla texture intera, senza bordi.
+- **Lezione:** la resa del render può mentire: «Khronos PBR Neutral» scurisce e satura i colori scuri (E-250).
+- **Misurato:** scarto del volto dalla tavola da 7,5 a 0,8; stivali da 8,7 a 2,3.
+- **Difetti dipinti su un solo lato:** se in creta la forma è pulita, `34_piega_occhio.py` prende lo stesso punto del viso dall'altro lato e lo fonde con un passaggio morbido, su colore e normali. Provato sulla piega sotto l'occhio sinistro: nessun bordo visibile a 10 cm.
+- **Iride e pupilla:** il riflesso sta solo sulla cornea. Se riflette anche l'iride, la pupilla diventa grigia.
+
+### Cavità ricolorate dalla forma
+- **Che cosa fa:** Ripulisce narici e orecchie e le scurisce solo dove la forma è davvero cava.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/testa/35_narici_orecchie.py`, con `zona_texel.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Esito in breve:** narici e orecchie senza macchie né bordi, un passaggio da 30 secondi
+- **Problema:** portando la pelle di Tripo sulla forma di Meshy, narici e orecchie avevano macchie nere e buchi dipinti fuori posto.
+- **Come funziona:** per ogni vertice si misura quanta luce arriva guardando solo la forma entro 12 mm. La pelle della zona si ricostruisce dai texel buoni attorno, poi il bruno si aggiunge solo dove la forma è davvero cava. Le normali della zona tornano lisce, perché il dettaglio grande è già nella forma.
+- **Lezione:** se in creta la parte è giusta, il difetto è nel colore. Il passaggio fra la zona e la pelle deve seguire anche la profondità, altrimenti dietro l'orecchio resta un bordo a denti.
+- **Limiti:** la pelle ricostruita è più liscia di quella attorno.
+
+### Pelle viva sopra la base
+- **Che cosa fa:** Aggiunge lentiggini, rossore e pori in punti precisi del viso.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/testa/37_pelle_viva.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Esito in breve:** lentiggini, rossore e pori messi in punti 3D del viso, 40 secondi
+- **Problema:** portata verso il colore della tavola, la pelle era giusta in media ma liscia e uniforme.
+- **Come funziona:** rossore e lentiggini si danno come punti 3D sul viso (centro, raggio, quantità), non come disegno sulla texture. Lo stesso passaggio aggiunge i pori a colore e normali.
+- **Lezione:** al primo tentativo naso e guance sembravano scottati. La tavola ha un rossore debole e caldo, con lentiggini piccole, scure e rade fino a mandibola e collo: il confronto va fatto affiancando lo stesso ritaglio, non a memoria.
+
+### Rilievo dell'orecchio accentuato
+- **Che cosa fa:** Rende leggibili le pieghe dell'orecchio.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/testa/36_orecchie_forma.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Esito in breve:** pieghe leggibili senza rifare la forma
+- **Problema:** nella base le pieghe dell'orecchio erano poco profonde, e senza le macchie dipinte l'orecchio sembrava liscio.
+- **Come funziona:** la differenza fra la forma e la sua versione ammorbidita si amplifica, con un tetto di 1,3 mm. Cresta e solchi ricevono poi una tinta più chiara o più scura in `35_narici_orecchie.py`: la forma da sola non basta, perché la luce che passa nella pelle spiana le pieghe.
+- **Limiti:** ammorbidendo troppo (60 passaggi) il bordo si assottiglia; ne bastano 14.
+
+### Riga e rosa dei capelli guidate
+- **Che cosa fa:** Sistema la riga e il punto da cui partono i capelli, con onde naturali.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/testa/24_capelli_rifiniti.py`. PR 890.
+- **Costo:** sul PC, a 1920 × 1080, tutta Wren: 8,8-9,0 ms in primo piano, 1,6 ms a distanza di gioco; 421 MiB di memoria video. La tabella è più sotto.
+- **Fonte:** inventata
+- **Esito in breve:** niente raggiera di fronte, onde che si incrociano
+- **Problema:** tutte le ciocche partivano da un punto visibile di fronte e cadevano dritte.
+- **Come funziona:** la rosa si sposta di 66 mm verso la nuca, e davanti il verso si apre ai due lati di una riga morbida. L'onda ha passo 46-66 mm e ampiezza 3-7 mm, con direzioni che variano fra ciocche vicine. I fili che escono troppo dal profilo della tavola si scartano.
+- **Provato e scartato:** onda di 38-50 mm con ampiezza fino a 8,5 mm: capelli ricci, non mossi.
+- **Pelle sotto i capelli:** si scurisce con la maschera del cuoio, altrimenti la riga sembra calva.
+- **Bordi in Godot:** il taglio netto dell'alfa con antialias 2x lasciava i fili seghettati al sole. Con `depth_prepass_alpha` la parte piena scrive la profondità e i bordi si sfumano.
+- **Costo sul PC:** (GTX 1660 SUPER, 1920x1080, Wren intero da 279.440 triangoli, senza armi né ambiente, due lanci; scena vuota 0,35 ms):
+
+| Distanza | Scena intera | Solo capelli sfumati | Solo capelli a taglio netto |
+|---|---|---|---|
+| Primo piano (0,62 m) | 8,8-9,0 ms | 5,2 ms | 1,9 ms |
+| Gioco (3,2 m) | 1,6 ms | 0,2-0,25 ms | 0,15-0,17 ms |
+- **Memoria video di Wren intero:** 421 MiB; le texture dei capelli ne occupano 27, la loro mesh è contata con il corpo.
+- **Lezione:** i bordi sfumati da vicino costano 3,3 ms in più del taglio netto. Vanno tenuti solo dove si vedono.
+- **Misurato:** 86.930 triangoli, prima 97.610.
+
+### Tavole riportate sul modello
+- **Che cosa fa:** Riporta le viste approvate sul corpo, come pelle e stoffa del modello.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/corpo/`, script 04, 08, 11 e 14. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Esito in breve:** le viste approvate diventano la texture 4K del corpo, senza crediti e senza cuciture visibili
+- **Problema:** la texture di Tripo è più sfocata delle viste da cui nasce, e le viste non combaciano al pixel con la forma.
+- **Come funziona:** si rende il modello con la stessa inquadratura della vista, il flusso ottico (DIS di OpenCV) sposta la vista sulla sagoma del render, poi ogni punto della texture prende il colore dalla vista che lo guarda di fronte. Dove nessuna vista arriva resta Tripo, corretto nel tono pezzo per pezzo. La grana della tavola dà anche il rilievo fine.
+- **Limiti:** nei fianchi la mano copre il vestito: attorno ai salti di profondità serve un margine largo, altrimenti la pelle finisce sulla stoffa. Le viste di fianco della mano deformano le dita: si usano solo dorso e palmo.
+
+### Abiti separati da un pezzo solo
+- **Che cosa fa:** Divide il modello generato in giacca, farsetto, braghe, stivali e bracciale.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/corpo/05_pezzi.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Esito in breve:** giacca, farsetto, braghe, stivali e bracciale tagliati per zona e colore
+- **Problema:** il modello generato è un guscio unico: la giacca non può muoversi e sotto non c'è nulla.
+- **Come funziona:** ogni faccia riceve un nome da posizione, colore e vicini. I bordi tagliati si voltano verso l'interno, la giacca riceve una fodera e sotto l'apertura si costruisce il farsetto che manca. Il bracciale non si salvava, ed è stato rifatto come tubo con spacco e lacci veri, con il cuoio preso dalla tavola degli abiti smontati.
+- **Provato e scartato:** cancellare i lacci dal bracciale con il ritocco dell'immagine lasciava macchie.
+
+### Espressioni dal volto MakeHuman
+- **Che cosa fa:** Dà al volto 52 espressioni, denti e lingua.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/testa/30_espressioni.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** adattata
+- **Esito in breve:** 52 espressioni, denti uno per uno e lingua sulla testa nuova
+- **Problema:** la testa nuova non aveva espressioni, denti né lingua.
+- **Come funziona:** la testa usa la topologia di MakeHuman (CC0), quindi i suoi spostamenti di labbra, guance e sopracciglia si trasportano sulla forma nuova. Il battito delle palpebre è costruito a parte perché l'occhio è più grande. Denti, gengive e lingua sono procedurali.
+- **Limiti:** nella «a» i denti di sopra si vedono poco. Provate a occhio otto espressioni su 52.
+
+### Peli più sottili di un pixel
+- **Che cosa fa:** Tiene leggibili ciglia e sopracciglia più sottili di un punto dello schermo.
+- **Stato:** in prova. Non nel gioco.
+- **Dove sta:** `prototypes/volto-materiali/nostri/wren_peli.gdshader`, `tools/blender/wren/testa/39_peli_sguardo.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Problema:** ciglia e sopracciglia modellate diventavano una fila di puntini neri, anche con MSAA e SMAA, perché la pelle con diffusione passa da un'immagine a parte.
+- **Come funziona:** il vertice allarga il filo fino a 1,5 pixel e lo rende trasparente quanto lo ha allargato. La mezza larghezza vera sta nella seconda UV.
+- **Da sapere:** quella larghezza è una misura: se il modello cambia scala va scalata anche lei.
+
+### Strisce dei capelli ritagliate sul dipinto
+- **Che cosa fa:** Ritaglia le ciocche sul disegno, così la scheda video non calcola il vuoto.
+- **Stato:** in prova. Non nel gioco.
+- **Dove sta:** `tools/blender/wren/testa/41_capelli_stretti.py`. PR 890.
+- **Costo:** Sul PC (GTX 1660 SUPER, 1920x1080, mediana di due corse, Wren intero): primo piano da 9,1 a 7,5 ms, dialogo da 4,0 a 3,55; a distanza di gioco nessuna differenza.
+- **Fonte:** pratica comune, script nostro
+- **Problema:** il 58% dell'area delle strisce era trasparente, e la scheda video la calcolava lo stesso.
+- **Come funziona:** ogni anello di vertici si stringe fino al bordo del dipinto, con 14 pixel di margine per le mipmap. Posizione e UV scorrono insieme, quindi l'immagine non cambia.
+- **Misurato:** area da 14.710 a 10.352 cm² (−30%). Sul PC (GTX 1660 SUPER, 1920x1080, mediana di due corse, Wren intero): primo piano da 9,1 a 7,5 ms, dialogo da 4,0 a 3,55; a distanza di gioco nessuna differenza.
+- **Provato e scartato:** togliere le ciocche mai visibili. Da 60 direzioni solo 43 su 3.104 coprono meno di 20 pixel: non conviene.
+
+### Versioni per la distanza con le espressioni
+- **Che cosa fa:** Tre versioni di Wren per la distanza, che conservano le espressioni.
+- **Stato:** in prova. Non nel gioco.
+- **Dove sta:** `tools/blender/wren/corpo/24_lod.py`. PR 890.
+- **Costo:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. Millisecondi non misurati.
+- **Fonte:** inventata
+- **Come funziona:** Blender riduce ogni pezzo e interpola pesi e UV; le espressioni si riportano dal pezzo intero con le coordinate dentro il triangolo più vicino. I capelli perdono anelli, poi ciocche, e quelle rimaste si allargano.
+- **Misurato:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. A 3,4 m le due immagini differiscono in media di 0,56 su 255 (rendering in Cycles, rumore compreso).
+- **Sul PC:** (GTX 1660 SUPER, 1920x1080, mediana di due corse, scena vuota di 0,36 ms compresa):
+
+| Distanza | Intera | Media | Leggera |
+|---|---|---|---|
+| Primo piano | 7,5 ms | | |
+| Dialogo | 3,55 | 2,65 | |
+| Gioco | 1,10 | 0,91 | |
+| Lontano | 0,61 | 0,54 | 0,48 |
+- **Memoria:** 652 MiB con le tre versioni caricate (95 di mesh, 426 di texture; la scena vuota ne usa 204). Senza armi né ambiente.
+- **Lezione:** Blender crea le espressioni nuove già accese: senza azzerarle il volto è deformato.
+
+### Capelli mossi da quattro ossa
+- **Che cosa fa:** Muove i capelli con quattro ossa, lasciando ferme le radici.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/corpo/26_capelli_ossa.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** pratica comune, script nostro
+- **Come funziona:** quattro ossa figlie della testa (avanti, dietro, ai lati) prendono peso solo verso le punte; le radici restano ferme sul cranio.
+
+### Human Shaders sul volto di Wren
+- **Che cosa fa:** Materiali realistici per pelle, occhi e velo umido, presi da un progetto libero e adattati.
+- **Stato:** in prova. Non nel gioco.
+- **Dove sta:** `prototypes/volto-materiali/`, immagini in `production/qa/evidence/wren-definitivo/riepilogo-notte.jpg`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** adattata da [Human Shaders](https://github.com/matmadness/humanshaders) di MatMADNESS, licenza MIT
+- **Problema:** pelle e occhi con i materiali normali sembrano duri nei primi piani.
+- **Che cosa abbiamo corretto nella copia:** l'occlusione si moltiplicava a ogni luce; la luce che attraversa le orecchie ignorava le ombre e arrossava anche naso e labbro; il rumore cambiava nel tempo; la diffusione si spegneva oltre un metro; il rilievo si leggeva tre volte per ogni luce.
+- **Risultati sul PC:** (GTX 1660 SUPER, 1920x1080, media di due misure, tutta la scena di prova):
+
+| Distanza | Normale | Pelle di Godot | Originale | Nostra |
+|---|---|---|---|---|
+| Primo piano, mezzogiorno | 4,99 ms | 5,70 | 5,66 | 5,53 |
+| Dialogo, mezzogiorno | 2,66 | 3,18 | 3,10 | 3,20 |
+| Gioco (3,2 m), mezzogiorno | 0,84 | 1,29 | 1,27 | 1,28 |
+| Gioco (3,2 m), lanterna | 0,97 | 1,60 | 1,59 | 1,59 |
+- **Capelli:** nel primo piano di mezzogiorno pesano 1,8 ms, a distanza di gioco 0,14.
+- **Con i capelli del secondo giro (97.610 triangoli):** la nostra versione a mezzogiorno costa 5,8-6,1 ms in primo piano, 3,3-3,4 a distanza di dialogo e 1,32-1,34 a distanza di gioco. I capelli pesano 2,0-2,3 ms in primo piano e circa 0,19 in gioco. Memoria 622 MiB, di cui 451 di texture. Tre corse, tutte con un altro Godot aperto: la scena vuota è rimasta a 0,36-0,37 ms, ma una corsa pulita manca.
+- **Memoria:** 604 MiB, di cui 435 di texture, con tutte le versioni caricate insieme. Quella di ogni versione da sola non è misurata.
+- **Lezione:** le tre pelli avanzate costano uguale, entro l'errore di misura. Alla distanza di gioco non si distinguono: lì basta il materiale normale, che risparmia 0,4-0,6 ms.
+- **Vicino e lontano (28/12):** ogni effetto della nostra pelle cala fra 1,8 e 3 m fino a coincidere con il materiale leggero, poi si cambia materiale. A 3,1 m la differenza media è 0,14-0,17 su 255: il cambio non si vede.
+- **Limiti:** manca il confronto con `wren_skin` e `wren_eye`, legati al volto vecchio. La scansione Digital Emily del pacchetto non va usata: licenza non chiara.
+
+### Confronto con ottica lunga
+- **Che cosa fa:** Confronta volto e tavola con un'ottica che non deforma i lineamenti.
+- **Stato:** strumento in uso.
+- **Dove sta:** [misura](../../production/qa/evidence/wren-definitivo/testa-larghezza-del-viso.jpg). PR 890.
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** adattata
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/wren-definitivo/testa-larghezza-del-viso.jpg)
+- **Esito in breve:** una camera a 68 cm stringeva il viso del 5-9%: era l'ottica, non il modello
+- **Problema:** il viso di Wren sembrava più stretto della tavola.
+- **Come funziona:** la tavola è disegnata senza prospettiva; una camera a 68 cm ingrandisce naso e bocca e fa rientrare guance e mandibola. Si confronta con camera ortografica o ad almeno 2 m con lo zoom.
+- **Come si usa:** `16_testa_calva.py`, poi `misura_larghezze.py`.
+- **Misurato:** mandibola su altezza occhi-mento: tavola 0,99, camera a 68 cm 0,91, ortografica 1,00. Zigomi 1,19, 1,13 e 1,22.
+- **Limiti:** i punti automatici sbagliano sulle palpebre scure: occhi e iride vanno misurati a mano su una griglia.
