@@ -11,16 +11,16 @@
 
 [resource]
 shader = ExtResource("1_shader")
-shader_parameter/chiaro = 0.74
+shader_parameter/chiaro = 0.76
 shader_parameter/balani_colore = ExtResource("3_balani_colore")
 shader_parameter/balani_normali = ExtResource("4_balani_normali")
-shader_parameter/forza_grana = 1.1
+shader_parameter/forza_grana = 1.0
 shader_parameter/grana = ExtResource("9_grana")
 shader_parameter/grana_normali = ExtResource("10_grana_normali")
 shader_parameter/grana_metri = 3.8
 shader_parameter/pendenza = Vector2(0.16, -0.1)
 shader_parameter/licheni_colore = ExtResource("5_licheni_colore")
 shader_parameter/licheni_normali = ExtResource("6_licheni_normali")
-shader_parameter/licheni_quanti = 0.8
+shader_parameter/licheni_quanti = 0.4
 shader_parameter/macchie = ExtResource("2_macchie")
 shader_parameter/tinta_nei_vertici = true

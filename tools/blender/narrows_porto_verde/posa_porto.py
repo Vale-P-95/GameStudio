@@ -202,7 +202,7 @@ for gruppo, nomi in ROCCIA.items():
     me = st.riduci(me, quanti)
     p, n = st.leggi(me)
     _, _, fessura = st.rilievo(p, n, rumore, frattale)
-    tono = np.clip(0.80 + 0.20 * frattale(p, 0.22, 51, 3), 0.5, 1.0) * (1 - 0.35 * fessura)
+    tono = np.clip(0.80 + 0.20 * frattale(p, 0.22, 51, 3), 0.5, 1.0) * (1 - 0.42 * fessura)
     caldo = 0.5 + 0.5 * rumore(p, 0.13, 61)
     me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.c_[tono, tono * (0.95 + 0.03 * caldo), tono * (0.88 + 0.08 * caldo), np.ones(len(p))].astype(np.float32).ravel())
     FONDI[gruppo] = []
@@ -446,6 +446,18 @@ for che, x, z, k in (("pino_c", -18.9, -56.4, 1.05), ("pino_a", -23.8, -51.4, 1.
 for che, x, z, k in (("ginestrone_a", -14.6, -55.2, 1.0), ("ginestrone_b", -15.9, -55.9, 1.05), ("ginestrone_c", -13.9, -56.4, 1.1), ("ginestrone_a", -24.6, -57.2, 1.1), ("ginestrone_b", -23.4, -58.2, 1.0),
                      ("ginestrone_b", -21.6, -56.6, 0.95), ("ginestrone_a", -18.6, -60.4, 1.05), ("ginestrone_c", -19.6, -48.6, 1.0), ("ginestrone_b", -20.6, -48.0, 0.9), ("ginestrone_c", -28.2, -55.0, 1.1)):
     pianta(che, x, z, k, "promontorio", 0.6)
+# la roccia affiora fra erba e sentiero, come nella tavola: lastroni affondati, che seguono la stessa inclinazione della rupe
+posto, scelti = np.random.default_rng(23), []
+while len(scelti) < 13:
+    x, z, k = posto.uniform(-28.8, -12.2), posto.uniform(-61.6, -45.4), posto.uniform(0.6, 1.25)
+    vicino = min(distanza([(x, z)], STRADE[s][1])[0] - STRADE[s][0] for s in ("Sentiero del promontorio", "Ponte di corda"))
+    if not 1.75 * k < vicino < 1.75 * k + (0.9 if len(scelti) < 8 else 6.0) or any(math.hypot(x - a, z - b) < 2.6 for a, b in scelti) or any(math.hypot(x - a, z - b) < 0.9 * k + c * 0.7 for a, b, c in occupati):
+        continue  # i primi otto orlano il sentiero, gli altri stanno verso il bordo
+    scelti.append((x, z))
+    y = sotto(x, z, 60, 80, PRATI["promontorio"][1])[0]
+    if y is not None:
+        rocce.metti("lastra", x, y - 0.06 * k, z, posto.normal(0.5, 0.5) + (math.pi if posto.random() < 0.5 else 0), k)
+        occupati.append((x, z, 0.8 * k))
 for cx, cz in ((-14.8, -48.4), (-17.2, -54.0), (-22.6, -49.4), (-25.2, -55.2), (-21.0, -61.0), (-13.8, -59.0), (-27.8, -50.4)):
     for _ in range(9):
         pianta("erica_" + "abc"[int(caso.integers(3))], cx + caso.normal(0, 0.75), cz + caso.normal(0, 0.6), caso.uniform(0.75, 1.25), "promontorio", 0.32)

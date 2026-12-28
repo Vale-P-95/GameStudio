@@ -62,16 +62,16 @@ def rilievo(p, n, rumore, frattale):
     d_piccola = (0.5 - np.abs(piccola - c_piccola - 0.5)) * 1.45
     massiccio = np.where(_sorte(gradino, gradino * 7 + 2) > 0.6, 0.5, 1.0)  # qui la roccia e' intera, la' e' tutta a blocchi
     forma = np.where(gradino % 2, 0.55, -0.45) + 0.4 * (_sorte(gradino, gradino + 9) - 0.5) + 1.0 * rumore(p, 0.075, 31)  # cenge e pance
-    forma += 1.1 * (_sorte(gradino, c_grande) - 0.5)  # pilastri fra due fratture
+    forma += 1.6 * (_sorte(gradino, c_grande) - 0.5)  # pilastri fra due fratture
     fuori = np.where(sottile, 0.16, 0.50) * massiccio * (_sorte(banco, c_piccola, gradino) - 0.5) - 0.22 * sottile
     fuori -= 0.9 * (_sorte(banco, c_piccola, gradino + 40) < 0.07 * massiccio)  # un blocco caduto lascia la nicchia
     fuori += 0.20 * frattale(p, 0.5, 41, 3)
     lamine = np.c_[quota * 2.6, lungo * 0.22, np.zeros(len(p))]
     fuori += 0.10 * rumore(lamine, 1.0, 43)  # le lamine dentro ogni banco
-    fessura = np.exp(-((d_banco / 0.07) ** 2)) * 0.5 + np.exp(-((d_grande / 0.10) ** 2)) + np.exp(-((d_gradino / 0.10) ** 2)) * 0.7
-    fessura += np.exp(-((d_piccola / 0.06) ** 2)) * 0.35 * massiccio * ~sottile
+    ritta = np.exp(-((d_grande / 0.24) ** 2)) + np.exp(-((d_piccola / 0.13) ** 2)) * 0.45 * massiccio * ~sottile  # le fratture verticali comandano
+    fessura = np.exp(-((d_banco / 0.07) ** 2)) * 0.30 + ritta + np.exp(-((d_gradino / 0.10) ** 2)) * 0.5
     fessura = np.clip(fessura, 0, 1)
-    return forma, fuori - 0.30 * fessura, fessura
+    return forma, fuori - 0.30 * fessura - 0.45 * np.clip(ritta, 0, 1), fessura
 
 
 def spalla(p, n, spinta, rumore, larga=3.2):

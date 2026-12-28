@@ -135,6 +135,7 @@ for pietra, (nome, livelli) in PIETRE.items():
         if "Color" in me.color_attributes:
             me.color_attributes.remove(me.color_attributes["Color"])
         metti(f"{pietra}_l{k}", me, pietra)
+        metti(f"lastra_l{k}", me.copy(), pietra)  # senza la sabbia attorno: affiora dai prati
         colletto(S.objects[f"{pietra}_l{k}"], (0.07, 0.12, 0.25)[k])
     bpy.data.objects.remove(o)
     print(pietra, livelli, flush=True)
