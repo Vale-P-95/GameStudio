@@ -53,6 +53,17 @@ class TestRegistro(unittest.TestCase):
         self.assertTrue(registro.errori_piano([voce(fasi=[0], corsia="Altra")], piano))
         self.assertTrue(registro.errori_piano([voce()], piano))
 
+    def test_le_tavole_citate_devono_esistere(self):
+        piano = {
+            "fasi": [{"wren": {"passi": ["Testo", {"testo": "Passo", "tavole": "interni"}]}}],
+            "corsie": [{"nome": "Regia"}],
+            "adesso": {"fase": 0, "testo": "Guarda [[porto|il porto]]."},
+            "tavole": {"interni": {}, "porto": {}},
+        }
+        self.assertEqual(registro.errori_piano([voce(fasi=[0])], piano), [])
+        del piano["tavole"]["porto"]
+        self.assertEqual(len(registro.errori_piano([voce(fasi=[0])], piano)), 1)
+
     def test_testi_della_mappa_non_diventano_codice(self):
         piano = {"fasi": [{}], "corsie": [], "adesso": {"fase": 0}}
         self.assertNotIn("</script><b>", registro.pagina_mappa([voce(fasi=[0], titolo="</script><b>")], piano))

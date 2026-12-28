@@ -202,7 +202,7 @@ Il fiume Cedar Run non è un lago: ruscello (4-9 m di larghezza) con ribbon e ra
 ### 5.4 Vegetazione e prestazioni (GTX 1660)
 - Foresta: MultiMesh con alpha scissor, tre densità (cantiere diradato, bosco basso fitto, bosco sacro a pochi alberi enormi). Nel bosco sacro pochi alberi molto alti rendono meno costoso il fogliame.
 - Luce: un solo sole direzionale con tre cascate, nebbia di altezza, niente SDFGI né SSR (come in Stillmere). Il buio del bosco sacro viene dal grading e dalla nebbia, non da luci aggiuntive.
-- Budget: 16,6 ms, 1,5 M di triangoli visibili, 1000 draw call, 4,5 GB di VRAM (proposta).
+- Budget: 16,7 ms a 2560 × 1440 (D-086), 1,5 M di triangoli visibili, 1000 draw call, 4,5 GB di VRAM (proposta).
 
 **Pareti scolpite.** Nella gola e sulla terrazza la roccia non è fatta di pezzi appoggiati: `gen_gorge_rock.py` legge la heightmap e scolpisce una parete unica, con lastre verticali che sporgono fino a 2 m, fessure, mensole e orlo di muschio. Lo stesso script fa i massi del torrente. Sentieri, scala e scivolo restano liberi perché lo script ne conosce il tracciato. Il materiale è `gorge_rock.gdshader`, con le texture `gorge_rock` e `cedar_moss`. Ordine di lancio: `gen_layout.py --install`, poi `gen_gorge_rock.py`.
 

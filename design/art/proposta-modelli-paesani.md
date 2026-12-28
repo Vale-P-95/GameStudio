@@ -23,7 +23,7 @@ Non esistono ancora. Tre tavole multivista (una per base, quattro viste in posa 
 
 ## Come si fanno
 
-1. **Basi:** image-to-3D di Higgsfield (`hunyuan3d_v3_1_image_to_3d`), poi rifinitura in Blender con texture 4K. È quello che chiedono la regola di qualità 3D e D-055 per volti e personaggi.
+1. **Basi:** image-to-3D di Higgsfield (Meshy per la forma, Tripo per la pelle, D-083), poi rifinitura in Blender con texture 4K. È quello che chiedono la regola di qualità 3D e D-084 per volti e personaggi.
 2. **Scheletro:** quello del manichino (Universal Animation Library), pesato in Blender, a zero crediti. Così le clip di UAL e UAL2 valgono per tutti; per il bambino vanno controllate per le proporzioni.
 3. **Varianti in Blender, zero crediti:** colori dei vestiti, grembiuli, cappelli, scialli, cesti e attrezzi, altezza e corporatura. Il volto resta quello della base (regola "volto dalla base"): cappelli e capelli servono a non farlo notare.
 

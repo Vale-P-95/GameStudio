@@ -2,6 +2,7 @@
 
 - **Stato:** Accettata (20/12/2026)
 - **Decisori:** Valerio
+- **Aggiornata il 28/12/2026:** lo stile visivo non è più stilizzato ma **realistico**, senza contorno disegnato, fantasy medievale e mai cupo (D-073, D-074, D-078, scelte di Valerio del 27/12). Il resto della decisione vale ancora. Si parte da una regione piccola e densa, The Narrows, con la grandezza fissata in D-079.
 
 ## Decisione
 

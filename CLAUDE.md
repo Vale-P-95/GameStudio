@@ -6,11 +6,12 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 ## Technology Stack
 
 - **Engine**: Godot 4.7.2 (Forward+), see `docs/decisions/0001-engine.md`
+- **Performance target**: stable 60 fps at 2560×1440 (16.7 ms even in the worst spots) on a GTX 1660 Super (D-086)
 - **Language**: GDScript
 - **Version Control**: Git with trunk-based development
 - **Build System**: Godot export templates; CI in `.github/workflows/` (godot-ci 4.7.2)
 - **Asset Pipeline**: Blender 5.3 → glTF → Godot; Krita, Material Maker; AI assets logged in `assets/ai-generated/AI_ASSET_LOG.md`
-- **Game**: original stylized 3D fantasy open-world action RPG with creatures from world mythologies (`docs/decisions/0002-direzione-gioco.md`)
+- **Game**: original realistic medieval-fantasy 3D open-world action RPG, no drawn outline (D-078), with creatures from world mythologies (`docs/decisions/0002-direzione-gioco.md`)
 
 > **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
 > dedicated sub-specialists. Use the set matching your engine.
@@ -97,7 +98,7 @@ elsewhere in the repo, so they are restated here rather than lost:
   Prima di scriverlo, raccogli e usa le informazioni già prodotte dalle altre sessioni di sviluppo: scheda della creatura in `design/bestiary/bestiario.md`,
   trama e lore in `design/narrative/`, stile grafico in `design/art/` (modello di prompt in `design/art/esplorazione-stile.md`), concept già approvati
   in `assets/art/concept/`. Registra ogni asset generato con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md`, e stima i crediti prima di generare.
-  **Modello e struttura (regola di Valerio, 21/12/2026):** `muse_image_2_0` (0,25 crediti) per esplorazioni, ambienti, prop e armi; `seedream_5_5` (1,5) solo per la tavola finale di una creatura; niente immagini superflue, più viste e dettagli in una sola tavola. Struttura del brief, modelli per tipo e controlli: `design/art/guida-prompt-higgsfield.md`.
+  **Modello e struttura (regola di Valerio, 28/12/2026):** `gpt_image_2_6` per le tavole del porto e di Wren, `muse_image_2_0` (0,25 crediti) per le prove economiche; altre creature e terre si concordano quando si riprendono (D-085); crediti sopra i 60 prima alle tavole, video solo se li chiede lui; niente immagini superflue, più viste e dettagli in una sola tavola. Struttura del brief, modelli per tipo e controlli: `design/art/guida-prompt-higgsfield.md`.
 
 ## Regole condivise per tutte le sessioni (regola di Valerio)
 
@@ -108,7 +109,7 @@ Le regole che le sessioni condividono stanno in un solo posto, per non duplicarl
 - **[docs/REGOLE.md](docs/REGOLE.md)**: tutte le regole date da Valerio (merge, skill, coerenza, Higgsfield, qualità 3D, consumi). Ogni sessione lo legge prima di ogni compito.
 - **[docs/SKILLS.md](docs/SKILLS.md)**: quali skill usare per ogni disciplina. Le skill si **eseguono** (passi, modelli, script), non si leggono soltanto, e il riepilogo finale le elenca.
 
-- **[docs/TECNICHE.md](docs/TECNICHE.md)**: tutte le tecniche e gli strumenti trovati, provati, usati, inventati o scartati, con il perché. **Regola di Valerio (25/12/2026): chi trova, prova, usa, inventa o scarta una tecnica aggiorna questa pagina nella stessa PR.** Prima di provarne una, controlla nella tabella che non sia già stata scartata. Errori e correzioni vanno in [docs/ERRORI.md](docs/ERRORI.md).
+- **[docs/TECNICHE.md](docs/TECNICHE.md)**: indice di tutte le tecniche del gioco divise per argomento (pioggia, acqua, vento, cielo, luce, superfici, piante, Wren, animazioni, fisica, fluidità…); le schede stanno in `docs/tecniche/<argomento>.md`. **Regola di Valerio (25 e 28/12/2026): chi aggiunge, cambia o scarta una tecnica aggiorna la sua scheda nella stessa PR**, poi lancia `python3 tools/tecniche/tecniche.py genera`. Prima di provarne una, controlla nell'indice che non sia già stata scartata. Errori e correzioni vanno in [docs/ERRORI.md](docs/ERRORI.md).
 - **[docs/IDEAS.md](docs/IDEAS.md)**: registro delle idee e ispirazioni tratte da altri giochi (mai copiate), con destinatario, priorità e stato. Consultalo prima di lavorare sulla tua area e aggiorna lo stato con una PR.
 
 Prima di ogni compito leggi COORDINATION.md (§1 e §8) e DECISIONS.md. Chi aggiunge o rimuove una skill aggiorna `docs/SKILLS.md` nella stessa pull request.

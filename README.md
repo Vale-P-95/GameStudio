@@ -2,18 +2,18 @@
 
 Studio indie di una persona, con un obiettivo concreto: **pubblicare su Steam almeno un videogioco originale**, usando tutti gli strumenti utili (engine, AI per codice, arte e audio, automazioni).
 
-## Stato (20/12/2026)
+## Stato (28/12/2026)
 
 | Voce | Stato |
 |---|---|
-| Gioco | **Fantasy action RPG open world in 3D stilizzato**, con creature da mitologie e folklore di tutto il mondo ([ADR 0002](docs/decisions/0002-direzione-gioco.md)) |
+| Gioco | **Fantasy action RPG open world in 3D realistico**, con creature da mitologie e folklore di tutto il mondo ([ADR 0002](docs/decisions/0002-direzione-gioco.md)) |
 | Engine | **Godot 4.7.2**, GDScript ([ADR 0001](docs/decisions/0001-engine.md)) |
-| Fase | Setup quasi completato; concept in definizione (bestiario in preparazione) |
+| Fase | Primo scenario: il porto di The Narrows, con il protagonista Wren e le sue animazioni ([a che punto siamo](docs/ROADMAP.md)). Altre terre, creature e trama in pausa |
 | Steam | **In pausa**: prima si crea il gioco |
 
 ## Piano in breve
 
-1. **Setup** di repo, tool e PC: quasi fatto ([SETUP_PC.md](docs/SETUP_PC.md))
+1. **Setup** di repo, tool e PC: fatto ([SETUP_PC.md](docs/SETUP_PC.md))
 2. **Concept**: bestiario, pitch definitivo, primi prototipi del combattimento
 3. **Prototipo e vertical slice**: una piccola regione con poche creature e un boss
 4. **Pre-produzione**: GDD completo, art bible, pipeline asset AI

@@ -1,5 +1,7 @@
 # Luce che attraversa i materiali: guida di lettura
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [luce](../../tecniche/luce.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026 per foglie, neve, ghiaccio, pelle, cera, stoffe, pelo, piume e colore rimbalzato. Prototipi: `prototypes/luce-nei-materiali/`.
 
 | File | Che cosa contiene |
