@@ -1601,12 +1601,12 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Problema:** una mossa singola non si ripete, si stacca da terra, tocca il suolo con tutto il corpo e porta una spada che l'attore non aveva.
 - **Come funziona:** una scheda JSON per mossa dice cattura, tempi, appoggi, passi e piano del colpo; `azione.py` fa il resto.
   - Tempi: il caricamento rallenta e il colpo accelera, senza toccare le pose.
-  - Capriola: la mesh vera si misura sotto il terreno e il bacino sale di quanto serve, fino a tre volte.
+  - Capriola: si misura il punto più basso della mesh vera e si sposta il bacino finché il corpo poggia a terra, né dentro né sospeso.
   - Spada: la mano destra decide la lama, la sinistra arriva al manico con due ossa. Il polso resta indietro nel caricamento (circa 110° fra lama e avambraccio) e frusta fino a 35° all'impatto.
   - Ginocchio: a gamba tesa lo guida la punta del piede, perché lì la cattura è solo rumore.
-- **Misurato:** salto 1,73 s; capriola 1,18 s, corpo sotto terra al massimo 2 mm; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
+- **Misurato:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
 - **Scartate:** 02_08 per il colpo leggero (a una mano, la lama non segue un piano); 80_71 senza specchiarla (caricava dal lato sbagliato).
-- **Dove sta:** `tools/blender/wren/anima/azione.py`, schede in `anima/schede/`.
+- **Dove sta:** `tools/blender/wren/anima/azione.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`.
 
 ### Capelli mossi da quattro ossa
 - **Origine:** pratica comune, script nostro

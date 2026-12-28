@@ -38,6 +38,7 @@ PREDEFINITI = {
     "inclina": None,  # coppie [secondo finale, gradi in avanti] aggiunte al busto
     "specchia": False,
     "corpo_a_terra": False,
+    "raccogli": {},  # per lato, coppie [secondo finale, 0-1]: il braccio si chiude davanti al petto
     "impugna": "",  # mani che tengono la spada: "R" o "RL"
     "polso_lama": [28.0, 135.0],  # angolo fra avambraccio e lama che un polso vero concede; 0 = in linea
     "taglio": None,  # coppie [secondo finale, gradi]: inclina il piano delle braccia; negativo = le mani alte vanno a destra
@@ -321,8 +322,12 @@ def anima(ob, scheda, regole_corpo=None):
     sposta = pos[:, 0] - pos0[0]
     sposta[:, 2] += scheda["alza_bacino"]
     volo = ~(piedi["L"][3] | piedi["R"][3])
-    if regole_corpo is not None:
+    if regole_corpo is not None:  # il piede in aria segue il corpo, quello a terra resta dov'e'
         sposta[:, 2] += regole_corpo
+        for q in "LR":
+            fermi = np.where(piedi[q][3])[0]
+            lontano = np.array([np.min(np.abs(fermi - k)) if len(fermi) else n for k in range(n)])
+            piedi[q][0][:, 2] += regole_corpo * C.liscio(lontano / 8.0)
     # la gamba d'appoggio deve arrivare: il bacino scende quanto serve, senza scatti
     manca = np.zeros(n)
     for k in range(n):
@@ -346,6 +351,7 @@ def anima(ob, scheda, regole_corpo=None):
         @ verso(pos[k, j["RightHand"]] - pos[k, j["RightForeArm"]]) for k in range(n)])
     arma = Arma(P, ob, scheda, n, avambracci) if scheda["impugna"] else None
     inclina = curva(scheda["inclina"], n)
+    raccogli = {q: curva(scheda["raccogli"].get(q), n) for q in "LR"}
     ginocchia = {q: verso_ginocchio(pos, d, j, src, s, piedi[q][1], scheda["ginocchio_sul_piede"])
                  for q, src, s in (("L", "Left", 1), ("R", "Right", -1))}
     pose, prima = [], {}
@@ -375,6 +381,9 @@ def anima(ob, scheda, regole_corpo=None):
                 apri, polso_attore = piano @ apri, piano @ polso_attore
             u = verso(apri @ (pos[k, j[src + "ForeArm"]] - pos[k, j[src + "Arm"]]))
             f = verso(apri @ (pos[k, j[src + "Hand"]] - pos[k, j[src + "ForeArm"]]))
+            if raccogli[q][k]:
+                u = verso(u + raccogli[q][k] * (rs @ verso(np.array([s * 0.25, -0.6, -0.76])) - u))
+                f = verso(f + raccogli[q][k] * (rs @ verso(np.array([-s * 0.5, -0.8, 0.1])) - f))
             alto = apri @ d[k, j[src + "Arm"]] @ da_fianco[q]
             palmo = d[k, j[src + "ForeArm"]] @ da_fianco[q] @ np.array([-s * 0.98, 0.17, 0.0])
             if q in scheda["impugna"]:
@@ -433,12 +442,13 @@ def verso_ginocchio(pos, d, j, src, s, r_piede, sul_piede):
     return liscia(sicuro * fuori / 0.1 + 0.5 * guida, 2.0)
 
 
-def sotto_terra(ob, n):
-    """Di quanto il corpo entra nel terreno a ogni fotogramma (scarponi esclusi: ci pensa piede())."""
+def quota_minima(ob, n):
+    """Quota del punto piu' basso di Wren a ogni fotogramma, misurata sulla maglia vera (senza capelli e pendenti)."""
     sc = bpy.context.scene
-    maglie = [o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_l2") and "stivali" not in o.name
-              and "capelli" not in o.name]
-    fuori = np.zeros(n)
+    leggeri = ("capelli", "pendente")  # si piegano sotto il peso: non reggono il corpo
+    maglie = [o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_l2")
+              and not any(x in o.name for x in leggeri)]
+    quota = np.full(n, np.inf)
     for f in range(n):
         sc.frame_set(f)
         dg = bpy.context.evaluated_depsgraph_get()
@@ -446,8 +456,8 @@ def sotto_terra(ob, n):
             m = o.evaluated_get(dg).to_mesh()
             co = np.empty(len(m.vertices) * 3)
             m.vertices.foreach_get("co", co)
-            fuori[f] = max(fuori[f], 0.004 - np.percentile(co[2::3], 0.3))
-    return fuori
+            quota[f] = min(quota[f], np.percentile(co[2::3], 0.3))
+    return quota
 
 
 if __name__ == "__main__":
@@ -460,14 +470,16 @@ if __name__ == "__main__":
     P, pose, info = anima(ob, scheda)
     c = {"n": info["n"], "ciclo": False, "chiude_dita": scheda["chiude_dita"], "lembi": scheda["lembi"], "impugna": scheda["impugna"]}
     azione = C.scrivi(ob, c, P, pose, scheda["nome"])
-    if scheda["corpo_a_terra"]:  # rotolando la schiena tocca: si misura sulla maglia vera e si alza il bacino
+    if scheda["corpo_a_terra"]:  # chi rotola tocca sempre: si misura la maglia vera e si sposta il bacino
         alza = np.zeros(info["n"])
-        for giro in range(3):
-            manca = sotto_terra(ob, info["n"])
-            print("corpo sotto terra, mm:", round(1000 * manca.max()), "al fotogramma", int(manca.argmax()))
-            if manca.max() < 0.008:
+        for giro in range(6):
+            quota = quota_minima(ob, info["n"])
+            print("punto piu' basso, mm: da", round(1000 * quota.min()), "a", round(1000 * quota.max()),
+                  "al fotogramma", int(quota.argmax()))
+            if quota.min() > -0.004 and quota.max() < 0.012:
                 break
-            alza += liscia(np.max([np.roll(manca, i) for i in range(-2, 3)], axis=0), 2.0)
+            larga = np.pad(0.003 - quota, 2, mode="edge")
+            alza += liscia(np.max([larga[i:i + info["n"]] for i in range(5)], axis=0), 1.5)
             P, pose, info = anima(ob, scheda, alza)
             bpy.data.actions.remove(azione)
             azione = C.scrivi(ob, c, P, pose, scheda["nome"])
