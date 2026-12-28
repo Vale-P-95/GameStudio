@@ -712,6 +712,8 @@ func _bring_new_wren() -> void:
 	var dress := WrenMateriali.new(NEW_WREN)
 	dress.vesti(wren)
 	dress.ombra_leggera()
+	# Her model looks along +Z, the player along -Z.
+	wren.rotation.y = PI
 	visual.add_child(wren)
 	var changes: Array = []
 	var guest := 0
