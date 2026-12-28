@@ -19,6 +19,13 @@ func test_the_loggia_is_covered_and_the_quay_is_not() -> void:
 	assert_float(_rain.highest_over(QUAY)).is_equal_approx(QUAY.y, 0.3)
 
 
+func test_no_drop_can_fall_anywhere_under_the_ceiling_of_the_loggia() -> void:
+	for x in range(11, 23):
+		for z in range(-18, -10):
+			var at := Vector3(x + 0.5, LOGGIA.y + 1.0, z - 0.5)
+			assert_float(_rain.highest_over(at)).is_greater(LOGGIA.y + 2.0)
+
+
 func test_nothing_stands_over_what_is_off_the_map() -> void:
 	assert_float(_rain.highest_over(Vector3(500.0, 0.0, 0.0))).is_less(-40.0)
 
@@ -50,5 +57,4 @@ func test_stone_wets_faster_than_it_dries() -> void:
 func test_rain_that_does_not_fall_draws_no_curtains_and_no_splashes() -> void:
 	assert_bool(_rain.curtains.visible).is_false()
 	assert_bool(_rain.splashes.visible).is_false()
-	assert_int(_rain.curtains.get_child_count()).is_equal(HarbourRain.CURTAINS.size())
 	assert_int(_rain.splashes.multimesh.instance_count).is_equal(HarbourRain.SPLASHES)

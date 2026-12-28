@@ -41,6 +41,27 @@ float dice(vec2 cell) {
 	return fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
 }
 
+// Water that runs down a wall: here and there, from its top or from a joint, each run as long and as
+// wide as it likes, wavering and thinning out as it goes. `down` metres from the top.
+float runs(float across, float height, float down) {
+	float wavers = (texture(grain, vec2(across * 0.35, height * 0.22)).r - 0.5) * 0.24;
+	float most = 0.0;
+	for (int i = 0; i < 2; i++) {
+		float width = 0.31 + 0.42 * float(i);
+		float place = (across + wavers) / width + float(i) * 7.3;
+		float id = floor(place);
+		float own = dice(vec2(id, 3.0 + float(i)));
+		// One in three starts from the top, the others from a joint of their own.
+		float from = own < 0.34 ? down : fract((-height + own * 9.0) / 2.7) * 2.7;
+		float reach = mix(0.5, 2.6, dice(vec2(id, 8.0)));
+		float body = smoothstep(0.0, 0.05, from) * (1.0 - smoothstep(reach * 0.25, reach, from));
+		float half_wide = mix(0.12, 0.42, dice(vec2(id, 13.0))) * (1.0 - 0.5 * clamp(from / reach, 0.0, 1.0));
+		float edge = 1.0 - smoothstep(half_wide * 0.4, half_wide, abs(fract(place) - 0.5));
+		most = max(most, body * edge * step(0.35, dice(vec2(id, 21.0))));
+	}
+	return most;
+}
+
 // The slope (xz) a drop leaves on standing water: one ring per cell, each in its own time.
 vec2 ring_slope(vec2 at, float time) {
 	vec2 cell = floor(at);
@@ -100,29 +121,47 @@ void fragment() {
 	vec3 normal = normalize(drawn.xyz * 2.0 - 1.0);
 	vec3 facing = mat3(INV_VIEW_MATRIX) * normal;
 	float far = 1.0 - smoothstep(fades.x, fades.y, length(at_eye));
-	float open = open_to_rain(at, facing) * far * smoothstep(sea_level - 0.1, sea_level + 0.1, at.y);
-	float hidden = 0.0;
-	if (shelter > 0.0) {
-		hidden = shelter * far * (1.0 - smoothstep(0.0, 0.55, sky_seen(at, facing)));
-	}
-	if (open * soak <= 0.003) {
-		if (hidden <= 0.003) {
-			discard;
-		}
-		open = 0.0;
-	}
+	// Beyond 25 m fewer looks at the roofs: the difference is under a pixel.
+	bool distant = -at_eye.z > 25.0;
+	float open = open_to_rain(at, facing, distant ? 2 : 1) * far * smoothstep(sea_level - 0.1, sea_level + 0.1, at.y);
+	// In the open the sky is whole: only what a roof is near to has to look for it.
+	float sky = open < 0.999 || facing.y < 0.5 ? sky_seen(at, facing, distant ? 2 : 1) : 1.0;
+	// Wet walls outside are darker: what is under cover has to stay below them, or the edge between
+	// the two goes and a round arch looks pointed (tools/godot/harbour_sky/sagome.py).
+	float dark = min(shelter * (1.0 + 0.2 * soak), 0.9);
+	float hidden = dark * far * (1.0 - smoothstep(0.15, 0.72, sky));
+	// What looks down only sees the ground.
+	hidden = max(hidden, dark * far * 0.85 * smoothstep(-0.1, -0.7, facing.y));
 	float level = smoothstep(0.2, 0.75, facing.y);
-	// A wall only takes what the wind throws at it, and by streaks.
-	float streaks = texture(grain, vec2((at.x + at.z) * 0.45, at.y * 0.05)).r;
-	float wall = mix(0.6, 1.0, smoothstep(0.3, 0.7, streaks)) * smoothstep(-0.85, -0.15, facing.y);
+	// A wall takes what the wind throws at it, what runs down from its top, and what bounces up from
+	// the ground at its foot.
+	float side_on = abs(facing.x) > abs(facing.z) ? at.z : at.x;
+	float wall = smoothstep(-0.85, -0.15, facing.y);
+	float bounced = 0.0;
+	if (level < 1.0) {
+		vec2 out_of = normalize(facing.xz + vec2(1e-4));
+		float top = highest_over(at.xz - out_of * 0.3);
+		float foot = highest_over(at.xz + out_of * 0.7);
+		float bounce = 1.0 - smoothstep(0.15, 0.75 + 0.5 * texture(grain, vec2(side_on * 0.21, 0.3)).r, at.y - foot);
+		wall *= max(0.62 + 0.38 * runs(side_on, at.y, top - at.y), bounce);
+		// The splashes reach in under the eaves as well, if it rains before them.
+		float before = open_to_rain(vec3(at.x + out_of.x * 0.8, foot + 0.05, at.z + out_of.y * 0.8), vec3(0.0, 1.0, 0.0), 2);
+		bounced = bounce * step(foot, at.y + 0.1) * before * wall * far;
+	}
 	float wet = soak * open * mix(wall, 1.0, level);
+	wet = max(wet, soak * bounced);
+	// Under the eaves the floor is only damp: enough to shine at the lanterns.
+	float damp = 0.0;
+	if (open < 0.9 && at.y > beach.y) {
+		damp = soak * far * (1.0 - open) * smoothstep(0.88, 0.97, facing.y) * smoothstep(0.02, 0.4, sky);
+	}
 
 	// Water stands in broad shallow patches: it fills the joints first, then the slabs that lie low.
 	float stone = smoothstep(beach.x, beach.y, at.y);
 	float flat_ground = smoothstep(0.88, 0.97, facing.y);
+	float under = flat_ground > 0.0 ? highest_over(at.xz) : at.y + 1.0;
 	float pool = flat_ground * stone * open;
 	if (pool > 0.0) {
-		float under = highest_over(at.xz);
 		float broad = texture(grain, at.xz * 0.045).r * 0.7 + texture(grain, at.xz * 0.16).g * 0.3;
 		float level_here = under + mix(standing.x, standing.y, smoothstep(0.42, 0.66, broad)) * soak;
 		// Beside a wall or on a stair the map is between two heights: no floor to read there.
@@ -130,6 +169,10 @@ void fragment() {
 				+ abs(highest_over(at.xz + vec2(0.0, 0.3)) - highest_over(at.xz - vec2(0.0, 0.3)));
 		float blur = 0.0006 + length(at_eye) * 0.00012;
 		pool *= smoothstep(-blur, 0.0012 + blur, level_here - at.y) * step(uneven, 0.02);
+	}
+
+	if (max(max(wet, damp), hidden) <= 0.003) {
+		discard;
 	}
 
 	// What is rough is porous and drinks more; wood drinks too, however smooth.
@@ -156,8 +199,11 @@ void fragment() {
 	LIGHT_VERTEX = at_eye;
 	ALBEDO = vec3(0.0);
 	EMISSION = sky_farside * hits * 0.35 + mirror.rgb;
-	float drunk = clamp(wet * darkening * mix(0.72, 1.0, thirst) + pool * 0.12, 0.0, 0.8);
+	float drunk = clamp(wet * darkening * mix(0.85, 1.0, thirst) + damp * 0.2 + pool * 0.12, 0.0, 0.8);
 	ALPHA = 1.0 - (1.0 - drunk) * (1.0 - hidden);
-	SPECULAR = 0.42 * max(wet * mix(0.22, 1.0, flat_ground * stone), pool) * (1.0 - mirror.a);
+	// Thin rims and weave: where the surface turns within a pixel there is no mirror to see. The
+	// ground is broad, and keeps its own up to the joints.
+	float broken = max(1.0 - smoothstep(0.15, 0.7, length(fwidth(facing))), step(abs(at.y - under), 0.05));
+	SPECULAR = 0.42 * broken * max(damp * 0.8, max(wet * mix(0.22, 1.0, flat_ground * stone), pool)) * (1.0 - mirror.a);
 	ROUGHNESS = mix(mix(0.5, 0.3, flat_ground * stone), 0.05, pool);
 }

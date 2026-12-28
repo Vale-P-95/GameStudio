@@ -9,10 +9,12 @@
 ## writes <out_dir>/<place>/<weather>_<side>/0000.jpg; confronto.py puts them side by side.
 ## `changes` tries other values on our side, as JSON: {"sky": {shader parameter: value},
 ## "environment": {property: value}, "sun": {property: value}}. A colour is "#rrggbb".
+## {"sagome": true} saves the shapes without light too, for sagome.py.
 extends Node
 
 const PORT := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const PHOTO_SKY := preload("res://tools/godot/water_tanks/tank_sky.gdshader")
+const SHAPES := preload("res://tools/godot/harbour_sky/sagome.gdshader")
 const FOLDER := "res://tools/godot/harbour_sky/"
 const SIDES: Array[String] = ["vero", "nostro"]
 ## Eye, point looked at, angle of view (degrees).
@@ -250,5 +252,27 @@ func _film(args: PackedStringArray) -> void:
 					get_viewport().get_texture().get_image().save_jpg(
 						folder.path_join("%04d.jpg" % n), 0.93
 					)
+				if _changes.get("sagome", false):
+					await _save_shapes(folder.path_join("sagome.png"))
 				print(folder)
 	get_tree().quit()
+
+
+func _save_shapes(path: String) -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = SHAPES
+	paint.render_priority = Material.RENDER_PRIORITY_MAX
+	var sheet := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2.0, 2.0)
+	sheet.mesh = quad
+	sheet.material_override = paint
+	sheet.extra_cull_margin = 16384.0
+	add_child(sheet)
+	# No tone, no glow: the distance as it is.
+	_camera.environment = Environment.new()
+	for i in 2:
+		await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(path)
+	_camera.environment = null
+	sheet.free()

@@ -23,14 +23,13 @@ const FALL := 9.0
 const CURTAINS: Array[Vector3] = [
 	Vector3(6.5, 0.0, 0.4),
 	Vector3(13.0, 0.05, 0.5),
-	Vector3(24.0, 0.14, 0.35),
+	Vector3(24.0, 0.14, 0.3),
 	Vector3(48.0, 0.26, 0.0)
 ]
-const CURTAIN_HEIGHT := 60.0
 ## Splashes around the eye under the heaviest rain.
 const SPLASHES := 1400
 ## Drops on their way from each point of the eaves.
-const PER_POINT := 2
+const PER_POINT := 3
 
 @export_file("*.bin") var roofs_path := "res://src/levels/narrows_porto/data/porto_tetti.bin"
 ## Seconds of full rain that wet the harbour through, and that it takes to dry after it.
@@ -51,7 +50,7 @@ var shelter := 0.0:
 var heights: Image
 var coat: MeshInstance3D
 var eaves: MultiMeshInstance3D
-var curtains: Node3D
+var curtains: MeshInstance3D
 var splashes: MultiMeshInstance3D
 
 var _weather: RainWeather
@@ -79,9 +78,6 @@ func _process(delta: float) -> void:
 		if _weather == null:
 			return
 		_weather.wear(_told(STREAK), DROP, DROPS, FALL)
-	var camera := get_viewport().get_camera_3d()
-	if camera != null:
-		curtains.global_position = camera.global_position
 	var falling := _weather.amount
 	var before := soak
 	soak = soaked(soak, falling, delta, soaks_in, dries_in)
@@ -121,8 +117,7 @@ func _show() -> void:
 	curtains.visible = _said > 0.01
 	splashes.visible = curtains.visible
 	(splashes.material_override as ShaderMaterial).set_shader_parameter(&"rain", _said)
-	for curtain: MeshInstance3D in curtains.get_children():
-		(curtain.material_override as ShaderMaterial).set_shader_parameter(&"rain", _said)
+	(curtains.material_override as ShaderMaterial).set_shader_parameter(&"rain", _said)
 	# The roofs go on dripping for a while after the rain.
 	var flow := maxf(_said, smoothstep(0.75, 1.0, soak) * 0.35)
 	(eaves.material_override as ShaderMaterial).set_shader_parameter(&"flow", flow)
@@ -139,47 +134,35 @@ func _told(shader: Shader) -> ShaderMaterial:
 
 
 func _make_coat() -> void:
-	var sheet := QuadMesh.new()
-	sheet.size = Vector2(2.0, 2.0)
 	var film := _told(COAT)
 	# Before the sea and all that can be seen through.
 	film.render_priority = -99
 	film.set_shader_parameter(&"grain", _grain)
 	film.set_shader_parameter(&"sea_level", sea_level)
-	coat = MeshInstance3D.new()
-	coat.name = "Coat"
-	coat.mesh = sheet
-	coat.material_override = film
-	coat.extra_cull_margin = 16384.0
-	coat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(coat)
+	coat = _sheet("Coat", film)
 
 
 func _make_curtains() -> void:
-	curtains = Node3D.new()
-	curtains.name = "Curtains"
-	for i in CURTAINS.size():
-		var pipe := CylinderMesh.new()
-		pipe.top_radius = CURTAINS[i].x
-		pipe.bottom_radius = CURTAINS[i].x
-		pipe.height = CURTAIN_HEIGHT
-		pipe.cap_top = false
-		pipe.cap_bottom = false
-		pipe.radial_segments = 48
-		pipe.rings = 1
-		var cloth := _told(CURTAIN)
-		cloth.set_shader_parameter(&"grain", _grain)
-		cloth.set_shader_parameter(&"radius", CURTAINS[i].x)
-		cloth.set_shader_parameter(&"veil", CURTAINS[i].y)
-		cloth.set_shader_parameter(&"threads", CURTAINS[i].z)
-		# After the sea, the farthest first.
-		cloth.render_priority = 10 - i
-		var curtain := MeshInstance3D.new()
-		curtain.mesh = pipe
-		curtain.material_override = cloth
-		curtain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		curtains.add_child(curtain)
-	add_child(curtains)
+	var cloth := _told(CURTAIN)
+	cloth.set_shader_parameter(&"grain", _grain)
+	cloth.set_shader_parameter(&"curtains", PackedVector3Array(CURTAINS))
+	# After the sea.
+	cloth.render_priority = 10
+	curtains = _sheet("Curtains", cloth)
+
+
+## A sheet over the whole picture.
+func _sheet(title: String, paint: ShaderMaterial) -> MeshInstance3D:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2.0, 2.0)
+	var sheet := MeshInstance3D.new()
+	sheet.name = title
+	sheet.mesh = quad
+	sheet.material_override = paint
+	sheet.extra_cull_margin = 16384.0
+	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(sheet)
+	return sheet
 
 
 ## Each splash picks its own place at every beat, in the shader: here there is only their number.

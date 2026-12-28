@@ -15,6 +15,8 @@ const MISTY: Dictionary[StringName, float] = {
 @export_range(1.0, 5.0) var sky_gain := 2.7
 ## Share of that light that does not reach the deepest corner under a roof.
 @export_range(0.0, 1.0) var shelter := 0.6
+## Share of the lanterns lit by day under the darkest sky.
+@export_range(0.0, 1.0) var lamps_lit := 0.4
 ## Colours of the closed sky by day: where it is thin, its bellies, the horizon and the zenith.
 @export var pale := Color("#DADEE1")
 @export var belly := Color("#939BA1")
@@ -61,6 +63,8 @@ func _dress() -> void:
 	if rain != null:
 		# In the mist the light comes from the air itself, under the roofs as well.
 		rain.shelter = shelter * grey * (1.0 - 0.85 * mist)
+	for corner: FinishedCorner in port.find_children("*", "FinishedCorner", false, false):
+		corner.gloom = lamps_lit * smoothstep(0.75, 1.0, overcast)
 	if grey <= 0.0:
 		return
 	# The colours are those of the day: by night the same weather is as dark as the night is.

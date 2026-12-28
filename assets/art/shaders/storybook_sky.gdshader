@@ -112,30 +112,40 @@ float cirrus(vec2 uv, vec2 wind, float t) {
 	return body * (0.35 + 0.65 * smoothstep(0.25, 0.75, fine * 0.65 + broad * 0.35));
 }
 
-// How thick the low layers are over one point of their flat base: rolls drawn across the wind, torn
-// into rags at the edges.
-float layers(vec2 at, vec2 wind, float t) {
-	at -= wind * cloud_speed * t * 9.0;
-	vec2 rolled = vec2(dot(at, wind) * 1.5, dot(at, vec2(-wind.y, wind.x)) * 0.75);
-	float broad = texture(cloud_noise, rolled * 0.045 + cloud_place).r;
-	float middle = texture(cloud_noise, rolled * 0.12 + vec2(broad * 0.25, 0.4)).r;
-	float rags = texture(cloud_noise, rolled * 0.41 + vec2(0.7, middle * 0.3)).r;
-	return smoothstep(0.3, 0.72, broad * 0.5 + middle * 0.32 + rags * 0.18);
+// How thick the low clouds are over one point of their base: heaps joined in banks, their edges torn.
+// `coarse` 1 leaves the rags out, for the samples that only look for light.
+float heaps(vec2 at, vec2 wind, float t, float coarse) {
+	at -= wind * cloud_speed * t * 6.0;
+	vec4 broad = texture(cloud_noise, at * 0.075 + cloud_place);
+	float bank = texture(cloud_noise, at * 0.03 + 0.61).r;
+	float heap = texture(cloud_noise, at * 0.21 + vec2(broad.r, bank) * 0.22).r;
+	float body = bank * 0.42 + broad.r * 0.36 + heap * 0.22;
+	if (coarse < 1.0) {
+		// Round heads: noise folded on itself.
+		float fold = abs(texture(cloud_noise, at * 0.37 + heap * 0.18).r * 2.0 - 1.0);
+		body += (0.32 - fold) * 0.11;
+	}
+	return smoothstep(0.38, 0.6, body);
 }
 
-// The overcast sky in one direction: pale where the layers are thin, dark under their bellies.
+// The overcast sky in one direction: a pale ceiling, and under it low banks with a body: bright
+// where they face the light above, dark under the belly.
 vec3 lowering(vec3 dir, vec3 sun_dir, vec2 wind, float t) {
-	vec2 at = dir.xz / (dir.y + 0.09);
-	float thick = layers(at, wind, t);
-	// The side of a roll that looks at the light is paler than the one that looks away.
-	vec2 to_light = normalize(sun_dir.xz + vec2(1e-4));
-	float relief = thick - layers(at + to_light * 0.55, wind, t);
-	vec3 pale = mix(cloud_light_color, sky_horizon_color, 0.25);
-	vec3 colour = mix(pale, cloud_shade_color, thick * 0.85);
-	colour *= 1.0 + relief * 0.35;
+	// A curved ceiling: near the horizon the clouds crowd without being drawn into lines.
+	float high = max(dir.y, 0.0);
+	vec2 at = dir.xz * (2.0 / (high + sqrt(high * high + 0.2)));
+	float thick = heaps(at, wind, t, 0.0);
+	// Farther along the ground is lower in the picture: thicker behind than before, it is the crown.
+	float beyond = heaps(at * 1.10, wind, t, 1.0);
+	float before = heaps(at * 0.90, wind, t, 1.0);
+	float lit = clamp(0.5 + (beyond - before) * 1.5, 0.0, 1.0);
+	vec3 pale = mix(cloud_light_color, sky_horizon_color, 0.3);
+	vec3 belly = cloud_shade_color * 0.72;
+	vec3 body = mix(belly, cloud_light_color, smoothstep(0.1, 1.0, lit) * mix(1.0, 0.55, thick));
+	vec3 colour = mix(pale, body, thick * 0.9);
 	// The sun is only a broad paler place, never a disc.
-	colour *= 1.0 + 0.16 * pow(max(dot(dir, sun_dir), 0.0), 5.0);
-	return mix(colour, sky_horizon_color, exp(-dir.y * 10.0) * 0.85);
+	colour *= 1.0 + 0.14 * pow(max(dot(dir, sun_dir), 0.0), 5.0);
+	return mix(colour, sky_horizon_color, exp(-high * 9.0) * 0.8);
 }
 
 // One painted star per cell of the sky dome, a few of them brighter and twinkling.

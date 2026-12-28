@@ -4,7 +4,7 @@ shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 
 uniform float flow : hint_range(0.0, 1.0) = 1.0;
-uniform float strength : hint_range(0.0, 1.0) = 0.6;
+uniform float strength : hint_range(0.0, 1.0) = 0.55;
 
 global uniform vec3 sky_farside;
 
@@ -20,7 +20,7 @@ void vertex() {
 	vec3 at = MODEL_MATRIX[3].xyz - vec3(0.0, 4.905 * age * age, 0.0);
 	vec3 to_eye = CAMERA_POSITION_WORLD - at;
 	float far = length(to_eye);
-	float pixel = far * 1.6 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+	float pixel = far * 1.4 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
 	float wide = max(1.0, pixel / 0.006);
 	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), to_eye)) * wide;
 	seen = step(age, lasts) * step(0.01, flow) * (1.0 - smoothstep(22.0, 34.0, far)) / sqrt(wide);
