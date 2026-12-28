@@ -170,6 +170,8 @@ vec3 lapping_at(vec2 at, vec4 here, float turns) {
 	float short_wave = cos(7.0 * far - 8.29 * water_time) * exp(-far * 1.1) * (0.25 + exp(-since_short * 3.5));
 	float long_wave = cos(3.0 * far - 5.42 * water_time) * exp(-far * 0.5) * (0.2 + exp(-since_long * 3.0));
 	vec2 slope = out_way * (short_wave * 0.34 + long_wave * 0.19) * power;
+	// The crest piles up against what stops it, and the trough sucks the water back down along it.
+	slope -= out_way * exp(-far * 3.2) * cos(turns * WAVE_TAU) * 0.4 * power;
 	float burst = exp(-fract(turns) * 2.6) * smoothstep(0.0, 0.03, fract(turns));
 	return vec3(slope, exp(-far * 4.5) * burst * power);
 }

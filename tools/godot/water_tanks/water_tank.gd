@@ -252,6 +252,7 @@ func _fill(spec: Dictionary) -> void:
 		each.set_shader_parameter(&"map_side", float(MAP_SIDE))
 		each.set_shader_parameter(&"sea_level", LEVEL)
 		each.set_shader_parameter(&"swell", SWELL)
+		each.set_shader_parameter(&"shore_lace", _lace)
 	var sheet := PlaneMesh.new()
 	sheet.size = POOL.size
 	sheet.subdivide_width = 151

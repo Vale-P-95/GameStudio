@@ -61,6 +61,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
 | Vasche dell'acqua: lo stesso mare sotto otto cieli fotografati, con il riferimento vero ritagliato dalla stessa foto | adattata | in uso come strumento | vero e gioco hanno la stessa luce, quindi ogni differenza è colpa dell'acqua | [scheda](#vasche-dellacqua) |
 | Luci spezzate, riflessi e onde contro gli ostacoli: luce propria dello shader e mappa delle distanze dalle pareti | adattata | in prova nel porto grigio | scia di scintille e cerchi attorno ai pali senza simulazioni; costo sul PC da misurare | [scheda](#luci-spezzate-riflessi-e-onde-contro-gli-ostacoli-nel-mare-del-porto) |
+| Riva che resta bagnata: l'ultima onda ricostruita dalla formula | inventata | in prova nel porto grigio | sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo sul PC da misurare | [scheda](#riva-che-resta-bagnata) |
 | Sole con il suo vero percorso (latitudine e stagione) e raggio dipinto nell'arco | adattata | in prova nel porto grigio | porta il tramonto dentro l'arco; costo nullo | [scheda](#sole-con-il-suo-vero-percorso) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
@@ -1188,9 +1189,22 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Pioggia, galleggianti, fondo:** cerchi a griglia (una goccia per casella, tre strati) entro 16 metri, oltre solo superficie più opaca; un oggetto portato con `carry()` sale con le onde e ne manda di sue; la rete di luce si allarga e si sfoca con la profondità.
 - **Come si usa:** `mare.py` rifà anche questa mappa. `lapping` regola le onde contro gli ostacoli (0 le spegne), `ripple_strength` la scia delle luci.
 - **Misurato:** 512 KB in più di memoria video. Millisecondi sul PC **non misurati**: più letture di texture per punto, e calcoli per ogni luce. La misura è pronta: `tools/godot/harbour_water_bench.tscn` accende e spegne ogni parte, con Wren in scena.
-- **Limiti:** la mappa copre 128 metri attorno alla banchina e vale solo per cose ferme; l'acqua non sale lungo i pali; fuori dallo schermo il riflesso è indovinato dal bordo dell'immagine; quattro galleggianti al massimo.
+- **Limiti:** la mappa copre 128 metri attorno alla banchina e vale solo per cose ferme; l'acqua si piega contro i pali ma la superficie non vi sale; fuori dallo schermo il riflesso è indovinato dal bordo dell'immagine; quattro galleggianti al massimo.
 - **Imparato:** un tetto unico alla forza delle scintille brucia di bianco il sole lontano: lì i punti si fondono, e il tetto va abbassato con la distanza. Un colore misurato su un fondo neutro va ricontrollato nella scena vera.
 - **Dove sta:** `assets/art/shaders/harbour_sea.gdshader`, `src/levels/narrows_porto/harbour_sea.gd`, `tools/blender/narrows_porto/mare.py`.
+
+### Riva che resta bagnata
+- **Origine:** inventata qui, dall'idea di Valerio del bagnasciuga (28/12/2026).
+- **Stato:** in prova nel porto grigio di Narrows e nelle vasche.
+- **Problema:** il bagnato seguiva solo l'onda in corso, e la sabbia tornava asciutta in un attimo. Una mappa del bagnato da aggiornare a ogni fotogramma avrebbe voluto memoria e un passaggio in più.
+- **Come funziona:** le onde del mare sono una formula, quindi ogni punto può calcolare da solo quando è uscito dall'acqua. Per le ultime quattro onde lo shader inverte la curva dell'onda, trova l'istante in cui l'acqua è scesa sotto quel punto e per quanto l'ha coperto. Chi è stato coperto meno si asciuga prima: per questo il bordo alto si asciuga per primo (4 secondi) e quello basso per ultimo (17). Ne escono tre valori: quanto è scuro, quanto è lucido (il lucido sparisce a metà dell'asciugatura) e la schiuma rimasta dove l'onda si è fermata.
+- **Muri, pali, scogli:** stessa funzione, con uno schizzo diverso per ogni onda sopra la cresta. Sui pezzi già finiti si stende una mano d'acqua trasparente (`material_overlay`) che scurisce e luccica senza toccare i loro materiali: la mette `HarbourSea.wet()`, solo su ciò che l'acqua raggiunge.
+- **Risalita e rimbalzo:** la risalita sulla spiaggia è passata da 6 a 13 cm di altezza, cioè 2-3 metri di sabbia. Contro un muro l'onda cresce fino al 60 per cento, perché quella che arriva e quella che torna si sommano: è scritto nella mappa da `mare.py` e non costa nulla mentre si gioca. Rallentare e alzarsi sul basso fondale c'era già, dalla stessa mappa.
+- **Come si usa:** `drying` (secondi in alto e in basso), `spray_up` (schizzo sui muri), `RISALITA` e `RIMBALZO` in `mare.py`.
+- **Misurato:** nessuna memoria in più. Millisecondi sul PC **non misurati**: il caso `senza_bagnato` di `tools/godot/harbour_water_bench.tscn` li dirà.
+- **Limiti:** vale solo per onde da formula; la pioggia e gli spruzzi di Wren non bagnano la sabbia; Wren esce dall'acqua asciutta.
+- **Imparato:** le celle regolari della schiuma sembrano una rete da vicino: servono bolle larghe una mano, con altre più fini in mezzo, e chiazze. Un velo lucido su un muro in ombra riflette il cielo del tramonto e lo fa sembrare acceso: sui muri il lucido va quasi tolto.
+- **Dove sta:** `assets/art/shaders/harbour_shore.gdshaderinc`, `assets/art/shaders/harbour_wet_coat.gdshader`, `src/levels/narrows_porto/greybox.gdshader`.
 
 ### Sole con il suo vero percorso
 - **Origine:** adattata (formule dell'astronomia).

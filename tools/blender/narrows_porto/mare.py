@@ -38,7 +38,10 @@ FONDO_MAX = 9.0
 ROTTURA = 0.4  # altezza (semiampiezza) su profondita' a cui l'onda si rompe
 LATO_SPONDE, ANGOLO_SPONDE, METRI_SPONDE = 512, (-60.0, -70.0), 128.0
 LONTANO = 8.0  # m, oltre non serve sapere quanto dista la sponda
-RISALITA = 0.28  # semiampiezza sul bagnasciuga, per ogni metro al largo
+RISALITA = 0.6  # semiampiezza sul bagnasciuga, per ogni metro al largo: risale 13 cm, 2-3 m di sabbia
+
+RIMBALZO = 0.6  # quanto cresce l'onda contro un muro che la rimanda indietro (1 = tutta)
+LARGO_RIMBALZO = 3.0  # m dal muro in cui l'aumento si spegne
 
 
 def griglia():
@@ -203,6 +206,9 @@ def main():
     rotta = np.maximum(rotta, sponda * 0.55 * np.clip(alto, 0, 1))
     riva = RISALITA * np.sqrt(np.clip(e / cg[LATO // 2, 0], 0, 1))
     alto = np.where(prof < 0.8, np.maximum(np.minimum(alto, ROTTURA * np.maximum(prof, 0) / 0.22), riva), alto)
+    # contro un muro l'onda che arriva e quella che torna si sommano: li' l'acqua sale e scende di piu'
+    dal_muro = np.maximum(ndimage.distance_transform_edt(~pieno) - 1.0, 0.0)
+    alto = alto * (1 + RIMBALZO * np.exp(-dal_muro / LARGO_RIMBALZO) * np.clip(prof / 0.5 - 0.4, 0, 1))
     dati = np.stack([riempi(np.where(buono, t, 0), buono), riempi(alto, buono), riempi(rotta, buono), fondo], -1)
     dati[..., 0] -= dati[..., 0].min()
     (DATI / "porto_mare.bin").write_bytes(dati.astype("<f2").tobytes())

@@ -5,6 +5,7 @@ class_name HarbourSea
 extends Node3D
 
 const SEA := preload("res://assets/art/shaders/harbour_sea.gdshader")
+const WET_COAT := preload("res://assets/art/shaders/harbour_wet_coat.gdshader")
 ## Cells on a side of the map, one metre each, and its first corner (x, z).
 const SIDE := 256
 const CORNER := Vector2(-150.0, -150.0)
@@ -23,8 +24,12 @@ const HOLDS_BACK := Vector2(0.1, 1.0)
 const SLOWEST := 0.55
 ## Deeper than this nobody runs (m).
 const TOO_DEEP_TO_RUN := 0.55
+## Higher than this over the still sea no wave wets a wall (m): NEVER_WET in the shore shader.
+const NEVER_WET := 1.4
 ## Things afloat the shader has room for: the size of its array.
 const MAX_FLOATS := 4
+## Room her legs take in the water (m from the middle).
+const LEGS := 0.16
 
 @export_file("*.bin") var map_path := "res://src/levels/narrows_porto/data/porto_mare.bin"
 @export_file("*.bin") var edges_path := "res://src/levels/narrows_porto/data/porto_sponde.bin"
@@ -41,6 +46,7 @@ const MAX_FLOATS := 4
 var time := 0.0
 var map: Image
 var chart: ImageTexture
+var lace: ImageTexture
 var water: MeshInstance3D
 var rings: WaterRippleField
 var splash: WaterSplash
@@ -107,8 +113,6 @@ func carry(thing: Node3D, radius: float, out := 0.1) -> void:
 
 
 func _rock() -> void:
-	if _afloat.is_empty():
-		return
 	var said := PackedVector4Array()
 	for i in _afloat.size():
 		var thing := _afloat[i]
@@ -124,9 +128,24 @@ func _rock() -> void:
 		thing.basis = Basis(Quaternion(Vector3.UP, up))
 		var push := HarbourSwell.push_of((waves_at(at, time + 0.1) - middle) / 0.1)
 		said.append(Vector4(at.x, at.y, _afloat_size[i].x, push))
+	# Her legs push the water before them for as long as she goes, between one ring and the next.
+	if wader != null and said.size() < MAX_FLOATS and not is_nan(wader.water_surface_y):
+		var going := Vector2(wader.velocity.x, wader.velocity.z).length()
+		var push := legs_push(wader.water_surface_y - wader.global_position.y, going)
+		if push > 0.0:
+			var at := wader.global_position
+			said.append(Vector4(at.x, at.z, LEGS, push))
+	var count := said.size()
+	_paint.set_shader_parameter(&"float_count", count)
+	if count == 0:
+		return
 	said.resize(MAX_FLOATS)
 	_paint.set_shader_parameter(&"floats", said)
-	_paint.set_shader_parameter(&"float_count", _afloat.size())
+
+
+## How hard legs `depth` (m) in the water push it at `speed` (m/s): not at all by the ankles.
+static func legs_push(depth: float, speed: float) -> float:
+	return clampf(speed * 0.06, 0.0, 0.2) * smoothstep(0.08, 0.35, depth)
 
 
 ## Height of the waves over the still sea at a moment (m), long and short.
@@ -167,6 +186,7 @@ func sea_at(at: Vector2) -> Color:
 func build(sand: ShaderMaterial, layer: int) -> void:
 	map = read_map(map_path)
 	chart = ImageTexture.create_from_image(map)
+	lace = lace_texture(512)
 	_lay_bed(sand, layer)
 	water = MeshInstance3D.new()
 	water.name = "Water"
@@ -184,7 +204,6 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	paint.set_shader_parameter(
 		&"ripples_b", StorybookAtmosphere.noise_texture(512, 11.0, 3, 37, true)
 	)
-	var lace := lace_texture(512)
 	paint.set_shader_parameter(&"lace", lace)
 	paint.set_shader_parameter(&"edge_map", ImageTexture.create_from_image(read_edges(edges_path)))
 	paint.set_shader_parameter(&"edge_corner", EDGE_CORNER)
@@ -202,6 +221,8 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	splash.name = "Splash"
 	add_child(splash)
 	splash.build(lace)
+	# Once the finished corners have put their pieces in place.
+	wet.call_deferred(get_parent())
 
 
 ## Gives a material that includes harbour_waves.gdshaderinc what it has to know of this sea.
@@ -211,6 +232,45 @@ func tell(paint: ShaderMaterial) -> void:
 	paint.set_shader_parameter(&"map_side", float(SIDE))
 	paint.set_shader_parameter(&"sea_level", level)
 	paint.set_shader_parameter(&"swell", swell)
+	paint.set_shader_parameter(&"shore_lace", lace)
+
+
+## Lays a coat of water, wet by the waves and drying after them, over the finished stone and wood
+## under `root` that they reach. Returns how many pieces have it.
+func wet(root: Node) -> int:
+	var coat := ShaderMaterial.new()
+	coat.shader = WET_COAT
+	coat.render_priority = -1
+	tell(coat)
+	var count := 0
+	for piece: GeometryInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		var drawn := piece as MeshInstance3D
+		# What is painted by a shader knows the sea by itself, and who walks dries another way.
+		if is_ancestor_of(drawn) or drawn.mesh == null or drawn.skin != null:
+			continue
+		if drawn.material_overlay != null or drawn.material_override is ShaderMaterial:
+			continue
+		var room := drawn.global_transform * drawn.get_aabb()
+		if room.position.y > level + NEVER_WET or room.end.y < level - 0.3:
+			continue
+		if not _by_the_water(room):
+			continue
+		drawn.material_overlay = coat
+		count += 1
+	return count
+
+
+## Whether the sea comes up to a box: some bed under the still water within a metre of it.
+func _by_the_water(room: AABB) -> bool:
+	var from := Vector2i((Vector2(room.position.x, room.position.z) - CORNER).floor())
+	var to := Vector2i((Vector2(room.end.x, room.end.z) - CORNER).floor())
+	from = (from - Vector2i.ONE).clamp(Vector2i.ZERO, Vector2i.ONE * (SIDE - 1))
+	to = (to + Vector2i.ONE).clamp(Vector2i.ZERO, Vector2i.ONE * (SIDE - 1))
+	for j in range(from.y, to.y + 1):
+		for i in range(from.x, to.x + 1):
+			if map.get_pixel(i, j)[BED] < level:
+				return true
+	return false
 
 
 ## Height of the bed at a point (m): the nearest cell of the map.

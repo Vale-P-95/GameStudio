@@ -16,6 +16,7 @@ Studio del 28/12/2026, chiesto da Valerio. Acqua del porto di prova di Narrows (
 | 8 | Pioggia: nessun effetto sull'acqua | pioggia | cerchi delle gocce nello shader, legati al meteo; superficie più opaca quando piove forte | no | fatta; nel porto non piove ancora in nessuna ora, la pioggia si accende da `RainWeather` |
 | 9 | Il barile segue solo l'onda lunga e non muove l'acqua | radente | anche le onde corte nel galleggiamento, e un anello con `ripples`, che lo shader ha già per i passi di Wren | no | fatta: `HarbourSea.carry()`; nel porto non c'è ancora niente che galleggia |
 | 10 | Rete di luce sul fondo uguale a ogni profondità; bordi dentellati degli oggetti sott'acqua | da sopra | maglia più larga e sfocata col fondo; rifrazione più dolce ai bordi | no | fatta |
+| 11 | La riva torna asciutta subito e l'onda sale pochissimo | riva | risalita di 13 cm, bagnato e schiuma calcolati dalle ultime quattro onde | no | fatta, anche su muri, scogli e pali |
 
 Ordine consigliato: 1 e 2 subito (tre valori, costo quasi nullo), poi 3, 4 e 5, che si notano di più camminando nel porto, poi 6 e 7, infine 8, 9 e 10.
 

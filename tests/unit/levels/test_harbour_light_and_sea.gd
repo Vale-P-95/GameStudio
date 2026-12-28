@@ -140,3 +140,55 @@ func test_a_thing_afloat_pushes_more_the_faster_it_goes() -> void:
 	assert_float(HarbourSwell.push_of(0.0)).is_greater(0.0)
 	assert_float(HarbourSwell.push_of(-0.2)).is_greater(HarbourSwell.push_of(0.1))
 	assert_float(HarbourSwell.push_of(50.0)).is_less_equal(0.3)
+
+
+func test_waves_run_up_the_beach_and_leave_the_rest_dry() -> void:
+	var map := HarbourSea.read_map("res://src/levels/narrows_porto/data/porto_mare.bin")
+	var corner := HarbourSea.CORNER
+	# Where the still water ends the waves still get to, ten metres farther they do not.
+	var swell := 0.22
+	var row := roundi(10.0 - corner.y)
+	var shore := 0
+	for i in HarbourSea.SIDE:
+		if map.get_pixel(i, row).a > -0.3:
+			shore = i
+			break
+	assert_int(shore).is_greater(0)
+	var near := map.get_pixel(shore + 1, row)
+	assert_float(near.g * swell).is_greater(near.a + 0.3)
+	var far := map.get_pixel(shore + 10, row)
+	assert_float(far.g * swell).is_less(far.a + 0.3)
+
+
+func test_the_shore_remembers_as_high_as_the_sea_looks_for_walls() -> void:
+	var said := FileAccess.get_file_as_string("res://assets/art/shaders/harbour_shore.gdshaderinc")
+	assert_str(said).contains("NEVER_WET = %.1f;" % HarbourSea.NEVER_WET)
+
+
+func test_only_finished_pieces_by_the_water_get_the_wet_coat() -> void:
+	var land: Node3D = auto_free(Node3D.new())
+	add_child(land)
+	var sea := HarbourSea.new()
+	land.add_child(sea)
+	sea.build(ShaderMaterial.new(), 1)
+	var at_sea := _block(land, Vector3(OPEN_SEA.x, sea.level, OPEN_SEA.y))
+	var in_the_air := _block(land, Vector3(OPEN_SEA.x, sea.level + 9.0, OPEN_SEA.y))
+	var inland := _block(land, Vector3(DRY_SAND.x, sea.level, DRY_SAND.y))
+	assert_int(sea.wet(land)).is_equal(1)
+	assert_object(at_sea.material_overlay).is_not_null()
+	assert_object(in_the_air.material_overlay).is_null()
+	assert_object(inland.material_overlay).is_null()
+
+
+func _block(under: Node3D, at: Vector3) -> MeshInstance3D:
+	var block := MeshInstance3D.new()
+	block.mesh = BoxMesh.new()
+	under.add_child(block)
+	block.position = at
+	return block
+
+
+func test_legs_push_the_water_only_when_they_go_through_it() -> void:
+	assert_float(HarbourSea.legs_push(0.5, 0.0)).is_equal(0.0)
+	assert_float(HarbourSea.legs_push(0.02, 4.0)).is_equal(0.0)
+	assert_float(HarbourSea.legs_push(0.5, 3.0)).is_greater(HarbourSea.legs_push(0.5, 1.0))
