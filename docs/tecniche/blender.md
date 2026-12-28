@@ -145,3 +145,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata.
 - **Come funziona:** Tavola illustrata in grigio e sfocata come allegato di disposizione, quando si ridisegna un luogo in un altro stile.
 - **Esito:** Tiene posizioni e inquadratura, ma anche le forme fiabesche delle case: a Valerio il risultato è sembrato un filtro sulla vecchia tavola. Se cambiano le forme, si parte dal solo testo, edificio per edificio.
+
+### Controllo di una stanza prima di calcolarne la luce
+- **Che cosa fa:** Trova da solo facce al rovescio, oggetti appesi al nulla, superfici stirate e fessure sul cielo.
+- **Stato:** strumento in uso. Per le quattro stanze del porto.
+- **Dove sta:** [controlla_stanza.py](../../tools/blender/narrows_porto/controlla_stanza.py), [pezzi_interni.py](../../tools/blender/narrows_porto/pezzi_interni.py).
+- **Costo:** nessuno nel gioco.
+- **Fonte:** inventata.
+- **Esito in breve:** ha trovato difetti sfuggiti all'occhio
+- **Problema:** tavole, botola e pesci erano neri nel motore e giusti in Blender (E-246); tre pareti della casa sparivano (E-248).
+- **Come funziona:** raggi dal mezzo della stanza contano le facce viste al rovescio; i gruppi di pezzi che non toccano nient'altro sono segnalati; si misurano i pixel al metro nelle due direzioni. `raddrizza` gira i pezzi chiusi con volume negativo.
+- **Come si usa:** prima di ogni calcolo della luce.

@@ -33,6 +33,9 @@ uniform vec3 room_hour;
 uniform vec3 room_heart;
 // Towards the sun while it looks into the openings, or zero.
 uniform vec3 sun_way;
+// How much water lies on the floor of the room, and up to what height the floor goes.
+uniform float wet = 0.0;
+uniform float wet_below = 0.0;
 // Her feet: the ground under her takes less of the light of the room.
 uniform vec3 wren_at = vec3(0.0, -1000.0, 0.0);
 // Balls that stand for her: height of the middle and radius (m).
@@ -43,7 +46,7 @@ const vec2 BALL[BALLS] = {vec2(0.10, 0.17), vec2(0.45, 0.15), vec2(0.90, 0.20), 
 const float FULL_SKY = 4.6;
 
 // The openings on the wall of the sea: middle (world), half width and half height.
-const int OPENINGS = 4;
+const int OPENINGS = 6;
 uniform vec3 opening_at[OPENINGS];
 uniform vec2 opening_half[OPENINGS];
 
@@ -141,6 +144,14 @@ float mirrored_openings(vec3 way, float rough) {
 	return min(seen, 1.0);
 }
 
+// Water left on a floor that is washed all day: wide patches with a torn edge, deeper where the
+// stone is low, which its texture shows darker.
+float puddles(vec2 at, float height) {
+	float wide = sin(at.x * 1.3 + 1.7 * sin(at.y * 0.9)) + sin(at.y * 1.9 + 1.3 * sin(at.x * 1.1 + 2.0));
+	float low = textureLod(albedo_map, at * 0.5, 4.0).g - height;
+	return smoothstep(-0.95, 0.30, wide * 0.5 + low * 2.4);
+}
+
 // Whether the sun can be seen from here through an opening. The light shape of the shadows is a
 // little smaller than the room and would let slivers of sun in under the sills.
 float sees_the_sun() {
@@ -182,6 +193,11 @@ void fragment() {
 	}
 	tap.z = sqrt(max(0.0, 1.0 - dot(tap.xy, tap.xy)));
 	float dry = COLOR.a;
+	float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+	if (wet > 0.0 && up > 0.5 && world_at.y < wet_below) {
+		dry *= 1.0 - wet * smoothstep(0.5, 0.95, up) * puddles(world_at.xz, dot(map, vec3(0.333)));
+		map *= mix(0.62, 1.0, dry);
+	}
 	vec3 paint = min(map * mix(BARE, COLOR.rgb * gain, painted ? orm.b : 1.0), vec3(0.92));
 	// By the fire the lamp of the flames is the only thing that shines straight on: it is left alone.
 	ALBEDO = paint * mix(min(direct, 0.9), direct * sees_the_sun(), smoothstep(1.3, 2.6, distance(world_at, room_heart)));
