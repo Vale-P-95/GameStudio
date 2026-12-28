@@ -287,6 +287,13 @@ def scoglio(r, raggi, seme, marea=None, collare=True):
 
 # ---- scena ----
 P.costruisci(USCITA, viste=False)
+for o in bpy.context.scene.objects:  # l'ultima alzata di ogni rampa è una lastra di 2 cm a filo del pianerottolo: due facce coincidenti, nere nel render
+    if o.type == "MESH" and o.name.split(".")[0] in P.SCALE:
+        xs, ys = [v.co.x for v in o.data.vertices], [v.co.y for v in o.data.vertices]
+        if max(ys) - min(ys) < 0.03:
+            o.location.y -= 0.015
+        elif max(xs) - min(xs) < 0.03:
+            o.location.x -= 0.015 * (-1 if P.SCALE[o.name.split(".")[0]][3] == "-x" else 1)
 S = bpy.context.scene
 for o in list(S.objects):
     if o.name.split(".")[0] in ("tronco", "chioma"):
@@ -483,7 +490,10 @@ for x, y, z, k, g in MASSI:  # alghe sugli scogli: corona fino alla linea di mar
     for _ in range(int(5 * g)):
         q = tocca((x + rnd.gauss(0, g * 0.4), y + rnd.gauss(0, g * 0.4), 6), (0, 0, -1))
         if q and q[2] == "masso" and q[0].z > 0.65:
-            posa(rnd.choice(("lichene giallo", "lichene grigio")), q[0], q[1], rnd.uniform(0.6, 1.4))
+            o = posa(rnd.choice(("lichene giallo", "lichene grigio")), q[0], q[1], rnd.uniform(0.6, 1.4))
+            if o and q[0].z < 1.25:  # dentro la fascia nera non ci sono licheni chiari
+                bpy.data.objects.remove(o)
+                POSATE.pop()
 for i, (x, y, a, b) in enumerate(((5.0, -12.2, 2.6, 1.5), (9.2, -13.4, 1.8, 1.1), (6.6, -10.0, 1.2, 0.9))):
     for k in range(34):
         t = 6.283 * k / 34 + rnd.uniform(-0.1, 0.1)
@@ -509,9 +519,16 @@ for _ in range(900):
     x, z = rnd.uniform(0, 26.4), rnd.uniform(0.05, 0.95)
     fascia.palla((x, -0.004, z), (0.05, 0.012, 0.04), "balani", 6, 4, 0.5, rnd.random() * 9)
 S.collection.objects.link(bpy.data.objects.new("fascia", fascia.maglia("fascia")))
-for _ in range(26):  # acqua dolce dello scarico: solo qui l'alga verde
+for _ in range(26):  # bocca dello scolo della loggia (x 16,5 in interni.py): solo qui l'alga verde, bagnata e sotto la fascia nera
     o = bpy.data.objects.new("ulva", rnd.choice(FORME["ulva"]))
-    o.location, o.scale = (18.6 + rnd.gauss(0, 0.22), -0.02, rnd.uniform(0.3, 2.3)), (rnd.uniform(0.7, 1.2),) * 3
+    o.location, o.scale = (16.5 + rnd.gauss(0, 0.11), -0.02, rnd.uniform(0.2, 0.95)), (rnd.uniform(0.7, 1.2),) * 3
+    S.collection.objects.link(o)
+suolo = random.Random(5)
+for i in range(16):  # il rivolo prosegue sulla sabbia, adagiato
+    y = -0.12 - 0.075 * i
+    o = bpy.data.objects.new("ulva a terra", suolo.choice(FORME["ulva a terra"]))
+    o.location, o.scale = (16.5 + 0.12 * i ** 0.5 + suolo.gauss(0, 0.07), y, 0.015), (suolo.uniform(0.6, 1.0),) * 2 + (0.35,)
+    o.rotation_euler = (0, 0, suolo.uniform(0, 6.28))
     S.collection.objects.link(o)
 for _ in range(150):
     posa(rnd.choice(("lichene giallo", "lichene giallo", "lichene grigio")), (rnd.uniform(0.2, 26), -0.004, 3.46 - abs(rnd.gauss(0, 0.45))), (0, -1, 0), rnd.uniform(0.25, 0.7))
