@@ -130,3 +130,4 @@ inside = AABB(13.95, 10.4, -33.6, 6.7, 3.5, 7.5)
 [node name="Fire" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.87, 10.9, -32.92)
 script = ExtResource("2_fire")
+light_energy = 1.75

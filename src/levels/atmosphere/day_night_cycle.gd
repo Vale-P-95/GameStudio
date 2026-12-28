@@ -8,6 +8,9 @@ class_name DayNightCycle
 extends Node
 
 signal hour_changed(hour: int)
+## Sun, ambient light, fog and sky of the hour have just been set: a land with a weather of its own
+## changes them here, before whatever reads the light of the sky.
+signal lit
 
 ## The far scenery of a land (`tools/art/sky/bake_range.py`): its light, then its colours.
 const RANGE_LIGHT := "res://assets/art/sky/range_%s_light.png"
@@ -257,10 +260,12 @@ func apply() -> void:
 	RenderingServer.global_shader_parameter_set(&"sun_glint", _glint)
 	var day_exposure := lerpf(exposure_low_sun, exposure_high_sun, shaft_strength(time_of_day))
 	env.tonemap_exposure = lerpf(day_exposure, exposure_night, night)
+	# A key of the hour may take more or less of its light from the sky than the land does.
+	var from_sky := float(values.get("sky_light", _sky_light))
 	env.ambient_light_source = (
-		Environment.AMBIENT_SOURCE_SKY if _sky_light > 0.0 else Environment.AMBIENT_SOURCE_COLOR
+		Environment.AMBIENT_SOURCE_SKY if from_sky > 0.0 else Environment.AMBIENT_SOURCE_COLOR
 	)
-	env.ambient_light_sky_contribution = _sky_light
+	env.ambient_light_sky_contribution = from_sky
 	env.ambient_light_color = values["ambient_color"]
 	env.ambient_light_energy = (
 		float(values["ambient_energy"]) * lerpf(low_sun_fill, 1.0, shaft_strength(time_of_day))
@@ -274,6 +279,7 @@ func apply() -> void:
 	if _sun_scatter >= 0.0:
 		env.fog_sun_scatter = _sun_scatter
 	_apply_sky(env, values, night)
+	lit.emit()
 	_share_sky()
 	if _grade != null:
 		_grade.apply(env, 1.0 - night)
@@ -648,6 +654,10 @@ func _apply_sky(env: Environment, values: Dictionary, night: float) -> void:
 	StorybookAtmosphere.apply_sky(env.sky, sky_preset(values))
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("night_amount", night)
 	(env.sky.sky_material as ShaderMaterial).set_shader_parameter("haze_color", values["fog_color"])
+	# With a low sun the horizon may have two colours, about the sun and away from it.
+	var paint := env.sky.sky_material as ShaderMaterial
+	paint.set_shader_parameter("far_side", float(values.get("far_side", 0.0)))
+	paint.set_shader_parameter("far_side_color", values.get("far_side_color", values["fog_color"]))
 	shape_sky(env.sky.sky_material as ShaderMaterial, _cycle)
 
 

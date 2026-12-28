@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 CARTELLA = Path(__file__).resolve().parents[3] / "assets/art/environments/narrows_porto"
 SIMILI = {"calce": "interni/intonaco_calce", "assi": "interni/legno_calpestato", "tavole": "legno", "vernice": "legno", "corteccia": "interni/corteccia", "testa": "interni/testa_ceppo", "vimini": "corda"}
 LARGA = 1024
+CANDELA = 0.05  # quanto fa una candela rispetto al fuoco di un camino
 ALBA, TRAMONTO, LATITUDINE, INCLINAZIONE = 6.0, 19.0, 66.0, 23.4  # come DayNightCycle e porto_luci.json
 ORE_SOLE = (9.8, 10.9, 12.0, 13.0, 14.1, 15.2)
 
@@ -124,22 +125,46 @@ def spiana(luce, dove, normali, raggio=0.16, vicini=20):
     return (luce[chi] * peso[..., None]).sum(1) / peso.sum(1, keepdims=True)
 
 
+def spiana_pareti(luce, dove, normali, raggio=0.6, vicini=64, rada=0.075):
+    """Dove la maglia è rada (intonaci) la grana supera la luce: media larga sul piano del muro. La differenza
+    si misura fra valori già mediati da vicino, o la grana si difenderebbe da sola."""
+    lontano, chi = cKDTree(dove).query(dove, vicini, distance_upper_bound=raggio, workers=-1)
+    qui = np.flatnonzero(np.isfinite(lontano[:, 6]) & (lontano[:, 6] > rada))
+    lontano, chi = lontano[qui], np.where(np.isfinite(lontano[qui]), chi[qui], 0)
+    piano = np.abs(((dove[chi] - dove[qui, None]) * normali[qui, None]).sum(2)) < 0.05
+    uguali = np.isfinite(lontano) * piano * np.clip((normali[chi] * normali[qui, None]).sum(2) * 5 - 4, 0, 1)
+    uguali[:, 0] = np.maximum(uguali[:, 0], 1e-3)
+    guida = luce.mean(1)
+    vicino = uguali * np.exp(-(lontano.clip(0, 9) / 0.22) ** 2)
+    guida[qui] = (guida[chi] * vicino).sum(1) / vicino.sum(1)
+    y = np.log(guida + 1.5e-3)
+    peso = uguali * np.exp(-(lontano.clip(0, 9) / (raggio * 0.6)) ** 2) * np.exp(-((y[chi] - y[qui, None]) / 0.7) ** 2)
+    luce = luce.copy()
+    luce[qui] = (luce[chi] * peso[..., None]).sum(1) / peso.sum(1, keepdims=True)
+    return luce
+
+
 def libere(dove, luci, dentro, vani, bordo=0.012):
     """Quali sonde vedono la stanza. Le teste delle assi entrano nei muri per non lasciare fessure: là fuori
     una sonda prende il cielo intero, e la sua luce colerebbe negli angoli della stanza."""
     a = np.array(dentro[0]) - bordo
     b = np.array(dentro[1]) + bordo
     ok = ((dove > a) & (dove < b)).all(1)
-    for x0, x1, z0, z1, filo in vani:
+    sud, ovest = [v for v in vani if len(v) == 5], [v[:5] for v in vani if len(v) > 5]
+    for x0, x1, z0, z1, filo in sud:
         ok |= (dove[:, 0] > x0 - 0.12) & (dove[:, 0] < x1 + 0.12) & (dove[:, 2] > z0 - 0.12) & (dove[:, 2] < z1 + 0.12) & (dove[:, 1] < dentro[0][1] + 0.05)
+    for y0, y1, z0, z1, filo in ovest:
+        ok |= (dove[:, 1] > y0 - 0.12) & (dove[:, 1] < y1 + 0.12) & (dove[:, 2] > z0 - 0.12) & (dove[:, 2] < z1 + 0.12) & (dove[:, 0] < dentro[0][0] + 0.05)
     # Dalle aperture non può arrivare più cielo di quanto sono grandi viste da lì: chi ne prende di più è
     # sull'orlo di un muro e guarda fuori (gli spigoli della cappa e le teste delle travi venivano bianchi).
     tetto = np.full(len(dove), 0.06)
-    for x0, x1, z0, z1, filo in vani:
-        verso = np.array(((x0 + x1) / 2, filo, (z0 + z1) / 2)) - dove
-        tetto += 1.8 * (x1 - x0) * (z1 - z0) / math.pi * np.abs(verso[:, 1]) / np.linalg.norm(verso, axis=1).clip(0.3) ** 3
+    for a, b, z0, z1, filo, *lato in vani:
+        verso = np.array((filo, (a + b) / 2, (z0 + z1) / 2) if lato else ((a + b) / 2, filo, (z0 + z1) / 2)) - dove
+        tetto += 1.8 * (b - a) * (z1 - z0) / math.pi * np.abs(verso[:, 0 if lato else 1]) / np.linalg.norm(verso, axis=1).clip(0.3) ** 3
     vicino = np.zeros(len(dove), bool)  # nella luce delle aperture il cielo può essere pieno davvero
-    for x0, x1, z0, z1, filo in vani:
+    for y0, y1, z0, z1, filo in ovest:
+        vicino |= (dove[:, 1] > y0 - 0.35) & (dove[:, 1] < y1 + 0.35) & (dove[:, 2] > z0 - 0.35) & (dove[:, 2] < z1 + 0.35) & (dove[:, 0] < dentro[0][0] + 0.8)
+    for x0, x1, z0, z1, filo in sud:
         vicino |= (dove[:, 0] > x0 - 0.35) & (dove[:, 0] < x1 + 0.35) & (dove[:, 2] > z0 - 0.35) & (dove[:, 2] < z1 + 0.35) & (dove[:, 1] < dentro[0][1] + 0.8)
     return ok & (luci[0].mean(1) < np.where(vicino, 9, tetto)) & (sum(v.mean(1) for v in luci) > 1e-4)
 
@@ -172,6 +197,14 @@ def riempi(luce, dove, normali, archi, ok, vicini=6):
     return luce
 
 
+def spegni_lucciole(luce, dove, normali, vicini=14, troppo=1.3):
+    """Una sonda molto più chiara di tutte quelle intorno non è luce, è un raggio fortunato: in un muro largo resta una macchia."""
+    _, chi = cKDTree(np.c_[dove, normali * 0.2]).query(np.c_[dove, normali * 0.2], vicini, workers=-1)
+    chiara = luce.mean(1)
+    tetto = np.sort(chiara[chi], 1)[:, -3] * troppo + 1e-4  # le nascoste accanto sono buie: contano le più chiare
+    return luce * np.minimum(1, tetto / np.maximum(chiara, 1e-9))[:, None]
+
+
 def finisci(grezze, dove, normali, archi, dentro, vani, coperte=None):
     """Dalle luci appena calcolate agli strati puliti: via le sonde murate, via la grana."""
     ok = libere(dove, grezze, dentro, vani)
@@ -180,7 +213,8 @@ def finisci(grezze, dove, normali, archi, dentro, vani, coperte=None):
     print("sonde murate", int((~ok).sum()), "su", len(ok), flush=True)
     pulite = []
     for v in grezze:
-        v = liscia_grana(riempi(v, dove, normali, archi, ok), dove, normali, archi)
+        v = liscia_grana(spegni_lucciole(riempi(v, dove, normali, archi, ok), dove, normali), dove, normali, archi)
+        v = spiana_pareti(spiana_pareti(v, dove, normali), dove, normali)
         pulite.append(spiana(spiana(v, dove, normali), dove, normali))
     return pulite
 
@@ -202,7 +236,7 @@ def trapianta(prima, versi, dove, normali, lontano=0.05, quante=0.05):
     return chi
 
 
-def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256, coperte=None):
+def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256, coperte=None, candele=()):
     s = bpy.context.scene
     for m in bpy.data.materials:
         vesti(m)
@@ -259,11 +293,13 @@ def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256, coperte=None):
     s.world = bpy.data.worlds.new("cielo")
     s.world.use_nodes = True
     cielo = s.world.node_tree.nodes["Background"]
-    for x0, x1, z0, z1, filo in vani:  # portali: il cielo si cerca dove può entrare
+    for x0, x1, z0, z1, filo, *lato in vani:  # portali: il cielo si cerca dove può entrare
         l = bpy.data.lights.new("portale", "AREA")
         l.shape, l.size, l.size_y, l.cycles.is_portal = "RECTANGLE", x1 - x0, z1 - z0, True
         p = bpy.data.objects.new("portale", l)
         p.location, p.rotation_euler = ((x0 + x1) / 2, filo, (z0 + z1) / 2), (math.radians(90), 0, math.radians(180))
+        if lato:  # a ponente x0 e x1 corrono lungo y
+            p.location, p.rotation_euler = (filo, (x0 + x1) / 2, (z0 + z1) / 2), (math.radians(90), 0, math.radians(90))
         s.collection.objects.link(p)
     lume = bpy.data.objects.new("lume", bpy.data.lights.new("lume", "POINT"))
     lume.location, lume.data.shadow_soft_size = fuoco, 0.08
@@ -288,6 +324,14 @@ def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256, coperte=None):
         return v
 
     strati = [strato("cielo", 1.0, 0, 0, True), strato("fuoco", 0, 4 * math.pi ** 2, 0, False)]
+    if candele:  # le candele non hanno una luce nel gioco: anche quella diretta sta nello strato del fuoco
+        for q in candele:
+            l = bpy.data.objects.new("candela", bpy.data.lights.new("candela", "POINT"))
+            l.location, l.data.shadow_soft_size, l.data.energy = q, 0.02, CANDELA * 4 * math.pi ** 2
+            s.collection.objects.link(l)
+        strati[1] += strato("candele", 0, 0, 0, True)
+        for l in [l for l in bpy.data.objects if l.name.startswith("candela")]:
+            bpy.data.objects.remove(l)
     for ora in ORE_SOLE:
         sole.rotation_euler = (-verso_sole(ora)).to_track_quat("-Z", "Y").to_euler()
         strati.append(strato(f"sole {ora}", 0, 0, math.pi, False))
@@ -313,13 +357,23 @@ def scrivi(fila, uscita):
     foglio.save_render(str(uscita))
 
 
+def con_i_fondi(coperte, fondi):
+    """Il fondo dei giunti sta sotto le lastre: le sue sonde sono al buio e i giunti verrebbero neri. Prende la luce delle lastre accanto."""
+    def tutte(p):
+        ok = coperte(p) if coperte else np.zeros(len(p), bool)
+        for z in fondi:
+            ok |= np.abs(p[:, 2] - z - 0.004) < 2e-4
+        return ok
+    return tutte
+
+
 if __name__ == "__main__":
     nome, cartella = sys.argv[1], Path(sys.argv[2])
     stanza = importlib.import_module(nome)
     oggetti = stanza.costruisci()
     fuori = stanza.fuori()
     cuoci(oggetti, stanza.VANI, stanza.DENTRO, stanza.LUME, cartella / f"{nome}_luce.exr", int(sys.argv[3]) if len(sys.argv) > 3 else 256,
-          getattr(stanza, "coperte", None))
+          con_i_fondi(getattr(stanza, "coperte", None), getattr(stanza, "FONDI", ())), getattr(stanza, "CANDELE", ()))
     bpy.ops.object.select_all(action="DESELECT")
     for o in oggetti:
         o.select_set(True)

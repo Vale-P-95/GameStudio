@@ -1,0 +1,10 @@
+{
+	"nota": "Le condizioni della prova. Il cielo vero e' una foto a 360 gradi di Poly Haven (CC0). `ora`: ora del gioco con la stessa luce; `chiaro`: quanto e' luminosa la foto (chiaro medio all'orizzonte); `visibilita`: metri a cui le cose spariscono, solo per la foschia; `gira`: gradi in piu' di rotazione della foto dove non c'e' un sole da allineare. `gioco`: che cosa si chiede al gioco di oggi: `coperto` e `pioggia` da 0 a 1 (Showers e RainWeather), `foschia` la densita' della nebbia. Sole e guadagno li calcola prepara.py",
+	"condizioni": [
+		{"nome": "Giorno", "cielo": "ingwe_beach_sunny", "ora": 13.0, "chiaro": 0.3, "gioco": {}},
+		{"nome": "Tramonto", "cielo": "jongersfontein_rocks_2", "ora": 18.4, "chiaro": 0.2, "gioco": {}},
+		{"nome": "Coperto", "cielo": "ivy_beach_high_tide", "ora": 13.0, "chiaro": 0.34, "sole": false, "gira": 137, "gioco": {"coperto": 0.7}},
+		{"nome": "Pioggia", "cielo": "castel_st_angelo_roof", "ora": 13.0, "chiaro": 0.22, "sole": false, "gira": 0, "gioco": {"coperto": 1.0, "pioggia": 1.0}},
+		{"nome": "Foschia", "cielo": "kloofendal_misty_morning", "ora": 13.0, "chiaro": 0.4, "sole": false, "gira": 0, "visibilita": 90, "gioco": {"coperto": 0.7, "foschia": 0.043}}
+	]
+}

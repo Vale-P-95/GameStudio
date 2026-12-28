@@ -5,6 +5,7 @@ class_name HarbourShore
 extends Node3D
 
 const SEAWEED := "alghe_l"
+const SAND := "spiaggia"
 ## Thin things that throw no shadow worth its price.
 const NO_SHADOW: Array[String] = ["alghe_l", "prato_", "spiaggia"]
 
@@ -58,9 +59,18 @@ func _ready() -> void:
 				_add_solid(body, trunk, Transform3D(Basis.IDENTITY, middle))
 
 
-## The sand of this shore, for the bed of the sea to go on with.
+## The sand this shore is built with, which knows where the gravel lies.
 func sand() -> ShaderMaterial:
-	return load(TideCorner.MATERIALS % "spiaggia") as ShaderMaterial
+	return load(TideCorner.MATERIALS % SAND) as ShaderMaterial
+
+
+## Lays another sand on the beach, the one the bed of the sea goes on with.
+func wear_sand(other: Material) -> void:
+	for drawn: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		for i in drawn.mesh.get_surface_count():
+			var worn := drawn.mesh.surface_get_material(i)
+			if worn != null and worn.resource_name == SAND:
+				drawn.set_surface_override_material(i, other)
 
 
 ## True if a rock at `at` is where she can touch it.
