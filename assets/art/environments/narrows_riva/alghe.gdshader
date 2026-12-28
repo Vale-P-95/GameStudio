@@ -9,6 +9,8 @@ void fragment() {
 	vec4 c = texture(colore, UV, -0.9);
 	vec3 t = texture(normali, UV, -0.5).xyz;
 	vec2 n = (t.xy * 2.0 - 1.0) * 1.2;
+	bool rossa = UV.x > 0.813; // l'alga rossa e' la piu' lucida: pare laccata, con la lamina liscia
+	n *= rossa ? 0.45 : 1.0;
 	NORMAL = normalize(TANGENT * n.x + BINORMAL * n.y + NORMAL);
 	// da lontano il ritaglio si assottiglia: si compensa con il livello di mipmap
 	vec2 px = UV * vec2(textureSize(colore, 0));
@@ -17,9 +19,14 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 	float fondo = mix(0.35, 1.0, smoothstep(0.0, 0.45, COLOR.g)); // vicino all'attacco le altre fronde fanno ombra
 	ALBEDO = c.rgb * COLOR.r * fondo;
-	ROUGHNESS = mix(0.75, 0.44, bagnate);
-	SPECULAR = 0.28;
-	BACKLIGHT = c.rgb * t.z * 0.28 * fondo;
+	ROUGHNESS = min(mix(0.75, 0.30, bagnate) + liv * 0.07, 0.8); // da lontano mille lampi diventano un velo
+	SPECULAR = 0.30 * fondo;
+	if (rossa) {
+		ROUGHNESS -= 0.10;
+		SPECULAR = 0.22 * fondo;
+		ALBEDO *= 0.72;
+	}
+	BACKLIGHT = c.rgb * t.z * 0.50 * fondo;
 	AO = fondo;
 	AO_LIGHT_AFFECT = 0.4;
 }

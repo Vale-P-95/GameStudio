@@ -176,17 +176,17 @@ def suolo(x, y):
     d = vicino_masso.query((x, y))[0]
     h += (0.045 * math.exp(-(d / 0.22) ** 2) + 0.010 * rumore(x, y, 5, 71) * math.exp(-d / 0.4)) * (1 - dentro)
     h += 0.05 * math.exp(-((y + 0.05) / 0.28) ** 2) * (0.6 + rumore(x, 0, 1.3, 81))
-    bagnato = 0.25 + 0.55 * dentro
+    bagnato = 0.22 + 0.50 * dentro
     r = dalla_linea(x, y, RIGAGNOLO) + 0.05 * rumore(x, y, 4, 91)
     h -= 0.055 * math.exp(-(r / 0.13) ** 2)
-    bagnato = max(bagnato, math.exp(-(r / 0.30) ** 2))
+    bagnato = max(bagnato, 0.93 * math.exp(-(r / (0.42 + 0.16 * rumore(x, y, 1.7, 93) + 0.10 * sfuma(-y, 1.0, 3.0))) ** 2))
     for p in POZZE:
         t = in_pozza(x, y, p)
         quota = 0.05 if p is POZZE[2] else -0.035
         h = h * (1 - sfuma(t, -0.75, -0.05)) + (quota + 0.022 * sfuma(-t, 0.0, 0.25) + (h - quota) * 0.18) * sfuma(t, -0.75, -0.05)
         if t > -0.02:
             h -= p[4] * sfuma(t, -0.02, 0.42) * (0.8 + 0.5 * rumore(x, y, 2.6, 101))
-        bagnato = max(bagnato, sfuma(t, -0.65, -0.05))
+        bagnato = max(bagnato, 0.97 * sfuma(t + 0.12 * rumore(x, y, 2.3, 111), -0.95, -0.12))
     return h, dentro, bagnato, max(math.exp(-d / 0.30), math.exp(y / 0.40), 0.9 * sfuma(max(in_pozza(x, y, p) for p in POZZE), 0.0, 0.3)), sfuma(max(in_pozza(x, y, p) for p in POZZE), -0.08, 0.06)
 
 
@@ -236,7 +236,7 @@ class Foglie:
     def __init__(self):
         self.v, self.f, self.uv, self.c, self.n = [], [], [], [], []
 
-    def striscia(self, assi, larga, box, fase, tono, colonne=2, cresta=0.12, storta=0.0):
+    def striscia(self, assi, larga, box, fase, tono, colonne=2, cresta=0.12, storta=0.0, riccio=0.0):
         """assi: elenco di (punto, normale, lato, t)."""
         base = len(self.v)
         for p, n, l, t in assi:
@@ -245,8 +245,8 @@ class Foglie:
                 w = larga * 0.5 * s
                 a = storta * math.sin(t * 5 + fase * 6.28)
                 lato = l * math.cos(a) + n * math.sin(a)
-                self.v.append(p + lato * w + n * (larga * cresta * (1 - s * s)))
-                self.n.append((n + lato * s * 0.35).normalized())
+                self.v.append(p + lato * w + n * larga * (cresta * (1 - s * s) + riccio * s * math.sin(t * 11 + fase * 6.28 + s * 1.3)))
+                self.n.append((n + lato * s * 0.35 + l.cross(n) * riccio * 2.2 * s * math.cos(t * 11 + fase * 6.28 + s * 1.3)).normalized())
                 self.c.append((tono, t, fase, 1.0))
                 self.uv.append(((box[0] + (box[2] - box[0]) * k / colonne) / 4096, 1 - (box[1] + (box[3] - box[1]) * t) / 2048))
         for j in range(len(assi) - 1):
@@ -298,22 +298,22 @@ def cade(p, n, verso, lungo, passi, strato, rigida=0.35, vaga=0.10):
     return assi
 
 
-FUCO = [(i * 427 + 6, 0, i * 427 + 421, 2048) for i in range(6)]
-ULVA = [(2562 + i * 192 + 4, 0, 2562 + i * 192 + 188, 2048) for i in range(4)]
+FUCO = [((i % 4) * 640 + 5, (i // 4) * 1024, (i % 4) * 640 + 635, (i // 4) * 1024 + 1020) for i in range(8)]
+ULVA = [(2566 + (i % 2) * 384, (i // 2) * 1024, 2942 + (i % 2) * 384, (i // 2) * 1024 + 1020) for i in range(4)]
 ROSSA = [(3338, i * 682 + 2, 4092, i * 682 + 678) for i in range(3)]
 CELLA = 3.0  # le alghe stanno in pezzi larghi 3 m: ognuno cambia livello alla sua distanza
 LIVELLI = [{} for _ in range(3)]
 conta = {"fuco": 0, "ulva": 0, "rossa": 0}
 
 
-def posa(assi, larga, box, fase, tono, tieni, cresta=0.12, storta=0.0):
+def posa(assi, larga, box, fase, tono, tieni, cresta=0.12, storta=0.0, colonne=2, riccio=0.0):
     """Livello 0 intero; il livello 1 dimezza i tratti; il 2 tiene metà delle fronde, più larghe."""
     posto = int((assi[0][0].x - X0) // CELLA)
     dove = [l.setdefault(posto, Foglie()) for l in LIVELLI]
-    dove[0].striscia(assi, larga, box, fase, tono, 2, cresta, storta)
-    dove[1].striscia(assi[::2] if len(assi) % 2 else assi[::2] + assi[-1:], larga, box, fase, tono, 1, cresta, storta)
+    dove[0].striscia(assi, larga, box, fase, tono, colonne, cresta, storta, riccio)
+    dove[1].striscia(assi[::2] if len(assi) % 2 else assi[::2] + assi[-1:], larga, box, fase, tono, 1, cresta, storta, 0)
     if tieni:
-        dove[2].striscia([assi[0], assi[len(assi) // 2], assi[-1]], larga * 1.55, box, fase, tono, 1, cresta, 0)
+        dove[2].striscia([assi[0], assi[len(assi) // 2], assi[-1]], larga * 1.35, box, fase, tono, 1, cresta, 0)
 
 
 def ciuffo_fuco(p, n, quante, raggio, lungo, apri=0.7):
@@ -321,13 +321,13 @@ def ciuffo_fuco(p, n, quante, raggio, lungo, apri=0.7):
     giu = (GIU - n * GIU.dot(n))
     giu = giu.normalized() if giu.length > 0.2 else Vector((caso.normal(), caso.normal(), 0)).normalized()
     lato = giu.cross(n).normalized()
-    for i in range(quante):
-        q = p + lato * caso.normal(0, raggio * 1.35) + giu * caso.normal(0, raggio * 0.8)
+    for i in range(max(int(quante * 0.95), 4)):  # dallo stesso attacco si aprono da ogni parte, anche in su, poi ricadono
+        q = p + lato * caso.normal(0, raggio * 1.1) + giu * caso.normal(0, raggio * 0.6)
         a, m, _, _ = BVH.find_nearest(q + n * 0.02)
-        verso = giu * 0.8 + lato * caso.normal(0, apri * 0.6) + m * caso.uniform(0.15, 0.6)
-        l = lungo * caso.uniform(0.55, 1.15)
+        verso = giu * caso.uniform(-0.45, 0.8) + lato * caso.normal(0, apri * 1.5) + m * caso.uniform(0.35, 0.9)
+        l = lungo * caso.uniform(0.60, 0.95)
         assi = cade(a + m * 0.003, m, verso, l, 9, i / quante * 3.0 + caso.uniform(0, 0.8))
-        posa(assi, l * caso.uniform(0.27, 0.36), FUCO[int(caso.integers(6))], caso.random(), caso.uniform(0.65, 1.25), i % 2 == 0, 0.14, 0.35)
+        posa(assi, l * caso.uniform(0.52, 0.66), FUCO[int(caso.integers(8))], caso.random(), caso.uniform(0.65, 1.25), i % 3 != 2, 0.10, 0.25, 3, 0.05)
         conta["fuco"] += 1
 
 
@@ -367,17 +367,17 @@ for _ in range(170):
     x, y = caso.uniform(12.2, 17.2), caso.uniform(-6.2, -1.7)
     h, dentro, *_ = suolo(x, y)
     if dentro > 0.8 and all(in_pozza(x, y, p) < -0.1 for p in POZZE) and rumore(x, y, 0.8, 7) > -0.15:
-        for _ in range(int(caso.integers(7, 15))):
+        for _ in range(int(caso.integers(5, 10))):
             q = Vector((x + caso.normal(0, 0.05), y + caso.normal(0, 0.05), h + 0.004)); a = caso.normal(-1.1, 0.55)
-            assi = cade(q, (0, 0, 1), (math.cos(a), math.sin(a), 0.12), caso.uniform(0.28, 0.5), 8, caso.uniform(0, 2), 0.8)
-            posa(assi, 0.13, FUCO[int(caso.integers(6))], caso.random(), caso.uniform(0.7, 1.15), caso.random() < 0.5, 0.10, 0.25)
+            assi = cade(q, (0, 0, 1), (math.cos(a), math.sin(a), 0.12), (lun := caso.uniform(0.24, 0.40)), 8, caso.uniform(0, 2), 0.8)
+            posa(assi, lun * 0.58, FUCO[int(caso.integers(8))], caso.random(), caso.uniform(0.7, 1.15), caso.random() < 0.6, 0.10, 0.25, 3, 0.05)
             conta["fuco"] += 1
 # 4. ulva: solo dove scorre l'acqua dolce dello scolo, appesa sotto la bocca e distesa lungo il rigagnolo
-for i in range(46):
-    x, z = sx + caso.normal(0, 0.12), caso.uniform(0.16, 0.80)
+for i in range(40):
+    x, z = sx + caso.normal(0, 0.13), caso.uniform(0.16, 0.80)
     a, m, _, _ = BVH.find_nearest(Vector((x, -0.3, z)))
-    l = caso.uniform(0.22, 0.45)
-    posa(cade(a, m, (caso.normal(0, 0.12), -0.15, -1), l, 9, i / 46 * 1.8, 0.1, 0.05), 0.075, ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.7, 1.2), i % 2 == 0, 0.10, 0.2)
+    l = caso.uniform(0.16, 0.32)
+    posa(cade(a, m, (caso.normal(0, 0.12), -0.15, -1), l, 9, i / 46 * 1.8, 0.1, 0.05), l * 0.40, ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.7, 1.2), i % 3 != 2, 0.10, 0.2, 4, 0.13)
     conta["ulva"] += 1
 lung = [math.dist(a, b) for a, b in zip(RIGAGNOLO[:-1], RIGAGNOLO[1:])]
 for i in range(300):
@@ -389,9 +389,10 @@ for i in range(300):
     d = (b - a) / lung[k]
     q = a + d * t + np.array([-d[1], d[0]]) * caso.normal(0, 0.07 + 0.05 * (k == 0))
     h = suolo(*q)[0]
-    ang = math.atan2(d[1], d[0]) + caso.normal(0, 0.16)
-    posa(cade((*q, h + 0.003), (0, 0, 1), (math.cos(ang), math.sin(ang), 0.05), caso.uniform(0.34, 0.62), 9, caso.uniform(0, 1.0), 0.95, 0.03), caso.uniform(0.04, 0.07),
-         ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.65, 1.2), i % 2 == 0, 0.05, 0.12)
+    ang = math.atan2(d[1], d[0]) + caso.normal(0, 0.38)
+    l = caso.uniform(0.16, 0.30)
+    posa(cade((*q, h + 0.003), (0, 0, 1), (math.cos(ang), math.sin(ang), 0.05), l, 8, caso.uniform(0, 1.6), 0.95, 0.05), l * 0.42,
+         ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.65, 1.2), i % 3 != 2, 0.06, 0.15, 4, 0.12)
     conta["ulva"] += 1
 # 5. alga rossa: orla le pozze, metà nell'acqua
 for k, p in enumerate(POZZE):
@@ -402,20 +403,20 @@ for k, p in enumerate(POZZE):
             r = next((r for r in np.arange(1.35, 0.4, -0.02) if in_pozza(a + math.cos(giro) * ra * r, b + math.sin(giro) * rb * r, p) > 0.03), 0.9) * caso.uniform(0.88, 1.02)
             cx, cy = a + math.cos(giro) * ra * r, b + math.sin(giro) * rb * r
             grande = caso.uniform(0.7, 1.35) * (0.8 if k else 1.0)
-            for j in range(int(17 * grande)):
-                ang, su = j * 2.4 + caso.normal(0, 0.3), caso.uniform(0.25, 1.5)
+            for j in range(int(13 * grande)):
+                ang, su = j * 2.4 + caso.normal(0, 0.7), caso.uniform(0.05, 1.8)
                 x, y = cx + math.cos(ang) * 0.022, cy + math.sin(ang) * 0.022
                 verso = Vector((math.cos(ang), math.sin(ang), su)).normalized()
-                l = caso.uniform(0.085, 0.150) * grande
+                l = caso.uniform(0.060, 0.160) * grande
                 lato = Vector((-math.sin(ang), math.cos(ang), 0)); lato.rotate(Matrix.Rotation(caso.normal(0, 0.5), 3, verso))
                 n = lato.cross(verso).normalized()
                 n = n if n.z > 0 else -n
                 assi, q, d = [], Vector((x, y, suolo(x, y)[0] - 0.006)), verso.copy()
                 for i in range(5):
                     assi.append([q.copy(), n.copy(), lato, i / 4])
-                    d = (d + GIU * 0.20 + n * caso.normal(0, 0.10)).normalized(); q = q + d * l / 4
+                    d = (d + GIU * 0.20 + n * caso.normal(0, 0.24) + lato * caso.normal(0, 0.16)).normalized(); q = q + d * l / 4
                     q.z = max(q.z, suolo(q.x, q.y)[0] + 0.004)
-                posa(assi, l * 1.0, ROSSA[int(caso.integers(3))], caso.random(), caso.uniform(0.55, 1.25), caso.random() < 0.5, 0.18, 0)
+                posa(assi, l * 1.05, ROSSA[int(caso.integers(3))], caso.random(), caso.uniform(0.55, 1.25), caso.random() < 0.6, 0.18, 0.2, 3, 0.09)
                 conta["rossa"] += 1
         giro += caso.uniform(0.07, 0.15) / ((ra + rb) / 2)
 for i, l in enumerate(LIVELLI):
@@ -464,6 +465,39 @@ for _ in range(5000):
         continue
     patella(a, m, 0.012 + 0.016 * caso.random() ** 1.4)
     n_pat += 1
+
+
+def conchiglia(p, n, r, cozza):
+    """Mezza valva posata sulla sabbia: cardio chiaro a ventaglio di coste, oppure cozza blu nera, liscia e allungata."""
+    n = Vector(n); a = n.orthogonal().normalized(); a.rotate(Matrix.Rotation(caso.uniform(0, 6.28), 3, n)); b = n.cross(a)
+    base, m, giri = len(v), 26, 5
+    tinta = np.array([0.030, 0.034, 0.055] if cozza else [(0.46, 0.38, 0.28), (0.50, 0.46, 0.40), (0.40, 0.27, 0.18)][int(caso.integers(3))]) * caso.uniform(0.7, 1.15)
+    for i in range(giri + 1):
+        q = i / giri
+        for j in range(m):
+            t = -1.25 + 2.5 * j / (m - 1)  # apertura del ventaglio dal becco
+            orlo = (math.cos(t * 0.95) ** 0.45) * (1.0 if cozza else 1.0 + (0.03 if j % 2 else -0.03) * q)
+            largo = 0.62 if cozza else 1.12
+            x_, y_ = math.cos(t) * orlo * q * 2 - 1, math.sin(t) * orlo * q * largo
+            z_ = (0.42 if cozza else 0.55) * math.sqrt(max(1 - q ** 2.4, 0)) * min(q * 2.6, 1) * math.cos(t * 0.8) + (0 if cozza else 0.02 * (j % 2) * q)
+            v.append(Vector(p) + (a * x_ + b * y_ + n * z_) * r - n * 0.001)
+            anelli = 0.82 + 0.18 * math.sin(q * 26 + r * 900)
+            cc.append(np.clip(tinta * anelli * (1 if cozza else (1.10 if j % 2 else 0.82)), 0, 1))
+    for i in range(giri):
+        for j in range(m - 1):
+            f.append((base + i * m + j, base + (i + 1) * m + j, base + (i + 1) * m + j + 1, base + i * m + j + 1))
+
+
+n_con = 0
+while n_con < 120:  # si raccolgono dove l'acqua le lascia: ai piedi delle pietre e sull'orlo delle pozze
+    x, y = caso.uniform(X0 + 0.2, X1 - 0.2), -caso.uniform(0.15, 6.5)
+    h, dentro, *_ = suolo(x, y)
+    vicino = max(math.exp(-vicino_masso.query((x, y))[0] / 0.25), math.exp(y / 0.3), 0.8 * max(sfuma(in_pozza(x, y, p), -0.7, -0.1) * (in_pozza(x, y, p) < 0) for p in POZZE))
+    if dentro > 0.3 or caso.random() > 0.04 + 0.8 * vicino * sfuma(rumore(x, y, 1.6, 121), -0.1, 0.4):
+        continue
+    n_ = Vector((suolo(x - 0.02, y)[0] - suolo(x + 0.02, y)[0], suolo(x, y - 0.02)[0] - suolo(x, y + 0.02)[0], 0.04)).normalized()
+    conchiglia((x, y, h), (n_ + Vector((caso.normal(0, 0.12), caso.normal(0, 0.12), 0))).normalized(), caso.uniform(0.009, 0.019) * (1.25 if n_con % 3 == 0 else 1), n_con % 3 == 0)
+    n_con += 1
 me = bpy.data.meshes.new("patelle"); me.from_pydata([tuple(q) for q in v], [], f)
 me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.c_[np.array(cc), np.ones(len(cc))].astype(np.float32).ravel())
 for p in me.polygons:
@@ -541,3 +575,47 @@ for o in S.objects:
 print({o.name: len(o.data.loop_triangles) for o in S.objects}, conta, n_pat, "patelle", flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(USCITA).with_suffix(".blend")))
 bpy.ops.export_scene.gltf(filepath=USCITA, export_format="GLB", export_yup=True, export_materials="EXPORT", export_image_format="NONE", export_vertex_color="ACTIVE", export_tangents=False)
+
+# ------------------------------------------------------------------ piante nelle fughe del muro, sopra la fascia nera
+xs, zs = np.arange(X0 + 0.15, X1 - 0.15, 0.02), np.arange(1.20, Z - 0.42, 0.015)
+fondo_muro = np.array([[(BVH.ray_cast(Vector((x, -1.5, z)), Vector((0, 1, 0)))[0] or Vector((0, -9, 0))).y for x in xs] for z in zs])
+vicini = np.array([[np.median(fondo_muro[max(j - 8, 0):j + 9, max(i - 8, 0):i + 9]) for i in range(len(xs))] for j in range(len(zs))])
+fuga = [(j, i) for j, i in zip(*np.where(fondo_muro - vicini > 0.014))]
+piantate = []
+
+
+def pianta_qui(specie, quante, z0, z1, distanza, seme, x0=X0, x1=X1):
+    """Sceglie fughe vere, a gruppi e mai in fila; le forme a, b, c si alternano."""
+    fatte = 0
+    for _ in range(6000):
+        if fatte >= quante:
+            break
+        j, i = fuga[int(caso.integers(len(fuga)))]
+        x_, z_ = xs[i], zs[j]
+        if not (z0 < z_ < z1 and x0 < x_ < x1) or rumore(x_, z_, 0.55, seme) < 0.02 or abs(x_ - sx) < 0.3 and z_ < sz + 0.4:
+            continue
+        if any(math.hypot(x_ - p[1], z_ - p[2]) < distanza * (1 if p[0].split("_")[0] == specie else 0.55) for p in piantate):
+            continue
+        piana = all(fondo_muro[j, q] - vicini[j, q] > 0.008 for q in (max(i - 5, 0), min(i + 5, len(xs) - 1)))
+        forma = "abc"[int(caso.choice(3, p=(0.4, 0.3, 0.3)))]
+        if specie == "muschio" and not piana:  # le file lunghe solo nelle fughe orizzontali
+            forma = "c"
+        piantate.append((f"{specie}_{forma}", x_, z_, float(min(fondo_muro[j, i], vicini[j, i] + 0.012)), caso.uniform(0.8, 1.2), caso.normal(0, 0.30)))
+        fatte += 1
+
+
+pianta_qui("finocchio", 7, 1.45, 3.2, 0.60, 201)
+pianta_qui("armeria", 12, 1.60, 9.0, 0.34, 202)
+pianta_qui("felce", 5, 1.25, 1.75, 0.35, 203, sx - 1.6, sx + 1.4)
+pianta_qui("muschio", 26, 1.40, 9.0, 0.22, 204)
+giri = []
+for nome, x_, z_, y_, scala, gira in piantate:  # da Blender (z in alto) a Godot (y in alto)
+    co, se = math.cos(gira) * scala, math.sin(gira) * scala
+    giri.append(f"Transform3D({co:.4f}, 0, {se:.4f}, 0, {scala:.4f}, 0, {-se:.4f}, 0, {co:.4f}, {x_:.3f}, {z_:.3f}, {-(y_ - 0.004):.3f})")
+print("piante", [(p[0], round(p[1], 2), round(p[2], 2)) for p in piantate], flush=True)
+if len(sys.argv) > 3:
+    Path(sys.argv[3]).write_text('[gd_resource type="Resource" script_class="ShorePlanting" format=3]\n\n'
+                                 '[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_planting.gd" id="1_planting"]\n\n[resource]\n'
+                                 'script = ExtResource("1_planting")\n'
+                                 "kinds = PackedStringArray(" + ", ".join(f'"{p[0]}"' for p in piantate) + ")\n"
+                                 "places = Array[Transform3D]([" + ", ".join(giri) + "])\n")

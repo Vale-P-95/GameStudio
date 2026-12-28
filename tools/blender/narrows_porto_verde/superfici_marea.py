@@ -290,7 +290,7 @@ def biforca(F, r, radice, larghi, alto, livelli, bolle=0.0, gonfie=0.0, onda=0.1
 
 
 def alghe():
-    """Sei fronde di fuco, quattro nastri di ulva, tre ventagli di alga rossa. Foglio 4096 x 2048, 0,27 mm per pixel."""
+    """Otto fronde di fuco, quattro ciuffi di ulva, tre ventagli di alga rossa. Foglio 4096 x 2048, 0,3 mm per pixel."""
     L, H = 4096, 2048
     colore, alfa = np.zeros((H, L, 3), np.float32), np.zeros((H, L), np.float32)
     quota, passa = np.zeros((H, L), np.float32), np.zeros((H, L), np.float32)
@@ -303,7 +303,7 @@ def alghe():
         z = np.s_[y0:y1, x0:x1]
         cop = np.clip(0.5 - F.fuori, 0, 1)
         c, h, p = dipingi(F, fine[z], media[z], larga[z], lunga[z])
-        ombra = 1 - 0.45 * np.clip(1 - F.fuori / 9, 0, 1) * (cop < 1)  # la fronda sotto si scurisce accanto a quella sopra
+        ombra = 1 - 0.55 * np.clip(1 - F.fuori / 12, 0, 1) * (cop < 1)  # la lamina sotto si scurisce accanto a quella sopra
         q = cop[..., None]
         colore[z] = colore[z] * ombra[..., None] * (1 - q) + c * q
         quota[z] = np.where(cop > 0.5, quota[z] * 0.35 + h, quota[z])
@@ -311,65 +311,67 @@ def alghe():
         alfa[z] = np.maximum(alfa[z], cop)
 
     def fuco(F, fi, me, la, lu):
+        """Lamina piatta con la nervatura in mezzo, vescichette a coppie, punte ambra."""
         s = np.clip(F.s, 0, 1)
-        costa = np.exp(-(s * F.r / 4.2) ** 2) * np.clip(1.15 - F.t, 0.15, 1)
-        punta = sfuma(F.t + (la - 0.5) * 0.10 + (me - 0.5) * 0.06, 0.50, 1.12)
-        orlo = sfuma(s, 0.70, 1.0)
-        m = np.clip(0.80 * punta + 0.30 * orlo * (0.3 + punta) - 0.30 * costa, 0, 1)[..., None]
-        c = np.array([0.034, 0.027, 0.012]) * (1 - m) + np.array([0.108, 0.070, 0.015]) * m
+        costa = np.exp(-(s * F.r / 5.5) ** 2) * np.clip(1.2 - F.t, 0.25, 1)
+        punta = sfuma(F.t + (la - 0.5) * 0.16 + (me - 0.5) * 0.08, 0.55, 1.15)
+        orlo = sfuma(s, 0.75, 1.0)
+        m = np.clip(0.75 * punta + 0.22 * orlo * (0.2 + punta) - 0.20 * costa, 0, 1)[..., None]
+        c = np.array([0.026, 0.0225, 0.0105]) * (1 - m) + np.array([0.105, 0.070, 0.017]) * m
         g = F.gonfio[..., None]
-        c = c * (1 - g * 0.75) + np.array([0.120, 0.088, 0.030]) * g * 0.75
-        c = c * (0.80 + 0.22 * me + 0.18 * la + 0.45 * lu)[..., None]
-        fori = (fi > 0.965)[..., None] * (1 - g)  # criptostomi: puntini chiari sulla lamina
-        c = c + fori * 0.035
-        h = 6 * np.sqrt(np.clip(1 - s ** 5, 0, 1)) + 5.5 * costa + F.quota + 3.5 * (me - 0.5) + 2.4 * lu + g[..., 0] * 1.6 * fi
-        return c, h, np.clip(0.75 - 0.55 * costa - 0.35 * g[..., 0], 0, 1)
+        c = c * (1 - g * 0.6) + np.array([0.085, 0.066, 0.026]) * g * 0.6
+        c = c * ((0.86 + 0.20 * me + 0.22 * la + 0.16 * lu) * (1 - 0.35 * np.exp(-(s * F.r / 3.2) ** 2)))[..., None]
+        c = c + (fi > 0.972)[..., None] * (1 - g) * 0.022  # criptostomi: puntini chiari sulla lamina
+        h = 5 * np.sqrt(np.clip(1 - s ** 6, 0, 1)) + 7.5 * costa + F.quota + 5.0 * (me - 0.5) + 0.8 * lu
+        return c, h, np.clip(0.34 - 0.30 * costa - 0.15 * g[..., 0], 0, 1)
 
     def rossa(F, fi, me, la, lu):
         s = np.clip(F.s, 0, 1)
-        m = np.clip(F.t * 0.9 + 0.35 * sfuma(s, 0.5, 1) - 0.25 + (la - 0.5) * 0.5, 0, 1)[..., None]
-        c = np.array([0.046, 0.009, 0.012]) * (1 - m) + np.array([0.150, 0.026, 0.028]) * m
-        return c * (0.70 + 0.35 * me + 0.25 * la + 0.4 * lu)[..., None], 6 * np.sqrt(np.clip(1 - s ** 4, 0, 1)) + 2.5 * lu + 2 * me, 0.8 * np.ones_like(s)
+        m = np.clip(F.t * 0.9 + 0.40 * sfuma(s, 0.6, 1) - 0.30 + (la - 0.5) * 0.6, 0, 1)[..., None]
+        c = np.array([0.038, 0.0075, 0.0135]) * (1 - m) + np.array([0.108, 0.019, 0.026]) * m
+        h = 5 * np.sqrt(np.clip(1 - s ** 6, 0, 1)) + 6 * (me - 0.5) + 0.6 * lu
+        return c * (0.80 + 0.25 * me + 0.25 * la + 0.12 * lu)[..., None], h, 0.62 * np.ones_like(s)
 
-    for i in range(6):
+    def ulva(tinta):
+        def dipingi(F, fi, me, la, lu):
+            """Nastri larghi e sottili come carta velina: dove si piegano la luce passa meno."""
+            s = np.clip(F.s, 0, 1)
+            onda = np.sin(F.yy * 0.085 + 9 * la + 3.0 * s * np.sign(np.sin(F.xx * 0.05))) * sfuma(s, 0.15, 0.95)
+            pieghe = 0.5 + 0.5 * onda
+            c = tinta * (0.62 + 0.55 * pieghe + 0.30 * me + 0.10 * lu)[..., None] + np.array([0.030, 0.022, 0.0]) * sfuma(F.t, 0.6, 1.0)[..., None]
+            return c, 3 * np.sqrt(np.clip(1 - s ** 8, 0, 1)) + 8.0 * onda + 4 * (me - 0.5), np.clip(0.70 + 0.30 * pieghe, 0, 1)
+        return dipingi
+
+    for i in range(8):
         r = np.random.default_rng(40 + i)
-        F = Fronda((i * 427 + 6, 0, i * 427 + 421, H))
-        for sopra in range(2):  # due fronde dallo stesso piede, una sull'altra
-            if sopra:
-                F = Fronda(F.box)
-            biforca(F, r, (207 + r.normal(0, 5), 4), [15, 25, 28, 26, 22], (H - 14) * (0.985, 0.70)[sopra], 3 - sopra,
-                    (0.55, 0.35, 0, 0.6, 0.45, 0)[i], (0.5, 0.2, 0.6, 0.0, 0.7, 0.35)[i], onda=0.075, corti=0.28)
+        x0, y0 = (i % 4) * 640, (i // 4) * 1024
+        for sopra in range(2):  # due rami dallo stesso piede, uno sull'altro
+            F = Fronda((x0 + 5, y0, x0 + 635, y0 + 1020))
+            biforca(F, r, (315 + r.normal(0, 8), 3), [24, 24, 26, 25, 23, 20], 1006 * (0.985, 0.78)[sopra], 4 - (sopra and i % 2),
+                    (0.5, 0.35, 0.2, 0.55, 0.4, 0, 0.45, 0.3)[i], (0.5, 0.2, 0.7, 0.0, 0.8, 0.4, 0.3, 0.6)[i], onda=0.045, ventaglio=0.12, primo=0.45, corti=0.22)
             posa(F, fuco)
     for i in range(4):
         r = np.random.default_rng(60 + i)
-        x0 = 2566 + i * 192
-        for _ in range(26):  # filamenti a nastro, sottili e lucidi, dalla stessa radice
-            F = Fronda((x0, 0, x0 + 184, H))
-            q = np.array([92 + r.normal(0, 10), 3.0]); a = r.normal(0, 0.05); meta = r.uniform(26, 158)
-            lung = H * min(r.uniform(0.45, 0.985), 0.985); n = 46; punti = [q.copy()]
+        x0, y0 = 2562 + (i % 2) * 384, (i // 2) * 1024
+        for k in range(8):  # dal nastro piu' lungo, dietro, a quelli corti davanti
+            F = Fronda((x0 + 4, y0, x0 + 380, y0 + 1020))
+            q = np.array([188 + r.normal(0, 26), 3.0]); a = r.normal(0, 0.10); meta = 60 + 256 * ((k * 0.618 + r.uniform(0, 0.2)) % 1)
+            lung = 1010 * np.clip(1.02 - 0.075 * k + r.normal(0, 0.05), 0.35, 0.985); n = 40; punti = [q.copy()]
             for j in range(n):
-                a = a * 0.86 + r.normal(0, 0.055) + (meta - q[0]) / 184 * 0.05
+                a = a * 0.86 + r.normal(0, 0.11) + (meta - q[0]) / 376 * 0.16
                 q = q + np.array([math.sin(a), math.cos(a)]) * lung / n
-                q[0] = np.clip(q[0], 14, 170); q[1] = min(q[1], H - 6); punti.append(q.copy())
+                q[0] = np.clip(q[0], 40, 336); q[1] = min(q[1], 1000); punti.append(q.copy())
             t = np.linspace(0, 1, n + 1)
-            raggi = (2.6 + 8.5 * r.random() ** 1.6) * np.interp(t, [0, 0.15, 0.75, 1], [0.5, 1, 0.9, 0.3]) * (1 + 0.18 * np.interp(t * n, np.arange(n + 1), r.normal(0, 1, n + 1)))
-            F.ramo(np.array(punti), np.maximum(raggi, 1.2), 0, 1)
-            tinta = np.array([0.040, 0.088, 0.007]) * r.uniform(0.55, 1.35) + np.array([0.03, 0.012, 0]) * r.random()
-            z = np.s_[0:H, x0:x0 + 184]
-            cop = np.clip(0.5 - F.fuori, 0, 1); s = np.clip(F.s, 0, 1)
-            c = tinta * (0.72 + 0.35 * media[z] + 0.55 * lunga[z] + 0.25 * s ** 2)[..., None]
-            ombra = 1 - 0.38 * np.clip(1 - F.fuori / 5, 0, 1)
-            colore[z] = colore[z] * ombra[..., None] * (1 - cop[..., None]) + c * cop[..., None]
-            quota[z] = np.where(cop > 0.5, quota[z] * 0.3 + 5 * np.sqrt(np.clip(1 - s ** 3, 0, 1)) + 2.5 * lunga[z], quota[z])
-            passa[z] = 0.95; alfa[z] = np.maximum(alfa[z], cop)
+            mosso = np.interp(t * n, np.arange(0, n + 1, 2), r.normal(0, 1, n // 2 + 1))
+            raggi = r.uniform(24, 44) * np.interp(t, [0, 0.12, 0.4, 0.85, 1], [0.35, 0.7, 1, 0.95, 0.5]) * (1 + 0.24 * mosso)
+            F.ramo(np.array(punti), np.maximum(raggi, 5), 0, 1)
+            posa(F, ulva(np.array([0.040, 0.092, 0.006]) * r.uniform(0.55, 1.25) + np.array([0.028, 0.012, 0]) * r.random()))
     for i in range(3):
         r = np.random.default_rng(70 + i)
-        F = Fronda((3338, i * 682 + 2, 4092, i * 682 + 678))
         for sopra in range(2):
-            if sopra:
-                F = Fronda(F.box)
-            biforca(F, r, (377 + r.normal(0, 12), 4), [10, 14, 15, 13, 11, 8], 668 * (1, 0.72)[sopra], 5 - sopra, onda=0.10,
-                    ventaglio=0.42, primo=0.45, corti=0.08)
+            F = Fronda((3338, i * 682 + 2, 4092, i * 682 + 678))
+            biforca(F, r, (377 + r.normal(0, 12), 4), [17, 24, 31, 34, 31], 668 * (1, 0.72)[sopra], 4 - sopra, onda=0.10,
+                    ventaglio=0.46, primo=0.30, corti=0.28)
             posa(F, rossa)
 
     pieno = (alfa > 0.5).astype(np.float32)
@@ -380,7 +382,7 @@ def alghe():
         vuoto = (pieno < 0.5) & (s[..., 0] > 0.004)
         c[vuoto] = vicino[vuoto]; pieno = np.maximum(pieno, vuoto)
     salva("alghe_colore", np.dstack([np.clip(c, 0, 1) ** (1 / 2.2), alfa]))
-    n = normali(gaussian_filter(quota, (4.5, 0.9)), 0.42)  # più liscio per il lungo: niente gradini fra un tratto e l'altro
+    n = normali(gaussian_filter(quota, (2.6, 1.2)), 0.42)  # più liscio per il lungo: niente gradini fra un tratto e l'altro
     salva("alghe_normali", np.dstack([n[..., :2], passa]))
 
 

@@ -31,7 +31,7 @@ void fragment() {
 	vec3 sotto = textureLod(schermo, uv, 0.0).rgb;
 	vec3 luce = exp(-assorbe * cammino);
 	vec3 dentro = sotto * luce + torbido * (1.0 - luce) * 0.45;
-	float f = clamp(0.03 + 1.35 * pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 4.0), 0.0, 1.0);
+	float f = clamp(0.05 + 1.25 * pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0), 0.0, 1.0);
 	float riva = smoothstep(0.0, 0.035, spessore);
 	// riflesso: un raggio cammina sullo schermo finché trova una pietra; se non la trova resta il cielo della scena
 	vec3 r = reflect(-VIEW, n);
@@ -53,9 +53,10 @@ void fragment() {
 			break;
 		}
 	}
-	ALBEDO = vec3(0.0);
-	ROUGHNESS = 0.03;
-	SPECULAR = (1.0 - trovato) * riva;
+	// il cielo si specchia quanto dice f: come metallo, la riflessione vale esattamente quel colore
+	ALBEDO = vec3(f * (1.0 - trovato) * riva);
+	METALLIC = 1.0;
+	ROUGHNESS = 0.02;
 	NORMAL = n;
 	EMISSION = mix(sotto * mix(1.0, 0.72, riva), dentro * (1.0 - f) + specchio * f * trovato, riva);
 }

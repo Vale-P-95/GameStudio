@@ -1,0 +1,35 @@
+## Plants in the cracks of the harbour wall: every one has its mesh, at every distance.
+extends GdUnitTestSuite
+
+const LIBRARY := "res://assets/art/environments/narrows_riva/piante_muro.glb"
+const PLANTING := "res://src/levels/narrows_porto/riva/tide_corner_plants.tres"
+
+
+func _library_names() -> PackedStringArray:
+	var built := (load(LIBRARY) as PackedScene).instantiate()
+	var names := PackedStringArray()
+	for found: Node in built.find_children("*", "MeshInstance3D", true, false):
+		names.append(String(found.name))
+	built.free()
+	return names
+
+
+func test_every_plant_has_a_place() -> void:
+	var planting := load(PLANTING) as ShorePlanting
+	assert_int(planting.places.size()).is_equal(planting.kinds.size())
+	assert_int(planting.kinds.size()).is_greater(0)
+
+
+func test_every_plant_has_all_its_levels() -> void:
+	var names := _library_names()
+	for kind in (load(PLANTING) as ShorePlanting).kinds:
+		for level in ShorePlants.LEVELS:
+			assert_array(names).contains(["%s_l%d" % [kind, level]])
+
+
+func test_no_gap_between_levels() -> void:
+	var until: PackedFloat32Array = [6.0, 18.0, 70.0]
+	for level in ShorePlants.LEVELS - 1:
+		var near := TideCorner.level_range(level, until)
+		var far := TideCorner.level_range(level + 1, until)
+		assert_float(near.y).is_greater(far.x)

@@ -420,6 +420,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Provato e scartato:** fronde disegnate come file di tondi (parevano salsicce: ora il contorno è un'unica forma), strisce con le facce al contrario (alghe nere), rumore fine sul banco di roccia (carta stropicciata), pietra da costruzione sul banco di roccia (sembrava gesso), macchie lette da un solo lato di sbieco (sulle facce inclinate diventavano strisce: ora si leggono dai tre lati).
 - **Dove sta:** `tools/blender/narrows_porto_verde/`, `assets/art/environments/narrows_riva/`, `src/levels/narrows_porto/riva/`.
 
+### Piante nelle fughe del muro
+- **Origine:** inventata, guardando foto vere di ogni specie.
+- **Stato:** in prova, nell'angolo campione del porto dei Narrows.
+- **Problema:** armeria, finocchio marino, felce e muschio devono nascere dalle fughe vere fra le pietre, non stare incollati al muro, e reggere lo sguardo da 30 cm.
+- **Come funziona:** uno script Blender costruisce ogni pianta foglia per foglia (rosette, forche a tre, fogliette a coppie) già in tre livelli: i livelli lontani usano meno foglie, più larghe. Tutte pescano da un solo foglio di foglie e fiori. Un secondo script lancia raggi contro il muro, trova dove la pietra rientra e sceglie le fughe sopra la linea di marea, a gruppi. La lista dei punti è un file di dati letto da `ShorePlants`. Il vento è quello comune del gioco.
+- **Come si usa:** [come si rifà](../assets/art/environments/narrows_riva/README.md); si aggiunge un nodo `ShorePlants` con libreria, lista e materiale.
+- **Misurato:** da vicino da 700 a 17.600 triangoli a pianta, da 18 m in poi fra 54 e 1.840. Texture 11 MB in BC7, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
+- **Limiti:** ogni pianta è un disegno a sé: per una rupe intera servirà raggrupparle. Il cambio di livello è netto, con 0,3 m di sovrapposizione.
+- **Provato e scartato:** radice in fondo alla fuga (la pietra inghiottiva la pianta: ora sta 1 cm sotto la faccia), cuscini di muschio con le sole tessere stese (parevano sassi lisci: una su tre sta ritta), teste di armeria con i fiori tutti rivolti in fuori (palline di carta), alga rossa con cinque biforcazioni (pareva un pettine: ora quattro, più larghe).
+- **Dove sta:** `tools/blender/narrows_porto_verde/{foglie_porto,piante_muro,angolo_marea}.py`, `src/levels/narrows_porto/riva/shore_plants.gd`.
+
 ### Acqua senza copia dello schermo
 - **Origine:** adattata
 - **Stato:** in uso (PR 727).

@@ -41,8 +41,12 @@ void fragment() {
 	c = mix(c, c * vec3(0.50, 0.48, 0.34), film * 0.75);
 	float folti = r * smoothstep(0.62, 0.9, m1.g * 0.6 + m1.b * 0.5) * 0.35;
 	float ruvido = mix(0.92, 0.80, r);
-	c *= mix(0.92, 0.46, bagnato);
-	ruvido = mix(ruvido, mix(0.34, 0.36, r) + 0.18 * m2.b, smoothstep(0.25, 0.95, bagnato));
+	// piena d'acqua la sabbia diventa scura, poi un velo la copre, riempie la grana e fa da specchio
+	c *= mix(0.98, 0.34, smoothstep(0.18, 0.75, bagnato));
+	ruvido = mix(ruvido, 0.36 + 0.18 * m2.b, smoothstep(0.25, 0.80, bagnato));
+	float velo = smoothstep(0.58, 0.78, bagnato + (m2.g - 0.5) * 0.22) * mix(1.0, 0.55, r) * smoothstep(0.75, 0.97, fw.y);
+	nw = normalize(mix(nw, fw, velo * 0.86));
+	ruvido = mix(ruvido, 0.09, velo);
 	float ombra = mix(sn.z, rn.z * mix(0.7, 1.0, rn2.z), r);
 	if (folti > 0.03) {
 		vec4 b; vec3 q; float o;
