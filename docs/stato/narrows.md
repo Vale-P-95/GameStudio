@@ -23,6 +23,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Chiome e foglie più piene e dettagliate da vicino: edera, gelsomino, cipresso e pino della costa ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Luce, ombra e nervature nelle chiome (cedri, cespugli): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
 - **Acqua (26/12, PR 840):** rupe, palafitte e barche si specchiano, via le stelline, riva bagnata. Da rifare: le pozze azzurre dipinte sulla spiaggia.
+- **Piante e rocce del porto nuovo (28/12, passo 1 di 5, in attesa del parere di Valerio):** elenco ragionato di 16 piante e 5 rocce ([fonti e scelte](../ricerche/vegetazione-costiera/README.md)), porto in grigio con le masse al loro posto (`tools/blender/narrows_porto_verde/verde.py`) e quattro tavole preparate ma non generate. **Prossimo passo:** dopo il suo sì, le tavole (tetto 20 crediti), poi un angolo campione.
 
 ## Decisioni e perché
 
