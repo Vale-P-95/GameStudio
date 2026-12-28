@@ -29,11 +29,11 @@ void vertex() {
 // Colour of soot at a heat between 0 (1100 K) and 1 (1900 K): a black body, not a red cartoon.
 vec3 hot(float heat) {
 	vec3 low = vec3(1.0, 0.13, 0.008);
-	vec3 mid = vec3(1.0, 0.26, 0.03);
-	vec3 high = vec3(1.0, 0.47, 0.11);
+	vec3 mid = vec3(1.0, 0.21, 0.018);
+	vec3 high = vec3(1.0, 0.38, 0.06);
 	vec3 color = heat < 0.5 ? mix(low, mid, heat * 2.0) : mix(mid, high, heat * 2.0 - 1.0);
 	// The light of a body grows much faster than its heat.
-	return color * mix(0.10, 1.0, pow(heat, 2.2));
+	return color * mix(0.10, 1.0, pow(heat, 2.8));
 }
 
 // How much burning gas there is at `p` (metres from the middle of the bed) and how hot: x, y.
@@ -67,7 +67,7 @@ vec2 burning(vec3 p, float tall[LICKS]) {
 	float heat = clamp(gas * (1.05 - 0.45 * y) + 0.10, 0.0, 1.0);
 	// Nothing may reach the lid of the box, or the flame ends in a straight cut.
 	gas *= 1.0 - smoothstep(1.15, 1.45, y);
-	return vec2(smoothstep(0.05, 0.24, gas), heat);
+	return vec2(smoothstep(0.10, 0.24, gas), heat);
 }
 
 void fragment() {
@@ -107,7 +107,7 @@ void fragment() {
 			light += seen * hot(gas.y) * thick * 3.4;
 			// Blue at the foot, where the wood gas burns clean before the soot is born.
 			light += seen * vec3(0.03, 0.09, 0.32) * gas.x * thick * 1.6 * (1.0 - smoothstep(0.0, 0.10, p.y / extent.y));
-			seen *= exp(-thick * 1.5);
+			seen *= exp(-thick * 2.4);
 		}
 	}
 	ALBEDO = light * brightness * mix(0.75, 1.15, (level - 0.62) / 0.63);

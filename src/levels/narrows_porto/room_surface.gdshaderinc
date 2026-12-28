@@ -124,10 +124,15 @@ void fragment() {
 		vec2 bump = texture(normal_map, at * FINER).xy * 2.0 - 1.0;
 		tap.xy += (turned ? -bump.yx : bump) * fine;
 	}
+	if (metallic > 0.0) {
+		// Forged iron is lifted a lot from a dark map: its rust would come out as red paint.
+		map = mix(textureLod(albedo_map, at, 9.0).rgb, map, 0.3);
+	}
 	tap.z = sqrt(max(0.0, 1.0 - dot(tap.xy, tap.xy)));
 	float dry = COLOR.a;
 	vec3 paint = min(map * mix(BARE, COLOR.rgb * gain, painted ? orm.b : 1.0), vec3(0.92));
-	ALBEDO = paint * direct;
+	// By the fire the lamp of the flames is the only thing that shines straight on: it is left alone.
+	ALBEDO = paint * mix(min(direct, 0.9), direct, smoothstep(1.3, 2.6, distance(world_at, room_heart)));
 	NORMAL_MAP = tap * 0.5 + 0.5;
 	NORMAL_MAP_DEPTH = normal_depth * mix(0.25, 1.0, dry);
 	ROUGHNESS = mix(0.10, clamp(orm.g * roughness, 0.05, 1.0), dry);

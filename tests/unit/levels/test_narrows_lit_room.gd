@@ -76,3 +76,9 @@ func test_wren_leaves_the_shade_of_the_open_air_at_the_door() -> void:
 	assert_float(LitRoom.outdoors_at(room, Vector3(3.0, 1.0, 5.5))).is_between(
 		LitRoom.SHELTER + 0.01, 0.99
 	)
+
+
+func test_wren_keeps_more_of_the_moon_than_of_the_sunset() -> void:
+	assert_float(LitRoom.shelter_at(18.4)).is_equal(LitRoom.SHELTER)
+	assert_float(LitRoom.shelter_at(21.5)).is_equal(LitRoom.SHELTER_AT_NIGHT)
+	assert_float(LitRoom.shelter_at(2.0)).is_equal(LitRoom.SHELTER_AT_NIGHT)

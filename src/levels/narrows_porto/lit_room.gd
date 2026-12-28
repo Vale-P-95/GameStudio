@@ -16,6 +16,10 @@ const SUN_HOURS: Array[float] = [9.8, 10.9, 12.0, 13.0, 14.1, 15.2]
 const SUN_ENTERS := Vector2(8.8, 16.2)
 ## What is left, well inside, of the colour the sun gives Wren in full shade: see _shelter_wren().
 const SHELTER := 0.12
+## The same at night, when that colour is the grey of the moon and without it her hair goes black.
+const SHELTER_AT_NIGHT := 0.5
+## What the room keeps of the lamp of the fire, that must not grow with `direct`.
+const DIRECT_AT_DUSK := 0.9
 
 @export var model: PackedScene
 ## The bounced light: sky, fire, then one layer for each of SUN_HOURS.
@@ -41,13 +45,13 @@ const SHELTER := 0.12
 @export_range(0.0, 1.0) var sky_colour := 0.45
 ## A room is a hundred times darker than the quay in the sun. The eye opens on the walls and closes
 ## on the window at the same time, a picture cannot: what bounces is raised by these, and what
-## shines straight in is lowered by `direct`, so that both stay readable together.
+## shines straight in is set by `direct`, so that both stay readable together.
 ## What is left of the sky when the sun is on the horizon: outside the clock keeps it bright to
 ## play by, in here the fire has to win.
 @export_range(0.0, 1.0) var sky_at_dusk := 0.3
 @export var sun_strength := 12.0
 @export var fire_strength := 4.0
-@export var direct := 0.9
+@export var direct := 2.6
 ## What of the sky, of the fire and of the sun reaches somebody in the middle of the room, on the
 ## average of its walls: the light of the layers is for the room alone, Wren gets hers from this.
 @export var share_of_sky := Vector3(0.040, 0.035, 0.031)
@@ -124,6 +128,8 @@ func _process(delta: float) -> void:
 		var hour := clock.time_of_day if clock != null else 12.5
 		_tell(&"room_hour", layers_of(hour))
 		var light := sun.light_color.srgb_to_linear() * sun.light_energy
+		var high := smoothstep(0.2, 0.5, sun.global_basis.z.y)
+		_tell(&"direct", lerpf(DIRECT_AT_DUSK, direct, high * enters(hour)))
 		_tell(&"room_sun", _vector(light) * sun_strength * enters(hour))
 	if fire != null:
 		_tell(&"room_fire", fire.glow() * fire_strength)
@@ -201,7 +207,8 @@ func _shelter_wren() -> void:
 	var outdoors := 1.0
 	if _wren != null:
 		var at := global_transform.affine_inverse() * _wren.global_position + Vector3.UP
-		outdoors = outdoors_at(inside, at)
+		var hour := clock.time_of_day if clock != null else 12.5
+		outdoors = outdoors_at(inside, at, shelter_at(hour))
 	if absf(outdoors - _outdoors) < 0.02 and (outdoors != 1.0 or _outdoors == 1.0):
 		return
 	_outdoors = outdoors
@@ -211,14 +218,20 @@ func _shelter_wren() -> void:
 		_dim_shade(part.material_override as ShaderMaterial, outdoors)
 
 
-## 1 outside `room`, SHELTER a metre and more inside it.
-static func outdoors_at(room: AABB, at: Vector3) -> float:
+## What is left of the open air well inside at `hour`: the moon has not the colour of the sunset.
+static func shelter_at(hour: float) -> float:
+	var night := maxf(smoothstep(19.0, 20.5, hour), 1.0 - smoothstep(4.5, 6.0, hour))
+	return lerpf(SHELTER, SHELTER_AT_NIGHT, night)
+
+
+## 1 outside `room`, `least` a metre and more inside it.
+static func outdoors_at(room: AABB, at: Vector3, least := SHELTER) -> float:
 	var low := at - room.position
 	var high := room.end - at
 	var deep := minf(minf(low.x, high.x), minf(low.z, high.z))
 	if low.y < 0.0 or high.y < 0.0:
 		deep = 0.0
-	return lerpf(1.0, SHELTER, smoothstep(0.0, 1.0, deep))
+	return lerpf(1.0, least, smoothstep(0.0, 1.0, deep))
 
 
 static func _dim_shade(material: ShaderMaterial, share: float) -> void:
