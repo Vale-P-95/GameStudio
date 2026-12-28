@@ -55,3 +55,12 @@ func test_a_dressed_body_moves_its_twin_with_the_same_bones() -> void:
 	drawn.skeleton = NodePath("..")
 	var twin := PlainShadow.give(drawn)
 	assert_object(twin.get_node(twin.skeleton)).is_same(bones)
+
+
+func test_a_body_made_for_the_shadow_stays_unseen() -> void:
+	var drawn := _ball(64)
+	drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	assert_object(PlainShadow.give(drawn, LAYER)).is_same(drawn)
+	assert_int(drawn.layers & LAYER).is_equal(LAYER)
+	assert_int(drawn.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	assert_int(drawn.get_child_count()).is_equal(0)
