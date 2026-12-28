@@ -162,7 +162,7 @@ voci:
     fatto_quando:
       - Censimento con voto da 1 a 5 di ogni superficie
       - Nessuna superficie sotto il 4 lungo i percorsi
-    stato: chiesto
+    stato: in_corso
     corsia: Superfici, roccia e faro
     fasi:
       - 1
@@ -171,6 +171,8 @@ voci:
       - 866
       - 863
     prove: []
+    note: >-
+      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; in corso una prova su tre.
 
   - id: R-009
     titolo: Erba che non spunta
@@ -291,15 +293,17 @@ voci:
       - Stile, vestito e spada scelti da Valerio
       - Otto tavole definitive approvate
       - Modello in Godot sovrapponibile alle tavole, vista per vista, con le soglie scritte prima
-    stato: chiesto
+    stato: in_corso
     corsia: 'Wren: tavole, modello, scheletro'
     fasi:
       - 0
       - 1
       - 2
-    pr: []
+    pr:
+      - 890
     prove: []
-    note: 'Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole.'
+    note: >-
+      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; modelli Meshy e Tripo fatti, Claude propone Tripo per tutto il corpo. In lavorazione occhi separati e texture 4K.
 
   - id: R-015
     titolo: 'Wren: scheletro e animazioni'
@@ -418,16 +422,17 @@ voci:
       - Valerio sceglie la sagoma fra quattro bozze
       - Valerio approva la tavola definitiva
       - La spada è in mano a Wren nel gioco, con colpo leggero e pesante
-    stato: chiesto
+    stato: in_corso
     corsia: 'Wren: animazioni e arma'
     fasi:
       - 0
       - 1
       - 3
-    pr: []
+    pr:
+      - 890
     prove: []
     note: >-
-      Sostituisce la pertica da barcaiolo proposta da Claude. Il 27/12/2026 Valerio sceglie la lama a foglia fra quattro bozze (D-076). Tavola definitiva pronta, in attesa del suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Valerio approva le tavole di Wren e chiede di rifare la presa: rifatta, con le pose di combattimento, in attesa del suo parere: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV. Il 27/12/2026 Valerio boccia la presa: polso innaturale nelle due immagini a sinistra e manico troppo lungo a due mani; buone le due a destra. Chiede uno studio di un paio di tavole, da preparare con mano e spada a misura fissa. Due tavole nuove, 4 crediti, approvate il 27/12 («Si vanno bene»): https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U. Nel riquadro del colpo a due mani la tavola è sbagliata e vale il modello.
+      Sostituisce la pertica da barcaiolo proposta da Claude. Il 27/12/2026 Valerio sceglie la lama a foglia fra quattro bozze (D-076). Tavola definitiva pronta, in attesa del suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Valerio approva le tavole di Wren e chiede di rifare la presa: rifatta, con le pose di combattimento, in attesa del suo parere: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV. Il 27/12/2026 Valerio boccia la presa: polso innaturale nelle due immagini a sinistra e manico troppo lungo a due mani; buone le due a destra. Chiede uno studio di un paio di tavole, da preparare con mano e spada a misura fissa. Due tavole nuove, 4 crediti, approvate il 27/12 («Si vanno bene»): https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U. Nel riquadro del colpo a due mani la tavola è sbagliata e vale il modello. Il 28/12/2026 spada e fodero modellati in Blender con texture 4K (PR 890); manca la spada in mano a Wren nel gioco.
 
   - id: R-021
     titolo: Miglior metodo possibile per le animazioni
@@ -507,14 +512,18 @@ voci:
       - Valerio sceglie lo stile grafico fra le prove
       - Valerio approva i concept di molo, case, stanza e scogliera
       - Valerio approva i concept di Wren, vestito e spada
-    stato: chiesto
+    stato: fatto
     corsia: Direzione artistica
     fasi:
       - 0
     pr: []
-    prove: []
+    prove:
+      - https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh
+      - https://claude.ai/artifact/MiAtQNf8VdGoiHGfhE1DNE
+      - https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ
+      - https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U
     note: >-
-      È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. Li approva tutti e cinque, da unire ai primi due in uno stile solo. Le prove sono tre dosaggi: porto vissuto (caldi), luce da quadro (freddi), vento e colore (accesi). Per Wren scelti il volto A, il vestito B e la spada a foglia (D-076). Il 27/12/2026 approva corpo e volto di Wren; le altre sei tavole aspettano il suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Approva le altre sei tavole e ne chiede quattro in movimento, 10 crediti, pronte: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV. Porto approvato il 27/12/2026; di Wren resta la presa sulla spada.
+      È il cancello 0 del piano. Il 27/12/2026 Valerio chiede di scegliere insieme gli stili da provare, descritti con esempi da altri giochi (commento 8b43599c-5144). Il 27/12/2026 sceglie una via di mezzo tra Dishonored 2 e Hogwarts Legacy e chiede altri riferimenti: proposti The Witcher 3, Clair Obscur, A Plague Tale: Requiem, Ghost of Yōtei e GreedFall: The Dying World. Li approva tutti e cinque, da unire ai primi due in uno stile solo. Le prove sono tre dosaggi: porto vissuto (caldi), luce da quadro (freddi), vento e colore (accesi). Per Wren scelti il volto A, il vestito B e la spada a foglia (D-076). Il 27/12/2026 approva corpo e volto di Wren; le altre sei tavole aspettano il suo parere: https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ. Approva le altre sei tavole e ne chiede quattro in movimento, 10 crediti, pronte: https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV. Porto approvato il 27/12/2026; di Wren resta la presa sulla spada. La presa è approvata il 27/12/2026 e le tavole degli interni il 28/12/2026: stile e concept sono tutti scelti.
 
   - id: R-025
     titolo: Mappa cliccabile del piano
@@ -582,7 +591,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026.
+      È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026. Il 28/12/2026 approva la prova subito dopo la testa, a quattro versioni, con adattamento a Godot 4.7.2 e una nostra copia migliorata.
 
   - id: R-028
     titolo: Accordo su tavole e spesa, test dei modelli di immagine
@@ -651,7 +660,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Prima i video, poi le tavole.
+      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. In corso la casa dei pescatori, prima stanza al livello finale, dentro il porto senza stacchi; poi le altre tre.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

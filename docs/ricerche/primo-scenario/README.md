@@ -97,3 +97,7 @@ Letti in riassunto automatico. I confronti sono scritti da chi vende l'accesso a
 | [Atlas Cloud, 17 prove a pari prompt](https://www.atlascloud.ai/blog/tips/nano-banana-3-vs-seedream-5-5-vs-gpt-image-2-6-review) | Seedream 5.5 tiene meglio il volto nei ritocchi lunghi; Nano Banana 3 e Seedream alla pari sulle viste del personaggio; GPT forte sull'atmosfera ma con errori |
 | [Vofy, coerenza del personaggio](https://www.vofy.art/blog/best-ai-image-model-character-consistency) | Versioni più vecchie e una sola prova per modello: utile solo come metodo |
 | [Nostro confronto del 24/12/2026](../../../assets/ai-generated/prompts/confronto-quattro-modelli-2026-12-24.md) | Quattro soggetti senza personaggi: per questo serve un test su Wren |
+
+## Luce e fuoco nelle stanze (28/12/2026)
+
+Lista di controllo con le fonti: [luce-e-fuoco-in-una-stanza.md](luce-e-fuoco-in-una-stanza.md).

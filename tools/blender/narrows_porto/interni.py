@@ -425,12 +425,12 @@ def locanda(sera=False):
         s.giro((23.65, 61.05 + 0.17 * (i % 8), z + 0.09 + 0.15 * (i // 8)), [(0.075, 0), (0.075, 0.8)], "legno", "x", 7)
     for y in (60.9, 62.4):
         s.box(23.65, 24.45, y, y + 0.06, z, z + 0.75, "legno scuro")
-    # panca col dorso alto fra porta e fuoco
-    s.box(20.9, 22.9, 56.35, 56.85, z + 0.05, z + 0.45, "legno scuro")
-    s.box(20.9, 22.9, 56.3, 56.36, z, z + 1.65, "legno scuro")
-    for x in (20.9, 22.84):
-        s.box(x, x + 0.06, 56.3, 56.9, z, z + 1.3, "legno scuro")
-    s.box(21.0, 22.8, 56.4, 56.83, z + 0.45, z + 0.51, "vela")
+    # panca col dorso alto nell'angolo caldo accanto al camino, dorso al muro
+    s.box(23.86, 24.4, 55.92, 57.2, z + 0.05, z + 0.45, "legno scuro")
+    s.box(24.4, 24.47, 55.86, 57.26, z, z + 1.65, "legno scuro")
+    for y in (55.86, 57.2):
+        s.box(23.82, 24.4, y, y + 0.06, z, z + 1.1, "legno scuro")
+    s.box(23.88, 24.38, 55.95, 57.17, z + 0.45, z + 0.51, "vela")
     # tavolo lungo, tavolino della finestra, tavolo d'angolo
     s.tavolo(19.9, 22.1, 58.6, 59.5, z)
     s.panca(20.0, 22.0, 58.05, 58.35, z)
@@ -471,11 +471,12 @@ def locanda(sera=False):
     s.trave((19.05, 59.0, gronda - 0.24), (19.05, d - 0.17, gronda - 0.24), 0.03, 0.03, "corda")
     s.trave((19.05, d - 0.17, gronda - 0.24), (19.05, d - 0.17, z + 1.3), 0.03, 0.03, "corda")
     s.box(18.99, 19.11, d - 0.22, d - 0.14, z + 1.2, z + 1.32, "legno chiaro")
-    # mantelli bagnati sul dorso della panca, verso la porta
-    s.box(20.95, 22.85, 56.26, 56.3, z + 1.5, z + 1.6, "legno")
-    for i, col in enumerate(("vela", "tela", "blu", "vela", "tela")):
-        s.giro((21.15 + i * 0.37, 56.19, z + 0.55), [(0.13, 0), (0.12, 0.5), (0.04, 0.98)], col, n=8)
-    s.box(20.95, 22.85, 56.04, 56.3, z, z + 0.07, "pietra")
+    # mantelli bagnati ai pioli del muro sud, fra finestra e panca
+    s.box(22.55, 23.7, c + 0.02, c + 0.06, z + 1.66, z + 1.76, "legno scuro")
+    for i, col in enumerate(("vela", "tela", "blu", "vela")):
+        s.trave((22.7 + i * 0.28, c + 0.05, z + 1.7), (22.7 + i * 0.28, c + 0.2, z + 1.74), 0.03, 0.03, "legno")
+        s.giro((22.7 + i * 0.28, c + 0.17, z + 0.68), [(0.12, 0), (0.11, 0.5), (0.04, 1.0)], col, n=8)
+    s.box(22.5, 23.75, c + 0.02, c + 0.36, z, z + 0.07, "pietra")
     esterno(s, 17.0, 26.0, y0, z, sera)
     return s
 
@@ -876,7 +877,7 @@ PASSAGGI = {
 OGGETTI = {
     "locanda": [
         ("Camino", 23.9, 59.0, "Scalda la sala e ci cuoce la minestra: il paiolo pende sul fuoco, dove tutti lo vedono."),
-        ("Panca dal dorso alto", 21.9, 56.7, "Il dorso dà le spalle alla porta e ripara dalla corrente chi si scalda."),
+        ("Panca dal dorso alto", 24.1, 56.55, "Nell'angolo caldo accanto al camino, col dorso al muro: lascia libera la finestra."),
         ("Tavolo lungo", 21.0, 58.95, "Si mangia insieme, a un passo dal paiolo."),
         ("Remi dei naviganti", 19.85, 62.3, "Chi dorme qui lascia il remo in custodia e lo riprende quando parte: sei remi, sei ospiti."),
         ("Scala e ballatoio", 16.9, 61.8, "Si sale ai tre letti. Sotto la scala c'è la dispensa chiusa."),
@@ -884,7 +885,7 @@ OGGETTI = {
         ("Botti con la spina", 12.0, 58.8, "Contro il muro nord-ovest, il più fresco, a portata di mano dell'oste."),
         ("Botola della cantina", 13.2, 61.4, "Le scorte scendono nella roccia, fuori dal passaggio degli ospiti."),
         ("Tavolino sul mare", 15.95, 56.4, "Per due, sotto la finestra che guarda il porto."),
-        ("Mantelli bagnati", 21.9, 56.15, "Appesi al dorso della panca: vicino alla porta, asciugano con il calore del camino."),
+        ("Mantelli bagnati", 23.1, 55.75, "Appesi ai pioli fra porta e camino: asciugano e sgocciolano sulla pietra."),
         ("Corona di lumi", 18.0, 59.0, "Si cala con la corda sul montante per accenderla."),
         ("Tavolo d'angolo", 21.7, 61.7, "Panca contro il muro, per chi gioca o parla piano."),
     ],

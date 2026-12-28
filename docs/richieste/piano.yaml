@@ -3,8 +3,8 @@
 documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
-  voce: R-028
-  testo: "In corso due lavori: gli interni del porto, con i video da guardare prima delle tavole, e la testa di Wren, con quattro modelli 3D a confronto. Il porto grigio è sul tuo PC e aspetta la tua camminata."
+  voce: R-030
+  testo: "Aggiornato il 28/12 alle 01:30. In corso tre lavori: la casa dei pescatori al livello finale, la testa di Wren con il corpo 3D già pronto, e le superfici con Material Maker. Il fronte del porto è finito e fermo: è sul tuo PC e aspetta la tua camminata."
 
 fasi:
   - nome: Stile e concept
@@ -15,8 +15,8 @@ fasi:
         - {testo: Porto in modello grigio e camminata di prova, stato: fatto, link: "https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q"}
         - {testo: "Porto grigio percorribile in Godot, 15 percorsi provati", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
         - {testo: La tua camminata nel porto sul PC, stato: in corso}
-        - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: in corso}
-        - "Otto tavole degli interni, tetto di 20 crediti"
+        - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: fatto, link: "https://claude.ai/artifact/9H8pDGj7y9kyhacjrbniTi"}
+        - {testo: "Otto tavole degli interni, approvate", stato: fatto, link: "https://claude.ai/artifact/MiAtQNf8VdGoiHGfhE1DNE"}
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
@@ -28,7 +28,7 @@ fasi:
         - {testo: "Camminata, corsa e salto disegnati", stato: fatto, link: "https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV"}
         - {testo: Presa sulla spada ridisegnata su misura, stato: fatto, link: "https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U"}
         - {testo: Telecamera dietro la spalla scelta, stato: fatto, link: "https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn"}
-        - Pelle e occhi, i nostri contro Human Shaders
+        - "Volto realistico in Godot: quattro versioni a confronto, subito dopo la testa"
     cancello: Scegli lo stile del gioco e i concept di ambiente e Wren
     ricevi: Le tre prove di stile affiancate, sullo stesso Wren e sullo stesso scorcio del porto
 
@@ -38,8 +38,11 @@ fasi:
       passi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
         - {testo: "Luce di mezzogiorno e tramonto, poi il mare", stato: in corso}
-        - {testo: "Prime parti finite in Godot: cancello, scale, loggia, rimessa e tre case", stato: in corso}
-        - Molo, mare, scalinata e una casa con stanza
+        - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
+        - {testo: "Casa dei pescatori: la prima stanza al livello finale", stato: in corso}
+        - {testo: "Superfici realistiche con Material Maker: prova su tre", stato: in corso}
+        - Molo, mare e scalinata, poi le altre tre stanze
+        - "Difetti da correggere: piedi sui gradini, luce al tramonto, ardesie, malta sotto l'arco"
         - Erba e suoni al livello finale
         - {testo: "Contorno marrone tolto: stile realistico, senza linee", stato: fatto}
     wren:
@@ -62,10 +65,12 @@ fasi:
       titolo: Modello e scheletro
       passi:
         - {testo: Sei viste del volto approvate, stato: fatto}
-        - {testo: "Testa 3D: quattro modelli a confronto", stato: in corso}
-        - {testo: Spada e fodero in Blender, stato: in corso}
+        - {testo: "Testa 3D scelta: forma di Meshy, pelle di Tripo", stato: fatto}
+        - {testo: "Testa: occhi separati e texture 4K", stato: in corso}
+        - {testo: Spada e fodero in Blender, stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/890"}
         - Capelli con gli strumenti gratuiti di Blender, dopo la testa
-        - "Corpo: Higgsfield o Blender, da decidere insieme"
+        - {testo: "Corpo: quattro viste approvate, modelli Meshy e Tripo fatti. Claude consiglia Tripo", stato: fatto}
+        - "Corpo in Blender: testa nuova, giacca separata, scheletro"
         - Pezzi separati, maglia pulita, texture 4K
         - {testo: "Scheletro nuovo con torsione e correzioni, provato in Blender e Godot", stato: in corso, link: "https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP"}
         - Confronto con le tavole dentro Godot
