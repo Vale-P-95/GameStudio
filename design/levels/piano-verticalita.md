@@ -64,7 +64,7 @@ Nascono già con la scheda delle quote: Eight Vales a gradoni con ponti alti (V0
 ## 5. Come si costruisce
 
 - **Terreno (Terrain3D):** ha una sola quota per punto, un punto ogni metro. Colline, valli e gole si fanno rigenerando le heightmap da `gen_layout.py`. Strapiombi, archi e muri verticali no.
-- **Moduli in Blender** (0 crediti, D-055), appoggiati sul terreno: gradinata di pietra, scala di legno, muro di sostegno, passerella, ponte di corda, di tronco e di pietra, parete da scalare, rocce a strati. Molti sono già nel catalogo (C04, V02, V06).
+- **Moduli in Blender** (0 crediti, D-084), appoggiati sul terreno: gradinata di pietra, scala di legno, muro di sostegno, passerella, ponte di corda, di tronco e di pietra, parete da scalare, rocce a strati. Molti sono già nel catalogo (C04, V02, V06).
 - **Scale:** il personaggio non sale i gradini da solo, quindi ogni scala ha sotto una rampa di collisione invisibile.
 - **Creature:** oggi camminano in linea retta, senza navigazione. Con dislivelli e ponti serve una **navmesh** (`NavigationRegion3D`), altrimenti si incastrano o cadono. È il lavoro di codice più grosso del piano; fino ad allora le arene restano senza ostacoli nuovi.
 - **Alberi ed erba** si riadattano da soli alla nuova altezza; le pareti di roccia oltre 40-50° le sta aggiungendo il lavoro sul terreno.

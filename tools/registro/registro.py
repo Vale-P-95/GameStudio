@@ -28,6 +28,7 @@ REGISTRO = ROOT / "docs/richieste/registro.yaml"
 README = ROOT / "docs/richieste/README.md"
 PAGINA = "https://claude.ai/artifact/G9RAg2FoVa8LJRdseCoo9P"
 MAPPA = "https://claude.ai/artifact/UVRgPtNcTmV3uTomhgJ76S"
+TECNICHE = "https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf"
 MODELLO = Path(__file__).with_name("pagina.html")
 PIANO = ROOT / "docs/richieste/piano.yaml"
 MODELLO_MAPPA = Path(__file__).with_name("mappa.html")
@@ -182,6 +183,14 @@ def errori_piano(voci: list[dict], piano: dict) -> list[str]:
     errori += [f"{v['id']}: fasi mancanti o non previste" for v in voci if not v.get("fasi") or set(v["fasi"]) - set(fasi)]
     if piano["adesso"]["fase"] not in fasi:
         errori.append("piano.yaml: 'adesso.fase' non prevista")
+    note = set(piano.get("tavole") or {})
+    rami = [f.get(ramo, {}) for f in piano["fasi"] for ramo in ("ambiente", "wren")]
+    passi = [p for r in rami for p in r.get("passi", []) if isinstance(p, dict)]
+    citate = {p["tavole"] for p in passi if p.get("tavole")}
+    citate |= set(re.findall(r"\[\[([\w-]+)\|", piano["adesso"].get("testo", "")))
+    citate |= {t for elenco in (piano.get("tavole_voci") or {}).values() for t in elenco}
+    errori += [f"piano.yaml: raccolta di tavole '{t}' non prevista" for t in sorted(citate - note)]
+    errori += [f"piano.yaml: tavole_voci cita {c}, assente" for c in piano.get("tavole_voci") or {} if c not in {v["id"] for v in voci}]
     return errori
 
 
@@ -194,7 +203,7 @@ def pagina_mappa(voci: list[dict], piano: dict) -> str:
         if v["stato"] != "annullato"
     ]
     dati = json.dumps({**piano, "voci": schede}, ensure_ascii=False).replace("<", "\\u003c")
-    return MODELLO_MAPPA.read_text(encoding="utf-8").replace("{{REGISTRO}}", PAGINA).replace("{{DATI}}", dati)
+    return MODELLO_MAPPA.read_text(encoding="utf-8").replace("{{REGISTRO}}", PAGINA).replace("{{TECNICHE}}", TECNICHE).replace("{{DATI}}", dati)
 
 
 def main() -> int:

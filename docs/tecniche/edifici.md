@@ -1,0 +1,129 @@
+# Edifici e oggetti
+
+Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una scheda: [modello](../TECNICHE.md#modello-di-scheda).
+
+### Kit dei contenitori
+- **Che cosa fa:** Casse, bauli e barili animati che si aprono e contengono oggetti.
+- **Stato:** in gioco. I contenitori sono posati nelle sette terre.
+- **Dove sta:** `assets/art/3d/props/containers/`. Scheda dalla PR 722.
+- **Costo:** Cloud: fino a circa 54 mila triangoli a contenitore, 81 MB di GLB in tutto. Millisecondi non misurati.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/contenitori/contenitori.jpg)
+- **Esito in breve:** 56 modelli animati senza crediti
+- **Problema:** 56 contenitori con apertura propria, senza crediti e senza texture nuove.
+- **Come funziona:** script Blender sopra i kit di armi e oggetti; parti con perno e passi di un'unica animazione `open` (o una forma che si trasforma), superfici 4K condivise. Ai materiali morbidi (intrecci, corde, stoffe) si abbassa la maschera degli spigoli, altrimenti lo shader li consuma e li sbiadisce.
+- **Come si usa:** `tools/blender/containers/build.py`, poi `link_weapon_materials.py`; in gioco `ContainerModel.create(...)`.
+- **Limiti:** un solo livello di dettaglio; prestazioni sul PC non misurate.
+
+### Luoghi con una funzione, letti da un elenco
+- **Che cosa fa:** Banchi, soste, vedette e punti di pesca si aggiungono scrivendo una riga in un elenco.
+- **Stato:** in gioco. A Scrivenhold e a Floe.
+- **Dove sta:** Scheda dalla PR 762.
+- **Costo:** Millisecondi e memoria sul PC **non misurati**.
+- **Fonte:** inventata.
+- **Esito in breve:** banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo
+- **Problema:** i luoghi nuovi erano solo scenografia, e ogni terra avrebbe chiesto codice proprio.
+- **Come funziona:** `LandServices` (`src/levels/services/`) legge `<terra>_services.json` e costruisce segni sulla mappa, vedette, macchine, banchi, soste, lenze e cera calda; l'altezza viene dal terreno. I prezzi sono quelli del documento di design e una prova li confronta.
+- **Misurato:** cloud: Wren, mossa come da un giocatore, sale la torre, usa il montacarichi nei due sensi e raggiunge ogni banco (`tools/godot/verify_scrivenhold_services.tscn`). Millisecondi e memoria sul PC **non misurati**.
+- **Regole:** [luoghi-con-funzione.md](../../design/mechanics/luoghi-con-funzione.md).
+
+### Oggetti di scena da vicino a doghe, vimini e funi
+- **Che cosa fa:** Rifà gli oggetti con doghe, vimini e funi vere al posto dei disegni.
+- **Stato:** in gioco. Su 37 arredi sciolti (tutte le terre) e 18 pezzi del kit (Pianure, Stillmere, Narrows, Cedar Deep, Eight Vales, Scrivenhold).
+- **Dove sta:** `tools/blender/props_fine/`.
+- **Costo:** I modelli dei 55 oggetti, tutti insieme, passano da 7,0 a 20,2 MB di memoria video; nessuna texture nuova. Millisecondi sul PC non misurati ([arredi](../../production/qa/evidence/oggetti-da-vicino/arredi-prima-dopo.jpg), [campi, lampioni e Scrivenhold](../../production/qa/evidence/oggetti-da-vicino/campi-lampioni-scrivenhold-prima-dopo.jpg)).
+- **Fonte:** inventata.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/oggetti-da-vicino/arredi-prima-dopo.jpg)
+- **Esito in breve:** 55 oggetti con giunti veri, senza texture nuove né crediti
+- **Problema:** secchi, botti, sgabelli e staccionate avevano da 130 a 900 triangoli: pareti lisce con la venatura stirata, cesti con un disegno sfocato al posto dell'intreccio, vanghe in piedi da sole.
+- **Come funziona:** una libreria di parti vere (doghe, cerchi ribattuti, assi con bordo consumato, pali torniti, funi ritorte, vimini, chiodi) prende colore dall'atlante comune. Ogni oggetto tiene nome, origine, ingombro e appoggio di quello che sostituisce, quindi le disposizioni delle terre non cambiano.
+- **Come si usa:** `tools/blender/props_fine/run.py <hp_house_kit> <interiors> [nomi]` per gli arredi; `tools/blender/village_kit/build.py` per i pezzi del kit (file `props_fine/kit_*.py`), poi `relod.py` sulle cartelle rifatte. Foto con la luce e i materiali del gioco: `tools/godot/props_stage.tscn`.
+- **Misurato:** cloud, 26/12. I modelli dei 55 oggetti, tutti insieme, passano da 7,0 a 20,2 MB di memoria video; nessuna texture nuova. Millisecondi sul PC non misurati ([arredi](../../production/qa/evidence/oggetti-da-vicino/arredi-prima-dopo.jpg), [campi, lampioni e Scrivenhold](../../production/qa/evidence/oggetti-da-vicino/campi-lampioni-scrivenhold-prima-dopo.jpg)).
+- **Nelle terre:** cloud, 26/12, stesse inquadrature prima e dopo, senza Wren e armi, texture importate a 1024 px. Memoria dei modelli dell'intera terra: Hollow Plains 813 → 825 MB, Scrivenhold 432 → 437, Cedar Deep 382 → 387, Eight Vales 362 → 365; texture uguali. Appoggio a terra e luce uguali a prima ([tavola](../../production/qa/evidence/oggetti-da-vicino/nelle-terre-prima-dopo.jpg)). Narrows fotografata dopo l'unione: tutto a posto, corretta la fiammella dei lampioni; a Stillmere e Floe nessuno di questi oggetti è sparso all'aperto. `pop_check.py`: 36 cambi di modello, 0 da rifare.
+- **Limiti:** le stanze già costruite tengono i vecchi arredi nel proprio GLB finché non si rifanno. `relod.py` prima della PR 846 toglieva la catena ai due lampioni e la lanterna restava sospesa; con la versione di ora no. I colori si giudicano nel gioco: in Blender il legno del kit sembra più caldo di quanto è (`f_warm` compensa).
+
+### Ricomporre un borgo sulla sua tavola
+- **Che cosa fa:** Sposta gli edifici di un borgo finché l'inquadratura coincide con la tavola.
+- **Stato:** in gioco.
+- **Dove sta:** `design/levels/cedar-deep/gen_village.py`, `gen_gorge_rock.py`, `tools/blender/village_kit/late_cedar*.py`; `design/levels/floe/campo.py`, `narrows/gen_porto.py`, `scrivenhold/gen_city.py`, `eight-vales/extra_borgo.py`, `hollow-plains/recompose_borgo.py`, `stillmere/tavola_villaggio.py`. Scheda dalla PR 786.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Esito in breve:** stessa inquadratura della tavola, pezzi spostati dai dati
+- **Che cosa fa:** avvicina un villaggio già costruito alla sua tavola senza rifarne i modelli.
+- **Come:** si mette una telecamera fissa nel punto da cui è disegnata la tavola (`villaggio_tavola` in `cedar_deep_shots.gd`), si elencano le differenze di posizione, quota e primo piano, poi si cambiano solo i dati di `gen_village.py`. Terreno, roccia, strade e percorsi dei paesani si rigenerano.
+- **Attenzioni:** la strada va scavata prima di alzare la terrazza, altrimenti taglia lo sperone; la zona di roccia scolpita sfuma negli ultimi 6 m, quindi va tenuta più larga della parete; i posti dei paesani (anche i punti di uscita) seguono l'edificio a cui appartengono; dove il cortile è battuto si aggiunge un poligono `bare` alle regole del verde.
+- **Secondo giro, prima le masse:** spostare i pezzi non basta se le proporzioni non sono quelle della tavola. Si misura quanto occupa ogni massa nella tavola (altezza della casa, larghezza dei tronchi, cielo libero) e si cambiano solo quelle: una casa più alta, i due alberi scalati, pochi alberi lontani ripetuti per chiudere il cielo. I piccoli oggetti del primo piano si tolgono, non si aggiungono. Il confronto si fotografa nel formato della tavola, non in 16:9, altrimenti ai lati entra vuoto che la tavola non ha.
+- **Terzo giro, i conti prima delle foto:** posizione e quota di un pezzo si ricavano dalla tavola con la proiezione della telecamera (spostamento sullo schermo = distanza laterale x focale / profondità), poi si scatta una foto sola di conferma. Le distanze fra i pezzi si misurano sui vertici dei `.glb` messi al loro posto, prima di importare.
+- **Quarto giro, vicino e lontano insieme:** ogni cosa sparsa (cuscini di muschio, attrezzi, erbe, pietre) ha un sorteggio suo (`random.Random` con un seme preso dal nome o dalla forma), non quello comune: così i tre modelli mostrano gli stessi pezzi nello stesso posto. Poi il LOD1 si ricava dal ricco con `relod.py`: sulla casa dei boscaioli la parte che cambia aspetto a 28,6 m scende dal 27% al 5%. Per il LOD2 `relod.py` è stato provato e scartato: con così pochi triangoli le tinte delle assi si mescolano (da 13 a 18% sulla casa con la loggia), meglio il modello costruito apposta.
+- **Quinto giro, un aiutante per edificio (Narrows, 26/12):** quando la composizione è giusta ma le case restano generiche, ogni edificio si rifà da solo contro il proprio ritaglio della tavola, in un file `late_<terra>_<pezzo>.py` che sostituisce il vecchio per nome. Si dichiarano intoccabili porta, pianta dei muri e scatole di collisione: così interni, percorsi e abitanti non si muovono, e il layout cambia solo per i fumi. Quello che avvicina di più è il contorno: colmi insellati, punte rialzate, gronde spesse, tronchi curvi al posto di quelli dritti.
+- **Rupe a lastroni e cenge:** in `rock_sculpt.py` la voce facoltativa `broad` allarga le lastre (3,7 m invece di 1,9) e spinge fuori la roccia sotto ogni cengia: sopra resta un ripiano che prende l'erba da solo, perché il muschio segue la normale. Le terre che non la chiedono escono identiche.
+- **Fili d'erba ai muri:** `SAME_TUFTS` in `hollow_plains_house_kit.py`: per i pezzi `forest_` cinque fili per ciuffo in tutti i modelli, invece di 16, 6 e 3.
+- **Bosco che chiude il cielo in ogni direzione:** oltre alla vista della tavola si fotografano quattro lati da cinque punti dove il giocatore cammina, e i giganti si mettono dove manca il bosco (`BOSCO_GIRO`), scegliendo il punto con un conto: lontano da strade, acqua e oggetti, su terra piana. Per non pagare triangoli si usa `lod_bias` sull'albero (`TreeLibrary.build`): stesso modello già in memoria, che si alleggerisce prima. Cambiare invece `lod_ends` crea una seconda copia del modello (+6 MB).
+- **Fogliame viola da una foglia verde:** una tinta moltiplica, quindi non può aggiungere il blu che la foglia non ha: al sole usciva salmone. `leaf_gain` porta la tinta sopra 1. La foschia resta grigio-azzurra: se vira al viola tinge anche i tronchi vicini.
+- **Vene del legno:** `log`, `plank` e `root` seguono la lunghezza vera del pezzo; oltre 2,2 m la vena si specchia invece di stirarsi. Le teste dei tronchi vogliono una tinta quasi bianca: l'atlante ha già gli anelli dorati e una tinta ocra li scurisce.
+- **Colore, trovare la causa:** stessa vista a bassa risoluzione, cambiando una cosa sola per volta (tinte della corteccia, poi foschia), e media dei colori negli stessi riquadri della tavola.
+- **Neve modellata contro brina comune (Floe, 26/12):** la brina di `kit_surface.gdshader` imbianca tutto ciò che guarda in su, e un falò rifatto con cura tornava bianco come il resto. I pezzi vicini al fuoco o usati di continuo si elencano in `KitLibrary.SWEPT` con quanta brina togliere (0..1): resta solo la neve modellata.
+- **Neve posata sui pezzi (Floe, 26/12):** superficie `M_HP_FloeSnow` (`M_SNOW` nel kit): nel gioco prende la neve del terreno in proiezione dal mondo, con la tinta `FLOE_DRIFT_TINT` che la accorda al manto. Mai la zona intonaco dell'atlante, che su Floe è pelle cucita.
+- **Roccia bruna in primo piano (Floe, 26/12):** superficie `M_HP_FloeBluff` (`M_BLUFF` nel kit): colore dai vertici, grana e fratture con volume dalla [libreria](superfici.md#atlante-con-volume-e-rocce-della-libreria) (`FLOE_BLUFF_ROCK`), nessuna texture nuova. La superficie dell'osso, usata prima, da vicino sembrava legno. Per un masso alto 2,6 m visto a due metri servono circa 11.000 triangoli: con 5.000 si vedevano le facce.
+- **Telecamera ricavata, non cercata a occhio:** dalla riga dell'orizzonte, dal campo visivo e da una cosa di misura nota (una porta, una casa del kit) si calcolano altezza, distanza e lato dell'occhio. A Floe la prima telecamera a occhio era troppo lontana e faceva sembrare sbagliate cose già giuste.
+- **Senza spostare il caso:** se la terra è seminata con numeri casuali, si scava e si sposta per ultimo, a pezzi già posati (`baia.py`, `rupe.py`, `campo.py` a Floe, `gen_porto.py` a Narrows): il resto della terra non cambia.
+- **Che cosa segue una casa spostata:** luci, fumi, cumuli di neve, posti dei paesani, orme, casse e soprattutto le stanze di `*_rooms.json`, che riconoscono la casa dal punto in cui sta. Alla fine si passa `doors_check.gd` su tutta la terra.
+- **Secondo passaggio:** quando i pezzi sono al posto giusto ma la scena non somiglia ancora, di solito si toglie: sagome grandi in un arco solo, un punto luce, oggetti sparsi via (Floe, 82 pezzi in meno), case di tre quarti invece che di fronte, un lato aperto sul vuoto (Eight Vales).
+- **Misure:** `land_views` aspetta la fine di `PaintWarmup` prima di fotografare. Nei primi 30 fotogrammi i campioni di vernice contavano come disegni (4.503 invece di 1.039 nella stessa vista) e alcuni si vedevano nella foto.
+- **Senza aggiungere peso:** a Stillmere, al limite della memoria video, si è ricomposto il villaggio spostando, girando e scalando solo pezzi già posati (`tavola_villaggio.py`): 9-12% di triangoli in meno. Un edificio con scale, dopo averlo scalato, si risale con la capsula di Wren.
+- **Quando i pezzi sono a posto ma le forme no:** si misura ogni edificio sulla tavola (larghezza, altezza, spessore) e si rifa' solo quello, tenendo porte, solai e collisioni, cosi' stanze e percorsi non cambiano. Un sotto-agente per edificio, ognuno col suo `late_*.py`; alla fine un solo passaggio per uniformare colori e facce (Pianure e Stillmere, 26/12).
+- **Applicata il 26/12 a:** Floe, Narrows, Scrivenhold (due tavole), Eight Vales, Pianure, Stillmere.
+- **Attenzioni alla scala:** un albero ingrandito ha radici, lanterne, anelli e corpo solido da ricalcolare; `object_placer.gd` ora scala anche il raggio solido del tronco.
+
+### Scala ad angolo con il vano aperto
+- **Che cosa fa:** Una scala ad angolo con il soffitto aperto, dove Wren e la telecamera passano senza urtare.
+- **Stato:** in gioco. In tre case delle Strette e una delle Valli (26/12/2026); il solo vano aperto, sopra la rampa dritta di prima, in casa da tè, mulino ad acqua, locanda e sala dei boscaioli.
+- **Dove sta:** E-177, README degli interni. Scheda dalla PR 820.
+- **Costo:** circa 33.000-43.000 triangoli e 5 MB di memoria video in più per stanza (cloud, 26/12/2026). Millisecondi non misurati.
+- **Fonte:** adattata
+- **Esito in breve:** Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m
+- **Problema:** in una stanza di 6 m una rampa dritta lascia poco posto davanti al primo gradino, e sotto un soffitto chiuso la telecamera finisce addosso a Wren.
+- **Come funziona:** tre gradini lungo un muro, pianerottolo nell'angolo, nove gradini lungo l'altro muro. Sopra la rampa il soffitto si apre sui muri del piano di sopra. `cam_top` alza il limite della telecamera e il solaio attorno al vano la ferma altrove.
+- **Come si usa:** `o85_turn_stair` in `tools/blender/hollow_plains_interiors_85.py`, con legno, tinte, parapetto e pomo di ogni casa. Dove manca l'angolo libero basta `o86_open_well` (`_86.py`): taglia il soffitto già fatto sopra la rampa esistente e chiude il vano con travi, muri e solaio per la telecamera.
+- **Prova in locale:** il giro `check=rooms` e `check=camera camera=rooms` gira nel cloud in circa 2 minuti su un progetto ridotto, con i soli `.glb` della terra.
+- **Misurato:** Wren nascosta 11 s su 392 di giro nelle case delle Strette, contro 14 su 405 della vecchia rampa, e mai sulla scala; circa 33.000-43.000 triangoli e 5 MB di memoria video in più per stanza (cloud, 26/12/2026). Sul PC non misurato.
+- **Limiti:** chiede un angolo libero di 3,3 x 1,9 m; il piano di sopra non si vede dal vano, è un cambio di stanza.
+
+### Porto grigio portato in Godot come dati
+- **Che cosa fa:** La scena costruisce da sola muri e collisioni leggendo un file di testo.
+- **Stato:** nel porto di prova. Usata nel porto di prova.
+- **Dove sta:** [scena](../../src/levels/narrows_porto/narrows_porto.gd). PR 889.
+- **Costo:** un file di testo da 130 kB. Millisecondi non misurati.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-grigio-2026-12-27.jpg)
+- **Come funziona:** Modello grigio portato in Godot come dati (`esporta.py` → `porto_grigio.json`): la scena costruisce da sola maglie e collisioni, senza `.glb`.
+- **Esito:** Un solo file di testo da 130 kB, si rigenera in due secondi quando cambia `pianta.py`. Camminando si trovano difetti che i raggi non vedono: fessure accanto alle scale e un vuoto di 25 m dietro la locanda.
+
+### Edificio costruito pietra per pietra
+- **Che cosa fa:** Uno script mette ogni pietra, tegola e asse, tutte un po' diverse.
+- **Stato:** nel porto di prova. Usata nel primo angolo del porto.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/angolo_loggia.py). PR 889.
+- **Costo:** 470 mila triangoli per loggia, lastricato e oggetti. Millisecondi non misurati.
+- **Fonte:** inventata.
+- **Immagine:** [confronto](../../production/qa/evidence/narrows-porto/angolo-loggia-confronto-2026-12-27.jpg)
+- **Come funziona:** Edificio costruito pietra per pietra da script (`pezzi_veri.py`): blocchi smussati e storti, conci d'arco, ardesie, assi, botti a doghe, vimini intrecciato, ognuno con la sua tinta nei vertici e la grana girata a caso.
+- **Esito:** Si rifà in 6 secondi dalle misure della pianta, quindi una correzione degli spazi non butta via niente. 470 mila triangoli per loggia, lastricato e oggetti, zero crediti. Le pietre vanno tagliate sul dorso dell'arco: con giunti inclinati vengono schegge.
+
+### Un aiutante per edificio con pezzi comuni
+- **Che cosa fa:** Più edifici crescono insieme con gli stessi pezzi e restano nello stesso stile.
+- **Stato:** nel porto di prova. Usata per porta, scala, rimessa e case.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/). PR 889.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porta-e-scala-2026-12-28.jpg)
+- **Come funziona:** Un sotto-agente per edificio, tutti con la stessa libreria di pezzi, lo stesso esempio approvato, un tetto di triangoli e un'anteprima in Cycles da 30 secondi (`anteprima.py`).
+- **Esito:** Quattro edifici in circa 16 minuti, nello stesso stile senza uniformarli dopo; ognuno scrive solo file propri e la scena la monta una sola sessione.
+
+### Ardesie e ceste semplificate da lontano
+- **Che cosa fa:** Da lontano sostituisce tegole e vimini fini con un'immagine che non tremola.
+- **Stato:** nel porto di prova. Usata per tetti (24 m) e ceste (8 m).
+- **Dove sta:** [cottura](../../tools/blender/narrows_porto/tetto_lontano.py). PR 889.
+- **Costo:** 4 MB in tutto. Millisecondi non misurati.
+- **Fonte:** nostra.
+- **Come funziona:** Ardesie da lontano cotte in una texture che si ripete, con cambio netto (`far_from` in `FinishedCorner`).
+- **Esito:** Lastre e vimini più fini di un pixel tremolano a ogni passo, le mipmap no; 4 MB in tutto. Le lastre di bordo sono ripetute identiche dall'altra parte: nessuna giunta. Scartati: il passaggio a puntini di Godot (si vede attraverso la cesta) e la cesta liscia senza intreccio (sembra un secchio). Il tremolio si misura con `tools/godot/shimmer_check.tscn`.

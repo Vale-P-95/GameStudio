@@ -1,5 +1,7 @@
 # Rilievo vero delle superfici: guida di lettura
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [superfici](../../tecniche/superfici.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026. Domanda: come dare profondità, contorno e ombre proprie a terra, roccia, corteccia, muri e tetti in
 Godot 4.7.2, su una GTX 1660 Super in QHD, partendo da mappe di altezza.
 

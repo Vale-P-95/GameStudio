@@ -1,5 +1,7 @@
 # Difetti grafici tipici e come si tolgono
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [luce](../../tecniche/luce.md), [fluidita](../../tecniche/fluidita.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato, provato o misurato.** "Da noi" viene da [ERRORI.md](../../ERRORI.md), [pop-in.md](../../tech/pop-in.md) e da una ricerca nel codice.
 
 ## I tre buchi più importanti

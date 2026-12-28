@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mappa del piano</title>
-<meta name="claude:search" content="Mappa cliccabile del piano di sviluppo di un videogioco: una rotta di mare con cinque fasi e cinque cancelli, divisa fra ambiente e protagonista. Si tocca una fase, un cancello, una corsia o un obiettivo per leggere cosa si fa e a che punto è. Infografica, roadmap, flowchart, diagramma di flusso.">
+<meta name="claude:search" content="Mappa cliccabile del piano di sviluppo di un videogioco: una rotta di mare con cinque fasi e cinque cancelli, divisa fra ambiente e protagonista. Si tocca una fase, un cancello, una corsia o un obiettivo per leggere cosa si fa e a che punto è; le tavole, i confronti e i video citati si aprono in grande nella pagina. Infografica, roadmap, flowchart, diagramma di flusso.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10242d,#eaf1ef);--mid:light-dark(#4b5d65,#a8bac0);--line:light-dark(#cbd5d6,#2a434e);--sea:light-dark(#0f5b70,#0c3f50);--lit:light-dark(#1a7189,#155468);--sand:#f0dfb4;--red:#ff6a3d;--go:light-dark(#b53a12,#ff9068);--soft:light-dark(#e6f1f3,#132d38)}
@@ -33,8 +33,17 @@ a{color:inherit;text-underline-offset:3px}.fasi{display:flex;flex-wrap:wrap;gap:
 #chi{padding:12px;background:var(--soft)}#chi p{margin:0}
 @media(max-width:820px){.lavoro{grid-template-columns:minmax(0,1fr)}#scheda{position:static;margin-block:0 10px}}
 @media(max-width:600px){.due,.riga{grid-template-columns:minmax(0,1fr)}.voci button{grid-template-columns:56px minmax(0,1fr)}.voci small{grid-column:2}}
+.tavola{display:inline;min-height:0;padding:0;border:0;border-radius:2px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--go)}
+.tavola::after{content:'';display:inline-block;width:14px;height:11px;margin-inline-start:6px;border:2px solid currentColor;border-radius:2px;background:linear-gradient(currentColor,currentColor) 50% 100%/100% 35% no-repeat;opacity:.75}
+header .tavola{text-decoration-color:var(--sand)}header .tavola:hover{background:var(--lit)}li .tavola,.raccolte .tavola{padding-block:5px}.raccolte{display:flex;flex-wrap:wrap;gap:4px 18px}
+#visore{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b1a21;color:#fff}#visore[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#visore::backdrop{background:#0b1a21}#visore header,#visore footer{display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px);background:var(--sea);max-width:none;margin:0}#visore footer{flex-wrap:wrap}
+#visore header>*{margin:0;max-width:none}#visore h2{font-size:18px;flex:1;margin:0}#visore button{border-color:#ffffff66;font-weight:600;touch-action:manipulation}#visore button:hover{background:var(--lit)}#visore button:disabled{opacity:.4;cursor:default}
+#quadro{overflow:auto;display:grid;grid-template-rows:100%;place-items:safe center;overscroll-behavior:contain}#quadro img{display:block;max-width:100%;max-height:100%;cursor:zoom-in}#quadro.alta,#quadro.grande{grid-template-rows:auto}#quadro.alta img{max-height:none;width:min(100%,1100px)}#quadro.grande{place-items:start}#quadro.grande img{max-width:none;max-height:none;width:var(--ampia);cursor:zoom-out}
+#quadro video{display:block;max-width:100%;max-height:100%}#quadro p{padding:24px;margin:0}#didascalia{flex:1 1 150px;margin:0}#visore :focus-visible{outline-color:var(--sand)}
 </style></head><body>
 <header><h1>Mappa del piano: The Narrows</h1><p id="ora"></p>
+<p>Come sono fatte pioggia, acqua, vento, luce e fisica: <a href="{{TECNICHE}}">tecniche del gioco</a>, con le immagini.</p>
 <svg id="rotta" role="group" aria-label="Rotta del piano: cinque fasi, ognuna divisa fra ambiente e Wren, che si ricongiungono in un cancello dove decide Valerio"></svg></header>
 <main>
 <section id="fase" aria-live="polite"></section>
@@ -42,8 +51,10 @@ a{color:inherit;text-underline-offset:3px}.fasi{display:flex;flex-wrap:wrap;gap:
 <div class="lavoro"><div id="elenco"></div><aside id="lato"><div id="scheda"></div></aside></div></section>
 <section><h2>Chi lavora quando</h2><p>Il numero è quanti obiettivi ha la corsia in quella fase. Tocca una riga per vedere solo quelli.</p>
 <div class="riga testa"><span>Corsia</span><span class="celle"><i>Fase 0</i><i>Fase 1</i><i>Fase 2</i><i>Fase 3</i><i>Fase 4</i></span></div><div id="corsie"></div></section>
-<p>Dettagli completi: <a id="doc">documento del piano</a> e <a href="{{REGISTRO}}">registro delle richieste</a>.</p>
+<p>Dettagli completi: <a id="doc">documento del piano</a>, <a href="{{TECNICHE}}">tecniche del gioco</a> e <a href="{{REGISTRO}}">registro delle richieste</a>.</p>
 </main>
+<dialog id="visore" aria-labelledby="raccolta"><header><h2 id="raccolta"></h2><button id="chiudi">Chiudi ✕</button></header><div id="quadro" tabindex="0"></div>
+<footer><button id="prima" aria-label="Precedente">←</button><p id="didascalia" aria-live="polite"></p><button id="dopo" aria-label="Successiva">→</button><a id="intera">Pagina completa</a></footer></dialog>
 <script id="dati" type="application/json">{{DATI}}</script>
 <script>
 {
@@ -64,10 +75,62 @@ a{color:inherit;text-underline-offset:3px}.fasi{display:flex;flex-wrap:wrap;gap:
     if (testo != null) el.textContent = testo;
     return el;
   };
+  // Le tavole si caricano solo quando si aprono.
+  const T = D.tavole || {}, visore = $('visore'), quadro = $('quadro');
+  let aperta = '', quale = 0;
+  const mostraTavola = () => {
+    const t = T[aperta], [file, didascalia] = t.file[quale].split('|'), src = 'tavole/' + file;
+    const manca = () => quadro.replaceChildren(h('p', {}, 'Questa tavola non si è caricata. Riprova fra poco.'));
+    const el = h(file.endsWith('.mp4') ? 'video' : 'img', file.endsWith('.mp4') ? { controls: '', playsinline: '', autoplay: '', muted: '', loop: '' } : { alt: didascalia });
+    quadro.className = '';
+    quadro.scrollTo(0, 0);
+    el.addEventListener('error', manca);
+    if (el.tagName === 'IMG') {
+      el.addEventListener('load', () => quadro.classList.toggle('alta', el.naturalHeight > el.naturalWidth * 1.3));
+      el.addEventListener('click', e => {
+        const q = el.getBoundingClientRect(), x = (e.clientX - q.left) / q.width, y = (e.clientY - q.top) / q.height;
+        quadro.style.setProperty('--ampia', Math.max(el.naturalWidth, q.width * 1.6) + 'px');
+        if (quadro.classList.toggle('grande')) quadro.scrollTo(x * el.offsetWidth - quadro.clientWidth / 2, y * el.offsetHeight - quadro.clientHeight / 2);
+      });
+    } else el.muted = true;
+    el.src = src;
+    quadro.replaceChildren(el);
+    $('raccolta').textContent = t.titolo;
+    $('didascalia').textContent = didascalia + (t.file.length > 1 ? ` (${quale + 1} di ${t.file.length})` : '');
+    $('prima').hidden = $('dopo').hidden = t.file.length < 2;
+    $('prima').disabled = !quale;
+    $('dopo').disabled = quale === t.file.length - 1;
+    $('intera').hidden = !t.link;
+    if (t.link) $('intera').href = t.link;
+  };
+  const sposta = n => { if (T[aperta]?.file[quale + n]) { quale += n; mostraTavola(); } };
+  const tavola = (nome, parole) => T[nome] ? h('button', { class: 'tavola', 'aria-haspopup': 'dialog', onclick: () => { aperta = nome; quale = 0; mostraTavola(); visore.showModal(); } }, parole || T[nome].titolo) : parole || nome;
+  // Nel testo: [[raccolta|parole]] e gli indirizzi delle pagine di tavole diventano pulsanti.
+  const ricco = testo => testo.split(/(\[\[[\w-]+\|[^\]]+\]\]|https:\/\/claude\.ai\/artifact\/\w+)/).map(p => {
+    const m = p.match(/^\[\[([\w-]+)\|(.+)\]\]$/);
+    if (m) return tavola(m[1], m[2]);
+    if (!p.startsWith('https://claude.ai/artifact/')) return p;
+    const nome = Object.keys(T).find(k => T[k].link === p);
+    return nome ? tavola(nome) : h('a', { href: p }, 'pagina');
+  });
+  $('chiudi').addEventListener('click', () => visore.close());
+  $('prima').addEventListener('click', () => sposta(-1));
+  $('dopo').addEventListener('click', () => sposta(1));
+  visore.addEventListener('close', () => quadro.replaceChildren());
+  visore.addEventListener('keydown', e => { if (e.target.tagName !== 'VIDEO' && !quadro.classList.contains('grande')) { if (e.key === 'ArrowLeft') sposta(-1); if (e.key === 'ArrowRight') sposta(1); } });
+  quadro.addEventListener('click', e => { if (e.target === quadro) visore.close(); });
+  let tocco = null;
+  quadro.addEventListener('touchstart', e => { tocco = e.touches.length === 1 && e.target.tagName !== 'VIDEO' && !quadro.classList.contains('grande') ? e.touches[0] : null; }, { passive: true });
+  quadro.addEventListener('touchend', e => {
+    if (!tocco || (window.visualViewport?.scale || 1) > 1.05) return;
+    const dx = e.changedTouches[0].clientX - tocco.clientX, dy = e.changedTouches[0].clientY - tocco.clientY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) sposta(dx < 0 ? 1 : -1);
+    tocco = null;
+  });
   const filone = v => D.corsie.find(c => c.nome === v.corsia).filone;
   const lista = passi => h('ul', {}, ...passi.map(p => {
     const q = typeof p === 'string' ? { testo: p } : p;
-    return h('li', q.stato ? { class: q.stato.replace(' ', '-') } : {}, q.link ? h('a', { href: q.link }, q.testo) : q.testo, q.stato ? h('small', {}, q.stato) : null);
+    return h('li', q.stato ? { class: q.stato.replace(' ', '-') } : {}, q.tavole ? tavola(q.tavole, q.testo) : q.link ? h('a', { href: q.link }, q.testo) : q.testo, q.stato ? h('small', {}, q.stato) : null);
   }));
 
   const rotta = () => {
@@ -133,7 +196,8 @@ a{color:inherit;text-underline-offset:3px}.fasi{display:flex;flex-wrap:wrap;gap:
       v.richiesta ? h('blockquote', {}, v.richiesta) : h('p', {}, 'Obiettivo proposto da Claude.'),
       h('h3', {}, 'Fatto quando'), lista(v.fatto_quando), h('h3', { style: 'margin-top:14px' }, 'Fasi'),
       h('div', { class: 'fasi' }, ...v.fasi.map(i => h('button', { 'aria-pressed': i === fase, onclick: () => scegli(i, true) }, `Fase ${i}`))),
-      v.note ? h('p', {}, v.note) : null,
+      v.note ? h('p', {}, ...ricco(v.note)) : null,
+      D.tavole_voci?.[v.id] ? h('p', { class: 'raccolte' }, h('span', {}, 'Tavole:'), ...D.tavole_voci[v.id].map(t => tavola(t))) : null,
       h('p', {}, h('a', { href: v.fonte }, 'Messaggio originale'), ...v.pr.flatMap(n => [', ', h('a', { href: `https://github.com/Vale-P-95/GameStudio/pull/${n}` }, `PR ${n}`)])));
     const b = document.querySelector(`[data-v="${v.id}"]`);
     innerWidth <= 820 && b ? b.after(scheda) : $('lato').append(scheda);
@@ -166,7 +230,7 @@ a{color:inherit;text-underline-offset:3px}.fasi{display:flex;flex-wrap:wrap;gap:
     tutto();
     svg.querySelectorAll('[role=button]')[i].focus({ preventScroll: true });
   };
-  $('ora').append(h('b', {}, 'Adesso'), h('span', {}, D.adesso.testo));
+  $('ora').append(h('b', {}, 'Adesso'), h('span', {}, ...ricco(D.adesso.testo)));
   $('doc').href = D.documento;
   voce = D.voci.find(v => v.fasi.includes(fase) && v.id === D.adesso.voce)?.id || '';
   tutto();

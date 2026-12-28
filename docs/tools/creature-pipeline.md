@@ -109,7 +109,7 @@ anche nei TOML:
 - **Giunte di colore tra le ciocche** (`tavola.py`, `giunta_vicina()` e `leviga()`, dal 22/12): la prima toglie il gradino ciocca per ciocca, la seconda
   liscia un segno in una zona del volto senza toccare il resto.
 - **Volto:** occhi separati con `face_pass.py`; se la base color del viso resta sgranata, ridipingere il volto.
-- **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
+- **Superato da D-078: nessun contorno sui lavori nuovi.** **Contorno** (`style_c_render.py`): filo seppia scuro `#4A3021`, spessore circa 0,3% dell'altezza (prima 1%), sul
   viso 0,3 di quello del corpo.
 - **Render:** primi piani del volto (fronte e 3/4, stile c e clay) per ogni creatura.
 - **Resa dei render** (`style_c_render.py --resa`, dal 21/12): `viva` e' il default. AO cotta moltiplicata nelle pieghe,

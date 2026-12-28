@@ -11,7 +11,14 @@ Dati verificati il 20/12/2026: vedi [Fonti](#fonti). Le regole Steam cambiano: r
 
 ---
 
-## Stato al 21/12/2026
+## Stato al 28/12/2026
+
+- **Si lavora solo su The Narrows, Wren e le sue animazioni.** Trama, creature e altre terre sono in pausa per scelta di Valerio (27/12).
+- **Obiettivo fissato (D-079):** la mappa definitiva è il porto più Cantina del mare, Cava e pineta, Secca del relitto, approvata sulla carta. Ordine: grigio delle tre zone (in corso), porto a livello finale con i tre attacchi, poi le zone una alla volta.
+- **Fasi del lavoro su The Narrows:** 0 stile e concept (siamo qui), 1 angolo campione, 2 volumi in grigio e modello di Wren, 3 produzione, 4 rifinitura. Pezzi delle fasi 1 e 2 sono già partiti.
+- Dettagli: [Narrows](stato/narrows.md), [Wren](stato/wren.md).
+
+## Stato al 21/12/2026 (storico)
 
 - **Fase 0 (setup): completata.** Repo, Godot 4.7.2, addon, skill, PC ([SETUP_PC.md](SETUP_PC.md)), regole condivise tra sessioni ([COORDINATION.md](COORDINATION.md), [DECISIONS.md](DECISIONS.md)).
 - **Fase 1 (concept): fatta.** Direzione in [ADR 0002](decisions/0002-direzione-gioco.md); bestiario di 104 creature; trama, meccaniche, art direction e livello di Stillmere scritti e in revisione continua.
