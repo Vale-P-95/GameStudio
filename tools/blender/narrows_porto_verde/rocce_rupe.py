@@ -63,6 +63,8 @@ def chiudi(me, quanto):
     orlo = [e for e in b.edges if e.is_boundary]
     vecchie = len(b.faces)
     alto = max(v.co.z for v in b.verts)
+    for e in orlo:
+        e.smooth = False  # la faccia della scansione non deve piegare la luce del fianco
     for giro in range(3):
         nuovi = bmesh.ops.extrude_edge_only(b, edges=orlo)["geom"]
         for v in (g for g in nuovi if isinstance(g, bmesh.types.BMVert)):
@@ -71,6 +73,14 @@ def chiudi(me, quanto):
             v.co.z -= quanto / 3 * cima
             v.co.x *= 1 - 0.012 * giro
         orlo = [g for g in nuovi if isinstance(g, bmesh.types.BMEdge) and g.is_boundary]
+        vicini = {}
+        for e in orlo:
+            for v in e.verts:
+                vicini.setdefault(v, []).append(e.other_vert(v))
+        for _ in range(4):  # l'orlo frastagliato si calma, o il fianco diventa una tenda a pieghe
+            medie = {v: sum((u.co for u in altri), Vector()) / len(altri) for v, altri in vicini.items() if len(altri) == 2}
+            for v, m in medie.items():
+                v.co = v.co.lerp(m, 0.6)
     b.faces.ensure_lookup_table()
     for f in b.faces[vecchie:]:
         f.material_index = 1  # sul prolungamento la scansione si stirerebbe in strisce: porta la pietra della rupe di fondo

@@ -147,6 +147,7 @@ ANGOLO = carica("angolo_marea.glb")
 # da, a (x, z), normale verso chi guarda, quota al piede e in cima, scala, quanto la cima viene avanti (gradi), sporgenza a mezza altezza
 PARETI = {
     "est_bassa": ((40.6, -2.0), (61.0, -2.0), (0, 1), -0.4, 13.0, 1.12, 12, 0.1),
+    "est_fianco": ((40.0, -17.0), (40.0, -3.0), (-1, 0), 3.0, 13.0, 1.0, 10, -0.9),
     "est_media": ((39.0, -18.2), (61.0, -18.2), (0, 1), 12.4, 19.0, 1.12, 10, 0.2),
     "dietro_rimessa": ((30.0, -18.7), (40.0, -18.7), (0, 1), 10.4, 19.0, 1.05, 16, -0.4),
     "est_scala": ((30.3, -36.4), (30.3, -22.0), (-1, 0), 11.6, 19.0, 1.0, 20, -0.4),
@@ -186,6 +187,8 @@ for nome, (da, a, n, y0, y1, s, alza, sporge) in PARETI.items():
             rocce.metti(prossimo, p[0], piede, p[1], gira + caso.normal(0, 0.07), k, math.radians(alza + caso.uniform(-3, 3)))
             t = c + mezza * 0.80
             prossimo = "rupe_b" if prossimo == "rupe_a" or caso.random() < 0.45 or lungo < 15 else "rupe_a"
+for y, k, rientra in ((-0.6, 1.15, 0.0), (3.4, 1.1, 0.35), (7.6, 1.1, 0.7)):  # lo spigolo accanto alla rimessa, dove due pareti mostrano il fianco
+    rocce.metti("rupe_b", 39.9 + rientra, y, -1.9 - rientra, math.radians(-45), k, math.radians(9))
 for gradi, k in ((-100, 1.12), (-35, 1.18), (28, 1.12), (170, 1.05)):  # lo sperone della torre: quattro blocchi attorno
     a = math.radians(gradi)
     rocce.metti("rupe_b", -4.5 + math.sin(a) * 3.9, -0.6, -4.0 + math.cos(a) * 3.9, a, k, math.radians(14))
@@ -327,6 +330,8 @@ p = np.c_[X.ravel(), Z.ravel()]
 MASSI_SPIAGGIA = []
 fuori = np.hypot(np.maximum(np.maximum(AX0 - p[:, 0], p[:, 0] - AX1), 0), np.maximum(p[:, 1] - AZ, 0))
 via = distanza(p, STRADE["Dalla spiaggia alla porta"][1])
+arrivo = PORTO["luoghi"]["Spiaggia"]["punto"]  # anche dove Wren compare la sabbia e' battuta, alla quota della pianta
+via = np.minimum(via, np.hypot(p[:, 0] - arrivo[0], p[:, 1] - arrivo[2]))
 riva = sfuma(p[:, 1], 40, 33) * sfuma(p[:, 0], -2, 1.5) * sfuma(p[:, 0], 60.5, 58)
 h = (0.05 + 0.055 * frattale(p, 0.16, 81, 3) + 0.012 * frattale(p, 0.9, 83, 2)) * riva * sfuma(via, 0.4, 2.2)
 h = np.maximum(h, 0.004) + 0.28 * np.exp(-p[:, 1] / 1.1) * (0.6 + 0.4 * rumore(p, 0.5, 85)) * sfuma(via, 1.5, 3.0) * sfuma(p[:, 0], -2, 0)
@@ -338,6 +343,10 @@ sotto_angolo = (p[:, 0] > AX0 + 0.05) & (p[:, 0] < AX1 - 0.05) & (p[:, 1] < AZ -
 h[sotto_angolo] -= 0.05
 umido = np.clip(0.10 + 0.30 * sfuma(p[:, 1], 24, 40) + 0.10 * frattale(p, 0.2, 87, 3) + 0.14 * f_, 0, 1)
 ghiaia = np.clip(0.75 * np.exp(-p[:, 1] / 0.7) + 0.5 * sfuma(frattale(p, 0.13, 89, 3), 0.25, 0.7) + 0.55 * np.exp(-np.abs(p[:, 1] - 27 - 1.5 * rumore(p, 0.1, 91)) / 0.5), 0, 1)
+# verso i bordi la spiaggia prende la tinta del fondale, che continua oltre: nessuna riga fra le due sabbie
+dentro = sfuma(p[:, 1], 40, 30) * sfuma(p[:, 0], -2, 6) * sfuma(p[:, 0], 60.5, 52)
+umido = 0.30 + (umido - 0.30) * dentro
+ghiaia = ghiaia * dentro
 nx = len(passi_x)
 f = []
 for j in range(len(passi_z) - 1):
@@ -347,7 +356,7 @@ for j in range(len(passi_z) - 1):
             continue
         a = j * nx + i
         f.append((a, a + nx, a + nx + 1, a + 1))
-spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[np.zeros(len(p)), umido, ghiaia, np.ones(len(p))])
+spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[0.5 * (1 - f_) * dentro, umido, ghiaia, np.ones(len(p))])
 SABBIA = albero([(spiaggia.data, None), (ANGOLO["terreno"], None)])
 
 

@@ -1,6 +1,6 @@
 shader_type spatial;
 // La sabbia del porto e il fondale: la stessa dell'angolo di marea, bagnata dall'ultima onda passata.
-// Colore dei vertici: verde = umido, blu = ghiaia. Il fondale non ha tinte: arriva bianco.
+// Colore dei vertici: rosso = lontano dall'angolo (fino a 0,5), verde = umido, blu = ghiaia. Il fondale non ha tinte: arriva bianco.
 #include "res://assets/art/shaders/harbour_waves.gdshaderinc"
 uniform sampler2D macchie : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform sampler2D sabbia_colore : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -44,6 +44,18 @@ void fragment() {
 	c = mix(c, texture(ghiaia_colore, p / 1.3).rgb, gh);
 	n = mix(n, texture(ghiaia_normali, p / 1.3).xyz, gh);
 	vec2 s = (n.xy * 2.0 - 1.0) * 1.9;
+	// lontano dall'angolo la sabbia aperta: più chiara all'asciutto, increspata dal vento a chiazze, con qualche guscio
+	float aperta = min(COLOR.r * 2.0, 1.0) * (1.0 - fondale) * (1.0 - gh);
+	float asciutta = aperta * (1.0 - smoothstep(0.15, 0.45, bagnato));
+	float giro = (p.y * 0.94 + p.x * 0.34 + (m1.b - 0.5) * 0.55 + (m3.r - 0.5) * 2.2) * 6.2832 / 0.17;
+	float nitide = 1.0 - smoothstep(0.9, 2.6, fwidth(giro));
+	float increspa = aperta * smoothstep(0.32, 0.52, m3.b * 0.6 + m1.g * 0.4) * nitide;
+	s.y -= cos(giro) * 0.62 * increspa;
+	c *= 1.0 + 0.13 * sin(giro) * increspa;
+	c *= mix(1.0, 1.32, asciutta);
+	vec4 m4 = texture(macchie, p / 0.31);
+	float gusci = aperta * smoothstep(0.90, 0.95, m4.r * 0.75 + m1.b * 0.35);
+	c = mix(c, texture(ghiaia_colore, p / 0.47).rgb * 2.1, gusci);
 	vec3 nw = normalize(fw + vec3(s.x, 0.0, -s.y));
 	c *= mix(0.98, 0.34, smoothstep(0.18, 0.75, bagnato));
 	float ruvido = mix(0.92, 0.36 + 0.18 * m2.b, smoothstep(0.25, 0.80, bagnato));
