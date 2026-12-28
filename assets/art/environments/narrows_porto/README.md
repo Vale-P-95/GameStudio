@@ -6,6 +6,8 @@
 - `porta_porto.glb`, `scala_porta.glb`, `rimessa_barche.glb`, `case_terrazza.glb`: gli altri edifici, ognuno dallo script con lo
   stesso nome in `tools/blender/narrows_porto/`. Dopo una modifica a `pianta.py`: `esporta.py`, poi i cinque script.
   Anteprima in 30 secondi senza Godot: `anteprima.py`.
+- `lanterne.glb`: le cinque lanterne, da `lanterne.py`, che stampa anche i punti delle fiamme da mettere nella scena.
+- `ardesia_lontana_*`: le ardesie viste da lontano, cotte da `tetto_lontano.py`; si rifanno se cambia `ardesia`.
 - `*.tres`: i materiali. Le superfici del modello portano il loro nome; il colore dei vertici tinge ogni pietra e ogni asse.
 - `*_colore`, `*_normali`, `*_orm`: fatte con `tools/blender/narrows_porto/materiali_veri.py`, compresse BC7 con mipmap.
 
@@ -14,6 +16,7 @@
 | pietra | 1,5 m, 4K | [rock_08](https://polyhaven.com/a/rock_08) | 50 MB |
 | intonaco (con altezza, 2K) | 4 m, 4K | [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered), rock_08 | 55 MB |
 | ardesia | 2 m, 4K | rock_08 | 50 MB |
+| ardesia_lontana | 4 × 3,48 m, 1K | le ardesie qui sopra | 4 MB |
 | legno | 0,7 m, 2K | [rough_wood](https://polyhaven.com/a/rough_wood) | 17 MB |
 | corda (cime, rete, vimini) | 0,12 m, 512 | nessuna, fatta dallo script | 0,7 MB |
 
