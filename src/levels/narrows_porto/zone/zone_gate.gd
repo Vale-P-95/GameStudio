@@ -1,10 +1,16 @@
-## A gate that opens from one side only, the first time Wren comes to it, and stays open.
+## Something that shuts a way and can be cleared from one place only, the first time Wren comes
+## there, and stays open: the bar of the slide, the fallen masthead and the hatch of the wreck.
 class_name ZoneGate
 extends StaticBody3D
+
+signal opened
 
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
 const REACH := Vector3(3.0, 2.5, 5.0)
+## Where the way is seen through: the room around the place that clears it is smaller there.
+const GRATE_REACH := Vector3(1.6, 2.0, 1.6)
+const BARS := 6
 
 var is_open := false
 
@@ -13,28 +19,38 @@ var is_open := false
 func build(spec: Dictionary, material: Material) -> void:
 	name = spec["nome"]
 	collision_layer = LAYER_WORLD
-	var numbers: Array = spec["scatola"]
-	var low := NarrowsPorto.point_of(numbers.slice(0, 3))
-	var size := NarrowsPorto.point_of(numbers.slice(3, 6)) - low
-	position = low + size * 0.5
+	var size: Vector3
+	var from: Vector3
+	if spec.has("scatola"):
+		var numbers: Array = spec["scatola"]
+		var low := NarrowsPorto.point_of(numbers.slice(0, 3))
+		size = NarrowsPorto.point_of(numbers.slice(3, 6)) - low
+		position = low + size * 0.5
+		from = position + Vector3(spec["apre"][0], 0.0, spec["apre"][1])
+	else:
+		size = NarrowsPorto.point_of(spec["misure"])
+		position = NarrowsPorto.point_of(spec["centro"])
+		rotation.y = deg_to_rad(spec["gradi"])
+		from = NarrowsPorto.point_of(spec["apre"])
 	var box := BoxShape3D.new()
 	box.size = size
 	var shape := CollisionShape3D.new()
 	shape.shape = box
 	add_child(shape)
-	var planks := BoxMesh.new()
-	planks.size = size
-	planks.material = material
-	var drawn := MeshInstance3D.new()
-	drawn.mesh = planks
-	add_child(drawn)
+	var grate: bool = spec.get("grata", false)
+	if grate:
+		for i in BARS:
+			var across := size.x * ((i + 0.5) / BARS - 0.5)
+			_draw(Vector3(size.x * 0.4 / BARS, size.y, size.z), Vector3(across, 0.0, 0.0), material)
+	else:
+		_draw(size, Vector3.ZERO, material)
 	var side := Area3D.new()
 	side.collision_layer = 0
 	side.collision_mask = LAYER_PLAYER_BODY
 	side.monitorable = false
-	side.position = Vector3(spec["apre"][0], 0.0, spec["apre"][1])
+	side.position = transform.affine_inverse() * from
 	var room := BoxShape3D.new()
-	room.size = REACH
+	room.size = GRATE_REACH if grate else REACH
 	var where := CollisionShape3D.new()
 	where.shape = room
 	side.add_child(where)
@@ -48,3 +64,14 @@ func open() -> void:
 	is_open = true
 	for child in get_children():
 		child.queue_free()
+	opened.emit()
+
+
+func _draw(size: Vector3, at: Vector3, material: Material) -> void:
+	var planks := BoxMesh.new()
+	planks.size = size
+	planks.material = material
+	var drawn := MeshInstance3D.new()
+	drawn.mesh = planks
+	drawn.position = at
+	add_child(drawn)

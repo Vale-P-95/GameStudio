@@ -3,7 +3,8 @@
 ##
 ##   godot --path . res://src/levels/narrows_porto/zone/zone_tour.tscn -- [film=DIR] [part=all]
 ##     [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1]
-## part: all, quarry, cellar, reef. film: writes a JPEG per frame (add --fixed-fps 30). bench:
+## part: all, quarry, cellar, reef; wreck goes round the ship alone.
+## film: writes a JPEG per frame (add --fixed-fps 30). bench:
 ## writes the times of the frames and the video memory. views: draws only the still views of the
 ## JSON file into film, {"name": {"eye": [x, y, z], "at": [x, y, z], "fov": 55, "light": "..."}}, or
 ## "wren": [x, y, z], "towards": [x, z], "pitch": degrees for the camera of the game.
@@ -66,13 +67,17 @@ const PARTS: Dictionary[String, Array] = {
 		Vector2(-34.6, -42.7),
 		Vector2(-49.4, -42.7),
 		Vector2(-49, -38),
-		Vector2(-46.4, -32),
-		Vector2(-45.48, -28.37),
-		Vector2(-44.02, -15.53),
-		Vector2(-44.89, -11.21),
-		Vector2(-44.5, -5),
-		Vector2(-40, 4),
-		Vector2(-30, 6),
+		Vector2(-47.5, -32),
+		Vector2(-44.7, -29.4),
+		Vector2(-44.4, -26.1),
+		Vector2(-42.9, -19.8),
+		Vector2(-42.8, -13.3),
+		Vector2(-41.6, -11.3),
+		Vector2(-39.4, -8.6),
+		Vector2(-35.6, -9.4),
+		Vector2(-32.2, -6.5),
+		Vector2(-30.2, -1),
+		Vector2(-29, 4.6),
 		Vector2(-22.4, 6),
 		Vector2(-9, 6),
 		Vector2(-3, 6),
@@ -80,7 +85,11 @@ const PARTS: Dictionary[String, Array] = {
 		Vector2(24, 4.6)
 	]
 }
+## The round of the wreck comes with its layout: door, hold, deck, bow, cabin, hatch.
+const WRECK := "wreck"
 const REACHED := 0.45
+const REACHED_LEAP := 0.2
+const PAUSE := 0.25
 ## How far ahead of her on the way the camera looks (m), and how fast it turns (1/s).
 const LOOK_AHEAD := 3.5
 const CAMERA_TURN := 3.2
@@ -97,6 +106,8 @@ var _frame := 0
 var _times: PackedFloat32Array = []
 var _gpu_times: PackedFloat32Array = []
 var _clock := 0.0
+var _goal := Vector2.INF
+var _after := Vector2.INF
 
 
 func _ready() -> void:
@@ -165,8 +176,17 @@ func _process(delta: float) -> void:
 		)
 
 
+## Steers at the pace of the body: a jump belongs to one tick, however slow the film is.
+func _physics_process(_delta: float) -> void:
+	if _goal.is_finite():
+		_steer(_goal, _after)
+
+
 func _go_round(title: String) -> bool:
-	var way: Array = PARTS[title]
+	var way: Array = PARTS.get(title, [])
+	if title == WRECK:
+		for corner: Array in _level.data["giro_del_relitto"]:
+			way.append(Vector2(corner[0], corner[2]))
 	if _clock == 0.0:
 		var spot := _on_ground(way[0])
 		_wren.global_position = spot
@@ -180,17 +200,31 @@ func _go_round(title: String) -> bool:
 			_clock += get_process_delta_time()
 	var from := _clock
 	var last := _clock
+	var leaps: Array[Vector2] = []
+	if title == WRECK:
+		for corner: Array in _level.data["strada_alta"]:
+			leaps.append(Vector2(corner[0], corner[2]))
 	for next in range(1, way.size()):
 		var goal: Vector2 = way[next]
-		while _flat().distance_to(goal) > REACHED:
+		# Before a jump she stands in the middle, to have room for the run-up.
+		var leap := leaps.any(func(at: Vector2) -> bool: return at.distance_to(goal) < 0.8)
+		while _flat().distance_to(goal) > (REACHED_LEAP if leap else REACHED):
 			if _clock - last > PATIENCE:
 				print("%s: ferma in %s" % [title, _wren.global_position])
 				return false
-			_steer(goal, way[mini(next + 1, way.size() - 1)])
+			_goal = goal
+			_after = way[mini(next + 1, way.size() - 1)]
 			await get_tree().process_frame
 			_clock += get_process_delta_time()
 			_keep_frame()
 		last = _clock
+		if leap:
+			_goal = Vector2.INF
+			_wren.input.move = Vector2.ZERO
+			while _clock - last < PAUSE:
+				await get_tree().process_frame
+				_clock += get_process_delta_time()
+				_keep_frame()
 	print("%s: %.1f s" % [title, _clock - from])
 	return true
 
@@ -209,7 +243,7 @@ func _steer(goal: Vector2, after: Vector2) -> void:
 	if left < LOOK_AHEAD:
 		look = goal.lerp(after, minf((LOOK_AHEAD - left) / maxf(goal.distance_to(after), 0.1), 1.0))
 	var rig := _wren.camera_rig
-	var turn := 1.0 - exp(-CAMERA_TURN * get_process_delta_time())
+	var turn := 1.0 - exp(-CAMERA_TURN * get_physics_process_delta_time())
 	if here.distance_to(look) > 0.8:
 		rig.yaw = lerp_angle(rig.yaw, _yaw_to(look), turn)
 	var falls := (
@@ -217,8 +251,26 @@ func _steer(goal: Vector2, after: Vector2) -> void:
 	)
 	rig.pitch = lerpf(rig.pitch, PITCH_DOWN if falls else PITCH, turn)
 	var aside := _yaw_to(goal) - rig.yaw
-	_wren.input.sprint = not rides
-	_wren.input.move = Vector2.ZERO if rides else Vector2(-sin(aside), -cos(aside))
+	var climbs: bool = _options.get("part", "") == WRECK
+	var pace := minf(1.0, left) if climbs else 1.0
+	_wren.input.sprint = not rides and not climbs
+	_wren.input.jump_pressed = climbs and _at_an_edge(goal - here)
+	_wren.input.move = Vector2.ZERO if rides else Vector2(-sin(aside), -cos(aside)) * pace
+
+
+## True where the ground ends in front of her: there she jumps, unless a ladder takes her down.
+func _at_an_edge(way: Vector2) -> bool:
+	if not _wren.is_on_floor() or _wren.state != Player.State.MOVE:
+		return false
+	var step := way.normalized() * 0.35
+	var ahead := _wren.global_position + Vector3(step.x, 0.0, step.y)
+	for ladder: KitLadder in get_tree().get_nodes_in_group(KitLadder.GROUP):
+		if ladder.top.distance_to(ahead) < 1.5:
+			return false
+	var under := PhysicsRayQueryParameters3D.create(
+		ahead + Vector3.UP * 0.3, ahead + Vector3.DOWN * 0.8, 1
+	)
+	return _wren.get_world_3d().direct_space_state.intersect_ray(under).is_empty()
 
 
 func _yaw_to(point: Vector2) -> float:

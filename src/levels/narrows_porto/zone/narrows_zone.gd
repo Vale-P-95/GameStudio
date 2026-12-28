@@ -9,6 +9,8 @@ const ZONES := "res://src/levels/narrows_porto/data/zone_grigio.json"
 
 const LANTERN_COLOR := Color(1.0, 0.72, 0.42)
 const LANTERN_REACH := 11.0
+## Between the rungs of a ladder (m).
+const RUNG_GAP := 0.3
 
 ## In the shaft of the hoist the rock keeps the camera near her: a wide view, from higher up, with
 ## her and the sling at the side of the picture.
@@ -36,6 +38,8 @@ func _ready() -> void:
 		add_child(gate)
 		gate.build(spec, _surface("legno"))
 		gates.append(gate)
+	for spec: Dictionary in data["scale_a_pioli"]:
+		_stand_ladder(spec)
 	for lamp: Array in data["lumi"]:
 		_hang_lantern(point_of(lamp))
 	if not with_player:
@@ -70,3 +74,44 @@ func _hang_lantern(at: Vector3) -> void:
 	lantern.omni_range = LANTERN_REACH
 	lantern.omni_attenuation = 1.2
 	add_child(lantern)
+
+
+## A ladder to climb; one that hangs from a hatch comes down when that is opened.
+func _stand_ladder(spec: Dictionary) -> void:
+	var ladder := KitLadder.new()
+	ladder.foot = point_of(spec["piede"])
+	ladder.top = point_of(spec["cima"])
+	ladder.normal = Vector3(spec["verso"][0], 0.0, spec["verso"][1]).normalized()
+	ladder.exit = point_of(spec["uscita"])
+	var tall := ladder.top.y - ladder.foot.y
+	var across := ladder.normal.cross(Vector3.UP)
+	var wood := _surface("legno")
+	for side in [-1.0, 1.0]:
+		_draw_pole(
+			ladder, Vector3(0.07, tall, 0.07), across * 0.25 * side + Vector3.UP * tall * 0.5, wood
+		)
+	for i in int(tall / RUNG_GAP):
+		_draw_pole(ladder, Vector3(0.5, 0.05, 0.05), Vector3.UP * (i + 0.5) * RUNG_GAP, wood)
+	add_child(ladder)
+	if not spec.has("dopo"):
+		ladder.add_to_group(KitLadder.GROUP)
+		return
+	ladder.visible = false
+	for gate in gates:
+		if gate.name == spec["dopo"]:
+			gate.opened.connect(_let_down.bind(ladder))
+
+
+func _let_down(ladder: KitLadder) -> void:
+	ladder.visible = true
+	ladder.add_to_group(KitLadder.GROUP)
+
+
+func _draw_pole(ladder: KitLadder, size: Vector3, at: Vector3, material: Material) -> void:
+	var pole := BoxMesh.new()
+	pole.size = size
+	pole.material = material
+	var drawn := MeshInstance3D.new()
+	drawn.mesh = pole
+	drawn.transform = Transform3D(Basis.looking_at(ladder.normal), ladder.foot + at)
+	ladder.add_child(drawn)

@@ -182,3 +182,98 @@ func test_the_way_out_of_the_hoist_is_open_when_she_arrives() -> void:
 		. is_false()
 	)
 	wren.free()
+
+
+## The round of the wreck, in the order it is found: the stern door and the hold are walked in the
+## routes; here she jumps from the broken deck to the bow over the two rocks, winds the windlass,
+## comes back over the rocks, enters the cabin, opens the hatch and climbs down to the hold and up.
+func test_the_high_road_and_the_short_way_of_the_wreck() -> void:
+	var masthead := _gate("Cima dell'albero caduta")
+	var hatch := _gate("Grata del boccaporto")
+	var road: Array[Vector3] = []
+	for corner: Array in _level.data["strada_alta"]:
+		road.append(NarrowsPorto.point_of(corner))
+	var wren := _wren_at(road[0])
+	await PhysicsTicks.run(self, 20)
+	for i in range(1, road.size()):
+		await _go(wren, road[i], i >= 2 and i <= 4)
+		_assert_near(wren, road[i], "strada alta, tappa %d" % i)
+	assert_bool(masthead.is_open).is_true()
+	assert_bool(hatch.is_open).is_false()
+	road.reverse()
+	for i in range(1, road.size()):
+		await _go(wren, road[i], i >= 2 and i <= 4)
+		_assert_near(wren, road[i], "ritorno, tappa %d" % i)
+	for corner: Array in _level.data["porta_della_cabina"]:
+		await _go(wren, NarrowsPorto.point_of(corner), false)
+		_assert_near(wren, NarrowsPorto.point_of(corner), "porta della cabina")
+	var ladder: Dictionary = _level.data["scale_a_pioli"][0]
+	await _go(wren, NarrowsPorto.point_of(ladder["uscita"]), false, 60)
+	assert_bool(hatch.is_open).is_true()
+	wren.free()
+	# The ladder of the hatch, from the hold up to the cabin.
+	var foot := NarrowsPorto.point_of(ladder["piede"])
+	var side := Vector3(ladder["verso"][0], 0.0, ladder["verso"][1])
+	wren = _wren_at(foot + side * 0.9)
+	await PhysicsTicks.run(self, 10)
+	await _go(wren, NarrowsPorto.point_of(ladder["uscita"]), false, 400)
+	_assert_near(wren, NarrowsPorto.point_of(ladder["uscita"]), "su per il boccaporto")
+	wren.free()
+
+
+## From the rocks beside the hull to the gap in its side: she climbs with the jump button.
+func test_the_rocks_lead_up_to_the_deck() -> void:
+	var road: Array = _level.data["salita_dagli_scogli"]
+	var wren := _wren_at(NarrowsPorto.point_of(road[0]))
+	await PhysicsTicks.run(self, 20)
+	for i in range(1, road.size()):
+		var goal := NarrowsPorto.point_of(road[i])
+		for tick in 240:
+			var way := (goal - wren.global_position) * Vector3(1.0, 0.0, 1.0)
+			if way.length() < 0.35 and wren.is_on_floor():
+				break
+			wren.camera_rig.yaw = MovementMath.yaw_of(way)
+			wren.input.move = Vector2(0.0, -minf(1.0, way.length()))
+			wren.input.jump_pressed = wren.is_on_wall() and goal.y > wren.global_position.y + 0.4
+			await get_tree().physics_frame
+		wren.input.move = Vector2.ZERO
+		await PhysicsTicks.run(self, 12)
+		_assert_near(wren, goal, "scogli, tappa %d" % i)
+	wren.free()
+
+
+func _gate(title: String) -> ZoneGate:
+	for gate in _level.gates:
+		if gate.name == title:
+			return gate
+	return null
+
+
+func _assert_near(wren: Player, goal: Vector3, what: String) -> void:
+	(
+		assert_float(wren.global_position.distance_to(goal))
+		. override_failure_message(
+			"%s: lei in %s invece di %s" % [what, wren.global_position, goal]
+		)
+		. is_less(0.9)
+	)
+
+
+## Runs straight to `goal`; with `leaps` she jumps where the ground ends, and waits to land.
+func _go(wren: Player, goal: Vector3, leaps: bool, patience := 240) -> void:
+	var space := wren.get_world_3d().direct_space_state
+	for i in patience:
+		var way := (goal - wren.global_position) * Vector3(1.0, 0.0, 1.0)
+		if way.length() < 0.3 and wren.is_on_floor():
+			break
+		wren.camera_rig.yaw = MovementMath.yaw_of(way)
+		wren.input.move = Vector2(0.0, -minf(1.0, way.length()))
+		if leaps and wren.is_on_floor():
+			var ahead := wren.global_position + way.normalized() * 0.35
+			var under := PhysicsRayQueryParameters3D.create(
+				ahead + Vector3.UP * 0.3, ahead + Vector3.DOWN * 0.5, 1
+			)
+			wren.input.jump_pressed = space.intersect_ray(under).is_empty()
+		await get_tree().physics_frame
+	wren.input.move = Vector2.ZERO
+	await PhysicsTicks.run(self, 12)

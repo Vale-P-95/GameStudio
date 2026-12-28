@@ -21,6 +21,7 @@ from shapely.geometry import Polygon, box
 QUI = Path(__file__).resolve()
 sys.path.insert(0, str(QUI.parents[1]))
 import mare as M  # noqa: E402
+import relitto as R  # noqa: E402
 
 DATI = QUI.parents[4] / "src/levels/narrows_porto/data"
 BANCHINA, LOCANDA, FONDO = 3.5, 23.0, -9.5
@@ -34,7 +35,7 @@ SCOGLIO = [(-52, 44), (-55, 24), (-54, 10), (-48, -2), (-36, -10), (-25, -9), (-
 # lo scivolo dei blocchi, dal fondo della cava al piazzale della rimessa
 SCIVOLO_ALTO, SCIVOLO_BASSO, SCIVOLO_LARGO = (55.0, 28.0), (41.6, 9.24), 4.4
 
-pezzi, percorsi, luoghi = [], {}, {}
+pezzi, percorsi, luoghi, nave = [], {}, {}, []
 
 
 def punto(x, y, z):
@@ -333,38 +334,8 @@ def relitto():
     for i, (x, y, r, a) in enumerate(((-56, 30, 2.6, 4.5), (-57, 19, 2.2, 3.4), (-57, 8, 2.8, 5.0), (-53, -3, 2.2, 3.6), (-46, -8, 2.6, 4.2), (-38, -13, 2.0, 3.0),
                                       (-53.5, 34, 1.6, 2.6), (-34.5, 26, 1.4, 1.6), (-49, 3.5, 1.3, 1.5), (-29, -8, 0.9, 1.2))):
         masso("scoglio", x, y, 0, r, a, 100 + i)
-    # la nave: u va da poppa a prua, w verso levante; la poppa e' cava e si attraversa
-    def nave(cx, cy, gradi):
-        c, s = math.cos(math.radians(gradi)), math.sin(math.radians(gradi))
-        return lambda u, w, z: (cx + u * c - w * s, cy + u * s + w * c, z)
-
-    def tavola(nome, f, u0, u1, w0, w1, sotto, sopra, m="legno"):
-        solido(nome, [f(u, w, q(u, w)) for u in (u0, u1) for w in (w0, w1) for q in (sotto, sopra)], m)
-
-    def piana(z, du=0.0, dw=0.0):
-        return lambda u, w: z + du * u + dw * w
-
-    p = nave(-44.0, 20.0, -80.0)
-    ponte = piana(4.3, -0.10, 0.06)
-    tavola("stiva", p, -6.5, 6.2, -2.6, 2.6, piana(-1), piana(0.75))
-    tavola("ponte di poppa", p, -6.5, 5.0, -3.2, 3.2, lambda u, w: ponte(u, w) - 0.25, ponte)
-    for w in (-3.2, 2.9):
-        tavola("fiancata", p, -6.5, 6.5, w, w + 0.3, piana(-1), lambda u, v: ponte(u, v) + (0.9 if u < 0 else 0.2))
-    for w0, w1 in ((-3.2, -1.1), (1.1, 3.2)):
-        tavola("specchio di poppa", p, -6.8, -6.5, w0, w1, piana(-1), piana(6.4))
-    tavola("specchio di poppa", p, -6.8, -6.5, -1.1, 1.1, piana(3.3), piana(6.4))
-    tavola("tavole crollate", p, 5.0, 12.2, 0.6, 2.6, lambda u, w: ponte(5, w) - 0.25 - (u - 5) * 0.47, lambda u, w: ponte(5, w) - (u - 5) * 0.47)
-    cilindro("albero spezzato", p(1.0, 0, 2.5), p(4.5, 3.5, 18.5), 0.32, 0.2, "legno")
-    cilindro("pennone", p(2.6, -1.6, 13.5), p(5.2, 7.0, 15.2), 0.13, 0.09, "legno")
-    q = nave(-37.5, 3.0, -55.0)
-    prua = piana(1.6, 0.21)
-    solido("prua", [q(u, w, z) for u, w, z in ((-4.5, -2.9, -1), (-4.5, 2.9, -1), (-4.5, -2.9, prua(-4.5, 0)), (-4.5, 2.9, prua(-4.5, 0)), (1.5, -2.6, prua(1.5, 0)),
-                                                (1.5, 2.6, prua(1.5, 0)), (5.2, 0, prua(5.2, 0)), (4.0, 0, -1), (1.5, -1.6, -1), (1.5, 1.6, -1))], "legno")
-    cilindro("bompresso", q(4.4, 0, 2.6), q(9.5, 0, 5.2), 0.18, 0.1, "legno")
-    # chi pesca sulla secca tiene in stiva le nasse, all'asciutto su un tavolato
-    for i in range(4):
-        u, w = 1.6 + 0.75 * (i % 2), -1.95 + 0.0 * i
-        tavola("nasse", p, u, u + 0.65, w - 0.35, w + 0.3, piana(0.75), piana(1.25 + 0.5 * (i // 2)))
+    nave.extend(R.costruisci(sys.modules[__name__]))  # le sue misure stanno in relitto.py
+    p, q = R.p, R.q
     # la fune della zattera, da palo a palo
     for x, y in ((-24.4, -4.3), (-2.0, -4.3)):
         cilindro("palo della fune", (x, y, -2), (x, y, 1.7), 0.16, 0.14, "legno", 8)
@@ -376,12 +347,17 @@ def relitto():
             scatola("palo del pontile", x - 0.12, x + 0.12, y - 0.12, y + 0.12, -3, 0.9, "legno")
     percorso("Al promontorio", LOCANDA, [(2, 52), (-14, 52), (-26, 49.2), (-34, 48.9)], LOCANDA)
     percorso("Giu' alla secca", LOCANDA, [(-34, 48.5), (ovest - 1.4, 48.5), (ovest - 1.4, 45.6), (est + 1.4, 45.6), (est + 1.4, 42.7), (ovest - 1.4, 42.7), (-49, 38)], SECCA)
-    a, b, c = p(-8.5, 0, 0)[:2], p(4.4, -0.8, 0)[:2], p(8.5, -2.4, 0)[:2]
-    percorso("Attraverso il relitto", SECCA, [(-49, 38), (-46.4, 32), a, b, c, (-44.5, 5), (-40, -4), (-30, -6), (-26, -6)], SECCA)
+    stiva = [p(-9.4, 0.95)[:2], p(-6.0, 0.95)[:2], p(-3.4, 0.6)[:2], p(0.4, 1.1)[:2], p(6.8, 0.0)[:2]]
+    percorso("Attraverso la stiva", SECCA, [(-49, 38), (-47.5, 32), *stiva, p(9.0, 0.85)[:2], p(12.0, 2.6)[:2], (-35.6, 9.4), (-32.2, 6.5), (-30.2, 1), (-29, -4.6), (-26, -6)], SECCA)
+    percorso("Dalla spaccatura al ponte", SECCA, [p(11.7, 2.35)[:2], p(4.6, 2.2)[:2], p(1.4, 2.4)[:2], p(-0.8, 1.6)[:2]], R.ponte(-0.8, 1.6))
+    percorso("All'argano di prua", SECCA, [q(-7.4, 1.6)[:2], q(-4.0, 1.6)[:2], q(0.6, 0)[:2]], R.ponte_di_prua(0.6))
     percorso("Dal pontile alla spiaggia", 0.25, [(-8, -6), (-3, -6), (3, -5), (20, -5)], 0.0)
     luogo("Testa della discesa", -33, 48.9, LOCANDA, -1, -0.3)
     luogo("Secca", -49, 37.5, SECCA, 0.3, -1)
-    luogo("Relitto", -46.2, 30.5, SECCA, 0.1, -1)
+    luogo("Relitto", *p(-10.5, 0.95)[:2], SECCA, 0.1, -1)
+    luogo("Ponte del relitto", *p(3.4, 1.8)[:2], R.ponte(3.4, 1.8), -0.17, 0.98)
+    luogo("Cabina del relitto", *p(-3.6, 0.2)[:2], R.ponte(-3.6, 0.2), -0.17, 0.98)
+    luogo("Argano di prua", *q(0.4, 0)[:2], R.ponte_di_prua(0.4), 0.57, -0.82)
     luogo("Zattera, secca", -30, -6, SECCA, 1, 0)
     luogo("Zattera, spiaggia", -4, -6, 0.25, -1, 0)
     return z1, z2
@@ -449,7 +425,8 @@ def main():
             dict(nome="Zattera", da=punto(-22.4, -6, 0.3), a=punto(-10.95, -6, 0.3), chiama_da=[-3.0, 0.0], chiama_a=[3.2, 0.0]),
         ],
         # sbarra e lato da cui si apre (x, z)
-        cancelli=[dict(nome="Cancello dello scivolo", scatola=punto(40.0, 10.0, BANCHINA) + punto(40.25, 4.0, BANCHINA + 2.6), apre=[2.2, 0.0])],
+        cancelli=[dict(nome="Cancello dello scivolo", scatola=punto(40.0, 10.0, BANCHINA) + punto(40.25, 4.0, BANCHINA + 2.6), apre=[2.2, 0.0])] + nave[0],
+        scale_a_pioli=nave[1], strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5],
     )
     (DATI / "zone_grigio.json").write_text(json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"') + "\n")
     print(len(base["pezzi"]), "pezzi del porto,", len(pezzi), "in tutto")
