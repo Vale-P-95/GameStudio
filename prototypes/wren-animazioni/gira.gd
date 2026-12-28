@@ -22,7 +22,7 @@ const FILE: Array[String] = [
 	"terra/granite_setts_c.png"
 ]
 ## Spazio libero che serve su disco (byte).
-const SPAZIO := 4_000_000_000
+const SPAZIO := 6_000_000_000
 ## Oltre questi secondi di durata prevista non si parte: il PC serve anche ad altro.
 const TROPPO := 2400.0
 ## La misura del monitor di Valerio (QHD).
