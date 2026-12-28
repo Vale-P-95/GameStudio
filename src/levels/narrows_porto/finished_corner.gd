@@ -7,8 +7,8 @@ extends Node3D
 ## How the name of the mesh nobody sees begins: plain walls and roof that throw the shadow of all
 ## the stones.
 const SHADOW := "Ombra"
-## Render layer of what throws no shadow in the light of the open sky (OpenSky).
-const NO_SKY_LAYER := 1 << 10
+## Render layer of what throws a shadow in the sun only, not in the soft lights of dusk.
+const SUN_ONLY_LAYER := 1 << 10
 ## How the name of a mesh for far away begins; what follows is the name of the mesh it stands for.
 const FAR := "Lontano_"
 ## The far mesh comes this much before the near one goes (m), so that there is never none. They
@@ -25,9 +25,9 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 @export var model: PackedScene
 ## The meshes that throw a shadow of their own; for all the others SHADOW does.
 @export var casters: PackedStringArray = []
-## Those of them that throw none in the soft light of the open sky, where a door standing open
-## would draw a sharp shape on the paving.
-@export var no_sky_shadow: PackedStringArray = []
+## Those of them that throw it in the sun only: a door standing open next to a lantern would draw
+## a sharp shape on the paving.
+@export var sun_only: PackedStringArray = []
 ## The pieces of the grey plan it takes the place of. They are not drawn, and stay solid.
 @export var replaces: PackedStringArray = []
 ## Round things it adds where Wren walks: the middle of the base, with the radius (m) in w.
@@ -70,8 +70,8 @@ func _ready() -> void:
 			continue
 		if not casters.has(drawn.name):
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if no_sky_shadow.has(drawn.name):
-			drawn.layers = NO_SKY_LAYER
+		if sun_only.has(drawn.name):
+			drawn.layers = SUN_ONLY_LAYER
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
 			var material: Material = load(MATERIALS % worn)
@@ -100,6 +100,7 @@ func _ready() -> void:
 		var flame := _add_lamp(at, flame_color, flame_range)
 		# Without a shadow it would shine through the walls on the stairs behind them.
 		flame.shadow_enabled = true
+		flame.shadow_caster_mask &= ~SUN_ONLY_LAYER
 		flame.distance_fade_enabled = true
 		flame.distance_fade_begin = FLAME_FADE
 		flame.distance_fade_shadow = FLAME_SHADOW

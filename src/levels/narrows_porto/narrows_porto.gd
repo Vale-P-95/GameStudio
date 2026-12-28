@@ -69,11 +69,13 @@ var lighting: StillmereLighting
 
 var _view_index := 0
 var _place := ""
+var _high_quality := true
 ## Last place where she stood firm, where she comes back after a fall into the sea.
 var _firm := Transform3D.IDENTITY
 
 @onready var _clock: DayNightCycle = $DayNightCycle
 @onready var _sea: HarbourSea = $Sea
+@onready var _open_sky: OpenSky = $OpenSky
 @onready var _words: Label = %Words
 @onready var _place_words: Label = %PlaceWords
 
@@ -145,14 +147,20 @@ func choose_view(index: int, at_once := false) -> void:
 
 ## Called by GraphicsSettings: soft shadows need many samples, or they turn into dots.
 func apply_quality(high: bool) -> void:
+	_high_quality = high
 	sun.shadow_blur = sun_shadow_blur
-	RenderingServer.directional_soft_shadow_filter_set_quality(
-		(
-			RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
-			if high
-			else RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-		)
-	)
+	_filter_shadows()
+
+
+## At dusk two lights pay for the samples, and one step less is not seen: the sun is behind the
+## houses, and the open sky has wide shadows with no edge.
+func _filter_shadows() -> void:
+	var quality := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	if _high_quality and _open_sky.visible:
+		quality = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+	elif _high_quality:
+		quality = RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
+	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
 
 
 ## Moves the clock to one of LIGHTS and stops it there.
@@ -276,6 +284,7 @@ func _surface(material: String) -> ShaderMaterial:
 ## The painted sky, and what the clock needs to light the place.
 func _light() -> void:
 	sun = $Sun
+	_open_sky.visibility_changed.connect(_filter_shadows)
 	environment = ($WorldEnvironment as WorldEnvironment).environment
 	environment.sky = StorybookAtmosphere.make_sky()
 	lighting = StillmereLighting.load_file(lighting_path)
