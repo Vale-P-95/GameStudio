@@ -96,7 +96,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 - Fedeltà al concept: case più vicine e più rosa, pozze di marea più azzurre, luccichio del sole sul mare, roccia più calda, vista dello stretto senza parete in primo piano.
 - Caverna di Scilla: c'è solo la posizione (`cave` nel layout).
 - Immagine di confronto in `production/qa/evidence/environments/` per la versione finale.
-- Misura sul PC di Valerio contro i 16,7 ms.
+- Misura sul PC di Valerio contro i 16,7 ms a 2560 × 1440 (D-086).
 - Collegare dialoghi, missioni e abitanti (compresi i luoghi di S-ST1 e S-ST2, che non hanno ancora un POI).
 
 **Di altre sessioni:** arene di Bakunawa (N11) e adaro (N08), Scilla.

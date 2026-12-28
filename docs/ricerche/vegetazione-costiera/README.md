@@ -1,5 +1,7 @@
 # Vegetazione e rocce di costa: fonti e scelte
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [piante](../../tecniche/piante.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 28/12/2026 per il porto di The Narrows. Domanda: quali piante e rocce stanno davvero su una costa atlantica battuta dal vento, in che punto e perché.
 
 Le foto vere, con autore e licenza, stanno nella raccolta del progetto (`ricerche/riferimenti-reali/`, indice `INDICE-piante-rocce-porto.md`). Qui ci sono le fonti e le scelte.

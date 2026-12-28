@@ -1,5 +1,7 @@
 # Fisica del gioco: acqua, stoffa, corde, vegetazione, oggetti, movimento
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [fisica](../../tecniche/fisica.md), [vento](../../tecniche/vento.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato o provato.**
 
 ## Che cosa facciamo già (letto nel codice)
