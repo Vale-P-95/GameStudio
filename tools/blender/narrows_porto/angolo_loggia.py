@@ -17,7 +17,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import pianta  # noqa: E402
 from pezzi_veri import (BRUNO, GRIGIO, Cantiere, arco, assito, anello, banco, blocco, botte, cesta, ciotola, corsi, curva_arco, cuscino,  # noqa: E402
-                        falda, finestra, intonacata, lastricato, muro, pesce, rete, scatola, tinta_pietra, trave)
+                        cesta_lontana, falda, falda_lontana, finestra, intonacata, lastricato, muro, pesce, rete, scatola, stacca, tinta_pietra, trave)
 
 X0, X1, Y0, Y1, Z, GRONDA, COLMO, _ = pianta.EDIFICI["Loggia del pesce"]
 if "--colmo" in sys.argv:  # per confrontare tetti più o meno ripidi senza toccare la pianta
@@ -268,24 +268,45 @@ def oggetti(c):
         botte(c, lambda p, x=x: p + (x, 16.05, Z + 0.012), 0.315, 1.0 * c.a_caso(0.95, 1.0), coperta=True)
     rete(c, lambda p: p + (19.35, Y1 - 0.5 - 0.07, Z + 2.45))
     for x, y, r, h in ((18.6, 16.0, 0.27, 0.40), (19.4, 16.05, 0.24, 0.34), (20.15, 15.98, 0.29, 0.44)):
-        cesta(c, lambda p, x=x, y=y: p + (x, y, Z + 0.012), r, h)
         OGGETTI.append(("Cesta sotto la rete", x, y, Z, r, h))
     for x, y in ((22.88, 9.58), (23.22, 9.02)):  # botti pronte per il carro, fuori dal passaggio della porta
         if x + 0.3 < 23.52:
             botte(c, lambda p, x=x, y=y: p + (x, y, Z + 0.012), 0.30, 0.95)
             OGGETTI.append(("Botte pronta", x, y, Z, 0.30, 0.95))
-    cesta(c, lambda p: p + (22.62, 8.98, Z + 0.012), 0.27, 0.48, fine=2)
     OGGETTI.append(("Cesta pronta", 22.62, 8.98, Z, 0.27, 0.48))
+
+
+def ceste(c, fai=cesta, **vicina):
+    """Le ceste vuote sotto la rete, in una maglia loro: da lontano ne prende il posto una più semplice."""
+    for x, y, r, h in ((18.6, 16.0, 0.27, 0.40), (19.4, 16.05, 0.24, 0.34), (20.15, 15.98, 0.29, 0.44)):
+        fai(c, lambda p, x=x, y=y: p + (x, y, Z + 0.012), r, h)
+
+
+def cesta_pronta(c, fai=cesta, **vicina):
+    fai(c, lambda p: p + (22.62, 8.98, Z + 0.012), 0.27, 0.48, **vicina)
+
+
+def tetto_lontano(c):
+    meta, su = (Y0 + Y1) / 2, 0.03 + 0.035  # a metà dello spessore delle ardesie
+    a, b, g = X0 - SPORTO, X1 + SPORTO, Y0 - SPORTO - 0.04
+    q = [(a, g, GRONDA + su - 0.02), (b, g, GRONDA + su - 0.02), (b, meta, COLMO + su), (a, meta, COLMO + su)]
+    for posa in (lambda p: p, lambda p: np.stack([X0 + X1 - p[:, 0], Y0 + Y1 - p[:, 1], p[:, 2]], 1)):
+        falda_lontana(c, q, posa)
 
 
 def costruisci():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for i, (nome, fai) in enumerate((("LoggiaFacciata", facciata), ("LoggiaFianchi", fianchi), ("LoggiaTetto", tetto), ("LoggiaDentro", dentro),
-                                     ("Banchina", terreno), ("Oggetti", oggetti), ("Ombra", ombra))):
+                                     ("Banchina", terreno), ("Oggetti", oggetti), ("Ombra", ombra),
+                                     ("Ceste", ceste), ("Lontano_Ceste", lambda c: ceste(c, cesta_lontana)),
+                                     ("CestaPronta", lambda c: cesta_pronta(c, fine=2)), ("Lontano_CestaPronta", lambda c: cesta_pronta(c, cesta_lontana)),
+                                     ("Lontano_LoggiaArdesie", tetto_lontano))):
         c = Cantiere(100 + i)
         fai(c)
-        o = c.finisci(nome)
-        print(f"{nome}: {sum(len(p.vertices) - 2 for p in o.data.polygons)} triangoli")
+        pezzi = [(nome, c)] + ([("LoggiaArdesie", stacca(c, "ardesia"))] if fai is tetto else [])
+        for nome, c in pezzi:
+            o = c.finisci(nome)
+            print(f"{nome}: {sum(len(p.vertices) - 2 for p in o.data.polygons)} triangoli")
 
 
 if __name__ == "__main__":

@@ -54,13 +54,33 @@ func test_the_paving_gives_back_light_only_by_day() -> void:
 
 func test_every_corner_throws_its_shadow_with_a_plain_shape() -> void:
 	for corner: FinishedCorner in _corners(_level(false)):
+		for title in corner.casters:
+			assert_object(corner.find_child(title, true, false)).is_not_null()
+		# The lanterns are small enough to throw their own.
+		if not corner.flames.is_empty():
+			continue
 		var plain: MeshInstance3D = corner.find_child(FinishedCorner.SHADOW + "*", true, false)
 		assert_object(plain).is_not_null()
 		assert_int(plain.cast_shadow).is_equal(
 			GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		)
-		for title in corner.casters:
-			assert_object(corner.find_child(title, true, false)).is_not_null()
+
+
+func test_far_meshes_take_over_where_the_near_ones_end() -> void:
+	var seen := 0
+	for corner: FinishedCorner in _corners(_level(false)):
+		for title in corner.far_from:
+			var near: MeshInstance3D = corner.find_child(title, true, false)
+			var far: MeshInstance3D = corner.find_child(FinishedCorner.FAR + title, true, false)
+			assert_float(near.visibility_range_end).is_equal(far.visibility_range_begin)
+			assert_float(near.visibility_range_end).is_greater(0.0)
+			seen += 1
+	assert_int(seen).is_greater(2)
+
+
+func test_lanterns_burn_at_sunset_and_not_at_noon() -> void:
+	assert_float(FinishedCorner.dusk(sin(deg_to_rad(47.0)))).is_equal(0.0)
+	assert_float(FinishedCorner.dusk(sin(deg_to_rad(2.0)))).is_equal(1.0)
 
 
 func test_deep_water_gives_wren_back_to_the_shore_and_never_lifts_her() -> void:

@@ -11,8 +11,9 @@ import math
 import bpy
 import numpy as np
 
-LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0}
+LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0}
 # il colore dei vertici arriva lineare al gioco: qui si scrive come lo si vede
+RIPETE = np.array([4.0, 3.48])  # metri coperti da una ripetizione di ardesia_lontana: 12 file da 29 cm
 CURVA = {"legno": 1.6, "ferro": 2.2, "corda": 1.45, "pesce": 2.2}
 
 
@@ -318,6 +319,37 @@ def trave(can, da, a, largo, alto, colore=BRUNO, su=(0, 0, 1), tondo=0.014, pass
     c = np.asarray(colore) * can.a_caso(0.82, 1.14)
     blocco(can, "legno", (lungo, largo, alto), lambda p: (p - (0, largo / 2, alto / 2)) @ base + da,
            tondo, passo, 0.0015, storta, c, fibra=0, senza=senza)
+
+
+def falda_lontana(can, punti, posa=lambda p: p):
+    """Una falda vista da lontano: un piano solo, con le ardesie cotte in `ardesia_lontana` (tetto_lontano.py).
+
+    `punti`: gronda sinistra, gronda destra, colmo destro, colmo sinistro, già all'altezza delle ardesie.
+    """
+    p = np.asarray(punti, float)
+    largo, alto = np.linalg.norm(p[1] - p[0]), np.linalg.norm(p[3] - p[0])
+    uv = np.array([[(0, 0), (largo, 0), (largo, alto), (0, alto)]]) / RIPETE
+    can.aggiungi("ardesia_lontana", posa(p), [[0, 1, 2, 3]], uv, (1, 1, 1), False)
+
+
+def cesta_lontana(can, posa, raggio=0.27, alta=0.42, colore=(0.70, 0.60, 0.45)):
+    """La stessa cesta da lontano: il vimini è più fine di un pixel e tremolerebbe."""
+    c = np.asarray(colore) * 0.74
+    profilo = [(0.0, 0.03), (raggio * 0.80, 0.02), (raggio * 0.90, alta / 2), (raggio, alta), (raggio + 0.02, alta + 0.012),
+               (raggio, alta + 0.026), (raggio - 0.02, alta), (raggio * 0.8 - 0.02, 0.06), (0.0, 0.06)]
+    tornito(can, profilo, posa, "corda", c, 14, tinte=[c * t for t in (0.6, 0.8, 0.95, 1.0, 1.2, 1.2, 0.7, 0.4, 0.4)])
+    for lato in (0, math.pi):
+        t = np.linspace(0, math.pi, 6)
+        q = np.stack([np.full(6, raggio), 0.10 * np.cos(t), alta - 0.02 + 0.11 * np.sin(t)], 1)
+        g = np.array([[math.cos(lato), math.sin(lato), 0], [-math.sin(lato), math.cos(lato), 0], [0, 0, 1]])
+        filo(can, posa(q @ g), 0.014, colore=c * 1.15, k=4)
+
+
+def stacca(can, materiale):
+    """Toglie da `can` i pezzi di un materiale e li dà in un cantiere nuovo, per farne una maglia a parte."""
+    altro = Cantiere(0)
+    altro.parti[materiale], can.parti[materiale] = can.parti[materiale], []
+    return altro
 
 
 def falda(can, x0, x1, gronda, colmo, posa=lambda p: p, esposta=0.29, pezzo=(0.26, 0.52), spesso=0.022, sbalzo=0.05):

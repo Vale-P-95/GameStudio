@@ -7,6 +7,15 @@ extends Node3D
 ## How the name of the mesh nobody sees begins: plain walls and roof that throw the shadow of all
 ## the stones.
 const SHADOW := "Ombra"
+## How the name of a mesh for far away begins; what follows is the name of the mesh it stands for.
+const FAR := "Lontano_"
+## Over how many metres the near mesh and the far one give way to each other.
+const FAR_BLEND := 2.0
+## Where the light of a lantern starts to fade, and its shadow (m).
+const FLAME_FADE := 70.0
+const FLAME_SHADOW := 25.0
+## The material of the panes of a lantern, whose glow follows the flames.
+const PANE := "corno"
 const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 
 ## The model: its surfaces are named after the materials they wear.
@@ -19,6 +28,9 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 @export var solids: PackedVector4Array = []
 ## How tall those are (m).
 @export var solid_height := 0.9
+## From how far (m) a mesh called FAR takes the place of the near one, by the name of the near one.
+## Woven baskets and rows of slates get finer than a pixel, and shimmer at every step.
+@export var far_from: Dictionary[String, float] = {}
 @export_group("Bounced light")
 ## The sun of the level: what it throws on the paving comes back up under the roof.
 @export var sun: DirectionalLight3D
@@ -30,8 +42,17 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 @export var bounce_range := 8.0
 ## What comes in from the open sky with the paving in the shade of the building (part of a bounce).
 @export_range(0.0, 1.0) var shade_share := 0.6
+@export_group("Lanterns")
+## The flames of the lanterns: they light up as the sun goes down.
+@export var flames: PackedVector3Array = []
+@export var flame_color := Color(1.0, 0.62, 0.3)
+@export var flame_energy := 2.4
+@export var flame_range := 7.5
 
 var _lamps: Array[OmniLight3D] = []
+var _flames: Array[OmniLight3D] = []
+var _panes: Array[ShaderMaterial] = []
+var _time := 0.0
 
 
 func _ready() -> void:
@@ -45,7 +66,11 @@ func _ready() -> void:
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
-			drawn.set_surface_override_material(i, load(MATERIALS % worn))
+			var material: Material = load(MATERIALS % worn)
+			drawn.set_surface_override_material(i, material)
+			if worn == PANE and not _panes.has(material):
+				_panes.append(material)
+	_split_by_distance(built)
 	var body := StaticBody3D.new()
 	body.name = "Solids"
 	body.collision_mask = 0
@@ -59,24 +84,66 @@ func _ready() -> void:
 		shape.position = Vector3(solid.x, solid.y + solid_height * 0.5, solid.z)
 		body.add_child(shape)
 	for at in bounces:
-		var lamp := OmniLight3D.new()
-		lamp.position = at
-		lamp.light_color = bounce_color
-		lamp.omni_range = bounce_range
+		var lamp := _add_lamp(at, bounce_color, bounce_range)
 		lamp.omni_attenuation = 0.8
 		lamp.light_specular = 0.0
-		add_child(lamp)
 		_lamps.append(lamp)
-	set_process(sun != null and not _lamps.is_empty())
+	for at in flames:
+		var flame := _add_lamp(at, flame_color, flame_range)
+		# Without a shadow it would shine through the walls on the stairs behind them.
+		flame.shadow_enabled = true
+		flame.distance_fade_enabled = true
+		flame.distance_fade_begin = FLAME_FADE
+		flame.distance_fade_shadow = FLAME_SHADOW
+		_flames.append(flame)
+	set_process(sun != null and not (_lamps.is_empty() and _flames.is_empty()))
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_time += delta
+	_burn(dusk(sun.global_basis.z.y))
 	var toward := global_basis.inverse() * sun.global_basis.z
 	var energy := bounce(toward, sun.light_energy, shade_share) * bounce_energy
 	for lamp in _lamps:
 		lamp.light_color = sun.light_color * bounce_color
 		lamp.light_energy = energy
 		lamp.visible = energy > 0.01
+
+
+## How much the lanterns are lit with the sun at this height (sine of it): nobody lights them by
+## day, all of them burn before it touches the sea.
+static func dusk(height: float) -> float:
+	return 1.0 - smoothstep(0.06, 0.24, height)
+
+
+func _burn(share: float) -> void:
+	for i in _flames.size():
+		_flames[i].visible = share > 0.01
+		_flames[i].light_energy = flame_energy * share * LampGlow.flicker(_time, i)
+	for pane in _panes:
+		pane.set_shader_parameter(&"lit", share * LampGlow.flicker(_time, 0))
+
+
+func _add_lamp(at: Vector3, color: Color, reach: float) -> OmniLight3D:
+	var lamp := OmniLight3D.new()
+	lamp.position = at
+	lamp.light_color = color
+	lamp.omni_range = reach
+	add_child(lamp)
+	return lamp
+
+
+## Shows each mesh called FAR only from its distance on, and the near one only up to there.
+func _split_by_distance(built: Node) -> void:
+	for title in far_from:
+		var near := built.find_child(title, true, false) as GeometryInstance3D
+		var far := built.find_child(FAR + title, true, false) as GeometryInstance3D
+		near.visibility_range_end = far_from[title]
+		far.visibility_range_begin = far_from[title]
+		near.visibility_range_end_margin = FAR_BLEND
+		far.visibility_range_begin_margin = FAR_BLEND
+		near.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		far.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 
 
 ## How much light the paving in front (+Z) gives back, with the light coming from `to_light`: all of

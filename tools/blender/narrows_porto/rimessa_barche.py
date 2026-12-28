@@ -18,8 +18,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import pianta  # noqa: E402
-from pezzi_veri import (BRUNO, GRIGIO, LATI, Cantiere, anello, arco, banco, blocco, botte, ciotola, corsi, curva_arco, cuscino, filo,  # noqa: E402
-                        lastricato, muro, scatola, tinta_pietra, tornito, trave)
+from pezzi_veri import (BRUNO, GRIGIO, LATI, Cantiere, anello, arco, banco, blocco, botte, ciotola, corsi, curva_arco, cuscino, falda_lontana, filo,  # noqa: E402
+                        lastricato, muro, scatola, stacca, tinta_pietra, tornito, trave)
 
 X0, X1, Y0, Y1, Z, GRONDA, COLMO, _ = pianta.EDIFICI["Rimessa delle barche"]
 LUCI, LARGA, ALTA = 2, 4.0, 3.4  # come `fronte_ad_archi` in pianta.py
@@ -644,17 +644,26 @@ def ombra(c):
         c.aggiungi("ombra", p, t if base else [v[::-1] for v in t], np.zeros((1, 3, 2)), (1, 1, 1), False)
 
 
+def tetto_lontano(c):
+    a, b = X0 - SPORTO, X1 + SPORTO
+    q = [in_falda(a, -0.04, -0.055), in_falda(b, -0.04, -0.055), in_falda(b, FALDA, -0.065), in_falda(a, FALDA, -0.065)]
+    for posa in (lambda p: p, lambda p: np.stack([X0 + X1 - p[:, 0], Y0 + Y1 - p[:, 1], p[:, 2]], 1)):
+        falda_lontana(c, q, posa)
+
+
 def costruisci():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     somma = 0
     for i, (nome, fai) in enumerate((("RimessaFacciata", facciata), ("RimessaFianchi", fianchi), ("RimessaTetto", tetto), ("RimessaDentro", dentro),
-                                     ("RimessaOggetti", oggetti), ("Ombra_Rimessa", ombra))):
+                                     ("RimessaOggetti", oggetti), ("Ombra_Rimessa", ombra), ("Lontano_RimessaArdesie", tetto_lontano))):
         c = Cantiere(300 + i)
         fai(c)
-        o = c.finisci(nome)
-        n = sum(len(p.vertices) - 2 for p in o.data.polygons)
-        somma += n
-        print(f"{nome}: {n} triangoli")
+        pezzi = [(nome, c)] + ([("RimessaArdesie", stacca(c, "ardesia"))] if fai is tetto else [])
+        for nome, c in pezzi:
+            o = c.finisci(nome)
+            n = sum(len(p.vertices) - 2 for p in o.data.polygons)
+            somma += n
+            print(f"{nome}: {n} triangoli")
     print("in tutto:", somma)
 
 

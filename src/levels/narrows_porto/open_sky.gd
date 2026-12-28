@@ -1,0 +1,18 @@
+## The light of the open sky over the sea when the sun is behind the houses: soft, cool and from one
+## side, so that stones, arches and stairs keep their shape in the shade.
+## It lights things only: the painted sky and the sea do not take it for a second sun.
+class_name OpenSky
+extends DirectionalLight3D
+
+@export var sun: DirectionalLight3D
+## Its strength with the sun on the horizon.
+@export var strength := 0.6
+
+
+func _ready() -> void:
+	sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+
+
+func _process(_delta: float) -> void:
+	light_energy = strength * FinishedCorner.dusk(sun.global_basis.z.y)
+	visible = light_energy > 0.01

@@ -172,12 +172,19 @@ def spalla(c, ovest):
 
 def malta_arco(c):
     """Il letto di malta fra i conci: sotto, davanti e dietro, appena dentro le pietre."""
-    a = np.linspace(-ANGOLO, ANGOLO, 17)
-    strati = [(RAGGIO + 0.014, FACCIA + 0.03), (RAGGIO + 0.014, RETRO - 0.03), (FUORI + 0.03, RETRO - 0.03), (FUORI + 0.03, FACCIA + 0.03)]
+    a = np.linspace(-ANGOLO, ANGOLO, 33)
+    # i conci sono ondulati fino a 17 mm: più in fuori di così la malta li buca
+    sotto = RAGGIO + 0.030
+    strati = [(sotto, FACCIA + 0.03), (sotto, RETRO - 0.03), (FUORI + 0.03, RETRO - 0.03), (FUORI + 0.03, FACCIA + 0.03)]
     p = np.concatenate([np.stack([MEZZO + np.sin(a) * r, np.full_like(a, y), IMPOSTA - SOTTO + np.cos(a) * r], 1) for r, y in strati])
     n = len(a)
     f = [[s * n + k, t * n + k, t * n + k + 1, s * n + k + 1] for s, t in ((0, 1), (1, 2), (3, 0)) for k in range(n - 1)]
-    c.aggiungi("pietra", p, f, p[np.array(f)][:, :, [0, 2]], (0.45, 0.42, 0.37), False)
+    # la grana corre lungo l'arco e nello spessore: proiettata dal davanti, sotto si stirava
+    s, y = np.concatenate([a * r for r, _ in strati]), p[:, 1]
+    lungo, fronte = np.stack([s, y], 1), p[:, [0, 2]]
+    f = np.array(f)
+    uv = np.concatenate([lungo[f[:2 * (n - 1)]], fronte[f[2 * (n - 1):]]])
+    c.aggiungi("pietra", p, f, uv, (0.45, 0.42, 0.37), False)
 
 
 def muro_porta(c):

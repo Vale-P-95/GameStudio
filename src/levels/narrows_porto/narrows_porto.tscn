@@ -18,6 +18,9 @@
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_centred.tres" id="6_centred"]
 [ext_resource type="Resource" path="res://src/resources/player/camera_views/view_live.tres" id="7_live"]
 
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/lanterne.glb" id="18_lanterne"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/open_sky.gd" id="19_open_sky"]
+
 [sub_resource type="Environment" id="Env_noon"]
 background_mode = 2
 ambient_light_source = 3
@@ -59,11 +62,26 @@ environment = SubResource("Env_noon")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 shadow_enabled = true
 
+[node name="OpenSky" type="DirectionalLight3D" parent="." node_paths=PackedStringArray("sun")]
+transform = Transform3D(0.866025, 0.321394, -0.383022, 0, 0.766044, 0.642788, 0.5, -0.55667, 0.663414, 0, 0, 0)
+light_color = Color(0.7, 0.74, 1, 1)
+shadow_enabled = true
+shadow_blur = 2.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+script = ExtResource("19_open_sky")
+sun = NodePath("../Sun")
+
 [node name="Loggia" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
 script = ExtResource("12_corner")
 model = ExtResource("13_loggia")
-casters = PackedStringArray("LoggiaFacciata", "Oggetti")
+casters = PackedStringArray("LoggiaFacciata", "Oggetti", "Ceste", "Lontano_Ceste", "CestaPronta", "Lontano_CestaPronta")
 replaces = PackedStringArray("Loggia del pesce", "Loggia del pesce tetto", "Loggia del pesce deposito", "porta del sale", "Banco del pesce", "Botti del sale")
+far_from = Dictionary[String, float]({
+"CestaPronta": 11.0,
+"Ceste": 11.0,
+"LoggiaArdesie": 24.0
+})
 solids = PackedVector4Array(18.6, 3.5, -16, 0.27, 19.4, 3.5, -16.05, 0.24, 20.15, 3.5, -15.98, 0.29, 22.88, 3.5, -9.58, 0.3, 22.62, 3.5, -8.98, 0.27)
 sun = NodePath("../Sun")
 bounces = PackedVector3Array(14.0, 4.1, -11.6, 19.4, 4.1, -11.6)
@@ -85,6 +103,9 @@ script = ExtResource("12_corner")
 model = ExtResource("16_rimessa")
 casters = PackedStringArray("RimessaFacciata", "RimessaOggetti")
 replaces = PackedStringArray("Rimessa delle barche", "Rimessa delle barche tetto", "Rimessa delle barche pavimento", "Rastrelliera delle assi")
+far_from = Dictionary[String, float]({
+"RimessaArdesie": 24.0
+})
 solids = PackedVector4Array(31.28, 3.5, -17.0, 0.36, 34.8, 3.5, -17.15, 0.22, 32.55, 3.5, -17.14, 0.36, 33.2, 3.5, -17.14, 0.36, 33.85, 3.5, -17.14, 0.36, 34.0, 3.5, -11.63, 0.27, 34.0, 3.5, -12.47, 0.27, 29.92, 3.5, -11.02, 0.31, 37.98, 3.5, -17.02, 0.45)
 sun = NodePath("../Sun")
 bounces = PackedVector3Array(34, 4.1, -12)
@@ -94,6 +115,13 @@ script = ExtResource("12_corner")
 model = ExtResource("17_case")
 casters = PackedStringArray("CaseAperture")
 replaces = PackedStringArray("Casa 1", "Casa 1 tetto", "Casa 1 porta", "Casa 2 tetto", "Casa 3", "Casa 3 tetto", "Casa 3 porta")
+
+[node name="Lanterne" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("12_corner")
+model = ExtResource("18_lanterne")
+casters = PackedStringArray()
+sun = NodePath("../Sun")
+flames = PackedVector3Array(13.18, 5.76, -12.6, 19.82, 5.76, -12.6, 34, 6.19, -14, 23.14, 6, -9.59, 28.12, 6, -9.52)
 
 [node name="Sea" type="Node3D" parent="."]
 script = ExtResource("10_sea")
