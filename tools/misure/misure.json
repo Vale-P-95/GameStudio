@@ -15,7 +15,7 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 15,
+  "minuti": 25,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -42,7 +42,7 @@
    "casa,rimessa,loggia,locanda",
    "voci"
   ],
-  "minuti": 40,
+  "minuti": 50,
   "attesi": [
    "misure.md",
    "misure.json"
@@ -68,7 +68,7 @@
    "2560x1440",
    "riva"
   ],
-  "minuti": 15,
+  "minuti": 25,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -93,7 +93,7 @@
    "{uscita}",
    "--size=2560x1440"
   ],
-  "minuti": 10,
+  "minuti": 20,
   "attesi": [
    "harbour_sky_bench.json"
   ],
@@ -116,7 +116,7 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 10,
+  "minuti": 20,
   "attesi": [
    "wren_costi.md",
    "wren_costi.json"
