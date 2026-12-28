@@ -231,6 +231,8 @@ those two branches again, they would bring the old atlases back. `narrows_materi
 
 ## Interni realistici del porto (28 dicembre, prova)
 
-`interior_surfaces.py` crea legno calpestato, intonaco a calce e muro di conci come grafi con un solo nodo
+`interior_surfaces.py` crea dieci superfici (legni, intonaco, pietre, vernice scrostata, tessuto, ferro, terracotta;
+misure in `SPECS`) come grafi con un solo nodo
 shader (grafi in `assets/art/environments/materials/interiors/`). L'export di Material Maker scrive la
-profondità al posto dell'altezza: lo script la inverte prima di calcolare l'occlusione.
+profondità al posto dell'altezza: lo script la inverte prima di calcolare l'occlusione. Il canale B dell'ORM
+è la maschera della vernice (`porto_flaking_paint`) o il metallo (`porto_wrought_iron`).

@@ -1040,11 +1040,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 ## Tecniche in prova
 
 ### Superfici realistiche degli interni: un nodo shader dentro Material Maker
-- **Stato:** in prova su tre superfici (28/12), da approvare. Non usate nel gioco.
+- **Stato:** in prova su dieci superfici (28/12), da approvare. Non usate nel gioco.
 - **Problema:** le superfici della libreria sono dipinte e con le fughe scure; agli interni del porto servono realistiche e senza linee.
 - **Come funziona:** ogni superficie è un solo nodo shader (GLSL con rumori periodici) in un grafo `.ptex`: si apre nella GUI e i cursori Wear e Variant rifanno le varianti. Material Maker ricava le normali; lo script calcola l'occlusione.
 - **Come si usa:** `tools/art/material_maker/interior_surfaces.py <cartella> --godot <bin> --mm <sorgenti di Material Maker>`. Nessun credito.
-- **Misurato:** tre superfici a 4096 in circa 2 minuti nel cloud (lavapipe); bordi senza giunte (salto ai bordi non superiore a quello fra pixel vicini). Memoria calcolata in BC7: 21,3 MB per mappa a 4096. Millisecondi non misurati.
+- **Misurato:** dieci superfici (sei a 4096, quattro a 2048) in circa 5 minuti nel cloud (lavapipe); bordi senza giunte (salto ai bordi non superiore a quello fra pixel vicini). Memoria calcolata in BC7: 21,3 MB per mappa a 4096. Millisecondi non misurati.
 - **Trappole:** Material Maker esporta la profondità, non l'altezza (va invertita); usura da passaggio, acqua e fumo va per posizione nello shader di gioco, non nella texture.
 - **Dove sta:** grafi in `assets/art/environments/materials/interiors/`.
 
