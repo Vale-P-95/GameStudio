@@ -1,5 +1,7 @@
 # Wren: clip di andature, schivata e fionda (seconda ondata)
 
+> **Superato dal 28/12/2026 (D-081).** Il nuovo Wren riparte da sei animazioni catturate dal vero e rifinite in Blender, su uno scheletro da 98 ossa. Questo documento riguarda il modello precedente, ancora nel gioco.
+
 > Responsabile: sessione Wren (scheletro, clip nel modello, Blender). Il codice in Godot
 > (animator, buffer, cancel, tasti, mirino, camera) resta alla sessione Prototipo.
 > Piano di riferimento: "Piano: animazioni e controlli di Wren dopo il playtest" (PR 3, 4 e 5).

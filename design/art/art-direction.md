@@ -2,6 +2,8 @@
 
 20 dicembre 2026 · Bozza 3 · Autore: sessione "Art direction" · Stato: **D1–D5 approvate da Valerio il 20/12/2026** · **Stile del mondo scelto da Valerio: variante c** (D-026), test Blender chiuso
 
+> **Aggiornamento del 28/12/2026.** Dal 27/12 lo stile è **realistico, senza contorno disegnato** (D-078), con luce mai cupa (D-074): vince su D1 e su ogni riga qui sotto che parla di 3D dipinto, contorno o "libro illustrato". Restano l'inchiostro come segno della magia e l'incisione per Bestiario e interfaccia. Per The Narrows e Wren valgono D-071..D-083 in [DECISIONS.md](../../docs/DECISIONS.md).
+
 Fonti: `design/narrative/story-bible.md`, `design/narrative/regioni-e-creature.md`, `design/bestiary/bestiario.md`, `design/art/esplorazione-stile.md`, ADR 0002. Il test sul Bonnacon è in `production/qa/evidence/bonnacon-pipeline-test/`. Prima impressione di Valerio: la versione B (base Higgsfield + rifinitura) è nettamente migliore. Valerio ha scelto la **variante c**: diorama 09 (materiali) + resa leggera 04 (grana di carta, pigmento nelle ombre) + contorno a inchiostro 08, con l'incisione 05 solo per Bestiario e interfaccia. Il criterio di verifica della sezione 2 resta il metro per gli shader di Godot. Questo documento non duplica quel test.
 
 Vincoli di partenza: sviluppatore solo, aiuto di AI e Blender, PC target GTX 1660 Super 6 GB, Godot 4.7.2 Forward+, 1080p a 60 fps.
@@ -87,6 +89,10 @@ Regole: il bianco taglio e il nero censura non compaiono mai come colori ambient
 Hub e momenti speciali: **Archive** (prologo) in carta e seppia quasi monocromi, è il luogo dove si capisce lo stile. **Pulpwater Mill** (metà): bozze scartate, i colori hanno la grana grossa di una carta riciclata.
 
 ### Luce e atmosfera
+
+**Niente a caso, niente in mezzo (D-075, 27/12/2026):** ogni edificio, percorso e oggetto ha uno scopo o un motivo scenografico e lascia libero il passaggio. Proposta di misura: 2 m sui percorsi principali, 1,2 m sui secondari.
+
+**Mai cupo (D-074, 27/12/2026):** di giorno luce viva, ombre aperte e colori pieni. Il buio resta a notte e mareggiata, e anche lì il percorso si legge sempre. Vale per tavole, preset di luce e materiali.
 
 - Una luce direzionale con ombre (2 cascate in Godot, che ne offre 1, 2 o 4; 2048), cielo che fa da riempimento, ombre colorate di freddo e luci di caldo.
 - Ombreggiatura a rampa morbida a tre toni, non a due: serve alla grana carta.
