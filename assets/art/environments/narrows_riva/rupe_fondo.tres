@@ -11,7 +11,7 @@
 
 [resource]
 shader = ExtResource("1_shader")
-shader_parameter/chiaro = 0.76
+shader_parameter/chiaro = 0.70
 shader_parameter/balani_colore = ExtResource("3_balani_colore")
 shader_parameter/balani_normali = ExtResource("4_balani_normali")
 shader_parameter/forza_grana = 1.0

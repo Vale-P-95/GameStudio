@@ -8,7 +8,7 @@ from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageStat
 
 LATO = 2048
 SUPERFICI = {"sabbia": "damp_beach_sand", "ghiaia": "low_tide_rocks", "scoglio": "seaside_rock", "prato": "withered_grass", "sentiero": "rocky_trail", "fondo": "cliff_side"}
-TONI = {"fondo": (0.30, (146, 135, 119))}  # quanta tinta resta e il grigio medio della rupe scansionata, sRGB
+TONI = {"fondo": (0.20, (138, 130, 118))}  # quanta tinta resta e il grigio medio della rupe scansionata, sRGB
 
 
 def apri(percorso, modo):

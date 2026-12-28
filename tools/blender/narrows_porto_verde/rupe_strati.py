@@ -52,7 +52,7 @@ def rilievo(p, n, rumore, frattale):
     # le fratture seguono due direzioni quasi ad angolo retto e scendono dritte per tutto il gradino
     a = math.radians(11)
     lungo = np.where(np.abs(n[:, 2]) > np.abs(n[:, 0]), p[:, 0] * math.cos(a) + p[:, 2] * math.sin(a), p[:, 2] * math.cos(a) - p[:, 0] * math.sin(a))
-    lungo = lungo + 0.55 * rumore(p * (1, 0.35, 1), 0.28, 11) - 0.12 * quota
+    lungo = lungo + 1.9 * rumore(p * (1, 0.15, 1), 0.11, 13) + 0.55 * rumore(p * (1, 0.35, 1), 0.28, 11) - 0.12 * quota
     sfalsa = _sorte(gradino, gradino * 3) * 7.0
     grande = (lungo + sfalsa) / 3.4
     c_grande = np.floor(grande)
@@ -68,8 +68,9 @@ def rilievo(p, n, rumore, frattale):
     fuori += 0.20 * frattale(p, 0.5, 41, 3)
     lamine = np.c_[quota * 2.6, lungo * 0.22, np.zeros(len(p))]
     fuori += 0.10 * rumore(lamine, 1.0, 43)  # le lamine dentro ogni banco
-    ritta = np.exp(-((d_grande / 0.24) ** 2)) + np.exp(-((d_piccola / 0.13) ** 2)) * 0.45 * massiccio * ~sottile  # le fratture verticali comandano
-    fessura = np.exp(-((d_banco / 0.07) ** 2)) * 0.30 + ritta + np.exp(-((d_gradino / 0.10) ** 2)) * 0.5
+    aperta = np.where(_sorte(gradino, np.round(grande) + 99) > 0.45, 1.0, 0.2)  # non tutte si vedono: niente scacchiera
+    ritta = aperta * np.exp(-((d_grande / 0.24) ** 2)) + np.exp(-((d_piccola / 0.09) ** 2)) * 0.35 * massiccio * ~sottile  # le fratture verticali comandano
+    fessura = np.exp(-((d_banco / 0.08) ** 2)) * 0.45 + ritta + np.exp(-((d_gradino / 0.10) ** 2)) * 0.5
     fessura = np.clip(fessura, 0, 1)
     return forma, fuori - 0.30 * fessura - 0.45 * np.clip(ritta, 0, 1), fessura
 

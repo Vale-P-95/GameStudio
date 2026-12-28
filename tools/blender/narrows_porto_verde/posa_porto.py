@@ -402,7 +402,7 @@ for x, z, m, k in ((1.6, 0.9, "b", 1.25), (2.9, 1.5, "c", 0.8), (0.5, 2.0, "a", 
     if libero(x, z, k * 1.0, "Dalla spiaggia alla porta") and not (30.4 < x < 36.6 and z < 10.5 and z > 1.0):
         sasso("masso_" + m, x, z, k)
 for x, z, k, g in ((4.6, 5.2, 0.9, 0.4), (8.9, 14.5, 1.15, 2.2), (42.5, 7.5, 1.1, 0.9), (50.0, 12.0, 1.25, 2.6), (55.0, 18.0, 1.0, 0.2), (21.0, 19.0, 1.2, 1.4), (2.0, 24.0, 1.1, 0.7)):
-    rocce.metti("affiora", x, quota_sabbia(x, z), z, g, k)
+    rocce.metti("affiora", x, quota_sabbia(x, z) - 0.10 * k, z, g, k)
 for i in range(34):  # ciottoli dove il mare li ammucchia: ai piedi di muro, rupe e scivolo
     x, z = ((caso.uniform(0.5, 11.0), caso.uniform(0.5, 1.3)), (caso.uniform(40.5, 59), caso.uniform(1.4, 2.8)), (caso.uniform(36.8, 39.6), caso.uniform(0.6, 1.4)))[(0, 1, 1, 2)[i % 4]]
     che = ("ciottoli_a", "pietrame_a", "ciottoli_b", "pietrame_b")[int(caso.integers(4))]
@@ -448,16 +448,18 @@ for che, x, z, k in (("ginestrone_a", -14.6, -55.2, 1.0), ("ginestrone_b", -15.9
     pianta(che, x, z, k, "promontorio", 0.6)
 # la roccia affiora fra erba e sentiero, come nella tavola: lastroni affondati, che seguono la stessa inclinazione della rupe
 posto, scelti = np.random.default_rng(23), []
-while len(scelti) < 13:
+for _ in range(4000):
+    if len(scelti) == 13:
+        break
     x, z, k = posto.uniform(-28.8, -12.2), posto.uniform(-61.6, -45.4), posto.uniform(0.6, 1.25)
     vicino = min(distanza([(x, z)], STRADE[s][1])[0] - STRADE[s][0] for s in ("Sentiero del promontorio", "Ponte di corda"))
     if not 1.75 * k < vicino < 1.75 * k + (0.9 if len(scelti) < 8 else 6.0) or any(math.hypot(x - a, z - b) < 2.6 for a, b in scelti) or any(math.hypot(x - a, z - b) < 0.9 * k + c * 0.7 for a, b, c in occupati):
         continue  # i primi otto orlano il sentiero, gli altri stanno verso il bordo
-    scelti.append((x, z))
-    y = sotto(x, z, 60, 80, PRATI["promontorio"][1])[0]
-    if y is not None:
-        rocce.metti("lastra", x, y - 0.06 * k, z, posto.normal(0.5, 0.5) + (math.pi if posto.random() < 0.5 else 0), k)
+    attorno = [sotto(x + a * k, z + b * k, 60, 80, PRATI["promontorio"][1])[0] for a, b in ((0, 0), (1.1, 0), (-1.1, 0), (0, 1.1), (0, -1.1))]
+    if None not in attorno and max(attorno) - min(attorno) < 0.45:  # sul ciglio resterebbe sospeso
+        rocce.metti("affiora", x, sum(attorno) / 5 - 0.10 * k, z, posto.normal(0.5, 0.5) + (math.pi if posto.random() < 0.5 else 0), k)
         occupati.append((x, z, 0.8 * k))
+        scelti.append((x, z))
 for cx, cz in ((-14.8, -48.4), (-17.2, -54.0), (-22.6, -49.4), (-25.2, -55.2), (-21.0, -61.0), (-13.8, -59.0), (-27.8, -50.4)):
     for _ in range(9):
         pianta("erica_" + "abc"[int(caso.integers(3))], cx + caso.normal(0, 0.75), cz + caso.normal(0, 0.6), caso.uniform(0.75, 1.25), "promontorio", 0.32)
