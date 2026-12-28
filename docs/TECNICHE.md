@@ -49,9 +49,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 25 | 9 | 5 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 26 | 9 | 6 |
 | [Piante](#piante) | 15 | 6 | 2 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 22 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
@@ -190,6 +190,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="rupe-da-scansioni-portate-al-colore-del-porto"></a>[Rupe da scansioni portate al colore del porto](tecniche/superfici.md#rupe-da-scansioni-portate-al-colore-del-porto) | nel porto di prova | Porta scansioni di rupi vere al colore del porto e le riveste con la stessa marea degli scogli. |
 | <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
+| <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | nel porto di prova | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
 | <a id="atlante-con-volume-e-rocce-della-libreria"></a>[Atlante con volume e rocce della libreria](tecniche/superfici.md#atlante-con-volume-e-rocce-della-libreria) | in gioco | Fa sporgere pietre, tavole e tegole delle case e dà grana vera alle rocce, senza toccare i modelli. |
@@ -262,6 +263,9 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="capelli-mossi-da-quattro-ossa"></a>[Capelli mossi da quattro ossa](tecniche/wren.md#capelli-mossi-da-quattro-ossa) | in prova | Muove i capelli con quattro ossa, lasciando ferme le radici. |
 | <a id="human-shaders-sul-volto-di-wren"></a>[Human Shaders sul volto di Wren](tecniche/wren.md#human-shaders-sul-volto-di-wren) | in prova | Materiali realistici per pelle, occhi e velo umido, presi da un progetto libero e adattati. |
 | <a id="confronto-con-ottica-lunga"></a>[Confronto con ottica lunga](tecniche/wren.md#confronto-con-ottica-lunga) | strumento in uso | Confronta volto e tavola con un'ottica che non deforma i lineamenti. |
+| <a id="wren-definitiva-in-godot-come-in-blender"></a>[Wren definitiva in Godot come in Blender](tecniche/wren.md#wren-definitiva-in-godot-come-in-blender) | in prova | Porta in Godot il volto, le mani e i vestiti approvati, quasi indistinguibili dal render di Blender. |
+| <a id="fascia-dombra-per-il-volto"></a>[Fascia d'ombra per il volto](tecniche/wren.md#fascia-dombra-per-il-volto) | in prova | Fa tornare sul viso le ombre di capelli, naso e mento senza perdere quelle dello sfondo. |
+| <a id="ombra-leggera-per-le-lanterne"></a>[Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Una copia di Wren di 27 mila triangoli che proietta soltanto l'ombra delle lanterne, al posto dei 302 mila del corpo intero. |
 
 ### Animazioni e contatto dei piedi
 

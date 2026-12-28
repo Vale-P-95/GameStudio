@@ -55,6 +55,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `tools/art/ground_from_plate.py <tavola> <ricetta.json> <cartella>`, poi `ground_plate` nel mondo della terra. Nessun credito.
 - **Limiti:** al massimo sei strati a 2048, tutti della stessa misura. L'altezza ricavata dal dipinto può essere al contrario: i solchi delle Pianure lo erano (E-142).
 
+### Sabbia della spiaggia a cinque stati, con orme
+- **Che cosa fa:** Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella.
+- **Stato:** nel porto di prova. Materiali e scena di prova in questa cartella di strumenti; il montaggio nel porto è sul ramo del porto.
+- **Dove sta:** `tools/art/material_maker/sand_surfaces.py`, `sand_beach/`; nel porto `sabbia.gdshader` e `harbour_sand.gd`.
+- **Costo:** nel porto circa 54 MB di memoria video in più (calcolati dalle texture importate). Millisecondi non misurati: sul PC `tools/godot/sand_bench.py`.
+- **Fonte:** adattata. Scansioni CC0 per grana e colore.
+- **Problema:** la sabbia del porto era piatta e uguale ovunque.
+- **Come funziona:** cinque superfici da 1,9 m; increspature e calpestio da un nodo shader di Material Maker; conchiglie e sassolini disegnati in Python. Nel porto lo stato è scelto da quota sul mare e bagnato di `shore_at`; le orme sono mappe di altezza che agiscono solo su normale e colore, quindi geometria e collisioni non si muovono.
+- **Limiti:** un rumore fine sul bordo dell'orma diventa a denti di sega; il bagnato non va dipinto nella texture; la scansione di gusci triti da sola sembrava terra screpolata.
+
 ### Libreria di materiali 3D
 - **Che cosa fa:** Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre.
 - **Stato:** in gioco. In uso in parte: alcuni strati fanno da suolo in alcune terre. Lo shader con rilievo e ombra propria e i 35 pezzi modulari non sono ancora montati in nessun livello.
