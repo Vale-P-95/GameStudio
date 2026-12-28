@@ -23,6 +23,8 @@ uniform float darkening : hint_range(0.0, 1.0) = 0.7;
 // most of it. The slabs lie 11 to 16 mm over them and the joints 3.
 uniform vec2 standing = vec2(-0.004, 0.0165);
 uniform float sea_level = -0.3;
+// Height of the paving of the quay (m), for where a roof hides it from the map.
+uniform float quay = 3.5;
 // Heights (m) between which the beach, that drinks all the water, gives way to stone.
 uniform vec2 beach = vec2(0.5, 1.0);
 // Farther than this (m) the film is lost in the air.
@@ -109,6 +111,18 @@ vec4 mirrored(vec3 from, vec3 way, mat4 projection, mat4 back, float dither) {
 	return vec4(0.0);
 }
 
+// How much of the sky a wet face mirrors: 0 where a wall or the next step stands in the way of it.
+float sky_mirrored(vec3 at, vec3 way) {
+	float clear = 1.0;
+	float gone = 0.3;
+	for (int i = 0; i < 5; i++) {
+		vec3 there = at + way * gone;
+		clear = min(clear, 1.0 - smoothstep(0.02, 0.06 + gone * 0.45, highest_over(there.xz) - there.y));
+		gone *= 2.1;
+	}
+	return clear;
+}
+
 void fragment() {
 	float depth = texture(depth_texture, SCREEN_UV).r;
 	if (depth <= 0.000001 || soak + shelter <= 0.0) {
@@ -150,25 +164,39 @@ void fragment() {
 	}
 	float wet = soak * open * mix(wall, 1.0, level);
 	wet = max(wet, soak * bounced);
+	// Water stands in broad shallow patches: it fills the joints first, then the slabs that lie low.
+	float stone = smoothstep(beach.x, beach.y, at.y);
+	float under = facing.y > -0.3 ? highest_over(at.xz) : at.y + 1.0;
+	// Cracks and chipped edges of the paving are filled by the film: there the height tells it is
+	// ground, not the way the stone turns, or each crack would show as a black line without a shine.
+	float ground = step(abs(at.y - under), 0.03) * stone;
+	float even = 0.0;
+	if (ground > 0.0) {
+		vec4 around = abs(vec4(
+				highest_over(at.xz + vec2(0.3, 0.0)), highest_over(at.xz - vec2(0.3, 0.0)),
+				highest_over(at.xz + vec2(0.0, 0.3)), highest_over(at.xz - vec2(0.0, 0.3))) - under);
+		// A slope of a roof goes on on both sides; a floor beside a wall goes on on one.
+		ground = step(min(around.x, around.y) + min(around.z, around.w), 0.02);
+		// Right against the wall, though, the map is between two heights, and no water is read there.
+		even = step(max(max(around.x, around.y), max(around.z, around.w)), 0.02);
+	}
+	// Under the eaves the map sees the roof: there the paving is known by its own height.
+	ground = max(ground, step(abs(at.y - quay), 0.03) * step(-0.3, facing.y));
+	float flat_ground = max(smoothstep(0.88, 0.97, facing.y), ground);
 	// Under the eaves the floor is only damp: enough to shine at the lanterns.
 	float damp = 0.0;
 	if (open < 0.9 && at.y > beach.y) {
-		damp = soak * far * (1.0 - open) * smoothstep(0.88, 0.97, facing.y) * smoothstep(0.02, 0.4, sky);
+		damp = soak * far * (1.0 - open) * flat_ground * smoothstep(0.02, 0.4, sky);
 	}
-
-	// Water stands in broad shallow patches: it fills the joints first, then the slabs that lie low.
-	float stone = smoothstep(beach.x, beach.y, at.y);
-	float flat_ground = smoothstep(0.88, 0.97, facing.y);
-	float under = flat_ground > 0.0 ? highest_over(at.xz) : at.y + 1.0;
-	float pool = flat_ground * stone * open;
+	float pool = ground * even * open;
+	// Around the pools the film is thicker, and shines more.
+	float film = 0.0;
 	if (pool > 0.0) {
 		float broad = texture(grain, at.xz * 0.045).r * 0.7 + texture(grain, at.xz * 0.16).g * 0.3;
-		float level_here = under + mix(standing.x, standing.y, smoothstep(0.42, 0.66, broad)) * soak;
-		// Beside a wall or on a stair the map is between two heights: no floor to read there.
-		float uneven = abs(highest_over(at.xz + vec2(0.3, 0.0)) - highest_over(at.xz - vec2(0.3, 0.0)))
-				+ abs(highest_over(at.xz + vec2(0.0, 0.3)) - highest_over(at.xz - vec2(0.0, 0.3)));
+		film = smoothstep(0.3, 0.56, broad) * pool * soak;
+		float level_here = under + mix(standing.x, standing.y, smoothstep(0.38, 0.6, broad)) * soak;
 		float blur = 0.0006 + length(at_eye) * 0.00012;
-		pool *= smoothstep(-blur, 0.0012 + blur, level_here - at.y) * step(uneven, 0.02);
+		pool *= smoothstep(-blur, 0.0012 + blur, level_here - at.y);
 	}
 
 	if (max(max(wet, damp), hidden) <= 0.003) {
@@ -179,7 +207,7 @@ void fragment() {
 	float thirst = smoothstep(0.3, 0.75, drawn.w);
 	float near = 1.0 - smoothstep(9.0, 20.0, -at_eye.z);
 	vec3 up = mat3(VIEW_MATRIX) * vec3(0.0, 1.0, 0.0);
-	vec3 skin = normalize(mix(normal, up, max(smoothstep(0.05, 0.6, pool), flat_ground * 0.6)));
+	vec3 skin = normalize(mix(normal, up, max(smoothstep(0.05, 0.6, pool), flat_ground * mix(0.6, 0.82, film))));
 	float hits = 0.0;
 	if (near > 0.0 && rain > 0.0 && level > 0.5) {
 		vec2 slope = ring_slope(at.xz * 2.7, TIME) + ring_slope(at.xz * 3.9 + 7.0, TIME * 1.17);
@@ -198,12 +226,16 @@ void fragment() {
 	NORMAL = skin;
 	LIGHT_VERTEX = at_eye;
 	ALBEDO = vec3(0.0);
+	// Where something hides the sky, stone mirrors other stone, much like itself. Only the light of
+	// the sky changes: the lanterns shine on it all the same.
+	vec3 away = mat3(INV_VIEW_MATRIX) * reflect(normalize(at_eye), skin);
+	RADIANCE = vec4(textureLod(screen, SCREEN_UV, 0.0).rgb * 0.7, 1.0 - sky_mirrored(at, away));
 	EMISSION = sky_farside * hits * 0.35 + mirror.rgb;
-	float drunk = clamp(wet * darkening * mix(0.85, 1.0, thirst) + damp * 0.2 + pool * 0.12, 0.0, 0.8);
+	float drunk = clamp(wet * darkening * mix(0.85, 1.0, thirst) + damp * 0.2 + max(pool, film * 0.6) * 0.12, 0.0, 0.84);
 	ALPHA = 1.0 - (1.0 - drunk) * (1.0 - hidden);
 	// Thin rims and weave: where the surface turns within a pixel there is no mirror to see. The
 	// ground is broad, and keeps its own up to the joints.
-	float broken = max(1.0 - smoothstep(0.15, 0.7, length(fwidth(facing))), step(abs(at.y - under), 0.05));
+	float broken = max(1.0 - smoothstep(0.15, 0.7, length(fwidth(facing))), ground);
 	SPECULAR = 0.42 * broken * max(damp * 0.8, max(wet * mix(0.22, 1.0, flat_ground * stone), pool)) * (1.0 - mirror.a);
-	ROUGHNESS = mix(mix(0.5, 0.3, flat_ground * stone), 0.05, pool);
+	ROUGHNESS = mix(mix(0.5, mix(0.27, 0.15, film), flat_ground * stone), 0.05, pool);
 }
