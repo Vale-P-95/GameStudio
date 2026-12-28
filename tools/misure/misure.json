@@ -153,43 +153,6 @@
   "spazio_gb": 0.1
  },
  {
-  "nome": "acqua",
-  "titolo": "Acqua, prima e dopo",
-  "ramo": "claude/project-thread-nq3n19",
-  "commit": "ca4130d65",
-  "comando": [
-   "{python}",
-   "{copia}/tools/godot/harbour_water_bench.py",
-   "{godot}",
-   "{uscita}",
-   "--senza-film"
-  ],
-  "minuti": 50,
-  "attesi": [
-   "confronto.md"
-  ],
-  "pagina": "confronto.md",
-  "spazio_gb": 0.6
- },
- {
-  "nome": "sabbia",
-  "titolo": "Sabbia, prima e dopo",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "5a142e3bf",
-  "comando": [
-   "{python}",
-   "{copia}/tools/godot/sand_bench.py",
-   "{godot}",
-   "{uscita}"
-  ],
-  "minuti": 30,
-  "attesi": [
-   "confronto.md"
-  ],
-  "pagina": "confronto.md",
-  "spazio_gb": 0.1
- },
- {
   "nome": "porto-fhd",
   "titolo": "Porto intero in Full HD",
   "ramo": "claude/project-thread-d940m1",
@@ -345,6 +308,43 @@
    "costi.json"
   ],
   "pagina": "costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "acqua",
+  "titolo": "Acqua, prima e dopo",
+  "ramo": "claude/project-thread-nq3n19",
+  "commit": "ca4130d65",
+  "comando": [
+   "{python}",
+   "{copia}/tools/godot/harbour_water_bench.py",
+   "{godot}",
+   "{uscita}",
+   "--senza-film"
+  ],
+  "minuti": 50,
+  "attesi": [
+   "confronto.md"
+  ],
+  "pagina": "confronto.md",
+  "spazio_gb": 0.6
+ },
+ {
+  "nome": "sabbia",
+  "titolo": "Sabbia, prima e dopo",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "5a142e3bf",
+  "comando": [
+   "{python}",
+   "{copia}/tools/godot/sand_bench.py",
+   "{godot}",
+   "{uscita}"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "confronto.md"
+  ],
+  "pagina": "confronto.md",
   "spazio_gb": 0.1
  }
 ]
