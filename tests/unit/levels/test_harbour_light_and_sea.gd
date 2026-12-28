@@ -10,6 +10,11 @@ const EDGES := Vector2(4.0, 16.0)
 const OPEN_SEA := Vector2(-120.0, 10.0)
 const SHALLOWS := Vector2(-9.0, 20.0)
 const DRY_SAND := Vector2(10.0, 20.0)
+## Water six metres off a wall, where the wave thrown back adds to the coming one: a wall that faces
+## the open sea, the one behind the tower, and the lee of the land.
+const FACING_THE_SEA := Vector2(-38.0, -50.0)
+const BEHIND_THE_TOWER := Vector2(-1.0, -20.0)
+const LEE_OF_THE_LAND := Vector2(66.0, -20.0)
 const SEA_LEVEL := -0.3
 const EDGES_MAP := "res://src/levels/narrows_porto/data/porto_sponde.bin"
 ## Points of the map of the edges: inside the quay, and open water with nothing around.
@@ -68,7 +73,9 @@ func test_swell_comes_from_the_open_and_breaks_before_the_beach() -> void:
 
 func test_quay_shelters_the_water_behind_the_tower() -> void:
 	var map := HarbourSea.read_map("res://src/levels/narrows_porto/data/porto_mare.bin")
-	assert_float(_cell(map, Vector2(-1.0, -20.0)).g).is_less(_cell(map, OPEN_SEA).g)
+	var facing := _cell(map, FACING_THE_SEA).g
+	assert_float(_cell(map, BEHIND_THE_TOWER).g).is_less(facing)
+	assert_float(_cell(map, LEE_OF_THE_LAND).g).is_less(facing * 0.5)
 
 
 func _cell(map: Image, at: Vector2) -> Color:
@@ -132,8 +139,14 @@ func test_what_the_sea_carries_stays_on_the_waves() -> void:
 
 func test_short_waves_are_the_same_in_the_game_and_in_the_shader() -> void:
 	var said := FileAccess.get_file_as_string("res://assets/art/shaders/harbour_sea.gdshader")
-	for wave in HarbourSwell.CHOP:
-		assert_str(said).contains("vec3(%s, %s, %.3f)" % [wave.x, wave.y, wave.z])
+	var line := RegEx.create_from_string("CHOP\\[4\\][^;]+;").search(said).get_string()
+	var waves := RegEx.create_from_string("vec3\\(([-\\d., ]+)\\)").search_all(line)
+	assert_int(waves.size()).is_equal(HarbourSwell.CHOP.size())
+	for i in waves.size():
+		var of := waves[i].get_string(1).split_floats(",")
+		assert_vector(Vector3(of[0], of[1], of[2])).is_equal_approx(
+			HarbourSwell.CHOP[i], Vector3.ONE * 0.0001
+		)
 
 
 func test_a_thing_afloat_pushes_more_the_faster_it_goes() -> void:

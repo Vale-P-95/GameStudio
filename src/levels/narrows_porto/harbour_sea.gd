@@ -63,16 +63,18 @@ var _afloat_size: PackedVector2Array = []
 func _process(delta: float) -> void:
 	time += delta
 	RenderingServer.global_shader_parameter_set(&"water_time", time)
+	if water == null:
+		return
+	_rock()
+	var weather := get_node_or_null("../RainWeather") as RainWeather
+	_paint.set_shader_parameter(&"rain", weather.amount if weather != null else 0.0)
 	var camera := get_viewport().get_camera_3d()
-	if water == null or camera == null:
+	if camera == null:
 		return
 	# By whole steps, or the corners of the sheet would slide along the waves.
 	var step := half_size / cells * 2.0
 	water.position.x = snappedf(camera.global_position.x, step)
 	water.position.z = snappedf(camera.global_position.z, step)
-	_rock()
-	var weather := get_node_or_null("../RainWeather") as RainWeather
-	_paint.set_shader_parameter(&"rain", weather.amount if weather != null else 0.0)
 
 
 func _physics_process(_delta: float) -> void:
