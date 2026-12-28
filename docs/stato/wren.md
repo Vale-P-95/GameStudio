@@ -9,11 +9,11 @@ Stato al 28/12/2026, ore 7 (Italia). Le PR in corso cambiano in fretta: prima di
   - Testa: sei viste ravvicinate approvate da Valerio, poi quattro basi 3D a confronto (Hunyuan, Meshy, Rodin, Tripo). [Numeri](../TECNICHE.md#testa-da-viste-ravvicinate). Le basi stanno nei file del progetto, `wren/testa/`. Scelta di Valerio (27/12): forma di Meshy, pelle di Tripo, unite in Blender.
   - Spada e fodero: costruiti in Blender ([spada.py](../../tools/blender/wren/spada.py)), 1,39 kg, 95 cm, 8.914 e 4.422 triangoli. [Confronto con la tavola](../../production/qa/evidence/wren-definitivo/spada-tavola-e-modello.jpg). Non ancora in gioco: i GLB stanno nei file del progetto, `wren/spada/`.
   - Testa unita: forma di Meshy, pelle di Tripo (confermato da Valerio il 28/12), occhi separati, ciglia, mappe 4K e mappa dello spessore. [Confronto](../../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg), [script](../../tools/blender/wren/testa/README.md).
-  - Capelli: strisce che seguono verso e volume della tavola, 89.444 triangoli, castano freddo, riga morbida, onde che si incrociano e fili sulla fronte.
+  - Capelli: strisce che seguono verso e volume della tavola, 86.930 triangoli, castano freddo, riga morbida, onde che si incrociano e fili sulla fronte.
   - Corpo: generato con Meshy e Tripo, scelto Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/corpo-meshy-e-tripo.jpg). Basi nei file del progetto, `wren/corpo/`.
   - Mano destra: quattro viste approvate e modello Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/mano-viste-e-modello.jpg). Base in `wren/mano/`.
   - Secondo giro (28/12): pelle, occhi, narici, orecchie, sopracciglia e barba verso la tavola; colletto, camicia e lacci modellati; fianco della giacca corretto; [impugnatura della spada](../TECNICHE.md#impugnatura-per-contatto).
-  - Terzo giro, solo testa (28/12): pieghe delle orecchie, lentiggini, rossore, pori e barba, capelli rifatti.
+  - Terzo giro, solo testa (28/12): pieghe delle orecchie, lentiggini, rossore, pori e barba, capelli rifatti e bordi sfumati in Godot (costo da misurare sul PC).
   - Personaggio montato: testa, mani, abiti separati, superfici 4K, 52 espressioni e scheletro da 98 ossa. [Script](../../tools/blender/wren/corpo/README.md), file in `wren/corpo/lavoro/`. Non è nel gioco.
   - Materiali del volto: quattro versioni provate in Godot sul PC, [numeri e scelta](../TECNICHE.md#human-shaders-sul-volto-di-wren). [Tavola riassuntiva](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg) con i difetti rimasti.
 

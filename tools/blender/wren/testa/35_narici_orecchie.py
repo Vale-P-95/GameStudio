@@ -31,7 +31,7 @@ ZONE = [
 ] + [
     {
         "nome": f"orecchio {s:+d}", "piano": (1, 2), "centro": (0.0015, 1.5715), "raggi": (0.0225, 0.0300), "sfuma": 0.14,
-        "lato": lambda p, s=s: p[:, 0] * s > 0.058, "sporge": (0.0605, 0.0680), "cavo": (1.00, 0.12), "bruno": (92, 47, 38), "rosso": (0.98, 0.90, 0.90), "piega": 0.20,
+        "lato": lambda p, s=s: p[:, 0] * s > 0.058, "sporge": (0.0605, 0.0680), "cavo": (0.97, 0.22), "bruno": (78, 39, 32), "rosso": (0.94, 0.84, 0.82), "piega": 0.36,
         "fonte": lambda p, c: (p[:, 2] < 1.560) & (c.sum(1) > np.percentile(c.sum(1), 55)),
     }
     for s in (1, -1)
@@ -107,7 +107,7 @@ def correggi(z):
     pelle *= np.array(z.get("rosso", (1, 1, 1)))
     # creste più chiare e pieghe più scure, con macchie larghe e leggere: la pelle vera non è uniforme
     macchie = np.sin(p @ np.random.default_rng(3).normal(0, 420, (3, 6)) + np.arange(6)).mean(1, keepdims=True)
-    pelle *= 1 + z.get("piega", 0) * np.tanh(piega / 0.35) * np.array([0.8, 1.0, 1.0]) + 0.05 * macchie
+    pelle *= 1 + z.get("piega", 0) * np.tanh(piega / 0.28) * np.array([0.8, 1.0, 1.0]) + 0.05 * macchie
     grana = np.random.default_rng(7).normal(0, 2.2, (len(p), 1))
     buio = np.clip((z["cavo"][0] - luce) / (z["cavo"][0] - z["cavo"][1]), 0, 1)
     buio = (buio * buio * (3 - 2 * buio))[:, None]

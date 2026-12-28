@@ -24,9 +24,7 @@ from PIL import Image,ImageDraw,ImageFilter
 Q=1024;mk=Image.new('L',(Q,Q));dr=ImageDraw.Draw(mk)
 for i in fi:
     pg_=me.polygons[i];dr.polygon([(uv[l][0]*Q,(1-uv[l][1])*Q) for l in pg_.loop_indices],fill=255)
-mk=mk.filter(ImageFilter.GaussianBlur(5)).resize((4096,4096),Image.BILINEAR);ct=Image.open('/tmp/wren-testa/T_colore_p.png').convert('RGB');sc=Image.fromarray((np.asarray(ct)*np.array([.42,.38,.36])).astype('uint8'));Image.composite(sc,ct,mk).save('/tmp/wren-testa/T_colore_cuoio.png',compress_level=1)
-for i in bpy.data.images:
-    if i.filepath.endswith('T_colore_p.png'):i.filepath='/tmp/wren-testa/T_colore_cuoio.png';i.reload();print('cuoio ok')
+mk.filter(ImageFilter.GaussianBlur(9)).save('/tmp/wren-testa/cuoio.png')   # maschera del cuoio: 37_pelle_viva.py la scurisce
 COL={'sotto_larga':(0,.1875),'sotto_mossa':(.1875,.375),'media_s':(.375,.5),'media_z':(.5,.625),'lunga_punte':(.625,.75),'fine':(.75,.8125),'rada':(.8125,.9375),'fili_sciolti':(.9375,1)}
 vs,fs,uvs,nor,tin=[],[],[],[],[]
 TB=np.array([1.,1.,1.])
@@ -102,7 +100,7 @@ def nuova(P,c,larg,tipo,giro,punta,luce):
     if P is not None:   # nessun filo che si stacca oltre il profilo della tavola
         for v_ in P[len(P)//2::3]:
             d_=v_-CEN;q_=np.linalg.norm(d_)
-            if q_>leggi(d_/q_)[3]+(25 if v_[2]>.86 else 38 if abs(P[0][1])>.13 else 70)/U:return
+            if q_>leggi(d_/q_)[3]+(25 if v_[2]>.86 else 38 if abs(P[0][1])>.13 or P[0][2]>.86 else 60)/U:return
     if P is not None and P[:,2].max()>1.105:return   # niente fili dritti in cima
     if P is not None and P[-1][1]<-.16 and P[-1][2]>.80 and abs(P[-1][0])<.24:   # il ciuffo ricade davanti
         P=P.copy();t=np.linspace(0,1,len(P));P[:,2]-=min(.075,P[-1][2]-.775)*t**2.2
@@ -147,7 +145,7 @@ def lato(sg,y,z,g):
     h=T.ray_cast(Vector((sg*2,y,z)),Vector((-sg,0,0)))[0];return np.array([h[0]+sg*g/U,y,z]) if h else None
 for sg in(-1,1):
     for k in range(TEMPIE):
-        y0=rng.uniform(-.10,.10);z0=rng.uniform(.80,.90);y1=y0*.9+rng.uniform(-.055,.02);z1=rng.uniform(.52,.635) if y0<.03 else rng.uniform(.62,.68);cv=rng.uniform(-.018,.018);fz=fase_vicini(np.array([sg*.2,y0,.7]))
+        y0=rng.uniform(-.10,.10);z0=rng.uniform(.80,.90);y1=y0*.9+rng.uniform(-.055,.02);z1=rng.uniform(.52,.635) if y0<-.015 else rng.uniform(.655,.70);cv=rng.uniform(-.018,.018);fz=fase_vicini(np.array([sg*.2,y0,.7]))
         for j in range(3):
             q=np.linspace(0,1,22);o=rng.normal(0,.007,2);ys=y0+o[0]+(y1-y0)*q+cv*np.sin(q*np.pi)+.011*np.sin(q*5.5+fz+j*.25)*q;zs=z0+(z1+o[1]-z0)*q;P=[lato(sg,a,b,2+(7+2*j)*math.sin(min(c*1.2,1)*math.pi*.62)+4*c**2) for a,b,c in zip(ys,zs,q)]
             if any(p is None for p in P):continue
@@ -157,7 +155,7 @@ for sg in(-1,1):
     for _ in range(46):
         c0=lato(sg,rng.uniform(-.03,.115),rng.uniform(.69,.84),1.)
         if c0 is None:continue
-        P,c=ciocca(np.array(T.find_nearest(Vector(c0))[0]),rng.uniform(38,62),rng.uniform(.25,.8),fase_vicini(c0),rng.uniform(2,4.5),dev=rng.normal(0,.2),extra=14)
+        P,c=ciocca(np.array(T.find_nearest(Vector(c0))[0]),rng.uniform(26,42),rng.uniform(.25,.8),fase_vicini(c0),rng.uniform(2,4.5),dev=rng.normal(0,.2),extra=14)
         if P is not None and P[-1][1]>-.10 and abs(P[-1][0])>.15:striscia(ridai(P),rng.uniform(9,14),rng.choice(['media_s','media_z','lunga_punte']),rng.normal(0,.25),.5,.85)
 # intorno alla rosa la testa si vede dall'alto: radici in piu'
 Rz=RZ2
@@ -168,4 +166,4 @@ d=bpy.data.meshes.new('wren_capelli');d.from_pydata([tuple(x) for x in vs],[],fs
 ta=d.color_attributes.new('tinta','FLOAT_COLOR','POINT');ta.data.foreach_set('color',np.c_[np.array(tin),np.ones(len(tin))].astype('f').ravel())
 m=bpy.data.materials.new('wren_capelli');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];hs=t.nodes.new('ShaderNodeHueSaturation');hs.inputs['Saturation'].default_value=.88;hs.inputs['Value'].default_value=.92;x=t.nodes.new('ShaderNodeTexImage');x.image=bpy.data.images.load('/tmp/wren-testa/wren_capelli_bc.png');t.links.new(x.outputs[0],hs.inputs['Color']);dt=t.nodes.new('ShaderNodeTexImage');dt.image=bpy.data.images.load('/tmp/wren-testa/wren_capelli_dati.png');dt.image.colorspace_settings.name='Non-Color';se=t.nodes.new('ShaderNodeSeparateColor');mr=t.nodes.new('ShaderNodeMapRange');mr.inputs[3].default_value=.8;mr.inputs[4].default_value=2.;t.links.new(dt.outputs[0],se.inputs[0]);t.links.new(se.outputs[1],mr.inputs[0]);t.links.new(mr.outputs[0],hs.inputs['Value']);bu=t.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.25;bu.inputs['Distance'].default_value=.002;t.links.new(se.outputs[1],bu.inputs['Height']);t.links.new(bu.outputs[0],b.inputs['Normal']);at=t.nodes.new('ShaderNodeVertexColor');at.layer_name='tinta';mx=t.nodes.new('ShaderNodeVectorMath');mx.operation='MULTIPLY';uvn=t.nodes.new('ShaderNodeUVMap');mpn=t.nodes.new('ShaderNodeMapping');mpn.inputs['Scale'].default_value=(150,2.2,1);nz_=t.nodes.new('ShaderNodeTexNoise');nz_.inputs['Scale'].default_value=1;nz_.inputs['Detail'].default_value=3;nz_.inputs['Roughness'].default_value=.75;m3=t.nodes.new('ShaderNodeMapRange');m3.inputs[1].default_value=.33;m3.inputs[2].default_value=.70;m3.inputs[3].default_value=.22;m3.inputs[4].default_value=1.45;m4=t.nodes.new('ShaderNodeVectorMath');m4.operation='SCALE';t.links.new(uvn.outputs[0],mpn.inputs[0]);t.links.new(mpn.outputs[0],nz_.inputs['Vector']);t.links.new(nz_.outputs[0],m3.inputs[0]);t.links.new(hs.outputs[0],m4.inputs[0]);t.links.new(m3.outputs[0],m4.inputs['Scale']);t.links.new(m4.outputs[0],mx.inputs[0]);t.links.new(at.outputs[0],mx.inputs[1]);t.links.new(mx.outputs[0],b.inputs['Base Color']);t.links.new(x.outputs[1],b.inputs['Alpha']);b.inputs['Roughness'].default_value=.36;b.inputs['Anisotropic'].default_value=0;b.inputs['Specular IOR Level'].default_value=.10;tl=t.nodes.new('ShaderNodeBsdfTranslucent');t.links.new(mx.outputs[0],tl.inputs[0]);ms=t.nodes.new('ShaderNodeMixShader');ms.inputs[0].default_value=.35;tr=t.nodes.new('ShaderNodeBsdfTransparent');m2=t.nodes.new('ShaderNodeMixShader');b.inputs['Alpha'].links and t.links.remove(b.inputs['Alpha'].links[0]);t.links.new(b.outputs[0],ms.inputs[1]);t.links.new(tl.outputs[0],ms.inputs[2]);t.links.new(x.outputs[1],m2.inputs[0]);t.links.new(tr.outputs[0],m2.inputs[1]);t.links.new(ms.outputs[0],m2.inputs[2]);t.links.new(m2.outputs[0],[q for q in t.nodes if q.type=='OUTPUT_MATERIAL'][0].inputs[0]);d.materials.append(m)
 b.inputs['Specular IOR Level'].default_value=.16;b.inputs['IOR'].default_value=1.12;b.inputs['Roughness'].default_value=.42;b.inputs['Specular Tint'].default_value=(.75,.55,.42,1)   # riflesso radente caldo e basso: senza, la sommità diventa grigia
-c=bpy.data.objects.new("wren_capelli",d);bpy.context.scene.collection.objects.link(c);bpy.ops.wm.save_as_mainfile(filepath="/tmp/wren-testa/cap16.blend")
+c=bpy.data.objects.new("wren_capelli",d);bpy.context.scene.collection.objects.link(c);bpy.ops.wm.save_as_mainfile(filepath="/tmp/wren-testa/cap18.blend")

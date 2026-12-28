@@ -1,6 +1,8 @@
 """37_pelle_viva.py: rossore, macchie leggere, lentiggini fino al collo e pori, messi sul viso in 3D e non a occhio nella UV.
 
-Uso: 37_pelle_viva.py personaggio.blend T_colore.png f_normale.png uscita_colore.png uscita_normale.png
+Uso: 37_pelle_viva.py personaggio.blend T_colore.png f_normale.png uscita_colore.png uscita_normale.png [cuoio.png]
+
+cuoio.png è la maschera scritta da 24_capelli_rifiniti.py: sotto i capelli la pelle si scurisce, così la riga non sembra calva.
 """
 import sys
 from pathlib import Path
@@ -110,6 +112,9 @@ grana /= grana.std()
 quota = -np.maximum(grana - 0.6, 0) + 0.12 * grana
 quota *= forza
 colore *= 1 + 0.045 * np.clip(quota, -2, 1)[..., None]
+if len(sys.argv) > 6:
+    cuoio = Image.open(sys.argv[6]).convert("L").resize(colore.shape[1::-1], Image.BILINEAR)
+    colore *= 1 + (np.asarray(cuoio, np.float32)[..., None] / 255) * (np.array([0.36, 0.31, 0.30], np.float32) - 1)
 Image.fromarray(np.clip(colore, 0, 255).astype(np.uint8)).save(esce_colore, compress_level=1)
 
 normale = np.asarray(Image.open(f_normale).convert("RGB")).astype(np.float32) / 127.5 - 1

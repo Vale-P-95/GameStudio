@@ -1477,7 +1477,7 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Origine:** inventata
 - **Stato:** in uso
 - **Problema:** nella base le pieghe dell'orecchio erano poco profonde, e senza le macchie dipinte l'orecchio sembrava liscio.
-- **Come funziona:** la differenza fra la forma e la sua versione ammorbidita si amplifica, con un tetto di 1,3 mm. Cresta e solchi ricevono poi una tinta più chiara o più rossa in `35_narici_orecchie.py`.
+- **Come funziona:** la differenza fra la forma e la sua versione ammorbidita si amplifica, con un tetto di 1,3 mm. Cresta e solchi ricevono poi una tinta più chiara o più scura in `35_narici_orecchie.py`: la forma da sola non basta, perché la luce che passa nella pelle spiana le pieghe.
 - **Limiti:** ammorbidendo troppo (60 passaggi) il bordo si assottiglia; ne bastano 14.
 - **Dove sta:** `tools/blender/wren/testa/36_orecchie_forma.py`.
 
@@ -1487,7 +1487,9 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Problema:** tutte le ciocche partivano da un punto visibile di fronte e cadevano dritte.
 - **Come funziona:** la rosa si sposta di 66 mm verso la nuca, e davanti il verso si apre ai due lati di una riga morbida. L'onda ha passo 46-66 mm e ampiezza 3-7 mm, con direzioni che variano fra ciocche vicine. I fili che escono troppo dal profilo della tavola si scartano.
 - **Provato e scartato:** onda di 38-50 mm con ampiezza fino a 8,5 mm: capelli ricci, non mossi.
-- **Misurato:** 89.444 triangoli, prima 97.610.
+- **Pelle sotto i capelli:** si scurisce con la maschera del cuoio, altrimenti la riga sembra calva.
+- **Bordi in Godot:** il taglio netto dell'alfa con antialias 2x lasciava i fili seghettati al sole. Con `depth_prepass_alpha` la parte piena scrive la profondità e i bordi si sfumano. Il costo sulla scheda video non è ancora misurato.
+- **Misurato:** 86.930 triangoli, prima 97.610.
 - **Dove sta:** `tools/blender/wren/testa/24_capelli_rifiniti.py`.
 
 ### Confronto con ottica lunga

@@ -21,7 +21,7 @@ for i_ in bpy.data.images:
     for v_,q_ in(('T_colore_s.png','T_colore_u.png'),('f_normale.png','f_normale_u.png')):
         if i_.filepath.endswith(v_):i_.filepath='/tmp/wren-testa/'+q_;i_.reload()
 testa=[o for o in b.objects if o]
-with bpy.data.libraries.load('/tmp/wren-testa/cap16.blend') as(a,b):b.objects=['wren_capelli']
+with bpy.data.libraries.load('/tmp/wren-testa/cap18.blend') as(a,b):b.objects=['wren_capelli']
 testa+=b.objects
 for o in testa:bpy.context.scene.collection.objects.link(o)
 bpy.context.view_layer.update()
