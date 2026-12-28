@@ -243,3 +243,9 @@ profondità al posto dell'altezza: lo script la inverte prima di calcolare l'occ
 Poly Haven (scaricate, mai nel repo), con gli stessi nomi e formato. Il legno si ritaglia dentro le singole assi, così
 non ha giunti dipinti. Restano di Material Maker le maschere, la testa del ceppo e i rilievi a mano (spatola, martello,
 tornio). Fonti: `docs/ricerche/superfici-interni/README.md`.
+
+## Vestiti di Wren (28 dicembre, prova)
+
+`garment_surfaces.py <cartella>` crea otto tasselli di dettaglio (normali, e moltiplicatore/rugosità/occlusione) da
+scansioni CC0; con `--godot` e `--mm` rifà prima cordino e filo in Material Maker. `wren_wear_masks.py` dipinge le maschere
+di usura dalla geometria sulle UV del modello (serve scipy).
