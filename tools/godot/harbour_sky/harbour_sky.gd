@@ -16,12 +16,18 @@ const PORT := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const PHOTO_SKY := preload("res://tools/godot/water_tanks/tank_sky.gdshader")
 const SHAPES := preload("res://tools/godot/harbour_sky/sagome.gdshader")
 const FOLDER := "res://tools/godot/harbour_sky/"
+## Wren standing still, only for the place that looks at them.
+const WREN := "res://assets/art/3d/characters/wren/char_wren_v01.glb"
+const WREN_AT := Vector3(21.6, 6.0, -7.6)
 const SIDES: Array[String] = ["vero", "nostro"]
 ## Eye, point looked at, angle of view (degrees).
 const PLACES: Dictionary[String, Array] = {
 	"largo": [Vector3(27.0, 1.7, 9.0), Vector3(12.0, 5.2, -14.0), 62.0],
 	"mare": [Vector3(25.5, 5.15, -6.6), Vector3(-6.0, 6.6, -14.0), 62.0],
 	"cielo": [Vector3(25.5, 5.15, -6.6), Vector3(4.0, 13.0, 2.0), 75.0],
+	"sole": [Vector3(6.0, 6.2, -7.0), Vector3(-9.0, 7.4, -22.0), 70.0],
+	"stanza": [Vector3(16.6, 12.5, -32.0), Vector3(16.0, 11.7, -26.2), 70.0],
+	"wren": [Vector3(24.0, 5.1, -6.2), Vector3(21.2, 4.6, -7.9), 48.0],
 	"pietra": [Vector3(24.6, 5.0, -5.4), Vector3(18.0, 3.6, -12.6), 55.0],
 }
 ## Seconds the clouds and the sea run before the first picture.
@@ -62,11 +68,21 @@ func _ready() -> void:
 	_ours = _port.environment.sky
 	var args := OS.get_cmdline_user_args()
 	if args.size() >= 6:
+		if "wren" in args[1].split(","):
+			_stand_wren()
 		_film(args)
 		return
 	_words.position = Vector2(24.0, 18.0)
 	add_child(_words)
 	_show()
+
+
+func _stand_wren() -> void:
+	var body := (load(WREN) as PackedScene).instantiate() as Node3D
+	_port.add_child(body)
+	var ground := (_port.get_node("Rain") as HarbourRain).highest_over(WREN_AT)
+	body.position = Vector3(WREN_AT.x, ground, WREN_AT.z)
+	body.rotation.y = 1.0
 
 
 func _process(delta: float) -> void:

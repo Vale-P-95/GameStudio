@@ -31,6 +31,8 @@ godot --path . res://tools/godot/harbour_sky/harbour_sky.tscn -- CARTELLA pietra
 python3 tools/godot/harbour_sky/sagome.py CARTELLA/pietra 0.18,0.14,0.5,0.35
 ```
 
+`proposte.json` tiene i valori di tramonto e giorno in attesa del sì di Valerio: ogni voce è il testo da passare come modifiche. Il luogo `wren` mette Wren in posa ferma sulla banchina, `stanza` è la casa dei pescatori, `sole` guarda il tramonto sul mare.
+
 ## Misura sul PC
 
 Un comando solo, con Wren e le armi in scena. Costo di ogni tempo e delle sue parti, con memoria video:
