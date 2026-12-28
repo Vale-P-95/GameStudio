@@ -207,6 +207,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** dalla scansione si ritagliano solo pezzi interni alle lastre, mai le fughe, e si accostano sfumando: resta lo spacco e spariscono i giunti, che in gioco li fanno le lastre modellate. Colore grigio azzurro rifatto sopra il chiaroscuro, poco lichene, muschio a chiazze, rilievo leggero così l'acqua resta lucida.
 - **Limiti:** al sole resta più chiazzata della tavola; le tinte per lastra stanno nei modelli e non sono cambiate.
 
+### Corda di canapa da scansione
+- **Che cosa fa:** Dà alle cime del porto trefoli, solchi e fibre presi da una corda vera.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `corda` in `tools/blender/narrows_porto/materiali_esterni.py`; scatti `corde` e `corde_vicino` di `tools/godot/harbour_floor_shots.tscn`.
+- **Costo:** due mappe da 1024 invece che da 512: circa 2,8 MB in BC7 con mipmap, 2 MB in più. Millisecondi non misurati.
+- **Fonte:** adattata. Scansione CC0 `Rope001` di ambientCG.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/corde-2026-12-29.jpg)
+- **Problema:** la fibra era disegnata da formule, con solchi morbidi e tutti uguali.
+- **Come funziona:** la scansione, 2:1, si stringe in un quadrato che si ripete; il colore diventa quasi neutro perché la tinta di ogni cima sta nei vertici, e le pendenze di lato si alzano per compensare.
+- **Limiti:** in gioco la differenza si vede solo da vicino; le spire sul tamburo della gru restano squadrate per la loro forma, non per la mappa.
+
 ### Trama vista due volte
 - **Che cosa fa:** Ripete la trama più in piccolo, così la superficie resta nitida da vicino.
 - **Stato:** nel porto di prova. Usata nella casa dei pescatori.

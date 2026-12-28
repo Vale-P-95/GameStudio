@@ -16,6 +16,9 @@ const VIEWS := {
 	# the slates, seen from the quay's edge and close by the eaves of the loggia
 	"tetto": [Vector3(8.0, 13.5, 1.0), Vector3(19.0, 9.3, -12.0), 55.0],
 	"tetto_vicino": [Vector3(13.5, 11.4, -6.6), Vector3(15.6, 9.6, -10.6), 46.0],
+	# the hemp of the crane beside the quay
+	"corde": [Vector3(12.5, 6.6, 1.2), Vector3(7.8, 6.4, -3.4), 55.0],
+	"corde_vicino": [Vector3(9.25, 7.75, -2.05), Vector3(8.15, 7.38, -3.28), 36.0],
 	"pontile": [Vector3(-0.4, 1.9, 7.9), Vector3(-4.4, 0.25, 5.7), 60.0],
 	"pontile_vicino": [Vector3(-2.6, 1.15, 7.0), Vector3(-3.9, 0.25, 5.9), 52.0],
 }

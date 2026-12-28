@@ -156,22 +156,6 @@ def legno():
     salva("legno_orm", orm(lum(apri("rough_wood_AO", lato=2048)) / 255, lum(apri("rough_wood_Rough", lato=2048)) / 255))
 
 
-def corda():
-    """Fibra ritorta per cime, rete e vimini; il colore sta nei vertici. Una ripetizione = 12 cm."""
-    lato = 512
-    v, u = np.mgrid[0:lato, 0:lato].astype(np.float32) / lato
-    fase = (u * 4 + v * 6 + 0.02 * np.sin(v * 37.7)) % 1
-    capo = np.sqrt(np.clip(1 - (2 * fase - 1) ** 2, 0, 1))
-    pelo = rumore(31, 60, 1.0, lato) - 0.5
-    fibra = np.sin((u * 40 + v * 18) * 2 * np.pi + pelo * 5) * 0.5 + 0.5
-    alto = capo * 14 + fibra * 1.5 + pelo * 3
-    gx, gy = normali(gaussian_filter(alto, 1, mode="wrap"), 0.8)
-    lungo = np.sqrt(gx * gx + gy * gy + 1)
-    chiaro = (0.42 + 0.50 * capo) * (0.88 + 0.16 * fibra) * (1 + pelo * 0.35)
-    salva("corda_colore", chiaro[..., None] * np.array([1.0, 0.97, 0.92]))
-    salva("corda_normali", np.stack([gx / lungo, gy / lungo, 1 / lungo], -1) * 0.5 + 0.5, qualita=94)
-
-
 def vimini():
     """L'intreccio di `cesta` steso in piano, per le ceste da lontano: 8 stecche per 8 file, ripetibile."""
     lato = 256
@@ -194,6 +178,6 @@ def vimini():
 
 if __name__ == "__main__":
     DA, A = sys.argv[1], sys.argv[2]
-    # l'ardesia la fa materiali_esterni.py
-    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, legno, corda, vimini]:
+    # ardesia e corda le fa materiali_esterni.py
+    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, legno, vimini]:
         fai()

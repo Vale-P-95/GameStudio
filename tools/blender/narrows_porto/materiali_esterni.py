@@ -1,9 +1,10 @@
-"""Superfici degli esterni del porto: lastre del selciato, giunte, assi del pontile e ardesie dei tetti.
+"""Superfici degli esterni del porto: lastre del selciato, giunte, assi del pontile, ardesie dei tetti e corda.
 
-    python3 -I materiali_esterni.py CARTELLA_SCANSIONI CARTELLA_USCITA [lastra|giunta|assito|ardesia]
+    python3 -I materiali_esterni.py CARTELLA_SCANSIONI CARTELLA_USCITA [lastra|giunta|assito|ardesia|corda]
 
 Scansioni CC0 di Poly Haven, scaricate da polyhaven.com (NOME_diff.jpg, NOME_nor_gl.jpg, NOME_rough.jpg,
-NOME_ao.jpg): rock_face_03 e wood_planks_grey a 4K, gravelly_sand (diff e nor_gl) a 2K, patterned_slate_tiles a 4K (NOME_Diffuse, NOME_nor_gl, NOME_Rough).
+NOME_ao.jpg): rock_face_03 e wood_planks_grey a 4K, gravelly_sand (diff e nor_gl) a 2K, patterned_slate_tiles a 4K (NOME_Diffuse, NOME_nor_gl, NOME_Rough);
+da ambientcg.com Rope001 (Rope001_Color.jpg, Rope001_NormalGL.jpg).
 Toni presi dalla tavola dei materiali del porto e dalle foto vere di confronto. Zero crediti.
 """
 
@@ -208,7 +209,24 @@ def ardesia():
     salva("ardesia_orm", orm(np.ones_like(g), np.clip(ruvido, 0, 1)), 2048)
 
 
+def corda():
+    """Canapa ritorta per cime e reti, dalla scansione Rope001 (ambientCG, CC0): trefoli, fibre e solchi. Il colore sta nei vertici. Una ripetizione = 12 cm."""
+    def intera(nome):  # la scansione è 2:1 e si ripete solo intera: si stringe in un quadrato
+        return np.asarray(Image.open(f"{veri.DA}/{nome}.jpg").convert("RGB").resize((1024, 1024), Image.LANCZOS), np.float32) / 255
+
+    c = intera("Rope001_Color")
+    g = lum(c)[..., None]
+    c = (g + (c - g) * 0.35) * (0.66 / g.mean())
+    pelo = rumore(31, 90, 1.0, 1024) - 0.5
+    salva("corda_colore", c * (1 + pelo * 0.18)[..., None])
+    n = intera("Rope001_NormalGL") * 2 - 1
+    z = np.maximum(n[..., 2], 0.2)
+    gx, gy = n[..., 0] / z * 1.5, n[..., 1] / z  # stretta di metà in larghezza: le pendenze di lato crescono
+    lungo = np.sqrt(gx * gx + gy * gy + 1)
+    salva("corda_normali", np.stack([gx / lungo, gy / lungo, 1 / lungo], -1) * 0.5 + 0.5, qualita=94)
+
+
 if __name__ == "__main__":
     veri.DA, veri.A = sys.argv[1], sys.argv[2]
-    for fai in [globals()[n] for n in sys.argv[3:]] or [lastra, giunta, assito, ardesia]:
+    for fai in [globals()[n] for n in sys.argv[3:]] or [lastra, giunta, assito, ardesia, corda]:
         fai()
