@@ -14,6 +14,15 @@ extends Node
 const LEVEL := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const WHOLE := "tutto acceso"
 const FEWER := "tre quarti dei pixel"
+const BED_OUT := "fondale fuori dalle ombre"
+const MORE_PLACES := "posti in più per le ombre"
+## How the engine shares out the shadow map of the lamps by itself.
+const OLD_SHARES: Array[Viewport.PositionalShadowAtlasQuadrantSubdiv] = [
+	Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4,
+	Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4,
+	Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_16,
+	Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_64,
+]
 const REBUILT := "FSR 2 qualità (67%)"
 const FULL_SIZE := Vector2i(2560, 1440)
 ## The share of each side that FSR 2 calls "Quality".
@@ -329,6 +338,21 @@ func _find_voices() -> void:
 			[viewport, &"use_taa", false],
 		]
 	)
+	# The two savings of the harbour, taken away: what they save is read with the sign turned.
+	_say(BED_OUT, [[_level.get_node("Sea/Bed"), &"cast_shadow", 1]])
+	var shares: Array = []
+	for quarter in OLD_SHARES.size():
+		(
+			shares
+			. append(
+				[
+					viewport,
+					StringName("positional_shadow_atlas_quad_%d" % quarter),
+					OLD_SHARES[quarter],
+				]
+			)
+		)
+	_say(MORE_PLACES, shares)
 	_say(FEWER, [[viewport, &"scaling_3d_scale", 0.5]])
 
 

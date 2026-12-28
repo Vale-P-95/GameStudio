@@ -96,3 +96,25 @@ func test_deep_water_gives_wren_back_to_the_shore_and_never_lifts_her() -> void:
 		await get_tree().physics_frame
 		await get_tree().physics_frame
 	assert_float(level.player.global_position.distance_to(shore)).is_less(0.3)
+
+
+func test_every_lamp_has_a_large_place_for_its_shadow() -> void:
+	var before := get_viewport().get_positional_shadow_atlas_quadrant_subdiv(3)
+	var level := _level(false)
+	var lamps := level.find_children("*", "OmniLight3D", true, false).filter(
+		func(lamp: OmniLight3D) -> bool: return lamp.shadow_enabled
+	)
+	# Four parts of four squares each, and a lamp takes two squares.
+	assert_int(lamps.size()).is_between(1, 8)
+	for quarter in 4:
+		(
+			assert_int(level.get_viewport().get_positional_shadow_atlas_quadrant_subdiv(quarter))
+			. is_equal(Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4)
+		)
+	level.get_parent().remove_child(level)
+	assert_int(get_viewport().get_positional_shadow_atlas_quadrant_subdiv(3)).is_equal(before)
+
+
+func test_no_lamp_draws_the_bed_of_the_sea() -> void:
+	var bed: MeshInstance3D = _level(false).get_node("Sea/Bed")
+	assert_int(bed.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)

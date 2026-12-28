@@ -214,6 +214,8 @@ func _lay_bed(sand: ShaderMaterial, layer: int) -> void:
 	bed.material_override = sand
 	# The very same height as the sand of the harbour where the two meet.
 	bed.position.y = -0.004
+	# Nothing lies below it: its shadow is never seen, and every lamp would draw all of it.
+	bed.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(bed)
 	var shape := HeightMapShape3D.new()
 	shape.map_width = SIDE
