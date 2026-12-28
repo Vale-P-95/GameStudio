@@ -81,7 +81,7 @@ func _ready() -> void:
 func _measure_all(folder: String, brief: bool) -> void:
 	var results := {
 		"gpu": RenderingServer.get_video_adapter_name(),
-		"resolution": str(get_viewport().get_visible_rect().size),
+		"resolution": str(get_viewport().get_texture().get_size()),
 		"views": {},
 		"walk": {},
 	}
