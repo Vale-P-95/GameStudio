@@ -59,7 +59,8 @@ func _dress() -> void:
 	paint.set_shader_parameter(&"mist_veil", mist)
 	var rain := port.get_node_or_null("Rain") as HarbourRain
 	if rain != null:
-		rain.shelter = shelter * grey
+		# In the mist the light comes from the air itself, under the roofs as well.
+		rain.shelter = shelter * grey * (1.0 - 0.85 * mist)
 	if grey <= 0.0:
 		return
 	# The colours are those of the day: by night the same weather is as dark as the night is.

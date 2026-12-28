@@ -37,7 +37,7 @@ void vertex() {
 	vec3 foot = vec3(at.x, ground + 0.012, at.y);
 	float far = length(CAMERA_POSITION_WORLD - foot);
 	seen = step(age, 1.0) * step(dice(vec2(who, 9.0)), rain) * step(sea_level, ground);
-	seen *= smoothstep(0.5, 1.5, far) * (1.0 - smoothstep(around * 0.6, around * 0.85, far));
+	seen *= smoothstep(1.2, 3.2, far) * (1.0 - smoothstep(around * 0.6, around * 0.85, far));
 	float tall = mix(0.05, 0.11, kind) * mix(0.6, 1.0, rain);
 	vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), CAMERA_POSITION_WORLD - foot));
 	vec3 world = foot + (side * VERTEX.x * 1.5 + vec3(0.0, VERTEX.y + 0.5, 0.0)) * tall * step(0.001, seen);
@@ -51,12 +51,16 @@ void fragment() {
 	float reach = 0.12 + 0.35 * age;
 	float rim = smoothstep(0.1, 0.0, abs(length(at * vec2(1.0, 2.2)) - reach)) * (1.0 - age) * 0.7;
 	float beads = 0.0;
-	for (int i = 0; i < 6; i++) {
+	for (int i = 0; i < 7; i++) {
 		float a = dice(vec2(kind * 91.0, float(i)));
-		float way = (float(i) + a) / 3.0 - 1.0;
-		vec2 bead = vec2(way * (0.15 + 0.75 * age), up * mix(0.4, 0.92, a) * (1.0 - 0.45 * abs(way)));
-		beads = max(beads, smoothstep(0.1, 0.03, length((at - bead) * vec2(1.4, 1.0))));
+		float b = dice(vec2(float(i) + 3.0, kind * 57.0));
+		float way = b * 2.0 - 1.0;
+		vec2 bead = vec2(way * (0.12 + 0.75 * age), up * mix(0.2, 0.95, a * a) * (1.0 - 0.4 * abs(way)));
+		// Drawn out along its flight, no two of a size.
+		float size = mix(0.03, 0.075, dice(vec2(a, b)));
+		float drop = 1.0 - smoothstep(size * 0.3, size, length((at - bead) * vec2(1.6, 0.7)));
+		beads = max(beads, drop * mix(0.35, 1.0, b));
 	}
 	ALBEDO = sky_farside * 1.5;
-	ALPHA = clamp(rim + beads * 0.8, 0.0, 1.0) * seen * 0.75;
+	ALPHA = clamp(rim + beads * 0.7, 0.0, 1.0) * seen * 0.6;
 }
