@@ -34,6 +34,8 @@ from pathlib import Path
 QUI = Path(__file__).resolve().parent
 SPAZIO_MINIMO = 6 * 1024**3
 FREDDA = 55  # °C a cui la scheda è di nuovo a riposo
+TROPPO_CALDA = 88  # gradi: oltre, la misura si ferma
+OGNI = 5  # secondi fra due letture della temperatura
 PAUSA_MINIMA, PAUSA_MASSIMA = 60, 300  # s fra una misura e l'altra
 IMPORTAZIONE = 3600  # s
 DOPO = 2 * 3600  # s per il comando finale
@@ -170,15 +172,34 @@ def riempi(testo, valori):
     return testo
 
 
+def ferma(processo):
+    """Ferma quello che il giro ha lanciato e i programmi aperti da lui, nessun altro."""
+    if sys.platform == "win32":
+        subprocess.run(["taskkill", "/PID", str(processo.pid), "/T", "/F"], capture_output=True, check=False)
+    else:
+        processo.kill()
+    processo.wait()
+
+
 def lancia(comando, copia, registro, secondi):
-    """Lancia e aspetta; oltre il tempo dato ferma solo quello che ha lanciato."""
+    """Lancia e aspetta; oltre il tempo dato, o con la scheda troppo calda, ferma solo quello che ha lanciato."""
+    inizio = time.monotonic()
     with registro.open("w", encoding="utf-8", errors="replace") as scrive:
         try:
-            return subprocess.run(comando, cwd=copia, stdout=scrive, stderr=subprocess.STDOUT, timeout=secondi).returncode
-        except subprocess.TimeoutExpired:
-            return "tempo scaduto"
+            processo = subprocess.Popen(comando, cwd=copia, stdout=scrive, stderr=subprocess.STDOUT)
         except OSError as errore:
             return str(errore)
+        while True:
+            try:
+                return processo.wait(timeout=OGNI)
+            except subprocess.TimeoutExpired:
+                ora = scheda()
+            if ora and ora["gradi"] > TROPPO_CALDA:
+                ferma(processo)
+                return f"scheda a {ora['gradi']} °C"
+            if time.monotonic() - inizio > secondi:
+                ferma(processo)
+                return "tempo scaduto"
 
 
 def prepara(voce, copia, godot, uscita):
