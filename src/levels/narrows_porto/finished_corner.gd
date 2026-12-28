@@ -55,6 +55,9 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 @export var flame_energy := 2.4
 @export var flame_range := 7.5
 
+## How much of them is lit by day because the weather is dark (HarbourWeather says it).
+var gloom := 0.0
+
 var _lamps: Array[OmniLight3D] = []
 var _flames: Array[OmniLight3D] = []
 var _panes: Array[ShaderMaterial] = []
@@ -112,7 +115,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	_burn(dusk(sun.global_basis.z.y))
+	var evening := dusk(sun.global_basis.z.y)
+	_burn(maxf(evening, gloom))
+	# By day their light is too weak to throw a shadow, and a shadow costs more than the light.
+	for flame in _flames:
+		flame.shadow_enabled = evening > 0.01
 	var toward := global_basis.inverse() * sun.global_basis.z
 	var energy := bounce(toward, sun.light_energy, shade_share) * bounce_energy
 	for lamp in _lamps:

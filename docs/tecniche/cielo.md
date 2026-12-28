@@ -121,3 +121,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** una foto a 360 gradi CC0 fa da sfondo e da luce al porto; il sole ha forza e altezza misurate nella foto ed è girato dalla parte del nostro. Esposizione e tono restano quelli del gioco.
 - **Come si usa:** [README](../../tools/godot/harbour_sky/README.md): `prepara.py`, la scena con i tasti, `confronto.py` per la tavola.
 - **Limiti:** la foto non porta pioggia né superfici bagnate; la sua luminosità è scelta a occhio; servono foto con il mare dal lato giusto.
+
+### Tempo grigio del porto
+- **Che cosa fa:** Chiude il cielo del porto con nubi basse o con la foschia, e spegne sole e ombre nette.
+- **Stato:** nel porto di prova. Nodo `HarbourWeather` (28/12/2026).
+- **Dove sta:** `src/levels/narrows_porto/harbour_weather.gd`, `assets/art/shaders/storybook_sky.gdshader` (`stratus`, `mist_veil`, spenti per le altre terre). PR 904.
+- **Costo:** non misurato sul PC.
+- **Fonte:** inventata qui.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/meteo-prima-dopo-2026-12-28.jpg)
+- **Esito in breve:** coperto e foschia senza sole né ombre nette, e archi che restano leggibili
+- **Problema:** il coperto era un soffitto uniforme con i raggi del sole attraverso; la foschia era blu sotto nuvole nitide.
+- **Come funziona:** `DayNightCycle.lit` avvisa quando l'ora ha messo la sua luce; il nodo spegne quasi il sole, alza la luce del cielo, cambia i colori e accende le lanterne in parte, senza ombre. Nello shader `stratus` disegna mucchi bassi su una volta curva: il chiaro si ricava confrontando lo spessore poco davanti e poco dietro, così ogni nube ha testa chiara e pancia scura.
+- **Trappole:** su un soffitto piano le nubi verso l'orizzonte si stirano in strisce: serve la volta. La luce diffusa del motore entra uguale anche sotto i tetti e appiattisce la loggia: la toglie il velo del bagnato dove la mappa dei tetti nasconde il cielo.
+- **Limiti:** i colori sono del giorno; alba e notte sono da regolare.

@@ -1,0 +1,13 @@
+{
+	"nota": "Cieli veri di Poly Haven (CC0), uno per vasca. `guarda` e' la colonna della foto (0-1) al centro della vista verso il largo; `chiaro` porta la foto a un'immagine leggibile; con `sole` falso la foto non ha ne' sole ne' luna. Sole e luna li calcola prepara.py",
+	"vasche": [
+		{"nome": "Mezzogiorno", "cielo": "witsand_private_harbor", "guarda": 0.76, "chiaro": 0.2},
+		{"nome": "Mattino", "cielo": "small_harbour_morning", "guarda": 0.34, "chiaro": 0.22},
+		{"nome": "Controluce", "cielo": "simons_town_harbour", "guarda": 0.65, "chiaro": 0.2},
+		{"nome": "Coperto", "cielo": "ouchy_pier", "guarda": 0.5, "chiaro": 0.3},
+		{"nome": "Pioggia", "cielo": "gray_pier", "guarda": 0.42, "chiaro": 0.24},
+		{"nome": "Tramonto", "cielo": "venice_sunset", "guarda": 0.5, "chiaro": 0.2},
+		{"nome": "Luna", "cielo": "ivy_beach_moonrise", "guarda": 0.6, "chiaro": 0.05},
+		{"nome": "Lanterne", "cielo": "golden_bay", "guarda": 0.93, "chiaro": 0.04, "lanterne": true, "sole": false}
+	]
+}

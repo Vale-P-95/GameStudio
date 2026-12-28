@@ -31,16 +31,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pioggia che conosce i tetti
 - **Che cosa fa:** La pioggia bagna e fa luccicare le pietre, si ferma sotto i tetti e cola dalle gronde.
-- **Stato:** nel porto di prova. Nel porto nuovo di Narrows (28/12/2026). Le altre terre usano ancora `storybook_wet`.
+- **Stato:** nel porto di prova. Nel porto nuovo di Narrows (28/12/2026), seconda versione. Le altre terre usano ancora `storybook_wet`.
 - **Dove sta:** `src/levels/narrows_porto/harbour_rain.gd`, `assets/art/shaders/harbour_rain_*.gdshader`, `harbour_roofs.gdshaderinc`, `harbour_eaves.gdshader`. PR 904.
 - **Costo:** Millisecondi sul PC **non misurati**; quando è asciutto non disegna niente. Memoria: circa 0,6 MB.
 - **Fonte:** inventata qui.
-- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/pioggia-prima-dopo-2026-12-28.jpg)
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/meteo-prima-dopo-2026-12-28.jpg)
 - **Esito in breve:** pietra scura e lucida con cielo e lanterne riflessi, asciutto sotto i tetti, senza toccare i materiali
 - **Problema:** il velo bagnato era di un blu fisso, non rifletteva niente, e pioveva anche sotto gli archi.
-- **Come funziona:** un solo passaggio a tutto schermo legge profondità e normali già disegnate. Scurisce ciò che è poroso e stende una pellicola che il motore illumina da sé, perché lo shader gli dà la posizione vera di ogni punto (`LIGHT_VERTEX`): così cielo e lanterne si riflettono senza calcoli a mano. Solo nelle pozze, 16 passi nell'immagine cercano che cosa riflettere. `tetti.py` cuoce la quota più alta di ogni punto: sotto quella non si bagna e le gocce si fermano; dai bordi bassi dei tetti cadono le gronde.
+- **Come funziona:** un solo passaggio a tutto schermo legge profondità e normali già disegnate. Scurisce ciò che è poroso e stende una pellicola che il motore illumina da sé, perché lo shader gli dà la posizione vera di ogni punto (`LIGHT_VERTEX`): così cielo e lanterne si riflettono senza calcoli a mano. Solo nelle pozze, 16 passi nell'immagine cercano che cosa riflettere. `tetti.py` cuoce la quota più alta di ogni punto: sotto quella non si bagna e le gocce si fermano; dai bordi bassi dei tetti cadono le gronde. I muri si bagnano con colature che partono dalla cima o da una fessura, ognuna con la sua lunghezza, e dal basso per gli schizzi. Quattro veli attorno all'occhio (6,5, 13, 24 e 48 m) fanno la pioggia che non si vede goccia per goccia: un foglio solo, una sola fusione per punto.
+- **Costo per strato:** stime in [confronto-cielo.md](../ricerche/acqua-cielo-meteo/confronto-cielo.md#costo-atteso). Oltre 25 m la mappa dei tetti si legge metà delle volte: cambia in modo visibile meno dello 0,3% dei punti.
 - **Come si usa:** nodo `HarbourRain` accanto a `RainWeather`; dopo `esporta.py` si rilancia `python3 tools/blender/narrows_porto/tetti.py`. `RainWeather.wear()` cambia le strisce per una terra sola.
 - **Trappole:** il foglio a tutto schermo deve scrivere anche `VERTEX` come raggio dell'occhio (`skip_vertex_transform`), altrimenti il riflesso guarda dalla parte sbagliata. Le normali vengono dal passaggio di profondità, che c'è già per l'occlusione ambientale: dove è spenta, il bagnato lo riaccende.
+- **Trappola degli archi:** la facciata bagnata si scurisce e raggiunge il tono dell'interno dell'arco, asciutto: lo spigolo davanti sparisce e un arco tondo sembra a punta. Ciò che è al coperto deve restare più scuro; `tools/godot/harbour_sky/sagome.py` misura lo stacco.
+- **Fonti:** [come gli studi fanno la pioggia](../ricerche/acqua-cielo-meteo/pioggia-degli-studi.md).
 - **Limiti:** la spiaggia non fa pozze; ciò che è fuori dallo schermo non si riflette; i riflessi delle lanterne non hanno ombra; prima di entrare nel gioco va aggiunta a `PipelineWarmup`.
 - **Misurato:** in nuvola solo l'aspetto. Millisecondi sul PC **non misurati**; quando è asciutto non disegna niente. Memoria: circa 0,6 MB.
 
