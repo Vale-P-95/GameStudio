@@ -60,12 +60,17 @@ class Leg:
 	var pads: Vector2 = Vector2.ZERO
 	var read_ago: float = 0.0
 	var last_shown: Vector2 = Vector2.ZERO
-	## On stairs: height (world) and normal of the ground read last, where, and how
-	## far over it the foot still is after crossing an edge.
+	## On stairs: height (world) and normal of the tread read last, where, how far
+	## over it the foot still is after crossing an edge, and the tread's height
+	## over the body's floor.
 	var tread: float = 0.0
 	var tread_normal: Vector3 = Vector3.UP
 	var tread_at: Vector3 = Vector3.ZERO
 	var over: float = 0.0
+	var stand: float = 0.0
+	## How long the leg was, hip to ankle, and how much longer it may get this frame.
+	var reach: float = 0.0
+	var room: float = 0.0
 
 
 const SIDES: Array[String] = ["L", "R"]
@@ -111,22 +116,44 @@ const RELIEF_FARTHEST := 0.15
 const RELIEF_SAME := 0.005
 const RELIEF_SAME_WAY := 0.998
 const RELIEF_KEPT := 0.25
-## On stairs, how fast (1/s) a foot settles on a new tread in the air and in
-## stance, and how far ahead (s, m) of a moving foot the next tread is looked for.
-const TREAD_RATE := 16.0
+## On stairs, how fast (1/s) a foot settles on a new tread in the air and in stance.
+const TREAD_RATE := 22.0
 const TREAD_RATE_HELD := 40.0
-const TREAD_AHEAD := 0.1
-const TREAD_FARTHEST := 0.45
-## A foot this high (m) looks the whole way ahead; one about to land looks only
-## under itself, or it would stay up for a tread it does not reach.
-const TREAD_AHEAD_LIFT := 0.14
+## A foot in the air goes along the slope over the edges of the treads, and comes
+## down on its own tread between the second and the first of these ankle lifts (m).
+const TREAD_LIFT := Vector2(0.02, 0.26)
+## The tread of a foot coming down is looked for where it will land: it falls at
+## about this speed (m/s), for no longer than so many seconds.
+const TREAD_FALL := 1.6
+const TREAD_AHEAD := 0.08
+## Going down, the foot in the air is lifted less by this share: the edges are
+## behind it, and a leg folded high has to open too fast to land. All of it when
+## the body falls this fast (m/s).
+const LOW_SWING := 0.5
+const GOING_DOWN := 1.0
+## Stiffness (rad/s) of the spring that takes the pelvis down on stairs, and back up:
+## a spring starts and stops without a jerk, and a slow way up keeps the body level
+## from one step to the next.
+const STEP_PELVIS_DOWN := 20.0
+const STEP_PELVIS_UP := 8.0
+## The deepest it goes (m): lower, and Wren would go down the stairs squatting.
+const STEP_PELVIS_MAX := 0.2
+## The fastest a leg in the air opens on stairs, in lengths of the leg a second.
+const OPEN_SPEED := 4.5
 ## The pelvis counts a leg fully up to the first ankle lift (m), so that the
 ## toes push off from the tread, and not at all from the second.
 const REACH_LIFT := 0.09
 const REACH_FREE := 0.2
-## Stiffness (rad/s) of the spring that takes the pelvis down and up on stairs: a
-## spring starts and stops without a jerk.
-const STEP_PELVIS_RATE := 24.0
+## On stairs a leg gets no longer than the first share of thigh plus shin before
+## the pelvis goes down for it, and gives way softly from the second on: a leg that
+## goes straight at once makes the knee snap.
+const STEP_EXTENSION := 0.975
+const SOFT_EXTENSION := 0.94
+## The most (m) the smooth slope of the body lies over its treads.
+const TREAD_COVER := 0.3
+## A foot this high (m) looks the whole way ahead; one about to land looks only
+## under itself, or it would stay up for a tread it does not reach.
+const TREAD_AHEAD_LIFT := 0.14
 ## A body that moves further than this in one frame has been teleported (m).
 const TELEPORT := 1.0
 
@@ -143,6 +170,9 @@ const TELEPORT := 1.0
 ## Follows single steps closely, for lands whose stairs have real treads under the
 ## smooth slope of the body. Raise `max_raise` and `max_drop` with it.
 @export var follow_steps: bool = false
+## Physics layers of the treads under such a slope. Where the slope covers one of
+## them by less than TREAD_COVER, the foot stands on the tread.
+@export_flags_3d_physics var step_mask: int = 0
 ## The steepest ankle tilt (degrees), and the steepest ground taken as ground.
 @export var max_tilt: float = 35.0
 @export var max_ground_slope: float = 55.0
@@ -167,6 +197,8 @@ var _weight: float = 0.0
 var _relief_weight: float = 0.0
 var _pelvis: float = 0.0
 var _pelvis_speed: float = 0.0
+## How much the body is going down a stair, 0 to 1.
+var _going_down: float = 0.0
 var _last_origin: Vector3 = Vector3.ZERO
 var _fresh: bool = true
 var _dip: float = 0.0
@@ -190,6 +222,7 @@ func reset() -> void:
 	for leg in _legs:
 		leg.lock.clear()
 		leg.contact = false
+		leg.reach = 0.0
 		leg.relief = 0.0
 		leg.slope = Vector2.ZERO
 		leg.read_at = Vector2.INF
@@ -255,6 +288,19 @@ static func solve_leg(
 	var along := (upper * upper - lower * lower + reach * reach) / (2.0 * reach)
 	var out := sqrt(maxf(upper * upper - along * along, 0.0))
 	return [hip + axis * along + bend * out, hip + axis * reach]
+
+
+## `target` brought nearer to the hip as the leg gets straight, so that the knee
+## opens slower and slower instead of all at once. Pure.
+static func soft_reach(hip: Vector3, knee: Vector3, ankle: Vector3, target: Vector3) -> Vector3:
+	var whole := hip.distance_to(knee) + knee.distance_to(ankle)
+	var soft := whole * SOFT_EXTENSION
+	var room := whole * MAX_EXTENSION - soft
+	var wanted := hip.distance_to(target)
+	if wanted <= soft:
+		return target
+	var reach := soft + room * (1.0 - exp(-(wanted - soft) / room))
+	return hip + (target - hip) * (reach / wanted)
 
 
 ## Whether a foot is in stance, from its lift over the rest height (m) and its
@@ -341,6 +387,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	var travel := Vector3.ZERO if _fresh else origin - _last_origin
 	var body_speed := Vector2(travel.x, travel.z).length() / delta
 	var yaw := space.basis.get_euler().y
+	var down := clampf(-travel.y / delta / GOING_DOWN, 0.0, 1.0)
+	_going_down = lerpf(_going_down, down, 1.0 - exp(-ground_rate * delta))
 	_last_origin = origin
 
 	var feet: Array[Transform3D] = []
@@ -355,8 +403,9 @@ func _process_modification_with_delta(delta: float) -> void:
 	if follow_steps:
 		for i in _legs.size():
 			lowest = minf(lowest, _reach_drop(skeleton, _legs[i], feet[i].origin))
-		lowest = maxf(lowest, -max_drop)
-		var next := spring_step(_pelvis - lowest, _pelvis_speed, STEP_PELVIS_RATE, delta)
+		lowest = maxf(lowest, -STEP_PELVIS_MAX)
+		var stiff := STEP_PELVIS_DOWN if lowest < _pelvis else STEP_PELVIS_UP
+		var next := spring_step(_pelvis - lowest, _pelvis_speed, stiff, delta)
 		_pelvis = lowest + next[0]
 		_pelvis_speed = next[1]
 	else:
@@ -390,6 +439,7 @@ func _track(
 	if not _fresh:
 		speed = Vector2(world.x - leg.last_world.x, world.z - leg.last_world.z).length() / delta
 	leg.last_world = world
+	leg.room = OPEN_SPEED * delta
 	leg.contact = is_contact(lift, speed, body_speed, leg.contact)
 	step_lock(
 		leg.lock,
@@ -434,34 +484,42 @@ func _track(
 	_track_relief(leg, at, toe_at, drawn, delta)
 
 
-## Height over the body's floor at which to show a foot on stairs, when the ground
-## under it is at `height`. Whatever the ground does smoothly is followed at once;
-## only an edge crossed is spread over time.
+## Height over the body's floor at which to show a foot on stairs, when the tread
+## under it is at `height`. In the air it goes along the slope over the edges;
+## in stance the tread holds it, whatever the body does.
 func _follow_tread(
 	leg: Leg, at: Vector3, floor_y: float, height: float, normal: Vector3, delta: float
 ) -> float:
 	var moved := Vector3.ZERO if _fresh else at - leg.tread_at
 	moved.y = 0.0
+	var away := 0.0
+	var slope := height
 	if not leg.contact and not _fresh:
-		# The next tread up is cleared before the foot gets to its riser.
-		var ahead := (
-			(moved / delta * TREAD_AHEAD * clampf(leg.lift / TREAD_AHEAD_LIFT, 0.0, 1.0))
-			. limit_length(TREAD_FARTHEST)
-		)
+		away = smoothstep(TREAD_LIFT.x, TREAD_LIFT.y, leg.lift)
+		var ahead := moved / delta * clampf(leg.lift / TREAD_FALL, 0.0, TREAD_AHEAD)
 		var next := _ground(at + ahead, floor_y)
-		if not next.is_empty() and (next["position"] as Vector3).y - floor_y > height:
+		if not next.is_empty():
 			height = (next["position"] as Vector3).y - floor_y
 			normal = next["normal"]
+		slope = _slope_height(at, floor_y, height)
 	var tread := floor_y + height
 	if _fresh:
 		leg.over = 0.0
 	else:
-		leg.over = tread_step(leg.over, leg.tread, leg.tread_normal, moved, tread)
+		var jump := tread_step(0.0, leg.tread, leg.tread_normal, moved, tread)
+		leg.over += jump * (1.0 - away)
 		leg.over *= exp(-(TREAD_RATE_HELD if leg.contact else TREAD_RATE) * delta)
 	leg.tread = tread
 	leg.tread_normal = normal
 	leg.tread_at = at
-	return height + leg.over
+	leg.stand = height
+	return lerpf(height, slope - leg.lift * LOW_SWING * _going_down, away) + leg.over
+
+
+## Height over the body's floor of the smooth slope at `at`, or `other` without one.
+func _slope_height(at: Vector3, floor_y: float, other: float) -> float:
+	var hit := _ground(at, floor_y, false)
+	return other if hit.is_empty() else (hit["position"] as Vector3).y - floor_y
 
 
 ## How far a foot is shown over the ground just read, `now`, so that it does not
@@ -479,9 +537,9 @@ static func tread_step(
 func _reach_drop(skeleton: Skeleton3D, leg: Leg, ankle: Vector3) -> float:
 	var hip := skeleton.get_bone_global_pose(leg.thigh).origin
 	var knee := skeleton.get_bone_global_pose(leg.shin).origin
-	var longest := (hip.distance_to(knee) + knee.distance_to(ankle)) * MAX_EXTENSION
+	var longest := (hip.distance_to(knee) + knee.distance_to(ankle)) * STEP_EXTENSION
 	var to_local := skeleton.global_transform.basis.inverse()
-	var target := ankle + to_local * (leg.lock.correction + Vector3(0.0, leg.height, 0.0))
+	var target := ankle + to_local * (leg.lock.correction + Vector3(0.0, leg.stand, 0.0))
 	var low := 1.0 - smoothstep(REACH_LIFT, REACH_FREE, leg.lift)
 	return minf(reach_height(hip, target, longest) - hip.y, 0.0) * low
 
@@ -534,8 +592,20 @@ func _track_relief(leg: Leg, at: Vector3, toe_at: Vector3, drawn: bool, delta: f
 		leg.slope = Vector2.ZERO
 
 
+## Keeps a leg in the air from opening all at once towards a tread far below.
+func _open_slowly(
+	leg: Leg, hip: Vector3, knee: Vector3, ankle: Vector3, target: Vector3
+) -> Vector3:
+	var wanted := hip.distance_to(target)
+	var most := leg.reach + leg.room * (hip.distance_to(knee) + knee.distance_to(ankle))
+	if leg.reach > 0.0 and not leg.contact and wanted > most:
+		target = hip + (target - hip) * (most / wanted)
+	leg.reach = hip.distance_to(target)
+	return target
+
+
 ## The walkable ground under the foot at `at`, or an empty Dictionary.
-func _ground(at: Vector3, floor_y: float) -> Dictionary:
+func _ground(at: Vector3, floor_y: float, treads: bool = true) -> Dictionary:
 	var from := Vector3(at.x, floor_y + max_raise + 0.15, at.z)
 	var to := Vector3(at.x, floor_y - max_drop - 0.05, at.z)
 	var hit: Dictionary = {}
@@ -547,10 +617,25 @@ func _ground(at: Vector3, floor_y: float) -> Dictionary:
 			body = _find_body()
 		if body != null:
 			query.exclude = [body.get_rid()]
-		hit = get_skeleton().get_world_3d().direct_space_state.intersect_ray(query)
+		var space := get_skeleton().get_world_3d().direct_space_state
+		hit = space.intersect_ray(query)
+		if treads and follow_steps and step_mask != 0:
+			query.collision_mask = step_mask
+			hit = tread_under(hit, space.intersect_ray(query))
 	if hit.is_empty() or (hit["normal"] as Vector3).y < cos(deg_to_rad(max_ground_slope)):
 		return {}
 	return hit
+
+
+## What the foot stands on, between what a ray found on the `slope` of the body and
+## on the `tread` under it. Pure.
+static func tread_under(slope: Dictionary, tread: Dictionary) -> Dictionary:
+	if tread.is_empty():
+		return slope
+	if slope.is_empty():
+		return tread
+	var cover := (slope["position"] as Vector3).y - (tread["position"] as Vector3).y
+	return tread if cover < TREAD_COVER else slope
 
 
 ## Moves one leg so the foot lands on its target, then lays the sole.
@@ -562,6 +647,9 @@ func _pose_leg(skeleton: Skeleton3D, leg: Leg, animated: Transform3D, weight: fl
 	var hip := skeleton.get_bone_global_pose(leg.thigh)
 	var knee := skeleton.get_bone_global_pose(leg.shin)
 	var ankle := skeleton.get_bone_global_pose(leg.foot)
+	if follow_steps:
+		target = soft_reach(hip.origin, knee.origin, ankle.origin, target)
+		target = _open_slowly(leg, hip.origin, knee.origin, ankle.origin, target)
 	# The skeleton faces +Z.
 	var solved := solve_leg(hip.origin, knee.origin, ankle.origin, target, Vector3.BACK)
 	var turn := Quaternion(

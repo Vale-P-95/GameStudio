@@ -186,7 +186,7 @@ func go_to(place: String) -> void:
 ## Lets the feet of `wren`, already in the tree, find the steps.
 static func welcome(wren: Player) -> void:
 	for planter: FootPlanter in wren.find_children("*", "FootPlanter", true, false):
-		planter.ground_mask |= STEP_LAYER
+		planter.step_mask = STEP_LAYER
 		planter.follow_steps = true
 		planter.max_raise = STEP_REACH
 		planter.max_drop = STEP_REACH

@@ -124,6 +124,30 @@ func test_reach_height_goes_down_with_the_stride() -> void:
 	assert_float(far).is_less(under - 0.1)
 
 
+func test_the_tread_wins_over_the_slope_that_covers_it() -> void:
+	var slope := {"position": Vector3(0.0, 1.1, 0.0)}
+	var tread := {"position": Vector3(0.0, 1.0, 0.0)}
+	var cellar := {"position": Vector3(0.0, 0.2, 0.0)}
+
+	assert_dict(Planter.tread_under(slope, tread)).is_equal(tread)
+	assert_dict(Planter.tread_under(slope, cellar)).is_equal(slope)
+	assert_dict(Planter.tread_under(slope, {})).is_equal(slope)
+	assert_dict(Planter.tread_under({}, tread)).is_equal(tread)
+
+
+func test_soft_reach_leaves_a_bent_leg_alone_and_never_straightens_it() -> void:
+	var near := Vector3(0.0, 0.3, 0.1)
+	var whole := HIP.distance_to(KNEE) + KNEE.distance_to(ANKLE)
+	var last := 0.0
+
+	assert_vector(Planter.soft_reach(HIP, KNEE, ANKLE, near)).is_equal(near)
+	for step in 6:
+		var far := HIP + Vector3.DOWN * whole * (0.95 + 0.05 * step)
+		var reach := HIP.distance_to(Planter.soft_reach(HIP, KNEE, ANKLE, far))
+		assert_float(reach).is_between(last, whole * Planter.MAX_EXTENSION)
+		last = reach
+
+
 func test_follow_steps_holds_the_foot_on_its_tread_while_the_body_climbs() -> void:
 	_build()
 	_planter.follow_steps = true
