@@ -9,7 +9,7 @@
 > dove, quali edifici esistono nella storia) restano a trama e level design.
 
 **Regole di partenza:** edifici e oggetti semplici in Blender, anche via script, senza crediti (D-055, ora nella [PR 327](https://github.com/Vale-P-95/GameStudio/pull/327));
-pezzi riutilizzabili, texture 4K, contorno seppia sottile, confronto con il concept prima di unire. Nessuna nuova base Hunyuan per questo catalogo.
+pezzi riutilizzabili, texture 4K, nessun contorno disegnato (D-078), confronto con il concept prima di unire. Nessuna nuova base Hunyuan per questo catalogo.
 Palette e forme di ogni terra: [art-direction.md](../art/art-direction.md) §3. Per Hollow Plains le quantità e le posizioni stanno nel suo design di livello
 ([PR 322](https://github.com/Vale-P-95/GameStudio/pull/322), §9), che questo catalogo non ripete.
 
