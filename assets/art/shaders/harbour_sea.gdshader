@@ -372,15 +372,21 @@ void fragment() {
 	seen *= 1.0 + light_net(lit_by, depth) * caustics * sunny - 0.12 * caustics * sunny;
 
 	// Foam: born along the front that breaks, it stays behind the crest, opens into lace and goes.
-	float age = fract(turns);
-	float front = smoothstep(0.9, 0.99, age);
-	float worn = mix(age, 0.0, front);
 	// It does not break the same all along: thick here, a few threads there.
 	vec2 px = dFdx(at_rest);
 	vec2 py = dFdy(at_rest);
-	float uneven = textureGrad(ripples_b, at_rest * 0.021 + floor(turns) * 0.37, px * 0.021, py * 0.021).r * 0.6
-			+ textureGrad(ripples_a, at_rest * 0.075 + floor(turns) * 0.61, px * 0.075, py * 0.075).g * 0.4;
-	float born = here.b * max(front, exp(-age * 2.6)) * smoothstep(0.38, 0.6, uneven);
+	// The front goes in lobes, and is already of the wave to come: if its foam changed where the crest
+	// passes, that would show as a straight line along the beach.
+	float lobes = textureGrad(ripples_b, at_rest * 0.17, px * 0.17, py * 0.17).g * 0.65
+			+ textureGrad(ripples_a, at_rest * 0.55, px * 0.55, py * 0.55).r * 0.35 - 0.5;
+	float phase = turns + lobes * 0.09;
+	float wave = floor(phase + 0.1);
+	float since = phase - wave;
+	float age = max(since, 0.0);
+	float front = smoothstep(-0.1, -0.01, since);
+	float uneven = textureGrad(ripples_b, at_rest * 0.021 + wave * 0.37, px * 0.021, py * 0.021).r * 0.6
+			+ textureGrad(ripples_a, at_rest * 0.075 + wave * 0.61, px * 0.075, py * 0.075).g * 0.4;
+	float born = here.b * (since < 0.0 ? front : exp(-age * 2.6)) * smoothstep(0.38, 0.6, uneven);
 	// The water that brought it up the beach runs back and draws it out toward the sea.
 	vec2 shoreward = vec2(sea_at(at_rest + vec2(1.5, 0.0)).r - sea_at(at_rest - vec2(1.5, 0.0)).r,
 			sea_at(at_rest + vec2(0.0, 1.5)).r - sea_at(at_rest - vec2(0.0, 1.5)).r);
@@ -389,11 +395,12 @@ void fragment() {
 	float foam = 0.0;
 	float thick = 1.0;
 	if (born > 0.01) {
-		vec2 carried = at_rest - shoreward * (0.9 * sin(age * 3.6) - 0.9 * age);
-		float threads = threads_at(carried, shoreward, worn, px, py);
+		// It starts slowly: pulled all at once, the threads would crowd into the grain of a plank.
+		vec2 carried = at_rest - shoreward * (0.9 * sin(age * 3.6) - 0.9 * age) * smoothstep(0.0, 0.45, age);
+		float threads = threads_at(carried, shoreward, age, px * 1.5, py * 1.5);
 		// Fresh it is a lumpy roll, with hardly a hole; then only the threads are left, ever thinner.
 		float lumps = 0.5 + (textureGrad(ripples_a, carried * 0.45, px * 0.45, py * 0.45).r - 0.5) * 1.6 + (bubbles - 0.5) * 1.2;
-		float body = mix(threads, max(lumps, threads), exp(-worn * 24.0));
+		float body = mix(threads, max(lumps, threads), exp(-age * 24.0));
 		thick = clamp(0.42 + lumps * 0.42, 0.0, 1.0);
 		foam = smoothstep(0.84 - born * 0.6, 1.34 - born * 0.56, body) * smoothstep(0.03, 0.25, born);
 	}
