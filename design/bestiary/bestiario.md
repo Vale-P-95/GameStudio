@@ -6,7 +6,7 @@ Questo bestiario descrive 109 creature del mondo di gioco, raggruppate per l’a
 
 Nel mondo di gioco ogni creatura nasce da una sorgente di inchiostro vivo, già con la sua forma definitiva, e ha un solo aspetto, quello descritto qui. Le testimonianze di chi la incontra non la cambiano: dicono dove trovarla, cosa teme, come affrontarla o conviverci. La scrittura con l'inchiostro vivo la ferma nella pagina. Sono fatte d'inchiostro: per questo sanguinano nero e non muoiono mai. La regola completa è in [bibbia-narrativa.md](../narrative/bibbia-narrativa.md), "Come nasce una creatura".
 
-Ogni scheda indica ambiente, indole (benevola, ambigua od ostile), taglia, altezza e peso (misure rispetto a Wren, alto 1,70 m: regole in [proporzioni.md](../art/proporzioni.md)), poi descrive la creatura in cinque parti: descrizione, aspetto, comportamento, ambientazione e storia. Il mito reale da cui nasce ogni creatura, con le fonti, è nella scheda separata **Note interne**, che serve solo al team.
+Ogni scheda indica ambiente, indole (benevola, ambigua od ostile), taglia, altezza e peso (misure prese su Wren alto 1,70 m; Wren ora è alto 1,80 m, D-080, e vanno riportate su questa altezza quando si riprende il bestiario: regole in [proporzioni.md](../art/proporzioni.md)), poi descrive la creatura in cinque parti: descrizione, aspetto, comportamento, ambientazione e storia. Il mito reale da cui nasce ogni creatura, con le fonti, è nella scheda separata **Note interne**, che serve solo al team.
 
 Mano a mano che una creatura viene completata con Higgsfield e Blender, le sue immagini entrano nella scheda, in fondo, sotto **Immagini**: il riferimento Higgsfield e una vista del modello 3D. Vale sia per questo file sia per il documento Claude.
 

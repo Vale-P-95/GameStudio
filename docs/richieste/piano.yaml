@@ -4,52 +4,64 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 01:30. In corso tre lavori: la casa dei pescatori al livello finale, la testa di Wren con il corpo 3D già pronto, e le superfici con Material Maker. Il fronte del porto è finito e fermo: è sul tuo PC e aspetta la tua camminata."
+  testo: "Aggiornato il 28/12 alle 14:47. Hai approvato la [[mappa|mappa definitiva]]: porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. Sulla carta è pronta, il modello grigio è in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Spesi finora circa 378 crediti, saldo 310,67: prima alle tavole, video solo se li chiedi tu."
 
 fasi:
   - nome: Stile e concept
     ambiente:
       titolo: Concept del porto
       passi:
-        - {testo: Ventuno tavole del porto nuovo, approvate, stato: fatto, link: "https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh"}
-        - {testo: Porto in modello grigio e camminata di prova, stato: fatto, link: "https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q"}
-        - {testo: "Porto grigio percorribile in Godot, 15 percorsi provati", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
-        - {testo: La tua camminata nel porto sul PC, stato: in corso}
-        - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: fatto, link: "https://claude.ai/artifact/9H8pDGj7y9kyhacjrbniTi"}
-        - {testo: "Otto tavole degli interni, approvate", stato: fatto, link: "https://claude.ai/artifact/MiAtQNf8VdGoiHGfhE1DNE"}
+        - {testo: Ventuno tavole del porto nuovo, approvate, stato: fatto, tavole: porto}
+        - {testo: Porto in modello grigio e camminata di prova, stato: fatto, tavole: camminata}
+        - {testo: "Porto grigio percorribile in Godot, 15 percorsi provati", stato: fatto, tavole: grigio}
+        - {testo: "La tua prova sul PC: \"una buona base\"", stato: fatto, tavole: fronte}
+        - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: fatto, tavole: grigi}
+        - {testo: "Otto tavole degli interni, approvate", stato: fatto, tavole: interni}
+        - {testo: "Quattro tavole di piante e rocce, approvate", stato: fatto, tavole: piante}
+        - {testo: "Obiettivo finale fissato: porto più Cantina del mare, Cava e pineta, Secca del relitto", stato: fatto}
+        - {testo: "Schede e pianta delle tre zone, approvate sulla carta", stato: fatto, tavole: mappa}
+        - {testo: "Modello grigio delle tre zone, da percorrere", stato: in corso}
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
       titolo: Concept di Wren
       passi:
         - {testo: Sette giochi di riferimento uniti in uno stile solo, stato: fatto}
-        - {testo: Cinque modelli di immagine a confronto, stato: fatto, link: "https://claude.ai/artifact/SMEnP4ZHHhan9yWWpVxbM3"}
-        - {testo: "Volto, vestito e spada scelti", stato: fatto}
-        - {testo: "Camminata, corsa e salto disegnati", stato: fatto, link: "https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV"}
-        - {testo: Presa sulla spada ridisegnata su misura, stato: fatto, link: "https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U"}
-        - {testo: Telecamera dietro la spalla scelta, stato: fatto, link: "https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn"}
-        - "Volto realistico in Godot: quattro versioni a confronto, subito dopo la testa"
+        - {testo: Cinque modelli di immagine a confronto, stato: fatto, tavole: modelli}
+        - {testo: "Volto, vestito e spada scelti", stato: fatto, tavole: bozze}
+        - {testo: "Camminata, corsa e salto disegnati", stato: fatto, tavole: movimento}
+        - {testo: Presa sulla spada ridisegnata su misura, stato: fatto, tavole: presa}
+        - {testo: Telecamera dietro la spalla scelta, stato: fatto, tavole: telecamera}
+        - {testo: "Altezza di Wren: 1,80 m, stesse proporzioni", stato: fatto, tavole: altezza}
+        - {testo: "Due tavole per i primi piani, volto e mani: modifiche approvate", stato: fatto, tavole: primi-piani}
     cancello: Scegli lo stile del gioco e i concept di ambiente e Wren
     ricevi: Le tre prove di stile affiancate, sullo stesso Wren e sullo stesso scorcio del porto
 
   - nome: Angolo campione
     ambiente:
-      titolo: 100 × 100 m finiti
+      titolo: Porto finito
       passi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
-        - {testo: "Luce di mezzogiorno e tramonto, poi il mare", stato: in corso}
-        - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
-        - {testo: "Casa dei pescatori: la prima stanza al livello finale", stato: in corso}
-        - {testo: "Superfici realistiche con Material Maker: prova su tre", stato: in corso}
-        - Molo, mare e scalinata, poi le altre tre stanze
-        - "Difetti da correggere: piedi sui gradini, luce al tramonto, ardesie, malta sotto l'arco"
+        - {testo: "Luce di mezzogiorno e tramonto", stato: in corso, tavole: luci}
+        - {testo: "Cielo e meteo: raccolti i riferimenti veri, poi scena di prova", stato: in corso}
+        - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, tavole: fronte}
+        - {testo: "Acqua: colore e riva che resta bagnata approvati; restano pioggia e misura sul PC", stato: in corso, tavole: acqua}
+        - {testo: "Casa e rimessa più grandi, 62-87 fps sul PC: si controlla che nulla si sia perso", stato: in corso, tavole: casa}
+        - {testo: "Loggia e locanda un po' più grandi, una alla volta", tavole: interni}
+        - {testo: "Superfici degli interni da foto e scansioni vere", stato: fatto, tavole: superfici}
+        - {testo: "Sabbia della spiaggia, con impronte e bagnato", stato: in corso}
+        - {testo: "Esterni del porto: selciato, assi, ardesia, reti, cime, barche; poi armi e metalli"}
+        - {testo: "Scoglio campione con alghe e pozze, approvato", stato: fatto, tavole: angolo}
+        - {testo: "Le altre specie di piante e rocce", stato: in corso, tavole: piante}
+        - Molo e scalinata
+        - {testo: "Gradini, tramonto e malta corretti; la punta dello scarpone si risolve sul nuovo Wren", stato: in corso, tavole: notte}
         - Erba e suoni al livello finale
         - {testo: "Contorno marrone tolto: stile realistico, senza linee", stato: fatto}
     wren:
       titolo: Tavole definitive
       passi:
-        - {testo: "Corpo, volto e capelli", stato: fatto, link: "https://claude.ai/artifact/1Y9ti7GVnNKs4GNh9cxiAR"}
-        - {testo: "Mani, piedi, vestito e spada", stato: fatto, link: "https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ"}
+        - {testo: "Corpo, volto e capelli", stato: fatto, tavole: wren-corpo}
+        - {testo: "Mani, piedi, vestito e spada", stato: fatto, tavole: wren-vestito}
     cancello: È questo il livello che vuoi ovunque?
     ricevi: Una build da provare sul PC e le foto prima e dopo
 
@@ -64,16 +76,19 @@ fasi:
     wren:
       titolo: Modello e scheletro
       passi:
-        - {testo: Sei viste del volto approvate, stato: fatto}
-        - {testo: "Testa 3D scelta: forma di Meshy, pelle di Tripo", stato: fatto}
-        - {testo: "Testa: occhi separati e texture 4K", stato: in corso}
-        - {testo: Spada e fodero in Blender, stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/890"}
+        - {testo: Sei viste del volto approvate, stato: fatto, tavole: volto}
+        - {testo: "Testa 3D scelta: forma di Meshy, pelle di Tripo", stato: fatto, tavole: teste}
+        - {testo: "Wren completo in Blender: modello approvato", stato: fatto, tavole: wren-3d}
+        - {testo: "Primi piani: abiti montati; occhi e ombre dei capelli verso le tavole nuove", stato: in corso, tavole: primi-piani}
+        - {testo: "In Godot nessun peggioramento rispetto a Blender; in arrivo il confronto con Human Shaders", stato: in corso, tavole: parita}
+        - {testo: "Materiali dei vestiti in Material Maker", stato: fatto, tavole: abiti}
+        - {testo: "Alleggerimento senza perdere qualità, dai capelli", stato: in corso}
+        - {testo: Spada e fodero in Blender, stato: fatto, tavole: spada-3d}
         - Capelli con gli strumenti gratuiti di Blender, dopo la testa
-        - {testo: "Corpo: quattro viste approvate, modelli Meshy e Tripo fatti. Claude consiglia Tripo", stato: fatto}
-        - "Corpo in Blender: testa nuova, giacca separata, scheletro"
+        - {testo: "Corpo e mani: viste approvate, modelli Tripo fatti", stato: fatto, tavole: corpo}
         - Pezzi separati, maglia pulita, texture 4K
-        - {testo: "Scheletro nuovo con torsione e correzioni, provato in Blender e Godot", stato: in corso, link: "https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP"}
-        - Confronto con le tavole dentro Godot
+        - {testo: "Scheletro di 98 ossa ricavato dal modello, con la sua tavola", stato: fatto, tavole: scheletro}
+        - {testo: "Confronto con le tavole dentro Godot", tavole: wren-3d}
     cancello: Gli spazi si girano bene e Wren è fedele alle tavole?
     ricevi: La terra percorribile in grigio e Wren accanto alle sue tavole
 
@@ -81,6 +96,7 @@ fasi:
     ambiente:
       titolo: Tutta la terra
       passi:
+        - {testo: "Porto finito con i tre attacchi, poi Cantina, Cava e pineta, Secca", tavole: mappa}
         - Case, stanze, flora, roccia e faro
         - Altre dieci tavole aggiornate
         - Porte e finestre tutte diverse
@@ -88,9 +104,12 @@ fasi:
     wren:
       titolo: Animazioni
       passi:
-        - Camminata, corsa, salto, capriola
+        - {testo: "Metodo approvato: movimenti veri catturati, rifiniti a mano in Blender", stato: fatto}
+        - {testo: "Camminata vista: ginocchia più distese, mani da rifare, scalini", stato: in corso, tavole: camminata-wren}
+        - {testo: "Un giro unico sul PC, solo con la versione definitiva di Wren"}
+        - {testo: "Corsa, salto e capriola con lo stesso metodo", tavole: movimento}
         - Partenze, arresti, giri e passi di lato
-        - Attacco leggero e attacco pesante
+        - {testo: "Colpo leggero e pesante con lo stesso metodo; video da 35 crediti sospeso", tavole: colpo}
         - Una alla volta, ognuna chiusa prima della successiva
     cancello: Tutta la terra regge il confronto con l'angolo campione?
     ricevi: The Narrows completa e un video rallentato di ogni animazione
@@ -122,3 +141,270 @@ corsie:
   - {nome: "Wren: animazioni e arma", filone: wren, guida: Opus 5.6, aiuti: Nessuno}
   - {nome: "Regia, registro e misure", filone: regia, guida: Sonnet 5.6, aiuti: Nessuno}
   - {nome: Tester automatici, filone: regia, guida: Opus 5.6, aiuti: Solo se servono}
+
+# Raccolte aperte al clic nella mappa: "file|didascalia". I file stanno accanto alla pagina pubblicata, in tavole/.
+# Un passo le richiama con "tavole: nome"; nel testo di "adesso" si scrive [[nome|parole da toccare]].
+tavole:
+  porto:
+    titolo: "Le ventuno tavole del porto"
+    link: "https://claude.ai/artifact/JsJa3Kaj5N2getLyQH3SYh"
+    file:
+      - "porto-17.jpg|Vista dall'alto"
+      - "porto-10.jpg|Vista del giocatore"
+      - "porto-11.jpg|Arco di roccia e ponte"
+      - "porto-18.jpg|Occhi di Wren, parte bassa"
+      - "porto-19.jpg|Occhi di Wren, parte alta"
+      - "porto-20.jpg|Interni visti dalla porta"
+      - "porto-21.jpg|I confini della zona"
+      - "porto-9.jpg|Le sei luci"
+      - "porto-16.jpg|Luci di notte"
+      - "porto-1.jpg|Le case"
+      - "porto-2.jpg|Torre e argano"
+      - "porto-3.jpg|Banchina, loggia e portali"
+      - "porto-4.jpg|Veleria e locanda"
+      - "porto-5.jpg|Interni in sezione"
+      - "porto-6.jpg|Materiali"
+      - "porto-7.jpg|Barche e attrezzi"
+      - "porto-8.jpg|Rocce e piante"
+      - "porto-12.jpg|Porte e finestre"
+      - "porto-13.jpg|Oggetti di mestiere"
+      - "porto-14.jpg|Acqua e riva"
+      - "porto-15.jpg|Punti di contatto"
+  luci:
+    titolo: "Le luci del porto"
+    link: "https://claude.ai/artifact/2wz5eEiqhpfWfquJB3UnQj"
+    file:
+      - "porto-9.jpg|Le sei luci"
+      - "mezzogiorno.jpg|Mezzogiorno più vivo"
+      - "porto-16.jpg|Luci di notte"
+  camminata:
+    titolo: "Camminata nel modello grigio"
+    link: "https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q"
+    file:
+      - "camminata.mp4|Tutto il percorso"
+  grigio:
+    titolo: "Il porto grigio in Godot"
+    file:
+      - "grigio.jpg|Le prime prove di percorso"
+  fronte:
+    titolo: "Il fronte del porto in Godot"
+    file:
+      - "fronte.jpg|Loggia, rimessa e case"
+      - "scala.jpg|La porta e la scala"
+      - "alto.jpg|Il fronte dall'alto"
+      - "tetto.jpg|I due tetti della loggia a confronto: scelto il più basso"
+  notte:
+    titolo: "Le correzioni della notte"
+    file:
+      - "notte.jpg|Prima e dopo"
+  grigi:
+    titolo: "Gli interni in modello grigio"
+    link: "https://claude.ai/artifact/9H8pDGj7y9kyhacjrbniTi"
+    file:
+      - "grigi-1.mp4|Locanda di giorno"
+      - "grigi-2.mp4|Locanda di sera"
+      - "grigi-3.mp4|Casa dei pescatori"
+      - "grigi-4.mp4|Rimessa delle barche"
+      - "grigi-5.mp4|Loggia del pesce"
+  interni:
+    titolo: "Le otto tavole degli interni"
+    link: "https://claude.ai/artifact/MiAtQNf8VdGoiHGfhE1DNE"
+    file:
+      - "interni-1.jpg|Locanda di giorno"
+      - "interni-2.jpg|Locanda di sera"
+      - "interni-3.jpg|Locanda, oggetti"
+      - "interni-4.jpg|Casa dei pescatori"
+      - "interni-5.jpg|Casa dei pescatori, oggetti"
+      - "interni-6.jpg|Rimessa delle barche"
+      - "interni-7.jpg|Loggia del pesce"
+      - "interni-8.jpg|Travi, volte e pavimenti"
+  casa:
+    titolo: "Casa dei pescatori"
+    file:
+      - "casa-confronto.jpg|Confronto con le tavole"
+      - "casa-ore.jpg|Tre ore del giorno, dal tuo PC"
+      - "casa-video.mp4|Video nel gioco"
+      - "interni-4.jpg|La tavola della stanza"
+      - "interni-5.jpg|La tavola degli oggetti"
+  superfici:
+    titolo: "Le superfici degli interni"
+    file:
+      - "superfici.jpg|Tavola di confronto, aggiornata il 28/12"
+  modelli:
+    titolo: "Cinque modelli di immagine"
+    link: "https://claude.ai/artifact/SMEnP4ZHHhan9yWWpVxbM3"
+    file:
+      - "test-porto-1.jpg|Porto, prova 1 di 5"
+      - "test-porto-2.jpg|Porto, prova 2 di 5"
+      - "test-porto-3.jpg|Porto, prova 3 di 5"
+      - "test-porto-4.jpg|Porto, prova 4 di 5"
+      - "test-porto-5.jpg|Porto, prova 5 di 5"
+      - "test-wren-1.jpg|Wren, prova 1 di 5. Superata: ora è un uomo di 20 anni"
+      - "test-wren-2.jpg|Wren, prova 2 di 5. Superata: ora è un uomo di 20 anni"
+      - "test-wren-3.jpg|Wren, prova 3 di 5. Superata: ora è un uomo di 20 anni"
+      - "test-wren-4.jpg|Wren, prova 4 di 5. Superata: ora è un uomo di 20 anni"
+      - "test-wren-5.jpg|Wren, prova 5 di 5. Superata: ora è un uomo di 20 anni"
+  bozze:
+    titolo: "Bozze di vestito e spada"
+    file:
+      - "bozze-vestiti.jpg|I vestiti: scelto il B"
+      - "bozze-spade.jpg|Le spade: scelta la lama a foglia"
+  wren-corpo:
+    titolo: "Wren: corpo, volto e capelli"
+    link: "https://claude.ai/artifact/1Y9ti7GVnNKs4GNh9cxiAR"
+    file:
+      - "wren-corpo.jpg|Corpo"
+      - "wren-volto.jpg|Volto"
+      - "wren-capelli.jpg|Capelli"
+      - "wren-dettagli.jpg|Dettagli ed espressioni"
+  wren-vestito:
+    titolo: "Wren: mani, vestito e spada"
+    link: "https://claude.ai/artifact/BabubrbGA1rWT4u9sa6hYQ"
+    file:
+      - "wren-vestito.jpg|Vestito"
+      - "wren-smontato.jpg|Vestito smontato"
+      - "wren-mani.jpg|Mani, piedi e stivali"
+      - "wren-spada.jpg|Spada e fodero"
+  movimento:
+    titolo: "Wren in movimento"
+    link: "https://claude.ai/artifact/5aUYcAku9yuMo5HJTGhMiV"
+    file:
+      - "mov-corsa.jpg|Camminata e corsa"
+      - "mov-salto.jpg|Salto e capriola"
+      - "mov-spada.jpg|Spada. La presa valida è nelle tavole a parte"
+      - "mov-gioco.jpg|Nel gioco"
+  presa:
+    titolo: "Presa sulla spada"
+    link: "https://claude.ai/artifact/V4j3Jut6CMKU9TMF72TT8U"
+    file:
+      - "presa-1.jpg|A una mano"
+      - "presa-2.jpg|A due mani. Per il colpo vale il modello in Blender"
+  telecamera:
+    titolo: "Telecamera dietro la spalla"
+    link: "https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn"
+    file:
+      - "tel-1.mp4|Proposta: la versione scelta"
+      - "tel-2.mp4|Vicina"
+      - "tel-3.mp4|Media"
+      - "tel-4.mp4|Lontana"
+      - "tel-5.mp4|Quasi al centro"
+      - "tel-6.mp4|Molto a sinistra"
+  volto:
+    titolo: "Le sei viste del volto"
+    file:
+      - "volto-viste.jpg|Capelli rasati per il modello 3D"
+  teste:
+    titolo: "Le teste 3D a confronto"
+    file:
+      - "volto-modelli.jpg|Testa intera, con la tavola a sinistra"
+      - "volto-modelli-vicino.jpg|Volto e occhi da vicino"
+  corpo:
+    titolo: "Corpo e mani di Wren"
+    file:
+      - "corpo-viste.jpg|Le quattro viste del corpo"
+      - "corpo-modelli.jpg|I due modelli 3D: scelto Tripo"
+      - "mano-viste.jpg|Le viste della mano"
+      - "mano-3d.jpg|La mano 3D accanto alle viste"
+  spada-3d:
+    titolo: "Spada e fodero in 3D"
+    file:
+      - "spada-3d.jpg|Tavola e modello"
+      - "wren-spada.jpg|La tavola"
+  occhi:
+    titolo: "Occhi e pelle"
+    file:
+      - "wren-occhi.jpg|Confronto con la tavola e quattro materiali"
+      - "wren-materiali.mp4|I materiali del volto in Godot"
+  wren-3d:
+    titolo: "Il nuovo Wren in 3D"
+    file:
+      - "wren-3d.jpg|Riepilogo dopo il terzo giro"
+      - "wren-occhi.jpg|Occhi e pelle da vicino"
+      - "wren-deformazioni.mp4|Collaudo delle pieghe, non un'animazione"
+  scheletro:
+    titolo: "Lo scheletro di Wren"
+    link: "https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP"
+    file:
+      - "scheletro.jpg|Ossa e misure sul modello da 1,80 m"
+      - "wren-deformazioni.mp4|Collaudo: come si piegano corpo e vestiti"
+  altezza:
+    titolo: "Wren a 1,80 m"
+    file:
+      - "altezza.jpg|Prima 1,70, ora 1,80: stesse proporzioni"
+  camminata-wren:
+    titolo: "La camminata di Wren"
+    file:
+      - "wren-camminata.mp4|Prima versione: si ritoccano ginocchia, mani e scalini"
+  primi-piani:
+    titolo: "Wren nei primi piani"
+    file:
+      - "primi-volto.jpg|Tavola A: volto"
+      - "primi-mani.jpg|Tavola B: mani e materiali"
+      - "primi-confronto.jpg|Tavole nuove e modello di oggi"
+      - "primi-02.jpg|Godot prima e adesso, accanto a Blender"
+      - "primi-03.jpg|Ombre e grana della pelle corrette"
+      - "wren-occhi.jpg|Occhi e pelle, confronto precedente"
+  parita:
+    titolo: "Blender e Godot a confronto"
+    file:
+      - "primi-02.jpg|Capelli e abiti: Godot prima, adesso e Blender"
+      - "primi-03.jpg|Ombre e grana della pelle"
+      - "primi-parita.jpg|Primo confronto, con le differenze. Superato"
+  piante:
+    titolo: "Piante e rocce del porto"
+    link: "https://claude.ai/artifact/AdCTU7Hr1eHeE8tZJbix2X"
+    file:
+      - "piante-1.jpg|Linea di marea"
+      - "piante-2.jpg|Scala e muri"
+      - "piante-3.jpg|Rupe e promontorio"
+      - "piante-4.jpg|Dettagli di piante e rocce"
+  acqua:
+    titolo: "L'acqua del porto"
+    file:
+      - "acqua-riva.mp4|Riva che resta bagnata, accanto al vero: approvata"
+      - "acqua-porto.jpg|Porto e vasche di prova, prima e dopo"
+      - "acqua-vero.jpg|Acqua vera e acqua delle vasche, sotto la stessa luce"
+  mappa:
+    titolo: La mappa definitiva sulla carta
+    file:
+      - "mappa-pianta.jpg|La pianta con i tre giri"
+      - "mappa-dislivelli.jpg|I dislivelli"
+      - "mappa-a.jpg|A. Cantina del mare"
+      - "mappa-b.jpg|B. Cava e pineta"
+      - "mappa-c.jpg|C. Secca del relitto"
+  angolo:
+    titolo: "Lo scoglio campione"
+    file:
+      - "angolo-1.jpg|L'insieme in Godot"
+      - "angolo-2.jpg|Il masso"
+      - "angolo-4.jpg|La pozza di marea"
+      - "angolo-3.jpg|La tavola e il modello"
+  abiti:
+    titolo: "I materiali dei vestiti"
+    file:
+      - "wren-abiti.jpg|Cuoio, lana, lino e lacci accanto alla tavola"
+  colpo:
+    titolo: "Colpo leggero e presa"
+    file:
+      - "colpo-leggero.jpg|Colpo leggero in Godot, prima prova"
+      - "presa-1.jpg|La presa a una mano"
+      - "presa-2.jpg|La presa a due mani"
+
+# Raccolte mostrate nella scheda di un obiettivo del registro.
+tavole_voci:
+  R-002: [acqua, luci]
+  R-003: [angolo, piante]
+  R-007: [interni, casa]
+  R-008: [superfici, angolo, abiti]
+  R-010: [porto]
+  R-014: [altezza, primi-piani, abiti, wren-3d, occhi, wren-corpo, wren-vestito, corpo]
+  R-015: [camminata-wren, colpo, movimento, scheletro]
+  R-031: [mappa]
+  R-019: [porto, fronte]
+  R-020: [spada-3d, presa, bozze]
+  R-024: [porto, interni, wren-corpo]
+  R-026: [telecamera]
+  R-027: [primi-piani, occhi]
+  R-028: [modelli]
+  R-029: [porto]
+  R-030: [interni, grigi, casa]

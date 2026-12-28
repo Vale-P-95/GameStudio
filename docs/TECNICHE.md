@@ -88,9 +88,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
 | Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
 | Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; circa 1,2 ms in meno alle Pianure | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
+| Massi e radici con ombra leggera | adattata | in uso | triangoli delle ombre quasi dimezzati sul torrente di Cedar Deep, stessa immagine; sul PC nessun guadagno misurabile | [scheda](#massi-e-radici-con-ombra-leggera) |
 | Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
 | Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
-| Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; costo non misurato | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
+| Foglie disegnate come solide | inventata | in prova | meno colori ripetuti sulle chiome | [scheda](#foglie-disegnate-come-solide) |
+| Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; sul PC toglie 5,6-6,3 ms in Cedar Deep | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
 | Scelta pianta per pianta ("setaccio") | adattata | spenta | 21-58% di triangoli in meno; millisecondi non misurati | [scheda](#scelta-pianta-per-pianta-sulla-scheda-grafica-setaccio) |
 | Texture caricate solo quando servono | adattata | in prova | da 672 a 251 MB nel corridoio di prova | [scheda](#texture-caricate-solo-quando-servono) |
 | Regista del fotogramma | adattata | in prova | nessuno scatto attuale nasce da lì | [scheda](#regista-del-fotogramma) |
@@ -119,6 +121,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Masse di piante nel modello grigio, prima di modellare | inventata | in uso | posti, quantità e vento si decidono con un video, e un controllo conta le piante finite sui passaggi | `tools/blender/narrows_porto_verde/verde.py` |
 | Dal concept al modello di una creatura | adattata | in uso | quattro viste evitano fianchi inventati | [scheda](#dal-concept-al-modello-di-una-creatura) |
 | Isole UV grandi con xatlas | trovata | in uso | niente migliaia di schegge | [scheda](#isole-uv-grandi-con-xatlas) |
 | Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
@@ -465,6 +468,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC (QHD, Wren e armi, tutta la PR 727): pozza 19,76 → 18,74 ms, polla 19,67 → 18,53, cascata 21,57 → 19,62, arrivo delle Pianure 18,21 → 16,96, Stillmere 19,52 → 19,63 (rumore).
 - **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
 - **Dove sta:** `src/levels/terrain_quality.gd` (`only_seen_layers`), prova `tests/unit/levels/test_terrain_quality.gd`.
+
+### Massi e radici con ombra leggera
+- **Stato:** in uso a Cedar Deep, Stillmere (radici) e Narrows (massi) (PR 804).
+- **Problema:** nelle viste sul torrente di Cedar Deep i massi della gola e le radici lunghe dei cedri davano al sole la maglia intera, in ogni fascia: fino a due terzi dei triangoli delle ombre. Un gruppo largo 32 m contiene quasi sempre la camera, quindi il motore non passa mai al livello leggero, e abbassare `lod_bias` da vicino non serve (provato: i massi restavano interi).
+- **Come funziona:** l'ombra la getta una copia con una maglia che parte già leggera: 450-570 triangoli per un masso (da 3.100-4.500), il secondo livello per le radici (360 da 8.800).
+- **Come si usa:** automatico in `GorgeWalls` e `LandDressing._add_roots`.
+- **Misurato:** lente dei costi nel cloud, a 2560: triangoli delle ombre 2,75 → 1,49 milioni alla pozza, 2,80 → 1,21 alla polla, 3,38 → 1,83 alla cascata. Primi piani con sole basso senza differenze visibili. PC (QHD, 2 giri per parte): torrente 18,5-20,2 ms prima e 18,5-19,7 dopo, villaggio 23,9 e 23,4-23,9, memoria uguale: **nessun guadagno misurabile**.
+- **Limiti:** su questa scheda i triangoli delle ombre non sono il collo di bottiglia: contare i triangoli non basta, serve la mappa dei costi prima di scegliere un taglio.
+- **Dove sta:** `src/levels/cedar_deep/gorge_walls.gd`, `src/levels/dressing/land_dressing.gd`, prova `tests/unit/levels/test_light_shadows.gd`.
 
 ### Memoria del suolo
 - **Stato:** in uso a Floe con qualità alta (PR 718). Spenta nelle altre terre; nelle Pianure è pronta insieme alla luce del cielo (PR 720 aperta, da misurare).
@@ -937,12 +949,21 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** non provata in uno scontro vero; fino a 16 corpi e 8 raffiche insieme.
 - **Dove sta:** `src/rendering/touch_field.gd`, `touch_field.glsl`, `meadow_steps.gd` (PR 647); E-103.
 
+### Foglie disegnate come solide
+- **Stato:** in prova, da misurare sul PC. Nel gioco non è acceso.
+- **Problema:** `alpha_to_coverage` con `ALPHA_ANTIALIASING_EDGE` fa passare tutte le chiome nella passata dei trasparenti di Godot, in ordine dal fondo: i bordi delle foglie si colorano più volte nello stesso punto. Nel villaggio di Cedar Deep quella passata vale 4,67 ms in QHD, ma quanta parte siano le foglie non è ancora misurato.
+- **Come funziona:** senza bordo sfumato, solo con `ALPHA_SCISSOR_THRESHOLD`, le foglie si disegnano fra gli oggetti solidi. Le carte sono già tagliate sul contorno del disegno, quindi il bordo lo ammorbidisce l'MSAA.
+- **Come si usa:** la mappa dei costi misura le varianti "foglie con bordo netto" e "senza foglie, ombre tenute".
+- **Misurato:** cloud, soli cedri del villaggio, 1080p con bordi 4x: tempo del disegno software da 636-800 a 595-600 ms. Contro un'immagine a pixel doppi per lato, l'errore medio su 255 va da 2,55 a 2,69 e lo sfarfallio con la camera in movimento da 1,95 a 2,01.
+- **Limiti:** la scheda software non sa fare i bordi 2x del gioco; provati solo gli alberi di Cedar Deep, non le piante delle altre terre.
+- **Dove sta:** `tools/godot/gpu_cost_map.gd`; gli shader sono `storybook_leaves.gdshader` e `crown_leaves.gdshader`.
+
 ### Bordi pieni, colori su un quarto dei punti
 - **Stato:** spenta (in `main` dalla PR 661).
 - **Problema:** in QHD quasi tutto il tempo cresce con il numero di punti da colorare.
 - **Come funziona:** bordi e fili d'erba restano a piena risoluzione, i colori si calcolano su un quarto dei punti. L'immagine si ricompone usando anche i fotogrammi precedenti.
 - **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
-- **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. Millisecondi **non ancora misurati** sul PC.
+- **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. PC, QHD (27/12/2026, Cedar Deep): villaggio 25,53 → 19,23 ms, torrente 18,51 → 12,90.
 - **Limiti:** immagine più morbida; non provata con Wren e creature in movimento; non va sommata all'FSR 2.
 - **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl` (PR 661); [tech](tech/tecniche-nuove-rendering-2026-12.md) §8.
 
@@ -1065,6 +1086,34 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Risultato:** sezione al 94% nelle torsioni, 74-89% nelle pieghe; volume fra 93 e 98% in sette pose.
 - **Limiti:** resta una piccola fessura dietro il ginocchio a 130°, da chiudere con i pesi della maglia vera. L'osso di correzione deve avere gli stessi assi dell'osso che lo comanda.
 - **Dove sta:** `tools/blender/wren/scheletro.py`, `src/gameplay/player/limb_helpers.gd`, [pagina](https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP).
+
+### Superfici realistiche degli interni: un nodo shader dentro Material Maker
+- **Stato:** in prova su quindici superfici (28/12); Valerio le ha viste nella prima versione ("buona base"). Non usate nel gioco.
+- **Problema:** le superfici della libreria sono dipinte e con le fughe scure; agli interni del porto servono realistiche e senza linee.
+- **Come funziona:** ogni superficie è un solo nodo shader (GLSL con rumori periodici) in un grafo `.ptex`: si apre nella GUI e i cursori Wear e Variant rifanno le varianti. Material Maker ricava le normali; lo script calcola l'occlusione.
+- **Come si usa:** `tools/art/material_maker/interior_surfaces.py <cartella> --godot <bin> --mm <sorgenti di Material Maker>`. Nessun credito.
+- **Misurato:** quindici superfici (sei a 4096, quattro a 2048, cinque a 1024) in circa 6 minuti nel cloud (lavapipe); bordi senza giunte (salto ai bordi non superiore a quello fra pixel vicini). Memoria calcolata in BC7: 21,3 MB per mappa a 4096. Millisecondi non misurati.
+- **Trappole:** Material Maker esporta la profondità, non l'altezza (va invertita); usura da passaggio, acqua e fumo va per posizione nello shader di gioco, non nella texture.
+- **Dove sta:** grafi in `assets/art/environments/materials/interiors/`.
+
+### Superfici degli interni dalle scansioni CC0
+- **Stato:** in prova (28/12), su richiesta di Valerio di puntare al fotorealismo. Non usate nel gioco.
+- **Problema:** il solo disegno a nodi resta "disegnato" (corteccia a strisce, legni uniformi).
+- **Come funziona:** si parte da scansioni di materiali veri (Poly Haven, CC0): il legno si ritaglia dentro le assi e si
+  ricompone senza giunti, il colore si porta verso la tavola, i rilievi a mano del nodo si sommano alle normali.
+- **Come si usa:** `tools/art/material_maker/photo_surfaces.py <cartella> --made <uscita di interior_surfaces.py>`.
+- **Trappole:** una scansione di 1 m ripetuta si nota; scegliere da 2 m quando c'è. La forma vista di profilo (trefoli,
+  intreccio, placche) va modellata: la superficie porta solo la grana.
+- **Dove sta:** fonti in `docs/ricerche/superfici-interni/README.md`.
+
+### Dettaglio ripetibile per i vestiti dei personaggi
+- **Stato:** in prova (28/12). Materiali consegnati, non ancora montati su Wren.
+- **Problema:** il colore del modello è uno solo per tutto l'atlante e da vicino cuoio e tessuti sono lisci.
+- **Come funziona:** tasselli 1024 con normali e un dettaglio impacchettato (moltiplicatore del colore neutro, rugosità, occlusione fine), tolte le variazioni larghe per non mostrare la ripetizione. Grana da scansioni CC0; cordino e filo da un nodo shader di Material Maker. Le maschere di usura nascono dalla geometria (pieghe, bordi, sfregamento) sulle UV esistenti.
+- **Come si usa:** `tools/art/material_maker/garment_surfaces.py <cartella> [--godot <bin> --mm <dir>]` e `wren_wear_masks.py <glb> <png>`. Nessun credito.
+- **Misurato:** memoria calcolata in BC7, circa 2,7 MB a materiale e 5,3 MB le maschere. Millisecondi non misurati.
+- **Trappole:** le pieghe lunghe di una scansione si riconoscono subito in un tassello di 12 cm (scegliere il ritaglio più uniforme); le costine del farsetto sono già nel modello e non vanno rifatte nel tassello.
+- **Dove sta:** script in `tools/art/material_maker/`, grafi in `assets/art/characters/wren/materials/`.
 
 ### Geometria che si infittisce da vicino
 - **Origine:** adattata
@@ -1227,7 +1276,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Stato:** in uso.
 - **Problema:** serve la stessa misura per ogni terra e per ogni passata del motore.
 - **Come funziona:** disegna ogni vista intera e senza una parte alla volta, e legge il profilo del motore.
-- **Come si usa:** `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land <terra> --views <viste> --out <cartella>`.
+- **Come si usa:** `python tools/audit/gpu_cost_map.py --godot <eseguibile> --land <terra> --views <viste> --out <cartella>`. Con `--pictures` salva anche le immagini delle varianti da giudicare a occhio.
 - **Misurato:** la prima corsa sul PC sulla luce del cielo non vale, per un errore nella tecnica misurata (E-132); va rifatta (PR 720).
 - **Limiti:** serve Python; le parti si coprono, quindi la somma non fa il totale. Nel conteggio dei triangoli il motore sbaglia per le piante con livelli di dettaglio (i millisecondi sono giusti).
 - **Dove sta:** `tools/audit/gpu_cost_map.py`, `tools/godot/gpu_cost_map.gd` (PR 647).

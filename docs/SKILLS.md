@@ -87,7 +87,7 @@ Manuali ufficiali: [manuale di Blender](https://docs.blender.org/manual/en/lates
 
 1. Leggi `design/art/art-direction.md` e la scheda nel bestiario.
 2. Usa `asset-spec` per la specifica dell'asset e `create-game-assets` per il procedimento, il controllo qualità e il registro delle licenze.
-3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md` e la guida con i modelli per creature, ambienti, prop e armi in `design/art/guida-prompt-higgsfield.md` (modello: Muse 0,25 per esplorazioni, ambienti e prop; Seedream 1,5 solo per la tavola finale di una creatura).
+3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md` e la guida con i modelli per creature, ambienti, prop e armi in `design/art/guida-prompt-higgsfield.md` (modello: GPT Image 2.6 per le tavole del porto e di Wren, Muse 0,25 per le prove economiche, D-085).
 4. Registra il risultato in `assets/ai-generated/AI_ASSET_LOG.md`.
 5. Per una base 3D (creatura, personaggio, prop) segui la skill `fedelta-riferimento`: tavola multivista prima del 3D, concept proiettato sulla texture, confronto dei colori.
 

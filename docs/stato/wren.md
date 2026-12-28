@@ -1,6 +1,11 @@
 # Wren: modello, animazioni, armi
 
-Stato al 28/12/2026, ore 12 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+> **Dal 27/12/2026 Wren si rifà da capo** (D-071, D-072, D-076): uomo di 20 anni, un solo vestito e una sola spada. Il modello descritto qui sotto è quello ancora nel gioco.
+> - **Fatto (PR 890, non nel gioco):** modello completo in Blender con scheletro da 98 ossa, approvato da Valerio il 28/12; altezza 1,80 m (D-080); materiali dei vestiti (PR 901) montati.
+> - **In corso:** occhi, ombre dei capelli e primi piani verso le [tavole di dettaglio](../../assets/ai-generated/prompts/wren-primi-piani-2026-12-28.md), confronto con e senza Human Shaders. Regola: in Godot nessun peggioramento visibile rispetto a Blender.
+> - **Animazioni (D-081):** sei con lo stesso metodo. Camminata, corsa, salto e capriola corretti dopo il parere di Valerio; dei due colpi si sceglie fra le versioni A e B. Un solo giro sul PC, con la versione definitiva di viso e corpo.
+
+Stato al 28/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
 - Wren nuovo in 3D (D-066), volto e capelli rifiniti, salto, capriola e frenata da movimento catturato, piedi a terra.
