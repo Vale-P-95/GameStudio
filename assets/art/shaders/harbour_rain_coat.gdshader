@@ -111,6 +111,18 @@ vec4 mirrored(vec3 from, vec3 way, mat4 projection, mat4 back, float dither) {
 	return vec4(0.0);
 }
 
+// How much of the sky a wet face mirrors: 0 where a wall or the next step stands in the way of it.
+float sky_mirrored(vec3 at, vec3 way) {
+	float clear = 1.0;
+	float gone = 0.3;
+	for (int i = 0; i < 5; i++) {
+		vec3 there = at + way * gone;
+		clear = min(clear, 1.0 - smoothstep(0.02, 0.06 + gone * 0.45, highest_over(there.xz) - there.y));
+		gone *= 2.1;
+	}
+	return clear;
+}
+
 void fragment() {
 	float depth = texture(depth_texture, SCREEN_UV).r;
 	if (depth <= 0.000001 || soak + shelter <= 0.0) {
@@ -214,6 +226,10 @@ void fragment() {
 	NORMAL = skin;
 	LIGHT_VERTEX = at_eye;
 	ALBEDO = vec3(0.0);
+	// Where something hides the sky, stone mirrors other stone, much like itself. Only the light of
+	// the sky changes: the lanterns shine on it all the same.
+	vec3 away = mat3(INV_VIEW_MATRIX) * reflect(normalize(at_eye), skin);
+	RADIANCE = vec4(textureLod(screen, SCREEN_UV, 0.0).rgb * 0.7, 1.0 - sky_mirrored(at, away));
 	EMISSION = sky_farside * hits * 0.35 + mirror.rgb;
 	float drunk = clamp(wet * darkening * mix(0.85, 1.0, thirst) + damp * 0.2 + max(pool, film * 0.6) * 0.12, 0.0, 0.84);
 	ALPHA = 1.0 - (1.0 - drunk) * (1.0 - hidden);
