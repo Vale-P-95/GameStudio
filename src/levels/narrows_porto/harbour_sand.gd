@@ -15,9 +15,13 @@ const STATES := {
 }
 ## Prints kept: the array of the shader.
 const KEPT := 48
-## Metres between a print and the next, and half the width of the gait.
-const STRIDE := 0.42
-const APART := 0.09
+## Metres between a print and the next (one step of Wren walking), half the width of the gait,
+## and how far the toes turn out (rad).
+const STRIDE := 0.66
+const APART := 0.1
+const TOES_OUT := 0.1
+## Added to what is left of a print of the left foot: the shader mirrors the boot.
+const LEFT_FOOT := 2.0
 ## Higher than this she stands on stone or wood, not on sand (m).
 const SAND_TOP := 0.06
 ## What the water takes of a print in a second.
@@ -55,16 +59,18 @@ func _physics_process(delta: float) -> void:
 			var way := gone.normalized()
 			_foot = -_foot
 			var aside := Vector2(-way.y, way.x) * APART * _foot
-			tread(Vector3(at.x + aside.x, at.y, at.z + aside.y), way)
+			tread(Vector3(at.x + aside.x, at.y, at.z + aside.y), way, _foot > 0.0)
 			_last = at
 	_wash(delta)
 
 
-## Leaves the print of a boot at `at`, its toes towards `way` (x, z).
-func tread(at: Vector3, way: Vector2) -> void:
+## Leaves the print of a boot at `at`, walking towards `way` (x, z).
+func tread(at: Vector3, way: Vector2, right: bool) -> void:
 	# Near the water line the sand is firm and keeps the nails of the sole.
 	var wet := at.y - sea.level < 0.17
-	_prints.append(Vector4(at.x, at.z, atan2(way.x, -way.y), -1.0 if wet else 1.0))
+	var heading := atan2(way.x, -way.y) + (TOES_OUT if right else -TOES_OUT)
+	var whole := 1.0 if right else 1.0 + LEFT_FOOT
+	_prints.append(Vector4(at.x, at.z, heading, -whole if wet else whole))
 	_heights.append(at.y)
 	if _prints.size() > KEPT:
 		_prints.remove_at(0)
@@ -84,13 +90,14 @@ func _wash(delta: float) -> void:
 		var top := sea.surface_at(Vector3(print_now.x, _heights[i], print_now.y))
 		if is_nan(top) or top < _heights[i] + 0.004:
 			continue
-		var left := absf(print_now.w) - WASHED * delta
+		var foot := LEFT_FOOT if absf(print_now.w) > 1.5 else 0.0
+		var left := absf(print_now.w) - foot - WASHED * delta
 		changed = true
 		if left <= 0.0:
 			_prints.remove_at(i)
 			_heights.remove_at(i)
 		else:
-			print_now.w = signf(print_now.w) * left
+			print_now.w = signf(print_now.w) * (left + foot)
 			_prints[i] = print_now
 	if changed:
 		_tell()

@@ -24,7 +24,8 @@ uniform sampler2D trod_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D sole_dry : filter_linear_mipmap, repeat_disable;
 uniform sampler2D sole_wet : filter_linear_mipmap, repeat_disable;
 
-// x, z, heading (rad), and how much is left of it; below zero it was trodden on wet sand.
+// x, z, heading (rad), and how much is left of it, plus 2 for a left foot; below zero it was
+// trodden on wet sand.
 uniform vec4 prints[PRINTS];
 uniform int print_count = 0;
 
@@ -52,8 +53,13 @@ vec3 trodden(vec2 at) {
 			continue;
 		}
 		bool wet = prints[i].w < 0.0;
+		float left = abs(prints[i].w);
+		// The picture is a right boot: the left one is its mirror.
+		if (left > 1.5) {
+			left -= 2.0;
+			uv.x = 1.0 - uv.x;
+		}
 		vec2 there = wet ? textureLod(sole_wet, uv, 0.0).rg : textureLod(sole_dry, uv, 0.0).rg;
-		float left = min(abs(prints[i].w), 1.0);
 		sum.x += (there.r - 0.5) * (wet ? 0.026 : 0.042) * left;
 		sum.y = max(sum.y, there.g * left);
 		sum.z = max(sum.z, wet ? smoothstep(0.0, -0.004, (there.r - 0.5) * 0.026) * left : 0.0);
