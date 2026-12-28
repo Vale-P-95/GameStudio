@@ -4,7 +4,7 @@
 
 - Modello: `gpt_image_2_6`, qualità alta, 16:9, 4K, lo stesso delle ultime tavole del porto approvate. Preventivo del 28/12: 13 crediti per le quattro (3,25 l'una); restano 7 crediti, cioè due rifacimenti. Saldo letto: 330,17. Preventivo e saldo si rileggono prima di lanciare.
 - Immagine 1: porto approvato (`cdd89b23-ec95-45a3-854d-5bd79704e507`).
-- Immagine 2: guida grigia della tavola, resa da `tools/blender/narrows_porto_verde/verde.py` senza il manichino (tavola 1 `marea`, 2 `banchina`, 3 `promontorio`, 4 `specie`).
+- Immagine 2: guida grigia della tavola, resa da `tools/blender/narrows_porto_verde/verde.py` senza il manichino (tavola 1 `marea`, 2 `banchina`, la scala fra le case e la veleria, 3 `promontorio`, 4 `specie`).
 - Immagine 3: foglio delle foto vere delle specie di quella tavola, solo per forma e colore delle piante.
 - Funzione: guida per modellare e per il confronto finale. Le tavole non diventano texture.
 
@@ -22,12 +22,12 @@ From the water upward: clear shallow sea; olive-brown bladder wrack with paired 
 In front a flat rock shelf with two still tide pools: transparent water with a crisp reflection of the sky, dark red-purple fan-shaped carrageen tufts at the rim under water. Bright green thread-like gutweed ONLY in the narrow wet trickle below the quay drain and in one pool. Five different boulders 0.5 to 3 m, each half sunk in sand with a scoured hollow and a small puddle around its foot, cobbles and broken shells gathered in the lee side, a few torn brown fronds along the last wave line.
 ```
 
-## 2. Banchina e muri
+## 2. Scala e muri
 
 ```text
-QUAY AND WALLS, one single 16:9 image, same camera as image 2, eye height 1.7 m, 28 mm lens, soft clear afternoon, sun from the left so that one wall is lit and one is in open shade. Function: it shows how plants age the masonry without hiding it and without blocking the walk.
-The broad uneven grey paving, the middle completely bare and polished by feet; only in the joints along the foot of the walls thin lines of short moss and a little coarse grass. Lit wall: small orange-yellow and pale grey lichen rosettes 2 to 12 cm, denser on the top stones and around old iron stains; from three deep mortar joints rock samphire clumps 20 to 40 cm, fleshy blue-green narrow forked leaflets and flat yellow-green flower heads, stiff woody base, hanging slightly outward. Two low cushions of sea thrift with fine dark green leaves and round pink heads on 15 cm stems in cracks of the parapet foot.
-Shaded wall and the underside of the arch: velvety olive-green wall moss cushions 1 to 4 cm in the horizontal mortar joints with fine upright reddish stalks, two small tufts of sea spleenwort, leathery glossy dark green once-divided fronds 10 to 25 cm, growing downwards from a damp crack. A dark damp streak under a stone water spout with a thin line of green algae. At most one tenth of the wall is covered, the masonry stays the subject.
+STAIR AND WALLS, one single 16:9 image, same camera as image 2, eye height 1.9 m, 24 mm lens, soft clear late morning, sun from the left so that the right wall is lit and the left wall is in open shade. Function: it shows how plants age the masonry without hiding it and without blocking the climb.
+A 2.5 m wide grey stone stair climbs in several flights between two high stone walls towards the upper cliff. The middle of every step is completely bare, hollowed and polished by feet; only in the corners where tread meets wall there are thin lines of short moss and a few small tufts of coarse grass. Lit right wall: small orange-yellow and pale grey lichen rosettes 2 to 12 cm, denser on the coping stones; from a few deep mortar joints rock samphire clumps 20 to 40 cm, fleshy blue-green narrow forked leaflets and flat yellow-green flower heads, stiff woody base, hanging slightly outward; two or three low cushions of sea thrift with fine dark green leaves and round pink heads on 15 cm stems.
+Shaded left wall: velvety olive-green wall moss cushions 1 to 4 cm in the horizontal mortar joints with fine upright reddish stalks, a few pale grey lichens, small tufts of sea spleenwort, leathery glossy dark green once-divided fronds 10 to 25 cm, growing out of damp cracks and arching down. One dark damp streak below a stone drain hole. At most one tenth of the walls is covered, the masonry stays the subject. Every flight is joined to the next by a proper stone landing, no gaps, no black openings.
 ```
 
 ## 3. Rupe e promontorio

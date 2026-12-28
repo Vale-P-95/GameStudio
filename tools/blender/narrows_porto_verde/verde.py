@@ -595,6 +595,16 @@ for px, py, h, k in ((-20, 56, 0, 0), (-24, 53, 0, 1), (-17, 58, 0, 2), (-27, 57
 bpy.context.view_layer.update()
 
 
+# muri della scala fra le case e la veleria: pietra al sole da una parte, in ombra dall'altra
+for _ in range(150):
+    y, ovest = rnd.uniform(25.5, 41), rnd.random() < 0.5
+    terra = tocca((28.25, y, T + 9), (0, 0, -1), 12)
+    q = terra and tocca((28.25, y, terra[0].z + rnd.uniform(0.15, 2.3)), (-1, 0, 0) if ovest else (1, 0, 0), 4)
+    if q:
+        scelte = ("muschio", "muschio", "felce", "lichene grigio") if ovest else ("lichene giallo", "lichene grigio", "lichene grigio", "finocchio", "armeria")
+        posa(rnd.choice(scelte), q[0], q[1], rnd.uniform(0.6, 1.0))
+
+
 def wren(x, y, z, giro):
     if "SENZA" in os.environ:  # guide per le tavole: senza manichino
         return None
@@ -648,7 +658,7 @@ S.camera = cam
 # da, verso, lente: inizio e fine del movimento
 SCENE = {
     "marea": ((24.6, -7.6, 1.75), (18.6, -0.4, 0.75), (15.2, -5.6, 1.7), (9.5, -0.4, 1.1), 26),
-    "banchina": ((23.4, 22.9, T + 1.8), (13.0, 25.5, T + 0.5), (28.0, 23.3, T + 2.2), (28.35, 33.0, T + 3.2), 24),
+    "banchina": ((28.1, 23.4, T + 1.9), (28.3, 31.0, T + 2.6), (28.2, 27.6, T + 2.9), (28.4, 37.0, T + 4.6), 24),
     "rupe": ((28.6, 53.4, L + 1.9), (39.0, 57.6, L + 2.6), (31.0, 53.6, L + 1.9), (42.0, 57.4, L + 2.3), 24),
     "promontorio": ((-14.6, 48.0, L + 1.9), (-22, 55.5, L + 1.9), (-16.6, 46.9, L + 1.9), (-27, 53, L + 1.7), 24),
     "insieme": ((22.0, -46, 27), (17, 20, 9), (-8, -44, 25), (10, 24, 10), 27),
