@@ -234,8 +234,6 @@ func tell(paint: ShaderMaterial) -> void:
 	paint.set_shader_parameter(&"map_side", float(SIDE))
 	paint.set_shader_parameter(&"sea_level", level)
 	paint.set_shader_parameter(&"swell", swell)
-	paint.set_shader_parameter(&"shore_lace", lace)
-	paint.set_shader_parameter(&"shore_grain", bumps)
 
 
 ## Lays a coat of water, wet by the waves and drying after them, over the finished stone and wood

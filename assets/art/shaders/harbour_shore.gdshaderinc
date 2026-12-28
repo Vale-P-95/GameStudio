@@ -3,10 +3,6 @@
 
 #include "res://assets/art/shaders/harbour_waves.gdshaderinc"
 
-// Cells with bright walls, as in the sea: the grain of the foam left on the sand.
-uniform sampler2D shore_lace : filter_linear_mipmap, repeat_enable, hint_default_black;
-// Soft bumps (the ripples of the sea): where it lies thick and where it opens. Black: no foam.
-uniform sampler2D shore_grain : filter_linear_mipmap, repeat_enable, hint_default_black;
 // Seconds to dry again where the wave only just got to, and where it stood the longest: 0 and nothing
 // gets wet.
 uniform vec2 drying = vec2(4.0, 17.0);
@@ -45,6 +41,24 @@ float shore_bubbles(vec2 at, float size, float share, float pixel) {
 	float inside = 1.0 - smoothstep(wide - soft, wide + soft, away);
 	float near = kept * max(rim * 0.9, inside * 0.35) * step(away, wide + soft);
 	return mix(near, share * 0.13, smoothstep(0.25, 0.8, pixel / size));
+}
+
+// Round holes in a film of foam, one to a cell of `size` m, no two alike: `open` is how wide they got
+// (0-1). x: 1 in a hole, y: 1 on the lip round it. From too far to tell them apart, their average.
+vec2 shore_holes(vec2 at, float size, float open, float pixel) {
+	// Each row slides by its own bit, or the holes would stand in files.
+	at /= size;
+	at.x += shore_dice(vec2(floor(at.y), 5.0)) * 7.0;
+	vec2 cell = floor(at);
+	vec2 part = at - cell;
+	float wide = 0.46 * clamp(open * 1.7 - shore_dice(cell + 7.0) * 1.25, 0.0, 1.0);
+	vec2 middle = vec2(0.5) + (vec2(shore_dice(cell + 13.0), shore_dice(cell + 31.0)) - 0.5) * (0.98 - 2.0 * wide);
+	float away = length(part - middle);
+	float soft = clamp(pixel / size, 0.03, 0.5) * 0.7;
+	float there = smoothstep(0.02, 0.08, wide);
+	vec2 near = vec2(1.0 - smoothstep(wide - soft, wide + soft, away),
+			1.0 - smoothstep(0.0, 0.07 + soft, abs(away - wide - 0.05))) * there;
+	return mix(near, vec2(open * open * 0.45, 0.2 * open), smoothstep(0.3, 0.9, pixel / size));
 }
 
 // Where in its turn (rad) a wave as `steep` as in swell_height stands at the angle `drawn`.
@@ -109,32 +123,40 @@ vec3 shore_at(vec3 at, vec2 skin, float up) {
 		left.x = max(left.x, soaked * (1.0 - smoothstep(0.2, 1.0, age / dries)));
 		// From a wall the film runs down at once.
 		left.y = max(left.y, soaked * (1.0 - smoothstep(0.0, mix(0.5, 0.3, wall), age / dries)) * (1.0 - 0.75 * wall));
-		// The foam stays where the wave turned back: a veil one sees the sand through, that opens and
-		// goes in a few seconds, and in it loose bubbles that last longer.
+		// The foam stays where the wave turned back: a film that opens in holes and goes in a
+		// few seconds, and round it loose bubbles that last longer.
 		float hem = 1.0 - smoothstep(0.0, 1.5, reached);
 		float worn = age * 0.34 + (1.0 - hem) * 0.45;
-		// Gone by now, not there yet or on a wall: nothing to read from the textures.
+		// Gone by now, not there yet or on a wall: nothing to work out.
 		if (worn >= 1.7 || laid <= 0.0 || wall >= 1.0) {
 			continue;
 		}
 		vec2 away = vec2(wave * 0.37, wave * 0.61);
-		vec2 bent = skin + (textureGrad(shore_grain, skin * 0.21 + away, px * 0.21, py * 0.21).xy - 0.5) * 1.1;
-		float broad = textureGrad(shore_grain, bent * 0.31 + away, px * 0.31, py * 0.31).x * 2.4 - 0.7;
-		float fine = textureGrad(shore_grain, bent.yx * 1.3 - away, px.yx * 1.3, py.yx * 1.3).y * 2.4 - 0.7;
-		float patches = shore_noise(skin * 0.8 + wave * 5.0) * 0.3 + broad * 0.4 + fine * 0.3;
-		float veil = smoothstep(worn * 0.8 - 0.12, worn * 0.8 + 0.42, patches);
-		float held = veil * (1.0 - smoothstep(0.35, 1.1, worn));
-		// The bubbles crowd where the veil is and trail a little behind it when it goes.
-		float share = clamp(held * 1.1 + smoothstep(worn * 0.6, worn * 0.6 + 0.5, patches) * 0.1, 0.0, 1.0)
+		// Smooth, or the holes that follow it would get torn edges.
+		float patches = shore_noise(skin * 0.8 + wave * 5.0) * 0.35 + shore_noise(skin * 1.9 - wave * 3.0) * 0.4
+				+ shore_noise(skin * 4.3 + wave * 11.0) * 0.25;
+		// How thick it lies, 1 where the wave turned back: it thins from there and with the seconds.
+		// Its upper edge and the water still under it only make it thinner: so it opens, and never blurs.
+		float lies = clamp((patches - worn * 0.8 + 0.2) * 1.35, 0.0, 1.0) * (1.0 - smoothstep(0.45, 1.2, worn));
+		lies *= smoothstep(0.0, 0.8, top) * laid;
+		// A film with round holes of four sizes: the thinner it lies the wider they open, until only
+		// the loose bubbles are left.
+		vec2 wavy = skin + away + (vec2(shore_noise(skin * 3.1 + 40.0), shore_noise(skin * 3.1 - 23.0)) - 0.5) * 0.15;
+		float open = 1.0 - lies;
+		vec2 large = shore_holes(wavy, 0.19, open * 1.2 - 0.1, pixel);
+		vec2 middling = shore_holes(wavy.yx * mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)), 0.083, open * 1.25, pixel);
+		vec2 small = shore_holes(wavy * mat2(vec2(0.6, 0.8), vec2(-0.8, 0.6)), 0.037, open * 0.9 + 0.3, pixel);
+		vec2 tiny = shore_holes(wavy.yx, 0.0145, 0.62, pixel);
+		float film = (1.0 - large.x) * (1.0 - middling.x) * (1.0 - small.x * 0.8);
+		float lip = max(max(large.y, middling.y), small.y);
+		float body = mix(0.36, 0.8, lies) * (1.0 - tiny.x * 0.5) + tiny.y * 0.12 + lip * 0.25;
+		float froth = clamp(film * body, 0.0, 0.95) * smoothstep(0.1, 0.32, lies);
+		float share = clamp(lies * 0.9 + smoothstep(worn * 0.6, worn * 0.6 + 0.5, patches) * 0.1 * laid, 0.0, 1.0)
 				* (1.0 - smoothstep(0.9, 1.7, worn));
 		float dots = shore_bubbles(skin + wave * 0.31, 0.0065, share * 0.8, pixel) * 0.5;
 		dots = max(dots, shore_bubbles(skin.yx - wave * 0.17, 0.015, share * 0.3, pixel) * 0.55);
-		// Its own small bubbles, packed: only a grain in the veil, or their walls would draw a net.
-		float packed = textureGrad(shore_lace, bent * 2.6, px * 2.6, py * 2.6).r * 0.6
-				+ textureGrad(shore_lace, bent.yx * 6.1, px.yx * 6.1, py.yx * 6.1).r * 0.4;
-		float froth = held * (0.3 + 0.35 * fine) * mix(1.0, 0.45 + 1.5 * packed, 0.75);
 		froth += dots * (1.0 - froth);
-		left.z = max(left.z, froth * laid * top * (1.0 - wall));
+		left.z = max(left.z, froth * smoothstep(0.0, 0.25, top) * (1.0 - wall));
 	}
 	return vec3(max(left.x, under), max(left.y, under * (1.0 - 0.75 * wall)), left.z);
 }
