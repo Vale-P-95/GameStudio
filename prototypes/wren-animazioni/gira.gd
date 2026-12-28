@@ -11,11 +11,14 @@ const MOSSE: Array[String] = [
 const FILE: Array[String] = [
 	"regia.tscn",
 	"regia.gd",
-	"film.gd",
-	"intero_mio.gd",
-	"wren_intero.glb",
+	"palco.gd",
+	"wren/wren_materiali.gd",
+	"wren/wren_intero.glb",
+	"wren/texture/volto_colore.png",
+	"wren/texture/stoffe_dettaglio.png.import",
+	"wren/texture/stoffe_normali.png.import",
+	"wren/shader/wren_pelle_viva.gdshader",
 	"anim/spada.glb",
-	"testa/capelli_colore.png",
 	"terra/granite_setts_c.png"
 ]
 ## Spazio libero che serve su disco (byte).
@@ -32,7 +35,7 @@ var _qui := ProjectSettings.globalize_path("res://")
 var _dove := ""
 var _righe: Array[String] = []
 var _salta := 1
-var _attesa := 900.0
+var _attesa := 1800.0
 
 
 func _initialize() -> void:

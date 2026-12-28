@@ -1,4 +1,4 @@
-extends "res://film.gd"
+extends "res://palco.gd"
 ## Le sei animazioni in un solo filmato, una inquadratura dopo l'altra.
 ## Si lancia con --write-movie --fixed-fps 60.
 ##   -- [salta=N]  un fotogramma ogni N, per provare la scena in poco tempo   [solo=mossa]
@@ -6,9 +6,11 @@ const PIANO := [
 	["cammina", "gioco", 5, 1.0],
 	["cammina", "fianco", 4, 1.0],
 	["cammina", "fronte", 4, 1.0],
+	["cammina", "busto", 3, 1.0],
 	["corre", "gioco", 8, 1.0],
 	["corre", "fianco", 7, 1.0],
 	["corre", "fronte", 7, 1.0],
+	["corre", "busto", 6, 1.0],
 	["salta", "gioco", 1, 1.0],
 	["salta", "fianco", 1, 1.0],
 	["salta", "fronte", 1, 0.4],
@@ -33,6 +35,8 @@ const NOMI := {
 const FERMO := 0.3
 const AVVIO := 12
 
+var _testa: Node3D
+var _materiali: WrenMateriali
 var _sk: Skeleton3D
 var _spada: Node3D
 var _mosse := {}
@@ -58,12 +62,10 @@ func _ready() -> void:
 		elif x.begins_with("solo="):
 			solo = x.trim_prefix("solo=")
 	_palco()
-	_sole.rotation_degrees = Vector3(-42, 66, 0)  # di lato, luce da ogni vista
-	_testa = (load("res://wren_intero.glb") as PackedScene).instantiate()
+	_testa = (load("res://wren/wren_intero.glb") as PackedScene).instantiate()
 	add_child(_testa)
-	_vesti()
-	_pettina()
-	_scheletro = null
+	_materiali = WrenMateriali.new("res://wren")
+	_materiali.vesti(_testa)
 	_sk = _testa.find_children("*", "Skeleton3D", true, false)[0]
 	_spada = (load("res://anim/spada.glb") as PackedScene).instantiate()
 	_testa.add_child(_spada)
@@ -193,9 +195,10 @@ func _mostra(i: int) -> void:
 	var ang := deg_to_rad(inq[0])
 	var dist: float = inq[1] * (1.2 if mossa.begins_with("colpo") else 1.0)
 	_camera.fov = inq[4]
-	_camera.near = 0.05
 	_camera.position = fuoco + Vector3(sin(ang) * dist, inq[2], cos(ang) * dist)
 	_camera.look_at(fuoco + Vector3(0, inq[3], 0))
+	# la stessa versione del modello per tutta l'inquadratura: niente scambi a meta' mossa
+	_materiali.segui(dist - 0.4)
 	_scritta.text = NOMI[mossa] + ("  (rallentato)" if r[3] < 1.0 else "")
 
 
