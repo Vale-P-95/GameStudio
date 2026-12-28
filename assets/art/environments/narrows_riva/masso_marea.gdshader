@@ -10,6 +10,7 @@ uniform float forza_marea : hint_range(0.0, 1.0) = 1.0;
 uniform bool tinta_nei_vertici = false;
 uniform float grana_metri = 0.7;
 uniform float forza_grana = 0.35;
+uniform vec2 pendenza = vec2(0.0); // quanto salgono gli strati della grana verso est e verso il mare
 varying vec3 posto;
 varying vec3 faccia;
 
@@ -23,7 +24,7 @@ void fragment() {
 	vec4 g;
 	vec3 r;
 	float o;
-	stendi(grana, grana_normali, posto, fw, grana_metri, g, r, o);
+	stendi(grana, grana_normali, posto + vec3(0.0, dot(pendenza, posto.xz), 0.0), fw, grana_metri, g, r, o);
 	vec3 c;
 	vec3 nw;
 	float ombra = 1.0;

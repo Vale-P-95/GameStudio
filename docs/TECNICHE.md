@@ -49,7 +49,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 10 | 8 | 1 |
 | [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 25 | 9 | 5 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 26 | 9 | 6 |
 | [Piante](#piante) | 15 | 6 | 2 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 22 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
@@ -185,7 +185,8 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | Tecnica | Stato | Che cosa fa |
 |---|---|---|
 | <a id="grotta-nella-roccia-scolpita-dentro-una-terra-allaperto"></a>[Grotta nella roccia scolpita, dentro una terra all'aperto](tecniche/superfici.md#grotta-nella-roccia-scolpita-dentro-una-terra-allaperto) | in gioco | Una grotta con la volta, scolpita nella roccia, in cui si entra a piedi dalla terra all'aperto. |
-| <a id="rupe-da-scansioni-portate-al-colore-del-porto"></a>[Rupe da scansioni portate al colore del porto](tecniche/superfici.md#rupe-da-scansioni-portate-al-colore-del-porto) | nel porto di prova | Porta scansioni di rupi vere al colore del porto e le riveste con la stessa marea degli scogli. |
+| <a id="scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto"></a>[Scogli e pietrame da scansioni portati al colore del porto](tecniche/superfici.md#scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto) | nel porto di prova | Porta scansioni di scogli veri al colore del porto e li riveste con la stessa marea degli scogli. |
+| <a id="rupe-a-strati-in-un-pezzo-solo"></a>[Rupe a strati in un pezzo solo](tecniche/superfici.md#rupe-a-strati-in-un-pezzo-solo) | nel porto di prova | Trasforma i blocchi grigi di una rupe in una parete unica, con strati inclinati, fratture e cenge che continuano da un capo all'altro. |
 | <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |

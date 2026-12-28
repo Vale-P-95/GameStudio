@@ -1,8 +1,8 @@
-"""Rupe a strati, scoglio che esce dalla sabbia e letti di ciottoli e pietrame, da scansioni vere, in tre livelli.
+"""Scoglio che esce dalla sabbia e letti di ciottoli e pietrame, da scansioni vere, in tre livelli.
 
     python3 rocce_rupe.py CARTELLA_SCANSIONI USCITA.glb
 
-La rupe e' un guscio aperto dietro (y positivo): si appoggia al terreno. L'origine sta al piede, in mezzo.
+La rupe non sta qui: e' una parete unica, scolpita da rupe_strati.py. L'origine sta al piede, in mezzo.
 I letti di ciottoli sono mucchi veri: ogni pietra si posa su quelle gia' cadute.
 """
 import math
@@ -17,7 +17,7 @@ from mathutils import Matrix, Vector
 SCANSIONI, USCITA = Path(sys.argv[1]), sys.argv[2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
-PIETRE = {"rupe_a": ("namaqualand_cliff_02", (42000, 12000, 3200)), "rupe_b": ("namaqualand_cliff_01", (17000, 5200, 1400)), "affiora": ("coast_rocks_05", (15000, 4200, 1100))}
+PIETRE = {"affiora": ("coast_rocks_05", (15000, 4200, 1100))}
 
 
 def carica(nome):
@@ -55,36 +55,6 @@ def metti(nome, me, *materiali):
 def me_alta(me):
     z = [a.co.z for a in me.vertices]
     return max(z) - min(z)
-
-
-def chiudi(me, quanto):
-    """La scansione e' un guscio: i bordi si prolungano dentro la collina, cosi' di lato non si vede il vuoto."""
-    b = bmesh.new(); b.from_mesh(me)
-    orlo = [e for e in b.edges if e.is_boundary]
-    vecchie = len(b.faces)
-    alto = max(v.co.z for v in b.verts)
-    for e in orlo:
-        e.smooth = False  # la faccia della scansione non deve piegare la luce del fianco
-    for giro in range(3):
-        nuovi = bmesh.ops.extrude_edge_only(b, edges=orlo)["geom"]
-        for v in (g for g in nuovi if isinstance(g, bmesh.types.BMVert)):
-            cima = min(max(v.co.z / alto - 0.45, 0) / 0.2, 1)  # in alto scende sotto il prato, invece di uscirne
-            v.co.y += quanto / 3 * (1 - 0.75 * cima)
-            v.co.z -= quanto / 3 * cima
-            v.co.x *= 1 - 0.012 * giro
-        orlo = [g for g in nuovi if isinstance(g, bmesh.types.BMEdge) and g.is_boundary]
-        vicini = {}
-        for e in orlo:
-            for v in e.verts:
-                vicini.setdefault(v, []).append(e.other_vert(v))
-        for _ in range(4):  # l'orlo frastagliato si calma, o il fianco diventa una tenda a pieghe
-            medie = {v: sum((u.co for u in altri), Vector()) / len(altri) for v, altri in vicini.items() if len(altri) == 2}
-            for v, m in medie.items():
-                v.co = v.co.lerp(m, 0.6)
-    b.faces.ensure_lookup_table()
-    for f in b.faces[vecchie:]:
-        f.material_index = 1  # sul prolungamento la scansione si stirerebbe in strisce: porta la pietra della rupe di fondo
-    b.to_mesh(me); b.free()
 
 
 def colletto(o, passo):
@@ -136,42 +106,36 @@ def colletto(o, passo):
 
 for pietra, (nome, livelli) in PIETRE.items():
     o = carica(nome)
-    if pietra == "affiora":  # via la sabbia scansionata attorno: resta il lastrone, che affonda nella sabbia vera
-        b = bmesh.new(); b.from_mesh(o.data)
-        bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < 0.22], context="VERTS")
-        isole, viste = [], set()
-        for v in b.verts:
-            if v in viste:
-                continue
-            isola, coda = [], [v]
-            viste.add(v)
-            while coda:
-                w = coda.pop(); isola.append(w)
-                for e in w.link_edges:
-                    u = e.other_vert(w)
-                    if u not in viste:
-                        viste.add(u); coda.append(u)
-            isole.append(isola)
-        isole.sort(key=len)
-        bmesh.ops.delete(b, geom=[v for i in isole[:-1] for v in i], context="VERTS")
-        b.to_mesh(o.data); b.free()
+    # via la sabbia scansionata attorno: resta il lastrone, che affonda nella sabbia vera
+    b = bmesh.new(); b.from_mesh(o.data)
+    bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < 0.22], context="VERTS")
+    isole, viste = [], set()
+    for v in b.verts:
+        if v in viste:
+            continue
+        isola, coda = [], [v]
+        viste.add(v)
+        while coda:
+            w = coda.pop(); isola.append(w)
+            for e in w.link_edges:
+                u = e.other_vert(w)
+                if u not in viste:
+                    viste.add(u); coda.append(u)
+        isole.append(isola)
+    isole.sort(key=len)
+    bmesh.ops.delete(b, geom=[v for i in isole[:-1] for v in i], context="VERTS")
+    b.to_mesh(o.data); b.free()
     v = np.array([a.co for a in o.data.vertices])
-    sposta = -Vector(((v[:, 0].min() + v[:, 0].max()) / 2, 0 if pietra != "affiora" else (v[:, 1].min() + v[:, 1].max()) / 2, np.percentile(v[:, 2], 2)))
+    sposta = -Vector(((v[:, 0].min() + v[:, 0].max()) / 2, (v[:, 1].min() + v[:, 1].max()) / 2, np.percentile(v[:, 2], 2)))
     for k, facce in enumerate(livelli):
         me = ridotta(o, facce)
         me.transform(Matrix.Translation(sposta))
-        if pietra == "affiora":
-            me.transform(Matrix.Translation((0, 0, -0.42 * me_alta(me))) @ Matrix.Rotation(math.radians(7), 4, "X"))
-        else:
-            chiudi(me, 2.2)
+        me.transform(Matrix.Translation((0, 0, -0.42 * me_alta(me))) @ Matrix.Rotation(math.radians(7), 4, "X"))
         me.uv_layers[0].name = "UVMap"
         if "Color" in me.color_attributes:
             me.color_attributes.remove(me.color_attributes["Color"])
-        if pietra != "affiora":  # la tinta della rupe di fondo, per i bordi prolungati
-            me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.tile(np.float32((0.8, 0.77, 0.71, 1)), len(me.vertices)))
-        metti(f"{pietra}_l{k}", me, *([pietra] if pietra == "affiora" else [pietra, "rupe_fondo"]))
-        if pietra == "affiora":
-            colletto(S.objects[f"{pietra}_l{k}"], (0.07, 0.12, 0.25)[k])
+        metti(f"{pietra}_l{k}", me, pietra)
+        colletto(S.objects[f"{pietra}_l{k}"], (0.07, 0.12, 0.25)[k])
     bpy.data.objects.remove(o)
     print(pietra, livelli, flush=True)
 

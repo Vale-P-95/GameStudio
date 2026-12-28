@@ -208,23 +208,7 @@ def terreno(c):
         lastricato(c, *piazza, quota, sporco=porte, muschio=lambda x, y: 0.12, passo=0.4)
     lastricato(c, X0 + 0.45, X1 - 0.45, Y0, Y1 - 0.45, quota, riga=(0.5, 0.8), pezzo=(0.6, 1.2), chiara=0.86,
                sporco=lambda x, y: 0.95, passo=0.4)
-    x = a
-    while x < b - 0.05:  # il cordolo: pietre lunghe, consumate dalle cime
-        w = min(c.a_caso(0.9, 1.5), b - x)
-        if b - x - w < 0.5:
-            w = b - x
-        blocco(c, "pietra", (w - 0.014, 0.69, 0.36), (x + 0.007, -0.07, quota - 0.36 - c.a_caso(0, 0.006)), 0.05, 0.16, 0.005, 0.012,
-               tinta_pietra(c, 0.98), dentro=0.3, muschio=0.35 * c.a_caso(0, 1))
-        x += w
-
-    def marea(z):
-        """Asciutto in alto, scuro e verde dove il mare arriva."""
-        h = z - 1.2 - 0.3  # metri sopra il mare
-        t = min(max((h - 0.2) / 1.1, 0), 1)
-        return np.array([0.36, 0.42, 0.32]) * (1 - t) + np.array([1.0, 1.0, 0.98]) * t
-
-    muro(c, b - a, Z - 0.35 + 1.5, lambda p: p + (a, -0.045, -1.5), spesso=0.22, pezzo=(0.6, 1.3), corso=(0.36, 0.52), sporge=0.03, tondo=0.045,
-         passo=0.32, sporco=0, tono=marea, chiara=0.95, storto=0.02, muschio=lambda z: 0.25)
+    # il cordolo e la faccia sul mare li fa la riva (tools/blender/narrows_porto_verde): due muri nello stesso punto si bucano a vicenda
     for x in (15.1, 20.3):  # anelli per legare le barche tirate a riva, a portata di mano dalla spiaggia
         posa = lambda p, x=x: p + (x, -0.12, 1.45)
         anello(c, np.array([0, -0.03, -0.12]), 0.12, 0.016, posa, n=20)
