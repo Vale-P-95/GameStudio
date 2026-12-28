@@ -1,0 +1,173 @@
+## A room of the harbour in its finished look, lit by the sky and the sun of the hour that come in
+## from its openings and by its fire. The bounced light is worked out beforehand in layers
+## (tools/blender/narrows_porto/cuoci_luce.py); here each layer gets the colour and the strength its
+## light has now, so the room follows the clock and the flames without lamps that do not exist.
+class_name LitRoom
+extends Node3D
+
+const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
+const SURFACE := preload("res://src/levels/narrows_porto/room_surface.gdshader")
+const CLOTH := preload("res://src/levels/narrows_porto/room_cloth.gdshader")
+## Hour of each layer of the sun, the same as ORE_SOLE of cuoci_luce.py.
+const SUN_HOURS: Array[float] = [9.8, 10.9, 12.0, 13.0, 14.1, 15.2]
+## The first and last hours the sun looks into the openings, which face south.
+const SUN_ENTERS := Vector2(8.8, 16.2)
+
+@export var model: PackedScene
+## The bounced light: sky, fire, then one layer for each of SUN_HOURS.
+@export var layers: TextureLayered
+## How each material looks, by its name, or by "mesh/material" for one mesh alone.
+@export var looks: Dictionary[String, RoomLook] = {}
+## The pieces of the grey plan it takes the place of; they stay solid.
+@export var replaces: PackedStringArray = []
+## The meshes that throw a shadow in the sun and by the fire.
+@export var casters: PackedStringArray = []
+@export var sun: DirectionalLight3D
+@export var clock: DayNightCycle
+@export var fire: RoomFire
+@export_group("Openings")
+## Middle of each opening on the wall of the sea, and half its width and height (m).
+@export var opening_at: PackedVector3Array = []
+@export var opening_half: PackedVector2Array = []
+@export_group("Light")
+## How bright the sky seen from the openings is for each unit of ambient light of the hour.
+@export var sky_strength := 14.0
+## How much of its blue the sky keeps once it is in: the eye takes most of it for white.
+@export_range(0.0, 1.0) var sky_colour := 0.45
+## A room is a hundred times darker than the quay in the sun. The eye opens on the walls and closes
+## on the window at the same time, a picture cannot: what bounces is raised by these, and what
+## shines straight in is lowered by `direct`, so that both stay readable together.
+## What is left of the sky when the sun is on the horizon: outside the clock keeps it bright to
+## play by, in here the fire has to win.
+@export_range(0.0, 1.0) var sky_at_dusk := 0.3
+@export var sun_strength := 12.0
+@export var fire_strength := 4.0
+@export var direct := 0.55
+@export_group("Eye")
+## Inside this box (its own space) the eye gets used to the dark of the room.
+@export var inside := AABB()
+## How much the eye opens in the room, and how long it takes to (s).
+@export var eye_opens := 1.35
+## The same by the light of the fire alone.
+@export var eye_opens_dark := 2.0
+## Strength of the sky (its layer) that counts as full day.
+@export var full_day := 5.0
+@export var eye_seconds := 0.9
+@export var picture: WorldEnvironment
+
+var _eye := 1.0
+## 0 with the shutters of the night, 1 at noon.
+var _day := 1.0
+var _materials: Array[ShaderMaterial] = []
+
+
+func _ready() -> void:
+	var built := model.instantiate()
+	add_child(built)
+	var made: Dictionary[String, ShaderMaterial] = {}
+	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
+		drawn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		if not casters.has(drawn.name):
+			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for i in drawn.mesh.get_surface_count():
+			var worn := drawn.mesh.surface_get_material(i).resource_name
+			if looks.has("%s/%s" % [drawn.name, worn]):
+				worn = "%s/%s" % [drawn.name, worn]
+			if not made.has(worn):
+				made[worn] = _wear(worn)
+			drawn.set_surface_override_material(i, made[worn])
+	if picture != null and picture.camera_attributes == null:
+		picture.camera_attributes = CameraAttributesPractical.new()
+	_process(0.0)
+
+
+func _process(delta: float) -> void:
+	var environment := picture.environment if picture != null else null
+	if environment != null:
+		var sky := sky_light(environment)
+		if sun != null:
+			sky *= lerpf(sky_at_dusk, 1.0, smoothstep(0.0, 0.4, sun.global_basis.z.y))
+		var grey := Vector3.ONE * sky.dot(Vector3(0.2126, 0.7152, 0.0722))
+		_day = clampf(grey.x * sky_strength / full_day, 0.0, 1.0)
+		_tell(&"room_sky", grey.lerp(sky, sky_colour) * sky_strength)
+	if sun != null:
+		var hour := clock.time_of_day if clock != null else 12.5
+		_tell(&"room_hour", layers_of(hour))
+		var light := sun.light_color.srgb_to_linear() * sun.light_energy
+		_tell(&"room_sun", _vector(light) * sun_strength * enters(hour))
+	if fire != null:
+		_tell(&"room_fire", fire.glow() * fire_strength)
+		_tell(&"room_heart", fire.heart())
+	_open_eye(delta)
+
+
+## Which two layers of the sun stand around `hour`, and how far it is from the first to the second.
+static func layers_of(hour: float) -> Vector3:
+	var last := SUN_HOURS.size() - 1
+	for i in last:
+		if hour < SUN_HOURS[i + 1]:
+			var share := inverse_lerp(SUN_HOURS[i], SUN_HOURS[i + 1], hour)
+			return Vector3(i, i + 1, clampf(share, 0.0, 1.0))
+	return Vector3(last, last, 0.0)
+
+
+## How much of the sun still finds the openings at `hour`: it goes round the corner of the house.
+static func enters(hour: float) -> float:
+	var morning := smoothstep(SUN_ENTERS.x, SUN_HOURS[0], hour)
+	return morning * (1.0 - smoothstep(SUN_HOURS[-1], SUN_ENTERS.y, hour))
+
+
+## The colour and strength of the open sky over the horizon, as the openings see it.
+static func sky_light(environment: Environment) -> Vector3:
+	return (
+		_vector(environment.ambient_light_color.srgb_to_linear()) * environment.ambient_light_energy
+	)
+
+
+static func _vector(color: Color) -> Vector3:
+	return Vector3(color.r, color.g, color.b)
+
+
+func _tell(what: StringName, value: Vector3) -> void:
+	for material in _materials:
+		material.set_shader_parameter(what, value)
+
+
+func _open_eye(delta: float) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or picture == null:
+		return
+	var here := inside.has_point(global_transform.affine_inverse() * camera.global_position)
+	var wanted := lerpf(eye_opens_dark, eye_opens, sqrt(_day)) if here else 1.0
+	_eye = wanted if delta == 0.0 else lerpf(_eye, wanted, 1.0 - exp(-delta * 3.0 / eye_seconds))
+	picture.camera_attributes.exposure_multiplier = _eye
+
+
+func _wear(worn: String) -> ShaderMaterial:
+	var look: RoomLook = looks.get(worn, RoomLook.new())
+	var material := ShaderMaterial.new()
+	material.shader = CLOTH if look.cloth else SURFACE
+	material.resource_name = worn
+	if not look.texture.is_empty():
+		material.set_shader_parameter(&"albedo_map", load(TEXTURES % [look.texture, "colore"]))
+		material.set_shader_parameter(&"normal_map", load(TEXTURES % [look.texture, "normali"]))
+		if ResourceLoader.exists(TEXTURES % [look.texture, "orm"]):
+			material.set_shader_parameter(&"orm_map", load(TEXTURES % [look.texture, "orm"]))
+	material.set_shader_parameter(&"layers", layers)
+	material.set_shader_parameter(&"repeats", look.repeats)
+	material.set_shader_parameter(&"turned", look.turned)
+	material.set_shader_parameter(&"gain", look.gain)
+	material.set_shader_parameter(&"fine", look.fine)
+	material.set_shader_parameter(&"painted", look.painted)
+	material.set_shader_parameter(&"direct", direct)
+	material.set_shader_parameter(&"normal_depth", look.normal_depth)
+	material.set_shader_parameter(&"roughness", look.roughness)
+	material.set_shader_parameter(&"metallic", look.metallic)
+	material.set_shader_parameter(&"through", look.through)
+	var middles := PackedVector3Array()
+	for at in opening_at:
+		middles.append(global_transform * at)
+	material.set_shader_parameter(&"opening_at", middles)
+	material.set_shader_parameter(&"opening_half", opening_half)
+	_materials.append(material)
+	return material

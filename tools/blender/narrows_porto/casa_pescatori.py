@@ -25,8 +25,12 @@ X0, X1, Y0, Y1, Z = 13.6, 21.0, 25.6, 32.6, 10.5  # i muri fuori, come in pianta
 A, B, C, D, H = X0 + 0.5, X1 - 0.5, Y0 + 0.5, Y1 - 0.5, 3.0
 PIETRE = C + 1.5  # dove finiscono le lastre e cominciano le assi
 GRANDE, PICCOLA, PORTA = (14.5, 16.1, Z + 0.85, Z + 2.2), (18.5, 19.9, Z + 1.0, Z + 2.2), (16.7, 17.9, Z - 0.03, Z + 2.2)
+ASSI = np.array([1.12, 1.04, 0.98])  # la trama è già bruna: la tinta la lascia quasi com'è
 TRAVI = [C + 0.45 + i * 1.03 for i in range(6)]
 FUOCO = np.array([19.72, 31.42, Z + 0.40])
+LUME = tuple(FUOCO + (0, -0.03, 0.30))  # il cuore della fiamma
+VANI = [(*v, Y0 + 0.03) for v in (GRANDE, PICCOLA, PORTA)]
+DENTRO = ((A, C, Z), (B, D, Z + H))
 SPORGE = 0.42  # quanto rientra il vano: il muro di fuori fa il resto
 
 
@@ -62,7 +66,7 @@ def pavimento(c):
         for u, v in zip(tagli[:-1], tagli[1:]):
             if v - u < 0.5:
                 continue
-            tavola(c, (v - u - 0.004, b - a - 0.005, 0.04), (u + 0.002, a, Z - 0.04 - c.a_caso(0, 0.002)), MIELE * 0.86, passo=0.16, conca=0.0022, consumo=usura, senza=((2, 0),))
+            tavola(c, (v - u - 0.004, b - a - 0.005, 0.04), (u + 0.002, a, Z - 0.04 - c.a_caso(0, 0.002)), ASSI, "assi", passo=0.16, conca=0.0022, consumo=usura, senza=((2, 0),))
         for t in travetti:
             for y in (a + 0.045, b - 0.045):
                 q = np.array([(t + c.a_caso(-0.008, 0.008), y + c.a_caso(-0.005, 0.005), Z)])
@@ -196,6 +200,13 @@ def scala(c):
 
 # ---------------------------------------------------------------- focolare
 
+def affumica(c):
+    """Il pesce appena messo sul fumo: dorso bruno, pancia che diventa d'oro."""
+    for i in range(len(c.parti["pesce"]) - 9, len(c.parti["pesce"])):
+        p, f, u, k, l = c.parti["pesce"][i]
+        c.parti["pesce"][i] = (p, f, u, np.clip(k * 1.35 - 0.20, 0.03, 1) * (1.0, 0.88, 0.66), l)
+
+
 def focolare(c):
     x0, x1, y0 = 19.0, B, 30.5
     # piano di pietre su due muretti, con la legna sotto
@@ -280,6 +291,7 @@ def focolare(c):
             return np.stack([q[:, 0] * co - q[:, 1] * se + x, q[:, 0] * se + q[:, 1] * co + 30.72, q[:, 2] + Z + 1.47], 1)
 
         pesce(c, appeso, l)
+        affumica(c)
         filo(c, [(x, 30.72, Z + 1.565), (x + 0.005, 30.715, Z + 1.50), (x, 30.72, Z + 1.455)], 0.0028, k=5)
     sgabello(c, (18.62, 31.05, Z), 0.38, 0.165, gira=0.3)
 
@@ -336,7 +348,7 @@ def posto_rete(c):
         z = np.maximum(z, Z + 0.56 + 0.012 * np.sin(u * 40) + 0.02 * np.sin(v * 50))
         return np.stack([15.22 + (x - 15.22) * stretta, py + dietro + piega, z], -1)
 
-    rete_appesa(c, stende, 1.75, 2.0, 0.062, 0.0030)
+    rete_appesa(c, stende, 1.75, 2.0, 0.082, 0.0036)
     v = np.linspace(0, 1, 60)
     for u0 in (0.0, 1.0):  # le due cimose
         filo(c, stende(0 * v + u0, v), 0.0055, colore=CORDA * 0.8)
@@ -521,11 +533,11 @@ def culla(c):
     n, m = 34, 40
     u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, m), indexing="ij")
     u, v = u.ravel(), v.ravel()
-    p = np.stack([kx + u * 0.205, ky + v * 0.375, z + 0.20 + 0.0 * u], 1)
+    p = np.stack([kx + u * 0.205, ky + v * 0.375, z + 0.235 + 0.0 * u], 1)
     p[:, 2] += 0.022 * (1 - u ** 4) * (1 - v ** 6) + onda(p, 21, 0.2) * 0.010 + 0.010 * np.sin(v * 14 + 1.5 * np.sin(u * 3)) * (1 - u ** 2)
     stoffa(c, p, n, m, (0.41, 0.75), LINO * 1.05)
-    p2 = np.stack([kx + u * 0.21, ky - 0.10 + v * 0.27, z + 0.235 + 0.035 * (1 - u ** 4) * (1 - np.abs(v) ** 5) ** 0.5 + 0.0 * u], 1)
-    p2[:, 2] += onda(p2, 23, 0.11) * 0.006 + 0.008 * np.sin(u * 9 + v * 4)
+    p2 = np.stack([kx + u * 0.21, ky - 0.10 + v * 0.27, z + 0.275 + 0.045 * (1 - u ** 4) * (1 - np.abs(v) ** 5) ** 0.5 + 0.0 * u], 1)
+    p2[:, 2] += onda(p2, 23, 0.11) * 0.006 + 0.014 * np.sin(u * 5 + v * 9 + 0.8 * np.sin(v * 5)) * (1 - u ** 4)
     righe = lambda g, col: np.where((np.abs(g[:, 1:] - 0.45) < 0.016) | (np.abs(g[:, 1:] - 0.41) < 0.008), (0.30, 0.38, 0.46), col)
     stoffa(c, p2, n, m, (0.42, 0.54), LINO * 0.92, righe)
 
@@ -590,7 +602,7 @@ def mantelle(c):
         z = Z + 1.755 - (0.98 + 0.05 * (i == 1)) * v - 0.030 * (1 - np.cos(f)) * 0.5 * v ** 4 - 0.035 * np.abs(u) ** 1.5 * (1 - v) - 0.02 * v * np.abs(u) + 0.022 * onda(np.stack([u, 0 * u, 0 * u], 1), s + 5, 0.9) * v ** 3
         q = np.stack([A + x, yy, z], 1)
         q += onda(q * (1, 1, 0.5), s + 9, 0.16)[:, None] * (0.005, 0.002, 0.0)
-        stoffa(c, q, n, m, (1.6, 1.0), col, lambda g, k: k * (1 - 0.30 * liscia(0.72, 1.0, g[:, 1:] + 0.05 * np.sin(g[:, :1] * 21))))
+        stoffa(c, q, n, m, (1.6, 1.0), col, lambda g, k: k * (1 - 0.30 * liscia(0.72, 1.0, g[:, 1:] + 0.05 * np.sin(g[:, :1] * 21))), rovescia=True)
         # cappuccio floscio che ricade davanti
         n, m = 26, 16
         u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(0, 1, m), indexing="ij")
@@ -599,7 +611,7 @@ def mantelle(c):
         grinza = np.cos(u * 7 + i) * 0.010 * s + 0.012 * np.sin(v * 9 + u * 2 + i)
         p = np.stack([A + 0.085 + 0.050 * s * np.cos(u * 1.5) ** 1.5 + 0.035 * v + grinza, y + np.sin(u * 1.45) * (0.022 + 0.075 * v ** 0.8) + 0.012 * v, Z + 1.80 - (0.30 - 0.07 * np.abs(u) ** 2) * v], 1)
         p += onda(p, 40 + i, 0.09)[:, None] * (0.006, 0.004, 0.003)
-        stoffa(c, p, n, m, (0.5, 0.35), col * 0.97)
+        stoffa(c, p, n, m, (0.5, 0.35), col * 0.97, rovescia=True)
         anello(c, np.zeros(3), 0.018, 0.004, lambda p, y=y: p + (A + 0.095, y, Z + 1.785), "panno", col * 0.8, 12, 5)
     # vaschetta scavata in una lastra, con il beccuccio verso le pietre
     x1, y0, y1 = A + 0.36, 28.12, 29.60
@@ -627,15 +639,15 @@ def sporca(o):
             mat[i] = f.material_index
     nomi = np.array([q.name.split(".")[0] for q in m.materials])[mat]
     # fuliggine: dentro il focolare, più fitta sopra la fiamma e sul fondo
-    dentro = (p[:, 0] > 19.17) & (p[:, 0] < 20.28) & (p[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + H)
+    dentro = (p[:, 0] > 19.17) & (p[:, 0] < 20.28) & (p[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + 1.70)
     d = p - FUOCO
     sale = np.exp(-(np.hypot(d[:, 0], np.maximum(0, -d[:, 1]) * 0.6) / (0.62 + 0.25 * np.clip(d[:, 2], 0, 2))) ** 2)
-    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(sale * 1.15 + macchia * 0.30 - 0.05, 0, 0.94), 0)
+    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.34 + sale * 0.85 + macchia * 0.35, 0, 0.95), 0)
     # fuoco pulito: subito dietro la fiamma la pietra brucia chiara
-    nero *= 1 - 0.55 * np.exp(-(np.hypot(d[:, 0], d[:, 2] - 0.18) / 0.16) ** 2)
+    nero *= 1 - 0.40 * np.exp(-(np.hypot(d[:, 0], d[:, 2] - 0.18) / 0.16) ** 2)
     # sbuffo scuro sul bordo della cappa e sulla trave
     bordo = (p[:, 1] < 30.62) & (p[:, 1] > 30.3) & (np.abs(p[:, 0] - 19.75) < 0.75) & (p[:, 2] > Z + 1.45) & (p[:, 2] < Z + 2.6)
-    nero = np.maximum(nero, np.where(bordo & np.isin(nomi, ("calce", "legno")), np.exp(-((p[:, 0] - 19.72) / 0.34) ** 2) * liscia(0, 1, 1 - (p[:, 2] - Z - 1.55) / 0.85) * (0.26 + 0.2 * macchia), 0))
+    nero = np.maximum(nero, np.where(bordo & np.isin(nomi, ("calce", "legno")), np.exp(-((p[:, 0] - 19.72) / 0.34) ** 2) * liscia(0, 1, 1 - (p[:, 2] - Z - 1.55) / 0.85) * np.clip(0.20 + 0.25 * macchia, 0, 1), 0))
     nero = np.clip(nero, 0, 0.94)[:, None]
     c[:, :3] = c[:, :3] * (1 - nero) + np.array([0.022, 0.018, 0.015]) * nero
     # cenere chiara sul piano attorno ai ceppi
@@ -650,7 +662,7 @@ def sporca(o):
     c[:, :3] *= (1 - 0.42 * umido)[:, None]
     # assi: più chiare e lisce dove si cammina, grigie contro i muri
     if True:
-        assi = (nomi == "tavole") & (p[:, 2] < Z + 0.004) & (p[:, 1] > PIETRE)
+        assi = (nomi == "assi") & (p[:, 2] < Z + 0.004) & (p[:, 1] > PIETRE)
         passi = usura(p) / 0.006
         c[:, :3] *= np.where(assi, 0.80 + 0.26 * passi + 0.08 * macchia, 1)[:, None]
         umido = np.maximum(umido, np.where(assi, 0.25 * passi, 0))
@@ -660,6 +672,14 @@ def sporca(o):
 
 PARTI = {"Struttura": (pavimento, soffitto, muri, infissi, scala), "Focolare": (focolare,),
          "Arredo": (posto_rete, letto, culla, tavolo, parete_est, mantelle)}
+
+
+def fuori():
+    """La terrazza e il muro di facciata: non si esportano, ma la luce che entra ci ha già rimbalzato sopra."""
+    c = Cantiere(1)
+    for p in ([(6, 19.4, Z - 0.03), (30, 19.4, Z - 0.03), (30, Y0 + 0.1, Z - 0.03), (6, Y0 + 0.1, Z - 0.03)],):
+        c.aggiungi("pietra", p, [[0, 1, 2, 3]], np.array([p])[:, :, :2], (0.95, 0.92, 0.88), False)
+    return c.finisci("Fuori")
 
 
 def costruisci(solo=None):

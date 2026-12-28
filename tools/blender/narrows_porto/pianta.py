@@ -25,6 +25,8 @@ EDIFICI = {
     "Locanda": (11.0, 25.0, 55.0, 63.0, LOCANDA, 28.5, 32.5, "x"),
 }
 
+STANZA_CASA_2 = (14.1, 20.5, 26.1, 32.1)  # dentro i muri: x0, x1, y0, y1
+
 # nome: (x0, x1, y0, y1, quota)
 PIANI = {
     "Banchina": (0.0, 26.5, 0.0, 10.0, BANCHINA),
@@ -124,9 +126,13 @@ MINIMO = {True: 2.0, False: 1.2}
 # interni da visitare: soffitto e arredi (nome, x0, x1, y0, y1, altezza)
 INTERNI = {
     "Casa 2": (3.0, [
-        ("focolare", 19.3, 20.5, 28.4, 30.2, 3.0), ("tavolo", 14.3, 15.2, 28.0, 30.0, 0.8),
-        ("panca", 15.3, 15.6, 28.1, 29.9, 0.45), ("letto", 14.1, 15.1, 30.7, 32.1, 0.5),
-        ("cassapanca", 18.6, 19.8, 31.5, 32.1, 0.6)]),
+        # gli stessi ingombri di casa_pescatori.py, che li disegna; i nomi non si ripetono in altre stanze
+        ("casa focolare", 18.95, 20.5, 30.42, 32.1, 3.0), ("casa letto", 14.1, 15.5, 29.97, 32.1, 2.45),
+        ("casa scala", 16.09, 17.01, 30.85, 32.1, 2.9), ("casa cassapanca", 14.42, 16.28, 26.1, 26.66, 0.5),
+        ("casa tavolo", 18.55, 20.35, 26.1, 26.82, 0.8), ("casa sgabello", 18.65, 18.95, 26.87, 27.17, 0.43),
+        ("casa sgabello", 19.3, 19.6, 27.0, 27.3, 0.43), ("casa sgabello", 19.93, 20.23, 26.85, 27.15, 0.43),
+        ("casa sgabello", 18.47, 18.77, 30.9, 31.2, 0.38), ("casa pietra dell'acqua", 19.97, 20.5, 28.28, 29.34, 1.0),
+        ("casa culla", 17.75, 18.25, 29.15, 30.05, 1.2), ("casa cesta", 14.22, 14.66, 26.8, 27.24, 0.3)]),
     "Locanda": (3.4, [
         ("focolare", 23.1, 24.5, 57.6, 60.0, 3.4), ("bancone", 14.4, 18.4, 60.6, 61.3, 1.05),
         ("botti", 14.4, 18.4, 61.9, 62.5, 1.4), ("tavolo", 11.8, 13.0, 56.6, 58.6, 0.8),
@@ -199,6 +205,13 @@ def costruisci(uscita, viste=True):
     for nome, (x0, x1, y0, y1, z) in {**PIANI, **PIANEROTTOLI}.items():
         if nome == "Promontorio":
             continue
+        if nome == "Terrazza delle reti":
+            # Sotto la stanza di Casa 2 il piano è un pezzo a sé: la stanza finita ci posa il suo pavimento.
+            a, b, c, d = STANZA_CASA_2
+            for u0, u1, v0, v1 in ((x0, x1, y0, c), (x0, a, c, d), (b, x1, c, d), (x0, x1, d, y1)):
+                scatola(nome, u0, u1, v0, v1, -1.5, z, "piano")
+            scatola("Casa 2 pavimento", a, b, c, d, -1.5, z, "piano")
+            continue
         scatola(nome, x0, x1, y0, y1, -1.5, z, "piano" if y0 < 33 else "roccia")
     scatola("rupe est bassa", 40, 60, 2, 30, -1.5, 13, "roccia")
     scatola("rupe est media", 30, 60, 18.2, 52.4, -1.5, 19, "roccia")
@@ -268,7 +281,10 @@ def costruisci(uscita, viste=True):
             scatola(nome, x1 - m, x1, y0 + m, y1 - m, z, gronda, "muro")
             scatola(nome + " soffitto", x0 + m, x1 - m, y0 + m, y1 - m, z + soffitto, z + soffitto + 0.25, "legno")
             # aperta del tutto contro il muro: non taglia la stanza e non copre la telecamera
-            scatola(nome + " anta", c + 0.62, c + 1.77, y0 + m, y0 + m + 0.06, z, z + 2.18, "legno")
+            if nome == "Casa 2":  # girata sui cardini di ponente, fra la luce della finestra e chi entra
+                scatola(nome + " anta", c - 0.64, c - 0.50, y0 + m, y0 + m + 1.07, z, z + 2.18, "legno")
+            else:
+                scatola(nome + " anta", c + 0.62, c + 1.77, y0 + m, y0 + m + 0.06, z, z + 2.18, "legno")
             for a, *b, h in arredi:
                 scatola(a, *b, z, z + h, "legno")
         else:
