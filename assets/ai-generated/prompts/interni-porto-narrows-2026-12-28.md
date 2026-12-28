@@ -103,3 +103,20 @@ Edit image 1 and keep everything else identical: same camera, same framing, same
 2. THROUGH THE DOOR: the inn stands high on the hillside, 23 metres above the sea. Outside there is a paved stone terrace with a plain waist-high stone parapet; beyond and far below the parapet the wide sea in deep blue dusk with the last orange light on the horizon. Remove the mooring bollard and its rope: boats do not moor up here.
 Golden, cosy, never gloomy. No people, no text, no outlines.
 ```
+
+## Job ed esito
+
+Tutte con `gpt_image_2_6`, 2K, 16:9, 1,75 crediti l'una. Pagina: https://claude.ai/artifact/MiAtQNf8VdGoiHGfhE1DNE
+
+| Tavola | Job | Esito |
+|---|---|---|
+| 1 | `41debae4-23c9-472c-aa29-6da4f185f8e8` | tenuta |
+| 2 | `bbe95f1b-bf4c-4a9e-9195-30800f355597` | sostituita da 2b: finestra bassa sparita, bitta d'ormeggio a 23 m sul mare |
+| 2b | `b7123f9c-897a-4503-a741-972807ac6f5e` | tenuta |
+| 3 | `aa10d6f3-71cf-47fa-b9be-1ac558e61f9f` | tenuta; per la cappa valgono le tavole 1 e 2 |
+| 4 | `fd9a8cf8-94b5-4fbb-a859-4e7a29cb0e39` | tenuta; fuori, terrazza e non banchina |
+| 5 | `237660d8-9413-4b03-9f02-b06a01454938` | sostituita da 5b: montanti di legno accanto al fuoco |
+| 5b | `7b7c7cf9-2e69-4bed-b1c1-f0c3edabcd9a` | tenuta; spolette da modellare piatte |
+| 6 | `edbfb38d-018c-4c65-b93a-c57e95d7c89f` | tenuta; via la grata, condotto del vapore da aggiungere, 10 m di banchina davanti |
+| 7 | `3dedd710-dca9-40cd-bb72-b61a80d45258` | tenuta |
+| 8 | `2f07ef74-691d-470b-8795-bc1f142a3ddc` | tenuta |

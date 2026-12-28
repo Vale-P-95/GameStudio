@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-028
-  testo: "In corso due lavori: gli interni del porto, con i video da guardare prima delle tavole, e la testa di Wren, con quattro modelli 3D a confronto. Il porto grigio è sul tuo PC e aspetta la tua camminata."
+  testo: "In corso due lavori: gli interni del porto, con otto tavole pronte da approvare, e la testa di Wren, con quattro modelli 3D a confronto. Il porto grigio è sul tuo PC e aspetta la tua camminata."
 
 fasi:
   - nome: Stile e concept
@@ -15,8 +15,8 @@ fasi:
         - {testo: Porto in modello grigio e camminata di prova, stato: fatto, link: "https://claude.ai/artifact/3TaUXUDQRKiVgUw78MdX8q"}
         - {testo: "Porto grigio percorribile in Godot, 15 percorsi provati", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
         - {testo: La tua camminata nel porto sul PC, stato: in corso}
-        - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: in corso}
-        - "Otto tavole degli interni, tetto di 20 crediti"
+        - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: fatto, link: "https://claude.ai/artifact/9H8pDGj7y9kyhacjrbniTi"}
+        - {testo: "Otto tavole degli interni, da approvare", stato: in corso, link: "https://claude.ai/artifact/MiAtQNf8VdGoiHGfhE1DNE"}
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
