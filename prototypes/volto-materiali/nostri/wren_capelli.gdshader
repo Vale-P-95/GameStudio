@@ -11,6 +11,9 @@ varying vec3 fuori;
 varying float varia;
 varying vec3 lungo;
 varying vec3 tono;
+// quanta luce passa fra le ciocche in ombra: da lontano di piu', perche' l'ombra non distingue piu' i fili
+varying float filtra;
+varying float lontano;
 float caso(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 float rumore(vec2 p) {
 	vec2 i = floor(p), f = fract(p);
@@ -19,6 +22,9 @@ float rumore(vec2 p) {
 }
 void vertex() {
 	fuori = normalize(VERTEX - centro_testa);
+	float distanza = distance(CAMERA_POSITION_WORLD, (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz);
+	lontano = smoothstep(1.2, 3.0, distanza);
+	filtra = mix(0.24, 0.60, lontano);
 }
 void fragment() {
 	vec4 t = texture(colore, UV);
@@ -27,6 +33,8 @@ void fragment() {
 	float striscia = mix(0.30, 1.25, clamp((rumore(UV * vec2(150.0, 2.2)) - 0.20) / 0.60, 0.0, 1.0));
 	vec3 c = t.rgb;
 	c = mix(vec3(max(c.r, max(c.g, c.b))), c, saturazione) * mix(0.85, 1.6, d.g) * striscia * COLOR.rgb * 1.10 * vec3(0.90, 0.78, 0.68);
+	// da lontano spariscono i riflessi sottili che da vicino schiariscono la massa: li rende il colore
+	c *= mix(1.0, 1.6, lontano);
 	ALBEDO = c;
 	tono = c;
 	// la massa prende luce come un volume, non come strisce piatte
@@ -37,14 +45,16 @@ void fragment() {
 	SPECULAR = 0.12;
 	// da lontano le mipmap assottigliano i fili: l'alfa si rialza col livello, cosi' la ciocca non si consuma ai bordi
 	float livello = max(0.0, textureQueryLod(colore, UV).x);
-	ALPHA = clamp(t.a * (1.0 + livello * 0.18), 0.0, 1.0);
+	// la radice si assottiglia: tagliata netta, alle tempie sembrava un bastoncino nero appoggiato sulla pelle
+	float radice = smoothstep(0.0, 0.07, UV.y);
+	ALPHA = clamp(t.a * (1.0 + livello * 0.18) * radice, 0.0, 1.0);
 }
 float lobo(vec3 t, vec3 h, float p) { float a = dot(t, h); return pow(sqrt(max(1.0 - a * a, 0.0)), p); }
 void light() {
 	float nl = dot(NORMAL, LIGHT);
 	float d = clamp((nl + 0.35) / 1.35, 0.0, 1.0);
 	// un poco di luce filtra fra le ciocche in ombra
-	DIFFUSE_LIGHT += d * mix(0.24, 1.0, ATTENUATION) * LIGHT_COLOR / PI;
+	DIFFUSE_LIGHT += d * mix(filtra, 1.0, ATTENUATION) * LIGHT_COLOR / PI;
 	vec3 h = normalize(LIGHT + VIEW);
 	float s = (varia - 0.5) * 0.25;
 	vec3 primo = vec3(0.006) * lobo(normalize(lungo + NORMAL * (s - 0.10)), h, 90.0);

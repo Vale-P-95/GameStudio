@@ -37,7 +37,7 @@ Stato al 28/12/2026, ore 12 (Italia). Le PR in corso cambiano in fretta: prima d
 - Lancia e balestra guardate solo a occhio con il vestito 1.
 
 ## Prossimo passo
-Wren realistico: parere di Valerio sulla camminata, poi le altre animazioni. Da rifinire: capelli scuri a distanza, bordo del colletto.
+Wren realistico: parere di Valerio sulla camminata, poi le altre animazioni. Da rifinire: capelli ancora granulosi e scuri a distanza di gioco.
 
 Decidere se le PR 563 e 580 vanno unite o chiuse.
 

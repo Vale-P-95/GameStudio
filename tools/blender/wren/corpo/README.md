@@ -19,6 +19,8 @@ Gli script numerati si lanciano in ordine dalla radice del repository e si scamb
 | 25 | tacco e suola degli scarponi seguono solo il piede |
 | 26 | quattro ossa per il movimento dei capelli, pesi solo verso le punte |
 | 27 | chiude i fianchi della maglia sotto la giacca e toglie il bordo nero all'orlo |
+| 28 | l'interno grigio del bavero, che sembrava strappato, diventa cuoio (corregge `W_colore`) |
+| 29 | le ciocche più basse delle tempie nascono a punta |
 | tavola_scheletro, tavola_scheletro_componi | tavola delle ossa ricavata dal modello, con la distanza di ogni giuntura dalla superficie |
 
 `colletto.py` costruisce colletto, camicia e lacci per il passo 05, sulle misure prese da `collo_misure.py` a testa montata.
