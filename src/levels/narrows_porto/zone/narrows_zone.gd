@@ -10,8 +10,14 @@ const ZONES := "res://src/levels/narrows_porto/data/zone_grigio.json"
 const LANTERN_COLOR := Color(1.0, 0.72, 0.42)
 const LANTERN_REACH := 11.0
 
+## In the shaft of the hoist the rock keeps the camera near her: a wide view, from higher up, with
+## her and the sling at the side of the picture.
+@export var ride_view: CameraView
+
 var carriers: Array[ZoneCarrier] = []
 var gates: Array[ZoneGate] = []
+
+var _rides := false
 
 
 ## The same steps as the harbour, on the wider layout.
@@ -43,6 +49,16 @@ func _ready() -> void:
 	go_to(start_place)
 	add_child(PauseMenu.new())
 	GameSession.graphics.apply_picture(get_viewport(), self)
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	if player == null or ride_view == null or carriers.is_empty():
+		return
+	var rides := carriers[0].carries(player.global_position)
+	if rides != _rides:
+		_rides = rides
+		player.camera_rig.use_view(ride_view if rides else view)
 
 
 ## The cellar has no daylight past its mouth: lanterns lead from there to the hoist.

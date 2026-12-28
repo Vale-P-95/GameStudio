@@ -166,6 +166,15 @@ def cantina():
     scatola("gradino della bocca", 1, 6.4, 51.6, 52.1, CENGIA, SALA, "roccia")
     for x, y in ((10.5, 64), (12, 64), (18.4, 63.6), (19.8, 57.2), (19.8, 58.6)):  # sale e botti della locanda
         cilindro("botti della cantina", (x, y, SALA), (x, y, SALA + 1.05), 0.5, 0.5, "legno", 10)
+    # la barca che porta la merce, le bitte che la tengono, i gradini per risalire dall'acqua
+    solido("barca della cantina", [(x, y, z) for x, y, z in ((3.6, 56.2, 0.55), (4.6, 55.6, -0.45), (4.6, 56.8, -0.45), (4.6, 55.3, 0.4), (4.6, 57.1, 0.4),
+                                                              (7.6, 55.6, -0.45), (7.6, 56.8, -0.45), (8.0, 55.4, 0.45), (8.0, 57.0, 0.45))], "legno")
+    for x, y in ((9.5, 54.9), (9.5, 57.7)):
+        cilindro("bitta della cantina", (x, y, SALA), (x, y, SALA + 0.6), 0.14, 0.14, "legno", 8)
+    for i in range(3):
+        scatola("gradini della vasca", 7.6 + 0.0, 9.0, 57.2 + 0.4 * i, 58.4, -1.1, -0.45 + 0.4 * i, "piano")
+    for x in (10.2, 12.4):
+        scatola("travi sotto le botti", x - 0.08, x + 0.08, 63.4, 64.6, SALA, SALA + 0.12, "legno")
     # il casotto in cortile, aperto verso la pergola
     for a, b, c, d in ((4.5, 4.9, 59.4, 63.0), (8.1, 8.5, 59.4, 63.0), (4.5, 8.5, 62.6, 63.0)):
         scatola("casotto del pozzo", a, b, c, d, LOCANDA, 25.6, "muro")
@@ -179,6 +188,46 @@ def cantina():
     luogo("Pozzo della locanda", 6.5, 57.6, LOCANDA, 0, 1)
 
 
+def _bordi_dello_scivolo(alto, basso, lato):
+    """A mare un muretto di scarti e il pendio; a monte il fronte tagliato a gradoni, con la piazzola di chi aspetta."""
+    (ax, ay), (bx, by), (lx, ly) = alto, basso, lato
+
+    def su(t, k, z):
+        return (bx + (ax - bx) * t + k * lx, by + (ay - by) * t + k * ly, z)
+
+    def quota(t):
+        return BANCHINA + (CAVA - BANCHINA) * t
+
+    tratti = 7
+    for i in range(tratti):
+        a, b = i / tratti, (i + 1) / tratti
+        for nome, h, m in (("muretto degli scarti", 1.0 + 0.22 * (i % 3), "muro"), ("limite dello scivolo", 5.0, None)):
+            solido(nome, [su(t, k, q) for t in (a, b) for k in (-1.0, -1.3) for q in (0.0, quota(t) + h)], m)
+    solido("pendio degli scarti", [su(0, -1.3, BANCHINA - 0.2), su(1, -1.3, CAVA - 0.2), (43.4, 2, 1.6), (60, 2, 2.2), (60, 12, 6.0), (60, 26.4, 12.5)]
+           + [(x, y, -1.5) for x, y in (su(0, -1.3, 0)[:2], su(1, -1.3, 0)[:2], (43.4, 2), (60, 2), (60, 12), (60, 26.4))], "roccia")
+    solido("pendio degli scarti", [(x, y, z) for x, y, q in ((60, 12, 6), (70, 15.33, 7.5), (70, 26.4, 12.5), (60, 26.4, 12.5)) for z in (-1.5, q)], "roccia")
+    scatola("muretto del piazzale", 40, 43.4, 2, 4.4, -1.5, BANCHINA, "roccia")
+    parapetto(40, 43.4, 4.0, 4.4, BANCHINA)
+    # il ciglio basso della cava: da qui si butta lo scarto e si vede il mare
+    scatola("ciglio degli scarti", 57, 70, 26.4, 27, -1.5, CAVA + 1.1, "roccia")
+    scatola("limite della cava", 57, 70, 26.4, 26.6, CAVA, CAVA + 5, None)
+    # fronte: (inizio, fine, sporgenza, altezza sullo scivolo)
+    for a, b, k, h in ((0.0, 0.2, 1.0, 3.0), (0.2, 0.36, 1.35, 5.2), (0.36, 0.5, 1.75, 0.0), (0.5, 0.72, 1.15, 6.4), (0.72, 0.86, 1.5, 3.4), (0.86, 1.0, 1.0, 2.6)):
+        if h:
+            solido("fronte tagliato", [su(t, w, q) for t in (a, b) for w in (k, 2.62) for q in (-1.5, min(quota(t) + h, GRADONE))], "roccia")
+            if k > 1.0:
+                solido("cengia del fronte", [su(t, w, q) for t in (a, b) for w in (1.0, k) for q in (-1.5, quota(t) + 0.45)], "piano")
+        else:  # la piazzola dove si aspetta che il blocco passi
+            solido("piazzola", [su(t, w, q) for t in (a, b) for w in (1.0, k) for q in (-1.5, quota((a + b) / 2))], "piano")
+            solido("fronte tagliato", [su(t, w, q) for t in (a, b) for w in (k, 2.62) for q in (-1.5, quota(t) + 4.4)], "roccia")
+    # l'argano che frena i blocchi, in asse con lo scivolo
+    ux, uy = (ax - bx) / math.hypot(ax - bx, ay - by), (ay - by) / math.hypot(ax - bx, ay - by)
+    cx, cy = ax + ux * 6.6, ay + uy * 6.6
+    cilindro("tamburo dell'argano", (cx + uy * 1.0, cy - ux * 1.0, CAVA + 0.75), (cx - uy * 1.0, cy + ux * 1.0, CAVA + 0.75), 0.42, 0.42, "legno", 10)
+    for k in (-1.05, 1.05):
+        scatola("cavalletto dell'argano", cx + uy * k - 0.15, cx + uy * k + 0.15, cy - ux * k - 0.4, cy - ux * k + 0.4, CAVA, CAVA + 1.15, "legno")
+
+
 def cava():
     """Strada, rampe, gradone, fondo della cava, scivolo dei blocchi e pineta fino al portone."""
     pezzi[:] = [p for p in pezzi if p["nome"] != "Fine dell'uscita a piedi"]
@@ -190,18 +239,24 @@ def cava():
     arrivo = Polygon([(40, 4.4), (bx - lx, 4.4), (bx - lx, by - ly), (bx + lx, by + ly), (40, 10)])
     scavo = canale.union(arrivo).buffer(0.01)
     fondo = box(54, 27, 81.5, 46)
+    # verso il mare la rupe e' gia' stata cavata: resta il pendio degli scarti, piu' basso dello scivolo
+    aperto = Polygon([(bx - lx, by - ly), (ax - lx, ay - ly), (57, 27), (70, 27), (70, 15.33), (60, 12), (60, 2), (40, 2), (40, 4.4), (bx - lx, 4.4)])
+    # verso monte il fronte di cava sale a gradoni irregolari
+    fronte = Polygon([(bx + lx, by + ly), (ax + lx, ay + ly), (ax + lx * 2.6, ay + ly * 2.6), (bx + lx * 2.6, by + ly * 2.6)]).buffer(0.01)
+    vuoto = scavo.union(aperto).union(fronte)
     # le rupi di levante si rifanno con lo scavo dentro
     pezzi[:] = [p for p in pezzi if not (p["nome"] in ("rupe est bassa", "rupe est media") and p["scatola"][3] == 60 and p["scatola"][1] < 0)]
-    prisma("rupe est bassa", box(40, 2, 60, 18.2).difference(scavo), -1.5, 13, "roccia")
-    prisma("rupe est media", box(39, 18.2, 60, 18.75).difference(scavo), -1.5, GRADONE, "roccia")
-    prisma("rupe est media", box(30, 18.75, 60, 52.46).difference(scavo).difference(fondo), -1.5, GRADONE, "roccia")
-    prisma("rupe della cava", Polygon([(60, 12), (84, 20), (84, 52.46), (60, 52.46)]).difference(fondo).difference(scavo), -1.5, GRADONE, "roccia")
+    prisma("rupe est bassa", box(40, 2, 60, 18.2).difference(vuoto), -1.5, 13, "roccia")
+    prisma("rupe est media", box(39, 18.2, 60, 18.75).difference(vuoto), -1.5, GRADONE, "roccia")
+    prisma("rupe est media", box(30, 18.75, 60, 52.46).difference(vuoto).difference(fondo), -1.5, GRADONE, "roccia")
+    prisma("rupe della cava", Polygon([(60, 12), (84, 20), (84, 52.46), (60, 52.46)]).difference(fondo).difference(vuoto), -1.5, GRADONE, "roccia")
     prisma("rupe della cava", Polygon([(60, 2), (70, 4), (84, 14), (84, 20), (60, 12)]).difference(scavo), -9, 9, "roccia")
     prisma("rupe della cava", Polygon([(84, 14), (94, 24), (94, 52.46), (84, 52.46)]), -9, 28, "roccia")
     prisma("fondo della cava", fondo.difference(canale), -1.5, CAVA, "piano")
     prisma("piazzale dello scivolo", arrivo, -1.5, BANCHINA, "piano")
     solido("scivolo dei blocchi", [(x + k * lx, y + k * ly, q) for x, y, z in ((bx, by, BANCHINA), (ax, ay, CAVA), (ax + ux * 3, ay + uy * 3, CAVA))
                                   for k in (-1, 1) for q in (-1.5, z)], "piano")
+    _bordi_dello_scivolo((ax, ay), (bx, by), (lx, ly))
     # strada e rampe
     scatola("Strada della cava", 48, 66, 52.46, 56, -1.5, LOCANDA, "roccia")
     parapetto(48, 60, 52.46, 52.86, LOCANDA)
@@ -211,7 +266,7 @@ def cava():
     solido("Rampa alta", [(x, y, z) for y in (48.8, 52.46) for x, z in ((64, LOCANDA), (79.5, GRADONE), (79.5, 10), (64, 10))], "piano")
     solido("Rampa bassa", [(x, y, z) for x in (77.5, 81.5) for y, z in ((46, GRADONE), (29.5, CAVA), (29.5, 10), (46, 10))], "piano")
     # blocchi che fanno da riparo, verso lo scivolo quelli pronti
-    for x0, x1, y0, y1, h in ((59, 61.4, 31.5, 33, 1.5), (58.6, 60.4, 34.6, 36.4, 1.0), (66, 68.6, 38, 40, 2.2), (68.6, 70.4, 38.2, 39.6, 1.1),
+    for x0, x1, y0, y1, h in ((60.5, 62.9, 29, 30.5, 1.5), (58.6, 60.4, 34.6, 36.4, 1.0), (66, 68.6, 38, 40, 2.2), (68.6, 70.4, 38.2, 39.6, 1.1),
                               (71.5, 73.5, 31, 32.6, 1.5), (62.5, 64.5, 42.8, 46, 2.5), (64.5, 66.5, 44, 46, 1.25)):
         scatola("blocco di ardesia", x0, x1, y0, y1, CAVA, CAVA + h, "piano")
     for y in (28.3, 30.1):
@@ -306,6 +361,13 @@ def relitto():
     solido("prua", [q(u, w, z) for u, w, z in ((-4.5, -2.9, -1), (-4.5, 2.9, -1), (-4.5, -2.9, prua(-4.5, 0)), (-4.5, 2.9, prua(-4.5, 0)), (1.5, -2.6, prua(1.5, 0)),
                                                 (1.5, 2.6, prua(1.5, 0)), (5.2, 0, prua(5.2, 0)), (4.0, 0, -1), (1.5, -1.6, -1), (1.5, 1.6, -1))], "legno")
     cilindro("bompresso", q(4.4, 0, 2.6), q(9.5, 0, 5.2), 0.18, 0.1, "legno")
+    # chi pesca sulla secca tiene in stiva le nasse, all'asciutto su un tavolato
+    for i in range(4):
+        u, w = 1.6 + 0.75 * (i % 2), -1.95 + 0.0 * i
+        tavola("nasse", p, u, u + 0.65, w - 0.35, w + 0.3, piana(0.75), piana(1.25 + 0.5 * (i // 2)))
+    # la fune della zattera, da palo a palo
+    for x, y in ((-24.4, -4.3), (-2.0, -4.3)):
+        cilindro("palo della fune", (x, y, -2), (x, y, 1.7), 0.16, 0.14, "legno", 8)
     # attracchi
     scatola("pontile della secca", -27.5, -24.0, -7.3, -4.7, FONDO, SECCA, "legno")
     scatola("pontile della spiaggia", -9.4, -1.6, -7.0, -5.0, -0.05, 0.25, "legno")
