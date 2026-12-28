@@ -35,6 +35,9 @@ FREDDA = 55  # °C a cui la scheda è di nuovo a riposo
 PAUSA_MINIMA, PAUSA_MASSIMA = 60, 300  # s fra una misura e l'altra
 IMPORTAZIONE = 3600  # s
 GENERATI = (".import", ".uid")
+# L'editor di Godot lo riscrive da sé. Durante il giro git fa finta di niente, senza toccarlo: anche le
+# misure che controllano la copia per conto loro si fermerebbero.
+RISCRITTO = "default_bus_layout.tres"
 IMPORTATO = re.compile(r"imported/([^\"\n/]+-[0-9a-f]{32})")
 
 
@@ -249,6 +252,20 @@ def giro(voci, copia, godot, uscita, da_capo=False, pausa=(PAUSA_MINIMA, PAUSA_M
     if libero < serve:
         raise Fermo(f"sul disco ci sono {giga(libero)} e per il giro ne servono {giga(serve)}: guarda --spazio")
     prima = dove(copia)
+    coperto = RISCRITTO in lavoro_di_altri(git(copia, "status", "--porcelain", "--untracked-files=no"))
+    if coperto:
+        git(copia, "update-index", "--assume-unchanged", RISCRITTO)
+    try:
+        tutte(voci, esiti, copia, godot, uscita, pausa)
+        rimetti(prima, copia, godot, uscita)
+    finally:
+        if coperto:
+            git(copia, "update-index", "--no-assume-unchanged", RISCRITTO)
+    riepilogo(voci, esiti, uscita)
+    return all(esiti[voce["nome"]]["riuscita"] for voce in voci)
+
+
+def tutte(voci, esiti, copia, godot, uscita, pausa):
     for numero, voce in enumerate(voci, 1):
         driver = (scheda() or {"driver": "sconosciuto"})["driver"]
         if gia_fatta(voce, esiti.get(voce["nome"]), driver):
@@ -256,12 +273,9 @@ def giro(voci, copia, godot, uscita, da_capo=False, pausa=(PAUSA_MINIMA, PAUSA_M
             continue
         print(f"{numero}/{len(voci)} {voce['titolo']}: in corso, al massimo {voce['minuti']} minuti", flush=True)
         esiti[voce["nome"]] = esito = misura(voce, copia, godot, uscita, pausa)
-        diario.write_text(json.dumps(esiti, indent=1, ensure_ascii=False), encoding="utf-8")
+        (uscita / "giro.json").write_text(json.dumps(esiti, indent=1, ensure_ascii=False), encoding="utf-8")
         riepilogo(voci, esiti, uscita)
         print("   " + ("riuscita" if esito["riuscita"] else "NON riuscita: " + esito["perche"]), flush=True)
-    rimetti(prima, copia, godot, uscita)
-    riepilogo(voci, esiti, uscita)
-    return all(esiti[voce["nome"]]["riuscita"] for voce in voci)
 
 
 def main():

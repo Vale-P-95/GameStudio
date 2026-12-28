@@ -56,6 +56,16 @@ class Giro(unittest.TestCase):
         self.assertIn("--spazio", str(fermo.exception))
         self.assertFalse((self.uscita / "enorme").exists())
 
+    def test_il_file_che_godot_riscrive_non_ferma_il_giro_e_resta_com_era(self):
+        riscritto = self.copia / giro_misure.RISCRITTO
+        riscritto.write_text("uno")
+        self.git("add", ".")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "due")
+        riscritto.write_text("due")
+        self.assertTrue(self.fai([self.voce("buona", commit=self.git("rev-parse", "HEAD").strip())]))
+        self.assertEqual(riscritto.read_text(), "due")
+        self.assertIn(giro_misure.RISCRITTO, self.git("status", "--porcelain"))
+
     def test_libera_solo_le_importazioni_che_nessuno_nomina(self):
         cache = self.copia / ".godot" / "imported"
         cache.mkdir(parents=True)
