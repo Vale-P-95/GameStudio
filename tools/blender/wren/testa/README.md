@@ -11,6 +11,8 @@ Gli script numerati si lanciano in ordine e si scambiano i file nella cartella d
 | 16-19 | render della testa calva e allineamento delle quattro viste della tavola |
 | 20-22 | verso dei fili dalla tavola, volume dalle sagome, strisce dei capelli |
 | 23 | render di controllo con ottica lunga, come la tavola |
+| 24-29 | capelli rifiniti, palpebra e segni ripuliti, ciglia nuove, testa rimontata |
+| 30 | 52 espressioni, denti, gengive e lingua |
 
 `prova_solo_tripo.py` rimette la stessa testa sulla forma di Tripo; `misura_larghezze.py` confronta le proporzioni con la tavola.
 

@@ -132,6 +132,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Capelli guidati dalla tavola | inventata | in uso | verso dei fili e volume letti dalle quattro viste, senza crediti | [scheda](#capelli-guidati-dalla-tavola) |
 | Confronto con ottica lunga | adattata | in uso | una camera a 68 cm stringeva il viso del 5-9%: era l'ottica, non il modello | [scheda](#confronto-con-ottica-lunga) |
 | QuadriFlow per la testa | trovata | scartata | provato sulla forma e scartato: per le espressioni servono anelli su occhi e bocca | [scheda](#topologia-makehuman-adattata-al-volto) |
+| Tavole riportate sul modello con il flusso ottico | inventata | in uso | le viste approvate diventano la texture 4K del corpo, senza crediti e senza cuciture visibili | [scheda](#tavole-riportate-sul-modello) |
+| Abiti separati da un modello generato in un pezzo solo | inventata | in uso | giacca, farsetto, braghe, stivali e bracciale tagliati per zona e colore | [scheda](#abiti-separati-da-un-pezzo-solo) |
+| Pesi da un corpo pieno di voxel | inventata | in uso | il calore delle ossa passa anche negli abiti vuoti e sovrapposti | [scheda](#pesi-da-un-corpo-pieno) |
+| Espressioni dal volto MakeHuman | adattata | in prova | 52 espressioni, denti uno per uno e lingua sulla testa nuova | [scheda](#espressioni-dal-volto-makehuman) |
 | DiffLocks (capelli da una foto) | trovata | scartata | licenza di un istituto di ricerca, da verificare prima di un uso commerciale | [scheda](#capelli-guidati-dalla-tavola) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Musica dal filmato delle tavole | trovata | in uso | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
@@ -1423,3 +1427,35 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Misurato:** mandibola su altezza occhi-mento: tavola 0,99, camera a 68 cm 0,91, ortografica 1,00. Zigomi 1,19, 1,13 e 1,22.
 - **Limiti:** i punti automatici sbagliano sulle palpebre scure: occhi e iride vanno misurati a mano su una griglia.
 - **Dove sta:** [misura](../production/qa/evidence/wren-definitivo/testa-larghezza-del-viso.jpg).
+
+### Tavole riportate sul modello
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** la texture di Tripo è più sfocata delle viste da cui nasce, e le viste non combaciano al pixel con la forma.
+- **Come funziona:** si rende il modello con la stessa inquadratura della vista, il flusso ottico (DIS di OpenCV) sposta la vista sulla sagoma del render, poi ogni punto della texture prende il colore dalla vista che lo guarda di fronte. Dove nessuna vista arriva resta Tripo, corretto nel tono pezzo per pezzo. La grana della tavola dà anche il rilievo fine.
+- **Limiti:** nei fianchi la mano copre il vestito: attorno ai salti di profondità serve un margine largo, altrimenti la pelle finisce sulla stoffa. Le viste di fianco della mano deformano le dita: si usano solo dorso e palmo.
+- **Dove sta:** `tools/blender/wren/corpo/`, script 04, 08, 11 e 14.
+
+### Abiti separati da un pezzo solo
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** il modello generato è un guscio unico: la giacca non può muoversi e sotto non c'è nulla.
+- **Come funziona:** ogni faccia riceve un nome da posizione, colore e vicini. I bordi tagliati si voltano verso l'interno, la giacca riceve una fodera e sotto l'apertura si costruisce il farsetto che manca. Il bracciale non si salvava, ed è stato rifatto come tubo con spacco e lacci veri, con il cuoio preso dalla tavola degli abiti smontati.
+- **Provato e scartato:** cancellare i lacci dal bracciale con il ritocco dell'immagine lasciava macchie.
+- **Dove sta:** `tools/blender/wren/corpo/05_pezzi.py`.
+
+### Pesi da un corpo pieno
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** i pesi automatici di Blender su abiti vuoti e sovrapposti danno schegge: il lato interno vede l'osso e quello esterno no.
+- **Come funziona:** tutti i pezzi diventano una griglia di voxel da 7 mm, riempita fetta per fetta. I pesi automatici si calcolano su questo corpo pieno, e ogni vestito li legge con una media dei punti vicini: fodera e stoffa si muovono insieme. Torsione, correzioni di gomito e ginocchio e ossa della giacca si ricavano dopo, con una formula.
+- **Lezione:** il braccio alzato trascinava il fianco della giacca. Oltre 15 cm dall'osso del braccio, 10 nel farsetto, il peso torna al busto. La giacca chiede 8 ossa per punto: con 4 il bordo si frastaglia.
+- **Dove sta:** `tools/blender/wren/corpo/18_collega.py`, pose in `pose.py`.
+
+### Espressioni dal volto MakeHuman
+- **Origine:** adattata
+- **Stato:** in prova
+- **Problema:** la testa nuova non aveva espressioni, denti né lingua.
+- **Come funziona:** la testa usa la topologia di MakeHuman (CC0), quindi i suoi spostamenti di labbra, guance e sopracciglia si trasportano sulla forma nuova. Il battito delle palpebre è costruito a parte perché l'occhio è più grande. Denti, gengive e lingua sono procedurali.
+- **Limiti:** nella «a» i denti di sopra si vedono poco. Provate a occhio otto espressioni su 52.
+- **Dove sta:** `tools/blender/wren/testa/30_espressioni.py`.

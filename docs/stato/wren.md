@@ -1,6 +1,6 @@
 # Wren: modello, animazioni, armi
 
-Stato al 28/12/2026, ore 2:30 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 28/12/2026, ore 6 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
 - Wren nuovo in 3D (D-066), volto e capelli rifiniti, salto, capriola e frenata da movimento catturato, piedi a terra.
@@ -9,9 +9,10 @@ Stato al 28/12/2026, ore 2:30 (Italia). Le PR in corso cambiano in fretta: prima
   - Testa: sei viste ravvicinate approvate da Valerio, poi quattro basi 3D a confronto (Hunyuan, Meshy, Rodin, Tripo). [Numeri](../TECNICHE.md#testa-da-viste-ravvicinate). Le basi stanno nei file del progetto, `wren/testa/`. Scelta di Valerio (27/12): forma di Meshy, pelle di Tripo, unite in Blender.
   - Spada e fodero: costruiti in Blender ([spada.py](../../tools/blender/wren/spada.py)), 1,39 kg, 95 cm, 8.914 e 4.422 triangoli. [Confronto con la tavola](../../production/qa/evidence/wren-definitivo/spada-tavola-e-modello.jpg). Non ancora in gioco: i GLB stanno nei file del progetto, `wren/spada/`.
   - Testa unita: forma di Meshy, pelle di Tripo (confermato da Valerio il 28/12), occhi separati, ciglia, mappe 4K e mappa dello spessore. [Confronto](../../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg), [script](../../tools/blender/wren/testa/README.md).
-  - Capelli: strisce che seguono verso e volume della tavola, 69.346 triangoli. Mancano punte più arricciate e nuca sfumata.
+  - Capelli: strisce che seguono verso e volume della tavola, 72.504 triangoli, con punte arricciate e nuca sfumata.
   - Corpo: generato con Meshy e Tripo, scelto Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/corpo-meshy-e-tripo.jpg). Basi nei file del progetto, `wren/corpo/`.
   - Mano destra: quattro viste approvate e modello Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/mano-viste-e-modello.jpg). Base in `wren/mano/`.
+  - Personaggio montato: testa, mani, abiti separati, superfici 4K, 52 espressioni e scheletro da 98 ossa. [Script](../../tools/blender/wren/corpo/README.md), file in `wren/corpo/lavoro/`. Non è nel gioco.
 
 ## Decisioni e perché
 - Difetti rimandati da Valerio (24/12): balestra davanti al viso, asta che attraversa il corpo, scatto delle armi nuove, sei vestiti col corpo vecchio.
