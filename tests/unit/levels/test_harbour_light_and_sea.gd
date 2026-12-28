@@ -113,3 +113,30 @@ func test_ripples_know_how_far_the_quay_is() -> void:
 func _edge(edges: Image, at: Vector2) -> float:
 	var cell := (at - HarbourSea.EDGE_CORNER) / HarbourSea.EDGE_SIDE * HarbourSea.EDGE_CELLS
 	return edges.get_pixelv(Vector2i(cell.floor())).r
+
+
+func test_what_the_sea_carries_stays_on_the_waves() -> void:
+	var sea: HarbourSea = auto_free(HarbourSea.new())
+	add_child(sea)
+	sea.build(ShaderMaterial.new(), 1)
+	var barrel: Node3D = auto_free(Node3D.new())
+	add_child(barrel)
+	barrel.position = Vector3(OPEN_SEA.x, 9.0, OPEN_SEA.y)
+	sea.carry(barrel, 0.3, 0.1)
+	for i in 6:
+		sea._process(0.9)
+		var top := sea.level + sea.waves_at(OPEN_SEA, sea.time)
+		assert_float(barrel.position.y).is_equal_approx(top + 0.1, 0.001)
+		assert_float(barrel.basis.y.y).is_greater(0.9)
+
+
+func test_short_waves_are_the_same_in_the_game_and_in_the_shader() -> void:
+	var said := FileAccess.get_file_as_string("res://assets/art/shaders/harbour_sea.gdshader")
+	for wave in HarbourSwell.CHOP:
+		assert_str(said).contains("vec3(%s, %s, %.3f)" % [wave.x, wave.y, wave.z])
+
+
+func test_a_thing_afloat_pushes_more_the_faster_it_goes() -> void:
+	assert_float(HarbourSwell.push_of(0.0)).is_greater(0.0)
+	assert_float(HarbourSwell.push_of(-0.2)).is_greater(HarbourSwell.push_of(0.1))
+	assert_float(HarbourSwell.push_of(50.0)).is_less_equal(0.3)

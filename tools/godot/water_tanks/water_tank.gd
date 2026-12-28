@@ -25,6 +25,8 @@ const LOW_WALL := 0.35
 const WALL := 1.0
 const PERSON := 1.8
 const SWELL := 0.22
+## Where the wind blows in all the tanks (x, z).
+const WIND := Vector2(0.94, 0.34)
 const LAMPS: Array[Vector3] = [Vector3(-14.0, 3.4, -6.4), Vector3(-2.0, 3.4, -6.4)]
 
 static var _ripples_a: ImageTexture
@@ -75,14 +77,22 @@ func ride(time: float) -> void:
 	)
 	float_box.position.y = middle + 0.12
 	float_box.basis = Basis(Quaternion(Vector3.UP, Vector3(-lean.x, 1.0, -lean.y).normalized()))
+	var push := HarbourSwell.push_of((height_at(at, time + 0.1) - middle) / 0.1)
+	paint.set_shader_parameter(&"floats", PackedVector4Array([Vector4(at.x, at.y, 0.3, push)]))
+	paint.set_shader_parameter(&"float_count", 1)
 
 
-## Height of the long swell over a point (m); the short waves are not in it, as in the game.
+## Height of the water over a point (m), long swell and short waves.
 func height_at(at: Vector2, time: float) -> float:
 	var cell := Vector2i((at - MAP_CORNER).floor()).clamp(
 		Vector2i.ZERO, Vector2i.ONE * (MAP_SIDE - 1)
 	)
-	return LEVEL + HarbourSwell.height(at, map.get_pixelv(cell), time, LEVEL, SWELL)
+	var here := map.get_pixelv(cell)
+	return (
+		LEVEL
+		+ HarbourSwell.height(at, here, time, LEVEL, SWELL)
+		+ HarbourSwell.chop(at, here, time, LEVEL, WIND)
+	)
 
 
 func _load_map() -> void:
@@ -235,6 +245,7 @@ func _fill(spec: Dictionary) -> void:
 	paint.set_shader_parameter(&"edge_map", _edges)
 	paint.set_shader_parameter(&"edge_corner", MAP_CORNER)
 	paint.set_shader_parameter(&"edge_side", float(MAP_SIDE))
+	paint.set_shader_parameter(&"rain", 0.7 if title == "Pioggia" else 0.0)
 	for each: ShaderMaterial in _greys + [paint]:
 		each.set_shader_parameter(&"sea_map", _chart)
 		each.set_shader_parameter(&"map_corner", MAP_CORNER)

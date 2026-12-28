@@ -39,6 +39,11 @@ uniform float lapping : hint_range(0.0, 2.0) = 1.0;
 // Where feet and other things broke the surface (WaterRippleField): x, z, age (s), strength.
 uniform vec4 ripples[12];
 uniform int ripple_count = 0;
+// Things afloat that rock and push the water away: x, z, radius (m), how hard they push.
+uniform vec4 floats[4];
+uniform int float_count = 0;
+// How hard it rains on the water.
+uniform float rain : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 at_rest;
 varying float lifted;
@@ -96,6 +101,47 @@ vec3 rings_at(vec2 at) {
 	return sum;
 }
 
+vec2 floats_at(vec2 at) {
+	vec2 slope = vec2(0.0);
+	for (int i = 0; i < float_count; i++) {
+		vec2 away = at - floats[i].xy;
+		float far = max(length(away) - floats[i].z, 0.0);
+		if (far < 4.0) {
+			slope += normalize(away + 0.0001) * cos(8.0 * far - 8.86 * water_time) * exp(-far * 0.9) * floats[i].w;
+		}
+	}
+	return slope;
+}
+
+vec3 dice(vec3 of) {
+	vec3 p = fract(of * vec3(0.1031, 0.1030, 0.0973));
+	p += dot(p, p.yxz + 33.33);
+	return fract((p.xxy + p.yxx) * p.zyx);
+}
+
+// Slope of the rings of the drops: three or four thin crests each, gone in less than a second. One
+// drop at a time falls in each square, and its rings end before the sides of it.
+vec2 drops_at(vec2 at) {
+	const float SQUARE = 0.7;
+	vec2 slope = vec2(0.0);
+	for (int i = 0; i < 3; i++) {
+		vec2 spot = at / SQUARE + vec2(0.37, 0.71) * float(i);
+		vec2 square = floor(spot);
+		float beat = water_time * 1.25 + dice(vec3(square, float(i))).x * 7.0;
+		vec3 drop = dice(vec3(square + float(i) * 17.0, floor(beat)));
+		if (drop.z > rain) {
+			continue;
+		}
+		float age = fract(beat);
+		vec2 away = (spot - square - 0.36 - drop.xy * 0.28) * SQUARE;
+		float far = length(away);
+		float band = (far - 0.02 - 0.2 * age) / 0.022;
+		slope += away / max(far, 0.001) * cos(band * 1.9) * exp(-band * band * (band > 0.0 ? 0.5 : 0.09))
+				* (1.0 - age) * (1.0 - age);
+	}
+	return slope;
+}
+
 float edge_at(vec2 at) {
 	return textureLod(edge_map, (at - edge_corner) / edge_side, 0.0).r;
 }
@@ -116,7 +162,7 @@ vec3 lapping_at(vec2 at, vec4 here, float turns) {
 			edge_at(at + vec2(0.0, NEAR)) - edge_at(at - vec2(0.0, NEAR)));
 	out_way /= max(length(out_way), 0.02);
 	// Not every stretch of wall answers alike, nor every wave.
-	float uneven = 0.35 + 1.3 * texture(ripples_b, at * 0.09 + floor(turns) * 0.19).g;
+	float uneven = 0.35 + 1.3 * textureLod(ripples_b, at * 0.09 + floor(turns) * 0.19, 1.0).g;
 	float power = lapping * smoothstep(0.03, 0.5, sea_level - here.a) * clamp(here.g, 0.12, 1.0) * uneven;
 	// The packet leaves the wall when the crest gets there and goes off at half the speed of its waves.
 	float since_short = fract(turns - far / (0.62 * period));
@@ -150,6 +196,7 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 	vec3 p = from + ray * stride * grain;
 	vec2 hidden = vec2(-1.0);
 	float gone = 0.0;
+	float outside = 0.0;
 	for (int i = 0; i < 24; i++) {
 		p += ray * stride;
 		vec4 clip = projection * vec4(p, 1.0);
@@ -157,9 +204,12 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 			break;
 		}
 		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
-		if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+		// What stands past the sides is guessed from the last column of the picture: a wall goes on.
+		vec2 past = max(abs(uv - 0.5) - 0.5, 0.0) / vec2(0.35, 0.3);
+		if (uv.y < 0.0 || max(past.x, past.y) >= 1.0) {
 			break;
 		}
+		uv = clamp(uv, vec2(0.002), vec2(0.998));
 		float behind = scene_z(uv, inv_projection) - p.z;
 		if (behind > 0.0 && behind < stride * 2.0 + 0.4) {
 			vec3 q = p;
@@ -167,12 +217,13 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 			q -= ray * half_step;
 			for (int j = 0; j < 5; j++) {
 				vec4 c = projection * vec4(q, 1.0);
-				uv = c.xy / c.w * 0.5 + 0.5;
+				uv = clamp(c.xy / c.w * 0.5 + 0.5, vec2(0.002), vec2(0.998));
 				half_step *= 0.5;
 				q += ray * (scene_z(uv, inv_projection) > q.z ? -half_step : half_step);
 			}
 			if (abs(scene_z(uv, inv_projection) - q.z) < 0.25 + stride * 0.2) {
 				hidden = uv;
+				outside = max(past.x, past.y);
 				gone = distance(from, q);
 				break;
 			}
@@ -181,6 +232,7 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 			hidden = vec2(-1.0);
 		} else if (hidden.x < 0.0) {
 			hidden = uv;
+			outside = max(past.x, past.y);
 			gone = distance(from, p);
 		}
 		stride *= 1.28;
@@ -188,19 +240,38 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 	if (hidden.x < 0.0) {
 		return vec4(0.0);
 	}
-	vec2 edge = smoothstep(vec2(0.0), vec2(0.07), hidden) * smoothstep(vec2(0.0), vec2(0.07), 1.0 - hidden);
+	float sure = smoothstep(0.0, 0.07, hidden.y) * (1.0 - smoothstep(0.0, 1.0, outside));
 	// The ripples too small to draw smear the picture, the more the farther its thing stands off.
 	float smear = gone / max(gone - from.z, 0.1) * height_px * 0.012;
-	return vec4(textureLod(screen_texture, hidden, clamp(log2(max(smear, 1.0)), 0.0, 4.0)).rgb, edge.x * edge.y);
+	return vec4(textureLod(screen_texture, hidden, clamp(log2(max(smear, 1.0)), 0.0, 4.0)).rgb, sure);
 }
 
-// The net of light that the ripples gather on the bed, seen where the sun reaches it.
+// The net of light that the ripples gather on the bed, seen where the sun reaches it. Every ripple is
+// a lens: close under it the net is fine and sharp, deeper down wide and soft.
 float light_net(vec2 bed, float depth) {
 	vec2 slide = wind_field.xy * water_time * 0.035;
-	float a = texture(lace, bed * 0.23 + slide).r;
-	float b = texture(lace, bed * 0.31 - slide * 0.8 + 0.37).r;
-	float net = pow(min(a, b), 2.2) * 3.2;
-	return net * smoothstep(0.03, 0.5, depth) * exp(-depth * 0.33);
+	float soft = clamp(depth * 0.9, 0.0, 3.5);
+	float fine = min(texture(lace, bed * 0.31 + slide, soft).r, texture(lace, bed * 0.41 - slide * 0.8 + 0.37, soft).r);
+	float wide = min(texture(lace, bed * 0.13 + slide * 0.5, soft).r,
+			texture(lace, bed * 0.17 - slide * 0.4 + 0.61, soft).r);
+	float net = pow(mix(fine, wide, smoothstep(0.4, 2.2, depth)), 2.2) * 3.2;
+	return net * smoothstep(0.03, 0.4, depth) * exp(-depth * 0.4);
+}
+
+// Threads of foam (0-1): the lines where a fine noise turns over, bent by a broad one and drawn out
+// along `flow` by the water that runs back. The noise starts again at every wave: `px` and `py`, how
+// far apart two pixels are, keep that seam from showing as a line.
+float threads_at(vec2 at, vec2 flow, float drawn, vec2 px, vec2 py) {
+	vec2 bent = at + (textureGrad(ripples_a, at * 0.12, px * 0.12, py * 0.12).xy - 0.5) * 1.3
+			+ (textureGrad(ripples_b, at * 0.43, px * 0.43, py * 0.43).xy - 0.5) * 0.4;
+	float sum = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec2 spot = bent + flow * (float(i) - 1.5) * (0.03 + 0.17 * drawn);
+		float broad = abs(textureGrad(ripples_b, spot * 0.37, px * 0.37, py * 0.37).x - 0.5);
+		float thin = abs(textureGrad(ripples_a, spot * 1.31, px * 1.31, py * 1.31).y - 0.5);
+		sum += (1.0 - smoothstep(0.0, 0.07, broad)) * 0.6 + (1.0 - smoothstep(0.0, 0.07, thin)) * 0.4;
+	}
+	return sum * 0.25;
 }
 
 void fragment() {
@@ -239,6 +310,19 @@ void fragment() {
 	vec3 rings = ripple_count > 0 && away < 45.0 ? rings_at(at_rest) : vec3(0.0);
 	slope += rings.xy * 0.55;
 	broad += rings.xy * 0.55;
+	if (float_count > 0) {
+		vec2 pushed = floats_at(at_rest);
+		slope += pushed;
+		broad += pushed;
+	}
+	float drops_seen = 0.0;
+	if (rain > 0.0) {
+		// Past some metres a ring is less than a pixel: there the rain only dulls the mirror.
+		drops_seen = 1.0 - smoothstep(7.0, 16.0, away);
+		vec2 drops = drops_seen > 0.0 ? drops_at(at_rest) * 0.55 * drops_seen : vec2(0.0);
+		slope += drops;
+		broad += drops * 0.6;
+	}
 	vec3 up = normalize(vec3(-slope.x, 1.0, -slope.y));
 	vec3 normal = normalize((VIEW_MATRIX * vec4(up, 0.0)).xyz);
 	// Far waves show only the sides that lean to the eye.
@@ -262,7 +346,7 @@ void fragment() {
 	bed_view.xyz /= bed_view.w;
 	vec3 bed = (INV_VIEW_MATRIX * vec4(bed_view.xyz, 1.0)).xyz;
 	float column = max(world.y - bed.y, 0.0);
-	vec2 bend = (VIEW_MATRIX * vec4(up.x, 0.0, up.z, 0.0)).xy * refraction
+	vec2 bend = (VIEW_MATRIX * vec4(-broad.x, 0.0, -broad.y, 0.0)).xy * refraction
 			* min(column, 1.5) * 6.0 / max(away, 2.0);
 	vec2 under = SCREEN_UV + bend;
 	float under_z = scene_z(under, INV_PROJECTION_MATRIX);
@@ -290,16 +374,29 @@ void fragment() {
 	float front = smoothstep(0.9, 0.99, age);
 	float worn = mix(age, 0.0, front);
 	// It does not break the same all along: thick here, a few threads there.
-	float uneven = texture(ripples_b, at_rest * 0.021 + floor(turns) * 0.37).r * 0.6
-			+ texture(ripples_a, at_rest * 0.075 + floor(turns) * 0.61).g * 0.4;
+	vec2 px = dFdx(at_rest);
+	vec2 py = dFdy(at_rest);
+	float uneven = textureGrad(ripples_b, at_rest * 0.021 + floor(turns) * 0.37, px * 0.021, py * 0.021).r * 0.6
+			+ textureGrad(ripples_a, at_rest * 0.075 + floor(turns) * 0.61, px * 0.075, py * 0.075).g * 0.4;
 	float born = here.b * max(front, exp(-age * 2.6)) * smoothstep(0.38, 0.6, uneven);
-	vec2 dragged = at_rest - normalize(swell_way) * age * 0.7;
-	float cells = texture(lace, dragged * 0.42 + fine * 0.05).r * 0.6 + texture(lace, dragged * 1.15).r * 0.4;
+	// The water that brought it up the beach runs back and draws it out toward the sea.
+	vec2 shoreward = vec2(sea_at(at_rest + vec2(1.5, 0.0)).r - sea_at(at_rest - vec2(1.5, 0.0)).r,
+			sea_at(at_rest + vec2(0.0, 1.5)).r - sea_at(at_rest - vec2(0.0, 1.5)).r);
+	shoreward /= max(length(shoreward), 0.001);
 	float bubbles = texture(ripples_b, at_rest * 1.7).r;
-	float cut = 1.0 - born * (0.72 - worn * 0.3);
-	float foam = smoothstep(cut - 0.1, cut + 0.28, cells + (bubbles - 0.5) * 0.5) * smoothstep(0.03, 0.25, born);
+	float foam = 0.0;
+	float thick = 1.0;
+	if (born > 0.01) {
+		vec2 carried = at_rest - shoreward * (0.9 * sin(age * 3.6) - 0.9 * age);
+		float threads = threads_at(carried, shoreward, worn, px, py);
+		// Fresh it is a lumpy roll, with hardly a hole; then only the threads are left, ever thinner.
+		float lumps = 0.5 + (textureGrad(ripples_a, carried * 0.45, px * 0.45, py * 0.45).r - 0.5) * 1.6 + (bubbles - 0.5) * 1.2;
+		float body = mix(threads, max(lumps, threads), exp(-worn * 24.0));
+		thick = clamp(0.42 + lumps * 0.42, 0.0, 1.0);
+		foam = smoothstep(0.84 - born * 0.6, 1.34 - born * 0.56, body) * smoothstep(0.03, 0.25, born);
+	}
 	// A thin white hem where the sheet of water ends on the sand.
-	float hem = (1.0 - smoothstep(0.004, 0.016, column)) * smoothstep(0.5, 0.75, cells + bubbles * 0.3);
+	float hem = (1.0 - smoothstep(0.004, 0.016, column)) * smoothstep(0.42, 0.62, bubbles * 0.6 + texture(ripples_a, at_rest * 0.31).g * 0.4);
 	// Only on a beach: against a wall or a post it would be a chalk line that never moves.
 	hem *= 1.0 - smoothstep(0.15, 0.4, sea_level - here.a);
 	// White water where a foot went in: bubbles that part and are gone in a second.
@@ -325,9 +422,11 @@ void fragment() {
 	}
 	float clear = 1.0 - foam;
 	// Lit by the sun and the sky: the body of the water and the foam. Sent as it is: bed and mirror.
-	ALBEDO = mix(body_color * (1.0 - veil), foam_color, foam);
+	// Under fresh foam the water is full of air, and milky.
+	float milk = born * 0.22 * (1.0 - foam);
+	ALBEDO = mix(body_color * (1.0 - veil), foam_color * thick, max(foam, milk));
 	EMISSION = (seen * mix(0.35, 1.0, gets_in) * passed * veil * (1.0 - fresnel) + mirror.rgb * mirror.a * fresnel) * clear;
-	ROUGHNESS = mix(mix(0.045, 0.2, smoothstep(8.0, 220.0, away)), 0.9, foam);
+	ROUGHNESS = mix(mix(0.045, 0.2, smoothstep(8.0, 220.0, away)) + rain * 0.16 * (1.0 - drops_seen), 0.9, foam);
 	METALLIC = 0.0;
 	// 0.25 is the mirror of water (0.02). Where something stands in the mirror there is no sky.
 	SPECULAR = 0.25 * (1.0 - mirror.a) * clear;

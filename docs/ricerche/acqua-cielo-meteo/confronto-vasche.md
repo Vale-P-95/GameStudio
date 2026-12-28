@@ -2,20 +2,20 @@
 
 Studio del 28/12/2026, chiesto da Valerio. Acqua del porto di prova di Narrows (`harbour_sea.gdshader`, PR 889) nelle [vasche](../../../tools/godot/water_tanks/README.md), accanto ad acqua vera con la stessa luce. Tavola: [acqua-vasche-2026-12-28.jpg](../../../production/qa/evidence/narrows-porto/acqua-vasche-2026-12-28.jpg).
 
-**Aggiornamento del 28/12/2026:** Valerio ha approvato le correzioni 1, 2, 3, 4, 5 e 7, che ora sono nel mare del porto di prova ([prima e dopo](../../../production/qa/evidence/narrows-porto/acqua-porto-prima-dopo-2026-12-28.jpg)). Sono viste in vasca e nel porto, a mezzogiorno e al tramonto; le altre restano da fare. "Provata" descrive lo studio di partenza.
+**Aggiornamento del 28/12/2026:** Valerio ha approvato le correzioni 1, 2, 3, 4, 5 e 7, e poi le altre: sono tutte nel mare del porto di prova ([prima e dopo](../../../production/qa/evidence/narrows-porto/acqua-porto-prima-dopo-2026-12-28.jpg)). Sono viste nel porto, a mezzogiorno e al tramonto; le colonne dicono che cosa manca ancora. "Provata" descrive lo studio di partenza.
 
 | N. | Che cosa non torna | Dove si vede | Correzione proposta | Provata | Nel porto |
 |---|---|---|---|---|---|
 | 1 | Colore da piscina: turchese, e a 2,4 m il fondo è ancora nitido | tutte, di più mezzogiorno e controluce | `murk` da 0,16 a circa 0,75; `body_color` da (0,01; 0,19; 0,24) a circa (0,10; 0,16; 0,14); valori per terra | sì | fatta; nel porto il grigio verde sembrava spento, quindi (0,075; 0,17; 0,165) |
 | 2 | Il sole e la luna fanno una macchia sola, non una scia di punti | controluce, luna | `ripple_strength` da 0,42 a circa 0,8; increspature che crescono col vento | sì, migliora ma la scia è ancora corta | fatta, con una luce propria: scia lunga e spezzata |
 | 3 | Le onde attraversano pali, blocco e banchina: niente cerchi, risucchio o rimbalzo | coperto | distanza dagli ostacoli in una seconda mappa fine attorno al porto; da lì cerchi, acqua che sale e scende, onda riflessa dal muro | no | fatta (`porto_sponde.bin`): onde che ripartono dalla parete a ogni cresta; manca l'acqua che sale lungo il palo |
-| 4 | Lanterne: chiazza tonda invece di strisce verticali lunghe e spezzate | lanterne, tramonto | riflesso delle luci vicine calcolato nello shader, allungato verso chi guarda | no | fatta e vista in vasca; nel porto le lanterne sono lontane dall'acqua |
-| 5 | Riflessi con bordi a scaletta e schegge; spariscono ai lati dello schermo | tramonto, pali | riflesso filtrato secondo la distanza, stirato in verticale; sonda di riflesso dove lo schermo non basta | no | in parte: riflesso intero e sfumato con la distanza; ai lati dello schermo sparisce ancora |
-| 6 | Schiuma di riva a celle regolari e trattini bianchi isolati | mattino | schiuma che nasce dall'onda, si stira con l'acqua che torna indietro e si consuma; bordo a grana fine | no | da fare |
+| 4 | Lanterne: chiazza tonda invece di strisce verticali lunghe e spezzate | lanterne, tramonto | riflesso delle luci vicine calcolato nello shader, allungato verso chi guarda | no | fatta, vista anche nel porto con una lanterna di prova sull'acqua (quelle vere sono lontane) |
+| 5 | Riflessi con bordi a scaletta e schegge; spariscono ai lati dello schermo | tramonto, pali | riflesso filtrato secondo la distanza, stirato in verticale; sonda di riflesso dove lo schermo non basta | no | fatta: riflesso intero e sfumato con la distanza; fuori dallo schermo la parete prosegue con i colori del bordo, poi sfuma nel cielo |
+| 6 | Schiuma di riva a celle regolari e trattini bianchi isolati | mattino | schiuma che nasce dall'onda, si stira con l'acqua che torna indietro e si consuma; bordo a grana fine | no | fatta: rotolo pieno sul fronte, poi filamenti stirati dall'acqua che torna indietro |
 | 7 | Filo bianco di spessore fisso attorno a pali, muri e gradini | pali, radente | si toglie dai muri; resta una schiuma irregolare solo dove l'onda batte | no | fatta |
-| 8 | Pioggia: nessun effetto sull'acqua | pioggia | cerchi delle gocce nello shader, legati al meteo; superficie più opaca quando piove forte | no | da fare |
-| 9 | Il barile segue solo l'onda lunga e non muove l'acqua | radente | anche le onde corte nel galleggiamento, e un anello con `ripples`, che lo shader ha già per i passi di Wren | no | da fare |
-| 10 | Rete di luce sul fondo uguale a ogni profondità; bordi dentellati degli oggetti sott'acqua | da sopra | maglia più larga e sfocata col fondo; rifrazione più dolce ai bordi | no | da fare |
+| 8 | Pioggia: nessun effetto sull'acqua | pioggia | cerchi delle gocce nello shader, legati al meteo; superficie più opaca quando piove forte | no | fatta; nel porto non piove ancora in nessuna ora, la pioggia si accende da `RainWeather` |
+| 9 | Il barile segue solo l'onda lunga e non muove l'acqua | radente | anche le onde corte nel galleggiamento, e un anello con `ripples`, che lo shader ha già per i passi di Wren | no | fatta: `HarbourSea.carry()`; nel porto non c'è ancora niente che galleggia |
+| 10 | Rete di luce sul fondo uguale a ogni profondità; bordi dentellati degli oggetti sott'acqua | da sopra | maglia più larga e sfocata col fondo; rifrazione più dolce ai bordi | no | fatta |
 
 Ordine consigliato: 1 e 2 subito (tre valori, costo quasi nullo), poi 3, 4 e 5, che si notano di più camminando nel porto, poi 6 e 7, infine 8, 9 e 10.
 

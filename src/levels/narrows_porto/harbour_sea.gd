@@ -23,6 +23,8 @@ const HOLDS_BACK := Vector2(0.1, 1.0)
 const SLOWEST := 0.55
 ## Deeper than this nobody runs (m).
 const TOO_DEEP_TO_RUN := 0.55
+## Things afloat the shader has room for: the size of its array.
+const MAX_FLOATS := 4
 
 @export_file("*.bin") var map_path := "res://src/levels/narrows_porto/data/porto_mare.bin"
 @export_file("*.bin") var edges_path := "res://src/levels/narrows_porto/data/porto_sponde.bin"
@@ -46,6 +48,10 @@ var feet: WadingFeet
 ## Who the water holds back.
 var wader: Player
 
+var _paint: ShaderMaterial
+var _afloat: Array[Node3D] = []
+var _afloat_size: PackedVector2Array = []
+
 
 func _process(delta: float) -> void:
 	time += delta
@@ -57,6 +63,9 @@ func _process(delta: float) -> void:
 	var step := half_size / cells * 2.0
 	water.position.x = snappedf(camera.global_position.x, step)
 	water.position.z = snappedf(camera.global_position.z, step)
+	_rock()
+	var weather := get_node_or_null("../RainWeather") as RainWeather
+	_paint.set_shader_parameter(&"rain", weather.amount if weather != null else 0.0)
 
 
 func _physics_process(_delta: float) -> void:
@@ -85,6 +94,50 @@ func welcome(who: Player) -> void:
 	feet.rings = rings
 	add_child(feet)
 	feet.watch(who)
+
+
+## Lets the water carry `thing`: it rides the waves with its middle `out` over them (m), and pushes
+## them away from `radius` (m) around it.
+func carry(thing: Node3D, radius: float, out := 0.1) -> void:
+	if _afloat.size() >= MAX_FLOATS:
+		push_error("The sea carries no more than %d things" % MAX_FLOATS)
+		return
+	_afloat.append(thing)
+	_afloat_size.append(Vector2(radius, out))
+
+
+func _rock() -> void:
+	if _afloat.is_empty():
+		return
+	var said := PackedVector4Array()
+	for i in _afloat.size():
+		var thing := _afloat[i]
+		var at := Vector2(thing.global_position.x, thing.global_position.z)
+		var side := maxf(_afloat_size[i].x, 0.1)
+		var middle := waves_at(at, time)
+		var lean := Vector2(
+			waves_at(at + Vector2(side, 0.0), time) - waves_at(at - Vector2(side, 0.0), time),
+			waves_at(at + Vector2(0.0, side), time) - waves_at(at - Vector2(0.0, side), time)
+		)
+		var up := Vector3(-lean.x, side * 2.0, -lean.y).normalized()
+		thing.global_position.y = level + middle + _afloat_size[i].y
+		thing.basis = Basis(Quaternion(Vector3.UP, up))
+		var push := HarbourSwell.push_of((waves_at(at, time + 0.1) - middle) / 0.1)
+		said.append(Vector4(at.x, at.y, _afloat_size[i].x, push))
+	said.resize(MAX_FLOATS)
+	_paint.set_shader_parameter(&"floats", said)
+	_paint.set_shader_parameter(&"float_count", _afloat.size())
+
+
+## Height of the waves over the still sea at a moment (m), long and short.
+func waves_at(at: Vector2, moment: float) -> float:
+	var here := sea_at(at)
+	var wind := get_node_or_null("../WindField") as WindField
+	var blows := wind.direction() if wind != null else HarbourSwell.WAY
+	return (
+		HarbourSwell.height(at, here, moment, level, swell)
+		+ HarbourSwell.chop(at, here, moment, level, blows)
+	)
 
 
 ## Height of the water over a spot, swell and all, or NAN where the sand is dry or she is above it.
@@ -137,6 +190,7 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	paint.set_shader_parameter(&"edge_corner", EDGE_CORNER)
 	paint.set_shader_parameter(&"edge_side", EDGE_SIDE)
 	tell(paint)
+	_paint = paint
 	water.material_override = paint
 	add_child(water)
 	rings = WaterRippleField.new()

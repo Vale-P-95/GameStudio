@@ -1184,9 +1184,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Stato:** in uso nel porto grigio di Narrows, nelle vasche si confronta con l'acqua vera.
 - **Problema:** sole, luna e lanterne facevano una macchia tonda; i riflessi erano a schegge; le onde attraversavano pali e muri, con un filo bianco fisso attorno.
 - **Come funziona:** funzione `light()` propria, che vede increspature più fini vicino all'occhio e una luce più larga lontano. Il raggio dei riflessi usa solo le onde ampie, e l'immagine sfuma con la distanza della cosa riflessa. Una seconda mappa (`porto_sponde.bin`, 512 x 512, un quarto di metro) dice quanto è lontana la parete più vicina: da lì ripartono onde corte e una schiuma breve.
+- **Schiuma:** non più celle. Le linee dove un rumore fine cambia segno danno i filamenti; quattro letture lungo il verso della risacca li stirano mentre invecchiano; sul fronte un rotolo pieno. Il rumore riparte a ogni onda, quindi si legge con `textureGrad`, altrimenti si vede una riga sottile sulla giunta.
+- **Pioggia, galleggianti, fondo:** cerchi a griglia (una goccia per casella, tre strati) entro 16 metri, oltre solo superficie più opaca; un oggetto portato con `carry()` sale con le onde e ne manda di sue; la rete di luce si allarga e si sfoca con la profondità.
 - **Come si usa:** `mare.py` rifà anche questa mappa. `lapping` regola le onde contro gli ostacoli (0 le spegne), `ripple_strength` la scia delle luci.
-- **Misurato:** 512 KB in più di memoria video. Millisecondi sul PC **non misurati**: più letture di texture per punto, e calcoli per ogni luce.
-- **Limiti:** la mappa copre 128 metri attorno alla banchina e vale solo per cose ferme; l'acqua non sale lungo i pali; un riflesso che esce dallo schermo sparisce.
+- **Misurato:** 512 KB in più di memoria video. Millisecondi sul PC **non misurati**: più letture di texture per punto, e calcoli per ogni luce. La misura è pronta: `tools/godot/harbour_water_bench.tscn` accende e spegne ogni parte, con Wren in scena.
+- **Limiti:** la mappa copre 128 metri attorno alla banchina e vale solo per cose ferme; l'acqua non sale lungo i pali; fuori dallo schermo il riflesso è indovinato dal bordo dell'immagine; quattro galleggianti al massimo.
 - **Imparato:** un tetto unico alla forza delle scintille brucia di bianco il sole lontano: lì i punti si fondono, e il tetto va abbassato con la distanza. Un colore misurato su un fondo neutro va ricontrollato nella scena vera.
 - **Dove sta:** `assets/art/shaders/harbour_sea.gdshader`, `src/levels/narrows_porto/harbour_sea.gd`, `tools/blender/narrows_porto/mare.py`.
 
