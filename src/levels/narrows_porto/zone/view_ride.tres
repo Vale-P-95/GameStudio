@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CameraView" format=3]
+
+[ext_resource type="Script" path="res://src/data/camera_view.gd" id="1_view"]
+
+[resource]
+script = ExtResource("1_view")
+label = "Montacarichi"
+height = 1.9
+slow_distance = 3.0
+slow_place = 0.3
+slow_fov = 74.0
+fast_distance = 3.0
+fast_place = 0.3
+fast_fov = 74.0

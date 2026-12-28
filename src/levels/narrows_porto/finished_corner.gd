@@ -37,6 +37,10 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 ## From how far (m) a mesh called FAR takes the place of the near one, by the name of the near one.
 ## Woven baskets and rows of slates get finer than a pixel, and shimmer at every step.
 @export var far_from: Dictionary[String, float] = {}
+## The far meshes are made of the same pieces with their edges square: they throw the shadow too,
+## near and far, in place of the near ones. A plain body called SHADOW, `_` and the name of the
+## near mesh does it instead where there is one.
+@export var far_shadows := false
 @export_group("Bounced light")
 ## The sun of the level: what it throws on the paving comes back up under the roof.
 @export var sun: DirectionalLight3D
@@ -170,6 +174,11 @@ func _split_by_distance(built: Node) -> void:
 		var near := built.find_child(title, true, false) as GeometryInstance3D
 		var far := built.find_child(FAR + title, true, false) as GeometryInstance3D
 		near.visibility_range_end = far_from[title]
+		if far_shadows and built.find_child(SHADOW + "_" + title, true, false) == null:
+			var shadow := far.duplicate() as GeometryInstance3D
+			shadow.name = SHADOW + "_" + title
+			shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			far.add_sibling(shadow)
 		far.visibility_range_begin = far_from[title] - FAR_OVERLAP
 
 

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/narrows_porto.tscn" id="1_harbour"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/narrows_zone.gd" id="2_zone"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/view_ride.tres" id="3_ride"]
+
+[node name="NarrowsZone" instance=ExtResource("1_harbour")]
+script = ExtResource("2_zone")
+ride_view = ExtResource("3_ride")
+
+[node name="Sea" parent="." index="13"]
+map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
+edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"

@@ -17,14 +17,14 @@ const NARROW_FADE := 1.8
 ## Metres from the point the camera hangs from.
 @export_range(1.0, 8.0) var slow_distance := 3.6
 ## Where Wren is in the width of the picture: 0 the left edge, 0.5 the middle.
-@export_range(0.2, 0.5) var slow_place := 0.4
+@export_range(0.2, 0.65) var slow_place := 0.4
 ## Vertical field of view (degrees).
 @export_range(40.0, 90.0) var slow_fov := 53.0
 @export_group("Fast", "fast_")
 ## The same at this speed or more.
 @export_range(0.0, 8.0) var fast_speed := 5.0
 @export_range(1.0, 8.0) var fast_distance := 3.6
-@export_range(0.2, 0.5) var fast_place := 0.4
+@export_range(0.2, 0.65) var fast_place := 0.4
 @export_range(40.0, 90.0) var fast_fov := 53.0
 @export_group("Narrow", "narrow_")
 ## With less room than this between what is on her left and on her right (m) the camera stays

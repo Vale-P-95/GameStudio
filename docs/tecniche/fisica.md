@@ -77,3 +77,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** metodo di Jakobsen, letto solo in riassunto.
 - **Come funziona:** la corda è una fila di 16-24 punti; a ogni passo si rimettono alla distanza giusta, tre o quattro volte.
 - **Limiti:** le corde del gioco di oggi ondeggiano soltanto ([scheda](vento.md#pezzi-del-kit-che-ondeggiano-per-scatole)).
+
+### Gru a ruota mossa da una manovella
+- **Che cosa fa:** Wren, in piedi accanto alla ruota, gira la manovella a due mani e alza o cala il carico; spinge il timone e gira tutta la gru dalla riva alla banchina.
+- **Stato:** nel porto di prova.
+- **Come funziona:** la manovella muove un pignone di 24 denti che ingrana sui 96 pioli della ruota grande: quattro giri di mano, un giro di ruota, e il tamburo da 19 cm avvolge la fune. Un nottolino su dodici denti regge il carico quando lascia la presa. Il gioco ha un numero solo, la fune fuori; tutto il resto ruota di conseguenza. Il corpo di Wren segue l'angolo della manovella, non il tempo, e le mani sono portate sull'impugnatura da due braccia calcolate (`HaftCarry`, posa `WORK`).
+- **Come si usa:** nodo `HarbourCrane`. Tasto interagisci per afferrare e per lasciare, avanti alza, indietro cala. Per un'altra macchina: `player.work.start()`, poi `player.work.hold(...)` a ogni passo con il punto e il verso della barra.
+- **Dove sta:** [codice](../../src/levels/narrows_porto/harbour_crane.gd), [Wren al lavoro](../../src/gameplay/player/player_work.gd), [modello](../../tools/blender/narrows_porto/gru_ruota.py), prova `tests/integration/levels/test_narrows_crane.gd`. PR 910.
+- **Costo:** sei pezzi che si muovono, nessuna simulazione. Millisecondi da misurare sul PC.
+- **Limiti:** le braccia arrivano a 45 cm dalla spalla: manovella da 25 cm di raggio e corpo girato di 30 gradi a sinistra, altrimenti la destra si stacca a metà giro. Il peso del carico non rallenta ancora la mano. Al timone manca il gesto delle mani.
+- **Provato e scartato:** ruota mossa camminandoci dentro (Valerio, 28/12: «mica sono un criceto»): entrata scomoda, camera chiusa fra i raggi. La ruota resta come moltiplica, chiusa.
+- **Fonte:** gru a ruota medievali da porto; ingranaggio a pioli dei mulini; meccanica nostra.
+- **Immagine:** [gru a manovella](../../production/qa/evidence/narrows-porto/gru-manovella-2026-12-28.jpg)
+

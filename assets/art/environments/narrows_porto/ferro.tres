@@ -1,9 +1,17 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ORMMaterial3D" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/ferro_colore.webp" id="1_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/ferro_normali.webp" id="2_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/ferro_orm.webp" id="3_orm"]
 
 [resource]
 resource_name = "ferro"
 vertex_color_use_as_albedo = true
-metallic = 0.55
-roughness = 0.55
+albedo_texture = ExtResource("1_colore")
+orm_texture = ExtResource("3_orm")
+normal_enabled = true
+normal_texture = ExtResource("2_normali")
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+texture_filter = 5
 cull_mode = 2

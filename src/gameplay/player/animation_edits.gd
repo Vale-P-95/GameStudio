@@ -3,6 +3,10 @@ extends RefCounted
 
 ## Its last pose is 9 cm higher than the first: Wren dropped by as much at every turn.
 const OPEN_LOOP := &"Climb"
+## Both hands on a crank, two turns to a loop, the feet still. Taken from the work clips of the
+## villagers by tools/godot/estrai_manovella.gd.
+const CRANK := preload("res://src/resources/player/turn_crank.res")
+const CRANK_TURNS := 2.0
 
 
 ## The `spans` of `source` (start and end in seconds) one after the other,
@@ -191,3 +195,24 @@ static func close_loop(clip: Animation) -> void:
 				var turn: Quaternion = clip.track_get_key_value(track, key)
 				var closed := turn * Quaternion.IDENTITY.slerp(gap, part)
 				clip.track_set_key_value(track, key, closed.normalized())
+
+
+## The clip of the crank stands where the crank is: `crank_time` goes to its "at" at every tick.
+static func crank_tree(target: AnimationPlayer) -> AnimationNodeBlendTree:
+	if not target.has_animation_library(&"work"):
+		var library := AnimationLibrary.new()
+		library.add_animation(&"Turn_Crank", CRANK)
+		target.add_animation_library(&"work", library)
+	var clip := AnimationNodeAnimation.new()
+	clip.animation = &"work/Turn_Crank"
+	var turning := AnimationNodeBlendTree.new()
+	turning.add_node(&"clip", clip)
+	turning.add_node(&"at", AnimationNodeTimeSeek.new())
+	turning.connect_node(&"at", 0, &"clip")
+	turning.connect_node(&"output", 0, &"at")
+	return turning
+
+
+## Second of the clip with the crank at `angle` (rad).
+static func crank_time(angle: float) -> float:
+	return fposmod(angle / TAU, CRANK_TURNS) / CRANK_TURNS * CRANK.length

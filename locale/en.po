@@ -2846,6 +2846,9 @@ msgstr "The fire by the warm spring"
 msgid "UI.TRAVEL.REFUGE.FLOE_BEACON"
 msgstr "The beacon shelter"
 
+msgid "UI.NARROWS.CRANE"
+msgstr "Take the crane crank [{key}]"
+
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Pull the bridge lever [{key}]"
 
