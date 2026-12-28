@@ -3,7 +3,7 @@
   "nome": "porto",
   "titolo": "Porto intero, voce per voce",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
+  "commit": "8ba45038a",
   "comando": [
    "{godot}",
    "--path",
@@ -15,7 +15,7 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 25,
+  "minuti": 45,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -27,7 +27,7 @@
   "nome": "stanze",
   "titolo": "Stanze del porto, voce per voce e FSR 2",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
+  "commit": "8ba45038a",
   "comando": [
    "{godot}",
    "--path",
@@ -42,7 +42,7 @@
    "casa,rimessa,loggia,locanda",
    "voci"
   ],
-  "minuti": 50,
+  "minuti": 70,
   "attesi": [
    "misure.md",
    "misure.json"
@@ -54,7 +54,7 @@
   "nome": "riva",
   "titolo": "Rocce e piante del porto, gruppo per gruppo",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
+  "commit": "8ba45038a",
   "comando": [
    "{godot}",
    "--path",
@@ -68,7 +68,7 @@
    "2560x1440",
    "riva"
   ],
-  "minuti": 25,
+  "minuti": 30,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -80,7 +80,7 @@
   "nome": "meteo",
   "titolo": "Cielo e meteo del porto",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
+  "commit": "8ba45038a",
   "comando": [
    "{godot}",
    "--path",
@@ -93,7 +93,7 @@
    "{uscita}",
    "--size=2560x1440"
   ],
-  "minuti": 20,
+  "minuti": 30,
   "attesi": [
    "harbour_sky_bench.json"
   ],
@@ -104,7 +104,7 @@
   "nome": "wren",
   "titolo": "Wren da vicino",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
+  "commit": "8ba45038a",
   "comando": [
    "{godot}",
    "--path",
@@ -116,12 +116,198 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 20,
+  "minuti": 30,
   "attesi": [
    "wren_costi.md",
    "wren_costi.json"
   ],
   "pagina": "wren_costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "wren-porto",
+  "titolo": "Wren definitivo nei punti peggiori",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "8ba45038a",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "insieme",
+   "definitivo",
+   "punti={uscita}/../porto/costi.json"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "porto-fhd",
+  "titolo": "Porto intero in Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "8ba45038a",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "insieme",
+   "punti={uscita}/../porto/costi.json"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "stanze-fhd",
+  "titolo": "Stanze del porto in Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "8ba45038a",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/narrows_rooms_bench.tscn",
+   "--",
+   "{uscita}",
+   "20",
+   "casa,rimessa,loggia,locanda",
+   "1920x1080"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "misure.md",
+   "misure.json"
+  ],
+  "pagina": "misure.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "riva-fhd",
+  "titolo": "Rocce e piante in Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "8ba45038a",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "riva",
+   "insieme"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "meteo-fhd",
+  "titolo": "Cielo e meteo in Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "8ba45038a",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_sky/harbour_sky_bench.tscn",
+   "--",
+   "{uscita}",
+   "--size=1920x1080"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "harbour_sky_bench.json"
+  ],
+  "pagina": "harbour_sky_bench.json",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "wren-fhd",
+  "titolo": "Wren da vicino in Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "8ba45038a",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/wren_closeup_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "wren_costi.md",
+   "wren_costi.json"
+  ],
+  "pagina": "wren_costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "wren-porto-fhd",
+  "titolo": "Wren definitivo nei punti peggiori, Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "8ba45038a",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "insieme",
+   "definitivo",
+   "punti={uscita}/../porto/costi.json"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
   "spazio_gb": 0.1
  },
  {
@@ -159,136 +345,6 @@
    "confronto.md"
   ],
   "pagina": "confronto.md",
-  "spazio_gb": 0.1
- },
- {
-  "nome": "porto-fhd",
-  "titolo": "Porto intero in Full HD",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
-  "comando": [
-   "{godot}",
-   "--path",
-   "{copia}",
-   "--rendering-method",
-   "forward_plus",
-   "--disable-vsync",
-   "res://tools/godot/harbour_cost.tscn",
-   "--",
-   "{uscita}",
-   "1920x1080",
-   "insieme",
-   "punti={uscita}/../porto/costi.json"
-  ],
-  "minuti": 15,
-  "attesi": [
-   "costi.md",
-   "costi.json"
-  ],
-  "pagina": "costi.md",
-  "spazio_gb": 0.1
- },
- {
-  "nome": "stanze-fhd",
-  "titolo": "Stanze del porto in Full HD",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
-  "comando": [
-   "{godot}",
-   "--path",
-   "{copia}",
-   "--rendering-method",
-   "forward_plus",
-   "--disable-vsync",
-   "res://tools/godot/narrows_rooms_bench.tscn",
-   "--",
-   "{uscita}",
-   "20",
-   "casa,rimessa,loggia,locanda",
-   "1920x1080"
-  ],
-  "minuti": 30,
-  "attesi": [
-   "misure.md",
-   "misure.json"
-  ],
-  "pagina": "misure.md",
-  "spazio_gb": 0.1
- },
- {
-  "nome": "riva-fhd",
-  "titolo": "Rocce e piante in Full HD",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
-  "comando": [
-   "{godot}",
-   "--path",
-   "{copia}",
-   "--rendering-method",
-   "forward_plus",
-   "--disable-vsync",
-   "res://tools/godot/harbour_cost.tscn",
-   "--",
-   "{uscita}",
-   "1920x1080",
-   "riva",
-   "insieme"
-  ],
-  "minuti": 15,
-  "attesi": [
-   "costi.md",
-   "costi.json"
-  ],
-  "pagina": "costi.md",
-  "spazio_gb": 0.1
- },
- {
-  "nome": "meteo-fhd",
-  "titolo": "Cielo e meteo in Full HD",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
-  "comando": [
-   "{godot}",
-   "--path",
-   "{copia}",
-   "--rendering-method",
-   "forward_plus",
-   "--disable-vsync",
-   "res://tools/godot/harbour_sky/harbour_sky_bench.tscn",
-   "--",
-   "{uscita}",
-   "--size=1920x1080"
-  ],
-  "minuti": 20,
-  "attesi": [
-   "harbour_sky_bench.json"
-  ],
-  "pagina": "harbour_sky_bench.json",
-  "spazio_gb": 0.1
- },
- {
-  "nome": "wren-fhd",
-  "titolo": "Wren da vicino in Full HD",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "b877c0796",
-  "comando": [
-   "{godot}",
-   "--path",
-   "{copia}",
-   "--rendering-method",
-   "forward_plus",
-   "--disable-vsync",
-   "res://tools/godot/wren_closeup_cost.tscn",
-   "--",
-   "{uscita}",
-   "1920x1080"
-  ],
-  "minuti": 20,
-  "attesi": [
-   "wren_costi.md",
-   "wren_costi.json"
-  ],
-  "pagina": "wren_costi.md",
   "spazio_gb": 0.1
  }
 ]
