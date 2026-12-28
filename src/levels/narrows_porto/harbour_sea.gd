@@ -47,6 +47,7 @@ var time := 0.0
 var map: Image
 var chart: ImageTexture
 var lace: ImageTexture
+var bumps: Texture2D
 var water: MeshInstance3D
 var rings: WaterRippleField
 var splash: WaterSplash
@@ -187,6 +188,7 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	map = read_map(map_path)
 	chart = ImageTexture.create_from_image(map)
 	lace = lace_texture(512)
+	bumps = StorybookAtmosphere.noise_texture(512, 7.0, 4, 21, true)
 	_lay_bed(sand, layer)
 	water = MeshInstance3D.new()
 	water.name = "Water"
@@ -198,9 +200,7 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var paint := ShaderMaterial.new()
 	paint.shader = SEA
-	paint.set_shader_parameter(
-		&"ripples_a", StorybookAtmosphere.noise_texture(512, 7.0, 4, 21, true)
-	)
+	paint.set_shader_parameter(&"ripples_a", bumps)
 	paint.set_shader_parameter(
 		&"ripples_b", StorybookAtmosphere.noise_texture(512, 11.0, 3, 37, true)
 	)
@@ -233,6 +233,7 @@ func tell(paint: ShaderMaterial) -> void:
 	paint.set_shader_parameter(&"sea_level", level)
 	paint.set_shader_parameter(&"swell", swell)
 	paint.set_shader_parameter(&"shore_lace", lace)
+	paint.set_shader_parameter(&"shore_grain", bumps)
 
 
 ## Lays a coat of water, wet by the waves and drying after them, over the finished stone and wood

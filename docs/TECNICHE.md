@@ -1201,9 +1201,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Muri, pali, scogli:** stessa funzione, con uno schizzo diverso per ogni onda sopra la cresta. Sui pezzi già finiti si stende una mano d'acqua trasparente (`material_overlay`) che scurisce e luccica senza toccare i loro materiali: la mette `HarbourSea.wet()`, solo su ciò che l'acqua raggiunge.
 - **Risalita e rimbalzo:** la risalita sulla spiaggia è passata da 6 a 13 cm di altezza, cioè 2-3 metri di sabbia. Contro un muro l'onda cresce fino al 60 per cento, perché quella che arriva e quella che torna si sommano: è scritto nella mappa da `mare.py` e non costa nulla mentre si gioca. Rallentare e alzarsi sul basso fondale c'era già, dalla stessa mappa.
 - **Come si usa:** `drying` (secondi in alto e in basso), `spray_up` (schizzo sui muri), `RISALITA` e `RIMBALZO` in `mare.py`.
-- **Misurato:** nessuna memoria in più. Millisecondi sul PC **non misurati**: il caso `senza_bagnato` di `tools/godot/harbour_water_bench.tscn` li dirà.
+- **Misurato:** nessuna memoria in più. Millisecondi sul PC **non misurati**: `python tools/godot/harbour_water_bench.py GODOT CARTELLA` misura prima e dopo, con il caso `senza_bagnato`, e filma Wren che attraversa l'acqua.
 - **Limiti:** vale solo per onde da formula; la pioggia e gli spruzzi di Wren non bagnano la sabbia; Wren esce dall'acqua asciutta.
-- **Imparato:** le celle regolari della schiuma sembrano una rete da vicino: servono bolle larghe una mano, con altre più fini in mezzo, e chiazze. Un velo lucido su un muro in ombra riflette il cielo del tramonto e lo fa sembrare acceso: sui muri il lucido va quasi tolto.
+- **Imparato:** un rumore a celle lascia sempre una rete, anche piegato e mescolato: la schiuma sulla sabbia usa invece un rumore morbido, con fili dove attraversa la metà e grumi dove sale, e sparisce a chiazze. Un velo lucido su un muro in ombra riflette il cielo del tramonto e lo fa sembrare acceso: sui muri il lucido va quasi tolto.
 - **Dove sta:** `assets/art/shaders/harbour_shore.gdshaderinc`, `assets/art/shaders/harbour_wet_coat.gdshader`, `src/levels/narrows_porto/greybox.gdshader`.
 
 ### Sole con il suo vero percorso

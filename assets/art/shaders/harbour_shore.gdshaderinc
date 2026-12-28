@@ -5,6 +5,8 @@
 
 // Cells with bright walls, as in the sea: the foam left on the sand. Black: no foam.
 uniform sampler2D shore_lace : filter_linear_mipmap, repeat_enable, hint_default_black;
+// Soft bumps (the ripples of the sea): its threads.
+uniform sampler2D shore_grain : filter_linear_mipmap, repeat_enable, hint_default_black;
 // Seconds to dry again where the wave only just got to, and where it stood the longest: 0 and nothing
 // gets wet.
 uniform vec2 drying = vec2(4.0, 17.0);
@@ -84,13 +86,21 @@ vec3 shore_at(vec3 at, vec2 skin, float up) {
 		// The foam stays where the wave turned back, and breaks up from the inside.
 		float hem = 1.0 - smoothstep(0.0, 1.5, reached);
 		float worn = age * 0.42 + (1.0 - hem) * 0.55;
-		// Bubbles a hand wide with finer ones between them, in patches: even cells look like a net.
-		vec2 torn = skin + (vec2(shore_noise(skin * 3.3), shore_noise(skin * 3.3 + 40.0)) - 0.5) * 0.3;
-		float bubbles = textureGrad(shore_lace, torn * 1.9 + wave * 0.37, px * 1.9, py * 1.9).r * 0.5
-				+ textureGrad(shore_lace, torn.yx * 4.7 - wave * 0.21, px.yx * 4.7, py.yx * 4.7).r * 0.5;
-		float patches = shore_noise(skin * 0.9 + wave * 5.0) * 0.55 + shore_noise(skin * 2.7 - wave * 3.0) * 0.45;
-		bubbles += (patches - 0.5) * 0.75;
-		float froth = smoothstep(0.3 + worn * 0.4, 0.75 + worn * 0.4, bubbles) * (1.0 - smoothstep(0.45, 1.0, worn));
+		// Clots that thin out into threads, never cells: a thread runs where a soft noise crosses its
+		// middle, and the noise is bent first by another, so that no two are alike.
+		vec2 away = vec2(wave * 0.37, wave * 0.61);
+		vec2 bent = skin + (textureGrad(shore_grain, skin * 0.21 + away, px * 0.21, py * 0.21).xy - 0.5) * 1.1;
+		vec2 broad = textureGrad(shore_grain, bent * 0.34 + away, px * 0.34, py * 0.34).xy * 2.6 - 1.3;
+		vec2 fine = textureGrad(shore_grain, bent.yx * 0.93 - away, px.yx * 0.93, py.yx * 0.93).xy * 2.6 - 1.3;
+		float threads = max(1.0 - smoothstep(0.0, 0.05, abs(broad.x + fine.y * 0.3)),
+				(1.0 - smoothstep(0.0, 0.055, abs(fine.x + broad.y * 0.4))) * 0.75);
+		float clots = smoothstep(0.0, 0.16, broad.y + fine.x * 0.8 + 0.1 - worn * 0.6);
+		// Whole patches go before others, and tiny bubbles eat into what is left.
+		float patches = shore_noise(skin * 0.8 + wave * 5.0) * 0.6 + shore_noise(skin * 2.9 - wave * 3.0) * 0.4;
+		float alive = smoothstep(worn, worn + 0.16, patches + fine.y * 0.35 + 0.06);
+		float strung = smoothstep(worn * 0.8, worn * 0.8 + 0.2, patches + fine.y * 0.2 + 0.14);
+		float eaten = 0.55 + 0.45 * smoothstep(0.12, 0.5, textureGrad(shore_lace, bent * 5.3, px * 5.3, py * 5.3).r + 0.2 - worn * 0.3);
+		float froth = max(clots * alive, threads * 0.8 * strung) * eaten * (1.0 - smoothstep(0.45, 1.0, worn));
 		left.z = max(left.z, froth * smoothstep(0.0, 0.25, reached) * (1.0 - wall));
 	}
 	return covered ? vec3(1.0, 1.0 - 0.75 * wall, 0.0) : left;
