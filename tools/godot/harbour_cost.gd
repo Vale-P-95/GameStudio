@@ -101,9 +101,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var args := OS.get_cmdline_user_args()
 	_folder = args[0] if args.size() > 0 else "user://harbour_cost"
-	_lights.assign(NarrowsPorto.LIGHTS.filter(func(light: String) -> bool: return args.has(light)))
-	if _lights.is_empty():
-		_lights.assign(NarrowsPorto.LIGHTS)
+	var every := NarrowsPorto.LIGHTS.keys()
+	var asked := every.filter(func(light: String) -> bool: return args.has(light))
+	_lights.assign(every if asked.is_empty() else asked)
 	var size := FULL_SIZE
 	if args.size() > 1:
 		var sides := args[1].split("x")
