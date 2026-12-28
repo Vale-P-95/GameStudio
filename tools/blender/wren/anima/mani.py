@@ -12,7 +12,9 @@ from mathutils import Matrix, Quaternion, Vector
 
 GIUNTE = "/tmp/wren-corpo/giunte_mani.json"
 # piega di ogni falange in gradi, indice > mignolo: a riposo la mano si chiude a cascata
-RIPOSO = {"f_index": (9, 24, 10), "f_middle": (14, 30, 13), "f_ring": (19, 34, 15), "f_pinky": (22, 36, 16)}
+RIPOSO = {"f_index": (10, 31, 14), "f_middle": (18, 39, 19), "f_ring": (24, 43, 22), "f_pinky": (23, 39, 19)}
+ACCOSTA = {"f_index": 0.72, "f_middle": 0.9, "f_ring": 0.88, "f_pinky": 0.6}  # 1 = dita unite
+PIU_CHIUSA = {"L": 1.06, "R": 0.94}  # le due mani non sono mai uguali
 PUGNO = {"f_index": (68, 88, 48), "f_middle": (72, 92, 52), "f_ring": (75, 92, 52), "f_pinky": (76, 88, 50)}
 POLLICE = {"accosta": 34.0, "piega": (12.0, 16.0)}
 
@@ -55,9 +57,9 @@ class Mani:
             asse = verso(np.cross(w, self.palmo[q]))
             accosta = Vector(w).rotation_difference(Vector(medio))
             for i in range(3):
-                g = RIPOSO[nome][i] * (1 - chiude) + PUGNO[nome][i] * chiude + ritardo * (0.5, 0.35, 0.15)[i]
+                g = RIPOSO[nome][i] * PIU_CHIUSA[q] * (1 - chiude) + PUGNO[nome][i] * chiude + ritardo * (0.5, 0.35, 0.15)[i]
                 ruota(ob, f"DEF-{nome}.0{i + 1}.{q}", Vector(asse), g)
-            ruota(ob, f"DEF-{nome}.01.{q}", accosta.axis, math.degrees(accosta.angle) * 0.9)
+            ruota(ob, f"DEF-{nome}.01.{q}", accosta.axis, math.degrees(accosta.angle) * ACCOSTA[nome])
         # il pollice si accosta al fianco dell'indice, davanti al palmo
         p = d["thumb"]
         w = verso(p[3] - p[0])

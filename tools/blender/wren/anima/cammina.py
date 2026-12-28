@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import bvh  # noqa: E402
 import mani as M  # noqa: E402
 import scheletro as S  # noqa: E402
+import tocca_corpo  # noqa: E402
 from mani import giro_su_osso, ruota_su  # noqa: E402
 
 CMU = 0.05644  # metri per unita' nei BVH della raccolta CMU
@@ -56,6 +57,7 @@ REGOLE = {
     "raccordo": 12,  # fotogrammi in cui il tallone comincia ad alzarsi
     "stacco": -52.0,  # inclinazione del piede quando lascia il terreno
     "chiude_dita": 0.0,
+    "dentro_braccia": 1.0,  # quanto resta del movimento degli avambracci verso il mezzo del corpo
     "pareggia": 0.4,  # 1 = passo destro e sinistro identici
     "lembi": 1.0,  # quanto l'aria e il passo muovono la giacca
 }
@@ -86,7 +88,7 @@ CORSA = REGOLE | {
     "lembi": 1.3,
 }
 # Corsa di gioco: 6 m/s da una cattura gia' veloce (4,85), con falcata piu' lunga dell'8% e ritmo piu' svelto del 12%.
-VELOCE = CORSA | {"falcata": 1.08, "ritmo": 0.88, "stacco": -38.0, "cede": 0.06, "braccia": 0.95, "gomito": 0.88}
+VELOCE = CORSA | {"dentro_braccia": 0.45, "falcata": 1.08, "ritmo": 0.88, "stacco": -38.0, "cede": 0.06, "braccia": 0.95, "gomito": 0.88}
 ANDATURE = {"cammina": REGOLE, "trotta": CORSA, "corre": VELOCE}
 
 
@@ -473,8 +475,11 @@ def accorcia_volo(piedi, anche, massimo):
         cav -= (d / lontana[:, None]) * (tira * porta)[:, None]
 
 
-def anima(ob, c, regole, forma):
-    """Calcola il ciclo e lo restituisce come elenco di pose da applicare."""
+def anima(ob, c, regole, forma, scosta=None):
+    """Calcola il ciclo e lo restituisce come elenco di pose da applicare.
+
+    scosta: per lato, vettori di rotazione che allontanano il braccio dal corpo (tocca_corpo.py).
+    """
     n = c["n"]
     P = Posa(ob)
     piedi = {q: piede(q, c, forma[q], regole) for q in "LR"}
@@ -531,6 +536,11 @@ def anima(ob, c, regole, forma):
             # braccio e avambraccio: direzioni della cattura, gomito mai teso
             apri = giro("Y", -s * regole["apri_braccia"])
             u, f = apri @ c["braccio" + q][k], apri @ c["avambraccio" + q][k]
+            if regole["dentro_braccia"] < 1:  # la mano va verso il mezzo del corpo, ma non lo attraversa
+                petto = da_vettore(np.array([0, 0, 1]) * c["r_petto"][k][2])
+                f = petto.T @ f
+                f[0] *= regole["dentro_braccia"] if f[0] * s < 0 else 1
+                f = verso(petto @ f)
             norma = np.cross(u, f)
             ang = math.degrees(math.atan2(np.linalg.norm(norma), np.dot(u, f)))  # correndo il gomito passa i 90
             norma = verso(norma + np.array([-1, 0, 0]) * 0.25)
@@ -538,6 +548,9 @@ def anima(ob, c, regole, forma):
             u = verso(u)
             norma = verso(norma - np.dot(norma, u) * u)
             f = np.array(Matrix.Rotation(math.radians(piega), 3, Vector(norma))) @ u
+            if scosta:
+                via = da_vettore(scosta[q][k])
+                u, f, norma = via @ u, via @ f, via @ norma
             u0 = P.coda[f"DEF-upper_arm.{q}"] - P.testa[f"DEF-upper_arm.{q}"]
             f0 = P.coda[f"DEF-forearm.{q}"] - P.testa[f"DEF-forearm.{q}"]
             n0 = np.cross(u0, f0)
@@ -777,5 +790,16 @@ if __name__ == "__main__":
           % (ciclo["durata"], ciclo["velocita"], ciclo["passo"], misure["quota"]))
     print("giro della mano sull'avambraccio:", {q: [round(f(misure["giro" + q])) for f in (min, max)] for q in "LR"})
     azione = scrivi(ob, ciclo, P, pose, nome)
+    corpo, scosta = tocca_corpo.Corpo(), {q: np.zeros((ciclo["n"], 3)) for q in "LR"}
+    for _ in range(6):  # le braccia si scostano finche' sfiorano i vestiti senza entrarci
+        spinte, peggio = corpo.spinte(ciclo["n"], True)
+        print("mani e avambracci nel corpo, mm:", round(1000 * peggio))
+        if peggio < 0.005:
+            break
+        scosta = {q: scosta[q] + spinte[q] for q in "LR"}
+        P, pose, piedi, misure = anima(ob, ciclo, regole, forma_scarpone(ob), scosta)
+        bpy.data.actions.remove(azione)
+        azione = scrivi(ob, ciclo, P, pose, nome)
+    print("braccia scostate al massimo di gradi:", {q: round(math.degrees(np.linalg.norm(scosta[q], axis=1).max())) for q in "LR"})
     azione["velocita"] = ciclo["velocita"]
     bpy.ops.wm.save_as_mainfile(filepath=uscita, compress=True)

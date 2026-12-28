@@ -68,9 +68,9 @@ func _ready() -> void:
 	_spada = (load("res://anim/spada.glb") as PackedScene).instantiate()
 	_testa.add_child(_spada)
 	_scritta = Label.new()
-	_scritta.position = Vector2(48, 36)
-	_scritta.add_theme_font_size_override("font_size", 34)
-	_scritta.add_theme_constant_override("outline_size", 8)
+	_scritta.position = Vector2(64, 48)
+	_scritta.add_theme_font_size_override("font_size", 45)
+	_scritta.add_theme_constant_override("outline_size", 11)
 	_scritta.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
 	var piano2d := CanvasLayer.new()
 	add_child(piano2d)
@@ -103,6 +103,7 @@ func _durata(r: Array) -> float:
 ## Un filmato nero o tutto di un colore vuol dire che il disegno non funziona.
 func _guarda() -> void:
 	var im := get_viewport().get_texture().get_image()
+	print("misura %dx%d" % [im.get_width(), im.get_height()])
 	im.resize(32, 18, Image.INTERPOLATE_BILINEAR)
 	var chiari: Array[float] = []
 	for y in 18:

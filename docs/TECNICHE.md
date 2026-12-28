@@ -1597,7 +1597,7 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
 ### Salti, capriole e colpi da movimento catturato
 - **Origine:** pratica comune, script nostro
-- **Stato:** in prova, in attesa del parere di Valerio
+- **Stato:** in prova. Primo parere di Valerio (28/12): buona base, da rifare i due colpi, l'atterraggio e le braccia della corsa
 - **Problema:** una mossa singola non si ripete, si stacca da terra, tocca il suolo con tutto il corpo e porta una spada che l'attore non aveva.
 - **Come funziona:** una scheda JSON per mossa dice cattura, tempi, appoggi, passi e piano del colpo; `azione.py` fa il resto.
   - Tempi: il caricamento rallenta e il colpo accelera, senza toccare le pose.
@@ -1605,15 +1605,24 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
   - Spada: la mano destra decide la lama, la sinistra arriva al manico con due ossa. Il polso resta indietro nel caricamento (circa 110° fra lama e avambraccio) e frusta fino a 35° all'impatto.
   - Lama e corpo: testa, collo, spalle e schiena sono capsule. Se la lama ci entra, si sposta la mano quanto basta e la correzione si distribuisce sui fotogrammi vicini; nel caricamento una posa di guardia tiene i gomiti naturali.
   - Ginocchio: a gamba tesa lo guida la punta del piede, perché lì la cattura è solo rumore.
-- **Misurato:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
-- **Scartate:** 02_08 per il colpo leggero (a una mano, la lama non segue un piano); 80_71 senza specchiarla (caricava dal lato sbagliato).
-- **Dove sta:** `tools/blender/wren/anima/azione.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`.
+  - Mani e avambracci fuori dal corpo: `tocca_corpo.py` lancia raggi dall'asse del corpo verso fuori, misura di quanto pelle e vestiti sporgono oltre la mano e allarga il braccio dalla spalla, con la spinta distribuita sui fotogrammi vicini. Il punto più vicino sulla superficie non basta: su giacca e cintura, che sono gusci aperti, sbaglia lato.
+  - Atterraggio (`talloni`): dopo l'avampiede il tallone scende a terra in 4 fotogrammi e ci resta, mentre ginocchia, anche e busto assorbono.
+  - Colpi (`torci`, `mani`, `lama`): bacino, poi petto, poi lama; dopo l'impatto un passo assorbe lo slancio e la guardia torna senza fermarsi.
+  - Verso del filo: nel colpo guarda dove va la lama, da ferma segue l'avambraccio. Seguendo solo l'avambraccio la mano si ribaltava all'impatto.
+  - Fasi (`fasi`): carica, colpo, impatto, recupero e concatena sono segnalibri dell'azione. `esporta_colpo.py` scrive sorgente Blender, GLB e un JSON con base e punta della lama a ogni fotogramma, per scie ed effetti.
+- **Misurato dopo le correzioni:** mani e avambracci nel corpo, al massimo: corsa da 143 a 4 mm, camminata da 31 a 2, salto da 64 a 2, capriola da 250 a 0. Tallone del salto a 1-2 mm da terra dal quarto fotogramma dopo il contatto (prima restava a 40-57). Lama nel corpo nei quattro colpi nuovi: al massimo 5 mm.
+- **Misurato al primo giro:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
+- **Colpi in scelta:** leggero A da 124_07 (battuta di baseball, bacino 100°, spalle 165°) e B da 02_08 (scherma a una mano, bacino 60°, spalle 90°); pesante A da 124_07 e B da 79_01 con la rotazione aggiunta. Le catture del primo giro giravano il bacino solo di 4-28°: per questo i colpi sembravano deboli.
+- **Cercate e non usabili:** catture di spada a due mani. Bath "Touché" non è raggiungibile e ha un file di licenza incerta, Longsword di EUROCAST è chiusa, longsword-spatial-physics-100 su Hugging Face è vuota.
+- **Scartate al primo giro:** 02_08 per il colpo leggero con la lama su un piano (ora la direzione della lama è data a mano); 80_71 senza specchiarla (caricava dal lato sbagliato).
+- **Dove sta:** `tools/blender/wren/anima/azione.py`, `tocca_corpo.py`, `esporta_colpo.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`.
 
 ### Film di Godot con prova di un secondo
 - **Origine:** script nostro
 - **Stato:** provato nel cloud, da usare sul PC
 - **Problema:** un giro lungo sul PC può fallire a metà per un file mancante o uno shader rotto, e PowerShell cambia da macchina a macchina.
 - **Come funziona:** `gira.gd` è uno script di Godot, quindi è lo stesso su Linux e Windows. Controlla versione, file e spazio, importa, gira un secondo di film e si ferma se trova errori, un'immagine nera o una durata prevista troppo lunga; poi scrive un filmato per mossa in una cartella nuova, senza cancellare nulla.
+- **Risoluzione:** con `--write-movie` Godot registra alla misura del progetto e ignora `--resolution`: i 2560x1440 stanno in `project.godot`, e lo script si ferma se il primo fotogramma ha un'altra misura.
 - **Misurato:** si ferma con file mancante, schermo assente, tempo scaduto e shader rotto, anche in una cartella con spazi e accenti.
 - **Scartata:** la versione in PowerShell, che dal cloud non si poteva provare.
 - **Dove sta:** `prototypes/wren-animazioni/gira.gd`.

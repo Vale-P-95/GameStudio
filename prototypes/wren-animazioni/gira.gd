@@ -21,7 +21,9 @@ const FILE: Array[String] = [
 ## Spazio libero che serve su disco (byte).
 const SPAZIO := 4_000_000_000
 ## Oltre questi secondi di durata prevista non si parte: il PC serve anche ad altro.
-const TROPPO := 1500.0
+const TROPPO := 2400.0
+## La misura del monitor di Valerio (QHD).
+const MISURA := "2560x1440"
 const GUASTI: Array[String] = [
 	"SCRIPT ERROR", "SHADER ERROR", "Failed loading", "Parse Error", "device lost", "DEVICE_LOST"
 ]
@@ -92,7 +94,7 @@ func _gira(nome: String, mossa: String, fino: int) -> String:
 		"--audio-driver",
 		"Dummy",
 		"--resolution",
-		"1920x1080",
+		MISURA,
 		"--write-movie",
 		film,
 		"--fixed-fps",
@@ -109,16 +111,26 @@ func _gira(nome: String, mossa: String, fino: int) -> String:
 	if guasto != "":
 		return guasto
 	var registro := FileAccess.get_file_as_string(_dove.path_join(nome + ".log"))
-	if "immagine buona" not in registro:
-		return "l'immagine e' vuota o quasi nera"
-	if "\nfine " not in registro:
-		return "il filmato non e' arrivato in fondo"
+	guasto = _manca(registro)
+	if guasto != "":
+		return guasto
 	var peso := FileAccess.get_size(film)
 	_scrivi("  %s.ogv, %.0f MB" % [nome, peso / 1e6])
 	if peso < 100_000:
 		return "il filmato e' vuoto"
 	if nome == "prova":
 		return _prevede(registro)
+	return ""
+
+
+## Quello che il registro di un film riuscito deve dire.
+func _manca(registro: String) -> String:
+	if "immagine buona" not in registro:
+		return "l'immagine e' vuota o quasi nera"
+	if "misura " + MISURA not in registro:
+		return "il filmato non e' a " + MISURA
+	if "\nfine " not in registro:
+		return "il filmato non e' arrivato in fondo"
 	return ""
 
 

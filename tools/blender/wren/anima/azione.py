@@ -14,10 +14,12 @@ import sys
 
 import bpy
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cammina as C  # noqa: E402
+import tocca_corpo  # noqa: E402
 from mani import cornice, giro_su_osso, ruota_su, verso  # noqa: E402
 
 FPS = C.FPS
@@ -42,6 +44,7 @@ PREDEFINITI = {
     "impugna": "",  # mani che tengono la spada: "R" o "RL"
     "polso_lama": [28.0, 135.0],  # angolo fra avambraccio e lama che un polso vero concede; 0 = in linea
     "taglio": None,  # coppie [secondo finale, gradi]: inclina il piano delle braccia; negativo = le mani alte vanno a destra
+    "talloni": None,  # coppie [secondo finale, 0-1]: quanto il tallone sta giu' mentre il piede e' in appoggio
     "pianta": False,  # in appoggio il piede sta tutto a terra: nei colpi il peso e' pieno
     # la lama resta nel piano in cui gira l'avambraccio fra "da" e "a" (secondi) e lo insegue di "ritardo" gradi;
     # "peso" dice quando vale (0 = polso della cattura). Serve quando l'attore non faceva lavorare il polso.
@@ -49,6 +52,15 @@ PREDEFINITI = {
     # guardia di caricamento, negli assi del petto (sinistra, dietro, alto): "mani" in metri dal mezzo delle spalle,
     # "lama" direzione, "peso" coppie [secondo finale, 0-1]. Serve quando l'attore porta le mani troppo dietro la testa.
     "guardia": None,
+    # direzione della lama nel mondo (sinistra, dietro, alto), a mano: [secondo finale, x, y, z]; vince sul polso della cattura
+    "lama": None,
+    # mani guidate a mano, negli assi del petto dal mezzo delle spalle: [secondo finale, sinistra, dietro, alto, peso 0-1]
+    "mani": None,
+    # giri in piu' attorno alla verticale, in gradi, coppie [secondo finale, gradi]: positivo = verso la sinistra di Wren.
+    # Le braccia seguono il petto; i piedi restano dove sono.
+    "torci": {},
+    "filo_segue": 0.8,  # quanto il filo resta legato all'avambraccio anche nel colpo: alto = polso piu' naturale
+    "fasi": {},  # nome: secondo finale in cui comincia; diventano segnalibri dell'azione
     "frusta": None,  # coppie [secondo finale, gradi]: di quanto il polso distende la lama nel colpo
     "passi": [],  # passi aggiunti alla cattura: {"lato", "da", "a" in fotogrammi, "avanti", "fuori", "alza" in metri}
     "avanza": None,  # coppie [secondo finale, metri]: il bacino che accompagna i passi
@@ -83,7 +95,6 @@ def campiona(x, t):
 
 def tempi_finali(scheda, dt, lung):
     """Tempo della cattura per ogni fotogramma finale; la curva passa per i punti dati senza spigoli."""
-    from scipy.interpolate import PchipInterpolator
 
     if scheda["tempi"]:
         src, dst = np.array(scheda["tempi"], float).T
@@ -95,7 +106,6 @@ def tempi_finali(scheda, dt, lung):
 
 def curva(punti, n):
     """Valore per fotogramma di una curva data per coppie [secondo, valore]."""
-    from scipy.interpolate import PchipInterpolator
 
     if not punti:
         return np.zeros(n)
@@ -212,10 +222,11 @@ def piede(q, pos, pos0, d, j, terra, forma, scheda, tratti):
         davanti = ((forma["suola_punta"] - pianta) @ rp[k].T + r[k] @ (pianta - cav0))[:, 2].min()
         return min(dietro, davanti) + cav[k, 2]
 
+    giu = curva(scheda["talloni"], n)
     # in appoggio la punta resta piatta quando il tallone si alza, e il piede non si inclina di lato
     for k in range(n):
         punta = r[k] @ np.array([0, -1.0, 0])
-        su = 0.0 if scheda["pianta"] else math.asin(np.clip(punta[2], -1, 1))
+        su = 0.0 if scheda["pianta"] else math.asin(np.clip(punta[2], -1, 1)) * (1 - giu[k])
         yaw = math.degrees(math.atan2(punta[0], -punta[1]))
         if a_terra[k]:
             piatto = C.giro("Z", yaw)
@@ -267,16 +278,50 @@ class Arma:
         self.frusta = curva(scheda["frusta"], n)
         # quanto le mani si spostano e la lama ruota perche' non attraversi il corpo: li riempie scansa()
         self.via, self.torce = np.zeros((n, 3)), np.zeros((n, 3))
+        self.a_mano = None
+        if scheda["lama"]:
+            chiavi = np.array(scheda["lama"], float)
+            v = chiavi[:, 1:] / np.linalg.norm(chiavi[:, 1:], axis=1)[:, None]
+            v = PchipInterpolator(chiavi[:, 0], v)(np.clip(np.arange(n) / FPS, chiavi[0, 0], chiavi[-1, 0]))
+            self.a_mano = liscia(v / np.linalg.norm(v, axis=1)[:, None], 1.0)
         self.guardia = scheda["guardia"]
         self.in_guardia = curva(self.guardia["peso"], n) if self.guardia else np.zeros(n)
+        if scheda["mani"]:
+            chiavi = np.array(scheda["mani"], float)
+            self.posti = np.column_stack([curva(chiavi[:, [0, i]].tolist(), n) for i in (1, 2, 3)])
+            self.in_guardia = curva(chiavi[:, [0, 4]].tolist(), n)
+        elif self.guardia:
+            self.posti = np.tile(np.array(self.guardia["mani"], float), (n, 1))
         self.staccata = np.zeros(n)
         self.sinistro = np.zeros((n, 2, 3))
         self.spinta, self.svolta = np.zeros((n, 3)), np.zeros((n, 3))
+        self.filo, self.punte, self.avanti, self.giri = None, np.zeros((n, 3)), np.zeros((n, 3)), 0
+        self.segue = scheda["filo_segue"]
         self.piano = None
         if scheda["piano"]:
             self.ritardo, self.peso = (curva(scheda["piano"][x], n) for x in ("ritardo", "peso"))
             a, b = (avambracci[round(scheda["piano"][x] * FPS)] for x in ("da", "a"))
             self.piano = verso(np.cross(a, b))
+
+    def orienta_filo(self):
+        """Verso del filo, fotogramma per fotogramma: nel colpo guarda dove va la lama, da ferma segue l'avambraccio.
+
+        L'avambraccio da solo non basta: all'impatto la lama lo supera, e la mano si ribalterebbe di 180 gradi.
+        """
+        moto = np.gradient(self.punte, axis=0) * FPS
+        n, lama = len(moto), self.lame / np.linalg.norm(self.lame, axis=1)[:, None]
+        forte = C.liscio((np.linalg.norm(moto, axis=1) - 5.0) / 7.0)
+        x = np.cross(lama[0], [0.3, 0.1, 1.0])
+        angoli, assi = np.zeros(n), np.zeros((n, 2, 3))
+        for k in range(n):  # un riferimento che accompagna la lama senza girarle attorno
+            x = verso(x - np.dot(x, lama[k]) * lama[k])
+            y = np.cross(lama[k], x)
+            assi[k] = x, y
+            via, av = (w - np.dot(w, lama[k]) * lama[k] for w in (moto[k], self.avanti[k]))
+            e = forte[k] * verso(via + 1e-9) + (1 - forte[k] + self.segue) * av
+            angoli[k] = math.atan2(np.dot(e, y), np.dot(e, x))
+        angoli = liscia(np.unwrap(angoli)[:, None], 2.5)[:, 0]
+        self.filo = np.cos(angoli)[:, None] * assi[:, 0] + np.sin(angoli)[:, None] * assi[:, 1]
 
     def mano(self, q, lama, f):
         p = self.presa[q]
@@ -287,7 +332,7 @@ class Arma:
         spalla = P.posto(f"DEF-upper_arm.{q}")
         if q == "R":
             # nella posa a T il manico stretto nel pugno guarda avanti
-            lama = verso(polso_attore @ np.array([0, -1.0, 0]))
+            lama = verso(polso_attore @ np.array([0, -1.0, 0])) if self.a_mano is None else verso(self.a_mano[k])
             if self.piano is not None and self.peso[k]:
                 t = math.radians(self.ritardo[k])
                 nel_piano = math.cos(t) * f - math.sin(t) * verso(np.cross(self.piano, f))
@@ -299,7 +344,7 @@ class Arma:
             nuovo = meta + ampio * math.tanh((ang - meta) / ampio)
             lato = verso(lama - np.dot(lama, f) * f)
             lama = math.cos(math.radians(nuovo)) * f + math.sin(math.radians(nuovo)) * lato
-            self.lame[k], self.angoli[k] = lama, ang
+            self.angoli[k] = ang
             g = self.in_guardia[k]
             if g or np.any(self.via[k]) or np.any(self.torce[k]):
                 polso = spalla + a * u + b * f
@@ -308,15 +353,17 @@ class Arma:
                     petto = P.d["DEF-spine.003"]
                     mezzo = (spalla + P.posto("DEF-upper_arm.L")) / 2
                     verso_gomito = verso_gomito + 1.5 * g * (petto @ np.array([-0.5, -0.1, -0.85]))
-                    polso = polso * (1 - g) + g * (mezzo + petto @ np.array(self.guardia["mani"]))
-                    lama = verso(lama * (1 - g) + g * (petto @ verso(np.array(self.guardia["lama"]))))
+                    polso = polso * (1 - g) + g * (mezzo + petto @ self.posti[k])
+                    if self.guardia:
+                        lama = verso(lama * (1 - g) + g * (petto @ verso(np.array(self.guardia["lama"]))))
                 lama = verso(C.da_vettore(self.torce[k]) @ lama)
                 polso = polso + self.via[k]
                 gomito, polso, _ = C.due_ossa(spalla, polso, a, b, verso_gomito, 0.995)
                 u, f = verso(gomito - spalla), verso(polso - gomito)
-            mano = self.mano(q, lama, f)
+            mano = self.mano(q, lama, f if self.filo is None else self.filo[k])
             self.manico = spalla + a * u + b * f + mano @ self.presa[q]["centro"]
             self.lama = lama
+            self.lame[k], self.avanti[k], self.punte[k] = lama, f, self.manico + 0.75 * lama
             self.scontri(P, k)
             return u, f, mano
         # la sinistra raggiunge il manico: gomito dove lo tiene l'attore
@@ -381,11 +428,17 @@ class Arma:
         """Un passo della correzione, liscio nel tempo. Restituisce quanto manca, in metri."""
         self.via += liscia(self.spinta, 2.0) * 1.2
         self.torce += liscia(self.svolta, 2.0) * 1.2
+        if self.a_mano is not None and self.giri < 4:  # il limite del polso piega la lama di colpo: si riliscia
+            v = liscia(self.lame, 1.3)
+            self.a_mano = v / np.linalg.norm(v, axis=1)[:, None]
+        self.giri += 1
+        if self.giri > 2 and self.a_mano is not None:
+            self.orienta_filo()
         return float(np.linalg.norm(self.spinta, axis=1).max())
 
 
 # ------------------------------------------------------------------ posa
-def anima(ob, scheda, regole_corpo=None, arma=None):
+def anima(ob, scheda, regole_corpo=None, arma=None, scosta=None):
     P = C.Posa(ob)
     a = np.linalg.norm(P.coda["DEF-thigh.L"] - P.testa["DEF-thigh.L"])
     b = np.linalg.norm(P.coda["DEF-shin.L"] - P.testa["DEF-shin.L"])
@@ -434,14 +487,17 @@ def anima(ob, scheda, regole_corpo=None, arma=None):
         arma = Arma(P, ob, scheda, n, avambracci)
     inclina = curva(scheda["inclina"], n)
     raccogli = {q: curva(scheda["raccogli"].get(q), n) for q in "LR"}
+    torci = {x: curva(scheda["torci"].get(x), n) for x in ("bacino", "petto", "testa")}
     ginocchia = {q: verso_ginocchio(pos, d, j, src, s, piedi[q][1], scheda["ginocchio_sul_piede"])
                  for q, src, s in (("L", "Left", 1), ("R", "Right", -1))}
-    pose, prima = [], {}
+    pose, prima, polsi = [], {}, {"L": [], "R": []}
     for k in range(n):
         P.inizia(sposta[k])
         rb, rs, rt = d[k, 0], d[k, j["Spine1"]], d[k, j["Head"]]
         if inclina[k]:  # il busto si piega dal bacino, la testa compensa per meta'
             rb, rs, rt = (C.giro("X", inclina[k] * u) @ r for u, r in ((0.35, rb), (1.0, rs), (0.5, rt)))
+        gira = C.giro("Z", torci["petto"][k])
+        rb, rs, rt = C.giro("Z", torci["bacino"][k]) @ rb, gira @ rs, C.giro("Z", torci["testa"][k]) @ rt
         P.metti("DEF-hips", rb)
         qb, qs, qt = (Matrix(x).to_quaternion() for x in (rb, rs, rt))
         for nome, u in (("DEF-spine.001", 0.3), ("DEF-spine.002", 0.65), ("DEF-spine.003", 1.0)):
@@ -453,11 +509,11 @@ def anima(ob, scheda, regole_corpo=None, arma=None):
             s = 1 if q == "L" else -1
             # clavicola, rispetto al petto e alla posa neutra
             z0 = verso(pos0[j[src + "Arm"]] - pos0[j["Neck"]])
-            z1 = verso(rs.T @ (pos[k, j[src + "Arm"]] - pos[k, j["Neck"]]))
+            z1 = verso(rs.T @ gira @ (pos[k, j[src + "Arm"]] - pos[k, j["Neck"]]))
             z = Quaternion().slerp(Vector(z0).rotation_difference(Vector(z1)), scheda["clavicola"])
             P.metti(f"DEF-shoulder.{q}", rs @ np.array(z.to_matrix()))
-            apri = rs @ C.giro("Y", -s * scheda["apri_braccia"]) @ rs.T
-            polso_attore = d[k, j[src + "Hand"]]
+            apri = rs @ C.giro("Y", -s * scheda["apri_braccia"]) @ rs.T @ gira
+            polso_attore = gira @ d[k, j[src + "Hand"]]
             if q in scheda["impugna"] and taglio[k]:
                 piano = rs @ C.giro("Y", taglio[k]) @ rs.T
                 apri, polso_attore = piano @ apri, piano @ polso_attore
@@ -466,8 +522,12 @@ def anima(ob, scheda, regole_corpo=None, arma=None):
             if raccogli[q][k]:
                 u = verso(u + raccogli[q][k] * (rs @ verso(np.array([s * 0.25, -0.6, -0.76])) - u))
                 f = verso(f + raccogli[q][k] * (rs @ verso(np.array([-s * 0.5, -0.8, 0.1])) - f))
+            if scosta and q not in scheda["impugna"]:
+                via = C.da_vettore(scosta[q][k])
+                apri = via @ apri
+                u, f = via @ u, via @ f
             alto = apri @ d[k, j[src + "Arm"]] @ da_fianco[q]
-            palmo = d[k, j[src + "ForeArm"]] @ da_fianco[q] @ np.array([-s * 0.98, 0.17, 0.0])
+            palmo = gira @ d[k, j[src + "ForeArm"]] @ da_fianco[q] @ np.array([-s * 0.98, 0.17, 0.0])
             if q in scheda["impugna"]:
                 u, f, mano = arma.braccio(P, q, k, u, f, polso_attore)
             else:
@@ -484,10 +544,13 @@ def anima(ob, scheda, regole_corpo=None, arma=None):
             tw = giro_su_osso(av, mano, f0)
             tw += 360 * round((prima.get(q, tw) - tw) / 360)
             prima[q] = tw
+            polsi[q].append(tw)
             if q not in scheda["impugna"]:
                 fermo = 95.0 * math.tanh(tw / 95.0)
                 mano, tw = ruota_su(mano, f, fermo - tw), fermo
-            P.metti(f"DEF-forearm.{q}", ruota_su(av, f, tw * 0.4))
+            # il resto lo fanno le ossa di torsione, che oltre mezzo giro si ribalterebbero
+            quota_giro = max(0.4, 1 - 150 / max(abs(tw), 1))
+            P.metti(f"DEF-forearm.{q}", ruota_su(av, f, tw * quota_giro))
             P.metti(f"DEF-hand.{q}", mano)
             # gamba
             cav, rf, rp, _ = piedi[q]
@@ -503,7 +566,7 @@ def anima(ob, scheda, regole_corpo=None, arma=None):
             P.metti(f"DEF-foot.{q}", rf[k])
             P.metti(f"DEF-toe.{q}", rp[k])
         pose.append((dict(P.d), dict(P.p), sposta[k].copy()))
-    return P, pose, {"n": n, "volo": volo, "piedi": piedi, "arma": arma}
+    return P, pose, {"n": n, "volo": volo, "piedi": piedi, "arma": arma, "polsi": polsi}
 
 
 def verso_ginocchio(pos, d, j, src, s, r_piede, sul_piede):
@@ -554,11 +617,24 @@ if __name__ == "__main__":
         for _ in range(24):
             manca = info["arma"].scansa()
             P, pose, info = anima(ob, scheda, None, info["arma"])
+        print("giro dell'avambraccio, gradi:", {q: [round(f(v)) for f in (min, max)] for q, v in info["polsi"].items()})
         print("spada nel corpo, mm:", round(1000 * manca), "spostamento massimo delle mani, mm:",
               round(1000 * np.linalg.norm(info["arma"].via, axis=1).max()), "mano sinistra lontana dal manico, mm:",
               round(1000 * info["arma"].staccata.max()))
     c = {"n": info["n"], "ciclo": False, "chiude_dita": scheda["chiude_dita"], "lembi": scheda["lembi"], "impugna": scheda["impugna"]}
     azione = C.scrivi(ob, c, P, pose, scheda["nome"])
+    scosta = {q: np.zeros((info["n"], 3)) for q in "LR"}
+    if scheda["impugna"] != "RL":  # le braccia libere sfiorano i vestiti senza entrarci
+        corpo = tocca_corpo.Corpo()
+        for _ in range(6):
+            spinte, peggio = corpo.spinte(info["n"], False)
+            print("mani e avambracci nel corpo, mm:", round(1000 * peggio))
+            if peggio < 0.005:
+                break
+            scosta = {q: scosta[q] + spinte[q] for q in "LR"}
+            P, pose, info = anima(ob, scheda, None, info["arma"], scosta)
+            bpy.data.actions.remove(azione)
+            azione = C.scrivi(ob, c, P, pose, scheda["nome"])
     if scheda["corpo_a_terra"]:  # chi rotola tocca sempre: si misura la maglia vera e si sposta il bacino
         alza = np.zeros(info["n"])
         for giro in range(6):
@@ -569,10 +645,12 @@ if __name__ == "__main__":
                 break
             larga = np.pad(0.003 - quota, 2, mode="edge")
             alza += liscia(np.max([larga[i:i + info["n"]] for i in range(5)], axis=0), 1.5)
-            P, pose, info = anima(ob, scheda, alza)
+            P, pose, info = anima(ob, scheda, alza, None, scosta)
             bpy.data.actions.remove(azione)
             azione = C.scrivi(ob, c, P, pose, scheda["nome"])
     azione["velocita"] = 0.0
+    for nome, secondo in scheda["fasi"].items():
+        azione.pose_markers.new(nome).frame = round(secondo * FPS)
     in_aria = np.where(info["volo"])[0]
     if len(in_aria):
         print("in aria", in_aria[0], "-", in_aria[-1])
