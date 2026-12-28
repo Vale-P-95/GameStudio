@@ -15,11 +15,26 @@ Studio del 28/12/2026, chiesto da Valerio. Porto nuovo di Narrows sotto cinque c
 | 7 | Foschia blu, con nuvole e raggi di sole nitidi sopra | la nebbia ha il colore del sereno e non copre il cielo | colore preso dal cielo basso e cielo velato con la distanza; più fitta sul mare | no, se vale solo per quel tempo |
 | 8 | Tramonto viola e arancio dappertutto: blu/rosso del cielo 0,67 contro 1,92 | tinta unica su cielo, nebbia e pietra | caldo solo attorno al sole e sui bordi delle nuvole; il resto azzurro grigio, le ombre fredde. Cieli del tutto accesi esistono ([foto](https://polyhaven.com/a/the_sky_is_on_fire)), ma il rosa sta sulle nuvole: si può tenere per alcune sere | sì |
 | 9 | Di giorno il sole conta poco: la pietra illuminata è la metà del vero (0,29 contro 0,56) e il cielo è più chiaro (0,36 contro 0,24) | rapporto fra sole e cielo più basso del vero | piccolo aumento del sole e cielo un po' più scuro, con un prima e dopo da approvare | sì, riguarda anche Wren, stanze e mare |
-| 10 | Nuvole di giorno piccole e simili, senza le basi grigie larghe dei cumuli veri | forme cotte di una sola famiglia | due o tre banchi grandi con base piatta e scura accanto a quelle di oggi | no |
+| 10 | Nuvole di giorno e al tramonto senza volume: bordi netti, sembrano ritagliate, piccole e simili. Nelle foto vere i bordi sono sfrangiati, la base è larga e più scura, e vicino al sole la luce le attraversa | forme cotte di una sola famiglia, con un bordo quasi pieno e poca differenza fra cima e base | nuove forme cotte, senza nuvole volumetriche (D-053): bordo che si dirada in filamenti, spessore cotto nella texture per scurire la base e far passare la luce vicino al sole, due o tre banchi grandi accanto a quelle di oggi | le forme no; lo shader del cielo sì, è di tutte le terre |
 
 I numeri sono valori lineari delle immagini, letti da `confronto.py` nella vista verso il mare. Servono a vedere la direzione, non sono bersagli: la luminosità della foto è scelta a occhio e ogni foto è un giorno solo.
 
-**Ordine consigliato:** prima 2, 3 e 4 (pioggia e bagnato, i difetti più evidenti, senza toccare la scena comune), poi 5, 6, 7 e 1, poi 8, e 9 e 10 alla fine. Pioggia sull'acqua e bagnato della riva sono già fatti dal lavoro sul mare e si riusano.
+**Ordine consigliato:** prima 2, 3 e 4 (pioggia e bagnato, i difetti più evidenti, senza toccare la scena comune), poi 5, 6, 7 e 1, poi 8, 10, e 9 alla fine. Pioggia sull'acqua e bagnato della riva sono già fatti dal lavoro sul mare e si riusano.
+
+**Scena comune per ultima:** sole, esposizione e cielo di tutte le terre si toccano solo dopo il sì di Valerio su un prima e dopo che comprenda anche Wren, una stanza e l'acqua.
+
+## Costo atteso
+
+Il tramonto nel porto è già a 12,8 ms su 16,7 (PC di Valerio). Le previsioni qui sotto sono stime senza misura, da sostituire con i numeri di `harbour_sky_bench`. Ogni correzione riporterà il suo costo vero prima di entrare.
+
+| Correzione | Costo atteso | Perché |
+|---|---|---|
+| 1 tempi nei dati, 6 coperto, 8 tramonto, 9 giorno | quasi nullo | cambiano solo valori; col coperto senza ombre nette può scendere |
+| 2 bagnato nei materiali | da misurare, solo quando piove | toglie il velo a tutto schermo e aggiunge qualche lettura a pietra e legno |
+| 3 mappa dei tetti | quasi nullo a regime | una mappa calcolata una volta sola, una lettura per goccia e per superficie bagnata |
+| 4 pioggia più fitta | da misurare, solo quando piove | più strisce trasparenti sovrapposte: è il rischio maggiore, si fissa un tetto al numero |
+| 5 cielo coperto, 10 nuvole | da misurare | qualche lettura in più per punto di cielo; più memoria video per le forme nuove |
+| 7 foschia | quasi nullo | stessa nebbia con altri valori |
 
 ## Limiti
 
