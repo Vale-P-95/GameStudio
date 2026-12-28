@@ -304,7 +304,7 @@ voci:
       - 890
     prove: []
     note: >-
-      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; per il corpo sceglie solo Tripo. Nella notte Wren completo in Blender, con mani, abiti separati e scheletro (PR 890): secondo giro in corso, da verificare. Non è ancora nel gioco.
+      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; per il corpo sceglie solo Tripo. Nella notte Wren completo in Blender, con mani, abiti separati e scheletro (PR 890): terzo giro sulla testa finito, costo sul PC 1,2 ms a distanza di gioco e circa 8,6 in primo piano. Aspetta il parere di Valerio; non è ancora nel gioco.
 
   - id: R-015
     titolo: 'Wren: scheletro e animazioni'
@@ -662,7 +662,7 @@ voci:
       - 889
     prove: []
     note: >-
-      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. La casa dei pescatori è unita al porto senza stacchi (PR 889), in misura sul PC e da verificare; poi le altre tre.
+      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. La casa dei pescatori è unita al porto senza stacchi (PR 889) e si prova dal Desktop: da 72 a 87 fps, 2,2 GB. Aspetta il parere di Valerio; poi le altre tre.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 05:00. Tre cose nuove aspettano il tuo parere: il nuovo Wren completo in Blender, dieci superfici, il porto con gradini, tramonto e malta corretti. In corso il secondo giro su Wren e la misura della casa dei pescatori sul PC."
+  testo: "Aggiornato il 28/12 alle 08:15. Il lavoro della notte è finito e quattro cose aspettano il tuo parere: il nuovo Wren, la casa dei pescatori (si prova dal Desktop), dieci superfici, il porto con gradini, tramonto e malta corretti."
 
 fasi:
   - nome: Stile e concept
@@ -39,7 +39,7 @@ fasi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
         - {testo: "Luce di mezzogiorno e tramonto, poi il mare", stato: in corso}
         - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
-        - {testo: "Casa dei pescatori unita al porto: misura sul PC e secondo giro, poi il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
+        - {testo: "Casa dei pescatori unita al porto, 72-87 fps sul tuo PC: aspetta il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
         - {testo: "Dieci superfici con Material Maker pronte: aspettano il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/892"}
         - Molo, mare e scalinata, poi le altre tre stanze
         - {testo: "Piedi sui gradini, tramonto e malta corretti, 15 percorsi su 15: da verificare", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/889"}
@@ -66,7 +66,7 @@ fasi:
       passi:
         - {testo: Sei viste del volto approvate, stato: fatto}
         - {testo: "Testa 3D scelta: forma di Meshy, pelle di Tripo", stato: fatto}
-        - {testo: "Wren completo in Blender: testa, corpo, mani, abiti e scheletro. Secondo giro, poi il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/890"}
+        - {testo: "Wren completo in Blender: testa, corpo, mani, abiti e scheletro. Aspetta il tuo parere", stato: in corso, link: "https://github.com/Vale-P-95/GameStudio/pull/890"}
         - {testo: Spada e fodero in Blender, stato: fatto, link: "https://github.com/Vale-P-95/GameStudio/pull/890"}
         - Capelli con gli strumenti gratuiti di Blender, dopo la testa
         - {testo: "Corpo e mani: viste approvate, modelli Tripo fatti", stato: fatto}
