@@ -24,9 +24,9 @@ void fragment() {
 	vec4 t = texture(colore, UV);
 	vec3 d = texture(dati, UV).rgb;
 	varia = d.g;
-	float striscia = mix(0.42, 1.25, clamp((rumore(UV * vec2(150.0, 2.2)) - 0.20) / 0.60, 0.0, 1.0));
+	float striscia = mix(0.30, 1.25, clamp((rumore(UV * vec2(150.0, 2.2)) - 0.20) / 0.60, 0.0, 1.0));
 	vec3 c = t.rgb;
-	c = mix(vec3(max(c.r, max(c.g, c.b))), c, saturazione) * mix(0.85, 1.6, d.g) * striscia * COLOR.rgb * 0.95 * vec3(1.0, 0.80, 0.64);
+	c = mix(vec3(max(c.r, max(c.g, c.b))), c, saturazione) * mix(0.85, 1.6, d.g) * striscia * COLOR.rgb * 0.95 * vec3(0.90, 0.78, 0.68);
 	ALBEDO = c;
 	tono = c;
 	// la massa prende luce come un volume, non come strisce piatte
@@ -35,9 +35,11 @@ void fragment() {
 	lungo = normalize(BINORMAL);
 	ROUGHNESS = 0.55;
 	SPECULAR = 0.12;
-	ALPHA = t.a;
-	ALPHA_SCISSOR_THRESHOLD = 0.35;
-	ALPHA_ANTIALIASING_EDGE = 0.25;
+	// da lontano le mipmap assottigliano i fili: l'alfa si rialza col livello, cosi' la ciocca non si consuma ai bordi
+	float livello = max(0.0, textureQueryLod(colore, UV).x);
+	ALPHA = clamp(t.a * (1.0 + livello * 0.18), 0.0, 1.0);
+	ALPHA_SCISSOR_THRESHOLD = 0.42;
+	ALPHA_ANTIALIASING_EDGE = 0.18;
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(colore, 0));
 }
 float lobo(vec3 t, vec3 h, float p) { float a = dot(t, h); return pow(sqrt(max(1.0 - a * a, 0.0)), p); }

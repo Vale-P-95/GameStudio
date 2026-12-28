@@ -133,6 +133,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Impugnatura per contatto | inventata | in uso | dita e pollice si chiudono da soli sul manico, pose uguali alla tavola | [scheda](#impugnatura-per-contatto) |
 | Colletto e lacci costruiti sul collo | inventata | in uso | pezzi veri al posto del disegno spiegazzato | [scheda](#colletto-e-lacci-costruiti-sul-collo) |
 | Colore della pelle dalla tavola | inventata | in uso | scarto del volto da 7,5 a 0,8 | [scheda](#colore-della-pelle-dalla-tavola) |
+| Pelle viva sopra la base | inventata | in uso | lentiggini, rossore e pori messi in punti 3D del viso, 40 secondi | [scheda](#pelle-viva-sopra-la-base) |
+| Rilievo dell'orecchio accentuato | inventata | in uso | pieghe leggibili senza rifare la forma | [scheda](#rilievo-dellorecchio-accentuato) |
+| Riga e rosa dei capelli guidate | inventata | in uso | niente raggiera di fronte, onde che si incrociano | [scheda](#riga-e-rosa-dei-capelli-guidate) |
 | Cavità ricolorate dalla forma | inventata | in uso | narici e orecchie senza macchie né bordi, un passaggio da 30 secondi | [scheda](#cavità-ricolorate-dalla-forma) |
 | Confronto con ottica lunga | adattata | in uso | una camera a 68 cm stringeva il viso del 5-9%: era l'ottica, non il modello | [scheda](#confronto-con-ottica-lunga) |
 | QuadriFlow per la testa | trovata | scartata | provato sulla forma e scartato: per le espressioni servono anelli su occhi e bocca | [scheda](#topologia-makehuman-adattata-al-volto) |
@@ -1461,6 +1464,31 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Lezione:** se in creta la parte è giusta, il difetto è nel colore. Il passaggio fra la zona e la pelle deve seguire anche la profondità, altrimenti dietro l'orecchio resta un bordo a denti.
 - **Limiti:** la pelle ricostruita è più liscia di quella attorno.
 - **Dove sta:** `tools/blender/wren/testa/35_narici_orecchie.py`, con `zona_texel.py`.
+
+### Pelle viva sopra la base
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** portata verso il colore della tavola, la pelle era giusta in media ma liscia e uniforme.
+- **Come funziona:** rossore e lentiggini si danno come punti 3D sul viso (centro, raggio, quantità), non come disegno sulla texture. Lo stesso passaggio aggiunge i pori a colore e normali.
+- **Lezione:** al primo tentativo naso e guance sembravano scottati. La tavola ha un rossore debole e caldo, con lentiggini piccole, scure e rade fino a mandibola e collo: il confronto va fatto affiancando lo stesso ritaglio, non a memoria.
+- **Dove sta:** `tools/blender/wren/testa/37_pelle_viva.py`.
+
+### Rilievo dell'orecchio accentuato
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** nella base le pieghe dell'orecchio erano poco profonde, e senza le macchie dipinte l'orecchio sembrava liscio.
+- **Come funziona:** la differenza fra la forma e la sua versione ammorbidita si amplifica, con un tetto di 1,3 mm. Cresta e solchi ricevono poi una tinta più chiara o più rossa in `35_narici_orecchie.py`.
+- **Limiti:** ammorbidendo troppo (60 passaggi) il bordo si assottiglia; ne bastano 14.
+- **Dove sta:** `tools/blender/wren/testa/36_orecchie_forma.py`.
+
+### Riga e rosa dei capelli guidate
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** tutte le ciocche partivano da un punto visibile di fronte e cadevano dritte.
+- **Come funziona:** la rosa si sposta di 66 mm verso la nuca, e davanti il verso si apre ai due lati di una riga morbida. L'onda ha passo 46-66 mm e ampiezza 3-7 mm, con direzioni che variano fra ciocche vicine. I fili che escono troppo dal profilo della tavola si scartano.
+- **Provato e scartato:** onda di 38-50 mm con ampiezza fino a 8,5 mm: capelli ricci, non mossi.
+- **Misurato:** 89.444 triangoli, prima 97.610.
+- **Dove sta:** `tools/blender/wren/testa/24_capelli_rifiniti.py`.
 
 ### Confronto con ottica lunga
 - **Origine:** adattata

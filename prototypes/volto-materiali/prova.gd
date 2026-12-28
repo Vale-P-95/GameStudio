@@ -252,7 +252,11 @@ func _foto(filtro: PackedStringArray) -> void:
 					continue
 				_versione(v)
 				# il cielo si ricalcola in piu' fotogrammi: senza attesa la prima foto di ogni luce resta al buio
-				await _aspetta(6 if cielo_pronto else 60)
+				# l'attesa si disegna a un quarto di risoluzione, gli ultimi fotogrammi a piena
+				get_viewport().scaling_3d_scale = 0.25
+				await _aspetta(0 if cielo_pronto else 54)
+				get_viewport().scaling_3d_scale = 1.0
+				await _aspetta(6)
 				cielo_pronto = true
 				get_viewport().get_texture().get_image().save_png("res://foto/%s.png" % nome)
 				print("foto ", nome)

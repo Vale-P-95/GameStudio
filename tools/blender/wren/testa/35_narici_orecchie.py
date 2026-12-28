@@ -12,6 +12,7 @@ import bpy  # noqa: F401  (rende disponibile mathutils)
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+import scipy.sparse as sp
 from PIL import Image
 from scipy.spatial import cKDTree
 
@@ -30,7 +31,7 @@ ZONE = [
 ] + [
     {
         "nome": f"orecchio {s:+d}", "piano": (1, 2), "centro": (0.0015, 1.5715), "raggi": (0.0225, 0.0300), "sfuma": 0.14,
-        "lato": lambda p, s=s: p[:, 0] * s > 0.058, "sporge": (0.0605, 0.0680), "cavo": (0.60, 0.15), "bruno": (104, 56, 45),
+        "lato": lambda p, s=s: p[:, 0] * s > 0.058, "sporge": (0.0605, 0.0680), "cavo": (1.00, 0.12), "bruno": (92, 47, 38), "rosso": (0.98, 0.90, 0.90), "piega": 0.20,
         "fonte": lambda p, c: (p[:, 2] < 1.560) & (c.sum(1) > np.percentile(c.sum(1), 55)),
     }
     for s in (1, -1)
@@ -50,6 +51,15 @@ norm /= np.linalg.norm(norm, axis=1, keepdims=True) + 1e-12
 i = np.arange(RAGGI_LUCE) + 0.5
 phi, th = np.arccos(1 - i / RAGGI_LUCE), np.pi * (1 + 5**0.5) * i
 raggi = np.stack([np.cos(th) * np.sin(phi), np.sin(th) * np.sin(phi), np.cos(phi)], 1)
+# creste e pieghe: distanza dalla forma lisciata lungo la normale, in mm (positiva sulle creste)
+lati = np.unique(np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), 1), axis=0)
+A = sp.coo_matrix((np.ones(2 * len(lati)), (np.r_[lati[:, 0], lati[:, 1]], np.r_[lati[:, 1], lati[:, 0]])), (len(co),) * 2)
+A = A.tocsr()
+W = sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+liscia = co.copy()
+for _ in range(12):
+    liscia += 0.6 * (W @ liscia - liscia)
+cresta = ((co - liscia) * norm).sum(1) * 1000
 bvh = BVHTree.FromPolygons([Vector(c) for c in co], [tuple(map(int, t)) for t in tri])
 
 
@@ -70,9 +80,9 @@ def correggi(z):
     centro = co[tri].mean(1)
     facce_zona = np.nonzero((lontano(centro) < 1.7) & z["lato"](centro))[0]
     # per vertice: luce che arriva e quanto la superficie guarda in basso
-    dati = np.stack([apertura(np.unique(tri[facce_zona])), np.clip(-norm[:, 2], 0, 1)], 1)
+    dati = np.stack([apertura(np.unique(tri[facce_zona])), np.clip(-norm[:, 2], 0, 1), cresta], 1)
     qui, p, dati = viso.texel(facce_zona, colore.shape[0], dati)
-    luce, basso = dati[:, 0], dati[:, 1:]
+    luce, basso, piega = dati[:, 0], dati[:, 1:2], dati[:, 2:3]
     r = lontano(p)
     m = np.clip((1 - r) / z["sfuma"], 0, 1)
     m = (m * m * (3 - 2 * m))[:, None]
@@ -94,6 +104,10 @@ def correggi(z):
         pelle[inizio : inizio + 40000] = (tinte[j] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
     # sotto il naso la tavola è più scura e più calda
     pelle *= 1 - z.get("sotto", 0) * basso * np.array([0.8, 1.0, 1.05])
+    pelle *= np.array(z.get("rosso", (1, 1, 1)))
+    # creste più chiare e pieghe più scure, con macchie larghe e leggere: la pelle vera non è uniforme
+    macchie = np.sin(p @ np.random.default_rng(3).normal(0, 420, (3, 6)) + np.arange(6)).mean(1, keepdims=True)
+    pelle *= 1 + z.get("piega", 0) * np.tanh(piega / 0.35) * np.array([0.8, 1.0, 1.0]) + 0.05 * macchie
     grana = np.random.default_rng(7).normal(0, 2.2, (len(p), 1))
     buio = np.clip((z["cavo"][0] - luce) / (z["cavo"][0] - z["cavo"][1]), 0, 1)
     buio = (buio * buio * (3 - 2 * buio))[:, None]

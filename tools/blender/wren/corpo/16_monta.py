@@ -11,7 +11,7 @@ def icp(a,b,k,R,t,n=60,taglio=80,lim=None):
     d=T.query(k*a@R.T+t)[0];print('scala',round(k,4),'scarto mm mediana/80%',(np.percentile(d,[50,80])*1000).round(1));return k,R,t
 d=np.load('dec.npz');v,f=d['v'].astype(float)*1.7,d['f'];et=np.load('et.npy')
 bpy.ops.wm.open_mainfile(filepath='/tmp/wren-corpo/vesti.blend')
-with bpy.data.libraries.load('/tmp/wren-testa/testa5.blend') as(a,b):b.objects=[x for x in a.objects if x.startswith('wren')]
+with bpy.data.libraries.load('/tmp/wren-testa/testa6.blend') as(a,b):b.objects=[x for x in a.objects if x.startswith('wren')]
 # occhi: sotto la cornea l'iride non riflette (altrimenti la pupilla diventa lattiginosa), riflesso nitido; pelle senza la piega dipinta (34_piega_occhio.py)
 for m_ in bpy.data.materials:
     for n_ in (m_.node_tree.nodes if m_.node_tree else ()):
@@ -21,7 +21,7 @@ for i_ in bpy.data.images:
     for v_,q_ in(('T_colore_s.png','T_colore_u.png'),('f_normale.png','f_normale_u.png')):
         if i_.filepath.endswith(v_):i_.filepath='/tmp/wren-testa/'+q_;i_.reload()
 testa=[o for o in b.objects if o]
-with bpy.data.libraries.load('/tmp/wren-testa/cap6.blend') as(a,b):b.objects=['wren_capelli']
+with bpy.data.libraries.load('/tmp/wren-testa/cap16.blend') as(a,b):b.objects=['wren_capelli']
 testa+=b.objects
 for o in testa:bpy.context.scene.collection.objects.link(o)
 bpy.context.view_layer.update()

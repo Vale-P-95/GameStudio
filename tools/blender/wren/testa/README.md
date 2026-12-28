@@ -16,6 +16,8 @@ Gli script numerati si lanciano in ordine e si scambiano i file nella cartella d
 | 31 | schiarisce i puntini quasi neri lasciati dal generatore su tempie e zigomi |
 | 32-34 | pelle verso la tavola, sopracciglia, lentiggini e barba corta; palpebre riaperte di 1,6 mm senza toccare il battito; piega dipinta sotto l'occhio sinistro tolta |
 | 35 | narici e orecchie ricolorate seguendo la forma (`zona_texel.py` è la parte comune a 34 e 35) |
+| 36 | pieghe delle orecchie più profonde, con un tetto di 1,3 mm |
+| 37 | rossore, lentiggini e pori |
 
 `prova_solo_tripo.py` rimette la stessa testa sulla forma di Tripo; `misura_larghezze.py` confronta le proporzioni con la tavola.
 

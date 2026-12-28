@@ -14,6 +14,7 @@ void fragment() {
 	// bordo scuro dell'iride e ombra delle palpebre sul bianco
 	c *= mix(1.0, 0.72, smoothstep(0.75, 1.0, r / raggio_iride) * iride);
 	c *= mix(vec3(1.0), vec3(0.78, 0.68, 0.64), smoothstep(0.30, 0.56, r) * (1.0 - iride));
+	c *= mix(vec3(0.84, 0.82, 0.80), vec3(1.0), iride);
 	ALBEDO = c;
 	ROUGHNESS = mix(0.38, 0.6, iride);
 	SPECULAR = 0.25 * (1.0 - iride);
