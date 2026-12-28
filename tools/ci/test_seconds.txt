@@ -64,3 +64,4 @@ tests/integration/player/test_fight_restart.gd 3
 tests/integration/creatures/test_hit_reaction.gd 2
 tests/integration/creatures/test_small_folk_clips.gd 2
 tests/integration/levels/test_narrows_porto_walk.gd 20
+tests/integration/levels/test_harbour_sky_bench.gd 15

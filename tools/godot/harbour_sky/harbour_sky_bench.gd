@@ -25,44 +25,79 @@ const WEATHERS: Dictionary[String, Array] = {
 	"foschia": [13.0, {"coperto": 0.7, "foschia": 0.043}, []],
 }
 
+## A few frames instead of a measure, and nobody quits: for the tests, set before entering the tree.
+var trial := false
 
-func _measure_all(folder: String, _brief: bool) -> void:
+
+func _ready() -> void:
+	if trial:
+		return
+	var args := OS.get_cmdline_user_args()
+	trial = "--prova" in args
+	await run(args[0] if args.size() > 0 else "user://harbour_sky_bench")
+	get_tree().quit()
+
+
+## Measures everything, writes it in `folder` and returns it.
+func run(folder: String) -> Dictionary:
+	DirAccess.make_dir_recursive_absolute(folder)
+	_port = (load(LEVEL) as PackedScene).instantiate()
+	add_child(_port)
+	for i in WARMUP:
+		await get_tree().physics_frame
+	_port.set_physics_process(false)
+	(_port.get_node("Overlay") as CanvasLayer).visible = false
+	_camera = Camera3D.new()
+	_camera.fov = 62.0
+	add_child(_camera)
+	_camera.make_current()
+	_screen = get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(_screen, true)
+	_player().process_mode = Node.PROCESS_MODE_DISABLED
 	var results := {
 		"gpu": RenderingServer.get_video_adapter_name(),
 		"resolution": str(get_viewport().get_texture().get_size()),
 		"views": {},
 	}
-	var wren := _player()
-	if wren != null:
-		wren.process_mode = Node.PROCESS_MODE_DISABLED
-	results["wren"] = wren != null
 	for title: String in PLACES:
 		_camera.look_at_from_position(PLACES[title][0], PLACES[title][1])
-		if wren != null:
-			# In the picture, four steps ahead, with what she carries.
-			var ahead := -_camera.global_basis.z
-			ahead.y = 0.0
-			var stand := _camera.global_position + ahead.normalized() * 4.0
-			wren.global_position = stand + Vector3.DOWN * 1.6
-		var found := {}
-		for weather: String in WEATHERS:
-			var spec := WEATHERS[weather]
-			HarbourSky.as_the_game(_port as NarrowsPorto, spec[0], spec[1])
-			found[weather] = await _measure()
-			get_viewport().get_texture().get_image().save_jpg(
-				"%s/%s_%s.jpg" % [folder, title, weather], 0.92
-			)
-			for named: String in spec[2]:
-				var part := _part(named)
-				part.visible = false
-				found["%s_senza_%s" % [weather, named]] = await _measure()
-				part.visible = true
-		found["senza_cielo"] = await _measure_without_sky()
-		results["views"][title] = found
-		print(title, " ", found)
+		_stand_ahead()
+		results["views"][title] = await _measure_view(folder.path_join(title))
+		print(title, " ", results["views"][title])
 	var file := FileAccess.open(folder.path_join("harbour_sky_bench.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(results, "  "))
 	file.close()
+	return results
+
+
+## Wren in the picture, four steps ahead and with her feet on the ground, with what she carries.
+func _stand_ahead() -> void:
+	var ahead := -_camera.global_basis.z
+	ahead.y = 0.0
+	var at := _camera.global_position + ahead.normalized() * 4.0
+	var down := PhysicsRayQueryParameters3D.create(at, at + Vector3.DOWN * 6.0)
+	down.exclude = [_player().get_rid()]
+	var hit := _camera.get_world_3d().direct_space_state.intersect_ray(down)
+	_player().global_position = hit.get("position", at + Vector3.DOWN * 1.6)
+
+
+func _measure_view(picture: String) -> Dictionary:
+	var found := {}
+	for weather: String in WEATHERS:
+		var spec := WEATHERS[weather]
+		HarbourSky.as_the_game(_port as NarrowsPorto, spec[0], spec[1])
+		found[weather] = await _measure()
+		# Without a screen, as in the tests, there is nothing to photograph.
+		if DisplayServer.get_name() != "headless":
+			var shot := get_viewport().get_texture().get_image()
+			shot.save_jpg("%s_%s.jpg" % [picture, weather], 0.92)
+		for named: String in spec[2]:
+			var part := _part(named)
+			part.visible = false
+			found["%s_senza_%s" % [weather, named]] = await _measure()
+			part.visible = true
+	found["senza_cielo"] = await _measure_without_sky()
+	return found
 
 
 func _part(named: String) -> Node3D:
@@ -73,7 +108,7 @@ func _part(named: String) -> Node3D:
 
 
 func _measure() -> Dictionary:
-	if not "--prova" in OS.get_cmdline_user_args():
+	if not trial:
 		return await super._measure()
 	for i in 3:
 		await get_tree().process_frame
