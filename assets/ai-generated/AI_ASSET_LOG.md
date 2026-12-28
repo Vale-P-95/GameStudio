@@ -898,6 +898,10 @@ Due brani di 2 minuti, stesso prompt: `eleven_music_v2_5` (solo testo) ed `eleve
 
 4 tavole concept approvate da Valerio con `muse_image_2_0` 2k (6 generate, 1,5 crediti), in `assets/art/concept/weapons/`. I modelli in gioco sono costruiti in Blender. Prompt completi e job: [prompts/armi-uniche-2026-12-27.md](prompts/armi-uniche-2026-12-27.md).
 
+## Wren, tavole di dettaglio per i primi piani (28/12/2026)
+
+2 tavole con `gpt_image_2_6` alta 4K, 6,5 crediti: volto da vicino, mani e materiali. Riferimenti per il modello, non entrano nel gioco. Prompt completi, allegati, job e difetti da ignorare: [prompts/wren-primi-piani-2026-12-28.md](prompts/wren-primi-piani-2026-12-28.md).
+
 ## Piante e rocce del porto di The Narrows (28/12/2026)
 
 Quattro tavole con `gpt_image_2_6`, 4K, qualità alta: linea di marea, scala e muri, rupe e promontorio, dettagli. 13 crediti sui 20 concordati, saldo 317,17, nessun rifacimento. Servono solo da guida per modellare. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-piante-rocce-porto-2026-12-28.md](prompts/tavole-piante-rocce-porto-2026-12-28.md).
