@@ -173,7 +173,7 @@ voci:
       - 863
     prove: []
     note: >-
-      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; dieci sono pronte (PR 892) e aspettano il parere di Valerio.
+      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; dieci sono pronte (PR 892). Programma approvato il 28/12/2026: si correggono pietra, venature e ruggine, poi corda, vimini, legna, fuliggine, usura e bagnato.
 
   - id: R-009
     titolo: Erba che non spunta
@@ -304,7 +304,7 @@ voci:
       - 890
     prove: []
     note: >-
-      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; per il corpo sceglie solo Tripo. Nella notte Wren completo in Blender, con mani, abiti separati e scheletro (PR 890): terzo giro sulla testa finito, costo sul PC 1,2 ms a distanza di gioco e circa 8,6 in primo piano. Aspetta il parere di Valerio; non è ancora nel gioco.
+      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; per il corpo sceglie solo Tripo. Nella notte Wren completo in Blender, con mani, abiti separati e scheletro (PR 890): terzo giro sulla testa finito, costo sul PC 1,2 ms a distanza di gioco e circa 8,6 in primo piano. Il 28/12/2026 Valerio approva il modello («mi convince»). In corso occhi e pelle più vicini alla tavola, poi alleggerimento senza perdere qualità; non è ancora nel gioco.
 
   - id: R-015
     titolo: 'Wren: scheletro e animazioni'
@@ -321,7 +321,7 @@ voci:
       - Braccia e gambe tengono almeno il 90% del volume nelle pose estreme
       - La ripresa in Godot coincide con quella di Blender
       - Valerio approva il video rallentato da quattro lati
-    stato: chiesto
+    stato: in_corso
     corsia: 'Wren: animazioni e arma'
     fasi:
       - 2
@@ -329,6 +329,8 @@ voci:
       - 4
     pr: []
     prove: []
+    note: >-
+      Il 28/12/2026 Valerio approva metodo e programma: movimenti catturati con licenza adatta, rifiniti a mano in Blender, passaggi e piedi curati in Godot. Prima tavola e correzioni dello scheletro (98 ossa), poi la sola camminata; una clip di riferimento per il colpo pesante, 35 crediti.
 
   - id: R-016
     titolo: Tracciare richieste, lavoro fatto e lavoro in corso
@@ -445,7 +447,7 @@ voci:
     fatto_quando:
       - Metodo scritto e approvato da Valerio
       - La camminata di Wren passa tutti gli otto passi
-    stato: chiesto
+    stato: in_corso
     corsia: 'Wren: animazioni e arma'
     fasi:
       - 0
@@ -454,7 +456,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Metodo scritto nella scheda Wren del piano: movimento umano vero come base, rifinitura a mano, prova in gioco. Completa la R-015.
+      Metodo scritto nella scheda Wren del piano: movimento umano vero come base, rifinitura a mano, prova in gioco. Completa la R-015. Approvato il 28/12/2026; manca la prova sulla camminata.
 
   - id: R-022
     titolo: Ottimizzare come uno studio e inventare tecniche nuove per Godot
@@ -592,7 +594,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026. Il 28/12/2026 approva la prova subito dopo la testa, a quattro versioni, con adattamento a Godot 4.7.2 e una nostra copia migliorata. Prova fatta: Claude consiglia la nostra copia solo da vicino e il materiale normale a distanza di gioco. Da verificare.
+      È Human Shaders di MatMADNESS, confermato da Valerio il 27/12/2026. Il 28/12/2026 approva la prova subito dopo la testa, a quattro versioni, con adattamento a Godot 4.7.2 e una nostra copia migliorata. Prova fatta: Claude consiglia la nostra copia solo da vicino e il materiale normale a distanza di gioco. Il 28/12/2026 Valerio ha chiesto di vedere il confronto di occhi e pelle; si correggono verso la tavola.
 
   - id: R-028
     titolo: Accordo su tavole e spesa, test dei modelli di immagine
@@ -662,7 +664,7 @@ voci:
       - 889
     prove: []
     note: >-
-      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. La casa dei pescatori è unita al porto senza stacchi (PR 889) e si prova dal Desktop: da 72 a 87 fps, 2,2 GB. Aspetta il parere di Valerio; poi le altre tre.
+      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. La casa dei pescatori è unita al porto senza stacchi (PR 889) e si prova dal Desktop: da 72 a 87 fps, 2,2 GB. Il 28/12/2026 Valerio dà il via alle altre stanze: prima si correggono luce del giorno e legno troppo rosso nella casa, poi rimessa, loggia e locanda, una alla volta.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

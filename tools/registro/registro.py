@@ -182,6 +182,14 @@ def errori_piano(voci: list[dict], piano: dict) -> list[str]:
     errori += [f"{v['id']}: fasi mancanti o non previste" for v in voci if not v.get("fasi") or set(v["fasi"]) - set(fasi)]
     if piano["adesso"]["fase"] not in fasi:
         errori.append("piano.yaml: 'adesso.fase' non prevista")
+    note = set(piano.get("tavole") or {})
+    rami = [f.get(ramo, {}) for f in piano["fasi"] for ramo in ("ambiente", "wren")]
+    passi = [p for r in rami for p in r.get("passi", []) if isinstance(p, dict)]
+    citate = {p["tavole"] for p in passi if p.get("tavole")}
+    citate |= set(re.findall(r"\[\[([\w-]+)\|", piano["adesso"].get("testo", "")))
+    citate |= {t for elenco in (piano.get("tavole_voci") or {}).values() for t in elenco}
+    errori += [f"piano.yaml: raccolta di tavole '{t}' non prevista" for t in sorted(citate - note)]
+    errori += [f"piano.yaml: tavole_voci cita {c}, assente" for c in piano.get("tavole_voci") or {} if c not in {v["id"] for v in voci}]
     return errori
 
 
