@@ -249,3 +249,7 @@ tornio). Fonti: `docs/ricerche/superfici-interni/README.md`.
 `garment_surfaces.py <cartella>` crea otto tasselli di dettaglio (normali, e moltiplicatore/rugosità/occlusione) da
 scansioni CC0; con `--godot` e `--mm` rifà prima cordino e filo in Material Maker. `wren_wear_masks.py` dipinge le maschere
 di usura dalla geometria sulle UV del modello (serve scipy).
+
+## Sabbia della spiaggia (28 dicembre, prova)
+
+`sand_surfaces.py` crea cinque sabbie da 1,9 m e le orme asciutte e bagnate; `sand_beach/` è la scena di prova.

@@ -30,3 +30,7 @@ Le immagini scaricate, con fonte e confronto, stanno nei file del progetto in `r
 
 Tutte CC0: Poly Haven `fabric_leather_02`, `fabric_leather_01`, `caban`, `rough_linen`, `denim_fabric_03`;
 ambientCG `Leather030`, `Leather033A`. `Rope001` (ambientCG) solo come riferimento per cordino e filo.
+
+## Sabbia della spiaggia (28/12/2026)
+
+Poly Haven, CC0: `damp_beach_sand`, `shell_floor_01`, `sand_03`. Cieli di prova: `small_harbour_morning`, `venice_sunset`, `ouchy_pier`.

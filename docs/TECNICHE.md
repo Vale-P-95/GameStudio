@@ -1068,6 +1068,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trappole:** le pieghe lunghe di una scansione si riconoscono subito in un tassello di 12 cm (scegliere il ritaglio più uniforme); le costine del farsetto sono già nel modello e non vanno rifatte nel tassello.
 - **Dove sta:** script in `tools/art/material_maker/`, grafi in `assets/art/characters/wren/materials/`.
 
+### Sabbia della spiaggia: scansioni, forme in Material Maker e orme come altezze
+- **Stato:** in prova (28/12), in attesa del parere di Valerio. Non usata nel porto.
+- **Problema:** la sabbia del porto è piatta e uguale ovunque e le orme sono solo macchie.
+- **Come funziona:** cinque superfici da 1,9 m (asciutta, compatta, increspata, con conchiglie, smossa): grana e colore da scansioni CC0, increspature e calpestio da un nodo shader di Material Maker. Le orme sono mappe di altezza (stivale di cuoio con chiodi): sull'asciutto franate, sul bagnato nette; la griglia del terreno si abbassa e l'onda le cancella. Conchiglie e sassolini interi sono disegnati da funzioni procedurali in Python sopra la sabbia compatta: la scansione di gusci triti da sola sembrava terra screpolata.
+- **Come si usa:** `tools/art/material_maker/sand_surfaces.py`, prova in `tools/art/material_maker/sand_beach/`. Nessun credito.
+- **Misurato:** solo nel cloud senza scheda video. Millisecondi e memoria nel porto non misurati.
+- **Trappole:** un rumore fine sul bordo dell'orma diventa a denti di sega sulla griglia; il bagnato non va dipinto nella texture, lo dà lo shader della riva.
+- **Dove sta:** `tools/art/material_maker/sand_surfaces.py`, `sand_beach/`.
+
 ### Geometria che si infittisce da vicino
 - **Origine:** adattata
 - **Stato:** in prova, cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.
