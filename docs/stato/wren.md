@@ -3,7 +3,7 @@
 > **Dal 27/12/2026 Wren si rifà da capo** (D-071, D-072, D-076): uomo di 20 anni, un solo vestito e una sola spada. Il modello descritto qui sotto è quello ancora nel gioco.
 > - **Fatto (PR 890, non nel gioco):** modello completo in Blender con scheletro da 98 ossa, approvato da Valerio il 28/12; altezza 1,80 m (D-080); materiali dei vestiti (PR 901) montati.
 > - **In corso:** occhi, ombre dei capelli e primi piani verso le [tavole di dettaglio](../../assets/ai-generated/prompts/wren-primi-piani-2026-12-28.md), confronto con e senza Human Shaders. Regola: in Godot nessun peggioramento visibile rispetto a Blender.
-> - **Animazioni (D-081):** sei con lo stesso metodo. Camminata, corsa, salto e capriola corretti dopo il parere di Valerio; dei due colpi si sceglie fra le versioni A e B. Un solo giro sul PC, con la versione definitiva di viso e corpo.
+> - **Animazioni (D-081):** sei con lo stesso metodo. Camminata, corsa, salto e capriola corretti dopo il parere di Valerio; colpi scelti da Valerio: leggero a una mano, pesante a spazzata. Un solo giro sul PC, con la versione definitiva di viso e corpo.
 
 Stato al 28/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
@@ -25,7 +25,7 @@ Stato al 28/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
   - **Altezza 1,80 m** (suola compresa, senza capelli; 1,83 con). Scala uniforme: le proporzioni sono identiche al millesimo. La spada segue la mano: da 95 a 100,6 cm.
   - Versioni leggere [misurate sul PC](../TECNICHE.md#versioni-per-la-distanza-con-le-espressioni): 7,5 ms in primo piano, 0,9 a distanza di gioco.
   - **Camminata** da movimento catturato, con giacca, borsa e capelli che seguono ([come](../TECNICHE.md#camminata-dal-movimento-catturato)); [provata su scale e rampe](../../prototypes/wren-passo/README.md). In attesa del parere di Valerio.
-  - **Le sei animazioni** (camminata, corsa a 6 m/s, salto, capriola, colpo leggero, colpo pesante) vengono da movimento catturato ([come](../TECNICHE.md#salti-capriole-e-colpi-da-movimento-catturato)). Dopo il parere di Valerio (28/12) corsa e atterraggio sono corretti e ogni colpo ha due versioni, A e B, fra cui scegliere. Non nel gioco.
+  - **Le sei animazioni** (camminata, corsa a 6 m/s, salto, capriola, colpo leggero, colpo pesante) vengono da movimento catturato ([come](../TECNICHE.md#salti-capriole-e-colpi-da-movimento-catturato)). Dopo il parere di Valerio (28/12) corsa e atterraggio sono corretti e i due colpi sono scelti: montante a una mano e spazzata larga. Sono la base, quelli personalizzati verranno dopo. Non nel gioco.
   - Modello e texture definitivi nei file del progetto, `wren/corpo/definitivo/`.
 
 ## Decisioni e perché
@@ -43,7 +43,7 @@ Stato al 28/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Lancia e balestra guardate solo a occhio con il vestito 1.
 
 ## Prossimo passo
-Wren realistico: scelta di Valerio fra i colpi A e B, poi film in Godot a 2560x1440 sul suo PC con l'aspetto definitivo. Da rifinire: capelli ancora granulosi e scuri a distanza di gioco.
+Wren realistico: film in Godot a 2560x1440 sul suo PC con l'aspetto definitivo. Da rifinire: capelli ancora granulosi e scuri a distanza di gioco.
 
 Decidere se le PR 563 e 580 vanno unite o chiuse.
 

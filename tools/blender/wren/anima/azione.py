@@ -56,6 +56,8 @@ PREDEFINITI = {
     "lama": None,
     # mani guidate a mano, negli assi del petto dal mezzo delle spalle: [secondo finale, sinistra, dietro, alto, peso 0-1]
     "mani": None,
+    # verso del gomito sinistro, negli stessi assi: [secondo finale, sinistra, dietro, alto, peso]
+    "gomito_sinistro": None,
     # giri in piu' attorno alla verticale, in gradi, coppie [secondo finale, gradi]: positivo = verso la sinistra di Wren.
     # Le braccia seguono il petto; i piedi restano dove sono.
     "torci": {},
@@ -69,6 +71,15 @@ PREDEFINITI = {
 
 
 # ------------------------------------------------------------------ segnali
+def quasi_teso(spalla, polso, lungo, da=0.92, fino=0.985):
+    """Avvicina il polso alla spalla quando il braccio sta per tendersi, cosi' non arriva di colpo al limite."""
+    via = polso - spalla
+    d, soglia, resto = np.linalg.norm(via), da * lungo, (fino - da) * lungo
+    if d <= soglia:
+        return polso
+    return spalla + via / d * (soglia + resto * math.tanh((d - soglia) / resto))
+
+
 def liscia(x, sigma):
     if sigma <= 0:
         return x
@@ -286,6 +297,10 @@ class Arma:
             self.a_mano = liscia(v / np.linalg.norm(v, axis=1)[:, None], 1.0)
         self.guardia = scheda["guardia"]
         self.in_guardia = curva(self.guardia["peso"], n) if self.guardia else np.zeros(n)
+        self.sinistro_fuori = np.zeros((n, 4))
+        if scheda["gomito_sinistro"]:
+            chiavi = np.array(scheda["gomito_sinistro"], float)
+            self.sinistro_fuori = np.column_stack([curva(chiavi[:, [0, i]].tolist(), n) for i in (1, 2, 3, 4)])
         if scheda["mani"]:
             chiavi = np.array(scheda["mani"], float)
             self.posti = np.column_stack([curva(chiavi[:, [0, i]].tolist(), n) for i in (1, 2, 3)])
@@ -297,6 +312,7 @@ class Arma:
         self.spinta, self.svolta = np.zeros((n, 3)), np.zeros((n, 3))
         self.filo, self.punte, self.avanti, self.giri = None, np.zeros((n, 3)), np.zeros((n, 3)), 0
         self.segue = scheda["filo_segue"]
+        self.gomiti, self.gomiti_lisci = {q: np.zeros((n, 3)) for q in "RL"}, None
         self.piano = None
         if scheda["piano"]:
             self.ritardo, self.peso = (curva(scheda["piano"][x], n) for x in ("ritardo", "peso"))
@@ -346,7 +362,7 @@ class Arma:
             lama = math.cos(math.radians(nuovo)) * f + math.sin(math.radians(nuovo)) * lato
             self.angoli[k] = ang
             g = self.in_guardia[k]
-            if g or np.any(self.via[k]) or np.any(self.torce[k]):
+            if g or self.gomiti_lisci is not None or np.any(self.via[k]) or np.any(self.torce[k]):
                 polso = spalla + a * u + b * f
                 verso_gomito = u * (1 - g)
                 if g:
@@ -358,8 +374,11 @@ class Arma:
                         lama = verso(lama * (1 - g) + g * (petto @ verso(np.array(self.guardia["lama"]))))
                 lama = verso(C.da_vettore(self.torce[k]) @ lama)
                 polso = polso + self.via[k]
+                if self.gomiti_lisci is not None:
+                    verso_gomito, polso = self.gomiti_lisci["R"][k], quasi_teso(spalla, polso, a + b)
                 gomito, polso, _ = C.due_ossa(spalla, polso, a, b, verso_gomito, 0.995)
                 u, f = verso(gomito - spalla), verso(polso - gomito)
+            self.gomiti["R"][k] = verso(a * u / 2 - b * f / 2 + 1e-9)
             mano = self.mano(q, lama, f if self.filo is None else self.filo[k])
             self.manico = spalla + a * u + b * f + mano @ self.presa[q]["centro"]
             self.lama = lama
@@ -370,12 +389,18 @@ class Arma:
         posto = self.manico - self.lama * self.sotto
         g = self.in_guardia[k]
         verso_gomito = u * (1 - g) + 1.5 * g * (P.d["DEF-spine.003"] @ np.array([0.5, -0.1, -0.85]))
+        fuori = self.sinistro_fuori[k]
+        verso_gomito = verso_gomito * (1 - fuori[3]) + fuori[3] * (P.d["DEF-spine.003"] @ fuori[:3])
+        guidato = g or fuori[3]
+        if self.gomiti_lisci is not None:
+            verso_gomito, guidato = self.gomiti_lisci["L"][k], True
         for _ in range(6):
             mano = self.mano(q, self.lama, f)
             polso = posto - mano @ self.presa[q]["centro"]
-            gomito, polso, _ = C.due_ossa(spalla, polso, a, b, verso_gomito if g else u, 0.995)
+            gomito, polso, _ = C.due_ossa(spalla, polso, a, b, verso_gomito if guidato else u, 0.995)
             u, f = verso(gomito - spalla), verso(polso - gomito)
         self.sinistro[k] = gomito, polso
+        self.gomiti["L"][k] = verso(a * u / 2 - b * f / 2 + 1e-9)
         lontano = np.linalg.norm(posto - mano @ self.presa[q]["centro"] - spalla) - 0.985 * (a + b)
         self.staccata[k] = max(0.0, lontano)
         if lontano > 0:  # la sinistra non arriva al manico: le mani tornano verso di lei
@@ -432,6 +457,8 @@ class Arma:
             v = liscia(self.lame, 1.3)
             self.a_mano = v / np.linalg.norm(v, axis=1)[:, None]
         self.giri += 1
+        if self.a_mano is not None and self.giri == 2:  # a braccio quasi teso il gomito non ha un verso stabile
+            self.gomiti_lisci = {q: liscia(self.gomiti[q], s) for q, s in (("R", 4.0), ("L", 2.5))}
         if self.giri > 2 and self.a_mano is not None:
             self.orienta_filo()
         return float(np.linalg.norm(self.spinta, axis=1).max())

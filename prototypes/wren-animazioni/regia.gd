@@ -132,7 +132,8 @@ func _carica(mossa: String) -> void:
 		m["anca"].append(_sk.get_bone_global_pose(anca).origin)
 	var carta := "res://anim/%s.json" % mossa
 	if FileAccess.file_exists(carta):
-		var r: Array = JSON.parse_string(FileAccess.get_file_as_string(carta))
+		var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(carta))
+		var r: Array = dati["spada_al_fotogramma_0"]
 		var b := Basis(
 			Vector3(r[0][0], r[1][0], r[2][0]),
 			Vector3(r[0][1], r[1][1], r[2][1]),
