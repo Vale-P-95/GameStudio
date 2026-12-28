@@ -12,7 +12,7 @@ Immagini (JPG a piena risoluzione 2K): file di progetto `concept-2026-12-23/`, u
 
 ## Come produrre
 
-- Massima risoluzione e massimo dettaglio: texture 4K, contorno seppia sottile, confronto con la tavola prima di unire.
+- Massima risoluzione e massimo dettaglio: texture 4K, nessun contorno disegnato (D-078), confronto con la tavola prima di unire.
 - Ogni tavola contiene più varianti: si producono tutte, non solo il pezzo grande.
 - Proporzioni sul protagonista di 1,70 m.
 - Image-to-3D costa crediti: controllare il saldo, gli ultimi 60 sono riservati ai concept.

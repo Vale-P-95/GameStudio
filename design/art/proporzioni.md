@@ -4,7 +4,7 @@ Richiesta di Valerio (22/12/2026): le fisicità di creature e personaggi devono 
 
 ## Regole
 
-1. **Wren è il metro**: 1,70 m, testa (mento-cima) circa 0,30 m.
+1. **Wren è il metro**: 1,80 m per il nuovo Wren e per il porto rifatto (D-080, 28/12/2026). Il modello e le terre ancora nel gioco, e le misure qui sotto, sono su 1,70 m, testa (mento-cima) circa 0,30 m.
 2. **La taglia di una creatura è quella della sua scheda** in `design/bestiary/schede-dettaglio/`; altezza e peso sono ripetuti nel [bestiario](../bestiary/bestiario.md). Eccezione: se Valerio ha chiesto una taglia diversa (Ḫumbaba, 7 m).
 3. **Teste umane**: la testa di un bambino non è mai più grande di quella di un adulto. Pim, circa 1,25 m, ha la testa ridotta al 78%.
 4. **Mani umane**: le mani dei quattro uomini sono ridotte all'85%, vicine a quelle di Wren e delle donne. Gli attrezzi restano della loro misura.
