@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 15:50. Hai fissato il traguardo: 60 fotogrammi al secondo stabili a 2560 × 1440 sul tuo PC, con la grafica che vuoi. Hai approvato la [[mappa|mappa definitiva]]: porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. Sulla carta è pronta, il modello grigio è in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Spesi finora circa 378 crediti, saldo 310,67: prima alle tavole, video solo se li chiedi tu."
+  testo: "Aggiornato il 28/12 alle 16:50. Traguardo: 60 fotogrammi al secondo stabili a 2560 × 1440. Le prime misure sul tuo PC danno 42-56 nelle [[casa|stanze]], prima dell'ingrandimento: si alleggerisce per prima la rimessa di sera, senza perdere qualità. Hai approvato gli [[occhi|occhi di Wren]], le [[mosse|sei mosse di base]] con [[ab|leggero B e pesante A]], il [[zone|modello grigio delle tre zone]], [[piante2|piante e rocce]] e la direzione del [[meteo|meteo]]. In corso: tavole delle tre zone, studio del relitto, archi e gocce della pioggia, Wren da vicino. Il giro sul PC è uno solo, dopo il tuo sì su Wren. Spesi finora circa 396 crediti, saldo 292,67."
 
 fasi:
   - nome: Stile e concept
@@ -20,7 +20,9 @@ fasi:
         - {testo: "Quattro tavole di piante e rocce, approvate", stato: fatto, tavole: piante}
         - {testo: "Obiettivo finale fissato: porto più Cantina del mare, Cava e pineta, Secca del relitto", stato: fatto}
         - {testo: "Schede e pianta delle tre zone, approvate sulla carta", stato: fatto, tavole: mappa}
-        - {testo: "Modello grigio delle tre zone, da percorrere", stato: in corso}
+        - {testo: "Modello grigio delle tre zone, approvato", stato: fatto, tavole: zone}
+        - {testo: "Tavole delle tre zone: una d'insieme e una di dettaglio ciascuna", stato: in corso}
+        - {testo: "Relitto: navi vere, pianta e modello grigio, poi due tavole dopo il tuo sì", stato: in corso}
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
@@ -43,17 +45,18 @@ fasi:
       passi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
         - {testo: "Luce di mezzogiorno e tramonto", stato: in corso, tavole: luci}
-        - {testo: "Cielo e meteo: raccolti i riferimenti veri, poi scena di prova", stato: in corso}
+        - {testo: "Pioggia, coperto e foschia: direzione approvata; si correggono archi, gocce e nuvole, poi tramonto e giorno", stato: in corso, tavole: meteo}
         - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, tavole: fronte}
-        - {testo: "Acqua: colore e riva che resta bagnata approvati; restano pioggia e misura sul PC", stato: in corso, tavole: acqua}
+        - {testo: "Acqua: colore e riva che resta bagnata approvati; restano schiuma, Wren in acqua e misura sul PC", stato: in corso, tavole: acqua}
         - {testo: "Tecniche di pioggia, acqua, vento, cielo e fisica raccolte in una pagina", stato: fatto, link: "https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf"}
-        - {testo: "Casa e rimessa più grandi, 62-87 fps sul PC a 1920 × 1080, da rimisurare a 2560 × 1440: si controlla che nulla si sia perso", stato: in corso, tavole: casa}
-        - {testo: "Loggia e locanda un po' più grandi, una alla volta", tavole: interni}
+        - {testo: "Casa, rimessa, loggia e locanda più grandi: oggetti e passaggi controllati, si chiude il confronto con le tavole", stato: in corso, tavole: casa}
+        - {testo: "Prima misura a 2560 × 1440, stanze prima dell'ingrandimento: casa 46-56 fps, rimessa 42-55", stato: fatto}
+        - {testo: "Alleggerire a parità di resa: punto peggiore 23 ms, ne servono 16,7", stato: in corso}
         - {testo: "Superfici degli interni da foto e scansioni vere", stato: fatto, tavole: superfici}
-        - {testo: "Sabbia della spiaggia, con impronte e bagnato", stato: in corso}
+        - {testo: "Sabbia della spiaggia: base approvata, si porta nel porto", stato: in corso, tavole: sabbia}
         - {testo: "Esterni del porto: selciato, assi, ardesia, reti, cime, barche; poi armi e metalli"}
         - {testo: "Scoglio campione con alghe e pozze, approvato", stato: fatto, tavole: angolo}
-        - {testo: "Le altre specie di piante e rocce", stato: in corso, tavole: piante}
+        - {testo: "Altre specie di piante e rocce approvate: ritocchi a pini, roccia e fascia della marea, poi si posano nel porto", stato: in corso, tavole: piante2}
         - Molo e scalinata
         - {testo: "Gradini, tramonto e malta corretti; la punta dello scarpone si risolve sul nuovo Wren", stato: in corso, tavole: notte}
         - Erba e suoni al livello finale
@@ -80,7 +83,8 @@ fasi:
         - {testo: Sei viste del volto approvate, stato: fatto, tavole: volto}
         - {testo: "Testa 3D scelta: forma di Meshy, pelle di Tripo", stato: fatto, tavole: teste}
         - {testo: "Wren completo in Blender: modello approvato", stato: fatto, tavole: wren-3d}
-        - {testo: "Primi piani: abiti montati; occhi e ombre dei capelli verso le tavole nuove", stato: in corso, tavole: primi-piani}
+        - {testo: "Occhi di Wren approvati: \"ora sì che ci siamo\"", stato: fatto, tavole: occhi}
+        - {testo: "Primi piani: ombre dei capelli e pelle", stato: in corso, tavole: primi-piani}
         - {testo: "In Godot nessun peggioramento rispetto a Blender; in arrivo il confronto con Human Shaders", stato: in corso, tavole: parita}
         - {testo: "Materiali dei vestiti in Material Maker", stato: fatto, tavole: abiti}
         - {testo: "Alleggerimento senza perdere qualità, dai capelli", stato: in corso}
@@ -107,11 +111,13 @@ fasi:
       passi:
         - {testo: "Metodo approvato: movimenti veri catturati, rifiniti a mano in Blender", stato: fatto}
         - {testo: "Camminata vista: ginocchia più distese, mani da rifare, scalini", stato: in corso, tavole: camminata-wren}
-        - {testo: "Un giro unico sul PC, solo con la versione definitiva di Wren"}
-        - {testo: "Corsa, salto e capriola con lo stesso metodo", tavole: movimento}
+        - {testo: "Un giro unico sul PC, dopo il tuo sì sulla versione definitiva di Wren"}
+        - {testo: "Sei mosse di base approvate come partenza", stato: fatto, tavole: mosse}
+        - {testo: "Da correggere: atterraggio del salto, braccia nella corsa", stato: in corso, tavole: mosse}
         - Partenze, arresti, giri e passi di lato
-        - {testo: "Colpo leggero e pesante con lo stesso metodo; video da 35 crediti sospeso", tavole: colpo}
+        - {testo: "Colpi scelti: leggero B e pesante A; video da 35 crediti sospeso", stato: fatto, tavole: ab}
         - Una alla volta, ognuna chiusa prima della successiva
+        - "Colpi personalizzati di Wren, dopo le animazioni di base e la mappa completa"
     cancello: Tutta la terra regge il confronto con l'angolo campione?
     ricevi: The Narrows completa e un video rallentato di ogni animazione
 
@@ -120,7 +126,7 @@ fasi:
       titolo: Vita e fluidità
       passi:
         - Suoni e vita del villaggio
-        - Prestazioni dentro i 16,7 ms
+        - 60 fotogrammi stabili a 2560 × 1440 in tutta la terra
         - Caccia finale ai difetti
     wren:
       titolo: Sensazione in mano
@@ -312,8 +318,10 @@ tavole:
       - "spada-3d.jpg|Tavola e modello"
       - "wren-spada.jpg|La tavola"
   occhi:
-    titolo: "Occhi e pelle"
+    titolo: "Gli occhi di Wren"
     file:
+      - "occhi-09.jpg|Prima, adesso, Blender e una foto vera: approvati"
+      - "occhi-08.jpg|Sotto sette luci"
       - "wren-occhi.jpg|Confronto con la tavola e quattro materiali"
       - "wren-materiali.mp4|I materiali del volto in Godot"
   wren-3d:
@@ -365,6 +373,44 @@ tavole:
       - "acqua-riva.mp4|Riva che resta bagnata, accanto al vero: approvata"
       - "acqua-porto.jpg|Porto e vasche di prova, prima e dopo"
       - "acqua-vero.jpg|Acqua vera e acqua delle vasche, sotto la stessa luce"
+  zone:
+    titolo: "Le tre zone in modello grigio"
+    file:
+      - "zone-grigio.mp4|I tre giri, percorsi per intero"
+      - "zone-visuali.jpg|Le visuali più strette"
+      - "mappa-pianta.jpg|La pianta con i tre giri"
+  piante2:
+    titolo: "Piante e rocce, secondo gruppo"
+    file:
+      - "gruppo2-1.jpg|Rupe, pini e spiaggia"
+      - "gruppo2-2.jpg|Il prato in cima"
+      - "gruppo2-3.jpg|Rocce e ciottoli"
+      - "gruppo2-4.jpg|L'angolo campione corretto"
+      - "gruppo2-5.jpg|Accanto alle foto vere"
+  meteo:
+    titolo: "Pioggia, coperto e foschia"
+    file:
+      - "meteo-1.jpg|Prima e dopo"
+      - "meteo-2.jpg|Pioggia verso il mare"
+      - "meteo-5.jpg|Pioggia sulla pietra"
+      - "meteo-3.jpg|Coperto"
+      - "meteo-4.jpg|Foschia"
+  sabbia:
+    titolo: "La sabbia della spiaggia"
+    file:
+      - "sabbia.jpg|Campioni, impronte e bagnato"
+      - "sabbia-onda.mp4|L'onda sulla sabbia"
+  mosse:
+    titolo: "Le sei mosse di base"
+    file:
+      - "mosse.mp4|Anteprima: camminata, corsa, salto, capriola e i due colpi"
+      - "mov-corsa.jpg|La tavola di camminata e corsa"
+      - "mov-salto.jpg|La tavola di salto e capriola"
+  ab:
+    titolo: "I due colpi a confronto"
+    file:
+      - "leggero-ab.mp4|Colpo leggero: scelto il B"
+      - "pesante-ab.mp4|Colpo pesante: scelto l'A"
   mappa:
     titolo: La mappa definitiva sulla carta
     file:
@@ -393,14 +439,14 @@ tavole:
 
 # Raccolte mostrate nella scheda di un obiettivo del registro.
 tavole_voci:
-  R-002: [acqua, luci]
-  R-003: [angolo, piante]
+  R-002: [acqua, meteo, luci]
+  R-003: [piante2, angolo, piante]
   R-007: [interni, casa]
-  R-008: [superfici, angolo, abiti]
+  R-008: [superfici, sabbia, angolo, abiti]
   R-010: [porto]
-  R-014: [altezza, primi-piani, abiti, wren-3d, occhi, wren-corpo, wren-vestito, corpo]
-  R-015: [camminata-wren, colpo, movimento, scheletro]
-  R-031: [mappa]
+  R-014: [occhi, altezza, primi-piani, abiti, wren-3d, wren-corpo, wren-vestito, corpo]
+  R-015: [mosse, ab, camminata-wren, colpo, movimento, scheletro]
+  R-031: [zone, mappa]
   R-019: [porto, fronte]
   R-020: [spada-3d, presa, bozze]
   R-024: [porto, interni, wren-corpo]

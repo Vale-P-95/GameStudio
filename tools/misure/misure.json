@@ -3,7 +3,7 @@
   "nome": "porto",
   "titolo": "Porto intero, voce per voce",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "7fb564a59",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -15,18 +15,19 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 15,
+  "minuti": 25,
   "attesi": [
    "costi.md",
    "costi.json"
   ],
-  "pagina": "costi.md"
+  "pagina": "costi.md",
+  "spazio_gb": 3.5
  },
  {
   "nome": "stanze",
   "titolo": "Stanze del porto, voce per voce e FSR 2",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "7fb564a59",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -41,18 +42,19 @@
    "casa,rimessa,loggia,locanda",
    "voci"
   ],
-  "minuti": 40,
+  "minuti": 50,
   "attesi": [
    "misure.md",
    "misure.json"
   ],
-  "pagina": "misure.md"
+  "pagina": "misure.md",
+  "spazio_gb": 0.1
  },
  {
   "nome": "riva",
   "titolo": "Rocce e piante del porto, gruppo per gruppo",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "7fb564a59",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -66,18 +68,19 @@
    "2560x1440",
    "riva"
   ],
-  "minuti": 15,
+  "minuti": 25,
   "attesi": [
    "costi.md",
    "costi.json"
   ],
-  "pagina": "costi.md"
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
  },
  {
   "nome": "meteo",
   "titolo": "Cielo e meteo del porto",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "7fb564a59",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -90,17 +93,18 @@
    "{uscita}",
    "--size=2560x1440"
   ],
-  "minuti": 10,
+  "minuti": 20,
   "attesi": [
    "harbour_sky_bench.json"
   ],
-  "pagina": "harbour_sky_bench.json"
+  "pagina": "harbour_sky_bench.json",
+  "spazio_gb": 0.1
  },
  {
   "nome": "wren",
   "titolo": "Wren da vicino",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "7fb564a59",
+  "commit": "97c70b9f1",
   "comando": [
    "{godot}",
    "--path",
@@ -112,12 +116,13 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 10,
+  "minuti": 20,
   "attesi": [
    "wren_costi.md",
    "wren_costi.json"
   ],
-  "pagina": "wren_costi.md"
+  "pagina": "wren_costi.md",
+  "spazio_gb": 0.1
  },
  {
   "nome": "acqua",
@@ -128,20 +133,21 @@
    "{python}",
    "{copia}/tools/godot/harbour_water_bench.py",
    "{godot}",
-   "{uscita}"
+   "{uscita}",
+   "--senza-film"
   ],
   "minuti": 50,
   "attesi": [
-   "confronto.md",
-   "camminata.avi"
+   "confronto.md"
   ],
-  "pagina": "confronto.md"
+  "pagina": "confronto.md",
+  "spazio_gb": 0.6
  },
  {
   "nome": "sabbia",
   "titolo": "Sabbia, prima e dopo",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "93f8aa3d6",
+  "commit": "5a142e3bf",
   "comando": [
    "{python}",
    "{copia}/tools/godot/sand_bench.py",
@@ -152,6 +158,7 @@
   "attesi": [
    "confronto.md"
   ],
-  "pagina": "confronto.md"
+  "pagina": "confronto.md",
+  "spazio_gb": 0.1
  }
 ]

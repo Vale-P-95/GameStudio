@@ -4,7 +4,7 @@ extends GdUnitTestSuite
 ## through on foot, without a jump, a vault or a fall. One Wren per route, all at once.
 
 ## The beach is not a floor: its sand rises and falls by this much around the layout (m).
-const BUMPS := 0.1
+const BUMPS := 0.05
 const LEVEL := preload("res://src/levels/narrows_porto/narrows_porto.tscn")
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 ## A corner of a route is taken within this distance (m).

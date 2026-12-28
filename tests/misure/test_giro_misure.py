@@ -50,6 +50,48 @@ class Giro(unittest.TestCase):
     def volte(self, nome):
         return len((self.uscita / nome / "volte").read_text())
 
+    def test_senza_posto_per_tutto_il_giro_non_parte(self):
+        with self.assertRaises(giro_misure.Fermo) as fermo:
+            self.fai([self.voce("enorme", spazio_gb=10**6)])
+        self.assertIn("--spazio", str(fermo.exception))
+        self.assertFalse((self.uscita / "enorme").exists())
+
+    def test_il_file_che_godot_riscrive_non_ferma_il_giro_e_resta_com_era(self):
+        riscritto = self.copia / giro_misure.RISCRITTO
+        riscritto.write_text("uno")
+        self.git("add", ".")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "due")
+        riscritto.write_text("due")
+        self.assertTrue(self.fai([self.voce("buona", commit=self.git("rev-parse", "HEAD").strip())]))
+        self.assertEqual(riscritto.read_text(), "due")
+        self.assertIn(giro_misure.RISCRITTO, self.git("status", "--porcelain"))
+
+    def test_in_una_copia_parziale_arrivano_i_file_delle_misure(self):
+        for nome in ("tools/godot/misura.tscn", "altro/b.txt"):
+            (self.copia / nome).parent.mkdir(parents=True, exist_ok=True)
+            (self.copia / nome).write_text("x")
+        self.git("add", ".")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "due")
+        self.git("sparse-checkout", "set", "--no-cone", "/a.gd")
+        elenco = self.copia.parent / "percorsi.txt"
+        elenco.write_text("# nota\n/tools/godot/\n")
+        giro_misure.completa(self.copia, elenco)
+        self.assertTrue((self.copia / "a.gd").exists())
+        self.assertTrue((self.copia / "tools/godot/misura.tscn").exists())
+        self.assertFalse((self.copia / "altro/b.txt").exists())
+
+    def test_libera_solo_le_importazioni_che_nessuno_nomina(self):
+        cache = self.copia / ".godot" / "imported"
+        cache.mkdir(parents=True)
+        usata, passata, altra = (cache / nome for nome in (f"a.png-{'a' * 32}.ctex", f"a.png-{'b' * 32}.ctex", "nota.txt"))
+        for file in (usata, passata, altra):
+            file.write_text("x")
+        (self.copia / "a.import").write_text(f'path="res://.godot/imported/{usata.name}"')
+        giro_misure.conto_dello_spazio([], self.copia, self.uscita)
+        self.assertTrue(passata.exists())
+        giro_misure.conto_dello_spazio([], self.copia, self.uscita, libera=True)
+        self.assertEqual([usata.exists(), passata.exists(), altra.exists()], [True, False, True])
+
     def test_una_misura_fallita_non_ferma_le_altre_e_si_riprende_da_li(self):
         rotta = self.voce("rotta", [sys.executable, "-c", "raise SystemExit(3)"])
         self.assertFalse(self.fai([rotta, self.voce("buona")]))

@@ -105,6 +105,9 @@ func _ready() -> void:
 	var spots := _shore_spots() if args.has("riva") else await _worst_spots()
 	if spots.is_empty():
 		_faults.append("nessun punto con terra sotto")
+	# Without a graphics card this only proves that everything runs: one place in each light will do.
+	if _software:
+		spots = spots.slice(0, 1)
 	for light: String in NarrowsPorto.LIGHTS:
 		for spot in spots:
 			await _go(light, spot)
@@ -380,6 +383,8 @@ func _worst_spots() -> Array[Vector4]:
 		var place: Dictionary = _level.data["luoghi"][title]
 		var at := NarrowsPorto.point_of(place["punto"])
 		stops.append(Vector4(at.x, at.y, at.z, deg_to_rad(place["gradi"])))
+	if _software:
+		stops = stops.slice(0, stops.size(), 12)
 	var seen: Array[Dictionary] = []
 	for light: String in NarrowsPorto.LIGHTS:
 		for stop in stops:
