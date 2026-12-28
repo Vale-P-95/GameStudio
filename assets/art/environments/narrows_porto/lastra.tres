@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/lastra_colore.webp" id="1_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/lastra_normali.webp" id="2_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/lastra_orm.webp" id="3_orm"]
+
+[resource]
+resource_name = "lastra"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_colore")
+orm_texture = ExtResource("3_orm")
+ao_enabled = true
+ao_light_affect = 0.3
+normal_enabled = true
+normal_texture = ExtResource("2_normali")
+texture_filter = 5

@@ -11,7 +11,7 @@ import math
 import bpy
 import numpy as np
 
-LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0}
+LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0, "lastra": 2.0, "giunta": 0.8, "assito": 1.6}
 # il colore dei vertici arriva lineare al gioco: qui si scrive come lo si vede
 RIPETE = np.array([4.0, 3.48])  # metri coperti da una ripetizione di ardesia_lontana: 12 file da 29 cm
 CURVA = {"legno": 1.6, "ferro": 2.2, "corda": 1.45, "pesce": 2.2}
@@ -139,6 +139,9 @@ def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, ruvido=0.006, g
         uv[chi, :, 0], uv[chi, :, 1] = q[chi][:, :, a], q[chi][:, :, b]
     if fibra is None:  # ogni pietra girata a modo suo: la grana non corre tutta dalla stessa parte
         uv = (uv[:, :, ::-1] if can.caso.random() < 0.5 else uv) * can.caso.choice((-1, 1), 2)
+        if materiale == "lastra":  # ogni lastra ha il suo verso e la sua scala di grana
+            t = can.caso.uniform(0, 2 * math.pi)
+            uv = uv @ np.array([(math.cos(t), math.sin(t)), (-math.sin(t), math.cos(t))]) * can.a_caso(0.75, 1.3)
     uv += can.caso.random(2) * LATI[materiale]
     c = np.asarray(colore, float)[None] * np.ones((len(p), 1))
     if dentro:
@@ -279,7 +282,7 @@ def piano_fitto(can, materiale, x0, x1, y0, y1, z, colore, passo=0.3):
 def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spesso=0.12, chiara=0.92, sporco=None, muschio=None, passo=0.2):
     """Lastre irregolari a filari. La faccia di sopra sta a `z` o poco sotto: Wren non inciampa."""
     filari = corsi(can, y1 - y0, *riga) + y0
-    piano_fitto(can, "pietra", x0, x1, y0, y1, z - 0.013, (0.34, 0.31, 0.26))
+    piano_fitto(can, "giunta", x0, x1, y0, y1, z - 0.012, (0.92, 0.90, 0.86))
     for a, b in zip(filari[:-1], filari[1:]):
         x = x0 - can.a_caso(0, 0.4)
         while x < x1 - 0.02:
@@ -288,20 +291,20 @@ def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spe
             if x1 - (x + w) < 0.25:
                 d = x1
             if d - s > 0.12:
-                giu = can.a_caso(0.0, 0.005)
-                c = tinta_pietra(can, chiara, can.a_caso(0, 0.7)) * can.a_caso(0.82, 1.08)
+                giu = can.a_caso(0.0, 0.003)
+                c = tinta_pietra(can, chiara, can.a_caso(0, 0.7)) * can.a_caso(0.70, 1.14)
                 if sporco:
                     c = c * sporco((s + d) / 2, (a + b) / 2)
                 storto = can.caso.uniform(-0.012, 0.012, 4)
 
                 def porta(p, s=s, d=d, a=a, b=b, giu=giu, storto=storto):
                     u, v = p[:, 0] / (d - s), p[:, 1] / (b - a)
-                    x_ = p[:, 0] + s + 0.006 + storto[0] * v + storto[1] * (1 - v)
-                    y_ = p[:, 1] + a + 0.006 + storto[2] * u + storto[3] * (1 - u)
+                    x_ = p[:, 0] + s + 0.012 + storto[0] * v + storto[1] * (1 - v)
+                    y_ = p[:, 1] + a + 0.012 + storto[2] * u + storto[3] * (1 - u)
                     return np.stack([x_, y_, z - giu - spesso + np.minimum(p[:, 2], spesso)], 1)
 
-                blocco(can, "pietra", (d - s - 0.012, b - a - 0.012, spesso), porta, 0.018, passo, 0.001, 0.003, c,
-                       senza=((2, 0),), dentro=0.3, muschio=muschio((s + d) / 2, (a + b) / 2) * can.a_caso(0, 1) if muschio else 0)
+                blocco(can, "lastra", (d - s - 0.024, b - a - 0.024, spesso), porta, can.a_caso(0.022, 0.045), passo, 0.002, 0.004, c,
+                       senza=((2, 0),), dentro=0.36, muschio=muschio((s + d) / 2, (a + b) / 2) * can.a_caso(0, 1) if muschio else 0)
                 if muschio and can.caso.random() < muschio((s + d) / 2, (a + b) / 2) * 0.7:
                     cuscino(can, (s + can.a_caso(-0.01, 0.01), can.a_caso(a, b), z - 0.012), can.a_caso(0.05, 0.13), lungo_y=can.a_caso(1.2, 2.6))
             x = d if d == x1 else x + w
