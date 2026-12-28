@@ -1,6 +1,11 @@
 extends GdUnitTestSuite
 
-const ROOM := "res://src/levels/narrows_porto/casa_pescatori.tscn"
+const ROOMS: Array[String] = [
+	"res://src/levels/narrows_porto/casa_pescatori.tscn",
+	"res://src/levels/narrows_porto/rimessa_interno.tscn",
+	"res://src/levels/narrows_porto/loggia_interno.tscn",
+	"res://src/levels/narrows_porto/locanda_interno.tscn",
+]
 const LAYOUT := "res://src/levels/narrows_porto/data/porto_grigio.json"
 const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
 const SECONDS := 60.0
@@ -41,31 +46,67 @@ func test_the_fire_breathes_within_bounds_and_always_the_same_way() -> void:
 	assert_float(jump).is_less(0.2)
 
 
+func test_the_sway_of_the_shadows_dies_away_with_distance() -> void:
+	assert_float(RoomFire.sway_seen_from(0.0)).is_equal(1.0)
+	assert_float(RoomFire.sway_seen_from(RoomFire.SWAY_SEEN.x)).is_equal(1.0)
+	assert_float(RoomFire.sway_seen_from(RoomFire.SWAY_SEEN.y)).is_equal(0.0)
+
+
+func test_only_the_room_near_the_eye_shades_the_open_sky() -> void:
+	var room := AABB(Vector3.ZERO, Vector3(6.0, 3.0, 7.0))
+	assert_bool(LitRoom.is_near(room, Vector3(3.0, 1.6, 3.0))).is_true()
+	assert_bool(LitRoom.is_near(room, Vector3(3.0, 1.6, 7.0 + LitRoom.NEAR * 0.9))).is_true()
+	assert_bool(LitRoom.is_near(room, Vector3(3.0, 1.6, 7.0 + LitRoom.NEAR * 1.1))).is_false()
+
+
 func test_the_room_takes_the_place_of_pieces_that_exist() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))
 	var names: Dictionary[String, bool] = {}
 	for piece: Dictionary in data["pezzi"]:
 		names[piece["nome"]] = true
-	var room: LitRoom = auto_free((load(ROOM) as PackedScene).instantiate())
-	for title in room.replaces:
-		assert_bool(names.has(title)).override_failure_message(title).is_true()
+	for scene in ROOMS:
+		for title in _room(scene).replaces:
+			assert_bool(names.has(title)).override_failure_message(title).is_true()
 
 
 func test_every_material_of_the_room_has_its_look() -> void:
-	var room: LitRoom = auto_free((load(ROOM) as PackedScene).instantiate())
-	var built: Node = auto_free(room.model.instantiate())
-	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
-		for i in drawn.mesh.get_surface_count():
-			var worn := drawn.mesh.surface_get_material(i).resource_name
-			assert_bool(room.looks.has(worn)).override_failure_message(worn).is_true()
-	for look: RoomLook in room.looks.values():
-		if not look.texture.is_empty():
-			assert_bool(ResourceLoader.exists(TEXTURES % [look.texture, "colore"])).is_true()
+	for scene in ROOMS:
+		var room := _room(scene)
+		var built: Node = auto_free(room.model.instantiate())
+		for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
+			for i in drawn.mesh.get_surface_count():
+				var worn := drawn.mesh.surface_get_material(i).resource_name
+				assert_bool(room.looks.has(worn)).override_failure_message(scene + worn).is_true()
+		for look: RoomLook in room.looks.values():
+			if not look.texture.is_empty():
+				var file := TEXTURES % [look.texture, "colore"]
+				assert_bool(ResourceLoader.exists(file)).override_failure_message(file).is_true()
 
 
 func test_the_bounced_light_has_a_layer_for_each_source() -> void:
-	var room: LitRoom = auto_free((load(ROOM) as PackedScene).instantiate())
-	assert_int(room.layers.get_layers()).is_equal(2 + LitRoom.SUN_HOURS.size())
+	for scene in ROOMS:
+		assert_int(_room(scene).layers.get_layers()).is_equal(2 + LitRoom.SUN_HOURS.size())
+
+
+func test_the_shader_looks_at_every_opening_of_the_room() -> void:
+	for scene in ROOMS:
+		var room := _room(scene)
+		assert_int(room.opening_at.size()).is_equal(room.opening_half.size())
+		assert_int(room.opening_at.size()).is_between(1, LitRoom.OPENINGS)
+
+
+func test_each_candle_has_its_flame_on_the_wick() -> void:
+	var candles: CandleFlames = auto_free(CandleFlames.new())
+	candles.wicks = [Vector3(1, 2, 3), Vector3(4, 5, 6)]
+	add_child(candles)
+	assert_int(candles.multimesh.instance_count).is_equal(2)
+	var flame := CandleFlames.on_the_wick(candles.wicks[1], 1)
+	assert_float(flame.origin.x).is_equal(4.0)
+	assert_float(flame.origin.y).is_between(5.0, 5.0 + CandleFlames.SIZE.y)
+
+
+func _room(scene: String) -> LitRoom:
+	return auto_free((load(scene) as PackedScene).instantiate())
 
 
 func test_wren_leaves_the_shade_of_the_open_air_at_the_door() -> void:

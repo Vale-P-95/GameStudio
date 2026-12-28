@@ -17,9 +17,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import rimessa_barche as R  # noqa: E402
-from pezzi_interni import (CASTAGNO, CORDA, LINO, MIELE, assi_di, cavicchio, ceppo, filo_grosso, liscia, pesa_normali, ritorta, secchio, sgabello,  # noqa: E402
+from pezzi_interni import (CASTAGNO, CORDA, LINO, MIELE, assi_di, cavicchio, ceppo, filo_grosso, liscia, pesa_normali, raddrizza, ritorta, secchio, sgabello,  # noqa: E402
                            tavola, trave_vera)
-from pezzi_veri import Cantiere, anello, arco, banco, blocco, botte, filo, onda, tinta_pietra, tornito  # noqa: E402
+from pezzi_veri import Cantiere, anello, arco, banco, blocco, botte, curva_arco, filo, onda, piano_fitto, tinta_pietra, tornito  # noqa: E402
 
 Z, META = R.Z, R.META
 A, B, C, D = R.X0 + R.PARETE, R.X1 - R.PARETE, R.Y0 + R.MURO, R.pianta.FONDO_RIMESSA  # il fondo è scavato nella rupe, sotto la falda
@@ -34,6 +34,7 @@ QUERCIA = CASTAGNO * (1.02, 1.03, 1.05)
 FRESCO = MIELE * (1.02, 1.04, 1.02)
 FERRO = (0.19, 0.18, 0.17)
 SUOLO = R.QUOTA
+FONDI = (SUOLO - 0.035, SUOLO - 0.013)
 
 
 def legno_vecchio(c, da, a, largo, alto, colore=None, su=(0, 0, 1), passo=0.12, storta=0.008, tondo=0.014, senza=(), **_):
@@ -94,8 +95,7 @@ def pavimento(c):
     for a, b in zip(bordi[::2], bordi[1::2]):
         R.pavimento(c, a, b, R.Y0 - 0.01, D + 0.03, SUOLO, riga=(0.42, 0.72), pezzo=(0.5, 1.05), chiara=0.92, sporco=chiaro, muschio=verde, passo=0.14)
     a, b, z = A - 0.1, B + 0.1, SUOLO - 0.035
-    q = np.array([(a, R.Y0, z), (b, R.Y0, z), (b, D + 0.1, z), (a, D + 0.1, z)])
-    c.aggiungi("pietra", q, [[0, 1, 2, 3]], q[None][:, :, :2], (0.20, 0.17, 0.14), False)
+    piano_fitto(c, "pietra", a, b, R.Y0, D + 0.1, z, (0.20, 0.17, 0.14))
     for x in guide:  # travi unte: sporgono due dita, chi cammina non inciampa
         for y0, y1 in ((R.Y0 - 0.01, 12.8), (12.808, 17.15)):
             trave_vera(c, (x, y0, SUOLO - 0.045), (x, y1, SUOLO - 0.045), 0.158, 0.13, QUERCIA * 0.52, spacchi=1, ascia=0.002, tondo=0.016, passo=0.10, storta=0.001)
@@ -124,6 +124,13 @@ def muri(c):
         R.muro_magro(c, R.PILA, R.IMPOSTA, lambda p, x=x: dentro(p + (x, 0, 0)), pezzo=(0.24, 0.62), corso=(0.20, 0.36), chiara=1.02, **modi)
     for x in R.CENTRI:
         arco(c, R.LARGA + 0.02, R.IMPOSTA, R.ALTA - R.IMPOSTA + 0.01, 0.09, lambda p, x=x: dentro(p + (R.X1 - x, 0, 0)), conci=17, alto=0.36, sporge=0.02, chiara=1.05)
+    for x in R.CENTRI:  # la malta nel mezzo del muro: fra i conci di fuori e quelli di dentro non passa l'aria
+        r, sotto = curva_arco(R.LARGA, R.ALTA - R.IMPOSTA)
+        a = np.linspace(-1, 1, 49) * math.asin(R.LARGA / 2 / r)
+        q = np.array([(x + math.sin(v) * k, y, Z + R.IMPOSTA - sotto + math.cos(v) * k) for y in (R.Y0 + 0.22, C - 0.16) for k in (r + 0.05, r + 0.62) for v in a])
+        f = np.array([[i, i + 1, 49 + i + 1, 49 + i] for i in range(48)])
+        f = np.concatenate([f, f[:, ::-1] + 98])
+        c.aggiungi("pietra", q, f, q[f][:, :, [0, 2]], (0.36, 0.33, 0.29), False)
     R.muro_magro(c, R.X1 - R.X0, R.tetto_a(C) - Z - 0.42 - R.IMPOSTA, lambda p: dentro(p + (0, 0, R.IMPOSTA)), fondo=lambda x: R.curva(x, 0.36 * 1.03) + 1e-9, **fitto, **modi)
 
 
@@ -136,6 +143,8 @@ def tetto(c):
     for y in (C - 0.12, D + 0.12):
         z = R.tetto_a(y) - R.TRAVETTO[1] / R.SU[0] - 0.17
         legno_vecchio(c, (A - 0.05, y, z), (B + 0.05, y, z), 0.26, 0.31)
+        for a, b in zip(*(lambda t: (t[:-1], t[1:]))(np.linspace(A - 0.05, B + 0.05, 6))):  # fra travetto e travetto: ferma il vento
+            tavola(c, (b - a - 0.004, 0.026, 0.27), (a, y - 0.013, R.tetto_a(y) - 0.30), QUERCIA * 0.84, passo=0.4)
     for x in (A + 0.02, B - 0.02):  # timpani: ritti e tavole
         for y, giu in ((META, 0.42), *((q, 0.30) for s in R.ARCARECCI for q in (R.in_falda(0, s, 0.2)[1], R.in_falda(0, s, 0.2, True)[1]))):
             legno_vecchio(c, (x, y, R.GRONDA - 0.1), (x, y, R.tetto_a(y) - giu), 0.16, 0.16, su=(1, 0, 0))
@@ -149,9 +158,11 @@ def tetto(c):
             y += w
     for lato in (False, True):
         file = int(R.FALDA / 0.21)
-        for i in range(file):
+        for i in (*range(file), *((-1, -2) if lato else ())):  # il muro di fondo sta oltre la gronda, sotto la rupe: il tavolato ci arriva sopra
+            if i == -1:
+                stato = c.caso.bit_generator.state
             s0, s1 = R.FALDA * i / file, R.FALDA * (i + 1) / file
-            if R.in_falda(0, s1, 0)[1] < C - 0.35:
+            if not lato and R.in_falda(0, s1, 0)[1] < C - 0.35:
                 continue
             x = A - 0.1 - c.a_caso(0, 1.0)
             while x < B + 0.1:
@@ -168,11 +179,13 @@ def tetto(c):
                 if not lato:
                     f, uv = f[:, ::-1], uv[:, ::-1]
                 c.aggiungi("tavole", q, f, uv, MIELE * (0.94, 0.95, 0.95) * c.a_caso(0.74, 1.0), False)
+        if lato:  # il resto della stanza esce uguale a prima
+            c.caso.bit_generator.state = stato
         n = int((R.X1 - R.X0 + 2 * R.SPORTO) / 0.72)
         for i in range(n + 1):
             x = R.X0 - R.SPORTO + 0.08 + (R.X1 - R.X0 + 2 * R.SPORTO - 0.16) * i / n
             if A - 0.05 < x < B + 0.05:
-                da = max(0.05, (C - 0.3 - R.Y0 + R.SPORTO) / R.SU[0])
+                da = -0.30 if lato else max(0.05, (C - 0.3 - R.Y0 + R.SPORTO) / R.SU[0])
                 trave_vera(c, R.in_falda(x, da, 0.066, lato), R.in_falda(x, R.FALDA - 0.02, 0.066, lato), 0.112, 0.112, QUERCIA * 0.98, spacchi=1, ascia=0.003, passo=0.11, storta=0.004, teste=False)
         for s in R.ARCARECCI:
             giu = R.TRAVETTO[1] + R.ARCARECCIO[1] / 2
@@ -180,6 +193,13 @@ def tetto(c):
     z = R.COLMO - R.TRAVETTO[1] / R.SU[0] - 0.13
     trave_vera(c, (A - 0.05, META, z), (B + 0.05, META, z), 0.175, 0.25, QUERCIA * 0.92, spacchi=2, ascia=0.005, teste=False)
     R.trave = vero
+    buio = (0.05, 0.042, 0.036)  # dietro le fessure di tetto e timpani non si deve vedere il cielo
+    for lato, gronda in ((False, 0.02), (True, -0.40)):
+        q = np.array([R.in_falda(v, s, 0.012, lato) for v, s in ((A - 0.3, gronda), (B + 0.3, gronda), (B + 0.3, R.FALDA), (A - 0.3, R.FALDA))])
+        c.aggiungi("tavole", q, [[0, 1, 2, 3] if lato else [3, 2, 1, 0]], [[(0, 0), (1, 0), (1, 1), (0, 1)]], buio, False)
+    for x, f in ((A - 0.075, [0, 1, 2, 3, 4]), (B + 0.075, [4, 3, 2, 1, 0])):
+        q = np.array([(x, y, z) for y, z in ((C - 0.2, R.GRONDA - 0.45), (D + 0.2, R.GRONDA - 0.45), (D + 0.2, R.tetto_a(D + 0.2) - 0.02), (META, R.COLMO - 0.02), (C - 0.2, R.tetto_a(C - 0.2) - 0.02))])
+        c.aggiungi("tavole", q, [f], [[(0, 0), (1, 0), (1, 1), (0.5, 1), (0, 1)]], buio, False)
 
 
 # ---------------------------------------------------------------- barca
@@ -567,6 +587,7 @@ def costruisci(solo=None):
         c = Cantiere(700 + i)
         for f in pezzi:
             f(c)
+        raddrizza(c)
         o = c.finisci("Rimessa" + nome)
         pesa_normali(o)
         sporca(o)

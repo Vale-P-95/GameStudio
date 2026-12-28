@@ -15,6 +15,9 @@ const GLOW := 1.57
 ## How bright the flame is on the picture, whatever the eye does (`eye`): seen by an eye open on a
 ## dark room it would burn to white.
 const FLAME_SEEN := 2.9
+## From the first distance (m) to the second the sway of the shadows dies away: further off nobody
+## sees it, and a light that stands still keeps the shadow it has already drawn.
+const SWAY_SEEN := Vector2(10.0, 15.0)
 
 ## Width, height and depth of the flames (m).
 @export var size := Vector3(0.46, 0.50, 0.34)
@@ -25,6 +28,9 @@ const FLAME_SEEN := 2.9
 @export var light_fades := 1.35
 @export var light_range := 7.0
 @export var noise_seed := 3
+## Whether two pictures are enough for its shadows, instead of six. Not in a large room: far from
+## the hearth their points are so wide that they draw stripes on the walls.
+@export var short_shadows := true
 ## Height of the bright heart over the bed (m).
 @export var heart_height := 0.27
 
@@ -35,6 +41,8 @@ var eye := 1.35
 ## Share of its light that is seen on the room: by day the eye closes and a fire lights little more
 ## than its own hearth (LitRoom).
 var share := 1.0
+## How much its heart moves: at 0 the shadows stand still, and are drawn again only for who moves.
+var sway := 1.0
 
 var _time := 0.0
 var _light: OmniLight3D
@@ -78,6 +86,12 @@ func _ready() -> void:
 	_light.omni_attenuation = light_fades
 	_light.light_size = 0.07
 	_light.shadow_enabled = true
+	# Its walls stop it: of the harbour outside, drawn again at every flicker, nothing would be seen.
+	_light.shadow_caster_mask = LitRoom.SHAPE_LAYER | LitRoom.GUEST_LAYER
+	if short_shadows:
+		_light.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
+	else:
+		_light.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 	_light.shadow_bias = 0.03
 	_light.light_specular = 0.08
 	add_child(_light)
@@ -89,7 +103,8 @@ func _process(delta: float) -> void:
 	_time += delta
 	level = level_at(_time, noise_seed, size.x)
 	_light.light_energy = light_energy * level * share
-	_light.position = Vector3.UP * heart_height + sway_at(_time, noise_seed, size.x)
+	var moves := sway * sway_seen_from(_eye_distance())
+	_light.position = Vector3.UP * heart_height + sway_at(_time, noise_seed, size.x) * moves
 	_flame.set_shader_parameter(&"level", level)
 	_flame.set_shader_parameter(&"clock", _time)
 	_flame.set_shader_parameter(&"brightness", FLAME_SEEN / eye)
@@ -138,6 +153,16 @@ static func sway_at(time: float, salt: int, wide: float) -> Vector3:
 		(FlickerLight.value_noise(time * pace, salt + 67) - 0.5) * 0.20 * wide,
 		(FlickerLight.value_noise(time * pace * 0.7, salt + 83) - 0.5) * 0.12 * wide
 	)
+
+
+## Share of the sway left for an eye `distance` metres away.
+static func sway_seen_from(distance: float) -> float:
+	return 1.0 - smoothstep(SWAY_SEEN.x, SWAY_SEEN.y, distance)
+
+
+func _eye_distance() -> float:
+	var camera := get_viewport().get_camera_3d()
+	return 0.0 if camera == null else camera.global_position.distance_to(global_position)
 
 
 ## Four fields that repeat, in one volume: flames, embers and smoke move in the same air.

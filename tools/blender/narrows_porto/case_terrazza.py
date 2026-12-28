@@ -361,7 +361,7 @@ def porta(c, casa):
     if tipo == "aperta":  # il vano è libero e l'anta grigia resta contro il muro, dentro
         fondo = PIETRA + MURO - 0.01
         soglia(c, posa, fondo)
-        spalle(c, posa, ALTA - 0.02, fondo, SCALPORE)
+        spalle(c, posa, ALTA - 0.02, PIETRA + MURO - pianta.SPALLA_CASA, SCALPORE)  # più dentro ci sono le pietre della stanza
         for y, w in ((0.10, 0.28), (0.385, 0.27)):  # due travi affiancate portano il muro sopra la porta
             esce = 0.42 if y < 0.2 else 0.18
             a, b = posa(np.array([(-LARGA / 2 - esce, y, ALTA + 0.12), (LARGA / 2 + esce, y, ALTA + 0.12)]))

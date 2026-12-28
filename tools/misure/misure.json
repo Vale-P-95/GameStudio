@@ -1,9 +1,9 @@
 [
  {
   "nome": "porto",
-  "titolo": "Porto, voce per voce",
+  "titolo": "Porto intero, voce per voce",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "851ed06c1023d05d6eaed558831b9a6a88d72b7f",
+  "commit": "COMPOSTO",
   "comando": [
    "{godot}",
    "--path",
@@ -23,28 +23,36 @@
   "pagina": "costi.md"
  },
  {
-  "nome": "acqua",
-  "titolo": "Acqua, prima e dopo",
-  "ramo": "claude/project-thread-nq3n19",
-  "commit": "8f4692675",
+  "nome": "stanze",
+  "titolo": "Stanze del porto, voce per voce e FSR 2",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "COMPOSTO",
   "comando": [
-   "{python}",
-   "{copia}/tools/godot/harbour_water_bench.py",
    "{godot}",
-   "{uscita}"
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/narrows_rooms_bench.tscn",
+   "--",
+   "{uscita}",
+   "20",
+   "casa,rimessa,loggia,locanda",
+   "voci"
   ],
-  "minuti": 50,
+  "minuti": 40,
   "attesi": [
-   "confronto.md",
-   "camminata.avi"
+   "misure.md",
+   "misure.json"
   ],
-  "pagina": "confronto.md"
+  "pagina": "misure.md"
  },
  {
   "nome": "riva",
   "titolo": "Rocce e piante del porto, gruppo per gruppo",
-  "ramo": "claude/project-thread-463ie3",
-  "commit": "afc8bfc71726b48cce14b86d03bceb0069cd36e4",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "COMPOSTO",
   "comando": [
    "{godot}",
    "--path",
@@ -64,5 +72,86 @@
    "costi.json"
   ],
   "pagina": "costi.md"
+ },
+ {
+  "nome": "meteo",
+  "titolo": "Cielo e meteo del porto",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "COMPOSTO",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_sky/harbour_sky_bench.tscn",
+   "--",
+   "{uscita}",
+   "--size=2560x1440"
+  ],
+  "minuti": 10,
+  "attesi": [
+   "harbour_sky_bench.json"
+  ],
+  "pagina": "harbour_sky_bench.json"
+ },
+ {
+  "nome": "wren",
+  "titolo": "Wren da vicino",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "COMPOSTO",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/wren_closeup_cost.tscn",
+   "--",
+   "{uscita}"
+  ],
+  "minuti": 10,
+  "attesi": [
+   "wren_costi.md",
+   "wren_costi.json"
+  ],
+  "pagina": "wren_costi.md"
+ },
+ {
+  "nome": "acqua",
+  "titolo": "Acqua, prima e dopo",
+  "ramo": "claude/project-thread-nq3n19",
+  "commit": "71c198471",
+  "comando": [
+   "{python}",
+   "{copia}/tools/godot/harbour_water_bench.py",
+   "{godot}",
+   "{uscita}"
+  ],
+  "minuti": 50,
+  "attesi": [
+   "confronto.md",
+   "camminata.avi"
+  ],
+  "pagina": "confronto.md"
+ },
+ {
+  "nome": "sabbia",
+  "titolo": "Sabbia, prima e dopo",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "93f8aa3d6",
+  "comando": [
+   "{python}",
+   "{copia}/tools/godot/sand_bench.py",
+   "{godot}",
+   "{uscita}"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "confronto.md"
+  ],
+  "pagina": "confronto.md"
  }
 ]

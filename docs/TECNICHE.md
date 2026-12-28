@@ -47,17 +47,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Acqua e riva](#acqua-e-riva) | 16 | 8 | 5 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
-| [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
+| [Luce e ombre](#luce-e-ombre) | 37 | 8 | 19 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 26 | 9 | 6 |
 | [Piante](#piante) | 15 | 6 | 2 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 23 | 12 | 2 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 9 | 5 | 4 |
-| [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 14 |  |  |
+| [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
 
@@ -166,6 +166,10 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="macchie-di-sole-sotto-le-chiome"></a>[Macchie di sole sotto le chiome](tecniche/luce.md#macchie-di-sole-sotto-le-chiome) | scartata | Disegnava a terra le macchie di sole che filtrano fra le foglie. |
 | <a id="ombre-che-si-allargano-con-la-distanza"></a>[Ombre che si allargano con la distanza](tecniche/luce.md#ombre-che-si-allargano-con-la-distanza) | scartata | Sfumava le ombre quanto più erano lontane da ciò che le fa. |
 | <a id="strati-di-luce-salvati-senza-schermo"></a>[Strati di luce salvati senza schermo](tecniche/luce.md#strati-di-luce-salvati-senza-schermo) | scartata | Salvava la luce delle stanze direttamente da Godot senza schermo. |
+| <a id="sole-che-entra-in-una-stanza-cotta-solo-dalle-sue-aperture"></a>[Sole che entra in una stanza cotta solo dalle sue aperture](tecniche/luce.md#sole-che-entra-in-una-stanza-cotta-solo-dalle-sue-aperture) | nel porto di prova | Dentro una stanza il sole batte solo dove passa davvero da una porta o da una finestra. |
+| <a id="candele-senza-lampade"></a>[Candele senza lampade](tecniche/luce.md#candele-senza-lampade) | nel porto di prova | Le candele accese illuminano la stanza senza aggiungere una sola luce in tempo reale. |
+| <a id="riflessi-del-mare-sulle-volte"></a>[Riflessi del mare sulle volte](tecniche/luce.md#riflessi-del-mare-sulle-volte) | nel porto di prova | La luce del sole rimbalzata dal mare corre sui soffitti delle stanze aperte sull'acqua. |
+| <a id="pulizia-della-luce-calcolata-nei-punti"></a>[Pulizia della luce calcolata nei punti](tecniche/luce.md#pulizia-della-luce-calcolata-nei-punti) | strumento in uso | Toglie puntini e macchie dalla luce calcolata in Blender, senza ricalcolarla. |
 
 ### Nebbia, fumo e raggi
 
@@ -334,6 +338,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="precisione-di-calcolo-adattiva-vrs"></a>[Precisione di calcolo adattiva (VRS)](tecniche/fluidita.md#precisione-di-calcolo-adattiva-vrs) | scartata | Calcolava meno colori nelle zone piatte dell'immagine. |
 | <a id="altre-prove-di-alleggerimento"></a>[Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Quattro prove per disegnare meno: oggetti coperti, ombre più corte, celle più piccole, letture condivise. |
 | <a id="passare-a-godot-48-per-il-caricamento-delle-texture"></a>[Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Passare a una versione più nuova del motore per caricare le texture a pezzi. |
+| <a id="ombre-leggere-delle-stanze"></a>[Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine. |
 
 ### Telecamera
 
@@ -383,6 +388,7 @@ Schede complete: [tecniche/blender.md](tecniche/blender.md)
 | <a id="ritocco-economico-di-una-tavola"></a>[Ritocco economico di una tavola](tecniche/blender.md#ritocco-economico-di-una-tavola) | strumento in uso | Corregge solo un ritaglio della tavola con il modello economico. |
 | <a id="addon-e-strumenti-di-blender-non-adottati"></a>[Addon e strumenti di Blender non adottati](tecniche/blender.md#addon-e-strumenti-di-blender-non-adottati) | scartata | Elenco degli strumenti di Blender valutati e non adottati, con il motivo. |
 | <a id="tavola-illustrata-sfocata-come-disposizione"></a>[Tavola illustrata sfocata come disposizione](tecniche/blender.md#tavola-illustrata-sfocata-come-disposizione) | scartata | Usava la vecchia tavola sfocata per tenere le posizioni in un nuovo stile. |
+| <a id="controllo-di-una-stanza-prima-di-calcolarne-la-luce"></a>[Controllo di una stanza prima di calcolarne la luce](tecniche/blender.md#controllo-di-una-stanza-prima-di-calcolarne-la-luce) | strumento in uso | Trova da solo facce al rovescio, oggetti appesi al nulla, superfici stirate e fessure sul cielo. |
 
 ### Suono e musica
 
