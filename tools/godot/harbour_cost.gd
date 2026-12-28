@@ -70,6 +70,8 @@ var _eye: Camera3D
 var _camera: Camera3D
 var _folder := ""
 var _software := false
+## The lights to look in: all of them, or only those named among the arguments.
+var _lights: Array[String] = []
 ## What is really drawn, in pixels.
 var _size := Vector2i.ZERO
 var _began := 0
@@ -91,6 +93,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var args := OS.get_cmdline_user_args()
 	_folder = args[0] if args.size() > 0 else "user://harbour_cost"
+	_lights.assign(NarrowsPorto.LIGHTS.filter(func(light: String) -> bool: return args.has(light)))
+	if _lights.is_empty():
+		_lights.assign(NarrowsPorto.LIGHTS)
 	var size := FULL_SIZE
 	if args.size() > 1:
 		var sides := args[1].split("x")
@@ -108,13 +113,13 @@ func _ready() -> void:
 	# Without a graphics card this only proves that everything runs: one place in each light will do.
 	if _software:
 		spots = spots.slice(0, 1)
-	for light: String in NarrowsPorto.LIGHTS:
+	for light: String in _lights:
 		for spot in spots:
 			await _go(light, spot)
 			await _round(light, spot)
 			await _compare(light, spot)
 			_write()
-	for light: String in NarrowsPorto.LIGHTS:
+	for light: String in _lights:
 		for spot in spots:
 			if _spent() > LAST_START and not _software:
 				continue
@@ -386,7 +391,7 @@ func _worst_spots() -> Array[Vector4]:
 	if _software:
 		stops = stops.slice(0, stops.size(), 12)
 	var seen: Array[Dictionary] = []
-	for light: String in NarrowsPorto.LIGHTS:
+	for light: String in _lights:
 		for stop in stops:
 			var ground := _ground_under(stop)
 			if ground == Vector3.INF:
