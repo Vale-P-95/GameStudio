@@ -59,4 +59,4 @@ Higgsfield ha condizioni sue, che qui non sono state verificate.
 | Case, muri, torri, castelli, ponti, recinti, mobili, casse, attrezzi semplici | Creature, personaggi, volti, animali |
 | Prop ripetuti in molte copie e pezzi modulari | Forme organiche uniche (alberi monumentali, statue) |
 
-Restano validi concept Higgsfield, texture 4K, contorno seppia sottile e confronto con il concept prima di unire.
+Restano validi concept Higgsfield, texture 4K, nessun contorno disegnato (D-078) e confronto con il concept prima di unire.

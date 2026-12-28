@@ -5,7 +5,7 @@ Skill usate: `analisi-giochi-riferimento` (USP e rischi di somiglianza), `worldb
 
 ## Logline
 
-In un mondo di carta e inchiostro, un'apprendista rilegatrice insegue le creature fuggite dalle pagine di un bestiario: per riportarle indietro deve prima capire il loro mito, perché ognuna ha la sua via, e quasi mai è colpirla.
+In un mondo di carta e inchiostro, un giovane apprendista rilegatore insegue le creature fuggite dalle pagine di un bestiario: per riportarle indietro deve prima capire il loro mito, perché ognuna ha la sua via, e quasi mai è colpirla.
 
 ## Pilastri (da `meccaniche-di-gioco.md` §1)
 
@@ -46,11 +46,13 @@ Concept degli ambienti: `assets/art/concept/environments/` (Cedar Deep, Hollow P
 
 ## Wren
 
-Apprendista rilegatore (genere non fissato nei documenti), più abituato ai libri che alle armi: copia, rilega, ripara. Sa solo ciò che è scritto, e il gioco fa crescere il personaggio sapendo di più, non colpendo più forte. Aspetto di default approvato: variante H (D-047), cappotto a metà coscia aperto in pannelli, sciarpa, niente mantellina. Strumento personale: un coltellino da copista, mai usato. Immagini: `assets/art/concept/characters/wren/wren_look_H_approvato.jpg`, turnaround in `key-plates/01-wren-turnaround.jpg`. Cresce con quattro assi: più Passage, forme migliori, equipaggiamento (circa +60% di danno in tutto il gioco), più vita e stamina (7+7 segmenti).
+Apprendista rilegatore, uomo di 20 anni (D-071), più abituato ai libri che alle armi: copia, rilega, ripara. Sa solo ciò che è scritto, e il gioco fa crescere il personaggio sapendo di più, non colpendo più forte. Aspetto approvato il 27/12/2026: giacca ocra aperta su farsetto trapuntato verde salvia, bracciale a sinistra e spada a foglia (D-072, D-076); alto 1,80 m (D-080). Strumento personale: un coltellino da copista, mai usato. Le immagini della variante H sono superate. Cresce con quattro assi: più Passage, forme migliori, equipaggiamento (circa +60% di danno in tutto il gioco), più vita e stamina (7+7 segmenti).
 
 Personalizzazione: armi componibili (8 famiglie, testa, manico, legatura e fino a tre innesti), quattro mantelli e accessori agganciati al modello di gioco, con una schermata dove Wren ruota in anteprima. Sei look di presentazione renderizzati in Godot: `assets/art/concept/characters/wren/looks/wren_looks_tavola.jpg`; dettagli in `design/art/wren-personalizzazione.md`.
 
-## Stile visivo ("libro illustrato vivo", D-026)
+## Stile visivo
+
+> **Dal 27/12/2026** mondo e personaggi hanno uno stile realistico, fantasy medievale, senza contorno disegnato e mai cupo (D-073, D-074, D-078). Il testo qui sotto descrive lo stile precedente (D-026): vale ancora per inchiostro vivo, Bestiario e interfaccia.
 
 3D dipinto morbido, ombreggiatura a rampa a tre toni, contorni seppia, inchiostro vivo solo per magia e stati, incisione solo per Bestiario e interfaccia; ogni creatura ha un tratto firma esagerato di circa il 30%. Palette comune carta `#F2E6CB`, seppia `#2B1D14`, oro d'inchiostro `#D9A441`; solo i mezzitoni cambiano per terra. Riferimenti già nel repo:
 

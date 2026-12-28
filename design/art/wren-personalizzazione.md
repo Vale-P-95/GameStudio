@@ -1,5 +1,7 @@
 # Wren: personalizzazione e look di presentazione
 
+> **In pausa dal 27/12/2026.** Wren ha un solo vestito e una sola spada (D-076), è un uomo di 20 anni (D-071) alto 1,80 m (D-080). Questo documento riguarda il modello precedente, ancora nel gioco.
+
 21 dicembre 2026 · Autore: sessione "Personalizzare Wren con armi e vestiti" · Stato: **bozza, modelli dai concept in gioco**
 
 Fonti: aspetto di default approvato in D-047 (variante H), `design/art/art-direction.md` (§3 Wren, palette, budget), catalogo armi in `design/mechanics/data/armi-oggetti.json`, sistema di montaggio in `src/gameplay/player/equipment/` (PR 132, 146, 158). Questo documento mostra cosa si può già combinare in gioco. Non decide statistiche: quelle restano della sessione Meccaniche.

@@ -1,5 +1,7 @@
 # I Narrows, il porto delle due rive: design del livello
 
+> **Livello precedente.** Descrive la terra di 512 × 512 m ancora nel gioco. Dal 27/12/2026 il porto si rifà in stile realistico, con edifici ripensati (D-072, D-073), e la mappa obiettivo è porto più tre zone (D-079). Schede e pianta nuove sono in corso; fino ad allora lo stato è in [narrows.md](../../../docs/stato/narrows.md).
+
 > **Fuori dal gioco (scelta di Valerio, 23/12/2026):** l'adaro non si usa e non si rifà. La sua arena (N08), la missione e il dialogo `c10_adaro_after` restano da riassegnare.
 
 *Capitolo 10, “La luna inghiottita”. Livello di 512 × 512 m, 23 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/act3-narrows-floe-script.md` (capitolo 10), `docs/world-lore.md`, `docs/quest-registry.md` (M-10, F-03, S-ST1, S-ST2, S-ST3), concept `assets/art/concept/environments/09-narrows-porto.jpg`.*
