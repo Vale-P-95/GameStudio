@@ -42,12 +42,13 @@ voci:
       - 1
       - 3
     pr:
+      - 904
       - 897
       - 865
       - 864
     prove: []
     note: >-
-      Il 28/12/2026 Valerio chiede uno studio dell'acqua: foto e video veri accanto a vasche di prova sotto luci diverse. Approva la correzione e poi il colore nel porto di prova. Approvata anche la riva che resta bagnata, sua idea. Partiti cielo e meteo, dai riferimenti veri. Restano pioggia, Wren in acqua e misura sul PC.
+      Il 28/12/2026 Valerio chiede uno studio dell'acqua: foto e video veri accanto a vasche di prova sotto luci diverse. Approva la correzione e poi il colore nel porto di prova. Approvata anche la riva che resta bagnata, sua idea. Partiti cielo e meteo, dai riferimenti veri (PR 904): direzione di pioggia, coperto e foschia approvata, si correggono archi, gocce e nuvole, poi tramonto e giorno. Restano Wren in acqua e misura sul PC.
 
   - id: R-003
     titolo: Flora varia
@@ -72,7 +73,7 @@ voci:
       - 788
     prove: []
     note: >-
-      Il 28/12/2026 Valerio approva elenco (16 specie e 5 rocce), video in grigio e quattro tavole, 13 crediti. Alberi oltre il ponte quasi dritti. Scoglio campione approvato (PR 899): si passa alle altre specie, correggendo prima alghe, lichene nero, sabbia e pozza.
+      Il 28/12/2026 Valerio approva elenco (16 specie e 5 rocce), video in grigio e quattro tavole, 13 crediti. Alberi oltre il ponte quasi dritti. Scoglio campione approvato (PR 899): si passa alle altre specie. Approvato anche il secondo gruppo: si posa nel porto dopo i ritocchi a pini, roccia nella sabbia e fascia della marea.
 
   - id: R-004
     titolo: Ogni oggetto ha un motivo
@@ -155,7 +156,7 @@ voci:
     pr:
       - 876
     prove: []
-    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps a 1920 × 1080; loggia e locanda seguono, un po'' più grandi.'
+    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps a 1920 × 1080; ingrandite anche loggia e locanda, oggetti e passaggi controllati. Resta il confronto con le tavole.'
 
   - id: R-008
     titolo: Superfici con volume
@@ -312,7 +313,7 @@ voci:
       - 890
     prove: []
     note: >-
-      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; per il corpo sceglie solo Tripo. Nella notte Wren completo in Blender, con mani, abiti separati e scheletro (PR 890): terzo giro sulla testa finito, costo sul PC 1,2 ms a distanza di gioco e circa 8,6 in primo piano. Il 28/12/2026 Valerio approva il modello («mi convince»). In corso occhi e pelle più vicini alla tavola, poi alleggerimento senza perdere qualità; non è ancora nel gioco. Altezza portata a 1,80 m e approvata. Per i primi piani due tavole di dettaglio, 6,5 crediti, e modifiche approvate a capelli, occhi, pelle, mani e abiti. Requisito di Valerio: resa in Godot praticamente uguale a Blender; capelli e abiti corretti, in corso occhi e ombre dei capelli, in arrivo il confronto con e senza Human Shaders.
+      Valerio, 27/12/2026: il risultato finale deve essere fedele alle tavole. Testa scelta fra quattro modelli: forma di Meshy, pelle di Tripo. Il 28/12/2026 approva le quattro viste del corpo; per il corpo sceglie solo Tripo. Nella notte Wren completo in Blender, con mani, abiti separati e scheletro (PR 890): terzo giro sulla testa finito, costo sul PC 1,2 ms a distanza di gioco e circa 8,6 in primo piano. Il 28/12/2026 Valerio approva il modello («mi convince»). In corso occhi e pelle più vicini alla tavola, poi alleggerimento senza perdere qualità; non è ancora nel gioco. Altezza portata a 1,80 m e approvata. Per i primi piani due tavole di dettaglio, 6,5 crediti, e modifiche approvate a capelli, occhi, pelle, mani e abiti. Requisito di Valerio: resa in Godot praticamente uguale a Blender; capelli e abiti corretti, occhi approvati da Valerio («ora si che ci siamo»), in corso ombre dei capelli e pelle.
 
   - id: R-015
     titolo: 'Wren: scheletro e animazioni'
@@ -338,7 +339,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Il 28/12/2026 Valerio approva metodo e programma: movimenti catturati con licenza adatta, rifiniti a mano in Blender, passaggi e piedi curati in Godot. Prima tavola e correzioni dello scheletro (98 ossa), poi la sola camminata; una clip di riferimento per il colpo pesante, 35 crediti. Camminata vista da Valerio: ginocchia un po' più distese, mani e dita da rifare, scalini da sistemare. Le sei animazioni si fanno tutte con lo stesso metodo e si giudicano in Godot; la clip da 35 crediti è sospesa. I filmati sul PC si fanno una volta sola, con la versione definitiva di viso e corpo.
+      Il 28/12/2026 Valerio approva metodo e programma: movimenti catturati con licenza adatta, rifiniti a mano in Blender, passaggi e piedi curati in Godot. Prima tavola e correzioni dello scheletro (98 ossa), poi la sola camminata; una clip di riferimento per il colpo pesante, 35 crediti. Camminata vista da Valerio: ginocchia un po' più distese, mani e dita da rifare, scalini da sistemare. Le sei animazioni si fanno tutte con lo stesso metodo e si giudicano in Godot; la clip da 35 crediti è sospesa. I filmati sul PC si fanno una volta sola, con la versione definitiva di viso e corpo. Viste le sei mosse, Valerio le tiene come base e sceglie leggero B e pesante A; restano da correggere atterraggio del salto e braccia nella corsa. I colpi personalizzati vengono dopo tutte le animazioni di base e la mappa completa.
 
   - id: R-016
     titolo: Tracciare richieste, lavoro fatto e lavoro in corso
@@ -693,10 +694,11 @@ voci:
       - 0
       - 2
       - 3
-    pr: []
+    pr:
+      - 910
     prove: []
     note: >-
-      Approvata sulla carta il 28/12/2026 (https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb), non ancora costruita: 146 × 86 m, circa 5.000 m² calpestabili, tre giri chiusi. A Cantina del mare sotto la locanda, B Cava e pineta, C Secca del relitto. Marea ferma, zattera al posto della barca, la vecchia terra resta solo magazzino di pezzi. Modello grigio delle tre zone in corso; poi porto finito con i tre attacchi, e infine A, B e C.
+      Approvata sulla carta il 28/12/2026 (https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb), 146 × 86 m, circa 5.000 m² calpestabili, tre giri chiusi. A Cantina del mare sotto la locanda, B Cava e pineta, C Secca del relitto. Marea ferma, zattera al posto della barca, la vecchia terra resta solo magazzino di pezzi. Modello grigio delle tre zone approvato («mi convince», PR 910). In corso le tavole, una d'insieme e una di dettaglio per zona; per il relitto prima studio, pianta e modello grigio, poi due tavole. Poi porto finito con i tre attacchi, e infine A, B e C.
 
   - id: R-032
     titolo: Tutte le tecniche del gioco in un documento
@@ -742,7 +744,7 @@ voci:
       - 908
     prove: []
     note: >-
-      Risposta di Valerio alla proposta "Puntare a 60 stabili in QHD con la grafica che vuoi". Decisione D-086. Le misure di casa e rimessa del 28/12/2026 erano a 1920 × 1080 e vanno rifatte.
+      Risposta di Valerio alla proposta "Puntare a 60 stabili in QHD con la grafica che vuoi". Decisione D-086. Le misure di casa e rimessa del 28/12/2026 erano a 1920 × 1080. Prima misura a 2560 × 1440 lo stesso giorno, con Wren ferma e stanze prima dell'ingrandimento: casa 52-56 fps di giorno e 46-52 di sera, rimessa 53-55 e 42-43; punto peggiore 23 ms. Frena la scheda video. Si alleggerisce per prima la rimessa di sera, con foto uguali prima e dopo.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
