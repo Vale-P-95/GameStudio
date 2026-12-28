@@ -228,3 +228,9 @@ those two branches again, they would bring the old atlases back. `narrows_materi
 
 `lib3d/` contiene le ricette, l'esportazione e le mappe di orizzonte della libreria: istruzioni in
 `assets/art/environments/library3d/README.md`.
+
+## Interni realistici del porto (28 dicembre, prova)
+
+`interior_surfaces.py` crea legno calpestato, intonaco a calce e muro di conci come grafi con un solo nodo
+shader (grafi in `assets/art/environments/materials/interiors/`). L'export di Material Maker scrive la
+profondità al posto dell'altezza: lo script la inverte prima di calcolare l'occlusione.
