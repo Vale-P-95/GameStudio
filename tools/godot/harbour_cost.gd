@@ -325,7 +325,8 @@ func _find_voices() -> void:
 		if lamp.shadow_enabled:
 			shadows.append([lamp, &"shadow_enabled", false])
 	_say("luci locali e loro ombre", local, keepers)
-	_say("sole ombre delle luci locali", shadows)
+	# The corners light their shadows again at every frame after sunset.
+	_say("sole ombre delle luci locali", shadows, keepers)
 	_say("luce indiretta", bounced + _on(picture, [&"sdfgi_enabled", &"ssil_enabled"]), keepers)
 	_say("occlusione ambientale", _on(picture, [&"ssao_enabled"]))
 	var beam := _level.get_node("ArchBeam")

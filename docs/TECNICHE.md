@@ -323,7 +323,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 37 | 8 | 19 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 27 | 9 | 7 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 28 | 9 | 8 |
 | [Piante](#piante) | 15 | 6 | 2 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
@@ -479,6 +479,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="base-del-masso-che-prende-la-terra"></a>[Base del masso che prende la terra](tecniche/superfici.md#base-del-masso-che-prende-la-terra) | in gioco | La base del masso si sporca di terra e prende un'ombra dove tocca il suolo. |
 | <a id="intonaco-scrostato-con-spessore"></a>[Intonaco scrostato con spessore](tecniche/superfici.md#intonaco-scrostato-con-spessore) | nel porto di prova | Dà profondità vera ai bordi dell'intonaco caduto. |
 | <a id="scansioni-libere-rielaborate-per-il-porto"></a>[Scansioni libere rielaborate per il porto](tecniche/superfici.md#scansioni-libere-rielaborate-per-il-porto) | nel porto di prova | Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole. |
+| <a id="lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto"></a>[Lastre del selciato e assi del pontile da scansioni, a confronto con le foto](tecniche/superfici.md#lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto) | nel porto di prova | Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi. |
 | <a id="trama-vista-due-volte"></a>[Trama vista due volte](tecniche/superfici.md#trama-vista-due-volte) | nel porto di prova | Ripete la trama più in piccolo, così la superficie resta nitida da vicino. |
 | <a id="sabbie-della-spiaggia-e-orme"></a>[Sabbie della spiaggia e orme](tecniche/superfici.md#sabbie-della-spiaggia-e-orme) | in prova | Cinque sabbie che si ripetono (asciutta, compatta, increspata, con conchiglie, smossa) e le orme di Wren sull'asciutto e sul bagnato. |
 | <a id="superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker"></a>[Superfici realistiche degli interni: un nodo shader dentro Material Maker](tecniche/superfici.md#superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker) | in prova | Crea legno, pietra e intonaco realistici per gli interni, con l'usura regolabile. |

@@ -6,6 +6,8 @@
 - `porta_porto.glb`, `scala_porta.glb`, `rimessa_barche.glb`, `case_terrazza.glb`: gli altri edifici, ognuno dallo script con lo
   stesso nome in `tools/blender/narrows_porto/`. Dopo una modifica a `pianta.py`: `esporta.py`, poi i cinque script.
   Anteprima in 30 secondi senza Godot: `anteprima.py`.
+- `pontile.glb`: il pontile della spiaggia (assi, travi, pali, chiodi), da `pontile.py`, già nelle misure della pianta delle zone.
+  Non è ancora montato nel porto.
 - `lanterne.glb`: le cinque lanterne, da `lanterne.py`, che stampa anche i punti delle fiamme da mettere nella scena.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.
@@ -21,6 +23,9 @@
 | ardesia | 2 m, 4K | rock_08 | 50 MB |
 | ardesia_lontana | 4 × 3,48 m, 1K | le ardesie qui sopra | 4 MB |
 | legno | 0,7 m, 2K | [rough_wood](https://polyhaven.com/a/rough_wood) | 17 MB |
+| lastra (selciato e cordolo) | 2 m, 4K | [rock_face_03](https://polyhaven.com/a/rock_face_03), con `materiali_esterni.py` | 48 MB |
+| giunta (fughe del selciato) | 0,8 m, 1K | [gravelly_sand](https://polyhaven.com/a/gravelly_sand), con `materiali_esterni.py` | 3 MB |
+| assito (assi del pontile) | 1,6 m, 4K | [wood_planks_grey](https://polyhaven.com/a/wood_planks_grey), con `materiali_esterni.py` | 48 MB |
 | corda (cime, rete, vimini) | 0,12 m, 512 | nessuna, fatta dallo script | 0,7 MB |
 | vimini (ceste da lontano) | 8 stecche per 8 file, 256 | nessuna, fatta dallo script | 0,2 MB |
 

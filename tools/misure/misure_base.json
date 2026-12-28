@@ -1,0 +1,52 @@
+[
+ {
+  "nome": "porto",
+  "titolo": "Porto intero, voce per voce",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "75e309614",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}"
+  ],
+  "minuti": 25,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 3.5
+ },
+ {
+  "nome": "riva",
+  "titolo": "Rocce e piante del porto, gruppo per gruppo",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "75e309614",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "riva"
+  ],
+  "minuti": 25,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
+ }
+]
