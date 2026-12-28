@@ -42,5 +42,5 @@ o[y0:y1,x0:x1]=np.clip(z,0,255).astype(np.uint8);cv2.imwrite('/tmp/wren-testa/T_
 for l in('dx','sx'):cv2.imwrite(f'/tmp/wren-corpo/M_colore_{l}_t.png',guad(cv2.imread(f'/tmp/wren-corpo/M_colore_{l}.png')),[cv2.IMWRITE_PNG_COMPRESSION,1])
 # iride: meno verde, bruno caldo come nella tavola
 e=cv2.imread('/tmp/wren-testa/f_occhio.png').astype(np.float32);k=e.shape[0];yy,xx=np.mgrid[:k,:k];d=np.hypot(xx-k/2,yy-k/2)/k;w=np.clip((.262-d)/.02,0,1)[...,None]
-e*=1-(1-w)*(1-np.array([.90,.91,.92],np.float32));e*=1+w*(np.array([.76,.77,.90],np.float32)-1);cv2.imwrite('/tmp/wren-testa/f_occhio_t.png',np.clip(e,0,255).astype(np.uint8))
+e*=1-(1-w)*(1-np.array([.90,.91,.92],np.float32));e*=1+w*(np.array([.76,.79,.86],np.float32)-1);cv2.imwrite('/tmp/wren-testa/f_occhio_t.png',np.clip(e,0,255).astype(np.uint8))
 cv2.imwrite('/tmp/wren-corpo/v.jpg',cv2.resize(o[y0:y1,x0:x1],None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA))

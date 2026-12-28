@@ -1,0 +1,104 @@
+"""35_narici_orecchie.py: rifà il colore di narici e orecchie, dove la texture della base è fuori posto.
+
+Uso: 35_narici_orecchie.py personaggio.blend T_colore.png f_normale.png uscita_colore.png uscita_normale.png
+
+La pelle si ricostruisce dai texel buoni appena fuori dalla zona; il bruno delle cavità segue l'occlusione vera
+della forma, quindi cade dove c'è la cavità e non dove l'aveva dipinta il generatore.
+"""
+import sys
+from pathlib import Path
+
+import bpy  # noqa: F401  (rende disponibile mathutils)
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from PIL import Image
+from scipy.spatial import cKDTree
+
+sys.path.insert(0, str(Path(__file__).parent))
+from zona_texel import Viso
+
+RAGGI_LUCE = 160
+# centro e raggi in metri, nel corpo; "piano" = assi in cui la zona è un'ellisse; "lato" = condizione sul punto
+# "cavo" = luce a cui il bruno comincia e a cui è pieno; "fonte" = quali texel attorno valgono come pelle buona
+ZONE = [
+    {
+        "nome": "narici", "piano": (0, 2), "centro": (0.0, 1.5475), "raggi": (0.0195, 0.0072), "sfuma": 0.22,
+        "lato": lambda p: p[:, 1] < -0.075, "cavo": (0.74, 0.40), "bruno": (58, 28, 22),
+        "fonte": lambda p, c: np.ones(len(p), bool),
+    },
+] + [
+    {
+        "nome": f"orecchio {s:+d}", "piano": (1, 2), "centro": (0.0015, 1.5715), "raggi": (0.0225, 0.0300), "sfuma": 0.14,
+        "lato": lambda p, s=s: p[:, 0] * s > 0.058, "sporge": (0.0605, 0.0680), "cavo": (0.60, 0.15), "bruno": (104, 56, 45),
+        "fonte": lambda p, c: (p[:, 2] < 1.560) & (c.sum(1) > np.percentile(c.sum(1), 55)),
+    }
+    for s in (1, -1)
+]
+
+blend, f_colore, f_normale, esce_colore, esce_normale = sys.argv[1:6]
+viso = Viso(blend)
+co, tri = viso.co, viso.tri
+colore = np.asarray(Image.open(f_colore).convert("RGB")).astype(np.float32)
+normale = np.asarray(Image.open(f_normale).convert("RGB")).astype(np.float32)
+
+facce = np.cross(co[tri[:, 1]] - co[tri[:, 0]], co[tri[:, 2]] - co[tri[:, 0]])
+norm = np.zeros_like(co)
+for k in range(3):
+    np.add.at(norm, tri[:, k], facce)
+norm /= np.linalg.norm(norm, axis=1, keepdims=True) + 1e-12
+i = np.arange(RAGGI_LUCE) + 0.5
+phi, th = np.arccos(1 - i / RAGGI_LUCE), np.pi * (1 + 5**0.5) * i
+raggi = np.stack([np.cos(th) * np.sin(phi), np.sin(th) * np.sin(phi), np.cos(phi)], 1)
+bvh = BVHTree.FromPolygons([Vector(c) for c in co], [tuple(map(int, t)) for t in tri])
+
+
+def apertura(vertici):
+    """Quota di luce che arriva a ogni vertice, guardando solo la forma entro 12 mm."""
+    aperto = np.ones(len(co))
+    for v in vertici:
+        n = Vector(norm[v])
+        giro = n.to_track_quat("Z", "Y")
+        colpi = [d[2] for d in raggi if bvh.ray_cast(Vector(co[v]) + n * 2e-4, giro @ Vector(d), 0.012)[0]]
+        aperto[v] = 1 - sum(colpi) / raggi[:, 2].sum()
+    return aperto
+
+
+def correggi(z):
+    a, b = z["piano"]
+    lontano = lambda p: np.hypot((p[:, a] - z["centro"][0]) / z["raggi"][0], (p[:, b] - z["centro"][1]) / z["raggi"][1])
+    centro = co[tri].mean(1)
+    facce_zona = np.nonzero((lontano(centro) < 1.7) & z["lato"](centro))[0]
+    qui, p, luce = viso.texel(facce_zona, colore.shape[0], apertura(np.unique(tri[facce_zona])))
+    r = lontano(p)
+    m = np.clip((1 - r) / z["sfuma"], 0, 1)
+    m = (m * m * (3 - 2 * m))[:, None]
+    if "sporge" in z:  # dal cranio al padiglione il passaggio è graduale, altrimenti resta un bordo a denti
+        x = np.clip((np.abs(p[:, 0]) - z["sporge"][0]) / (z["sporge"][1] - z["sporge"][0]), 0, 1)
+        davanti = np.clip((0.011 - p[:, 1]) / 0.005, 0, 1)  # la conca è profonda ma sta davanti: lì si corregge tutto
+        m *= np.maximum(x * x * (3 - 2 * x), davanti)[:, None]
+    adesso = colore[qui[:, 0], qui[:, 1]]
+
+    # pelle: media dei texel buoni attorno, più vicini più pesanti
+    buoni = np.nonzero((r > 1.0) & (r < 1.6) & (luce > 0.75))[0]
+    buoni = buoni[z["fonte"](p[buoni], adesso[buoni])]
+    buoni = buoni[:: max(1, len(buoni) // 1500)]
+    albero, tinte = cKDTree(p[buoni]), adesso[buoni]
+    pelle = np.empty_like(adesso)
+    for inizio in range(0, len(p), 40000):  # a pezzi: tutto insieme non sta in memoria
+        d, j = albero.query(p[inizio : inizio + 40000], k=min(100, len(buoni)))
+        w = 1 / (d + 1.2e-3) ** 3
+        pelle[inizio : inizio + 40000] = (tinte[j] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
+    grana = np.random.default_rng(7).normal(0, 2.2, (len(p), 1))
+    buio = np.clip((z["cavo"][0] - luce) / (z["cavo"][0] - z["cavo"][1]), 0, 1)
+    buio = (buio * buio * (3 - 2 * buio))[:, None]
+    nuovo = (pelle + grana) * (1 - buio) + np.array(z["bruno"], np.float32) * buio
+    print(z["nome"], "texel", len(p), "buoni", len(buoni), "pelle", pelle.mean(0).round(), "cavità", round(float(buio.mean()), 3))
+    for img, valore in ((colore, nuovo), (normale, np.array([128, 128, 255.0]))):
+        img[qui[:, 0], qui[:, 1]] = img[qui[:, 0], qui[:, 1]] * (1 - m) + valore * m
+
+
+for z in ZONE:
+    correggi(z)
+for img, uscita in ((colore, esce_colore), (normale, esce_normale)):
+    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(uscita, compress_level=1)

@@ -6,59 +6,38 @@ La forma è pulita: la piega sta solo nella texture della base. Per ogni texel d
 punto del viso dall'altro lato (x specchiata) e lo si fonde con un passaggio morbido, dopo averne pareggiato il tono.
 """
 import sys
+from pathlib import Path
 
-import bpy
 import numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates
 from scipy.spatial import cKDTree
+
+sys.path.insert(0, str(Path(__file__).parent))
+from zona_texel import Viso
 
 CENTRO = (0.0275, 1.5822)  # x e z della piega nel corpo, metri
 RAGGI = (0.0150, 0.0058)
 SFUMA = 0.55  # quota del raggio in cui la maschera scende a zero
 
 blend, f_colore, f_normale, esce_colore, esce_normale = sys.argv[1:6]
-bpy.ops.wm.open_mainfile(filepath=blend)
-testa = bpy.data.objects["wren_testa"]
-me = testa.data
-me.calc_loop_triangles()
-base = me.shape_keys.key_blocks[0].data if me.shape_keys else me.vertices
-co = np.array([v.co for v in base])
-uv = np.zeros(len(me.loops) * 2)
-me.uv_layers.active.data.foreach_get("uv", uv)
-uv = uv.reshape(-1, 2)
-tri = np.array([t.vertices for t in me.loop_triangles])
-loop = np.array([t.loops for t in me.loop_triangles])
+viso = Viso(blend)
 
 colore = np.asarray(Image.open(f_colore).convert("RGB")).astype(np.float32)
 normale = np.asarray(Image.open(f_normale).convert("RGB")).astype(np.float32)
 N = colore.shape[0]
 
 
-def texel(lato, margine):
-    """Texel (riga, colonna) e punto 3D della zona, sul lato +1 o -1."""
+def zona(lato, margine):
+    """Triangoli della zona, sul lato +1 o -1 del viso."""
     cx, cz = CENTRO
-    m = co[tri].mean(1)
+    m = viso.co[viso.tri].mean(1)
     dentro = (np.abs(m[:, 0] * lato - cx) < RAGGI[0] * margine) & (np.abs(m[:, 2] - cz) < RAGGI[1] * margine)
-    dentro &= m[:, 1] < np.percentile(m[dentro, 1], 90) + 0.004
-    righe, punti = [], []
-    for t in np.nonzero(dentro)[0]:
-        p = uv[loop[t]] * [N, -N] + [0, N] - 0.5
-        a, b = np.floor(p.min(0)).astype(int), np.ceil(p.max(0)).astype(int) + 1
-        gx, gy = np.meshgrid(np.arange(a[0], b[0]), np.arange(a[1], b[1]))
-        d = np.stack([p[1] - p[0], p[2] - p[0]], 1)
-        if abs(np.linalg.det(d)) < 1e-9:
-            continue
-        w = np.linalg.solve(d, np.stack([gx.ravel() - p[0, 0], gy.ravel() - p[0, 1]]))
-        bar = np.stack([1 - w.sum(0), w[0], w[1]], 1)
-        ok = (bar > -0.02).all(1)
-        righe.append(np.stack([gy.ravel()[ok], gx.ravel()[ok]], 1))
-        punti.append(bar[ok] @ co[tri[t]])
-    return np.concatenate(righe), np.concatenate(punti)
+    return np.nonzero(dentro & (m[:, 1] < np.percentile(m[dentro, 1], 90) + 0.004))[0]
 
 
-qui, p_qui = texel(1, 1.3)
-la, p_la = texel(-1, 1.6)
+qui, p_qui = viso.texel(zona(1, 1.3), N)
+la, p_la = viso.texel(zona(-1, 1.6), N)
 albero = cKDTree(p_la * [-1, 1, 1])
 dist, vicini = albero.query(p_qui, k=4)
 peso = 1 / (dist + 1e-6)

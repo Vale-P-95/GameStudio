@@ -133,6 +133,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Impugnatura per contatto | inventata | in uso | dita e pollice si chiudono da soli sul manico, pose uguali alla tavola | [scheda](#impugnatura-per-contatto) |
 | Colletto e lacci costruiti sul collo | inventata | in uso | pezzi veri al posto del disegno spiegazzato | [scheda](#colletto-e-lacci-costruiti-sul-collo) |
 | Colore della pelle dalla tavola | inventata | in uso | scarto del volto da 7,5 a 0,8 | [scheda](#colore-della-pelle-dalla-tavola) |
+| Cavità ricolorate dalla forma | inventata | in uso | narici e orecchie senza macchie né bordi, un passaggio da 30 secondi | [scheda](#cavità-ricolorate-dalla-forma) |
 | Confronto con ottica lunga | adattata | in uso | una camera a 68 cm stringeva il viso del 5-9%: era l'ottica, non il modello | [scheda](#confronto-con-ottica-lunga) |
 | QuadriFlow per la testa | trovata | scartata | provato sulla forma e scartato: per le espressioni servono anelli su occhi e bocca | [scheda](#topologia-makehuman-adattata-al-volto) |
 | Tavole riportate sul modello con il flusso ottico | inventata | in uso | le viste approvate diventano la texture 4K del corpo, senza crediti e senza cuciture visibili | [scheda](#tavole-riportate-sul-modello) |
@@ -1450,6 +1451,15 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Dove sta:** `tools/blender/wren/testa/32_pelle_tavola.py`.
 - **Difetti dipinti su un solo lato:** se in creta la forma è pulita, `34_piega_occhio.py` prende lo stesso punto del viso dall'altro lato e lo fonde con un passaggio morbido, su colore e normali. Provato sulla piega sotto l'occhio sinistro: nessun bordo visibile a 10 cm.
 - **Iride e pupilla:** il riflesso sta solo sulla cornea. Se riflette anche l'iride, la pupilla diventa grigia.
+
+### Cavità ricolorate dalla forma
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** portando la pelle di Tripo sulla forma di Meshy, narici e orecchie avevano macchie nere e buchi dipinti fuori posto.
+- **Come funziona:** per ogni vertice si misura quanta luce arriva guardando solo la forma entro 12 mm. La pelle della zona si ricostruisce dai texel buoni attorno, poi il bruno si aggiunge solo dove la forma è davvero cava. Le normali della zona tornano lisce, perché il dettaglio grande è già nella forma.
+- **Lezione:** se in creta la parte è giusta, il difetto è nel colore. Il passaggio fra la zona e la pelle deve seguire anche la profondità, altrimenti dietro l'orecchio resta un bordo a denti.
+- **Limiti:** la pelle ricostruita è più liscia di quella attorno.
+- **Dove sta:** `tools/blender/wren/testa/35_narici_orecchie.py`, con `zona_texel.py`.
 
 ### Confronto con ottica lunga
 - **Origine:** adattata
