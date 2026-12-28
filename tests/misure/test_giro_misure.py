@@ -91,6 +91,21 @@ class Giro(unittest.TestCase):
             self.assertEqual(giro_misure.main(), 0)
         self.assertTrue(fatto.exists())
 
+    def test_la_temperatura_si_legge_anche_con_i_decimali(self):
+        letto = mock.Mock(stdout="621.47, 88.60\n")
+        with mock.patch.object(giro_misure.subprocess, "run", return_value=letto):
+            self.assertEqual(giro_misure.scheda(), {"driver": "621.47", "gradi": 89})
+
+    def test_a_scheda_troppo_calda_si_ferma_solo_la_misura(self):
+        with (
+            mock.patch.object(giro_misure, "OGNI", 0.1),
+            mock.patch.object(giro_misure, "scheda", return_value={"driver": "x", "gradi": 89}),
+            tempfile.TemporaryDirectory() as qui,
+        ):
+            comando = [sys.executable, "-c", "import time; time.sleep(30)"]
+            fine = giro_misure.lancia(comando, Path(qui), Path(qui) / "registro.log", 60)
+        self.assertEqual(fine, "scheda a 89 °C")
+
     def test_libera_solo_le_importazioni_che_nessuno_nomina(self):
         cache = self.copia / ".godot" / "imported"
         cache.mkdir(parents=True)

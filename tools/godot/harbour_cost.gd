@@ -6,8 +6,9 @@
 ## Usage, one command, under eight minutes:
 ##   godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <folder> [WxH] [riva]
 ##   [insieme] [punti=costi.json]
-## With `insieme` every view is measured whole and never taken apart, with `punti=` from the places
-## of an earlier run: a second size of the picture takes two minutes. With `riva` it stands where rocks and plants fill the view, and looks for no other point.
+## With `insieme` every view is measured whole and never taken apart; with `punti=`
+## it stands in the places of an earlier run: a second size of the picture takes two minutes.
+## With `riva` it stands where rocks and plants fill the view, and looks for no other point.
 ## It takes the whole screen. It writes costi.json, costi.md and the pictures into <folder>, after
 ## every view, so that a run cut short still leaves what it measured. It stops with an error, and
 ## measures nothing, on a screen that is not of the size asked for.

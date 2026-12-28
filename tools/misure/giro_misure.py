@@ -125,7 +125,7 @@ def scheda():
             capture_output=True, text=True, timeout=20, check=True,
         )
         driver, gradi = letto.stdout.strip().splitlines()[0].split(",")
-        return {"driver": driver.strip(), "gradi": int(gradi)}
+        return {"driver": driver.strip(), "gradi": round(float(gradi))}
     except (OSError, subprocess.SubprocessError, ValueError, IndexError):
         return None
 
