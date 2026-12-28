@@ -8,6 +8,11 @@ const MAIN_HALF := 1.0
 const SIDE_HALF := 0.6
 ## A plant higher or lower than this from the route is on another terrace (m).
 const SAME_FLOOR := 1.0
+## The rooms of the inn and of the sail loft, inside the walls (x, z, width, depth).
+const ROOMS := {
+	"prato_locanda": Rect2(11.44, -63.56, 13.12, 8.12),
+	"prato_veleria": Rect2(10.44, -41.56, 13.12, 5.12),
+}
 
 var _shore: HarbourShore
 var _layout: Dictionary
@@ -43,6 +48,21 @@ func test_every_ground_is_in_the_model() -> void:
 	for title in _shore.grounds:
 		var ground := built.find_child(title, true, false)
 		assert_object(ground).override_failure_message(title).is_not_null()
+	built.free()
+
+
+func test_no_meadow_lies_on_the_floor_of_a_house() -> void:
+	var built := _shore.model.instantiate()
+	for title: String in ROOMS:
+		var room: Rect2 = ROOMS[title]
+		var faces := (built.find_child(title, true, false) as MeshInstance3D).mesh.get_faces()
+		assert_int(faces.size()).is_greater(0)
+		var covered := 0
+		for i in range(0, faces.size(), 3):
+			var middle := (faces[i] + faces[i + 1] + faces[i + 2]) / 3.0
+			if room.has_point(Vector2(middle.x, middle.z)):
+				covered += 1
+		assert_int(covered).override_failure_message(title).is_equal(0)
 	built.free()
 
 

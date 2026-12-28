@@ -57,53 +57,6 @@ def me_alta(me):
     return max(z) - min(z)
 
 
-def colletto(o, passo):
-    """Sabbia attorno al lastrone: mucchio dalla parte di terra, solco scavato dall'acqua verso il mare, base bagnata.
-
-    Verde dei vertici = bagnato, blu = ghiaia, come nel terreno della riva. L'orlo finisce sotto la sabbia vera."""
-    me = o.data
-    p = np.array([a.co for a in me.vertices])
-    piede = p[np.abs(p[:, 2] - 0.03) < 0.07][:, :2]
-    c = piede.mean(0)
-    raggio = np.zeros(72)
-    ang = np.arctan2(piede[:, 1] - c[1], piede[:, 0] - c[0])
-    dist = np.hypot(*(piede - c).T)
-    for i in range(72):
-        scarto = np.abs((ang - i * math.pi / 36 + math.pi) % (2 * math.pi) - math.pi)
-        raggio[i] = dist[scarto < 0.12].max() if (scarto < 0.12).any() else 0
-    pieni = np.flatnonzero(raggio)
-    raggio = np.interp(np.arange(72), pieni, raggio[pieni], period=72)
-    raggio = sum(np.roll(raggio, k) for k in (-1, 0, 1)) / 3
-    giri = np.r_[-0.35, np.arange(-0.14, 1.15, passo), 1.15]
-    n = max(int(2 * math.pi * raggio.mean() / passo), 24)
-    v, col = [], []
-    r = np.random.default_rng(5)
-    fasi = r.uniform(0, 6.283, 6)
-    for d in giri:
-        for j in range(n):
-            a = j / n * 2 * math.pi
-            R = np.interp(a / (math.pi / 36), np.arange(72), raggio, period=72) + d
-            terra = 0.5 + 0.5 * math.sin(a)  # y positivo = verso terra
-            mosso = sum(math.sin(a * (k + 2) + d * 3 * (k % 3) + fasi[k]) for k in range(6)) / 6
-            e = max(d, 0)
-            h = 0.05 + (0.05 + 0.13 * terra) * math.exp(-(e / 0.30) ** 2) * (1 + 0.7 * mosso) - 0.075 * (1 - terra) * math.exp(-((e - 0.10) / 0.13) ** 2) + 0.012 * mosso
-            fine = min(max((e - 0.45) / 0.65, 0), 1)
-            v.append((c[0] + math.cos(a) * R, c[1] + math.sin(a) * R, h * (1 - fine) - 0.06 * fine))
-            bagnato = 0.22 + (0.40 + 0.38 * (1 - terra)) * math.exp(-(e / 0.28) ** 2) * (1 + 0.3 * mosso)
-            col.append((0, min(bagnato, 1), 0.75 * math.exp(-e / 0.25), 1))
-    f = [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(len(giri) - 1) for j in range(n)]
-    s = bpy.data.meshes.new("s"); s.from_pydata(v, [], f)
-    s.uv_layers.new(name="UVMap")
-    s.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.array(col, np.float32).ravel())
-    s.materials.append(bpy.data.materials.get("terreno") or bpy.data.materials.new("terreno"))
-    for q in s.polygons:
-        q.use_smooth = True
-    a = bpy.data.objects.new("s", s); S.collection.objects.link(a)
-    me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.ones(len(me.vertices) * 4, np.float32))
-    with bpy.context.temp_override(active_object=o, selected_editable_objects=[o, a], selected_objects=[o, a]):
-        bpy.ops.object.join()
-
-
 for pietra, (nome, livelli) in PIETRE.items():
     o = carica(nome)
     # via la sabbia scansionata attorno: resta il lastrone, che affonda nella sabbia vera
@@ -135,7 +88,6 @@ for pietra, (nome, livelli) in PIETRE.items():
         if "Color" in me.color_attributes:
             me.color_attributes.remove(me.color_attributes["Color"])
         metti(f"{pietra}_l{k}", me, pietra)
-        colletto(S.objects[f"{pietra}_l{k}"], (0.07, 0.12, 0.25)[k])
     bpy.data.objects.remove(o)
     print(pietra, livelli, flush=True)
 

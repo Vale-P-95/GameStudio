@@ -176,7 +176,7 @@ def pino(nome, seme, alto, pende, chioma, rado=0.66, larga=1.0):
             P.tubo(k, [punti[i] for i in idx], [rag[i] for i in idx], ((6, 4, 3) if livello == 0 else (3, 3))[k], vento, 1, 0.8)
         fine = (assi[-1][0] - assi[-2][0]).normalized()
         if livello == 0:
-            figli = max(int(l * 6.5), 4)
+            figli = max(int(l * 6.2), 4)
             for j in range(figli):
                 t = 0.34 + 0.66 * (j + r.uniform(0.2, 0.8)) / figli
                 i = min(int(t * passi), passi - 1)
@@ -196,7 +196,7 @@ def pino(nome, seme, alto, pende, chioma, rado=0.66, larga=1.0):
         t = min(max(t, chioma), 0.985)
         u = (t - chioma) / (1 - chioma)
         l = alto * 0.31 * (0.72 + 0.6 * u if u < 0.35 else 0.93 * (1 - ((u - 0.35) / 0.70) ** 1.7)) + 0.25
-        l *= larga * r.uniform(0.72, 1.18)
+        l *= 1.18 * larga * r.uniform(0.72, 1.18)
         for j in range(int(r.integers(2, 5))):
             a = w * 2.1 + j * 6.283 / 4.5 + r.normal(0, 0.3)
             p, rr = punto(t)
@@ -213,7 +213,7 @@ def pino(nome, seme, alto, pende, chioma, rado=0.66, larga=1.0):
         su = 0.5 + 0.5 * max(min((p.z - centro.z) / (alto * 0.3) + 0.4, 1), -1)
         luce = (0.25 + 0.30 * fondo, 0.42 + 0.33 * fondo + 0.25 * su)
         tono, eta = r.uniform(1.35, 2.0), (r.uniform(0.5, 0.9) if r.random() < 0.03 else r.uniform(0, 0.10))
-        l, s = r.uniform(0.42, 0.62), int(r.integers(1 << 30))
+        l, s = r.uniform(0.52, 0.76), int(r.integers(1 << 30))
         for k in range(3):
             if (k == 1 and i % 4 == 0) or (k == 2 and i % 4):
                 continue
