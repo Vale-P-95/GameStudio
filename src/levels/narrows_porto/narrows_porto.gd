@@ -22,6 +22,9 @@ const WORLD_LAYER := 1
 ## Only her feet find the steps of the stairs: body and camera go on a smooth slope over their
 ## edges, or each riser would stop her for a moment.
 const STEP_LAYER := 1 << 8
+## How far (m) over and under the body's slope a foot may look for its step: a long stride on the
+## steepest stair.
+const STEP_REACH := 0.55
 ## How far a turn of the wheel moves the camera (m), and between which distances.
 const DISTANCE_STEP := 0.15
 const DISTANCES := Vector2(1.5, 7.0)
@@ -184,6 +187,9 @@ func go_to(place: String) -> void:
 static func welcome(wren: Player) -> void:
 	for planter: FootPlanter in wren.find_children("*", "FootPlanter", true, false):
 		planter.ground_mask |= STEP_LAYER
+		planter.follow_steps = true
+		planter.max_raise = STEP_REACH
+		planter.max_drop = STEP_REACH
 
 
 ## A position written in the layout.

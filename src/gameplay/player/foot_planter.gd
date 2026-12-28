@@ -11,6 +11,11 @@
 ##
 ## Where the land is drawn with relief (DrawnGround), heel and ball of the foot
 ## rest on the drawn stones and in the drawn ruts, over the smooth physics.
+##
+## On stairs (`follow_steps`) the ground of each foot is kept in the world, not
+## measured from a body that climbs: a foot stays on its tread while Wren goes up,
+## it rises before the next riser, and the pelvis goes down only as far as the
+## legs need. Nothing here is tied to one body: lengths come from the skeleton.
 class_name FootPlanter
 extends SkeletonModifier3D
 
@@ -55,6 +60,12 @@ class Leg:
 	var pads: Vector2 = Vector2.ZERO
 	var read_ago: float = 0.0
 	var last_shown: Vector2 = Vector2.ZERO
+	## On stairs: height (world) and normal of the ground read last, where, and how
+	## far over it the foot still is after crossing an edge.
+	var tread: float = 0.0
+	var tread_normal: Vector3 = Vector3.UP
+	var tread_at: Vector3 = Vector3.ZERO
+	var over: float = 0.0
 
 
 const SIDES: Array[String] = ["L", "R"]
@@ -100,6 +111,22 @@ const RELIEF_FARTHEST := 0.15
 const RELIEF_SAME := 0.005
 const RELIEF_SAME_WAY := 0.998
 const RELIEF_KEPT := 0.25
+## On stairs, how fast (1/s) a foot settles on a new tread in the air and in
+## stance, and how far ahead (s, m) of a moving foot the next tread is looked for.
+const TREAD_RATE := 16.0
+const TREAD_RATE_HELD := 40.0
+const TREAD_AHEAD := 0.1
+const TREAD_FARTHEST := 0.45
+## A foot this high (m) looks the whole way ahead; one about to land looks only
+## under itself, or it would stay up for a tread it does not reach.
+const TREAD_AHEAD_LIFT := 0.14
+## The pelvis counts a leg fully up to the first ankle lift (m), so that the
+## toes push off from the tread, and not at all from the second.
+const REACH_LIFT := 0.09
+const REACH_FREE := 0.2
+## Stiffness (rad/s) of the spring that takes the pelvis down and up on stairs: a
+## spring starts and stops without a jerk.
+const STEP_PELVIS_RATE := 24.0
 ## A body that moves further than this in one frame has been teleported (m).
 const TELEPORT := 1.0
 
@@ -113,6 +140,9 @@ const TELEPORT := 1.0
 ## The highest step a foot climbs to, and the deepest it reaches down (m).
 @export var max_raise: float = 0.35
 @export var max_drop: float = 0.3
+## Follows single steps closely, for lands whose stairs have real treads under the
+## smooth slope of the body. Raise `max_raise` and `max_drop` with it.
+@export var follow_steps: bool = false
 ## The steepest ankle tilt (degrees), and the steepest ground taken as ground.
 @export var max_tilt: float = 35.0
 @export var max_ground_slope: float = 55.0
@@ -136,6 +166,7 @@ var _hips: int = -1
 var _weight: float = 0.0
 var _relief_weight: float = 0.0
 var _pelvis: float = 0.0
+var _pelvis_speed: float = 0.0
 var _last_origin: Vector3 = Vector3.ZERO
 var _fresh: bool = true
 var _dip: float = 0.0
@@ -154,6 +185,7 @@ func drop() -> void:
 func reset() -> void:
 	_fresh = true
 	_pelvis = 0.0
+	_pelvis_speed = 0.0
 	_relief_weight = 0.0
 	for leg in _legs:
 		leg.lock.clear()
@@ -169,13 +201,17 @@ func impact(fall_speed: float) -> void:
 	_dip_speed -= maxf(fall_speed, 0.0) * DIP_GAIN
 
 
-## Critically damped spring back to zero. Returns [offset, speed]. Pure.
+## The dip of a landing after `delta` seconds. Returns [offset, speed]. Pure.
 static func dip_step(offset: float, speed: float, delta: float) -> Array[float]:
-	var pull := speed + DIP_RATE * offset
-	var decay := exp(-DIP_RATE * delta)
-	var next := (offset + pull * delta) * decay
-	var next_speed := (speed - DIP_RATE * pull * delta) * decay
-	return [maxf(next, -DIP_MAX), next_speed]
+	var next := spring_step(offset, speed, DIP_RATE, delta)
+	return [maxf(next[0], -DIP_MAX), next[1]]
+
+
+## Critically damped spring back to zero, `rate` in rad/s. Returns [offset, speed]. Pure.
+static func spring_step(offset: float, speed: float, rate: float, delta: float) -> Array[float]:
+	var pull := speed + rate * offset
+	var decay := exp(-rate * delta)
+	return [(offset + pull * delta) * decay, (speed - rate * pull * delta) * decay]
 
 
 ## The eased weight now applied (0 to 1).
@@ -315,13 +351,22 @@ func _process_modification_with_delta(delta: float) -> void:
 	_fresh = false
 
 	var weight := current_weight()
-	var lowest := pelvis_offset(
-		_legs[0].height + _legs[0].relief,
-		_legs[1].height + _legs[1].relief,
-		max_drop,
-		minf(_legs[0].relief, _legs[1].relief)
-	)
-	_pelvis = lerpf(_pelvis, lowest, 1.0 - exp(-pelvis_rate * delta))
+	var lowest := 0.0
+	if follow_steps:
+		for i in _legs.size():
+			lowest = minf(lowest, _reach_drop(skeleton, _legs[i], feet[i].origin))
+		lowest = maxf(lowest, -max_drop)
+		var next := spring_step(_pelvis - lowest, _pelvis_speed, STEP_PELVIS_RATE, delta)
+		_pelvis = lowest + next[0]
+		_pelvis_speed = next[1]
+	else:
+		lowest = pelvis_offset(
+			_legs[0].height + _legs[0].relief,
+			_legs[1].height + _legs[1].relief,
+			max_drop,
+			minf(_legs[0].relief, _legs[1].relief)
+		)
+		_pelvis = lerpf(_pelvis, lowest, 1.0 - exp(-pelvis_rate * delta))
 	var hips := skeleton.get_bone_global_pose(_hips)
 	var dip := dip_step(_dip, _dip_speed, delta)
 	_dip = dip[0]
@@ -378,12 +423,74 @@ func _track(
 			height = point.y - floor_y
 			normal = ahead["normal"]
 			drawn = false
-	height = clampf(height, -max_drop, max_raise)
 	var blend := 1.0 if _fresh else 1.0 - exp(-ground_rate * delta)
-	leg.height = lerpf(leg.height, height, blend)
+	if follow_steps:
+		height = _follow_tread(leg, at, floor_y, height, normal, delta)
+		leg.height = clampf(height, -max_drop, max_raise)
+	else:
+		leg.height = lerpf(leg.height, clampf(height, -max_drop, max_raise), blend)
 	# Not slerp: between almost equal normals its axis is not always a unit vector for the engine.
 	leg.normal = leg.normal.lerp(normal.normalized(), blend).normalized()
 	_track_relief(leg, at, toe_at, drawn, delta)
+
+
+## Height over the body's floor at which to show a foot on stairs, when the ground
+## under it is at `height`. Whatever the ground does smoothly is followed at once;
+## only an edge crossed is spread over time.
+func _follow_tread(
+	leg: Leg, at: Vector3, floor_y: float, height: float, normal: Vector3, delta: float
+) -> float:
+	var moved := Vector3.ZERO if _fresh else at - leg.tread_at
+	moved.y = 0.0
+	if not leg.contact and not _fresh:
+		# The next tread up is cleared before the foot gets to its riser.
+		var ahead := (
+			(moved / delta * TREAD_AHEAD * clampf(leg.lift / TREAD_AHEAD_LIFT, 0.0, 1.0))
+			. limit_length(TREAD_FARTHEST)
+		)
+		var next := _ground(at + ahead, floor_y)
+		if not next.is_empty() and (next["position"] as Vector3).y - floor_y > height:
+			height = (next["position"] as Vector3).y - floor_y
+			normal = next["normal"]
+	var tread := floor_y + height
+	if _fresh:
+		leg.over = 0.0
+	else:
+		leg.over = tread_step(leg.over, leg.tread, leg.tread_normal, moved, tread)
+		leg.over *= exp(-(TREAD_RATE_HELD if leg.contact else TREAD_RATE) * delta)
+	leg.tread = tread
+	leg.tread_normal = normal
+	leg.tread_at = at
+	return height + leg.over
+
+
+## How far a foot is shown over the ground just read, `now`, so that it does not
+## jump: `over` is how far it was, over ground at `before` with `normal`, `moved`
+## metres ago. On a slope or a level the value stays; an edge adds to it. Pure.
+static func tread_step(
+	over: float, before: float, normal: Vector3, moved: Vector3, now: float
+) -> float:
+	var expected := before - (normal.x * moved.x + normal.z * moved.z) / maxf(normal.y, 0.1)
+	return over + expected - now
+
+
+## How far (negative, m) the pelvis must go down for the leg to reach its tread,
+## less and less as the foot is lifted.
+func _reach_drop(skeleton: Skeleton3D, leg: Leg, ankle: Vector3) -> float:
+	var hip := skeleton.get_bone_global_pose(leg.thigh).origin
+	var knee := skeleton.get_bone_global_pose(leg.shin).origin
+	var longest := (hip.distance_to(knee) + knee.distance_to(ankle)) * MAX_EXTENSION
+	var to_local := skeleton.global_transform.basis.inverse()
+	var target := ankle + to_local * (leg.lock.correction + Vector3(0.0, leg.height, 0.0))
+	var low := 1.0 - smoothstep(REACH_LIFT, REACH_FREE, leg.lift)
+	return minf(reach_height(hip, target, longest) - hip.y, 0.0) * low
+
+
+## The highest a hip straight over or beside `target` may stand with a leg of
+## `longest` metres. Pure.
+static func reach_height(hip: Vector3, target: Vector3, longest: float) -> float:
+	var aside := Vector2(target.x - hip.x, target.z - hip.z).length()
+	return target.y + sqrt(maxf(longest * longest - aside * aside, 0.0))
 
 
 ## Follows the drawn relief under the sole; `at` and `toe_at` are where ankle and

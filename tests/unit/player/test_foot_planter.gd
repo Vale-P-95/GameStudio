@@ -101,6 +101,44 @@ func test_modifier_zero_weight_leaves_pose() -> void:
 	assert_float(_origin("DEF-foot.L").y).is_equal_approx(ANKLE.y, 0.0001)
 
 
+func test_tread_step_follows_level_and_slope_without_offset() -> void:
+	var slope := Vector3(0.0, 1.0, 1.0).normalized()
+
+	assert_float(Planter.tread_step(0.0, 2.0, Vector3.UP, Vector3(0, 0, -0.1), 2.0)).is_equal(0.0)
+	assert_float(Planter.tread_step(0.0, 2.0, slope, Vector3(0, 0, -0.1), 2.1)).is_equal_approx(
+		0.0, 0.0001
+	)
+
+
+func test_tread_step_keeps_the_foot_where_it_was_over_an_edge() -> void:
+	var up := Planter.tread_step(0.0, 2.0, Vector3.UP, Vector3(0, 0, -0.1), 2.17)
+
+	assert_float(up).is_equal_approx(-0.17, 0.0001)
+
+
+func test_reach_height_goes_down_with_the_stride() -> void:
+	var under := Planter.reach_height(HIP, ANKLE, 0.6)
+	var far := Planter.reach_height(HIP, ANKLE + Vector3(0.0, 0.0, 0.4), 0.6)
+
+	assert_float(under).is_equal_approx(ANKLE.y + 0.6, 0.0001)
+	assert_float(far).is_less(under - 0.1)
+
+
+func test_follow_steps_holds_the_foot_on_its_tread_while_the_body_climbs() -> void:
+	_build()
+	_planter.follow_steps = true
+	_planter.max_raise = 0.55
+	_planter.max_drop = 0.55
+	_run(0.0, 30)
+
+	# The body goes up 2 m/s, as on a steep stair at a run; the tread does not move.
+	for i in 6:
+		_skeleton.position.y += 2.0 * DELTA
+		_run(0.0, 1)
+		var shown := _skeleton.position.y + _planter._legs[0].height
+		assert_float(shown).is_equal_approx(0.0, 0.001)
+
+
 func _step(lock: Planter.FootLock, contact: bool, animated: Vector3) -> void:
 	Planter.step_lock(lock, contact, animated, 0.0, DELTA, 0.2, 0.8, 12.0)
 
