@@ -92,3 +92,14 @@ Nella tavola 5 i montanti del focolare sono usciti in legno accanto alla fiamma:
 ```text
 Edit image 1 and keep everything else identical: same board of four views, same cameras, same light, same objects, same colours and materials. Change only these points. 1. HEARTH, top left and bottom right views: the two upright wooden posts at the sides of the fire opening become solid masonry piers of rough grey stone covered with the same pale lime plaster as the wall, slightly sooty on the inner side, rising from the stone hearth and carrying the oak beam above; no wood stands next to the flames any more. The fire burns directly on the stone, the opening under the hearth keeps its split logs. 2. WALL RACK, bottom left view: the six small objects on the little rack are flat wooden netting needles, slim pale wood blades 20 cm long with a pointed end and a notch, not fish. 3. All views: remove the wooden skirting boards, the plaster meets the floor directly. No people, no text, no outlines.
 ```
+
+## 2b. Locanda di sera, correzione della parete della finestra
+
+Nella tavola 2 è sparita la finestra bassa accanto ai mantelli, e fuori dalla porta è comparsa una bitta d'ormeggio: la locanda sta a 23 m sul mare. Allegati: tavola 2 e scatto del modello grigio.
+
+```text
+Edit image 1 and keep everything else identical: same camera, same framing, same warm evening light, same fireplace, hood, tables, benches, settle, stairs, oars, candle ring, trusses, floor, colours and materials. Image 2 is a plain grey model of the same room from the same camera: use it only for the position of the openings on the right wall. Change only the right wall and what is seen through the door.
+1. RIGHT WALL, from the fireplace towards the door, in this order: first, in the far corner right beside the settle, a short oak peg rail with FOUR wool and canvas cloaks (ochre, off-white, dusty blue, ochre) above a narrow stone slab on the floor, cloaks slightly damp but with no running or falling water; then the vertical oak wall post; then, between the post and the entrance, a LOW WINDOW at the same height and size as in image 2, sill about one metre above the floor, thick oak frame, two sea-green plank shutters open flat to the sides, no glass, no bars, clear blue dusk outside; nothing stands in front of this window and nothing hangs on it, only rough grey stone base below the sill; then the open plank door leaf folded back against the wall. The small upper window with green shutters stays, without bars.
+2. THROUGH THE DOOR: the inn stands high on the hillside, 23 metres above the sea. Outside there is a paved stone terrace with a plain waist-high stone parapet; beyond and far below the parapet the wide sea in deep blue dusk with the last orange light on the horizon. Remove the mooring bollard and its rope: boats do not moor up here.
+Golden, cosy, never gloomy. No people, no text, no outlines.
+```

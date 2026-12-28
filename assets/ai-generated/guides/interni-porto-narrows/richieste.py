@@ -13,6 +13,7 @@ CASA = "22278d68-8372-43f2-80df-56bf06597fec"
 TAVOLE = {
     "1": ["1af8894a-fdaa-4c38-a4a5-00ed65037f45", MATERIALI, LOCANDA],
     "2": ["3f87b6d8-17f4-4d9d-802f-ddde42786239", MATERIALI, LOCANDA],
+    "2b": ["bbe95f1b-bf4c-4a9e-9195-30800f355597", "3f87b6d8-17f4-4d9d-802f-ddde42786239"],  # la tavola 2 da correggere
     "3": ["af698d9e-5e35-4465-b87b-2196f37bf0e9", MATERIALI, LOCANDA],
     "4": ["2f06d470-e66d-447c-9e13-854a900965df", MATERIALI, CASA],
     "5": ["f7c5a0a2-97eb-4704-8a18-e87a33250991", MATERIALI, CASA],
@@ -30,8 +31,8 @@ richieste = []
 for i, n in enumerate(sys.argv[3:]):
     corpo = re.search(rf"## {n}\. .*?```text\n(.*?)```", testo, re.S).group(1).strip()
     richieste.append({"index": i, "params": {
-        "model": "gpt_image_2_6", "aspect_ratio": "16:9", "resolution": "2k", "use_case": "edit" if n == "5b" else "places",
-        "prompt": corpo if n == "5b" else base + "\n" + corpo,
+        "model": "gpt_image_2_6", "aspect_ratio": "16:9", "resolution": "2k", "use_case": "edit" if n.endswith("b") else "places",
+        "prompt": corpo if n.endswith("b") else base + "\n" + corpo,
         "medias": [{"role": "image_references", "value": v} for v in TAVOLE[n]]}})
 json.dump({"requests": richieste}, open(sys.argv[2], "w", encoding="utf-8"))
 print([(n, len(r["params"]["prompt"])) for n, r in zip(sys.argv[3:], richieste)])
