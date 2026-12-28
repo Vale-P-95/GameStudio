@@ -233,10 +233,26 @@ def sotto(x, z, da=60.0, giu=80.0, dove=ROCCIA_VERA):
 
 
 # ------------------------------------------------------------------ i prati e i piani di terra
-def piano(nome, x0, x1, z0, z1, quota, passo, strade=(), gobbe=0.25, bordo=0.0, orlo=1.6, giu=0.5, piatto=False, materiale="prato"):
+def sotto_casa(nome, porta):
+    """Dove il prato lascia posto al pavimento di un edificio: il taglio sta sotto i muri, e dal lato della `porta` arriva alla soglia."""
+    q = np.array([p["scatola"] for p in PORTO["pezzi"] if p["nome"] == nome and "scatola" in p])
+    lati = {"x0": q[:, 0].min(), "z0": q[:, 2].min(), "x1": q[:, 3].max(), "z1": q[:, 5].max()}
+    dentro = {k: 0.03 if k == porta else 0.2 for k in lati}
+    return lati["x0"] + dentro["x0"], lati["x1"] - dentro["x1"], lati["z0"] + dentro["z0"], lati["z1"] - dentro["z1"]
+
+
+def griglia(a, b, passo, tagli=()):
+    """Righe a passo regolare, piu' una su ogni taglio."""
+    r = np.linspace(a, b, int(round((b - a) / passo)) + 1)
+    r = [x for x in r if all(abs(x - t) > passo * 0.25 for t in tagli)]
+    return np.sort(np.r_[r, list(tagli)])
+
+
+def piano(nome, x0, x1, z0, z1, quota, passo, strade=(), gobbe=0.25, bordo=0.0, orlo=1.6, giu=0.5, piatto=False, materiale="prato", buco=None):
     """Un pezzo di terreno a griglia. Vicino ai percorsi e' piano e battuto; verso l'orlo (`bordo` lati liberi) scende nella roccia."""
-    nx, nz = int(round((x1 - x0) / passo)) + 1, int(round((z1 - z0) / passo)) + 1
-    X, Z = np.meshgrid(np.linspace(x0, x1, nx), np.linspace(z0, z1, nz))
+    righe_x, righe_z = griglia(x0, x1, passo, buco[:2] if buco else ()), griglia(z0, z1, passo, buco[2:] if buco else ())
+    nx, nz = len(righe_x), len(righe_z)
+    X, Z = np.meshgrid(righe_x, righe_z)
     p = np.c_[X.ravel(), Z.ravel()]
     dorlo = np.minimum.reduce([p[:, 0] - x0, x1 - p[:, 0], p[:, 1] - z0, z1 - p[:, 1]]) + 0.7 * rumore(p, 0.45, 71)
     via = np.full(len(p), 9.0)
@@ -248,6 +264,8 @@ def piano(nome, x0, x1, z0, z1, quota, passo, strade=(), gobbe=0.25, bordo=0.0, 
     battuto = 1 - sfuma(via, -0.35, 0.55)
     col = np.c_[battuto, np.clip(0.5 + 0.6 * frattale(p, 0.21, 79, 3), 0, 1), 1 - sfuma(dorlo, 0.2, 1.8) if not piatto else battuto * 0, np.ones(len(p))]
     f = [(j * nx + i, (j + 1) * nx + i, (j + 1) * nx + i + 1, j * nx + i + 1) for j in range(nz - 1) for i in range(nx - 1)]
+    if buco:
+        f = [q for q in f if not (buco[0] < p[list(q), 0].mean() < buco[1] and buco[2] < p[list(q), 1].mean() < buco[3])]
     if not piatto:  # dove sotto non c'e' roccia il prato finisce, non resta sospeso
         regge = np.array([ROCCIA_VERA.ray_cast(Vector((x, y + 0.6, z)), Vector((0, -1, 0)), 1.7)[0] is not None for (x, z), y in zip(p, h)])
         f = [q for q in f if regge[list(q)].sum() > 2]
@@ -257,9 +275,9 @@ def piano(nome, x0, x1, z0, z1, quota, passo, strade=(), gobbe=0.25, bordo=0.0, 
 
 PRATI = {
     "promontorio": piano("prato_promontorio", -29.3, -11.7, -62.2, -44.9, 23.02, 0.3, ["Sentiero del promontorio", "Ponte di corda"], 0.55, orlo=1.3, giu=0.35),
-    "locanda": piano("prato_locanda", 1.2, 27.0, -66.0, -49.2, 23.005, 0.5, ["Dalla locanda al ponte", "Dentro la locanda", "Dalla veleria alla locanda"], 0.03, piatto=True),
+    "locanda": piano("prato_locanda", 1.2, 27.0, -66.0, -49.2, 23.005, 0.5, ["Dalla locanda al ponte", "Dentro la locanda", "Dalla veleria alla locanda"], 0.03, piatto=True, buco=sotto_casa("Locanda", "z1")),
     "uscita": piano("prato_uscita", 27.0, 48.4, -56.4, -52.6, 23.005, 0.5, ["Uscita a piedi", "Dalla veleria alla locanda"], 0.05, piatto=True),
-    "veleria": piano("prato_veleria", 5.1, 27.0, -49.0, -33.2, 17.005, 0.6, ["Dalle case alla veleria"], 0.05, piatto=True),
+    "veleria": piano("prato_veleria", 5.1, 27.0, -49.0, -33.2, 17.005, 0.6, ["Dalle case alla veleria"], 0.05, piatto=True, buco=sotto_casa("Veleria", "x1")),
     "est_bassa": piano("prato_est_bassa", 40.2, 60.0, -19.0, -3.2, 12.9, 0.55, [], 1.0, orlo=2.5, giu=0.8),
     "est_media": piano("prato_est_media", 30.6, 60.0, -52.3, -19.4, 18.8, 0.7, [], 1.1, orlo=2.0, giu=0.6),
     "est_alta": piano("prato_est_alta", 27.4, 60.0, -90.0, -57.6, 33.8, 1.0, [], 1.6, orlo=2.2, giu=0.9),
