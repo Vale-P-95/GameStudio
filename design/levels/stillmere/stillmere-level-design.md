@@ -433,6 +433,8 @@ I nomi di API sono da verificare sull'addon installato (v1.1.0-stable) prima di 
 
 ### 5.5 Budget prestazioni (GTX 1660, 6 GB, 1080p, 60 fps)
 
+> Dal 28/12/2026 il traguardo è 60 fps stabili a 2560 × 1440 (D-086): i numeri della tabella erano stati scelti per 1080p e vanno riverificati.
+
 | Voce | Budget |
 | --- | --- |
 | Tempo frame | 16,6 ms (GPU 13, CPU 8, con margine) |

@@ -2,6 +2,8 @@
 
 Serve a ripartire in un thread nuovo senza rileggere conversazioni lunghe: **leggi solo la pagina che ti serve**. Non sostituisce i documenti di `design/` e `docs/`, che vincono in caso di differenze. Chi finisce un lavoro aggiorna la sua pagina nella stessa PR.
 
+Per sapere come è fatta una cosa (pioggia, acqua, vento, luce, fisica…) c'è l'[indice delle tecniche](../TECNICHE.md). Traguardo di prestazioni: 60 fps stabili a 2560 × 1440 sulla GTX 1660 Super (D-086).
+
 | Pagina | Cosa contiene |
 | --- | --- |
 | [priorita-valerio.md](priorita-valerio.md) | Lista di Valerio del 24/12, cose rimandate |

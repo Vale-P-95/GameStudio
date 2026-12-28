@@ -6,6 +6,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 ## Technology Stack
 
 - **Engine**: Godot 4.7.2 (Forward+), see `docs/decisions/0001-engine.md`
+- **Performance target**: stable 60 fps at 2560×1440 (16.7 ms even in the worst spots) on a GTX 1660 Super (D-086)
 - **Language**: GDScript
 - **Version Control**: Git with trunk-based development
 - **Build System**: Godot export templates; CI in `.github/workflows/` (godot-ci 4.7.2)
@@ -108,7 +109,7 @@ Le regole che le sessioni condividono stanno in un solo posto, per non duplicarl
 - **[docs/REGOLE.md](docs/REGOLE.md)**: tutte le regole date da Valerio (merge, skill, coerenza, Higgsfield, qualità 3D, consumi). Ogni sessione lo legge prima di ogni compito.
 - **[docs/SKILLS.md](docs/SKILLS.md)**: quali skill usare per ogni disciplina. Le skill si **eseguono** (passi, modelli, script), non si leggono soltanto, e il riepilogo finale le elenca.
 
-- **[docs/TECNICHE.md](docs/TECNICHE.md)**: tutte le tecniche e gli strumenti trovati, provati, usati, inventati o scartati, con il perché. **Regola di Valerio (25/12/2026): chi trova, prova, usa, inventa o scarta una tecnica aggiorna questa pagina nella stessa PR.** Prima di provarne una, controlla nella tabella che non sia già stata scartata. Errori e correzioni vanno in [docs/ERRORI.md](docs/ERRORI.md).
+- **[docs/TECNICHE.md](docs/TECNICHE.md)**: indice di tutte le tecniche del gioco divise per argomento (pioggia, acqua, vento, cielo, luce, superfici, piante, Wren, animazioni, fisica, fluidità…); le schede stanno in `docs/tecniche/<argomento>.md`. **Regola di Valerio (25 e 28/12/2026): chi aggiunge, cambia o scarta una tecnica aggiorna la sua scheda nella stessa PR**, poi lancia `python3 tools/tecniche/tecniche.py genera`. Prima di provarne una, controlla nell'indice che non sia già stata scartata. Errori e correzioni vanno in [docs/ERRORI.md](docs/ERRORI.md).
 - **[docs/IDEAS.md](docs/IDEAS.md)**: registro delle idee e ispirazioni tratte da altri giochi (mai copiate), con destinatario, priorità e stato. Consultalo prima di lavorare sulla tua area e aggiorna lo stato con una PR.
 
 Prima di ogni compito leggi COORDINATION.md (§1 e §8) e DECISIONS.md. Chi aggiunge o rimuove una skill aggiorna `docs/SKILLS.md` nella stessa pull request.
