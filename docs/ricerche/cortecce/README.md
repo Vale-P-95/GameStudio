@@ -1,5 +1,7 @@
 # Cortecce: fonti e prove
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [piante](../../tecniche/piante.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026. Domanda: come avere cortecce con rilievo vero, pulite, nello stile del gioco e facili da variare.
 
 | Fonte | Tipo | Che cosa ne abbiamo preso | Licenza |

@@ -1,5 +1,7 @@
 # Tecniche di modellazione in Blender
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [blender](../../tecniche/blender.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato o provato.** Non ripete il quinto giro di
 [video](../video-youtube/README.md) (cortecce, kit modulari), né [addon](../addon-blender/README.md).
 
