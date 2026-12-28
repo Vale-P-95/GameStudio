@@ -417,7 +417,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come si usa:** [come si rifà](../assets/art/environments/narrows_riva/README.md).
 - **Misurato:** cloud, inquadratura della tavola a 1280×720: 50 disegni e 1,27 milioni di triangoli con le ombre. A 10 m e a 25 m il cambio delle alghe, fotografato dallo stesso punto con i due livelli, si vede appena. Memoria delle texture 108 MB in BC7, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
 - **Limiti:** la marea è ferma e le alghe non si muovono. Il cambio fra i livelli delle alghe è netto.
-- **Provato e scartato:** fronde disegnate come file di tondi (parevano salsicce: ora il contorno è un'unica forma), strisce con le facce al contrario (alghe nere), rumore fine sul banco di roccia (carta stropicciata), pietra da costruzione sul banco di roccia (sembrava gesso).
+- **Provato e scartato:** fronde disegnate come file di tondi (parevano salsicce: ora il contorno è un'unica forma), strisce con le facce al contrario (alghe nere), rumore fine sul banco di roccia (carta stropicciata), pietra da costruzione sul banco di roccia (sembrava gesso), macchie lette da un solo lato di sbieco (sulle facce inclinate diventavano strisce: ora si leggono dai tre lati).
 - **Dove sta:** `tools/blender/narrows_porto_verde/`, `assets/art/environments/narrows_riva/`, `src/levels/narrows_porto/riva/`.
 
 ### Acqua senza copia dello schermo

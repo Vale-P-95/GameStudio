@@ -17,21 +17,27 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 t = texture(normali, UV).xyz;
-	vec2 n = (t.xy * 2.0 - 1.0) * 1.15;
-	vec3 nv = normalize(TANGENT * n.x + BINORMAL * n.y + NORMAL);
-	vec3 c = texture(colore, UV).rgb * chiaro;
 	vec3 fw = normalize(faccia);
-	vec3 nw = (INV_VIEW_MATRIX * vec4(nv, 0.0)).xyz;
+	vec4 g;
+	vec3 r;
+	float o;
+	stendi(grana, grana_normali, posto, fw, 0.7, g, r, o);
+	vec3 c;
+	vec3 nw;
+	float ombra = 1.0;
 	if (tinta_nei_vertici) {
-		c *= COLOR.rgb * 1.5;
+		// un ciottolo e' troppo semplice per il foglio della scansione: solo grana e tinta
+		c = g.rgb * COLOR.rgb * 0.75;
+		nw = normalize(fw + r * 0.35);
 	} else {
-		vec4 g; vec3 r; float o;
-		stendi(grana, grana_normali, posto, fw, 0.7, g, r, o);
-		c *= mix(1.0, dot(g.rgb, vec3(0.45, 0.45, 0.1)) / 0.262, 0.55);
-		nw = normalize(nw + r * 0.55);
+		vec3 t = texture(normali, UV).xyz;
+		vec2 n = (t.xy * 2.0 - 1.0) * 1.15;
+		vec3 nv = normalize(TANGENT * n.x + BINORMAL * n.y + NORMAL);
+		c = texture(colore, UV).rgb * chiaro * mix(1.0, dot(g.rgb, vec3(0.45, 0.45, 0.1)) / 0.262, 0.55);
+		nw = normalize((INV_VIEW_MATRIX * vec4(nv, 0.0)).xyz + r * 0.55);
+		ombra = t.z;
 	}
-	Riva s = Riva(c, nw, 0.86, t.z, 0.4);
+	Riva s = Riva(c, nw, 0.86, ombra, 0.4);
 	marea(s, posto, fw, forza_marea);
 	// il piede sta nella sabbia bagnata: si scurisce e raccoglie ombra
 	float piede = smoothstep(0.16, 0.0, posto.y + 0.02);

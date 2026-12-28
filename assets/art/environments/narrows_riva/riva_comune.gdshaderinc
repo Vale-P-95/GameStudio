@@ -53,10 +53,28 @@ void stendi(sampler2D foto, sampler2D rilievo, vec3 p, vec3 n, float metri, out 
 	c /= tot; spinta /= tot; ombra /= tot;
 }
 
+// Le macchie dai tre lati: con un solo lato di sbieco, sulle facce inclinate diventano strisce.
+vec4 macchia(vec3 p, vec3 n, float metri) {
+	vec3 w = max(pow(abs(n), vec3(4.0)) - 0.03, 0.0);
+	w /= w.x + w.y + w.z;
+	vec3 q = p / metri;
+	vec3 dx = dFdx(q), dy = dFdy(q);
+	vec4 c = vec4(0.0);
+	if (w.x > 0.0) {
+		c += textureGrad(macchie, q.zy + 0.37, dx.zy, dy.zy) * w.x;
+	}
+	if (w.y > 0.0) {
+		c += textureGrad(macchie, q.xz + 0.71, dx.xz, dy.xz) * w.y;
+	}
+	if (w.z > 0.0) {
+		c += textureGrad(macchie, q.xy, dx.xy, dy.xy) * w.z;
+	}
+	return c;
+}
+
 void marea(inout Riva s, vec3 p, vec3 faccia, float forza) {
-	vec2 u = vec2(p.x + p.z * 0.83, p.y + p.z * 0.31);
-	vec4 m1 = texture(macchie, u / 2.9);
-	vec4 m2 = texture(macchie, u / 0.83 + 0.3);
+	vec4 m1 = macchia(p, faccia, 2.9);
+	vec4 m2 = macchia(p + 0.25, faccia, 0.83);
 	float e = p.y - linea_alghe(p.z) + (m1.g - 0.5) * 0.20 + (m2.g - 0.5) * 0.09;
 	float fine = m2.b * 0.6 + m1.b * 0.4;
 	// sotto la linea: pellicola di alga, pietra bagnata

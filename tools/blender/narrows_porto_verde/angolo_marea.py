@@ -479,6 +479,7 @@ def riduci(me, facce):
     return m2
 
 
+presi = []
 for m in ("b", "c"):  # ciottoli: le stesse scansioni, piccole e arrotondate, raccolte ai piedi di muro e massi
     grezzo = riduci(FORME[m], 84)
     q0 = np.array([a.co for a in grezzo.vertices]); q0 -= (q0.max(0) + q0.min(0)) / 2; q0 /= np.abs(q0).max()
@@ -500,6 +501,9 @@ for m in ("b", "c"):  # ciottoli: le stesse scansioni, piccole e arrotondate, ra
             if not any(in_pozza(x, y, p) > 0.3 for p in POZZE) or caso.random() > 0.5:
                 continue
         g = 0.012 + 0.055 * caso.random() ** 2.6
+        if any(math.hypot(x - q[0], y - q[1]) < (g + q[2]) * 0.95 for q in presi):  # niente ciottoli uno dentro l'altro
+            continue
+        presi.append((x, y, g))
         a, b, c1 = caso.uniform(0, 6.28), caso.normal(0, 0.25), g * caso.uniform(0.85, 1.2)
         R = np.array(Matrix.Rotation(a, 3, "Z") @ Matrix.Rotation(b, 3, "X"))
         fff.append(ff + sum(len(k) for k in vv))
