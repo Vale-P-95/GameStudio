@@ -2,7 +2,7 @@
 
 Studio del 28/12/2026, chiesto da Valerio. Porto nuovo di Narrows sotto cinque cieli veri fotografati e sotto il nostro di oggi, dagli stessi punti e con la stessa esposizione ([scena](../../../tools/godot/harbour_sky/README.md)). Tavola: [cielo-meteo-confronto-2026-12-28.jpg](../../../production/qa/evidence/narrows-porto/cielo-meteo-confronto-2026-12-28.jpg).
 
-**Stato:** Valerio ha scelto "tutto, partendo dalla pioggia" (28/12/2026). Fatte nel porto di prova le correzioni 2, 3, 4, 5, 6 e 7 ([prima e dopo](../../../production/qa/evidence/narrows-porto/meteo-prima-dopo-2026-12-28.jpg)), da approvare e misurare sul PC. Coperto e foschia valgono solo per il porto: lo shader comune del cielo ha due voci nuove, spente per tutte le altre terre. Restano 1 (tempi nei dati), poi 8, 10 e 9.
+**Stato:** Valerio ha scelto "tutto, partendo dalla pioggia" (28/12/2026). Fatte nel porto di prova le correzioni 2, 3, 4, 5, 6 e 7 ([prima e dopo](../../../production/qa/evidence/narrows-porto/meteo-prima-dopo-2026-12-28.jpg)), da approvare e misurare sul PC. Coperto e foschia valgono solo per il porto: lo shader comune del cielo ha due voci nuove, spente per tutte le altre terre. Tramonto (8) e giorno (9) sono **proposti, non attivi**: valori in [`proposte.json`](../../../tools/godot/harbour_sky/proposte.json), da approvare su un prima e dopo con Wren, una stanza e il mare. Restano 1 (tempi nei dati) e 10 (forme nuove delle nuvole).
 
 | N. | Che cosa non torna | Causa | Correzione proposta | Tocca la scena comune? |
 |---|---|---|---|---|
@@ -22,6 +22,12 @@ I numeri sono valori lineari delle immagini, letti da `confronto.py` nella vista
 **Ordine consigliato:** prima 2, 3 e 4 (pioggia e bagnato, i difetti più evidenti, senza toccare la scena comune), poi 5, 6, 7 e 1, poi 8, 10, e 9 alla fine. Pioggia sull'acqua e bagnato della riva sono già fatti dal lavoro sul mare e si riusano.
 
 **Scena comune per ultima:** sole, esposizione e cielo di tutte le terre si toccano solo dopo il sì di Valerio su un prima e dopo che comprenda anche Wren, una stanza e l'acqua.
+
+## Tramonto e giorno proposti
+
+- **Tramonto.** L'orizzonte ha due colori: caldo dalla parte del sole, azzurro grigio dall'altra (`far_side` nello shader del cielo, spento per tutte le terre finché Valerio non approva). Le ombre erano viola perché la luce diffusa era malva (`#A294BC`): ora è bruna (`#B3A78B`) e prende meno blu dal cielo (0,2 invece di 0,5). Il sole passa da arancio a oro (`#FFA04C`), così il caldo sta solo dove batte.
+- **Giorno.** Sole da 2,3 a 3,1 e cielo un po' più scuro: la pietra al sole si stacca dall'ombra, come nella foto.
+- **Costo:** solo valori, più un prodotto per punto di cielo.
 
 ## Costo atteso
 

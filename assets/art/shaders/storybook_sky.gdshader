@@ -85,6 +85,20 @@ uniform float stratus : hint_range(0.0, 1.0) = 0.0;
 // The mist a land stands in, seen against the sky: thick on the horizon, thin overhead.
 uniform float mist_veil : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 mist_color : source_color = vec3(0.7, 0.72, 0.73);
+// With the sun low only the sky about it burns: `sky_horizon_color` stands there, this one on the
+// far side. At 0 the horizon has one colour all around.
+uniform float far_side : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 far_side_color : source_color = vec3(0.66, 0.74, 0.79);
+
+// The horizon in the direction of `dir`.
+vec3 horizon_at(vec3 dir, vec3 sun_dir) {
+	if (far_side <= 0.0) {
+		return sky_horizon_color;
+	}
+	float toward = dot(normalize(dir.xz + vec2(1e-5)), normalize(sun_dir.xz + vec2(1e-5)));
+	float warm = smoothstep(-0.25, 1.0, toward);
+	return mix(sky_horizon_color, far_side_color, far_side * (1.0 - warm * warm));
+}
 
 // `wind` is the direction on the ground. Minus: the pattern then travels downwind.
 float cloud_density(vec2 uv, vec2 wind, float t) {
@@ -181,6 +195,7 @@ vec4 drifting(vec3 dir, vec3 sun_dir, float t) {
 	// The shade of a cloud holds the blue of the sky over it, its light the colour of the sun.
 	vec3 shade = mix(cloud_shade_color, sky_top_color, 0.22);
 	vec3 half_light = mix(cloud_shade_color, cloud_light_color, 0.62);
+	vec3 low_sky = horizon_at(dir, sun_dir);
 	vec4 sum = vec4(0.0);
 	for (int i = 0; i < cloud_count; i++) {
 		vec4 at = cloud_at[i];
@@ -226,7 +241,7 @@ vec4 drifting(vec3 dir, vec3 sun_dir, float t) {
 		colour = mix(colour, cloud_light_color, rim * 0.6) * cloud_gain;
 		colour += sun_glow_color * near_sun * (0.10 + 0.7 * rim);
 		// The air lies thicker in front of what stands low and far.
-		colour = mix(colour, sky_horizon_color, clamp(state.y + 0.45 * exp(-climb * 11.0), 0.0, 1.0));
+		colour = mix(colour, low_sky, clamp(state.y + 0.45 * exp(-climb * 11.0), 0.0, 1.0));
 		sum += vec4(colour, 1.0) * (cover * (1.0 - sum.a));
 		if (sum.a > 0.985) {
 			break;
@@ -272,11 +287,12 @@ vec4 far_range(vec3 dir, vec3 sun_dir, float closed) {
 	float foot = range_mist * (1.0 - smoothstep(0.0, range_mist_top, climb)) * smoothstep(0.05, 0.4, paint.a);
 	float glow = max(dot(dir, sun_dir), 0.0);
 	// Far things take the colour of the sky they stand against, a little paler.
-	vec3 air = mix(sky_horizon_color, sky_top_color, 0.88 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
+	vec3 low_sky = horizon_at(dir, sun_dir);
+	vec3 air = mix(low_sky, sky_top_color, 0.88 * pow(clamp(dir.y, 0.0, 1.0), horizon_curve)) + sun_glow_color * pow(glow, 10.0) * sun_glow_strength * 0.35;
 	// The mist is the land's own: rank after rank it gives way to the sky, and by night it thins.
 	float own = range_haze * (1.0 - 0.7 * paint.a) * (1.0 - night_amount);
 	colour = mix(colour, mix(air, haze_color, own), thick);
-	colour = mix(colour, mix(sky_horizon_color, haze_color, own), foot);
+	colour = mix(colour, mix(low_sky, haze_color, own), foot);
 	// Under the horizon it sinks in the haze of the ground.
 	float cover = seen.a * smoothstep(RANGE_LOW, RANGE_LOW + 0.4, climb);
 	return vec4(colour * cover, cover);
@@ -303,7 +319,7 @@ void sky() {
 	vec3 dx = dFdx(dir);
 	vec3 dy = dFdy(dir);
 	float up = clamp(dir.y, 0.0, 1.0);
-	vec3 col = mix(sky_horizon_color, sky_top_color, pow(up, horizon_curve));
+	vec3 col = mix(horizon_at(dir, LIGHT0_DIRECTION), sky_top_color, pow(up, horizon_curve));
 	col = mix(col, ground_color, smoothstep(0.0, -ground_drop, dir.y));
 
 	if (dir.y > 0.0 && night_amount > 0.0) {
