@@ -3,7 +3,7 @@
   "nome": "porto",
   "titolo": "Porto intero, voce per voce",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -27,7 +27,7 @@
   "nome": "stanze",
   "titolo": "Stanze del porto, voce per voce e FSR 2",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -54,7 +54,7 @@
   "nome": "riva",
   "titolo": "Rocce e piante del porto, gruppo per gruppo",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -80,7 +80,7 @@
   "nome": "meteo",
   "titolo": "Cielo e meteo del porto",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -104,7 +104,7 @@
   "nome": "wren",
   "titolo": "Wren da vicino",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -165,7 +165,7 @@
   "nome": "porto-fhd",
   "titolo": "Porto intero in Full HD",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -192,7 +192,7 @@
   "nome": "stanze-fhd",
   "titolo": "Stanze del porto in Full HD",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -219,7 +219,7 @@
   "nome": "riva-fhd",
   "titolo": "Rocce e piante in Full HD",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -246,7 +246,7 @@
   "nome": "meteo-fhd",
   "titolo": "Cielo e meteo in Full HD",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
@@ -270,7 +270,7 @@
   "nome": "wren-fhd",
   "titolo": "Wren da vicino in Full HD",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "97c70b9f1",
+  "commit": "b877c0796",
   "comando": [
    "{godot}",
    "--path",
