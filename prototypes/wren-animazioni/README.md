@@ -5,7 +5,16 @@ Prova a sé, fuori dal gioco: Wren nuovo, con i materiali definitivi e la luce d
 - `regia.gd`, `regia.tscn`: le 20 inquadrature. Dopo `--`: `solo=corre` una mossa sola, `salta=20` un fotogramma ogni venti, `avvio=2` meno attesa iniziale.
 - `palco.gd`: banchina, luce, inquadrature e pose lette dai file delle animazioni.
 - `gira.gd`: controlla tutto, prova un secondo di film, poi gira un filmato per mossa: `Godot --headless --path <cartella> -s res://gira.gd`. L'esito è in `film/<data>/esito.txt`.
+- `prepara.gd`: monta altrove la cartella dei film dai file del repository.
+- `anim/`: le sei animazioni base, i dati dei due colpi e la spada definitiva (LFS, 38 MB). Non sono nel gioco.
 
-Da soli non partono: modello, texture, shader e animazioni stanno nel pacchetto `wren/animazioni/pacchetto-pc/wren-film.zip` dei file del progetto. Il modello è quello definitivo (`wren/definitivo-godot/` dei file del progetto), vestito da `wren_materiali.gd`; in ogni inquadratura resta sempre la stessa versione del modello.
+Da soli non partono: prima si monta la cartella, che contiene anche modello, texture e shader di [`definitivo/`](../../assets/art/3d/characters/wren/definitivo/LEGGIMI.md) e le superfici di `library3d/`. Servono i file LFS scaricati e 6 GB liberi.
+
+```
+Godot --headless --path <repo>/prototypes/wren-animazioni -s res://prepara.gd -- dove=<cartella nuova>
+Godot --headless --path <cartella nuova> -s res://gira.gd
+```
+
+In alternativa la stessa cartella sta nel pacchetto `wren/animazioni/pacchetto-pc/wren-film.zip` dei file del progetto. In ogni inquadratura resta sempre la stessa versione del modello.
 Inquadrature provate nel cloud: [tavola](../../production/qa/evidence/wren-definitivo/film-inquadrature.jpg).
 Come nascono le animazioni: [TECNICHE](../../docs/TECNICHE.md#salti-capriole-e-colpi-da-movimento-catturato).
