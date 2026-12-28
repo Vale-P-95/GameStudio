@@ -1040,6 +1040,25 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ## Tecniche in prova
 
+### Superfici realistiche degli interni: un nodo shader dentro Material Maker
+- **Stato:** in prova su quindici superfici (28/12); Valerio le ha viste nella prima versione ("buona base"). Non usate nel gioco.
+- **Problema:** le superfici della libreria sono dipinte e con le fughe scure; agli interni del porto servono realistiche e senza linee.
+- **Come funziona:** ogni superficie è un solo nodo shader (GLSL con rumori periodici) in un grafo `.ptex`: si apre nella GUI e i cursori Wear e Variant rifanno le varianti. Material Maker ricava le normali; lo script calcola l'occlusione.
+- **Come si usa:** `tools/art/material_maker/interior_surfaces.py <cartella> --godot <bin> --mm <sorgenti di Material Maker>`. Nessun credito.
+- **Misurato:** quindici superfici (sei a 4096, quattro a 2048, cinque a 1024) in circa 6 minuti nel cloud (lavapipe); bordi senza giunte (salto ai bordi non superiore a quello fra pixel vicini). Memoria calcolata in BC7: 21,3 MB per mappa a 4096. Millisecondi non misurati.
+- **Trappole:** Material Maker esporta la profondità, non l'altezza (va invertita); usura da passaggio, acqua e fumo va per posizione nello shader di gioco, non nella texture.
+- **Dove sta:** grafi in `assets/art/environments/materials/interiors/`.
+
+### Superfici degli interni dalle scansioni CC0
+- **Stato:** in prova (28/12), su richiesta di Valerio di puntare al fotorealismo. Non usate nel gioco.
+- **Problema:** il solo disegno a nodi resta "disegnato" (corteccia a strisce, legni uniformi).
+- **Come funziona:** si parte da scansioni di materiali veri (Poly Haven, CC0): il legno si ritaglia dentro le assi e si
+  ricompone senza giunti, il colore si porta verso la tavola, i rilievi a mano del nodo si sommano alle normali.
+- **Come si usa:** `tools/art/material_maker/photo_surfaces.py <cartella> --made <uscita di interior_surfaces.py>`.
+- **Trappole:** una scansione di 1 m ripetuta si nota; scegliere da 2 m quando c'è. La forma vista di profilo (trefoli,
+  intreccio, placche) va modellata: la superficie porta solo la grana.
+- **Dove sta:** fonti in `docs/ricerche/superfici-interni/README.md`.
+
 ### Geometria che si infittisce da vicino
 - **Origine:** adattata
 - **Stato:** in prova, cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.
