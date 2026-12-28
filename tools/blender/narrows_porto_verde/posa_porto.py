@@ -147,6 +147,7 @@ ANGOLO = carica("angolo_marea.glb")
 # da, a (x, z), normale verso chi guarda, quota al piede e in cima, scala, quanto la cima viene avanti (gradi), sporgenza a mezza altezza
 PARETI = {
     "est_bassa": ((40.6, -2.0), (61.0, -2.0), (0, 1), -0.4, 13.0, 1.12, 12, 0.1),
+    "est_fianco": ((40.0, -17.0), (40.0, -3.0), (-1, 0), 3.0, 13.0, 1.0, 10, -0.9),
     "est_media": ((39.0, -18.2), (61.0, -18.2), (0, 1), 12.4, 19.0, 1.12, 10, 0.2),
     "dietro_rimessa": ((30.0, -18.7), (40.0, -18.7), (0, 1), 10.4, 19.0, 1.05, 16, -0.4),
     "est_scala": ((30.3, -36.4), (30.3, -22.0), (-1, 0), 11.6, 19.0, 1.0, 20, -0.4),
@@ -186,6 +187,8 @@ for nome, (da, a, n, y0, y1, s, alza, sporge) in PARETI.items():
             rocce.metti(prossimo, p[0], piede, p[1], gira + caso.normal(0, 0.07), k, math.radians(alza + caso.uniform(-3, 3)))
             t = c + mezza * 0.80
             prossimo = "rupe_b" if prossimo == "rupe_a" or caso.random() < 0.45 or lungo < 15 else "rupe_a"
+for y, k, rientra in ((-0.6, 1.15, 0.0), (3.4, 1.1, 0.35), (7.6, 1.1, 0.7)):  # lo spigolo accanto alla rimessa, dove due pareti mostrano il fianco
+    rocce.metti("rupe_b", 39.9 + rientra, y, -1.9 - rientra, math.radians(-45), k, math.radians(9))
 for gradi, k in ((-100, 1.12), (-35, 1.18), (28, 1.12), (170, 1.05)):  # lo sperone della torre: quattro blocchi attorno
     a = math.radians(gradi)
     rocce.metti("rupe_b", -4.5 + math.sin(a) * 3.9, -0.6, -4.0 + math.cos(a) * 3.9, a, k, math.radians(14))
@@ -347,7 +350,7 @@ for j in range(len(passi_z) - 1):
             continue
         a = j * nx + i
         f.append((a, a + nx, a + nx + 1, a + 1))
-spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[np.zeros(len(p)), umido, ghiaia, np.ones(len(p))])
+spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[0.5 * (1 - f_), umido, ghiaia, np.ones(len(p))])
 SABBIA = albero([(spiaggia.data, None), (ANGOLO["terreno"], None)])
 
 
