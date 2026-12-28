@@ -1,5 +1,7 @@
 # Migliorare le animazioni di Wren e delle creature (combattimento escluso)
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [animazioni](../../tecniche/animazioni.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato o provato.**
 
 ## Che cosa facciamo già (letto nel codice)

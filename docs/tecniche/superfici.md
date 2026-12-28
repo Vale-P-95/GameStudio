@@ -1,0 +1,274 @@
+# Superfici, suolo e sabbia
+
+Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una scheda: [modello](../TECNICHE.md#modello-di-scheda).
+
+### Grotta nella roccia scolpita, dentro una terra all'aperto
+- **Che cosa fa:** Una grotta con la volta, scolpita nella roccia, in cui si entra a piedi dalla terra all'aperto.
+- **Stato:** in gioco. A Cedar Deep (la conca della sorgente).
+- **Dove sta:** `design/levels/rock_sculpt.py`; E-242. Scheda dalla PR 886.
+- **Costo:** 24.996 triangoli per tutta la conca, nessuna texture nuova. Millisecondi non misurati.
+- **Fonte:** inventata
+- **Esito in breve:** una grotta con volta, dove si entra a piedi, dentro una terra all'aperto
+- **Problema:** `rock_sculpt.py` faceva solo pareti: una grotta con volta, dove si entra a piedi, usciva aperta sul cielo.
+- **Come funziona:** un luogo può chiedere quattro cose in più. `skin` alza un dosso sopra il terreno, `solid` ci scava dentro la grotta e ne tiene la volta, `dressed` mette roccia anche dove il suolo è in piano, `shade` scurisce i vertici verso il fondo. Il terreno resta il pavimento, la bocca è un pezzo del kit con radici modellate.
+- **Come si usa:** `design/levels/cedar-deep/gen_hollow.py` è l'esempio; le terre che non chiedono queste voci escono identiche.
+- **Limiti:** il buio del fondo è dipinto nei vertici, non segue la luce.
+
+### Suoli cuciti dalle tavole approvate
+- **Che cosa fa:** Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili.
+- **Stato:** in gioco. Nelle sette terre.
+- **Dove sta:** [README dei suoli](../../assets/art/environments/ground/README.md).
+- **Costo:** Memoria dei suoli nelle Pianure da 213 a 64 MB (PR 743). Nelle altre sei da 128-213 a 30-75 MB, calcolata e non misurata (PR 749).
+- **Fonte:** adattata.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/terreni/narrows-tavola-prima-dopo.jpg)
+- **Esito in breve:** terreni vicini alle tavole e più leggeri
+- **Problema:** i terreni erano generici e pesanti, lontani dalle tavole.
+- **Come funziona:** dai campioni dipinti di una tavola si prendono tasselli che combaciano bene, si uniscono lungo il taglio meno visibile e si ottiene un quadrato che si ripete senza giunture (image quilting, Efros e Freeman 2001). Altezza, normali e rugosità si leggono dalla luce dipinta.
+- **Come si usa:** `tools/art/ground_from_plate.py <tavola> <ricetta.json> <cartella>`, poi `ground_plate` nel mondo della terra. Nessun credito.
+- **Limiti:** al massimo sei strati a 2048, tutti della stessa misura. L'altezza ricavata dal dipinto può essere al contrario: i solchi delle Pianure lo erano (E-142).
+
+### Libreria di materiali 3D
+- **Che cosa fa:** Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre.
+- **Stato:** in gioco. In uso in parte: alcuni strati fanno da suolo in alcune terre. Lo shader con rilievo e ombra propria e i 35 pezzi modulari non sono ancora montati in nessun livello.
+- **Dove sta:** [README della libreria](../../assets/art/environments/library3d/README.md), PR 733.
+- **Costo:** 11,3 MB di memoria video per materiale a 2048, 3,3 MB a 1024 (calcolati). Millisecondi **non misurati**.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/materiali-libreria/materiali-vicino.jpg)
+- **Esito in breve:** suolo di molte terre, rupi e massi; i pezzi modulari non sono ancora montati
+- **Problema:** ogni terra si rifaceva le superfici da capo, spesso piatte.
+- **Come funziona:** 89 ricette Python fanno lavorare Material Maker, che produce colore, altezza, normali, rugosità e gli orizzonti con cui il rilievo si fa ombra da solo.
+- **Come si usa:** `Library3D.material("hollow_fieldstone")`. Prima di creare una superficie, cercarla qui.
+- **Limiti:** 68 materiali controllati solo su tavole piatte. Un materiale nuovo sostituisce il vecchio, non si aggiunge.
+
+### Superfici proprie di Stillmere
+- **Che cosa fa:** Dà a Stillmere le sue superfici, diverse da quelle delle altre terre.
+- **Stato:** in gioco. (PR 654).
+- **Dove sta:** PR 654.
+- **Costo:** Memoria video in più circa 45 MB. Millisecondi non misurati.
+- **Fonte:** adattata.
+- **Esito in breve:** ogni terra ha le sue superfici
+- **Problema:** gli edifici di Stillmere usavano le texture del villaggio delle Pianure.
+- **Come funziona:** un atlante 4K composto dalle superfici dipinte già esistenti, con la stessa disposizione, così nessun modello cambia.
+- **Come si usa:** `tools/art/material_maker/surface_atlas.py`.
+- **Limiti:** confrontato con un render di Blender, non nel gioco.
+
+### Atlante con volume e rocce della libreria
+- **Che cosa fa:** Fa sporgere pietre, tavole e tegole delle case e dà grana vera alle rocce, senza toccare i modelli.
+- **Stato:** in gioco. Nelle sette terre.
+- **Dove sta:** `assets/art/shaders/kit_relief.gdshaderinc`, `library_rock.gdshaderinc`, `gorge_rock.gdshader`, `src/levels/dressing/library_rock.gd`, foto con `tools/godot/surface_closeups.tscn`. Scheda dalla PR 843.
+- **Costo:** Calcolato in BC7 con mipmap: atlante da 5,6 a 22,4 MB per terra, roccia di una terra da 2,8 a 11,2 MB, Floe 45 MB in meno (tolta una roccia da 4096), terreni invariati. Millisecondi sul PC da misurare.
+- **Fonte:** inventata (parallasse e ombra propria sono note; nuovo è metterle in un atlante condiviso senza tangenti né modelli rifatti).
+- **Esito in breve:** intonaci, pietre, tavole e tetti di tutte le case si scavano e si fanno ombra senza toccare un modello
+- **Problema:** quasi tutti gli edifici e gli oggetti di una terra vestono un solo atlante 4K, ma le sue normali erano a 2048 e l'intonaco (ovunque) e la pietra (Narrows, Scrivenhold) non avevano rilievo. Rupi e massi di quattro terre usavano una sola roccia da 1024; i sassi sparsi non avevano nessuna texture.
+- **Come funziona:** `atlas_volume.py` tiene la disposizione dell'atlante e il tono medio di ogni zona, ci stende facciate nuove fatte con Material Maker e scrive in una texture 4096 pendenza, altezza e quanto cielo vede ogni incavo (`<terra>_kit_volume.webp`). `kit_relief.gdshaderinc` ricava gli assi del disegno dalle derivate (i modelli non hanno tangenti), segue lo sguardo dentro il rilievo entro 12-20 m e rifà la strada verso il sole per l'ombra. La profondità è in pixel di atlante, quindi segue la misura del disegno sul pezzo. Per le rocce `library_rock.gdshaderinc` divide la texture per la sua media: la tinta scelta per la terra resta, entrano grana, fratture e ombre.
+- **Come si usa:** `python3 tools/art/material_maker/atlas_volume.py <terra> <cartella basi>`, con il piano in `tools/art/material_maker/atlas_volume/<terra>.json`. Per una roccia: `"library": "vales_cliff", "library_metres": 1.6, "library_depth": 0.05` nel blocco `stone` di una regola o in `cliffs`; per le pareti `"rock"` in `ROCK_LOOK`. Sotto i 45 cm la profondità va a 0.
+- **Misurato:** calcolato in BC7 con mipmap: atlante da 5,6 a 22,4 MB per terra, roccia di una terra da 2,8 a 11,2 MB, Floe 45 MB in meno (tolta una roccia da 4096), terreni invariati. Millisecondi sul PC da misurare. Prima e dopo in `production/qa/evidence/environments/superfici-volume-2026-12-26.jpg`.
+- **Limiti:** il contorno di un pezzo resta quello del modello. Dove l'UV è stirata più di 3-7 volte (alcune travi e bugne) o il pezzo è dipinto con pochi pixel (foglie, stoffe) la profondità si spegne, altrimenti compaiono puntini. Le parti prese da un tratto stirato dell'atlante restano striate: va rifatta l'UV del modello.
+- **Ombre che seguono le crepe (27/12):** nelle pareti le ombre larghe dipinte nei vertici erano nuvole morbide e facevano sembrare sfocata una roccia nitida. `shade_break` (0-1, spento se non richiesto) le rompe con l'altezza della roccia: il buio va nelle crepe, la luce sugli spigoli. In uso a Cedar Deep; da provare a Narrows ed Eight Vales.
+- **Provato: Roccia della libreria sotto la tinta di un masso:** in uso. rupi, massi e sassi prendono grana e fratture vere e tengono i colori della terra.
+
+### Colle di zolla
+- **Che cosa fa:** Tiene erboso un colle ripido: la roccia esce solo dove è a picco.
+- **Stato:** in gioco. Sul colle del castello di Hollow Plains.
+- **Dove sta:** `src/levels/dressing/land_ground.gd`, `meadow_map.gd`, `cliff_dressing.gd`, `src/levels/terrain_quality.gd`; prova `tests/unit/levels/test_hill_turf.gd`. Scheda dalla PR 861.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Esito in breve:** un colle resta erboso anche a 60 gradi e la rupe esce solo dove è a picco, senza toccare altezze né modelli
+- **Problema:** oltre 35-50 gradi il terreno passava da solo ad argilla, lo shader ci dipingeva roccia a strati, l'erba si fermava e i moduli di rupe uscivano a riquadri isolati. La tavola mostra zolla secca con poche pietre.
+- **Come funziona:** un disco `ground.turf_hill` [x, z, raggio] nel file di arredo. Dentro, lo shader non dipinge la roccia, `LandGround.paint_turf` stende lo strato d'erba con chiazze di ghiaia e bordo irregolare, e `MeadowMap.flat_at` lascia crescere i ciuffi su pendii più ripidi (la stessa regola vale per i ciuffi e per la mappa della luce). In `cliffs.steeper` [x0, x1, z0, z1, pendenza] i moduli di rupe partono da una pendenza maggiore, così restano in gruppi continui.
+- **Come si usa:** si scrivono i due campi, più regole di pietre e cespugli con `area` e `min_slope`; in `_paint_ground` si chiama `ground.paint_turf(<strato di ghiaia>)` prima delle altre pitture.
+- **Limiti:** un solo colle per terra; i ciuffi restano verticali, quindi sulle pareti a picco serve la rupe.
+
+### Buca asciutta nel terreno a un metro
+- **Che cosa fa:** Scava una fossa stretta in un terreno che ha una sola altezza per metro.
+- **Stato:** in gioco. In Hollow Plains (la fossa del grano).
+- **Dove sta:** `src/levels/gathering/weapon_finds.gd`, `tools/blender/containers/land_hollow_plains.py` (`sod`). Scheda dalla PR 883.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Esito in breve:** una fossa di 1,2 m entra in un terreno con un'altezza per metro senza che si veda lo scavo
+- **Problema:** il terreno ha un'altezza per metro: una fossa di 1,2 m non ci sta, e con un buco vero si vedono i pendii intorno.
+- **Come funziona:** la riga del contenitore ha `"hollow": [raggio, profondità]`. `WeaponFinds.dig` spiana il cerchio alla quota `y` e abbassa solo i quattro punti attorno al centro; una striscia di zolla nel modello copre i pendii, con erba sempre più rada e secca verso il bordo. Un piano invisibile sotto la zolla regge Wren.
+- **Come si usa:** il centro va a metà fra i punti (coordinate che finiscono in ,5), la zolla arriva ad almeno 1,75 m.
+- **Perché la zolla si fonda col prato:** è un pezzo a parte (`Sod`) senza contorno né ombra, perché su fili di 5 mm il contorno diventa tutto inchiostro; normali quasi verso l'alto e niente ombra cotta (`kit._as_ground`); tinte `plainsoil` e `plainstraw` misurate sui pixel del prato alla luce della terra.
+- **Limiti:** una sola fossa quadrata di un metro; più larga vuole più punti e più zolla.
+
+### Orme disegnate lungo i giri dei paesani
+- **Che cosa fa:** Disegna sulla neve le piste lasciate dai giri quotidiani dei paesani.
+- **Stato:** in gioco. A Floe.
+- **Dove sta:** `design/levels/floe/gen_camp.py` (`tracks`), `src/levels/dressing/snow_tracks.gd`, `assets/art/shaders/snow_print.gdshader`. Scheda dalla PR 771.
+- **Costo:** Cloud: memoria delle texture uguale (1266 MB). Millisecondi non misurati.
+- **Fonte:** inventata.
+- **Esito in breve:** le piste dicono dove si cammina, senza calcoli mentre si gioca
+- **Problema:** le orme sparse a caso non portano da nessuna parte.
+- **Come funziona:** il generatore legge i percorsi veri dei paesani e posa più file di orme lungo ciascuno, più fitte dove passano in tanti. Ogni orma è un solo incavo, suola e tacco, con il fondo più scuro.
+- **Come si usa:** si rilancia `design/levels/floe/gen_layout.py --install` quando cambia un percorso.
+- **Limiti:** sono fisse; non registrano i passi di chi gioca.
+
+### Base del masso che prende la terra
+- **Che cosa fa:** La base del masso si sporca di terra e prende un'ombra dove tocca il suolo.
+- **Stato:** in gioco.
+- **Dove sta:** [prova](../ricerche/video-youtube/prove/roccia_al_suolo.md). Scheda dalla PR 843.
+- **Costo:** nessuna memoria in più. Millisecondi non misurati.
+- **Fonte:** trovata.
+- **Come funziona:** Base del masso che prende la terra.
+- **Esito:** Bordo irregolare di polvere e ombra di contatto, nessuna memoria.
+
+### Intonaco scrostato con spessore
+- **Che cosa fa:** Dà profondità vera ai bordi dell'intonaco caduto.
+- **Stato:** nel porto di prova. Usata nella loggia.
+- **Dove sta:** [materiali](../../assets/art/environments/narrows_porto/README.md). PR 889.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/angolo-loggia-vicino-2026-12-27.jpg)
+- **Come funziona:** Intonaco scrostato con spessore: parallasse profonda sulla mappa di altezza e riga d'ombra dipinta sotto ogni scaglia.
+- **Esito:** La profondità in Godot si conta in unità di UV: su un materiale da 4 m basta `heightmap_scale` 0,35.
+
+### Scansioni libere rielaborate per il porto
+- **Che cosa fa:** Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole.
+- **Stato:** nel porto di prova. Usata nel primo angolo del porto.
+- **Dove sta:** [materiali](../../assets/art/environments/narrows_porto/README.md). PR 889.
+- **Costo:** 4K compresse BC7, 167 MB per quattro materiali condivisi da tutto il porto. Millisecondi non misurati.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/angolo-loggia-vicino-2026-12-27.jpg)
+- **Come funziona:** Scansioni libere CC0 di Poly Haven rielaborate in `materiali_veri.py`: intonaco a scaglie con rumore e celle, ardesia con licheni, pietra neutralizzata.
+- **Esito:** Più vicine alle tavole delle superfici dipinte di `library3d`; 4K compresse BC7, 167 MB per quattro materiali condivisi da tutto il porto.
+
+### Trama vista due volte
+- **Che cosa fa:** Ripete la trama più in piccolo, così la superficie resta nitida da vicino.
+- **Stato:** nel porto di prova. Usata nella casa dei pescatori.
+- **Dove sta:** [shader](../../src/levels/narrows_porto/room_surface.gdshaderinc). PR 889.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Come funziona:** Trama vista due volte, la seconda 4,3 volte più piccola sopra la prima.
+- **Esito:** Le superfici da 2 m restano nitide a 40 cm senza texture più grandi.
+
+### Sabbie della spiaggia e orme
+- **Che cosa fa:** Cinque sabbie che si ripetono (asciutta, compatta, increspata, con conchiglie, smossa) e le orme di Wren sull'asciutto e sul bagnato.
+- **Stato:** in prova. Base approvata il 28/12/2026; correzioni di orme, colore e conchiglie in corso, poi entra nel porto di prova.
+- **Dove sta:** `/mnt/project-files/materiali/sabbia/` (texture, tavola e note). PR non ancora aperta.
+- **Costo:** non misurato.
+- **Fonte:** nostra, fatta con Material Maker e confrontata con foto vere.
+- **Immagine:** tavola di prova nella pagina delle tecniche; il file è `/mnt/project-files/materiali/sabbia/tavola-sabbia.jpg`
+- **Come funziona:** ogni sabbia copre 1,9 metri di lato con colore, rilievo e altezza a 2048 punti. L'altezza va da 0,6 cm (compatta) a 5,5 cm (smossa). Il bagnato non è nel disegno: lo dà [Riva che resta bagnata](acqua.md#riva-che-resta-bagnata).
+- **Limiti:** oggi sta in una scena a parte, con un'acqua semplificata.
+
+### Superfici realistiche degli interni: un nodo shader dentro Material Maker
+- **Che cosa fa:** Crea legno, pietra e intonaco realistici per gli interni, con l'usura regolabile.
+- **Stato:** in prova. Su quindici superfici (28/12); Valerio le ha viste nella prima versione ("buona base"). Non usate nel gioco.
+- **Dove sta:** grafi in `assets/art/environments/materials/interiors/`. Scheda dalla PR 892.
+- **Costo:** Memoria calcolata in BC7: 21,3 MB per mappa a 4096. Millisecondi non misurati.
+- **Fonte:** nostra.
+- **Problema:** le superfici della libreria sono dipinte e con le fughe scure; agli interni del porto servono realistiche e senza linee.
+- **Come funziona:** ogni superficie è un solo nodo shader (GLSL con rumori periodici) in un grafo `.ptex`: si apre nella GUI e i cursori Wear e Variant rifanno le varianti. Material Maker ricava le normali; lo script calcola l'occlusione.
+- **Come si usa:** `tools/art/material_maker/interior_surfaces.py <cartella> --godot <bin> --mm <sorgenti di Material Maker>`. Nessun credito.
+- **Misurato:** quindici superfici (sei a 4096, quattro a 2048, cinque a 1024) in circa 6 minuti nel cloud (lavapipe); bordi senza giunte (salto ai bordi non superiore a quello fra pixel vicini). Memoria calcolata in BC7: 21,3 MB per mappa a 4096. Millisecondi non misurati.
+- **Trappole:** Material Maker esporta la profondità, non l'altezza (va invertita); usura da passaggio, acqua e fumo va per posizione nello shader di gioco, non nella texture.
+
+### Superfici degli interni dalle scansioni CC0
+- **Che cosa fa:** Parte da fotografie misurate di materiali veri per le superfici degli interni.
+- **Stato:** in prova. (28/12), su richiesta di Valerio di puntare al fotorealismo. Non usate nel gioco.
+- **Dove sta:** fonti in `docs/ricerche/superfici-interni/README.md`. Scheda dalla PR 892.
+- **Costo:** non misurato.
+- **Fonte:** nostra.
+- **Problema:** il solo disegno a nodi resta "disegnato" (corteccia a strisce, legni uniformi).
+- **Come funziona:** si parte da scansioni di materiali veri (Poly Haven, CC0): il legno si ritaglia dentro le assi e si
+  ricompone senza giunti, il colore si porta verso la tavola, i rilievi a mano del nodo si sommano alle normali.
+- **Come si usa:** `tools/art/material_maker/photo_surfaces.py <cartella> --made <uscita di interior_surfaces.py>`.
+- **Trappole:** una scansione di 1 m ripetuta si nota; scegliere da 2 m quando c'è. La forma vista di profilo (trefoli,
+  intreccio, placche) va modellata: la superficie porta solo la grana.
+
+### Geometria che si infittisce da vicino
+- **Che cosa fa:** Aggiunge forma vera a suolo e scaglie solo quando si è vicini.
+- **Stato:** in prova. Cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.
+- **Dove sta:** `prototypes/geometria-fitta/` ([stato e difetti aperti](../../prototypes/geometria-fitta/STATO.md)), [ricerche](../ricerche/geometria-fitta/README.md), [limiti del motore](../tech/geometria-gpu-godot-4.7.md). Scheda dalla PR 760.
+- **Costo:** Millisecondi **non misurati**.
+- **Fonte:** adattata
+- **Immagine:** [prima e dopo](../../prototypes/geometria-fitta/minuteria/gioco/prima-dopo.jpg)
+- **Esito in breve:** suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato
+- **Problema:** da vicino il suolo è vuoto, la pelle delle creature è dipinta e i bordi dei modelli mostrano gli spigoli.
+- **Come funziona ed esito nel cloud:** - **Minuteria:** cumuli di sassi, ghiaia, foglie, paglia e rametti veri, posati e scelti a ogni fotogramma dalla scheda grafica, senza comparse visibili. Provata nelle Pianure vere: si vede a colpo d'occhio su strada, cerchio di pietre e alberi, quasi niente in piazza ([prima e dopo](../../prototypes/geometria-fitta/minuteria/gioco/prima-dopo.jpg)). In QHD fino a 307 mila triangoli, 98 MB.
+  - **Scaglie:** scaglie sovrapposte che crescono dalla pelle e seguono lo scheletro. Sul Tarantasio, in scena di prova, netto fino a 4 m ([confronto](../../prototypes/geometria-fitta/scaglie/confronto.jpg)): 231 mila triangoli a 3 m, circa 60 MB. Scartata per i tetti.
+  - **Suddivisione:** arrotonda oggetti tondi con pochi triangoli (secchio, giara). Non serve a case e assi, da evitare sui personaggi. Ha difetti aperti con oggetti in movimento.
+  - **Grappoli** (ferma): il dettaglio si sceglie pezzo per pezzo su modelli da 2 milioni di triangoli. Nessun guadagno visibile sui livelli di Godot; contando i vertici conviene solo entro circa 3 m.
+  - **Vertici che scivolano** (ferma): cambio di dettaglio senza salti (al massimo 1 su 255), ma senza guadagno visibile.
+- **Come si usa:** README di ogni cartella. Sul PC: `minuteria/gioco/prova_pc.tscn` dopo `porta.sh`.
+- **Misurato:** solo cloud. Millisecondi **non misurati**.
+- **Limiti:** Wren affonda fino allo stinco nei cumuli (manca la collisione) e l'erba li attraversa; fra 12 e 30 m sul Tarantasio ricompaiono le vecchie celle dipinte; non provati TAA, corsa a cavallo e suolo in rilievo acceso.
+
+### Contatto col suolo per le rocce
+- **Che cosa fa:** Fa passare gradualmente la base della roccia nel terreno.
+- **Stato:** in prova.
+- **Dove sta:** [prova](../ricerche/video-youtube/prove/roccia_al_suolo.md). Scheda dalla PR 838.
+- **Costo:** nessuna memoria in più. Millisecondi non misurati.
+- **Fonte:** adattata.
+- **Come funziona:** Contatto col suolo per le rocce.
+- **Esito:** La base passa nel terreno, senza memoria; visto su un masso di prova.
+
+### Impronte su neve e fango
+- **Che cosa fa:** Lascia le impronte dei passi su neve e fango.
+- **Stato:** spenta. Il terreno del gioco non la legge ancora.
+- **Dove sta:** `src/rendering/footprint_field.gd`, `.glsl`, `footprint_ground.gdshaderinc`; prova `tools/godot/footprint_shots.tscn`; [tech](../tech/tecniche-nuove-rendering-2026-12.md) §B. Scheda dalla PR 685.
+- **Costo:** Memoria 5,2 MB. Millisecondi **non misurati**, stima sotto 0,2 ms.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/tecniche-rendering/impronte.jpg)
+- **Esito in breve:** il terreno non le legge ancora
+- **Problema:** neve e fango restano intatti dove si cammina, e una pista non si può seguire (I-128).
+- **Come funziona:** ogni impronta sta in una lista con forma (stivale, zampa, zoccolo, solco), profondità ed età. Una mappa di 20 m attorno alla camera, 2 cm a punto, ridisegna solo i riquadri che cambiano. Tornando sul posto le impronte ci sono ancora, invecchiate.
+- **Come si usa:** nodo `FootprintField`, poi `dress(materiale)`, `lit_by(sole)` e `stamp(...)` a ogni piede che tocca terra.
+- **Misurato:** cloud: allontanandosi 60 m e tornando l'immagine è identica. Memoria 5,2 MB. Millisecondi **non misurati**, stima sotto 0,2 ms.
+- **Limiti:** tracce deboli sulla neve a sole alto; svaniscono a circa 14 m davanti alla camera; non si salvano su disco; non ancora legate ai piedi animati; zoccolo e `follow()` mai guardati a schermo.
+
+### Rilievo vero delle superfici
+- **Che cosa fa:** Fa sporgere davvero sassi e selciato, anche nel profilo e sotto i piedi.
+- **Stato:** spenta. Suolo pronto in `src/`, ma nessuna terra lo accende; mura, muretti a secco e fontana delle Pianure **in gioco**; edifici e tronchi solo prototipi.
+- **Dove sta:** `src/rendering/ground_relief*`, `tools/relief/`, `prototypes/rilievo-vero/`; [ricerche](../ricerche/rilievo-superfici/README.md). Scheda dalla PR 730.
+- **Costo:** 88 mila triangoli e 3,3 MB di memoria video per cinque strati (cloud). Millisecondi sul PC non misurati.
+- **Fonte:** adattata.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/rilievo-suolo/prima-e-dopo.jpg)
+- **Esito in breve:** cambia a colpo d'occhio; manca la misura sul PC
+- **Problema:** terra, selciati, tetti e tronchi sono piatti con una normal map: niente spessore, niente contorno.
+- **Come funziona:** un anello di triangoli fitti (1,6 cm ai piedi) segue Wren e si sposta con l'altezza delle texture del suolo; il dettaglio più fine lo trova una ricerca corta nel pixel; orizzonti precalcolati dicono dove il rilievo si fa ombra da solo. Il terreno liscio si apre sotto l'anello con un foro quadrato. Pezzi nuovi: mesh scolpite dalla mappa di altezza. Muri già fatti: ogni pietra ritagliata a tagli piani e UV ricotte ([prova](../../prototypes/rilievo-vero/rocce/README.md)), a pari triangoli.
+- **Come si usa:** `tools/relief/bake_ground_relief.py` cuoce orizzonti e altezze di una terra; poi `GroundRelief.apply(terreno, sole, strati)` dopo `paint_storybook`, `follow(posizione)` a ogni fotogramma, `lift_at(punto)` per gli oggetti posati. I piedi si adattano da soli: `FootPlanter` (Wren) e `CreatureFooting` (creature) chiedono la quota a `DrawnGround`, che risponde solo se il raggio ha toccato quel terreno. Un `FootprintField` deve vestire anche `material()`. Vuole altezze vere nell'alfa del colore (1 = sporgente): la luminanza del dipinto non basta. Lastre e selciati senza rotazione anti-ripetizione, altrimenti le pietre si tagliano.
+- **Misurato:** cloud: selciato, strada e greto delle Pianure cambiano a colpo d'occhio ([prima e dopo](../../production/qa/evidence/rilievo-suolo/prima-e-dopo.jpg)); 88 mila triangoli; 3,3 MB di memoria video per cinque strati; `lift_at` 0,002-0,015 ms (prima 0,03-0,04 sulla stessa macchina) e combacia con la forma disegnata. Piedi di Wren con le clip vere: punti sepolti da 0,5-2,4 a 0,1-1,1 cm (95° percentile), 0,01-0,05 ms in più per tick. Millisecondi sul PC **non misurati**: la prova è pronta in `tools/godot/ground_relief_bench.gd`. La prima versione era stimata 3-5 ms in QHD; questa sceglie le texture prima di leggerle e non rifà i conti del terreno.
+- **Limiti:** sui pendii ripidi si spegne da solo; erba, abitanti e fisica stanno ancora sul suolo liscio (fino a 10 cm nei solchi); Wren è [provato nel gioco](../../production/qa/evidence/rilievo-suolo/piedi-di-wren.jpg), fra le creature solo Tarantasio e solo coi numeri. Oltre i 30 m manca la seconda scala delle texture; si fondono due strati per punto, non di più. Quando l'anello si sposta di 10 cm a telecamera ferma cambia lo 0,3% dei pixel del selciato, lo 0,03% in modo netto: punti isolati sul bordo delle pietre. In corsa i tremolii sono 0,29-0,33% dei punti contro 0,25-0,28% del suolo di oggi, dall'alto 0,19 contro 0,10. Muri ritagliati: bene mura, muretti a secco e fontana ([nel gioco](../../production/qa/evidence/rilievo-suolo/muri-prima-e-dopo.jpg)); i muri di sostegno perdono carattere e vanno lasciati. Mura, muretti a secco e fontana delle Pianure sono già in gioco così.
+- **Scartati per strada:** mappe di coni (12-16% di letture in più), tessellazione di Terrain3D (arrotonda i sassi, più triangoli), ritaglio del contorno sui tronchi del gioco (scopre il guscio dell'inchiostro).
+- **Strati definitivi delle Pianure:** cotti con `tools/relief/lands/hollow_plains.json` in `assets/art/environments/ground/hollow_plains/hollow_plains_relief.tres` (4,0 MB di memoria video per sei strati). Profondità scelte a schermo: paglia 5 cm, sentiero 4, ghiaia 7, solchi 12, selciato 5,5, argilla 7 ([prima e dopo](../../production/qa/evidence/rilievo-suolo/strati-definitivi-prima-e-dopo.jpg)). Sui pendii il rilievo arriva fin dove la terra smette di prendere le texture dall'alto (`side_view`: 44 gradi nelle Pianure, 33 altrove).
+- **Provato: Coni, tessellazione e ritaglio dei bordi:** scartata. più letture, sassi arrotondati, contorno scoperto.
+
+### Pennellate ancorate in lontananza
+- **Che cosa fa:** Aggiungeva pennellate sopra l'immagine per rompere le masse lontane.
+- **Stato:** scartata.
+- **Dove sta:** codice tolto; si ritrova nella storia della PR 723.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Esito in breve:** Valerio: non basta pennellare, serve tridimensionalità
+- **Perché si era provata:** erba, chiome e suolo lontani sono masse uniformi.
+- **Come funzionava:** un passaggio del Compositor aggiungeva a schermo masse di ciuffi ancorate alle superfici.
+- **Perché no:** Valerio (25/12/2026): non basta «pennellare qui e là», servono tecniche che aggiungano dettaglio e tridimensionalità. Niente filtri o decorazioni sopra l'immagine.
+
+### Sfaccettature nella normale
+- **Che cosa fa:** Spezzava la luce sulle superfici come colpi di pennello.
+- **Stato:** scartata.
+- **Dove sta:** [prova](../ricerche/video-youtube/README.md#prove). Scheda dalla PR 838.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Come funziona:** Sfaccettature nella normale (pennellate).
+- **Esito:** Sembra una mimetica.
+
+### Filtro Kuwahara sulle texture
+- **Che cosa fa:** Semplificava le immagini dei materiali come un dipinto.
+- **Stato:** scartata.
+- **Dove sta:** [prova](../ricerche/video-youtube/README.md#prove). Scheda dalla PR 838.
+- **Costo:** non misurato.
+- **Fonte:** trovata.
+- **Come funziona:** Filtro Kuwahara sulle texture.
+- **Esito:** Quasi invisibile sui materiali della libreria.
+
+### Filo chiaro dipinto sugli spigoli
+- **Che cosa fa:** Schiariva gli spigoli per farli leggere meglio.
+- **Stato:** scartata. Messa da parte.
+- **Dove sta:** [prova](../ricerche/video-youtube/README.md#la-prova-fatta-filo-chiaro-sugli-spigoli). Scheda dalla PR 832.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Come funziona:** Filo chiaro dipinto sugli spigoli.
+- **Esito:** Si vede poco: la libreria dipinge già cavità e creste.

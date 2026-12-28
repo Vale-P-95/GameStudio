@@ -1,5 +1,7 @@
 # Wren: proporzioni di riferimento per il nuovo 3D
 
+> **Superato dal 27/12/2026.** Il corpo si rifà dalle tavole nuove (D-072) e l'altezza è 1,80 m (D-080). Le misure qui sotto valgono solo per il modello precedente.
+
 23 dicembre 2026 · Fonte: le due tavole `assets/art/concept/characters/wren/vestiti-base/`, approvate da Valerio (23/12, 23:18 UTC), e lo scheletro H.
 
 **Riferimento unico: figura 1 della tavola 1, sullo scheletro H** (`char_wren_v01.glb` del ramo `claude/project-thread-l2en5m`), con stesse ossa, nomi, gerarchia e lunghezze. Le tavole coincidono con lo scheletro entro circa 2 cm, quindi le animazioni restano valide.

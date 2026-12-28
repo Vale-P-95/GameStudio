@@ -934,3 +934,10 @@ Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della test
 Interni del porto: otto tavole e due correzioni (`gpt_image_2_6`, 2K), 10 immagini, 17,5 crediti sui 20 concordati. Approvate da Valerio il 28/12/2026. Prompt e job: [prompts/interni-porto-narrows-2026-12-28.md](prompts/interni-porto-narrows-2026-12-28.md).
 
 Tre zone nuove del porto: tavole d'insieme di cantina, cava con pineta e secca, più due tavole di dettaglio (`gpt_image_2_6`, 2K), 9 immagini, 18 crediti. In attesa del parere di Valerio. Prompt e job: [prompts/zone-porto-narrows-2026-12-28.md](prompts/zone-porto-narrows-2026-12-28.md).
+## Wren, tavole di dettaglio per i primi piani (28/12/2026)
+
+2 tavole con `gpt_image_2_6` alta 4K, 6,5 crediti: volto da vicino, mani e materiali. Riferimenti per il modello, non entrano nel gioco. Prompt completi, allegati, job e difetti da ignorare: [prompts/wren-primi-piani-2026-12-28.md](prompts/wren-primi-piani-2026-12-28.md).
+
+## Piante e rocce del porto di The Narrows (28/12/2026)
+
+Quattro tavole con `gpt_image_2_6`, 4K, qualità alta: linea di marea, scala e muri, rupe e promontorio, dettagli. 13 crediti sui 20 concordati, saldo 317,17, nessun rifacimento. Servono solo da guida per modellare. In attesa del parere di Valerio. Prompt e job: [prompts/tavole-piante-rocce-porto-2026-12-28.md](prompts/tavole-piante-rocce-porto-2026-12-28.md).

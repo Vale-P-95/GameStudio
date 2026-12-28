@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Lancia in fila tutte le misure pronte, con un solo comando, e ne fa un unico riepilogo.
+
+Uso, sul PC. Questa cartella va prima copiata fuori dalla copia di lavoro, che durante il giro cambia
+versione:
+  python giro_misure.py --godot <Godot console> --copia C:\\Dev\\casa-prova --uscita <cartella>
+
+Le misure stanno in misure.json. Per ognuna: porta la copia sul suo commit, importa quello che
+manca, aspetta che la scheda si raffreddi, la lancia e controlla che sia finita bene.
+Se si ferma, lo stesso comando riparte dalla misura non finita: quelle riuscite sullo stesso commit
+e con lo stesso driver non si rifanno (--da-capo le rifà tutte). Una misura fallita non ferma le
+altre.
+
+Non tocca il lavoro di nessuno: parte solo se nella copia sono cambiati soltanto file .import e
+.uid, se nessun altro Godot è aperto e se sul disco restano almeno 6 GB. Non forza mai un cambio di
+versione e non cancella nulla. Alla fine riporta la copia dov'era.
+"""
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+QUI = Path(__file__).resolve().parent
+SPAZIO_MINIMO = 6 * 1024**3
+FREDDA = 55  # °C a cui la scheda è di nuovo a riposo
+PAUSA_MINIMA, PAUSA_MASSIMA = 60, 300  # s fra una misura e l'altra
+IMPORTAZIONE = 3600  # s
+GENERATI = (".import", ".uid")
+
+
+class Fermo(Exception):
+    """Non si può misurare: il messaggio dice perché e che cosa fare."""
+
+
+def git(copia, *parole):
+    fatto = subprocess.run(["git", "-C", str(copia), *parole], capture_output=True, text=True, encoding="utf-8")
+    if fatto.returncode:
+        raise Fermo(f"git {' '.join(parole)}: {fatto.stderr.strip()[-400:]}")
+    return fatto.stdout
+
+
+def lavoro_di_altri(stato):
+    """I file cambiati che non sono generati da Godot, da `git status --porcelain`."""
+    righe = [riga[3:].strip('"') for riga in stato.splitlines() if riga and not riga.startswith("??")]
+    return [nome for nome in righe if not nome.endswith(GENERATI)]
+
+
+def scheda():
+    """Driver e temperatura della scheda, o None dove nvidia-smi non c'è."""
+    try:
+        letto = subprocess.run(
+            ["nvidia-smi", "--query-gpu=driver_version,temperature.gpu", "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=20, check=True,
+        )
+        driver, gradi = letto.stdout.strip().splitlines()[0].split(",")
+        return {"driver": driver.strip(), "gradi": int(gradi)}
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        return None
+
+
+def altri_godot():
+    if sys.platform != "win32":
+        return []
+    letto = subprocess.run(["tasklist", "/fo", "csv", "/nh"], capture_output=True, text=True, check=False)
+    return [riga.split('","')[0].strip('"') for riga in letto.stdout.splitlines() if "godot" in riga.lower()]
+
+
+def raffredda(minima=PAUSA_MINIMA, massima=PAUSA_MASSIMA):
+    inizio = time.monotonic()
+    time.sleep(minima)
+    while time.monotonic() - inizio < massima:
+        ora = scheda()
+        if ora is None or ora["gradi"] <= FREDDA:
+            break
+        time.sleep(10)
+    return time.monotonic() - inizio
+
+
+def gia_fatta(voce, esito, driver):
+    return bool(esito) and esito["riuscita"] and esito["commit"] == voce["commit"] and esito["driver"] == driver
+
+
+def riempi(testo, valori):
+    for nome, valore in valori.items():
+        testo = testo.replace("{" + nome + "}", str(valore))
+    return testo
+
+
+def lancia(comando, copia, registro, secondi):
+    """Lancia e aspetta; oltre il tempo dato ferma solo quello che ha lanciato."""
+    with registro.open("w", encoding="utf-8", errors="replace") as scrive:
+        try:
+            return subprocess.run(comando, cwd=copia, stdout=scrive, stderr=subprocess.STDOUT, timeout=secondi).returncode
+        except subprocess.TimeoutExpired:
+            return "tempo scaduto"
+        except OSError as errore:
+            return str(errore)
+
+
+def prepara(voce, copia, godot, uscita):
+    if altri_godot():
+        raise Fermo(f"c'è già un Godot aperto ({', '.join(altri_godot())}): chiudilo e rilancia")
+    altri = lavoro_di_altri(git(copia, "status", "--porcelain", "--untracked-files=no"))
+    if altri:
+        raise Fermo(f"nella copia ci sono modifiche non salvate: {', '.join(altri[:5])}")
+    if shutil.disk_usage(copia).free < SPAZIO_MINIMO:
+        raise Fermo("sul disco restano meno di 6 GB")
+    if git(copia, "rev-parse", "HEAD").strip() != git_commit(copia, voce):
+        git(copia, "checkout", "--detach", voce["commit"])
+    importa(copia, godot, uscita)
+
+
+def importa(copia, godot, uscita):
+    fine = lancia([godot, "--headless", "--path", str(copia), "--import"], copia, uscita / "importazione.log", IMPORTAZIONE)
+    if fine != 0:
+        raise Fermo(f"importazione non riuscita ({fine}): vedi importazione.log")
+
+
+def dove(copia):
+    """Il ramo su cui sta la copia, o il commit se è staccata."""
+    ramo = git(copia, "rev-parse", "--abbrev-ref", "HEAD").strip()
+    return git(copia, "rev-parse", "HEAD").strip() if ramo == "HEAD" else ramo
+
+
+def rimetti(prima, copia, godot, uscita):
+    """Riporta la copia dov'era: i collegamenti sul Desktop di Valerio aprono quella."""
+    if dove(copia) == prima:
+        return
+    try:
+        git(copia, "checkout", prima)
+        importa(copia, godot, uscita)
+    except Fermo as errore:
+        print(f"ATTENZIONE: la copia non è tornata a {prima}: {errore}", flush=True)
+
+
+def git_commit(copia, voce):
+    """Il commit intero della voce, scaricato se nella copia manca."""
+    try:
+        return git(copia, "rev-parse", "--verify", voce["commit"] + "^{commit}").strip()
+    except Fermo:
+        git(copia, "fetch", "origin", voce["ramo"])
+        return git(copia, "rev-parse", "--verify", voce["commit"] + "^{commit}").strip()
+
+
+def misura(voce, copia, godot, uscita, pausa):
+    """Una misura intera; restituisce che cosa è successo."""
+    qui = uscita / voce["nome"]
+    qui.mkdir(parents=True, exist_ok=True)
+    stato = scheda() or {"driver": "sconosciuto", "gradi": None}
+    esito = {"commit": voce["commit"], "driver": stato["driver"], "riuscita": False, "perche": ""}
+    try:
+        prepara(voce, copia, godot, qui)
+        esito["pausa_s"] = round(raffredda(*pausa))
+        esito["gradi_prima"] = (scheda() or stato)["gradi"]
+        valori = {"godot": godot, "copia": copia, "uscita": qui, "python": sys.executable}
+        attesi = [qui / nome for nome in voce["attesi"]]
+        vecchi = {file: file.stat().st_mtime_ns for file in attesi if file.exists()}
+        inizio = time.monotonic()
+        codice = lancia([riempi(p, valori) for p in voce["comando"]], copia, qui / "registro.log", voce["minuti"] * 60)
+        esito["durata_s"] = round(time.monotonic() - inizio)
+        esito["gradi_dopo"] = (scheda() or stato)["gradi"]
+        mancano = [f.name for f in attesi if not f.exists() or vecchi.get(f) == f.stat().st_mtime_ns]
+        if codice != 0:
+            esito["perche"] = f"codice {codice}, vedi registro.log"
+        elif mancano:
+            esito["perche"] = "non ha scritto " + ", ".join(mancano)
+        esito["riuscita"] = not esito["perche"]
+    except Fermo as errore:
+        esito["perche"] = str(errore)
+    return esito
+
+
+def riepilogo(voci, esiti, uscita):
+    righe = ["# Giro delle misure", "", "| Misura | Esito | Commit | Driver | Durata | Scheda prima e dopo |", "|---|---|---|---|---|---|"]
+    for voce in voci:
+        esito = esiti.get(voce["nome"])
+        if esito is None:
+            righe.append(f"| {voce['titolo']} | non ancora fatta | {voce['commit'][:9]} | – | – | – |")
+            continue
+        fine = "riuscita" if esito["riuscita"] else "**non riuscita:** " + esito["perche"]
+        gradi = f"{esito.get('gradi_prima', '–')} → {esito.get('gradi_dopo', '–')} °C"
+        righe.append(
+            f"| {voce['titolo']} | {fine} | {esito['commit'][:9]} | {esito['driver']} | {esito.get('durata_s', '–')} s | {gradi} |"
+        )
+    for voce in voci:
+        pagina = uscita / voce["nome"] / voce.get("pagina", "")
+        if esiti.get(voce["nome"], {}).get("riuscita") and pagina.is_file():
+            testo = pagina.read_text(encoding="utf-8").replace("\n#", "\n##")
+            righe += ["", "---", "", "#" + testo.strip()]
+    (uscita / "riepilogo.md").write_text("\n".join(righe) + "\n", encoding="utf-8")
+
+
+def giro(voci, copia, godot, uscita, da_capo=False, pausa=(PAUSA_MINIMA, PAUSA_MASSIMA)):
+    uscita.mkdir(parents=True, exist_ok=True)
+    diario = uscita / "giro.json"
+    esiti = {} if da_capo or not diario.exists() else json.loads(diario.read_text(encoding="utf-8"))
+    prima = dove(copia)
+    for numero, voce in enumerate(voci, 1):
+        driver = (scheda() or {"driver": "sconosciuto"})["driver"]
+        if gia_fatta(voce, esiti.get(voce["nome"]), driver):
+            print(f"{numero}/{len(voci)} {voce['titolo']}: già fatta", flush=True)
+            continue
+        print(f"{numero}/{len(voci)} {voce['titolo']}: in corso, al massimo {voce['minuti']} minuti", flush=True)
+        esiti[voce["nome"]] = esito = misura(voce, copia, godot, uscita, pausa)
+        diario.write_text(json.dumps(esiti, indent=1, ensure_ascii=False), encoding="utf-8")
+        riepilogo(voci, esiti, uscita)
+        print("   " + ("riuscita" if esito["riuscita"] else "NON riuscita: " + esito["perche"]), flush=True)
+    rimetti(prima, copia, godot, uscita)
+    riepilogo(voci, esiti, uscita)
+    return all(esiti[voce["nome"]]["riuscita"] for voce in voci)
+
+
+def main():
+    legge = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    legge.add_argument("--godot", required=True)
+    legge.add_argument("--copia", required=True, type=Path)
+    legge.add_argument("--uscita", required=True, type=Path)
+    legge.add_argument("--solo", help="nomi delle misure da fare, separati da virgole")
+    legge.add_argument("--da-capo", action="store_true")
+    legge.add_argument("--elenco", type=Path, default=QUI / "misure.json")
+    dati = legge.parse_args()
+    voci = json.loads(dati.elenco.read_text(encoding="utf-8"))
+    if dati.solo:
+        voci = [voce for voce in voci if voce["nome"] in dati.solo.split(",")]
+    uscita = dati.uscita.resolve()
+    if uscita.is_relative_to(dati.copia.resolve()):
+        legge.error("--uscita deve stare fuori dalla copia")
+    bene = giro(voci, dati.copia.resolve(), dati.godot, uscita, dati.da_capo)
+    print(f"Riepilogo: {uscita / 'riepilogo.md'}")
+    return 0 if bene else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

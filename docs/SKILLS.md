@@ -8,7 +8,8 @@ Regola di Valerio, vale per **ogni sessione**: prima di lavorare, controlla ques
 2. Carica le skill **obbligatorie** (strumento Skill o `/nome-skill`) e segui davvero il procedimento: passi, template, checklist e script che contengono. Leggere solo il nome non conta.
 3. Aggiungi le skill **consigliate** quando il compito tocca il loro tema.
 4. Se non sai quale skill serve, usa `router` (sceglie la skill di game dev giusta) o `next-step` (dice il prossimo passo del progetto).
-5. Nel riepilogo finale elenca le skill usate. Se per il compito mancava una skill utile, segnalalo.
+5. Prima di una tecnica grafica, di fisica o di animazione cerca nell'[indice delle tecniche](TECNICHE.md) che cosa c'è già o è stato scartato; a lavoro finito aggiorna la sua scheda.
+6. Nel riepilogo finale elenca le skill usate. Se per il compito mancava una skill utile, segnalalo.
 
 La fonte di verità del gioco sono i documenti in `design/` e `docs/`: le skill danno il **metodo**, i documenti danno i **contenuti**. Se una skill suggerisce qualcosa che contraddice un documento approvato, vince il documento e il conflitto va segnalato.
 
@@ -87,7 +88,7 @@ Manuali ufficiali: [manuale di Blender](https://docs.blender.org/manual/en/lates
 
 1. Leggi `design/art/art-direction.md` e la scheda nel bestiario.
 2. Usa `asset-spec` per la specifica dell'asset e `create-game-assets` per il procedimento, il controllo qualità e il registro delle licenze.
-3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md` e la guida con i modelli per creature, ambienti, prop e armi in `design/art/guida-prompt-higgsfield.md` (modello: Muse 0,25 per esplorazioni, ambienti e prop; Seedream 1,5 solo per la tavola finale di una creatura).
+3. Scrivi il prompt seguendo la regola Higgsfield in `CLAUDE.md` e la guida con i modelli per creature, ambienti, prop e armi in `design/art/guida-prompt-higgsfield.md` (modello: GPT Image 2.6 per le tavole del porto e di Wren, Muse 0,25 per le prove economiche, D-085).
 4. Registra il risultato in `assets/ai-generated/AI_ASSET_LOG.md`.
 5. Per una base 3D (creatura, personaggio, prop) segui la skill `fedelta-riferimento`: tavola multivista prima del 3D, concept proiettato sulla texture, confronto dei colori.
 

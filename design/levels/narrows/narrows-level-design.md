@@ -1,5 +1,7 @@
 # I Narrows, il porto delle due rive: design del livello
 
+> **Livello precedente.** Descrive la terra di 512 × 512 m ancora nel gioco. Dal 27/12/2026 il porto si rifà in stile realistico, con edifici ripensati (D-072, D-073), e la mappa obiettivo è porto più tre zone (D-079). [Pianta e schede nuove](https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb) sono approvate sulla carta e questa terra resta solo magazzino di pezzi. Lo stato è in [narrows.md](../../../docs/stato/narrows.md).
+
 > **Fuori dal gioco (scelta di Valerio, 23/12/2026):** l'adaro non si usa e non si rifà. La sua arena (N08), la missione e il dialogo `c10_adaro_after` restano da riassegnare.
 
 *Capitolo 10, “La luna inghiottita”. Livello di 512 × 512 m, 23 dicembre 2026, sessione Ambienti. Fonti: `design/narrative/act3-narrows-floe-script.md` (capitolo 10), `docs/world-lore.md`, `docs/quest-registry.md` (M-10, F-03, S-ST1, S-ST2, S-ST3), concept `assets/art/concept/environments/09-narrows-porto.jpg`.*
@@ -94,7 +96,7 @@ La scena 10.5, sul banco di sabbia nello script, ha il suo dialogo `c10_headmen`
 - Fedeltà al concept: case più vicine e più rosa, pozze di marea più azzurre, luccichio del sole sul mare, roccia più calda, vista dello stretto senza parete in primo piano.
 - Caverna di Scilla: c'è solo la posizione (`cave` nel layout).
 - Immagine di confronto in `production/qa/evidence/environments/` per la versione finale.
-- Misura sul PC di Valerio contro i 16,7 ms.
+- Misura sul PC di Valerio contro i 16,7 ms a 2560 × 1440 (D-086).
 - Collegare dialoghi, missioni e abitanti (compresi i luoghi di S-ST1 e S-ST2, che non hanno ancora un POI).
 
 **Di altre sessioni:** arene di Bakunawa (N11) e adaro (N08), Scilla.

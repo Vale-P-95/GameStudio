@@ -17,7 +17,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Ombre del sole morbide e ferme: il sole gira a ogni fotogramma con la griglia delle ombre agganciata (`SteadySun`), la penombra sfuma tra i due toni finiti. Accese in tutte le terre, costo in QHD sul PC nullo (27/12, Stillmere vista peggiore, 6 giri alternati: 18,40 → 18,30 ms, scheda video 17,92 → 17,84, memoria video uguale a 4284 MB) ([tecnica](../TECNICHE.md#ombre-morbide-che-non-tremano)).
 
 ## Decisioni e perché
-- Obiettivo 1080p sotto 16,7 ms sulla GTX 1660 Super, memoria video sotto il tetto con Wren e armi in scena.
+- **Traguardo di progetto (Valerio, 28/12/2026, D-086):** 60 fotogrammi al secondo stabili a 2560 × 1440, cioè 16,7 ms anche nei punti peggiori, sulla GTX 1660 Super con la grafica voluta; memoria video sotto il tetto con Wren e armi in scena.
 - Jolt attivo; Terrain3D resta alla 1.1.0 (D-054).
 - Niente filtro carta (D-050).
 
