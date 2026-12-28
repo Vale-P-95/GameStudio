@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 14:47. Hai approvato la [[mappa|mappa definitiva]]: porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. Sulla carta è pronta, il modello grigio è in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Spesi finora circa 378 crediti, saldo 310,67: prima alle tavole, video solo se li chiedi tu."
+  testo: "Aggiornato il 28/12 alle 15:50. Hai fissato il traguardo: 60 fotogrammi al secondo stabili a 2560 × 1440 sul tuo PC, con la grafica che vuoi. Hai approvato la [[mappa|mappa definitiva]]: porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. Sulla carta è pronta, il modello grigio è in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Spesi finora circa 378 crediti, saldo 310,67: prima alle tavole, video solo se li chiedi tu."
 
 fasi:
   - nome: Stile e concept
@@ -46,7 +46,8 @@ fasi:
         - {testo: "Cielo e meteo: raccolti i riferimenti veri, poi scena di prova", stato: in corso}
         - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, tavole: fronte}
         - {testo: "Acqua: colore e riva che resta bagnata approvati; restano pioggia e misura sul PC", stato: in corso, tavole: acqua}
-        - {testo: "Casa e rimessa più grandi, 62-87 fps sul PC: si controlla che nulla si sia perso", stato: in corso, tavole: casa}
+        - {testo: "Tecniche di pioggia, acqua, vento, cielo e fisica raccolte in una pagina", stato: fatto, link: "https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf"}
+        - {testo: "Casa e rimessa più grandi, 62-87 fps sul PC a 1920 × 1080, da rimisurare a 2560 × 1440: si controlla che nulla si sia perso", stato: in corso, tavole: casa}
         - {testo: "Loggia e locanda un po' più grandi, una alla volta", tavole: interni}
         - {testo: "Superfici degli interni da foto e scansioni vere", stato: fatto, tavole: superfici}
         - {testo: "Sabbia della spiaggia, con impronte e bagnato", stato: in corso}

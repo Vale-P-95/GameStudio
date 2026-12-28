@@ -1,6 +1,6 @@
 # Ottimizzazione Godot 4.7 per GTX 1660 Super, 1080p/60 (Terrain3D, ombre, vegetazione, outline)
 
-Per: sessioni Prototipo e Stillmere (Level design). Non modifica `design/levels/stillmere/stillmere-level-design.md` §5.3/§5.5: ne è il complemento. Budget di riferimento: §5.5 (frame 16,6 ms, GPU 13 / CPU 8, ≤1,5 M tri, ≤1000 draw call, VRAM ≤4,5 GB) e misure shader in `design/art/art-direction.md` §11.
+Per: sessioni Prototipo e Stillmere (Level design). Non modifica `design/levels/stillmere/stillmere-level-design.md` §5.3/§5.5: ne è il complemento. Traguardo dal 28/12/2026: 16,7 ms a 2560 × 1440 (D-086). Budget di riferimento, scelto per 1080p: §5.5 (frame 16,6 ms, GPU 13 / CPU 8, ≤1,5 M tri, ≤1000 draw call, VRAM ≤4,5 GB) e misure shader in `design/art/art-direction.md` §11.
 
 ## 0. Cosa è verificato e cosa no
 Fonti lette (Verifica delle fonti): doc Godot "Optimizing 3D performance" (testo sorgente 4.4, stesso contenuto delle versioni 4.5-4.8 indicizzate) e doc Terrain3D `performance`, `instancer`, `collision`, `tips` (pagine "latest", che descrivono la **1.2.0**).

@@ -1,5 +1,7 @@
 # Alleggerire il gioco senza perdere qualità
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [fluidita](../../tecniche/fluidita.md) e [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato, provato o misurato di nuovo**: i numeri nostri sono quelli già nel repo.
 Non ripete [ottimizzazione](../../tech/ottimizzazione-godot-gtx1660.md), [tecniche nuove](../../tech/tecniche-nuove-rendering-2026-12.md) e [memoria texture](../../tech/memoria-texture.md).
 

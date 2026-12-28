@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tecniche del gioco</title>
+<meta name="claude:search" content="Tecniche di un videogioco divise per argomento: pioggia, acqua, vento, cielo, luce, superfici, piante, capelli, animazioni, fisica, memoria. Ogni scheda dice che cosa fa, a che punto è, quanto costa e dove sta, con le immagini di confronto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8eee9);--sea:light-dark(#bfe3ee,#17394a);--line:light-dark(#c9cfc4,#2c4553);--mid:light-dark(#4a5a62,#a9bbc2);--go:light-dark(#a8551b,#f0a56b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+header,main{padding:32px max(5vw,16px)}body>header{background:var(--sea)}body>header>*,main>*{max-width:960px;margin-inline:auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin-block:0 12px;font-weight:800}body>header p{margin-block:0 20px;padding-inline-end:max(0px,100% - 68ch)}
+#indice{list-style:none;padding:0;margin-block:0;columns:3 240px;column-gap:24px}#indice li{break-inside:avoid;padding:5px 0;color:var(--mid);font-variant-numeric:tabular-nums}#indice a{font-weight:600;margin-inline-end:4px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-block-end:12px}
+button,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px}
+button{cursor:pointer}nav b{margin-inline-end:8px;font-weight:800}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input{width:100%;display:block}:focus-visible{outline:3px solid var(--go);outline-offset:2px}a{color:inherit;text-underline-offset:3px}
+h2{font-size:28px;line-height:1.2;margin:48px 0 12px;font-weight:800}
+article{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:0 20px;padding:14px 0}
+article>details{grid-area:1/1}article:not(:has(.foto))>details{grid-column:1/-1}article:has([open])>details{grid-column:1/-1;grid-row:2}article:has([open])>.foto{grid-area:1/1/2/-1;justify-self:start;margin-block-end:12px}
+.foto{grid-area:1/2;padding:0;border:0;background:none;align-self:start;line-height:0;border-radius:6px;overflow:hidden}.foto img{width:160px;height:90px;object-fit:cover;object-position:top left}
+summary{cursor:pointer;list-style:none;min-height:44px}summary::-webkit-details-marker{display:none}
+h3{font-size:18px;line-height:1.3;margin:0;font-weight:600}summary:hover h3{text-decoration:underline;text-underline-offset:3px}summary p{margin:2px 0;max-width:68ch}summary i{font-style:normal;font-size:14px;color:var(--mid)}
+i[data-s="in gioco"],i[data-s="nel porto di prova"]{color:var(--go);font-weight:600}
+dl{margin:14px 0 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;max-width:86ch}dt{font-weight:600;overflow-wrap:anywhere}dd{margin:0;overflow-wrap:anywhere}dd p{margin:0 0 6px}dd ul{margin:0;padding-inline-start:20px}
+h4{margin:20px 0 0;font-size:14px;color:var(--mid);font-weight:600}h4+dl{margin-block-start:8px;font-size:15px}code{font-size:.88em;background:var(--sea);padding:1px 4px;border-radius:3px}pre,.tab{overflow-x:auto}td,th{padding:4px 12px 4px 0;text-align:start;vertical-align:top}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b1a21;color:#fff}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog>div:first-child{display:flex;gap:12px;align-items:center;padding:8px 12px}dialog p{flex:1;margin:0;font-weight:600}dialog button{background:#17394a;border-color:#ffffff66;color:#fff}
+#quadro{overflow:auto;display:grid;place-items:center;grid-template-rows:100%;cursor:zoom-in}#quadro img{display:block;max-width:100%;max-height:100%}#quadro.grande{place-items:start;grid-template-rows:auto;cursor:zoom-out}#quadro.grande img{max-width:none;max-height:none}
+@media(max-width:600px){article{grid-template-columns:minmax(0,1fr) 96px;gap:0 12px}.foto img{width:96px;height:72px}dl{grid-template-columns:1fr;gap:2px}dd{margin-block-end:10px}}
+</style></head><body>
+<header><h1>Tecniche del gioco</h1><p>Che cosa usiamo per pioggia, acqua, vento, cielo, fisica e tutto il resto. Apri una riga per sapere a che punto è, quanto costa e dove sta; tocca un’immagine per vederla grande. «Non misurato» vuol dire che sul PC non lo abbiamo ancora provato.</p>
+<ul id="indice">{{INDICE}}</ul></header>
+<main><nav aria-label="Filtra per stato">{{FILTRI}}</nav><input id="cerca" type="search" placeholder="Cerca una parola, per esempio schiuma" aria-label="Cerca nelle tecniche">
+<p id="vuoto" hidden>Nessuna tecnica con questi filtri.</p>{{SCHEDE}}</main>
+<dialog aria-labelledby="titolo"><div><p id="titolo"></p><button id="chiudi">Chiudi</button></div><div id="quadro"><img alt=""></div></dialog>
+<script>
+{
+  const $ = s => document.querySelector(s), schede = [...document.querySelectorAll('article')], sezioni = [...document.querySelectorAll('section')];
+  const bottoni = [...document.querySelectorAll('nav button')], cerca = $('#cerca'), visore = $('dialog'), quadro = $('#quadro');
+  const testi = new Map(schede.map(a => [a, a.textContent.toLowerCase()]));
+  let stato = '';
+  const mostra = () => {
+    const parola = cerca.value.trim().toLowerCase();
+    for (const a of schede) a.hidden = (stato && a.dataset.s !== stato) || !testi.get(a).includes(parola);
+    for (const s of sezioni) s.hidden = !s.querySelector('article:not([hidden])');
+    for (const b of bottoni) b.setAttribute('aria-pressed', b.dataset.f === stato);
+    $('#vuoto').hidden = schede.some(a => !a.hidden);
+  };
+  for (const b of bottoni) b.addEventListener('click', () => { stato = stato === b.dataset.f ? '' : b.dataset.f; mostra(); });
+  cerca.addEventListener('input', mostra);
+  const vai = () => {
+    const meta = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!meta) return;
+    if (meta.hidden || meta.closest('[hidden]')) { stato = ''; cerca.value = ''; mostra(); }
+    if (meta.matches('article')) meta.querySelector('details').open = true;
+    meta.scrollIntoView();
+  };
+  addEventListener('hashchange', vai);
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) vai(); });
+  vai();
+  for (const f of document.querySelectorAll('.foto')) f.addEventListener('click', () => {
+    quadro.className = '';
+    quadro.firstChild.src = `img/${f.dataset.i}`;
+    $('#titolo').textContent = quadro.firstChild.alt = f.parentElement.querySelector('h3').textContent;
+    visore.showModal();
+  });
+  quadro.addEventListener('click', () => quadro.classList.toggle('grande'));
+  $('#chiudi').addEventListener('click', () => visore.close());
+}
+</script></body></html>

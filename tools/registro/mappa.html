@@ -43,6 +43,7 @@ header .tavola{text-decoration-color:var(--sand)}header .tavola:hover{background
 #quadro video{display:block;max-width:100%;max-height:100%}#quadro p{padding:24px;margin:0}#didascalia{flex:1 1 150px;margin:0}#visore :focus-visible{outline-color:var(--sand)}
 </style></head><body>
 <header><h1>Mappa del piano: The Narrows</h1><p id="ora"></p>
+<p>Come sono fatte pioggia, acqua, vento, luce e fisica: <a href="{{TECNICHE}}">tecniche del gioco</a>, con le immagini.</p>
 <svg id="rotta" role="group" aria-label="Rotta del piano: cinque fasi, ognuna divisa fra ambiente e Wren, che si ricongiungono in un cancello dove decide Valerio"></svg></header>
 <main>
 <section id="fase" aria-live="polite"></section>
@@ -50,7 +51,7 @@ header .tavola{text-decoration-color:var(--sand)}header .tavola:hover{background
 <div class="lavoro"><div id="elenco"></div><aside id="lato"><div id="scheda"></div></aside></div></section>
 <section><h2>Chi lavora quando</h2><p>Il numero è quanti obiettivi ha la corsia in quella fase. Tocca una riga per vedere solo quelli.</p>
 <div class="riga testa"><span>Corsia</span><span class="celle"><i>Fase 0</i><i>Fase 1</i><i>Fase 2</i><i>Fase 3</i><i>Fase 4</i></span></div><div id="corsie"></div></section>
-<p>Dettagli completi: <a id="doc">documento del piano</a> e <a href="{{REGISTRO}}">registro delle richieste</a>.</p>
+<p>Dettagli completi: <a id="doc">documento del piano</a>, <a href="{{TECNICHE}}">tecniche del gioco</a> e <a href="{{REGISTRO}}">registro delle richieste</a>.</p>
 </main>
 <dialog id="visore" aria-labelledby="raccolta"><header><h2 id="raccolta"></h2><button id="chiudi">Chiudi ✕</button></header><div id="quadro" tabindex="0"></div>
 <footer><button id="prima" aria-label="Precedente">←</button><p id="didascalia" aria-live="polite"></p><button id="dopo" aria-label="Successiva">→</button><a id="intera">Pagina completa</a></footer></dialog>

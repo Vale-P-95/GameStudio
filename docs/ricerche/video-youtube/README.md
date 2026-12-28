@@ -1,5 +1,7 @@
 # Video di YouTube utili al gioco
 
+> Che cosa di questa ricerca è nel gioco, in prova o scartato: [indice delle tecniche](../../TECNICHE.md).
+
 Ricerca del 25/12/2026, chiesta da Valerio. Sono riferimenti e idee: **niente è stato provato nel gioco**.
 
 ## Come leggere questa cartella
