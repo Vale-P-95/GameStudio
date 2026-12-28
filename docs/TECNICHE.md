@@ -1603,10 +1603,20 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
   - Tempi: il caricamento rallenta e il colpo accelera, senza toccare le pose.
   - Capriola: si misura il punto più basso della mesh vera e si sposta il bacino finché il corpo poggia a terra, né dentro né sospeso.
   - Spada: la mano destra decide la lama, la sinistra arriva al manico con due ossa. Il polso resta indietro nel caricamento (circa 110° fra lama e avambraccio) e frusta fino a 35° all'impatto.
+  - Lama e corpo: testa, collo, spalle e schiena sono capsule. Se la lama ci entra, si sposta la mano quanto basta e la correzione si distribuisce sui fotogrammi vicini; nel caricamento una posa di guardia tiene i gomiti naturali.
   - Ginocchio: a gamba tesa lo guida la punta del piede, perché lì la cattura è solo rumore.
 - **Misurato:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
 - **Scartate:** 02_08 per il colpo leggero (a una mano, la lama non segue un piano); 80_71 senza specchiarla (caricava dal lato sbagliato).
 - **Dove sta:** `tools/blender/wren/anima/azione.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`.
+
+### Film di Godot con prova di un secondo
+- **Origine:** script nostro
+- **Stato:** provato nel cloud, da usare sul PC
+- **Problema:** un giro lungo sul PC può fallire a metà per un file mancante o uno shader rotto, e PowerShell cambia da macchina a macchina.
+- **Come funziona:** `gira.gd` è uno script di Godot, quindi è lo stesso su Linux e Windows. Controlla versione, file e spazio, importa, gira un secondo di film e si ferma se trova errori, un'immagine nera o una durata prevista troppo lunga; poi scrive un filmato per mossa in una cartella nuova, senza cancellare nulla.
+- **Misurato:** si ferma con file mancante, schermo assente, tempo scaduto e shader rotto, anche in una cartella con spazi e accenti.
+- **Scartata:** la versione in PowerShell, che dal cloud non si poteva provare.
+- **Dove sta:** `prototypes/wren-animazioni/gira.gd`.
 
 ### Capelli mossi da quattro ossa
 - **Origine:** pratica comune, script nostro

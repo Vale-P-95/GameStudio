@@ -40,14 +40,19 @@ var _lista: Array = []
 var _qui := 0
 var _attesa := AVVIO  # si accorcia con avvio=N
 var _passo := 1
+var _inizio := 0
+var _fatti := 0
 var _scritta: Label
 
 
 func _ready() -> void:
 	var solo := ""
+	var fino := 0
 	for x in OS.get_cmdline_user_args():
 		if x.begins_with("salta="):
 			_passo = int(x.trim_prefix("salta="))
+		elif x.begins_with("fino="):
+			fino = int(x.trim_prefix("fino="))
 		elif x.begins_with("avvio="):
 			_attesa = int(x.trim_prefix("avvio="))
 		elif x.begins_with("solo="):
@@ -74,7 +79,38 @@ func _ready() -> void:
 		if solo == "" or solo == r[0]:
 			_prepara(r)
 	print("fotogrammi ", _lista.size(), " avvio ", AVVIO)
+	print("fotogrammi in tutto ", _quanti())
+	if fino > 0:
+		_lista = _lista.slice(0, fino * _passo)
 	_mostra(0)
+
+
+## Quanti fotogrammi ha il film completo, con tutte le mosse.
+func _quanti() -> int:
+	var tutti := 0
+	for r: Array in PIANO:
+		if r[0] not in _mosse:
+			_carica(r[0])
+		tutti += roundi(_durata(r) * 60.0)
+	return tutti
+
+
+func _durata(r: Array) -> float:
+	var lunga: float = _mosse[r[0]]["an"].length
+	return lunga * r[2] if r[0] in V else lunga / r[3] + 2.0 * FERMO
+
+
+## Un filmato nero o tutto di un colore vuol dire che il disegno non funziona.
+func _guarda() -> void:
+	var im := get_viewport().get_texture().get_image()
+	im.resize(32, 18, Image.INTERPOLATE_BILINEAR)
+	var chiari: Array[float] = []
+	for y in 18:
+		for x in 32:
+			chiari.append(im.get_pixel(x, y).get_luminance())
+	chiari.sort()
+	var buona := chiari[-30] > 0.15 and chiari[-30] - chiari[30] > 0.08
+	print("immagine buona" if buona else "immagine vuota", " ", chiari[30], " ", chiari[-30])
 
 
 func _leggi(percorso: String) -> Node:
@@ -113,8 +149,7 @@ func _prepara(r: Array) -> void:
 		_carica(mossa)
 	var lunga: float = _mosse[mossa]["an"].length
 	var ciclo := mossa in V
-	var totale: float = lunga * r[2] if ciclo else lunga / r[3] + 2.0 * FERMO
-	for f in roundi(totale * 60.0):
+	for f in roundi(_durata(r) * 60.0):
 		var t := f / 60.0
 		if not ciclo:
 			t = clampf((t - FERMO) * r[3], 0.0, lunga)
@@ -166,8 +201,13 @@ func _process(_delta: float) -> void:
 	if _attesa > 0:
 		_attesa -= 1
 		return
+	if _qui == 0:
+		_guarda()
+		_inizio = Time.get_ticks_msec()
 	_qui += _passo
+	_fatti += 1
 	if _qui >= _lista.size():
+		print("ms per fotogramma ", float(Time.get_ticks_msec() - _inizio) / _fatti)
 		print("fine ", Time.get_ticks_msec())
 		get_tree().quit()
 		return

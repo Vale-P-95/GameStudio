@@ -46,6 +46,9 @@ PREDEFINITI = {
     # la lama resta nel piano in cui gira l'avambraccio fra "da" e "a" (secondi) e lo insegue di "ritardo" gradi;
     # "peso" dice quando vale (0 = polso della cattura). Serve quando l'attore non faceva lavorare il polso.
     "piano": None,
+    # guardia di caricamento, negli assi del petto (sinistra, dietro, alto): "mani" in metri dal mezzo delle spalle,
+    # "lama" direzione, "peso" coppie [secondo finale, 0-1]. Serve quando l'attore porta le mani troppo dietro la testa.
+    "guardia": None,
     "frusta": None,  # coppie [secondo finale, gradi]: di quanto il polso distende la lama nel colpo
     "passi": [],  # passi aggiunti alla cattura: {"lato", "da", "a" in fotogrammi, "avanti", "fuori", "alza" in metri}
     "avanza": None,  # coppie [secondo finale, metri]: il bacino che accompagna i passi
@@ -262,6 +265,13 @@ class Arma:
         self.sotto = 0.105 * k  # la sinistra sta sotto la destra, verso il pomo
         self.lame, self.angoli = np.zeros((n, 3)), np.zeros(n)
         self.frusta = curva(scheda["frusta"], n)
+        # quanto le mani si spostano e la lama ruota perche' non attraversi il corpo: li riempie scansa()
+        self.via, self.torce = np.zeros((n, 3)), np.zeros((n, 3))
+        self.guardia = scheda["guardia"]
+        self.in_guardia = curva(self.guardia["peso"], n) if self.guardia else np.zeros(n)
+        self.staccata = np.zeros(n)
+        self.sinistro = np.zeros((n, 2, 3))
+        self.spinta, self.svolta = np.zeros((n, 3)), np.zeros((n, 3))
         self.piano = None
         if scheda["piano"]:
             self.ritardo, self.peso = (curva(scheda["piano"][x], n) for x in ("ritardo", "peso"))
@@ -290,22 +300,92 @@ class Arma:
             lato = verso(lama - np.dot(lama, f) * f)
             lama = math.cos(math.radians(nuovo)) * f + math.sin(math.radians(nuovo)) * lato
             self.lame[k], self.angoli[k] = lama, ang
+            g = self.in_guardia[k]
+            if g or np.any(self.via[k]) or np.any(self.torce[k]):
+                polso = spalla + a * u + b * f
+                verso_gomito = u * (1 - g)
+                if g:
+                    petto = P.d["DEF-spine.003"]
+                    mezzo = (spalla + P.posto("DEF-upper_arm.L")) / 2
+                    verso_gomito = verso_gomito + 1.5 * g * (petto @ np.array([-0.5, -0.1, -0.85]))
+                    polso = polso * (1 - g) + g * (mezzo + petto @ np.array(self.guardia["mani"]))
+                    lama = verso(lama * (1 - g) + g * (petto @ verso(np.array(self.guardia["lama"]))))
+                lama = verso(C.da_vettore(self.torce[k]) @ lama)
+                polso = polso + self.via[k]
+                gomito, polso, _ = C.due_ossa(spalla, polso, a, b, verso_gomito, 0.995)
+                u, f = verso(gomito - spalla), verso(polso - gomito)
             mano = self.mano(q, lama, f)
             self.manico = spalla + a * u + b * f + mano @ self.presa[q]["centro"]
             self.lama = lama
+            self.scontri(P, k)
             return u, f, mano
         # la sinistra raggiunge il manico: gomito dove lo tiene l'attore
         posto = self.manico - self.lama * self.sotto
+        g = self.in_guardia[k]
+        verso_gomito = u * (1 - g) + 1.5 * g * (P.d["DEF-spine.003"] @ np.array([0.5, -0.1, -0.85]))
         for _ in range(6):
             mano = self.mano(q, self.lama, f)
             polso = posto - mano @ self.presa[q]["centro"]
-            gomito, polso, _ = C.due_ossa(spalla, polso, a, b, u, 0.995)
+            gomito, polso, _ = C.due_ossa(spalla, polso, a, b, verso_gomito if g else u, 0.995)
             u, f = verso(gomito - spalla), verso(polso - gomito)
+        self.sinistro[k] = gomito, polso
+        lontano = np.linalg.norm(posto - mano @ self.presa[q]["centro"] - spalla) - 0.985 * (a + b)
+        self.staccata[k] = max(0.0, lontano)
+        if lontano > 0:  # la sinistra non arriva al manico: le mani tornano verso di lei
+            self.spinta[k] += verso(spalla - polso) * lontano
         return u, f, mano
 
 
+    def scontri(self, P, k):
+        """Dove spada e mani entrano nel corpo, e da che parte uscirne: a destra, se il dubbio e' alla pari."""
+        testa, su = P.posto("DEF-head"), P.d["DEF-head"] @ (P.coda["DEF-head"] - P.testa["DEF-head"])
+        spalle = [P.posto(f"DEF-upper_arm.{q}") for q in "RL"]
+        collo, bacino = P.posto("DEF-neck"), P.posto("DEF-hips")
+        destra = verso(spalle[0] - spalle[1])
+        mezzo = (spalle[0] + spalle[1]) / 2
+        corpo = [  # capsule: due estremi e raggio
+            (testa + 0.42 * su, testa + 0.62 * su, 0.125), (collo, testa + 0.3 * su, 0.075),
+            (mezzo + 0.75 * (spalle[0] - mezzo), mezzo + 0.75 * (spalle[1] - mezzo), 0.085), (mezzo, bacino, 0.125),
+        ]
+        peggio = 0.0
+        self.spinta[k] = self.svolta[k] = 0
+        for t in np.arange(-0.20, 0.80, 0.04):
+            punto = self.manico + self.lama * t
+            grosso = 0.045 if t < 0.05 else 0.02
+            for a, b, raggio in corpo:
+                u = np.clip(np.dot(punto - a, b - a) / np.dot(b - a, b - a), 0, 1)
+                via = punto - (a + u * (b - a))
+                via -= np.dot(via, self.lama) * self.lama
+                dentro = raggio + grosso - np.linalg.norm(punto - (a + u * (b - a)))
+                if dentro > peggio:
+                    peggio = dentro
+                    lato = destra - np.dot(destra, self.lama) * self.lama
+                    esce = verso(via + 0.08 * lato)
+                    self.spinta[k] = esce * dentro * (0.8 if t < 0.25 else 0.35)
+                    self.svolta[k] = np.cross(self.lama, esce) * dentro / max(t, 0.3) * (0.3 if t < 0.1 else 0.8)
+        # l'avambraccio sinistro passa davanti al viso, non dentro: si allontanano le mani
+        gomito, polso = self.sinistro[k]
+        peggio = 0.0
+        for t in np.linspace(0.3, 1.0, 8) if np.any(polso) else ():
+            punto = gomito + t * (polso - gomito)
+            for a, b, raggio in corpo[:2]:
+                u = np.clip(np.dot(punto - a, b - a) / np.dot(b - a, b - a), 0, 1)
+                via = punto - (a + u * (b - a))
+                dentro = raggio + 0.04 - np.linalg.norm(via)
+                if dentro > peggio:
+                    peggio, esce = dentro, verso(via)
+        if peggio:
+            self.spinta[k] += esce * peggio
+
+    def scansa(self):
+        """Un passo della correzione, liscio nel tempo. Restituisce quanto manca, in metri."""
+        self.via += liscia(self.spinta, 2.0) * 1.2
+        self.torce += liscia(self.svolta, 2.0) * 1.2
+        return float(np.linalg.norm(self.spinta, axis=1).max())
+
+
 # ------------------------------------------------------------------ posa
-def anima(ob, scheda, regole_corpo=None):
+def anima(ob, scheda, regole_corpo=None, arma=None):
     P = C.Posa(ob)
     a = np.linalg.norm(P.coda["DEF-thigh.L"] - P.testa["DEF-thigh.L"])
     b = np.linalg.norm(P.coda["DEF-shin.L"] - P.testa["DEF-shin.L"])
@@ -315,7 +395,8 @@ def anima(ob, scheda, regole_corpo=None):
     forma = C.forma_scarpone(ob)
     tratti = {q: appoggi(pos[:, j[s + "ToeBase"]], pos[:, j[s + "Foot"]], terra, scheda, q)
               for q, s in (("L", "Left"), ("R", "Right"))}
-    print("fotogrammi", n, "appoggi", tratti)
+    if arma is None:
+        print("fotogrammi", n, "appoggi", tratti)
     piedi = {q: piede(q, pos, pos0, d, j, terra, forma[q], scheda, tratti[q]) for q in "LR"}
     # bacino: spostamento dalla posa neutra; a gambe dritte Wren sta alla sua altezza
     bac0 = P.testa["DEF-hips"]
@@ -349,7 +430,8 @@ def anima(ob, scheda, regole_corpo=None):
     avambracci = np.array([  # gia' nel piano del colpo: serve a sapere dove passa la lama
         d[k, j["Spine1"]] @ C.giro("Y", taglio[k]) @ d[k, j["Spine1"]].T
         @ verso(pos[k, j["RightHand"]] - pos[k, j["RightForeArm"]]) for k in range(n)])
-    arma = Arma(P, ob, scheda, n, avambracci) if scheda["impugna"] else None
+    if arma is None and scheda["impugna"]:
+        arma = Arma(P, ob, scheda, n, avambracci)
     inclina = curva(scheda["inclina"], n)
     raccogli = {q: curva(scheda["raccogli"].get(q), n) for q in "LR"}
     ginocchia = {q: verso_ginocchio(pos, d, j, src, s, piedi[q][1], scheda["ginocchio_sul_piede"])
@@ -421,7 +503,7 @@ def anima(ob, scheda, regole_corpo=None):
             P.metti(f"DEF-foot.{q}", rf[k])
             P.metti(f"DEF-toe.{q}", rp[k])
         pose.append((dict(P.d), dict(P.p), sposta[k].copy()))
-    return P, pose, {"n": n, "volo": volo, "piedi": piedi}
+    return P, pose, {"n": n, "volo": volo, "piedi": piedi, "arma": arma}
 
 
 def verso_ginocchio(pos, d, j, src, s, r_piede, sul_piede):
@@ -468,6 +550,13 @@ if __name__ == "__main__":
     bpy.ops.wm.open_mainfile(filepath=rig)
     ob = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     P, pose, info = anima(ob, scheda)
+    if scheda["impugna"]:  # la spada non attraversa testa, collo e busto
+        for _ in range(24):
+            manca = info["arma"].scansa()
+            P, pose, info = anima(ob, scheda, None, info["arma"])
+        print("spada nel corpo, mm:", round(1000 * manca), "spostamento massimo delle mani, mm:",
+              round(1000 * np.linalg.norm(info["arma"].via, axis=1).max()), "mano sinistra lontana dal manico, mm:",
+              round(1000 * info["arma"].staccata.max()))
     c = {"n": info["n"], "ciclo": False, "chiude_dita": scheda["chiude_dita"], "lembi": scheda["lembi"], "impugna": scheda["impugna"]}
     azione = C.scrivi(ob, c, P, pose, scheda["nome"])
     if scheda["corpo_a_terra"]:  # chi rotola tocca sempre: si misura la maglia vera e si sposta il bacino
