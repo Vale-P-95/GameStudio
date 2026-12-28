@@ -78,13 +78,15 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la corda è una fila di 16-24 punti; a ogni passo si rimettono alla distanza giusta, tre o quattro volte.
 - **Limiti:** le corde del gioco di oggi ondeggiano soltanto ([scheda](vento.md#pezzi-del-kit-che-ondeggiano-per-scatole)).
 
-### Gru a ruota mossa a piedi
-- **Che cosa fa:** Wren cammina nella ruota e alza il carico; spinge il timone e gira tutta la gru dalla riva alla banchina.
+### Gru a ruota mossa da una manovella
+- **Che cosa fa:** Wren, in piedi accanto alla ruota, gira la manovella a due mani e alza o cala il carico; spinge il timone e gira tutta la gru dalla riva alla banchina.
 - **Stato:** nel porto di prova.
-- **Dove sta:** [codice](../../src/levels/narrows_porto/harbour_crane.gd), [modello](../../tools/blender/narrows_porto/gru_ruota.py). PR 910.
-- **Costo:** cinque pezzi che si muovono, nessuna simulazione. Millisecondi da misurare sul PC.
-- **Fonte:** gru a ruota medievali da porto; meccanica nostra.
-- **Immagine:** [torre e gru](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
-- **Come funziona:** la ruota non è un corpo fisico che rotola: chi cammina sta su tavole ferme, invisibili e curve, e la velocità dei suoi passi divisa per il raggio (2 m) fa girare la ruota disegnata. L'asse è il tamburo (0,19 m): un metro di passi alza il carico di 9 cm. Lei viene riportata ogni istante poco avanti al punto più basso, dove il suo peso farebbe davvero girare la ruota. Il carico è un pendolo smorzato; la fune scorre con la texture.
-- **Regole:** un carico basso non passa il bordo della banchina, va prima alzato; a fine corsa la ruota si ferma e lei sale contro le tavole; la ruota vuota torna piano con l'apertura in basso.
-- **Imparato:** una ruota con collisioni vere che girano sotto i piedi trascina e fa saltare chi ci cammina. La prova automatica fa il giro intero: alza dalla sabbia dove le barche restano in secca, esce, spinge, rientra, posa.
+- **Come funziona:** la manovella muove un pignone di 24 denti che ingrana sui 96 pioli della ruota grande: quattro giri di mano, un giro di ruota, e il tamburo da 19 cm avvolge la fune. Un nottolino su dodici denti regge il carico quando lascia la presa. Il gioco ha un numero solo, la fune fuori; tutto il resto ruota di conseguenza. Il corpo di Wren segue l'angolo della manovella, non il tempo, e le mani sono portate sull'impugnatura da due braccia calcolate (`HaftCarry`, posa `WORK`).
+- **Come si usa:** nodo `HarbourCrane`. Tasto interagisci per afferrare e per lasciare, avanti alza, indietro cala. Per un'altra macchina: `player.work.start()`, poi `player.work.hold(...)` a ogni passo con il punto e il verso della barra.
+- **Dove sta:** [codice](../../src/levels/narrows_porto/harbour_crane.gd), [Wren al lavoro](../../src/gameplay/player/player_work.gd), [modello](../../tools/blender/narrows_porto/gru_ruota.py), prova `tests/integration/levels/test_narrows_crane.gd`. PR 910.
+- **Costo:** sei pezzi che si muovono, nessuna simulazione. Millisecondi da misurare sul PC.
+- **Limiti:** le braccia arrivano a 45 cm dalla spalla: manovella da 25 cm di raggio e corpo girato di 30 gradi a sinistra, altrimenti la destra si stacca a metà giro. Il peso del carico non rallenta ancora la mano. Al timone manca il gesto delle mani.
+- **Provato e scartato:** ruota mossa camminandoci dentro (Valerio, 28/12: «mica sono un criceto»): entrata scomoda, camera chiusa fra i raggi. La ruota resta come moltiplica, chiusa.
+- **Fonte:** gru a ruota medievali da porto; ingranaggio a pioli dei mulini; meccanica nostra.
+- **Immagine:** [gru a manovella](../../production/qa/evidence/narrows-porto/gru-manovella-2026-12-28.jpg)
+

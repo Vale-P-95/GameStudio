@@ -167,7 +167,16 @@ def basamento(c):
     pv.tornito(c, [(0.49, -0.06), (0.48, 0.045), (0.44, 0.07), (0.16, 0.075)], centro, "pietra", (0.92, 0.88, 0.82), 20)
     pv.tornito(c, [(0.17, 0.074), (0.15, 0.085), (0.075, 0.086)], centro, "ferro", (0.42, 0.42, 0.43), 16)
     pv.tornito(c, [(0.072, 0.08), (0.070, 0.30), (0.0, 0.31)], centro, "ferro", FERRO * 1.2, 14)
-    pv.tornito(c, [(1.80, -0.01), (1.80, 0.012), (1.60, 0.012), (1.60, -0.01)], centro, "ferro", FERRO * 1.25, 48)
+    for i in range(12):  # la via dei rulli: dodici piastre battute, con un filo di vuoto fra l'una e l'altra
+        da, arco = (i + c.a_caso(-0.06, 0.06)) * math.pi / 6, math.pi / 6 - 0.006
+
+        def piastra(p, da=da, arco=arco, giu=c.a_caso(0, 0.004)):
+            a, r = da + p[:, 0] / 1.7 * (arco / (math.pi / 6)), 1.60 + p[:, 1]
+            return centro(np.stack([np.cos(a) * r, np.sin(a) * r, p[:, 2] - 0.008 - giu], 1))
+        pv.blocco(c, "ferro", (1.7 * math.pi / 6, 0.20, 0.022), piastra, 0.005, 0.12, 0.0008, 0.002, FERRO * c.a_caso(1.0, 1.35))
+        for a in (da + 0.045, da + math.pi / 6 - 0.050):
+            for r in (1.635, 1.765):
+                borchia(c, centro(np.array([math.cos(a) * r, math.sin(a) * r, 0.012])), (0, 0, 1), 0.013)
 
     # i gradini: ogni corso corre sotto quello sopra, fin dentro il basamento
     x, y, z, _, largo, n, alto, pedata = pianta.SCALE["Gradini della gru"]

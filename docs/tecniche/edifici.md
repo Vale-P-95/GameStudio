@@ -132,11 +132,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati.
 - **Stato:** nel porto di prova. Usata per la torre della luce.
 - **Dove sta:** [script](../../tools/blender/narrows_porto/torre.py), [fuoco](../../src/levels/narrows_porto/light_tower.gd). PR 910.
-- **Costo:** 284 mila triangoli da vicino, 33 mila oltre i 26-30 m, 14 MB di modello, nessuna texture nuova. Millisecondi da misurare sul PC.
+- **Costo:** 198 mila triangoli da vicino, 27 mila oltre i 22-24 m, 208 per l'ombra, nessuna texture nuova. Millisecondi da misurare sul PC.
 - **Fonte:** nostra.
 - **Immagine:** [torre e gru](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
-- **Come funziona:** ogni pietra d'angolo è un blocco solo, piegato lungo lo spigolo; i corsi girano alla stessa quota su tutte le facce e si fermano alle quote di porta e feritoie. La roccia sotto è una maglia sola: fra massi vicini si vede sempre il più sporgente, e gli spacchi restano fra uno e l'altro.
-- **Versione lontana e ombra:** lo stesso script, con gli stessi numeri a caso, rifà ogni pezzo a spigoli vivi: stesse tinte negli stessi posti, un ottavo dei triangoli. La stessa maglia getta l'ombra a ogni distanza (`far_shadows` in `FinishedCorner`).
+- **Come funziona:** ogni pietra d'angolo è un blocco solo, piegato lungo lo spigolo; i corsi girano alla stessa quota su tutte le facce e si fermano alle quote di porta e feritoie. La rete delle pietre si dirada sopra la testa, le ardesie del tetto sono a spigoli vivi: da dodici metri non si distingue. La roccia sotto è quella a strati della rupe.
+- **Versione lontana e ombra:** lo stesso script, con gli stessi numeri a caso, rifà ogni pezzo a spigoli vivi: stesse tinte negli stessi posti, un ottavo dei triangoli. L'ombra è un corpo pieno di poche facce, un dito dentro le pietre (`Ombra_<pezzo>` nel modello; senza, la getta la versione lontana: `far_shadows` in `FinishedCorner`).
 
 ### Banchina, scala e scivolo dalla linea della salita
 - **Che cosa fa:** Muri, gradini e rampa di pietra che si tagliano da soli sulla pendenza; i bassi sono scuri e verdi dove arriva la marea.

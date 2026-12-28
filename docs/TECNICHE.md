@@ -584,7 +584,7 @@ Schede complete: [tecniche/fisica.md](tecniche/fisica.md)
 | <a id="luce-nelle-stoffe"></a>[Luce nelle stoffe](tecniche/fisica.md#luce-nelle-stoffe) | in prova | Fa passare la luce attraverso tende, vele e panni. |
 | <a id="galleggiamento-degli-oggetti"></a>[Galleggiamento degli oggetti](tecniche/fisica.md#galleggiamento-degli-oggetti) | spenta | Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde. |
 | <a id="corda-a-punti"></a>[Corda a punti](tecniche/fisica.md#corda-a-punti) | solo studiata | Farebbe muovere una corda tesa fra due pali con il vento e con chi la tocca. |
-| <a id="gru-a-ruota-mossa-a-piedi"></a>[Gru a ruota mossa a piedi](tecniche/fisica.md#gru-a-ruota-mossa-a-piedi) | nel porto di prova | Wren cammina nella ruota e alza il carico; spinge il timone e gira tutta la gru dalla riva alla banchina. |
+| <a id="gru-a-ruota-mossa-da-una-manovella"></a>[Gru a ruota mossa da una manovella](tecniche/fisica.md#gru-a-ruota-mossa-da-una-manovella) | nel porto di prova | Wren, in piedi accanto alla ruota, gira la manovella a due mani e alza o cala il carico; spinge il timone e gira tutta la gru dalla riva alla banchina. |
 
 ### Fluidità e memoria
 
