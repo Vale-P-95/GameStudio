@@ -155,7 +155,7 @@ voci:
     pr:
       - 876
     prove: []
-    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps; loggia e locanda seguono, un po'' più grandi.'
+    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps a 1920 × 1080; loggia e locanda seguono, un po'' più grandi.'
 
   - id: R-008
     titolo: Superfici con volume
@@ -673,7 +673,7 @@ voci:
       - 889
     prove: []
     note: >-
-      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. La casa dei pescatori è unita al porto senza stacchi (PR 889) e si prova dal Desktop: da 72 a 87 fps, 2,2 GB. Il 28/12/2026 Valerio dà il via alle altre stanze: prima si correggono luce del giorno e legno troppo rosso nella casa, poi rimessa, loggia e locanda, una alla volta. Casa e rimessa più grandi provate sul PC, 62-87 fps. Valerio chiede di controllare che ingrandendole non si sia persa qualità e che nessun oggetto sia sparito o apparso: controllo in corso.
+      Il 27/12/2026 quattro stanze costruite in Blender, con la funzione di ogni oggetto e i passaggi misurati (tools/blender/narrows_porto/interni.py). Il 28/12/2026 video approvati, panca della locanda spostata dalla finestra e otto tavole create con 17,5 crediti, approvate da Valerio lo stesso giorno. La casa dei pescatori è unita al porto senza stacchi (PR 889) e si prova dal Desktop: da 72 a 87 fps a 1920 × 1080, 2,2 GB. Il 28/12/2026 Valerio dà il via alle altre stanze: prima si correggono luce del giorno e legno troppo rosso nella casa, poi rimessa, loggia e locanda, una alla volta. Casa e rimessa più grandi provate sul PC, 62-87 fps. Valerio chiede di controllare che ingrandendole non si sia persa qualità e che nessun oggetto sia sparito o apparso: controllo in corso.
 
   - id: R-031
     titolo: Mappa definitiva, porto più tre zone
@@ -697,6 +697,52 @@ voci:
     prove: []
     note: >-
       Approvata sulla carta il 28/12/2026 (https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb), non ancora costruita: 146 × 86 m, circa 5.000 m² calpestabili, tre giri chiusi. A Cantina del mare sotto la locanda, B Cava e pineta, C Secca del relitto. Marea ferma, zattera al posto della barca, la vecchia terra resta solo magazzino di pezzi. Modello grigio delle tre zone in corso; poi porto finito con i tre attacchi, e infine A, B e C.
+
+  - id: R-032
+    titolo: Tutte le tecniche del gioco in un documento
+    origine: Valerio
+    data: '2026-12-28'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      Ok. Tutte le tecniche che usiamo, per piogga, acqua vento cielo e fisica del gioco in egenrale, tienine traccia in un documetno (crealos e non c'è o usa ciò che esiste aggiornandolo) e fai si che sia reperibile e accessibile dagli altri documenti del progetto, in modo che io possa visualizzarlo ma anche le altre sessioni
+    fatto_quando:
+      - Ogni tecnica ha una scheda breve con stato, costo, fonte e dove sta
+      - Valerio la legge in una pagina con le immagini e le altre sessioni la trovano dai documenti
+    stato: in_corso
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    pr:
+      - 908
+    prove: []
+    note: >-
+      Il 28/12/2026 236 schede in 17 argomenti (docs/TECNICHE.md e docs/tecniche/) e pagina da leggere: https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf. Chi aggiunge, cambia o scarta una tecnica aggiorna la sua scheda nella stessa PR.
+
+  - id: R-033
+    titolo: Traguardo di 60 fotogrammi stabili a 2560 × 1440
+    origine: Valerio
+    data: '2026-12-28'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      ok fissiamo questo come target di progetto allora
+    fatto_quando:
+      - Ogni punto della terra, anche il peggiore, sta entro 16,7 ms a 2560 × 1440 sulla GTX 1660 Super, con Wren e le armi in scena
+    stato: in_corso
+    corsia: Regia, registro e misure
+    fasi:
+      - 1
+      - 2
+      - 3
+      - 4
+    pr:
+      - 908
+    prove: []
+    note: >-
+      Risposta di Valerio alla proposta "Puntare a 60 stabili in QHD con la grafica che vuoi". Decisione D-086. Le misure di casa e rimessa del 28/12/2026 erano a 1920 × 1080 e vanno rifatte.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

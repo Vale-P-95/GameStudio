@@ -28,6 +28,7 @@ REGISTRO = ROOT / "docs/richieste/registro.yaml"
 README = ROOT / "docs/richieste/README.md"
 PAGINA = "https://claude.ai/artifact/G9RAg2FoVa8LJRdseCoo9P"
 MAPPA = "https://claude.ai/artifact/UVRgPtNcTmV3uTomhgJ76S"
+TECNICHE = "https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf"
 MODELLO = Path(__file__).with_name("pagina.html")
 PIANO = ROOT / "docs/richieste/piano.yaml"
 MODELLO_MAPPA = Path(__file__).with_name("mappa.html")
@@ -202,7 +203,7 @@ def pagina_mappa(voci: list[dict], piano: dict) -> str:
         if v["stato"] != "annullato"
     ]
     dati = json.dumps({**piano, "voci": schede}, ensure_ascii=False).replace("<", "\\u003c")
-    return MODELLO_MAPPA.read_text(encoding="utf-8").replace("{{REGISTRO}}", PAGINA).replace("{{DATI}}", dati)
+    return MODELLO_MAPPA.read_text(encoding="utf-8").replace("{{REGISTRO}}", PAGINA).replace("{{TECNICHE}}", TECNICHE).replace("{{DATI}}", dati)
 
 
 def main() -> int:
