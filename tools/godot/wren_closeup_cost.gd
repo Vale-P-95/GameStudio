@@ -4,11 +4,13 @@
 ## Then three lanterns at dusk, shadowed by her whole body and by the light one (OmbraWren).
 ##
 ## Usage, one command, about four minutes:
-##   godot --path . --disable-vsync res://tools/godot/wren_closeup_cost.tscn -- <folder> [WxH] [--quick]
+##   godot --path . --disable-vsync res://tools/godot/wren_closeup_cost.tscn \
+##     -- <folder> [WxH] [--quick]
 ## It writes wren_costi.json, wren_costi.md and the pictures into <folder>, after every view, so
 ## that a run cut short still leaves what it measured. --quick tries only the working of the bench.
 extends Node
 
+const CardRest := preload("res://tools/godot/card_rest.gd")
 const NEW_WREN := "res://assets/art/3d/characters/wren/definitivo/"
 const OLD_WREN := "res://assets/art/3d/characters/wren/outfits/wren_outfit_default.glb"
 const FULL_SIZE := Vector2i(2560, 1440)
@@ -296,6 +298,7 @@ func _measure(view: String, who: String, how: String) -> void:
 	var worst := 0.0
 	var cpu := INF
 	for turn in 1 if _quick else ROUNDS:
+		await CardRest.rest(get_tree())
 		await _frames(WARM_UP)
 		var gpu: Array[float] = []
 		var main: Array[float] = []
@@ -330,7 +333,10 @@ func _picture(title: String) -> void:
 	await RenderingServer.frame_post_draw
 	var picture := _view.get_texture().get_image()
 	picture.convert(Image.FORMAT_RGB8)
-	picture.save_jpg(_folder.path_join(title.replace(", ", "-").replace(" ", "_").replace("'", "") + ".jpg"), 0.95)
+	picture.save_jpg(
+		_folder.path_join(title.replace(", ", "-").replace(" ", "_").replace("'", "") + ".jpg"),
+		0.95
+	)
 
 
 func _video_memory() -> float:
@@ -354,8 +360,10 @@ func _write() -> void:
 	var lines: PackedStringArray = [
 		"# Wren da vicino: quanto costa",
 		"",
-		"Scheda: %s. Immagine: %d×%d, nativa, bordi 4X e SMAA. Tempo della scheda video."
-		% [card, _size.x, _size.y],
+		(
+			"Scheda: %s. Immagine: %d×%d, nativa, bordi 4X e SMAA. Tempo della scheda video."
+			% [card, _size.x, _size.y]
+		),
 		"",
 		"| Vista | Chi | Come | Tutto (ms) | Solo Wren (ms) | Peggiore (ms) | Triangoli | Nelle ombre |",
 		"| --- | --- | --- | --- | --- | --- | --- | --- |",

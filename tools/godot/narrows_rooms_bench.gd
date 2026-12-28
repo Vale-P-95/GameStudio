@@ -15,6 +15,7 @@ extends Node
 ## six more with "voci", and the time the card takes to cool down before each room.
 
 const Items := preload("res://tools/godot/narrows_rooms_items.gd")
+const CardRest := preload("res://tools/godot/card_rest.gd")
 const LEVEL := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const PHOTO_HOURS: Array[float] = [12.5, 18.4, 21.5]
 const BENCH_HOURS: Array[float] = [12.5, 18.4]
@@ -342,6 +343,7 @@ func _look(way: Array) -> void:
 
 ## Frames and GPU time of `seconds` from where the camera is.
 func _measure(seconds: float) -> Dictionary:
+	await CardRest.rest(get_tree())
 	var view := get_viewport().get_viewport_rid()
 	var size := await _drawn_size()
 	RenderingServer.viewport_set_measure_render_time(view, true)

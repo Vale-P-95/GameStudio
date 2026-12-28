@@ -18,6 +18,7 @@
 ## that it gets to the end: its numbers say nothing.
 extends Node
 
+const CardRest := preload("res://tools/godot/card_rest.gd")
 const WADE := preload("res://tools/godot/harbour_wade.gd")
 const WET_COAT := "res://assets/art/shaders/harbour_wet_coat.gdshader"
 ## Room for things afloat in the shader, as HarbourSea.MAX_FLOATS.
@@ -255,6 +256,7 @@ func _dry(root: Node, dry: bool) -> void:
 
 
 func _measure() -> Dictionary:
+	await CardRest.rest(get_tree())
 	for i in warmup:
 		await get_tree().process_frame
 	var gpu: Array[float] = []

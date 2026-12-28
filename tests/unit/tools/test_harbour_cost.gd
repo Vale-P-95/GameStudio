@@ -2,6 +2,7 @@ extends GdUnitTestSuite
 ## The arithmetic of the cost bench of the harbour: where it looks from, which points it keeps and
 ## how it puts the rounds together.
 
+const CardRest := preload("res://tools/godot/card_rest.gd")
 const BENCH := preload("res://tools/godot/harbour_cost.gd")
 
 
@@ -53,6 +54,8 @@ func _row(title: String, ms: float, worst: float) -> Dictionary:
 		"medio_ms": ms,
 		"peggiore_ms": worst,
 		"triangoli": 1.0e6,
+		"gradi": 70.0,
+		"mhz": 1800.0,
 		"memoria_mb": 2000.0,
 		"risoluzione": "2560 × 1440",
 	}
@@ -68,3 +71,8 @@ func test_a_second_size_looks_from_the_places_of_the_first() -> void:
 	DirAccess.remove_absolute(path)
 	assert_array(BENCH._spots_of(told)).is_empty()
 	assert_array(BENCH._spots_of(PackedStringArray(["cartella"]))).is_empty()
+
+
+func test_the_card_is_read_with_decimals_and_nothing_else() -> void:
+	assert_dict(CardRest.parse("30.50, 1785\r\n")).is_equal({"gradi": 30.5, "mhz": 1785.0})
+	assert_dict(CardRest.parse("N/A")).is_empty()

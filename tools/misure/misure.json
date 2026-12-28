@@ -15,7 +15,7 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 25,
+  "minuti": 45,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -42,7 +42,7 @@
    "casa,rimessa,loggia,locanda",
    "voci"
   ],
-  "minuti": 50,
+  "minuti": 70,
   "attesi": [
    "misure.md",
    "misure.json"
@@ -68,7 +68,7 @@
    "2560x1440",
    "riva"
   ],
-  "minuti": 25,
+  "minuti": 30,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -93,7 +93,7 @@
    "{uscita}",
    "--size=2560x1440"
   ],
-  "minuti": 20,
+  "minuti": 30,
   "attesi": [
    "harbour_sky_bench.json"
   ],
@@ -116,12 +116,40 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 20,
+  "minuti": 30,
   "attesi": [
    "wren_costi.md",
    "wren_costi.json"
   ],
   "pagina": "wren_costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "wren-porto",
+  "titolo": "Wren definitivo nei punti peggiori",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "b877c0796",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "insieme",
+   "definitivo",
+   "punti={uscita}/../porto/costi.json"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
   "spazio_gb": 0.1
  },
  {
@@ -180,7 +208,7 @@
    "insieme",
    "punti={uscita}/../porto/costi.json"
   ],
-  "minuti": 15,
+  "minuti": 30,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -234,7 +262,7 @@
    "riva",
    "insieme"
   ],
-  "minuti": 15,
+  "minuti": 30,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -259,7 +287,7 @@
    "{uscita}",
    "--size=1920x1080"
   ],
-  "minuti": 20,
+  "minuti": 30,
   "attesi": [
    "harbour_sky_bench.json"
   ],
@@ -283,12 +311,40 @@
    "{uscita}",
    "1920x1080"
   ],
-  "minuti": 20,
+  "minuti": 30,
   "attesi": [
    "wren_costi.md",
    "wren_costi.json"
   ],
   "pagina": "wren_costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "wren-porto-fhd",
+  "titolo": "Wren definitivo nei punti peggiori, Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "b877c0796",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "insieme",
+   "definitivo",
+   "punti={uscita}/../porto/costi.json"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
   "spazio_gb": 0.1
  }
 ]

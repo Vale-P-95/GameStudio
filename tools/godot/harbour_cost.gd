@@ -5,7 +5,8 @@
 ##
 ## Usage, one command, under eight minutes:
 ##   godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <folder> [WxH] [riva]
-##   [insieme] [punti=costi.json]
+##   [insieme] [definitivo] [punti=costi.json]
+## With `definitivo` the definitive Wren takes the place of today's in one more picture.
 ## With `insieme` every view is measured whole and never taken apart; with `punti=`
 ## it stands in the places of an earlier run: a second size of the picture takes two minutes.
 ## With `riva` it stands where rocks and plants fill the view, and looks for no other point.
@@ -14,6 +15,7 @@
 ## measures nothing, on a screen that is not of the size asked for.
 extends Node
 
+const CardRest := preload("res://tools/godot/card_rest.gd")
 const LEVEL := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const WHOLE := "tutto acceso"
 const FEWER := "tre quarti dei pixel"
@@ -25,6 +27,14 @@ const OLD_SHARES: Array[Viewport.PositionalShadowAtlasQuadrantSubdiv] = [
 	Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4,
 	Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_16,
 	Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_64,
+]
+## The definitive Wren in the place of the one of today, still, with the same weapons.
+const SWAPPED := "Wren definitivo al posto di quello di oggi"
+const NEW_WREN := "res://assets/art/3d/characters/wren/definitivo"
+## Inside the boat house and the house, looking at the openings: x, z, height, heading in w.
+const ROOM_SPOTS: Array[Vector4] = [
+	Vector4(31.4, 3.6, -13.6, PI),
+	Vector4(17.6, 10.6, -29.6, PI),
 ]
 const REBUILT := "FSR 2 qualità (67%)"
 const FULL_SIZE := Vector2i(2560, 1440)
@@ -42,6 +52,8 @@ const STAND := 8
 const SETTLE := 6
 ## Farther than this from her (m) the camera has been left in another place.
 const FARTHEST := 8.0
+## How far the eye of the game is from her face (m): it chooses how fine her meshes are.
+const NEW_WREN_FROM := 4.2
 const WARM_UP := 30
 const MEASURED := 90
 const LOOKED := 15
@@ -91,6 +103,10 @@ var _voices: Dictionary[String, Array] = {}
 ## Nodes that would put it back at the next frame, by voice.
 var _stilled: Dictionary[String, Array] = {}
 var _absent: Array[String] = []
+## Kept alive: it follows the eyes and the skin of the definitive Wren.
+var _new_dress: WrenMateriali
+## Places where the eye of the game may come too near to see her.
+var _rooms: Array[Vector4] = []
 var _rows: Array[Dictionary] = []
 var _pictures: Dictionary[String, Image] = {}
 var _found: Dictionary = {}
@@ -121,12 +137,17 @@ func _ready() -> void:
 	var only_whole := args.has("insieme")
 	if only_whole:
 		_voices.clear()
+	if args.has("definitivo"):
+		_bring_new_wren()
 	var spots := _spots_of(args)
 	if spots.is_empty() and args.has("riva"):
 		spots = _shore_spots()
 	elif spots.is_empty():
 		spots = await _worst_spots()
 		spots.append_array(_standing([QUAY_SPOT]))
+	if args.has("definitivo"):
+		_rooms = _standing(ROOM_SPOTS)
+		spots.append_array(_rooms)
 	_found["punti"] = spots.map(func(at: Vector4) -> Array: return [at.x, at.y, at.z, at.w])
 	if spots.is_empty():
 		_faults.append("nessun punto con terra sotto")
@@ -234,7 +255,7 @@ static func table(rows: Array[Dictionary]) -> String:
 				(
 					"| %s | %.2f | %s | %.2f | %.2f | %.2f | %.0f | %s |"
 					% [
-						title if title == WHOLE or title == REBUILT else "senza " + title,
+						title if title in [WHOLE, REBUILT, SWAPPED] else "senza " + title,
 						gpu,
 						saved,
 						kept["medio"] / times,
@@ -511,7 +532,7 @@ func _sees_wren() -> bool:
 
 ## The whole view, every voice in turn, the whole view again.
 func _round(light: String, spot: Vector4) -> void:
-	if not _sees_wren():
+	if not _sees_wren() and not spot in _rooms:
 		_fail("Wren non è nell'immagine in %s" % spot_name(spot))
 	await _measure(light, spot, WHOLE)
 	for title in _voices:
@@ -528,6 +549,10 @@ func _without(light: String, spot: Vector4, title: String) -> void:
 		before.append(change[0].get(change[1]))
 		change[0].set(change[1], change[2])
 	await _measure(light, spot, title)
+	if title == SWAPPED:
+		await RenderingServer.frame_post_draw
+		var named := "wren_definitivo_%s_%s" % [light, spot_name(spot).validate_filename()]
+		_pictures[named] = get_viewport().get_texture().get_image()
 	for i in changes.size():
 		var change: Array = changes[i]
 		if change[0].get(change[1]) != change[2]:
@@ -593,9 +618,13 @@ func _gpu_ms() -> float:
 
 
 func _measure(light: String, spot: Vector4, title: String) -> void:
+	await CardRest.rest(get_tree())
 	await _frames(1 if _software else WARM_UP)
 	var frames := 1 if _software else MEASURED
+	var screen := get_viewport().get_viewport_rid()
 	var gpu := 0.0
+	var drawing := 0.0
+	var playing := 0.0
 	var total := 0.0
 	var worst := 0.0
 	var last := Time.get_ticks_usec()
@@ -607,9 +636,13 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 		total += spent
 		worst = maxf(worst, spent)
 		gpu += _gpu_ms()
+		drawing += RenderingServer.viewport_get_measured_render_time_cpu(screen)
+		drawing += RenderingServer.get_frame_setup_time_cpu()
+		playing += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 	var viewport := get_viewport()
 	if get_tree().paused or not is_true_size(title, viewport.scaling_3d_scale):
 		_fail("%s, gioco in pausa o scala 3D %.2f" % [title, viewport.scaling_3d_scale])
+	var card := CardRest.now()
 	var drawn := Vector2i((Vector2(_size) * viewport.scaling_3d_scale).round())
 	(
 		_rows
@@ -621,9 +654,13 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 				"gpu_ms": gpu / frames,
 				"medio_ms": total / frames,
 				"peggiore_ms": worst,
+				"cpu_disegno_ms": drawing / frames,
+				"cpu_gioco_ms": playing / frames,
 				"memoria_mb": Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / MB,
 				"chiamate": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 				"triangoli": Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
+				"gradi": card.get("gradi", 0.0),
+				"mhz": card.get("mhz", 0.0),
 				"scala_3d": viewport.scaling_3d_scale,
 				"risoluzione": "%d × %d" % [drawn.x, drawn.y],
 			}
@@ -650,14 +687,67 @@ func _machine() -> String:
 	)
 
 
+## How hot the card got and how slow its clock: under its usual one the times are not to be trusted.
+func _card() -> String:
+	var hottest := 0.0
+	var slowest := INF
+	for row in _rows:
+		hottest = maxf(hottest, row["gradi"])
+		slowest = minf(slowest, row["mhz"])
+	if hottest <= 0.0:
+		return "Temperatura della scheda: non letta."
+	return (
+		"Scheda a fine misura: al più %.0f °C, mai sotto %.0f MHz. Pause per raffreddarla: %.0f s."
+		% [hottest, slowest, CardRest.rested]
+	)
+
+
+## Hides the body of today and stands the definitive one in its place. The weapons stay where they
+## are, the lamps see the light shadow, as they will in the game. What it adds to the video memory
+## goes among the results.
+func _bring_new_wren() -> void:
+	var visual := _level.player.get_node("Visual") as Node3D
+	var before := Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)
+	var wren := (load(NEW_WREN + "/wren_intero.glb") as PackedScene).instantiate() as Node3D
+	var dress := WrenMateriali.new(NEW_WREN)
+	dress.vesti(wren)
+	dress.ombra_leggera()
+	visual.add_child(wren)
+	var changes: Array = []
+	var guest := 0
+	var bodies := visual.get_node("Body3D").find_children("*", "MeshInstance3D", true, false)
+	for old: MeshInstance3D in bodies:
+		if old.get_parent() is Skeleton3D and old.visible:
+			changes.append([old, &"visible", false])
+			guest |= old.layers & LitRoom.GUEST_LAYER
+	var shadow := wren.find_child("OmbraWren", true, false) as MeshInstance3D
+	shadow.layers |= guest
+	if changes.is_empty():
+		_fail("il corpo di oggi non si trova: sarebbero due Wren insieme")
+	for lamp: Light3D in _level.find_children("*", "Light3D", true, false):
+		if lamp is DirectionalLight3D:
+			lamp.shadow_caster_mask &= WrenMateriali.MASCHERA_SOLE
+		else:
+			lamp.shadow_caster_mask &= WrenMateriali.MASCHERA_LANTERNE
+	dress.segui(NEW_WREN_FROM)
+	wren.visible = false
+	changes.append([wren, &"visible", true])
+	_voices[SWAPPED] = changes
+	_stilled[SWAPPED] = []
+	_new_dress = dress
+	var added := (Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) - before) / MB
+	_found["memoria_wren_definitivo_mb"] = snappedf(added, 0.1)
+	_found["nota"] = "Wren definitivo fermo in posa di riposo: le animazioni non sono collegate"
+
+
 func _fail(what: String) -> void:
 	_faults.append(what)
 	push_error("harbour_cost: " + what)
 
 
-## Seconds since the start.
+## Seconds since the start, without those the card rested.
 func _spent() -> float:
-	return (Time.get_ticks_msec() - _began) / 1000.0
+	return (Time.get_ticks_msec() - _began) / 1000.0 - CardRest.rested
 
 
 func _write() -> void:
@@ -667,6 +757,7 @@ func _write() -> void:
 		"",
 		"Scheda: %s. Qualità alta, Wren con le armi." % RenderingServer.get_video_adapter_name(),
 		_machine(),
+		_card(),
 		"Voci che nel porto non ci sono: %s." % (", ".join(_absent) if _absent else "nessuna"),
 	]
 	if not _faults.is_empty():
