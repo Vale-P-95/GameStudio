@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 FILE = Path(__file__).resolve().parents[2] / "tools" / "misure" / "giro_misure.py"
 SPEC = importlib.util.spec_from_file_location("giro_misure", FILE)
@@ -79,6 +80,16 @@ class Giro(unittest.TestCase):
         self.assertTrue((self.copia / "a.gd").exists())
         self.assertTrue((self.copia / "tools/godot/misura.tscn").exists())
         self.assertFalse((self.copia / "altro/b.txt").exists())
+
+    def test_a_giro_finito_parte_il_comando_dato_per_ultimo(self):
+        elenco = self.copia.parent / "elenco.json"
+        elenco.write_text("[]")
+        fatto = self.copia.parent / "fatto"
+        parole = ["giro", "--godot", self.godot, "--copia", str(self.copia), "--uscita", str(self.uscita), "--elenco", str(elenco)]
+        parole += ["--poi", sys.executable, "-c", f"open({str(fatto)!r}, 'w')"]
+        with mock.patch.object(sys, "argv", parole), mock.patch.object(giro_misure, "raffredda"):
+            self.assertEqual(giro_misure.main(), 0)
+        self.assertTrue(fatto.exists())
 
     def test_libera_solo_le_importazioni_che_nessuno_nomina(self):
         cache = self.copia / ".godot" / "imported"
