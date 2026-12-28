@@ -1422,6 +1422,7 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Limiti:** la vista di profilo della tavola non coincide in profondità con quella di fronte, quindi si allinea per punti estremi. Il contrasto dei fili è ancora nel materiale di Blender: va cotto nell'atlante prima di Godot.
 - **Scartato:** DiffLocks, che ricostruisce i capelli da una foto, non provato: la [licenza](https://difflocks.is.tue.mpg.de/license.html) è di un istituto di ricerca e va verificata.
 - **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg).
+- **Riflesso in controluce:** con l'indice di rifrazione normale (1,5) la sommità diventava grigia. In Blender 1,12, con riflesso tinto di bruno.
 
 ### Impugnatura per contatto
 - **Origine:** inventata

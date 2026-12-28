@@ -24,7 +24,7 @@ RAGGI_LUCE = 160
 ZONE = [
     {
         "nome": "narici", "piano": (0, 2), "centro": (0.0, 1.5475), "raggi": (0.0195, 0.0072), "sfuma": 0.22,
-        "lato": lambda p: p[:, 1] < -0.075, "cavo": (0.74, 0.40), "bruno": (58, 28, 22),
+        "lato": lambda p: p[:, 1] < -0.075, "cavo": (0.90, 0.50), "bruno": (52, 25, 20), "sotto": 0.30,
         "fonte": lambda p, c: np.ones(len(p), bool),
     },
 ] + [
@@ -69,7 +69,10 @@ def correggi(z):
     lontano = lambda p: np.hypot((p[:, a] - z["centro"][0]) / z["raggi"][0], (p[:, b] - z["centro"][1]) / z["raggi"][1])
     centro = co[tri].mean(1)
     facce_zona = np.nonzero((lontano(centro) < 1.7) & z["lato"](centro))[0]
-    qui, p, luce = viso.texel(facce_zona, colore.shape[0], apertura(np.unique(tri[facce_zona])))
+    # per vertice: luce che arriva e quanto la superficie guarda in basso
+    dati = np.stack([apertura(np.unique(tri[facce_zona])), np.clip(-norm[:, 2], 0, 1)], 1)
+    qui, p, dati = viso.texel(facce_zona, colore.shape[0], dati)
+    luce, basso = dati[:, 0], dati[:, 1:]
     r = lontano(p)
     m = np.clip((1 - r) / z["sfuma"], 0, 1)
     m = (m * m * (3 - 2 * m))[:, None]
@@ -89,6 +92,8 @@ def correggi(z):
         d, j = albero.query(p[inizio : inizio + 40000], k=min(100, len(buoni)))
         w = 1 / (d + 1.2e-3) ** 3
         pelle[inizio : inizio + 40000] = (tinte[j] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
+    # sotto il naso la tavola è più scura e più calda
+    pelle *= 1 - z.get("sotto", 0) * basso * np.array([0.8, 1.0, 1.05])
     grana = np.random.default_rng(7).normal(0, 2.2, (len(p), 1))
     buio = np.clip((z["cavo"][0] - luce) / (z["cavo"][0] - z["cavo"][1]), 0, 1)
     buio = (buio * buio * (3 - 2 * buio))[:, None]
