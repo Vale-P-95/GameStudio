@@ -46,7 +46,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
 | [Acqua e riva](#acqua-e-riva) | 16 | 8 | 5 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
-| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 11 | 8 | 2 |
+| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 25 | 9 | 5 |
@@ -125,6 +125,7 @@ Schede complete: [tecniche/cielo.md](tecniche/cielo.md)
 | <a id="sole-con-il-suo-vero-percorso"></a>[Sole con il suo vero percorso](tecniche/cielo.md#sole-con-il-suo-vero-percorso) | nel porto di prova | Il sole segue il percorso vero per latitudine e stagione, e al tramonto passa dentro l'arco. |
 | <a id="porto-sotto-un-cielo-vero"></a>[Porto sotto un cielo vero](tecniche/cielo.md#porto-sotto-un-cielo-vero) | strumento in uso | Illumina il porto con la foto di un cielo vero, per confrontarlo con il nostro. |
 | <a id="tempo-grigio-del-porto"></a>[Tempo grigio del porto](tecniche/cielo.md#tempo-grigio-del-porto) | nel porto di prova | Chiude il cielo del porto con nubi basse o con la foschia, e spegne sole e ombre nette. |
+| <a id="orizzonte-a-due-colori"></a>[Orizzonte a due colori](tecniche/cielo.md#orizzonte-a-due-colori) | nel porto di prova | Al tramonto accende solo il cielo attorno al sole e lascia azzurro quello dalla parte opposta. |
 
 ### Luce e ombre
 
