@@ -39,5 +39,31 @@
    "camminata.avi"
   ],
   "pagina": "confronto.md"
+ },
+ {
+  "nome": "stanze",
+  "titolo": "Stanze del porto, voce per voce e FSR 2",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "0e18460d952dedbcaca8273c6a2f0db0a0aaf583",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/narrows_rooms_bench.tscn",
+   "--",
+   "{uscita}",
+   "20",
+   "casa,rimessa,loggia,locanda",
+   "voci"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "misure.md",
+   "misure.json"
+  ],
+  "pagina": "misure.md"
  }
 ]
