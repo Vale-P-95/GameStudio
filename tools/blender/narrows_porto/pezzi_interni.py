@@ -253,11 +253,11 @@ def filo_grosso(can, punti, raggi, materiale="corda", colore=CORDA, k=8, storto=
             can.aggiungi(materiale, a, e, piatto[e], np.asarray(colore) * np.r_[np.full(k, 0.85), 1.1][:, None] if np.ndim(colore) == 1 else (0.6, 0.5, 0.4), False)
 
 
-def ceppo(can, da, a, raggio, colore=(0.42, 0.33, 0.26), taglio=(0.86, 0.68, 0.48), spaccato=False):
+def ceppo(can, da, a, raggio, colore=(0.42, 0.33, 0.26), taglio=(0.86, 0.68, 0.48), spaccato=False, fitto=1):
     """Ceppo da ardere con la corteccia a solchi e la testa chiara; `spaccato`: mezzo tronco aperto dal cuneo."""
     da, a = np.asarray(da, float), np.asarray(a, float)
     base, lungo = assi_di(da, a)
-    k, m = 18, max(4, int(lungo / 0.05))
+    k, m = 18 * fitto, max(4, int(lungo / 0.05 * fitto))
     b, s = np.linspace(0, 2 * math.pi, k, endpoint=False), np.linspace(0, lungo, m)
     S, B = np.meshgrid(s, b, indexing="ij")
     f0 = can.a_caso(0, 6)

@@ -5,6 +5,8 @@
 class_name LitRoom
 extends Node3D
 
+## The light of the room fades into that of the quay in the thickness of its walls and floor (m).
+const AIR_EDGE := 0.35
 const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
 const SURFACE := preload("res://src/levels/narrows_porto/room_surface.gdshader")
 const CLOTH := preload("res://src/levels/narrows_porto/room_cloth.gdshader")
@@ -32,7 +34,7 @@ const SUN_ENTERS := Vector2(8.8, 16.2)
 @export var opening_half: PackedVector2Array = []
 @export_group("Light")
 ## How bright the sky seen from the openings is for each unit of ambient light of the hour.
-@export var sky_strength := 14.0
+@export var sky_strength := 17.0
 ## How much of its blue the sky keeps once it is in: the eye takes most of it for white.
 @export_range(0.0, 1.0) var sky_colour := 0.45
 ## A room is a hundred times darker than the quay in the sun. The eye opens on the walls and closes
@@ -44,6 +46,11 @@ const SUN_ENTERS := Vector2(8.8, 16.2)
 @export var sun_strength := 12.0
 @export var fire_strength := 4.0
 @export var direct := 0.55
+## What of the sky, of the fire and of the sun reaches somebody in the middle of the room, on the
+## average of its walls: the light of the layers is for the room alone, Wren gets hers from this.
+@export var share_of_sky := Vector3(0.040, 0.035, 0.031)
+@export var share_of_fire := Vector3(0.019, 0.014, 0.0098)
+@export var share_of_sun := Vector3(0.010, 0.0074, 0.0046)
 @export_group("Eye")
 ## Inside this box (its own space) the eye gets used to the dark of the room.
 @export var inside := AABB()
@@ -57,6 +64,11 @@ const SUN_ENTERS := Vector2(8.8, 16.2)
 @export var picture: WorldEnvironment
 
 var _eye := 1.0
+var _air: ReflectionProbe
+## Brightness of the air when the mirror of the room was drawn: see _fill_air().
+var _air_drawn := -1.0
+var _lights: Dictionary[StringName, Vector3] = {}
+var _wren: Node3D
 ## 0 with the shutters of the night, 1 at noon.
 var _day := 1.0
 var _materials: Array[ShaderMaterial] = []
@@ -82,6 +94,14 @@ func _ready() -> void:
 		for plain: MeshInstance3D in thrown.find_children("*", "MeshInstance3D", true, false):
 			plain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			plain.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_air = ReflectionProbe.new()
+	_air.position = inside.get_center()
+	_air.size = inside.grow(AIR_EDGE).size
+	_air.interior = true
+	_air.blend_distance = AIR_EDGE
+	_air.max_distance = 12.0
+	_air.ambient_mode = ReflectionProbe.AMBIENT_COLOR
+	add_child(_air)
 	if picture != null and picture.camera_attributes == null:
 		picture.camera_attributes = CameraAttributesPractical.new()
 	_process(0.0)
@@ -104,6 +124,9 @@ func _process(delta: float) -> void:
 	if fire != null:
 		_tell(&"room_fire", fire.glow() * fire_strength)
 		_tell(&"room_heart", fire.heart())
+		fire.eye = _eye
+	_fill_air()
+	_shade_wren()
 	_open_eye(delta)
 
 
@@ -134,9 +157,37 @@ static func _vector(color: Color) -> Vector3:
 	return Vector3(color.r, color.g, color.b)
 
 
-func _tell(what: StringName, value: Vector3) -> void:
+func _tell(what: StringName, value: Variant) -> void:
+	if value is Vector3:
+		_lights[what] = value
 	for material in _materials:
 		material.set_shader_parameter(what, value)
+
+
+## The light that fills the room for all that is not part of it: Wren, her weapons, what she drops.
+## It takes the place of the open sky, whose blue has no business in here at night.
+func _fill_air() -> void:
+	var air: Vector3 = _lights.get(&"room_sky", Vector3.ZERO) * share_of_sky
+	air += _lights.get(&"room_fire", Vector3.ZERO) * share_of_fire
+	air += _lights.get(&"room_sun", Vector3.ZERO) * share_of_sun
+	var most := maxf(air[air.max_axis_index()], 0.0001)
+	_air.ambient_color = Color(air.x / most, air.y / most, air.z / most).linear_to_srgb()
+	_air.ambient_color_energy = most
+	# The mirror is drawn once; by night it is dimmed like the room.
+	if _air_drawn < 0.0:
+		_air_drawn = most
+	_air.intensity = clampf(most / _air_drawn, 0.0, 4.0)
+
+
+## Where Wren stands and leans, for the soft shade under and beside her: no lamp throws it, she
+## stands in the way of the light of the walls.
+func _shade_wren() -> void:
+	if not is_instance_valid(_wren):
+		_wren = get_tree().get_first_node_in_group(&"player") as Node3D
+	var at := Vector3(0.0, -1000.0, 0.0)
+	if _wren != null and _wren.is_visible_in_tree():
+		at = _wren.global_position
+	_tell(&"wren_at", at)
 
 
 func _open_eye(delta: float) -> void:

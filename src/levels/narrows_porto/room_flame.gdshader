@@ -9,9 +9,9 @@ uniform sampler3D noise : filter_linear, repeat_enable;
 uniform vec3 extent = vec3(0.46, 0.5, 0.34);
 uniform float level = 1.0;
 uniform float clock = 0.0;
-uniform float brightness = 2.2;
+uniform float brightness = 2.0;
 
-const int STEPS = 30;
+const int STEPS = 44;
 // Where the logs cross: the licks start from here (share of the half width and depth) and climb to
 // this share of the height.
 const int LICKS = 6;
@@ -63,9 +63,11 @@ vec2 burning(vec3 p) {
 		gas = max(gas, (1.0 - gap) * (1.0 - smoothstep(0.75, 1.35, v)));
 	}
 	// Cold air bites in from the sides and tears the tips off.
-	gas -= smoothstep(0.10, 1.0, y) * (0.30 + (swirl.y + fine.y * 0.7) * 1.5);
+	gas -= smoothstep(0.10, 1.0, y) * (0.42 + (swirl.y + fine.y * 0.7) * 1.5);
 	gas = clamp(gas * 1.7, 0.0, 1.0);
 	float heat = clamp(gas * (1.05 - 0.45 * y) + 0.10, 0.0, 1.0);
+	// Nothing may reach the lid of the box, or the flame ends in a straight cut.
+	gas *= 1.0 - smoothstep(1.15, 1.45, y);
 	return vec2(smoothstep(0.0, 0.35, gas), heat);
 }
 

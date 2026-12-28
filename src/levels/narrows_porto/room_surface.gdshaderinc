@@ -27,6 +27,14 @@ uniform vec3 room_sun;
 // The two layers of the sun around this hour, and how far between them.
 uniform vec3 room_hour;
 uniform vec3 room_heart;
+// Her feet: the ground under her takes less of the light of the room.
+uniform vec3 wren_at = vec3(0.0, -1000.0, 0.0);
+// Balls that stand for her: height of the middle and radius (m).
+const int BALLS = 4;
+const vec2 BALL[BALLS] = {vec2(0.10, 0.17), vec2(0.45, 0.15), vec2(0.90, 0.20), vec2(1.35, 0.22)};
+// The bounced light is raised to be seen (LitRoom): where the open sky itself falls, on sills and
+// jambs, it needs no raising, or they glow at night.
+const float FULL_SKY = 4.6;
 
 // The openings on the wall of the sea: middle (world), half width and half height.
 const int OPENINGS = 3;
@@ -44,7 +52,10 @@ void vertex() {
 	ivec3 size = textureSize(layers, 0);
 	ivec2 texel = ivec2(floor(UV2 * vec2(size.xy)));
 	lit_sky = texelFetch(layers, ivec3(texel, 0), 0).rgb;
+	lit_sky /= 1.0 + FULL_SKY * dot(lit_sky, vec3(0.333));
 	lit_fire = texelFetch(layers, ivec3(texel, 1), 0).rgb;
+	// Right over the flames the light is far beyond what a picture can hold.
+	lit_fire /= 1.0 + 3.5 * dot(lit_fire, vec3(0.333));
 	lit_sun = mix(
 		texelFetch(layers, ivec3(texel, 2 + int(room_hour.x)), 0).rgb,
 		texelFetch(layers, ivec3(texel, 2 + int(room_hour.y)), 0).rgb,
@@ -65,6 +76,19 @@ float relief(vec3 bumped, vec3 smooth_face, vec3 way, float sharp) {
 	float flat_light = max(dot(smooth_face, way), 0.0) * 0.75 + 0.25;
 	float bump_light = max(dot(bumped, way), 0.0) * 0.75 + 0.25;
 	return mix(1.0, clamp(bump_light / flat_light, 0.35, 1.9), sharp);
+}
+
+// How much of the light of the room is left beside Wren: each ball hides what it covers of the sky
+// over the surface.
+float beside_wren(vec3 smooth_face) {
+	float left = 1.0;
+	for (int i = 0; i < BALLS; i++) {
+		vec3 way = wren_at + vec3(0.0, BALL[i].x, 0.0) - world_at;
+		float far = max(length(way), BALL[i].y);
+		float seen = clamp(dot(smooth_face, way / far) + 0.15, 0.0, 1.0);
+		left *= 1.0 - min(1.7 * seen * BALL[i].y * BALL[i].y / (far * far), 0.85);
+	}
+	return left;
 }
 
 // Openings mirrored in the surface: exact shapes, softer the rougher it is and the farther they are.
@@ -109,7 +133,10 @@ void fragment() {
 	ROUGHNESS = mix(0.10, clamp(orm.g * roughness, 0.05, 1.0), dry);
 	float metal = metallic * orm.b;
 	METALLIC = metal;
-	SPECULAR = 0.5;
+	// Soot drinks the light: it does not shine even at a slant.
+	float clean = smoothstep(0.01, 0.06, dot(paint, vec3(0.333)));
+	SPECULAR = 0.5 * clean;
+	METALLIC *= clean;
 
 	vec3 smooth_face = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 bumped = normalize(mix(NORMAL, TANGENT * tap.x + BINORMAL * tap.y + NORMAL * tap.z, NORMAL_MAP_DEPTH));
@@ -119,13 +146,16 @@ void fragment() {
 	gathered += lit_sun * room_sun * relief(bumped, smooth_face, vec3(0.0, -0.45, 0.89), 0.35);
 	gathered += lit_fire * room_fire * relief(bumped, smooth_face, to_heart, 0.45);
 
+	gathered *= beside_wren(smooth_face);
+
 	vec3 view = normalize(world_at - CAMERA_POSITION_WORLD);
 	float facing = max(dot(-view, bumped), 0.0);
 	vec3 shine = mix(vec3(0.04), paint, metal);
 	shine += (max(vec3(1.0 - ROUGHNESS), shine) - shine) * pow(1.0 - facing, 5.0);
+	shine *= clean;
 	float window = mirrored_openings(reflect(view, bumped), ROUGHNESS);
 	// Where no sky arrives something stands in between: no window is mirrored there.
-	window *= smoothstep(0.004, 0.05, dot(lit_sky, vec3(0.333)));
+	window *= smoothstep(0.02, 0.09, dot(lit_sky, vec3(0.333)));
 	// What the surface does not see of the openings it sees of the room: about as bright as here.
 	vec3 mirrored = window * room_sky * WINDOW + gathered * (1.0 - window) * 0.6;
 	EMISSION = paint * (1.0 - metal) * gathered * orm.r + mirrored * shine * orm.r;

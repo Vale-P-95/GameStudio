@@ -12,6 +12,9 @@ const SPARK := preload("res://assets/art/shaders/vfx_spark.gdshader")
 const BREATH := 1.5
 ## The bounced light was worked out for a point as bright as this one is two metres away.
 const GLOW := 1.57
+## How bright the flame is on the picture, whatever the eye does (`eye`): seen by an eye open on a
+## dark room it would burn to white.
+const FLAME_SEEN := 2.9
 
 ## Width, height and depth of the flames (m).
 @export var size := Vector3(0.46, 0.50, 0.34)
@@ -27,6 +30,8 @@ const GLOW := 1.57
 
 ## Strength of the fire right now, around 1.0.
 var level := 1.0
+## How far the eye is open (LitRoom).
+var eye := 1.35
 
 var _time := 0.0
 var _light: OmniLight3D
@@ -71,7 +76,7 @@ func _ready() -> void:
 	_light.light_size = 0.07
 	_light.shadow_enabled = true
 	_light.shadow_bias = 0.03
-	_light.light_specular = 0.25
+	_light.light_specular = 0.08
 	add_child(_light)
 	_build_sparks()
 	_process(0.0)
@@ -84,6 +89,7 @@ func _process(delta: float) -> void:
 	_light.position = Vector3.UP * heart_height + sway_at(_time, noise_seed, size.x)
 	_flame.set_shader_parameter(&"level", level)
 	_flame.set_shader_parameter(&"clock", _time)
+	_flame.set_shader_parameter(&"brightness", FLAME_SEEN / eye)
 	_embers.set_shader_parameter(&"level", level)
 	_embers.set_shader_parameter(&"clock", _time)
 	# A log that settles throws a handful of sparks; the rest of the time one now and then.

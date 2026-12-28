@@ -268,11 +268,11 @@ def focolare(c):
     fx, fy, fz = FUOCO
     for i, (a, l) in enumerate(((0.35, 0.34), (1.55, 0.27), (2.75, 0.33), (3.75, 0.36), (5.35, 0.36))):
         d = np.array([math.cos(a), math.sin(a) * 0.85, 0])
-        ceppo(c, FUOCO + d * l + (0, 0, 0.040), FUOCO + d * 0.015 + (0, 0, 0.085 + 0.018 * (i % 3)), c.a_caso(0.034, 0.046), (0.16, 0.135, 0.12), (0.30, 0.24, 0.2))
+        ceppo(c, FUOCO + d * l + (0, 0, 0.040), FUOCO + d * 0.015 + (0, 0, 0.085 + 0.018 * (i % 3)), c.a_caso(0.034, 0.046), (0.16, 0.135, 0.12), (0.30, 0.24, 0.2), fitto=2)
     # paiolo alla catena, a un gancio nella cappa
     px, py, pz = fx, fy, Z + 0.86
     tornito(c, [(0, 0), (0.07, 0.004), (0.125, 0.04), (0.150, 0.10), (0.142, 0.16), (0.128, 0.19), (0.140, 0.205), (0.142, 0.213), (0.132, 0.213), (0.120, 0.19), (0.132, 0.15), (0.13, 0.12), (0, 0.12)],
-            lambda p: p + (px, py, pz), "ferro", (0.13, 0.12, 0.115), 30)
+            lambda p: p + (px, py, pz), "ferro", (0.13, 0.12, 0.115), 64)
     t = np.linspace(0, math.pi, 17)
     filo(c, np.stack([px + 0.145 * np.cos(t), np.full(17, py), pz + 0.18 + 0.19 * np.sin(t)], 1), 0.006, "ferro", (0.14, 0.13, 0.12), 6)
     for i in range(17):
@@ -290,7 +290,7 @@ def focolare(c):
             q = np.stack([p[:, 1], -(p[:, 2] - 0.07 * l), p[:, 0] - l * 0.96], 1)
             return np.stack([q[:, 0] * co - q[:, 1] * se + x, q[:, 0] * se + q[:, 1] * co + 30.72, q[:, 2] + Z + 1.47], 1)
 
-        pesce(c, appeso, l)
+        pesce(c, appeso, l, scaglie=True)
         affumica(c)
         filo(c, [(x, 30.72, Z + 1.565), (x + 0.005, 30.715, Z + 1.50), (x, 30.72, Z + 1.455)], 0.0028, k=5)
     sgabello(c, (18.62, 31.05, Z), 0.38, 0.165, gira=0.3)
@@ -642,14 +642,21 @@ def sporca(o):
     dentro = (p[:, 0] > 19.17) & (p[:, 0] < np.where(p[:, 1] > 30.82, 20.6, 20.28)) & (p[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + 1.70)
     d = p - FUOCO
     sale = np.exp(-(np.hypot(d[:, 0], np.maximum(0, -d[:, 1]) * 0.6) / (0.62 + 0.25 * np.clip(d[:, 2], 0, 2))) ** 2)
-    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.52 + sale * 0.75 + macchia * 0.32, 0, 0.95), 0)
+    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.52 + sale * 0.75 + macchia * 0.32, 0, 0.975), 0)
     # fuoco pulito: subito dietro la fiamma la pietra brucia chiara
     nero *= 1 - 0.40 * np.exp(-(np.hypot(d[:, 0], d[:, 2] - 0.18) / 0.16) ** 2)
     # sbuffo scuro sul bordo della cappa e sulla trave
     bordo = (p[:, 1] < 30.62) & (p[:, 1] > 30.3) & (np.abs(p[:, 0] - 19.75) < 0.75) & (p[:, 2] > Z + 1.45) & (p[:, 2] < Z + 2.6)
     nero = np.maximum(nero, np.where(bordo & np.isin(nomi, ("calce", "legno")), np.exp(-((p[:, 0] - 19.72) / 0.34) ** 2) * liscia(0, 1, 1 - (p[:, 2] - Z - 1.55) / 0.85) * np.clip(0.20 + 0.25 * macchia, 0, 1), 0))
-    nero = np.clip(nero, 0, 0.94)[:, None]
-    c[:, :3] = c[:, :3] * (1 - nero) + np.array([0.022, 0.018, 0.015]) * nero
+    nero = np.clip(nero, 0, 0.975)[:, None]
+    c[:, :3] = c[:, :3] * (1 - nero) + np.array([0.012, 0.0095, 0.008]) * nero
+    # i ceppi nel fuoco: carbone dove le punte si incrociano, legno ancora bruno verso le teste
+    arde = np.where(np.isin(nomi, ("corteccia", "legno", "tavole")) & (p[:, 2] > Z + 0.40) & (p[:, 2] < Z + 0.56) & dentro,
+                    np.clip(1.25 - np.hypot(d[:, 0], d[:, 1]) / 0.36 + macchia * 0.35, 0, 1), 0)[:, None]
+    c[:, :3] = c[:, :3] * (1 - 0.985 * arde) + np.array([0.006, 0.005, 0.0045]) * arde
+    # il fondo del paiolo è nero di fumo: non fa da specchio alla fiamma
+    fondo = np.where((nomi == "ferro") & (np.hypot(d[:, 0], d[:, 1]) < 0.17), 1 - liscia(Z + 0.89, Z + 0.97, p[:, 2]), 0)[:, None]
+    c[:, :3] *= 1 - 0.9 * fondo
     # cenere chiara sul piano attorno ai ceppi
     cenere = np.where((nomi == "pietra") & (p[:, 2] > Z + 0.38) & (p[:, 2] < Z + 0.42), np.exp(-(np.hypot(d[:, 0], d[:, 1]) / (0.26 + 0.06 * macchia)) ** 4), 0)[:, None] * 0.75
     c[:, :3] = c[:, :3] * (1 - cenere) + np.array([0.42, 0.39, 0.36]) * cenere

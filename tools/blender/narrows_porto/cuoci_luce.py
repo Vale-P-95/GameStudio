@@ -138,7 +138,10 @@ def libere(dove, luci, dentro, vani, bordo=0.012):
     for x0, x1, z0, z1, filo in vani:
         verso = np.array(((x0 + x1) / 2, filo, (z0 + z1) / 2)) - dove
         tetto += 1.8 * (x1 - x0) * (z1 - z0) / math.pi * np.abs(verso[:, 1]) / np.linalg.norm(verso, axis=1).clip(0.3) ** 3
-    return ok & (luci[0].mean(1) < np.where(dove[:, 1] < dentro[0][1] + 1.2, 9, tetto)) & (sum(v.mean(1) for v in luci) > 1e-4)
+    vicino = np.zeros(len(dove), bool)  # nella luce delle aperture il cielo può essere pieno davvero
+    for x0, x1, z0, z1, filo in vani:
+        vicino |= (dove[:, 0] > x0 - 0.35) & (dove[:, 0] < x1 + 0.35) & (dove[:, 2] > z0 - 0.35) & (dove[:, 2] < z1 + 0.35) & (dove[:, 1] < dentro[0][1] + 0.8)
+    return ok & (luci[0].mean(1) < np.where(vicino, 9, tetto)) & (sum(v.mean(1) for v in luci) > 1e-4)
 
 
 def allaga(luce, ok, archi, giri=40):

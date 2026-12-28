@@ -609,11 +609,16 @@ def banco(can, posa, lungo, largo=0.8, alto=0.9):
     blocco(can, "legno", (assi[-1] - assi[0], 0.08, 0.10), lambda p: posa(p + (assi[0], largo / 2 - 0.04, 0.18)), 0.01, 0.35, 0.001, 0.004, BRUNO * 0.85, fibra=0)
 
 
-def pesce(can, posa, lungo=0.42):
-    """Merluzzo appoggiato sul fianco: dorso bruno a macchie, ventre chiaro, pinne, occhio e branchia. La testa sta in x = 0."""
+def pesce(can, posa, lungo=0.42, scaglie=False):
+    """Merluzzo appoggiato sul fianco: dorso bruno a macchie, ventre chiaro, pinne, occhio e branchia. La testa sta in x = 0.
+
+    `scaglie`: maglia fitta con le file di scaglie e la linea laterale, per i pesci che si guardano da vicino."""
     t = np.array([0, 0.03, 0.08, 0.14, 0.20, 0.23, 0.30, 0.38, 0.47, 0.57, 0.67, 0.77, 0.86, 0.92])
     r = np.array([0.018, 0.052, 0.082, 0.103, 0.116, 0.112, 0.120, 0.118, 0.106, 0.086, 0.062, 0.042, 0.028, 0.026])
     n = 14
+    if scaglie:
+        fitte = np.unique(np.r_[t, np.linspace(0.24, 0.92, 58)])
+        t, r, n = fitte, np.interp(fitte, t, r), 40
     a = np.linspace(0, 2 * math.pi, n, endpoint=False)
     T, A = np.meshgrid(t, a, indexing="ij")
     R = np.repeat(r[:, None], n, 1)
@@ -623,7 +628,13 @@ def pesce(can, posa, lungo=0.42):
     macchie = np.clip(onda(p * 1.0, int(can.caso.integers(1 << 30)), 0.10), 0, 1) * dorso
     c = np.array([0.70, 0.68, 0.61]) * (1 - dorso[:, None]) + np.array([0.40, 0.37, 0.27]) * dorso[:, None]
     c = c * (1 - 0.45 * macchie[:, None])
-    c[(T.ravel() == 0.23)] *= 0.55  # la fessura della branchia
+    if scaglie:
+        file, riga = np.meshgrid(np.arange(len(t)), np.arange(n), indexing="ij")
+        orlo = np.where((T > 0.24) & (T < 0.90), 0.72 + 0.42 * ((file + riga) % 2), 1.0)
+        orlo *= np.where((np.abs(A - 0.15) < 0.09) & (T > 0.25), 0.55, 1.0)  # la linea laterale
+        orlo *= np.where(T < 0.20, 0.62, 1.0)  # il capo è più scuro
+        c = c * orlo.ravel()[:, None]
+    c[(np.abs(T.ravel() - 0.23) < 1e-6)] *= 0.45  # la fessura della branchia
     c[(T.ravel() == 0)] *= 0.45  # la bocca
     m = len(t)
     f = np.array([[i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j] for i in range(m - 1) for j in range(n)])
