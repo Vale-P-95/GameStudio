@@ -1048,6 +1048,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trappole:** Material Maker esporta la profondità, non l'altezza (va invertita); usura da passaggio, acqua e fumo va per posizione nello shader di gioco, non nella texture.
 - **Dove sta:** grafi in `assets/art/environments/materials/interiors/`.
 
+### Superfici degli interni dalle scansioni CC0
+- **Stato:** in prova (28/12), su richiesta di Valerio di puntare al fotorealismo. Non usate nel gioco.
+- **Problema:** il solo disegno a nodi resta "disegnato" (corteccia a strisce, legni uniformi).
+- **Come funziona:** si parte da scansioni di materiali veri (Poly Haven, CC0): il legno si ritaglia dentro le assi e si
+  ricompone senza giunti, il colore si porta verso la tavola, i rilievi a mano del nodo si sommano alle normali.
+- **Come si usa:** `tools/art/material_maker/photo_surfaces.py <cartella> --made <uscita di interior_surfaces.py>`.
+- **Trappole:** una scansione di 1 m ripetuta si nota; scegliere da 2 m quando c'è. La forma vista di profilo (trefoli,
+  intreccio, placche) va modellata: la superficie porta solo la grana.
+- **Dove sta:** fonti in `docs/ricerche/superfici-interni/README.md`.
+
 ### Geometria che si infittisce da vicino
 - **Origine:** adattata
 - **Stato:** in prova, cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.

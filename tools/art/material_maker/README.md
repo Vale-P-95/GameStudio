@@ -236,3 +236,10 @@ misure in `SPECS`) come grafi con un solo nodo
 shader (grafi in `assets/art/environments/materials/interiors/`). L'export di Material Maker scrive la
 profondità al posto dell'altezza: lo script la inverte prima di calcolare l'occlusione. Il canale B dell'ORM
 è la maschera della vernice (`porto_flaking_paint`) o il metallo (`porto_wrought_iron`).
+
+### Dalle scansioni (terza passata)
+
+`photo_surfaces.py <cartella> --made <cartella di interior_surfaces.py>` rifà le superfici partendo da scansioni CC0 di
+Poly Haven (scaricate, mai nel repo), con gli stessi nomi e formato. Il legno si ritaglia dentro le singole assi, così
+non ha giunti dipinti. Restano di Material Maker le maschere, la testa del ceppo e i rilievi a mano (spatola, martello,
+tornio). Fonti: `docs/ricerche/superfici-interni/README.md`.

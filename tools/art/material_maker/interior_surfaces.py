@@ -725,10 +725,16 @@ def main():
                "-t", "Godot/Godot 4 Standard", "-o", work, "--size", str(size), ptex]
         if shutil.which("xvfb-run"):
             cmd = ["xvfb-run", "-a"] + cmd
-        log = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=1500)
         base = os.path.join(work, name)
-        if not os.path.exists(base + "_normal.png") or os.path.getmtime(base + "_normal.png") < t:
-            raise SystemExit(name + " failed:\n" + (log.stdout + log.stderr)[-3000:])
+        for attempt in range(3):   # the export now and then writes a flat normal map
+            log = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=1500)
+            if not os.path.exists(base + "_normal.png") or os.path.getmtime(base + "_normal.png") < t:
+                raise SystemExit(name + " failed:\n" + (log.stdout + log.stderr)[-3000:])
+            flat = np.asarray(Image.open(base + "_normal.png").convert("RGB").resize((512, 512), 0), np.float32).std((0, 1))
+            if name == "porto_masks" or flat[:2].max() > 2.0:
+                break
+        else:
+            raise SystemExit(name + ": flat normal map after 3 exports")
         hm = Image.open(base + "_heightmap.png")
         h = np.asarray(hm, np.float32)
         h = (h[..., 0] if h.ndim == 3 else h) / (65535.0 if hm.mode.startswith("I") else 255.0)
