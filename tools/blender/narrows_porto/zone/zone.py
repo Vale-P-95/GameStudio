@@ -31,7 +31,7 @@ PEDATA = 0.28
 FERMA = 1.3  # come PARAPETTO_FERMA in esporta.py
 
 # la secca, dalla base della scala fino all'attracco della zattera
-SCOGLIO = [(-52, 44), (-55, 24), (-54, 10), (-48, -2), (-36, -10), (-25, -9), (-25, -3), (-30, 6), (-33, 18), (-36, 41.5)]
+SCOGLIO = [(-52, 44), (-56, 26), (-55.5, 10), (-49, -4), (-37, -12.5), (-26, -11), (-25, -3), (-27, 6), (-31, 18), (-35, 41.5)]
 # lo scivolo dei blocchi, dal fondo della cava al piazzale della rimessa
 SCIVOLO_ALTO, SCIVOLO_BASSO, SCIVOLO_LARGO = (55.0, 28.0), (41.6, 9.24), 4.4
 
@@ -331,8 +331,8 @@ def relitto():
             a, b = (est - s1, est - s0) if verso > 0 else (ovest + s0, ovest + s1)
             scatola("muro della discesa", a, b, y - 0.25, y + 0.25, FONDO, q + 1.0, "muro")
     prisma("Secca", Polygon(SCOGLIO), FONDO, SECCA, "roccia")
-    for i, (x, y, r, a) in enumerate(((-56, 30, 2.6, 4.5), (-57, 19, 2.2, 3.4), (-57, 8, 2.8, 5.0), (-53, -3, 2.2, 3.6), (-46, -8, 2.6, 4.2), (-38, -13, 2.0, 3.0),
-                                      (-53.5, 34, 1.6, 2.6), (-34.5, 26, 1.4, 1.6), (-49, 3.5, 1.3, 1.5), (-29, -8, 0.9, 1.2))):
+    for i, (x, y, r, a) in enumerate(((-56, 30, 2.6, 4.5), (-58, 19, 2.2, 3.4), (-58, 8, 2.8, 5.0), (-54, -4, 2.2, 3.6), (-46, -10, 2.6, 4.2), (-38, -15, 2.0, 3.0),
+                                      (-53.5, 34, 1.6, 2.6), (-34.5, 26, 1.4, 1.6), (-49, 3.5, 1.3, 1.5), (-31, -11, 0.9, 1.2))):
         masso("scoglio", x, y, 0, r, a, 100 + i)
     nave.extend(R.costruisci(sys.modules[__name__]))  # le sue misure stanno in relitto.py
     p, q = R.p, R.q
@@ -348,16 +348,16 @@ def relitto():
     percorso("Al promontorio", LOCANDA, [(2, 52), (-14, 52), (-26, 49.2), (-34, 48.9)], LOCANDA)
     percorso("Giu' alla secca", LOCANDA, [(-34, 48.5), (ovest - 1.4, 48.5), (ovest - 1.4, 45.6), (est + 1.4, 45.6), (est + 1.4, 42.7), (ovest - 1.4, 42.7), (-49, 38)], SECCA)
     stiva = [p(-9.4, 0.95)[:2], p(-6.0, 0.95)[:2], p(-3.4, 0.6)[:2], p(0.4, 1.1)[:2], p(6.8, 0.0)[:2]]
-    percorso("Attraverso la stiva", SECCA, [(-49, 38), (-47.5, 32), *stiva, p(9.0, 0.85)[:2], p(12.0, 2.6)[:2], (-35.6, 9.4), (-32.2, 6.5), (-30.2, 1), (-29, -4.6), (-26, -6)], SECCA)
-    percorso("Dalla spaccatura al ponte", SECCA, [p(11.7, 2.35)[:2], p(4.6, 2.2)[:2], p(1.4, 2.4)[:2], p(-0.8, 1.6)[:2]], R.ponte(-0.8, 1.6))
-    percorso("All'argano di prua", SECCA, [q(-7.4, 1.6)[:2], q(-4.0, 1.6)[:2], q(0.6, 0)[:2]], R.ponte_di_prua(0.6))
+    percorso("Attraverso la stiva", SECCA, [(-49, 38), (-47.4, 34.5), *stiva, p(9.0, 0.6)[:2], p(11.7, 2.4)[:2], (-34.2, 10.6), (-30.4, 5.6), (-28.3, 0), (-27.6, -4.4), (-26, -6)], SECCA)
+    percorso("Dalla spaccatura al ponte", SECCA, [p(11.7, 2.35)[:2], p(4.6, 2.2)[:2], p(1.4, 2.4)[:2], p(-0.8, 1.6)[:2]], p(0, 0, R.ponte(-0.8, 1.6))[2])
+    percorso("All'argano di prua", SECCA, [q(-7.4, 2.55)[:2], q(-4.0, 2.55)[:2], q(0.6, 0)[:2]], q(0, 0, R.ponte_di_prua(0.6))[2])
     percorso("Dal pontile alla spiaggia", 0.25, [(-8, -6), (-3, -6), (3, -5), (20, -5)], 0.0)
     luogo("Testa della discesa", -33, 48.9, LOCANDA, -1, -0.3)
     luogo("Secca", -49, 37.5, SECCA, 0.3, -1)
     luogo("Relitto", *p(-10.5, 0.95)[:2], SECCA, 0.1, -1)
-    luogo("Ponte del relitto", *p(3.4, 1.8)[:2], R.ponte(3.4, 1.8), -0.17, 0.98)
-    luogo("Cabina del relitto", *p(-3.6, 0.2)[:2], R.ponte(-3.6, 0.2), -0.17, 0.98)
-    luogo("Argano di prua", *q(0.4, 0)[:2], R.ponte_di_prua(0.4), 0.57, -0.82)
+    luogo("Ponte del relitto", *p(3.4, 1.8)[:2], p(0, 0, R.ponte(3.4, 1.8))[2], -0.17, 0.98)
+    luogo("Cabina del relitto", *p(-3.6, 0.2)[:2], p(0, 0, R.ponte(-3.6, 0.2))[2], -0.17, 0.98)
+    luogo("Argano di prua", *q(0.4, 0)[:2], q(0, 0, R.ponte_di_prua(0.4))[2], 0.57, -0.82)
     luogo("Zattera, secca", -30, -6, SECCA, 1, 0)
     luogo("Zattera, spiaggia", -4, -6, 0.25, -1, 0)
     return z1, z2
@@ -426,7 +426,7 @@ def main():
         ],
         # sbarra e lato da cui si apre (x, z)
         cancelli=[dict(nome="Cancello dello scivolo", scatola=punto(40.0, 10.0, BANCHINA) + punto(40.25, 4.0, BANCHINA + 2.6), apre=[2.2, 0.0])] + nave[0],
-        scale_a_pioli=nave[1], strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5],
+        scale_a_pioli=nave[1], strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6],
     )
     (DATI / "zone_grigio.json").write_text(json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"') + "\n")
     print(len(base["pezzi"]), "pezzi del porto,", len(pezzi), "in tutto")

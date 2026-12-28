@@ -223,7 +223,40 @@ func test_the_high_road_and_the_short_way_of_the_wreck() -> void:
 
 ## From the rocks beside the hull to the gap in its side: she climbs with the jump button.
 func test_the_rocks_lead_up_to_the_deck() -> void:
-	var road: Array = _level.data["salita_dagli_scogli"]
+	await _climb_along("salita_dagli_scogli")
+
+
+## The boards of the cabin roof, fallen inside, lead up to the lookout.
+func test_the_fallen_roof_leads_up_to_the_lookout() -> void:
+	await _climb_along("salita_al_tetto")
+
+
+## The roof is open: whoever reached it from the deck would skip the windlass and the cabin door.
+func test_the_roof_is_out_of_reach_from_the_deck() -> void:
+	var door := NarrowsPorto.point_of(_level.data["porta_della_cabina"][0])
+	var roof := NarrowsPorto.point_of(_level.data["salita_al_tetto"][-1])
+	var aside := (roof - door).cross(Vector3.UP).normalized()
+	for k in [-3.4, -2.6, -1.0, 1.0, 2.6, 3.4]:
+		var wren := _wren_at(door + aside * k + Vector3.UP * 0.6)
+		await PhysicsTicks.run(self, 10)
+		var highest := wren.global_position.y
+		for tick in 240:
+			var way := (roof - wren.global_position) * Vector3(1.0, 0.0, 1.0)
+			wren.camera_rig.yaw = MovementMath.yaw_of(way)
+			wren.input.move = Vector2(0.0, -1.0)
+			wren.input.jump_pressed = tick % 9 == 0
+			await get_tree().physics_frame
+			highest = maxf(highest, wren.global_position.y)
+		(
+			assert_float(highest)
+			. override_failure_message("da %.1f m sale a %.2f" % [k, highest])
+			. is_less(roof.y - 0.3)
+		)
+		wren.free()
+
+
+func _climb_along(title: String) -> void:
+	var road: Array = _level.data[title]
 	var wren := _wren_at(NarrowsPorto.point_of(road[0]))
 	await PhysicsTicks.run(self, 20)
 	for i in range(1, road.size()):
@@ -238,7 +271,7 @@ func test_the_rocks_lead_up_to_the_deck() -> void:
 			await get_tree().physics_frame
 		wren.input.move = Vector2.ZERO
 		await PhysicsTicks.run(self, 12)
-		_assert_near(wren, goal, "scogli, tappa %d" % i)
+		_assert_near(wren, goal, "%s, tappa %d" % [title, i])
 	wren.free()
 
 

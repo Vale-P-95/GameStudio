@@ -1,19 +1,26 @@
 # Tavole delle tre zone nuove del porto di Narrows (28/12/2026)
 
-`gpt_image_2_6`, 16:9, 2K, qualità high, 2 crediti a immagine. Nove immagini, 18 crediti (14 per le tavole d'insieme sui 20 concordati, 4 per due tavole di dettaglio sui 12 concordati per tre). In attesa del parere di Valerio.
+`gpt_image_2_6`, 16:9, 2K, qualità high, 2 crediti a immagine. Quindici immagini, 30 crediti (14 per le tavole d'insieme sui 20 concordati, 6 per tre tavole di dettaglio sui 12, 10 per il relitto sui 10). In attesa del parere di Valerio.
 Ordine scelto da Valerio: grigio percorribile, tavole d'insieme, dettagli. Guide: scatti del grigio senza Wren, montati nella griglia della tavola (`guida-a/b/c.jpg`).
 
 | Tavola | Job | Allegati (immagine 1, 2, 3) | Esito |
 |---|---|---|---|
 | Cantina, prima | `3fc02b83-1869-4bf1-b236-2da464249124` | guida a; porto dall'alto `e0b2f6c3-076d-4d0b-9322-1f1533c9e907`; interno rimessa `edbfb38d-018c-4c65-b93a-c57e95d7c89f` | scartata: manca il contrappeso, quindi niente regge la pedana |
-| **Cantina, finale** | `eff38473-22d2-44ea-9d8e-630d7289970f` | tavola prima; guida a | da approvare |
+| **Cantina, finale** | `eff38473-22d2-44ea-9d8e-630d7289970f` | tavola prima; guida a | approvata da Valerio il 28/12, 16:25 |
 | Cava e pineta, prima | `b213775f-9ab6-4855-a088-fa91a6527a62` | guida b; porto dall'alto; rocce e piante `d993468d-3c5e-487e-ae87-f5e1b5367739` | scartata: due funi, manca la piazzola di chi aspetta, tettoia che scarica sull'operaio |
-| **Cava e pineta, finale** | `c94b1da4-d1a6-4146-8535-5e7463bffc58` | tavola prima; guida b | da approvare |
+| **Cava e pineta, finale** | `c94b1da4-d1a6-4146-8535-5e7463bffc58` | tavola prima; guida b | approvata da Valerio il 28/12, 16:25 |
 | Secca, prima | `8981ce1b-9755-454b-a10f-9446ec5f08d0` | guida c; porto dall'alto; rocce e piante | scartata: poppa come una cassa, prua come una barchetta, fune senza uso |
 | Secca, seconda | `ca74c0c3-dbe0-4852-b979-08b042797464` | tavola prima; guida c; porto dall'alto | scartata: scala dalla banchina, nasse sparite, fune con un tratto cieco |
 | **Secca, finale** | `ed8aaeee-89ff-4af7-8b83-e108feb11b76` | tavola seconda; guida c | da approvare; il relitto avrà due tavole sue |
-| **Dettaglio cantina** | `2537d419-cff5-43db-bc0b-4bc9181917f4` | cantina finale; barche e attrezzi `7ce6098b-5125-46b2-a7a3-069da58bc76d`; materiali `9fc8b034-36a7-4054-baf5-e418972485b4` | da approvare |
-| **Dettaglio cava e pineta** | `816c2c20-d712-4412-90f0-7edf966a02fa` | cava finale; barche e attrezzi; materiali | da approvare |
+| **Dettaglio cantina** | `2537d419-cff5-43db-bc0b-4bc9181917f4` | cantina finale; barche e attrezzi `7ce6098b-5125-46b2-a7a3-069da58bc76d`; materiali `9fc8b034-36a7-4054-baf5-e418972485b4` | approvata da Valerio il 28/12, 16:25 |
+| **Dettaglio cava e pineta** | `816c2c20-d712-4412-90f0-7edf966a02fa` | cava finale; barche e attrezzi; materiali | approvata da Valerio il 28/12, 16:25 |
+| Relitto esterni, prima | `31420c20-fd2a-496c-b73a-61221d665631` | viste grigie della nave di 29 m (`guida-relitto-e`); secca finale | porta dal lato sbagliato, cabina senza parete |
+| Relitto esterni, seconda | `e1e8f0f2-3d88-487c-97c8-e0b0b7d94c0d` | prima; viste grigie | buone tre viste su quattro; in alto a sinistra il ponte sparisce |
+| Relitto esterni, terza | `8bde5bc6-2953-476c-9615-51358f926d39` | prima; viste grigie | buona la vista in alto a sinistra, fune fuori posto |
+| **Relitto esterni, finale** | montaggio senza crediti: seconda, più la prima vista della terza con la fune della prima | - | da approvare |
+| **Relitto interni** | `91b7a748-f2e5-4592-a89f-6fd3a2fcac48` | viste grigie degli interni (`guida-relitto-i`); esterni, prima | da approvare |
+| **Relitto materiali e oggetti** | `cad03b70-4306-4ba1-8444-4eee19e6ba43` | esterni, seconda; interni; dettaglio cantina | da approvare; tolta una striscia sbagliata sul bordo alto |
+| **Dettaglio secca** | `19ec3ab3-5218-4c9f-b77d-78701f823749` | secca finale; dettaglio cantina | da approvare |
 
 **Quando si modella:** le case del porto sullo sfondo della secca non fanno testo, vale il porto approvato. Nasse: si usa il modello già approvato nella tavola degli attrezzi. Il ceppo del freno va contro la ruota piccola dell'argano.
 Le materie nuove sono sei: roccia con sale, roccia di marea con cirripedi, fronte e suolo di cava, ardesia spaccata, terra con aghi. Lastre, quercia, ferro, corda e tela sono quelle del porto; la corteccia di pino si confronta prima con quelle che abbiamo.
@@ -152,3 +159,84 @@ I. The pitch kiln shown twice: whole from the front, a shoulder-high cone of cla
 J. One lidded clay pot of finished pine tar, warm dark-brown and translucent at the edge like burnt honey, with a stiff tar brush lying across it.
 K. One stone-built corner of the quarry shelter: oak post on a stone foot, pegged brace, roof beam and slates, shallow stone gutter behind.
 ```
+
+## Prompt delle tavole del relitto
+
+Crediti: 10 per il relitto (tetto deciso da Valerio), 2 per il dettaglio della secca. Materiali e cause in [relitto-secca](../../../design/levels/narrows/relitto-secca.md).
+
+**Quando si modella:** misure, aperture e lato della grata si prendono dal grigio. Il catrame è bruno, mai nero: nel campione è troppo scuro. La nave sta su un ripiano asciutto: alghe e cozze solo al piede, lato mare.
+
+### Esterni, prima
+
+```text
+Environment concept board for a real-time 3D game level. One single 16:9 image made of FOUR equal 16:9 views in a two by two grid with thin plain light gaps. Realistic medieval fantasy, photographic in-engine quality of a high-end third-person RPG. IMAGE 1 is a 3D blockout of the real level, same grid, same order: it is the only source for camera, framing, proportions, distances, openings, free floor, position and number of every object. Follow it precisely, view by view, and turn each simple grey or tan shape into the real thing, made by hand and worn by use. IMAGE 2 is the approved harbour behind the reef and the level of realism: take its rock, sea, slate roofs, light tower and headland; its ship is an OLD version, too small and all one colour: do not copy it.
+THE SHIP, the same in every view: a real broad-bellied medieval trading cog, 29 m long, 9 m wide, driven aground years ago and broken in two by the weight of the millstones it carried. The stern half is 17 m long, stands almost upright, its deck 5 m above the rock, with a covered cabin under a raised aft castle, one leaning mast 19 m high with one yard. The bow half lies 11 m further on, lower, with its own deck, a two-post windlass and a tall curved stem. Clinker planked with long overlapping curved strakes, belly round like a wine glass section, planks closing on one thick straight sternpost, heavy oak frames, every plank edge on a frame, rows of clenched iron nails.
+MATERIALS AND COLOUR, the ship must be rich in different materials, each where weather and use put it, never an even brown:
+- faces hit by sun and wind: oak bleached to pale silver grey, open grain, soft edges;
+- sheltered planks under the rails, under the castle floor and on the harbour side: worn remains of paint, one band of red ochre and one band of yellow ochre on the upper strakes, flaked to bare wood in long patches, strongest where the overhang keeps rain away;
+- below the waterline: brown pine tar, and three square grey lead sheets nailed over old leaks, dull white bloom on them;
+- seams: dark green-brown moss caulking under thin laths held by small iron cramps;
+- iron nails, rudder hinges and straps: orange rust that runs down the planks in thin streaks, only downward from each piece of iron;
+- pulley wheels in the wooden blocks: bronze gone pale green;
+- foot of the hull on the open-sea side only: green algae, then a pale band of barnacles and small clusters of blue mussels, no higher than one metre;
+- upper horizontal edges in the salt wind: small round patches of orange and pale grey lichen;
+- broken ends: warm honey-coloured splintered oak heart;
+- rags of heavy ochre-dyed linen sail;
+- pale cream gritstone millstones with a square eye, cut grooves on the face.
+FUNCTION: the player walks through the hold, climbs to the deck, jumps over two rocks to the bow, winds the windlass and so lifts the fallen masthead that shuts the cabin door.
+TOP LEFT, the whole wreck from the open sea at sunset, low warm sun, long shadows, violet rock: stern half on the left with its raised castle, three thick raking timbers holding it on the seaward side, two flat-topped rocks beside it like two steps up to a gap in the rail; the open break with bare curved frames; two flat-topped rocks standing in the gap between the two halves; one millstone lying on the rock; the lower bow half on the right, its stem ending in a carved wooden head of a sea ram with curled horns, bleached and worn, a trace of red in the grooves. High on the yard two torn strips of ochre sail, one at each end. One taut hemp rope runs from the bow windlass up to a block high on the mast and down to the cabin front. Behind: headland with the long stone stair, slate-roofed harbour, light tower with its lamp lit.
+TOP RIGHT, the stern from the foot of the stair, midday: tall rounded stern rising 9 m, thick sternpost in the middle with two rusted rudder hinges, rudder gone. To the LEFT of the sternpost, at ground level, a doorway 1.7 m wide and 2.6 m high sawn through the planks, with an oak lintel and jambs pegged to the frames, short plank threshold, daylight visible through the hull; above it, high up, one wide low cabin window without glass. Red and yellow ochre bands run across under the window and stop where the sun has eaten them. Lead patches low on the right. Three raking timbers on the right side. Tower and beach far left.
+BOTTOM LEFT, from the front edge of the castle looking along the deck to the bow: broad open deck of silver planks sloping gently away, worn dark walking line in the middle, broken frame ends at the far edge; the mast base close on the left; beyond the edge the two flat-topped rocks, then the bow deck with its windlass, the plank leading up to it on the left, stem with the carved ram head against the sea. The rope passes overhead from the windlass.
+BOTTOM RIGHT, from the harbour side at ground level, the field between the two halves: right, the broken stern half with the deck planks hanging down as one ramp from the deck to the rock; frames and strakes torn open, warm splintered oak; left, the bow half with its broken end and its short plank; wide empty flat rock between them, shallow clear pools, a low spill of rounded grey-white ballast pebbles under the break. A torn strip of ochre sail and the rope against the blue sky.
+True local colours, clear separation between silver, red, ochre, green, rust, lead grey and cream; open readable shadows, never gloomy. Every object has a use and a support; loads reach the ground, ropes are tied at both ends, water runs out. Add nothing that is not listed: no spare barrels, crates, cannons, flags, skulls, treasure or figures. Empty place: no people, no animals, no creatures, no magic, no ink, no black liquid, no black stains, no glass, no metal pipes, no text, no letters, no numbers, no logos, no watermark, no outlines, no sketch look, no vignette, original design.
+```
+
+### Esterni, seconda
+
+```text
+Correct IMAGE 1, a board of four views of the same wrecked medieval cog. Keep its layout, cameras, light, sea, rock, harbour, materials, colours and level of realism exactly as they are; change only the points below. IMAGE 2 is the grey 3D model of the same four views and decides where things are.
+1) TOP RIGHT, the stern: the doorway is on the wrong side. As in image 2, the ground-level doorway with its oak lintel and two pegged jambs stands to the LEFT of the thick sternpost, directly below the wide low cabin window, both on the left half of the stern. Close the hull completely to the RIGHT of the sternpost with the same curved clinker strakes, brown pine tar low down, red and yellow ochre remains high up, and leave the grey lead sheets nailed low on that right half. [...]
+2) TOP LEFT, the cabin under the raised aft castle must have a front wall facing the mast [...]
+3) TOP LEFT and BOTTOM LEFT, the open deck boards and the top of the rails are bleached by the sun to pale silver grey, clearly lighter and cooler than now, with a slightly darker worn walking line in the middle, rust freckles around each nail, small orange and pale lichen spots along the rails. [...]
+4) BOTTOM RIGHT: unchanged.
+```
+
+### Esterni, terza
+
+```text
+Small local correction of IMAGE 1 [...] Change ONLY the TOP LEFT view, and only the space under the raised aft castle, between the castle floor and the main deck, just left of the mast:
+1) close it with the front wall of the cabin, one storey high, 3 m, standing ON the main deck and reaching up to the castle floor: upright oak planks with faded, flaking red ochre and a yellow ochre border, one narrow dark doorway in the middle. The main deck in front of it stays open and walkable up to the broken edge, with the hollow hold visible below it.
+2) in front of that doorway, on the deck, lies the fallen top of the mast: one splintered spar as thick as a man's waist and 5 m long, leaning diagonally against the cabin wall across the doorway, with a loose tangle of hemp rigging.
+3) the taut rope from the bow windlass goes up to a wooden block tied high on the standing mast and from that block comes down to the upper end of the fallen spar, where it is tied.
+```
+
+### Interni
+
+Inizio, materiali e fine come negli esterni, adattati all'interno.
+
+```text
+FUNCTION: the hold is the road through the ship and the fishermen's dry store; the cabin above is the place of the reward, seen from below through the hatch grating long before it can be entered.
+TOP LEFT, inside the hold from the stern door looking to the break, 14 m long, 4 m high: clear straight floor of old planks laid level, curved frames evenly spaced on both sides, deck beams overhead; lower strakes damp and tar brown, upper strakes drier and paler with white salt bloom; green light of algae only near the open end; on the right low neat stacks of cream gritstone millstones chocked with oak wedges, on the left against the frames five round wicker crab pots; the thick mast passes through the deck and stands in its oak step in the middle; bright torn opening at the far end.
+TOP RIGHT, the hold from the break looking back to the stern: near left the stepped stacks of millstones, the frames worn thin and honey-coloured where the sea reaches; mast in the middle; far end the sawn doorway full of daylight; high near the far end one square opening in the deck above, closed by an oak grating, a soft shaft of warm light falling through its bars onto the floor.
+BOTTOM LEFT, the cabin seen from its door towards the stern, 7 m wide, 3 m high: part of the roof has fallen in on the right side; sunlight comes in through the hole and falls on one long low sea chest of pale oak with iron straps and one bronze lock plate gone green, standing free on the floor; behind it the wide low stern window open to the harbour cliffs; the fallen roof planks lie as one slanting ramp along the right wall from the floor up towards the hole, one end of a plank bunk showing under them; left on the floor the square oak hatch grating with thin light coming up; walls lined with planks that keep the most colour in the ship: red ochre panels with a yellow ochre border, faded, water-stained, flaking near the hole. Floor free to walk.
+BOTTOM RIGHT, the cabin from the stern corner looking to the door side: hole in the roof with blue sky and broken roof beams still pegged at one end; the slanting ramp of fallen planks on the left, chest in the sun, hatch grating in the floor; on the right against the front wall the ship's cooking hearth, a low box of small red bricks bedded in clay on a layer of sand inside an oak frame, cold grey ash, one iron pot hook hanging from the beam over it, soot-brown planks above; doorway in the front wall.
+```
+
+### Materiali e oggetti del relitto
+
+Inizio e fine come le tavole di dettaglio, senza sagome umane.
+
+```text
+TOP HALF, flat square material swatches: 1. Sun-bleached oak planking: pale silver grey, raised open grain, fine splits, faint rust freckle around each clenched iron nail, tiny orange lichen spots on the upper plank edge. 2. Painted upper strakes, sheltered: overlapping clinker planks with worn red ochre above and yellow ochre below, chalky, flaked to silver wood in long patches along the grain. 3. Tarred lower strakes: warm brown pine tar gone matt, cracked in fine scales. 4. Seam detail: dark green-brown moss caulking under a thin split-oak lath held by a row of small iron cramps. 5. Tidal foot of the hull on the sea side: slimy green algae, a dense band of pale barnacles, small blue mussels. 6. Sheet of grey lead nailed over a leak: close small nails, dull white bloom, dents of the hammer. 7. Broken oak heart: honey-coloured long splinters, grey at the tips. 8. Hold planking inside: damp dark-brown lower half, dry paler upper half with white salt crystals. 9. Cream gritstone of a millstone: coarse grain, straight cut grooves, worn smooth at the rim. 10. Heavy linen sailcloth dyed ochre: coarse weave, frayed edge, faded in stripes.
+BOTTOM HALF, objects: A. The bow windlass: oak drum 2.8 m long on two stout posts with cheek braces, square holes with two removable oak hand bars, hemp rope wound five turns, one iron pawl on a notched ring. B. Two wooden rope blocks, one whole, one cut open to show the bronze pulley wheel gone pale green. C. The carved stem head: a sea ram with two curled horns, bleached oak, deep simple medieval carving, traces of red ochre in the grooves, side and front. D. The deck hatch grating: square frame 1.4 m wide, halved oak bars, two iron strap hinges, one wooden sliding bolt on the upper side. E. The sea chest, closed: long low pale oak, rusted iron straps, two rope handles, bronze lock plate gone green. F. The brick hearth: oak frame filled with sand, small red bricks bedded in clay, cold grey ash, one iron pot hook. G. A whole cream millstone 1.2 m wide with a square eye leaning on an oak wedge, and one heap of twelve rounded pale ballast pebbles.
+```
+
+### Dettaglio secca
+
+```text
+TOP THIRD, five swatches, left half dry, right half wet: 1. Reef top, the walking surface: grey-brown strata rock worn flat by the sea in long shallow steps, small rounded hollows, fine pale salt in the cracks. 2. Reef edge at the tide, top to bottom: orange and pale grey lichen patches, bare rock, pale barnacles, blue mussels in the cracks, brown and green seaweed. 3. Tide pool floor through very clear shallow water: pale pebbles, pink-white crust, a few green fronds. 4. Rock-cut stair tread: short parallel chisel marks, hollow worn in the middle, sharp clean inner corner. 5. Raft decking: sea-worn pine boards, bleached on top, darker wet joints, treenails.
+MIDDLE THIRD: A. The rope raft: 3 by 3 m, seven thick pine logs, two cross beams lashed with hemp rope, boards on top, two short oak posts on ONE long side, each with an iron ring through which one continuous rope runs straight. B. The same lashing close up, with one oak wedge that tightens it. C. The shore post: stout oak post wedged into a hole cut in reef rock, round turn and two half hitches, deep polished groove where older ropes rubbed. D. The boarding plank: 2.5 m long, 0.6 m wide, four cross cleats, one iron hook that holds on the raft's edge.
+BOTTOM THIRD: E. Six rock-cut steps 2 m wide with a low rubble parapet on the open side and a small drain channel along the wall side. F. One flat-topped rock 2.3 m wide and 3 m high for climbing and jumping: strata sides with hand-deep ledges, top worn flat and pale, dark damp foot with barnacles. G. One big outer rock that breaks the waves: leaning strata wedge 5 m high, pale dry crest with orange lichen, wet seaward foot with seaweed. H. One tide pool cut from the reef. I. One small group of sea-rounded boulders and pebbles, three sizes.
+```
+
+I testi con [...] sono abbreviati nelle frasi ripetute: il testo intero resta nei lavori Higgsfield con gli id della tabella.
