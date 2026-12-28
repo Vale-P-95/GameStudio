@@ -11,7 +11,7 @@ import math
 import bpy
 import numpy as np
 
-LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0}
+LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0, "lastra": 2.0, "giunta": 0.8, "assito": 1.6}
 # il colore dei vertici arriva lineare al gioco: qui si scrive come lo si vede
 RIPETE = np.array([4.0, 3.48])  # metri coperti da una ripetizione di ardesia_lontana: 12 file da 29 cm
 CURVA = {"legno": 1.6, "ferro": 2.2, "corda": 1.45, "pesce": 2.2}
@@ -270,8 +270,8 @@ def arco(can, luce, imposta, freccia, profondo, posa, conci=11, alto=0.40, giunt
 def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spesso=0.12, chiara=0.92, sporco=None, muschio=None, passo=0.2):
     """Lastre irregolari a filari. La faccia di sopra sta a `z` o poco sotto: Wren non inciampa."""
     filari = corsi(can, y1 - y0, *riga) + y0
-    q = np.array([(x0, y0, z - 0.013), (x1, y0, z - 0.013), (x1, y1, z - 0.013), (x0, y1, z - 0.013)])
-    can.aggiungi("pietra", q, [[0, 1, 2, 3]], q[None][:, :, :2], (0.34, 0.31, 0.26), False)
+    q = np.array([(x0, y0, z - 0.009), (x1, y0, z - 0.009), (x1, y1, z - 0.009), (x0, y1, z - 0.009)])
+    can.aggiungi("giunta", q, [[0, 1, 2, 3]], q[None][:, :, :2], (0.92, 0.90, 0.86), False)
     for a, b in zip(filari[:-1], filari[1:]):
         x = x0 - can.a_caso(0, 0.4)
         while x < x1 - 0.02:
@@ -281,18 +281,18 @@ def lastricato(can, x0, x1, y0, y1, z, riga=(0.42, 0.72), pezzo=(0.5, 1.15), spe
                 d = x1
             if d - s > 0.12:
                 giu = can.a_caso(0.0, 0.005)
-                c = tinta_pietra(can, chiara, can.a_caso(0, 0.7)) * can.a_caso(0.82, 1.08)
+                c = tinta_pietra(can, chiara, can.a_caso(0, 0.7)) * can.a_caso(0.70, 1.14)
                 if sporco:
                     c = c * sporco((s + d) / 2, (a + b) / 2)
                 storto = can.caso.uniform(-0.012, 0.012, 4)
 
                 def porta(p, s=s, d=d, a=a, b=b, giu=giu, storto=storto):
                     u, v = p[:, 0] / (d - s), p[:, 1] / (b - a)
-                    x_ = p[:, 0] + s + 0.006 + storto[0] * v + storto[1] * (1 - v)
-                    y_ = p[:, 1] + a + 0.006 + storto[2] * u + storto[3] * (1 - u)
+                    x_ = p[:, 0] + s + 0.009 + storto[0] * v + storto[1] * (1 - v)
+                    y_ = p[:, 1] + a + 0.009 + storto[2] * u + storto[3] * (1 - u)
                     return np.stack([x_, y_, z - giu - spesso + np.minimum(p[:, 2], spesso)], 1)
 
-                blocco(can, "pietra", (d - s - 0.012, b - a - 0.012, spesso), porta, 0.018, passo, 0.001, 0.003, c,
+                blocco(can, "lastra", (d - s - 0.018, b - a - 0.018, spesso), porta, 0.018, passo, 0.001, 0.003, c,
                        senza=((2, 0),), dentro=0.3, muschio=muschio((s + d) / 2, (a + b) / 2) * can.a_caso(0, 1) if muschio else 0)
                 if muschio and can.caso.random() < muschio((s + d) / 2, (a + b) / 2) * 0.7:
                     cuscino(can, (s + can.a_caso(-0.01, 0.01), can.a_caso(a, b), z - 0.012), can.a_caso(0.05, 0.13), lungo_y=can.a_caso(1.2, 2.6))

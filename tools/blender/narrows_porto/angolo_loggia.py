@@ -213,7 +213,7 @@ def terreno(c):
         w = min(c.a_caso(0.9, 1.5), b - x)
         if b - x - w < 0.5:
             w = b - x
-        blocco(c, "pietra", (w - 0.014, 0.69, 0.36), (x + 0.007, -0.07, quota - 0.36 - c.a_caso(0, 0.006)), 0.05, 0.16, 0.005, 0.012,
+        blocco(c, "lastra", (w - 0.014, 0.69, 0.36), (x + 0.007, -0.07, quota - 0.36 - c.a_caso(0, 0.006)), 0.05, 0.16, 0.005, 0.012,
                tinta_pietra(c, 0.98), dentro=0.3, muschio=0.35 * c.a_caso(0, 1))
         x += w
 

@@ -133,6 +133,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Scansioni libere CC0 di Poly Haven rielaborate in `materiali_veri.py`: intonaco a scaglie con rumore e celle, ardesia con licheni, pietra neutralizzata.
 - **Esito:** Più vicine alle tavole delle superfici dipinte di `library3d`; 4K compresse BC7, 167 MB per quattro materiali condivisi da tutto il porto.
 
+### Lastre del selciato e assi del pontile da scansioni, a confronto con le foto
+- **Che cosa fa:** Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi.
+- **Stato:** nel porto di prova. Lastre e fughe sui modelli della banchina; il pontile è pronto ma non montato.
+- **Dove sta:** `tools/blender/narrows_porto/materiali_esterni.py`, `pontile.py`, `lastricato` in `pezzi_veri.py`; scatti con `tools/godot/harbour_floor_shots.tscn`.
+- **Costo:** calcolato in BC7 con mipmap: lastre 48 MB, assi 48 MB, fughe 3 MB. Millisecondi non misurati.
+- **Fonte:** adattata. Scansioni CC0 di Poly Haven, toni presi dalla tavola dei materiali e da foto vere.
+- **Immagine:** [foto vere e gioco a confronto](../../production/qa/evidence/narrows-porto/esterni-selciato-pontile-2026-12-28.jpg)
+- **Problema:** selciato e muri portavano la stessa pietra, e il legno la stessa vena di travi, porte e mobili.
+- **Come funziona:** della roccia si tiene solo il chiaroscuro, ricolorato grigio azzurro con zone calde, grana di minerali, licheni e terra nelle crepe. Le tavole si fanno ritagliando il dentro di ogni asse della scansione, senza i giunti, poi argento lungo la vena, macchie e spacchi. Il pontile ha un'asse per pezzo, con larghezza, storta e tinta sue.
+- **Limiti:** il bagnato (velo lucido e colore scuro) lo dà la mano di pioggia del porto ed è ancora debole rispetto alla foto; la grana a puntini va guardata in movimento; le foto di confronto vengono da un altro luogo e da un'altra luce.
+
 ### Trama vista due volte
 - **Che cosa fa:** Ripete la trama più in piccolo, così la superficie resta nitida da vicino.
 - **Stato:** nel porto di prova. Usata nella casa dei pescatori.
