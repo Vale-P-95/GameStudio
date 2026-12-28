@@ -193,8 +193,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** adattata. Scansioni CC0 di Poly Haven, toni presi dalla tavola dei materiali e da foto vere.
 - **Immagine:** [foto vere e gioco a confronto](../../production/qa/evidence/narrows-porto/esterni-selciato-pontile-2026-12-28.jpg)
 - **Problema:** selciato e muri portavano la stessa pietra, e il legno la stessa vena di travi, porte e mobili.
-- **Come funziona:** della roccia si tiene solo il chiaroscuro, ricolorato grigio azzurro con zone calde, grana di minerali, licheni e terra nelle crepe. Le tavole si fanno ritagliando il dentro di ogni asse della scansione, senza i giunti, poi argento lungo la vena, macchie e spacchi. Il pontile ha un'asse per pezzo, con larghezza, storta e tinta sue.
-- **Limiti:** il bagnato (velo lucido e colore scuro) lo dà la mano di pioggia del porto ed è ancora debole rispetto alla foto; la grana a puntini va guardata in movimento; le foto di confronto vengono da un altro luogo e da un'altra luce.
+- **Come funziona:** della roccia si tiene solo il chiaroscuro, ricolorato grigio caldo come nella tavola 6, con grana di minerali, licheni e terra nelle crepe. Le vene della scansione corrono tutte in diagonale: si girano a chiazze, si smorzano e ogni lastra ha il suo verso e la sua scala. Bordi consumati, fughe di sabbia con terra a chiazze. Le tavole si fanno ritagliando il dentro di ogni asse della scansione, senza i giunti, poi argento lungo la vena, macchie e spacchi. Il pontile ha un'asse per pezzo, con larghezza, storta e tinta sue.
+- **Limiti:** il bagnato (velo scuro, lucido, pozze) lo dà la pioggia del porto (PR 904); con la nuova luce le lastre al sole tendono al crema; la grana a puntini va guardata in movimento; le foto di confronto vengono da un altro luogo e da un'altra luce.
 
 ### Trama vista due volte
 - **Che cosa fa:** Ripete la trama più in piccolo, così la superficie resta nitida da vicino.
