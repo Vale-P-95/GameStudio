@@ -21,6 +21,8 @@ Godot sa rifare. Va data solo se Valerio è d'accordo.
 """
 
 import argparse
+import contextlib
+import ctypes
 import json
 import re
 import shutil
@@ -34,6 +36,7 @@ SPAZIO_MINIMO = 6 * 1024**3
 FREDDA = 55  # °C a cui la scheda è di nuovo a riposo
 PAUSA_MINIMA, PAUSA_MASSIMA = 60, 300  # s fra una misura e l'altra
 IMPORTAZIONE = 3600  # s
+DOPO = 2 * 3600  # s per il comando finale
 GENERATI = (".import", ".uid")
 # L'editor di Godot lo riscrive da sé. Durante il giro git fa finta di niente, senza toccarlo: anche le
 # misure che controllano la copia per conto loro si fermerebbero.
@@ -123,6 +126,20 @@ def scheda():
         return {"driver": driver.strip(), "gradi": int(gradi)}
     except (OSError, subprocess.SubprocessError, ValueError, IndexError):
         return None
+
+
+@contextlib.contextmanager
+def sveglio():
+    """Finché dura il lavoro Windows non sospende il PC e non spegne lo schermo; poi torna com'era."""
+    if sys.platform != "win32":
+        yield
+        return
+    chiede = ctypes.windll.kernel32.SetThreadExecutionState
+    chiede(0x80000003)  # continuo, sistema acceso, schermo acceso
+    try:
+        yield
+    finally:
+        chiede(0x80000000)
 
 
 def altri_godot():
@@ -301,6 +318,7 @@ def main():
     legge.add_argument("--da-capo", action="store_true")
     legge.add_argument("--spazio", action="store_true", help="dice solo quanto spazio serve e quanto se ne può liberare")
     legge.add_argument("--libera-importati", action="store_true", help="toglie le importazioni di versioni che non ci sono più")
+    legge.add_argument("--poi", nargs=argparse.REMAINDER, help="per ultimo: un comando da lanciare a giro finito, a scheda fredda")
     legge.add_argument("--elenco", type=Path, default=QUI / "misure.json")
     dati = legge.parse_args()
     voci = json.loads(dati.elenco.read_text(encoding="utf-8"))
@@ -312,8 +330,14 @@ def main():
     if dati.spazio or dati.libera_importati:
         conto_dello_spazio(voci, dati.copia.resolve(), uscita, dati.libera_importati)
         return 0
-    bene = giro(voci, dati.copia.resolve(), dati.godot, uscita, dati.da_capo)
-    print(f"Riepilogo: {uscita / 'riepilogo.md'}")
+    with sveglio():
+        bene = giro(voci, dati.copia.resolve(), dati.godot, uscita, dati.da_capo)
+        print(f"Riepilogo: {uscita / 'riepilogo.md'}", flush=True)
+        if dati.poi:
+            raffredda()
+            fine = lancia(dati.poi, uscita, uscita / "poi.log", DOPO)
+            print(f"Comando finale: {'riuscito' if fine == 0 else fine}, vedi {uscita / 'poi.log'}")
+            bene = bene and fine == 0
     return 0 if bene else 1
 
 
