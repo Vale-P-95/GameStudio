@@ -100,7 +100,8 @@ func _ready() -> void:
 		_light.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 	_light.shadow_bias = 0.03
 	_light.light_specular = 0.08
-	_light.distance_fade_enabled = true
+	# Without shadows it takes no place among them, and the fire of the tower is seen from afar.
+	_light.distance_fade_enabled = casts_shadows
 	_light.distance_fade_begin = LAMP_FADE
 	_light.distance_fade_shadow = LAMP_FADE
 	_light.distance_fade_length = FADE_LENGTH
