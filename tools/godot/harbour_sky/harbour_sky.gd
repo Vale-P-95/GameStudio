@@ -28,6 +28,8 @@ const PLACES: Dictionary[String, Array] = {
 	"sole": [Vector3(6.0, 6.2, -7.0), Vector3(-9.0, 7.4, -22.0), 70.0],
 	"stanza": [Vector3(16.6, 12.5, -32.0), Vector3(16.0, 11.7, -26.2), 70.0],
 	"wren": [Vector3(24.0, 5.1, -6.2), Vector3(21.2, 4.6, -7.9), 48.0],
+	"selciato": [Vector3(12.0, 5.2, -1.2), Vector3(16.5, 3.5, -5.5), 62.0],
+	"selciato_vicino": [Vector3(14.0, 4.55, -3.4), Vector3(15.3, 3.5, -4.9), 52.0],
 	"pietra": [Vector3(24.6, 5.0, -5.4), Vector3(18.0, 3.6, -12.6), 55.0],
 }
 ## Seconds the clouds and the sea run before the first picture.
