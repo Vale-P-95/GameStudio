@@ -208,7 +208,7 @@ static func table(rows: Array[Dictionary]) -> String:
 			return left < float(voices[b]["gpu"]) / int(voices[b]["volte"])
 	)
 	var lines: Array[String] = [
-		"| Voce | GPU ms | Risparmio ms | Fotogramma medio | Peggiore | Triangoli (M) | Memoria MB | 3D disegnato |",
+		"| Voce | GPU ms | Risparmio ms | Medio | Peggiore | Triangoli (M) | Memoria MB | 3D disegnato |",
 		"|---|---|---|---|---|---|---|---|",
 	]
 	for title: String in names:
