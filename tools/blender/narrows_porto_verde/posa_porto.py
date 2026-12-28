@@ -21,6 +21,7 @@ from mathutils.bvhtree import BVHTree
 QUI = Path(__file__).parent
 sys.path[:0] = [str(QUI), str(QUI.parent / "narrows_porto")]
 import pezzi_veri as pv  # noqa: E402
+import rupe_strati as st  # noqa: E402
 from pianta import MINIMO, PERCORSI  # noqa: E402
 
 PORTO, MODELLI, USCITA, POSE = json.loads(Path(sys.argv[1]).read_text()), *map(Path, sys.argv[2:5])
@@ -143,60 +144,12 @@ rocce, massi, piante, pini, fiori = Posa(), Posa(), Posa(), Posa(), Posa()
 ROCCE = carica("rocce_rupe.glb")
 ANGOLO = carica("angolo_marea.glb")
 
-# ------------------------------------------------------------------ le pareti: pezzi scansionati sopra una rupe di fondo
-# da, a (x, z), normale verso chi guarda, quota al piede e in cima, scala, quanto la cima viene avanti (gradi), sporgenza a mezza altezza
-PARETI = {
-    "est_bassa": ((40.6, -2.0), (61.0, -2.0), (0, 1), -0.4, 13.0, 1.12, 12, 0.1),
-    "est_fianco": ((40.0, -17.0), (40.0, -3.0), (-1, 0), 3.0, 13.0, 1.0, 10, -0.9),
-    "est_media": ((39.0, -18.2), (61.0, -18.2), (0, 1), 12.4, 19.0, 1.12, 10, 0.2),
-    "dietro_rimessa": ((30.0, -18.7), (40.0, -18.7), (0, 1), 10.4, 19.0, 1.05, 16, -0.4),
-    "est_scala": ((30.3, -36.4), (30.3, -22.0), (-1, 0), 11.6, 19.0, 1.0, 20, -0.4),
-    "est_alta": ((31.0, -56.0), (61.0, -56.0), (0, 1), 20.4, 34.0, 1.1, 14, -2.4),
-    "dietro_angolo": ((27.0, -66.0), (27.0, -59.5), (-1, 0), 20.4, 34.0, 1.0, 18, -0.4),
-    "dietro": ((1.0, -66.0), (28.0, -66.0), (0, 1), 20.4, 34.0, 1.15, 12, 0.0),
-    "locanda": ((1.6, -49.0), (26.4, -49.0), (0, 1), 16.8, 22.9, 1.12, 20, 0.5),
-    "locanda_mare": ((1.0, -65.5), (1.0, -49.5), (-1, 0), -1.4, 22.6, 1.35, 22, 0.4),
-    "veleria_mare": ((5.0, -48.5), (5.0, -36.5), (-1, 0), -1.4, 16.9, 1.25, 22, 0.3),
-    "arco_mare": ((-32.4, -45.0), (-24.4, -45.0), (0, 1), -1.4, 12.0, 1.0, 22, 0.2),
-    "arco_porto": ((-8.0, -61.5), (-8.0, -45.5), (1, 0), -1.4, 13.6, 1.15, 22, 0.2),
-}
-ALTA = {"rupe_a": 6.9, "rupe_b": 4.8}
-SOTTO_UN_PIANO = ("locanda", "locanda_mare", "veleria_mare")  # sopra si cammina: la roccia non esce
-MEZZO = {"rupe_a": 0.5, "rupe_b": 0.2}  # dove sta la faccia, a meta' altezza, rispetto all'origine
-for nome, (da, a, n, y0, y1, s, alza, sporge) in PARETI.items():
-    da, a, n = np.array(da), np.array(a), np.array(n, float)
-    lungo = np.linalg.norm(a - da)
-    d = (a - da) / lungo
-    gira = math.atan2(n[0], n[1])
-    righe = max(1, math.ceil((y1 - y0 - 5.5 * s) / (3.9 * s)) + 1)  # ogni fila nasce dietro la cima di quella sotto
-    for r in range(righe):
-        y = y0 + r * ((y1 - y0) - 5.5 * s) / max(righe - 1, 1)
-        t = 0.0
-        prossimo = "rupe_a" if (r + len(nome)) % 2 and lungo > 15 else "rupe_b"
-        while t < lungo - 1.0:
-            mezza = (8.2 if prossimo == "rupe_a" else 3.7) * s
-            if prossimo == "rupe_a" and t + 2 * mezza > lungo + 4:
-                prossimo, mezza = "rupe_b", 3.7 * s
-            c = min(t + mezza * 0.92, lungo - mezza * 0.55)
-            k = s * caso.uniform(0.94, 1.1)
-            avanti = sporge + MEZZO[prossimo] * k + caso.uniform(-0.2, 0.2) - 0.75 * r
-            p = da + d * c + n * avanti
-            piede = y + caso.uniform(-0.3, 0.1)
-            if nome in SOTTO_UN_PIANO:
-                piede = min(piede, y1 - ALTA[prossimo] * k)
-            rocce.metti(prossimo, p[0], piede, p[1], gira + caso.normal(0, 0.07), k, math.radians(alza + caso.uniform(-3, 3)))
-            t = c + mezza * 0.80
-            prossimo = "rupe_b" if prossimo == "rupe_a" or caso.random() < 0.45 or lungo < 15 else "rupe_a"
-for y, k, rientra in ((-0.6, 1.15, 0.0), (3.4, 1.1, 0.35), (7.6, 1.1, 0.7)):  # lo spigolo accanto alla rimessa, dove due pareti mostrano il fianco
-    rocce.metti("rupe_b", 39.9 + rientra, y, -1.9 - rientra, math.radians(-45), k, math.radians(9))
-for gradi, k in ((-100, 1.12), (-35, 1.18), (28, 1.12), (170, 1.05)):  # lo sperone della torre: quattro blocchi attorno
-    a = math.radians(gradi)
-    rocce.metti("rupe_b", -4.5 + math.sin(a) * 3.9, -0.6, -4.0 + math.cos(a) * 3.9, a, k, math.radians(14))
-
-# ------------------------------------------------------------------ rupe di fondo: i blocchi grigi, scolpiti a strati
+# ------------------------------------------------------------------ le rupi: i blocchi grigi, scolpiti a strati inclinati
 ROCCIA = {"est": ("rupe est bassa", "rupe est media", "rupe est alta", "Uscita a piedi"), "nord": ("rupe dietro", "Piano della locanda"),
           "veleria": ("Piano della veleria",), "arco": ("arco",), "sperone": ("sperone",)}
-RITIRO = 1.1
+# passo della pelle (m), triangoli, quanto sporge e quanto rientra al massimo, larghezza della spalla in cima, che cosa non si vede da nessun luogo raggiungibile
+SCULTURA = {"est": (0.17, 130000, 0.6, 3.6, 3.6, lambda c: (c[:, 2] < -66) | (c[:, 1] < -1.45)), "nord": (0.20, 45000, 0.45, 3.0, 3.0, lambda c: (c[:, 2] < -70) | (c[:, 0] > 27) & (c[:, 1] < 22)),
+            "veleria": (0.18, 26000, 0.4, 1.6, 1.6, lambda c: c[:, 2] < -48.6), "arco": (0.17, 60000, 0.6, 1.5, 1.5, lambda c: c[:, 1] < -9), "sperone": (0.14, 16000, 0.35, 1.5, 1.5, lambda c: c[:, 1] < -9)}
 
 
 def blocchi(nomi):
@@ -226,45 +179,38 @@ def blocchi(nomi):
 
 FONDI = {}
 for gruppo, nomi in ROCCIA.items():
-    o = bpy.data.objects.new("t", blocchi(nomi)); S.collection.objects.link(o)
-    r = o.modifiers.new("r", "REMESH"); r.mode, r.voxel_size = "VOXEL", 0.34 if gruppo in ("arco", "sperone") else 0.5
-    me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    bpy.data.objects.remove(o)
-    v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3)
-    n = np.array([q.normal for q in me.vertices])
-    p, n = np.c_[v[:, 0], v[:, 2], -v[:, 1]], np.c_[n[:, 0], n[:, 2], -n[:, 1]]
-    # strati inclinati: una faccia ripida e una cengia; giunti verticali che spezzano i banchi
-    u = p[:, 1] + 0.16 * p[:, 0] - 0.10 * p[:, 2] + 0.9 * frattale(p, 0.10, 3, 3)
-    k = u / 1.9 + 0.35 * rumore(p, 0.35, 9)
-    banco = (k % 1.0)
-    dente = (sfuma(banco, 0.0, 0.18) - banco) * 0.95
-    taglio = np.abs(frattale(p * (1, 0.25, 1), 0.33, 21, 2))
-    fuori = 0.70 * dente + 0.75 * frattale(p, 0.16, 31, 4) - 0.55 * np.exp(-(taglio / 0.07) ** 2) + 0.10 * frattale(p, 1.1, 41, 2)
-    lato = sfuma(1 - np.abs(n[:, 1]), 0.25, 0.8)
-    q = p + n * (np.clip(fuori - 0.25, -1.3, 0.55) * lato * (1.0 if gruppo != "sperone" else 0.7))[:, None]
+    passo, quanti, sporge, indietro, larga, nascosto = SCULTURA[gruppo]
+    me = st.rimaglia(blocchi(nomi), passo)
+    st.togli(me, lambda c: nascosto(c) & (c[:, 2] < -30))
+    p, n = st.leggi(me)
+    forma, fuori, _ = st.rilievo(p, n, rumore, frattale)
+    lato = sfuma(1 - np.maximum(n[:, 1], 0), 0.25, 0.8)
+    piatta = n * np.where(n[:, 1:2] < -0.3, 1, (1, 0, 1))  # la roccia esce in orizzontale: le cenge restano piane
+    piatta /= np.maximum(np.linalg.norm(piatta, axis=1), 0.2)[:, None]
+    via = np.minimum.reduce([distanza(p[:, [0, 2]], linea) - mezza for mezza, linea in STRADE.values()])
+    libera = sfuma(via, 0.4, 4.0)  # sotto un percorso la roccia resta a reggerlo: solo blocchi, niente cenge
+    pende = 0.09 * np.clip(p[:, 1] - 1.0, 0, 18) if gruppo in ("est", "nord") else 0  # una parete non sta mai a piombo
+    spinta, giu = st.spalla(p, n, piatta * (np.clip(fuori - 0.3 + (forma - 0.3 - pende) * libera, -0.7 - (indietro - 0.7) * libera, sporge) * lato)[:, None], rumore, larga)
+    giu *= sfuma(via, 0.3, 2.5)
+    q = p + spinta
+    q[:, 1] -= giu
     q[:, 1] -= (0.22 + 0.1 * np.abs(rumore(p, 0.4, 5))) * sfuma(n[:, 1], 0.3, 0.8)  # le cime stanno sotto i prati
-    for nome, (da, a, nn, y0, y1, _, _, sporge) in PARETI.items():  # dietro i pezzi scansionati la rupe si ritira
-        da, a, nn = np.array(da), np.array(a), np.array(nn, float)
-        d = (a - da) / np.linalg.norm(a - da)
-        w = q[:, [0, 2]] - da
-        lungo, dietro = w @ d, -(w @ nn)
-        dentro = sfuma(lungo, -1.0, 1.0) * sfuma(np.linalg.norm(a - da) - lungo, -1.0, 1.0) * sfuma(p[:, 1], y0 - 1.5, y0 + 0.5) * (p[:, 1] < y1 + 1) * (dietro > -1.2) * (1 - sfuma(dietro, 0.5, 5.0))
-        q[:, [0, 2]] -= nn * (dentro * (RITIRO + max(-sporge, 0)) * (0.4 + 0.9 * np.clip((p[:, 1] - y0) / (y1 - y0), 0, 1)))[:, None]
     me.vertices.foreach_set("co", B(q).ravel())
     if gruppo == "veleria":  # la casa dei pescatori entra nella rupe: li' non c'e' roccia
-        bm = bmesh.new(); bm.from_mesh(me)
-        bmesh.ops.delete(bm, geom=[f for f in bm.faces if 13.2 < (c := f.calc_center_median()).x < 21.4 and c.y < 35.0 and 10.0 < c.z < 14.8], context="FACES")
-        bm.to_mesh(me); bm.free()
-    o = bpy.data.objects.new("t", me); S.collection.objects.link(o)
-    d = o.modifiers.new("d", "DECIMATE"); d.ratio = min(1, {"est": 26000, "nord": 18000, "veleria": 9000, "arco": 30000, "sperone": 6000}[gruppo] / max(len(me.polygons) * 2, 1))
-    me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    bpy.data.objects.remove(o)
-    v = np.array([a.co for a in me.vertices]); p = np.c_[v[:, 0], v[:, 2], -v[:, 1]]
-    f = [list(q.vertices) for q in me.polygons]
-    tono = np.clip(0.78 + 0.22 * frattale(p, 0.22, 51, 3), 0.45, 1.0)
+        st.togli(me, lambda c: (c[:, 0] > 13.2) & (c[:, 0] < 21.4) & (c[:, 2] > -35.0) & (c[:, 1] > 10.0) & (c[:, 1] < 14.8))
+    st.togli(me, nascosto)
+    me = st.riduci(me, quanti)
+    p, n = st.leggi(me)
+    _, _, fessura = st.rilievo(p, n, rumore, frattale)
+    tono = np.clip(0.80 + 0.20 * frattale(p, 0.22, 51, 3), 0.5, 1.0) * (1 - 0.35 * fessura)
     caldo = 0.5 + 0.5 * rumore(p, 0.13, 61)
-    FONDI[gruppo] = maglia(f"fondo_{gruppo}", p, f, "rupe_fondo", np.c_[tono, tono * (0.93 + 0.03 * caldo), tono * (0.84 + 0.08 * caldo), np.ones(len(p))])
-    print("fondo", gruppo, len(f), flush=True)
+    me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.c_[tono, tono * (0.95 + 0.03 * caldo), tono * (0.88 + 0.08 * caldo), np.ones(len(p))].astype(np.float32).ravel())
+    FONDI[gruppo] = []
+    for m in st.spezza(me, f"rupe_{gruppo}", 14.0):
+        m.materials.append(mat("rupe_fondo"))
+        o = bpy.data.objects.new(m.name, m); S.collection.objects.link(o)
+        FONDI[gruppo].append(o)
+    print("rupe", gruppo, len(me.polygons), len(FONDI[gruppo]), flush=True)
 
 
 def albero(oggetti, mondo=None):
@@ -278,7 +224,7 @@ def albero(oggetti, mondo=None):
     return BVHTree.FromPolygons(v, f)
 
 
-ROCCIA_VERA = albero([(ROCCE[f"{k}_l1"], m) for k, m in zip(rocce.che, rocce.dove)] + [(o.data, None) for o in FONDI.values()])
+ROCCIA_VERA = albero([(ROCCE[f"{k}_l1"], m) for k, m in zip(rocce.che, rocce.dove)] + [(o.data, None) for fila in FONDI.values() for o in fila])
 
 
 def sotto(x, z, da=60.0, giu=80.0, dove=ROCCIA_VERA):
@@ -553,7 +499,7 @@ for x, z in cerca:
 print("sulle cenge", messe, flush=True)
 
 # ------------------------------------------------------------------ nessun percorso occupato
-tutto = albero([(ROCCE[f"{k}_l1"], m) for k, m in zip(rocce.che, rocce.dove)] + [(MASSO[f"{k}_l1"], m) for k, m in zip(massi.che, massi.dove)] + [(o.data, None) for o in FONDI.values()])
+tutto = albero([(ROCCE[f"{k}_l1"], m) for k, m in zip(rocce.che, rocce.dove)] + [(MASSO[f"{k}_l1"], m) for k, m in zip(massi.che, massi.dove)] + [(o.data, None) for fila in FONDI.values() for o in fila])
 QUOTE = {n: (r["punti"][0][1], r["arrivo"]) for n, r in PORTO["percorsi"].items()}
 occupati_ = {}
 for nome, (mezza, linea) in STRADE.items():

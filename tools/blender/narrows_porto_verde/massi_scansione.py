@@ -1,4 +1,4 @@
-"""Massi, rupe e scoglio veri, scansionati (Poly Haven, CC0) portati al colore della pietra del porto.
+"""Massi e scoglio veri, scansionati (Poly Haven, CC0) portati al colore della pietra del porto.
 
     python3 -I massi_scansione.py CARTELLA_SCANSIONI CARTELLA_USCITA [PIETRA ...]
 
@@ -13,7 +13,7 @@ from scipy.ndimage import gaussian_filter
 
 DA, A = Path(sys.argv[1]), Path(sys.argv[2])
 PIETRE = {"masso_a": ("namaqualand_boulder_04", 2048), "masso_b": ("namaqualand_boulder_05", 2048), "masso_c": ("namaqualand_boulder_06", 2048),
-          "rupe_a": ("namaqualand_cliff_02", 4096), "rupe_b": ("namaqualand_cliff_01", 2048), "affiora": ("coast_rocks_05", 2048)}
+          "affiora": ("coast_rocks_05", 2048)}
 
 
 def apri(nome, che, lato):

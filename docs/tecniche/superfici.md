@@ -14,33 +14,47 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `design/levels/cedar-deep/gen_hollow.py` è l'esempio; le terre che non chiedono queste voci escono identiche.
 - **Limiti:** il buio del fondo è dipinto nei vertici, non segue la luce.
 
-### Rupe da scansioni portate al colore del porto
-- **Che cosa fa:** Porta scansioni di rupi vere al colore del porto e le riveste con la stessa marea degli scogli.
+### Scogli e pietrame da scansioni portati al colore del porto
+- **Che cosa fa:** Porta scansioni di scogli veri al colore del porto e li riveste con la stessa marea degli scogli.
 - **Stato:** nel porto di prova. Posa intera del 28/12.
 - **Dove sta:** `tools/blender/narrows_porto_verde/{massi_scansione,rocce_rupe}.py`. PR 899.
-- **Costo:** Memoria 64 MB in BC7 per i tre pezzi, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
+- **Costo:** Memoria 11 MB in BC7 per il lastrone, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
 - **Fonte:** adattata, da scansioni CC0 di Poly Haven.
-- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-verde-2026-12-28.jpg)
-- **Problema:** una parete di roccia a strati modellata a mano sembra finta, e una scansione africana arancione non sta accanto alla banchina.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-fedelta-2026-12-28.jpg)
+- **Problema:** uno scoglio modellato a mano sembra finto, e una scansione africana arancione non sta accanto alla banchina.
 - **Come funziona:** lo stesso script dei massi toglie il colore e tiene luce e rilievo su un grigio caldo; lo shader dei massi aggiunge la grana della pietra e la linea di marea. La scansione si riduce a tre livelli. I ciottoli cadono uno a uno su una mappa di altezze, i grossi per primi.
 - **Come si usa:** [come si rifà](../../assets/art/environments/narrows_riva/README.md); pezzi e posizioni in una lista `ShorePlanting`.
-- **Misurato:** rupe grande 42.000, 12.000 e 3.200 triangoli. Texture 64 MB in BC7 per i tre pezzi, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
-- **Limiti:** i pezzi sono gusci: i bordi si prolungano di 2,2 m dentro la collina, e lì portano la pietra della rupe di fondo, perché la scansione si stirerebbe in strisce.
-- **Provato e scartato:** scoglio con la sua sabbia scansionata attorno (macchie grigie sulla sabbia vera: si taglia), lastrone posato sulla sabbia (pareva appoggiato lì: ora affonda del 42% e porta con sé un colletto di sabbia con mucchio, solco e base bagnata), fascia nera con orlo netto (a pixel da lontano: ora sfuma e la muovono le fessure della scansione), ciottoli appoggiati sempre sul più alto (ometti di sassi), ciottoli in chiazze ovali (toppe tutte uguali: ora fasce irregolari al piede della rupe, con gruppi, vuoti e pietre mezze sepolte).
+- **Misurato:** lastrone 15.000, 4.200 e 1.100 triangoli. Texture 11 MB in BC7, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
+- **Limiti:** va bene per pezzi isolati, non per una parete: vedi la rupe a strati qui sotto.
+- **Provato e scartato:** pezzi di rupe scansionati messi in fila sulle pareti (142 pezzi: ognuno ha i suoi strati e la sua ombra, e da lontano la parete è un mucchio di massi tondi; costavano 54 MB in più. Sostituiti dalla rupe a strati), scoglio con la sua sabbia scansionata attorno (macchie grigie sulla sabbia vera: si taglia), lastrone posato sulla sabbia (pareva appoggiato lì: ora affonda del 42% e porta con sé un colletto di sabbia con mucchio, solco e base bagnata), fascia nera con orlo netto (a pixel da lontano: ora sfuma e la muovono le fessure della scansione), ciottoli appoggiati sempre sul più alto (ometti di sassi), ciottoli in chiazze ovali (toppe tutte uguali: ora fasce irregolari al piede della rupe, con gruppi, vuoti e pietre mezze sepolte).
+
+### Rupe a strati in un pezzo solo
+- **Che cosa fa:** Trasforma i blocchi grigi di una rupe in una parete unica, con strati inclinati, fratture e cenge che continuano da un capo all'altro.
+- **Stato:** nel porto di prova. Posa del 28/12.
+- **Dove sta:** `tools/blender/narrows_porto_verde/rupe_strati.py`, chiamato da `posa_porto.py`; `masso_marea.gdshader` con `rupe_fondo.tres`. PR 899.
+- **Costo:** Memoria 11 MB in BC7, 54 in meno dei pezzi scansionati che sostituisce. Millisecondi sul PC non misurati.
+- **Fonte:** inventata, con una scansione CC0 di Poly Haven ([cliff_side](https://polyhaven.com/a/cliff_side)) per la grana.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-fedelta-2026-12-28.jpg)
+- **Problema:** una parete fatta di pezzi accostati si legge come un mucchio di massi: gli strati si interrompono a ogni pezzo.
+- **Come funziona:** i blocchi grigi si fondono in un volume solo. Ogni punto si sposta secondo la sua quota nel mondo, misurata lungo un piano inclinato: banchi di spessore diverso, fessure verticali condivise, gradini ogni 3-6 m. Così strati e fratture passano da una parete all'altra senza cuciture. La cima si arrotonda e si rompe. La grana della scansione si stende dai tre lati con la stessa inclinazione. La maglia si riduce e si divide in tratti da 14 m, che Godot scarta e alleggerisce da solo. Le piante crescono sui gradini; vicino ai percorsi restano solo rilievi piccoli.
+- **Come si usa:** [come si rifà](../../assets/art/environments/narrows_riva/README.md); inclinazione, banchi e gradini sono costanti in cima allo script.
+- **Misurato:** cinque rupi, 227.000 poligoni al livello più vicino. Vista della spiaggia da 6,7 a 5,1 milioni di triangoli disegnati, a 1280×720 nel cloud.
+- **Limiti:** una sola direzione degli strati per tutto il porto. Strapiombi più profondi di circa mezzo metro vanno messi nel modello grigio.
+- **Provato e scartato:** strati tutti dello stesso spessore (muro di mattoni), rilievo tagliato vicino ai percorsi (pareti lisce: ora forme grandi smorzate e blocchi piccoli interi), cima piatta del blocco grigio (da lontano era una scatola).
 
 ### Rive e rupi posate sul modello grigio
 - **Che cosa fa:** Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi.
 - **Stato:** nel porto di prova. Posa intera del 28/12.
 - **Dove sta:** `tools/blender/narrows_porto_verde/posa_porto.py`, `src/levels/narrows_porto/riva/harbour_shore.{gd,tscn}`. PR 899.
-- **Costo:** Memoria delle texture da 194 a 226 MB, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
+- **Costo:** Memoria delle texture da 194 a 172 MB, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
 - **Fonte:** inventata.
-- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-verde-2026-12-28.jpg)
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-fedelta-2026-12-28.jpg)
 - **Problema:** rivestire decine di metri di rupi e una spiaggia senza spostare di un centimetro le misure già collaudate a piedi, e senza che un masso finisca su un percorso.
-- **Come funziona:** uno script legge le misure del porto in grigio. I blocchi di roccia diventano una maglia fine, scolpita a strati e fessure e poi ridotta: è la rupe di fondo, con una scansione di parete stesa dai tre lati. Davanti, sulle pareti che si vedono da vicino, si posano i pezzi scansionati in file che nascono ognuna dietro la cima di quella sotto. Dove passa il giocatore la terra è battuta e piatta, altrove ha gobbe. Le piante si posano lanciando raggi dall'alto: solo dove c'è terra, non dove esce la roccia, e sulle cenge larghe. Alla fine ogni percorso viene misurato: se una roccia ne occupa uno, lo script si ferma. Nel gioco `HarbourShore` toglie i pezzi grigi che sostituisce e dà collisione vera a spiaggia, promontorio, massi e tronchi raggiungibili.
+- **Come funziona:** uno script legge le misure del porto in grigio. I blocchi di roccia diventano la [rupe a strati](#rupe-a-strati-in-un-pezzo-solo); pietre sciolte solo al piede. Dove passa il giocatore la terra è battuta e piatta, altrove ha gobbe. Le piante si posano lanciando raggi dall'alto: solo dove c'è terra, non dove esce la roccia, e sulle cenge larghe. Alla fine ogni percorso viene misurato: se una roccia ne occupa uno, lo script si ferma. Nel gioco `HarbourShore` toglie i pezzi grigi che sostituisce e dà collisione vera a spiaggia, promontorio, massi e tronchi raggiungibili.
 - **Come si usa:** [come si rifà](../../assets/art/environments/narrows_riva/README.md).
-- **Misurato:** posa intera in 20 secondi; 142 rocce, 31 massi, 7.500 piante e 12 pini. Texture da 194 a 226 MB, calcolati dalle dimensioni. Ombre dei pezzi pesanti gettate dal secondo livello: vista della rupe est da 9,0 a 7,4 milioni di triangoli, stessa immagine a occhio (cloud, 960×540).
-- **Limiti:** le pareti sul mare lontane dai percorsi hanno solo la rupe di fondo. I piani della locanda e della veleria hanno erba e terra provvisorie, finché non si pavimentano.
-- **Provato e scartato:** file di pezzi una sopra l'altra a piombo (sotto restava un vuoto scuro: ora ogni fila arretra e parte più in basso); arco tutto coperto di pezzi scansionati (un mucchio di massi: ora solo ai piedi); rupe di fondo con lo scoglio basso della riva (liscia e marrone: ora una parete fessurata); prato steso fino all'orlo del rettangolo (lembi d'erba sospesi: ora finisce dove finisce la roccia); orlo frastagliato delle scansioni prolungato com'è (il fianco diventava una tenda a strisce: ora l'orlo si distende a ogni passo e ha lo spigolo vivo, e gli spigoli della rupe portano pezzi messi in diagonale); spiaggia con la sola sabbia scansionata (liscia e uguale da lontano: ora increspature del vento a chiazze, gusci sparsi e sabbia asciutta più chiara).
+- **Misurato:** posa intera in 20 secondi; 45 rocce, 31 massi, 6.000 piante e 13 pini. Texture da 194 a 172 MB, calcolati dalle dimensioni. Ombre dei pezzi pesanti gettate dal secondo livello: vista della rupe est da 9,0 a 7,4 milioni di triangoli, stessa immagine a occhio (cloud, 960×540).
+- **Limiti:** I piani della locanda e della veleria hanno erba e terra provvisorie, finché non si pavimentano.
+- **Provato e scartato:** muro della banchina nuovo sopra quello vecchio della loggia (due facce nello stesso punto: la vecchia usciva a macchie chiare dagli orli netti, e sembrava un difetto della fascia di marea; ora il vecchio non si costruisce più, 47.000 triangoli in meno), file di pezzi una sopra l'altra a piombo (sotto restava un vuoto scuro: ora ogni fila arretra e parte più in basso); arco tutto coperto di pezzi scansionati (un mucchio di massi: ora solo ai piedi); rupe di fondo con lo scoglio basso della riva (liscia e marrone: ora una parete fessurata); prato steso fino all'orlo del rettangolo (lembi d'erba sospesi: ora finisce dove finisce la roccia); orlo frastagliato delle scansioni prolungato com'è (il fianco diventava una tenda a strisce: ora l'orlo si distende a ogni passo e ha lo spigolo vivo, e gli spigoli della rupe portano pezzi messi in diagonale); spiaggia con la sola sabbia scansionata (liscia e uguale da lontano: ora increspature del vento a chiazze, gusci sparsi e sabbia asciutta più chiara).
 
 ### Suoli cuciti dalle tavole approvate
 - **Che cosa fa:** Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili.

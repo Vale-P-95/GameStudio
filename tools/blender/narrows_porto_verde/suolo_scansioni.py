@@ -7,8 +7,8 @@ from pathlib import Path
 from PIL import Image, ImageEnhance, ImageStat
 
 LATO = 2048
-SUPERFICI = {"sabbia": "damp_beach_sand", "ghiaia": "low_tide_rocks", "scoglio": "seaside_rock", "prato": "withered_grass", "sentiero": "rocky_trail", "fondo": "marble_cliff_06"}
-TONI = {"fondo": (0.30, (118, 111, 103))}  # quanta tinta resta e il grigio medio della rupe scansionata, sRGB
+SUPERFICI = {"sabbia": "damp_beach_sand", "ghiaia": "low_tide_rocks", "scoglio": "seaside_rock", "prato": "withered_grass", "sentiero": "rocky_trail", "fondo": "cliff_side"}
+TONI = {"fondo": (0.16, (118, 111, 103))}  # quanta tinta resta e il grigio medio della rupe scansionata, sRGB
 
 
 def apri(percorso, modo):

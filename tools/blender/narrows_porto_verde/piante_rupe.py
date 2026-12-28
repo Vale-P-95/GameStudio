@@ -167,27 +167,27 @@ def pino(nome, seme, alto, pende, chioma, rado=0.66, larga=1.0):
     ciuffi = []
 
     def ramo(p, d, l, grosso_r, livello, vento):
-        passi = 6 if livello == 0 else 3
-        assi = curva(p, d, l, passi, SU * (0.55 if livello == 0 else 0.75), r, 0.34, LIBERA)
+        passi = 6 if livello == 0 else 2
+        assi = curva(p, d, l, passi, SU * (0.22 if livello == 0 else 0.55), r, 0.34, LIBERA)
         punti = [a[0] for a in assi]
         rag = [max(grosso_r * (1 - 0.82 * i / passi), 0.006) for i in range(passi + 1)]
         for k in range(3 if livello == 0 else 2):
             idx = (list(range(passi + 1)), list(range(0, passi, 2)) + [passi], [0, passi])[k]
-            P.tubo(k, [punti[i] for i in idx], [rag[i] for i in idx], ((7, 5, 3) if livello == 0 else (4, 3))[k], vento, 1, 0.8)
+            P.tubo(k, [punti[i] for i in idx], [rag[i] for i in idx], ((6, 4, 3) if livello == 0 else (3, 3))[k], vento, 1, 0.8)
         fine = (assi[-1][0] - assi[-2][0]).normalized()
         if livello == 0:
-            figli = max(int(l * 4.6), 3)
+            figli = max(int(l * 6.5), 4)
             for j in range(figli):
-                t = 0.46 + 0.54 * (j + r.uniform(0.2, 0.8)) / figli
+                t = 0.34 + 0.66 * (j + r.uniform(0.2, 0.8)) / figli
                 i = min(int(t * passi), passi - 1)
                 q = punti[i].lerp(punti[i + 1], t * passi - i)
                 asse = (punti[i + 1] - punti[i]).normalized()
                 lato = asse.cross(SU).normalized() * (1 if j % 2 else -1)
-                ramo(q, asse * 0.75 + lato * r.uniform(0.5, 0.95) + SU * r.uniform(0.0, 0.45), l * r.uniform(0.26, 0.42) * (1.15 - 0.45 * t), grosso_r * 0.42, 1, (vento[1] * 0.6, vento[1]))
+                ramo(q, asse * 0.75 + lato * r.uniform(0.55, 1.05) + SU * r.uniform(-0.05, 0.30), l * r.uniform(0.28, 0.46) * (1.15 - 0.45 * t), grosso_r * 0.42, 1, (vento[1] * 0.6, vento[1]))
         else:
-            for t in (0.52, 0.80):
+            for t in (0.36, 0.62, 0.84):
                 i = min(int(t * passi), passi - 1)
-                ciuffi.append((punti[i], (fine + a_caso(r) * 0.75 + SU * 0.25).normalized(), vento[1]))
+                ciuffi.append((punti[i].lerp(punti[i + 1], t * passi - i), (fine + a_caso(r) * 0.75 + SU * 0.25).normalized(), vento[1]))
         ciuffi.append((punti[-1] - fine * 0.05, (fine + SU * 0.2).normalized(), vento[1]))
 
     palchi = int((1 - chioma) * alto / rado)
@@ -200,7 +200,7 @@ def pino(nome, seme, alto, pende, chioma, rado=0.66, larga=1.0):
         for j in range(int(r.integers(2, 5))):
             a = w * 2.1 + j * 6.283 / 4.5 + r.normal(0, 0.3)
             p, rr = punto(t)
-            ramo(p, giro(a, 0.05 + 0.75 * u + r.normal(0, 0.12)), l * r.uniform(0.70, 1.12), rr * r.uniform(0.32, 0.48), 0, (0.2, 0.7))
+            ramo(p, giro(a, -0.02 + 0.55 * u ** 1.6 + r.normal(0, 0.10)), l * r.uniform(0.70, 1.12), rr * r.uniform(0.32, 0.48), 0, (0.2, 0.7))
     ciuffi.append((tronco[-1] - SU * 0.1, SU, 0.8))
     for j in range(9):  # rami secchi spezzati sotto la chioma
         p, rr = punto(chioma * r.uniform(0.45, 0.98))
@@ -213,13 +213,13 @@ def pino(nome, seme, alto, pende, chioma, rado=0.66, larga=1.0):
         su = 0.5 + 0.5 * max(min((p.z - centro.z) / (alto * 0.3) + 0.4, 1), -1)
         luce = (0.25 + 0.30 * fondo, 0.42 + 0.33 * fondo + 0.25 * su)
         tono, eta = r.uniform(1.35, 2.0), (r.uniform(0.5, 0.9) if r.random() < 0.03 else r.uniform(0, 0.10))
-        l, s = r.uniform(0.36, 0.52), int(r.integers(1 << 30))
+        l, s = r.uniform(0.42, 0.62), int(r.integers(1 << 30))
         for k in range(3):
-            if k == 2 and i % 3:
+            if (k == 1 and i % 4 == 0) or (k == 2 and i % 4):
                 continue
-            g = l * (1, 1.12, 1.7)[k]
-            assi = curva(p - d * g * 0.12, d, g, (2, 1, 1)[k], SU * 0.2, np.random.default_rng(s), 0.1, LIBERA)
-            incrocio(P, k, assi, g, "aghi_" + "ab"[i % 2] if k == 0 else "aghi_lontani", tono, eta, (v * 0.8, v), luce, (3, 2, 2)[k], centro - SU * alto * 0.12)
+            g = l * (1, 1.2, 2.0)[k]
+            assi = curva(p - d * g * 0.12, d, g, 2 if k == 0 and i % 3 == 0 else 1, SU * 0.2, np.random.default_rng(s), 0.1, LIBERA)
+            incrocio(P, k, assi, g, "aghi_" + "ab"[i % 2] if k == 0 else "aghi_lontani", tono, eta, (v * 0.8, v), luce, 2, centro - SU * alto * 0.12)
     print("ciuffi", len(ciuffi))
     P.finisci()
 
@@ -230,8 +230,8 @@ for i, (R, alto, quanti, fioriti) in enumerate(((0.75, 1.15, 1500, 0.40), (0.55,
     ginestrone("ginestrone_" + "abc"[i], 61 + i, R, alto, quanti, fioriti)
 for i, (R, alto, quanti) in enumerate(((0.36, 0.34, 420), (0.52, 0.42, 720), (0.22, 0.24, 200))):
     erica("erica_" + "abc"[i], 71 + i, R, alto, quanti)
-pino("pino_a", 81, 8.4, 2.0, 0.46)
-pino("pino_b", 86, 6.6, 3.5, 0.38, 0.60)
-pino("pino_c", 93, 9.6, 1.2, 0.58, 0.62, 1.15)
+pino("pino_a", 81, 8.4, 2.0, 0.46, 0.60)
+pino("pino_b", 86, 6.6, 3.5, 0.38, 0.46)
+pino("pino_c", 93, 9.6, 1.2, 0.58, 0.60, 1.15)
 pino("pino_d", 97, 5.0, 5.0, 0.26, 0.56, 0.90)
 esporta(USCITA)
