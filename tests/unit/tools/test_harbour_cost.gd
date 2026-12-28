@@ -52,6 +52,7 @@ func _row(title: String, ms: float, worst: float) -> Dictionary:
 		"gpu_ms": ms,
 		"medio_ms": ms,
 		"peggiore_ms": worst,
+		"triangoli": 1.0e6,
 		"memoria_mb": 2000.0,
 		"risoluzione": "2560 × 1440",
 	}
