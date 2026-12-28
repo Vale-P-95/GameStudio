@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 14:47. Hai approvato la [[mappa|mappa definitiva]]: porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. Sulla carta è pronta, il modello grigio è in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Saldo 310,67 crediti."
+  testo: "Aggiornato il 28/12 alle 14:47. Hai approvato la [[mappa|mappa definitiva]]: porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. Sulla carta è pronta, il modello grigio è in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Spesi finora circa 378 crediti, saldo 310,67: prima alle tavole, video solo se li chiedi tu."
 
 fasi:
   - nome: Stile e concept
@@ -39,7 +39,7 @@ fasi:
 
   - nome: Angolo campione
     ambiente:
-      titolo: 100 × 100 m finiti
+      titolo: Porto finito
       passi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
         - {testo: "Luce di mezzogiorno e tramonto", stato: in corso, tavole: luci}
